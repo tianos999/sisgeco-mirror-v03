@@ -1,0 +1,368 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="report name" pageWidth="595" pageHeight="842" columnWidth="595" leftMargin="0" rightMargin="0" topMargin="0" bottomMargin="0" uuid="db5b1ec3-6e9f-4d6f-8547-b33a0ebc2eeb">
+	<property name="ireport.zoom" value="1.5000000000000002"/>
+	<property name="ireport.x" value="10"/>
+	<property name="ireport.y" value="0"/>
+	<parameter name="id_corr_convenio" class="java.lang.Long">
+		<defaultValueExpression><![CDATA[(long)35]]></defaultValueExpression>
+	</parameter>
+	<parameter name="id_tipo_convenio" class="java.lang.Integer"/>
+	<queryString>
+		<![CDATA[select * from sp_mac_rep_convenio_cronograma_detalle($P{id_corr_convenio});]]>
+	</queryString>
+	<field name="num_cuota" class="java.lang.Integer"/>
+	<field name="mes" class="java.lang.String"/>
+	<field name="anio" class="java.lang.String"/>
+	<field name="saldo" class="java.math.BigDecimal"/>
+	<field name="amortizacion" class="java.math.BigDecimal"/>
+	<field name="interes" class="java.math.BigDecimal"/>
+	<field name="cuota" class="java.math.BigDecimal"/>
+	<field name="idestadocuotat" class="java.lang.String"/>
+	<field name="recibo" class="java.lang.String"/>
+	<field name="v_mora_calculada" class="java.math.BigDecimal"/>
+	<field name="v_mora_incluida" class="java.math.BigDecimal"/>
+	<variable name="sum_amortizacion" class="java.math.BigDecimal" calculation="Sum">
+		<variableExpression><![CDATA[$F{amortizacion}]]></variableExpression>
+	</variable>
+	<variable name="sum_interes" class="java.math.BigDecimal" calculation="Sum">
+		<variableExpression><![CDATA[$F{interes}]]></variableExpression>
+	</variable>
+	<variable name="sum_cuotas" class="java.math.BigDecimal" calculation="Sum">
+		<variableExpression><![CDATA[$F{cuota}]]></variableExpression>
+	</variable>
+	<variable name="sum_mora_calculada" class="java.math.BigDecimal" calculation="Sum">
+		<variableExpression><![CDATA[$F{v_mora_calculada}]]></variableExpression>
+	</variable>
+	<variable name="sum_mora_incluida" class="java.math.BigDecimal" calculation="Sum">
+		<variableExpression><![CDATA[$F{v_mora_incluida}]]></variableExpression>
+	</variable>
+	<background>
+		<band splitType="Stretch"/>
+	</background>
+	<title>
+		<band splitType="Stretch"/>
+	</title>
+	<pageHeader>
+		<band height="35" splitType="Stretch">
+			<staticText>
+				<reportElement x="0" y="0" width="44" height="35" uuid="50884133-f2eb-49b9-909d-b45d4ecd3b12"/>
+				<box leftPadding="3">
+					<pen lineWidth="0.25" lineStyle="Solid"/>
+					<topPen lineWidth="0.25" lineStyle="Solid"/>
+					<leftPen lineWidth="0.25" lineStyle="Solid"/>
+					<bottomPen lineWidth="0.25" lineStyle="Solid"/>
+					<rightPen lineWidth="0.25" lineStyle="Solid"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="9" isBold="true" isItalic="false"/>
+				</textElement>
+				<text><![CDATA[Nro.
+Cuota]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="146" y="0" width="80" height="35" uuid="958f9c32-83c9-4a62-af8d-92327b48f66a"/>
+				<box leftPadding="3">
+					<pen lineWidth="0.25" lineStyle="Solid"/>
+					<topPen lineWidth="0.25" lineStyle="Solid"/>
+					<leftPen lineWidth="0.25" lineStyle="Solid"/>
+					<bottomPen lineWidth="0.25" lineStyle="Solid"/>
+					<rightPen lineWidth="0.25" lineStyle="Solid"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="9" isBold="true" isItalic="false"/>
+				</textElement>
+				<text><![CDATA[Saldo]]></text>
+			</staticText>
+			<staticText>
+				<reportElement stretchType="RelativeToTallestObject" x="296" y="0" width="65" height="35" uuid="868fec9c-31a5-451d-8c8b-ed76e0faa068"/>
+				<box leftPadding="3">
+					<pen lineWidth="0.25" lineStyle="Solid"/>
+					<topPen lineWidth="0.25" lineStyle="Solid"/>
+					<leftPen lineWidth="0.25" lineStyle="Solid"/>
+					<bottomPen lineWidth="0.25" lineStyle="Solid"/>
+					<rightPen lineWidth="0.25" lineStyle="Solid"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="9" isBold="true" isItalic="false"/>
+				</textElement>
+				<text><![CDATA[Interés de convenio]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="226" y="0" width="70" height="35" uuid="75396ddb-89f0-436a-9fa6-a80753fc2058"/>
+				<box leftPadding="3">
+					<pen lineWidth="0.25" lineStyle="Solid"/>
+					<topPen lineWidth="0.25" lineStyle="Solid"/>
+					<leftPen lineWidth="0.25" lineStyle="Solid"/>
+					<bottomPen lineWidth="0.25" lineStyle="Solid"/>
+					<rightPen lineWidth="0.25" lineStyle="Solid"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="9" isBold="true" isItalic="false"/>
+				</textElement>
+				<text><![CDATA[Amortización]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="44" y="0" width="102" height="35" uuid="d2f1f390-1967-46d4-8049-bd4c7f4c59ca"/>
+				<box leftPadding="3">
+					<pen lineWidth="0.25" lineStyle="Solid"/>
+					<topPen lineWidth="0.25" lineStyle="Solid"/>
+					<leftPen lineWidth="0.25" lineStyle="Solid"/>
+					<bottomPen lineWidth="0.25" lineStyle="Solid"/>
+					<rightPen lineWidth="0.25" lineStyle="Solid"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="9" isBold="true" isItalic="false"/>
+				</textElement>
+				<text><![CDATA[Vencimiento
+Mes/Año]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="361" y="0" width="65" height="35" uuid="74550b51-09e9-4d18-bf5c-305afcf353da"/>
+				<box leftPadding="3">
+					<pen lineWidth="0.25" lineStyle="Solid"/>
+					<topPen lineWidth="0.25" lineStyle="Solid"/>
+					<leftPen lineWidth="0.25" lineStyle="Solid"/>
+					<bottomPen lineWidth="0.25" lineStyle="Solid"/>
+					<rightPen lineWidth="0.25" lineStyle="Solid"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="9" isBold="true" isItalic="false"/>
+				</textElement>
+				<text><![CDATA[Cuota]]></text>
+			</staticText>
+			<staticText>
+				<reportElement stretchType="RelativeToTallestObject" x="426" y="0" width="65" height="35" uuid="a857e810-dc81-4f9f-8aad-4a28cb7269d4">
+					<printWhenExpression><![CDATA[$P{id_tipo_convenio} == 1]]></printWhenExpression>
+				</reportElement>
+				<box leftPadding="3">
+					<pen lineWidth="0.25" lineStyle="Solid"/>
+					<topPen lineWidth="0.25" lineStyle="Solid"/>
+					<leftPen lineWidth="0.25" lineStyle="Solid"/>
+					<bottomPen lineWidth="0.25" lineStyle="Solid"/>
+					<rightPen lineWidth="0.25" lineStyle="Solid"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="9" isBold="true" isItalic="false"/>
+				</textElement>
+				<text><![CDATA[Mora calculada]]></text>
+			</staticText>
+			<staticText>
+				<reportElement stretchType="RelativeToTallestObject" x="491" y="0" width="70" height="35" uuid="5e71f843-d3f6-4528-aae7-49f1b41a63b5">
+					<printWhenExpression><![CDATA[$P{id_tipo_convenio} == 1]]></printWhenExpression>
+				</reportElement>
+				<box leftPadding="3">
+					<pen lineWidth="0.25" lineStyle="Solid"/>
+					<topPen lineWidth="0.25" lineStyle="Solid"/>
+					<leftPen lineWidth="0.25" lineStyle="Solid"/>
+					<bottomPen lineWidth="0.25" lineStyle="Solid"/>
+					<rightPen lineWidth="0.25" lineStyle="Solid"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="9" isBold="true" isItalic="false"/>
+				</textElement>
+				<text><![CDATA[Mora incluida]]></text>
+			</staticText>
+		</band>
+	</pageHeader>
+	<columnHeader>
+		<band splitType="Stretch"/>
+	</columnHeader>
+	<detail>
+		<band height="15" splitType="Stretch">
+			<textField>
+				<reportElement x="0" y="0" width="44" height="15" uuid="5e102205-4715-4f60-912d-49fbe6902f3e"/>
+				<box rightPadding="3">
+					<topPen lineWidth="0.25" lineStyle="Solid"/>
+					<leftPen lineWidth="0.25" lineStyle="Solid"/>
+					<bottomPen lineWidth="0.25" lineStyle="Solid"/>
+					<rightPen lineWidth="0.25" lineStyle="Solid"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{num_cuota}==0?"Inicial":String.valueOf($F{num_cuota})]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="44" y="0" width="102" height="15" uuid="8fbfb659-bbed-490d-8621-d726cab0440e"/>
+				<box leftPadding="3">
+					<topPen lineWidth="0.25" lineStyle="Solid"/>
+					<leftPen lineWidth="0.25" lineStyle="Solid"/>
+					<bottomPen lineWidth="0.25" lineStyle="Solid"/>
+					<rightPen lineWidth="0.25" lineStyle="Solid"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{mes}+"/"+$F{anio}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="146" y="0" width="80" height="15" uuid="8c6a1857-0cad-4081-847c-51f54280ee97"/>
+				<box rightPadding="3">
+					<topPen lineWidth="0.25" lineStyle="Solid"/>
+					<leftPen lineWidth="0.25" lineStyle="Solid"/>
+					<bottomPen lineWidth="0.25" lineStyle="Solid"/>
+					<rightPen lineWidth="0.25" lineStyle="Solid"/>
+				</box>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{saldo}.setScale(2)]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="361" y="0" width="65" height="15" uuid="8f71c71e-a70f-4c41-a079-88f86b8c5cfc"/>
+				<box rightPadding="3">
+					<topPen lineWidth="0.25" lineStyle="Solid"/>
+					<leftPen lineWidth="0.25" lineStyle="Solid"/>
+					<bottomPen lineWidth="0.25" lineStyle="Solid"/>
+					<rightPen lineWidth="0.25" lineStyle="Solid"/>
+				</box>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{cuota}.setScale(2)]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="296" y="0" width="65" height="15" uuid="3b853d6a-5aab-41eb-a5ad-46eed3e50bfa"/>
+				<box rightPadding="3">
+					<topPen lineWidth="0.25" lineStyle="Solid"/>
+					<leftPen lineWidth="0.25" lineStyle="Solid"/>
+					<bottomPen lineWidth="0.25" lineStyle="Solid"/>
+					<rightPen lineWidth="0.25" lineStyle="Solid"/>
+				</box>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{interes}.setScale(2)]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="226" y="0" width="70" height="15" uuid="e0e90a16-be07-479e-ba2a-46f1aefa508c"/>
+				<box rightPadding="3">
+					<topPen lineWidth="0.25" lineStyle="Solid"/>
+					<leftPen lineWidth="0.25" lineStyle="Solid"/>
+					<bottomPen lineWidth="0.25" lineStyle="Solid"/>
+					<rightPen lineWidth="0.25" lineStyle="Solid"/>
+				</box>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{amortizacion}.setScale(2)]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="426" y="0" width="65" height="15" uuid="7d48f425-66cf-4fd3-a556-873258097390">
+					<printWhenExpression><![CDATA[$P{id_tipo_convenio} == 1]]></printWhenExpression>
+				</reportElement>
+				<box rightPadding="3">
+					<topPen lineWidth="0.25" lineStyle="Solid"/>
+					<leftPen lineWidth="0.25" lineStyle="Solid"/>
+					<bottomPen lineWidth="0.25" lineStyle="Solid"/>
+					<rightPen lineWidth="0.25" lineStyle="Solid"/>
+				</box>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{v_mora_calculada}.setScale(2)]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="491" y="0" width="70" height="15" uuid="dd7c6566-a552-4821-a709-13349ffe8528">
+					<printWhenExpression><![CDATA[$P{id_tipo_convenio} == 1]]></printWhenExpression>
+				</reportElement>
+				<box rightPadding="3">
+					<topPen lineWidth="0.25" lineStyle="Solid"/>
+					<leftPen lineWidth="0.25" lineStyle="Solid"/>
+					<bottomPen lineWidth="0.25" lineStyle="Solid"/>
+					<rightPen lineWidth="0.25" lineStyle="Solid"/>
+				</box>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{v_mora_incluida}.setScale(2)]]></textFieldExpression>
+			</textField>
+		</band>
+	</detail>
+	<columnFooter>
+		<band splitType="Stretch"/>
+	</columnFooter>
+	<pageFooter>
+		<band splitType="Stretch"/>
+	</pageFooter>
+	<summary>
+		<band height="20" splitType="Stretch">
+			<staticText>
+				<reportElement x="0" y="0" width="226" height="20" uuid="48f1705e-ce53-41e9-927f-f77774106a04"/>
+				<box leftPadding="5">
+					<pen lineStyle="Double"/>
+					<topPen lineWidth="0.25" lineStyle="Solid"/>
+					<leftPen lineWidth="0.25" lineStyle="Solid"/>
+					<bottomPen lineWidth="0.25" lineStyle="Solid"/>
+					<rightPen lineWidth="0.25" lineStyle="Solid"/>
+				</box>
+				<textElement verticalAlignment="Middle"/>
+				<text><![CDATA[TOTALES =>]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="226" y="0" width="70" height="20" uuid="097a7406-895b-4c65-834f-cfbd3c2cb163"/>
+				<box rightPadding="3">
+					<pen lineStyle="Double"/>
+					<topPen lineWidth="0.25" lineStyle="Solid"/>
+					<leftPen lineWidth="0.25" lineStyle="Solid"/>
+					<bottomPen lineWidth="0.25" lineStyle="Solid"/>
+					<rightPen lineWidth="0.25" lineStyle="Solid"/>
+				</box>
+				<textElement textAlignment="Right" verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[$V{sum_amortizacion}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="296" y="0" width="65" height="20" uuid="cbc997f8-19d7-48ed-b4d5-d29a92508422"/>
+				<box rightPadding="3">
+					<pen lineStyle="Double"/>
+					<topPen lineWidth="0.25" lineStyle="Solid"/>
+					<leftPen lineWidth="0.25" lineStyle="Solid"/>
+					<bottomPen lineWidth="0.25" lineStyle="Solid"/>
+					<rightPen lineWidth="0.25" lineStyle="Solid"/>
+				</box>
+				<textElement textAlignment="Right" verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[$V{sum_interes}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="361" y="0" width="65" height="20" uuid="a4448f00-225a-49ac-a0b8-f7b574990e14"/>
+				<box rightPadding="3">
+					<pen lineStyle="Double"/>
+					<topPen lineWidth="0.25" lineStyle="Solid"/>
+					<leftPen lineWidth="0.25" lineStyle="Solid"/>
+					<bottomPen lineWidth="0.25" lineStyle="Solid"/>
+					<rightPen lineWidth="0.25" lineStyle="Solid"/>
+				</box>
+				<textElement textAlignment="Right" verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[$V{sum_cuotas}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="426" y="0" width="65" height="20" uuid="706fa0d3-b3bb-4db3-9c85-cfd3d312e85b">
+					<printWhenExpression><![CDATA[$P{id_tipo_convenio} == 1]]></printWhenExpression>
+				</reportElement>
+				<box rightPadding="3">
+					<pen lineStyle="Double"/>
+					<topPen lineWidth="0.25" lineStyle="Solid"/>
+					<leftPen lineWidth="0.25" lineStyle="Solid"/>
+					<bottomPen lineWidth="0.25" lineStyle="Solid"/>
+					<rightPen lineWidth="0.25" lineStyle="Solid"/>
+				</box>
+				<textElement textAlignment="Right" verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[$V{sum_mora_calculada}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="491" y="0" width="70" height="20" uuid="dd80bad2-d8ce-46e3-9c98-138bf17f0253">
+					<printWhenExpression><![CDATA[$P{id_tipo_convenio} == 1]]></printWhenExpression>
+				</reportElement>
+				<box rightPadding="3">
+					<pen lineStyle="Double"/>
+					<topPen lineWidth="0.25" lineStyle="Solid"/>
+					<leftPen lineWidth="0.25" lineStyle="Solid"/>
+					<bottomPen lineWidth="0.25" lineStyle="Solid"/>
+					<rightPen lineWidth="0.25" lineStyle="Solid"/>
+				</box>
+				<textElement textAlignment="Right" verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[$V{sum_mora_incluida}]]></textFieldExpression>
+			</textField>
+		</band>
+	</summary>
+</jasperReport>

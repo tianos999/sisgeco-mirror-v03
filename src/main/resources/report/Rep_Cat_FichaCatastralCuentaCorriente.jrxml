@@ -1,0 +1,3512 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="report name" pageWidth="595" pageHeight="842" whenNoDataType="BlankPage" columnWidth="535" leftMargin="20" rightMargin="20" topMargin="10" bottomMargin="10" uuid="c955009e-56c7-48ae-a7da-31c5720b0e29">
+	<property name="ireport.zoom" value="2.2000000000000126"/>
+	<property name="ireport.x" value="0"/>
+	<property name="ireport.y" value="1785"/>
+	<parameter name="num_inscripcion" class="java.lang.Long">
+		<defaultValueExpression><![CDATA[]]></defaultValueExpression>
+	</parameter>
+	<parameter name="SUBREPORT_DIR" class="java.lang.String">
+		<defaultValueExpression><![CDATA[]]></defaultValueExpression>
+	</parameter>
+	<queryString>
+		<![CDATA[select * from sp_datos_ficha_catastral_cuenta_corriente($P{num_inscripcion});]]>
+	</queryString>
+	<field name="v_num_inscripcion" class="java.lang.Long"/>
+	<field name="id_tipo_suministro_t" class="java.lang.String"/>
+	<field name="tipo_suministro" class="java.lang.String"/>
+	<field name="id_tipo_servicio_t" class="java.lang.String"/>
+	<field name="tipo_servicio" class="java.lang.String"/>
+	<field name="id_categoria_principal" class="java.lang.Integer"/>
+	<field name="categoria_principal" class="java.lang.String"/>
+	<field name="id_tipo_documento_t" class="java.lang.String"/>
+	<field name="tipo_documento" class="java.lang.String"/>
+	<field name="id_cliente" class="java.lang.String"/>
+	<field name="id_tipo_responsable_t" class="java.lang.String"/>
+	<field name="tipo_responsable" class="java.lang.String"/>
+	<field name="apellido_paterno" class="java.lang.String"/>
+	<field name="apellido_materno" class="java.lang.String"/>
+	<field name="nombre_cliente" class="java.lang.String"/>
+	<field name="razon_social" class="java.lang.String"/>
+	<field name="email_cliente" class="java.lang.String"/>
+	<field name="telefono_cliente" class="java.lang.String"/>
+	<field name="celular_cliente" class="java.lang.String"/>
+	<field name="id_provincia" class="java.lang.Integer"/>
+	<field name="id_distrito" class="java.lang.Integer"/>
+	<field name="id_sector_comercial" class="java.lang.Integer"/>
+	<field name="id_manzana" class="java.lang.Integer"/>
+	<field name="lote" class="java.lang.Integer"/>
+	<field name="sublote" class="java.lang.Integer"/>
+	<field name="id_estado_predio_t" class="java.lang.String"/>
+	<field name="estado_predio" class="java.lang.String"/>
+	<field name="id_ciclo" class="java.lang.Integer"/>
+	<field name="ciclo" class="java.lang.String"/>
+	<field name="localidad" class="java.lang.String"/>
+	<field name="num_sector_agua" class="java.lang.Integer"/>
+	<field name="descripcion_sector_agua" class="java.lang.String"/>
+	<field name="num_sector_desague" class="java.lang.Integer"/>
+	<field name="descripcion_sector_desague" class="java.lang.String"/>
+	<field name="id_ruta_lectura" class="java.lang.Integer"/>
+	<field name="num_secuencia_lectura" class="java.lang.Integer"/>
+	<field name="num_ruta_reparto" class="java.lang.Integer"/>
+	<field name="num_secuencia_reparto" class="java.lang.Integer"/>
+	<field name="num_via" class="java.lang.Integer"/>
+	<field name="tipo_via" class="java.lang.String"/>
+	<field name="descripcion_via" class="java.lang.String"/>
+	<field name="num_zona" class="java.lang.Integer"/>
+	<field name="tipo_zona" class="java.lang.String"/>
+	<field name="descripcion_zona" class="java.lang.String"/>
+	<field name="manzana_predio" class="java.lang.String"/>
+	<field name="lote_predio" class="java.lang.String"/>
+	<field name="numero_municipal" class="java.lang.String"/>
+	<field name="nro_departamento" class="java.lang.String"/>
+	<field name="piso" class="java.lang.Integer"/>
+	<field name="referencia" class="java.lang.String"/>
+	<field name="direccion_predio_conjunta" class="java.lang.String"/>
+	<field name="id_tipo_propiedad_t" class="java.lang.String"/>
+	<field name="tipo_propiedad" class="java.lang.String"/>
+	<field name="id_situacion_predio_t" class="java.lang.String"/>
+	<field name="situacion_predio" class="java.lang.String"/>
+	<field name="id_tipo_construccion_t" class="java.lang.String"/>
+	<field name="tipo_construccion" class="java.lang.String"/>
+	<field name="id_tipo_material_construccion_t" class="java.lang.String"/>
+	<field name="material_contruccion" class="java.lang.String"/>
+	<field name="id_tipo_reservorio_t" class="java.lang.String"/>
+	<field name="tipo_reservorio" class="java.lang.String"/>
+	<field name="id_tipo_abastecimiento_agua_t" class="java.lang.String"/>
+	<field name="tipo_abastecimiento" class="java.lang.String"/>
+	<field name="id_tipo_colector_des_t" class="java.lang.String"/>
+	<field name="tipo_alcantarillado" class="java.lang.String"/>
+	<field name="id_tipo_huerto_jardin_t" class="java.lang.String"/>
+	<field name="tipo_huerto_jardin" class="java.lang.String"/>
+	<field name="num_pisos" class="java.lang.Integer"/>
+	<field name="num_habitantes" class="java.lang.Integer"/>
+	<field name="flag_habitado" class="java.lang.Boolean"/>
+	<field name="posee_jardin" class="java.lang.Boolean"/>
+	<field name="tiene_medidor" class="java.lang.Boolean"/>
+	<field name="id_medidor" class="java.lang.String"/>
+	<field name="id_diametro_t" class="java.lang.String"/>
+	<field name="diametro_medidor" class="java.lang.String"/>
+	<field name="fecha_instalacion_medidor" class="java.lang.String"/>
+	<field name="id_estado_conservacion_t" class="java.lang.String"/>
+	<field name="estado_conservacion" class="java.lang.String"/>
+	<field name="id_marca_medidor" class="java.lang.String"/>
+	<field name="marca_medidor" class="java.lang.String"/>
+	<field name="flag_precinto_seguridad" class="java.lang.Boolean"/>
+	<field name="flag_visor_imposibilidad_lectura" class="java.lang.Boolean"/>
+	<field name="id_ubicacion_medidor_t" class="java.lang.String"/>
+	<field name="ubicacion_medidor" class="java.lang.String"/>
+	<field name="id_llaves_paso_t" class="java.lang.String"/>
+	<field name="llaves_paso" class="java.lang.String"/>
+	<field name="id_seguridad_medidor_t" class="java.lang.String"/>
+	<field name="seguridad_medidor" class="java.lang.String"/>
+	<field name="id_posicion_medidor_t" class="java.lang.String"/>
+	<field name="posicion_medidor" class="java.lang.String"/>
+	<field name="flag_posee_trampa_grasa" class="java.lang.Boolean"/>
+	<field name="flag_punto_muestreo" class="java.lang.Boolean"/>
+	<field name="fecha_conexion_agua" class="java.lang.String"/>
+	<field name="id_situacion_conagua_t" class="java.lang.String"/>
+	<field name="situacion_agua" class="java.lang.String"/>
+	<field name="id_ubicacion_caja_agua_t" class="java.lang.String"/>
+	<field name="ubicacion_caja_agua" class="java.lang.String"/>
+	<field name="id_diametro_conagua_t" class="java.lang.String"/>
+	<field name="diametro_con_agua" class="java.lang.String"/>
+	<field name="id_marco_tapa_con_agua" class="java.lang.String"/>
+	<field name="marco_tapa_con_agua" class="java.lang.String"/>
+	<field name="id_material_caja_agua_agua" class="java.lang.String"/>
+	<field name="material_caja_agua_agua" class="java.lang.String"/>
+	<field name="id_material_marco_tapa_agua" class="java.lang.String"/>
+	<field name="material_marco_tapa_agua" class="java.lang.String"/>
+	<field name="id_material_conagua_t" class="java.lang.String"/>
+	<field name="material_con_agua" class="java.lang.String"/>
+	<field name="id_estado_marco_tapa_agua" class="java.lang.String"/>
+	<field name="estado_marco_tapa_agua" class="java.lang.String"/>
+	<field name="id_estado_caja_agua_t" class="java.lang.String"/>
+	<field name="estado_caja_agua" class="java.lang.String"/>
+	<field name="fecha_conexion_desague" class="java.lang.String"/>
+	<field name="id_situacion_codesa_t" class="java.lang.String"/>
+	<field name="situacion_desague" class="java.lang.String"/>
+	<field name="id_ubicacion_caja_desague_t" class="java.lang.String"/>
+	<field name="ubicacion_caja_desague" class="java.lang.String"/>
+	<field name="id_diametro_codesa_t" class="java.lang.String"/>
+	<field name="diametro_con_desague" class="java.lang.String"/>
+	<field name="id_marco_tapa_con_desague" class="java.lang.String"/>
+	<field name="marco_tapa_con_desague" class="java.lang.String"/>
+	<field name="id_material_caja_desague" class="java.lang.String"/>
+	<field name="material_caja_desague" class="java.lang.String"/>
+	<field name="id_material_marco_tapa_desague" class="java.lang.String"/>
+	<field name="material_marco_tapa_desague" class="java.lang.String"/>
+	<field name="id_material_tapa_desague" class="java.lang.String"/>
+	<field name="material_tapa_desague" class="java.lang.String"/>
+	<field name="id_estado_tapa_desague" class="java.lang.String"/>
+	<field name="estado_tapa_desague" class="java.lang.String"/>
+	<field name="id_estado_caja_desague_t" class="java.lang.String"/>
+	<field name="estado_caja_desague" class="java.lang.String"/>
+	<field name="frontera_predio" class="java.math.BigDecimal"/>
+	<field name="area_lote" class="java.math.BigDecimal"/>
+	<field name="area_construida" class="java.math.BigDecimal"/>
+	<field name="si_tiene_pista" class="java.lang.String"/>
+	<field name="no_tiene_pista" class="java.lang.String"/>
+	<field name="id_material_pista_t" class="java.lang.String"/>
+	<field name="material_pista" class="java.lang.String"/>
+	<field name="id_nivel_presion_t" class="java.lang.String"/>
+	<field name="nivel_presion" class="java.lang.String"/>
+	<field name="si_tiene_vereda" class="java.lang.String"/>
+	<field name="no_tiene_vereda" class="java.lang.String"/>
+	<field name="si_conexion_agua_interior" class="java.lang.String"/>
+	<field name="no_conexion_agua_interior" class="java.lang.String"/>
+	<field name="si_conexion_desague_interior" class="java.lang.String"/>
+	<field name="no_conexion_desague_interior" class="java.lang.String"/>
+	<field name="si_casa_sirve_negocio" class="java.lang.String"/>
+	<field name="no_casa_sirve_negocio" class="java.lang.String"/>
+	<field name="si_area_negocio_punto_agua" class="java.lang.String"/>
+	<field name="no_area_negocio_punto_agua" class="java.lang.String"/>
+	<field name="id_tipo_piscina_t" class="java.lang.String"/>
+	<field name="tipo_piscina" class="java.lang.String"/>
+	<field name="ubicacion_limite_agua" class="java.math.BigDecimal"/>
+	<field name="ubicacion_frontera_agua" class="java.math.BigDecimal"/>
+	<field name="ubicacion_limite_desague" class="java.math.BigDecimal"/>
+	<field name="ubicacion_frontera_desague" class="java.math.BigDecimal"/>
+	<field name="flag_croquis" class="java.lang.Boolean"/>
+	<field name="distancia_caja_agua_al_predio" class="java.math.BigDecimal"/>
+	<field name="distancia_caja_desague_al_predio" class="java.math.BigDecimal"/>
+	<title>
+		<band height="25" splitType="Stretch">
+			<textField>
+				<reportElement x="0" y="0" width="555" height="25" uuid="d3c28091-d385-4d86-80e5-38d3a539a530"/>
+				<box>
+					<pen lineWidth="0.75"/>
+					<topPen lineWidth="0.0"/>
+					<leftPen lineWidth="0.0"/>
+					<bottomPen lineWidth="0.0"/>
+					<rightPen lineWidth="0.0"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="14" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA["FICHA DE DATOS CATASTRALES EPS GRAU S.A."]]></textFieldExpression>
+			</textField>
+		</band>
+	</title>
+	<pageHeader>
+		<band height="354">
+			<printWhenExpression><![CDATA[$V{PAGE_NUMBER}==1]]></printWhenExpression>
+			<staticText>
+				<reportElement x="6" y="16" width="200" height="12" uuid="d274ac79-905e-4be9-9819-2c6ca2b10778"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Código Catastral]]></text>
+			</staticText>
+			<textField isBlankWhenNull="true">
+				<reportElement x="6" y="28" width="30" height="12" uuid="8824c561-1e76-468b-8392-0797e217179e"/>
+				<box>
+					<pen lineWidth="0.5"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{id_provincia}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="46" y="28" width="30" height="12" uuid="817e0772-771b-43a8-a1c0-d63c8fc531c4"/>
+				<box>
+					<pen lineWidth="0.5"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{id_distrito}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="86" y="28" width="30" height="12" uuid="349360b6-1efb-4a71-9bb6-741d3b8f779a"/>
+				<box>
+					<pen lineWidth="0.5"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{id_sector_comercial}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="126" y="28" width="30" height="12" uuid="d4325a10-5bca-4a91-8ad0-481d248e1a21"/>
+				<box>
+					<pen lineWidth="0.5"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{id_manzana}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="166" y="28" width="30" height="12" uuid="bfd240ee-0e1f-4ef8-b76b-ba6066b77977"/>
+				<box>
+					<pen lineWidth="0.5"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{lote}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="206" y="28" width="30" height="12" uuid="8e607060-78b7-4cad-bd04-f9ac5fb9ebd2"/>
+				<box>
+					<pen lineWidth="0.5"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{sublote}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="6" y="40" width="30" height="12" uuid="15c831e1-6ef6-4981-ac0a-9d919b24203f"/>
+				<textElement verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<text><![CDATA[Prov]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="46" y="40" width="30" height="12" uuid="f9da55f1-8549-41d5-9428-fd3289a3c518"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<text><![CDATA[Dist]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="86" y="40" width="30" height="12" uuid="c9f2faf1-6f83-41e0-be57-f3a717e42fc0"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<text><![CDATA[Sect]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="126" y="40" width="30" height="12" uuid="c4452fdc-138b-4900-aa4e-86df10184c29"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<text><![CDATA[Manz]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="166" y="40" width="30" height="12" uuid="a5099b8f-eb77-4527-898b-c7f773ddd132"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<text><![CDATA[Lote]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="206" y="40" width="30" height="12" uuid="187128aa-e2a8-453f-b284-cdcd714a2225"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<text><![CDATA[Sublote]]></text>
+			</staticText>
+			<rectangle>
+				<reportElement mode="Transparent" x="282" y="16" width="272" height="36" uuid="56e7c71a-b1fc-4d5a-a51f-19fcb4248348"/>
+				<graphicElement>
+					<pen lineWidth="0.75"/>
+				</graphicElement>
+			</rectangle>
+			<staticText>
+				<reportElement x="450" y="16" width="83" height="12" uuid="463abafa-ae37-46c9-b4d5-5e4cbe72e3ae"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="6" isBold="false"/>
+				</textElement>
+				<text><![CDATA[CÓDIGO DE INSCRIPCION]]></text>
+			</staticText>
+			<textField isBlankWhenNull="true">
+				<reportElement x="450" y="28" width="87" height="12" uuid="67da3928-8386-436c-afa0-704baa325b0e"/>
+				<box leftPadding="3">
+					<pen lineWidth="0.5"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{v_num_inscripcion}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="337" y="40" width="105" height="12" uuid="1b557995-76cb-4826-b925-3836b19594a9"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8" isBold="false"/>
+				</textElement>
+				<text><![CDATA[Localidad]]></text>
+			</staticText>
+			<textField isBlankWhenNull="true">
+				<reportElement x="337" y="28" width="105" height="12" uuid="7c5f4877-47f3-4538-98fe-908937b1cc01"/>
+				<box leftPadding="3">
+					<pen lineWidth="0.5"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{localidad}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="5" y="92" width="135" height="12" uuid="9927000b-5f0f-455f-a47a-e71da606b631"/>
+				<textElement verticalAlignment="Middle">
+					<font size="8" isBold="true"/>
+				</textElement>
+				<text><![CDATA[2. DATOS DEL CLIENTE]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="6" y="104" width="110" height="12" uuid="f6c814e8-9a21-4766-83f5-8273c6a59b2c"/>
+				<textElement verticalAlignment="Middle">
+					<font size="8" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Tipo Documento]]></text>
+			</staticText>
+			<textField isBlankWhenNull="true">
+				<reportElement x="6" y="116" width="110" height="12" uuid="8f53a1a5-851c-4086-8253-fee2962d8027"/>
+				<box leftPadding="3">
+					<pen lineWidth="0.5"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{tipo_documento}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="121" y="104" width="110" height="12" uuid="4701ec41-8147-4f99-8a25-2349a9281d7b"/>
+				<textElement verticalAlignment="Middle">
+					<font size="8" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Número Documento]]></text>
+			</staticText>
+			<textField isBlankWhenNull="true">
+				<reportElement x="121" y="116" width="110" height="12" uuid="468412b2-cf4c-430c-afe5-3ad00d7d1dd3"/>
+				<box leftPadding="3">
+					<pen lineWidth="0.5"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{id_cliente}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="121" y="128" width="110" height="12" uuid="a322a18b-1d61-4ad1-8829-1e755bcfae47"/>
+				<textElement verticalAlignment="Middle">
+					<font size="8" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Apellido Paterno]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="236" y="128" width="110" height="12" uuid="d9bc8642-c80e-4cfe-a18b-458b3a7b00ad"/>
+				<textElement verticalAlignment="Middle">
+					<font size="8" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Apellido Materno]]></text>
+			</staticText>
+			<textField isBlankWhenNull="true">
+				<reportElement x="121" y="140" width="110" height="12" uuid="d73b8e67-2233-47a4-8cd0-9c5fd3d3aa14"/>
+				<box leftPadding="3">
+					<pen lineWidth="0.5"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{apellido_paterno}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="236" y="140" width="110" height="12" uuid="2eaced22-4dc8-4ca7-abad-6235e885e7b0"/>
+				<box leftPadding="3">
+					<pen lineWidth="0.5"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{apellido_materno}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="6" y="128" width="110" height="12" uuid="6856b80e-722b-4d68-98a7-d220973cf070"/>
+				<textElement verticalAlignment="Middle">
+					<font size="8" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Nombres]]></text>
+			</staticText>
+			<textField isBlankWhenNull="true">
+				<reportElement x="6" y="140" width="110" height="12" uuid="73917615-131b-46f6-8ea4-02749264aa50"/>
+				<box leftPadding="3">
+					<pen lineWidth="0.5"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{nombre_cliente}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="6" y="152" width="110" height="12" uuid="d83e6a06-59a4-4147-b52a-25014d31ff7b"/>
+				<textElement verticalAlignment="Middle">
+					<font size="8" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Razón Social]]></text>
+			</staticText>
+			<textField isBlankWhenNull="true">
+				<reportElement x="6" y="164" width="277" height="12" uuid="4276712c-f9c9-4ae7-bceb-b4f953f89a1d"/>
+				<box leftPadding="3">
+					<pen lineWidth="0.5"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{razon_social}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="367" y="128" width="80" height="12" uuid="c40cce26-bbab-40c0-b380-bc591f860dee"/>
+				<textElement verticalAlignment="Middle">
+					<font size="8" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Teléfono]]></text>
+			</staticText>
+			<textField isBlankWhenNull="true">
+				<reportElement x="367" y="140" width="80" height="12" uuid="5d8628ba-d45d-4c15-872d-5ae1593313df"/>
+				<box leftPadding="3">
+					<pen lineWidth="0.5"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{telefono_cliente}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="452" y="128" width="80" height="12" uuid="685a52d4-db66-48f5-a9d8-facbd0810ef9"/>
+				<textElement verticalAlignment="Middle">
+					<font size="8" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Celular]]></text>
+			</staticText>
+			<textField isBlankWhenNull="true">
+				<reportElement x="452" y="140" width="80" height="12" uuid="c907b5d7-43fc-4ab1-9ba8-3fa761532d2d"/>
+				<box leftPadding="3">
+					<pen lineWidth="0.5"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{celular_cliente}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="368" y="152" width="165" height="12" uuid="1f0aa2c1-4884-47c2-9fe2-76764a87cf0a"/>
+				<textElement verticalAlignment="Middle">
+					<font size="8" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Correo Electrónico]]></text>
+			</staticText>
+			<textField isBlankWhenNull="true">
+				<reportElement x="368" y="164" width="165" height="12" uuid="cb6b2385-dbee-4d5c-aa3c-2104b6b98720"/>
+				<box leftPadding="3">
+					<pen lineWidth="0.5"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement verticalAlignment="Middle">
+					<font size="7"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{email_cliente}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="368" y="104" width="109" height="12" uuid="7aa2c46f-c8fb-4d0b-b09c-c24963769d72"/>
+				<textElement verticalAlignment="Middle">
+					<font size="8" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Tipo Responsable]]></text>
+			</staticText>
+			<textField isBlankWhenNull="true">
+				<reportElement x="368" y="116" width="25" height="12" uuid="54ceedd5-22ed-4c76-aedc-cb70472ab416"/>
+				<box>
+					<pen lineWidth="0.5"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{id_tipo_responsable_t}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="395" y="116" width="82" height="12" uuid="84d67e40-2c82-43aa-ba7e-234b170fb4c1"/>
+				<box leftPadding="3">
+					<pen lineWidth="0.5"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{tipo_responsable}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="5" y="4" width="135" height="12" uuid="262e21f5-483e-49eb-a1a7-c6d0787d5a54"/>
+				<textElement verticalAlignment="Middle">
+					<font size="8" isBold="true"/>
+				</textElement>
+				<text><![CDATA[1. IDENTIFICACIÓN]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="6" y="179" width="179" height="12" uuid="d9620f73-57f6-4238-972a-b66ba1901758"/>
+				<textElement verticalAlignment="Middle">
+					<font size="8" isBold="true"/>
+				</textElement>
+				<text><![CDATA[3. DATOS DEL PREDIO (DIRECCIÓN)]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="364" y="339" width="81" height="12" uuid="5bc79a03-f87a-4cff-9b81-f7fcd9f8b8d8"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8" isBold="false"/>
+				</textElement>
+				<text><![CDATA[Predio Habitado]]></text>
+			</staticText>
+			<textField isBlankWhenNull="true">
+				<reportElement x="512" y="339" width="20" height="12" uuid="189adace-a495-4e78-9ccd-49cf2627325c"/>
+				<box>
+					<pen lineWidth="0.5"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[($F{flag_habitado}!=null?($F{flag_habitado}?"":"X"):"")]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="451" y="339" width="19" height="12" uuid="349b45df-2908-439b-bf91-5eb004b614eb"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<text><![CDATA[Si]]></text>
+			</staticText>
+			<textField isBlankWhenNull="true">
+				<reportElement x="470" y="339" width="20" height="12" uuid="ed81f8a4-f26e-4ed0-8a86-e6de1964734f"/>
+				<box>
+					<pen lineWidth="0.5"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[($F{flag_habitado}!=null?($F{flag_habitado}?"X":""):"")]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="492" y="339" width="20" height="12" uuid="8b4239ed-3a79-465d-838d-b1eb0a9c31a3"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<text><![CDATA[No]]></text>
+			</staticText>
+			<textField isBlankWhenNull="true">
+				<reportElement x="33" y="205" width="40" height="12" uuid="85d42409-5131-4e22-8e2a-1fb8253b2f8f"/>
+				<box>
+					<pen lineWidth="0.5"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{tipo_via}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="6" y="205" width="25" height="12" uuid="807b9a56-cd11-46ec-8482-5e1b11714909"/>
+				<box>
+					<pen lineWidth="0.5"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{num_via}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="75" y="205" width="252" height="12" uuid="893b21cf-0c76-4e7a-a3e8-c52ceebe57cf"/>
+				<box leftPadding="3">
+					<pen lineWidth="0.5"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{descripcion_via}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="6" y="193" width="25" height="12" uuid="9c0e7763-6a9d-41b2-838d-fc4c0da926b0"/>
+				<textElement verticalAlignment="Middle">
+					<font size="8" isBold="false"/>
+				</textElement>
+				<text><![CDATA[Cód.]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="6" y="245" width="35" height="12" uuid="a5c5cc5f-927f-4d99-bbcc-fe0204eb8346"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8" isBold="false"/>
+				</textElement>
+				<text><![CDATA[Manzana]]></text>
+			</staticText>
+			<textField isBlankWhenNull="true">
+				<reportElement x="6" y="257" width="35" height="12" uuid="2004e256-f8eb-412c-95c2-00d7f8ca27f4"/>
+				<box leftPadding="3">
+					<pen lineWidth="0.5"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{manzana_predio}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="44" y="245" width="35" height="12" uuid="ef54019c-927a-4428-8d1a-1810fbbfe6fe"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8" isBold="false"/>
+				</textElement>
+				<text><![CDATA[Lote]]></text>
+			</staticText>
+			<textField isBlankWhenNull="true">
+				<reportElement x="44" y="257" width="35" height="12" uuid="f67b614a-6ffb-47b7-bdd2-91b0c88afc07"/>
+				<box leftPadding="3">
+					<pen lineWidth="0.5"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{lote_predio}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="339" y="207" width="62" height="12" uuid="8246c75e-c87a-4f68-afdb-906fb0926039"/>
+				<textElement verticalAlignment="Middle">
+					<font size="8" isBold="false"/>
+				</textElement>
+				<text><![CDATA[Referencia]]></text>
+			</staticText>
+			<textField isBlankWhenNull="true">
+				<reportElement x="337" y="219" width="188" height="24" uuid="87eef031-3c0b-4c5f-a588-202248d37e1d"/>
+				<box topPadding="3" leftPadding="3">
+					<pen lineWidth="0.5"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement verticalAlignment="Top">
+					<font size="6"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{referencia}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="6" y="276" width="58" height="12" uuid="eb8f31a3-db71-4ad1-ac11-d1ad75548654"/>
+				<textElement verticalAlignment="Middle">
+					<font size="8" isBold="false"/>
+				</textElement>
+				<text><![CDATA[Estado Predio]]></text>
+			</staticText>
+			<textField isBlankWhenNull="true">
+				<reportElement x="34" y="288" width="68" height="12" uuid="96efa2a8-5f14-4d89-b927-a54acf0e7f5e"/>
+				<box leftPadding="3">
+					<pen lineWidth="0.5"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{estado_predio}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="7" y="288" width="25" height="12" uuid="f513ec25-d9ea-488d-8079-da1c9fe2feac"/>
+				<box>
+					<pen lineWidth="0.5"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{id_estado_predio_t}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="292" y="28" width="30" height="12" uuid="ea776a1a-c8c1-4aed-beac-a2bffc1ddf03"/>
+				<box>
+					<pen lineWidth="0.5"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{id_ciclo}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="292" y="40" width="30" height="12" uuid="7a75e0dc-60ef-4cdd-9e1f-fb10ba472a08"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<text><![CDATA[Ciclo]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="6" y="54" width="95" height="12" uuid="056143f4-79bb-4959-bfc3-3e230dff3447"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8" isBold="false"/>
+				</textElement>
+				<text><![CDATA[Sector Op.Agua]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="107" y="54" width="101" height="12" uuid="8b16723f-016d-4376-9eab-3b04090e1294"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8" isBold="false"/>
+				</textElement>
+				<text><![CDATA[Sector Op.Alcantarillado]]></text>
+			</staticText>
+			<textField isBlankWhenNull="true">
+				<reportElement x="5" y="66" width="25" height="12" uuid="dfadf256-e472-4269-89bc-1e703acb0e3b"/>
+				<box>
+					<pen lineWidth="0.5"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{num_sector_agua}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="6" y="78" width="25" height="12" uuid="19c0ed71-630c-4407-815f-66c188076dd9"/>
+				<textElement verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<text><![CDATA[Sector]]></text>
+			</staticText>
+			<textField isBlankWhenNull="true">
+				<reportElement x="107" y="66" width="25" height="12" uuid="84bc21ab-a93c-4943-b095-4d0b5acddbae"/>
+				<box>
+					<pen lineWidth="0.5"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{num_sector_desague}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="33" y="78" width="68" height="12" uuid="4f47b4c7-fd05-462b-9ed6-9387191e8e13"/>
+				<textElement verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<text><![CDATA[Descripción Sector]]></text>
+			</staticText>
+			<textField isBlankWhenNull="true">
+				<reportElement x="32" y="66" width="68" height="12" uuid="b92e00b9-c5fb-4e1c-9ad6-72b3ef5be938"/>
+				<box leftPadding="3">
+					<pen lineWidth="0.5"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{descripcion_sector_agua}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="134" y="66" width="74" height="12" uuid="b7b2342d-4f79-4299-85f4-a59d8f8c979a"/>
+				<box leftPadding="3">
+					<pen lineWidth="0.5"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{descripcion_sector_desague}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="107" y="78" width="25" height="12" uuid="7cd49d33-8adc-4adb-b854-f0c17f9187d8"/>
+				<textElement verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<text><![CDATA[Sector]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="134" y="78" width="74" height="12" uuid="8c2a4f01-49aa-4d86-a887-2929cb1738dd"/>
+				<textElement verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<text><![CDATA[Descripción Sector]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="268" y="54" width="84" height="12" uuid="14d3180f-1014-4a46-a11a-3e8644224f31"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8" isBold="false"/>
+				</textElement>
+				<text><![CDATA[Ruta de Lectura]]></text>
+			</staticText>
+			<textField isBlankWhenNull="true">
+				<reportElement x="291" y="66" width="36" height="12" uuid="2744e632-1401-4ee0-a5c4-4f7e5d66a8bf"/>
+				<box leftPadding="3">
+					<pen lineWidth="0.5"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{id_ruta_lectura}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="284" y="78" width="53" height="12" uuid="d128ff16-804f-4faf-b79e-c3bb85a13a81"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<text><![CDATA[Secuencia]]></text>
+			</staticText>
+			<textField isBlankWhenNull="true">
+				<reportElement x="291" y="90" width="40" height="12" uuid="b9738e16-3be2-43fa-b32b-6fdf7bb29edc"/>
+				<box leftPadding="3">
+					<pen lineWidth="0.5"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{num_secuencia_lectura}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="377" y="66" width="40" height="12" uuid="eabaadda-2c70-48fb-b4c8-4ce452489d4a"/>
+				<box leftPadding="3">
+					<pen lineWidth="0.5"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{num_ruta_reparto}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="359" y="54" width="80" height="12" uuid="38702dab-ba36-4ee9-85a8-7ce0abef77d2"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8" isBold="false"/>
+				</textElement>
+				<text><![CDATA[Ruta de Reparto]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="371" y="78" width="50" height="12" uuid="81201012-a100-4550-b99c-8fa91cbc7011"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<text><![CDATA[Secuencia]]></text>
+			</staticText>
+			<textField isBlankWhenNull="true">
+				<reportElement x="376" y="90" width="40" height="12" uuid="b1811184-b08c-435a-8c0c-d12b1bedf440"/>
+				<box leftPadding="3">
+					<pen lineWidth="0.5"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{num_secuencia_reparto}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="453" y="54" width="101" height="12" uuid="b8247590-b22f-4245-b20e-bec17887ee6c"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<text><![CDATA[Categoría Principal]]></text>
+			</staticText>
+			<textField isBlankWhenNull="true">
+				<reportElement x="453" y="66" width="25" height="12" uuid="e264cc54-4f82-43aa-ac63-fb3a91b431d2"/>
+				<box>
+					<pen lineWidth="0.5"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{id_categoria_principal}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="480" y="66" width="75" height="12" uuid="cdd405b2-b10c-414f-92cc-63da157c0fe7"/>
+				<box leftPadding="3">
+					<pen lineWidth="0.5"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{categoria_principal}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="329" y="319" width="25" height="12" uuid="bccab803-c61f-4e8b-988a-00e5ed7dfc47"/>
+				<box>
+					<pen lineWidth="0.5"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{id_tipo_suministro_t}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="329" y="307" width="102" height="12" uuid="9c58e82f-7058-462b-80e0-7edf5389e248"/>
+				<textElement verticalAlignment="Middle">
+					<font size="8" isBold="false"/>
+				</textElement>
+				<text><![CDATA[Tipo de Suministro]]></text>
+			</staticText>
+			<textField isBlankWhenNull="true">
+				<reportElement x="356" y="319" width="75" height="12" uuid="659e7bef-8b3d-47a8-9060-70fb2f212608"/>
+				<box leftPadding="3">
+					<pen lineWidth="0.5"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement verticalAlignment="Middle">
+					<font size="7"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{tipo_suministro}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="33" y="193" width="40" height="12" uuid="590dc625-0ca0-4317-aec8-3683d84f5fa4"/>
+				<textElement verticalAlignment="Middle">
+					<font size="8" isBold="false"/>
+				</textElement>
+				<text><![CDATA[Tipo Vía]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="75" y="193" width="252" height="12" uuid="f598fdde-578c-4af6-ad0e-dd8676a2056a"/>
+				<textElement verticalAlignment="Middle">
+					<font size="8" isBold="false"/>
+				</textElement>
+				<text><![CDATA[Nombre de Vía]]></text>
+			</staticText>
+			<textField isBlankWhenNull="true">
+				<reportElement x="33" y="231" width="40" height="12" uuid="9a770578-2e77-41b8-8bbe-11c7e5750982"/>
+				<box>
+					<pen lineWidth="0.5"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{tipo_zona}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="75" y="231" width="252" height="12" uuid="1f2f34f0-2edc-400a-a36f-662a0fa58bbc"/>
+				<box leftPadding="3">
+					<pen lineWidth="0.5"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{descripcion_zona}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="75" y="219" width="252" height="12" uuid="0c979e88-b467-4a02-9b9f-691643b8362b"/>
+				<textElement verticalAlignment="Middle">
+					<font size="8" isBold="false"/>
+				</textElement>
+				<text><![CDATA[Nombre de Zona]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="33" y="219" width="40" height="12" uuid="67cba0ad-fd16-4bfc-9182-191cf8e67a85"/>
+				<textElement verticalAlignment="Middle">
+					<font size="8" isBold="false"/>
+				</textElement>
+				<text><![CDATA[Tipo Zona]]></text>
+			</staticText>
+			<textField isBlankWhenNull="true">
+				<reportElement x="6" y="231" width="25" height="12" uuid="cdb532f0-d3ca-4650-b345-aea46d598294"/>
+				<box>
+					<pen lineWidth="0.5"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{num_zona}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="6" y="219" width="25" height="12" uuid="2d64184d-013c-4f1e-b4f8-03a92794939c"/>
+				<textElement verticalAlignment="Middle">
+					<font size="8" isBold="false"/>
+				</textElement>
+				<text><![CDATA[Cód.]]></text>
+			</staticText>
+			<textField isBlankWhenNull="true">
+				<reportElement x="466" y="203" width="58" height="12" uuid="f6b0bb50-61b9-4b8d-b45d-d6c9fe1b952f"/>
+				<box leftPadding="3">
+					<pen lineWidth="0.5"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{numero_municipal}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="466" y="191" width="58" height="12" uuid="611bde54-7c39-498e-9b39-8244e8ca2ead"/>
+				<textElement verticalAlignment="Middle">
+					<font size="8" isBold="false"/>
+				</textElement>
+				<text><![CDATA[N° Municipal]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="120" y="245" width="35" height="12" uuid="7fb79433-cb90-4075-9146-8bb0fe0901f8"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8" isBold="false"/>
+				</textElement>
+				<text><![CDATA[Piso]]></text>
+			</staticText>
+			<textField isBlankWhenNull="true">
+				<reportElement x="120" y="257" width="35" height="12" uuid="327eaa4d-9d37-4fc7-93b5-c9344ef5d1c1"/>
+				<box leftPadding="3">
+					<pen lineWidth="0.5"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{piso}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="158" y="257" width="35" height="12" uuid="ad4ab5dd-e40d-4fd3-b10f-0ad25857e771"/>
+				<box leftPadding="3">
+					<pen lineWidth="0.5"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{nro_departamento}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="158" y="245" width="35" height="12" uuid="9b1c51f9-8757-42c8-a5b9-5a768152a859"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8" isBold="false"/>
+				</textElement>
+				<text><![CDATA[Número]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="198" y="245" width="111" height="12" uuid="8c44d955-df65-46b5-add7-053d4bcc6ed8"/>
+				<textElement verticalAlignment="Middle">
+					<font size="8" isBold="false"/>
+				</textElement>
+				<text><![CDATA[Dirección conjunta]]></text>
+			</staticText>
+			<textField isBlankWhenNull="true">
+				<reportElement x="198" y="257" width="352" height="12" uuid="898e135b-468f-4c10-9c65-8c2c2c33976b"/>
+				<box leftPadding="3">
+					<pen lineWidth="0.5"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{direccion_predio_conjunta}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="109" y="276" width="92" height="12" uuid="32994b95-98b8-44c7-b84f-e4c8bc5fee58"/>
+				<textElement verticalAlignment="Middle">
+					<font size="8" isBold="false"/>
+				</textElement>
+				<text><![CDATA[Tipo de Propiedad]]></text>
+			</staticText>
+			<textField isBlankWhenNull="true">
+				<reportElement x="135" y="288" width="79" height="12" uuid="8f6e419e-836c-427e-a7f0-68c5f75720c8"/>
+				<box leftPadding="3">
+					<pen lineWidth="0.5"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement verticalAlignment="Middle">
+					<font size="7"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{tipo_propiedad}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="108" y="288" width="25" height="12" uuid="67ee6692-bc63-4540-a7a1-d0f297447b89"/>
+				<box>
+					<pen lineWidth="0.5"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{id_tipo_propiedad_t}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="436" y="307" width="114" height="12" uuid="9d34ac23-315f-48c9-bcec-87c98617bce5"/>
+				<textElement verticalAlignment="Middle">
+					<font size="8" isBold="false"/>
+				</textElement>
+				<text><![CDATA[Tipo de Servicio]]></text>
+			</staticText>
+			<textField isBlankWhenNull="true">
+				<reportElement x="436" y="319" width="25" height="12" uuid="9a1860e7-7169-45dc-bf99-0d68dc87a45a"/>
+				<box>
+					<pen lineWidth="0.5"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{id_tipo_servicio_t}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="463" y="319" width="87" height="12" uuid="172f3f1c-b92c-45da-b6b7-f1d8419c954e"/>
+				<box leftPadding="3">
+					<pen lineWidth="0.5"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement verticalAlignment="Middle">
+					<font size="7"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{tipo_servicio}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="34" y="319" width="69" height="12" uuid="86ad4e94-e201-44b2-9b65-1bb72d106911"/>
+				<box leftPadding="3">
+					<pen lineWidth="0.5"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement verticalAlignment="Middle">
+					<font size="7"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{tipo_abastecimiento}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="7" y="307" width="96" height="12" uuid="21957bc2-91df-4f32-86ae-8c2214191699"/>
+				<textElement verticalAlignment="Middle">
+					<font size="8" isBold="false"/>
+				</textElement>
+				<text><![CDATA[Tipo de Abastecimiento]]></text>
+			</staticText>
+			<textField isBlankWhenNull="true">
+				<reportElement x="7" y="319" width="25" height="12" uuid="5da0cf40-7bd5-4da4-b12d-9c17f4055415"/>
+				<box>
+					<pen lineWidth="0.5"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{id_tipo_abastecimiento_agua_t}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="136" y="319" width="78" height="12" uuid="9eede3e1-4e21-4f48-8dbf-cb0684673a9f"/>
+				<box leftPadding="3">
+					<pen lineWidth="0.5"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement verticalAlignment="Middle">
+					<font size="7"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{tipo_alcantarillado}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="109" y="319" width="25" height="12" uuid="976ce758-5ab5-4122-b568-c174892a7528"/>
+				<box>
+					<pen lineWidth="0.5"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{id_tipo_colector_des_t}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="109" y="307" width="105" height="12" uuid="4631c134-a890-426e-ac25-4460484e7093"/>
+				<textElement verticalAlignment="Middle">
+					<font size="8" isBold="false"/>
+				</textElement>
+				<text><![CDATA[Tipo de Alcantarillado]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="332" y="276" width="94" height="12" uuid="ee4031fd-4bbc-4458-8d0d-83371b5db04d"/>
+				<textElement verticalAlignment="Middle">
+					<font size="8" isBold="false"/>
+				</textElement>
+				<text><![CDATA[Material Construcción]]></text>
+			</staticText>
+			<textField isBlankWhenNull="true">
+				<reportElement x="332" y="288" width="25" height="12" uuid="5c0fe61b-f8ff-49ab-b34e-ed79de032c83"/>
+				<box>
+					<pen lineWidth="0.5"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{id_tipo_material_construccion_t}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="359" y="288" width="68" height="12" uuid="8183a179-1df0-44fc-873a-a44d644533c5"/>
+				<box leftPadding="3">
+					<pen lineWidth="0.5"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement verticalAlignment="Middle">
+					<font size="7"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{material_contruccion}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="435" y="276" width="97" height="12" uuid="9ddd9a61-b31f-4d35-bbe1-8b395c324f2b"/>
+				<textElement verticalAlignment="Middle">
+					<font size="8" isBold="false"/>
+				</textElement>
+				<text><![CDATA[Tipo de Almacenamiento]]></text>
+			</staticText>
+			<textField isBlankWhenNull="true">
+				<reportElement x="435" y="288" width="25" height="12" uuid="5ea4fe5d-9235-4381-a238-84869327ca6d"/>
+				<box>
+					<pen lineWidth="0.5"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{id_tipo_reservorio_t}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="462" y="288" width="77" height="12" uuid="2c1d658d-ea74-4480-84c9-a941b07b6ff7"/>
+				<box leftPadding="3">
+					<pen lineWidth="0.5"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement verticalAlignment="Middle">
+					<font size="7"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{tipo_reservorio}]]></textFieldExpression>
+			</textField>
+			<rectangle>
+				<reportElement mode="Transparent" x="3" y="52" width="99" height="38" uuid="d53f3872-4882-419f-a397-a336ec80bd68"/>
+				<graphicElement>
+					<pen lineWidth="0.75"/>
+				</graphicElement>
+			</rectangle>
+			<rectangle>
+				<reportElement mode="Transparent" x="105" y="52" width="106" height="38" uuid="2512556a-97f3-4e46-9894-2182815f594c"/>
+				<graphicElement>
+					<pen lineWidth="0.75"/>
+				</graphicElement>
+			</rectangle>
+			<textField isBlankWhenNull="true">
+				<reportElement x="82" y="257" width="35" height="12" uuid="e3f1436c-d9fe-4418-8a89-3036089b049b"/>
+				<box leftPadding="3">
+					<pen lineWidth="0.5"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+			</textField>
+			<staticText>
+				<reportElement x="82" y="245" width="35" height="12" uuid="1463d360-4200-4a8d-9c10-44e3121e0012"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8" isBold="false"/>
+				</textElement>
+				<text><![CDATA[Block]]></text>
+			</staticText>
+			<textField isBlankWhenNull="true">
+				<reportElement x="221" y="288" width="25" height="12" uuid="2e304e00-ed87-421e-96db-b4a132807feb"/>
+				<box>
+					<pen lineWidth="0.5"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{id_situacion_predio_t}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="222" y="276" width="92" height="12" uuid="93e90960-9fbf-4468-93bd-5e22982ac77a"/>
+				<textElement verticalAlignment="Middle">
+					<font size="8" isBold="false"/>
+				</textElement>
+				<text><![CDATA[Situación Predio]]></text>
+			</staticText>
+			<textField isBlankWhenNull="true">
+				<reportElement x="248" y="288" width="74" height="12" uuid="2037960c-1453-496e-b5de-687dc263de05"/>
+				<box leftPadding="3">
+					<pen lineWidth="0.5"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement verticalAlignment="Middle">
+					<font size="7"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{situacion_predio}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="221" y="319" width="25" height="12" uuid="cc93cd0d-fc4c-4e3d-96c8-ecff4def3a76"/>
+				<box>
+					<pen lineWidth="0.5"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{id_tipo_huerto_jardin_t}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="248" y="319" width="78" height="12" uuid="d533c1b4-f716-4cae-a412-c785e189b6de"/>
+				<box leftPadding="3">
+					<pen lineWidth="0.5"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement verticalAlignment="Middle">
+					<font size="7"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{tipo_huerto_jardin}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="221" y="307" width="105" height="12" uuid="a337cd61-62cc-418c-ac28-5580c4804057"/>
+				<textElement verticalAlignment="Middle">
+					<font size="8" isBold="false"/>
+				</textElement>
+				<text><![CDATA[Huerto Jardín]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="49" y="339" width="70" height="12" uuid="5606ef55-1c8e-4978-b2cf-bad007be34e1"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8" isBold="false"/>
+				</textElement>
+				<text><![CDATA[N° Habitantes]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="225" y="339" width="56" height="12" uuid="d28d2550-585a-4496-94f1-8d9d439d696e"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8" isBold="false"/>
+				</textElement>
+				<text><![CDATA[N° Pisos]]></text>
+			</staticText>
+			<textField isBlankWhenNull="true">
+				<reportElement x="119" y="339" width="48" height="12" uuid="39b5c76e-01d3-481e-85c2-8ea8fc099526"/>
+				<box leftPadding="0">
+					<pen lineWidth="0.5"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{num_habitantes}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="281" y="339" width="48" height="12" uuid="a1c0dffa-52a0-4d73-9c74-1467b0021f39"/>
+				<box leftPadding="0">
+					<pen lineWidth="0.5"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{num_pisos}]]></textFieldExpression>
+			</textField>
+		</band>
+	</pageHeader>
+	<columnHeader>
+		<band height="28" splitType="Stretch">
+			<printWhenExpression><![CDATA[$V{PAGE_NUMBER}==1]]></printWhenExpression>
+			<staticText>
+				<reportElement x="5" y="4" width="135" height="12" uuid="98574ebb-91e0-412a-9141-ec234eb9ea36"/>
+				<textElement verticalAlignment="Middle">
+					<font size="8" isBold="true"/>
+				</textElement>
+				<text><![CDATA[4. UNIDADES DE USO]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="5" y="16" width="45" height="12" uuid="fa79dd7c-765e-4784-abeb-2a49685daf7a"/>
+				<box>
+					<pen lineWidth="0.5"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8" isBold="false"/>
+				</textElement>
+				<text><![CDATA[Num UU]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="50" y="16" width="90" height="12" uuid="cfb3f30f-6791-4b8d-b7c5-99669cfad559"/>
+				<box>
+					<pen lineWidth="0.5"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8" isBold="false"/>
+				</textElement>
+				<text><![CDATA[Categoría]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="185" y="16" width="40" height="12" uuid="a611aee5-c0fe-4496-8e14-6131fceb9a46"/>
+				<box>
+					<pen lineWidth="0.5"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8" isBold="false"/>
+				</textElement>
+				<text><![CDATA[Id CIUU]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="140" y="16" width="45" height="12" uuid="c6884c43-bfeb-4cf0-af49-d5933e1e79b5"/>
+				<box>
+					<pen lineWidth="0.5"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8" isBold="false"/>
+				</textElement>
+				<text><![CDATA[Habitantes]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="225" y="16" width="196" height="12" uuid="19f01b0e-1051-43e6-88ab-b48107e09ed5"/>
+				<box>
+					<pen lineWidth="0.5"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8" isBold="false"/>
+				</textElement>
+				<text><![CDATA[Descripción CIUU]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="421" y="16" width="129" height="12" uuid="acfe906b-5172-44fd-95fa-87b1faa2260c"/>
+				<box>
+					<pen lineWidth="0.5"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8" isBold="false"/>
+				</textElement>
+				<text><![CDATA[Nombre Comercial]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="0" y="0" width="4" height="28" uuid="321e83be-9dc3-4589-b1d2-9844208f1d4c"/>
+				<box>
+					<pen lineWidth="0.0"/>
+					<topPen lineWidth="0.0"/>
+					<leftPen lineWidth="0.0"/>
+					<bottomPen lineWidth="0.0"/>
+					<rightPen lineWidth="0.0"/>
+				</box>
+				<text><![CDATA[ ]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="551" y="0" width="4" height="28" uuid="2eb95648-d44c-44ed-ba8b-d2c0bc6a05fa"/>
+				<box>
+					<pen lineWidth="0.0"/>
+					<topPen lineWidth="0.0"/>
+					<leftPen lineWidth="0.0"/>
+					<bottomPen lineWidth="0.0"/>
+					<rightPen lineWidth="0.0"/>
+				</box>
+				<text><![CDATA[ ]]></text>
+			</staticText>
+		</band>
+	</columnHeader>
+	<detail>
+		<band height="12" splitType="Stretch">
+			<subreport isUsingCache="false">
+				<reportElement x="0" y="0" width="555" height="12" uuid="e1e00029-52ff-46aa-aa1c-080a319e7e2e"/>
+				<subreportParameter name="SUBREPORT_DIR">
+					<subreportParameterExpression><![CDATA[$P{SUBREPORT_DIR}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="num_inscripcion">
+					<subreportParameterExpression><![CDATA[$F{v_num_inscripcion}]]></subreportParameterExpression>
+				</subreportParameter>
+				<connectionExpression><![CDATA[$P{REPORT_CONNECTION}]]></connectionExpression>
+				<subreportExpression><![CDATA[$P{SUBREPORT_DIR} + "Rep_Cat_FichaCatastralCuentaCorriente_UnidadesUso.jasper"]]></subreportExpression>
+			</subreport>
+		</band>
+		<band height="78">
+			<staticText>
+				<reportElement x="551" y="0" width="4" height="4" uuid="036b865c-1a7b-419e-b54c-07b05cf4e5f3"/>
+				<box>
+					<pen lineWidth="0.0"/>
+					<topPen lineWidth="0.0"/>
+					<leftPen lineWidth="0.0"/>
+					<bottomPen lineWidth="0.0"/>
+					<rightPen lineWidth="0.0"/>
+				</box>
+				<text><![CDATA[ ]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="0" y="0" width="4" height="4" uuid="fdc572c6-3564-4748-87a1-87fde1577a68"/>
+				<box>
+					<pen lineWidth="0.0"/>
+					<topPen lineWidth="0.0"/>
+					<leftPen lineWidth="0.0"/>
+					<bottomPen lineWidth="0.0"/>
+					<rightPen lineWidth="0.0"/>
+				</box>
+				<text><![CDATA[ ]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="6" y="20" width="102" height="12" uuid="d5f66a40-2587-4f3b-ae29-d03acea42d85"/>
+				<textElement verticalAlignment="Middle">
+					<font size="8" isBold="false"/>
+				</textElement>
+				<text><![CDATA[Tiene Medidor]]></text>
+			</staticText>
+			<textField isBlankWhenNull="true">
+				<reportElement x="138" y="32" width="109" height="12" uuid="18c6525e-bc63-4fb8-88a1-274d3338fa6c"/>
+				<box leftPadding="0">
+					<pen lineWidth="0.5"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{id_medidor}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="138" y="20" width="102" height="12" uuid="551603c6-a9f4-4631-90a7-3e35412c7675"/>
+				<textElement verticalAlignment="Middle">
+					<font size="8" isBold="false"/>
+				</textElement>
+				<text><![CDATA[Número Medidor]]></text>
+			</staticText>
+			<textField isBlankWhenNull="true">
+				<reportElement x="268" y="32" width="25" height="12" uuid="574173eb-8700-4660-a56f-701fab686eda"/>
+				<box>
+					<pen lineWidth="0.5"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{id_diametro_t}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="5" y="4" width="135" height="12" uuid="1f23750e-2002-4387-a2b1-a42085ce715c"/>
+				<textElement verticalAlignment="Middle">
+					<font size="8" isBold="true"/>
+				</textElement>
+				<text><![CDATA[5. DATOS DEL MEDIDOR]]></text>
+			</staticText>
+			<textField isBlankWhenNull="true">
+				<reportElement x="72" y="32" width="20" height="12" uuid="48cd6a30-1d66-4891-9bac-d974fb3767ba"/>
+				<box>
+					<pen lineWidth="0.5"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[($F{tiene_medidor}!=null?($F{tiene_medidor}?"":"X"):"")]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="51" y="32" width="20" height="12" uuid="61f7ddb2-6172-4d62-b4c2-9600c4e8a91f"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<text><![CDATA[No]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="7" y="32" width="20" height="12" uuid="2851fcd7-b1fc-4aec-af12-eb1e30bf4cf1"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<text><![CDATA[Si]]></text>
+			</staticText>
+			<textField isBlankWhenNull="true">
+				<reportElement x="27" y="32" width="20" height="12" uuid="5407e426-72d0-49fd-9b68-77b2a73f929e"/>
+				<box>
+					<pen lineWidth="0.5"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[($F{tiene_medidor}!=null?($F{tiene_medidor}?"X":""):"")]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="395" y="20" width="138" height="12" uuid="c4beb157-34bc-4626-82e4-3b69ba8531a8"/>
+				<textElement verticalAlignment="Middle">
+					<font size="8" isBold="false"/>
+				</textElement>
+				<text><![CDATA[Estado del Medidor]]></text>
+			</staticText>
+			<textField isBlankWhenNull="true">
+				<reportElement x="395" y="32" width="25" height="12" uuid="bc18eaf1-f583-407e-a5bf-1a2b8140c31f"/>
+				<box>
+					<pen lineWidth="0.5"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{id_estado_conservacion_t}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="422" y="32" width="111" height="12" uuid="3d414211-a6c5-473b-99f8-f0224e72da07"/>
+				<box leftPadding="3">
+					<pen lineWidth="0.5"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement verticalAlignment="Middle">
+					<font size="7"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{estado_conservacion}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="397" y="50" width="111" height="12" uuid="38ccb9d5-5db8-4dc9-935c-71e8e0bd9f53"/>
+				<textElement verticalAlignment="Middle">
+					<font size="8" isBold="false"/>
+				</textElement>
+				<text><![CDATA[Marca del Medidor]]></text>
+			</staticText>
+			<textField isBlankWhenNull="true">
+				<reportElement x="397" y="62" width="25" height="12" uuid="4ba3a322-ce1f-4146-bc64-7fa6c56ca033"/>
+				<box>
+					<pen lineWidth="0.5"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{id_marca_medidor}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="424" y="62" width="109" height="12" uuid="d09d8cbc-9858-4207-9cf8-ef2585bbedca"/>
+				<box leftPadding="3">
+					<pen lineWidth="0.5"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement verticalAlignment="Middle">
+					<font size="7"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{marca_medidor}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="295" y="32" width="84" height="12" uuid="feb9b09b-b36e-42f0-aaa6-addf66b06bfc"/>
+				<box leftPadding="3">
+					<pen lineWidth="0.5"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{diametro_medidor}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="268" y="20" width="111" height="12" uuid="31f6bd1d-c35f-464f-914c-68badb0dae8a"/>
+				<textElement verticalAlignment="Middle">
+					<font size="8" isBold="false"/>
+				</textElement>
+				<text><![CDATA[Diámetro de Medidor]]></text>
+			</staticText>
+			<textField isBlankWhenNull="true">
+				<reportElement x="38" y="62" width="84" height="12" uuid="791a1b04-96ed-4677-929e-e88ee6ce65d8"/>
+				<box leftPadding="3">
+					<pen lineWidth="0.5"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement verticalAlignment="Middle">
+					<font size="7"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{llaves_paso}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="11" y="62" width="25" height="12" uuid="e2044d0c-a4c7-444c-9365-f8c5ebb0dcce"/>
+				<box>
+					<pen lineWidth="0.5"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{id_llaves_paso_t}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="11" y="50" width="111" height="12" uuid="7e11cd27-5e2f-44da-b79b-4d5cda9292a1"/>
+				<textElement verticalAlignment="Middle">
+					<font size="8" isBold="false"/>
+				</textElement>
+				<text><![CDATA[Llaves de Paso]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="136" y="50" width="111" height="12" uuid="b2f8e98b-df3e-401f-81f2-ed9b898c47f1"/>
+				<textElement verticalAlignment="Middle">
+					<font size="8" isBold="false"/>
+				</textElement>
+				<text><![CDATA[Seguridad Medidor]]></text>
+			</staticText>
+			<textField isBlankWhenNull="true">
+				<reportElement x="163" y="62" width="84" height="12" uuid="87675a8f-26e0-4f5a-b647-3564774860b5"/>
+				<box leftPadding="3">
+					<pen lineWidth="0.5"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement verticalAlignment="Middle">
+					<font size="7"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{seguridad_medidor}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="136" y="62" width="25" height="12" uuid="dfa156ad-6cb6-476c-b429-fc83adf7b4e5"/>
+				<box>
+					<pen lineWidth="0.5"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{id_seguridad_medidor_t}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="268" y="50" width="111" height="12" uuid="e3c0ce0c-d2d3-4d0c-92fc-bcb03b30ef44"/>
+				<textElement verticalAlignment="Middle">
+					<font size="8" isBold="false"/>
+				</textElement>
+				<text><![CDATA[Posición Medidor]]></text>
+			</staticText>
+			<textField isBlankWhenNull="true">
+				<reportElement x="295" y="62" width="84" height="12" uuid="30f18326-9e45-4797-9c96-922f55fde58b"/>
+				<box leftPadding="3">
+					<pen lineWidth="0.5"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement verticalAlignment="Middle">
+					<font size="7"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{posicion_medidor}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="268" y="62" width="25" height="12" uuid="0b9376cd-0302-4ac8-9439-631881a052d6"/>
+				<box>
+					<pen lineWidth="0.5"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{id_posicion_medidor_t}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="463" y="4" width="65" height="12" uuid="244ded8a-933f-4603-8331-d089b6850266"/>
+				<box leftPadding="3">
+					<pen lineWidth="0.5"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{fecha_instalacion_medidor}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="384" y="4" width="79" height="12" uuid="a468a269-131c-4a43-b248-3477aec57155"/>
+				<textElement verticalAlignment="Middle">
+					<font size="8" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Fecha Instalación]]></text>
+			</staticText>
+		</band>
+		<band height="197" splitType="Prevent">
+			<staticText>
+				<reportElement x="6" y="47" width="218" height="12" uuid="474d8ec9-c323-493e-8fb8-e5299f3f5760"/>
+				<textElement verticalAlignment="Middle">
+					<font size="8" isBold="true"/>
+				</textElement>
+				<text><![CDATA[7. DATOS DE LA CONEXIÓN DE AGUA]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="12" y="62" width="131" height="12" uuid="44be1b4e-3b35-44a9-a091-512200f7a1bd"/>
+				<textElement verticalAlignment="Middle">
+					<font size="8" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Situación Conexión]]></text>
+			</staticText>
+			<textField isBlankWhenNull="true">
+				<reportElement x="39" y="74" width="104" height="12" uuid="751eada9-5ff0-4761-a9d2-e92716597a34"/>
+				<box leftPadding="3">
+					<pen lineWidth="0.5"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{situacion_agua}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="12" y="74" width="25" height="12" uuid="8175b64a-5f6d-4183-8a17-9ad8a52f6044"/>
+				<box>
+					<pen lineWidth="0.5"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{id_situacion_conagua_t}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="7" y="123" width="218" height="12" uuid="e3bcc7f1-364d-4ff3-b8c2-b1a25f3ace5b"/>
+				<textElement verticalAlignment="Middle">
+					<font size="8" isBold="true"/>
+				</textElement>
+				<text><![CDATA[8. DATOS DE LA CONEXIÓN DE DESAGÜE]]></text>
+			</staticText>
+			<textField isBlankWhenNull="true">
+				<reportElement x="181" y="74" width="96" height="12" uuid="3f328312-22c2-4579-b8b0-671d9d37e568"/>
+				<box leftPadding="3">
+					<pen lineWidth="0.5"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement verticalAlignment="Middle">
+					<font size="7"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{ubicacion_caja_agua}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="154" y="62" width="123" height="12" uuid="1a532a74-dc1b-4096-8f43-084e034c3526"/>
+				<textElement verticalAlignment="Middle">
+					<font size="8" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Ubicación Caja]]></text>
+			</staticText>
+			<textField isBlankWhenNull="true">
+				<reportElement x="154" y="74" width="25" height="12" uuid="d025eef5-2269-4609-abbf-20f0823154cb"/>
+				<box>
+					<pen lineWidth="0.5"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{id_ubicacion_caja_agua_t}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="314" y="74" width="87" height="12" uuid="ef77e86d-d1d6-48eb-817a-58d7992ceff5"/>
+				<box leftPadding="3">
+					<pen lineWidth="0.5"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{diametro_con_agua}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="287" y="62" width="114" height="12" uuid="50f2b4fa-5cdb-4cdd-8f55-3ef6be2b5403"/>
+				<textElement verticalAlignment="Middle">
+					<font size="8" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Diámetro de Conexión]]></text>
+			</staticText>
+			<textField isBlankWhenNull="true">
+				<reportElement x="287" y="74" width="25" height="12" uuid="723aad33-cdce-43e5-b86c-6057723a2497"/>
+				<box>
+					<pen lineWidth="0.5"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{id_diametro_conagua_t}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="39" y="101" width="73" height="12" uuid="3c77b883-18cf-4b43-9f70-60b7a93eb193"/>
+				<box leftPadding="3">
+					<pen lineWidth="0.5"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement verticalAlignment="Middle">
+					<font size="7"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{material_caja_agua_agua}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="12" y="89" width="100" height="12" uuid="9538456b-0d94-4cac-9371-4d08afbab767"/>
+				<textElement verticalAlignment="Middle">
+					<font size="8" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Material Caja]]></text>
+			</staticText>
+			<textField isBlankWhenNull="true">
+				<reportElement x="12" y="101" width="25" height="12" uuid="3f36ee38-e25e-4e81-af73-33e43d048ec9"/>
+				<box>
+					<pen lineWidth="0.5"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{id_material_caja_agua_agua}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="414" y="73" width="25" height="12" uuid="e97084b4-e490-43b4-9e05-f65f1a5c7e34"/>
+				<box>
+					<pen lineWidth="0.5"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{id_marco_tapa_con_agua}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="441" y="73" width="96" height="12" uuid="8ada19a3-dcc5-49c2-bbb6-13d161642b6a"/>
+				<box leftPadding="3">
+					<pen lineWidth="0.5"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement verticalAlignment="Middle">
+					<font size="7"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{marco_tapa_con_agua}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="414" y="61" width="123" height="12" uuid="9753a665-3bff-4650-bb8d-f5efcda8bebd"/>
+				<textElement verticalAlignment="Middle">
+					<font size="8" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Marco y Tapa]]></text>
+			</staticText>
+			<textField isBlankWhenNull="true">
+				<reportElement x="325" y="101" width="25" height="12" uuid="3514c05a-4412-485f-8196-f76a0cbbc4d1"/>
+				<box>
+					<pen lineWidth="0.5"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{id_material_conagua_t}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="352" y="101" width="80" height="12" uuid="250e2c16-6fd0-4ff7-8ab3-4f250f541a1c"/>
+				<box leftPadding="3">
+					<pen lineWidth="0.5"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement verticalAlignment="Middle">
+					<font size="7"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{material_con_agua}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="325" y="89" width="107" height="12" uuid="43b09966-12f0-4b10-a826-cdc1e12a204e"/>
+				<textElement verticalAlignment="Middle">
+					<font size="8" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Material Conexión]]></text>
+			</staticText>
+			<textField isBlankWhenNull="true">
+				<reportElement x="463" y="101" width="74" height="12" uuid="bc28a011-f71d-4a0c-a462-8a4bd9f65cac"/>
+				<box leftPadding="2">
+					<pen lineWidth="0.5"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement verticalAlignment="Middle">
+					<font size="7"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{estado_caja_agua}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="436" y="89" width="101" height="12" uuid="f8b2a84d-3de1-4ea2-a75c-8285bf49a2e7"/>
+				<textElement verticalAlignment="Middle">
+					<font size="8" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Estado Caja]]></text>
+			</staticText>
+			<textField isBlankWhenNull="true">
+				<reportElement x="436" y="101" width="25" height="12" uuid="97cf7920-a339-4a8f-8c7a-8c621b9237da"/>
+				<box>
+					<pen lineWidth="0.5"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{id_estado_caja_agua_t}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="417" y="185" width="25" height="12" uuid="01865c98-5c1c-43d9-9677-deebec6efe82"/>
+				<box>
+					<pen lineWidth="0.5"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{id_estado_caja_desague_t}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="155" y="139" width="122" height="12" uuid="f7b5f27e-39a3-4110-89ab-ce48fff74572"/>
+				<textElement verticalAlignment="Middle">
+					<font size="8" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Ubicación Caja]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="290" y="139" width="111" height="12" uuid="81558c10-5ded-4b40-9b3c-b0803dca1300"/>
+				<textElement verticalAlignment="Middle">
+					<font size="8" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Diámetro de Conexión]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="158" y="173" width="119" height="12" uuid="7b29d8d3-4100-44fd-97db-09112bb8e8ef"/>
+				<textElement verticalAlignment="Middle">
+					<font size="8" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Material Tapa]]></text>
+			</staticText>
+			<textField isBlankWhenNull="true">
+				<reportElement x="182" y="151" width="95" height="12" uuid="b30083cf-a2d8-458a-8039-9943d652d3a3"/>
+				<box leftPadding="3">
+					<pen lineWidth="0.5"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement verticalAlignment="Middle">
+					<font size="7"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{ubicacion_caja_desague}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="44" y="151" width="100" height="12" uuid="050c0a9a-9a6e-4068-8198-e394394398b3"/>
+				<box leftPadding="3">
+					<pen lineWidth="0.5"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{situacion_desague}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="16" y="185" width="25" height="12" uuid="0e7629ff-ed1b-4d67-b851-5d0f9876c1a3"/>
+				<box>
+					<pen lineWidth="0.5"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{id_material_caja_desague}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="43" y="185" width="100" height="12" uuid="f9372c40-bb43-463a-89b6-e341ad58b164"/>
+				<box leftPadding="3">
+					<pen lineWidth="0.5"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement verticalAlignment="Middle">
+					<font size="7"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{material_caja_desague}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="17" y="139" width="127" height="12" uuid="e120c47c-dba4-41b8-a4f8-5d20875bebe1"/>
+				<textElement verticalAlignment="Middle">
+					<font size="8" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Situación Conexión]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="16" y="173" width="127" height="12" uuid="c364e5af-bfb7-40c2-b166-8afe9983f228"/>
+				<textElement verticalAlignment="Middle">
+					<font size="8" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Material Caja]]></text>
+			</staticText>
+			<textField isBlankWhenNull="true">
+				<reportElement x="17" y="151" width="25" height="12" uuid="1723e133-b3b6-4704-a0e9-c19cf0b059d1"/>
+				<box>
+					<pen lineWidth="0.5"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{id_situacion_codesa_t}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="317" y="151" width="84" height="12" uuid="fa9da12e-abf6-407a-9515-5e14b03c38d0"/>
+				<box leftPadding="3">
+					<pen lineWidth="0.5"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{diametro_con_desague}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="290" y="151" width="25" height="12" uuid="4408bede-c06c-4afe-9f97-7aff68e4f023"/>
+				<box>
+					<pen lineWidth="0.5"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{id_diametro_codesa_t}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="185" y="185" width="92" height="12" uuid="49a6aca0-2fa3-49b6-ac99-3737f9b8f313"/>
+				<box leftPadding="3">
+					<pen lineWidth="0.5"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement verticalAlignment="Middle">
+					<font size="7"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{material_tapa_desague}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="155" y="151" width="25" height="12" uuid="8fd41454-1681-4624-b745-88a5f9f802e0"/>
+				<box>
+					<pen lineWidth="0.5"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{id_ubicacion_caja_desague_t}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="444" y="185" width="95" height="12" uuid="ca56b6e2-a1bd-41ec-98a4-bccaed735c25"/>
+				<box leftPadding="3">
+					<pen lineWidth="0.5"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement verticalAlignment="Middle">
+					<font size="7"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{estado_caja_desague}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="158" y="185" width="25" height="12" uuid="b74ee3a4-a647-495f-84ae-76ca6eb52a2f"/>
+				<box>
+					<pen lineWidth="0.5"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{id_material_tapa_desague}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="417" y="173" width="122" height="12" uuid="3aec30f7-af97-451d-93a4-36f8d3eea494"/>
+				<textElement verticalAlignment="Middle">
+					<font size="8" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Estado Caja]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="363" y="47" width="93" height="12" uuid="d999783d-442d-433e-ac17-c7f680322ac0"/>
+				<textElement verticalAlignment="Middle">
+					<font size="8" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Fecha Conexión Agua]]></text>
+			</staticText>
+			<textField isBlankWhenNull="true">
+				<reportElement x="463" y="47" width="65" height="12" uuid="c732e566-3894-4b46-8f4f-4ba6aaf97f33"/>
+				<box leftPadding="3">
+					<pen lineWidth="0.5"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{fecha_conexion_agua}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="468" y="123" width="65" height="12" uuid="c69a2630-b747-4147-a094-b3905ed126cf"/>
+				<box leftPadding="3">
+					<pen lineWidth="0.5"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{fecha_conexion_desague}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="362" y="123" width="106" height="12" uuid="78c7766b-4eb0-45d0-80ca-03a3a260253e"/>
+				<textElement verticalAlignment="Middle">
+					<font size="8" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Fecha Conexión Desagüe]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="5" y="8" width="178" height="12" uuid="fd5669a5-dc5f-47d1-ba88-70027a4c4ea3"/>
+				<textElement verticalAlignment="Middle">
+					<font size="8" isBold="true"/>
+				</textElement>
+				<text><![CDATA[6. VALORES MÁXIMOS ADMISIBLES]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="32" y="24" width="89" height="12" uuid="0310d553-d909-47f4-b680-79757e81dc6c"/>
+				<textElement verticalAlignment="Middle">
+					<font size="8" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Trampa de Grasa]]></text>
+			</staticText>
+			<textField isBlankWhenNull="true">
+				<reportElement x="143" y="24" width="20" height="12" uuid="6f7f9b72-5180-4f65-bc64-d3f938212956"/>
+				<box>
+					<pen lineWidth="0.5"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[($F{flag_posee_trampa_grasa}!=null?($F{flag_posee_trampa_grasa}?"X":""):"")]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="167" y="24" width="20" height="12" uuid="00ee6635-0119-4c09-82f5-f5163b46c98c"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<text><![CDATA[No]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="123" y="24" width="20" height="12" uuid="5b1d4e5b-b50c-41f5-8c09-4b3315251d42"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<text><![CDATA[Si]]></text>
+			</staticText>
+			<textField isBlankWhenNull="true">
+				<reportElement x="188" y="24" width="20" height="12" uuid="41e466ce-6655-458d-8182-de2c9ef06289"/>
+				<box>
+					<pen lineWidth="0.5"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[($F{flag_posee_trampa_grasa}!=null?($F{flag_posee_trampa_grasa}?"":"X"):"")]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="288" y="24" width="85" height="12" uuid="f5d98ccd-43a2-4860-a0b4-48b80b6c9e44"/>
+				<textElement verticalAlignment="Middle">
+					<font size="8" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Punto de Muestreo]]></text>
+			</staticText>
+			<textField isBlankWhenNull="true">
+				<reportElement x="398" y="24" width="20" height="12" uuid="366a53e7-13d8-490f-8f27-7153b12cde08"/>
+				<box>
+					<pen lineWidth="0.5"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[($F{flag_punto_muestreo}!=null?($F{flag_punto_muestreo}?"X":""):"")]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="422" y="24" width="20" height="12" uuid="fa669a65-bbca-4d6d-b51d-302d3cf981e8"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<text><![CDATA[No]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="378" y="24" width="20" height="12" uuid="d6695893-9106-44d8-8b54-2383140deeb1"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<text><![CDATA[Si]]></text>
+			</staticText>
+			<textField isBlankWhenNull="true">
+				<reportElement x="443" y="24" width="20" height="12" uuid="94490930-0ebd-4769-9274-582dd58294de"/>
+				<box>
+					<pen lineWidth="0.5"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[($F{flag_visor_imposibilidad_lectura}!=null?($F{flag_visor_imposibilidad_lectura}?"":"X"):"")]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="143" y="101" width="74" height="12" uuid="65c2d4c1-9610-46b6-876c-643f7f275189"/>
+				<box leftPadding="3">
+					<pen lineWidth="0.5"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement verticalAlignment="Middle">
+					<font size="7"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{material_marco_tapa_agua}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="116" y="101" width="25" height="12" uuid="6438fc70-b6c2-42ce-968d-3afac6f2ee73"/>
+				<box>
+					<pen lineWidth="0.5"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{id_material_marco_tapa_agua}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="116" y="89" width="101" height="12" uuid="8816811f-986a-4dd3-9769-b1b78cf4b744"/>
+				<textElement verticalAlignment="Middle">
+					<font size="8" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Material Marco Tapa]]></text>
+			</staticText>
+			<textField isBlankWhenNull="true">
+				<reportElement x="248" y="101" width="73" height="12" uuid="b92790d5-1ea9-4a24-9c80-9b147ed8afb8"/>
+				<box leftPadding="3">
+					<pen lineWidth="0.5"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement verticalAlignment="Middle">
+					<font size="7"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{estado_marco_tapa_agua}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="221" y="89" width="100" height="12" uuid="4836898f-f125-4fdc-b02d-611cfdda1e08"/>
+				<textElement verticalAlignment="Middle">
+					<font size="8" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Estado Marco Tapa]]></text>
+			</staticText>
+			<textField isBlankWhenNull="true">
+				<reportElement x="221" y="101" width="25" height="12" uuid="238a0d2d-5e10-4c71-bf62-c9334f87b900"/>
+				<box>
+					<pen lineWidth="0.5"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{id_estado_marco_tapa_agua}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="417" y="151" width="25" height="12" uuid="2dd4a0fc-a33e-44c3-a7dd-774f611d6695"/>
+				<box>
+					<pen lineWidth="0.5"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{id_marco_tapa_con_desague}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="444" y="151" width="93" height="12" uuid="6fb33913-6b98-480d-928a-41aa94ec4a06"/>
+				<box leftPadding="3">
+					<pen lineWidth="0.5"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement verticalAlignment="Middle">
+					<font size="7"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{marco_tapa_con_desague}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="417" y="139" width="120" height="12" uuid="ac6b3ec2-06c3-4bb1-8571-d23378de4537"/>
+				<textElement verticalAlignment="Middle">
+					<font size="8" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Marco y Tapa]]></text>
+			</staticText>
+			<textField isBlankWhenNull="true">
+				<reportElement x="314" y="185" width="92" height="12" uuid="b6354221-56ed-4ecf-8be9-75fd46f2d4f3"/>
+				<box leftPadding="3">
+					<pen lineWidth="0.5"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement verticalAlignment="Middle">
+					<font size="7"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{estado_tapa_desague}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="287" y="185" width="25" height="12" uuid="7c364a42-d6a2-49ce-a27b-6b1f1db5ae29"/>
+				<box>
+					<pen lineWidth="0.5"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{id_estado_tapa_desague}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="287" y="173" width="119" height="12" uuid="9c80a9df-ba2b-4456-bb9a-8cda27069bd3"/>
+				<textElement verticalAlignment="Middle">
+					<font size="8" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Estado Tapa]]></text>
+			</staticText>
+		</band>
+		<band height="267">
+			<staticText>
+				<reportElement x="6" y="5" width="218" height="12" uuid="97344a61-07af-4f96-91ea-90f99fab50bc"/>
+				<textElement verticalAlignment="Middle">
+					<font size="8" isBold="true"/>
+				</textElement>
+				<text><![CDATA[9. DATOS COMPLEMENTARIOS]]></text>
+			</staticText>
+			<textField pattern="###0.00" isBlankWhenNull="true">
+				<reportElement x="20" y="135" width="85" height="12" uuid="8fa52b02-71c7-4291-a4d0-a6ea5d8e2e95"/>
+				<box leftPadding="3" rightPadding="0">
+					<pen lineWidth="0.5"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{frontera_predio}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="18" y="123" width="112" height="12" uuid="330eea3a-5c75-447a-bea9-8f4e9a42c95a"/>
+				<textElement verticalAlignment="Middle">
+					<font size="8" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Frontera]]></text>
+			</staticText>
+			<textField pattern="###0.00" isBlankWhenNull="true">
+				<reportElement x="176" y="135" width="81" height="12" uuid="3906e8be-06a1-413a-8e88-42c4518154cc"/>
+				<box leftPadding="0" rightPadding="0">
+					<pen lineWidth="0.5"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{area_lote}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="176" y="123" width="105" height="12" uuid="1ca8c773-5dbc-4a77-83e8-02bd9a5fd27b"/>
+				<textElement verticalAlignment="Middle">
+					<font size="8" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Área de Lote]]></text>
+			</staticText>
+			<textField pattern="###0.00" isBlankWhenNull="true">
+				<reportElement x="329" y="135" width="83" height="12" uuid="bded95c1-6e8a-4358-b716-d4be535167ee"/>
+				<box leftPadding="0" rightPadding="0">
+					<pen lineWidth="0.5"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{area_construida}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="329" y="123" width="104" height="12" uuid="968bb1ff-edae-4386-b901-bb922e485958"/>
+				<textElement verticalAlignment="Middle">
+					<font size="8" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Área Contruida]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="18" y="154" width="259" height="12" uuid="a61cf7e8-0431-4a2d-b153-a6aff5f4ad59"/>
+				<textElement verticalAlignment="Middle">
+					<font size="8" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Ubicación de la Conexión Agua y Desagüe (Mt.)]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="109" y="135" width="20" height="12" uuid="61246d66-40e0-4284-bdb0-16ed19dc80c8"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<text><![CDATA[Mts.]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="259" y="135" width="20" height="12" uuid="b90518cc-8bd6-4f6c-82f3-c61d4818d953"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<text><![CDATA[Mts.]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="414" y="135" width="20" height="12" uuid="5da34ff1-2b0f-40cd-b38b-7f54ef71f0c4"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<text><![CDATA[Mts.]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="110" y="179" width="20" height="12" uuid="22d1320d-02b3-4374-a977-cd32d2f036fb"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<text><![CDATA[Mts.]]></text>
+			</staticText>
+			<textField pattern="###0.00" isBlankWhenNull="true">
+				<reportElement x="21" y="179" width="89" height="12" uuid="00421553-24a4-42b3-a61a-c13f4f61dfde"/>
+				<box leftPadding="3">
+					<pen lineWidth="0.5"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{ubicacion_limite_agua}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="20" y="167" width="110" height="12" uuid="4844a641-90e3-4b07-a192-07db9d688c47"/>
+				<textElement verticalAlignment="Middle">
+					<font size="8" isBold="false"/>
+				</textElement>
+				<text><![CDATA[Límite del Predio(Agua)]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="21" y="198" width="110" height="12" uuid="8a4483fd-c03c-441f-8474-63fa4aec033a"/>
+				<textElement verticalAlignment="Middle">
+					<font size="8" isBold="false"/>
+				</textElement>
+				<text><![CDATA[Frontera del Predio(Agua)]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="111" y="210" width="20" height="12" uuid="9ebe79f5-8104-4d75-ac43-eb64341ef3db"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<text><![CDATA[Mts.]]></text>
+			</staticText>
+			<textField pattern="###0.00" isBlankWhenNull="true">
+				<reportElement x="22" y="210" width="89" height="12" uuid="c6d0773d-049e-44fc-97e1-3463c254f41c"/>
+				<box leftPadding="3">
+					<pen lineWidth="0.5"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{ubicacion_frontera_agua}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="165" y="167" width="110" height="12" uuid="ecee5eb6-2e9b-4cb1-937d-ca9ad971a834"/>
+				<textElement verticalAlignment="Middle">
+					<font size="8" isBold="false"/>
+				</textElement>
+				<text><![CDATA[Límite del Predio(Desagüe)]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="255" y="179" width="20" height="12" uuid="7d4c7350-b379-4ad1-b5ca-a1f35ef99742"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<text><![CDATA[Mts.]]></text>
+			</staticText>
+			<textField pattern="###0.00" isBlankWhenNull="true">
+				<reportElement x="166" y="210" width="89" height="12" uuid="f98ee339-5713-4c9d-ab77-ea4280c2d815"/>
+				<box leftPadding="3">
+					<pen lineWidth="0.5"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{ubicacion_frontera_desague}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="165" y="198" width="125" height="12" uuid="79a6272d-a703-4e9a-9c76-6bd508a5ff5c"/>
+				<textElement verticalAlignment="Middle">
+					<font size="8" isBold="false"/>
+				</textElement>
+				<text><![CDATA[Frontera del Predio(Desagüe)]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="255" y="210" width="20" height="12" uuid="fb4f0679-0f69-4937-8140-f3b1b4d81c3b"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<text><![CDATA[Mts.]]></text>
+			</staticText>
+			<textField pattern="###0.00" isBlankWhenNull="true">
+				<reportElement x="166" y="179" width="89" height="12" uuid="91810ce2-d1e9-46e1-85ed-9a567c95dbe9"/>
+				<box leftPadding="3">
+					<pen lineWidth="0.5"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{ubicacion_limite_desague}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="21" y="77" width="112" height="12" uuid="35bb2c2a-23cd-4ab6-86b1-717fb824a535"/>
+				<textElement verticalAlignment="Middle">
+					<font size="8" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Piscina]]></text>
+			</staticText>
+			<textField isBlankWhenNull="true">
+				<reportElement x="48" y="89" width="106" height="12" uuid="1ca8e3ec-c120-4a52-80cd-3d9c6d40b34b"/>
+				<box leftPadding="3">
+					<pen lineWidth="0.5"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{tipo_piscina}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="21" y="89" width="25" height="12" uuid="59519716-00ab-4790-9d9a-5239d8a880dc"/>
+				<box>
+					<pen lineWidth="0.5"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{id_tipo_piscina_t}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="42" y="33" width="25" height="12" uuid="2183a9a7-e31f-4508-88cf-3f6668e88bc4"/>
+				<box>
+					<pen lineWidth="0.5"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{si_tiene_pista}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="20" y="21" width="83" height="12" uuid="260e6159-2d51-4bfe-af19-bf0acea9dce5"/>
+				<textElement verticalAlignment="Middle">
+					<font size="8" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Pista]]></text>
+			</staticText>
+			<textField isBlankWhenNull="true">
+				<reportElement x="91" y="33" width="25" height="12" uuid="43eff84b-1d00-4cb1-8273-c89a974facbf"/>
+				<box leftPadding="0">
+					<pen lineWidth="0.5"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{no_tiene_pista}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="130" y="33" width="25" height="12" uuid="e4ba2e5f-baa0-4bb9-90e3-7c3ef758560c"/>
+				<box>
+					<pen lineWidth="0.5"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{id_material_pista_t}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="157" y="33" width="77" height="12" uuid="eb459cb4-a4e7-4035-b409-fc5681af0dbb"/>
+				<box leftPadding="3">
+					<pen lineWidth="0.5"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement verticalAlignment="Middle">
+					<font size="7"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{material_pista}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="130" y="21" width="104" height="12" uuid="b55b04b3-05b4-4394-a0c2-1d22b90250b3"/>
+				<textElement verticalAlignment="Middle">
+					<font size="8" isBold="false"/>
+				</textElement>
+				<text><![CDATA[Material Pista]]></text>
+			</staticText>
+			<textField isBlankWhenNull="true">
+				<reportElement x="130" y="61" width="25" height="12" uuid="d1399d72-2f97-48d2-89de-97f85795d8df"/>
+				<box>
+					<pen lineWidth="0.5"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{id_nivel_presion_t}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="157" y="61" width="77" height="12" uuid="6529b107-a4c1-4a9c-9f84-9992ab0cc86c"/>
+				<box leftPadding="3">
+					<pen lineWidth="0.5"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement verticalAlignment="Middle">
+					<font size="7"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{nivel_presion}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="130" y="49" width="104" height="12" uuid="867efad6-db4c-4b1e-83bc-2df4cc4174de"/>
+				<textElement verticalAlignment="Middle">
+					<font size="8" isBold="false"/>
+				</textElement>
+				<text><![CDATA[Nivel Presión]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="250" y="21" width="205" height="12" uuid="63e9096f-bf76-443b-b55a-5adba9985983"/>
+				<textElement verticalAlignment="Middle">
+					<font size="8" isBold="false"/>
+				</textElement>
+				<text><![CDATA[1. Conexión de Agua externa conectada al interior]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="22" y="33" width="20" height="12" uuid="b1787fb2-6f58-48e7-bd34-0866a624ac47"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8" isBold="false"/>
+				</textElement>
+				<text><![CDATA[Si]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="71" y="33" width="20" height="12" uuid="9e61d59c-bf87-4172-8e0d-760f232c06f1"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8" isBold="false"/>
+				</textElement>
+				<text><![CDATA[No]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="22" y="61" width="20" height="12" uuid="5300472f-ef1e-4e3c-ab4d-48e967ebba36"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8" isBold="false"/>
+				</textElement>
+				<text><![CDATA[Si]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="70" y="61" width="20" height="12" uuid="9ef3df67-46b6-4de4-8a4e-68b1981dce6b"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8" isBold="false"/>
+				</textElement>
+				<text><![CDATA[No]]></text>
+			</staticText>
+			<textField isBlankWhenNull="true">
+				<reportElement x="42" y="61" width="25" height="12" uuid="a666fad9-3645-4a0b-95ee-cfd12c7eff82"/>
+				<box>
+					<pen lineWidth="0.5"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{si_tiene_vereda}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="20" y="49" width="83" height="12" uuid="0b474fcd-218b-4913-a20a-80b3aa433a48"/>
+				<textElement verticalAlignment="Middle">
+					<font size="8" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Vereda]]></text>
+			</staticText>
+			<textField isBlankWhenNull="true">
+				<reportElement x="91" y="61" width="25" height="12" uuid="f2afabae-7174-4837-945e-c821d6f48de9"/>
+				<box leftPadding="0">
+					<pen lineWidth="0.5"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{no_tiene_vereda}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="455" y="21" width="20" height="12" uuid="eaf61059-86a9-45e8-99f4-62221936d773"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8" isBold="false"/>
+				</textElement>
+				<text><![CDATA[Si]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="500" y="21" width="20" height="12" uuid="a922f4a7-f273-4002-9410-c34b8121b9d4"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8" isBold="false"/>
+				</textElement>
+				<text><![CDATA[No]]></text>
+			</staticText>
+			<textField isBlankWhenNull="true">
+				<reportElement x="475" y="21" width="20" height="12" uuid="02b052a8-8577-4182-9cb6-519ef0b578af"/>
+				<box>
+					<pen lineWidth="0.5"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{si_conexion_agua_interior}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="520" y="21" width="20" height="12" uuid="3907ecc1-50be-42c7-a971-6aa62b1bf767"/>
+				<box leftPadding="0">
+					<pen lineWidth="0.5"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{no_conexion_agua_interior}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="520" y="40" width="20" height="12" uuid="7c28cfe5-340e-476d-9e7f-cd565784cb94"/>
+				<box leftPadding="0">
+					<pen lineWidth="0.5"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{no_conexion_desague_interior}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="500" y="40" width="20" height="12" uuid="965179e2-815d-4e77-a4f7-3e2f8d04b2cd"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8" isBold="false"/>
+				</textElement>
+				<text><![CDATA[No]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="455" y="40" width="20" height="12" uuid="20a193fc-6b34-4786-a815-720934a07796"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8" isBold="false"/>
+				</textElement>
+				<text><![CDATA[Si]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="250" y="40" width="205" height="12" uuid="2ce33af7-f4da-4080-a3b0-0fd6a62afebd"/>
+				<textElement verticalAlignment="Middle">
+					<font size="8" isBold="false"/>
+				</textElement>
+				<text><![CDATA[2. Conexión de Desagüe conectada al interior]]></text>
+			</staticText>
+			<textField isBlankWhenNull="true">
+				<reportElement x="475" y="40" width="20" height="12" uuid="e75fa4f2-574a-4b14-bb4f-cc89c8bbd63b"/>
+				<box>
+					<pen lineWidth="0.5"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{si_conexion_desague_interior}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="250" y="59" width="205" height="12" uuid="c3e34342-daf5-4320-a68a-545cdb3df5a2"/>
+				<textElement verticalAlignment="Middle">
+					<font size="8" isBold="false"/>
+				</textElement>
+				<text><![CDATA[3. La casa u hogar también sirve para negocio]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="500" y="59" width="20" height="12" uuid="3c46ce06-2cbb-4e6d-a19b-235f83ae3783"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8" isBold="false"/>
+				</textElement>
+				<text><![CDATA[No]]></text>
+			</staticText>
+			<textField isBlankWhenNull="true">
+				<reportElement x="520" y="59" width="20" height="12" uuid="773b71e7-7ebe-428a-af9d-294a1ace52b3"/>
+				<box leftPadding="0">
+					<pen lineWidth="0.5"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{no_casa_sirve_negocio}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="475" y="59" width="20" height="12" uuid="ed0cf064-b69c-42af-88de-8d5f2161a89f"/>
+				<box>
+					<pen lineWidth="0.5"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{si_casa_sirve_negocio}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="455" y="59" width="20" height="12" uuid="43d4bde8-55b8-4435-b9fa-81a92a664fed"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8" isBold="false"/>
+				</textElement>
+				<text><![CDATA[Si]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="250" y="78" width="205" height="12" uuid="8e51cc0e-36ff-47dc-8f9b-57d2bafeff36"/>
+				<textElement verticalAlignment="Middle">
+					<font size="8" isBold="false"/>
+				</textElement>
+				<text><![CDATA[4. Área donde esta el negocio tiene punto de agua]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="500" y="78" width="20" height="12" uuid="e57d8a8a-5117-4099-9cdf-01921874fd33"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8" isBold="false"/>
+				</textElement>
+				<text><![CDATA[No]]></text>
+			</staticText>
+			<textField isBlankWhenNull="true">
+				<reportElement x="520" y="78" width="20" height="12" uuid="c2b076f3-7f45-47fc-9f45-b2d24b85347e"/>
+				<box leftPadding="0">
+					<pen lineWidth="0.5"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{no_area_negocio_punto_agua}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="475" y="78" width="20" height="12" uuid="00d9cd4a-54cb-4de9-a7c9-c026d0d35d05"/>
+				<box>
+					<pen lineWidth="0.5"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{si_area_negocio_punto_agua}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="455" y="78" width="20" height="12" uuid="de470e58-03e1-4477-bcce-8d2ff8d0a8ff"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8" isBold="false"/>
+				</textElement>
+				<text><![CDATA[Si]]></text>
+			</staticText>
+			<staticText>
+				<reportElement stretchType="RelativeToTallestObject" x="165" y="228" width="110" height="25" uuid="2423c279-ea6d-45ec-9611-c2227c5f0453"/>
+				<textElement verticalAlignment="Middle">
+					<font size="8" isBold="false"/>
+				</textElement>
+				<text><![CDATA[Distancia de la Caja de Desagüe al Predio]]></text>
+			</staticText>
+			<staticText>
+				<reportElement stretchType="RelativeToTallestObject" x="21" y="228" width="109" height="25" uuid="ef7c0788-151d-4cad-b421-64c360fe5e58"/>
+				<textElement verticalAlignment="Middle">
+					<font size="8" isBold="false"/>
+				</textElement>
+				<text><![CDATA[Distancia de la Caja de Agua al Predio]]></text>
+			</staticText>
+			<textField pattern="###0.00" isBlankWhenNull="true">
+				<reportElement x="166" y="253" width="89" height="12" uuid="0d47f34c-5ada-4394-9483-165870182a82"/>
+				<box leftPadding="3">
+					<pen lineWidth="0.5"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{distancia_caja_desague_al_predio}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="255" y="253" width="20" height="12" uuid="3a6ef68b-0690-4a03-9154-5d8f96f518e1"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<text><![CDATA[Mts.]]></text>
+			</staticText>
+			<textField pattern="###0.00" isBlankWhenNull="true">
+				<reportElement x="22" y="253" width="89" height="12" uuid="439bdb58-c186-4788-b8d4-805cb003fe91"/>
+				<box leftPadding="3">
+					<pen lineWidth="0.5"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{distancia_caja_agua_al_predio}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="111" y="253" width="20" height="12" uuid="b4252759-058a-44c6-95eb-766db499d95f"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<text><![CDATA[Mts.]]></text>
+			</staticText>
+		</band>
+	</detail>
+	<summary>
+		<band height="68" splitType="Stretch">
+			<printWhenExpression><![CDATA[$F{flag_croquis}]]></printWhenExpression>
+			<subreport>
+				<reportElement x="0" y="0" width="554" height="68" uuid="6827a033-5771-40ed-91f5-badbcd8f062b"/>
+				<subreportParameter name="SUBREPORT_DIR">
+					<subreportParameterExpression><![CDATA[$P{SUBREPORT_DIR}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="num_inscripcion">
+					<subreportParameterExpression><![CDATA[$F{v_num_inscripcion}]]></subreportParameterExpression>
+				</subreportParameter>
+				<connectionExpression><![CDATA[$P{REPORT_CONNECTION}]]></connectionExpression>
+				<subreportExpression><![CDATA[$P{SUBREPORT_DIR} + "Rep_Cat_FichaCatrastalCuentaCorriente_Croquis.jasper"]]></subreportExpression>
+			</subreport>
+		</band>
+	</summary>
+</jasperReport>

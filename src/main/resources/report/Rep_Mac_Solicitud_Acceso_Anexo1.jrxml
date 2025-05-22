@@ -1,0 +1,147 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="report name" pageWidth="595" pageHeight="875" columnWidth="535" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="a94d8bac-7fda-4326-8836-7eb77293b131">
+	<property name="ireport.zoom" value="0.4240976183724851"/>
+	<property name="ireport.x" value="0"/>
+	<property name="ireport.y" value="0"/>
+	<parameter name="num_solicitud" class="java.lang.Long">
+		<defaultValueExpression><![CDATA[]]></defaultValueExpression>
+	</parameter>
+	<parameter name="SUBREPORT_DIR" class="java.lang.String"/>
+	<parameter name="operador" class="java.lang.String"/>
+	<queryString>
+		<![CDATA[select 1]]>
+	</queryString>
+	<field name="?column?" class="java.lang.Integer"/>
+	<title>
+		<band splitType="Stretch"/>
+	</title>
+	<columnHeader>
+		<band splitType="Stretch"/>
+	</columnHeader>
+	<summary>
+		<band height="629">
+			<textField>
+				<reportElement x="19" y="22" width="257" height="39" uuid="f6bb3835-10cc-47d3-abb2-60af6313e8af"/>
+				<box leftPadding="3">
+					<pen lineWidth="1.0"/>
+					<topPen lineWidth="1.0"/>
+					<leftPen lineWidth="1.0"/>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="1.0"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="10" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Obligaciones y Prohibiciones del Titular de la Conexión y Usuario"]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="19" y="61" width="257" height="20" uuid="88b4c992-de9b-4080-8b57-8831715a73b8"/>
+				<box leftPadding="3">
+					<pen lineWidth="1.0"/>
+					<topPen lineWidth="1.0"/>
+					<leftPen lineWidth="1.0"/>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="1.0"/>
+				</box>
+				<textElement verticalAlignment="Middle">
+					<font size="10" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Obligaciones]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="276" y="22" width="259" height="39" uuid="6cb79c08-577b-4368-a8b4-dbdb42fa73c5"/>
+				<box leftPadding="3">
+					<pen lineWidth="1.0"/>
+					<topPen lineWidth="1.0"/>
+					<leftPen lineWidth="1.0"/>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="1.0"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="10" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Derechos del Titular de la Conexión y Usuarios"]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="276" y="61" width="259" height="20" uuid="6171466e-5602-42a5-b627-e9197d726372"/>
+				<box leftPadding="3">
+					<pen lineWidth="1.0"/>
+					<topPen lineWidth="1.0"/>
+					<leftPen lineWidth="1.0"/>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="1.0"/>
+				</box>
+				<textElement verticalAlignment="Middle">
+					<font size="10" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Derechos]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="19" y="81" width="257" height="548" uuid="32f65aef-06dc-4441-bc58-f216b621ce2b"/>
+				<box topPadding="3" leftPadding="3" bottomPadding="3" rightPadding="3">
+					<pen lineWidth="1.0"/>
+					<topPen lineWidth="1.0"/>
+					<leftPen lineWidth="1.0"/>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="1.0"/>
+				</box>
+				<textElement textAlignment="Justified" markup="html">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Celebrar con la EMPRESA PRESTADORA el Contrato de Prestación de Servicios de saneamiento.<br>"+
+"Pagar oportunamente la tarifa por los servicios de saneamiento prestados, de acuerdo a la normativa de la materia.<br>"+
+"Hacer uso adecuado de los servicios de saneamiento, sin dañar la infraestructura correspondiente.<br>"+
+"Permitir la instalación de medidores, la Verificación Posterior como parte del mantenimiento y su correspondiente lectura o su reemplazo caso sea necesario.\n"+
+"Poner en conocimiento de la   EMPRESA   PRESTADORA, las averías o perturbaciones que pudieran afectar el Servicio.<br>"+ 
+"Comunicar a la EMPRESA PRESTADORA sobre cualquier cambio de uso del predio o variación en el número o tipo de unidades de uso atendidas por la conexión.\n"+
+"Utilizar agua suministrada y el servicio de alcantarillado para los contratados.<br>"+
+"Instalar equipos de reciclaje de agua en aquellas unidades que impliquen   un alto consumo   de agua tales como piscinas, frigoríficos, calderos u otras   que establezca la   normativa sectorial, entre otros y comunicarlo a la EMPRESA PRESTADORA.<br>"+
+"Seguir las instrucciones de LA EMPRESA PRESTADORA sobre el uso de los servicios en situaciones de emergencia.<br>"+
+"Asumir el costo del medidor de consumo, cuando corresponda, según lo establecido en las normas sectoriales y las que establezca la SUNASS.<br>"+
+"Proteger la infraestructura sanitaria interna.<br>"+
+"Cumplir con las disposiciones del Reglamento de Calidad de la Prestación de Servicios de saneamiento y en el Contrato de Prestación de Servicios de Saneamiento.<br>"+
+"Otras que señale la normativa vigente.<br><br>"+
+"<b>PROHIBICIONES</b>"+
+"<br><br>Vender agua potable.<br>"+
+"Manipular las redes exteriores de agua potable y alcantarillado.<br>"+
+"Manipular la caja de la conexión domiciliaria, el medidor y la caja de registro de la conexión de alcantarillado sanitario.<br>"+
+"Impedir las inspecciones que realice la EMPRESA PRESTADORA sobre la infraestructura de saneamiento.<br>"+
+"Conectarse clandestinamente a las redes del servicio o a las redes que no han sido previstas para distribución, o emplear cualquier mecanismo que extraiga directamente agua de las redes de distribución.<br>"+
+"Hacer derivaciones o comunicaciones de las tuberías de un inmueble a otro.<br>"+
+"Rehabilitar el servicio suspendido por la EMPRESA PRESTADORA.<br>"+
+"Arrojar en las redes de alcantarillado sanitario elementos que contravengan las normas de calidad de los efluentes.<br>"+
+"Obstruir, interrumpir o destruir tuberías o instalaciones comunes de agua y alcantarillado al interior o exterior de la conexión.<br>"+
+"Otras que establezca la normativa. "]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="276" y="81" width="259" height="548" uuid="9f19b539-5254-43aa-aa30-d6dc58faa888"/>
+				<box topPadding="3" leftPadding="3" bottomPadding="3" rightPadding="3">
+					<pen lineWidth="1.0"/>
+					<topPen lineWidth="1.0"/>
+					<leftPen lineWidth="1.0"/>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="1.0"/>
+				</box>
+				<textElement textAlignment="Justified">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Recibir el Certificado de Verificación Inicial que señale que el medidor se encuentra operativo, cuando se le instale un medidor. \n"+
+"Si se le viene facturando por asignación de consumo o se le retira él medidor por más de 12 meses, al instalar el medidor se aplicará un régimen de gradualidad para la facturación.\n"+
+"Recibir el comprobante de pago en su domicilio o por medio electrónico, por lo menos diez (10) días antes del vencimiento.\n"+
+"Recibir la prestación de los   servicios de saneamiento conforme a to establecido en el Contrato de Prestación de Servicios de saneamiento, así como en las condiciones y niveles de calidad establecidos en la normativa vigente.\n"+
+"Ser atendidos por problemas operativos dentro de los plazos por la normativa vigente.\n"+
+"Recibir aviso oportuno de las interrupciones del servicio, así como de las precauciones que debe tomar en los casos de emergencia, caso fortuito o de fuerza   mayor, a través de los medios de comunicación idóneos para cada localidad.\n"+
+"Recibir información de manera permanente sobre la normativa relacionada con los servicios de saneamiento, la regulación económica y otros que afecten o modifiquen sus derechos o la calidad del servicio que recibe.\n"+
+"Recibir información detallada sobre las condiciones en que recibe el servicio a fin de permitir el ejercicio de sus derechos como usuario.\n"+
+"Presentar reclamos ante la autoridad competente sobre la prestación de los servicios brindados (calidad del servicio o facturación), sin estar obligado al pago previo del recibo, cuando dichos   reclamos tengan relación directa con el monto reclamado.\n"+
+"Cuando se traté de un problema de alcance general, que afecta a un sector de la población, tiene derecho a solicitar a la SUNASS la investigación correspondiente.\n"+
+"Solicitar el cierre de los servicios con la debida anticipación.\n"+
+"Solicitar orientación a la EMPRESA PRESTADORA en el uso racional del agua o el mantenimiento adecuado de sus instalaciones internas.\n"+
+"Percibir compensación económica como indemnización por los daños y perjuicios que pudiera ocasionar la EMPRESA PRESTADORA a su propiedad por negligencia comprobada de ésta, de acuerdo con la normativa de la materia.\n"+
+"Acceder al expediente del reclamo y a los documentos sobre la conexión que obren en el poder de la EMPRESA PRESTADORA. Así como solicitar copia dé dichos documentos, previo pago de la tasa establecida.\n"+
+"Otros que señale la normativa vigente. "
+]]></textFieldExpression>
+			</textField>
+		</band>
+	</summary>
+</jasperReport>

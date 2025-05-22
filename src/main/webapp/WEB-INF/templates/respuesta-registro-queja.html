@@ -1,0 +1,26 @@
+<html>
+    <head>
+        <link rel="shortcut icon" href="https://www.epsgrau.pe/webpage/common/img/logo.ico" type="image/x-icon"></link>
+        <meta http-equiv="content-type" content="text/html; charset=utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1"></meta>
+        <title>REGISTRO QUEJA</title>
+       <style>
+            .container{color:#666; width: 500px; margin: 0 auto; text-align: center;}
+            body{margin: 0; font-family: Helvetica, Arial, Sans-serif;}
+            h2{margin:0; color: #254181;}
+            a{text-decoration:none; color: #254181;}
+            .img-responsive{ width:100%;}            
+            .btn-link-2{ padding: 20px; color: white; font-size: 16px; background: rgb(1, 67, 127); text-decoration: none; border-radius: 5px; moz-box-shadow: 0 4px 4px rgba(0, 0, 0, 0.4); -webkit-box-shadow: 0 4px 4px rgba(0, 0, 0, 0.4); box-shadow: 0 4px 4px rgba(0, 0, 0, 0.4);}            
+        </style>
+    </head>
+    <body>
+        <div class="container">            
+            <img src="https://www.epsgrau.pe/webpage/controlador/archivos/19865.png" alt="EPS-GRAU"></img>            
+            <h2 class="" th:text="${MENSAJE}"></h2>
+            <h4 th:if="${SUB_MENSAJE!=null}"  class="" th:text="${SUB_MENSAJE}"></h4>
+            <br></br>
+            <a th:if="${OTRA_QUEJA_BTN}" href="https://sisgeco.epsgrau.pe/sisgeco-ws/queja/formulario" class="btn-link-2">REALIZAR UN NUEVO REGISTRO DE QUEJA</a>
+            <!--<a th:if="${OTRA_SOLICITUD_CONVENIO_BTN}" href="http://localhost:8080/sisgeco-ws/queja/formulario" class="btn-link-2">REALIZAR UN NUEVO REGISTRO DE QUEJA</a>-->
+        </div>
+    </body>
+</html>

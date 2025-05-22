@@ -1,0 +1,472 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="rep_mac_historico_facturacion_reclamante" pageWidth="595" pageHeight="842" whenNoDataType="AllSectionsNoDetail" columnWidth="555" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20">
+	<property name="ireport.zoom" value="1.1269722013523666"/>
+	<property name="ireport.x" value="0"/>
+	<property name="ireport.y" value="0"/>
+	<parameter name="SUBREPORT_DIR" class="java.lang.String">
+		<defaultValueExpression><![CDATA[""]]></defaultValueExpression>
+	</parameter>
+	<parameter name="idCorrReclamo" class="java.lang.Long">
+		<defaultValueExpression><![CDATA[Long.valueOf(14)]]></defaultValueExpression>
+	</parameter>
+	<queryString>
+		<![CDATA[SELECT * FROM v_rep_mac_resumen_historico_facturacion_reclamante WHERE id_corr_reclamo = $P{idCorrReclamo}]]>
+	</queryString>
+	<field name="id_corr_reclamo" class="java.lang.Long"/>
+	<field name="anio" class="java.lang.Integer"/>
+	<field name="num_inscripcion" class="java.lang.Long"/>
+	<field name="id_tipo_suministro_t" class="java.lang.String"/>
+	<field name="desc_tipo_suministro_t" class="java.lang.String"/>
+	<field name="categorias" class="java.lang.String"/>
+	<field name="num_unidades" class="java.lang.Integer"/>
+	<field name="id_provincia" class="java.lang.Integer"/>
+	<field name="id_distrito" class="java.lang.Integer"/>
+	<field name="id_sector" class="java.lang.Integer"/>
+	<field name="frec_serv" class="java.lang.Integer"/>
+	<field name="continuidad" class="java.lang.Integer"/>
+	<title>
+		<band height="786" splitType="Stretch">
+			<rectangle radius="5">
+				<reportElement x="0" y="477" width="555" height="247"/>
+			</rectangle>
+			<staticText>
+				<reportElement key="staticText-3" x="0" y="60" width="71" height="11"/>
+				<textElement>
+					<font size="6"/>
+				</textElement>
+				<text><![CDATA[RUC : 20102762925]]></text>
+			</staticText>
+			<image>
+				<reportElement key="image-1" x="0" y="0" width="71" height="32"/>
+				<imageExpression class="java.lang.String"><![CDATA[$P{SUBREPORT_DIR}+"logoeps.jpg"]]></imageExpression>
+			</image>
+			<staticText>
+				<reportElement key="staticText-2" x="0" y="33" width="71" height="15"/>
+				<textElement>
+					<font size="6"/>
+				</textElement>
+				<text><![CDATA[Esq. Arena Zelaya S/N Urb. Santa Ana - Piura]]></text>
+			</staticText>
+			<line>
+				<reportElement x="479" y="289" width="1" height="162"/>
+			</line>
+			<textField>
+				<reportElement x="62" y="20" width="503" height="20"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="12" isBold="true"/>
+				</textElement>
+				<textFieldExpression class="java.lang.String"><![CDATA["RESUMEN HISTORICO DE LA FACTURACIÓN DEL RECLAMANTE"]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="278" y="62" width="101" height="20"/>
+				<textElement verticalAlignment="Middle"/>
+				<text><![CDATA[Código de Reclamo]]></text>
+			</staticText>
+			<textField isBlankWhenNull="false">
+				<reportElement x="382" y="62" width="162" height="20" backcolor="#FFFFFF"/>
+				<box>
+					<pen lineWidth="1.0"/>
+					<topPen lineWidth="1.0"/>
+					<leftPen lineWidth="1.0"/>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="1.0"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font isUnderline="false"/>
+				</textElement>
+				<textFieldExpression class="java.lang.String"><![CDATA[String.format("%08d", $P{idCorrReclamo})+" - "+$F{anio}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="25" y="98" width="101" height="20"/>
+				<textElement verticalAlignment="Middle"/>
+				<text><![CDATA[Categoría Tarifaria]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="24" y="128" width="136" height="20"/>
+				<textElement verticalAlignment="Middle"/>
+				<text><![CDATA[Número de Unidades Uso]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="24" y="163" width="102" height="20"/>
+				<textElement verticalAlignment="Middle"/>
+				<text><![CDATA[TIPO DE PREDIO]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="24" y="194" width="166" height="20"/>
+				<textElement verticalAlignment="Middle"/>
+				<text><![CDATA[DATOS DE ABASTECIMIENTO]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="25" y="234" width="100" height="20"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="10"/>
+				</textElement>
+				<text><![CDATA[Código del Sector]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="172" y="214" width="60" height="40"/>
+				<textElement verticalAlignment="Top"/>
+				<text><![CDATA[Frecuencia del Servicio]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="356" y="214" width="66" height="20"/>
+				<textElement verticalAlignment="Middle"/>
+				<text><![CDATA[Continuidad]]></text>
+			</staticText>
+			<textField isBlankWhenNull="true">
+				<reportElement x="239" y="214" width="20" height="20"/>
+				<box rightPadding="0">
+					<pen lineWidth="0.5"/>
+					<topPen lineWidth="1.0" lineStyle="Solid"/>
+					<leftPen lineWidth="1.0" lineStyle="Solid"/>
+					<bottomPen lineWidth="1.0" lineStyle="Solid"/>
+					<rightPen lineWidth="1.0" lineStyle="Solid"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle"/>
+				<textFieldExpression class="java.lang.String"><![CDATA[($F{frec_serv}==1)?"X":""]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="239" y="234" width="20" height="20"/>
+				<box rightPadding="0">
+					<pen lineWidth="0.5"/>
+					<topPen lineWidth="1.0" lineStyle="Solid"/>
+					<leftPen lineWidth="1.0" lineStyle="Solid"/>
+					<bottomPen lineWidth="1.0" lineStyle="Solid"/>
+					<rightPen lineWidth="1.0" lineStyle="Solid"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle"/>
+				<textFieldExpression class="java.lang.String"><![CDATA[($F{frec_serv}==2)?"X":""]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="259" y="234" width="60" height="20"/>
+				<box leftPadding="2">
+					<topPen lineWidth="1.0"/>
+					<leftPen lineWidth="1.0"/>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="1.0"/>
+				</box>
+				<textElement verticalAlignment="Middle" markup="none"/>
+				<text><![CDATA[No Diario]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="259" y="214" width="60" height="20"/>
+				<box leftPadding="2">
+					<topPen lineWidth="1.0"/>
+					<leftPen lineWidth="1.0"/>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="1.0"/>
+				</box>
+				<textElement verticalAlignment="Middle" markup="none"/>
+				<text><![CDATA[Diario]]></text>
+			</staticText>
+			<textField isBlankWhenNull="true">
+				<reportElement x="435" y="214" width="20" height="20"/>
+				<box>
+					<pen lineWidth="1.0"/>
+					<topPen lineWidth="1.0"/>
+					<leftPen lineWidth="1.0"/>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="1.0"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle"/>
+				<textFieldExpression class="java.lang.String"><![CDATA[($F{continuidad}==1)?"X":""]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="455" y="214" width="60" height="20"/>
+				<box leftPadding="2" rightPadding="0">
+					<topPen lineWidth="1.0"/>
+					<leftPen lineWidth="1.0"/>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="1.0"/>
+				</box>
+				<textElement verticalAlignment="Middle" markup="none"/>
+				<text><![CDATA[24Horas]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="455" y="234" width="60" height="20"/>
+				<box leftPadding="2" rightPadding="0">
+					<topPen lineWidth="1.0"/>
+					<leftPen lineWidth="1.0"/>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="1.0"/>
+				</box>
+				<textElement verticalAlignment="Middle" markup="none"/>
+				<text><![CDATA[<24Horas]]></text>
+			</staticText>
+			<textField isBlankWhenNull="true">
+				<reportElement x="435" y="234" width="20" height="20"/>
+				<box>
+					<pen lineWidth="1.0"/>
+					<topPen lineWidth="1.0"/>
+					<leftPen lineWidth="1.0"/>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="1.0"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle"/>
+				<textFieldExpression class="java.lang.String"><![CDATA[($F{continuidad}==2)?"X":""]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="25" y="214" width="100" height="20">
+					<printWhenExpression><![CDATA[$F{id_corr_reclamo}!= null]]></printWhenExpression>
+				</reportElement>
+				<box>
+					<pen lineWidth="0.0"/>
+					<topPen lineWidth="0.0"/>
+					<leftPen lineWidth="0.0"/>
+					<bottomPen lineWidth="0.0"/>
+					<rightPen lineWidth="0.0"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle"/>
+				<textFieldExpression class="java.lang.String"><![CDATA[$F{id_provincia}
++"-"+
+$F{id_distrito}
++"-"+
+$F{id_sector}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="11" y="269" width="166" height="20"/>
+				<textElement verticalAlignment="Middle"/>
+				<text><![CDATA[DATOS DE FACTURACIÓN]]></text>
+			</staticText>
+			<rectangle radius="5">
+				<reportElement x="0" y="289" width="555" height="162"/>
+				<graphicElement>
+					<pen lineWidth="1.0"/>
+				</graphicElement>
+			</rectangle>
+			<staticText>
+				<reportElement x="11" y="456" width="264" height="20"/>
+				<textElement verticalAlignment="Middle"/>
+				<text><![CDATA[INFORMACIÓN DE LOS ÚLTIMOS DOCE MESES]]></text>
+			</staticText>
+			<rectangle>
+				<reportElement mode="Transparent" x="25" y="214" width="100" height="20"/>
+			</rectangle>
+			<textField>
+				<reportElement mode="Opaque" x="0" y="46" width="555" height="14" isPrintWhenDetailOverflows="true" forecolor="#FF0000" backcolor="#FFFFFF">
+					<printWhenExpression><![CDATA[$F{id_corr_reclamo}==null]]></printWhenExpression>
+				</reportElement>
+				<textElement textAlignment="Center">
+					<font isBold="true"/>
+				</textElement>
+				<textFieldExpression class="java.lang.String"><![CDATA["SU BUSQUEDA NO DEVUELVE RESULTADOS"]]></textFieldExpression>
+			</textField>
+			<line>
+				<reportElement x="49" y="289" width="1" height="162"/>
+			</line>
+			<line>
+				<reportElement x="102" y="289" width="1" height="162"/>
+			</line>
+			<line>
+				<reportElement x="169" y="289" width="1" height="162"/>
+			</line>
+			<line>
+				<reportElement x="272" y="289" width="1" height="162"/>
+			</line>
+			<line>
+				<reportElement x="339" y="289" width="1" height="162"/>
+			</line>
+			<line>
+				<reportElement x="410" y="289" width="1" height="162"/>
+			</line>
+			<line>
+				<reportElement x="498" y="289" width="1" height="162"/>
+			</line>
+			<textField isBlankWhenNull="true">
+				<reportElement x="248" y="128" width="296" height="20"/>
+				<box>
+					<pen lineWidth="1.0"/>
+					<topPen lineWidth="1.0"/>
+					<leftPen lineWidth="1.0"/>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="1.0"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle"/>
+				<textFieldExpression class="java.lang.Integer"><![CDATA[$F{num_unidades}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="248" y="98" width="296" height="20"/>
+				<box>
+					<pen lineWidth="1.0"/>
+					<topPen lineWidth="1.0"/>
+					<leftPen lineWidth="1.0"/>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="1.0"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle"/>
+				<textFieldExpression class="java.lang.String"><![CDATA[$F{categorias}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="247" y="0" width="94" height="20"/>
+				<textElement>
+					<font fontName="SansSerif" size="12" isBold="true"/>
+				</textElement>
+				<text><![CDATA[FORMATO 3 ]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="247" y="167" width="82" height="15"/>
+				<textElement/>
+				<text><![CDATA[A. Unifamiliar]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="408" y="169" width="88" height="14"/>
+				<textElement/>
+				<text><![CDATA[B. Multifamiliar]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="329" y="166" width="39" height="17"/>
+				<box>
+					<pen lineWidth="1.0"/>
+					<topPen lineWidth="1.0"/>
+					<leftPen lineWidth="1.0"/>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="1.0"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle"/>
+				<textFieldExpression class="java.lang.String"><![CDATA[($F{id_tipo_suministro_t}.equals("1"))?"X":""]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="494" y="167" width="39" height="16"/>
+				<box>
+					<pen lineWidth="1.0"/>
+					<topPen lineWidth="1.0"/>
+					<leftPen lineWidth="1.0"/>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="1.0"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle"/>
+				<textFieldExpression class="java.lang.String"><![CDATA[(!$F{id_tipo_suministro_t}.equals("1"))?"X":""]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="0" y="721" width="243" height="14">
+					<printWhenExpression><![CDATA[false]]></printWhenExpression>
+				</reportElement>
+				<textElement/>
+				<textFieldExpression class="java.lang.String"><![CDATA["Piura, "+(new SimpleDateFormat("EEEE dd 'de' MMMM 'de' yyyy",new Locale("ES")).format(new Date()))]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="373" y="723" width="182" height="12">
+					<printWhenExpression><![CDATA[false]]></printWhenExpression>
+				</reportElement>
+				<textElement/>
+				<text><![CDATA[DNI N°:___________________]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="245" y="721" width="39" height="12">
+					<printWhenExpression><![CDATA[false]]></printWhenExpression>
+				</reportElement>
+				<textElement/>
+				<text><![CDATA[Firma]]></text>
+			</staticText>
+			<line>
+				<reportElement x="243" y="734" width="142" height="1">
+					<printWhenExpression><![CDATA[false]]></printWhenExpression>
+				</reportElement>
+				<graphicElement>
+					<pen lineWidth="0.75" lineStyle="Dashed"/>
+				</graphicElement>
+			</line>
+			<subreport>
+				<reportElement x="0" y="289" width="555" height="162"/>
+				<subreportParameter name="SUBREPORT_DIR">
+					<subreportParameterExpression><![CDATA[$P{SUBREPORT_DIR}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="id_corr_reclamo">
+					<subreportParameterExpression><![CDATA[$F{id_corr_reclamo}]]></subreportParameterExpression>
+				</subreportParameter>
+				<connectionExpression><![CDATA[$P{REPORT_CONNECTION}]]></connectionExpression>
+				<subreportExpression class="java.lang.String"><![CDATA[$P{SUBREPORT_DIR} + "rep_mac_historico_facturacion_reclamante_datos_facturacion.jasper"]]></subreportExpression>
+			</subreport>
+			<rectangle>
+				<reportElement mode="Transparent" x="11" y="87" width="533" height="69"/>
+			</rectangle>
+			<rectangle>
+				<reportElement mode="Transparent" x="11" y="156" width="533" height="34"/>
+			</rectangle>
+			<rectangle>
+				<reportElement mode="Transparent" x="11" y="190" width="533" height="74"/>
+			</rectangle>
+			<rectangle>
+				<reportElement mode="Transparent" x="25" y="234" width="100" height="20"/>
+			</rectangle>
+			<subreport>
+				<reportElement x="0" y="476" width="555" height="247"/>
+				<subreportParameter name="SUBREPORT_DIR">
+					<subreportParameterExpression><![CDATA[$P{SUBREPORT_DIR}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="id_corr_reclamo">
+					<subreportParameterExpression><![CDATA[$F{id_corr_reclamo}]]></subreportParameterExpression>
+				</subreportParameter>
+				<connectionExpression><![CDATA[$P{REPORT_CONNECTION}]]></connectionExpression>
+				<subreportExpression class="java.lang.String"><![CDATA[$P{SUBREPORT_DIR} + "rep_mac_historico_facturacion_reclamante_informacion.jasper"]]></subreportExpression>
+			</subreport>
+			<line>
+				<reportElement x="21" y="477" width="1" height="247"/>
+			</line>
+			<line>
+				<reportElement x="64" y="477" width="1" height="247"/>
+			</line>
+			<line>
+				<reportElement x="113" y="477" width="1" height="247"/>
+			</line>
+			<line>
+				<reportElement x="175" y="477" width="1" height="247"/>
+			</line>
+			<line>
+				<reportElement x="237" y="477" width="1" height="247"/>
+			</line>
+			<line>
+				<reportElement x="334" y="477" width="1" height="247"/>
+			</line>
+			<line>
+				<reportElement x="385" y="477" width="1" height="247"/>
+			</line>
+			<line>
+				<reportElement x="435" y="477" width="1" height="247"/>
+			</line>
+			<line>
+				<reportElement x="496" y="477" width="1" height="247"/>
+			</line>
+			<staticText>
+				<reportElement x="35" y="765" width="261" height="20"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="9" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Nombre, Firma y DNI del responsable de la EPS]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="352" y="741" width="181" height="25"/>
+				<box>
+					<topPen lineWidth="1.0"/>
+					<leftPen lineWidth="1.0"/>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="1.0"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="9" isBold="false"/>
+				</textElement>
+				<textFieldExpression class="java.lang.String"><![CDATA[""]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="35" y="741" width="261" height="25"/>
+				<box>
+					<topPen lineWidth="1.0"/>
+					<leftPen lineWidth="1.0"/>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="1.0"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="9" isBold="false"/>
+				</textElement>
+				<textFieldExpression class="java.lang.String"><![CDATA[""]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="352" y="765" width="181" height="20"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="9" isBold="true"/>
+				</textElement>
+				<text><![CDATA[día/mes/año]]></text>
+			</staticText>
+		</band>
+	</title>
+</jasperReport>

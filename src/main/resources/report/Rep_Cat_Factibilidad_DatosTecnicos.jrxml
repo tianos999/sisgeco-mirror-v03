@@ -1,0 +1,1046 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="Rep_Cat_DatosCampo_TipoPredio" pageWidth="612" pageHeight="792" columnWidth="612" leftMargin="0" rightMargin="0" topMargin="0" bottomMargin="7" uuid="91601832-014f-4b3a-a972-d39925714914">
+	<property name="ireport.zoom" value="1.0245201830476072"/>
+	<property name="ireport.x" value="0"/>
+	<property name="ireport.y" value="9"/>
+	<parameter name="SUBREPORT_DIR" class="java.lang.String"/>
+	<parameter name="num_factibilidad" class="java.lang.Long">
+		<defaultValueExpression><![CDATA[(long)110]]></defaultValueExpression>
+	</parameter>
+	<queryString>
+		<![CDATA[SELECT * FROM tb_factibilidad_datos_tecnicos WHERE num_factibilidad = $P{num_factibilidad};]]>
+	</queryString>
+	<field name="num_factibilidad" class="java.lang.Long"/>
+	<field name="agua_tipo_pavimento_asfaltico" class="java.math.BigDecimal"/>
+	<field name="agua_tipo_pavimento_concreto" class="java.math.BigDecimal"/>
+	<field name="agua_tipo_pavimento_mixto" class="java.math.BigDecimal"/>
+	<field name="agua_tipo_pavimento_vereda_concreto" class="java.math.BigDecimal"/>
+	<field name="agua_tipo_pavimento_sardinel" class="java.math.BigDecimal"/>
+	<field name="agua_tipo_terreno_normal_longitud" class="java.math.BigDecimal"/>
+	<field name="agua_tipo_terreno_normal_ancho" class="java.math.BigDecimal"/>
+	<field name="agua_tipo_terreno_normal_altura" class="java.math.BigDecimal"/>
+	<field name="agua_tipo_terreno_rocoso_longitud" class="java.math.BigDecimal"/>
+	<field name="agua_tipo_terreno_rocoso_ancho" class="java.math.BigDecimal"/>
+	<field name="agua_tipo_terreno_rocoso_altura" class="java.math.BigDecimal"/>
+	<field name="agua_tipo_terreno_semirocoso_longitud" class="java.math.BigDecimal"/>
+	<field name="agua_tipo_terreno_semirocoso_ancho" class="java.math.BigDecimal"/>
+	<field name="agua_tipo_terreno_semirocoso_altura" class="java.math.BigDecimal"/>
+	<field name="agua_movimiento_tierra_excavacion_refine" class="java.math.BigDecimal"/>
+	<field name="agua_movimiento_tierra_cama_relleno_compactacion" class="java.math.BigDecimal"/>
+	<field name="agua_movimiento_tierra_eliminacion_desmonte" class="java.math.BigDecimal"/>
+	<field name="desague_tipo_pavimento_asfaltico" class="java.math.BigDecimal"/>
+	<field name="desague_tipo_pavimento_concreto" class="java.math.BigDecimal"/>
+	<field name="desague_tipo_pavimento_mixto" class="java.math.BigDecimal"/>
+	<field name="desague_tipo_pavimento_vereda_concreto" class="java.math.BigDecimal"/>
+	<field name="desague_tipo_pavimento_sardinel" class="java.math.BigDecimal"/>
+	<field name="desague_tipo_terreno_normal_longitud" class="java.math.BigDecimal"/>
+	<field name="desague_tipo_terreno_normal_ancho" class="java.math.BigDecimal"/>
+	<field name="desague_tipo_terreno_normal_altura" class="java.math.BigDecimal"/>
+	<field name="desague_tipo_terreno_rocoso_longitud" class="java.math.BigDecimal"/>
+	<field name="desague_tipo_terreno_rocoso_ancho" class="java.math.BigDecimal"/>
+	<field name="desague_tipo_terreno_rocoso_altura" class="java.math.BigDecimal"/>
+	<field name="desague_tipo_terreno_semirocoso_longitud" class="java.math.BigDecimal"/>
+	<field name="desague_tipo_terreno_semirocoso_ancho" class="java.math.BigDecimal"/>
+	<field name="desague_tipo_terreno_semirocoso_altura" class="java.math.BigDecimal"/>
+	<field name="desague_movimiento_tierra_excavacion_refine" class="java.math.BigDecimal"/>
+	<field name="desague_movimiento_tierra_cama_relleno_compactacion" class="java.math.BigDecimal"/>
+	<field name="desague_movimiento_tierra_eliminacion_desmonte" class="java.math.BigDecimal"/>
+	<field name="agua_tipo_pavimento_bloquetas" class="java.math.BigDecimal"/>
+	<field name="desague_tipo_pavimento_bloquetas" class="java.math.BigDecimal"/>
+	<pageHeader>
+		<band/>
+	</pageHeader>
+	<columnHeader>
+		<band splitType="Stretch"/>
+	</columnHeader>
+	<detail>
+		<band height="170">
+			<staticText>
+				<reportElement mode="Opaque" x="37" y="37" width="250" height="15" backcolor="#CCCCCC" uuid="66dbaa0e-31a9-40a0-b673-999c0d58d5c6"/>
+				<box leftPadding="5">
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="9" isBold="false"/>
+				</textElement>
+				<text><![CDATA[AGUA POTABLE]]></text>
+			</staticText>
+			<staticText>
+				<reportElement mode="Opaque" x="37" y="52" width="205" height="15" backcolor="#CCCCCC" uuid="d3ae557e-fd7e-4586-95cb-2784359e6fc4"/>
+				<box leftPadding="5">
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="9" isBold="false"/>
+				</textElement>
+				<text><![CDATA[TIPO DE PAVIMENTO]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="37" y="67" width="205" height="15" uuid="ca0fa742-2e3d-47e8-bd28-58a945e4d022"/>
+				<box leftPadding="5">
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="9" isBold="false"/>
+				</textElement>
+				<text><![CDATA[Asfáltico]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="37" y="18" width="321" height="15" uuid="bcdd4002-8140-4121-bc55-83d74e3c8212"/>
+				<textElement>
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[DATOS TÉCNICOS PARA LA FACTIBILIDAD DEL SERVICIO]]></text>
+			</staticText>
+			<staticText>
+				<reportElement mode="Opaque" x="287" y="37" width="250" height="15" backcolor="#CCCCCC" uuid="d25db4c2-afcf-4361-bbaa-1a46e9dafdfc"/>
+				<box leftPadding="5">
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="9" isBold="false"/>
+				</textElement>
+				<text><![CDATA[ALCANTARILLADO]]></text>
+			</staticText>
+			<staticText>
+				<reportElement mode="Opaque" x="287" y="52" width="205" height="15" backcolor="#CCCCCC" uuid="9ace72c3-b69a-41f1-92b8-90873b7963a4"/>
+				<box leftPadding="5">
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="9" isBold="false"/>
+				</textElement>
+				<text><![CDATA[TIPO DE PAVIMENTO]]></text>
+			</staticText>
+			<staticText>
+				<reportElement mode="Opaque" x="242" y="52" width="45" height="15" backcolor="#CCCCCC" uuid="f8689084-f250-45ad-8622-d4b98638bd13"/>
+				<box leftPadding="5">
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="9" isBold="false"/>
+				</textElement>
+				<text><![CDATA[M²]]></text>
+			</staticText>
+			<staticText>
+				<reportElement mode="Opaque" x="492" y="52" width="45" height="15" backcolor="#CCCCCC" uuid="1f50a078-27d3-4100-8335-2bfc9b9996f8"/>
+				<box leftPadding="5">
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="9" isBold="false"/>
+				</textElement>
+				<text><![CDATA[M²]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="37" y="82" width="205" height="15" uuid="36b09033-a50f-41d7-b287-505ec64d20f6"/>
+				<box leftPadding="5">
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="9" isBold="false"/>
+				</textElement>
+				<text><![CDATA[Concreto]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="37" y="97" width="205" height="15" uuid="1756ad34-dc36-4fdf-bdb9-6d3944d741c6"/>
+				<box leftPadding="5">
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="9" isBold="false"/>
+				</textElement>
+				<text><![CDATA[Mixto Asfalto en caliente y concreto]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="37" y="112" width="205" height="15" uuid="b798d98b-8f6c-4388-8397-ede7daf8a95c"/>
+				<box leftPadding="5">
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="9" isBold="false"/>
+				</textElement>
+				<text><![CDATA[Veredas de concreto]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="37" y="127" width="205" height="15" uuid="e71d96be-af12-47f9-94a2-10b713f55815"/>
+				<box leftPadding="5">
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="9" isBold="false"/>
+				</textElement>
+				<text><![CDATA[Sardinel]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="37" y="142" width="205" height="15" uuid="896b6089-5e1b-499c-bdf3-a67051f6b9a0"/>
+				<box leftPadding="5">
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="9" isBold="false"/>
+				</textElement>
+				<text><![CDATA[Bloquetas]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="287" y="112" width="205" height="15" uuid="e6210e5a-a43a-47ee-9cf9-27766b5e59e3"/>
+				<box leftPadding="5">
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="9" isBold="false"/>
+				</textElement>
+				<text><![CDATA[Veredas de concreto]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="287" y="82" width="205" height="15" uuid="b337d52b-326a-4eb7-8c7c-5dc5aa97ec64"/>
+				<box leftPadding="5">
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="9" isBold="false"/>
+				</textElement>
+				<text><![CDATA[Concreto]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="287" y="67" width="205" height="15" uuid="464695c0-e9d4-4eb2-88ed-97745da9eb9c"/>
+				<box leftPadding="5">
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="9" isBold="false"/>
+				</textElement>
+				<text><![CDATA[Asfáltico]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="287" y="127" width="205" height="15" uuid="20379b94-1e84-426d-9daa-b00b0da84435"/>
+				<box leftPadding="5">
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="9" isBold="false"/>
+				</textElement>
+				<text><![CDATA[Sardinel]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="287" y="97" width="205" height="15" uuid="5f9f6d9b-1606-4c98-a368-36199fff24f0"/>
+				<box leftPadding="5">
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="9" isBold="false"/>
+				</textElement>
+				<text><![CDATA[Mixto Asfalto en caliente y concreto]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="287" y="142" width="205" height="15" uuid="14d7563b-ac9c-44e8-94cb-102913c45388"/>
+				<box leftPadding="5">
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="9" isBold="false"/>
+				</textElement>
+				<text><![CDATA[Bloquetas]]></text>
+			</staticText>
+			<textField pattern="###0.00" isBlankWhenNull="true">
+				<reportElement x="242" y="67" width="45" height="15" uuid="4f6d6dab-45a3-4ee2-8cc8-76e94d8fa9e3"/>
+				<box>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[$F{agua_tipo_pavimento_asfaltico}]]></textFieldExpression>
+			</textField>
+			<textField pattern="###0.00" isBlankWhenNull="true">
+				<reportElement x="242" y="82" width="45" height="15" uuid="8ad0dd54-a4fe-407c-a456-eac62c28e3a6"/>
+				<box>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[$F{agua_tipo_pavimento_concreto}]]></textFieldExpression>
+			</textField>
+			<textField pattern="###0.00" isBlankWhenNull="true">
+				<reportElement x="242" y="97" width="45" height="15" uuid="a46bde81-f424-4e43-a69d-46eafc44f375"/>
+				<box>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[$F{agua_tipo_pavimento_mixto}]]></textFieldExpression>
+			</textField>
+			<textField pattern="###0.00" isBlankWhenNull="true">
+				<reportElement x="242" y="112" width="45" height="15" uuid="0fe82896-2001-4ce6-a5b4-12ef7c91026c"/>
+				<box>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[$F{agua_tipo_pavimento_vereda_concreto}]]></textFieldExpression>
+			</textField>
+			<textField pattern="###0.00" isBlankWhenNull="true">
+				<reportElement x="242" y="127" width="45" height="15" uuid="1d9aff00-177b-4918-a294-bb1cf23e1227"/>
+				<box>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[$F{agua_tipo_pavimento_sardinel}]]></textFieldExpression>
+			</textField>
+			<textField pattern="###0.00" isBlankWhenNull="true">
+				<reportElement x="242" y="142" width="45" height="15" uuid="d9be375d-4820-46d2-8372-abd26284aabe"/>
+				<box>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[$F{agua_tipo_pavimento_bloquetas}]]></textFieldExpression>
+			</textField>
+			<textField pattern="###0.00" isBlankWhenNull="true">
+				<reportElement x="492" y="82" width="45" height="15" uuid="255cf399-e2af-4054-912f-64572d80255a"/>
+				<box>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[$F{desague_tipo_pavimento_concreto}]]></textFieldExpression>
+			</textField>
+			<textField pattern="###0.00" isBlankWhenNull="true">
+				<reportElement x="492" y="112" width="45" height="15" uuid="935ba55d-5282-4da8-b7a9-c8ab20cff7e9"/>
+				<box>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[$F{desague_tipo_pavimento_vereda_concreto}]]></textFieldExpression>
+			</textField>
+			<textField pattern="###0.00" isBlankWhenNull="true">
+				<reportElement x="492" y="127" width="45" height="15" uuid="e5f79830-51ee-48ff-9d73-22d141221927"/>
+				<box>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[$F{desague_tipo_pavimento_sardinel}]]></textFieldExpression>
+			</textField>
+			<textField pattern="###0.00" isBlankWhenNull="true">
+				<reportElement x="492" y="97" width="45" height="15" uuid="48072ba1-4bbf-4cb3-b2e0-1c99adbf8c70"/>
+				<box>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[$F{desague_tipo_pavimento_mixto}]]></textFieldExpression>
+			</textField>
+			<textField pattern="###0.00" isBlankWhenNull="true">
+				<reportElement x="492" y="67" width="45" height="15" uuid="840c359f-e089-48e8-9935-00dd8aa70416"/>
+				<box>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[$F{desague_tipo_pavimento_asfaltico}]]></textFieldExpression>
+			</textField>
+			<textField pattern="###0.00" isBlankWhenNull="true">
+				<reportElement x="492" y="142" width="45" height="15" uuid="e92e8753-476c-4324-a4de-c8937096b10c"/>
+				<box>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[$F{desague_tipo_pavimento_bloquetas}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement mode="Opaque" x="0" y="0" width="571" height="15" backcolor="#DCDCDC" uuid="97fed993-6623-45eb-ba21-e5953ecacd62"/>
+				<box>
+					<topPen lineWidth="1.0"/>
+					<leftPen lineWidth="1.0"/>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="1.0"/>
+				</box>
+				<textElement verticalAlignment="Middle"/>
+				<text><![CDATA[  VII. DATOS TÉCNICOS]]></text>
+			</staticText>
+		</band>
+		<band height="73">
+			<staticText>
+				<reportElement x="37" y="30" width="100" height="15" uuid="75db5936-7a45-453d-a1e3-94bd5471235b"/>
+				<box leftPadding="5">
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="9" isBold="false"/>
+				</textElement>
+				<text><![CDATA[Rocoso]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="37" y="15" width="100" height="15" uuid="4675f7d4-71f4-4556-b584-d70fdaae28b3"/>
+				<box leftPadding="5">
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="9" isBold="false"/>
+				</textElement>
+				<text><![CDATA[Normal]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="287" y="15" width="100" height="15" uuid="66c67419-5e5d-4e35-89e9-88d4583de92a"/>
+				<box leftPadding="5">
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="9" isBold="false"/>
+				</textElement>
+				<text><![CDATA[Normal]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="287" y="30" width="100" height="15" uuid="eac1c14e-ca39-4ad0-903a-b59feeeb3856"/>
+				<box leftPadding="5">
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="9" isBold="false"/>
+				</textElement>
+				<text><![CDATA[Rocoso]]></text>
+			</staticText>
+			<textField pattern="###0.00" isBlankWhenNull="true">
+				<reportElement x="137" y="15" width="50" height="15" uuid="6fb8451e-f956-44ff-853b-2dfdcad14863"/>
+				<box>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[$F{agua_tipo_terreno_normal_longitud}]]></textFieldExpression>
+			</textField>
+			<textField pattern="###0.00" isBlankWhenNull="true">
+				<reportElement x="187" y="15" width="50" height="15" uuid="66c54ad0-1b41-48c9-8dd7-b7d7534b5f20"/>
+				<box>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[$F{agua_tipo_terreno_normal_ancho}]]></textFieldExpression>
+			</textField>
+			<textField pattern="###0.00" isBlankWhenNull="true">
+				<reportElement x="237" y="15" width="50" height="15" uuid="187457b7-c516-45db-b09c-af18d0b67935"/>
+				<box>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[$F{agua_tipo_terreno_normal_altura}]]></textFieldExpression>
+			</textField>
+			<textField pattern="###0.00" isBlankWhenNull="true">
+				<reportElement x="187" y="30" width="50" height="15" uuid="34c13a93-d59b-4a5a-88ac-eef5167b3788"/>
+				<box>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[$F{agua_tipo_terreno_rocoso_ancho}]]></textFieldExpression>
+			</textField>
+			<textField pattern="###0.00" isBlankWhenNull="true">
+				<reportElement x="237" y="30" width="50" height="15" uuid="3ee6aed1-d523-42f3-be53-6e3685fb1721"/>
+				<box>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[$F{agua_tipo_terreno_rocoso_altura}]]></textFieldExpression>
+			</textField>
+			<textField pattern="###0.00" isBlankWhenNull="true">
+				<reportElement x="137" y="30" width="50" height="15" uuid="6741a602-40a1-43ba-bf2f-f9a0b95ff61e"/>
+				<box>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[$F{agua_tipo_terreno_rocoso_longitud}]]></textFieldExpression>
+			</textField>
+			<textField pattern="###0.00" isBlankWhenNull="true">
+				<reportElement x="437" y="15" width="50" height="15" uuid="1d373cf8-2523-4b1e-b7d9-4972a12c6177"/>
+				<box>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[$F{desague_tipo_terreno_normal_ancho}]]></textFieldExpression>
+			</textField>
+			<textField pattern="###0.00" isBlankWhenNull="true">
+				<reportElement x="487" y="15" width="50" height="15" uuid="ad634955-0b04-4d8e-9c59-e36db84ca6d1"/>
+				<box>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[$F{desague_tipo_terreno_normal_altura}]]></textFieldExpression>
+			</textField>
+			<textField pattern="###0.00" isBlankWhenNull="true">
+				<reportElement x="437" y="30" width="50" height="15" uuid="33f9b1c8-73e0-42ea-9a64-71d6ddad5fb5"/>
+				<box>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[$F{desague_tipo_terreno_rocoso_ancho}]]></textFieldExpression>
+			</textField>
+			<textField pattern="###0.00" isBlankWhenNull="true">
+				<reportElement x="387" y="30" width="50" height="15" uuid="63c6576a-b367-4008-a7ef-e16efccacfc3"/>
+				<box>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[$F{desague_tipo_terreno_rocoso_longitud}]]></textFieldExpression>
+			</textField>
+			<textField pattern="###0.00" isBlankWhenNull="true">
+				<reportElement x="387" y="15" width="50" height="15" uuid="74bdcece-0f2d-4e4b-b1be-c190b5e43bd8"/>
+				<box>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[$F{desague_tipo_terreno_normal_longitud}]]></textFieldExpression>
+			</textField>
+			<textField pattern="###0.00" isBlankWhenNull="true">
+				<reportElement x="487" y="30" width="50" height="15" uuid="6cf6cd79-2a40-47b6-95f4-9d9358d5b33f"/>
+				<box>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[$F{desague_tipo_terreno_rocoso_altura}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="37" y="45" width="100" height="15" uuid="c7c505ce-3502-41b8-ae0a-500966bed45f"/>
+				<box leftPadding="5">
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="9" isBold="false"/>
+				</textElement>
+				<text><![CDATA[Semirocoso]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="287" y="45" width="100" height="15" uuid="fd27a801-cc03-4274-a92e-50bc9af46aac"/>
+				<box leftPadding="5">
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="9" isBold="false"/>
+				</textElement>
+				<text><![CDATA[Semirocoso]]></text>
+			</staticText>
+			<textField pattern="###0.00" isBlankWhenNull="true">
+				<reportElement x="187" y="45" width="50" height="15" uuid="19433fad-e1e5-4607-8e27-7708e394edb8"/>
+				<box>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[$F{agua_tipo_terreno_semirocoso_ancho}]]></textFieldExpression>
+			</textField>
+			<textField pattern="###0.00" isBlankWhenNull="true">
+				<reportElement x="137" y="45" width="50" height="15" uuid="9f8b1c4f-2230-4a73-9833-a6ce6aa1551c"/>
+				<box>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[$F{agua_tipo_terreno_semirocoso_longitud}]]></textFieldExpression>
+			</textField>
+			<textField pattern="###0.00" isBlankWhenNull="true">
+				<reportElement x="237" y="45" width="50" height="15" uuid="3d51f002-1847-431b-ab56-3f864c24aec5"/>
+				<box>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[$F{agua_tipo_terreno_semirocoso_altura}]]></textFieldExpression>
+			</textField>
+			<textField pattern="###0.00" isBlankWhenNull="true">
+				<reportElement x="387" y="45" width="50" height="15" uuid="00ff9a8b-0cd7-4597-b9db-1b4fc925732e"/>
+				<box>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[$F{desague_tipo_terreno_semirocoso_longitud}]]></textFieldExpression>
+			</textField>
+			<textField pattern="###0.00" isBlankWhenNull="true">
+				<reportElement x="487" y="45" width="50" height="15" uuid="cbe2ee21-190b-4448-b223-f67cd9dc0b82"/>
+				<box>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[$F{desague_tipo_terreno_semirocoso_altura}]]></textFieldExpression>
+			</textField>
+			<textField pattern="###0.00" isBlankWhenNull="true">
+				<reportElement x="437" y="45" width="50" height="15" uuid="770a6cb8-48c6-4e95-b795-c9412092b3f0"/>
+				<box>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[$F{desague_tipo_terreno_semirocoso_ancho}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement mode="Opaque" x="37" y="0" width="100" height="15" backcolor="#CCCCCC" uuid="e54eeaca-46c2-46f6-9d16-12234f7947ae"/>
+				<box leftPadding="0">
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="9" isBold="false"/>
+				</textElement>
+				<text><![CDATA[Tipo de Terreno]]></text>
+			</staticText>
+			<staticText>
+				<reportElement mode="Opaque" x="187" y="0" width="50" height="15" backcolor="#CCCCCC" uuid="1122d0a0-007b-48e3-b034-38ef77961457"/>
+				<box leftPadding="5">
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="9" isBold="false"/>
+				</textElement>
+				<text><![CDATA[A(m)]]></text>
+			</staticText>
+			<staticText>
+				<reportElement mode="Opaque" x="137" y="0" width="50" height="15" backcolor="#CCCCCC" uuid="f90ff83f-0e99-4ac1-a700-1c13518bc982"/>
+				<box leftPadding="5">
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="9" isBold="false"/>
+				</textElement>
+				<text><![CDATA[L(m)]]></text>
+			</staticText>
+			<staticText>
+				<reportElement mode="Opaque" x="237" y="0" width="50" height="15" backcolor="#CCCCCC" uuid="901b4c8f-5c06-4f6a-ad03-22658fbd47d1"/>
+				<box leftPadding="5">
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="9" isBold="false"/>
+				</textElement>
+				<text><![CDATA[H(m)]]></text>
+			</staticText>
+			<staticText>
+				<reportElement mode="Opaque" x="287" y="0" width="100" height="15" backcolor="#CCCCCC" uuid="da1b9e56-9da7-4166-bcf7-e4256f26f6fb"/>
+				<box leftPadding="0">
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="9" isBold="false"/>
+				</textElement>
+				<text><![CDATA[Tipo de Terreno]]></text>
+			</staticText>
+			<staticText>
+				<reportElement mode="Opaque" x="487" y="0" width="50" height="15" backcolor="#CCCCCC" uuid="3d2abbf0-5566-4699-9401-2b2258281c0b"/>
+				<box leftPadding="5">
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="9" isBold="false"/>
+				</textElement>
+				<text><![CDATA[H(m)]]></text>
+			</staticText>
+			<staticText>
+				<reportElement mode="Opaque" x="437" y="0" width="50" height="15" backcolor="#CCCCCC" uuid="4531145a-c5c0-4d4f-ad6a-80d52587da35"/>
+				<box leftPadding="5">
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="9" isBold="false"/>
+				</textElement>
+				<text><![CDATA[A(m)]]></text>
+			</staticText>
+			<staticText>
+				<reportElement mode="Opaque" x="387" y="0" width="50" height="15" backcolor="#CCCCCC" uuid="59a3cc14-686e-4e7c-ab60-ab350a0a2767"/>
+				<box leftPadding="5">
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="9" isBold="false"/>
+				</textElement>
+				<text><![CDATA[L(m)]]></text>
+			</staticText>
+		</band>
+		<band height="71">
+			<staticText>
+				<reportElement x="37" y="15" width="200" height="15" uuid="5273317a-a973-4417-9db5-ddd590210979"/>
+				<box leftPadding="5">
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="9" isBold="false"/>
+				</textElement>
+				<text><![CDATA[Excavación y refine]]></text>
+			</staticText>
+			<textField pattern="###0.00" isBlankWhenNull="true">
+				<reportElement x="237" y="15" width="50" height="15" uuid="2c54dfa0-3d40-4c53-a1a3-522fe796ef24"/>
+				<box>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[$F{agua_movimiento_tierra_excavacion_refine}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="37" y="30" width="200" height="15" uuid="f69e4f47-28ee-43ae-bb74-96dcf46b3bab"/>
+				<box leftPadding="5">
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="9" isBold="false"/>
+				</textElement>
+				<text><![CDATA[Cama de apoyo relleno y compactación]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="37" y="45" width="200" height="15" uuid="6b487c6c-454a-4dfe-bd32-669a99d9411e"/>
+				<box leftPadding="5">
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="9" isBold="false"/>
+				</textElement>
+				<text><![CDATA[Eliminación de desmonte]]></text>
+			</staticText>
+			<textField pattern="###0.00" isBlankWhenNull="true">
+				<reportElement x="237" y="45" width="50" height="15" uuid="898c21e3-0df6-48f7-a910-c9f73379ed27"/>
+				<box>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[$F{agua_movimiento_tierra_eliminacion_desmonte}]]></textFieldExpression>
+			</textField>
+			<textField pattern="###0.00" isBlankWhenNull="true">
+				<reportElement x="237" y="30" width="50" height="15" uuid="14a3c37e-a773-45bd-abe0-c874195ef3c0"/>
+				<box>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[$F{agua_movimiento_tierra_cama_relleno_compactacion}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="287" y="45" width="200" height="15" uuid="7adabcf7-6a9a-49ee-953b-60e30d317ff5"/>
+				<box leftPadding="5">
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="9" isBold="false"/>
+				</textElement>
+				<text><![CDATA[Eliminación de desmonte]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="287" y="15" width="200" height="15" uuid="74ffb06c-6e29-4ae0-9db1-d23d216784ff"/>
+				<box leftPadding="5">
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="9" isBold="false"/>
+				</textElement>
+				<text><![CDATA[Excavación y refine]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="287" y="30" width="200" height="15" uuid="fa58d9e0-da32-4e2a-8489-076694e07efe"/>
+				<box leftPadding="5">
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="9" isBold="false"/>
+				</textElement>
+				<text><![CDATA[Cama de apoyo relleno y compactación]]></text>
+			</staticText>
+			<textField pattern="###0.00" isBlankWhenNull="true">
+				<reportElement x="487" y="15" width="50" height="15" uuid="153f3684-e70a-42cf-8047-ddf7bb610f41"/>
+				<box>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[$F{desague_movimiento_tierra_excavacion_refine}]]></textFieldExpression>
+			</textField>
+			<textField pattern="###0.00" isBlankWhenNull="true">
+				<reportElement x="487" y="30" width="50" height="15" uuid="bc8cf61a-1b5b-4331-9969-098bc166f213"/>
+				<box>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[$F{desague_movimiento_tierra_cama_relleno_compactacion}]]></textFieldExpression>
+			</textField>
+			<textField pattern="###0.00" isBlankWhenNull="true">
+				<reportElement x="487" y="45" width="50" height="15" uuid="e7aa6eb6-599f-45bf-851b-767066c29ffb"/>
+				<box>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[$F{desague_movimiento_tierra_eliminacion_desmonte}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement mode="Opaque" x="37" y="0" width="200" height="15" backcolor="#CCCCCC" uuid="6866817e-579b-410d-b7cc-035d1c42ba07"/>
+				<box leftPadding="0">
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="9" isBold="false"/>
+				</textElement>
+				<text><![CDATA[Movimiento de Tierras]]></text>
+			</staticText>
+			<staticText>
+				<reportElement mode="Opaque" x="237" y="0" width="50" height="15" backcolor="#CCCCCC" uuid="a40894ed-612a-4ef8-84d3-473bfbe16706"/>
+				<box leftPadding="5">
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="9" isBold="false"/>
+				</textElement>
+				<text><![CDATA[M³]]></text>
+			</staticText>
+			<staticText>
+				<reportElement mode="Opaque" x="487" y="0" width="50" height="15" backcolor="#CCCCCC" uuid="5fc50654-92fa-4495-b6cd-0e06bacf3ad1"/>
+				<box leftPadding="5">
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="9" isBold="false"/>
+				</textElement>
+				<text><![CDATA[M³]]></text>
+			</staticText>
+			<staticText>
+				<reportElement mode="Opaque" x="287" y="0" width="200" height="15" backcolor="#CCCCCC" uuid="b1179837-fee9-404d-afc4-587414355896"/>
+				<box leftPadding="0">
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="9" isBold="false"/>
+				</textElement>
+				<text><![CDATA[Movimiento de Tierras]]></text>
+			</staticText>
+		</band>
+	</detail>
+	<columnFooter>
+		<band height="50">
+			<staticText>
+				<reportElement mode="Opaque" x="0" y="0" width="571" height="15" backcolor="#DCDCDC" uuid="2733dde5-1956-4343-a9c8-5ffda604ae26"/>
+				<box>
+					<topPen lineWidth="1.0"/>
+					<leftPen lineWidth="1.0"/>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="1.0"/>
+				</box>
+				<textElement verticalAlignment="Middle"/>
+				<text><![CDATA[  VIII. FORMAS DE PAGO]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="37" y="22" width="400" height="15" uuid="c592b6e6-6a6f-4471-aa1f-35d476b2dd02"/>
+				<textElement>
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[Formas de pago de la conexión solicitada (Contado - vía convenio de pago)]]></text>
+			</staticText>
+		</band>
+	</columnFooter>
+</jasperReport>

@@ -1,0 +1,501 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="report name" pageWidth="595" pageHeight="842" whenNoDataType="AllSectionsNoDetail" columnWidth="535" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20">
+	<property name="ireport.zoom" value="1.5"/>
+	<property name="ireport.x" value="0"/>
+	<property name="ireport.y" value="0"/>
+	<parameter name="SUBREPORT_DIR" class="java.lang.String"/>
+	<parameter name="id_corr_problema" class="java.lang.Long">
+		<defaultValueExpression><![CDATA[new Long(1)]]></defaultValueExpression>
+	</parameter>
+	<queryString>
+		<![CDATA[select * from sp_reclamos_obtener_problema_orden($P{id_corr_problema});]]>
+	</queryString>
+	<field name="v_cod_sol" class="java.lang.Long"/>
+	<field name="v_tipo_problema" class="java.lang.String"/>
+	<field name="v_id_modo_atenc" class="java.lang.String"/>
+	<field name="v_modo_atenc" class="java.lang.String"/>
+	<field name="v_num_inscr" class="java.lang.String"/>
+	<field name="v_fecha" class="java.lang.String"/>
+	<field name="v_desc_proble" class="java.lang.String"/>
+	<field name="v_plazo_aten" class="java.lang.Integer"/>
+	<field name="v_pendiente" class="java.lang.Boolean"/>
+	<field name="v_operador" class="java.lang.String"/>
+	<field name="v_ap_paterno" class="java.lang.String"/>
+	<field name="v_ap_materno" class="java.lang.String"/>
+	<field name="v_nombre" class="java.lang.String"/>
+	<field name="v_doc_identi" class="java.lang.String"/>
+	<field name="v_razon_social" class="java.lang.String"/>
+	<field name="v_via" class="java.lang.String"/>
+	<field name="v_zona" class="java.lang.String"/>
+	<field name="v_provincia" class="java.lang.String"/>
+	<field name="v_distrito" class="java.lang.String"/>
+	<field name="v_telefono" class="java.lang.String"/>
+	<field name="v_email" class="java.lang.String"/>
+	<field name="v_numero" class="java.lang.String"/>
+	<field name="v_lote" class="java.lang.String"/>
+	<field name="v_manzana" class="java.lang.String"/>
+	<field name="v_anio" class="java.lang.String"/>
+	<field name="v_hora" class="java.lang.String"/>
+	<field name="v_prioridad" class="java.lang.String"/>
+	<field name="v_ref1" class="java.lang.String"/>
+	<field name="v_ref2" class="java.lang.String"/>
+	<field name="v_referencia_predio" class="java.lang.String"/>
+	<field name="v_cod_orden" class="java.lang.Long"/>
+	<field name="v_resultado" class="java.lang.String"/>
+	<background>
+		<band splitType="Stretch"/>
+	</background>
+	<title>
+		<band height="125" splitType="Stretch">
+			<staticText>
+				<reportElement key="staticText-4" x="0" y="41" width="95" height="19"/>
+				<box>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement>
+					<font size="6"/>
+				</textElement>
+				<text><![CDATA[Esq. Arena Zelaya S/N Urb. Santa Ana - Piura]]></text>
+			</staticText>
+			<image>
+				<reportElement key="image-1" x="0" y="0" width="127" height="41"/>
+				<imageExpression class="java.lang.String"><![CDATA[$P{SUBREPORT_DIR}+"logoeps.jpg"]]></imageExpression>
+			</image>
+			<staticText>
+				<reportElement key="staticText-5" x="0" y="60" width="127" height="13"/>
+				<box>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement>
+					<font size="6"/>
+				</textElement>
+				<text><![CDATA[RUC : 20102762925]]></text>
+			</staticText>
+			<staticText>
+				<reportElement key="staticText-1" x="64" y="2" width="491" height="41" forecolor="#000000" backcolor="#FFFFFF"/>
+				<box>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Center" markup="html">
+					<font size="11" isBold="true" pdfFontName="Helvetica"/>
+				</textElement>
+				<text><![CDATA[MANUAL DE PROCEDIMIENTO N°<br/>PROCEDIMIENTO: MEDIDAS A ADOPTARSE EN CASOS<br/>DE OCURRENCIAS O EMERGENCIAS EN EL SISTEMA DE ALCANTARILLADO]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="27" y="80" width="100" height="16"/>
+				<textElement>
+					<font size="8" isBold="true" isItalic="false"/>
+				</textElement>
+				<text><![CDATA[FORMATO N° 03]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="85" y="100" width="163" height="16"/>
+				<textElement markup="none">
+					<font size="8" isBold="true" isItalic="false"/>
+				</textElement>
+				<textFieldExpression class="java.lang.String"><![CDATA["ORDEN DE TRABAJO N° "+($F{v_cod_orden}==null? "":$F{v_cod_orden}.toString())]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="335" y="100" width="163" height="16"/>
+				<textElement>
+					<font size="8" isBold="true" isItalic="false"/>
+				</textElement>
+				<text><![CDATA[EPS GRAU S.A. - CR]]></text>
+			</staticText>
+		</band>
+	</title>
+	<columnHeader>
+		<band height="555" splitType="Stretch">
+			<staticText>
+				<reportElement x="27" y="374" width="237" height="16"/>
+				<textElement>
+					<font size="8" isBold="true" isItalic="false"/>
+				</textElement>
+				<text><![CDATA[RESULTADO DEL TRABAJO REALIZADO:]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="38" y="295" width="78" height="16"/>
+				<box rightPadding="3"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font size="8" isBold="false" isItalic="false"/>
+				</textElement>
+				<text><![CDATA[DIRECTAMENTE:]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="27" y="527" width="116" height="16"/>
+				<box rightPadding="3"/>
+				<textElement textAlignment="Right">
+					<font size="8" isBold="false" isItalic="false"/>
+				</textElement>
+				<text><![CDATA[Firma:]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="27" y="279" width="237" height="16"/>
+				<textElement>
+					<font size="8" isBold="true" isItalic="false"/>
+				</textElement>
+				<text><![CDATA[SE COMUNICO A LA EMPRESA TERCERIZADORA:]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="373" y="317" width="45" height="16"/>
+				<textElement verticalAlignment="Middle">
+					<font size="8" isBold="false" isItalic="false"/>
+				</textElement>
+				<text><![CDATA[HORA:]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="27" y="487" width="116" height="16"/>
+				<box rightPadding="3"/>
+				<textElement textAlignment="Right">
+					<font size="8" isBold="false" isItalic="false"/>
+				</textElement>
+				<text><![CDATA[Código de Inscripción:]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="373" y="295" width="45" height="16"/>
+				<textElement verticalAlignment="Middle">
+					<font size="8" isBold="false" isItalic="false"/>
+				</textElement>
+				<text><![CDATA[HORA:]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="27" y="507" width="116" height="16"/>
+				<box rightPadding="3"/>
+				<textElement textAlignment="Right">
+					<font size="8" isBold="false" isItalic="false"/>
+				</textElement>
+				<text><![CDATA[Domicilio:]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="27" y="248" width="89" height="16"/>
+				<textElement>
+					<font size="8" isBold="true" isItalic="false"/>
+				</textElement>
+				<text><![CDATA[SOLICITADO POR:]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="27" y="109" width="128" height="16"/>
+				<textElement>
+					<font size="8" isBold="true" isItalic="false"/>
+				</textElement>
+				<text><![CDATA[ACTIVIDAD A REALIZAR:]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="206" y="317" width="45" height="16"/>
+				<textElement verticalAlignment="Middle">
+					<font size="8" isBold="false" isItalic="false"/>
+				</textElement>
+				<text><![CDATA[FECHA:]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="206" y="295" width="45" height="16"/>
+				<textElement verticalAlignment="Middle">
+					<font size="8" isBold="false" isItalic="false"/>
+				</textElement>
+				<text><![CDATA[FECHA:]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="27" y="81" width="492" height="16"/>
+				<textElement>
+					<font size="8" isBold="false" isItalic="false"/>
+				</textElement>
+				<text><![CDATA[Por la presente y de acuerdo a lo estipulado en contrato se les comunica lo siguiente:]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="27" y="468" width="116" height="16"/>
+				<box rightPadding="3"/>
+				<textElement textAlignment="Right">
+					<font size="8" isBold="false" isItalic="false"/>
+				</textElement>
+				<text><![CDATA[Nombre y Apellido:]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="27" y="449" width="128" height="16"/>
+				<textElement>
+					<font size="8" isBold="true" isItalic="false"/>
+				</textElement>
+				<text><![CDATA[Conformidad del usuario:]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="27" y="172" width="128" height="16"/>
+				<textElement>
+					<font size="8" isBold="true" isItalic="false"/>
+				</textElement>
+				<text><![CDATA[UBICACION / DIRECCION:]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="38" y="317" width="78" height="16"/>
+				<box rightPadding="3"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font size="8" isBold="false" isItalic="false"/>
+				</textElement>
+				<text><![CDATA[VIA TELEFONO:]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="27" y="7" width="37" height="16"/>
+				<textElement>
+					<font size="8" isBold="false" isItalic="false"/>
+				</textElement>
+				<text><![CDATA[Piura,]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="27" y="37" width="116" height="30"/>
+				<textElement markup="html">
+					<font size="8" isBold="false" isItalic="false"/>
+				</textElement>
+				<text><![CDATA[<b>SEÑORES:</b><br/>Empresa Tercerizadora<br/>Ciudad.-]]></text>
+			</staticText>
+			<textField pattern="EEEEE dd MMMMM yyyy">
+				<reportElement x="64" y="7" width="173" height="16"/>
+				<textElement>
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression class="java.util.Date"><![CDATA[new Date()]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="116" y="248" width="403" height="16"/>
+				<textElement>
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression class="java.lang.String"><![CDATA[$F{v_ap_paterno}+" "+$F{v_ap_materno}+" "+$F{v_nombre}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="116" y="295" width="21" height="16"/>
+				<box>
+					<pen lineWidth="0.75"/>
+					<topPen lineWidth="0.75"/>
+					<leftPen lineWidth="0.75"/>
+					<bottomPen lineWidth="0.75"/>
+					<rightPen lineWidth="0.75"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression class="java.lang.String"><![CDATA[$F{v_id_modo_atenc}.equals("1")?"X":""]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="116" y="317" width="21" height="16"/>
+				<box>
+					<pen lineWidth="0.75"/>
+					<topPen lineWidth="0.75"/>
+					<leftPen lineWidth="0.75"/>
+					<bottomPen lineWidth="0.75"/>
+					<rightPen lineWidth="0.75"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression class="java.lang.String"><![CDATA[$F{v_id_modo_atenc}.equals("2")?"X":""]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="373" y="339" width="45" height="16"/>
+				<textElement verticalAlignment="Middle">
+					<font size="8" isBold="false" isItalic="false"/>
+				</textElement>
+				<text><![CDATA[HORA:]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="116" y="339" width="21" height="16"/>
+				<box>
+					<pen lineWidth="0.75"/>
+					<topPen lineWidth="0.75"/>
+					<leftPen lineWidth="0.75"/>
+					<bottomPen lineWidth="0.75"/>
+					<rightPen lineWidth="0.75"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression class="java.lang.String"><![CDATA[$F{v_id_modo_atenc}.equals("3")?"X":""]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="206" y="339" width="45" height="16"/>
+				<textElement verticalAlignment="Middle">
+					<font size="8" isBold="false" isItalic="false"/>
+				</textElement>
+				<text><![CDATA[FECHA:]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="38" y="339" width="78" height="16"/>
+				<box rightPadding="3"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font size="8" isBold="false" isItalic="false"/>
+				</textElement>
+				<text><![CDATA[VIA WEB:]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="250" y="295" width="86" height="16"/>
+				<box>
+					<pen lineWidth="0.0"/>
+					<topPen lineWidth="0.0"/>
+					<leftPen lineWidth="0.0"/>
+					<bottomPen lineWidth="0.0"/>
+					<rightPen lineWidth="0.0"/>
+				</box>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression class="java.lang.String"><![CDATA[$F{v_id_modo_atenc}.equals("1")?$F{v_fecha}:""]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="250" y="317" width="86" height="16"/>
+				<box>
+					<pen lineWidth="0.0"/>
+					<topPen lineWidth="0.0"/>
+					<leftPen lineWidth="0.0"/>
+					<bottomPen lineWidth="0.0"/>
+					<rightPen lineWidth="0.0"/>
+				</box>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression class="java.lang.String"><![CDATA[$F{v_id_modo_atenc}.equals("2")?$F{v_fecha}:""]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="250" y="339" width="86" height="16"/>
+				<box>
+					<pen lineWidth="0.0"/>
+					<topPen lineWidth="0.0"/>
+					<leftPen lineWidth="0.0"/>
+					<bottomPen lineWidth="0.0"/>
+					<rightPen lineWidth="0.0"/>
+				</box>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression class="java.lang.String"><![CDATA[$F{v_id_modo_atenc}.equals("3")?$F{v_fecha}:""]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="417" y="295" width="86" height="16"/>
+				<box>
+					<pen lineWidth="0.0"/>
+					<topPen lineWidth="0.0"/>
+					<leftPen lineWidth="0.0"/>
+					<bottomPen lineWidth="0.0"/>
+					<rightPen lineWidth="0.0"/>
+				</box>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression class="java.lang.String"><![CDATA[$F{v_id_modo_atenc}.equals("1")?$F{v_hora}:""]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="417" y="317" width="86" height="16"/>
+				<box>
+					<pen lineWidth="0.0"/>
+					<topPen lineWidth="0.0"/>
+					<leftPen lineWidth="0.0"/>
+					<bottomPen lineWidth="0.0"/>
+					<rightPen lineWidth="0.0"/>
+				</box>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression class="java.lang.String"><![CDATA[$F{v_id_modo_atenc}.equals("2")?$F{v_hora}:""]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="417" y="339" width="86" height="16"/>
+				<box>
+					<pen lineWidth="0.0"/>
+					<topPen lineWidth="0.0"/>
+					<leftPen lineWidth="0.0"/>
+					<bottomPen lineWidth="0.0"/>
+					<rightPen lineWidth="0.0"/>
+				</box>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression class="java.lang.String"><![CDATA[$F{v_id_modo_atenc}.equals("3")?$F{v_hora}:""]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="142" y="468" width="365" height="16"/>
+				<textElement>
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression class="java.lang.String"><![CDATA[$F{v_ap_paterno}+" "+$F{v_ap_materno}+" "+$F{v_nombre}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="142" y="487" width="365" height="16"/>
+				<textElement>
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression class="java.lang.String"><![CDATA[$F{v_num_inscr}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="142" y="507" width="365" height="16"/>
+				<textElement>
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression class="java.lang.String"><![CDATA[$F{v_zona} +" " +$F{v_via}+" "+$F{v_manzana}+" "+$F{v_lote} + " "+$F{v_numero}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="142" y="527" width="365" height="16"/>
+				<box>
+					<pen lineStyle="Dashed"/>
+					<topPen lineStyle="Dashed"/>
+					<leftPen lineStyle="Dashed"/>
+					<bottomPen lineWidth="0.75" lineStyle="Dashed"/>
+					<rightPen lineStyle="Dashed"/>
+				</box>
+				<textElement>
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression class="java.lang.String"><![CDATA[""]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="38" y="192" width="481" height="31"/>
+				<textElement markup="html">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression class="java.lang.String"><![CDATA[$F{v_zona} +" " +$F{v_via}+" "+$F{v_manzana}+" "+$F{v_lote} + " "+$F{v_numero}+ (($F{v_ref1}== null || $F{v_ref1}.isEmpty() || $F{v_ref2} == null || $F{v_ref2}.isEmpty())? "":"<br/>"+"Entre "+$F{v_ref1}+" y "+$F{v_ref2} )]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="38" y="131" width="481" height="34"/>
+				<textElement>
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression class="java.lang.String"><![CDATA["SOLUCIONAR: "+$F{v_tipo_problema}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="38" y="393" width="481" height="48"/>
+				<box>
+					<pen lineWidth="0.5"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement>
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression class="java.lang.String"><![CDATA[($F{v_resultado} == null? "":$F{v_resultado})]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="116" y="226" width="403" height="15"/>
+				<textElement markup="html">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression class="java.lang.String"><![CDATA[$F{v_referencia_predio}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="27" y="226" width="89" height="16"/>
+				<textElement>
+					<font size="8" isBold="true" isItalic="false"/>
+				</textElement>
+				<text><![CDATA[REFERENCIA:]]></text>
+			</staticText>
+		</band>
+	</columnHeader>
+	<summary>
+		<band height="5" splitType="Stretch"/>
+	</summary>
+</jasperReport>

@@ -1,0 +1,158 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="report name" pageWidth="595" pageHeight="842" columnWidth="595" leftMargin="0" rightMargin="0" topMargin="0" bottomMargin="0" uuid="56dad2b5-2a26-4d96-adc1-c53b3744ed28">
+	<property name="ireport.zoom" value="1.0000000000000007"/>
+	<property name="ireport.x" value="0"/>
+	<property name="ireport.y" value="0"/>
+	<parameter name="SUBREPORT_DIR" class="java.lang.String" isForPrompting="false">
+		<defaultValueExpression><![CDATA["C:\\Users\\EPS GRAU - OFIN\\Documents\\NetBeansProjects\\SisgecoGit\\src\\main\\resources\\report\\"]]></defaultValueExpression>
+	</parameter>
+	<parameter name="num_inscripcion" class="java.lang.Long">
+		<defaultValueExpression><![CDATA[]]></defaultValueExpression>
+	</parameter>
+	<parameter name="p_n_notas" class="java.math.BigDecimal"/>
+	<parameter name="p_n_pensiones" class="java.math.BigDecimal"/>
+	<parameter name="p_n_cuotas_facturadas" class="java.math.BigDecimal"/>
+	<parameter name="p_n_notas_cobranza" class="java.math.BigDecimal"/>
+	<parameter name="p_nn_judiciales" class="java.math.BigDecimal"/>
+	<parameter name="p_nn_reclamo" class="java.math.BigDecimal"/>
+	<parameter name="p_c_conexion" class="java.math.BigDecimal"/>
+	<parameter name="p_c_deuda" class="java.math.BigDecimal"/>
+	<parameter name="p_s_saneamiento" class="java.math.BigDecimal"/>
+	<parameter name="p_cargos_facturar" class="java.math.BigDecimal"/>
+	<parameter name="dni_usuario" class="java.lang.String"/>
+	<parameter name="flag_excel" class="java.lang.Boolean"/>
+	<parameter name="fecha_inicio" class="java.util.Date">
+		<defaultValueExpression><![CDATA[]]></defaultValueExpression>
+	</parameter>
+	<parameter name="fecha_fin" class="java.util.Date">
+		<defaultValueExpression><![CDATA[]]></defaultValueExpression>
+	</parameter>
+	<parameter name="criticada" class="java.lang.Boolean">
+		<defaultValueExpression><![CDATA[false]]></defaultValueExpression>
+	</parameter>
+	<parameter name="fechainicio" class="java.lang.String"/>
+	<parameter name="fechafin" class="java.lang.String">
+		<defaultValueExpression><![CDATA[""]]></defaultValueExpression>
+	</parameter>
+	<parameter name="flagImprimirHistLectGraf" class="java.lang.Boolean">
+		<defaultValueExpression><![CDATA[]]></defaultValueExpression>
+	</parameter>
+	<parameter name="cuenta_corriente" class="java.lang.Boolean"/>
+	<parameter name="comportamiento_comercial" class="java.lang.Boolean"/>
+	<parameter name="ficha_catastral" class="java.lang.Boolean"/>
+	<queryString>
+		<![CDATA[select 1]]>
+	</queryString>
+	<field name="?column?" class="java.lang.Integer"/>
+	<background>
+		<band splitType="Stretch"/>
+	</background>
+	<detail>
+		<band height="20" splitType="Stretch">
+			<printWhenExpression><![CDATA[$P{cuenta_corriente}]]></printWhenExpression>
+			<subreport>
+				<reportElement x="0" y="0" width="595" height="20" uuid="4cd8f2ea-9dfd-4671-a971-056b05220858"/>
+				<subreportParameter name="p_c_conexion">
+					<subreportParameterExpression><![CDATA[$P{p_c_conexion}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="num_inscripcion">
+					<subreportParameterExpression><![CDATA[$P{num_inscripcion}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="p_cargos_facturar">
+					<subreportParameterExpression><![CDATA[$P{p_n_cuotas_facturadas}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="p_n_notas">
+					<subreportParameterExpression><![CDATA[$P{p_n_notas}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="dni_usuario">
+					<subreportParameterExpression><![CDATA[$P{dni_usuario}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="p_n_notas_cobranza">
+					<subreportParameterExpression><![CDATA[$P{p_n_notas_cobranza}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="SUBREPORT_DIR">
+					<subreportParameterExpression><![CDATA[$P{SUBREPORT_DIR}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="p_nn_judiciales">
+					<subreportParameterExpression><![CDATA[$P{p_nn_judiciales}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="flag_excel">
+					<subreportParameterExpression><![CDATA[$P{flag_excel}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="p_c_deuda">
+					<subreportParameterExpression><![CDATA[$P{p_c_deuda}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="p_s_saneamiento">
+					<subreportParameterExpression><![CDATA[$P{p_s_saneamiento}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="p_n_cuotas_facturadas">
+					<subreportParameterExpression><![CDATA[$P{p_n_cuotas_facturadas}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="p_n_pensiones">
+					<subreportParameterExpression><![CDATA[$P{p_n_pensiones}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="p_nn_reclamo">
+					<subreportParameterExpression><![CDATA[$P{p_nn_reclamo}]]></subreportParameterExpression>
+				</subreportParameter>
+				<connectionExpression><![CDATA[$P{REPORT_CONNECTION}]]></connectionExpression>
+				<subreportExpression><![CDATA[$P{SUBREPORT_DIR} + "Rep_Mac_Cta_Cte.jasper"]]></subreportExpression>
+			</subreport>
+		</band>
+		<band height="24">
+			<printWhenExpression><![CDATA[$P{comportamiento_comercial}]]></printWhenExpression>
+			<subreport>
+				<reportElement x="0" y="4" width="595" height="20" uuid="7b590565-2deb-42bb-8ad5-3e72a5335365"/>
+				<subreportParameter name="SUBREPORT_DIR">
+					<subreportParameterExpression><![CDATA[$P{SUBREPORT_DIR}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="num_inscripcion">
+					<subreportParameterExpression><![CDATA[$P{num_inscripcion}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="fecha_fin">
+					<subreportParameterExpression><![CDATA[$P{fecha_fin}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="fecha_inicio">
+					<subreportParameterExpression><![CDATA[$P{fecha_inicio}]]></subreportParameterExpression>
+				</subreportParameter>
+				<connectionExpression><![CDATA[$P{REPORT_CONNECTION}]]></connectionExpression>
+				<subreportExpression><![CDATA[$P{SUBREPORT_DIR} + "Rep_Mac_Comportamiento_Comercial.jasper"]]></subreportExpression>
+			</subreport>
+			<break>
+				<reportElement x="0" y="3" width="100" height="1" uuid="99012941-fc90-4eed-ba4a-be7f1e563874"/>
+			</break>
+		</band>
+		<band height="24">
+			<printWhenExpression><![CDATA[$P{ficha_catastral}]]></printWhenExpression>
+			<break>
+				<reportElement x="0" y="3" width="100" height="1" uuid="7f79e2e3-5706-447d-baf2-51b72c66f47b"/>
+			</break>
+			<subreport>
+				<reportElement x="0" y="4" width="595" height="20" uuid="9b9df70a-7ac6-44e7-8c8f-b508bf347cb4"/>
+				<subreportParameter name="num_inscripcion">
+					<subreportParameterExpression><![CDATA[$P{num_inscripcion}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="SUBREPORT_DIR">
+					<subreportParameterExpression><![CDATA[$P{SUBREPORT_DIR}]]></subreportParameterExpression>
+				</subreportParameter>
+				<connectionExpression><![CDATA[$P{REPORT_CONNECTION}]]></connectionExpression>
+				<subreportExpression><![CDATA[$P{SUBREPORT_DIR} + "Rep_Cat_FichaCatastralCuentaCorriente.jasper"]]></subreportExpression>
+			</subreport>
+		</band>
+		<band height="32">
+			<subreport>
+				<reportElement x="0" y="1" width="595" height="28" uuid="0273f9b0-e024-46fb-850b-007db6f6485b"/>
+				<subreportParameter name="SUBREPORT_DIR">
+					<subreportParameterExpression><![CDATA[$P{SUBREPORT_DIR}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="num_inscripcion">
+					<subreportParameterExpression><![CDATA[$P{num_inscripcion}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="dni_usuario">
+					<subreportParameterExpression><![CDATA[$P{dni_usuario}]]></subreportParameterExpression>
+				</subreportParameter>
+				<connectionExpression><![CDATA[$P{REPORT_CONNECTION}]]></connectionExpression>
+				<subreportExpression><![CDATA[$P{SUBREPORT_DIR} + "Rep_Me_ConsultarConsumosSuministro.jasper"]]></subreportExpression>
+			</subreport>
+		</band>
+	</detail>
+</jasperReport>

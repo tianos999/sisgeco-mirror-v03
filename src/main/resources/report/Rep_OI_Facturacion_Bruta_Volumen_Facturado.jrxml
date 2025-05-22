@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="report name" pageWidth="645" pageHeight="20" columnWidth="645" leftMargin="0" rightMargin="0" topMargin="0" bottomMargin="0">
+	<property name="ireport.zoom" value="4.0"/>
+	<property name="ireport.x" value="1711"/>
+	<property name="ireport.y" value="0"/>
+	<parameter name="id_distrito" class="java.lang.Integer">
+		<defaultValueExpression><![CDATA[]]></defaultValueExpression>
+	</parameter>
+	<parameter name="mes" class="java.lang.Integer">
+		<defaultValueExpression><![CDATA[]]></defaultValueExpression>
+	</parameter>
+	<parameter name="anio" class="java.lang.Integer">
+		<defaultValueExpression><![CDATA[]]></defaultValueExpression>
+	</parameter>
+	<parameter name="id_lugar" class="java.lang.Long">
+		<defaultValueExpression><![CDATA[]]></defaultValueExpression>
+	</parameter>
+	<parameter name="tipo_busqueda" class="java.lang.Integer"/>
+	<queryString>
+		<![CDATA[select * from estadisticos.sp_consulta_facturacion_bruta_volumen_facturado($P{tipo_busqueda},$P{anio},$P{mes},$P{id_lugar},$P{id_distrito});]]>
+	</queryString>
+	<field name="domestica_1" class="java.lang.Long"/>
+	<field name="domestica_2" class="java.lang.Long"/>
+	<field name="comercial" class="java.lang.Long"/>
+	<field name="industrial" class="java.lang.Long"/>
+	<field name="estatal" class="java.lang.Long"/>
+	<field name="social" class="java.lang.Long"/>
+	<field name="sin_categoria" class="java.lang.Long"/>
+	<background>
+		<band splitType="Stretch"/>
+	</background>
+	<detail>
+		<band height="10" splitType="Stretch">
+			<textField>
+				<reportElement x="197" y="0" width="50" height="10"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font size="6" isBold="true"/>
+				</textElement>
+				<textFieldExpression class="java.lang.Long"><![CDATA[$F{domestica_1}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="547" y="0" width="50" height="10"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font size="6" isBold="true"/>
+				</textElement>
+				<textFieldExpression class="java.lang.Long"><![CDATA[$F{domestica_1}+$F{domestica_2}+$F{comercial}
++$F{industrial}+$F{estatal}+$F{social}+$F{sin_categoria}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="347" y="0" width="50" height="10"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font size="6" isBold="true"/>
+				</textElement>
+				<textFieldExpression class="java.lang.Long"><![CDATA[$F{industrial}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="447" y="0" width="50" height="10"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font size="6" isBold="true"/>
+				</textElement>
+				<textFieldExpression class="java.lang.Long"><![CDATA[$F{social}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="397" y="0" width="50" height="10"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font size="6" isBold="true"/>
+				</textElement>
+				<textFieldExpression class="java.lang.Long"><![CDATA[$F{estatal}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="247" y="0" width="50" height="10"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font size="6" isBold="true"/>
+				</textElement>
+				<textFieldExpression class="java.lang.Long"><![CDATA[$F{domestica_2}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="297" y="0" width="50" height="10"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font size="6" isBold="true"/>
+				</textElement>
+				<textFieldExpression class="java.lang.Long"><![CDATA[$F{comercial}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="0" y="0" width="197" height="10"/>
+				<box leftPadding="2"/>
+				<textElement verticalAlignment="Middle">
+					<font size="6" isBold="true"/>
+				</textElement>
+				<text><![CDATA[VOLUMEN FACTURADO]]></text>
+			</staticText>
+			<textField isBlankWhenNull="true">
+				<reportElement x="497" y="0" width="50" height="10"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font size="6" isBold="true"/>
+				</textElement>
+				<textFieldExpression class="java.lang.Long"><![CDATA[$F{sin_categoria}]]></textFieldExpression>
+			</textField>
+		</band>
+	</detail>
+</jasperReport>

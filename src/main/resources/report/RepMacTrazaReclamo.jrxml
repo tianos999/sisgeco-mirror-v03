@@ -1,0 +1,905 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="RepMacTrazaReclamo" pageWidth="595" pageHeight="842" columnWidth="555" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20">
+	<property name="ireport.zoom" value="2.143588810000003"/>
+	<property name="ireport.x" value="0"/>
+	<property name="ireport.y" value="1077"/>
+	<parameter name="id_tipo_documento" class="java.lang.Integer"/>
+	<parameter name="num_documento" class="java.lang.Long"/>
+	<parameter name="SUBREPORT_DIR" class="java.lang.String"/>
+	<queryString>
+		<![CDATA[select * from sp_mac_traza_reclamo_completa($P{id_tipo_documento},$P{num_documento});]]>
+	</queryString>
+	<field name="s_provincia" class="java.lang.String"/>
+	<field name="s_distrito" class="java.lang.String"/>
+	<field name="s_codigo_sisgeco" class="java.lang.Long"/>
+	<field name="s_descripcion" class="java.lang.String"/>
+	<field name="s_num_inscripcion" class="java.lang.Long"/>
+	<field name="s_datos_problema" class="java.lang.String"/>
+	<field name="s_problema_fecha_registro" class="java.sql.Date"/>
+	<field name="s_problema_numero" class="java.lang.Long"/>
+	<field name="s_problema_pendiente" class="java.lang.String"/>
+	<field name="s_problema_usuario_recepcion" class="java.lang.String"/>
+	<field name="s_problema_usuario_conformidad" class="java.lang.String"/>
+	<field name="s_datos_reclamo" class="java.lang.String"/>
+	<field name="s_reclamo_fecha_registro" class="java.sql.Date"/>
+	<field name="s_reclamo_numero" class="java.lang.Long"/>
+	<field name="s_reclamo_estado" class="java.lang.String"/>
+	<field name="s_reclamo_estado_descripcion" class="java.lang.String"/>
+	<field name="s_reclamo_tiene_negociacion" class="java.lang.String"/>
+	<field name="s_reclamo_tiene_resolucion" class="java.lang.String"/>
+	<field name="s_usuario_interpone_reconsideracion" class="java.lang.String"/>
+	<field name="s_usuario_interpone_apelacion" class="java.lang.String"/>
+	<field name="s_reclamo_usuario_recepcion" class="java.lang.String"/>
+	<field name="s_datos_negociacion_reclamo" class="java.lang.String"/>
+	<field name="s_negociacion_reclamo_fecha_registro" class="java.sql.Date"/>
+	<field name="s_reclamo_negociacion_numero" class="java.lang.Long"/>
+	<field name="s_reclamo_cliente_presente" class="java.lang.String"/>
+	<field name="s_reclamo_cliente_desacuerdo" class="java.lang.String"/>
+	<field name="s_reclamo_negociacion_a_favor_eps" class="java.lang.String"/>
+	<field name="s_reclamo_subsiste_reclamo" class="java.lang.String"/>
+	<field name="s_reclamo_fundado" class="java.lang.String"/>
+	<field name="s_reclamo_cliente_desacuerdo_parcial" class="java.lang.String"/>
+	<field name="s_negociacion_reclamo_usuario_registro" class="java.lang.String"/>
+	<field name="s_datos_resolucion_reclamo" class="java.lang.String"/>
+	<field name="s_fecha_reclamo_resolucion" class="java.sql.Timestamp"/>
+	<field name="s_reclamo_resolucion" class="java.lang.Long"/>
+	<field name="s_datos_reconsideracion" class="java.lang.String"/>
+	<field name="s_reconsideracion_fecha_registro" class="java.sql.Date"/>
+	<field name="s_reconsideracion_numero" class="java.lang.Long"/>
+	<field name="s_reconsideracion_fecha_notificacion" class="java.sql.Date"/>
+	<field name="s_reconsideracion_fecha_maxima_notificacion_resolucion" class="java.sql.Date"/>
+	<field name="s_reconsideracion_fecha_negociacion" class="java.sql.Date"/>
+	<field name="s_reconsideracion_fecha_inspeccion" class="java.sql.Date"/>
+	<field name="s_reconsideracion_estado" class="java.lang.String"/>
+	<field name="s_reconsideracion_estado_descripcion" class="java.lang.String"/>
+	<field name="s_reconsideracion_tiene_negociacion" class="java.lang.String"/>
+	<field name="s_reconsideracion_tiene_resolucion" class="java.lang.String"/>
+	<field name="s_reconsideracion_usuario_registro" class="java.lang.String"/>
+	<field name="s_datos_negociacion_reconsideracion" class="java.lang.String"/>
+	<field name="s_negociacion_reconsideracion_fecha_registro" class="java.sql.Date"/>
+	<field name="s_reconsideracion_negociacion_numero" class="java.lang.Long"/>
+	<field name="s_reconsideracion_dni_negociador" class="java.lang.String"/>
+	<field name="s_reconsideracion_cliente_presente" class="java.lang.String"/>
+	<field name="s_reconsideracion_cliente_desacuerdo" class="java.lang.String"/>
+	<field name="s_reconsideracion_negociacion_a_favor_eps" class="java.lang.String"/>
+	<field name="s_reconsideracion_subsiste_reclamo" class="java.lang.String"/>
+	<field name="s_reconsideracion_fundado" class="java.lang.String"/>
+	<field name="s_reconsideracion_cliente_desacuerdo_parcial" class="java.lang.String"/>
+	<field name="s_negociacion_reconsideracion_usuario_registro" class="java.lang.String"/>
+	<field name="s_datos_resolucion_reconsideracion" class="java.lang.String"/>
+	<field name="s_fecha_reconsideracion_resolucion" class="java.sql.Timestamp"/>
+	<field name="s_reconsideracion_resolucion" class="java.lang.Long"/>
+	<field name="s_datos_reconsideracion_extemporanea" class="java.lang.String"/>
+	<field name="s_reconsideracion_extemporanea_fecha_registro" class="java.sql.Timestamp"/>
+	<field name="s_reconsideracion_extemporanea_numero" class="java.lang.Long"/>
+	<field name="s_datos_apelacion" class="java.lang.String"/>
+	<field name="s_apelacion_fecha_registro" class="java.sql.Date"/>
+	<field name="s_apelacion_numero" class="java.lang.Long"/>
+	<field name="s_apelacion_fecha_notificacion" class="java.sql.Date"/>
+	<field name="s_apelacion_fecha_maxima_notificacion_resolucion" class="java.sql.Date"/>
+	<field name="s_apelacion_estado" class="java.lang.String"/>
+	<field name="s_apelacion_estado_descripcion" class="java.lang.String"/>
+	<field name="s_apelacion_usuario_registro" class="java.lang.String"/>
+	<field name="s_datos_apelacion_sunass" class="java.lang.String"/>
+	<field name="s_sunass_resolucion_fecha" class="java.sql.Date"/>
+	<field name="s_sunass_apelacion_resultado" class="java.lang.String"/>
+	<field name="s_datos_apelacion_extemporanea" class="java.lang.String"/>
+	<field name="s_apelacion_extemporanea_fecha_registro" class="java.sql.Timestamp"/>
+	<field name="s_apelacion_extemporanea_numero" class="java.lang.Long"/>
+	<field name="s_datos_aplicacion" class="java.lang.String"/>
+	<field name="s_aplicacion_fecha_registro" class="java.sql.Date"/>
+	<field name="s_aplicacion_numero" class="java.lang.Long"/>
+	<field name="s_datos_acta_extrajudicial" class="java.lang.String"/>
+	<field name="s_acta_numero" class="java.lang.Long"/>
+	<field name="s_fecha_acta" class="java.sql.Timestamp"/>
+	<field name="s_actaextrajudicial_reclamo" class="java.lang.Long"/>
+	<field name="s_actaextrajudicial_reconsideracion" class="java.lang.Long"/>
+	<field name="s_actaextrajudicial_apelacion" class="java.lang.Long"/>
+	<field name="s_actaextrajudicial_negociacion" class="java.lang.Long"/>
+	<field name="s_actaextrajudicial_estado" class="java.lang.Integer"/>
+	<field name="s_actaextrajudicial_estado_descripcion" class="java.lang.String"/>
+	<background>
+		<band splitType="Stretch"/>
+	</background>
+	<title>
+		<band height="36" splitType="Stretch">
+			<staticText>
+				<reportElement x="1" y="0" width="554" height="36"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="18" isBold="true" isUnderline="false"/>
+				</textElement>
+				<text><![CDATA[TRAZA DE RECLAMO/PROBLEMA]]></text>
+			</staticText>
+			<image>
+				<reportElement key="image-1" x="0" y="0" width="76" height="35"/>
+				<imageExpression class="java.lang.String"><![CDATA[$P{SUBREPORT_DIR}+"logoeps.jpg"]]></imageExpression>
+			</image>
+		</band>
+	</title>
+	<detail>
+		<band height="643" splitType="Stretch">
+			<staticText>
+				<reportElement x="0" y="52" width="71" height="21"/>
+				<textElement verticalAlignment="Middle">
+					<font isBold="true" isItalic="false" isUnderline="false" isStrikeThrough="false"/>
+				</textElement>
+				<text><![CDATA[PROBLEMA]]></text>
+			</staticText>
+			<line>
+				<reportElement x="0" y="51" width="555" height="1"/>
+			</line>
+			<staticText>
+				<reportElement x="0" y="27" width="71" height="20"/>
+				<textElement verticalAlignment="Middle">
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[TIPOLOGÍA]]></text>
+			</staticText>
+			<textField isStretchWithOverflow="true">
+				<reportElement x="106" y="23" width="449" height="28" isPrintWhenDetailOverflows="true"/>
+				<box leftPadding="10"/>
+				<textElement textAlignment="Justified" verticalAlignment="Middle"/>
+				<textFieldExpression class="java.lang.String"><![CDATA[$F{s_descripcion}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="71" y="27" width="35" height="20"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle"/>
+				<textFieldExpression class="java.lang.Long"><![CDATA[$F{s_codigo_sisgeco}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="136" y="72" width="100" height="21">
+					<printWhenExpression><![CDATA[$F{s_problema_numero}!=null]]></printWhenExpression>
+				</reportElement>
+				<textElement textAlignment="Center" verticalAlignment="Middle"/>
+				<textFieldExpression class="java.lang.Long"><![CDATA[$F{s_problema_numero}]]></textFieldExpression>
+			</textField>
+			<line>
+				<reportElement x="0" y="0" width="555" height="1"/>
+			</line>
+			<staticText>
+				<reportElement x="80" y="52" width="100" height="21"/>
+				<textElement verticalAlignment="Middle">
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[FECHA REGISTRO]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="180" y="51" width="81" height="21" isPrintWhenDetailOverflows="true">
+					<printWhenExpression><![CDATA[$F{s_problema_numero}!=null]]></printWhenExpression>
+				</reportElement>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="10"/>
+				</textElement>
+				<textFieldExpression class="java.util.Date"><![CDATA[$F{s_problema_fecha_registro}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="136" y="93" width="100" height="21">
+					<printWhenExpression><![CDATA[$F{s_problema_numero}!=null]]></printWhenExpression>
+				</reportElement>
+				<textElement textAlignment="Center" verticalAlignment="Middle"/>
+				<textFieldExpression class="java.lang.String"><![CDATA[$F{s_problema_pendiente}=="SI" ? "PENDIENTE" : "ATENDIDO"]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="236" y="72" width="100" height="21"/>
+				<textElement verticalAlignment="Middle">
+					<font size="10" isBold="true"/>
+				</textElement>
+				<text><![CDATA[OP. REGISTRO]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="336" y="72" width="220" height="21" isPrintWhenDetailOverflows="true">
+					<printWhenExpression><![CDATA[$F{s_problema_numero}!=null]]></printWhenExpression>
+				</reportElement>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="10"/>
+				</textElement>
+				<textFieldExpression class="java.lang.String"><![CDATA[$F{s_problema_usuario_recepcion}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="236" y="93" width="100" height="21"/>
+				<textElement verticalAlignment="Middle">
+					<font size="10" isBold="true"/>
+				</textElement>
+				<text><![CDATA[OP. CONFORMIDAD]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="336" y="93" width="220" height="21" isPrintWhenDetailOverflows="true">
+					<printWhenExpression><![CDATA[$F{s_problema_numero}!=null]]></printWhenExpression>
+				</reportElement>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="10"/>
+				</textElement>
+				<textFieldExpression class="java.lang.String"><![CDATA[$F{s_problema_usuario_conformidad}]]></textFieldExpression>
+			</textField>
+			<line>
+				<reportElement x="0" y="116" width="555" height="1"/>
+			</line>
+			<staticText>
+				<reportElement x="0" y="117" width="71" height="21"/>
+				<textElement verticalAlignment="Middle">
+					<font isBold="true" isItalic="false" isUnderline="false" isStrikeThrough="false"/>
+				</textElement>
+				<text><![CDATA[RECLAMO]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="0" y="1" width="61" height="20"/>
+				<textElement verticalAlignment="Middle">
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[PROVINCIA]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="61" y="2" width="91" height="20"/>
+				<textElement verticalAlignment="Middle"/>
+				<textFieldExpression class="java.lang.String"><![CDATA[$F{s_provincia}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="211" y="2" width="100" height="20"/>
+				<textElement verticalAlignment="Middle"/>
+				<textFieldExpression class="java.lang.String"><![CDATA[$F{s_distrito}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="152" y="2" width="59" height="20"/>
+				<textElement verticalAlignment="Middle">
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[DISTRITO]]></text>
+			</staticText>
+			<line>
+				<reportElement x="0" y="22" width="555" height="1"/>
+			</line>
+			<textField isStretchWithOverflow="true">
+				<reportElement x="180" y="117" width="203" height="21" isPrintWhenDetailOverflows="true">
+					<printWhenExpression><![CDATA[$F{s_reclamo_numero}!=null]]></printWhenExpression>
+				</reportElement>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="10"/>
+				</textElement>
+				<textFieldExpression class="java.util.Date"><![CDATA[$F{s_reclamo_fecha_registro}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="80" y="117" width="100" height="20"/>
+				<textElement verticalAlignment="Middle">
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[FECHA REGISTRO]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="80" y="72" width="55" height="21"/>
+				<textElement verticalAlignment="Middle">
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[NÚMERO]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="80" y="93" width="55" height="21"/>
+				<textElement verticalAlignment="Middle">
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[ESTADO]]></text>
+			</staticText>
+			<textField isBlankWhenNull="true">
+				<reportElement x="396" y="2" width="73" height="20"/>
+				<textElement verticalAlignment="Middle"/>
+				<textFieldExpression class="java.lang.Long"><![CDATA[$F{s_num_inscripcion}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="320" y="2" width="76" height="20"/>
+				<textElement verticalAlignment="Middle">
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[SUMINISTRO]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="136" y="159" width="419" height="21">
+					<printWhenExpression><![CDATA[$F{s_reclamo_numero}!=null]]></printWhenExpression>
+				</reportElement>
+				<textElement verticalAlignment="Middle"/>
+				<textFieldExpression class="java.lang.String"><![CDATA[$F{s_reclamo_estado_descripcion}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="80" y="139" width="55" height="21"/>
+				<textElement verticalAlignment="Middle">
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[NÚMERO]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="136" y="139" width="100" height="21">
+					<printWhenExpression><![CDATA[$F{s_reclamo_numero}!=null]]></printWhenExpression>
+				</reportElement>
+				<textElement textAlignment="Center" verticalAlignment="Middle"/>
+				<textFieldExpression class="java.lang.Long"><![CDATA[$F{s_reclamo_numero}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="236" y="139" width="75" height="21"/>
+				<textElement verticalAlignment="Middle">
+					<font size="10" isBold="true"/>
+				</textElement>
+				<text><![CDATA[OP. REGISTRO]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="80" y="159" width="55" height="21"/>
+				<textElement verticalAlignment="Middle">
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[ESTADO]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="311" y="138" width="244" height="21" isPrintWhenDetailOverflows="true">
+					<printWhenExpression><![CDATA[$F{s_reclamo_numero}!=null]]></printWhenExpression>
+				</reportElement>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="10"/>
+				</textElement>
+				<textFieldExpression class="java.lang.String"><![CDATA[$F{s_reclamo_usuario_recepcion}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="80" y="182" width="81" height="21"/>
+				<textElement verticalAlignment="Middle">
+					<font isBold="true" isItalic="false" isUnderline="false" isStrikeThrough="false"/>
+				</textElement>
+				<text><![CDATA[NEGOCIACIÓN]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="220" y="202" width="75" height="21">
+					<printWhenExpression><![CDATA[$F{s_reclamo_numero}!=null]]></printWhenExpression>
+				</reportElement>
+				<textElement textAlignment="Center" verticalAlignment="Middle"/>
+				<textFieldExpression class="java.lang.Long"><![CDATA[$F{s_reclamo_negociacion_numero}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="161" y="202" width="59" height="21"/>
+				<textElement verticalAlignment="Middle">
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[NÚMERO]]></text>
+			</staticText>
+			<textField isStretchWithOverflow="true">
+				<reportElement x="220" y="182" width="203" height="21" isPrintWhenDetailOverflows="true">
+					<printWhenExpression><![CDATA[$F{s_reclamo_numero}!=null]]></printWhenExpression>
+				</reportElement>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="10"/>
+				</textElement>
+				<textFieldExpression class="java.util.Date"><![CDATA[$F{s_negociacion_reclamo_fecha_registro}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="161" y="182" width="59" height="21"/>
+				<textElement verticalAlignment="Middle">
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[FECHA]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="366" y="203" width="189" height="21">
+					<printWhenExpression><![CDATA[$F{s_reclamo_numero}!=null]]></printWhenExpression>
+				</reportElement>
+				<textElement textAlignment="Center" verticalAlignment="Middle"/>
+				<textFieldExpression class="java.lang.String"><![CDATA[$F{s_negociacion_reclamo_usuario_registro}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="295" y="203" width="71" height="21"/>
+				<textElement verticalAlignment="Middle">
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[NEGOCIADOR]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="251" y="224" width="44" height="20"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle"/>
+				<textFieldExpression class="java.lang.String"><![CDATA[$F{s_reclamo_cliente_presente}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="161" y="224" width="90" height="20"/>
+				<textElement verticalAlignment="Middle">
+					<font size="10" isBold="true"/>
+				</textElement>
+				<text><![CDATA[¿SE PRESENTÓ?]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="383" y="224" width="39" height="20"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle"/>
+				<textFieldExpression class="java.lang.String"><![CDATA[$F{s_reclamo_fundado}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="295" y="224" width="88" height="20"/>
+				<textElement verticalAlignment="Middle">
+					<font size="10" isBold="true"/>
+				</textElement>
+				<text><![CDATA[¿FUNDADO?]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="516" y="224" width="39" height="20"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle"/>
+				<textFieldExpression class="java.lang.String"><![CDATA[$F{s_reclamo_subsiste_reclamo}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="428" y="224" width="88" height="20"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="10" isBold="true"/>
+				</textElement>
+				<text><![CDATA[¿SUBSISTE?]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="80" y="244" width="88" height="21"/>
+				<textElement verticalAlignment="Middle">
+					<font isBold="true" isItalic="false" isUnderline="false" isStrikeThrough="false"/>
+				</textElement>
+				<text><![CDATA[N° RESOLUCIÓN]]></text>
+			</staticText>
+			<textField isStretchWithOverflow="true">
+				<reportElement x="168" y="244" width="133" height="21" isPrintWhenDetailOverflows="true">
+					<printWhenExpression><![CDATA[$F{s_reclamo_numero}!=null]]></printWhenExpression>
+				</reportElement>
+				<textElement verticalAlignment="Middle">
+					<font size="10"/>
+				</textElement>
+				<textFieldExpression class="java.lang.Long"><![CDATA[$F{s_reclamo_resolucion}]]></textFieldExpression>
+			</textField>
+			<line>
+				<reportElement x="0" y="272" width="555" height="1"/>
+			</line>
+			<staticText>
+				<reportElement x="80" y="315" width="55" height="21"/>
+				<textElement verticalAlignment="Middle">
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[ESTADO]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="383" y="380" width="39" height="20">
+					<printWhenExpression><![CDATA[$F{s_reconsideracion_negociacion_numero}!=null]]></printWhenExpression>
+				</reportElement>
+				<textElement textAlignment="Center" verticalAlignment="Middle"/>
+				<textFieldExpression class="java.lang.String"><![CDATA[$F{s_reconsideracion_fundado}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="236" y="295" width="75" height="21"/>
+				<textElement verticalAlignment="Middle">
+					<font size="10" isBold="true"/>
+				</textElement>
+				<text><![CDATA[OP. REGISTRO]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="251" y="380" width="44" height="20">
+					<printWhenExpression><![CDATA[$F{s_reconsideracion_negociacion_numero}!=null]]></printWhenExpression>
+				</reportElement>
+				<textElement textAlignment="Center" verticalAlignment="Middle"/>
+				<textFieldExpression class="java.lang.String"><![CDATA[$F{s_reconsideracion_cliente_presente}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="220" y="358" width="75" height="21">
+					<printWhenExpression><![CDATA[$F{s_reconsideracion_negociacion_numero}!=null]]></printWhenExpression>
+				</reportElement>
+				<textElement textAlignment="Center" verticalAlignment="Middle"/>
+				<textFieldExpression class="java.lang.Long"><![CDATA[$F{s_reconsideracion_negociacion_numero}]]></textFieldExpression>
+			</textField>
+			<textField isStretchWithOverflow="true">
+				<reportElement x="220" y="338" width="203" height="21" isPrintWhenDetailOverflows="true">
+					<printWhenExpression><![CDATA[$F{s_reconsideracion_negociacion_numero}!=null]]></printWhenExpression>
+				</reportElement>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="10"/>
+				</textElement>
+				<textFieldExpression class="java.util.Date"><![CDATA[$F{s_negociacion_reconsideracion_fecha_registro}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="428" y="380" width="88" height="20"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="10" isBold="true"/>
+				</textElement>
+				<text><![CDATA[¿SUBSISTE?]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="80" y="338" width="81" height="21"/>
+				<textElement verticalAlignment="Middle">
+					<font isBold="true" isItalic="false" isUnderline="false" isStrikeThrough="false"/>
+				</textElement>
+				<text><![CDATA[NEGOCIACIÓN]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="161" y="358" width="59" height="21"/>
+				<textElement verticalAlignment="Middle">
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[NÚMERO]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="516" y="380" width="39" height="20">
+					<printWhenExpression><![CDATA[$F{s_reconsideracion_negociacion_numero}!=null]]></printWhenExpression>
+				</reportElement>
+				<textElement textAlignment="Center" verticalAlignment="Middle"/>
+				<textFieldExpression class="java.lang.String"><![CDATA[$F{s_reconsideracion_subsiste_reclamo}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="311" y="295" width="245" height="21" isPrintWhenDetailOverflows="true">
+					<printWhenExpression><![CDATA[$F{s_reconsideracion_numero}!=null]]></printWhenExpression>
+				</reportElement>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="10"/>
+				</textElement>
+				<textFieldExpression class="java.lang.String"><![CDATA[$F{s_reconsideracion_usuario_registro}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="161" y="380" width="90" height="20"/>
+				<textElement verticalAlignment="Middle">
+					<font size="10" isBold="true"/>
+				</textElement>
+				<text><![CDATA[¿SE PRESENTÓ?]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="366" y="359" width="190" height="21">
+					<printWhenExpression><![CDATA[$F{s_reconsideracion_negociacion_numero}!=null]]></printWhenExpression>
+				</reportElement>
+				<textElement textAlignment="Center" verticalAlignment="Middle"/>
+				<textFieldExpression class="java.lang.String"><![CDATA[$F{s_negociacion_reconsideracion_usuario_registro}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="80" y="400" width="88" height="21"/>
+				<textElement verticalAlignment="Middle">
+					<font isBold="true" isItalic="false" isUnderline="false" isStrikeThrough="false"/>
+				</textElement>
+				<text><![CDATA[N° RESOLUCIÓN]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="295" y="380" width="88" height="20"/>
+				<textElement verticalAlignment="Middle">
+					<font size="10" isBold="true"/>
+				</textElement>
+				<text><![CDATA[¿FUNDADO?]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="161" y="338" width="59" height="21"/>
+				<textElement verticalAlignment="Middle">
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[FECHA]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="295" y="359" width="71" height="21"/>
+				<textElement verticalAlignment="Middle">
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[NEGOCIADOR]]></text>
+			</staticText>
+			<textField isStretchWithOverflow="true">
+				<reportElement x="168" y="400" width="133" height="21" isPrintWhenDetailOverflows="true">
+					<printWhenExpression><![CDATA[$F{s_reconsideracion_resolucion}!=null]]></printWhenExpression>
+				</reportElement>
+				<textElement verticalAlignment="Middle">
+					<font size="10"/>
+				</textElement>
+				<textFieldExpression class="java.lang.Long"><![CDATA[$F{s_reconsideracion_resolucion}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="136" y="315" width="420" height="21">
+					<printWhenExpression><![CDATA[$F{s_reconsideracion_numero}!=null]]></printWhenExpression>
+				</reportElement>
+				<textElement verticalAlignment="Middle"/>
+				<textFieldExpression class="java.lang.String"><![CDATA[$F{s_reconsideracion_estado_descripcion}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="136" y="295" width="100" height="21">
+					<printWhenExpression><![CDATA[$F{s_reconsideracion_numero}!=null]]></printWhenExpression>
+				</reportElement>
+				<textElement textAlignment="Center" verticalAlignment="Middle"/>
+				<textFieldExpression class="java.lang.Long"><![CDATA[$F{s_reconsideracion_numero}]]></textFieldExpression>
+			</textField>
+			<textField isStretchWithOverflow="true">
+				<reportElement x="180" y="273" width="203" height="21" isPrintWhenDetailOverflows="true">
+					<printWhenExpression><![CDATA[$F{s_reconsideracion_numero}!=null]]></printWhenExpression>
+				</reportElement>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="10"/>
+				</textElement>
+				<textFieldExpression class="java.util.Date"><![CDATA[$F{s_reconsideracion_fecha_registro}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="80" y="295" width="55" height="21"/>
+				<textElement verticalAlignment="Middle">
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[NÚMERO]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="80" y="273" width="100" height="21"/>
+				<textElement verticalAlignment="Middle">
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[FECHA REGISTRO]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="0" y="273" width="71" height="21"/>
+				<textElement verticalAlignment="Middle">
+					<font size="10" isBold="true" isItalic="false" isUnderline="false" isStrikeThrough="false"/>
+				</textElement>
+				<text><![CDATA[RECONSIDER.]]></text>
+			</staticText>
+			<line>
+				<reportElement x="0" y="422" width="555" height="1"/>
+			</line>
+			<staticText>
+				<reportElement x="1" y="425" width="179" height="19"/>
+				<textElement verticalAlignment="Middle">
+					<font size="10" isBold="true" isItalic="false" isUnderline="false" isStrikeThrough="false"/>
+				</textElement>
+				<text><![CDATA[RECONSIDER. EXTEMPORÁNEA]]></text>
+			</staticText>
+			<textField isStretchWithOverflow="true">
+				<reportElement x="282" y="425" width="55" height="21" isPrintWhenDetailOverflows="true">
+					<printWhenExpression><![CDATA[$F{s_reconsideracion_extemporanea_numero}!=null]]></printWhenExpression>
+				</reportElement>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="10"/>
+				</textElement>
+				<textFieldExpression class="java.sql.Timestamp"><![CDATA[$F{s_reconsideracion_extemporanea_fecha_registro}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="182" y="425" width="99" height="21"/>
+				<textElement verticalAlignment="Middle">
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[FECHA REGISTRO]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="400" y="423" width="100" height="21">
+					<printWhenExpression><![CDATA[$F{s_reconsideracion_extemporanea_numero}!=null]]></printWhenExpression>
+				</reportElement>
+				<textElement textAlignment="Center" verticalAlignment="Middle"/>
+				<textFieldExpression class="java.lang.Long"><![CDATA[$F{s_reconsideracion_extemporanea_numero}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="344" y="423" width="55" height="21"/>
+				<textElement verticalAlignment="Middle">
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[NÚMERO]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="137" y="474" width="100" height="21">
+					<printWhenExpression><![CDATA[$F{s_apelacion_numero}!=null]]></printWhenExpression>
+				</reportElement>
+				<textElement textAlignment="Center" verticalAlignment="Middle"/>
+				<textFieldExpression class="java.lang.Long"><![CDATA[$F{s_apelacion_numero}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="81" y="474" width="55" height="21"/>
+				<textElement verticalAlignment="Middle">
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[NÚMERO]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="1" y="452" width="71" height="21"/>
+				<textElement verticalAlignment="Middle">
+					<font size="10" isBold="true" isItalic="false" isUnderline="false" isStrikeThrough="false"/>
+				</textElement>
+				<text><![CDATA[APELACION]]></text>
+			</staticText>
+			<textField isStretchWithOverflow="true">
+				<reportElement x="181" y="452" width="203" height="21" isPrintWhenDetailOverflows="true">
+					<printWhenExpression><![CDATA[$F{s_apelacion_numero}!=null]]></printWhenExpression>
+				</reportElement>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="10"/>
+				</textElement>
+				<textFieldExpression class="java.util.Date"><![CDATA[$F{s_apelacion_fecha_registro}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="81" y="494" width="55" height="21"/>
+				<textElement verticalAlignment="Middle">
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[ESTADO]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="311" y="474" width="246" height="21" isPrintWhenDetailOverflows="true">
+					<printWhenExpression><![CDATA[$F{s_apelacion_numero}!=null]]></printWhenExpression>
+				</reportElement>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="10"/>
+				</textElement>
+				<textFieldExpression class="java.lang.String"><![CDATA[$F{s_apelacion_usuario_registro}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="237" y="474" width="74" height="21"/>
+				<textElement verticalAlignment="Middle">
+					<font size="10" isBold="true"/>
+				</textElement>
+				<text><![CDATA[OP. REGISTRO]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="137" y="494" width="420" height="21">
+					<printWhenExpression><![CDATA[$F{s_apelacion_numero}!=null]]></printWhenExpression>
+				</reportElement>
+				<textElement verticalAlignment="Middle"/>
+				<textFieldExpression class="java.lang.String"><![CDATA[$F{s_apelacion_estado_descripcion}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="81" y="452" width="100" height="21"/>
+				<textElement verticalAlignment="Middle">
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[FECHA REGISTRO]]></text>
+			</staticText>
+			<line>
+				<reportElement x="0" y="446" width="555" height="1"/>
+			</line>
+			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+				<reportElement x="282" y="520" width="55" height="21" isPrintWhenDetailOverflows="true">
+					<printWhenExpression><![CDATA[$F{s_apelacion_extemporanea_numero}!=null]]></printWhenExpression>
+				</reportElement>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="10"/>
+				</textElement>
+				<textFieldExpression class="java.sql.Timestamp"><![CDATA[$F{s_apelacion_extemporanea_fecha_registro}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="152" y="520" width="129" height="21"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[FECHA REGISTRO]]></text>
+			</staticText>
+			<textField isBlankWhenNull="true">
+				<reportElement x="411" y="520" width="100" height="21">
+					<printWhenExpression><![CDATA[$F{s_apelacion_extemporanea_numero}!=null]]></printWhenExpression>
+				</reportElement>
+				<textElement textAlignment="Center" verticalAlignment="Middle"/>
+				<textFieldExpression class="java.lang.Long"><![CDATA[$F{s_apelacion_extemporanea_numero}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="344" y="520" width="67" height="21"/>
+				<textElement verticalAlignment="Middle">
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[NÚMERO]]></text>
+			</staticText>
+			<line>
+				<reportElement x="0" y="517" width="555" height="1"/>
+			</line>
+			<staticText>
+				<reportElement x="1" y="520" width="151" height="21"/>
+				<textElement verticalAlignment="Middle">
+					<font size="10" isBold="true" isItalic="false" isUnderline="false" isStrikeThrough="false"/>
+				</textElement>
+				<text><![CDATA[APELACIÓN. EXTEMPORÁNEA]]></text>
+			</staticText>
+			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+				<reportElement x="282" y="545" width="55" height="21" isPrintWhenDetailOverflows="true">
+					<printWhenExpression><![CDATA[$F{s_sunass_resolucion_fecha}!=null]]></printWhenExpression>
+				</reportElement>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="10"/>
+				</textElement>
+				<textFieldExpression class="java.util.Date"><![CDATA[$F{s_sunass_resolucion_fecha}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="411" y="545" width="144" height="21">
+					<printWhenExpression><![CDATA[$F{s_sunass_resolucion_fecha}!=null]]></printWhenExpression>
+				</reportElement>
+				<textElement textAlignment="Center" verticalAlignment="Middle"/>
+				<textFieldExpression class="java.lang.String"><![CDATA[$F{s_sunass_apelacion_resultado}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="1" y="545" width="151" height="21"/>
+				<textElement verticalAlignment="Middle">
+					<font size="10" isBold="true" isItalic="false" isUnderline="false" isStrikeThrough="false"/>
+				</textElement>
+				<text><![CDATA[RESOLUCIÓN SUNASS]]></text>
+			</staticText>
+			<line>
+				<reportElement x="0" y="542" width="555" height="1"/>
+			</line>
+			<staticText>
+				<reportElement x="152" y="545" width="129" height="21"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[FECHA REGISTRO]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="344" y="545" width="67" height="21"/>
+				<textElement verticalAlignment="Middle">
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[RESULTADO]]></text>
+			</staticText>
+			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+				<reportElement x="282" y="569" width="55" height="21" isPrintWhenDetailOverflows="true">
+					<printWhenExpression><![CDATA[$F{s_aplicacion_numero}!=null]]></printWhenExpression>
+				</reportElement>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="10"/>
+				</textElement>
+				<textFieldExpression class="java.util.Date"><![CDATA[$F{s_aplicacion_fecha_registro}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="411" y="569" width="100" height="21">
+					<printWhenExpression><![CDATA[$F{s_aplicacion_numero}!=null]]></printWhenExpression>
+				</reportElement>
+				<textElement textAlignment="Center" verticalAlignment="Middle"/>
+				<textFieldExpression class="java.lang.Long"><![CDATA[$F{s_aplicacion_numero}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="1" y="569" width="151" height="21"/>
+				<textElement verticalAlignment="Middle">
+					<font size="10" isBold="true" isItalic="false" isUnderline="false" isStrikeThrough="false"/>
+				</textElement>
+				<text><![CDATA[SOLICITUD DE APLICACIÓN]]></text>
+			</staticText>
+			<line>
+				<reportElement x="0" y="566" width="555" height="1"/>
+			</line>
+			<staticText>
+				<reportElement x="152" y="569" width="129" height="21"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[FECHA REGISTRO]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="344" y="569" width="67" height="21"/>
+				<textElement verticalAlignment="Middle">
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[NÚMERO]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="152" y="596" width="129" height="21"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[FECHA REGISTRO]]></text>
+			</staticText>
+			<line>
+				<reportElement x="0" y="593" width="555" height="1"/>
+			</line>
+			<textField isStretchWithOverflow="true" pattern="dd/MM/yyyy" isBlankWhenNull="true">
+				<reportElement x="282" y="596" width="55" height="21" isPrintWhenDetailOverflows="true">
+					<printWhenExpression><![CDATA[$F{s_acta_numero}!=null]]></printWhenExpression>
+				</reportElement>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="10"/>
+				</textElement>
+				<textFieldExpression class="java.util.Date"><![CDATA[$F{s_fecha_acta}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="1" y="596" width="151" height="21"/>
+				<textElement verticalAlignment="Middle">
+					<font size="10" isBold="true" isItalic="false" isUnderline="false" isStrikeThrough="false"/>
+				</textElement>
+				<text><![CDATA[ACTA EXTRAJUDICIAL]]></text>
+			</staticText>
+			<textField isBlankWhenNull="true">
+				<reportElement x="411" y="596" width="100" height="21">
+					<printWhenExpression><![CDATA[$F{s_acta_numero}!=null]]></printWhenExpression>
+				</reportElement>
+				<textElement textAlignment="Center" verticalAlignment="Middle"/>
+				<textFieldExpression class="java.lang.Long"><![CDATA[$F{s_acta_numero}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="344" y="596" width="67" height="21"/>
+				<textElement verticalAlignment="Middle">
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[NÚMERO]]></text>
+			</staticText>
+			<textField isBlankWhenNull="true">
+				<reportElement x="211" y="617" width="344" height="21">
+					<printWhenExpression><![CDATA[$F{s_apelacion_numero}!=null]]></printWhenExpression>
+				</reportElement>
+				<textElement verticalAlignment="Middle"/>
+				<textFieldExpression class="java.lang.String"><![CDATA[$F{s_actaextrajudicial_estado}==null?"NO PRESENTA":($F{s_actaextrajudicial_estado}+"-"+$F{s_actaextrajudicial_estado_descripcion})]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="152" y="617" width="59" height="21"/>
+				<textElement verticalAlignment="Middle">
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[ESTADO]]></text>
+			</staticText>
+		</band>
+	</detail>
+</jasperReport>

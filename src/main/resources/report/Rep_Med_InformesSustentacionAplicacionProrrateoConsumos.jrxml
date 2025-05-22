@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="InformesSustentacionAplicacionProrrateo" pageWidth="595" pageHeight="842" whenNoDataType="AllSectionsNoDetail" columnWidth="595" leftMargin="0" rightMargin="0" topMargin="0" bottomMargin="0">
+	<property name="ireport.zoom" value="0.7697371773460598"/>
+	<property name="ireport.x" value="0"/>
+	<property name="ireport.y" value="0"/>
+	<parameter name="SUBREPORT_DIR" class="java.lang.String"/>
+	<parameter name="num_inscripcion" class="java.lang.Long"/>
+	<parameter name="flag_excel" class="java.lang.Boolean">
+		<defaultValueExpression><![CDATA[]]></defaultValueExpression>
+	</parameter>
+	<queryString>
+		<![CDATA[select num_inscripcion, mes_periodo_inicial, anio_periodo_inicial from tb_informe_prorrateo_consumos WHERE num_inscripcion = $P{num_inscripcion} ORDER BY mes_periodo_final]]>
+	</queryString>
+	<field name="num_inscripcion" class="java.lang.Long"/>
+	<field name="mes_periodo_inicial" class="java.lang.Integer"/>
+	<field name="anio_periodo_inicial" class="java.lang.Integer"/>
+	<title>
+		<band/>
+	</title>
+	<pageHeader>
+		<band height="90">
+			<printWhenExpression><![CDATA[$F{num_inscripcion}==null]]></printWhenExpression>
+			<textField isBlankWhenNull="true">
+				<reportElement x="27" y="49" width="528" height="40" forecolor="#FF3333"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle"/>
+				<textFieldExpression class="java.lang.String"><![CDATA["NO SE ENCONTRÓ INFORMACIÓN DE APLICACIÓN DE PRORRATEO DE CONSUMOS DE SUMINISTRO N°  "+$P{num_inscripcion}]]></textFieldExpression>
+			</textField>
+		</band>
+	</pageHeader>
+	<detail>
+		<band height="611">
+			<subreport>
+				<reportElement x="0" y="0" width="595" height="611"/>
+				<subreportParameter name="num_inscripcion">
+					<subreportParameterExpression><![CDATA[$F{num_inscripcion}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="SUBREPORT_DIR">
+					<subreportParameterExpression><![CDATA[$P{SUBREPORT_DIR}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="flag_excel">
+					<subreportParameterExpression><![CDATA[$P{flag_excel}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="mes_periodo_inicial">
+					<subreportParameterExpression><![CDATA[$F{mes_periodo_inicial}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="anio_periodo_inicial">
+					<subreportParameterExpression><![CDATA[$F{anio_periodo_inicial}]]></subreportParameterExpression>
+				</subreportParameter>
+				<connectionExpression><![CDATA[$P{REPORT_CONNECTION}]]></connectionExpression>
+				<subreportExpression class="java.lang.String"><![CDATA[$P{SUBREPORT_DIR} + "Rep_Med_InformeSustentacionAplicacionProrrateoConsumos.jasper"]]></subreportExpression>
+			</subreport>
+		</band>
+	</detail>
+	<summary>
+		<band>
+			<printWhenExpression><![CDATA[]]></printWhenExpression>
+		</band>
+	</summary>
+</jasperReport>

@@ -1,0 +1,255 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="null" pageWidth="595" pageHeight="842" columnWidth="595" leftMargin="0" rightMargin="0" topMargin="0" bottomMargin="0" isTitleNewPage="true">
+	<property name="ireport.zoom" value="1.1269722013523669"/>
+	<property name="ireport.x" value="0"/>
+	<property name="ireport.y" value="0"/>
+	<parameter name="SUBREPORT_DIR" class="java.lang.String"/>
+	<parameter name="num_convenio" class="java.lang.Long"/>
+	<parameter name="duplicado" class="java.lang.Boolean">
+		<defaultValueExpression><![CDATA[false]]></defaultValueExpression>
+	</parameter>
+	<queryString>
+		<![CDATA[select * from sp_mac_rep_convenio_declaraciones_juradas($P{num_convenio});]]>
+	</queryString>
+	<field name="v_solicitante1" class="java.lang.String"/>
+	<field name="v_doc_identidad1" class="java.lang.String"/>
+	<field name="v_desc_tipodoc_titu_t" class="java.lang.String"/>
+	<field name="v_num_doc_titu" class="java.lang.String"/>
+	<field name="v_nombre_titular" class="java.lang.String"/>
+	<field name="v_dire_predio1" class="java.lang.String"/>
+	<field name="v_esposo" class="java.lang.String"/>
+	<field name="v_hijo" class="java.lang.String"/>
+	<field name="v_padre" class="java.lang.String"/>
+	<field name="v_madre" class="java.lang.String"/>
+	<field name="v_otro_filiacion" class="java.lang.String"/>
+	<field name="v_espef_otro_filiacion" class="java.lang.String"/>
+	<field name="v_num_inscripcion1" class="java.lang.String"/>
+	<field name="v_motivo" class="java.lang.String"/>
+	<field name="v_reclamo" class="java.lang.String"/>
+	<field name="v_con_pago" class="java.lang.String"/>
+	<field name="v_conex_serv_domi" class="java.lang.String"/>
+	<field name="v_otra_finalidad" class="java.lang.String"/>
+	<field name="v_espef_otra_finalida" class="java.lang.String"/>
+	<field name="v_fecha_cade1" class="java.lang.String"/>
+	<field name="v_localidad" class="java.lang.String"/>
+	<field name="v_solicitante2" class="java.lang.String"/>
+	<field name="v_doc_identidad2" class="java.lang.String"/>
+	<field name="v_dire_predio2" class="java.lang.String"/>
+	<field name="v_propietario" class="java.lang.String"/>
+	<field name="v_inquilino" class="java.lang.String"/>
+	<field name="v_rep_legal" class="java.lang.String"/>
+	<field name="v_otro_calidad" class="java.lang.String"/>
+	<field name="v_espef_otra_calidad" class="java.lang.String"/>
+	<field name="v_num_inscripcion2" class="java.lang.Long"/>
+	<field name="v_nom_provincia2" class="java.lang.String"/>
+	<field name="v_fecha2" class="java.lang.String"/>
+	<field name="v_monto_deuda" class="java.math.BigDecimal"/>
+	<field name="v_id_corr_convenio" class="java.lang.Long"/>
+	<field name="v_domestica1" class="java.lang.String"/>
+	<field name="v_domestica2" class="java.lang.String"/>
+	<field name="v_comercial" class="java.lang.String"/>
+	<field name="v_estatal" class="java.lang.String"/>
+	<field name="v_industrial" class="java.lang.String"/>
+	<field name="v_social" class="java.lang.String"/>
+	<field name="v_fecha_cade2" class="java.lang.String"/>
+	<field name="v_nom_distrito2" class="java.lang.String"/>
+	<field name="v_serv_agua" class="java.lang.String"/>
+	<field name="v_serv_desague" class="java.lang.String"/>
+	<field name="v_id_provincia" class="java.lang.Integer"/>
+	<field name="v_id_distrito" class="java.lang.Integer"/>
+	<title>
+		<band height="104" splitType="Stretch">
+			<printWhenExpression><![CDATA[$F{v_solicitante1}!=null]]></printWhenExpression>
+			<subreport>
+				<reportElement x="0" y="0" width="595" height="104">
+					<printWhenExpression><![CDATA[$F{v_solicitante1}!=null]]></printWhenExpression>
+				</reportElement>
+				<subreportParameter name="motivo">
+					<subreportParameterExpression><![CDATA[$F{v_motivo}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="desc_tipodoc_titu_t">
+					<subreportParameterExpression><![CDATA[$F{v_desc_tipodoc_titu_t}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="num_inscripcion">
+					<subreportParameterExpression><![CDATA[$F{v_num_inscripcion1}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="duplicado">
+					<subreportParameterExpression><![CDATA[$P{duplicado}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="SUBREPORT_DIR">
+					<subreportParameterExpression><![CDATA[$P{SUBREPORT_DIR}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="otra_finalidad">
+					<subreportParameterExpression><![CDATA[$F{v_otra_finalidad}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="padre">
+					<subreportParameterExpression><![CDATA[$F{v_padre}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="conv_pago">
+					<subreportParameterExpression><![CDATA[$F{v_con_pago}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="nombre_fecha1">
+					<subreportParameterExpression><![CDATA[$F{v_fecha_cade1}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="nombre_titular">
+					<subreportParameterExpression><![CDATA[$F{v_nombre_titular}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="num_doc_titu">
+					<subreportParameterExpression><![CDATA[$F{v_num_doc_titu}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="localidad">
+					<subreportParameterExpression><![CDATA[$F{v_localidad}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="espec_otra_finalidad">
+					<subreportParameterExpression><![CDATA[$F{v_espef_otra_finalida}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="solicitante1">
+					<subreportParameterExpression><![CDATA[$F{v_solicitante1}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="id_provincia">
+					<subreportParameterExpression><![CDATA[$F{v_id_provincia}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="conex_serv_dome">
+					<subreportParameterExpression><![CDATA[$F{v_conex_serv_domi}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="doc_identidad1">
+					<subreportParameterExpression><![CDATA[$F{v_doc_identidad1}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="reclamo">
+					<subreportParameterExpression><![CDATA[$F{v_reclamo}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="dir_predio1">
+					<subreportParameterExpression><![CDATA[$F{v_dire_predio1}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="id_distrito">
+					<subreportParameterExpression><![CDATA[$F{v_id_distrito}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="espec_otra_filiacion">
+					<subreportParameterExpression><![CDATA[$F{v_espef_otro_filiacion}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="esposo">
+					<subreportParameterExpression><![CDATA[$F{v_esposo}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="madre">
+					<subreportParameterExpression><![CDATA[$F{v_madre}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="hijo">
+					<subreportParameterExpression><![CDATA[$F{v_hijo}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="otra_filiacion">
+					<subreportParameterExpression><![CDATA[$F{v_otro_filiacion}]]></subreportParameterExpression>
+				</subreportParameter>
+				<connectionExpression><![CDATA[$P{REPORT_CONNECTION}]]></connectionExpression>
+				<subreportExpression class="java.lang.String"><![CDATA[$P{SUBREPORT_DIR}+"Rep_MAC_DeclaracionJuradaConvenio_Anexo01.jasper"]]></subreportExpression>
+			</subreport>
+		</band>
+	</title>
+	<pageHeader>
+		<band splitType="Stretch"/>
+	</pageHeader>
+	<columnHeader>
+		<band splitType="Stretch"/>
+	</columnHeader>
+	<detail>
+		<band splitType="Stretch"/>
+	</detail>
+	<columnFooter>
+		<band splitType="Stretch"/>
+	</columnFooter>
+	<summary>
+		<band height="197" splitType="Stretch">
+			<printWhenExpression><![CDATA[$F{v_solicitante2}!=null]]></printWhenExpression>
+			<subreport>
+				<reportElement x="0" y="0" width="595" height="197">
+					<printWhenExpression><![CDATA[$F{v_solicitante2}!=null]]></printWhenExpression>
+				</reportElement>
+				<subreportParameter name="duplicado">
+					<subreportParameterExpression><![CDATA[$P{duplicado}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="estatal">
+					<subreportParameterExpression><![CDATA[$F{v_estatal}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="id_convenio">
+					<subreportParameterExpression><![CDATA[$F{v_id_corr_convenio}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="SUBREPORT_DIR">
+					<subreportParameterExpression><![CDATA[$P{SUBREPORT_DIR}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="nomb_distrito2">
+					<subreportParameterExpression><![CDATA[$F{v_nom_distrito2}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="espec_otra_calidad">
+					<subreportParameterExpression><![CDATA[$F{v_espef_otra_calidad}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="repre_legal">
+					<subreportParameterExpression><![CDATA[$F{v_rep_legal}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="comercial">
+					<subreportParameterExpression><![CDATA[$F{v_comercial}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="monto_deuda">
+					<subreportParameterExpression><![CDATA[$F{v_monto_deuda}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="nombre_provincia">
+					<subreportParameterExpression><![CDATA[$F{v_nom_provincia2}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="localidad">
+					<subreportParameterExpression><![CDATA[$F{v_localidad}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="solicitante2">
+					<subreportParameterExpression><![CDATA[$F{v_solicitante2}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="id_provincia">
+					<subreportParameterExpression><![CDATA[$F{v_id_provincia}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="doc_identidad2">
+					<subreportParameterExpression><![CDATA[$F{v_doc_identidad2}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="serv_agua">
+					<subreportParameterExpression><![CDATA[$F{v_serv_agua}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="social">
+					<subreportParameterExpression><![CDATA[$F{v_social}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="dir_predio2">
+					<subreportParameterExpression><![CDATA[$F{v_dire_predio2}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="propietario">
+					<subreportParameterExpression><![CDATA[$F{v_propietario}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="id_distrito">
+					<subreportParameterExpression><![CDATA[$F{v_id_distrito}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="inquilino">
+					<subreportParameterExpression><![CDATA[$F{v_inquilino}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="otra_calidad">
+					<subreportParameterExpression><![CDATA[$F{v_otro_calidad}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="domestica1">
+					<subreportParameterExpression><![CDATA[$F{v_domestica1}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="domestica2">
+					<subreportParameterExpression><![CDATA[$F{v_domestica2}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="nomb_fecha2">
+					<subreportParameterExpression><![CDATA[$F{v_fecha_cade2}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="fecha">
+					<subreportParameterExpression><![CDATA[$F{v_fecha2}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="industrial">
+					<subreportParameterExpression><![CDATA[$F{v_industrial}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="num_inscripcion2">
+					<subreportParameterExpression><![CDATA[$F{v_num_inscripcion2}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="serv_desague">
+					<subreportParameterExpression><![CDATA[$F{v_serv_desague}]]></subreportParameterExpression>
+				</subreportParameter>
+				<connectionExpression><![CDATA[$P{REPORT_CONNECTION}]]></connectionExpression>
+				<subreportExpression class="java.lang.String"><![CDATA[$P{SUBREPORT_DIR}+"Rep_MAC_DeclaracionJuradaConvenio_Anexo02.jasper"]]></subreportExpression>
+			</subreport>
+		</band>
+	</summary>
+</jasperReport>

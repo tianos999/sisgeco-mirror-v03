@@ -1,0 +1,427 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="report name" pageWidth="595" pageHeight="842" columnWidth="595" leftMargin="0" rightMargin="0" topMargin="0" bottomMargin="0" scriptletClass="reportescriptlet.MetodosScriptlet">
+	<property name="ireport.zoom" value="2.0"/>
+	<property name="ireport.x" value="0"/>
+	<property name="ireport.y" value="0"/>
+	<parameter name="anio" class="java.lang.Integer">
+		<defaultValueExpression><![CDATA[]]></defaultValueExpression>
+	</parameter>
+	<parameter name="TIPO_SALIDA" class="java.lang.String">
+		<defaultValueExpression><![CDATA["PDF"]]></defaultValueExpression>
+	</parameter>
+	<parameter name="desc_mes" class="java.lang.String">
+		<defaultValueExpression><![CDATA[]]></defaultValueExpression>
+	</parameter>
+	<parameter name="mes" class="java.lang.Integer">
+		<defaultValueExpression><![CDATA[]]></defaultValueExpression>
+	</parameter>
+	<queryString>
+		<![CDATA[SELECT * FROM estadisticos.sp_resumen_detalle_cobranza_por_zonales($P{anio},$P{mes});]]>
+	</queryString>
+	<field name="desc_periodo" class="java.lang.String"/>
+	<field name="n_piura" class="java.lang.Long"/>
+	<field name="t_piura" class="java.math.BigDecimal"/>
+	<field name="n_chulucanas" class="java.lang.Long"/>
+	<field name="t_chulucanas" class="java.math.BigDecimal"/>
+	<field name="n_paita" class="java.lang.Long"/>
+	<field name="t_paita" class="java.math.BigDecimal"/>
+	<field name="n_sullana" class="java.lang.Long"/>
+	<field name="t_sullana" class="java.math.BigDecimal"/>
+	<field name="n_talara" class="java.lang.Long"/>
+	<field name="t_talara" class="java.math.BigDecimal"/>
+	<variable name="n_piura_1" class="java.lang.Long" calculation="Sum">
+		<variableExpression><![CDATA[$F{n_piura}]]></variableExpression>
+	</variable>
+	<variable name="t_piura_1" class="java.math.BigDecimal" calculation="Sum">
+		<variableExpression><![CDATA[$F{t_piura}]]></variableExpression>
+	</variable>
+	<variable name="n_chulucanas_1" class="java.lang.Long" calculation="Sum">
+		<variableExpression><![CDATA[$F{n_chulucanas}]]></variableExpression>
+	</variable>
+	<variable name="t_chulucanas_1" class="java.math.BigDecimal" calculation="Sum">
+		<variableExpression><![CDATA[$F{t_chulucanas}]]></variableExpression>
+	</variable>
+	<variable name="n_paita_1" class="java.lang.Long" calculation="Sum">
+		<variableExpression><![CDATA[$F{n_paita}]]></variableExpression>
+	</variable>
+	<variable name="t_paita_1" class="java.math.BigDecimal" calculation="Sum">
+		<variableExpression><![CDATA[$F{t_paita}]]></variableExpression>
+	</variable>
+	<variable name="n_sullana_1" class="java.lang.Long" calculation="Sum">
+		<variableExpression><![CDATA[$F{n_sullana}]]></variableExpression>
+	</variable>
+	<variable name="t_sullana_1" class="java.math.BigDecimal" calculation="Sum">
+		<variableExpression><![CDATA[$F{t_sullana}]]></variableExpression>
+	</variable>
+	<variable name="n_talara_1" class="java.lang.Long" calculation="Sum">
+		<variableExpression><![CDATA[$F{n_talara}]]></variableExpression>
+	</variable>
+	<variable name="t_talara_1" class="java.math.BigDecimal" calculation="Sum">
+		<variableExpression><![CDATA[$F{t_talara}]]></variableExpression>
+	</variable>
+	<background>
+		<band splitType="Stretch"/>
+	</background>
+	<title>
+		<band height="16" splitType="Stretch">
+			<textField>
+				<reportElement x="0" y="0" width="555" height="16"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle" markup="none">
+					<font size="9" isBold="true"/>
+				</textElement>
+				<textFieldExpression class="java.lang.String"><![CDATA["CONSOLIDADO DE LA COBRANZA DEL PERIODO "+$P{desc_mes}+" - "+$P{anio}]]></textFieldExpression>
+			</textField>
+		</band>
+	</title>
+	<pageHeader>
+		<band height="27" splitType="Stretch">
+			<staticText>
+				<reportElement x="126" y="1" width="85" height="13"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8" isBold="true"/>
+				</textElement>
+				<text><![CDATA[CHULUCANAS]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="0" y="14" width="37" height="13"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="7" isBold="true"/>
+				</textElement>
+				<text><![CDATA[PERIODO]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="242" y="14" width="55" height="13"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8" isBold="false"/>
+				</textElement>
+				<text><![CDATA[TOTAL]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="297" y="14" width="31" height="13"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8" isBold="false"/>
+				</textElement>
+				<text><![CDATA[CANT.]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="211" y="14" width="31" height="13"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8" isBold="false"/>
+				</textElement>
+				<text><![CDATA[CANT.]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="414" y="14" width="55" height="13"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8" isBold="false"/>
+				</textElement>
+				<text><![CDATA[TOTAL]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="157" y="14" width="54" height="13"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8" isBold="false"/>
+				</textElement>
+				<text><![CDATA[TOTAL]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="70" y="14" width="56" height="13"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8" isBold="false"/>
+				</textElement>
+				<text><![CDATA[TOTAL]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="383" y="14" width="31" height="13"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8" isBold="false"/>
+				</textElement>
+				<text><![CDATA[CANT.]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="383" y="1" width="86" height="13"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8" isBold="true"/>
+				</textElement>
+				<text><![CDATA[TALARA]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="328" y="14" width="55" height="13"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8" isBold="false"/>
+				</textElement>
+				<text><![CDATA[TOTAL]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="126" y="14" width="31" height="13"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8" isBold="false"/>
+				</textElement>
+				<text><![CDATA[CANT.]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="297" y="1" width="86" height="13"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8" isBold="true"/>
+				</textElement>
+				<text><![CDATA[SULLANA]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="37" y="14" width="33" height="13"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8" isBold="false"/>
+				</textElement>
+				<text><![CDATA[CANT.]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="469" y="14" width="37" height="13"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8" isBold="false"/>
+				</textElement>
+				<text><![CDATA[CANT.]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="37" y="1" width="89" height="13"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8" isBold="true"/>
+				</textElement>
+				<text><![CDATA[PIURA]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="506" y="14" width="59" height="13"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8" isBold="false"/>
+				</textElement>
+				<text><![CDATA[TOTAL]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="469" y="1" width="96" height="13"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8" isBold="true"/>
+				</textElement>
+				<text><![CDATA[TOTAL]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="211" y="1" width="86" height="13"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8" isBold="true"/>
+				</textElement>
+				<text><![CDATA[PAITA]]></text>
+			</staticText>
+		</band>
+	</pageHeader>
+	<detail>
+		<band height="13" splitType="Stretch">
+			<textField>
+				<reportElement x="126" y="0" width="31" height="13"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression class="java.lang.Long"><![CDATA[$F{n_chulucanas}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="157" y="0" width="54" height="13"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression class="java.lang.String"><![CDATA[$P{REPORT_SCRIPTLET}.formatearNumeroDecimal(
+($F{t_chulucanas})
+,$P{TIPO_SALIDA})]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="211" y="0" width="31" height="13"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression class="java.lang.Long"><![CDATA[$F{n_paita}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="242" y="0" width="55" height="13"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression class="java.lang.String"><![CDATA[$P{REPORT_SCRIPTLET}.formatearNumeroDecimal(
+($F{t_paita})
+,$P{TIPO_SALIDA})]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="383" y="0" width="31" height="13"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression class="java.lang.Long"><![CDATA[$F{n_talara}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="297" y="0" width="31" height="13"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression class="java.lang.Long"><![CDATA[$F{n_sullana}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="469" y="0" width="37" height="13"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression class="java.lang.Long"><![CDATA[$F{n_piura}+$F{n_chulucanas}+$F{n_paita}+$F{n_sullana}+$F{n_talara}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="70" y="0" width="56" height="13"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression class="java.lang.String"><![CDATA[$P{REPORT_SCRIPTLET}.formatearNumeroDecimal(
+($F{t_piura})
+,$P{TIPO_SALIDA})]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="0" y="0" width="37" height="13"/>
+				<textElement verticalAlignment="Middle">
+					<font size="7"/>
+				</textElement>
+				<textFieldExpression class="java.lang.String"><![CDATA[$F{desc_periodo}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="328" y="0" width="55" height="13"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression class="java.lang.String"><![CDATA[$P{REPORT_SCRIPTLET}.formatearNumeroDecimal(
+($F{t_sullana})
+,$P{TIPO_SALIDA})]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="506" y="0" width="59" height="13"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression class="java.lang.String"><![CDATA[$P{REPORT_SCRIPTLET}.formatearNumeroDecimal(
+($F{t_piura}.add($F{t_chulucanas}).add($F{t_paita}).add($F{t_sullana}).add($F{t_talara}))
+,$P{TIPO_SALIDA})]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="414" y="0" width="55" height="13"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression class="java.lang.String"><![CDATA[$P{REPORT_SCRIPTLET}.formatearNumeroDecimal(
+($F{t_talara})
+,$P{TIPO_SALIDA})]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="37" y="0" width="33" height="13"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression class="java.lang.Long"><![CDATA[$F{n_piura}]]></textFieldExpression>
+			</textField>
+		</band>
+	</detail>
+	<summary>
+		<band height="13" splitType="Stretch">
+			<staticText>
+				<reportElement x="0" y="0" width="37" height="13"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8" isBold="true"/>
+				</textElement>
+				<text><![CDATA[TOTAL]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="211" y="0" width="31" height="13"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression class="java.lang.Long"><![CDATA[$V{n_paita_1}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="297" y="0" width="31" height="13"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression class="java.lang.Long"><![CDATA[$V{n_sullana_1}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="70" y="0" width="56" height="13"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression class="java.lang.String"><![CDATA[$P{REPORT_SCRIPTLET}.formatearNumeroDecimal(
+($V{t_piura_1})
+,$P{TIPO_SALIDA})]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="157" y="0" width="54" height="13"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression class="java.lang.String"><![CDATA[$P{REPORT_SCRIPTLET}.formatearNumeroDecimal(
+($V{t_chulucanas_1})
+,$P{TIPO_SALIDA})]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="383" y="0" width="31" height="13"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression class="java.lang.Long"><![CDATA[$V{n_talara_1}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="242" y="0" width="55" height="13"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression class="java.lang.String"><![CDATA[$P{REPORT_SCRIPTLET}.formatearNumeroDecimal(
+($V{t_paita_1})
+,$P{TIPO_SALIDA})]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="37" y="0" width="33" height="13"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression class="java.lang.Long"><![CDATA[$V{n_piura_1}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="328" y="0" width="55" height="13"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression class="java.lang.String"><![CDATA[$P{REPORT_SCRIPTLET}.formatearNumeroDecimal(
+($V{t_sullana_1})
+,$P{TIPO_SALIDA})]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="414" y="0" width="55" height="13"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression class="java.lang.String"><![CDATA[$P{REPORT_SCRIPTLET}.formatearNumeroDecimal(
+($V{t_talara_1})
+,$P{TIPO_SALIDA})]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="469" y="0" width="37" height="13"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression class="java.lang.Long"><![CDATA[$V{n_piura_1}+$V{n_chulucanas_1}+$V{n_paita_1}+$V{n_sullana_1}+$V{n_talara_1}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="506" y="0" width="59" height="13"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression class="java.lang.String"><![CDATA[$P{REPORT_SCRIPTLET}.formatearNumeroDecimal(
+($V{t_piura_1}.add($V{t_chulucanas_1}).add($V{t_paita_1}).add($V{t_sullana_1}).add($V{t_talara_1}))
+,$P{TIPO_SALIDA})]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="126" y="0" width="31" height="13"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression class="java.lang.Long"><![CDATA[$V{n_chulucanas_1}]]></textFieldExpression>
+			</textField>
+		</band>
+	</summary>
+</jasperReport>

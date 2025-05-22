@@ -1,0 +1,1456 @@
+<?xml version="1.0" encoding="UTF-8"?> 
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xmlns:aop="http://www.springframework.org/schema/aop"
+       xmlns:tx="http://www.springframework.org/schema/tx"       
+       xmlns:context="http://www.springframework.org/schema/context"       
+       xmlns:p="http://www.springframework.org/schema/p"
+       xmlns:util="http://www.springframework.org/schema/util"
+       xsi:schemaLocation="http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans-3.0.xsd
+       http://www.springframework.org/schema/aop http://www.springframework.org/schema/aop/spring-aop-3.0.xsd       
+       http://www.springframework.org/schema/util http://www.springframework.org/schema/util/spring-util-3.0.xsd
+       http://www.springframework.org/schema/tx http://www.springframework.org/schema/tx/spring-tx-3.0.xsd
+       http://www.springframework.org/schema/context http://www.springframework.org/schema/context/spring-context-3.0.xsd">
+
+    <context:component-scan base-package="comercial.sesion.upload" />
+        
+    <bean id="listas" class="servicio.Listas"></bean>
+    <bean id="consultasListasDAO" class="servicio.ConsultasListasDAO"></bean>   
+    <bean id="scriptletFuncionesGenerales" class="servicio.ScriptletFuncionesGenerales"></bean>    
+
+    <!--Para Ejecutar Tareas 
+     <bean id="taskExecutor" class="org.springframework.core.task.SimpleAsyncTaskExecutor"/>
+    -->
+    
+    <bean id="taskExecutor" class="org.springframework.scheduling.concurrent.ThreadPoolTaskExecutor">
+        <property name="corePoolSize" value="5" />
+        <property name="maxPoolSize" value="10" />
+        <property name="queueCapacity" value="25" />
+    </bean>
+    <bean id="myProcesosComerciales" class="servicio.ProcesosComerciales" 
+    p:delegateFacturacion-ref="miDelegateFacturacion" 
+    p:delegateMedicion-ref="myDelegateMedicion" 
+    p:executor-ref="taskExecutor"/>
+
+    <bean id="tbRecursoApelacionResolucionSunassFacade" class="comercial.dao.entity.TbRecursoApelacionResolucionSunassFacade" />
+    
+    <!-- HelpeWeb -->
+    <bean id="sesion1" class="comercial.helper.Sesion"/>
+    <bean id="myServicioListas" class="servicio.ServicioListas" 
+    p:gd-ref="miGestionDelegate" 
+    p:dc-ref="myDelegateCatastro"
+    p:dm-ref="myDelegateMAC"
+    p:dCas-ref="myDelegateCAS"
+    p:de-ref="myDelegateEcoeficiencia"
+    />
+    <!-- <bean id="myParametro" class="comercial.helper.Parametro"/> -->
+    
+    <bean id="myServicioParametros" class="servicio.ServicioParametros"
+          p:gd-ref="miGestionDelegate"
+    />
+    <bean id="myServiciosGenerales" class="servicio.ServiciosGenerales" p:myDelegateCatastro-ref="myDelegateCatastro"/>
+    <!--<bean id="nombreTabla" class="helperWeb.NombreTabla" />-->
+    <bean id="myJSON" class="net.sf.json.JSONSerializer" />
+    <bean id="myUtiles_Convert_Entidad_TO" class="helper.Utiles_Convert_Entidad_TO"
+    p:delegateControlMedidores-ref="miGestionDelegate"
+    p:delegateCatastro-ref="myDelegateCatastro"
+    p:servicioDescObjetoTipo-ref="myServicioDescObjetoTipo"
+    p:servicioListas-ref="myServicioListas"
+    p:administrarSuministroDAOLocal-ref="administrarSuministroDAO"
+    />
+    <bean id="myUtiles_STO" class="helper.SeudoTO" />
+    <bean id="servicioUsuario" class="seguridad.servicios.ServicioUsuario" />
+    <bean id="myServicioFiltrarListas" class="seguridad.servicios.servicioListasFiltrarZonal" p:sl-ref="myServicioListas" />    
+     
+    <bean id="myFiltro" class="servicio.ServicioFiltroListas" 
+    p:delegateCM-ref="miGestionDelegate"  
+    p:delegateMedicion-ref="myDelegateMedicion"
+    p:delegateCAS-ref="myDelegateCAS" 
+    p:delegateMAC-ref="myDelegateMAC"
+    p:delegateCAT-ref="myDelegateCatastro"
+    p:delegateFacturacion-ref="miDelegateFacturacion"
+    p:servicioListas-ref="myServicioListas"
+    /> 
+    
+    <bean id="myServicioDescObjetoTipo" class="servicio.ServicioDescObjetoTipo" p:gestionDelegate-ref="miGestionDelegate" />
+    <!-- para subir ficheros-->
+    <util:properties id="propsubida" location="classpath:config/escaneo.properties"/>
+    <util:properties id="archivos" location="classpath:config/archivos.properties" scope="prototype"/>
+    <util:properties id="mailing" location="classpath:config/mail.properties" scope="prototype"/>
+    <util:properties id="credenciales_OSE" location="classpath:config/credenciales_OSE.properties"/>
+    <util:properties id="amazonAWS" location="classpath:config/amazonAWS.properties"/>
+    <util:properties id="huaweiOBS" location="classpath:config/huaweiOBS.properties"/>
+    
+    <bean id="beanMensajero" class="sisgeco.mail.EnviaMail"> 
+        <constructor-arg type="java.lang.String" value="#{mailing.gmail_usuario}" />
+        <constructor-arg type="java.lang.String" value="#{mailing.gmail_password}" />
+    </bean>
+    
+    <bean id="beanMensajeroReciboDigital" class="sisgeco.mail.EnviaReciboDigitalMail"> 
+        <constructor-arg type="java.lang.String" value="#{mailing.gmail_usuario_recibo_digital}" />
+        <constructor-arg type="java.lang.String" value="#{mailing.gmail_password_recibo_digital}" />
+    </bean>
+    <bean id="beanMensajeroRecibosPensionesAClientesMail" class="sisgeco.mail.EnviaRecibosPensionesAClientesMail"> 
+        <constructor-arg type="java.lang.String" value="#{mailing.gmail_usuario_envio_recibo_cliente}" />
+        <constructor-arg type="java.lang.String" value="#{mailing.gmail_password_envio_recibo_cliente}" />
+    </bean>
+    <bean id="beanMensajeroNotificacionesSunass" class="sisgeco.mail.EnviaMailNotificacionesSunass"> 
+        <constructor-arg type="java.lang.String" value="#{mailing.gmail_usuario_notificaciones_sunass}" />
+        <constructor-arg type="java.lang.String" value="#{mailing.gmail_password_notificaciones_sunass}" />
+    </bean>
+    <bean id="myServicioSubida" class="servicio.ServicioSubirFicheros"
+    p:myDelegateCatastro-ref="myDelegateCatastro"
+    p:myDelegateMedicion-ref="myDelegateMedicion"
+    p:myDelegateMac-ref="myDelegateMAC"
+    p:myDelegateCAS-ref="myDelegateCAS"
+    p:myDelegateCobranza-ref="delegateCobranza"
+    p:myDelegateFacturacion-ref="miDelegateFacturacion"
+    p:administrarAlertasDAO-ref="myAdministrarAlertasDAO"
+    p:metodosImportacionBCP-ref="metodosImportacionBCP"
+    p:metodosImportacionCajaPiura-ref="metodosImportacionCajaPiura"
+    p:metodosImportacionCajaSullana-ref="metodosImportacionCajaSullana"
+    p:metodosImportacionContinental-ref="metodosImportacionContinental"
+    p:metodosImportacionSagaFalabella-ref="metodosImportacionSagaFalabella"
+    p:metodosImportacionTelefonica-ref="metodosImportacionTelefonica"
+    >
+        <property name="directorioDestino" value="#{propsubida.directorio}" />
+        <property name="directorioImagenesImpedimentosCas" value="#{propsubida.directorio_imagenes_impedimentos}" />
+        <property name="directorioFileSqlite" value="#{propsubida.dir_sqlite}" />
+        <property name="directorioFileBancos" value="#{propsubida.dir_bancos}" />
+    </bean>
+    <bean id="subirFicheroCriticas" class="helper.SubirFicheroCriticas" />
+    <bean id="subirFicheroSuministroProgramaCortesManual" class="helper.SubirFicheroSuministroProgramaCortesManual" />
+    <bean id="subirFicheroSuministroCargaTrabajoOperadorManual" class="helper.SubirFicheroSuministroCargaTrabajoOperadorManual" />
+    <bean id="subirFicheroSuministroGestionCobranza" class="helper.SubirFicheroSuministroGestionCobranza" />
+    <bean id="subirFicheroImagen" class="helper.SubirFicheroImagen" >
+        <property name="directorioImagenesImpedimentosCas" value="#{propsubida.directorio_imagenes_impedimentos}" />
+    </bean>
+    <bean id="subirFichero" class="helper.SubirFichero" >
+        <property name="directorioDestino" value="#{propsubida.directorio}" />
+    </bean>
+    <bean id="subirFicheroPadron" class="helper.SubirFicheroPadronLecturasMasivo" >
+        <property name="directorioDestino" value="#{propsubida.directorio}" />
+    </bean>
+    <bean id="subirFicheroSum" class="helper.SubirFicheroSumCas" >
+        <property name="directorioDestino" value="#{propsubida.directorio}" />
+    </bean>
+    <bean id="subirFicheroAvanceLecturas" class="helper.SubirFicheroAvanceLecturas" scope="request" >
+    </bean>
+    <bean id="subirFicheroCuotasConvenioEncargado" class="helper.SubirFicheroCuotasConvenioEncargado" >
+    </bean>
+    <bean id="subirFicheroRecibosFacturacionCanceladosEnBancos" class="helper.SubirFicheroRecibosFacturacionCanceladosEnBancos" >
+    </bean>
+    <bean id="subirFicheroRecibosFacturacionCanceladosEnEntidadesFinancieras" class="helper.SubirFicheroRecibosFacturacionCanceladosEnEntidadesFinancieras" >
+    </bean>
+    <bean id="subirFicheroAvanceMuestreo" class="helper.SubirFicheroAvanceMuestreo" >
+    </bean>
+    <bean id="subirFicheroResultadoAcciones" class="helper.SubirFicheroResultadoAcciones" >
+    </bean>
+    <!-- -->
+    
+    <!-- Controlador -->
+    <!-- Mi Delegate -->
+    <bean name="miGestionDelegate" class="controlmedidores.delegate.GestionDelegate"
+        p:gestionFacadeRemote-ref="miGestionFacadeRemote"
+        p:gestionAnalisisConsumoFacadeRemote-ref="gestionAnalisisConsumoFacade"/>
+    <!-- facade -->
+    <bean name="miGestionFacadeRemote" class="controlmedidores.facade.GestionFacadeMedidores"
+        p:administrarMedidorBusinessLocal-ref="administrarMedidorBusiness"
+        p:beanBindingBusinessLocal-ref="beanBindingBusiness"
+        p:mantenimientoTablasTipoBusinessLocal-ref="mantenimientoTablasTipoBusiness"
+        p:consultaTipoBusinessLocal-ref="consultaTipoBusiness"
+        p:reporteBusinessLocal-ref="reporteBusinessBean"
+        p:generarEstadisticaConsumoBusinessLocal-ref="generarEstadisticaConsumoBusiness"
+        p:planMantenimientoBusinessLocal-ref="planMantenimientoBusiness"
+        p:generarArchivosBusinessLocal-ref="generarArchivosBusiness"
+        p:modeloMarcaBusinessLocal-ref="modeloMarcaBusiness"
+        p:administrarAlertasDAO-ref="myAdministrarAlertasDAO"
+        />
+    <!-- BUSINESS -->
+    <bean name="administrarMedidorBusiness" class="controlmedidores.business.AdministrarMedidorBusiness" 
+        p:administrarAlertasDAO-ref="myAdministrarAlertasDAO"
+    />    
+    <bean name="beanBindingBusiness" class="controlmedidores.business.BeanBindingBusiness"
+     />
+     
+    <bean name="consultaTipoBusiness" class="controlmedidores.business.ConsultaTipoBusiness"
+    />
+    <bean name="generarArchivosBusiness" class="controlmedidores.business.GenerarArchivosBusiness"
+     />
+    <bean name="generarEstadisticaConsumoBusiness" class="controlmedidores.business.GenerarEstadisticaConsumoBusiness"
+     />
+    <bean name="mantenimientoParametrosBusiness" class="controlmedidores.business.MantenimientoParametrosBusiness"
+     />
+    <bean name="mantenimientoTablasTipoBusiness" class="controlmedidores.business.MantenimientoTablasTipoBusiness"
+     />
+    <bean name="modeloMarcaBusiness" class="controlmedidores.business.ModeloMarcaBusiness"
+     />
+    <bean name="planMantenimientoBusiness" class="controlmedidores.business.PlanMantenimientoBusiness"
+    />
+    
+    <bean name="reporteBusinessBean" class="controlmedidores.business.ReporteBusinessBean"
+     />
+    <bean name="seguridadLoginBusiness" class="controlmedidores.business.SeguridadLoginBusiness"
+     />
+    <bean name="seguridadLoginBusinessBean" class="controlmedidores.business.SeguridadLoginBusinessBean"
+    />
+    
+    <!-- DAO -->
+    <bean name="administrarMedidorDAO" class="controlmedidores.dao.AdministrarMedidorDAO"
+        p:tbMedidoresInoperativosFacadeLocal-ref="tbMedidoresInoperativosFacade"
+        p:tbMedidorFacadeLocal-ref="tbMedidorFacade"
+        p:tbMovimientoMedidorFacadeLocal-ref="tbMovimientoMedidorFacade"
+        p:tbLugarContrastacionFacadeLocal-ref="tbLugarContrastacionFacade"
+        p:tbPruebaContrastacionFacadeLocal-ref="tbPruebaContrastacionFacade"
+        p:tbPrecintoFacadeLocal-ref="tbPrecintoFacade"
+        p:tbMantenimientoFacadeLocal-ref="tbMantenimientoFacade"
+        p:tbDetalleMantenimientoFacadeLocal-ref="tbDetalleMantenimientoFacade"
+        p:tbDetalleClienteMedidorFacadeLocal-ref="tbDetalleClienteMedidorFacade"
+        p:tbClienteMedidorHistoricoFacadeLocal-ref="tbClienteMedidorHistoricoFacade"
+        p:tbDetallePlanMantenimientoFacadeLocal-ref="tbDetallePlanMantenimientoFacade"
+        p:traComercial-ref="dataSource">
+        
+    </bean>       
+    <bean name="beanBindingDAO" class="controlmedidores.dao.BeanBindingDAO"
+     >        
+    </bean>
+
+    <bean name="consultaTipoDAO" class="controlmedidores.dao.ConsultaTipoDAO"
+        p:tbSuministroFacadeLocal-ref="tbSuministroFacade"
+        p:tbPlanMantenimientoFacadeLocal-ref="tbPlanMantenimientoFacade"
+       p:tbMovimientoMedidorFacadeLocal-ref="tbMovimientoMedidorFacade"
+           p:tbParametrosFacadeLocal-ref="tbParametrosFacade">        
+    </bean>
+<!--    
+    <bean name="generarArchivosDAO" class="controlmedidores.dao.GenerarArchivosDAO"
+        p:beanBindingDAOLocal-ref="beanBindingDAO"
+        p:mantenimientoParametrosDAOLocal-ref="mantenimientoParametrosDAO"/>-->
+    
+    <bean name="generarEstadisticaConsumoDAO" class="controlmedidores.dao.GenerarEstadisticaConsumoDAO"
+        p:tbProvinciaFacadeLocal-ref="tbProvinciaFacade"
+        p:tbDistritoFacadeLocal-ref="tbDistritoFacade"
+        p:tbZonaFacadeLocal-ref="tbZonaFacade"
+        p:tbViaFacadeLocal-ref="tbViaFacade"
+        p:tbSectorFacadeLocal-ref="tbSectorFacade"
+        p:tbGrupoFacadeLocal-ref="tbGrupoFacade"
+        p:tbCategoriaFacadeLocal-ref="tbCategoriaFacade"
+        p:tbLocalidadFacadeLocal-ref="tbLocalidadFacade"
+        p:tbZonalFacadeLocal-ref="tbZonalFacade"
+        p:tbTipoUVMFacadeLocal-ref="tbTipoUVMFacade"
+    />
+    <bean name="mantenimientoParametrosDAO" class="controlmedidores.dao.MantenimientoParametrosDAO"
+    />
+    
+    <bean name="facadeConvenios" class="mac.facade.FacadeConvenios" />
+    
+    <bean name="mantenimientoTablasTipoDAO" class="controlmedidores.dao.MantenimientoTablasTipoDAO"
+        p:tbMarcaFacadeLocal-ref="tbMarcaFacade"
+        p:tbTablaTipoFacadeLocal-ref="tbTablaTipoFacade"
+        p:tbObjetoFacadeLocal-ref="tbObjetoFacade"
+        p:tbModeloMarcaFacadeLocal-ref="tbModeloMarcaFacade"
+        p:tbSectorAguaFacadeLocal-ref="tbSectorAguaFacade"
+        p:tbSectorDesagueFacadeLocal-ref="tbSectorDesagueFacade"
+        />
+    <bean name="planMantenimientoDAO" class="controlmedidores.dao.PlanMantenimientoDAO"
+        p:tbPlanMantenimientoFacadeLocal-ref="tbPlanMantenimientoFacade"
+        p:tbDetallePlanMantenimientoFacadeLocal-ref="tbDetallePlanMantenimientoFacade"
+        p:traComercial-ref="dataSource" >
+        
+    </bean>
+    <bean name="reporteDAOBean" class="controlmedidores.dao.ReporteDAOBean">        
+    </bean>
+    <bean name="modeloMarcaDAO" class="controlmedidores.dao.ModeloMarcaDAO"
+        p:tbModeloMarcaFacadeLocal-ref="tbModeloMarcaFacade">        
+    </bean>
+
+       <!--Mis dao.entity -->
+    <bean name="tbChoferCisternaFacade" class="comercial.dao.entity.TbChoferCisternaFacade"/>
+    
+    <bean name="tbCisternaPlacasFacade" class="comercial.dao.entity.TbCisternaPlacasFacade" />    
+    
+    <bean name="tbBasesEnVentaFacade" class="comercial.dao.entity.TbBasesEnVentaFacade" />    
+       
+    <bean name="tbCompraValesFacade" class="comercial.dao.entity.TbCompraValesFacade" />    
+    
+    <bean name="tbPozoFacade" class="comercial.dao.entity.TbPozoFacade" />    
+    
+    <bean name="tbDistritoAmbitoTarifarioFacade" class="comercial.dao.entity.TbDistritoAmbitoTarifarioFacade" />    
+    
+    <bean name="tbPeriodoEstadoDistritoFacade" class="comercial.dao.entity.TbPeriodoEstadoDistritoFacade" />    
+    
+    <bean name="tbRecursoApelacionFacade" class="comercial.dao.entity.TbRecursoApelacionFacade" />    
+    
+    <bean name="tbRecursoReconsideracionFacade" class="comercial.dao.entity.TbRecursoReconsideracionFacade" />    
+    
+    <bean name="tbReclamoFacade" class="comercial.dao.entity.TbReclamoFacade" />    
+    
+    <bean name="tbCierreOficinaAutorizadoFacade" class="comercial.dao.entity.TbCierreOficinaAutorizadoFacade" />    
+    
+    <bean name="tbOficinaRecaudacionFacade" class="comercial.dao.entity.TbOficinaRecaudacionFacade" />    
+    
+    <bean name="tbCierreCajeroAutorizadoFacade" class="comercial.dao.entity.TbCierreCajeroAutorizadoFacade" />    
+    
+    <bean name="tbProblemaConformidadFacade" class="comercial.dao.entity.TbProblemaConformidadFacade" />
+    
+    <bean name="tbProblemaConformidadRealizadaFacade" class="comercial.dao.entity.TbProblemaConformidadRealizadaFacade" />
+    
+    <bean name="tbTipoReclamoProblemaFacade" class="comercial.dao.entity.TbTipoReclamoProblemaFacade" />
+    
+    <bean name="tbConvenioEncargaturaFacade" class="comercial.dao.entity.TbConvenioEncargaturaFacade" />
+       
+    <bean name="tbCierreDiarioOficinaRecaudacionFacade" class="comercial.dao.entity.TbCierreDiarioOficinaRecaudacionFacade" />
+    
+    <bean name="tbSupervisorFacade" class="comercial.dao.entity.TbSupervisorFacade" />
+    
+    <bean name="tbCierreCajeroFacade" class="comercial.dao.entity.TbCierreCajeroFacade" />
+    
+    <bean name="tbRecaudacionDiariaFacade" class="comercial.dao.entity.TbRecaudacionDiariaFacade" />
+    
+    <bean name="tbRecaudadorFacade" class="comercial.dao.entity.TbRecaudadorFacade" />
+    
+    <bean name="tbCategoriaTasasConvenioFacade" class="comercial.dao.entity.TbCategoriaTasasConvenioFacade" />
+    
+    <bean name="tbAmbitoTarifarioCategoriaFacade" class="comercial.dao.entity.TbAmbitoTarifarioCategoriaFacade" />
+    
+    <bean name="tbSolicitudClienteRucEstablecimientoFacade" class="comercial.dao.entity.TbSolicitudClienteRucEstablecimientoFacade" />
+    
+    <bean name="tbClienteRucEstablecimientoFacade" class="comercial.dao.entity.TbClienteRucEstablecimientoFacade" />
+    
+    <bean name="tbCiiuFacade" class="comercial.dao.entity.TbCiiuFacade"/>
+    
+    <bean name="tbCategoriaFacade" class="comercial.dao.entity.TbCategoriaFacade" />
+    
+    <bean name="tbLocalidadFacade" class="comercial.dao.entity.TbLocalidadFacade" />
+        
+    <bean name="tbSectorOperacionalFacade" class="comercial.dao.entity.TbSectorOperacionalFacade" />
+    
+    <bean name="tbSectorComercialFacade" class="comercial.dao.entity.TbSectorComercialFacade" />
+        
+    <bean name="tbClienteFacade" class="comercial.dao.entity.TbClienteFacade" />
+        
+    <bean name="tbDetalleClienteMedidorFacade" class="comercial.dao.entity.TbDetalleClienteMedidorFacade" />
+        
+    <bean name="tbDetalleMantenimientoFacade" class="comercial.dao.entity.TbDetalleMantenimientoFacade" />
+        
+    <bean name="tbDetallePlanMantenimientoFacade" class="comercial.dao.entity.TbDetallePlanMantenimientoFacade" />
+        
+    <bean name="tbGrupoFacade" class="comercial.dao.entity.TbGrupoFacade" />
+        
+    <bean name="tbConceptosFacade" class="comercial.dao.entity.TbConceptosFacade" />
+        
+    <bean name="tbLugarContrastacionFacade" class="comercial.dao.entity.TbLugarContrastacionFacade" />
+        
+    <bean name="tbMantenimientoFacade" class="comercial.dao.entity.TbMantenimientoFacade" />
+        
+    <bean name="tbMarcaFacade" class="comercial.dao.entity.TbMarcaFacade" />
+        
+    <bean name="tbMedidorFacade" class="comercial.dao.entity.TbMedidorFacade" />
+        
+    <bean name="tbMedidoresInoperativosFacade" class="comercial.dao.entity.TbMedidoresInoperativosFacade" />
+        
+    <bean name="tbModeloMarcaFacade" class="comercial.dao.entity.TbModeloMarcaFacade" />
+        
+    <bean name="tbMovimientoMedidorFacade" class="comercial.dao.entity.TbMovimientoMedidorFacade" />
+     
+    <bean name="tbObjetoFacade" class="comercial.dao.entity.TbObjetoFacade" />
+        
+    <bean name="tbPlanMantenimientoFacade" class="comercial.dao.entity.TbPlanMantenimientoFacade" />
+        
+    <bean name="tbPrecintoFacade" class="comercial.dao.entity.TbPrecintoFacade" />
+        
+    <bean name="tbPruebaContrastacionFacade" class="comercial.dao.entity.TbPruebaContrastacionFacade" />
+        
+    <bean name="tbSectorFacade" class="comercial.dao.entity.TbSectorFacade" />
+        
+    <bean name="tbTablaTipoFacade" class="comercial.dao.entity.TbTablaTipoFacade" />
+        
+    <bean name="tbUnidusoFacade" class="comercial.dao.entity.TbUnidusoFacade" />
+        
+    <bean name="tbZonaFacade" class="comercial.dao.entity.TbZonaFacade"/>
+    
+    <bean name="tbZonalFacade" class="comercial.dao.entity.TbZonalFacade"/>
+        
+    <bean name="tbDistritoFacade" class="comercial.dao.entity.TbDistritoFacade"/>
+        
+    <bean name="tbProvinciaFacade" class="comercial.dao.entity.TbProvinciaFacade"/>
+        
+    <bean name="tbSuministroFacade" class="comercial.dao.entity.TbSuministroFacade"/>
+        
+    <bean name="tbViaFacade" class="comercial.dao.entity.TbViaFacade"/>
+        
+    <bean name="tbNotaFacade" class="comercial.dao.entity.TbNotaFacade"/>        
+    
+    <bean name="tbManzanaFacade" class="comercial.dao.entity.TbManzanaFacade"/>
+        
+    <bean name="tbConexionDesagueFacade" class="comercial.dao.entity.TbConexionDesagueFacade"/>
+        
+    <bean name="tbConexionAguaFacade" class="comercial.dao.entity.TbConexionAguaFacade"/>
+        
+    <bean name="tbSuministroUsuarioFacade" class="comercial.dao.entity.TbSuministroUsuarioFacade"/>
+        
+    <bean name="tbUnidadUsoClienteFacade" class="comercial.dao.entity.TbUnidadUsoClienteFacade"/>
+        
+    <bean name="tbPeriodoFacade2" class="comercial.dao.entity.TbPeriodoFacade"/>
+        
+    <bean name="tbParametrosFacade" class="comercial.dao.entity.TbParametrosFacade"/>
+        
+    <bean name="tbSolicitudDatosComplementariosFacade" class="comercial.dao.entity.TbSolicitudDatosComplementariosFacade"/>
+        
+    <bean name="tbClienteDireccionFacade" class="comercial.dao.entity.TbClienteDireccionFacade"/>
+        
+    <bean name="tbDiametroEjecutorFacade" class="comercial.dao.entity.TbDiametroEjecutorFacade"/>
+    
+    <bean name="tbQuejaFacade" class="comercial.dao.entity.TbQuejaFacade" />
+    
+    <bean name="tbTipoUVMFacade" class="comercial.dao.entity.TbTipoUVMFacade" />       
+    <!-- Analisis Consumos -->
+    <!-- facade Analisis Consumos-->
+    <bean name="gestionAnalisisConsumoFacade" class="analisisconsumos.facade.GestionAnalisisConsumoFacade"
+        p:integrarConsumosLocal-ref="integrarConsumos"
+        p:copiaArchivosLocal-ref="copiaArchivos"
+        p:consumoDiarioLocal-ref="consumoDiario"
+        p:consumosBeanBindingLocal-ref="consumosBeanBinding"
+        p:consumosConsultaTipoLocal-ref="consumosConsultaTipo"
+        p:estadisticaConsumoLocal-ref="estadisticaConsumo"
+        p:paginacionHisConsLocal-ref="paginacionHisCons"
+        p:consultarLocal-ref="consultar"/>
+    <!-- Business Analisis Consumos -->
+    <bean name="integrarConsumos" class="analisisconsumos.business.IntegrarConsumos"
+        p:integrarConsumosDAOLocal-ref="integrarConsumosDAO"
+        p:consultarDAOLocal-ref="consultarDAO"/>
+    <bean name="copiaArchivos" class="analisisconsumos.business.CopiaArchivosBean"/>
+    <bean name="consumoDiario" class="analisisconsumos.business.ConsumoDiario"/>
+        <!--p:consumoDiarioDAOLocal-ref="consumoDiarioDAO"
+        p:beanBindingDAOLocal-ref="consumosBeanBindingDAO"
+        p:consultaTipoDAOLocal-ref="consumosConsultaTipoDAO"-->
+    <bean name="consumosBeanBinding" class="analisisconsumos.business.ConsumosBeanBinding"
+        p:consumosBeanBindingDAOLocal-ref="consumosBeanBindingDAO"/>
+    <bean name="consumosConsultaTipo" class="analisisconsumos.business.ConsumosConsultaTipo"
+        p:consumosConsultaTipoDAOLocal-ref="consumosConsultaTipoDAO" />
+    <bean name="estadisticaConsumo" class="analisisconsumos.business.GenerarEstadisticaConsumo"
+        p:estadisticaConsumoDAOLocal-ref="estadisticaConsumoDAO"
+        p:consumosConsultaTipoDAOLocal-ref="consumosConsultaTipoDAO"/>
+    <bean name="paginacionHisCons" class="analisisconsumos.business.PaginacionHisCons"
+        p:paginacionHisConsDAOLocal-ref="paginacionHisConsDAO"/>
+    <bean name="consultar" class="analisisconsumos.business.Consultar"
+        p:consultarDAOLocal-ref="consultarDAO" />
+    <!-- DAO de Analisis de Consumos -->
+    <bean name="integrarConsumosDAO" class="analisisconsumos.dao.IntegrarConsumosDAO"
+        p:traComercial-ref="dataSource"/>
+    <bean name="consultarDAO" class="analisisconsumos.dao.ConsultarDAO">
+        
+    </bean>
+    <bean name="consumoDiarioDAO" class="analisisconsumos.dao.ConsumoDiarioDAO"/>
+        <!--p:consumoDiarioDA-ref="TbHistoricoConsumoDiarioFacade"
+        p:tbPeriodoDAO-ref="TbDurPeriodoFacade"
+        p:traComercial-ref="dataSource"-->
+    <bean name="consumosConsultaTipoDAO" class="analisisconsumos.dao.ConsumosConsultaTipoDAO"
+        p:tbPeriodoFacadeLocal-ref="tbPeriodoFacade"
+        p:tbZonaFacadeLocal-ref="tbZonaFacade"
+        p:tbViaFacadeLocal-ref="tbViaFacade"
+        p:tbSectorComercialFacadeLocal-ref="tbSectorFacade"
+        p:tbGrupoFacadeLocal-ref="tbGrupoFacade"
+        p:tbObjetoTipoFacadeLocal-ref="tbObjetoFacade"
+        p:tbDistritoFacadeLocal-ref="tbDistritoFacade"
+        p:tbProvinciaFacadeLocal-ref="tbProvinciaFacade"/>
+
+    <bean name="consumosBeanBindingDAO" class="analisisconsumos.dao.ConsumosBeanBindingDAO">
+        
+    </bean>
+
+    <bean name="estadisticaConsumoDAO" class="analisisconsumos.dao.GenerarEstadisticaConsumoDAO"
+        p:traComercial-ref="dataSource"/>
+    <bean name="paginacionHisConsDAO" class="analisisconsumos.dao.PaginacionHisConsDAO"
+        p:traComercial-ref="dataSource"
+        p:paginacionDAOLocal-ref="paginacionDAO">
+        
+    </bean>
+    <bean name="paginacionDAO" class="analisisconsumos.dao.PaginacionDAO">
+        
+    </bean>
+    <!-- analisisconsumos.dao.entity -->
+    <bean name="tbPeriodoFacade" class="analisisconsumos.dao.modelo.TbPeriodoFacade">
+        
+    </bean>
+    <!--<bean name="tbAnalisisEstadisticoPeridoFacade" class="analisisconsumos.dao.modelo.TbAnalisisEstadisticoPeridoFacade">
+        
+    </bean>-->
+    <!-- Catastro DAO -->
+    <bean name="administrarSuministroDAO" class="catastro.dao.AdministrarSuministroDAO"
+          p:tbSuministroFacadeLocal-ref="tbSuministroFacade"
+          p:tbSuministroUsuarioFacadeLocal-ref="tbSuministroUsuarioFacade"
+          p:tbUnidusoFacadeLocal-ref="tbUnidusoFacade"
+          p:tbDocumentosEscaneadosFacadeLocal-ref="tbDocumentosEscaneadosFacade"
+          p:tbClienteFacadeLocal-ref="tbClienteFacade"
+          p:tbUnidadUsoClienteFacadeLocal-ref="tbUnidadUsoClienteFacade"
+          p:tbConexionAguaFacadeLocal-ref="tbConexionAguaFacade"
+          p:tbConexionDesagueFacadeLocal-ref="tbConexionDesagueFacade"
+          p:tbRutaRepartoFacadeLocal-ref="tbRutaRepartoFacade"
+          p:tbSecuenciaRepartoFacadeLocal-ref="tbSecuenciaRepartoFacade"
+          p:traComercial-ref="dataSource"
+    >
+        
+    </bean>
+    <bean name="administrarDescuentoPlanillaDAO" class="catastro.dao.AdministrarDescuentoPlanillaDAO"
+          p:tbComportamientoComercialFacadeLocal-ref="tbComportamientoComercialFacade"
+          p:tbDescuentoPlanillaFacadeLocal-ref="tbDescuentoPlanillaFacade"
+    >
+    </bean>    
+    <bean name="facadeAministrarDescuentoPlanilla" class="catastro.facade.FacadeAministrarDescuentoPlanilla"
+          p:bussinessAdministrarDescuentoPlanillaLocal-ref = "bussinessAdministrarDescuentoPlanillaLocal"
+    >
+    </bean>
+    <bean name="bussinessAdministrarDescuentoPlanillaLocal" class="catastro.business.BussinessAdministrarDescuentoPlanilla"
+          p:administrarDescuentoPlanillaDAOLocal-ref="administrarDescuentoPlanillaDAO"
+          p:administrarSuministroDAOLocal-ref="administrarSuministroDAO"
+    >
+    </bean>
+    <bean name="tbComportamientoComercialFacade" class="comercial.dao.entity.TbComportamientoComercialFacade">
+    </bean>
+    <bean name="tbDescuentoPlanillaFacade" class ="comercial.dao.entity.TbDescuentoPlanillaFacade">
+    </bean>  
+    <bean name="administrarTablasDAO" class="catastro.dao.AdministrarTablasDAO"
+          p:tbClienteFacadeLocal-ref="tbClienteFacade"
+          p:tbClienteDireccionFacadeLocal-ref="tbClienteDireccionFacade"
+          p:tbCicloFacadeLocal-ref="tbCicloFacade"
+          p:tbCicloMedicionFacadeLocal-ref="tbCicloMedicionFacade"
+          p:tbGrupoFacadeLocal-ref="tbGrupoFacade"
+          p:tbServicioFacadeLocal-ref="tbServicio" 
+          p:tbSectorComercialFacadeLocal-ref="tbSectorComercialFacade"
+          p:tbManzanaFacadeLocal-ref="tbManzanaFacade"
+          p:tbViaFacadeLocal-ref="tbViaFacade"
+          p:tbZonaFacadeLocal-ref="tbZonaFacade"
+          p:tbCiiuFacadeLocal-ref="tbCiiuFacade"
+          p:traComercial-ref="dataSource"
+          p:tbRutaRepartoFacadeLocal-ref="tbRutaRepartoFacade"
+          p:tbSecuenciaRepartoFacadeLocal-ref="tbSecuenciaRepartoFacade"
+    >
+        
+    </bean>    
+    <!--bean name="administrarConexionDAO"  class="catastro.dao.AdministrarConexionDAO"
+        p:tbConexionAguaFacadeLocal-ref="tbConexionAguaFacade"
+        p:tbConexionDesagueFacadeLocal-ref="tbConexionDesagueFacade"
+    >       
+    </bean-->
+    <bean name="beanBindingCatastroDAO" class="catastro.dao.BeanBindingCatastroDAO"
+    >
+    </bean>    
+    <bean name="actualizarDatosCatastralesDAO" class="catastro.dao.ActualizarDatosCatastralesDAO">
+        
+    </bean>
+    <!--DAO CATASTRO -->
+    <bean name="administrarPredioDAO" class="catastro.dao.AdministrarPredioDAO"
+          p:tbPredioFacadeLocal-ref="tbPredioFacade"
+          p:tbPredioComplementarioFacadeLocal-ref="tbPredioComplementarioFacade"
+          p:tbDireccionFacadeLocal-ref="tbDireccionFacade"
+          p:tbPredioTitularFacadeLocal-ref="tbPredioTitular"
+    >
+        
+    </bean>
+
+    <bean name="consultaTipoCatastroDAO" class="catastro.dao.ConsultaTipoCatastroDAO"
+          p:tbManzanaFacadeLocal-ref="tbManzanaFacade"
+          p:tbZonaFacadeLocal-ref="tbZonaFacade"
+          p:tbViaFacadeLocal-ref="tbViaFacade">
+        
+    </bean>
+    
+    <bean name="administrarFactibilidadDAO" class="catastro.dao.AdministrarFactibilidadDAO" 
+          p:factibilidadFacadeLocal-ref="tbFactibilidadFacade"
+    >
+        
+    </bean>
+    <bean name="administrarDiametroEjecucionDAO" class="catastro.dao.AdministrarDiametroEjecucionDAO" 
+          p:tbDiametroEjecutorFacadeLocal-ref="tbDiametroEjecutorFacade"
+    >
+        
+    </bean>
+    
+    <bean name="administrarDocumentosDAO" class="catastro.dao.AdministrarDocumentosDAO" >
+        
+    </bean>
+    
+    
+    
+    <!--FIN DAO CATASTRO-->
+    <!--DAO.ENTITY CATASTRO -->
+    <bean name="tbCicloFacade" class="comercial.dao.entity.TbCicloFacade">        
+    </bean>
+    <bean name="tbAmbitoTarifarioFacade" class="comercial.dao.entity.TbAmbitoTarifarioFacade" >        
+    </bean>    
+    <bean name="tbCicloMedicionFacade" class="comercial.dao.entity.TbCicloMedicionFacade">
+    </bean>
+    <bean name="tbFactibilidadFacade" class="comercial.dao.entity.TbFactibilidadFacade">        
+    </bean>
+    <bean name="tbFactibilidadDatosTecnicosFacade" class="comercial.dao.entity.TbFactibilidadDatosTecnicosFacade">        
+    </bean>
+    <bean name="tbPredioFacade" class="comercial.dao.entity.TbPredioFacade">       
+    </bean>
+    <bean name="tbPredioComplementarioFacade" class="comercial.dao.entity.TbPredioComplementarioFacade">        
+    </bean>
+    <bean name="tbDireccionFacade" class="comercial.dao.entity.TbDireccionFacade">        
+    </bean>
+    <bean name="tbPredioTitular" class="comercial.dao.entity.TbPredioTitularFacade">        
+    </bean>
+    <bean name="tbSectorAguaFacade" class="comercial.dao.entity.TbSectorAguaFacade">        
+    </bean>
+    <bean name="tbSectorDesagueFacade" class="comercial.dao.entity.TbSectorDesagueFacade">        
+    </bean>
+    <bean name="tbSectorCalidadAguaFacade" class="comercial.dao.entity.TbSectorCalidadAguaFacade">        
+    </bean>
+    <bean name="tbSolicitudServicio" class="comercial.dao.entity.TbSolicitudServicioFacade">       
+    </bean>
+    <bean name="tbServicio" class="comercial.dao.entity.TbServicioFacade">        
+    </bean>
+    <bean name="tbSolicitudServiciosSolicitados" class="comercial.dao.entity.TbSolicitudServiciosSolicitadosFacade">        
+    </bean>
+    <bean name="tbSeguimientoSolicitudServicio" class="comercial.dao.entity.TbSeguimientoSolicitudServicioFacade">        
+    </bean>
+    <bean name="tbDocumentosEscaneadosFacade" class="comercial.dao.entity.TbDocumentosEscaneadosFacade" >        
+    </bean>
+    <bean name="tbCuentaCorrienteFacade" class="comercial.dao.entity.TbCuentaCorrienteFacade" />
+    <!--FIN DAO.ENTITY CATASTRO-->
+    <!-- CATASTRO BUSINESS -->
+    <bean name="businessActualizarSecuencias" class="catastro.business.BusinessActualizarSecuencias"
+    />
+    <bean name="businessAdministrarTablas" class="catastro.business.BusinessAdministrarTablas"
+          p:administrarTablasDAOLocal-ref="administrarTablasDAO"
+    />
+    
+    <bean name="bussinessPredio" class="catastro.business.BussinessPredio"
+          p:administrarPredioDAOLocal-ref="administrarPredioDAO"
+          p:consultaTipoCatastroDAO-ref="consultaTipoCatastroDAO"/>
+    
+    <bean name="facadePredio" class="catastro.facade.FacadePredio"
+          p:bussinessPredioLocal-ref="bussinessPredio" />
+    
+    <bean name="facadeActualizarSecuencias" class="catastro.facade.FacadeActualizarSecuencias"
+          p:businessActualizarSecuenciasLocal-ref="businessActualizarSecuencias"
+    />
+    <bean name="facadeAdministrarTablas" class="catastro.facade.FacadeAdministrarTablas"
+          p:businessAdministrarTablasLocal-ref="businessAdministrarTablas"
+    />
+    
+    <bean name="bussinessSuministro" class="catastro.business.BussinessSuministro"
+          p:administrarSuministroDAOLocal-ref="administrarSuministroDAO"
+          p:beanBindingCatastroDAOLocal-ref="beanBindingCatastroDAO"
+          p:actualizarDatosCatastralesDAOLocal-ref="actualizarDatosCatastralesDAO" 
+          p:consultaTipoCatastroDAOLocal-ref="consultaTipoCatastroDAO"
+          p:administrarClienteDAOLocal-ref="administrarTablasDAO"
+          p:consultaMACDAOLocal-ref="consultaMACDAO"
+          p:administrarPredioDAOLocal-ref="administrarPredioDAO"
+          p:administrarFactibilidadDAOLocal-ref="administrarFactibilidadDAO"
+          p:administrarContratoDAOLocal-ref="administrarContratoDAO"
+          p:administrarSolicitudesDAOLocal-ref="administrarSolicitudesDAO"
+          p:administrarConexionDAOLocal-ref="administrarConexionDAO" 
+    />
+    
+    <bean name="administrarConexionDAO" class="catastro.dao.AdministrarConexionDAO" >
+          
+    </bean>  
+    
+    <bean name="facadeSuministro" class="catastro.facade.FacadeSuministro"
+          p:bussinessSuministroLocal-ref="bussinessSuministro"
+          p:mantenimientoTablasTipoLocal-ref="mantenimientoTablasTipoDAO"/>
+
+    
+    <bean name="facadeDocumentos" class="catastro.facade.FacadeDocumentos" 
+          p:businessDocumentosLocal-ref="businessDocumentos"
+    />
+    
+    <bean name="businessDocumentos" class="catastro.business.BusinessDocumentos" 
+          p:administrarSolicitudesDAOLocal-ref="administrarSolicitudesDAO"
+          p:administrarSuministroDAOLocal-ref="administrarSuministroDAO"
+          p:administrarDocumentosDAOLocal-ref="administrarDocumentosDAO"
+    />
+    
+    <bean name="bussinessFactibilidad" class="catastro.business.BussinessFactibilidad" 
+          p:administrarFactibilidadDAOLocal-ref="administrarFactibilidadDAO"
+          p:administrarSolicitudesDAOLocal-ref="administrarSolicitudesDAO"
+    />
+    <bean name="bussinessDiametroEjecucion" class="catastro.business.BussinessDiametroEjecucion" 
+          p:administrarDiametroEjecucionDAOLocal-ref="administrarDiametroEjecucionDAO"
+    />
+    
+    <bean name="facadeFactibilidad" class="catastro.facade.FacadeFactibilidad"
+          p:bussinessFactibilidadLocal-ref="bussinessFactibilidad"/>
+   
+    <bean name="myDelegateCatastro" class="catastro.delegate.DelegateCatastro"
+          p:facadePredioLocal-ref="facadePredio"
+          p:facadeSuministroLocal-ref="facadeSuministro"
+          p:gestionFacadeRemote-ref="miGestionFacadeRemote"
+          p:facadeFactibilidadLocal-ref ="facadeFactibilidad"    
+          p:facadeAdministrarTablasLocal-ref ="facadeAdministrarTablas"    
+          p:facadeDocumentosLocal-ref="facadeDocumentos"
+          p:facadeAministrarDescuentoPlanilla-ref = "facadeAministrarDescuentoPlanilla"
+          p:facadeActualizarSecuenciasLocal-ref = "facadeActualizarSecuencias"
+    />    
+    
+    <!-- DAO.entity MEDICION -->
+    <bean name="tbRutaAvanceMedicionFacade" class="comercial.dao.entity.TbRutaAvanceMedicionFacade">
+        
+    </bean>
+    <bean name="tbSecuenciaLecturaFacade" class="comercial.dao.entity.TbSecuenciaLecturaFacade">
+        
+    </bean>
+    <bean name="tbRutaLecturaFacade" class="comercial.dao.entity.TbRutaLecturaFacade">
+        
+    </bean>
+    <bean name="tbRutaRepartoFacade" class="comercial.dao.entity.TbRutaRepartoFacade">
+        
+    </bean>
+    <bean name="tbSecuenciaRepartoFacade" class="comercial.dao.entity.TbSecuenciaRepartoFacade">
+        
+    </bean>
+    
+    <bean name="tbHistoricoLecturasTFacade" class="comercial.dao.entity.TbHistoricoLecturasTFacade"
+    >
+        
+    </bean>
+    <!-- FIN DAO.entity MEDICION -->
+    
+    <!--DELEGATE MEDICION-->   
+    <bean name="myDelegateMedicion" class="medicion.delegate.DelegateMedicion"
+          p:facadeOrdenServiciosLocal-ref="facadeOrdenServicios"
+          p:gestionFacadeMedicionRemote-ref="gestionFacadeMedicion"/>
+    
+    <!--FACADE MEDICION-->    
+    <bean name="facadeOrdenServicios" class="medicion.facade.FacadeOrdenServicios"
+          p:beanBindingMedicionLocal-ref="beanBindingMedicion">    
+    </bean>
+    <bean name="gestionFacadeMedicion" class="medicion.facade.GestionFacadeMedicion"
+          p:administrarPadronLecturasBusinessLocal-ref="AdministrarPadronLecturasBusiness"
+          p:administrarLecturasBusinessLocal-ref="AdministrarLecturasBusiness"
+          p:administrarConsumosAguaBusinessLocal-ref="administrarConsumosAguaBusiness"
+    />
+    <!-- BUSINESS MEDICION-->
+    <bean name="AdministrarPadronLecturasBusiness" class="medicion.business.AdministrarPadronLecturasBusiness"
+          p:administrarPadronLecturasDAOLocal-ref="administrarPadronLecturasDAO"
+          p:administrarSuministroDAOLocal-ref="administrarSuministroDAO"
+          p:administrarAlertasDAO-ref="myAdministrarAlertasDAO"
+          p:administrarPredioDAOLocal-ref="administrarPredioDAO"
+          p:programaFacturacionDAOLocal-ref="programaFacturacionDAO"
+    >
+        <property name="miUrl" value="#{propsubida.url_commet}" />
+    </bean>    
+    <bean name="AdministrarLecturasBusiness" class="medicion.business.AdministrarLecturasBusiness"
+          p:administrarLecturasDAOLocal-ref="administrarLecturasDAO"
+          p:servicioListas-ref="myServicioListas"
+    >
+    </bean>
+        
+    <bean name="beanBindingMedicion" class="medicion.business.BeanBindingMedicion"
+          p:beanBindingMedicionDAOLocal-ref="beanBindingMedicionDAO">
+    </bean>
+    <!-- Medicion-DAO -->
+    <bean name="administrarLecturasDAO" class="medicion.dao.AdministrarLecturasDAO"
+    >
+        
+    </bean>
+    
+    <bean name="administrarPadronLecturasDAO" class="medicion.dao.AdministrarPadronLecturasDAO"
+          p:tbHistoricoLecturasTFacadeLocal-ref="tbHistoricoLecturasTFacade"
+          p:periodoFacadeLocal-ref="tbPeriodoFacade2"
+          p:tbTipoObservacionFacadeLocal-ref="tbTipoObservacionFacade"
+          p:tbRutaAvanceMedicionFacadeLocal-ref="tbRutaAvanceMedicionFacade"
+          p:tbSecuenciaLecturaFacadeLocal-ref="tbSecuenciaLecturaFacade"
+          p:tbRutaLecturaFacadeLocal-ref="tbRutaLecturaFacade"       
+          p:tbFileExcelPadronLecturasFacadeLocal-ref="tbFileExcelPadronLecturasFacade"
+          p:tbRutaRepartoFacadeLocal-ref="tbRutaRepartoFacade"
+          p:traComercial-ref="dataSource"
+          p:administrarAlertasDAO-ref="myAdministrarAlertasDAO"
+    >
+        
+    </bean>
+    
+    <bean name="beanBindingMedicionDAO" class="medicion.dao.BeanBindingMedicionDAO"
+          p:tbGrupoFacadeLocal-ref="tbGrupoFacade">
+        
+    </bean>
+    <!-- Inicio beans del  CAS  -->
+    <!-- Delegate  -->
+    <bean name="myDelegateCAS" class="cas.delegate.DelegateCAS"
+          p:gestionFacadeCASRemote-ref="gestionFacadeCAS"/>
+    <!-- Facade  -->
+    <bean name="gestionFacadeCAS" class="cas.facade.GestionFacadeCAS"
+          p:registrarAccionesBusinessLocal-ref="registrarAccionesBusiness"
+          p:consultaCASBusinessLocal-ref="consultaCASBusiness"
+          p:beanBindingCASBusinessLocal-ref="beanBindingCASBusiness"
+          p:muestreoCASBusinessLocal-ref="muestreoCASBusiness"
+          p:resultadoAccionesBusinessLocal-ref="resultadoAccionesBusiness"/>
+    <!-- Business  -->
+    <bean name="resultadoAccionesBusiness" class="cas.business.ResultadoAccionesBusiness"/>
+    <bean name="muestreoCASBusiness" class="cas.business.MuestreoCASBusiness" p:tbFileExcelPadronMuestreoFacadeLocal-ref="tbFileExcelPadronMuestreoFacade"/>
+    <bean name="beanBindingCASBusiness" class="cas.business.BeanBindingCASBusiness"
+          p:beanBindingCASDAOLocal-ref="beanBindingCASDAO"/>
+    <bean name="consultaCASBusiness" class="cas.business.ConsultaCASBusiness"
+          p:consultaCASDAOLocal-ref="consultaCASDAO"/>
+    <bean name="registrarAccionesBusiness" class="cas.business.RegistrarAccionesBusiness"
+          p:registrarAccionesDAOLocal-ref="registrarAccionesDAO"
+          p:consultaCASDAOLocal-ref="consultaCASDAO"/>
+    <bean name="resultadosCASBusiness" class="cas.business.ResultadosCASBusiness"        
+          p:resultadosCASDAOLocal-ref="resultadosCASDAO"/>
+    <!-- DAO  -->
+    <bean name="consultaCASDAO" class="cas.dao.ConsultaCASDAO"
+          p:traComercial-ref="dataSource"
+          p:tbTipoClasificacionAccionAreaFacadeLocal-ref="tbTipoClasificacionAccionAreaFacade"/>
+    <bean name="registrarAccionesDAO" class="cas.dao.RegistrarAccionesDAO"
+          p:tbAccionFacadeLocal-ref="tbAccionFacade"
+          p:consultaCASDAOLocal-ref="consultaCASDAO"
+          p:sesionFactorySeguridad-ref="defaultSessionFactorySeguridad">
+        
+    </bean>
+    <bean name="beanBindingCASDAO" class="cas.dao.BeanBindingCASDAO"/>
+    <bean name="resultadosCASDAO" class="cas.dao.ResultadosCASDAO"/>
+    <!-- DAO.entity -->
+    <bean name="tbAccionFacade" class="comercial.dao.entity.TbAccionFacade"/>
+    <bean name="tbAccionClienteFacade" class="comercial.dao.entity.TbAccionClienteFacade"/>
+    <bean name="tbClienteMedidorHistoricoFacade" class="comercial.dao.entity.TbClienteMedidorHistoricoFacade"/>
+    <bean name="tbMetasFacade" class="comercial.dao.entity.TbMetasFacade"/>
+    <bean name="tbMuestreoFacade" class="comercial.dao.entity.TbMuestreoFacade"/>
+    <bean name="tbResultadoFacade" class="comercial.dao.entity.TbResultadoFacade"/>
+    <bean name="tbTipoAccionFacade" class="comercial.dao.entity.TbTipoAccionFacade"/>
+    <bean name="tbTipoClasificacionAccionAreaFacade" class="comercial.dao.entity.TbTipoClasificacionAccionAreaFacade"/>
+    <bean name="tbTipoObservacionFacade" class="comercial.dao.entity.TbTipoObservacionFacade"/>
+    <bean name="tbValorizacionFacade" class="comercial.dao.entity.TbValorizacionFacade"/>
+    <bean name="tbHistoricoCortesReaperturasFacade" class="comercial.dao.entity.TbHistoricoCortesReaperturasFacade"/>
+    <bean name="tbNotaCobranzaFacade" class="comercial.dao.entity.TbNotaCobranzaFacade"/>
+    <bean name="tbHistoricoRefacturacionFacade" class="comercial.dao.entity.TbHistoricoRefacturacionFacade"/>
+    <!-- INICIO DE BEANS MAC -->
+    <bean name="tbContratoSuministroFacade" class="comercial.dao.entity.TbContratoSuministroFacade">
+        
+    </bean>
+    <bean name="tbOficioRptaFacade" class="comercial.dao.entity.TbOficioRptaFacade">
+        
+    </bean>
+    
+    <bean name ="convenioDao" class="mac.dao.ConvenioDao"/>
+    
+    <bean name="tbConvenioFacade" class="comercial.dao.entity.TbConvenioFacade" />
+    <bean name="tbConvenioCuotasFacade" class="comercial.dao.entity.TbConvenioCuotasFacade" />
+    <bean name="tbConvenioRecibosFacade" class="comercial.dao.entity.TbConvenioRecibosFacade" />
+    <bean name="tbConvenioRecibosCargosFacade" class="comercial.dao.entity.TbConvenioRecibosCargosFacade" />    
+    <bean name="tbConveniosSuministroFacade" class="comercial.dao.entity.TbConveniosSuministroFacade" />
+    <bean name="tbPredioDeudasPendientesRecibosFacade" class="comercial.dao.entity.TbPredioDeudasPendientesRecibosFacade" />        
+    
+    <bean name="tbProblemaFacade" class="comercial.dao.entity.TbProblemaFacade">
+    </bean>
+    <bean name="tbOrdenTrabajoFacade" class="comercial.dao.entity.TbOrdenTrabajoFacade">
+    </bean>
+    <bean name="tbParametrosCriticasDefaultFacadeLocal" class="comercial.dao.entity.TbParametrosCriticasDefaultFacade">
+    </bean>
+    <bean name="tbDiasNegociacionFacadeLocal" class="comercial.dao.entity.TbDiasNegociacionFacade">
+    </bean>
+    <bean name="tbProblemaSolicitanteFacade" class="comercial.dao.entity.TbProblemaSolicitanteFacade">
+    </bean>    
+    <bean name="tbPlanillaBancosFacade" class="comercial.dao.entity.TbPlanillaBancosFacade"/>    
+        
+    <!-- DELEGATE MAC -->
+    <bean name="myDelegateMAC" class="mac.delegate.DelegateMAC"
+          p:gestionFacadeMACRemote-ref="gestionFacadeMAC"
+          p:facadeSolicitudesLocal-ref="facadeSolicitudes"
+          p:facadeAdministrarTablasLocal-ref="facadeTablasFacadeMAC"
+          p:FacadeClienteLocal-ref="facadeCliente"
+          p:notificacionesSunassFacadeLocal-ref="notificacionesSunassFacade"
+    />
+    <!-- ======== -->
+    
+    <!-- FACADE MAC -->
+    <bean name="gestionFacadeMAC" class="mac.facade.GestionFacadeMAC"
+          p:bussinessSolicitudesLocal-ref="bussinessSolicitudes"
+          p:consultaMACBusinessLocal-ref="consultaMACBusiness"
+          p:contratoBusinessLocal-ref="contratoBusiness"/>
+    <bean name="facadeTablasFacadeMAC" class="mac.facade.FacadeAdministrarTablas"
+          p:businessAdministrarTablasLocal-ref="businessAdministrarTablasLocalMAC"/>
+    <bean name="convenioBusiness" class="mac.business.ConvenioBusiness" 
+          p:tbCarteraFacadeLocal-ref="tbCarteraFacade"/>
+    <bean name="facadeSolicitudes" class="mac.facade.FacadeSolicitudes"
+          p:bussinessSolicitudesLocal-ref="bussinessSolicitudes"/>
+    <bean name="facadeCliente" class="mac.facade.FacadeCliente"
+          p:businessClienteLocal-ref="businessCliente"/>
+    <!-- ======== -->
+    
+    <!-- BUSINESS MAC -->
+    <bean name="contratoBusiness" class="mac.business.ContratoBusiness"
+          p:administrarContratoDAOLocal-ref="administrarContratoDAO"
+          p:administrarFactibilidadDAOLocal-ref="administrarFactibilidadDAO"
+          p:administrarSolicitudesDAOLocal-ref="administrarSolicitudesDAO"
+          p:consultaMACDAOLocal-ref="consultaMACDAO"
+          p:servicioDescObjetoTipo-ref="myServicioDescObjetoTipo"
+    />
+    <bean name="consultaMACBusiness" class="mac.business.ConsultaMACBusiness"
+          p:consultaMACDAOLocal-ref="consultaMACDAO"
+          p:contratoBusinessLocal-ref="contratoBusiness"
+          p:bussinessFactibilidadLocal-ref="bussinessFactibilidad"
+          p:administrarSolicitudesDAOLocal-ref="administrarSolicitudesDAO"
+          p:administrarPagosLocal-ref="administrarPagos"
+    />
+    <bean name="businessAdministrarTablasLocalMAC" class="mac.business.BusinessAdministrarTablas"
+          p:administrarTablasDAOLocal-ref="administrarTablasDAOLocalMAC"
+    />  
+    <bean name="bussinessSolicitudes" class="mac.business.BussinessSolicitudes" 
+          p:administrarSolicitudesDAOLocal-ref="administrarSolicitudesDAO"
+          p:administrarFactibilidadDAOLocal-ref="administrarFactibilidadDAO"
+    />
+    <bean name="RegistroSolicitudes" class="mac.business.RegistroSolicitudes">
+        <property name="ruta_OSE" value="#{credenciales_OSE.RUTA_OSE}" />
+        <property name="token_OSE" value="#{credenciales_OSE.TOKEN_OSE}" />
+    </bean>
+    <bean name="businessCliente" class="mac.business.BusinessCliente"
+          p:clienteDAOLocal-ref="clienteDAO"/>
+    <!-- ======== -->
+    
+    <!-- DAO MAC -->
+    <bean name="administrarContratoDAO" class="mac.dao.AdministrarContratoDAO"        
+          p:tbContratoSuministroFacadeLocal-ref="tbContratoSuministroFacade"
+          p:tbConveniosSuministroFacadeLocal-ref="tbConveniosSuministroFacade"
+    />
+    <bean name="consultaMACDAO" class="mac.dao.ConsultaMACDAO"  
+          p:tbServicioFacadeLocal-ref="tbServicio"
+          p:tbSolicitudServicioFacadeLocal-ref="tbSolicitudServicio"
+          p:tbSolicitudDatosComplementariosFacadeLocal-ref="tbSolicitudDatosComplementariosFacade"
+          p:tbOficioRptaFacadeLocal-ref="tbOficioRptaFacade"     
+          p:tbZonalFacadeLocal-ref="tbZonalFacade"     
+    >
+    </bean>
+    <bean name="administrarSolicitudesDAO" class="mac.dao.AdministrarSolicitudesDAO"
+          p:tbSolicitudServicioFacadeLocal-ref="tbSolicitudServicio"
+          p:tbServicioFacadeLocal-ref="tbServicio"
+          p:tbProblemaFacadeLocal-ref="tbProblemaFacade"
+          p:tbDiasNegociacionFacadeLocal-ref = "tbDiasNegociacionFacadeLocal"
+          p:tbProblemaSolicitanteFacadeLocal-ref="tbProblemaSolicitanteFacade"
+          p:tbSuministroFacadeLocal-ref="tbSuministroFacade"
+          p:tbSolicitudServiciosSolicitadosFacadeLocal-ref="tbSolicitudServiciosSolicitados"
+          p:tbSeguimientoSolicitudServicioFacadeLocal-ref="tbSeguimientoSolicitudServicio" 
+          p:tbSolicitudClienteRucEstablecimientoFacadeLocal-ref="tbSolicitudClienteRucEstablecimientoFacade"
+          p:administrarAsientosContabilidadDAO-ref="myAdministrarAsientosContabilidadDAO">
+    </bean>    
+    <bean name="administrarTablasDAOLocalMAC" class="mac.dao.AdministrarTablasDAO"  
+          p:tbServicioFacadeLocal-ref="tbServicio"/>
+    <bean name="clienteDAO" class="mac.dao.ClienteDAO"/>
+    
+    <!-- ======== -->
+    
+    <!-- INICIO BEANS RECAUDACION-->
+    <!-- DAO.entity RECAUDACION -->
+    <bean name="tbReciboFacturacionFacade" class="comercial.dao.entity.TbReciboFacturacionFacade">
+    </bean>
+    <bean name="tbReciboFacturacionCargosFacade" class="comercial.dao.entity.TbReciboFacturacionCargosFacade">
+    </bean>
+    <bean name="tbReciboColateralFacade" class="comercial.dao.entity.TbReciboColateralFacade">        
+    </bean>
+    <bean name="tbReciboNotaFacade" class="comercial.dao.entity.TbReciboNotaFacade">        
+    </bean>
+    <bean name="tbReciboElectronicoFacade" class="comercial.dao.entity.TbReciboElectronicoFacade">        
+    </bean>
+    <bean name="tbLiquidacionDiariaFacade" class="comercial.dao.entity.TbLiquidacionDiariaFacade"/>
+    <bean name="tbCarteraFacade" class="comercial.dao.entity.TbCarteraFacade"/>
+    
+    <!-- DAO RECAUDACION-->
+    <bean name="administrarPagos" class="recaudacion.dao.AdministrarPagos"
+          p:tbReciboColateralFacadeLocal-ref="tbReciboColateralFacade"  
+          p:tbReciboFacturacionFacadeLocal-ref = "tbReciboFacturacionFacade"
+          p:tbReciboFacturacionCargosFacadeLocal-ref = "tbReciboFacturacionCargosFacade"
+          p:tbReciboNotaFacadeLocal-ref = "tbReciboNotaFacade"
+          p:tbReciboElectronicoFacadeLocal-ref = "tbReciboElectronicoFacade"
+          p:tbChequeFacadeLocal-ref = "tbChequeFacade"
+          p:tbChequePagosFacadeLocal-ref = "tbChequePagosFacade"
+          p:tbConvenioCuotasFacadeLocal-ref = "tbConvenioCuotasFacade"
+          p:tbConvenioRecibosFacadeLocal-ref = "tbConvenioRecibosFacade"
+          p:tbConvenioRecibosCargosFacadeLocal-ref = "tbConvenioRecibosCargosFacade"
+          p:tbPredioDeudasPendientesRecibosFacadeLocal-ref = "tbPredioDeudasPendientesRecibosFacade"
+    />
+    <bean name="beanBindingRecaudacionDAO" class="recaudacion.dao.BeanBindingRecaudacionDAO"     
+          p:traComercial-ref="dataSource"
+    />
+    <bean name="tbChequeFacade" class="comercial.dao.entity.TbChequeFacade">
+    </bean>
+    <bean name="tbChequePagosFacade" class="comercial.dao.entity.TbChequePagosFacade">
+    </bean>    
+    <bean name="beanBindingBusquedaAvanzadaRecaudacionDAO" class="recaudacion.dao.BeanBindingBusquedaAvanzadaRecaudacionDAO">
+    </bean>
+    <bean name="tbBancoEmpresaFacade" class="comercial.dao.entity.TbBancoEmpresaFacade"/>
+    <bean name="tbCarsFacade" class="comercial.dao.entity.TbCarsFacade"/>    
+    <bean name="tbReaperturaCajeroAutorizadoFacade" class="comercial.dao.entity.TbReaperturaCajeroAutorizadoFacade"/>
+    <!-- BUSINESS RECAUDACION-->
+    <bean name="businessPagos" class="recaudacion.business.BusinessPagos"
+          p:administrarPagosLocal-ref="administrarPagos"
+          p:administrarSolicitudesDAOLocal-ref="administrarSolicitudesDAO"
+          p:administrarSuministroDAOLocal-ref="administrarSuministroDAO"
+          p:bussinessSolicitudesLocal-ref="bussinessSolicitudes"
+          p:beanBindingBusquedaAvanzadaRecaudacionDAOLocal-ref="beanBindingBusquedaAvanzadaRecaudacionDAO"/>
+    <bean name="businessBeanBindingRecaudacion" class="recaudacion.business.BusinessBeanBindingRecaudacion"
+          p:exportarBcp-ref="exportarBcp"
+          p:exportarCajaPiura-ref="exportarCajaPiura"
+          p:exportarCajaSullana-ref="exportarCajaSullana"
+          p:exportarContinental-ref="exportarContinental"
+          p:exportarFalabella-ref="exportarFalabella"
+          p:exportarTelefonica-ref="exportarTelefonica"
+          p:exportarCajaPaita-ref="exportarCajaPaita"
+          p:exportarBanBif-ref="exportarBanBif"
+          p:tbReaperturaCajeroAutorizadoFacadeLocal-ref="tbReaperturaCajeroAutorizadoFacade">
+        <property name="directorio_tmp" value="#{propsubida.carpeta_tmp}" />
+    </bean>
+    <!-- FACADE RECAUDACION-->
+    <bean name="facadePagos" class="recaudacion.facade.FacadePagos"
+          p:businessPagosLocal-ref="businessPagos" />
+    <bean name="facadeBeanBindingRecaudacion" class="recaudacion.facade.FacadeBeanBindingRecaudacion"
+    />
+    <!-- DELEGATERECAUDACION-->
+    <bean name="myDelegateRecaudacion" class="recaudacion.delegate.DelegateRecaudacion" 
+          p:facadePagosLocal-ref="facadePagos"/>
+    
+    <!-- DAO ALERTAS -->
+    <bean name="myAdministrarAlertasDAO" class="alertas.dao.AdministrarAlertasDAO"
+          p:dsComercialAlertas-ref="dataSourceAlertas"
+    />
+    <!-- DAO CONTABILIDAD -->
+    <bean name="myAdministrarAsientosContabilidadDAO" class="contabilidad.dao.AdministrarAsientosContabilidadDAO"
+          p:dsComercialContabilidad-ref="dataSourceContabilidad"
+    />
+    <bean id="contabilidadDAO" class="contabilidad.dao.ContabilidadDAO" />
+    <!-- BUSINESS CONTABILIDAD -->
+    <bean id="contabilidadBusiness" class="contabilidad.business.ContabilidadBusiness" />
+    
+    
+    <!--DELEGATE FACTURACION -->
+    <bean name="miDelegateFacturacion" class="facturacion.delegate.DelegateFacturacion" 
+          p:administrarCronogramaFacturacionFacadeLocal-ref="administrarCronogramaFacturacionFacade"
+          p:administrarTablasFacadeLocal-ref="administrarTablasFacadeFacturacion"
+          p:administrarConsumosAguaFacadeLocal-ref="administrarConsumosAguaFacade"
+    />
+    <!--FACADE FACTURACION -->
+    <bean name="administrarCronogramaFacturacionFacade" class="facturacion.facade.AdministrarCronogramaFacturacionFacade" 
+          p:administrarCronogramaFacturacionBusinessLocal-ref="administrarCronogramaFacturacionBusiness"/>
+    <!--BUSINESS FACTURACION -->
+    <bean name="administrarCronogramaFacturacionBusiness" class="facturacion.bussiness.AdministrarCronogramaFacturacionBusiness"
+          p:programaFacturacionDAOLocal-ref="programaFacturacionDAO">
+        
+    </bean>    
+    <!--METODOS DE IMPORTACION -->
+    <bean name="metodosImportacionBCP" class="recaudacion.bancos.ImportarBcp"/>        
+    <bean name="metodosImportacionCajaPiura" class="recaudacion.bancos.ImportarCajaPiura"/>        
+    <bean name="metodosImportacionCajaSullana" class="recaudacion.bancos.ImportarCajaSullana"/>        
+    <bean name="metodosImportacionContinental" class="recaudacion.bancos.ImportarContinental"/>        
+    <bean name="metodosImportacionSagaFalabella" class="recaudacion.bancos.ImportarSagaFalabella"/>        
+    <bean name="metodosImportacionTelefonica" class="recaudacion.bancos.ImportarTelefonica"/>        
+    <bean name="metodosImportacionCajaPaita" class="recaudacion.bancos.ImportarCajaPaita"/>        
+    <bean name="metodosImportacionCrediBcp" class="recaudacion.bancos.ImportarCrediBcp"/>
+    <bean name="metodosImportacionBanBif" class="recaudacion.bancos.ImportarBanBif"/>
+    <!--METODOS DE EXPORTACION-->
+    <bean name="exportarBcp" class="recaudacion.bancos.ExportarBcp"/>   
+    <bean name="exportarCajaPiura" class="recaudacion.bancos.ExportarCajaPiura"/>   
+    <bean name="exportarCajaSullana" class="recaudacion.bancos.ExportarCajaSullana"/>   
+    <bean name="exportarContinental" class="recaudacion.bancos.ExportarContinental"/>   
+    <bean name="exportarFalabella" class="recaudacion.bancos.ExportarSagaFalabella"/>   
+    <bean name="exportarTelefonica" class="recaudacion.bancos.ExportarTelefonica"/>   
+    <bean name="exportarCajaPaita" class="recaudacion.bancos.ExportarCajaPaita"/>
+    <bean name="exportarBanBif" class="recaudacion.bancos.ExportarBanBif"/>
+    <!--    INICIO BEANS FACTURACION -->
+    <bean name = "administrarReciboFacade" class="facturacion.facade.AdministrarReciboFacade"/>
+    
+    <bean name="administrarReciboBusiness" class="facturacion.bussiness.AdministrarReciboBusiness"
+          p:traComercial-ref="dataSource"
+          p:traComercialProceso-ref="dataSourceProceso"    
+          p:administrarAlertasDAO-ref="myAdministrarAlertasDAO"
+    >
+        <property name="dir_recibo" value="#{propsubida.dir_sqlite}" />
+    </bean>
+    <bean name="administrarReciboDAO" class="facturacion.dao.AdministrarReciboDAO"        
+          p:traComercial-ref="dataSource"
+          p:periodoFacadeLocal-ref="tbPeriodoFacade2"
+    >        
+    </bean>
+    <!-- DAO.entity FACTURACION -->
+    <bean name="tbCronogramaFacturacionFacade" class="comercial.dao.entity.TbCronogramaFacturacionFacade">
+        
+    </bean>
+    
+    <bean name="tbAvanceCicloConsumoImporteFacade" class="comercial.dao.entity.TbAvanceCicloConsumoImporteFacade">
+        
+    </bean>                 
+    
+    <!--    DAO -->
+    <bean name="programaFacturacionDAO" class="facturacion.dao.ProgramaFacturacionDAO"
+          p:tbCronogramaFacturacionFacadeLocal-ref="tbCronogramaFacturacionFacade">       
+    </bean>  
+    <bean name="administrarNotaFacade" class="facturacion.facade.AdministrarNotaFacade">
+    </bean> 
+    <bean name="administrarNotaBusiness" class="facturacion.bussiness.AdministrarNotaBusiness">
+    </bean> 
+    
+    <bean name="administrarTablasDAOFacturacion" class="facturacion.dao.AdministrarTablasDAO"   
+          p:tbCategoriaFacadeLocal-ref="tbCategoriaFacade"
+           
+          p:tbParametrosFacadeLocal-ref="tbParametrosFacade"
+          p:tbConceptosFacadeLocal-ref="tbConceptosFacade"
+          p:traComercial-ref="dataSource">
+        <property name="directorio_tmp" value="#{propsubida.carpeta_tmp}" />  
+    </bean> 
+    <bean name="administrarConsumosAguaDAO" class="facturacion.dao.AdministrarConsumosAguaDAO"
+          p:tbAvanceCicloConsumoImporteFacade-ref="tbAvanceCicloConsumoImporteFacade"
+          p:traComercial-ref="dataSource">
+        
+    </bean>  
+    
+    <!--BUSINESS -->
+
+    <bean name="administrarTablasBusinessFacturacion" class="facturacion.bussiness.AdministrarTablasBusiness"
+          p:administrarTablasDAOLocal-ref="administrarTablasDAOFacturacion">       
+    </bean>  
+    
+    <bean name="administrarConsumosAguaBusiness" class="facturacion.bussiness.AdministrarConsumosAguaBusiness"
+          p:administrarConsumosAguaDAOLocal-ref="administrarConsumosAguaDAO"
+          p:administrarPadronLecturasDAOLocal-ref="administrarPadronLecturasDAO"
+    >       
+    </bean>  
+    
+    <!-- FACADE -->
+    
+    <bean name="administrarTablasFacadeFacturacion" class="facturacion.facade.AdministrarTablasFacade"
+          p:administrarTablasBusinessLocal-ref="administrarTablasBusinessFacturacion">       
+    </bean>  
+    
+        
+    <bean name="administrarConsumosAguaFacade" class="facturacion.facade.AdministrarConsumosAguaFacade"
+          p:administrarConsumosAguaBusinessLocal-ref="administrarConsumosAguaBusiness">       
+    </bean>  
+    <!-- COBRANZA -->
+    <bean name="tbProgramaCortesFacade" class="comercial.dao.entity.TbProgramaCortesFacade"/>
+    <bean name="tbProgramaCorteDetalleFacade" class="comercial.dao.entity.TbProgramaCorteDetalleFacade"/>
+    <bean name="tbProgramaLevantamientoFacade" class="comercial.dao.entity.TbProgramaLevantamientoFacade"/>
+    <bean name="tbProgramaLevantamientoDetalleFacade" class="comercial.dao.entity.TbProgramaLevantamientoDetalleFacade"/>
+    
+    <bean name="administrarProgramaCortesDAO" class="cobranza.dao.AdministrarProgramaCortesDAO"
+          p:traComercial-ref="dataSource"
+          p:tbProgramaCortesFacadeLocal-ref="tbProgramaCortesFacade"
+          p:tbProgramaLevantamientoFacadeLocal-ref="tbProgramaLevantamientoFacade"
+    />
+    <bean name="administrarTbConceptoPrioridadPagoXCuotaConvenioDAO" class="cobranza.dao.AdministrarTbConceptoPrioridadPagoXCuotaConvenioDAO"      
+          p:traComercial-ref="dataSource"
+          p:tbConceptoPrioridadPagoXCuotaConvenioFacadeLocal-ref="tbConceptoPrioridadPagoXCuotaConvenioFacadeLocal"
+    />
+    <bean name="tbConceptoPrioridadPagoXCuotaConvenioFacadeLocal" class="comercial.dao.entity.TbConceptoPrioridadPagoXCuotaConvenioFacade" />
+    
+    <bean name="beanBindingCobranzaBusiness" class="cobranza.bussiness.BeanBindingCobranzaBusiness" />
+    <bean name="beanBindingCobranzaFacade" class="cobranza.facade.BeanBindingCobranzaFacade"
+          p:beanBindingCobranzaBusinessLocal-ref="beanBindingCobranzaBusiness"
+    />
+    
+    <bean name="administrarProgramaCortesBusiness" class="cobranza.bussiness.AdministrarProgramaCortesBusiness"
+          p:administrarSuministroDAOLocal-ref="administrarSuministroDAO"
+          p:administrarProgramaCortesDAOLocal-ref="administrarProgramaCortesDAO"
+    />
+    
+    <bean name="administrarProgramaCortesFacade" class="cobranza.facade.AdministrarProgramaCortesFacade"
+          p:administrarProgramaCortesBusinessLocal-ref="administrarProgramaCortesBusiness"
+    />
+    <bean name="delegateCobranza" class="cobranza.delegate.DelegateCobranza"
+          p:administrarProgramaCortesFacadeLocal-ref="administrarProgramaCortesFacade"
+          p:administrarTbConceptoPrioridadPagoXCuotaConvenioFacadeLocal-ref = "administrarTbConceptoPrioridadPagoXCuotaConvenioFacade"
+          p:beanBindingCobranzaFacadeLocal-ref = "beanBindingCobranzaFacade"
+    />
+    <bean name="administrarTbConceptoPrioridadPagoXCuotaConvenioBussiness" class="cobranza.bussiness.AdministrarTbConceptoPrioridadPagoXCuotaConvenioBussiness"
+          p:administrarTbConceptoPrioridadPagoXCuotaConvenioDAOLocal-ref="administrarTbConceptoPrioridadPagoXCuotaConvenioDAO"
+    />
+    <bean name="administrarTbConceptoPrioridadPagoXCuotaConvenioFacade" class="cobranza.facade.AdministrarTbConceptoPrioridadPagoXCuotaConvenioFacade"
+          p:administrarTbConceptoPrioridadPagoXCuotaConvenioBussinessLocal-ref="administrarTbConceptoPrioridadPagoXCuotaConvenioBussiness"
+    />
+     
+    <!--     RECLAMOS-->
+    <bean name="delegateReclamos" class="reclamos.delegate.DelegateReclamos" />
+    <bean name="tbSolicitudAplicacionFacadeLocal" class="comercial.dao.entity.TbSolicitudAplicacionFacade" />
+    <bean name="negociacionFacade" class="reclamos.facade.NegociacionFacade" />
+    <bean name="reclamosProblemasFacade" class="reclamos.facade.ReclamosProblemasFacade" />
+    <bean name="negociacionBusiness" class="reclamos.business.NegociacionBusiness" />
+    <bean name="reclamosBusiness" class="reclamos.business.ReclamosBusiness" />
+    
+    <bean name="problemasBusiness" class="reclamos.business.ProblemasBusiness" />
+    
+    <bean name="facadeReclamo" class="reclamos.facade.FacadeReclamo" />
+    <bean name="reclamoDao" class="reclamos.dao.ReclamoDao" />
+    <bean name="apelacionDao" class="reclamos.dao.ApelacionDao" />
+    <bean name="tbLocalidadParametrosFacade" class="comercial.dao.entity.TbLocalidadParametrosFacade"/>
+    
+    <!--GERENCIAL-->
+    
+    <!--DELEGATE GERENCIAL-->
+    <bean name="myDelegateGerencial" class="gerencial.delegate.DelegateGerencial"
+          p:facadeAdministrarTablasLocal-ref="facadeAdministrarTablasGER"
+    />
+    <!--FACADE GERENCIAL-->
+    <bean name="facadeAdministrarTablasGER" class="gerencial.facade.FacadeAdministrarTablas"
+          p:businessAdministrarTablasLocal-ref="businessAdministrarTablasGER"
+    />
+    <!--BUSINESS GERENCIAL-->
+    <bean name="businessAdministrarTablasGER" class="gerencial.business.BusinessAdministrarTablas"
+          p:administrarTablasDAOLocal-ref="administrarTablasDAOGER"/>
+    <!--DAO GERENCIAL-->
+    <bean name="administrarTablasDAOGER" class="gerencial.dao.AdministrarTablasDAO" />
+    
+    <!-- CONEXION A CAS SQLSERVER 2005 -->
+    <!--    <bean name="ConversacionCASSQLServer2005" class="cas.dao.ConversacionCASSQLServer2005"        
+        p:dsTransactionCas-ref="dataSourceCAS"
+        >        
+    </bean>-->
+    <!--  -->
+    <bean name="tbFileExcelPadronMuestreoFacade" class="comercial.dao.entity.TbFileExcelPadronMuestreoFacade"/>
+    <bean name="tbFileExcelPadronLecturasFacade" class="comercial.dao.entity.TbFileExcelPadronLecturasFacade"/>
+    <bean id="tbValeFacade" class="comercial.dao.entity.TbValeFacade"/>
+    <bean id="tbValeGuiaRemisionFacade" class="comercial.dao.entity.TbValeGuiaRemisionFacade"/>
+    <bean id="TbValeDestinoFacade" class="comercial.dao.entity.TbValeDestinoFacade"/>
+    <bean id="tbCarteraDetalleFacade" class="comercial.dao.entity.TbCarteraDetalleFacade"/>
+    <bean id="reconsideracionBusiness" class="reclamos.business.ReconsideracionBusiness"/>
+    <bean id="reconsideracionFacade" class="reclamos.facade.ReconsideracionFacade"/>
+    <bean id="reconsideracionDao" class="reclamos.dao.ReconsideracionDao"/>
+    <bean id="tbSeguimientoRecursoReconsideracionFacade" class="comercial.dao.entity.TbSeguimientoRecursoReconsideracionFacade"/>
+    <bean id="apelacionBusiness" class="reclamos.business.ApelacionBusiness"/>
+    <bean id="tbSeguimientoRecursoApelacionFacade" class="comercial.dao.entity.TbSeguimientoRecursoApelacionFacade"/>
+    <bean id="problemaDao" class="reclamos.dao.ProblemaDao"/>
+    <bean id="tbSeguimientoProblemaFacade" class="comercial.dao.entity.TbSeguimientoProblemaFacade"/>
+    <bean id="ventaAguaBusiness" class="mac.business.VentaAguaBusiness"/>
+    <bean id="ventaAguaFacade" class="mac.facade.VentaAguaFacade"/>
+    <bean name="tbSolicitudAplicacionMesesRefacturarConceptosFacade" class="comercial.dao.entity.TbSolicitudAplicacionMesesRefacturarConceptosFacade"/>
+    <bean name="tbReclamoMesesRefacturarConceptosFacade" class="comercial.dao.entity.TbReclamoMesesRefacturarConceptosFacade"/>
+    <bean name="tbRecursoReconsideracionMesesRefacturarConceptosFacade" class="comercial.dao.entity.TbRecursoReconsideracionMesesRefacturarConceptosFacade"/>
+    <!--  BEANS SEGURIDAD NUEVO  -->
+    <bean id= "miGestionDelegateSisgecoSeguridad" class="sisgeco.seguridad.delegate.SeguridadDelegate"
+          p:facadeStmasLocal-ref="miFacadeStmasLocal"
+    />
+    <bean id="miFacadeStmasLocal" class ="sisgeco.seguridad.facade.FacadeSeguridad"
+          p:bussinessStmasLocal-ref="miBussinessStmasLocal"
+    />
+    <bean id="miBussinessStmasLocal" class="sisgeco.seguridad.bussiness.BussinessSeguridad"
+          p:daoStmasLocal-ref="midaoStmasLocal"
+    />
+
+    <bean id="midaoStmasLocal" class="sisgeco.seguridad.dao.DaoSeguridad"
+          p:tbSistemaFacadeLocal-ref="mitbSistemaFacadeLocal"
+          p:tbRolesFacadeLocal-ref="mitbRolesFacadeLocal"
+          p:tbUsuarioFacadeLocal-ref="mitbUsuarioFacadeLocal"
+          p:tbRolesPredeterminadosFacadeLocal-ref="mitbRolesPredeterminadosFacadeLocal"
+          p:tbMotivoBloqueoFacadeLocal-ref="mitbMotivoBloqueoFacadeLocal"
+          p:tbSolicitudesCambioContrasenaFacadeLocal-ref="mitbSolicitudesCambioContrasenaFacadeLocal"
+    />
+    
+    <bean id = "mitbSistemaFacadeLocal" class="sisgeco.seguridad.dao.entity.TbSistemaFacade"    />
+    <bean id = "mitbRolesFacadeLocal" class ="sisgeco.seguridad.dao.entity.TbRolesFacade"/>
+    <bean id = "mitbUsuarioFacadeLocal" class ="sisgeco.seguridad.dao.entity.TbUsuarioFacade"/>  
+    <bean id = "mitbMotivoBloqueoFacadeLocal" class ="sisgeco.seguridad.dao.entity.TbMotivoBloqueoFacade"/>  
+    <bean id= "mitbRolesPredeterminadosFacadeLocal" class="sisgeco.seguridad.dao.entity.TbRolesPredeterminadosFacade"/>
+    <bean id= "mitbSolicitudesCambioContrasenaFacadeLocal" class="sisgeco.seguridad.dao.entity.TbSolicitudesCambioContrasenaFacade"/>
+    <!--  BEANS SEGURIDAD NUEVO  -->
+        
+    <bean id="metodosExpuestos" class="helperWeb.dwr.MetodosExpuestos"
+        
+    />
+    
+    <bean id="valeMACDAO" class="mac.dao.ValeMACDAO" />
+    
+    <bean id="mensajeroThread" class="sisgeco.seguridad.ws.unicasesion.SisgecoWsLector">
+        
+    </bean>
+    
+    <!-- BUSINESS SERVICE -->
+    <bean name="administrarServiceBusiness" class="service.business.AdministrarServiceBusiness" />
+    <!-- FACADE SERVICE -->
+    <bean name="administrarServiceFacade" class="service.facade.AdministrarServiceFacade" 
+          p:administrarServiceBusinessLocal-ref="administrarServiceBusiness"
+    />
+    <!-- DELEGATE SERVICE -->
+    <bean name="serviceDelegate" class="service.delegate.ServiceDelegate" 
+          p:administrarServiceFacadeLocal-ref="administrarServiceFacade"
+    />
+    
+    <bean class="comercial.dao.entity.TbDepositosComercialesFacade" />
+    
+    <bean id="miControladorSpringHttpRemoto" class="controlador.remoting.ControladorSpringHttpRemoto" />
+    
+    <bean name="sisgecoRemoting" class="org.springframework.remoting.httpinvoker.HttpInvokerServiceExporter">
+        <property name="service" ref="miControladorSpringHttpRemoto" />
+        <property name="serviceInterface" value="controlador.remoting.ControladorSpringHttpRemotoInterface" />
+    </bean>
+    
+    <!-- CALIDAD -->
+    <bean id="beanCalidadBusiness" class="calidad.business.CalidadBusiness" />
+    <bean id="calidadDAO" class="calidad.dao.CalidadDAO" />
+    <bean id="tbControlCalidadParametrosFacade" class="comercial.dao.entity.calidad.TbControlCalidadParametrosFacade" />
+    <bean id="tbControlCalidadProgramaFacade" class="comercial.dao.entity.calidad.TbControlCalidadProgramaFacade" />
+    <bean id="tbControlCalidadProgramaPuntosFacade" class="comercial.dao.entity.calidad.TbControlCalidadProgramaPuntosFacade" />
+    <bean id="tbControlCalidadProgramaPuntosPruebaFacade" class="comercial.dao.entity.calidad.TbControlCalidadProgramaPuntosPruebaFacade" />
+    <bean id="tbControlCalidadProgramacionAnualFacade" class="comercial.dao.entity.calidad.TbControlCalidadProgramacionAnualFacade" />
+    <bean id="tbControlCalidadPuntosFacade" class="comercial.dao.entity.calidad.TbControlCalidadPuntosFacade" />
+    
+    <bean id="administrarProgramaMantenimientoObrasDAO" class="mac.dao.AdministrarProgramaMantenimientoObrasDAO" />  
+    <bean id="tbProgramaMantenimientoObrasFacade" class="comercial.dao.entity.TbProgramaMantenimientoObrasFacade" />
+    <bean id="tbProgramaMantenimientoObrasActividadesFacade" class="comercial.dao.entity.TbProgramaMantenimientoObrasActividadesFacade" />
+    
+    <bean id="tbUsuarioNotificacionFacade" class="sisgeco.seguridad.dao.entity.TbUsuarioNotificacionFacade" />
+    <bean id="tbUsuarioNotificacionDAO" class="sisgeco.seguridad.dao.TbUsuarioNotificacionDAO" />
+            
+    <bean id="beanAdministrarProblemaAlcanceGeneralBusiness" class="mac.dao.AdministrarProblemaAlcanceGeneralBusiness" />
+    <!-- FACTURACIÓN ELECTRÓNICA -->
+    <bean id="facturacionElectronicaBusiness" class="facturacionelectronica.business.FacturacionElectronicaBusiness"
+          p:administrarAsientosContabilidadDAO-ref="myAdministrarAsientosContabilidadDAO">
+        <property name="directorioSunat" value="#{propsubida.directorio_sunat}" />
+    </bean>
+    <bean id="facturacionElectronicaDAO" class="facturacionelectronica.dao.FacturacionElectronicaDAO" />
+    <bean id="tbComprobantePagoFacade" class="comercial.dao.entity.facturacionelectronica.TbComprobantePagoFacade" />
+    <bean id="tbComprobantePagoDetalleFacade" class="comercial.dao.entity.facturacionelectronica.TbComprobantePagoDetalleFacade" />
+    <bean id="tbUbigeoFacade" class="comercial.dao.entity.facturacionelectronica.TbUbigeoFacade" />
+    <bean id="tbMotivoNotaFacade" class="comercial.dao.entity.facturacionelectronica.TbMotivoNotaFacade" />
+    <bean id="tbComunicacionBajaComprobantePagoFacade" class="comercial.dao.entity.facturacionelectronica.TbComunicacionBajaComprobantePagoFacade" />
+    <!--     INCIDENCIAS-->
+    <bean name="delegateIncidencias" class="incidencias.delegate.DelegateIncidencias" />
+    <bean name="tbTipoIncidenciaFacadeLocal" class="comercial.dao.entity.TbTipoIncidenciaFacade" />
+    <bean name="incidenciasFacade" class="incidencias.facade.IncidenciasFacade" />
+    <bean name="incidenciasBusiness" class="incidencias.business.IncidenciasBusiness" />
+    <bean id="incidenciaDao" class="incidencias.dao.IncidenciaDao"/>
+    <bean name="tbIncidenciaFacade" class="comercial.dao.entity.TbIncidenciaFacade"></bean>
+    <bean name="tbSeguimientoIncidenciaFacade" class="comercial.dao.entity.TbSeguimientoIncidenciaFacade"></bean>
+    
+    <!-- TESORERIA -->
+    <bean name="delegateTesoreria" class="tesoreria.delegate.DelegateTesoreria" />
+    <bean name="chequeDevolucionFacade" class="tesoreria.facade.ChequeDevolucionFacade" />
+    <bean name="chequeDevolucionBusiness" class="tesoreria.business.ChequeDevolucionBusiness" />
+    <bean name="chequeDevolucionDao" class="tesoreria.dao.ChequeDevolucionDao" />
+    
+    <!-- SERVICIOS -->
+    <bean name="plantillaServicio" class="servicio.PlantillaServicioImpl"/>
+    
+    <!-- VMA -->
+    <bean name="myDelegateVMA" class="vma.delegate.DelegateVMA"
+          p:facadeUsuariosPotencialesVMALocal-ref="usuariosPotencialesVMAFacade"
+    />
+    <bean name="usuariosPotencialesVMAFacade" class="vma.facade.FacadeUsuariosPotencialesVMA"
+          p:businessUsuariosPotencialesVMALocal-ref="usuariosPotencialesVMABusiness"
+    />
+    <bean name="usuariosPotencialesVMABusiness" class="vma.business.BusinessUsuariosPotencialesVMA" 
+          p:tbUsuarioPotencialUndFacadeLocal-ref="tbUsuarioPotencialUndFacade"
+          p:tbUsuarioPotencialNotificadoFacadeLocal-ref="tbUsuarioPotencialNotificadoFacade"
+          p:administrarConexionDAOLocal-ref="administrarConexionDAO"
+          p:registrarAccionesBusinessLocal-ref="registrarAccionesBusiness"
+    />    
+    <bean name="tbUsuarioPotencialUndFacade" class="comercial.dao.entity.TbUsuarioPotencialUndFacade"/>
+    
+    <!-- DAO.entity -->
+    <bean name="tbUsuarioPotencialNotificadoFacade" class="comercial.dao.entity.TbUsuarioPotencialNotificadoFacade"/>
+    <bean name="tbUsuarioPotencialInspeccionadoFacade" class="comercial.dao.entity.TbUsuarioPotencialInspeccionadoFacade"/>
+    
+    <!-- ECOEFICIENCIA -->
+    <bean name="myDelegateEcoeficiencia" class="ecoeficiencia.delegate.DelegateEcoeficiencia"
+          p:facadeEcoeficienciaLocal-ref="facadeEcoeficiencia"
+          p:facadeAdministrarTablasLocal-ref="facadeTablasFacadeMAC"
+    />
+    <bean name="facadeEcoeficiencia" class="ecoeficiencia.facade.FacadeEcoeficiencia"
+          p:businessEcoeficienciaLocal-ref="businessEcoeficiencia"
+          p:reporteBusinessLocal-ref="reporteBusinessBean"
+    />
+    <bean name="businessEcoeficiencia" class="ecoeficiencia.business.BusinessEcoeficiencia" 
+          p:administrarFichaEcoeficienciaLocal-ref="administrarFichaEcoeficiencia"
+    />    
+    <bean name="administrarFichaEcoeficiencia" class="ecoeficiencia.dao.AdministrarFichaEcoeficiencia"/>
+    
+    <!-- GISTECO  -->
+    <bean name="myDelegateGisteco" class="gisteco.delegate.DelegateGisteco"
+          p:facadeGistecoLocal-ref="facadeGisteco"
+    />
+    <bean name="facadeGisteco" class="gisteco.facade.FacadeGisteco"
+          p:businessGistecoLocal-ref="businessGisteco"
+          p:reporteBusinessLocal-ref="reporteBusinessBean"
+    />
+    <bean name="businessGisteco" class="gisteco.business.BusinessGisteco"/> 
+
+    <!--   
+    p:reporteBusinessLocal-ref="reporteBusinessBean" --> 
+    <!-- NOTIFICACIONES SUNASS -->
+    <bean name="notificacionesSunassFacade" class="mac.facade.NotificacionesSunassFacade"
+          p:notificacionesSunassBusinessLocal-ref="notificacionesSunassBusiness"
+    />
+    <bean name="notificacionesSunassBusiness" class="mac.business.NotificacionesSunassBusiness" />
+    <!-- OTASS -->    
+    <bean name="otassBusiness" class="otass.business.OtassBusiness" />
+    <bean name="otassDAO" class="otass.dao.OtassDAO" />
+    <bean name="tbProyectoOtassFacade" class="otass.dao.TbProyectoOtassFacade" />    
+    <bean name="tbProyectoOtassZonalFacade" class="otass.dao.TbProyectoOtassZonalFacade" />    
+    <bean name="tbProyectoOtassPersonalFacade" class="otass.dao.TbProyectoOtassPersonalFacade" />    
+    <bean name="tbProyectoOtassPersonalMetaFacade" class="otass.dao.TbProyectoOtassPersonalMetaFacade" />    
+    <bean name="tbProyectoOtassPersonalMetaDetalleFacade" class="otass.dao.TbProyectoOtassPersonalMetaDetalleFacade" />    
+    <bean name="tbProyectoOtassPadronDetalleVisitaFacade" class="otass.dao.TbProyectoOtassPadronDetalleVisitaFacade" />    
+    <bean name="tbProyectoOtassDocumentoSustentoFacade" class="otass.dao.TbProyectoOtassDocumentoSustentoFacade" />    
+    <bean name="tbProyectoOtassBienesServiciosFacade" class="otass.dao.TbProyectoOtassBienesServiciosFacade" />
+    <bean name="tbProyectoOtassSaldoFacade" class="otass.dao.TbProyectoOtassSaldoFacade" />
+    
+    <bean name="amazonClienteServicioImpl" class="servicio.AmazonClienteServicioImpl">
+        <property name="endpointUrl" value="#{amazonAWS['endpoint-url']}" />
+        <property name="accessKey" value="#{amazonAWS['access-key']}" />
+        <property name="secretKey" value="#{amazonAWS['secret-key']}" />
+        <property name="bucketNameOtass" value="#{amazonAWS['bucket-name-otass']}" />        
+        <property name="bucketNameOtassIntervencionesIntervencion3" value="#{amazonAWS['bucket-name-otass-intervenciones-intervencion3']}" />        
+        <property name="bucketNameOtassIntervencionesIntervencion3ArchivosExportados" value="#{amazonAWS['bucket-name-otass-intervenciones-intervencion3-archivos-exportados']}" />        
+        <property name="bucketNameOtassIntervencionesIntervencion4" value="#{amazonAWS['bucket-name-otass-intervenciones-intervencion4']}" />        
+        <property name="bucketNameOtassIntervencionesIntervencion5" value="#{amazonAWS['bucket-name-otass-intervenciones-intervencion5']}" />        
+        <property name="bucketNameOtassIntervencionesDocumentoSustento" value="#{amazonAWS['bucket-name-otass-intervenciones-documento-sustento']}" />        
+        <property name="bucketNameSunassNotificacion" value="#{amazonAWS['bucket-name-sunass-notificacion']}" />        
+        <property name="bucketNameAppInventario" value="#{amazonAWS['bucket-name-appInventario']}" />        
+        <property name="rutaCarpetaArchivosAdjuntos" value="#{amazonAWS['ruta.carpeta.archivosAdjuntos']}" />
+        <property name="bucketNameVMA" value="#{amazonAWS['bucket-name-vma']}" />
+        <property name="bucketNameEcoeficiencia" value="#{amazonAWS['bucket-name-ecoeficiencia']}" />
+        <property name="bucketNameSisgecoProcesoReclamoNotificacionRespuestaSunassDocumentos" value="#{amazonAWS['bucket-name-sisgeco-proceso-reclamo-notificacion-respuesta-sunass-documentos']}" />        
+    </bean>   
+    
+    <bean name="huaweiClienteServicioImpl" class="servicio.HuaweiClienteServicioImpl">
+        <property name="endpointUrl" value="#{huaweiOBS['endpoint-url']}" />
+        <property name="accessKey" value="#{huaweiOBS['access-key']}" />
+        <property name="secretKey" value="#{huaweiOBS['secret-key']}" />
+        <property name="bucketNameOtass" value="#{huaweiOBS['bucket-name-otass']}" />        
+        <property name="bucketNameOtassIntervencionesIntervencion3" value="#{huaweiOBS['bucket-name-otass-intervenciones-intervencion3']}" />        
+        <property name="bucketNameOtassIntervencionesIntervencion3ArchivosExportados" value="#{huaweiOBS['bucket-name-otass-intervenciones-intervencion3-archivos-exportados']}" />        
+        <property name="bucketNameOtassIntervencionesIntervencion4" value="#{huaweiOBS['bucket-name-otass-intervenciones-intervencion4']}" />        
+        <property name="bucketNameOtassIntervencionesIntervencion5" value="#{huaweiOBS['bucket-name-otass-intervenciones-intervencion5']}" />        
+        <property name="bucketNameOtassIntervencionesDocumentoSustento" value="#{huaweiOBS['bucket-name-otass-intervenciones-documento-sustento']}" />        
+        <property name="bucketNameSunassNotificacion" value="#{huaweiOBS['bucket-name-sunass-notificacion']}" />        
+        <property name="bucketNameAppInventario" value="#{huaweiOBS['bucket-name-appInventario']}" />        
+        <property name="rutaCarpetaArchivosAdjuntos" value="#{huaweiOBS['ruta.carpeta.archivosAdjuntos']}" />
+        <property name="bucketNameVMA" value="#{huaweiOBS['bucket-name-vma']}" />
+        <property name="bucketNameEcoeficiencia" value="#{huaweiOBS['bucket-name-ecoeficiencia']}" />
+        <property name="bucketNameSisgecoProcesoReclamoNotificacionRespuestaSunassDocumentos" value="#{huaweiOBS['bucket-name-sisgeco-proceso-reclamo-notificacion-respuesta-sunass-documentos']}" />        
+    </bean>    
+
+    <!--PARA REPORTE-->
+    <bean id="myUtiles_Reporte" class="helperWeb.Utiles_Reporte" />        
+    <!--============== RESOLUTORES DE VISTAS-->
+    <!-- THYMELEAF -->
+    <bean id="templateResolver" class="org.thymeleaf.spring3.templateresolver.SpringResourceTemplateResolver">
+        <property name="prefix" value="/WEB-INF/templates/" />
+        <property name="suffix" value=".html" />
+        <!-- HTML is the default value, added here for the sake of clarity.          -->
+        <property name="templateMode" value="HTML" />
+        <property name="characterEncoding" value="UTF-8"/> <!-- ADD PARA EN PRODUCCION RECONOZCA ASCII-->
+        <!-- Template cache is true by default. Set to false if you want             -->
+        <!-- templates to be automatically updated when modified.                    -->
+        <property name="cacheable" value="false" />        
+    </bean>
+    
+    <bean id="templateEngine" class="org.thymeleaf.spring3.SpringTemplateEngine">
+        <property name="templateResolver" ref="templateResolver" />
+        <!-- Enabling the SpringEL compiler with Spring 4.2.4 or newer can speed up  -->
+        <!-- execution in most scenarios, but might be incompatible with specific    -->
+        <!-- cases when expressions in one template are reused across different data -->
+        <!-- ypes, so this flag is "false" by default for safer backwards            -->
+        <!-- compatibility.                                                          -->
+        <!--<property name="enableSpringELCompiler" value="true" /> VALOR PARA SPRING4-->
+    </bean>
+    
+    <!--PARA DISTINGUIRLO DEL OTRO RESOLVEDOR DE VISTA org.springframework.web.servlet.view.InternalResourceViewResolver-->
+    <!--Carga plantilla Thymeleaf si orden de ThymeleafViewResolver es menor a InternalResourceViewResolver, al reves no carga-->
+    <bean class="org.thymeleaf.spring3.view.ThymeleafViewResolver">
+        <property name="templateEngine" ref="templateEngine" />
+        <property name="characterEncoding" value="UTF-8"/> <!-- ADD PARA EN PRODUCCION RECONOZCA ASCII-->
+        <!-- NOTE 'order' and 'viewNames' are optional -->
+        <property name="order" value="1" />
+        <!--Si se define el viewName entonces cargará los jsp y también las plantillas pero en el controlador debe ponerse la extension html-->
+        <property name="viewNames" value="*.html" />
+    </bean>
+    <!--==============-->
+</beans>

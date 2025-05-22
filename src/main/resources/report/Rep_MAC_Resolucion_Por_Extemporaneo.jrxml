@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="report name" pageWidth="595" pageHeight="842" whenNoDataType="AllSectionsNoDetail" columnWidth="535" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="a57ebd9d-f920-44eb-b9c2-70ff6d3bf104">
+	<property name="ireport.zoom" value="1.4641000000000022"/>
+	<property name="ireport.x" value="0"/>
+	<property name="ireport.y" value="0"/>
+	<parameter name="SUBREPORT_DIR" class="java.lang.String"/>
+	<parameter name="v_id_reclamo" class="java.lang.Long"/>
+	<parameter name="v_num_inscripcion" class="java.lang.Long"/>
+	<parameter name="v_dato_usuario" class="java.lang.String"/>
+	<parameter name="v_fecha_reclamo" class="java.util.Date"/>
+	<parameter name="v_desc_provincia" class="java.lang.String"/>
+	<parameter name="v_desc_distrito" class="java.lang.String"/>
+	<parameter name="v_desc_fecha_reso" class="java.sql.Timestamp" isForPrompting="false"/>
+	<parameter name="v_id_resolucion" class="java.lang.Long"/>
+	<parameter name="v_anio_reso" class="java.lang.Integer"/>
+	<parameter name="v_id_provincia" class="java.lang.Integer"/>
+	<parameter name="v_id_distrito" class="java.lang.Integer"/>
+	<parameter name="v_abreviatura_zonal" class="java.lang.String"/>
+	<parameter name="v_desc_reclamo" class="java.lang.String"/>
+	<parameter name="v_fund_reconsideracion" class="java.lang.String"/>
+	<parameter name="v_num_dias_extemporaneo" class="java.lang.Integer"/>
+	<parameter name="v_nombre_recurso" class="java.lang.String"/>
+	<title>
+		<band height="738" splitType="Stretch">
+			<image>
+				<reportElement key="image-1" x="0" y="28" width="127" height="44" uuid="781955c4-7e7c-4a66-b172-263ca4dc391c"/>
+				<imageExpression><![CDATA[$P{SUBREPORT_DIR}+"logoeps.jpg"]]></imageExpression>
+			</image>
+			<staticText>
+				<reportElement key="staticText-7" x="0" y="87" width="78" height="10" uuid="7353c9ec-24b1-4167-8282-04d2ee2c600b"/>
+				<box leftPadding="2">
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement verticalAlignment="Middle">
+					<font size="6"/>
+				</textElement>
+				<text><![CDATA[RUC : 20102762925]]></text>
+			</staticText>
+			<subreport>
+				<reportElement x="0" y="72" width="78" height="15" uuid="c604816b-0422-458b-922e-6f20e051657f"/>
+				<subreportParameter name="id_provincia">
+					<subreportParameterExpression><![CDATA[$P{v_id_provincia}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="id_distrito">
+					<subreportParameterExpression><![CDATA[$P{v_id_distrito}]]></subreportParameterExpression>
+				</subreportParameter>
+				<connectionExpression><![CDATA[$P{REPORT_CONNECTION}]]></connectionExpression>
+				<subreportExpression><![CDATA[$P{SUBREPORT_DIR} + "rep_getNombreEmpresa.jasper"]]></subreportExpression>
+			</subreport>
+			<textField>
+				<reportElement x="163" y="28" width="376" height="38" uuid="aa717bfd-6a1c-4b54-910f-665b6b0e96ac"/>
+				<textElement>
+					<font size="12" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA["RESOLUCION DE ZONAL " +$P{v_desc_provincia}+"\n"+"N° "+ String.format("%08d", $P{v_id_resolucion})+"-"+$P{v_anio_reso}+"-EPS GRAU S.A.-"+$P{v_abreviatura_zonal}+"-CC"]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="163" y="72" width="346" height="20" uuid="9d6e21a7-62b5-4bf4-8a1a-ef024d83a742"/>
+				<textElement verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[($P{v_desc_distrito}==null?"":($P{v_desc_distrito}+","))+" "+($P{v_desc_fecha_reso}==null?"":(new SimpleDateFormat("dd/MM/yyyy h:m a").format($P{v_desc_fecha_reso})))]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="11" y="206" width="528" height="56" uuid="52a1f800-f545-494a-b94b-dd74e7c09c59"/>
+				<textElement textAlignment="Justified" verticalAlignment="Middle" markup="html">
+					<font size="10"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<textFieldExpression><![CDATA["<b>CONSIDERANDO</b><br><br> Que, conforme consta a fojas 01 el recurrente presentó con fecha <b>"+new SimpleDateFormat("dd/MM/yyyy").format($P{v_fecha_reclamo})+"</b> una solicitud de reclamo por <b>"+($P{v_desc_reclamo}==null?"":$P{v_desc_reclamo})+"</b><br>."]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="11" y="150" width="528" height="42" uuid="c7a9402a-fc69-4a9f-8aca-fd9e3ab30465"/>
+				<textElement textAlignment="Justified" verticalAlignment="Middle" markup="html">
+					<font size="10" isBold="false"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<textFieldExpression><![CDATA["<b>VISTO</b><br><br> El Recurso de " + $P{v_nombre_recurso} + " interpuesto por la parte accionante con fecha " + ($P{v_desc_fecha_reso}==null?"":(new SimpleDateFormat("dd/MM/yyyy").format($P{v_desc_fecha_reso})))]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="11" y="277" width="528" height="33" uuid="f91ffd73-67c3-4793-a5e9-f3f988e30983"/>
+				<textElement textAlignment="Justified" verticalAlignment="Top" markup="html">
+					<font size="10"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Que, conforme consta en la resolución N° <b>"+String.format("%08d", $P{v_id_resolucion})+ "</b> adjunta en el presente expediente donde se indica la continuacion de la contradicción entre el usuario y la empresa."]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="11" y="611" width="528" height="26" uuid="f0528526-68d7-482b-9ea0-5b632613ff75"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle" markup="html">
+					<font size="10" isBold="true"/>
+					<paragraph lineSpacing="1_1_2"/>
+				</textElement>
+				<textFieldExpression><![CDATA["REGÍSTRESE, COMUNÍQUESE Y ARCHÍVESE"]]></textFieldExpression>
+			</textField>
+			<line>
+				<reportElement x="164" y="69" width="334" height="1" uuid="77f81fad-70b4-4e69-9885-3c5040bafe04"/>
+			</line>
+			<textField>
+				<reportElement x="11" y="321" width="528" height="33" uuid="429c2a17-7c4a-477e-a91b-8d939ae8fdd0"/>
+				<textElement textAlignment="Justified" verticalAlignment="Top" markup="html">
+					<font size="10"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Que, conforme consta en el presente expediente, la notificación de la resolución referida en el parrafo anterior se entregó dentro del plazo reglamentario "]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="11" y="367" width="528" height="44" uuid="f4942f2f-ecf0-48da-88e1-96c4a91f7429"/>
+				<textElement textAlignment="Justified" verticalAlignment="Top" markup="html">
+					<font size="10"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Que la resolucion de consejo Directivo N° 066-2006-SUNASS-CD - Reglamento General de Reclamos de Usuarios de los Servivios de Saneamiento, en sus artículos 21° y 22°, señala los plazos perentorios para la presentacion de recursos."]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="11" y="426" width="528" height="83" uuid="7a3bd9d8-d68f-473f-9a58-84c639728117"/>
+				<textElement textAlignment="Justified" verticalAlignment="Top" markup="html">
+					<font size="10"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<textFieldExpression><![CDATA["<b>SE RESUELVE</b><br><br><b>Art. 1.-</b>Que, la presentacion del recurso de " + $P{v_nombre_recurso} + " deviene en extemporáneo al haberse excedido el plazo reglamentario. Desde la fecha de entrega y recepción de la notificación de la resolución impugnada y la fecha de la presentación del recurso han trancurrido <b>"+$P{v_num_dias_extemporaneo}+"</b> días."]]></textFieldExpression>
+			</textField>
+		</band>
+	</title>
+</jasperReport>

@@ -1,0 +1,108 @@
+/*
+ * To change this template, choose Tools | Templates
+ * and open the template in the editor.
+ */
+package comercial.entity;
+
+import java.io.Serializable;
+import javax.persistence.Basic;
+import javax.persistence.Column;
+import javax.persistence.Entity;
+import javax.persistence.FetchType;
+import javax.persistence.GeneratedValue;
+import javax.persistence.GenerationType;
+import javax.persistence.Id;
+import javax.persistence.JoinColumn;
+import javax.persistence.ManyToOne;
+import javax.persistence.NamedQueries;
+import javax.persistence.NamedQuery;
+import javax.persistence.SequenceGenerator;
+import javax.persistence.Table;
+
+/**
+ *
+ * @author pjatoche
+ */
+@Entity
+@Table(name = "tb_reclamo_pruebas")
+@NamedQueries({
+    @NamedQuery(name = "TbReclamoPruebas.findAll", query = "SELECT t FROM TbReclamoPruebas t"),
+    @NamedQuery(name = "TbReclamoPruebas.findByIdCorrReclamoPruebas", query = "SELECT t FROM TbReclamoPruebas t WHERE t.idCorrReclamoPruebas = :idCorrReclamoPruebas"),
+    @NamedQuery(name = "TbReclamoPruebas.findByDescripcionPrueba", query = "SELECT t FROM TbReclamoPruebas t WHERE t.descripcionPrueba = :descripcionPrueba")})
+public class TbReclamoPruebas implements Serializable {
+
+    private static final long serialVersionUID = 1L;
+    @Id
+    @Basic(optional = false)
+    @Column(name = "id_corr_reclamo_pruebas")
+    @GeneratedValue(strategy = GenerationType.SEQUENCE, generator = "myGeneradorTbReclamoPruebas")
+    @SequenceGenerator(name = "myGeneradorTbReclamoPruebas", sequenceName = "tb_reclamo_pruebas_id_corr_reclamo_pruebas_seq", allocationSize = 1)
+    private Long idCorrReclamoPruebas;
+    @Basic(optional = false)
+    @Column(name = "descripcion_prueba")
+    private String descripcionPrueba;
+    @JoinColumn(name = "id_corr_reclamo", referencedColumnName = "id_corr_reclamo")
+    @ManyToOne(optional = false, fetch = FetchType.LAZY)
+    private TbReclamo tbReclamo;
+
+    public TbReclamoPruebas() {
+    }
+
+    public TbReclamoPruebas(Long idCorrReclamoPruebas) {
+        this.idCorrReclamoPruebas = idCorrReclamoPruebas;
+    }
+
+    public TbReclamoPruebas(Long idCorrReclamoPruebas, String descripcionPrueba) {
+        this.idCorrReclamoPruebas = idCorrReclamoPruebas;
+        this.descripcionPrueba = descripcionPrueba;
+    }
+
+    public Long getIdCorrReclamoPruebas() {
+        return idCorrReclamoPruebas;
+    }
+
+    public void setIdCorrReclamoPruebas(Long idCorrReclamoPruebas) {
+        this.idCorrReclamoPruebas = idCorrReclamoPruebas;
+    }
+
+    public String getDescripcionPrueba() {
+        return descripcionPrueba;
+    }
+
+    public void setDescripcionPrueba(String descripcionPrueba) {
+        this.descripcionPrueba = descripcionPrueba;
+    }
+
+    public TbReclamo getTbReclamo() {
+        return tbReclamo;
+    }
+
+    public void setTbReclamo(TbReclamo tbReclamo) {
+        this.tbReclamo = tbReclamo;
+    }
+
+    @Override
+    public int hashCode() {
+        int hash = 0;
+        hash += (idCorrReclamoPruebas != null ? idCorrReclamoPruebas.hashCode() : 0);
+        return hash;
+    }
+
+    @Override
+    public boolean equals(Object object) {
+        // TODO: Warning - this method won't work in the case the id fields are not set
+        if (!(object instanceof TbReclamoPruebas)) {
+            return false;
+        }
+        TbReclamoPruebas other = (TbReclamoPruebas) object;
+        if ((this.idCorrReclamoPruebas == null && other.idCorrReclamoPruebas != null) || (this.idCorrReclamoPruebas != null && !this.idCorrReclamoPruebas.equals(other.idCorrReclamoPruebas))) {
+            return false;
+        }
+        return true;
+    }
+
+    @Override
+    public String toString() {
+        return "comercial.entity.TbReclamoPruebas[ idCorrReclamoPruebas=" + idCorrReclamoPruebas + " ]";
+    }
+}

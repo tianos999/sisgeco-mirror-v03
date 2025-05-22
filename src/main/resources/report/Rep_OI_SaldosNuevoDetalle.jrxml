@@ -1,0 +1,189 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="report name" pageWidth="595" pageHeight="842" columnWidth="555" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" scriptletClass="reportescriptlet.MetodosScriptlet">
+	<property name="ireport.zoom" value="1.6105100000000014"/>
+	<property name="ireport.x" value="0"/>
+	<property name="ireport.y" value="0"/>
+	<parameter name="id_provincia" class="java.lang.Integer">
+		<defaultValueExpression><![CDATA[1]]></defaultValueExpression>
+	</parameter>
+	<parameter name="id_distrito" class="java.lang.Integer">
+		<defaultValueExpression><![CDATA[5]]></defaultValueExpression>
+	</parameter>
+	<parameter name="anio" class="java.lang.Integer">
+		<defaultValueExpression><![CDATA[2014]]></defaultValueExpression>
+	</parameter>
+	<parameter name="mes" class="java.lang.Integer">
+		<defaultValueExpression><![CDATA[12]]></defaultValueExpression>
+	</parameter>
+	<parameter name="SUBREPORT_DIR" class="java.lang.String"/>
+	<parameter name="TIPO_SALIDA" class="java.lang.String">
+		<defaultValueExpression><![CDATA["PDF"]]></defaultValueExpression>
+	</parameter>
+	<queryString>
+		<![CDATA[select * from estadisticos.reporte_saldos_x_distrito_detalle_general($P{id_provincia},$P{id_distrito},$P{anio},$P{mes})]]>
+	</queryString>
+	<field name="descdistrito" class="java.lang.String"/>
+	<field name="fecha" class="java.sql.Date"/>
+	<field name="anio_facturacion" class="java.lang.Integer"/>
+	<field name="id_concepto" class="java.lang.Integer">
+		<fieldDescription><![CDATA[Indica el numero de concepto comercial que se ha utilizado]]></fieldDescription>
+	</field>
+	<field name="concepto" class="java.lang.String"/>
+	<field name="monto" class="java.math.BigDecimal">
+		<fieldDescription><![CDATA[Indica el monto]]></fieldDescription>
+	</field>
+	<variable name="TOTAL_ANIO" class="java.math.BigDecimal" resetType="Group" resetGroup="grupo_anio" calculation="Sum">
+		<variableExpression><![CDATA[$F{monto}]]></variableExpression>
+	</variable>
+	<group name="grupo_anio">
+		<groupExpression><![CDATA[$F{anio_facturacion}]]></groupExpression>
+		<groupHeader>
+			<band height="18" splitType="Stretch">
+				<textField>
+					<reportElement x="72" y="0" width="100" height="18"/>
+					<textElement/>
+					<textFieldExpression class="java.lang.String"><![CDATA[$F{anio_facturacion}.toString()]]></textFieldExpression>
+				</textField>
+				<staticText>
+					<reportElement x="26" y="0" width="35" height="18"/>
+					<textElement textAlignment="Center"/>
+					<text><![CDATA[Año]]></text>
+				</staticText>
+			</band>
+		</groupHeader>
+		<groupFooter>
+			<band height="19">
+				<staticText>
+					<reportElement x="274" y="1" width="51" height="18"/>
+					<textElement textAlignment="Center" verticalAlignment="Middle"/>
+					<text><![CDATA[Total Año]]></text>
+				</staticText>
+				<textField>
+					<reportElement x="325" y="1" width="64" height="18"/>
+					<textElement verticalAlignment="Middle"/>
+					<textFieldExpression class="java.lang.String"><![CDATA[$F{anio_facturacion}.toString()]]></textFieldExpression>
+				</textField>
+				<textField>
+					<reportElement x="422" y="1" width="110" height="18"/>
+					<textElement textAlignment="Right" verticalAlignment="Middle"/>
+					<textFieldExpression class="java.lang.String"><![CDATA[$P{REPORT_SCRIPTLET}.formatearNumeroDecimal($V{TOTAL_ANIO},$P{TIPO_SALIDA})]]></textFieldExpression>
+				</textField>
+				<line>
+					<reportElement x="26" y="0" width="529" height="1"/>
+				</line>
+			</band>
+		</groupFooter>
+	</group>
+	<background>
+		<band splitType="Stretch"/>
+	</background>
+	<title>
+		<band height="82" splitType="Stretch">
+			<staticText>
+				<reportElement x="92" y="0" width="100" height="20"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[EPS GRAU S.A]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="67" y="20" width="142" height="20"/>
+				<textElement verticalAlignment="Middle">
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[OFICINA DE INFORMÁTICA]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="81" y="42" width="292" height="20"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[DETALLE POR CONCEPTO DE CUENTAS POR COBRAR AL]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="309" y="0" width="80" height="20"/>
+				<textElement verticalAlignment="Middle"/>
+				<text><![CDATA[Fecha Impresion]]></text>
+			</staticText>
+			<textField pattern="dd/MM/yyyy">
+				<reportElement x="389" y="0" width="166" height="20"/>
+				<textElement verticalAlignment="Middle"/>
+				<textFieldExpression class="java.lang.String"><![CDATA[new SimpleDateFormat("dd-MM-yyyy h:m:s a", new DateFormatSymbols(Locale.UK)).format(new Date())]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="0" y="62" width="100" height="20"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font isUnderline="false"/>
+				</textElement>
+				<text><![CDATA[Distrito]]></text>
+			</staticText>
+			<textField pattern="dd MMMMM yyyy">
+				<reportElement x="373" y="42" width="148" height="20"/>
+				<box leftPadding="3"/>
+				<textElement verticalAlignment="Middle">
+					<font isBold="true"/>
+				</textElement>
+				<textFieldExpression class="java.lang.String"><![CDATA[new SimpleDateFormat("dd-MM-yyyy", new DateFormatSymbols(Locale.UK)).format($F{fecha}!=null ? $F{fecha} : new Date())]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="100" y="62" width="100" height="20"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle"/>
+				<textFieldExpression class="java.lang.String"><![CDATA[$F{descdistrito}]]></textFieldExpression>
+			</textField>
+			<image hAlign="Center">
+				<reportElement key="image-1" x="0" y="0" width="64" height="49"/>
+				<imageExpression class="java.lang.String"><![CDATA[$P{SUBREPORT_DIR}+"logoeps.jpg"]]></imageExpression>
+			</image>
+		</band>
+	</title>
+	<detail>
+		<band height="20" splitType="Stretch">
+			<printWhenExpression><![CDATA[$F{anio_facturacion}.equals("D. CONTROL")==false]]></printWhenExpression>
+			<textField>
+				<reportElement x="81" y="0" width="31" height="20"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle"/>
+				<textFieldExpression class="java.lang.String"><![CDATA[$F{id_concepto}.toString()]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="124" y="0" width="288" height="20" isPrintWhenDetailOverflows="true"/>
+				<textElement verticalAlignment="Middle"/>
+				<textFieldExpression class="java.lang.String"><![CDATA[$F{concepto}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="422" y="0" width="110" height="20"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle"/>
+				<textFieldExpression class="java.lang.String"><![CDATA[$P{REPORT_SCRIPTLET}.formatearNumeroDecimal($F{monto},$P{TIPO_SALIDA})]]></textFieldExpression>
+			</textField>
+		</band>
+	</detail>
+	<summary>
+		<band height="2">
+			<subreport>
+				<reportElement stretchType="RelativeToTallestObject" x="-16" y="1" width="559" height="1"/>
+				<subreportParameter name="TIPO_SALIDA">
+					<subreportParameterExpression><![CDATA[$P{TIPO_SALIDA}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="id_distrito">
+					<subreportParameterExpression><![CDATA[$P{id_distrito}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="SUBREPORT_DIR">
+					<subreportParameterExpression><![CDATA[$P{SUBREPORT_DIR}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="mes">
+					<subreportParameterExpression><![CDATA[$P{mes}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="id_provincia">
+					<subreportParameterExpression><![CDATA[$P{id_provincia}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="anio">
+					<subreportParameterExpression><![CDATA[$P{anio}]]></subreportParameterExpression>
+				</subreportParameter>
+				<connectionExpression><![CDATA[$P{REPORT_CONNECTION}]]></connectionExpression>
+				<subreportExpression class="java.lang.String"><![CDATA[$P{SUBREPORT_DIR} + "Rep_OI_SaldosNuevoDetalleCuotasConvenio.jasper"]]></subreportExpression>
+			</subreport>
+			<break>
+				<reportElement x="0" y="0" width="555" height="1"/>
+			</break>
+		</band>
+	</summary>
+</jasperReport>

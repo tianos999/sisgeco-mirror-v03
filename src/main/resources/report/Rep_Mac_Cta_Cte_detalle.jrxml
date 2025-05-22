@@ -1,0 +1,591 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="report name" pageWidth="595" pageHeight="842" whenNoDataType="AllSectionsNoDetail" columnWidth="595" leftMargin="0" rightMargin="0" topMargin="0" bottomMargin="20" uuid="202123c8-fbc5-413a-9f0b-a7e12e89fde0">
+	<property name="ireport.zoom" value="2.6620000000000132"/>
+	<property name="ireport.x" value="0"/>
+	<property name="ireport.y" value="332"/>
+	<parameter name="SUBREPORT_DIR" class="java.lang.String"/>
+	<parameter name="p_n_pensiones" class="java.math.BigDecimal"/>
+	<parameter name="p_n_notas" class="java.math.BigDecimal"/>
+	<parameter name="p_n_cuotas_facturadas" class="java.math.BigDecimal"/>
+	<parameter name="p_n_notas_cobranza" class="java.math.BigDecimal"/>
+	<parameter name="p_nn_judiciales" class="java.math.BigDecimal"/>
+	<parameter name="p_nn_reclamo" class="java.math.BigDecimal"/>
+	<parameter name="p_c_conexion" class="java.math.BigDecimal"/>
+	<parameter name="p_c_deuda" class="java.math.BigDecimal"/>
+	<parameter name="p_c_decreto" class="java.math.BigDecimal"/>
+	<parameter name="p_s_saneamiento" class="java.math.BigDecimal"/>
+	<parameter name="p_cargos_facturar" class="java.math.BigDecimal"/>
+	<parameter name="num_inscripcion" class="java.lang.Long">
+		<defaultValueExpression><![CDATA[]]></defaultValueExpression>
+	</parameter>
+	<parameter name="meses_deuda" class="java.lang.Integer"/>
+	<parameter name="dni_usuario" class="java.lang.String"/>
+	<parameter name="flag_excel" class="java.lang.Boolean"/>
+	<parameter name="p_n_facturas_bolet_elec" class="java.math.BigDecimal"/>
+	<parameter name="p_n_notas_elec" class="java.math.BigDecimal"/>
+	<queryString>
+		<![CDATA[select * from sp_mac_rep_consulta_cuenta_corriente_detalle($P{num_inscripcion}) ;]]>
+	</queryString>
+	<field name="id_corr" class="java.lang.Long"/>
+	<field name="fecha" class="java.lang.String"/>
+	<field name="id_anexo" class="java.lang.String"/>
+	<field name="concepto_cuenta" class="java.lang.String"/>
+	<field name="estado_anexo" class="java.lang.String"/>
+	<field name="cargo" class="java.math.BigDecimal"/>
+	<field name="abono" class="java.math.BigDecimal"/>
+	<field name="saldo" class="java.math.BigDecimal"/>
+	<field name="id_proceso" class="java.lang.Long"/>
+	<field name="estado_proceso" class="java.lang.String"/>
+	<field name="flag_saneado" class="java.lang.Boolean"/>
+	<field name="tipo_anexo" class="java.lang.Integer"/>
+	<field name="id_corr_anexo" class="java.lang.Long"/>
+	<field name="flag_judicial" class="java.lang.Boolean"/>
+	<field name="tipo_documento_mercantil" class="java.lang.String"/>
+	<field name="v_nombre_periodo" class="java.lang.String"/>
+	<field name="cargo_suministro_pendiente" class="java.math.BigDecimal"/>
+	<field name="total_pago_usuario_notas_saneadas" class="java.math.BigDecimal"/>
+	<variable name="suma_pensiones_pendientes" class="java.math.BigDecimal" calculation="Sum">
+		<variableExpression><![CDATA[(($F{tipo_documento_mercantil}.equals("2") || $F{tipo_documento_mercantil}.equals("3")) && 
+    (!$F{flag_judicial})&&(!$F{flag_saneado})&&($F{estado_anexo}.equals("PENDIENTE")))
+    ?$F{cargo}
+    :new BigDecimal("0.00")]]></variableExpression>
+	</variable>
+	<variable name="suma_notas_pendientes" class="java.math.BigDecimal" calculation="Sum">
+		<variableExpression><![CDATA[(($F{tipo_documento_mercantil}.equals("1")) && (!$F{flag_judicial})&&(!$F{flag_saneado})&&($F{estado_anexo}.equals("PENDIENTE")))?$F{cargo}:new BigDecimal("0.00")]]></variableExpression>
+	</variable>
+	<variable name="suma_judiciales" class="java.math.BigDecimal" calculation="Sum">
+		<variableExpression><![CDATA[(($F{tipo_documento_mercantil}.equals("1") || $F{tipo_documento_mercantil}.equals("2")) && $F{flag_judicial}&&(!$F{flag_saneado})&&(!$F{estado_proceso}.equals("4")))?$F{cargo}:new BigDecimal("0.00")]]></variableExpression>
+	</variable>
+	<variable name="suma_en_reclamo" class="java.math.BigDecimal" calculation="Sum">
+		<variableExpression><![CDATA[(($F{tipo_documento_mercantil}.equals("1")||$F{tipo_documento_mercantil}.equals("2")) && (!$F{flag_judicial})&&(!$F{flag_saneado})&&($F{estado_anexo}.equals("RECLAMO")))?$F{cargo}:new BigDecimal("0.00")]]></variableExpression>
+	</variable>
+	<variable name="suma_saneamiento" class="java.math.BigDecimal" calculation="Sum">
+		<variableExpression><![CDATA[(($F{tipo_documento_mercantil}.equals("1")||$F{tipo_documento_mercantil}.equals("2")) && ($F{flag_saneado}))?$F{cargo}:new BigDecimal("0.00")]]></variableExpression>
+	</variable>
+	<variable name="nro_recibos_pendientes" class="java.lang.Long" calculation="Sum">
+		<variableExpression><![CDATA[(($F{tipo_documento_mercantil}.equals("1")||$F{tipo_documento_mercantil}.equals("2")) && ($F{estado_anexo}.equals("PENDIENTE"))&&(!$F{flag_judicial})&&(!$F{flag_saneado}))?new Long(1):new Long(0)]]></variableExpression>
+	</variable>
+	<background>
+		<band splitType="Stretch"/>
+	</background>
+	<pageHeader>
+		<band splitType="Stretch"/>
+	</pageHeader>
+	<columnHeader>
+		<band height="21" splitType="Stretch">
+			<printWhenExpression><![CDATA[$F{id_corr}!=null && ($P{flag_excel}==true ? ($V{PAGE_NUMBER} == 1): true)]]></printWhenExpression>
+			<staticText>
+				<reportElement mode="Opaque" x="0" y="5" width="82" height="16" backcolor="#C8C8C8" uuid="0fbdf1d4-925d-49c4-8b0d-d225801eed14"/>
+				<box>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8" isBold="true"/>
+				</textElement>
+				<text><![CDATA[FECHA]]></text>
+			</staticText>
+			<staticText>
+				<reportElement mode="Opaque" x="82" y="5" width="68" height="16" backcolor="#C8C8C8" uuid="dfcc4850-2d2d-45fa-b6de-66ae404a414c"/>
+				<box>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8" isBold="true"/>
+				</textElement>
+				<text><![CDATA[SERIE NRO.]]></text>
+			</staticText>
+			<staticText>
+				<reportElement mode="Opaque" x="433" y="5" width="54" height="16" backcolor="#C8C8C8" uuid="72f23eb8-cd5b-492a-9232-5d87e79dde9f"/>
+				<box>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8" isBold="true"/>
+				</textElement>
+				<text><![CDATA[ABONO]]></text>
+			</staticText>
+			<staticText>
+				<reportElement mode="Opaque" x="379" y="5" width="54" height="16" backcolor="#C8C8C8" uuid="f67cba78-b3de-4a19-8bd4-24c6c3740012"/>
+				<box>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8" isBold="true"/>
+				</textElement>
+				<text><![CDATA[CARGO]]></text>
+			</staticText>
+			<staticText>
+				<reportElement mode="Opaque" x="150" y="5" width="164" height="16" backcolor="#C8C8C8" uuid="cc48d98c-3bb4-482b-b17f-6cfc96743ab8"/>
+				<box>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8" isBold="true"/>
+				</textElement>
+				<text><![CDATA[OPERACIÓN]]></text>
+			</staticText>
+			<staticText>
+				<reportElement mode="Opaque" x="487" y="5" width="53" height="16" backcolor="#C8C8C8" uuid="7abd9167-7a12-497c-9ff7-7c40a697e126"/>
+				<box>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8" isBold="true"/>
+				</textElement>
+				<text><![CDATA[SALDO]]></text>
+			</staticText>
+			<staticText>
+				<reportElement mode="Opaque" x="314" y="5" width="65" height="16" backcolor="#C8C8C8" uuid="92078cc5-f540-4705-943b-c362b4426c37"/>
+				<box>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8" isBold="true"/>
+				</textElement>
+				<text><![CDATA[ESTADO]]></text>
+			</staticText>
+		</band>
+	</columnHeader>
+	<detail>
+		<band height="15" splitType="Stretch">
+			<textField isStretchWithOverflow="true" pattern="dd/MM/yyyy h.mm a" isBlankWhenNull="true">
+				<reportElement stretchType="RelativeToBandHeight" x="0" y="0" width="82" height="15" uuid="0da55847-2f73-4bbb-9e89-9ee3415cea99"/>
+				<box>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="7"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{fecha}]]></textFieldExpression>
+			</textField>
+			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+				<reportElement stretchType="RelativeToBandHeight" x="82" y="0" width="68" height="15" uuid="ee9c97c9-a52f-4f98-94a7-81b2d46c867d"/>
+				<box leftPadding="3">
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement verticalAlignment="Middle">
+					<font size="7"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{id_anexo}]]></textFieldExpression>
+			</textField>
+			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+				<reportElement stretchType="RelativeToBandHeight" x="150" y="0" width="164" height="15" uuid="ffe9f575-b9ca-4993-b42a-2a3ee40773a3"/>
+				<box leftPadding="3">
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement verticalAlignment="Middle">
+					<font size="6"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{concepto_cuenta}]]></textFieldExpression>
+			</textField>
+			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+				<reportElement stretchType="RelativeToBandHeight" x="379" y="0" width="54" height="15" uuid="13ec8cd6-20ea-426f-ab4a-a560497dd04e"/>
+				<box>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="7"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{cargo}]]></textFieldExpression>
+			</textField>
+			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+				<reportElement stretchType="RelativeToBandHeight" x="433" y="0" width="54" height="15" uuid="ff9923f6-b0a8-4d57-a944-d9bd8e960fc1"/>
+				<box>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="7"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{abono}]]></textFieldExpression>
+			</textField>
+			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+				<reportElement stretchType="RelativeToBandHeight" x="487" y="0" width="53" height="15" uuid="337bce08-1dfb-483e-b6c0-52a7514279e6"/>
+				<box>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="7"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{saldo}]]></textFieldExpression>
+			</textField>
+			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+				<reportElement stretchType="RelativeToBandHeight" x="314" y="0" width="65" height="15" uuid="2809bd10-c75a-489d-a98a-803ec907584d"/>
+				<box>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="6"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{estado_anexo}]]></textFieldExpression>
+			</textField>
+		</band>
+	</detail>
+	<summary>
+		<band height="198">
+			<textField>
+				<reportElement x="150" y="66" width="164" height="18" uuid="a4ece7e0-9d9e-4e13-9e86-9d7acf982e07"/>
+				<box rightPadding="20">
+					<topPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font size="10" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[new DecimalFormat("0.00", new DecimalFormatSymbols(Locale.UK)).format($P{p_nn_judiciales}.add($P{p_nn_reclamo}).doubleValue())]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="false">
+				<reportElement x="216" y="30" width="98" height="18" uuid="af9dc48f-0a9b-43a8-ae11-a50cf1fb0c63"/>
+				<box rightPadding="20">
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font size="8" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[new DecimalFormat("0.00", new DecimalFormatSymbols(Locale.UK)).format($P{p_nn_judiciales}.doubleValue())]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="150" y="30" width="66" height="18" uuid="3f0ffd0f-2e1c-438a-8d4a-93a468bea73c"/>
+				<box leftPadding="7"/>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font size="7" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA["JUDICIALES:"]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="150" y="48" width="66" height="18" uuid="8907b95b-4d2b-4866-8b5a-2f10175cd719"/>
+				<box leftPadding="7"/>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font size="7" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA["EN RECLAMO:"]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="150" y="10" width="164" height="20" uuid="3d650b3c-4335-4596-941a-4acf2382ea5d"/>
+				<box>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="9" isBold="true" isUnderline="false"/>
+				</textElement>
+				<textFieldExpression><![CDATA["NO NEGOCIABLES:"]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="false">
+				<reportElement x="216" y="48" width="98" height="18" uuid="097500b4-4c49-46c8-a3e8-87430580b730"/>
+				<box rightPadding="20">
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font size="8" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[new DecimalFormat("0.00", new DecimalFormatSymbols(Locale.UK)).format($P{p_nn_reclamo}.doubleValue())]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="false">
+				<reportElement x="487" y="66" width="53" height="18" uuid="3cc803b6-2b3a-492f-9f7a-79d5836887cf"/>
+				<box rightPadding="4"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font size="8" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[new DecimalFormat("0.00", new DecimalFormatSymbols(Locale.UK)).format($P{p_s_saneamiento}.doubleValue())]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="433" y="66" width="54" height="18" uuid="fc1a0e9b-1364-46d8-abab-0075fa63af72"/>
+				<box leftPadding="4"/>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font size="7" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA["TOTAL:"]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="433" y="48" width="107" height="18" uuid="3db4b3ed-f375-4ec3-b271-c5e0cf7b0c25"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="9" isBold="true" isUnderline="false"/>
+				</textElement>
+				<textFieldExpression><![CDATA["SANEAMIENTO:"]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="433" y="30" width="54" height="18" uuid="5d35ce79-6f3d-48d3-a973-b62ae856ea8d"/>
+				<box leftPadding="4"/>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font size="7" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA["TOTAL:"]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="433" y="10" width="107" height="20" uuid="2c7dc9f9-a8ff-4ac9-9f50-51d0aef696b7"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="9" isBold="true" isUnderline="false"/>
+				</textElement>
+				<textFieldExpression><![CDATA["CARGOS A FACTURAR:"]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="false">
+				<reportElement x="487" y="30" width="53" height="18" uuid="25b8e89a-5bd3-43a2-8ad9-de303eb8e424"/>
+				<box rightPadding="4"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font size="8" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[new DecimalFormat("0.00", new DecimalFormatSymbols(Locale.UK)).format($P{p_cargos_facturar}.doubleValue())]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="0" y="158" width="540" height="20" uuid="7d642515-13a0-464a-9636-8a34a2b5c28a"/>
+				<box>
+					<topPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+				</box>
+				<textElement verticalAlignment="Middle">
+					<font size="9" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Nro. de meses de deuda: "+$P{meses_deuda}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="0" y="178" width="540" height="20" uuid="d19b1784-45bc-4bb1-a94e-45d88568272e">
+					<printWhenExpression><![CDATA[false]]></printWhenExpression>
+				</reportElement>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="12" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[($V{suma_saneamiento}.compareTo(new BigDecimal("0.00"))>0)?("DEUDA SANEADA TOTAL:   S/ "+$V{suma_saneamiento}.add($F{total_pago_usuario_notas_saneadas})):("DEUDA TOTAL:   S/ "+$V{suma_pensiones_pendientes}.add($V{suma_notas_pendientes}).add($F{cargo_suministro_pendiente}))]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="0" y="30" width="82" height="18" uuid="36c66c55-c23d-4b17-9180-56f091d82af0"/>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font size="7" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA["PENSIONES:"]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="0" y="10" width="150" height="20" uuid="88099317-e857-466d-b3a4-7469882f4099"/>
+				<box>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="9" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA["NEGOCIABLES:"]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="0" y="48" width="82" height="18" uuid="3a2232a1-6029-42d7-9ec0-23ea50bfd5b0"/>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font size="7" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA["NOTAS:"]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="false">
+				<reportElement x="82" y="48" width="68" height="18" uuid="6186ea4e-877f-419c-8527-46c89271b92c"/>
+				<box rightPadding="4">
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font size="8" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[new DecimalFormat("0.00", new DecimalFormatSymbols(Locale.UK)).format($P{p_n_notas}.doubleValue())]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="false">
+				<reportElement x="82" y="30" width="68" height="18" uuid="d7fdb881-38c8-4e58-8afa-998ceed03a3d"/>
+				<box rightPadding="4">
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font size="8" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[new DecimalFormat("0.00", new DecimalFormatSymbols(Locale.UK)).format($P{p_n_pensiones}.doubleValue())]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="false">
+				<reportElement x="82" y="66" width="68" height="18" uuid="518a8232-9fd2-4122-a75c-b531a8eeeebc"/>
+				<box rightPadding="4">
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font size="8" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[new DecimalFormat("0.00", new DecimalFormatSymbols(Locale.UK)).format($P{p_n_cuotas_facturadas}.doubleValue())]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="0" y="66" width="82" height="18" uuid="b77cdcbf-e53c-4996-8511-a39636869f56"/>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font size="7" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA["CUOTAS FACT:"]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="false">
+				<reportElement x="82" y="84" width="68" height="18" uuid="a3ecdf9f-eda0-4c82-8589-914409261b4a"/>
+				<box rightPadding="4">
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font size="8" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[new DecimalFormat("0.00", new DecimalFormatSymbols(Locale.UK)).format($P{p_n_notas_cobranza}.doubleValue())]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="0" y="84" width="82" height="18" uuid="33fdb43e-d8c5-4db4-b12f-9630403ff3d7"/>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font size="6" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA["NOTAS COBRANZA:"]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="0" y="138" width="150" height="20" uuid="19a4d9c0-7101-4163-94dd-f024d683328b"/>
+				<box rightPadding="4">
+					<topPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font size="10" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[new DecimalFormat("0.00", new DecimalFormatSymbols(Locale.UK)).format($P{p_n_pensiones}.add($P{p_n_notas}).add($P{p_n_cuotas_facturadas}).add($P{p_n_notas_cobranza}).add($P{p_n_facturas_bolet_elec}).add($P{p_n_notas_elec}).doubleValue())]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="314" y="48" width="65" height="18" uuid="815f6df4-335a-4f81-9a3b-18ff9f09d177"/>
+				<box leftPadding="4"/>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font size="7" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA["DEUDA"]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="314" y="10" width="119" height="20" uuid="fbf01984-4bad-4d8f-92cd-a057b484bb08"/>
+				<box>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="9" isBold="true" isUnderline="false"/>
+				</textElement>
+				<textFieldExpression><![CDATA["CONVENIOS:"]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="false">
+				<reportElement x="379" y="30" width="54" height="18" uuid="07f58dd2-d213-4bab-bb73-f0f1364a176d"/>
+				<box rightPadding="4">
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font size="8" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[new DecimalFormat("0.00", new DecimalFormatSymbols(Locale.UK)).format($P{p_c_conexion}.doubleValue())]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="314" y="84" width="119" height="18" uuid="40f7533d-40e8-4210-80c1-9cb4f1c11aaf"/>
+				<box rightPadding="4">
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font size="10" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[new DecimalFormat("0.00", new DecimalFormatSymbols(Locale.UK)).format($P{p_c_conexion}.add($P{p_c_deuda}).add($P{p_c_decreto}).doubleValue())]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="false">
+				<reportElement x="379" y="48" width="54" height="18" uuid="6dd38162-158b-49ce-80e9-d1a3553568d7"/>
+				<box rightPadding="4">
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font size="8" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[new DecimalFormat("0.00", new DecimalFormatSymbols(Locale.UK)).format($P{p_c_deuda}.doubleValue())]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="314" y="30" width="65" height="18" uuid="33d7a535-fd8e-4e5b-9074-0d8fd98157fa"/>
+				<box leftPadding="4"/>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font size="7" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA["NUEVA CONX."]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="314" y="66" width="65" height="18" uuid="070b024c-8a60-40ea-97cb-ff999a20a508"/>
+				<box leftPadding="4"/>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font size="7" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA["D. U."]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="false">
+				<reportElement x="379" y="66" width="54" height="18" uuid="69719451-7dc5-410c-98cb-a9aa79b2169f"/>
+				<box rightPadding="4">
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font size="8" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[new DecimalFormat("0.00", new DecimalFormatSymbols(Locale.UK)).format($P{p_c_decreto}.doubleValue())]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="0" y="102" width="82" height="18" uuid="b9d8a296-49fa-474c-aa99-057103ffa9fb"/>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font size="6" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA["FACT. Y BOLET. ELEC:"]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="false">
+				<reportElement x="82" y="102" width="68" height="18" uuid="5aed16ac-dc65-4d18-8cbd-b0c179c40bed"/>
+				<box rightPadding="4">
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font size="8" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[new DecimalFormat("0.00", new DecimalFormatSymbols(Locale.UK)).format($P{p_n_facturas_bolet_elec}.doubleValue())]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="0" y="120" width="82" height="18" uuid="13cd6714-bf30-47d9-bd89-3476e109a87f"/>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font size="6" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA["NOTAS ELEC:"]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="false">
+				<reportElement x="82" y="120" width="68" height="18" uuid="02e6471d-a5d1-4899-bc1f-15f9c0a1fb4d"/>
+				<box rightPadding="4">
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font size="8" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[new DecimalFormat("0.00", new DecimalFormatSymbols(Locale.UK)).format($P{p_n_notas_elec}.doubleValue())]]></textFieldExpression>
+			</textField>
+		</band>
+	</summary>
+</jasperReport>

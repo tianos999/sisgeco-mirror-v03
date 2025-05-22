@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="Rep_Cat_Factibilidad_Croquis" pageWidth="555" pageHeight="360" columnWidth="555" leftMargin="0" rightMargin="0" topMargin="0" bottomMargin="14">
+	<property name="ireport.zoom" value="1.2396694214876032"/>
+	<property name="ireport.x" value="0"/>
+	<property name="ireport.y" value="0"/>
+	<import value="org.apache.commons.codec.binary.*"/>
+	<parameter name="SUBREPORT_DIR" class="java.lang.String"/>
+	<parameter name="num_inscripcion" class="java.lang.Long">
+		<defaultValueExpression><![CDATA[]]></defaultValueExpression>
+	</parameter>
+	<queryString>
+		<![CDATA[select imagen_croquis from tb_factibilidad_croquis where num_factibilidad = 
+	(select num_factibilidad from tb_predio where num_predio = 
+		(select num_predio FROM tb_suministro where num_inscripcion = $P{num_inscripcion}
+		)
+)]]>
+	</queryString>
+	<field name="imagen_croquis" class="java.lang.String"/>
+	<detail>
+		<band height="346">
+			<image scaleImage="FillFrame">
+				<reportElement x="53" y="62" width="437" height="284"/>
+				<imageExpression class="java.io.InputStream"><![CDATA[new java.io.StringBufferInputStream(new org.w3c.tools.codec.Base64Decoder($F{imagen_croquis}.substring(22)).processString())]]></imageExpression>
+			</image>
+			<staticText>
+				<reportElement mode="Opaque" x="0" y="14" width="555" height="16" backcolor="#FFFFFF"/>
+				<box leftPadding="5">
+					<topPen lineWidth="1.0"/>
+					<leftPen lineWidth="1.0"/>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="1.0"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle"/>
+				<text><![CDATA[CROQUIS]]></text>
+			</staticText>
+		</band>
+	</detail>
+</jasperReport>

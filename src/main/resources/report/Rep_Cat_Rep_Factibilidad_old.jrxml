@@ -1,0 +1,1495 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="report name" pageWidth="595" pageHeight="842" whenNoDataType="AllSectionsNoDetail" columnWidth="555" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="6d683050-76ea-4bef-9b67-ae403658ab24">
+	<property name="ireport.zoom" value="1.9453068450750186"/>
+	<property name="ireport.x" value="195"/>
+	<property name="ireport.y" value="719"/>
+	<parameter name="SUBREPORT_DIR" class="java.lang.String"/>
+	<parameter name="flag_excel" class="java.lang.Boolean"/>
+	<parameter name="id_provincia" class="java.lang.Integer"/>
+	<parameter name="id_distrito" class="java.lang.Integer"/>
+	<parameter name="desc_provincia" class="java.lang.String"/>
+	<parameter name="desc_distrito" class="java.lang.String"/>
+	<parameter name="fecha_inicio" class="java.util.Date"/>
+	<parameter name="fecha_final" class="java.util.Date"/>
+	<parameter name="tipo_fecha" class="java.lang.Integer"/>
+	<parameter name="numero_documento" class="java.lang.Long"/>
+	<parameter name="id_tipo_solicitud_factibilidad" class="java.lang.Integer"/>
+	<parameter name="desc_tipo_solicitud_factibilidad" class="java.lang.String"/>
+	<parameter name="id_usuario_registro" class="java.lang.String"/>
+	<parameter name="desc_usuario_registro" class="java.lang.String"/>
+	<parameter name="flag_contabilidad" class="java.lang.Boolean"/>
+	<queryString>
+		<![CDATA[SELECT * from sp_cat_rep_factibilidades($P{tipo_fecha},$P{fecha_inicio},$P{fecha_final},$P{id_provincia},$P{id_distrito},$P{numero_documento},$P{id_tipo_solicitud_factibilidad},$P{id_usuario_registro},$P{flag_contabilidad});]]>
+	</queryString>
+	<field name="provincia" class="java.lang.String"/>
+	<field name="distrito" class="java.lang.String"/>
+	<field name="localidad" class="java.lang.String"/>
+	<field name="zonal" class="java.lang.String"/>
+	<field name="num_solicitud" class="java.lang.Long"/>
+	<field name="fecha1" class="java.lang.String"/>
+	<field name="suministro" class="java.lang.Long"/>
+	<field name="servicio_solicitado" class="java.lang.String"/>
+	<field name="area_solicitud" class="java.lang.String"/>
+	<field name="tarea_area_actual" class="java.lang.String"/>
+	<field name="num_predio" class="java.lang.Long"/>
+	<field name="dni_solicitante" class="java.lang.String"/>
+	<field name="nombres_solicitante" class="java.lang.String"/>
+	<field name="direccion_predio_solicitud" class="java.lang.String"/>
+	<field name="servicios_solicitados" class="java.lang.String"/>
+	<field name="recibo_colateral" class="java.lang.String"/>
+	<field name="total_pendiente" class="java.math.BigDecimal"/>
+	<field name="estado_recibo_colateral" class="java.lang.String"/>
+	<field name="num_factibilidad" class="java.lang.Long"/>
+	<field name="factibilidad_usando_gis" class="java.lang.Boolean"/>
+	<field name="fecha_proceso" class="java.lang.String"/>
+	<field name="agua_factible" class="java.lang.Boolean"/>
+	<field name="origen_conexion_agua" class="java.lang.String"/>
+	<field name="desague_factible" class="java.lang.Boolean"/>
+	<field name="origen_conexion_desague" class="java.lang.String"/>
+	<field name="oficio_respuesta" class="java.lang.String"/>
+	<field name="fecha_oficio_respuesta" class="java.lang.String"/>
+	<field name="tiene_servicio_ruptura" class="java.lang.Boolean"/>
+	<field name="num_contrato_pendiente" class="java.lang.Integer"/>
+	<field name="monto_sin_igv_contrato" class="java.math.BigDecimal"/>
+	<field name="solicitud_confirmacion" class="java.lang.Long"/>
+	<field name="recibo_colateral_1" class="java.lang.String"/>
+	<field name="total_pendiente_1" class="java.math.BigDecimal"/>
+	<field name="estado_recibo_colateral_1" class="java.lang.String"/>
+	<field name="fecha_pago_colateral" class="java.lang.String"/>
+	<field name="num_contrato" class="java.lang.Integer"/>
+	<field name="monto_con_igv" class="java.math.BigDecimal"/>
+	<field name="fecha_registro_contrato" class="java.lang.String"/>
+	<field name="num_convenio" class="java.lang.Long"/>
+	<field name="codigo_nota_inicial" class="java.lang.String"/>
+	<field name="estado_nota_inicial" class="java.lang.String"/>
+	<field name="total_nota" class="java.math.BigDecimal"/>
+	<field name="fecha_pago_nota" class="java.lang.String"/>
+	<field name="saldo_convenio" class="java.math.BigDecimal"/>
+	<field name="num_predio_1" class="java.lang.Long"/>
+	<field name="num_suministro_generado" class="java.lang.Long"/>
+	<field name="fecha_ejecucion_conexion" class="java.lang.String"/>
+	<field name="fecha_registro_conexion" class="java.lang.String"/>
+	<field name="usuario_registro_suministro" class="java.lang.String"/>
+	<field name="medidor_suministro" class="java.lang.String"/>
+	<field name="diametro_conexion_agua" class="java.lang.String"/>
+	<field name="diametro_conexion_desague" class="java.lang.String"/>
+	<field name="fecha_solicitud_confirmacion" class="java.lang.String"/>
+	<variable name="cantidad_solicitudes_factibilidad" class="java.lang.Integer" calculation="Count">
+		<variableExpression><![CDATA[$F{num_solicitud}]]></variableExpression>
+	</variable>
+	<variable name="cantidad_colaterales_factibilidad" class="java.lang.Integer" calculation="Count">
+		<variableExpression><![CDATA[$F{recibo_colateral}]]></variableExpression>
+	</variable>
+	<variable name="monto_total_colaterales_factibilidad" class="java.math.BigDecimal" calculation="Sum">
+		<variableExpression><![CDATA[$F{total_pendiente}]]></variableExpression>
+	</variable>
+	<variable name="monto_sinpagar_colaterales_factibilidad" class="java.math.BigDecimal" calculation="Sum">
+		<variableExpression><![CDATA[$F{estado_recibo_colateral}.equals("PENDIENTE")?$F{total_pendiente}:new BigDecimal(0)]]></variableExpression>
+	</variable>
+	<variable name="monto_pagados_colaterales_factibilidad" class="java.math.BigDecimal" calculation="Sum">
+		<variableExpression><![CDATA[$F{estado_recibo_colateral}.equals("CANCELADO")?$F{total_pendiente}:new BigDecimal(0)]]></variableExpression>
+	</variable>
+	<variable name="monto_anulados_colaterales_factibilidad" class="java.math.BigDecimal" calculation="Sum">
+		<variableExpression><![CDATA[$F{estado_recibo_colateral}.equals("ANULADO")?$F{total_pendiente}:new BigDecimal(0)]]></variableExpression>
+	</variable>
+	<variable name="numero_sinpagar_colaterales_factibilidad" class="java.lang.Integer" calculation="Count">
+		<variableExpression><![CDATA[$F{estado_recibo_colateral}.equals("PENDIENTE")?$F{recibo_colateral}:null]]></variableExpression>
+	</variable>
+	<variable name="numero_pagados_colaterales_factibilidad" class="java.lang.Integer" calculation="Count">
+		<variableExpression><![CDATA[$F{estado_recibo_colateral}.equals("CANCELADO")?$F{recibo_colateral}:null]]></variableExpression>
+	</variable>
+	<variable name="numero_anulados_colaterales_factibilidad" class="java.lang.Integer" calculation="Count">
+		<variableExpression><![CDATA[$F{estado_recibo_colateral}.equals("ANULADO")?$F{recibo_colateral}:null]]></variableExpression>
+	</variable>
+	<variable name="cantidad_oficios_respuesta" class="java.lang.Integer" calculation="Count">
+		<variableExpression><![CDATA[$F{oficio_respuesta}]]></variableExpression>
+	</variable>
+	<variable name="cantidad_colaterales_presupuesto" class="java.lang.Integer" calculation="Count">
+		<variableExpression><![CDATA[$F{recibo_colateral_1}]]></variableExpression>
+	</variable>
+	<variable name="monto_total_colaterales_presupuesto" class="java.math.BigDecimal" calculation="Sum">
+		<variableExpression><![CDATA[$F{total_pendiente_1}]]></variableExpression>
+	</variable>
+	<variable name="numero_sinpagar_colaterales_presupuesto" class="java.lang.Integer" calculation="Count">
+		<variableExpression><![CDATA[$F{estado_recibo_colateral_1}.equals("PENDIENTE")?$F{recibo_colateral_1}:null]]></variableExpression>
+	</variable>
+	<variable name="numero_pagado_colaterales_presupuesto" class="java.lang.Integer" calculation="Count">
+		<variableExpression><![CDATA[$F{estado_recibo_colateral_1}.equals("CANCELADO")?$F{recibo_colateral_1}:null]]></variableExpression>
+	</variable>
+	<variable name="numero_anulado_colaterales_presupuesto" class="java.lang.Integer" calculation="Count">
+		<variableExpression><![CDATA[$F{estado_recibo_colateral_1}.equals("ANULADO")?$F{recibo_colateral_1}:null]]></variableExpression>
+	</variable>
+	<variable name="numero_pagoparcial_convenio_colaterales_presupuesto" class="java.lang.Integer" calculation="Count">
+		<variableExpression><![CDATA[$F{estado_recibo_colateral_1}.equals("PAGO PARCIAL EN CONVENIO")?$F{recibo_colateral_1}:null]]></variableExpression>
+	</variable>
+	<variable name="numero_pagototal_convenio_colaterales_presupuesto" class="java.lang.Integer" calculation="Count">
+		<variableExpression><![CDATA[$F{estado_recibo_colateral_1}.equals("PAGO TOTAL EN CONVENIO")?$F{recibo_colateral_1}:null]]></variableExpression>
+	</variable>
+	<variable name="monto_sinpagar_colaterales_presupuesto" class="java.math.BigDecimal" calculation="Sum">
+		<variableExpression><![CDATA[$F{estado_recibo_colateral_1}.equals("PENDIENTE")?$F{total_pendiente_1}:new BigDecimal(0)]]></variableExpression>
+	</variable>
+	<variable name="monto_pagado_colaterales_presupuesto" class="java.math.BigDecimal" calculation="Sum">
+		<variableExpression><![CDATA[$F{estado_recibo_colateral_1}.equals("CANCELADO")?$F{total_pendiente_1}:new BigDecimal(0)]]></variableExpression>
+	</variable>
+	<variable name="monto_anulado_colaterales_presupuesto" class="java.math.BigDecimal" calculation="Sum">
+		<variableExpression><![CDATA[$F{estado_recibo_colateral_1}.equals("ANULADO")?$F{total_pendiente_1}:new BigDecimal(0)]]></variableExpression>
+	</variable>
+	<variable name="monto_pagoparcial_convenio_colaterales_presupuesto" class="java.math.BigDecimal" calculation="Sum">
+		<variableExpression><![CDATA[$F{estado_recibo_colateral_1}.equals("PAGO PARCIAL EN CONVENIO")?$F{total_pendiente_1}:new BigDecimal(0)]]></variableExpression>
+	</variable>
+	<variable name="monto_pagototal_convenio_colaterales_presupuesto" class="java.math.BigDecimal" calculation="Sum">
+		<variableExpression><![CDATA[$F{estado_recibo_colateral_1}.equals("PAGO TOTAL EN CONVENIO")?$F{total_pendiente_1}:new BigDecimal(0)]]></variableExpression>
+	</variable>
+	<variable name="numero_solicitudes_sin_colateral" class="java.lang.Integer" calculation="Count">
+		<variableExpression><![CDATA[($F{recibo_colateral}==null?$F{num_solicitud}:null)]]></variableExpression>
+	</variable>
+	<variable name="numero_oficios_sin_colateral" class="java.lang.Integer" calculation="Count">
+		<variableExpression><![CDATA[($F{recibo_colateral_1}==null?$F{oficio_respuesta}:null)]]></variableExpression>
+	</variable>
+	<variable name="numero_suministros_registrados" class="java.lang.Integer" calculation="Count">
+		<variableExpression><![CDATA[$F{num_suministro_generado}]]></variableExpression>
+	</variable>
+	<variable name="numero_suministros_sinregistrar" class="java.lang.Integer" calculation="Count">
+		<variableExpression><![CDATA[($F{num_suministro_generado}==null?$F{num_solicitud}:null)]]></variableExpression>
+	</variable>
+	<variable name="monto_con_igv_1" class="java.math.BigDecimal" calculation="Sum">
+		<variableExpression><![CDATA[$F{monto_con_igv}]]></variableExpression>
+	</variable>
+	<variable name="total_nota_1" class="java.math.BigDecimal" calculation="Sum">
+		<variableExpression><![CDATA[$F{total_nota}]]></variableExpression>
+	</variable>
+	<variable name="saldo_convenio_1" class="java.math.BigDecimal" calculation="Sum">
+		<variableExpression><![CDATA[$F{saldo_convenio}]]></variableExpression>
+	</variable>
+	<background>
+		<band splitType="Stretch"/>
+	</background>
+	<title>
+		<band height="74" splitType="Stretch">
+			<textField>
+				<reportElement mode="Opaque" x="0" y="20" width="555" height="15" isPrintWhenDetailOverflows="true" forecolor="#FF0000" backcolor="#FFFFFF" uuid="a75a0f15-ebbc-48a2-ac46-b7fc9934e8c0">
+					<printWhenExpression><![CDATA[$F{num_solicitud}==null]]></printWhenExpression>
+				</reportElement>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA["SU BÚSQUEDA NO DEVUELVE RESULTADOS"]]></textFieldExpression>
+			</textField>
+			<textField pattern="dd/MM/yyyy h.mm a">
+				<reportElement x="397" y="35" width="158" height="15" uuid="6f108b8d-653d-4514-9646-c9a32226cb46"/>
+				<textElement verticalAlignment="Middle">
+					<font isBold="false"/>
+				</textElement>
+				<textFieldExpression><![CDATA[new Date()]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="297" y="35" width="100" height="15" uuid="861d2cc2-e45b-4add-88a2-36f88ee8c803"/>
+				<box rightPadding="2"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[FECHA:]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="0" y="0" width="555" height="20" uuid="9c40285b-719d-4d71-93f8-1e302f7db7cf"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="12" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA["SEGUIMIENTO DE FACTIBILIDAD"]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement mode="Opaque" x="201" y="59" width="89" height="15" backcolor="#DCDCDC" uuid="a2c99a0b-9503-4220-a983-a8ef87f915b1">
+					<printWhenExpression><![CDATA[$F{provincia}!=null]]></printWhenExpression>
+				</reportElement>
+				<box leftPadding="0">
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.0"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="7" isBold="true"/>
+				</textElement>
+				<text><![CDATA[PROVINCIA]]></text>
+			</staticText>
+			<staticText>
+				<reportElement mode="Opaque" x="379" y="59" width="80" height="15" backcolor="#DCDCDC" uuid="f963b700-572d-421d-a070-d35ec5900cbd">
+					<printWhenExpression><![CDATA[$F{distrito}!=null]]></printWhenExpression>
+				</reportElement>
+				<box leftPadding="0">
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.0"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="7" isBold="true"/>
+				</textElement>
+				<text><![CDATA[DISTRITO]]></text>
+			</staticText>
+			<textField isBlankWhenNull="true">
+				<reportElement x="290" y="59" width="89" height="15" uuid="909a0165-afa5-4500-af2a-72ebc449c2e3">
+					<printWhenExpression><![CDATA[$F{provincia}!=null]]></printWhenExpression>
+				</reportElement>
+				<box leftPadding="0">
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.0"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{provincia}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="459" y="59" width="96" height="15" uuid="70ff640f-dacc-44e8-b480-29b2998ee5d9">
+					<printWhenExpression><![CDATA[$F{distrito}!=null]]></printWhenExpression>
+				</reportElement>
+				<box leftPadding="0">
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.25"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{distrito}]]></textFieldExpression>
+			</textField>
+		</band>
+	</title>
+	<pageHeader>
+		<band height="15" splitType="Stretch"/>
+	</pageHeader>
+	<columnHeader>
+		<band splitType="Stretch">
+			<printWhenExpression><![CDATA[!$P{flag_excel}]]></printWhenExpression>
+		</band>
+	</columnHeader>
+	<detail>
+		<band height="611" splitType="Stretch">
+			<textField isBlankWhenNull="true">
+				<reportElement x="0" y="30" width="80" height="18" uuid="826aa06c-6e81-4bcd-8302-eaea33f93867"/>
+				<box>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{num_solicitud}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="201" y="30" width="125" height="18" uuid="6ed5881c-3db7-4cbf-80af-d26522457b09"/>
+				<box>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{suministro}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="433" y="30" width="122" height="18" uuid="33a3704b-209e-4693-a4b4-b48c3e8876f2"/>
+				<box>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{servicio_solicitado}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="0" y="139" width="198" height="19" uuid="95fec99c-4e9f-4262-96b2-530f26f97c8d"/>
+				<box>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{area_solicitud}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="329" y="30" width="101" height="18" uuid="e2a3fa46-5934-4016-b4f4-77155e2ace9b"/>
+				<box>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{num_predio}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="329" y="65" width="226" height="19" uuid="777c78b3-d44f-40ad-8317-0428b453f308"/>
+				<box leftPadding="0">
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="7"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{direccion_predio_solicitud}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="329" y="102" width="226" height="19" uuid="a188143a-a9b1-4d49-b3fe-c2f47046397b"/>
+				<box leftPadding="3">
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{servicios_solicitados}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="0" y="102" width="80" height="19" uuid="9f65610d-f9ca-4a81-a23d-44b3132d694f"/>
+				<box>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{recibo_colateral}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="83" y="102" width="115" height="19" uuid="e0af69e8-5812-4769-bb00-f25ad55984fe"/>
+				<box rightPadding="4">
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{total_pendiente}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="201" y="102" width="125" height="19" uuid="db2d8017-7ba3-4bf1-bc16-a74ae70d142a"/>
+				<box>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{estado_recibo_colateral}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="0" y="196" width="80" height="19" uuid="bb920715-4115-4509-baff-7e4f2bbb4d47">
+					<printWhenExpression><![CDATA[!$P{flag_contabilidad}]]></printWhenExpression>
+				</reportElement>
+				<box>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{num_factibilidad}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="83" y="196" width="115" height="19" uuid="4f82c353-edea-47ce-b647-63ace00524b5">
+					<printWhenExpression><![CDATA[!$P{flag_contabilidad}]]></printWhenExpression>
+				</reportElement>
+				<box>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{fecha_proceso}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="0" y="230" width="80" height="19" uuid="274cbb49-223b-4e37-8602-89b52ab50da7">
+					<printWhenExpression><![CDATA[!$P{flag_contabilidad}]]></printWhenExpression>
+				</reportElement>
+				<box>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[(($F{num_factibilidad}!=null)?($F{agua_factible}?"SI":"NO"):(""))]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="286" y="230" width="80" height="19" uuid="f5784ae5-3c68-44ca-9c70-c37bacbe21fe">
+					<printWhenExpression><![CDATA[!$P{flag_contabilidad}]]></printWhenExpression>
+				</reportElement>
+				<box>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[(($F{num_factibilidad}!=null)?($F{desague_factible}?"SI":"NO"):(""))]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="0" y="285" width="80" height="19" uuid="87f70fa1-c283-43a1-a67a-fa3ac3fb04f4">
+					<printWhenExpression><![CDATA[!$P{flag_contabilidad}]]></printWhenExpression>
+				</reportElement>
+				<box>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{oficio_respuesta}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="83" y="285" width="115" height="19" uuid="59f49d01-8e9a-48b4-ba87-09ed2b205180">
+					<printWhenExpression><![CDATA[!$P{flag_contabilidad}]]></printWhenExpression>
+				</reportElement>
+				<box>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{fecha_oficio_respuesta}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="201" y="285" width="125" height="19" uuid="3786b74b-47e9-44d1-96c8-82495b7c2883">
+					<printWhenExpression><![CDATA[!$P{flag_contabilidad}]]></printWhenExpression>
+				</reportElement>
+				<box>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[(($F{oficio_respuesta}!=null)?($F{tiene_servicio_ruptura}?"SI":"NO"):(""))]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="329" y="285" width="101" height="19" uuid="4346eaee-51b6-4637-b069-472374f3151c">
+					<printWhenExpression><![CDATA[!$P{flag_contabilidad}]]></printWhenExpression>
+				</reportElement>
+				<box>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{num_contrato_pendiente}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="433" y="285" width="122" height="19" uuid="c74774b7-862a-4544-9f88-3e77efa76773">
+					<printWhenExpression><![CDATA[!$P{flag_contabilidad}]]></printWhenExpression>
+				</reportElement>
+				<box rightPadding="4">
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{monto_sin_igv_contrato}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="0" y="338" width="80" height="19" uuid="8861d71d-8981-4946-918e-0c17b03c47c8">
+					<printWhenExpression><![CDATA[!$P{flag_contabilidad}]]></printWhenExpression>
+				</reportElement>
+				<box>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{solicitud_confirmacion}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="201" y="338" width="82" height="19" uuid="e05ba4c5-e164-46c3-a6e7-200976d59d08">
+					<printWhenExpression><![CDATA[!$P{flag_contabilidad}]]></printWhenExpression>
+				</reportElement>
+				<box>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{recibo_colateral_1}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="286" y="338" width="80" height="19" uuid="11c22ec0-4190-4bb7-8dad-3f863bf2127d">
+					<printWhenExpression><![CDATA[!$P{flag_contabilidad}]]></printWhenExpression>
+				</reportElement>
+				<box rightPadding="4">
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{total_pendiente_1}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="369" y="338" width="91" height="19" uuid="1c7a12c0-cd00-4143-a55b-6fc3d71b5db1">
+					<printWhenExpression><![CDATA[!$P{flag_contabilidad}]]></printWhenExpression>
+				</reportElement>
+				<box>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{estado_recibo_colateral_1}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="0" y="393" width="80" height="19" uuid="bc0ba500-d1f1-4001-b5a8-48616b5f4536">
+					<printWhenExpression><![CDATA[!$P{flag_contabilidad}]]></printWhenExpression>
+				</reportElement>
+				<box>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{num_contrato}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="83" y="393" width="115" height="19" uuid="9a9cc3d0-709a-428b-8509-7607241b0551">
+					<printWhenExpression><![CDATA[!$P{flag_contabilidad}]]></printWhenExpression>
+				</reportElement>
+				<box rightPadding="4">
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{monto_con_igv}]]></textFieldExpression>
+			</textField>
+			<textField pattern="" isBlankWhenNull="true">
+				<reportElement x="201" y="393" width="125" height="19" uuid="2231a521-1ed3-4db3-8325-148e7e042d8e">
+					<printWhenExpression><![CDATA[!$P{flag_contabilidad}]]></printWhenExpression>
+				</reportElement>
+				<box>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{fecha_registro_contrato}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="0" y="447" width="80" height="19" uuid="d9938646-2a73-4ad3-b17e-2017dc6607de">
+					<printWhenExpression><![CDATA[!$P{flag_contabilidad}]]></printWhenExpression>
+				</reportElement>
+				<box>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{num_convenio}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="83" y="447" width="101" height="19" uuid="6fe3c762-bc45-43b4-8fe3-ee42d22e87dd">
+					<printWhenExpression><![CDATA[!$P{flag_contabilidad}]]></printWhenExpression>
+				</reportElement>
+				<box>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{codigo_nota_inicial}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="261" y="447" width="111" height="19" uuid="7270d86b-e15c-4b05-ab41-17e2b3f3f360">
+					<printWhenExpression><![CDATA[!$P{flag_contabilidad}]]></printWhenExpression>
+				</reportElement>
+				<box>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{estado_nota_inicial}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="0" y="508" width="80" height="19" uuid="6acc1042-aa45-4832-a8b2-9a1f1fe3d038">
+					<printWhenExpression><![CDATA[!$P{flag_contabilidad}]]></printWhenExpression>
+				</reportElement>
+				<box>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{num_predio_1}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="83" y="508" width="101" height="19" uuid="ee4afa2d-36a8-4321-ab9c-e0eb42af69fc">
+					<printWhenExpression><![CDATA[!$P{flag_contabilidad}]]></printWhenExpression>
+				</reportElement>
+				<box>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{num_suministro_generado}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="188" y="508" width="119" height="19" uuid="a23a8641-cab4-413a-b7b0-e32128f52f95">
+					<printWhenExpression><![CDATA[!$P{flag_contabilidad}]]></printWhenExpression>
+				</reportElement>
+				<box>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{fecha_ejecucion_conexion}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="0" y="542" width="555" height="19" uuid="50bfdc1d-15a4-4dd3-bf58-d60e8bc4f02d">
+					<printWhenExpression><![CDATA[!$P{flag_contabilidad}]]></printWhenExpression>
+				</reportElement>
+				<box>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{usuario_registro_suministro}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="443" y="508" width="112" height="19" uuid="d66256b2-a2c6-4d49-93a4-77a40b865fe5">
+					<printWhenExpression><![CDATA[!$P{flag_contabilidad}]]></printWhenExpression>
+				</reportElement>
+				<box>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{medidor_suministro}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="201" y="139" width="354" height="19" uuid="ed07019d-f562-41ca-b76c-13a6c7053eeb"/>
+				<box>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{tarea_area_actual}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="0" y="65" width="80" height="19" uuid="fbab9008-d53e-4e11-8d8e-4c275bcdfdac"/>
+				<box leftPadding="0">
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{dni_solicitante}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="83" y="65" width="243" height="19" uuid="a7e5a5a6-46b0-4602-8893-3d85392b1db9"/>
+				<box leftPadding="0">
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{nombres_solicitante}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="375" y="447" width="85" height="19" uuid="5a6f78a0-d80b-4135-ba9f-309233cc973b">
+					<printWhenExpression><![CDATA[!$P{flag_contabilidad}]]></printWhenExpression>
+				</reportElement>
+				<box>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{fecha_pago_nota}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="463" y="338" width="92" height="19" uuid="6ec60e31-7b85-4102-bf52-03b2f594a6cb">
+					<printWhenExpression><![CDATA[!$P{flag_contabilidad}]]></printWhenExpression>
+				</reportElement>
+				<box>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="9"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{fecha_pago_colateral}]]></textFieldExpression>
+			</textField>
+			<textField pattern="###0.00" isBlankWhenNull="true">
+				<reportElement x="188" y="447" width="69" height="19" uuid="5d465ad7-62da-4b8b-819f-f43beed7adc7">
+					<printWhenExpression><![CDATA[!$P{flag_contabilidad}]]></printWhenExpression>
+				</reportElement>
+				<box rightPadding="4">
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{total_nota}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="310" y="508" width="130" height="19" uuid="d8ca9d2d-0a75-4fb8-b9b2-b46743fa1d0c">
+					<printWhenExpression><![CDATA[!$P{flag_contabilidad}]]></printWhenExpression>
+				</reportElement>
+				<box>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{fecha_registro_conexion}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="201" y="196" width="125" height="19" uuid="777844d2-62b3-4867-8ba2-018397a3d90d">
+					<printWhenExpression><![CDATA[!$P{flag_contabilidad}]]></printWhenExpression>
+				</reportElement>
+				<box>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[(($F{num_factibilidad}!=null)?($F{factibilidad_usando_gis}?"SI":"NO"):(""))]]></textFieldExpression>
+			</textField>
+			<textField pattern="###0.00" isBlankWhenNull="true">
+				<reportElement x="463" y="447" width="92" height="19" uuid="97bc6a85-b65e-4815-bc49-b64ffe3c5315">
+					<printWhenExpression><![CDATA[!$P{flag_contabilidad}]]></printWhenExpression>
+				</reportElement>
+				<box rightPadding="4">
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{saldo_convenio}]]></textFieldExpression>
+			</textField>
+			<textField pattern="dd/MM/yyyy h.mm a" isBlankWhenNull="true">
+				<reportElement x="83" y="30" width="115" height="18" uuid="1c24f2de-a462-4dd3-a51c-afacb7879750"/>
+				<box>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{fecha1}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="369" y="230" width="186" height="19" uuid="7f2ea916-6a78-4e52-aadf-c015ec23b735">
+					<printWhenExpression><![CDATA[!$P{flag_contabilidad}]]></printWhenExpression>
+				</reportElement>
+				<box>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{origen_conexion_desague}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="83" y="230" width="200" height="19" uuid="00b3b2cc-0bbd-4086-a496-b18a7de3204b">
+					<printWhenExpression><![CDATA[!$P{flag_contabilidad}]]></printWhenExpression>
+				</reportElement>
+				<box>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{origen_conexion_agua}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement mode="Opaque" x="0" y="0" width="555" height="15" backcolor="#DCDCDC" uuid="c13539d1-69c3-419f-b465-00091e5a5aab"/>
+				<box leftPadding="4">
+					<topPen lineWidth="1.0"/>
+					<leftPen lineWidth="0.75"/>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="0.75"/>
+				</box>
+				<textElement verticalAlignment="Middle">
+					<font size="7" isBold="true"/>
+				</textElement>
+				<text><![CDATA[PRIMERA SOLICITUD]]></text>
+			</staticText>
+			<staticText>
+				<reportElement mode="Transparent" x="0" y="15" width="80" height="15" backcolor="#DCDCDC" uuid="5d695e04-218a-4da5-984f-f736e2a38513"/>
+				<box leftPadding="0"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="7" isBold="true"/>
+				</textElement>
+				<text><![CDATA[SOLICITUD]]></text>
+			</staticText>
+			<staticText>
+				<reportElement mode="Transparent" x="83" y="15" width="115" height="15" backcolor="#DCDCDC" uuid="c1cbd199-48ea-44d1-bf41-89f19482cfc0"/>
+				<box leftPadding="0"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="7" isBold="true"/>
+				</textElement>
+				<text><![CDATA[FECHA SOLICITUD]]></text>
+			</staticText>
+			<staticText>
+				<reportElement mode="Transparent" x="201" y="15" width="125" height="15" backcolor="#DCDCDC" uuid="2caca131-f6af-4ef4-8b71-7396ca3c5635"/>
+				<box leftPadding="0"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="7" isBold="true"/>
+				</textElement>
+				<text><![CDATA[SUMINISTRO SOLICITUD]]></text>
+			</staticText>
+			<staticText>
+				<reportElement mode="Transparent" x="433" y="15" width="122" height="15" backcolor="#DCDCDC" uuid="6fb6bcfb-3444-4b4e-a334-3ee1b7f36169"/>
+				<box leftPadding="0"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="7" isBold="true"/>
+				</textElement>
+				<text><![CDATA[TIPO DE SERVICIO]]></text>
+			</staticText>
+			<staticText>
+				<reportElement mode="Transparent" x="201" y="124" width="354" height="15" backcolor="#DCDCDC" uuid="13e3e85d-0e8d-472b-8564-be2cb5ca98e3"/>
+				<box leftPadding="0"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="7" isBold="true"/>
+				</textElement>
+				<text><![CDATA[TAREA PENDIENTE]]></text>
+			</staticText>
+			<staticText>
+				<reportElement mode="Transparent" x="0" y="124" width="198" height="15" backcolor="#DCDCDC" uuid="c20cd19c-8a79-44e3-8f4f-c850b24e8ae6"/>
+				<box leftPadding="0"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="7" isBold="true"/>
+				</textElement>
+				<text><![CDATA[ÁREA ACTUAL SOLICITUD]]></text>
+			</staticText>
+			<staticText>
+				<reportElement mode="Transparent" x="329" y="15" width="101" height="15" backcolor="#DCDCDC" uuid="80da58ea-2f09-42c2-b6c5-f343274e1a24"/>
+				<box leftPadding="0"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="7" isBold="true"/>
+				</textElement>
+				<text><![CDATA[PREDIO SOLICITUD]]></text>
+			</staticText>
+			<staticText>
+				<reportElement mode="Transparent" x="0" y="50" width="80" height="15" backcolor="#DCDCDC" uuid="5b6649de-a1a7-42d8-9a55-6b1b68357dd7"/>
+				<box leftPadding="0"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="7" isBold="true"/>
+				</textElement>
+				<text><![CDATA[DOC. SOLICITANTE]]></text>
+			</staticText>
+			<staticText>
+				<reportElement mode="Transparent" x="83" y="50" width="243" height="15" backcolor="#DCDCDC" uuid="01373837-e58c-45c5-af3f-a051ae1b092e"/>
+				<box leftPadding="0"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="7" isBold="true"/>
+				</textElement>
+				<text><![CDATA[DESCRIPCIÓN SOLICITANTE]]></text>
+			</staticText>
+			<staticText>
+				<reportElement mode="Transparent" x="329" y="87" width="226" height="15" backcolor="#DCDCDC" uuid="5b764ff4-02dd-45b8-ae7c-02ca59977c32"/>
+				<box leftPadding="0"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="7" isBold="true"/>
+				</textElement>
+				<text><![CDATA[SERVICIOS SOLICITADOS]]></text>
+			</staticText>
+			<staticText>
+				<reportElement mode="Transparent" x="0" y="87" width="80" height="15" backcolor="#DCDCDC" uuid="42b0d5b0-ade4-40f3-bf4f-c3e87aac751f"/>
+				<box leftPadding="0"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="5" isBold="true"/>
+				</textElement>
+				<text><![CDATA[RECIBO COLATERAL / COMPROB. ELECTRÓNICO]]></text>
+			</staticText>
+			<staticText>
+				<reportElement mode="Transparent" x="329" y="50" width="226" height="15" backcolor="#DCDCDC" uuid="a92d06bc-ca75-461f-bdd8-7f2eea3aae98"/>
+				<box leftPadding="0"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="7" isBold="true"/>
+				</textElement>
+				<text><![CDATA[DIRECCIÓN PREDIO SOLICITUD]]></text>
+			</staticText>
+			<staticText>
+				<reportElement mode="Transparent" x="83" y="87" width="115" height="15" backcolor="#DCDCDC" uuid="285b1496-a560-4363-9b71-cd737af51cfb"/>
+				<box leftPadding="0"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="7" isBold="true"/>
+				</textElement>
+				<text><![CDATA[TOTAL RECIBO]]></text>
+			</staticText>
+			<staticText>
+				<reportElement mode="Transparent" x="201" y="87" width="125" height="15" backcolor="#DCDCDC" uuid="a0ae461d-3dd5-4ccb-a5c8-5999d3e56568"/>
+				<box leftPadding="0"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="7" isBold="true"/>
+				</textElement>
+				<text><![CDATA[ESTADO RECIBO]]></text>
+			</staticText>
+			<staticText>
+				<reportElement mode="Transparent" x="0" y="181" width="80" height="15" backcolor="#DCDCDC" uuid="71aa5143-f0f7-45dd-af3e-f4b8e618171f">
+					<printWhenExpression><![CDATA[!$P{flag_contabilidad}]]></printWhenExpression>
+				</reportElement>
+				<box leftPadding="0"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="7" isBold="true"/>
+				</textElement>
+				<text><![CDATA[FACTIBILIDAD]]></text>
+			</staticText>
+			<staticText>
+				<reportElement mode="Transparent" x="83" y="181" width="115" height="15" backcolor="#DCDCDC" uuid="735bea99-050b-497c-a060-59880bba42b9">
+					<printWhenExpression><![CDATA[!$P{flag_contabilidad}]]></printWhenExpression>
+				</reportElement>
+				<box leftPadding="0"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="7" isBold="true"/>
+				</textElement>
+				<text><![CDATA[FECHA FACTIBILIDAD]]></text>
+			</staticText>
+			<staticText>
+				<reportElement mode="Transparent" x="0" y="215" width="80" height="15" backcolor="#DCDCDC" uuid="955f95e8-e77f-48c0-a361-8e2bb3bc7111">
+					<printWhenExpression><![CDATA[!$P{flag_contabilidad}]]></printWhenExpression>
+				</reportElement>
+				<box leftPadding="0"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="7" isBold="true"/>
+				</textElement>
+				<text><![CDATA[AGUA FACTIBLE]]></text>
+			</staticText>
+			<staticText>
+				<reportElement mode="Transparent" x="286" y="215" width="80" height="15" backcolor="#DCDCDC" uuid="5da9d9dd-7a53-48ba-ac20-d84ac0c07c34">
+					<printWhenExpression><![CDATA[!$P{flag_contabilidad}]]></printWhenExpression>
+				</reportElement>
+				<box leftPadding="0"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="7" isBold="true"/>
+				</textElement>
+				<text><![CDATA[DESAGÜE  FACTIBLE]]></text>
+			</staticText>
+			<staticText>
+				<reportElement mode="Transparent" x="0" y="270" width="80" height="15" backcolor="#DCDCDC" uuid="d48c496b-f2c9-447c-be67-03b3fe0aa1af">
+					<printWhenExpression><![CDATA[!$P{flag_contabilidad}]]></printWhenExpression>
+				</reportElement>
+				<box leftPadding="0"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="7" isBold="true"/>
+				</textElement>
+				<text><![CDATA[OFICIO RESP.]]></text>
+			</staticText>
+			<staticText>
+				<reportElement mode="Transparent" x="83" y="270" width="115" height="15" backcolor="#DCDCDC" uuid="b7b2dd00-bb5e-4f16-b877-60e5554c9e7d">
+					<printWhenExpression><![CDATA[!$P{flag_contabilidad}]]></printWhenExpression>
+				</reportElement>
+				<box leftPadding="0"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="7" isBold="true"/>
+				</textElement>
+				<text><![CDATA[FECHA OFICIO RESP.]]></text>
+			</staticText>
+			<staticText>
+				<reportElement mode="Transparent" x="201" y="270" width="125" height="15" backcolor="#DCDCDC" uuid="9fd5c0a6-6794-4508-9c94-56a049e49734">
+					<printWhenExpression><![CDATA[!$P{flag_contabilidad}]]></printWhenExpression>
+				</reportElement>
+				<box leftPadding="0"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="7" isBold="true"/>
+				</textElement>
+				<text><![CDATA[TIENE RUPTURA PAVIMENTO]]></text>
+			</staticText>
+			<staticText>
+				<reportElement mode="Transparent" x="329" y="270" width="101" height="15" backcolor="#DCDCDC" uuid="501181aa-b8c6-40dc-b9d5-12e900217c6b">
+					<printWhenExpression><![CDATA[!$P{flag_contabilidad}]]></printWhenExpression>
+				</reportElement>
+				<box leftPadding="0"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="7" isBold="true"/>
+				</textElement>
+				<text><![CDATA[CONTRATO PENDIENTE]]></text>
+			</staticText>
+			<staticText>
+				<reportElement mode="Transparent" x="433" y="270" width="122" height="15" backcolor="#DCDCDC" uuid="4e4f50f9-1cf0-4bbb-aa4d-faa09d76c193">
+					<printWhenExpression><![CDATA[!$P{flag_contabilidad}]]></printWhenExpression>
+				</reportElement>
+				<box leftPadding="0"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="7" isBold="true"/>
+				</textElement>
+				<text><![CDATA[MONTO CONTRATO SIN IGV ]]></text>
+			</staticText>
+			<staticText>
+				<reportElement mode="Transparent" x="0" y="323" width="80" height="15" backcolor="#DCDCDC" uuid="b7b9b5b6-20c3-4edf-9499-a7cd15e9578d">
+					<printWhenExpression><![CDATA[!$P{flag_contabilidad}]]></printWhenExpression>
+				</reportElement>
+				<box leftPadding="0"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="7" isBold="true"/>
+				</textElement>
+				<text><![CDATA[SOLICITUD]]></text>
+			</staticText>
+			<staticText>
+				<reportElement mode="Transparent" x="201" y="323" width="82" height="15" backcolor="#DCDCDC" uuid="6de2777f-be79-450e-8475-2b0ba64bf8a5">
+					<printWhenExpression><![CDATA[!$P{flag_contabilidad}]]></printWhenExpression>
+				</reportElement>
+				<box leftPadding="0"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="5" isBold="true"/>
+				</textElement>
+				<text><![CDATA[RECIBO COLATERAL / COMPROB. ELECTRÓNICO]]></text>
+			</staticText>
+			<staticText>
+				<reportElement mode="Transparent" x="286" y="323" width="80" height="15" backcolor="#DCDCDC" uuid="a4951cba-d6b9-4656-aebb-b669850271bf">
+					<printWhenExpression><![CDATA[!$P{flag_contabilidad}]]></printWhenExpression>
+				</reportElement>
+				<box leftPadding="0"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="7" isBold="true"/>
+				</textElement>
+				<text><![CDATA[TOTAL RECIBO COLATERAL]]></text>
+			</staticText>
+			<staticText>
+				<reportElement mode="Transparent" x="369" y="323" width="91" height="15" backcolor="#DCDCDC" uuid="b4b199bb-8efa-4b86-9b18-b789f4b18f0a">
+					<printWhenExpression><![CDATA[!$P{flag_contabilidad}]]></printWhenExpression>
+				</reportElement>
+				<box leftPadding="0"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="7" isBold="true"/>
+				</textElement>
+				<text><![CDATA[ESTADO RECIBO COLATERAL]]></text>
+			</staticText>
+			<staticText>
+				<reportElement mode="Transparent" x="0" y="378" width="80" height="15" backcolor="#DCDCDC" uuid="2e6c0d40-bc34-4475-952e-13c376441df5">
+					<printWhenExpression><![CDATA[!$P{flag_contabilidad}]]></printWhenExpression>
+				</reportElement>
+				<box leftPadding="0"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="7" isBold="true"/>
+				</textElement>
+				<text><![CDATA[NUM. CONTRATO]]></text>
+			</staticText>
+			<staticText>
+				<reportElement mode="Transparent" x="83" y="378" width="115" height="15" backcolor="#DCDCDC" uuid="a9aa8b98-3bec-44df-afe9-54075f830cab">
+					<printWhenExpression><![CDATA[!$P{flag_contabilidad}]]></printWhenExpression>
+				</reportElement>
+				<box leftPadding="0"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="7" isBold="true"/>
+				</textElement>
+				<text><![CDATA[MONTO CONTRATO CON IGV]]></text>
+			</staticText>
+			<staticText>
+				<reportElement mode="Transparent" x="201" y="378" width="125" height="15" backcolor="#DCDCDC" uuid="e95d25c1-209d-4813-a173-9446f6004f50">
+					<printWhenExpression><![CDATA[!$P{flag_contabilidad}]]></printWhenExpression>
+				</reportElement>
+				<box leftPadding="0"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="7" isBold="true"/>
+				</textElement>
+				<text><![CDATA[FECHA REGISTRO CONTRATO]]></text>
+			</staticText>
+			<staticText>
+				<reportElement mode="Transparent" x="0" y="432" width="80" height="15" backcolor="#DCDCDC" uuid="a12e1bcf-e554-4107-9a5e-993ca91bcecf">
+					<printWhenExpression><![CDATA[!$P{flag_contabilidad}]]></printWhenExpression>
+				</reportElement>
+				<box leftPadding="0"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="7" isBold="true"/>
+				</textElement>
+				<text><![CDATA[NUM. CONVENIO]]></text>
+			</staticText>
+			<staticText>
+				<reportElement mode="Transparent" x="83" y="432" width="101" height="15" backcolor="#DCDCDC" uuid="8e990a58-8e26-447e-aed9-e609da2d28ae">
+					<printWhenExpression><![CDATA[!$P{flag_contabilidad}]]></printWhenExpression>
+				</reportElement>
+				<box leftPadding="0"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="7" isBold="true"/>
+				</textElement>
+				<text><![CDATA[NOTA INICIAL]]></text>
+			</staticText>
+			<staticText>
+				<reportElement mode="Transparent" x="261" y="432" width="111" height="15" backcolor="#DCDCDC" uuid="eb05cde8-3f30-4435-885e-8aa1f8768a34">
+					<printWhenExpression><![CDATA[!$P{flag_contabilidad}]]></printWhenExpression>
+				</reportElement>
+				<box leftPadding="0"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="7" isBold="true"/>
+				</textElement>
+				<text><![CDATA[ESTADO NOTA INICIAL]]></text>
+			</staticText>
+			<staticText>
+				<reportElement mode="Transparent" x="0" y="490" width="80" height="18" backcolor="#DCDCDC" uuid="acae5c09-e0e5-46ef-820a-34148aa57258">
+					<printWhenExpression><![CDATA[!$P{flag_contabilidad}]]></printWhenExpression>
+				</reportElement>
+				<box leftPadding="0"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="7" isBold="true"/>
+				</textElement>
+				<text><![CDATA[NUM PREDIO PRE-SUMINISTRO]]></text>
+			</staticText>
+			<staticText>
+				<reportElement mode="Transparent" x="83" y="493" width="101" height="15" backcolor="#DCDCDC" uuid="9cd1397f-a1f0-4379-82dc-2dee976fc93d">
+					<printWhenExpression><![CDATA[!$P{flag_contabilidad}]]></printWhenExpression>
+				</reportElement>
+				<box leftPadding="0"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="7" isBold="true"/>
+				</textElement>
+				<text><![CDATA[SUMINISTRO GENERADO]]></text>
+			</staticText>
+			<staticText>
+				<reportElement mode="Transparent" x="188" y="493" width="119" height="15" backcolor="#DCDCDC" uuid="0143c809-87c8-4d04-bb9e-424eebfbac9c">
+					<printWhenExpression><![CDATA[!$P{flag_contabilidad}]]></printWhenExpression>
+				</reportElement>
+				<box leftPadding="0"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="7" isBold="true"/>
+				</textElement>
+				<text><![CDATA[FECHA EJECUCIÓN CONEXIÓN]]></text>
+			</staticText>
+			<staticText>
+				<reportElement mode="Transparent" x="0" y="527" width="555" height="15" backcolor="#DCDCDC" uuid="515c9ec1-9fac-4fa7-9cca-734ae7726307">
+					<printWhenExpression><![CDATA[!$P{flag_contabilidad}]]></printWhenExpression>
+				</reportElement>
+				<box leftPadding="0"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="7" isBold="true"/>
+				</textElement>
+				<text><![CDATA[USUARIO REGISTRO SUMINISTRO]]></text>
+			</staticText>
+			<staticText>
+				<reportElement mode="Transparent" x="443" y="493" width="112" height="15" backcolor="#DCDCDC" uuid="d42a8196-6798-4f43-b283-90c991ac893b">
+					<printWhenExpression><![CDATA[!$P{flag_contabilidad}]]></printWhenExpression>
+				</reportElement>
+				<box leftPadding="0"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="7" isBold="true"/>
+				</textElement>
+				<text><![CDATA[MEDIDOR]]></text>
+			</staticText>
+			<staticText>
+				<reportElement mode="Transparent" x="188" y="432" width="69" height="15" backcolor="#DCDCDC" uuid="ca53fcc3-aa63-40fd-aeba-5b6392b2da7b">
+					<printWhenExpression><![CDATA[!$P{flag_contabilidad}]]></printWhenExpression>
+				</reportElement>
+				<box leftPadding="0"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="7" isBold="true"/>
+				</textElement>
+				<text><![CDATA[TOTAL NOTA]]></text>
+			</staticText>
+			<staticText>
+				<reportElement mode="Transparent" x="375" y="432" width="85" height="15" backcolor="#DCDCDC" uuid="347ceb0c-b4a7-4e14-a4dc-4264e916c2ba">
+					<printWhenExpression><![CDATA[!$P{flag_contabilidad}]]></printWhenExpression>
+				</reportElement>
+				<box leftPadding="0"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="7" isBold="true"/>
+				</textElement>
+				<text><![CDATA[FECHA PAGO NOTA]]></text>
+			</staticText>
+			<staticText>
+				<reportElement mode="Transparent" x="463" y="323" width="92" height="15" backcolor="#DCDCDC" uuid="4e48b992-a532-4775-a2fc-916faa6be025">
+					<printWhenExpression><![CDATA[!$P{flag_contabilidad}]]></printWhenExpression>
+				</reportElement>
+				<box leftPadding="0"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="7" isBold="true"/>
+				</textElement>
+				<text><![CDATA[FECHA PAGO RECIBO COLATERAL]]></text>
+			</staticText>
+			<staticText>
+				<reportElement mode="Transparent" x="310" y="493" width="130" height="15" backcolor="#DCDCDC" uuid="45c78d0a-d6b1-448b-9463-d4172afceeee">
+					<printWhenExpression><![CDATA[!$P{flag_contabilidad}]]></printWhenExpression>
+				</reportElement>
+				<box leftPadding="0"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="7" isBold="true"/>
+				</textElement>
+				<text><![CDATA[FECHA REGISTRO CONEXIÓN]]></text>
+			</staticText>
+			<staticText>
+				<reportElement mode="Transparent" x="201" y="181" width="125" height="15" backcolor="#DCDCDC" uuid="85cbf415-efa0-4c48-8ccb-93b94da8d77e">
+					<printWhenExpression><![CDATA[!$P{flag_contabilidad}]]></printWhenExpression>
+				</reportElement>
+				<box leftPadding="0"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="7" isBold="true"/>
+				</textElement>
+				<text><![CDATA[USANDO GIS]]></text>
+			</staticText>
+			<staticText>
+				<reportElement mode="Transparent" x="463" y="432" width="92" height="15" backcolor="#DCDCDC" uuid="71275a34-5fc7-4968-ac75-0ffc322c5c5f">
+					<printWhenExpression><![CDATA[!$P{flag_contabilidad}]]></printWhenExpression>
+				</reportElement>
+				<box leftPadding="0"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="7" isBold="true"/>
+				</textElement>
+				<text><![CDATA[SALDO CONVENIO]]></text>
+			</staticText>
+			<staticText>
+				<reportElement mode="Transparent" x="83" y="215" width="200" height="15" backcolor="#DCDCDC" uuid="04af667e-128c-4b9b-9715-0c08410b9d46">
+					<printWhenExpression><![CDATA[!$P{flag_contabilidad}]]></printWhenExpression>
+				</reportElement>
+				<box leftPadding="0"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="7" isBold="true"/>
+				</textElement>
+				<text><![CDATA[ORIGEN DE CONEXIÓN DE AGUA]]></text>
+			</staticText>
+			<staticText>
+				<reportElement mode="Transparent" x="369" y="215" width="186" height="15" backcolor="#DCDCDC" uuid="6a690c7c-8b94-4131-a719-e50849a7b3cd">
+					<printWhenExpression><![CDATA[!$P{flag_contabilidad}]]></printWhenExpression>
+				</reportElement>
+				<box leftPadding="0"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="7" isBold="true"/>
+				</textElement>
+				<text><![CDATA[ORIGEN DE CONEXIÓN DE DESAGÜE ]]></text>
+			</staticText>
+			<staticText>
+				<reportElement mode="Opaque" x="0" y="166" width="555" height="15" backcolor="#DCDCDC" uuid="3beb2db8-ef8b-4a57-ae10-bc113de93636"/>
+				<box leftPadding="4">
+					<topPen lineWidth="1.0"/>
+					<leftPen lineWidth="0.75"/>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="0.75"/>
+				</box>
+				<textElement verticalAlignment="Middle">
+					<font size="7" isBold="true"/>
+				</textElement>
+				<text><![CDATA[FACTIBILIDAD]]></text>
+			</staticText>
+			<staticText>
+				<reportElement mode="Opaque" x="0" y="255" width="555" height="15" backcolor="#DCDCDC" uuid="c9584887-af72-41ef-ad99-e1ba4443ed6a"/>
+				<box leftPadding="4">
+					<topPen lineWidth="1.0"/>
+					<leftPen lineWidth="0.75"/>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="0.75"/>
+				</box>
+				<textElement verticalAlignment="Middle">
+					<font size="7" isBold="true"/>
+				</textElement>
+				<text><![CDATA[OFICIO DE RESPUESTA]]></text>
+			</staticText>
+			<staticText>
+				<reportElement mode="Opaque" x="0" y="308" width="555" height="15" backcolor="#DCDCDC" uuid="f64fe790-9154-45f3-bc60-8f3c0038766c"/>
+				<box leftPadding="4">
+					<topPen lineWidth="1.0"/>
+					<leftPen lineWidth="0.75"/>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="0.75"/>
+				</box>
+				<textElement verticalAlignment="Middle">
+					<font size="7" isBold="true"/>
+				</textElement>
+				<text><![CDATA[SOLICITUD DE CONFIRMACIÓN]]></text>
+			</staticText>
+			<staticText>
+				<reportElement mode="Opaque" x="0" y="363" width="555" height="15" backcolor="#DCDCDC" uuid="dd7621bc-a5b0-48b2-ba77-5f95043e2ca1"/>
+				<box leftPadding="4">
+					<topPen lineWidth="1.0"/>
+					<leftPen lineWidth="0.75"/>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="0.75"/>
+				</box>
+				<textElement verticalAlignment="Middle">
+					<font size="7" isBold="true"/>
+				</textElement>
+				<text><![CDATA[CONTRATO]]></text>
+			</staticText>
+			<staticText>
+				<reportElement mode="Opaque" x="0" y="417" width="555" height="15" backcolor="#DCDCDC" uuid="406239de-eb5a-40f5-8813-8750d11079bf"/>
+				<box leftPadding="4">
+					<topPen lineWidth="1.0"/>
+					<leftPen lineWidth="0.75"/>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="0.75"/>
+				</box>
+				<textElement verticalAlignment="Middle">
+					<font size="7" isBold="true"/>
+				</textElement>
+				<text><![CDATA[CONVENIO]]></text>
+			</staticText>
+			<staticText>
+				<reportElement mode="Opaque" x="0" y="475" width="555" height="15" backcolor="#DCDCDC" uuid="6052b0ff-bf98-42be-9c9d-fec9f904e164"/>
+				<box leftPadding="4">
+					<topPen lineWidth="1.0"/>
+					<leftPen lineWidth="0.75"/>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="0.75"/>
+				</box>
+				<textElement verticalAlignment="Middle">
+					<font size="7" isBold="true"/>
+				</textElement>
+				<text><![CDATA[PREDIO Y SUMINISTRO]]></text>
+			</staticText>
+			<staticText>
+				<reportElement mode="Transparent" x="83" y="323" width="115" height="15" backcolor="#DCDCDC" uuid="079f5bcb-c391-4f8a-806c-3a11b33fa3fe">
+					<printWhenExpression><![CDATA[!$P{flag_contabilidad}]]></printWhenExpression>
+				</reportElement>
+				<box leftPadding="0"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="7" isBold="true"/>
+				</textElement>
+				<text><![CDATA[FECHA SOLICITUD]]></text>
+			</staticText>
+			<textField pattern="" isBlankWhenNull="true">
+				<reportElement x="83" y="338" width="115" height="19" uuid="08574d36-a447-4275-8241-e510e0f47843"/>
+				<box>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{fecha_solicitud_confirmacion}]]></textFieldExpression>
+			</textField>
+		</band>
+	</detail>
+	<columnFooter>
+		<band splitType="Stretch">
+			<printWhenExpression><![CDATA[$P{flag_excel}==true]]></printWhenExpression>
+		</band>
+	</columnFooter>
+	<pageFooter>
+		<band height="19" splitType="Stretch"/>
+	</pageFooter>
+	<summary>
+		<band splitType="Stretch">
+			<printWhenExpression><![CDATA[$F{num_solicitud}!=null]]></printWhenExpression>
+		</band>
+	</summary>
+</jasperReport>

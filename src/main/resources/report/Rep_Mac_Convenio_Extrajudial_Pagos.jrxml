@@ -1,0 +1,271 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="report name" pageWidth="595" pageHeight="842" columnWidth="535" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20">
+	<property name="ireport.zoom" value="1.2396694214876032"/>
+	<property name="ireport.x" value="0"/>
+	<property name="ireport.y" value="0"/>
+	<parameter name="num_inscripcion" class="java.lang.Long"/>
+	<parameter name="SUBREPORT_DIR" class="java.lang.String">
+		<defaultValueExpression><![CDATA["/"]]></defaultValueExpression>
+	</parameter>
+	<parameter name="num_contrato" class="java.lang.Integer"/>
+	<parameter name="duplicado" class="java.lang.Boolean">
+		<defaultValueExpression><![CDATA[false]]></defaultValueExpression>
+	</parameter>
+	<queryString>
+		<![CDATA[select * from sp_mac_rep_convenio_extrajudial_pagos($P{num_inscripcion},$P{num_contrato});]]>
+	</queryString>
+	<field name="cod_catastral" class="java.lang.String"/>
+	<field name="num_inscrip" class="java.lang.Long"/>
+	<field name="id_corr_convenio" class="java.lang.Long"/>
+	<field name="fecha_convenio" class="java.lang.String"/>
+	<field name="monto_convenio" class="java.math.BigDecimal"/>
+	<background>
+		<band splitType="Stretch"/>
+	</background>
+	<title>
+		<band height="259" splitType="Stretch">
+			<rectangle>
+				<reportElement x="1" y="1" width="555" height="56" backcolor="#C8C8C8"/>
+			</rectangle>
+			<staticText>
+				<reportElement x="62" y="4" width="444" height="20"/>
+				<textElement verticalAlignment="Middle">
+					<font size="13" isBold="false" isItalic="true"/>
+				</textElement>
+				<text><![CDATA[ENTIDAD PRESTADORA DE SERVICIOS DE SANEAMIENTO GRAU S.A.]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="9" y="37" width="100" height="16"/>
+				<box leftPadding="3"/>
+				<textElement>
+					<font isItalic="true"/>
+				</textElement>
+				<text><![CDATA[E.P.S. GRAU S. A.]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="132" y="37" width="301" height="16"/>
+				<box leftPadding="3"/>
+				<textElement textAlignment="Center" verticalAlignment="Top">
+					<font isItalic="true"/>
+				</textElement>
+				<text><![CDATA[OFICINA : AGENCIA CENTRAL]]></text>
+			</staticText>
+			<rectangle>
+				<reportElement x="1" y="57" width="555" height="62"/>
+			</rectangle>
+			<rectangle>
+				<reportElement x="1" y="119" width="555" height="69"/>
+			</rectangle>
+			<staticText>
+				<reportElement x="101" y="59" width="444" height="20"/>
+				<textElement verticalAlignment="Middle">
+					<font size="13" isBold="false" isItalic="false"/>
+				</textElement>
+				<text><![CDATA[CONVENIO EXTRAJUDICIAL DE PAGO A PLAZOS]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="196" y="79" width="151" height="20"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="12" isBold="true"/>
+				</textElement>
+				<textFieldExpression class="java.lang.String"><![CDATA["N° "+$F{id_corr_convenio}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="11" y="144" width="150" height="16"/>
+				<box leftPadding="3"/>
+				<textElement>
+					<font size="12" isItalic="false"/>
+				</textElement>
+				<text><![CDATA[FECHA DE CONVENIO]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="205" y="144" width="158" height="16"/>
+				<box leftPadding="3"/>
+				<textElement>
+					<font size="12" isItalic="false"/>
+				</textElement>
+				<text><![CDATA[CÓDIGO CATASTRAL]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="381" y="144" width="148" height="16"/>
+				<box leftPadding="3"/>
+				<textElement>
+					<font size="12" isItalic="false"/>
+				</textElement>
+				<text><![CDATA[N° DE INSCRIPCIÓN]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="26" y="159" width="120" height="20"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font isBold="true"/>
+				</textElement>
+				<textFieldExpression class="java.lang.String"><![CDATA[$F{fecha_convenio}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="214" y="159" width="134" height="20"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font isBold="true"/>
+				</textElement>
+				<textFieldExpression class="java.lang.String"><![CDATA[$F{cod_catastral}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="395" y="159" width="118" height="20"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font isBold="true"/>
+				</textElement>
+				<textFieldExpression class="java.lang.Long"><![CDATA[$F{num_inscrip}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="111" y="194" width="337" height="20"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="13" isBold="false" isItalic="false"/>
+				</textElement>
+				<text><![CDATA[CRONOGRAMA DE PAGOS]]></text>
+			</staticText>
+			<rectangle>
+				<reportElement x="62" y="217" width="412" height="35"/>
+			</rectangle>
+			<staticText>
+				<reportElement x="118" y="228" width="150" height="16"/>
+				<box leftPadding="3"/>
+				<textElement>
+					<font size="11" isItalic="false"/>
+				</textElement>
+				<text><![CDATA[Deuda Negociable S/:]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="268" y="228" width="100" height="16"/>
+				<textElement verticalAlignment="Middle">
+					<font isBold="true"/>
+				</textElement>
+				<textFieldExpression class="java.lang.String"><![CDATA["***"+$F{monto_convenio}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="420" y="37" width="123" height="16"/>
+				<box leftPadding="3"/>
+				<textElement textAlignment="Right">
+					<font isItalic="true"/>
+				</textElement>
+				<text><![CDATA[RUC:  20102762925]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="11" y="99" width="534" height="20"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="14" isBold="true"/>
+				</textElement>
+				<textFieldExpression class="java.lang.String"><![CDATA[$P{duplicado}?"DUPLICADO":""]]></textFieldExpression>
+			</textField>
+		</band>
+	</title>
+	<pageHeader>
+		<band height="50" splitType="Stretch">
+			<staticText>
+				<reportElement x="0" y="16" width="44" height="34"/>
+				<box leftPadding="3">
+					<pen lineWidth="0.25" lineStyle="Solid"/>
+					<topPen lineWidth="0.25" lineStyle="Solid"/>
+					<leftPen lineWidth="0.25" lineStyle="Solid"/>
+					<bottomPen lineWidth="0.25" lineStyle="Solid"/>
+					<rightPen lineWidth="0.25" lineStyle="Solid"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="12" isBold="true" isItalic="false"/>
+				</textElement>
+				<text><![CDATA[Nro.
+Cuota]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="44" y="16" width="102" height="34"/>
+				<box leftPadding="3">
+					<pen lineWidth="0.25" lineStyle="Solid"/>
+					<topPen lineWidth="0.25" lineStyle="Solid"/>
+					<leftPen lineWidth="0.25" lineStyle="Solid"/>
+					<bottomPen lineWidth="0.25" lineStyle="Solid"/>
+					<rightPen lineWidth="0.25" lineStyle="Solid"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="12" isBold="true" isItalic="false"/>
+				</textElement>
+				<text><![CDATA[Vencimiento
+Mes/Año]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="146" y="16" width="100" height="34"/>
+				<box leftPadding="3">
+					<pen lineWidth="0.25" lineStyle="Solid"/>
+					<topPen lineWidth="0.25" lineStyle="Solid"/>
+					<leftPen lineWidth="0.25" lineStyle="Solid"/>
+					<bottomPen lineWidth="0.25" lineStyle="Solid"/>
+					<rightPen lineWidth="0.25" lineStyle="Solid"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="12" isBold="true" isItalic="false"/>
+				</textElement>
+				<text><![CDATA[Saldo]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="347" y="16" width="102" height="34"/>
+				<box leftPadding="3">
+					<pen lineWidth="0.25" lineStyle="Solid"/>
+					<topPen lineWidth="0.25" lineStyle="Solid"/>
+					<leftPen lineWidth="0.25" lineStyle="Solid"/>
+					<bottomPen lineWidth="0.25" lineStyle="Solid"/>
+					<rightPen lineWidth="0.25" lineStyle="Solid"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="12" isBold="true" isItalic="false"/>
+				</textElement>
+				<text><![CDATA[Interés]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="246" y="16" width="101" height="34"/>
+				<box leftPadding="3">
+					<pen lineWidth="0.25" lineStyle="Solid"/>
+					<topPen lineWidth="0.25" lineStyle="Solid"/>
+					<leftPen lineWidth="0.25" lineStyle="Solid"/>
+					<bottomPen lineWidth="0.25" lineStyle="Solid"/>
+					<rightPen lineWidth="0.25" lineStyle="Solid"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="12" isBold="true" isItalic="false"/>
+				</textElement>
+				<text><![CDATA[Amortización]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="449" y="16" width="107" height="34"/>
+				<box leftPadding="3">
+					<pen lineWidth="0.25" lineStyle="Solid"/>
+					<topPen lineWidth="0.25" lineStyle="Solid"/>
+					<leftPen lineWidth="0.25" lineStyle="Solid"/>
+					<bottomPen lineWidth="0.25" lineStyle="Solid"/>
+					<rightPen lineWidth="0.25" lineStyle="Solid"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="12" isBold="true" isItalic="false"/>
+				</textElement>
+				<text><![CDATA[Cuota]]></text>
+			</staticText>
+		</band>
+	</pageHeader>
+	<columnHeader>
+		<band splitType="Stretch"/>
+	</columnHeader>
+	<detail>
+		<band height="12" splitType="Stretch">
+			<subreport>
+				<reportElement x="0" y="0" width="555" height="12"/>
+				<subreportParameter name="id_corr_convenio">
+					<subreportParameterExpression><![CDATA[$F{id_corr_convenio}]]></subreportParameterExpression>
+				</subreportParameter>
+				<connectionExpression><![CDATA[$P{REPORT_CONNECTION}]]></connectionExpression>
+				<subreportExpression class="java.lang.String"><![CDATA[$P{SUBREPORT_DIR} + "Rep_Mac_Convenio_Extrajudial_Pagos_Detalle.jasper"]]></subreportExpression>
+			</subreport>
+		</band>
+	</detail>
+	<columnFooter>
+		<band splitType="Stretch"/>
+	</columnFooter>
+	<pageFooter>
+		<band splitType="Stretch"/>
+	</pageFooter>
+</jasperReport>

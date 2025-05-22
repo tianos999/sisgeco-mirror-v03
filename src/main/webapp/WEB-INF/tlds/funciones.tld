@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<taglib version="2.1" 
+xmlns="http://java.sun.com/xml/ns/javaee" 
+xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" 
+xsi:schemaLocation="http://java.sun.com/xml/ns/javaee http://java.sun.com/xml/ns/javaee/web-jsptaglibrary_2_1.xsd">
+    <tlib-version>1.0</tlib-version>
+    <short-name>funciones</short-name>
+    <uri>/tlds/funciones</uri>
+    <function>
+        <name>parse</name>
+        <description>Recibe el id y longitud de la cadena a retornar. retorna una cadena con left pad de ceros al id </description>
+        <function-class>helper.Funciones</function-class>
+        <function-signature>java.lang.String parseId(java.lang.String, java.lang.Integer)</function-signature>
+    </function>
+    <function>
+        <name>nombreCompleto</name>
+        <description>Recibe el id y longitud de la cadena a retornar. retorna una cadena con left pad de ceros al id </description>
+        <function-class>helper.Funciones</function-class>
+        <function-signature>java.lang.String getNombreCompleto(java.lang.String, java.lang.String,java.lang.String)</function-signature>
+    </function>
+    <function>
+        <name>getTipoDoc</name>
+        <description>Recibe el id del tipo de documento y devuelve un objeto de tipo Parametro</description>
+        <function-class>helper.Funciones</function-class>
+        <function-signature>comercial.helper.Parametro getTipoDocumento(java.lang.String)</function-signature>
+    </function>
+    <function>
+        <name>getTipoServicio</name>
+        <description>Recibe el id del tipo del servicio un objeto de tipo Parametro</description>
+        <function-class>helper.Funciones</function-class>
+        <function-signature>comercial.helper.Parametro getTipoServicio(java.lang.String)</function-signature>
+    </function>
+    <function>
+        <name>getTipoCliente</name>
+        <description>Recibe el id del tipo cliente un objeto de tipo Parametro</description>
+        <function-class>helper.Funciones</function-class>
+        <function-signature>comercial.helper.Parametro getTipoCliente(java.lang.String)</function-signature>
+    </function>
+</taglib>

@@ -1,0 +1,566 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="null" pageWidth="421" pageHeight="595" columnWidth="376" leftMargin="20" rightMargin="25" topMargin="10" bottomMargin="20" scriptletClass="reportescriptlet.MetodosScriptlet" uuid="89b97b2d-a52d-48c3-a007-928a58900652">
+	<property name="ireport.zoom" value="2.0"/>
+	<property name="ireport.x" value="0"/>
+	<property name="ireport.y" value="0"/>
+	<import value="reportescriptlet.*"/>
+	<style name="table" isItalic="false" isUnderline="false" isStrikeThrough="false">
+		<box>
+			<pen lineWidth="1.0" lineColor="#000000"/>
+		</box>
+	</style>
+	<style name="table_TH" mode="Opaque" backcolor="#F0F8FF">
+		<box>
+			<pen lineWidth="0.5" lineColor="#000000"/>
+		</box>
+	</style>
+	<style name="table_CH" mode="Opaque" backcolor="#BFE1FF">
+		<box>
+			<pen lineWidth="0.5" lineColor="#000000"/>
+		</box>
+	</style>
+	<style name="table_TD" mode="Opaque" backcolor="#FFFFFF">
+		<box>
+			<pen lineWidth="0.5" lineColor="#000000"/>
+		</box>
+	</style>
+	<subDataset name="Table Dataset 1" uuid="12697a9c-80a5-450e-9499-316379a467e4"/>
+	<scriptlet name="REPORT2" class="net.sf.jasperreports.engine.JRDefaultScriptlet"/>
+	<parameter name="SUBREPORT_DIR" class="java.lang.String">
+		<defaultValueExpression><![CDATA["/"]]></defaultValueExpression>
+	</parameter>
+	<parameter name="duplicado" class="java.lang.Boolean">
+		<defaultValueExpression><![CDATA[false]]></defaultValueExpression>
+	</parameter>
+	<parameter name="v_id_corr" class="java.lang.Long"/>
+	<queryString>
+		<![CDATA[select * from sp_mac_rep_nota_por_id_corr_tb_nota($P{v_id_corr});]]>
+	</queryString>
+	<field name="cod_catastral" class="java.lang.String"/>
+	<field name="direccion" class="java.lang.String"/>
+	<field name="num_inscrip" class="java.lang.Long"/>
+	<field name="cod_nota" class="java.lang.String"/>
+	<field name="nombre" class="java.lang.String"/>
+	<field name="tipo_documento" class="java.lang.String"/>
+	<field name="codigo" class="java.lang.String"/>
+	<field name="fecha_emi" class="java.sql.Date"/>
+	<field name="fecha_exp" class="java.sql.Date"/>
+	<field name="sub_total" class="java.math.BigDecimal"/>
+	<field name="igv_utilizado" class="java.lang.String"/>
+	<field name="igv" class="java.math.BigDecimal"/>
+	<field name="total" class="java.math.BigDecimal"/>
+	<field name="total_usuario" class="java.math.BigDecimal"/>
+	<field name="redondeo" class="java.math.BigDecimal"/>
+	<field name="tipo_nota" class="java.lang.String"/>
+	<field name="m_basico" class="java.lang.String"/>
+	<field name="m_aviso" class="java.lang.String"/>
+	<field name="m_especial" class="java.lang.String"/>
+	<field name="m_dirigido" class="java.lang.String"/>
+	<field name="id_negociacion" class="java.lang.Long"/>
+	<field name="solicitud" class="java.lang.Long"/>
+	<field name="id_corr_nota" class="java.lang.Long"/>
+	<field name="establecimiento" class="java.lang.String"/>
+	<field name="cod_recibo_ori" class="java.lang.String"/>
+	<field name="fecha_emi_reci_ori" class="java.sql.Date"/>
+	<variable name="decimales" class="java.lang.Integer">
+		<variableExpression><![CDATA[$F{total}.unscaledValue().intValue()-$F{total}.intValue()*100]]></variableExpression>
+	</variable>
+	<variable name="decimales_2" class="java.lang.Integer">
+		<variableExpression><![CDATA[$F{total_usuario}.unscaledValue().intValue()-$F{total_usuario}.intValue()*100]]></variableExpression>
+	</variable>
+	<background>
+		<band splitType="Stretch"/>
+	</background>
+	<title>
+		<band height="111" splitType="Stretch">
+			<rectangle>
+				<reportElement x="161" y="25" width="214" height="62" uuid="572ff406-3507-49ac-94c4-b36f4752244c"/>
+			</rectangle>
+			<staticText>
+				<reportElement x="179" y="31" width="85" height="13" uuid="40e0e944-4d97-4fba-a517-d3be72ddca5c"/>
+				<textElement>
+					<font fontName="SansSerif" size="8" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Código Catastral :]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="179" y="44" width="85" height="13" uuid="fdb4e9a3-447e-4531-9226-fa6140db9ca5"/>
+				<textElement>
+					<font fontName="SansSerif" size="8" isBold="true"/>
+				</textElement>
+				<text><![CDATA[N° Inscripción :]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="175" y="61" width="89" height="12" uuid="4e6d2c0d-2906-45f1-b574-7a6454d6c5e6"/>
+				<textElement>
+					<font size="7" isBold="false"/>
+				</textElement>
+				<text><![CDATA[PERÍODO DE EMISIÓN]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="286" y="61" width="84" height="12" uuid="fb24ab60-3747-4306-a250-b0f5c80ef739"/>
+				<textElement>
+					<font size="7" isBold="false"/>
+				</textElement>
+				<text><![CDATA[NÚMERO DE RECIBO]]></text>
+			</staticText>
+			<line>
+				<reportElement x="275" y="57" width="1" height="31" uuid="3d3a5931-c66f-4781-bede-8f22e5f75744"/>
+			</line>
+			<line>
+				<reportElement x="160" y="57" width="216" height="1" uuid="0fe24342-cb13-4644-901c-9256a41f7c35"/>
+			</line>
+			<textField>
+				<reportElement x="286" y="73" width="87" height="16" uuid="50995328-a5e5-44b4-9c85-330e6ad699cd"/>
+				<textElement>
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{cod_nota}]]></textFieldExpression>
+			</textField>
+			<textField pattern="MMMMM-yyyy">
+				<reportElement x="175" y="72" width="89" height="16" uuid="9e3b0eed-b22a-42fc-a217-979af5d92454"/>
+				<textElement>
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{fecha_emi}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="271" y="31" width="100" height="13" uuid="fd27c647-60fd-4cfc-800b-6a643f5e4973"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{cod_catastral}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="271" y="44" width="100" height="13" uuid="35d65100-73c3-4cf3-a4dc-b09424f9a1cd"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[($F{num_inscrip}.toString().equals("-1")? "---":$F{num_inscrip}.toString())]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="161" y="14" width="214" height="11" uuid="38a567f5-5b7b-4470-9f4f-cc47dfd6945b"/>
+				<box>
+					<topPen lineWidth="0.75"/>
+					<leftPen lineWidth="0.75"/>
+					<bottomPen lineWidth="0.75"/>
+					<rightPen lineWidth="0.75"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA["NOTA DE "+ $F{tipo_nota}.toUpperCase()]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="88" y="91" width="187" height="20" uuid="6ac47904-11c1-4dea-b011-98ae8c36f62a"/>
+				<textElement textAlignment="Center">
+					<font size="14" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{duplicado}?"DUPLICADO":""]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement key="staticText-3" x="8" y="56" width="67" height="10" uuid="da0be0c9-5ae7-46ee-9d59-75bb602a7686"/>
+				<box>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement>
+					<font size="6"/>
+				</textElement>
+				<text><![CDATA[RUC : 20102762925]]></text>
+			</staticText>
+			<image>
+				<reportElement x="8" y="2" width="68" height="54" uuid="8ef01cd3-5a82-4463-917a-2a39942ceb18"/>
+				<imageExpression><![CDATA[$P{SUBREPORT_DIR}+"logoeps.jpg"]]></imageExpression>
+			</image>
+		</band>
+	</title>
+	<pageHeader>
+		<band height="53" splitType="Stretch">
+			<staticText>
+				<reportElement x="6" y="2" width="57" height="13" uuid="4fa3a2f0-d322-4550-ae2f-87d4c5f4a6bf"/>
+				<textElement>
+					<font size="7"/>
+				</textElement>
+				<text><![CDATA[Nombre]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="6" y="15" width="57" height="12" uuid="72095931-0838-40be-94f5-d34d1c757b44"/>
+				<textElement>
+					<font size="7"/>
+				</textElement>
+				<text><![CDATA[Dirección]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="63" y="2" width="300" height="13" uuid="351bb9b5-d427-419c-be5a-74600077d901"/>
+				<box leftPadding="3"/>
+				<textElement>
+					<font size="8" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{nombre}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="63" y="15" width="300" height="12" uuid="2442cb60-c361-45b8-8cd6-f96fd9bc3f0d"/>
+				<box leftPadding="3"/>
+				<textElement>
+					<font size="8" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{direccion}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="6" y="27" width="57" height="11" uuid="02190f2f-5cf7-4f19-96d1-31a6c3090100"/>
+				<textElement>
+					<font size="7" isBold="false"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{tipo_documento}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="63" y="27" width="300" height="11" uuid="07e06f6e-1e5c-44a1-869b-07cb0e8897f3"/>
+				<box leftPadding="3"/>
+				<textElement>
+					<font size="8" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{codigo}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="6" y="38" width="57" height="12" uuid="a375c9ae-d839-42dd-b97c-2f1fc47fb61d">
+					<printWhenExpression><![CDATA[!$F{establecimiento}.isEmpty()]]></printWhenExpression>
+				</reportElement>
+				<textElement>
+					<font size="7"/>
+				</textElement>
+				<text><![CDATA[Establecimiento]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="63" y="38" width="300" height="12" uuid="9cdccd9e-995a-412b-a7ae-2eae92659f2c">
+					<printWhenExpression><![CDATA[!$F{establecimiento}.isEmpty()]]></printWhenExpression>
+				</reportElement>
+				<box leftPadding="3"/>
+				<textElement>
+					<font size="8" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{establecimiento}]]></textFieldExpression>
+			</textField>
+		</band>
+	</pageHeader>
+	<columnHeader>
+		<band splitType="Stretch"/>
+	</columnHeader>
+	<detail>
+		<band height="196" splitType="Stretch">
+			<rectangle>
+				<reportElement x="1" y="13" width="374" height="167" uuid="72b13c7a-e5b6-48e9-b29b-02d9078c57b8"/>
+			</rectangle>
+			<staticText>
+				<reportElement x="248" y="117" width="57" height="11" uuid="421eb92a-ea5c-4cd0-964f-72c117f583c2"/>
+				<textElement>
+					<font size="7"/>
+				</textElement>
+				<text><![CDATA[SUBTOTAL :]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="248" y="148" width="57" height="14" uuid="c75d1eb7-4626-4031-a9c6-df351a334e8d"/>
+				<textElement>
+					<font size="7" isBold="true"/>
+				</textElement>
+				<text><![CDATA[TOTAL NOTA :]]></text>
+			</staticText>
+			<subreport>
+				<reportElement x="0" y="13" width="373" height="104" uuid="c3181f1e-dcd0-45fb-bbb4-fbcf7587aead"/>
+				<subreportParameter name="v_id_cor">
+					<subreportParameterExpression><![CDATA[$F{id_corr_nota}]]></subreportParameterExpression>
+				</subreportParameter>
+				<connectionExpression><![CDATA[$P{REPORT_CONNECTION}]]></connectionExpression>
+				<subreportExpression><![CDATA[$P{SUBREPORT_DIR} + "Rep_Mac_Nota_Detalle.jasper"]]></subreportExpression>
+			</subreport>
+			<textField pattern="">
+				<reportElement x="1" y="183" width="376" height="13" uuid="ece69e93-498e-483d-91d8-f1e0e02a38d4"/>
+				<textElement>
+					<font size="10" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{REPORT_SCRIPTLET}.convertirLetras($F{total_usuario}.intValue())+" CON "+$V{decimales}.intValue()+"/100 SOLES"]]></textFieldExpression>
+			</textField>
+			<textField pattern="###0.00">
+				<reportElement x="311" y="117" width="63" height="11" uuid="6d213652-9e47-4dfd-a744-a09a91d4b561"/>
+				<textElement textAlignment="Right">
+					<font size="7"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{REPORT_SCRIPTLET}.convertir_Monedas_SinSigno($F{sub_total}.doubleValue())]]></textFieldExpression>
+			</textField>
+			<textField pattern="###0.00">
+				<reportElement x="311" y="128" width="63" height="10" uuid="2d2405df-a52b-41a3-9690-c79a2c592966"/>
+				<textElement textAlignment="Right">
+					<font size="7"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{REPORT_SCRIPTLET}.convertir_Monedas_SinSigno($F{igv}.doubleValue())]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="248" y="138" width="57" height="10" uuid="e06b43ba-d6dc-4ae0-88e4-7b86ca40a3f5"/>
+				<textElement>
+					<font size="7"/>
+				</textElement>
+				<text><![CDATA[REDONDEO :]]></text>
+			</staticText>
+			<textField pattern="###0.00">
+				<reportElement x="311" y="137" width="63" height="11" uuid="cb80a218-ab04-4fc7-948c-29552ba83957"/>
+				<textElement textAlignment="Right">
+					<font size="7"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{REPORT_SCRIPTLET}.convertir_Monedas_SinSigno($F{redondeo}.doubleValue())]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="11" y="3" width="145" height="10" uuid="c8131d6c-0ef9-494b-9e6e-e862cd269918"/>
+				<textElement verticalAlignment="Middle">
+					<font size="6" isBold="true" isItalic="true"/>
+				</textElement>
+				<text><![CDATA[DESCRIPCIÓN DE CONCEPTOS]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="169" y="2" width="73" height="10" uuid="41136f9c-e77e-4142-8b9b-aabe0880c28b"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="6" isBold="true" isItalic="true"/>
+				</textElement>
+				<text><![CDATA[IMPORTE ORIGINAL]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="245" y="2" width="64" height="10" uuid="3596e45b-1874-4aa8-ae9c-d26a32f9da33"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="6" isBold="true" isItalic="true"/>
+				</textElement>
+				<text><![CDATA[IMPORTE ACTUAL]]></text>
+			</staticText>
+			<textField pattern="###0.00">
+				<reportElement x="248" y="128" width="57" height="10" uuid="fc31abb8-c671-434b-aba3-6bcbadc0a848"/>
+				<textElement textAlignment="Left">
+					<font size="7"/>
+				</textElement>
+				<textFieldExpression><![CDATA["I.G.V. "+($F{igv_utilizado}.substring($F{igv_utilizado}.lastIndexOf(".") + 1, $F{igv_utilizado}.length()))+"% :"]]></textFieldExpression>
+			</textField>
+			<textField pattern="¤ *****#,##0.00" isBlankWhenNull="true">
+				<reportElement mode="Opaque" x="310" y="148" width="64" height="12" backcolor="#F0F0F0" uuid="9f089bfb-33c7-4b0d-9264-6cd7c5087c68"/>
+				<textElement textAlignment="Right">
+					<font size="7" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{REPORT_SCRIPTLET}.convertir_Monedas_Astericos($F{total}.doubleValue())]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="313" y="2" width="60" height="10" uuid="9440dd26-8ef4-4e0a-9a6a-4ddc44bbebf3"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="6" isBold="true" isItalic="true"/>
+				</textElement>
+				<text><![CDATA[IMPORTE NOTA]]></text>
+			</staticText>
+		</band>
+	</detail>
+	<columnFooter>
+		<band splitType="Stretch"/>
+	</columnFooter>
+	<pageFooter>
+		<band height="185" splitType="Stretch">
+			<line>
+				<reportElement x="105" y="102" width="1" height="34" uuid="b5967cd2-4352-4366-b7eb-d26df15f7782"/>
+			</line>
+			<rectangle radius="7">
+				<reportElement x="0" y="102" width="376" height="34" uuid="608d9234-1d50-48c5-a679-a921a22ee231"/>
+			</rectangle>
+			<staticText>
+				<reportElement x="114" y="105" width="91" height="11" uuid="c1a02d9d-b522-4869-9d74-44ec94559155"/>
+				<textElement>
+					<font size="8"/>
+				</textElement>
+				<text><![CDATA[ULTIMO DIA DE PAGO]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="11" y="105" width="87" height="11" uuid="ba331b37-c2d8-4df2-a83e-97667ff3cff7"/>
+				<textElement>
+					<font size="8"/>
+				</textElement>
+				<text><![CDATA[FECHA DE EMISION]]></text>
+			</staticText>
+			<line>
+				<reportElement x="211" y="102" width="1" height="34" uuid="382e1c5a-da07-45c6-86c6-02661afd3ed9"/>
+			</line>
+			<staticText>
+				<reportElement x="217" y="122" width="81" height="12" uuid="e5b15fca-ab5f-42f1-ada2-389d013c09e4"/>
+				<textElement>
+					<font size="8"/>
+				</textElement>
+				<text><![CDATA[TOTAL NOTA]]></text>
+			</staticText>
+			<rectangle radius="7">
+				<reportElement x="0" y="0" width="376" height="69" uuid="34b1eb52-568b-4922-8a69-1ce7e6527429"/>
+			</rectangle>
+			<staticText>
+				<reportElement x="11" y="52" width="87" height="12" uuid="9925df7e-90a1-4d92-8050-96383dab0cb8"/>
+				<textElement>
+					<font size="7" isBold="true"/>
+				</textElement>
+				<text><![CDATA[FECHA DE EMISIÓN :]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="212" y="52" width="92" height="12" uuid="b2426a1e-ba38-4eb0-a8ac-edad16266b5b"/>
+				<textElement>
+					<font size="7" isBold="true"/>
+				</textElement>
+				<text><![CDATA[ÚLTIMO DÍA DE PAGO]]></text>
+			</staticText>
+			<line>
+				<reportElement x="1" y="46" width="375" height="1" uuid="b4d3261d-1be6-44cc-a9ac-4ff3e59cf37d"/>
+			</line>
+			<line>
+				<reportElement x="212" y="119" width="164" height="1" uuid="8fe11081-8a32-421b-9c1d-af46e144e6fb"/>
+			</line>
+			<textField pattern="dd/MM/yyyy">
+				<reportElement x="98" y="52" width="100" height="13" uuid="a037be2a-82da-4665-8adf-92fe31de4fde"/>
+				<textElement>
+					<font size="7"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{fecha_emi}]]></textFieldExpression>
+			</textField>
+			<textField pattern="dd/MM/yyyy">
+				<reportElement x="304" y="52" width="59" height="17" uuid="2f2601d4-99b5-4f61-a2df-2cacb75edc33"/>
+				<textElement>
+					<font size="7"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{fecha_exp}]]></textFieldExpression>
+			</textField>
+			<textField pattern="">
+				<reportElement x="1" y="139" width="375" height="18" uuid="47320550-1073-4f23-bba4-2a18b6449003"/>
+				<textElement>
+					<font size="10" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{REPORT_SCRIPTLET}.convertirLetras($F{total_usuario}.intValue()) + " CON "+$V{decimales}.intValue()+"/100 SOLES"]]></textFieldExpression>
+			</textField>
+			<textField pattern="dd/MM/yyyy">
+				<reportElement x="11" y="119" width="87" height="12" uuid="a86b98ba-cd55-4ba7-bfa9-ed46f530a745"/>
+				<textElement textAlignment="Center">
+					<font size="7" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{fecha_emi}]]></textFieldExpression>
+			</textField>
+			<textField pattern="dd/MM/yyyy">
+				<reportElement x="116" y="119" width="75" height="12" uuid="e0aa3d9e-afdc-4c7d-b704-af450e780bad"/>
+				<textElement textAlignment="Center">
+					<font size="7" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{fecha_exp}]]></textFieldExpression>
+			</textField>
+			<textField pattern="MMMMM-yyyy">
+				<reportElement x="218" y="105" width="71" height="11" uuid="11a62531-1ac5-4aed-b182-b206b06e48a0"/>
+				<textElement>
+					<font size="7" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{fecha_emi}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="292" y="105" width="78" height="11" uuid="48f24533-8a22-436b-bf34-df68e212908d"/>
+				<textElement>
+					<font size="7" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{cod_nota}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="5" y="157" width="365" height="27" uuid="093c3d70-046c-4a64-8158-b6e80d37d323"/>
+				<textElement textAlignment="Center">
+					<font size="18" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA["*"+$F{cod_nota}.toString()+"*"]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="114" y="81" width="259" height="11" uuid="f2f22850-28e9-4cbf-a54f-976a7c218522"/>
+				<textElement textAlignment="Right">
+					<font size="7" isBold="false"/>
+				</textElement>
+				<textFieldExpression><![CDATA[($F{num_inscrip}.toString().equals("-1")? "---":$F{num_inscrip}.toString())+" - "+$F{nombre}+" - "+$F{cod_catastral}]]></textFieldExpression>
+			</textField>
+			<textField pattern="¤ *****#,##0.00" isBlankWhenNull="true">
+				<reportElement mode="Opaque" x="298" y="122" width="64" height="12" backcolor="#F0F0F0" uuid="7f1b544d-00e6-4d7e-b0bd-1f4c290da0e2"/>
+				<textElement textAlignment="Right">
+					<font size="7" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{REPORT_SCRIPTLET}.convertir_Monedas_Astericos($F{total_usuario}.doubleValue())]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement stretchType="RelativeToTallestObject" x="6" y="0" width="205" height="25" uuid="7fe09f11-2e6e-42e5-86cd-039fbd3b5188"/>
+				<box topPadding="2"/>
+				<textElement verticalAlignment="Top">
+					<font size="6" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{m_basico}]]></textFieldExpression>
+			</textField>
+			<line>
+				<reportElement x="105" y="102" width="1" height="34" uuid="fc9d7262-f4ef-4345-8f46-8c1b8b252cf9"/>
+			</line>
+			<textField isBlankWhenNull="true">
+				<reportElement x="213" y="0" width="145" height="12" uuid="e80c3847-7f34-4572-9409-425fdaf71a27"/>
+				<textElement verticalAlignment="Middle">
+					<font size="8" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA["NEGOCIACIÓN :"+$F{id_negociacion}.toString()]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="218" y="22" width="144" height="12" uuid="4178c123-d41f-4a2f-9623-0e2c4d865638"/>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font size="7"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Nro Solicitud :"+(($F{solicitud}.toString().equals("-1")||$F{solicitud}.toString().equals("0"))? "---":$F{solicitud}.toString())]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="218" y="34" width="144" height="12" uuid="6afbde90-b134-4c94-801b-61b5345b29d1"/>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font size="7"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{tipo_nota}.toUpperCase().equals("PAGO")?
+    "Nro Recibo: "+($F{cod_recibo_ori}==null? "---": $F{cod_recibo_ori})
+    :"Nro Recibo Original: "+($F{cod_recibo_ori}==null?"--":$F{cod_recibo_ori})]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="218" y="91" width="152" height="9" uuid="ddfefcbe-25a5-4b67-b2e1-f4fcf48ad033"/>
+				<textElement textAlignment="Right">
+					<font size="7" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{tipo_nota}.toUpperCase().equals("PAGO")?
+    ($F{cod_recibo_ori}!=null
+        ?"Nro Recibo: "+$F{cod_recibo_ori}
+        :$F{cod_nota})
+    :"Nro Recibo Original: "+($F{cod_recibo_ori}==null?"--":$F{cod_recibo_ori})]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="1" y="91" width="214" height="11" uuid="c2f6b312-16c1-4ee2-bdd4-fdc8c4933ca8"/>
+				<box>
+					<topPen lineWidth="0.0"/>
+					<leftPen lineWidth="0.0"/>
+					<bottomPen lineWidth="0.0"/>
+					<rightPen lineWidth="0.0"/>
+				</box>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font size="8" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA["NOTA DE "+ $F{tipo_nota}.toUpperCase()]]></textFieldExpression>
+			</textField>
+			<textField pattern="dd/MM/yyyy" isBlankWhenNull="true">
+				<reportElement x="98" y="31" width="100" height="13" uuid="ad7d8a98-5e4d-4914-832a-2cf99b39f235">
+					<printWhenExpression><![CDATA[!$F{tipo_nota}.toUpperCase().equals("PAGO")]]></printWhenExpression>
+				</reportElement>
+				<textElement>
+					<font size="7"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{fecha_emi_reci_ori}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="11" y="31" width="87" height="12" uuid="0107d098-c186-4a4a-94aa-162b3f31d990">
+					<printWhenExpression><![CDATA[!$F{tipo_nota}.toUpperCase().equals("PAGO")]]></printWhenExpression>
+				</reportElement>
+				<textElement>
+					<font size="7" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Fecha Emisión Recibo:]]></text>
+			</staticText>
+		</band>
+	</pageFooter>
+	<summary>
+		<band splitType="Stretch"/>
+	</summary>
+</jasperReport>

@@ -1,0 +1,226 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="report name" pageWidth="950" pageHeight="595" orientation="Landscape" columnWidth="950" leftMargin="0" rightMargin="0" topMargin="0" bottomMargin="0" uuid="1b911ede-018d-4d01-8247-8aa0f9e0ec15">
+	<property name="ireport.zoom" value="1.331000000000002"/>
+	<property name="ireport.x" value="0"/>
+	<property name="ireport.y" value="0"/>
+	<parameter name="SUBREPORT_DIR" class="java.lang.String" isForPrompting="false">
+		<defaultValueExpression><![CDATA["C:\\Users\\EPS GRAU - OFIN\\Documents\\NetBeansProjects\\SisgecoGit\\src\\main\\resources\\report\\"]]></defaultValueExpression>
+	</parameter>
+	<parameter name="num_inscripcion" class="java.lang.Long">
+		<defaultValueExpression><![CDATA[]]></defaultValueExpression>
+	</parameter>
+	<parameter name="flag_excel" class="java.lang.Boolean"/>
+	<parameter name="fecha_inicio" class="java.util.Date">
+		<defaultValueExpression><![CDATA[]]></defaultValueExpression>
+	</parameter>
+	<parameter name="fecha_fin" class="java.util.Date">
+		<defaultValueExpression><![CDATA[]]></defaultValueExpression>
+	</parameter>
+	<parameter name="criticada" class="java.lang.Boolean">
+		<defaultValueExpression><![CDATA[false]]></defaultValueExpression>
+	</parameter>
+	<parameter name="fechainicio" class="java.lang.String"/>
+	<parameter name="fechafin" class="java.lang.String">
+		<defaultValueExpression><![CDATA[""]]></defaultValueExpression>
+	</parameter>
+	<parameter name="flagImprimirHistLectGraf" class="java.lang.Boolean">
+		<defaultValueExpression><![CDATA[]]></defaultValueExpression>
+	</parameter>
+	<parameter name="anio1" class="java.lang.Integer"/>
+	<parameter name="mes1" class="java.lang.Integer"/>
+	<parameter name="anio2" class="java.lang.Integer"/>
+	<parameter name="mes2" class="java.lang.Integer"/>
+	<parameter name="v_cod_tipo_accion" class="java.lang.Integer"/>
+	<parameter name="v_desc_tipo_accion" class="java.lang.String">
+		<defaultValueExpression><![CDATA[]]></defaultValueExpression>
+	</parameter>
+	<parameter name="historico_lecturas" class="java.lang.Boolean"/>
+	<parameter name="historico_consumo" class="java.lang.Boolean"/>
+	<parameter name="historico_refacturacion" class="java.lang.Boolean"/>
+	<parameter name="historico_cortes_reapertura" class="java.lang.Boolean"/>
+	<parameter name="historico_medidor" class="java.lang.Boolean"/>
+	<parameter name="historico_reclamos" class="java.lang.Boolean"/>
+	<parameter name="historico_acciones" class="java.lang.Boolean"/>
+	<queryString>
+		<![CDATA[select 1]]>
+	</queryString>
+	<field name="?column?" class="java.lang.Integer"/>
+	<background>
+		<band splitType="Stretch"/>
+	</background>
+	<detail>
+		<band height="20" splitType="Stretch">
+			<printWhenExpression><![CDATA[$P{historico_lecturas}]]></printWhenExpression>
+			<subreport>
+				<reportElement x="59" y="0" width="842" height="20" uuid="33d3cb17-b967-415e-84d1-37e29fb80e17"/>
+				<subreportParameter name="SUBREPORT_DIR">
+					<subreportParameterExpression><![CDATA[$P{SUBREPORT_DIR}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="num_inscripcion">
+					<subreportParameterExpression><![CDATA[$P{num_inscripcion}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="flagImprimirHistLectGraf">
+					<subreportParameterExpression><![CDATA[$P{flagImprimirHistLectGraf}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="fechafin">
+					<subreportParameterExpression><![CDATA[$P{fechafin}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="criticada">
+					<subreportParameterExpression><![CDATA[$P{criticada}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="fechainicio">
+					<subreportParameterExpression><![CDATA[$P{fechainicio}]]></subreportParameterExpression>
+				</subreportParameter>
+				<connectionExpression><![CDATA[$P{REPORT_CONNECTION}]]></connectionExpression>
+				<subreportExpression><![CDATA[$P{SUBREPORT_DIR} + "Rep_Med_Historico_Lecturas_Principal.jasper"]]></subreportExpression>
+			</subreport>
+		</band>
+		<band height="24">
+			<printWhenExpression><![CDATA[$P{historico_consumo}]]></printWhenExpression>
+			<break>
+				<reportElement x="0" y="3" width="100" height="1" uuid="ad028fab-e413-4c93-8bdd-c093a6194938"/>
+			</break>
+			<subreport>
+				<reportElement x="59" y="4" width="842" height="20" uuid="cc67ce79-60d6-4c3a-a16c-5b214779fda3"/>
+				<subreportParameter name="mes2">
+					<subreportParameterExpression><![CDATA[$P{mes2}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="SUBREPORT_DIR">
+					<subreportParameterExpression><![CDATA[$P{SUBREPORT_DIR}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="mes1">
+					<subreportParameterExpression><![CDATA[$P{mes1}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="num_inscripcion">
+					<subreportParameterExpression><![CDATA[$P{num_inscripcion}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="anio2">
+					<subreportParameterExpression><![CDATA[$P{anio2}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="anio1">
+					<subreportParameterExpression><![CDATA[$P{anio1}]]></subreportParameterExpression>
+				</subreportParameter>
+				<connectionExpression><![CDATA[$P{REPORT_CONNECTION}]]></connectionExpression>
+				<subreportExpression><![CDATA[$P{SUBREPORT_DIR} + "Rep_Me_Historico_Consumos_Unidad_Uso.jasper"]]></subreportExpression>
+			</subreport>
+		</band>
+		<band height="24">
+			<printWhenExpression><![CDATA[$P{historico_refacturacion}]]></printWhenExpression>
+			<break>
+				<reportElement x="0" y="3" width="100" height="1" uuid="093530e6-3ed5-446c-9847-4494b6e9ac12"/>
+			</break>
+			<subreport>
+				<reportElement x="55" y="4" width="842" height="20" uuid="54c7badd-47a8-4f88-868f-fcb4e1ea8db2"/>
+				<subreportParameter name="SUBREPORT_DIR">
+					<subreportParameterExpression><![CDATA[$P{SUBREPORT_DIR}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="num_inscripcion">
+					<subreportParameterExpression><![CDATA[$P{num_inscripcion}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="anio1">
+					<subreportParameterExpression><![CDATA[$P{anio1}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="mes1">
+					<subreportParameterExpression><![CDATA[$P{mes1}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="anio2">
+					<subreportParameterExpression><![CDATA[$P{anio2}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="mes2">
+					<subreportParameterExpression><![CDATA[$P{mes2}]]></subreportParameterExpression>
+				</subreportParameter>
+				<connectionExpression><![CDATA[$P{REPORT_CONNECTION}]]></connectionExpression>
+				<subreportExpression><![CDATA[$P{SUBREPORT_DIR} + "Rep_Mac_HistoricoRefacturacionPorSuministro.jasper"]]></subreportExpression>
+			</subreport>
+		</band>
+		<band height="24">
+			<printWhenExpression><![CDATA[$P{historico_cortes_reapertura}]]></printWhenExpression>
+			<break>
+				<reportElement x="0" y="3" width="100" height="1" uuid="4a054f96-c26c-428c-8f08-92114200b3e7"/>
+			</break>
+			<subreport>
+				<reportElement x="57" y="4" width="842" height="20" uuid="994969a1-0137-42bd-bfe5-79696c7874f5"/>
+				<subreportParameter name="SUBREPORT_DIR">
+					<subreportParameterExpression><![CDATA[$P{SUBREPORT_DIR}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="num_inscripcion">
+					<subreportParameterExpression><![CDATA[$P{num_inscripcion}]]></subreportParameterExpression>
+				</subreportParameter>
+				<connectionExpression><![CDATA[$P{REPORT_CONNECTION}]]></connectionExpression>
+				<subreportExpression><![CDATA[$P{SUBREPORT_DIR} + "Rep_Cob_HistoricoCortesReaperturasSuministro.jasper"]]></subreportExpression>
+			</subreport>
+		</band>
+		<band height="27">
+			<printWhenExpression><![CDATA[$P{historico_medidor}]]></printWhenExpression>
+			<subreport>
+				<reportElement x="58" y="2" width="842" height="25" uuid="4c646e5f-d38e-4ec6-afc5-8f70a9df6e11"/>
+				<subreportParameter name="SUBREPORT_DIR">
+					<subreportParameterExpression><![CDATA[$P{SUBREPORT_DIR}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="num_inscripcion">
+					<subreportParameterExpression><![CDATA[$P{num_inscripcion}]]></subreportParameterExpression>
+				</subreportParameter>
+				<connectionExpression><![CDATA[$P{REPORT_CONNECTION}]]></connectionExpression>
+				<subreportExpression><![CDATA[$P{SUBREPORT_DIR} + "Rep_Cmed_HistoricoMedidoresPruebasContrastacionSuministro.jasper"]]></subreportExpression>
+			</subreport>
+			<break>
+				<reportElement x="0" y="1" width="100" height="1" uuid="042077b5-e591-4fc2-90f3-e22ed9f1fc77"/>
+			</break>
+		</band>
+		<band height="27">
+			<printWhenExpression><![CDATA[$P{historico_reclamos}]]></printWhenExpression>
+			<break>
+				<reportElement x="0" y="0" width="100" height="1" uuid="4196191f-8e37-4c12-8189-3371bbbe6129"/>
+			</break>
+			<subreport>
+				<reportElement x="0" y="1" width="842" height="26" uuid="04fbef9b-8b1b-4713-a7a8-0aa9fdb530bc"/>
+				<subreportParameter name="SUBREPORT_DIR">
+					<subreportParameterExpression><![CDATA[$P{SUBREPORT_DIR}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="num_inscripcion">
+					<subreportParameterExpression><![CDATA[$P{num_inscripcion}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="fecha_inicio">
+					<subreportParameterExpression><![CDATA[$P{fecha_inicio}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="fecha_fin">
+					<subreportParameterExpression><![CDATA[$P{fecha_fin}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="v_opcion">
+					<subreportParameterExpression><![CDATA[1]]></subreportParameterExpression>
+				</subreportParameter>
+				<connectionExpression><![CDATA[$P{REPORT_CONNECTION}]]></connectionExpression>
+				<subreportExpression><![CDATA[$P{SUBREPORT_DIR} + "Rep_Mac_Reporte_Historico_Reclamos_Suministro.jasper"]]></subreportExpression>
+			</subreport>
+		</band>
+		<band height="21">
+			<printWhenExpression><![CDATA[$P{historico_acciones}]]></printWhenExpression>
+			<subreport>
+				<reportElement x="64" y="1" width="842" height="20" uuid="0670e603-a57b-4113-b6d7-aa7a47c0f5a1"/>
+				<subreportParameter name="v_suministro">
+					<subreportParameterExpression><![CDATA[$P{num_inscripcion}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="v_cod_tipo_accion">
+					<subreportParameterExpression><![CDATA[$P{v_cod_tipo_accion}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="v_fecha_inicio">
+					<subreportParameterExpression><![CDATA[$P{fecha_inicio}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="v_fecha_fin">
+					<subreportParameterExpression><![CDATA[$P{fecha_fin}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="SUBREPORT_DIR">
+					<subreportParameterExpression><![CDATA[$P{SUBREPORT_DIR}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="v_desc_tipo_accion">
+					<subreportParameterExpression><![CDATA[$P{v_desc_tipo_accion}]]></subreportParameterExpression>
+				</subreportParameter>
+				<connectionExpression><![CDATA[$P{REPORT_CONNECTION}]]></connectionExpression>
+				<subreportExpression><![CDATA[$P{SUBREPORT_DIR} + "Rep_CasHistorialAcciones_1.jasper"]]></subreportExpression>
+			</subreport>
+			<break>
+				<reportElement x="0" y="0" width="100" height="1" uuid="8829fc98-7c8d-4312-889b-e82e7ca87fc2"/>
+			</break>
+		</band>
+	</detail>
+</jasperReport>

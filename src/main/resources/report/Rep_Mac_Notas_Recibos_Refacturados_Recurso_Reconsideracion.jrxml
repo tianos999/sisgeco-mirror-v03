@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="null" pageWidth="421" pageHeight="595" columnWidth="421" leftMargin="0" rightMargin="0" topMargin="0" bottomMargin="0">
+	<property name="ireport.zoom" value="1.1269722013523669"/>
+	<property name="ireport.x" value="0"/>
+	<property name="ireport.y" value="393"/>
+	<parameter name="SUBREPORT_DIR" class="java.lang.String"/>
+	<parameter name="num_recurso_reconsideracion" class="java.lang.Long"/>
+	<parameter name="duplicado" class="java.lang.Boolean">
+		<defaultValueExpression><![CDATA[false]]></defaultValueExpression>
+	</parameter>
+	<queryString>
+		<![CDATA[select * from sp_fac_buscar_notas_recibos_refactura_recurso_reconsideracion($P{num_recurso_reconsideracion});]]>
+	</queryString>
+	<field name="v_id_corr_nota" class="java.lang.Long"/>
+	<detail>
+		<band height="595" splitType="Stretch">
+			<subreport runToBottom="false">
+				<reportElement stretchType="RelativeToBandHeight" x="2" y="0" width="419" height="595"/>
+				<subreportParameter name="SUBREPORT_DIR">
+					<subreportParameterExpression><![CDATA[$P{SUBREPORT_DIR}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="v_id_corr">
+					<subreportParameterExpression><![CDATA[$F{v_id_corr_nota}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="duplicado">
+					<subreportParameterExpression><![CDATA[$P{duplicado}]]></subreportParameterExpression>
+				</subreportParameter>
+				<connectionExpression><![CDATA[$P{REPORT_CONNECTION}]]></connectionExpression>
+				<subreportExpression class="java.lang.String"><![CDATA[$P{SUBREPORT_DIR}+"Rep_Mac_Nota_x_Id_corr.jasper"]]></subreportExpression>
+			</subreport>
+		</band>
+	</detail>
+</jasperReport>

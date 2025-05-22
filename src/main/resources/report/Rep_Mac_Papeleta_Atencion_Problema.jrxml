@@ -1,0 +1,448 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="report name" pageWidth="595" pageHeight="842" columnWidth="535" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="d0b7a21b-4d39-40b5-b47e-355e950f48c3">
+	<property name="ireport.zoom" value="1.2100000000000104"/>
+	<property name="ireport.x" value="0"/>
+	<property name="ireport.y" value="14"/>
+	<parameter name="id_corr_problema" class="java.lang.Long"/>
+	<queryString>
+		<![CDATA[select num_inscripcion,(ps.ap_paterno||' '||ps.ap_materno||' '||ps.nombres) as nombres, 
+case when num_inscripcion is not null then f_getdireccionclienteinscripcion(num_inscripcion)
+else f_getdireccion_procesal_por_num_problema(p.id_corr_tb_problemas)   end direccion,
+extract(YEAR from fecha)::varchar anio
+from tb_problema as p
+inner join tb_problema_solicitante as ps on (p.id_corr_tb_problemas=ps.id_corr_tb_problemas)
+where p.id_corr_tb_problemas=$P{id_corr_problema}]]>
+	</queryString>
+	<field name="num_inscripcion" class="java.lang.Long"/>
+	<field name="nombres" class="java.lang.String"/>
+	<field name="direccion" class="java.lang.String"/>
+	<field name="anio" class="java.lang.String"/>
+	<title>
+		<band height="61" splitType="Stretch">
+			<staticText>
+				<reportElement x="0" y="23" width="555" height="20" uuid="f5d5be45-394d-4177-983a-cda3be75087d"/>
+				<textElement textAlignment="Center">
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[PAPELETA DE ATENCIÓN PROBLEMA]]></text>
+			</staticText>
+		</band>
+	</title>
+	<pageHeader>
+		<band height="498" splitType="Stretch">
+			<textField isBlankWhenNull="true">
+				<reportElement x="100" y="1" width="100" height="20" uuid="9f0dcbef-b243-4fff-b40c-6a3c0b6ce5c6"/>
+				<textElement verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[$F{num_inscripcion}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="242" y="53" width="229" height="20" uuid="333168ff-094e-4f3c-9577-08cba3788a67"/>
+				<box>
+					<topPen lineWidth="0.0"/>
+				</box>
+				<textElement verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[$F{nombres}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="148" y="79" width="407" height="20" uuid="ff9106d6-ed3c-43d7-b5e4-9bdbc46fd5be"/>
+				<textElement verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[$F{direccion}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="0" y="1" width="100" height="20" uuid="c13f02c7-264d-4d78-b953-293df29deea5"/>
+				<textElement verticalAlignment="Middle">
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[SUMINISTRO :]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="305" y="1" width="100" height="20" uuid="95dc1f62-56fb-4ad9-87b1-b70edf04d57d"/>
+				<textElement verticalAlignment="Middle">
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[N° SOLICITUD:]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="0" y="27" width="100" height="20" uuid="3f3538de-6da9-47b3-9742-aca5f1ad9317"/>
+				<textElement verticalAlignment="Middle">
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[DIA DE ATENCIÓN: ]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="189" y="27" width="143" height="20" uuid="70cb4900-d9b9-4d66-88f6-0b48ef05b291"/>
+				<textElement verticalAlignment="Middle">
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[HORA DE INICIO ATENCIÓN:]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="377" y="27" width="128" height="20" uuid="fa794cb5-917a-4de4-ad54-d713a14eda60"/>
+				<textElement verticalAlignment="Middle">
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[HORA DE FIN ATENCIÓN:]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="0" y="53" width="284" height="20" uuid="30500111-f7d6-4de2-975e-997cde418ccd"/>
+				<textElement verticalAlignment="Middle">
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[NOMBRE DEL SOLICITANTE O REPRESENTANTE:]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="0" y="79" width="148" height="20" uuid="a1d53297-7bcf-4eba-bea7-d6eeb4b89db0"/>
+				<textElement verticalAlignment="Middle">
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[DIRECCIÓN DEL PROBLEMA:]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="100" y="27" width="100" height="20" uuid="6c2aab16-1c60-454e-a852-b275991f67a3"/>
+				<textElement verticalAlignment="Middle"/>
+				<text><![CDATA[____/____/202___   ]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="332" y="27" width="45" height="20" uuid="b9e2443e-1fbf-492b-829c-f0191e032a24"/>
+				<textElement verticalAlignment="Middle"/>
+				<text><![CDATA[_______      ]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="505" y="27" width="50" height="20" uuid="6aa791d6-bf8b-4c51-948d-1f01c39d2131"/>
+				<textElement verticalAlignment="Middle"/>
+				<text><![CDATA[________      ]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="0" y="104" width="226" height="20" uuid="b9917aab-ff9e-4f0d-9853-8fb112025065"/>
+				<box>
+					<bottomPen lineWidth="0.0"/>
+				</box>
+				<textElement verticalAlignment="Middle">
+					<font isBold="true" isUnderline="true" isStrikeThrough="false"/>
+				</textElement>
+				<text><![CDATA[ACTIVIDADES OPERACIONALES ATENDIDAS]]></text>
+			</staticText>
+			<rectangle>
+				<reportElement x="0" y="132" width="23" height="14" uuid="eff55c14-8d6d-443d-8a9f-0dcb6ad249ac"/>
+			</rectangle>
+			<staticText>
+				<reportElement x="26" y="132" width="100" height="14" uuid="f50933db-2a01-4272-b4db-c58f45b58d39"/>
+				<textElement verticalAlignment="Middle"/>
+				<text><![CDATA[FUGA DOMICILIARIA                                         ]]></text>
+			</staticText>
+			<rectangle>
+				<reportElement x="0" y="153" width="23" height="14" uuid="1ca97052-99d4-4f21-a49b-a3779511ff30"/>
+			</rectangle>
+			<staticText>
+				<reportElement x="26" y="153" width="134" height="14" uuid="7f7c37fb-8ef0-4262-986d-80cc8977c720"/>
+				<textElement verticalAlignment="Middle"/>
+				<text><![CDATA[MARCO Y TAPA DE BUZON:]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="26" y="176" width="122" height="14" uuid="82562e6b-9da2-45ea-8042-ce83d551046f"/>
+				<textElement verticalAlignment="Middle"/>
+				<text><![CDATA[REPARACION DE RED         ]]></text>
+			</staticText>
+			<rectangle>
+				<reportElement x="0" y="176" width="23" height="14" uuid="491537ae-7052-435b-99af-3aa6a1e3ec5b"/>
+			</rectangle>
+			<rectangle>
+				<reportElement x="179" y="132" width="23" height="14" uuid="6dc3031c-4ed7-47d9-83b4-f33d9114c997"/>
+			</rectangle>
+			<staticText>
+				<reportElement x="205" y="132" width="100" height="14" uuid="3c0c0f9c-c5a2-4e1d-8305-51265f427ecd"/>
+				<textElement verticalAlignment="Middle"/>
+				<text><![CDATA[FUGA EN RED                                         ]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="205" y="176" width="100" height="14" uuid="5ecf5b9f-5f89-468c-bc1f-bd86f32a5255"/>
+				<textElement verticalAlignment="Middle"/>
+				<text><![CDATA[PRIMARIA]]></text>
+			</staticText>
+			<rectangle>
+				<reportElement x="179" y="176" width="23" height="14" uuid="4e8f2f7e-633c-4eb8-b986-e1e6a0bb86d2"/>
+			</rectangle>
+			<staticText>
+				<reportElement x="205" y="153" width="108" height="14" uuid="ad3097eb-a75c-4c21-8bd4-01c4d7323ed7"/>
+				<textElement verticalAlignment="Middle"/>
+				<text><![CDATA[TAPA DE BUZON]]></text>
+			</staticText>
+			<rectangle>
+				<reportElement x="179" y="153" width="23" height="14" uuid="c502113f-942c-4491-88bf-1eea59e3e5f7"/>
+			</rectangle>
+			<rectangle>
+				<reportElement x="313" y="153" width="23" height="14" uuid="d683e74c-a3f4-478a-8f59-1ead649197d0"/>
+			</rectangle>
+			<staticText>
+				<reportElement x="339" y="176" width="100" height="14" uuid="5f840770-dc94-485b-abd6-9e1d2bb62f16"/>
+				<textElement verticalAlignment="Middle"/>
+				<text><![CDATA[SECUNDARIA                 ]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="339" y="153" width="100" height="14" uuid="e1c02882-5793-4bf8-bd81-5d9c55924489"/>
+				<textElement verticalAlignment="Middle"/>
+				<text><![CDATA[MARCO/BUZON  ]]></text>
+			</staticText>
+			<rectangle>
+				<reportElement x="313" y="176" width="23" height="14" uuid="dd1297f3-acf1-46e5-b253-bb38d2fc8217"/>
+			</rectangle>
+			<staticText>
+				<reportElement x="455" y="153" width="100" height="14" uuid="dd21937f-85c1-4ca1-89b6-ee56af6a9692"/>
+				<textElement verticalAlignment="Middle"/>
+				<text><![CDATA[TECHO/BUZON ]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="455" y="176" width="100" height="14" uuid="f5a6f726-faf6-42fc-bfd6-41941a8c6408"/>
+				<textElement verticalAlignment="Middle"/>
+				<text><![CDATA[DOMICILIARIA]]></text>
+			</staticText>
+			<rectangle>
+				<reportElement x="429" y="153" width="23" height="14" uuid="05824ebd-892d-422f-a79c-d79364b380e1"/>
+			</rectangle>
+			<rectangle>
+				<reportElement x="429" y="176" width="23" height="14" uuid="ca9a0ef7-6520-48e1-887a-e2d290556bfa"/>
+			</rectangle>
+			<staticText>
+				<reportElement x="26" y="198" width="258" height="14" uuid="148cf0a9-d931-4710-bde9-65e170faeaab"/>
+				<textElement verticalAlignment="Middle"/>
+				<text><![CDATA[ATENCIÓN ATORO CON VARILLAS   ]]></text>
+			</staticText>
+			<rectangle>
+				<reportElement x="0" y="198" width="23" height="14" uuid="d561a2c1-8ea2-44fc-b2d4-d7d4a70b84bf"/>
+			</rectangle>
+			<staticText>
+				<reportElement x="26" y="221" width="216" height="14" uuid="8e3b2f4c-7545-4fb8-9073-4ff9c7b63a6f"/>
+				<textElement verticalAlignment="Middle"/>
+				<text><![CDATA[ATENCIÓN ATORO CON HIDROJET PLACA:]]></text>
+			</staticText>
+			<rectangle>
+				<reportElement x="0" y="221" width="23" height="14" uuid="6386e98b-f725-448e-bcb1-bde38dd1267d"/>
+			</rectangle>
+			<staticText>
+				<reportElement x="242" y="221" width="135" height="14" uuid="97d2e7eb-3106-4713-905e-3a4aaf3310b5"/>
+				<textElement verticalAlignment="Middle"/>
+				<text><![CDATA[______________________      ]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="0" y="248" width="116" height="14" uuid="2dd03b17-b4c4-4682-82ec-14da46cc1ddf"/>
+				<textElement verticalAlignment="Middle"/>
+				<text><![CDATA[NOMBRE DEL CHOFER]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="116" y="248" width="168" height="14" uuid="e34be544-508c-4f3e-84ce-e5635f0e6104"/>
+				<textElement verticalAlignment="Middle"/>
+				<text><![CDATA[______________________________]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="284" y="248" width="122" height="14" uuid="e6c7383c-8dad-4ad3-8a60-f39591e67114"/>
+				<textElement verticalAlignment="Middle"/>
+				<text><![CDATA[NOMBRE DE AYUDANTE]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="405" y="248" width="150" height="14" uuid="cfdff62e-89cb-4ff1-a904-c5b9fd39cdb9"/>
+				<textElement verticalAlignment="Middle"/>
+				<text><![CDATA[____________________________]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="0" y="269" width="160" height="14" uuid="0ef5ca2b-ab76-4421-a2d2-60e4a657cb5d"/>
+				<textElement verticalAlignment="Middle"/>
+				<text><![CDATA[DIRECCIÓN FINAL DE ATENCIÓN]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="160" y="269" width="395" height="14" uuid="6ccd83aa-57c3-48fe-96da-bac2fac04b61"/>
+				<textElement verticalAlignment="Middle"/>
+				<text><![CDATA[______________________________________________________________________]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="0" y="289" width="23" height="14" uuid="f1a5cf5b-c0c8-4b5c-a2ab-5f996231e9c5"/>
+				<textElement verticalAlignment="Middle"/>
+				<text><![CDATA[ML]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="21" y="289" width="35" height="14" uuid="ab09b894-9980-4884-b116-9d28e997241b"/>
+				<textElement verticalAlignment="Middle"/>
+				<text><![CDATA[______]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="56" y="289" width="60" height="14" uuid="3ab19b2f-c660-42d1-9e9f-99eed933cf5c"/>
+				<textElement verticalAlignment="Middle"/>
+				<text><![CDATA[DIAMETRO]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="116" y="289" width="50" height="14" uuid="86e29904-8df9-4b4a-9144-dbce1bf743b6"/>
+				<textElement verticalAlignment="Middle"/>
+				<text><![CDATA[________]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="160" y="289" width="90" height="14" uuid="c4623443-79cd-4f9e-8ce2-4afc8eb66308"/>
+				<textElement verticalAlignment="Middle"/>
+				<text><![CDATA[TIPO COLECTOR]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="250" y="289" width="63" height="14" uuid="96d2275e-c687-4a39-bed1-58ee00d982fe"/>
+				<textElement verticalAlignment="Middle"/>
+				<text><![CDATA[___________]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="313" y="289" width="57" height="14" uuid="446d2ff2-ac45-49d3-9c2b-21641820d9a1"/>
+				<textElement verticalAlignment="Middle"/>
+				<text><![CDATA[MATERIAL]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="370" y="289" width="59" height="14" uuid="3688eb5a-c299-4adb-95f5-4abc0d50cb76"/>
+				<textElement verticalAlignment="Middle"/>
+				<text><![CDATA[___________]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="495" y="289" width="60" height="14" uuid="1b825b56-0752-48a0-a2bd-477c170680ad"/>
+				<textElement verticalAlignment="Middle"/>
+				<text><![CDATA[_________]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="429" y="289" width="66" height="14" uuid="d90fbc79-fabb-44dd-8b71-d813d6d50ade"/>
+				<textElement verticalAlignment="Middle"/>
+				<text><![CDATA[N° BUZONES]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="100" y="309" width="455" height="14" uuid="7ee88fb3-3799-4ba5-840f-6ba82fd9b8f9"/>
+				<textElement verticalAlignment="Middle"/>
+				<text><![CDATA[________________________________________________________________________________]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="0" y="309" width="116" height="14" uuid="fbd52f89-5ac8-4ad4-a013-225e87c0e5a5"/>
+				<textElement verticalAlignment="Middle"/>
+				<text><![CDATA[OTROS/ ESPECIFICA]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="0" y="329" width="284" height="20" uuid="7164f037-7e0d-4885-bd04-4dc50c9398ef"/>
+				<box>
+					<bottomPen lineWidth="0.0"/>
+				</box>
+				<textElement verticalAlignment="Middle">
+					<font isBold="true" isUnderline="true" isStrikeThrough="false"/>
+				</textElement>
+				<text><![CDATA[OBSERVACIONES EN LA ATENCION: (OBLIGATORIO)]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="0" y="349" width="555" height="14" uuid="31734838-2952-4e66-a1f9-6da12cbe37d4"/>
+				<textElement verticalAlignment="Middle"/>
+				<text><![CDATA[__________________________________________________________________________________________________]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="0" y="366" width="555" height="14" uuid="4e52a294-1f71-46ce-93a3-17f6c729b9a4"/>
+				<textElement verticalAlignment="Middle"/>
+				<text><![CDATA[__________________________________________________________________________________________________]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="0" y="405" width="555" height="14" uuid="7dc996c7-fc6e-4e93-a0fe-8936bb22bc00"/>
+				<textElement verticalAlignment="Middle"/>
+				<text><![CDATA[__________________________________________________________________________________________________]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="0" y="385" width="439" height="20" uuid="4b15008c-0f1f-4b25-bdfe-da8bcb5f4d8f"/>
+				<box>
+					<bottomPen lineWidth="0.0"/>
+				</box>
+				<textElement verticalAlignment="Middle">
+					<font isBold="true" isUnderline="true" isStrikeThrough="false"/>
+				</textElement>
+				<text><![CDATA[JUSTIFICACIÓN EN LA DEMORA DE ATENCION AL PROBLEMA (INDICAR CAUSAS)]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="0" y="422" width="555" height="14" uuid="dc0ecff5-14f4-416b-83ef-769c4bd8a942"/>
+				<textElement verticalAlignment="Middle"/>
+				<text><![CDATA[__________________________________________________________________________________________________]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="0" y="442" width="439" height="20" uuid="1c221c91-8659-4d59-a0ca-5020a33f7f7c"/>
+				<box>
+					<bottomPen lineWidth="0.0"/>
+				</box>
+				<textElement verticalAlignment="Middle">
+					<font isBold="true" isUnderline="true" isStrikeThrough="false"/>
+				</textElement>
+				<text><![CDATA[DATOS DE PERSONA PRESENTE EN LA ATENCION BRINDADA AL PROBLEMA]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="205" y="467" width="100" height="14" uuid="3b44b518-6973-4c03-b5f7-f31f463be106"/>
+				<textElement verticalAlignment="Middle"/>
+				<text><![CDATA[AUSENTE]]></text>
+			</staticText>
+			<rectangle>
+				<reportElement x="179" y="467" width="23" height="14" uuid="6e6824b8-71cd-43ab-8a22-7eca91039216"/>
+			</rectangle>
+			<rectangle>
+				<reportElement x="0" y="467" width="23" height="14" uuid="07c1b3d4-0fe2-44f6-a695-ce58ea9f920d"/>
+			</rectangle>
+			<staticText>
+				<reportElement x="26" y="467" width="100" height="14" uuid="65435684-43bb-42ff-842d-74393863f42b"/>
+				<textElement verticalAlignment="Middle"/>
+				<text><![CDATA[PRESENTE]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="406" y="1" width="117" height="20" uuid="bb601ac0-0485-4db2-a984-ba7f78c44eff"/>
+				<textElement verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[$P{id_corr_problema}+" - "+$F{anio}]]></textFieldExpression>
+			</textField>
+		</band>
+	</pageHeader>
+	<columnHeader>
+		<band height="113" splitType="Stretch">
+			<staticText>
+				<reportElement x="0" y="4" width="116" height="14" uuid="04211f4c-24ed-4de3-a39a-5500b35f6f8c"/>
+				<textElement verticalAlignment="Middle"/>
+				<text><![CDATA[NOMBRE Y APELLIDOS: ]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="116" y="4" width="299" height="14" uuid="67c3b34e-5260-4f18-b6eb-946b5d44f6d5"/>
+				<textElement verticalAlignment="Middle"/>
+				<text><![CDATA[____________________________________________________]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="439" y="4" width="116" height="14" uuid="ec6225ff-7757-4917-9207-a2648c80f87b"/>
+				<textElement verticalAlignment="Middle"/>
+				<text><![CDATA[_________________]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="415" y="4" width="24" height="14" uuid="2b1641a0-3e80-4533-b5b6-7f57130f94c3"/>
+				<textElement verticalAlignment="Middle"/>
+				<text><![CDATA[DNI]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="21" y="64" width="147" height="14" uuid="9ab13093-6dc5-4ad7-afa8-d92bd4e8ed9c"/>
+				<textElement verticalAlignment="Middle"/>
+				<text><![CDATA[_________________________]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="34" y="78" width="134" height="14" uuid="ed0a8c1e-ed7b-404d-a8dd-9c8d5fe2b9eb"/>
+				<textElement verticalAlignment="Middle"/>
+				<text><![CDATA[NOMBRE, DNI Y FIRMA                       ]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="23" y="92" width="145" height="14" uuid="41aff9d6-4159-4f7b-af51-94d632772860"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle"/>
+				<text><![CDATA[USUARIO]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="216" y="78" width="134" height="14" uuid="2d7dac31-b894-4d63-9ce8-cea4cec17542"/>
+				<textElement verticalAlignment="Middle"/>
+				<text><![CDATA[NOMBRE, DNI OPERADOR                      ]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="203" y="64" width="147" height="14" uuid="7471c602-1c24-4058-8a16-241b795f32d8"/>
+				<textElement verticalAlignment="Middle"/>
+				<text><![CDATA[_________________________]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="389" y="78" width="134" height="14" uuid="ad82726b-6d7f-4ec7-af8a-eb2983fd4283"/>
+				<textElement verticalAlignment="Middle"/>
+				<text><![CDATA[DNI SUPERVISOR ZONA                         ]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="376" y="64" width="147" height="14" uuid="f257e240-7aea-4863-8593-f3cddf0586d1"/>
+				<textElement verticalAlignment="Middle"/>
+				<text><![CDATA[_________________________]]></text>
+			</staticText>
+		</band>
+	</columnHeader>
+</jasperReport>

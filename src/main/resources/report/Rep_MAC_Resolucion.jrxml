@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="report name" pageWidth="595" pageHeight="842" whenNoDataType="AllSectionsNoDetail" columnWidth="535" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20">
+	<property name="ireport.zoom" value="1.5"/>
+	<property name="ireport.x" value="0"/>
+	<property name="ireport.y" value="432"/>
+	<parameter name="SUBREPORT_DIR" class="java.lang.String"/>
+	<parameter name="v_id_reclamo" class="java.lang.Long"/>
+	<parameter name="v_num_inscripcion" class="java.lang.Long"/>
+	<parameter name="v_dato_usuario" class="java.lang.String"/>
+	<parameter name="v_fecha_reclamo" class="java.lang.String"/>
+	<parameter name="v_desc_provincia" class="java.lang.String"/>
+	<parameter name="v_desc_distrito" class="java.lang.String"/>
+	<parameter name="v_desc_fecha_reso" class="java.lang.String"/>
+	<parameter name="v_id_resolucion" class="java.lang.Long"/>
+	<parameter name="v_anio_reso" class="java.lang.String"/>
+	<parameter name="v_id_provincia" class="java.lang.Integer"/>
+	<parameter name="v_id_distrito" class="java.lang.Integer"/>
+	<parameter name="v_abreviatura_zonal" class="java.lang.String"/>
+	<parameter name="v_direccion_predio" class="java.lang.String"/>
+	<parameter name="v_motivo_reclamo" class="java.lang.String"/>
+	<parameter name="v_num_inspeccion_interna" class="java.lang.String"/>
+	<parameter name="v_num_inspeccion_externa" class="java.lang.String"/>
+	<parameter name="v_constatacion" class="java.lang.String"/>
+	<parameter name="v_num_notificacion" class="java.lang.String"/>
+	<parameter name="v_fecha_notificacion" class="java.lang.String"/>
+	<parameter name="v_fecha_negociacion" class="java.lang.String"/>
+	<parameter name="v_estado_usuario" class="java.lang.String"/>
+	<parameter name="v_id_negociacion" class="java.lang.String"/>
+	<parameter name="v_resultado_negociacion" class="java.lang.String"/>
+	<queryString>
+		<![CDATA[]]>
+	</queryString>
+	<background>
+		<band splitType="Stretch"/>
+	</background>
+	<title>
+		<band height="710" splitType="Stretch">
+			<printWhenExpression><![CDATA[$P{v_id_resolucion}!=null]]></printWhenExpression>
+			<image>
+				<reportElement key="image-1" x="10" y="9" width="127" height="44"/>
+				<imageExpression class="java.lang.String"><![CDATA[$P{SUBREPORT_DIR}+"logoeps.jpg"]]></imageExpression>
+			</image>
+			<staticText>
+				<reportElement key="staticText-7" x="10" y="68" width="153" height="10"/>
+				<box leftPadding="2">
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement verticalAlignment="Bottom">
+					<font size="6"/>
+				</textElement>
+				<text><![CDATA[RUC : 20102762925]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="10" y="108" width="528" height="42"/>
+				<textElement textAlignment="Justified" verticalAlignment="Middle" lineSpacing="Single" markup="html">
+					<font size="10"/>
+				</textElement>
+				<textFieldExpression class="java.lang.String"><![CDATA["<b>VISTO<b/> <br><br> El Recurso de Apelación interpuesto por la parte accionante el " + $P{v_desc_fecha_reso}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="10" y="172" width="528" height="157"/>
+				<textElement textAlignment="Justified" verticalAlignment="Middle" lineSpacing="Single" markup="html">
+					<font size="10"/>
+				</textElement>
+				<textFieldExpression class="java.lang.String"><![CDATA["<b>CONSIDERANDO<b/> <br><br> Que, conforme consta a fojas 01 el recurrente solicitó con fecha <b>"+$P{v_fecha_reclamo}+"</b> un reclamo por <b>"+"***"+".</b><br>Que con fecha <b>"+"***"+"</b> se realizó el acta de inspección Externa N°<b>"+"***"+"</b> e Interna N°<b>"+"***"+"</b>, se constató que:<b>"+"***"+"</b>.<br>Que, con notificaicón N° <b>"+ "***"+"</b> de fecha <b>"+"***"+"</b> en garantía del derecho del declarante, se invitó al recurrente para el día <b>"+"***"+"</b> a la Reunión de Negociación a la misma que asistió, procediéndose a levantar el Acta de Negociación N° <b>"+"***"+"</b>, EN CONTROVERSIA, cumpliendo estrictamentelo estipulado en el artículo 19 de la RCD N° 066-2006-SUNASS-CD. <br>Que, en concordancia alo estipulado en el Inciso (A), Numeral (1), Artículo 87 (f) y Art. (88,1). De la RCD N° 011-2007-SUNASS-CD. <br>Y conforme con el Artículo (2,1) de la RCD N° 066-2006-SUNASS-CD, el mismo que se contempla en el Anexo N° 1 modificado por la RCD N° 088-2007-SUNASS-CD, el Coordinador Comercial, procede a emitir la presente resolución del plazo de ley."]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="10" y="340" width="528" height="134"/>
+				<textElement textAlignment="Justified" verticalAlignment="Middle" lineSpacing="Single" markup="html">
+					<font size="10"/>
+				</textElement>
+				<textFieldExpression class="java.lang.String"><![CDATA["Con la visación del Jefe del Proceso de Atención al Cliente:<br><br>SE RESUELVE:<br><br><b>ARTICULO PRIMERO.-<b/><br>Declarar "+"XXX"+" el reclamo presentado por el señor (a)<b> "+$P{v_dato_usuario}+"</b>, conductor del predio sito en <b>"+"XXX"+"</b>, con código de suministro <b>"+$P{v_num_inscripcion}+"</b>, por lo siguiente:<br>"+"La facturación emitida es de acuerdo al Art. 89.1° del Reglamento de Prestación de Servicios aprobado con Resolución N° 011-2007-SUNASS."]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="10" y="485" width="528" height="52"/>
+				<textElement textAlignment="Justified" verticalAlignment="Middle" lineSpacing="Single" markup="html">
+					<font size="10"/>
+				</textElement>
+				<textFieldExpression class="java.lang.String"><![CDATA["<b>ARTICULO SEGUNDO.-<b/><br>El recurrente podrá interponer recurso impugnativo apelación en el término máximo de quince días hábiles, después de notificada la presente de acuerdo a Ley."]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="10" y="614" width="528" height="26"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle" lineSpacing="1_1_2" markup="html">
+					<font size="10" isBold="true"/>
+				</textElement>
+				<textFieldExpression class="java.lang.String"><![CDATA["REGÍSTRESE, COMUNÍQUESE Y ARCHÍVESE"]]></textFieldExpression>
+			</textField>
+			<subreport>
+				<reportElement x="10" y="53" width="127" height="15"/>
+				<subreportParameter name="id_provincia">
+					<subreportParameterExpression><![CDATA[$P{v_id_provincia}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="id_distrito">
+					<subreportParameterExpression><![CDATA[$P{v_id_distrito}]]></subreportParameterExpression>
+				</subreportParameter>
+				<connectionExpression><![CDATA[$P{REPORT_CONNECTION}]]></connectionExpression>
+				<subreportExpression class="java.lang.String"><![CDATA[$P{SUBREPORT_DIR} + "rep_getNombreEmpresa.jasper"]]></subreportExpression>
+			</subreport>
+			<textField>
+				<reportElement x="168" y="9" width="387" height="38"/>
+				<textElement>
+					<font size="12" isBold="true"/>
+				</textElement>
+				<textFieldExpression class="java.lang.String"><![CDATA["RESOLUCION DE ZONAL " +$P{v_desc_provincia}+"\n"+"N° "+ String.format("%08d", $P{v_id_resolucion})+"-"+$P{v_anio_reso}+"- EPS GRAU S.A.-"+$P{v_abreviatura_zonal}+"-CC"]]></textFieldExpression>
+			</textField>
+			<line>
+				<reportElement x="169" y="50" width="334" height="1"/>
+			</line>
+			<textField>
+				<reportElement x="168" y="53" width="273" height="20"/>
+				<textElement verticalAlignment="Middle"/>
+				<textFieldExpression class="java.lang.String"><![CDATA[$P{v_desc_distrito}+", "+$P{v_desc_fecha_reso}]]></textFieldExpression>
+			</textField>
+		</band>
+	</title>
+	<pageHeader>
+		<band splitType="Stretch"/>
+	</pageHeader>
+	<columnHeader>
+		<band splitType="Stretch"/>
+	</columnHeader>
+	<detail>
+		<band splitType="Stretch"/>
+	</detail>
+	<columnFooter>
+		<band splitType="Stretch"/>
+	</columnFooter>
+	<summary>
+		<band splitType="Stretch"/>
+	</summary>
+</jasperReport>

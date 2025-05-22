@@ -1,0 +1,335 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="null" pageWidth="595" pageHeight="842" whenNoDataType="AllSectionsNoDetail" columnWidth="555" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" scriptletClass="reportescriptlet.MetodosScriptlet" uuid="c87bab03-c5c0-435b-9880-e0d889913add">
+	<property name="ireport.zoom" value="1.5"/>
+	<property name="ireport.x" value="0"/>
+	<property name="ireport.y" value="44"/>
+	<import value="reportescriptlet.*"/>
+	<parameter name="num_solicitud" class="java.lang.Long"/>
+	<parameter name="SUBREPORT_DIR" class="java.lang.String"/>
+	<parameter name="v_id_provincia" class="java.lang.Integer">
+		<defaultValueExpression><![CDATA[]]></defaultValueExpression>
+	</parameter>
+	<parameter name="id_tipo_servicio" class="java.lang.String"/>
+	<parameter name="desc_tipo_servicio" class="java.lang.String"/>
+	<parameter name="solicitante" class="java.lang.String">
+		<defaultValueExpression><![CDATA[]]></defaultValueExpression>
+	</parameter>
+	<parameter name="direccion_solicitante" class="java.lang.String">
+		<defaultValueExpression><![CDATA[]]></defaultValueExpression>
+	</parameter>
+	<parameter name="v_id_distrito" class="java.lang.Integer">
+		<defaultValueExpression><![CDATA[]]></defaultValueExpression>
+	</parameter>
+	<queryString>
+		<![CDATA[select * from sp_mac_presupuestos_fact($P{num_solicitud},$P{id_tipo_servicio})]]>
+	</queryString>
+	<field name="num_servicio" class="java.lang.Integer"/>
+	<field name="servicio" class="java.lang.String"/>
+	<field name="unidad_medidad" class="java.lang.String"/>
+	<field name="cantidad" class="java.lang.Double"/>
+	<field name="monto_unit" class="java.math.BigDecimal"/>
+	<field name="monto" class="java.math.BigDecimal"/>
+	<field name="oficio_fecha_creacion" class="java.sql.Date"/>
+	<variable name="sum" class="java.math.BigDecimal" calculation="Sum">
+		<variableExpression><![CDATA[$F{monto}]]></variableExpression>
+	</variable>
+	<background>
+		<band splitType="Stretch"/>
+	</background>
+	<title>
+		<band height="122" splitType="Stretch">
+			<textField>
+				<reportElement key="staticText-1" x="152" y="17" width="304" height="43" forecolor="#000000" backcolor="#FFFFFF" uuid="642c51c2-fd5f-43e4-bf04-5e69894175ab"/>
+				<textElement textAlignment="Center" markup="none">
+					<font size="13" isBold="true" pdfFontName="Helvetica"/>
+				</textElement>
+				<textFieldExpression><![CDATA["PRESUPUESTO PARA LA CONEXIÓN DEL SERVICIO DE "+$P{desc_tipo_servicio}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="49" y="84" width="64" height="12" uuid="774cad5d-ea62-482a-a5d4-b51580ba49df"/>
+				<textElement>
+					<font size="9" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Solicitante]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="49" y="101" width="64" height="12" uuid="17ffc6ba-3c22-403f-9e06-c4227fb06e08"/>
+				<textElement>
+					<font size="9" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Dirección]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="113" y="84" width="223" height="12" uuid="5f2ea24c-0a6d-434e-858f-09dfe6c9f127"/>
+				<box leftPadding="0">
+					<topPen lineWidth="0.0"/>
+					<leftPen lineWidth="0.0"/>
+					<bottomPen lineWidth="0.0"/>
+					<rightPen lineWidth="0.0"/>
+				</box>
+				<textElement verticalAlignment="Middle">
+					<font size="9"/>
+				</textElement>
+				<textFieldExpression><![CDATA[": "+$P{solicitante}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="113" y="101" width="402" height="12" uuid="4a80663a-3f4a-49cd-a197-e2ac83e93451"/>
+				<box leftPadding="0">
+					<topPen lineWidth="0.0"/>
+					<leftPen lineWidth="0.0"/>
+					<bottomPen lineWidth="0.0"/>
+					<rightPen lineWidth="0.0"/>
+				</box>
+				<textElement verticalAlignment="Middle">
+					<font size="9"/>
+				</textElement>
+				<textFieldExpression><![CDATA[": "+$P{direccion_solicitante}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="348" y="84" width="81" height="12" uuid="e4253fd7-e977-408b-9fad-8ca83de28478"/>
+				<textElement>
+					<font size="9" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Num. Solicitud]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="429" y="84" width="86" height="12" uuid="a0919e50-d0c4-4a41-aefb-57391e034399"/>
+				<box leftPadding="0">
+					<topPen lineWidth="0.0"/>
+					<leftPen lineWidth="0.0"/>
+					<bottomPen lineWidth="0.0"/>
+					<rightPen lineWidth="0.0"/>
+				</box>
+				<textElement verticalAlignment="Middle">
+					<font size="9"/>
+				</textElement>
+				<textFieldExpression><![CDATA[": "+$P{num_solicitud}]]></textFieldExpression>
+			</textField>
+			<subreport>
+				<reportElement x="25" y="0" width="127" height="78" uuid="37800b11-3cd4-4275-959b-1c8f6965d168"/>
+				<subreportParameter name="SUBREPORT_DIR">
+					<subreportParameterExpression><![CDATA[$P{SUBREPORT_DIR}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="p_id_provincia">
+					<subreportParameterExpression><![CDATA[$P{v_id_provincia}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="p_id_distrito">
+					<subreportParameterExpression><![CDATA[$P{v_id_distrito}]]></subreportParameterExpression>
+				</subreportParameter>
+				<connectionExpression><![CDATA[$P{REPORT_CONNECTION}]]></connectionExpression>
+				<subreportExpression><![CDATA[$P{SUBREPORT_DIR} + "rep_logo_dir_ruc_localidad.jasper"]]></subreportExpression>
+			</subreport>
+			<textField>
+				<reportElement x="435" y="60" width="100" height="20" uuid="b265d496-c60c-47e2-9251-421ef2c139d5"/>
+				<textFieldExpression><![CDATA[$F{oficio_fecha_creacion}]]></textFieldExpression>
+			</textField>
+		</band>
+	</title>
+	<columnHeader>
+		<band height="19" splitType="Stretch">
+			<staticText>
+				<reportElement mode="Opaque" x="69" y="0" width="223" height="19" backcolor="#DCDCDC" uuid="89d22083-c3cf-421b-b7f7-a00cdc5f9738"/>
+				<box>
+					<topPen lineWidth="1.25"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font isBold="false"/>
+				</textElement>
+				<text><![CDATA[Servicio]]></text>
+			</staticText>
+			<staticText>
+				<reportElement mode="Opaque" x="459" y="0" width="76" height="19" backcolor="#DCDCDC" uuid="36415d0d-037d-469d-a889-c4a8b80d3dd9"/>
+				<box>
+					<topPen lineWidth="1.25"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="1.25"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8" isBold="false"/>
+				</textElement>
+				<text><![CDATA[Costo Total]]></text>
+			</staticText>
+			<staticText>
+				<reportElement mode="Opaque" x="401" y="0" width="58" height="19" backcolor="#DCDCDC" uuid="e956fb1c-ee3c-4c73-a3ce-80b7693827c0"/>
+				<box>
+					<topPen lineWidth="1.25"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8" isBold="false"/>
+				</textElement>
+				<text><![CDATA[Costo]]></text>
+			</staticText>
+			<staticText>
+				<reportElement mode="Opaque" x="354" y="0" width="47" height="19" backcolor="#DCDCDC" uuid="8ed38833-fab1-4461-a4da-882a98130f55"/>
+				<box>
+					<topPen lineWidth="1.25"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8" isBold="false"/>
+				</textElement>
+				<text><![CDATA[Cantidad]]></text>
+			</staticText>
+			<staticText>
+				<reportElement mode="Opaque" x="20" y="0" width="49" height="19" backcolor="#DCDCDC" uuid="e1c6fa97-1c48-4846-939f-f7e5eaa58c00"/>
+				<box>
+					<topPen lineWidth="1.25"/>
+					<leftPen lineWidth="1.25"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font isBold="false"/>
+				</textElement>
+				<text><![CDATA[Código]]></text>
+			</staticText>
+			<staticText>
+				<reportElement mode="Opaque" x="292" y="0" width="62" height="19" backcolor="#DCDCDC" uuid="cefa7321-1bf4-4b1b-a71f-ee777fc32053"/>
+				<box>
+					<topPen lineWidth="1.25"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8" isBold="false"/>
+				</textElement>
+				<text><![CDATA[Unidad Medida]]></text>
+			</staticText>
+		</band>
+	</columnHeader>
+	<detail>
+		<band height="14" splitType="Stretch">
+			<textField isStretchWithOverflow="true">
+				<reportElement stretchType="RelativeToBandHeight" x="69" y="0" width="223" height="14" uuid="c43bdc25-3ca0-45d1-8dd1-ea6d2ff7af77"/>
+				<box leftPadding="4">
+					<topPen lineWidth="0.0"/>
+					<leftPen lineWidth="0.0"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{servicio}]]></textFieldExpression>
+			</textField>
+			<textField isStretchWithOverflow="true" pattern="#,##0.00">
+				<reportElement stretchType="RelativeToBandHeight" x="459" y="0" width="76" height="14" uuid="e7819d47-a665-4b66-9204-c9ef9a130fa6"/>
+				<box rightPadding="5">
+					<topPen lineWidth="0.0"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="1.25"/>
+				</box>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{monto}]]></textFieldExpression>
+			</textField>
+			<textField isStretchWithOverflow="true" pattern="">
+				<reportElement stretchType="RelativeToBandHeight" x="401" y="0" width="58" height="14" uuid="29467b4f-166c-42ce-b601-46532581e231"/>
+				<box rightPadding="5">
+					<topPen lineWidth="0.0"/>
+					<leftPen lineWidth="0.0"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{monto_unit}]]></textFieldExpression>
+			</textField>
+			<textField isStretchWithOverflow="true" pattern="">
+				<reportElement stretchType="RelativeToBandHeight" x="354" y="0" width="47" height="14" uuid="887f1087-b37d-4a6b-84cb-2c53788a1b9c"/>
+				<box>
+					<topPen lineWidth="0.0"/>
+					<leftPen lineWidth="0.0"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{cantidad}]]></textFieldExpression>
+			</textField>
+			<textField isStretchWithOverflow="true" pattern="">
+				<reportElement stretchType="RelativeToBandHeight" x="20" y="0" width="49" height="14" uuid="b4ade25e-256a-447a-a847-e50359ee50de"/>
+				<box>
+					<topPen lineWidth="0.0"/>
+					<leftPen lineWidth="1.25"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{num_servicio}]]></textFieldExpression>
+			</textField>
+			<textField isStretchWithOverflow="true" pattern="">
+				<reportElement stretchType="RelativeToBandHeight" x="292" y="0" width="62" height="14" uuid="b90f6e6c-4603-4196-b4ae-4308272a15ab"/>
+				<box>
+					<topPen lineWidth="0.0"/>
+					<leftPen lineWidth="0.0"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{unidad_medidad}]]></textFieldExpression>
+			</textField>
+		</band>
+	</detail>
+	<columnFooter>
+		<band splitType="Stretch"/>
+	</columnFooter>
+	<summary>
+		<band height="89" splitType="Stretch">
+			<textField pattern="" isBlankWhenNull="true">
+				<reportElement x="459" y="14" width="75" height="14" uuid="11ec2ac4-6ebd-40a3-bfa9-54b339f6c8b0"/>
+				<box rightPadding="5"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font size="9" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{REPORT_SCRIPTLET}.convertir_Monedas($V{sum}.doubleValue())+" "]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="401" y="14" width="58" height="14" uuid="2534b75a-a2d9-446f-905b-b084b9dfaa55"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA["*TOTAL"]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="20" y="0" width="514" height="5" uuid="ee81d826-bfff-4bf2-b8d3-99dceaff6ce1"/>
+				<box>
+					<topPen lineWidth="1.25"/>
+				</box>
+				<text><![CDATA[]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="20" y="14" width="284" height="14" uuid="7075ab4a-3189-4cea-9223-ed9d20442eec"/>
+				<textElement verticalAlignment="Middle">
+					<font size="10" isBold="true"/>
+				</textElement>
+				<text><![CDATA[(*) Los Costos NO incluyen IGV]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="20" y="40" width="515" height="49" uuid="a584ee14-e9b7-4e5c-abb5-205410fae261"/>
+				<textElement textAlignment="Justified" verticalAlignment="Middle" markup="styled">
+					<font size="10" isBold="false"/>
+				</textElement>
+				<textFieldExpression><![CDATA["El presente presupuesto está sujeto a variación por incremento de precios que apruebe y disponga SUNASS."]]></textFieldExpression>
+			</textField>
+		</band>
+	</summary>
+</jasperReport>

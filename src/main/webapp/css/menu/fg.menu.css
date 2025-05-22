@@ -1,0 +1,114 @@
+/* Styles for jQuery myMenu widget
+Author:	Maggie Wachs, maggie@filamentgroup.com
+Date:		September 2008
+*/
+
+
+/* REQUIRED STYLES - the myMenus will only render correctly with these rules */
+
+.fg-myMenu-container { position: absolute; top:0; left:-999px; padding: .4em;  overflow: hidden; }
+.fg-myMenu-container.fg-myMenu-flyout { overflow: visible; }
+
+.fg-myMenu, .fg-myMenu ul { list-style-type:none; padding: 0; margin:0; }
+
+.fg-myMenu { position:relative; }
+.fg-myMenu-flyout .fg-myMenu { position:static; }
+
+.fg-myMenu ul { position:absolute; top:0; }
+.fg-myMenu ul ul { top:-1px; }
+
+.fg-myMenu-container.fg-myMenu-ipod .fg-myMenu-content,
+.fg-myMenu-container.fg-myMenu-ipod .fg-myMenu-content ul { background: none !important; }
+
+.fg-myMenu.fg-myMenu-scroll,
+.fg-myMenu ul.fg-myMenu-scroll { overflow: scroll;  overflow-x: hidden; }
+
+.fg-myMenu li { clear:both; float:left; width:100%; margin: 0; padding:0; border: 0; }
+.fg-myMenu li li { font-size:1em; } /* inner li font size must be reset so that they don't blow up */
+
+.fg-myMenu-flyout ul ul { padding: .4em; }
+.fg-myMenu-flyout li { position:relative; }
+
+.fg-myMenu-scroll { overflow: scroll; overflow-x: hidden; }
+
+.fg-myMenu-breadcrumb { margin: 0; padding: 0; }
+
+.fg-myMenu-footer {  margin-top: .4em; padding: .4em; }
+.fg-myMenu-header {  margin-bottom: .4em; padding: .4em; }
+
+.fg-myMenu-breadcrumb li { float: left; list-style: none; margin: 0; padding: 0 .2em; font-size: .9em; opacity: .7; }
+.fg-myMenu-breadcrumb li.fg-myMenu-prev-list,
+.fg-myMenu-breadcrumb li.fg-myMenu-current-crumb { clear: left; float: none; opacity: 1; }
+.fg-myMenu-breadcrumb li.fg-myMenu-current-crumb { padding-top: .2em; }
+
+.fg-myMenu-breadcrumb a,
+.fg-myMenu-breadcrumb span { float: left; }
+
+.fg-myMenu-footer a:link,
+.fg-myMenu-footer a:visited { float:left; width:100%; text-decoration: none; }
+.fg-myMenu-footer a:hover,
+.fg-myMenu-footer a:active {  }
+
+.fg-myMenu-footer a span { float:left; cursor: pointer; }
+
+.fg-myMenu-breadcrumb .fg-myMenu-prev-list a:link,
+.fg-myMenu-breadcrumb .fg-myMenu-prev-list a:visited,
+.fg-myMenu-breadcrumb .fg-myMenu-prev-list a:hover,
+.fg-myMenu-breadcrumb .fg-myMenu-prev-list a:active { background-image: none; text-decoration:none; }
+
+.fg-myMenu-breadcrumb .fg-myMenu-prev-list a { float: left; padding-right: .4em; }
+.fg-myMenu-breadcrumb .fg-myMenu-prev-list a .ui-icon { float: left; }
+
+.fg-myMenu-breadcrumb .fg-myMenu-current-crumb a:link,
+.fg-myMenu-breadcrumb .fg-myMenu-current-crumb a:visited,
+.fg-myMenu-breadcrumb .fg-myMenu-current-crumb a:hover,
+.fg-myMenu-breadcrumb .fg-myMenu-current-crumb a:active { display:block; background-image:none; font-size:1.3em; text-decoration:none; }
+
+
+
+/* REQUIRED LINK STYLES: links are "display:block" by default; if the myMenu options are split into
+	selectable node links and 'next' links, the script floats the node links left and floats the 'next' links to the right	*/
+
+.fg-myMenu a:link,
+.fg-myMenu a:visited,
+.fg-myMenu a:hover,
+.fg-myMenu a:active { float:left; width:92%; padding:.3em 3%; text-decoration:none; outline: 0 !important; }
+
+.fg-myMenu a { border: 1px dashed transparent; }
+
+.fg-myMenu a.ui-state-default:link,
+.fg-myMenu a.ui-state-default:visited,
+.fg-myMenu a.ui-state-default:hover,
+.fg-myMenu a.ui-state-default:active,
+.fg-myMenu a.ui-state-hover:link,
+.fg-myMenu a.ui-state-hover:visited,
+.fg-myMenu a.ui-state-hover:hover,
+.fg-myMenu a.ui-state-hover:active,
+ .fg-myMenu a.ui-state-active:link,
+ .fg-myMenu a.ui-state-active:visited,
+ .fg-myMenu a.ui-state-active:hover,
+.fg-myMenu a.ui-state-active:active { border-style: solid; font-weight: normal; }
+
+.fg-myMenu a span { display:block; cursor:pointer; }
+
+
+ /* SUGGESTED STYLES - for use with jQuery UI Themeroller CSS */
+
+.fg-myMenu-indicator span { float:left; }
+.fg-myMenu-indicator span.ui-icon { float:right; }
+
+.fg-myMenu-content.ui-widget-content,
+.fg-myMenu-content ul.ui-widget-content { border:0; }
+
+
+/* ICONS AND DIVIDERS */
+
+.fg-myMenu.fg-myMenu-has-icons a:link,
+.fg-myMenu.fg-myMenu-has-icons a:visited,
+.fg-myMenu.fg-myMenu-has-icons a:hover,
+.fg-myMenu.fg-myMenu-has-icons a:active { padding-left:20px; }
+
+.fg-myMenu .horizontal-divider hr, .fg-myMenu .horizontal-divider span { padding:0; margin:5px .6em; }
+.fg-myMenu .horizontal-divider hr { border:0; height:1px; }
+.fg-myMenu .horizontal-divider span { font-size:.9em; text-transform: uppercase; padding-left:.2em; }
+

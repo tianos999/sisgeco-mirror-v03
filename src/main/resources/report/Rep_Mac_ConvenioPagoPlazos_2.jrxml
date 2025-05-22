@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="report name" pageWidth="595" pageHeight="842" columnWidth="535" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20">
+	<property name="ireport.zoom" value="1.5"/>
+	<property name="ireport.x" value="0"/>
+	<property name="ireport.y" value="96"/>
+	<parameter name="nomb_usuario" class="java.lang.String"/>
+	<parameter name="codi_cliente" class="java.lang.String"/>
+	<parameter name="nombre_fecha" class="java.lang.String"/>
+	<parameter name="dni_operador" class="java.lang.String">
+		<defaultValueExpression><![CDATA[]]></defaultValueExpression>
+	</parameter>
+	<parameter name="nombre_operador" class="java.lang.String">
+		<defaultValueExpression><![CDATA[]]></defaultValueExpression>
+	</parameter>
+	<parameter name="desc_localidad" class="java.lang.String">
+		<defaultValueExpression><![CDATA[]]></defaultValueExpression>
+	</parameter>
+	<queryString>
+		<![CDATA[select * from tb_distrito limit 1;]]>
+	</queryString>
+	<field name="id_provincia" class="java.lang.Integer"/>
+	<field name="id_distrito" class="java.lang.Integer"/>
+	<field name="descripcion_distrito" class="java.lang.String"/>
+	<background>
+		<band splitType="Stretch"/>
+	</background>
+	<title>
+		<band splitType="Stretch"/>
+	</title>
+	<pageHeader>
+		<band splitType="Stretch"/>
+	</pageHeader>
+	<columnHeader>
+		<band splitType="Stretch"/>
+	</columnHeader>
+	<detail>
+		<band height="802" splitType="Stretch">
+			<staticText>
+				<reportElement x="11" y="22" width="544" height="50"/>
+				<textElement textAlignment="Justified" lineSpacing="Single" markup="html">
+					<font fontName="SansSerif" size="10"/>
+				</textElement>
+				<text><![CDATA[<b>COMPETENCIA TERRITORIAL</b><br>
+<b>DÉCIMO SEGUNDA.-</b> Para efectos de cualquier controversia que se origine en la celebraci&oacute;n y ejecuci&oacute;n del presente convenio, las partes acuerdan someten expresamente a la competencia territorial de la Jurisdicci&oacute;n respectiva.]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="11" y="89" width="544" height="42"/>
+				<textElement textAlignment="Justified" lineSpacing="Single" markup="html">
+					<font fontName="SansSerif"/>
+				</textElement>
+				<textFieldExpression class="java.lang.String"><![CDATA["Firmado ambas partes en se&ntilde;al de conocimiento y conformidad con lo estipulado en el presente Convenio en "+$P{desc_localidad}+" a los "+$P{nombre_fecha}+"."]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="11" y="254" width="121" height="28"/>
+				<box>
+					<topPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="SansSerif" isBold="false"/>
+				</textElement>
+				<text><![CDATA[E.P.S. GRAU S.A.
+RUC N°  20102762925
+]]></text>
+			</staticText>
+			<rectangle>
+				<reportElement x="440" y="190" width="85" height="92"/>
+			</rectangle>
+			<staticText>
+				<reportElement x="440" y="282" width="85" height="19"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="SansSerif" isBold="false"/>
+				</textElement>
+				<text><![CDATA[Huella Digital]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="176" y="254" width="212" height="28"/>
+				<box>
+					<topPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="SansSerif"/>
+				</textElement>
+				<textFieldExpression class="java.lang.String"><![CDATA["Sr(a): "+$P{nomb_usuario}+"\n"+
+"DNI/RUC N° "+$P{codi_cliente}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="0" y="318" width="555" height="20"/>
+				<textElement verticalAlignment="Middle">
+					<font size="6" isBold="true"/>
+				</textElement>
+				<textFieldExpression class="java.lang.String"><![CDATA["Operador: "+$P{dni_operador}+" - "+$P{nombre_operador}]]></textFieldExpression>
+			</textField>
+		</band>
+	</detail>
+	<columnFooter>
+		<band splitType="Stretch"/>
+	</columnFooter>
+	<pageFooter>
+		<band splitType="Stretch"/>
+	</pageFooter>
+	<summary>
+		<band splitType="Stretch"/>
+	</summary>
+</jasperReport>

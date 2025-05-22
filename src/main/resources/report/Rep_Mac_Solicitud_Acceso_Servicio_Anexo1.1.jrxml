@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="Rep_Mac_Solicitud_Acceso_Servicio_Anexo1.1" pageWidth="555" pageHeight="802" columnWidth="555" leftMargin="0" rightMargin="0" topMargin="0" bottomMargin="0" uuid="542644c7-8498-4cf6-b282-d3a49c8f0994">
+	<property name="ireport.zoom" value="1.0"/>
+	<property name="ireport.x" value="0"/>
+	<property name="ireport.y" value="0"/>
+	<parameter name="SUBREPORT_DIR" class="java.lang.String"/>
+	<queryString language="SQL">
+		<![CDATA[select 1]]>
+	</queryString>
+	<background>
+		<band splitType="Stretch"/>
+	</background>
+	<title>
+		<band height="470">
+			<textField>
+				<reportElement positionType="Float" stretchType="RelativeToBandHeight" x="0" y="43" width="555" height="406" uuid="42f4d0d6-d915-4ef0-9827-5b1e76afba33"/>
+				<textElement textAlignment="Justified" markup="html">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA["&nbsp;&nbsp;&nbsp;&nbsp;<b>Paita</b>"+
+"<ul>"+
+"<li>Paita: S/ 164.68 (x m2) 3.58% UIT (para roturas mayores 10 m2)</li>"+
+"<li>El Arenal: S/39.88</li>"+
+"<li>Tamarindo: Supervisión de Obra: 1.5% del valor de Obra, Ocupación de la vía Pública 0.8% del valor de Obra.</li>"+
+"<li>Amotape: Rotura y Reposición de pista de concreto: S/350.00 (Fc= 210 Kg/cm2, e = 20 cm.)<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Rotura y Reposición de pista de concreto: S/250.00 (Fc= 140 Kg/cm2, e = 10 cm.).</li>"+
+"</ul><br>"+
+
+"&nbsp;&nbsp;&nbsp;&nbsp;<b>Chulucanas</b>"+
+"<ul>"+
+"<li>Municipalidad provincial: S/. 21.70</li>"+
+"<li>Municipalidad distrital: S/. 0.00</li>"+
+"</ul><br>"+
+
+"&nbsp;&nbsp;&nbsp;&nbsp;<b>Talara</b>"+
+"<ul>"+
+"<li>Municipalidad de Talara:  S/37.80</li>"+
+"<li>Municipalidad de Negritos: 0.00</li>"+
+"<li>Municipalidad El Alto:</li>"+
+"<ul style="+"list-style-type:circle"+">"+
+"<li>Rotura en Afirmado:12.50</li>"+
+"<li>Rotura en Asfalto:16.80</li>"+
+"<li>Rotura en Concreto Armado:23.00</li>"+
+"</ul>"+
+"<li>Municipalidad Los Órganos: </li>"+
+"<ul>"+
+"<li>Rotura en Asfalto:109.34</li>"+
+"<li>Rotura en Vereda:40.39</li>"+
+"</ul>"+
+"<li>Municipalidad de Mancora: 257.14</li>"+
+"</ul><br>"+
+"4.De acuerdo al Reglamento de Calidad de la Prestación de Servicios de Saneamiento, aprobado mediante Resolución de Consejo directivo N° 011-2007-SUNASS-CD, El predio debe contar obligatoriamente con al menos un punto de agua al interior de la misma, que será verificado por la EPS GRAU S.A. Este es requisito obligatorio e indispensable para la ejecución de la conexión."]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="147" y="10" width="220" height="20" uuid="ba2ed804-0956-46f9-8154-975f2c6def1c"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[INFORMACIÓN AL CLIENTE]]></text>
+			</staticText>
+			<image>
+				<reportElement x="0" y="0" width="59" height="33" uuid="dde06bcb-13e3-4b32-acb6-ff1a4b7531d8"/>
+				<imageExpression><![CDATA[$P{SUBREPORT_DIR}+"logoeps.jpg"]]></imageExpression>
+			</image>
+		</band>
+	</title>
+</jasperReport>

@@ -1,0 +1,241 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xmlns:p="http://www.springframework.org/schema/p"
+       xmlns:aop="http://www.springframework.org/schema/aop"
+       xmlns:tx="http://www.springframework.org/schema/tx"
+       xmlns:context="http://www.springframework.org/schema/context"
+       xmlns:mvc="http://www.springframework.org/schema/mvc"
+       xsi:schemaLocation="http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans-3.0.xsd
+       http://www.springframework.org/schema/aop http://www.springframework.org/schema/aop/spring-aop-3.0.xsd
+       http://www.springframework.org/schema/tx http://www.springframework.org/schema/tx/spring-tx-3.0.xsd
+       http://www.springframework.org/schema/mvc http://www.springframework.org/schema/mvc/spring-mvc-3.0.xsd
+       http://www.springframework.org/schema/context http://www.springframework.org/schema/context/spring-context-3.0.xsd">
+
+       
+    <!--PARA USAR JACKSON Y USARA @REQUESTBODY, VERIFICAR AL LOGUEARSE-->
+    <!--<mvc:annotation-driven />--> 
+    <context:annotation-config/>
+    <context:component-scan base-package="seguridad.servicios, servicio, reportes.dao" />
+    <bean class="org.springframework.web.context.support.ServletContextPropertyPlaceholderConfigurer"></bean>
+    <bean id="controladoresAnotados" class="controlador.ControladorControlMedidores"
+    p:gestionDelegate-ref="miGestionDelegate"
+    p:servicioListas1-ref="myServicioListas" 
+    p:servicioParametros-ref="myServicioParametros"
+    p:servicioListasFiltrarZonal-ref="myServicioFiltrarListas"
+    p:servicioDescObjetoTipo-ref="myServicioDescObjetoTipo"
+    p:delegateMedicion-ref="myDelegateMedicion"
+    p:delegateCatastro-ref="myDelegateCatastro"
+    p:filtroListas-ref="myFiltro"
+    p:serviciosGenerales-ref = "myServiciosGenerales"
+    >
+        <property name="directorio_tmp" value="#{propsubida.carpeta_tmp}" />
+    </bean>
+    
+    <bean id="controladorReportes" class="controlador.ControladorReportes" 
+        p:servicioParametros-ref="myServicioParametros"/>
+    <bean id="controladorLibre" class="controlador.ControladorLibre" />
+    <bean id="controladorCalidad" class="controlador.ControladorCalidad" />
+    <bean id="controladorFacturacionElectronica" class="controlador.ControladorFacturacionElectronica"
+        p:delegateCM-ref="miGestionDelegate"
+        p:servicioParametros-ref="myServicioParametros"
+        >
+        <property name="ruta_OSE" value="#{credenciales_OSE.RUTA_OSE}" />
+        <property name="token_OSE" value="#{credenciales_OSE.TOKEN_OSE}" />
+    </bean>
+    <bean id="controladorVisorPDF" class="controlador.ControladorVisorPDF" />
+    <bean id="controladorVMA" class="controlador.ControladorVMA"
+        p:delegateCatastro-ref="myDelegateCatastro"
+        p:delegateRecaudacion-ref="myDelegateRecaudacion"
+        p:delegateVMA-ref="myDelegateVMA"
+        p:delegateCAS-ref="myDelegateCAS"
+        p:delegateMedicion-ref="myDelegateMedicion"
+    />
+    <bean id="controladorEcoeficiencia" class="controlador.ControladorEcoeficiencia"
+        p:delegateEcoeficiencia-ref="myDelegateEcoeficiencia"
+    />
+    <bean id="miControlSeguridad" class="controlador.ControladorSeguridad"
+   p:gestionDelegate-ref="miGestionDelegateSisgecoSeguridad"
+   p:myServicioListas-ref="myServicioListas" 
+   />
+
+    <bean id="miControladorCatastro" class="controlador.ControladorCatastro"
+   p:delegateCatastro-ref="myDelegateCatastro"
+   p:servicioListas1-ref="myServicioListas" 
+   p:delegateCM-ref="miGestionDelegate"
+   p:origenDocAdjuntos="#{propsubida.directorio}" 
+   p:servicioDescObjetoTipo-ref="myServicioDescObjetoTipo"
+   p:delegateMAC-ref="myDelegateMAC"
+   p:delegateMedicion-ref="myDelegateMedicion"
+   p:servicioFiltroListas-ref="myFiltro"
+   p:delegateRecaudacion-ref="myDelegateRecaudacion"
+   p:servicioParametros-ref="myServicioParametros"
+   />
+   
+    <bean id="miControladorMedicion" class="controlador.ControladorMedicion"
+   p:delegateMedicion-ref="myDelegateMedicion"
+   p:delegateCatastro-ref="myDelegateCatastro"
+   p:servicioListas-ref="myServicioListas" 
+   p:delegateFacturacion-ref="miDelegateFacturacion" 
+   p:delegateCM-ref="miGestionDelegate"
+   p:procesosComerciales-ref="myProcesosComerciales"
+   >
+        <property name="directorio_tmp" value="#{propsubida.carpeta_tmp}" />
+    </bean>
+   
+    <bean id="miControladorFacturacion" class="controlador.ControladorFacturacion"
+   p:delegateMedicion-ref="myDelegateMedicion"
+   p:delegateCatastro-ref="myDelegateCatastro"
+   p:servicioListas-ref="myServicioListas" 
+   p:servicioFiltroListas-ref="myFiltro"
+   p:servicioDescObjetoTipo-ref="myServicioDescObjetoTipo"
+   p:delegateCM-ref="miGestionDelegate"
+   p:delegateFacturacion-ref="miDelegateFacturacion" 
+   p:procesosComerciales-ref="myProcesosComerciales"
+   >
+        <property name="dir_recibo" value="#{propsubida.dir_sqlite}" />
+    </bean>
+   
+    <bean id="miControladorCAS" class="controlador.ControladorCAS"
+      p:delegateCAS-ref="myDelegateCAS"
+      p:delegateControlMedidores-ref="miGestionDelegate"
+      p:servicioListas1-ref="myServicioListas"
+      p:delegateCatastro-ref="myDelegateCatastro"
+      p:delegateMedicion-ref="myDelegateMedicion"
+    >
+        <property name="directorio_tmp" value="#{propsubida.carpeta_tmp}" />
+    </bean>
+    <bean id="miControladorCobranza" class="controlador.ControladorCobranza"
+      p:delegateCobranza-ref="delegateCobranza"
+      p:delegateCM-ref="miGestionDelegate"
+      p:delegateRecaudacion-ref="myDelegateRecaudacion"
+      p:delegateMAC-ref="myDelegateMAC"
+      p:delegateFacturacion-ref="miDelegateFacturacion" 
+      p:delegateService-ref="serviceDelegate"
+      p:delegateCatastro-ref="myDelegateCatastro" 
+      p:delegateCAS-ref="myDelegateCAS"
+   >
+        <property name="directorio_tmp" value="#{propsubida.carpeta_tmp}" />
+    </bean>
+    <bean id="miControladorEstadistico" class="controlador.ControladorEstadistico"
+     p:myListas-ref="listas" 
+    p:delegateCM-ref="miGestionDelegate"
+    p:delegateGerencial-ref="myDelegateGerencial"
+   />
+   
+    <bean id="miControladorMAC" class="controlador.ControladorMAC"
+   p:delegateMAC-ref="myDelegateMAC"
+   p:servicioListas-ref="myServicioListas"
+   p:servicioFiltroListas-ref="myFiltro"
+   p:delegateCM-ref="miGestionDelegate"
+   p:servicioParametros-ref="myServicioParametros"
+   p:delegateCatastro-ref="myDelegateCatastro"
+   p:delegateRecaudacion-ref="myDelegateRecaudacion"
+   p:delegateMedicion-ref="myDelegateMedicion"
+   />
+    
+   <bean id="miControladorGisteco" class="controlador.ControladorGisteco"
+          p:delegateCM-ref="miGestionDelegate"
+          p:delegateGis-ref="myDelegateGisteco"
+   />
+  
+    <bean id="miControladorREC" class="controlador.ControladorRecaudacion" 
+    p:delegateRecaudacion-ref="myDelegateRecaudacion"
+    p:delegateCatastro-ref="myDelegateCatastro"
+    p:delegateMac-ref="myDelegateMAC"
+    p:gestionDelegate-ref="miGestionDelegate"
+    />
+    
+    <bean id="miControladorAlertas" class="controlador.ControladorAlertas" 
+        p:myGestionDelegate-ref="miGestionDelegateSisgecoSeguridad"
+        p:administrarAlertas-ref="myAdministrarAlertasDAO"
+        p:lectorMensajesWS-ref="mensajeroThread"
+    />
+    <bean id="miControladorContabilidad" class="controlador.ControladorContabilidad"
+          p:delegateCM-ref="miGestionDelegate">
+        <property name="directorio_tmp" value="#{propsubida.carpeta_tmp}" />
+    </bean>
+    
+    <bean id = "miControladorSisgecoSeguridad" class = "sisgeco.seguridad.controlador.ControladorSeguridad"  p:mygestionDelegate-ref="miGestionDelegateSisgecoSeguridad"/>     
+    <bean id="controladorTesoreria" class="controlador.ControladorTesoreria" />      
+    
+    <bean id="miControladorServicioWeb" class="controlador.ControladorServicioWeb"></bean>            
+    
+    <bean id="miControladorOTASS" class="controlador.ControladorOTASS"></bean>    
+    
+    <bean id="urlMapping" class="org.springframework.web.servlet.handler.SimpleUrlHandlerMapping">
+        <property name="mappings">
+            <props>
+                <prop key="sistemaComercial.htm">controladorFlujo</prop>
+                <prop key="filtronavegador.htm">urlHTML2JSP</prop>
+                <prop key="impresorapdf.htm">urlHTML2JSP</prop>
+            </props>
+        </property>
+        <property name="order" value="100" />
+    </bean>
+    
+    <!--============== RESOLUTORES DE VISTAS-->
+    <!-- SPRING MVC -->
+    <bean class="org.springframework.web.servlet.view.InternalResourceViewResolver">
+        <property name="viewClass" value="org.springframework.web.servlet.view.JstlView"/>
+        <property name="prefix" value="/WEB-INF/jsp/"/>
+        <property name="suffix" value=".jsp"/>
+        <property name="order" value="20" />
+    </bean>
+        
+    <bean class="org.springframework.web.servlet.mvc.annotation.DefaultAnnotationHandlerMapping">
+        <property name="order" value="0" />
+    </bean>
+    <bean id="urlHTML2JSP" class="org.springframework.web.servlet.mvc.UrlFilenameViewController" />
+    <bean id="messageSource" class="org.springframework.context.support.ResourceBundleMessageSource">
+        <property name="basename">
+       <!--     <value>resources.messages_en</value>-->
+            <value>resources.messages_es</value>
+        </property>
+    </bean>
+    <bean id="multipartResolver" class="org.springframework.web.multipart.commons.CommonsMultipartResolver"/>        
+    <!--==============-->   
+    
+<!--    <context:property-placeholder location="classpath:config/mail.properties" />
+    
+    <bean id="mailSender" class="org.springframework.mail.javamail.JavaMailSenderImpl">
+        <property name="host">
+            <value>${mail.host}</value>
+        </property>
+        <property name="port">
+            <value>${mail.port}</value>
+        </property>
+        <property name="username">
+            <value>${mail.user}</value>
+        </property>
+        <property name="password">
+            <value>${mail.password}</value>
+        </property>
+        <property name="javaMailProperties">
+            <props>
+                <prop key="mail.smtp.auth">true</prop>
+                <prop key="mail.transport.protocol">smtp</prop>
+               <prop key="mail.smtp.starttls.enable">true</prop>
+            </props>
+        </property>
+    </bean>
+	
+    <bean id="mail" class="servicio.ServicioMail">
+        <property name="mailSender" ref="mailSender" />
+        <property name="simpleMailMessage" ref="customeMailMessage" />
+    </bean>
+	
+    <bean id="customeMailMessage" class="org.springframework.mail.SimpleMailMessage">
+        <property name="from" value="proyecto.comercial@epsgrau.com.pe" />
+        <property name="subject" value="Recuperar Contraseña" />
+        <property name="text">
+            <value>
+			<![CDATA[
+				El Usuario  %s 
+
+                                %s
+                        ]]>
+            </value>
+        </property>
+    </bean>   -->    
+</beans>

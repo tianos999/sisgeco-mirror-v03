@@ -1,0 +1,369 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="null" pageWidth="595" pageHeight="842" whenNoDataType="AllSectionsNoDetail" columnWidth="555" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="9d80b76d-7e2e-4808-a4b3-81ec0b84d04a">
+	<property name="ireport.zoom" value="1.2396694214876032"/>
+	<property name="ireport.x" value="0"/>
+	<property name="ireport.y" value="24"/>
+	<parameter name="SUBREPORT_DIR" class="java.lang.String"/>
+	<parameter name="duplicado" class="java.lang.Boolean">
+		<defaultValueExpression><![CDATA[false]]></defaultValueExpression>
+	</parameter>
+	<parameter name="num_oficio" class="java.lang.Long"/>
+	<parameter name="anio" class="java.lang.Integer"/>
+	<parameter name="flagTieneServicioRoturaPavimento" class="java.lang.Boolean"/>
+	<parameter name="id_provincia" class="java.lang.Integer">
+		<defaultValueExpression><![CDATA[]]></defaultValueExpression>
+	</parameter>
+	<parameter name="id_distrito" class="java.lang.Integer">
+		<defaultValueExpression><![CDATA[]]></defaultValueExpression>
+	</parameter>
+	<parameter name="flagAdjuntaModeloContrato" class="java.lang.Boolean">
+		<defaultValueExpression><![CDATA[]]></defaultValueExpression>
+	</parameter>
+	<parameter name="flagAdjuntaPresupuestoCoagua" class="java.lang.Boolean">
+		<defaultValueExpression><![CDATA[]]></defaultValueExpression>
+	</parameter>
+	<parameter name="flagAdjuntaPrespuestoCodesa" class="java.lang.Boolean">
+		<defaultValueExpression><![CDATA[]]></defaultValueExpression>
+	</parameter>
+	<parameter name="flagAdjuntaSolRotPavimento" class="java.lang.Boolean">
+		<defaultValueExpression><![CDATA[]]></defaultValueExpression>
+	</parameter>
+	<parameter name="fechaNorma" class="java.util.Date">
+		<defaultValueExpression><![CDATA[]]></defaultValueExpression>
+	</parameter>
+	<parameter name="mensaje" class="java.lang.String"/>
+	<parameter name="firma_jefa_facturacion" class="java.lang.String"/>
+	<parameter name="firma_especialista_catastro" class="java.lang.String"/>
+	<queryString>
+		<![CDATA[select * from sp_mac_rep_oficio_rep($P{num_oficio},$P{anio})]]>
+	</queryString>
+	<field name="num_oficio" class="java.lang.String"/>
+	<field name="oficio_anio_r" class="java.lang.Integer"/>
+	<field name="oficio_fecha_creacion" class="java.sql.Date"/>
+	<field name="num_solic" class="java.lang.Long"/>
+	<field name="asunto" class="java.lang.String"/>
+	<field name="area" class="java.lang.String"/>
+	<field name="nombre" class="java.lang.String"/>
+	<field name="direcc" class="java.lang.String"/>
+	<field name="observ" class="java.lang.String"/>
+	<field name="fact_agua" class="java.lang.Boolean"/>
+	<field name="fact_desa" class="java.lang.Boolean"/>
+	<field name="tipo_serv" class="java.lang.Integer"/>
+	<field name="localidad" class="java.lang.String"/>
+	<field name="coagua_diametro" class="java.lang.String"/>
+	<field name="coagua_presion_agua" class="java.lang.Double">
+		<fieldDescription><![CDATA[Contiene la medida de la presion de agua, que se garantiza, debe estar expresado en metros por columna de agua (mca)]]></fieldDescription>
+	</field>
+	<field name="continuidad_servicio_agua" class="java.lang.Integer"/>
+	<field name="coagua_diametro_red" class="java.lang.String"/>
+	<field name="coagua_longitud" class="java.lang.Double">
+		<fieldDescription><![CDATA[Describe la longitud de la conexion de agua desde la red principal hasta el predio, debe estar expresada en metros lineales (mL)]]></fieldDescription>
+	</field>
+	<field name="coagua_profundidad" class="java.lang.Double">
+		<fieldDescription><![CDATA[Describe la maxima profundidad de la conexion de agua desde la red principal hasta el predio, debe estar expresada en metros lineales (mL)]]></fieldDescription>
+	</field>
+	<field name="codesa_diametro" class="java.lang.String"/>
+	<field name="codesa_diametro_red" class="java.lang.String"/>
+	<field name="codesa_longitud" class="java.lang.Double">
+		<fieldDescription><![CDATA[Describe la longitud de la conexion de desague desde la red principal hasta el predio, debe estar expresada en metros lineales (mL)]]></fieldDescription>
+	</field>
+	<field name="codesa_profundidad" class="java.lang.Double">
+		<fieldDescription><![CDATA[Describe la maxima profundidad de la conexion de desague desde la red principal hasta el predio, debe estar expresada en metros lineales (mL)]]></fieldDescription>
+	</field>
+	<field name="abreviatura_zonal" class="java.lang.String"/>
+	<field name="flag_datos_gis" class="java.lang.Boolean"/>
+	<field name="flag_servidumbre" class="java.lang.Boolean"/>
+	<field name="flag_ampliacion_infraestructura" class="java.lang.Boolean"/>
+	<variable name="decision" class="java.lang.String">
+		<variableExpression><![CDATA[(($F{tipo_serv}==1)?(
+    ($F{fact_agua}?"la conexion de agua es factible":"la conexion de agua no es factible ")+
+    ($F{fact_desa}?" y la conexion de desague es factible":" y la conexion de desague no es factible ")
+    ):(
+($F{tipo_serv}==2)?(
+    (($F{fact_agua})?"la conexion de agua es factible":"la conexion de agua no es factible ")
+):( ($F{fact_desa})?"la conexion de desague es factible":"la conexion de desague no es factible ")
+))]]></variableExpression>
+	</variable>
+	<variable name="variable1" class="java.lang.String">
+		<variableExpression><![CDATA["AAAAA"]]></variableExpression>
+	</variable>
+	<background>
+		<band splitType="Stretch"/>
+	</background>
+	<title>
+		<band height="190" splitType="Stretch">
+			<textField>
+				<reportElement x="143" y="15" width="276" height="20" uuid="1d5d7fde-2131-4fb7-a0cc-8bea8e32032b"/>
+				<textElement textAlignment="Center">
+					<font size="14" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{duplicado}?"DUPLICADO":""]]></textFieldExpression>
+			</textField>
+			<subreport>
+				<reportElement x="20" y="0" width="71" height="52" uuid="b68df299-f9f2-4120-9037-2d192fe85143"/>
+				<subreportParameter name="SUBREPORT_DIR">
+					<subreportParameterExpression><![CDATA[$P{SUBREPORT_DIR}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="p_id_provincia">
+					<subreportParameterExpression><![CDATA[$P{id_provincia}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="p_id_distrito">
+					<subreportParameterExpression><![CDATA[$P{id_distrito}]]></subreportParameterExpression>
+				</subreportParameter>
+				<connectionExpression><![CDATA[$P{REPORT_CONNECTION}]]></connectionExpression>
+				<subreportExpression><![CDATA[$P{SUBREPORT_DIR} + "rep_logo_dir_ruc_localidad.jasper"]]></subreportExpression>
+			</subreport>
+			<staticText>
+				<reportElement x="22" y="99" width="91" height="12" uuid="5f5a4fc4-4f88-45d3-80fc-f08329f92ecc"/>
+				<textElement>
+					<font size="9" isBold="true"/>
+				</textElement>
+				<text><![CDATA[SEÑOR(A)]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="22" y="129" width="89" height="20" uuid="1e33dd74-5e23-4d9f-965d-e03f2520981b"/>
+				<textElement>
+					<font size="10" isBold="true"/>
+				</textElement>
+				<text><![CDATA[ASUNTO         ]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="22" y="79" width="516" height="15" uuid="c684d655-564d-4d69-9f4c-75c6da32b274"/>
+				<textElement>
+					<font size="10" isBold="true" isUnderline="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA["OFICIO Nº "+$F{num_oficio}.toString()+"-"+$F{oficio_anio_r}.toString()+"-EPS GRAU S.A.-JEFPAC-CC-J"+$F{abreviatura_zonal}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="123" y="99" width="416" height="12" uuid="df6c6685-bdec-4e70-b6f1-57987ec3c0b0"/>
+				<textElement textAlignment="Justified" verticalAlignment="Middle">
+					<font size="9" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{nombre}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="123" y="111" width="416" height="13" uuid="bc706e12-e2b6-4802-91c4-f06ba0f59cf5"/>
+				<textElement textAlignment="Justified" verticalAlignment="Middle">
+					<font size="9" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{direcc}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="123" y="129" width="416" height="20" uuid="9198d18c-bff5-4e2a-9576-dfaa172e5a18"/>
+				<textElement markup="html">
+					<font size="9" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{asunto}.toUpperCase()]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="112" y="99" width="10" height="12" uuid="454fb23f-ef2e-42e1-995d-1aab35d769d6"/>
+				<textElement textAlignment="Center">
+					<font size="9" isBold="true"/>
+				</textElement>
+				<text><![CDATA[:]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="112" y="129" width="10" height="20" uuid="319c215a-ec0e-4612-87c1-361ab64bb4f8"/>
+				<textElement textAlignment="Center">
+					<font size="10" isBold="true"/>
+				</textElement>
+				<text><![CDATA[:]]></text>
+			</staticText>
+			<textField>
+				<reportElement mode="Transparent" x="22" y="62" width="517" height="17" forecolor="#000000" backcolor="#FFFFFF" uuid="5861d514-a9dc-4c83-a6ac-96e7ec3f14e5"/>
+				<textElement textAlignment="Left" verticalAlignment="Middle" rotation="None" markup="none">
+					<font fontName="SansSerif" size="10" isBold="true" isItalic="false" isUnderline="false" isStrikeThrough="false" pdfFontName="Helvetica" pdfEncoding="Cp1252" isPdfEmbedded="false"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{localidad}+", "+new SimpleDateFormat("dd 'de' MMMM 'de' yyyy",new Locale("ES")).format($F{oficio_fecha_creacion}).toString()]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="22" y="153" width="89" height="20" uuid="bbec37da-8cf0-4110-8e98-55d6c6ebec65"/>
+				<textElement>
+					<font size="10" isBold="true"/>
+				</textElement>
+				<text><![CDATA[REF. SOLICITUD]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="123" y="153" width="152" height="20" uuid="2e5c5044-9f2d-449c-b86f-863199f066aa"/>
+				<textElement>
+					<font size="10" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{num_solic}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="112" y="153" width="10" height="20" uuid="3d57b99b-9556-4bef-a648-718404444425"/>
+				<textElement textAlignment="Center" verticalAlignment="Top">
+					<font size="10" isBold="true"/>
+				</textElement>
+				<text><![CDATA[:]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="20" y="173" width="515" height="13" uuid="6af85d4f-a67c-4e32-b679-f26fadd1ec06"/>
+				<textElement textAlignment="Justified" markup="html">
+					<font size="9"/>
+				</textElement>
+				<textFieldExpression><![CDATA["&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Tengo a bien dirigirme a usted, para indicarle que la parte operacional determina que:<br>"]]></textFieldExpression>
+			</textField>
+			<textField isStretchWithOverflow="true">
+				<reportElement x="91" y="186" width="447" height="4" uuid="9b8dd7ff-9085-4542-8396-94127dd5d20a"/>
+				<textElement verticalAlignment="Top" markup="styled">
+					<font size="9"/>
+					<paragraph lineSpacing="1_1_2"/>
+				</textElement>
+				<textFieldExpression><![CDATA[($F{fact_agua}?"<style isBold=\"true\">La conexión de agua es factible para su ejecución,</style> bajo las siguientes condiciones: \n"
+                +"      - Diámetro de Conexión Domiciliaria     : "+$F{coagua_diametro}
+                +"\n      - Diámetro de Red                                 : "+$F{coagua_diametro_red}
+                +"\n      - Longitud a la Red                                : "+$F{coagua_longitud}+" m"
+                +"\n      - Profundidad                                         : "+$F{coagua_profundidad}+" m"
+                +"\n      - Presión de Agua                                  : "+$F{coagua_presion_agua}+" m.c.a."
+                +"\n      - Continuidad del Servicio                      : "+$F{continuidad_servicio_agua}+" Hrs.\n"
+                :($F{tipo_serv}!=3?"<style isBold=\"true\">La conexión de agua no es factible para su ejecución.\n </style>":""))+
+($F{fact_desa}?"<style isBold=\"true\">La conexión de desagüe es factible para su ejecución,</style> bajo las siguientes condiciones: \n"
+                +"      - Diámetro de Conexión Domiciliaria     : "+$F{codesa_diametro}
+                +"\n      - Diámetro de Red                                 : "+$F{codesa_diametro_red}
+                +"\n      - Longitud a la Red                                : "+$F{codesa_longitud}+" m"
+                +"\n      - Profundidad                                         : "+$F{codesa_profundidad}+" m"
+                :($F{tipo_serv}!=2?"<style isBold=\"true\">La conexión de desagüe no es factible para su ejecución.\n </style>":"")).trim()]]></textFieldExpression>
+			</textField>
+		</band>
+	</title>
+	<columnHeader>
+		<band height="36">
+			<printWhenExpression><![CDATA[$F{flag_servidumbre} || $F{flag_ampliacion_infraestructura}]]></printWhenExpression>
+			<staticText>
+				<reportElement x="55" y="0" width="480" height="12" uuid="744d9165-642e-4019-b595-aba874f71416">
+					<printWhenExpression><![CDATA[$F{flag_servidumbre}]]></printWhenExpression>
+				</reportElement>
+				<textElement textAlignment="Justified" verticalAlignment="Middle">
+					<font size="9" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Adjunte documento de servidumbre para la instalación y mantenimiento de redes.]]></text>
+			</staticText>
+			<staticText>
+				<reportElement stretchType="RelativeToTallestObject" x="55" y="11" width="480" height="25" uuid="0d0a3ab5-997a-43f7-9a74-69c7d44dd2a1">
+					<printWhenExpression><![CDATA[$F{flag_ampliacion_infraestructura}]]></printWhenExpression>
+				</reportElement>
+				<textElement textAlignment="Justified" verticalAlignment="Middle">
+					<font size="9" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Que usted manifieste mediante documento su compromiso de ejectutar la ampliación de la red hasta su frontis, 
+o a cancelar el integro del presupuesto para la ampliación de la red hasta su frontis.]]></text>
+			</staticText>
+		</band>
+	</columnHeader>
+	<detail>
+		<band height="16">
+			<subreport>
+				<reportElement stretchType="RelativeToBandHeight" x="13" y="3" width="536" height="13" uuid="7885bedc-f992-4299-a53c-ccadfd9d63d7"/>
+				<subreportParameter name="fact_agua">
+					<subreportParameterExpression><![CDATA[$F{fact_agua}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="SUBREPORT_DIR">
+					<subreportParameterExpression><![CDATA[$P{SUBREPORT_DIR}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="fact_desa">
+					<subreportParameterExpression><![CDATA[$F{fact_desa}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="num_solicitud">
+					<subreportParameterExpression><![CDATA[$F{num_solic}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="flag_datos_gis">
+					<subreportParameterExpression><![CDATA[$F{flag_datos_gis}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="coagua_longitud">
+					<subreportParameterExpression><![CDATA[$F{coagua_longitud}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="codesa_longitud">
+					<subreportParameterExpression><![CDATA[$F{codesa_longitud}]]></subreportParameterExpression>
+				</subreportParameter>
+				<connectionExpression><![CDATA[$P{REPORT_CONNECTION}]]></connectionExpression>
+				<subreportExpression><![CDATA[$P{SUBREPORT_DIR}+"Rep_Mac_OficioRpta_ResumenCostos.jasper"]]></subreportExpression>
+			</subreport>
+		</band>
+		<band height="10">
+			<textField isStretchWithOverflow="true">
+				<reportElement stretchType="RelativeToBandHeight" x="35" y="0" width="500" height="10" uuid="5c04160a-039c-4739-b4ae-00c1963575f1"/>
+				<textElement textAlignment="Justified" markup="styled">
+					<font size="10"/>
+				</textElement>
+				<textFieldExpression><![CDATA[($F{observ}==null?"":"<style isBold=\"true\">Observaciones: </style>"+$F{observ}+" \n")
+    +("\n        Sin otro particular, se suscribe de usted."
+    +"\n                                                                                   <style isBold=\"true\">Atentamente,</style> \n")]]></textFieldExpression>
+			</textField>
+		</band>
+		<band height="63">
+			<textField isStretchWithOverflow="true">
+				<reportElement stretchType="RelativeToBandHeight" x="35" y="0" width="504" height="9" uuid="ed55c559-15c3-4664-962a-ff2c3cc7c808"/>
+				<textElement textAlignment="Justified" markup="styled">
+					<font size="10"/>
+				</textElement>
+				<textFieldExpression><![CDATA[(($F{fact_agua}||$F{fact_desa})&&($P{flagAdjuntaModeloContrato} || $P{flagAdjuntaPresupuestoCoagua} ||
+         $P{flagAdjuntaPrespuestoCodesa} || $P{flagAdjuntaSolRotPavimento})?
+            ("<style isBold=\"true\">Documentos Adjuntos:</style>"+
+            (($F{fact_agua}&&$P{flagAdjuntaPresupuestoCoagua})?("\n- Presupuesto de Conexión de Agua"):"")+
+            (($F{fact_desa}&&$P{flagAdjuntaPrespuestoCodesa})?("\n- Presupuesto de Conexión de Desagüe"):"")+
+            (($P{flagTieneServicioRoturaPavimento}&&$P{flagAdjuntaSolRotPavimento})?("\n- Carta de Rotura de Pavimento"):"")+
+            (($P{flagAdjuntaModeloContrato})?"\n- Modelo de Contrato":""))
+            :"")]]></textFieldExpression>
+			</textField>
+		</band>
+	</detail>
+	<lastPageFooter>
+		<band height="96" splitType="Stretch">
+			<staticText>
+				<reportElement x="20" y="74" width="100" height="11" uuid="d9616aec-e834-4526-93b0-c81d9f334ff5"/>
+				<textElement>
+					<font size="8"/>
+				</textElement>
+				<text><![CDATA[Catastro]]></text>
+			</staticText>
+			<textField isStretchWithOverflow="true">
+				<reportElement x="20" y="19" width="516" height="20" forecolor="#3B3434" uuid="c2df28ed-182b-4cc1-ae5a-8265cfe55d14"/>
+				<textElement verticalAlignment="Middle" markup="none">
+					<font size="9"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{flagTieneServicioRoturaPavimento}
+?"El plazo máximo para la instalación de la conexión es de 15 días hábiles, contados a partir de la finalización de los trámites ante la Municipalidad para la rotura de pavimento. "
+:"El plazo máximo para la instalación de la conexión es de 15 días a partir de la cancelación de la solicitud de nueva conexión."]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="20" y="63" width="100" height="11" uuid="cbda7d3e-f045-46d6-babc-4fa51c5d19fa"/>
+				<textElement>
+					<font size="8"/>
+				</textElement>
+				<text><![CDATA[c.c:]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="20" y="85" width="100" height="11" uuid="5a65ae54-59a7-405f-b8bd-fa9b4bcbecac"/>
+				<textElement>
+					<font size="8"/>
+				</textElement>
+				<text><![CDATA[Arch.]]></text>
+			</staticText>
+			<textField isStretchWithOverflow="true">
+				<reportElement x="20" y="0" width="516" height="19" forecolor="#3B3434" uuid="0c5ca56d-a649-4fe2-b772-b3ca8fe957b7"/>
+				<textElement verticalAlignment="Middle" markup="none">
+					<font size="9"/>
+				</textElement>
+				<textFieldExpression><![CDATA[($F{fact_agua} || $F{fact_desa})
+?"La factibilidad positiva caduca a los "+($F{oficio_fecha_creacion}.after(new SimpleDateFormat("dd/MM/yyyy").parse("5/1/2019 12:25:00"))?"treinta y seis (36) ":"seis (6) ")+" meses da haber sido notificada (Art. 20. - Vigencia de la factibilidad, Resolución de G.G. RCD N° 007-2008-Sunass-GG y Modificatoria RCD N° 042-2011-Sunass-CD)."
+:""]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="20" y="39" width="515" height="12" uuid="8b62fbc6-e952-4c3b-9f81-36402c9d11f7"/>
+				<textElement verticalAlignment="Middle">
+					<font size="9"/>
+				</textElement>
+				<text><![CDATA[Se recuerda que para ejecutar la instalación debe de contar con un punto interno del o de los servicios solicitados.]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="20" y="51" width="515" height="12" uuid="fea8e29c-fe8f-4583-9f63-df16935c6d90"/>
+				<textElement verticalAlignment="Middle">
+					<font size="9"/>
+				</textElement>
+				<text><![CDATA[El presente presupuesto está sujeto a variación por incremento de precios que apruebe y disponga SUNASS.]]></text>
+			</staticText>
+		</band>
+	</lastPageFooter>
+</jasperReport>

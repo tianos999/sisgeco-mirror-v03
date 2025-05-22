@@ -1,0 +1,201 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="report name" pageWidth="595" pageHeight="842" columnWidth="557" leftMargin="19" rightMargin="19" topMargin="20" bottomMargin="20" whenResourceMissingType="Key" uuid="70efc5b4-b0b4-45d6-9f5c-7b5a7a2267cb">
+	<property name="ireport.zoom" value="2.593742460100003"/>
+	<property name="ireport.x" value="64"/>
+	<property name="ireport.y" value="1447"/>
+	<parameter name="SUBREPORT_DIR" class="java.lang.String"/>
+	<parameter name="num_contrato" class="java.lang.Integer">
+		<defaultValueExpression><![CDATA[13]]></defaultValueExpression>
+	</parameter>
+	<parameter name="firma_jefa_facturacion" class="java.lang.String"/>
+	<queryString>
+		<![CDATA[select * from f_obtener_parametros_contrato($P{num_contrato})]]>
+	</queryString>
+	<field name="id_prov" class="java.lang.Integer"/>
+	<field name="id_dist" class="java.lang.Integer"/>
+	<field name="id_localidad" class="java.lang.Integer"/>
+	<field name="desc_localidad" class="java.lang.String"/>
+	<field name="desc_servicio_solicitado" class="java.lang.String"/>
+	<field name="firma_url" class="java.lang.String"/>
+	<title>
+		<band height="802">
+			<textField>
+				<reportElement x="276" y="14" width="280" height="739" uuid="ff71bce0-31e5-4d80-9a14-e8b09e3c004d"/>
+				<textElement textAlignment="Justified" markup="styled">
+					<font fontName="SansSerif" size="8" isBold="false"/>
+				</textElement>
+				<textFieldExpression><![CDATA["La EPS GRAU S.A podrá cobrar el interés moratorio a partir del día siguiente del "+
+"plazo de vencimiento. Dicho interés no podrá exceder de la tasa "+
+"máxima correspondiente fijada por el Banco Central de Reserva del "+
+"Perú para operaciones que realizan las personas ajenas al sistema "+
+"financiero nacional en la moneda nacional (TAMN). \n"+
+"La EPS GRAU S.A tiene el derecho de iniciar las acciones administrativas, "+
+"operativas, legales y judiciales que sean necesarias para la cobranza "+
+"de los montos adeudados, asumiendo EL TITULAR DE LA "+
+"CONEXIÓN DOMICILIARIA los gastos y costos que se originen "+
+"dichas acciones. "+
+"\n\n<style isBold=\"true\">Cláusula Séptima.- Cierre del servicio </style>\n"+
+"La EPS GRAU S.A podrá suspender la prestación del servicio de agua potable, "+
+"sin necesidad de previo aviso ni intervención de autoridad alguna, en "+
+"caso de incumplimiento en el pago de:\ni. Dos (2) facturaciones mensuales vencidas.\n"+
+"ii. Una (1) facturación de crédito vencida derivada del convenio de pago "+
+"correspondiente, salvo disposición distinta establecida en dicho convenio.\n"+
+"Adicionalmente, podrá cerrar los servicios en los otros supuestos previstos "+
+"en el artículo 113 del Reglamento de calidad.\n"+
+"EL TITULAR DE LA CONEXIÓN DOMICILIARIA tiene derecho a "+
+"solicitar el cierre del servicio en cualquier momento, con una "+
+"anticipación mínima de diez (10) días calendario, conforme al "+
+"artículo 114 del Reglamento de Calidad. "+
+"\n\n<style isBold=\"true\">Cláusula Octava.- Resolución del Contrato </style>\n"+
+"El TITULAR DE LA CONEXIÓN DOMICILIARIA puede resolver el "+
+"presente contrato mediante comunicación escrita dirigida a LA EPS GRAU S.A "+
+"conforme al artículo 29 del Reglamento de la Calidad.\n"+
+"En los casos de Servicios Temporales EL TITULAR DE LA "+
+"CONEXIÓN DOMICILIARIA podrá ponerle fin al Contrato antes del "+
+"plazo estipulado, en cuyo caso la garantía referida en el artículo 32 "+
+"del Reglamento de Calidad de la Prestación de los Servicios de "+
+"Saneamiento será devuelta previo pago de las deudas existentes por "+
+"prestación de los servicios, servicios colaterales, y cualquier otro "+
+"concepto adeudado.\n"+
+"LA EPS GRAU S.A podrá resolver el contrato de prestación de servicios en  "+
+"los casos que corresponda el "+
+"levantamiento de la conexión, de acuerdo a lo "+
+"establecido en el artículo 115 del Reglamento de Calidad. "+
+"\n\n<style isBold=\"true\">Cláusula Novena.- Jurisdicción</style>\n"+
+"Para todo lo relacionado con el Contrato, las partes renuncian al "+
+"fuero de sus domicilios y se someten a la jurisdicción de los Jueces "+
+"y Tribunales de la ciudad de "+ $F{desc_localidad}+" señalando como su domicilio los "+
+"indicados en la introducción y cláusula primera del presente "+
+"Contrato, donde se efectuarán todas las notificaciones judiciales o "+
+"extrajudiciales. Cualquier variación de domicilio deberá comunicarse "+
+"por escrito. "+
+"\n\n<style isBold=\"true\">Cláusula Décima.- Otros derechos y obligaciones de las partes </style> \n"+
+"Los demás derechos y obligaciones de las partes, así como lo no "+
+"contemplado en el presente contrato se regulan por el reglamento de "+
+"la calidad de prestación de los Servicios, otras normas que emita la "+
+"SUNASS y las normas vigentes del sector. \n"+
+"El presente Contrato de Prestación de Servicios de Saneamiento es "+
+"suscrito en la Ciudad de .............................................. a los ........... "+
+"días del mes...............................del 20........... "+
+" "]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="-1" y="14" width="267" height="757" uuid="bbd02df9-e238-4823-af67-ca24f5b88946"/>
+				<textElement textAlignment="Justified" markup="styled">
+					<font fontName="SansSerif" size="8" isBold="false"/>
+				</textElement>
+				<textFieldExpression><![CDATA["<style isBold=\"true\">Cláusula Segunda.- Objeto del Contrato</style> \n"+
+"Constituye objeto del presente contrato la prestación de los servicios "+
+"de "+ $F{desc_servicio_solicitado} +
+"\n\n<style isBold=\"true\">Cláusula Tercera.- Obligaciones de las partes:</style>"+
+"\nLa EPS GRAU S.A se obliga a la prestación de los servicios señalados en la "+
+"cláusula anterior, en las condiciones de calidad establecidas en el "+
+"CONTRATO DE EXPLOTACIÓN ENTRE LA ENTIDAD PRESTADORA DE SERVICIO DE SANEAMIENTO GRAU S.A "+
+"Y LA JUNTA DE ACREEDORES DE LA ENTIDAD, EN EL MARCO DE LO ESTABLECIDO EN LA RESOLUCIÓN MINISTERIAL "+
+"N° 425-2007-VIVIENDA y en el Reglamento de Calidad de la Prestación de los Servicios de Saneamiento, aprobado por "+
+"Resolución de Consejo Directivo N° 011-2007-SUNASS-CD (en adelante "+ 
+"Reglamento de  Calidad) y en concordancia con el informe de factibilidad "+
+"elaborado por la EPS GRAU S.A en el procedimiento seguido para el acceso al "+
+"servicio y que forma parte integrante del presente contrato. "+
+"EL TITULAR DE LA CONEXIÓN DOMICILIARIA se obliga al pago de "+
+"los servicios de saneamiento prestados por la EPS GRAU S.A, y otros " +
+"conceptos que se incluyan en el comprobante de pago que la EPS GRAU S.A "+
+"emita de acuerdo con la normativa sobre facturación vigente "+
+"aprobada por la SUNASS. \n\n<style isBold=\"true\">Cláusula Cuarta.- Modificación de las condiciones de prestación "+
+"del Servicio</style> \n"+
+"EL TITULAR DE LA CONEXIÓN y la EPS GRAU S.A se comprometen a "+
+"informar a la otra parte acerca de cualquier variación en las "+
+"condiciones pactadas, en el presente contrato en los plazos "+
+"establecidos en el Reglamento de la Calidad. "+
+"En caso no se hubiese previsto un plazo en la referida "+
+"norma, deberán comunicar el cambio a la otra parte a más tardar a "+
+"los tres (3) días hábiles de ocurrida la modificación.\n"+
+"En caso una de las partes no comunique a la otra el cambio "+
+"oportunamente, y el cambio afecte la facturación de los servicios en "+
+"su favor, se aplicará la siguiente penalidad: "+
+"\na) Modificaciones no comunicadas por la EPS GRAU S.A: el cambio no se "+
+"aplica a la Facturación. "+
+"\nb) Modificaciones no comunicadas por el TITULAR DE LA "+
+"CONEXIÓN: en caso de cambio en el tipo y número de unidades "+
+"de uso o condiciones del predio se aplica lo dispuesto en el literal "+
+"d) del artículo 95 de Reglamento de calidad.\n\n<style isBold=\"true\">Cláusula Quinta.- Responsabilidad por Infraestructura y bienes "+
+"instalados </style>\n"+
+"La infraestructura y los demás bienes instalados por LA EPS GRAU S.A para la "+
+"prestación del Servicio hasta la Conexión Domiciliaria de Agua "+
+"Potable o Alcantarillado, incluida esta última, son de su "+
+"responsabilidad y forman parte de la red pública.\n"+
+"La EPS GRAU S.A es responsable de la operatividad y mantenimiento de la "+
+"infraestructura que va, desde la fuente de agua hasta la Conexión "+
+"Domiciliaria de Agua Potable inclusive.\n"+
+"En los casos que la caja del medidor se ubique al interior del predio, "+
+"la EPS GRAU S.A es también responsable de la operatividad y mantenimiento "+
+"del tramo de tubería ubicado al interior del predio hasta la caja del "+
+"medidor.\n"+
+"En los casos de Conjuntos Habitacionales o Quintas, la EPS GRAU S.A  es la "+
+"única responsable de la operatividad y mantenimiento de los tramos "+
+"de tubería ubicados al interior del predio hasta la caja de los "+
+"medidores, según lo establecido por el artículo 32avo de la norma "+
+"técnica A020 del Reglamento Nacional de Edificaciones comunes.\n"+
+"El Usuario es responsable del estado y conservación de las "+
+"instalaciones sanitarias internas del predio."+
+"\n\n<style isBold=\"true\">Cláusula Sexta.- Comprobante de pago y cobro de interés "+
+"moratorio </style>\n"+
+"Los comprobantes de pago por los servicios de saneamiento "+
+"deberán ser entregados en el domicilio señalado por el TITULAR DE "+
+"LA CONEXIÓN, con una anticipación no menor de diez(10 días), "+
+"antes de la fecha de vencimiento. EL TITULAR DE LA CONEXIÓN "+
+"es el responsable del pago de dichos comprobantes. "+
+"\n"+"La falta de entrega del comprobante no suspende la obligación de "+
+"pagar la prestación del servicio en las fechas establecidas "+
+"previamente por la EPS GRAU S.A y conocidas por el Titular de la Conexión. "]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="294" y="768" width="104" height="26" uuid="774c2832-2271-4fd3-b166-21e9e0e8c7ec"/>
+				<box>
+					<topPen lineWidth="1.0"/>
+				</box>
+				<textElement textAlignment="Center">
+					<font size="9" isBold="true"/>
+				</textElement>
+				<text><![CDATA[LA EPS GRAU S.A]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="411" y="768" width="145" height="26" uuid="e1709f04-3328-40dc-a9a7-0219f866378e"/>
+				<box>
+					<topPen lineWidth="1.0"/>
+				</box>
+				<textElement textAlignment="Center">
+					<font size="9" isBold="true"/>
+				</textElement>
+				<text><![CDATA[EL TITULAR DE LA CONEXIÓN]]></text>
+			</staticText>
+			<image>
+				<reportElement x="294" y="753" width="84" height="23" uuid="f558f284-e677-449a-82d5-ee60f47d296f">
+					<printWhenExpression><![CDATA[false]]></printWhenExpression>
+				</reportElement>
+				<imageExpression><![CDATA[$P{SUBREPORT_DIR}+"firma_"+$F{id_prov}.intValue()+".png"]]></imageExpression>
+			</image>
+			<staticText>
+				<reportElement x="1" y="787" width="572" height="15" uuid="96e58118-1db5-4e16-b3b9-c60cd510b56c"/>
+				<textElement textAlignment="Center"/>
+				<text><![CDATA[Página 2 de 2]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="290" y="0" width="267" height="15" uuid="e379b0ac-c42a-4874-aceb-fddbcec3fe5f"/>
+				<textElement textAlignment="Right" markup="styled">
+					<font fontName="SansSerif" size="8" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA["CONTRATO N° "+$P{num_contrato}]]></textFieldExpression>
+			</textField>
+			<image scaleImage="FillFrame" isUsingCache="true">
+				<reportElement positionType="Float" stretchType="RelativeToTallestObject" x="310" y="708" width="74" height="58" uuid="b6b515db-8bf9-419f-9404-22ba4f7bbb47">
+					<printWhenExpression><![CDATA[$F{firma_url}!= null]]></printWhenExpression>
+				</reportElement>
+				<imageExpression><![CDATA[$F{firma_url}]]></imageExpression>
+			</image>
+		</band>
+	</title>
+	<summary>
+		<band/>
+	</summary>
+</jasperReport>

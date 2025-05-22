@@ -1,0 +1,35 @@
+/*
+ * To change this template, choose Tools | Templates
+ * and open the template in the editor.
+ */
+package comercial.dao.entity;
+
+import comercial.entity.TbUnidadUsoCliente;
+import java.util.List;
+import org.hibernate.Session;
+
+/**
+ *
+ * @author JACOSTA
+ */
+public class TbUnidadUsoClienteFacade extends AbstractFacade<TbUnidadUsoCliente> implements TbUnidadUsoClienteFacadeLocal{
+    
+    public TbUnidadUsoClienteFacade(){
+        super(TbUnidadUsoCliente.class);
+    }
+    
+    @Override
+    public List<TbUnidadUsoCliente> getListaClientesByUnidadUso(Session s, long numUnidadUso,long numInscripcion )throws Exception{
+        List<TbUnidadUsoCliente> lista = null;
+        try {
+            
+            String sql = "from TbUnidadUsoCliente as o where o.tbUnidadUso.numUnidadUso=? and o.tbUnidadUso.tbSuministro.numInscripcion=?";
+            lista = s.createQuery(sql).setLong(0, numUnidadUso).setLong(1, numInscripcion).list();
+                        
+        } catch (Exception e) {
+            throw e;
+        }
+        
+        return lista;
+    }
+}

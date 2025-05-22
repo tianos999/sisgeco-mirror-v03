@@ -1,0 +1,189 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="report name" pageWidth="595" pageHeight="842" columnWidth="535" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="5e5894eb-6191-46b6-8d92-372f948adc00">
+	<property name="ireport.zoom" value="1.0"/>
+	<property name="ireport.x" value="0"/>
+	<property name="ireport.y" value="0"/>
+	<parameter name="numIncidencia" class="java.lang.Long"/>
+	<parameter name="duplicado" class="java.lang.Boolean">
+		<defaultValueExpression><![CDATA[false]]></defaultValueExpression>
+	</parameter>
+	<parameter name="SUBREPORT_DIR" class="java.lang.String"/>
+	<queryString>
+		<![CDATA[select * from sp_obtener_incidencia_operacional_cas($P{numIncidencia})
+]]>
+	</queryString>
+	<field name="zonal" class="java.lang.String"/>
+	<field name="provincia" class="java.lang.String"/>
+	<field name="distrito" class="java.lang.String"/>
+	<field name="sector_gis" class="java.lang.String"/>
+	<field name="manzana_municipal" class="java.lang.String"/>
+	<field name="infraestructura_gis" class="java.lang.String"/>
+	<field name="incidencia_fecha" class="java.sql.Date"/>
+	<field name="hora_inicio_incidencia" class="java.lang.String"/>
+	<field name="hora_fin_incidencia" class="java.lang.String"/>
+	<field name="observacion_incidencia" class="java.lang.String"/>
+	<field name="dni_operador" class="java.lang.String"/>
+	<field name="nombre_operador" class="java.lang.String"/>
+	<title>
+		<band height="65" splitType="Stretch">
+			<textField>
+				<reportElement x="140" y="0" width="302" height="20" uuid="067f4de9-6528-4b1b-8f5a-dc010c685167"/>
+				<textElement verticalAlignment="Middle">
+					<font size="14" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA["REPORTE INCIDENCIA OPERACIONAL N° "+$P{numIncidencia}]]></textFieldExpression>
+			</textField>
+			<subreport>
+				<reportElement x="0" y="0" width="112" height="60" uuid="2896d9c9-6533-4d25-b020-365d5db41bb3"/>
+				<subreportParameter name="SUBREPORT_DIR">
+					<subreportParameterExpression><![CDATA[$P{SUBREPORT_DIR}]]></subreportParameterExpression>
+				</subreportParameter>
+				<connectionExpression><![CDATA[$P{REPORT_CONNECTION}]]></connectionExpression>
+				<subreportExpression><![CDATA[$P{SUBREPORT_DIR}+"rep_logo_dir_ruc_localidad.jasper"]]></subreportExpression>
+			</subreport>
+			<staticText>
+				<reportElement x="342" y="26" width="100" height="20" uuid="348791fa-177a-42e2-a906-0c54506df3c4"/>
+				<textElement verticalAlignment="Middle">
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[FECHA IMPRESION:]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="442" y="26" width="100" height="20" uuid="5280b2dc-3153-4d84-9acd-61652506ed88"/>
+				<textElement verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[new Date()]]></textFieldExpression>
+			</textField>
+		</band>
+	</title>
+	<pageHeader>
+		<band height="250" splitType="Stretch">
+			<textField>
+				<reportElement x="180" y="7" width="312" height="20" uuid="108e4e18-709a-4af5-9524-bad2f7af3fb0"/>
+				<textElement verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[$F{zonal}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="50" y="7" width="130" height="20" uuid="4c78aeac-812e-4174-885b-d87984ee91c6"/>
+				<textElement verticalAlignment="Middle">
+					<font size="10" isBold="true"/>
+				</textElement>
+				<text><![CDATA[ZONAL:]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="180" y="27" width="312" height="20" uuid="4bf0788a-6c9b-46cb-99ab-27466ed74460"/>
+				<textElement verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[$F{provincia}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="50" y="27" width="130" height="20" uuid="19af331d-c16c-40c9-bb57-8d7e36418ffd"/>
+				<textElement verticalAlignment="Middle">
+					<font size="10" isBold="true"/>
+				</textElement>
+				<text><![CDATA[PROVINCIA:]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="50" y="47" width="130" height="20" uuid="8c6e61b2-ea54-4c54-9179-0f0d6bb4a60b"/>
+				<textElement verticalAlignment="Middle">
+					<font size="10" isBold="true"/>
+				</textElement>
+				<text><![CDATA[DISTRITO:]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="180" y="47" width="312" height="20" uuid="3436bc13-e000-446f-a6cd-9beef4fed19e"/>
+				<textElement verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[$F{distrito}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="180" y="67" width="312" height="20" uuid="649358d7-9c63-41e1-bcdb-169f7b31a3f9"/>
+				<textElement verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[$F{sector_gis}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="50" y="67" width="130" height="20" uuid="f01dc009-58d9-452d-aca5-f4efc58aef96"/>
+				<textElement verticalAlignment="Middle">
+					<font size="10" isBold="true"/>
+				</textElement>
+				<text><![CDATA[SECTOR:]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="50" y="87" width="130" height="20" uuid="ce84ba77-e292-4c98-b5fa-8558c04b30e0"/>
+				<textElement verticalAlignment="Middle">
+					<font size="10" isBold="true"/>
+				</textElement>
+				<text><![CDATA[MANZANA:]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="50" y="107" width="130" height="20" uuid="c9bb969e-f34c-4fab-8e4f-df47fccc6b80"/>
+				<textElement verticalAlignment="Middle">
+					<font size="10" isBold="true"/>
+				</textElement>
+				<text><![CDATA[INFRAESTRUCTURA:]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="50" y="127" width="130" height="20" uuid="c8cbd373-f039-4b2d-bf45-6940181dcb59"/>
+				<textElement verticalAlignment="Middle">
+					<font size="10" isBold="true"/>
+				</textElement>
+				<text><![CDATA[FECHA INCIDENCIA:]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="50" y="147" width="130" height="20" uuid="90cd52dd-fec1-4929-bea2-800875fb7ac0"/>
+				<textElement verticalAlignment="Middle">
+					<font size="10" isBold="true"/>
+				</textElement>
+				<text><![CDATA[HORA INICIO INCIDENCIA:]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="312" y="147" width="120" height="20" uuid="051aae23-41c8-4829-a271-d8a9245b99c0"/>
+				<textElement verticalAlignment="Middle">
+					<font size="10" isBold="true"/>
+				</textElement>
+				<text><![CDATA[HORA FIN INCIDENCIA:]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="50" y="167" width="130" height="20" uuid="da5dadf9-e5c9-4aee-a732-ba323c13d089"/>
+				<textElement verticalAlignment="Middle">
+					<font size="10" isBold="true"/>
+				</textElement>
+				<text><![CDATA[OBSERVACIÓN:]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="180" y="87" width="180" height="20" uuid="a64d4479-dfc4-4268-928a-b50e8502c212"/>
+				<textElement verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[$F{manzana_municipal}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="180" y="107" width="312" height="20" uuid="9da28ef9-2070-40f7-9bb5-093c0dac314a"/>
+				<textElement verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[$F{infraestructura_gis}]]></textFieldExpression>
+			</textField>
+			<textField pattern="dd/MM/yyyy">
+				<reportElement x="180" y="127" width="146" height="20" uuid="d8d55f1e-2ec1-4806-85e2-4806eae2c2cd"/>
+				<textElement verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[$F{incidencia_fecha}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="180" y="147" width="132" height="20" uuid="078609ad-a4ff-4584-bced-5c99ade1f97a"/>
+				<textElement verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[$F{hora_inicio_incidencia}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="432" y="147" width="100" height="20" uuid="26bf9e96-b20d-4d43-be05-f1bc7fc0f030"/>
+				<textElement verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[$F{hora_fin_incidencia}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="180" y="170" width="352" height="66" uuid="3ebfec25-6909-4a20-a69f-07fd07bd914d"/>
+				<textFieldExpression><![CDATA[$F{observacion_incidencia}]]></textFieldExpression>
+			</textField>
+		</band>
+	</pageHeader>
+	<pageFooter>
+		<band height="20" splitType="Stretch">
+			<textField>
+				<reportElement x="280" y="0" width="275" height="20" uuid="948744a6-af1c-4ad8-ba4d-571347a2da4c"/>
+				<textFieldExpression><![CDATA["OPERADOR: "+$F{dni_operador}+"-"+$F{nombre_operador}]]></textFieldExpression>
+			</textField>
+		</band>
+	</pageFooter>
+</jasperReport>

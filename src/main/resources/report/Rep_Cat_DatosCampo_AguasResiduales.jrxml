@@ -1,0 +1,158 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="Rep_Cat_DatosCampo_TipoPredio" pageWidth="612" pageHeight="792" columnWidth="612" leftMargin="0" rightMargin="0" topMargin="0" bottomMargin="7">
+	<property name="ireport.zoom" value="1.5000000000000007"/>
+	<property name="ireport.x" value="0"/>
+	<property name="ireport.y" value="0"/>
+	<parameter name="SUBREPORT_DIR" class="java.lang.String"/>
+	<parameter name="num_factibilidad" class="java.lang.Long">
+		<defaultValueExpression><![CDATA[(long)110]]></defaultValueExpression>
+	</parameter>
+	<queryString>
+		<![CDATA[select * from sp_cat_rep_factibilidad_aguas_residuales($P{num_factibilidad})]]>
+	</queryString>
+	<field name="numFactibilidad" class="java.lang.Long"/>
+	<field name="flagPotencialUsuarioNoDomestico" class="java.lang.Boolean"/>
+	<field name="idCiiuT" class="java.lang.String"/>
+	<field name="descCiiu" class="java.lang.String"/>
+	<field name="flagTratamientoPuntoMuestreo" class="java.lang.Boolean"/>
+	<field name="flagTratamientoPuntoMuestreoInterno" class="java.lang.Boolean"/>
+	<field name="flagAguasintresnodomesticasIndAguasresidualesaseoydesechos" class="java.lang.Object"/>
+	<field name="flagCuentacajadescargainternadeaguasresidualesNoDomesticas" class="java.lang.Object"/>
+	<field name="flagCuentacajadescargainternadeaguasresidualesAseoDesechos" class="java.lang.Object"/>
+	<columnHeader>
+		<band splitType="Stretch"/>
+	</columnHeader>
+	<detail>
+		<band height="138">
+			<textField isBlankWhenNull="true">
+				<reportElement x="351" y="17" width="210" height="15"/>
+				<box leftPadding="4">
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement verticalAlignment="Middle"/>
+				<textFieldExpression class="java.lang.String"><![CDATA[$F{flagPotencialUsuarioNoDomestico}?"SI":"NO"]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="12" y="17" width="339" height="15"/>
+				<box leftPadding="5">
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement verticalAlignment="Middle">
+					<font size="9" isBold="false"/>
+				</textElement>
+				<text><![CDATA[USUARIO POTENCIAL NO DOMÉSTICO]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="12" y="32" width="164" height="24"/>
+				<box leftPadding="5">
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement verticalAlignment="Middle">
+					<font size="9" isBold="false"/>
+				</textElement>
+				<text><![CDATA[CIIU]]></text>
+			</staticText>
+			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+				<reportElement x="176" y="32" width="385" height="24"/>
+				<box leftPadding="4">
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement verticalAlignment="Middle">
+					<font size="9"/>
+				</textElement>
+				<textFieldExpression class="java.lang.String"><![CDATA[$F{idCiiuT}!=null?($F{idCiiuT}+"-"+$F{descCiiu}):"--"]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="12" y="56" width="339" height="34"/>
+				<box leftPadding="5">
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement verticalAlignment="Middle">
+					<font size="9" isBold="false"/>
+				</textElement>
+				<text><![CDATA[Las instalaciones sanitarias de alcantarillado de descargas de aguas residuales intenas NO DOMÉSTICAS están independientes de las descargas de aguas residuales producto del aseo personal y desechos fisiológicos.]]></text>
+			</staticText>
+			<textField isBlankWhenNull="true">
+				<reportElement x="351" y="56" width="210" height="34"/>
+				<box leftPadding="4">
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement verticalAlignment="Middle"/>
+				<textFieldExpression class="java.lang.String"><![CDATA[$F{flagAguasintresnodomesticasIndAguasresidualesaseoydesechos}==null?"--":($F{flagAguasintresnodomesticasIndAguasresidualesaseoydesechos}.equals(true)?"SI":"NO")]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="12" y="90" width="339" height="24"/>
+				<box leftPadding="5">
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement verticalAlignment="Middle">
+					<font size="9" isBold="false"/>
+				</textElement>
+				<text><![CDATA[Cuenta con caja de registro para las descargas internas de las aguas residuales No Domésticas.]]></text>
+			</staticText>
+			<textField isBlankWhenNull="true">
+				<reportElement x="351" y="90" width="210" height="24"/>
+				<box leftPadding="4">
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement verticalAlignment="Middle"/>
+				<textFieldExpression class="java.lang.String"><![CDATA[$F{flagCuentacajadescargainternadeaguasresidualesNoDomesticas}==null?"--":($F{flagCuentacajadescargainternadeaguasresidualesNoDomesticas}.equals(true)?"SI":"NO")]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="12" y="114" width="339" height="24"/>
+				<box leftPadding="5">
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement verticalAlignment="Middle">
+					<font size="9" isBold="false"/>
+				</textElement>
+				<text><![CDATA[Cuenta con caja de registro para las descargas internas de las aguas residuales producto del aseo personal y desechos fisiológicos.]]></text>
+			</staticText>
+			<textField isBlankWhenNull="true">
+				<reportElement x="351" y="114" width="210" height="24"/>
+				<box leftPadding="4">
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement verticalAlignment="Middle"/>
+				<textFieldExpression class="java.lang.String"><![CDATA[$F{flagCuentacajadescargainternadeaguasresidualesAseoDesechos}==null?"--":($F{flagCuentacajadescargainternadeaguasresidualesAseoDesechos}.equals(true)?"SI":"NO")]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="12" y="0" width="205" height="15"/>
+				<textElement>
+					<font size="9" isBold="true"/>
+				</textElement>
+				<text><![CDATA[USUARIO POTENCIAL NO DOMÉSTICO]]></text>
+			</staticText>
+		</band>
+	</detail>
+</jasperReport>

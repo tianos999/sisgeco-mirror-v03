@@ -1,0 +1,53 @@
+<html>
+    <head>
+            <link rel="shortcut icon" href="https://www.epsgrau.pe/webpage/common/img/logo.ico" type="image/x-icon"></link>
+            <!--<meta http-equiv="content-type" content="text/html; charset=utf-8"/>--> <!-- SIN ESTA LÍNEA IGUAL SE VE LAS TILDES EN EL EMAIL-->
+            <meta name="viewport" content="width=device-width, initial-scale=1"></meta>             
+            <title>CONFIRMACION ATENCION PROBLEMA</title>
+            <style>
+            .container{color:#666; width: 500px; margin: 0 auto; text-align: center;}
+            body{margin: 0; font-family: Helvetica, Arial, Sans-serif;}
+            h2{margin:0; color: #254181;}
+            a{text-decoration:none; color: #254181;}
+            .img-responsive{ width:100%;}            
+            .btn-link-2{ padding: 20px; color: white; font-size: 16px; background: rgb(1, 67, 127); text-decoration: none; border-radius: 5px; moz-box-shadow: 0 4px 4px rgba(0, 0, 0, 0.4); -webkit-box-shadow: 0 4px 4px rgba(0, 0, 0, 0.4); box-shadow: 0 4px 4px rgba(0, 0, 0, 0.4);}            
+            </style>
+    </head>
+    <body>
+        <div class="container">
+            <img src="https://www.epsgrau.pe/webpage/controlador/archivos/19865.png" alt="EPS GRAU"></img>            
+            <!--<form th:action="@{http://localhost:8080/SistemaComercialEPS/servicioWeb/responderAtencionProblema.htm}" method="POST">--> <!--  caso de prueba test_6 -->
+            <!--<form th:action="@{https://sisgeco.epsgrau.pe/SISGECO/servicioWeb/responderAtencionProblema.htm}" method="POST">  caso de prueba test_6 -->
+                <h2>ATENCIÓN DE PROBLEMA</h2><br>
+                <b>Estimado usuario, <span th:text="${nombre}"></span>, mediante el presente procedemos a notificarle la atención y/o solución de su solicitud de problema.</b>
+                <br><br>
+                <b>N° problema: <span th:text="${id_corr_problema}"></span></b><br>
+                <b>Tipo problema: <span th:text="${tipo_problema}"></span></b><br>
+                <b>Fecha: <span th:text="${fecha_problema}"></span></b><br>            
+                <br><br>
+                <b>Si está CONFORME con la solución del problema de click en el siguiente enlace para finalizar la atención:</b><br><br>
+                <!--<a th:href="'http://localhost:8080/SistemaComercialEPS/servicioWeb/responderAtencionProblema/'+${token_conformidad}+'/1.htm'">Estoy conforme</a><br><br>--> 
+                <a th:href="'https://sisgeco.epsgrau.pe/SISGECO/servicioWeb/responderAtencionProblema/'+${token_conformidad}+'/1.htm'">Estoy conforme</a><br><br> 
+                
+<!--                <b>Si estÃ¡ CONFORME con la soluciÃ³n del problema puede indicar alguna observaciÃ³n que desee en el siguiente campo (mÃ¡ximo 100 caracteres) y de click en el boton "Estoy conforme" para finalizar la atencion:</b><br><br>                                                               
+                <input type="text" name ="obsCon" size="60"/><br><br>
+                <input type="submit" name="btnCon" value="Estoy conforme"><br><br>
+                <button type="submit" name="btnCon" value="1">Estoy conforme</button><br><br>
+                <input type="hidden" name ="tokCon" th:value="${token_conformidad}"/>-->
+                
+                <b>Si está INCONFORME con la solución del problema de click en el siguiente enlace para revisar nuevamente el caso:</b><br><br>
+                <!--<a th:href="@{http://localhost:8080/SistemaComercialEPS/servicioWeb/responderAtencionProblema/{id}/2.htm(id=${token_inconformidad})}">Estoy inconforme</a><br><br>-->
+                <a th:href="@{https://sisgeco.epsgrau.pe/SISGECO/servicioWeb/responderAtencionProblema/{id}/2.htm(id=${token_inconformidad})}">Estoy inconforme</a><br><br>
+                
+<!--                <b>Si estÃ¡ INCONFORME con la soluciÃ³n del problema indÃ­quenos la razÃ³n en el siguiente campo (mÃ¡ximo 100 caracteres) y de click en el boton "Estoy inconforme" para revisar nuevamente el caso:</b><br><br>                                                                
+                <input type="text" name ="obsInc" size="60"/><br><br>
+                <input type="submit" name="btnInc" value="Estoy inconforme"><br><br>
+                <button type="submit" name="btnInc" value="2">Estoy inconforme</button><br><br>
+                <input type="hidden" name ="tokInc" th:value="${token_inconformidad}"/>-->
+                
+                <b>En caso de no indicar su conformidad o inconformidad en un plazo de tres(3) días, se dará por finalizada la atención del problema.</b><br><br>                            
+            </form>
+            <img class="img-responsive" src="https://www.epsgrau.pe/webpage/controlador/archivos/19881.jpeg" alt="QUEDATE EN CASA"></img>            
+        </div>                        
+    </body>
+</html>

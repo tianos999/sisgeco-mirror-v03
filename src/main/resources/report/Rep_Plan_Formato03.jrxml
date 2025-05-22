@@ -1,0 +1,468 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="report name" pageWidth="595" pageHeight="842" columnWidth="555" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" scriptletClass="reportescriptlet.MetodosScriptlet">
+	<property name="ireport.zoom" value="2.0"/>
+	<property name="ireport.x" value="0"/>
+	<property name="ireport.y" value="0"/>
+	<parameter name="TIPO_SALIDA" class="java.lang.String">
+		<defaultValueExpression><![CDATA["PDF"]]></defaultValueExpression>
+	</parameter>
+	<parameter name="SUBREPORT_DIR" class="java.lang.String">
+		<defaultValueExpression><![CDATA[""]]></defaultValueExpression>
+	</parameter>
+	<parameter name="anio" class="java.lang.Integer">
+		<defaultValueExpression><![CDATA[]]></defaultValueExpression>
+	</parameter>
+	<parameter name="mes" class="java.lang.Integer">
+		<defaultValueExpression><![CDATA[]]></defaultValueExpression>
+	</parameter>
+	<parameter name="desc_mes" class="java.lang.String">
+		<defaultValueExpression><![CDATA[]]></defaultValueExpression>
+	</parameter>
+	<queryString>
+		<![CDATA[select * from sp_plan_query_formato03($P{anio},$P{mes}, 0);]]>
+	</queryString>
+	<field name="id_provincia" class="java.lang.Integer"/>
+	<field name="id_corr_categoria" class="java.lang.Long"/>
+	<field name="desc_provincia" class="java.lang.String"/>
+	<field name="desc_categoria" class="java.lang.String"/>
+	<field name="conex_inact" class="java.lang.Long"/>
+	<field name="conex_act" class="java.lang.Long"/>
+	<field name="medid_oper" class="java.lang.Long"/>
+	<field name="fact_con_lect" class="java.lang.Long"/>
+	<field name="fact_con_prom" class="java.lang.Long"/>
+	<field name="fact_sin_med" class="java.lang.Long"/>
+	<field name="fact_agua" class="java.math.BigDecimal"/>
+	<field name="fact_alcant" class="java.math.BigDecimal"/>
+	<variable name="conex_inact_1" class="java.lang.Long" resetType="Group" resetGroup="grProvincia" calculation="Sum">
+		<variableExpression><![CDATA[$F{conex_inact}]]></variableExpression>
+	</variable>
+	<variable name="conex_act_1" class="java.lang.Long" resetType="Group" resetGroup="grProvincia" calculation="Sum">
+		<variableExpression><![CDATA[$F{conex_act}]]></variableExpression>
+	</variable>
+	<variable name="med_oper_1" class="java.lang.Long" resetType="Group" resetGroup="grProvincia" calculation="Sum">
+		<variableExpression><![CDATA[$F{medid_oper}]]></variableExpression>
+	</variable>
+	<variable name="fact_con_lect_1" class="java.lang.Long" resetType="Group" resetGroup="grProvincia" calculation="Sum">
+		<variableExpression><![CDATA[$F{fact_con_lect}]]></variableExpression>
+	</variable>
+	<variable name="fact_sin_med_1" class="java.lang.Long" resetType="Group" resetGroup="grProvincia" calculation="Sum">
+		<variableExpression><![CDATA[$F{fact_sin_med}]]></variableExpression>
+	</variable>
+	<variable name="fact_con_prom_1" class="java.lang.Long" resetType="Group" resetGroup="grProvincia" calculation="Sum">
+		<variableExpression><![CDATA[$F{fact_con_prom}]]></variableExpression>
+	</variable>
+	<variable name="conex_inact_2" class="java.lang.Long" calculation="Sum">
+		<variableExpression><![CDATA[$F{conex_inact}]]></variableExpression>
+	</variable>
+	<variable name="conex_act_2" class="java.lang.Long" calculation="Sum">
+		<variableExpression><![CDATA[$F{conex_act}]]></variableExpression>
+	</variable>
+	<variable name="med_oper_2" class="java.lang.Long" calculation="Sum">
+		<variableExpression><![CDATA[$F{medid_oper}]]></variableExpression>
+	</variable>
+	<variable name="fact_con_lect_2" class="java.lang.Long" calculation="Sum">
+		<variableExpression><![CDATA[$F{fact_con_lect}]]></variableExpression>
+	</variable>
+	<variable name="fact_sin_med_2" class="java.lang.Long" calculation="Sum">
+		<variableExpression><![CDATA[$F{fact_sin_med}]]></variableExpression>
+	</variable>
+	<variable name="fact_con_prom_2" class="java.lang.Long" calculation="Sum">
+		<variableExpression><![CDATA[$F{fact_con_prom}]]></variableExpression>
+	</variable>
+	<variable name="fact_agua_1" class="java.math.BigDecimal" resetType="Group" resetGroup="grProvincia" calculation="Sum">
+		<variableExpression><![CDATA[$F{fact_agua}]]></variableExpression>
+	</variable>
+	<variable name="fact_alcant_1" class="java.math.BigDecimal" resetType="Group" resetGroup="grProvincia" calculation="Sum">
+		<variableExpression><![CDATA[$F{fact_alcant}]]></variableExpression>
+	</variable>
+	<variable name="fact_agua_2" class="java.math.BigDecimal" calculation="Sum">
+		<variableExpression><![CDATA[$F{fact_agua}]]></variableExpression>
+	</variable>
+	<variable name="fact_alcant_2" class="java.math.BigDecimal" calculation="Sum">
+		<variableExpression><![CDATA[$F{fact_alcant}]]></variableExpression>
+	</variable>
+	<group name="grProvincia">
+		<groupExpression><![CDATA[$F{id_provincia}]]></groupExpression>
+		<groupHeader>
+			<band height="22">
+				<textField>
+					<reportElement x="0" y="0" width="555" height="22"/>
+					<box>
+						<topPen lineWidth="0.5" lineStyle="Dashed"/>
+					</box>
+					<textElement verticalAlignment="Middle" markup="none">
+						<font size="7"/>
+					</textElement>
+					<textFieldExpression class="java.lang.String"><![CDATA["JEFATURA ZONAL: "+$F{desc_provincia}]]></textFieldExpression>
+				</textField>
+			</band>
+		</groupHeader>
+		<groupFooter>
+			<band height="15">
+				<staticText>
+					<reportElement x="0" y="1" width="90" height="12"/>
+					<box>
+						<pen lineStyle="Dashed"/>
+						<topPen lineWidth="0.5" lineStyle="Dashed"/>
+						<leftPen lineStyle="Dashed"/>
+						<bottomPen lineStyle="Dashed"/>
+						<rightPen lineStyle="Dashed"/>
+					</box>
+					<textElement verticalAlignment="Middle">
+						<font size="7"/>
+					</textElement>
+					<text><![CDATA[TOTAL JEF. ZONAL]]></text>
+				</staticText>
+				<textField>
+					<reportElement x="90" y="1" width="50" height="12"/>
+					<box>
+						<pen lineStyle="Dashed"/>
+						<topPen lineWidth="0.5" lineStyle="Dashed"/>
+						<leftPen lineStyle="Dashed"/>
+						<bottomPen lineStyle="Dashed"/>
+						<rightPen lineStyle="Dashed"/>
+					</box>
+					<textElement textAlignment="Right" verticalAlignment="Middle">
+						<font size="7"/>
+					</textElement>
+					<textFieldExpression class="java.lang.Long"><![CDATA[$V{conex_inact_1}]]></textFieldExpression>
+				</textField>
+				<textField>
+					<reportElement x="140" y="1" width="50" height="12"/>
+					<box>
+						<pen lineStyle="Dashed"/>
+						<topPen lineWidth="0.5" lineStyle="Dashed"/>
+						<leftPen lineStyle="Dashed"/>
+						<bottomPen lineStyle="Dashed"/>
+						<rightPen lineStyle="Dashed"/>
+					</box>
+					<textElement textAlignment="Right" verticalAlignment="Middle">
+						<font size="7"/>
+					</textElement>
+					<textFieldExpression class="java.lang.Long"><![CDATA[$V{conex_act_1}]]></textFieldExpression>
+				</textField>
+				<textField>
+					<reportElement x="190" y="1" width="50" height="12"/>
+					<box>
+						<pen lineStyle="Dashed"/>
+						<topPen lineWidth="0.5" lineStyle="Dashed"/>
+						<leftPen lineStyle="Dashed"/>
+						<bottomPen lineStyle="Dashed"/>
+						<rightPen lineStyle="Dashed"/>
+					</box>
+					<textElement textAlignment="Right" verticalAlignment="Middle">
+						<font size="7"/>
+					</textElement>
+					<textFieldExpression class="java.lang.Long"><![CDATA[$V{med_oper_1}]]></textFieldExpression>
+				</textField>
+				<textField>
+					<reportElement x="240" y="1" width="59" height="12"/>
+					<box>
+						<pen lineStyle="Dashed"/>
+						<topPen lineWidth="0.5" lineStyle="Dashed"/>
+						<leftPen lineStyle="Dashed"/>
+						<bottomPen lineStyle="Dashed"/>
+						<rightPen lineStyle="Dashed"/>
+					</box>
+					<textElement textAlignment="Right" verticalAlignment="Middle">
+						<font size="7"/>
+					</textElement>
+					<textFieldExpression class="java.lang.Long"><![CDATA[$V{fact_con_lect_1}]]></textFieldExpression>
+				</textField>
+				<textField>
+					<reportElement x="415" y="1" width="70" height="12"/>
+					<box>
+						<pen lineStyle="Dashed"/>
+						<topPen lineWidth="0.5" lineStyle="Dashed"/>
+						<leftPen lineStyle="Dashed"/>
+						<bottomPen lineStyle="Dashed"/>
+						<rightPen lineStyle="Dashed"/>
+					</box>
+					<textElement textAlignment="Right" verticalAlignment="Middle">
+						<font size="7"/>
+					</textElement>
+					<textFieldExpression class="java.lang.String"><![CDATA[$P{REPORT_SCRIPTLET}.formatearNumeroDecimal($V{fact_agua_1},$P{TIPO_SALIDA})]]></textFieldExpression>
+				</textField>
+				<textField>
+					<reportElement x="299" y="1" width="58" height="12"/>
+					<box>
+						<pen lineStyle="Dashed"/>
+						<topPen lineWidth="0.5" lineStyle="Dashed"/>
+						<leftPen lineStyle="Dashed"/>
+						<bottomPen lineStyle="Dashed"/>
+						<rightPen lineStyle="Dashed"/>
+					</box>
+					<textElement textAlignment="Right" verticalAlignment="Middle">
+						<font size="7"/>
+					</textElement>
+					<textFieldExpression class="java.lang.Long"><![CDATA[$V{fact_con_prom_1}]]></textFieldExpression>
+				</textField>
+				<textField>
+					<reportElement x="357" y="1" width="58" height="12"/>
+					<box>
+						<pen lineStyle="Dashed"/>
+						<topPen lineWidth="0.5" lineStyle="Dashed"/>
+						<leftPen lineStyle="Dashed"/>
+						<bottomPen lineStyle="Dashed"/>
+						<rightPen lineStyle="Dashed"/>
+					</box>
+					<textElement textAlignment="Right" verticalAlignment="Middle">
+						<font size="7"/>
+					</textElement>
+					<textFieldExpression class="java.lang.Long"><![CDATA[$V{fact_sin_med_1}]]></textFieldExpression>
+				</textField>
+				<textField>
+					<reportElement x="485" y="1" width="70" height="12"/>
+					<box>
+						<pen lineStyle="Dashed"/>
+						<topPen lineWidth="0.5" lineStyle="Dashed"/>
+						<leftPen lineStyle="Dashed"/>
+						<bottomPen lineStyle="Dashed"/>
+						<rightPen lineStyle="Dashed"/>
+					</box>
+					<textElement textAlignment="Right" verticalAlignment="Middle">
+						<font size="7"/>
+					</textElement>
+					<textFieldExpression class="java.lang.String"><![CDATA[$P{REPORT_SCRIPTLET}.formatearNumeroDecimal($V{fact_alcant_1},$P{TIPO_SALIDA})]]></textFieldExpression>
+				</textField>
+			</band>
+		</groupFooter>
+	</group>
+	<background>
+		<band splitType="Stretch"/>
+	</background>
+	<title>
+		<band height="56" splitType="Stretch">
+			<textField>
+				<reportElement x="0" y="0" width="81" height="36"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle" markup="none">
+					<font size="7"/>
+				</textElement>
+				<textFieldExpression class="java.lang.String"><![CDATA["EPS GRAU S.A.\nOficina de Informática"]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="130" y="20" width="330" height="34"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle" markup="none">
+					<font size="7"/>
+				</textElement>
+				<textFieldExpression class="java.lang.String"><![CDATA["Formato No. 03\nRESUMEN DE INFORMACIÓN DE VENTAS POR LOCALIDAD\nMes: "+$P{desc_mes}+"  -  Año: "+$P{anio}]]></textFieldExpression>
+			</textField>
+		</band>
+	</title>
+	<pageHeader>
+		<band height="24" splitType="Stretch">
+			<staticText>
+				<reportElement x="0" y="0" width="90" height="24"/>
+				<box>
+					<topPen lineWidth="0.5" lineStyle="Dashed"/>
+					<bottomPen lineWidth="0.5" lineStyle="Dashed"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="7"/>
+				</textElement>
+				<text><![CDATA[CATEGORIA]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="140" y="12" width="50" height="12"/>
+				<box>
+					<topPen lineWidth="0.0" lineStyle="Dashed"/>
+					<bottomPen lineWidth="0.5" lineStyle="Dashed"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="7"/>
+				</textElement>
+				<text><![CDATA[ACTIVAS]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="90" y="12" width="50" height="12"/>
+				<box>
+					<topPen lineWidth="0.0" lineStyle="Dashed"/>
+					<bottomPen lineWidth="0.5" lineStyle="Dashed"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="7"/>
+				</textElement>
+				<text><![CDATA[INACTIVAS]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="190" y="12" width="50" height="12"/>
+				<box>
+					<topPen lineWidth="0.0" lineStyle="Dashed"/>
+					<bottomPen lineWidth="0.5" lineStyle="Dashed"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="7"/>
+				</textElement>
+				<text><![CDATA[MED. OPER]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="90" y="0" width="150" height="12"/>
+				<box>
+					<topPen lineWidth="0.5" lineStyle="Dashed"/>
+					<bottomPen lineWidth="0.5" lineStyle="Dashed"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="7"/>
+				</textElement>
+				<text><![CDATA[CONEXIONES]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="240" y="0" width="175" height="12"/>
+				<box>
+					<topPen lineWidth="0.5" lineStyle="Dashed"/>
+					<bottomPen lineWidth="0.5" lineStyle="Dashed"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="7"/>
+				</textElement>
+				<text><![CDATA[FACTURACIÓN (M3)]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="357" y="12" width="58" height="12"/>
+				<box>
+					<topPen lineWidth="0.0" lineStyle="Dashed"/>
+					<bottomPen lineWidth="0.5" lineStyle="Dashed"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="7"/>
+				</textElement>
+				<text><![CDATA[SIN MEDIDOR]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="299" y="12" width="58" height="12"/>
+				<box>
+					<topPen lineWidth="0.0" lineStyle="Dashed"/>
+					<bottomPen lineWidth="0.5" lineStyle="Dashed"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="7"/>
+				</textElement>
+				<text><![CDATA[PROMEDIO]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="240" y="12" width="59" height="12"/>
+				<box>
+					<topPen lineWidth="0.0" lineStyle="Dashed"/>
+					<bottomPen lineWidth="0.5" lineStyle="Dashed"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="7"/>
+				</textElement>
+				<text><![CDATA[LECTURA]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="415" y="0" width="70" height="24"/>
+				<box>
+					<topPen lineWidth="0.5" lineStyle="Dashed"/>
+					<bottomPen lineWidth="0.5" lineStyle="Dashed"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle" markup="none">
+					<font size="7"/>
+				</textElement>
+				<textFieldExpression class="java.lang.String"><![CDATA["S/\nFACT AGUA SIN IGV"]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="485" y="0" width="70" height="24"/>
+				<box>
+					<topPen lineWidth="0.5" lineStyle="Dashed"/>
+					<bottomPen lineWidth="0.5" lineStyle="Dashed"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle" markup="none">
+					<font size="7"/>
+				</textElement>
+				<textFieldExpression class="java.lang.String"><![CDATA["S/\nFACT ALCANT. SIN IGV"]]></textFieldExpression>
+			</textField>
+		</band>
+	</pageHeader>
+	<columnHeader>
+		<band height="12"/>
+	</columnHeader>
+	<detail>
+		<band height="12" splitType="Stretch">
+			<textField>
+				<reportElement x="0" y="0" width="90" height="12"/>
+				<textElement verticalAlignment="Middle" markup="none">
+					<font size="7"/>
+				</textElement>
+				<textFieldExpression class="java.lang.String"><![CDATA[$F{desc_categoria}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="90" y="0" width="50" height="12"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle" markup="none">
+					<font size="7"/>
+				</textElement>
+				<textFieldExpression class="java.lang.Long"><![CDATA[$F{conex_inact}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="140" y="0" width="50" height="12"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle" markup="none">
+					<font size="7"/>
+				</textElement>
+				<textFieldExpression class="java.lang.Long"><![CDATA[$F{conex_act}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="190" y="0" width="50" height="12"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle" markup="none">
+					<font size="7"/>
+				</textElement>
+				<textFieldExpression class="java.lang.Long"><![CDATA[$F{medid_oper}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="240" y="0" width="59" height="12"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle" markup="none">
+					<font size="7"/>
+				</textElement>
+				<textFieldExpression class="java.lang.Long"><![CDATA[$F{fact_con_lect}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="357" y="0" width="58" height="12"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle" markup="none">
+					<font size="7"/>
+				</textElement>
+				<textFieldExpression class="java.lang.Long"><![CDATA[$F{fact_sin_med}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="299" y="0" width="58" height="12"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle" markup="none">
+					<font size="7"/>
+				</textElement>
+				<textFieldExpression class="java.lang.Long"><![CDATA[$F{fact_con_prom}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="415" y="0" width="70" height="12"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle" markup="none">
+					<font size="7"/>
+				</textElement>
+				<textFieldExpression class="java.lang.String"><![CDATA[$P{REPORT_SCRIPTLET}.formatearNumeroDecimal($F{fact_agua},$P{TIPO_SALIDA})]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="485" y="0" width="70" height="12"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle" markup="none">
+					<font size="7"/>
+				</textElement>
+				<textFieldExpression class="java.lang.String"><![CDATA[$P{REPORT_SCRIPTLET}.formatearNumeroDecimal($F{fact_alcant},$P{TIPO_SALIDA})]]></textFieldExpression>
+			</textField>
+		</band>
+	</detail>
+	<pageFooter>
+		<band height="14" splitType="Stretch"/>
+	</pageFooter>
+	<summary>
+		<band height="15" splitType="Stretch">
+			<subreport runToBottom="false">
+				<reportElement positionType="Float" x="0" y="0" width="555" height="8"/>
+				<subreportParameter name="anio">
+					<subreportParameterExpression><![CDATA[$P{anio}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="TIPO_SALIDA">
+					<subreportParameterExpression><![CDATA[$P{TIPO_SALIDA}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="mes">
+					<subreportParameterExpression><![CDATA[$P{mes}]]></subreportParameterExpression>
+				</subreportParameter>
+				<connectionExpression><![CDATA[$P{REPORT_CONNECTION}]]></connectionExpression>
+				<subreportExpression class="java.lang.String"><![CDATA[$P{SUBREPORT_DIR}+"Rep_Plan_Formato03_Resumen.jasper"]]></subreportExpression>
+			</subreport>
+		</band>
+	</summary>
+</jasperReport>

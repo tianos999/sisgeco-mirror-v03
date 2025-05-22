@@ -1,0 +1,200 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="Rep_OI_Estadistica_Mensual_Convenios_Facilidades_Pago_Plazo_Pactado_TotalEmpresa" pageWidth="802" pageHeight="555" orientation="Landscape" columnWidth="802" leftMargin="0" rightMargin="0" topMargin="0" bottomMargin="0">
+	<property name="ireport.zoom" value="3.5369215365000035"/>
+	<property name="ireport.x" value="265"/>
+	<property name="ireport.y" value="0"/>
+	<parameter name="SUBREPORT_DIR" class="java.lang.String"/>
+	<parameter name="id_localidad" class="java.lang.Long">
+		<defaultValueExpression><![CDATA[]]></defaultValueExpression>
+	</parameter>
+	<parameter name="mes" class="java.lang.Integer">
+		<defaultValueExpression><![CDATA[6]]></defaultValueExpression>
+	</parameter>
+	<parameter name="anio" class="java.lang.Integer">
+		<defaultValueExpression><![CDATA[2013]]></defaultValueExpression>
+	</parameter>
+	<parameter name="desc_localidad" class="java.lang.String"/>
+	<queryString>
+		<![CDATA[select * from estadisticos.sp_consulta_estadistico_servicios_resumen(3,$P{anio}, $P{mes},$P{id_localidad});]]>
+	</queryString>
+	<field name="num_servicio" class="java.lang.Integer"/>
+	<field name="desc_servicio" class="java.lang.String"/>
+	<field name="recepcionados" class="java.lang.Long"/>
+	<field name="atendidos" class="java.lang.Long"/>
+	<field name="pendientes" class="java.lang.Long"/>
+	<field name="t_prom_atencion" class="java.lang.Integer"/>
+	<variable name="recepcionados_1" class="java.lang.Long" calculation="Sum">
+		<variableExpression><![CDATA[$F{recepcionados}]]></variableExpression>
+	</variable>
+	<variable name="atendidos_1" class="java.lang.Long" calculation="Sum">
+		<variableExpression><![CDATA[$F{atendidos}]]></variableExpression>
+	</variable>
+	<variable name="pendientes_1" class="java.lang.Long" calculation="Sum">
+		<variableExpression><![CDATA[$F{pendientes}]]></variableExpression>
+	</variable>
+	<variable name="t_prom_atencion_1" class="java.lang.Integer" calculation="Average">
+		<variableExpression><![CDATA[$F{t_prom_atencion}]]></variableExpression>
+	</variable>
+	<title>
+		<band height="10">
+			<textField>
+				<reportElement mode="Transparent" x="25" y="0" width="777" height="9" backcolor="#FFFFFF"/>
+				<textElement markup="none">
+					<font size="7" isBold="true"/>
+				</textElement>
+				<textFieldExpression class="java.lang.String"><![CDATA["RESUMEN LOCALIDAD: "+$P{desc_localidad}]]></textFieldExpression>
+			</textField>
+		</band>
+	</title>
+	<detail>
+		<band height="9">
+			<textField>
+				<reportElement x="690" y="0" width="70" height="9"/>
+				<box rightPadding="5"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font size="6"/>
+				</textElement>
+				<textFieldExpression class="java.lang.Long"><![CDATA[$F{pendientes}]]></textFieldExpression>
+			</textField>
+			<textField evaluationTime="Auto" pattern="###0.00">
+				<reportElement x="470" y="0" width="40" height="9"/>
+				<box rightPadding="5"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font size="6"/>
+				</textElement>
+				<textFieldExpression class="java.lang.Double"><![CDATA[$V{recepcionados_1}==0?
+0:
+100*(double)$F{recepcionados}/(double)$V{recepcionados_1}]]></textFieldExpression>
+			</textField>
+			<textField evaluationTime="Auto" pattern="###0.00">
+				<reportElement x="760" y="0" width="40" height="9"/>
+				<box rightPadding="5"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font size="6"/>
+				</textElement>
+				<textFieldExpression class="java.lang.Double"><![CDATA[$V{pendientes_1}==0?
+0:
+100*(double)$F{pendientes}/(double)$V{pendientes_1}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="400" y="0" width="70" height="9"/>
+				<box rightPadding="5"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font size="6"/>
+				</textElement>
+				<textFieldExpression class="java.lang.Long"><![CDATA[$F{recepcionados}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="25" y="0" width="35" height="9"/>
+				<box rightPadding="5"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font size="6"/>
+				</textElement>
+				<textFieldExpression class="java.lang.Integer"><![CDATA[$F{num_servicio}]]></textFieldExpression>
+			</textField>
+			<textField pattern="">
+				<reportElement stretchType="RelativeToBandHeight" x="60" y="0" width="335" height="9"/>
+				<textElement verticalAlignment="Middle">
+					<font size="6" isStrikeThrough="false"/>
+				</textElement>
+				<textFieldExpression class="java.lang.String"><![CDATA[$F{desc_servicio}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="510" y="0" width="70" height="9"/>
+				<box rightPadding="5"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font size="6"/>
+				</textElement>
+				<textFieldExpression class="java.lang.Long"><![CDATA[$F{atendidos}]]></textFieldExpression>
+			</textField>
+			<textField evaluationTime="Auto" pattern="###0.00">
+				<reportElement x="580" y="0" width="40" height="9"/>
+				<box rightPadding="5"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font size="6"/>
+				</textElement>
+				<textFieldExpression class="java.lang.Double"><![CDATA[$V{atendidos_1}==0?
+0:
+100*(double)$F{atendidos}/(double)$V{atendidos_1}]]></textFieldExpression>
+			</textField>
+			<textField pattern="" isBlankWhenNull="false">
+				<reportElement mode="Transparent" x="620" y="0" width="70" height="9" forecolor="#000000" backcolor="#FFFFFF"/>
+				<box rightPadding="20"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle" rotation="None" lineSpacing="Single" markup="none">
+					<font fontName="SansSerif" size="6" isBold="false" isItalic="false" isUnderline="false" isStrikeThrough="false" pdfFontName="Helvetica" pdfEncoding="Cp1252" isPdfEmbedded="false"/>
+				</textElement>
+				<textFieldExpression class="java.lang.String"><![CDATA[$F{t_prom_atencion}==null?"-":String.valueOf($F{t_prom_atencion})]]></textFieldExpression>
+			</textField>
+		</band>
+	</detail>
+	<summary>
+		<band height="10">
+			<textField>
+				<reportElement x="400" y="0" width="70" height="9"/>
+				<box rightPadding="5"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font size="6"/>
+				</textElement>
+				<textFieldExpression class="java.lang.Long"><![CDATA[$V{recepcionados_1}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="510" y="0" width="70" height="9"/>
+				<box rightPadding="5"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font size="6"/>
+				</textElement>
+				<textFieldExpression class="java.lang.Long"><![CDATA[$V{atendidos_1}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="25" y="0" width="370" height="9"/>
+				<textElement verticalAlignment="Middle">
+					<font size="6" isBold="true"/>
+				</textElement>
+				<textFieldExpression class="java.lang.String"><![CDATA["TOTAL: "+$P{desc_localidad}]]></textFieldExpression>
+			</textField>
+			<textField evaluationTime="Auto" pattern="#,##0.00" isBlankWhenNull="true">
+				<reportElement x="470" y="0" width="40" height="9"/>
+				<box rightPadding="5"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font size="6"/>
+				</textElement>
+				<textFieldExpression class="java.math.BigDecimal"><![CDATA[(BigDecimal.valueOf(100))]]></textFieldExpression>
+			</textField>
+			<textField evaluationTime="Auto" pattern="#,##0.00" isBlankWhenNull="true">
+				<reportElement x="580" y="0" width="40" height="9"/>
+				<box rightPadding="5"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font size="6"/>
+				</textElement>
+				<textFieldExpression class="java.math.BigDecimal"><![CDATA[(BigDecimal.valueOf(100))]]></textFieldExpression>
+			</textField>
+			<textField evaluationTime="Auto" pattern="#,##0.00" isBlankWhenNull="true">
+				<reportElement x="760" y="0" width="40" height="9"/>
+				<box rightPadding="5"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font size="6"/>
+				</textElement>
+				<textFieldExpression class="java.math.BigDecimal"><![CDATA[(BigDecimal.valueOf(100))]]></textFieldExpression>
+			</textField>
+			<line>
+				<reportElement x="25" y="0" width="777" height="1"/>
+			</line>
+			<textField pattern="" isBlankWhenNull="false">
+				<reportElement mode="Transparent" x="620" y="0" width="70" height="9" forecolor="#000000" backcolor="#FFFFFF"/>
+				<box rightPadding="20"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle" rotation="None" lineSpacing="Single" markup="none">
+					<font fontName="SansSerif" size="6" isBold="false" isItalic="false" isUnderline="false" isStrikeThrough="false" pdfFontName="Helvetica" pdfEncoding="Cp1252" isPdfEmbedded="false"/>
+				</textElement>
+				<textFieldExpression class="java.lang.String"><![CDATA[$V{t_prom_atencion_1}==null?"-":String.valueOf($V{t_prom_atencion_1})]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="690" y="0" width="70" height="9"/>
+				<box rightPadding="5"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font size="6"/>
+				</textElement>
+				<textFieldExpression class="java.lang.Long"><![CDATA[$V{pendientes_1}]]></textFieldExpression>
+			</textField>
+		</band>
+	</summary>
+</jasperReport>

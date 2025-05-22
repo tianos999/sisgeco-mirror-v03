@@ -1,0 +1,48 @@
+<html>
+    <head>
+            <link rel="shortcut icon" href="https://www.epsgrau.pe/webpage/common/img/logo.ico" type="image/x-icon"></link>
+            <!-- HTML MOSTRADO EN WEB, NO RECONOCE TILDES A PESAR DE ESTA LINEA, EN confirmación-atencion-problema-email.html (vista en email) si reconoce tilds aún sin esa línea-->
+            <!--<meta http-equiv="content-type" content="text/html; charset=utf-8"/>--> 
+            <meta name="viewport" content="width=device-width, initial-scale=1"></meta>             
+            <title>CONFIRMACION ATENCION PROBLEMA</title>
+            <style>
+            .container{color:#666; width: 500px; margin: 0 auto; text-align: center;}
+            body{margin: 0; font-family: Helvetica, Arial, Sans-serif;}
+            h2{margin:0; color: #254181;}
+            a{text-decoration:none; color: #254181;}
+            .img-responsive{ width:100%;}            
+            .btn-link-2{ padding: 20px; color: white; font-size: 16px; background: rgb(1, 67, 127); text-decoration: none; border-radius: 5px; moz-box-shadow: 0 4px 4px rgba(0, 0, 0, 0.4); -webkit-box-shadow: 0 4px 4px rgba(0, 0, 0, 0.4); box-shadow: 0 4px 4px rgba(0, 0, 0, 0.4);}            
+            </style>
+    </head>
+    <body>
+        <div class="container">
+            <img src="https://www.epsgrau.pe/webpage/controlador/archivos/19865.png" alt="EPS GRAU"></img>            
+            <!--<form th:action="@{http://localhost:8080/SistemaComercialEPS/servicioWeb/responderAtencionProblema.htm}" method="POST">   caso de prueba test_6 -->
+            <form th:action="@{https://sisgeco.epsgrau.pe/SISGECO/servicioWeb/responderAtencionProblema.htm}" method="POST">  <!--caso de prueba test_6-->
+                <!--<h2>ATENCIÓN DE PROBLEMA PK 3</h2><br>
+                <b>Hola, <span th:text="${nombre}"></span>, se ha atendido el problema que reportó</b>
+                <br><br>
+                <b>N° problema: <span th:text="${id_corr_problema}"></span></b><br>
+                <b>Tipo problema: <span th:text="${tipo_problema}"></span></b><br>
+                <b>Fecha: <span th:text="${fecha_problema}"></span></b><br>            
+                <br><br>               -->
+
+                <b>Para registrar su <span th:text="${conformidad_inconformidad}"></span> puede llenar alguna observaci&oacute;n (es opcional, m&aacute;ximo 100 caracteres), luego de click en el bot&oacute;n para finalizar.</p></b> <!-- para ver el html usamos &; para que salgan las tildes porque con charset=utf-8" ´no funciona-->
+                <input type="text" name ="obsCon" size="80"/><br><br>
+                <!--<input type="submit" name="btnCon" value="Estoy conforme"><br><br>-->
+                <button type="submit" name="btnCon" th:value="${conformeInconforme}">Registrar <span th:text="${conformidad_inconformidad}"></span></button><br><br>
+                <!--<input type="hidden" name ="tokCon" th:value="${token_conformidad}"/>-->
+                <input type="hidden" name ="tokCon" th:value="${token}"/>
+                                                
+                <!--<b>Observaciones</b><br><br>
+                <input type="text" name ="obsInc" size="60"/><br><br>
+                <input type="submit" name="btnInc" value="Estoy inconforme"><br><br>
+                <button type="submit" name="btnInc" value="2">Estoy inconforme</button><br><br>
+                <input type="hidden" name ="tokInc" th:value="${token_inconformidad}"/>                                -->
+                
+                <!--<br><br><p th:text="${mensaje_aux}"></p><br><br>-->
+                
+            </form>            
+        </div>                        
+    </body>
+</html>

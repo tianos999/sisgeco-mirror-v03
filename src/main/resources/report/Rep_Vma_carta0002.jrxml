@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="report name" pageWidth="595" pageHeight="842" columnWidth="535" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="c6ca4ffa-2900-4959-bb21-305d03f39644">
+	<property name="ireport.zoom" value="1.331000000000001"/>
+	<property name="ireport.x" value="0"/>
+	<property name="ireport.y" value="240"/>
+	<parameter name="numInscripcion" class="java.lang.Long"/>
+	<parameter name="SUBREPORT_DIR" class="java.lang.String"/>
+	<queryString>
+		<![CDATA[select * from sp_obtener_datos_usuario_und_x_suministro($P{numInscripcion});]]>
+	</queryString>
+	<field name="num_und" class="java.lang.Long"/>
+	<field name="ciiu_descripcion" class="java.lang.String"/>
+	<field name="fecha_inspeccion_s" class="java.lang.String"/>
+	<field name="suministro" class="java.lang.Long"/>
+	<field name="titular" class="java.lang.String"/>
+	<field name="direccion" class="java.lang.String"/>
+	<field name="parametros_anexo1" class="java.lang.String"/>
+	<field name="factor_ajuste_total" class="java.math.BigDecimal"/>
+	<field name="parametros_anexo2" class="java.lang.String"/>
+	<field name="fecha_muestra" class="java.lang.String"/>
+	<field name="mes_a_facturar" class="java.lang.String"/>
+	<field name="nombre_comercial" class="java.lang.String"/>
+	<background>
+		<band splitType="Stretch"/>
+	</background>
+	<title>
+		<band height="175" splitType="Stretch">
+			<textField pattern="dd MMMMM yyyy">
+				<reportElement x="367" y="41" width="136" height="20" uuid="de6ee83f-5b51-4278-8a4c-335ff9e820e2"/>
+				<textElement verticalAlignment="Middle">
+					<font size="9" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[new Date()]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="298" y="41" width="69" height="20" uuid="967ead38-2efa-489f-9d4b-da764934feec"/>
+				<box rightPadding="2"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font size="9" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Piura]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="49" y="53" width="237" height="20" uuid="9a00e3d2-f892-4c93-a254-4661e9a9176a"/>
+				<textElement verticalAlignment="Middle">
+					<font size="9"/>
+				</textElement>
+				<text><![CDATA[CARTA N°XXX-2024-EPS GRAU S.A-340.30-340]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="49" y="83" width="362" height="20" uuid="da5b5a52-6a91-4ee5-b6ed-95e52a221b52"/>
+				<textElement verticalAlignment="Middle">
+					<font size="9"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Señor(es) "+$F{titular}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="49" y="103" width="362" height="20" uuid="f36499e2-b91e-4b1b-841f-b33f1d82e41f"/>
+				<textElement verticalAlignment="Middle">
+					<font size="9"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Titular de la Conexión con Código de Suministro N° "+$F{suministro}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="49" y="123" width="454" height="20" uuid="57311512-f1ba-4013-bb09-1f6e5023c0ab"/>
+				<textElement verticalAlignment="Middle">
+					<font size="9"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Direccion "+$F{direccion}]]></textFieldExpression>
+			</textField>
+			<image>
+				<reportElement key="image-1" x="49" y="0" width="100" height="41" uuid="03f3c6a5-f082-4ab9-a380-8f178b8a56ed"/>
+				<imageExpression><![CDATA[$P{SUBREPORT_DIR}+"logoeps.jpg"]]></imageExpression>
+			</image>
+			<image>
+				<reportElement key="image-1" x="403" y="0" width="100" height="41" uuid="3d158cb4-b3f4-44bd-925f-0c6170164710"/>
+				<imageExpression><![CDATA[$P{SUBREPORT_DIR}+"logo_vma.jpg"]]></imageExpression>
+			</image>
+			<textField>
+				<reportElement x="49" y="143" width="454" height="20" uuid="44f97779-98a3-4def-9936-cb7066a0b036"/>
+				<textElement markup="html"/>
+				<textFieldExpression><![CDATA["<b>Asunto:</b>"+" Actualización Registro de Usuario No Doméstico por cumplimiento de los VMA"]]></textFieldExpression>
+			</textField>
+		</band>
+	</title>
+	<pageHeader>
+		<band height="518" splitType="Stretch">
+			<textField>
+				<reportElement x="49" y="0" width="454" height="518" uuid="a6255d96-3826-494b-b9c9-33c2a59fc8af"/>
+				<textElement textAlignment="Justified" markup="html">
+					<font size="9"/>
+				</textElement>
+				<textFieldExpression><![CDATA["De mi consideración:"+"<br><br>Tengo el agrado de dirigirme a usted, por medio del cual informarle que en cumplimiento al reglamento <b>D.S N°010-2019-VIVIENDA</b> por el cual se "+"“Aprueban los Valores Máximos Admisibles (VMA) para las descargas de aguas residuales no domésticas en el sistema de alcantarillado sanitario”; y por la actividad no doméstica <b>"+$F{nombre_comercial}+" que funciona en su predio, se recomienda </b> presentar la siguiente documentación para el cumplimiento de la Normativa de los VMA, con la finalidad de <b>Actualizar el Registro de Usuario No Doméstico del presente año:</b><br><br><b>1.</b> Copia simple de resultados de análisis del laboratorio acreditado por INACAL-DA de los parámetros <b>Demanda Bioquímica de Oxígeno, Demanda Química de Oxígeno, Sólidos Suspendidos Totales, Aceites y Grasas, Sólidos Sedimentables, Nitrógeno Amoniacal, Sulfuros, Sulfatos, pH y Temperatura</b> en función a la actividad <b>"+$F{ciiu_descripcion}+",</b> y en concordancia establecida en el Anexo de la R.M N°360-2016-VIVIENDA y su modificatoria.<br><br>"+"<b>2.</b> Esquema de los puntos de descarga de las aguas residuales, esquema de procesos unitarios de la actividad que realiza, diagrama de flujo del tipo de tratamiento que brinda al agua residual; de ser el caso, debe incluir las características de calidad del agua residual no doméstica tratada, su caudal de descarga e insumos químicos utilizados. (Presentar este requisito en caso realice tratamiento).<br><br>"+" Al respecto, es necesario precisarle, que en caso incumpla con presentar los requisitos establecidos en el D.S N°010-2019-VIVIENDA y <b>normativa complementaria R.C.D N°011-2020-SUNASS-CD,</b> o incumpla con subsanar las observaciones efectuadas; vencido el plazo EPS GRAU S.A procederá a la respectiva Actualización de Registro Usuario No Doméstico y <b>en caso se crea conveniente se realizará el monitoreo inopinado de las aguas residuales no domésticas para verificación del cumplimiento de los Valores Máximos Admisibles (VMA) aplicando la normativa vigente </b>.<br><br>"+"Cabe indicar que según lo establecido en el Art. 18, inciso 18.1 del D.S N°010-2019-VIVIENDA, establece:<br>"+"<b>1. Determinar la ubicación del punto de toma de muestra del UND y 2. Verificar el estado del punto de toma de muestra del UND.</b> La inspección para la ejecución de los incisos 1 y 2 del párrafo procedente, requiere comunicación previa al UND. Dicha comunicación se realiza con cinco (05) días previos a la inspección a las instalaciones del UND de ser necesario. <br><br>"+"La documentación solicitada, deberá ser dirigida al EPS GRAU S.A, y entregada en la Oficina Responsable ubicada en la <b>esquina Av. Luis Eguiguren (Av. Ex Málaga) / Av. Las Casuarinas–Urb. Santa Isabel Referencia (costado de SUNARP)-Reservorio de Agua.</b> Trámites y/o consultas al correo electrónico <b>vma_grau@epsgrau.com.pe o Celular / Whatsapp: 976388381.</b><br><br>"+"Se adjunta Tríptico con la normativa vigente VMA.<br><br>"+"Hago propicia la oportunidad para expresarle los sentimientos de mi especial consideración.<br><br>"+"Atentamente,"]]></textFieldExpression>
+			</textField>
+		</band>
+	</pageHeader>
+</jasperReport>

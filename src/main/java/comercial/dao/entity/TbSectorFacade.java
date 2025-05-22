@@ -1,0 +1,29 @@
+/*
+ * To change this template, choose Tools | Templates
+ * and open the template in the editor.
+ */
+
+package comercial.dao.entity;
+
+import comercial.entity.TbSectorComercial;
+import java.util.List;
+import org.hibernate.Session;
+
+
+public class TbSectorFacade extends AbstractFacade<TbSectorComercial> implements TbSectorFacadeLocal {
+
+    public TbSectorFacade() {
+        super(TbSectorComercial.class);
+    }
+    @Override
+    public List<TbSectorComercial> findAllByRegCod(Session s, int regcod,int zoncod ) throws Exception{
+        List<TbSectorComercial> lista = null;
+        try {
+            lista=s.createQuery("from TbSectorComercial as o where o.tbSectorComercialPK.idProvincia =? and o.tbSectorComercialPK.idDistrito =?").setInteger(0, regcod).setInteger(1, zoncod).list();            
+        } catch (RuntimeException e) {            
+            throw e;
+        }
+        
+        return lista;
+    }
+}

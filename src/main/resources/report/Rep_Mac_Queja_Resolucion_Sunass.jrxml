@@ -1,0 +1,385 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="report name" pageWidth="595" pageHeight="842" whenNoDataType="AllSectionsNoDetail" columnWidth="555" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="59f7514f-dfc2-495d-9b0e-3f2e4795d5ca">
+	<property name="ireport.zoom" value="1.3636363636363715"/>
+	<property name="ireport.x" value="0"/>
+	<property name="ireport.y" value="0"/>
+	<parameter name="SUBREPORT_DIR" class="java.lang.String"/>
+	<parameter name="id_queja" class="java.lang.Long"/>
+	<queryString>
+		<![CDATA[select * from sp_rep_mac_queja_resolucion_sunass($P{id_queja});]]>
+	</queryString>
+	<field name="numero_resolucion" class="java.lang.String"/>
+	<field name="anio" class="java.lang.String"/>
+	<field name="fecha_emision" class="java.sql.Date"/>
+	<field name="parte_accionante" class="java.lang.String"/>
+	<field name="empresa_prestadora" class="java.lang.String"/>
+	<field name="tipo_documento_queja" class="java.lang.Integer"/>
+	<field name="num_reclamo_problema" class="java.lang.Long"/>
+	<field name="fecha_reclamo" class="java.sql.Date"/>
+	<field name="num_queja" class="java.lang.Long"/>
+	<field name="fecha_queja" class="java.sql.Timestamp"/>
+	<field name="queja_resolucion" class="java.lang.String"/>
+	<field name="num_inscripcion" class="java.lang.Long"/>
+	<field name="ubicacion_predio" class="java.lang.String"/>
+	<field name="direccion_notificar" class="java.lang.String"/>
+	<field name="complemento" class="java.lang.String"/>
+	<field name="observacion" class="java.lang.String"/>
+	<field name="tipo_sala" class="java.lang.String"/>
+	<field name="materia_controvertida" class="java.lang.String"/>
+	<field name="visto" class="java.lang.String"/>
+	<field name="analisis" class="java.lang.String"/>
+	<field name="articulos" class="java.lang.String"/>
+	<title>
+		<band height="329" splitType="Immediate">
+			<textField pattern="">
+				<reportElement x="144" y="8" width="252" height="39" uuid="a096af4e-c701-4b6b-aa2a-fce4c5930929">
+					<printWhenExpression><![CDATA[$F{numero_resolucion}!=null]]></printWhenExpression>
+				</reportElement>
+				<textElement textAlignment="Center" verticalAlignment="Middle" markup="html">
+					<font fontName="SansSerif" size="12" isBold="true" isItalic="false" isUnderline="false" isStrikeThrough="false" pdfFontName="Helvetica" isPdfEmbedded="false"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<textFieldExpression><![CDATA["DOCUMENTO DE RESOLUCIÓN ENVIADO POR SUNASS A EPS GRAU S.A."]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="56" y="73" width="386" height="15" uuid="e60fb1d5-c7cc-44f7-897f-4997381e1384">
+					<printWhenExpression><![CDATA[$F{numero_resolucion}!=null]]></printWhenExpression>
+				</reportElement>
+				<textElement verticalAlignment="Middle">
+					<font size="9" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA["N° "+$F{numero_resolucion}+" - "+$F{anio}+" - SUNASS / TRASS / SALA "
++($F{tipo_sala}==null?"":$F{tipo_sala})]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="56" y="88" width="26" height="15" uuid="7e31b061-bd6c-4b05-bcc5-3064f0c8529d">
+					<printWhenExpression><![CDATA[$F{numero_resolucion}!=null]]></printWhenExpression>
+				</reportElement>
+				<textElement verticalAlignment="Middle">
+					<font size="9"/>
+				</textElement>
+				<textFieldExpression><![CDATA["LIMA, "]]></textFieldExpression>
+			</textField>
+			<textField pattern="" isBlankWhenNull="true">
+				<reportElement x="82" y="88" width="122" height="15" uuid="f8c60a13-5bca-4ac7-84e9-caf5bf7c30dd">
+					<printWhenExpression><![CDATA[$F{numero_resolucion}!=null]]></printWhenExpression>
+				</reportElement>
+				<textElement verticalAlignment="Middle">
+					<font size="9"/>
+				</textElement>
+				<textFieldExpression><![CDATA[(new SimpleDateFormat("dd MMM yyyy",new Locale("es","PE")).format($F{fecha_emision})).toUpperCase()]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="82" y="54" width="400" height="16" forecolor="#CC3300" uuid="f8957187-7878-4a31-bf07-2aee7ee4ce32">
+					<printWhenExpression><![CDATA[$F{numero_resolucion}==null]]></printWhenExpression>
+				</reportElement>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="10" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA["NO SE ENCONTRÓ RESOLUCIÓN DE SUNASS DE RECLAMO "+$P{id_queja}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="56" y="139" width="118" height="12" uuid="ef9a4ed3-ffc1-4bbd-bc9e-cc13bd2ad779">
+					<printWhenExpression><![CDATA[$F{numero_resolucion}!=null]]></printWhenExpression>
+				</reportElement>
+				<textElement verticalAlignment="Middle">
+					<font size="9" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Parte Accionante]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="56" y="152" width="118" height="12" uuid="220adcf4-81c1-48c3-9ee3-c3a303825541">
+					<printWhenExpression><![CDATA[$F{numero_resolucion}!=null]]></printWhenExpression>
+				</reportElement>
+				<textElement verticalAlignment="Middle">
+					<font size="9" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Empresa Prestadora]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="56" y="177" width="118" height="12" uuid="51e0ddd4-df21-444d-9c5f-f587a0717b5b">
+					<printWhenExpression><![CDATA[$F{numero_resolucion}!=null]]></printWhenExpression>
+				</reportElement>
+				<textElement verticalAlignment="Middle">
+					<font size="9" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Ubicación de Conexión]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="56" y="164" width="118" height="12" uuid="5047b6c0-ef86-49d4-b047-472d2f63efdb">
+					<printWhenExpression><![CDATA[$F{numero_resolucion}!=null]]></printWhenExpression>
+				</reportElement>
+				<textElement verticalAlignment="Middle">
+					<font size="9" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Suministro]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="56" y="205" width="118" height="12" uuid="1bae5bef-da6a-4769-ac15-46f0ca68e0ae">
+					<printWhenExpression><![CDATA[$F{numero_resolucion}!=null]]></printWhenExpression>
+				</reportElement>
+				<textElement verticalAlignment="Middle">
+					<font size="9" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Dirección a notificar]]></text>
+			</staticText>
+			<textField isBlankWhenNull="true">
+				<reportElement x="185" y="139" width="252" height="12" uuid="555466db-d1c2-4078-abe1-a54839ed2197">
+					<printWhenExpression><![CDATA[$F{numero_resolucion}!=null]]></printWhenExpression>
+				</reportElement>
+				<textElement verticalAlignment="Middle">
+					<font size="9"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{parte_accionante}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="185" y="152" width="241" height="12" uuid="2137e103-36f8-42a7-9ee0-daf58d7a7ad5">
+					<printWhenExpression><![CDATA[$F{numero_resolucion}!=null]]></printWhenExpression>
+				</reportElement>
+				<textElement verticalAlignment="Middle">
+					<font size="9"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{empresa_prestadora}]]></textFieldExpression>
+			</textField>
+			<textField pattern="dd/MM/yyyy" isBlankWhenNull="true">
+				<reportElement x="374" y="114" width="63" height="12" uuid="563090ce-38e7-44e5-a780-42c6a99d95ab"/>
+				<textElement verticalAlignment="Middle">
+					<font size="9"/>
+				</textElement>
+				<textFieldExpression><![CDATA[new SimpleDateFormat("dd/MM/yyyy").format($F{fecha_reclamo})]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="185" y="177" width="252" height="28" uuid="2a7f9f47-24d6-43d5-a138-7d9bc27aa862">
+					<printWhenExpression><![CDATA[$F{numero_resolucion}!=null]]></printWhenExpression>
+				</reportElement>
+				<box topPadding="2"/>
+				<textElement verticalAlignment="Top">
+					<font size="9"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{ubicacion_predio}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="185" y="205" width="252" height="28" uuid="663a2717-2092-4b0b-8be7-ccc2a525fc89">
+					<printWhenExpression><![CDATA[$F{numero_resolucion}!=null]]></printWhenExpression>
+				</reportElement>
+				<box topPadding="2"/>
+				<textElement verticalAlignment="Top">
+					<font size="9" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{direccion_notificar}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="185" y="164" width="252" height="12" uuid="bbc4ca7a-9ae7-4014-868c-9392445e3929">
+					<printWhenExpression><![CDATA[$F{numero_resolucion}!=null]]></printWhenExpression>
+				</reportElement>
+				<textElement verticalAlignment="Middle">
+					<font size="9"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{num_inscripcion}]]></textFieldExpression>
+			</textField>
+			<textField isStretchWithOverflow="true">
+				<reportElement stretchType="RelativeToBandHeight" x="56" y="245" width="426" height="57" uuid="9989578b-1758-4438-b761-5d6d079ab086">
+					<printWhenExpression><![CDATA[$F{numero_resolucion}!=null]]></printWhenExpression>
+				</reportElement>
+				<textElement textAlignment="Justified" markup="html">
+					<font size="9"/>
+				</textElement>
+				<textFieldExpression><![CDATA[($F{visto}==null?"<b>COMPLEMENTO</b><br><br>"+$F{complemento}+"<br><br>":
+"<b>VISTO</b><br><br>"+$F{visto}
++"<br><br><b>MATERIA CONTROVERTIDA</b><br><br>"+$F{materia_controvertida}
++"<br><br><b>ANÁLISIS</b><br><br>"+$F{analisis}
++"<br><br>"
+)
+
+
++($F{observacion}!=null?"<br><b>OBSERVACIONES</b><br><br>"+$F{observacion}:"<br><br>")]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="174" y="139" width="11" height="12" uuid="590fdb87-83b0-4896-81f4-bcea5c6160d8">
+					<printWhenExpression><![CDATA[$F{numero_resolucion}!=null]]></printWhenExpression>
+				</reportElement>
+				<textElement verticalAlignment="Middle">
+					<font size="9"/>
+				</textElement>
+				<textFieldExpression><![CDATA[": "]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="122" y="159" width="11" height="12" uuid="032688d1-11c7-43fd-a252-c3310a0928b5">
+					<printWhenExpression><![CDATA[$F{numero_resolucion}!=null]]></printWhenExpression>
+				</reportElement>
+				<textElement verticalAlignment="Middle">
+					<font size="9"/>
+				</textElement>
+				<textFieldExpression><![CDATA[": "]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="363" y="114" width="11" height="12" uuid="95e81d94-c9ae-4e03-8c79-d97da001867c">
+					<printWhenExpression><![CDATA[$F{numero_resolucion}!=null]]></printWhenExpression>
+				</reportElement>
+				<textElement verticalAlignment="Middle">
+					<font size="9"/>
+				</textElement>
+				<textFieldExpression><![CDATA[": "]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="174" y="164" width="11" height="12" uuid="9be0e4dd-df87-4f0f-b18d-cd7602523af0">
+					<printWhenExpression><![CDATA[$F{numero_resolucion}!=null]]></printWhenExpression>
+				</reportElement>
+				<textElement verticalAlignment="Middle">
+					<font size="9"/>
+				</textElement>
+				<textFieldExpression><![CDATA[": "]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="174" y="177" width="11" height="12" uuid="ffbbed94-c0d9-4ee9-84bc-001d117a3f8f">
+					<printWhenExpression><![CDATA[$F{numero_resolucion}!=null]]></printWhenExpression>
+				</reportElement>
+				<textElement verticalAlignment="Middle">
+					<font size="9"/>
+				</textElement>
+				<textFieldExpression><![CDATA[": "]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="174" y="205" width="11" height="12" uuid="b29ca248-70d8-43dd-bea9-6d4380d55637">
+					<printWhenExpression><![CDATA[$F{numero_resolucion}!=null]]></printWhenExpression>
+				</reportElement>
+				<textElement verticalAlignment="Middle">
+					<font size="9"/>
+				</textElement>
+				<textFieldExpression><![CDATA[": "]]></textFieldExpression>
+			</textField>
+			<subreport>
+				<reportElement positionType="Float" x="42" y="0" width="91" height="54" uuid="3ccc6625-9c51-4f34-ba72-34e401bfadd8"/>
+				<subreportParameter name="SUBREPORT_DIR">
+					<subreportParameterExpression><![CDATA[$P{SUBREPORT_DIR}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="p_id_provincia">
+					<subreportParameterExpression><![CDATA[1]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="p_id_distrito">
+					<subreportParameterExpression><![CDATA[1]]></subreportParameterExpression>
+				</subreportParameter>
+				<connectionExpression><![CDATA[$P{REPORT_CONNECTION}]]></connectionExpression>
+				<subreportExpression><![CDATA[$P{SUBREPORT_DIR}+"rep_logo_dir_ruc_localidad.jasper"]]></subreportExpression>
+			</subreport>
+			<textField isBlankWhenNull="true">
+				<reportElement x="174" y="114" width="11" height="12" uuid="6446de2a-9180-4164-8f6a-8170688a7a1f">
+					<printWhenExpression><![CDATA[$F{numero_resolucion}!=null]]></printWhenExpression>
+				</reportElement>
+				<textElement verticalAlignment="Middle">
+					<font size="9"/>
+				</textElement>
+				<textFieldExpression><![CDATA[": "]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="185" y="114" width="60" height="12" uuid="631198f3-1d76-4f1f-bef7-fa3b1cb17334">
+					<printWhenExpression><![CDATA[$F{numero_resolucion}!=null]]></printWhenExpression>
+				</reportElement>
+				<textElement verticalAlignment="Middle">
+					<font size="9"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{num_reclamo_problema}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="56" y="127" width="118" height="12" uuid="06196cb4-75f7-423b-a418-3581e88201ca">
+					<printWhenExpression><![CDATA[$F{numero_resolucion}!=null]]></printWhenExpression>
+				</reportElement>
+				<textElement verticalAlignment="Middle">
+					<font size="9" isBold="true"/>
+				</textElement>
+				<text><![CDATA[N° queja]]></text>
+			</staticText>
+			<textField isBlankWhenNull="true">
+				<reportElement x="174" y="127" width="11" height="12" uuid="b2b279dd-b510-48de-8ef8-41d2e4610958">
+					<printWhenExpression><![CDATA[$F{numero_resolucion}!=null]]></printWhenExpression>
+				</reportElement>
+				<textElement verticalAlignment="Middle">
+					<font size="9"/>
+				</textElement>
+				<textFieldExpression><![CDATA[": "]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="185" y="127" width="60" height="12" uuid="8dc4568b-d9f9-4ceb-aa57-8957677c17d0">
+					<printWhenExpression><![CDATA[$F{numero_resolucion}!=null]]></printWhenExpression>
+				</reportElement>
+				<textElement verticalAlignment="Middle">
+					<font size="9"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{num_queja}]]></textFieldExpression>
+			</textField>
+			<textField pattern="dd/MM/yyyy">
+				<reportElement x="374" y="127" width="63" height="12" uuid="84ccb002-db31-4544-ab84-8d675e50ed18"/>
+				<textElement>
+					<font size="9"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{fecha_queja}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="245" y="127" width="118" height="12" uuid="0a509894-c013-477a-b7d9-fe3479486ed2">
+					<printWhenExpression><![CDATA[$F{numero_resolucion}!=null]]></printWhenExpression>
+				</reportElement>
+				<textElement verticalAlignment="Middle">
+					<font size="9" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Fecha queja]]></text>
+			</staticText>
+			<textField isBlankWhenNull="true">
+				<reportElement x="363" y="127" width="11" height="12" uuid="da25b20e-93ca-4f8b-a0b3-1676a7d9e6d2">
+					<printWhenExpression><![CDATA[$F{numero_resolucion}!=null]]></printWhenExpression>
+				</reportElement>
+				<textElement verticalAlignment="Middle">
+					<font size="9"/>
+				</textElement>
+				<textFieldExpression><![CDATA[": "]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="174" y="152" width="11" height="12" uuid="fcd0e67b-cb8f-4729-b23f-cd7fa568af39">
+					<printWhenExpression><![CDATA[$F{numero_resolucion}!=null]]></printWhenExpression>
+				</reportElement>
+				<textElement verticalAlignment="Middle">
+					<font size="9"/>
+				</textElement>
+				<textFieldExpression><![CDATA[": "]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="56" y="114" width="118" height="12" uuid="0ce16fbc-9a67-48db-8186-44ac2759edce"/>
+				<textElement>
+					<font size="9" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{tipo_documento_queja}==1?"Problema":"Reclamo"]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="245" y="114" width="118" height="12" uuid="9bdfa79b-00af-4f30-9456-1acd75d0b172"/>
+				<textElement>
+					<font size="9" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{tipo_documento_queja}==1?"Fecha de Problema":"Fecha de Reclamo"]]></textFieldExpression>
+			</textField>
+		</band>
+	</title>
+	<pageHeader>
+		<band height="95">
+			<textField isStretchWithOverflow="true">
+				<reportElement x="56" y="0" width="426" height="95" uuid="51d6406b-1da1-40bb-ad1b-576c6dabba48">
+					<printWhenExpression><![CDATA[$F{numero_resolucion}!=null]]></printWhenExpression>
+				</reportElement>
+				<textElement textAlignment="Justified" verticalAlignment="Middle" markup="html">
+					<font size="9"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{articulos}]]></textFieldExpression>
+			</textField>
+		</band>
+	</pageHeader>
+	<lastPageFooter>
+		<band height="16">
+			<textField>
+				<reportElement positionType="FixRelativeToBottom" isPrintRepeatedValues="false" x="21" y="0" width="519" height="16" uuid="1105b92c-572d-463a-9234-14e3e650fdcf"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle" markup="html">
+					<font size="9" isBold="true"/>
+					<paragraph lineSpacing="1_1_2"/>
+				</textElement>
+				<textFieldExpression><![CDATA["REGÍSTRESE, COMUNÍQUESE Y ARCHÍVESE"]]></textFieldExpression>
+			</textField>
+		</band>
+	</lastPageFooter>
+</jasperReport>

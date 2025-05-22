@@ -1,0 +1,228 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="report name" columnCount="2" pageWidth="842" pageHeight="595" orientation="Landscape" whenNoDataType="AllSectionsNoDetail" columnWidth="401" leftMargin="25" rightMargin="15" topMargin="20" bottomMargin="20">
+	<property name="ireport.zoom" value="1.1566298682885954"/>
+	<property name="ireport.x" value="18"/>
+	<property name="ireport.y" value="0"/>
+	<parameter name="SUBREPORT_DIR" class="java.lang.String">
+		<defaultValueExpression><![CDATA[""]]></defaultValueExpression>
+	</parameter>
+	<queryString>
+		<![CDATA[]]>
+	</queryString>
+	<variable name="v_total_deposito" class="java.math.BigDecimal" calculation="Sum">
+		<initialValueExpression><![CDATA[BigDecimal.ZERO]]></initialValueExpression>
+	</variable>
+	<background>
+		<band splitType="Stretch"/>
+	</background>
+	<title>
+		<band height="109" splitType="Stretch">
+			<staticText>
+				<reportElement x="81" y="48" width="245" height="16"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle" markup="none">
+					<font size="10" isBold="true"/>
+				</textElement>
+				<text><![CDATA[NOTIFICACIÓN N°             - 2017 - EPS GRAU S.A.]]></text>
+			</staticText>
+			<subreport>
+				<reportElement x="0" y="0" width="81" height="64"/>
+				<subreportParameter name="SUBREPORT_DIR">
+					<subreportParameterExpression><![CDATA[$P{SUBREPORT_DIR}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="p_id_provincia">
+					<subreportParameterExpression><![CDATA[]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="p_id_distrito">
+					<subreportParameterExpression><![CDATA[]]></subreportParameterExpression>
+				</subreportParameter>
+				<connectionExpression><![CDATA[$P{REPORT_CONNECTION}]]></connectionExpression>
+				<subreportExpression class="java.lang.String"><![CDATA[$P{SUBREPORT_DIR}+"rep_logo_dir_ruc_localidad.jasper"]]></subreportExpression>
+			</subreport>
+			<staticText>
+				<reportElement x="72" y="64" width="259" height="18"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle" markup="none">
+					<font size="13" isBold="true"/>
+				</textElement>
+				<text><![CDATA[CORTE DE SERVICIO POR MOROSIDAD]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="11" y="82" width="101" height="16"/>
+				<textElement verticalAlignment="Middle" markup="none">
+					<font size="10" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Estimado usuario:]]></text>
+			</staticText>
+			<subreport>
+				<reportElement x="405" y="0" width="81" height="64"/>
+				<subreportParameter name="SUBREPORT_DIR">
+					<subreportParameterExpression><![CDATA[$P{SUBREPORT_DIR}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="p_id_provincia">
+					<subreportParameterExpression><![CDATA[]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="p_id_distrito">
+					<subreportParameterExpression><![CDATA[]]></subreportParameterExpression>
+				</subreportParameter>
+				<connectionExpression><![CDATA[$P{REPORT_CONNECTION}]]></connectionExpression>
+				<subreportExpression class="java.lang.String"><![CDATA[$P{SUBREPORT_DIR}+"rep_logo_dir_ruc_localidad.jasper"]]></subreportExpression>
+			</subreport>
+			<staticText>
+				<reportElement x="416" y="82" width="101" height="16"/>
+				<textElement verticalAlignment="Middle" markup="none">
+					<font size="10" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Estimado usuario:]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="486" y="48" width="245" height="16"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle" markup="none">
+					<font size="10" isBold="true"/>
+				</textElement>
+				<text><![CDATA[NOTIFICACIÓN N°             - 2017 - EPS GRAU S.A.]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="477" y="64" width="259" height="18"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle" markup="none">
+					<font size="13" isBold="true"/>
+				</textElement>
+				<text><![CDATA[CORTE DE SERVICIO POR MOROSIDAD]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="709" y="17" width="81" height="18"/>
+				<box>
+					<topPen lineWidth="0.5" lineStyle="Solid"/>
+					<leftPen lineWidth="0.5" lineStyle="Solid"/>
+					<bottomPen lineWidth="0.5" lineStyle="Solid"/>
+					<rightPen lineWidth="0.5" lineStyle="Solid"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle" markup="none">
+					<font size="13" isBold="true"/>
+				</textElement>
+				<text><![CDATA[CARGO]]></text>
+			</staticText>
+		</band>
+	</title>
+	<columnHeader>
+		<band height="278" splitType="Immediate">
+			<rectangle radius="10">
+				<reportElement x="0" y="42" width="370" height="72"/>
+			</rectangle>
+			<staticText>
+				<reportElement x="10" y="46" width="350" height="72"/>
+				<textElement textAlignment="Justified">
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[El Reglamento de Calidad de la Prestación de Servicios por Resolución N° 016-2016-SUNASS-CD; el Artículo 113.1° faculta a la EPS GRAU S.A. al cierre del servicio de agua potable entre otros, por incumplir con el pago de 02 facturaciones mensuales vencidas o por incumplir el pago de 01 facturación de crédito vencida derivada del convenio correspondiente.]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="10" y="0" width="350" height="42"/>
+				<textElement textAlignment="Justified"/>
+				<text><![CDATA["NOMBRE"                                                                  , le comunicamos que se ha verificado en nuestras Bases en el Sisitema Comercial que Ud. está sujeto a corte de servicio de agua potable conforme se establece en:]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="10" y="129" width="350" height="80"/>
+				<textElement textAlignment="Justified"/>
+				<text><![CDATA[Al respecto, le comunicamos que procederemos a reportar su situación de morosidad a la Central de riesgo INFOCORP y al corte de servicio de agua potable, por lo que se le da un plazo máximo de 48 horas revida la presente, para regularizar su condición de morosidad; evítese problemas por reportes ante la Central de riesgo y asumir los costos de los servicios colaterales que se puedan generar.]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="10" y="224" width="350" height="41"/>
+				<textElement textAlignment="Justified">
+					<font size="9"/>
+				</textElement>
+				<text><![CDATA[Regulariza tu situación morosa, acércate a nuestras oficinas ubicadas en: _______________________________________ comunicándole que esta es la última oportunidad, para acogerse al convenio de pago 0% intereses.]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="419" y="129" width="350" height="80"/>
+				<textElement textAlignment="Justified"/>
+				<text><![CDATA[Al respecto, le comunicamos que procederemos a reportar su situación de morosidad a la Central de riesgo INFOCORP y al corte de servicio de agua potable, por lo que se le da un plazo máximo de 48 horas revida la presente, para regularizar su condición de morosidad; evítese problemas por reportes ante la Central de riesgo y asumir los costos de los servicios colaterales que se puedan generar.]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="419" y="0" width="350" height="42"/>
+				<textElement textAlignment="Justified"/>
+				<text><![CDATA["NOMBRE"                                                                  , le comunicamos que se ha verificado en nuestras Bases en el Sisitema Comercial que Ud. está sujeto a corte de servicio de agua potable conforme se establece en:]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="419" y="224" width="350" height="41"/>
+				<textElement textAlignment="Justified">
+					<font size="9"/>
+				</textElement>
+				<text><![CDATA[Regulariza tu situación morosa, acércate a nuestras oficinas ubicadas en: _______________________________________ comunicándole que esta es la última oportunidad, para acogerse al convenio de pago 0% intereses.]]></text>
+			</staticText>
+			<rectangle radius="10">
+				<reportElement x="406" y="42" width="374" height="72"/>
+			</rectangle>
+			<staticText>
+				<reportElement x="419" y="46" width="350" height="72"/>
+				<textElement textAlignment="Justified">
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[El Reglamento de Calidad de la Prestación de Servicios por Resolución N° 016-2016-SUNASS-CD; el Artículo 113.1° faculta a la EPS GRAU S.A. al cierre del servicio de agua potable entre otros, por incumplir con el pago de 02 facturaciones mensuales vencidas o por incumplir el pago de 01 facturación de crédito vencida derivada del convenio correspondiente.]]></text>
+			</staticText>
+		</band>
+	</columnHeader>
+	<detail>
+		<band height="17" splitType="Stretch"/>
+	</detail>
+	<summary>
+		<band height="123">
+			<rectangle>
+				<reportElement x="5" y="10" width="182" height="68"/>
+			</rectangle>
+			<rectangle>
+				<reportElement x="5" y="78" width="365" height="17"/>
+			</rectangle>
+			<rectangle>
+				<reportElement x="187" y="10" width="183" height="68"/>
+			</rectangle>
+			<staticText>
+				<reportElement x="10" y="23" width="159" height="41"/>
+				<textElement textAlignment="Justified">
+					<font size="9"/>
+				</textElement>
+				<text><![CDATA[Suministro]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="192" y="16" width="168" height="59"/>
+				<textElement textAlignment="Justified">
+					<font size="9"/>
+				</textElement>
+				<text><![CDATA[Deuda S/
+     -Normal
+     -Morosa
+     -Dudosa
+     -Total]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="10" y="81" width="350" height="13"/>
+				<textElement textAlignment="Justified">
+					<font size="9"/>
+				</textElement>
+				<text><![CDATA[Dirección:]]></text>
+			</staticText>
+			<rectangle>
+				<reportElement x="596" y="10" width="183" height="68"/>
+			</rectangle>
+			<rectangle>
+				<reportElement x="414" y="10" width="182" height="68"/>
+			</rectangle>
+			<staticText>
+				<reportElement x="419" y="23" width="159" height="41"/>
+				<textElement textAlignment="Justified">
+					<font size="9"/>
+				</textElement>
+				<text><![CDATA[Suministro]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="601" y="16" width="168" height="59"/>
+				<textElement textAlignment="Justified">
+					<font size="9"/>
+				</textElement>
+				<text><![CDATA[Deuda S/
+     -Normal
+     -Morosa
+     -Dudosa
+     -Total]]></text>
+			</staticText>
+		</band>
+	</summary>
+</jasperReport>

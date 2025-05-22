@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="report name" pageWidth="595" pageHeight="842" whenNoDataType="AllSectionsNoDetail" columnWidth="595" leftMargin="0" rightMargin="0" topMargin="0" bottomMargin="0">
+	<property name="ireport.zoom" value="1.0"/>
+	<property name="ireport.x" value="0"/>
+	<property name="ireport.y" value="0"/>
+	<parameter name="SUBREPORT_DIR" class="java.lang.String" isForPrompting="false">
+		<defaultValueExpression><![CDATA["C:\\Users\\EPS GRAU - OFIN\\Documents\\NetBeansProjects\\SisgecoGit\\src\\main\\resources\\report\\"]]></defaultValueExpression>
+	</parameter>
+	<parameter name="duplicado" class="java.lang.Boolean"/>
+	<parameter name="nro_solicitud" class="java.lang.Long">
+		<defaultValueExpression><![CDATA[]]></defaultValueExpression>
+	</parameter>
+	<parameter name="id_provincia" class="java.lang.Integer"/>
+	<queryString>
+		<![CDATA[select  ss.num_solicitud,ofrp.num_solicitud as primera_solicitud,ss.oficio_numero,coalesce(ofrp.flag_ampliacion_infraestructura,false) as ampliacion_red,coalesce(ofrp.id_corr_num_contrato_pendiente,ofrp.id_corr_num_contrato_pendiente) as num_contrato
+from tb_solicitud_servicio as ss 
+left join tb_oficio_rpta as ofrp using(oficio_numero)
+where ss.num_solicitud=$P{nro_solicitud}]]>
+	</queryString>
+	<field name="num_solicitud" class="java.lang.Long"/>
+	<field name="primera_solicitud" class="java.lang.Long"/>
+	<field name="oficio_numero" class="java.lang.Long"/>
+	<field name="ampliacion_red" class="java.lang.Boolean"/>
+	<field name="num_contrato" class="java.lang.Integer"/>
+	<detail>
+		<band height="29">
+			<subreport>
+				<reportElement stretchType="RelativeToTallestObject" x="0" y="0" width="555" height="29"/>
+				<subreportParameter name="nro_solicitud">
+					<subreportParameterExpression><![CDATA[$P{nro_solicitud}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="SUBREPORT_DIR">
+					<subreportParameterExpression><![CDATA[$P{SUBREPORT_DIR}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="duplicado">
+					<subreportParameterExpression><![CDATA[$P{duplicado}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="id_provincia">
+					<subreportParameterExpression><![CDATA[$P{id_provincia}]]></subreportParameterExpression>
+				</subreportParameter>
+				<connectionExpression><![CDATA[$P{REPORT_CONNECTION}]]></connectionExpression>
+				<subreportExpression class="java.lang.String"><![CDATA[$P{SUBREPORT_DIR} + "Rep_Mac_Solicitud_Servicion.jasper"]]></subreportExpression>
+			</subreport>
+		</band>
+	</detail>
+	<summary>
+		<band height="47">
+			<printWhenExpression><![CDATA[$F{ampliacion_red}]]></printWhenExpression>
+			<subreport runToBottom="true">
+				<reportElement positionType="Float" x="0" y="22" width="555" height="25">
+					<printWhenExpression><![CDATA[$F{ampliacion_red}]]></printWhenExpression>
+				</reportElement>
+				<subreportParameter name="SUBREPORT_DIR">
+					<subreportParameterExpression><![CDATA[$P{SUBREPORT_DIR}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="duplicado">
+					<subreportParameterExpression><![CDATA[$P{duplicado}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="num_contrato">
+					<subreportParameterExpression><![CDATA[$F{num_contrato}]]></subreportParameterExpression>
+				</subreportParameter>
+				<connectionExpression><![CDATA[$P{REPORT_CONNECTION}]]></connectionExpression>
+				<subreportExpression class="java.lang.String"><![CDATA[$P{SUBREPORT_DIR} + "Rep_Mac_Contrato_Suministro.jasper"]]></subreportExpression>
+			</subreport>
+			<break>
+				<reportElement x="0" y="0" width="100" height="1"/>
+			</break>
+			<subreport>
+				<reportElement x="0" y="1" width="555" height="20" isRemoveLineWhenBlank="true">
+					<printWhenExpression><![CDATA[$F{ampliacion_red}]]></printWhenExpression>
+				</reportElement>
+				<subreportParameter name="SUBREPORT_DIR">
+					<subreportParameterExpression><![CDATA[$P{SUBREPORT_DIR}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="num_solicitud">
+					<subreportParameterExpression><![CDATA[$F{primera_solicitud}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="duplicado">
+					<subreportParameterExpression><![CDATA[$P{duplicado}]]></subreportParameterExpression>
+				</subreportParameter>
+				<connectionExpression><![CDATA[$P{REPORT_CONNECTION}]]></connectionExpression>
+				<subreportExpression class="java.lang.String"><![CDATA[$P{SUBREPORT_DIR} + "Rep_Ca_Certificado_Factibilidad.jasper"]]></subreportExpression>
+			</subreport>
+			<break>
+				<reportElement x="0" y="21" width="100" height="1"/>
+			</break>
+		</band>
+	</summary>
+</jasperReport>

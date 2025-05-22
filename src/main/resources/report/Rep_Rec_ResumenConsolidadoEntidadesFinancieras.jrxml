@@ -1,0 +1,173 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="report name" pageWidth="595" pageHeight="842" whenNoDataType="AllSectionsNoDetail" columnWidth="595" leftMargin="0" rightMargin="0" topMargin="0" bottomMargin="0" scriptletClass="reportescriptlet.MetodosScriptlet">
+	<property name="ireport.zoom" value="2.0"/>
+	<property name="ireport.x" value="268"/>
+	<property name="ireport.y" value="0"/>
+	<parameter name="fecha_proceso" class="java.util.Date">
+		<defaultValueExpression><![CDATA[]]></defaultValueExpression>
+	</parameter>
+	<parameter name="TIPO_SALIDA" class="java.lang.String">
+		<defaultValueExpression><![CDATA["PDF"]]></defaultValueExpression>
+	</parameter>
+	<queryString>
+		<![CDATA[select * from sp_rec_rep_resumencobranzaentidadfinanciera($P{fecha_proceso})]]>
+	</queryString>
+	<field name="entidad_financiera" class="java.lang.String"/>
+	<field name="provincia" class="java.lang.String"/>
+	<field name="distrito" class="java.lang.String"/>
+	<field name="monto_recaudado" class="java.math.BigDecimal"/>
+	<variable name="monto_recaudado_1" class="java.math.BigDecimal" resetType="Group" resetGroup="grupo_provincia" calculation="Sum">
+		<variableExpression><![CDATA[$F{monto_recaudado}]]></variableExpression>
+	</variable>
+	<variable name="monto_recaudado_2" class="java.math.BigDecimal" resetType="Group" resetGroup="grupo_entidadfinanciera" calculation="Sum">
+		<variableExpression><![CDATA[$F{monto_recaudado}]]></variableExpression>
+	</variable>
+	<variable name="monto_recaudado_3" class="java.math.BigDecimal" calculation="Sum">
+		<variableExpression><![CDATA[$F{monto_recaudado}]]></variableExpression>
+	</variable>
+	<group name="grupo_entidadfinanciera">
+		<groupExpression><![CDATA[$F{entidad_financiera}]]></groupExpression>
+		<groupHeader>
+			<band height="12">
+				<textField isBlankWhenNull="true">
+					<reportElement x="153" y="0" width="254" height="12"/>
+					<textElement verticalAlignment="Middle">
+						<font size="8" isBold="true"/>
+					</textElement>
+					<textFieldExpression class="java.lang.String"><![CDATA[$F{entidad_financiera}]]></textFieldExpression>
+				</textField>
+			</band>
+		</groupHeader>
+		<groupFooter>
+			<band height="17">
+				<textField isBlankWhenNull="true">
+					<reportElement x="153" y="3" width="177" height="12"/>
+					<textElement verticalAlignment="Middle">
+						<font size="8" isBold="true"/>
+					</textElement>
+					<textFieldExpression class="java.lang.String"><![CDATA[$F{entidad_financiera}]]></textFieldExpression>
+				</textField>
+				<textField>
+					<reportElement x="330" y="3" width="77" height="12"/>
+					<textElement textAlignment="Right" verticalAlignment="Middle">
+						<font size="8" isBold="true"/>
+					</textElement>
+					<textFieldExpression class="java.lang.String"><![CDATA[$P{REPORT_SCRIPTLET}.formatearNumeroDecimal(
+($V{monto_recaudado_2})
+,$P{TIPO_SALIDA})]]></textFieldExpression>
+				</textField>
+				<staticText>
+					<reportElement x="153" y="0" width="254" height="4"/>
+					<box>
+						<topPen lineWidth="0.5" lineStyle="Solid"/>
+					</box>
+					<textElement/>
+					<text><![CDATA[Static text]]></text>
+				</staticText>
+			</band>
+		</groupFooter>
+	</group>
+	<group name="grupo_provincia">
+		<groupExpression><![CDATA[$F{provincia}]]></groupExpression>
+		<groupHeader>
+			<band height="12">
+				<textField isBlankWhenNull="true">
+					<reportElement x="153" y="0" width="254" height="12"/>
+					<box leftPadding="10"/>
+					<textElement verticalAlignment="Middle">
+						<font size="8" isBold="true"/>
+					</textElement>
+					<textFieldExpression class="java.lang.String"><![CDATA["PROVINCIA : "+$F{provincia}]]></textFieldExpression>
+				</textField>
+			</band>
+		</groupHeader>
+		<groupFooter>
+			<band height="15">
+				<textField>
+					<reportElement x="153" y="2" width="177" height="12"/>
+					<box leftPadding="10"/>
+					<textElement verticalAlignment="Middle" markup="none">
+						<font size="8" isBold="true"/>
+					</textElement>
+					<textFieldExpression class="java.lang.String"><![CDATA["TOTAL PROVINCIA "+$F{provincia}]]></textFieldExpression>
+				</textField>
+				<staticText>
+					<reportElement x="167" y="1" width="240" height="4"/>
+					<box>
+						<topPen lineWidth="0.5" lineStyle="Dashed"/>
+					</box>
+					<textElement/>
+					<text><![CDATA[Static text]]></text>
+				</staticText>
+				<textField>
+					<reportElement x="330" y="2" width="77" height="11"/>
+					<textElement textAlignment="Right" verticalAlignment="Middle">
+						<font size="8"/>
+					</textElement>
+					<textFieldExpression class="java.lang.String"><![CDATA[$P{REPORT_SCRIPTLET}.formatearNumeroDecimal(
+($V{monto_recaudado_1})
+,$P{TIPO_SALIDA})]]></textFieldExpression>
+				</textField>
+			</band>
+		</groupFooter>
+	</group>
+	<background>
+		<band splitType="Stretch"/>
+	</background>
+	<title>
+		<band height="25" splitType="Stretch">
+			<staticText>
+				<reportElement x="153" y="0" width="254" height="25"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="10" isBold="true"/>
+				</textElement>
+				<text><![CDATA[RESUMEN POR ENTIDADES FINANCIERAS]]></text>
+			</staticText>
+		</band>
+	</title>
+	<detail>
+		<band height="12" splitType="Stretch">
+			<textField>
+				<reportElement x="153" y="0" width="177" height="12"/>
+				<box leftPadding="20"/>
+				<textElement verticalAlignment="Middle">
+					<font size="8" isBold="false"/>
+				</textElement>
+				<textFieldExpression class="java.lang.String"><![CDATA[$F{distrito}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="330" y="0" width="77" height="12"/>
+				<box leftPadding="20"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font size="8" isBold="false"/>
+				</textElement>
+				<textFieldExpression class="java.lang.String"><![CDATA[$P{REPORT_SCRIPTLET}.formatearNumeroDecimal(
+($F{monto_recaudado})
+ 
+,$P{TIPO_SALIDA})
+]]></textFieldExpression>
+			</textField>
+		</band>
+	</detail>
+	<summary>
+		<band height="16" splitType="Stretch">
+			<staticText>
+				<reportElement x="153" y="0" width="177" height="16"/>
+				<box leftPadding="0"/>
+				<textElement verticalAlignment="Middle" markup="none">
+					<font size="10" isBold="true"/>
+				</textElement>
+				<text><![CDATA[TOTAL RECAUDADO]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="330" y="0" width="77" height="16"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font isBold="true"/>
+				</textElement>
+				<textFieldExpression class="java.lang.String"><![CDATA[$P{REPORT_SCRIPTLET}.formatearNumeroDecimal(
+($V{monto_recaudado_3})
+,$P{TIPO_SALIDA})]]></textFieldExpression>
+			</textField>
+		</band>
+	</summary>
+</jasperReport>

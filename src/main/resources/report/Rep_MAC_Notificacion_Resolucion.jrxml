@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="null" pageWidth="595" pageHeight="842" columnWidth="595" leftMargin="0" rightMargin="0" topMargin="0" bottomMargin="0" uuid="c367b2f7-b8bb-46b8-b1fa-fb1f289acdb3">
+	<property name="ireport.zoom" value="1.1269722013523669"/>
+	<property name="ireport.x" value="0"/>
+	<property name="ireport.y" value="0"/>
+	<parameter name="SUBREPORT_DIR" class="java.lang.String"/>
+	<parameter name="duplicado" class="java.lang.Boolean">
+		<defaultValueExpression><![CDATA[false]]></defaultValueExpression>
+	</parameter>
+	<parameter name="id_negociacion" class="java.lang.Long"/>
+	<parameter name="v_id_resolucion" class="java.lang.Long"/>
+	<parameter name="v_desc_provincia" class="java.lang.String"/>
+	<parameter name="v_desc_fecha_reso" class="java.lang.String"/>
+	<parameter name="v_anio_reso" class="java.lang.String"/>
+	<parameter name="v_desc_distrito" class="java.lang.String"/>
+	<parameter name="v_num_inscripcion" class="java.lang.Long"/>
+	<parameter name="v_id_distrito" class="java.lang.Integer"/>
+	<parameter name="v_fecha_reclamo" class="java.lang.String"/>
+	<parameter name="v_id_reclamo" class="java.lang.Long"/>
+	<parameter name="v_id_provincia" class="java.lang.Integer"/>
+	<parameter name="v_dato_usuario" class="java.lang.String"/>
+	<parameter name="v_abreviatura_zonal" class="java.lang.String"/>
+	<parameter name="v_direccion_predio" class="java.lang.String"/>
+	<parameter name="v_direccion_procesal" class="java.lang.String"/>
+	<parameter name="v_empresa_prestadora" class="java.lang.String"/>
+	<parameter name="v_visto" class="java.lang.String"/>
+	<parameter name="v_materia_controvertida" class="java.lang.String"/>
+	<parameter name="v_analisis" class="java.lang.String"/>
+	<parameter name="v_resolucion" class="java.lang.String"/>
+	<parameter name="v_fecha_negociacion" class="java.lang.String"/>
+	<queryString>
+		<![CDATA[select * from tb_distrito limit 1;]]>
+	</queryString>
+	<field name="id_provincia" class="java.lang.Integer"/>
+	<field name="id_distrito" class="java.lang.Integer"/>
+	<field name="descripcion_distrito" class="java.lang.String"/>
+	<field name="id_corr_localidad" class="java.lang.Long"/>
+	<field name="id_corr_zonal" class="java.lang.Long"/>
+	<title>
+		<band height="104" splitType="Stretch">
+			<printWhenExpression><![CDATA[$P{v_id_resolucion}!=null]]></printWhenExpression>
+			<subreport>
+				<reportElement x="0" y="0" width="595" height="104" uuid="49c2431e-a064-427d-8c06-87b38eeaaa35">
+					<printWhenExpression><![CDATA[$P{v_id_resolucion}!=null]]></printWhenExpression>
+				</reportElement>
+				<subreportParameter name="v_id_negociacion">
+					<subreportParameterExpression><![CDATA[$P{id_negociacion}]]></subreportParameterExpression>
+				</subreportParameter>
+				<connectionExpression><![CDATA[$P{REPORT_CONNECTION}]]></connectionExpression>
+				<subreportExpression><![CDATA[$P{SUBREPORT_DIR}+"Rep_MAC_CedulaNotificacion_Resolucion.jasper"]]></subreportExpression>
+			</subreport>
+		</band>
+	</title>
+	<pageHeader>
+		<band splitType="Stretch"/>
+	</pageHeader>
+	<columnHeader>
+		<band splitType="Stretch"/>
+	</columnHeader>
+	<detail>
+		<band height="197" splitType="Stretch">
+			<printWhenExpression><![CDATA[$P{v_id_resolucion}!=null]]></printWhenExpression>
+			<subreport>
+				<reportElement x="0" y="0" width="595" height="197" uuid="e9f5f079-ec94-42af-9be5-58bfe2121b6a"/>
+				<subreportParameter name="SUBREPORT_DIR">
+					<subreportParameterExpression><![CDATA[$P{SUBREPORT_DIR}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="v_id_corr_negociacion">
+					<subreportParameterExpression><![CDATA[$P{id_negociacion}]]></subreportParameterExpression>
+				</subreportParameter>
+				<connectionExpression><![CDATA[$P{REPORT_CONNECTION}]]></connectionExpression>
+				<subreportExpression><![CDATA[$P{SUBREPORT_DIR} + "Rep_MAC_Resolucion_Nuevo.jasper"]]></subreportExpression>
+			</subreport>
+		</band>
+	</detail>
+	<columnFooter>
+		<band splitType="Stretch"/>
+	</columnFooter>
+</jasperReport>

@@ -1,0 +1,150 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="report name" pageWidth="1550" pageHeight="595" orientation="Landscape" whenNoDataType="AllSectionsNoDetail" columnWidth="1530" leftMargin="20" rightMargin="0" topMargin="20" bottomMargin="20" isSummaryNewPage="true" isSummaryWithPageHeaderAndFooter="true" isFloatColumnFooter="true">
+	<property name="ireport.zoom" value="0.7009877989627881"/>
+	<property name="ireport.x" value="0"/>
+	<property name="ireport.y" value="0"/>
+	<style name="table">
+		<box>
+			<pen lineWidth="1.0" lineColor="#000000"/>
+		</box>
+	</style>
+	<style name="table_TH" mode="Opaque" backcolor="#778899">
+		<box>
+			<pen lineWidth="0.5" lineColor="#000000"/>
+		</box>
+	</style>
+	<style name="table_CH" mode="Opaque" backcolor="#BFDFFF">
+		<box>
+			<pen lineWidth="0.5" lineColor="#000000"/>
+		</box>
+	</style>
+	<style name="table_TD" mode="Opaque" backcolor="#FFFFFF">
+		<box>
+			<pen lineWidth="0.5" lineColor="#000000"/>
+		</box>
+		<conditionalStyle>
+			<conditionExpression><![CDATA[new Boolean($V{REPORT_COUNT}.intValue()%2==0)]]></conditionExpression>
+			<style backcolor="#EFF7FF"/>
+		</conditionalStyle>
+	</style>
+	<style name="Crosstab Data Text" hAlign="Center"/>
+	<subDataset name="New Dataset 1">
+		<queryString language="SQL">
+			<![CDATA[select * from sp_me_rep_historico_consumo_unidad_uso(124)]]>
+		</queryString>
+		<field name="num_unidad" class="java.lang.Long"/>
+		<field name="anio" class="java.lang.Integer"/>
+		<field name="mes" class="java.lang.Integer"/>
+		<field name="consumo" class="java.lang.Integer"/>
+		<group name="num_unidad">
+			<groupExpression><![CDATA[$F{num_unidad}]]></groupExpression>
+		</group>
+	</subDataset>
+	<parameter name="SUBREPORT_DIR" class="java.lang.String"/>
+	<parameter name="mesInicial" class="java.lang.Integer"/>
+	<parameter name="anioInicial" class="java.lang.Integer"/>
+	<parameter name="mesFinal" class="java.lang.Integer"/>
+	<parameter name="anioFinal" class="java.lang.Integer"/>
+	<parameter name="flag_excel" class="java.lang.Boolean"/>
+	<queryString>
+		<![CDATA[SELECT $P{mesInicial} v_mes_inicial,$P{anioInicial} v_anio_incial,$P{mesFinal} v_mes_final,$P{anioFinal} v_anio_final,1 v_id_provincia,1 v_id_distrito ;]]>
+	</queryString>
+	<field name="v_mes_inicial" class="java.lang.Integer"/>
+	<field name="v_anio_incial" class="java.lang.Integer"/>
+	<field name="v_mes_final" class="java.lang.Integer"/>
+	<field name="v_anio_final" class="java.lang.Integer"/>
+	<field name="v_id_provincia" class="java.lang.Integer"/>
+	<field name="v_id_distrito" class="java.lang.Integer"/>
+	<background>
+		<band splitType="Stretch"/>
+	</background>
+	<title>
+		<band height="46" splitType="Stretch">
+			<staticText>
+				<reportElement x="0" y="0" width="1500" height="23"/>
+				<textElement textAlignment="Center">
+					<font size="14" isBold="true"/>
+				</textElement>
+				<text><![CDATA[RECAUDACIÓN DIARIA POR MESES]]></text>
+			</staticText>
+			<textField>
+				<reportElement mode="Opaque" x="0" y="23" width="1500" height="14" isPrintWhenDetailOverflows="true" forecolor="#FF0000" backcolor="#FFFFFF">
+					<printWhenExpression><![CDATA[$F{v_mes_inicial}==null]]></printWhenExpression>
+				</reportElement>
+				<textElement textAlignment="Center">
+					<font isBold="true"/>
+				</textElement>
+				<textFieldExpression class="java.lang.String"><![CDATA["SU BUSQUEDA NO DEVUELVE RESULTADOS"]]></textFieldExpression>
+			</textField>
+			<textField isStretchWithOverflow="true" pattern="">
+				<reportElement x="0" y="23" width="1500" height="17"/>
+				<textElement textAlignment="Right"/>
+				<textFieldExpression class="java.lang.String"><![CDATA["FECHA DE IMPRESIÓN: "+new SimpleDateFormat("dd/MM/yyyy").format(new java.util.Date())]]></textFieldExpression>
+			</textField>
+		</band>
+	</title>
+	<pageHeader>
+		<band splitType="Stretch"/>
+	</pageHeader>
+	<columnHeader>
+		<band splitType="Stretch"/>
+	</columnHeader>
+	<detail>
+		<band height="38" splitType="Stretch">
+			<subreport isUsingCache="false" runToBottom="true">
+				<reportElement x="0" y="0" width="1500" height="38" isRemoveLineWhenBlank="true"/>
+				<subreportParameter name="anioFinal">
+					<subreportParameterExpression><![CDATA[$F{v_anio_final}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="mesInicial">
+					<subreportParameterExpression><![CDATA[$F{v_mes_inicial}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="mesFinal">
+					<subreportParameterExpression><![CDATA[$F{v_mes_final}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="SUBREPORT_DIR">
+					<subreportParameterExpression><![CDATA[$P{SUBREPORT_DIR}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="anioInicial">
+					<subreportParameterExpression><![CDATA[$F{v_anio_incial}]]></subreportParameterExpression>
+				</subreportParameter>
+				<connectionExpression><![CDATA[$P{REPORT_CONNECTION}]]></connectionExpression>
+				<subreportExpression class="java.lang.String"><![CDATA[$P{SUBREPORT_DIR} + "Rep_Ger_HistoricoRecaudacionDiariaPorMesCuadro.jasper"]]></subreportExpression>
+			</subreport>
+		</band>
+		<band height="84">
+			<subreport runToBottom="true">
+				<reportElement x="0" y="0" width="1500" height="84"/>
+				<subreportParameter name="anioFinal">
+					<subreportParameterExpression><![CDATA[$F{v_anio_final}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="mesInicial">
+					<subreportParameterExpression><![CDATA[$F{v_mes_inicial}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="mesFinal">
+					<subreportParameterExpression><![CDATA[$F{v_mes_final}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="SUBREPORT_DIR">
+					<subreportParameterExpression><![CDATA[$P{SUBREPORT_DIR}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="anioInicial">
+					<subreportParameterExpression><![CDATA[$F{v_anio_incial}]]></subreportParameterExpression>
+				</subreportParameter>
+				<connectionExpression><![CDATA[$P{REPORT_CONNECTION}]]></connectionExpression>
+				<subreportExpression class="java.lang.String"><![CDATA[$P{SUBREPORT_DIR} + "Rep_Ger_HistoricoRecaudacionDiariaPorMesGrafico.jasper"]]></subreportExpression>
+			</subreport>
+		</band>
+	</detail>
+	<columnFooter>
+		<band splitType="Stretch"/>
+	</columnFooter>
+	<pageFooter>
+		<band splitType="Stretch"/>
+	</pageFooter>
+	<lastPageFooter>
+		<band splitType="Stretch"/>
+	</lastPageFooter>
+	<summary>
+		<band splitType="Stretch"/>
+	</summary>
+</jasperReport>

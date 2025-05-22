@@ -1,0 +1,258 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="null" pageWidth="595" pageHeight="842" columnWidth="595" leftMargin="0" rightMargin="0" topMargin="0" bottomMargin="0" uuid="04f1f543-f842-4920-8158-fc5b4380f077">
+	<property name="ireport.zoom" value="1.1269722013523664"/>
+	<property name="ireport.x" value="0"/>
+	<property name="ireport.y" value="0"/>
+	<parameter name="SUBREPORT_DIR" class="java.lang.String"/>
+	<parameter name="numero_documento" class="java.lang.Long">
+		<defaultValueExpression><![CDATA[]]></defaultValueExpression>
+	</parameter>
+	<parameter name="duplicado" class="java.lang.Boolean">
+		<defaultValueExpression><![CDATA[true]]></defaultValueExpression>
+	</parameter>
+	<queryString>
+		<![CDATA[select * from sp_reclamos_rep_reclamo($P{numero_documento});]]>
+	</queryString>
+	<field name="v_id_reclamo" class="java.lang.Long"/>
+	<field name="v_num_inscripcion" class="java.lang.Long"/>
+	<field name="v_telefono" class="java.lang.String"/>
+	<field name="v_ap_paterno" class="java.lang.String"/>
+	<field name="v_ap_materno" class="java.lang.String"/>
+	<field name="v_nombres" class="java.lang.String"/>
+	<field name="v_doc_identidad" class="java.lang.String"/>
+	<field name="v_raz_social" class="java.lang.String"/>
+	<field name="v_via_predio" class="java.lang.String"/>
+	<field name="v_num_predio" class="java.lang.String"/>
+	<field name="v_mzn_predio" class="java.lang.String"/>
+	<field name="v_lote_predio" class="java.lang.String"/>
+	<field name="v_zona_predio" class="java.lang.String"/>
+	<field name="v_provincia_predio" class="java.lang.String"/>
+	<field name="v_distrito_predio" class="java.lang.String"/>
+	<field name="v_via_procesal" class="java.lang.String"/>
+	<field name="v_num_procesal" class="java.lang.String"/>
+	<field name="v_mzn_procesal" class="java.lang.String"/>
+	<field name="v_lote_procesal" class="java.lang.String"/>
+	<field name="v_zona_procesal" class="java.lang.String"/>
+	<field name="v_provincia_procesal" class="java.lang.String"/>
+	<field name="v_distrito_procesal" class="java.lang.String"/>
+	<field name="v_cod_postal_procesal" class="java.lang.String"/>
+	<field name="v_email_procesal" class="java.lang.String"/>
+	<field name="v_celular_procesal" class="java.lang.String"/>
+	<field name="v_tipo_reclamo" class="java.lang.String"/>
+	<field name="v_breve_descr_reclamo" class="java.lang.String"/>
+	<field name="v_fundamento_reclamo" class="java.lang.String"/>
+	<field name="v_sucursal" class="java.lang.String"/>
+	<field name="v_usuario_atencion" class="java.lang.String"/>
+	<field name="v_si_entrego_cartilla" class="java.lang.String"/>
+	<field name="v_no_entrego_cartilla" class="java.lang.String"/>
+	<field name="v_si_solicito_contrastacion" class="java.lang.String"/>
+	<field name="v_no_solicito_contrastacion" class="java.lang.String"/>
+	<field name="v_fecha_gen_reclamo" class="java.lang.String"/>
+	<field name="v_pruebas" class="java.lang.String"/>
+	<field name="anio_reclamo" class="java.lang.String"/>
+	<field name="v_id_medidor" class="java.lang.String"/>
+	<field name="v_nombre_eps" class="java.lang.String"/>
+	<field name="v_centro_servicios" class="java.lang.String"/>
+	<field name="v_entidad_contrastadora" class="java.lang.String"/>
+	<field name="v_fecha_prueba_contrastacion_reclamo" class="java.lang.String"/>
+	<field name="v_calle_entidad_contrastadora" class="java.lang.String"/>
+	<field name="v_numero_entidad_contrastadora" class="java.lang.String"/>
+	<field name="v_urb_entidad_contrastadora" class="java.lang.String"/>
+	<field name="v_prov_entidad_contrastadora" class="java.lang.String"/>
+	<field name="v_dist_entidad_contrastadora" class="java.lang.String"/>
+	<field name="v_diametro_medidor" class="java.lang.String"/>
+	<field name="v_contrastacion_campo" class="java.lang.String"/>
+	<field name="v_contrastacion_laboratorio" class="java.lang.String"/>
+	<field name="v_descripcion_tipo_reclamo" class="java.lang.String"/>
+	<field name="v_fecha_nego" class="java.lang.String"/>
+	<field name="v_hora_nego" class="java.lang.String"/>
+	<field name="v_fecha_inspeccion" class="java.lang.String"/>
+	<field name="v_hora_inspeccion" class="java.lang.String"/>
+	<field name="v_costo_contrastacion" class="java.lang.String"/>
+	<field name="v_fecha_max_noti_resolucion" class="java.lang.String"/>
+	<field name="v_direccion_usuario" class="java.lang.String"/>
+	<field name="v_anio_medidor" class="java.lang.String"/>
+	<field name="v_marca_medidor" class="java.lang.String"/>
+	<field name="v_modelo_medidor" class="java.lang.String"/>
+	<field name="v_clase_medidor" class="java.lang.String"/>
+	<field name="v_capacidad_medidor" class="java.lang.String"/>
+	<field name="v_plazo_atencion_como_reclamo" class="java.lang.String"/>
+	<field name="v_plazo_atencion_como_problema" class="java.lang.String"/>
+	<field name="v_direccion_predio" class="java.lang.String"/>
+	<field name="v_titular_suministro" class="java.lang.String"/>
+	<field name="v_id_corr_reclamo_inspeccion_interna" class="java.lang.Long"/>
+	<field name="v_id_corr_reclamo_inspeccion_externa" class="java.lang.Long"/>
+	<field name="v_num_problema" class="java.lang.Long"/>
+	<field name="v_direccion_procesal" class="java.lang.String"/>
+	<title>
+		<band height="104" splitType="Stretch">
+			<printWhenExpression><![CDATA[$F{v_id_reclamo}!=null]]></printWhenExpression>
+			<subreport>
+				<reportElement x="0" y="0" width="595" height="100" uuid="158bb9fd-9b94-4efb-b7cd-e8ca21fb5565">
+					<printWhenExpression><![CDATA[$F{v_id_reclamo}!=null]]></printWhenExpression>
+				</reportElement>
+				<subreportParameter name="v_email_procesal">
+					<subreportParameterExpression><![CDATA[$F{v_email_procesal}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="v_lote_predio">
+					<subreportParameterExpression><![CDATA[$F{v_lote_predio}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="v_via_procesal">
+					<subreportParameterExpression><![CDATA[$F{v_via_procesal}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="v_ap_materno">
+					<subreportParameterExpression><![CDATA[$F{v_ap_materno}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="v_titular_suministro">
+					<subreportParameterExpression><![CDATA[$F{v_titular_suministro}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="v_fecha_max_noti_resolucion">
+					<subreportParameterExpression><![CDATA[$F{v_fecha_max_noti_resolucion}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="v_doc_identidad">
+					<subreportParameterExpression><![CDATA[$F{v_doc_identidad}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="v_si_entrego_cartilla">
+					<subreportParameterExpression><![CDATA[$F{v_si_entrego_cartilla}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="v_via_predio">
+					<subreportParameterExpression><![CDATA[$F{v_via_predio}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="v_fecha_gen_reclamo">
+					<subreportParameterExpression><![CDATA[$F{v_fecha_gen_reclamo}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="v_fundamento_reclamo">
+					<subreportParameterExpression><![CDATA[$F{v_fundamento_reclamo}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="v_tipo_reclamo">
+					<subreportParameterExpression><![CDATA[$F{v_tipo_reclamo}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="v_provincia_procesal">
+					<subreportParameterExpression><![CDATA[$F{v_provincia_procesal}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="v_ap_paterno">
+					<subreportParameterExpression><![CDATA[$F{v_ap_paterno}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="v_direccion_procesal">
+					<subreportParameterExpression><![CDATA[$F{v_direccion_procesal}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="v_distrito_procesal">
+					<subreportParameterExpression><![CDATA[$F{v_distrito_procesal}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="v_telefono">
+					<subreportParameterExpression><![CDATA[$F{v_telefono}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="v_num_problema">
+					<subreportParameterExpression><![CDATA[$F{v_num_problema}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="v_no_entrego_cartilla">
+					<subreportParameterExpression><![CDATA[$F{v_no_entrego_cartilla}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="v_anio">
+					<subreportParameterExpression><![CDATA[$F{anio_reclamo}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="v_num_inscripcion">
+					<subreportParameterExpression><![CDATA[$F{v_num_inscripcion}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="v_mzn_predio">
+					<subreportParameterExpression><![CDATA[$F{v_mzn_predio}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="v_provincia_predio">
+					<subreportParameterExpression><![CDATA[$F{v_provincia_predio}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="v_fecha_nego">
+					<subreportParameterExpression><![CDATA[$F{v_fecha_nego}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="v_usuario_atencion">
+					<subreportParameterExpression><![CDATA[$F{v_usuario_atencion}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="v_sucursal">
+					<subreportParameterExpression><![CDATA[$F{v_sucursal}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="v_num_predio">
+					<subreportParameterExpression><![CDATA[$F{v_num_predio}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="v_id_corr_reclamo_inspeccion_interna">
+					<subreportParameterExpression><![CDATA[$F{v_id_corr_reclamo_inspeccion_interna}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="v_descripcion_tipo_reclamo">
+					<subreportParameterExpression><![CDATA[$F{v_descripcion_tipo_reclamo}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="v_cod_postal_procesal">
+					<subreportParameterExpression><![CDATA[$F{v_cod_postal_procesal}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="v_distrito_predio">
+					<subreportParameterExpression><![CDATA[$F{v_distrito_predio}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="v_hora_inspeccion">
+					<subreportParameterExpression><![CDATA[$F{v_hora_inspeccion}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="v_zona_predio">
+					<subreportParameterExpression><![CDATA[$F{v_zona_predio}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="v_direccion_predio">
+					<subreportParameterExpression><![CDATA[$F{v_direccion_predio}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="v_lote_procesal">
+					<subreportParameterExpression><![CDATA[$F{v_lote_procesal}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="v_id_reclamo">
+					<subreportParameterExpression><![CDATA[$F{v_id_reclamo}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="v_no_solicito_contrastacion">
+					<subreportParameterExpression><![CDATA[$F{v_no_solicito_contrastacion}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="v_plazo_atencion_como_problema">
+					<subreportParameterExpression><![CDATA[$F{v_plazo_atencion_como_problema}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="v_si_solicito_contrastacion">
+					<subreportParameterExpression><![CDATA[$F{v_si_solicito_contrastacion}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="v_id_corr_reclamo_inspeccion_externa">
+					<subreportParameterExpression><![CDATA[$F{v_id_corr_reclamo_inspeccion_externa}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="v_raz_social">
+					<subreportParameterExpression><![CDATA[$F{v_raz_social}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="v_num_procesal">
+					<subreportParameterExpression><![CDATA[$F{v_num_procesal}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="duplicado">
+					<subreportParameterExpression><![CDATA[$P{duplicado}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="v_celular_procesal">
+					<subreportParameterExpression><![CDATA[$F{v_celular_procesal}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="v_hora_nego">
+					<subreportParameterExpression><![CDATA[$F{v_hora_nego}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="v_pruebas">
+					<subreportParameterExpression><![CDATA[$F{v_pruebas}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="SUBREPORT_DIR">
+					<subreportParameterExpression><![CDATA[$P{SUBREPORT_DIR}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="v_nombres">
+					<subreportParameterExpression><![CDATA[$F{v_nombres}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="v_mzn_procesal">
+					<subreportParameterExpression><![CDATA[$F{v_mzn_procesal}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="v_zona_procesal">
+					<subreportParameterExpression><![CDATA[$F{v_zona_procesal}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="v_breve_descr_reclamo">
+					<subreportParameterExpression><![CDATA[$F{v_breve_descr_reclamo}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="v_fecha_inspeccion">
+					<subreportParameterExpression><![CDATA[$F{v_fecha_inspeccion}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="v_plazo_atencion_como_reclamo">
+					<subreportParameterExpression><![CDATA[$F{v_plazo_atencion_como_reclamo}]]></subreportParameterExpression>
+				</subreportParameter>
+				<connectionExpression><![CDATA[$P{REPORT_CONNECTION}]]></connectionExpression>
+				<subreportExpression><![CDATA[$P{SUBREPORT_DIR}+"Rep_Mac_Presentacion_Reclamo.jasper"]]></subreportExpression>
+			</subreport>
+		</band>
+	</title>
+</jasperReport>

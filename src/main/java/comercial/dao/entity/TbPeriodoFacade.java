@@ -1,0 +1,47 @@
+/*
+ * To change this template, choose Tools | Templates
+ * and open the template in the editor.
+ */
+package comercial.dao.entity;
+
+import comercial.entity.TbPeriodo;
+import org.hibernate.Query;
+import org.hibernate.Session;
+
+/**
+ *
+ * @author luico
+ */
+public class TbPeriodoFacade extends AbstractFacade<TbPeriodo> implements TbPeriodoFacadeLocal {
+
+    public TbPeriodoFacade() {
+        super(TbPeriodo.class);
+    }
+
+    @Override
+    public TbPeriodo buscarPeriodoActual(Session s) throws RuntimeException {
+        TbPeriodo tbPeriodo = null;
+
+        Query query = s.createQuery("from TbPeriodo as o where o.flagCerrado=? order by o.tbPeriodoPK.idPeriodoAnio asc ,o.tbPeriodoPK.idPeriodoMes asc limit 1").setBoolean(0, Boolean.FALSE).setMaxResults(1);
+        if (query.list().size() > 0) {
+            tbPeriodo = (TbPeriodo) query.uniqueResult();
+        } else {
+            tbPeriodo = new TbPeriodo(1900, 13);
+        }
+
+
+
+        return tbPeriodo;
+
+    }
+
+    @Override
+    public TbPeriodo buscarPeriodo(Session s, int anio, int mes, boolean flagCerrado) throws RuntimeException {
+        TbPeriodo tbPeriodo = null;
+
+        Query query = s.createQuery("from TbPeriodo as o where o.tbPeriodoPK.idPeriodoAnio=? and o.tbPeriodoPK.idPeriodoMes=? and   o.flagCerrado=? order by o.tbPeriodoPK.idPeriodoAnio desc,o.tbPeriodoPK.idPeriodoMes desc limit 1").setInteger(0, anio).setInteger(1, mes).setBoolean(2, false).setMaxResults(1);
+        tbPeriodo = (TbPeriodo) query.uniqueResult();
+        return tbPeriodo;
+
+    }
+}

@@ -1,0 +1,268 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="null" pageWidth="595" pageHeight="880" whenNoDataType="AllSectionsNoDetail" columnWidth="595" leftMargin="0" rightMargin="0" topMargin="0" bottomMargin="0" uuid="4b18b7b6-bdd0-47b9-8c67-a0de3cd246d6">
+	<property name="ireport.zoom" value="1.1269722013523669"/>
+	<property name="ireport.x" value="0"/>
+	<property name="ireport.y" value="0"/>
+	<parameter name="SUBREPORT_DIR" class="java.lang.String"/>
+	<parameter name="duplicado" class="java.lang.Boolean">
+		<defaultValueExpression><![CDATA[false]]></defaultValueExpression>
+	</parameter>
+	<parameter name="id_negociacion" class="java.lang.Long">
+		<defaultValueExpression><![CDATA[]]></defaultValueExpression>
+	</parameter>
+	<parameter name="flag_imprimir_resolucion" class="java.lang.Boolean">
+		<defaultValueExpression><![CDATA[true]]></defaultValueExpression>
+	</parameter>
+	<queryString>
+		<![CDATA[select * from sp_reclamos_rep_negociacion($P{id_negociacion});]]>
+	</queryString>
+	<field name="v_id_negociacion" class="java.lang.Long"/>
+	<field name="v_id_reclamo" class="java.lang.Long"/>
+	<field name="v_num_inscripcion" class="java.lang.Long"/>
+	<field name="v_direccion_predio" class="java.lang.String"/>
+	<field name="v_dato_usuario_apellido_paterno" class="java.lang.String"/>
+	<field name="v_dato_usuario_apellido_materno" class="java.lang.String"/>
+	<field name="v_dato_usuario_nombres" class="java.lang.String"/>
+	<field name="v_dato_usuario" class="java.lang.String"/>
+	<field name="v_doc_identidad" class="java.lang.String"/>
+	<field name="v_raz_social" class="java.lang.String"/>
+	<field name="v_tipo_reclamo" class="java.lang.String"/>
+	<field name="v_si_subsiste_reclamo" class="java.lang.String"/>
+	<field name="v_no_subsiste_reclamo" class="java.lang.String"/>
+	<field name="v_fecha_negociacion" class="java.lang.String"/>
+	<field name="v_recibos_refacturados" class="java.lang.String"/>
+	<field name="v_total" class="java.lang.String"/>
+	<field name="v_dni_negociador" class="java.lang.String"/>
+	<field name="v_negociador" class="java.lang.String"/>
+	<field name="v_firma_negociador" class="java.lang.String"/>
+	<field name="v_propuesta_eps" class="java.lang.String"/>
+	<field name="v_propuesta_reclamante" class="java.lang.String"/>
+	<field name="v_puntos_acuerdo" class="java.lang.String"/>
+	<field name="v_puntos_desacuerdo" class="java.lang.String"/>
+	<field name="v_observaciones" class="java.lang.String"/>
+	<field name="v_hora_ini" class="java.lang.String"/>
+	<field name="v_hora_fin" class="java.lang.String"/>
+	<field name="v_anio_reclamo" class="java.lang.String"/>
+	<field name="v_anio_negociacion" class="java.lang.String"/>
+	<field name="v_fecha_reclamo" class="java.lang.String"/>
+	<field name="v_desc_provincia" class="java.lang.String"/>
+	<field name="v_desc_distrito" class="java.lang.String"/>
+	<field name="v_desc_fecha_reso" class="java.lang.String"/>
+	<field name="v_id_resolucion" class="java.lang.Long"/>
+	<field name="v_anio_reso" class="java.lang.String"/>
+	<field name="v_id_provincia" class="java.lang.Integer"/>
+	<field name="v_id_distrito" class="java.lang.Integer"/>
+	<field name="v_abreviatura_zonal" class="java.lang.String"/>
+	<field name="v_direccion_procesal" class="java.lang.String"/>
+	<field name="v_dni_autorizo_negociador" class="java.lang.String"/>
+	<field name="v_nombre_autorizo_negociador" class="java.lang.String"/>
+	<field name="v_empresa_prestadora" class="java.lang.String"/>
+	<field name="v_visto" class="java.lang.String"/>
+	<field name="v_materia_controvertida" class="java.lang.String"/>
+	<field name="v_analisis" class="java.lang.String"/>
+	<field name="v_resolucion" class="java.lang.String"/>
+	<field name="v_id_reconsideracion" class="java.lang.Long"/>
+	<field name="v_anio_reconsideracion" class="java.lang.String"/>
+	<field name="v_cliente_presente" class="java.lang.Boolean"/>
+	<title>
+		<band height="115" splitType="Stretch">
+			<printWhenExpression><![CDATA[$F{v_id_negociacion}!=null]]></printWhenExpression>
+			<subreport>
+				<reportElement x="0" y="0" width="595" height="115" uuid="641a83eb-501b-42e5-b262-37bfb5d7c4fd"/>
+				<subreportParameter name="v_raz_social">
+					<subreportParameterExpression><![CDATA[$F{v_raz_social}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="duplicado">
+					<subreportParameterExpression><![CDATA[$P{duplicado}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="v_num_inscripcion">
+					<subreportParameterExpression><![CDATA[$F{v_num_inscripcion}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="v_id_reconsideracion">
+					<subreportParameterExpression><![CDATA[$F{v_id_reconsideracion}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="v_propuesta_eps">
+					<subreportParameterExpression><![CDATA[$F{v_propuesta_eps}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="v_dni_autorizo_negociador">
+					<subreportParameterExpression><![CDATA[$F{v_dni_autorizo_negociador}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="v_si_subsiste_reclamo">
+					<subreportParameterExpression><![CDATA[$F{v_si_subsiste_reclamo}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="SUBREPORT_DIR">
+					<subreportParameterExpression><![CDATA[$P{SUBREPORT_DIR}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="v_tipo_reclamo">
+					<subreportParameterExpression><![CDATA[$F{v_tipo_reclamo}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="v_puntos_desacuerdo">
+					<subreportParameterExpression><![CDATA[$F{v_puntos_desacuerdo}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="v_firma_negociador">
+					<subreportParameterExpression><![CDATA[$F{v_firma_negociador}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="v_nombre_autorizo_negociador">
+					<subreportParameterExpression><![CDATA[$F{v_nombre_autorizo_negociador}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="v_recibos_refacturados">
+					<subreportParameterExpression><![CDATA[$F{v_recibos_refacturados}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="v_anio_negociacion">
+					<subreportParameterExpression><![CDATA[$F{v_anio_negociacion}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="v_negociador">
+					<subreportParameterExpression><![CDATA[$F{v_negociador}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="v_anio_reconsideracion">
+					<subreportParameterExpression><![CDATA[$F{v_anio_reconsideracion}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="v_id_reclamo">
+					<subreportParameterExpression><![CDATA[$F{v_id_reclamo}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="v_hora_ini">
+					<subreportParameterExpression><![CDATA[$F{v_hora_ini}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="v_puntos_acuerdo">
+					<subreportParameterExpression><![CDATA[$F{v_puntos_acuerdo}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="v_observaciones">
+					<subreportParameterExpression><![CDATA[$F{v_observaciones}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="v_doc_identidad">
+					<subreportParameterExpression><![CDATA[$F{v_doc_identidad}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="v_id_negociacion">
+					<subreportParameterExpression><![CDATA[$F{v_id_negociacion}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="v_fecha_negociacion">
+					<subreportParameterExpression><![CDATA[$F{v_fecha_negociacion}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="v_dni_negociador">
+					<subreportParameterExpression><![CDATA[$F{v_dni_negociador}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="v_total">
+					<subreportParameterExpression><![CDATA[$F{v_total}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="v_anio_reclamo">
+					<subreportParameterExpression><![CDATA[$F{v_anio_reclamo}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="v_propuesta_reclamante">
+					<subreportParameterExpression><![CDATA[$F{v_propuesta_reclamante}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="v_dato_usuario_apellido_materno">
+					<subreportParameterExpression><![CDATA[$F{v_dato_usuario_apellido_materno}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="v_dato_usuario">
+					<subreportParameterExpression><![CDATA[$F{v_dato_usuario}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="v_hora_fin">
+					<subreportParameterExpression><![CDATA[$F{v_hora_fin}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="v_dato_usuario_apellido_paterno">
+					<subreportParameterExpression><![CDATA[$F{v_dato_usuario_apellido_paterno}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="v_no_subsiste_reclamo">
+					<subreportParameterExpression><![CDATA[$F{v_no_subsiste_reclamo}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="v_cliente_presente">
+					<subreportParameterExpression><![CDATA[$F{v_cliente_presente}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="v_dato_usuario_nombres">
+					<subreportParameterExpression><![CDATA[$F{v_dato_usuario_nombres}]]></subreportParameterExpression>
+				</subreportParameter>
+				<connectionExpression><![CDATA[$P{REPORT_CONNECTION}]]></connectionExpression>
+				<subreportExpression><![CDATA[$P{SUBREPORT_DIR} + "Rep_Mac_Negociacion.jasper"]]></subreportExpression>
+			</subreport>
+		</band>
+	</title>
+	<pageHeader>
+		<band splitType="Stretch"/>
+	</pageHeader>
+	<columnHeader>
+		<band splitType="Stretch"/>
+	</columnHeader>
+	<detail>
+		<band height="139" splitType="Stretch">
+			<printWhenExpression><![CDATA[$F{v_id_resolucion}!=null]]></printWhenExpression>
+			<elementGroup>
+				<subreport>
+					<reportElement stretchType="RelativeToTallestObject" x="0" y="0" width="595" height="139" uuid="b911056c-c244-4413-ad0f-9ea0a80a8266">
+						<printWhenExpression><![CDATA[$F{v_id_resolucion}!=null && $P{flag_imprimir_resolucion}]]></printWhenExpression>
+					</reportElement>
+					<subreportParameter name="v_resolucion">
+						<subreportParameterExpression><![CDATA[$F{v_resolucion}]]></subreportParameterExpression>
+					</subreportParameter>
+					<subreportParameter name="v_desc_fecha_reso">
+						<subreportParameterExpression><![CDATA[$F{v_desc_fecha_reso}]]></subreportParameterExpression>
+					</subreportParameter>
+					<subreportParameter name="v_id_resolucion">
+						<subreportParameterExpression><![CDATA[$F{v_id_resolucion}]]></subreportParameterExpression>
+					</subreportParameter>
+					<subreportParameter name="v_direccion_procesal">
+						<subreportParameterExpression><![CDATA[$F{v_direccion_procesal}]]></subreportParameterExpression>
+					</subreportParameter>
+					<subreportParameter name="v_fecha_reclamo">
+						<subreportParameterExpression><![CDATA[$F{v_fecha_reclamo}]]></subreportParameterExpression>
+					</subreportParameter>
+					<subreportParameter name="v_materia_controvertida">
+						<subreportParameterExpression><![CDATA[$F{v_materia_controvertida}]]></subreportParameterExpression>
+					</subreportParameter>
+					<subreportParameter name="v_id_provincia">
+						<subreportParameterExpression><![CDATA[$F{v_id_provincia}]]></subreportParameterExpression>
+					</subreportParameter>
+					<subreportParameter name="v_dato_usuario">
+						<subreportParameterExpression><![CDATA[$F{v_dato_usuario}]]></subreportParameterExpression>
+					</subreportParameter>
+					<subreportParameter name="v_fecha_negociacion">
+						<subreportParameterExpression><![CDATA[$F{v_fecha_negociacion}]]></subreportParameterExpression>
+					</subreportParameter>
+					<subreportParameter name="v_desc_provincia">
+						<subreportParameterExpression><![CDATA[$F{v_desc_provincia}]]></subreportParameterExpression>
+					</subreportParameter>
+					<subreportParameter name="SUBREPORT_DIR">
+						<subreportParameterExpression><![CDATA[$P{SUBREPORT_DIR}]]></subreportParameterExpression>
+					</subreportParameter>
+					<subreportParameter name="v_empresa_prestadora">
+						<subreportParameterExpression><![CDATA[$F{v_empresa_prestadora}]]></subreportParameterExpression>
+					</subreportParameter>
+					<subreportParameter name="v_desc_distrito">
+						<subreportParameterExpression><![CDATA[$F{v_desc_distrito}]]></subreportParameterExpression>
+					</subreportParameter>
+					<subreportParameter name="v_anio_reso">
+						<subreportParameterExpression><![CDATA[$F{v_anio_reso}]]></subreportParameterExpression>
+					</subreportParameter>
+					<subreportParameter name="v_direccion_predio">
+						<subreportParameterExpression><![CDATA[$F{v_direccion_predio}]]></subreportParameterExpression>
+					</subreportParameter>
+					<subreportParameter name="v_abreviatura_zonal">
+						<subreportParameterExpression><![CDATA[$F{v_abreviatura_zonal}]]></subreportParameterExpression>
+					</subreportParameter>
+					<subreportParameter name="v_num_inscripcion">
+						<subreportParameterExpression><![CDATA[$F{v_num_inscripcion}]]></subreportParameterExpression>
+					</subreportParameter>
+					<subreportParameter name="v_id_distrito">
+						<subreportParameterExpression><![CDATA[$F{v_id_distrito}]]></subreportParameterExpression>
+					</subreportParameter>
+					<subreportParameter name="v_id_reclamo">
+						<subreportParameterExpression><![CDATA[$F{v_id_reclamo}]]></subreportParameterExpression>
+					</subreportParameter>
+					<subreportParameter name="id_negociacion">
+						<subreportParameterExpression><![CDATA[$F{v_id_negociacion}]]></subreportParameterExpression>
+					</subreportParameter>
+					<subreportParameter name="v_analisis">
+						<subreportParameterExpression><![CDATA[$F{v_analisis}]]></subreportParameterExpression>
+					</subreportParameter>
+					<subreportParameter name="v_visto">
+						<subreportParameterExpression><![CDATA[$F{v_visto}]]></subreportParameterExpression>
+					</subreportParameter>
+					<connectionExpression><![CDATA[$P{REPORT_CONNECTION}]]></connectionExpression>
+					<subreportExpression><![CDATA[$P{SUBREPORT_DIR}+"Rep_MAC_Notificacion_Resolucion.jasper"]]></subreportExpression>
+				</subreport>
+			</elementGroup>
+		</band>
+	</detail>
+	<columnFooter>
+		<band splitType="Stretch"/>
+	</columnFooter>
+</jasperReport>

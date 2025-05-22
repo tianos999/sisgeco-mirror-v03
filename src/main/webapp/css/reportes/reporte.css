@@ -1,0 +1,132 @@
+/* 
+ Document: reporte
+ Created on : 24/04/2012, 11:16:27 AM
+ Author  : pablojesus
+ Descripcion:
+  Purpose of the stylesheet follows.
+*/
+
+/* 
+TODO customize this sample style
+Syntax recommendation http://www.w3.org/TR/REC-CSS2/
+*/
+
+root {  display: block;}
+@media print{
+    *{ font-family: "courier" !important; letter-spacing: 0px;}
+    /*    .pagebreak{page-break-before: always;} */
+}
+.titulo{ text-align: center; font-weight: bold; font-size: 16px; vertical-align: top; text-transform: uppercase;}
+.fechaTitulo{ text-align: center; font-size: 11px; vertical-align: middle; width: 200px}
+.pagina{ width: 800px; margin-left: auto; margin-right: auto;}
+.ticket{ width: 220px; margin-left: auto; margin-right: auto;}
+.cabeceraTicket{font-size: 9px;font-weight: bold;}
+.cuerpoTicket{font-size: 7px;}
+.paginaSolicitud{ width: 750px; margin-left: auto; margin-right: auto;}
+.bordePagina{ border-style:dotted; }
+.middle{vertical-align: middle}
+.logo{ font-size: 7px; height: 85px; width: 100px; text-align: center; vertical-align: top;}
+.tituloDatos{ background-color: silver; border-style: solid; border-width: thin; text-align: left; font-size: 11px; text-transform: uppercase;font-weight: bold;}
+.tituloDatosCenter{ background-color: silver; border-style: solid; border-width: thin; text-align: center; font-size: 13px; text-transform: uppercase;}
+.cabTab{font-weight: bold; font-size: 11px; text-transform: uppercase;}
+.campo{ font-size: 10px;}
+.campoTabla{ font-size: 9px;}
+.campoTablaP{ font-size: 9px;}
+.black{ display: block; font-weight: bold; font-size: 14px;}
+.campoFirma{ font-size: 9px; text-align: center;}
+.campoSombra{ display: block; font-weight: 500; font-size: 14px; background-color: lightgray;}
+.etiqueta{  font-size: 11px;}
+.etiquetaP{ font-size: 11px;font-weight: bold;text-transform: uppercase}
+.etiquetaP2{ font-size: 11px;font-weight: bold;text-transform: uppercase}
+.cuerpoDatos{ width:800px; margin-left: auto; margin-right: auto;font-size: 11px;}
+.descripcion_titulo{ text-align: justify; font-size: 12px; font-weight: bold; font-family:serif; font-family: serif}
+.descripcion{text-align: justify; font-size: 12px; font-weight: normal; font-family: serif; line-height: 20px}
+.centro{ margin-left: auto; margin-right: auto;}
+.centroTxt{ margin-left: auto; margin-right: auto;}
+.left{text-align: left}
+.right{text-align: right}
+.center{text-align: center}
+.bold{font-weight: bold}
+.fontNormal{font-weight: normal}
+.top{vertical-align: top}
+.bottom{vertical-align: bottom}
+.justify{text-align: justify}
+.margTop-10{margin-top: -10px}
+.capital 
+{
+    text-transform:capitalize;
+}
+.bordeTabla{
+    border: 1px solid #000; font-size: 10px;  line-height: 15px; padding: 10px
+}
+.bordeTablaminima{
+    border-style: solid; border-width: 1px; border-color: #000; padding: 3px;
+}
+.borderTop{
+    border-top: 1px solid;
+}
+.titulominimo{
+    text-align: center; font-size: 8px; vertical-align:middle;
+}
+
+.tablaNormal{
+    border: 1px solid #000; font-size: 12px;  line-height: 15px; border-collapse: collapse 
+}
+.tablaNormal  th{
+    border: 1px solid #000; text-align: center; background-color: #CCC
+}
+.tablaNormal  td{
+    border: 1px solid #000;  ; padding-left: 10px   
+}
+
+.w100{ width:100%; }
+.w90{ width:90%; }
+.w80{ width:80%; }
+.w70{ width:70%; }
+.w95{ width:95%; }
+.w85{ width:85%; }
+.w75{ width:75%; }
+.w60{ width:60%; }
+.w50{ width:50%; }
+.w40{ width:40%; } 
+.w30{ width:30%; }
+.w20{ width:20%; }
+.w10{ width:10%; }
+.w0{ width:0%; }
+.w65{ width:65%;}
+.w55{ width:55%;}
+.w45{ width:45%;}
+.w35{ width:35%;}
+.w25{ width:25%;}
+.w15{ width:15%;}
+.w5{ width:5%; }
+
+.h100{ height:100px; }
+.h90{ height:90px; }
+.h80{ height:80px; }
+.h70{ height:70px; }
+.h95{ height:95px; }
+.h85{ height:85px; }
+.h75{ height:75px; }
+.h60{ height:60px; }
+.h50{ height:50px; }
+.h40{ height:40px; } 
+.h30{ height:30px; }
+.h20{ height:20px; }
+.h10{ height:10px; }
+.h12{ height:12px; }
+.h0{ height:0px; }
+.h65{ height:65px;}
+.h55{ height:55px;}
+.h45{ height:45px;}
+.h35{ height:35px;}
+.h25{ height:25px;}
+.h15{ height:15px;}
+.h5{ height:5px; }
+
+.numReciboColateral{font-weight: bold;font-size: 11px;text-align: right}
+
+.overflowAuto{overflow: auto}
+.f5px{font-size: 5px}
+.floatleft{float: left}
+.floatright{float: right}

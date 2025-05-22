@@ -1,0 +1,51 @@
+/*
+ * To change this template, choose Tools | Templates
+ * and open the template in the editor.
+ */
+package comercial.dao.entity;
+
+import comercial.entity.TbReciboColateral;
+import java.util.List;
+import org.hibernate.FetchMode;
+import org.hibernate.Session;
+import org.hibernate.criterion.Expression;
+
+/**
+ *
+ * @author JACOSTA
+ */
+public class TbReciboColateralFacade extends AbstractFacade<TbReciboColateral> implements TbReciboColateralFacadeLocal {
+
+    public TbReciboColateralFacade() {
+        super(TbReciboColateral.class);
+    }
+
+    @Override
+    public TbReciboColateral buscarReciboColateral(Session s, String reccol_serie, String reccol_codigo, String reccol_verificacion) throws RuntimeException {
+        TbReciboColateral tbReciboColateral;
+        try {
+            tbReciboColateral = (TbReciboColateral) s.createCriteria(TbReciboColateral.class).setFetchMode("tbSolicitudServicio", FetchMode.JOIN).add(Expression.eq("reccolSerie", reccol_serie)).add(Expression.eq("reccolCodigo", reccol_codigo)).add(Expression.eq("reccolVerificacion", reccol_verificacion)).setMaxResults(1).uniqueResult();
+        } catch (RuntimeException e) {
+            verlog.warn(e.getMessage(), e);
+            tbReciboColateral = null;
+            throw e;
+        }
+        
+        return tbReciboColateral;
+    }
+
+    @Override
+    public TbReciboColateral buscarReciboColateral(Session s, Long numSolicitud) throws Exception {
+        List<TbReciboColateral> lista = null;
+        TbReciboColateral colateral = null;
+        try {
+            lista = s.createQuery("from TbReciboColateral as o where o.numSolicitud=?").setLong(0, numSolicitud).list();//puede ver mas de un recibo
+            if (lista.size() > 0) {
+                colateral = lista.get(0);
+            }
+        } catch (Exception e) {
+            throw e;
+        }
+        return colateral;
+    }
+}

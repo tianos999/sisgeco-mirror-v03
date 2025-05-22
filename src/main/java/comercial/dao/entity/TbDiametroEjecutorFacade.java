@@ -1,0 +1,58 @@
+/*
+ * To change this template, choose Tools | Templates
+ * and open the template in the editor.
+ */
+package comercial.dao.entity;
+
+import comercial.entity.TbDiametroEjecutor;
+import java.util.List;
+import javax.ejb.Stateless;
+import org.hibernate.Query;
+import org.hibernate.Session;
+import pojo.ca_TableBeanBinding_DiametroEjecucion;
+
+/**
+ *
+ * @author luico
+ */
+@Stateless
+public class TbDiametroEjecutorFacade extends AbstractFacade<TbDiametroEjecutor> implements TbDiametroEjecutorFacadeLocal {
+
+    public TbDiametroEjecutorFacade() {
+    super(TbDiametroEjecutor.class);
+    }
+    
+    @Override
+    public List<TbDiametroEjecutor> getListaDiametroEjecutor_ProvDist(Session s,int id_provincia,int id_distrito)throws Exception{
+        List<TbDiametroEjecutor>lista =null;
+        try{
+         
+            Query q=s.createQuery("from TbDiametroEjecutor as o where o.tbDistrito.tbDistritoPK.idProvincia=? and o.tbDistrito.tbDistritoPK.idDistrito=?")
+                    .setInteger(0, id_provincia)
+                    .setInteger(1, id_distrito);
+            lista=q.list();
+        }catch(Exception e){
+            throw new Exception("ERROR****:AL CARGAR EJECUCIONES POR DIAMETRO"+e.getMessage());
+        }
+        
+        return lista;
+    }
+    
+    @Override
+    public List<ca_TableBeanBinding_DiametroEjecucion> getListaTodosDiametroEjecutor(Session s,int id_provincia,int id_distrito,long id_diamEjec)throws Exception{
+        List<ca_TableBeanBinding_DiametroEjecucion>lista =null;
+        try{
+            
+            Query q=s.getNamedQuery("ca_TableBeanBinding_DiametroEjecucion.getDiameEjec")
+                        .setInteger(0,id_provincia)
+                        .setInteger(1,id_distrito)
+                        .setLong(2,id_diamEjec);
+            lista=q.list();
+        }catch(Exception e){
+            throw new Exception("ERROR****:AL CARGAR EJECUCIONES POR DIAMETRO"+e.getMessage());
+        }
+        
+        return lista;
+    }
+    
+}

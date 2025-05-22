@@ -1,0 +1,200 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="null" pageWidth="612" pageHeight="792" whenNoDataType="AllSectionsNoDetail" columnWidth="555" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20">
+	<property name="ireport.zoom" value="1.2100000000000009"/>
+	<property name="ireport.x" value="0"/>
+	<property name="ireport.y" value="336"/>
+	<parameter name="SUBREPORT_DIR" class="java.lang.String"/>
+	<parameter name="num_solicitud" class="java.lang.Long"/>
+	<parameter name="duplicado" class="java.lang.Boolean"/>
+	<queryString>
+		<![CDATA[select * from sp_mac_rep_certificado_fact($P{num_solicitud})]]>
+	</queryString>
+	<field name="num_solic" class="java.lang.Long"/>
+	<field name="nombre" class="java.lang.String"/>
+	<field name="direcc" class="java.lang.String"/>
+	<field name="fact_agua" class="java.lang.Boolean"/>
+	<field name="fact_desa" class="java.lang.Boolean"/>
+	<field name="tipo_serv" class="java.lang.Integer"/>
+	<field name="id_provincia" class="java.lang.Integer"/>
+	<field name="id_distrito" class="java.lang.Integer"/>
+	<background>
+		<band splitType="Stretch"/>
+	</background>
+	<title>
+		<band height="117" splitType="Stretch">
+			<staticText>
+				<reportElement key="staticText-3" x="20" y="66" width="126" height="23"/>
+				<box>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement>
+					<font size="6"/>
+				</textElement>
+				<text><![CDATA[RUC : 20102762925]]></text>
+			</staticText>
+			<staticText>
+				<reportElement key="staticText-1" x="126" y="21" width="350" height="20" forecolor="#000000" backcolor="#FFFFFF"/>
+				<box>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Center">
+					<font size="14" isBold="true" pdfFontName="Helvetica"/>
+				</textElement>
+				<text><![CDATA[CERTIFICADO DE FACTIBILIDAD]]></text>
+			</staticText>
+			<textField pattern="dd MMMMM yyyy" isBlankWhenNull="false">
+				<reportElement key="textField-1" x="348" y="62" width="192" height="19" forecolor="#000000" backcolor="#FFFFFF"/>
+				<box>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Right">
+					<font size="10"/>
+				</textElement>
+				<textFieldExpression class="java.util.Date"><![CDATA[new Date()]]></textFieldExpression>
+			</textField>
+			<image>
+				<reportElement x="20" y="0" width="62" height="51"/>
+				<imageExpression class="java.lang.String"><![CDATA[$P{SUBREPORT_DIR}+"logoeps.jpg"]]></imageExpression>
+			</image>
+			<textField>
+				<reportElement x="215" y="72" width="133" height="20"/>
+				<textElement textAlignment="Center">
+					<font size="13" isBold="true"/>
+				</textElement>
+				<textFieldExpression class="java.lang.String"><![CDATA[$P{duplicado}?"DUPLICADO":""]]></textFieldExpression>
+			</textField>
+			<subreport>
+				<reportElement x="20" y="51" width="100" height="15"/>
+				<subreportParameter name="id_provincia">
+					<subreportParameterExpression><![CDATA[$F{id_provincia}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="id_distrito">
+					<subreportParameterExpression><![CDATA[$F{id_distrito}]]></subreportParameterExpression>
+				</subreportParameter>
+				<connectionExpression><![CDATA[$P{REPORT_CONNECTION}]]></connectionExpression>
+				<subreportExpression class="java.lang.String"><![CDATA[$P{SUBREPORT_DIR} + "rep_getNombreEmpresa.jasper"]]></subreportExpression>
+			</subreport>
+			<textField>
+				<reportElement mode="Opaque" x="126" y="47" width="350" height="14" isPrintWhenDetailOverflows="true" forecolor="#FF0000" backcolor="#FFFFFF">
+					<printWhenExpression><![CDATA[$F{num_solic}==null]]></printWhenExpression>
+				</reportElement>
+				<textElement textAlignment="Center">
+					<font isBold="true"/>
+				</textElement>
+				<textFieldExpression class="java.lang.String"><![CDATA["SU BUSQUEDA NO DEVUELVE RESULTADOS"]]></textFieldExpression>
+			</textField>
+		</band>
+	</title>
+	<pageHeader>
+		<band height="303" splitType="Stretch">
+			<printWhenExpression><![CDATA[$F{num_solic}!=null]]></printWhenExpression>
+			<staticText>
+				<reportElement x="26" y="0" width="70" height="13"/>
+				<textElement/>
+				<text><![CDATA[Señor(a) :]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="26" y="13" width="546" height="16"/>
+				<textElement>
+					<font isBold="true"/>
+				</textElement>
+				<textFieldExpression class="java.lang.String"><![CDATA[$F{nombre}.toUpperCase()]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="26" y="28" width="546" height="17"/>
+				<textElement>
+					<font size="9"/>
+				</textElement>
+				<textFieldExpression class="java.lang.String"><![CDATA[$F{direcc}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="287" y="64" width="158" height="20"/>
+				<textElement>
+					<font isBold="true"/>
+				</textElement>
+				<textFieldExpression class="java.lang.Long"><![CDATA[$F{num_solic}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="26" y="64" width="261" height="20"/>
+				<textElement/>
+				<text><![CDATA[Ref.                                  Solicitud de Servicio N° :]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="26" y="99" width="365" height="17"/>
+				<textElement/>
+				<text><![CDATA[De mi mayor Consideración :]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="26" y="127" width="514" height="99"/>
+				<textElement textAlignment="Justified" markup="styled"/>
+				<textFieldExpression class="java.lang.String"><![CDATA["       Es grato dirigirme a usted con la finalidad de comunicarle que, de acuerdo a la evaluación técnica realizada por nuestro personal, se le otorga "+
+"<style isBold=\"true\">CERTIFICADO DE FACTIBILIDAD</style>"+
+",para comunicarle en razón que frente al inmueble ubicado en "+
+"<style isBold=\"true\">"+$F{direcc}+"</style>."+
+"\n\n                  "+(($F{tipo_serv}.intValue()==1||$F{tipo_serv}.intValue()==2)?(($F{fact_agua}?"* Si":"* No")+" Existen redes de <style isBold=\"true\">Agua Potable</style>"):"")+
+"\n\n                  "+(($F{tipo_serv}.intValue()==1||$F{tipo_serv}.intValue()==3)?(($F{fact_agua}?"* Si":"* No")+" Existen redes de <style isBold=\"true\">Alcantarillado</style>"):"")]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="26" y="232" width="451" height="20"/>
+				<textElement/>
+				<text><![CDATA[Se expide el Certificado a solicitud del Interesado.]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="215" y="275" width="100" height="20"/>
+				<textElement textAlignment="Center"/>
+				<text><![CDATA[Atentamente.]]></text>
+			</staticText>
+		</band>
+	</pageHeader>
+	<columnHeader>
+		<band splitType="Stretch"/>
+	</columnHeader>
+	<detail>
+		<band splitType="Stretch"/>
+	</detail>
+	<columnFooter>
+		<band splitType="Stretch"/>
+	</columnFooter>
+	<pageFooter>
+		<band height="54" splitType="Stretch">
+			<textField evaluationTime="Report" pattern="" isBlankWhenNull="false">
+				<reportElement key="textField-17" x="490" y="0" width="76" height="19" forecolor="#000000" backcolor="#FFFFFF"/>
+				<box>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement>
+					<font size="10"/>
+				</textElement>
+				<textFieldExpression class="java.lang.String"><![CDATA["" + $V{PAGE_NUMBER}]]></textFieldExpression>
+			</textField>
+			<textField pattern="" isBlankWhenNull="false">
+				<reportElement key="textField-16" x="10" y="0" width="480" height="19" forecolor="#000000" backcolor="#FFFFFF"/>
+				<box>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Right">
+					<font size="10"/>
+				</textElement>
+				<textFieldExpression class="java.lang.String"><![CDATA["Página " + $V{PAGE_NUMBER} + " de "]]></textFieldExpression>
+			</textField>
+		</band>
+	</pageFooter>
+	<summary>
+		<band splitType="Stretch"/>
+	</summary>
+</jasperReport>

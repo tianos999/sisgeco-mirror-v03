@@ -1,0 +1,312 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="report name" pageWidth="595" pageHeight="842" whenNoDataType="AllSectionsNoDetail" columnWidth="535" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" scriptletClass="reportescriptlet.MetodosScriptlet">
+	<property name="ireport.zoom" value="1.5"/>
+	<property name="ireport.x" value="0"/>
+	<property name="ireport.y" value="192"/>
+	<parameter name="SUBREPORT_DIR" class="java.lang.String"/>
+	<parameter name="id_corr_convenios" class="java.lang.Long"/>
+	<parameter name="duplicado" class="java.lang.Boolean">
+		<defaultValueExpression><![CDATA[false]]></defaultValueExpression>
+	</parameter>
+	<queryString>
+		<![CDATA[select * from sp_mac_rep_convenio_declaracion_jurada($P{id_corr_convenios});]]>
+	</queryString>
+	<field name="solicitante" class="java.lang.String"/>
+	<field name="dni_solicitante" class="java.lang.String"/>
+	<field name="propietario" class="java.lang.String"/>
+	<field name="inquilino" class="java.lang.String"/>
+	<field name="representante_legal" class="java.lang.String"/>
+	<field name="otro" class="java.lang.String"/>
+	<field name="otro_filiacion" class="java.lang.String"/>
+	<field name="num_inscripcion" class="java.lang.Long"/>
+	<field name="tipo_servicio" class="java.lang.String"/>
+	<field name="desc_tipodoc_titu" class="java.lang.String"/>
+	<field name="numdoc_titu" class="java.lang.String"/>
+	<field name="nombre_titular" class="java.lang.String"/>
+	<field name="direccion_predio" class="java.lang.String"/>
+	<field name="nombre_provincia" class="java.lang.String"/>
+	<field name="nombre_distrito" class="java.lang.String"/>
+	<field name="fecha_convenio" class="java.lang.String"/>
+	<field name="monto_convenio" class="java.math.BigDecimal"/>
+	<field name="id_corr_convenios" class="java.lang.Long"/>
+	<field name="localidad" class="java.lang.String"/>
+	<field name="fecha_descrita" class="java.lang.String"/>
+	<field name="id_provincia" class="java.lang.Integer"/>
+	<field name="id_distrito" class="java.lang.Integer"/>
+	<field name="motivo" class="java.lang.String"/>
+	<variable name="decimales" class="java.lang.Integer" resetType="None">
+		<variableExpression><![CDATA[$F{monto_convenio}.unscaledValue().intValue()-$F{monto_convenio}.intValue()*100]]></variableExpression>
+	</variable>
+	<background>
+		<band splitType="Stretch"/>
+	</background>
+	<title>
+		<band height="645" splitType="Stretch">
+			<textField pattern="dd/MM/yyyy">
+				<reportElement x="439" y="20" width="99" height="20"/>
+				<textElement textAlignment="Right">
+					<font isBold="false"/>
+				</textElement>
+				<textFieldExpression class="java.util.Date"><![CDATA[new java.util.Date()]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="176" y="21" width="213" height="20"/>
+				<textElement textAlignment="Center">
+					<font size="14" isBold="true"/>
+				</textElement>
+				<text><![CDATA[DECLARACION JURADA]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="10" y="63" width="528" height="29"/>
+				<textElement textAlignment="Justified" verticalAlignment="Middle" lineSpacing="Single" markup="html">
+					<font size="10"/>
+				</textElement>
+				<textFieldExpression class="java.lang.String"><![CDATA["Yo, <b>"+$F{solicitante}+"</b> identificado con DNI N° <b>"+$F{dni_solicitante}+"</b>, en calidad de:"]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="185" y="553" width="293" height="17"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[Firma]]></text>
+			</staticText>
+			<line>
+				<reportElement x="185" y="552" width="293" height="1"/>
+			</line>
+			<staticText>
+				<reportElement x="176" y="0" width="213" height="20"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="14" isBold="true"/>
+				</textElement>
+				<text><![CDATA[ANEXO 01]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="10" y="206" width="528" height="54"/>
+				<textElement textAlignment="Justified" verticalAlignment="Middle" lineSpacing="Single" markup="html">
+					<font size="10" isStrikeThrough="false"/>
+				</textElement>
+				<textFieldExpression class="java.lang.String"><![CDATA["del Suministro N° <b>"+$F{num_inscripcion}+"</b> que cuenta con el servicio de <b>"+$F{tipo_servicio}+"</b> con Titular identificado con <b>"+$F{desc_tipodoc_titu}
++"</b> N° <b>"+$F{numdoc_titu}+" "+$F{nombre_titular}+"</b> ubicado en <b>"+$F{direccion_predio}+"</b> de la Provincia de <b>"+$F{nombre_provincia}
++"</b>, Distrito de <b>"+$F{nombre_distrito}+"</b>, me presento ante EPS GRAU S.A. con la finalidad de:"]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="426" y="269" width="28" height="22"/>
+				<box>
+					<pen lineWidth="1.0"/>
+					<topPen lineWidth="1.0"/>
+					<leftPen lineWidth="1.0"/>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="1.0"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle" markup="none">
+					<font size="16" isBold="true"/>
+				</textElement>
+				<text><![CDATA[X]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="46" y="269" width="366" height="22"/>
+				<textElement textAlignment="Justified" verticalAlignment="Middle" markup="html">
+					<font size="10"/>
+				</textElement>
+				<textFieldExpression class="java.lang.String"><![CDATA["&#8226;&nbsp;&nbsp;&nbsp;Realizar Convenio de Pago"]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="10" y="413" width="528" height="26"/>
+				<textElement textAlignment="Justified" verticalAlignment="Middle" lineSpacing="1_1_2" markup="html">
+					<font size="10" isBold="true"/>
+				</textElement>
+				<textFieldExpression class="java.lang.String"><![CDATA["En señal de conformidad firmo y estampo mi huella digital en la presente."]]></textFieldExpression>
+			</textField>
+			<textField pattern="dd MMMMM yyyy">
+				<reportElement x="10" y="443" width="528" height="26"/>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font size="10"/>
+				</textElement>
+				<textFieldExpression class="java.lang.String"><![CDATA[$F{localidad}+", "+$F{fecha_descrita}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="185" y="570" width="293" height="20"/>
+				<box leftPadding="3"/>
+				<textElement textAlignment="Left" verticalAlignment="Middle" lineSpacing="1_1_2" markup="html">
+					<font size="11"/>
+				</textElement>
+				<textFieldExpression class="java.lang.String"><![CDATA["Nombre: "+$F{solicitante}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="185" y="590" width="293" height="20"/>
+				<box leftPadding="3"/>
+				<textElement textAlignment="Left" verticalAlignment="Middle" lineSpacing="1_1_2" markup="html">
+					<font size="11"/>
+				</textElement>
+				<textFieldExpression class="java.lang.String"><![CDATA["DNI: "+$F{dni_solicitante}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="61" y="607" width="92" height="26"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle" lineSpacing="1_1_2" markup="html">
+					<font size="11"/>
+				</textElement>
+				<textFieldExpression class="java.lang.String"><![CDATA["Huella Digital"]]></textFieldExpression>
+			</textField>
+			<rectangle>
+				<reportElement x="61" y="511" width="92" height="96"/>
+			</rectangle>
+			<textField>
+				<reportElement x="176" y="41" width="213" height="20"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="14" isBold="true"/>
+				</textElement>
+				<textFieldExpression class="java.lang.String"><![CDATA[$P{duplicado}?"DUPLICADO":""]]></textFieldExpression>
+			</textField>
+			<subreport>
+				<reportElement x="10" y="0" width="112" height="60"/>
+				<subreportParameter name="p_id_provincia">
+					<subreportParameterExpression><![CDATA[$F{id_provincia}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="p_id_distrito">
+					<subreportParameterExpression><![CDATA[$F{id_distrito}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="SUBREPORT_DIR">
+					<subreportParameterExpression><![CDATA[$P{SUBREPORT_DIR}]]></subreportParameterExpression>
+				</subreportParameter>
+				<connectionExpression><![CDATA[$P{REPORT_CONNECTION}]]></connectionExpression>
+				<subreportExpression class="java.lang.String"><![CDATA[$P{SUBREPORT_DIR} + "rep_logo_dir_ruc_localidad.jasper"]]></subreportExpression>
+			</subreport>
+			<textField>
+				<reportElement x="10" y="375" width="528" height="36"/>
+				<textElement textAlignment="Justified" verticalAlignment="Middle" lineSpacing="Single" markup="html">
+					<font size="10"/>
+				</textElement>
+				<textFieldExpression class="java.lang.String"><![CDATA["En  caso  de  resultar  falsa  la  información  que  proporciono,  me  sujeto  a  los  alcances  de lo establecido en el artículo 411 del Código Penal, concordante con el artículo 32 de la Ley N° 27444, Ley del Procedimiento Administrativo General."]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="204" y="95" width="28" height="22"/>
+				<box>
+					<topPen lineWidth="1.0"/>
+					<leftPen lineWidth="1.0"/>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="1.0"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="16" isBold="true"/>
+				</textElement>
+				<textFieldExpression class="java.lang.String"><![CDATA[$F{propietario}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="204" y="149" width="28" height="22"/>
+				<box>
+					<topPen lineWidth="1.0"/>
+					<leftPen lineWidth="1.0"/>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="1.0"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="16" isBold="true"/>
+				</textElement>
+				<textFieldExpression class="java.lang.String"><![CDATA[$F{representante_legal}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="204" y="176" width="28" height="22"/>
+				<box>
+					<topPen lineWidth="1.0"/>
+					<leftPen lineWidth="1.0"/>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="1.0"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="16" isBold="true"/>
+				</textElement>
+				<textFieldExpression class="java.lang.String"><![CDATA[$F{otro}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="32" y="149" width="163" height="22"/>
+				<textElement textAlignment="Justified" verticalAlignment="Middle" markup="html">
+					<font size="10"/>
+				</textElement>
+				<textFieldExpression class="java.lang.String"><![CDATA["&#8226;&nbsp;&nbsp;&nbsp;Representante Legal"]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="32" y="95" width="163" height="22"/>
+				<textElement textAlignment="Justified" verticalAlignment="Middle" markup="html">
+					<font size="10"/>
+				</textElement>
+				<textFieldExpression class="java.lang.String"><![CDATA["&#8226;&nbsp;&nbsp;&nbsp;Propietario"]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="204" y="122" width="28" height="22"/>
+				<box>
+					<topPen lineWidth="1.0"/>
+					<leftPen lineWidth="1.0"/>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="1.0"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="16" isBold="true"/>
+				</textElement>
+				<textFieldExpression class="java.lang.String"><![CDATA[$F{inquilino}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="32" y="176" width="163" height="22"/>
+				<textElement textAlignment="Justified" verticalAlignment="Middle" markup="html">
+					<font size="10"/>
+				</textElement>
+				<textFieldExpression class="java.lang.String"><![CDATA["&#8226;&nbsp;&nbsp;&nbsp;Otro: "+$F{otro_filiacion}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="32" y="122" width="163" height="22"/>
+				<textElement textAlignment="Justified" verticalAlignment="Middle" markup="html">
+					<font size="10"/>
+				</textElement>
+				<textFieldExpression class="java.lang.String"><![CDATA["&#8226;&nbsp;&nbsp;&nbsp;Inquilino"]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="10" y="298" width="528" height="71"/>
+				<textElement textAlignment="Justified" verticalAlignment="Middle" lineSpacing="Single" markup="html">
+					<font size="10"/>
+				</textElement>
+				<textFieldExpression class="java.lang.String"><![CDATA["Asimismo, en pleno goce de mis facultades declaro reconocer la deuda por pensiones de agua potable "
++"y alcantarillado producto del consumo de dichos servicios al <b>"+$F{fecha_convenio}+"</b>, que asciende a <b>"
++$P{REPORT_SCRIPTLET}.convertirLetras($F{monto_convenio}.intValue())+" CON "
++$V{decimales}.intValue()+"/100 SOLES</b>, la cual acepto cancelar través de financiamiento que otorga la EPS GRAU S.A., según convenio de pago N° <b>"
++$F{id_corr_convenios}.toString()+"</b>; asimismo expreso mi voluntad y responsabilidad de asumir los consumos que se realicen en adelante, conjuntamente con las cuotas de convenio."]]></textFieldExpression>
+			</textField>
+			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+				<reportElement x="244" y="178" width="294" height="20"/>
+				<textElement textAlignment="Justified" verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression class="java.lang.String"><![CDATA[($F{motivo}==null?"":"("+$F{motivo}+")")]]></textFieldExpression>
+			</textField>
+		</band>
+	</title>
+	<pageHeader>
+		<band splitType="Stretch"/>
+	</pageHeader>
+	<columnHeader>
+		<band splitType="Stretch"/>
+	</columnHeader>
+	<detail>
+		<band splitType="Stretch"/>
+	</detail>
+	<columnFooter>
+		<band splitType="Stretch"/>
+	</columnFooter>
+	<pageFooter>
+		<band height="77" splitType="Stretch">
+			<textField>
+				<reportElement x="10" y="1" width="528" height="76"/>
+				<textElement textAlignment="Justified" verticalAlignment="Middle" lineSpacing="Single" markup="html">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression class="java.lang.String"><![CDATA["LPAG - Título Preliminar, Art. IV,<br/>"
++"<b>1.7. Principio de presunción de veracidad.-</b> En la tramitación del procedimiento administrativo, se presume que los documentos y declaraciones formulados por los administrados en la forma prescrita por esta Ley, responden a la verdad de los hechos que ellos afirman. Esta presunción admite prueba en contrario.<br/>"
++"<b>1.16. Principio de privilegio de controles posteriores.-</b> La tramitación de los procedimientos administrativos se sustentará en la aplicación de la fiscalización posterior; reservándose la autoridad administrativa, el derecho de comprobar la veracidad de la información presentada, el cumplimiento de la normatividad sustantiva y aplicar las sanciones pertinentes en caso que la información presentada no sea veraz."]]></textFieldExpression>
+			</textField>
+			<line>
+				<reportElement x="10" y="1" width="528" height="1"/>
+			</line>
+		</band>
+	</pageFooter>
+	<summary>
+		<band splitType="Stretch"/>
+	</summary>
+</jasperReport>

@@ -1,0 +1,4 @@
+.noseleccionable { -moz-user-select: -moz-none; -khtml-user-select: none; -webkit-user-select: none; -o-user-select: none; user-select: none; }
+.minimizable{padding-left: 10px; background: url('../imagenes/menos.png') no-repeat 0% 3px;}
+.maximizable{padding-left: 10px; background: url('../imagenes/mas.png') no-repeat 0% 3px;}
+.normal{padding-left: 10px;}

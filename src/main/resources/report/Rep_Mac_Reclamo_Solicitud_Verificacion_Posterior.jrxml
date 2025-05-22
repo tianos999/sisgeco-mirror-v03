@@ -1,0 +1,149 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="report name" pageWidth="595" pageHeight="842" whenNoDataType="AllSectionsNoDetail" columnWidth="535" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="67ef9df8-220c-46ec-bea1-8c562e45d6eb">
+	<property name="ireport.zoom" value="1.4641000000000006"/>
+	<property name="ireport.x" value="0"/>
+	<property name="ireport.y" value="0"/>
+	<parameter name="p_id_corr_reclamo" class="java.lang.Long"/>
+	<parameter name="SUBREPORT_DIR" class="java.lang.String"/>
+	<queryString>
+		<![CDATA[select * from sp_mac_reclamo_solicitud_verificacion_posterior($P{p_id_corr_reclamo})]]>
+	</queryString>
+	<field name="v_num_inscripcion" class="java.lang.Long"/>
+	<field name="v_num_reclamo" class="java.lang.Long"/>
+	<field name="v_nombres" class="java.lang.String"/>
+	<field name="v_fecha_reclamo" class="java.lang.String"/>
+	<background>
+		<band splitType="Stretch"/>
+	</background>
+	<title>
+		<band height="723" splitType="Stretch">
+			<staticText>
+				<reportElement x="0" y="0" width="555" height="18" uuid="3d765037-4dee-4884-8134-63a4e05fcff8"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[Comunicación para el reclamante respecto a su Derecho a Solicitar Verificación Posterior en proceso de reclamo]]></text>
+			</staticText>
+			<line>
+				<reportElement x="0" y="17" width="555" height="1" uuid="8b3c92a3-b96f-4f7b-86e0-aeacaa096d77"/>
+			</line>
+			<line>
+				<reportElement x="-1" y="646" width="555" height="1" uuid="886d0d23-b715-48e2-92c0-0593595cf911"/>
+			</line>
+			<line>
+				<reportElement x="0" y="16" width="1" height="630" uuid="fb735536-ed25-4b55-bef1-6657619ef3fc"/>
+			</line>
+			<line>
+				<reportElement x="554" y="17" width="1" height="629" uuid="a963819c-3c5a-4d49-a845-b3bd282a968e"/>
+			</line>
+			<image>
+				<reportElement x="6" y="23" width="60" height="36" uuid="031acdfc-93fb-4b55-aafe-3645b4972cea"/>
+				<imageExpression><![CDATA[$P{SUBREPORT_DIR}+"logoeps.jpg"]]></imageExpression>
+			</image>
+			<staticText>
+				<reportElement x="1" y="33" width="553" height="20" uuid="37fefd40-cd83-4b4f-a20b-d0c3f29c214c"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[DERECHO A SOLICITAR VERIFICACIÓN POSTERIOR]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="122" y="63" width="145" height="20" uuid="b1c6b658-6577-400f-bfbc-7bc871246d27"/>
+				<textElement verticalAlignment="Middle"/>
+				<text><![CDATA[N° Suministro:]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="122" y="82" width="145" height="20" uuid="8dcad11f-6a27-4b25-8a65-29749a969b80"/>
+				<textElement verticalAlignment="Middle"/>
+				<text><![CDATA[N° Reclamo:]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="122" y="101" width="145" height="20" uuid="adb6fb02-808a-47fd-999d-b1692f033dba"/>
+				<textElement verticalAlignment="Middle"/>
+				<text><![CDATA[Nombre de reclamante:]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="122" y="120" width="145" height="20" uuid="96816c1b-e308-40b6-8121-3de843282232"/>
+				<textElement verticalAlignment="Middle"/>
+				<text><![CDATA[Tipología de reclamo:]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="122" y="139" width="145" height="20" uuid="32e90104-4d95-454e-b047-c2e327832471"/>
+				<textElement verticalAlignment="Middle"/>
+				<text><![CDATA[Fecha:]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="285" y="120" width="171" height="20" uuid="0a166a63-1eaa-4fff-9af6-b1a580798f34"/>
+				<textElement verticalAlignment="Middle"/>
+				<text><![CDATA[Consumo Medido]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="23" y="164" width="511" height="51" uuid="7e7f044b-ce53-404c-b4cf-b521c1611983"/>
+				<textElement verticalAlignment="Middle"/>
+				<text><![CDATA[Estimado(a) usuario(a):
+Mediante el presente se le informa su DERECHO A SOLICITAR VERIFICACIÓN POSTERIOR de su medidor de agua para el presente reclamo, para lo cual deberá tener presente el siguiente marco normativo:]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="23" y="215" width="511" height="31" uuid="400231d8-35f1-430a-84f4-de0361cd24de"/>
+				<textElement verticalAlignment="Middle">
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[Reglamento General de Reclamos de los Usuarios de los Servicios de Saneamiento, aprobado mediante RCD N° 066-2006-SUNASS-CD y sus modificatorias]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="23" y="245" width="511" height="170" uuid="c532dd0e-181f-44f4-b737-8d48b5973f54"/>
+				<textElement verticalAlignment="Middle"/>
+				<text><![CDATA[•     La Verificación Posterior del medidor como medio de prueba se aplica únicamente para el caso de reclamos por consumo elevado en caso de diferencia de lecturas.
+•     Se realiza luego de que la empresa prestadora haya acreditado la existencia de condiciones técnicas operacionales adecuadas para la facturación por diferencia de lecturas. Caso contrario, no deberá ejecutarse.
+•     En caso se presuma que el medidor ha sido dañado o alterado, la empresa prestadora o el reclamante podrán solicitar que complementariamente a la Verificación Posterior se verifique el estado de los mecanismos internos del medidor.
+•     En caso de daños externos al medidor que impidan su correcto funcionamiento, no se requerirá de esta prueba adicional.
+•     El costo de la prueba adicional estará a cargo del solicitante.
+•     El costo de la Verificación Posterior y, de ser el caso, del traslado del medidor serán asumidos por la empresa prestadora o el reclamante, de acuerdo al resultado de la verificación.]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="23" y="414" width="511" height="31" uuid="c4642085-bffc-409d-b351-ec9c8804541d"/>
+				<textElement verticalAlignment="Middle">
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[Anexo 3 de la RCD N° 061-2018-SUNASS-CD que modifica el Anexo 4 del Reglamento de Calidad de la Prestación de Servicios de Saneamiento aprobado mediante RCD Nº 011-2007-SUNASS-CD.]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="23" y="444" width="511" height="88" uuid="fd600489-6625-48a2-bb9d-d02c19fe0277"/>
+				<textElement verticalAlignment="Middle"/>
+				<text><![CDATA[•     El reclamante declarará en la solicitud su obligación de asumir el costo de la Verificación Posterior en caso el resultado de esta verificación certifique que el medidor no sobrerregistra. Así, si la verificación certifica que el medidor está en condiciones operativas o subregistra, los indicados costos serán asumidos por el reclamante.
+•     En caso seleccione una UVM domiciliada fuera de la localidad donde se encuentra instalado el medidor, asumirá el costo del traslado del medidor.]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="23" y="532" width="126" height="20" uuid="27e9b64f-6a61-4b52-bdbd-724cff7531d2"/>
+				<textElement verticalAlignment="Middle"/>
+				<text><![CDATA[Se adjunta al presente:]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="23" y="552" width="511" height="76" uuid="258c2166-65fe-4fe9-af53-cc01a1386c79"/>
+				<textElement verticalAlignment="Middle"/>
+				<text><![CDATA[1. Relación de Unidades de Verificación Metrológica Autorizadas por la Dirección de Metrología de INACAL para Verificación Posterior de Medidores de Agua, para que el reclamante seleccione la UVM que realizará la verificación posterior, en caso solicitarla.
+2. Formato 7 (Solicitud de Verificación Posterior de Medidor de Agua) para solicitar la verificación posterior, de considerarlo.]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="285" y="63" width="171" height="20" uuid="0f7ac232-f513-4683-aefe-cf0825456a57"/>
+				<textElement verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[$F{v_num_inscripcion}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="285" y="82" width="171" height="20" uuid="46a67eec-3d97-4063-bb9d-e74288adc035"/>
+				<textElement verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[$F{v_num_reclamo}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="285" y="101" width="171" height="20" uuid="b551125a-4abd-4fa1-8431-7a1ad0815752"/>
+				<textElement verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[$F{v_nombres}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="285" y="139" width="171" height="20" uuid="3e536c0a-4c8a-49aa-a67a-85d9dac1817c"/>
+				<textElement verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[$F{v_fecha_reclamo}]]></textFieldExpression>
+			</textField>
+		</band>
+	</title>
+</jasperReport>

@@ -1,0 +1,29 @@
+/*
+ * To change this template, choose Tools | Templates
+ * and open the template in the editor.
+ */
+package comercial.dao.entity;
+
+import comercial.entity.TbOrdenTrabajo;
+import org.hibernate.Session;
+
+/**
+ *
+ * @author jacosta
+ */
+public class TbOrdenTrabajoFacade extends AbstractFacade<TbOrdenTrabajo> implements TbOrdenTrabajoFacadeLocal {
+
+    public TbOrdenTrabajoFacade() {
+        super(TbOrdenTrabajo.class);
+    }
+
+    @Override
+    public TbOrdenTrabajo findByProblema(Session s, long idCorrProblema) {
+        TbOrdenTrabajo tbOrdenTrabajo = null;
+        Object uniqueResult = s.createQuery("SELECT t FROM TbOrdenTrabajo t WHERE t.tbProblema.idCorrTbProblemas = :idCorrTbProblemas").setLong("idCorrTbProblemas", idCorrProblema).uniqueResult();
+        if (uniqueResult != null) {
+            tbOrdenTrabajo = (TbOrdenTrabajo) uniqueResult;
+        }
+        return tbOrdenTrabajo;
+    }
+}

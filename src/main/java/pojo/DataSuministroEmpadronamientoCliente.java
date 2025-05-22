@@ -1,0 +1,65 @@
+/*
+ * To change this template, choose Tools | Templates
+ * and open the template in the editor.
+ */
+package pojo;
+
+import to.TO_Cliente;
+import to.TO_SuministroHeader;
+
+/**
+ *
+ * @author PK 
+ */
+public class DataSuministroEmpadronamientoCliente {
+
+    private TO_SuministroHeader suministroHeader;
+    private TO_Cliente cliente;
+    private String emailEPS;
+    private String flagVerificacionDNI;  
+    private String flagVerificacionDigitoVerificadorDNI;
+
+    public DataSuministroEmpadronamientoCliente() {
+    }
+
+    public TO_Cliente getCliente() {
+        return cliente;
+    }
+
+    public void setCliente(TO_Cliente cliente) {
+        this.cliente = cliente;
+    }
+    
+    public TO_SuministroHeader getSuministroHeader() {
+        return suministroHeader;
+    }
+
+    public void setSuministroHeader(TO_SuministroHeader suministroHeader) {    
+        this.suministroHeader = suministroHeader;
+    }
+
+    public String getEmailEPS() {
+        return emailEPS;
+    }
+
+    public void setEmailEPS(String emailEPS) {
+        this.emailEPS = emailEPS;
+    }
+
+    public String getFlagVerificacionDNI() {
+        return flagVerificacionDNI;
+    }
+
+    public void setFlagVerificacionDNI(String flagVerificacionDNI) {
+        this.flagVerificacionDNI = flagVerificacionDNI;
+    }
+
+    public String getFlagVerificacionDigitoVerificadorDNI() {
+        return flagVerificacionDigitoVerificadorDNI;
+    }
+
+    public void setFlagVerificacionDigitoVerificadorDNI(String flagVerificacionDigitoVerificadorDNI) {
+        this.flagVerificacionDigitoVerificadorDNI = flagVerificacionDigitoVerificadorDNI;
+    }   
+    
+}

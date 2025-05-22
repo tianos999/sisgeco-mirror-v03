@@ -1,0 +1,52 @@
+/*
+ * To change this license header, choose License Headers in Project Properties.
+ * To change this template file, choose Tools | Templates
+ * and open the template in the editor.
+ */
+
+package cobranza.facade;
+
+import comercial.helper.Parametro;
+import java.math.BigDecimal;
+import java.math.BigInteger;
+import java.util.Date;
+import java.util.List;
+import pojo.TableBeanBinding_HistoricoCortesReaperturasSuministro;
+import pojo.me_TableBeanBinding_Previo_Suministros_Reapertura;
+import to.DatosRegistroChequeTransferencia;
+import to.TO_ChequeTransferencia;
+import to.TO_GestionCobranza;
+import to.TO_GestionCobranzaDetalle;
+import to.TO_GestionCobranzaMonitoreo;
+import to.TO_GestionCobranzaSeguimiento;
+import to.TO_GestionCobranzaTotales;
+
+/**
+ *
+ * @author jacostap
+ */
+public interface BeanBindingCobranzaFacadeLocal {
+    
+    public List<TableBeanBinding_HistoricoCortesReaperturasSuministro> getListaHistoricoCortesReaperturasByNumSuministro(Long numInscripcion) throws Exception;
+    
+    public TO_ChequeTransferencia buscarChequeTransferenciaTO(Parametro idTipoChTrT, Long idBanco, String numCheque, String numOperacion, Date fechaOperacion, String idTipoRegimen) throws Exception;
+    
+    public TO_ChequeTransferencia buscarChequeTransferenciaCodigoGeneradoTO(String codigoGenerado) throws Exception;
+    
+    public String registrarChequeTransferencia(Parametro idTipoChTrT, DatosRegistroChequeTransferencia datosRegistroChequeTransferencia)throws Exception;
+    
+    public List<TO_ChequeTransferencia> buscarChequesTransferencias(Integer opcion, String codGenerado, String idTipoChtT, Long idCorrBanco, Date fecRegistro, String dniRecaudador)throws Exception;
+    
+    public List<TO_GestionCobranzaTotales> gestionCobranzaTotales(Integer idProvincia, Integer idDistrito, Integer idSector, Integer idCiclo, Integer numZona, String idSituacionConaguaT, String idClaseCategoriaT, String idModoConvenioT, BigDecimal deudaMinima, boolean recibosVencidos) throws Exception;
+    
+    public List<TO_GestionCobranzaDetalle> gestionCobranzaDetalle(Integer idProvincia, Integer idDistrito, Integer idCategoria, Integer idSector, Integer numCaso, Boolean flagTotalizado, Boolean flagArchivo, String cadenaSuministro, boolean recibosVencidos) throws Exception;
+    
+    
+    public BigInteger gestionCobranzaDetalleGuardar(String idTipoGestionCobranzaT, Integer idProvincia, Integer idDistrito, Integer idSector, Integer idCiclo, Integer numZona, String idSituacionConaguaT, String idClaseCategoriaT, String idModoConvenioT, BigDecimal deudaMinima, Integer idProvinciaDet, Integer idDistritoDet, Integer idCategoriaDet, Integer idSectorDet, Integer numCaso, String desCaso, Boolean flagTotalizado, Boolean flagArchivo, String nombreArchivo, String cadenaSuministro, boolean recibosVencidos)  throws Exception;
+    
+    public List<TO_GestionCobranzaSeguimiento> gestionCobranzaSeguimiento(Long idGestionCobranza, boolean recibosVencidos) throws Exception;
+//    public TO_GestionCobranzaMonitoreo gestionCobranzaSeguimiento(Long idGestionCobranza) throws Exception;
+    public List<TO_GestionCobranza> gestionCobranzaBuscar(Integer tipoBusqueda, Integer idProvincia, Integer idDistrito, String fechaInicio, String fechaFin, String nombreArchivo) throws Exception;
+    
+    public List<me_TableBeanBinding_Previo_Suministros_Reapertura> getListaSuministrosAlDiaParaReaperturas(int idProvincia, int idDistrito, String fechaPago) throws Exception;
+}

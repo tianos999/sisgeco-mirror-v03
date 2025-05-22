@@ -1,0 +1,432 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="report name" pageWidth="645" pageHeight="842" columnWidth="645" leftMargin="0" rightMargin="0" topMargin="0" bottomMargin="0" scriptletClass="reportescriptlet.MetodosScriptlet">
+	<property name="ireport.zoom" value="2.0"/>
+	<property name="ireport.x" value="106"/>
+	<property name="ireport.y" value="0"/>
+	<parameter name="desc_provincia" class="java.lang.String">
+		<defaultValueExpression><![CDATA[]]></defaultValueExpression>
+	</parameter>
+	<parameter name="anio" class="java.lang.Integer">
+		<defaultValueExpression><![CDATA[]]></defaultValueExpression>
+	</parameter>
+	<parameter name="mes" class="java.lang.Integer">
+		<defaultValueExpression><![CDATA[]]></defaultValueExpression>
+	</parameter>
+	<parameter name="id_lugar" class="java.lang.Long">
+		<defaultValueExpression><![CDATA[]]></defaultValueExpression>
+	</parameter>
+	<parameter name="SUBREPORT_DIR" class="java.lang.String">
+		<defaultValueExpression><![CDATA[""]]></defaultValueExpression>
+	</parameter>
+	<parameter name="TIPO_SALIDA" class="java.lang.String">
+		<defaultValueExpression><![CDATA["PDF"]]></defaultValueExpression>
+	</parameter>
+	<parameter name="tipo_busqueda" class="java.lang.Integer"/>
+	<queryString>
+		<![CDATA[select * from estadisticos.sp_consulta_facturacion_bruta_ventas_totales_mes_resumen($P{tipo_busqueda},$P{anio},$P{mes},$P{id_lugar});]]>
+	</queryString>
+	<field name="concepto_padre" class="java.lang.String"/>
+	<field name="concepto_hijo" class="java.lang.String"/>
+	<field name="domestica_1" class="java.math.BigDecimal"/>
+	<field name="domestica_2" class="java.math.BigDecimal"/>
+	<field name="comercial" class="java.math.BigDecimal"/>
+	<field name="industrial" class="java.math.BigDecimal"/>
+	<field name="estatal" class="java.math.BigDecimal"/>
+	<field name="social" class="java.math.BigDecimal"/>
+	<field name="sin_categoria" class="java.math.BigDecimal"/>
+	<variable name="domestica_1_1" class="java.math.BigDecimal" calculation="Sum">
+		<variableExpression><![CDATA[$F{domestica_1}]]></variableExpression>
+	</variable>
+	<variable name="domestica_2_1" class="java.math.BigDecimal" calculation="Sum">
+		<variableExpression><![CDATA[$F{domestica_2}]]></variableExpression>
+	</variable>
+	<variable name="comercial_1" class="java.math.BigDecimal" calculation="Sum">
+		<variableExpression><![CDATA[$F{comercial}]]></variableExpression>
+	</variable>
+	<variable name="industrial_1" class="java.math.BigDecimal" calculation="Sum">
+		<variableExpression><![CDATA[$F{industrial}]]></variableExpression>
+	</variable>
+	<variable name="estatal_1" class="java.math.BigDecimal" calculation="Sum">
+		<variableExpression><![CDATA[$F{estatal}]]></variableExpression>
+	</variable>
+	<variable name="social_1" class="java.math.BigDecimal" calculation="Sum">
+		<variableExpression><![CDATA[$F{social}]]></variableExpression>
+	</variable>
+	<variable name="sin_categoria_1" class="java.math.BigDecimal" calculation="Sum">
+		<variableExpression><![CDATA[$F{sin_categoria}]]></variableExpression>
+	</variable>
+	<variable name="domestica_1_2" class="java.math.BigDecimal" resetType="Group" resetGroup="Concepto_Padre" calculation="Sum">
+		<variableExpression><![CDATA[$F{domestica_1}]]></variableExpression>
+	</variable>
+	<variable name="domestica_2_2" class="java.math.BigDecimal" resetType="Group" resetGroup="Concepto_Padre" calculation="Sum">
+		<variableExpression><![CDATA[$F{domestica_2}]]></variableExpression>
+	</variable>
+	<variable name="comercial_2" class="java.math.BigDecimal" resetType="Group" resetGroup="Concepto_Padre" calculation="Sum">
+		<variableExpression><![CDATA[$F{comercial}]]></variableExpression>
+	</variable>
+	<variable name="industrial_2" class="java.math.BigDecimal" resetType="Group" resetGroup="Concepto_Padre" calculation="Sum">
+		<variableExpression><![CDATA[$F{industrial}]]></variableExpression>
+	</variable>
+	<variable name="estatal_2" class="java.math.BigDecimal" resetType="Group" resetGroup="Concepto_Padre" calculation="Sum">
+		<variableExpression><![CDATA[$F{estatal}]]></variableExpression>
+	</variable>
+	<variable name="social_2" class="java.math.BigDecimal" resetType="Group" resetGroup="Concepto_Padre" calculation="Sum">
+		<variableExpression><![CDATA[$F{social}]]></variableExpression>
+	</variable>
+	<variable name="sin_categoria_2" class="java.math.BigDecimal" resetType="Group" resetGroup="Concepto_Padre" calculation="Sum">
+		<variableExpression><![CDATA[$F{sin_categoria}]]></variableExpression>
+	</variable>
+	<variable name="sin_categoria_3" class="java.math.BigDecimal" resetType="Group" resetGroup="Concepto_Padre" calculation="Sum">
+		<variableExpression><![CDATA[$F{sin_categoria}]]></variableExpression>
+	</variable>
+	<group name="Concepto_Padre">
+		<groupExpression><![CDATA[$F{concepto_padre}]]></groupExpression>
+		<groupHeader>
+			<band height="12">
+				<textField>
+					<reportElement x="12" y="0" width="193" height="10"/>
+					<box leftPadding="2"/>
+					<textElement verticalAlignment="Middle">
+						<font size="6" isBold="true"/>
+					</textElement>
+					<textFieldExpression class="java.lang.String"><![CDATA[$F{concepto_padre}]]></textFieldExpression>
+				</textField>
+				<textField evaluationTime="Group" evaluationGroup="Concepto_Padre">
+					<reportElement x="205" y="0" width="50" height="10"/>
+					<textElement textAlignment="Right" verticalAlignment="Middle">
+						<font size="6" isBold="true"/>
+					</textElement>
+					<textFieldExpression class="java.lang.String"><![CDATA[$P{REPORT_SCRIPTLET}.formatearNumeroDecimal($V{domestica_1_2},$P{TIPO_SALIDA})]]></textFieldExpression>
+				</textField>
+				<textField evaluationTime="Group" evaluationGroup="Concepto_Padre">
+					<reportElement x="255" y="0" width="50" height="10"/>
+					<textElement textAlignment="Right" verticalAlignment="Middle">
+						<font size="6" isBold="true"/>
+					</textElement>
+					<textFieldExpression class="java.lang.String"><![CDATA[$P{REPORT_SCRIPTLET}.formatearNumeroDecimal($V{domestica_2_2},$P{TIPO_SALIDA})]]></textFieldExpression>
+				</textField>
+				<textField evaluationTime="Group" evaluationGroup="Concepto_Padre">
+					<reportElement x="305" y="0" width="50" height="10"/>
+					<textElement textAlignment="Right" verticalAlignment="Middle">
+						<font size="6" isBold="true"/>
+					</textElement>
+					<textFieldExpression class="java.lang.String"><![CDATA[$P{REPORT_SCRIPTLET}.formatearNumeroDecimal($V{comercial_2},$P{TIPO_SALIDA})]]></textFieldExpression>
+				</textField>
+				<textField evaluationTime="Group" evaluationGroup="Concepto_Padre">
+					<reportElement x="355" y="0" width="50" height="10"/>
+					<textElement textAlignment="Right" verticalAlignment="Middle">
+						<font size="6" isBold="true"/>
+					</textElement>
+					<textFieldExpression class="java.lang.String"><![CDATA[$P{REPORT_SCRIPTLET}.formatearNumeroDecimal($V{industrial_2},$P{TIPO_SALIDA})]]></textFieldExpression>
+				</textField>
+				<textField evaluationTime="Group" evaluationGroup="Concepto_Padre">
+					<reportElement x="405" y="0" width="50" height="10"/>
+					<textElement textAlignment="Right" verticalAlignment="Middle">
+						<font size="6" isBold="true"/>
+					</textElement>
+					<textFieldExpression class="java.lang.String"><![CDATA[$P{REPORT_SCRIPTLET}.formatearNumeroDecimal($V{estatal_2},$P{TIPO_SALIDA})]]></textFieldExpression>
+				</textField>
+				<textField evaluationTime="Group" evaluationGroup="Concepto_Padre">
+					<reportElement x="455" y="0" width="50" height="10"/>
+					<textElement textAlignment="Right" verticalAlignment="Middle">
+						<font size="6" isBold="true"/>
+					</textElement>
+					<textFieldExpression class="java.lang.String"><![CDATA[$P{REPORT_SCRIPTLET}.formatearNumeroDecimal($V{social_2},$P{TIPO_SALIDA})]]></textFieldExpression>
+				</textField>
+				<textField evaluationTime="Group" evaluationGroup="Concepto_Padre">
+					<reportElement x="505" y="0" width="50" height="10"/>
+					<textElement textAlignment="Right" verticalAlignment="Middle">
+						<font size="6" isBold="true"/>
+					</textElement>
+					<textFieldExpression class="java.lang.String"><![CDATA[$P{REPORT_SCRIPTLET}.formatearNumeroDecimal($V{sin_categoria_2},$P{TIPO_SALIDA})]]></textFieldExpression>
+				</textField>
+				<textField evaluationTime="Group" evaluationGroup="Concepto_Padre">
+					<reportElement x="555" y="0" width="50" height="10"/>
+					<textElement textAlignment="Right" verticalAlignment="Middle">
+						<font size="6" isBold="true"/>
+					</textElement>
+					<textFieldExpression class="java.lang.String"><![CDATA[$P{REPORT_SCRIPTLET}.formatearNumeroDecimal($V{domestica_1_2}.add($V{domestica_2_2}).add($V{comercial_2})
+.add($V{industrial_2}).add($V{estatal_2}).add($V{social_2}).add($V{sin_categoria_2}),$P{TIPO_SALIDA})]]></textFieldExpression>
+				</textField>
+			</band>
+		</groupHeader>
+		<groupFooter>
+			<band/>
+		</groupFooter>
+	</group>
+	<background>
+		<band splitType="Stretch"/>
+	</background>
+	<title>
+		<band height="30" splitType="Stretch">
+			<textField>
+				<reportElement mode="Transparent" x="4" y="0" width="551" height="10" backcolor="#FFFFFF"/>
+				<textElement verticalAlignment="Middle" markup="none">
+					<font size="6" isBold="true"/>
+				</textElement>
+				<textFieldExpression class="java.lang.String"><![CDATA[($P{tipo_busqueda}==1?("RESUMEN DE EMPRESA"):(
+($P{tipo_busqueda}==2?("RESUMEN DE ZONAL"):(
+($P{tipo_busqueda}==3?("RESUMEN DE LOCALIDAD"):(
+($P{tipo_busqueda}==4?("RESUMEN DE PROVINCIA"):(""))
+))
+))
+))]]></textFieldExpression>
+			</textField>
+			<subreport>
+				<reportElement mode="Transparent" x="8" y="10" width="597" height="10"/>
+				<subreportParameter name="anio">
+					<subreportParameterExpression><![CDATA[$P{anio}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="mes">
+					<subreportParameterExpression><![CDATA[$P{mes}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="id_lugar">
+					<subreportParameterExpression><![CDATA[$P{id_lugar}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="desc_distrito">
+					<subreportParameterExpression><![CDATA[""]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="tipo_busqueda">
+					<subreportParameterExpression><![CDATA[$P{tipo_busqueda}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="id_distrito">
+					<subreportParameterExpression><![CDATA[0]]></subreportParameterExpression>
+				</subreportParameter>
+				<connectionExpression><![CDATA[$P{REPORT_CONNECTION}]]></connectionExpression>
+				<subreportExpression class="java.lang.String"><![CDATA[$P{SUBREPORT_DIR} + "Rep_OI_Facturacion_Bruta_Usuarios_X_Categoria.jasper"]]></subreportExpression>
+			</subreport>
+			<subreport>
+				<reportElement mode="Transparent" x="8" y="20" width="597" height="10"/>
+				<subreportParameter name="anio">
+					<subreportParameterExpression><![CDATA[$P{anio}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="mes">
+					<subreportParameterExpression><![CDATA[$P{mes}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="id_lugar">
+					<subreportParameterExpression><![CDATA[$P{id_lugar}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="tipo_busqueda">
+					<subreportParameterExpression><![CDATA[$P{tipo_busqueda}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="id_distrito">
+					<subreportParameterExpression><![CDATA[0]]></subreportParameterExpression>
+				</subreportParameter>
+				<connectionExpression><![CDATA[$P{REPORT_CONNECTION}]]></connectionExpression>
+				<subreportExpression class="java.lang.String"><![CDATA[$P{SUBREPORT_DIR} + "Rep_OI_Facturacion_Bruta_Volumen_Facturado.jasper"]]></subreportExpression>
+			</subreport>
+		</band>
+	</title>
+	<detail>
+		<band height="10" splitType="Stretch">
+			<textField>
+				<reportElement mode="Transparent" x="12" y="0" width="193" height="10" backcolor="#FFFFFF"/>
+				<box leftPadding="10">
+					<pen lineWidth="0.0"/>
+					<topPen lineWidth="0.0"/>
+					<leftPen lineWidth="0.0"/>
+					<bottomPen lineWidth="0.0"/>
+					<rightPen lineWidth="0.0"/>
+				</box>
+				<textElement verticalAlignment="Middle">
+					<font size="6"/>
+				</textElement>
+				<textFieldExpression class="java.lang.String"><![CDATA[$F{concepto_hijo}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="405" y="0" width="50" height="10"/>
+				<box rightPadding="0">
+					<pen lineWidth="0.0"/>
+					<topPen lineWidth="0.0"/>
+					<leftPen lineWidth="0.0"/>
+					<bottomPen lineWidth="0.0"/>
+					<rightPen lineWidth="0.0"/>
+				</box>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font size="6"/>
+				</textElement>
+				<textFieldExpression class="java.lang.String"><![CDATA[$P{REPORT_SCRIPTLET}.formatearNumeroDecimal($F{estatal},$P{TIPO_SALIDA})]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="205" y="0" width="50" height="10"/>
+				<box rightPadding="0">
+					<pen lineWidth="0.0"/>
+					<topPen lineWidth="0.0"/>
+					<leftPen lineWidth="0.0"/>
+					<bottomPen lineWidth="0.0"/>
+					<rightPen lineWidth="0.0"/>
+				</box>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font size="6"/>
+				</textElement>
+				<textFieldExpression class="java.lang.String"><![CDATA[$P{REPORT_SCRIPTLET}.formatearNumeroDecimal($F{domestica_1},$P{TIPO_SALIDA})]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="255" y="0" width="50" height="10"/>
+				<box rightPadding="0">
+					<pen lineWidth="0.0"/>
+					<topPen lineWidth="0.0"/>
+					<leftPen lineWidth="0.0"/>
+					<bottomPen lineWidth="0.0"/>
+					<rightPen lineWidth="0.0"/>
+				</box>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font size="6"/>
+				</textElement>
+				<textFieldExpression class="java.lang.String"><![CDATA[$P{REPORT_SCRIPTLET}.formatearNumeroDecimal($F{domestica_2},$P{TIPO_SALIDA})]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="305" y="0" width="50" height="10"/>
+				<box rightPadding="0">
+					<pen lineWidth="0.0"/>
+					<topPen lineWidth="0.0"/>
+					<leftPen lineWidth="0.0"/>
+					<bottomPen lineWidth="0.0"/>
+					<rightPen lineWidth="0.0"/>
+				</box>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font size="6"/>
+				</textElement>
+				<textFieldExpression class="java.lang.String"><![CDATA[$P{REPORT_SCRIPTLET}.formatearNumeroDecimal($F{comercial},$P{TIPO_SALIDA})]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="455" y="0" width="50" height="10"/>
+				<box rightPadding="0">
+					<pen lineWidth="0.0"/>
+					<topPen lineWidth="0.0"/>
+					<leftPen lineWidth="0.0"/>
+					<bottomPen lineWidth="0.0"/>
+					<rightPen lineWidth="0.0"/>
+				</box>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font size="6"/>
+				</textElement>
+				<textFieldExpression class="java.lang.String"><![CDATA[$P{REPORT_SCRIPTLET}.formatearNumeroDecimal($F{social},$P{TIPO_SALIDA})]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="355" y="0" width="50" height="10"/>
+				<box rightPadding="0">
+					<pen lineWidth="0.0"/>
+					<topPen lineWidth="0.0"/>
+					<leftPen lineWidth="0.0"/>
+					<bottomPen lineWidth="0.0"/>
+					<rightPen lineWidth="0.0"/>
+				</box>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font size="6"/>
+				</textElement>
+				<textFieldExpression class="java.lang.String"><![CDATA[$P{REPORT_SCRIPTLET}.formatearNumeroDecimal($F{industrial},$P{TIPO_SALIDA})]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="505" y="0" width="50" height="10"/>
+				<box rightPadding="0">
+					<pen lineWidth="0.0"/>
+					<topPen lineWidth="0.0"/>
+					<leftPen lineWidth="0.0"/>
+					<bottomPen lineWidth="0.0"/>
+					<rightPen lineWidth="0.0"/>
+				</box>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font size="6"/>
+				</textElement>
+				<textFieldExpression class="java.lang.String"><![CDATA[$P{REPORT_SCRIPTLET}.formatearNumeroDecimal($F{sin_categoria},$P{TIPO_SALIDA})]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="555" y="0" width="50" height="10"/>
+				<box rightPadding="0">
+					<pen lineWidth="0.0"/>
+					<topPen lineWidth="0.0"/>
+					<leftPen lineWidth="0.0"/>
+					<bottomPen lineWidth="0.0"/>
+					<rightPen lineWidth="0.0"/>
+				</box>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font size="6"/>
+				</textElement>
+				<textFieldExpression class="java.lang.String"><![CDATA[$P{REPORT_SCRIPTLET}.formatearNumeroDecimal($F{domestica_1}.add($F{domestica_2}).add($F{comercial})
+.add($F{industrial}).add($F{estatal}).add($F{social}).add($F{sin_categoria}),$P{TIPO_SALIDA})]]></textFieldExpression>
+			</textField>
+		</band>
+	</detail>
+	<summary>
+		<band height="10" splitType="Stretch">
+			<textField>
+				<reportElement mode="Transparent" x="4" y="0" width="201" height="10" backcolor="#FFFFFF"/>
+				<textElement verticalAlignment="Middle" markup="none">
+					<font size="6" isBold="true"/>
+				</textElement>
+				<textFieldExpression class="java.lang.String"><![CDATA[($P{tipo_busqueda}==1?("TOTAL EMPRESA"):(
+($P{tipo_busqueda}==2?("TOTAL ZONAL"):(
+($P{tipo_busqueda}==3?("TOTAL LOCALIDAD"):(
+($P{tipo_busqueda}==4?("TOTAL PROVINCIA"):(""))
+))
+))
+))]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="205" y="0" width="50" height="10"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font size="6" isBold="true"/>
+				</textElement>
+				<textFieldExpression class="java.lang.String"><![CDATA[$P{REPORT_SCRIPTLET}.formatearNumeroDecimal($V{domestica_1_1},$P{TIPO_SALIDA})]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="255" y="0" width="50" height="10"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font size="6" isBold="true"/>
+				</textElement>
+				<textFieldExpression class="java.lang.String"><![CDATA[$P{REPORT_SCRIPTLET}.formatearNumeroDecimal($V{domestica_2_1},$P{TIPO_SALIDA})]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="305" y="0" width="50" height="10"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font size="6" isBold="true"/>
+				</textElement>
+				<textFieldExpression class="java.lang.String"><![CDATA[$P{REPORT_SCRIPTLET}.formatearNumeroDecimal($V{comercial_1},$P{TIPO_SALIDA})]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="355" y="0" width="50" height="10"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font size="6" isBold="true"/>
+				</textElement>
+				<textFieldExpression class="java.lang.String"><![CDATA[$P{REPORT_SCRIPTLET}.formatearNumeroDecimal($V{industrial_1},$P{TIPO_SALIDA})]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="405" y="0" width="50" height="10"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font size="6" isBold="true"/>
+				</textElement>
+				<textFieldExpression class="java.lang.String"><![CDATA[$P{REPORT_SCRIPTLET}.formatearNumeroDecimal($V{estatal_1},$P{TIPO_SALIDA})]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="455" y="0" width="50" height="10"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font size="6" isBold="true"/>
+				</textElement>
+				<textFieldExpression class="java.lang.String"><![CDATA[$P{REPORT_SCRIPTLET}.formatearNumeroDecimal($V{social_1},$P{TIPO_SALIDA})]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="555" y="0" width="50" height="10"/>
+				<box rightPadding="0">
+					<pen lineWidth="0.0"/>
+					<topPen lineWidth="0.0"/>
+					<leftPen lineWidth="0.0"/>
+					<bottomPen lineWidth="0.0"/>
+					<rightPen lineWidth="0.0"/>
+				</box>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font size="6" isBold="true"/>
+				</textElement>
+				<textFieldExpression class="java.lang.String"><![CDATA[$P{REPORT_SCRIPTLET}.formatearNumeroDecimal($V{domestica_1_1}.add($V{domestica_2_1}).add($V{comercial_1})
+.add($V{industrial_1}).add($V{estatal_1}).add($V{social_1}).add($V{sin_categoria_1}),$P{TIPO_SALIDA})]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="505" y="0" width="50" height="10"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font size="6" isBold="true"/>
+				</textElement>
+				<textFieldExpression class="java.lang.String"><![CDATA[$P{REPORT_SCRIPTLET}.formatearNumeroDecimal($V{sin_categoria_1},$P{TIPO_SALIDA})]]></textFieldExpression>
+			</textField>
+		</band>
+	</summary>
+</jasperReport>

@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="report name" pageWidth="595" pageHeight="842" columnWidth="535" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="c5390674-f7fe-4604-8f39-13f6d43564f1">
+	<property name="ireport.zoom" value="1.210000000000001"/>
+	<property name="ireport.x" value="0"/>
+	<property name="ireport.y" value="481"/>
+	<parameter name="numInscripcion" class="java.lang.Long"/>
+	<parameter name="SUBREPORT_DIR" class="java.lang.String"/>
+	<queryString>
+		<![CDATA[select * from sp_obtener_datos_usuario_und_x_suministro($P{numInscripcion});]]>
+	</queryString>
+	<field name="num_und" class="java.lang.Long"/>
+	<field name="ciiu_descripcion" class="java.lang.String"/>
+	<field name="fecha_inspeccion_s" class="java.lang.String"/>
+	<field name="suministro" class="java.lang.Long"/>
+	<field name="titular" class="java.lang.String"/>
+	<field name="direccion" class="java.lang.String"/>
+	<field name="parametros_anexo1" class="java.lang.String"/>
+	<field name="factor_ajuste_total" class="java.math.BigDecimal"/>
+	<field name="parametros_anexo2" class="java.lang.String"/>
+	<field name="fecha_muestra" class="java.lang.String"/>
+	<field name="mes_a_facturar" class="java.lang.String"/>
+	<field name="nombre_comercial" class="java.lang.String"/>
+	<title>
+		<band height="198" splitType="Stretch">
+			<textField>
+				<reportElement x="47" y="123" width="454" height="20" uuid="eb578d8d-473f-444e-80f8-009a7ee2ea1f"/>
+				<textElement verticalAlignment="Middle">
+					<font size="9"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Dirección "+$F{direccion}]]></textFieldExpression>
+			</textField>
+			<image>
+				<reportElement key="image-1" x="47" y="0" width="100" height="41" uuid="a3a7e621-fc43-4423-8c41-8751b68ad28c"/>
+				<imageExpression><![CDATA[$P{SUBREPORT_DIR}+"logoeps.jpg"]]></imageExpression>
+			</image>
+			<textField>
+				<reportElement x="47" y="83" width="362" height="20" uuid="ef326587-77b3-4f15-8c36-09eb38051a94"/>
+				<textElement verticalAlignment="Middle">
+					<font size="9"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Señor(es) "+$F{titular}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="47" y="63" width="237" height="20" uuid="b1aed8e9-0308-4700-ad67-a924e98a48e4"/>
+				<textElement verticalAlignment="Middle">
+					<font size="9"/>
+				</textElement>
+				<text><![CDATA[CARTA N°XXX-2024-EPS GRAU S.A-340.30-340]]></text>
+			</staticText>
+			<textField pattern="dd MMMMM yyyy">
+				<reportElement x="365" y="41" width="136" height="20" uuid="f07a3cc0-a4c3-4c6a-955a-6ce888c31c30"/>
+				<textElement verticalAlignment="Middle">
+					<font size="9" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[new Date()]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="47" y="103" width="362" height="20" uuid="a166c145-ba05-4a48-9513-4c839dd145ef"/>
+				<textElement verticalAlignment="Middle">
+					<font size="9"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Titular de la Conexión con Código de Suministro N° "+$F{suministro}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="296" y="41" width="69" height="20" uuid="becff84f-f6b7-4407-b82c-ac0bd8fb925a"/>
+				<box rightPadding="2"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font size="9" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Piura]]></text>
+			</staticText>
+			<image>
+				<reportElement key="image-1" x="401" y="0" width="100" height="41" uuid="fd9cec32-768f-416d-84bb-d8d43846f406"/>
+				<imageExpression><![CDATA[$P{SUBREPORT_DIR}+"logo_vma.jpg"]]></imageExpression>
+			</image>
+			<staticText>
+				<reportElement x="47" y="141" width="51" height="20" uuid="1e27659f-9887-4094-88dc-76668d969a6e"/>
+				<textElement verticalAlignment="Middle">
+					<font size="9" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Asunto]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="98" y="141" width="403" height="30" uuid="3631452a-f4f0-41d3-8fba-79079c54bc91"/>
+				<textElement verticalAlignment="Middle">
+					<font size="9"/>
+				</textElement>
+				<text><![CDATA[: Recordatorio de adecuación de sus descargas no domésticas por mantener exceso de los Valores Máximos Admisibles (VMA)]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="47" y="171" width="51" height="20" uuid="69a5bc78-290c-4383-99aa-9e7ff668cd87"/>
+				<textElement verticalAlignment="Middle">
+					<font size="9" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Referencia]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="98" y="171" width="403" height="20" uuid="32035ff7-757c-434c-856c-326c86d87c75"/>
+				<textElement verticalAlignment="Middle"/>
+				<text><![CDATA[:]]></text>
+			</staticText>
+		</band>
+	</title>
+	<pageHeader>
+		<band height="576" splitType="Stretch">
+			<textField>
+				<reportElement x="47" y="0" width="454" height="576" uuid="ab036214-108b-4c83-b835-3750907a3662"/>
+				<textElement textAlignment="Justified" markup="html">
+					<font size="9"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Tengo el agrado de dirigirme a usted, en atención al asunto y documento de la referencia, para comunicarle los resultados del monitoreo inopinado realizado el día <b>"+$F{fecha_inspeccion_s}+"</b> a las aguas residuales no domésticas generadas por la actividad no doméstica <b>"+$F{nombre_comercial}+"</b><br><br>"+"Al respecto le comunico, que de los resultados de análisis del monitoreo inopinado; se ha determinado que las descargas no domésticas generadas por la actividad no doméstica <b>"+$F{ciiu_descripcion}+",</b> exceden los Valores Máximos Admisibles (VMA) de los parámetros: <b>"+$F{parametros_anexo1}+" del Anexo N°01 </b> y de los parámetros: <b>"+$F{parametros_anexo2}+"del Anexo N°02 </b>del <b>D.S Nº010-2019-VIVIENDA.</b> Así mismo, EPS GRAU S.A. procederá a realizar el Cobro por Exceso de Concentración VMA de los parámetros del <b>Anexo N°01</b> por un Factor de Ajuste Total del <b>"+$F{factor_ajuste_total}+"% a partir del ciclo de facturación de la fecha de comunicación de la presente notificación.</b> . Es necesario informarle, que el Factor de Ajuste Total del <b>"+$F{factor_ajuste_total}+"%</b> ha sido determinado en base a la metodología aprobada mediante la <b>normativa complementaria R.C.D N°011-2020-SUNASS-CD</b> para determinar el Cobro del Pago Adicional por Exceso de Concentración VMA de los parámetros fijados <b>según el Anexo N°01.</b><br><br>"+"Del mismo modo, al haberse determinado que excede los VMA del Anexo N°02, vuestra representada “Cuenta con <b>sesenta (60) días calendarios, contados desde el día siguiente de recibida la Carta de Adecuación,</b> para implementar las medidas necesarias que le permitan cumplir con los Valores Máximos Admisibles del <b>Anexo N°02,</b> y dentro del plazo antes indicado, puede solicitar el otorgamiento de un plazo adicional hasta sesenta (60) días calendarios, dicha solicitud debe contener las evidencias de ejecución de las acciones de mejora; vencido el plazo EPS GRAU S.A  <b>procederá a realizar la suspensión temporal de los servicios de agua potable y alcantarillado sanitario hasta que se acredite el cumplimiento de los parámetros excedidos VMA.</b><br><br>"+"Así mismo, <b>deberá comunicar a la EPS GRAU con al menos cinco (05) días hábiles de anticipación el día y hora de la toma de muestra de parte por el laboratorio acreditado, caso contrario no se validará los nuevos resultados de análisis presentados y presentar las evidencias de las mejoras implementadas para el control de sus aguas residuales no domésticas </b> los cuales son: <b> capacitación al personal en manejo de residuos sólidos y líquidos para buen uso del sistema de alcantarillado, limpieza y mantenimiento del sistema de alcantarillado, implementación de tratamientos físicos y químicos (trampa de grasa, retención de sólidos, sedimentadores, tratamiento biológico, entre otros que se requiera)</b> en conjunto con sus nuevos resultados de análisis de los parámetros excedidos.<br><br>"+"Por lo anteriormente expuesto, le comunico, que de acuerdo con lo establecido en el <b>D.S N°010-2019-VIVIENDA y normativa complementaria R.C.D N°011-2020-SUNASS-CD,</b> la EPS GRAU S.A procederá a realizar el Cobro del Costo de la Toma de Muestra Inopinada y el Cobro del Costo de Análisis cuyos montos sin IGV ascienden a S/ XXXX y S/ XXXX soles respectivamente (Adjunto copia de cotización de laboratorio acreditado).<br><br>"+"Cualquier información y/o consulta deberá ser dirigida a la EPS GRAU S.A en la oficina responsable ubicada en la Av. Luis Eguiguren (Av. Ex Málaga) - Av. Las Casuarinas-Urb. Santa Isabel, al costado de las oficinas de registros públicos (SUNARP), o enviar mediante correo electrónico <b>vma_grau@epsgrau.com.pe.</b><br><br>"+"Hago propicia la oportunidad para expresarle los sentimientos de mi especial consideración."+"<br><br>Atentamente"  ]]></textFieldExpression>
+			</textField>
+		</band>
+	</pageHeader>
+</jasperReport>

@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<!--test_1-->
+<!--Se carga directamente desde la URL-->
+
+<html xmlns:th="http://www.thymeleaf.org">
+    <head>
+        <meta charset="UTF-8"/>
+        <title>Spring Thymeleaf</title>
+    </head>
+    <body>        
+        <p>Test Thymeleaf en Sisgeco:</p>
+        <p th:text="'LA FECHA ES ' + ${fecha}" />        
+    </body>
+</html>
+
+<!--test_2-->
+<!--Muestra directamente la plantilla desde la URL con el ResponseEntity-->
+
+<!--test_3-->
+<!--Se envia por correo. En Firefox hay que desactivar security.sp.enable -->
+<!--
+<html xmlns:th="http://www.thymeleaf.org">
+    <head>
+        <meta charset="UTF-8">
+        <title>Spring Thymeleaf</title>                
+    </head>
+    <body>
+        <form th:action="@{http://localhost:8080/SistemaComercialEPS/servicioWeb/test_3.htm}" method="post">            
+            <input type="text" name ="texto" />
+            <br><br>
+            <input type="submit">                        
+        </form>
+    </body>
+</html>
+-->
+<!--test_4-->
+<!--Se prueba los enlaces(Email y URL) para ver si carga a plantilla, debe arrojar el valor "prueba"-->
+<!--
+<html xmlns:th="http://www.thymeleaf.org">
+    <head>
+        <meta charset="UTF-8">
+        <title>Spring Thymeleaf</title>                
+    </head>
+    <body>
+        <a href='http://localhost:8080/SistemaComercialEPS/servicioWeb/test_4/prueba.htm'>Click Estoy conforme</a><br><br> 
+    </body>
+</html>
+-->
+<!--test_5-->
+<!--Se hace 2 pruebas, se carga plantilla poniendo directamente en el navegador la url se llena y se envia a otra plantilla (funciona). Luego se envia por email pero no funciona por el javascript-->
+<!--
+<html xmlns:th="http://www.thymeleaf.org">
+    <head>
+        <title>Tutorial Thymeleaf</title>
+        <meta charset="UTF-8">
+        <script type='text/javascript'>
+
+        function clickyClick() {
+            url = 'http://localhost:8080/SistemaComercialEPS/servicioWeb/test_4/' + document.getElementById("texto").value + '.htm';
+            window.open(url, '_blank');
+        }
+        </script>
+        <!--5.1 probando estilos>
+        <style> 
+            .form-button,.validate-button{background-color:#01437f;border:none;width:100%;padding:10px 0;color:#fff;font-size:12px;border-radius:3px;-webkit-transform:translateX(-50%) translateX(50%);transform:translateX(-50%) translateX(50%);font-family:Roboto;text-align:center;text-transform:uppercase;color:#fff;-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none}.validate-button{margin-top:28px}.form-button:hover,.validate-button:hover{cursor:pointer}.form-button:after{content:"";display:block;position:absolute;width:100%;height:10%;border-radius:50%;background-color:#927608;opacity:.4;bottom:-30px}@media (max-width:768px){.row{flex-direction:column}.form-container{width:96%!important;margin-left:2%!important}.validate-button{margin-top:0!important;margin-bottom:5px!important}}@media (max-width:1250px){.form-container{width:80%;margin-left:10%}}#loading{z-index:1050;position:fixed;top:0;bottom:0;left:0;right:0;background:rgba(20,20,20,.22)}.spinner{width:100px;height:100px;position:absolute;margin-left:-50px;margin-top:-50px;left:50%;top:50%}.double-bounce1,.double-bounce2{width:100%;height:100%;border-radius:50%;background-color:#fff;opacity:.6;position:absolute;top:0;left:0;-webkit-animation:sk-bounce 2s infinite ease-in-out;animation:sk-bounce 2s infinite ease-in-out}.double-bounce2{-webkit-animation-delay:-1s;animation-delay:-1s}@-webkit-keyframes sk-bounce{0%,100%{-webkit-transform:scale(0)}50%{-webkit-transform:scale(1)}}@keyframes sk-bounce{0%,100%{transform:scale(0);-webkit-transform:scale(0)}50%{transform:scale(1);-webkit-transform:scale(1)}}
+        </style>
+    </head>
+    <body>
+        <h2>Enviar observacion</h2>
+        <input type="text" name ="texto" id="texto" />
+        <!--<input type="button" onclick="clickyClick()" value="ENVIAR" />>
+        <button onclick="clickyClick()" value="ENVIAR">ENVIA 2</button> <!--Funciona igual que el anterior>
+    </body>
+</html>
+-->
+
+<!--test_6-->
+<!--probamos enviar observacion de conformdiad e inconformidad con la plantilla de confirmacion-atencion-problema.html-->
+<!--Se usan 2 botones en un solo form, se identifica que boton envio el aevento por la propiedad value-->
+
+

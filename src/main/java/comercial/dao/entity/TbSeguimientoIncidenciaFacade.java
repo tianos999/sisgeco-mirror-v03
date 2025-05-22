@@ -1,0 +1,38 @@
+/*
+ * To change this license header, choose License Headers in Project Properties.
+ * To change this template file, choose Tools | Templates
+ * and open the template in the editor.
+ */
+package comercial.dao.entity;
+
+import comercial.entity.TbSeguimientoIncidencia;
+import java.util.List;
+import org.hibernate.Query;
+import org.hibernate.Session;
+
+/**
+ *
+ * @author aandres
+ */
+public class TbSeguimientoIncidenciaFacade extends AbstractFacade<TbSeguimientoIncidencia> implements TbSeguimientoIncidenciaFacadeLocal {
+
+    public TbSeguimientoIncidenciaFacade() {
+        super(TbSeguimientoIncidencia.class);
+    }
+
+    @Override
+    public List<TbSeguimientoIncidencia> getAccionesPorIncidencia(Session s, Long numIncidencia) throws Exception {
+        List<TbSeguimientoIncidencia> lista = null;
+        try {
+            Query consulta = s.createQuery("FROM TbSeguimientoIncidencia as si where si.tbIncidencia.idCorrTbIncidencia=? order by si.fechaAccionRealizada DESC").setLong(0, numIncidencia);
+            if (consulta.list() != null) {
+                lista = consulta.list();
+            }
+        } catch (Exception e) {
+            verlog.warn("getAccionesPorIncidencia-------->" + e.getMessage());
+            throw e;
+        }
+        return lista;
+    }
+
+}

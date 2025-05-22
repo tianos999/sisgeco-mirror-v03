@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="Rep_Mac_ListaValeAgua" pageWidth="595" pageHeight="842" columnWidth="555" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20">
+	<property name="ireport.zoom" value="1.0"/>
+	<property name="ireport.x" value="0"/>
+	<property name="ireport.y" value="0"/>
+	<parameter name="SUBREPORT_DIR" class="java.lang.String"/>
+	<parameter name="vales_separados_comas" class="java.lang.String"/>
+	<parameter name="id_tipo_pago_t" class="java.lang.String"/>
+	<queryString>
+		<![CDATA[select word from f_get_words_filtro_coma($P{vales_separados_comas})]]>
+	</queryString>
+	<field name="word" class="java.lang.String"/>
+	<detail>
+		<band height="256" splitType="Immediate">
+			<subreport>
+				<reportElement x="0" y="0" width="555" height="255" isRemoveLineWhenBlank="true">
+					<printWhenExpression><![CDATA[$P{id_tipo_pago_t}.equals("1")]]></printWhenExpression>
+				</reportElement>
+				<subreportParameter name="SUBREPORT_DIR">
+					<subreportParameterExpression><![CDATA[$P{SUBREPORT_DIR}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="id_corr_vale">
+					<subreportParameterExpression><![CDATA[Integer.valueOf($F{word})]]></subreportParameterExpression>
+				</subreportParameter>
+				<connectionExpression><![CDATA[$P{REPORT_CONNECTION}]]></connectionExpression>
+				<subreportExpression class="java.lang.String"><![CDATA[$P{SUBREPORT_DIR} + "Rep_Mac_ValeAgua3_contado.jasper"]]></subreportExpression>
+			</subreport>
+			<subreport>
+				<reportElement x="0" y="1" width="555" height="255" isRemoveLineWhenBlank="true">
+					<printWhenExpression><![CDATA[$P{id_tipo_pago_t}.equals("2")]]></printWhenExpression>
+				</reportElement>
+				<subreportParameter name="SUBREPORT_DIR">
+					<subreportParameterExpression><![CDATA[$P{SUBREPORT_DIR}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="id_corr_vale">
+					<subreportParameterExpression><![CDATA[Integer.valueOf($F{word})]]></subreportParameterExpression>
+				</subreportParameter>
+				<connectionExpression><![CDATA[$P{REPORT_CONNECTION}]]></connectionExpression>
+				<subreportExpression class="java.lang.String"><![CDATA[$P{SUBREPORT_DIR} + "Rep_Mac_ValeAgua3_credito.jasper"]]></subreportExpression>
+			</subreport>
+			<subreport>
+				<reportElement x="0" y="1" width="555" height="255" isRemoveLineWhenBlank="true">
+					<printWhenExpression><![CDATA[$P{id_tipo_pago_t}.equals("3")]]></printWhenExpression>
+				</reportElement>
+				<subreportParameter name="SUBREPORT_DIR">
+					<subreportParameterExpression><![CDATA[$P{SUBREPORT_DIR}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="id_corr_vale">
+					<subreportParameterExpression><![CDATA[Integer.valueOf($F{word})]]></subreportParameterExpression>
+				</subreportParameter>
+				<connectionExpression><![CDATA[$P{REPORT_CONNECTION}]]></connectionExpression>
+				<subreportExpression class="java.lang.String"><![CDATA[$P{SUBREPORT_DIR} + "Rep_Mac_ValeAgua3_sin_pago.jasper"]]></subreportExpression>
+			</subreport>
+		</band>
+	</detail>
+</jasperReport>

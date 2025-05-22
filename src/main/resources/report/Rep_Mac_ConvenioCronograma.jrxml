@@ -1,0 +1,185 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="report name" pageWidth="595" pageHeight="842" columnWidth="535" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="7cba4a1d-5f4b-4c9d-8e0b-c918d9b7b1f5">
+	<property name="ireport.zoom" value="0.9313819845887326"/>
+	<property name="ireport.x" value="0"/>
+	<property name="ireport.y" value="0"/>
+	<parameter name="SUBREPORT_DIR" class="java.lang.String">
+		<defaultValueExpression><![CDATA["/"]]></defaultValueExpression>
+	</parameter>
+	<parameter name="id_corr_convenio" class="java.lang.Long">
+		<defaultValueExpression><![CDATA[(long)35]]></defaultValueExpression>
+	</parameter>
+	<parameter name="duplicado" class="java.lang.Boolean">
+		<defaultValueExpression><![CDATA[false]]></defaultValueExpression>
+	</parameter>
+	<queryString>
+		<![CDATA[select * from sp_mac_rep_convenio_cronograma($P{id_corr_convenio});]]>
+	</queryString>
+	<field name="id_corr_convenios" class="java.lang.Long"/>
+	<field name="num_inscripcion" class="java.lang.Long"/>
+	<field name="fecha_celebracion" class="java.lang.String"/>
+	<field name="codigo_catastral" class="java.lang.String"/>
+	<field name="monto_convenio" class="java.math.BigDecimal"/>
+	<field name="tipo_convenio" class="java.lang.String"/>
+	<field name="id_tipo_convenio" class="java.lang.Integer"/>
+	<background>
+		<band splitType="Stretch"/>
+	</background>
+	<title>
+		<band height="243" splitType="Stretch">
+			<rectangle>
+				<reportElement x="1" y="1" width="555" height="56" backcolor="#C8C8C8" uuid="58c6b380-0113-4969-aaaa-bb2279c38df8"/>
+			</rectangle>
+			<staticText>
+				<reportElement x="62" y="4" width="444" height="20" uuid="3f64536f-8d56-4134-a7db-279613a7e01e"/>
+				<textElement verticalAlignment="Middle">
+					<font size="13" isBold="false" isItalic="true"/>
+				</textElement>
+				<text><![CDATA[ENTIDAD PRESTADORA DE SERVICIOS DE SANEAMIENTO GRAU S.A.]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="9" y="37" width="100" height="16" uuid="eb4e4db6-a376-428c-ad10-9dddde28389f"/>
+				<box leftPadding="3"/>
+				<textElement>
+					<font isItalic="true"/>
+				</textElement>
+				<text><![CDATA[E.P.S. GRAU S. A.]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="434" y="37" width="116" height="16" uuid="1e4515f6-77f7-4968-af0b-f378f02b646a"/>
+				<box leftPadding="3"/>
+				<textElement>
+					<font isItalic="true"/>
+				</textElement>
+				<text><![CDATA[RUC:  20102762925]]></text>
+			</staticText>
+			<rectangle>
+				<reportElement x="1" y="57" width="555" height="62" uuid="a1ca5503-1a9f-4180-8955-9488eab10851"/>
+			</rectangle>
+			<rectangle>
+				<reportElement x="1" y="119" width="555" height="60" uuid="8098a991-c53b-48e1-9764-5d9af1bce977"/>
+			</rectangle>
+			<textField>
+				<reportElement x="9" y="79" width="534" height="20" uuid="4ed2b6fe-5161-4765-8501-8beafe4fa30e"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="12" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA["N° "+$F{id_corr_convenios}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="11" y="135" width="150" height="16" uuid="697f2af2-9bb5-4cd3-b7ff-f904b571eb7a"/>
+				<box leftPadding="3"/>
+				<textElement>
+					<font size="12" isItalic="false"/>
+				</textElement>
+				<text><![CDATA[FECHA DE CONVENIO]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="205" y="135" width="158" height="16" uuid="988c23bd-9314-44d6-ad99-47cfc8dfa7e2"/>
+				<box leftPadding="3"/>
+				<textElement>
+					<font size="12" isItalic="false"/>
+				</textElement>
+				<text><![CDATA[CÓDIGO CATASTRAL]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="397" y="135" width="148" height="16" uuid="73802735-938f-4795-832c-8683a89b8d0d"/>
+				<box leftPadding="3"/>
+				<textElement>
+					<font size="12" isItalic="false"/>
+				</textElement>
+				<text><![CDATA[N° DE INSCRIPCIÓN]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="11" y="150" width="150" height="20" uuid="dbe7aa74-0cd5-4d5f-99c9-256c78d520dd"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{fecha_celebracion}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="205" y="150" width="158" height="20" uuid="3b15e22a-1625-4422-9f67-87c08e4dfb08"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{codigo_catastral}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="397" y="150" width="148" height="20" uuid="65c0d040-aaa7-4121-908e-9b515680062a"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{num_inscripcion}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="111" y="185" width="337" height="20" uuid="45a1e6a5-56b3-4475-92c3-291cb203d3ba"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="13" isBold="false" isItalic="false"/>
+				</textElement>
+				<text><![CDATA[CRONOGRAMA DE PAGOS]]></text>
+			</staticText>
+			<rectangle>
+				<reportElement x="62" y="208" width="412" height="35" uuid="8392bab1-ac1d-423c-8180-7635dddc1457"/>
+			</rectangle>
+			<staticText>
+				<reportElement x="118" y="219" width="150" height="16" uuid="244a9dc5-d3c5-40b3-ada8-fbe5f54d00f5"/>
+				<box leftPadding="3"/>
+				<textElement>
+					<font size="11" isItalic="false"/>
+				</textElement>
+				<text><![CDATA[Deuda Negociable S/:]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="268" y="219" width="100" height="16" uuid="16913ce4-af23-4f5b-99b9-6a63e205a8c9"/>
+				<textElement verticalAlignment="Middle">
+					<font isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA["***"+$F{monto_convenio}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="9" y="99" width="534" height="20" uuid="f4c05905-593c-4f47-b9bb-707a19a30a38"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="14" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{duplicado}?"DUPLICADO":""]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="9" y="59" width="534" height="20" uuid="03f5bacd-ea0a-4f6b-aeee-530914649ae8"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="13"/>
+				</textElement>
+				<textFieldExpression><![CDATA[($F{id_tipo_convenio}==6?$F{tipo_convenio}:"CONVENIO EXTRAJUDICIAL DE PAGO A PLAZOS")]]></textFieldExpression>
+			</textField>
+		</band>
+	</title>
+	<pageHeader>
+		<band splitType="Stretch"/>
+	</pageHeader>
+	<columnHeader>
+		<band height="20" splitType="Stretch"/>
+	</columnHeader>
+	<detail>
+		<band height="100" splitType="Stretch">
+			<subreport>
+				<reportElement x="0" y="0" width="556" height="100" uuid="10653112-f88c-48f5-8997-51566e7f0bbc"/>
+				<subreportParameter name="id_corr_convenio">
+					<subreportParameterExpression><![CDATA[$P{id_corr_convenio}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="id_tipo_convenio">
+					<subreportParameterExpression><![CDATA[$F{id_tipo_convenio}]]></subreportParameterExpression>
+				</subreportParameter>
+				<connectionExpression><![CDATA[$P{REPORT_CONNECTION}]]></connectionExpression>
+				<subreportExpression><![CDATA[$P{SUBREPORT_DIR} + "Rep_Mac_ConvenioCronogramaDetalle.jasper"]]></subreportExpression>
+			</subreport>
+		</band>
+	</detail>
+	<columnFooter>
+		<band splitType="Stretch"/>
+	</columnFooter>
+	<pageFooter>
+		<band splitType="Stretch"/>
+	</pageFooter>
+	<summary>
+		<band height="42" splitType="Stretch"/>
+	</summary>
+</jasperReport>

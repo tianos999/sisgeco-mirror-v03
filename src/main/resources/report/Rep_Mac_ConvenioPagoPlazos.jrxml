@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="null" pageWidth="595" pageHeight="842" columnWidth="595" leftMargin="0" rightMargin="0" topMargin="0" bottomMargin="0" isTitleNewPage="true">
+	<property name="ireport.zoom" value="1.1269722013523669"/>
+	<property name="ireport.x" value="0"/>
+	<property name="ireport.y" value="0"/>
+	<parameter name="SUBREPORT_DIR" class="java.lang.String"/>
+	<parameter name="num_contrato" class="java.lang.Integer"/>
+	<parameter name="duplicado" class="java.lang.Boolean">
+		<defaultValueExpression><![CDATA[false]]></defaultValueExpression>
+	</parameter>
+	<queryString>
+		<![CDATA[select * from sp_mac_rep_convenio_factibilidad ($P{num_contrato});]]>
+	</queryString>
+	<field name="id_convenio" class="java.lang.Long"/>
+	<field name="solicitante" class="java.lang.String"/>
+	<field name="codi_cliente" class="java.lang.String"/>
+	<field name="v_num_inscrip" class="java.lang.Long"/>
+	<field name="v_cod_cat" class="java.lang.String"/>
+	<field name="v_direcc" class="java.lang.String"/>
+	<field name="v_monto" class="java.math.BigDecimal"/>
+	<field name="v_inicial" class="java.math.BigDecimal"/>
+	<field name="v_num_cuotas" class="java.lang.Integer"/>
+	<field name="v_importe_cuota" class="java.math.BigDecimal"/>
+	<field name="v_fec_celebracion" class="java.lang.String"/>
+	<field name="dni_operador" class="java.lang.String"/>
+	<field name="nombre_operador" class="java.lang.String"/>
+	<field name="desc_localidad" class="java.lang.String"/>
+	<title>
+		<band height="104" splitType="Stretch">
+			<subreport>
+				<reportElement x="0" y="0" width="595" height="104"/>
+				<subreportParameter name="SUBREPORT_DIR">
+					<subreportParameterExpression><![CDATA[$P{SUBREPORT_DIR}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="num_inscripcion">
+					<subreportParameterExpression><![CDATA[$F{v_num_inscrip}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="cod_cliente">
+					<subreportParameterExpression><![CDATA[$F{codi_cliente}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="direcc">
+					<subreportParameterExpression><![CDATA[$F{v_direcc}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="nombre_usuario">
+					<subreportParameterExpression><![CDATA[$F{solicitante}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="duplicado">
+					<subreportParameterExpression><![CDATA[$P{duplicado}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="num_cuotas">
+					<subreportParameterExpression><![CDATA[$F{v_num_cuotas}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="num_convenio">
+					<subreportParameterExpression><![CDATA[$F{id_convenio}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="cuota_mensual">
+					<subreportParameterExpression><![CDATA[$F{v_importe_cuota}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="inicial">
+					<subreportParameterExpression><![CDATA[$F{v_inicial}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="cod_catas">
+					<subreportParameterExpression><![CDATA[$F{v_cod_cat}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="monto">
+					<subreportParameterExpression><![CDATA[$F{v_monto}]]></subreportParameterExpression>
+				</subreportParameter>
+				<connectionExpression><![CDATA[$P{REPORT_CONNECTION}]]></connectionExpression>
+				<subreportExpression class="java.lang.String"><![CDATA[$P{SUBREPORT_DIR}+"Rep_Mac_ConvenioPagoPlazos_1.jasper"]]></subreportExpression>
+			</subreport>
+		</band>
+	</title>
+	<pageHeader>
+		<band splitType="Stretch"/>
+	</pageHeader>
+	<columnHeader>
+		<band splitType="Stretch"/>
+	</columnHeader>
+	<detail>
+		<band splitType="Stretch"/>
+	</detail>
+	<columnFooter>
+		<band splitType="Stretch"/>
+	</columnFooter>
+	<summary>
+		<band height="197" splitType="Stretch">
+			<subreport>
+				<reportElement x="0" y="0" width="595" height="197"/>
+				<subreportParameter name="SUBREPORT_DIR">
+					<subreportParameterExpression><![CDATA[$P{SUBREPORT_DIR}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="nombre_operador">
+					<subreportParameterExpression><![CDATA[$F{nombre_operador}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="codi_cliente">
+					<subreportParameterExpression><![CDATA[$F{codi_cliente}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="desc_localidad">
+					<subreportParameterExpression><![CDATA[$F{desc_localidad}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="nombre_fecha">
+					<subreportParameterExpression><![CDATA[$F{v_fec_celebracion}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="dni_operador">
+					<subreportParameterExpression><![CDATA[$F{dni_operador}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="nomb_usuario">
+					<subreportParameterExpression><![CDATA[$F{solicitante}]]></subreportParameterExpression>
+				</subreportParameter>
+				<connectionExpression><![CDATA[$P{REPORT_CONNECTION}]]></connectionExpression>
+				<subreportExpression class="java.lang.String"><![CDATA[$P{SUBREPORT_DIR}+"Rep_Mac_ConvenioPagoPlazos_2.jasper"]]></subreportExpression>
+			</subreport>
+		</band>
+	</summary>
+</jasperReport>

@@ -1,0 +1,547 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="report name" pageWidth="842" pageHeight="595" orientation="Landscape" whenNoDataType="AllSectionsNoDetail" columnWidth="802" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" scriptletClass="reportescriptlet.MetodosScriptlet">
+	<property name="ireport.zoom" value="2.0"/>
+	<property name="ireport.x" value="331"/>
+	<property name="ireport.y" value="270"/>
+	<parameter name="SUBREPORT_DIR" class="java.lang.String"/>
+	<parameter name="id_provincia" class="java.lang.Integer">
+		<defaultValueExpression><![CDATA[6]]></defaultValueExpression>
+	</parameter>
+	<parameter name="id_distrito" class="java.lang.Integer">
+		<defaultValueExpression><![CDATA[7]]></defaultValueExpression>
+	</parameter>
+	<parameter name="anio" class="java.lang.Integer">
+		<defaultValueExpression><![CDATA[2013]]></defaultValueExpression>
+	</parameter>
+	<parameter name="mes" class="java.lang.Integer">
+		<defaultValueExpression><![CDATA[7]]></defaultValueExpression>
+	</parameter>
+	<parameter name="desc_mes" class="java.lang.String"/>
+	<parameter name="TIPO_SALIDA" class="java.lang.String">
+		<defaultValueExpression><![CDATA["PDF"]]></defaultValueExpression>
+	</parameter>
+	<queryString>
+		<![CDATA[select * from sp_rep_oi_venta_colaterales_periodo_distrito($P{anio},$P{mes},$P{id_provincia},$P{id_distrito});]]>
+	</queryString>
+	<field name="v_fecha" class="java.lang.String"/>
+	<field name="v_tipo_comprobante" class="java.lang.String"/>
+	<field name="v_esta_recibo" class="java.lang.String"/>
+	<field name="v_numero_recibo" class="java.lang.String"/>
+	<field name="v_codigo_cliente" class="java.lang.String"/>
+	<field name="v_ruc" class="java.lang.String"/>
+	<field name="v_nombre" class="java.lang.String"/>
+	<field name="v_valor_venta" class="java.math.BigDecimal"/>
+	<field name="v_igv" class="java.math.BigDecimal"/>
+	<field name="v_redondeo" class="java.math.BigDecimal"/>
+	<field name="v_precio_venta" class="java.math.BigDecimal"/>
+	<field name="v_desc_provincia" class="java.lang.String"/>
+	<field name="v_desc_distrito" class="java.lang.String"/>
+	<variable name="v_valor_venta_1" class="java.math.BigDecimal" calculation="Sum">
+		<variableExpression><![CDATA[$F{v_valor_venta}]]></variableExpression>
+	</variable>
+	<variable name="v_igv_1" class="java.math.BigDecimal" calculation="Sum">
+		<variableExpression><![CDATA[$F{v_igv}]]></variableExpression>
+	</variable>
+	<variable name="v_redondeo_1" class="java.math.BigDecimal" calculation="Sum">
+		<variableExpression><![CDATA[$F{v_redondeo}]]></variableExpression>
+	</variable>
+	<variable name="v_precio_venta_1" class="java.math.BigDecimal" calculation="Sum">
+		<variableExpression><![CDATA[$F{v_precio_venta}]]></variableExpression>
+	</variable>
+	<variable name="v_esta_recibo_1" class="java.lang.Integer" calculation="Count">
+		<variableExpression><![CDATA[$F{v_esta_recibo}]]></variableExpression>
+	</variable>
+	<variable name="v_tipo_comprobante_1" class="java.lang.Integer" calculation="Count">
+		<variableExpression><![CDATA[$F{v_tipo_comprobante}]]></variableExpression>
+	</variable>
+	<variable name="v_num_boletas_emitidas" class="java.lang.Integer" calculation="Sum">
+		<variableExpression><![CDATA[($F{v_esta_recibo}.equals("") && $F{v_tipo_comprobante}.equals("B"))?1:0]]></variableExpression>
+	</variable>
+	<variable name="v_num_facturas_emitidas" class="java.lang.Integer" calculation="Sum">
+		<variableExpression><![CDATA[($F{v_esta_recibo}.equals("") && $F{v_tipo_comprobante}.equals("F"))?1:0]]></variableExpression>
+	</variable>
+	<variable name="v_num_documentos_financiados" class="java.lang.Integer" calculation="Sum">
+		<variableExpression><![CDATA[$F{v_esta_recibo}.equalsIgnoreCase("(C)")?1:0]]></variableExpression>
+	</variable>
+	<variable name="v_num_documentos_anulados" class="java.lang.Integer" calculation="Sum">
+		<variableExpression><![CDATA[$F{v_esta_recibo}.equalsIgnoreCase("(A)")?1:0]]></variableExpression>
+	</variable>
+	<variable name="v_num_total_colaterales" class="java.lang.Integer">
+		<variableExpression><![CDATA[$V{v_num_boletas_emitidas}+$V{v_num_facturas_emitidas}+$V{v_num_documentos_financiados}+$V{v_num_documentos_anulados}]]></variableExpression>
+	</variable>
+	<variable name="v_monto_total_boletas_emitidas" class="java.math.BigDecimal" calculation="Sum">
+		<variableExpression><![CDATA[($F{v_esta_recibo}.equals("") && $F{v_tipo_comprobante}.equals("B"))?$F{v_precio_venta}:new BigDecimal(0)]]></variableExpression>
+	</variable>
+	<variable name="v_monto_total_facturas_emitidas" class="java.math.BigDecimal" calculation="Sum">
+		<variableExpression><![CDATA[($F{v_esta_recibo}.equals("") && $F{v_tipo_comprobante}.equals("F"))?$F{v_precio_venta}:new BigDecimal(0)]]></variableExpression>
+	</variable>
+	<variable name="v_monto_total_documentos_financiados" class="java.math.BigDecimal" calculation="Sum">
+		<variableExpression><![CDATA[$F{v_esta_recibo}.equalsIgnoreCase("(C)")?$F{v_precio_venta}:new BigDecimal(0)]]></variableExpression>
+	</variable>
+	<variable name="v_monto_total_documentos_anulados" class="java.math.BigDecimal" calculation="Sum">
+		<variableExpression><![CDATA[$F{v_esta_recibo}.equalsIgnoreCase("(A)")?$F{v_precio_venta}:new BigDecimal(0)]]></variableExpression>
+	</variable>
+	<variable name="v_monto_total_colaterales" class="java.math.BigDecimal">
+		<variableExpression><![CDATA[$V{v_monto_total_boletas_emitidas}.add(
+$V{v_monto_total_facturas_emitidas}).add(
+$V{v_monto_total_documentos_financiados}).add(
+$V{v_monto_total_documentos_anulados})]]></variableExpression>
+	</variable>
+	<background>
+		<band splitType="Stretch"/>
+	</background>
+	<pageHeader>
+		<band splitType="Stretch"/>
+	</pageHeader>
+	<columnHeader>
+		<band height="137" splitType="Stretch">
+			<printWhenExpression><![CDATA[$F{v_fecha}!=null]]></printWhenExpression>
+			<staticText>
+				<reportElement x="0" y="2" width="802" height="30"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="SansSerif" size="16" isBold="true" isItalic="false" isUnderline="false" isStrikeThrough="false" isPdfEmbedded="false"/>
+				</textElement>
+				<text><![CDATA[REPORTE DE VENTAS DE COLATERALES]]></text>
+			</staticText>
+			<image hAlign="Center">
+				<reportElement key="image-1" x="3" y="2" width="64" height="49"/>
+				<imageExpression class="java.lang.String"><![CDATA[$P{SUBREPORT_DIR}+"logoeps.jpg"]]></imageExpression>
+			</image>
+			<textField isBlankWhenNull="false">
+				<reportElement x="0" y="41" width="802" height="20" forecolor="#FF0000">
+					<printWhenExpression><![CDATA[$F{v_fecha}==null]]></printWhenExpression>
+				</reportElement>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font isBold="true"/>
+				</textElement>
+				<textFieldExpression class="java.lang.String"><![CDATA["SU BUSQUEDA NO DEVUELVE RESULTADOS"]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="251" y="61" width="322" height="20"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font isBold="true"/>
+				</textElement>
+				<textFieldExpression class="java.lang.String"><![CDATA["PERIODO: "+$P{desc_mes}+" - "+$P{anio}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="627" y="64" width="36" height="12"/>
+				<textElement>
+					<font size="8"/>
+				</textElement>
+				<text><![CDATA[Fecha:]]></text>
+			</staticText>
+			<textField pattern="dd/MM/yyyy h.mm a">
+				<reportElement x="663" y="64" width="125" height="12"/>
+				<textElement>
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression class="java.util.Date"><![CDATA[new java.util.Date()]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="0" y="117" width="50" height="20"/>
+				<box>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="7" isBold="true"/>
+				</textElement>
+				<text><![CDATA[FECHA]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="50" y="117" width="100" height="20"/>
+				<box>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="7" isBold="true"/>
+				</textElement>
+				<text><![CDATA[NUMERO    DOCUMENTO]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="150" y="117" width="70" height="20"/>
+				<box>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="7" isBold="true"/>
+				</textElement>
+				<text><![CDATA[CODIGO]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="220" y="117" width="71" height="20"/>
+				<box>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="7" isBold="true"/>
+				</textElement>
+				<text><![CDATA[RUC]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="291" y="117" width="260" height="20"/>
+				<box>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="7" isBold="true"/>
+				</textElement>
+				<text><![CDATA[NOMBRE]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="551" y="117" width="69" height="20"/>
+				<box>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="7" isBold="true"/>
+				</textElement>
+				<text><![CDATA[VALOR DE VENTA]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="620" y="117" width="60" height="20"/>
+				<box>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="7" isBold="true"/>
+				</textElement>
+				<text><![CDATA[IGV]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="680" y="117" width="60" height="20"/>
+				<box>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="7" isBold="true"/>
+				</textElement>
+				<text><![CDATA[REDONDEO]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="740" y="117" width="60" height="20"/>
+				<box>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="7" isBold="true"/>
+				</textElement>
+				<text><![CDATA[IMPORTE]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="0" y="85" width="322" height="20"/>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font isBold="true"/>
+				</textElement>
+				<textFieldExpression class="java.lang.String"><![CDATA[$F{v_desc_provincia}+" - "+$F{v_desc_distrito}]]></textFieldExpression>
+			</textField>
+		</band>
+	</columnHeader>
+	<detail>
+		<band height="20" splitType="Stretch">
+			<textField>
+				<reportElement x="0" y="0" width="50" height="20"/>
+				<textElement verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression class="java.lang.String"><![CDATA[$F{v_fecha}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="50" y="0" width="100" height="20"/>
+				<box leftPadding="2"/>
+				<textElement verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression class="java.lang.String"><![CDATA[$F{v_tipo_comprobante}+"   "+$F{v_numero_recibo}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="150" y="0" width="70" height="20"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression class="java.lang.String"><![CDATA[$F{v_codigo_cliente}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="220" y="0" width="71" height="20"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression class="java.lang.String"><![CDATA[$F{v_ruc}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="291" y="0" width="260" height="20"/>
+				<box leftPadding="2"/>
+				<textElement verticalAlignment="Middle">
+					<font size="7"/>
+				</textElement>
+				<textFieldExpression class="java.lang.String"><![CDATA[($F{v_esta_recibo}+"   "+$F{v_nombre}).trim()]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="551" y="0" width="69" height="20"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression class="java.lang.String"><![CDATA[$P{REPORT_SCRIPTLET}.formatearNumeroDecimal(
+($F{v_valor_venta})
+,$P{TIPO_SALIDA})]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="620" y="0" width="60" height="20"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression class="java.lang.String"><![CDATA[$P{REPORT_SCRIPTLET}.formatearNumeroDecimal(
+($F{v_igv})
+,$P{TIPO_SALIDA})]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="680" y="0" width="60" height="20">
+					<printWhenExpression><![CDATA[$F{v_redondeo}!=null]]></printWhenExpression>
+				</reportElement>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression class="java.lang.String"><![CDATA[$P{REPORT_SCRIPTLET}.formatearNumeroDecimal(
+($F{v_redondeo})
+,$P{TIPO_SALIDA})]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="740" y="0" width="60" height="20"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression class="java.lang.String"><![CDATA[$P{REPORT_SCRIPTLET}.formatearNumeroDecimal(
+($F{v_precio_venta})
+,$P{TIPO_SALIDA})]]></textFieldExpression>
+			</textField>
+		</band>
+	</detail>
+	<pageFooter>
+		<band height="19">
+			<textField>
+				<reportElement x="0" y="0" width="532" height="19"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression class="java.lang.String"><![CDATA["Página "+$V{PAGE_NUMBER}+" de"]]></textFieldExpression>
+			</textField>
+			<textField evaluationTime="Report">
+				<reportElement x="532" y="0" width="270" height="19"/>
+				<textElement verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression class="java.lang.String"><![CDATA[" " + $V{PAGE_NUMBER}]]></textFieldExpression>
+			</textField>
+		</band>
+	</pageFooter>
+	<summary>
+		<band height="179">
+			<textField>
+				<reportElement x="551" y="10" width="69" height="20"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression class="java.lang.String"><![CDATA[$P{REPORT_SCRIPTLET}.formatearNumeroDecimal(
+($V{v_valor_venta_1})
+,$P{TIPO_SALIDA})]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="620" y="10" width="60" height="20"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression class="java.lang.String"><![CDATA[$P{REPORT_SCRIPTLET}.formatearNumeroDecimal(
+($V{v_igv_1})
+,$P{TIPO_SALIDA})]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="680" y="10" width="60" height="20">
+					<printWhenExpression><![CDATA[$F{v_redondeo}!=null]]></printWhenExpression>
+				</reportElement>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression class="java.lang.String"><![CDATA[$P{REPORT_SCRIPTLET}.formatearNumeroDecimal(
+($V{v_redondeo_1})
+,$P{TIPO_SALIDA})]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="740" y="10" width="60" height="20"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression class="java.lang.String"><![CDATA[$P{REPORT_SCRIPTLET}.formatearNumeroDecimal(
+($V{v_precio_venta_1})
+,$P{TIPO_SALIDA})]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="451" y="10" width="100" height="20"/>
+				<textElement verticalAlignment="Middle">
+					<font size="8" isBold="true"/>
+				</textElement>
+				<textFieldExpression class="java.lang.String"><![CDATA["TOTAL GENERAL  S/"]]></textFieldExpression>
+			</textField>
+			<line>
+				<reportElement x="0" y="0" width="800" height="1"/>
+			</line>
+			<line>
+				<reportElement x="551" y="39" width="249" height="1"/>
+			</line>
+			<textField>
+				<reportElement stretchType="RelativeToBandHeight" x="0" y="10" width="139" height="45"/>
+				<textElement verticalAlignment="Top">
+					<font size="8" isBold="true"/>
+				</textElement>
+				<textFieldExpression class="java.lang.String"><![CDATA["Leyenda:\n(A) Anulada por Vencimiento\n(C) En Convenio"]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="200" y="56" width="400" height="20"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="12" isBold="true" isUnderline="true"/>
+				</textElement>
+				<text><![CDATA[RESUMEN DE VENTAS DE COLATERALES]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="231" y="79" width="195" height="20"/>
+				<textElement verticalAlignment="Middle">
+					<font size="9" isBold="true"/>
+				</textElement>
+				<textFieldExpression class="java.lang.String"><![CDATA["TOTAL DE BOLETAS EMITIDAS"]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="426" y="79" width="60" height="20"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font size="9" isBold="true"/>
+				</textElement>
+				<textFieldExpression class="java.lang.Integer"><![CDATA[$V{v_num_boletas_emitidas}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="486" y="79" width="80" height="20"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font size="9" isBold="true"/>
+				</textElement>
+				<textFieldExpression class="java.lang.String"><![CDATA[$P{REPORT_SCRIPTLET}.formatearNumeroDecimal(
+($V{v_monto_total_boletas_emitidas})
+,$P{TIPO_SALIDA})]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="231" y="99" width="195" height="20"/>
+				<textElement verticalAlignment="Middle">
+					<font size="9" isBold="true"/>
+				</textElement>
+				<textFieldExpression class="java.lang.String"><![CDATA["TOTAL DE FACTURAS EMITIDAS"]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="486" y="99" width="80" height="20"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font size="9" isBold="true"/>
+				</textElement>
+				<textFieldExpression class="java.lang.String"><![CDATA[$P{REPORT_SCRIPTLET}.formatearNumeroDecimal(
+($V{v_monto_total_facturas_emitidas})
+,$P{TIPO_SALIDA})]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="426" y="99" width="60" height="20"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font size="9" isBold="true"/>
+				</textElement>
+				<textFieldExpression class="java.lang.Integer"><![CDATA[$V{v_num_facturas_emitidas}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="231" y="139" width="195" height="20"/>
+				<textElement verticalAlignment="Middle">
+					<font size="9" isBold="true"/>
+				</textElement>
+				<textFieldExpression class="java.lang.String"><![CDATA["TOTAL DE DOCUMENTOS FINANCIADOS"]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="231" y="119" width="195" height="20"/>
+				<textElement verticalAlignment="Middle">
+					<font size="9" isBold="true"/>
+				</textElement>
+				<textFieldExpression class="java.lang.String"><![CDATA["TOTAL DE DOCUMENTOS ANULADOS"]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="426" y="139" width="60" height="20"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font size="9" isBold="true"/>
+				</textElement>
+				<textFieldExpression class="java.lang.Integer"><![CDATA[$V{v_num_documentos_financiados}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="486" y="119" width="80" height="20"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font size="9" isBold="true"/>
+				</textElement>
+				<textFieldExpression class="java.lang.String"><![CDATA[$P{REPORT_SCRIPTLET}.formatearNumeroDecimal(
+($V{v_monto_total_documentos_anulados})
+,$P{TIPO_SALIDA})]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="426" y="119" width="60" height="20"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font size="9" isBold="true"/>
+				</textElement>
+				<textFieldExpression class="java.lang.Integer"><![CDATA[$V{v_num_documentos_anulados}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="486" y="139" width="80" height="20"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font size="9" isBold="true"/>
+				</textElement>
+				<textFieldExpression class="java.lang.String"><![CDATA[$P{REPORT_SCRIPTLET}.formatearNumeroDecimal(
+($V{v_monto_total_documentos_financiados})
+,$P{TIPO_SALIDA})]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="231" y="159" width="195" height="20"/>
+				<textElement verticalAlignment="Middle">
+					<font size="9" isBold="true"/>
+				</textElement>
+				<textFieldExpression class="java.lang.String"><![CDATA["TOTAL GENERAL"]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="486" y="159" width="80" height="20"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font size="9" isBold="true"/>
+				</textElement>
+				<textFieldExpression class="java.lang.String"><![CDATA[$P{REPORT_SCRIPTLET}.formatearNumeroDecimal(
+($V{v_monto_total_colaterales})
+,$P{TIPO_SALIDA})]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="426" y="159" width="60" height="20"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font size="9" isBold="true"/>
+				</textElement>
+				<textFieldExpression class="java.lang.Integer"><![CDATA[$V{v_num_total_colaterales}]]></textFieldExpression>
+			</textField>
+		</band>
+	</summary>
+</jasperReport>

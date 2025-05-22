@@ -1,0 +1,416 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="report name" pageWidth="595" pageHeight="842" whenNoDataType="AllSectionsNoDetail" columnWidth="555" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20">
+	<property name="ireport.zoom" value="1.500000000000002"/>
+	<property name="ireport.x" value="0"/>
+	<property name="ireport.y" value="0"/>
+	<parameter name="SUBREPORT_DIR" class="java.lang.String"/>
+	<parameter name="num_inscripcion" class="java.lang.Long">
+		<defaultValueExpression><![CDATA[]]></defaultValueExpression>
+	</parameter>
+	<parameter name="dni_usuario" class="java.lang.String"/>
+	<queryString>
+		<![CDATA[select * from sp_mac_rep_consulta_cuenta_corriente_cabecera($P{num_inscripcion},$P{dni_usuario});]]>
+	</queryString>
+	<field name="num_inscrip" class="java.lang.Long"/>
+	<field name="cod_catastral" class="java.lang.String"/>
+	<field name="contrato" class="java.lang.Integer"/>
+	<field name="tipo_servicio" class="java.lang.String"/>
+	<field name="nombre" class="java.lang.String"/>
+	<field name="direccion" class="java.lang.String"/>
+	<field name="tipo_documento" class="java.lang.String"/>
+	<field name="nro_cliente" class="java.lang.String"/>
+	<field name="servicio_activo" class="java.lang.String"/>
+	<field name="habilitado" class="java.lang.String"/>
+	<field name="saldo_anterior" class="java.lang.Double"/>
+	<field name="volumen_prom_ult" class="java.lang.Double"/>
+	<field name="v_situ_cone_agua" class="java.lang.String"/>
+	<field name="v_situ_cone_desa" class="java.lang.String"/>
+	<field name="v_estado_facturacion" class="java.lang.String"/>
+	<field name="v_tipo_suministro" class="java.lang.String"/>
+	<field name="v_estado_predio" class="java.lang.String"/>
+	<field name="id_tipo_documento" class="java.lang.String"/>
+	<field name="num_medidor" class="java.lang.String"/>
+	<field name="categorias" class="java.lang.String"/>
+	<field name="v_estado_toma_lectura" class="java.lang.String"/>
+	<field name="v_ciclo" class="java.lang.String"/>
+	<field name="id_estado_predio_t" class="java.lang.String"/>
+	<field name="id_situacion_conagua_t" class="java.lang.String"/>
+	<field name="id_situacion_codesa_t" class="java.lang.String"/>
+	<field name="fecha_conexion_agua" class="java.sql.Timestamp"/>
+	<field name="fecha_conexion_desague" class="java.sql.Timestamp"/>
+	<field name="usuario_impresion" class="java.lang.String"/>
+	<field name="v_meses_deuda" class="java.lang.Integer"/>
+	<field name="num_inscrip_padre" class="java.lang.String"/>
+	<field name="establecimiento_suministro" class="java.lang.String"/>
+	<background>
+		<band splitType="Stretch"/>
+	</background>
+	<pageHeader>
+		<band/>
+	</pageHeader>
+	<columnHeader>
+		<band height="171" splitType="Stretch">
+			<printWhenExpression><![CDATA[$F{num_inscrip}!=null]]></printWhenExpression>
+			<textField>
+				<reportElement x="7" y="66" width="75" height="14"/>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font size="7" isBold="true"/>
+				</textElement>
+				<textFieldExpression class="java.lang.String"><![CDATA["N° SUMINISTRO"]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="82" y="66" width="85" height="14"/>
+				<box leftPadding="0"/>
+				<textElement verticalAlignment="Middle">
+					<font size="7" isBold="false"/>
+				</textElement>
+				<textFieldExpression class="java.lang.String"><![CDATA[":  "+$F{num_inscrip}.toString()]]></textFieldExpression>
+			</textField>
+			<textField isStretchWithOverflow="true">
+				<reportElement x="7" y="94" width="75" height="12"/>
+				<box bottomPadding="0"/>
+				<textElement textAlignment="Left" verticalAlignment="Middle" lineSpacing="1_1_2">
+					<font size="7" isBold="true"/>
+				</textElement>
+				<textFieldExpression class="java.lang.String"><![CDATA["CLIENTE"+($F{establecimiento_suministro}!=null?"\nESTABLECIMIENTO":"")]]></textFieldExpression>
+			</textField>
+			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+				<reportElement x="82" y="94" width="275" height="12"/>
+				<box bottomPadding="0"/>
+				<textElement verticalAlignment="Middle" lineSpacing="1_1_2">
+					<font size="7" isBold="false"/>
+				</textElement>
+				<textFieldExpression class="java.lang.String"><![CDATA[":  "+$F{tipo_documento}+" "+$F{nro_cliente}+" "+$F{nombre}+
+($F{establecimiento_suministro}!=null?"\n:  "+$F{establecimiento_suministro}+"":"")]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement positionType="Float" x="7" y="106" width="75" height="14"/>
+				<box bottomPadding="0"/>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font size="7" isBold="true"/>
+				</textElement>
+				<textFieldExpression class="java.lang.String"><![CDATA["DIRECCIÓN"]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement positionType="Float" x="82" y="106" width="275" height="14"/>
+				<box bottomPadding="0"/>
+				<textElement verticalAlignment="Middle">
+					<font size="7" isBold="false"/>
+				</textElement>
+				<textFieldExpression class="java.lang.String"><![CDATA[":  "+$F{direccion}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="167" y="66" width="81" height="14"/>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font size="7" isBold="true"/>
+				</textElement>
+				<textFieldExpression class="java.lang.String"><![CDATA["COD. CATASTRAL"]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="248" y="66" width="109" height="14"/>
+				<box leftPadding="0"/>
+				<textElement verticalAlignment="Middle">
+					<font size="7" isBold="false"/>
+				</textElement>
+				<textFieldExpression class="java.lang.String"><![CDATA[":  "+$F{cod_catastral}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="357" y="66" width="106" height="14"/>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font size="7" isBold="true"/>
+				</textElement>
+				<textFieldExpression class="java.lang.String"><![CDATA["N° CONTRATO"]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="463" y="66" width="86" height="14"/>
+				<box leftPadding="0"/>
+				<textElement verticalAlignment="Middle">
+					<font size="7" isBold="false"/>
+				</textElement>
+				<textFieldExpression class="java.lang.String"><![CDATA[":  "+$F{contrato}.toString()]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="357" y="80" width="106" height="14"/>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font size="7" isBold="true"/>
+				</textElement>
+				<textFieldExpression class="java.lang.String"><![CDATA["ESTADO SUMINISTRO"]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="463" y="80" width="86" height="14"/>
+				<box leftPadding="0"/>
+				<textElement verticalAlignment="Middle">
+					<font size="7" isBold="false"/>
+				</textElement>
+				<textFieldExpression class="java.lang.String"><![CDATA[":  "+$F{habilitado}]]></textFieldExpression>
+			</textField>
+			<textField isStretchWithOverflow="true">
+				<reportElement positionType="Float" stretchType="RelativeToBandHeight" x="357" y="94" width="106" height="12"/>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font size="7" isBold="true"/>
+				</textElement>
+				<textFieldExpression class="java.lang.String"><![CDATA["VOLUMEN PROMEDIO"]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="7" y="80" width="75" height="14"/>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font size="7" isBold="true"/>
+				</textElement>
+				<textFieldExpression class="java.lang.String"><![CDATA["SERVICIO"]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="82" y="80" width="275" height="14"/>
+				<box leftPadding="0"/>
+				<textElement verticalAlignment="Middle">
+					<font size="7" isBold="false"/>
+				</textElement>
+				<textFieldExpression class="java.lang.String"><![CDATA[":  "+$F{tipo_servicio}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="67" y="2" width="488" height="30"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="SansSerif" size="16" isBold="true" isItalic="false" isUnderline="false" isStrikeThrough="false" isPdfEmbedded="false"/>
+				</textElement>
+				<text><![CDATA[REPORTE DE LECTURAS Y CONSUMOS]]></text>
+			</staticText>
+			<image hAlign="Center">
+				<reportElement key="image-1" x="3" y="2" width="64" height="49"/>
+				<imageExpression class="java.lang.String"><![CDATA[$P{SUBREPORT_DIR}+"logoeps.jpg"]]></imageExpression>
+			</image>
+			<textField isBlankWhenNull="false">
+				<reportElement x="0" y="41" width="555" height="20" forecolor="#FF0000">
+					<printWhenExpression><![CDATA[$F{num_inscrip}==null]]></printWhenExpression>
+				</reportElement>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font isBold="true"/>
+				</textElement>
+				<textFieldExpression class="java.lang.String"><![CDATA["SU BUSQUEDA NO DEVUELVE RESULTADOS"]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement positionType="Float" x="7" y="120" width="75" height="14"/>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font size="7" isBold="true"/>
+				</textElement>
+				<textFieldExpression class="java.lang.String"><![CDATA["TOMA LECTURA"]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement positionType="Float" x="357" y="106" width="106" height="14"/>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font size="7" isBold="true"/>
+				</textElement>
+				<textFieldExpression class="java.lang.String"><![CDATA["ESTADO FACTURACIÓN:"]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement positionType="Float" x="357" y="120" width="106" height="14"/>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font size="7" isBold="true"/>
+				</textElement>
+				<textFieldExpression class="java.lang.String"><![CDATA["ESTADO CONEX. DES."]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement positionType="Float" x="357" y="134" width="106" height="14"/>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font size="7" isBold="true"/>
+				</textElement>
+				<textFieldExpression class="java.lang.String"><![CDATA["ESTADO PREDIO"]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement positionType="Float" x="7" y="134" width="75" height="14"/>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font size="7" isBold="true"/>
+				</textElement>
+				<textFieldExpression class="java.lang.String"><![CDATA["MEDIDOR"]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement positionType="Float" x="7" y="148" width="75" height="14"/>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font size="7" isBold="true"/>
+				</textElement>
+				<textFieldExpression class="java.lang.String"><![CDATA["TIPO SUMINISTRO"]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement positionType="Float" x="167" y="120" width="81" height="14"/>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font size="7" isBold="true"/>
+				</textElement>
+				<textFieldExpression class="java.lang.String"><![CDATA["ESTADO CON. AGUA"]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement positionType="Float" x="167" y="134" width="81" height="14"/>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font size="7" isBold="true"/>
+				</textElement>
+				<textFieldExpression class="java.lang.String"><![CDATA["CATEGORÍA"]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement positionType="Float" x="167" y="148" width="81" height="14"/>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font size="7" isBold="true"/>
+				</textElement>
+				<textFieldExpression class="java.lang.String"><![CDATA["CICLO"]]></textFieldExpression>
+			</textField>
+			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+				<reportElement positionType="Float" stretchType="RelativeToBandHeight" x="463" y="94" width="86" height="12"/>
+				<box leftPadding="0"/>
+				<textElement verticalAlignment="Middle">
+					<font size="7" isBold="false"/>
+				</textElement>
+				<textFieldExpression class="java.lang.String"><![CDATA[":  "+$F{volumen_prom_ult}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement positionType="Float" x="463" y="106" width="86" height="14"/>
+				<box leftPadding="0"/>
+				<textElement verticalAlignment="Middle">
+					<font size="7" isBold="false"/>
+				</textElement>
+				<textFieldExpression class="java.lang.String"><![CDATA[":  "+$F{v_estado_facturacion}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement positionType="Float" x="463" y="120" width="86" height="14"/>
+				<box leftPadding="0"/>
+				<textElement verticalAlignment="Middle">
+					<font size="7" isBold="false"/>
+				</textElement>
+				<textFieldExpression class="java.lang.String"><![CDATA[":  "+($F{v_situ_cone_desa}==null?"NO PRESENTA":$F{v_situ_cone_desa})]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement positionType="Float" x="248" y="120" width="109" height="14"/>
+				<box leftPadding="0"/>
+				<textElement verticalAlignment="Middle">
+					<font size="7" isBold="false"/>
+				</textElement>
+				<textFieldExpression class="java.lang.String"><![CDATA[":  "+$F{v_situ_cone_agua}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement positionType="Float" x="248" y="134" width="109" height="14"/>
+				<box leftPadding="0"/>
+				<textElement verticalAlignment="Middle">
+					<font size="7" isBold="false"/>
+				</textElement>
+				<textFieldExpression class="java.lang.String"><![CDATA[":  "+$F{categorias}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement positionType="Float" x="248" y="148" width="109" height="14"/>
+				<box leftPadding="0"/>
+				<textElement verticalAlignment="Middle">
+					<font size="7" isBold="false"/>
+				</textElement>
+				<textFieldExpression class="java.lang.String"><![CDATA[":  "+$F{v_ciclo}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement positionType="Float" x="463" y="134" width="86" height="14"/>
+				<box leftPadding="0"/>
+				<textElement verticalAlignment="Middle">
+					<font size="7" isBold="false"/>
+				</textElement>
+				<textFieldExpression class="java.lang.String"><![CDATA[":  "+$F{v_estado_predio}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement positionType="Float" x="82" y="120" width="85" height="14"/>
+				<box leftPadding="0"/>
+				<textElement verticalAlignment="Middle">
+					<font size="7" isBold="false"/>
+				</textElement>
+				<textFieldExpression class="java.lang.String"><![CDATA[":  "+$F{v_estado_toma_lectura}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement positionType="Float" x="82" y="134" width="85" height="14"/>
+				<box leftPadding="0"/>
+				<textElement verticalAlignment="Middle">
+					<font size="7" isBold="false"/>
+				</textElement>
+				<textFieldExpression class="java.lang.String"><![CDATA[":  "+$F{num_medidor}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement positionType="Float" x="82" y="148" width="85" height="14"/>
+				<box leftPadding="0"/>
+				<textElement verticalAlignment="Middle">
+					<font size="7" isBold="false"/>
+				</textElement>
+				<textFieldExpression class="java.lang.String"><![CDATA[":  "+$F{v_tipo_suministro}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement positionType="Float" x="357" y="148" width="106" height="14">
+					<printWhenExpression><![CDATA[$F{num_inscrip_padre}!=null]]></printWhenExpression>
+				</reportElement>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font size="7" isBold="true"/>
+				</textElement>
+				<textFieldExpression class="java.lang.String"><![CDATA["SUMINISTRO PRINCIPAL"]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement positionType="Float" x="463" y="148" width="86" height="14">
+					<printWhenExpression><![CDATA[$F{num_inscrip_padre}!=null]]></printWhenExpression>
+				</reportElement>
+				<box leftPadding="0"/>
+				<textElement verticalAlignment="Middle">
+					<font size="7" isBold="false"/>
+				</textElement>
+				<textFieldExpression class="java.lang.String"><![CDATA[":  "+$F{num_inscrip_padre}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="20" y="40" width="75" height="7" forecolor="#CCCCCC"/>
+				<textElement>
+					<font size="5"/>
+				</textElement>
+				<textFieldExpression class="java.lang.String"><![CDATA[$P{dni_usuario}]]></textFieldExpression>
+			</textField>
+		</band>
+	</columnHeader>
+	<detail>
+		<band height="22" splitType="Stretch">
+			<subreport>
+				<reportElement x="0" y="0" width="555" height="22"/>
+				<subreportParameter name="num_inscripcion">
+					<subreportParameterExpression><![CDATA[$F{num_inscrip}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="SUBREPORT_DIR">
+					<subreportParameterExpression><![CDATA[$P{SUBREPORT_DIR}]]></subreportParameterExpression>
+				</subreportParameter>
+				<connectionExpression><![CDATA[$P{REPORT_CONNECTION}]]></connectionExpression>
+				<subreportExpression class="java.lang.String"><![CDATA[$P{SUBREPORT_DIR}+"Rep_Me_ConsultarConsumosSuministrodetalle.jasper"]]></subreportExpression>
+			</subreport>
+		</band>
+	</detail>
+	<pageFooter>
+		<band height="26">
+			<textField>
+				<reportElement x="0" y="14" width="285" height="12"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression class="java.lang.String"><![CDATA["Página "+$V{PAGE_NUMBER}+" de"]]></textFieldExpression>
+			</textField>
+			<textField evaluationTime="Report">
+				<reportElement x="285" y="14" width="270" height="12"/>
+				<textElement verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression class="java.lang.String"><![CDATA[" " + $V{PAGE_NUMBER}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="0" y="0" width="57" height="12"/>
+				<box leftPadding="2"/>
+				<textElement verticalAlignment="Middle">
+					<font size="7"/>
+				</textElement>
+				<text><![CDATA[Op. Impresion:
+]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="57" y="0" width="213" height="12"/>
+				<textElement verticalAlignment="Middle">
+					<font size="7"/>
+				</textElement>
+				<textFieldExpression class="java.lang.String"><![CDATA[$F{usuario_impresion}]]></textFieldExpression>
+			</textField>
+			<textField pattern="dd/MM/yyyy h.mm a">
+				<reportElement x="453" y="2" width="98" height="11"/>
+				<textElement textAlignment="Right">
+					<font size="7"/>
+				</textElement>
+				<textFieldExpression class="java.util.Date"><![CDATA[new java.util.Date()]]></textFieldExpression>
+			</textField>
+		</band>
+	</pageFooter>
+</jasperReport>

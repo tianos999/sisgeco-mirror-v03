@@ -1,0 +1,578 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="Rep_Facelec_Factura" pageWidth="595" pageHeight="842" whenNoDataType="AllSectionsNoDetail" columnWidth="555" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="c5867ae6-18e9-4aea-a2f2-bcd4d72721e2">
+	<property name="ireport.zoom" value="1.6105100000000008"/>
+	<property name="ireport.x" value="0"/>
+	<property name="ireport.y" value="193"/>
+	<parameter name="SUBREPORT_DIR" class="java.lang.String"/>
+	<parameter name="COMPROBANTE_ID" class="java.lang.Long"/>
+	<parameter name="RUC_EPS_GRAU" class="java.lang.String"/>
+	<queryString>
+		<![CDATA[select * from facturacion_electronica.sp_facelec_rep_factura_boleta_venta($P{COMPROBANTE_ID});]]>
+	</queryString>
+	<field name="serie" class="java.lang.String"/>
+	<field name="numero" class="java.lang.String"/>
+	<field name="id_cliente" class="java.lang.String"/>
+	<field name="nombre_cliente" class="java.lang.String"/>
+	<field name="fecha_emision" class="java.util.Date"/>
+	<field name="igv_utilizado" class="java.lang.String"/>
+	<field name="cantidad" class="java.math.BigDecimal"/>
+	<field name="concepto" class="java.lang.String"/>
+	<field name="monto_unitario" class="java.math.BigDecimal"/>
+	<field name="monto_total_item" class="java.math.BigDecimal"/>
+	<field name="monto_total" class="java.math.BigDecimal"/>
+	<field name="igv_calculado" class="java.math.BigDecimal"/>
+	<field name="total_pendiente" class="java.math.BigDecimal"/>
+	<field name="total_pendiente_letras" class="java.lang.String"/>
+	<field name="tipo_comprobante" class="java.lang.String"/>
+	<field name="tipo_documento_cliente" class="java.lang.String"/>
+	<field name="monto_redondeo" class="java.math.BigDecimal"/>
+	<field name="direccion_cliente" class="java.lang.String"/>
+	<field name="num_inscripcion" class="java.lang.Long"/>
+	<field name="num_solicitud" class="java.lang.Long"/>
+	<field name="es_pago_credito" class="java.lang.Boolean"/>
+	<field name="sujeto_detraccion" class="java.lang.Boolean"/>
+	<field name="fecha_vencimiento" class="java.util.Date"/>
+	<background>
+		<band splitType="Stretch"/>
+	</background>
+	<title>
+		<band height="242" splitType="Stretch">
+			<image>
+				<reportElement key="image-1" x="0" y="0" width="118" height="92" uuid="2af9db99-3db4-4fde-86ea-74c5818bb1c4"/>
+				<imageExpression><![CDATA[$P{SUBREPORT_DIR}+"logoeps.jpg"]]></imageExpression>
+			</image>
+			<staticText>
+				<reportElement key="staticText-2" x="0" y="92" width="118" height="20" uuid="6cf591fd-dc85-4a77-b91d-456e66887ebe"/>
+				<box>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="7" isBold="true" isItalic="false"/>
+				</textElement>
+				<text><![CDATA[ENTIDAD PREST.DE SS.DE SANEAM. GRAU S.A.]]></text>
+			</staticText>
+			<staticText>
+				<reportElement key="staticText-2" x="2" y="112" width="116" height="25" uuid="f7fad6e7-8937-40e2-81b1-c312a942acb2"/>
+				<box>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Center">
+					<font size="7" isBold="true" isItalic="false"/>
+				</textElement>
+				<text><![CDATA[Esq. Arena/Zelaya S/N Urb. Santa Ana - Piura]]></text>
+			</staticText>
+			<rectangle>
+				<reportElement x="345" y="0" width="210" height="127" forecolor="#FFFFFF" backcolor="#3366FF" uuid="5ac5bc19-8313-4fa7-9ff4-21195163b89d"/>
+			</rectangle>
+			<staticText>
+				<reportElement key="staticText-7" x="345" y="11" width="210" height="25" forecolor="#FFFFFF" uuid="1324a1da-62fd-47bb-a305-d8eb86660929"/>
+				<box leftPadding="2">
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="16" isBold="true"/>
+				</textElement>
+				<text><![CDATA[RUC 20102762925]]></text>
+			</staticText>
+			<staticText>
+				<reportElement key="staticText-7" x="362" y="36" width="175" height="45" forecolor="#FFFFFF" uuid="48f3d295-8ad2-4578-b209-a1bc8c55bfb7"/>
+				<box leftPadding="2">
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="16" isBold="true"/>
+				</textElement>
+				<text><![CDATA[FACTURA ELECTRÓNICA]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="345" y="81" width="210" height="31" forecolor="#FFFFFF" uuid="bbcfed78-4a75-40ff-b0de-8dd95768c694"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="16" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{serie}+"-"+$F{numero}]]></textFieldExpression>
+			</textField>
+			<rectangle>
+				<reportElement x="0" y="137" width="345" height="85" forecolor="#CCCCCC" uuid="c101b3b9-8fca-430e-a3ce-131f040dd3b0"/>
+			</rectangle>
+			<staticText>
+				<reportElement key="staticText-2" x="2" y="137" width="74" height="15" uuid="240f53cd-848e-4890-867e-01767bf4c0c8"/>
+				<box>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font size="10" isBold="true" isItalic="false"/>
+				</textElement>
+				<text><![CDATA[ADQUIRIENTE]]></text>
+			</staticText>
+			<staticText>
+				<reportElement key="staticText-2" x="2" y="151" width="30" height="15" uuid="46f0f96f-b83c-4d9e-b4c1-b0eeb9c5be28"/>
+				<box>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font size="10" isBold="false" isItalic="false"/>
+				</textElement>
+				<text><![CDATA[RUC :]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="32" y="151" width="140" height="15" uuid="f24fd759-688f-4d1a-bcf9-4cea14851d93"/>
+				<textElement verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[$F{id_cliente}]]></textFieldExpression>
+			</textField>
+			<textField isStretchWithOverflow="true" isBlankWhenNull="false">
+				<reportElement stretchType="RelativeToTallestObject" x="2" y="165" width="343" height="15" uuid="b2f44249-ecd1-4233-be8e-3746e18a5415"/>
+				<textFieldExpression><![CDATA[$F{nombre_cliente}]]></textFieldExpression>
+			</textField>
+			<rectangle>
+				<reportElement x="350" y="137" width="205" height="85" forecolor="#CCCCCC" uuid="0726adb9-2342-4279-905b-0e773f24be29"/>
+			</rectangle>
+			<staticText>
+				<reportElement key="staticText-2" x="352" y="137" width="88" height="15" uuid="67d5a52c-6e8a-4eb2-880b-daa269958189"/>
+				<box>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font size="10" isBold="true" isItalic="false"/>
+				</textElement>
+				<text><![CDATA[FECHA EMISIÓN :]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="440" y="137" width="115" height="15" uuid="21b10520-45a1-49b4-a2a0-50cfdbcdcdac"/>
+				<textElement verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[(new SimpleDateFormat("dd/MM/yyyy").format($F{fecha_emision}))]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement key="staticText-2" x="352" y="166" width="53" height="15" uuid="2708b50e-4e91-4705-baa4-0f135990f532"/>
+				<box>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font size="10" isBold="true" isItalic="false"/>
+				</textElement>
+				<text><![CDATA[MONEDA :]]></text>
+			</staticText>
+			<staticText>
+				<reportElement key="staticText-2" x="405" y="166" width="150" height="15" uuid="e4a6ed7a-0afe-4b91-84b4-1bbf01672d23"/>
+				<box>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font size="10" isBold="false" isItalic="false"/>
+				</textElement>
+				<text><![CDATA[SOLES]]></text>
+			</staticText>
+			<staticText>
+				<reportElement key="staticText-2" x="352" y="180" width="28" height="15" uuid="f69ab81b-14d8-44d7-8a37-63a31a25d9fb"/>
+				<box>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font size="10" isBold="true" isItalic="false"/>
+				</textElement>
+				<text><![CDATA[IGV :]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="377" y="180" width="178" height="15" uuid="d227461b-aa27-412a-8521-d2f54174b87a"/>
+				<textElement verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[(new BigDecimal($F{igv_utilizado})).multiply(new BigDecimal(100))+"%"]]></textFieldExpression>
+			</textField>
+			<textField isStretchWithOverflow="true">
+				<reportElement stretchType="RelativeToTallestObject" x="2" y="179" width="343" height="15" uuid="c90300b2-32b6-4fcf-9100-c64c7a0a4a05"/>
+				<textFieldExpression><![CDATA[$F{direccion_cliente}]]></textFieldExpression>
+			</textField>
+			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+				<reportElement positionType="Float" stretchType="RelativeToTallestObject" x="172" y="151" width="173" height="15" isRemoveLineWhenBlank="true" uuid="515354fb-c55a-416a-b734-3d8eccb0ff9c">
+					<printWhenExpression><![CDATA[$F{num_inscripcion} != null]]></printWhenExpression>
+				</reportElement>
+				<textFieldExpression><![CDATA["SUMINISTRO : " + $F{num_inscripcion}]]></textFieldExpression>
+			</textField>
+			<textField isStretchWithOverflow="true">
+				<reportElement stretchType="RelativeToTallestObject" x="2" y="194" width="343" height="15" uuid="8b2b7a60-38ac-4868-adfb-66d186c9550f"/>
+				<textFieldExpression><![CDATA[($F{num_solicitud}!=null?"N° SOLICITUD:  "+$F{num_solicitud}:"")]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement key="staticText-2" x="352" y="152" width="115" height="15" uuid="b9d80b4a-19ea-4cce-8999-827cfb54f543"/>
+				<box>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font size="10" isBold="true" isItalic="false"/>
+				</textElement>
+				<text><![CDATA[FECHA VENCIMIENTO :]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="466" y="152" width="89" height="15" uuid="e4ed5c67-a911-46b1-a6a8-ddfa87d4d4c4"/>
+				<textElement verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[(new SimpleDateFormat("dd/MM/yyyy").format($F{fecha_vencimiento}))]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement key="staticText-2" x="352" y="195" width="125" height="15" uuid="edc008cb-882f-4c1b-ac0a-425664345bf7"/>
+				<box>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font size="10" isBold="true" isItalic="false"/>
+				</textElement>
+				<text><![CDATA[TIPO DE TRANSACCIÓN :]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="477" y="195" width="78" height="15" uuid="e017e7b5-41dd-46fc-a01e-fcbc197a9c06"/>
+				<textElement verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[$F{es_pago_credito}?"CRÉDITO":"CONTADO"]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement stretchType="RelativeToTallestObject" x="0" y="227" width="555" height="15" isRemoveLineWhenBlank="true" uuid="5fc490ec-8ff6-4903-8ebc-d763061dfac4">
+					<printWhenExpression><![CDATA[$F{sujeto_detraccion}]]></printWhenExpression>
+				</reportElement>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA["OBSERVACIÓN : OPERACIÓN SUJETA AL SISTEMA DE DETRACCIONES (SPOT)"]]></textFieldExpression>
+			</textField>
+		</band>
+	</title>
+	<columnHeader>
+		<band height="15" splitType="Stretch">
+			<staticText>
+				<reportElement key="staticText-2" mode="Opaque" x="0" y="0" width="53" height="15" forecolor="#FFFFFF" backcolor="#3366FF" uuid="0deb4e3f-7d37-4f26-9a1c-e0ec988275d2"/>
+				<box>
+					<pen lineWidth="0.5" lineColor="#CCCCCC"/>
+					<topPen lineWidth="0.5" lineStyle="Solid" lineColor="#CCCCCC"/>
+					<leftPen lineWidth="0.5" lineStyle="Solid" lineColor="#CCCCCC"/>
+					<bottomPen lineWidth="0.5" lineColor="#CCCCCC"/>
+					<rightPen lineWidth="0.5" lineStyle="Solid" lineColor="#CCCCCC"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="10" isBold="true" isItalic="false"/>
+				</textElement>
+				<text><![CDATA[CANT.]]></text>
+			</staticText>
+			<staticText>
+				<reportElement key="staticText-2" mode="Opaque" x="53" y="0" width="53" height="15" forecolor="#FFFFFF" backcolor="#3366FF" uuid="ba67715b-5d8b-43ff-b173-a411dbfc82a6"/>
+				<box>
+					<pen lineWidth="0.5" lineColor="#CCCCCC"/>
+					<topPen lineWidth="0.5" lineStyle="Solid" lineColor="#CCCCCC"/>
+					<leftPen lineWidth="0.5" lineStyle="Solid" lineColor="#CCCCCC"/>
+					<bottomPen lineWidth="0.5" lineColor="#CCCCCC"/>
+					<rightPen lineWidth="0.5" lineStyle="Solid" lineColor="#CCCCCC"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="10" isBold="true" isItalic="false"/>
+				</textElement>
+				<text><![CDATA[UNID.]]></text>
+			</staticText>
+			<staticText>
+				<reportElement key="staticText-2" mode="Opaque" x="106" y="0" width="315" height="15" forecolor="#FFFFFF" backcolor="#3366FF" uuid="40f4a80e-46f0-43bb-a9e3-d556f7385993"/>
+				<box>
+					<pen lineWidth="0.5" lineColor="#CCCCCC"/>
+					<topPen lineWidth="0.5" lineStyle="Solid" lineColor="#CCCCCC"/>
+					<leftPen lineWidth="0.5" lineStyle="Solid" lineColor="#CCCCCC"/>
+					<bottomPen lineWidth="0.5" lineColor="#CCCCCC"/>
+					<rightPen lineWidth="0.5" lineStyle="Solid" lineColor="#CCCCCC"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="10" isBold="true" isItalic="false"/>
+				</textElement>
+				<text><![CDATA[DESCRIPCIÓN]]></text>
+			</staticText>
+			<staticText>
+				<reportElement key="staticText-2" mode="Opaque" x="421" y="0" width="73" height="15" forecolor="#FFFFFF" backcolor="#3366FF" uuid="b2884bf0-7a7a-4e62-bc0b-cf0d115afcd2"/>
+				<box>
+					<pen lineWidth="0.5" lineColor="#CCCCCC"/>
+					<topPen lineWidth="0.5" lineStyle="Solid" lineColor="#CCCCCC"/>
+					<leftPen lineWidth="0.5" lineStyle="Solid" lineColor="#CCCCCC"/>
+					<bottomPen lineWidth="0.5" lineColor="#CCCCCC"/>
+					<rightPen lineWidth="0.5" lineStyle="Solid" lineColor="#CCCCCC"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="10" isBold="true" isItalic="false"/>
+				</textElement>
+				<text><![CDATA[PRECIO UNIT.]]></text>
+			</staticText>
+			<staticText>
+				<reportElement key="staticText-2" mode="Opaque" x="494" y="0" width="61" height="15" forecolor="#FFFFFF" backcolor="#3366FF" uuid="c6228cf0-66ae-4763-af6e-04ffeabafbe6"/>
+				<box>
+					<pen lineWidth="0.5" lineColor="#CCCCCC"/>
+					<topPen lineWidth="0.5" lineStyle="Solid" lineColor="#CCCCCC"/>
+					<leftPen lineWidth="0.5" lineStyle="Solid" lineColor="#CCCCCC"/>
+					<bottomPen lineWidth="0.5" lineColor="#CCCCCC"/>
+					<rightPen lineWidth="0.5" lineStyle="Solid" lineColor="#CCCCCC"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="10" isBold="true" isItalic="false"/>
+				</textElement>
+				<text><![CDATA[IMPORTE]]></text>
+			</staticText>
+		</band>
+	</columnHeader>
+	<detail>
+		<band height="20" splitType="Stretch">
+			<textField isStretchWithOverflow="true">
+				<reportElement stretchType="RelativeToTallestObject" x="0" y="0" width="53" height="20" uuid="55f55b1d-d159-4ae7-b304-b14d5a9d6746"/>
+				<box>
+					<pen lineWidth="0.5" lineColor="#CCCCCC"/>
+					<topPen lineWidth="0.5" lineColor="#CCCCCC"/>
+					<leftPen lineWidth="0.5" lineColor="#CCCCCC"/>
+					<bottomPen lineWidth="0.5" lineColor="#CCCCCC"/>
+					<rightPen lineWidth="0.5" lineColor="#CCCCCC"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[$F{cantidad}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement stretchType="RelativeToTallestObject" x="53" y="0" width="53" height="20" uuid="7404b04c-d0ea-4623-95d5-3f5ce8781439"/>
+				<box>
+					<pen lineWidth="0.5" lineColor="#CCCCCC"/>
+					<topPen lineWidth="0.5" lineColor="#CCCCCC"/>
+					<leftPen lineWidth="0.5" lineColor="#CCCCCC"/>
+					<bottomPen lineWidth="0.5" lineColor="#CCCCCC"/>
+					<rightPen lineWidth="0.5" lineColor="#CCCCCC"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle" markup="none"/>
+				<text><![CDATA[UNIDAD]]></text>
+			</staticText>
+			<textField isStretchWithOverflow="true">
+				<reportElement stretchType="RelativeToTallestObject" x="106" y="0" width="315" height="20" uuid="d6df9794-461b-4250-86f7-cfbd6af9a20c"/>
+				<box>
+					<pen lineWidth="0.5" lineColor="#CCCCCC"/>
+					<topPen lineWidth="0.5" lineColor="#CCCCCC"/>
+					<leftPen lineWidth="0.5" lineColor="#CCCCCC"/>
+					<bottomPen lineWidth="0.5" lineColor="#CCCCCC"/>
+					<rightPen lineWidth="0.5" lineColor="#CCCCCC"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[$F{concepto}]]></textFieldExpression>
+			</textField>
+			<textField isStretchWithOverflow="true">
+				<reportElement stretchType="RelativeToTallestObject" x="421" y="0" width="73" height="20" uuid="21eeed99-f05e-4d41-b24d-cbb5706e556a"/>
+				<box>
+					<pen lineWidth="0.5" lineColor="#CCCCCC"/>
+					<topPen lineWidth="0.5" lineColor="#CCCCCC"/>
+					<leftPen lineWidth="0.5" lineColor="#CCCCCC"/>
+					<bottomPen lineWidth="0.5" lineColor="#CCCCCC"/>
+					<rightPen lineWidth="0.5" lineColor="#CCCCCC"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[new DecimalFormat("#,##0.000",DecimalFormatSymbols.getInstance(Locale.US)).format($F{monto_unitario})]]></textFieldExpression>
+			</textField>
+			<textField isStretchWithOverflow="true">
+				<reportElement stretchType="RelativeToTallestObject" x="494" y="0" width="61" height="20" uuid="fcd0f19a-36bf-4d6d-9fc8-85a6a92eb67d"/>
+				<box>
+					<pen lineWidth="0.5" lineColor="#CCCCCC"/>
+					<topPen lineWidth="0.5" lineColor="#CCCCCC"/>
+					<leftPen lineWidth="0.5" lineColor="#CCCCCC"/>
+					<bottomPen lineWidth="0.5" lineColor="#CCCCCC"/>
+					<rightPen lineWidth="0.5" lineColor="#CCCCCC"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[new DecimalFormat("#,##0.00",DecimalFormatSymbols.getInstance(Locale.US)).format($F{monto_total_item})]]></textFieldExpression>
+			</textField>
+		</band>
+	</detail>
+	<columnFooter>
+		<band height="60" splitType="Stretch">
+			<staticText>
+				<reportElement key="staticText-2" x="299" y="0" width="63" height="15" uuid="170436f1-bb49-4a3c-a9ef-02a71f1df38d"/>
+				<box>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font size="10" isBold="true" isItalic="false"/>
+				</textElement>
+				<text><![CDATA[GRAVADA]]></text>
+			</staticText>
+			<staticText>
+				<reportElement key="staticText-2" x="299" y="15" width="63" height="15" uuid="13c6aa81-2a7f-46a4-b6e3-a263ff7bb6a2"/>
+				<box>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font size="10" isBold="true" isItalic="false"/>
+				</textElement>
+				<text><![CDATA[IGV]]></text>
+			</staticText>
+			<staticText>
+				<reportElement key="staticText-2" x="299" y="30" width="63" height="15" uuid="02002e29-16ab-477d-8e79-bee2bd03dbcb"/>
+				<box>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font size="10" isBold="true" isItalic="false"/>
+				</textElement>
+				<text><![CDATA[REDONDEO]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="425" y="0" width="130" height="15" uuid="004ba788-ce7f-4723-869d-e30972083a19"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[new DecimalFormat("#,##0.00",DecimalFormatSymbols.getInstance(Locale.US)).format($F{monto_total})]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="425" y="15" width="130" height="15" uuid="79df4249-9c52-4887-a45e-8466176066a7"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[new DecimalFormat("#,##0.00",DecimalFormatSymbols.getInstance(Locale.US)).format($F{igv_calculado})]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="425" y="30" width="130" height="15" uuid="0f99a0fb-fdc3-47f3-80c0-7c7463c72605"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[new DecimalFormat("#,##0.00",DecimalFormatSymbols.getInstance(Locale.US)).format($F{monto_redondeo})]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement key="staticText-2" x="380" y="0" width="45" height="15" uuid="97a1d74e-cc08-493e-b934-5bac8a66be0d"/>
+				<box rightPadding="2">
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font size="10" isBold="true" isItalic="false"/>
+				</textElement>
+				<text><![CDATA[S/]]></text>
+			</staticText>
+			<staticText>
+				<reportElement key="staticText-2" x="380" y="15" width="45" height="15" uuid="da2a4775-5570-46fc-8c18-1dda22cc8540"/>
+				<box rightPadding="2">
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font size="10" isBold="true" isItalic="false"/>
+				</textElement>
+				<text><![CDATA[S/]]></text>
+			</staticText>
+			<staticText>
+				<reportElement key="staticText-2" x="380" y="30" width="45" height="15" uuid="47c75b04-5a03-48d2-af68-baec1c64155f"/>
+				<box rightPadding="2">
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font size="10" isBold="true" isItalic="false"/>
+				</textElement>
+				<text><![CDATA[S/]]></text>
+			</staticText>
+			<staticText>
+				<reportElement key="staticText-2" x="299" y="45" width="63" height="15" uuid="8115f48d-7ef6-47c2-80dc-b5c13f5f9c80"/>
+				<box>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font size="10" isBold="true" isItalic="false"/>
+				</textElement>
+				<text><![CDATA[TOTAL]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="425" y="45" width="130" height="15" uuid="91e37ecb-e3a4-450e-b6e6-de6606c764b3"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[new DecimalFormat("#,##0.00",DecimalFormatSymbols.getInstance(Locale.US)).format($F{total_pendiente})]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement key="staticText-2" x="380" y="45" width="45" height="15" uuid="b2156f47-57e7-4117-b938-445676a836ce"/>
+				<box rightPadding="2">
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font size="10" isBold="true" isItalic="false"/>
+				</textElement>
+				<text><![CDATA[S/]]></text>
+			</staticText>
+		</band>
+	</columnFooter>
+	<lastPageFooter>
+		<band height="100" splitType="Stretch">
+			<image scaleImage="RealSize">
+				<reportElement x="461" y="0" width="115" height="100" uuid="39a95e2c-c1c9-4587-a223-7159a235ea8e"/>
+				<imageExpression><![CDATA[com.google.zxing.client.j2se.MatrixToImageWriter.toBufferedImage(
+    new com.google.zxing.qrcode.QRCodeWriter().encode($P{RUC_EPS_GRAU}+"|"+$F{tipo_comprobante}+"|"+$F{serie}+"|"+$F{numero}+"|"+$F{igv_calculado}+"|"+$F{total_pendiente}+"|"+(new SimpleDateFormat("dd/MM/yyyy").format($F{fecha_emision}))+"|"+$F{tipo_documento_cliente}+"|"+$F{id_cliente}, com.google.zxing.BarcodeFormat.QR_CODE, 400, 400))]]></imageExpression>
+			</image>
+			<textField>
+				<reportElement x="0" y="38" width="461" height="29" uuid="c05691a7-8a34-420c-beb4-a207d5b93a05"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA["IMPORTE EN LETRAS: "+$F{total_pendiente_letras}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="0" y="67" width="440" height="33" uuid="31812fe1-a8be-47a8-b04e-9ebe21935b9e"/>
+				<text><![CDATA[Representación impresa de la FACTURA ELECTRÓNICA, para consultar el documento visita :https://www.nubefact.com/20102762925]]></text>
+			</staticText>
+		</band>
+	</lastPageFooter>
+	<summary>
+		<band height="70">
+			<subreport>
+				<reportElement x="0" y="20" width="297" height="50" uuid="a4effa3c-660b-4fc9-9d80-3bcafa059541">
+					<printWhenExpression><![CDATA[$F{es_pago_credito}]]></printWhenExpression>
+				</reportElement>
+				<subreportParameter name="COMPROBANTE_ID">
+					<subreportParameterExpression><![CDATA[$P{COMPROBANTE_ID}]]></subreportParameterExpression>
+				</subreportParameter>
+				<connectionExpression><![CDATA[$P{REPORT_CONNECTION}]]></connectionExpression>
+				<subreportExpression><![CDATA[$P{SUBREPORT_DIR}+"Rep_Facelec_Cuota_Credito.jasper"]]></subreportExpression>
+			</subreport>
+		</band>
+	</summary>
+</jasperReport>

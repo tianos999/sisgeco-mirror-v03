@@ -1,0 +1,284 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="null" pageWidth="595" pageHeight="842" whenNoDataType="AllSectionsNoDetail" columnWidth="595" leftMargin="0" rightMargin="0" topMargin="0" bottomMargin="0" uuid="a3a7a67e-0d25-4b78-9bbe-42f8736308ce">
+	<property name="ireport.zoom" value="1.2396694214876032"/>
+	<property name="ireport.x" value="12"/>
+	<property name="ireport.y" value="0"/>
+	<parameter name="SUBREPORT_DIR" class="java.lang.String"/>
+	<parameter name="num_oficio" class="java.lang.Long"/>
+	<parameter name="oficio_anio" class="java.lang.Integer">
+		<defaultValueExpression><![CDATA[]]></defaultValueExpression>
+	</parameter>
+	<parameter name="duplicado" class="java.lang.Boolean">
+		<defaultValueExpression><![CDATA[]]></defaultValueExpression>
+	</parameter>
+	<parameter name="flagAdjuntaModeloContrato" class="java.lang.Boolean">
+		<defaultValueExpression><![CDATA[]]></defaultValueExpression>
+	</parameter>
+	<parameter name="flagAdjuntaPresupuestoCoagua" class="java.lang.Boolean">
+		<defaultValueExpression><![CDATA[]]></defaultValueExpression>
+	</parameter>
+	<parameter name="flagAdjuntaPrespuestoCodesa" class="java.lang.Boolean">
+		<defaultValueExpression><![CDATA[]]></defaultValueExpression>
+	</parameter>
+	<parameter name="flagAdjuntaSolRotPavimento" class="java.lang.Boolean">
+		<defaultValueExpression><![CDATA[]]></defaultValueExpression>
+	</parameter>
+	<parameter name="flagAdjuntaCertificadoFactibilidad" class="java.lang.Boolean">
+		<defaultValueExpression><![CDATA[]]></defaultValueExpression>
+	</parameter>
+	<parameter name="flagAdjuntaFactibilidad" class="java.lang.Boolean">
+		<defaultValueExpression><![CDATA[]]></defaultValueExpression>
+	</parameter>
+	<parameter name="num_factibilidad" class="java.lang.Long"/>
+	<queryString>
+		<![CDATA[select * from sp_mac_rep_parametros_oficiorpta($P{num_oficio},$P{oficio_anio})]]>
+	</queryString>
+	<field name="v_num_oficio" class="java.lang.Long"/>
+	<field name="v_oficio_anio" class="java.lang.Integer"/>
+	<field name="v_num_solicitud" class="java.lang.Long"/>
+	<field name="v_num_contrato" class="java.lang.Integer"/>
+	<field name="v_flag_tiene_servicio_rotura_pavimento" class="java.lang.Boolean"/>
+	<field name="v_flag_ampliacion_red" class="java.lang.Boolean"/>
+	<field name="tipo_oficio" class="java.lang.String"/>
+	<field name="v_coagua_resultado_factibilidad" class="java.lang.Boolean"/>
+	<field name="v_codesa_resultado_factibilidad" class="java.lang.Boolean"/>
+	<field name="v_solicitante" class="java.lang.String"/>
+	<field name="v_direccion_solicitante" class="java.lang.String"/>
+	<field name="v_id_provincia" class="java.lang.Integer"/>
+	<field name="v_desc_provincia" class="java.lang.String"/>
+	<field name="v_id_distrito" class="java.lang.Integer"/>
+	<field name="v_desc_distrito" class="java.lang.String"/>
+	<field name="v_corr_carta_municipalidad_rotura_pavimento" class="java.lang.Long"/>
+	<field name="v_fecha_carta" class="java.sql.Date"/>
+	<field name="v_abrev_zonal" class="java.lang.String"/>
+	<field name="v_num_inscripcion" class="java.lang.Long"/>
+	<field name="v_dni_cliente" class="java.lang.String"/>
+	<field name="v_nombres_representante" class="java.lang.String"/>
+	<field name="v_firma_jefa_facturacion" class="java.lang.String"/>
+	<field name="v_firma_coordinador_mantenimiento" class="java.lang.String"/>
+	<field name="v_firma_especialista_catastro" class="java.lang.String"/>
+	<title>
+		<band height="12">
+			<subreport runToBottom="true">
+				<reportElement positionType="Float" x="0" y="0" width="595" height="12" uuid="2046045d-05e3-40fa-a2d3-ace66aa14e4b"/>
+				<subreportParameter name="firma_jefa_facturacion">
+					<subreportParameterExpression><![CDATA[$F{v_firma_jefa_facturacion}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="duplicado">
+					<subreportParameterExpression><![CDATA[$P{duplicado}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="flagAdjuntaSolRotPavimento">
+					<subreportParameterExpression><![CDATA[$P{flagAdjuntaSolRotPavimento}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="id_distrito">
+					<subreportParameterExpression><![CDATA[$F{v_id_distrito}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="SUBREPORT_DIR">
+					<subreportParameterExpression><![CDATA[$P{SUBREPORT_DIR}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="flagAdjuntaPrespuestoCodesa">
+					<subreportParameterExpression><![CDATA[$P{flagAdjuntaPrespuestoCodesa}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="num_oficio">
+					<subreportParameterExpression><![CDATA[$P{num_oficio}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="flagAdjuntaPresupuestoCoagua">
+					<subreportParameterExpression><![CDATA[$P{flagAdjuntaPresupuestoCoagua}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="flagTieneServicioRoturaPavimento">
+					<subreportParameterExpression><![CDATA[$F{v_flag_tiene_servicio_rotura_pavimento}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="firma_especialista_catastro">
+					<subreportParameterExpression><![CDATA[$F{v_firma_especialista_catastro}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="id_provincia">
+					<subreportParameterExpression><![CDATA[$F{v_id_provincia}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="anio">
+					<subreportParameterExpression><![CDATA[$F{v_oficio_anio}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="flagAdjuntaModeloContrato">
+					<subreportParameterExpression><![CDATA[$P{flagAdjuntaModeloContrato}]]></subreportParameterExpression>
+				</subreportParameter>
+				<connectionExpression><![CDATA[$P{REPORT_CONNECTION}]]></connectionExpression>
+				<subreportExpression><![CDATA[$P{SUBREPORT_DIR}+"Rep_Mac_OficioRpta.jasper"]]></subreportExpression>
+			</subreport>
+		</band>
+	</title>
+	<summary>
+		<band height="69">
+			<printWhenExpression><![CDATA[$P{flagAdjuntaModeloContrato} || $P{flagAdjuntaPresupuestoCoagua} || $P{flagAdjuntaPrespuestoCodesa} || $P{flagAdjuntaSolRotPavimento}||$P{flagAdjuntaCertificadoFactibilidad}]]></printWhenExpression>
+			<subreport runToBottom="true">
+				<reportElement positionType="Float" x="0" y="34" width="595" height="11" uuid="b1a4eb2c-99ab-4b80-b29b-a9e152e5f987">
+					<printWhenExpression><![CDATA[$P{flagAdjuntaCertificadoFactibilidad} && !$F{v_flag_ampliacion_red}]]></printWhenExpression>
+				</reportElement>
+				<subreportParameter name="firma_jefa_facturacion">
+					<subreportParameterExpression><![CDATA[$F{v_firma_jefa_facturacion}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="duplicado">
+					<subreportParameterExpression><![CDATA[$P{duplicado}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="SUBREPORT_DIR">
+					<subreportParameterExpression><![CDATA[$P{SUBREPORT_DIR}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="num_solicitud">
+					<subreportParameterExpression><![CDATA[$F{v_num_solicitud}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="firma_especialista_catastro">
+					<subreportParameterExpression><![CDATA[$F{v_firma_especialista_catastro}]]></subreportParameterExpression>
+				</subreportParameter>
+				<connectionExpression><![CDATA[$P{REPORT_CONNECTION}]]></connectionExpression>
+				<subreportExpression><![CDATA[$P{SUBREPORT_DIR}+"Rep_Ca_Certificado_Factibilidad.jasper"]]></subreportExpression>
+			</subreport>
+			<subreport runToBottom="true">
+				<reportElement positionType="Float" x="0" y="0" width="595" height="11" uuid="2d9133b0-0aed-450d-898a-891dad1e5cd6">
+					<printWhenExpression><![CDATA[$F{v_coagua_resultado_factibilidad} && $P{flagAdjuntaPresupuestoCoagua}]]></printWhenExpression>
+				</reportElement>
+				<subreportParameter name="SUBREPORT_DIR">
+					<subreportParameterExpression><![CDATA[$P{SUBREPORT_DIR}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="id_tipo_servicio">
+					<subreportParameterExpression><![CDATA["2"]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="num_solicitud">
+					<subreportParameterExpression><![CDATA[$F{v_num_solicitud}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="solicitante">
+					<subreportParameterExpression><![CDATA[$F{v_solicitante}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="v_id_distrito">
+					<subreportParameterExpression><![CDATA[$F{v_id_distrito}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="desc_tipo_servicio">
+					<subreportParameterExpression><![CDATA["AGUA"]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="direccion_solicitante">
+					<subreportParameterExpression><![CDATA[$F{v_direccion_solicitante}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="v_id_provincia">
+					<subreportParameterExpression><![CDATA[$F{v_id_provincia}]]></subreportParameterExpression>
+				</subreportParameter>
+				<connectionExpression><![CDATA[$P{REPORT_CONNECTION}]]></connectionExpression>
+				<subreportExpression><![CDATA[$P{SUBREPORT_DIR}+"Rep_Mac_OficioRpta_Detalle1.jasper"]]></subreportExpression>
+			</subreport>
+			<subreport runToBottom="true">
+				<reportElement positionType="Float" x="0" y="12" width="595" height="10" uuid="ccc343fe-0c78-4e64-8238-359f105be793">
+					<printWhenExpression><![CDATA[$F{v_codesa_resultado_factibilidad} && $P{flagAdjuntaPrespuestoCodesa}]]></printWhenExpression>
+				</reportElement>
+				<subreportParameter name="SUBREPORT_DIR">
+					<subreportParameterExpression><![CDATA[$P{SUBREPORT_DIR}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="id_tipo_servicio">
+					<subreportParameterExpression><![CDATA["3"]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="num_solicitud">
+					<subreportParameterExpression><![CDATA[$F{v_num_solicitud}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="solicitante">
+					<subreportParameterExpression><![CDATA[$F{v_solicitante}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="v_id_distrito">
+					<subreportParameterExpression><![CDATA[$F{v_id_distrito}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="desc_tipo_servicio">
+					<subreportParameterExpression><![CDATA["DESAGÜE"]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="direccion_solicitante">
+					<subreportParameterExpression><![CDATA[$F{v_direccion_solicitante}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="v_id_provincia">
+					<subreportParameterExpression><![CDATA[$F{v_id_provincia}]]></subreportParameterExpression>
+				</subreportParameter>
+				<connectionExpression><![CDATA[$P{REPORT_CONNECTION}]]></connectionExpression>
+				<subreportExpression><![CDATA[$P{SUBREPORT_DIR}+"Rep_Mac_OficioRpta_Detalle1.jasper"]]></subreportExpression>
+			</subreport>
+			<subreport runToBottom="true">
+				<reportElement positionType="Float" x="0" y="46" width="595" height="11" uuid="1e2e0ad6-1007-4af9-be73-5c7e673c2fb0">
+					<printWhenExpression><![CDATA[$F{v_flag_tiene_servicio_rotura_pavimento} && $P{flagAdjuntaSolRotPavimento} && !$F{v_flag_ampliacion_red}]]></printWhenExpression>
+				</reportElement>
+				<subreportParameter name="anio">
+					<subreportParameterExpression><![CDATA[$F{v_oficio_anio}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="num_inscripcion">
+					<subreportParameterExpression><![CDATA[$F{v_num_inscripcion}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="fecha_carta">
+					<subreportParameterExpression><![CDATA[$F{v_fecha_carta}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="v_dni_cliente">
+					<subreportParameterExpression><![CDATA[$F{v_dni_cliente}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="distrito">
+					<subreportParameterExpression><![CDATA[$F{v_desc_distrito}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="provincia">
+					<subreportParameterExpression><![CDATA[$F{v_desc_provincia}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="SUBREPORT_DIR">
+					<subreportParameterExpression><![CDATA[$P{SUBREPORT_DIR}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="corr_carta_municipalidad_rotura_pavimento">
+					<subreportParameterExpression><![CDATA[$F{v_corr_carta_municipalidad_rotura_pavimento}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="v_nombres_representante">
+					<subreportParameterExpression><![CDATA[$F{v_nombres_representante}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="num_solicitud">
+					<subreportParameterExpression><![CDATA[$F{v_num_solicitud}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="id_provincia">
+					<subreportParameterExpression><![CDATA[$F{v_id_provincia}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="nombre_solicitante">
+					<subreportParameterExpression><![CDATA[$F{v_solicitante}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="abrev_zonal">
+					<subreportParameterExpression><![CDATA[$F{v_abrev_zonal}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="direccion_solicitante">
+					<subreportParameterExpression><![CDATA[$F{v_direccion_solicitante}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="id_distrito">
+					<subreportParameterExpression><![CDATA[$F{v_id_distrito}]]></subreportParameterExpression>
+				</subreportParameter>
+				<connectionExpression><![CDATA[$P{REPORT_CONNECTION}]]></connectionExpression>
+				<subreportExpression><![CDATA[$P{SUBREPORT_DIR}+"Rep_Mac_Carta_Solicitud_x_Rotura_Municipalidad.jasper"]]></subreportExpression>
+			</subreport>
+			<subreport runToBottom="true">
+				<reportElement positionType="Float" x="0" y="58" width="595" height="11" uuid="b8e15f9f-524b-4380-97df-0ccc00200107">
+					<printWhenExpression><![CDATA[$P{flagAdjuntaModeloContrato} && !$F{v_flag_ampliacion_red}]]></printWhenExpression>
+				</reportElement>
+				<subreportParameter name="firma_jefa_facturacion">
+					<subreportParameterExpression><![CDATA[$F{v_firma_jefa_facturacion}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="duplicado">
+					<subreportParameterExpression><![CDATA[$P{duplicado}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="SUBREPORT_DIR">
+					<subreportParameterExpression><![CDATA[$P{SUBREPORT_DIR}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="num_contrato">
+					<subreportParameterExpression><![CDATA[$F{v_num_contrato}]]></subreportParameterExpression>
+				</subreportParameter>
+				<connectionExpression><![CDATA[$P{REPORT_CONNECTION}]]></connectionExpression>
+				<subreportExpression><![CDATA[$P{SUBREPORT_DIR}+"Rep_Mac_Contrato_Suministro.jasper"]]></subreportExpression>
+			</subreport>
+			<subreport runToBottom="true">
+				<reportElement positionType="Float" x="0" y="22" width="595" height="11" uuid="c744e5b1-70c2-415c-a354-5e83bacd2f92">
+					<printWhenExpression><![CDATA[$P{flagAdjuntaFactibilidad}]]></printWhenExpression>
+				</reportElement>
+				<subreportParameter name="SUBREPORT_DIR">
+					<subreportParameterExpression><![CDATA[$P{SUBREPORT_DIR}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="num_factibilidad">
+					<subreportParameterExpression><![CDATA[$P{num_factibilidad}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="duplicado">
+					<subreportParameterExpression><![CDATA[$P{duplicado}]]></subreportParameterExpression>
+				</subreportParameter>
+				<connectionExpression><![CDATA[$P{REPORT_CONNECTION}]]></connectionExpression>
+				<subreportExpression><![CDATA[$P{SUBREPORT_DIR}+"Rep_Cat_Factibilidad.jasper"]]></subreportExpression>
+			</subreport>
+		</band>
+	</summary>
+</jasperReport>

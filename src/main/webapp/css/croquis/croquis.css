@@ -1,0 +1,142 @@
+.ui-wrapper {
+    overflow:   visible !important;
+}
+.ui-resizable-handle {
+    background:    #f5dc58;
+    border:        1px solid black;
+    z-index:    2;
+    opacity: 0;
+}
+.ui-resizable-handle:hover {
+    opacity: 1;
+}
+.menurg{
+    font-size: 12px;
+    text-align: left;
+    margin-top: -5px;
+    opacity: 0;
+}
+.menurg:hover{
+    opacity: 1;
+}
+.div_croquis{
+    width: 650px;
+    position: relative;
+    background-color: transparent !important;
+    font-family: monospace;
+    letter-spacing: 1em;
+    border: 1px solid red;
+    border-radius: 10px 10px 10px 10px;
+}
+.tbCroquis{
+    margin-left: auto;
+    margin-right: auto;
+    margin-top: 20px;
+    margin-bottom: 20px;
+    min-height: 348px;
+    min-width: 620px;
+    max-height: 348px;
+    max-width: 620px;
+    border-spacing:0;
+}
+.textAreaNR{
+    border: none;
+}
+.textAreaNR:focus{
+    height: 100%;
+    border-color: #2E6E9E;
+    border-style: solid;
+}
+.distancia_textarea{
+    border: none;
+    height: 20px;
+    text-align: center;
+}
+.textAreaNR,.distancia_textarea{
+    border-radius: 4px 4px 4px 4px;
+    resize: none;
+    width:100%;
+    background-color: transparent !important;
+    font-size: 1.2em;
+}
+.distancia_flecha{
+    background-image: url("../../imagenes/croquis/distancia.png");
+    background-repeat: no-repeat;
+    background-size: 100% 10px;
+    background-position: 50% 50%;
+}
+.txt_croquis_distancia_element_padre{
+    /*position: relative;*/
+    margin-top: -20px;
+}
+.txt_croquis_distancia_element{
+    background-color: transparent;
+}
+.btn_tb{
+    height: 60px;
+    width: 60px;
+    background-repeat: no-repeat;
+    background-position: 50% 50%;
+    cursor: pointer;
+    border-radius: 7px 7px 7px 7px;
+    background-color: gold;
+}
+/* */
+.objetocroquis{
+    display:none;
+    cursor:pointer;
+    /*background-color: rgb(100,150,100);*/
+}
+.objetocroquis:hover{
+    /*background-color: rgb(100,150,100);*/
+}
+.predio{
+    width: 48px; height: 48px;
+}
+.predioref{
+    width: 48px; height: 48px;
+}
+.predio:hover{
+
+}
+.tagua{
+    width: 120px; height: 15px; left: 50px; top: 50px;
+}
+.tdesa{
+    width: 120px; height: 15px; left: 50px; top: 50px;
+}
+.texto{
+    cursor: pointer;
+    left: 50px; top: 50px;
+}
+.distancia{
+    width: 80px; height: 5px; left: 50px; top: 50px;
+}
+.btn_tb_predio{
+    background-image: url("../../imagenes/croquis/casa.png");
+    /*background-size: 70% 70%;*/
+}
+.btn_tb_tdesa{
+    background-image: url("../../imagenes/croquis/tubo_desague.png"); 
+    background-size: 90% 20%;
+}
+.btn_tb_tagua{
+    background-image: url("../../imagenes/croquis/tubo_agua.png"); 
+    background-size: 90% 20%;
+}
+.btn_tb_texto{
+    background-image: url("../../imagenes/croquis/texto.png"); 
+    background-size: 70% 70%;
+}
+.btn_tb_distancia{
+    background-image: url("../../imagenes/croquis/distancia.png"); 
+    background-size: 90% 20%;
+}
+.btn_tb_predioref{
+    background-image: url("../../imagenes/croquis/predioref.png"); 
+    /*background-size: 70% 70%;*/
+}
+
+.btn_tb_desactivado{
+    background-color: gray;
+}

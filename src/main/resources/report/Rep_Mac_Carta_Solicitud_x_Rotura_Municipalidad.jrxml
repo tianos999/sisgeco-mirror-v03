@@ -1,0 +1,155 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="report name" pageWidth="595" pageHeight="842" whenNoDataType="AllSectionsNoDetail" columnWidth="535" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20">
+	<property name="ireport.zoom" value="1.2396694214876036"/>
+	<property name="ireport.x" value="0"/>
+	<property name="ireport.y" value="380"/>
+	<parameter name="SUBREPORT_DIR" class="java.lang.String"/>
+	<parameter name="id_provincia" class="java.lang.Integer"/>
+	<parameter name="id_distrito" class="java.lang.Integer"/>
+	<parameter name="provincia" class="java.lang.String"/>
+	<parameter name="corr_carta_municipalidad_rotura_pavimento" class="java.lang.Long"/>
+	<parameter name="abrev_zonal" class="java.lang.String"/>
+	<parameter name="anio" class="java.lang.Integer"/>
+	<parameter name="distrito" class="java.lang.String"/>
+	<parameter name="descripcion_servicio" class="java.lang.String"/>
+	<parameter name="nombre_solicitante" class="java.lang.String"/>
+	<parameter name="direccion_solicitante" class="java.lang.String"/>
+	<parameter name="num_inscripcion" class="java.lang.Long">
+		<defaultValueExpression><![CDATA[]]></defaultValueExpression>
+	</parameter>
+	<parameter name="fecha_carta" class="java.util.Date">
+		<defaultValueExpression><![CDATA[]]></defaultValueExpression>
+	</parameter>
+	<parameter name="v_dni_cliente" class="java.lang.String"/>
+	<parameter name="v_nombres_representante" class="java.lang.String"/>
+	<queryString>
+		<![CDATA[SELECT nombre_completo, direccion_completa,sexo,id_tipo_municipalidad_t from tb_distrito_Alcaldes where id_provincia = $P{id_provincia} and id_distrito = $P{id_distrito} and flag_vigente = true
+AND anio_inicio <= $P{anio} AND anio_fin >= $P{anio}]]>
+	</queryString>
+	<field name="nombre_completo" class="java.lang.String"/>
+	<field name="direccion_completa" class="java.lang.String"/>
+	<field name="sexo" class="java.lang.String"/>
+	<field name="id_tipo_municipalidad_t" class="java.lang.String"/>
+	<background>
+		<band splitType="Stretch"/>
+	</background>
+	<title>
+		<band height="382" splitType="Stretch">
+			<textField>
+				<reportElement x="22" y="54" width="517" height="14"/>
+				<textElement verticalAlignment="Middle">
+					<font size="10" isBold="true"/>
+				</textElement>
+				<textFieldExpression class="java.lang.String"><![CDATA[$P{provincia}+", "+ new SimpleDateFormat("dd 'de' MMMM 'de' yyyy",new Locale("ES")).format($P{fecha_carta})]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="22" y="81" width="517" height="34"/>
+				<textElement textAlignment="Justified" verticalAlignment="Top" markup="html">
+					<font size="10" isBold="true"/>
+				</textElement>
+				<textFieldExpression class="java.lang.String"><![CDATA[($F{sexo}==null?"Sr(a): ":("m".equals($F{sexo})?"Sr: ":"Sra: "))+ ($F{nombre_completo}==null?"":$F{nombre_completo})+"<br>Alcalde"+($F{sexo}==null?"(sa)":("m".equals($F{sexo})?"":"sa"))+
+" de la Municipalidad " + ($F{id_tipo_municipalidad_t}==null?"&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;":("1".equals($F{id_tipo_municipalidad_t})?"Provincial":"Distrital"))+" de "+$P{distrito}+"<br>"+
+($F{direccion_completa}==null?"":$F{direccion_completa}+" - "+$P{distrito})]]></textFieldExpression>
+			</textField>
+			<textField isStretchWithOverflow="true">
+				<reportElement x="22" y="130" width="517" height="10"/>
+				<textElement textAlignment="Justified" verticalAlignment="Top" markup="html">
+					<font size="9"/>
+				</textElement>
+				<textFieldExpression class="java.lang.String"><![CDATA["De nuestra consideración:<br><br>"
++"Mediante la presente hacemos de su conocimiento "
++"que al amparo de los Art. 3° y 29° del Decreto Legislativo N° 1280, que aprueba la Ley Marco de la Gestión y Prestación "
++"de los Servicios de Saneamiento(¹); el Art. 3° inciso 2 del Decreto Supremo N° 019-2017-VIVIENDA, que aprueba el Reglamento "
++"de la Ley Marco de la Gestión y Prestación de los Servicios de Saneamiento(²); personal técnico de EPS GRAU S.A. "
++"realizará trabajos propios de la naturaleza de esta empresa, en el ámbito de su jurisdicción, tal como se detalla a continuación."
++"<br><br>"
++"Trabajo a realizar: "
++"INSTALAR CONEXIONES DE AGUA Y/O ALCANTARILLADO EN PISTA-VEREDA DE CONCRETO-BLOQUETAS Y/O ASFALTO. <br><br>En la siguiente DIRECCIÓN: "+$P{direccion_solicitante}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement positionType="Float" x="154" y="305" width="203" height="15"/>
+				<textElement textAlignment="Center" verticalAlignment="Top" markup="html"/>
+				<textFieldExpression class="java.lang.String"><![CDATA["___________________________________"]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement positionType="Float" x="22" y="140" width="517" height="15">
+					<printWhenExpression><![CDATA[false]]></printWhenExpression>
+				</reportElement>
+				<textElement verticalAlignment="Top" markup="html">
+					<font size="9"/>
+				</textElement>
+				<textFieldExpression class="java.lang.String"><![CDATA["&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<b>Atentamente,</b> "]]></textFieldExpression>
+			</textField>
+			<subreport>
+				<reportElement x="51" y="0" width="488" height="39"/>
+				<subreportParameter name="v_anio">
+					<subreportParameterExpression><![CDATA[$P{anio}]]></subreportParameterExpression>
+				</subreportParameter>
+				<connectionExpression><![CDATA[$P{REPORT_CONNECTION}]]></connectionExpression>
+				<subreportExpression class="java.lang.String"><![CDATA[$P{SUBREPORT_DIR} + "rep_getNombreAnio.jasper"]]></subreportExpression>
+			</subreport>
+			<textField>
+				<reportElement x="22" y="115" width="517" height="15">
+					<printWhenExpression><![CDATA[false]]></printWhenExpression>
+				</reportElement>
+				<textElement textAlignment="Justified" verticalAlignment="Top" markup="html">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression class="java.lang.String"><![CDATA["Ciudad.-"]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement positionType="Float" x="110" y="320" width="283" height="15"/>
+				<textElement textAlignment="Center"/>
+				<textFieldExpression class="java.lang.String"><![CDATA[($P{v_nombres_representante}==null?$P{nombre_solicitante}:$P{v_nombres_representante})]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement positionType="Float" x="110" y="335" width="283" height="15"/>
+				<textElement textAlignment="Center"/>
+				<textFieldExpression class="java.lang.String"><![CDATA["DNI N°: "+$P{v_dni_cliente}]]></textFieldExpression>
+			</textField>
+		</band>
+	</title>
+	<pageFooter>
+		<band height="245">
+			<textField>
+				<reportElement stretchType="RelativeToBandHeight" x="22" y="0" width="517" height="211">
+					<printWhenExpression><![CDATA[true]]></printWhenExpression>
+				</reportElement>
+				<textElement textAlignment="Justified" verticalAlignment="Bottom" markup="html">
+					<font size="7"/>
+				</textElement>
+				<textFieldExpression class="java.lang.String"><![CDATA["<b>____________________________________</b><br><br>"
++"<i>1. Ley Marco de la Gestión y Prestación de los Servicios de Saneamiento<br>"
++"<u>Artículo 3.</u>-Declaración de necesidad pública<br>"
++"3.1. Declárese de necesidad pública y de preferente interés nacional la gestión y la prestación de los "
++"servicios de saneamiento con el propósito de promover el acceso universal de la población a los servicios "
++"de saneamiento sostenible y de calidad, proteger su salud y el ambiente, lo cual comprende a todos los sistemas "
++"y procesos que integran los servicios de saneamiento, a la prestación de los mismos y la ejecución de obras para su realización<br>"
++"3.2.Los servicios de saneamiento gozan de tratamiento especial en virtud de la presente Ley y son prioritarios en las "
++"actuaciones del gobierno nacional, los gobiernos regionales y los gobiernos locales, en beneficio de la población. "
++"Los bienes que integran la infraestructura destinada a la prestación de los servicios de saneamiento son inalienables "
++"e imprescriptibles.<br>"
++"<u>Articulo 29.</u>-Servidumbre de bienes de uso público para la prestación de los servicios<br>"
++"Los prestadores de los servicios de saneamiento están facultados para usar, a título gratuito, el suelo, subsuelo y aires de carreteras, "
++"caminos, calles, plazas y demás bienes de uso público, según corresponda, así como cruzar ríos, puentes y vías férreas, "
++"en el ejercicio de la prestación de servicios.<br><br>"
++"2. Reglamento de la Ley Marco de la Gestión y Prestación de los Servicios de Saneamiento<br>"
++"<u>Artículo 3.</u>-Ámbito de aplicación<br>"
++"3.1. El presente Reglamento es de obligatorio cumplimiento por la entidades con competencias reconocidas por el ordenamiento "
++"legal en materia de saneamiento, los prestadores de servicios, las instituciones, las empresas y los usuarios de los mismos.<br>"
++"3.2. Las autoridades, bajo responsabilidad estan obligadas a cumplir y hacer cumplir las disposiciones contenidas en el Decreto "
++"Legislativo N° 1280, Decreto Legislativo que aprueba la Ley Marco de Gestión y Prestación de los Servicios de Saneamiento, en "
++"adelante la Ley Marco y en el presente Reglamento."
+
++"</i>"]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="74" y="211" width="465" height="15"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font size="7" isBold="false" isUnderline="false"/>
+				</textElement>
+				<textFieldExpression class="java.lang.String"><![CDATA[String.format("%04d",$P{corr_carta_municipalidad_rotura_pavimento})+"-"+$P{anio}+" "+$P{abrev_zonal}]]></textFieldExpression>
+			</textField>
+		</band>
+	</pageFooter>
+</jasperReport>

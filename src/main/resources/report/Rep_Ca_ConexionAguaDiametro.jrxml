@@ -1,0 +1,541 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="null" pageWidth="595" pageHeight="842" whenNoDataType="AllSectionsNoDetail" columnWidth="555" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20">
+	<property name="ireport.zoom" value="2.0"/>
+	<property name="ireport.x" value="58"/>
+	<property name="ireport.y" value="158"/>
+	<parameter name="SUBREPORT_DIR" class="java.lang.String"/>
+	<parameter name="id_provincia" class="java.lang.Integer">
+		<defaultValueExpression><![CDATA[]]></defaultValueExpression>
+	</parameter>
+	<parameter name="id_distrito" class="java.lang.Integer">
+		<defaultValueExpression><![CDATA[]]></defaultValueExpression>
+	</parameter>
+	<parameter name="id_sector" class="java.lang.Integer">
+		<defaultValueExpression><![CDATA[]]></defaultValueExpression>
+	</parameter>
+	<parameter name="id_tipo_suministro" class="java.lang.String">
+		<defaultValueExpression><![CDATA[]]></defaultValueExpression>
+	</parameter>
+	<parameter name="id_situacion_conexion" class="java.lang.String"/>
+	<parameter name="id_tipo_servicio" class="java.lang.Integer"/>
+	<queryString>
+		<![CDATA[select * from sp_ca_Rep_ConexionAguaDiametro($P{id_provincia},$P{id_distrito},$P{id_sector},$P{id_tipo_suministro},$P{id_tipo_servicio},$P{id_situacion_conexion})]]>
+	</queryString>
+	<field name="provincia" class="java.lang.String"/>
+	<field name="distrito" class="java.lang.String"/>
+	<field name="id_sector" class="java.lang.Integer"/>
+	<field name="diametro" class="java.lang.String"/>
+	<field name="con_medidor" class="java.lang.Integer"/>
+	<field name="sin_medidor" class="java.lang.Integer"/>
+	<variable name="cont_CMedidor" class="java.lang.Integer" resetType="Group" resetGroup="id_sector" calculation="Sum">
+		<variableExpression><![CDATA[$F{con_medidor}]]></variableExpression>
+	</variable>
+	<variable name="cont_SMedidor" class="java.lang.Integer" resetType="Group" resetGroup="id_sector" calculation="Sum">
+		<variableExpression><![CDATA[$F{sin_medidor}]]></variableExpression>
+	</variable>
+	<variable name="cont_TotalSector" class="java.lang.Integer" resetType="Group" resetGroup="id_sector" calculation="Sum">
+		<variableExpression><![CDATA[$F{con_medidor}+$F{sin_medidor}]]></variableExpression>
+	</variable>
+	<variable name="cont_CMedidor_D" class="java.lang.Integer" resetType="Group" resetGroup="distrito" calculation="Sum">
+		<variableExpression><![CDATA[$F{con_medidor}]]></variableExpression>
+	</variable>
+	<variable name="cont_SMedidor_D" class="java.lang.Integer" resetType="Group" resetGroup="distrito" calculation="Sum">
+		<variableExpression><![CDATA[$F{sin_medidor}]]></variableExpression>
+	</variable>
+	<variable name="cont_TotalDistrito_D" class="java.lang.Integer" resetType="Group" resetGroup="distrito" calculation="Sum">
+		<variableExpression><![CDATA[$F{con_medidor}+$F{sin_medidor}]]></variableExpression>
+	</variable>
+	<variable name="cont_CMedidor_P" class="java.lang.Integer" resetType="Group" resetGroup="provincia" calculation="Sum">
+		<variableExpression><![CDATA[$F{con_medidor}]]></variableExpression>
+	</variable>
+	<variable name="cont_SMedidor_P" class="java.lang.Integer" resetType="Group" resetGroup="provincia" calculation="Sum">
+		<variableExpression><![CDATA[$F{sin_medidor}]]></variableExpression>
+	</variable>
+	<variable name="cont_TotalProvincia_P" class="java.lang.Integer" resetType="Group" resetGroup="provincia" calculation="Sum">
+		<variableExpression><![CDATA[$F{con_medidor}+$F{sin_medidor}]]></variableExpression>
+	</variable>
+	<group name="provincia" isStartNewPage="true">
+		<groupExpression><![CDATA[$F{provincia}]]></groupExpression>
+		<groupHeader>
+			<band height="18" splitType="Stretch">
+				<printWhenExpression><![CDATA[$F{provincia}!=null]]></printWhenExpression>
+				<textField isBlankWhenNull="false">
+					<reportElement mode="Opaque" x="10" y="0" width="546" height="18" backcolor="#A0A0A0"/>
+					<box leftPadding="2">
+						<topPen lineWidth="1.0"/>
+						<leftPen lineWidth="1.0"/>
+						<bottomPen lineWidth="1.0"/>
+						<rightPen lineWidth="1.0"/>
+					</box>
+					<textElement verticalAlignment="Middle">
+						<font size="12" isBold="true"/>
+					</textElement>
+					<textFieldExpression class="java.lang.String"><![CDATA["PROVINCIA : "+(($F{provincia}==null)? "":$F{provincia})]]></textFieldExpression>
+				</textField>
+			</band>
+		</groupHeader>
+		<groupFooter>
+			<band height="24">
+				<printWhenExpression><![CDATA[$P{id_distrito}==0]]></printWhenExpression>
+				<textField>
+					<reportElement mode="Opaque" x="10" y="0" width="546" height="23" backcolor="#A0A0A0">
+						<printWhenExpression><![CDATA[$F{provincia}!=null]]></printWhenExpression>
+					</reportElement>
+					<box leftPadding="2">
+						<topPen lineWidth="1.0"/>
+						<leftPen lineWidth="1.0"/>
+						<bottomPen lineWidth="1.0"/>
+						<rightPen lineWidth="1.0"/>
+					</box>
+					<textElement verticalAlignment="Middle">
+						<font size="12" isBold="true"/>
+					</textElement>
+					<textFieldExpression class="java.lang.String"><![CDATA["TOTAL PROVINCIA : "+$F{provincia}]]></textFieldExpression>
+				</textField>
+				<textField isBlankWhenNull="true">
+					<reportElement x="227" y="0" width="71" height="23"/>
+					<textElement textAlignment="Right" verticalAlignment="Middle">
+						<font size="12" isBold="true"/>
+					</textElement>
+					<textFieldExpression class="java.lang.String"><![CDATA[($P{id_distrito}.intValue()>0?"---":$V{cont_CMedidor_P}.toString())]]></textFieldExpression>
+				</textField>
+				<textField isBlankWhenNull="true">
+					<reportElement x="325" y="0" width="70" height="23"/>
+					<textElement textAlignment="Right" verticalAlignment="Middle">
+						<font size="12" isBold="true"/>
+					</textElement>
+					<textFieldExpression class="java.lang.String"><![CDATA[($P{id_distrito}.intValue()>0?"---":$V{cont_SMedidor_P}.toString())]]></textFieldExpression>
+				</textField>
+				<textField isBlankWhenNull="true">
+					<reportElement x="423" y="0" width="91" height="23"/>
+					<textElement textAlignment="Right" verticalAlignment="Middle">
+						<font size="12" isBold="true"/>
+					</textElement>
+					<textFieldExpression class="java.lang.String"><![CDATA[($P{id_distrito}.intValue()>0?"---":$V{cont_TotalProvincia_P}.toString())]]></textFieldExpression>
+				</textField>
+			</band>
+		</groupFooter>
+	</group>
+	<group name="distrito" isStartNewPage="true">
+		<groupExpression><![CDATA[$F{distrito}]]></groupExpression>
+		<groupHeader>
+			<band height="13">
+				<printWhenExpression><![CDATA[$F{distrito}!=null]]></printWhenExpression>
+				<textField isBlankWhenNull="false">
+					<reportElement mode="Opaque" x="10" y="0" width="546" height="13" backcolor="#B4B4B4"/>
+					<box leftPadding="2">
+						<topPen lineWidth="1.0"/>
+						<leftPen lineWidth="1.0"/>
+						<bottomPen lineWidth="1.0"/>
+						<rightPen lineWidth="1.0"/>
+					</box>
+					<textElement verticalAlignment="Middle">
+						<font size="10" isBold="true"/>
+					</textElement>
+					<textFieldExpression class="java.lang.String"><![CDATA["    DISTRITO : "+(($F{distrito}==null)?"":$F{distrito})]]></textFieldExpression>
+				</textField>
+			</band>
+		</groupHeader>
+		<groupFooter>
+			<band height="20">
+				<printWhenExpression><![CDATA[$P{id_sector}.intValue()<1]]></printWhenExpression>
+				<textField isBlankWhenNull="true">
+					<reportElement mode="Opaque" x="10" y="-1" width="546" height="20" backcolor="#B4B4B4">
+						<printWhenExpression><![CDATA[$F{distrito}!=null]]></printWhenExpression>
+					</reportElement>
+					<box topPadding="1" leftPadding="2" bottomPadding="0">
+						<topPen lineWidth="1.0"/>
+						<leftPen lineWidth="1.0"/>
+						<bottomPen lineWidth="1.0"/>
+						<rightPen lineWidth="1.0"/>
+					</box>
+					<textElement textAlignment="Left" verticalAlignment="Middle">
+						<font size="10" isBold="true"/>
+					</textElement>
+					<textFieldExpression class="java.lang.String"><![CDATA["    TOTAL DISTRITO : "+$F{distrito}]]></textFieldExpression>
+				</textField>
+				<textField isBlankWhenNull="true">
+					<reportElement x="226" y="0" width="72" height="20"/>
+					<textElement textAlignment="Right" verticalAlignment="Middle">
+						<font isBold="true"/>
+					</textElement>
+					<textFieldExpression class="java.lang.String"><![CDATA[($P{id_sector}.intValue()>0?"---":$V{cont_CMedidor_D}.toString())]]></textFieldExpression>
+				</textField>
+				<textField isBlankWhenNull="true">
+					<reportElement x="323" y="0" width="72" height="20"/>
+					<textElement textAlignment="Right" verticalAlignment="Middle">
+						<font isBold="true"/>
+					</textElement>
+					<textFieldExpression class="java.lang.String"><![CDATA[($P{id_sector}.intValue()>0?"---":$V{cont_SMedidor_D}.toString())]]></textFieldExpression>
+				</textField>
+				<textField isBlankWhenNull="true">
+					<reportElement x="423" y="0" width="91" height="20"/>
+					<textElement textAlignment="Right" verticalAlignment="Middle">
+						<font isBold="true"/>
+					</textElement>
+					<textFieldExpression class="java.lang.String"><![CDATA[($P{id_sector}.intValue()>0?"---":$V{cont_TotalDistrito_D}.toString())]]></textFieldExpression>
+				</textField>
+			</band>
+		</groupFooter>
+	</group>
+	<group name="id_sector" isReprintHeaderOnEachPage="true">
+		<groupExpression><![CDATA[$F{id_sector}]]></groupExpression>
+		<groupHeader>
+			<band height="33">
+				<printWhenExpression><![CDATA[$F{id_sector}!=null]]></printWhenExpression>
+				<textField isBlankWhenNull="true">
+					<reportElement x="30" y="0" width="150" height="13"/>
+					<textElement verticalAlignment="Bottom">
+						<font size="8" isBold="true"/>
+					</textElement>
+					<textFieldExpression class="java.lang.String"><![CDATA["PROVINCIA : "+(($F{provincia}==null)? "":$F{provincia})]]></textFieldExpression>
+				</textField>
+				<staticText>
+					<reportElement key="staticText" mode="Opaque" x="126" y="19" width="100" height="14" forecolor="#000000" backcolor="#DCDCDC"/>
+					<box>
+						<topPen lineWidth="0.75" lineStyle="Solid" lineColor="#000000"/>
+						<leftPen lineWidth="0.75" lineStyle="Solid" lineColor="#000000"/>
+						<bottomPen lineWidth="0.0" lineColor="#000000"/>
+						<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					</box>
+					<textElement textAlignment="Center" verticalAlignment="Bottom">
+						<font size="9" isBold="true" isItalic="false" pdfFontName="Helvetica"/>
+					</textElement>
+					<text><![CDATA[Diámetro]]></text>
+				</staticText>
+				<staticText>
+					<reportElement key="staticText" mode="Opaque" x="226" y="19" width="97" height="14" forecolor="#000000" backcolor="#DCDCDC"/>
+					<box>
+						<topPen lineWidth="0.75" lineStyle="Solid" lineColor="#000000"/>
+						<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+						<bottomPen lineWidth="0.0" lineColor="#000000"/>
+						<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					</box>
+					<textElement textAlignment="Center" verticalAlignment="Bottom">
+						<font size="9" isBold="true" isItalic="false" pdfFontName="Helvetica"/>
+					</textElement>
+					<text><![CDATA[Con Medidor]]></text>
+				</staticText>
+				<staticText>
+					<reportElement key="staticText" mode="Opaque" x="323" y="19" width="100" height="14" forecolor="#000000" backcolor="#DCDCDC"/>
+					<box>
+						<topPen lineWidth="0.75" lineStyle="Solid" lineColor="#000000"/>
+						<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+						<bottomPen lineWidth="0.0" lineColor="#000000"/>
+						<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					</box>
+					<textElement textAlignment="Center" verticalAlignment="Bottom">
+						<font size="9" isBold="true" isItalic="false" pdfFontName="Helvetica"/>
+					</textElement>
+					<text><![CDATA[Sin Medidor]]></text>
+				</staticText>
+				<staticText>
+					<reportElement key="staticText" mode="Opaque" x="409" y="19" width="132" height="14" forecolor="#000000" backcolor="#DCDCDC"/>
+					<box>
+						<topPen lineWidth="0.75" lineStyle="Solid" lineColor="#000000"/>
+						<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+						<bottomPen lineWidth="0.0" lineColor="#000000"/>
+						<rightPen lineWidth="0.75" lineStyle="Solid" lineColor="#000000"/>
+					</box>
+					<textElement textAlignment="Center" verticalAlignment="Bottom">
+						<font size="9" isBold="true" isItalic="false" pdfFontName="Helvetica"/>
+					</textElement>
+					<text><![CDATA[Total Suministros ]]></text>
+				</staticText>
+				<textField isBlankWhenNull="true">
+					<reportElement x="187" y="0" width="179" height="13"/>
+					<textElement verticalAlignment="Bottom">
+						<font size="8" isBold="true"/>
+					</textElement>
+					<textFieldExpression class="java.lang.String"><![CDATA["DISTRITO : "+(($F{distrito}==null)?"":$F{distrito})]]></textFieldExpression>
+				</textField>
+				<line>
+					<reportElement x="10" y="0" width="1" height="33"/>
+				</line>
+				<line>
+					<reportElement x="555" y="1" width="1" height="32"/>
+				</line>
+				<textField isBlankWhenNull="false">
+					<reportElement x="364" y="0" width="191" height="13"/>
+					<textElement verticalAlignment="Bottom">
+						<font size="8" isBold="true"/>
+					</textElement>
+					<textFieldExpression class="java.lang.String"><![CDATA["SECTOR : "+(($F{id_sector}==null)?"":$F{id_sector}.toString())]]></textFieldExpression>
+				</textField>
+			</band>
+		</groupHeader>
+		<groupFooter>
+			<band height="26">
+				<printWhenExpression><![CDATA[$F{provincia}!=null]]></printWhenExpression>
+				<staticText>
+					<reportElement key="staticText" mode="Opaque" x="226" y="0" width="315" height="11" forecolor="#000000" backcolor="#DCDCDC"/>
+					<box>
+						<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+						<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+						<bottomPen lineWidth="0.75" lineColor="#000000"/>
+						<rightPen lineWidth="0.75" lineStyle="Solid" lineColor="#000000"/>
+					</box>
+					<textElement textAlignment="Right">
+						<font size="9" isBold="true" pdfFontName="Helvetica"/>
+					</textElement>
+					<text><![CDATA[]]></text>
+				</staticText>
+				<textField isBlankWhenNull="true">
+					<reportElement x="323" y="0" width="71" height="11" backcolor="#FFFFFF"/>
+					<textElement textAlignment="Right">
+						<font size="8"/>
+					</textElement>
+					<textFieldExpression class="java.lang.Integer"><![CDATA[$V{cont_SMedidor}]]></textFieldExpression>
+				</textField>
+				<staticText>
+					<reportElement key="staticText" mode="Opaque" x="126" y="0" width="100" height="11" forecolor="#000000" backcolor="#DCDCDC"/>
+					<box>
+						<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+						<leftPen lineWidth="0.75" lineStyle="Solid" lineColor="#000000"/>
+						<bottomPen lineWidth="0.75" lineColor="#000000"/>
+						<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					</box>
+					<textElement textAlignment="Center">
+						<font size="9" isBold="true" pdfFontName="Helvetica"/>
+					</textElement>
+					<text><![CDATA[Total ]]></text>
+				</staticText>
+				<textField isBlankWhenNull="true">
+					<reportElement x="423" y="0" width="94" height="11"/>
+					<box rightPadding="3"/>
+					<textElement textAlignment="Right" verticalAlignment="Top">
+						<font size="8"/>
+					</textElement>
+					<textFieldExpression class="java.lang.Integer"><![CDATA[$V{cont_TotalSector}]]></textFieldExpression>
+				</textField>
+				<textField isBlankWhenNull="true">
+					<reportElement mode="Opaque" x="227" y="0" width="72" height="11" backcolor="#DCDCDC"/>
+					<box rightPadding="1">
+						<bottomPen lineWidth="0.75"/>
+					</box>
+					<textElement textAlignment="Right">
+						<font size="8"/>
+					</textElement>
+					<textFieldExpression class="java.lang.Integer"><![CDATA[$V{cont_CMedidor}]]></textFieldExpression>
+				</textField>
+				<line>
+					<reportElement x="9" y="25" width="546" height="1"/>
+				</line>
+				<line>
+					<reportElement x="10" y="0" width="1" height="25"/>
+				</line>
+				<line>
+					<reportElement x="555" y="0" width="1" height="26"/>
+				</line>
+			</band>
+		</groupFooter>
+	</group>
+	<background>
+		<band splitType="Stretch"/>
+	</background>
+	<title>
+		<band height="109" splitType="Stretch">
+			<staticText>
+				<reportElement key="staticText-1" x="0" y="0" width="555" height="21" forecolor="#000000" backcolor="#FFFFFF"/>
+				<box leftPadding="0">
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="13" isBold="true" pdfFontName="Helvetica"/>
+				</textElement>
+				<text><![CDATA[REPORTE RESUMEN CONEXIONES DE AGUA POR DIÁMETRO]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="11" y="89" width="100" height="20"/>
+				<textElement/>
+				<text><![CDATA[Mes de Referencia :]]></text>
+			</staticText>
+			<textField pattern="MMMMM-yyyy" isBlankWhenNull="false">
+				<reportElement key="textField-1" x="111" y="89" width="136" height="19" forecolor="#000000" backcolor="#FFFFFF"/>
+				<box leftPadding="3">
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Left">
+					<font size="10"/>
+				</textElement>
+				<textFieldExpression class="java.util.Date"><![CDATA[new Date()]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="126" y="25" width="280" height="26"/>
+				<textElement textAlignment="Center">
+					<font size="10" isBold="true"/>
+				</textElement>
+				<textFieldExpression class="java.lang.String"><![CDATA[(!$P{id_tipo_suministro}.equals("-1")?" \nTIPO SUMINISTRO : "+($P{id_tipo_suministro}.equals("1")?"UNIFAMILIAR":$P{id_tipo_suministro}.equals("2")?"MULT.PRINCIPAL":$P{id_tipo_suministro}.equals("3")?"AREA COMUN":"MULT.SECUNDARIA"):"")]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement mode="Opaque" x="111" y="67" width="385" height="14" isPrintWhenDetailOverflows="true" forecolor="#FF0000" backcolor="#FFFFFF">
+					<printWhenExpression><![CDATA[$F{provincia}==null]]></printWhenExpression>
+				</reportElement>
+				<textElement textAlignment="Center">
+					<font isBold="true"/>
+				</textElement>
+				<textFieldExpression class="java.lang.String"><![CDATA["SU BUSQUEDA NO DEVUELVE RESULTADOS"]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="406" y="39" width="36" height="12"/>
+				<textElement/>
+				<text><![CDATA[Fecha:]]></text>
+			</staticText>
+			<textField pattern="dd/MM/yyyy h.mm a" isBlankWhenNull="true">
+				<reportElement x="442" y="39" width="113" height="12"/>
+				<textElement/>
+				<textFieldExpression class="java.util.Date"><![CDATA[new java.util.Date()]]></textFieldExpression>
+			</textField>
+			<image>
+				<reportElement key="image-1" x="0" y="0" width="80" height="51"/>
+				<imageExpression class="java.lang.String"><![CDATA[$P{SUBREPORT_DIR}+"logoeps.jpg"]]></imageExpression>
+			</image>
+			<staticText>
+				<reportElement key="staticText-3" x="0" y="65" width="70" height="11"/>
+				<box>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Center">
+					<font size="6"/>
+				</textElement>
+				<text><![CDATA[RUC : 20102762925]]></text>
+			</staticText>
+			<subreport>
+				<reportElement x="0" y="50" width="100" height="15"/>
+				<subreportParameter name="id_provincia">
+					<subreportParameterExpression><![CDATA[$P{id_provincia}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="id_distrito">
+					<subreportParameterExpression><![CDATA[$P{id_distrito}]]></subreportParameterExpression>
+				</subreportParameter>
+				<connectionExpression><![CDATA[$P{REPORT_CONNECTION}]]></connectionExpression>
+				<subreportExpression class="java.lang.String"><![CDATA[$P{SUBREPORT_DIR} + "rep_getNombreEmpresa.jasper"]]></subreportExpression>
+			</subreport>
+			<textField isBlankWhenNull="true">
+				<reportElement x="298" y="51" width="134" height="11"/>
+				<textElement verticalAlignment="Middle">
+					<font size="8" isBold="true"/>
+				</textElement>
+				<textFieldExpression class="java.lang.String"><![CDATA[($P{id_situacion_conexion}.equals("-1") ? "TODOS" :
+    ($P{id_situacion_conexion}.equals("1") ? "ACTIVA" :
+        ( $P{id_situacion_conexion}.equals("2") ? "CORTADA" :
+            ( $P{id_situacion_conexion}.equals("3") ? "CLAUSURADA" :
+                ( $P{id_situacion_conexion}.equals("4") ? "LEVANTADA" :
+                    ($P{id_situacion_conexion}.equals("5") ? "NOTIFICADA" : ""
+                    )
+                )
+            )
+        )
+    )
+)]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="152" y="51" width="146" height="11"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8" isBold="true"/>
+				</textElement>
+				<text><![CDATA[SITUACION DE LA CONEXIÓN :]]></text>
+			</staticText>
+		</band>
+	</title>
+	<pageHeader>
+		<band splitType="Stretch"/>
+	</pageHeader>
+	<columnHeader>
+		<band splitType="Stretch"/>
+	</columnHeader>
+	<detail>
+		<band height="10" splitType="Stretch">
+			<printWhenExpression><![CDATA[$F{provincia}!=null]]></printWhenExpression>
+			<textField isBlankWhenNull="true">
+				<reportElement x="226" y="0" width="72" height="10"/>
+				<textElement textAlignment="Right">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression class="java.lang.Integer"><![CDATA[$F{con_medidor}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="323" y="0" width="71" height="10"/>
+				<textElement textAlignment="Right">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression class="java.lang.Integer"><![CDATA[$F{sin_medidor}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="423" y="0" width="91" height="10"/>
+				<textElement textAlignment="Right">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression class="java.lang.Integer"><![CDATA[$F{con_medidor}+$F{sin_medidor}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="517" y="0" width="24" height="10"/>
+				<box>
+					<rightPen lineWidth="0.75"/>
+				</box>
+				<textElement>
+					<font size="7"/>
+				</textElement>
+				<text><![CDATA[]]></text>
+			</staticText>
+			<textField isBlankWhenNull="true">
+				<reportElement x="126" y="0" width="100" height="10"/>
+				<box>
+					<leftPen lineWidth="0.75"/>
+				</box>
+				<textElement textAlignment="Center">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression class="java.lang.String"><![CDATA[$F{diametro}]]></textFieldExpression>
+			</textField>
+			<line>
+				<reportElement x="10" y="0" width="1" height="10"/>
+			</line>
+			<line>
+				<reportElement x="555" y="0" width="1" height="10"/>
+			</line>
+		</band>
+	</detail>
+	<columnFooter>
+		<band splitType="Stretch"/>
+	</columnFooter>
+	<pageFooter>
+		<band height="19" splitType="Stretch">
+			<textField evaluationTime="Report" pattern="" isBlankWhenNull="true">
+				<reportElement key="textField-17" x="283" y="0" width="273" height="19" forecolor="#000000" backcolor="#FFFFFF"/>
+				<box>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression class="java.lang.String"><![CDATA[" " + $V{PAGE_NUMBER}]]></textFieldExpression>
+			</textField>
+			<textField pattern="" isBlankWhenNull="true">
+				<reportElement key="textField-16" x="0" y="0" width="283" height="19" forecolor="#000000" backcolor="#FFFFFF"/>
+				<box>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression class="java.lang.String"><![CDATA["Página " + $V{PAGE_NUMBER} + " de"]]></textFieldExpression>
+			</textField>
+		</band>
+	</pageFooter>
+</jasperReport>

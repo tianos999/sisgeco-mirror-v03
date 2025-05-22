@@ -1,0 +1,248 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="report name" pageWidth="595" pageHeight="842" whenNoDataType="AllSectionsNoDetail" columnWidth="555" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20">
+	<property name="ireport.zoom" value="1.6105100000000048"/>
+	<property name="ireport.x" value="0"/>
+	<property name="ireport.y" value="0"/>
+	<background>
+		<band splitType="Stretch"/>
+	</background>
+	<title>
+		<band height="798" splitType="Stretch">
+			<rectangle>
+				<reportElement x="189" y="37" width="189" height="760"/>
+			</rectangle>
+			<rectangle>
+				<reportElement x="0" y="37" width="189" height="760"/>
+			</rectangle>
+			<rectangle>
+				<reportElement x="378" y="37" width="177" height="760"/>
+			</rectangle>
+			<staticText>
+				<reportElement x="189" y="0" width="189" height="37"/>
+				<box>
+					<topPen lineWidth="1.0"/>
+					<leftPen lineWidth="1.0"/>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="1.0"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[Comerciales
+No Relativos a la Facturación (CNRF)]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="378" y="0" width="177" height="37"/>
+				<box>
+					<topPen lineWidth="1.0"/>
+					<leftPen lineWidth="1.0"/>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="1.0"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[Operacionales
+]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="2" y="37" width="180" height="760"/>
+				<box>
+					<topPen lineWidth="0.0"/>
+					<leftPen lineWidth="0.0"/>
+					<bottomPen lineWidth="0.0"/>
+					<rightPen lineWidth="0.0"/>
+				</box>
+				<textElement textAlignment="Justified" lineSpacing="Single" markup="styled">
+					<font size="9" isBold="false"/>
+				</textElement>
+				<textFieldExpression class="java.lang.String"><![CDATA["<style isBold=\"true\">A. Problemas en el régimen de facturación y el nivel de consumo </style>"+
+"\n1. Consumo medido: el usuario considera "+
+"que (i) el régimen de facturación no es "+
+"aplicable, o (ii) ha efectuado un consumo "+
+"menor al volumen registrado por el "+
+"medidor. "+
+"\n2. Consumo Promedio: el usuario "+
+"considera que (i) el régimen de "+
+"facturación no es aplicable o (ii) el monto "+
+"facturado está mal calculado. "+
+"\n3. Asignación de Consumo: el usuario "+
+"considera que (i) el régimen de "+
+"facturación no es aplicable, (ii) el volumen "+
+"facturado está por encima del valor que "+
+"corresponde según las normas y la "+
+"estructura tarifaria vigente, o (iii) el"+
+"volumen facturado es mayor por "+
+"considerarse un número mayor de "+
+"unidades de uso al que corresponde. "+
+"\n4.Consumo no facturado oportunamente: "+
+"el usuario considera que no corresponde "+
+"el cobro de consumos que la EPS no "+
+"facturó en su oportunidad. "+
+"\n5. Consumo no realizado por servicio "+
+"cerrado: el usuario considera que se le ha "+
+"facturado un servicio que la EPS no le ha"+
+"brindado, ya sea porque no tiene "+
+"conexión o porque ésta se encuentra "+
+"cerrada. "+
+"\n6. Consumo atribuible a usuario anterior "+
+"del suministro: el usuario considera que "+
+"no le corresponde asumir el pago de "+
+"determinados meses de facturación. "+
+"7. Consumo atribuible a otro suministro "+
+"(confusión o cruce de suministros). "+
+"8. Refacturación: el usuario ha efectuado "+
+"el pago del servicio, sin embargo, la EPS "+
+"se lo cobra nuevamente."+
+"\n\n"+
+"<style isBold=\"true\">B. Problemas en la tarifa aplicada al usuario</style>"+
+"\nTipo de Tarifa: el usuario considera que "+
+"la categoría tarifaria en la cual se le ha "+
+"incluido no le corresponde. "+
+""+
+"\n\n"+
+"<style isBold=\"true\">C. Problemas en otros conceptos facturados al usuario</style>"+
+"\n1.Conceptos emitidos:el usuario considera"+
+"la existencia de cargos o conceptos que"+
+"no debían ser facturados, tales como el"+
+"servicio de alcantarillado, servicios "+
+"colaterales, etc."+
+"\n2. Número de unidades de uso mayor al "+
+"que corresponde."+
+""]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="193" y="37" width="181" height="760"/>
+				<box>
+					<topPen lineWidth="0.0"/>
+					<leftPen lineWidth="0.0"/>
+					<bottomPen lineWidth="0.0"/>
+					<rightPen lineWidth="0.0"/>
+				</box>
+				<textElement markup="styled">
+					<font size="9" isBold="false"/>
+				</textElement>
+				<textFieldExpression class="java.lang.String"><![CDATA["<style isBold=\"true\">A. Problemas relativos al acceso al servicio</style>"+
+"\n1. La instalación de conexión domiciliaria "+
+"no se ha realizado en el plazo establecido "+
+"\n2. Desacuerdo con informe negativo de "+
+"factibilidad del servicio. "+
+"\n3. No se admite a trámite la solicitud "+
+"\n4. El servicio prestado no responde a las "+
+"condiciones contenidas en el estudio de "+
+"factibilidad, el cual forma parte integrante del "+
+"contrato de prestación de servicios "+
+"\n5. No se suscribe contrato de prestación de "+
+"servicios "+
+"\n6. Otros problemas relativos al contrato "+
+"\n7. EPS no emite informe de factibilidad dentro "+
+"del plazo "+
+"\n\n"+
+"<style isBold=\"true\">B. Problemas relativos a la micromedición: </style>"+
+"\n1. El reclamante adquiere un medidor de acuerdo "+
+"con lo dispuesto en el Reglamento de Calidad de "+
+"los Servicios de Saneamiento, solicita a la EPS "+
+"su instalación en su conexión domiciliaria, "+
+"habiendo realizado el pago del servicio colateral "+
+"correspondiente a la instalación de la conexión, "+
+"y la EPS no realiza la instalación en el plazo "+
+"establecido. "+
+"\n2.La reinstalación del medidor no se ha realizado "+
+"en el plazo establecido. "+
+"\n3. El medidor ha sido retirado sin previa "+
+"comunicación al usuario "+
+"\n4. El medidor ha sido retirado por razones "+
+"distintas a su mantenimiento, contrastación o "+
+"reposición "+
+"\n5. EPS instala medidor sin aferición inicial o sin "+
+"entregar al usuario el resultado de la aferición "+
+"inicial."+
+"\n\n"+
+"<style isBold=\"true\">C. Problemas relativos a cortes indebidos: </style>"+
+"\n1. El corte o la suspensión del servicio han sido "+
+"realizados sin causa justificada."+
+"\n2. La rehabilitación de un servicio cerrado no se "+
+"ha realizado en el plazo establecido, a pesar de "+
+"cesar la causa del cierre."+
+"\n\n"+
+"<style isBold=\"true\">D. Falta de entrega de recibo</style>"+
+"\n\n"+
+"<style isBold=\"true\">E. Problemas relativos a la información:</style>"+
+"No entregar al usuario la información que de "+
+"manera obligatoria establece la SUNASS."]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="382" y="37" width="168" height="760"/>
+				<box>
+					<topPen lineWidth="0.0"/>
+					<leftPen lineWidth="0.0"/>
+					<bottomPen lineWidth="0.0"/>
+					<rightPen lineWidth="0.0"/>
+				</box>
+				<textElement textAlignment="Justified" markup="styled">
+					<font size="9" isBold="false"/>
+				</textElement>
+				<textFieldExpression class="java.lang.String"><![CDATA["<style isBold=\"true\">A. Filtraciones:</style>"+
+"Filtración de agua externas hacia el predio "+
+"\n\n"+
+"<style isBold=\"true\">B. Problemas en el servicio de agua potable:</style>"+
+"\n1. Fugas en conexión domiciliaria (definición en "+
+"Reglamento de la Calidad de la Prestación de los "+
+"Servicios de Saneamiento)"+
+"\n2. Negativa de la EPS a realizar mantenimiento "+
+"por deterioro o daño de caja de medidor o de "+
+"conexión domiciliaria "+
+"\n3. Negativa de la EPS a realizar la reubicación "+
+"de la conexión domiciliaria que cuenta con "+
+"estudio de factibilidad favorable "+
+"\n4. Negativa de la EPS a realizar ampliación de "+
+"diámetro que cuenta con estudio de factibilidad "+
+"positivo "+
+"\n\n"+
+"<style isBold=\"true\">C. Problemas en el servicio de alcantarillado</style>"+
+"\n1. Atoro en conexión de alcantarillado "+
+"\n2. Negativa de la EPS a realizar mantenimiento "+
+"por deterioro o daño de caja de registro o de "+
+"conexión domiciliaria "+
+"\n3. Negativa de la EPS a realizar ampliación de "+
+"diámetro que cuenta con estudio de factibilidad "+
+"positivo "+
+"\n4. Negativa de la EPS a realizar la reubicación "+
+"de la conexión domiciliaria que cuenta con "+
+"estudio de factibilidad favorable "]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="0" y="0" width="189" height="37"/>
+				<box>
+					<topPen lineWidth="1.0"/>
+					<leftPen lineWidth="1.0"/>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="1.0"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[Comerciales 
+Relativos a la Facturación (CRF)]]></text>
+			</staticText>
+		</band>
+	</title>
+	<pageHeader>
+		<band splitType="Stretch"/>
+	</pageHeader>
+	<columnHeader>
+		<band splitType="Stretch"/>
+	</columnHeader>
+	<detail>
+		<band splitType="Stretch"/>
+	</detail>
+	<columnFooter>
+		<band splitType="Stretch"/>
+	</columnFooter>
+	<pageFooter>
+		<band splitType="Stretch"/>
+	</pageFooter>
+	<summary>
+		<band splitType="Stretch"/>
+	</summary>
+</jasperReport>

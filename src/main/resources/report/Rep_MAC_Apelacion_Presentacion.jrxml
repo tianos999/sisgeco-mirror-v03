@@ -1,0 +1,162 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="report name" pageWidth="595" pageHeight="842" whenNoDataType="AllSectionsNoDetail" columnWidth="595" leftMargin="0" rightMargin="0" topMargin="0" bottomMargin="0" uuid="87a25cd2-3b0f-4935-a6a2-2bd2da25010d">
+	<property name="ireport.zoom" value="1.1000000000000005"/>
+	<property name="ireport.x" value="0"/>
+	<property name="ireport.y" value="0"/>
+	<parameter name="SUBREPORT_DIR" class="java.lang.String"/>
+	<parameter name="v_id_corr_recurso_apelacion" class="java.lang.Long">
+		<defaultValueExpression><![CDATA[new Long(4)]]></defaultValueExpression>
+	</parameter>
+	<parameter name="duplicado" class="java.lang.Boolean"/>
+	<queryString>
+		<![CDATA[select * from sp_mac_rep_recurso_apelacion($P{v_id_corr_recurso_apelacion})]]>
+	</queryString>
+	<field name="id_corr_recurso_apelacion" class="java.lang.Long"/>
+	<field name="id_corr_reclamo" class="java.lang.Long"/>
+	<field name="tb_reclamo_resolucion" class="java.lang.Long"/>
+	<field name="num_inscripcion" class="java.lang.Long"/>
+	<field name="fecha_notificacion" class="java.sql.Date"/>
+	<field name="fecha_maxima_notificacion_resolucion" class="java.sql.Date"/>
+	<field name="fundamento" class="java.lang.String"/>
+	<field name="id_tipo_documento_t" class="java.lang.String"/>
+	<field name="id_cliente" class="java.lang.String"/>
+	<field name="nombres" class="java.lang.String"/>
+	<field name="ap_paterno" class="java.lang.String"/>
+	<field name="ap_materno" class="java.lang.String"/>
+	<field name="razon_social" class="java.lang.String"/>
+	<field name="telefono_cliente" class="java.lang.String"/>
+	<field name="email_cliente" class="java.lang.String"/>
+	<field name="pruebas" class="java.lang.String"/>
+	<field name="abreviatura_sunass" class="java.lang.String"/>
+	<field name="descripcion_doc" class="java.lang.String"/>
+	<field name="v_anio_reclamo" class="java.lang.String"/>
+	<field name="v_id_provincia" class="java.lang.Integer"/>
+	<field name="v_desc_provincia" class="java.lang.String"/>
+	<field name="fecha_apelacion" class="java.lang.String"/>
+	<field name="fecha_apelacion_para_oficio" class="java.sql.Date"/>
+	<field name="usuario_registro" class="java.lang.String"/>
+	<background>
+		<band splitType="Stretch"/>
+	</background>
+	<title>
+		<band height="230" splitType="Stretch">
+			<subreport>
+				<reportElement x="0" y="0" width="595" height="73" uuid="a6614adc-5c65-4239-97cc-bed2f66321f4"/>
+				<subreportParameter name="abreviatura_sunass">
+					<subreportParameterExpression><![CDATA[$F{abreviatura_sunass}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="pruebas">
+					<subreportParameterExpression><![CDATA[$F{pruebas}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="email_cliente">
+					<subreportParameterExpression><![CDATA[$F{email_cliente}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="tb_reclamo_resolucion">
+					<subreportParameterExpression><![CDATA[$F{tb_reclamo_resolucion}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="id_cliente">
+					<subreportParameterExpression><![CDATA[$F{id_cliente}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="usuario_registro">
+					<subreportParameterExpression><![CDATA[$F{usuario_registro}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="num_inscripcion">
+					<subreportParameterExpression><![CDATA[$F{num_inscripcion}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="duplicado">
+					<subreportParameterExpression><![CDATA[$P{duplicado}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="v_id_corr_recurso_apelacion">
+					<subreportParameterExpression><![CDATA[$F{id_corr_recurso_apelacion}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="ap_paterno">
+					<subreportParameterExpression><![CDATA[$F{ap_paterno}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="fecha_maxima_notificacion_resolucion">
+					<subreportParameterExpression><![CDATA[$F{fecha_maxima_notificacion_resolucion}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="fecha_apelacion">
+					<subreportParameterExpression><![CDATA[$F{fecha_apelacion}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="SUBREPORT_DIR">
+					<subreportParameterExpression><![CDATA[$P{SUBREPORT_DIR}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="razon_social">
+					<subreportParameterExpression><![CDATA[$F{razon_social}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="v_anio_reclamo">
+					<subreportParameterExpression><![CDATA[$F{v_anio_reclamo}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="ap_materno">
+					<subreportParameterExpression><![CDATA[$F{ap_materno}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="nombres">
+					<subreportParameterExpression><![CDATA[$F{nombres}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="fecha_notificacion">
+					<subreportParameterExpression><![CDATA[$F{fecha_notificacion}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="id_tipo_documento_t">
+					<subreportParameterExpression><![CDATA[$F{id_tipo_documento_t}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="descripcion_doc">
+					<subreportParameterExpression><![CDATA[$F{descripcion_doc}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="id_corr_reclamo">
+					<subreportParameterExpression><![CDATA[$F{id_corr_reclamo}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="fundamento">
+					<subreportParameterExpression><![CDATA[$F{fundamento}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="telefono_cliente">
+					<subreportParameterExpression><![CDATA[$F{telefono_cliente}]]></subreportParameterExpression>
+				</subreportParameter>
+				<connectionExpression><![CDATA[$P{REPORT_CONNECTION}]]></connectionExpression>
+				<subreportExpression><![CDATA[$P{SUBREPORT_DIR}+"Rep_Mac_Recurso_Apelacion.jasper"]]></subreportExpression>
+			</subreport>
+			<subreport>
+				<reportElement x="0" y="73" width="595" height="67" uuid="97592ab6-bc69-4408-af3f-bd7775434839"/>
+				<subreportParameter name="v_id_corr_reclamo">
+					<subreportParameterExpression><![CDATA[$F{id_corr_reclamo}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="SUBREPORT_DIR">
+					<subreportParameterExpression><![CDATA[$P{SUBREPORT_DIR}]]></subreportParameterExpression>
+				</subreportParameter>
+				<connectionExpression><![CDATA[$P{REPORT_CONNECTION}]]></connectionExpression>
+				<subreportExpression><![CDATA[$P{SUBREPORT_DIR}+"Rep_Resumen_Recurso_Apelacion.jasper"]]></subreportExpression>
+			</subreport>
+			<subreport>
+				<reportElement x="0" y="140" width="595" height="90" uuid="eb52581b-5981-43bf-8130-db243adaf3dd"/>
+				<subreportParameter name="v_fecha_recurso">
+					<subreportParameterExpression><![CDATA[$F{fecha_apelacion_para_oficio}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="v_nombres">
+					<subreportParameterExpression><![CDATA[$F{nombres}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="SUBREPORT_DIR">
+					<subreportParameterExpression><![CDATA[$P{SUBREPORT_DIR}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="v_desc_provincia">
+					<subreportParameterExpression><![CDATA[$F{v_desc_provincia}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="v_ap_paterno">
+					<subreportParameterExpression><![CDATA[$F{ap_paterno}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="v_num_inscripcion">
+					<subreportParameterExpression><![CDATA[$F{num_inscripcion}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="v_id_corr_apelacion">
+					<subreportParameterExpression><![CDATA[$F{id_corr_recurso_apelacion}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="v_ap_materno">
+					<subreportParameterExpression><![CDATA[$F{ap_materno}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="v_id_provincia">
+					<subreportParameterExpression><![CDATA[$F{v_id_provincia}]]></subreportParameterExpression>
+				</subreportParameter>
+				<connectionExpression><![CDATA[$P{REPORT_CONNECTION}]]></connectionExpression>
+				<subreportExpression><![CDATA[$P{SUBREPORT_DIR}+"Rep_Mac_OficioRemisionExpSunass.jasper"]]></subreportExpression>
+			</subreport>
+		</band>
+	</title>
+</jasperReport>

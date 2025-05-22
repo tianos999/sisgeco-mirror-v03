@@ -1,0 +1,1272 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="report name" pageWidth="3000" pageHeight="842" whenNoDataType="AllSectionsNoDetail" columnWidth="2960" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="260bdae4-7519-4335-805c-875bce1e90f4">
+	<property name="ireport.zoom" value="1.1000000000000034"/>
+	<property name="ireport.x" value="2344"/>
+	<property name="ireport.y" value="0"/>
+	<parameter name="SUBREPORT_DIR" class="java.lang.String"/>
+	<parameter name="flagExcel" class="java.lang.Boolean"/>
+	<parameter name="idProvincia" class="java.lang.Integer"/>
+	<parameter name="idDistrito" class="java.lang.Integer"/>
+	<parameter name="idProyectoOtass" class="java.lang.Long"/>
+	<queryString>
+		<![CDATA[select*from sp_ota_estadisticos_estado_situacional_financiero_2($P{idProvincia},$P{idDistrito},$P{idProyectoOtass});]]>
+	</queryString>
+	<field name="idProyectoOtass" class="java.lang.Long"/>
+	<field name="nombreProyectoOtass" class="java.lang.String"/>
+	<field name="descripcion" class="java.lang.String"/>
+	<field name="metaFisicaProgramada" class="java.lang.Integer"/>
+	<field name="metaFisicaEjecutada" class="java.lang.Integer"/>
+	<field name="metaFinancieraProgramada" class="java.math.BigDecimal"/>
+	<field name="metaFinancieraTransferida" class="java.math.BigDecimal"/>
+	<field name="saldo" class="java.math.BigDecimal"/>
+	<field name="metaFinancieraProgramadaSeptiembre" class="java.math.BigDecimal"/>
+	<field name="metaFinancieraEjecutadaSeptiembre" class="java.math.BigDecimal"/>
+	<field name="porcentajeAvanceSeptiembre" class="java.math.BigDecimal"/>
+	<field name="avanceAcumuladoSeptiembre" class="java.math.BigDecimal"/>
+	<field name="porcentajeAvanceAcumuladoSeptiembre" class="java.math.BigDecimal"/>
+	<field name="metaFinancieraProgramadaOctubre" class="java.math.BigDecimal"/>
+	<field name="metaFinancieraEjecutadaOctubre" class="java.math.BigDecimal"/>
+	<field name="porcentajeAvanceOctubre" class="java.math.BigDecimal"/>
+	<field name="avanceAcumuladoOctubre" class="java.math.BigDecimal"/>
+	<field name="porcentajeAvanceAcumuladoOctubre" class="java.math.BigDecimal"/>
+	<field name="metaFinancieraProgramadaNoviembre" class="java.math.BigDecimal"/>
+	<field name="metaFinancieraEjecutadaNoviembre" class="java.math.BigDecimal"/>
+	<field name="porcentajeAvanceNoviembre" class="java.math.BigDecimal"/>
+	<field name="avanceAcumuladoNoviembre" class="java.math.BigDecimal"/>
+	<field name="porcentajeAvanceAcumuladoNoviembre" class="java.math.BigDecimal"/>
+	<field name="metaFinancieraProgramadaDiciembre" class="java.math.BigDecimal"/>
+	<field name="metaFinancieraEjecutadaDiciembre" class="java.math.BigDecimal"/>
+	<field name="porcentajeAvanceDiciembre" class="java.math.BigDecimal"/>
+	<field name="avanceAcumuladoDiciembre" class="java.math.BigDecimal"/>
+	<field name="porcentajeAvanceAcumuladoDiciembre" class="java.math.BigDecimal"/>
+	<field name="totalFinancieroEjecutado" class="java.math.BigDecimal"/>
+	<field name="totalPorcentajeAvanceFinancieroEjecutado" class="java.math.BigDecimal"/>
+	<variable name="metaFinancieraProgramada_1" class="java.math.BigDecimal" calculation="Sum">
+		<variableExpression><![CDATA[$F{metaFinancieraProgramada}]]></variableExpression>
+	</variable>
+	<variable name="metaFinancieraTransferida_1" class="java.math.BigDecimal" calculation="Sum">
+		<variableExpression><![CDATA[$F{metaFinancieraTransferida}]]></variableExpression>
+	</variable>
+	<variable name="saldo_1" class="java.math.BigDecimal" calculation="Sum">
+		<variableExpression><![CDATA[$F{saldo}]]></variableExpression>
+	</variable>
+	<variable name="metaFinancieraProgramadaSeptiembre_1" class="java.math.BigDecimal" calculation="Sum">
+		<variableExpression><![CDATA[$F{metaFinancieraProgramadaSeptiembre}]]></variableExpression>
+	</variable>
+	<variable name="metaFinancieraEjecutadaSeptiembre_1" class="java.math.BigDecimal" calculation="Sum">
+		<variableExpression><![CDATA[$F{metaFinancieraEjecutadaSeptiembre}]]></variableExpression>
+	</variable>
+	<variable name="porcentajeAvanceSeptiembre_1" class="java.lang.Integer" calculation="Count">
+		<variableExpression><![CDATA[$F{porcentajeAvanceSeptiembre}]]></variableExpression>
+	</variable>
+	<variable name="porcentajeAvanceSeptiembre_2" class="java.lang.Integer" calculation="Count">
+		<variableExpression><![CDATA[$F{porcentajeAvanceSeptiembre}]]></variableExpression>
+	</variable>
+	<variable name="porcentajeAvanceSeptiembre_3" class="java.math.BigDecimal" calculation="Sum">
+		<variableExpression><![CDATA[$F{porcentajeAvanceSeptiembre}]]></variableExpression>
+	</variable>
+	<variable name="avanceAcumuladoSeptiembre_1" class="java.math.BigDecimal" calculation="Sum">
+		<variableExpression><![CDATA[$F{avanceAcumuladoSeptiembre}]]></variableExpression>
+	</variable>
+	<variable name="porcentajeAvanceAcumuladoSeptiembre_1" class="java.lang.Integer" calculation="Count">
+		<variableExpression><![CDATA[$F{porcentajeAvanceAcumuladoSeptiembre}]]></variableExpression>
+	</variable>
+	<variable name="porcentajeAvanceAcumuladoSeptiembre_2" class="java.math.BigDecimal" calculation="Sum">
+		<variableExpression><![CDATA[$F{porcentajeAvanceAcumuladoSeptiembre}]]></variableExpression>
+	</variable>
+	<variable name="metaFinancieraProgramadaOctubre_1" class="java.math.BigDecimal" calculation="Sum">
+		<variableExpression><![CDATA[$F{metaFinancieraProgramadaOctubre}]]></variableExpression>
+	</variable>
+	<variable name="metaFinancieraEjecutadaOctubre_1" class="java.math.BigDecimal" calculation="Sum">
+		<variableExpression><![CDATA[$F{metaFinancieraEjecutadaOctubre}]]></variableExpression>
+	</variable>
+	<variable name="porcentajeAvanceOctubre_0" class="java.math.BigDecimal">
+		<variableExpression><![CDATA[$V{metaFinancieraEjecutadaOctubre_1}.divide($V{metaFinancieraTransferida_1}, new MathContext(100))]]></variableExpression>
+	</variable>
+	<variable name="porcentajeAvanceOctubre_1" class="java.lang.Integer" calculation="Count">
+		<variableExpression><![CDATA[$F{porcentajeAvanceOctubre}]]></variableExpression>
+	</variable>
+	<variable name="porcentajeAvanceOctubre_2" class="java.math.BigDecimal" calculation="Sum">
+		<variableExpression><![CDATA[$F{porcentajeAvanceOctubre}]]></variableExpression>
+	</variable>
+	<variable name="avanceAcumuladoOctubre_1" class="java.math.BigDecimal" calculation="Sum">
+		<variableExpression><![CDATA[$F{avanceAcumuladoOctubre}]]></variableExpression>
+	</variable>
+	<variable name="avanceAcumuladoOctubre_2" class="java.math.BigDecimal" calculation="Sum">
+		<variableExpression><![CDATA[$F{avanceAcumuladoOctubre}]]></variableExpression>
+	</variable>
+	<variable name="avanceAcumuladoOctubre_3" class="java.math.BigDecimal" calculation="Sum">
+		<variableExpression><![CDATA[$F{avanceAcumuladoOctubre}]]></variableExpression>
+	</variable>
+	<variable name="porcentajeAvanceAcumuladoOctubre_0" class="java.math.BigDecimal">
+		<variableExpression><![CDATA[$V{avanceAcumuladoOctubre_1}.divide($V{metaFinancieraTransferida_1}, new MathContext(100))]]></variableExpression>
+	</variable>
+	<variable name="porcentajeAvanceAcumuladoOctubre_1" class="java.lang.Integer" calculation="Count">
+		<variableExpression><![CDATA[$F{porcentajeAvanceAcumuladoOctubre}]]></variableExpression>
+	</variable>
+	<variable name="porcentajeAvanceAcumuladoOctubre_2" class="java.math.BigDecimal" calculation="Sum">
+		<variableExpression><![CDATA[$F{porcentajeAvanceAcumuladoOctubre}]]></variableExpression>
+	</variable>
+	<variable name="metaFinancieraProgramadaNoviembre_1" class="java.math.BigDecimal" calculation="Sum">
+		<variableExpression><![CDATA[$F{metaFinancieraProgramadaNoviembre}]]></variableExpression>
+	</variable>
+	<variable name="metaFinancieraEjecutadaNoviembre_1" class="java.math.BigDecimal" calculation="Sum">
+		<variableExpression><![CDATA[$F{metaFinancieraEjecutadaNoviembre}]]></variableExpression>
+	</variable>
+	<variable name="porcentajeAvanceNoviembre_0" class="java.math.BigDecimal">
+		<variableExpression><![CDATA[$V{metaFinancieraEjecutadaNoviembre_1}.divide($V{metaFinancieraTransferida_1}, new MathContext(100))]]></variableExpression>
+	</variable>
+	<variable name="porcentajeAvanceNoviembre_1" class="java.math.BigDecimal" calculation="Sum">
+		<variableExpression><![CDATA[$F{porcentajeAvanceNoviembre}]]></variableExpression>
+	</variable>
+	<variable name="avanceAcumuladoNoviembre_1" class="java.math.BigDecimal" calculation="Sum">
+		<variableExpression><![CDATA[$F{avanceAcumuladoNoviembre}]]></variableExpression>
+	</variable>
+	<variable name="porcentajeAvanceAcumuladoNoviembre_0" class="java.math.BigDecimal">
+		<variableExpression><![CDATA[$V{avanceAcumuladoNoviembre_1}.divide($V{metaFinancieraTransferida_1}, new MathContext(100))]]></variableExpression>
+	</variable>
+	<variable name="porcentajeAvanceAcumuladoNoviembre_1" class="java.lang.Integer" calculation="Count">
+		<variableExpression><![CDATA[$F{porcentajeAvanceAcumuladoNoviembre}]]></variableExpression>
+	</variable>
+	<variable name="porcentajeAvanceAcumuladoNoviembre_2" class="java.math.BigDecimal" calculation="Sum">
+		<variableExpression><![CDATA[$F{porcentajeAvanceAcumuladoNoviembre}]]></variableExpression>
+	</variable>
+	<variable name="metaFinancieraProgramadaDiciembre_1" class="java.math.BigDecimal" calculation="Sum">
+		<variableExpression><![CDATA[$F{metaFinancieraProgramadaDiciembre}]]></variableExpression>
+	</variable>
+	<variable name="metaFinancieraEjecutadaDiciembre_1" class="java.math.BigDecimal" calculation="Sum">
+		<variableExpression><![CDATA[$F{metaFinancieraEjecutadaDiciembre}]]></variableExpression>
+	</variable>
+	<variable name="porcentajeAvanceDiciembre_0" class="java.math.BigDecimal">
+		<variableExpression><![CDATA[$V{metaFinancieraEjecutadaDiciembre_1}.divide($V{metaFinancieraTransferida_1}, new MathContext(100))]]></variableExpression>
+	</variable>
+	<variable name="porcentajeAvanceDiciembre_1" class="java.lang.Integer" calculation="Count">
+		<variableExpression><![CDATA[$F{porcentajeAvanceDiciembre}]]></variableExpression>
+	</variable>
+	<variable name="porcentajeAvanceDiciembre_2" class="java.lang.Integer" calculation="Count">
+		<variableExpression><![CDATA[$F{porcentajeAvanceDiciembre}]]></variableExpression>
+	</variable>
+	<variable name="porcentajeAvanceDiciembre_3" class="java.math.BigDecimal" calculation="Sum">
+		<variableExpression><![CDATA[$F{porcentajeAvanceDiciembre}]]></variableExpression>
+	</variable>
+	<variable name="avanceAcumuladoDiciembre_1" class="java.math.BigDecimal" calculation="Sum">
+		<variableExpression><![CDATA[$F{avanceAcumuladoDiciembre}]]></variableExpression>
+	</variable>
+	<variable name="porcentajeAvanceAcumuladoDiciembre_0" class="java.math.BigDecimal">
+		<variableExpression><![CDATA[$V{avanceAcumuladoDiciembre_1}.divide($V{metaFinancieraTransferida_1}, new MathContext(100))]]></variableExpression>
+	</variable>
+	<variable name="porcentajeAvanceAcumuladoDiciembre_1" class="java.lang.Integer" calculation="Count">
+		<variableExpression><![CDATA[$F{porcentajeAvanceAcumuladoDiciembre}]]></variableExpression>
+	</variable>
+	<variable name="porcentajeAvanceAcumuladoDiciembre_2" class="java.math.BigDecimal" calculation="Sum">
+		<variableExpression><![CDATA[$F{porcentajeAvanceAcumuladoDiciembre}]]></variableExpression>
+	</variable>
+	<variable name="totalPorcentajeAvance_1" class="java.lang.Integer" calculation="Count">
+		<variableExpression><![CDATA[$F{totalPorcentajeAvanceFinancieroEjecutado}]]></variableExpression>
+	</variable>
+	<variable name="totalPorcentajeAvance_2" class="java.math.BigDecimal" calculation="Sum">
+		<variableExpression><![CDATA[$F{totalPorcentajeAvanceFinancieroEjecutado}]]></variableExpression>
+	</variable>
+	<variable name="totalFinancieroEjecutado_1" class="java.math.BigDecimal" calculation="Sum">
+		<variableExpression><![CDATA[$F{totalFinancieroEjecutado}]]></variableExpression>
+	</variable>
+	<variable name="totalPorcentajeAvanceFinancieroEjecutado" class="java.math.BigDecimal">
+		<variableExpression><![CDATA[$V{totalFinancieroEjecutado_1}.divide($V{metaFinancieraTransferida_1}, new MathContext(100))]]></variableExpression>
+	</variable>
+	<background>
+		<band splitType="Stretch"/>
+	</background>
+	<title>
+		<band height="166" splitType="Stretch">
+			<staticText>
+				<reportElement x="0" y="82" width="2860" height="47" uuid="c76457c7-90d3-4575-b343-33ab29d46754"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="20" isBold="true"/>
+				</textElement>
+				<text><![CDATA[REPORTE DE ESTADO SITUACIONAL FINANCIERO DEL PLAN DE INTERVENCIONES]]></text>
+			</staticText>
+			<image>
+				<reportElement x="39" y="0" width="105" height="72" uuid="2dcf8da0-9db1-4538-805a-b67f7af4ba4b"/>
+				<imageExpression><![CDATA[$P{SUBREPORT_DIR}+"logoeps.jpg"]]></imageExpression>
+			</image>
+			<staticText>
+				<reportElement key="staticText-5" x="54" y="72" width="62" height="10" uuid="ade18891-eaf8-4a9e-9f61-0bdfe72cd6e2"/>
+				<box>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Center">
+					<font size="6"/>
+				</textElement>
+				<text><![CDATA[RUC : 20102762925]]></text>
+			</staticText>
+			<textField pattern="dd/MM/yyyy h:mm a">
+				<reportElement x="101" y="146" width="559" height="20" uuid="9e69b538-d000-4af8-aebd-05ae7c88d0ec"/>
+				<box leftPadding="4">
+					<topPen lineWidth="1.0"/>
+					<leftPen lineWidth="1.0"/>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="1.0"/>
+				</box>
+				<textElement verticalAlignment="Middle">
+					<font size="14" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[new java.util.Date()]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="1" y="146" width="100" height="20" uuid="52abd1a3-735f-4593-ac0d-6f4671d09eed"/>
+				<box>
+					<topPen lineWidth="1.0"/>
+					<leftPen lineWidth="1.0"/>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="1.0"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="14" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Fecha]]></text>
+			</staticText>
+		</band>
+	</title>
+	<columnHeader>
+		<band height="70" splitType="Stretch">
+			<staticText>
+				<reportElement x="1" y="0" width="100" height="70" uuid="3b94f023-dba5-474e-9b8d-c7bc607ea8e8"/>
+				<box>
+					<topPen lineWidth="1.0"/>
+					<leftPen lineWidth="1.0"/>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="1.0"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="12" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Intervención]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="101" y="0" width="359" height="70" uuid="3cec9ea1-faca-47ef-bf33-48825577a0a5"/>
+				<box>
+					<topPen lineWidth="1.0"/>
+					<leftPen lineWidth="1.0"/>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="1.0"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="12" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Denominación]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="460" y="0" width="100" height="70" uuid="4919f3b5-3e7f-4fa1-8a3f-611525aa7d37"/>
+				<box>
+					<topPen lineWidth="1.0"/>
+					<leftPen lineWidth="1.0"/>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="1.0"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="12" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Total Fin. DU 24]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="560" y="0" width="100" height="70" uuid="3cc7e1c3-ed27-4ce6-b95c-badd8b7cf711"/>
+				<box>
+					<topPen lineWidth="1.0"/>
+					<leftPen lineWidth="1.0"/>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="1.0"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="12" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Total Fin. Plan]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="760" y="28" width="100" height="42" uuid="0d98b15f-05b9-4cd1-a7ec-f3c6e1cc8bc6"/>
+				<box>
+					<topPen lineWidth="1.0"/>
+					<leftPen lineWidth="1.0"/>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="1.0"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="12" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Programado]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="860" y="28" width="100" height="42" uuid="70853ef8-d694-4cc5-863b-4f2a99ceb798"/>
+				<box>
+					<topPen lineWidth="1.0"/>
+					<leftPen lineWidth="1.0"/>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="1.0"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="12" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Ejecutado]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="960" y="28" width="100" height="42" uuid="59611c17-cdb5-497c-977c-ea57ac873f0b"/>
+				<box>
+					<topPen lineWidth="1.0"/>
+					<leftPen lineWidth="1.0"/>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="1.0"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="12" isBold="true"/>
+				</textElement>
+				<text><![CDATA[% Ejecutado]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="1060" y="28" width="100" height="42" uuid="385f75da-3b11-42dc-8465-36087b6025e3"/>
+				<box>
+					<topPen lineWidth="1.0"/>
+					<leftPen lineWidth="1.0"/>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="1.0"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="12" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Avance acumulado]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="1160" y="28" width="100" height="42" uuid="dd28fd05-5da1-43a5-bc4a-9818d84aa3b3"/>
+				<box>
+					<topPen lineWidth="1.0"/>
+					<leftPen lineWidth="1.0"/>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="1.0"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="12" isBold="true"/>
+				</textElement>
+				<text><![CDATA[% de avance acumulado]]></text>
+			</staticText>
+			<staticText>
+				<reportElement mode="Opaque" x="760" y="0" width="500" height="28" backcolor="#CCCCFF" uuid="c5d4edc6-875a-4615-a02d-7c3ea7248754"/>
+				<box>
+					<topPen lineWidth="1.0"/>
+					<leftPen lineWidth="1.0"/>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="1.0"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="14" isBold="true"/>
+				</textElement>
+				<text><![CDATA[SEPTIEMBRE 2023]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="1660" y="28" width="100" height="42" uuid="cc5f861a-17cf-48a7-80fd-331b364706a2"/>
+				<box>
+					<topPen lineWidth="1.0"/>
+					<leftPen lineWidth="1.0"/>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="1.0"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="12" isBold="true"/>
+				</textElement>
+				<text><![CDATA[% de avance acumulado]]></text>
+			</staticText>
+			<staticText>
+				<reportElement mode="Opaque" x="1260" y="0" width="500" height="28" backcolor="#FFCCCC" uuid="8bbf089d-89cc-4a8e-951f-2a5e43586612"/>
+				<box>
+					<topPen lineWidth="1.0"/>
+					<leftPen lineWidth="1.0"/>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="1.0"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="14" isBold="true"/>
+				</textElement>
+				<text><![CDATA[OCTUBRE 2023]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="1460" y="28" width="100" height="42" uuid="4ffdf56e-fa82-47b7-98e2-9c650884cf32"/>
+				<box>
+					<topPen lineWidth="1.0"/>
+					<leftPen lineWidth="1.0"/>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="1.0"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="12" isBold="true"/>
+				</textElement>
+				<text><![CDATA[% Ejecutado]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="1260" y="28" width="100" height="42" uuid="a30bc328-0184-47a2-a8fb-37ccb42c866a"/>
+				<box>
+					<topPen lineWidth="1.0"/>
+					<leftPen lineWidth="1.0"/>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="1.0"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="12" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Programado]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="1560" y="28" width="100" height="42" uuid="7271f354-a3e5-4933-9559-ff514cb9e02d"/>
+				<box>
+					<topPen lineWidth="1.0"/>
+					<leftPen lineWidth="1.0"/>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="1.0"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="12" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Avance acumulado]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="1360" y="28" width="100" height="42" uuid="937ddf8b-ac5d-43d8-910b-6874f94e76a5"/>
+				<box>
+					<topPen lineWidth="1.0"/>
+					<leftPen lineWidth="1.0"/>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="1.0"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="12" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Ejecutado]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="2160" y="28" width="100" height="42" uuid="b71acc9e-6326-4c6d-8367-9b34601ecb8f"/>
+				<box>
+					<topPen lineWidth="1.0"/>
+					<leftPen lineWidth="1.0"/>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="1.0"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="12" isBold="true"/>
+				</textElement>
+				<text><![CDATA[% de avance acumulado]]></text>
+			</staticText>
+			<staticText>
+				<reportElement mode="Opaque" x="1760" y="0" width="500" height="28" backcolor="#FFFF99" uuid="88fcf47f-e7d5-4afd-a206-c8e9371632e2"/>
+				<box>
+					<topPen lineWidth="1.0"/>
+					<leftPen lineWidth="1.0"/>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="1.0"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="14" isBold="true"/>
+				</textElement>
+				<text><![CDATA[NOVIEMBRE 2023]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="1960" y="28" width="100" height="42" uuid="28e07b85-9f09-4160-8730-fad2566f1a76"/>
+				<box>
+					<topPen lineWidth="1.0"/>
+					<leftPen lineWidth="1.0"/>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="1.0"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="12" isBold="true"/>
+				</textElement>
+				<text><![CDATA[% Ejecutado]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="1760" y="28" width="100" height="42" uuid="023d56cb-9a79-46bf-9fb5-8c08919a58d8"/>
+				<box>
+					<topPen lineWidth="1.0"/>
+					<leftPen lineWidth="1.0"/>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="1.0"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="12" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Programado]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="2060" y="28" width="100" height="42" uuid="52250178-9e31-4a68-bf6e-acdf8350a0b3"/>
+				<box>
+					<topPen lineWidth="1.0"/>
+					<leftPen lineWidth="1.0"/>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="1.0"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="12" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Avance acumulado]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="1860" y="28" width="100" height="42" uuid="93a9a9a6-c243-4d22-ac84-b1b2b443b1ef"/>
+				<box>
+					<topPen lineWidth="1.0"/>
+					<leftPen lineWidth="1.0"/>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="1.0"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="12" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Ejecutado]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="2560" y="28" width="100" height="42" uuid="4c6e8fb6-cd15-486e-a627-6c3883237376"/>
+				<box>
+					<topPen lineWidth="1.0"/>
+					<leftPen lineWidth="1.0"/>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="1.0"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="12" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Avance acumulado]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="2260" y="28" width="100" height="42" uuid="fcadcb45-4164-45a0-a315-37b4101cf501"/>
+				<box>
+					<topPen lineWidth="1.0"/>
+					<leftPen lineWidth="1.0"/>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="1.0"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="12" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Programado]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="2360" y="28" width="100" height="42" uuid="22e355d5-e75c-470f-85fb-50917e2606f5"/>
+				<box>
+					<topPen lineWidth="1.0"/>
+					<leftPen lineWidth="1.0"/>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="1.0"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="12" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Ejecutado]]></text>
+			</staticText>
+			<staticText>
+				<reportElement mode="Opaque" x="2260" y="0" width="500" height="28" backcolor="#CCCCCC" uuid="3acf8601-136e-4d4c-901e-7f8eccd144c4"/>
+				<box>
+					<topPen lineWidth="1.0"/>
+					<leftPen lineWidth="1.0"/>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="1.0"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="14" isBold="true"/>
+				</textElement>
+				<text><![CDATA[DICIEMBRE 2023]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="2460" y="28" width="100" height="42" uuid="4f5fcd66-87ce-497d-82ee-47a21b0b89b1"/>
+				<box>
+					<topPen lineWidth="1.0"/>
+					<leftPen lineWidth="1.0"/>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="1.0"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="12" isBold="true"/>
+				</textElement>
+				<text><![CDATA[% Ejecutado]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="2660" y="28" width="100" height="42" uuid="13511e09-07c6-4d17-9489-46989a0dac53"/>
+				<box>
+					<topPen lineWidth="1.0"/>
+					<leftPen lineWidth="1.0"/>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="1.0"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="12" isBold="true"/>
+				</textElement>
+				<text><![CDATA[% de avance acumulado]]></text>
+			</staticText>
+			<staticText>
+				<reportElement mode="Opaque" x="2760" y="0" width="100" height="70" backcolor="#FF9999" uuid="cb29cd95-12ff-4b17-82c6-58325816fa45"/>
+				<box>
+					<topPen lineWidth="1.0"/>
+					<leftPen lineWidth="1.0"/>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="1.0"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="12" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Total financiero ejecutado]]></text>
+			</staticText>
+			<staticText>
+				<reportElement mode="Opaque" x="2860" y="0" width="100" height="70" backcolor="#FF3366" uuid="a47bb31f-0ea3-45fc-834f-38452778ccf1"/>
+				<box>
+					<topPen lineWidth="1.0"/>
+					<leftPen lineWidth="1.0"/>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="1.0"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="12" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Total % de avance financiero ejecutado]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="660" y="0" width="100" height="70" uuid="cbc7ebf9-e670-4a24-a99d-dc4dbf0468f3"/>
+				<box>
+					<topPen lineWidth="1.0"/>
+					<leftPen lineWidth="1.0"/>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="1.0"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="12" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Saldo]]></text>
+			</staticText>
+		</band>
+	</columnHeader>
+	<detail>
+		<band height="20" splitType="Prevent">
+			<textField isBlankWhenNull="true">
+				<reportElement stretchType="RelativeToBandHeight" x="101" y="0" width="359" height="20" uuid="0b8b7ee2-c554-42c5-932a-9f70993d795a"/>
+				<box>
+					<topPen lineWidth="1.0"/>
+					<leftPen lineWidth="1.0"/>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="1.0"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="7"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{descripcion}]]></textFieldExpression>
+			</textField>
+			<textField pattern="¤ #,##0.00" isBlankWhenNull="true">
+				<reportElement x="460" y="0" width="100" height="20" uuid="024f0d06-b7cf-4ac2-8c95-9d0e1e2c5c46"/>
+				<box rightPadding="4">
+					<topPen lineWidth="1.0"/>
+					<leftPen lineWidth="1.0"/>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="1.0"/>
+				</box>
+				<textElement textAlignment="Right" verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[$F{metaFinancieraProgramada}]]></textFieldExpression>
+			</textField>
+			<textField pattern="¤ #,##0.00" isBlankWhenNull="true">
+				<reportElement x="560" y="0" width="100" height="20" uuid="195af7a9-fbe0-4314-9b10-2572134bf34b"/>
+				<box rightPadding="4">
+					<topPen lineWidth="1.0"/>
+					<leftPen lineWidth="1.0"/>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="1.0"/>
+				</box>
+				<textElement textAlignment="Right" verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[$F{metaFinancieraTransferida}]]></textFieldExpression>
+			</textField>
+			<textField pattern="¤ #,##0.00" isBlankWhenNull="true">
+				<reportElement x="760" y="0" width="100" height="20" uuid="97177d31-1c88-4860-8950-ac90eb8efeb2"/>
+				<box rightPadding="4">
+					<topPen lineWidth="1.0"/>
+					<leftPen lineWidth="1.0"/>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="1.0"/>
+				</box>
+				<textElement textAlignment="Right" verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[$F{metaFinancieraProgramadaSeptiembre}]]></textFieldExpression>
+			</textField>
+			<textField pattern="¤ #,##0.00" isBlankWhenNull="true">
+				<reportElement x="860" y="0" width="100" height="20" uuid="1dcdf57b-8909-46e9-92bf-f7502589b918"/>
+				<box rightPadding="4">
+					<topPen lineWidth="1.0"/>
+					<leftPen lineWidth="1.0"/>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="1.0"/>
+				</box>
+				<textElement textAlignment="Right" verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[$F{metaFinancieraEjecutadaSeptiembre}]]></textFieldExpression>
+			</textField>
+			<textField pattern="#,##0,00 %" isBlankWhenNull="true">
+				<reportElement x="960" y="0" width="100" height="20" uuid="666673c9-d394-4b8a-b688-52ca7050f1e1"/>
+				<box rightPadding="4">
+					<topPen lineWidth="1.0"/>
+					<leftPen lineWidth="1.0"/>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="1.0"/>
+				</box>
+				<textElement textAlignment="Right" verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[$F{porcentajeAvanceSeptiembre}]]></textFieldExpression>
+			</textField>
+			<textField pattern="¤ #,##0.00" isBlankWhenNull="true">
+				<reportElement x="1060" y="0" width="100" height="20" uuid="d7e47d53-f209-494b-b7c1-85d2f2aad5f1"/>
+				<box rightPadding="4">
+					<topPen lineWidth="1.0"/>
+					<leftPen lineWidth="1.0"/>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="1.0"/>
+				</box>
+				<textElement textAlignment="Right" verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[$F{avanceAcumuladoSeptiembre}]]></textFieldExpression>
+			</textField>
+			<textField pattern="#,##0,00 %" isBlankWhenNull="true">
+				<reportElement x="1160" y="0" width="100" height="20" uuid="3858b137-6508-4f7b-a09c-1767826b7e85"/>
+				<box rightPadding="4">
+					<topPen lineWidth="1.0"/>
+					<leftPen lineWidth="1.0"/>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="1.0"/>
+				</box>
+				<textElement textAlignment="Right" verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[$F{porcentajeAvanceAcumuladoSeptiembre}]]></textFieldExpression>
+			</textField>
+			<textField pattern="¤ #,##0.00" isBlankWhenNull="true">
+				<reportElement x="1560" y="0" width="100" height="20" uuid="cc243b2c-61fd-4d73-8c46-c6e8fcac7602"/>
+				<box rightPadding="4">
+					<topPen lineWidth="1.0"/>
+					<leftPen lineWidth="1.0"/>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="1.0"/>
+				</box>
+				<textElement textAlignment="Right" verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[$F{avanceAcumuladoOctubre}]]></textFieldExpression>
+			</textField>
+			<textField pattern="#,##0,00 %" isBlankWhenNull="true">
+				<reportElement x="1660" y="0" width="100" height="20" uuid="af336769-b693-41dc-9db1-9d4768d3de94"/>
+				<box rightPadding="4">
+					<topPen lineWidth="1.0"/>
+					<leftPen lineWidth="1.0"/>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="1.0"/>
+				</box>
+				<textElement textAlignment="Right" verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[$F{porcentajeAvanceAcumuladoOctubre}]]></textFieldExpression>
+			</textField>
+			<textField pattern="¤ #,##0.00" isBlankWhenNull="true">
+				<reportElement x="1260" y="0" width="100" height="20" uuid="9d368b2d-2c25-44ca-b6ce-980c387508d6"/>
+				<box rightPadding="4">
+					<topPen lineWidth="1.0"/>
+					<leftPen lineWidth="1.0"/>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="1.0"/>
+				</box>
+				<textElement textAlignment="Right" verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[$F{metaFinancieraProgramadaOctubre}]]></textFieldExpression>
+			</textField>
+			<textField pattern="#,##0,00 %" isBlankWhenNull="true">
+				<reportElement x="1460" y="0" width="100" height="20" uuid="5baa60c7-5ccc-4359-87ed-e2948987ef05"/>
+				<box rightPadding="4">
+					<topPen lineWidth="1.0"/>
+					<leftPen lineWidth="1.0"/>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="1.0"/>
+				</box>
+				<textElement textAlignment="Right" verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[$F{porcentajeAvanceOctubre}]]></textFieldExpression>
+			</textField>
+			<textField pattern="¤ #,##0.00" isBlankWhenNull="true">
+				<reportElement x="1360" y="0" width="100" height="20" uuid="2464f3f7-1c17-4ecf-aed2-adb79cf95459"/>
+				<box rightPadding="4">
+					<topPen lineWidth="1.0"/>
+					<leftPen lineWidth="1.0"/>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="1.0"/>
+				</box>
+				<textElement textAlignment="Right" verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[$F{metaFinancieraEjecutadaOctubre}]]></textFieldExpression>
+			</textField>
+			<textField pattern="¤ #,##0.00" isBlankWhenNull="true">
+				<reportElement x="2060" y="0" width="100" height="20" uuid="e539a751-6c37-4a21-92bb-8488b7c28837"/>
+				<box rightPadding="4">
+					<topPen lineWidth="1.0"/>
+					<leftPen lineWidth="1.0"/>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="1.0"/>
+				</box>
+				<textElement textAlignment="Right" verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[$F{avanceAcumuladoNoviembre}]]></textFieldExpression>
+			</textField>
+			<textField pattern="¤ #,##0.00" isBlankWhenNull="true">
+				<reportElement x="1760" y="0" width="100" height="20" uuid="29614c44-37b5-4164-9c88-baa559f7e742"/>
+				<box rightPadding="4">
+					<topPen lineWidth="1.0"/>
+					<leftPen lineWidth="1.0"/>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="1.0"/>
+				</box>
+				<textElement textAlignment="Right" verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[$F{metaFinancieraProgramadaNoviembre}]]></textFieldExpression>
+			</textField>
+			<textField pattern="#,##0,00 %" isBlankWhenNull="true">
+				<reportElement x="2160" y="0" width="100" height="20" uuid="5e60c71d-7b72-4083-9c39-50f290322604"/>
+				<box rightPadding="4">
+					<topPen lineWidth="1.0"/>
+					<leftPen lineWidth="1.0"/>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="1.0"/>
+				</box>
+				<textElement textAlignment="Right" verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[$F{porcentajeAvanceAcumuladoNoviembre}]]></textFieldExpression>
+			</textField>
+			<textField pattern="¤ #,##0.00" isBlankWhenNull="true">
+				<reportElement x="1860" y="0" width="100" height="20" uuid="2c7bea9d-9319-4add-a02d-8b4324fe5cfb"/>
+				<box rightPadding="4">
+					<topPen lineWidth="1.0"/>
+					<leftPen lineWidth="1.0"/>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="1.0"/>
+				</box>
+				<textElement textAlignment="Right" verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[$F{metaFinancieraEjecutadaNoviembre}]]></textFieldExpression>
+			</textField>
+			<textField pattern="#,##0,00 %" isBlankWhenNull="true">
+				<reportElement x="1960" y="0" width="100" height="20" uuid="3127c44a-573b-4f22-8871-f85cef8bd28c"/>
+				<box rightPadding="4">
+					<topPen lineWidth="1.0"/>
+					<leftPen lineWidth="1.0"/>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="1.0"/>
+				</box>
+				<textElement textAlignment="Right" verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[$F{porcentajeAvanceNoviembre}]]></textFieldExpression>
+			</textField>
+			<textField pattern="#,##0,00 %" isBlankWhenNull="true">
+				<reportElement x="2460" y="0" width="100" height="20" uuid="9cfffc34-ccee-42e8-800d-728bdb40c017"/>
+				<box rightPadding="4">
+					<topPen lineWidth="1.0"/>
+					<leftPen lineWidth="1.0"/>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="1.0"/>
+				</box>
+				<textElement textAlignment="Right" verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[$F{porcentajeAvanceDiciembre}]]></textFieldExpression>
+			</textField>
+			<textField pattern="¤ #,##0.00" isBlankWhenNull="true">
+				<reportElement x="2360" y="0" width="100" height="20" uuid="f1f04244-b361-4426-98cb-a508d136b22f"/>
+				<box rightPadding="4">
+					<topPen lineWidth="1.0"/>
+					<leftPen lineWidth="1.0"/>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="1.0"/>
+				</box>
+				<textElement textAlignment="Right" verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[$F{metaFinancieraEjecutadaDiciembre}]]></textFieldExpression>
+			</textField>
+			<textField pattern="¤ #,##0.00" isBlankWhenNull="true">
+				<reportElement x="2560" y="0" width="100" height="20" uuid="bf04d83e-1f56-4336-8dac-b498a1f66417"/>
+				<box rightPadding="4">
+					<topPen lineWidth="1.0"/>
+					<leftPen lineWidth="1.0"/>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="1.0"/>
+				</box>
+				<textElement textAlignment="Right" verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[$F{avanceAcumuladoDiciembre}]]></textFieldExpression>
+			</textField>
+			<textField pattern="#,##0,00 %" isBlankWhenNull="true">
+				<reportElement x="2660" y="0" width="100" height="20" uuid="9fe69660-84f6-4411-a5cd-69194b0b6310"/>
+				<box rightPadding="4">
+					<topPen lineWidth="1.0"/>
+					<leftPen lineWidth="1.0"/>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="1.0"/>
+				</box>
+				<textElement textAlignment="Right" verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[$F{porcentajeAvanceAcumuladoDiciembre}]]></textFieldExpression>
+			</textField>
+			<textField pattern="¤ #,##0.00" isBlankWhenNull="true">
+				<reportElement x="2260" y="0" width="100" height="20" uuid="b11de833-0e70-47b6-a210-f1836043c166"/>
+				<box rightPadding="4">
+					<topPen lineWidth="1.0"/>
+					<leftPen lineWidth="1.0"/>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="1.0"/>
+				</box>
+				<textElement textAlignment="Right" verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[$F{metaFinancieraProgramadaDiciembre}]]></textFieldExpression>
+			</textField>
+			<textField pattern="¤ #,##0.00" isBlankWhenNull="true">
+				<reportElement mode="Opaque" x="2760" y="0" width="100" height="20" backcolor="#66FF66" uuid="1ef131ce-4d0f-43e7-9135-8d0c85e67b19"/>
+				<box rightPadding="4">
+					<topPen lineWidth="1.0"/>
+					<leftPen lineWidth="1.0"/>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="1.0"/>
+				</box>
+				<textElement textAlignment="Right" verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[$F{totalFinancieroEjecutado}]]></textFieldExpression>
+			</textField>
+			<textField pattern="#,##0,00 %" isBlankWhenNull="true">
+				<reportElement mode="Opaque" x="2860" y="0" width="100" height="20" backcolor="#66FF66" uuid="13b2ee82-a8b2-4bf1-9e49-ae41b483b867"/>
+				<box rightPadding="4">
+					<topPen lineWidth="1.0"/>
+					<leftPen lineWidth="1.0"/>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="1.0"/>
+				</box>
+				<textElement textAlignment="Right" verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[$F{totalPorcentajeAvanceFinancieroEjecutado}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="1" y="0" width="100" height="20" uuid="af741d4b-9110-469f-b18a-b5b577efa388"/>
+				<box>
+					<topPen lineWidth="1.0"/>
+					<leftPen lineWidth="1.0"/>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="1.0"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[$F{nombreProyectoOtass}]]></textFieldExpression>
+			</textField>
+			<textField pattern="¤ #,##0.00" isBlankWhenNull="true">
+				<reportElement x="660" y="0" width="100" height="20" uuid="52c95132-38aa-49aa-bd26-647b5ba23fc5"/>
+				<box rightPadding="4">
+					<topPen lineWidth="1.0"/>
+					<leftPen lineWidth="1.0"/>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="1.0"/>
+				</box>
+				<textElement textAlignment="Right" verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[$F{saldo}]]></textFieldExpression>
+			</textField>
+		</band>
+	</detail>
+	<summary>
+		<band height="20">
+			<textField pattern="¤ #,##0.00" isBlankWhenNull="true">
+				<reportElement mode="Opaque" x="460" y="0" width="100" height="20" backcolor="#00FFFF" uuid="2d8ed1f0-51b1-4a46-b6c2-43603a932ec7"/>
+				<box rightPadding="4">
+					<topPen lineWidth="1.0"/>
+					<leftPen lineWidth="1.0"/>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="1.0"/>
+				</box>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$V{metaFinancieraProgramada_1}]]></textFieldExpression>
+			</textField>
+			<textField pattern="¤ #,##0.00" isBlankWhenNull="true">
+				<reportElement mode="Opaque" x="560" y="0" width="100" height="20" backcolor="#00FFFF" uuid="e04d8059-7efd-4ef2-886c-b14105a854a8"/>
+				<box rightPadding="4">
+					<topPen lineWidth="1.0"/>
+					<leftPen lineWidth="1.0"/>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="1.0"/>
+				</box>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$V{metaFinancieraTransferida_1}]]></textFieldExpression>
+			</textField>
+			<textField pattern="¤ #,##0.00" isBlankWhenNull="true">
+				<reportElement mode="Opaque" x="760" y="0" width="100" height="20" backcolor="#00FFFF" uuid="94d158c5-512a-417f-ace1-2e2ba2e10e1f"/>
+				<box rightPadding="4">
+					<topPen lineWidth="1.0"/>
+					<leftPen lineWidth="1.0"/>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="1.0"/>
+				</box>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$V{metaFinancieraProgramadaSeptiembre_1}]]></textFieldExpression>
+			</textField>
+			<textField pattern="¤ #,##0.00" isBlankWhenNull="true">
+				<reportElement mode="Opaque" x="860" y="0" width="100" height="20" backcolor="#00FFFF" uuid="189cb8ff-de05-4e85-83b6-8f90a53f6d11"/>
+				<box rightPadding="4">
+					<topPen lineWidth="1.0"/>
+					<leftPen lineWidth="1.0"/>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="1.0"/>
+				</box>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$V{metaFinancieraEjecutadaSeptiembre_1}]]></textFieldExpression>
+			</textField>
+			<textField pattern="¤ #,##0.00" isBlankWhenNull="true">
+				<reportElement mode="Opaque" x="1060" y="0" width="100" height="20" backcolor="#00FFFF" uuid="4f8702b6-68cc-4433-9c2a-af66afde3bdb"/>
+				<box rightPadding="4">
+					<topPen lineWidth="1.0"/>
+					<leftPen lineWidth="1.0"/>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="1.0"/>
+				</box>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$V{avanceAcumuladoSeptiembre_1}]]></textFieldExpression>
+			</textField>
+			<textField pattern="¤ #,##0.00" isBlankWhenNull="true">
+				<reportElement mode="Opaque" x="1260" y="0" width="100" height="20" backcolor="#00FFFF" uuid="12ae196c-3ef6-4402-bd60-8a0b725b6030"/>
+				<box rightPadding="4">
+					<topPen lineWidth="1.0"/>
+					<leftPen lineWidth="1.0"/>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="1.0"/>
+				</box>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$V{metaFinancieraProgramadaOctubre_1}]]></textFieldExpression>
+			</textField>
+			<textField pattern="¤ #,##0.00" isBlankWhenNull="true">
+				<reportElement mode="Opaque" x="1360" y="0" width="100" height="20" backcolor="#00FFFF" uuid="20eefd17-e183-479f-8451-dc8211cf4e24"/>
+				<box rightPadding="4">
+					<topPen lineWidth="1.0"/>
+					<leftPen lineWidth="1.0"/>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="1.0"/>
+				</box>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$V{metaFinancieraEjecutadaOctubre_1}]]></textFieldExpression>
+			</textField>
+			<textField pattern="¤ #,##0.00" isBlankWhenNull="true">
+				<reportElement mode="Opaque" x="1560" y="0" width="100" height="20" backcolor="#00FFFF" uuid="83520aaf-eccb-4246-9498-6c3388d40582"/>
+				<box rightPadding="4">
+					<topPen lineWidth="1.0"/>
+					<leftPen lineWidth="1.0"/>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="1.0"/>
+				</box>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$V{avanceAcumuladoOctubre_1}]]></textFieldExpression>
+			</textField>
+			<textField pattern="¤ #,##0.00" isBlankWhenNull="true">
+				<reportElement mode="Opaque" x="1760" y="0" width="100" height="20" backcolor="#00FFFF" uuid="21ab9dcb-cad6-4406-b5e5-fce4336dca3f"/>
+				<box rightPadding="4">
+					<topPen lineWidth="1.0"/>
+					<leftPen lineWidth="1.0"/>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="1.0"/>
+				</box>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$V{metaFinancieraProgramadaNoviembre_1}]]></textFieldExpression>
+			</textField>
+			<textField pattern="¤ #,##0.00" isBlankWhenNull="true">
+				<reportElement mode="Opaque" x="1860" y="0" width="100" height="20" backcolor="#00FFFF" uuid="74488299-b1f5-46b6-86fb-65d9650595df"/>
+				<box rightPadding="4">
+					<topPen lineWidth="1.0"/>
+					<leftPen lineWidth="1.0"/>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="1.0"/>
+				</box>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$V{metaFinancieraEjecutadaNoviembre_1}]]></textFieldExpression>
+			</textField>
+			<textField pattern="¤ #,##0.00" isBlankWhenNull="true">
+				<reportElement mode="Opaque" x="2060" y="0" width="100" height="20" backcolor="#00FFFF" uuid="2b835195-b02d-48de-8a2e-390c620e8d8e"/>
+				<box rightPadding="4">
+					<topPen lineWidth="1.0"/>
+					<leftPen lineWidth="1.0"/>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="1.0"/>
+				</box>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$V{avanceAcumuladoNoviembre_1}]]></textFieldExpression>
+			</textField>
+			<textField pattern="¤ #,##0.00" isBlankWhenNull="true">
+				<reportElement mode="Opaque" x="2260" y="0" width="100" height="20" backcolor="#00FFFF" uuid="afbac9da-a728-4956-a98f-087d049c0ab6"/>
+				<box rightPadding="4">
+					<topPen lineWidth="1.0"/>
+					<leftPen lineWidth="1.0"/>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="1.0"/>
+				</box>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$V{metaFinancieraProgramadaDiciembre_1}]]></textFieldExpression>
+			</textField>
+			<textField pattern="¤ #,##0.00" isBlankWhenNull="true">
+				<reportElement mode="Opaque" x="2360" y="0" width="100" height="20" backcolor="#00FFFF" uuid="6f6313ae-c9f9-46cb-856b-92c6039b4456"/>
+				<box rightPadding="4">
+					<topPen lineWidth="1.0"/>
+					<leftPen lineWidth="1.0"/>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="1.0"/>
+				</box>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$V{metaFinancieraEjecutadaDiciembre_1}]]></textFieldExpression>
+			</textField>
+			<textField pattern="¤ #,##0.00" isBlankWhenNull="true">
+				<reportElement mode="Opaque" x="2560" y="0" width="100" height="20" backcolor="#00FFFF" uuid="a384f4e3-88da-4249-a044-e00adbcd8a67"/>
+				<box rightPadding="4">
+					<topPen lineWidth="1.0"/>
+					<leftPen lineWidth="1.0"/>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="1.0"/>
+				</box>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$V{avanceAcumuladoDiciembre_1}]]></textFieldExpression>
+			</textField>
+			<textField pattern="¤ #,##0.00" isBlankWhenNull="true">
+				<reportElement mode="Opaque" x="2760" y="0" width="100" height="20" backcolor="#00FFFF" uuid="5c355eba-7aca-4b85-9fc2-969ca26b3fd9"/>
+				<box rightPadding="4">
+					<topPen lineWidth="1.0"/>
+					<leftPen lineWidth="1.0"/>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="1.0"/>
+				</box>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$V{totalFinancieroEjecutado_1}]]></textFieldExpression>
+			</textField>
+			<textField pattern="#,##0,00 %" isBlankWhenNull="true">
+				<reportElement mode="Opaque" x="960" y="0" width="100" height="20" backcolor="#00FFFF" uuid="2a9aa9bf-0d63-401d-8a1f-e1dda9fa4ba6"/>
+				<box rightPadding="4">
+					<topPen lineWidth="1.0"/>
+					<leftPen lineWidth="1.0"/>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="1.0"/>
+				</box>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$V{porcentajeAvanceSeptiembre_3}]]></textFieldExpression>
+			</textField>
+			<textField pattern="#,##0,00 %" isBlankWhenNull="true">
+				<reportElement mode="Opaque" x="1160" y="0" width="100" height="20" backcolor="#00FFFF" uuid="b0ff08ea-5211-45de-91f5-0201c42362b5"/>
+				<box rightPadding="4">
+					<topPen lineWidth="1.0"/>
+					<leftPen lineWidth="1.0"/>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="1.0"/>
+				</box>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$V{porcentajeAvanceAcumuladoSeptiembre_2}]]></textFieldExpression>
+			</textField>
+			<textField pattern="#,##0.00 %" isBlankWhenNull="true">
+				<reportElement mode="Opaque" x="1460" y="0" width="100" height="20" backcolor="#00FFFF" uuid="1063aadd-4480-4a76-82c2-b9e77670d0b4"/>
+				<box rightPadding="4">
+					<topPen lineWidth="1.0"/>
+					<leftPen lineWidth="1.0"/>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="1.0"/>
+				</box>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font size="10" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$V{porcentajeAvanceOctubre_0}]]></textFieldExpression>
+			</textField>
+			<textField pattern="#,##0.00 %" isBlankWhenNull="true">
+				<reportElement mode="Opaque" x="1660" y="0" width="100" height="20" backcolor="#00FFFF" uuid="be2b847b-57dc-44e7-9641-51246c86b1af"/>
+				<box rightPadding="4">
+					<topPen lineWidth="1.0"/>
+					<leftPen lineWidth="1.0"/>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="1.0"/>
+				</box>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$V{porcentajeAvanceAcumuladoOctubre_0}]]></textFieldExpression>
+			</textField>
+			<textField pattern="#,##0.00 %" isBlankWhenNull="true">
+				<reportElement mode="Opaque" x="1960" y="0" width="100" height="20" backcolor="#00FFFF" uuid="8ddeb907-ec78-443e-b8eb-8632d9e5ad66"/>
+				<box rightPadding="4">
+					<topPen lineWidth="1.0"/>
+					<leftPen lineWidth="1.0"/>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="1.0"/>
+				</box>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$V{porcentajeAvanceNoviembre_0}]]></textFieldExpression>
+			</textField>
+			<textField pattern="#,##0.00 %" isBlankWhenNull="true">
+				<reportElement mode="Opaque" x="2160" y="0" width="100" height="20" backcolor="#00FFFF" uuid="68661ac6-a13a-46de-8ce2-1b968263d544"/>
+				<box rightPadding="4">
+					<topPen lineWidth="1.0"/>
+					<leftPen lineWidth="1.0"/>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="1.0"/>
+				</box>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$V{porcentajeAvanceAcumuladoNoviembre_0}]]></textFieldExpression>
+			</textField>
+			<textField pattern="#,##0.00 %" isBlankWhenNull="true">
+				<reportElement mode="Opaque" x="2460" y="0" width="100" height="20" backcolor="#00FFFF" uuid="03544a4c-47ec-4e84-a4fb-fe6c319b5ccf"/>
+				<box rightPadding="4">
+					<topPen lineWidth="1.0"/>
+					<leftPen lineWidth="1.0"/>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="1.0"/>
+				</box>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$V{porcentajeAvanceDiciembre_0}]]></textFieldExpression>
+			</textField>
+			<textField pattern="#,##0.00 %" isBlankWhenNull="true">
+				<reportElement mode="Opaque" x="2660" y="0" width="100" height="20" backcolor="#00FFFF" uuid="7c4b86f6-99a8-417d-875f-e7a059d58fd7"/>
+				<box rightPadding="4">
+					<topPen lineWidth="1.0"/>
+					<leftPen lineWidth="1.0"/>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="1.0"/>
+				</box>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$V{porcentajeAvanceAcumuladoDiciembre_0}]]></textFieldExpression>
+			</textField>
+			<textField pattern="#,##0.00 %" isBlankWhenNull="true">
+				<reportElement mode="Opaque" x="2860" y="0" width="100" height="20" backcolor="#00FFFF" uuid="bf490a35-3177-4ef2-b4c5-51e0df11737c"/>
+				<box rightPadding="4">
+					<topPen lineWidth="1.0"/>
+					<leftPen lineWidth="1.0"/>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="1.0"/>
+				</box>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$V{totalPorcentajeAvanceFinancieroEjecutado}]]></textFieldExpression>
+			</textField>
+			<textField isStretchWithOverflow="true" pattern="¤ #,##0.00" isBlankWhenNull="true">
+				<reportElement mode="Opaque" x="660" y="0" width="100" height="20" backcolor="#00FFFF" uuid="6c762f13-ba61-4af9-b0dd-0ac17f556100"/>
+				<box rightPadding="4">
+					<topPen lineWidth="1.0"/>
+					<leftPen lineWidth="1.0"/>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="1.0"/>
+				</box>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$V{saldo_1}]]></textFieldExpression>
+			</textField>
+		</band>
+	</summary>
+</jasperReport>

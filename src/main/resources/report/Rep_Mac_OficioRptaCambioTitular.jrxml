@@ -1,0 +1,270 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="null" pageWidth="595" pageHeight="842" columnWidth="555" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20">
+	<property name="ireport.zoom" value="1.5"/>
+	<property name="ireport.x" value="0"/>
+	<property name="ireport.y" value="141"/>
+	<parameter name="SUBREPORT_DIR" class="java.lang.String"/>
+	<parameter name="duplicado" class="java.lang.Boolean">
+		<defaultValueExpression><![CDATA[false]]></defaultValueExpression>
+	</parameter>
+	<parameter name="num_oficio" class="java.lang.Long">
+		<defaultValueExpression><![CDATA[Long.valueOf(25)]]></defaultValueExpression>
+	</parameter>
+	<parameter name="anio" class="java.lang.Integer">
+		<defaultValueExpression><![CDATA[2012]]></defaultValueExpression>
+	</parameter>
+	<parameter name="flagAdjuntaModeloContrato" class="java.lang.Boolean">
+		<defaultValueExpression><![CDATA[]]></defaultValueExpression>
+	</parameter>
+	<queryString>
+		<![CDATA[select * from sp_mac_rep_oficio_rep_cambio_titular($P{num_oficio},$P{anio})]]>
+	</queryString>
+	<field name="num_oficio" class="java.lang.String"/>
+	<field name="oficio_anio" class="java.lang.Integer"/>
+	<field name="num_solicitud" class="java.lang.Long"/>
+	<field name="num_inscripcion" class="java.lang.Long"/>
+	<field name="flag_respuesta_simple" class="java.lang.Boolean"/>
+	<field name="nombre" class="java.lang.String"/>
+	<field name="asunto" class="java.lang.String"/>
+	<field name="area" class="java.lang.String"/>
+	<field name="direccion" class="java.lang.String"/>
+	<field name="observacion" class="java.lang.String"/>
+	<field name="id_provincia" class="java.lang.Integer"/>
+	<field name="id_distrito" class="java.lang.Integer"/>
+	<field name="fecha_oficio" class="java.sql.Date"/>
+	<field name="desc_localidad" class="java.lang.String"/>
+	<field name="abreviatura_zonal" class="java.lang.String"/>
+	<variable name="desicion" class="java.lang.String">
+		<variableExpression><![CDATA[]]></variableExpression>
+	</variable>
+	<variable name="variable1" class="java.lang.String">
+		<variableExpression><![CDATA["AAAAA"]]></variableExpression>
+	</variable>
+	<background>
+		<band splitType="Stretch"/>
+	</background>
+	<title>
+		<band height="84" splitType="Stretch">
+			<textField>
+				<reportElement x="221" y="44" width="187" height="27"/>
+				<textElement textAlignment="Center">
+					<font size="14" isBold="true"/>
+				</textElement>
+				<textFieldExpression class="java.lang.String"><![CDATA[$P{duplicado}?"DUPLICADO":""]]></textFieldExpression>
+			</textField>
+			<subreport>
+				<reportElement x="36" y="5" width="127" height="78"/>
+				<subreportParameter name="SUBREPORT_DIR">
+					<subreportParameterExpression><![CDATA[$P{SUBREPORT_DIR}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="p_id_provincia">
+					<subreportParameterExpression><![CDATA[$F{id_provincia}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="p_id_distrito">
+					<subreportParameterExpression><![CDATA[$F{id_distrito}]]></subreportParameterExpression>
+				</subreportParameter>
+				<connectionExpression><![CDATA[$P{REPORT_CONNECTION}]]></connectionExpression>
+				<subreportExpression class="java.lang.String"><![CDATA[$P{SUBREPORT_DIR} + "rep_logo_dir_ruc_localidad.jasper"]]></subreportExpression>
+			</subreport>
+		</band>
+	</title>
+	<pageHeader>
+		<band height="640" splitType="Stretch">
+			<staticText>
+				<reportElement x="25" y="48" width="104" height="20"/>
+				<textElement>
+					<font size="11" isBold="false"/>
+				</textElement>
+				<text><![CDATA[SEÑOR(A):]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="26" y="147" width="106" height="24"/>
+				<textElement>
+					<font size="11" isBold="false"/>
+				</textElement>
+				<text><![CDATA[ASUNTO]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="26" y="171" width="103" height="24"/>
+				<textElement>
+					<font size="11" isBold="false"/>
+				</textElement>
+				<text><![CDATA[REF. SOLICITUD]]></text>
+			</staticText>
+			<textField>
+				<reportElement stretchType="RelativeToTallestObject" x="25" y="24" width="530" height="24"/>
+				<textElement>
+					<font size="11" isBold="true" isUnderline="true"/>
+				</textElement>
+				<textFieldExpression class="java.lang.String"><![CDATA["OFICIO Nº "+$F{num_oficio}+"-"+$F{oficio_anio}+"-EPS GRAU S.A.-JEFPAC-CC-J"+$F{abreviatura_zonal}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement stretchType="RelativeToTallestObject" x="25" y="67" width="530" height="24"/>
+				<textElement textAlignment="Justified" verticalAlignment="Middle">
+					<font size="11" isBold="true"/>
+				</textElement>
+				<textFieldExpression class="java.lang.String"><![CDATA[$F{nombre}.toUpperCase()]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement stretchType="RelativeToTallestObject" x="25" y="91" width="530" height="24"/>
+				<textElement textAlignment="Justified" verticalAlignment="Middle">
+					<font size="11" isBold="true"/>
+				</textElement>
+				<textFieldExpression class="java.lang.String"><![CDATA[$F{direccion}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="142" y="147" width="396" height="24"/>
+				<textElement>
+					<font size="11" isBold="true"/>
+				</textElement>
+				<textFieldExpression class="java.lang.String"><![CDATA[$F{asunto}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="142" y="172" width="184" height="24"/>
+				<textElement>
+					<font size="11" isBold="true"/>
+				</textElement>
+				<textFieldExpression class="java.lang.Long"><![CDATA[$F{num_solicitud}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="26" y="295" width="514" height="28"/>
+				<textElement textAlignment="Justified" markup="styled">
+					<font size="11"/>
+				</textElement>
+				<textFieldExpression class="java.lang.String"><![CDATA["        En atención al documento de la referencia es grato dirigirme a Ud. para comunicarle que el área de "+$F{area}+" manifiesta que :"]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="26" y="116" width="137" height="24"/>
+				<textElement>
+					<font size="11"/>
+				</textElement>
+				<text><![CDATA[Presente .-]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="26" y="197" width="106" height="24"/>
+				<textElement>
+					<font size="11" isBold="false"/>
+				</textElement>
+				<text><![CDATA[SUMINISTRO]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="142" y="198" width="184" height="24"/>
+				<textElement>
+					<font size="11" isBold="true"/>
+				</textElement>
+				<textFieldExpression class="java.lang.Long"><![CDATA[$F{num_inscripcion}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="25" y="0" width="530" height="24"/>
+				<textElement>
+					<font size="11"/>
+				</textElement>
+				<textFieldExpression class="java.lang.String"><![CDATA[$F{desc_localidad}+", "+new SimpleDateFormat("dd 'de' MMMM 'de' yyyy",new Locale("ES")).format($F{fecha_oficio}).toString()]]></textFieldExpression>
+			</textField>
+			<line>
+				<reportElement x="25" y="232" width="515" height="1"/>
+			</line>
+			<staticText>
+				<reportElement x="25" y="257" width="162" height="20"/>
+				<textElement>
+					<font size="11"/>
+				</textElement>
+				<text><![CDATA[De nuestra consideración :]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="132" y="147" width="10" height="23"/>
+				<textElement>
+					<font size="11"/>
+				</textElement>
+				<text><![CDATA[:]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="132" y="172" width="10" height="25"/>
+				<textElement>
+					<font size="11"/>
+				</textElement>
+				<text><![CDATA[:]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="132" y="197" width="10" height="24"/>
+				<textElement>
+					<font size="11"/>
+				</textElement>
+				<text><![CDATA[:]]></text>
+			</staticText>
+			<textField isBlankWhenNull="false">
+				<reportElement x="25" y="325" width="515" height="28">
+					<printWhenExpression><![CDATA[$F{flag_respuesta_simple}==true]]></printWhenExpression>
+				</reportElement>
+				<textElement textAlignment="Justified" markup="styled">
+					<font size="11" isBold="true"/>
+				</textElement>
+				<textFieldExpression class="java.lang.String"><![CDATA["        SE HA ACEPTADO LA SOLICITUD DE CAMBIO DE TITULAR DEL SUMINISTRO. DEBE FIRMAR CONTRATO DE PRESTACIÓN DE SERVICIOS."]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="25" y="325" width="515" height="28">
+					<printWhenExpression><![CDATA[$F{flag_respuesta_simple}==false]]></printWhenExpression>
+				</reportElement>
+				<textElement textAlignment="Justified" markup="styled">
+					<font size="11" isBold="true"/>
+				</textElement>
+				<textFieldExpression class="java.lang.String"><![CDATA["        SE HA RECHAZADO LA SOLICITUD DE CAMBIO DE TITULAR DEL SUMINISTRO."]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="26" y="459" width="224" height="20"/>
+				<textElement>
+					<font size="11"/>
+				</textElement>
+				<text><![CDATA[Sin otro particular, quedo de Usted.]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="105" y="489" width="116" height="20"/>
+				<textElement>
+					<font size="11"/>
+				</textElement>
+				<text><![CDATA[Atentamente,]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="26" y="594" width="274" height="46"/>
+				<textElement markup="styled">
+					<font size="11"/>
+				</textElement>
+				<textFieldExpression class="java.lang.String"><![CDATA[$P{flagAdjuntaModeloContrato}
+    ?"<style isBold=\"true\">Documentos Adjuntos:</style>"
+    +"\n- Modelo de Contrato"
+    :""]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement stretchType="RelativeToBandHeight" x="29" y="378" width="511" height="73"/>
+				<textElement>
+					<font size="11"/>
+				</textElement>
+				<textFieldExpression class="java.lang.String"><![CDATA[$F{observacion} != null?("        "+$F{observacion}):""]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="26" y="356" width="514" height="20">
+					<printWhenExpression><![CDATA[$F{observacion}!= null]]></printWhenExpression>
+				</reportElement>
+				<textElement textAlignment="Justified" markup="styled">
+					<font size="11"/>
+				</textElement>
+				<textFieldExpression class="java.lang.String"><![CDATA["OBSERVACIONES:"]]></textFieldExpression>
+			</textField>
+		</band>
+	</pageHeader>
+	<columnHeader>
+		<band splitType="Stretch"/>
+	</columnHeader>
+	<detail>
+		<band splitType="Stretch"/>
+	</detail>
+	<columnFooter>
+		<band splitType="Stretch"/>
+	</columnFooter>
+	<pageFooter>
+		<band splitType="Stretch"/>
+	</pageFooter>
+	<summary>
+		<band splitType="Stretch"/>
+	</summary>
+</jasperReport>

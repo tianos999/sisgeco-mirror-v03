@@ -1,0 +1,862 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="Rep_Mac_Solicitud_Acceso_Servicio_Anexo1" pageWidth="555" pageHeight="802" columnWidth="555" leftMargin="0" rightMargin="0" topMargin="0" bottomMargin="0" uuid="2e1d845e-dcfd-47ec-bf9b-307d2331d8c5">
+	<property name="ireport.zoom" value="1.0000000000000004"/>
+	<property name="ireport.x" value="0"/>
+	<property name="ireport.y" value="0"/>
+	<style name="table">
+		<box>
+			<pen lineWidth="1.0" lineColor="#000000"/>
+		</box>
+	</style>
+	<style name="table_TH" mode="Opaque" backcolor="#00FFFF">
+		<box>
+			<pen lineWidth="0.5" lineColor="#000000"/>
+		</box>
+	</style>
+	<style name="table_CH" mode="Opaque" backcolor="#BFFFFF">
+		<box>
+			<pen lineWidth="0.5" lineColor="#000000"/>
+		</box>
+	</style>
+	<style name="table_TD" mode="Opaque" backcolor="#FFFFFF">
+		<box>
+			<pen lineWidth="0.5" lineColor="#000000"/>
+		</box>
+	</style>
+	<subDataset name="Table Dataset 1" uuid="7a8430b4-cfee-4dc0-ac2c-e82ec1219d50"/>
+	<subDataset name="Table Dataset 2" uuid="06b0bd7d-377b-4088-83a0-47993877ec85"/>
+	<parameter name="SUBREPORT_DIR" class="java.lang.String"/>
+	<queryString language="SQL">
+		<![CDATA[select 1]]>
+	</queryString>
+	<field name="?column?" class="java.lang.Integer"/>
+	<title>
+		<band height="43">
+			<image>
+				<reportElement x="0" y="0" width="59" height="33" uuid="fe7b35f7-0f59-4466-9978-e020793c2523"/>
+				<imageExpression><![CDATA[$P{SUBREPORT_DIR}+"logoeps.jpg"]]></imageExpression>
+			</image>
+			<staticText>
+				<reportElement x="147" y="10" width="220" height="20" uuid="c648d4b4-86b2-405e-9851-e6fc4ac1b1fa"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[INFORMACIÓN AL CLIENTE]]></text>
+			</staticText>
+		</band>
+	</title>
+	<pageHeader>
+		<band height="100" splitType="Immediate">
+			<textField>
+				<reportElement positionType="Float" stretchType="RelativeToBandHeight" x="0" y="0" width="555" height="100" uuid="223a7913-c320-45cc-a800-11391b878187"/>
+				<textElement textAlignment="Justified">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA["1.De acuerdo al Reglamento de Calidad de la Prestación de Servicios de Saneamiento, aprobado mediante Resolución de Consejo directivo N° 011-2007-SUNASS-CD, en su Artículo 15.- Plazo para determinar la factibilidad del servicio:\n\n"+
+"'Admitida a trámite la solicitud de acceso a los servicios de saneamiento, la empresa prestadora deberá evaluar la factibilidad del servicio y emitir el Informe de Factibilidad del Servicio en un plazo máximo de quince (15) días hábiles.\n"+
+"Cumplido el plazo antes señalado sin que la empresa prestadora emita pronunciamiento, el Solicitante podrá considerar denegada su solicitud….'\n\n"+
+"2.Los costos referenciales para la ejecución de la conexión pueden variar según las características de la zona de trabajo:"]]></textFieldExpression>
+			</textField>
+		</band>
+	</pageHeader>
+	<detail>
+		<band height="253">
+			<textField>
+				<reportElement x="42" y="0" width="100" height="15" uuid="0f101e6a-66e3-4343-8d80-c091ae3ab8db"/>
+				<box>
+					<pen lineWidth="0.5"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA["ZONAL"]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="142" y="0" width="100" height="15" uuid="2eb97368-0118-4ca2-a34d-3bbcf5c1b121"/>
+				<box>
+					<pen lineWidth="0.5"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA["RANGO"]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="242" y="0" width="131" height="15" uuid="33a052d1-5567-491e-958f-aec013b9451d"/>
+				<box>
+					<pen lineWidth="0.5"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA["CONEXION RESIDENCIAL"]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="373" y="0" width="131" height="15" uuid="39e29a6d-c53a-4af1-a716-29b3d8f28e64"/>
+				<box>
+					<pen lineWidth="0.5"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA["CONEXION NO RESIDENCIAL"]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="42" y="15" width="100" height="45" uuid="c88dadd3-dc7c-4dc6-a7eb-1b782e6d7a16"/>
+				<box>
+					<pen lineWidth="0.5"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA["PIURA"]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="142" y="15" width="100" height="15" uuid="0cf40e3a-e7d5-4df4-a3c6-46a318630344"/>
+				<box>
+					<pen lineWidth="0.5"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA["RANGO 01"]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="142" y="45" width="100" height="15" uuid="17961dae-9fdb-43c3-85e8-d31957b9b44d"/>
+				<box>
+					<pen lineWidth="0.5"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA["RANGO 03"]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="142" y="30" width="100" height="15" uuid="4e75d4ec-b51d-476e-bb5b-8db649c64c73"/>
+				<box>
+					<pen lineWidth="0.5"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA["RANGO 02"]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="242" y="15" width="131" height="15" uuid="99e75b51-1c20-4797-ac7e-4f14881e170b"/>
+				<box>
+					<pen lineWidth="0.5"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA["De S/.500 a S/ 3500"]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="242" y="30" width="131" height="15" uuid="dd51cf48-ab9f-4da0-8f17-2cfdd973eed6"/>
+				<box>
+					<pen lineWidth="0.5"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA["De S/. 3501 a S/ 7000"]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="242" y="45" width="131" height="15" uuid="fcfb5b1f-54b7-4bcf-84fd-45dce8b9ab13"/>
+				<box>
+					<pen lineWidth="0.5"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA["De S/. 7001 a Mayor"]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="373" y="15" width="131" height="15" uuid="ffcebd4b-878f-4981-847b-4d303e2f93a3"/>
+				<box>
+					<pen lineWidth="0.5"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA["De S/.850 a S/ 4500"]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="373" y="30" width="131" height="15" uuid="3cb66d60-044a-4e70-94ab-3f69e4047d4e"/>
+				<box>
+					<pen lineWidth="0.5"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA["De S/.4501 a S/ 8500"]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="373" y="45" width="131" height="15" uuid="e7c541b3-e16d-4cba-8282-262b7ff139bc"/>
+				<box>
+					<pen lineWidth="0.5"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA["De S/.8501 a Mayor"]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="242" y="75" width="131" height="15" uuid="ac51e13d-603e-438c-ad91-d4334f4faebd"/>
+				<box>
+					<pen lineWidth="0.5"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA["De S/. 2501 a S/ 5300"]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="142" y="60" width="100" height="15" uuid="174ea65c-5c95-4ea5-9bc7-1f6f17ac3839"/>
+				<box>
+					<pen lineWidth="0.5"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA["RANGO 01"]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="373" y="75" width="131" height="15" uuid="77d8841b-ac88-46c8-a802-b4abb1bf93b6"/>
+				<box>
+					<pen lineWidth="0.5"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA["De S/.4501 a S/ 8500"]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="242" y="90" width="131" height="15" uuid="0786cf6c-3b7a-4e04-ba97-c3a8a1b3c91b"/>
+				<box>
+					<pen lineWidth="0.5"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA["De S/. 5301 a Mayor"]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="242" y="60" width="131" height="15" uuid="f2e2fe0e-108b-4f17-bd17-2f15cfb10140"/>
+				<box>
+					<pen lineWidth="0.5"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA["De S/.800 a S/ 2500"]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="142" y="75" width="100" height="15" uuid="a31a24af-bde5-4a81-8c5e-1b8a62e3621a"/>
+				<box>
+					<pen lineWidth="0.5"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA["RANGO 02"]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="42" y="60" width="100" height="45" uuid="f7708c32-0c2e-4327-ac10-cbf4d9b7e299"/>
+				<box>
+					<pen lineWidth="0.5"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA["SULLANA"]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="142" y="90" width="100" height="15" uuid="b3e19262-394f-4811-8e59-673934ed67cd"/>
+				<box>
+					<pen lineWidth="0.5"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA["RANGO 03"]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="373" y="90" width="131" height="15" uuid="e468ae8e-6562-4c1e-a9ad-7afd5ba9db4c"/>
+				<box>
+					<pen lineWidth="0.5"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA["De S/.8501 a Mayor"]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="373" y="60" width="131" height="15" uuid="0df35b68-5abc-4457-ad75-97bf1b7083e7"/>
+				<box>
+					<pen lineWidth="0.5"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA["De S/.2400 a S/ 4500"]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="42" y="105" width="100" height="60" uuid="3f11c539-d422-46db-8a63-201e38b9aada"/>
+				<box>
+					<pen lineWidth="0.5"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA["PAITA"]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="242" y="105" width="131" height="15" uuid="0518f036-2145-4b90-8c9e-7d21146e09ad"/>
+				<box>
+					<pen lineWidth="0.5"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA["De S/.1397.03 a S/ 2000"]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="242" y="135" width="131" height="15" uuid="fac44c87-1574-471d-9bb5-a7125b8e09d3"/>
+				<box>
+					<pen lineWidth="0.5"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA["De S/. 4056.25 a S/ 5000"]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="373" y="120" width="131" height="15" uuid="1a8118fd-aaae-4a4f-9c36-5fc6d266b38e"/>
+				<box>
+					<pen lineWidth="0.5"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA["De S/.8446.71 a S/ 11000"]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="373" y="105" width="131" height="15" uuid="02ddbb47-a3a8-465e-b1f3-2bd39bcab2a4"/>
+				<box>
+					<pen lineWidth="0.5"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA["De S/.6346.76 a S/ 8000"]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="242" y="120" width="131" height="15" uuid="938cb35c-eec1-4ba3-8817-93f286861cd0"/>
+				<box>
+					<pen lineWidth="0.5"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA["De S/. 2504.01 a S/ 4000"]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="142" y="120" width="100" height="15" uuid="ead77b08-7906-4b3b-8cbd-05c765fbdae3"/>
+				<box>
+					<pen lineWidth="0.5"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA["RANGO 02"]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="142" y="135" width="100" height="15" uuid="92301eba-6e22-4c26-8387-e71e81b43eb9"/>
+				<box>
+					<pen lineWidth="0.5"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA["RANGO 03"]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="142" y="105" width="100" height="15" uuid="7d49161c-4e10-468b-b4c0-da22656b6f66"/>
+				<box>
+					<pen lineWidth="0.5"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA["RANGO 01"]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="373" y="135" width="131" height="15" uuid="889e5976-21ed-41cd-b351-e66b194afbc0"/>
+				<box>
+					<pen lineWidth="0.5"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA["De S/.14861.09 a Mayor"]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="373" y="150" width="131" height="15" uuid="77e3798e-5461-4876-b9ce-5af0dd9a01ef"/>
+				<box>
+					<pen lineWidth="0.5"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA["De S/. 7729.07 a Mayor"]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="142" y="150" width="100" height="15" uuid="c17f1f83-8aeb-4b26-a284-8d82141b270c"/>
+				<box>
+					<pen lineWidth="0.5"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA["RANGO 04"]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="242" y="150" width="131" height="15" uuid="57cc3ecf-df0c-466e-8df5-7f6d991c94fa"/>
+				<box>
+					<pen lineWidth="0.5"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA["De S/. 5608.49 a Mayorr"]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="42" y="165" width="100" height="30" uuid="7ccd6f11-ec48-4fac-8479-d41d8926098a"/>
+				<box>
+					<pen lineWidth="0.5"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA["CHULUCANAS"]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="242" y="180" width="131" height="15" uuid="f0b26617-c114-4986-b7f0-dd2abaa99ba2"/>
+				<box>
+					<pen lineWidth="0.5"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA["De S/. 5886.78 a Mayor"]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="142" y="165" width="100" height="15" uuid="4f9f4b02-ac03-496a-8d59-0b3bf54f94a3"/>
+				<box>
+					<pen lineWidth="0.5"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA["RANGO 01"]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="373" y="180" width="131" height="15" uuid="6bfcc8dc-ffac-4e01-9fde-802d90afb5eb"/>
+				<box>
+					<pen lineWidth="0.5"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA["-"]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="142" y="180" width="100" height="15" uuid="b0f8b5c4-7b46-418a-a424-c0fb1004abee"/>
+				<box>
+					<pen lineWidth="0.5"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA["RANGO 02"]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="373" y="165" width="131" height="15" uuid="c76a62fc-4e64-4f28-8364-a6bdbf37cec4"/>
+				<box>
+					<pen lineWidth="0.5"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA["De S/. 7729.07 a Mayor"]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="242" y="165" width="131" height="15" uuid="4e75ff60-39bd-414c-a17e-78ca52fe37fc"/>
+				<box>
+					<pen lineWidth="0.5"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA["De S/. 2459.51 a S/. 5885.78"]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="373" y="195" width="131" height="15" uuid="7b3f6cc9-cc11-43ba-b99d-90c55fc29f8c"/>
+				<box>
+					<pen lineWidth="0.5"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA["De S/.850 a S/ 4500"]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="42" y="195" width="100" height="45" uuid="a891b036-d8a5-4f33-a83c-eb739602f416"/>
+				<box>
+					<pen lineWidth="0.5"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA["TALARA"]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="142" y="195" width="100" height="15" uuid="b525a678-e409-4557-b54c-f125a9f4489f"/>
+				<box>
+					<pen lineWidth="0.5"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA["RANGO 01"]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="142" y="210" width="100" height="15" uuid="ad8751b5-9d3f-43bd-b229-ec81da24f6b2"/>
+				<box>
+					<pen lineWidth="0.5"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA["RANGO 02"]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="373" y="210" width="131" height="15" uuid="6a616b9b-9b52-4a30-beb5-54ae5f2fe738"/>
+				<box>
+					<pen lineWidth="0.5"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA["De S/.4501 a S/ 8500"]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="242" y="195" width="131" height="15" uuid="39e3b243-f08a-4d3b-988e-192b6e18f962"/>
+				<box>
+					<pen lineWidth="0.5"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA["De S/.450 a S/ 2500"]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="242" y="210" width="131" height="15" uuid="44309e84-30c3-4773-9f27-4d4d88953a81"/>
+				<box>
+					<pen lineWidth="0.5"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA["De S/. 2501 a S/ 4500"]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="242" y="225" width="131" height="15" uuid="59262ca5-4e6b-4e5f-a7ad-d8a7e899caf4"/>
+				<box>
+					<pen lineWidth="0.5"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA["De S/. 4500 a Mayor"]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="373" y="225" width="131" height="15" uuid="aaa7edb1-20a9-41b0-b513-b27b1e6d80df"/>
+				<box>
+					<pen lineWidth="0.5"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA["De S/.8501 a Mayor"]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="142" y="225" width="100" height="15" uuid="924de5e4-23b2-4972-bd7c-844183b11aec"/>
+				<box>
+					<pen lineWidth="0.5"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA["RANGO 02"]]></textFieldExpression>
+			</textField>
+		</band>
+	</detail>
+	<pageFooter>
+		<band height="135">
+			<textField>
+				<reportElement positionType="Float" stretchType="RelativeToBandHeight" x="0" y="0" width="555" height="135" uuid="a1bef531-d053-4f4c-a5c9-5da39729504c"/>
+				<textElement textAlignment="Justified" markup="html">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA["&nbsp;&nbsp;&nbsp;&nbsp;<b>Sullana</b>"+
+"<ul>"+
+"<li>Sullana: S/35.00</li>"+
+"<li>Bellavista: Inspección: Casco Urbano: S/.37.812.  Fuera de Casco Urbano: S/.56.718<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Derecho de Pago (x por ml): Suelo Afirmado: S/56.718. Suelo en asfalto: S/100.832. Suelo de concreto: S/113.99<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Supervisión de Obras:  Empresas Públicas y Privadas: S/226.872<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Conexiones Domiciliara: S/56.718</li>"+
+"<li>Marcavelica: S/.78.14</li>"+
+"<li>Salitral: S/. 33.70</li>"+
+"<li>Querecotillo: Instalación de conexión de conexión domiciliaria/. 39.50<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Autorización para ocupación del área de uso Público: S/.175.15</li>"+
+"<li>Lancones: 0.00 (no tiene)</li>"+
+
+
+"</ul>"]]></textFieldExpression>
+			</textField>
+		</band>
+	</pageFooter>
+	<summary>
+		<band height="200">
+			<textField>
+				<reportElement positionType="Float" stretchType="RelativeToBandHeight" x="0" y="0" width="555" height="200" uuid="b316805b-820a-4cef-bb8e-7df87f6f46da"/>
+				<textElement textAlignment="Justified" markup="html">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA["3.Respecto a las tasas municipales:<br><br>"+
+"&nbsp;&nbsp;&nbsp;&nbsp;<b>Piura</b>"+
+"<ul>"+
+"<li>Municipalidad de Piura:<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Permiso de rotura de pavimento para instalación de servicios de saneamiento: S/38.00</li>"+
+"<li>Municipalidad Veintiséis de Octubre:<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Autorización para conexión de agua potable y alcantarillado: S/51.87</li>"+
+"<li>Municipalidad de Castilla:<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Derecho de Tramite: S/137.10<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Garantía: 5.0 % del V.O.</li>"+
+"<li>Municipalidad de Catacaos:<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Autorización de rotura (Comprende la inspección ocular): S/64.98<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Costo por reposición:<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;a.- Concreto (por m2): S/150.56<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;b.- Asfalto (por m2): S/70.07<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Supervisión de obra de Reposición: 5.0% del V.O.</li>"+
+"<li>Municipalidad de Las Lomas:<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Trámite de Autorización de instalación de Red Matriz de agua potable y alcantarillado: S/79.10</li>"+
+"</ul>"]]></textFieldExpression>
+			</textField>
+		</band>
+	</summary>
+</jasperReport>

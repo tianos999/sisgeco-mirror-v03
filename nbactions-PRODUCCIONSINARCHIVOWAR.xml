@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<actions>
+        <action>
+            <actionName>CUSTOM-Produccion</actionName>
+            <displayName>Produccion</displayName>
+            <goals>
+                <goal>clean</goal>
+                <goal>compile</goal>
+                
+            </goals>
+            <activatedProfiles>
+                <activatedProfile>PRODUCCIONSINARCHIVOWAR</activatedProfile>
+            </activatedProfiles>
+        </action>
+        <action>
+            <actionName>CUSTOM-Produccion Incremental</actionName>
+            <displayName>Produccion Incremental</displayName>
+            <goals>
+                <goal>compile</goal>
+            </goals>
+            <activatedProfiles>
+                <activatedProfile>PRODUCCIONSINARCHIVOWAR</activatedProfile>
+            </activatedProfiles>
+        </action>
+        <action>
+            <actionName>CUSTOM-EjecutarPMD</actionName>
+            <displayName>EjecutarPMD</displayName>
+            <goals>
+                <goal>site</goal>
+            </goals>
+        </action>
+    </actions>

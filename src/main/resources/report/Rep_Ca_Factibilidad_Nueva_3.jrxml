@@ -1,0 +1,256 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="report name" pageWidth="595" pageHeight="842" columnWidth="595" leftMargin="0" rightMargin="0" topMargin="0" bottomMargin="0">
+	<property name="ireport.zoom" value="1.3310000000000055"/>
+	<property name="ireport.x" value="0"/>
+	<property name="ireport.y" value="561"/>
+	<parameter name="SUBREPORT_DIR" class="java.lang.String"/>
+	<parameter name="num_solicitud" class="java.lang.Integer"/>
+	<queryString>
+		<![CDATA[select * from sp_mac_rep_formato_factibilidad($P{num_solicitud})]]>
+	</queryString>
+	<field name="numsolicitud" class="java.lang.Long"/>
+	<field name="fecha" class="java.sql.Date"/>
+	<field name="prov_sol" class="java.lang.String"/>
+	<field name="distr_sol" class="java.lang.String"/>
+	<field name="nombre_sol" class="java.lang.String"/>
+	<field name="tipo_doc_sol" class="java.lang.String"/>
+	<field name="cod_sol" class="java.lang.String"/>
+	<field name="via_sol" class="java.lang.String"/>
+	<field name="zona_sol" class="java.lang.String"/>
+	<field name="num_mun_sol" class="java.lang.String"/>
+	<field name="mzn_sol" class="java.lang.String"/>
+	<field name="lote_sol" class="java.lang.String"/>
+	<field name="fono_sol" class="java.lang.String"/>
+	<field name="prov_rep" class="java.lang.String"/>
+	<field name="dist_rep" class="java.lang.String"/>
+	<field name="nombre_rep" class="java.lang.String"/>
+	<field name="tipo_doc_rep" class="java.lang.String"/>
+	<field name="cod_rep" class="java.lang.String"/>
+	<field name="via_rep" class="java.lang.String"/>
+	<field name="zona_rep" class="java.lang.String"/>
+	<field name="num_munic_rep" class="java.lang.String"/>
+	<field name="mzn_rep" class="java.lang.String"/>
+	<field name="lote_rep" class="java.lang.String"/>
+	<field name="prov_pre" class="java.lang.String"/>
+	<field name="dist_pre" class="java.lang.String"/>
+	<field name="via_pre" class="java.lang.String"/>
+	<field name="zona_pre" class="java.lang.String"/>
+	<field name="num_munic_pre" class="java.lang.String"/>
+	<field name="mzn_pre" class="java.lang.String"/>
+	<field name="lote_pre" class="java.lang.String"/>
+	<field name="tipo_servicio" class="java.lang.String"/>
+	<field name="categoria" class="java.lang.String"/>
+	<field name="referencia_r" class="java.lang.String"/>
+	<field name="establecimiento" class="java.lang.String"/>
+	<field name="id_user_generador" class="java.lang.String"/>
+	<field name="servicio" class="java.lang.Integer"/>
+	<background>
+		<band splitType="Stretch"/>
+	</background>
+	<title>
+		<band height="802" splitType="Stretch">
+			<staticText>
+				<reportElement x="34" y="25" width="23" height="41"/>
+				<textElement textAlignment="Center" verticalAlignment="Top">
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[V]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="57" y="25" width="493" height="41"/>
+				<textElement textAlignment="Center" verticalAlignment="Top">
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[CROQUIS DE UBICACIÓN DEL PREDIO Y DEL PUNTO DE EMPALME DE LA
+CONEXIÓN DE AGUA POTABLE Y / O ALCANTARILLADO A LA RED DE
+DISTRIBUCION Y RECOLECCION RESPECTIVAMENTE
+]]></text>
+			</staticText>
+			<rectangle>
+				<reportElement x="13" y="78" width="537" height="685"/>
+			</rectangle>
+			<rectangle>
+				<reportElement x="43" y="193" width="479" height="305"/>
+			</rectangle>
+			<staticText>
+				<reportElement x="43" y="102" width="334" height="26"/>
+				<box>
+					<topPen lineWidth="0.75"/>
+					<leftPen lineWidth="0.75"/>
+					<bottomPen lineWidth="0.75"/>
+					<rightPen lineWidth="0.75"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[N° de solicitud de acceso a los servicios de Saneamiento]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="422" y="102" width="100" height="26"/>
+				<box>
+					<topPen lineWidth="0.75"/>
+					<leftPen lineWidth="0.75"/>
+					<bottomPen lineWidth="0.75"/>
+					<rightPen lineWidth="0.75"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle"/>
+				<textFieldExpression class="java.lang.Integer"><![CDATA[$P{num_solicitud}]]></textFieldExpression>
+			</textField>
+			<rectangle>
+				<reportElement x="149" y="279" width="258" height="121"/>
+			</rectangle>
+			<rectangle>
+				<reportElement x="473" y="193" width="49" height="42"/>
+			</rectangle>
+			<rectangle>
+				<reportElement x="473" y="456" width="49" height="42"/>
+			</rectangle>
+			<rectangle>
+				<reportElement x="43" y="456" width="49" height="42"/>
+			</rectangle>
+			<rectangle>
+				<reportElement x="43" y="193" width="49" height="42"/>
+			</rectangle>
+			<rectangle>
+				<reportElement x="149" y="193" width="258" height="42"/>
+			</rectangle>
+			<rectangle>
+				<reportElement x="149" y="456" width="258" height="42"/>
+			</rectangle>
+			<rectangle>
+				<reportElement x="473" y="279" width="49" height="121"/>
+			</rectangle>
+			<rectangle>
+				<reportElement x="43" y="279" width="49" height="121"/>
+			</rectangle>
+			<staticText>
+				<reportElement x="43" y="519" width="46" height="20"/>
+				<textElement>
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[NOTA :]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="89" y="519" width="433" height="75"/>
+				<textElement>
+					<font size="9" isBold="true"/>
+				</textElement>
+				<textFieldExpression class="java.lang.String"><![CDATA["- Señalar el Lote \n"+
+"- Indicar la distancia del lote a la esquina más próxima \n"+
+"- Indicar el diámetro de la red de distribución y señalar el punto de empalme \n"+
+"- Indicar el diámetro de la red de recolección y señalar el punto de empalme \n"+
+"- Indicar la presión del servicio en metros de columna de agua \n"+
+"- Indicar la continuidad del servicio indicando días y horas. \n"]]></textFieldExpression>
+			</textField>
+			<rectangle>
+				<reportElement x="245" y="608" width="277" height="131"/>
+			</rectangle>
+			<staticText>
+				<reportElement x="263" y="614" width="236" height="32"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[ENTIDAD PRESTADORA DE SERVICIOS DE SANEAMIENTO GRAU
+EPS GRAU S.A. – PIURA - PERU]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="267" y="657" width="61" height="20"/>
+				<textElement verticalAlignment="Middle"/>
+				<text><![CDATA[PLANO:]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="267" y="677" width="61" height="20"/>
+				<textElement verticalAlignment="Middle"/>
+				<text><![CDATA[Solicitante:]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="329" y="657" width="170" height="20"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8" isBold="true"/>
+				</textElement>
+				<text><![CDATA[CROQUIS DE UBICACION CATASTRAL]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="245" y="713" width="85" height="26"/>
+				<box leftPadding="2">
+					<topPen lineWidth="1.0"/>
+					<leftPen lineWidth="1.0"/>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="1.0"/>
+				</box>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font isBold="true"/>
+				</textElement>
+				<textFieldExpression class="java.lang.String"><![CDATA["Lote :"]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="330" y="713" width="88" height="26"/>
+				<box leftPadding="2">
+					<topPen lineWidth="1.0"/>
+					<leftPen lineWidth="1.0"/>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="1.0"/>
+				</box>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font isBold="true"/>
+				</textElement>
+				<textFieldExpression class="java.lang.String"><![CDATA["Mz :"]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="418" y="713" width="104" height="26"/>
+				<box leftPadding="2">
+					<topPen lineWidth="1.0"/>
+					<leftPen lineWidth="1.0"/>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="1.0"/>
+				</box>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font isBold="true"/>
+				</textElement>
+				<textFieldExpression class="java.lang.String"><![CDATA["Fecha:"]]></textFieldExpression>
+			</textField>
+			<image>
+				<reportElement x="473" y="148" width="49" height="41"/>
+				<imageExpression class="java.lang.String"><![CDATA[$P{SUBREPORT_DIR}+"norte.png"]]></imageExpression>
+			</image>
+			<textField>
+				<reportElement x="329" y="677" width="170" height="20"/>
+				<textElement verticalAlignment="Middle"/>
+				<textFieldExpression class="java.lang.String"><![CDATA[$F{nombre_sol}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="292" y="719" width="36" height="20"/>
+				<textElement/>
+				<textFieldExpression class="java.lang.String"><![CDATA[$F{lote_pre}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="372" y="720" width="44" height="19"/>
+				<textElement/>
+				<textFieldExpression class="java.lang.String"><![CDATA[$F{mzn_pre}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="465" y="721" width="57" height="18"/>
+				<textElement/>
+				<textFieldExpression class="java.util.Date"><![CDATA[$F{fecha}]]></textFieldExpression>
+			</textField>
+		</band>
+	</title>
+	<pageHeader>
+		<band splitType="Stretch"/>
+	</pageHeader>
+	<columnHeader>
+		<band splitType="Stretch"/>
+	</columnHeader>
+	<detail>
+		<band splitType="Stretch"/>
+	</detail>
+	<columnFooter>
+		<band splitType="Stretch"/>
+	</columnFooter>
+	<pageFooter>
+		<band splitType="Stretch"/>
+	</pageFooter>
+	<summary>
+		<band splitType="Stretch"/>
+	</summary>
+</jasperReport>

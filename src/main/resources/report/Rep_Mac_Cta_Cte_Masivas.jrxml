@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="report name" pageWidth="595" pageHeight="842" whenNoDataType="AllSectionsNoDetail" columnWidth="575" leftMargin="0" rightMargin="20" topMargin="0" bottomMargin="0">
+	<property name="ireport.zoom" value="1.4019755979255695"/>
+	<property name="ireport.x" value="24"/>
+	<property name="ireport.y" value="0"/>
+	<parameter name="SUBREPORT_DIR" class="java.lang.String" isForPrompting="false">
+		<defaultValueExpression><![CDATA["D:/SISGECO_DESARROLLO/SisgecoGit/src/main/resources/report/"]]></defaultValueExpression>
+	</parameter>
+	<queryString>
+		<![CDATA[SELECT t.num_inscripcion,
+t.recibos_facturacion p_n_pensiones,
+t.recibos_nota p_n_notas,
+t.cuotas_facturadas p_n_cuotas_facturadas,
+t.cuotas_pendientes_conv_conexion p_c_conexion,
+t.cuotas_pendientes_conv_deuda p_c_deuda,
+t.notas_cobranza p_n_notas_cobranza,
+t.recibos_judicial p_nn_judiciales,
+t.recibos_reclamo p_nn_reclamo,
+t.recibos_saneamiento p_s_saneamiento,
+t.cargos_por_facturar p_cargos_facturar,
+'99999999' dni_usuario
+ FROM(
+SELECT s.num_inscripcion, f_getmontorecibofacturacionctacte(s.num_inscripcion) recibos_facturacion,
+f_getmontonotasctacte(s.num_inscripcion) recibos_nota,
+(SELECT cuotas_facturadas FROM f_getmontoconveniosctacte(s.num_inscripcion)) cuotas_facturadas,
+(SELECT cuotas_pendientes_conv_deuda FROM f_getmontoconveniosctacte(s.num_inscripcion)) cuotas_pendientes_conv_deuda,
+(SELECT cuotas_pendientes_conv_conexion FROM f_getmontoconveniosctacte(s.num_inscripcion)) cuotas_pendientes_conv_conexion,
+f_getmontonotascobranzactacte(s.num_inscripcion) notas_cobranza,
+f_getmontojudicialesctacte(s.num_inscripcion) recibos_judicial,
+f_getmontoreclamosctacte(s.num_inscripcion) recibos_reclamo,
+f_getmontosaneamientoctacte(s.num_inscripcion) recibos_saneamiento,
+f_getmontocargosfacturarctacte(s.num_inscripcion) cargos_por_facturar
+
+FROM tb_suministro s 
+WHERE s.num_inscripcion IN (
+76032708,76032618,76032604,76032578,76032577,76032528,76032527,76032522,76032510,76032509,76032508,76032507,76032505,76032464,76032460,76032458,76032457,76032456,76032455,76032453,76032452,76032451,76032450,76032447,76032446,76032445,76032444,76032443,76032442,76032441,76032440,76032439,76032438,76032437,76032436,76032435,76032434,76032433,76032432,76032431,76032428,76032427,76032426,76032424,76032423,76032421,76032416,76032415,76032414,76032412,76032411,76032409,76032407,76032406,76032405,76032404,76032403,76032402,76032401,76032400,76032376,76032374,76032373,76032368,76032343,76031693,76031670,76031658,76031657,76031656,76031655,76031654,76031653,76031652,76031644,76031637,76031631,76031629,76031624,76031606,76031385,76031384,76031383,76031382,76031381,76031380,76031379,76031365,76031364,76031361,76031354,76031348,76031335,76031323,76031278,76028533,76028532,76028531,76028530,76028529,76028528,76028527,76028526,76028525,76028524,76028523,76028522,76028521,76028520,76028519,76028518,76028517,76028516,76028515,76028514,76028513,76028512,76028511,76028509,76028508,76028507,76028506,76028505,76028504,76028503,76028502,76028501,76028500,76028499,76028498,76028497,76028496,76028495,76028494,76028493,76028492,76028491,76028490,76028489,76028488,76028487,76028486,76028485,76028484,76028483,76028482,76028481,76028480,76028479,76028478,76028477,76028476,76028475,76028474,76028473,76028472,76028471,76028470,76028469,76028468,76028467,76028466,76028465,76028464,76028463,76028462,76028461,76028460,76028459,76028458,76028457,76028456,76028455,76028454,76028453,76028452,76028451,76028450,76028449,76028448,76028447,76028446,76028445,76028444,76028443,76028442,76028441,76028440,76028439,76028438,76028437,76028436,76028435,76028434,76028433,76028432,76028431,76028430,76028429,76028428,76028427,76028426,76028425,76028424,76028423,76028422,76028421,76028420,76028419,76028418,76028417,76028416,76028415,76028414,76028413,76028412,76028410,76028409,76028408,76028407,76028406,76028405,76028404,76028403,76028402,76028401,76028400,76028399,76028398,76028397,76028396,76028395,76028394,76028393,76028392,76028391,76028390,76028389,76028388,76028387,76028386,76028385,76028384,76028383,76028382,76028381,76028380,76028379,76028378,76028377,76028376,76028375,76028374,76028373,76028372,76028371,76028370,76028369,76028368,76028367,76028366,76028365,76028364,76028363,76028362,76028361,76028360,76028359,76028358,76028357,76028356,76028355,76028354,76028353,76028352,76028351,76028350,76028349,76028348,76028347,76028346,76028345,76028344,76028343,76028342,76028341,76028340,76028339,76028338,76028337,76028336,76028335,76028334,76028333,76028332,76028331,76028330,76028329,76028328,76028327,76028326,76028325,76028324,76028323,76028322,76028321,76028320,76028319,76028318,76028317,76028316,76028315,76028314,76028313,76028312,76028311,76028310,76028309,76028308,76028307,76028306,76028305,76028304,76028303,76028302,76028301,76028300,76028299,76028298,76028297,76028296,76028295,76028294,76028293,76028292,76028291,76028290,76028289,76028288,76028287,76028286,76028285,76028284,76028283,76028281,76028280,76028279,76028278,76028277,76028276,76028275,76028274,76028273,76028272,76028270,76028269,76028268,76028267,76028266,76028265,76028264,76028263,76028262,76028261,76028260,76028259,76028258,76028257,76028256,76028255,76028254,76028253,76028252,76028251,76028250,76028249,76028248,76028247,76028246,76028245,76028244,76028242,76028239,76028238,76028237,76028236,76028235,76028234,76028233,76028232,76028231,76028230,76028229,76028228,76028226,76028223,76028222,76028221,76028220,76028219,76028218,76028217,76028216,76028215,76028214,76028213,76028212,76028211,76028210,76028209,76028208,76028207,76028206,76028205,76028204,76028203,76028202,76028201,76028200,76028199,76028198,76028197,76028196,76028195,76028194,76028193,76028192,76028191,76028190,76028189,76028188,76028187,76028186,76028185,76028184,76028183,76028182,76028181,76028180,76028179,76028178,76028177,76028176,76028175,76028174,76028173,76028172,76028171,76028170,76028169,76028168,76028166,76028165,76028164,76028162,76028161,76028160,76028159,76028158,76028157,76028156,76028154,76028153,76028152,76028151,76028150,76028149,76028148,76028146,76028145,76028144,76028143,76028142,76028141,76028140,76028139,76028138,76028137,76028136,76028135,76028134,76028133,76028131,76028130,76028129,76028128,76028127,76028126,76028125,76028124,76028123,76028122,76028121,76028120,76028119,76028118,76028117,76028116,76028115,76028114
+)
+)t;]]>
+	</queryString>
+	<field name="num_inscripcion" class="java.lang.Long"/>
+	<field name="p_n_pensiones" class="java.math.BigDecimal"/>
+	<field name="p_n_notas" class="java.math.BigDecimal"/>
+	<field name="p_n_cuotas_facturadas" class="java.math.BigDecimal"/>
+	<field name="p_c_conexion" class="java.math.BigDecimal"/>
+	<field name="p_c_deuda" class="java.math.BigDecimal"/>
+	<field name="p_n_notas_cobranza" class="java.math.BigDecimal"/>
+	<field name="p_nn_judiciales" class="java.math.BigDecimal"/>
+	<field name="p_nn_reclamo" class="java.math.BigDecimal"/>
+	<field name="p_s_saneamiento" class="java.math.BigDecimal"/>
+	<field name="p_cargos_facturar" class="java.math.BigDecimal"/>
+	<field name="dni_usuario" class="java.lang.String"/>
+	<group name="suministro" isStartNewPage="true">
+		<groupExpression><![CDATA[$F{num_inscripcion}]]></groupExpression>
+		<groupHeader>
+			<band/>
+		</groupHeader>
+		<groupFooter>
+			<band/>
+		</groupFooter>
+	</group>
+	<background>
+		<band splitType="Stretch"/>
+	</background>
+	<detail>
+		<band height="21" splitType="Stretch">
+			<subreport>
+				<reportElement x="0" y="0" width="575" height="21"/>
+				<subreportParameter name="p_c_conexion">
+					<subreportParameterExpression><![CDATA[$F{p_c_conexion}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="num_inscripcion">
+					<subreportParameterExpression><![CDATA[$F{num_inscripcion}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="p_cargos_facturar">
+					<subreportParameterExpression><![CDATA[$F{p_cargos_facturar}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="p_n_notas">
+					<subreportParameterExpression><![CDATA[$F{p_n_notas}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="dni_usuario">
+					<subreportParameterExpression><![CDATA[$F{dni_usuario}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="SUBREPORT_DIR">
+					<subreportParameterExpression><![CDATA[$P{SUBREPORT_DIR}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="p_n_notas_cobranza">
+					<subreportParameterExpression><![CDATA[$F{p_n_notas_cobranza}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="p_nn_judiciales">
+					<subreportParameterExpression><![CDATA[$F{p_nn_judiciales}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="p_c_deuda">
+					<subreportParameterExpression><![CDATA[$F{p_c_deuda}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="p_n_pensiones">
+					<subreportParameterExpression><![CDATA[$F{p_n_pensiones}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="p_n_cuotas_facturadas">
+					<subreportParameterExpression><![CDATA[$F{p_n_cuotas_facturadas}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="p_s_saneamiento">
+					<subreportParameterExpression><![CDATA[$F{p_s_saneamiento}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="p_nn_reclamo">
+					<subreportParameterExpression><![CDATA[$F{p_nn_reclamo}]]></subreportParameterExpression>
+				</subreportParameter>
+				<connectionExpression><![CDATA[$P{REPORT_CONNECTION}]]></connectionExpression>
+				<subreportExpression class="java.lang.String"><![CDATA[$P{SUBREPORT_DIR} + "Rep_Mac_Cta_Cte.jasper"]]></subreportExpression>
+			</subreport>
+		</band>
+	</detail>
+</jasperReport>

@@ -1,0 +1,196 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="report name" pageWidth="595" pageHeight="842" whenNoDataType="AllSectionsNoDetail" columnWidth="555" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="9eb6fe62-3f07-4b20-9288-9c556718ceb5">
+	<property name="ireport.zoom" value="0.8264462809917427"/>
+	<property name="ireport.x" value="0"/>
+	<property name="ireport.y" value="0"/>
+	<parameter name="SUBREPORT_DIR" class="java.lang.String"/>
+	<parameter name="id_corr_reclamo" class="java.lang.Long">
+		<defaultValueExpression><![CDATA[]]></defaultValueExpression>
+	</parameter>
+	<queryString>
+		<![CDATA[select*from sp_mac_declaracion_jurada_notificacion_email($P{id_corr_reclamo})]]>
+	</queryString>
+	<field name="id_corr_reclamo" class="java.lang.Long"/>
+	<field name="nombres_solicitante" class="java.lang.String"/>
+	<field name="dni_soliciztante" class="java.lang.String"/>
+	<field name="flag_acepta_notificado_email" class="java.lang.Boolean"/>
+	<field name="email_soliciztante" class="java.lang.String"/>
+	<field name="fecha_descrita_reclamo" class="java.lang.String"/>
+	<background>
+		<band splitType="Stretch"/>
+	</background>
+	<title>
+		<band height="798" splitType="Stretch">
+			<rectangle>
+				<reportElement x="0" y="1" width="555" height="797" uuid="df671666-5d71-4d90-9054-0a5f7b0ac7ca"/>
+			</rectangle>
+			<textField>
+				<reportElement x="38" y="76" width="483" height="50" uuid="e9b18392-eb56-4b8d-b14d-1b7e2ed2a31b"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="9" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Año del Bicentenario, de la consolidación de nuestra Independencia, y de la conmemoración de las heroicas batallas de Junín y Ayacucho"]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="38" y="134" width="483" height="50" uuid="39f9154f-1736-4b05-b4cf-7d505638cb15"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="12" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA["AUTORIZACIÓN EXPRESA PARA CURSAR RECIBIR COMUNICACIONES NOTIFICACIONES VÍA CORREO ELECTÓRNICO"]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="38" y="198" width="483" height="93" uuid="79f9d0ac-8364-4743-82cf-281c6097b891"/>
+				<textElement textAlignment="Justified" verticalAlignment="Top" markup="html">
+					<font size="12" isBold="false"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Yo, <b>" + $F{nombres_solicitante} + "</b> identificado con DNI <b>" + $F{dni_soliciztante} + "</b>, AUTORIZO, EXPRESAMENTE, a la Empresa prestadora de servicios de saneamiento EPS GRAU S.A., a efectuar la notificación de resoluciones, informes, oficios, cartas y demás documentos emitidos por la misma, a mi CORREO ELECTRÓNICO PERSONAL, el mismo que señalo a continuación: <b>" + ($F{email_soliciztante} == null ? "" : $F{email_soliciztante}) + "</b>."]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="38" y="289" width="483" height="128" uuid="5e03ed7c-9e3a-4075-a65c-8599b034edb0"/>
+				<textElement textAlignment="Justified" verticalAlignment="Top" markup="html">
+					<font size="12" isBold="false"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Asimismo, me comprometo a efectuar la revisión continua del correo electrónico señalado, incluyendo la bandeja de spam o buzón de correo no deseado, y a realizar el acuse de recibo en un plazo máximo de dos (02) días hábiles, contados a partir del día siguiente de efectuado el acto de notificación vía correo electrónico.<br><br>Suscribo el presente documento, en merito a lo establecido en el numeral 20.4 del artículo 20° del TUO de la ley N° 27444, Ley del procedimiento administrativo general, aprobado por decreto supremo N° 004- 2019-JUS1."]]></textFieldExpression>
+			</textField>
+			<rectangle>
+				<reportElement x="38" y="478" width="483" height="109" uuid="ec120bea-2231-4bd2-acbf-3cde83ad8370"/>
+			</rectangle>
+			<staticText>
+				<reportElement x="38" y="478" width="110" height="36" uuid="88de69fc-08fc-4893-91cb-87627ff4b3d1"/>
+				<box leftPadding="4">
+					<topPen lineWidth="0.0"/>
+					<leftPen lineWidth="0.0"/>
+					<bottomPen lineWidth="0.0"/>
+					<rightPen lineWidth="0.0"/>
+				</box>
+				<textElement textAlignment="Justified" verticalAlignment="Middle">
+					<font size="10" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Nombres y apellidos]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="38" y="549" width="106" height="37" uuid="f50ac08b-08f2-480d-b246-0220619a4b8f"/>
+				<box leftPadding="4">
+					<topPen lineWidth="0.0"/>
+					<leftPen lineWidth="0.0"/>
+					<bottomPen lineWidth="0.0"/>
+					<rightPen lineWidth="0.0"/>
+				</box>
+				<textElement textAlignment="Justified" verticalAlignment="Middle">
+					<font size="10" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Email]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="372" y="550" width="149" height="37" uuid="2926b565-bddc-405d-a5b2-510604e1cc9b"/>
+				<box leftPadding="2">
+					<leftPen lineWidth="0.0"/>
+					<bottomPen lineWidth="0.0"/>
+					<rightPen lineWidth="0.0"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[----------------------------------------Firma del Usuario y Huella]]></text>
+			</staticText>
+			<line>
+				<reportElement x="38" y="629" width="136" height="1" uuid="f794eece-e531-4bcd-902e-9246358028f6"/>
+			</line>
+			<textField>
+				<reportElement x="38" y="630" width="483" height="126" uuid="ade881fe-8f45-4289-84b1-db8ed974e608"/>
+				<textElement textAlignment="Justified" verticalAlignment="Middle" markup="html">
+					<font size="8" isBold="false"/>
+				</textElement>
+				<textFieldExpression><![CDATA["1 TUO de la Ley N° 27444, Ley del Procedimiento Administrativo General, aprobado por decreto supremo N° 004-2019-JUS Artículo<br>20. Modalidades de notificación. (...)<br>20.4. El administrado interesado o afectado por el acto que hubiera consignado en su escrito alguna dirección electrónica que conste en el expediente puede ser notificado a través de ese medio siempre que haya dado su autorización expresa para ello. Para este caso no es de aplicación el orden de prelación dispuesto en el numeral 20.1.<br>La notificación dirigida a la dirección de correo electrónico señalada por el administrado se entiende válidamente efectuada cuando la entidad reciba la respuesta de recepción de la dirección electrónica señalada por el administrado o esta sea generada en forma automática por una plataforma tecnológica o sistema informático que garantice que la notificación ha sido efectuada. La notificación surte efectos el día que conste haber sido recibida, conforme lo previsto en el numeral 2 del artículo 25.<br>(…)."]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="38" y="514" width="109" height="36" uuid="10bbda4e-828d-41ae-8b57-8dc3345944c8"/>
+				<box leftPadding="4">
+					<topPen lineWidth="0.0"/>
+					<leftPen lineWidth="0.0"/>
+					<bottomPen lineWidth="0.0"/>
+					<rightPen lineWidth="0.0"/>
+				</box>
+				<textElement textAlignment="Justified" verticalAlignment="Middle">
+					<font size="10" isBold="true"/>
+				</textElement>
+				<text><![CDATA[DNI]]></text>
+			</staticText>
+			<line>
+				<reportElement x="38" y="514" width="334" height="1" uuid="705e5f0f-3a00-4366-89f8-5aa1a82ded58"/>
+			</line>
+			<line>
+				<reportElement x="38" y="549" width="334" height="1" uuid="23df9a93-77ce-415b-8e8a-14baf0a40c70"/>
+			</line>
+			<line>
+				<reportElement x="147" y="478" width="1" height="109" uuid="1a48c948-d30a-4ec9-8f98-1c68aa21d99a"/>
+			</line>
+			<line>
+				<reportElement x="371" y="478" width="1" height="109" uuid="22d93bd3-d610-4ca7-bf8d-9004770a5ad4"/>
+			</line>
+			<textField>
+				<reportElement x="144" y="478" width="227" height="36" uuid="2d844351-36d0-471e-8f0e-9b7a74f15985"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="9" isBold="false"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{nombres_solicitante}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="144" y="515" width="228" height="35" uuid="621bd2cf-1ead-4e8c-bf50-7cfde53b9486"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="9" isBold="false"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{dni_soliciztante}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="144" y="550" width="227" height="37" uuid="2e7ef084-f0cb-451e-83b0-168919f9e7e2"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="9" isBold="false"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{email_soliciztante}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="300" y="435" width="221" height="20" uuid="579715cc-2ea2-497c-b1e0-cbb21ed77892"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{fecha_descrita_reclamo}]]></textFieldExpression>
+			</textField>
+			<image>
+				<reportElement x="13" y="11" width="76" height="50" uuid="22eb842a-0e87-4929-96c9-5df557ead6c0"/>
+				<imageExpression><![CDATA[$P{SUBREPORT_DIR}+"logoeps.jpg"]]></imageExpression>
+			</image>
+			<staticText>
+				<reportElement key="staticText-3" x="13" y="61" width="80" height="11" uuid="40c2386b-7f35-43a1-8fb0-e64292e22a78"/>
+				<box>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Justified">
+					<font size="6"/>
+				</textElement>
+				<text><![CDATA[RUC : 20102762925]]></text>
+			</staticText>
+		</band>
+	</title>
+	<pageHeader>
+		<band splitType="Stretch"/>
+	</pageHeader>
+	<columnHeader>
+		<band splitType="Stretch"/>
+	</columnHeader>
+	<detail>
+		<band splitType="Stretch"/>
+	</detail>
+	<columnFooter>
+		<band splitType="Stretch"/>
+	</columnFooter>
+	<pageFooter>
+		<band splitType="Stretch"/>
+	</pageFooter>
+	<summary>
+		<band splitType="Stretch"/>
+	</summary>
+</jasperReport>

@@ -1,0 +1,118 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="report name" pageWidth="595" pageHeight="842" columnWidth="575" leftMargin="0" rightMargin="20" topMargin="20" bottomMargin="20">
+	<property name="ireport.zoom" value="2.0"/>
+	<property name="ireport.x" value="0"/>
+	<property name="ireport.y" value="0"/>
+	<parameter name="SUBREPORT_DIR" class="java.lang.String">
+		<defaultValueExpression><![CDATA[""]]></defaultValueExpression>
+	</parameter>
+	<parameter name="id_corr_ticket" class="java.lang.Long">
+		<defaultValueExpression><![CDATA[]]></defaultValueExpression>
+	</parameter>
+	<parameter name="duplicado" class="java.lang.Boolean">
+		<defaultValueExpression><![CDATA[false]]></defaultValueExpression>
+	</parameter>
+	<parameter name="id_corr_cheque" class="java.lang.Long">
+		<defaultValueExpression><![CDATA[-1L]]></defaultValueExpression>
+	</parameter>
+	<queryString>
+		<![CDATA[select * from sp_rec_rep_getdatoscomprobantevoucher($P{id_corr_ticket},$P{id_corr_cheque});]]>
+	</queryString>
+	<field name="id_corr_oficina" class="java.lang.Long"/>
+	<field name="desc_oficina" class="java.lang.String"/>
+	<field name="fecha_recaudacion" class="java.sql.Date"/>
+	<field name="dni_supervisor" class="java.lang.String"/>
+	<field name="nombre_supervisor" class="java.lang.String"/>
+	<field name="id_banco" class="java.lang.Long"/>
+	<field name="desc_banco" class="java.lang.String"/>
+	<field name="num_operacion" class="java.lang.String"/>
+	<field name="cuenta_bancaria" class="java.lang.String"/>
+	<field name="fecha_deposito" class="java.sql.Date"/>
+	<field name="hora_deposito" class="java.lang.String"/>
+	<field name="cod_cheque" class="java.lang.String"/>
+	<field name="id_banco_cheque" class="java.lang.Long"/>
+	<field name="desc_banco_cheque" class="java.lang.String"/>
+	<field name="total_deposito" class="java.lang.String"/>
+	<field name="id_provincia" class="java.lang.Integer"/>
+	<field name="id_distrito" class="java.lang.Integer"/>
+	<field name="id_corr_cars" class="java.lang.Long"/>
+	<field name="nombre_cars" class="java.lang.String"/>
+	<background>
+		<band splitType="Stretch"/>
+	</background>
+	<detail>
+		<band height="48" splitType="Stretch">
+			<subreport runToBottom="false">
+				<reportElement positionType="Float" x="0" y="0" width="575" height="8"/>
+				<subreportParameter name="nombre_cars">
+					<subreportParameterExpression><![CDATA[$F{nombre_cars}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="duplicado">
+					<subreportParameterExpression><![CDATA[$P{duplicado}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="id_corr_cars">
+					<subreportParameterExpression><![CDATA[$F{id_corr_cars}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="nombre_supervisor">
+					<subreportParameterExpression><![CDATA[$F{nombre_supervisor}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="id_corr_oficina">
+					<subreportParameterExpression><![CDATA[$F{id_corr_oficina}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="desc_banco_cheque">
+					<subreportParameterExpression><![CDATA[$F{desc_banco_cheque}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="id_corr_ticket">
+					<subreportParameterExpression><![CDATA[$P{id_corr_ticket}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="cuenta_bancaria">
+					<subreportParameterExpression><![CDATA[$F{cuenta_bancaria}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="total_deposito">
+					<subreportParameterExpression><![CDATA[$F{total_deposito}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="fecha_deposito">
+					<subreportParameterExpression><![CDATA[$F{fecha_deposito}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="cod_cheque">
+					<subreportParameterExpression><![CDATA[$F{cod_cheque}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="SUBREPORT_DIR">
+					<subreportParameterExpression><![CDATA[$P{SUBREPORT_DIR}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="id_banco_cheque">
+					<subreportParameterExpression><![CDATA[$F{id_banco_cheque}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="dni_supervisor">
+					<subreportParameterExpression><![CDATA[$F{dni_supervisor}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="hora_deposito">
+					<subreportParameterExpression><![CDATA[$F{hora_deposito}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="desc_oficina">
+					<subreportParameterExpression><![CDATA[$F{desc_oficina}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="num_operacion">
+					<subreportParameterExpression><![CDATA[$F{num_operacion}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="desc_banco">
+					<subreportParameterExpression><![CDATA[$F{desc_banco}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="id_provincia">
+					<subreportParameterExpression><![CDATA[$F{id_provincia}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="fecha_recaudacion">
+					<subreportParameterExpression><![CDATA[$F{fecha_recaudacion}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="id_banco">
+					<subreportParameterExpression><![CDATA[$F{id_banco}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="id_distrito">
+					<subreportParameterExpression><![CDATA[$F{id_distrito}]]></subreportParameterExpression>
+				</subreportParameter>
+				<connectionExpression><![CDATA[$P{REPORT_CONNECTION}]]></connectionExpression>
+				<subreportExpression class="java.lang.String"><![CDATA[$P{SUBREPORT_DIR}+"Rep_Rec_ComprobanteVoucher.jasper"]]></subreportExpression>
+			</subreport>
+		</band>
+	</detail>
+</jasperReport>

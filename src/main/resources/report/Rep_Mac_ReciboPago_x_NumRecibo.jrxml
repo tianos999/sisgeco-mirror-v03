@@ -1,0 +1,612 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="null" pageWidth="421" pageHeight="595" columnWidth="376" leftMargin="20" rightMargin="25" topMargin="10" bottomMargin="20" scriptletClass="reportescriptlet.MetodosScriptlet">
+	<property name="ireport.zoom" value="1.650000000000002"/>
+	<property name="ireport.x" value="0"/>
+	<property name="ireport.y" value="517"/>
+	<import value="reportescriptlet.*"/>
+	<style name="table" isItalic="false" isUnderline="false" isStrikeThrough="false">
+		<box>
+			<pen lineWidth="1.0" lineColor="#000000"/>
+		</box>
+	</style>
+	<style name="table_TH" mode="Opaque" backcolor="#F0F8FF">
+		<box>
+			<pen lineWidth="0.5" lineColor="#000000"/>
+		</box>
+	</style>
+	<style name="table_CH" mode="Opaque" backcolor="#BFE1FF">
+		<box>
+			<pen lineWidth="0.5" lineColor="#000000"/>
+		</box>
+	</style>
+	<style name="table_TD" mode="Opaque" backcolor="#FFFFFF">
+		<box>
+			<pen lineWidth="0.5" lineColor="#000000"/>
+		</box>
+	</style>
+	<subDataset name="Table Dataset 1"/>
+	<scriptlet name="REPORT2" class="net.sf.jasperreports.engine.JRDefaultScriptlet"/>
+	<parameter name="SUBREPORT_DIR" class="java.lang.String">
+		<defaultValueExpression><![CDATA["/"]]></defaultValueExpression>
+	</parameter>
+	<parameter name="duplicado" class="java.lang.Boolean">
+		<defaultValueExpression><![CDATA[false]]></defaultValueExpression>
+	</parameter>
+	<parameter name="id_corr_recfac" class="java.lang.Long"/>
+	<parameter name="reccol_serie" class="java.lang.String"/>
+	<parameter name="reccol_codigo" class="java.lang.String"/>
+	<parameter name="reccol_verificacion" class="java.lang.String"/>
+	<queryString>
+		<![CDATA[select * from sp_mac_rep_recibo_facturacion($P{id_corr_recfac},$P{reccol_serie},$P{reccol_codigo},$P{reccol_verificacion})]]>
+	</queryString>
+	<field name="cod_catastral" class="java.lang.String"/>
+	<field name="num_inscrip" class="java.lang.Long"/>
+	<field name="num_recibo" class="java.lang.String"/>
+	<field name="nombre" class="java.lang.String"/>
+	<field name="direccion" class="java.lang.String"/>
+	<field name="tipo_documento" class="java.lang.String"/>
+	<field name="codigo" class="java.lang.String"/>
+	<field name="fecha_emi" class="java.sql.Date"/>
+	<field name="fecha_exp" class="java.sql.Date"/>
+	<field name="sub_total" class="java.math.BigDecimal"/>
+	<field name="igv_utilizado" class="java.lang.String"/>
+	<field name="igv" class="java.math.BigDecimal"/>
+	<field name="total" class="java.math.BigDecimal"/>
+	<field name="redondeoo" class="java.math.BigDecimal"/>
+	<field name="id_corre_recfac" class="java.lang.Long"/>
+	<field name="medidor" class="java.lang.String"/>
+	<field name="lectura1" class="java.lang.Integer"/>
+	<field name="fecha1" class="java.sql.Date"/>
+	<field name="lectura2" class="java.lang.Integer"/>
+	<field name="fecha2" class="java.sql.Date"/>
+	<field name="consumo" class="java.lang.Integer"/>
+	<field name="m_basico" class="java.lang.String"/>
+	<field name="m_aviso" class="java.lang.String"/>
+	<field name="m_especial" class="java.lang.String"/>
+	<field name="m_dirigido" class="java.lang.String"/>
+	<variable name="decimales" class="java.lang.Integer">
+		<variableExpression><![CDATA[$F{total}.unscaledValue().intValue()-$F{total}.intValue()*100]]></variableExpression>
+	</variable>
+	<background>
+		<band splitType="Stretch"/>
+	</background>
+	<title>
+		<band height="66" splitType="Stretch">
+			<rectangle>
+				<reportElement x="161" y="0" width="216" height="62"/>
+			</rectangle>
+			<staticText>
+				<reportElement x="179" y="6" width="85" height="13"/>
+				<textElement>
+					<font fontName="SansSerif" size="8" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Código catastral :]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="179" y="19" width="85" height="13"/>
+				<textElement>
+					<font fontName="SansSerif" size="8" isBold="true"/>
+				</textElement>
+				<text><![CDATA[N° Inscripción :]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="175" y="36" width="89" height="12"/>
+				<textElement>
+					<font size="7" isBold="false"/>
+				</textElement>
+				<text><![CDATA[PERÍODO DE EMISIÓN]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="286" y="36" width="84" height="12"/>
+				<textElement>
+					<font size="7" isBold="false"/>
+				</textElement>
+				<text><![CDATA[NÚMERO DE RECIBO]]></text>
+			</staticText>
+			<line>
+				<reportElement x="275" y="32" width="1" height="31"/>
+			</line>
+			<line>
+				<reportElement x="160" y="32" width="216" height="1"/>
+			</line>
+			<textField>
+				<reportElement x="286" y="48" width="87" height="16"/>
+				<textElement>
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression class="java.lang.String"><![CDATA[$F{num_recibo}]]></textFieldExpression>
+			</textField>
+			<textField pattern="MMMMM-yyyy">
+				<reportElement x="175" y="47" width="89" height="16"/>
+				<textElement>
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression class="java.util.Date"><![CDATA[$F{fecha_emi}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="271" y="6" width="100" height="13"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression class="java.lang.String"><![CDATA[$F{cod_catastral}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="271" y="19" width="100" height="13"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression class="java.lang.String"><![CDATA[$F{num_inscrip}.toString()]]></textFieldExpression>
+			</textField>
+		</band>
+	</title>
+	<pageHeader>
+		<band height="114" splitType="Stretch">
+			<staticText>
+				<reportElement x="16" y="5" width="47" height="13"/>
+				<textElement>
+					<font size="7"/>
+				</textElement>
+				<text><![CDATA[Nombre]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="16" y="18" width="47" height="12"/>
+				<textElement>
+					<font size="7"/>
+				</textElement>
+				<text><![CDATA[Dirección]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="63" y="5" width="300" height="13"/>
+				<textElement>
+					<font size="8" isBold="true"/>
+				</textElement>
+				<textFieldExpression class="java.lang.String"><![CDATA[$F{nombre}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="63" y="18" width="300" height="12"/>
+				<textElement>
+					<font size="8" isBold="true"/>
+				</textElement>
+				<textFieldExpression class="java.lang.String"><![CDATA[$F{direccion}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="16" y="30" width="47" height="11"/>
+				<textElement>
+					<font size="7" isBold="false"/>
+				</textElement>
+				<textFieldExpression class="java.lang.String"><![CDATA[$F{tipo_documento}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="63" y="30" width="165" height="11"/>
+				<textElement>
+					<font size="8" isBold="true"/>
+				</textElement>
+				<textFieldExpression class="java.lang.String"><![CDATA[$F{codigo}]]></textFieldExpression>
+			</textField>
+			<rectangle>
+				<reportElement x="17" y="56" width="191" height="54"/>
+			</rectangle>
+			<staticText>
+				<reportElement x="17" y="56" width="77" height="14"/>
+				<box>
+					<topPen lineWidth="0.75"/>
+					<leftPen lineWidth="0.75"/>
+					<bottomPen lineWidth="0.75"/>
+					<rightPen lineWidth="0.75"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<text><![CDATA[MEDIDOR]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="94" y="56" width="54" height="14"/>
+				<box>
+					<topPen lineWidth="0.75"/>
+					<leftPen lineWidth="0.75"/>
+					<bottomPen lineWidth="0.75"/>
+					<rightPen lineWidth="0.75"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<text><![CDATA[Períodos]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="148" y="56" width="60" height="14"/>
+				<box>
+					<topPen lineWidth="0.75"/>
+					<leftPen lineWidth="0.75"/>
+					<bottomPen lineWidth="0.75"/>
+					<rightPen lineWidth="0.75"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<text><![CDATA[Lecturas]]></text>
+			</staticText>
+			<textField isBlankWhenNull="true">
+				<reportElement x="17" y="70" width="77" height="20"/>
+				<box>
+					<topPen lineWidth="0.75"/>
+					<leftPen lineWidth="0.75"/>
+					<bottomPen lineWidth="0.75"/>
+					<rightPen lineWidth="0.75"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8" isBold="true"/>
+				</textElement>
+				<textFieldExpression class="java.lang.String"><![CDATA[$F{medidor}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="17" y="90" width="77" height="20"/>
+				<box>
+					<topPen lineWidth="0.75"/>
+					<leftPen lineWidth="0.75"/>
+					<bottomPen lineWidth="0.75"/>
+					<rightPen lineWidth="0.75"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle" markup="styled">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression class="java.lang.String"><![CDATA["Consumo : "+"<style isBold=\"true\">"+$F{consumo}.toString()+" </style>m<SUP>3</SUP>."]]></textFieldExpression>
+			</textField>
+			<textField pattern="dd/MM/yyyy" isBlankWhenNull="true">
+				<reportElement x="94" y="70" width="54" height="20"/>
+				<box>
+					<topPen lineWidth="0.75"/>
+					<leftPen lineWidth="0.75"/>
+					<bottomPen lineWidth="0.75"/>
+					<rightPen lineWidth="0.75"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression class="java.util.Date"><![CDATA[$F{fecha2}]]></textFieldExpression>
+			</textField>
+			<textField pattern="dd/MM/yyyy" isBlankWhenNull="true">
+				<reportElement x="94" y="90" width="54" height="20"/>
+				<box>
+					<topPen lineWidth="0.75"/>
+					<leftPen lineWidth="0.75"/>
+					<bottomPen lineWidth="0.75"/>
+					<rightPen lineWidth="0.75"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression class="java.util.Date"><![CDATA[$F{fecha1}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="148" y="70" width="60" height="20"/>
+				<box>
+					<topPen lineWidth="0.75"/>
+					<leftPen lineWidth="0.75"/>
+					<bottomPen lineWidth="0.75"/>
+					<rightPen lineWidth="0.75"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression class="java.lang.Integer"><![CDATA[$F{lectura2}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="148" y="90" width="60" height="20"/>
+				<box>
+					<topPen lineWidth="0.75"/>
+					<leftPen lineWidth="0.75"/>
+					<bottomPen lineWidth="0.75"/>
+					<rightPen lineWidth="0.75"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression class="java.lang.Integer"><![CDATA[$F{lectura1}]]></textFieldExpression>
+			</textField>
+			<subreport>
+				<reportElement x="228" y="41" width="135" height="69"/>
+				<subreportParameter name="num_inscrip">
+					<subreportParameterExpression><![CDATA[$F{num_inscrip}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="fecha_emi">
+					<subreportParameterExpression><![CDATA[$F{fecha_emi}]]></subreportParameterExpression>
+				</subreportParameter>
+				<connectionExpression><![CDATA[$P{REPORT_CONNECTION}]]></connectionExpression>
+				<subreportExpression class="java.lang.String"><![CDATA[$P{SUBREPORT_DIR} + "Rep_Mac_ReciboPago_x_NumRecibo_Char.jasper"]]></subreportExpression>
+			</subreport>
+			<staticText>
+				<reportElement x="228" y="30" width="112" height="11"/>
+				<box>
+					<topPen lineWidth="0.0"/>
+					<leftPen lineWidth="0.0"/>
+					<bottomPen lineWidth="0.0"/>
+					<rightPen lineWidth="0.0"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="6"/>
+				</textElement>
+				<text><![CDATA[EVOLUCION DE CONSUMOS]]></text>
+			</staticText>
+		</band>
+	</pageHeader>
+	<columnHeader>
+		<band splitType="Stretch"/>
+	</columnHeader>
+	<detail>
+		<band height="184" splitType="Stretch">
+			<rectangle>
+				<reportElement x="0" y="13" width="375" height="152"/>
+			</rectangle>
+			<staticText>
+				<reportElement x="228" y="117" width="47" height="11"/>
+				<textElement>
+					<font size="7"/>
+				</textElement>
+				<text><![CDATA[SUBTOTAL :]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="204" y="148" width="81" height="14"/>
+				<textElement>
+					<font size="7" isBold="true"/>
+				</textElement>
+				<text><![CDATA[TOTAL A PAGAR :]]></text>
+			</staticText>
+			<subreport>
+				<reportElement x="5" y="17" width="365" height="100"/>
+				<subreportParameter name="v_id_cor_fac">
+					<subreportParameterExpression><![CDATA[$F{id_corre_recfac}]]></subreportParameterExpression>
+				</subreportParameter>
+				<connectionExpression><![CDATA[$P{REPORT_CONNECTION}]]></connectionExpression>
+				<subreportExpression class="java.lang.String"><![CDATA[$P{SUBREPORT_DIR} + "Rep_Mac_DetalleReciboPago_Facturacion.jasper"]]></subreportExpression>
+			</subreport>
+			<textField pattern="">
+				<reportElement x="0" y="170" width="376" height="13"/>
+				<textElement>
+					<font size="10" isBold="true"/>
+				</textElement>
+				<textFieldExpression class="java.lang.String"><![CDATA[$P{REPORT_SCRIPTLET}.convertirLetras($F{total}.intValue())+" CON "+$V{decimales}.intValue()+"/100 SOLES"]]></textFieldExpression>
+			</textField>
+			<textField pattern="###0.00">
+				<reportElement x="295" y="117" width="63" height="11"/>
+				<textElement textAlignment="Right">
+					<font size="7"/>
+				</textElement>
+				<textFieldExpression class="java.lang.String"><![CDATA[$P{REPORT_SCRIPTLET}.convertir_Monedas_SinSigno($F{sub_total}.doubleValue())]]></textFieldExpression>
+			</textField>
+			<textField pattern="###0.00">
+				<reportElement x="295" y="128" width="63" height="10"/>
+				<textElement textAlignment="Right">
+					<font size="7"/>
+				</textElement>
+				<textFieldExpression class="java.lang.String"><![CDATA[$P{REPORT_SCRIPTLET}.convertir_Monedas_SinSigno($F{igv}.doubleValue())]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="228" y="138" width="47" height="10"/>
+				<textElement>
+					<font size="7"/>
+				</textElement>
+				<text><![CDATA[REDONDEO :]]></text>
+			</staticText>
+			<textField pattern="###0.00">
+				<reportElement x="297" y="137" width="61" height="11"/>
+				<textElement textAlignment="Right">
+					<font size="7"/>
+				</textElement>
+				<textFieldExpression class="java.lang.String"><![CDATA[$P{REPORT_SCRIPTLET}.convertir_Monedas_SinSigno($F{redondeoo}.doubleValue())]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement mode="Transparent" x="3" y="86" width="244" height="62" forecolor="#99FF99" backcolor="#CCFFCC"/>
+				<textElement textAlignment="Center">
+					<font size="32" isBold="true"/>
+				</textElement>
+				<textFieldExpression class="java.lang.String"><![CDATA[$P{duplicado}?"DUPLICADO":""]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="11" y="3" width="145" height="10"/>
+				<textElement>
+					<font size="8" isBold="true" isItalic="true"/>
+				</textElement>
+				<text><![CDATA[DESCRIPCIÓN DE CONCEPTOS]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="231" y="2" width="70" height="10"/>
+				<textElement>
+					<font size="8" isBold="true" isItalic="true"/>
+				</textElement>
+				<text><![CDATA[NO IMPONIBLE]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="317" y="2" width="50" height="10"/>
+				<textElement>
+					<font size="8" isBold="true" isItalic="true"/>
+				</textElement>
+				<text><![CDATA[IMPONIBLE]]></text>
+			</staticText>
+			<textField pattern="###0.00">
+				<reportElement x="228" y="127" width="46" height="10"/>
+				<textElement textAlignment="Left">
+					<font size="7"/>
+				</textElement>
+				<textFieldExpression class="java.lang.String"><![CDATA["I.G.V. "+$F{igv_utilizado}+"%"]]></textFieldExpression>
+			</textField>
+			<textField pattern="¤ *****#,##0.00" isBlankWhenNull="true">
+				<reportElement mode="Opaque" x="294" y="148" width="64" height="12" backcolor="#F0F0F0"/>
+				<textElement textAlignment="Right">
+					<font size="7" isBold="true"/>
+				</textElement>
+				<textFieldExpression class="java.lang.String"><![CDATA[$P{REPORT_SCRIPTLET}.convertir_Monedas_Astericos($F{total}.doubleValue())]]></textFieldExpression>
+			</textField>
+		</band>
+	</detail>
+	<columnFooter>
+		<band splitType="Stretch"/>
+	</columnFooter>
+	<pageFooter>
+		<band height="185" splitType="Stretch">
+			<line>
+				<reportElement x="105" y="102" width="1" height="34"/>
+			</line>
+			<rectangle radius="7">
+				<reportElement x="0" y="102" width="376" height="34"/>
+			</rectangle>
+			<staticText>
+				<reportElement x="114" y="105" width="91" height="11"/>
+				<textElement>
+					<font size="8"/>
+				</textElement>
+				<text><![CDATA[ULTIMO DIA DE PAGO]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="11" y="105" width="87" height="11"/>
+				<textElement>
+					<font size="8"/>
+				</textElement>
+				<text><![CDATA[FECHA DE EMISION]]></text>
+			</staticText>
+			<line>
+				<reportElement x="211" y="102" width="1" height="34"/>
+			</line>
+			<staticText>
+				<reportElement x="217" y="122" width="81" height="12"/>
+				<textElement>
+					<font size="8"/>
+				</textElement>
+				<text><![CDATA[TOTAL A PAGAR]]></text>
+			</staticText>
+			<rectangle radius="7">
+				<reportElement x="0" y="0" width="376" height="69"/>
+			</rectangle>
+			<staticText>
+				<reportElement x="11" y="52" width="87" height="12"/>
+				<textElement>
+					<font size="7" isBold="true"/>
+				</textElement>
+				<text><![CDATA[FECHA DE EMISIÓN :]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="212" y="52" width="92" height="12"/>
+				<textElement>
+					<font size="7" isBold="true"/>
+				</textElement>
+				<text><![CDATA[ÚLTIMO DÍA DE PAGO]]></text>
+			</staticText>
+			<line>
+				<reportElement x="1" y="46" width="375" height="1"/>
+			</line>
+			<line>
+				<reportElement x="212" y="119" width="164" height="1"/>
+			</line>
+			<textField pattern="dd/MM/yyyy">
+				<reportElement x="98" y="52" width="100" height="13"/>
+				<textElement>
+					<font size="7"/>
+				</textElement>
+				<textFieldExpression class="java.util.Date"><![CDATA[$F{fecha_emi}]]></textFieldExpression>
+			</textField>
+			<textField pattern="dd/MM/yyyy">
+				<reportElement x="304" y="52" width="59" height="17"/>
+				<textElement>
+					<font size="7"/>
+				</textElement>
+				<textFieldExpression class="java.util.Date"><![CDATA[$F{fecha_exp}]]></textFieldExpression>
+			</textField>
+			<textField pattern="">
+				<reportElement x="1" y="139" width="375" height="18"/>
+				<textElement>
+					<font size="10" isBold="true"/>
+				</textElement>
+				<textFieldExpression class="java.lang.String"><![CDATA[$P{REPORT_SCRIPTLET}.convertirLetras($F{total}.intValue()) + " CON "+$V{decimales}.intValue()+"/100 SOLES"]]></textFieldExpression>
+			</textField>
+			<textField pattern="dd/MM/yyyy">
+				<reportElement x="11" y="119" width="87" height="12"/>
+				<textElement textAlignment="Center">
+					<font size="7" isBold="true"/>
+				</textElement>
+				<textFieldExpression class="java.util.Date"><![CDATA[$F{fecha_emi}]]></textFieldExpression>
+			</textField>
+			<textField pattern="dd/MM/yyyy">
+				<reportElement x="116" y="119" width="75" height="12"/>
+				<textElement textAlignment="Center">
+					<font size="7" isBold="true"/>
+				</textElement>
+				<textFieldExpression class="java.util.Date"><![CDATA[$F{fecha_exp}]]></textFieldExpression>
+			</textField>
+			<textField pattern="MMMMM-yyyy">
+				<reportElement x="218" y="105" width="71" height="11"/>
+				<textElement>
+					<font size="7" isBold="true"/>
+				</textElement>
+				<textFieldExpression class="java.util.Date"><![CDATA[$F{fecha_emi}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="292" y="105" width="78" height="11"/>
+				<textElement>
+					<font size="7" isBold="true"/>
+				</textElement>
+				<textFieldExpression class="java.lang.String"><![CDATA[$F{num_recibo}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="63" y="159" width="277" height="25"/>
+				<textElement textAlignment="Center">
+					<font size="20" isBold="true"/>
+				</textElement>
+				<textFieldExpression class="java.lang.String"><![CDATA["*"+$F{num_recibo}.toString()+"*"]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="114" y="89" width="259" height="13"/>
+				<textElement textAlignment="Right">
+					<font size="7" isBold="false"/>
+				</textElement>
+				<textFieldExpression class="java.lang.String"><![CDATA[$F{num_inscrip}.toString()+" - "+$F{nombre}+" - "+$F{cod_catastral}]]></textFieldExpression>
+			</textField>
+			<textField pattern="¤ *****#,##0.00" isBlankWhenNull="true">
+				<reportElement mode="Opaque" x="298" y="122" width="64" height="12" backcolor="#F0F0F0"/>
+				<textElement textAlignment="Right">
+					<font size="7" isBold="true"/>
+				</textElement>
+				<textFieldExpression class="java.lang.String"><![CDATA[$P{REPORT_SCRIPTLET}.convertir_Monedas_Astericos($F{total}.doubleValue())]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement mode="Transparent" x="1" y="81" width="212" height="58" forecolor="#99FF99" backcolor="#CCFFCC"/>
+				<textElement textAlignment="Center">
+					<font size="18" isBold="true"/>
+				</textElement>
+				<textFieldExpression class="java.lang.String"><![CDATA[$P{duplicado}?"DUPLICADO":""]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="6" y="0" width="364" height="12"/>
+				<textElement>
+					<font size="7" isBold="true"/>
+				</textElement>
+				<textFieldExpression class="java.lang.String"><![CDATA[$F{m_basico}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="6" y="12" width="364" height="12"/>
+				<textElement>
+					<font size="7" isBold="false"/>
+				</textElement>
+				<textFieldExpression class="java.lang.String"><![CDATA["* "+$F{m_aviso}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="6" y="24" width="364" height="12"/>
+				<textElement>
+					<font size="7" isBold="false"/>
+				</textElement>
+				<textFieldExpression class="java.lang.String"><![CDATA["* "+$F{m_especial}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="6" y="34" width="364" height="12"/>
+				<textElement>
+					<font size="7" isBold="false"/>
+				</textElement>
+				<textFieldExpression class="java.lang.String"><![CDATA["* "+$F{m_dirigido}]]></textFieldExpression>
+			</textField>
+			<line>
+				<reportElement x="105" y="102" width="1" height="34"/>
+			</line>
+		</band>
+	</pageFooter>
+	<summary>
+		<band splitType="Stretch"/>
+	</summary>
+</jasperReport>

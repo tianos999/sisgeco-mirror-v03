@@ -1,0 +1,18 @@
+<html>
+    <head>        
+        <link rel="shortcut icon" href="https://www.epsgrau.pe/webpage/common/img/logo.ico" type="image/x-icon"></link>
+        <!--<meta http-equiv="content-type" content="text/html; charset=utf-8"/>--> <!-- HTML MOSTRADO EN WEB, NO RECONOCE TILDES A PESAR DE ESTA LINEA, EN confirmación-atencion-problema.html (vista en email) si reconoce tilds aún sin esa línea-->
+        <meta name="viewport" content="width=device-width, initial-scale=1"></meta>        
+        <title>MENSAJE</title>
+        <style>
+            .container{color:#666;width: 500px;margin: 0 auto;text-align: center;}
+            body {margin: 0;font-family: Helvetica, Arial, Sans-serif;}
+        </style>
+    </head>
+    <body>
+        <div class="container">
+            <img src="https://www.epsgrau.pe/webpage/controlador/archivos/19865.png" alt="EPS GRAU"></img>
+            <p th:text="${mensaje}"></p><br></br>            
+        </div>        
+    </body>
+</html>

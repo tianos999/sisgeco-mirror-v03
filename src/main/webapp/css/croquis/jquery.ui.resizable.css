@@ -1,0 +1,20 @@
+/*
+ * jQuery UI Resizable @VERSION
+ *
+ * Copyright 2010, AUTHORS.txt (http://jqueryui.com/about)
+ * Dual licensed under the MIT or GPL Version 2 licenses.
+ * http://jquery.org/license
+ *
+ * http://docs.jquery.com/UI/Resizable#theming
+ */
+.ui-resizable { position: relative;}
+.ui-resizable-handle { position: absolute;font-size: 0.1px;z-index: 99999; display: block; }
+.ui-resizable-disabled .ui-resizable-handle, .ui-resizable-autohide .ui-resizable-handle { display: none; }
+.ui-resizable-n { cursor: n-resize; height: 1px; width: 100%; top: -1px; left: 0; }
+.ui-resizable-s { cursor: s-resize; height: 1px; width: 100%; bottom: -6px; left: 0; }
+.ui-resizable-e { cursor: e-resize; width: 1px; right: -5px; top: 0; height: 100%; }
+.ui-resizable-w { cursor: w-resize; width: 1px; left: -1px; top: 0; height: 100%; }
+.ui-resizable-se { cursor: se-resize; width: 2px; height: 9px; right: -5px; bottom: -1px; }
+.ui-resizable-sw { cursor: sw-resize; width: 2px; height: 9px; left: -1px; bottom: -1px; }
+.ui-resizable-nw { cursor: nw-resize; width: 2px; height: 9px; left: -1px; top: -1px; }
+.ui-resizable-ne { cursor: ne-resize; width: 2px; height: 9px; right: -7px; top: -1px;}

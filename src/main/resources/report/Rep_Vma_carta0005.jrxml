@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="report name" pageWidth="595" pageHeight="842" columnWidth="535" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="c5390674-f7fe-4604-8f39-13f6d43564f1">
+	<property name="ireport.zoom" value="1.771561000000002"/>
+	<property name="ireport.x" value="0"/>
+	<property name="ireport.y" value="71"/>
+	<parameter name="numInscripcion" class="java.lang.Long"/>
+	<parameter name="SUBREPORT_DIR" class="java.lang.String"/>
+	<queryString>
+		<![CDATA[select * from sp_obtener_datos_usuario_und_x_suministro($P{numInscripcion});]]>
+	</queryString>
+	<field name="num_und" class="java.lang.Long"/>
+	<field name="ciiu_descripcion" class="java.lang.String"/>
+	<field name="fecha_inspeccion_s" class="java.lang.String"/>
+	<field name="suministro" class="java.lang.Long"/>
+	<field name="titular" class="java.lang.String"/>
+	<field name="direccion" class="java.lang.String"/>
+	<field name="parametros_anexo1" class="java.lang.String"/>
+	<field name="factor_ajuste_total" class="java.math.BigDecimal"/>
+	<field name="parametros_anexo2" class="java.lang.String"/>
+	<field name="fecha_muestra" class="java.lang.String"/>
+	<field name="mes_a_facturar" class="java.lang.String"/>
+	<title>
+		<band height="204" splitType="Stretch">
+			<textField>
+				<reportElement x="47" y="123" width="454" height="20" uuid="eb578d8d-473f-444e-80f8-009a7ee2ea1f"/>
+				<textElement verticalAlignment="Middle">
+					<font size="9"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Dirección "+$F{direccion}]]></textFieldExpression>
+			</textField>
+			<image>
+				<reportElement key="image-1" x="47" y="0" width="100" height="41" uuid="a3a7e621-fc43-4423-8c41-8751b68ad28c"/>
+				<imageExpression><![CDATA[$P{SUBREPORT_DIR}+"logoeps.jpg"]]></imageExpression>
+			</image>
+			<textField>
+				<reportElement x="47" y="83" width="362" height="20" uuid="ef326587-77b3-4f15-8c36-09eb38051a94"/>
+				<textElement verticalAlignment="Middle">
+					<font size="9"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Señor(es) "+$F{titular}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="47" y="53" width="237" height="20" uuid="b1aed8e9-0308-4700-ad67-a924e98a48e4"/>
+				<textElement verticalAlignment="Middle">
+					<font size="9"/>
+				</textElement>
+				<text><![CDATA[CARTA N°XXX-2024-EPS GRAU S.A-340.30-340]]></text>
+			</staticText>
+			<textField pattern="dd MMMMM yyyy">
+				<reportElement x="365" y="41" width="136" height="20" uuid="f07a3cc0-a4c3-4c6a-955a-6ce888c31c30"/>
+				<textElement verticalAlignment="Middle">
+					<font size="9" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[new Date()]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="47" y="103" width="362" height="20" uuid="a166c145-ba05-4a48-9513-4c839dd145ef"/>
+				<textElement verticalAlignment="Middle">
+					<font size="9"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Titular de la Conexión con Código de Suministro N° "+$F{suministro}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="296" y="41" width="69" height="20" uuid="becff84f-f6b7-4407-b82c-ac0bd8fb925a"/>
+				<box rightPadding="2"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font size="9" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Piura]]></text>
+			</staticText>
+			<image>
+				<reportElement key="image-1" x="401" y="0" width="100" height="41" uuid="fd9cec32-768f-416d-84bb-d8d43846f406"/>
+				<imageExpression><![CDATA[$P{SUBREPORT_DIR}+"logo_vma.jpg"]]></imageExpression>
+			</image>
+			<staticText>
+				<reportElement x="98" y="143" width="403" height="30" uuid="e3b05a33-b26f-41a9-a31a-d0a74b5c4ed6"/>
+				<textElement verticalAlignment="Middle">
+					<font size="9"/>
+				</textElement>
+				<text><![CDATA[: Otorgamiento Ampliación de plazo para adecuación de descargas no domésticas en cumplimiento normativa VMA]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="47" y="143" width="51" height="20" uuid="2378bb4d-31ad-48a2-9077-8038f483b8cc"/>
+				<textElement verticalAlignment="Middle">
+					<font size="9" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Asunto]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="47" y="173" width="51" height="20" uuid="be83bc17-c811-42c0-b787-03ff9a9aed78"/>
+				<textElement verticalAlignment="Middle">
+					<font size="9" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Referencia]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="98" y="173" width="403" height="20" uuid="f37d0a44-5414-4e91-9fea-4a6981616f4d"/>
+				<textElement verticalAlignment="Middle"/>
+				<text><![CDATA[:]]></text>
+			</staticText>
+		</band>
+	</title>
+	<pageHeader>
+		<band height="488" splitType="Stretch">
+			<textField>
+				<reportElement x="47" y="0" width="454" height="488" uuid="ab036214-108b-4c83-b835-3750907a3662"/>
+				<textElement textAlignment="Justified" markup="html">
+					<font size="9"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Tengo el agrado de dirigirme a usted, en atención al documento de la referencia, por medio del cual su representada ha solicitado ampliación de plazo para que pueda realizar las acciones destinadas a la adecuación de sus descargas no domésticas por la actividad no doméstica <b>"+$F{ciiu_descripcion}+"</b> manteniendo aún exceso VMA de los parámetros: <b>"+$F{parametros_anexo1}+" del Anexo N°01</b> y de los parámetros: <b>"+$F{parametros_anexo2}+" del Anexo N°02</b> del <b>D.S Nº010-2019-VIVIENDA.</b><br><br>"+"Así mismo, en concordancia con el artículo 27° del D.S Nº010-2019-VIVIENDA, que establece que, la finalidad de la normativa vigente es el cumplimiento de los VMA para evitar el deterioro de las instalaciones sanitarias teniendo en cuenta los compromiso que están asumiendo los usuarios no domésticos (UND), por lo que se <b>le otorgará un plazo adicional por única vez de sesenta (60) días calendarios contados a partir de recibida la presente notificación</b> para que implemente las medidas correctivas necesarias que le permitan cumplir con los VMA, <b>vencido el plazo y si no presenta nuevos resultados de análisis de los parámetros excedidos se procederá a realizar la suspensión temporal de los servicios de agua potable y alcantarillado sanitario.</b><br><br>"+"Cabe mencionar que, <b>deberá comunicar a la EPS GRAU con al menos cinco (05) hábiles de anticipación el día y hora de la toma de muestra de parte por el laboratorio acreditado, caso contrario no se validará los nuevos resultados de análisis presentados; además deberá presentar las evidencias de las mejoras implementadas para el control de sus aguas residuales no domésticas los cuales son: capacitación al personal en manejo de residuos sólidos y líquidos para buen uso del sistema de alcantarillado, limpieza y mantenimiento del sistema de alcantarillado, implementación de tratamientos físico y químicos (trampa de grasa, retención de sólidos, sedimentadores, tratamiento biológico, entre otros que se requiera)</b> en conjunto con sus nuevos resultados de análisis de los parámetros excedidos.<br><br>"+"Cualquier información y/o consulta deberá ser dirigida a la EPS GRAU S.A y entregada en la oficina responsable ubicada en la Av. Luis Eguiguren (Av. Ex Málaga)- Av. Las Casuarinas-Urb. Santa Isabel, al costado de las oficinas de registros públicos (SUNARP), o enviar mediante <b>correo electrónico vma_grau@epsgrau.com.pe o Celular / Whatsapp: 976388381.</b><br><br>Se adjunta Tríptico con la normativa vigente VMA.<br><br>Hago propicia la oportunidad para expresarle los sentimientos de mi especial consideración.<br><br>Atentamente"]]></textFieldExpression>
+			</textField>
+		</band>
+	</pageHeader>
+</jasperReport>

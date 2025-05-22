@@ -1,0 +1,131 @@
+/*
+ * To change this template, choose Tools | Templates
+ * and open the template in the editor.
+ */
+package helper;
+
+import java.math.BigDecimal;
+import java.sql.Time;
+import java.text.ParseException;
+import java.util.Date;
+import javax.servlet.http.HttpServletRequest;
+import net.sf.json.JSONArray;
+import net.sf.json.JSONObject;
+
+/**
+ *
+ * @author pablojesus
+ */
+public class Util_Request {
+
+    public static String getStringUpper(HttpServletRequest request, String name) {
+        String stringParameter = request.getParameter(name);
+        return stringParameter == null || stringParameter.trim().isEmpty() || stringParameter.trim().equalsIgnoreCase("null") ? null : stringParameter.trim().toUpperCase();
+    }
+
+    public static String getString(HttpServletRequest request, String name) {
+        String stringParameter = request.getParameter(name);
+        return stringParameter == null || stringParameter.trim().isEmpty() || stringParameter.trim().equalsIgnoreCase("null") ? null : stringParameter.trim();
+    }
+
+    public static String getStringEmpty(HttpServletRequest request, String name) {
+        String stringParameter = request.getParameter(name);
+        return stringParameter == null || stringParameter.trim().equalsIgnoreCase("null") ? null : stringParameter.trim();
+    }
+
+    public static String[] getListStringConSeparador(HttpServletRequest request, String name, String separador) {
+        String stringParameter = request.getParameter(name);
+        return stringParameter == null || stringParameter.trim().equalsIgnoreCase("null") || stringParameter.trim().isEmpty() ? null : stringParameter.trim().split(separador);
+    }
+
+    private static void verificarLongitudCadena(String valor, String etiqueta, String atributo, Class entidad) throws Exception {
+        if (valor != null && !valor.isEmpty()) {
+            int longitudCadenaMaxima = entidad.getDeclaredField(atributo).getAnnotation(javax.persistence.Column.class).length();
+            if (valor.length() > longitudCadenaMaxima) {
+                throw new RuntimeException(etiqueta + " EXCEDE EL TAMAÑO PERMITIDO (" + longitudCadenaMaxima + " CARACTERES)");
+            }
+        }
+    }
+
+    public static String getStringConLimite(HttpServletRequest request, String nombreParametro, String descripcion, String atributoEntidad, Class entidad) throws Exception {
+        String stringParameter = getString(request, nombreParametro);
+        verificarLongitudCadena(stringParameter, descripcion, atributoEntidad, entidad);
+        return stringParameter;
+    }
+
+    public static String getStringUpperConLimite(HttpServletRequest request, String nombreParametro, String descripcion, String atributo, Class entidad) throws Exception {
+        String stringParameter = getStringUpper(request, nombreParametro);
+        verificarLongitudCadena(stringParameter, descripcion, atributo, entidad);
+        return stringParameter;
+    }
+
+    public static Integer getInt(HttpServletRequest request, String name) {
+        String stringParameter = request.getParameter(name);
+        return stringParameter == null || stringParameter.trim().isEmpty() || stringParameter.trim().equalsIgnoreCase("null") ? null : Integer.parseInt(stringParameter.trim(), 10);
+    }
+
+    public static Double getDouble(HttpServletRequest request, String name) {
+        String stringParameter = request.getParameter(name);
+        return stringParameter == null || stringParameter.trim().isEmpty() || stringParameter.trim().equalsIgnoreCase("null") ? null : Double.parseDouble(stringParameter.trim());
+    }
+
+    public static Long getLong(HttpServletRequest request, String name) {
+        String stringParameter = request.getParameter(name);
+        return stringParameter == null || stringParameter.trim().isEmpty() || stringParameter.trim().equalsIgnoreCase("null") ? null : Long.parseLong(stringParameter.trim());
+    }
+
+    public static Float getFloat(HttpServletRequest request, String name) {
+        String stringParameter = request.getParameter(name);
+        return stringParameter == null || stringParameter.trim().isEmpty() || stringParameter.trim().equalsIgnoreCase("null") ? null : Float.parseFloat(stringParameter.trim());
+    }
+
+    public static Date getDate(HttpServletRequest request, String name) throws ParseException {
+        String stringParameter = request.getParameter(name);
+        return stringParameter == null || stringParameter.trim().isEmpty() || stringParameter.trim().equalsIgnoreCase("null") ? null : Fecha.getDate(stringParameter.trim());
+    }
+    
+    public static Date getDateFormato(HttpServletRequest request, String name, String formato) throws ParseException {
+        String stringParameter = request.getParameter(name);
+        return stringParameter == null || stringParameter.trim().isEmpty() || stringParameter.trim().equalsIgnoreCase("null") ? null : Fecha.getDateConFormato(stringParameter.trim(), formato);
+    }
+
+    public static Boolean getBoolean(HttpServletRequest request, String name) {
+        String stringParameter = request.getParameter(name);
+        return stringParameter == null || stringParameter.trim().isEmpty() || stringParameter.trim().equalsIgnoreCase("null") ? null : Boolean.valueOf(stringParameter);
+    }
+
+    public static Time getHora(HttpServletRequest request, String name) throws ParseException {
+        String stringParameter = request.getParameter(name);
+
+        if (stringParameter == null || stringParameter.trim().isEmpty() || stringParameter.trim().equalsIgnoreCase("null")) {
+            return null;
+        } else {
+            stringParameter = Fecha.cambiarFormato(stringParameter, "hh:mm a", "HH:mm");
+            return new Time(Integer.parseInt(stringParameter.substring(0, 2)), Integer.parseInt(stringParameter.substring(3, 5)), 0);
+        }
+
+    }
+
+    public static BigDecimal getBigDecimal(HttpServletRequest request, String name) {
+        String stringParameter = request.getParameter(name);
+        return stringParameter == null || stringParameter.trim().isEmpty() || stringParameter.trim().equalsIgnoreCase("null") ? null : new BigDecimal(stringParameter.trim());
+    }
+    
+    public static String getStringFromJSONArray(String StringJSONArray, String nombreKey) {
+        String cadena = "";
+        if(StringJSONArray == null || StringJSONArray.trim().isEmpty() || StringJSONArray.trim().equalsIgnoreCase("null")) cadena = null;
+        else{
+            JSONArray jsona = JSONArray.fromObject(StringJSONArray);
+            for (int i = 0; i < jsona.size(); i++) {
+                JSONObject jSONObject = jsona.getJSONObject(i);
+                cadena += jSONObject.getString(nombreKey)+ (i==jsona.size()-1?"":",");
+            }
+        }                    
+        return cadena;
+    }
+    
+    public static String getStringFromJSONObject(JSONObject jsonObject, String name) {
+        String stringParameter = jsonObject.getString(name);
+        return stringParameter == null || stringParameter.trim().isEmpty() || stringParameter.trim().equalsIgnoreCase("null") ? null : stringParameter.trim();
+    }
+}
