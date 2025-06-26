@@ -4,6 +4,13 @@
  */
 package mac.facade;
 
+import java.util.ArrayList;
+import java.util.List;
+
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.springframework.beans.factory.annotation.Autowired;
+
 import comercial.entity.TbCisternaPlacas;
 import comercial.entity.TbDistrito;
 import comercial.entity.TbEncuestador;
@@ -22,13 +29,8 @@ import comercial.entity.TbTasaMunicipalHistorico;
 import comercial.entity.TbTipoReclamoProblema;
 import comercial.entity.TbUsuarioEcoeficiencia;
 import helper.Fecha;
-import java.util.ArrayList;
-import java.util.List;
 import mac.business.BusinessAdministrarTablasLocal;
 import net.sf.json.JSONArray;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
-import org.springframework.beans.factory.annotation.Autowired;
 import pojo.mac_TableBeanBinding_TasasMunicipales;
 import servicio.ServicioListas;
 import to.TO_BasesEnVenta;

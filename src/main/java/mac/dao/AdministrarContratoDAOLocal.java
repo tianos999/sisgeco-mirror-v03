@@ -4,12 +4,14 @@
  */
 package mac.dao;
 
+import java.util.List;
+
+import org.hibernate.Session;
+
 import comercial.entity.TbContratoSuministro;
 import comercial.entity.TbConveniosSuministro;
 import comercial.entity.TbOficioRpta;
-import java.util.List;
-import javax.ejb.Local;
-import org.hibernate.Session;
+import jakarta.ejb.Local;
 
 /**
  *

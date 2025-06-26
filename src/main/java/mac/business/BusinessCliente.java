@@ -4,18 +4,19 @@
  */
 package mac.business;
 
+import java.util.List;
+
+import org.hibernate.Session;
+import org.hibernate.query.Query;
+import org.springframework.beans.factory.annotation.Autowired;
+
 import comercial.dao.entity.TbClienteFacadeLocal;
 import comercial.entity.TbCliente;
 import comercial.entity.TbClientePK;
 import comercial.entity.TbModelosCartasUsuario;
 import comercial.helper.Sesion;
 import exceptions.ExceptionComercial;
-import java.util.List;
 import mac.dao.ClienteDAOLocal;
-import org.hibernate.SQLQuery;
-import org.hibernate.Session;
-import org.hibernate.transform.Transformers;
-import org.springframework.beans.factory.annotation.Autowired;
 import pojo.mac_TableBeanBinding_Deudas_Cliente;
 
 /**
@@ -73,10 +74,10 @@ public class BusinessCliente implements BusinessClienteLocal {
         List<mac_TableBeanBinding_Deudas_Cliente> lista = null;
         try {
             s = Sesion.getSesionComercial();
-            SQLQuery sql = s.createSQLQuery("select * from sp_mac_buscar_deudas_cliente(?,?)");
-            sql.setString(0, tipoDoc);
-            sql.setString(1, numDoc);
-            sql.setResultTransformer(Transformers.aliasToBean(mac_TableBeanBinding_Deudas_Cliente.class));
+            Query<mac_TableBeanBinding_Deudas_Cliente> sql = s.createNativeQuery(
+            		"select * from sp_mac_buscar_deudas_cliente(?,?)", mac_TableBeanBinding_Deudas_Cliente.class);
+            sql.setParameter(1, tipoDoc);
+            sql.setParameter(2, numDoc);
             lista = sql.list();
         } finally {
             Sesion.cerrarSession(s);

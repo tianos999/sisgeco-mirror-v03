@@ -5,6 +5,10 @@
 
 package analisisconsumos.facade;
 
+import java.io.File;
+import java.sql.SQLException;
+import java.util.List;
+
 import analisisconsumos.business.ConsultarLocal;
 import analisisconsumos.business.ConsumoDiarioLocal;
 import analisisconsumos.business.ConsumosBeanBindingLocal;
@@ -21,9 +25,6 @@ import comercial.entity.TbProvincia;
 import comercial.entity.TbSectorComercial;
 import comercial.entity.TbVia;
 import comercial.entity.TbZona;
-import java.io.File;
-import java.sql.SQLException;
-import java.util.List;
 import pojo.CategoriaBean;
 import pojo.RegistroConsumoBean;
 import pojo.TableBeanBinding_EstadisticosConsumos;

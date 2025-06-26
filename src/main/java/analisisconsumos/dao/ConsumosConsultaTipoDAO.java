@@ -5,6 +5,11 @@
 
 package analisisconsumos.dao;
 
+import java.util.ArrayList;
+import java.util.List;
+
+import org.hibernate.Session;
+
 import analisisconsumos.dao.modelo.TbPeriodoFacadeLocal;
 import comercial.dao.entity.TbDistritoFacadeLocal;
 import comercial.dao.entity.TbGrupoFacadeLocal;
@@ -21,9 +26,6 @@ import comercial.entity.TbProvincia;
 import comercial.entity.TbSectorComercial;
 import comercial.entity.TbVia;
 import comercial.entity.TbZona;
-import java.util.ArrayList;
-import java.util.List;
-import org.hibernate.Session;
 import pojo.CategoriaBean;
 
 public class ConsumosConsultaTipoDAO implements ConsumosConsultaTipoDAOLocal {

@@ -4,27 +4,27 @@
  */
 package mac.business;
 
-import comercial.entity.TbCartera;
-import comercial.entity.TbCarteraDetalle;
-import comercial.entity.TbConvenio;
-import comercial.entity.TbConvenioSuspendido;
-import comercial.entity.TbConvenioCuotas;
-import comercial.entity.TbConvenioEncargatura;
-import comercial.entity.TbConvenioRecibos;
-import comercial.entity.TbConveniosSuministro;
-import exceptions.ExceptionComercial;
-import exceptions.ExceptionConvenio;
 import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.List;
-import mac.recurso.SimulacionConvenio;
+
 import org.hibernate.Session;
+
+import comercial.entity.TbCartera;
+import comercial.entity.TbCarteraDetalle;
+import comercial.entity.TbConvenio;
+import comercial.entity.TbConvenioCuotas;
+import comercial.entity.TbConvenioEncargatura;
+import comercial.entity.TbConvenioRecibos;
+import comercial.entity.TbConvenioSuspendido;
+import comercial.entity.TbConveniosSuministro;
+import exceptions.ExceptionComercial;
+import exceptions.ExceptionConvenio;
 import pojo.ConvenioCuota;
 import pojo.ConvenioEncargatura;
 import pojo.DesagueIndustrial;
 import pojo.ObjetoRegistrarConvenio;
 import pojo.RecursoApelacionResolucionSunass;
-import pojo.RecursoApelacionResolucionSunassArticulos;
 import pojo.RespuestaData;
 import pojo.TableBeanBinding_ConveniosAnular;
 import pojo.mac_TableBeanBinding_Consulta_Cuotas_Convenio;

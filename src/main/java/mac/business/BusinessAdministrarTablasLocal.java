@@ -4,6 +4,8 @@
  */
 package mac.business;
 
+import java.util.List;
+
 import comercial.entity.TbCisternaPlacas;
 import comercial.entity.TbEncuestador;
 import comercial.entity.TbLocalidadParametros;
@@ -19,14 +21,11 @@ import comercial.entity.TbTasaMunicipal;
 import comercial.entity.TbTasaMunicipalHistorico;
 import comercial.entity.TbTipoReclamoProblema;
 import comercial.entity.TbUsuarioEcoeficiencia;
-import java.util.List;
 import net.sf.json.JSONArray;
 import pojo.mac_TableBeanBinding_TasasMunicipales;
 import to.TO_BasesEnVenta;
 import to.TO_ChoferCisterna;
 import to.TO_CisternaPlacas;
-import to.TO_Notificador;
-import to.TO_ProblemaResponsable;
 
 /**
  *

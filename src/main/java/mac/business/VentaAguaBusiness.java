@@ -4,6 +4,29 @@
  */
 package mac.business;
 
+import java.math.BigDecimal;
+import java.math.BigInteger;
+import java.math.RoundingMode;
+import java.text.ParseException;
+import java.util.ArrayList;
+import java.util.Calendar;
+import java.util.Collection;
+import java.util.Collections;
+import java.util.Comparator;
+import java.util.Date;
+import java.util.GregorianCalendar;
+import java.util.List;
+
+import org.hibernate.HibernateException;
+import org.hibernate.Session;
+import org.hibernate.Transaction;
+import org.hibernate.query.Query;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.core.context.SecurityContextHolder;
+import org.springframework.security.core.userdetails.UserDetails;
+
 import catastro.business.BussinessSuministroLocal;
 import catastro.dao.AdministrarSuministroDAOLocal;
 import comercial.dao.entity.TbCategoriaFacadeLocal;
@@ -21,7 +44,6 @@ import comercial.entity.TbCargosSuministro;
 import comercial.entity.TbCategoria;
 import comercial.entity.TbCliente;
 import comercial.entity.TbClienteDireccion;
-import comercial.entity.TbComportamientoComercial;
 import comercial.entity.TbCompraVales;
 import comercial.entity.TbConceptos;
 import comercial.entity.TbDistrito;
@@ -52,18 +74,6 @@ import helper.Funciones;
 import helper.ImporteDetalle;
 import helper.ImporteIGVMontoTotal;
 import helper.Utiles_Convert_Entidad_TO;
-import java.math.BigDecimal;
-import java.math.BigInteger;
-import java.math.RoundingMode;
-import java.text.ParseException;
-import java.util.ArrayList;
-import java.util.Calendar;
-import java.util.Collection;
-import java.util.Collections;
-import java.util.Comparator;
-import java.util.Date;
-import java.util.GregorianCalendar;
-import java.util.List;
 import mac.dao.AdministrarSolicitudesDAOLocal;
 import mac.dao.ValeMACDAOLocal;
 import mac.recurso.InfoSolicitudEmisionVales;
@@ -72,15 +82,6 @@ import mac.recurso.InfoValeDespacho;
 import mac.recurso.ObjetoRegistrarEmisionVales;
 import mac.recurso.ObjetoRegistrarSolicitudServicio;
 import mac.recurso.ObjetoRegistrarSolicitudVentaAgua;
-import org.hibernate.HibernateException;
-import org.hibernate.Query;
-import org.hibernate.Session;
-import org.hibernate.Transaction;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.security.core.context.SecurityContextHolder;
-import org.springframework.security.core.userdetails.UserDetails;
 import pojo.RecuperoMasivoVentaAgua;
 import pojo.RecuperoVentaAgua;
 import pojo.TableBeanBinding_ClienteDireccion;
@@ -1411,7 +1412,14 @@ public class VentaAguaBusiness implements VentaAguaBusinessLocal {
                 fecVencimientoVale = Fecha.obtenerfechaAPartirDeNumeroDeDias(objREV.getNumDiasFechaVencimiento());
                 tbVale.setFechaVencimiento(fecVencimientoVale);
                 tbVale.setIdCliente(tbCompraVales.getIdCliente());
-                TbPozo tbPozo = (TbPozo) s.getNamedQuery("TbPozo.findByIdCorrPozo").setLong("idCorrPozo", objREV.getIdPozo()).uniqueResult();
+                TbPozo tbPozo = s.createNamedQuery("TbPozo.findByIdCorrPozo", TbPozo.class)
+                		.setParameter("idCorrPozo", objREV.getIdPozo())
+                		.uniqueResultOptional()
+                		.orElse(null);
+
+                
+                
+                
                 tbVale.setTbPozo(tbPozo);
                 tbVale.setIdDistrito(tbCompraVales.getIdDistrito());
                 tbVale.setIdEstadoValeT(Parametro.idEstadoVale_EMITIDO.getVal());
@@ -1432,7 +1440,7 @@ public class VentaAguaBusiness implements VentaAguaBusinessLocal {
                 tbVale.setTbCompraVales(tbCompraVales);
                 tbVale.setTotalVales(cantidadValesActual + cantidadVales.intValue());
 //                tbValeFacadeLocal.create(s, tbVale);
-                s.save(tbVale);
+                s.persist(tbVale);
 
                 //Guardar guia de remision - por cada vale se registra una guia de remision
                 TO_ValeGuiaRemision tvgr = objREV.getToValeGuiaRemision();
@@ -1452,7 +1460,7 @@ public class VentaAguaBusiness implements VentaAguaBusinessLocal {
                 tbValeGuiaRemision.setMarcaPlacaTransporte(tvgr.getMarcaPlacaTransporte());
                 tbValeGuiaRemision.setLicenciaConducirTransporte(tvgr.getLicenciaConducirTransporte());
                 tbValeGuiaRemision.setTbVale(new TbVale(tbVale.getIdCorrVale()));
-                s.save(tbValeGuiaRemision);
+                s.persist(tbValeGuiaRemision);
 
                 //retorna los id de los vales para la impresion del vale
                 if (i == 0) {
@@ -1482,7 +1490,7 @@ public class VentaAguaBusiness implements VentaAguaBusinessLocal {
                         nDatos++;
                     }
                     if(nDatos > 1)tbValeDestino.setIdTipoDestinoValeT(Parametro.IdTipoDestinoVale_MIXTO.getVal());
-                    s.save(tbValeDestino);
+                    s.persist(tbValeDestino);
                 }
                 i++;
             }
@@ -1491,7 +1499,7 @@ public class VentaAguaBusiness implements VentaAguaBusinessLocal {
             tbCompraVales.setCantidadVales(cantidadValesActual + cantidadVales.intValue());
             tbCompraVales.setMetrosCubicosDespachados(metrosCubicosDespachados);
             tbCompraVales.setMetrosCubicosPendientes(metrosCubicosPendientes);
-            s.update(tbCompraVales);
+            s.merge(tbCompraVales);
             tx.commit();
         } catch (HibernateException ex) {
             if (tx != null) {
@@ -1611,11 +1619,10 @@ public class VentaAguaBusiness implements VentaAguaBusinessLocal {
             verlog.debug("buscarListaRecuperosPendientes PROVINCIA " + idProvincia);
             verlog.debug("buscarListaRecuperosPendientes DISTRITO " + idDistrito);
 
-            Query q = null;
-            q = s.getNamedQuery("TableBeanBinding_RecuperosPendientes.getRecuperosPendientes");
-            q.setInteger(0, idProvincia);
-            q.setInteger(1, idDistrito);
-
+            Query<TableBeanBinding_RecuperosPendientes> q = null;
+            q = s.createNamedQuery("TableBeanBinding_RecuperosPendientes.getRecuperosPendientes", TableBeanBinding_RecuperosPendientes.class);
+            q.setParameter(1, idProvincia);
+            q.setParameter(2, idDistrito);
             lista = q.list();
         } finally {
             Sesion.cerrarSession(s);
@@ -1630,11 +1637,12 @@ public class VentaAguaBusiness implements VentaAguaBusinessLocal {
         List<RecuperoMasivoVentaAgua> lista = null;
         try {
             s = Sesion.getSesionComercial();
-            Query q = null;
-            q = s.getNamedQuery("RecuperoMasivoVentaAgua.getRecuperosPendientesMasivo");
-            q.setInteger(0, idProvincia);
-            q.setInteger(1, idDistrito);
-            q.setInteger(2, idCiclo);
+            Query<RecuperoMasivoVentaAgua> q = null;
+            q = s.createNamedQuery("RecuperoMasivoVentaAgua.getRecuperosPendientesMasivo", RecuperoMasivoVentaAgua.class);
+            q.setParameter(1, idProvincia);
+            q.setParameter(2, idDistrito);
+            q.setParameter(3, idCiclo);
+            
             lista = q.list();
         } finally {
             Sesion.cerrarSession(s);
@@ -1650,10 +1658,11 @@ public class VentaAguaBusiness implements VentaAguaBusinessLocal {
         long nreg = 0;
         try {
             s = Sesion.getSesionComercial();
-            Query query = s.createSQLQuery("select * from f_getNGuiaRemision()");
-            if (query.uniqueResult() != null) {
-                nreg = Long.parseLong(query.uniqueResult().toString()) + 1;
-            }
+            Query<Long> query = s.createNativeQuery("select * from f_getNGuiaRemision()", Long.class);
+            
+            nreg = query.uniqueResultOptional()
+                		.orElse(-1L) + 1;
+            
         } finally {
             Sesion.cerrarSession(s);
         }
@@ -1676,9 +1685,9 @@ public class VentaAguaBusiness implements VentaAguaBusinessLocal {
                     if (tbCompraVales.isFlagRecuperoRecuperado()) throw new ExceptionComercial("VENTA " + tbCompraVales.getIdCorrCompraVales() + " YA HA SIDO RECUPERADA");
                     TbCargosSuministro tbCargosSuministro = getTbCargosSuministroDesdeVentaAgua(s, tbCompraVales);
                     tbCompraVales.setFlagRecuperoRecuperado(true);
-                    s.save(tbCargosSuministro);
+                    s.persist(tbCargosSuministro);
                     s.flush();
-                    s.update(tbCompraVales);
+                    s.merge(tbCompraVales);
                 }
             }
             tx.commit();

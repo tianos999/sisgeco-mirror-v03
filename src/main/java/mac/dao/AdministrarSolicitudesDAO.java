@@ -4,6 +4,24 @@
  */
 package mac.dao;
 
+import java.math.BigDecimal;
+import java.text.ParseException;
+import java.util.ArrayList;
+import java.util.Calendar;
+import java.util.Collection;
+import java.util.Date;
+import java.util.Iterator;
+import java.util.List;
+import java.util.logging.Level;
+
+import org.hibernate.HibernateException;
+import org.hibernate.Session;
+import org.hibernate.Transaction;
+import org.hibernate.query.Query;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.springframework.beans.factory.annotation.Autowired;
+
 import cas.dao.ConsultaCASDAOLocal;
 import comercial.dao.entity.TbDiasNegociacionFacadeLocal;
 import comercial.dao.entity.TbMedidorFacadeLocal;
@@ -69,46 +87,27 @@ import exceptions.ExceptionAdministrarSolicitudes;
 import exceptions.ExceptionComercial;
 import exceptions.ExceptionFactElectronica;
 import helper.Fecha;
-import java.math.BigDecimal;
-import java.text.ParseException;
-import java.util.ArrayList;
-import java.util.Calendar;
-import java.util.Collection;
-import java.util.Date;
-import java.util.Iterator;
-import java.util.List;
-import java.util.logging.Level;
+import helper.Funciones;
+import jakarta.persistence.criteria.CriteriaBuilder;
+import jakarta.persistence.criteria.CriteriaQuery;
+import jakarta.persistence.criteria.Join;
+import jakarta.persistence.criteria.JoinType;
+import jakarta.persistence.criteria.Root;
 import mac.recurso.ObjetoRegistrarSolicitudServicio;
 import net.sf.json.JSONArray;
 import net.sf.json.JSONObject;
 import net.sf.json.JSONSerializer;
-import org.hibernate.Criteria;
-import org.hibernate.FetchMode;
-import org.hibernate.HibernateException;
-import org.hibernate.Query;
-import org.hibernate.Session;
-import org.hibernate.Transaction;
-import org.hibernate.criterion.Expression;
-import org.hibernate.criterion.Order;
-import org.hibernate.criterion.Restrictions;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
-import org.springframework.beans.factory.annotation.Autowired;
 import pojo.DatosDocumentosAdjuntos;
 import pojo.SolicitudConvenio;
 import pojo.SolicitudRecuperoConsumoIndebido;
 import pojo.TableBeanBinding_ImpedimentosPermanentesSuministro;
 import pojo.TbMuestraServicio_Binding;
 import pojo.ca_TableBeanBinding_SolicitudesPendientes;
+import pojo.mac_TableBeanBinding_Solicitud_Impugnacion;
+import pojo.mac_TableBeanBinding_Solicitudes_Reclamos;
 import reportes.beans.DatosAdjuntosSolicitud;
 import seguridad.servicios.ServicioUsuario;
 import servicio.ServicioListas;
-import helper.Funciones;
-import org.hibernate.transform.Transformers;
-import pojo.TableBeanBinding_PeriodosProcesados;
-import pojo.mac_TableBeanBinding_Solicitud_Impugnacion;
-import pojo.mac_TableBeanBinding_Solicitudes_Reclamos;
-
 /**
  *
  * @author USUARIO
@@ -164,15 +163,15 @@ public class AdministrarSolicitudesDAO implements AdministrarSolicitudesDAOLocal
     public void derivarSolicitudSinTx(Session s, TbSeguimientoSolicitudServicio tbSeguimientoSolicitudServicio) throws HibernateException {
         try {
 //            TablaTemporal tablaTemporal = (TablaTemporal) s.getNamedQuery("TablaTemporal.CreaTablaTemp").setString(0, SecurityContextHolder.getContext().getAuthentication() != null ? ((UserDetails) SecurityContextHolder.getContext().getAuthentication().getPrincipal()).getUsername() : "TestPrueba").setString(1, PropiedadesSistema.getIp()).setString(2, PropiedadesSistema.getHost()).uniqueResult();
-            s.save(tbSeguimientoSolicitudServicio);
+            s.persist(tbSeguimientoSolicitudServicio);
             TbSolicitudServicio tbSolicitudServicio = tbSeguimientoSolicitudServicio.getTbSolicitudServicio();
             tbSolicitudServicio.setNumSeguimientoUlt(tbSeguimientoSolicitudServicio.getNumSeguimiento());
             tbSolicitudServicio.setFechaSeguimientoUlt(tbSeguimientoSolicitudServicio.getFechaSeguimiento());
-            s.update(tbSolicitudServicio);
+            s.merge(tbSolicitudServicio);
             if(tbSolicitudServicio.getTbSolicitudServicioReclamo() != null){
                 TbSolicitudServicioReclamo tbSolicitudServicioReclamo= tbSolicitudServicio.getTbSolicitudServicioReclamo();
                 tbSolicitudServicioReclamo.setIdEstadoAtencionT(tbSolicitudServicio.getIdEstadoAtencionT());
-                s.update(tbSolicitudServicioReclamo);
+                s.merge(tbSolicitudServicioReclamo);
             }
         } catch (HibernateException e) {
             verlog.warn("AdministrarSolicitudesDAO-------->" + e.getMessage());
@@ -184,7 +183,21 @@ public class AdministrarSolicitudesDAO implements AdministrarSolicitudesDAOLocal
     public List<TbSeguimientoSolicitudServicio> buscarRecorridoSolicitud(Session s, Long numSolicitud) throws HibernateException {
         List<TbSeguimientoSolicitudServicio> lista = null;
         try {
-            lista = s.createCriteria(TbSeguimientoSolicitudServicio.class).add(Expression.eq("tbSolicitudServicio.numSolicitud", numSolicitud)).setFetchMode("tbSolicitudServicio", FetchMode.JOIN).addOrder(Order.asc("numSeguimiento")).list();
+            
+            
+            CriteriaBuilder cb = s.getCriteriaBuilder();
+            CriteriaQuery<TbSeguimientoSolicitudServicio> cq = cb.createQuery(TbSeguimientoSolicitudServicio.class);
+            Root<TbSeguimientoSolicitudServicio> root = cq.from(TbSeguimientoSolicitudServicio.class);
+
+            // Realiza un join a tbSolicitudServicio
+            root.fetch("tbSolicitudServicio", JoinType.LEFT);
+
+            cq.select(root)
+              .where(cb.equal(root.get("tbSolicitudServicio").get("numSolicitud"), numSolicitud))
+              .orderBy(cb.asc(root.get("numSeguimiento")));
+
+            lista = s.createQuery(cq).getResultList();
+            
         } catch (HibernateException he) {
             verlog.warn("mostrarRecorridoSolicitud ----", he);
             throw he;
@@ -199,13 +212,14 @@ public class AdministrarSolicitudesDAO implements AdministrarSolicitudesDAOLocal
             Date fechaI = ((fechaInicial.equals("")) ? (null) : (new Fecha(fechaInicial).getDate()));
             Date fechaF = ((fechaFinal.equals("")) ? (null) : (new Fecha(fechaFinal).getDate()));
             idAreaSig=((idAreaSig.equals(""))?(null):(idAreaSig));
-            Query q = s.getNamedQuery("ca_TableBeanBinding_SolicitudesPendientes.getSolicitudesPendientes")
-                    .setInteger(0, idProvincia)
-                    .setInteger(1, idDistrito)
-                    .setLong(2, numSolicitud)
-                    .setString(3, idAreaSig)
-                    .setDate(4, fechaI)
-                    .setDate(5, fechaF);
+            Query<ca_TableBeanBinding_SolicitudesPendientes> q = s.createNamedQuery("ca_TableBeanBinding_SolicitudesPendientes.getSolicitudesPendientes", ca_TableBeanBinding_SolicitudesPendientes.class)
+                    .setParameter(1, idProvincia)
+                    .setParameter(2, idDistrito)
+                    .setParameter(3, numSolicitud)
+                    .setParameter(4, idAreaSig)
+                    .setParameter(5, fechaI)
+                    .setParameter(6, fechaF);
+            
             if (q.list() != null) {
                 lista = q.list();
             }
@@ -222,8 +236,10 @@ public class AdministrarSolicitudesDAO implements AdministrarSolicitudesDAOLocal
     public Long buscarNumSolInicial_Contrato(Session s, long numContrato) throws Exception {
         Long numSolicitudInicial = null;
         try {
-            Query query = s.createSQLQuery("select oficio.num_solicitud from tb_contrato_suministro  as contr inner join tb_solicitud_servicio as sol on contr.num_solicitud = sol.num_solicitud"
-                    + " inner join tb_oficio_rpta as oficio on oficio.oficio_numero= sol.oficio_numero where contr.id_corr_num_contrato = ?").setLong(0, numContrato);
+            Query<Long> query = s.createNativeQuery("select oficio.num_solicitud from tb_contrato_suministro  as contr inner join tb_solicitud_servicio as sol on contr.num_solicitud = sol.num_solicitud"
+                    + " inner join tb_oficio_rpta as oficio on oficio.oficio_numero= sol.oficio_numero where contr.id_corr_num_contrato = ?", Long.class)
+            		.setParameter(1, numContrato);
+            
             if (query.uniqueResult() != null) numSolicitudInicial = Long.parseLong(query.uniqueResult().toString());            
         } catch (RuntimeException e) {
             verlog.warn("AdministrarSolicitudesDAO-------->" + e.getMessage());
@@ -235,7 +251,10 @@ public class AdministrarSolicitudesDAO implements AdministrarSolicitudesDAOLocal
     public Long buscarEstablecimientoByIdContratoSuministro(Session s, Long idCorrNumContratoSuministro) throws RuntimeException {
         Long idEstablecimiento = null;
         try {
-            Query query = s.createSQLQuery("select * from sp_mac_obtenerEstablecimientoByIdContrato(?)").setLong(0, idCorrNumContratoSuministro);
+            Query<Long> query = s.createNativeQuery("select * from sp_mac_obtenerEstablecimientoByIdContrato(?)", Long.class)
+            		.setParameter(1, idCorrNumContratoSuministro);
+            
+            
             if (query.uniqueResult() != null) idEstablecimiento = Long.parseLong(query.uniqueResult().toString());            
         } catch (RuntimeException e) {
             verlog.warn("buscarEstablecimientoByIdContratoSuministro-------->" + e.getMessage());
@@ -248,7 +267,10 @@ public class AdministrarSolicitudesDAO implements AdministrarSolicitudesDAOLocal
     public Long buscarNumSolInicial_Sol(Session s, long numSolicitud) throws Exception {
         Long numSolicitudInicial = null;
         try {
-            Query query = s.createSQLQuery("select oficio.num_solicitud from tb_solicitud_servicio as sol inner join tb_oficio_rpta" + " as oficio on oficio.oficio_numero= sol.oficio_numero where sol.num_solicitud =?").setLong(0, numSolicitud);
+            Query<Long> query = s.createNativeQuery("select oficio.num_solicitud from tb_solicitud_servicio as sol inner join tb_oficio_rpta" + " as oficio on oficio.oficio_numero= sol.oficio_numero where sol.num_solicitud =?", Long.class)
+            		.setParameter(1, numSolicitud);
+            
+            
             if (query.uniqueResult() != null) numSolicitudInicial = Long.parseLong(query.uniqueResult().toString());            
         } catch (RuntimeException e) {
             verlog.warn("AdministrarSolicitudesDAO-------->" + e.getMessage());
@@ -260,8 +282,9 @@ public class AdministrarSolicitudesDAO implements AdministrarSolicitudesDAOLocal
     public boolean tieneAsientoServicioFactColaCob(Session s, int numServicio) throws RuntimeException {
         boolean validacion = false;
         try {
-            Query query = s.createSQLQuery("select f_tiene_asiento_servicio(?) ").setInteger(0, numServicio);
-            if (query.uniqueResult() != null) validacion = Boolean.parseBoolean(query.uniqueResult().toString());            
+            validacion = s.createNativeQuery("select f_tiene_asiento_servicio(?) ", Boolean.class)
+            		.setParameter(1, numServicio).uniqueResultOptional()
+            .orElse(false);           
         } catch (RuntimeException e) {
             verlog.warn("AdministrarSolicitudesDAO-------->" + e.getMessage());
             throw e;
@@ -279,7 +302,20 @@ public class AdministrarSolicitudesDAO implements AdministrarSolicitudesDAOLocal
     public TbSolicitudServicio buscarSolicitudServicio_OficioRpta(Session s, long num_solicitud) {
         TbSolicitudServicio tbSolicitudServicio = null;
         try {
-            tbSolicitudServicio = (TbSolicitudServicio) s.createCriteria(TbSolicitudServicio.class).setFetchMode("tbOficioRpta", FetchMode.JOIN).add(Expression.eq("numSolicitud", num_solicitud)).uniqueResult();
+            
+            
+            CriteriaBuilder cb = s.getCriteriaBuilder();
+            CriteriaQuery<TbSolicitudServicio> cq = cb.createQuery(TbSolicitudServicio.class);
+            Root<TbSolicitudServicio> root = cq.from(TbSolicitudServicio.class);
+
+            // Realiza el fetch join a tbOficioRpta
+            root.fetch("tbOficioRpta", JoinType.LEFT); // Cambia a JoinType.INNER si necesitas INNER JOIN
+
+            cq.select(root)
+              .where(cb.equal(root.get("numSolicitud"), num_solicitud));
+
+            tbSolicitudServicio = s.createQuery(cq).uniqueResultOptional().orElse(null);
+            
         } catch (RuntimeException e) {
             verlog.warn("AdministrarSolicitudesDAO-------->" + e.getMessage());
             throw e;
@@ -291,7 +327,17 @@ public class AdministrarSolicitudesDAO implements AdministrarSolicitudesDAOLocal
     public TbSolicitudServicio buscarSolicitudServicio(Session s, long num_solicitud) {
         TbSolicitudServicio tbSolicitudServicio = null;
         try {
-            tbSolicitudServicio = (TbSolicitudServicio) s.createCriteria(TbSolicitudServicio.class).add(Expression.eq("numSolicitud", num_solicitud)).uniqueResult();
+            
+        
+            CriteriaBuilder cb = s.getCriteriaBuilder();
+            CriteriaQuery<TbSolicitudServicio> cq = cb.createQuery(TbSolicitudServicio.class);
+            Root<TbSolicitudServicio> root = cq.from(TbSolicitudServicio.class);
+
+            cq.select(root)
+              .where(cb.equal(root.get("numSolicitud"), num_solicitud));
+
+            tbSolicitudServicio = s.createQuery(cq).uniqueResultOptional().orElse(null);
+            
         } catch (RuntimeException e) {
             verlog.warn("AdministrarSolicitudesDAO-------->" + e.getMessage());
             throw e;
@@ -303,7 +349,21 @@ public class AdministrarSolicitudesDAO implements AdministrarSolicitudesDAOLocal
     public TbSolicitudServicio buscarSolicitudServicio_DC(Session s, long num_solicitud) {
         TbSolicitudServicio tbSolicitudServicio = null;
         try {
-            tbSolicitudServicio = (TbSolicitudServicio) s.createCriteria(TbSolicitudServicio.class).setFetchMode("tbSuministro", FetchMode.JOIN).setFetchMode("tbSolicitudDatosComplementariosCollection", FetchMode.JOIN).add(Expression.eq("numSolicitud", num_solicitud)).uniqueResult();
+            
+            CriteriaBuilder cb = s.getCriteriaBuilder();
+            CriteriaQuery<TbSolicitudServicio> cq = cb.createQuery(TbSolicitudServicio.class);
+            Root<TbSolicitudServicio> root = cq.from(TbSolicitudServicio.class);
+
+            // Realiza los fetch join equivalentes a setFetchMode(FetchMode.JOIN)
+            root.fetch("tbSuministro", JoinType.LEFT); // Usa JoinType.INNER si necesitas INNER JOIN
+            root.fetch("tbSolicitudDatosComplementariosCollection", JoinType.LEFT);
+
+            cq.select(root)
+              .where(cb.equal(root.get("numSolicitud"), num_solicitud));
+
+            tbSolicitudServicio = s.createQuery(cq).uniqueResultOptional().orElse(null);
+        
+        
         } catch (RuntimeException e) {
             verlog.warn("AdministrarSolicitudesDAO-------->" + e.getMessage());
             throw e;
@@ -316,8 +376,19 @@ public class AdministrarSolicitudesDAO implements AdministrarSolicitudesDAOLocal
         TbSolicitudServicio tbSolicitudServicio = null;
         try {
 
-            tbSolicitudServicio = (TbSolicitudServicio) s.createCriteria(TbSolicitudServicio.class).setFetchMode("tbSuministro", FetchMode.JOIN).setFetchMode("tbSolicitudServiciosSolicitadosCollection", FetchMode.JOIN).add(Expression.eq("numSolicitud", num_solicitud)).uniqueResult();
+            CriteriaBuilder cb = s.getCriteriaBuilder();
+            CriteriaQuery<TbSolicitudServicio> cq = cb.createQuery(TbSolicitudServicio.class);
+            Root<TbSolicitudServicio> root = cq.from(TbSolicitudServicio.class);
 
+            // Realiza los fetch join equivalentes a setFetchMode(FetchMode.JOIN)
+            root.fetch("tbSuministro", JoinType.LEFT); // Usa JoinType.INNER si así se requiere
+            root.fetch("tbSolicitudServiciosSolicitadosCollection", JoinType.LEFT);
+
+            cq.select(root)
+              .where(cb.equal(root.get("numSolicitud"), num_solicitud));
+
+            tbSolicitudServicio = s.createQuery(cq).uniqueResultOptional().orElse(null);
+            
         } catch (RuntimeException e) {
             verlog.warn("AdministrarSolicitudesDAO-------->" + e.getMessage());
             throw e;
@@ -330,8 +401,18 @@ public class AdministrarSolicitudesDAO implements AdministrarSolicitudesDAOLocal
         TbSolicitudServicioReclamo tbSolicitudServicioReclamo = null;
         try {            
 //            tbSolicitudServicioReclamo = (TbSolicitudServicioReclamo) s.createCriteria(TbSolicitudServicioReclamo.class).setFetchMode("tbSolicitudServicioReclamoDocumentosAdjuntosCollection", FetchMode.JOIN).add(Expression.eq("tbSolicitudServicio.numSolicitud", num_solicitud)).uniqueResult();            
-            tbSolicitudServicioReclamo = (TbSolicitudServicioReclamo) s.createCriteria(TbSolicitudServicioReclamo.class).add(Expression.eq("tbSolicitudServicio.numSolicitud", num_solicitud)).uniqueResult();
-//            List<TbSolicitudServicioReclamoRecibos> listaTbSolicitudServicioReclamoRecibos = new ArrayList(tbSolicitudServicioReclamo.getTbSolicitudServicioReclamoRecibosCollection());
+            
+            
+            CriteriaBuilder cb = s.getCriteriaBuilder();
+            CriteriaQuery<TbSolicitudServicioReclamo> cq = cb.createQuery(TbSolicitudServicioReclamo.class);
+            Root<TbSolicitudServicioReclamo> root = cq.from(TbSolicitudServicioReclamo.class);
+
+            cq.select(root)
+              .where(cb.equal(root.get("tbSolicitudServicio").get("numSolicitud"), num_solicitud));
+
+            tbSolicitudServicioReclamo = s.createQuery(cq).uniqueResultOptional().orElse(null);
+            
+            //            List<TbSolicitudServicioReclamoRecibos> listaTbSolicitudServicioReclamoRecibos = new ArrayList(tbSolicitudServicioReclamo.getTbSolicitudServicioReclamoRecibosCollection());
         } catch (RuntimeException e) {
             verlog.warn("buscarSolicitudServicioReclamo-------->" + e.getMessage());
             throw e;
@@ -342,7 +423,13 @@ public class AdministrarSolicitudesDAO implements AdministrarSolicitudesDAOLocal
     @Override
     public void solicitudHabilitadaParaConvertirseReclamo(Session s, long num_solicitud_servicio_reclamo, String id_estado_atencion_t) {        
         try {            
-            Boolean solicitudHabilitadaParaConvertirseReclamo = Boolean.parseBoolean(s.createSQLQuery("select * from f_solicitud_habilitada_para_convertirse_reclamo(?, ?);").setLong(0, num_solicitud_servicio_reclamo).setString(1,id_estado_atencion_t).uniqueResult().toString());
+            Boolean solicitudHabilitadaParaConvertirseReclamo = s.createNativeQuery(
+            		"select * from f_solicitud_habilitada_para_convertirse_reclamo(?, ?);", Boolean.class)
+            		.setParameter(1, num_solicitud_servicio_reclamo)
+            		.setParameter(2,id_estado_atencion_t)
+            		.uniqueResultOptional()
+            		.orElse(false);
+            
             if(!solicitudHabilitadaParaConvertirseReclamo) throw new ExceptionComercial("LA SOLICITUD " + num_solicitud_servicio_reclamo + " NO PUEDE CONVERTIRSE EN RECLAMO. VUELVA DAR CLICK EN EL BOTÓN BUSCAR.");                            
         } catch (RuntimeException e) {
             verlog.warn("solicitudHabilitadaParaConvertirseReclamo-------->" + e.getMessage());
@@ -354,7 +441,17 @@ public class AdministrarSolicitudesDAO implements AdministrarSolicitudesDAOLocal
     public List<TbSolicitudServicioReclamoDocumentosAdjuntos> buscarSolicitudServicioReclamoDocumentosAdjuntos(Session s, long num_solicitud_reclamo) {
         List<TbSolicitudServicioReclamoDocumentosAdjuntos> listaTbSolicitudServicioReclamoDocumentosAdjuntos = null;
         try {            
-            listaTbSolicitudServicioReclamoDocumentosAdjuntos = (List<TbSolicitudServicioReclamoDocumentosAdjuntos>) s.createCriteria(TbSolicitudServicioReclamoDocumentosAdjuntos.class).add(Expression.eq("tbSolicitudServicioReclamo.numSolicitudServicioReclamo", num_solicitud_reclamo)).list();
+            
+            CriteriaBuilder cb = s.getCriteriaBuilder();
+            CriteriaQuery<TbSolicitudServicioReclamoDocumentosAdjuntos> cq = cb.createQuery(TbSolicitudServicioReclamoDocumentosAdjuntos.class);
+            Root<TbSolicitudServicioReclamoDocumentosAdjuntos> root = cq.from(TbSolicitudServicioReclamoDocumentosAdjuntos.class);
+
+            cq.select(root)
+              .where(cb.equal(root.get("tbSolicitudServicioReclamo").get("numSolicitudServicioReclamo"), num_solicitud_reclamo));
+
+            listaTbSolicitudServicioReclamoDocumentosAdjuntos = s.createQuery(cq).getResultList();
+            
+        
         } catch (RuntimeException e) {
             verlog.warn("buscarSolicitudServicioReclamoDocumentosAdjuntos-------->" + e.getMessage());
             throw e;
@@ -366,7 +463,17 @@ public class AdministrarSolicitudesDAO implements AdministrarSolicitudesDAOLocal
     public List<TbSolicitudServicioReclamoRecibos> buscarSolicitudServicioReclamoRecibos(Session s, long num_solicitud_reclamo) {
         List<TbSolicitudServicioReclamoRecibos> listaTbSolicitudServicioReclamoRecibos = null;
         try {            
-            listaTbSolicitudServicioReclamoRecibos = (List<TbSolicitudServicioReclamoRecibos>) s.createCriteria(TbSolicitudServicioReclamoRecibos.class).add(Expression.eq("tbSolicitudServicioReclamo.numSolicitudServicioReclamo", num_solicitud_reclamo)).list();
+            
+            CriteriaBuilder cb = s.getCriteriaBuilder();
+            CriteriaQuery<TbSolicitudServicioReclamoRecibos> cq = cb.createQuery(TbSolicitudServicioReclamoRecibos.class);
+            Root<TbSolicitudServicioReclamoRecibos> root = cq.from(TbSolicitudServicioReclamoRecibos.class);
+
+            cq.select(root)
+              .where(cb.equal(root.get("tbSolicitudServicioReclamo").get("numSolicitudServicioReclamo"), num_solicitud_reclamo));
+
+            listaTbSolicitudServicioReclamoRecibos = s.createQuery(cq).getResultList();
+            
+            
         } catch (RuntimeException e) {
             verlog.warn("buscarSolicitudServicioReclamoRecibos-------->" + e.getMessage());
             throw e;
@@ -376,9 +483,19 @@ public class AdministrarSolicitudesDAO implements AdministrarSolicitudesDAOLocal
 
     @Override
     public TbSeguimientoSolicitudServicio buscarUltimoSeguimientoSolicitudServicio(Session s, long numSolicitud) {
-        TbSeguimientoSolicitudServicio tbSeguimientoSolicitudServicio = null;
-        Criteria criteria = s.createCriteria(TbSeguimientoSolicitudServicio.class).add(Expression.eq("tbSolicitudServicio.numSolicitud", numSolicitud)).addOrder(Order.desc("numSeguimiento")).setMaxResults(1);
-        tbSeguimientoSolicitudServicio = (TbSeguimientoSolicitudServicio) criteria.uniqueResult();
+        CriteriaBuilder cb = s.getCriteriaBuilder();
+        CriteriaQuery<TbSeguimientoSolicitudServicio> cq = cb.createQuery(TbSeguimientoSolicitudServicio.class);
+        Root<TbSeguimientoSolicitudServicio> root = cq.from(TbSeguimientoSolicitudServicio.class);
+
+        cq.select(root)
+          .where(cb.equal(root.get("tbSolicitudServicio").get("numSolicitud"), numSolicitud))
+          .orderBy(cb.desc(root.get("numSeguimiento")));
+
+        TbSeguimientoSolicitudServicio tbSeguimientoSolicitudServicio = s.createQuery(cq)
+            .setMaxResults(1)
+            .uniqueResultOptional()
+            .orElse(null);
+
         return tbSeguimientoSolicitudServicio;
     }
 
@@ -386,9 +503,10 @@ public class AdministrarSolicitudesDAO implements AdministrarSolicitudesDAOLocal
     public int buscarIdAreaActual_Solicitud(Session s, long num_solicitud) throws RuntimeException {
         int idArea = 0;
         try {
-
-            Query consulta = s.createSQLQuery("select * from sp_ca_idareapendiente_solicitud(?)").setLong(0, num_solicitud);
-            if (consulta.uniqueResult() != null) idArea = Integer.parseInt(consulta.uniqueResult().toString());            
+        	idArea = s.createNativeQuery("select * from sp_ca_idareapendiente_solicitud(?)", Integer.class)
+            		.setParameter(1, num_solicitud)
+            		.uniqueResultOptional()
+            		.orElse(0);
         } catch (HibernateException e) {
             verlog.warn("AdministrarSolicitudesDAO-------->" + e.getMessage());
             throw e;
@@ -425,7 +543,11 @@ public class AdministrarSolicitudesDAO implements AdministrarSolicitudesDAOLocal
         JSONArray jSONArray = new JSONArray();
         JSONObject jSONObject = new JSONObject();
         try {
-            ArrayList<TbMuestraServicio_Binding> consulta = (ArrayList<TbMuestraServicio_Binding>) s.getNamedQuery("TbMuestraServicio_Binding.getSP").setLong(0, num_solicitud).list();
+            List<TbMuestraServicio_Binding> consulta = s.createNamedQuery("TbMuestraServicio_Binding.getSP", TbMuestraServicio_Binding.class)
+            		.setParameter(1, num_solicitud)
+            		.list();
+            
+            
             for (Iterator<TbMuestraServicio_Binding> it = consulta.iterator(); it.hasNext();) {
                 TbMuestraServicio_Binding tbMuestraServicio_Binding = it.next();
 //                sb.append(tbMuestraServicio_Binding.getServicio());
@@ -443,8 +565,17 @@ public class AdministrarSolicitudesDAO implements AdministrarSolicitudesDAOLocal
 
     @Override
     public List<TbSolicitudServiciosSolicitados> buscarSolicitudServiciosSolicitados(Session s, long numSolicitud) {
-        List<TbSolicitudServiciosSolicitados> listTbSolicitudServiciosSolicitados = null;
-        listTbSolicitudServiciosSolicitados = s.createCriteria(TbSolicitudServiciosSolicitados.class).setFetchMode("tbServicio", FetchMode.JOIN).add(Expression.eq("tbSolicitudServicio.numSolicitud", numSolicitud)).list();
+        CriteriaBuilder cb = s.getCriteriaBuilder();
+        CriteriaQuery<TbSolicitudServiciosSolicitados> cq = cb.createQuery(TbSolicitudServiciosSolicitados.class);
+        Root<TbSolicitudServiciosSolicitados> root = cq.from(TbSolicitudServiciosSolicitados.class);
+
+        // Realiza el fetch join equivalente a setFetchMode("tbServicio", FetchMode.JOIN)
+        root.fetch("tbServicio", JoinType.LEFT); // Usa JoinType.INNER si tu relación lo requiere
+
+        cq.select(root)
+          .where(cb.equal(root.get("tbSolicitudServicio").get("numSolicitud"), numSolicitud));
+
+        List<TbSolicitudServiciosSolicitados> listTbSolicitudServiciosSolicitados = s.createQuery(cq).getResultList();
         return listTbSolicitudServiciosSolicitados;
     }
 
@@ -464,7 +595,7 @@ public class AdministrarSolicitudesDAO implements AdministrarSolicitudesDAOLocal
         Transaction tx = s.beginTransaction();
         tx.begin();
         try {
-            s.update(tbSolicitudServicio);
+            s.merge(tbSolicitudServicio);
             s.flush();
             tx.commit();
             rpta = true;
@@ -582,16 +713,18 @@ public class AdministrarSolicitudesDAO implements AdministrarSolicitudesDAOLocal
     //**************************************************************************
     @Override
     public boolean existeSolicitud(Session s, Long numSolicitud) throws HibernateException {
-        Object object = null;
+        Boolean object = false;
         try {
 
-            Query query = s.createSQLQuery("select num_solicitud from tb_solicitud_servicio where num_solicitud = ?").setParameter(0, numSolicitud);
-            object = query.uniqueResult();
+            object = s.createNativeQuery("select num_solicitud from tb_solicitud_servicio where num_solicitud = ?", Boolean.class)
+            		.setParameter(1, numSolicitud)
+            		.uniqueResultOptional()
+            		.orElse(false);
         } catch (HibernateException he) {
             verlog.warn("AdministrarSolicitudesDAO-------->" + he.getMessage());
             throw he;
         }
-        return object != null;
+        return object;
     }
 
     @Override
@@ -1272,38 +1405,52 @@ public class AdministrarSolicitudesDAO implements AdministrarSolicitudesDAOLocal
                 TbAccion tbAccionCorteAnteriorReapertura = null;
                 switch(parametro){
                     case IdTipoAccion_ReaperturaSimpleActivos:
-                        tbAccionCorteAnteriorReapertura = (TbAccion)s.createQuery("FROM TbAccion t WHERE t.tbAccionCliente.tbSuministro.numInscripcion=? "
-                                + "and t.tbTipoClasificacionAccionArea.tbTipoClasificacionAccionAreaPK.codTipoAccion=? order by t.idAccion desc")
-                                .setLong(0, tbSuministro.getNumInscripcion())
-                                .setInteger(1, Parametro.IdTipoAccion_CierreSimpleActivos.getInt())
-                                .setMaxResults(1)
-                                .uniqueResult();
+                        
+                        tbAccionCorteAnteriorReapertura = s.createQuery(
+                        	    "FROM TbAccion t WHERE t.tbAccionCliente.tbSuministro.numInscripcion = :numInscripcion " +
+                        	    "AND t.tbTipoClasificacionAccionArea.tbTipoClasificacionAccionAreaPK.codTipoAccion = :codTipoAccion " +
+                        	    "ORDER BY t.idAccion DESC", TbAccion.class)
+                        	    .setParameter("numInscripcion", tbSuministro.getNumInscripcion())
+                        	    .setParameter("codTipoAccion", Parametro.IdTipoAccion_CierreSimpleActivos.getInt())
+                        	    .setMaxResults(1)
+                                .uniqueResultOptional()
+                        		.orElse(null);
+                        
                         break;
                     case IdTipoAccion_ReaperturaMedioMetroTuberia:
-                        tbAccionCorteAnteriorReapertura = (TbAccion)s.createQuery("FROM TbAccion t WHERE t.tbAccionCliente.tbSuministro.numInscripcion=? "
-                                + "and t.tbTipoClasificacionAccionArea.tbTipoClasificacionAccionAreaPK.codTipoAccion=? order by t.idAccion desc")
-                                .setLong(0, tbSuministro.getNumInscripcion())
-                                .setInteger(1, Parametro.IdTipoAccion_CierreMedioMetroTuberia.getInt())
+                        tbAccionCorteAnteriorReapertura = s.createQuery("FROM TbAccion t WHERE t.tbAccionCliente.tbSuministro.numInscripcion=? "
+                                + "and t.tbTipoClasificacionAccionArea.tbTipoClasificacionAccionAreaPK.codTipoAccion=? order by t.idAccion desc", TbAccion.class)
+                                .setParameter(1, tbSuministro.getNumInscripcion())
+                                .setParameter(2, Parametro.IdTipoAccion_CierreMedioMetroTuberia.getInt())
                                 .setMaxResults(1)
-                                .uniqueResult();
+                                .uniqueResultOptional()
+                        		.orElse(null);
+                        
                         
                         break;
                     case IdTipoAccion_ReaperturaDesague:
-                        tbAccionCorteAnteriorReapertura = (TbAccion)s.createQuery("FROM TbAccion t WHERE t.tbAccionCliente.tbSuministro.numInscripcion=? "
-                                + "and t.tbTipoClasificacionAccionArea.tbTipoClasificacionAccionAreaPK.codTipoAccion=? order by t.idAccion desc")
-                                .setLong(0, tbSuministro.getNumInscripcion())
-                                .setInteger(1, Parametro.IdTipoAccion_CierreDesague.getInt())
+                        
+                        
+                        tbAccionCorteAnteriorReapertura = s.createQuery("FROM TbAccion t WHERE t.tbAccionCliente.tbSuministro.numInscripcion=? "
+                                + "and t.tbTipoClasificacionAccionArea.tbTipoClasificacionAccionAreaPK.codTipoAccion=? order by t.idAccion desc", TbAccion.class)
+                                .setParameter(1, tbSuministro.getNumInscripcion())
+                                .setParameter(2, Parametro.IdTipoAccion_CierreDesague.getInt())
                                 .setMaxResults(1)
-                                .uniqueResult();
+                                .uniqueResultOptional()
+                        		.orElse(null);
                         
                         break;
                     case IdTipoAccion_ReaperturaAguaPotableConElementoDeObturacion:
-                        tbAccionCorteAnteriorReapertura = (TbAccion)s.createQuery("FROM TbAccion t WHERE t.tbAccionCliente.tbSuministro.numInscripcion=? "
-                                + "and t.tbTipoClasificacionAccionArea.tbTipoClasificacionAccionAreaPK.codTipoAccion=? order by t.idAccion desc")
-                                .setLong(0, tbSuministro.getNumInscripcion())
-                                .setInteger(1, Parametro.IdTipoAccion_CierreAguaPotableConElementoDeObturacion.getInt())
+                        
+                        tbAccionCorteAnteriorReapertura = s.createQuery("FROM TbAccion t WHERE t.tbAccionCliente.tbSuministro.numInscripcion=? "
+                                + "and t.tbTipoClasificacionAccionArea.tbTipoClasificacionAccionAreaPK.codTipoAccion=? order by t.idAccion desc", TbAccion.class)
+                                .setParameter(1, tbSuministro.getNumInscripcion())
+                                .setParameter(2, Parametro.IdTipoAccion_CierreAguaPotableConElementoDeObturacion.getInt())
                                 .setMaxResults(1)
-                                .uniqueResult();
+                                .uniqueResultOptional()
+                        		.orElse(null);
+                        
+                        
                         break;
                 }
                 if(tbAccionCorteAnteriorReapertura != null){
@@ -1447,7 +1594,12 @@ public class AdministrarSolicitudesDAO implements AdministrarSolicitudesDAOLocal
         TbSolicitudServicio tbSolicitudServicio = objetoRegistrarSolicitudServicio.getTbSolicitudServicio();
         if (objetoRegistrarSolicitudServicio.getTbSolicitudServicio().getTbOficioRpta() != null) {
             TbOficioRpta oficioRpta = objetoRegistrarSolicitudServicio.getTbSolicitudServicio().getTbOficioRpta();
-            TbContratoSuministroPendiente tbContratoSuministroPendiente = (TbContratoSuministroPendiente) s.getNamedQuery("TbContratoSuministroPendiente.findByIdCorrNumContratoPendiente").setInteger("idCorrNumContratoPendiente", oficioRpta.getIdCorrNumContratoPendiente()).uniqueResult();
+            TbContratoSuministroPendiente tbContratoSuministroPendiente = s.createNamedQuery("TbContratoSuministroPendiente.findByIdCorrNumContratoPendiente", TbContratoSuministroPendiente.class)
+            		.setParameter("idCorrNumContratoPendiente", oficioRpta.getIdCorrNumContratoPendiente())
+            		.uniqueResultOptional()
+            		.orElse(null);
+            
+            
             tbContratoSuministroPendiente.setNumSolicitud(tbSolicitudServicio.getNumSolicitud());
             tbContratoSuministroPendiente.setIdTipoServicioT(tbSolicitudServicio.getIdTipoServicioT());
             s.update(tbContratoSuministroPendiente);
@@ -1470,7 +1622,14 @@ public class AdministrarSolicitudesDAO implements AdministrarSolicitudesDAOLocal
     public void registrarEmisionRecibo_CuentaCorriente(Session s, TbReciboColateral tbReciboColateral) throws RuntimeException {
         Date now = tbReciboColateral.getFechaEmision();
         long numInscripcion = tbReciboColateral.getNumInscripcion();
-        TbCuentaCorrienteDetalle corrienteDetalle_actual = (TbCuentaCorrienteDetalle) s.createQuery("from TbCuentaCorrienteDetalle as o where o.tbCuentaCorriente.numInscripcion=? order by o.idCorrTbCuentaCorrienteDetalle desc limit 1").setLong(0, numInscripcion).setMaxResults(1).uniqueResult();
+        TbCuentaCorrienteDetalle corrienteDetalle_actual = s.createQuery("from TbCuentaCorrienteDetalle as o where o.tbCuentaCorriente.numInscripcion=? order by o.idCorrTbCuentaCorrienteDetalle desc limit 1", TbCuentaCorrienteDetalle.class)
+        		.setParameter(1, numInscripcion)
+        		.setMaxResults(1)
+        		.uniqueResultOptional()
+        		.orElse(null);
+
+        
+        
         if (corrienteDetalle_actual == null) throw new ExceptionComercial("Tabla TbCuentaCorrienteDetalle no presenta N° de inscripcion: " + numInscripcion);        
         TbCuentaCorrienteDetalle ccd = new TbCuentaCorrienteDetalle();
         ccd.setFecha(now);
@@ -1482,7 +1641,7 @@ public class AdministrarSolicitudesDAO implements AdministrarSolicitudesDAOLocal
         ccd.setMontoAbono(BigDecimal.ZERO);
         ccd.setMontoSaldo(corrienteDetalle_actual.getMontoSaldo().add(ccd.getMontoCargo()).subtract(ccd.getMontoAbono()));
         verlog.debug("REGISTRO DE RECIBO " + tbReciboColateral.toString() + " EN CTA CTE DE SUMINISTRO " + tbReciboColateral.getNumInscripcion());
-        s.save(ccd);
+        s.persist(ccd);
     }
 
     private void registrarAsientoContableColateral(Session s, TbReciboColateral tbReciboColateral, List<TbSolicitudServiciosSolicitados> listaServiciosSolicitados, TbSolicitudServicio tbSolicitudServicio) throws Exception {
@@ -1513,14 +1672,15 @@ public class AdministrarSolicitudesDAO implements AdministrarSolicitudesDAOLocal
         String siguiente = "1";
         synchronized (this) {
             try {
-                Query query = s.createQuery("FROM TbReciboColateral o WHERE o.reccolSerie=? ORDER BY o.reccolCodigo DESC").setString(0, serieColateral).setMaxResults(1);
-                if (query.uniqueResult() != null) {
-                    TbReciboColateral tbReciboColateral = (TbReciboColateral) query.uniqueResult();
-                    if (tbReciboColateral != null) {
-                        long reccolCodigo = Long.parseLong(tbReciboColateral.getReccolCodigo());
-                        reccolCodigo = reccolCodigo + 1;
-                        siguiente = "" + reccolCodigo;
-                    }
+                TbReciboColateral tbReciboColateral = s.createQuery("FROM TbReciboColateral o WHERE o.reccolSerie=? ORDER BY o.reccolCodigo DESC", TbReciboColateral.class)
+                		.setParameter(1, serieColateral)
+                		.setMaxResults(1)
+                		.uniqueResultOptional()
+                		.orElse(null);
+                if (tbReciboColateral != null) {
+                    long reccolCodigo = Long.parseLong(tbReciboColateral.getReccolCodigo());
+                    reccolCodigo = reccolCodigo + 1;
+                    siguiente = "" + reccolCodigo;
                 }
             } catch (HibernateException ex) {
                 System.out.println("getSiguienteCodReciboColateral: " + ex.getMessage());
@@ -1536,10 +1696,10 @@ public class AdministrarSolicitudesDAO implements AdministrarSolicitudesDAOLocal
     @Override
     public Boolean buscarSolicitudConFactibilidadPredio(Session s, long num_solicitud) throws RuntimeException {
         Boolean flag = null;
-        String sql = "";
-        sql = " select * from solicitudtienefactibilidadconpredio(" + num_solicitud + ")";
-        Query q = s.createSQLQuery(sql);
-        flag = (Boolean) q.uniqueResult();
+        flag = s.createNativeQuery("select * from solicitudtienefactibilidadconpredio(?)", Boolean.class)
+        		.setParameter(1, num_solicitud)
+        		.uniqueResultOptional()
+        		.orElse(false);
         return flag;
     }
 
@@ -1616,7 +1776,16 @@ public class AdministrarSolicitudesDAO implements AdministrarSolicitudesDAOLocal
     public TbInformeTecnicoOperacional buscarInformeOperacional(Session s, long num_informe) {
         TbInformeTecnicoOperacional tbInformeOperacional = null;
         try {
-            tbInformeOperacional = (TbInformeTecnicoOperacional) s.createCriteria(TbInformeTecnicoOperacional.class).add(Expression.eq("idCorrInformeTec", num_informe)).uniqueResult();            
+        
+            CriteriaBuilder cb = s.getCriteriaBuilder();
+            CriteriaQuery<TbInformeTecnicoOperacional> cq = cb.createQuery(TbInformeTecnicoOperacional.class);
+            Root<TbInformeTecnicoOperacional> root = cq.from(TbInformeTecnicoOperacional.class);
+
+            cq.select(root)
+              .where(cb.equal(root.get("idCorrInformeTec"), num_informe));
+
+            tbInformeOperacional = s.createQuery(cq).uniqueResultOptional().orElse(null);
+            
         } catch (RuntimeException e) {
             verlog.warn("AdministrarInformeTecnicoOperacionalDAO-------->" + e.getMessage());
             throw e;
@@ -1629,7 +1798,12 @@ public class AdministrarSolicitudesDAO implements AdministrarSolicitudesDAOLocal
     public TbInformeTecnicoOperacional buscarInformeOperacionalByNumReclamo(Session s, long numReclamo) {
         TbInformeTecnicoOperacional tbInformeOperacional = null;
         try {
-            tbInformeOperacional = (TbInformeTecnicoOperacional) s.getNamedQuery("TbInformeTecnicoOperacional.findByNumReclamo").setLong("numReclamo", numReclamo).uniqueResult();            
+            tbInformeOperacional = s.createNamedQuery("TbInformeTecnicoOperacional.findByNumReclamo", TbInformeTecnicoOperacional.class)
+            		.setParameter("numReclamo", numReclamo)
+            		.uniqueResultOptional()
+            		.orElse(null);         
+            
+            
         } catch (RuntimeException e) {
             verlog.warn("buscarInformeOperacionalByNumReclamo-------->" + e.getMessage());
             throw e;
@@ -1641,91 +1815,208 @@ public class AdministrarSolicitudesDAO implements AdministrarSolicitudesDAOLocal
     @Override
     public List<TbSolicitudServicio> buscarSolicitudesPorSuministroYServicio(Session s, long numSuministro, long numServico) {
         verlog.info("buscarSolicitudesPorSuministroYServicio_pk");
-        List<TbSolicitudServicio> listTbSolicitudServicioAux = new ArrayList<TbSolicitudServicio>();
-        String[] arregloEstadosSolcitud = {Parametro.IdEstadoAtencionSolicitudT_ATENDIDO.getVal(), Parametro.IdEstadoAtencionSolicitudT_ANULADO.getVal()};
-        List<TbSolicitudServicio> listTbSolicitudServicio = s.createCriteria(TbSolicitudServicio.class)
-                .add(Restrictions.eq("tbSuministro.numInscripcion", numSuministro))
-                .add(Restrictions.not(Restrictions.in("idEstadoAtencionT", arregloEstadosSolcitud)))
-                .list();
+        List<TbSolicitudServicio> listTbSolicitudServicioAux = new ArrayList<>();
+
+        // Estados a excluir
+        String[] arregloEstadosSolcitud = {
+            Parametro.IdEstadoAtencionSolicitudT_ATENDIDO.getVal(),
+            Parametro.IdEstadoAtencionSolicitudT_ANULADO.getVal()
+        };
+
+        CriteriaBuilder cb = s.getCriteriaBuilder();
+
+        // Consulta principal para TbSolicitudServicio
+        CriteriaQuery<TbSolicitudServicio> cq = cb.createQuery(TbSolicitudServicio.class);
+        Root<TbSolicitudServicio> root = cq.from(TbSolicitudServicio.class);
+
+        cq.select(root)
+          .where(
+            cb.and(
+                cb.equal(root.get("tbSuministro").get("numInscripcion"), numSuministro),
+                cb.not(root.get("idEstadoAtencionT").in((Object[])arregloEstadosSolcitud))
+            )
+          );
+
+        List<TbSolicitudServicio> listTbSolicitudServicio = s.createQuery(cq).getResultList();
+
+        // Por cada solicitud, buscar los servicios solicitados correspondientes
         for (TbSolicitudServicio tbSolicitudServicio : listTbSolicitudServicio) {
-            List<TbSolicitudServiciosSolicitados> listaTbSolicitudServiciosSolicitados = s.createCriteria(TbSolicitudServiciosSolicitados.class)
-                .add(Restrictions.eq("tbSolicitudServicio.numSolicitud", tbSolicitudServicio.getNumSolicitud()))
-                .list();
+            CriteriaQuery<TbSolicitudServiciosSolicitados> cqServicios = cb.createQuery(TbSolicitudServiciosSolicitados.class);
+            Root<TbSolicitudServiciosSolicitados> rootServicios = cqServicios.from(TbSolicitudServiciosSolicitados.class);
+
+            cqServicios.select(rootServicios)
+                .where(cb.equal(rootServicios.get("tbSolicitudServicio").get("numSolicitud"), tbSolicitudServicio.getNumSolicitud()));
+
+            List<TbSolicitudServiciosSolicitados> listaTbSolicitudServiciosSolicitados = s.createQuery(cqServicios).getResultList();
+
             for (TbSolicitudServiciosSolicitados tbSolicitudServiciosSolicitados : listaTbSolicitudServiciosSolicitados) {
-                if (tbSolicitudServiciosSolicitados.getTbSolicitudServiciosSolicitadosPK().getNumServicio() == Parametro.SERVICIO_SolicitudConvenio.getInt())
+                if (tbSolicitudServiciosSolicitados.getTbSolicitudServiciosSolicitadosPK().getNumServicio() == numServico) {
                     listTbSolicitudServicioAux.add(tbSolicitudServicio);
-            }                                                                                                                
+                    break; // Si encuentras uno, puedes romper el ciclo interno
+                }
+            }
         }
+
         return listTbSolicitudServicioAux;
     }
     
     @Override
     public Boolean suministroTieneSolicitudesPendientesPorServicio(Session s, long numSuministro, long numServico) {
         verlog.info("suministroTieneSolicitudesPendientes_pk");
-        Boolean rpta = false;
-        String[] arregloEstadosSolcitud = {Parametro.IdEstadoAtencionSolicitudT_ATENDIDO.getVal(), Parametro.IdEstadoAtencionSolicitudT_ANULADO.getVal()};
-        List<TbSolicitudServicio> listTbSolicitudServicio = s.createCriteria(TbSolicitudServicio.class)
-                .add(Restrictions.eq("tbSuministro.numInscripcion", numSuministro))
-                .add(Restrictions.not(Restrictions.in("idEstadoAtencionT", arregloEstadosSolcitud))).list();
+        String[] arregloEstadosSolcitud = {
+            Parametro.IdEstadoAtencionSolicitudT_ATENDIDO.getVal(),
+            Parametro.IdEstadoAtencionSolicitudT_ANULADO.getVal()
+        };
+
+        CriteriaBuilder cb = s.getCriteriaBuilder();
+
+        // Consulta principal para TbSolicitudServicio
+        CriteriaQuery<TbSolicitudServicio> cq = cb.createQuery(TbSolicitudServicio.class);
+        Root<TbSolicitudServicio> root = cq.from(TbSolicitudServicio.class);
+
+        cq.select(root)
+          .where(
+            cb.and(
+                cb.equal(root.get("tbSuministro").get("numInscripcion"), numSuministro),
+                cb.not(root.get("idEstadoAtencionT").in((Object[]) arregloEstadosSolcitud))
+            )
+          );
+
+        List<TbSolicitudServicio> listTbSolicitudServicio = s.createQuery(cq).getResultList();
+
         for (TbSolicitudServicio tbSolicitudServicio : listTbSolicitudServicio) {
-            List<TbSolicitudServiciosSolicitados> listaTbSolicitudServiciosSolicitados = s.createCriteria(TbSolicitudServiciosSolicitados.class)
-                .add(Restrictions.eq("tbSolicitudServicio.numSolicitud", tbSolicitudServicio.getNumSolicitud())).list();
-            for (TbSolicitudServiciosSolicitados tbSolicitudServiciosSolicitados : listaTbSolicitudServiciosSolicitados)
-                if (tbSolicitudServiciosSolicitados.getTbSolicitudServiciosSolicitadosPK().getNumServicio() == Parametro.SERVICIO_SolicitudConvenio.getInt()){
-                    rpta = true;
-                    break;
-                }                                    
+            CriteriaQuery<TbSolicitudServiciosSolicitados> cqServicios = cb.createQuery(TbSolicitudServiciosSolicitados.class);
+            Root<TbSolicitudServiciosSolicitados> rootServicios = cqServicios.from(TbSolicitudServiciosSolicitados.class);
+
+            cqServicios.select(rootServicios)
+                .where(cb.equal(rootServicios.get("tbSolicitudServicio").get("numSolicitud"), tbSolicitudServicio.getNumSolicitud()));
+
+            List<TbSolicitudServiciosSolicitados> listaTbSolicitudServiciosSolicitados = s.createQuery(cqServicios).getResultList();
+
+            for (TbSolicitudServiciosSolicitados tbSolicitudServiciosSolicitados : listaTbSolicitudServiciosSolicitados) {
+                if (tbSolicitudServiciosSolicitados.getTbSolicitudServiciosSolicitadosPK().getNumServicio() == numServico) {
+                    return true;
+                }
+            }
         }
-        return rpta;
-    }    
+        return false;
+    }
     
     @Override
-    public Long buscarPrimeraSolicitudPendientePorSuministroYServicio(Session s, long numSuministro, long numServico) {        
+    public Long buscarPrimeraSolicitudPendientePorSuministroYServicio(Session s, long numSuministro, long numServico) {
         Long numSolicitud = null;
-        String[] arregloEstadosSolcitud = {Parametro.IdEstadoAtencionSolicitudT_ATENDIDO.getVal(), Parametro.IdEstadoAtencionSolicitudT_ANULADO.getVal()};
-        List<TbSolicitudServicio> listTbSolicitudServicio = s.createCriteria(TbSolicitudServicio.class)
-                .add(Restrictions.eq("tbSuministro.numInscripcion", numSuministro))
-                .add(Restrictions.not(Restrictions.in("idEstadoAtencionT", arregloEstadosSolcitud)))
-                .addOrder(Order.asc("numSolicitud")).list();
+        String[] arregloEstadosSolcitud = {
+            Parametro.IdEstadoAtencionSolicitudT_ATENDIDO.getVal(),
+            Parametro.IdEstadoAtencionSolicitudT_ANULADO.getVal()
+        };
+
+        CriteriaBuilder cb = s.getCriteriaBuilder();
+
+        // Consulta para TbSolicitudServicio ordenada por numSolicitud ascendente
+        CriteriaQuery<TbSolicitudServicio> cq = cb.createQuery(TbSolicitudServicio.class);
+        Root<TbSolicitudServicio> root = cq.from(TbSolicitudServicio.class);
+
+        cq.select(root)
+          .where(
+            cb.and(
+                cb.equal(root.get("tbSuministro").get("numInscripcion"), numSuministro),
+                cb.not(root.get("idEstadoAtencionT").in((Object[]) arregloEstadosSolcitud))
+            )
+          )
+          .orderBy(cb.asc(root.get("numSolicitud")));
+
+        List<TbSolicitudServicio> listTbSolicitudServicio = s.createQuery(cq).getResultList();
+
         for (TbSolicitudServicio tbSolicitudServicio : listTbSolicitudServicio) {
-            List<TbSolicitudServiciosSolicitados> listaTbSolicitudServiciosSolicitados = s.createCriteria(TbSolicitudServiciosSolicitados.class)
-                .add(Restrictions.eq("tbSolicitudServicio.numSolicitud", tbSolicitudServicio.getNumSolicitud())).list();
-            for (TbSolicitudServiciosSolicitados tbSolicitudServiciosSolicitados : listaTbSolicitudServiciosSolicitados)
-                if (tbSolicitudServiciosSolicitados.getTbSolicitudServiciosSolicitadosPK().getNumServicio() == Integer.parseInt(String.valueOf(numServico))){
+            CriteriaQuery<TbSolicitudServiciosSolicitados> cqServicios = cb.createQuery(TbSolicitudServiciosSolicitados.class);
+            Root<TbSolicitudServiciosSolicitados> rootServicios = cqServicios.from(TbSolicitudServiciosSolicitados.class);
+
+            cqServicios.select(rootServicios)
+                .where(cb.equal(rootServicios.get("tbSolicitudServicio").get("numSolicitud"), tbSolicitudServicio.getNumSolicitud()));
+
+            List<TbSolicitudServiciosSolicitados> listaTbSolicitudServiciosSolicitados = s.createQuery(cqServicios).getResultList();
+
+            for (TbSolicitudServiciosSolicitados tbSolicitudServiciosSolicitados : listaTbSolicitudServiciosSolicitados) {
+                if (tbSolicitudServiciosSolicitados.getTbSolicitudServiciosSolicitadosPK().getNumServicio() == (int)numServico) {
                     numSolicitud = tbSolicitudServicio.getNumSolicitud();
                     break;
                 }
-            if(numSolicitud!=null) break;
+            }
+            if(numSolicitud != null) break;
         }
         return numSolicitud;
     }
     
     @Override
-    public Long buscarPrimeraSolicitudPendientePorReclamoYServicio(Session s, long numReclamo, long numServico) {        
+    public Long buscarPrimeraSolicitudPendientePorReclamoYServicio(Session s, long numReclamo, long numServico) {
         System.out.println("VERIFICAR_SOL_RECLAMO_POR_IMP_7");
         Long numSolicitud = null;
-        String[] arregloEstadosSolcitud = {Parametro.IdEstadoAtencionSolicitudT_ATENDIDO.getVal(), Parametro.IdEstadoAtencionSolicitudT_ANULADO.getVal()};
-        List<TbSolicitudServicio> listTbSolicitudServicio = s.createCriteria(TbSolicitudServicio.class)                
-                .add(Restrictions.not(Restrictions.in("idEstadoAtencionT", arregloEstadosSolcitud)))
-                .addOrder(Order.asc("numSolicitud"))
-                .createCriteria("tbSolicitudServicioImpugnacion")
-                .add(Restrictions.eq("idCorrReclamo", numReclamo))
-                .list();
+        String[] arregloEstadosSolcitud = {
+            Parametro.IdEstadoAtencionSolicitudT_ATENDIDO.getVal(),
+            Parametro.IdEstadoAtencionSolicitudT_ANULADO.getVal()
+        };
+
+        CriteriaBuilder cb = s.getCriteriaBuilder();
+
+        // Consulta para TbSolicitudServicio con join a tbSolicitudServicioImpugnacion y filtro por idCorrReclamo
+        CriteriaQuery<TbSolicitudServicio> cq = cb.createQuery(TbSolicitudServicio.class);
+        Root<TbSolicitudServicio> root = cq.from(TbSolicitudServicio.class);
+
+        // Join a tbSolicitudServicioImpugnacion para filtrar por el reclamo
+        Join<Object, Object> joinImpugnacion = root.join("tbSolicitudServicioImpugnacion");
+
+        cq.select(root)
+          .where(
+            cb.and(
+                cb.not(root.get("idEstadoAtencionT").in((Object[]) arregloEstadosSolcitud)),
+                cb.equal(joinImpugnacion.get("idCorrReclamo"), numReclamo)
+            )
+          )
+          .orderBy(cb.asc(root.get("numSolicitud")));
+
+        List<TbSolicitudServicio> listTbSolicitudServicio = s.createQuery(cq).getResultList();
+
+        // Por cada solicitud encontrada, buscar si tiene el servicio solicitado
         for (TbSolicitudServicio tbSolicitudServicio : listTbSolicitudServicio) {
-            List<TbSolicitudServiciosSolicitados> listaTbSolicitudServiciosSolicitados = s.createCriteria(TbSolicitudServiciosSolicitados.class).add(Restrictions.eq("tbSolicitudServicio.numSolicitud", tbSolicitudServicio.getNumSolicitud())).list();
-            for (TbSolicitudServiciosSolicitados tbSolicitudServiciosSolicitados : listaTbSolicitudServiciosSolicitados)
-                if (tbSolicitudServiciosSolicitados.getTbSolicitudServiciosSolicitadosPK().getNumServicio() == Integer.parseInt(String.valueOf(numServico))){
+            CriteriaQuery<TbSolicitudServiciosSolicitados> cqServicios = cb.createQuery(TbSolicitudServiciosSolicitados.class);
+            Root<TbSolicitudServiciosSolicitados> rootServicios = cqServicios.from(TbSolicitudServiciosSolicitados.class);
+
+            cqServicios.select(rootServicios)
+                .where(cb.equal(rootServicios.get("tbSolicitudServicio").get("numSolicitud"), tbSolicitudServicio.getNumSolicitud()));
+
+            List<TbSolicitudServiciosSolicitados> listaTbSolicitudServiciosSolicitados = s.createQuery(cqServicios).getResultList();
+
+            for (TbSolicitudServiciosSolicitados tbSolicitudServiciosSolicitados : listaTbSolicitudServiciosSolicitados) {
+                if (tbSolicitudServiciosSolicitados.getTbSolicitudServiciosSolicitadosPK().getNumServicio() == (int)numServico) {
                     numSolicitud = tbSolicitudServicio.getNumSolicitud();
                     break;
                 }
-            if(numSolicitud!=null) break;
+            }
+            if (numSolicitud != null) break;
         }
         return numSolicitud;
     }
         
     @Override
     public List<TbSolicitudServicioReclamo> buscarSolicitudesReclamos(Session s, Integer idProvincia, Integer idDistrito) {               
-        List<TbSolicitudServicioReclamo> listTbSolicitudServicioReclamo = s.createCriteria(TbSolicitudServicioReclamo.class).add(Restrictions.eq("idProvincia", idProvincia)).add(Restrictions.eq("idDistrito", idDistrito)).addOrder(Order.asc("numSolicitudServicioReclamo")).list();                
+        
+        
+        CriteriaBuilder cb = s.getCriteriaBuilder();
+        CriteriaQuery<TbSolicitudServicioReclamo> cq = cb.createQuery(TbSolicitudServicioReclamo.class);
+        Root<TbSolicitudServicioReclamo> root = cq.from(TbSolicitudServicioReclamo.class);
+
+        cq.select(root)
+          .where(
+            cb.and(
+              cb.equal(root.get("idProvincia"), idProvincia),
+              cb.equal(root.get("idDistrito"), idDistrito)
+            )
+          )
+          .orderBy(cb.asc(root.get("numSolicitudServicioReclamo")));
+
+        List<TbSolicitudServicioReclamo> listTbSolicitudServicioReclamo = s.createQuery(cq).getResultList();
+        
+        
         //List<TbSolicitudServicioReclamo> listTbSolicitudServicioReclamo = s.createQuery("FROM TbSolicitudServicioReclamo o WHERE o.idProvincia=? and o.idDistrito=? ORDER BY o.numSolicitudServicioReclamo ASC").setInteger(0, idProvincia).setInteger(1, idDistrito).list();        
         // NO APLICA PORQUE
         //List<TbSolicitudServicioReclamo> listTbSolicitudServicioReclamo = s.createSQLQuery("SELECT*FROM tb_solicitud_servicio_reclamo o WHERE o.id_provincia=" + idProvincia + " and o.id_distrito=" + idDistrito +" ORDER BY o.num_solicitud_servicio_reclamo ASC").setResultTransformer(Transformers.aliasToBean(TbSolicitudServicioReclamo.class)).list();        
@@ -1734,13 +2025,21 @@ public class AdministrarSolicitudesDAO implements AdministrarSolicitudesDAOLocal
     
     @Override
     public List<mac_TableBeanBinding_Solicitudes_Reclamos> buscarSolicitudesReclamos(Session s, Integer idProvincia, Integer idDistrito, String idEstadoAtencion) {               
-        List<mac_TableBeanBinding_Solicitudes_Reclamos> listTbSolicitudServicioReclamo = s.getNamedQuery("mac_TableBeanBinding_Solicitudes_Reclamos.getSolicitudesReclamos").setInteger(0, idProvincia).setInteger(1, idDistrito).setString(2, idEstadoAtencion).list();
+        List<mac_TableBeanBinding_Solicitudes_Reclamos> listTbSolicitudServicioReclamo = s.createNamedQuery("mac_TableBeanBinding_Solicitudes_Reclamos.getSolicitudesReclamos", mac_TableBeanBinding_Solicitudes_Reclamos.class)
+        		.setParameter(1, idProvincia)
+        		.setParameter(2, idDistrito)
+        		.setParameter(3, idEstadoAtencion).list();
+        
         return listTbSolicitudServicioReclamo;
     }
     
     @Override
     public List<mac_TableBeanBinding_Solicitud_Impugnacion> buscarSolicitudImpugnacion(Session s, Integer idProvincia, Integer idDistrito, String idEstadoAtencion) {               
-        List<mac_TableBeanBinding_Solicitud_Impugnacion> listTbSolicitudServicioImpugnacion = s.getNamedQuery("mac_TableBeanBinding_Solicitud_Impugnacion.getSolicitudImpugnacion").setInteger(0, idProvincia).setInteger(1, idDistrito).setString(2, idEstadoAtencion).list();
+        List<mac_TableBeanBinding_Solicitud_Impugnacion> listTbSolicitudServicioImpugnacion = s.createNamedQuery("mac_TableBeanBinding_Solicitud_Impugnacion.getSolicitudImpugnacion", mac_TableBeanBinding_Solicitud_Impugnacion.class)
+        		.setParameter(1, idProvincia)
+        		.setParameter(2, idDistrito)
+        		.setParameter(3, idEstadoAtencion).list();
+        
         return listTbSolicitudServicioImpugnacion;
     }
     
@@ -1774,7 +2073,12 @@ public class AdministrarSolicitudesDAO implements AdministrarSolicitudesDAOLocal
             
             boolean esConceptoConCuentaContableDieciSeis = Boolean.FALSE;
             for (TbComprobantePagoDetalle tbComprobantePagoDetalle : listaComprobantePagoDetalle) {
-                TbConceptos tbConcepto = (TbConceptos) s.getNamedQuery("TbConceptos.findByIdConcepto").setLong("idConcepto", tbComprobantePagoDetalle.getIdConcepto()).uniqueResult();
+                TbConceptos tbConcepto = s.createNamedQuery("TbConceptos.findByIdConcepto", TbConceptos.class)
+                		.setParameter("idConcepto", tbComprobantePagoDetalle.getIdConcepto())
+                		.uniqueResultOptional()
+                		.orElse(null);
+                
+                
                 if (tbConcepto == null) {
                     throw new ExceptionFactElectronica("CONCEPTO N° " + tbComprobantePagoDetalle.getIdConcepto() + " NO ENCONTRADO");
                 }
@@ -1798,9 +2102,17 @@ public class AdministrarSolicitudesDAO implements AdministrarSolicitudesDAOLocal
     private boolean esConceptoConCuentaContableDieciSeis(Session s, long idConcepto, int idMomentoAsientoContable) {
         boolean esConceptoConCuentaContableDieciSeis = Boolean.FALSE;
         String dieciSeis = "16";
-        List<TbAsientosInterface> listaAsientosInterface = s.createCriteria(TbAsientosInterface.class
-        )
-                .add(Expression.eq("tbConceptos.idConcepto", idConcepto)).list();
+        
+        CriteriaBuilder cb = s.getCriteriaBuilder();
+        CriteriaQuery<TbAsientosInterface> cq = cb.createQuery(TbAsientosInterface.class);
+        Root<TbAsientosInterface> root = cq.from(TbAsientosInterface.class);
+
+        cq.select(root)
+          .where(cb.equal(root.get("tbConceptos").get("idConcepto"), idConcepto));
+
+        List<TbAsientosInterface> listaAsientosInterface = s.createQuery(cq).getResultList();
+        
+        
         if (listaAsientosInterface != null && listaAsientosInterface.size() > 0) {
             for (TbAsientosInterface temp : listaAsientosInterface) {
                 if (idMomentoAsientoContable == temp.getTbAsientosInterfacePK().getIdMomento()) {
@@ -1824,7 +2136,13 @@ public class AdministrarSolicitudesDAO implements AdministrarSolicitudesDAOLocal
             Integer idConceptoCTACTE = null;
             boolean isNotaCredito = Boolean.FALSE;
             if (numInscripcion != null) {
-                TbCuentaCorrienteDetalle corrienteDetalle_actual = (TbCuentaCorrienteDetalle) s.createQuery("from TbCuentaCorrienteDetalle as o where o.tbCuentaCorriente.numInscripcion=? order by o.idCorrTbCuentaCorrienteDetalle desc limit 1").setLong(0, numInscripcion).setMaxResults(1).uniqueResult();
+                TbCuentaCorrienteDetalle corrienteDetalle_actual = s.createQuery("from TbCuentaCorrienteDetalle as o where o.tbCuentaCorriente.numInscripcion=? order by o.idCorrTbCuentaCorrienteDetalle desc limit 1", TbCuentaCorrienteDetalle.class)
+                		.setParameter(1, numInscripcion)
+                		.setMaxResults(1)
+                		.uniqueResultOptional()
+                		.orElse(null);
+                
+                
                 if (corrienteDetalle_actual == null) throw new ExceptionComercial("Tabla TbCuentaCorrienteDetalle NO PRESENTA N° DE INSCRIPCIÓN: " + numInscripcion);
                 idConceptoCTACTE = Parametro.IdConceptoCTACTE_FACTURA_ELECTRONICA.getInt();                
                 TbCuentaCorrienteDetalle ccd = new TbCuentaCorrienteDetalle();
@@ -1841,7 +2159,7 @@ public class AdministrarSolicitudesDAO implements AdministrarSolicitudesDAOLocal
                     ccd.setMontoAbono(BigDecimal.ZERO);
                 }
                 ccd.setMontoSaldo(corrienteDetalle_actual.getMontoSaldo().add(ccd.getMontoCargo()).subtract(ccd.getMontoAbono()));
-                s.save(ccd);
+                s.persist(ccd);
             }
         }
     }
@@ -1849,14 +2167,19 @@ public class AdministrarSolicitudesDAO implements AdministrarSolicitudesDAOLocal
     private void registroComportamientoComercialRegistrarComprobantePago(Session s, ObjetoRegistrarSolicitudServicio orss) {
         TbComprobantePago tbComprobantePago = orss.getTbComprobantePago();
         if (tbComprobantePago != null && tbComprobantePago.getNumInscripcion() != null) {
-            TbSuministro tbSuministro = (TbSuministro) s.getNamedQuery("TbSuministro.findByNumInscripcion").setLong("numInscripcion", tbComprobantePago.getNumInscripcion()).uniqueResult();
+            TbSuministro tbSuministro = s.createNamedQuery("TbSuministro.findByNumInscripcion", TbSuministro.class)
+            		.setParameter("numInscripcion", tbComprobantePago.getNumInscripcion())
+            		.uniqueResultOptional()
+            		.orElse(null);
+            
+            
             TbComportamientoComercial comportamientoComercial = new TbComportamientoComercial();
             comportamientoComercial.setDescripcion("REGISTRO DE COMPROBANTE ELECTRÓNICO N° " + tbComprobantePago.getReccolSerie() + " - " + tbComprobantePago.getReccolCodigo() + ", POR EL USUARIO: " + servicioUsuario.getDniUsuario() + " - " + servicioUsuario.getUsuarioLogueado());
             comportamientoComercial.setFechaProceso(Calendar.getInstance().getTime());
             comportamientoComercial.setIdTipoAnexo(Parametro.IdAnexo_REGISTRAR_COMPROBANTE_PAGO_ELECTRONICO.getVal());
             comportamientoComercial.setNumAnexo(tbComprobantePago.getIdCorrComprobante().toString());
             comportamientoComercial.setTbSuministro(tbSuministro);
-            s.save(comportamientoComercial);
+            s.persist(comportamientoComercial);
         }
     }
     
@@ -1934,7 +2257,17 @@ public class AdministrarSolicitudesDAO implements AdministrarSolicitudesDAOLocal
     public TbClienteOficinaVirtual buscarTbClienteOficinaVirtual(Session s, Long idCorrClienteOficinaVirtual) {
         TbClienteOficinaVirtual tbClienteOficinaVirtual = null;
         try {
-            tbClienteOficinaVirtual = (TbClienteOficinaVirtual) s.createCriteria(TbClienteOficinaVirtual.class).add(Expression.eq("idCorrClienteOficinaVirtual", idCorrClienteOficinaVirtual)).uniqueResult();
+            
+            CriteriaBuilder cb = s.getCriteriaBuilder();
+            CriteriaQuery<TbClienteOficinaVirtual> cq = cb.createQuery(TbClienteOficinaVirtual.class);
+            Root<TbClienteOficinaVirtual> root = cq.from(TbClienteOficinaVirtual.class);
+
+            cq.select(root)
+              .where(cb.equal(root.get("idCorrClienteOficinaVirtual"), idCorrClienteOficinaVirtual));
+
+            tbClienteOficinaVirtual = s.createQuery(cq).uniqueResultOptional().orElse(null);
+            
+            
         } catch (RuntimeException e) {
             verlog.warn("AdministrarSolicitudesDAO-------->" + e.getMessage());
             throw e;

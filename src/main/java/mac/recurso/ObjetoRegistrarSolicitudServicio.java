@@ -4,6 +4,10 @@
  */
 package mac.recurso;
 
+import java.io.Serializable;
+import java.util.Date;
+import java.util.List;
+
 import comercial.entity.TbComprobantePago;
 import comercial.entity.TbMedidoresRobados;
 import comercial.entity.TbReciboColateral;
@@ -22,9 +26,6 @@ import comercial.entity.TbSolicitudServicioTipoUso;
 import comercial.entity.TbSolicitudServicioWeb;
 import comercial.entity.TbSolicitudServicioWebDocumentosAdjuntos;
 import comercial.entity.TbSolicitudServiciosSolicitados;
-import java.io.Serializable;
-import java.util.Date;
-import java.util.List;
 import pojo.ServicioSolicitado;
 import pojo.ServicioSolicitadoTipoUso;
 import pojo.SolicitudConvenio;

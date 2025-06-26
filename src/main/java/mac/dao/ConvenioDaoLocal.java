@@ -4,6 +4,11 @@
  */
 package mac.dao;
 
+import java.util.List;
+import java.util.Map;
+
+import org.hibernate.Session;
+
 import comercial.entity.TbCartera;
 import comercial.entity.TbCarteraDetalle;
 import comercial.entity.TbConvenio;
@@ -23,9 +28,6 @@ import comercial.entity.TbReciboColateral;
 import comercial.entity.TbReciboFacturacion;
 import comercial.entity.TbSuministro;
 import comercial.helper.Parametro;
-import java.util.List;
-import java.util.Map;
-import org.hibernate.Session;
 import sisgeco.seguridad.entity.TbUsuario;
 
 /**

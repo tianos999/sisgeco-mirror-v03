@@ -4,11 +4,34 @@
  */
 package mac.business;
 
+import java.math.BigDecimal;
+import java.math.RoundingMode;
+import java.util.ArrayList;
+import java.util.Calendar;
+import java.util.Collection;
+import java.util.Collections;
+import java.util.Comparator;
+import java.util.Date;
+import java.util.GregorianCalendar;
+import java.util.HashMap;
+import java.util.Iterator;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
+
+import org.hibernate.Session;
+import org.hibernate.Transaction;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.core.context.SecurityContextHolder;
+import org.springframework.security.core.userdetails.UserDetails;
+import org.springframework.util.StringUtils;
+
 import cas.dao.RegistrarAccionesDAOLocal;
 import catastro.business.BussinessSuministroLocal;
 import catastro.dao.AdministrarFactibilidadDAOLocal;
 import catastro.dao.AdministrarSuministroDAOLocal;
-import facturacion.dao.AdministrarTablasDAOLocal;
 import comercial.dao.entity.TbDistritoFacadeLocal;
 import comercial.dao.entity.TbServicioFacadeLocal;
 import comercial.entity.TbAccion;
@@ -61,39 +84,18 @@ import comercial.helper.Sesion;
 import controlmedidores.dao.AdministrarMedidorDAOLocal;
 import exceptions.ExceptionAdministrarSolicitudes;
 import exceptions.ExceptionComercial;
+import facturacion.dao.AdministrarTablasDAOLocal;
 import helper.Fecha;
 import helper.Funciones;
 import helper.Plantillas;
 import helper.Utiles_Convert_Entidad_TO;
 import helperWeb.NombreTabla;
-import java.math.BigDecimal;
-import java.math.RoundingMode;
-import java.util.ArrayList;
-import java.util.Calendar;
-import java.util.Collection;
-import java.util.Collections;
-import java.util.Comparator;
-import java.util.Date;
-import java.util.GregorianCalendar;
-import java.util.HashMap;
-import java.util.Iterator;
-import java.util.List;
-import java.util.Map;
-import java.util.Set;
 import mac.dao.AdministrarSolicitudesDAOLocal;
 import mac.dao.ConsultaMACDAOLocal;
 import mac.recurso.ObjetoRegistrarSolicitudServicio;
-import org.hibernate.Session;
-import org.hibernate.Transaction;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.security.core.context.SecurityContextHolder;
-import org.springframework.security.core.userdetails.UserDetails;
-import org.springframework.util.StringUtils;
 import pojo.DataSolicitudServicioWeb;
-import pojo.DataSuministroEmpadronamientoCliente;
 import pojo.DataSuministroClienteOficinaVirtual;
+import pojo.DataSuministroEmpadronamientoCliente;
 import pojo.MontosSuministro;
 import pojo.ServicioSolicitado;
 import pojo.SolicitudAtencion;
@@ -621,7 +623,8 @@ public class BussinessSolicitudes implements BussinessSolicitudesLocal {
             tbOficioRpta.setIdTipoOficioRespuestaT(Parametro.idTipoOficioRpta_OFICIO_SOLICITUD_FACTIBILIDAD.getVal());
             transaccion.begin();
             
-            Long secuencia = Long.parseLong(s.createSQLQuery("SELECT nextval('se_tb_oficio_rpta')").uniqueResult().toString());
+            Long secuencia = ((Number) s.createNativeQuery("SELECT nextval('se_tb_oficio_rpta')", Long.class)
+            	    .getSingleResult()).longValue();
             TbDistrito tbDistrito = tbDistritoFacadeLocal.find(s, new TbDistritoPK(tbFactibilidad.getTbSolicitudServicio().getIdProvincia(), tbFactibilidad.getTbSolicitudServicio().getIdDistrito()));
             if (tbDistrito.getIdCorrZonal() == null) {
                 throw new ExceptionComercial("EL DISTRITO " + tbDistrito.getTbDistritoPK().getIdDistrito() + "-" + tbDistrito.getDescripcionDistrito()
@@ -699,7 +702,9 @@ public class BussinessSolicitudes implements BussinessSolicitudesLocal {
                     tbContratoSuministroPendiente.setUnidadesUso(var_unidad);
 
                     if (solicitudServicio.getTbSuministro() == null) {//PROCEDIMIENDO PARA CREAR NUEVO SUMINSITRO
-                        Long numInscripcionGenerado = Long.parseLong(s.createSQLQuery("SELECT nextval('se_suministro')").uniqueResult().toString());
+                        Long numInscripcionGenerado = ((Number) s.createNativeQuery("SELECT nextval('se_suministro')", Long.class)
+                        	    .getSingleResult()).longValue();
+                        
                         tbContratoSuministroPendiente.setNumInscripcion(numInscripcionGenerado);
                         verlog.debug("(solicitudServicio.getTbSuministro() == null)numInscripcionGenerado: " + numInscripcionGenerado);
                     } else {//TIENE SUMINISTRO
@@ -713,9 +718,13 @@ public class BussinessSolicitudes implements BussinessSolicitudesLocal {
                         comportamientoComercial.setNumAnexo(String.format("%04d", tbOficioRpta.getOficioNumLocal()) + "-" + tbOficioRpta.getTbOficioRptaPK().getOficioAnio());
                         comportamientoComercial.setTbSuministro(solicitudServicio.getTbSuministro());
                         comportamientoComercial.setIdUsuarioRegistro(servicioUsuario.getDniUsuario());
-                        s.save(comportamientoComercial);
+                        s.persist(comportamientoComercial);
                     }
-                    TbContratoSuministroPendiente tbContratoSuministroPendienteExistente = (TbContratoSuministroPendiente) s.getNamedQuery("TbContratoSuministroPendiente.findByNumInscripcion").setLong("numInscripcion", tbContratoSuministroPendiente.getNumInscripcion()).uniqueResult();                    
+                     
+                    TbContratoSuministroPendiente tbContratoSuministroPendienteExistente =
+                    	    s.createNamedQuery("TbContratoSuministroPendiente.findByNumInscripcion", TbContratoSuministroPendiente.class)
+                    	     .setParameter("numInscripcion", tbContratoSuministroPendiente.getNumInscripcion())
+                    	     .getSingleResult();
                     if (tbContratoSuministroPendienteExistente != null && tbContratoSuministroPendienteExistente.getTbOficioRpta() != null && Boolean.FALSE == tbContratoSuministroPendienteExistente.getTbOficioRpta().getFlagAnulado())//Contratos pendientes (puede sr de cambio de nombre) que no estan anulados
                         throw new ExceptionComercial("EL SUMINISTRO N° " + tbContratoSuministroPendiente.getNumInscripcion() + " TIENE PRECONTRATO PENDIENTE N°" + tbContratoSuministroPendienteExistente.getIdCorrNumContratoPendiente());
                     
@@ -729,10 +738,10 @@ public class BussinessSolicitudes implements BussinessSolicitudesLocal {
                         //tbContratoSuministroPendienteNuevo.setFechaInicio(Calendar.getInstance().getTime());                        
                         //tbContratoSuministroPendienteNuevo.setObservacion("SE GENERÓ A PARTIR DE PRECONTRATO PENDIENTE " + tbContratoSuministroPendienteExistente.getIdCorrNumContratoPendiente()+ " DE OFICIO DE RESPUESTA ANULADO N° " + String.format("%04d", tbContratoSuministroPendienteExistente.getTbOficioRpta().getOficioNumLocal()) + "-" + tbContratoSuministroPendienteExistente.getTbOficioRpta().getTbOficioRptaPK().getOficioAnio() + " EL " + new SimpleDateFormat("dd/MM/yyyy hh:mm a").format(tbContratoSuministroPendienteExistente.getTbOficioRpta().getTbOficioRptaAnulacionAutorizada().getFechaAnulacion()));                        
                         //tbContratoSuministroPendiente = (TbContratoSuministroPendiente) tbContratoSuministroPendienteNuevo.clone();
-                        s.update(tbContratoSuministroPendienteExistente);
+                        s.merge(tbContratoSuministroPendienteExistente);
                         s.flush();
                     }
-                    s.save(tbContratoSuministroPendiente);
+                    s.persist(tbContratoSuministroPendiente);
                     //genera contrato si factibilidades son positivas
                     tbOficioRpta.setIdCorrNumContratoPendiente(tbContratoSuministroPendiente.getIdCorrNumContratoPendiente());
                     tbOficioRpta.setFlagGeneraContrato(true);
@@ -750,7 +759,7 @@ public class BussinessSolicitudes implements BussinessSolicitudesLocal {
             if (tieneContratoPendiente) {
                 tbContratoSuministroPendiente.setTbOficioRpta(tbOficioRpta);
                 tbContratoSuministroPendiente.setOficioNumLocal(tbOficioRpta.getOficioNumLocal());
-                s.update(tbContratoSuministroPendiente);
+                s.merge(tbContratoSuministroPendiente);
             }
 //          tbOficioRpta.setIdCorrNumContratoPendiente(tbContratoSuministroPendiente.getIdCorrNumContratoPendiente())
             transaccion.commit();        
@@ -777,19 +786,28 @@ public class BussinessSolicitudes implements BussinessSolicitudesLocal {
             tbSolicitudServicio = tbOficioRpta.getTbSolicitudServicio();
 
                 if (tbOficioRpta.getFlagTieneServicioRoturaPavimento() != null && tbOficioRpta.getFlagTieneServicioRoturaPavimento()) {
-                tbSolicitudDatosComplementarios = (TbSolicitudDatosComplementarios) s.getNamedQuery("TbSolicitudDatosComplementarios.findByNumSolicitudIdTipoComplementoSolicitudT")
-                        .setLong("numSolicitud", tbSolicitudServicio.getNumSolicitud())
-                        .setString("idTipoComplementoSolicitudT", Parametro.IdTipoComplementoSolicitudT_SOLICITANTE.getVal()).uniqueResult();
-
+                
+                tbSolicitudDatosComplementarios =
+                	    s.createNamedQuery("TbSolicitudDatosComplementarios.findByNumSolicitudIdTipoComplementoSolicitudT", 
+                	    		TbSolicitudDatosComplementarios.class)
+                	    .setParameter("numSolicitud", tbSolicitudServicio.getNumSolicitud())
+                        .setParameter("idTipoComplementoSolicitudT", Parametro.IdTipoComplementoSolicitudT_SOLICITANTE.getVal())
+                	     .getSingleResult();
+                
+                
                 String apPaternoSolicitante = tbSolicitudDatosComplementarios.getApellidoPaterno() != null ? tbSolicitudDatosComplementarios.getApellidoPaterno() : "";
                 String apMaternoSolicitante = tbSolicitudDatosComplementarios.getApellidoMaterno() != null ? tbSolicitudDatosComplementarios.getApellidoMaterno() : "";
                 String nombreSolicitante = tbSolicitudDatosComplementarios.getNombre() != null ? tbSolicitudDatosComplementarios.getNombre() : "";
                 String nombreCompletoSolicitante = apPaternoSolicitante + " " + apMaternoSolicitante + " " + nombreSolicitante;
 
-                tbSolicitudDatosComplementarios = (TbSolicitudDatosComplementarios) s.getNamedQuery("TbSolicitudDatosComplementarios.findByNumSolicitudIdTipoComplementoSolicitudT")
-                        .setLong("numSolicitud", tbSolicitudServicio.getNumSolicitud())
-                        .setString("idTipoComplementoSolicitudT", Parametro.IdTipoComplementoSolicitudT_PREDIO.getVal()).uniqueResult();
-
+                
+                tbSolicitudDatosComplementarios =
+                	    s.createNamedQuery("TbSolicitudDatosComplementarios.findByNumSolicitudIdTipoComplementoSolicitudT", 
+                	    		TbSolicitudDatosComplementarios.class)
+                	    .setParameter("numSolicitud", tbSolicitudServicio.getNumSolicitud())
+                        .setParameter("idTipoComplementoSolicitudT", Parametro.IdTipoComplementoSolicitudT_PREDIO.getVal())
+                	     .getSingleResult();
+                
                 String direccionPredio = tbSolicitudDatosComplementarios.getDireccion();
                 Long numSuministro = tbSolicitudServicio.getTbSuministro() != null ? tbSolicitudServicio.getTbSuministro().getNumInscripcion() : null;
                 numCartaMunicipalidadRoturaPavimento = consultaMACDAOLocal.obtenerCorrelativoDocumento(s, Parametro.opcCorrNumCarta_ZONAL.getVal(),
@@ -1573,7 +1591,7 @@ public class BussinessSolicitudes implements BussinessSolicitudesLocal {
             tbOficioRpta.setTbSolicitudServicio(tbSolicitudServicio);
             tbOficioRpta.setIdTipoOficioRespuestaT(Parametro.idTipoOficioRpta_OFICIO_SOLICITUD_CAMBIO_TITULAR.getVal());
 //            boolean ban = this.administrarSolicitudesDAOLocal.registrarOficioRespuesta(s, tbOficioRpta, null);
-            Long secuencia = Long.parseLong(s.createSQLQuery("SELECT nextval('se_tb_oficio_rpta')").uniqueResult().toString());
+            Long secuencia = Long.parseLong(s.createNativeQuery("SELECT nextval('se_tb_oficio_rpta')", Long.class).getSingleResult().toString());
             TbDistrito tbDistrito = tbDistritoFacadeLocal.find(s, new TbDistritoPK(tbSolicitudServicio.getIdProvincia(), tbSolicitudServicio.getIdDistrito()));
             if (tbDistrito.getIdCorrZonal() == null) throw new ExceptionComercial("EL DISTRITO " + tbDistrito.getTbDistritoPK().getIdDistrito() + "-" + tbDistrito.getDescripcionDistrito() + " NO PERTENECE A NINGUNA ZONAL");            
             Long numOficioLocal = consultaMACDAOLocal.obtenerCorrelativoDocumento(s, Parametro.opcCorrNumOficio_ZONAL.getVal(), tbDistrito.getIdCorrZonal(), tbOficioRpta.getTbOficioRptaPK().getOficioAnio());
@@ -1582,7 +1600,12 @@ public class BussinessSolicitudes implements BussinessSolicitudesLocal {
             TbSuministro tbSuministro = tbSolicitudServicio.getTbSuministro();
             if (ban && tbSolicitudServicio.getFlagRespuestaSimple()) {                
                 TbContratoSuministro tbContratoSuministro = tbSuministro.getTbContratoSuministro();
-                TbContratoSuministroPendiente tbContratoSuministroPendiente = (TbContratoSuministroPendiente) s.getNamedQuery("TbContratoSuministroPendiente.findByNumInscripcion").setLong("numInscripcion", tbSuministro.getNumInscripcion()).uniqueResult();
+                
+                TbContratoSuministroPendiente tbContratoSuministroPendiente =
+                	    s.createNamedQuery("TbContratoSuministroPendiente.findByNumInscripcion", TbContratoSuministroPendiente.class)
+                	     .setParameter("numInscripcion", tbSuministro.getNumInscripcion())
+                	     .getSingleResult();
+                
                 if (tbContratoSuministroPendiente == null) {
                     tbContratoSuministroPendiente = new TbContratoSuministroPendiente();
                 } else if (!tbContratoSuministroPendiente.getTbOficioRpta().getFlagAnulado()) {
@@ -1611,10 +1634,10 @@ public class BussinessSolicitudes implements BussinessSolicitudesLocal {
                 tbContratoSuministroPendiente.setUnidadesUso(tbContratoSuministro.getUnidadesUso());
                 tbContratoSuministroPendiente.setTbOficioRpta(tbOficioRpta);
                 tbContratoSuministroPendiente.setOficioNumLocal(tbOficioRpta.getOficioNumLocal());
-                s.save(tbContratoSuministroPendiente);
+                s.persist(tbContratoSuministroPendiente);
                 s.flush();
                 tbOficioRpta.setIdCorrNumContratoPendiente(tbContratoSuministroPendiente.getIdCorrNumContratoPendiente());
-                s.update(tbOficioRpta);
+                s.merge(tbOficioRpta);
                 s.flush();                
             }
             Date fechaProceso = Calendar.getInstance().getTime();
@@ -1631,7 +1654,7 @@ public class BussinessSolicitudes implements BussinessSolicitudesLocal {
                 tbSeguimientoSolicitudServicio.setTareaAreaSiguiente("INFORMAR A CLIENTE. (DERIVACION AUTOMÁTICA)");
                 tbSeguimientoSolicitudServicio.setFechaSeguimiento(fechaProceso);                        
                 tbSeguimientoSolicitudServicio.setIdUsuario(Parametro.idUsuarioSistema_USUARIO_SISTEMA_1.getVal());        
-                s.save(tbSeguimientoSolicitudServicio);
+                s.persist(tbSeguimientoSolicitudServicio);
             }
             tbSeguimientoSolicitudServicioUltimo = administrarSolicitudesDAOLocal.buscarUltimoSeguimientoSolicitudServicio(s, numSolicitud);    
             TbSeguimientoSolicitudServicio tbSeguimientoSolicitudServicio = new TbSeguimientoSolicitudServicio();
@@ -1643,13 +1666,13 @@ public class BussinessSolicitudes implements BussinessSolicitudesLocal {
             tbSeguimientoSolicitudServicio.setTareaAreaSiguiente("ARCHIVAR SOLICITUD. (DERIVACIÓN AUTOMÁTICA)");
             tbSeguimientoSolicitudServicio.setFechaSeguimiento(fechaProceso);                        
             tbSeguimientoSolicitudServicio.setIdUsuario(Parametro.idUsuarioSistema_USUARIO_SISTEMA_1.getVal());        
-            s.save(tbSeguimientoSolicitudServicio);
+            s.persist(tbSeguimientoSolicitudServicio);
             
             //ACTUALIZA ESTADO DE SOLICITUD
             tbSolicitudServicio.setIdEstadoAtencionT(Parametro.IdEstadoAtencionSolicitudT_ATENDIDO.getVal());
             tbSolicitudServicio.setNumSeguimientoUlt(tbSeguimientoSolicitudServicio.getNumSeguimiento());
             tbSolicitudServicio.setFechaSeguimientoUlt(fechaProceso);
-            s.update(tbSolicitudServicio);
+            s.merge(tbSolicitudServicio);
             //AGREGAMOS COMPORTAMIENTO COMERCIAL
             TbComportamientoComercial comportamientoComercial = new TbComportamientoComercial();
             comportamientoComercial.setDescripcion(tareaActual + ", POR USUARIO " + servicioUsuario.getDniUsuario() + " - " + servicioUsuario.getUsuarioLogueado());
@@ -1659,7 +1682,7 @@ public class BussinessSolicitudes implements BussinessSolicitudesLocal {
             comportamientoComercial.setNumAnexo(String.valueOf(numSolicitud));
             comportamientoComercial.setTbSuministro(tbSuministro);
             comportamientoComercial.setIdUsuarioRegistro(servicioUsuario.getDniUsuario());
-            s.save(comportamientoComercial);
+            s.persist(comportamientoComercial);
             s.flush();
             tx.commit();
         } catch (RuntimeException e) {
@@ -2150,7 +2173,13 @@ public class BussinessSolicitudes implements BussinessSolicitudesLocal {
     public void registrarAnulacionRecibo_CuentaCorriente(Session s, TbReciboColateral tbReciboColateral) throws RuntimeException {
         Date now = new Fecha().getDate();
         long numInscripcion = tbReciboColateral.getNumInscripcion();
-        TbCuentaCorrienteDetalle corrienteDetalle_actual = (TbCuentaCorrienteDetalle) s.createQuery("from TbCuentaCorrienteDetalle as o where o.tbCuentaCorriente.numInscripcion=? order by o.idCorrTbCuentaCorrienteDetalle desc limit 1").setLong(0, numInscripcion).setMaxResults(1).uniqueResult();
+        
+        TbCuentaCorrienteDetalle corrienteDetalle_actual = s.createNativeQuery("from TbCuentaCorrienteDetalle as o where o.tbCuentaCorriente.numInscripcion=? order by o.idCorrTbCuentaCorrienteDetalle desc limit 1", TbCuentaCorrienteDetalle.class)
+        		.setParameter(0, numInscripcion)
+        		.setMaxResults(1)
+        		.uniqueResult();
+        
+        
         if (corrienteDetalle_actual != null) {//Si corrienteDetalle_actual es nulo quiere decir que suministro aún no existe
             TbCuentaCorrienteDetalle ccd = new TbCuentaCorrienteDetalle();
             ccd.setFecha(now);
@@ -2703,9 +2732,13 @@ public class BussinessSolicitudes implements BussinessSolicitudesLocal {
         TbServicio tbServicio;
         TbConceptos tbConceptos = tbCargosSuministro.getTbConceptos();
         if(tbCargosSuministro.getNumServicio() != null){
-            tbServicio = (TbServicio)s.getNamedQuery("TbServicio.findByNumServicio")
-                    .setInteger("numServicio", tbCargosSuministro.getNumServicio())
-                    .uniqueResult();
+            
+            tbServicio =
+            	    s.createNamedQuery("TbServicio.findByNumServicio", TbServicio.class)
+            	     .setParameter("numServicio", tbCargosSuministro.getNumServicio())
+            	     .getSingleResult();
+            
+            
         }else{
             tbServicio = administrarSolicitudesDAOLocal.buscarServicioComoConcepto(s, tbConceptos.getIdConcepto());
         }
@@ -3164,10 +3197,12 @@ public class BussinessSolicitudes implements BussinessSolicitudesLocal {
     
     @Override
     public void validandoCierreOficinaDeRecaudacion(Session s, int idProvincia, int idDistrito) throws Exception {
-        TbDistrito tbDistrito = (TbDistrito)s.getNamedQuery("TbDistrito.findByIdProvinciaIdDistrito")
-                .setInteger("idProvincia", idProvincia)
-                .setInteger("idDistrito", idDistrito)
-                .uniqueResult();
+        TbDistrito tbDistrito =
+        	    s.createNamedQuery("TbDistrito.findByIdProvinciaIdDistrito", TbDistrito.class)
+        	     .setParameter("idProvincia", idProvincia)
+                 .setParameter("idDistrito", idDistrito)
+        	     .getSingleResult();
+        
         if(tbDistrito == null) {
             throw new ExceptionComercial("DISTRITO NO ENCONTRADO");
         }
@@ -3245,9 +3280,23 @@ public class BussinessSolicitudes implements BussinessSolicitudesLocal {
         System.out.println("titularSuministro: " + titularSuministro);
         if (tbSuministro == null) throw new ExceptionComercial("SUMINISTRO NO EXISTE");
         if (!tbSuministro.getHabilitado()) throw new ExceptionComercial("SUMINISTRO DESHABILITADO");  
-        TbClienteOficinaVirtual tbClienteOficinaVirtual = (TbClienteOficinaVirtual) s.getNamedQuery("TbClienteOficinaVirtual.findByNumInscripcionClienteConfirmado").setLong("numInscripcion", tbSuministro.getNumInscripcion()).setBoolean("flagConfirmado", true).setMaxResults(1).uniqueResult();
+        TbClienteOficinaVirtual tbClienteOficinaVirtual =
+        	    s.createNamedQuery("TbClienteOficinaVirtual.findByNumInscripcionClienteConfirmado", TbClienteOficinaVirtual.class)
+        	     .setParameter("numInscripcion", tbSuministro.getNumInscripcion())
+         		 .setParameter("flagConfirmado", true)
+         		 .setMaxResults(1)
+        	     .getSingleResult();
+        
         if(tbClienteOficinaVirtual != null) throw new ExceptionComercial("EL SUMINISTRO INGRESADO YA TIENE ASOCIADO UN CLIENTE DE LA OFICINA VIRTUAL");
-        Boolean flagNombreDeTitularEsCorrecto = (Boolean) s.createSQLQuery("select * from f_verificar_suministro_cliente_oficina_virtual(?,?);").setLong(0, tbSuministro.getNumInscripcion()).setString(1, titularSuministro).setCacheable(false).uniqueResult();
+        Boolean  flagNombreDeTitularEsCorrecto = (Boolean) s.createNativeQuery(
+        		"select * from f_verificar_suministro_cliente_oficina_virtual(?,?);", Boolean.class)
+        		.setParameter(1, tbSuministro.getNumInscripcion())
+        		.setParameter(2, titularSuministro)
+        		.setCacheable(false)
+        		.uniqueResult();
+        
+        
+        
         System.out.println("flagNombreDeTitularEsCorrecto: " + flagNombreDeTitularEsCorrecto);
         if(Boolean.FALSE == flagNombreDeTitularEsCorrecto) throw new ExceptionComercial("EL NOMBRE DEL TITULAR INGRESADO NO CORRESPONDE CON EL NOMBRE DE TITULAR DEL RECIBO"); 
         servicioUsuario.verificarUsuarioProvDist(tbSuministro.getIdProvincia(), tbSuministro.getIdDistrito());     

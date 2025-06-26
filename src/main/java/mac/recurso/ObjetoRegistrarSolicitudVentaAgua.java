@@ -4,11 +4,12 @@
  */
 package mac.recurso;
 
+import java.io.Serializable;
+import java.math.BigDecimal;
+
 import comercial.entity.TbReciboColateral;
 import comercial.entity.TbSolicitudDatosComplementarios;
 import comercial.entity.TbSolicitudServicio;
-import java.io.Serializable;
-import java.math.BigDecimal;
 import to.TO_ChoferCisterna;
 import to.TO_CisternaPlacas;
 

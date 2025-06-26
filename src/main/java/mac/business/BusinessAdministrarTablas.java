@@ -4,6 +4,14 @@
  */
 package mac.business;
 
+import java.util.ArrayList;
+import java.util.List;
+
+import org.hibernate.Session;
+import org.hibernate.Transaction;
+import org.hibernate.query.Query;
+import org.springframework.beans.factory.annotation.Autowired;
+
 import comercial.dao.entity.TbBasesEnVentaFacadeLocal;
 import comercial.dao.entity.TbChoferCisternaFacadeLocal;
 import comercial.dao.entity.TbCisternaPlacasFacadeLocal;
@@ -33,22 +41,18 @@ import comercial.helper.Sesion;
 import exceptions.ExceptionComercial;
 import helper.Fecha;
 import helper.Utiles_Convert_Entidad_TO;
-import java.util.ArrayList;
-import java.util.List;
+import jakarta.persistence.criteria.CriteriaBuilder;
+import jakarta.persistence.criteria.CriteriaQuery;
+import jakarta.persistence.criteria.Root;
 import mac.dao.AdministrarTablasDAOLocal;
 import net.sf.json.JSONArray;
 import net.sf.json.JSONObject;
-import org.hibernate.Query;
-import org.hibernate.Session;
-import org.hibernate.Transaction;
-import org.hibernate.criterion.Restrictions;
-import org.hibernate.transform.Transformers;
-import org.springframework.beans.factory.annotation.Autowired;
 import pojo.mac_TableBeanBinding_TasasMunicipales;
 import seguridad.servicios.ServicioUsuario;
 import to.TO_BasesEnVenta;
 import to.TO_ChoferCisterna;
 import to.TO_CisternaPlacas;
+
 
 /**
  *
@@ -456,7 +460,10 @@ public class BusinessAdministrarTablas implements BusinessAdministrarTablasLocal
             if (todos) {
                 listaTb = tbBasesEnVentaFacadeLocal.findAll(s);
             } else {
-                listaTb = s.getNamedQuery("TbBasesEnVenta.findByFlagHabilitado").setBoolean("flagHabilitado", true).list();
+                
+                listaTb = s.getNamedQuery("TbBasesEnVenta.findByFlagHabilitado")
+                        .setParameter("flagHabilitado", true)
+                        .list();
             }
             list = new ArrayList<TO_BasesEnVenta>(listaTb.size());
             for (TbBasesEnVenta tbBasesEnVenta : listaTb) {
@@ -711,7 +718,9 @@ public class BusinessAdministrarTablas implements BusinessAdministrarTablasLocal
         try {
             s = Sesion.getSesionComercial();
             String sql = "select*from sp_medio_probatorio_por_tipo_reclamo_problema(?)";
-            lista = s.createSQLQuery(sql).addEntity(TbReclamoMedioProbatorio.class).setInteger(0, idTipoReclamoProblema).list();
+            lista = s.createNativeQuery(sql, TbReclamoMedioProbatorio.class)
+                    .setParameter(1, idTipoReclamoProblema)
+                    .getResultList();
         } finally {
             Sesion.cerrarSession(s);
         }
@@ -737,7 +746,8 @@ public class BusinessAdministrarTablas implements BusinessAdministrarTablasLocal
         List<TbEncuestador> lista = null;
         try {
             s = Sesion.getSesionComercial();
-            lista = s.getNamedQuery("TbEncuestador.findByFlagHabilitado").setBoolean("flagHabilitado", Boolean.TRUE).list();;
+            lista = s.getNamedQuery("TbEncuestador.findByFlagHabilitado")
+            		.setParameter("flagHabilitado", Boolean.TRUE).list();;
         } finally {
             Sesion.cerrarSession(s);
         }
@@ -750,7 +760,8 @@ public class BusinessAdministrarTablas implements BusinessAdministrarTablasLocal
         List<TbSupervisorEncuesta> lista = null;
         try {
             s = Sesion.getSesionComercial();
-            lista = s.getNamedQuery("TbSupervisorEncuesta.findByFlagHabilitado").setBoolean("flagHabilitado", Boolean.TRUE).list();;
+            lista = s.getNamedQuery("TbSupervisorEncuesta.findByFlagHabilitado")
+            		.setParameter("flagHabilitado", Boolean.TRUE).list();;
         } finally {
             Sesion.cerrarSession(s);
         }
@@ -763,7 +774,8 @@ public class BusinessAdministrarTablas implements BusinessAdministrarTablasLocal
         List<TbNotificador> lista = null;
         try {
             s = Sesion.getSesionComercial();
-            lista = s.getNamedQuery("TbNotificador.findByIdProvincia").setInteger("idProvincia", idProvincia).list();
+            lista = s.getNamedQuery("TbNotificador.findByIdProvincia")
+            		.setParameter("idProvincia", idProvincia).list();
         } finally {
             Sesion.cerrarSession(s);
         }
@@ -831,7 +843,11 @@ public class BusinessAdministrarTablas implements BusinessAdministrarTablasLocal
         TbProblemaResponsable responsable = null;
         try {
             s = Sesion.getSesionComercial();
-            responsable = (TbProblemaResponsable) s.createQuery("from TbProblemaResponsable as o where o.idCorrTipoReclamoProblema=? and o.idProvincia=? and o.idDistrito=?").setLong(0, idCorrProblemaResponsable).setInteger(1,idProvincia).setInteger(2,idDistrito).uniqueResult();
+            responsable = s.createNativeQuery(
+            		"from TbProblemaResponsable as o where o.idCorrTipoReclamoProblema=? and o.idProvincia=? and o.idDistrito=?", TbProblemaResponsable.class)
+            		.setParameter(1, idCorrProblemaResponsable)
+            		.setParameter(2,idProvincia)
+            		.setParameter(3,idDistrito).uniqueResult();
         } finally {
             Sesion.cerrarSession(s);
         }
@@ -857,9 +873,9 @@ public class BusinessAdministrarTablas implements BusinessAdministrarTablasLocal
         try {
             s = Sesion.getSesionComercial();
             if(isUpdate){
-                s.update(responsable);
+                s.merge(responsable);
             }else{
-                s.save(responsable);
+                s.persist(responsable);
             }
             s.flush();
         } finally {
@@ -873,7 +889,7 @@ public class BusinessAdministrarTablas implements BusinessAdministrarTablasLocal
         try {
             s = Sesion.getSesionComercial();
             System.out.println("dato--------"+responsable.getNombres());
-            s.update(responsable);
+            s.merge(responsable);
             s.flush();
         } finally {
             Sesion.cerrarSession(s);
@@ -888,9 +904,11 @@ public class BusinessAdministrarTablas implements BusinessAdministrarTablasLocal
             s = Sesion.getSesionComercial();
             String sql;
             sql = "select * from sp_mac_gettasasmunicipales(?,?)";
-            Query q = s.createSQLQuery(sql).setInteger(0, idProvincia).setInteger(1, idDistrito).setResultTransformer(Transformers.aliasToBean(mac_TableBeanBinding_TasasMunicipales.class));
+            Query<mac_TableBeanBinding_TasasMunicipales> q = s.createNativeQuery(sql, mac_TableBeanBinding_TasasMunicipales.class)
+            		.setParameter(1, idProvincia)
+            		.setParameter(2, idDistrito);
             if (q.list() != null) {
-                lista = q.list();
+                lista = q.getResultList();
             }
         } catch (Exception e) {
             throw e;
@@ -906,8 +924,16 @@ public class BusinessAdministrarTablas implements BusinessAdministrarTablasLocal
         TbTasaMunicipal tbTasaMunicipal = null;
         try {
             s = Sesion.getSesionComercial();
-            tbTasaMunicipal = (TbTasaMunicipal) s.createCriteria(TbTasaMunicipal.class).add(Restrictions.eq("idCorrTasaMunicipal", idCorrTasaMunicipal))
-                    .uniqueResult();
+            // 1. Obtén CriteriaBuilder
+            CriteriaBuilder cb = s.getCriteriaBuilder();
+            // 2. Crea CriteriaQuery
+            CriteriaQuery<TbTasaMunicipal> cq = cb.createQuery(TbTasaMunicipal.class);
+            // 3. Define el root (FROM)
+            Root<TbTasaMunicipal> root = cq.from(TbTasaMunicipal.class);
+            // 4. Agrega la condición WHERE
+            cq.select(root).where(cb.equal(root.get("idCorrTasaMunicipal"), idCorrTasaMunicipal));
+            // 5. Ejecuta y obtiene el resultado único
+            tbTasaMunicipal = s.createQuery(cq).uniqueResult();
         } catch (Exception e) {
             throw e;
         } finally {

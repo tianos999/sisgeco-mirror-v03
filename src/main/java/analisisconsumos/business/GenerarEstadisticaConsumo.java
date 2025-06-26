@@ -4,14 +4,16 @@
  */
 package analisisconsumos.business;
 
+import java.util.ArrayList;
+import java.util.List;
+
+import org.hibernate.Session;
+
 import analisisconsumos.dao.ConsumosConsultaTipoDAOLocal;
 import analisisconsumos.dao.GenerarEstadisticaConsumoDAOLocal;
 import comercial.entity.TbDistrito;
 import comercial.entity.TbProvincia;
 import comercial.helper.Sesion;
-import java.util.ArrayList;
-import java.util.List;
-import org.hibernate.Session;
 import pojo.CategoriaBean;
 
 public class GenerarEstadisticaConsumo implements GenerarEstadisticaConsumoLocal {

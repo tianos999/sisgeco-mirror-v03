@@ -5,9 +5,11 @@
 
 package analisisconsumos.dao.modelo;
 
-import comercial.entity.TbHisconsfac;
 import java.util.List;
+
 import org.hibernate.Session;
+
+import comercial.entity.TbHisconsfac;
 
 /**
  *

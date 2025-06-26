@@ -4,8 +4,9 @@
  */
 package mac.facade;
 
-import comercial.entity.TbModelosCartasUsuario;
 import java.util.List;
+
+import comercial.entity.TbModelosCartasUsuario;
 import mac.business.BusinessClienteLocal;
 import pojo.mac_TableBeanBinding_Deudas_Cliente;
 

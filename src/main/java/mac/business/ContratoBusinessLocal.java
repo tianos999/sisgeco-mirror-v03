@@ -4,14 +4,15 @@
  */
 package mac.business;
 
+import java.util.List;
+
 import comercial.entity.TbContratoSuministro;
 import comercial.entity.TbContratoSuministroPendiente;
 import comercial.entity.TbConveniosSuministro;
 import comercial.entity.TbOficioRpta;
 import exceptions.ExceptionAdministrarContrato;
 import exceptions.ExceptionComercial;
-import java.util.List;
-import javax.ejb.Local;
+import jakarta.ejb.Local;
 import to.TO_ContratoSuministroPendiente;
 import to.TO_TableBeanBinding_ContratoRegSuministro;
 

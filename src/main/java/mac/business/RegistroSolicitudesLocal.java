@@ -10,9 +10,9 @@ import mac.recurso.ObjetoRegistrarSolicitudServicio;
 import pojo.DataReclamoEmailConfirmacion;
 import pojo.DataSolicitudImpugnacion;
 import pojo.DataSolicitudServicioWeb;
+import pojo.DataSuministroClienteOficinaVirtual;
 import pojo.DataSuministroFactibilidad;
 import pojo.DataSuministroReclamo;
-import pojo.DataSuministroClienteOficinaVirtual;
 import pojo.RespuestaData;
 import pojo.SolicitudServicioConfirmacionRespuesta;
 

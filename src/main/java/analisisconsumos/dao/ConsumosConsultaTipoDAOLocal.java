@@ -4,6 +4,10 @@
  */
 package analisisconsumos.dao;
 
+import java.util.List;
+
+import org.hibernate.Session;
+
 import comercial.entity.TbDistrito;
 import comercial.entity.TbGrupo;
 import comercial.entity.TbObjetoTipo;
@@ -12,8 +16,6 @@ import comercial.entity.TbProvincia;
 import comercial.entity.TbSectorComercial;
 import comercial.entity.TbVia;
 import comercial.entity.TbZona;
-import java.util.List;
-import org.hibernate.Session;
 import pojo.CategoriaBean;
 
 /**

@@ -4,6 +4,18 @@
  */
 package mac.business;
 
+import java.math.BigDecimal;
+import java.util.ArrayList;
+import java.util.Calendar;
+import java.util.Date;
+import java.util.List;
+
+import org.hibernate.Session;
+import org.hibernate.Transaction;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.springframework.beans.factory.annotation.Autowired;
+
 import catastro.dao.AdministrarFactibilidadDAOLocal;
 import catastro.dao.AdministrarSuministroDAOLocal;
 import comercial.dao.entity.TbSuministroFacadeLocal;
@@ -42,20 +54,10 @@ import facturacionelectronica.dao.FacturacionElectronicaDAO;
 import helper.Fecha;
 import helper.Funciones;
 import helperWeb.NombreTabla;
-import java.math.BigDecimal;
-import java.util.ArrayList;
-import java.util.Calendar;
-import java.util.Date;
-import java.util.List;
-import javax.ejb.Stateless;
+import jakarta.ejb.Stateless;
 import mac.dao.AdministrarContratoDAOLocal;
 import mac.dao.AdministrarSolicitudesDAOLocal;
 import mac.dao.ConsultaMACDAOLocal;
-import org.hibernate.Session;
-import org.hibernate.Transaction;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
-import org.springframework.beans.factory.annotation.Autowired;
 import pojo.ConvenioCuota;
 import pojo.ca_TableBeanBinding_BuscarSolicitud_Fact;
 import seguridad.servicios.ServicioUsuario;
@@ -217,7 +219,9 @@ public class ContratoBusiness implements ContratoBusinessLocal {
             }
 
             if (tipo_busqueda == 1) {
-                TbContratoSuministroPendiente tbContratoSuministroPendiente = (TbContratoSuministroPendiente) s.createQuery("from TbContratoSuministroPendiente as o where o.numSolicitud=? ").setLong(0, numSolicitud).uniqueResult();
+                TbContratoSuministroPendiente tbContratoSuministroPendiente = s.createQuery("from TbContratoSuministroPendiente as o where o.numSolicitud=? ", TbContratoSuministroPendiente.class)
+                		.setParameter(1, numSolicitud)
+                		.getSingleResult();
                 if (tbContratoSuministroPendiente != null) {
                     throw new ExcepcionSolicitudByContrato("ESTA SOLICITUD CUENTA CON UN CONTRATO PENDIENTE DE FIRMAR");
                 }
@@ -257,7 +261,12 @@ public class ContratoBusiness implements ContratoBusinessLocal {
             to_TableBeanBinding_ContratoRegSuministro.setIdDistrito(tbSolicitudServicio.getDistrito());
             to_TableBeanBinding_ContratoRegSuministro.setIdProvincia(tbSolicitudServicio.getProvincia());
             to_TableBeanBinding_ContratoRegSuministro.setNumFactibilidad(tbFactibilidad.getNumFactibilidad());
-            List<TbFactibilidadUu> listaUnidUsoFactibilidad = s.getNamedQuery("TbFactibilidadUu.findBynumFactibilidad").setLong("numFactibilidad", tbFactibilidad.getNumFactibilidad()).list();
+            List<TbFactibilidadUu> listaUnidUsoFactibilidad =
+            	    s.createNamedQuery("TbFactibilidadUu.findBynumFactibilidad", TbFactibilidadUu.class)
+            	     .setParameter("numFactibilidad", tbFactibilidad.getNumFactibilidad())
+            	     .list();
+            
+            
             to_TableBeanBinding_ContratoRegSuministro.setListCategorias(convertirListaUnidUsoFactibilidadaTO(listaUnidUsoFactibilidad));
             to_TableBeanBinding_ContratoRegSuministro.setMonto(monto.doubleValue());
             to_TableBeanBinding_ContratoRegSuministro.setCuotaInicial(Double.parseDouble(Parametro.IdCuotaInicialConvenioNuevaConexion.getVal()));
@@ -327,7 +336,11 @@ public class ContratoBusiness implements ContratoBusinessLocal {
             tbContratoSuministro.setFechaInicio(new Fecha().getDate());
             tbContratoSuministro.setIdDiametroConexionT(factibilidad.getCoaguaResultadoFactibilidad() ? factibilidad.getIdCoaguaDiametroT() : null);
             tbContratoSuministro.setIdDiametroDesagueT(factibilidad.getCodesaResultadoFactibilidad() ? factibilidad.getIdCodesaDiametroT() : null);
-            Long numInscripcionGenerado = Long.parseLong(s.createSQLQuery("SELECT nextval('se_suministro')").uniqueResult().toString());
+            Long numInscripcionGenerado = 
+            		s.createNativeQuery("SELECT nextval('se_suministro')", Long.class)
+            		.getSingleResult();
+            
+            
             tbContratoSuministro.setNumInscripcion(numInscripcionGenerado);
             ban = administrarContratoDAOLocal.registrarContrato(s, tbContratoSuministro, tbOficioRpta);
         } catch (Exception e) {
@@ -375,7 +388,7 @@ public class ContratoBusiness implements ContratoBusinessLocal {
                 contratoActual.setNumInscripcion(-1L);
                 tO_ContratoSuministroPendiente.setIdDiametroConexionT(Parametro.IdTipoServicioT_AGUA.compare(tbSuministro.getIdTipoServicioT()) ? contratoActual.getIdDiametroConexionT() : tO_ContratoSuministroPendiente.getIdTipoServicioT());
                 tO_ContratoSuministroPendiente.setIdDiametroDesagueT(Parametro.IdTipoServicioT_DESAGUE.compare(tbSuministro.getIdTipoServicioT()) ? contratoActual.getIdDiametroDesagueT() : tO_ContratoSuministroPendiente.getIdDiametroDesagueT());
-                s.update(contratoActual);
+                s.merge(contratoActual);
             } else {
                 idServicioContratado = tO_ContratoSuministroPendiente.getIdTipoServicioT();
             }
@@ -406,16 +419,22 @@ public class ContratoBusiness implements ContratoBusinessLocal {
             contrato_firmado.setPlazo(tO_ContratoSuministroPendiente.getPlazo());
             contrato_firmado.setNumInscripcion(tO_ContratoSuministroPendiente.getNumInscripcion());
             transaccion.begin();
-            s.save(contrato_firmado);
-            s.delete(tbContratoSuministroPendiente);
+            s.persist(contrato_firmado);
+            s.remove(tbContratoSuministroPendiente);
             if (tbSuministro != null) {
                 tbSuministro.setTbContratoSuministro(contrato_firmado);
-                s.update(tbSuministro);
+                s.merge(tbSuministro);
             }
-            TbOficioRpta oficioRpta = (TbOficioRpta) s.createQuery("from TbOficioRpta  as o where o.idCorrNumContratoPendiente=? and o.flagAnulado = false ").setInteger(0, contrato_firmado.getIdCorrNumContrato()).uniqueResult();
+            TbOficioRpta oficioRpta = 
+            		s.createQuery(
+            		"from TbOficioRpta  as o where o.idCorrNumContratoPendiente=? and o.flagAnulado = false ", TbOficioRpta.class)
+            		.setParameter(1, contrato_firmado.getIdCorrNumContrato()).getSingleResult();
+            
+            
+            
             oficioRpta.setTbContratoSuministro(contrato_firmado);
             oficioRpta.setIdCorrNumContratoPendiente(null);
-            s.update(oficioRpta);
+            s.merge(oficioRpta);
             
             TbReciboColateral tbReciboColateral = consultaMACDAOLocal.buscarReciboColateral(s, tO_ContratoSuministroPendiente.getNumSolicitud());
             
@@ -441,7 +460,7 @@ public class ContratoBusiness implements ContratoBusinessLocal {
                     tbConvenio.setIdTipoConvenioT(Parametro.IdTipoConvenio_POR_CONEXION_AGUA_DESAGUE.getVal());
                 }
 
-                s.save(tbConvenio);
+                s.persist(tbConvenio);
                 s.flush();
                 int totalCuotas = tO_ContratoSuministroPendiente.getNumCuotas();
                 BigDecimal montoPlazo = new BigDecimal(tO_ContratoSuministroPendiente.getPlazo().toString());
@@ -454,7 +473,7 @@ public class ContratoBusiness implements ContratoBusinessLocal {
                 List<TbConvenioCuotas> listaTbConvenioCuotases = convenioBusinessLocal.generarListaConvenioCuotas(convenioCuota, null , null, false);
 
                 for (TbConvenioCuotas tbConvenioCuotas : listaTbConvenioCuotases) {
-                    s.save(tbConvenioCuotas);
+                    s.persist(tbConvenioCuotas);
                     s.flush();
                     totalCuotas++;
                 }
@@ -463,7 +482,7 @@ public class ContratoBusiness implements ContratoBusinessLocal {
                 tbConveniosSuministro.setNumInscripcion(contrato_firmado.getNumInscripcion());
                 tbConveniosSuministro.setTbConvenio(tbConvenio);
                 tbConveniosSuministro.setIdTipoSolicitanteConvenioT(Parametro.IdTipoSolicitanteConvenio_TITULAR.getVal());
-                s.save(tbConveniosSuministro);
+                s.persist(tbConveniosSuministro);
                 s.flush();
                 TbNota tbNota = new TbNota();
                 tbNota.setNotaCodigo(administrarReciboDAOLocal.getSiguienteCodNotaPago(s));
@@ -517,7 +536,7 @@ public class ContratoBusiness implements ContratoBusinessLocal {
                 tbNota.setMensajeDirigido("");
                 tbNota.setMensajeEspecial("");
                 tbNota.setFlagResponsabilidadPago(Boolean.FALSE);
-                s.save(tbNota);
+                s.persist(tbNota);
                 s.flush();
                 List<TbNotaDetalleCargos> listaDetalleCargos = new ArrayList<TbNotaDetalleCargos>(1);
                 TbNotaDetalleCargos tbNotaDetalleCargos = new TbNotaDetalleCargos();
@@ -527,14 +546,18 @@ public class ContratoBusiness implements ContratoBusinessLocal {
                 tbNotaDetalleCargos.setNumCuota(cuotaInicialConvenio);
                 tbNotaDetalleCargos.setTotalCuotas(totalCuotas);
                 tbNotaDetalleCargos.setImponible(false);
-                TbConceptos tbConceptos = (TbConceptos) s.getNamedQuery("TbConceptos.findByIdConcepto").setLong("idConcepto", Parametro.IdConcepto_CuotaConvenio.getInt()).uniqueResult();
+                TbConceptos tbConceptos =
+                	    s.createNamedQuery("TbConceptos.findByIdConcepto", TbConceptos.class)
+                	    .setParameter("idConcepto", Parametro.IdConcepto_CuotaConvenio.getInt())
+                	     .getSingleResult();
+                
                 tbNotaDetalleCargos.setConceptoCargo("CONVENIO N° " + tbConvenio.getIdCorrConvenios() + " CUOTA INICIAL");
                 tbNotaDetalleCargos.setTbConceptos(tbConceptos);
                 tbNotaDetalleCargos.setTbConvenio(tbConvenio);
-                s.save(tbNotaDetalleCargos);
+                s.persist(tbNotaDetalleCargos);
                 //COMO SÓLO HAY UN CARGO... LE AGREGO EL CARGO POR REDONDEO
                 TbNotaDetalleCargos tbNotaDetalleCargosRedondeo = getNotaDetalleCargosRedondeo(s, tbNota);
-                s.save(tbNotaDetalleCargosRedondeo);
+                s.persist(tbNotaDetalleCargosRedondeo);
                 s.flush();
                 listaDetalleCargos.add(tbNotaDetalleCargos);
                 listaDetalleCargos.add(tbNotaDetalleCargosRedondeo);
@@ -552,7 +575,7 @@ public class ContratoBusiness implements ContratoBusinessLocal {
                 tbConvenioRecibos.setTbReciboColateral(tbReciboColateral);
                 tbConvenioRecibos.setMontoPendienteActual(tbReciboColateral.getTotalPendiente());
                 tbConvenioRecibos.setMontoPendienteOriginal(tbReciboColateral.getTotalPendiente());
-                s.save(tbConvenioRecibos);
+                s.persist(tbConvenioRecibos);
                 /*LOS CARGOS DEL COLETERAL PARA EL CONVENIO SE CAMBIO PARA OBTENER DE LOS SERVICIOS SOLICITADOS
                  YA QUE DICHOS MONTOS SE COBRAN EN EL COLATERAL Y NO TENER DIFERENCIA DE DECIMALES*/
                 List<TbSolicitudServiciosSolicitados> listCargos = new ArrayList<TbSolicitudServiciosSolicitados>(tbSolicitudServicio.getTbSolicitudServiciosSolicitadosCollection());
@@ -567,7 +590,7 @@ public class ContratoBusiness implements ContratoBusinessLocal {
                         tbConvenioRecibosCargos.setMontoPendienteOriginal(sss.getPrecio());
                         tbConvenioRecibosCargos.setConceptoCargo(sss.getTbServicio().getDescripcion());
                         tbConvenioRecibosCargos.setNumServicio(Long.valueOf(sss.getTbServicio().getNumServicio()));
-                        s.save(tbConvenioRecibosCargos);
+                        s.persist(tbConvenioRecibosCargos);
                     }
                 }
                 TbConvenioRecibosCargos cargoIGV = new TbConvenioRecibosCargos();
@@ -578,7 +601,7 @@ public class ContratoBusiness implements ContratoBusinessLocal {
                 cargoIGV.setMontoPendienteOriginal(tbReciboColateral.getIgvCalculado());
                 cargoIGV.setConceptoCargo(Parametro.IdConcepto_IGV.getDescripcion());
                 cargoIGV.setTbConvenioRecibos(tbConvenioRecibos);
-                s.save(cargoIGV);                
+                s.persist(cargoIGV);                
 
                 if (!tbReciboColateral.getRedondeo().equals(BigDecimal.ZERO)) {
 //                    TbConvenioRecibosCargos cargoRedondeo = new TbConvenioRecibosCargos(tbConvenioRecibos.getIdCorrConvenioDocumentos(), Parametro.IdConcepto_REDONDEO.getInt());
@@ -590,12 +613,12 @@ public class ContratoBusiness implements ContratoBusinessLocal {
                     cargoRedondeo.setMontoPendienteOriginal(tbReciboColateral.getRedondeo());
                     cargoRedondeo.setConceptoCargo(Parametro.IdConcepto_REDONDEO.getDescripcion());
                     cargoRedondeo.setTbConvenioRecibos(tbConvenioRecibos);
-                    s.save(cargoRedondeo);
+                    s.persist(cargoRedondeo);
                 }
 
                 s.flush();
                 contrato_firmado.setIdCorrConvenios(tbConvenio.getIdCorrConvenios());
-                s.update(contrato_firmado);
+                s.merge(contrato_firmado);
                 s.flush();
                 
                 /*AGREGAR MOVIMIENTO DE GENERACIÓN DE CONVENIO Y MOVIMIENTO EN COMPORTAMIENTO COMERCIAL SI EL SUMINISTRO YA EXISTE*/
@@ -637,7 +660,7 @@ public class ContratoBusiness implements ContratoBusinessLocal {
             }
             if (tbReciboColateral != null) {
                 tbReciboColateral.setNumInscripcion(contrato_firmado.getNumInscripcion());
-                s.update(tbReciboColateral);
+                s.merge(tbReciboColateral);
                 s.flush();
             } 
             transaccion.commit();
@@ -665,7 +688,7 @@ public class ContratoBusiness implements ContratoBusinessLocal {
         corrienteDetalle.setMontoSaldo(saldoSuministro);
         corrienteDetalle.setTbConvenio(tbConvenio);
         corrienteDetalle.setTbCuentaCorriente(new TbCuentaCorriente(numInscripcion));
-        s.save(corrienteDetalle);
+        s.persist(corrienteDetalle);
     }
     
     private void registrarComportamientoComercialGeneracConvConexion(Session s, TbSuministro tbSuministro, TbConvenio tbConvenio, TbUsuario usuario) {
@@ -675,7 +698,7 @@ public class ContratoBusiness implements ContratoBusinessLocal {
         comportamientoComercial.setIdTipoAnexo(Parametro.IdAnexo_CONVENIO.getVal());
         comportamientoComercial.setNumAnexo("" + tbConvenio.getIdCorrConvenios());
         comportamientoComercial.setTbSuministro(tbSuministro);
-        s.save(comportamientoComercial);
+        s.persist(comportamientoComercial);
     }
 
     private void registrarAsientoContableNota(Session s, TbNota tb_nota, List<TbNotaDetalleCargos> listaDetalleCargosNota) throws Exception {
@@ -796,7 +819,12 @@ public class ContratoBusiness implements ContratoBusinessLocal {
         TbNotaDetalleCargos tbNotaDetalleCargos = new TbNotaDetalleCargos();
         tbNotaDetalleCargos.setMontoCargado(tbNota.getRedondeo());
         tbNotaDetalleCargos.setImponible(Boolean.FALSE);
-        TbConceptos tbConceptos = (TbConceptos) s.getNamedQuery("TbConceptos.findByIdConcepto").setLong("idConcepto", Parametro.IdConcepto_REDONDEO.getInt()).uniqueResult();
+        TbConceptos tbConceptos =
+        	    s.createNamedQuery("TbConceptos.findByIdConcepto", TbConceptos.class)
+        	    .setParameter("idConcepto", Parametro.IdConcepto_REDONDEO.getInt())
+        	    .getSingleResult();
+        
+        
         tbNotaDetalleCargos.setConceptoCargo(tbConceptos.getDescripcion());
         tbNotaDetalleCargos.setTbConceptos(tbConceptos);
         tbNotaDetalleCargos.setTbNota(tbNota);

@@ -8,6 +8,7 @@ package analisisconsumos.dao;
 
 
 import org.hibernate.Session;
+
 import pojo.TableBeanBinding_HistoricoConsumoDiario;
 import pojo.TableBeanBinding_PeriodosProcesados;
 

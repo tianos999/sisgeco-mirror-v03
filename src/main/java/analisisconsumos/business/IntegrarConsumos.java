@@ -5,10 +5,11 @@
 
 package analisisconsumos.business;
 
-import analisisconsumos.dao.ConsultarDAOLocal;
-import analisisconsumos.dao.IntegrarConsumosDAOLocal;
 import java.io.File;
 import java.sql.SQLException;
+
+import analisisconsumos.dao.ConsultarDAOLocal;
+import analisisconsumos.dao.IntegrarConsumosDAOLocal;
 
 public class IntegrarConsumos implements IntegrarConsumosLocal {
     

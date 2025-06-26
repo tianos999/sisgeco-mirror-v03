@@ -6,6 +6,7 @@
 package analisisconsumos.dao;
 
 import org.hibernate.Session;
+
 import pojo.TableBeanBinding_EstadisticosConsumos;
 import pojo.TotfacBean;
 

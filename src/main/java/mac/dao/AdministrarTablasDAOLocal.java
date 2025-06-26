@@ -4,9 +4,11 @@
  */
 package mac.dao;
 
-import comercial.entity.TbServicio;
 import java.util.List;
+
 import org.hibernate.Session;
+
+import comercial.entity.TbServicio;
 
 
 public interface AdministrarTablasDAOLocal {

@@ -4,6 +4,27 @@
  */
 package mac.business;
 
+import java.math.BigDecimal;
+import java.math.RoundingMode;
+import java.util.ArrayList;
+import java.util.Calendar;
+import java.util.Collection;
+import java.util.Collections;
+import java.util.Date;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Map;
+
+import org.hibernate.Session;
+import org.hibernate.Transaction;
+import org.hibernate.query.NativeQuery;
+import org.hibernate.query.Query;
+import org.hibernate.transform.Transformers;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.springframework.beans.factory.annotation.Autowired;
+
 import catastro.business.BussinessSuministroLocal;
 import catastro.dao.AdministrarSuministroDAOLocal;
 import catastro.dao.BeanBindingCatastroDAOLocal;
@@ -28,7 +49,6 @@ import comercial.entity.TbCliente;
 import comercial.entity.TbComportamientoComercial;
 import comercial.entity.TbConceptos;
 import comercial.entity.TbConvenio;
-import comercial.entity.TbConvenioSuspendido;
 import comercial.entity.TbConvenioCuotas;
 import comercial.entity.TbConvenioCuotasPK;
 import comercial.entity.TbConvenioDeclaracionJurada01;
@@ -38,6 +58,7 @@ import comercial.entity.TbConvenioEncargatura;
 import comercial.entity.TbConvenioRecibos;
 import comercial.entity.TbConvenioRecibosCargos;
 import comercial.entity.TbConvenioSolicitante;
+import comercial.entity.TbConvenioSuspendido;
 import comercial.entity.TbConveniosSuministro;
 import comercial.entity.TbCuentaCorriente;
 import comercial.entity.TbCuentaCorrienteDetalle;
@@ -76,32 +97,16 @@ import helper.ImporteIGVMontoTotal;
 import helper.OrdenaListas;
 import helper.Utiles_Convert_Entidad_TO;
 import helper.Utiles_Varios;
-import java.math.BigDecimal;
-import java.math.RoundingMode;
-import java.util.ArrayList;
-import java.util.Calendar;
-import java.util.Collection;
-import java.util.Collections;
-import java.util.Date;
-import java.util.HashMap;
-import java.util.HashSet;
-import java.util.List;
-import java.util.Map;
+import jakarta.persistence.criteria.CriteriaBuilder;
+import jakarta.persistence.criteria.CriteriaQuery;
+import jakarta.persistence.criteria.JoinType;
+import jakarta.persistence.criteria.Predicate;
+import jakarta.persistence.criteria.Root;
 import mac.dao.ConsultaMACDAOLocal;
 import mac.dao.ConvenioDaoLocal;
 import mac.recurso.SimulacionConvenio;
 import net.sf.json.JSONArray;
 import net.sf.json.JSONObject;
-import org.hibernate.FetchMode;
-import org.hibernate.Query;
-import org.hibernate.Session;
-import org.hibernate.Transaction;
-import org.hibernate.criterion.Expression;
-import org.hibernate.criterion.Restrictions;
-import org.hibernate.transform.Transformers;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
-import org.springframework.beans.factory.annotation.Autowired;
 import pojo.ConvenioCuota;
 import pojo.ConvenioEncargatura;
 import pojo.DatoSolicitanteDeclaraciones;
@@ -302,9 +307,11 @@ public class ConvenioBusiness implements ConvenioBusinessLocal {
 
     private List<TableBeanBinding_ConveniosSuministro> getListaConveniosActivos(Session s, Long numSuministro) {
         List<TableBeanBinding_ConveniosSuministro> lista;
-        lista = s.getNamedQuery("TableBeanBinding_ConveniosSuministro.getConveniosActivosSuministro")
-                .setLong(0, numSuministro)
-                .list();
+        lista =
+        	    s.createNamedQuery("TableBeanBinding_ConveniosSuministro.getConveniosActivosSuministro", TableBeanBinding_ConveniosSuministro.class)
+        	     .setParameter(1, numSuministro)
+        	     .list();
+        
         return lista;
     }
     private void obtenerListaConvenioARefinanciarOFraccionamientoDU(List<TableBeanBinding_ConveniosSuministro> listaConvenioActivos, List<TableBeanBinding_ConveniosSuministro> listaConvenioARefinanciar,List<TableBeanBinding_ConveniosSuministro> listaConvenioFraccionamientoDU){
@@ -551,7 +558,17 @@ public class ConvenioBusiness implements ConvenioBusinessLocal {
             if (estadoDistrito.getIdEstadoFacturacion().equals(Parametro.IdEstadoFacturacionPeriodoDistrito_FACTURACION_TERMINADA.getInt())) {
                 throw new ExceptionConvenio("NO PUEDE ANULAR CONVENIOS PORQUE YA SE HA FACTURADO");
             }
-            Query consulta = s.getNamedQuery("TableBeanBinding_ConveniosAnular.getConveniosAnularAutomatico").setInteger(0, idProvincia).setInteger(1, idDistrito).setInteger(2, idCiclo).setInteger(3, anioPeriodo).setInteger(4, mesPeriodo).setString(5, idSituacionConexion);
+            
+            
+            Query<TableBeanBinding_ConveniosAnular> consulta =
+            	    s.createNamedQuery("TableBeanBinding_ConveniosAnular.getConveniosAnularAutomatico", TableBeanBinding_ConveniosAnular.class)
+            	    .setParameter(1, idProvincia)
+            		.setParameter(2, idDistrito)
+            		.setParameter(3, idCiclo)
+            		.setParameter(4, anioPeriodo)
+            		.setParameter(5, mesPeriodo)
+            		.setParameter(6, idSituacionConexion);
+            
             lista = consulta.list();
         } finally {
             Sesion.cerrarSession(s);
@@ -643,18 +660,32 @@ public class ConvenioBusiness implements ConvenioBusinessLocal {
         tbConvenio.setObservacionesAnulacionConvenio(motivoObservacion);
         tbConvenio.setIdUsuarioAnulado(usuario.getIdUsuario());
         tbConvenio.setNombreUsuarioAnulado(usuario.getNombreCalculado());
-        s.update(tbConvenio);
+        s.merge(tbConvenio);
     }
 
     private List<TbConvenioRecibos> getRecibosEnConvenio(Session s, Long idCorrConvenio) {
-        List<TbConvenioRecibos> listaConvenioRecibos = s.createCriteria(TbConvenioRecibos.class).setFetchMode("tbConvenio", FetchMode.JOIN).setFetchMode("tbReciboFacturacion", FetchMode.JOIN).setFetchMode("tbReciboColateral", FetchMode.JOIN).setFetchMode("tbNota", FetchMode.JOIN).add(Restrictions.eq("tbConvenio.idCorrConvenios", idCorrConvenio)).list();
-        return listaConvenioRecibos;
+        CriteriaBuilder cb = s.getCriteriaBuilder();
+        CriteriaQuery<TbConvenioRecibos> cq = cb.createQuery(TbConvenioRecibos.class);
+        Root<TbConvenioRecibos> root = cq.from(TbConvenioRecibos.class);
+
+        // JOIN FETCH de las relaciones
+        root.fetch("tbConvenio", JoinType.LEFT);
+        root.fetch("tbReciboFacturacion", JoinType.LEFT);
+        root.fetch("tbReciboColateral", JoinType.LEFT);
+        root.fetch("tbNota", JoinType.LEFT);
+
+        // Restricción por idCorrConvenios
+        Predicate predicate = cb.equal(root.get("tbConvenio").get("idCorrConvenios"), idCorrConvenio);
+
+        cq.select(root).where(predicate);
+
+        return s.createQuery(cq).getResultList();
     }
 
     private void actualizarNotaPagoAnular(Session s, TbNota tbNota) {
         if (tbNota != null) {
             tbNota.setIdEstadoNotaT((short) Parametro.IdEstadoPagoN_ANULADO.getInt());
-            s.update(tbNota);
+            s.merge(tbNota);
         }
     }
 
@@ -665,7 +696,7 @@ public class ConvenioBusiness implements ConvenioBusinessLocal {
         comportamientoComercial.setIdTipoAnexo(Parametro.IdAnexo_CONVENIO.getVal());
         comportamientoComercial.setNumAnexo("" + tbConvenio.getIdCorrConvenios());
         comportamientoComercial.setTbSuministro(tbSuministro);
-        s.save(comportamientoComercial);
+        s.persist(comportamientoComercial);
     }
 
     private TbConveniosSuministro getTbConveniosSuministro(ObjetoRegistrarConvenio orc) {
@@ -842,7 +873,12 @@ public class ConvenioBusiness implements ConvenioBusinessLocal {
         List<Long> listIdsRecNotaCobranza = orc.getListIdsRecNotaCobranza();
         Collections.sort(listIdsRecNotaCobranza);
         for (Long idRecNotaCobranza : listIdsRecNotaCobranza) {
-            TbNotaCobranza tbNotaCobranza = (TbNotaCobranza) s.getNamedQuery("TbNotaCobranza.findByIdCorrNcob").setLong("idCorrNcob", idRecNotaCobranza).uniqueResult();
+            TbNotaCobranza tbNotaCobranza =
+            	    s.createNamedQuery("TbNotaCobranza.findByIdCorrNcob", TbNotaCobranza.class)
+            	    .setParameter("idCorrNcob", idRecNotaCobranza)
+             		.getSingleResult();
+            
+            
             listaTbNotaCobranza.add(tbNotaCobranza);
         }
         return listaTbNotaCobranza;
@@ -1869,7 +1905,11 @@ public class ConvenioBusiness implements ConvenioBusinessLocal {
             transaccion = s.beginTransaction();
             transaccion.begin();
             for (Long idCorrConvenio : listaConveniosAnular) {
-                TbConvenio tbConvenio = (TbConvenio) s.getNamedQuery("TbConvenio.findByIdCorrConvenios").setLong("idCorrConvenios", idCorrConvenio).uniqueResult();
+                TbConvenio tbConvenio =
+                	    s.createNamedQuery("TbConvenio.findByIdCorrConvenios", TbConvenio.class)
+                	     .setParameter("idCorrConvenios", idCorrConvenio)
+                	     .getSingleResult();
+                
                 TbConveniosSuministro tbConveniosSuministro = tbConvenio.getTbConveniosSuministro();
                 tbConvenio.setIdEstadoConvenioT(Parametro.IdEstadoConvenio_ANULADO.getVal());
                 Calendar calendario = Calendar.getInstance();
@@ -1883,15 +1923,32 @@ public class ConvenioBusiness implements ConvenioBusinessLocal {
                 tbConvenio.setIdUsuarioAnulado(servicioUsuario.getUsuario().getIdUsuario());
                 tbConvenio.setNombreUsuarioAnulado(servicioUsuario.getUsuario().getNombreCalculado());
 
-                s.update(tbConvenio);
-                List<TbConvenioRecibos> listaConvenioRecibos = s.createCriteria(TbConvenioRecibos.class).setFetchMode("tbConvenio", FetchMode.JOIN).setFetchMode("tbReciboFacturacion", FetchMode.JOIN).setFetchMode("tbReciboColateral", FetchMode.JOIN).setFetchMode("tbNota", FetchMode.JOIN).add(Expression.eq("tbConvenio.idCorrConvenios", idCorrConvenio)).list();
+                s.merge(tbConvenio);
+                
+                
+                CriteriaBuilder cb = s.getCriteriaBuilder();
+                CriteriaQuery<TbConvenioRecibos> cq = cb.createQuery(TbConvenioRecibos.class);
+                Root<TbConvenioRecibos> root = cq.from(TbConvenioRecibos.class);
+
+                root.fetch("tbConvenio", JoinType.LEFT);
+                root.fetch("tbReciboFacturacion", JoinType.LEFT);
+                root.fetch("tbReciboColateral", JoinType.LEFT);
+                root.fetch("tbNota", JoinType.LEFT);
+
+                Predicate predicate = cb.equal(root.get("tbConvenio").get("idCorrConvenios"), idCorrConvenio);
+
+                cq.select(root).where(predicate);
+
+                List<TbConvenioRecibos> listaConvenioRecibos = s.createQuery(cq).getResultList();
+                
+                
                 // ojo este algoritmo no toma en cuenta la pare de cuenta facturada
                 revetirEstadoRecibosAnularConvenio(s, listaConvenioRecibos);
                 //anular nota de cuota inicial
                 TbNota tbNota = tbNotaFacadeLocal.buscarNotaPagoXNumInscripcionAndEstado(s, tbConvenio.getTbConveniosSuministro().getNumInscripcion(), (short) Parametro.IdEstadoPagoN_PENDIENTE.getInt());
                 if (tbNota != null) {
                     tbNota.setIdEstadoNotaT((short) Parametro.IdEstadoPagoN_ANULADO.getInt());
-                    s.update(tbNota);
+                    s.merge(tbNota);
                 }
                 // registro en cuenta corriente
                 registrarAnulacionConvenio_CtaCte(s, tbConvenio, tienePagosConvenio, false);
@@ -1902,9 +1959,14 @@ public class ConvenioBusiness implements ConvenioBusinessLocal {
                     comportamientoComercial.setFechaProceso(miFecha.getDate());
                     comportamientoComercial.setIdTipoAnexo(Parametro.IdAnexo_CONVENIO.getVal());
                     comportamientoComercial.setNumAnexo("" + tbConvenio.getIdCorrConvenios());
-                    TbSuministro tbSuministro = (TbSuministro) s.getNamedQuery("TbSuministro.findByNumInscripcion").setLong("numInscripcion", tbConveniosSuministro.getNumInscripcion()).uniqueResult();
+                    TbSuministro tbSuministro =
+                    	    s.createNamedQuery("mac_TableBeanBinding_Presion_Continuidad.getPresionContinuidad", TbSuministro.class)
+                    	     
+                    	     .setParameter("numInscripcion", tbConveniosSuministro.getNumInscripcion())
+                     		.getSingleResult();
+                    
                     comportamientoComercial.setTbSuministro(tbSuministro);
-                    s.save(comportamientoComercial);
+                    s.persist(comportamientoComercial);
                 }
 
                 s.flush();
@@ -1932,14 +1994,30 @@ public class ConvenioBusiness implements ConvenioBusinessLocal {
         if(isFraccionamiento){
             conceptoCtaCte = Parametro.IdConceptoCTACTE_ANULACION_FRACCIONAMIENTO_POR_REFINANCIAMIENTO;
         }
-        TbCuentaCorrienteDetalle corrienteDetalle_actual = (TbCuentaCorrienteDetalle) s.createQuery("from TbCuentaCorrienteDetalle as o where o.tbCuentaCorriente.numInscripcion=? order by o.idCorrTbCuentaCorrienteDetalle desc limit 1").setLong(0, numInscripcion).setMaxResults(1).uniqueResult();
+        
+        TbCuentaCorrienteDetalle corrienteDetalle_actual = s.createQuery(
+        	    "from TbCuentaCorrienteDetalle o where o.tbCuentaCorriente.numInscripcion = :numInscripcion order by o.idCorrTbCuentaCorrienteDetalle desc",
+        	    TbCuentaCorrienteDetalle.class
+        	)
+        	.setParameter("numInscripcion", numInscripcion)
+        	.setMaxResults(1)
+        	.uniqueResultOptional()
+        	.orElse(null);
+        
+        
         BigDecimal montoSaldoCtaCte = BigDecimal.ZERO;
         BigDecimal montoAbono = BigDecimal.ZERO;
         if (corrienteDetalle_actual != null) {
             montoSaldoCtaCte = corrienteDetalle_actual.getMontoSaldo();
         }
 
-        TbSuministro tbSuministro = (TbSuministro) s.getNamedQuery("TbSuministro.findByNumInscripcion").setLong("numInscripcion", numInscripcion).uniqueResult();
+        TbSuministro tbSuministro =
+        	    s.createNamedQuery("TbSuministro.findByNumInscripcion", TbSuministro.class)
+        	     .setParameter("numInscripcion", numInscripcion)
+        	     .uniqueResultOptional()
+             	.orElse(null);
+        
+        
         if (tbSuministro != null) {
             TbCuentaCorrienteDetalle corrienteDetalle_anulacion = new TbCuentaCorrienteDetalle();
             corrienteDetalle_anulacion.setFecha(now);
@@ -1951,7 +2029,7 @@ public class ConvenioBusiness implements ConvenioBusinessLocal {
             corrienteDetalle_anulacion.setMontoAbono(montoAbono);
             corrienteDetalle_anulacion.setMontoSaldo(montoSaldoCtaCte.subtract(montoAbono));
             corrienteDetalle_anulacion.setTbConvenio(tbConvenio);
-            s.save(corrienteDetalle_anulacion);
+            s.persist(corrienteDetalle_anulacion);
         }
 
     }
@@ -2000,7 +2078,7 @@ public class ConvenioBusiness implements ConvenioBusinessLocal {
                     }
                     tbReciboFacturacion.setIdEstadoReciboT((short) idEstadoReciboCuota.getInt());
                     tbReciboFacturacion.setFlagEnConvenio(Boolean.FALSE);
-                    s.update(tbReciboFacturacion);
+                    s.merge(tbReciboFacturacion);
                 } else if ((tbNota = tbConvenioRecibos.getTbNota()) != null) {
                     idEstadoReciboCuota = Parametro.IdEstadoPagoN_PAGO_PARCIAL_CONVENIO;
                     if (compareTo > 0) {
@@ -2010,7 +2088,7 @@ public class ConvenioBusiness implements ConvenioBusinessLocal {
                     }
                     tbNota.setIdEstadoNotaT((short) idEstadoReciboCuota.getInt());
                     tbNota.setFlagEnConvenio(Boolean.FALSE);
-                    s.update(tbNota);
+                    s.merge(tbNota);
                 } else if ((tbNotaCobranza = tbConvenioRecibos.getTbNotaCobranza()) != null) {
                     idEstadoReciboCuota = Parametro.IdEstadoNotaCobranza_PAGO_PARCIAL_CONVENIO;
                     if (compareTo > 0) {
@@ -2020,7 +2098,7 @@ public class ConvenioBusiness implements ConvenioBusinessLocal {
                     }
                     tbNotaCobranza.setIdEstadoReciboT((short) idEstadoReciboCuota.getInt());
                     tbNotaCobranza.setFlagEnConvenio(Boolean.FALSE);
-                    s.update(tbNotaCobranza);
+                    s.merge(tbNotaCobranza);
                 }
             }
             s.flush();
@@ -2190,11 +2268,25 @@ public class ConvenioBusiness implements ConvenioBusinessLocal {
             transaccion.begin();
             String anio = r.getAnio();
             String numero = r.getNumero();
-            tbRecursoApelacionResolucionSunass = (TbRecursoApelacionResolucionSunass) s.getNamedQuery("TbRecursoApelacionResolucionSunass.findByRsAnioNumero").setString("rsAnio", anio).setString("rsNumero", numero).uniqueResult();
+            tbRecursoApelacionResolucionSunass =
+            	    s.createNamedQuery("TbRecursoApelacionResolucionSunass.findByRsAnioNumero", TbRecursoApelacionResolucionSunass.class)
+            	     .setParameter("rsAnio", anio)
+            	     .setParameter("rsNumero", numero)
+            	     .getSingleResult();
+            
+            
             Boolean poseeArticuloFundado = Boolean.FALSE;
             if (tbRecursoApelacionResolucionSunass != null) throw new ExceptionComercial("RESOLUCION DE SUNASS " + numero + "-" + anio + " YA FUE REGISTRADO A PARTIR DEL RECURSO DE APELACION " + tbRecursoApelacionResolucionSunass.getTbRecursoApelacion().getIdCorrRecursoApelacion());            
             tbRecursoApelacionResolucionSunass = new TbRecursoApelacionResolucionSunass();
-            TbRecursoApelacion tbRecursoApelacion = (TbRecursoApelacion) s.createCriteria(TbRecursoApelacion.class).add(Restrictions.eq("idCorrRecursoApelacion", r.getId_corr_recurso_apelacion())).uniqueResult();
+         
+            CriteriaBuilder cb = s.getCriteriaBuilder();
+            CriteriaQuery<TbRecursoApelacion> cq = cb.createQuery(TbRecursoApelacion.class);
+            Root<TbRecursoApelacion> root = cq.from(TbRecursoApelacion.class);
+            cq.select(root).where(cb.equal(root.get("idCorrRecursoApelacion"), r.getId_corr_recurso_apelacion()));
+            TbRecursoApelacion tbRecursoApelacion = s.createQuery(cq).uniqueResultOptional().orElse(null);
+            
+            
+            
             tbRecursoApelacionResolucionSunass.setRsNumero(numero);
             tbRecursoApelacionResolucionSunass.setRsAnio(anio);            
             Fecha miFecha = new Fecha(r.getFechaEmision());
@@ -2373,7 +2465,15 @@ public class ConvenioBusiness implements ConvenioBusinessLocal {
             dataConvenio.setTipoConvenioT(tipoConvenio.getDescripcion());
             dataConvenio.setEstadoConvenioT(estadoConvenio.getDescripcion());
             if (dataConvenio.getIdEstadoConvenioT().equals(Parametro.IdEstadoConvenio_SUSPENDIDO.getVal())) {
-                TbConvenioSuspendido tbConvenioSuspendido = (TbConvenioSuspendido) s.createCriteria(TbConvenioSuspendido.class).add(Restrictions.eq("tbConvenio", tbConvenio)).uniqueResult();
+            	CriteriaBuilder cb = s.getCriteriaBuilder();
+            	CriteriaQuery<TbConvenioSuspendido> cq = cb.createQuery(TbConvenioSuspendido.class);
+            	Root<TbConvenioSuspendido> root = cq.from(TbConvenioSuspendido.class);
+
+            	cq.select(root).where(cb.equal(root.get("tbConvenio"), tbConvenio));
+
+            	TbConvenioSuspendido tbConvenioSuspendido = s.createQuery(cq).uniqueResultOptional().orElse(null);
+                
+                
                 dataConvenio.setFechaSuspension(new Fecha(tbConvenioSuspendido.getFechaSuspension()).getFecha());
             } else {
                 dataConvenio.setFechaSuspension("");
@@ -2610,7 +2710,20 @@ public class ConvenioBusiness implements ConvenioBusinessLocal {
 
         dataConvenio = new TO_DataConvenio();
         asignarMontosCuotasTO_DataConvenio(s, listaTbCuotas, dataConvenio, tbSuministro.getNumInscripcion());
-        listaRecibosConvenio = s.createSQLQuery("select * from f_get_recibos_convenio(?)").setLong(0, tbConvenio.getIdCorrConvenios()).setResultTransformer(Transformers.aliasToBean(TO_RecibosConvenio.class)).list();
+        
+        NativeQuery<TO_RecibosConvenio> query = s.createNativeQuery(
+    	    "select * from f_get_recibos_convenio(?)",
+    	    TO_RecibosConvenio.class 
+    	);
+
+    	query.setParameter(1, tbConvenio.getIdCorrConvenios());
+
+    	// Si necesitas el transformer:
+    	query.setTupleTransformer(Transformers.aliasToBean(TO_RecibosConvenio.class));
+
+    	listaRecibosConvenio = query.getResultList();
+        
+        
         dataConvenio.setListaRecibosConvenio(listaRecibosConvenio);
         dataConvenio.setFechaFinanciamiento(fecha.getFecha());
         dataConvenio.setNumeroCuotas(Parametro.IdTipoConvenio_POR_ENCARGATURA.compare(tbConvenio.getIdTipoConvenioT()) ? listaTbCuotas.size() : listaTbCuotas.size() - 1);//INICIAL
@@ -2744,11 +2857,12 @@ public class ConvenioBusiness implements ConvenioBusinessLocal {
             cuota.setEsCuotaInicial(tbConvenioCuotas.getFlagCuotaInicial());
             //aqui se pondrá el recibo de la cuota facturado
             if (estadoCuota.getInt() != 0) {//cuando es 0 pendiente no tiene recibo
-                reciboCuota = (String) s.createSQLQuery("SELECT * FROM sp_getperiodo_recibo_cuota_convenio(?,?,?)")
-                        .setLong(0, tbConvenioCuotas.getTbConvenioCuotasPK().getIdCorrConvenios())
-                        .setInteger(1, tbConvenioCuotas.getTbConvenioCuotasPK().getNumCuota())
-                        .setLong(2, suministro)
-                        .uniqueResult();
+                
+                reciboCuota = s.createNativeQuery("SELECT * FROM sp_getperiodo_recibo_cuota_convenio(?,?,?)", String.class)
+                        .setParameter(1, tbConvenioCuotas.getTbConvenioCuotasPK().getIdCorrConvenios())
+                        .setParameter(2, tbConvenioCuotas.getTbConvenioCuotasPK().getNumCuota())
+                        .setParameter(3, suministro)
+                        .getSingleResult();
             }
             String[] valores = new String[2];
             if (reciboCuota != null && !("").equals(reciboCuota)) {
@@ -2892,8 +3006,13 @@ public class ConvenioBusiness implements ConvenioBusinessLocal {
         Session s = null;
         try {
             s = Sesion.getSesionComercial();
-            lista = s.getNamedQuery("mac_TableBeanBinding_Consulta_Cuotas_Convenio.getConsultarCuotasConvenio").setLong(0, id_convenio).list();
 
+            lista =
+            	    s.createNamedQuery("mac_TableBeanBinding_Consulta_Cuotas_Convenio.getConsultarCuotasConvenio", mac_TableBeanBinding_Consulta_Cuotas_Convenio.class)
+            	     .setParameter(1, id_convenio)
+            	     .list();
+            
+            
         } catch (Exception e) {
 
             throw e;
@@ -2918,9 +3037,11 @@ public class ConvenioBusiness implements ConvenioBusinessLocal {
         try {
             s = Sesion.getSesionComercial();
             tx = s.beginTransaction();
-            TbConvenio tbConvenio = (TbConvenio)s.getNamedQuery("TbConvenio.findByIdCorrConvenios")
-                    .setLong("idCorrConvenios", id_convenio)
-                    .uniqueResult();
+            TbConvenio tbConvenio =
+            	    s.createNamedQuery("TbConvenio.findByIdCorrConvenios", TbConvenio.class)
+            	     .setParameter("idCorrConvenios", id_convenio)
+            	     .getSingleResult();
+            
             if(tbConvenio == null){
                 throw new ExceptionConvenio("CONVENIO NO ENCONTRADO");
             }
@@ -2947,7 +3068,13 @@ public class ConvenioBusiness implements ConvenioBusinessLocal {
                 default:
                     throw new ExceptionComercial("TIPO DE CONVENIO NO APTO PARA ADELANTAR CUOTAS: " + param.getDescripcion() + ". ");
             }
-            lista = s.getNamedQuery("mac_TableBeanBinding_Consulta_Cuotas_Convenio.getConsultarCuotasConvenio").setLong(0, id_convenio).list();
+            
+            lista =
+            	    s.createNamedQuery("mac_TableBeanBinding_Consulta_Cuotas_Convenio.getConsultarCuotasConvenio", mac_TableBeanBinding_Consulta_Cuotas_Convenio.class)
+            	     .setParameter(1, id_convenio)
+            	     .list();
+            
+            
             verlog.debug("cantidad" + lista.size());
 
             for (mac_TableBeanBinding_Consulta_Cuotas_Convenio cuota : lista) {
@@ -3482,7 +3609,15 @@ public class ConvenioBusiness implements ConvenioBusinessLocal {
                         dataConvenio.setIdTipoConvenioT(idTipoConvenioT);
                         dataConvenio.setTipoConvenioT(tipoConvenio.getDescripcion());
                         dataConvenio.setEstadoConvenioT(estadoConvenio.getDescripcion());
-                        TbConvenioSuspendido tbConvenioSuspendido = (TbConvenioSuspendido) s.createCriteria(TbConvenioSuspendido.class).add(Restrictions.eq("tbConvenio", tbConvenio)).uniqueResult();
+                        
+                        
+                        CriteriaBuilder cb = s.getCriteriaBuilder();
+                        CriteriaQuery<TbConvenioSuspendido> cq = cb.createQuery(TbConvenioSuspendido.class);
+                        Root<TbConvenioSuspendido> root = cq.from(TbConvenioSuspendido.class);
+                        cq.select(root).where(cb.equal(root.get("tbConvenio"), tbConvenio));
+                        TbConvenioSuspendido tbConvenioSuspendido = s.createQuery(cq).uniqueResultOptional().orElse(null);
+                        
+                        
                         dataConvenio.setCantMeses(tbConvenioSuspendido.getNumeroMeses());
                         dataConvenio.setFechaSuspension(new Fecha(tbConvenioSuspendido.getFechaSuspension()).getFecha());
                         listDataConvenios.add(dataConvenio);
@@ -3505,12 +3640,22 @@ public class ConvenioBusiness implements ConvenioBusinessLocal {
             s = Sesion.getSesionComercial();
             transaccion = s.beginTransaction();
             transaccion.begin();
-            TbConvenio tbConvenio = (TbConvenio) s.createCriteria(TbConvenio.class).add(Restrictions.eq("idCorrConvenios", tbConvenioAplazado.getTbConvenio().getIdCorrConvenios())).uniqueResult();
 
+            
+            
+            CriteriaBuilder cb = s.getCriteriaBuilder();
+            CriteriaQuery<TbConvenio> cq = cb.createQuery(TbConvenio.class);
+            Root<TbConvenio> root = cq.from(TbConvenio.class);
+            cq.select(root).where(
+                cb.equal(root.get("idCorrConvenios"), tbConvenioAplazado.getTbConvenio().getIdCorrConvenios())
+            );
+            TbConvenio tbConvenio = s.createQuery(cq).uniqueResultOptional().orElse(null);
+            
+            
             tbConvenio.setIdEstadoConvenioT(Parametro.IdEstadoConvenio_SUSPENDIDO.getVal());
-            s.update(tbConvenio);
+            s.merge(tbConvenio);
             s.flush();
-            s.save(tbConvenioAplazado);
+            s.persist(tbConvenioAplazado);
             s.flush();
 
             TbComportamientoComercial comportamientoComercial = new TbComportamientoComercial();
@@ -3519,9 +3664,14 @@ public class ConvenioBusiness implements ConvenioBusinessLocal {
             comportamientoComercial.setIdTipoAnexo(Parametro.IdAnexo_SUSPENSION_CONVENIO.getVal());
             comportamientoComercial.setNumAnexo("" + tbConvenio.getIdCorrConvenios());
             comportamientoComercial.setIdUsuarioRegistro(servicioUsuario.getDniUsuario());
-            TbSuministro tbSuministro = (TbSuministro) s.getNamedQuery("TbSuministro.findByNumInscripcion").setLong("numInscripcion", tbConvenio.getNumInscripcion()).uniqueResult();
+            TbSuministro tbSuministro = s.createNamedQuery("TbSuministro.findByNumInscripcion", TbSuministro.class)
+            	    .setParameter("numInscripcion", tbConvenio.getNumInscripcion())
+            	    .uniqueResultOptional()
+            	    .orElse(null);
+            
+            
             comportamientoComercial.setTbSuministro(tbSuministro);
-            s.save(comportamientoComercial);
+            s.persist(comportamientoComercial);
             s.flush();
 
             transaccion.commit();
@@ -3662,11 +3812,12 @@ public class ConvenioBusiness implements ConvenioBusinessLocal {
             if(listaRecibosConvenioDU == null) throw new ExceptionComercial("NO TIENE RECIBOS PENDIENTES DE PAGO");            
             if(listaRecibosConvenioDU.isEmpty()) throw new ExceptionComercial(!mensajeEspecial.isEmpty()?mensajeEspecial:"NO SE ENCONTRARON RECIBOS PENDIENTES DE PAGO QUE ESTÉN DENTRO DEL PERIODO DE DECRETO DE URGENCIA");
             listaRecibosConvenioDU = filtrandoRecibosQueCumplanConvenio_POR_DECRETO_URGENCIA(numInscripcion, listaRecibosConvenioDU, suministroTieneClaseResidencial, isSuministroSubsidiadoOrCategoriaSocial, session);
-            List<TbConvenio> listaConvenioPOR_DECRETO_URGENCIA = session.getNamedQuery("TbConvenio.findByNumInscripcionIdTipoConvenioTIdEstadoConvenioT")
-                    .setLong("numInscripcion", numInscripcion)
-                    .setString("idTipoConvenioT", Parametro.IdTipoConvenio_POR_DECRETO_URGENCIA_036_2020.getVal())
-                    .setString("idEstadoConvenioT", Parametro.IdEstadoConvenio_ACTIVO.getVal())
+            List<TbConvenio> listaConvenioPOR_DECRETO_URGENCIA = session.createNamedQuery("TbSuministro.findByNumInscripcion", TbConvenio.class)
+            	    .setParameter("numInscripcion", numInscripcion)
+                    .setParameter("idTipoConvenioT", Parametro.IdTipoConvenio_POR_DECRETO_URGENCIA_036_2020.getVal())
+                    .setParameter("idEstadoConvenioT", Parametro.IdEstadoConvenio_ACTIVO.getVal())
                     .list();
+            
             if(listaConvenioPOR_DECRETO_URGENCIA != null && !listaConvenioPOR_DECRETO_URGENCIA.isEmpty()){
                 throw new ExceptionComercial("YA TIENE "+listaConvenioPOR_DECRETO_URGENCIA.size()+" FRACCIONAMIENTO(S) POR DECRETO DE URGENCIA REGISTRADOS.");
             }
@@ -3884,9 +4035,12 @@ public class ConvenioBusiness implements ConvenioBusinessLocal {
                     long idConceptoFacturadoReciboPensiones = tbReciboFacturacionCargos.getTbConceptos().getIdConcepto();
                     TbConvenio tbConvenio = null;
                     if(idConceptoFacturadoReciboPensiones == idConceptoCuotaConvenio || idConceptoFacturadoReciboPensiones == idConceptoCuotaFraccionamiento){
-                        tbConvenio= (TbConvenio)session.getNamedQuery("TbConvenio.findByIdCorrConvenios")
-                                .setLong("idCorrConvenios", tbReciboFacturacionCargos.getIdCorrConvenios())
-                                .uniqueResult();
+                        
+                        tbConvenio = session.createNamedQuery("TbConvenio.findByIdCorrConvenios", TbConvenio.class)
+                        	    .setParameter("idCorrConvenios", tbReciboFacturacionCargos.getIdCorrConvenios())
+                        	    .uniqueResultOptional()
+                        	    .orElse(null);
+                        
                         if(tbConvenio == null){
                             throw new ExceptionComercial("RECIBO DEL PERIODO "+String.format("%02d", mesRecibo)+"/"+anioRecibo+", CONTIENE CUOTA DE CONVENIO. PERO EL CONVENIO N° "+tbReciboFacturacionCargos.getIdCorrConvenios()+" NO SE ENCUENTRA REGISTRADO EN EL SISTEMA. DEBE ACERCARSE A NUESTRA OFICINA PRINCIPAL.");
                         }
@@ -3981,9 +4135,13 @@ public class ConvenioBusiness implements ConvenioBusinessLocal {
                     long idConceptoFacturadoReciboPensiones = tbReciboFacturacionCargos.getTbConceptos().getIdConcepto();
                     TbConvenio tbConvenio = null;
                     if(idConceptoFacturadoReciboPensiones == idConceptoCuotaConvenio || idConceptoFacturadoReciboPensiones == idConceptoCuotaFraccionamiento){
-                        tbConvenio= (TbConvenio)session.getNamedQuery("TbConvenio.findByIdCorrConvenios")
-                                .setLong("idCorrConvenios", tbReciboFacturacionCargos.getIdCorrConvenios())
-                                .uniqueResult();
+                        
+                        tbConvenio =
+                        		session.createNamedQuery("TbConvenio.findByIdCorrConvenios", TbConvenio.class)
+                        	     .setParameter("idCorrConvenios", tbReciboFacturacionCargos.getIdCorrConvenios())
+                        	     .uniqueResultOptional()
+                        	     .orElse(null);
+                        
                         if(tbConvenio == null){
                             throw new ExceptionComercial("RECIBO DEL PERIODO "+String.format("%02d", mesRecibo)+"/"+anioRecibo+", CONTIENE CUOTA DE CONVENIO. PERO EL CONVENIO N° "+tbReciboFacturacionCargos.getIdCorrConvenios()+" NO SE ENCUENTRA REGISTRADO EN EL SISTEMA. DEBE ACERCARSE A NUESTRA OFICINA PRINCIPAL.");
                         }
@@ -4144,10 +4302,12 @@ public class ConvenioBusiness implements ConvenioBusinessLocal {
         DatoSolicitanteDeclaraciones solicitante = orc.getSolicitante();
         switch (parametroTipoSolicitanteFraccionamiento) {
             case IdTipoSolicitanteConvenio_TITULAR:
-                TbSuministroTitular tbSuministroTitular = (TbSuministroTitular)session.getNamedQuery("TbSuministroTitular.findTitularSuministroHabilitadoBySuministro")
-                    .setLong("numInscripcion", numInscripcion)
-                    .setBoolean("habilitado", Boolean.TRUE)
-                    .uniqueResult();
+                TbSuministroTitular tbSuministroTitular = session.createNamedQuery("TbSuministroTitular.findTitularSuministroHabilitadoBySuministro", TbSuministroTitular.class)
+                	    .setParameter("numInscripcion", numInscripcion)
+                        .setParameter("habilitado", Boolean.TRUE)
+                	    .uniqueResultOptional()
+                	    .orElse(null);
+                
                 if(tbSuministroTitular == null){
                     throw new ExceptionComercial("SUMINISTRO NO TIENE TITULAR HABILITADO");
                 }
@@ -4437,9 +4597,11 @@ public class ConvenioBusiness implements ConvenioBusinessLocal {
             boolean sumarMontoConcepto = Boolean.TRUE;
             if (idConceptoRecibo.equals(Parametro.IdConcepto_CuotaConvenio.getVal())) {
                 Long idConvenioQueCuotaVaEntrarFraccionamiento = cargo.getIdCorrConvenios();
-                TbConvenio tbConvenio = (TbConvenio)s.getNamedQuery("TbConvenio.findByIdCorrConvenios")
-                        .setLong("idCorrConvenios", idConvenioQueCuotaVaEntrarFraccionamiento)
-                        .uniqueResult();
+                TbConvenio tbConvenio = s.createNamedQuery("TbConvenio.findByIdCorrConvenios", TbConvenio.class)
+                	    .setParameter("idCorrConvenios", idConvenioQueCuotaVaEntrarFraccionamiento)
+                	    .uniqueResultOptional()
+                	    .orElse(null);
+                
                 if(tbConvenio == null){
                     throw new ExceptionComercial("CONVENIO N° "+idConvenioQueCuotaVaEntrarFraccionamiento+"NO SE ENCUENTRA REGISTRADO EN EL SISTEMA.");
                 }
@@ -4473,9 +4635,12 @@ public class ConvenioBusiness implements ConvenioBusinessLocal {
             String idConcepto = String.valueOf(tbReciboFacturacionCargos.getTbConceptos().getIdConcepto());
             if (Parametro.IdConcepto_CuotaConvenio.compare(idConcepto)) {
                 Long idConvenioQueCuotaVaEntrarFraccionamiento = tbReciboFacturacionCargos.getIdCorrConvenios();
-                TbConvenio tbConvenio = (TbConvenio)s.getNamedQuery("TbConvenio.findByIdCorrConvenios")
-                        .setLong("idCorrConvenios", idConvenioQueCuotaVaEntrarFraccionamiento)
-                        .uniqueResult();
+                TbConvenio tbConvenio = s.createNamedQuery("TbConvenio.findByIdCorrConvenios", TbConvenio.class)
+                	    .setParameter("idCorrConvenios", idConvenioQueCuotaVaEntrarFraccionamiento)
+                	    .uniqueResultOptional()
+                	    .orElse(null);
+
+                
                 if(tbConvenio == null){
                     throw new ExceptionComercial("CONVENIO N° "+idConvenioQueCuotaVaEntrarFraccionamiento+"NO SE ENCUENTRA REGISTRADO EN EL SISTEMA.");
                 }
@@ -4510,8 +4675,13 @@ public class ConvenioBusiness implements ConvenioBusinessLocal {
     }
     
     private void validandoEstadoSistemaEPS(Session s, Integer numSistemaEPS) throws ExceptionComercial {
-        TbSistemaEps tbSistemaEps = (TbSistemaEps) s.getNamedQuery("TbSistemaEps.findByIdSistema")
-                .setInteger("idSistema", numSistemaEPS).uniqueResult();
+        TbSistemaEps tbSistemaEps = s.createNamedQuery("TbSistemaEps.findByIdSistema", TbSistemaEps.class)
+        	    .setParameter("idSistema", numSistemaEPS)
+        	    .uniqueResultOptional()
+        	    .orElse(null);
+
+        
+        
         if (tbSistemaEps == null) {
             throw new ExceptionComercial("SISTEMA NO ENCONTRADO");
         }
@@ -4546,7 +4716,13 @@ public class ConvenioBusiness implements ConvenioBusinessLocal {
                     long idConceptoFacturadoReciboPensiones = tbReciboFacturacionCargos.getTbConceptos().getIdConcepto();
                     TbConvenio tbConvenio = null;
                     if(idConceptoFacturadoReciboPensiones == idConceptoCuotaConvenio || idConceptoFacturadoReciboPensiones == idConceptoCuotaFraccionamiento){
-                        tbConvenio= (TbConvenio)session.getNamedQuery("TbConvenio.findByIdCorrConvenios").setLong("idCorrConvenios", tbReciboFacturacionCargos.getIdCorrConvenios()).uniqueResult();
+                        
+                        tbConvenio = session.createNamedQuery("TbConvenio.findByIdCorrConvenios", TbConvenio.class)
+                        	    .setParameter("idCorrConvenios", tbReciboFacturacionCargos.getIdCorrConvenios())
+                        	    .uniqueResultOptional()
+                        	    .orElse(null);
+                        
+                        
                         if(tbConvenio == null) throw new ExceptionComercial("RECIBO DEL PERIODO "+String.format("%02d", mesRecibo)+"/"+anioRecibo+", CONTIENE CUOTA DE CONVENIO. PERO EL CONVENIO N° "+tbReciboFacturacionCargos.getIdCorrConvenios()+" NO SE ENCUENTRA REGISTRADO EN EL SISTEMA. DEBE ACERCARSE A NUESTRA OFICINA PRINCIPAL.");                        
                     }
                     if(tbConvenio != null){
@@ -4562,7 +4738,14 @@ public class ConvenioBusiness implements ConvenioBusinessLocal {
      
     private boolean isSuministroConsumoAsignadoPeriodoBase(Long numInscripcion, int anio, int mes, Session s) {
         boolean isSuministroConsumoAsignadoPeriodoBase = Boolean.TRUE;
-        TbReciboFacturacion tbReciboFacturacion = (TbReciboFacturacion) s.getNamedQuery("TbReciboFacturacion.findByNumInscripcionPeriodo").setLong("numInscripcion", numInscripcion).setInteger("anioFacturacion", anio).setInteger("mesFacturacion", mes).uniqueResult();
+        TbReciboFacturacion tbReciboFacturacion = s.createNamedQuery("TbReciboFacturacion.findByNumInscripcionPeriodo", TbReciboFacturacion.class)
+        	    .setParameter("numInscripcion", numInscripcion)
+        		.setParameter("anioFacturacion", anio)
+        		.setParameter("mesFacturacion", mes)
+        	    .uniqueResultOptional()
+        	    .orElse(null);
+        
+        
         if(tbReciboFacturacion != null) {
             String idOrigenConsumo = tbReciboFacturacion.getIdOrigenConsumoT();
             if(idOrigenConsumo != null && !idOrigenConsumo.equals(Parametro.IdOrigenConsumo_Asignado.getVal())) {
@@ -4629,19 +4812,23 @@ public class ConvenioBusiness implements ConvenioBusinessLocal {
         if (!tbSuministro.getHabilitado()) {
             throw new ExceptionComercial("SUMINISTRO : " + tbSuministro.getNumInscripcion() + " SE ENCUENTRA ANULADO");
         }
-        List<TbConvenio> listaTbConvenio = session.getNamedQuery("TbConvenio.findByNumInscripcionIdTipoConvenioTIdEstadoConvenioT")
-                .setLong("numInscripcion", tbSuministro.getNumInscripcion())
-                .setString("idTipoConvenioT", Parametro.IdTipoConvenio_POR_DECRETO_URGENCIA_036_2020.getVal())
-                .setString("idEstadoConvenioT", Parametro.IdEstadoConvenio_ACTIVO.getVal())
+        List<TbConvenio> listaTbConvenio = session.createNamedQuery("TbConvenio.findByNumInscripcionIdTipoConvenioTIdEstadoConvenioT", TbConvenio.class)
+                .setParameter("numInscripcion", tbSuministro.getNumInscripcion())
+                .setParameter("idTipoConvenioT", Parametro.IdTipoConvenio_POR_DECRETO_URGENCIA_036_2020.getVal())
+                .setParameter("idEstadoConvenioT", Parametro.IdEstadoConvenio_ACTIVO.getVal())
                 .list();
+        
         if(listaTbConvenio == null || listaTbConvenio.isEmpty()) {
             throw new ExceptionComercial("SUMINISTRO NO TIENE FRACCIONAMIENTO POR DECRETO DE URGENCIA N° 036-2020");
         }
         
         for(TbConvenio tbConvenio: listaTbConvenio){
-            List<TbConvenioCuotas> listaCuotasPendientes =  session.getNamedQuery("TbConvenioCuotas.findByConvenioCuotaPorIdCorrConveniosIdEstadoCuotaT")
-                .setLong("idCorrConvenios", tbConvenio.getIdCorrConvenios())
-                .setString("idEstadoCuotaT", Parametro.IdEstadoCuotaConvenioT_PENDIENTE.getVal()).list();
+            List<TbConvenioCuotas> listaCuotasPendientes =  session.createNamedQuery("TbConvenioCuotas.findByConvenioCuotaPorIdCorrConveniosIdEstadoCuotaT", TbConvenioCuotas.class)
+                    .setParameter("idCorrConvenios", tbConvenio.getIdCorrConvenios())
+                    .setParameter("idEstadoCuotaT", Parametro.IdEstadoCuotaConvenioT_PENDIENTE.getVal())
+                    .list();
+                
+            
             if(listaCuotasPendientes == null || listaCuotasPendientes.size() == 0) {
                 throw new ExceptionComercial("FRACCIONAMIENTO POR DU NO TIENE CUOTAS PENDIENTES");
             }
@@ -4728,8 +4915,11 @@ public class ConvenioBusiness implements ConvenioBusinessLocal {
     }
     
     private TbConvenio getTbConvenioPorDecretoUrgenciaParaAgregarReciboNotasAFraccionamientoPorDU(Session s, ObjetoRegistrarConvenio orc, TbUsuario usuario) {
-        TbConvenio tbConvenio = (TbConvenio)s.getNamedQuery("TbConvenio.findByIdCorrConvenios")
-                .setLong("idCorrConvenios", orc.getNumFraccionamientoAAgregarRecibosNotas()).uniqueResult();
+        TbConvenio tbConvenio = s.createNamedQuery("TbConvenio.findByIdCorrConvenios", TbConvenio.class)
+                .setParameter("idCorrConvenios", orc.getNumFraccionamientoAAgregarRecibosNotas())
+                .uniqueResultOptional()
+                .orElse(null);
+        
         if(tbConvenio == null) {
             throw new ExceptionComercial("FRACCIONAMIENTO POR DU NO ENCONTRADO");
         }
@@ -4756,9 +4946,11 @@ public class ConvenioBusiness implements ConvenioBusinessLocal {
         if(nuevoNumCuotasFraccionamiento == null) {
              throw new ExceptionComercial("NUEVO NÚMERO DE CUOTAS PARA FRACCIONAMIENTO POR DU NO PUEDE SER VACÍO");
         }
-        List<TbConvenioCuotas> listaCuotasPendientes =  s.getNamedQuery("TbConvenioCuotas.findByConvenioCuotaPorIdCorrConveniosIdEstadoCuotaT")
-                .setLong("idCorrConvenios", tbConvenio.getIdCorrConvenios())
-                .setString("idEstadoCuotaT", Parametro.IdEstadoCuotaConvenioT_PENDIENTE.getVal()).list();
+        List<TbConvenioCuotas> listaCuotasPendientes =  s.createNamedQuery("TbConvenioCuotas.findByConvenioCuotaPorIdCorrConveniosIdEstadoCuotaT", TbConvenioCuotas.class)
+                .setParameter("idCorrConvenios", tbConvenio.getIdCorrConvenios())
+                .setParameter("idEstadoCuotaT", Parametro.IdEstadoCuotaConvenioT_PENDIENTE.getVal())
+                .list();
+        
         if(listaCuotasPendientes == null || listaCuotasPendientes.size() == 0) {
             throw new ExceptionComercial("FRACCIONAMIENTO POR DU NO TIENE CUOTAS PENDIENTES");
         }
@@ -4886,11 +5078,15 @@ public class ConvenioBusiness implements ConvenioBusinessLocal {
     private String actualizEstadoCargosPorInteresMoraPendientesDeSuministro(Session sesion, Long numInscripcion, Long idCorrConvenios, String idEstadoCargoSuministro) throws Exception {
         String mensaje = "";
         try {
-            mensaje = (String) sesion.createSQLQuery("SELECT * FROM actualizEstadoCargosPorInteresMoraPendientesDeSuministro(?,?,?)")
-                    .setLong(0, numInscripcion)
-                    .setLong(1, idCorrConvenios)
-                    .setString(2, idEstadoCargoSuministro)
-                    .uniqueResult();
+            
+            mensaje = sesion.createNativeQuery("SELECT * FROM actualizEstadoCargosPorInteresMoraPendientesDeSuministro(?,?,?)", String.class)
+                    .setParameter(1, numInscripcion)
+                    .setParameter(2, idCorrConvenios)
+                    .setParameter(3, idEstadoCargoSuministro)
+                    .uniqueResultOptional()
+                    .orElse(null);
+
+            
         } catch (Exception e) {
             verlog.warn("montoInteresMoratorioCalculadoSuministro-------->" + e.getMessage());
             throw e;
