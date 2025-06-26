@@ -4,10 +4,12 @@
  */
 package analisisconsumos.business;
 
+import java.util.List;
+
+import org.hibernate.Session;
+
 import analisisconsumos.dao.ConsultarDAOLocal;
 import comercial.helper.Sesion;
-import java.util.List;
-import org.hibernate.Session;
 import pojo.RegistroConsumoBean;
 
 public class Consultar implements ConsultarLocal {

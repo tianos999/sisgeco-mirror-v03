@@ -4,6 +4,18 @@
  */
 package mac.dao;
 
+import java.math.BigDecimal;
+import java.util.ArrayList;
+import java.util.Calendar;
+import java.util.List;
+import java.util.Map;
+import org.hibernate.Session;
+import org.hibernate.Transaction;
+import org.hibernate.persister.collection.mutation.RowMutationOperations.Restrictions;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.springframework.beans.factory.annotation.Autowired;
+
 import cas.dao.ConsultaCASDAOLocal;
 import comercial.dao.entity.TbMedidorFacadeLocal;
 import comercial.dao.entity.TbPeriodoFacadeLocal;
@@ -34,25 +46,9 @@ import comercial.entity.TbSolicitudServiciosSolicitados;
 import comercial.entity.TbSuministro;
 import comercial.entity.TbTipoClasificacionAccionArea;
 import comercial.helper.Parametro;
-import static comercial.helper.Parametro.IdTipoNotaT_PAGO;
 import contabilidad.dao.AdministrarAsientosContabilidadDAO;
 import exceptions.ExceptionComercial;
 import helper.Fecha;
-import java.math.BigDecimal;
-import java.util.ArrayList;
-import java.util.Calendar;
-import java.util.List;
-import java.util.Map;
-import org.hibernate.Criteria;
-import org.hibernate.Query;
-import org.hibernate.Session;
-import org.hibernate.Transaction;
-import org.hibernate.criterion.Disjunction;
-import org.hibernate.criterion.Expression;
-import org.hibernate.criterion.Restrictions;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
-import org.springframework.beans.factory.annotation.Autowired;
 import seguridad.servicios.ServicioUsuario;
 import sisgeco.seguridad.entity.TbUsuario;
 
@@ -76,7 +72,13 @@ public class ConvenioDao implements ConvenioDaoLocal {
 
     @Override
     public List<TbConveniosSuministro> buscarConveniosPendientes(Session s, long numInscripcion) throws RuntimeException {
-        List<TbConveniosSuministro> list = s.createCriteria(TbConveniosSuministro.class).add(Expression.eq("numInscripcion", numInscripcion)).list();
+        
+        List<TbConveniosSuministro> list = s.createQuery(
+        	    "FROM TbConveniosSuministro t WHERE t.numInscripcion = :numInscripcion", TbConveniosSuministro.class)
+        	    .setParameter("numInscripcion", numInscripcion)
+        	    .getResultList();
+        
+        
         List<TbConveniosSuministro> listFiltro = null;
         if (list != null) {
             listFiltro = new ArrayList<TbConveniosSuministro>(1);
@@ -93,50 +95,61 @@ public class ConvenioDao implements ConvenioDaoLocal {
 
     @Override
     public List<TbReciboFacturacion> buscarRecibosFacturacionPorEstado(Session s, long numInscripcion, Parametro... estadoRecibo) {
-        List<TbReciboFacturacion> list;
-        Criteria criteria = s.createCriteria(TbReciboFacturacion.class);
-        criteria.add(Restrictions.eq("tbSuministro.numInscripcion", numInscripcion));
-        if (estadoRecibo.length > 0) {
-            Disjunction disjunction = Restrictions.disjunction();
-            for (Parametro estado : estadoRecibo) {
-                disjunction.add(Expression.eq("idEstadoReciboT", Short.valueOf(estado.getVal())));
-            }
-            criteria.add(disjunction);
+        StringBuilder jpql = new StringBuilder("FROM TbReciboFacturacion r WHERE r.tbSuministro.numInscripcion = :numInscripcion");
+        if (estadoRecibo != null && estadoRecibo.length > 0) {
+            jpql.append(" AND r.idEstadoReciboT IN :estados");
         }
-        list = criteria.list();
-        return list;
+        var query = s.createQuery(jpql.toString(), TbReciboFacturacion.class)
+            .setParameter("numInscripcion", numInscripcion);
+        if (estadoRecibo != null && estadoRecibo.length > 0) {
+            List<Short> estados = new ArrayList<>();
+            for (Parametro estado : estadoRecibo) {
+                estados.add(Short.valueOf(estado.getVal()));
+            }
+            query.setParameter("estados", estados);
+        }
+        return query.getResultList();
     }
 
     @Override
     public List<TbReciboColateral> buscarRecibosColateralPorEstado(Session s, long numInscripcion, Parametro... estadoRecibo) {
-        List<TbReciboColateral> list;
-        Criteria criteria = s.createCriteria(TbReciboColateral.class);
-        criteria.add(Restrictions.eq("numInscripcion", numInscripcion));
-        if (estadoRecibo.length > 0) {
-            Disjunction disjunction = Restrictions.disjunction();
-            for (Parametro estado : estadoRecibo) {
-                disjunction.add(Restrictions.eq("idEstadoReciboT", Long.valueOf(estado.getVal())));
-            }
-            criteria.add(disjunction);
+        String jpql = "FROM TbReciboColateral r WHERE r.numInscripcion = :numInscripcion";
+        
+        // Si hay estados, agregar cláusula IN
+        if (estadoRecibo != null && estadoRecibo.length > 0) {
+            jpql += " AND r.idEstadoReciboT IN :estados";
         }
-        list = criteria.list();
-        return list;
+
+        var query = s.createQuery(jpql, TbReciboColateral.class)
+                     .setParameter("numInscripcion", numInscripcion);
+
+        if (estadoRecibo != null && estadoRecibo.length > 0) {
+            List<Long> estados = new ArrayList<>();
+            for (Parametro estado : estadoRecibo) {
+                estados.add(Long.valueOf(estado.getVal()));
+            }
+            query.setParameter("estados", estados);
+        }
+
+        return query.getResultList();
     }
 
     @Override
     public List<TbNota> buscarNotasPorEstado(Session s, long numInscripcion, Parametro... estadoNota) {
-        List<TbNota> list;
-        Criteria criteria = s.createCriteria(TbNota.class);
-        criteria.add(Restrictions.eq("numInscripcion", numInscripcion));
-        if (estadoNota.length > 0) {
-            Disjunction disjunction = Restrictions.disjunction();
-            for (Parametro estado : estadoNota) {
-                disjunction.add(Restrictions.eq("idEstadoNotaT", Short.valueOf(estado.getVal())));
-            }
-            criteria.add(disjunction);
+        String jpql = "FROM TbNota n WHERE n.numInscripcion = :numInscripcion";
+        if (estadoNota != null && estadoNota.length > 0) {
+            jpql += " AND n.idEstadoNotaT IN :estados";
         }
-        list = criteria.list();
-        return list;
+        var query = s.createQuery(jpql, TbNota.class)
+                     .setParameter("numInscripcion", numInscripcion);
+        if (estadoNota != null && estadoNota.length > 0) {
+            List<Short> estados = new ArrayList<>();
+            for (Parametro estado : estadoNota) {
+                estados.add(Short.valueOf(estado.getVal()));
+            }
+            query.setParameter("estados", estados);
+        }
+        return query.getResultList();
     }
 
     @Override

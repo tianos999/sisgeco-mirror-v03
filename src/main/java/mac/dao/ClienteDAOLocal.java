@@ -5,8 +5,10 @@
 package mac.dao;
 
 import java.util.List;
+
 import org.hibernate.HibernateException;
 import org.hibernate.Session;
+
 import pojo.mac_TableBeanBinding_Deudas_Cliente;
 
 /**

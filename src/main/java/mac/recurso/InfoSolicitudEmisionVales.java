@@ -7,6 +7,7 @@ package mac.recurso;
 import java.io.Serializable;
 import java.math.BigDecimal;
 import java.util.List;
+
 import to.TO_ObjetoTipo;
 import to.TO_ValeGuiaRemision;
 

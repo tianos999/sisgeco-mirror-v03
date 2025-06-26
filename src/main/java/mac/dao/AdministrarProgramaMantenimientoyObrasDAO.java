@@ -5,23 +5,25 @@
  */
 package mac.dao;
 
+import java.util.ArrayList;
+import java.util.List;
+
+import org.hibernate.HibernateException;
+import org.hibernate.Session;
+import org.springframework.beans.factory.annotation.Autowired;
+
 import comercial.dao.entity.TbProgramaMantenimientoObrasActividadesFacadeLocal;
 import comercial.dao.entity.TbProgramaMantenimientoObrasFacadeLocal;
 import comercial.entity.TbProgramaMantenimientoObras;
 import comercial.entity.TbProgramaMantenimientoObrasActividades;
 import comercial.helper.Sesion;
 import helper.Fecha;
-import java.util.ArrayList;
-import java.util.List;
+import jakarta.persistence.criteria.CriteriaBuilder;
+import jakarta.persistence.criteria.CriteriaQuery;
+import jakarta.persistence.criteria.Predicate;
+import jakarta.persistence.criteria.Root;
 import net.sf.json.JSONArray;
 import net.sf.json.JSONObject;
-import org.apache.tomcat.util.log.SystemLogHandler;
-import org.hibernate.Criteria;
-import org.hibernate.HibernateException;
-import org.hibernate.Session;
-import org.hibernate.criterion.Order;
-import org.hibernate.criterion.Restrictions;
-import org.springframework.beans.factory.annotation.Autowired;
 import to.TO_Respuesta;
 
 /**
@@ -96,10 +98,22 @@ public class AdministrarProgramaMantenimientoyObrasDAO {
         try {
             sesion = Sesion.getSesionComercial();
             List<TbProgramaMantenimientoObras> listaProgramas;
-            listaProgramas = sesion.createCriteria(TbProgramaMantenimientoObras.class)
-                    .add(Restrictions.eq("idProvincia", idProvincia))
-                    .add(Restrictions.eq("idDistrito", idDistrito))
-                    .addOrder(Order.asc("idCorrProgramaMantenimientoObras")).list();
+            
+            
+            CriteriaBuilder cb = sesion.getCriteriaBuilder();
+            CriteriaQuery<TbProgramaMantenimientoObras> cq = cb.createQuery(TbProgramaMantenimientoObras.class);
+            Root<TbProgramaMantenimientoObras> root = cq.from(TbProgramaMantenimientoObras.class);
+
+            cq.select(root)
+              .where(
+                  cb.equal(root.get("idProvincia"), idProvincia),
+                  cb.equal(root.get("idDistrito"), idDistrito)
+              )
+              .orderBy(cb.asc(root.get("idCorrProgramaMantenimientoObras")));
+
+            listaProgramas = sesion.createQuery(cq).getResultList();
+            
+            
             if (!listaProgramas.isEmpty()) {
                 for (TbProgramaMantenimientoObras pc : listaProgramas) {
                     JSONObject jsono = new JSONObject();
@@ -136,30 +150,33 @@ public class AdministrarProgramaMantenimientoyObrasDAO {
         return respuesta;
     }
 
-    public TO_Respuesta obtenerProgramasDeMantenimientoyObrasByProvinciaDistritoTipoEstado(String idProvincia, String idDistrito, String tipoPrograma, String estadoPrograma) {
+    public TO_Respuesta obtenerProgramasDeMantenimientoyObrasByProvinciaDistritoTipoEstado(
+            String idProvincia, String idDistrito, String tipoPrograma, String estadoPrograma) {
         Session sesion = null;
-        List<TbProgramaMantenimientoObras> lista = new ArrayList<TbProgramaMantenimientoObras>();
         TO_Respuesta respuesta = new TO_Respuesta();
         JSONArray listadoPrograma = new JSONArray();
         try {
             sesion = Sesion.getSesionComercial();
-            List<TbProgramaMantenimientoObras> listaProgramas;
-            //listaProgramas
-            Criteria crit = sesion.createCriteria(TbProgramaMantenimientoObras.class)
-                    .add(Restrictions.eq("idProvincia", idProvincia))
-                    .add(Restrictions.eq("idDistrito", idDistrito));
-//            System.out.println("tipoPrograma" + tipoPrograma);
-            if (!tipoPrograma.equals("0")) {
-                crit.add(Restrictions.eq("idTipoProgramaT", tipoPrograma));
-//                System.out.println("tipoPrograma es diferente de cero");
+            CriteriaBuilder cb = sesion.getCriteriaBuilder();
+            CriteriaQuery<TbProgramaMantenimientoObras> cq = cb.createQuery(TbProgramaMantenimientoObras.class);
+            Root<TbProgramaMantenimientoObras> root = cq.from(TbProgramaMantenimientoObras.class);
+
+            List<Predicate> predicates = new ArrayList<>();
+            predicates.add(cb.equal(root.get("idProvincia"), idProvincia));
+            predicates.add(cb.equal(root.get("idDistrito"), idDistrito));
+            if (!"0".equals(tipoPrograma)) {
+                predicates.add(cb.equal(root.get("idTipoProgramaT"), tipoPrograma));
             }
-//            System.out.println("estadoPrograma" + estadoPrograma);
-            if (!estadoPrograma.equals("0")) {
-                crit.add(Restrictions.eq("idEstadoProgramaMantenimientoObrasT", estadoPrograma));
-//                System.out.println("estadoPrograma es diferente de cero");
+            if (!"0".equals(estadoPrograma)) {
+                predicates.add(cb.equal(root.get("idEstadoProgramaMantenimientoObrasT"), estadoPrograma));
             }
-            crit.addOrder(Order.asc("idCorrProgramaMantenimientoObras"));
-            listaProgramas = crit.list();
+
+            cq.select(root)
+                .where(cb.and(predicates.toArray(new Predicate[0])))
+                .orderBy(cb.asc(root.get("idCorrProgramaMantenimientoObras")));
+
+            List<TbProgramaMantenimientoObras> listaProgramas = sesion.createQuery(cq).getResultList();
+
             if (!listaProgramas.isEmpty()) {
                 for (TbProgramaMantenimientoObras pc : listaProgramas) {
                     JSONObject jsono = new JSONObject();
@@ -189,7 +206,6 @@ public class AdministrarProgramaMantenimientoyObrasDAO {
                 respuesta.setData(listadoPrograma.toString());
                 respuesta.setMensaje("SE ENCONTRO ELEMENTOS");
             } else {
-//                System.out.println("Esta vacio");
                 respuesta.setId(2);
                 respuesta.setData("");
                 respuesta.setMensaje("NO SE ENCONTRO ELEMENTOS");
@@ -263,9 +279,18 @@ public class AdministrarProgramaMantenimientoyObrasDAO {
         try {
             sesion = Sesion.getSesionComercial();
             List<TbProgramaMantenimientoObrasActividades> listaActividadesProgramas;
-            listaActividadesProgramas = sesion.createCriteria(TbProgramaMantenimientoObrasActividades.class)
-                    .add(Restrictions.eq("idCorrProgramaMantenimientoObras", idCorrPrograma))
-                    .addOrder(Order.asc("idCorrProgramaMantenimientoObrasActividades")).list();
+            
+            CriteriaBuilder cb = sesion.getCriteriaBuilder();
+            CriteriaQuery<TbProgramaMantenimientoObrasActividades> cq = cb.createQuery(TbProgramaMantenimientoObrasActividades.class);
+            Root<TbProgramaMantenimientoObrasActividades> root = cq.from(TbProgramaMantenimientoObrasActividades.class);
+
+            cq.select(root)
+              .where(cb.equal(root.get("idCorrProgramaMantenimientoObras"), idCorrPrograma))
+              .orderBy(cb.asc(root.get("idCorrProgramaMantenimientoObrasActividades")));
+
+            listaActividadesProgramas = sesion.createQuery(cq).getResultList();
+            
+            
             if (!listaActividadesProgramas.isEmpty()) {
                 for (TbProgramaMantenimientoObrasActividades pa : listaActividadesProgramas) {
                     JSONObject jsono = new JSONObject();

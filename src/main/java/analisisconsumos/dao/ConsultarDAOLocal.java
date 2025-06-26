@@ -6,6 +6,7 @@
 package analisisconsumos.dao;
 
 import org.hibernate.Session;
+
 import pojo.RegistroConsumoBean;
 
 /**

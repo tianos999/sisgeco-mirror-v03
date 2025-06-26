@@ -4,7 +4,36 @@
  */
 package mac.business;
 
+import java.io.BufferedReader;
+import java.io.InputStreamReader;
+import java.math.BigDecimal;
+import java.math.RoundingMode;
+import java.text.ParseException;
+import java.util.ArrayList;
+import java.util.Calendar;
+import java.util.Collection;
+import java.util.Date;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.concurrent.Executors;
+import java.util.concurrent.ScheduledExecutorService;
+import java.util.concurrent.TimeUnit;
+
+import javax.net.ssl.SSLContext;
+
+import org.apache.http.HttpResponse;
+import org.apache.http.client.HttpClient;
+import org.apache.http.client.methods.HttpPost;
+import org.apache.http.entity.StringEntity;
+import org.apache.http.impl.client.DefaultHttpClient;
+import org.hibernate.Session;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.springframework.beans.factory.annotation.Autowired;
+
 import com.eps.servicios.RUCServiceInvoker;
+
 import comercial.dao.entity.TbPredioFacadeLocal;
 import comercial.entity.TbClienteOficinaVirtual;
 import comercial.entity.TbComportamientoComercial;
@@ -43,7 +72,6 @@ import comercial.entity.TbSuministro;
 import comercial.entity.TbUbigeo;
 import comercial.helper.Constantes;
 import comercial.helper.Parametro;
-import static comercial.helper.Parametro.IdEstadoAtencionSolicitudT_ESPERA_DOCUMENTOS;
 import comercial.helper.Sesion;
 import controlmedidores.dao.AdministrarMedidorDAOLocal;
 import exceptions.ExceptionAdministrarSolicitudes;
@@ -55,43 +83,15 @@ import helper.Fecha;
 import helper.Funciones;
 import helper.ImporteDetalle;
 import helper.ImporteIGVMontoTotal;
-import java.io.BufferedReader;
-import java.io.IOException;
-import java.io.InputStreamReader;
-import java.math.BigDecimal;
-import java.math.RoundingMode;
-import java.text.ParseException;
-import java.util.ArrayList;
-import java.util.Calendar;
-import java.util.Collection;
-import java.util.Date;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
-import java.util.concurrent.Executors;
-import java.util.concurrent.ScheduledExecutorService;
-import java.util.concurrent.TimeUnit;
-import javax.net.ssl.SSLContext;
 import mac.dao.AdministrarSolicitudesDAOLocal;
 import mac.dao.ConsultaMACDAOLocal;
 import mac.recurso.ObjetoRegistrarSolicitudServicio;
-import net.sf.jasperreports.engine.JRException;
-import net.sf.jasperreports.engine.JasperExportManager;
-import org.apache.http.HttpResponse;
-import org.apache.http.client.HttpClient;
-import org.apache.http.client.methods.HttpPost;
-import org.apache.http.entity.StringEntity;
-import org.apache.http.impl.client.DefaultHttpClient;
-import org.hibernate.Session;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
-import org.springframework.beans.factory.annotation.Autowired;
 import pojo.DataReclamoEmailConfirmacion;
 import pojo.DataSolicitudImpugnacion;
 import pojo.DataSolicitudServicioWeb;
+import pojo.DataSuministroClienteOficinaVirtual;
 import pojo.DataSuministroFactibilidad;
 import pojo.DataSuministroReclamo;
-import pojo.DataSuministroClienteOficinaVirtual;
 import pojo.DatosDocumentosAdjuntos;
 import pojo.RespuestaData;
 import pojo.ServicioSolicitado;
@@ -897,7 +897,7 @@ public class RegistroSolicitudes implements RegistroSolicitudesLocal {
         } else throw new ExceptionAdministrarSolicitudes("NO EXISTEN SERVICIOS SOLICITADOS");  
 
         if (objetoRegistrarSolicitudServicio.getTbSolicitudServiciosSolicitadoses().size() > 1) {
-            Integer numServicio = new Integer(-1);
+            Integer numServicio = -1;
             List<TbSolicitudServiciosSolicitados> tbSolicitudServiciosSolicitadoses = objetoRegistrarSolicitudServicio.getTbSolicitudServiciosSolicitadoses();
             for (TbSolicitudServiciosSolicitados tbSolicitudServiciosSolicitados : tbSolicitudServiciosSolicitadoses) {
                 if (numServicio.intValue() == tbSolicitudServiciosSolicitados.getTbServicio().getNumServicio().intValue()) throw new ExceptionAdministrarSolicitudes("LA SOLICITUD NO ADMITE DUPLICIDAD DE SERVICIOS");                
@@ -912,7 +912,12 @@ public class RegistroSolicitudes implements RegistroSolicitudesLocal {
 //                }
 //            }
         }
-        List<TbPredioDeudasPendientes> lista_deudas = s.createQuery("from TbPredioDeudasPendientes as o where o.idTipoDocumentoT=? and o.idUsuario=? and o.flagActiva=true order by o.idCorrPredioDeudaSaneamiento desc ").setString(0, objetoRegistrarSolicitudServicio.getTbSolicitudDatosComplementarioses().get(0).getIdTipoDocumentoT()).setString(1, objetoRegistrarSolicitudServicio.getTbSolicitudDatosComplementarioses().get(0).getCodigoCliente()).list();
+        List<TbPredioDeudasPendientes> lista_deudas = s.createQuery("from TbPredioDeudasPendientes as o where o.idTipoDocumentoT=? and o.idUsuario=? and o.flagActiva=true order by o.idCorrPredioDeudaSaneamiento desc ", TbPredioDeudasPendientes.class)
+        		.setParameter(1, objetoRegistrarSolicitudServicio.getTbSolicitudDatosComplementarioses().get(0).getIdTipoDocumentoT())
+        		.setParameter(2, objetoRegistrarSolicitudServicio.getTbSolicitudDatosComplementarioses().get(0).getCodigoCliente())
+        		.list();
+        
+        
         if (lista_deudas.size() > 0) {
             TbPredioDeudasPendientes pendiente = lista_deudas.get(0);
             mensaje = "EL SOLICITANTE TIENE UNA DEUDA CON LA EMPRESA POR EL MONTO DE S/" + pendiente.getMontoDeuda() + "; REGISTRADO CON EL N° SUMINISTRO :" + pendiente.getNumInscripcion();
@@ -940,7 +945,13 @@ public class RegistroSolicitudes implements RegistroSolicitudesLocal {
         TbComportamientoComercial comportamientoComercial = new TbComportamientoComercial();
         String descripcion = "";
         for (TbSolicitudServiciosSolicitados obj : objetoRegistrarSolicitudServicio.getTbSolicitudServiciosSolicitadoses()) {
-            TbServicio servicio = (TbServicio) s.createQuery("from TbServicio as o where o.numServicio=?").setInteger(0, obj.getTbServicio().getNumServicio()).uniqueResult();
+            TbServicio servicio = s.createQuery("from TbServicio as o where o.numServicio=?", TbServicio.class)
+            		.setParameter(1, obj.getTbServicio().getNumServicio())
+            		.uniqueResultOptional()
+            	    .orElse(null);
+            
+            
+            
             descripcion = descripcion + servicio.getDescripcion() + ", ";
         }       //
         comportamientoComercial.setDescripcion("REGISTRO DE SOLICITUD DE " + descripcion.toUpperCase()+"POR "+ servicioUsuario.getDniUsuarioPlataforma()+ " - " + servicioUsuario.getUsuarioLogueadoPlataforma());
@@ -1027,7 +1038,12 @@ public class RegistroSolicitudes implements RegistroSolicitudesLocal {
         String sql = "SELECT  reccol_serie||'-'|| reccol_codigo||'-'||reccol_verificacion "
                 + " FROM tb_recibo_colateral where num_solicitud=? "
                 + " ORDER BY id_corr_reccol DESC LIMIT 1";
-        Object uniqueResult = s.createSQLQuery(sql).setLong(0, tbSolicitudServicio.getNumSolicitud()).uniqueResult();
+        Object uniqueResult = s.createNativeQuery(sql, Object.class)
+        		.setParameter(1, tbSolicitudServicio.getNumSolicitud())
+        		.uniqueResultOptional()
+        	    .orElse(null);
+        
+        
         String numeroRecibo = uniqueResult == null ? "" : uniqueResult.toString();
         return numeroRecibo;
     }
@@ -1134,10 +1150,25 @@ public class RegistroSolicitudes implements RegistroSolicitudesLocal {
         try{
             s = Sesion.getSesionComercial();
             
-            TbSolicitudServicioConvenio tbSolicitudServicioConvenio = (TbSolicitudServicioConvenio)s.getNamedQuery("TbSolicitudServicioConvenio.findByTokenConfirmacion").setString("tokenConfirmacion", tokenConfirmacion).uniqueResult();
+            TbSolicitudServicioConvenio tbSolicitudServicioConvenio = s.createNamedQuery("TbSolicitudServicioConvenio.findByTokenConfirmacion", TbSolicitudServicioConvenio.class)
+            		.setParameter("tokenConfirmacion", tokenConfirmacion)
+            		.uniqueResultOptional()
+            	    .orElse(null);
+            
+            
+            
             if(tbSolicitudServicioConvenio == null) throw new ExceptionComercial(Constantes.MENSAJE_TOKEN_NO_ENCONTRADO);
             Long numSuministro = tbSolicitudServicioConvenio.getTbSuministro().getNumInscripcion();            
-            TbSolicitudServicioConvenio tbSolicitudServicioConvenioConfirmado = (TbSolicitudServicioConvenio)s.getNamedQuery("TbSolicitudServicioConvenio.findBySolicitudServicioConvenioConfirmado").setLong("numInscripcion", numSuministro).setBoolean("flagConfirmado", true).setString("tokenConfirmacion", tokenConfirmacion).setMaxResults(1).uniqueResult();
+            TbSolicitudServicioConvenio tbSolicitudServicioConvenioConfirmado = s.createNamedQuery("TbSolicitudServicioConvenio.findBySolicitudServicioConvenioConfirmado", TbSolicitudServicioConvenio.class)
+            		.setParameter("numInscripcion", numSuministro)
+            		.setParameter("flagConfirmado", true)
+            		.setParameter("tokenConfirmacion", tokenConfirmacion)
+            		.setMaxResults(1)
+            		.uniqueResultOptional()
+            	    .orElse(null);
+            
+            
+            
             if(tbSolicitudServicioConvenioConfirmado != null) throw new ExceptionComercial(Constantes.MENSAJE_ENLACE_YA_CONFIRMADO);
             
             Date fechaRegistro = tbSolicitudServicioConvenio.getFechaRegistro();
@@ -1210,10 +1241,25 @@ public class RegistroSolicitudes implements RegistroSolicitudesLocal {
         try{
             s = Sesion.getSesionComercial();
             
-            TbSolicitudServicioReclamo tbSolicitudServicioReclamo = (TbSolicitudServicioReclamo)s.getNamedQuery("TbSolicitudServicioReclamo.findByTokenConfirmacion").setString("tokenConfirmacion", tokenConfirmacion).uniqueResult();
+            TbSolicitudServicioReclamo tbSolicitudServicioReclamo = s.createNamedQuery("TbSolicitudServicioReclamo.findByTokenConfirmacion", TbSolicitudServicioReclamo.class)
+            		.setParameter("tokenConfirmacion", tokenConfirmacion)
+            		.uniqueResultOptional()
+            		.orElse(null);
+            
+            
+            
             if(tbSolicitudServicioReclamo == null) throw new ExceptionComercial(Constantes.MENSAJE_TOKEN_NO_ENCONTRADO);
             Long numSuministro = tbSolicitudServicioReclamo.getTbSuministro().getNumInscripcion();            
-            TbSolicitudServicioReclamo tbSolicitudServicioReclamoConfirmado = (TbSolicitudServicioReclamo)s.getNamedQuery("TbSolicitudServicioReclamo.findBySolicitudServicioReclamoConfirmado").setLong("numInscripcion", numSuministro).setBoolean("flagConfirmado", true).setString("tokenConfirmacion", tokenConfirmacion).setMaxResults(1).uniqueResult();
+            TbSolicitudServicioReclamo tbSolicitudServicioReclamoConfirmado = s.createNamedQuery("TbSolicitudServicioReclamo.findBySolicitudServicioReclamoConfirmado", TbSolicitudServicioReclamo.class)
+            		.setParameter("numInscripcion", numSuministro)
+            		.setParameter("flagConfirmado", true)
+            		.setParameter("tokenConfirmacion", tokenConfirmacion)
+            		.setMaxResults(1)
+            		.uniqueResultOptional()
+            		.orElse(null);
+            
+            
+            
             if(tbSolicitudServicioReclamoConfirmado != null) throw new ExceptionComercial(Constantes.MENSAJE_ENLACE_YA_CONFIRMADO);
             
             Date fechaRegistro = tbSolicitudServicioReclamo.getFechaRegistro();
@@ -1266,10 +1312,10 @@ public class RegistroSolicitudes implements RegistroSolicitudesLocal {
             tbSolicitudServicioReclamo.setTokenEmailConfirmacion(sisgeco.seguridad.helper.Funciones.generaTokenAleatorio());
             tbSolicitudServicioReclamo.setFlagEmailConfirmado(Boolean.FALSE);
             
-            s.update(tbSolicitudServicioReclamo);
+            s.merge(tbSolicitudServicioReclamo);
             s.flush();            
             tbSolicitudServicio.setIdEstadoAtencionT(Parametro.IdEstadoAtencionSolicitudT_RECEPCIONADO.getVal());
-            s.update(tbSolicitudServicio);
+            s.merge(tbSolicitudServicio);
             s.flush();
             
         }finally{
@@ -1285,7 +1331,12 @@ public class RegistroSolicitudes implements RegistroSolicitudesLocal {
         try{
             s = Sesion.getSesionComercial();
             respuestaData = new DataReclamoEmailConfirmacion();
-            TbSolicitudServicioReclamo tbSolicitudServicioReclamo = (TbSolicitudServicioReclamo)s.getNamedQuery("TbSolicitudServicioReclamo.findByTokenEmailConfirmacion").setString("tokenEmailConfirmacion", tokenConfirmacion).uniqueResult();
+            TbSolicitudServicioReclamo tbSolicitudServicioReclamo = s.createNamedQuery("TbSolicitudServicioReclamo.findByTokenEmailConfirmacion", TbSolicitudServicioReclamo.class)
+            		.setParameter("tokenEmailConfirmacion", tokenConfirmacion)
+            		.uniqueResultOptional()
+            		.orElse(null);
+            
+            
             respuestaData.setNumReclamo(tbSolicitudServicioReclamo.getIdCorrReclamoGenerado());
             respuestaData.setFechaReclamoGenerado(new Fecha(tbSolicitudServicioReclamo.getFechaReclamoGenerado(),Fecha.DATE_FORMAT_NOW).getFecha());
             respuestaData.setNumSolicitud(tbSolicitudServicioReclamo.getNumSolicitudServicioReclamo());
@@ -1306,7 +1357,7 @@ public class RegistroSolicitudes implements RegistroSolicitudesLocal {
                     respuestaData.setFechaEmailConfirmado(new Fecha(fecha, Fecha.DATE_FORMAT_NOW).getFecha());
                     respuestaData.setFueConfirmadoAnterioridad(Boolean.FALSE);
                     enviarReclamoPorEmail(s,respuestaData);
-                    s.update(tbSolicitudServicioReclamo);
+                    s.merge(tbSolicitudServicioReclamo);
                     s.flush();  
                 }else{
                      respuestaData.setFlagEmailConfirmado(tbSolicitudServicioReclamo.getFlagEmailConfirmado());
@@ -1359,7 +1410,13 @@ public class RegistroSolicitudes implements RegistroSolicitudesLocal {
         try{
             s = Sesion.getSesionComercial();
             
-            TbSolicitudServicioFactibilidad tbSolicitudServicioFactibilidad = (TbSolicitudServicioFactibilidad)s.getNamedQuery("TbSolicitudServicioFactibilidad.findByTokenConfirmacion").setString("tokenConfirmacion", tokenConfirmacion).uniqueResult();
+            TbSolicitudServicioFactibilidad tbSolicitudServicioFactibilidad = s.createNamedQuery("TbSolicitudServicioFactibilidad.findByTokenConfirmacion", TbSolicitudServicioFactibilidad.class)
+            		.setParameter("tokenConfirmacion", tokenConfirmacion)
+            		.uniqueResultOptional()
+            		.orElse(null);
+            
+            
+            
             if(tbSolicitudServicioFactibilidad == null) throw new ExceptionComercial(Constantes.MENSAJE_TOKEN_NO_ENCONTRADO);
             //Long numSuministro = tbSolicitudServicioFactibilidad.getTbSuministro().getNumInscripcion();            
             //TbSolicitudServicioFactibilidad tbSolicitudServicioFactibilidadConfirmado = (TbSolicitudServicioFactibilidad)s.getNamedQuery("TbSolicitudServicioFactibilidad.findBySolicitudServicioFactibilidadConfirmado").setLong("numInscripcion", numSuministro).setBoolean("flagConfirmado", true).setString("tokenConfirmacion", tokenConfirmacion).setMaxResults(1).uniqueResult();
@@ -1434,10 +1491,21 @@ public class RegistroSolicitudes implements RegistroSolicitudesLocal {
         try{
             s = Sesion.getSesionComercial();
             
-            TbSolicitudServicioImpugnacion tbSolicitudServicioImpugnacion = (TbSolicitudServicioImpugnacion)s.getNamedQuery("TbSolicitudServicioImpugnacion.findByTokenConfirmacion").setString("tokenConfirmacion", tokenConfirmacion).uniqueResult();
+            TbSolicitudServicioImpugnacion tbSolicitudServicioImpugnacion = s.createNamedQuery("TbSolicitudServicioImpugnacion.findByTokenConfirmacion", TbSolicitudServicioImpugnacion.class)
+            		.setParameter("tokenConfirmacion", tokenConfirmacion)
+            		.uniqueResultOptional()
+            		.orElse(null);
+            
+            
             if(tbSolicitudServicioImpugnacion == null) throw new ExceptionComercial(Constantes.MENSAJE_TOKEN_NO_ENCONTRADO);
             Long numSuministro = tbSolicitudServicioImpugnacion.getTbSuministro().getNumInscripcion();            
-            TbSolicitudServicioImpugnacion tbSolicitudServicioImpugnacionConfirmado = (TbSolicitudServicioImpugnacion)s.getNamedQuery("TbSolicitudServicioImpugnacion.findBySolicitudServicioImpugnacionConfirmado").setLong("numInscripcion", numSuministro).setBoolean("flagConfirmado", true).setString("tokenConfirmacion", tokenConfirmacion).setMaxResults(1).uniqueResult();
+            TbSolicitudServicioImpugnacion tbSolicitudServicioImpugnacionConfirmado = s.createNamedQuery("TbSolicitudServicioImpugnacion.findBySolicitudServicioImpugnacionConfirmado", TbSolicitudServicioImpugnacion.class)
+            		.setParameter("numInscripcion", numSuministro)
+            		.setParameter("flagConfirmado", true)
+            		.setParameter("tokenConfirmacion", tokenConfirmacion)
+            		.setMaxResults(1)
+            		.uniqueResult();
+            
             if(tbSolicitudServicioImpugnacionConfirmado != null) throw new ExceptionComercial(Constantes.MENSAJE_ENLACE_YA_CONFIRMADO);
             
             Date fechaRegistro = tbSolicitudServicioImpugnacion.getFechaRegistro();
@@ -1514,8 +1582,12 @@ public class RegistroSolicitudes implements RegistroSolicitudesLocal {
         if(empresa.get("direccion")!= null){
             tbComprobantePago.setDireccionCompleta(empresa.get("direccion").toString());
         }else{
-            TbDistrito tbDistrito = (TbDistrito)s.getNamedQuery("TbDistrito.findByIdProvinciaIdDistrito")
-                    .setInteger("idProvincia", tbSolicitudServicio.getIdProvincia()).setInteger("idDistrito", tbSolicitudServicio.getIdDistrito()).uniqueResult();
+            TbDistrito tbDistrito = s.createNamedQuery("TbDistrito.findByIdProvinciaIdDistrito", TbDistrito.class)
+                    .setParameter("idProvincia", tbSolicitudServicio.getIdProvincia())
+                    .setParameter("idDistrito", tbSolicitudServicio.getIdDistrito())
+                    .uniqueResultOptional()
+                    .orElse(null);
+            
             if(tbDistrito != null){
                 String nombreDistritoProvincia = tbDistrito.getDescripcionDistrito()+" - "+tbDistrito.getTbProvincia().getDescripcionProvincia();
                 tbComprobantePago.setDireccionCompleta(solicitante.getDireccion()+" "+nombreDistritoProvincia);
@@ -1691,10 +1763,20 @@ public class RegistroSolicitudes implements RegistroSolicitudesLocal {
         try{
             s = Sesion.getSesionComercial();
             
-            TbSolicitudServicioWeb tbSolicitudServicioWeb = (TbSolicitudServicioWeb)s.getNamedQuery("TbSolicitudServicioWeb.findByTokenConfirmacion").setString("tokenConfirmacion", tokenConfirmacion).uniqueResult();
+            TbSolicitudServicioWeb tbSolicitudServicioWeb = s.createNamedQuery("TbSolicitudServicioWeb.findByTokenConfirmacion", TbSolicitudServicioWeb.class)
+            		.setParameter("tokenConfirmacion", tokenConfirmacion)
+            		.uniqueResult();
+            
             if(tbSolicitudServicioWeb == null) throw new ExceptionComercial(Constantes.MENSAJE_TOKEN_NO_ENCONTRADO);
             Long numSuministro = tbSolicitudServicioWeb.getTbSuministro().getNumInscripcion();
-            TbSolicitudServicioImpugnacion tbSolicitudServicioImpugnacionConfirmado = (TbSolicitudServicioImpugnacion)s.getNamedQuery("TbSolicitudServicioImpugnacion.findBySolicitudServicioImpugnacionConfirmado").setLong("numInscripcion", numSuministro).setBoolean("flagConfirmado", true).setString("tokenConfirmacion", tokenConfirmacion).setMaxResults(1).uniqueResult();
+            TbSolicitudServicioImpugnacion tbSolicitudServicioImpugnacionConfirmado = s.createNamedQuery("TbSolicitudServicioImpugnacion.findBySolicitudServicioImpugnacionConfirmado", TbSolicitudServicioImpugnacion.class)
+            		.setParameter("numInscripcion", numSuministro)
+            		.setParameter("flagConfirmado", true)
+            		.setParameter("tokenConfirmacion", tokenConfirmacion)
+            		.setMaxResults(1)
+            		.uniqueResultOptional()
+            		.orElse(null);
+            
             if(tbSolicitudServicioImpugnacionConfirmado != null) throw new ExceptionComercial(Constantes.MENSAJE_ENLACE_YA_CONFIRMADO);
             
             Date fechaRegistro = tbSolicitudServicioWeb.getFechaRegistro();
@@ -1764,10 +1846,22 @@ public class RegistroSolicitudes implements RegistroSolicitudesLocal {
         try{
             s = Sesion.getSesionComercial();
             
-            TbClienteOficinaVirtual tbClienteOficinaVirtual = (TbClienteOficinaVirtual)s.getNamedQuery("TbClienteOficinaVirtual.findByTokenConfirmacion").setString("tokenConfirmacion", tokenConfirmacion).uniqueResult();
+            TbClienteOficinaVirtual tbClienteOficinaVirtual = s.createNamedQuery("TbClienteOficinaVirtual.findByTokenConfirmacion", TbClienteOficinaVirtual.class)
+            		.setParameter("tokenConfirmacion", tokenConfirmacion)
+            		.uniqueResultOptional()
+            		.orElse(null);
+            
             if(tbClienteOficinaVirtual == null) throw new ExceptionComercial(Constantes.MENSAJE_TOKEN_NO_ENCONTRADO);            
             TbSuministro tbSuministro = tbClienteOficinaVirtual.getTbSuministro();            
-            TbClienteOficinaVirtual tbClienteOficinaVirtualConfirmado = (TbClienteOficinaVirtual)s.getNamedQuery("TbClienteOficinaVirtual.findByRegistroClienteOficinaVirtualConfirmado").setLong("numInscripcion", tbSuministro.getNumInscripcion()).setBoolean("flagConfirmado", true).setString("tokenConfirmacion", tokenConfirmacion).setMaxResults(1).uniqueResult();
+            TbClienteOficinaVirtual tbClienteOficinaVirtualConfirmado = s.createNamedQuery("TbClienteOficinaVirtual.findByRegistroClienteOficinaVirtualConfirmado", TbClienteOficinaVirtual.class)
+            		.setParameter("numInscripcion", tbSuministro.getNumInscripcion())
+            		.setParameter("flagConfirmado", true)
+            		.setParameter("tokenConfirmacion", tokenConfirmacion)
+            		.setMaxResults(1)
+            		.uniqueResultOptional()
+            		.orElse(null);
+            
+            
             if(tbClienteOficinaVirtualConfirmado != null) throw new ExceptionComercial(Constantes.MENSAJE_ENLACE_YA_CONFIRMADO);
             
             Date fechaRegistro = tbClienteOficinaVirtual.getFechaSolicitudRegistro();

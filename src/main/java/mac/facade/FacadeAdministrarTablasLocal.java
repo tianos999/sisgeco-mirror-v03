@@ -4,9 +4,10 @@
  */
 package mac.facade;
 
+import java.util.List;
+
 import comercial.entity.TbCisternaPlacas;
 import comercial.entity.TbEncuestador;
-import comercial.entity.TbFichaEcoeficienciaPeriodo;
 import comercial.entity.TbLocalidadParametros;
 import comercial.entity.TbNegociador;
 import comercial.entity.TbNotificador;
@@ -20,7 +21,6 @@ import comercial.entity.TbTasaMunicipal;
 import comercial.entity.TbTasaMunicipalHistorico;
 import comercial.entity.TbTipoReclamoProblema;
 import comercial.entity.TbUsuarioEcoeficiencia;
-import java.util.List;
 import net.sf.json.JSONArray;
 import pojo.mac_TableBeanBinding_TasasMunicipales;
 import to.TO_BasesEnVenta;

@@ -4,6 +4,26 @@
  */
 package mac.business;
 
+import java.math.BigDecimal;
+import java.text.SimpleDateFormat;
+import java.util.ArrayList;
+import java.util.Calendar;
+import java.util.Collection;
+import java.util.Collections;
+import java.util.Comparator;
+import java.util.Date;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+
+import org.hibernate.Session;
+import org.hibernate.Transaction;
+import org.hibernate.query.Query;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.web.multipart.MultipartFile;
+
 import catastro.business.BussinessFactibilidadLocal;
 import catastro.dao.AdministrarSuministroDAOLocal;
 import comercial.dao.entity.TbPeriodoFacadeLocal;
@@ -30,7 +50,6 @@ import comercial.entity.TbOficioRptaDetalleServicios;
 import comercial.entity.TbOficioRptaPK;
 import comercial.entity.TbPozo;
 import comercial.entity.TbPredio;
-import comercial.entity.TbPresionContinuidad;
 import comercial.entity.TbReciboColateral;
 import comercial.entity.TbReciboFacturacion;
 import comercial.entity.TbReciboFacturacionCargos;
@@ -62,30 +81,11 @@ import helper.Funciones;
 import helper.ImporteDetalle;
 import helper.ImporteIGVMontoTotal;
 import helper.Utiles_Convert_Entidad_TO;
-import java.math.BigDecimal;
-import java.text.SimpleDateFormat;
-import java.util.ArrayList;
-import java.util.Calendar;
-import java.util.Collection;
-import java.util.Collections;
-import java.util.Comparator;
-import java.util.Date;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
+import jakarta.persistence.criteria.CriteriaBuilder;
+import jakarta.persistence.criteria.CriteriaQuery;
+import jakarta.persistence.criteria.Root;
 import mac.dao.AdministrarSolicitudesDAOLocal;
-import mac.dao.ConsultaMACDAO;
 import mac.dao.ConsultaMACDAOLocal;
-import org.hibernate.SQLQuery;
-import org.hibernate.Session;
-import org.hibernate.Transaction;
-import org.hibernate.criterion.Order;
-import org.hibernate.criterion.Restrictions;
-import org.hibernate.transform.Transformers;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.web.multipart.MultipartFile;
 import pojo.CargosSuministro;
 import pojo.ContratoParametroConvenio;
 import pojo.DatosBasicosSuministro;
@@ -138,7 +138,6 @@ import to.TO_SolicitudServiciosSolicitados;
 import to.TO_SuministroHeader;
 import to.TO_Via;
 import to.TO_Zona;
-import to.TO_presion_continuidad;
 import to.TbCuentaCorrienteDetalleAvanzado;
 
 /**
@@ -1374,7 +1373,12 @@ public class ConsultaMACBusiness implements ConsultaMACBusinessLocal {
         Session s = null;
         try {
             s = Sesion.getSesionComercial();
-            lista = s.getNamedQuery("mac_TableBeanBinding_Consulta_Cuenta_Corriente_Detalle.getDetalleCuentaCorriente").setLong(0, num_inscripcion).list();
+            
+            lista =
+            	    s.createNamedQuery("mac_TableBeanBinding_Consulta_Cuenta_Corriente_Detalle.getDetalleCuentaCorriente", mac_TableBeanBinding_Consulta_Cuenta_Corriente_Detalle.class)
+            	     .setParameter(1, num_inscripcion)
+            	     .list();
+            
         } finally {
             Sesion.cerrarSession(s);
         }
@@ -1389,11 +1393,19 @@ public class ConsultaMACBusiness implements ConsultaMACBusinessLocal {
         TbConvenioDeclaracionJurada02 jurada02;
         try {
             s = Sesion.getSesionComercial();
-            jurada01 = (TbConvenioDeclaracionJurada01) s.createQuery("from TbConvenioDeclaracionJurada01 as o where o.tbConvenio.idCorrConvenios=? ").setLong(0, num_convenio).uniqueResult();
+            
+            jurada01 = s.createNativeQuery("from TbConvenioDeclaracionJurada01 as o where o.tbConvenio.idCorrConvenios=? ", TbConvenioDeclaracionJurada01.class)
+            		.setParameter(1, num_convenio)
+            		.getSingleResult();
+            
             if (jurada01 != null) {
                 return true;
             }
-            jurada02 = (TbConvenioDeclaracionJurada02) s.createQuery("from TbConvenioDeclaracionJurada02 as o where o.tbConvenio.idCorrConvenios=?").setLong(0, num_convenio).uniqueResult();
+            
+            jurada02 = s.createNativeQuery("from TbConvenioDeclaracionJurada02 as o where o.tbConvenio.idCorrConvenios=?", TbConvenioDeclaracionJurada02.class)
+            		.setParameter(1, num_convenio)
+            		.getSingleResult();
+            
             if (jurada02 != null) {
                 return true;
             }
@@ -1479,7 +1491,7 @@ public class ConsultaMACBusiness implements ConsultaMACBusinessLocal {
                 tbContratoSuministroPendiente.setFlagModificaInicial(autorizaInicial);
                 tx = s.beginTransaction();
                 tx.begin();
-                s.update(tbContratoSuministroPendiente);
+                s.merge(tbContratoSuministroPendiente);
                 tx.commit();
             } catch (RuntimeException he) {
                 if (tx != null) {
@@ -1512,7 +1524,7 @@ public class ConsultaMACBusiness implements ConsultaMACBusinessLocal {
                 tcdpa.setFlagConvenioGenerado(Boolean.FALSE);//Inicia el FALSE hasta que se generé el contrato
                 tx = s.beginTransaction();
                 tx.begin();
-                s.save(tcdpa);
+                s.persist(tcdpa);
                 tx.commit();
             } catch (RuntimeException he) {
                 if (tx != null) {
@@ -1699,13 +1711,21 @@ public class ConsultaMACBusiness implements ConsultaMACBusinessLocal {
                     tbOficioRpta.setFechaRegistroRespuestaRoturaPavimento(new Fecha().getDate());
                     tx = s.beginTransaction();
                     tx.begin();
-                    s.update(tbOficioRpta);
-                    TbZonalCartas tbZonalCartas = (TbZonalCartas) s.createCriteria(TbZonalCartas.class).add(Restrictions.eq("oficioNumero", tbOficioRpta.getTbOficioRptaPK().getOficioNumero()))
-                            .uniqueResult();
+                    s.merge(tbOficioRpta);
+                    
+                    
+                    CriteriaBuilder cb = s.getCriteriaBuilder();
+                    CriteriaQuery<TbZonalCartas> cq = cb.createQuery(TbZonalCartas.class);
+                    Root<TbZonalCartas> root = cq.from(TbZonalCartas.class);
+                    cq.select(root)
+                      .where(cb.equal(root.get("oficioNumero"), tbOficioRpta.getTbOficioRptaPK().getOficioNumero()));
+
+                    TbZonalCartas tbZonalCartas = s.createQuery(cq).uniqueResult();
+                    
                     tbZonalCartas.setObservacion(observacion);
                     tbZonalCartas.setIdUsuarioRegistroRespuesta(servicioUsuario.getDniUsuario());
                     tbZonalCartas.setNombreUsuarioRegistroRespuesta(servicioUsuario.getUsuarioLogueado());
-                    s.update(tbZonalCartas);
+                    s.merge(tbZonalCartas);
                     TbSolicitudServicio tbSolicitudServicio = tbOficioRpta.getTbSolicitudServicio();
                     if (tbSolicitudServicio.getTbSuministro() != null) {
                         TbComportamientoComercial tbComportamientoComercial = new TbComportamientoComercial();
@@ -1822,12 +1842,12 @@ public class ConsultaMACBusiness implements ConsultaMACBusinessLocal {
                 verificacion = cp.getReccolVerificacion();
                 tipo = Parametro.IdTipoDocumentoPago_COMPROBANTE_ELECTRONICO.getInt();
             }
-            SQLQuery sql = s.createSQLQuery("select * from sp_mac_obtener_ct_cte_detalle_avanzado(?,?,?,?)");
-            sql.setString(0, serie);
-            sql.setString(1, codigo);
-            sql.setString(2, verificacion);
-            sql.setInteger(3, tipo);
-            sql.setResultTransformer(Transformers.aliasToBean(TbCuentaCorrienteDetalleAvanzado.class));
+            Query<TbCuentaCorrienteDetalleAvanzado> sql = 
+            		s.createNativeQuery("select * from sp_mac_obtener_ct_cte_detalle_avanzado(?,?,?,?)", TbCuentaCorrienteDetalleAvanzado.class);
+            sql.setParameter(1, serie);
+            sql.setParameter(2, codigo);
+            sql.setParameter(3, verificacion);
+            sql.setParameter(4, tipo);
             list = sql.list();
         } finally {
             Sesion.cerrarSession(s);
@@ -1857,10 +1877,10 @@ public class ConsultaMACBusiness implements ConsultaMACBusinessLocal {
         Session s = null;
         try {
             s = Sesion.getSesionComercial();
-            tieneActividadColateral = Boolean.parseBoolean(s.createSQLQuery("select * from f_solicitud_tiene_actividad_colateral(?)")
-                    .setLong(0, numSolicitud)
-                    .uniqueResult()
-                    .toString());
+            
+            tieneActividadColateral = s.createNativeQuery("select * from f_solicitud_tiene_actividad_colateral(?)", Boolean.class)
+                    .setParameter(1, numSolicitud)
+                    .getSingleResult();
         } catch (Exception e) {
             throw e;
         } finally {
@@ -1875,10 +1895,11 @@ public class ConsultaMACBusiness implements ConsultaMACBusinessLocal {
         Session s = null;
         try {
             s = Sesion.getSesionComercial();
-            tbReclamoMedioProbatorio = (TbReclamoMedioProbatorio) s.createSQLQuery("SELECT * FROM tb_reclamo_medio_probatorio WHERE id_medio_probatorio = ?")
+            
+            tbReclamoMedioProbatorio = s.createNativeQuery("SELECT * FROM tb_reclamo_medio_probatorio WHERE id_medio_probatorio = ?", TbReclamoMedioProbatorio.class)
                     .addEntity(TbReclamoMedioProbatorio.class)
-                    .setInteger(0, idMedioProbatorio.intValue())
-                    .uniqueResult();
+                    .setParameter(1, idMedioProbatorio.intValue())
+                    .getSingleResult();
 
         } catch (Exception e) {
             throw e;
@@ -1893,7 +1914,7 @@ public class ConsultaMACBusiness implements ConsultaMACBusinessLocal {
         Session s = null;
         try {
             s = Sesion.getSesionComercial();
-            s.save(tbReclamoMedioProbatorio);
+            s.persist(tbReclamoMedioProbatorio);
             s.flush();
         } catch (Exception e) {
             throw e;
@@ -1908,7 +1929,7 @@ public class ConsultaMACBusiness implements ConsultaMACBusinessLocal {
         Session s = null;
         try {
             s = Sesion.getSesionComercial();
-            s.update(tbReclamoMedioProbatorio);
+            s.merge(tbReclamoMedioProbatorio);
             s.flush();
         } catch (Exception e) {
             throw e;
@@ -1924,7 +1945,12 @@ public class ConsultaMACBusiness implements ConsultaMACBusinessLocal {
         TO_SolicitudFactibilidadOficioRpta datosOficio = null;
         try {
             s = Sesion.getSesionComercial();
-            datosOficio = (TO_SolicitudFactibilidadOficioRpta) s.createSQLQuery("select * from sp_datos_solicitud_factibilidad_oficiorpta(?)").setLong(0, numSolicitud).setResultTransformer(Transformers.aliasToBean(TO_SolicitudFactibilidadOficioRpta.class)).uniqueResult();
+            
+            datosOficio = s.createNativeQuery("select * from sp_datos_solicitud_factibilidad_oficiorpta(?)", TO_SolicitudFactibilidadOficioRpta.class)
+            		.setParameter(1, numSolicitud)
+            		.getSingleResult();
+            
+            
             if (datosOficio == null) {
                 throw new ExceptionComercial("NO SE ENCONTRÓ OFICIO DE RESPUESTA PARA SOLICITUD " + numSolicitud);
             }
@@ -1942,7 +1968,13 @@ public class ConsultaMACBusiness implements ConsultaMACBusinessLocal {
         TO_SolicitudFactibilidadOficioRpta datosFactibilidad = null;
         try {
             s = Sesion.getSesionComercial();
-            datosFactibilidad = (TO_SolicitudFactibilidadOficioRpta) s.createSQLQuery("select * from sp_datos_solicitud_factibilidad(?)").setLong(0, numSolicitud).setResultTransformer(Transformers.aliasToBean(TO_SolicitudFactibilidadOficioRpta.class)).uniqueResult();
+            
+            
+            datosFactibilidad = s.createNativeQuery("select * from sp_datos_solicitud_factibilidad(?)", TO_SolicitudFactibilidadOficioRpta.class)
+            		.setParameter(1, numSolicitud)
+            		.getSingleResult();
+            
+            
             if (datosFactibilidad == null) {
                 throw new ExceptionComercial("NO SE ENCONTRÓ FACTIBILIDAD PARA SOLICITUD " + numSolicitud);
             }
@@ -1962,13 +1994,22 @@ public class ConsultaMACBusiness implements ConsultaMACBusinessLocal {
             s = Sesion.getSesionComercial();
             transaccion = s.beginTransaction();
             transaccion.begin();
-            s.save(tbOficioRptaAnulacionAutorizada);
+            s.persist(tbOficioRptaAnulacionAutorizada);
             s.flush();
             if (numInscripcion != null) {
                 TbComportamientoComercial comportamientoComercial = new TbComportamientoComercial();
                 String factibilidadCambioNombre = null;
                 String idTipoAnexo = null;
-                TbOficioRpta tbOficioRpta = (TbOficioRpta) s.createCriteria(TbOficioRpta.class).add(Restrictions.eq("tbOficioRptaPK", tbOficioRptaAnulacionAutorizada.getTbOficioRpta().getTbOficioRptaPK())).uniqueResult();
+                CriteriaBuilder cb = s.getCriteriaBuilder();
+                CriteriaQuery<TbOficioRpta> cq = cb.createQuery(TbOficioRpta.class);
+                Root<TbOficioRpta> root = cq.from(TbOficioRpta.class);
+
+                cq.select(root)
+                  .where(cb.equal(root.get("tbOficioRptaPK"), tbOficioRptaAnulacionAutorizada.getTbOficioRpta().getTbOficioRptaPK()));
+
+                TbOficioRpta tbOficioRpta = s.createQuery(cq).getSingleResultOrNull();
+                
+                
                 if(tbOficioRpta.getIdTipoOficioRespuestaT().equals(Parametro.idTipoOficioRpta_OFICIO_SOLICITUD_FACTIBILIDAD.getVal())){
                     idTipoAnexo = Parametro.IdAnexo_AUTORIZACION_ANULACION_OFICIO_RESPUESTA_FACTIBILIDAD.getVal();
                     factibilidadCambioNombre = "FACTIBLIDAD N° " + tbOficioRpta.getTbFactibilidad().getNumFactibilidad() + " DE SOLICITUD N° " + tbOficioRpta.getTbSolicitudServicio().getNumSolicitud();
@@ -1984,7 +2025,7 @@ public class ConsultaMACBusiness implements ConsultaMACBusinessLocal {
                 comportamientoComercial.setNumAnexo(String.format("%04d", tbOficioRptaAnulacionAutorizada.getOficioNumLocal()) + "-" + tbOficioRptaAnulacionAutorizada.getTbOficioRpta().getTbOficioRptaPK().getOficioAnio());
                 comportamientoComercial.setTbSuministro(new TbSuministro(numInscripcion));
                 comportamientoComercial.setIdUsuarioRegistro(servicioUsuario.getDniUsuario());
-                s.save(comportamientoComercial);
+                s.persist(comportamientoComercial);
                 s.flush();
             }
             transaccion.commit();
@@ -2006,7 +2047,7 @@ public class ConsultaMACBusiness implements ConsultaMACBusinessLocal {
             s = Sesion.getSesionComercial();
             transaccion = s.beginTransaction();
             transaccion.begin();
-            s.save(tbFactibilidadAnulacionAutorizada);
+            s.persist(tbFactibilidadAnulacionAutorizada);
             s.flush();
             if (numInscripcion != null) {
                 TbComportamientoComercial comportamientoComercial = new TbComportamientoComercial();
@@ -2016,7 +2057,7 @@ public class ConsultaMACBusiness implements ConsultaMACBusinessLocal {
                 comportamientoComercial.setNumAnexo("" + tbFactibilidadAnulacionAutorizada.getTbFactibilidad().getNumFactibilidad());
                 comportamientoComercial.setTbSuministro(new TbSuministro(numInscripcion));
                 comportamientoComercial.setIdUsuarioRegistro(servicioUsuario.getDniUsuario());
-                s.save(comportamientoComercial);
+                s.persist(comportamientoComercial);
                 s.flush();
             }
             transaccion.commit();
@@ -2036,8 +2077,21 @@ public class ConsultaMACBusiness implements ConsultaMACBusinessLocal {
         TbFactibilidadAnulacionAutorizada tbFactibilidadAnulacionAutorizada = null;
         try {
             s = Sesion.getSesionComercial();
-            tbFactibilidadAnulacionAutorizada = (TbFactibilidadAnulacionAutorizada) s.createCriteria(TbFactibilidadAnulacionAutorizada.class).add(Restrictions.eq("numSolicitud", numSolicitud)).addOrder(Order.desc("idCorrFactibilidadAnulacionAutorizada")).setMaxResults(1).uniqueResult();
-//            tbFactibilidadAnulacionAutorizada = (TbFactibilidadAnulacionAutorizada) s.createCriteria(TbFactibilidadAnulacionAutorizada.class).add(Restrictions.eq("numSolicitud", numSolicitud)).add(Restrictions.eq("flagAutorizacionUsada", false)).addOrder(Order.desc("idCorrFactibilidadAnulacionAutorizada")).setMaxResults(1).uniqueResult();
+            
+            
+            CriteriaBuilder cb = s.getCriteriaBuilder();
+            CriteriaQuery<TbFactibilidadAnulacionAutorizada> cq = cb.createQuery(TbFactibilidadAnulacionAutorizada.class);
+            Root<TbFactibilidadAnulacionAutorizada> root = cq.from(TbFactibilidadAnulacionAutorizada.class);
+
+            cq.select(root)
+              .where(cb.equal(root.get("numSolicitud"), numSolicitud))
+              .orderBy(cb.desc(root.get("idCorrFactibilidadAnulacionAutorizada")));
+
+            tbFactibilidadAnulacionAutorizada =
+                s.createQuery(cq)
+                 .setMaxResults(1)
+                 .uniqueResult();
+            //            tbFactibilidadAnulacionAutorizada = (TbFactibilidadAnulacionAutorizada) s.createCriteria(TbFactibilidadAnulacionAutorizada.class).add(Restrictions.eq("numSolicitud", numSolicitud)).add(Restrictions.eq("flagAutorizacionUsada", false)).addOrder(Order.desc("idCorrFactibilidadAnulacionAutorizada")).setMaxResults(1).uniqueResult();
         } catch (Exception e) {
             throw e;
         } finally {
@@ -2052,8 +2106,20 @@ public class ConsultaMACBusiness implements ConsultaMACBusinessLocal {
         TbOficioRptaAnulacionAutorizada tbOficioRptaAnulacionAutorizada = null;
         try {
             s = Sesion.getSesionComercial();
-            tbOficioRptaAnulacionAutorizada = (TbOficioRptaAnulacionAutorizada) s.createCriteria(TbOficioRptaAnulacionAutorizada.class).add(Restrictions.eq("numSolicitud", numSolicitud)).addOrder(Order.desc("idCorrOficioRptaAnulacionAutorizada")).setMaxResults(1).uniqueResult();
-//            tbOficioRptaAnulacionAutorizada = (TbOficioRptaAnulacionAutorizada) s.createCriteria(TbOficioRptaAnulacionAutorizada.class).add(Restrictions.eq("numSolicitud", numSolicitud)).add(Restrictions.eq("flagAutorizacionUsada", false)).addOrder(Order.desc("idCorrOficioRptaAnulacionAutorizada")).setMaxResults(1).uniqueResult();
+            
+            CriteriaBuilder cb = s.getCriteriaBuilder();
+            CriteriaQuery<TbOficioRptaAnulacionAutorizada> cq = cb.createQuery(TbOficioRptaAnulacionAutorizada.class);
+            Root<TbOficioRptaAnulacionAutorizada> root = cq.from(TbOficioRptaAnulacionAutorizada.class);
+
+            cq.select(root)
+              .where(cb.equal(root.get("numSolicitud"), numSolicitud))
+              .orderBy(cb.desc(root.get("idCorrOficioRptaAnulacionAutorizada")));
+
+            tbOficioRptaAnulacionAutorizada =
+                s.createQuery(cq)
+                 .setMaxResults(1)
+                 .uniqueResult();
+            //            tbOficioRptaAnulacionAutorizada = (TbOficioRptaAnulacionAutorizada) s.createCriteria(TbOficioRptaAnulacionAutorizada.class).add(Restrictions.eq("numSolicitud", numSolicitud)).add(Restrictions.eq("flagAutorizacionUsada", false)).addOrder(Order.desc("idCorrOficioRptaAnulacionAutorizada")).setMaxResults(1).uniqueResult();
         } catch (Exception e) {
             throw e;
         } finally {
@@ -2071,18 +2137,26 @@ public class ConsultaMACBusiness implements ConsultaMACBusinessLocal {
             s = Sesion.getSesionComercial();
             transaccion = s.beginTransaction();
             transaccion.begin();
-            s.update(tbFactibilidadAnulacionAutorizada);
+            s.merge(tbFactibilidadAnulacionAutorizada);
             s.flush();
             TbFactibilidad tbFactibilidad = tbFactibilidadAnulacionAutorizada.getTbFactibilidad();
             tbFactibilidad.setFlagAnulada(true);
             tbFactibilidad.setTbFactibilidadAnulacionAutorizada(tbFactibilidadAnulacionAutorizada);
-            s.update(tbFactibilidad);
+            s.merge(tbFactibilidad);
             s.flush();
-            TbPredio tbPredio = (TbPredio) s.createCriteria(TbPredio.class).add(Restrictions.eq("tbFactibilidad", tbFactibilidad))
-                    .uniqueResult();
+            
+            CriteriaBuilder cb = s.getCriteriaBuilder();
+            CriteriaQuery<TbPredio> cq = cb.createQuery(TbPredio.class);
+            Root<TbPredio> root = cq.from(TbPredio.class);
+
+            cq.select(root)
+              .where(cb.equal(root.get("tbFactibilidad"), tbFactibilidad));
+
+            TbPredio tbPredio = s.createQuery(cq).getSingleResultOrNull();
+            
             if (tbPredio != null) {
                 tbPredio.setTbFactibilidad(null);
-                s.update(tbPredio);
+                s.merge(tbPredio);
                 s.flush();
             }
 
@@ -2094,7 +2168,7 @@ public class ConsultaMACBusiness implements ConsultaMACBusinessLocal {
                 comportamientoComercial.setNumAnexo("" + tbFactibilidadAnulacionAutorizada.getTbFactibilidad().getNumFactibilidad());
                 comportamientoComercial.setTbSuministro(new TbSuministro(numInscripcion));
                 comportamientoComercial.setIdUsuarioRegistro(servicioUsuario.getDniUsuario());
-                s.save(comportamientoComercial);
+                s.persist(comportamientoComercial);
                 s.flush();
             }
             transaccion.commit();
@@ -2117,12 +2191,12 @@ public class ConsultaMACBusiness implements ConsultaMACBusinessLocal {
             s = Sesion.getSesionComercial();
             transaccion = s.beginTransaction();
             transaccion.begin();
-            s.update(tbOficioRptaAnulacionAutorizada);
+            s.merge(tbOficioRptaAnulacionAutorizada);
             s.flush();
             TbOficioRpta tbOficioRpta = tbOficioRptaAnulacionAutorizada.getTbOficioRpta();
             tbOficioRpta.setFlagAnulado(true);
             tbOficioRpta.setTbOficioRptaAnulacionAutorizada(tbOficioRptaAnulacionAutorizada);
-            s.update(tbOficioRpta);
+            s.merge(tbOficioRpta);
             s.flush();
             if (tbOficioRpta.getIdCorrNumContratoPendiente() != null) {//factibilidades negativas no tienen comtratos pendientes
                 String solicitudFactibilidadCambioTitular = "";
@@ -2131,7 +2205,7 @@ public class ConsultaMACBusiness implements ConsultaMACBusinessLocal {
                     
                 TbContratoSuministroPendiente tbContratoSuministroPendiente = consultaMACDAOLocal.buscarContratoPendiente(s, tbOficioRpta.getIdCorrNumContratoPendiente());
                 tbContratoSuministroPendiente.setObservacion("SE ANULÓ OFICIO DE RESPUESTA N° " + String.format("%04d", tbOficioRpta.getOficioNumLocal()) + "-" + tbOficioRpta.getTbOficioRptaPK().getOficioAnio() + solicitudFactibilidadCambioTitular + " EL " + new SimpleDateFormat("dd/MM/yyyy hh:mm a").format(Calendar.getInstance().getTime()));
-                s.update(tbContratoSuministroPendiente);
+                s.merge(tbContratoSuministroPendiente);
                 s.flush();
             }
             if (numInscripcion != null) {
@@ -2153,7 +2227,7 @@ public class ConsultaMACBusiness implements ConsultaMACBusinessLocal {
                 comportamientoComercial.setNumAnexo(String.format("%04d", tbOficioRpta.getOficioNumLocal()) + "-" + tbOficioRpta.getTbOficioRptaPK().getOficioAnio());
                 comportamientoComercial.setTbSuministro(new TbSuministro(numInscripcion));
                 comportamientoComercial.setIdUsuarioRegistro(servicioUsuario.getDniUsuario());
-                s.save(comportamientoComercial);
+                s.persist(comportamientoComercial);
                 s.flush();
             }
             transaccion.commit();
@@ -2261,8 +2335,16 @@ public class ConsultaMACBusiness implements ConsultaMACBusinessLocal {
         Session s = null;
         s = Sesion.getSesionComercial();
         try {
-            TbDatosUsuarioWeb ac = (TbDatosUsuarioWeb) s.createCriteria(TbDatosUsuarioWeb.class).add(Restrictions.eq("numInscripcion", numInscripcion))
-                    .uniqueResult();
+            
+            CriteriaBuilder cb = s.getCriteriaBuilder();
+            CriteriaQuery<TbDatosUsuarioWeb> cq = cb.createQuery(TbDatosUsuarioWeb.class);
+            Root<TbDatosUsuarioWeb> root = cq.from(TbDatosUsuarioWeb.class);
+
+            cq.select(root)
+              .where(cb.equal(root.get("numInscripcion"), numInscripcion));
+
+            TbDatosUsuarioWeb ac = s.createQuery(cq).getSingleResultOrNull(); 
+            
             if (ac != null) {
                  usuario = null;
             } else {
@@ -2576,12 +2658,15 @@ public class ConsultaMACBusiness implements ConsultaMACBusinessLocal {
          Object mensaje = null;
          try{
             s = Sesion.getSesionComercial();
-             mensaje=s.createSQLQuery("select * from f_anular_fraccionamiento(?,?,?,?)")
-            .setLong(0, numConvenio)
-            .setString(1, dniUsuarioAnulacion)
-            .setString(2, nombreUsuarioAnulacion)
-            .setString(3, motivoAnulacion)
-            .uniqueResult();
+             
+             mensaje=s.createNativeQuery("select * from f_anular_fraccionamiento(?,?,?,?)", Object.class)
+                     .setParameter(1, numConvenio)
+                     .setParameter(2, dniUsuarioAnulacion)
+                     .setParameter(3, nombreUsuarioAnulacion)
+                     .setParameter(4, motivoAnulacion)
+                     .getSingleResult();
+             
+             
             return mensaje.toString();
         } catch (Exception e) {
             throw e;
@@ -2597,16 +2682,19 @@ public class ConsultaMACBusiness implements ConsultaMACBusinessLocal {
          Date fechas=new Date(fecha);
          try{
             s = Sesion.getSesionComercial();
-             mensaje=s.createSQLQuery("select * from gis.sp_insert_presion_continuidad_giz(?,?,?,?,?,?,?,?)")
-            .setLong(0, numInscripcion)
-            .setFloat(1, Float.parseFloat(presion.toString()))
-            .setFloat(2, Float.parseFloat(continuidad.toString()))
-            .setString(3,fecha)
-            .setString(4,hora)
-            .setString(5, observacion)
-            .setString(6, usuario)
-            .setString(7, ubicacionRegistro)
-            .uniqueResult();            
+             
+             mensaje=s.createNativeQuery("select * from gis.sp_insert_presion_continuidad_giz(?,?,?,?,?,?,?,?)", Object.class)
+                     .setParameter(1, numInscripcion)
+                     .setParameter(2, Float.parseFloat(presion.toString()))
+                     .setParameter(3, Float.parseFloat(continuidad.toString()))
+                     .setParameter(4,fecha)
+                     .setParameter(5,hora)
+                     .setParameter(6, observacion)
+                     .setParameter(7, usuario)
+                     .setParameter(8, ubicacionRegistro)
+                     .getSingleResult();
+             
+             
             return mensaje.toString();
         } catch (Exception e) {
             throw e;
@@ -2621,10 +2709,11 @@ public class ConsultaMACBusiness implements ConsultaMACBusinessLocal {
          Object mensaje = null;
          try{
             s = Sesion.getSesionComercial();
-             mensaje=s.createSQLQuery("select * from gis.fn_autenticar_usuario_app(?,?,'1')")
-            .setString(0, usuario)
-            .setString(1, contrasenia)
-            .uniqueResult();
+            
+             mensaje=s.createNativeQuery("select * from gis.fn_autenticar_usuario_app(?,?,'1')", Object.class)
+                     .setParameter(1, usuario)
+                     .setParameter(2, contrasenia)
+                     .getSingleResult();
              return mensaje.toString();
         } catch (Exception e) {
             throw e;
@@ -2639,7 +2728,13 @@ public class ConsultaMACBusiness implements ConsultaMACBusinessLocal {
         Session s = null;
         try {
             s = Sesion.getSesionComercial();
-            lista = s.getNamedQuery("mac_TableBeanBinding_Presion_Continuidad.getPresionContinuidad").setString(0, usuario).list();
+            
+            lista =
+            	    s.createNamedQuery("mac_TableBeanBinding_Presion_Continuidad.getPresionContinuidad", mac_TableBeanBinding_Presion_Continuidad.class)
+            	     .setParameter(1, usuario)
+            	     .list();
+            
+            
             System.out.println("lista --------- "+lista.isEmpty()+"-----"+lista.size());
         } catch (Exception he) {
             throw he;

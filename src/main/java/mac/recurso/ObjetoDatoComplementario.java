@@ -4,8 +4,9 @@
  */
 package mac.recurso;
 
-import comercial.entity.TbSolicitudDatosComplementarios;
 import java.io.Serializable;
+
+import comercial.entity.TbSolicitudDatosComplementarios;
 
 /**
  *

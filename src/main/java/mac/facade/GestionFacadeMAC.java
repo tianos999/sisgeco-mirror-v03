@@ -4,6 +4,14 @@
  */
 package mac.facade;
 
+import java.math.BigDecimal;
+import java.util.ArrayList;
+import java.util.Date;
+import java.util.List;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.web.multipart.MultipartFile;
+
 import comercial.entity.TbCartera;
 import comercial.entity.TbCarteraDetalle;
 import comercial.entity.TbContratoSuministro;
@@ -21,7 +29,6 @@ import comercial.entity.TbOficioRptaAnulacionAutorizada;
 import comercial.entity.TbOficioRptaDetalleServicios;
 import comercial.entity.TbOficioRptaPK;
 import comercial.entity.TbPozo;
-import comercial.entity.TbPresionContinuidad;
 import comercial.entity.TbReciboColateral;
 import comercial.entity.TbReciboFacturacion;
 import comercial.entity.TbReciboFacturacionCargos;
@@ -32,28 +39,22 @@ import comercial.entity.TbSolicitudServicio;
 import exceptions.ExceptionAdministrarSolicitudes;
 import exceptions.ExceptionComercial;
 import exceptions.ExceptionConvenio;
-import java.math.BigDecimal;
-import java.util.ArrayList;
-import java.util.Date;
-import java.util.List;
 import mac.business.BussinessSolicitudesLocal;
 import mac.business.ConsultaMACBusinessLocal;
 import mac.business.ContratoBusinessLocal;
 import mac.business.ConvenioBusinessLocal;
 import mac.business.RegistroSolicitudesLocal;
 import mac.recurso.ObjetoRegistrarSolicitudServicio;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.web.multipart.MultipartFile;
 import pojo.CargosSuministro;
 import pojo.ContratoParametroConvenio;
 import pojo.ConvenioEncargatura;
 import pojo.DataReclamoEmailConfirmacion;
 import pojo.DataSolicitudImpugnacion;
 import pojo.DataSolicitudServicioWeb;
+import pojo.DataSuministroClienteOficinaVirtual;
 import pojo.DataSuministroEmpadronamientoCliente;
 import pojo.DataSuministroFactibilidad;
 import pojo.DataSuministroReclamo;
-import pojo.DataSuministroClienteOficinaVirtual;
 import pojo.DatosBasicosSuministro;
 import pojo.DatosDocumentoNotificar;
 import pojo.DesagueIndustrial;
@@ -96,7 +97,6 @@ import to.TO_SolicitudAnterior;
 import to.TO_SolicitudFactibilidadOficioRpta;
 import to.TO_SuministroHeader;
 import to.TO_TableBeanBinding_ContratoRegSuministro;
-import to.TO_presion_continuidad;
 import to.TbCuentaCorrienteDetalleAvanzado;
 
 /**

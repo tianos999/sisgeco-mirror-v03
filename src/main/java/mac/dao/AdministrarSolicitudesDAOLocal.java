@@ -4,6 +4,12 @@
  */
 package mac.dao;
 
+import java.util.Date;
+import java.util.List;
+
+import org.hibernate.HibernateException;
+import org.hibernate.Session;
+
 import comercial.entity.TbClienteOficinaVirtual;
 import comercial.entity.TbCompraVales;
 import comercial.entity.TbInformeTecnicoOperacional;
@@ -18,12 +24,7 @@ import comercial.entity.TbSolicitudServicioReclamoRecibos;
 import comercial.entity.TbSolicitudServiciosSolicitados;
 import comercial.entity.TbSuministro;
 import exceptions.ExceptionComercial;
-import java.util.Date;
-import java.util.List;
 import mac.recurso.ObjetoRegistrarSolicitudServicio;
-import org.hibernate.HibernateException;
-import org.hibernate.Session;
-import pojo.Solicitud;
 import pojo.ca_TableBeanBinding_SolicitudesPendientes;
 import pojo.mac_TableBeanBinding_Solicitud_Impugnacion;
 import pojo.mac_TableBeanBinding_Solicitudes_Reclamos;

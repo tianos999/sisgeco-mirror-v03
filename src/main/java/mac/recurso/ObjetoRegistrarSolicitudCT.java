@@ -4,11 +4,12 @@
  */
 package mac.recurso;
 
+import java.io.Serializable;
+import java.util.List;
+
 import comercial.entity.TbSolicitudDatosComplementarios;
 import comercial.entity.TbSolicitudServicio;
 import comercial.entity.TbSolicitudServiciosSolicitados;
-import java.io.Serializable;
-import java.util.List;
 import reportes.beans.DatosAdjuntosSolicitud;
 
 /**

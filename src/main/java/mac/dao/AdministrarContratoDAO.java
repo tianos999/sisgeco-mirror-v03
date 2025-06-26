@@ -4,15 +4,17 @@
  */
 package mac.dao;
 
+import java.util.List;
+
+import org.hibernate.Session;
+
 import comercial.dao.entity.TbContratoSuministroFacadeLocal;
 import comercial.dao.entity.TbConveniosSuministroFacadeLocal;
 import comercial.entity.TbContratoSuministro;
 import comercial.entity.TbContratoSuministroPendiente;
 import comercial.entity.TbConveniosSuministro;
 import comercial.entity.TbOficioRpta;
-import java.util.List;
-import javax.ejb.Stateless;
-import org.hibernate.Session;
+import jakarta.ejb.Stateless;
 
 /**
  *
@@ -65,9 +67,12 @@ public class AdministrarContratoDAO implements AdministrarContratoDAOLocal {
     
     @Override
     public TbContratoSuministro buscarContratoPorIdConvenio(Session s, Long idCorrConvenio) throws Exception{
-        return (TbContratoSuministro) 
-                s.getNamedQuery("TbContratoSuministro.findByIdCorrConvenios").setLong("idCorrConvenios", idCorrConvenio).uniqueResult();
-
+    	TbContratoSuministro  contrato = (TbContratoSuministro) 
+        s.createNamedQuery("TbContratoSuministro.findByIdCorrConvenios", TbContratoSuministro.class)
+        .setParameter("idCorrConvenios", idCorrConvenio)
+        .uniqueResultOptional()
+        .orElse(null);
+    	return contrato;
     }
 
     @Override

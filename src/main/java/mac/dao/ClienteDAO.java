@@ -5,9 +5,10 @@
 package mac.dao;
 
 import java.util.List;
+
 import org.hibernate.HibernateException;
-import org.hibernate.Query;
 import org.hibernate.Session;
+
 import pojo.mac_TableBeanBinding_Deudas_Cliente;
 
 /**
@@ -18,23 +19,31 @@ public class ClienteDAO implements ClienteDAOLocal {
 
     @Override
     public mac_TableBeanBinding_Deudas_Cliente buscarDeudasCliente(Session s, String tipoDoc, String numDoc) {
-        //mac_TableBeanBinding_Deudas_Cliente deudasCliente
-        Query consulta = s.getNamedQuery("mac_TableBeanBinding_Deudas_Cliente.getDeudasCliente").setString(0, tipoDoc).setString(1, numDoc);
-        return (mac_TableBeanBinding_Deudas_Cliente) consulta.uniqueResult();
+        mac_TableBeanBinding_Deudas_Cliente mac = s.createNamedQuery("mac_TableBeanBinding_Deudas_Cliente.getDeudasCliente", mac_TableBeanBinding_Deudas_Cliente.class)
+        		.setParameter(1, tipoDoc)
+        		.setParameter(2, numDoc)
+        		.uniqueResultOptional()
+        		.orElse(null);
+        
+        return mac;
     }
 
     @Override
     public Boolean buscarClienteReportadoInfocorp(Session s, String tipoDoc, String numDoc) throws Exception {
-        Query consulta = s.createSQLQuery("select * from tb_cliente_notificado_infocorp where trim(id_tipo_documento_t)=? and trim(id_cliente)=? and es_vigente=true").setString(0, tipoDoc).setString(1, numDoc);
-        List l = consulta.list();
-        return !l.isEmpty();
+        List<Object> result = s.createNativeQuery("select * from tb_cliente_notificado_infocorp where trim(id_tipo_documento_t)=? and trim(id_cliente)=? and es_vigente=true", Object.class)
+        		.setParameter(0, tipoDoc)
+        		.setParameter(1, numDoc)
+        		.list();
+        return !result.isEmpty();
     }
 
     @Override
     public List<mac_TableBeanBinding_Deudas_Cliente> buscarDeudasClientes(Session s, String tipoDoc, String numDoc) throws HibernateException {
         List<mac_TableBeanBinding_Deudas_Cliente> list = null;
-        Query q = s.getNamedQuery("mac_TableBeanBinding_Deudas_Cliente.getDeudasCliente").setString(0, tipoDoc).setString(1, numDoc);
-        list = q.list();
+        list = s.createNamedQuery("mac_TableBeanBinding_Deudas_Cliente.getDeudasCliente", mac_TableBeanBinding_Deudas_Cliente.class)
+        		.setParameter(0, tipoDoc)
+        		.setParameter(1, numDoc)
+        		.list();
         return list;
     }
 }

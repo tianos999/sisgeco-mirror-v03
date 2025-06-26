@@ -5,6 +5,8 @@
 
 package analisisconsumos.dao.modelo;
 
+import java.util.List;
+
 import comercial.entity.TbPeriodo;
 
 /**
@@ -17,5 +19,11 @@ public class TbPeriodoFacade extends AbstractFacade<TbPeriodo> implements TbPeri
     public TbPeriodoFacade() {
         super(TbPeriodo.class);
     }
+
+	@Override
+	public List<TbPeriodo> findRange(int[] range) {
+		// TODO Auto-generated method stub
+		return null;
+	}
       
 }

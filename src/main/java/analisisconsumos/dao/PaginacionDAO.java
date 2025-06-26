@@ -1,52 +1,43 @@
-/*
- * To change this template, choose Tools | Templates
- * and open the template in the editor.
- */
-
 package analisisconsumos.dao;
 
 import java.util.List;
-import org.hibernate.Query;
+
 import org.hibernate.Session;
 import org.hibernate.SessionException;
+import org.hibernate.query.NativeQuery;
+import org.hibernate.query.Query;
 
+public class PaginacionDAO implements PaginacionDAOLocal {
 
-/**
- *
- * @author Vanessa Velarde Silva
- */
+  @Override
+  public List<?> getConsulta(Session s, String consulta, int pag_actual, int pag_tamanio) {
+    List<?> lista;
 
-public class PaginacionDAO  implements PaginacionDAOLocal {
-    
+    NativeQuery<Object[]> q = s.createNativeQuery(consulta, Object[].class);
 
-    @Override
-    public List getConsulta(Session s, String consulta, int pag_actual, int pag_tamanio ){
-        List lista = null;
-//        try {
-//            Query query = em.createNativeQuery(consulta);
-//            dat = query.setFirstResult(pag_actual * pag_tamanio).setMaxResults(pag_tamanio).getResultList();
-//            //dat = query.setFirstResult(1 * 50).setMaxResults(50).getResultList();
-//        } catch (Exception e) {
-//        }
-//
-//        return dat;
-        Session session = s;
-        Query q = session.createSQLQuery(consulta);
-        lista=q.setFirstResult(pag_actual * pag_tamanio).setMaxResults(pag_tamanio).list();
-        try{session.close();}catch(SessionException e){}
-        return lista;
+    lista = q.setFirstResult(pag_actual * pag_tamanio).setMaxResults(pag_tamanio).getResultList();
+
+    try {
+      s.close();
+    } catch (SessionException ignored) {
     }
 
-    @Override
-    public List getConsulta(Session s, String consulta ){
-        List dat = null;
-        try {
-            Session session = s;
-            Query query = session.createQuery(consulta);
-            dat = query.list();
-            try{session.close();}catch(SessionException e){}
-        } catch (Exception e) {
-        }
-        return dat;
+    return lista;
+  }
+
+  @Override
+  public List<?> getConsulta(Session s, String consulta) {
+    List<?> dat = null;
+    try {
+      // Usar createQuery para HQL
+      Query<Object> query = s.createQuery(consulta, Object.class);
+      dat = query.getResultList();
+      try {
+        s.close();
+      } catch (SessionException ignored) {
+      }
+    } catch (Exception ignored) {
     }
+    return dat;
+  }
 }

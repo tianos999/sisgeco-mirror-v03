@@ -4,10 +4,12 @@
  */
 package analisisconsumos.business;
 
+import java.util.List;
+
+import org.hibernate.Session;
+
 import analisisconsumos.dao.ConsumosBeanBindingDAOLocal;
 import comercial.helper.Sesion;
-import java.util.List;
-import org.hibernate.Session;
 import pojo.TableBeanBinding_HistoricoConsumoDiario;
 import pojo.TableBeanBinding_PeriodosProcesados;
 
