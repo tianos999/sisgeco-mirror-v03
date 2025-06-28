@@ -1,7 +1,3 @@
-/*
- * To change this template, choose Tools | Templates
- * and open the template in the editor.
- */
 package servicio;
 
 import comercial.entity.TbAmbitoTarifario;
@@ -46,7 +42,16 @@ public class ConsultasListasDAO implements ConsultasListasDAOLocal {
     public List<TbCategoria> obtenerListaCategorias_E(Session s) throws Exception {
         List<TbCategoria> lista = new ArrayList<TbCategoria>();
         try {
-            lista = s.createCriteria(TbCategoria.class).setFetchMode("tbCategoriaVolumenMinimo", FetchMode.JOIN).setFetchMode("tbCategoriaVolumenesAsignadosCollection", FetchMode.JOIN).addOrder(Order.asc("idCorrCategoria")).list();
+			lista = s.createCriteria(TbCategoria.class)
+				.setFetchMode("tbCategoriaVolumenMinimo", FetchMode.JOIN)
+				.setFetchMode("tbCategoriaVolumenesAsignadosCollection", FetchMode.JOIN)
+				.addOrder(Order.asc("idCorrCategoria"))
+				.list();
+			
+			HashSet hashset = new HashSet();
+			hashset.addAll(lista);
+			lista.clear();
+			lista.addAll(hashset);
             HashSet hashset = new HashSet();
             hashset.addAll(lista);
             lista.clear();

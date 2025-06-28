@@ -11,6 +11,9 @@ import ecoeficiencia.business.BusinessEcoeficienciaLocal;
 import java.io.IOException;
 import java.util.List;
 import java.util.Map;
+
+import org.springframework.stereotype.Service;
+
 import net.sf.jasperreports.engine.JRException;
 import net.sf.jasperreports.engine.JasperPrint;
 import to.TO_DetalleFichaEcoeficiencia;
@@ -20,9 +23,12 @@ import to.TO_FichaEcoeficiencia;
  *
  * @author jacos
  */
+
+@Service
 public class FacadeEcoeficiencia implements FacadeEcoeficienciaLocal {
 
     private BusinessEcoeficienciaLocal businessEcoeficienciaLocal;
+    
     ReporteBusinessLocal reporteBusinessLocal;
 
     public BusinessEcoeficienciaLocal getBusinessEcoeficienciaLocal() {

@@ -22,7 +22,8 @@ public class TextoProcesoQueja {
        Long numProblemaReclamo=tbQueja.getIdCorrProblemaReclamo();
        String problemaReclamo = (tbQueja.getIdTipoDocumentoQuejaT().equals(Parametro.IdTipoDocumentoQuejaT_PROBLEMA.getVal()) ?"PROBLEMA":"RECLAMO") + " N° " +  numProblemaReclamo;
        return "QUEJA N° " +numQueja + " DE " + problemaReclamo +  " FINALIZÓ POR " + tipoRefacturacion + " N° "+ numDocumentoFinalizacion +" DE RECIBOS" + recibosRefacturados + "EL DIA "+ fecha + " POR USUARIO " + tbUsuario.getIdUsuario() + " - "+ tbUsuario.getNombreCalculado();
-    }    
+    }
+    
     //ID TIPO FINALIZACION: 2
     public static String quejaFinalizadaPorResolucionSunassNoFundado(TbQueja tbQueja, TbUsuario tbUsuario, String numDocumentoFinalizacion, String fecha){
         
@@ -44,6 +45,6 @@ public class TextoProcesoQueja {
             default:                
                 descripcion = "NO EXISTE TIPO DE FINALIZACION.";
         }        
-        return descripcion;     
+        return descripcion;
     }               
 }

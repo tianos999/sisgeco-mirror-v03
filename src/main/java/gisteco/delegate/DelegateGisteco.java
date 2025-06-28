@@ -17,7 +17,6 @@ import pojo.DatosPerdidaOperacionalPurgas;
 public class DelegateGisteco {
 
     private FacadeGistecoLocal facadeGistecoLocal;
-   // private FacadeAdministrarTablasLocal facadeAdministrarTablasLocal;
 
     public FacadeGistecoLocal getFacadeGistecoLocal() {
         return facadeGistecoLocal;
@@ -27,7 +26,6 @@ public class DelegateGisteco {
         this.facadeGistecoLocal = facadeGistecoLocal;
     }
     
-
     public String registrarCalculoPurga(DatosPerdidaOperacionalPurgas pdp) throws Exception{
         return this.facadeGistecoLocal.registrarCalculoPurga(pdp);
     }

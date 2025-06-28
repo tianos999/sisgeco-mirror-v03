@@ -30,7 +30,6 @@ public class Archivo {
                 file = fileChooser.getSelectedFile();
                 ruta = file.getPath()+".";
             } else {
-                //MensajesDialogo.mensajeInformacion("Cancelado por el Usuario");
                 ruta = "";
             }
         return ruta;
@@ -39,10 +38,9 @@ public class Archivo {
     public static void  eliminarArchivos( String ruta ){
         File file = null;        
         file = new File(  ruta );
-        //
+        
         if( file.exists() ){
             if(file.delete()){
-                //
                 file = null;
             }
         }
@@ -74,8 +72,6 @@ public class Archivo {
     public static void ejecutarExePrograma(String ruta){
         Runtime aplicacion = Runtime.getRuntime();
         try{
-//            aplicacion.exec("C:/Windows/EXPLORER.EXE");
-//            aplicacion.exec("C:/Windows/System32/NOTEPAD.EXE");
             aplicacion.exec( ruta );
         }
         catch(Exception e){
@@ -85,12 +81,8 @@ public class Archivo {
 
     public static void ejecutarExplorer(String ruta){
         try{
-            //Runtime runInstance = Runtime.getRuntime();
-//            runInstance .exec("C:\\Archivos de programa\\Internet Explorer\\iexplore.exe");
-            //runInstance .exec("C:\\explorer.exe");
              Runtime.getRuntime().exec(new String [] { "rundll32", "url.dll,FileProtocolHandler", ruta });
-        }
-        catch(Exception e){
+        } catch(Exception e){
             
         }
     }

@@ -39,19 +39,18 @@ import java.util.Date;
 import java.util.List;
 import javax.sql.DataSource;
 import mac.dao.AdministrarSolicitudesDAOLocal;
-import org.hibernate.Criteria;
 import org.hibernate.FetchMode;
 import org.hibernate.HibernateException;
-import org.hibernate.Query;
 import org.hibernate.Session;
 import org.hibernate.Transaction;
-import org.hibernate.criterion.Expression;
 import org.hibernate.jdbc.Work;
+import org.hibernate.query.Query;
 import org.hibernate.transform.Transformers;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.jdbc.datasource.DataSourceTransactionManager;
+import org.springframework.stereotype.Repository;
+
 import pojo.fa_TableBeanBinding_Importes_PreFacturacion;
 import pojo.fa_TableBeanBinding_Recibo_Facturacion_Flag;
 import pojo.fac_TableBeanBinding_Baja_Caritas_Suministro;
@@ -76,22 +75,20 @@ import to.TO_RecibosSaldoAFavor;
  *
  * @author jacosta
  */
-public class AdministrarReciboDAO implements AdministrarReciboDAOLocal {
 
-    @Autowired
+@Repository("administrarReciboDAO")
+public class AdministrarReciboDAO implements AdministrarReciboDAOLocal {
+	
+	private static Logger verlog = LoggerFactory.getLogger(AdministrarReciboDAO.class);
+	
     private TbReciboFacturacionFacadeLocal tbReciboFacturacionFacadeLocal;
     private DataSource dsComercial;
     private DataSourceTransactionManager traComercial;
     private TbPeriodoFacadeLocal periodoFacadeLocal;
-    @Autowired
     private AdministrarAsientosContabilidadDAO administrarAsientosContabilidadDAO;
-    @Autowired
     ServicioUsuario servicioUsuario;
-    @Autowired
     private ServicioParametros servicioParametros;
-    @Autowired
     private AdministrarSolicitudesDAOLocal administrarSolicitudesDAOLocal;
-    private static Logger verlog = LoggerFactory.getLogger(AdministrarReciboDAO.class);
 
     public DataSource getDsComercial() {
         return dsComercial;
@@ -236,7 +233,20 @@ public class AdministrarReciboDAO implements AdministrarReciboDAOLocal {
     public TbReciboFacturacion buscarReciboFacturacion(Session s, String serie, String codigo, String verificacion) throws RuntimeException {
         TbReciboFacturacion tbReciboFacturacion = null;
         try {
-            tbReciboFacturacion = (TbReciboFacturacion) s.createCriteria(TbReciboFacturacion.class).add(Expression.eq("reccolSerie", serie)).add(Expression.eq("reccolCodigo", codigo)).add(Expression.eq("reccolVerificacion", verificacion)).setMaxResults(1).uniqueResult();
+        	
+        	String hql = """
+    			FROM TbReciboFacturacion r 
+    			WHERE r.reccolSerie = :reccolSerie 
+    			AND r.reccolCodigo = :reccolCodigo 
+    			AND r.reccolVerificacion = :reccolVerificacion""";
+        	
+        	tbReciboFacturacion = (TbReciboFacturacion) s.createQuery(hql, TbReciboFacturacion.class)
+    			.setParameter("reccolSerie", serie)
+    			.setParameter("reccolCodigo", codigo)
+    			.setParameter("reccolVerificacion", verificacion)
+    			.setMaxResults(1)
+    			.uniqueResult();
+            
         } catch (RuntimeException e) {
             throw e;
         }
@@ -247,7 +257,12 @@ public class AdministrarReciboDAO implements AdministrarReciboDAOLocal {
     public TbReciboFacturacion buscarReciboFacturacion(Session s, long idRecFac) throws RuntimeException {
         TbReciboFacturacion tbReciboFacturacion = null;
         try {
-            tbReciboFacturacion = (TbReciboFacturacion) s.createCriteria(TbReciboFacturacion.class).add(Expression.eq("idCorrRecfac", idRecFac)).uniqueResult();
+        	
+        	String hql = "FROM TbReciboFacturacion r WHERE r.idCorrRecfac = :idCorrRecfac";
+        	
+        	tbReciboFacturacion = (TbReciboFacturacion) s.createQuery(hql, TbReciboFacturacion.class)
+    			.setParameter("idCorrRecfac", idRecFac)
+    			.uniqueResult();
         } catch (RuntimeException e) {
             throw e;
         }
@@ -258,7 +273,22 @@ public class AdministrarReciboDAO implements AdministrarReciboDAOLocal {
     public TbReciboFacturacion buscarReciboFacturacionConDetalle(Session s, String serie, String codigo, String verificacion) throws RuntimeException {
         TbReciboFacturacion tbReciboFacturacion = null;
         try {
-            tbReciboFacturacion = (TbReciboFacturacion) s.createCriteria(TbReciboFacturacion.class).setFetchMode("tbReciboFacturacionCargosCollection", FetchMode.JOIN).add(Expression.eq("reccolSerie", serie)).add(Expression.eq("reccolCodigo", codigo)).add(Expression.eq("reccolVerificacion", verificacion)).setMaxResults(1).uniqueResult();
+            
+        	String hql = """
+        		FROM TbReciboFacturacion r 
+				WHERE r.reccolSerie = :reccolSerie 
+				INNER JOIN FETCH r.tbReciboFacturacionCargosCollection 
+				WHERE r.reccolSerie = :reccolSerie
+				AND r.reccolCodigo = :reccolCodigo 
+				AND r.reccolVerificacion = :reccolVerificacion""";
+        	
+        	tbReciboFacturacion = (TbReciboFacturacion) s.createQuery(hql, TbReciboFacturacion.class)
+        		.setParameter("reccolSerie", serie)
+        		.setParameter("reccolCodigo", codigo)
+        		.setParameter("reccolVerificacion", verificacion)
+        		.setMaxResults(1)
+        		.uniqueResult();
+        
         } catch (RuntimeException e) {
             throw e;
         }
@@ -269,7 +299,10 @@ public class AdministrarReciboDAO implements AdministrarReciboDAOLocal {
     public String getSiguienteCodNota(Session s, TbNota tbNotaGenerar) throws HibernateException {
         String siguiente = "1";
         try {
-            Query query = s.createQuery("FROM TbNota o WHERE o.notaSerie = ? ORDER BY o.notaCodigo DESC").setString(0, tbNotaGenerar.getNotaSerie()).setMaxResults(1);
+            Query query = s.createQuery("FROM TbNota o WHERE o.notaSerie = ? ORDER BY o.notaCodigo DESC")
+        		.setParameter(0, tbNotaGenerar.getNotaSerie())
+        		.setMaxResults(1);
+            
             if (query.uniqueResult() != null) {                
                 TbNota tbNota = (TbNota) query.uniqueResult();
                 if (tbNota != null) {
@@ -294,7 +327,10 @@ public class AdministrarReciboDAO implements AdministrarReciboDAOLocal {
     public String getSiguienteCodNotaDevolucion(Session s) throws HibernateException {
         String siguiente = "1";
         try {            
-            Query query = s.createQuery("FROM TbNota n WHERE n.notaSerie = ? ORDER BY n.notaCodigo DESC").setString(0, servicioParametros.getSerie_nota_devolucion()).setMaxResults(1);
+            Query query = s.createQuery("FROM TbNota n WHERE n.notaSerie = ? ORDER BY n.notaCodigo DESC")
+            		.setParameter(0, servicioParametros.getSerie_nota_devolucion())
+            		.setMaxResults(1);
+            
             if (query.uniqueResult() != null) {                
                 TbNota tbNota = (TbNota) query.uniqueResult();
                 if (tbNota != null) {                    
@@ -319,7 +355,7 @@ public class AdministrarReciboDAO implements AdministrarReciboDAOLocal {
     public String getSiguienteCodNotaPago(Session s) throws HibernateException {
         String siguiente = "1";
         try {
-            Query query = s.createSQLQuery("select nextval('nota_pago_correlativo') as correlativo").setMaxResults(1);
+            Query query = s.createNativeQuery("select nextval('nota_pago_correlativo') as correlativo").setMaxResults(1);
             Object rptaSQL = query.uniqueResult();
             if (rptaSQL != null) {
                 Long tbNota = Long.parseLong(rptaSQL.toString());
@@ -341,9 +377,13 @@ public class AdministrarReciboDAO implements AdministrarReciboDAOLocal {
         Long numInscripcion = tbNota.getNumInscripcion();
         if (numInscripcion == null) return; // SI NO TIENE SUMINISTRO NO GENERA COMPORTAMIENTO COMERCIAL 
 
-        TbCuentaCorrienteDetalle corrienteDetalle_actual = (TbCuentaCorrienteDetalle) s.createQuery("from TbCuentaCorrienteDetalle as o where o.tbCuentaCorriente.numInscripcion=? order by o.idCorrTbCuentaCorrienteDetalle desc limit 1").setLong(0, numInscripcion).setMaxResults(1).uniqueResult();
+        TbCuentaCorrienteDetalle corrienteDetalle_actual = (TbCuentaCorrienteDetalle) s.createSelectionQuery("from TbCuentaCorrienteDetalle as o where o.tbCuentaCorriente.numInscripcion=? order by o.idCorrTbCuentaCorrienteDetalle desc limit 1")
+    		.setParameter(0, numInscripcion)
+    		.setMaxResults(1)
+    		.uniqueResult();
+        
         BigDecimal montoSaldoCtaCte = BigDecimal.ZERO;
-        if (corrienteDetalle_actual != null) montoSaldoCtaCte = corrienteDetalle_actual.getMontoSaldo();        
+        if (corrienteDetalle_actual != null) montoSaldoCtaCte = corrienteDetalle_actual.getMontoSaldo();
 
         TbCuentaCorrienteDetalle corrienteDetalle_nota = new TbCuentaCorrienteDetalle();
         corrienteDetalle_nota.setFecha(now);
@@ -387,7 +427,7 @@ public class AdministrarReciboDAO implements AdministrarReciboDAOLocal {
         corrienteDetalle_nota.setTbReciboColateral(null);
         corrienteDetalle_nota.setTbReciboFacturacion(null);
 
-        s.save(corrienteDetalle_nota);
+        s.persist(corrienteDetalle_nota);
         verlog.debug("salio");
     }
 
@@ -411,7 +451,7 @@ public class AdministrarReciboDAO implements AdministrarReciboDAOLocal {
             }            
             s.persist(tbNota);
             s.flush();
-            s.update(tbReciboFacturacion);
+            s.merge(tbReciboFacturacion);
             s.flush();            
             
             Parametro idTipoNotaT = Parametro.getTipoNota(tbNota.getIdTipoNota());
@@ -439,7 +479,7 @@ public class AdministrarReciboDAO implements AdministrarReciboDAOLocal {
                 tbNotaDevolucion.setIdTipoNota(Parametro.idFormaDevolucionPago_CHEQUE.getInteger().equals(tbNota.getIdFormaDevolucionT()) ? Parametro.IdTipoNotaT_DEVOLUCION_CHEQUE.getShort() : (Parametro.idFormaDevolucionPago_COMPENSACION.getInteger().equals(tbNota.getIdFormaDevolucionT()) ? Parametro.IdTipoNotaT_DEVOLUCION_COMPENSACON.getShort(): null));
                 tbNotaDevolucion.setTbNotaDetalleCargosCollection(null);                
                 //s.persist(tbNotaDevolucion);
-                s.save(tbNotaDevolucion);
+                s.persist(tbNotaDevolucion);
                 s.flush();                
                 List<TbNotaDetalleCargos> tbNotaDetalleCargosNotaDevolucion = new ArrayList<TbNotaDetalleCargos>();
                 //Parametro idTipoNotaTDevolucion = Parametro.getTipoNota(tbNota.getIdTipoNota());
@@ -451,11 +491,16 @@ public class AdministrarReciboDAO implements AdministrarReciboDAOLocal {
                     TbNotaDetalleCargos tbNotaDevolucionDetalleCargos = (TbNotaDetalleCargos) tbNotaDetalleCargos.clone();                    
                     tbNotaDevolucionDetalleCargos.setTbNota(tbNotaDevolucion);
                     tbNotaDetalleCargosNotaDevolucion.add(tbNotaDetalleCargos);
-                    s.save(tbNotaDevolucionDetalleCargos);
+                    s.persist(tbNotaDevolucionDetalleCargos);
                     s.flush();
                 }                
                 tbNotaDevolucion.setTbNotaDetalleCargosCollection(tbNotaDetalleCargosNotaDevolucion);
-                TbConceptos tbConceptos = (TbConceptos) s.get(TbConceptos.class, Long.valueOf(s.createSQLQuery("select * from f_get_num_concepto_por_solicitud(?);").setLong(0, tbNota.getNumSolicitud()).uniqueResult().toString()));
+                TbConceptos tbConceptos = (TbConceptos) s.get(
+            		TbConceptos.class, Long.valueOf(s.createNativeQuery("select * from f_get_num_concepto_por_solicitud(?);")
+        				.setParameter(0, tbNota.getNumSolicitud())
+        				.uniqueResult()
+        				.toString()));
+                
                 System.out.println("VERIFICA CONCEPTO RF 2");
                 verificarConceptoTieneAsientoContableEnMomento(s, momentoNotaDevolucion, tbConceptos);
                 tbNota.setIdCorrTbNotaDevolucion(tbNotaDevolucion.getIdCorrTbNota());
@@ -491,13 +536,11 @@ public class AdministrarReciboDAO implements AdministrarReciboDAOLocal {
             }
             s.persist(tbNota);
             s.flush();
-            s.update(tbReciboColateral);
+            s.merge(tbReciboColateral);
             s.flush();
             Parametro idTipoNotaT = Parametro.getTipoNota(tbNota.getIdTipoNota());
             Parametro momentoNota = idTipoNotaT.equals(Parametro.IdTipoNotaT_CREDITO) ? Parametro.idMomento_NC_ASIENTOS_CONTABLES : (idTipoNotaT.equals(Parametro.IdTipoNotaT_DEBITO) ? Parametro.idMomento_ND_ASIENTOS_CONTABLES : null);
             for (TbNotaDetalleCargos tbNotaDetalleCargos : tbNotaDetalleCargosCollection) {
-                // Boolean conceptoTieneAsiento = (Boolean) s.createSQLQuery("select * from sp_fa_verificar_conceptos_tiene_asiento_interface_by_momento(?,?);").setInteger(0, momentoNota.getInt()).setInteger(1, Integer.parseInt(tbNotaDetalleCargos.getTbConceptos().getIdConcepto().toString())).uniqueResult();
-                // if (Boolean.FALSE.equals(conceptoTieneAsiento)) throw new ExceptionComercial("CONCEPTO " + tbNotaDetalleCargos.getTbConceptos().getIdConcepto() + " NO TIENE ASIENTO CONTABLE EN EL MOMENTO DE " + momentoNota.getDescripcion());                        
                 verificarConceptoTieneAsientoContableEnMomento(s, momentoNota, tbNotaDetalleCargos.getTbConceptos());
                 tbNotaDetalleCargos.setTbNota(tbNota);
                 s.persist(tbNotaDetalleCargos);
@@ -516,23 +559,27 @@ public class AdministrarReciboDAO implements AdministrarReciboDAOLocal {
                 tbNotaDevolucion.setNotaCodigo(getSiguienteCodNotaDevolucion(s));
                 tbNotaDevolucion.setIdTipoNota(Parametro.idFormaDevolucionPago_CHEQUE.getInteger().equals(tbNota.getIdFormaDevolucionT()) ? Parametro.IdTipoNotaT_DEVOLUCION_CHEQUE.getShort() : (Parametro.idFormaDevolucionPago_COMPENSACION.getInteger().equals(tbNota.getIdFormaDevolucionT()) ? Parametro.IdTipoNotaT_DEVOLUCION_COMPENSACON.getShort(): null));
                 tbNotaDevolucion.setTbNotaDetalleCargosCollection(null);                
-                s.save(tbNotaDevolucion);
+                s.persist(tbNotaDevolucion);
                 s.flush();
                 List<TbNotaDetalleCargos> tbNotaDetalleCargosNotaDevolucion = new ArrayList<TbNotaDetalleCargos>();
                 Parametro idTipoNotaTDevolucion = Parametro.getTipoNota(Parametro.idFormaDevolucionPago_CHEQUE.getInteger().equals(tbNota.getIdFormaDevolucionT()) ? Parametro.IdTipoNotaT_DEVOLUCION_CHEQUE.getShort() : (Parametro.idFormaDevolucionPago_COMPENSACION.getInteger().equals(tbNota.getIdFormaDevolucionT()) ? Parametro.IdTipoNotaT_DEVOLUCION_COMPENSACON.getShort(): null));
-                Parametro momentoNotaDevolucion = idTipoNotaTDevolucion.equals(Parametro.IdTipoNotaT_DEVOLUCION_CHEQUE) ? Parametro.idMomento_NOTA_DEVOLUCION_CHEQUE : (idTipoNotaTDevolucion.equals(Parametro.IdTipoNotaT_DEVOLUCION_COMPENSACON) ? Parametro.idMomento_NOTA_DEVOLUCION_COMPENSACION : null);                
+                Parametro momentoNotaDevolucion = idTipoNotaTDevolucion.equals(Parametro.IdTipoNotaT_DEVOLUCION_CHEQUE) ? Parametro.idMomento_NOTA_DEVOLUCION_CHEQUE : (idTipoNotaTDevolucion.equals(Parametro.IdTipoNotaT_DEVOLUCION_COMPENSACON) ? Parametro.idMomento_NOTA_DEVOLUCION_COMPENSACION : null);
                 for (TbNotaDetalleCargos tbNotaDetalleCargos : tbNotaDetalleCargosCollection) {                                        
                     System.out.println("VERIFICA CONCEPTO RC 1");
                     verificarConceptoTieneAsientoContableEnMomento(s, momentoNotaDevolucion, tbNotaDetalleCargos.getTbConceptos());
                     TbNotaDetalleCargos tbNotaDevolucionDetalleCargos = (TbNotaDetalleCargos) tbNotaDetalleCargos.clone();
                     tbNotaDevolucionDetalleCargos.setTbNota(tbNotaDevolucion);
                     tbNotaDetalleCargosNotaDevolucion.add(tbNotaDetalleCargos);                    
-                    s.save(tbNotaDevolucionDetalleCargos);
+                    s.persist(tbNotaDevolucionDetalleCargos);
                     s.flush();
                 }
                 System.out.println("VERIFICA CONCEPTO RC 2");
                 tbNotaDevolucion.setTbNotaDetalleCargosCollection(tbNotaDetalleCargosNotaDevolucion);                
-                TbConceptos tbConceptos = (TbConceptos) s.get(TbConceptos.class, Long.valueOf(s.createSQLQuery("select * from f_get_num_concepto_por_solicitud(?);").setLong(0, tbNota.getNumSolicitud()).uniqueResult().toString()));                
+                TbConceptos tbConceptos = (TbConceptos) s.get(TbConceptos.class, Long.valueOf(
+            		s.createNativeQuery("select * from f_get_num_concepto_por_solicitud(?);")
+            		.setParameter(0, tbNota.getNumSolicitud())
+            		.uniqueResult()
+            		.toString()));                
                 verificarConceptoTieneAsientoContableEnMomento(s, momentoNotaDevolucion, tbConceptos);
                 tbNota.setIdCorrTbNotaDevolucion(tbNotaDevolucion.getIdCorrTbNota());
                 tbNotaDevolucion.setIdConceptoDevolucion(tbConceptos.getIdConcepto());
@@ -540,7 +587,6 @@ public class AdministrarReciboDAO implements AdministrarReciboDAOLocal {
                 registrarAsientoContableNota(s, tbNotaDevolucion);
                 derivarSolicitudDevolucionPagoATesoreria(s, tbNotaDevolucion, now);
                 registrarComportamientoComercialEmitirNota(s, tbNotaDevolucion, Parametro.idFormaDevolucionPago_CHEQUE.getInteger().equals(tbNota.getIdFormaDevolucionT()) ? Parametro.IdAnexo_EMITIR_NOTA_DEVOLUCION_CHEQUE : (Parametro.idFormaDevolucionPago_COMPENSACION.getInteger().equals(tbNota.getIdFormaDevolucionT()) ? Parametro.IdAnexo_EMITIR_NOTA_DEVOLUCION_COMPENSACION: null), now);                
-                //if(true) throw new ExceptionComercial("FINALIZACION FORZADA RC");
             }
             transaccion.commit();
             s.clear();
@@ -553,7 +599,10 @@ public class AdministrarReciboDAO implements AdministrarReciboDAOLocal {
     public void verificarConceptoTieneAsientoContableEnMomento(Session s, Parametro momento, TbConceptos tbConceptos){
         System.out.println("momento: " + momento.getInt() + " - " + momento.getDescripcion());
         System.out.println("TbConceptos: " + tbConceptos.getIdConcepto().toString());
-        Boolean conceptoTieneAsiento = (Boolean) s.createSQLQuery("select * from sp_fa_verificar_conceptos_tiene_asiento_interface_by_momento(?,?);").setInteger(0, momento.getInt()).setInteger(1, Integer.parseInt(tbConceptos.getIdConcepto().toString())).uniqueResult();
+        Boolean conceptoTieneAsiento = (Boolean) s.createNativeQuery("select * from sp_fa_verificar_conceptos_tiene_asiento_interface_by_momento(?,?);")
+    		.setParameter(0, momento.getInt())
+    		.setParameter(1, Integer.parseInt(tbConceptos.getIdConcepto().toString()))
+    		.uniqueResult();
         if (Boolean.FALSE.equals(conceptoTieneAsiento)) throw new ExceptionComercial("CONCEPTO " + tbConceptos.getDescripcion() + " (" + tbConceptos.getIdConcepto() + ")" + " NO TIENE ASIENTO CONTABLE EN EL MOMENTO DE " + momento.getDescripcion() + " (" + momento.getVal() + ")");
     }
 
@@ -950,14 +999,19 @@ public class AdministrarReciboDAO implements AdministrarReciboDAOLocal {
     public List<TO_RecibosSaldoAFavor> buscarRecibosCobroSaldoAFavor(Session s, int anio, int mes, int id_provincia, int id_distrito, int id_ciclo) {
         verlog.debug("Buscando recibos con Saldo Pendiente");
         List<TO_RecibosSaldoAFavor> torsafs = new ArrayList<TO_RecibosSaldoAFavor>(1);
-        Query query = s.createSQLQuery("SELECT s.num_inscripcion AS numInscripcion,rf.id_corr_recfac AS corrRecFac,"
+        Query query = s.createNativeQuery("SELECT s.num_inscripcion AS numInscripcion,rf.id_corr_recfac AS corrRecFac,"
                 + " s.saldo_pendiente AS saldoPendiente,rf.monto_pendiente AS montoRecibo"
                 + " FROM tb_suministro AS s "
                 + " INNER JOIN tb_recibo_facturacion AS rf  ON s.num_inscripcion=rf.num_inscripcion"
                 + " WHERE s.id_provincia =? AND s.id_distrito=? AND s.id_ciclo= ? "
                 + " AND s.saldo_pendiente>0 AND rf.anio_facturacion = ?  AND rf.mes_facturacion = ? AND rf.id_estado_recibo_t='1'");
-        query.setInteger(0, id_provincia).setInteger(1, id_distrito).setInteger(2, id_ciclo).setInteger(3, anio).setInteger(4, mes);
+        query.setParameter(0, id_provincia)
+        	.setParameter(1, id_distrito)
+        	.setParameter(2, id_ciclo)
+        	.setParameter(3, anio)
+        	.setParameter(4, mes);
         query.setResultTransformer(Transformers.aliasToBean(TO_RecibosSaldoAFavor.class));
+        
         if (query.list() != null) {
             torsafs = query.list();
         }
@@ -966,25 +1020,25 @@ public class AdministrarReciboDAO implements AdministrarReciboDAOLocal {
 
     @Override
     public int buscarCantidadSuministros_a_Facturar(Session s, int anio, int mes, int id_provincia, int id_distrito, int id_ciclo) throws Exception {
-        int cantidad = Integer.parseInt(s.createSQLQuery("SELECT count(*) from( select s.num_inscripcion "
+        int cantidad = Integer.parseInt(s.createNativeQuery("SELECT count(*) from( select s.num_inscripcion "
                 + " FROM  tb_historico_consumos as hc "
                 + " inner join tb_suministro as s "
                 + " on hc.num_inscripcion=s.num_inscripcion"
                 + " and hc.id_periodo_anio=? and hc.id_periodo_mes=? "
                 + " and s.id_provincia=? and s.id_distrito=? and s.id_ciclo=?"
                 + " group by s.num_inscripcion ) as t")
-                .setInteger(0, anio)
-                .setInteger(1, mes)
-                .setInteger(2, id_provincia)
-                .setInteger(3, id_distrito)
-                .setInteger(4, id_ciclo)
+                .setParameter(0, anio)
+                .setParameter(1, mes)
+                .setParameter(2, id_provincia)
+                .setParameter(3, id_distrito)
+                .setParameter(4, id_ciclo)
                 .uniqueResult().toString());
         return cantidad;
     }
 
     @Override
     public void actualizarPeriodoEstadoDistrito(Session s, TbPeriodoEstadoDistrito estadoDistrito) {
-        s.update(estadoDistrito);
+        s.merge(estadoDistrito);
         s.flush();
         s.clear();
     }
@@ -1085,9 +1139,10 @@ public class AdministrarReciboDAO implements AdministrarReciboDAOLocal {
     @Override
     public List<fa_TableBeanBinding_Importes_PreFacturacion> buscarImportesPreFacturacion(Session s, int anio, int mes, Long num_inscripcion) {
         List<fa_TableBeanBinding_Importes_PreFacturacion> lista = null;
-        lista = s.getNamedQuery("fa_TableBeanBinding_Importes_PreFacturacion.getImportesPrefacturar").setInteger(0, anio)
-                .setInteger(1, mes)
-                .setLong(2, num_inscripcion)
+        lista = s.createNamedQuery("fa_TableBeanBinding_Importes_PreFacturacion.getImportesPrefacturar")
+        		.setParameter(0, anio)
+                .setParameter(1, mes)
+                .setParameter(2, num_inscripcion)
                 .list();
         return lista;
     }
@@ -1095,13 +1150,13 @@ public class AdministrarReciboDAO implements AdministrarReciboDAOLocal {
     @Override
     public List<fa_TableBeanBinding_Recibo_Facturacion_Flag> buscarReciboFacturacionFlag(Session s, int anio, int mes, int id_provincia, int id_distrito, int id_ciclo) {
         List<fa_TableBeanBinding_Recibo_Facturacion_Flag> lista = null;
-        lista = s.getNamedQuery("fa_TableBeanBinding_Recibo_Facturacion.getReciboFacturacionFlag2").
-                setInteger(0, anio).
-                setInteger(1, mes).
-                setInteger(2, id_provincia).
-                setInteger(3, id_distrito).
-                setInteger(4, id_ciclo).
-                list();
+        lista = s.createNamedQuery("fa_TableBeanBinding_Recibo_Facturacion.getReciboFacturacionFlag2")
+        		.setParameter(0, anio)
+        		.setParameter(1, mes)
+        		.setParameter(2, id_provincia)
+        		.setParameter(3, id_distrito)
+        		.setParameter(4, id_ciclo)
+                .list();
         return lista;
     }
 
@@ -1109,14 +1164,12 @@ public class AdministrarReciboDAO implements AdministrarReciboDAOLocal {
     public List<TbReciboFacturacionCargos> buscarReciboFacturacionCargos(Session s, Long id_corr_recfac) throws RuntimeException {
         List<TbReciboFacturacionCargos> lista = null;
         try {
-//            lista=s.createSQLQuery("select * from sp_me_getemisionrecibosfacturaciondetallecompleto(?)").setLong(0,id_corr_recfac).
-//                    setResultTransformer(Transformers.aliasToBean(TbReciboFacturacionCargos.class))
-//                    .list();
-            Criteria criteria = s.createCriteria(TbReciboFacturacionCargos.class).
-                    add(Expression.eq("tbReciboFacturacion.idCorrRecfac", id_corr_recfac));
-            //add(Expression.eq("tbDistrito.tbDistritoPK.idDistrito", idDistrito));
-            lista = criteria.list();
-
+        	
+        	String hql = "FROM TbReciboFacturacionCargos WHERE tbReciboFacturacion.idCorrRecfac = :idCorrRecfac";
+        	
+        	lista = s.createQuery(hql, TbReciboFacturacionCargos.class)
+    			.setParameter("idCorrRecfac", id_corr_recfac)
+    			.list();
         } catch (RuntimeException e) {
             throw e;
         }
@@ -1250,13 +1303,13 @@ public class AdministrarReciboDAO implements AdministrarReciboDAOLocal {
     @Override
     public List<fac_TableBeanBinding_Baja_Recibo_Facturacion> BajarReciboFacturacion(Session s, int anio, int mes, int id_provincia, int id_distrito, int id_ciclo, int idSector) {
         List<fac_TableBeanBinding_Baja_Recibo_Facturacion> lista = null;
-        lista = s.getNamedQuery("fac_TableBeanBinding_Baja_Recibo_Facturacion.bajarRecibos").
-                setInteger(0, anio).
-                setInteger(1, mes).
-                setInteger(2, id_provincia).
-                setInteger(3, id_distrito).
-                setInteger(4, id_ciclo).
-                setInteger(5, idSector).
+        lista = s.createNamedQuery("fac_TableBeanBinding_Baja_Recibo_Facturacion.bajarRecibos").
+                setParameter(0, anio).
+                setParameter(1, mes).
+                setParameter(2, id_provincia).
+                setParameter(3, id_distrito).
+                setParameter(4, id_ciclo).
+                setParameter(5, idSector).
                 list();
         return lista;
     }
@@ -1264,10 +1317,10 @@ public class AdministrarReciboDAO implements AdministrarReciboDAOLocal {
     @Override
     public List<fac_TableBeanBinding_Baja_Recibo_Facturacion> BajarReciboFacturacionPeriodoSuministros(Session s, int anio, int mes, String suministros) {
         List<fac_TableBeanBinding_Baja_Recibo_Facturacion> lista = null;
-        lista = s.getNamedQuery("fac_TableBeanBinding_Baja_Recibo_Facturacion.bajarRecibosPeriodoSuministro").
-                setInteger(0, anio).
-                setInteger(1, mes).
-                setString(2, suministros).
+        lista = s.createNamedQuery("fac_TableBeanBinding_Baja_Recibo_Facturacion.bajarRecibosPeriodoSuministro").
+                setParameter(0, anio).
+                setParameter(1, mes).
+                setParameter(2, suministros).
                 list();
         return lista;
     }
@@ -1275,15 +1328,15 @@ public class AdministrarReciboDAO implements AdministrarReciboDAOLocal {
     @Override
     public List<fac_TableBeanBinding_Baja_Recibo_Facturacion_Cargos> BajarReciboFacturacionCargosPaginado(Session s, int anio, int mes, int id_provincia, int id_distrito, int id_ciclo, int idSector, long offset, int limit) {
         List<fac_TableBeanBinding_Baja_Recibo_Facturacion_Cargos> lista = null;
-        lista = s.getNamedQuery("fac_TableBeanBinding_Baja_Recibo_Facturacion_Cargos.bajarCargos").
-                setInteger(0, anio).
-                setInteger(1, mes).
-                setInteger(2, id_provincia).
-                setInteger(3, id_distrito).
-                setInteger(4, id_ciclo).
-                setInteger(5, idSector).
-                setLong(6, offset).
-                setInteger(7, limit).
+        lista = s.createNamedQuery("fac_TableBeanBinding_Baja_Recibo_Facturacion_Cargos.bajarCargos").
+        		setParameter(0, anio).
+                setParameter(1, mes).
+                setParameter(2, id_provincia).
+                setParameter(3, id_distrito).
+                setParameter(4, id_ciclo).
+                setParameter(5, idSector).
+                setParameter(6, offset).
+                setParameter(7, limit).
                 list();
         return lista;
     }
@@ -1291,13 +1344,13 @@ public class AdministrarReciboDAO implements AdministrarReciboDAOLocal {
     @Override
     public List<fac_TableBeanBinding_Baja_Recibo_Facturacion_Cargos> BajarReciboFacturacionCargosDirecto(Session s, int anio, int mes, int id_provincia, int id_distrito, int id_ciclo, int idSector) {
         List<fac_TableBeanBinding_Baja_Recibo_Facturacion_Cargos> lista = null;
-        lista = s.getNamedQuery("fac_TableBeanBinding_Baja_Recibo_Facturacion_Cargos.bajarCargosDirecto").
-                setInteger(0, anio).
-                setInteger(1, mes).
-                setInteger(2, id_provincia).
-                setInteger(3, id_distrito).
-                setInteger(4, id_ciclo).
-                setInteger(5, idSector).
+        lista = s.createNamedQuery("fac_TableBeanBinding_Baja_Recibo_Facturacion_Cargos.bajarCargosDirecto").
+        		setParameter(0, anio).
+                setParameter(1, mes).
+                setParameter(2, id_provincia).
+                setParameter(3, id_distrito).
+                setParameter(4, id_ciclo).
+                setParameter(5, idSector).
                 list();
         return lista;
     }
@@ -1305,25 +1358,25 @@ public class AdministrarReciboDAO implements AdministrarReciboDAOLocal {
     @Override
     public List<fac_TableBeanBinding_Baja_Recibo_Facturacion_Cargos> BajarReciboFacturacionCargosPeriodoSuministrosPaginado(Session s, int anio, int mes, String suministros, long offset, int limit) {
         List<fac_TableBeanBinding_Baja_Recibo_Facturacion_Cargos> lista = null;
-        lista = s.getNamedQuery("fac_TableBeanBinding_Baja_Recibo_Facturacion_Cargos.bajarCargosPeriodoSuministro").
-                setInteger(0, anio).
-                setInteger(1, mes).
-                setString(2, suministros).
-                setLong(3, offset).
-                setInteger(4, limit).
+        lista = s.createNamedQuery("fac_TableBeanBinding_Baja_Recibo_Facturacion_Cargos.bajarCargosPeriodoSuministro").
+        		setParameter(0, anio).
+        		setParameter(1, mes).
+        		setParameter(2, suministros).
+        		setParameter(3, offset).
+        		setParameter(4, limit).
                 list();
         return lista;
     }
 
     @Override
     public Long BajarReciboFacturacionCargosCountPaginado(Session s, int anio, int mes, int id_provincia, int id_distrito, int id_ciclo, int idSector) {
-        Long cantidadCargos = Long.parseLong(s.createSQLQuery("select *  from a_cmop_cantidad_recibos_cargos_sector(?,?,?,?,?,?)").
-                setInteger(0, anio).
-                setInteger(1, mes).
-                setInteger(2, id_provincia).
-                setInteger(3, id_distrito).
-                setInteger(4, id_ciclo).
-                setInteger(5, idSector).
+        Long cantidadCargos = Long.parseLong(s.createNativeQuery("select *  from a_cmop_cantidad_recibos_cargos_sector(?,?,?,?,?,?)").
+        		setParameter(0, anio).
+        		setParameter(1, mes).
+        		setParameter(2, id_provincia).
+        		setParameter(3, id_distrito).
+        		setParameter(4, id_ciclo).
+        		setParameter(5, idSector).
                 uniqueResult()
                 .toString());
         return cantidadCargos;
@@ -1331,25 +1384,25 @@ public class AdministrarReciboDAO implements AdministrarReciboDAOLocal {
 
     @Override
     public Long BajarReciboFacturacionCargosPeriodoSuministrosCountPaginado(Session s, int anio, int mes, String suministros) {
-        fac_TableBeanBinding_Baja_Recibo_ContadorCargos rpta = (fac_TableBeanBinding_Baja_Recibo_ContadorCargos) s.getNamedQuery("fac_TableBeanBinding_Baja_Recibo_Facturacion_Cargos_Contador.ContarCargosPeriodoSuministro").
-                setInteger(0, anio).
-                setInteger(1, mes).
-                setString(2, suministros).uniqueResult();
+        fac_TableBeanBinding_Baja_Recibo_ContadorCargos rpta = (fac_TableBeanBinding_Baja_Recibo_ContadorCargos) s.createNamedQuery("fac_TableBeanBinding_Baja_Recibo_Facturacion_Cargos_Contador.ContarCargosPeriodoSuministro").
+        		setParameter(0, anio).
+        		setParameter(1, mes).
+        		setParameter(2, suministros).uniqueResult();
         return rpta.getContador().longValue();
     }
 
     @Override
     public List<fac_TableBeanBinding_Baja_Recibos_Datos1> BajarReciboDatos1(Session s, int anio, int mes, int id_provincia, int id_distrito, int id_ciclo, int idSector, long offset, int limit) {
         List<fac_TableBeanBinding_Baja_Recibos_Datos1> lista = null;
-        lista = s.getNamedQuery("fac_TableBeanBinding_Baja_Recibos_Datos1.bajarDatos").
-                setInteger(0, anio).
-                setInteger(1, mes).
-                setInteger(2, id_provincia).
-                setInteger(3, id_distrito).
-                setInteger(4, id_ciclo).
-                setInteger(5, idSector).
-                setLong(6, offset).
-                setInteger(7, limit).
+        lista = s.createNamedQuery("fac_TableBeanBinding_Baja_Recibos_Datos1.bajarDatos").
+                setParameter(0, anio).
+                setParameter(1, mes).
+                setParameter(2, id_provincia).
+                setParameter(3, id_distrito).
+                setParameter(4, id_ciclo).
+                setParameter(5, idSector).
+                setParameter(6, offset).
+                setParameter(7, limit).
                 list();
         return lista;
     }
@@ -1357,13 +1410,13 @@ public class AdministrarReciboDAO implements AdministrarReciboDAOLocal {
     @Override
     public List<fac_TableBeanBinding_Baja_Recibos_Datos1> BajarReciboDatos1Directo(Session s, int anio, int mes, int id_provincia, int id_distrito, int id_ciclo, int idSector) {
         List<fac_TableBeanBinding_Baja_Recibos_Datos1> lista = null;
-        lista = s.getNamedQuery("fac_TableBeanBinding_Baja_Recibos_Datos1.bajarDatosDirecto").
-                setInteger(0, anio).
-                setInteger(1, mes).
-                setInteger(2, id_provincia).
-                setInteger(3, id_distrito).
-                setInteger(4, id_ciclo).
-                setInteger(5, idSector).
+        lista = s.createNamedQuery("fac_TableBeanBinding_Baja_Recibos_Datos1.bajarDatosDirecto").
+                setParameter(0, anio).
+                setParameter(1, mes).
+                setParameter(2, id_provincia).
+                setParameter(3, id_distrito).
+                setParameter(4, id_ciclo).
+                setParameter(5, idSector).
                 list();
         return lista;
     }
@@ -1371,12 +1424,12 @@ public class AdministrarReciboDAO implements AdministrarReciboDAOLocal {
     @Override
     public List<fac_TableBeanBinding_Baja_Recibos_Datos1> BajarReciboPeriodoSuministrosDatos1(Session s, int anio, int mes, String suministros, long offset, int limit) {
         List<fac_TableBeanBinding_Baja_Recibos_Datos1> lista = null;
-        lista = s.getNamedQuery("fac_TableBeanBinding_Baja_Recibos_Datos1.bajarDatosPeriodoSuministro").
-                setInteger(0, anio).
-                setInteger(1, mes).
-                setString(2, suministros).
-                setLong(3, offset).
-                setInteger(4, limit).
+        lista = s.createNamedQuery("fac_TableBeanBinding_Baja_Recibos_Datos1.bajarDatosPeriodoSuministro").
+                setParameter(0, anio).
+                setParameter(1, mes).
+                setParameter(2, suministros).
+                setParameter(3, offset).
+                setParameter(4, limit).
                 list();
         return lista;
     }
@@ -1384,15 +1437,15 @@ public class AdministrarReciboDAO implements AdministrarReciboDAOLocal {
     @Override
     public List<pojo.fac_TableBeanBinding_Baja_Recibos_Datos2> BajarReciboDatos2(Session s, int anio, int mes, int id_provincia, int id_distrito, int id_ciclo, int idSector, long offset, int limit) {
         List<fac_TableBeanBinding_Baja_Recibos_Datos2> lista = null;
-        lista = s.getNamedQuery("fac_TableBeanBinding_Baja_Recibos_Datos2.bajarDatos").
-                setInteger(0, anio).
-                setInteger(1, mes).
-                setInteger(2, id_provincia).
-                setInteger(3, id_distrito).
-                setInteger(4, id_ciclo).
-                setInteger(5, idSector).
-                setLong(6, offset).
-                setInteger(7, limit).
+        lista = s.createNamedQuery("fac_TableBeanBinding_Baja_Recibos_Datos2.bajarDatos").
+                setParameter(0, anio).
+                setParameter(1, mes).
+                setParameter(2, id_provincia).
+                setParameter(3, id_distrito).
+                setParameter(4, id_ciclo).
+                setParameter(5, idSector).
+                setParameter(6, offset).
+                setParameter(7, limit).
                 list();
         return lista;
     }
@@ -1400,13 +1453,13 @@ public class AdministrarReciboDAO implements AdministrarReciboDAOLocal {
     @Override
     public List<pojo.fac_TableBeanBinding_Baja_Recibos_Datos2> BajarReciboDatos2Directo(Session s, int anio, int mes, int id_provincia, int id_distrito, int id_ciclo, int idSector) {
         List<fac_TableBeanBinding_Baja_Recibos_Datos2> lista = null;
-        lista = s.getNamedQuery("fac_TableBeanBinding_Baja_Recibos_Datos2.bajarDatosDirecto").
-                setInteger(0, anio).
-                setInteger(1, mes).
-                setInteger(2, id_provincia).
-                setInteger(3, id_distrito).
-                setInteger(4, id_ciclo).
-                setInteger(5, idSector).
+        lista = s.createNamedQuery("fac_TableBeanBinding_Baja_Recibos_Datos2.bajarDatosDirecto").
+                setParameter(0, anio).
+                setParameter(1, mes).
+                setParameter(2, id_provincia).
+                setParameter(3, id_distrito).
+                setParameter(4, id_ciclo).
+                setParameter(5, idSector).
                 list();
         return lista;
     }
@@ -1414,12 +1467,12 @@ public class AdministrarReciboDAO implements AdministrarReciboDAOLocal {
     @Override
     public List<pojo.fac_TableBeanBinding_Baja_Recibos_Datos2> BajarReciboPeriodoSuministrosDatos2(Session s, int anio, int mes, String suministros, long offset, int limit) {
         List<fac_TableBeanBinding_Baja_Recibos_Datos2> lista = null;
-        lista = s.getNamedQuery("fac_TableBeanBinding_Baja_Recibos_Datos2.bajarDatosPeriodoSuministro").
-                setInteger(0, anio).
-                setInteger(1, mes).
-                setString(2, suministros).
-                setLong(3, offset).
-                setInteger(4, limit).
+        lista = s.createNamedQuery("fac_TableBeanBinding_Baja_Recibos_Datos2.bajarDatosPeriodoSuministro").
+                setParameter(0, anio).
+                setParameter(1, mes).
+                setParameter(2, suministros).
+                setParameter(3, offset).
+                setParameter(4, limit).
                 list();
         return lista;
     }
@@ -1427,15 +1480,15 @@ public class AdministrarReciboDAO implements AdministrarReciboDAOLocal {
     @Override
     public List<pojo.fac_TableBeanBinding_Baja_Recibos_Datos3> BajarReciboDatos3(Session s, int anio, int mes, int id_provincia, int id_distrito, int id_ciclo, int idSector, long offset, int limit) {
         List<fac_TableBeanBinding_Baja_Recibos_Datos3> lista = null;
-        lista = s.getNamedQuery("fac_TableBeanBinding_Baja_Recibos_Datos3.bajarDatos").
-                setInteger(0, anio).
-                setInteger(1, mes).
-                setInteger(2, id_provincia).
-                setInteger(3, id_distrito).
-                setInteger(4, id_ciclo).
-                setInteger(5, idSector).
-                setLong(6, offset).
-                setInteger(7, limit).
+        lista = s.createNamedQuery("fac_TableBeanBinding_Baja_Recibos_Datos3.bajarDatos").
+                setParameter(0, anio).
+                setParameter(1, mes).
+                setParameter(2, id_provincia).
+                setParameter(3, id_distrito).
+                setParameter(4, id_ciclo).
+                setParameter(5, idSector).
+                setParameter(6, offset).
+                setParameter(7, limit).
                 list();
         return lista;
     }
@@ -1443,13 +1496,13 @@ public class AdministrarReciboDAO implements AdministrarReciboDAOLocal {
     @Override
     public List<pojo.fac_TableBeanBinding_Baja_Recibos_Datos3> BajarReciboDatos3Directo(Session s, int anio, int mes, int id_provincia, int id_distrito, int id_ciclo, int idSector) {
         List<fac_TableBeanBinding_Baja_Recibos_Datos3> lista = null;
-        lista = s.getNamedQuery("fac_TableBeanBinding_Baja_Recibos_Datos3.bajarDatosDirecto").
-                setInteger(0, anio).
-                setInteger(1, mes).
-                setInteger(2, id_provincia).
-                setInteger(3, id_distrito).
-                setInteger(4, id_ciclo).
-                setInteger(5, idSector).
+        lista = s.createNamedQuery("fac_TableBeanBinding_Baja_Recibos_Datos3.bajarDatosDirecto").
+                setParameter(0, anio).
+                setParameter(1, mes).
+                setParameter(2, id_provincia).
+                setParameter(3, id_distrito).
+                setParameter(4, id_ciclo).
+                setParameter(5, idSector).
                 list();
         return lista;
     }
@@ -1457,12 +1510,12 @@ public class AdministrarReciboDAO implements AdministrarReciboDAOLocal {
     @Override
     public List<pojo.fac_TableBeanBinding_Baja_Recibos_Datos3> BajarReciboPeriodoSuministrosDatos3(Session s, int anio, int mes, String suministros, long offset, int limit) {
         List<fac_TableBeanBinding_Baja_Recibos_Datos3> lista = null;
-        lista = s.getNamedQuery("fac_TableBeanBinding_Baja_Recibos_Datos3.bajarDatosPeriodoSuministro").
-                setInteger(0, anio).
-                setInteger(1, mes).
-                setString(2, suministros).
-                setLong(3, offset).
-                setInteger(4, limit).
+        lista = s.createNamedQuery("fac_TableBeanBinding_Baja_Recibos_Datos3.bajarDatosPeriodoSuministro").
+                setParameter(0, anio).
+                setParameter(1, mes).
+                setParameter(2, suministros).
+                setParameter(3, offset).
+                setParameter(4, limit).
                 list();
         return lista;
     }
@@ -1470,15 +1523,15 @@ public class AdministrarReciboDAO implements AdministrarReciboDAOLocal {
     @Override
     public List<pojo.fac_TableBeanBinding_Baja_Recibos_Datos4> BajarReciboDatos4(Session s, int anio, int mes, int id_provincia, int id_distrito, int id_ciclo, int idSector, long offset, int limit) {
         List<fac_TableBeanBinding_Baja_Recibos_Datos4> lista = null;
-        lista = s.getNamedQuery("fac_TableBeanBinding_Baja_Recibos_Datos4.bajarDatos").
-                setInteger(0, anio).
-                setInteger(1, mes).
-                setInteger(2, id_provincia).
-                setInteger(3, id_distrito).
-                setInteger(4, id_ciclo).
-                setInteger(5, idSector).
-                setLong(6, offset).
-                setInteger(7, limit).
+        lista = s.createNamedQuery("fac_TableBeanBinding_Baja_Recibos_Datos4.bajarDatos").
+                setParameter(0, anio).
+                setParameter(1, mes).
+                setParameter(2, id_provincia).
+                setParameter(3, id_distrito).
+                setParameter(4, id_ciclo).
+                setParameter(5, idSector).
+                setParameter(6, offset).
+                setParameter(7, limit).
                 list();
         return lista;
     }
@@ -1486,13 +1539,13 @@ public class AdministrarReciboDAO implements AdministrarReciboDAOLocal {
     @Override
     public List<pojo.fac_TableBeanBinding_Baja_Recibos_Datos4> BajarReciboDatos4Directo(Session s, int anio, int mes, int id_provincia, int id_distrito, int id_ciclo, int idSector) {
         List<fac_TableBeanBinding_Baja_Recibos_Datos4> lista = null;
-        lista = s.getNamedQuery("fac_TableBeanBinding_Baja_Recibos_Datos4.bajarDatosDirecto").
-                setInteger(0, anio).
-                setInteger(1, mes).
-                setInteger(2, id_provincia).
-                setInteger(3, id_distrito).
-                setInteger(4, id_ciclo).
-                setInteger(5, idSector).
+        lista = s.createNamedQuery("fac_TableBeanBinding_Baja_Recibos_Datos4.bajarDatosDirecto").
+                setParameter(0, anio).
+                setParameter(1, mes).
+                setParameter(2, id_provincia).
+                setParameter(3, id_distrito).
+                setParameter(4, id_ciclo).
+                setParameter(5, idSector).
                 list();
         return lista;
     }
@@ -1500,12 +1553,12 @@ public class AdministrarReciboDAO implements AdministrarReciboDAOLocal {
     @Override
     public List<pojo.fac_TableBeanBinding_Baja_Recibos_Datos4> BajarReciboPeriodoSuministrosDatos4(Session s, int anio, int mes, String suministros, long offset, int limit) {
         List<fac_TableBeanBinding_Baja_Recibos_Datos4> lista = null;
-        lista = s.getNamedQuery("fac_TableBeanBinding_Baja_Recibos_Datos4.bajarDatosPeriodoSuministro").
-                setInteger(0, anio).
-                setInteger(1, mes).
-                setString(2, suministros).
-                setLong(3, offset).
-                setInteger(4, limit).
+        lista = s.createNamedQuery("fac_TableBeanBinding_Baja_Recibos_Datos4.bajarDatosPeriodoSuministro").
+                setParameter(0, anio).
+                setParameter(1, mes).
+                setParameter(2, suministros).
+                setParameter(3, offset).
+                setParameter(4, limit).
                 list();
         return lista;
     }
@@ -1513,13 +1566,13 @@ public class AdministrarReciboDAO implements AdministrarReciboDAOLocal {
     @Override
     public Long BajarReciboDatos1Count(Session s, int anio, int mes, int id_provincia, int id_distrito, int id_ciclo, int idSector) {
         Long cantidad = 0L;
-        Object rpta = s.createSQLQuery("select count(*) from a_cmop_baja_recibos_datos1_sector(?,?,?,?,?,?)").
-                setInteger(0, anio).
-                setInteger(1, mes).
-                setInteger(2, id_provincia).
-                setInteger(3, id_distrito).
-                setInteger(4, id_ciclo).
-                setInteger(5, idSector).
+        Object rpta = s.createNativeQuery("select count(*) from a_cmop_baja_recibos_datos1_sector(?,?,?,?,?,?)").
+                setParameter(0, anio).
+                setParameter(1, mes).
+                setParameter(2, id_provincia).
+                setParameter(3, id_distrito).
+                setParameter(4, id_ciclo).
+                setParameter(5, idSector).
                 uniqueResult();
         if (rpta != null) {
             cantidad = Long.parseLong(rpta.toString());
@@ -1530,10 +1583,10 @@ public class AdministrarReciboDAO implements AdministrarReciboDAOLocal {
     @Override
     public Long BajarReciboPeriodoSuministrosDatos1Count(Session s, int anio, int mes, String suministros) {
         Long cantidad = 0L;
-        Object rpta = s.createSQLQuery("select count(*) from a_cmop_baja_recibos_periodo_suministros_datos1(?,?,?)").
-                setInteger(0, anio).
-                setInteger(1, mes).
-                setString(2, suministros).uniqueResult();
+        Object rpta = s.createNativeQuery("select count(*) from a_cmop_baja_recibos_periodo_suministros_datos1(?,?,?)").
+                setParameter(0, anio).
+                setParameter(1, mes).
+                setParameter(2, suministros).uniqueResult();
         if (rpta != null) {
             cantidad = Long.parseLong(rpta.toString());
         }
@@ -1543,13 +1596,13 @@ public class AdministrarReciboDAO implements AdministrarReciboDAOLocal {
     @Override
     public Long BajarReciboDatos2Count(Session s, int anio, int mes, int id_provincia, int id_distrito, int id_ciclo, int idSector) {
         Long cantidad = 0L;
-        Object rpta = s.createSQLQuery("select count(*) from a_cmop_baja_recibos_datos2_sector(?,?,?,?,?,?)").
-                setInteger(0, anio).
-                setInteger(1, mes).
-                setInteger(2, id_provincia).
-                setInteger(3, id_distrito).
-                setInteger(4, id_ciclo).
-                setInteger(5, idSector).
+        Object rpta = s.createNativeQuery("select count(*) from a_cmop_baja_recibos_datos2_sector(?,?,?,?,?,?)").
+                setParameter(0, anio).
+                setParameter(1, mes).
+                setParameter(2, id_provincia).
+                setParameter(3, id_distrito).
+                setParameter(4, id_ciclo).
+                setParameter(5, idSector).
                 uniqueResult();
         if (rpta != null) {
             cantidad = Long.parseLong(rpta.toString());
@@ -1560,10 +1613,10 @@ public class AdministrarReciboDAO implements AdministrarReciboDAOLocal {
     @Override
     public Long BajarReciboPeriodoSuministrosDatos2Count(Session s, int anio, int mes, String suministros) {
         Long cantidad = 0L;
-        Object rpta = s.createSQLQuery("select count(*) from a_cmop_baja_recibos_periodo_suministros_datos2(?,?,?)").
-                setInteger(0, anio).
-                setInteger(1, mes).
-                setString(2, suministros).uniqueResult();
+        Object rpta = s.createNativeQuery("select count(*) from a_cmop_baja_recibos_periodo_suministros_datos2(?,?,?)").
+                setParameter(0, anio).
+                setParameter(1, mes).
+                setParameter(2, suministros).uniqueResult();
         if (rpta != null) {
             cantidad = Long.parseLong(rpta.toString());
         }
@@ -1572,13 +1625,13 @@ public class AdministrarReciboDAO implements AdministrarReciboDAOLocal {
 
     @Override
     public Long BajarReciboDatos3Count(Session s, int anio, int mes, int id_provincia, int id_distrito, int id_ciclo, int idSector) {
-        Long cantidadRecibosDatos3 = Long.parseLong(s.createSQLQuery("select *  from a_cmop_cantidad_recibos_datos3_sector(?,?,?,?,?,?)").
-                setInteger(0, anio).
-                setInteger(1, mes).
-                setInteger(2, id_provincia).
-                setInteger(3, id_distrito).
-                setInteger(4, id_ciclo).
-                setInteger(5, idSector).
+        Long cantidadRecibosDatos3 = Long.parseLong(s.createNativeQuery("select *  from a_cmop_cantidad_recibos_datos3_sector(?,?,?,?,?,?)").
+                setParameter(0, anio).
+                setParameter(1, mes).
+                setParameter(2, id_provincia).
+                setParameter(3, id_distrito).
+                setParameter(4, id_ciclo).
+                setParameter(5, idSector).
                 uniqueResult()
                 .toString());
         return cantidadRecibosDatos3;
@@ -1587,10 +1640,10 @@ public class AdministrarReciboDAO implements AdministrarReciboDAOLocal {
     @Override
     public Long BajarReciboPeriodoSuministrosDatos3Count(Session s, int anio, int mes, String suministros) {
         Long cantidad = 0L;
-        Object rpta = s.createSQLQuery("select count(*) from a_cmop_baja_recibos_periodo_suministros_datos3(?,?,?)").
-                setInteger(0, anio).
-                setInteger(1, mes).
-                setString(2, suministros).uniqueResult();
+        Object rpta = s.createNativeQuery("select count(*) from a_cmop_baja_recibos_periodo_suministros_datos3(?,?,?)").
+                setParameter(0, anio).
+                setParameter(1, mes).
+                setParameter(2, suministros).uniqueResult();
         if (rpta != null) {
             cantidad = Long.parseLong(rpta.toString());
         }
@@ -1601,13 +1654,13 @@ public class AdministrarReciboDAO implements AdministrarReciboDAOLocal {
     @Override
     public Long BajarReciboDatos4Count(Session s, int anio, int mes, int id_provincia, int id_distrito, int id_ciclo, int idSector) {
         Long cantidad = 0L;
-        Object rpta = s.createSQLQuery("select count(*) from a_cmop_baja_recibos_datos4_sector(?,?,?,?,?,?)").
-                setInteger(0, anio).
-                setInteger(1, mes).
-                setInteger(2, id_provincia).
-                setInteger(3, id_distrito).
-                setInteger(4, id_ciclo).
-                setInteger(5, idSector).
+        Object rpta = s.createNativeQuery("select count(*) from a_cmop_baja_recibos_datos4_sector(?,?,?,?,?,?)").
+                setParameter(0, anio).
+                setParameter(1, mes).
+                setParameter(2, id_provincia).
+                setParameter(3, id_distrito).
+                setParameter(4, id_ciclo).
+                setParameter(5, idSector).
                 uniqueResult();
         if (rpta != null) {
             cantidad = Long.parseLong(rpta.toString());
@@ -1618,10 +1671,10 @@ public class AdministrarReciboDAO implements AdministrarReciboDAOLocal {
     @Override
     public Long BajarReciboPeriodoSuministrosDatos4Count(Session s, int anio, int mes, String suministros) {
         Long cantidad = 0L;
-        Object rpta = s.createSQLQuery("select count(*) from a_cmop_baja_recibos_periodo_suministros_datos4(?,?,?)").
-                setInteger(0, anio).
-                setInteger(1, mes).
-                setString(2, suministros).uniqueResult();
+        Object rpta = s.createNativeQuery("select count(*) from a_cmop_baja_recibos_periodo_suministros_datos4(?,?,?)").
+                setParameter(0, anio).
+                setParameter(1, mes).
+                setParameter(2, suministros).uniqueResult();
         if (rpta != null) {
             cantidad = Long.parseLong(rpta.toString());
         }
@@ -1631,7 +1684,7 @@ public class AdministrarReciboDAO implements AdministrarReciboDAOLocal {
     @Override
     public List<pojo.fac_TableBeanBinding_Baja_Recibos_Grupos> BajarReciboGrupos(Session s, int id_provincia, int id_distrito) {
         List<fac_TableBeanBinding_Baja_Recibos_Grupos> lista = null;
-        lista = s.getNamedQuery("fac_TableBeanBinding_Baja_Recibos_Grupos.bajarGrupos").
+        lista = s.createNamedQuery("fac_TableBeanBinding_Baja_Recibos_Grupos.bajarGrupos").
                 list();
         return lista;
     }
@@ -1639,7 +1692,7 @@ public class AdministrarReciboDAO implements AdministrarReciboDAOLocal {
     @Override
     public List<pojo.fac_TableBeanBinding_Baja_Recibos_Grupos> BajarReciboGrupos(Session s) {
         List<fac_TableBeanBinding_Baja_Recibos_Grupos> lista = null;
-        lista = s.getNamedQuery("fac_TableBeanBinding_Baja_Recibos_Grupos.bajarGrupos").
+        lista = s.createNamedQuery("fac_TableBeanBinding_Baja_Recibos_Grupos.bajarGrupos").
                 list();
         return lista;
     }
@@ -1647,10 +1700,10 @@ public class AdministrarReciboDAO implements AdministrarReciboDAOLocal {
     @Override
     public List<pojo.fac_TableBeanBinding_Baja_Recibos_SectoresComerciales> BajarReciboSectoresComerciales(Session s, int id_provincia, int id_distrito, int idSector) {
         List<fac_TableBeanBinding_Baja_Recibos_SectoresComerciales> lista = null;
-        lista = s.getNamedQuery("fac_TableBeanBinding_Baja_Recibos_SectoresComerciales.bajarSectoresComerciales").
-                setInteger(0, id_provincia).
-                setInteger(1, id_distrito).
-                setInteger(2, idSector).
+        lista = s.createNamedQuery("fac_TableBeanBinding_Baja_Recibos_SectoresComerciales.bajarSectoresComerciales").
+                setParameter(0, id_provincia).
+                setParameter(1, id_distrito).
+                setParameter(2, idSector).
                 list();
         return lista;
     }
@@ -1658,17 +1711,17 @@ public class AdministrarReciboDAO implements AdministrarReciboDAOLocal {
     @Override
     public List<pojo.fac_TableBeanBinding_Baja_Recibos_SectoresComerciales> BajarReciboSectoresComerciales(Session s) {
         List<fac_TableBeanBinding_Baja_Recibos_SectoresComerciales> lista = null;
-        lista = s.getNamedQuery("fac_TableBeanBinding_Baja_Recibos_SectoresComerciales.bajarSectoresComercialesTodos").list();
+        lista = s.createNamedQuery("fac_TableBeanBinding_Baja_Recibos_SectoresComerciales.bajarSectoresComercialesTodos").list();
         return lista;
     }
 
     @Override
     public List<pojo.fac_TableBeanBinding_Baja_Recibos_RutasReparto> BajarReciboRutasReparto(Session s, int id_provincia, int id_distrito, int idSector) {
         List<fac_TableBeanBinding_Baja_Recibos_RutasReparto> lista = null;
-        lista = s.getNamedQuery("fac_TableBeanBinding_Baja_Recibos_RutasReparto.bajarRutasReparto").
-                setInteger(0, id_provincia).
-                setInteger(1, id_distrito).
-                setInteger(2, idSector).
+        lista = s.createNamedQuery("fac_TableBeanBinding_Baja_Recibos_RutasReparto.bajarRutasReparto").
+                setParameter(0, id_provincia).
+                setParameter(1, id_distrito).
+                setParameter(2, idSector).
                 list();
         return lista;
     }
@@ -1676,7 +1729,7 @@ public class AdministrarReciboDAO implements AdministrarReciboDAOLocal {
     @Override
     public List<pojo.fac_TableBeanBinding_Baja_Recibos_RutasReparto> BajarReciboRutasReparto(Session s) {
         List<fac_TableBeanBinding_Baja_Recibos_RutasReparto> lista = null;
-        lista = s.getNamedQuery("fac_TableBeanBinding_Baja_Recibos_RutasReparto.bajarRutasRepartoTodas").list();
+        lista = s.createNamedQuery("fac_TableBeanBinding_Baja_Recibos_RutasReparto.bajarRutasRepartoTodas").list();
         return lista;
     }
 
@@ -1748,13 +1801,13 @@ public class AdministrarReciboDAO implements AdministrarReciboDAOLocal {
     @Override
     public boolean verificarFacturacionGenerada(Session s, int idProvincia, int idDistrito, int idCiclo, int idPeriodoAnio, int idPeriodoMes) throws Exception {
         boolean facturacionGenerada;
-        facturacionGenerada = (Boolean) s.createSQLQuery("select count(*)>0 as generofacturacion from tb_recibo_facturacion as a inner join tb_suministro as s on a.num_inscripcion=s.num_inscripcion "
+        facturacionGenerada = (Boolean) s.createNativeQuery("select count(*)>0 as generofacturacion from tb_recibo_facturacion as a inner join tb_suministro as s on a.num_inscripcion=s.num_inscripcion "
                 + " where a.anio_facturacion  =? and  a.mes_facturacion=? and s.id_provincia=? and s.id_distrito=? and s.id_ciclo= ?")
-                .setInteger(0, idPeriodoAnio)
-                .setInteger(1, idPeriodoMes)
-                .setInteger(2, idProvincia)
-                .setInteger(3, idDistrito)
-                .setInteger(4, idCiclo)
+                .setParameter(0, idPeriodoAnio)
+                .setParameter(1, idPeriodoMes)
+                .setParameter(2, idProvincia)
+                .setParameter(3, idDistrito)
+                .setParameter(4, idCiclo)
                 .uniqueResult();
         return facturacionGenerada;
     }
@@ -1762,11 +1815,11 @@ public class AdministrarReciboDAO implements AdministrarReciboDAOLocal {
     @Override
     public boolean verificarFacturacionGeneradaSuministro(Session s, int idPeriodoAnio, int idPeriodoMes, Long numSuministro) throws Exception {
         boolean facturacionGenerada;
-        facturacionGenerada = (Boolean) s.createSQLQuery("select count(*)>0 as generofacturacion from tb_recibo_facturacion as a"
+        facturacionGenerada = (Boolean) s.createNativeQuery("select count(*)>0 as generofacturacion from tb_recibo_facturacion as a"
                 + " where a.anio_facturacion  =? and  a.mes_facturacion=? and a.num_inscripcion= ?")
-                .setInteger(0, idPeriodoAnio)
-                .setInteger(1, idPeriodoMes)
-                .setLong(2, numSuministro)
+                .setParameter(0, idPeriodoAnio)
+                .setParameter(1, idPeriodoMes)
+                .setParameter(2, numSuministro)
                 .uniqueResult();
         return facturacionGenerada;
     }
@@ -1774,13 +1827,13 @@ public class AdministrarReciboDAO implements AdministrarReciboDAOLocal {
     @Override
     public List<fac_TableBeanBinding_Baja_Desague_Industrial_Facturado> bajarDesagueIndustrialFacturado(Session s, int anio, int mes, int id_provincia, int id_distrito, int id_ciclo, int idSector) {
         List<fac_TableBeanBinding_Baja_Desague_Industrial_Facturado> lista = null;
-        lista = s.getNamedQuery("fac_TableBeanBinding_Baja_Desague_Industrial_Facturado.bajarDesagueIndustrialFacturado").
-                setInteger(0, anio).
-                setInteger(1, mes).
-                setInteger(2, id_provincia).
-                setInteger(3, id_distrito).
-                setInteger(4, id_ciclo).
-                setInteger(5, idSector).
+        lista = s.createNamedQuery("fac_TableBeanBinding_Baja_Desague_Industrial_Facturado.bajarDesagueIndustrialFacturado").
+                setParameter(0, anio).
+                setParameter(1, mes).
+                setParameter(2, id_provincia).
+                setParameter(3, id_distrito).
+                setParameter(4, id_ciclo).
+                setParameter(5, idSector).
                 list();
         return lista;
     }
@@ -1788,10 +1841,10 @@ public class AdministrarReciboDAO implements AdministrarReciboDAOLocal {
     @Override
     public List<fac_TableBeanBinding_Baja_Desague_Industrial_Facturado> bajarDesagueIndustrialFacturadoPeriodoSuministros(Session s, int anio, int mes, String suministros) {
         List<fac_TableBeanBinding_Baja_Desague_Industrial_Facturado> lista = null;
-        lista = s.getNamedQuery("fac_TableBeanBinding_Baja_Desague_Industrial_Facturado.bajarDesagueIndustrialFacturadoPeriodoSuministro").
-                setInteger(0, anio).
-                setInteger(1, mes).
-                setString(2, suministros).
+        lista = s.createNamedQuery("fac_TableBeanBinding_Baja_Desague_Industrial_Facturado.bajarDesagueIndustrialFacturadoPeriodoSuministro").
+                setParameter(0, anio).
+                setParameter(1, mes).
+                setParameter(2, suministros).
                 list();
         return lista;
     }
@@ -1811,22 +1864,22 @@ public class AdministrarReciboDAO implements AdministrarReciboDAOLocal {
         comportamientoComercial.setIdUsuarioRegistro(servicioUsuario.getDniUsuario());
         comportamientoComercial.setNumAnexo(tbNota.getNotaSerie() + "-" + tbNota.getNotaCodigo() + "-" + tbNota.getNotaVerificacion());
         comportamientoComercial.setTbSuministro(new TbSuministro(tbNota.getNumInscripcion()));
-        s.save(comportamientoComercial);
+        s.persist(comportamientoComercial);
         s.flush();
     }
 
     @Override
     public List<fac_TableBeanBinding_Baja_Caritas_Suministro> BajarReciboCaritasSuministro(Session s, int anio, int mes, int id_provincia, int id_distrito, int id_ciclo, int idSector, long offset, int limit) {
         List<fac_TableBeanBinding_Baja_Caritas_Suministro> lista = null;
-        lista = s.getNamedQuery("fac_TableBeanBinding_Baja_Caritas_Suministro.bajarCaritasSuministroSector").
-                setInteger(0, anio).
-                setInteger(1, mes).
-                setInteger(2, id_provincia).
-                setInteger(3, id_distrito).
-                setInteger(4, id_ciclo).
-                setInteger(5, idSector).
-                setLong(6, offset).
-                setInteger(7, limit).
+        lista = s.createNamedQuery("fac_TableBeanBinding_Baja_Caritas_Suministro.bajarCaritasSuministroSector").
+                setParameter(0, anio).
+                setParameter(1, mes).
+                setParameter(2, id_provincia).
+                setParameter(3, id_distrito).
+                setParameter(4, id_ciclo).
+                setParameter(5, idSector).
+                setParameter(6, offset).
+                setParameter(7, limit).
                 list();
         return lista;
     }
@@ -1834,13 +1887,13 @@ public class AdministrarReciboDAO implements AdministrarReciboDAOLocal {
     @Override
     public List<fac_TableBeanBinding_Baja_Caritas_Suministro> BajarReciboCaritasSuministroDirecto(Session s, int anio, int mes, int id_provincia, int id_distrito, int id_ciclo, int idSector) {
         List<fac_TableBeanBinding_Baja_Caritas_Suministro> lista = null;
-        lista = s.getNamedQuery("fac_TableBeanBinding_Baja_Caritas_Suministro.bajarCaritasSuministroDirecto").
-                setInteger(0, anio).
-                setInteger(1, mes).
-                setInteger(2, id_provincia).
-                setInteger(3, id_distrito).
-                setInteger(4, id_ciclo).
-                setInteger(5, idSector).
+        lista = s.createNamedQuery("fac_TableBeanBinding_Baja_Caritas_Suministro.bajarCaritasSuministroDirecto").
+                setParameter(0, anio).
+                setParameter(1, mes).
+                setParameter(2, id_provincia).
+                setParameter(3, id_distrito).
+                setParameter(4, id_ciclo).
+                setParameter(5, idSector).
                 list();
         return lista;
     }
@@ -1848,10 +1901,10 @@ public class AdministrarReciboDAO implements AdministrarReciboDAOLocal {
     @Override
     public List<fac_TableBeanBinding_Baja_Caritas_Suministro> BajarReciboCaritasSuministroIndividual(Session s, int anio, int mes, String suministros) {
         List<fac_TableBeanBinding_Baja_Caritas_Suministro> lista;
-        lista = s.getNamedQuery("fac_TableBeanBinding_Baja_Caritas_Suministro.bajarCaritasSuministroIndividual").
-                setInteger(0, anio).
-                setInteger(1, mes).
-                setString(2, suministros).
+        lista = s.createNamedQuery("fac_TableBeanBinding_Baja_Caritas_Suministro.bajarCaritasSuministroIndividual").
+                setParameter(0, anio).
+                setParameter(1, mes).
+                setParameter(2, suministros).
                 list();
         return lista;
     }
@@ -1872,10 +1925,10 @@ public class AdministrarReciboDAO implements AdministrarReciboDAOLocal {
         try {
             tx.begin();
             verlog.debug("CARGANDO DATOS PREVIOS DE CONSUMOS");
-            Query q = s.getNamedQuery("me_TableBeanBinding_Suministros_para_Consumos.getDataSuministroConMedicion")
-                    .setLong(0, num_inscripcion)
-                    .setInteger(1, anio)
-                    .setInteger(2, mes);
+            Query q = s.createNamedQuery("me_TableBeanBinding_Suministros_para_Consumos.getDataSuministroConMedicion")
+                    .setParameter(0, num_inscripcion)
+                    .setParameter(1, anio)
+                    .setParameter(2, mes);
             List<me_TableBeanBinding_Suministros_para_Consumos> lista = q.list();
             int bloques = 0;
             verlog.debug("GENERANDO VOLÚMENES PROMEDIO AUTOMÁTICO");
@@ -2008,11 +2061,11 @@ public class AdministrarReciboDAO implements AdministrarReciboDAOLocal {
                                                 //tbConsumo.setIdOrigenConsumoT(Parametro.IdOrigenConsumo_Promedio.getVal());
                                                 //tbConsumo.setConsumoAguaReal(lectura.getPromedio_con().intValue());
                                                 //agrege esto por ke en un caso de prueba , la instalacion inicial cumplia 
-                                                Integer decision = Integer.parseInt(s.createSQLQuery("select f_med_gen_consumos_decision_por_dias_no_validos(?,?,?,?);")
-                                                        .setLong(0, lectura.getNum_inscrip())
-                                                        .setInteger(1, lectura.getDias())
-                                                        .setString(2, lectura.getId_medidor_act())
-                                                        .setString(3, lectura.getId_medidor_ant())
+                                                Integer decision = Integer.parseInt(s.createNativeQuery("select f_med_gen_consumos_decision_por_dias_no_validos(?,?,?,?);")
+                                                        .setParameter(0, lectura.getNum_inscrip())
+                                                        .setParameter(1, lectura.getDias())
+                                                        .setParameter(2, lectura.getId_medidor_act())
+                                                        .setParameter(3, lectura.getId_medidor_ant())
                                                         .uniqueResult().toString());
                                                 switch (decision) {
                                                     case 1: {
@@ -2044,17 +2097,16 @@ public class AdministrarReciboDAO implements AdministrarReciboDAOLocal {
                                              * 3:Si  en caso no hayan pasado los 12 meses sin medidor (con Retiro Definitivo)el consumo es igual a promedio
                                              */
 
-                                            //Integer decision = Integer.parseInt(s.createSQLQuery("select f_med_gen_consumos_decision_por_dias_no_validos(?,?,?);").setLong(0, lectura.getNum_inscrip()).setInteger(1, anio).setInteger(2, mes).uniqueResult().toString());
                                             if (lectura.getId_impedimento_mes_anterior() > -1) { // TIENE IMPEDIMENTO
                                                 tbConsumo.setIdOrigenConsumoT(Parametro.IdOrigenConsumo_Promedio.getVal());
                                                 tbConsumo.setConsumoAguaReal(lectura.getPromedio_con().setScale(0, BigDecimal.ROUND_HALF_UP).intValue());
                                                 tbConsumo.setIdPuntoQuiebre(29);
                                             }else{
-                                                Object o=s.createSQLQuery("select f_med_gen_consumos_decision_por_dias_no_validos(?,?,?,?);")
-                                                    .setLong(0, lectura.getNum_inscrip())
-                                                    .setInteger(1, lectura.getDias())
-                                                    .setString(2, lectura.getId_medidor_act())
-                                                    .setString(3, lectura.getId_medidor_ant())
+                                                Object o = s.createNativeQuery("select f_med_gen_consumos_decision_por_dias_no_validos(?,?,?,?);")
+                                                    .setParameter(0, lectura.getNum_inscrip())
+                                                    .setParameter(1, lectura.getDias())
+                                                    .setParameter(2, lectura.getId_medidor_act())
+                                                    .setParameter(3, lectura.getId_medidor_ant())
                                                     .uniqueResult();
                                                 Integer decision = Integer.parseInt(o.toString());
                                                 
@@ -2161,7 +2213,13 @@ public class AdministrarReciboDAO implements AdministrarReciboDAOLocal {
                                     }
 
                                 } else { // NO ES MEDICION INICIAL O NORMAL
-                                    Integer nro_meses_con_impedimento = Integer.parseInt(s.createSQLQuery("select f_med_gen_consumos_nro_meses_con_impedimento(?,?,?)").setLong(0, lectura.getNum_inscrip()).setInteger(1, anio).setInteger(2, mes).uniqueResult().toString());
+                                    Integer nro_meses_con_impedimento = Integer.parseInt(
+                                		s.createNativeQuery("select f_med_gen_consumos_nro_meses_con_impedimento(?,?,?)")
+                                		.setParameter(0, lectura.getNum_inscrip())
+                                		.setParameter(1, anio)
+                                		.setParameter(2, mes)
+                                		.uniqueResult()
+                                		.toString());
                                     if (nro_meses_con_impedimento > 12) {
                                         tbConsumo.setIdOrigenConsumoT(Parametro.IdOrigenConsumo_Promedio.getVal());
                                         tbConsumo.setConsumoAguaReal(lectura.getPromedio_con().setScale(0, BigDecimal.ROUND_HALF_UP).intValue());// ya no se divide entre 2:  setScale(0, BigDecimal.ROUND_HALF_UP).intValue()/ 2); el volumen promedio ya viene dividido entre 2 si fuera el caso.
@@ -2282,7 +2340,7 @@ public class AdministrarReciboDAO implements AdministrarReciboDAOLocal {
                                 tbConsumo.setConsumoDesague(tbConsumo.getConsumoAguaReal());
                             }
                         }
-                        s.update(suministro);
+                        s.merge(suministro);
                         tbConsumo.setIdOrigenConsumoT(Parametro.IdOrigenConsumo_Dif_Lect_Dev.getVal());
                         tbConsumo.setIdPuntoQuiebre(23);
 
@@ -2321,7 +2379,7 @@ public class AdministrarReciboDAO implements AdministrarReciboDAOLocal {
                         tbConsumo.setIdOrigenConsumoT(Parametro.IdOrigenConsumo_SIN_CONSUMO.getVal()); // "-1");
                     }
                     tbConsumo.setFechaGeneracion(fechaGeneracionConsumos);
-                    s.save(tbConsumo);
+                    s.persist(tbConsumo);
 
                 }
                 bloques++;
@@ -2381,10 +2439,10 @@ public class AdministrarReciboDAO implements AdministrarReciboDAOLocal {
     @Override
     public List<fac_TableBeanBinding_Baja_Recibo_Facturacion> BajarReciboFacturacionEspecialPeriodoSuministros(Session s, int anio, int mes, String suministros) {
         List<fac_TableBeanBinding_Baja_Recibo_Facturacion> lista = null;
-        lista = s.getNamedQuery("fac_TableBeanBinding_Baja_Recibo_Facturacion.bajarRecibosEspecialPeriodoSuministro").
-                setInteger(0, anio).
-                setInteger(1, mes).
-                setString(2, suministros).
+        lista = s.createNamedQuery("fac_TableBeanBinding_Baja_Recibo_Facturacion.bajarRecibosEspecialPeriodoSuministro").
+                setParameter(0, anio).
+                setParameter(1, mes).
+                setParameter(2, suministros).
                 list();
         return lista;
     }
@@ -2392,12 +2450,12 @@ public class AdministrarReciboDAO implements AdministrarReciboDAOLocal {
     @Override
     public List<fac_TableBeanBinding_Baja_Recibo_Facturacion_Cargos> BajarReciboFacturacionEspecialCargosPeriodoSuministrosPaginado(Session s, int anio, int mes, String suministros, long offset, int limit) {
         List<fac_TableBeanBinding_Baja_Recibo_Facturacion_Cargos> lista = null;
-        lista = s.getNamedQuery("fac_TableBeanBinding_Baja_Recibo_Facturacion_Cargos.bajarCargosPeriodoSuministroEspecial").
-                setInteger(0, anio).
-                setInteger(1, mes).
-                setString(2, suministros).
-                setLong(3, offset).
-                setInteger(4, limit).
+        lista = s.createNamedQuery("fac_TableBeanBinding_Baja_Recibo_Facturacion_Cargos.bajarCargosPeriodoSuministroEspecial").
+                setParameter(0, anio).
+                setParameter(1, mes).
+                setParameter(2, suministros).
+                setParameter(3, offset).
+                setParameter(4, limit).
                 list();
         return lista;
     }
@@ -2405,12 +2463,12 @@ public class AdministrarReciboDAO implements AdministrarReciboDAOLocal {
     @Override
     public List<fac_TableBeanBinding_Baja_Recibos_Datos1> BajarReciboEspecialPeriodoSuministrosDatos1(Session s, int anio, int mes, String suministros, long offset, int limit) {
         List<fac_TableBeanBinding_Baja_Recibos_Datos1> lista = null;
-        lista = s.getNamedQuery("fac_TableBeanBinding_Baja_Recibos_Datos1.bajarDatosPeriodoSuministroEspecial").
-                setInteger(0, anio).
-                setInteger(1, mes).
-                setString(2, suministros).
-                setLong(3, offset).
-                setInteger(4, limit).
+        lista = s.createNamedQuery("fac_TableBeanBinding_Baja_Recibos_Datos1.bajarDatosPeriodoSuministroEspecial").
+                setParameter(0, anio).
+                setParameter(1, mes).
+                setParameter(2, suministros).
+                setParameter(3, offset).
+                setParameter(4, limit).
                 list();
         return lista;
     }
@@ -2418,12 +2476,12 @@ public class AdministrarReciboDAO implements AdministrarReciboDAOLocal {
     @Override
     public List<pojo.fac_TableBeanBinding_Baja_Recibos_Datos2> BajarReciboEspecialPeriodoSuministrosDatos2(Session s, int anio, int mes, String suministros, long offset, int limit) {
         List<fac_TableBeanBinding_Baja_Recibos_Datos2> lista = null;
-        lista = s.getNamedQuery("fac_TableBeanBinding_Baja_Recibos_Datos2.bajarDatosPeriodoSuministroEspecial").
-                setInteger(0, anio).
-                setInteger(1, mes).
-                setString(2, suministros).
-                setLong(3, offset).
-                setInteger(4, limit).
+        lista = s.createNamedQuery("fac_TableBeanBinding_Baja_Recibos_Datos2.bajarDatosPeriodoSuministroEspecial").
+                setParameter(0, anio).
+                setParameter(1, mes).
+                setParameter(2, suministros).
+                setParameter(3, offset).
+                setParameter(4, limit).
                 list();
         return lista;
     }
@@ -2431,12 +2489,12 @@ public class AdministrarReciboDAO implements AdministrarReciboDAOLocal {
     @Override
     public List<pojo.fac_TableBeanBinding_Baja_Recibos_Datos3> BajarReciboEspecialPeriodoSuministrosDatos3(Session s, int anio, int mes, String suministros, long offset, int limit) {
         List<fac_TableBeanBinding_Baja_Recibos_Datos3> lista = null;
-        lista = s.getNamedQuery("fac_TableBeanBinding_Baja_Recibos_Datos3.bajarDatosPeriodoSuministroEspecial").
-                setInteger(0, anio).
-                setInteger(1, mes).
-                setString(2, suministros).
-                setLong(3, offset).
-                setInteger(4, limit).
+        lista = s.createNamedQuery("fac_TableBeanBinding_Baja_Recibos_Datos3.bajarDatosPeriodoSuministroEspecial").
+                setParameter(0, anio).
+                setParameter(1, mes).
+                setParameter(2, suministros).
+                setParameter(3, offset).
+                setParameter(4, limit).
                 list();
         return lista;
     }
@@ -2444,12 +2502,12 @@ public class AdministrarReciboDAO implements AdministrarReciboDAOLocal {
     @Override
     public List<pojo.fac_TableBeanBinding_Baja_Recibos_Datos4> BajarReciboEspecialPeriodoSuministrosDatos4(Session s, int anio, int mes, String suministros, long offset, int limit) {
         List<fac_TableBeanBinding_Baja_Recibos_Datos4> lista = null;
-        lista = s.getNamedQuery("fac_TableBeanBinding_Baja_Recibos_Datos4.bajarDatosPeriodoSuministroEspecial").
-                setInteger(0, anio).
-                setInteger(1, mes).
-                setString(2, suministros).
-                setLong(3, offset).
-                setInteger(4, limit).
+        lista = s.createNamedQuery("fac_TableBeanBinding_Baja_Recibos_Datos4.bajarDatosPeriodoSuministroEspecial").
+                setParameter(0, anio).
+                setParameter(1, mes).
+                setParameter(2, suministros).
+                setParameter(3, offset).
+                setParameter(4, limit).
                 list();
         return lista;
     }
@@ -2457,15 +2515,15 @@ public class AdministrarReciboDAO implements AdministrarReciboDAOLocal {
     @Override
     public List<fac_TableBeanBinding_Baja_QR_Visa_Suministro> BajarReciboQRVisaSuministro(Session s, int anio, int mes, int id_provincia, int id_distrito, int id_ciclo, int idSector, long offset, int limit) {
         List<fac_TableBeanBinding_Baja_QR_Visa_Suministro> lista;
-        lista = s.getNamedQuery("fac_TableBeanBinding_Baja_QR_Visa_Suministro.bajarQRVisaSuministroSector").
-                setInteger(0, anio).
-                setInteger(1, mes).
-                setInteger(2, id_provincia).
-                setInteger(3, id_distrito).
-                setInteger(4, id_ciclo).
-                setInteger(5, idSector).
-                setLong(6, offset).
-                setInteger(7, limit).
+        lista = s.createNamedQuery("fac_TableBeanBinding_Baja_QR_Visa_Suministro.bajarQRVisaSuministroSector").
+                setParameter(0, anio).
+                setParameter(1, mes).
+                setParameter(2, id_provincia).
+                setParameter(3, id_distrito).
+                setParameter(4, id_ciclo).
+                setParameter(5, idSector).
+                setParameter(6, offset).
+                setParameter(7, limit).
                 list();
         return lista;
     }
@@ -2473,13 +2531,13 @@ public class AdministrarReciboDAO implements AdministrarReciboDAOLocal {
     @Override
     public List<fac_TableBeanBinding_Baja_QR_Visa_Suministro> BajarReciboQRVisaSuministroDirecto(Session s, int anio, int mes, int id_provincia, int id_distrito, int id_ciclo, int idSector) {
         List<fac_TableBeanBinding_Baja_QR_Visa_Suministro> lista;
-        lista = s.getNamedQuery("fac_TableBeanBinding_Baja_QR_Visa_Suministro.bajarQRVisaSuministroDirecto").
-                setInteger(0, anio).
-                setInteger(1, mes).
-                setInteger(2, id_provincia).
-                setInteger(3, id_distrito).
-                setInteger(4, id_ciclo).
-                setInteger(5, idSector).
+        lista = s.createNamedQuery("fac_TableBeanBinding_Baja_QR_Visa_Suministro.bajarQRVisaSuministroDirecto").
+                setParameter(0, anio).
+                setParameter(1, mes).
+                setParameter(2, id_provincia).
+                setParameter(3, id_distrito).
+                setParameter(4, id_ciclo).
+                setParameter(5, idSector).
                 list();
         return lista;
     }
@@ -2487,10 +2545,10 @@ public class AdministrarReciboDAO implements AdministrarReciboDAOLocal {
     @Override
     public List<fac_TableBeanBinding_Baja_QR_Visa_Suministro> BajarReciboQRVisaSuministroIndividual(Session s, int anio, int mes, String suministros) {
         List<fac_TableBeanBinding_Baja_QR_Visa_Suministro> lista;
-        lista = s.getNamedQuery("fac_TableBeanBinding_Baja_QR_Visa_Suministro.bajarQRVisaSuministroIndividual").
-                setInteger(0, anio).
-                setInteger(1, mes).
-                setString(2, suministros).
+        lista = s.createNamedQuery("fac_TableBeanBinding_Baja_QR_Visa_Suministro.bajarQRVisaSuministroIndividual").
+                setParameter(0, anio).
+                setParameter(1, mes).
+                setParameter(2, suministros).
                 list();
         return lista;
     }
@@ -2507,11 +2565,11 @@ public class AdministrarReciboDAO implements AdministrarReciboDAOLocal {
         tbSeguimientoSolicitudServicio.setTareaAreaSiguiente("SEGUIR CON EL PROCESO. (DERIVACIÓN AUTOMÁTICA)");
         tbSeguimientoSolicitudServicio.setFechaSeguimiento(now);
         tbSeguimientoSolicitudServicio.setIdUsuario(Parametro.idUsuarioSistema_USUARIO_SISTEMA_1.getVal());
-        s.save(tbSeguimientoSolicitudServicio);
+        s.persist(tbSeguimientoSolicitudServicio);
         s.flush();
         tbSolicitudServicio.setNumSeguimientoUlt(tbSeguimientoSolicitudServicio.getNumSeguimiento());
         tbSolicitudServicio.setFechaSeguimientoUlt(now);
-        s.update(tbSolicitudServicio);
+        s.merge(tbSolicitudServicio);
         s.flush();
     }
     

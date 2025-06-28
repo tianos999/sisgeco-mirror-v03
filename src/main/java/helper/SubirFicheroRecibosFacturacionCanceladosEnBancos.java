@@ -1,20 +1,17 @@
-/*
- * To change this template, choose Tools | Templates
- * and open the template in the editor.
- */
 package helper;
 
 import java.io.Serializable;
 import org.apache.commons.fileupload.FileItem;
-import org.springframework.web.multipart.commons.CommonsMultipartFile;
+import org.springframework.web.multipart.MultipartFile;
 import pojo.RecibosFacturacionCobradosPorBancosObservados;
 
 /**
  *
  * @author jacosta
  */
-public class SubirFicheroRecibosFacturacionCanceladosEnBancos  implements Serializable{
-    private CommonsMultipartFile archivoSubirFicheroRecibosFacturacionCanceladosEnBancos;
+public class SubirFicheroRecibosFacturacionCanceladosEnBancos  implements Serializable {
+	
+    private MultipartFile archivoSubirFicheroRecibosFacturacionCanceladosEnBancos;
     private boolean subidaExitosa;
     private FileItem fileItem;
     private String nombreNeoFile;
@@ -38,11 +35,11 @@ public class SubirFicheroRecibosFacturacionCanceladosEnBancos  implements Serial
         this.archivoProcesado = archivoProcesado;
     }
 
-    public CommonsMultipartFile getArchivoSubirFicheroRecibosFacturacionCanceladosEnBancos() {
+    public MultipartFile getArchivoSubirFicheroRecibosFacturacionCanceladosEnBancos() {
         return archivoSubirFicheroRecibosFacturacionCanceladosEnBancos;
     }
 
-    public void setArchivoSubirFicheroRecibosFacturacionCanceladosEnBancos(CommonsMultipartFile archivoSubirFicheroRecibosFacturacionCanceladosEnBancos) {
+    public void setArchivoSubirFicheroRecibosFacturacionCanceladosEnBancos(MultipartFile archivoSubirFicheroRecibosFacturacionCanceladosEnBancos) {
         String nuevonombre = archivoSubirFicheroRecibosFacturacionCanceladosEnBancos.getOriginalFilename();
         if (nuevonombre.indexOf('.') == -1) {
             nuevonombre = nuevonombre + ".sqlite";
@@ -51,7 +48,9 @@ public class SubirFicheroRecibosFacturacionCanceladosEnBancos  implements Serial
         String cadHora = "_" + fecha.getDiaMes() + "_" + fecha.getMes() + "_" + fecha.getAnio() + "_" + fecha.getHora() + "_" + fecha.getMinuto() + "_" + fecha.getSegundo();
         nuevonombre = nuevonombre.substring(0, nuevonombre.lastIndexOf('.')).replace(" ", "_") + cadHora
                 + nuevonombre.substring(nuevonombre.lastIndexOf('.'));
-        this.fileItem = archivoSubirFicheroRecibosFacturacionCanceladosEnBancos.getFileItem();
+        
+        // TO DO JAFETH
+        //this.fileItem = archivoSubirFicheroRecibosFacturacionCanceladosEnBancos.getFileItem();
         setNombreNeoFile(nuevonombre);
     }
 

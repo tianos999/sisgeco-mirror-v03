@@ -40,10 +40,15 @@ public class Util_Request {
 
     private static void verificarLongitudCadena(String valor, String etiqueta, String atributo, Class entidad) throws Exception {
         if (valor != null && !valor.isEmpty()) {
+        	
+        	// TO DO JAFETH
+        	/*
             int longitudCadenaMaxima = entidad.getDeclaredField(atributo).getAnnotation(javax.persistence.Column.class).length();
             if (valor.length() > longitudCadenaMaxima) {
                 throw new RuntimeException(etiqueta + " EXCEDE EL TAMAÑO PERMITIDO (" + longitudCadenaMaxima + " CARACTERES)");
             }
+            */
+        	
         }
     }
 

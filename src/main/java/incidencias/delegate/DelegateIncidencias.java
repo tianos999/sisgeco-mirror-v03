@@ -11,7 +11,6 @@ import comercial.entity.TbTipoIncidencia;
 import incidencias.facade.IncidenciasFacadeLocal;
 import java.util.Date;
 import java.util.List;
-import org.springframework.beans.factory.annotation.Autowired;
 import pojo.AccionIncidencia;
 import pojo.Incidencia;
 
@@ -20,8 +19,7 @@ import pojo.Incidencia;
  * @author aandres
  */
 public class DelegateIncidencias {
-
-    @Autowired
+	
     private IncidenciasFacadeLocal incidenciasFacadeLocal;
 
     public List<TbTipoIncidencia> getListaIncidenciasPorTipo(String idTipoIncidenciaT) throws Exception {
