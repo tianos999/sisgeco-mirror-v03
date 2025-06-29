@@ -1,7 +1,3 @@
-/*
- * To change this template, choose Tools | Templates
- * and open the template in the editor.
- */
 package facturacion.bussiness;  
 
 import catastro.dao.AdministrarTablasDAOLocal;
@@ -25,7 +21,6 @@ import java.util.Date;
 import org.hibernate.Session;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import org.springframework.beans.factory.annotation.Autowired;
 import pojo.CronogramaFacturacion;
 import seguridad.servicios.ServicioUsuario;
 
@@ -36,14 +31,15 @@ import seguridad.servicios.ServicioUsuario;
 public class AdministrarCronogramaFacturacionBusiness implements AdministrarCronogramaFacturacionBusinessLocal {
 
     private ProgramaFacturacionDAOLocal programaFacturacionDAOLocal;
-    @Autowired
+    
     private AdministrarTablasDAOLocal administrarTablasDAOLocal;
-    @Autowired
+    
     private TbPeriodoEstadoDistritoFacadeLocal tbPeriodoEstadoDistritoFacadeLocal;
-    @Autowired
+    
     private TbPeriodoFacadeLocal tbPeriodoFacadeLocal;
-    @Autowired
+    
     ServicioUsuario servicioUsuario;
+    
     private static Logger verlog = LoggerFactory.getLogger(AdministrarCronogramaFacturacionBusiness.class);
 
     public ProgramaFacturacionDAOLocal getProgramaFacturacionDAOLocal() {
@@ -74,7 +70,6 @@ public class AdministrarCronogramaFacturacionBusiness implements AdministrarCron
             throw new ExceptionCronogramaFacturacion("YA EXISTE UN INICIO DE CICLO CON FECHA : " + new Fecha(cronogramaFacturacion.getFechaInicioCiclo(), Fecha.DATE_FORMAT_DEFAULT).getFecha());
         }
         evaluarCicloCronograma(s, cronogramaFacturacion);
-//        evaluarCoherenciaCronograma(cronogramaFacturacion, null);
         TbCronogramaFacturacion tbCronogramaFacturacion = convertirTOATbCronogramaFacturacion(cronogramaFacturacion);
         tbCronogramaFacturacion.setFlagPendiente(true);
         tbCronogramaFacturacion.setFechaAcuerdo(Calendar.getInstance().getTime());
@@ -302,8 +297,7 @@ public class AdministrarCronogramaFacturacionBusiness implements AdministrarCron
             TbCronogramaFacturacion tbCronogramaFacturacion = programaFacturacionDAOLocal.obtenerCronograma(s, tbCronogramaFacturacionPK);            
             if (tbCronogramaFacturacion == null) {
                 throw new ExceptionCronogramaFacturacion("NO EXISTE CRONOGRAMA ESPECIFICADO PARA SU ACTUALIZACION", ExceptionCronogramaFacturacion.Error.NO_EXISTE_CRONOGRAMA);
-            }            
-//            evaluarCoherenciaCronograma(cronogramaFacturacion, tbCronogramaFacturacion);
+            }
 
             tbCronogramaFacturacion.setFechaInicioTomaLecturas(cronogramaFacturacion.getFechaInicioTomaLecturas());
             tbCronogramaFacturacion.setFechaFinTomaLecturas(cronogramaFacturacion.getFechaFinTomaLecturas());

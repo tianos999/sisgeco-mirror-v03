@@ -6,7 +6,7 @@ package helper;
  */
 import java.io.Serializable;
 import org.apache.commons.fileupload.FileItem;
-import org.springframework.web.multipart.commons.CommonsMultipartFile;
+import org.springframework.web.multipart.MultipartFile;
 
 public class SubirFicheroSumCas implements Serializable {
 
@@ -20,7 +20,7 @@ public class SubirFicheroSumCas implements Serializable {
     private String numInscripcion;
     private String nombre;
     private String direccion;
-    private String codCatastral;    
+    private String codCatastral;
     private String numSolicitud;
     
     //masivo
@@ -30,7 +30,7 @@ public class SubirFicheroSumCas implements Serializable {
     
     private boolean individual;
     
-    private CommonsMultipartFile archivoSubirFicheroSum;
+    private MultipartFile archivoSubirFicheroSum;
     //propiedades para uso del servicio
     private String dniUsuario;
     private boolean subidaExitosa;
@@ -41,11 +41,11 @@ public class SubirFicheroSumCas implements Serializable {
 
     public SubirFicheroSumCas() {}
 
-    public CommonsMultipartFile getArchivoSubirFicheroSum() {
+    public MultipartFile getArchivoSubirFicheroSum() {
         return archivoSubirFicheroSum;
     }
 
-    public void setArchivoSubirFicheroSum(CommonsMultipartFile archivoSubirFicheroSum) {
+    public void setArchivoSubirFicheroSum(MultipartFile archivoSubirFicheroSum) {
         
         String nuevonombre = archivoSubirFicheroSum.getOriginalFilename();
         if (nuevonombre.indexOf('.') == -1) {
@@ -53,7 +53,9 @@ public class SubirFicheroSumCas implements Serializable {
         }
         nuevonombre = nuevonombre.substring(0, nuevonombre.lastIndexOf('.')).replace(" ", "_") + String.valueOf(new java.util.Random().nextDouble())
                 + nuevonombre.substring(nuevonombre.lastIndexOf('.'));
-        this.fileItem = archivoSubirFicheroSum.getFileItem();
+        
+        // TO DO JAFETH
+        //this.fileItem = archivoSubirFicheroSum.getFileItem();
         setNombreSubida(nuevonombre);
     }
 

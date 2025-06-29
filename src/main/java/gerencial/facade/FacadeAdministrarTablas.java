@@ -31,7 +31,6 @@ public class FacadeAdministrarTablas implements FacadeAdministrarTablasLocal{
     public void setBusinessAdministrarTablasLocal(BusinessAdministrarTablasLocal businessAdministrarTablasLocal) {
         this.businessAdministrarTablasLocal = businessAdministrarTablasLocal;
     }
-    /**********************************************************************************************************/
     
     @Override
     public TbZonalJefe registrarTbZonalJefe(TbZonalJefe tbZonalJefe) throws Exception {

@@ -4,18 +4,12 @@
  */
 package helper;
 
-import comercial.entity.TbQueja;
 import comercial.entity.TbReclamo;
 import comercial.entity.TbReclamoInspeccionExterna;
 import comercial.entity.TbReclamoInspeccionInterna;
 import comercial.entity.TbReclamoInspeccionInternaInstalaciones;
 import comercial.entity.TbRecursoReconsideracion;
 import comercial.helper.Parametro;
-import static comercial.helper.Parametro.idTipoInstalacionSanitaria_BIDET;
-import static comercial.helper.Parametro.idTipoInstalacionSanitaria_DUCHA;
-import static comercial.helper.Parametro.idTipoInstalacionSanitaria_INODORO;
-import static comercial.helper.Parametro.idTipoInstalacionSanitaria_LAVATORIO;
-import static comercial.helper.Parametro.idTipoInstalacionSanitaria_TANQUE;
 import java.text.ParseException;
 import java.util.ArrayList;
 import java.util.Date;
@@ -35,24 +29,28 @@ public class TextoProcesoReclamo {
        Long numReclamo=tbReclamo.getIdCorrReclamo();              
        return "RECLAMO N° " +numReclamo + " FINALIZÓ POR " + tipoRefacturacion + " N° "+ numDocumentoFinalizacion +" DE RECIBOS" + recibosRefacturados + "EL DIA "+ fecha + " POR USUARIO " + tbUsuario.getIdUsuario() + " - "+ tbUsuario.getNombreCalculado();
     }
+    
     //ID TIPO FINALIZACION: 4
     public static String reclamoFinalizadoPorActaExtrajudicial(TbReclamo tbReclamo, TbUsuario tbUsuario, String numDocumentoFinalizacion, String fecha, Boolean flagDesistimiento){
         
        Long numReclamo=tbReclamo.getIdCorrReclamo();       
        return "RECLAMO N° " +numReclamo + " FINALIZÓ POR ACTA EXTRAJUDICIAL POR " + (flagDesistimiento ? "DESISTIMIENTO":"ACUERDO") + " N° " +numDocumentoFinalizacion+ " EL DIA "+ fecha + " POR USUARIO " + tbUsuario.getIdUsuario() + " - "+ tbUsuario.getNombreCalculado();
     }
+    
     //ID TIPO FINALIZACION: 5
     public static String reclamoFinalizadoPorResolucionSunassNoFundado(TbReclamo tbReclamo, TbUsuario tbUsuario, String numDocumentoFinalizacion, String fecha){
         
        Long numReclamo=tbReclamo.getIdCorrReclamo();                      
        return "RECLAMO N° " +numReclamo + " FINALIZÓ POR RESOLUCIÓN SUNASS NO FUNDADO N° " + numDocumentoFinalizacion+ " EL DÍA "+ fecha + " REGISTRADO POR USUARIO " + tbUsuario.getIdUsuario() + " - "+ tbUsuario.getNombreCalculado();
     }
+    
     //ID TIPO FINALIZACION: 6
     public static String reclamoFinalizadoPorPlazoImpugnacionResolucionVencido(TbReclamo tbReclamo, TbUsuario tbUsuario, Integer diasTrancurridosDesdeUltimaNotificacionResolucion, String fecha){
         
        Long numReclamo=tbReclamo.getIdCorrReclamo();                      
        return "RECLAMO N° " +numReclamo + " FINALIZÓ POR PLAZO DE IMPUGNACION DE RESOLUCION VENCIDO (" + diasTrancurridosDesdeUltimaNotificacionResolucion+ " DIA(S)) EL DIA "+ fecha ;              
     }
+    
     //ID TIPO FINALIZACION: 7,8,9
     public static String reclamoFinalizadoPorConsumoAtribuibleUsuarioAnterior(TbReclamo tbReclamo, TbUsuario tbUsuario, String descripcionFinalizacion, String numDocumentoFinalizacion, String fecha){
         

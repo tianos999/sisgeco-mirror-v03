@@ -26,7 +26,7 @@ import to.TO_MetasZonales;
 public class DelegateGerencial {
 
     private FacadeAdministrarTablasLocal facadeAdministrarTablasLocal;
-    @Autowired
+    
     private FacadeBeanBindingRecaudacionLocal facadeBeanBindingRecaudacionLocal;
 
     public FacadeAdministrarTablasLocal getFacadeAdministrarTablasLocal() {
@@ -35,9 +35,7 @@ public class DelegateGerencial {
     
     public void setFacadeAdministrarTablasLocal(FacadeAdministrarTablasLocal facadeAdministrarTablasLocal) {
         this.facadeAdministrarTablasLocal = facadeAdministrarTablasLocal;
-    }       
-    
-    /**********************************************************************************************************/
+    }
     
     public TbZonalJefe registrarTbZonalJefe(TbZonalJefe tbZonalJefe)throws Exception{
         return facadeAdministrarTablasLocal.registrarTbZonalJefe(tbZonalJefe);

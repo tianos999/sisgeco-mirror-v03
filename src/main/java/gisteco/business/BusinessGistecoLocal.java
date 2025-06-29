@@ -8,8 +8,6 @@ package gisteco.business;
 import pojo.DatosPerdidaOperacionalDespachoCisternaHidrojetNoMonetario;
 import pojo.DatosPerdidaOperacionalPurgas;
 
-
-
 /**
  *
  * @author papu

@@ -1,7 +1,3 @@
-/*
- * To change this template, choose Tools | Templates
- * and open the template in the editor.
- */
 package facturacion.dao;
 
 import comercial.dao.entity.TbAmbitoTarifarioCategoriaFacadeLocal;
@@ -57,7 +53,6 @@ import java.util.Collection;
 import java.util.Date;
 import java.util.HashMap;
 import java.util.List;
-import java.util.Locale;
 import java.util.Map;
 import java.util.zip.ZipEntry;
 import java.util.zip.ZipInputStream;
@@ -66,23 +61,17 @@ import javax.sql.DataSource;
 import net.sf.json.JSONObject;
 import org.apache.commons.codec.binary.Base64;
 import org.apache.commons.io.IOUtils;
-import org.hibernate.FetchMode;
-import org.hibernate.Query;
 import org.hibernate.Session;
 import org.hibernate.Transaction;
-import org.hibernate.criterion.Expression;
-import org.hibernate.criterion.Order;
-import org.hibernate.criterion.Restrictions;
+import org.hibernate.query.Query;
 import org.hibernate.transform.Transformers;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.jdbc.datasource.DataSourceTransactionManager;
 import pojo.AmbitoTarifarioCategoriaVolumenesAsignados_TO;
 import pojo.ImporteGeneradosConsumoCategoria;
 import pojo.ImporteGeneradosSuministro;
 import pojo.QrReciboFacturacion;
-import recaudacion.business.BusinessBeanBindingRecaudacionLocal;
 import seguridad.servicios.ServicioUsuario;
 import to.ResponseAfiliaciacionVisanet;
 import to.ResponseQRVisa;
@@ -95,7 +84,7 @@ import to.TO_AmbitoTarifarioTarifa;
 public class AdministrarTablasDAO implements AdministrarTablasDAOLocal {
 
     private static Logger verlog = LoggerFactory.getLogger(AdministrarTablasDAO.class);
-//    private Session session;
+    
     private Transaction transaccion;
     private DataSourceTransactionManager traComercial;
     private DataSource dsComercial;
@@ -104,14 +93,9 @@ public class AdministrarTablasDAO implements AdministrarTablasDAOLocal {
     private TbDistritoAmbitoTarifarioFacadeLocal tbDistritoAmbitoTarifarioFacadeLocal;
     private TbParametrosFacadeLocal tbParametrosFacadeLocal;
     private TbConceptosFacadeLocal tbConceptosFacadeLocal;
-    @Autowired
     private TbAmbitoTarifarioFacadeLocal tbAmbitoTarifarioFacadeLocal;
-    @Autowired
     private TbAmbitoTarifarioCategoriaFacadeLocal tbAmbitoTarifarioCategoriaFacadeLocal;
-    @Autowired
     private ServicioUsuario servicioUsuario;
-    @Autowired
-    private BusinessBeanBindingRecaudacionLocal businessBeanBindingRecaudacionLocal;
     private String directorio_tmp;
 
     public void setDirectorio_tmp(String directorio_tmp) {
@@ -186,7 +170,16 @@ public class AdministrarTablasDAO implements AdministrarTablasDAOLocal {
     public boolean existeVolAsigEnAmbitoCategoria(Session s, long idAmbitoTarifarioCategoria, int volumenAsignado) throws RuntimeException {
         boolean existe = false;
         TbAmbitoTarifarioCategoriaVolumenesAsignados tbAmbitoTarifarioCategoriaVolumenesAsignados;
-        Query query = s.createQuery("from TbAmbitoTarifarioCategoriaVolumenesAsignados where tbAmbitoTarifarioCategoria.idAmbitoTarifarioCategoria =? and volumenAsignado=?").setLong(0, idAmbitoTarifarioCategoria).setInteger(1, volumenAsignado);
+        
+        String hql = """
+		    		from TbAmbitoTarifarioCategoriaVolumenesAsignados 
+		    		where tbAmbitoTarifarioCategoria.idAmbitoTarifarioCategoria = :idAmbitoTarifarioCategoria and volumenAsignado = :volumenAsignado
+				""";
+        
+        Query query = s.createQuery(hql)
+        	.setParameter(0, idAmbitoTarifarioCategoria)
+        	.setParameter(1, volumenAsignado);
+        
         if (query != null) {
             if (!query.list().isEmpty()) {
                 existe = true;
@@ -198,55 +191,38 @@ public class AdministrarTablasDAO implements AdministrarTablasDAOLocal {
     @Override
     public boolean eliminarCategoria(Session s, long idCategoria) throws Exception {
         boolean ban = false;
-//        try {
-//
-//            transaccion = s.beginTransaction();
-//            transaccion.begin();
-//            TbCategoria tbCategoria = (TbCategoria) s.createCriteria(TbCategoria.class).setFetchMode("tbCategoriaVolumenMinimo", FetchMode.JOIN).setFetchMode("tbCategoriaVolumenesAsignadosCollection", FetchMode.JOIN).add(Expression.eq("idCorrCategoria", idCategoria)).uniqueResult();
-//            if (tbCategoria != null) {
-//                TbCategoriaVolumenMinimo tbCategoriaVolumenMinimo = tbCategoria.getTbCategoriaVolumenMinimo();
-//                if (tbCategoriaVolumenMinimo != null) {
-//                    s.delete(tbCategoriaVolumenMinimo);
-//                }
-//                List<TbCategoriaVolumenesAsignados> listTbCategoriaVolumenesAsignados = (List<TbCategoriaVolumenesAsignados>) tbCategoria.getTbCategoriaVolumenesAsignadosCollection();
-//                if (listTbCategoriaVolumenesAsignados != null) {
-//                    for (TbCategoriaVolumenesAsignados tbCategoriaVolumenesAsignados : listTbCategoriaVolumenesAsignados) {
-//                        s.delete(tbCategoriaVolumenesAsignados);
-//                    }
-//                }
-//                s.delete(tbCategoria);
-//                s.flush();
-//                ban = true;
-//            } else {
-//                throw new ExceptionAdministrarTablas("CATEGOR&Iacute;A NO ENCONTRADA");
-//            }
-//
-//            transaccion.commit();
-//
-//            s.clear();
-//        } catch (Exception e) {
-//            if (transaccion != null) {
-//                transaccion.rollback();
-//            }
-//            throw e;
-//        } finally {
-//        }
         return ban;
     }
 
     @Override
     public List<TbCategoria> obtenerTodasCategoria(Session s) {
         List<TbCategoria> listTbCategoria = null;
-        listTbCategoria = s.createCriteria(TbCategoria.class).addOrder(Order.asc("idCorrCategoria")).setFetchMode("tbCategoriaVolumenMinimo", FetchMode.JOIN).list();
+        
+        String hql = """
+				from TbCategoria 
+				inner join fetch tbCategoria.tbCategoriaVolumenMinimo
+				where habilitado = true
+				order by idCorrCategoria
+				""";
+        
+        listTbCategoria = s.createQuery(hql, TbCategoria.class).list();
+        
         return listTbCategoria;
     }
 
     @Override
     public TbCategoria buscarTbCategoria(Session s, long categoria) throws RuntimeException {
         TbCategoria tbCategoria = null;
-
-        tbCategoria = (TbCategoria) s.createCriteria(TbCategoria.class).add(Expression.eq("idCorrCategoria", categoria)).uniqueResult();
-
+        String hql = """
+    		from TbCategoria 
+    		where idCorrCategoria = :idCorrCategoria 
+    		and habilitado = true
+		""";
+        
+        tbCategoria = (TbCategoria) s.createQuery(hql, TbCategoria.class)
+    		.setParameter("idCorrCategoria", categoria)
+    		.uniqueResult();
+        
         return tbCategoria;
     }
 
@@ -258,14 +234,34 @@ public class AdministrarTablasDAO implements AdministrarTablasDAOLocal {
     @Override
     public TbAmbitoTarifario buscarAmbitoTarifario(Session s, long idAmbitoTarifario) throws RuntimeException {
         TbAmbitoTarifario tbAmbitoTarifario = null;
-        tbAmbitoTarifario = (TbAmbitoTarifario) s.createCriteria(TbAmbitoTarifario.class).add(Expression.eq("idAmbitoTarifario", idAmbitoTarifario)).uniqueResult();
+        
+        String hql = """
+        	from TbAmbitoTarifario	
+    		where idAmbitoTarifario = :idAmbitoTarifario
+			and habilitado = true
+		""";
+
+        tbAmbitoTarifario = (TbAmbitoTarifario) s.createQuery(hql, TbAmbitoTarifario.class)
+    		.setParameter("idAmbitoTarifario", idAmbitoTarifario)
+    		.uniqueResult();
+        
         return tbAmbitoTarifario;
     }
 
     @Override
     public List<TbAmbitoTarifario> obtenerTodosAmbitosTarifarios(Session s) throws RuntimeException {
         List<TbAmbitoTarifario> listTbAmbitoTarifario = null;
-        listTbAmbitoTarifario = s.createCriteria(TbAmbitoTarifario.class).add(Expression.eq("habilitado", true)).addOrder(Order.asc("idAmbitoTarifario")).list();
+        
+        String hql = """
+    		from TbAmbitoTarifario 
+    		where habilitado = :habilitado 
+    		Order by idAmbitoTarifario ASC	
+		""";
+        
+        listTbAmbitoTarifario = s.createQuery(hql, TbAmbitoTarifario.class)
+    		.setParameter("habilitado", true)
+    		.list();
+        
         return listTbAmbitoTarifario;
     }
 
@@ -273,7 +269,19 @@ public class AdministrarTablasDAO implements AdministrarTablasDAOLocal {
     public List<TbAmbitoTarifarioCategoria> buscarAmbTarifarioCatPorAmbTarifario(Session s, long idAmbitoTarifario) throws Exception {
         List<TbAmbitoTarifarioCategoria> listTbAmbitoTarifarioCategoria = null;
         try {
-            listTbAmbitoTarifarioCategoria = s.createCriteria(TbAmbitoTarifarioCategoria.class).setFetchMode("tbCategoria", FetchMode.JOIN).addOrder(Order.asc("ambitoTarifarioCategoria")).add(Expression.eq("tbAmbitoTarifario.idAmbitoTarifario", idAmbitoTarifario)).list();
+        	
+        	String hql = """
+				from TbAmbitoTarifarioCategoria tbAmbitoTarifarioCategoria
+				inner join fetch tbAmbitoTarifarioCategoria.tbCategoria
+				where tbAmbitoTarifarioCategoria.tbAmbitoTarifario.idAmbitoTarifario = :tbAmbitoTarifario.idAmbitoTarifario
+				and tbAmbitoTarifarioCategoria.habilitado = true
+				order by tbAmbitoTarifarioCategoria.ambitoTarifarioCategoria ASC
+			""";
+        	
+            listTbAmbitoTarifarioCategoria = s.createQuery(hql, TbAmbitoTarifarioCategoria.class)
+        		.setParameter("tbAmbitoTarifario.idAmbitoTarifario", idAmbitoTarifario)
+        		.list();
+            
         } catch (Exception ex) {
             throw ex;
         }
@@ -291,14 +299,39 @@ public class AdministrarTablasDAO implements AdministrarTablasDAOLocal {
     @Override
     public TbAmbitoTarifarioTarifa buscarAmbTarifarioTarifa(Session s, long idAmbitoTarifarioTarifa) throws RuntimeException {
         TbAmbitoTarifarioTarifa tbAmbitoTarifarioTarifa = null;
-        tbAmbitoTarifarioTarifa = (TbAmbitoTarifarioTarifa) s.createCriteria(TbAmbitoTarifarioTarifa.class).setFetchMode("tbAmbitoTarifarioCategoria", FetchMode.JOIN).addOrder(Order.asc("idCorrAmbitoTarifarioTarifa")).add(Expression.eq("idCorrAmbitoTarifarioTarifa", idAmbitoTarifarioTarifa)).uniqueResult();
+        
+        String hql = """
+			from TbAmbitoTarifarioTarifa tbAmbitoTarifarioTarifa
+			inner join fetch tbAmbitoTarifarioTarifa.tbAmbitoTarifarioCategoria tbAmbitoTarifarioCategoria
+			where tbAmbitoTarifarioTarifa.idCorrAmbitoTarifarioTarifa = :idCorrAmbitoTarifarioTarifa
+			and tbAmbitoTarifarioTarifa.tbAmbitoTarifarioCategoria.habilitado = true
+			Order by tbAmbitoTarifarioTarifa.idCorrAmbitoTarifarioTarifa ASC
+		""";
+        
+        tbAmbitoTarifarioTarifa = (TbAmbitoTarifarioTarifa) s.createQuery(hql, TbAmbitoTarifarioTarifa.class)
+    		.setParameter("idCorrAmbitoTarifarioTarifa", idAmbitoTarifarioTarifa)
+    		.uniqueResult();
+        
         return tbAmbitoTarifarioTarifa;
     }
 
     @Override
     public List<TbAmbitoTarifarioTarifa> buscarAmbTarifarioTarifPorAmbTarifarioCat(Session s, long idAmbitoTarifarioCat) throws Exception {
         List<TbAmbitoTarifarioTarifa> listTbAmbitoTarifarioTarifa = null;
-        listTbAmbitoTarifarioTarifa = s.createCriteria(TbAmbitoTarifarioTarifa.class).addOrder(Order.asc("idCorrAmbitoTarifarioTarifa")).add(Expression.eq("tbAmbitoTarifarioCategoria.ambitoTarifarioCategoria", idAmbitoTarifarioCat)).list();
+        
+        String hql = """
+        	from TbAmbitoTarifarioTarifa tbAmbitoTarifarioTarifa 
+			inner join fetch tbAmbitoTarifarioTarifa.tbAmbitoTarifarioCategoria tbAmbitoTarifarioCategoria
+			where tbAmbitoTarifarioTarifa.tbAmbitoTarifarioCategoria.ambitoTarifarioCategoria = :tbAmbitoTarifarioCategoria.ambitoTarifarioCategoria
+			and tbAmbitoTarifarioTarifa.tbAmbitoTarifarioCategoria.habilitado = true
+			and tbAmbitoTarifarioTarifa.habilitado = true
+			order by tbAmbitoTarifarioTarifa.idCorrAmbitoTarifarioTarifa ASC
+			""";
+        
+        listTbAmbitoTarifarioTarifa = s.createQuery(hql, TbAmbitoTarifarioTarifa.class)
+    		.setParameter("tbAmbitoTarifarioCategoria.ambitoTarifarioCategoria", idAmbitoTarifarioCat)
+    		.list();
+        
         return listTbAmbitoTarifarioTarifa;
     }
 
@@ -319,7 +352,7 @@ public class AdministrarTablasDAO implements AdministrarTablasDAOLocal {
                 }
                 tbAmbitoTarifario.setHabilitado(true);
                 tbAmbitoTarifario.setCargoFijo(new BigDecimal(to_AmbitoTarifario.getCargoFijo()));
-                s.update(tbAmbitoTarifario);
+                s.merge(tbAmbitoTarifario);
                 s.flush();
                 ban = true;
             } else {
@@ -327,7 +360,7 @@ public class AdministrarTablasDAO implements AdministrarTablasDAOLocal {
                 tbAmbitoTarifario.setDescripcion("SIN ASIGNAR");
                 tbAmbitoTarifario.setHabilitado(true);
                 tbAmbitoTarifario.setCargoFijo(new BigDecimal(to_AmbitoTarifario.getCargoFijo()));
-                s.save(tbAmbitoTarifario);
+                s.persist(tbAmbitoTarifario);
                 s.flush();
                 ban = true;
                 to_AmbitoTarifario.setIdAmbitoTarifario(tbAmbitoTarifario.getIdAmbitoTarifario());
@@ -349,19 +382,19 @@ public class AdministrarTablasDAO implements AdministrarTablasDAOLocal {
         try {
             transaccion = s.beginTransaction();
             transaccion.begin();
-            s.update(tbAmbitoTarifarioCategoria);
+            s.merge(tbAmbitoTarifarioCategoria);
             TbAmbitoTarifarioCategoriaVolumenMinimo tbAmbitoTarifarioCategoriaVolumenMinimo = tbAmbitoTarifarioCategoria.getTbAmbitoTarifarioCategoriaVolumenMinimo();
             if (tbAmbitoTarifarioCategoriaVolumenMinimo == null) {
                 tbAmbitoTarifarioCategoriaVolumenMinimo = new TbAmbitoTarifarioCategoriaVolumenMinimo();
                 tbAmbitoTarifarioCategoriaVolumenMinimo.setTbAmbitoTarifarioCategoria(tbAmbitoTarifarioCategoria);
                 tbAmbitoTarifarioCategoriaVolumenMinimo.setIdAmbitoTarifarioCategoria(tbAmbitoTarifarioCategoria.getIdAmbitoTarifarioCategoria());
-                s.save(tbAmbitoTarifarioCategoriaVolumenMinimo);
+                s.persist(tbAmbitoTarifarioCategoriaVolumenMinimo);
             } else {
                 tbAmbitoTarifarioCategoriaVolumenMinimo.setVolumenMinimo(volumenMinimo);
-                s.update(tbAmbitoTarifarioCategoriaVolumenMinimo);
+                s.merge(tbAmbitoTarifarioCategoriaVolumenMinimo);
             }
             tbAmbitoTarifarioCategoria.setTbAmbitoTarifarioCategoriaVolumenMinimo(tbAmbitoTarifarioCategoriaVolumenMinimo);
-            s.update(tbAmbitoTarifarioCategoria);
+            s.merge(tbAmbitoTarifarioCategoria);
             s.flush();
             ejecutarOperacionesCatVolAsig(s, tbAmbitoTarifarioCategoria, listVolumenAsignados);
             ejecutarOperacionesAmbitoTarifarioTarifa(s, tbAmbitoTarifarioCategoria, listTO_AmbitoTarifarioTarifa);
@@ -396,16 +429,16 @@ public class AdministrarTablasDAO implements AdministrarTablasDAOLocal {
             tbAmbitoTarifarioCategoria.setHabilitado(true);
             tbAmbitoTarifarioCategoria.setTbAmbitoTarifario(tbAmbitoTarifario);
             tbAmbitoTarifarioCategoria.setTbCategoria(tbCategoria);
-            s.save(tbAmbitoTarifarioCategoria);
+            s.persist(tbAmbitoTarifarioCategoria);
             s.flush();
             TbAmbitoTarifarioCategoriaVolumenMinimo tbAmbitoTarifarioCategoriaVolumenMinimo = new TbAmbitoTarifarioCategoriaVolumenMinimo();
             tbAmbitoTarifarioCategoriaVolumenMinimo.setTbAmbitoTarifarioCategoria(tbAmbitoTarifarioCategoria);
             tbAmbitoTarifarioCategoriaVolumenMinimo.setIdAmbitoTarifarioCategoria(tbAmbitoTarifarioCategoria.getIdAmbitoTarifarioCategoria());
             tbAmbitoTarifarioCategoriaVolumenMinimo.setVolumenMinimo(volumenMinimo);
-            s.save(tbAmbitoTarifarioCategoriaVolumenMinimo);
+            s.persist(tbAmbitoTarifarioCategoriaVolumenMinimo);
             s.flush();
             tbAmbitoTarifarioCategoria.setTbAmbitoTarifarioCategoriaVolumenMinimo(tbAmbitoTarifarioCategoriaVolumenMinimo);
-            s.update(tbAmbitoTarifarioCategoria);
+            s.merge(tbAmbitoTarifarioCategoria);
             s.flush();
             ejecutarOperacionesAmbitoTarifarioTarifa(s, tbAmbitoTarifarioCategoria, listTO_AmbitoTarifarioTarifa);
             ejecutarOperacionesCatVolAsig(s, tbAmbitoTarifarioCategoria, listVolumenAsignados);
@@ -495,18 +528,18 @@ public class AdministrarTablasDAO implements AdministrarTablasDAOLocal {
         }
 
         for (TbAmbitoTarifarioTarifa ambitoTarifarioTarifa : eliminados) {
-            s.delete(ambitoTarifarioTarifa);
+            s.remove(ambitoTarifarioTarifa);
             originales.remove(ambitoTarifarioTarifa);
             s.flush();
         }
 
         for (TbAmbitoTarifarioTarifa ambitoTarifarioTarifa : modificados) {
-            s.update(ambitoTarifarioTarifa);
+            s.merge(ambitoTarifarioTarifa);
             s.flush();
         }
 
         for (TbAmbitoTarifarioTarifa ambitoTarifarioTarifa : nuevos) {
-            s.save(ambitoTarifarioTarifa);
+            s.persist(ambitoTarifarioTarifa);
             s.flush();
         }
 
@@ -593,24 +626,26 @@ public class AdministrarTablasDAO implements AdministrarTablasDAOLocal {
 
         for (TbAmbitoTarifarioCategoriaVolumenesAsignados volumenesAsignados : eliminados) {
             volumenesAsignados.setHabilitado(false);
-            s.update(volumenesAsignados);
+            s.merge(volumenesAsignados);
             s.flush();
         }
 
         for (TbAmbitoTarifarioCategoriaVolumenesAsignados volumenesAsignados : modificados) {
-            s.update(volumenesAsignados);
+            s.merge(volumenesAsignados);
             s.flush();
         }
 
         for (TbAmbitoTarifarioCategoriaVolumenesAsignados volumenesAsignados : nuevos) {
-            s.save(volumenesAsignados);
+            s.persist(volumenesAsignados);
             s.flush();
         }
     }
 
     public boolean exiteCatEnAmbitoTarifario(Session s, long idAmbitoTarifario, long idCategoria) throws RuntimeException {
         boolean existe = false;
-        Query query = s.createQuery("from TbAmbitoTarifarioCategoria where tbAmbitoTarifario.idAmbitoTarifario=? and tbCategoria.idCorrCategoria =?").setLong(0, idAmbitoTarifario).setLong(1, idCategoria);
+        Query query = s.createQuery("from TbAmbitoTarifarioCategoria where tbAmbitoTarifario.idAmbitoTarifario=? and tbCategoria.idCorrCategoria =?")
+        	.setParameter(0, idAmbitoTarifario)
+        	.setParameter(1, idCategoria);
         if (query != null) {
             if (!query.list().isEmpty()) {
                 existe = true;
@@ -623,20 +658,31 @@ public class AdministrarTablasDAO implements AdministrarTablasDAOLocal {
     public boolean eliminarAmbitoTarifarioCategoria(Session s, long idAmbitoTarifarioCategoria) throws Exception {
         boolean ban = false;
         try {
-
             transaccion = s.beginTransaction();
             transaccion.begin();
             TbAmbitoTarifarioCategoria tbAmbitoTarifarioCategoria = (TbAmbitoTarifarioCategoria) s.get(TbAmbitoTarifarioCategoria.class, (Serializable) idAmbitoTarifarioCategoria);
+            
             if (tbAmbitoTarifarioCategoria == null) {
                 throw new ExceptionAdministrarTablas("CATEGOR&Iacute;A DE &Aacute;MBITO TARIFARIO NO ENCONTRADO");
             }
-            List<TbAmbitoTarifarioTarifa> listTbAmbitoTarifarioTarifa = s.createCriteria(TbAmbitoTarifarioTarifa.class).addOrder(Order.asc("idCorrAmbitoTarifarioTarifa")).add(Expression.eq("tbAmbitoTarifarioCategoria.ambitoTarifarioCategoria", idAmbitoTarifarioCategoria)).list();
+            
+            String hql = """
+            	from TbAmbitoTarifarioTarifa tbAmbitoTarifarioTarifa 
+            	where tbAmbitoTarifarioTarifa.tbAmbitoTarifarioCategoria.ambitoTarifarioCategoria = :tbAmbitoTarifarioCategoria.ambitoTarifarioCategoria
+            	order by tbAmbitoTarifarioTarifa.idCorrAmbitoTarifarioTarifa ASC
+            	""";
+            
+            List<TbAmbitoTarifarioTarifa> listTbAmbitoTarifarioTarifa = s.createQuery(hql, TbAmbitoTarifarioTarifa.class)
+        		.setParameter("tbAmbitoTarifarioCategoria.ambitoTarifarioCategoria", idAmbitoTarifarioCategoria)
+        		.list();
+            
             if (listTbAmbitoTarifarioTarifa != null) {
                 for (TbAmbitoTarifarioTarifa tbAmbitoTarifarioTarifa : listTbAmbitoTarifarioTarifa) {
-                    s.delete(tbAmbitoTarifarioTarifa);
+                    s.remove(tbAmbitoTarifarioTarifa);
                 }
             }
-            s.delete(tbAmbitoTarifarioCategoria);
+            
+            s.remove(tbAmbitoTarifarioCategoria);
             ban = true;
             transaccion.commit();
             s.clear();
@@ -662,14 +708,14 @@ public class AdministrarTablasDAO implements AdministrarTablasDAOLocal {
             transaccion.begin();
             tbDistritoAmbitoTarifario.setIdAmbitoTarifario(tbAmbitoTarifario);
             tbDistritoAmbitoTarifario.setTbDistrito(new TbDistrito(tbDistritoAmbitoTarifario.getTbDistritoAmbitoTarifarioPK()));
-            s.save(tbDistritoAmbitoTarifario);
+            s.persist(tbDistritoAmbitoTarifario);
             s.flush();
             if (tbAmbitoTarifario.getDescripcion().equalsIgnoreCase("SIN ASIGNAR")) {
                 tbAmbitoTarifario.setDescripcion(descripcion);
             } else {
                 tbAmbitoTarifario.setDescripcion(tbAmbitoTarifario.getDescripcion().concat("," + descripcion));
             }
-            s.update(tbAmbitoTarifario);
+            s.merge(tbAmbitoTarifario);
             s.flush();
             transaccion.commit();
             s.clear();
@@ -689,7 +735,10 @@ public class AdministrarTablasDAO implements AdministrarTablasDAOLocal {
         TbAmbitoTarifario tbAmbitoTarifario = null;
         try {
 
-            Query query = s.createQuery("FROM TbDistritoAmbitoTarifario t WHERE t.tbDistritoAmbitoTarifarioPK.idProvincia = ? AND t.tbDistritoAmbitoTarifarioPK.idDistrito= ?").setInteger(0, idProvincia).setInteger(1, idDistrito);
+            Query query = s.createQuery("FROM TbDistritoAmbitoTarifario t WHERE t.tbDistritoAmbitoTarifarioPK.idProvincia = ? AND t.tbDistritoAmbitoTarifarioPK.idDistrito= ?")
+        		.setParameter(0, idProvincia)
+        		.setParameter(1, idDistrito);
+            
             if (query.uniqueResult() != null) {
                 TbDistritoAmbitoTarifario tbDistritoAmbitoTarifario = (TbDistritoAmbitoTarifario) query.uniqueResult();
                 tbAmbitoTarifario = (TbAmbitoTarifario) s.get(TbAmbitoTarifario.class, (Serializable) tbDistritoAmbitoTarifario.getIdAmbitoTarifario().getIdAmbitoTarifario());
@@ -709,15 +758,26 @@ public class AdministrarTablasDAO implements AdministrarTablasDAOLocal {
     public boolean modificaDistritoAmbitoTarifario(Session s, int idProvincia, int idDistrito, long nuevoidAmbitoTarifario, long idAmbitoTarifario, String descripcion) throws Exception {
         boolean ban = false;
         try {
-
             transaccion = s.beginTransaction();
             transaccion.begin();
-            TbDistritoAmbitoTarifario tbDistritoAmbitoTarifario = (TbDistritoAmbitoTarifario) s.createCriteria(TbDistritoAmbitoTarifario.class).setFetchMode("tbAmbitoTarifario", FetchMode.JOIN).add(Expression.eq("tbDistritoAmbitoTarifarioPK.idProvincia", idProvincia)).add(Expression.eq("tbDistritoAmbitoTarifarioPK.idDistrito", idDistrito)).uniqueResult();
+            
+			String hql = """
+				from TbDistritoAmbitoTarifario tbDistritoAmbitoTarifario 
+				inner join fetch tbDistritoAmbitoTarifario.idAmbitoTarifario
+				where tbDistritoAmbitoTarifario.tbDistritoAmbitoTarifarioPK.idProvincia = :tbDistritoAmbitoTarifarioPK.idProvincia
+				and tbDistritoAmbitoTarifario.tbDistritoAmbitoTarifarioPK.idDistrito = :tbDistritoAmbitoTarifarioPK.idDistrito
+				""";
+            
+            TbDistritoAmbitoTarifario tbDistritoAmbitoTarifario = (TbDistritoAmbitoTarifario) s.createQuery(hql, TbDistritoAmbitoTarifario.class)
+        		.setParameter("tbDistritoAmbitoTarifarioPK.idProvincia", idProvincia)
+        		.setParameter("tbDistritoAmbitoTarifarioPK.idDistrito", idDistrito)
+        		.uniqueResult();
+            
             if (tbDistritoAmbitoTarifario != null) {
                 TbAmbitoTarifario tbAmbitoBuscado = (TbAmbitoTarifario) s.get(TbAmbitoTarifario.class, (Serializable) nuevoidAmbitoTarifario);
                 tbDistritoAmbitoTarifario.setIdAmbitoTarifario(tbAmbitoBuscado);
                 tbDistritoAmbitoTarifario.setFechaAsociacion(new Fecha().getDate());
-                s.update(tbDistritoAmbitoTarifario);
+                s.merge(tbDistritoAmbitoTarifario);
                 TbAmbitoTarifario tbAmbitoTarifario = (TbAmbitoTarifario) s.get(TbAmbitoTarifario.class, (Serializable) idAmbitoTarifario);
                 if (tbAmbitoTarifario == null) {
                     throw new ExceptionAdministrarTablas("&Aacute;MBITO TARIFARIO NO ENCONTRADO");
@@ -729,7 +789,7 @@ public class AdministrarTablasDAO implements AdministrarTablasDAOLocal {
                 } else if (tbAmbitoTarifario.getDescripcion().equals(descripcion)) {
                     tbAmbitoTarifario.setDescripcion("SIN ASIGNAR");
                 }
-                s.update(tbAmbitoTarifario);
+                s.merge(tbAmbitoTarifario);
                 TbAmbitoTarifario tbAmbitoTarifario2 = tbAmbitoBuscado;
                 if (tbAmbitoTarifario2 == null) {
                     throw new ExceptionAdministrarTablas("&Aacute;MBITO TARIFARIO NO ENCONTRADO");
@@ -739,7 +799,7 @@ public class AdministrarTablasDAO implements AdministrarTablasDAOLocal {
                 } else {
                     tbAmbitoTarifario2.setDescripcion(tbAmbitoTarifario2.getDescripcion().concat("," + descripcion));
                 }
-                s.update(tbAmbitoTarifario2);
+                s.merge(tbAmbitoTarifario2);
                 ban = true;
                 transaccion.commit();
                 s.clear();
@@ -757,7 +817,15 @@ public class AdministrarTablasDAO implements AdministrarTablasDAOLocal {
     @Override
     public List<TbConceptos> buscarTodosTbConceptos(Session session) throws RuntimeException {
         List<TbConceptos> lista = null;
-        lista = session.createCriteria(TbConceptos.class).addOrder(Order.asc("idConcepto")).list();
+        // Using HQL to fetch all TbConceptos ordered by idConcepto
+        
+        String hql = """
+			from TbConceptos tbConceptos
+			order by tbConceptos.idConcepto ASC
+		""";
+        
+        lista = session.createQuery(hql, TbConceptos.class)
+    		.list();
         return lista;
     }
 
@@ -811,21 +879,25 @@ public class AdministrarTablasDAO implements AdministrarTablasDAOLocal {
     @Override
     public TbPeriodoEstadoDistrito buscarPeriodoEstado(Session s, int id_provincia, int id_distrito, int id_ciclo, int anio, int mes) throws Exception {
         TbPeriodoEstadoDistrito periodo = (TbPeriodoEstadoDistrito) s.createQuery("from TbPeriodoEstadoDistrito as o where o.tbPeriodoEstadoDistritoPK.idPeriodoAnio=? and o.tbPeriodoEstadoDistritoPK.idPeriodoMes=? and o.tbPeriodoEstadoDistritoPK.idProvinciaCiclo=? and o.tbPeriodoEstadoDistritoPK.idDistritoCiclo=? and o.tbPeriodoEstadoDistritoPK.idCiclo=? ")
-                .setInteger(0, anio)
-                .setInteger(1, mes)
-                .setInteger(2, id_provincia)
-                .setInteger(3, id_distrito)
-                .setInteger(4, id_ciclo)
-                .uniqueResult();
+	        .setParameter(0, anio)
+	        .setParameter(1, mes)
+	        .setParameter(2, id_provincia)
+	        .setParameter(3, id_distrito)
+	        .setParameter(4, id_ciclo)
+	        .uniqueResult();
 
         return periodo;
-
     }
 
     @Override
     public List<AmbitoTarifarioCategoriaVolumenesAsignados_TO> buscarAmbitoTarifarioCategoriaVolumenesAsignadosPorProvinciaDistritoCategoria(Session s, int id_provincia, int id_distrito, int id_corr_categoria) throws RuntimeException {
         List<AmbitoTarifarioCategoriaVolumenesAsignados_TO> listaAmbitoTarifarioCategoriaVolumenesAsignados = null;
-        listaAmbitoTarifarioCategoriaVolumenesAsignados = s.createSQLQuery("select * from sp_fac_buscar_ambito_tarifario_cate_vol_asignado(?,?,?)").setInteger(0, id_provincia).setInteger(1, id_distrito).setInteger(2, id_corr_categoria).setResultTransformer(Transformers.aliasToBean(AmbitoTarifarioCategoriaVolumenesAsignados_TO.class)).list();
+        listaAmbitoTarifarioCategoriaVolumenesAsignados = s.createNativeQuery("select * from sp_fac_buscar_ambito_tarifario_cate_vol_asignado(?,?,?)")
+    		.setParameter(0, id_provincia)
+    		.setParameter(1, id_distrito)
+    		.setParameter(2, id_corr_categoria)
+    		.setResultTransformer(Transformers.aliasToBean(AmbitoTarifarioCategoriaVolumenesAsignados_TO.class))
+    		.list();
         return listaAmbitoTarifarioCategoriaVolumenesAsignados;
     }
 
@@ -867,14 +939,22 @@ public class AdministrarTablasDAO implements AdministrarTablasDAOLocal {
     @Override
     public List<TbBanco> buscarTodosTbBanco(Session s) {
         List<TbBanco> lista = null;
-        lista = s.createCriteria(TbBanco.class).addOrder(Order.asc("idBanco")).list();
+        
+        String hql = """
+    		from TbBanco tbBanco order by tbBanco.idBanco ASC""";
+        lista = s.createQuery(hql, TbBanco.class).list();
+        
         return lista;
     }
 
     @Override
     public List<TbBancoEmpresa> buscarTodosTbBancoEmpresa(Session s) {
         List<TbBancoEmpresa> lista = null;
-        lista = s.createCriteria(TbBancoEmpresa.class).addOrder(Order.asc("idCorrBancoEmpresa")).list();
+        
+        String hql = """
+        	from TbBancoEmpresa tbBancoEmpresa order by tbBancoEmpresa.idCorrBancoEmpresa ASC""";
+        lista = s.createQuery(hql, TbBancoEmpresa.class).list();
+        
         return lista;
     }
 
@@ -882,7 +962,16 @@ public class AdministrarTablasDAO implements AdministrarTablasDAOLocal {
     public List<TbAsientosInterface> buscarConceptosAsientos(Session s, long idConcepto) throws Exception {
         List<TbAsientosInterface> listaTbAsientosInterface = null;
         try {
-            listaTbAsientosInterface = s.createCriteria(TbAsientosInterface.class).addOrder(Order.asc("tbAsientosInterfacePK.idMomento")).add(Expression.eq("tbAsientosInterfacePK.idConcepto", idConcepto)).list();
+            
+			String hql = """
+				from TbAsientosInterface tbAsientosInterface 
+				where tbAsientosInterface.tbAsientosInterfacePK.idConcepto = :tbAsientosInterfacePK.idConcepto
+				order by tbAsientosInterface.tbAsientosInterfacePK.idMomento ASC
+				""";
+        	
+        	listaTbAsientosInterface = s.createQuery(hql, TbAsientosInterface.class)
+        		.setParameter("tbAsientosInterfacePK.idConcepto", idConcepto)
+        		.list();
         } catch (Exception ex) {
             throw ex;
         }
@@ -896,7 +985,6 @@ public class AdministrarTablasDAO implements AdministrarTablasDAOLocal {
             for (TbAsientosInterface tbAsientosInterface : listaTbAsientosInterface) {
                 s.saveOrUpdate(tbAsientosInterface);
                 s.flush();
-                //s.evict(tbAsientosInterface);
             }
         } catch (Exception ex) {
             throw ex;
@@ -911,11 +999,20 @@ public class AdministrarTablasDAO implements AdministrarTablasDAOLocal {
     public List<TbCargosSuministro> buscarTbCargosSuministro(Session s, Long numInscripcion) throws Exception {
         List<TbCargosSuministro> listaCargosSuministro = null;
         try {
-            listaCargosSuministro = s.createCriteria(TbCargosSuministro.class)
-                    .add(Restrictions.eq("idEstadoCargoT", Parametro.IdEstadoCargoSuministro_POR_FACTURAR.getVal()))
-                    .add(Restrictions.eq("tbSuministro.numInscripcion", numInscripcion))
-                    .add(Restrictions.isNull("tbHistoricoFacturacion.idCorrHistoricoFacturacion"))
-                    .addOrder(Order.asc("idCorrCargosSuministro")).list();
+            
+			String hql = """
+				from TbCargosSuministro tbCargosSuministro
+				where tbCargosSuministro.idEstadoCargoT = :idEstadoCargoT
+				and tbCargosSuministro.tbSuministro.numInscripcion = :tbSuministro.numInscripcion
+				and tbCargosSuministro.tbHistoricoFacturacion.idCorrHistoricoFacturacion = :tbHistoricoFacturacion.idCorrHistoricoFacturacion
+				order by tbCargosSuministro.idCorrCargosSuministro ASC
+				""";
+        	
+        	listaCargosSuministro = s.createQuery(hql, TbCargosSuministro.class)
+	            .setParameter("idEstadoCargoT", Parametro.IdEstadoCargoSuministro_POR_FACTURAR.getVal())
+	            .setParameter("tbSuministro.numInscripcion", numInscripcion)
+	            .setParameter("tbHistoricoFacturacion.idCorrHistoricoFacturacion", null)
+	            .list();
         } catch (Exception ex) {
             throw ex;
         }
@@ -927,7 +1024,9 @@ public class AdministrarTablasDAO implements AdministrarTablasDAOLocal {
     public TbCargosSuministro buscarTbCargo(Session s, Long idCargo) throws Exception {
         TbCargosSuministro tbCargo = null;
         try {
-            tbCargo = (TbCargosSuministro) s.getNamedQuery("TbCargosSuministro.findByIdCorrCargosSuministro").setLong("idCorrCargosSuministro", idCargo).uniqueResult();
+            tbCargo = (TbCargosSuministro) s.getNamedQuery("TbCargosSuministro.findByIdCorrCargosSuministro")
+        		.setParameter("idCorrCargosSuministro", idCargo)
+        		.uniqueResult();
         } catch (Exception e) {
             verlog.warn("Error en ADMINISTRARTABLASDAO buscarTbCargo" + e.getMessage(), e);
         }
@@ -938,7 +1037,10 @@ public class AdministrarTablasDAO implements AdministrarTablasDAOLocal {
     public void eliminarCargo(Session s, Long idCargo, String observacion) throws Exception {
         TbCargosSuministro tbCargoSuministro;
         try {
-            tbCargoSuministro = (TbCargosSuministro) s.getNamedQuery("TbCargosSuministro.findByIdCorrCargosSuministro").setLong("idCorrCargosSuministro", idCargo).uniqueResult();
+            tbCargoSuministro = (TbCargosSuministro) s.getNamedQuery("TbCargosSuministro.findByIdCorrCargosSuministro")
+        		.setParameter("idCorrCargosSuministro", idCargo)
+        		.uniqueResult();
+            
             if (tbCargoSuministro == null) {
                 throw new ExceptionComercial("CARGO DE SUMINISTRO NO ENCONTRADO");
             }
@@ -966,11 +1068,8 @@ public class AdministrarTablasDAO implements AdministrarTablasDAOLocal {
             tbCargosSuministroAnulados.setFechaAnulacion(fechaAnulacion);
             tbCargosSuministroAnulados.setIdUsuarioAnulacion(servicioUsuario.getDniUsuario());
             s.persist(tbCargosSuministroAnulados);
-            s.delete(tbCargoSuministro);
+            s.remove(tbCargoSuministro);
             s.flush();
-            //Query createQuery = s.createQuery("DELETE FROM TbCargosSuministro t WHERE t.idCorrCargosSuministro = :numCargo");
-            //createQuery.setLong("numCargo",tbCargoSuministro.getIdCorrCargosSuministro());
-            //createQuery.executeUpdate();
         } catch (Exception e) {
             e.printStackTrace();
             throw e;
@@ -1053,42 +1152,59 @@ public class AdministrarTablasDAO implements AdministrarTablasDAOLocal {
     public TbPeriodo obtenerPeriodo(Session s, int anio, int mes) throws Exception {
         TbPeriodo tbPeriodo = null;
         tbPeriodo = (TbPeriodo) s.getNamedQuery("TbPeriodo.findByIdPeriodoAnioMes")
-                .setInteger("idPeriodoAnio", anio)
-                .setInteger("idPeriodoMes", mes).uniqueResult();
+            .setParameter("idPeriodoAnio", anio)
+            .setParameter("idPeriodoMes", mes)
+            .uniqueResult();
         return tbPeriodo;
     }
 
     @Override
     public List<TbBancoEmpresaCuentaCorriente> buscarTodosTbBancoEmpresaCuentaCorriente(Session s) {
         List<TbBancoEmpresaCuentaCorriente> lista = null;
-        lista = s.createCriteria(TbBancoEmpresaCuentaCorriente.class).addOrder(Order.asc("idCorrBancoEmpresaCuentaCorriente")).list();
+        
+        String hql = """
+    		from TbBancoEmpresaCuentaCorriente tbBancoEmpresaCuentaCorriente
+			order by tbBancoEmpresaCuentaCorriente.idCorrBancoEmpresaCuentaCorriente ASC""";
+
+        lista = s.createQuery(hql, TbBancoEmpresaCuentaCorriente.class)
+    		.list();
         return lista;
     }
 
     @Override
     public String enviarPeticionQR(Session s, Integer mes, Integer anio, String fechaEmision, Integer cantidad) throws Exception {
         TbPeticionCodigoQr tbPeticionCodigoQr = null;
-
+        
         File fileQrs;
         BufferedWriter bw;
         List<QrReciboFacturacion> lista;
         String idProceso;
         try {
-            TbDatosConexionQr tbDatosConexionQr = (TbDatosConexionQr) s.createCriteria(TbDatosConexionQr.class).add(Restrictions.eq("flagHabilitado", Boolean.TRUE)).uniqueResult();
+        	
+        	String hql = """
+				from TbDatosConexionQr tbDatosConexionQr
+				where tbDatosConexionQr.flagHabilitado = :flagHabilitado
+			""";
+        	
+            TbDatosConexionQr tbDatosConexionQr = (TbDatosConexionQr) s.createQuery(hql, TbDatosConexionQr.class)
+        		.setParameter("flagHabilitado", Boolean.TRUE)
+        		.uniqueResult();
+            
             if (tbDatosConexionQr == null) {
                 throw new ExceptionComercial("NO SE ENCONTRÓ DATOS DE CONEXIÓN");
             }
+            
             String tokenSeguridad = VisanetUtil.crearTokenSeguridad(tbDatosConexionQr.getSecurityApi(), tbDatosConexionQr.getAccessKey(), tbDatosConexionQr.getSecretKey());
             System.out.println(" tokenSeguridad = |" + tokenSeguridad + "|");
 
             Map condiciones = new HashMap();
             condiciones.put("mesFacturacion", mes);
             condiciones.put("anioFacturacion", anio);
-            Integer resultado = (Integer) s.createSQLQuery("SELECT * FROM sp_insertar_recibos_sin_qr(?,?,?)")
-                    .setInteger(0, mes)
-                    .setInteger(1, anio)
-                    .setString(2, servicioUsuario.getDniUsuario())
-                    .uniqueResult();
+            Integer resultado = (Integer) s.createNativeQuery("SELECT * FROM sp_insertar_recibos_sin_qr(?,?,?)")
+                .setParameter(0, mes)
+                .setParameter(1, anio)
+                .setParameter(2, servicioUsuario.getDniUsuario())
+                .uniqueResult();
 
             Date now = Calendar.getInstance().getTime();
             String diaHora = Fecha.getFechaVisanetDiaHora(now);
@@ -1098,9 +1214,9 @@ public class AdministrarTablasDAO implements AdministrarTablasDAOLocal {
             bw = new BufferedWriter(new FileWriter(fileQrs));
 
             lista = s.getNamedQuery("QrReciboFacturacion.getQrReciboFacturacion")
-                    .setDate(0, (new Fecha(fechaEmision)).getDate())
-                    .setString(1, Parametro.idEstadoImagenCodigoQR_NO_GENERADA.getVal())
-                    .list();
+	            .setParameter(0, (new Fecha(fechaEmision)).getDate())
+	            .setParameter(1, Parametro.idEstadoImagenCodigoQR_NO_GENERADA.getVal())
+	            .list();
 
             long offset, cantRegistrosPaginado, cantRegistros;
             int limit, cantidadTotalRegistros;
@@ -1109,23 +1225,21 @@ public class AdministrarTablasDAO implements AdministrarTablasDAOLocal {
             offset = 0;
             cantidadTotalRegistros = 0;
             tbPeticionCodigoQr = new TbPeticionCodigoQr();
-
+            
             if (cantidad > 0) {//Se envió cantidad
                 limit = cantidad;
-        //        System.out.println("SE ENVIÓ CANTIDAD = " + cantidad);
                 lista = s.getNamedQuery("QrReciboFacturacion.getQrReciboFacturacionPaginado")
-                        .setDate(0, (new Fecha(fechaEmision)).getDate())
-                        .setString(1, Parametro.idEstadoImagenCodigoQR_NO_GENERADA.getVal())
-                        .setLong(2, offset)
-                        .setLong(3, limit)
+                        .setParameter(0, (new Fecha(fechaEmision)).getDate())
+                        .setParameter(1, Parametro.idEstadoImagenCodigoQR_NO_GENERADA.getVal())
+                        .setParameter(2, offset)
+                        .setParameter(3, limit)
                         .list();
                 cantidadTotalRegistros += lista.size();
-               // System.out.println("cantidadTotalRegistros = " + cantidadTotalRegistros);
+                
                 for (QrReciboFacturacion recibo : lista) {
                     String fila = "DYNAMIC|" + recibo.getIdCorrRecfac() + "|604|" + (recibo.getTotalPendiente().add(recibo.getSaldoReciboAnteriores())).setScale(2, BigDecimal.ROUND_HALF_UP) + "|" + Fecha.getFechaVisanet(new Fecha(recibo.getFechaVencimiento(), Fecha.DATE_FORMAT_SIMPLE).getDate()) + "|num_inscripcion:" + recibo.getNumInscripcion() + "#recibo:" + recibo.getRecibo() + "\n";
                     bw.write(fila);
                     bw.flush();
-                    //this.updateEstadoImagenQR(s, recibo.getIdCorrCodigoQr(), Parametro.idEstadoImagenCodigoQR_PENDIENTE_DE_GENERACION.getVal());
                 }
             } else {
                 if (cantRegistros >= 1200) {//Paginamos si es >= 1200
@@ -1136,17 +1250,18 @@ public class AdministrarTablasDAO implements AdministrarTablasDAOLocal {
                     while (offset < cantRegistros) {
                         System.out.println("offset = " + offset);
                         lista = s.getNamedQuery("QrReciboFacturacion.getQrReciboFacturacionPaginado")
-                                .setDate(0, (new Fecha(fechaEmision)).getDate())
-                                .setString(1, Parametro.idEstadoImagenCodigoQR_NO_GENERADA.getVal())
-                                .setLong(2, offset)
-                                .setLong(3, limit)
-                                .list();
+	                        .setParameter(0, (new Fecha(fechaEmision)).getDate())
+	                        .setParameter(1, Parametro.idEstadoImagenCodigoQR_NO_GENERADA.getVal())
+	                        .setParameter(2, offset)
+	                        .setParameter(3, limit)
+	                        .list();
+                        
+                        System.out.println("lista.size() = " + lista.size());
                         cantidadTotalRegistros += lista.size();
                         for (QrReciboFacturacion recibo : lista) {
                             String fila = "DYNAMIC|" + recibo.getIdCorrRecfac() + "|604|" + (recibo.getTotalPendiente().add(recibo.getSaldoReciboAnteriores())).setScale(2, BigDecimal.ROUND_HALF_UP) + "|" + Fecha.getFechaVisanet(new Fecha(recibo.getFechaVencimiento(), Fecha.DATE_FORMAT_SIMPLE).getDate()) + "|num_inscripcion:" + recibo.getNumInscripcion() + "#recibo:" + recibo.getRecibo() + "\n";
                             bw.write(fila);
                             bw.flush();
-                            //this.updateEstadoImagenQR(s, recibo.getIdCorrCodigoQr(), Parametro.idEstadoImagenCodigoQR_PENDIENTE_DE_GENERACION.getVal());
                         }
                         offset += limit;
                         lista.clear();
@@ -1154,19 +1269,20 @@ public class AdministrarTablasDAO implements AdministrarTablasDAOLocal {
                 } else {
                     //System.out.println("CANTIDAD < 1200, NO PAGINADO");
                     limit = (int) cantRegistros;
-                    lista = s.getNamedQuery("QrReciboFacturacion.getQrReciboFacturacionPaginado")                            
-                            .setDate(0, (new Fecha(fechaEmision)).getDate())
-                            .setString(1, Parametro.idEstadoImagenCodigoQR_NO_GENERADA.getVal())
-                            .setLong(2, offset)
-                            .setLong(3, limit)
-                            .list();
+                    lista = s.getNamedQuery("QrReciboFacturacion.getQrReciboFacturacionPaginado")
+                        .setParameter(0, (new Fecha(fechaEmision)).getDate())
+                        .setParameter(1, Parametro.idEstadoImagenCodigoQR_NO_GENERADA.getVal())
+                        .setParameter(2, offset)
+                        .setParameter(3, limit)
+                        .list();
+                    
+                    System.out.println("lista.size() = " + lista.size());
                     cantidadTotalRegistros += lista.size();
                     System.out.println("cantidadTotalRegistros = " + cantidadTotalRegistros);
                     for (QrReciboFacturacion recibo : lista) {
                         String fila = "DYNAMIC|" + recibo.getIdCorrRecfac() + "|604|" + (recibo.getTotalPendiente().add(recibo.getSaldoReciboAnteriores())).setScale(2, BigDecimal.ROUND_HALF_UP) + "|" + Fecha.getFechaVisanet(new Fecha(recibo.getFechaVencimiento(), Fecha.DATE_FORMAT_SIMPLE).getDate()) + "|num_inscripcion:" + recibo.getNumInscripcion() + "#recibo:" + recibo.getRecibo() + "\n";
                         bw.write(fila);
                         bw.flush();
-                        //this.updateEstadoImagenQR(s, recibo.getIdCorrCodigoQr(), Parametro.idEstadoImagenCodigoQR_PENDIENTE_DE_GENERACION.getVal());
                     }
                 }
                 System.out.println("cantidadTotalRegistros = " + cantidadTotalRegistros);
@@ -1198,7 +1314,6 @@ public class AdministrarTablasDAO implements AdministrarTablasDAOLocal {
             IOUtils.closeQuietly(fis);
             System.out.println("Fin Compresion");
             ResponseQRVisa responseQRVisa;
-//                tbPeticionCodigoQr.setFileEnvio(fileEncodeBase64String);
             tbPeticionCodigoQr.setOriginEnvio(tbDatosConexionQr.getOrigin().toString());
             tbPeticionCodigoQr.setMerchantEnvio(tbDatosConexionQr.getMerchant());
             tbPeticionCodigoQr.setRowsEnvio(cantidadTotalRegistros);
@@ -1209,7 +1324,7 @@ public class AdministrarTablasDAO implements AdministrarTablasDAOLocal {
             tbPeticionCodigoQr.setDescriptionEnvio(responseQRVisa.getDescription());
             tbPeticionCodigoQr.setFechaEnvio(now);
             tbPeticionCodigoQr.setIdUsuarioEnvio(servicioUsuario.getDniUsuario());
-            s.save(tbPeticionCodigoQr);
+            s.persist(tbPeticionCodigoQr);
             s.flush();
             idProceso = responseQRVisa.getIdProcess();
             File archivoTxt = new File(directorio_tmp + nombreArchivo + ".txt");
@@ -1220,8 +1335,6 @@ public class AdministrarTablasDAO implements AdministrarTablasDAOLocal {
             if (archivoZip.exists()) {
                 System.out.println("SE ELIMIN&Oacute; ARCHIVO ZIP TEMPORAL: " + archivoZip.delete());
             }
-//                String idProcessoTest = "bccb7ef9-9931-4274-9912-227b8042779e";
-
         } catch (Exception e) {
             e.printStackTrace();
             throw e;
@@ -1236,82 +1349,104 @@ public class AdministrarTablasDAO implements AdministrarTablasDAOLocal {
 
         String respuesta;
         try {
-            TbDatosConexionQr tbDatosConexionQr = (TbDatosConexionQr) s.createCriteria(TbDatosConexionQr.class).add(Restrictions.eq("flagHabilitado", Boolean.TRUE)).uniqueResult();
+        	
+        	String hql1 = """
+				from TbDatosConexionQr tbDatosConexionQr
+				where tbDatosConexionQr.flagHabilitado = true
+			""";
+        	
+        	TbDatosConexionQr tbDatosConexionQr = (TbDatosConexionQr) s.createQuery(hql1, TbDatosConexionQr.class)
+        		.uniqueResultOptional()
+        		.orElse(null);
+            
             String tokenSeguridad = VisanetUtil.crearTokenSeguridad(tbDatosConexionQr.getSecurityApi(), tbDatosConexionQr.getAccessKey(), tbDatosConexionQr.getSecretKey());
             System.out.println("id Proceso = |" + idProceso + "|");
             ResponseQRVisa responseQRVisa;
             //Leyendo archivo
+        
+            responseQRVisa = VisanetUtil.obtenerRespuestaQR(tbDatosConexionQr.getResponseqrApi(), idProceso, tokenSeguridad);
+            System.out.println("statusCode = " + responseQRVisa.getStatusCode());
+            System.out.println("idProcess = " + responseQRVisa.getIdProcess());
+            System.out.println("descripcion = " + responseQRVisa.getDescription());
+            System.out.println("Status = " + responseQRVisa.getStatus());
             
-                responseQRVisa = VisanetUtil.obtenerRespuestaQR(tbDatosConexionQr.getResponseqrApi(), idProceso, tokenSeguridad);
-                System.out.println("statusCode = " + responseQRVisa.getStatusCode());
-                System.out.println("idProcess = " + responseQRVisa.getIdProcess());
-                System.out.println("descripcion = " + responseQRVisa.getDescription());
-                System.out.println("Status = " + responseQRVisa.getStatus());
-                tbPeticionCodigoQr = (TbPeticionCodigoQr) s.createCriteria(TbPeticionCodigoQr.class).add(Restrictions.eq("idProcessEnvio", idProceso))
-                        .uniqueResult();
-                if (tbPeticionCodigoQr == null) {
-                    throw new ExceptionComercial("NO SE ENCONTRÓ PETICIÓN CON ID PROCESO = " + idProceso);
-                }
-                if (tbPeticionCodigoQr.getStatusRespuesta() != null && tbPeticionCodigoQr.getStatusRespuesta().equals("DONE")) {
-                    respuesta = "YA SE HAN REGISTRADO LOS QRS DEL PROCESO " + idProceso;
-                } else {
-                    tbPeticionCodigoQr.setStatusCodeRespuesta(responseQRVisa.getStatusCode());
-                    tbPeticionCodigoQr.setDescriptionRespuesta(responseQRVisa.getDescription());
-//                    tbPeticionCodigoQr.setFileResponseRespuesta(responseQRVisa.getFileResponse());
-                    tbPeticionCodigoQr.setStatusRespuesta(responseQRVisa.getStatus());
+            String hql2 = """
+        		from TbPeticionCodigoQr tbPeticionCodigoQr
+				where tbPeticionCodigoQr.idProcessEnvio = :idProcessEnvio
+				""";
+            
+            tbPeticionCodigoQr = (TbPeticionCodigoQr) s.createQuery(hql2, TbPeticionCodigoQr.class)
+            	.setParameter("idProcessEnvio", idProceso)
+                .uniqueResult();
+            
+            if (tbPeticionCodigoQr == null) {
+                throw new ExceptionComercial("NO SE ENCONTRÓ PETICIÓN CON ID PROCESO = " + idProceso);
+            }
+            if (tbPeticionCodigoQr.getStatusRespuesta() != null && tbPeticionCodigoQr.getStatusRespuesta().equals("DONE")) {
+                respuesta = "YA SE HAN REGISTRADO LOS QRS DEL PROCESO " + idProceso;
+            } else {
+                tbPeticionCodigoQr.setStatusCodeRespuesta(responseQRVisa.getStatusCode());
+                tbPeticionCodigoQr.setDescriptionRespuesta(responseQRVisa.getDescription());
+                tbPeticionCodigoQr.setStatusRespuesta(responseQRVisa.getStatus());
 
-                    if (responseQRVisa.getStatus().equals("DONE")) {
-                       // System.out.println("Decodificando...");
-                        byte[] bytes = Base64.decodeBase64(responseQRVisa.getFileResponse());
-                        FileOutputStream fos = new FileOutputStream(directorio_tmp + tbPeticionCodigoQr.getNameFileProcessEnvio() + ".zip");
-                        fos.write(bytes);
-                        fos.close();
-                        ZipInputStream zis = new ZipInputStream(new FileInputStream(directorio_tmp + tbPeticionCodigoQr.getNameFileProcessEnvio() + ".zip"));
-                        System.out.println("Archivo ZIP Decodificado");
-                        ZipEntry salida = zis.getNextEntry();
-                        FileOutputStream archivoTxt = new FileOutputStream(directorio_tmp + salida.getName());
-                        int leer;
-                        byte[] buffer = new byte[1024];
-                        while (0 < (leer = zis.read(buffer))) {
-                            archivoTxt.write(buffer, 0, leer);
-                        }
-                        archivoTxt.close();
-                        zis.closeEntry();
-                        System.out.println("Fin Extracción de Archivo del ZIP : " + salida.getName());
-                        String cadena;
-                        FileReader f = new FileReader(directorio_tmp + salida.getName());
-                        BufferedReader b = new BufferedReader(f);
-                        while ((cadena = b.readLine()) != null) {
-                            String valores[] = cadena.split("\\|");
-                            tbCodigoQrVisanet = (TbCodigoQrVisanet) s.createCriteria(TbCodigoQrVisanet.class).add(Restrictions.eq("idCorrRecfac", new Long(valores[0])))
-                                    .uniqueResult();
-                            if (tbCodigoQrVisanet != null) {
-                                if (tbCodigoQrVisanet.getImagen() == null) {
-                                    tbCodigoQrVisanet.setImagen(valores[1]);
-                                    tbCodigoQrVisanet.setIdEstadoImagenCodigoQrT(Parametro.idEstadoImagenCodigoQR_GENERADA.getVal());
-                                    s.update(tbCodigoQrVisanet);
-                                    s.flush();
-                                }
+                if (responseQRVisa.getStatus().equals("DONE")) {
+                    byte[] bytes = Base64.decodeBase64(responseQRVisa.getFileResponse());
+                    FileOutputStream fos = new FileOutputStream(directorio_tmp + tbPeticionCodigoQr.getNameFileProcessEnvio() + ".zip");
+                    fos.write(bytes);
+                    fos.close();
+                    ZipInputStream zis = new ZipInputStream(new FileInputStream(directorio_tmp + tbPeticionCodigoQr.getNameFileProcessEnvio() + ".zip"));
+                    System.out.println("Archivo ZIP Decodificado");
+                    ZipEntry salida = zis.getNextEntry();
+                    FileOutputStream archivoTxt = new FileOutputStream(directorio_tmp + salida.getName());
+                    int leer;
+                    byte[] buffer = new byte[1024];
+                    while (0 < (leer = zis.read(buffer))) {
+                        archivoTxt.write(buffer, 0, leer);
+                    }
+                    archivoTxt.close();
+                    zis.closeEntry();
+                    System.out.println("Fin Extracción de Archivo del ZIP : " + salida.getName());
+                    String cadena;
+                    FileReader f = new FileReader(directorio_tmp + salida.getName());
+                    BufferedReader b = new BufferedReader(f);
+                    while ((cadena = b.readLine()) != null) {
+                        String valores[] = cadena.split("\\|");
+                        
+                        String hql3 = """
+							from TbCodigoQrVisanet tbCodigoQrVisanet
+							where tbCodigoQrVisanet.idCorrRecfac = :idCorrRecfac""";
+                        
+                        tbCodigoQrVisanet = (TbCodigoQrVisanet) s.createQuery(hql3, TbCodigoQrVisanet.class)
+                    		.setParameter("idCorrRecfac", new Long(valores[0]))
+                            .uniqueResult();
+                        
+                        if (tbCodigoQrVisanet != null) {
+                            if (tbCodigoQrVisanet.getImagen() == null) {
+                                tbCodigoQrVisanet.setImagen(valores[1]);
+                                tbCodigoQrVisanet.setIdEstadoImagenCodigoQrT(Parametro.idEstadoImagenCodigoQR_GENERADA.getVal());
+                                s.merge(tbCodigoQrVisanet);
+                                s.flush();
                             }
                         }
-                        b.close();
-                        respuesta = responseQRVisa.getStatus();
-                        tbPeticionCodigoQr.setFechaRespuesta(Calendar.getInstance().getTime());
-                        tbPeticionCodigoQr.setIdUsuarioEnvio(servicioUsuario.getDniUsuario());
-                        s.update(tbPeticionCodigoQr);
-                        s.flush();
-                        File archivoTxtE = new File(directorio_tmp + salida.getName() + ".txt");
-                        if (archivoTxtE.exists()) {
-                            System.out.println("SE ELIMIN&Oacute; ARCHIVO TEXT TEMPORAL: " + archivoTxtE.delete());
-                        }
-                        File archivoZip = new File(directorio_tmp + salida.getName() + ".zip");
-                        if (archivoZip.exists()) {
-                            System.out.println("SE ELIMIN&Oacute; ARCHIVO ZIP TEMPORAL: " + archivoZip.delete());
-                        }
-                    } else {
-                        respuesta = "STATUS DE PROCESO : " + responseQRVisa.getStatus();
                     }
+                    b.close();
+                    respuesta = responseQRVisa.getStatus();
+                    tbPeticionCodigoQr.setFechaRespuesta(Calendar.getInstance().getTime());
+                    tbPeticionCodigoQr.setIdUsuarioEnvio(servicioUsuario.getDniUsuario());
+                    s.merge(tbPeticionCodigoQr);
+                    s.flush();
+                    File archivoTxtE = new File(directorio_tmp + salida.getName() + ".txt");
+                    if (archivoTxtE.exists()) {
+                        System.out.println("SE ELIMIN&Oacute; ARCHIVO TEXT TEMPORAL: " + archivoTxtE.delete());
+                    }
+                    File archivoZip = new File(directorio_tmp + salida.getName() + ".zip");
+                    if (archivoZip.exists()) {
+                        System.out.println("SE ELIMIN&Oacute; ARCHIVO ZIP TEMPORAL: " + archivoZip.delete());
+                    }
+                } else {
+                    respuesta = "STATUS DE PROCESO : " + responseQRVisa.getStatus();
                 }
+            }
             
         } catch (Exception e) {
             e.printStackTrace();
@@ -1322,287 +1457,15 @@ public class AdministrarTablasDAO implements AdministrarTablasDAOLocal {
     
     @Override
     public Boolean actualizarAfiliacionesPagoProgramado(Session s) throws Exception {
-
         List<TO_AfiliacionVisanet> lista;
-        Boolean resp = false;/*
-        TbAfiliadoPagoProgramadoVisanet tbAfiliadoPagoProgramadoVisanet;
-        Boolean flagDesafiliados = false;
-        try {
-            lista = new ArrayList<TO_AfiliacionVisanet>();
-            TbDatosConexionPagoProgramado tbDatosConexionPagoProgramado = (TbDatosConexionPagoProgramado) s.createCriteria(TbDatosConexionPagoProgramado.class).add(Restrictions.eq("flagHabilitado", Boolean.TRUE)).uniqueResult();
-            if (tbDatosConexionPagoProgramado == null) {
-                throw new ExceptionComercial("NO SE ENCONTRÓ DATOS DE CONEXIÓN PAGO PROGRAMADO");
-            }
-
-            ResponsePagoProgramadoAfiliaciones respuesta = VisanetUtil.consultarAfiliadosPagoProgramado(tbDatosConexionPagoProgramado.getUrlListadoAfiliaciones(),
-                    tbDatosConexionPagoProgramado.getAccessKey(),
-                    tbDatosConexionPagoProgramado.getSecretKey(),
-                    tbDatosConexionPagoProgramado.getMerchant());
-            //Guardamos la lista
-            if (respuesta != null) {
-                if (respuesta.getStatus().equals("000")) {
-                    JSONObject dataMap = JSONObject.fromObject(respuesta.getDataMap());
-                    JSONObject messageResponse = dataMap.getJSONObject("messageResponse");
-                    JSONObject body = messageResponse.getJSONObject("body");
-                    JSONArray listaAfiliados = body.getJSONArray("comercioListadoAfiliacionResponse");
-                    for (int i = 0; i < listaAfiliados.size(); i++) {
-                        JSONObject afiliado = listaAfiliados.getJSONObject(i);
-                        TO_AfiliacionVisanet toAfiliacionVisanet = (TO_AfiliacionVisanet) JSONObject.toBean(afiliado, TO_AfiliacionVisanet.class);
-                        lista.add(toAfiliacionVisanet);
-                    }
-                }
-            }
-            //Recorremos la lista para actualizar las afiliaciones
-            if (lista.size() > 0) {
-                flagDesafiliados = (Boolean) s.createSQLQuery("SELECT f_desafiliar_pagos_programados();").uniqueResult();
-            }
-            if (flagDesafiliados) {
-                for (TO_AfiliacionVisanet afiliacion : lista) {
-                    if (afiliacion.getCodProducto().equals(tbDatosConexionPagoProgramado.getCodigoProducto()) && afiliacion.getIdBeneficiario() != 0) {//Codigo correcto
-                        //Buscamos afiliacion
-                        TbAfiliadoPagoProgramadoVisanet afiliacionSuministro = (TbAfiliadoPagoProgramadoVisanet) s.createCriteria(TbAfiliadoPagoProgramadoVisanet.class).add(Restrictions.eq("numInscripcion", afiliacion.getIdBeneficiario())).uniqueResult();
-                        if (afiliacionSuministro != null) { //Ya se encuentra registrado
-                            //Buscamos la afiliacion
-                            if (afiliacionSuministro.getIdAfiliacion().equals(afiliacion.getIdAfiliacion())) { //Tiene el idAfiliacion, hay que actualizar
-                                afiliacionSuministro.setIdEstadoAfiliacionT(afiliacion.getEstadoAfiliacion());
-                                s.update(afiliacionSuministro);
-                                s.flush();
-                                TbAfiliadoPagoProgramadoVisanetMovimiento tbAfiliadoUltimoMovimiento = (TbAfiliadoPagoProgramadoVisanetMovimiento) s.createCriteria(TbAfiliadoPagoProgramadoVisanetMovimiento.class).add(Restrictions.eq("idCorrAfiliadoPagoProgramadoVisanet", afiliacionSuministro)).setMaxResults(1).uniqueResult();
-                                if (tbAfiliadoUltimoMovimiento == null || (!tbAfiliadoUltimoMovimiento.getIdTipoDocumentoTarjetahabienteT().equals(afiliacion.getTipDocTarHabiente() != null ? afiliacion.getTipDocTarHabiente() : "")
-                                        || !tbAfiliadoUltimoMovimiento.getIdDocumentoTarjetahabiente().equals(afiliacion.getIdDocTarHabiente() != null ? afiliacion.getIdDocTarHabiente() : "")
-                                        || !tbAfiliadoUltimoMovimiento.getNombreTarjetahabiente().equals(afiliacion.getNomTarHabiente() != null ? afiliacion.getNomTarHabiente() : "")
-                                        || !tbAfiliadoUltimoMovimiento.getApellidoTarjetahabiente().equals(afiliacion.getApePatTarHabiente() != null ? afiliacion.getApePatTarHabiente() : "")
-                                        || !tbAfiliadoUltimoMovimiento.getTelefonoTarjetahabiente().equals(afiliacion.getTelTarHabiente() != null ? afiliacion.getTelTarHabiente() : "")
-                                        || !tbAfiliadoUltimoMovimiento.getCorreoTarjetahabiente().equals(afiliacion.getCorreoTarHabiente() != null ? afiliacion.getCorreoTarHabiente() : "")
-                                        || !tbAfiliadoUltimoMovimiento.getIdBeneficiario().equals(afiliacion.getIdBeneficiario() + "")
-                                        || !tbAfiliadoUltimoMovimiento.getNombreBeneficiario().equals(afiliacion.getNomBeneficiario() != null ? afiliacion.getNomBeneficiario() : "")
-                                        || !tbAfiliadoUltimoMovimiento.getApellidoBeneficiario().equals(afiliacion.getApePatBeneficiario() != null ? afiliacion.getApePatBeneficiario() : "")
-                                        || !tbAfiliadoUltimoMovimiento.getCodigoProducto().equals(afiliacion.getCodProducto() != null ? afiliacion.getCodProducto() : "")
-                                        || !tbAfiliadoUltimoMovimiento.getNombreProducto().equals(afiliacion.getNomProducto() != null ? afiliacion.getNomProducto() : "")
-                                        || !tbAfiliadoUltimoMovimiento.getIdCanalAfiliacionT().equals(afiliacion.getCanalAfiliacion() != null ? afiliacion.getCanalAfiliacion() : "")
-                                        || !(tbAfiliadoUltimoMovimiento.getMontoMaximo() != null ? (tbAfiliadoUltimoMovimiento.getMontoMaximo()).compareTo(afiliacion.getMonMaximo() != null ? afiliacion.getMonMaximo() : BigDecimal.ZERO) == 0 : true)
-                                        || !(tbAfiliadoUltimoMovimiento.getFechaSolicitudAfiliacion() != null ? ((tbAfiliadoUltimoMovimiento.getFechaSolicitudAfiliacion()).compareTo((new Fecha(afiliacion.getFecSolicitudAfiliacion(), Fecha.DATE_HORA_FORMAT_VISANET_PAGOPROGRAMADO)).getDate()) == 0) : true)
-                                        || !((tbAfiliadoUltimoMovimiento.getFechaAfiliacion()).compareTo((new Fecha(afiliacion.getFecAfiliacion(), Fecha.DATE_HORA_FORMAT_VISANET_PAGOPROGRAMADO)).getDate()) == 0)
-                                        || !((tbAfiliadoUltimoMovimiento.getFechaExpiracion()).compareTo((new Fecha("01-" + afiliacion.getFechaExpiracion(), Fecha.DATE_FORMAT_VISANET_PAGO_PROGRAMADO)).getDate()) == 0)
-                                        || !tbAfiliadoUltimoMovimiento.getIdAfiliacion().equals(afiliacion.getIdAfiliacion())
-                                        || !tbAfiliadoUltimoMovimiento.getNumTarjeta().equals(afiliacion.getNumTarjeta())
-                                        || !tbAfiliadoUltimoMovimiento.getMesExpTarjeta().equals(afiliacion.getMesExpTarjeta())
-                                        || !tbAfiliadoUltimoMovimiento.getAnioExpTarjeta().equals(afiliacion.getAnoExpTarjeta()))) {//Existe algun cambio
-                                    System.out.println("Existe algun cambio");
-                                    TbAfiliadoPagoProgramadoVisanetMovimiento tbAfiliadoNuevoMovimiento = new TbAfiliadoPagoProgramadoVisanetMovimiento();
-                                    tbAfiliadoNuevoMovimiento.setIdTipoDocumentoTarjetahabienteT(afiliacion.getTipDocTarHabiente() != null ? afiliacion.getTipDocTarHabiente() : "");
-                                    tbAfiliadoNuevoMovimiento.setIdDocumentoTarjetahabiente(afiliacion.getIdDocTarHabiente() != null ? afiliacion.getIdDocTarHabiente() : "");
-                                    tbAfiliadoNuevoMovimiento.setNombreTarjetahabiente(afiliacion.getNomTarHabiente() != null ? afiliacion.getNomTarHabiente() : "");
-                                    tbAfiliadoNuevoMovimiento.setApellidoTarjetahabiente(afiliacion.getApePatTarHabiente() != null ? afiliacion.getApePatTarHabiente() : "");
-                                    tbAfiliadoNuevoMovimiento.setTelefonoTarjetahabiente(afiliacion.getTelTarHabiente() != null ? afiliacion.getTelTarHabiente() : "");
-                                    tbAfiliadoNuevoMovimiento.setCorreoTarjetahabiente(afiliacion.getCorreoTarHabiente() != null ? afiliacion.getCorreoTarHabiente() : "");
-                                    tbAfiliadoNuevoMovimiento.setIdBeneficiario(afiliacion.getIdBeneficiario() + "");
-                                    tbAfiliadoNuevoMovimiento.setNombreBeneficiario(afiliacion.getNomBeneficiario() != null ? afiliacion.getNomBeneficiario() : "");
-                                    tbAfiliadoNuevoMovimiento.setApellidoBeneficiario(afiliacion.getApePatBeneficiario() != null ? afiliacion.getApePatBeneficiario() : "");
-                                    tbAfiliadoNuevoMovimiento.setCodigoProducto(afiliacion.getCodProducto() != null ? afiliacion.getCodProducto() : "");
-                                    tbAfiliadoNuevoMovimiento.setNombreProducto(afiliacion.getNomProducto() != null ? afiliacion.getNomProducto() : "");
-                                    tbAfiliadoNuevoMovimiento.setIdCanalAfiliacionT(afiliacion.getCanalAfiliacion() != null ? afiliacion.getCanalAfiliacion() : "");
-                                    tbAfiliadoNuevoMovimiento.setMontoMaximo(afiliacion.getMonMaximo());
-                                    tbAfiliadoNuevoMovimiento.setFechaSolicitudAfiliacion(afiliacion.getFecSolicitudAfiliacion() != null ? new Fecha(afiliacion.getFecSolicitudAfiliacion(), Fecha.DATE_HORA_FORMAT_VISANET_PAGOPROGRAMADO).getDate() : null);
-                                    tbAfiliadoNuevoMovimiento.setFechaAfiliacion(new Fecha(afiliacion.getFecAfiliacion(), Fecha.DATE_HORA_FORMAT_VISANET_PAGOPROGRAMADO).getDate());
-                                    tbAfiliadoNuevoMovimiento.setFechaExpiracion(new Fecha("01-" + afiliacion.getFechaExpiracion(), Fecha.DATE_FORMAT_VISANET_PAGO_PROGRAMADO).getDate());
-                                    tbAfiliadoNuevoMovimiento.setIdTipoMovimientoAfiliacionT("0");//0 registro || 1 actualizacion 
-                                    tbAfiliadoNuevoMovimiento.setIdUsuarioRegistro(servicioUsuario.getDniUsuario());
-                                    tbAfiliadoNuevoMovimiento.setFechaRegistro(new Date());
-                                    tbAfiliadoNuevoMovimiento.setIdAfiliacion(afiliacion.getIdAfiliacion());
-                                    tbAfiliadoNuevoMovimiento.setNumTarjeta(afiliacion.getNumTarjeta());
-                                    tbAfiliadoNuevoMovimiento.setMesExpTarjeta(afiliacion.getMesExpTarjeta());
-                                    tbAfiliadoNuevoMovimiento.setAnioExpTarjeta(afiliacion.getAnoExpTarjeta());
-                                    tbAfiliadoNuevoMovimiento.setIdCorrAfiliadoPagoProgramadoVisanet(afiliacionSuministro);
-                                    s.save(tbAfiliadoNuevoMovimiento);
-                                    s.flush();
-                                    System.out.println("afiliacion para actualizar idBeneficiario = " + afiliacion.getIdBeneficiario());
-                                }
-
-                            } else {//Hay que modificar el idAfiliacion y Agregar Movimiento
-                                System.out.println("Agregamos movimiento");
-                                afiliacionSuministro.setIdAfiliacion(afiliacion.getIdAfiliacion());
-                                afiliacionSuministro.setIdEstadoAfiliacionT(afiliacion.getEstadoAfiliacion());
-                                s.update(afiliacionSuministro);
-                                s.flush();
-                                TbAfiliadoPagoProgramadoVisanetMovimiento tbAfiliadoPagoProgramadoVisanetMovimiento = new TbAfiliadoPagoProgramadoVisanetMovimiento();
-                                tbAfiliadoPagoProgramadoVisanetMovimiento.setIdTipoDocumentoTarjetahabienteT(afiliacion.getTipDocTarHabiente() != null ? afiliacion.getTipDocTarHabiente() : "");
-                                tbAfiliadoPagoProgramadoVisanetMovimiento.setIdDocumentoTarjetahabiente(afiliacion.getIdDocTarHabiente() != null ? afiliacion.getIdDocTarHabiente() : "");
-                                tbAfiliadoPagoProgramadoVisanetMovimiento.setNombreTarjetahabiente(afiliacion.getNomTarHabiente() != null ? afiliacion.getNomTarHabiente() : "");
-                                tbAfiliadoPagoProgramadoVisanetMovimiento.setApellidoTarjetahabiente(afiliacion.getApePatTarHabiente() != null ? afiliacion.getApePatTarHabiente() : "");
-                                tbAfiliadoPagoProgramadoVisanetMovimiento.setTelefonoTarjetahabiente(afiliacion.getTelTarHabiente() != null ? afiliacion.getTelTarHabiente() : "");
-                                tbAfiliadoPagoProgramadoVisanetMovimiento.setCorreoTarjetahabiente(afiliacion.getCorreoTarHabiente() != null ? afiliacion.getCorreoTarHabiente() : "");
-                                tbAfiliadoPagoProgramadoVisanetMovimiento.setIdBeneficiario(afiliacion.getIdBeneficiario() + "");
-                                tbAfiliadoPagoProgramadoVisanetMovimiento.setNombreBeneficiario(afiliacion.getNomBeneficiario() != null ? afiliacion.getNomBeneficiario() : "");
-                                tbAfiliadoPagoProgramadoVisanetMovimiento.setApellidoBeneficiario(afiliacion.getApePatBeneficiario() != null ? afiliacion.getApePatBeneficiario() : "");
-                                tbAfiliadoPagoProgramadoVisanetMovimiento.setCodigoProducto(afiliacion.getCodProducto() != null ? afiliacion.getCodProducto() : "");
-                                tbAfiliadoPagoProgramadoVisanetMovimiento.setNombreProducto(afiliacion.getNomProducto() != null ? afiliacion.getNomProducto() : "");
-                                tbAfiliadoPagoProgramadoVisanetMovimiento.setIdCanalAfiliacionT(afiliacion.getCanalAfiliacion() != null ? afiliacion.getCanalAfiliacion() : "");
-                                tbAfiliadoPagoProgramadoVisanetMovimiento.setMontoMaximo(afiliacion.getMonMaximo());
-                                tbAfiliadoPagoProgramadoVisanetMovimiento.setFechaSolicitudAfiliacion(afiliacion.getFecSolicitudAfiliacion() != null ? new Fecha(afiliacion.getFecSolicitudAfiliacion(), Fecha.DATE_HORA_FORMAT_VISANET_PAGOPROGRAMADO).getDate() : null);
-                                tbAfiliadoPagoProgramadoVisanetMovimiento.setFechaAfiliacion(new Fecha(afiliacion.getFecAfiliacion(), Fecha.DATE_HORA_FORMAT_VISANET_PAGOPROGRAMADO).getDate());
-                                tbAfiliadoPagoProgramadoVisanetMovimiento.setFechaExpiracion(new Fecha("01-" + afiliacion.getFechaExpiracion(), Fecha.DATE_FORMAT_VISANET_PAGO_PROGRAMADO).getDate());
-                                tbAfiliadoPagoProgramadoVisanetMovimiento.setIdTipoMovimientoAfiliacionT("0");//0 registro || 1 actualizacion 
-                                tbAfiliadoPagoProgramadoVisanetMovimiento.setIdUsuarioRegistro(servicioUsuario.getDniUsuario());
-                                tbAfiliadoPagoProgramadoVisanetMovimiento.setFechaRegistro(new Date());
-                                tbAfiliadoPagoProgramadoVisanetMovimiento.setIdAfiliacion(afiliacion.getIdAfiliacion());
-                                tbAfiliadoPagoProgramadoVisanetMovimiento.setNumTarjeta(afiliacion.getNumTarjeta());
-                                tbAfiliadoPagoProgramadoVisanetMovimiento.setMesExpTarjeta(afiliacion.getMesExpTarjeta());
-                                tbAfiliadoPagoProgramadoVisanetMovimiento.setAnioExpTarjeta(afiliacion.getAnoExpTarjeta());
-                                tbAfiliadoPagoProgramadoVisanetMovimiento.setIdCorrAfiliadoPagoProgramadoVisanet(afiliacionSuministro);
-                                s.save(tbAfiliadoPagoProgramadoVisanetMovimiento);
-                                s.flush();
-                            }
-                        } else {//Hay que registrar porque antes no fue afiliado
-                            tbAfiliadoPagoProgramadoVisanet = new TbAfiliadoPagoProgramadoVisanet();
-                            tbAfiliadoPagoProgramadoVisanet.setIdAfiliacion(afiliacion.getIdAfiliacion());
-                            tbAfiliadoPagoProgramadoVisanet.setIdEstadoAfiliacionT(afiliacion.getEstadoAfiliacion());
-                            tbAfiliadoPagoProgramadoVisanet.setNumInscripcion(afiliacion.getIdBeneficiario());
-                            tbAfiliadoPagoProgramadoVisanet.setIdUsuarioRegistro(servicioUsuario.getDniUsuario());
-                            tbAfiliadoPagoProgramadoVisanet.setFechaRegistro(new Date());
-                            s.save(tbAfiliadoPagoProgramadoVisanet);
-                            s.flush();
-                            TbAfiliadoPagoProgramadoVisanetMovimiento tbAfiliadoPagoProgramadoVisanetMovimiento = new TbAfiliadoPagoProgramadoVisanetMovimiento();
-                            tbAfiliadoPagoProgramadoVisanetMovimiento.setIdTipoDocumentoTarjetahabienteT(afiliacion.getTipDocTarHabiente() != null ? afiliacion.getTipDocTarHabiente() : "");
-                            tbAfiliadoPagoProgramadoVisanetMovimiento.setIdDocumentoTarjetahabiente(afiliacion.getIdDocTarHabiente() != null ? afiliacion.getIdDocTarHabiente() : "");
-                            tbAfiliadoPagoProgramadoVisanetMovimiento.setNombreTarjetahabiente(afiliacion.getNomTarHabiente() != null ? afiliacion.getNomTarHabiente() : "");
-                            tbAfiliadoPagoProgramadoVisanetMovimiento.setApellidoTarjetahabiente(afiliacion.getApePatTarHabiente() != null ? afiliacion.getApePatTarHabiente() : "");
-                            tbAfiliadoPagoProgramadoVisanetMovimiento.setTelefonoTarjetahabiente(afiliacion.getTelTarHabiente() != null ? afiliacion.getTelTarHabiente() : "");
-                            tbAfiliadoPagoProgramadoVisanetMovimiento.setCorreoTarjetahabiente(afiliacion.getCorreoTarHabiente() != null ? afiliacion.getCorreoTarHabiente() : "");
-                            tbAfiliadoPagoProgramadoVisanetMovimiento.setIdBeneficiario(afiliacion.getIdBeneficiario() + "");
-                            tbAfiliadoPagoProgramadoVisanetMovimiento.setNombreBeneficiario(afiliacion.getNomBeneficiario() != null ? afiliacion.getNomBeneficiario() : "");
-                            tbAfiliadoPagoProgramadoVisanetMovimiento.setApellidoBeneficiario(afiliacion.getApePatBeneficiario() != null ? afiliacion.getApePatBeneficiario() : "");
-                            tbAfiliadoPagoProgramadoVisanetMovimiento.setCodigoProducto(afiliacion.getCodProducto() != null ? afiliacion.getCodProducto() : "");
-                            tbAfiliadoPagoProgramadoVisanetMovimiento.setNombreProducto(afiliacion.getNomProducto() != null ? afiliacion.getNomProducto() : "");
-                            tbAfiliadoPagoProgramadoVisanetMovimiento.setIdCanalAfiliacionT(afiliacion.getCanalAfiliacion() != null ? afiliacion.getCanalAfiliacion() : "");
-                            tbAfiliadoPagoProgramadoVisanetMovimiento.setMontoMaximo(afiliacion.getMonMaximo());
-                            tbAfiliadoPagoProgramadoVisanetMovimiento.setFechaSolicitudAfiliacion(afiliacion.getFecSolicitudAfiliacion() != null ? new Fecha(afiliacion.getFecSolicitudAfiliacion(), Fecha.DATE_HORA_FORMAT_VISANET_PAGOPROGRAMADO).getDate() : null);
-                            tbAfiliadoPagoProgramadoVisanetMovimiento.setFechaAfiliacion(new Fecha(afiliacion.getFecAfiliacion(), Fecha.DATE_HORA_FORMAT_VISANET_PAGOPROGRAMADO).getDate());
-                            tbAfiliadoPagoProgramadoVisanetMovimiento.setFechaExpiracion(new Fecha("01-" + afiliacion.getFechaExpiracion(), Fecha.DATE_FORMAT_VISANET_PAGO_PROGRAMADO).getDate());
-                            tbAfiliadoPagoProgramadoVisanetMovimiento.setIdTipoMovimientoAfiliacionT("0");//0 registro || 1 actualizacion 
-                            tbAfiliadoPagoProgramadoVisanetMovimiento.setIdUsuarioRegistro(servicioUsuario.getDniUsuario());
-                            tbAfiliadoPagoProgramadoVisanetMovimiento.setFechaRegistro(new Date());
-                            tbAfiliadoPagoProgramadoVisanetMovimiento.setIdAfiliacion(afiliacion.getIdAfiliacion());
-                            tbAfiliadoPagoProgramadoVisanetMovimiento.setNumTarjeta(afiliacion.getNumTarjeta());
-                            tbAfiliadoPagoProgramadoVisanetMovimiento.setMesExpTarjeta(afiliacion.getMesExpTarjeta());
-                            tbAfiliadoPagoProgramadoVisanetMovimiento.setAnioExpTarjeta(afiliacion.getAnoExpTarjeta());
-                            tbAfiliadoPagoProgramadoVisanetMovimiento.setIdCorrAfiliadoPagoProgramadoVisanet(tbAfiliadoPagoProgramadoVisanet);
-                            s.save(tbAfiliadoPagoProgramadoVisanetMovimiento);
-                            s.flush();
-                        }
-                    }
-                }
-            }
-            resp = true;
-        } catch (Exception e) {
-            e.printStackTrace();
-            throw e;
-        }*/
+        Boolean resp = false;
         return resp;
     }
     
     @Override
     public Boolean creacionCargosPagoProgramado(Session s) throws Exception {
-
         List<TbAfiliadoPagoProgramadoVisanet> lista;
-        Boolean resp = false;/*
-        Date hoy;
-        try {
-            hoy = new Date();
-            TbDatosConexionPagoProgramado tbDatosConexionPagoProgramado = (TbDatosConexionPagoProgramado) s.createCriteria(TbDatosConexionPagoProgramado.class).add(Restrictions.eq("flagHabilitado", Boolean.TRUE)).uniqueResult();
-            if (tbDatosConexionPagoProgramado == null) {
-                throw new ExceptionComercial("NO SE ENCONTRÓ DATOS DE CONEXIÓN PAGO PROGRAMADO");
-            }
-            Map condiciones = new HashMap();
-            condiciones.put("idEstadoAfiliacionT", Parametro.idEstadoAfiliacionVisanetPagoProgramado_AFILIADO.getVal());
-            lista = s.createCriteria(TbAfiliadoPagoProgramadoVisanet.class).add(Restrictions.allEq(condiciones)).list();
-            System.out.println("lista.size() = " + lista.size());
-
-            for (TbAfiliadoPagoProgramadoVisanet afiliado : lista) {
-                BigDecimal deudaSuministro = (BigDecimal) s.createSQLQuery("SELECT f_get_deuda_suministro(?);").setLong(0, afiliado.getNumInscripcion()).uniqueResult();
-                //Buscamos su utlimo cargo
-                TbAfiliadoPagoProgramadoVisanetAutorizado tbAfiliadoCargoUltimo = (TbAfiliadoPagoProgramadoVisanetAutorizado) s.createCriteria(TbAfiliadoPagoProgramadoVisanetAutorizado.class).add(Restrictions.eq("idCorrAfiliadoPagoProgramadoVisanet", afiliado)).setMaxResults(1).uniqueResult();
-
-                if (((tbAfiliadoCargoUltimo != null && deudaSuministro.compareTo(tbAfiliadoCargoUltimo.getMontoDeuda()) != 0) || tbAfiliadoCargoUltimo == null) && deudaSuministro.compareTo(BigDecimal.ZERO) > 0) {
-                    System.out.println("Existe Deuda de suministro " + afiliado.getNumInscripcion() + " de " + deudaSuministro + " soles.");
-                    ResponsePagoProgramadoAfiliaciones respuesta = VisanetUtil.creacionCargo(tbDatosConexionPagoProgramado.getUrlCreacionCargos(),
-                            tbDatosConexionPagoProgramado.getAccessKey(), tbDatosConexionPagoProgramado.getSecretKey(), tbDatosConexionPagoProgramado.getMerchant(), deudaSuministro, "00001", afiliado.getNumInscripcion());
-                    if (respuesta != null) {
-                        if (respuesta.getStatus().equals("000")) {
-                            JSONObject dataMap = JSONObject.fromObject(respuesta.getDataMap());
-                            JSONObject messageResponse = dataMap.getJSONObject("messageResponse");
-                            JSONObject body = messageResponse.getJSONObject("body");
-                            JSONObject r = body.getJSONObject("comercioMantenimientoLotesCargosResponse");
-                            System.out.println("codigoAccion = " + r.getInt("codigoAccion"));
-                            if (r.getInt("codigoAccion") == 1) {
-                                System.out.println("<<<<<<<<<<<<<<<<<<<Cargo agregado Correctamente");
-                                //consultamos cargo y guardamos
-                                ResponsePagoProgramadoAfiliaciones cargoRegistrado = VisanetUtil.consultarCargosbyIdBeneficiario(tbDatosConexionPagoProgramado.getUrlListadoCargos(),
-                                        tbDatosConexionPagoProgramado.getAccessKey(), tbDatosConexionPagoProgramado.getSecretKey(), tbDatosConexionPagoProgramado.getMerchant(), afiliado.getNumInscripcion(),
-                                                Fecha.getFechaSimple((new Fecha()).sumarDiasFecha(hoy, 1)));//Los cargos se crean para un dia posterior
-                                if (cargoRegistrado != null) {
-                                    if (cargoRegistrado.getStatus().equals("000")) {
-                                        JSONObject dataMapCR = JSONObject.fromObject(cargoRegistrado.getDataMap());
-                                        JSONObject messageResponseCR = dataMapCR.getJSONObject("messageResponse");
-                                        JSONObject bodyCR = messageResponseCR.getJSONObject("body");
-                                        JSONArray listaAfiliadosCR = bodyCR.getJSONArray("comercioListadoCargoResponse");
-                                        JSONObject cargoCR = listaAfiliadosCR.getJSONObject(listaAfiliadosCR.size() - 1);//Asumiendo que el ultimo esta al final
-                                        TO_CargoAutorizadoVisanet toCargoAutorizadoVisanet = (TO_CargoAutorizadoVisanet) JSONObject.toBean(cargoCR, TO_CargoAutorizadoVisanet.class);
-                                        TbAfiliadoPagoProgramadoVisanetAutorizado tbAfiliadoPagoProgramadoVisanetAutorizado = new TbAfiliadoPagoProgramadoVisanetAutorizado();
-                                        tbAfiliadoPagoProgramadoVisanetAutorizado.setIdCorrAfiliadoPagoProgramadoVisanet(afiliado);
-                                        tbAfiliadoPagoProgramadoVisanetAutorizado.setIdTransaccion(toCargoAutorizadoVisanet.getIdTransaccion());
-                                        tbAfiliadoPagoProgramadoVisanetAutorizado.setIdCargo(toCargoAutorizadoVisanet.getIdCargo());
-                                        tbAfiliadoPagoProgramadoVisanetAutorizado.setNumTarjeta(toCargoAutorizadoVisanet.getNumTarjeta());
-                                        tbAfiliadoPagoProgramadoVisanetAutorizado.setMesExpTarjeta(toCargoAutorizadoVisanet.getMesExpTarjeta());
-                                        tbAfiliadoPagoProgramadoVisanetAutorizado.setAnioExpTarjeta(toCargoAutorizadoVisanet.getAnoExpTarjeta());
-                                        tbAfiliadoPagoProgramadoVisanetAutorizado.setCodigoAutorizacion(toCargoAutorizadoVisanet.getCodAutorizacion());
-                                        tbAfiliadoPagoProgramadoVisanetAutorizado.setNombreTarjetahabiente(toCargoAutorizadoVisanet.getNomTarHabiente());
-                                        tbAfiliadoPagoProgramadoVisanetAutorizado.setIdTipoDocumentoTarjetahabienteT(toCargoAutorizadoVisanet.getTipDocTarHabiente());
-                                        tbAfiliadoPagoProgramadoVisanetAutorizado.setIdDocumentoTarjetahabiente(toCargoAutorizadoVisanet.getIdDocTarHabiente());
-                                        tbAfiliadoPagoProgramadoVisanetAutorizado.setApellidoPaternoTarjetahabiente(toCargoAutorizadoVisanet.getApePatTarHabiente());
-                                        tbAfiliadoPagoProgramadoVisanetAutorizado.setIdBeneficiario(toCargoAutorizadoVisanet.getIdBeneficiario());
-                                        tbAfiliadoPagoProgramadoVisanetAutorizado.setNombreBeneficiario(toCargoAutorizadoVisanet.getNomBeneficiario());
-                                        tbAfiliadoPagoProgramadoVisanetAutorizado.setApellidoPaternoBeneficiario(toCargoAutorizadoVisanet.getApePatBeneficiario());
-                                        tbAfiliadoPagoProgramadoVisanetAutorizado.setCodigoEmisor(toCargoAutorizadoVisanet.getCodEmisor());
-                                        tbAfiliadoPagoProgramadoVisanetAutorizado.setNombreEmisor(toCargoAutorizadoVisanet.getNomEmisor());
-                                        tbAfiliadoPagoProgramadoVisanetAutorizado.setCodigoComercio(toCargoAutorizadoVisanet.getCodComercio());
-                                        tbAfiliadoPagoProgramadoVisanetAutorizado.setNombreComercio(toCargoAutorizadoVisanet.getNomComercio());
-                                        tbAfiliadoPagoProgramadoVisanetAutorizado.setCodigoProducto(toCargoAutorizadoVisanet.getCodProducto());
-                                        tbAfiliadoPagoProgramadoVisanetAutorizado.setNombreProducto(toCargoAutorizadoVisanet.getNomProducto());
-                                        tbAfiliadoPagoProgramadoVisanetAutorizado.setIdCanalAfiliacionT(toCargoAutorizadoVisanet.getCanalAfiliacion());
-                                        tbAfiliadoPagoProgramadoVisanetAutorizado.setFechaAfiliacion(toCargoAutorizadoVisanet.getFecAfiliacion() != null ? new Fecha(toCargoAutorizadoVisanet.getFecAfiliacion(), Fecha.DATE_HORA_FORMAT_VISANET_PAGOPROGRAMADO).getDate() : null);
-                                        tbAfiliadoPagoProgramadoVisanetAutorizado.setIdCanalDesafiliacionT(toCargoAutorizadoVisanet.getCanalDesafiliacion());
-                                        tbAfiliadoPagoProgramadoVisanetAutorizado.setFechaDesafiliacion(toCargoAutorizadoVisanet.getFecDesafiliacion() != null ? new Fecha(toCargoAutorizadoVisanet.getFecDesafiliacion(), Fecha.DATE_HORA_FORMAT_VISANET_PAGOPROGRAMADO).getDate() : null);
-                                        tbAfiliadoPagoProgramadoVisanetAutorizado.setIdCanalSuspensionT(toCargoAutorizadoVisanet.getCanalSuspension());
-                                        tbAfiliadoPagoProgramadoVisanetAutorizado.setFechaProceso(toCargoAutorizadoVisanet.getFecProceso() != null ? new Fecha(toCargoAutorizadoVisanet.getFecProceso(), Fecha.DATE_HORA_FORMAT_VISANET_PAGOPROGRAMADO).getDate() : null);
-                                        tbAfiliadoPagoProgramadoVisanetAutorizado.setMontoMaximo(toCargoAutorizadoVisanet.getMonMaximo());
-                                        tbAfiliadoPagoProgramadoVisanetAutorizado.setIdEstadoCargoT(toCargoAutorizadoVisanet.getEstadoCargo());
-                                        tbAfiliadoPagoProgramadoVisanetAutorizado.setCodigoAccion(toCargoAutorizadoVisanet.getCodAccion());
-                                        tbAfiliadoPagoProgramadoVisanetAutorizado.setMotivoRechazo(toCargoAutorizadoVisanet.getMotivoRechazo());
-                                        tbAfiliadoPagoProgramadoVisanetAutorizado.setNumLote(toCargoAutorizadoVisanet.getNroLote());
-                                        tbAfiliadoPagoProgramadoVisanetAutorizado.setNumReintento(toCargoAutorizadoVisanet.getNroReintento());
-                                        tbAfiliadoPagoProgramadoVisanetAutorizado.setFechaRegistro(hoy);
-                                        tbAfiliadoPagoProgramadoVisanetAutorizado.setIdUsuarioRegistro(servicioUsuario.getDniUsuario());
-                                        tbAfiliadoPagoProgramadoVisanetAutorizado.setMontoDeuda(deudaSuministro);
-                                        s.save(tbAfiliadoPagoProgramadoVisanetAutorizado);
-                                        s.flush();
-                                    }
-                                }
-                                //fin de guardar cargo
-                            } else {
-                                System.out.println(">>>>>>>>>>>>>Ocurrio error al crear cargo");
-                            }
-                        }
-                    }
-                } else {
-                    System.out.println("Monto no es mayor a 0 || monto no ha cambiado");
-                }
-            }
-            resp = true;
-        } catch (Exception e) {
-            e.printStackTrace();
-            throw e;
-        }*/
+        Boolean resp = false;
         return resp;
     }
 
@@ -1616,10 +1479,20 @@ public class AdministrarTablasDAO implements AdministrarTablasDAOLocal {
         try {
             lista = new ArrayList<TO_AfiliacionVisanet>();
             afiliacion = new ResponseAfiliaciacionVisanet();
-            TbDatosConexionPagoProgramado tbDatosConexionPagoProgramado = (TbDatosConexionPagoProgramado) s.createCriteria(TbDatosConexionPagoProgramado.class).add(Restrictions.eq("flagHabilitado", Boolean.TRUE)).uniqueResult();
+            
+            String hql = """
+        		from TbDatosConexionPagoProgramado tbDatosConexionPagoProgramado
+        		where tbDatosConexionPagoProgramado.flagHabilitado = :flagHabilitado
+        		""";
+            
+            TbDatosConexionPagoProgramado tbDatosConexionPagoProgramado = (TbDatosConexionPagoProgramado) s.createQuery(hql, TbDatosConexionPagoProgramado.class)
+        		.setParameter("flagHabilitado", Boolean.TRUE)
+        		.uniqueResult();
+            
             if (tbDatosConexionPagoProgramado == null) {
                 throw new ExceptionComercial("NO SE ENCONTRÓ DATOS DE CONEXIÓN PAGO PROGRAMADO");
             }
+            
             String tokenSeguridad = VisanetUtil.crearTokenSeguridad(tbDatosConexionPagoProgramado.getUrlSecurity(), tbDatosConexionPagoProgramado.getAccessKey(), tbDatosConexionPagoProgramado.getSecretKey());
             System.out.println(" tokenSeguridad = |" + tokenSeguridad + "|");
             System.out.println("*********************************************");
@@ -1631,18 +1504,17 @@ public class AdministrarTablasDAO implements AdministrarTablasDAOLocal {
             Long expirationTime = jsonObject.getLong("expirationTime");
             System.out.println("sessionKey = " + sessionKey);
             System.out.println("expirationTime = " + expirationTime);
-            Long idPedido = Long.parseLong(s.createSQLQuery("SELECT nextval('tb_afiliado_pago_programado_v_id_corr_afiliado_pago_program_seq')").uniqueResult().toString());
+            
+            Object correlativo = s.createNativeQuery("SELECT nextval('tb_afiliado_pago_programado_v_id_corr_afiliado_pago_program_seq')")
+        		.uniqueResult();
+            
+            long idPedido = ((Long) correlativo).longValue();
             System.out.println("idPedido = " + idPedido);
+            
             afiliacion.setIdPedido("" + idPedido);
             afiliacion.setMerchantId(tbDatosConexionPagoProgramado.getMerchant());
             afiliacion.setSessionKey(sessionKey);
             afiliacion.setUserToken("TOKEN" + idPedido);
-            /*        
-            ResponsePagoProgramadoAfiliaciones respuesta = VisanetUtil.consultarAfiliadosPagoProgramado(tbDatosConexionPagoProgramado.getUrlListadoAfiliaciones(),
-                    tbDatosConexionPagoProgramado.getAccessKey(),
-                    tbDatosConexionPagoProgramado.getSecretKey(),
-                    tbDatosConexionPagoProgramado.getMerchant());
-*/
         } catch (Exception e) {
             e.printStackTrace();
             throw e;
@@ -1655,10 +1527,20 @@ public class AdministrarTablasDAO implements AdministrarTablasDAOLocal {
 
         String libreria = "";
         try {
-            TbDatosConexionPagoProgramado tbDatosConexionPagoProgramado = (TbDatosConexionPagoProgramado) s.createCriteria(TbDatosConexionPagoProgramado.class).add(Restrictions.eq("flagHabilitado", Boolean.TRUE)).uniqueResult();
+        	
+        	String hql = """
+				from TbDatosConexionPagoProgramado tbDatosConexionPagoProgramado
+				where tbDatosConexionPagoProgramado.flagHabilitado = :flagHabilitado
+				""";
+        	
+        	TbDatosConexionPagoProgramado tbDatosConexionPagoProgramado = (TbDatosConexionPagoProgramado) s.createQuery(hql, TbDatosConexionPagoProgramado.class)
+    			.setParameter("flagHabilitado", Boolean.TRUE)
+    			.uniqueResult();
+            
             if (tbDatosConexionPagoProgramado == null) {
                 throw new ExceptionComercial("NO SE ENCONTRÓ DATOS DE CONEXIÓN PAGO PROGRAMADO");
             }
+            
             libreria = tbDatosConexionPagoProgramado.getUrlLibreriaJS();
         } catch (Exception e) {
             e.printStackTrace();
@@ -1669,14 +1551,14 @@ public class AdministrarTablasDAO implements AdministrarTablasDAOLocal {
     
     private void updateEstadoImagenQR(Session s, Long idCorrCodigoQr, String idEstadoImagenQr) throws Exception {
         if(s != null) {
-            TbCodigoQrVisanet tbCodigoQrVisanet = (TbCodigoQrVisanet)s.getNamedQuery("TbCodigoQrVisanet.findByIdCorrCodigoQr")
-                    .setLong("idCorrCodigoQr", idCorrCodigoQr)
-                    .uniqueResult();
+            TbCodigoQrVisanet tbCodigoQrVisanet = (TbCodigoQrVisanet) s.createNamedQuery("TbCodigoQrVisanet.findByIdCorrCodigoQr")
+                .setParameter("idCorrCodigoQr", idCorrCodigoQr)
+                .uniqueResult();
             if(tbCodigoQrVisanet == null){
                 throw new ExceptionComercial("");
             }
             tbCodigoQrVisanet.setIdEstadoImagenCodigoQrT(idEstadoImagenQr);
-            s.update(tbCodigoQrVisanet);
+            s.merge(tbCodigoQrVisanet);
             s.flush();
         }
     }
