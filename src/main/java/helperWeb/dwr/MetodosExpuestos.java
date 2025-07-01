@@ -19,8 +19,11 @@ import to.TO_Respuesta;
 
 public class MetodosExpuestos {
 
+    @Autowired
     Listas listas;
+    @Autowired
     CalidadBusiness calidadBusiness;
+
 
     public boolean validarRUC(String ruc) {
         return validaRUC(ruc);

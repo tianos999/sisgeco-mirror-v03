@@ -26,8 +26,9 @@ import to.TO_MetasZonales;
 public class DelegateGerencial {
 
     private FacadeAdministrarTablasLocal facadeAdministrarTablasLocal;
-    
+    @Autowired
     private FacadeBeanBindingRecaudacionLocal facadeBeanBindingRecaudacionLocal;
+
 
     public FacadeAdministrarTablasLocal getFacadeAdministrarTablasLocal() {
         return facadeAdministrarTablasLocal;

@@ -20,6 +20,7 @@ import java.util.List;
 import org.hibernate.Session;
 import org.hibernate.Transaction;
 import org.hibernate.query.Query;
+import org.springframework.beans.factory.annotation.Autowired;
 
 import pojo.CronogramaFacturacion;
 import seguridad.servicios.ServicioUsuario;
@@ -31,7 +32,9 @@ import seguridad.servicios.ServicioUsuario;
  */
 public class ProgramaFacturacionDAO implements ProgramaFacturacionDAOLocal {
 	
+	@Autowired
     ServicioUsuario servicioUsuario;
+	
     private TbCronogramaFacturacionFacadeLocal tbCronogramaFacturacionFacadeLocal;
     private TbPeriodoEstadoDistritoFacadeLocal tbPeriodoEstadoDistritoFacadeLocal;
     private TbPeriodoFacadeLocal tbPeriodoFacadeLocal;

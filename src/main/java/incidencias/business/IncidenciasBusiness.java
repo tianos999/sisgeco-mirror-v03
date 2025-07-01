@@ -55,14 +55,23 @@ import to.TO_SeguimientoReclamo;
 @Repository("incidenciasBusiness")
 public class IncidenciasBusiness implements IncidenciasBusinessLocal {
 
+    @Autowired
     private TbTipoIncidenciaFacadeLocal tbTipoIncidenciaFacadeLocal;
+    @Autowired
     private IncidenciaDaoLocal incidenciaDaoLocal;
+    @Autowired
     private TbIncidenciaFacadeLocal tbIncidenciaFacadeLocal;
+    @Autowired
     private TbSeguimientoIncidenciaFacadeLocal tbSeguimientoIncidenciaFacadeLocal;
+    @Autowired
     private AdministrarSuministroDAOLocal administrarSuministroDAOLocal;
+    @Autowired
     private ServicioUsuario servicioUsuario;
+    @Autowired
     private ServicioListas servicioListas;
+    @Autowired
     private EnviaMail mensajero;
+    @Autowired
     private PlantillaServicio plantillaServicio;
 
     private static Logger verlog = LoggerFactory.getLogger(IncidenciasBusiness.class);

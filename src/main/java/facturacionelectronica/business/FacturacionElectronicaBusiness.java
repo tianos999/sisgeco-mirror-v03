@@ -41,6 +41,7 @@ import java.util.Map;
 import org.hibernate.Session;
 import org.hibernate.Transaction;
 import org.hibernate.query.Query;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 
 import pojo.CuotaPagoCredito;
@@ -59,13 +60,17 @@ import to.TO_RespuestaOseSunat;
 @Repository
 public class FacturacionElectronicaBusiness {
 
-    private FacturacionElectronicaDAO facturacionElectronicaDAO;
-    private ServicioUsuario servicioUsuario;
-    private ServicioParametros servicioParametros;
-    private TbServicioFacadeLocal tbServicioFacade;
     private AdministrarAsientosContabilidadDAO administrarAsientosContabilidadDAO;
-
     private String directorioSunat;
+	
+    @Autowired
+    private FacturacionElectronicaDAO facturacionElectronicaDAO;
+    @Autowired
+    private ServicioUsuario servicioUsuario;
+    @Autowired
+    private ServicioParametros servicioParametros;
+    @Autowired
+    private TbServicioFacadeLocal tbServicioFacade;
 
     private final String EXTENSION_CABECERA_BOLETA_FACTURA = ".CAB";
     private final String EXTENSION_CABECERA_NOTA = ".NOT";

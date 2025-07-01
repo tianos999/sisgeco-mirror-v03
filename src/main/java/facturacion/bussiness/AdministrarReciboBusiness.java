@@ -110,6 +110,7 @@ import org.hibernate.Session;
 import org.hibernate.Transaction;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.jdbc.datasource.DataSourceTransactionManager;
 import org.springframework.stereotype.Service;
 
@@ -183,33 +184,56 @@ import to.TO_SuministroHeader;
 @Service("AdministrarReciboBusiness")
 public class AdministrarReciboBusiness implements AdministrarReciboBusinessLocal {
 	
-    private AdministrarReciboDAOLocal administrarReciboDAOLocal;
     private DataSourceTransactionManager traComercial;
     private DataSource dataSource;
     private DataSourceTransactionManager traComercialProceso;
     private DataSource dataSourceProceso;
     private AdministrarAlertasDAO administrarAlertasDAO;
     private String dir_recibo;
+    
+    @Autowired
+    private AdministrarReciboDAOLocal administrarReciboDAOLocal;
+    @Autowired
     private ServicioUsuario servicioUsuario;
+    @Autowired
     private AdministrarAsientosContabilidadDAO administrarAsientosContabilidadDAO;
+    @Autowired
     private TbSupervisorFacadeLocal tbSupervisorFacadeLocal;
+    @Autowired
     private TbRecaudadorFacadeLocal tbRecaudadorFacadeLocal;
+    @Autowired
     private TbCierreCajeroFacadeLocal tbCierreCajeroFacadeLocal;
+    @Autowired
     private TbCierreDiarioOficinaRecaudacionFacadeLocal tbCierreDiarioOficinaRecaudacionFacadeLocal;
+    @Autowired
     private TbConvenioRecibosCargosFacadeLocal tbConvenioRecibosCargosFacadeLocal;
+    @Autowired
     private TbConvenioCuotasFacadeLocal tbConvenioCuotasFacadeLocal;
+    @Autowired
     private AdministrarPagosLocal administrarPagosLocal;
+    @Autowired
     private SeguridadDelegate seguridadDelegate;
+    @Autowired
     private TbReclamoFacadeLocal tbReclamoFacadeLocal;
+    @Autowired
     private BeanBindingRecaudacionDAOLocal beanBindingRecaudacionDAOLocal;
+    @Autowired
     private TbNotaCobranzaFacadeLocal tbNotaCobranzaFacadeLocal;
+    @Autowired
     private TbSuministroFacadeLocal tbSuministroFacadeLocal;
+    @Autowired
     private BeanBindingCatastroDAOLocal beanBindingCatastroDAOLocal;
+    @Autowired
     private TbPlanillaBancosFacadeLocal tbPlanillaBancosFacadeLocal;
+    @Autowired
     private EnviaMail mensajero;
+    @Autowired
     private EnviaReciboDigitalMail mensajeroReciboDigitalMail;
+    @Autowired
     private EnviaRecibosPensionesAClientesMail mensajeroRecibosPensionesAClientesMail;
+    @Autowired
     private TbPeriodoFacadeLocal tbPeriodoFacadeLocal;
+    @Autowired
     private TbQuejaFacadeLocal tbQuejaFacadeLocal;
 
     public String getDir_recibo() {

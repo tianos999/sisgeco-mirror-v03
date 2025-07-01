@@ -65,6 +65,7 @@ import org.hibernate.Session;
 import org.hibernate.Transaction;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.multipart.MultipartFile;
 import pojo.AmbitoTarifarioCategoriaVolumenesAsignados_TO;
 import pojo.DatosSuministroReciboDigital;
@@ -92,12 +93,26 @@ import to.TO_SuministroHeader;
  */
 public class AdministrarTablasBusiness implements AdministrarTablasBusinessLocal {
 
-    private ServicioListas servicioListas;
+	private static Logger verlog = LoggerFactory.getLogger(AdministrarTablasBusiness.class);
+	
     private AdministrarSolicitudesDAOLocal administrarSolicitudesDAOLocal;
+    
+    @Autowired
+    private ServicioListas servicioListas;
+    @Autowired
+    private ServicioFiltroListas servicioFiltroListas;
+    @Autowired
     AdministrarTablasDAOLocal administrarTablasDAOLocal;
+    @Autowired
     private AdministrarSuministroDAOLocal administrarSuministroDAOLocal;
+    @Autowired
     private ServicioUsuario servicioUsuario;
-    private static Logger verlog = LoggerFactory.getLogger(AdministrarTablasBusiness.class);
+    @Autowired
+    private BussinessSuministroLocal bussinessSuministroLocal;
+    @Autowired
+    private RegistroSolicitudesLocal registroSolicitudesLocal;
+    @Autowired
+    private TbServicioFacadeLocal tbServicioFacadeLocal;
 
     public AdministrarTablasDAOLocal getAdministrarTablasDAOLocal() {
         return administrarTablasDAOLocal;

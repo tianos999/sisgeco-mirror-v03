@@ -12,6 +12,7 @@ import org.hibernate.HibernateException;
 import org.hibernate.Session;
 import org.hibernate.query.Query;
 import org.hibernate.type.StandardBasicTypes;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import to.TO_ComprobantePago;
 import to.TO_Servicio;
@@ -24,6 +25,7 @@ import to.TO_Servicio;
 @Repository
 public class FacturacionElectronicaDAO {
 
+	@Autowired
     private TbComprobantePagoFacadeLocal tbComprobantePagoFacadeLocal;
 
     public FacturacionElectronicaDAO() {

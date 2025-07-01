@@ -67,6 +67,7 @@ import org.hibernate.query.Query;
 import org.hibernate.transform.Transformers;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.jdbc.datasource.DataSourceTransactionManager;
 import pojo.AmbitoTarifarioCategoriaVolumenesAsignados_TO;
 import pojo.ImporteGeneradosConsumoCategoria;
@@ -85,18 +86,21 @@ public class AdministrarTablasDAO implements AdministrarTablasDAOLocal {
 
     private static Logger verlog = LoggerFactory.getLogger(AdministrarTablasDAO.class);
     
+    private String directorio_tmp;
     private Transaction transaccion;
     private DataSourceTransactionManager traComercial;
     private DataSource dsComercial;
-    private TbCategoriaFacadeLocal tbCategoriaFacadeLocal;
-    private TbAmbitoTarifarioCategoriaVolumenMinimoFacadeLocal tbAmbitoTarifarioCategoriaVolumenMinimoFacadeLocal;
     private TbDistritoAmbitoTarifarioFacadeLocal tbDistritoAmbitoTarifarioFacadeLocal;
     private TbParametrosFacadeLocal tbParametrosFacadeLocal;
     private TbConceptosFacadeLocal tbConceptosFacadeLocal;
+    @Autowired
     private TbAmbitoTarifarioFacadeLocal tbAmbitoTarifarioFacadeLocal;
+    @Autowired
     private TbAmbitoTarifarioCategoriaFacadeLocal tbAmbitoTarifarioCategoriaFacadeLocal;
+    @Autowired
     private ServicioUsuario servicioUsuario;
-    private String directorio_tmp;
+    @Autowired
+    private BusinessBeanBindingRecaudacionLocal businessBeanBindingRecaudacionLocal;
 
     public void setDirectorio_tmp(String directorio_tmp) {
         this.directorio_tmp = directorio_tmp;
