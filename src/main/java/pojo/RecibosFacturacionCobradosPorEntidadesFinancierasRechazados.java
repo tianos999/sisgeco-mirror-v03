@@ -8,19 +8,20 @@ package pojo;
  *
  * @author Administrador
  */
-public class RecibosFacturacionCobradosPorEntidadesFinancierasRechazados extends RecibosFacturacionCobradosPorEntidadesFinancieras{
-    
-    private String motivoObservacion;
+public class RecibosFacturacionCobradosPorEntidadesFinancierasRechazados
+		extends RecibosFacturacionCobradosPorEntidadesFinancieras {
 
-    public RecibosFacturacionCobradosPorEntidadesFinancierasRechazados() {
-    }
+	private String motivoObservacion;
 
-    public String getMotivoObservacion() {
-        return motivoObservacion;
-    }
+	public RecibosFacturacionCobradosPorEntidadesFinancierasRechazados() {
+	}
 
-    public void setMotivoObservacion(String motivoObservacion) {
-        this.motivoObservacion = motivoObservacion;
-    }    
-    
+	public String getMotivoObservacion() {
+		return motivoObservacion;
+	}
+
+	public void setMotivoObservacion(String motivoObservacion) {
+		this.motivoObservacion = motivoObservacion;
+	}
+
 }

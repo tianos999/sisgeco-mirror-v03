@@ -3,218 +3,213 @@
  * and open the template in the editor.
  */
 package pojo;
-import javax.persistence.Entity;
-import javax.persistence.EntityResult;
-import javax.persistence.FieldResult;
-import javax.persistence.GeneratedValue;
-import javax.persistence.Id;
-import javax.persistence.NamedNativeQueries;
-import javax.persistence.NamedNativeQuery;
-import javax.persistence.SqlResultSetMapping;
+
+import jakarta.persistence.Entity;
+import jakarta.persistence.EntityResult;
+import jakarta.persistence.FieldResult;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.Id;
+import jakarta.persistence.NamedNativeQueries;
+import jakarta.persistence.NamedNativeQuery;
+import jakarta.persistence.SqlResultSetMapping;
+
 /**
  *
  * @author JACOSTA
  */
 @Entity
 @NamedNativeQueries({
-    @NamedNativeQuery(name = "TableBeanBinding_AccionesByCodTipoAccionSistemaFechaRegistroNumInscripcion.getAccionesByCodTipoAccionSistemaFechaRegistroNumInscripcionPaginado",
-        query = "select * from sp_cas_getaccionesbycodtipoaccionsistemafecharegistronuminscri( ?,?,?,?,?,?);",resultSetMapping = "miMappingAccionByCodTipoAccionSistemaFechaRegistroNumInscripcion"),
-     @NamedNativeQuery(name = "TableBeanBinding_AccionesByCodTipoAccionSistemaFechaRegistroNumInscripcion.getAccionesByCodTipoAccionSistemaFechaRegistroNumInscripcion",
-        query = "select * from sp_cas_getaccionesbycodtipoaccionsistemafecharegistronuminscri (?,?,?,?);",resultSetMapping = "miMappingAccionByCodTipoAccionSistemaFechaRegistroNumInscripcion"),
-     @NamedNativeQuery(name = "TableBeanBinding_AccionesByCodTipoAccionSistemaFechaRegistroNumInscripcion.getAccionesForAnular",
-        query = "select * from sp_cas_getAccionesByCodTipoAccionSistemaFechaRegistroForAnular (?,?,?,?);",resultSetMapping = "miMappingAccionByCodTipoAccionSistemaFechaRegistroNumInscripcion"),
-     @NamedNativeQuery(name = "TableBeanBinding_AccionesByCodTipoAccionSistemaFechaRegistroNumInscripcion.getAccionesForAprobar",
-        query = "select * from sp_cas_getAccionesByCodTipoAccionForAprobar (?,?);",resultSetMapping = "miMappingAccionByCodTipoAccionSistemaFechaRegistroNumInscripcion")
-})
+		@NamedNativeQuery(name = "TableBeanBinding_AccionesByCodTipoAccionSistemaFechaRegistroNumInscripcion.getAccionesByCodTipoAccionSistemaFechaRegistroNumInscripcionPaginado", query = "select * from sp_cas_getaccionesbycodtipoaccionsistemafecharegistronuminscri( ?,?,?,?,?,?);", resultSetMapping = "miMappingAccionByCodTipoAccionSistemaFechaRegistroNumInscripcion"),
+		@NamedNativeQuery(name = "TableBeanBinding_AccionesByCodTipoAccionSistemaFechaRegistroNumInscripcion.getAccionesByCodTipoAccionSistemaFechaRegistroNumInscripcion", query = "select * from sp_cas_getaccionesbycodtipoaccionsistemafecharegistronuminscri (?,?,?,?);", resultSetMapping = "miMappingAccionByCodTipoAccionSistemaFechaRegistroNumInscripcion"),
+		@NamedNativeQuery(name = "TableBeanBinding_AccionesByCodTipoAccionSistemaFechaRegistroNumInscripcion.getAccionesForAnular", query = "select * from sp_cas_getAccionesByCodTipoAccionSistemaFechaRegistroForAnular (?,?,?,?);", resultSetMapping = "miMappingAccionByCodTipoAccionSistemaFechaRegistroNumInscripcion"),
+		@NamedNativeQuery(name = "TableBeanBinding_AccionesByCodTipoAccionSistemaFechaRegistroNumInscripcion.getAccionesForAprobar", query = "select * from sp_cas_getAccionesByCodTipoAccionForAprobar (?,?);", resultSetMapping = "miMappingAccionByCodTipoAccionSistemaFechaRegistroNumInscripcion") })
 @SqlResultSetMapping(name = "miMappingAccionByCodTipoAccionSistemaFechaRegistroNumInscripcion", entities = {
-	    @EntityResult(entityClass = TableBeanBinding_AccionesByCodTipoAccionSistemaFechaRegistroNumInscripcion.class, fields = {
-	        @FieldResult(name = "idAccion", column = "idaccion"),
-	        @FieldResult(name = "numInscripcion", column = "numinscripcion"),
-	        @FieldResult(name = "nombreCliente", column = "nombrecliente"),
-                @FieldResult(name = "direccionCliente", column = "direccioncliente"),
-                @FieldResult(name = "codTipoAccion", column = "codtipoaccion"),
-                @FieldResult(name = "descTipoAccion", column = "desctipoaccion"),
-                @FieldResult(name = "fechaRegistro", column = "fecharegistro"),
-                @FieldResult(name = "fechaEnvio", column = "fechaenvio"),
-                @FieldResult(name = "cantidad", column = "canti"),
-                @FieldResult(name = "observacion", column = "observa"),
-                @FieldResult(name = "aprobada", column = "flagaprobada"),
-                @FieldResult(name = "iniciativaService", column = "flaginiservice"),
-                @FieldResult(name = "pagada", column = "flagpagada"),
-                @FieldResult(name = "logUser", column = "logusuario"),
-                @FieldResult(name = "numProgCorte", column = "numprogcorte"),
-                @FieldResult(name = "anulada", column = "flaganulada"),
-                @FieldResult(name = "descSistema", column = "descsistema"),
-                @FieldResult(name = "requiereSuministro", column = "req_suministro")
-            }) })
+		@EntityResult(entityClass = TableBeanBinding_AccionesByCodTipoAccionSistemaFechaRegistroNumInscripcion.class, fields = {
+				@FieldResult(name = "idAccion", column = "idaccion"),
+				@FieldResult(name = "numInscripcion", column = "numinscripcion"),
+				@FieldResult(name = "nombreCliente", column = "nombrecliente"),
+				@FieldResult(name = "direccionCliente", column = "direccioncliente"),
+				@FieldResult(name = "codTipoAccion", column = "codtipoaccion"),
+				@FieldResult(name = "descTipoAccion", column = "desctipoaccion"),
+				@FieldResult(name = "fechaRegistro", column = "fecharegistro"),
+				@FieldResult(name = "fechaEnvio", column = "fechaenvio"),
+				@FieldResult(name = "cantidad", column = "canti"),
+				@FieldResult(name = "observacion", column = "observa"),
+				@FieldResult(name = "aprobada", column = "flagaprobada"),
+				@FieldResult(name = "iniciativaService", column = "flaginiservice"),
+				@FieldResult(name = "pagada", column = "flagpagada"),
+				@FieldResult(name = "logUser", column = "logusuario"),
+				@FieldResult(name = "numProgCorte", column = "numprogcorte"),
+				@FieldResult(name = "anulada", column = "flaganulada"),
+				@FieldResult(name = "descSistema", column = "descsistema"),
+				@FieldResult(name = "requiereSuministro", column = "req_suministro") }) })
 public class TableBeanBinding_AccionesByCodTipoAccionSistemaFechaRegistroNumInscripcion {
-    
-        @Id
-    @GeneratedValue
-    private Long idAccion;
-    private Long numInscripcion;
-    private String nombreCliente;
-    private String direccionCliente;
-    private int codTipoAccion;
-    private String descTipoAccion;
-    private String fechaRegistro;
-    private String fechaEnvio;
-    private int cantidad;
-    private String observacion;
-    private Boolean aprobada;
-    private Boolean iniciativaService;
-    private Boolean pagada;
-    private String logUser;
-    private Long numProgCorte;
-    private Boolean anulada;
-    private String descSistema;
-    private Boolean requiereSuministro;
 
-    public TableBeanBinding_AccionesByCodTipoAccionSistemaFechaRegistroNumInscripcion() {
-    }
+	@Id
+	@GeneratedValue
+	private Long idAccion;
+	private Long numInscripcion;
+	private String nombreCliente;
+	private String direccionCliente;
+	private int codTipoAccion;
+	private String descTipoAccion;
+	private String fechaRegistro;
+	private String fechaEnvio;
+	private int cantidad;
+	private String observacion;
+	private Boolean aprobada;
+	private Boolean iniciativaService;
+	private Boolean pagada;
+	private String logUser;
+	private Long numProgCorte;
+	private Boolean anulada;
+	private String descSistema;
+	private Boolean requiereSuministro;
 
-    public Boolean getAnulada() {
-        return anulada;
-    }
+	public TableBeanBinding_AccionesByCodTipoAccionSistemaFechaRegistroNumInscripcion() {
+	}
 
-    public void setAnulada(Boolean anulada) {
-        this.anulada = anulada;
-    }
+	public Boolean getAnulada() {
+		return anulada;
+	}
 
-    public Boolean getAprobada() {
-        return aprobada;
-    }
+	public void setAnulada(Boolean anulada) {
+		this.anulada = anulada;
+	}
 
-    public void setAprobada(Boolean aprobada) {
-        this.aprobada = aprobada;
-    }
+	public Boolean getAprobada() {
+		return aprobada;
+	}
 
-    public int getCantidad() {
-        return cantidad;
-    }
+	public void setAprobada(Boolean aprobada) {
+		this.aprobada = aprobada;
+	}
 
-    public void setCantidad(int cantidad) {
-        this.cantidad = cantidad;
-    }
+	public int getCantidad() {
+		return cantidad;
+	}
 
-    public int getCodTipoAccion() {
-        return codTipoAccion;
-    }
+	public void setCantidad(int cantidad) {
+		this.cantidad = cantidad;
+	}
 
-    public void setCodTipoAccion(int codTipoAccion) {
-        this.codTipoAccion = codTipoAccion;
-    }
+	public int getCodTipoAccion() {
+		return codTipoAccion;
+	}
 
-    public String getDescSistema() {
-        return descSistema;
-    }
+	public void setCodTipoAccion(int codTipoAccion) {
+		this.codTipoAccion = codTipoAccion;
+	}
 
-    public void setDescSistema(String descSistema) {
-        this.descSistema = descSistema;
-    }
+	public String getDescSistema() {
+		return descSistema;
+	}
 
-    public String getDescTipoAccion() {
-        return descTipoAccion;
-    }
+	public void setDescSistema(String descSistema) {
+		this.descSistema = descSistema;
+	}
 
-    public void setDescTipoAccion(String descTipoAccion) {
-        this.descTipoAccion = descTipoAccion;
-    }
+	public String getDescTipoAccion() {
+		return descTipoAccion;
+	}
 
-    public String getDireccionCliente() {
-        return direccionCliente;
-    }
+	public void setDescTipoAccion(String descTipoAccion) {
+		this.descTipoAccion = descTipoAccion;
+	}
 
-    public void setDireccionCliente(String direccionCliente) {
-        this.direccionCliente = direccionCliente;
-    }
+	public String getDireccionCliente() {
+		return direccionCliente;
+	}
 
-    public String getFechaEnvio() {
-        return fechaEnvio;
-    }
+	public void setDireccionCliente(String direccionCliente) {
+		this.direccionCliente = direccionCliente;
+	}
 
-    public void setFechaEnvio(String fechaEnvio) {
-        this.fechaEnvio = fechaEnvio;
-    }
+	public String getFechaEnvio() {
+		return fechaEnvio;
+	}
 
-    public String getFechaRegistro() {
-        return fechaRegistro;
-    }
+	public void setFechaEnvio(String fechaEnvio) {
+		this.fechaEnvio = fechaEnvio;
+	}
 
-    public void setFechaRegistro(String fechaRegistro) {
-        this.fechaRegistro = fechaRegistro;
-    }
+	public String getFechaRegistro() {
+		return fechaRegistro;
+	}
 
-    public Long getIdAccion() {
-        return idAccion;
-    }
+	public void setFechaRegistro(String fechaRegistro) {
+		this.fechaRegistro = fechaRegistro;
+	}
 
-    public void setIdAccion(Long idAccion) {
-        this.idAccion = idAccion;
-    }
+	public Long getIdAccion() {
+		return idAccion;
+	}
 
-    public Boolean getIniciativaService() {
-        return iniciativaService;
-    }
+	public void setIdAccion(Long idAccion) {
+		this.idAccion = idAccion;
+	}
 
-    public void setIniciativaService(Boolean iniciativaService) {
-        this.iniciativaService = iniciativaService;
-    }
+	public Boolean getIniciativaService() {
+		return iniciativaService;
+	}
 
-    public String getLogUser() {
-        return logUser;
-    }
+	public void setIniciativaService(Boolean iniciativaService) {
+		this.iniciativaService = iniciativaService;
+	}
 
-    public void setLogUser(String logUser) {
-        this.logUser = logUser;
-    }
+	public String getLogUser() {
+		return logUser;
+	}
 
-    public String getNombreCliente() {
-        return nombreCliente;
-    }
+	public void setLogUser(String logUser) {
+		this.logUser = logUser;
+	}
 
-    public void setNombreCliente(String nombreCliente) {
-        this.nombreCliente = nombreCliente;
-    }
+	public String getNombreCliente() {
+		return nombreCliente;
+	}
 
-    public Long getNumInscripcion() {
-        return numInscripcion;
-    }
+	public void setNombreCliente(String nombreCliente) {
+		this.nombreCliente = nombreCliente;
+	}
 
-    public void setNumInscripcion(Long numInscripcion) {
-        this.numInscripcion = numInscripcion;
-    }
+	public Long getNumInscripcion() {
+		return numInscripcion;
+	}
 
-    public Long getNumProgCorte() {
-        return numProgCorte;
-    }
+	public void setNumInscripcion(Long numInscripcion) {
+		this.numInscripcion = numInscripcion;
+	}
 
-    public void setNumProgCorte(Long numProgCorte) {
-        this.numProgCorte = numProgCorte;
-    }
+	public Long getNumProgCorte() {
+		return numProgCorte;
+	}
 
-    public String getObservacion() {
-        return observacion;
-    }
+	public void setNumProgCorte(Long numProgCorte) {
+		this.numProgCorte = numProgCorte;
+	}
 
-    public void setObservacion(String observacion) {
-        this.observacion = observacion;
-    }
+	public String getObservacion() {
+		return observacion;
+	}
 
-    public Boolean getPagada() {
-        return pagada;
-    }
+	public void setObservacion(String observacion) {
+		this.observacion = observacion;
+	}
 
-    public void setPagada(Boolean pagada) {
-        this.pagada = pagada;
-    }
+	public Boolean getPagada() {
+		return pagada;
+	}
 
-    public Boolean getRequiereSuministro() {
-        return requiereSuministro;
-    }
+	public void setPagada(Boolean pagada) {
+		this.pagada = pagada;
+	}
 
-    public void setRequiereSuministro(Boolean requiereSuministro) {
-        this.requiereSuministro = requiereSuministro;
-    }     
+	public Boolean getRequiereSuministro() {
+		return requiereSuministro;
+	}
+
+	public void setRequiereSuministro(Boolean requiereSuministro) {
+		this.requiereSuministro = requiereSuministro;
+	}
 }
-

@@ -4,55 +4,55 @@
  */
 package recaudacion.bancos.modelo.archivos;
 
+import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
-import java.util.ArrayList;
 
 /**
  *
  * @author Administrador
  */
 public class ArchivoInterpretado<T> {
-    
-    /**
-     * Cuenta Bancaria de la EPS
-     */
-    private Long cuentaEPS;
-    /**
-     * Fecha en que se ejecuta el proceso
-     */
-    private Date fechaProceso = new Date();
-    /**
-     * Para el archivo Continental indica el día de cobranza
-     */
 
-    private List<T> registros = new ArrayList<T> ();
-    
-    public Long getCuentaEPS() {
-        return cuentaEPS;
-    }
+	/**
+	 * Cuenta Bancaria de la EPS
+	 */
+	private Long cuentaEPS;
+	/**
+	 * Fecha en que se ejecuta el proceso
+	 */
+	private Date fechaProceso = new Date();
+	/**
+	 * Para el archivo Continental indica el día de cobranza
+	 */
 
-    public void setCuentaEPS(Long cuentaEPS) {
-        this.cuentaEPS = cuentaEPS;
-    }
+	private List<T> registros = new ArrayList<T>();
 
-    public int size() {
-        return registros.size();
-    }
+	public Long getCuentaEPS() {
+		return cuentaEPS;
+	}
 
-    public boolean isEmpty() {
-        return registros.isEmpty();
-    }
+	public void setCuentaEPS(Long cuentaEPS) {
+		this.cuentaEPS = cuentaEPS;
+	}
 
-    public boolean add(T e) {
-        return registros.add(e);
-    }
+	public int size() {
+		return registros.size();
+	}
 
-    public T get(int index) {
-        return registros.get(index);
-    }
+	public boolean isEmpty() {
+		return registros.isEmpty();
+	}
 
-    public Date getFechaProceso() {
-        return fechaProceso;
-    }
+	public boolean add(T e) {
+		return registros.add(e);
+	}
+
+	public T get(int index) {
+		return registros.get(index);
+	}
+
+	public Date getFechaProceso() {
+		return fechaProceso;
+	}
 }

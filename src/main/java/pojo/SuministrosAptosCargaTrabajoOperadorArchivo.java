@@ -7,23 +7,25 @@ package pojo;
 
 import java.io.Serializable;
 import java.util.ArrayList;
+
 import to.TO_SuministroGrupo;
 
 /**
  *
  * @author jacostap
  */
-public class SuministrosAptosCargaTrabajoOperadorArchivo implements Serializable{
-    private ArrayList<TO_SuministroGrupo> suministrosAptosCargaTrabajoOperador;
+public class SuministrosAptosCargaTrabajoOperadorArchivo implements Serializable {
+	private ArrayList<TO_SuministroGrupo> suministrosAptosCargaTrabajoOperador;
 
-    public SuministrosAptosCargaTrabajoOperadorArchivo() {
-    }
+	public SuministrosAptosCargaTrabajoOperadorArchivo() {
+	}
 
-    public ArrayList<TO_SuministroGrupo> getSuministrosAptosCargaTrabajoOperador() {
-        return suministrosAptosCargaTrabajoOperador;
-    }
+	public ArrayList<TO_SuministroGrupo> getSuministrosAptosCargaTrabajoOperador() {
+		return suministrosAptosCargaTrabajoOperador;
+	}
 
-    public void setSuministrosAptosCargaTrabajoOperador(ArrayList<TO_SuministroGrupo> suministrosAptosCargaTrabajoOperador) {
-        this.suministrosAptosCargaTrabajoOperador = suministrosAptosCargaTrabajoOperador;
-    }
+	public void setSuministrosAptosCargaTrabajoOperador(
+			ArrayList<TO_SuministroGrupo> suministrosAptosCargaTrabajoOperador) {
+		this.suministrosAptosCargaTrabajoOperador = suministrosAptosCargaTrabajoOperador;
+	}
 }

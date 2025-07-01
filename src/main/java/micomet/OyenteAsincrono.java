@@ -6,8 +6,9 @@ package micomet;
 
 import java.io.IOException;
 import java.util.Queue;
-import javax.servlet.AsyncEvent;
-import javax.servlet.AsyncListener;
+
+import jakarta.servlet.AsyncEvent;
+import jakarta.servlet.AsyncListener;
 
 /**
  *
@@ -15,30 +16,30 @@ import javax.servlet.AsyncListener;
  */
 public class OyenteAsincrono implements AsyncListener {
 
-    private Cliente ac;
-    private Queue<Cliente> qc;
+	private Cliente ac;
+	private Queue<Cliente> qc;
 
-    public OyenteAsincrono(Queue<Cliente> qc, Cliente ac) {
-        this.qc = qc;
-        this.ac = ac;
-    }
+	public OyenteAsincrono(Queue<Cliente> qc, Cliente ac) {
+		this.qc = qc;
+		this.ac = ac;
+	}
 
-    @Override
-    public void onComplete(AsyncEvent event) throws IOException {
-        qc.remove(ac);
-    }
+	@Override
+	public void onComplete(AsyncEvent event) throws IOException {
+		qc.remove(ac);
+	}
 
-    @Override
-    public void onTimeout(AsyncEvent event) throws IOException {
-        qc.remove(ac);
-    }
+	@Override
+	public void onTimeout(AsyncEvent event) throws IOException {
+		qc.remove(ac);
+	}
 
-    @Override
-    public void onError(AsyncEvent event) throws IOException {
-        qc.remove(ac);
-    }
+	@Override
+	public void onError(AsyncEvent event) throws IOException {
+		qc.remove(ac);
+	}
 
-    @Override
-    public void onStartAsync(AsyncEvent event) throws IOException {
-    }
+	@Override
+	public void onStartAsync(AsyncEvent event) throws IOException {
+	}
 }

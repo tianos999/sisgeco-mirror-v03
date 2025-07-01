@@ -26,44 +26,47 @@ import to.TO_ObjetoTipo;
  */
 public interface VentaAguaBusinessLocal {
 
-    public void registrarSolicitudServicioVentaAgua(ObjetoRegistrarSolicitudVentaAgua orsva) throws Exception;
+	public void registrarSolicitudServicioVentaAgua(ObjetoRegistrarSolicitudVentaAgua orsva) throws Exception;
 
-    public InfoSuministroVentaAgua buscarInfoSuministroVentaAgua(long numInscripcion, int idObjetoVenta);
+	public InfoSuministroVentaAgua buscarInfoSuministroVentaAgua(long numInscripcion, int idObjetoVenta);
 
-    public BigDecimal getPrecioM3EnDistritoCategoria(int idProvincia, int idDistrito, long idCategoria);
+	public BigDecimal getPrecioM3EnDistritoCategoria(int idProvincia, int idDistrito, long idCategoria);
 
-    public InfoSolicitudEmisionVales buscarInfoSolicitudVentaAgua(long numSolicitud);
+	public InfoSolicitudEmisionVales buscarInfoSolicitudVentaAgua(long numSolicitud);
 
-    public void registrarEmisionVales(List<ObjetoRegistrarEmisionVales> listOrev);
-    
-    public TO_DatosDespachoAgua buscarDatosPozoADespachar(Long idCorrPozo) ;
-    
-    public TO_DatosDespachoAgua liquidarDespachosDeAgua(Long idCorrPozo);
+	public void registrarEmisionVales(List<ObjetoRegistrarEmisionVales> listOrev);
 
-    public TbCompraVales buscarTbCompraValesPorVale(long idCorrVale);
-    
-    public String buscarValesAImprimir(Long numSolicitud) throws Exception;
+	public TO_DatosDespachoAgua buscarDatosPozoADespachar(Long idCorrPozo);
 
-    public InfoValeDespacho buscarInfoValeDespacho(long numCorrVale, String dniUsuarioDespachador);
-    
-    public String buscarInfoZonal(long id_corr_vale);
+	public TO_DatosDespachoAgua liquidarDespachosDeAgua(Long idCorrPozo);
 
-    public void despacharValeAgua(long numCorrVale, int volumenInicial, int volumenFinal, String codigoMedidor, Date horaInicial, Date horaFinal, String observaciones, String nombreConductor,String dniConductor, Date fechaDespacho, String dniUsuarioDespachador, Boolean flagRegistroExterno);
+	public TbCompraVales buscarTbCompraValesPorVale(long idCorrVale);
 
-    public List<RecuperoVentaAgua> buscarDataCompraVentaAguaRecupero(int tipoDoc, long numDocumento);
+	public String buscarValesAImprimir(Long numSolicitud) throws Exception;
 
-    public void ejecutarRecupero(long numCorrVale);
-    
-    public List<TableBeanBinding_RecuperosPendientes> buscarListaRecuperosPendientes(int idProvincia, int idDistrito);
-    
-    public List<RecuperoMasivoVentaAgua> buscarListaRecuperosMasivoPendientes(int idProvincia, int idDistrito,int idCiclo) throws Exception;
-    
-    public List<RecuperoVentaAgua> buscarDataCompraVentaAguaRecuperoXSuministro(long numSuministro) throws Exception;
-    
-    public void ejecutarRecuperoMasivo(List<Long> listSuministros) throws Exception;
-    
-    public Long getNGuiaRemision() throws Exception; 
-    
-    public List<TO_ObjetoTipo> pozosHabilitadosByProvinciaDistrito(Integer idProvincia, Integer idDistrito);
-    
+	public InfoValeDespacho buscarInfoValeDespacho(long numCorrVale, String dniUsuarioDespachador);
+
+	public String buscarInfoZonal(long id_corr_vale);
+
+	public void despacharValeAgua(long numCorrVale, int volumenInicial, int volumenFinal, String codigoMedidor,
+			Date horaInicial, Date horaFinal, String observaciones, String nombreConductor, String dniConductor,
+			Date fechaDespacho, String dniUsuarioDespachador, Boolean flagRegistroExterno);
+
+	public List<RecuperoVentaAgua> buscarDataCompraVentaAguaRecupero(int tipoDoc, long numDocumento);
+
+	public void ejecutarRecupero(long numCorrVale);
+
+	public List<TableBeanBinding_RecuperosPendientes> buscarListaRecuperosPendientes(int idProvincia, int idDistrito);
+
+	public List<RecuperoMasivoVentaAgua> buscarListaRecuperosMasivoPendientes(int idProvincia, int idDistrito,
+			int idCiclo) throws Exception;
+
+	public List<RecuperoVentaAgua> buscarDataCompraVentaAguaRecuperoXSuministro(long numSuministro) throws Exception;
+
+	public void ejecutarRecuperoMasivo(List<Long> listSuministros) throws Exception;
+
+	public Long getNGuiaRemision() throws Exception;
+
+	public List<TO_ObjetoTipo> pozosHabilitadosByProvinciaDistrito(Integer idProvincia, Integer idDistrito);
+
 }

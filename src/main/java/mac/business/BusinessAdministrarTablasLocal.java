@@ -33,49 +33,51 @@ import to.TO_CisternaPlacas;
  */
 public interface BusinessAdministrarTablasLocal {
 
-    public void registrarServicio(TbServicio tbServicio) throws Exception;
+	public void registrarServicio(TbServicio tbServicio) throws Exception;
 
-    public void actualizarServicio(TbServicio tbServicio) throws Exception;
+	public void actualizarServicio(TbServicio tbServicio) throws Exception;
 
-    public TbServicio buscarServicio(int num_servicio) throws Exception;
+	public TbServicio buscarServicio(int num_servicio) throws Exception;
 
-    public void eliminarServicio(TbServicio tbServicio) throws Exception;
+	public void eliminarServicio(TbServicio tbServicio) throws Exception;
 
-    public List<TbServicio> buscarTodosServicios() throws Exception;
+	public List<TbServicio> buscarTodosServicios() throws Exception;
 
-    public TbTipoReclamoProblema buscarTipoReclamoProblema(Long id) throws Exception;
+	public TbTipoReclamoProblema buscarTipoReclamoProblema(Long id) throws Exception;
 
-    public void guardarTipoReclamoProblema(TbTipoReclamoProblema reclamoProblema, JSONArray arrayMedioProbatorio) throws Exception;
+	public void guardarTipoReclamoProblema(TbTipoReclamoProblema reclamoProblema, JSONArray arrayMedioProbatorio)
+			throws Exception;
 
-    public void eliminarTipoReclamoProblema(long id) throws Exception;
+	public void eliminarTipoReclamoProblema(long id) throws Exception;
 
-    public void actualizarTipoReclamoProblema(TbTipoReclamoProblema reclamoProblema, JSONArray arrayMedioProbatorio) throws Exception;
+	public void actualizarTipoReclamoProblema(TbTipoReclamoProblema reclamoProblema, JSONArray arrayMedioProbatorio)
+			throws Exception;
 
-    public TbNegociador buscarNegociador(String dni_negociador);
+	public TbNegociador buscarNegociador(String dni_negociador);
 
-    public List<TbNegociador> buscarTodosNegociadores();
+	public List<TbNegociador> buscarTodosNegociadores();
 
-    public void guardarTbNegociador(TbNegociador negociador);
+	public void guardarTbNegociador(TbNegociador negociador);
 
-    public void actualizarTbNegociador(TbNegociador negociador);
+	public void actualizarTbNegociador(TbNegociador negociador);
 
-    public void guardarTbPozo(TbPozo pozo);
+	public void guardarTbPozo(TbPozo pozo);
 
-    public TbPozo buscarTbPozo(Long idPozo);
+	public TbPozo buscarTbPozo(Long idPozo);
 
-    public TbCisternaPlacas buscarTbCisternaPlacas(long idCorrCisternaPlacas);
+	public TbCisternaPlacas buscarTbCisternaPlacas(long idCorrCisternaPlacas);
 
-    public TbCisternaPlacas registrarTbCisternaPlacas(TO_CisternaPlacas cisterna)  throws Exception;
+	public TbCisternaPlacas registrarTbCisternaPlacas(TO_CisternaPlacas cisterna) throws Exception;
 
-    public TbCisternaPlacas actualizarTbCisternaPlacas(TO_CisternaPlacas cisterna)throws Exception;
-    
-    public TO_CisternaPlacas buscarCisternaPorPlaca(String placa)throws Exception;
-    
-    public List<TO_CisternaPlacas> obtenerTodasCisternas()throws Exception;
+	public TbCisternaPlacas actualizarTbCisternaPlacas(TO_CisternaPlacas cisterna) throws Exception;
 
-    public TbLocalidadParametros registrarTbLocalidadParametros(TbLocalidadParametros tbLocalidadParametros);
+	public TO_CisternaPlacas buscarCisternaPorPlaca(String placa) throws Exception;
 
-    public TbLocalidadParametros buscarTbLocalidadParametros(long idCorrLocalidadParametro);
+	public List<TO_CisternaPlacas> obtenerTodasCisternas() throws Exception;
+
+	public TbLocalidadParametros registrarTbLocalidadParametros(TbLocalidadParametros tbLocalidadParametros);
+
+	public TbLocalidadParametros buscarTbLocalidadParametros(long idCorrLocalidadParametro);
 
 //    public ReclamoAtencion buscarDatosReclamoAtencion(int idArea, long numReclamo) throws RuntimeException;
 //
@@ -83,58 +85,63 @@ public interface BusinessAdministrarTablasLocal {
 //    
 //
 //    public DataSuministroReclamo buscarDataSuministroReclamo(long numInscripcion, int idTipoSolicitante);
-    public List<TO_BasesEnVenta> buscarBasesEnVenta(boolean todos);
+	public List<TO_BasesEnVenta> buscarBasesEnVenta(boolean todos);
 
-    public TO_BasesEnVenta getBasesVenta(Long idCorrBasesEnVenta);
+	public TO_BasesEnVenta getBasesVenta(Long idCorrBasesEnVenta);
 
-    public void guardarBaseVenta(TO_BasesEnVenta tO_BasesEnVenta);
+	public void guardarBaseVenta(TO_BasesEnVenta tO_BasesEnVenta);
 
-    public void actualizarBaseVenta(TO_BasesEnVenta tO_BasesEnVenta);
-    
-    public TO_ChoferCisterna buscarChoferPorCodigo(String idTipoDocT, String idChofer)throws Exception ;
-    
-    public List<TO_ChoferCisterna> buscarTodosChoferes()throws Exception;
-    
-    public void registrarChofer(TO_ChoferCisterna chofer)throws Exception;
-    
-    public void actualizarChofer(TO_ChoferCisterna chofer)throws Exception;
-    
-    public List<TbCisternaPlacas> obtenerCisternasPorMedioDespacho(String idMedioDespachoT)throws Exception;
-    
-    public List<TbReclamoMedioProbatorio> getListaTbReclamoMedioProbatorio() throws Exception;
-            
-    public List<TbReclamoMedioProbatorio> getListaTbReclamoMedioProbatorio(Integer idTipoReclamoProblema) throws Exception;
-    
-    public List<TbNotificador> getListaTbNotificador() throws Exception;
-    
-    public List<TbEncuestador> getListaTbEncuestador() throws Exception;
-    
-    public List<TbSupervisorEncuesta> getListaTbSupervisorEncuesta() throws Exception;
-    
-    public List<TbNotificador> getListaTbNotificadorPorProvincia(Integer idProvincia) throws Exception;
+	public void actualizarBaseVenta(TO_BasesEnVenta tO_BasesEnVenta);
 
-    public TbNotificador buscarNotificador(String idTipoDocumentoT, String dni_notificador) throws Exception;
+	public TO_ChoferCisterna buscarChoferPorCodigo(String idTipoDocT, String idChofer) throws Exception;
 
-    public List<TbNotificador> buscarTodosNotificadores() throws Exception;
+	public List<TO_ChoferCisterna> buscarTodosChoferes() throws Exception;
 
-    public void guardarTbNotificador(TbNotificador notificador) throws Exception;
+	public void registrarChofer(TO_ChoferCisterna chofer) throws Exception;
 
-    public List<TbProblemaResponsable> buscarTodosProblemasResponsables();
-    
-    public TbProblemaResponsable buscarProblemaResponsable(Long idCorrResponsable) throws Exception;
-    
-    public TbProblemaResponsable restriccionProblemaResponsable(Long idTipoReclamoProblemas,Integer idProvincia, Integer idDistrito) throws Exception;
-    
-    public void guardarActualizarTbProblemaResponsable(TbProblemaResponsable responsable,Boolean isUpdate) throws Exception;
-    
-    public void actualizarTbResponsableReclamosProblemas(TbResponsableReclamosProblemas responsable) throws Exception;
-    
-    public List<mac_TableBeanBinding_TasasMunicipales> buscarTasasMunicipalesByProvinciaDistrito(Integer idProvincia, Integer idDistrito) throws Exception;
+	public void actualizarChofer(TO_ChoferCisterna chofer) throws Exception;
 
-    public TbTasaMunicipal buscarTasaMunicipalById(Long idCorrTasaMunicipal) throws Exception;
+	public List<TbCisternaPlacas> obtenerCisternasPorMedioDespacho(String idMedioDespachoT) throws Exception;
 
-    public TbTasaMunicipal guardarTasaMunicipal(TbTasaMunicipal tbTasaMunicipal, TbTasaMunicipalHistorico tbTasaMunicipalHistorico) throws Exception;
-    
-    public List<TbUsuarioEcoeficiencia> buscarTodosTbUsuarioEcoeficiencia() throws Exception;;
+	public List<TbReclamoMedioProbatorio> getListaTbReclamoMedioProbatorio() throws Exception;
+
+	public List<TbReclamoMedioProbatorio> getListaTbReclamoMedioProbatorio(Integer idTipoReclamoProblema)
+			throws Exception;
+
+	public List<TbNotificador> getListaTbNotificador() throws Exception;
+
+	public List<TbEncuestador> getListaTbEncuestador() throws Exception;
+
+	public List<TbSupervisorEncuesta> getListaTbSupervisorEncuesta() throws Exception;
+
+	public List<TbNotificador> getListaTbNotificadorPorProvincia(Integer idProvincia) throws Exception;
+
+	public TbNotificador buscarNotificador(String idTipoDocumentoT, String dni_notificador) throws Exception;
+
+	public List<TbNotificador> buscarTodosNotificadores() throws Exception;
+
+	public void guardarTbNotificador(TbNotificador notificador) throws Exception;
+
+	public List<TbProblemaResponsable> buscarTodosProblemasResponsables();
+
+	public TbProblemaResponsable buscarProblemaResponsable(Long idCorrResponsable) throws Exception;
+
+	public TbProblemaResponsable restriccionProblemaResponsable(Long idTipoReclamoProblemas, Integer idProvincia,
+			Integer idDistrito) throws Exception;
+
+	public void guardarActualizarTbProblemaResponsable(TbProblemaResponsable responsable, Boolean isUpdate)
+			throws Exception;
+
+	public void actualizarTbResponsableReclamosProblemas(TbResponsableReclamosProblemas responsable) throws Exception;
+
+	public List<mac_TableBeanBinding_TasasMunicipales> buscarTasasMunicipalesByProvinciaDistrito(Integer idProvincia,
+			Integer idDistrito) throws Exception;
+
+	public TbTasaMunicipal buscarTasaMunicipalById(Long idCorrTasaMunicipal) throws Exception;
+
+	public TbTasaMunicipal guardarTasaMunicipal(TbTasaMunicipal tbTasaMunicipal,
+			TbTasaMunicipalHistorico tbTasaMunicipalHistorico) throws Exception;
+
+	public List<TbUsuarioEcoeficiencia> buscarTodosTbUsuarioEcoeficiencia() throws Exception;;
 
 }

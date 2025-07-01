@@ -10,118 +10,123 @@ package pojo;
  * @author denyl
  */
 public class DatosEmpadronamientoCliente {
-    
-    private String idTipoClienteEmpadronadoT;
-    private String idTipoDocumentoT;    
-    private String idCliente;
-    private String digitoVerificadorDni;    
-    private String nombreCliente;
-    private String apellidoPaterno;
-    private String apellidoMaterno;
-    private String idTipoFiliacionT;
-    private String filiacionOtro;
-    private String celularCliente;
-    private String whatsappCliente;
-    private String emailCliente;    
 
-    public String getIdTipoClienteEmpadronadoT() {
-        return idTipoClienteEmpadronadoT;
-    }
+	private String idTipoClienteEmpadronadoT;
+	private String idTipoDocumentoT;
+	private String idCliente;
+	private String digitoVerificadorDni;
+	private String nombreCliente;
+	private String apellidoPaterno;
+	private String apellidoMaterno;
+	private String idTipoFiliacionT;
+	private String filiacionOtro;
+	private String celularCliente;
+	private String whatsappCliente;
+	private String emailCliente;
 
-    public void setIdTipoClienteEmpadronadoT(String idTipoClienteEmpadronadoT) {
-        this.idTipoClienteEmpadronadoT = idTipoClienteEmpadronadoT;
-    }
+	public String getIdTipoClienteEmpadronadoT() {
+		return idTipoClienteEmpadronadoT;
+	}
 
-    public String getIdTipoDocumentoT() {
-        return idTipoDocumentoT;
-    }
+	public void setIdTipoClienteEmpadronadoT(String idTipoClienteEmpadronadoT) {
+		this.idTipoClienteEmpadronadoT = idTipoClienteEmpadronadoT;
+	}
 
-    public void setIdTipoDocumentoT(String idTipoDocumentoT) {
-        this.idTipoDocumentoT = idTipoDocumentoT;
-    }
+	public String getIdTipoDocumentoT() {
+		return idTipoDocumentoT;
+	}
 
-    public String getIdCliente() {
-        return idCliente;
-    }
+	public void setIdTipoDocumentoT(String idTipoDocumentoT) {
+		this.idTipoDocumentoT = idTipoDocumentoT;
+	}
 
-    public void setIdCliente(String idCliente) {
-        this.idCliente = idCliente;
-    }
+	public String getIdCliente() {
+		return idCliente;
+	}
 
-    public String getDigitoVerificadorDni() {
-        return digitoVerificadorDni;
-    }
+	public void setIdCliente(String idCliente) {
+		this.idCliente = idCliente;
+	}
 
-    public void setDigitoVerificadorDni(String digitoVerificadorDni) {
-        this.digitoVerificadorDni = digitoVerificadorDni;
-    }
+	public String getDigitoVerificadorDni() {
+		return digitoVerificadorDni;
+	}
 
-    public String getNombreCliente() {
-        return nombreCliente;
-    }
+	public void setDigitoVerificadorDni(String digitoVerificadorDni) {
+		this.digitoVerificadorDni = digitoVerificadorDni;
+	}
 
-    public void setNombreCliente(String nombreCliente) {
-        this.nombreCliente = nombreCliente;
-    }
+	public String getNombreCliente() {
+		return nombreCliente;
+	}
 
-    public String getApellidoPaterno() {
-        return apellidoPaterno;
-    }
+	public void setNombreCliente(String nombreCliente) {
+		this.nombreCliente = nombreCliente;
+	}
 
-    public void setApellidoPaterno(String apellidoPaterno) {
-        this.apellidoPaterno = apellidoPaterno;
-    }
+	public String getApellidoPaterno() {
+		return apellidoPaterno;
+	}
 
-    public String getApellidoMaterno() {
-        return apellidoMaterno;
-    }
+	public void setApellidoPaterno(String apellidoPaterno) {
+		this.apellidoPaterno = apellidoPaterno;
+	}
 
-    public void setApellidoMaterno(String apellidoMaterno) {
-        this.apellidoMaterno = apellidoMaterno;
-    }
+	public String getApellidoMaterno() {
+		return apellidoMaterno;
+	}
 
-    public String getIdTipoFiliacionT() {
-        return idTipoFiliacionT;
-    }
+	public void setApellidoMaterno(String apellidoMaterno) {
+		this.apellidoMaterno = apellidoMaterno;
+	}
 
-    public void setIdTipoFiliacionT(String idTipoFiliacionT) {
-        this.idTipoFiliacionT = idTipoFiliacionT;
-    }
+	public String getIdTipoFiliacionT() {
+		return idTipoFiliacionT;
+	}
 
-    public String getFiliacionOtro() {
-        return filiacionOtro;
-    }
+	public void setIdTipoFiliacionT(String idTipoFiliacionT) {
+		this.idTipoFiliacionT = idTipoFiliacionT;
+	}
 
-    public void setFiliacionOtro(String filiacionOtro) {
-        this.filiacionOtro = filiacionOtro;
-    }
+	public String getFiliacionOtro() {
+		return filiacionOtro;
+	}
 
-    public String getCelularCliente() {
-        return celularCliente;
-    }
+	public void setFiliacionOtro(String filiacionOtro) {
+		this.filiacionOtro = filiacionOtro;
+	}
 
-    public void setCelularCliente(String celularCliente) {
-        this.celularCliente = celularCliente;
-    }
+	public String getCelularCliente() {
+		return celularCliente;
+	}
 
-    public String getWhatsappCliente() {
-        return whatsappCliente;
-    }
+	public void setCelularCliente(String celularCliente) {
+		this.celularCliente = celularCliente;
+	}
 
-    public void setWhatsappCliente(String whatsappCliente) {
-        this.whatsappCliente = whatsappCliente;
-    }
+	public String getWhatsappCliente() {
+		return whatsappCliente;
+	}
 
-    public String getEmailCliente() {
-        return emailCliente;
-    }
+	public void setWhatsappCliente(String whatsappCliente) {
+		this.whatsappCliente = whatsappCliente;
+	}
 
-    public void setEmailCliente(String emailCliente) {
-        this.emailCliente = emailCliente;
-    }
+	public String getEmailCliente() {
+		return emailCliente;
+	}
 
-    @Override
-    public String toString() {
-        return "DatosEmpadronamientoCliente{" + "idTipoClienteEmpadronadoT=" + idTipoClienteEmpadronadoT + ", idTipoDocumentoT=" + idTipoDocumentoT + ", idCliente=" + idCliente + ", digitoVerificadorDni=" + digitoVerificadorDni + ", nombreCliente=" + nombreCliente + ", apellidoPaterno=" + apellidoPaterno + ", apellidoMaterno=" + apellidoMaterno + ", idTipoFiliacionT=" + idTipoFiliacionT + ", filiacionOtro=" + filiacionOtro + ", celularCliente=" + celularCliente + ", whatsappCliente=" + whatsappCliente + ", emailCliente=" + emailCliente + '}';
-    }
+	public void setEmailCliente(String emailCliente) {
+		this.emailCliente = emailCliente;
+	}
+
+	@Override
+	public String toString() {
+		return "DatosEmpadronamientoCliente{" + "idTipoClienteEmpadronadoT=" + idTipoClienteEmpadronadoT
+				+ ", idTipoDocumentoT=" + idTipoDocumentoT + ", idCliente=" + idCliente + ", digitoVerificadorDni="
+				+ digitoVerificadorDni + ", nombreCliente=" + nombreCliente + ", apellidoPaterno=" + apellidoPaterno
+				+ ", apellidoMaterno=" + apellidoMaterno + ", idTipoFiliacionT=" + idTipoFiliacionT + ", filiacionOtro="
+				+ filiacionOtro + ", celularCliente=" + celularCliente + ", whatsappCliente=" + whatsappCliente
+				+ ", emailCliente=" + emailCliente + '}';
+	}
 }

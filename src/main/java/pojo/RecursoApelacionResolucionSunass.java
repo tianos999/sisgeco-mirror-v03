@@ -2,148 +2,149 @@ package pojo;
 
 import java.io.Serializable;
 import java.util.Date;
+
 import net.sf.json.JSONArray;
 //import java.sql.Date;
 
-public class RecursoApelacionResolucionSunass implements Serializable{
-    
-    private int idcorrtbrecursoapelacionresolucionsunass;
-    private String numero;
-    private String anio;
-    private String idTipoSalaT;
-    private Long id_corr_recurso_apelacion;
-    private String fechaEmision;
-    private String fechaRecepcion;
-    private String visto;
-    private String materiaControvertida;
-    private String analisis;
-    private String observacion;
-    private Boolean reingreso;
-    private String resolucionSunass;
-    private Date fechaHoraInicioAtencion;
-    private JSONArray resolucionSunassArticulos;
-    
-    
-    public RecursoApelacionResolucionSunass(){}
+public class RecursoApelacionResolucionSunass implements Serializable {
 
-    public int getIdcorrtbrecursoapelacionresolucionsunass() {
-        return idcorrtbrecursoapelacionresolucionsunass;
-    }
+	private int idcorrtbrecursoapelacionresolucionsunass;
+	private String numero;
+	private String anio;
+	private String idTipoSalaT;
+	private Long id_corr_recurso_apelacion;
+	private String fechaEmision;
+	private String fechaRecepcion;
+	private String visto;
+	private String materiaControvertida;
+	private String analisis;
+	private String observacion;
+	private Boolean reingreso;
+	private String resolucionSunass;
+	private Date fechaHoraInicioAtencion;
+	private JSONArray resolucionSunassArticulos;
 
-    public void setIdcorrtbrecursoapelacionresolucionsunass(int idcorrtbrecursoapelacionresolucionsunass) {
-        this.idcorrtbrecursoapelacionresolucionsunass = idcorrtbrecursoapelacionresolucionsunass;
-    }
+	public RecursoApelacionResolucionSunass() {
+	}
 
-    public String getNumero() {
-        return numero;
-    }
+	public int getIdcorrtbrecursoapelacionresolucionsunass() {
+		return idcorrtbrecursoapelacionresolucionsunass;
+	}
 
-    public void setNumero(String numero) {
-        this.numero = numero;
-    }
+	public void setIdcorrtbrecursoapelacionresolucionsunass(int idcorrtbrecursoapelacionresolucionsunass) {
+		this.idcorrtbrecursoapelacionresolucionsunass = idcorrtbrecursoapelacionresolucionsunass;
+	}
 
-    public String getAnio() {
-        return anio;
-    }
+	public String getNumero() {
+		return numero;
+	}
 
-    public void setAnio(String anio) {
-        this.anio = anio;
-    }
+	public void setNumero(String numero) {
+		this.numero = numero;
+	}
 
-    public String getAnalisis() {
-        return analisis;
-    }
+	public String getAnio() {
+		return anio;
+	}
 
-    public void setAnalisis(String analisis) {
-        this.analisis = analisis;
-    }
+	public void setAnio(String anio) {
+		this.anio = anio;
+	}
 
-    public String getFechaEmision() {
-        return fechaEmision;
-    }
+	public String getAnalisis() {
+		return analisis;
+	}
 
-    public void setFechaEmision(String fechaEmision) {
-        this.fechaEmision = fechaEmision;
-    }
+	public void setAnalisis(String analisis) {
+		this.analisis = analisis;
+	}
 
-    public Long getId_corr_recurso_apelacion() {
-        return id_corr_recurso_apelacion;
-    }
+	public String getFechaEmision() {
+		return fechaEmision;
+	}
 
-    public void setId_corr_recurso_apelacion(Long id_corr_recurso_apelacion) {
-        this.id_corr_recurso_apelacion = id_corr_recurso_apelacion;
-    }
+	public void setFechaEmision(String fechaEmision) {
+		this.fechaEmision = fechaEmision;
+	}
 
-    public JSONArray getResolucionSunassArticulos() {
-        return resolucionSunassArticulos;
-    }
+	public Long getId_corr_recurso_apelacion() {
+		return id_corr_recurso_apelacion;
+	}
 
-    public void setResolucionSunassArticulos(JSONArray resolucionSunassArticulos) {
-        this.resolucionSunassArticulos = resolucionSunassArticulos;
-    }
+	public void setId_corr_recurso_apelacion(Long id_corr_recurso_apelacion) {
+		this.id_corr_recurso_apelacion = id_corr_recurso_apelacion;
+	}
 
-    public String getObservacion() {
-        return observacion;
-    }
+	public JSONArray getResolucionSunassArticulos() {
+		return resolucionSunassArticulos;
+	}
 
-    public void setObservacion(String observacion) {
-        this.observacion = observacion;
-    }
+	public void setResolucionSunassArticulos(JSONArray resolucionSunassArticulos) {
+		this.resolucionSunassArticulos = resolucionSunassArticulos;
+	}
 
-    public String getIdTipoSalaT() {
-        return idTipoSalaT;
-    }
+	public String getObservacion() {
+		return observacion;
+	}
 
-    public void setIdTipoSalaT(String idTipoSalaT) {
-        this.idTipoSalaT = idTipoSalaT;
-    }
+	public void setObservacion(String observacion) {
+		this.observacion = observacion;
+	}
 
-    public String getFechaRecepcion() {
-        return fechaRecepcion;
-    }
+	public String getIdTipoSalaT() {
+		return idTipoSalaT;
+	}
 
-    public void setFechaRecepcion(String fechaRecepcion) {
-        this.fechaRecepcion = fechaRecepcion;
-    }
+	public void setIdTipoSalaT(String idTipoSalaT) {
+		this.idTipoSalaT = idTipoSalaT;
+	}
 
-    public String getVisto() {
-        return visto;
-    }
+	public String getFechaRecepcion() {
+		return fechaRecepcion;
+	}
 
-    public void setVisto(String visto) {
-        this.visto = visto;
-    }
+	public void setFechaRecepcion(String fechaRecepcion) {
+		this.fechaRecepcion = fechaRecepcion;
+	}
 
-    public String getMateriaControvertida() {
-        return materiaControvertida;
-    }
+	public String getVisto() {
+		return visto;
+	}
 
-    public void setMateriaControvertida(String materiaControvertida) {
-        this.materiaControvertida = materiaControvertida;
-    }
+	public void setVisto(String visto) {
+		this.visto = visto;
+	}
 
-    public Boolean getReingreso() {
-        return reingreso;
-    }
+	public String getMateriaControvertida() {
+		return materiaControvertida;
+	}
 
-    public void setReingreso(Boolean reingreso) {
-        this.reingreso = reingreso;
-    }
+	public void setMateriaControvertida(String materiaControvertida) {
+		this.materiaControvertida = materiaControvertida;
+	}
 
-    public String getResolucionSunass() {
-        return resolucionSunass;
-    }
+	public Boolean getReingreso() {
+		return reingreso;
+	}
 
-    public void setResolucionSunass(String resolucionSunass) {
-        this.resolucionSunass = resolucionSunass;
-    }
+	public void setReingreso(Boolean reingreso) {
+		this.reingreso = reingreso;
+	}
 
-    public Date getFechaHoraInicioAtencion() {
-        return fechaHoraInicioAtencion;
-    }
+	public String getResolucionSunass() {
+		return resolucionSunass;
+	}
 
-    public void setFechaHoraInicioAtencion(Date fechaHoraInicioAtencion) {
-        this.fechaHoraInicioAtencion = fechaHoraInicioAtencion;
-    }
-    
+	public void setResolucionSunass(String resolucionSunass) {
+		this.resolucionSunass = resolucionSunass;
+	}
+
+	public Date getFechaHoraInicioAtencion() {
+		return fechaHoraInicioAtencion;
+	}
+
+	public void setFechaHoraInicioAtencion(Date fechaHoraInicioAtencion) {
+		this.fechaHoraInicioAtencion = fechaHoraInicioAtencion;
+	}
+
 }

@@ -61,209 +61,263 @@ import to.TO_SolicitudFactibilidadOficioRpta;
 import to.TO_SuministroHeader;
 import to.TbCuentaCorrienteDetalleAvanzado;
 
-
 /**
  *
  * @author pablojesus
  */
 public interface ConsultaMACBusinessLocal {
 
-    public List<TbServicio> buscarServicios() throws Exception;
+	public List<TbServicio> buscarServicios() throws Exception;
 
-    public List<TbServicio> buscarServiciosSolicitudSimple() throws Exception;
+	public List<TbServicio> buscarServiciosSolicitudSimple() throws Exception;
 
-    public List<TbServicio> buscarServiciosClaseSinCosto() throws Exception;
+	public List<TbServicio> buscarServiciosClaseSinCosto() throws Exception;
 
-    public List<TbServicio> buscarServiciosClaseConCosto() throws Exception;
-    
-    public List<TO_Servicio> obtenerServiciosParaComprobantePago() throws Exception;
+	public List<TbServicio> buscarServiciosClaseConCosto() throws Exception;
 
-    public List<TbServicio> buscarServiciosClaseColateral() throws Exception;
+	public List<TO_Servicio> obtenerServiciosParaComprobantePago() throws Exception;
 
-    public List<TbServicio> buscarServiciosClaseActividad() throws Exception;
+	public List<TbServicio> buscarServiciosClaseColateral() throws Exception;
 
-    public TbServicio buscarServicio(int numServicio) throws Exception;
+	public List<TbServicio> buscarServiciosClaseActividad() throws Exception;
 
-    public TbOficioRpta buscarOficioRpta(long numOficio, int anio) throws Exception;
+	public TbServicio buscarServicio(int numServicio) throws Exception;
 
-    public TbOficioRpta buscarTbOficioRpta(Long oficioNumero, int anio, Long idCorrZonal) throws Exception;
+	public TbOficioRpta buscarOficioRpta(long numOficio, int anio) throws Exception;
 
-    public TbOficioRpta buscarTbOficioRpta(Long oficioNumero, Integer oficioAnio) throws Exception;
+	public TbOficioRpta buscarTbOficioRpta(Long oficioNumero, int anio, Long idCorrZonal) throws Exception;
 
-    public List<TbFactibilidadUu> buscarListaUnidadesUsoFactibilidad(int numFactibilidad) throws Exception;
+	public TbOficioRpta buscarTbOficioRpta(Long oficioNumero, Integer oficioAnio) throws Exception;
 
-    public List<TbFactibilidadMat> buscarListaMaterialesFactibilidad(int numFactibilidad) throws Exception;
+	public List<TbFactibilidadUu> buscarListaUnidadesUsoFactibilidad(int numFactibilidad) throws Exception;
 
-    public TO_OficioRptaSolicitud buscarTO_OficioRptaSolicitud(Long oficioNumero, int anio, Long idCorrZonal) throws ExceptionComercial, Exception;
+	public List<TbFactibilidadMat> buscarListaMaterialesFactibilidad(int numFactibilidad) throws Exception;
 
-    public TO_SolicitudAnterior buscarTO_SolicitudAnterior(long numSolicitud) throws ExceptionComercial, Exception;
+	public TO_OficioRptaSolicitud buscarTO_OficioRptaSolicitud(Long oficioNumero, int anio, Long idCorrZonal)
+			throws ExceptionComercial, Exception;
 
-    public TbReciboColateral buscarReciboColateral(Long numSolicitud) throws Exception;
+	public TO_SolicitudAnterior buscarTO_SolicitudAnterior(long numSolicitud) throws ExceptionComercial, Exception;
 
-    public Long getNumServicioByNumSolicitud(Long numSolicitud) throws Exception;
+	public TbReciboColateral buscarReciboColateral(Long numSolicitud) throws Exception;
 
-    public List<TO_ReciboColateral> buscarColateralCRC__MAC(Integer opcBusqueda, String numRecibo, Long numSolicitud, String idTipoDoc, String numDoc) throws Exception;
+	public Long getNumServicioByNumSolicitud(Long numSolicitud) throws Exception;
 
-    public TO_DesagueIndustrialInspeccion detalleVMAImporteFacturado(Long suministro) throws Exception;
+	public List<TO_ReciboColateral> buscarColateralCRC__MAC(Integer opcBusqueda, String numRecibo, Long numSolicitud,
+			String idTipoDoc, String numDoc) throws Exception;
 
-    public List<TO_Nota> buscarNotaCNP__MAC(Integer opcBusqueda, String numNota, Long numSolicitud, String idTipoDoc, String numDoc) throws Exception;
+	public TO_DesagueIndustrialInspeccion detalleVMAImporteFacturado(Long suministro) throws Exception;
 
-    public List<Solicitud> buscarSolicitudesPorFecha(Date fechaInicio, Date fechaFin) throws RuntimeException;
+	public List<TO_Nota> buscarNotaCNP__MAC(Integer opcBusqueda, String numNota, Long numSolicitud, String idTipoDoc,
+			String numDoc) throws Exception;
 
-    public TO_RecursoApelacion buscarRecursoApelacionPorReclamoParaRegistrarResolucionSunass(Long numReclamo) throws Exception;
+	public List<Solicitud> buscarSolicitudesPorFecha(Date fechaInicio, Date fechaFin) throws RuntimeException;
 
-    public Long getReclamoByRecursoApelacion(Long id_corr_reclamo_resolucion) throws RuntimeException;
+	public TO_RecursoApelacion buscarRecursoApelacionPorReclamoParaRegistrarResolucionSunass(Long numReclamo)
+			throws Exception;
 
-    public Long getIdCorrRecursoApelacion(long resolucionApelada) throws RuntimeException;
+	public Long getReclamoByRecursoApelacion(Long id_corr_reclamo_resolucion) throws RuntimeException;
 
-    public List<Solicitud> buscarSolicitudesPorDocumento(String idTipoDoc, String doc) throws RuntimeException;
+	public Long getIdCorrRecursoApelacion(long resolucionApelada) throws RuntimeException;
 
-    public List<TO_EstadoArticulo> listAllEstadoArticulo() throws RuntimeException;
+	public List<Solicitud> buscarSolicitudesPorDocumento(String idTipoDoc, String doc) throws RuntimeException;
 
-    public List<Solicitud> buscarSolicitudesPorNombreSolicitante(String nombreSolicitante) throws RuntimeException;
+	public List<TO_EstadoArticulo> listAllEstadoArticulo() throws RuntimeException;
 
-    public List<Solicitud> buscarSolicitudes(String idTipoDoc, String doc, Date fechaInicio, Date fechaFin) throws RuntimeException;
+	public List<Solicitud> buscarSolicitudesPorNombreSolicitante(String nombreSolicitante) throws RuntimeException;
 
-    public List<mac_TableBeanBinding_Recibos_x_Suministro> buscarlistaRecibos_x_Suministro(Long num_inscripcion, Date fecha1, Date fecha2) throws Exception;
+	public List<Solicitud> buscarSolicitudes(String idTipoDoc, String doc, Date fechaInicio, Date fechaFin)
+			throws RuntimeException;
 
-    public TbReciboFacturacion buscarReciboFacturacion(Long id_corr_recfac) throws Exception;
+	public List<mac_TableBeanBinding_Recibos_x_Suministro> buscarlistaRecibos_x_Suministro(Long num_inscripcion,
+			Date fecha1, Date fecha2) throws Exception;
 
-    public List<TbReciboFacturacionCargos> buscarDetalleReciboFacturacion(Long id_corr_recfac) throws Exception;
+	public TbReciboFacturacion buscarReciboFacturacion(Long id_corr_recfac) throws Exception;
 
-    public List<mac_TableBeanBinding_Detalle_Recibos_x_Suministro> buscarDetalleReciboFacturacion_Pojo(Long id_corr_recfac) throws Exception;
-    
-    public List<mac_TableBeanBinding_Detalle_Recibos_x_Suministro> buscarDetalleNota_Pojo(Long id_corrTbNota) throws Exception;
+	public List<TbReciboFacturacionCargos> buscarDetalleReciboFacturacion(Long id_corr_recfac) throws Exception;
 
-    public List<mac_TableBeanBinding_buscarSuministro_Avanzada> buscarSuministro_Avanzada(String nombre, String via, String zona, String direccion,int idProvincia, int idDistrito) throws RuntimeException;
+	public List<mac_TableBeanBinding_Detalle_Recibos_x_Suministro> buscarDetalleReciboFacturacion_Pojo(
+			Long id_corr_recfac) throws Exception;
 
-    public List<mac_TableBeanBinding_buscarSuministro_Avanzada> buscarSuministro_Tipo_Documento(String tipoDocumento, String numeroDocumento) throws RuntimeException;
+	public List<mac_TableBeanBinding_Detalle_Recibos_x_Suministro> buscarDetalleNota_Pojo(Long id_corrTbNota)
+			throws Exception;
 
-    public List<mac_TableBeanBinding_Documento> buscarDocumentosApelacion(int tipoBusqueda, String nombre, String tipoDocumento, String numeroDocumento, Date fechaMenor, Date fechaMayor, Integer limite, Boolean anulados);
+	public List<mac_TableBeanBinding_buscarSuministro_Avanzada> buscarSuministro_Avanzada(String nombre, String via,
+			String zona, String direccion, int idProvincia, int idDistrito) throws RuntimeException;
 
-    public List<mac_TableBeanBinding_Documento> buscarDocumentosAplicacion(int tipoBusqueda, String nombre, String tipoDocumento, String numeroDocumento, Date fechaMenor, Date fechaMayor, Integer limite, Boolean anulados);
+	public List<mac_TableBeanBinding_buscarSuministro_Avanzada> buscarSuministro_Tipo_Documento(String tipoDocumento,
+			String numeroDocumento) throws RuntimeException;
 
-    public List<mac_TableBeanBinding_Documento> buscarDocumentosReconsideracion(int tipoBusqueda, String nombre, String tipoDocumento, String numeroDocumento, Date fechaMenor, Date fechaMayor, Integer limite, Boolean anulados);
+	public List<mac_TableBeanBinding_Documento> buscarDocumentosApelacion(int tipoBusqueda, String nombre,
+			String tipoDocumento, String numeroDocumento, Date fechaMenor, Date fechaMayor, Integer limite,
+			Boolean anulados);
 
-    public List<mac_TableBeanBinding_Documento> buscarDocumentosReclamo(int tipoBusqueda, String nombre, String tipoDocumento, String numeroDocumento, Date fechaMenor, Date fechaMayor, Integer limite, Boolean anulados);
+	public List<mac_TableBeanBinding_Documento> buscarDocumentosAplicacion(int tipoBusqueda, String nombre,
+			String tipoDocumento, String numeroDocumento, Date fechaMenor, Date fechaMayor, Integer limite,
+			Boolean anulados);
 
-    public List<mac_TableBeanBinding_Documento> buscarDocumentosProblema(int tipoBusqueda, String nombre, String tipoDocumento, String numeroDocumento, Date fechaMenor, Date fechaMayor, Integer limite, Boolean anulados);
+	public List<mac_TableBeanBinding_Documento> buscarDocumentosReconsideracion(int tipoBusqueda, String nombre,
+			String tipoDocumento, String numeroDocumento, Date fechaMenor, Date fechaMayor, Integer limite,
+			Boolean anulados);
 
-    public List<mac_TableBeanBinding_Documento> buscarDocumentosSolicitud(int tipoBusqueda, String nombre, String tipoDocumento, String numeroDocumento, Date fechaMenor, Date fechaMayor, Integer limite, Boolean anulados);
+	public List<mac_TableBeanBinding_Documento> buscarDocumentosReclamo(int tipoBusqueda, String nombre,
+			String tipoDocumento, String numeroDocumento, Date fechaMenor, Date fechaMayor, Integer limite,
+			Boolean anulados);
 
-    public List<mac_TableBeanBinding_Documento> buscarDocumentosNegociacion(int tipoBusqueda, String nombre, String tipoDocumento, String numeroDocumento, Date fechaMenor, Date fechaMayor, Integer limite, Boolean anulados);
+	public List<mac_TableBeanBinding_Documento> buscarDocumentosProblema(int tipoBusqueda, String nombre,
+			String tipoDocumento, String numeroDocumento, Date fechaMenor, Date fechaMayor, Integer limite,
+			Boolean anulados);
 
-    public List<TbServicio> buscarServicios_filtroFactibilidad(TbFactibilidad factibilidad) throws Exception;
+	public List<mac_TableBeanBinding_Documento> buscarDocumentosSolicitud(int tipoBusqueda, String nombre,
+			String tipoDocumento, String numeroDocumento, Date fechaMenor, Date fechaMayor, Integer limite,
+			Boolean anulados);
 
-    public TO_ServiciosFactibilidad buscarServiciosFactibilidad(TbFactibilidad factibilidad) throws Exception;
+	public List<mac_TableBeanBinding_Documento> buscarDocumentosNegociacion(int tipoBusqueda, String nombre,
+			String tipoDocumento, String numeroDocumento, Date fechaMenor, Date fechaMayor, Integer limite,
+			Boolean anulados);
 
-    public TbOficioRptaPK buscarOficioRpta(Integer idCorrNumContratoPendiente) throws Exception;
+	public List<TbServicio> buscarServicios_filtroFactibilidad(TbFactibilidad factibilidad) throws Exception;
 
-    public TbContratoSuministroPendiente buscarContratoPendiente(Integer numContrato) throws Exception;
+	public TO_ServiciosFactibilidad buscarServiciosFactibilidad(TbFactibilidad factibilidad) throws Exception;
 
-    public TbContratoSuministroPendiente buscarContratoPendienteNumeroSolicitud(Long numSolicitud) throws Exception;
+	public TbOficioRptaPK buscarOficioRpta(Integer idCorrNumContratoPendiente) throws Exception;
 
-    public List<TO_Consulta_Contrato> buscarContratoPendienteDniSolicitante(int tipoBusqueda, String idTipoDocumentoT, String numDocumento, String nombreSolicitante, int limite);
+	public TbContratoSuministroPendiente buscarContratoPendiente(Integer numContrato) throws Exception;
 
-    public List<TO_Consulta_By_DNI_Nombre_Solicitud> buscarOficioRespuesta(int tipoBusqueda, String idTipoDoc, String numDoc, String solicitante, int limite);
+	public TbContratoSuministroPendiente buscarContratoPendienteNumeroSolicitud(Long numSolicitud) throws Exception;
 
-    public List<mac_TableBeanBinding_Consulta_Cuenta_Corriente_Cabecera> buscarConsultaCuentaCorrienteDatos(Long num_inscripcion) throws Exception;
-    
-    public mac_TableBeanBinding_Consulta_Cuenta_Corriente_Cabecera buscarConsultaCuentaCorrienteDatosPojo(Long num_inscripcion) throws Exception;
-
-    public List<mac_TableBeanBinding_Consulta_Cuenta_Corriente_Detalle> buscarConsultaCuentaCorrienteDetalle(Long num_inscripcion) throws Exception;
-
-    public boolean is_existeDeclaracionJuradaConvenio(Long num_convenio) throws Exception;
-
-    public MontosSuministro obtenerMontosSuministro(long numInscripcion);
-
-    public SolicitudAtencion buscarSolicitudPorConfirmar(long numSolicitud);
-
-    public void parametrizarContratoConvenio(long numContrato, boolean autorizaInicial, boolean autorizaCuotas);
-
-    public void parametrizarConvenioPorDeuda(SuministroParametroConvenioPorDeuda spcpd);
-
-    public void autorizarVentaAguaAlCredito(ObjetoAutorizaVentaAguaCredito oavac);
-
-    public ContratoParametroConvenio buscarContratoParametrizarConvenio(long numContrato);
-
-    public SuministroParametroConvenioPorDeuda buscarSuministroParametrizarConvenioPorDeuda(Long numInscripcion);
-
-    public TO_SuministroHeader buscarSuministroAutorizarVentaAguaCredito(Long numInscripcion);
-
-    public TO_CartaRoturaPavimento buscarCartaRoturaPavimento(Long corrCartaMunicipalidadRoturaPavimento, int cartaAnio, Long idCorrZonal) throws Exception;
-
-    public void registrarRespuestaRoturaPavimento(Long corrCartaMunicipalidadRoturaPavimento, Long oficioNumero, Integer oficioAnio, Boolean flagAutorizaRoturaPavimento, String documentoMunicipalidadRoturaPavimento, Date fechaDocumentoMunicipalidad, String observacion) throws Exception;
-
-    public List<TbServicio> buscarActividadesPorServicio(int numServicio);
-
-    public List<TbServicio> buscarServiciosFactibilidad();
-    
-    public List<TbCuentaCorrienteDetalleAvanzado> buscarDetalleCuentaCorriente(Long correlativo);
-    
-    public List<CargosSuministro> buscarCargosPorSuministro(Long numInscripcion, String idEstCargoT, Long idConcepto, Boolean flagAnulados) throws Exception ;
-    
-    public boolean solicitudServiciosTieneActividadColateral(Long numSolicitud) throws Exception;
-    
-    public TbReclamoMedioProbatorio buscarTbReclamoMedioProbatorio(Long idMedioProbatorio) throws Exception;
-    
-    public TbReclamoMedioProbatorio guardarTbReclamoMedioProbatorio(TbReclamoMedioProbatorio tbReclamoMedioProbatorio) throws Exception;
-    
-    public TbReclamoMedioProbatorio actualizarTbReclamoMedioProbatorio(TbReclamoMedioProbatorio tbReclamoMedioProbatorio) throws Exception;
-    
-    public TO_SolicitudFactibilidadOficioRpta buscarOficioBySolicitud(Long numSolicitud) throws Exception;
-    
-    public TO_SolicitudFactibilidadOficioRpta buscarFactibilidadBySolicitud(Long numSolicitud) throws Exception;
-    
-    public void autorizarAnulacionOficioRpta(TbOficioRptaAnulacionAutorizada tbOficioRptaAnulacionAutorizada, Long numInscripcion) throws Exception;
-    
-    public void autorizarAnulacionFactibilidad(TbFactibilidadAnulacionAutorizada tbFactibilidadAnulacionAutorizada, Long numInscripcion) throws Exception;
-    
-    public TbFactibilidadAnulacionAutorizada buscarTbFactibilidadAnulacionAutorizadaBySolicitud(Long numSolicitud) throws Exception;
-    
-    public TbOficioRptaAnulacionAutorizada buscarTbOficioRptaAnulacionAutorizadaBySolicitud(Long numSolicitud) throws Exception;
-
-    public void anularFactibilidad(TbFactibilidadAnulacionAutorizada tbFactibilidadAnulacionAutorizada, Long numInscripcion) throws Exception;
-    
-    public void anularOficioRpta(TbOficioRptaAnulacionAutorizada tbOficioRptaAnulacionAutorizada, Long numInscripcion) throws Exception;
-    
-    public DatosDocumentoNotificar buscarDatosDocumentoNotificar(Integer idTipoDocumentoNotificarT, Long numDocumento, boolean esParaImprimirDuplicado) throws Exception, ExceptionComercial;
-    
-    public List<TbPozo> obtenerPozosAguaNoLiquidadosPorDespachador(String dniDespachador, int idProvincia, int idDistrito, String fechaDespacho) throws Exception;
-    
-    public TbDatosUsuarioWeb registrarUsuario(Long numInscripcion, String nombreCliente, String dni, Integer condicion, String descripcionCondicion, String telefono, String celular, String email) throws Exception;
-    
-    public void verificarSiEsTitularDelSuministro(Long numInscripcion, String titularSuministro) throws Exception;
-    
-    public void verificarSiTieneSolicitudConvenioPendiente(Long numInscripcion) throws Exception;
-    
-    public void verificarSiTieneSolicitudReclamoPendiente(Long numInscripcion) throws Exception;
-    
-    public void verificarSiTieneSolicitudFactibilidadPendiente(Long numInscripcion) throws Exception;
-    
-    public void verificarSiTieneSolicitudImpugnacionPendiente(Long numReclamo) throws Exception;
-    
-    public List<SolicitudServicio> buscarSolicitudesReclamos(Integer idProvincia, Integer idDistrito) throws Exception;
-    
-    public List<mac_TableBeanBinding_Solicitudes_Reclamos> buscarSolicitudesReclamos(Integer idProvincia, Integer idDistrito, String idEstadoAtencion) throws Exception;
-    
-    public void enviarEmailSolicitanteSolicitudReclamo(String emailOrigen, String passwordEmailOrigen, String emailDestino, String asunto, String mensaje, Long numSolicitud, Boolean flagDenegarSolicitud) throws Exception;        
-    
-    public ParametrosFormularioOficinaVirtual parametrosFormularioOficinaVirtual()throws Exception;
-    
-    public List<mac_TableBeanBinding_Solicitud_Impugnacion> buscarSolicitudImpugnacion(Integer idProvincia, Integer idDistrito, String idEstadoAtencion) throws Exception;
-
-    public String anularFraccionamiento(Long numConvenio, String dniUsuarioAnulacion, String nombreUsuarioAnulacion, String motivoAnulacion) throws Exception;
-
-    public String registrarPresionContinuidadGIZ(Long numInscripcion, Double presion, Double continuidad, String fecha, String hora,String usuario,String observacion,String ubicacionRegistro)throws Exception;
-
-    public String logeoUsuarioGis(String usuario, String contrasenia)throws Exception;
-    
-    public List<mac_TableBeanBinding_Presion_Continuidad> listarPresionContinuidadPorUsuario(String usuario) throws Exception;
-    
-    public void verificarSiTieneSolicitudCambioTitularPendiente(Long numInscripcion) throws Exception;
-    
-    public List<DatosBasicosSuministro> buscarSuministroBasico_Tipo_Documento(String tipoDocumento, String numeroDocumento) throws Exception;
-    
-    public void registrarNotificacionRespuestaSunass(Long numInscripcion, String idTipoAsuntoNotificacionRespuestaSunassT, Long numApelacion, String numDocumentoNotificacionRespuestaSunass, String idUsuarioRegistro, String nombreUsuarioRegistro, MultipartFile archivoDocumentoSunass) throws Exception;
+	public List<TO_Consulta_Contrato> buscarContratoPendienteDniSolicitante(int tipoBusqueda, String idTipoDocumentoT,
+			String numDocumento, String nombreSolicitante, int limite);
+
+	public List<TO_Consulta_By_DNI_Nombre_Solicitud> buscarOficioRespuesta(int tipoBusqueda, String idTipoDoc,
+			String numDoc, String solicitante, int limite);
+
+	public List<mac_TableBeanBinding_Consulta_Cuenta_Corriente_Cabecera> buscarConsultaCuentaCorrienteDatos(
+			Long num_inscripcion) throws Exception;
+
+	public mac_TableBeanBinding_Consulta_Cuenta_Corriente_Cabecera buscarConsultaCuentaCorrienteDatosPojo(
+			Long num_inscripcion) throws Exception;
+
+	public List<mac_TableBeanBinding_Consulta_Cuenta_Corriente_Detalle> buscarConsultaCuentaCorrienteDetalle(
+			Long num_inscripcion) throws Exception;
+
+	public boolean is_existeDeclaracionJuradaConvenio(Long num_convenio) throws Exception;
+
+	public MontosSuministro obtenerMontosSuministro(long numInscripcion);
+
+	public SolicitudAtencion buscarSolicitudPorConfirmar(long numSolicitud);
+
+	public void parametrizarContratoConvenio(long numContrato, boolean autorizaInicial, boolean autorizaCuotas);
+
+	public void parametrizarConvenioPorDeuda(SuministroParametroConvenioPorDeuda spcpd);
+
+	public void autorizarVentaAguaAlCredito(ObjetoAutorizaVentaAguaCredito oavac);
+
+	public ContratoParametroConvenio buscarContratoParametrizarConvenio(long numContrato);
+
+	public SuministroParametroConvenioPorDeuda buscarSuministroParametrizarConvenioPorDeuda(Long numInscripcion);
+
+	public TO_SuministroHeader buscarSuministroAutorizarVentaAguaCredito(Long numInscripcion);
+
+	public TO_CartaRoturaPavimento buscarCartaRoturaPavimento(Long corrCartaMunicipalidadRoturaPavimento, int cartaAnio,
+			Long idCorrZonal) throws Exception;
+
+	public void registrarRespuestaRoturaPavimento(Long corrCartaMunicipalidadRoturaPavimento, Long oficioNumero,
+			Integer oficioAnio, Boolean flagAutorizaRoturaPavimento, String documentoMunicipalidadRoturaPavimento,
+			Date fechaDocumentoMunicipalidad, String observacion) throws Exception;
+
+	public List<TbServicio> buscarActividadesPorServicio(int numServicio);
+
+	public List<TbServicio> buscarServiciosFactibilidad();
+
+	public List<TbCuentaCorrienteDetalleAvanzado> buscarDetalleCuentaCorriente(Long correlativo);
+
+	public List<CargosSuministro> buscarCargosPorSuministro(Long numInscripcion, String idEstCargoT, Long idConcepto,
+			Boolean flagAnulados) throws Exception;
+
+	public boolean solicitudServiciosTieneActividadColateral(Long numSolicitud) throws Exception;
+
+	public TbReclamoMedioProbatorio buscarTbReclamoMedioProbatorio(Long idMedioProbatorio) throws Exception;
+
+	public TbReclamoMedioProbatorio guardarTbReclamoMedioProbatorio(TbReclamoMedioProbatorio tbReclamoMedioProbatorio)
+			throws Exception;
+
+	public TbReclamoMedioProbatorio actualizarTbReclamoMedioProbatorio(
+			TbReclamoMedioProbatorio tbReclamoMedioProbatorio) throws Exception;
+
+	public TO_SolicitudFactibilidadOficioRpta buscarOficioBySolicitud(Long numSolicitud) throws Exception;
+
+	public TO_SolicitudFactibilidadOficioRpta buscarFactibilidadBySolicitud(Long numSolicitud) throws Exception;
+
+	public void autorizarAnulacionOficioRpta(TbOficioRptaAnulacionAutorizada tbOficioRptaAnulacionAutorizada,
+			Long numInscripcion) throws Exception;
+
+	public void autorizarAnulacionFactibilidad(TbFactibilidadAnulacionAutorizada tbFactibilidadAnulacionAutorizada,
+			Long numInscripcion) throws Exception;
+
+	public TbFactibilidadAnulacionAutorizada buscarTbFactibilidadAnulacionAutorizadaBySolicitud(Long numSolicitud)
+			throws Exception;
+
+	public TbOficioRptaAnulacionAutorizada buscarTbOficioRptaAnulacionAutorizadaBySolicitud(Long numSolicitud)
+			throws Exception;
+
+	public void anularFactibilidad(TbFactibilidadAnulacionAutorizada tbFactibilidadAnulacionAutorizada,
+			Long numInscripcion) throws Exception;
+
+	public void anularOficioRpta(TbOficioRptaAnulacionAutorizada tbOficioRptaAnulacionAutorizada, Long numInscripcion)
+			throws Exception;
+
+	public DatosDocumentoNotificar buscarDatosDocumentoNotificar(Integer idTipoDocumentoNotificarT, Long numDocumento,
+			boolean esParaImprimirDuplicado) throws Exception, ExceptionComercial;
+
+	public List<TbPozo> obtenerPozosAguaNoLiquidadosPorDespachador(String dniDespachador, int idProvincia,
+			int idDistrito, String fechaDespacho) throws Exception;
+
+	public TbDatosUsuarioWeb registrarUsuario(Long numInscripcion, String nombreCliente, String dni, Integer condicion,
+			String descripcionCondicion, String telefono, String celular, String email) throws Exception;
+
+	public void verificarSiEsTitularDelSuministro(Long numInscripcion, String titularSuministro) throws Exception;
+
+	public void verificarSiTieneSolicitudConvenioPendiente(Long numInscripcion) throws Exception;
+
+	public void verificarSiTieneSolicitudReclamoPendiente(Long numInscripcion) throws Exception;
+
+	public void verificarSiTieneSolicitudFactibilidadPendiente(Long numInscripcion) throws Exception;
+
+	public void verificarSiTieneSolicitudImpugnacionPendiente(Long numReclamo) throws Exception;
+
+	public List<SolicitudServicio> buscarSolicitudesReclamos(Integer idProvincia, Integer idDistrito) throws Exception;
+
+	public List<mac_TableBeanBinding_Solicitudes_Reclamos> buscarSolicitudesReclamos(Integer idProvincia,
+			Integer idDistrito, String idEstadoAtencion) throws Exception;
+
+	public void enviarEmailSolicitanteSolicitudReclamo(String emailOrigen, String passwordEmailOrigen,
+			String emailDestino, String asunto, String mensaje, Long numSolicitud, Boolean flagDenegarSolicitud)
+			throws Exception;
+
+	public ParametrosFormularioOficinaVirtual parametrosFormularioOficinaVirtual() throws Exception;
+
+	public List<mac_TableBeanBinding_Solicitud_Impugnacion> buscarSolicitudImpugnacion(Integer idProvincia,
+			Integer idDistrito, String idEstadoAtencion) throws Exception;
+
+	public String anularFraccionamiento(Long numConvenio, String dniUsuarioAnulacion, String nombreUsuarioAnulacion,
+			String motivoAnulacion) throws Exception;
+
+	public String registrarPresionContinuidadGIZ(Long numInscripcion, Double presion, Double continuidad, String fecha,
+			String hora, String usuario, String observacion, String ubicacionRegistro) throws Exception;
+
+	public String logeoUsuarioGis(String usuario, String contrasenia) throws Exception;
+
+	public List<mac_TableBeanBinding_Presion_Continuidad> listarPresionContinuidadPorUsuario(String usuario)
+			throws Exception;
+
+	public void verificarSiTieneSolicitudCambioTitularPendiente(Long numInscripcion) throws Exception;
+
+	public List<DatosBasicosSuministro> buscarSuministroBasico_Tipo_Documento(String tipoDocumento,
+			String numeroDocumento) throws Exception;
+
+	public void registrarNotificacionRespuestaSunass(Long numInscripcion,
+			String idTipoAsuntoNotificacionRespuestaSunassT, Long numApelacion,
+			String numDocumentoNotificacionRespuestaSunass, String idUsuarioRegistro, String nombreUsuarioRegistro,
+			MultipartFile archivoDocumentoSunass) throws Exception;
 
 }

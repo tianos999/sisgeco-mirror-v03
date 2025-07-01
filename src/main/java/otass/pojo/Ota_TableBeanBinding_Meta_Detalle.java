@@ -3,16 +3,17 @@
  * To change this template file, choose Tools | Templates
  * and open the template in the editor.
  */
-package otass.pojo;  
+package otass.pojo;
 
 import java.io.Serializable;
 import java.math.BigDecimal;
-import javax.persistence.Entity;
-import javax.persistence.EntityResult;
-import javax.persistence.Id;
-import javax.persistence.NamedNativeQueries;
-import javax.persistence.NamedNativeQuery;
-import javax.persistence.SqlResultSetMapping;
+
+import jakarta.persistence.Entity;
+import jakarta.persistence.EntityResult;
+import jakarta.persistence.Id;
+import jakarta.persistence.NamedNativeQueries;
+import jakarta.persistence.NamedNativeQuery;
+import jakarta.persistence.SqlResultSetMapping;
 
 /**
  *
@@ -20,124 +21,124 @@ import javax.persistence.SqlResultSetMapping;
  */
 @Entity
 @NamedNativeQueries({
-    @NamedNativeQuery(name = "Ota_TableBeanBinding_Meta_Detalle.sp_ota_meta_detalles", query = "select * from sp_ota_meta_detalles(?)", resultSetMapping = "Ota_TableBeanBinding_getMetaDetalle"),    
-    @NamedNativeQuery(name = "Ota_TableBeanBinding_Meta_Detalle.sp_ota_meta_detalle", query = "select * from sp_ota_meta_detalle(?)", resultSetMapping = "Ota_TableBeanBinding_getMetaDetalle")    
-})
-@SqlResultSetMapping(name = "Ota_TableBeanBinding_getMetaDetalle", entities = {@EntityResult(entityClass = Ota_TableBeanBinding_Meta_Detalle.class)})
+		@NamedNativeQuery(name = "Ota_TableBeanBinding_Meta_Detalle.sp_ota_meta_detalles", query = "select * from sp_ota_meta_detalles(?)", resultSetMapping = "Ota_TableBeanBinding_getMetaDetalle"),
+		@NamedNativeQuery(name = "Ota_TableBeanBinding_Meta_Detalle.sp_ota_meta_detalle", query = "select * from sp_ota_meta_detalle(?)", resultSetMapping = "Ota_TableBeanBinding_getMetaDetalle") })
+@SqlResultSetMapping(name = "Ota_TableBeanBinding_getMetaDetalle", entities = {
+		@EntityResult(entityClass = Ota_TableBeanBinding_Meta_Detalle.class) })
 
-public class Ota_TableBeanBinding_Meta_Detalle implements Serializable {          
-    
-    @Id // NO HAY PORBLEMA SI EL SP TIENE MÁS COLUMNAS.
-    private Long idMetaDetalle;            
-    private Integer entregable;
-    private Integer metaFisica;
-    private Integer avanceFisico;
-    private BigDecimal metaFinanciera;
-    private BigDecimal avanceFinanciero;
-    private String porcentajeAvance;  
-    private Integer diasPlazo;    
-    private String fechaInicio;    
-    private String fechaFin;    
-    private BigDecimal montoPago;
-    private String url;
+public class Ota_TableBeanBinding_Meta_Detalle implements Serializable {
 
-    public Ota_TableBeanBinding_Meta_Detalle() {
-    }
+	@Id // NO HAY PORBLEMA SI EL SP TIENE MÁS COLUMNAS.
+	private Long idMetaDetalle;
+	private Integer entregable;
+	private Integer metaFisica;
+	private Integer avanceFisico;
+	private BigDecimal metaFinanciera;
+	private BigDecimal avanceFinanciero;
+	private String porcentajeAvance;
+	private Integer diasPlazo;
+	private String fechaInicio;
+	private String fechaFin;
+	private BigDecimal montoPago;
+	private String url;
 
-    public Long getIdMetaDetalle() {
-        return idMetaDetalle;
-    }
+	public Ota_TableBeanBinding_Meta_Detalle() {
+	}
 
-    public void setIdMetaDetalle(Long idMetaDetalle) {
-        this.idMetaDetalle = idMetaDetalle;
-    }
+	public Long getIdMetaDetalle() {
+		return idMetaDetalle;
+	}
 
-    public Integer getEntregable() {
-        return entregable;
-    }
+	public void setIdMetaDetalle(Long idMetaDetalle) {
+		this.idMetaDetalle = idMetaDetalle;
+	}
 
-    public void setEntregable(Integer entregable) {
-        this.entregable = entregable;
-    }
-    
-    public Integer getMetaFisica() {
-        return metaFisica;
-    }
+	public Integer getEntregable() {
+		return entregable;
+	}
 
-    public void setMetaFisica(Integer metaFisica) {
-        this.metaFisica = metaFisica;
-    }
+	public void setEntregable(Integer entregable) {
+		this.entregable = entregable;
+	}
 
-    public BigDecimal getMetaFinanciera() {
-        return metaFinanciera;
-    }
+	public Integer getMetaFisica() {
+		return metaFisica;
+	}
 
-    public void setMetaFinanciera(BigDecimal metaFinanciera) {
-        this.metaFinanciera = metaFinanciera;
-    }
+	public void setMetaFisica(Integer metaFisica) {
+		this.metaFisica = metaFisica;
+	}
 
-    public Integer getDiasPlazo() {
-        return diasPlazo;
-    }
+	public BigDecimal getMetaFinanciera() {
+		return metaFinanciera;
+	}
 
-    public void setDiasPlazo(Integer diasPlazo) {
-        this.diasPlazo = diasPlazo;
-    }
+	public void setMetaFinanciera(BigDecimal metaFinanciera) {
+		this.metaFinanciera = metaFinanciera;
+	}
 
-    public Integer getAvanceFisico() {
-        return avanceFisico;
-    }
+	public Integer getDiasPlazo() {
+		return diasPlazo;
+	}
 
-    public void setAvanceFisico(Integer avanceFisico) {
-        this.avanceFisico = avanceFisico;
-    }
+	public void setDiasPlazo(Integer diasPlazo) {
+		this.diasPlazo = diasPlazo;
+	}
 
-    public BigDecimal getAvanceFinanciero() {
-        return avanceFinanciero;
-    }
+	public Integer getAvanceFisico() {
+		return avanceFisico;
+	}
 
-    public void setAvanceFinanciero(BigDecimal avanceFinanciero) {
-        this.avanceFinanciero = avanceFinanciero;
-    } 
+	public void setAvanceFisico(Integer avanceFisico) {
+		this.avanceFisico = avanceFisico;
+	}
 
-    public String getPorcentajeAvance() {
-        return porcentajeAvance;
-    }
+	public BigDecimal getAvanceFinanciero() {
+		return avanceFinanciero;
+	}
 
-    public void setPorcentajeAvance(String porcentajeAvance) {
-        this.porcentajeAvance = porcentajeAvance;
-    }
+	public void setAvanceFinanciero(BigDecimal avanceFinanciero) {
+		this.avanceFinanciero = avanceFinanciero;
+	}
 
-    public String getFechaInicio() {
-        return fechaInicio;
-    }
+	public String getPorcentajeAvance() {
+		return porcentajeAvance;
+	}
 
-    public void setFechaInicio(String fechaInicio) {
-        this.fechaInicio = fechaInicio;
-    }
+	public void setPorcentajeAvance(String porcentajeAvance) {
+		this.porcentajeAvance = porcentajeAvance;
+	}
 
-    public String getFechaFin() {
-        return fechaFin;
-    }
+	public String getFechaInicio() {
+		return fechaInicio;
+	}
 
-    public void setFechaFin(String fechaFin) {
-        this.fechaFin = fechaFin;
-    }
+	public void setFechaInicio(String fechaInicio) {
+		this.fechaInicio = fechaInicio;
+	}
 
-    public BigDecimal getMontoPago() {
-        return montoPago;
-    }
+	public String getFechaFin() {
+		return fechaFin;
+	}
 
-    public void setMontoPago(BigDecimal montoPago) {
-        this.montoPago = montoPago;
-    }
+	public void setFechaFin(String fechaFin) {
+		this.fechaFin = fechaFin;
+	}
 
-    public String getUrl() {
-        return url;
-    }
+	public BigDecimal getMontoPago() {
+		return montoPago;
+	}
 
-    public void setUrl(String url) {
-        this.url = url;
-    }
-    
+	public void setMontoPago(BigDecimal montoPago) {
+		this.montoPago = montoPago;
+	}
+
+	public String getUrl() {
+		return url;
+	}
+
+	public void setUrl(String url) {
+		this.url = url;
+	}
+
 }

@@ -16,7 +16,8 @@ import pojo.RegistroConsumoBean;
 
 public interface ConsultarDAOLocal {
 
-    public java.util.List<RegistroConsumoBean> getHisConsPor(Session s,java.lang.String per_ini, java.lang.String per_fin, java.lang.String nro_inscrip, int region, int zona);
+	public java.util.List<RegistroConsumoBean> getHisConsPor(Session s, java.lang.String per_ini,
+			java.lang.String per_fin, java.lang.String nro_inscrip, int region, int zona);
 
-    public java.lang.String getIdMedidorCliente(Session s,java.lang.String num_inscrip);    
+	public java.lang.String getIdMedidorCliente(Session s, java.lang.String num_inscrip);
 }

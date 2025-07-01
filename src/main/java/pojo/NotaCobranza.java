@@ -6,313 +6,324 @@
 
 package pojo;
 
-
 import java.io.Serializable;
 import java.math.BigDecimal;
 import java.util.Date;
 
 /**
  *
- * @author Pojo con mismos atributos de TbNotaCobranza, servira de base para generar registros
+ * @author Pojo con mismos atributos de TbNotaCobranza, servira de base para
+ *         generar registros
  */
-public class NotaCobranza implements Serializable{
-    
-    private Long idCorrNcob;    
-    private String ncobSerie;   
-    private String ncobCodigo;   
-    private String ncobVerificacion;
-    private short idEstadoReciboT;
-    private Date fechaEmision;
-    private String fechaEmisionNC;
-    private Date fechaCancelado;
-    private BigDecimal totalPendiente;
-    private BigDecimal redondeo;
-    private String idTipoDocumentoT;
-    private String idCliente;
-    private String nombreCompletoCliente;
-    private Integer idProvinciaCancelado;
-    private Integer idDistritoCancelado;
-    private boolean flagEnConvenio;
-    private String idUsuarioFacturacion;
-    private String idUsuarioPago;
-    private int idProvincia;
-    private int idDistrito;
-    private Integer idCorrTipoPagoRecibo;    
-    private Date fechaRegistroPago;
-    private Long numInscripcion;
-    private boolean flagJudicial;
-    private boolean flagSaneado;
-    private long idConcepto;
-    private String descripcionConcepto;
-    private String idTipoOrigenNotaCobranzaT; 
-    private String direccionCompleta;
-    private String observacion;
-    private Long IdCorrRecFac;
-    private String mensaje;
-    //private Collection<TbConvenioRecibos> tbConvenioRecibosCollection;
-    
-    public NotaCobranza() {
-    }
-        
-    public Long getIdCorrNcob() {
-        return idCorrNcob;
-    }
+public class NotaCobranza implements Serializable {
 
-    public void setIdCorrNcob(Long idCorrNcob) {
-        this.idCorrNcob = idCorrNcob;
-    }
+	private Long idCorrNcob;
+	private String ncobSerie;
+	private String ncobCodigo;
+	private String ncobVerificacion;
+	private short idEstadoReciboT;
+	private Date fechaEmision;
+	private String fechaEmisionNC;
+	private Date fechaCancelado;
+	private BigDecimal totalPendiente;
+	private BigDecimal redondeo;
+	private String idTipoDocumentoT;
+	private String idCliente;
+	private String nombreCompletoCliente;
+	private Integer idProvinciaCancelado;
+	private Integer idDistritoCancelado;
+	private boolean flagEnConvenio;
+	private String idUsuarioFacturacion;
+	private String idUsuarioPago;
+	private int idProvincia;
+	private int idDistrito;
+	private Integer idCorrTipoPagoRecibo;
+	private Date fechaRegistroPago;
+	private Long numInscripcion;
+	private boolean flagJudicial;
+	private boolean flagSaneado;
+	private long idConcepto;
+	private String descripcionConcepto;
+	private String idTipoOrigenNotaCobranzaT;
+	private String direccionCompleta;
+	private String observacion;
+	private Long IdCorrRecFac;
+	private String mensaje;
+	// private Collection<TbConvenioRecibos> tbConvenioRecibosCollection;
 
-    public String getNcobSerie() {
-        return ncobSerie;
-    }
+	public NotaCobranza() {
+	}
 
-    public void setNcobSerie(String ncobSerie) {
-        this.ncobSerie = ncobSerie;
-    }
+	public Long getIdCorrNcob() {
+		return idCorrNcob;
+	}
 
-    public String getNcobCodigo() {
-        return ncobCodigo;
-    }
+	public void setIdCorrNcob(Long idCorrNcob) {
+		this.idCorrNcob = idCorrNcob;
+	}
 
-    public void setNcobCodigo(String ncobCodigo) {
-        this.ncobCodigo = ncobCodigo;
-    }
+	public String getNcobSerie() {
+		return ncobSerie;
+	}
 
-    public String getNcobVerificacion() {
-        return ncobVerificacion;
-    }
+	public void setNcobSerie(String ncobSerie) {
+		this.ncobSerie = ncobSerie;
+	}
 
-    public void setNcobVerificacion(String ncobVerificacion) {
-        this.ncobVerificacion = ncobVerificacion;
-    }
+	public String getNcobCodigo() {
+		return ncobCodigo;
+	}
 
-    public short getIdEstadoReciboT() {
-        return idEstadoReciboT;
-    }
+	public void setNcobCodigo(String ncobCodigo) {
+		this.ncobCodigo = ncobCodigo;
+	}
 
-    public void setIdEstadoReciboT(short idEstadoReciboT) {
-        this.idEstadoReciboT = idEstadoReciboT;
-    }
+	public String getNcobVerificacion() {
+		return ncobVerificacion;
+	}
 
-    public Date getFechaEmision() {
-        return fechaEmision;
-    }
+	public void setNcobVerificacion(String ncobVerificacion) {
+		this.ncobVerificacion = ncobVerificacion;
+	}
 
-    public void setFechaEmision(Date fechaEmision) {
-        this.fechaEmision = fechaEmision;
-    }
+	public short getIdEstadoReciboT() {
+		return idEstadoReciboT;
+	}
 
-    public String getFechaEmisionNC() {
-        return fechaEmisionNC;
-    }
+	public void setIdEstadoReciboT(short idEstadoReciboT) {
+		this.idEstadoReciboT = idEstadoReciboT;
+	}
 
-    public void setFechaEmisionNC(String fechaEmisionNC) {
-        this.fechaEmisionNC = fechaEmisionNC;
-    }
-    
-    public Date getFechaCancelado() {
-        return fechaCancelado;
-    }
+	public Date getFechaEmision() {
+		return fechaEmision;
+	}
 
-    public void setFechaCancelado(Date fechaCancelado) {
-        this.fechaCancelado = fechaCancelado;
-    }
+	public void setFechaEmision(Date fechaEmision) {
+		this.fechaEmision = fechaEmision;
+	}
 
-    public BigDecimal getTotalPendiente() {
-        return totalPendiente;
-    }
+	public String getFechaEmisionNC() {
+		return fechaEmisionNC;
+	}
 
-    public void setTotalPendiente(BigDecimal totalPendiente) {
-        this.totalPendiente = totalPendiente;
-    }
+	public void setFechaEmisionNC(String fechaEmisionNC) {
+		this.fechaEmisionNC = fechaEmisionNC;
+	}
 
-    public BigDecimal getRedondeo() {
-        return redondeo;
-    }
+	public Date getFechaCancelado() {
+		return fechaCancelado;
+	}
 
-    public void setRedondeo(BigDecimal redondeo) {
-        this.redondeo = redondeo;
-    }
+	public void setFechaCancelado(Date fechaCancelado) {
+		this.fechaCancelado = fechaCancelado;
+	}
 
-    public String getIdTipoDocumentoT() {
-        return idTipoDocumentoT;
-    }
+	public BigDecimal getTotalPendiente() {
+		return totalPendiente;
+	}
 
-    public void setIdTipoDocumentoT(String idTipoDocumentoT) {
-        this.idTipoDocumentoT = idTipoDocumentoT;
-    }
+	public void setTotalPendiente(BigDecimal totalPendiente) {
+		this.totalPendiente = totalPendiente;
+	}
 
-    public String getIdCliente() {
-        return idCliente;
-    }
+	public BigDecimal getRedondeo() {
+		return redondeo;
+	}
 
-    public void setIdCliente(String idCliente) {
-        this.idCliente = idCliente;
-    }
+	public void setRedondeo(BigDecimal redondeo) {
+		this.redondeo = redondeo;
+	}
 
-    public String getNombreCompletoCliente() {
-        return nombreCompletoCliente;
-    }
+	public String getIdTipoDocumentoT() {
+		return idTipoDocumentoT;
+	}
 
-    public void setNombreCompletoCliente(String nombreCompletoCliente) {
-        this.nombreCompletoCliente = nombreCompletoCliente;
-    }
+	public void setIdTipoDocumentoT(String idTipoDocumentoT) {
+		this.idTipoDocumentoT = idTipoDocumentoT;
+	}
 
-    public Integer getIdProvinciaCancelado() {
-        return idProvinciaCancelado;
-    }
+	public String getIdCliente() {
+		return idCliente;
+	}
 
-    public void setIdProvinciaCancelado(Integer idProvinciaCancelado) {
-        this.idProvinciaCancelado = idProvinciaCancelado;
-    }
+	public void setIdCliente(String idCliente) {
+		this.idCliente = idCliente;
+	}
 
-    public Integer getIdDistritoCancelado() {
-        return idDistritoCancelado;
-    }
+	public String getNombreCompletoCliente() {
+		return nombreCompletoCliente;
+	}
 
-    public void setIdDistritoCancelado(Integer idDistritoCancelado) {
-        this.idDistritoCancelado = idDistritoCancelado;
-    }
+	public void setNombreCompletoCliente(String nombreCompletoCliente) {
+		this.nombreCompletoCliente = nombreCompletoCliente;
+	}
 
-    public boolean isFlagEnConvenio() {
-        return flagEnConvenio;
-    }
+	public Integer getIdProvinciaCancelado() {
+		return idProvinciaCancelado;
+	}
 
-    public void setFlagEnConvenio(boolean flagEnConvenio) {
-        this.flagEnConvenio = flagEnConvenio;
-    }
+	public void setIdProvinciaCancelado(Integer idProvinciaCancelado) {
+		this.idProvinciaCancelado = idProvinciaCancelado;
+	}
 
-    public String getIdUsuarioFacturacion() {
-        return idUsuarioFacturacion;
-    }
+	public Integer getIdDistritoCancelado() {
+		return idDistritoCancelado;
+	}
 
-    public void setIdUsuarioFacturacion(String idUsuarioFacturacion) {
-        this.idUsuarioFacturacion = idUsuarioFacturacion;
-    }
+	public void setIdDistritoCancelado(Integer idDistritoCancelado) {
+		this.idDistritoCancelado = idDistritoCancelado;
+	}
 
-    public String getIdUsuarioPago() {
-        return idUsuarioPago;
-    }
+	public boolean isFlagEnConvenio() {
+		return flagEnConvenio;
+	}
 
-    public void setIdUsuarioPago(String idUsuarioPago) {
-        this.idUsuarioPago = idUsuarioPago;
-    }
+	public void setFlagEnConvenio(boolean flagEnConvenio) {
+		this.flagEnConvenio = flagEnConvenio;
+	}
 
-    public int getIdProvincia() {
-        return idProvincia;
-    }
+	public String getIdUsuarioFacturacion() {
+		return idUsuarioFacturacion;
+	}
 
-    public void setIdProvincia(int idProvincia) {
-        this.idProvincia = idProvincia;
-    }
+	public void setIdUsuarioFacturacion(String idUsuarioFacturacion) {
+		this.idUsuarioFacturacion = idUsuarioFacturacion;
+	}
 
-    public int getIdDistrito() {
-        return idDistrito;
-    }
+	public String getIdUsuarioPago() {
+		return idUsuarioPago;
+	}
 
-    public void setIdDistrito(int idDistrito) {
-        this.idDistrito = idDistrito;
-    }
+	public void setIdUsuarioPago(String idUsuarioPago) {
+		this.idUsuarioPago = idUsuarioPago;
+	}
 
-    public Integer getIdCorrTipoPagoRecibo() {
-        return idCorrTipoPagoRecibo;
-    }
+	public int getIdProvincia() {
+		return idProvincia;
+	}
 
-    public void setIdCorrTipoPagoRecibo(Integer idCorrTipoPagoRecibo) {
-        this.idCorrTipoPagoRecibo = idCorrTipoPagoRecibo;
-    }
+	public void setIdProvincia(int idProvincia) {
+		this.idProvincia = idProvincia;
+	}
 
-    public Date getFechaRegistroPago() {
-        return fechaRegistroPago;
-    }
+	public int getIdDistrito() {
+		return idDistrito;
+	}
 
-    public void setFechaRegistroPago(Date fechaRegistroPago) {
-        this.fechaRegistroPago = fechaRegistroPago;
-    }
+	public void setIdDistrito(int idDistrito) {
+		this.idDistrito = idDistrito;
+	}
 
-    public Long getNumInscripcion() {
-        return numInscripcion;
-    }
+	public Integer getIdCorrTipoPagoRecibo() {
+		return idCorrTipoPagoRecibo;
+	}
 
-    public void setNumInscripcion(Long numInscripcion) {
-        this.numInscripcion = numInscripcion;
-    }
+	public void setIdCorrTipoPagoRecibo(Integer idCorrTipoPagoRecibo) {
+		this.idCorrTipoPagoRecibo = idCorrTipoPagoRecibo;
+	}
 
-    public boolean isFlagJudicial() {
-        return flagJudicial;
-    }
+	public Date getFechaRegistroPago() {
+		return fechaRegistroPago;
+	}
 
-    public void setFlagJudicial(boolean flagJudicial) {
-        this.flagJudicial = flagJudicial;
-    }
+	public void setFechaRegistroPago(Date fechaRegistroPago) {
+		this.fechaRegistroPago = fechaRegistroPago;
+	}
 
-    public boolean isFlagSaneado() {
-        return flagSaneado;
-    }
+	public Long getNumInscripcion() {
+		return numInscripcion;
+	}
 
-    public void setFlagSaneado(boolean flagSaneado) {
-        this.flagSaneado = flagSaneado;
-    }
+	public void setNumInscripcion(Long numInscripcion) {
+		this.numInscripcion = numInscripcion;
+	}
 
-    public long getIdConcepto() {
-        return idConcepto;
-    }
+	public boolean isFlagJudicial() {
+		return flagJudicial;
+	}
 
-    public void setIdConcepto(long idConcepto) {
-        this.idConcepto = idConcepto;
-    }
+	public void setFlagJudicial(boolean flagJudicial) {
+		this.flagJudicial = flagJudicial;
+	}
 
-    public String getDescripcionConcepto() {
-        return descripcionConcepto;
-    }
+	public boolean isFlagSaneado() {
+		return flagSaneado;
+	}
 
-    public void setDescripcionConcepto(String descripcionConcepto) {
-        this.descripcionConcepto = descripcionConcepto;
-    }
+	public void setFlagSaneado(boolean flagSaneado) {
+		this.flagSaneado = flagSaneado;
+	}
 
-    public String getIdTipoOrigenNotaCobranzaT() {
-        return idTipoOrigenNotaCobranzaT;
-    }
+	public long getIdConcepto() {
+		return idConcepto;
+	}
 
-    public void setIdTipoOrigenNotaCobranzaT(String idTipoOrigenNotaCobranzaT) {
-        this.idTipoOrigenNotaCobranzaT = idTipoOrigenNotaCobranzaT;
-    }
+	public void setIdConcepto(long idConcepto) {
+		this.idConcepto = idConcepto;
+	}
 
-    public String getDireccionCompleta() {
-        return direccionCompleta;
-    }
+	public String getDescripcionConcepto() {
+		return descripcionConcepto;
+	}
 
-    public void setDireccionCompleta(String direccionCompleta) {
-        this.direccionCompleta = direccionCompleta;
-    }
+	public void setDescripcionConcepto(String descripcionConcepto) {
+		this.descripcionConcepto = descripcionConcepto;
+	}
 
-    public String getObservacion() {
-        return observacion;
-    }
+	public String getIdTipoOrigenNotaCobranzaT() {
+		return idTipoOrigenNotaCobranzaT;
+	}
 
-    public void setObservacion(String observacion) {
-        this.observacion = observacion;
-    }
+	public void setIdTipoOrigenNotaCobranzaT(String idTipoOrigenNotaCobranzaT) {
+		this.idTipoOrigenNotaCobranzaT = idTipoOrigenNotaCobranzaT;
+	}
 
-    public Long getIdCorrRecFac() {
-        return IdCorrRecFac;
-    }
+	public String getDireccionCompleta() {
+		return direccionCompleta;
+	}
 
-    public void setIdCorrRecFac(Long IdCorrRecFac) {
-        this.IdCorrRecFac = IdCorrRecFac;
-    }
+	public void setDireccionCompleta(String direccionCompleta) {
+		this.direccionCompleta = direccionCompleta;
+	}
 
-    public String getMensaje() {
-        return mensaje;
-    }
+	public String getObservacion() {
+		return observacion;
+	}
 
-    public void setMensaje(String mensaje) {
-        this.mensaje = mensaje;
-    }
-    
-    @Override
-    public String toString() {
-        return "NotaCobranza{" + "idCorrNcob=" + idCorrNcob + ", ncobSerie=" + ncobSerie + ", ncobCodigo=" + ncobCodigo + ", ncobVerificacion=" + ncobVerificacion + ", idEstadoReciboT=" + idEstadoReciboT + ", fechaEmision=" + fechaEmision + ", fechaCancelado=" + fechaCancelado + ", totalPendiente=" + totalPendiente + ", redondeo=" + redondeo + ", idTipoDocumentoT=" + idTipoDocumentoT + ", idCliente=" + idCliente + ", nombreCompletoCliente=" + nombreCompletoCliente + ", idProvinciaCancelado=" + idProvinciaCancelado + ", idDistritoCancelado=" + idDistritoCancelado + ", flagEnConvenio=" + flagEnConvenio + ", idUsuarioFacturacion=" + idUsuarioFacturacion + ", idUsuarioPago=" + idUsuarioPago + ", idProvincia=" + idProvincia + ", idDistrito=" + idDistrito + ", idCorrTipoPagoRecibo=" + idCorrTipoPagoRecibo + ", fechaRegistroPago=" + fechaRegistroPago + ", numInscripcion=" + numInscripcion + ", flagJudicial=" + flagJudicial + ", flagSaneado=" + flagSaneado + ", idConcepto=" + idConcepto + ", descripcionConcepto=" + descripcionConcepto + ", idTipoOrigenNotaCobranzaT=" + idTipoOrigenNotaCobranzaT + '}';
-    }        
-    
+	public void setObservacion(String observacion) {
+		this.observacion = observacion;
+	}
+
+	public Long getIdCorrRecFac() {
+		return IdCorrRecFac;
+	}
+
+	public void setIdCorrRecFac(Long IdCorrRecFac) {
+		this.IdCorrRecFac = IdCorrRecFac;
+	}
+
+	public String getMensaje() {
+		return mensaje;
+	}
+
+	public void setMensaje(String mensaje) {
+		this.mensaje = mensaje;
+	}
+
+	@Override
+	public String toString() {
+		return "NotaCobranza{" + "idCorrNcob=" + idCorrNcob + ", ncobSerie=" + ncobSerie + ", ncobCodigo=" + ncobCodigo
+				+ ", ncobVerificacion=" + ncobVerificacion + ", idEstadoReciboT=" + idEstadoReciboT + ", fechaEmision="
+				+ fechaEmision + ", fechaCancelado=" + fechaCancelado + ", totalPendiente=" + totalPendiente
+				+ ", redondeo=" + redondeo + ", idTipoDocumentoT=" + idTipoDocumentoT + ", idCliente=" + idCliente
+				+ ", nombreCompletoCliente=" + nombreCompletoCliente + ", idProvinciaCancelado=" + idProvinciaCancelado
+				+ ", idDistritoCancelado=" + idDistritoCancelado + ", flagEnConvenio=" + flagEnConvenio
+				+ ", idUsuarioFacturacion=" + idUsuarioFacturacion + ", idUsuarioPago=" + idUsuarioPago
+				+ ", idProvincia=" + idProvincia + ", idDistrito=" + idDistrito + ", idCorrTipoPagoRecibo="
+				+ idCorrTipoPagoRecibo + ", fechaRegistroPago=" + fechaRegistroPago + ", numInscripcion="
+				+ numInscripcion + ", flagJudicial=" + flagJudicial + ", flagSaneado=" + flagSaneado + ", idConcepto="
+				+ idConcepto + ", descripcionConcepto=" + descripcionConcepto + ", idTipoOrigenNotaCobranzaT="
+				+ idTipoOrigenNotaCobranzaT + '}';
+	}
+
 }

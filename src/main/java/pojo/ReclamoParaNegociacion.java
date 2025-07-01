@@ -6,6 +6,7 @@ package pojo;
 
 import java.math.BigInteger;
 import java.util.List;
+
 import to.TO_Negociacion;
 import to.TO_ObjetoTipo;
 import to.TO_ReciboFacturacion;
@@ -16,296 +17,296 @@ import to.TO_ReciboFacturacion;
  */
 public class ReclamoParaNegociacion {
 
-    private Long numReclamo;
-    private Long numInscripcion;
-    private String idEstadoReclamo;
-    private String descEstadoReclamo;
-    private String idTipoDocumentoT;
-    private String idCliente;
-    private String apPaterno;
-    private String apMaterno;
-    private String nombres;
-    private String razonSocial;
-    private Long idTipoReclamoProblema;
-    private String descTipoReclamoProblema;
-    private String fechaNegociacion;
-    private String fechaReclamo;
-    private String horaReclamo;
-    private String fundamentoReclamo;
-    private String horaIniNegociacion;
-    private List<TO_ObjetoTipo> listaCategorias;
-    private List<TO_ReciboFacturacion> listaReciboDeReclamo;
-    private String direccionSuministro;
-    private String direccionProcesal;
-    private String entidadPrestadora;
-    private String solicitante;//solicitante: paterno+materno+nombres    
-    private BigInteger numeroNotificacionAudiencia;    
-    private ResolucionParaNegociacion resolucionParaNegociacion;
-    private ResolucionParaNegociacion resolucionParaNegociacionAnterior;
-    private TO_Negociacion toNegociacion;
-    private Long idCorrNegociacion;
-    private Boolean flagEdicionResolucion;    
-    private Boolean flagEdicionActa;    
-    private Boolean flagEdicionRecibo;
-    private Boolean flagTieneResolucionAnterior;
-    
-    public ReclamoParaNegociacion() {
-    }
+	private Long numReclamo;
+	private Long numInscripcion;
+	private String idEstadoReclamo;
+	private String descEstadoReclamo;
+	private String idTipoDocumentoT;
+	private String idCliente;
+	private String apPaterno;
+	private String apMaterno;
+	private String nombres;
+	private String razonSocial;
+	private Long idTipoReclamoProblema;
+	private String descTipoReclamoProblema;
+	private String fechaNegociacion;
+	private String fechaReclamo;
+	private String horaReclamo;
+	private String fundamentoReclamo;
+	private String horaIniNegociacion;
+	private List<TO_ObjetoTipo> listaCategorias;
+	private List<TO_ReciboFacturacion> listaReciboDeReclamo;
+	private String direccionSuministro;
+	private String direccionProcesal;
+	private String entidadPrestadora;
+	private String solicitante;// solicitante: paterno+materno+nombres
+	private BigInteger numeroNotificacionAudiencia;
+	private ResolucionParaNegociacion resolucionParaNegociacion;
+	private ResolucionParaNegociacion resolucionParaNegociacionAnterior;
+	private TO_Negociacion toNegociacion;
+	private Long idCorrNegociacion;
+	private Boolean flagEdicionResolucion;
+	private Boolean flagEdicionActa;
+	private Boolean flagEdicionRecibo;
+	private Boolean flagTieneResolucionAnterior;
 
-    public String getApMaterno() {
-        return apMaterno;
-    }
+	public ReclamoParaNegociacion() {
+	}
 
-    public void setApMaterno(String apMaterno) {
-        this.apMaterno = apMaterno;
-    }
+	public String getApMaterno() {
+		return apMaterno;
+	}
 
-    public String getApPaterno() {
-        return apPaterno;
-    }
+	public void setApMaterno(String apMaterno) {
+		this.apMaterno = apMaterno;
+	}
 
-    public void setApPaterno(String apPaterno) {
-        this.apPaterno = apPaterno;
-    }
+	public String getApPaterno() {
+		return apPaterno;
+	}
 
-    public String getDescEstadoReclamo() {
-        return descEstadoReclamo;
-    }
+	public void setApPaterno(String apPaterno) {
+		this.apPaterno = apPaterno;
+	}
 
-    public void setDescEstadoReclamo(String descEstadoReclamo) {
-        this.descEstadoReclamo = descEstadoReclamo;
-    }
+	public String getDescEstadoReclamo() {
+		return descEstadoReclamo;
+	}
 
-    public String getDescTipoReclamoProblema() {
-        return descTipoReclamoProblema;
-    }
+	public void setDescEstadoReclamo(String descEstadoReclamo) {
+		this.descEstadoReclamo = descEstadoReclamo;
+	}
 
-    public void setDescTipoReclamoProblema(String descTipoReclamoProblema) {
-        this.descTipoReclamoProblema = descTipoReclamoProblema;
-    }
+	public String getDescTipoReclamoProblema() {
+		return descTipoReclamoProblema;
+	}
 
-    public String getIdCliente() {
-        return idCliente;
-    }
+	public void setDescTipoReclamoProblema(String descTipoReclamoProblema) {
+		this.descTipoReclamoProblema = descTipoReclamoProblema;
+	}
 
-    public void setIdCliente(String idCliente) {
-        this.idCliente = idCliente;
-    }
+	public String getIdCliente() {
+		return idCliente;
+	}
 
-    public String getIdEstadoReclamo() {
-        return idEstadoReclamo;
-    }
+	public void setIdCliente(String idCliente) {
+		this.idCliente = idCliente;
+	}
 
-    public void setIdEstadoReclamo(String idEstadoReclamo) {
-        this.idEstadoReclamo = idEstadoReclamo;
-    }
+	public String getIdEstadoReclamo() {
+		return idEstadoReclamo;
+	}
 
-    public String getIdTipoDocumentoT() {
-        return idTipoDocumentoT;
-    }
+	public void setIdEstadoReclamo(String idEstadoReclamo) {
+		this.idEstadoReclamo = idEstadoReclamo;
+	}
 
-    public void setIdTipoDocumentoT(String idTipoDocumentoT) {
-        this.idTipoDocumentoT = idTipoDocumentoT;
-    }
+	public String getIdTipoDocumentoT() {
+		return idTipoDocumentoT;
+	}
 
-    public Long getIdTipoReclamoProblema() {
-        return idTipoReclamoProblema;
-    }
+	public void setIdTipoDocumentoT(String idTipoDocumentoT) {
+		this.idTipoDocumentoT = idTipoDocumentoT;
+	}
 
-    public void setIdTipoReclamoProblema(Long idTipoReclamoProblema) {
-        this.idTipoReclamoProblema = idTipoReclamoProblema;
-    }
+	public Long getIdTipoReclamoProblema() {
+		return idTipoReclamoProblema;
+	}
 
-    public String getNombres() {
-        return nombres;
-    }
+	public void setIdTipoReclamoProblema(Long idTipoReclamoProblema) {
+		this.idTipoReclamoProblema = idTipoReclamoProblema;
+	}
 
-    public void setNombres(String nombres) {
-        this.nombres = nombres;
-    }
+	public String getNombres() {
+		return nombres;
+	}
 
-    public Long getNumInscripcion() {
-        return numInscripcion;
-    }
+	public void setNombres(String nombres) {
+		this.nombres = nombres;
+	}
 
-    public void setNumInscripcion(Long numInscripcion) {
-        this.numInscripcion = numInscripcion;
-    }
+	public Long getNumInscripcion() {
+		return numInscripcion;
+	}
 
-    public Long getNumReclamo() {
-        return numReclamo;
-    }
+	public void setNumInscripcion(Long numInscripcion) {
+		this.numInscripcion = numInscripcion;
+	}
 
-    public void setNumReclamo(Long numReclamo) {
-        this.numReclamo = numReclamo;
-    }
+	public Long getNumReclamo() {
+		return numReclamo;
+	}
 
-    public String getRazonSocial() {
-        return razonSocial;
-    }
+	public void setNumReclamo(Long numReclamo) {
+		this.numReclamo = numReclamo;
+	}
 
-    public void setRazonSocial(String razonSocial) {
-        this.razonSocial = razonSocial;
-    }
+	public String getRazonSocial() {
+		return razonSocial;
+	}
 
-    public String getFechaNegociacion() {
-        return fechaNegociacion;
-    }
+	public void setRazonSocial(String razonSocial) {
+		this.razonSocial = razonSocial;
+	}
 
-    public void setFechaNegociacion(String fechaNegociacion) {
-        this.fechaNegociacion = fechaNegociacion;
-    }
+	public String getFechaNegociacion() {
+		return fechaNegociacion;
+	}
 
-    public String getFechaReclamo() {
-        return fechaReclamo;
-    }
+	public void setFechaNegociacion(String fechaNegociacion) {
+		this.fechaNegociacion = fechaNegociacion;
+	}
 
-    public void setFechaReclamo(String fechaReclamo) {
-        this.fechaReclamo = fechaReclamo;
-    }
+	public String getFechaReclamo() {
+		return fechaReclamo;
+	}
 
-    public String getFundamentoReclamo() {
-        return fundamentoReclamo;
-    }
+	public void setFechaReclamo(String fechaReclamo) {
+		this.fechaReclamo = fechaReclamo;
+	}
 
-    public void setFundamentoReclamo(String fundamentoReclamo) {
-        this.fundamentoReclamo = fundamentoReclamo;
-    }
+	public String getFundamentoReclamo() {
+		return fundamentoReclamo;
+	}
 
-    public String getHoraReclamo() {
-        return horaReclamo;
-    }
+	public void setFundamentoReclamo(String fundamentoReclamo) {
+		this.fundamentoReclamo = fundamentoReclamo;
+	}
 
-    public void setHoraReclamo(String horaReclamo) {
-        this.horaReclamo = horaReclamo;
-    }
+	public String getHoraReclamo() {
+		return horaReclamo;
+	}
 
-    public String getHoraIniNegociacion() {
-        return horaIniNegociacion;
-    }
+	public void setHoraReclamo(String horaReclamo) {
+		this.horaReclamo = horaReclamo;
+	}
 
-    public void setHoraIniNegociacion(String horaIniNegociacion) {
-        this.horaIniNegociacion = horaIniNegociacion;
-    }
+	public String getHoraIniNegociacion() {
+		return horaIniNegociacion;
+	}
 
-    public BigInteger getNumeroNotificacionAudiencia() {
-        return numeroNotificacionAudiencia;
-    }
+	public void setHoraIniNegociacion(String horaIniNegociacion) {
+		this.horaIniNegociacion = horaIniNegociacion;
+	}
 
-    public void setNumeroNotificacionAudiencia(BigInteger numeroNotificacionAudiencia) {
-        this.numeroNotificacionAudiencia = numeroNotificacionAudiencia;
-    }
-    
-    public List<TO_ObjetoTipo> getListaCategorias() {
-        return listaCategorias;
-    }
+	public BigInteger getNumeroNotificacionAudiencia() {
+		return numeroNotificacionAudiencia;
+	}
 
-    public void setListaCategorias(List<TO_ObjetoTipo> listaCategorias) {
-        this.listaCategorias = listaCategorias;
-    }
+	public void setNumeroNotificacionAudiencia(BigInteger numeroNotificacionAudiencia) {
+		this.numeroNotificacionAudiencia = numeroNotificacionAudiencia;
+	}
 
-    public List<TO_ReciboFacturacion> getListaReciboDeReclamo() {
-        return listaReciboDeReclamo;
-    }
+	public List<TO_ObjetoTipo> getListaCategorias() {
+		return listaCategorias;
+	}
 
-    public void setListaReciboDeReclamo(List<TO_ReciboFacturacion> listaReciboDeReclamo) {
-        this.listaReciboDeReclamo = listaReciboDeReclamo;
-    }
+	public void setListaCategorias(List<TO_ObjetoTipo> listaCategorias) {
+		this.listaCategorias = listaCategorias;
+	}
 
-    public String getDireccionProcesal() {
-        return direccionProcesal;
-    }
+	public List<TO_ReciboFacturacion> getListaReciboDeReclamo() {
+		return listaReciboDeReclamo;
+	}
 
-    public void setDireccionProcesal(String direccionProcesal) {
-        this.direccionProcesal = direccionProcesal;
-    }
+	public void setListaReciboDeReclamo(List<TO_ReciboFacturacion> listaReciboDeReclamo) {
+		this.listaReciboDeReclamo = listaReciboDeReclamo;
+	}
 
-    public String getDireccionSuministro() {
-        return direccionSuministro;
-    }
+	public String getDireccionProcesal() {
+		return direccionProcesal;
+	}
 
-    public void setDireccionSuministro(String direccionSuministro) {
-        this.direccionSuministro = direccionSuministro;
-    }
+	public void setDireccionProcesal(String direccionProcesal) {
+		this.direccionProcesal = direccionProcesal;
+	}
 
-    public String getEntidadPrestadora() {
-        return entidadPrestadora;
-    }
+	public String getDireccionSuministro() {
+		return direccionSuministro;
+	}
 
-    public void setEntidadPrestadora(String entidadPrestadora) {
-        this.entidadPrestadora = entidadPrestadora;
-    }
+	public void setDireccionSuministro(String direccionSuministro) {
+		this.direccionSuministro = direccionSuministro;
+	}
 
-    public ResolucionParaNegociacion getResolucionParaNegociacion() {
-        return resolucionParaNegociacion;
-    }
+	public String getEntidadPrestadora() {
+		return entidadPrestadora;
+	}
 
-    public void setResolucionParaNegociacion(ResolucionParaNegociacion resolucionParaNegociacion) {
-        this.resolucionParaNegociacion = resolucionParaNegociacion;
-    }
+	public void setEntidadPrestadora(String entidadPrestadora) {
+		this.entidadPrestadora = entidadPrestadora;
+	}
 
-    public ResolucionParaNegociacion getResolucionParaNegociacionAnterior() {
-        return resolucionParaNegociacionAnterior;
-    }
+	public ResolucionParaNegociacion getResolucionParaNegociacion() {
+		return resolucionParaNegociacion;
+	}
 
-    public void setResolucionParaNegociacionAnterior(ResolucionParaNegociacion resolucionParaNegociacionAnterior) {
-        this.resolucionParaNegociacionAnterior = resolucionParaNegociacionAnterior;
-    }
-    
-    public String getSolicitante() {
-        return solicitante;
-    }
+	public void setResolucionParaNegociacion(ResolucionParaNegociacion resolucionParaNegociacion) {
+		this.resolucionParaNegociacion = resolucionParaNegociacion;
+	}
 
-    public void setSolicitante(String solicitante) {
-        this.solicitante = solicitante;
-    }
+	public ResolucionParaNegociacion getResolucionParaNegociacionAnterior() {
+		return resolucionParaNegociacionAnterior;
+	}
 
-    public TO_Negociacion getToNegociacion() {
-        return toNegociacion;
-    }
+	public void setResolucionParaNegociacionAnterior(ResolucionParaNegociacion resolucionParaNegociacionAnterior) {
+		this.resolucionParaNegociacionAnterior = resolucionParaNegociacionAnterior;
+	}
 
-    public void setToNegociacion(TO_Negociacion toNegociacion) {
-        this.toNegociacion = toNegociacion;
-    }
-    
-    public Long getIdCorrNegociacion() {
-        return idCorrNegociacion;
-    }
+	public String getSolicitante() {
+		return solicitante;
+	}
 
-    public void setIdCorrNegociacion(Long idCorrNegociacion) {
-        this.idCorrNegociacion = idCorrNegociacion;
-    }
-    
-    public Boolean getFlagEdicionResolucion() {
-        return flagEdicionResolucion;
-    }
+	public void setSolicitante(String solicitante) {
+		this.solicitante = solicitante;
+	}
 
-    public void setFlagEdicionResolucion(Boolean flagEdicionResolucion) {
-        this.flagEdicionResolucion = flagEdicionResolucion;
-    }
+	public TO_Negociacion getToNegociacion() {
+		return toNegociacion;
+	}
 
-    public Boolean getFlagEdicionActa() {
-        return flagEdicionActa;
-    }
+	public void setToNegociacion(TO_Negociacion toNegociacion) {
+		this.toNegociacion = toNegociacion;
+	}
 
-    public void setFlagEdicionActa(Boolean flagEdicionActa) {
-        this.flagEdicionActa = flagEdicionActa;
-    }
+	public Long getIdCorrNegociacion() {
+		return idCorrNegociacion;
+	}
 
-    public Boolean getFlagEdicionRecibo() {
-        return flagEdicionRecibo;
-    }
+	public void setIdCorrNegociacion(Long idCorrNegociacion) {
+		this.idCorrNegociacion = idCorrNegociacion;
+	}
 
-    public void setFlagEdicionRecibo(Boolean flagEdicionRecibo) {
-        this.flagEdicionRecibo = flagEdicionRecibo;
-    }
+	public Boolean getFlagEdicionResolucion() {
+		return flagEdicionResolucion;
+	}
 
-    public Boolean getFlagTieneResolucionAnterior() {
-        return flagTieneResolucionAnterior;
-    }
+	public void setFlagEdicionResolucion(Boolean flagEdicionResolucion) {
+		this.flagEdicionResolucion = flagEdicionResolucion;
+	}
 
-    public void setFlagTieneResolucionAnterior(Boolean flagTieneResolucionAnterior) {
-        this.flagTieneResolucionAnterior = flagTieneResolucionAnterior;
-    }
-    
+	public Boolean getFlagEdicionActa() {
+		return flagEdicionActa;
+	}
+
+	public void setFlagEdicionActa(Boolean flagEdicionActa) {
+		this.flagEdicionActa = flagEdicionActa;
+	}
+
+	public Boolean getFlagEdicionRecibo() {
+		return flagEdicionRecibo;
+	}
+
+	public void setFlagEdicionRecibo(Boolean flagEdicionRecibo) {
+		this.flagEdicionRecibo = flagEdicionRecibo;
+	}
+
+	public Boolean getFlagTieneResolucionAnterior() {
+		return flagTieneResolucionAnterior;
+	}
+
+	public void setFlagTieneResolucionAnterior(Boolean flagTieneResolucionAnterior) {
+		this.flagTieneResolucionAnterior = flagTieneResolucionAnterior;
+	}
+
 }

@@ -4,10 +4,9 @@
  */
 package pojo;
 
-import to.TO_Negociacion;
-import comercial.entity.TbNegociacion;
-import comercial.entity.TbReclamosResoluciones;
 import java.util.List;
+
+import to.TO_Negociacion;
 import to.TO_ReciboFacturacionParaNegociacion;
 import to.TO_Reclamo;
 import to.TO_ReclamosResoluciones;
@@ -18,89 +17,90 @@ import to.TO_ReclamosResoluciones;
  */
 public class ObjetoNegociacion {
 
-    private Long numReclamo;
-    private Long numRecursoReconsideracion;
-    private TO_Negociacion toNegociacion;
-    private TO_ReclamosResoluciones toReclamosResoluciones;        
-    private String mensajeRegistroNegociacion;     
-    //Datos necesarios para mostrar en "Autorizar edición negociacion"
-    private TO_Reclamo toReclamo;
-    private NegociacionEdicionAutorizada negociacionEdicionAutorizada;
-    private Integer idTipoOperacionNegociacion;    
-    private List<TO_ReciboFacturacionParaNegociacion> listaRecibosFacturacionNegociacion;
-        
-    public ObjetoNegociacion() {
-    }
+	private Long numReclamo;
+	private Long numRecursoReconsideracion;
+	private TO_Negociacion toNegociacion;
+	private TO_ReclamosResoluciones toReclamosResoluciones;
+	private String mensajeRegistroNegociacion;
+	// Datos necesarios para mostrar en "Autorizar edición negociacion"
+	private TO_Reclamo toReclamo;
+	private NegociacionEdicionAutorizada negociacionEdicionAutorizada;
+	private Integer idTipoOperacionNegociacion;
+	private List<TO_ReciboFacturacionParaNegociacion> listaRecibosFacturacionNegociacion;
 
-    public TO_Negociacion getToNegociacion() {
-        return toNegociacion;
-    }
+	public ObjetoNegociacion() {
+	}
 
-    public void setToNegociacion(TO_Negociacion toNegociacion) {
-        this.toNegociacion = toNegociacion;
-    }
+	public TO_Negociacion getToNegociacion() {
+		return toNegociacion;
+	}
 
-    public TO_ReclamosResoluciones getToReclamosResoluciones() {
-        return toReclamosResoluciones;
-    }
+	public void setToNegociacion(TO_Negociacion toNegociacion) {
+		this.toNegociacion = toNegociacion;
+	}
 
-    public void setToReclamosResoluciones(TO_ReclamosResoluciones toReclamosResoluciones) {
-        this.toReclamosResoluciones = toReclamosResoluciones;
-    }
+	public TO_ReclamosResoluciones getToReclamosResoluciones() {
+		return toReclamosResoluciones;
+	}
 
-    public List<TO_ReciboFacturacionParaNegociacion> getListaRecibosFacturacionNegociacion() {
-        return listaRecibosFacturacionNegociacion;
-    }
+	public void setToReclamosResoluciones(TO_ReclamosResoluciones toReclamosResoluciones) {
+		this.toReclamosResoluciones = toReclamosResoluciones;
+	}
 
-    public void setListaRecibosFacturacionNegociacion(List<TO_ReciboFacturacionParaNegociacion> listaRecibosFacturacionNegociacion) {
-        this.listaRecibosFacturacionNegociacion = listaRecibosFacturacionNegociacion;
-    }
+	public List<TO_ReciboFacturacionParaNegociacion> getListaRecibosFacturacionNegociacion() {
+		return listaRecibosFacturacionNegociacion;
+	}
 
-    public Long getNumReclamo() {
-        return numReclamo;
-    }
+	public void setListaRecibosFacturacionNegociacion(
+			List<TO_ReciboFacturacionParaNegociacion> listaRecibosFacturacionNegociacion) {
+		this.listaRecibosFacturacionNegociacion = listaRecibosFacturacionNegociacion;
+	}
 
-    public void setNumReclamo(Long numReclamo) {
-        this.numReclamo = numReclamo;
-    }
+	public Long getNumReclamo() {
+		return numReclamo;
+	}
 
-    public Long getNumRecursoReconsideracion() {
-        return numRecursoReconsideracion;
-    }
+	public void setNumReclamo(Long numReclamo) {
+		this.numReclamo = numReclamo;
+	}
 
-    public void setNumRecursoReconsideracion(Long numRecursoReconsideracion) {
-        this.numRecursoReconsideracion = numRecursoReconsideracion;
-    }
+	public Long getNumRecursoReconsideracion() {
+		return numRecursoReconsideracion;
+	}
 
-    public String getMensajeRegistroNegociacion() {
-        return mensajeRegistroNegociacion;
-    }
+	public void setNumRecursoReconsideracion(Long numRecursoReconsideracion) {
+		this.numRecursoReconsideracion = numRecursoReconsideracion;
+	}
 
-    public void setMensajeRegistroNegociacion(String mensajeRegistroNegociacion) {
-        this.mensajeRegistroNegociacion = mensajeRegistroNegociacion;
-    }
+	public String getMensajeRegistroNegociacion() {
+		return mensajeRegistroNegociacion;
+	}
 
-    public TO_Reclamo getToReclamo() {
-        return toReclamo;
-    }
+	public void setMensajeRegistroNegociacion(String mensajeRegistroNegociacion) {
+		this.mensajeRegistroNegociacion = mensajeRegistroNegociacion;
+	}
 
-    public void setToReclamo(TO_Reclamo toReclamo) {
-        this.toReclamo = toReclamo;
-    }
+	public TO_Reclamo getToReclamo() {
+		return toReclamo;
+	}
 
-    public NegociacionEdicionAutorizada getNegociacionEdicionAutorizada() {
-        return negociacionEdicionAutorizada;
-    }
+	public void setToReclamo(TO_Reclamo toReclamo) {
+		this.toReclamo = toReclamo;
+	}
 
-    public void setNegociacionEdicionAutorizada(NegociacionEdicionAutorizada negociacionEdicionAutorizada) {
-        this.negociacionEdicionAutorizada = negociacionEdicionAutorizada;
-    }
+	public NegociacionEdicionAutorizada getNegociacionEdicionAutorizada() {
+		return negociacionEdicionAutorizada;
+	}
 
-    public Integer getIdTipoOperacionNegociacion() {
-        return idTipoOperacionNegociacion;
-    }
+	public void setNegociacionEdicionAutorizada(NegociacionEdicionAutorizada negociacionEdicionAutorizada) {
+		this.negociacionEdicionAutorizada = negociacionEdicionAutorizada;
+	}
 
-    public void setIdTipoOperacionNegociacion(Integer idTipoOperacionNegociacion) {
-        this.idTipoOperacionNegociacion = idTipoOperacionNegociacion;
-    }    
+	public Integer getIdTipoOperacionNegociacion() {
+		return idTipoOperacionNegociacion;
+	}
+
+	public void setIdTipoOperacionNegociacion(Integer idTipoOperacionNegociacion) {
+		this.idTipoOperacionNegociacion = idTipoOperacionNegociacion;
+	}
 }

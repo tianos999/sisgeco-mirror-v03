@@ -4,36 +4,38 @@
  * and open the template in the editor.
  */
 package pojo;
+
 import java.io.Serializable;
+
 /**
  *
  * @author EPS GRAU - OFIN
  */
 public class ServicioSolicitadoTipoUso implements Serializable {
-    private Integer idTipoUso;
-    private Integer cantidad;
+	private Integer idTipoUso;
+	private Integer cantidad;
 
-    public ServicioSolicitadoTipoUso() {
-    }
-    
-    public Integer getIdTipoUso() {
-        return idTipoUso;
-    }
+	public ServicioSolicitadoTipoUso() {
+	}
 
-    public void setIdTipoUso(Integer idTipoUso) {
-        this.idTipoUso = idTipoUso;
-    }
+	public Integer getIdTipoUso() {
+		return idTipoUso;
+	}
 
-    public Integer getCantidad() {
-        return cantidad;
-    }
+	public void setIdTipoUso(Integer idTipoUso) {
+		this.idTipoUso = idTipoUso;
+	}
 
-    public void setCantidad(Integer cantidad) {
-        this.cantidad = cantidad;
-    }
+	public Integer getCantidad() {
+		return cantidad;
+	}
 
-    @Override
-    public String toString() {
-        return "ServicioSolicitadoTipoUso{" + "idTipoUso=" + idTipoUso + ", cantidad=" + cantidad + '}';
-    }
+	public void setCantidad(Integer cantidad) {
+		this.cantidad = cantidad;
+	}
+
+	@Override
+	public String toString() {
+		return "ServicioSolicitadoTipoUso{" + "idTipoUso=" + idTipoUso + ", cantidad=" + cantidad + '}';
+	}
 }

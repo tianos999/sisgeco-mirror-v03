@@ -10,43 +10,43 @@ package pojo;
  */
 public class ContratoParametroConvenio {
 
-    private long numeroContrato;
-    private String nombreCliente;
-    private boolean autorizaInicial;
-    private boolean autorizaCuotas;
+	private long numeroContrato;
+	private String nombreCliente;
+	private boolean autorizaInicial;
+	private boolean autorizaCuotas;
 
-    public ContratoParametroConvenio() {
-    }
+	public ContratoParametroConvenio() {
+	}
 
-    public String getNombreCliente() {
-        return nombreCliente;
-    }
+	public String getNombreCliente() {
+		return nombreCliente;
+	}
 
-    public void setNombreCliente(String nombreCliente) {
-        this.nombreCliente = nombreCliente;
-    }
+	public void setNombreCliente(String nombreCliente) {
+		this.nombreCliente = nombreCliente;
+	}
 
-    public long getNumeroContrato() {
-        return numeroContrato;
-    }
+	public long getNumeroContrato() {
+		return numeroContrato;
+	}
 
-    public void setNumeroContrato(long numeroContrato) {
-        this.numeroContrato = numeroContrato;
-    }
+	public void setNumeroContrato(long numeroContrato) {
+		this.numeroContrato = numeroContrato;
+	}
 
-    public boolean isAutorizaCuotas() {
-        return autorizaCuotas;
-    }
+	public boolean isAutorizaCuotas() {
+		return autorizaCuotas;
+	}
 
-    public void setAutorizaCuotas(boolean autorizaCuotas) {
-        this.autorizaCuotas = autorizaCuotas;
-    }
+	public void setAutorizaCuotas(boolean autorizaCuotas) {
+		this.autorizaCuotas = autorizaCuotas;
+	}
 
-    public boolean isAutorizaInicial() {
-        return autorizaInicial;
-    }
+	public boolean isAutorizaInicial() {
+		return autorizaInicial;
+	}
 
-    public void setAutorizaInicial(boolean autorizaInicial) {
-        this.autorizaInicial = autorizaInicial;
-    }
+	public void setAutorizaInicial(boolean autorizaInicial) {
+		this.autorizaInicial = autorizaInicial;
+	}
 }

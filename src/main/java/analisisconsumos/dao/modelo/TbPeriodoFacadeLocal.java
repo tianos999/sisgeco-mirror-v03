@@ -18,17 +18,17 @@ import comercial.entity.TbPeriodo;
 
 public interface TbPeriodoFacadeLocal {
 
-    void create(Session s,TbPeriodo tbPeriodo);
+	void create(Session s, TbPeriodo tbPeriodo);
 
-    void edit(Session s,TbPeriodo tbPeriodo);
+	void edit(Session s, TbPeriodo tbPeriodo);
 
-    void remove(Session s,TbPeriodo tbPeriodo);
+	void remove(Session s, TbPeriodo tbPeriodo);
 
-    TbPeriodo find(Session s,Object id);
+	TbPeriodo find(Session s, Object id);
 
-    List<TbPeriodo> findAll(Session s);
+	List<TbPeriodo> findAll(Session s);
 
-    List<TbPeriodo> findRange(int[] range);
+	List<TbPeriodo> findRange(int[] range);
 
-    int count(Session s);
+	int count(Session s);
 }

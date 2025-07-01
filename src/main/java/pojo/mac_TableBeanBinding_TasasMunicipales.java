@@ -13,133 +13,137 @@ import java.math.BigInteger;
  *
  * @author LuisGabriel
  */
-public class mac_TableBeanBinding_TasasMunicipales implements Serializable{
- 
-    private BigInteger idCorrTasaMunicipal;
-    private Integer idProvincia;
-    private String descProvincia;
-    private Integer idDistrito;
-    private String descDistrito;
-    private String descripcion;
-    private BigDecimal precio;
-    private String habilitado;
-    private String idUsuarioRegistro;
-    private String fechaRegistro;
-    private String idUsuarioBaja;
-    private String fechaBaja;
-    private String motivoBaja;
+public class mac_TableBeanBinding_TasasMunicipales implements Serializable {
 
-    public mac_TableBeanBinding_TasasMunicipales() {
-    }
+	private BigInteger idCorrTasaMunicipal;
+	private Integer idProvincia;
+	private String descProvincia;
+	private Integer idDistrito;
+	private String descDistrito;
+	private String descripcion;
+	private BigDecimal precio;
+	private String habilitado;
+	private String idUsuarioRegistro;
+	private String fechaRegistro;
+	private String idUsuarioBaja;
+	private String fechaBaja;
+	private String motivoBaja;
 
-    public BigInteger getIdCorrTasaMunicipal() {
-        return idCorrTasaMunicipal;
-    }
+	public mac_TableBeanBinding_TasasMunicipales() {
+	}
 
-    public void setIdCorrTasaMunicipal(BigInteger idCorrTasaMunicipal) {
-        this.idCorrTasaMunicipal = idCorrTasaMunicipal;
-    }
+	public BigInteger getIdCorrTasaMunicipal() {
+		return idCorrTasaMunicipal;
+	}
 
-    public Integer getIdProvincia() {
-        return idProvincia;
-    }
+	public void setIdCorrTasaMunicipal(BigInteger idCorrTasaMunicipal) {
+		this.idCorrTasaMunicipal = idCorrTasaMunicipal;
+	}
 
-    public void setIdProvincia(Integer idProvincia) {
-        this.idProvincia = idProvincia;
-    }
+	public Integer getIdProvincia() {
+		return idProvincia;
+	}
 
-    public String getDescProvincia() {
-        return descProvincia;
-    }
+	public void setIdProvincia(Integer idProvincia) {
+		this.idProvincia = idProvincia;
+	}
 
-    public void setDescProvincia(String descProvincia) {
-        this.descProvincia = descProvincia;
-    }
+	public String getDescProvincia() {
+		return descProvincia;
+	}
 
-    public Integer getIdDistrito() {
-        return idDistrito;
-    }
+	public void setDescProvincia(String descProvincia) {
+		this.descProvincia = descProvincia;
+	}
 
-    public void setIdDistrito(Integer idDistrito) {
-        this.idDistrito = idDistrito;
-    }
+	public Integer getIdDistrito() {
+		return idDistrito;
+	}
 
-    public String getDescDistrito() {
-        return descDistrito;
-    }
+	public void setIdDistrito(Integer idDistrito) {
+		this.idDistrito = idDistrito;
+	}
 
-    public void setDescDistrito(String descDistrito) {
-        this.descDistrito = descDistrito;
-    }
+	public String getDescDistrito() {
+		return descDistrito;
+	}
 
-    public String getDescripcion() {
-        return descripcion;
-    }
+	public void setDescDistrito(String descDistrito) {
+		this.descDistrito = descDistrito;
+	}
 
-    public void setDescripcion(String descripcion) {
-        this.descripcion = descripcion;
-    }
+	public String getDescripcion() {
+		return descripcion;
+	}
 
-    public BigDecimal getPrecio() {
-        return precio;
-    }
+	public void setDescripcion(String descripcion) {
+		this.descripcion = descripcion;
+	}
 
-    public void setPrecio(BigDecimal precio) {
-        this.precio = precio;
-    }
+	public BigDecimal getPrecio() {
+		return precio;
+	}
 
-    public String getHabilitado() {
-        return habilitado;
-    }
+	public void setPrecio(BigDecimal precio) {
+		this.precio = precio;
+	}
 
-    public void setHabilitado(String habilitado) {
-        this.habilitado = habilitado;
-    }
+	public String getHabilitado() {
+		return habilitado;
+	}
 
-    public String getIdUsuarioRegistro() {
-        return idUsuarioRegistro;
-    }
+	public void setHabilitado(String habilitado) {
+		this.habilitado = habilitado;
+	}
 
-    public void setIdUsuarioRegistro(String idUsuarioRegistro) {
-        this.idUsuarioRegistro = idUsuarioRegistro;
-    }
+	public String getIdUsuarioRegistro() {
+		return idUsuarioRegistro;
+	}
 
-    public String getFechaRegistro() {
-        return fechaRegistro;
-    }
+	public void setIdUsuarioRegistro(String idUsuarioRegistro) {
+		this.idUsuarioRegistro = idUsuarioRegistro;
+	}
 
-    public void setFechaRegistro(String fechaRegistro) {
-        this.fechaRegistro = fechaRegistro;
-    }
+	public String getFechaRegistro() {
+		return fechaRegistro;
+	}
 
-    public String getIdUsuarioBaja() {
-        return idUsuarioBaja;
-    }
+	public void setFechaRegistro(String fechaRegistro) {
+		this.fechaRegistro = fechaRegistro;
+	}
 
-    public void setIdUsuarioBaja(String idUsuarioBaja) {
-        this.idUsuarioBaja = idUsuarioBaja;
-    }
+	public String getIdUsuarioBaja() {
+		return idUsuarioBaja;
+	}
 
-    public String getFechaBaja() {
-        return fechaBaja;
-    }
+	public void setIdUsuarioBaja(String idUsuarioBaja) {
+		this.idUsuarioBaja = idUsuarioBaja;
+	}
 
-    public void setFechaBaja(String fechaBaja) {
-        this.fechaBaja = fechaBaja;
-    }
+	public String getFechaBaja() {
+		return fechaBaja;
+	}
 
-    public String getMotivoBaja() {
-        return motivoBaja;
-    }
+	public void setFechaBaja(String fechaBaja) {
+		this.fechaBaja = fechaBaja;
+	}
 
-    public void setMotivoBaja(String motivoBaja) {
-        this.motivoBaja = motivoBaja;
-    }
+	public String getMotivoBaja() {
+		return motivoBaja;
+	}
 
-    @Override
-    public String toString() {
-        return "mac_TableBeanBinding_TasasMunicipales{" + "idCorrTasaMunicipal=" + idCorrTasaMunicipal + ", idProvincia=" + idProvincia + ", descProvincia=" + descProvincia + ", idDistrito=" + idDistrito + ", descDistrito=" + descDistrito + ", descripcion=" + descripcion + ", precio=" + precio + ", habilitado=" + habilitado + ", idUsuarioRegistro=" + idUsuarioRegistro + ", fechaRegistro=" + fechaRegistro + ", idUsuarioBaja=" + idUsuarioBaja + ", fechaBaja=" + fechaBaja + ", motivoBaja=" + motivoBaja + '}';
-    }
-    
-    
+	public void setMotivoBaja(String motivoBaja) {
+		this.motivoBaja = motivoBaja;
+	}
+
+	@Override
+	public String toString() {
+		return "mac_TableBeanBinding_TasasMunicipales{" + "idCorrTasaMunicipal=" + idCorrTasaMunicipal
+				+ ", idProvincia=" + idProvincia + ", descProvincia=" + descProvincia + ", idDistrito=" + idDistrito
+				+ ", descDistrito=" + descDistrito + ", descripcion=" + descripcion + ", precio=" + precio
+				+ ", habilitado=" + habilitado + ", idUsuarioRegistro=" + idUsuarioRegistro + ", fechaRegistro="
+				+ fechaRegistro + ", idUsuarioBaja=" + idUsuarioBaja + ", fechaBaja=" + fechaBaja + ", motivoBaja="
+				+ motivoBaja + '}';
+	}
+
 }

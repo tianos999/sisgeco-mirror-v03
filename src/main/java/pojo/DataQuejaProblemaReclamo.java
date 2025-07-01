@@ -10,32 +10,32 @@ package pojo;
  * @author EYLER CRUZ
  */
 public class DataQuejaProblemaReclamo {
-    
-    private TableBeanBinding_BuscarPredioPorNumInscripcion predioSuministro;
-    private ca_TableBeanBinding_BuscarProblemaReclamo dataProblemaReclamo;
-    private String mensaje;
 
-    public TableBeanBinding_BuscarPredioPorNumInscripcion getPredioSuministro() {
-        return predioSuministro;
-    }
+	private TableBeanBinding_BuscarPredioPorNumInscripcion predioSuministro;
+	private ca_TableBeanBinding_BuscarProblemaReclamo dataProblemaReclamo;
+	private String mensaje;
 
-    public void setPredioSuministro(TableBeanBinding_BuscarPredioPorNumInscripcion predioSuministro) {
-        this.predioSuministro = predioSuministro;
-    }
+	public TableBeanBinding_BuscarPredioPorNumInscripcion getPredioSuministro() {
+		return predioSuministro;
+	}
 
-    public ca_TableBeanBinding_BuscarProblemaReclamo getDataProblemaReclamo() {
-        return dataProblemaReclamo;
-    }
+	public void setPredioSuministro(TableBeanBinding_BuscarPredioPorNumInscripcion predioSuministro) {
+		this.predioSuministro = predioSuministro;
+	}
 
-    public void setDataProblemaReclamo(ca_TableBeanBinding_BuscarProblemaReclamo dataProblemaReclamo) {
-        this.dataProblemaReclamo = dataProblemaReclamo;
-    }
+	public ca_TableBeanBinding_BuscarProblemaReclamo getDataProblemaReclamo() {
+		return dataProblemaReclamo;
+	}
 
-    public String getMensaje() {
-        return mensaje;
-    }
+	public void setDataProblemaReclamo(ca_TableBeanBinding_BuscarProblemaReclamo dataProblemaReclamo) {
+		this.dataProblemaReclamo = dataProblemaReclamo;
+	}
 
-    public void setMensaje(String mensaje) {
-        this.mensaje = mensaje;
-    }
+	public String getMensaje() {
+		return mensaje;
+	}
+
+	public void setMensaje(String mensaje) {
+		this.mensaje = mensaje;
+	}
 }

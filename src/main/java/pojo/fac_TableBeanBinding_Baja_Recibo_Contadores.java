@@ -6,9 +6,10 @@ package pojo;
 
 import java.io.Serializable;
 import java.math.BigInteger;
-import javax.persistence.Entity;
-import javax.persistence.GeneratedValue;
-import javax.persistence.Id;
+
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.Id;
 
 /**
  *
@@ -17,17 +18,17 @@ import javax.persistence.Id;
 @Entity
 public class fac_TableBeanBinding_Baja_Recibo_Contadores implements Serializable {
 
-    protected static final long serialVersionUID = 1L;
-    @Id
-    @GeneratedValue
-    protected BigInteger contador;
+	protected static final long serialVersionUID = 1L;
+	@Id
+	@GeneratedValue
+	protected BigInteger contador;
 
-    public void setContador(BigInteger contador) {
-        this.contador = contador;
-    }
+	public void setContador(BigInteger contador) {
+		this.contador = contador;
+	}
 
-    public BigInteger getContador() {
-        return contador;
-    }
+	public BigInteger getContador() {
+		return contador;
+	}
 
 }

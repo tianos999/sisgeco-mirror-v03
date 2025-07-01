@@ -11,34 +11,35 @@ import java.io.Serializable;
  *
  * @author Roberto Carlos
  */
-public class SuministroRechazadoInconsistencia implements Serializable{
-    
-    private Long numInscripcion;
-    private int inconsistencia;
+public class SuministroRechazadoInconsistencia implements Serializable {
 
-    public SuministroRechazadoInconsistencia(Long numInscripcion, int inconsistencia) {
-        this.numInscripcion = numInscripcion;
-        this.inconsistencia = inconsistencia;
-    }        
+	private Long numInscripcion;
+	private int inconsistencia;
 
-    public Long getNumInscripcion() {
-        return numInscripcion;
-    }
+	public SuministroRechazadoInconsistencia(Long numInscripcion, int inconsistencia) {
+		this.numInscripcion = numInscripcion;
+		this.inconsistencia = inconsistencia;
+	}
 
-    public void setNumInscripcion(Long numInscripcion) {
-        this.numInscripcion = numInscripcion;
-    }
+	public Long getNumInscripcion() {
+		return numInscripcion;
+	}
 
-    public int getInconsistencia() {
-        return inconsistencia;
-    }
+	public void setNumInscripcion(Long numInscripcion) {
+		this.numInscripcion = numInscripcion;
+	}
 
-    public void setInconsistencia(int inconsistencia) {
-        this.inconsistencia = inconsistencia;
-    }
+	public int getInconsistencia() {
+		return inconsistencia;
+	}
 
-    @Override
-    public String toString() {
-        return "SuministroRechazadoInconsistencia{" + "numInscripcion=" + numInscripcion + ", inconsistencia=" + inconsistencia + '}';
-    }    
+	public void setInconsistencia(int inconsistencia) {
+		this.inconsistencia = inconsistencia;
+	}
+
+	@Override
+	public String toString() {
+		return "SuministroRechazadoInconsistencia{" + "numInscripcion=" + numInscripcion + ", inconsistencia="
+				+ inconsistencia + '}';
+	}
 }
