@@ -4,6 +4,8 @@
  */
 package reclamos.business;
 
+import java.util.List;
+
 import comercial.entity.TbReclamo;
 import comercial.entity.TbReclamosResolucionesExtemporaneas;
 import comercial.entity.TbRecursoApelacion;
@@ -13,7 +15,6 @@ import comercial.entity.TbRecursoReconsideracionSolicitante;
 import comercial.entity.TbSeguimientoRecursoReconsideracion;
 import exceptions.ExceptionComercial;
 import exceptions.ExceptionReclamos;
-import java.util.List;
 import pojo.DatosDerivarReclamo;
 import pojo.ReclamoAtencion;
 import pojo.ReclamoParaReconsideracion;
@@ -26,21 +27,26 @@ import to.TO_SeguimientoReclamo;
  */
 public interface ReconsideracionBusinessLocal {
 
-    public TO_SeguimientoReclamo buscarSeguimientoRecursoReconsideracion(long numReconsideracion);
+	public TO_SeguimientoReclamo buscarSeguimientoRecursoReconsideracion(long numReconsideracion);
 
-    public void registrarRecursoReconsideracion(TbRecursoReconsideracion tbRecursoReconsideracion, TbRecursoReconsideracionSolicitante tbRecursoReconsideracionSolicitante, List<TbRecursoReconsideracionPruebas> listaTbRecursoReconsideracionPruebas, TbReclamosResolucionesExtemporaneas tbReclamosResolucionesExtemporaneas);
+	public void registrarRecursoReconsideracion(TbRecursoReconsideracion tbRecursoReconsideracion,
+			TbRecursoReconsideracionSolicitante tbRecursoReconsideracionSolicitante,
+			List<TbRecursoReconsideracionPruebas> listaTbRecursoReconsideracionPruebas,
+			TbReclamosResolucionesExtemporaneas tbReclamosResolucionesExtemporaneas);
 
-    public ReclamoAtencion buscarDatosReconsideracionAtencion(int idArea, long numReconsideracion)throws Exception, ExceptionReclamos;
+	public ReclamoAtencion buscarDatosReconsideracionAtencion(int idArea, long numReconsideracion)
+			throws Exception, ExceptionReclamos;
 
-    public TbSeguimientoRecursoReconsideracion derivarRecursoReconsideracion(DatosDerivarReclamo ddr);
+	public TbSeguimientoRecursoReconsideracion derivarRecursoReconsideracion(DatosDerivarReclamo ddr);
 
-    public ReclamoParaReconsideracion buscarDatosReclamoParaReconsideracion(long numReclamo, int idTipoPlataformaT, String idTipoDocumento, String numDocumento) throws ExceptionComercial,Exception;
+	public ReclamoParaReconsideracion buscarDatosReclamoParaReconsideracion(long numReclamo, int idTipoPlataformaT,
+			String idTipoDocumento, String numDocumento) throws ExceptionComercial, Exception;
 
-    public TbRecursoReconsideracion buscarTbRecursoReconsideracion(long numRecurso);
-    
-    public TbRecursoApelacion buscarTbRecursoApelacion(long numRecurso);
-    
-    public List<TO_ReciboFacturacion> obtenerListaRecibosDeReclamo(TbReclamo tbReclamo);
-    
-    public Integer obtenerNumDiasTranscurridosToPresentarReconsideracion(TbReclamo tbReclamo);
+	public TbRecursoReconsideracion buscarTbRecursoReconsideracion(long numRecurso);
+
+	public TbRecursoApelacion buscarTbRecursoApelacion(long numRecurso);
+
+	public List<TO_ReciboFacturacion> obtenerListaRecibosDeReclamo(TbReclamo tbReclamo);
+
+	public Integer obtenerNumDiasTranscurridosToPresentarReconsideracion(TbReclamo tbReclamo);
 }

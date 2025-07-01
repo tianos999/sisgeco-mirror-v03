@@ -8,6 +8,6 @@ package mac.dao;
  *
  * @author pablojesus
  */
-public class BeanBindingMACDAO implements BeanBindingMACDAOLocal{
-    
+public class BeanBindingMACDAO implements BeanBindingMACDAOLocal {
+
 }

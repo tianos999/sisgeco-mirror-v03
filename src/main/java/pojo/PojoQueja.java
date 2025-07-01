@@ -13,152 +13,152 @@ import java.util.Date;
  */
 public class PojoQueja implements Serializable {
 
-    private Integer idProvinciaQueja;
-    private Integer idDistritoQueja;
-    private Long numInscripcion;
-    private Long idCorrProblemaReclamo;
-    private String idEstadoProblemaReclamo;
-    private String idCorrTipoReclamoProblema;
-    private String fundamentoProblemaReclamo; 
-    private String fundamento;
-    private Date fecha;
-    private String idTipoDocumentoQuejaT;
-    private Integer numSeguimientoUlt;
-    private Date fechaSeguimientoUlt;
-    private String idEstadoQuejaT;
-    private Integer idTipoPlataformaT;    
-    private int numDocumentosAdjuntos;   
-    private Boolean flagAceptaNotificadoEmail;
-     
-    public PojoQueja() {
-    }
+	private Integer idProvinciaQueja;
+	private Integer idDistritoQueja;
+	private Long numInscripcion;
+	private Long idCorrProblemaReclamo;
+	private String idEstadoProblemaReclamo;
+	private String idCorrTipoReclamoProblema;
+	private String fundamentoProblemaReclamo;
+	private String fundamento;
+	private Date fecha;
+	private String idTipoDocumentoQuejaT;
+	private Integer numSeguimientoUlt;
+	private Date fechaSeguimientoUlt;
+	private String idEstadoQuejaT;
+	private Integer idTipoPlataformaT;
+	private int numDocumentosAdjuntos;
+	private Boolean flagAceptaNotificadoEmail;
 
-    public Integer getIdProvinciaQueja() {
-        return idProvinciaQueja;
-    }
+	public PojoQueja() {
+	}
 
-    public void setIdProvinciaQueja(Integer idProvinciaQueja) {
-        this.idProvinciaQueja = idProvinciaQueja;
-    }
+	public Integer getIdProvinciaQueja() {
+		return idProvinciaQueja;
+	}
 
-    public Integer getIdDistritoQueja() {
-        return idDistritoQueja;
-    }
+	public void setIdProvinciaQueja(Integer idProvinciaQueja) {
+		this.idProvinciaQueja = idProvinciaQueja;
+	}
 
-    public void setIdDistritoQueja(Integer idDistritoQueja) {
-        this.idDistritoQueja = idDistritoQueja;
-    }
+	public Integer getIdDistritoQueja() {
+		return idDistritoQueja;
+	}
 
-    public Long getNumInscripcion() {
-        return numInscripcion;
-    }
+	public void setIdDistritoQueja(Integer idDistritoQueja) {
+		this.idDistritoQueja = idDistritoQueja;
+	}
 
-    public void setNumInscripcion(Long numInscripcion) {
-        this.numInscripcion = numInscripcion;
-    }
+	public Long getNumInscripcion() {
+		return numInscripcion;
+	}
 
-    public Long getIdCorrProblemaReclamo() {
-        return idCorrProblemaReclamo;
-    }
+	public void setNumInscripcion(Long numInscripcion) {
+		this.numInscripcion = numInscripcion;
+	}
 
-    public void setIdCorrProblemaReclamo(Long idCorrProblemaReclamo) {
-        this.idCorrProblemaReclamo = idCorrProblemaReclamo;
-    }
+	public Long getIdCorrProblemaReclamo() {
+		return idCorrProblemaReclamo;
+	}
 
-    public String getIdCorrTipoReclamoProblema() {
-        return idCorrTipoReclamoProblema;
-    }
+	public void setIdCorrProblemaReclamo(Long idCorrProblemaReclamo) {
+		this.idCorrProblemaReclamo = idCorrProblemaReclamo;
+	}
 
-    public void setIdCorrTipoReclamoProblema(String idCorrTipoReclamoProblema) {
-        this.idCorrTipoReclamoProblema = idCorrTipoReclamoProblema;
-    }
-    
-    public String getFundamentoProblemaReclamo() {
-        return fundamentoProblemaReclamo;
-    }
+	public String getIdCorrTipoReclamoProblema() {
+		return idCorrTipoReclamoProblema;
+	}
 
-    public void setFundamentoProblemaReclamo(String fundamentoProblemaReclamo) {
-        this.fundamentoProblemaReclamo = fundamentoProblemaReclamo;
-    }
-        
-    public String getFundamento() {
-        return fundamento;
-    }
+	public void setIdCorrTipoReclamoProblema(String idCorrTipoReclamoProblema) {
+		this.idCorrTipoReclamoProblema = idCorrTipoReclamoProblema;
+	}
 
-    public void setFundamento(String fundamento) {
-        this.fundamento = fundamento;
-    }
+	public String getFundamentoProblemaReclamo() {
+		return fundamentoProblemaReclamo;
+	}
 
-    public Date getFecha() {
-        return fecha;
-    }
+	public void setFundamentoProblemaReclamo(String fundamentoProblemaReclamo) {
+		this.fundamentoProblemaReclamo = fundamentoProblemaReclamo;
+	}
 
-    public void setFecha(Date fecha) {
-        this.fecha = fecha;
-    }
+	public String getFundamento() {
+		return fundamento;
+	}
 
-    public String getIdTipoDocumentoQuejaT() {
-        return idTipoDocumentoQuejaT;
-    }
+	public void setFundamento(String fundamento) {
+		this.fundamento = fundamento;
+	}
 
-    public void setIdTipoDocumentoQuejaT(String idTipoDocumentoQuejaT) {
-        this.idTipoDocumentoQuejaT = idTipoDocumentoQuejaT;
-    }
-    
-    public Integer getNumSeguimientoUlt() {
-        return numSeguimientoUlt;
-    }
+	public Date getFecha() {
+		return fecha;
+	}
 
-    public void setNumSeguimientoUlt(Integer numSeguimientoUlt) {
-        this.numSeguimientoUlt = numSeguimientoUlt;
-    }
+	public void setFecha(Date fecha) {
+		this.fecha = fecha;
+	}
 
-    public Date getFechaSeguimientoUlt() {
-        return fechaSeguimientoUlt;
-    }
+	public String getIdTipoDocumentoQuejaT() {
+		return idTipoDocumentoQuejaT;
+	}
 
-    public void setFechaSeguimientoUlt(Date fechaSeguimientoUlt) {
-        this.fechaSeguimientoUlt = fechaSeguimientoUlt;
-    }
+	public void setIdTipoDocumentoQuejaT(String idTipoDocumentoQuejaT) {
+		this.idTipoDocumentoQuejaT = idTipoDocumentoQuejaT;
+	}
 
-    public String getIdEstadoQuejaT() {
-        return idEstadoQuejaT;
-    }
+	public Integer getNumSeguimientoUlt() {
+		return numSeguimientoUlt;
+	}
 
-    public void setIdEstadoQuejaT(String idEstadoQuejaT) {
-        this.idEstadoQuejaT = idEstadoQuejaT;
-    }
+	public void setNumSeguimientoUlt(Integer numSeguimientoUlt) {
+		this.numSeguimientoUlt = numSeguimientoUlt;
+	}
 
-    public String getIdEstadoProblemaReclamo() {
-        return idEstadoProblemaReclamo;
-    }
+	public Date getFechaSeguimientoUlt() {
+		return fechaSeguimientoUlt;
+	}
 
-    public void setIdEstadoProblemaReclamo(String idEstadoProblemaReclamo) {
-        this.idEstadoProblemaReclamo = idEstadoProblemaReclamo;
-    }
+	public void setFechaSeguimientoUlt(Date fechaSeguimientoUlt) {
+		this.fechaSeguimientoUlt = fechaSeguimientoUlt;
+	}
 
-    public Integer getIdTipoPlataformaT() {
-        return idTipoPlataformaT;
-    }
+	public String getIdEstadoQuejaT() {
+		return idEstadoQuejaT;
+	}
 
-    public void setIdTipoPlataformaT(Integer idTipoPlataformaT) {
-        this.idTipoPlataformaT = idTipoPlataformaT;
-    }    
+	public void setIdEstadoQuejaT(String idEstadoQuejaT) {
+		this.idEstadoQuejaT = idEstadoQuejaT;
+	}
 
-    public int getNumDocumentosAdjuntos() {
-        return numDocumentosAdjuntos;
-    }
+	public String getIdEstadoProblemaReclamo() {
+		return idEstadoProblemaReclamo;
+	}
 
-    public void setNumDocumentosAdjuntos(int numDocumentosAdjuntos) {
-        this.numDocumentosAdjuntos = numDocumentosAdjuntos;
-    }
+	public void setIdEstadoProblemaReclamo(String idEstadoProblemaReclamo) {
+		this.idEstadoProblemaReclamo = idEstadoProblemaReclamo;
+	}
 
-    public Boolean getFlagAceptaNotificadoEmail() {
-        return flagAceptaNotificadoEmail;
-    }
+	public Integer getIdTipoPlataformaT() {
+		return idTipoPlataformaT;
+	}
 
-    public void setFlagAceptaNotificadoEmail(Boolean flagAceptaNotificadoEmail) {
-        this.flagAceptaNotificadoEmail = flagAceptaNotificadoEmail;
-    }
-    
+	public void setIdTipoPlataformaT(Integer idTipoPlataformaT) {
+		this.idTipoPlataformaT = idTipoPlataformaT;
+	}
+
+	public int getNumDocumentosAdjuntos() {
+		return numDocumentosAdjuntos;
+	}
+
+	public void setNumDocumentosAdjuntos(int numDocumentosAdjuntos) {
+		this.numDocumentosAdjuntos = numDocumentosAdjuntos;
+	}
+
+	public Boolean getFlagAceptaNotificadoEmail() {
+		return flagAceptaNotificadoEmail;
+	}
+
+	public void setFlagAceptaNotificadoEmail(Boolean flagAceptaNotificadoEmail) {
+		this.flagAceptaNotificadoEmail = flagAceptaNotificadoEmail;
+	}
+
 }

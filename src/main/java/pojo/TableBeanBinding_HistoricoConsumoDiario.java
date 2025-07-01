@@ -11,81 +11,82 @@ import java.io.Serializable;
  *
  * @author Cristina
  */
-public class TableBeanBinding_HistoricoConsumoDiario implements Serializable{
+public class TableBeanBinding_HistoricoConsumoDiario implements Serializable {
 
-public TableBeanBinding_HistoricoConsumoDiario(Integer id,String fechaConsumoDiario, Double lectura_inicial,Double lectura_final,Double consumoDiario,  String observaciones,String promedio) {
-        this.id=id;
-        this.fechaConsumoDiario = fechaConsumoDiario;
-        this.lectura_inicial=lectura_inicial;
-        this.lectura_final=lectura_final;
-        this.consumoDiario=consumoDiario;
-        this.observaciones=observaciones;
-        this.promedio=promedio;
+	public TableBeanBinding_HistoricoConsumoDiario(Integer id, String fechaConsumoDiario, Double lectura_inicial,
+			Double lectura_final, Double consumoDiario, String observaciones, String promedio) {
+		this.id = id;
+		this.fechaConsumoDiario = fechaConsumoDiario;
+		this.lectura_inicial = lectura_inicial;
+		this.lectura_final = lectura_final;
+		this.consumoDiario = consumoDiario;
+		this.observaciones = observaciones;
+		this.promedio = promedio;
 
-    }
+	}
 
-    public Integer getId() {
-        return id;
-    }
+	public Integer getId() {
+		return id;
+	}
 
-    public void setId(Integer id) {
-        this.id = id;
-    }
+	public void setId(Integer id) {
+		this.id = id;
+	}
 
-    public Double getConsumoDiario() {
-      
-        return consumoDiario;
-    }
+	public Double getConsumoDiario() {
 
-    public void setConsumoDiario(Double consumoDiario) {
-        this.consumoDiario = consumoDiario;
-    }
+		return consumoDiario;
+	}
 
-    public String getFechaConsumoDiario() {
-        return fechaConsumoDiario;
-    }
+	public void setConsumoDiario(Double consumoDiario) {
+		this.consumoDiario = consumoDiario;
+	}
 
-    public void setFechaConsumoDiario(String fechaConsumoDiario) {
-        this.fechaConsumoDiario = fechaConsumoDiario;
-    }
+	public String getFechaConsumoDiario() {
+		return fechaConsumoDiario;
+	}
 
-    public Double getLectura_final() {
-        return lectura_final;
-    }
+	public void setFechaConsumoDiario(String fechaConsumoDiario) {
+		this.fechaConsumoDiario = fechaConsumoDiario;
+	}
 
-    public void setLectura_final(Double lectura_final) {
-        this.lectura_final = lectura_final;
-    }
+	public Double getLectura_final() {
+		return lectura_final;
+	}
 
-    public Double getLectura_inicial() {
-        return lectura_inicial;
-    }
+	public void setLectura_final(Double lectura_final) {
+		this.lectura_final = lectura_final;
+	}
 
-    public void setLectura_inicial(Double lectura_inicial) {
-        this.lectura_inicial = lectura_inicial;
-    }
+	public Double getLectura_inicial() {
+		return lectura_inicial;
+	}
 
-    public String getObservaciones() {
-        return observaciones;
-    }
+	public void setLectura_inicial(Double lectura_inicial) {
+		this.lectura_inicial = lectura_inicial;
+	}
 
-    public void setObservaciones(String observaciones) {
-        this.observaciones = observaciones;
-    }
+	public String getObservaciones() {
+		return observaciones;
+	}
 
-    public String getPromedio() {
-        return promedio;
-    }
+	public void setObservaciones(String observaciones) {
+		this.observaciones = observaciones;
+	}
 
-    public void setPromedio(String promedio) {
-        this.promedio = promedio;
-    }
+	public String getPromedio() {
+		return promedio;
+	}
 
-    private String fechaConsumoDiario;
-    private Double lectura_inicial;
-    private Double lectura_final ;
-    private Double consumoDiario;
-    private String observaciones;
-    private Integer id ;
-    private String promedio;
+	public void setPromedio(String promedio) {
+		this.promedio = promedio;
+	}
+
+	private String fechaConsumoDiario;
+	private Double lectura_inicial;
+	private Double lectura_final;
+	private Double consumoDiario;
+	private String observaciones;
+	private Integer id;
+	private String promedio;
 }

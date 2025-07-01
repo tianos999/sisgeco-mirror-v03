@@ -12,142 +12,142 @@ import java.io.Serializable;
  * @author jacos
  */
 public class InfoSuministroReciboDigital implements Serializable {
-    private Long idSuministroReciboDigital;
-    private Long numSuministro;
-    private String nombreTitularSuministro;
-    private String direccionSuministro;
-    private String fechaAfiliacion;
-    private String horaAfiliacion;
-    private String tokenParaDesafiliacion;
-    private String correoElectronico;
-    private String fechaDesafiliacion;
-    private String horaDesafiliacion;
-    private String tipoSolicitante;
-    private String tipoDocumentoSolicitante;
-    private String numeroDocumentoSolicitante;
-    private String solicitante;
-    private String descripcionOtroSolicitante;
+	private Long idSuministroReciboDigital;
+	private Long numSuministro;
+	private String nombreTitularSuministro;
+	private String direccionSuministro;
+	private String fechaAfiliacion;
+	private String horaAfiliacion;
+	private String tokenParaDesafiliacion;
+	private String correoElectronico;
+	private String fechaDesafiliacion;
+	private String horaDesafiliacion;
+	private String tipoSolicitante;
+	private String tipoDocumentoSolicitante;
+	private String numeroDocumentoSolicitante;
+	private String solicitante;
+	private String descripcionOtroSolicitante;
 
-    public InfoSuministroReciboDigital() {
-    }
+	public InfoSuministroReciboDigital() {
+	}
 
-    public Long getIdSuministroReciboDigital() {
-        return idSuministroReciboDigital;
-    }
+	public Long getIdSuministroReciboDigital() {
+		return idSuministroReciboDigital;
+	}
 
-    public void setIdSuministroReciboDigital(Long idSuministroReciboDigital) {
-        this.idSuministroReciboDigital = idSuministroReciboDigital;
-    }
-    
-    public Long getNumSuministro() {
-        return numSuministro;
-    }
+	public void setIdSuministroReciboDigital(Long idSuministroReciboDigital) {
+		this.idSuministroReciboDigital = idSuministroReciboDigital;
+	}
 
-    public void setNumSuministro(Long numSuministro) {
-        this.numSuministro = numSuministro;
-    }
+	public Long getNumSuministro() {
+		return numSuministro;
+	}
 
-    public String getNombreTitularSuministro() {
-        return nombreTitularSuministro;
-    }
+	public void setNumSuministro(Long numSuministro) {
+		this.numSuministro = numSuministro;
+	}
 
-    public void setNombreTitularSuministro(String nombreTitularSuministro) {
-        this.nombreTitularSuministro = nombreTitularSuministro;
-    }
+	public String getNombreTitularSuministro() {
+		return nombreTitularSuministro;
+	}
 
-    public String getDireccionSuministro() {
-        return direccionSuministro;
-    }
+	public void setNombreTitularSuministro(String nombreTitularSuministro) {
+		this.nombreTitularSuministro = nombreTitularSuministro;
+	}
 
-    public void setDireccionSuministro(String direccionSuministro) {
-        this.direccionSuministro = direccionSuministro;
-    }
+	public String getDireccionSuministro() {
+		return direccionSuministro;
+	}
 
-    public String getFechaAfiliacion() {
-        return fechaAfiliacion;
-    }
+	public void setDireccionSuministro(String direccionSuministro) {
+		this.direccionSuministro = direccionSuministro;
+	}
 
-    public void setFechaAfiliacion(String fechaAfiliacion) {
-        this.fechaAfiliacion = fechaAfiliacion;
-    }
+	public String getFechaAfiliacion() {
+		return fechaAfiliacion;
+	}
 
-    public String getHoraAfiliacion() {
-        return horaAfiliacion;
-    }
+	public void setFechaAfiliacion(String fechaAfiliacion) {
+		this.fechaAfiliacion = fechaAfiliacion;
+	}
 
-    public void setHoraAfiliacion(String horaAfiliacion) {
-        this.horaAfiliacion = horaAfiliacion;
-    }
+	public String getHoraAfiliacion() {
+		return horaAfiliacion;
+	}
 
-    public String getTokenParaDesafiliacion() {
-        return tokenParaDesafiliacion;
-    }
+	public void setHoraAfiliacion(String horaAfiliacion) {
+		this.horaAfiliacion = horaAfiliacion;
+	}
 
-    public void setTokenParaDesafiliacion(String tokenParaDesafiliacion) {
-        this.tokenParaDesafiliacion = tokenParaDesafiliacion;
-    }
+	public String getTokenParaDesafiliacion() {
+		return tokenParaDesafiliacion;
+	}
 
-    public String getCorreoElectronico() {
-        return correoElectronico;
-    }
+	public void setTokenParaDesafiliacion(String tokenParaDesafiliacion) {
+		this.tokenParaDesafiliacion = tokenParaDesafiliacion;
+	}
 
-    public void setCorreoElectronico(String correoElectronico) {
-        this.correoElectronico = correoElectronico;
-    }
+	public String getCorreoElectronico() {
+		return correoElectronico;
+	}
 
-    public String getFechaDesafiliacion() {
-        return fechaDesafiliacion;
-    }
+	public void setCorreoElectronico(String correoElectronico) {
+		this.correoElectronico = correoElectronico;
+	}
 
-    public void setFechaDesafiliacion(String fechaDesafiliacion) {
-        this.fechaDesafiliacion = fechaDesafiliacion;
-    }
+	public String getFechaDesafiliacion() {
+		return fechaDesafiliacion;
+	}
 
-    public String getHoraDesafiliacion() {
-        return horaDesafiliacion;
-    }
+	public void setFechaDesafiliacion(String fechaDesafiliacion) {
+		this.fechaDesafiliacion = fechaDesafiliacion;
+	}
 
-    public void setHoraDesafiliacion(String horaDesafiliacion) {
-        this.horaDesafiliacion = horaDesafiliacion;
-    }
+	public String getHoraDesafiliacion() {
+		return horaDesafiliacion;
+	}
 
-    public String getTipoSolicitante() {
-        return tipoSolicitante;
-    }
+	public void setHoraDesafiliacion(String horaDesafiliacion) {
+		this.horaDesafiliacion = horaDesafiliacion;
+	}
 
-    public void setTipoSolicitante(String tipoSolicitante) {
-        this.tipoSolicitante = tipoSolicitante;
-    }
+	public String getTipoSolicitante() {
+		return tipoSolicitante;
+	}
 
-    public String getTipoDocumentoSolicitante() {
-        return tipoDocumentoSolicitante;
-    }
+	public void setTipoSolicitante(String tipoSolicitante) {
+		this.tipoSolicitante = tipoSolicitante;
+	}
 
-    public void setTipoDocumentoSolicitante(String tipoDocumentoSolicitante) {
-        this.tipoDocumentoSolicitante = tipoDocumentoSolicitante;
-    }
+	public String getTipoDocumentoSolicitante() {
+		return tipoDocumentoSolicitante;
+	}
 
-    public String getNumeroDocumentoSolicitante() {
-        return numeroDocumentoSolicitante;
-    }
+	public void setTipoDocumentoSolicitante(String tipoDocumentoSolicitante) {
+		this.tipoDocumentoSolicitante = tipoDocumentoSolicitante;
+	}
 
-    public void setNumeroDocumentoSolicitante(String numeroDocumentoSolicitante) {
-        this.numeroDocumentoSolicitante = numeroDocumentoSolicitante;
-    }
+	public String getNumeroDocumentoSolicitante() {
+		return numeroDocumentoSolicitante;
+	}
 
-    public String getSolicitante() {
-        return solicitante;
-    }
+	public void setNumeroDocumentoSolicitante(String numeroDocumentoSolicitante) {
+		this.numeroDocumentoSolicitante = numeroDocumentoSolicitante;
+	}
 
-    public void setSolicitante(String solicitante) {
-        this.solicitante = solicitante;
-    }
+	public String getSolicitante() {
+		return solicitante;
+	}
 
-    public String getDescripcionOtroSolicitante() {
-        return descripcionOtroSolicitante;
-    }
+	public void setSolicitante(String solicitante) {
+		this.solicitante = solicitante;
+	}
 
-    public void setDescripcionOtroSolicitante(String descripcionOtroSolicitante) {
-        this.descripcionOtroSolicitante = descripcionOtroSolicitante;
-    }
+	public String getDescripcionOtroSolicitante() {
+		return descripcionOtroSolicitante;
+	}
+
+	public void setDescripcionOtroSolicitante(String descripcionOtroSolicitante) {
+		this.descripcionOtroSolicitante = descripcionOtroSolicitante;
+	}
 }

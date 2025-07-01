@@ -11,91 +11,90 @@ package pojo;
  * @author Nilson Pk
  */
 public class Usuario {
-    
-    private String idUsuario;    
-    private String nombreCompleto;
-    private boolean flagHabilitado;    
-    private String email;
-    private Integer idProvincia;
-    private Integer idDistrito;    
-    private String telefonoCelular;       
-    private String idSupervisor;
-    private String idTipoNotificacionT;
 
-    public Usuario() {
-    }
+	private String idUsuario;
+	private String nombreCompleto;
+	private boolean flagHabilitado;
+	private String email;
+	private Integer idProvincia;
+	private Integer idDistrito;
+	private String telefonoCelular;
+	private String idSupervisor;
+	private String idTipoNotificacionT;
 
-    public String getIdUsuario() {
-        return idUsuario;
-    }
+	public Usuario() {
+	}
 
-    public void setIdUsuario(String idUsuario) {
-        this.idUsuario = idUsuario;
-    }
+	public String getIdUsuario() {
+		return idUsuario;
+	}
 
-    public boolean isFlagHabilitado() {
-        return flagHabilitado;
-    }
+	public void setIdUsuario(String idUsuario) {
+		this.idUsuario = idUsuario;
+	}
 
-    public void setFlagHabilitado(boolean flagHabilitado) {
-        this.flagHabilitado = flagHabilitado;
-    }
+	public boolean isFlagHabilitado() {
+		return flagHabilitado;
+	}
 
-    public String getNombreCompleto() {
-        return nombreCompleto;
-    }
+	public void setFlagHabilitado(boolean flagHabilitado) {
+		this.flagHabilitado = flagHabilitado;
+	}
 
-    public void setNombreCompleto(String nombreCompleto) {
-        this.nombreCompleto = nombreCompleto;
-    }
+	public String getNombreCompleto() {
+		return nombreCompleto;
+	}
 
-    public Integer getIdProvincia() {
-        return idProvincia;
-    }
+	public void setNombreCompleto(String nombreCompleto) {
+		this.nombreCompleto = nombreCompleto;
+	}
 
-    public void setIdProvincia(Integer idProvincia) {
-        this.idProvincia = idProvincia;
-    }
+	public Integer getIdProvincia() {
+		return idProvincia;
+	}
 
-    public Integer getIdDistrito() {
-        return idDistrito;
-    }
+	public void setIdProvincia(Integer idProvincia) {
+		this.idProvincia = idProvincia;
+	}
 
-    public void setIdDistrito(Integer idDistrito) {
-        this.idDistrito = idDistrito;
-    }
+	public Integer getIdDistrito() {
+		return idDistrito;
+	}
 
-    public String getIdTipoNotificacionT() {
-        return idTipoNotificacionT;
-    }
+	public void setIdDistrito(Integer idDistrito) {
+		this.idDistrito = idDistrito;
+	}
 
-    public void setIdTipoNotificacionT(String idTipoNotificacionT) {
-        this.idTipoNotificacionT = idTipoNotificacionT;
-    } 
+	public String getIdTipoNotificacionT() {
+		return idTipoNotificacionT;
+	}
 
-    public String getEmail() {
-        return email;
-    }
+	public void setIdTipoNotificacionT(String idTipoNotificacionT) {
+		this.idTipoNotificacionT = idTipoNotificacionT;
+	}
 
-    public void setEmail(String email) {
-        this.email = email;
-    }
+	public String getEmail() {
+		return email;
+	}
 
-    public String getTelefonoCelular() {
-        return telefonoCelular;
-    }
+	public void setEmail(String email) {
+		this.email = email;
+	}
 
-    public void setTelefonoCelular(String telefonoCelular) {
-        this.telefonoCelular = telefonoCelular;
-    }
+	public String getTelefonoCelular() {
+		return telefonoCelular;
+	}
 
-    public String getIdSupervisor() {
-        return idSupervisor;
-    }
+	public void setTelefonoCelular(String telefonoCelular) {
+		this.telefonoCelular = telefonoCelular;
+	}
 
-    public void setIdSupervisor(String idSupervisor) {
-        this.idSupervisor = idSupervisor;
-    }
-    
-    
+	public String getIdSupervisor() {
+		return idSupervisor;
+	}
+
+	public void setIdSupervisor(String idSupervisor) {
+		this.idSupervisor = idSupervisor;
+	}
+
 }

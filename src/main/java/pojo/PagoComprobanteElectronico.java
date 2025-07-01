@@ -8,6 +8,7 @@ package pojo;
 import java.io.Serializable;
 import java.math.BigDecimal;
 import java.util.List;
+
 import to.TO_ComprobanteElectronico;
 
 /**
@@ -15,114 +16,114 @@ import to.TO_ComprobanteElectronico;
  * @author root
  */
 public class PagoComprobanteElectronico implements Serializable {
-    
-    private String nroComprobante;
-    private String fechaEmision;
-    private String nombreCliente;
-    private String tipoComprobante;
-    private Long numInscripcion;
-    private String direccion;
-    private String aplicaDetraccion;
-    private short idEstadoReciboT;
-    private String fechaCancelado;
-    private TO_ComprobanteElectronico comprobantePendiente;
-    private List<TO_ComprobanteElectronico> listaComprobantesNotas;
-    private BigDecimal totalAPagar;
 
-    public String getNroComprobante() {
-        return nroComprobante;
-    }
+	private String nroComprobante;
+	private String fechaEmision;
+	private String nombreCliente;
+	private String tipoComprobante;
+	private Long numInscripcion;
+	private String direccion;
+	private String aplicaDetraccion;
+	private short idEstadoReciboT;
+	private String fechaCancelado;
+	private TO_ComprobanteElectronico comprobantePendiente;
+	private List<TO_ComprobanteElectronico> listaComprobantesNotas;
+	private BigDecimal totalAPagar;
 
-    public void setNroComprobante(String nroComprobante) {
-        this.nroComprobante = nroComprobante;
-    }
+	public String getNroComprobante() {
+		return nroComprobante;
+	}
 
-    public String getFechaEmision() {
-        return fechaEmision;
-    }
+	public void setNroComprobante(String nroComprobante) {
+		this.nroComprobante = nroComprobante;
+	}
 
-    public void setFechaEmision(String fechaEmision) {
-        this.fechaEmision = fechaEmision;
-    }
+	public String getFechaEmision() {
+		return fechaEmision;
+	}
 
-    public String getNombreCliente() {
-        return nombreCliente;
-    }
+	public void setFechaEmision(String fechaEmision) {
+		this.fechaEmision = fechaEmision;
+	}
 
-    public void setNombreCliente(String nombreCliente) {
-        this.nombreCliente = nombreCliente;
-    }
+	public String getNombreCliente() {
+		return nombreCliente;
+	}
 
-    public Long getNumInscripcion() {
-        return numInscripcion;
-    }
+	public void setNombreCliente(String nombreCliente) {
+		this.nombreCliente = nombreCliente;
+	}
 
-    public void setNumInscripcion(Long numInscripcion) {
-        this.numInscripcion = numInscripcion;
-    }
+	public Long getNumInscripcion() {
+		return numInscripcion;
+	}
 
-    public String getDireccion() {
-        return direccion;
-    }
+	public void setNumInscripcion(Long numInscripcion) {
+		this.numInscripcion = numInscripcion;
+	}
 
-    public void setDireccion(String direccion) {
-        this.direccion = direccion;
-    }
+	public String getDireccion() {
+		return direccion;
+	}
 
-    public String getAplicaDetraccion() {
-        return aplicaDetraccion;
-    }
+	public void setDireccion(String direccion) {
+		this.direccion = direccion;
+	}
 
-    public short getIdEstadoReciboT() {
-        return idEstadoReciboT;
-    }
+	public String getAplicaDetraccion() {
+		return aplicaDetraccion;
+	}
 
-    public void setIdEstadoReciboT(short idEstadoReciboT) {
-        this.idEstadoReciboT = idEstadoReciboT;
-    }
+	public short getIdEstadoReciboT() {
+		return idEstadoReciboT;
+	}
 
-    public String getFechaCancelado() {
-        return fechaCancelado;
-    }
+	public void setIdEstadoReciboT(short idEstadoReciboT) {
+		this.idEstadoReciboT = idEstadoReciboT;
+	}
 
-    public void setFechaCancelado(String fechaCancelado) {
-        this.fechaCancelado = fechaCancelado;
-    }
+	public String getFechaCancelado() {
+		return fechaCancelado;
+	}
 
-    public void setAplicaDetraccion(String aplicaDetraccion) {
-        this.aplicaDetraccion = aplicaDetraccion;
-    }
+	public void setFechaCancelado(String fechaCancelado) {
+		this.fechaCancelado = fechaCancelado;
+	}
 
-    public TO_ComprobanteElectronico getComprobantePendiente() {
-        return comprobantePendiente;
-    }
+	public void setAplicaDetraccion(String aplicaDetraccion) {
+		this.aplicaDetraccion = aplicaDetraccion;
+	}
 
-    public void setComprobantePendiente(TO_ComprobanteElectronico comprobantePendiente) {
-        this.comprobantePendiente = comprobantePendiente;
-    }
+	public TO_ComprobanteElectronico getComprobantePendiente() {
+		return comprobantePendiente;
+	}
 
-    public List<TO_ComprobanteElectronico> getListaComprobantesNotas() {
-        return listaComprobantesNotas;
-    }
+	public void setComprobantePendiente(TO_ComprobanteElectronico comprobantePendiente) {
+		this.comprobantePendiente = comprobantePendiente;
+	}
 
-    public void setListaComprobantesNotas(List<TO_ComprobanteElectronico> listaComprobantesNotas) {
-        this.listaComprobantesNotas = listaComprobantesNotas;
-    }
-    
-    public String getTipoComprobante() {
-        return tipoComprobante;
-    }
+	public List<TO_ComprobanteElectronico> getListaComprobantesNotas() {
+		return listaComprobantesNotas;
+	}
 
-    public void setTipoComprobante(String tipoComprobante) {
-        this.tipoComprobante = tipoComprobante;
-    }
+	public void setListaComprobantesNotas(List<TO_ComprobanteElectronico> listaComprobantesNotas) {
+		this.listaComprobantesNotas = listaComprobantesNotas;
+	}
 
-    public BigDecimal getTotalAPagar() {
-        return totalAPagar;
-    }
+	public String getTipoComprobante() {
+		return tipoComprobante;
+	}
 
-    public void setTotalAPagar(BigDecimal totalAPagar) {
-        this.totalAPagar = totalAPagar;
-    }
-    
+	public void setTipoComprobante(String tipoComprobante) {
+		this.tipoComprobante = tipoComprobante;
+	}
+
+	public BigDecimal getTotalAPagar() {
+		return totalAPagar;
+	}
+
+	public void setTotalAPagar(BigDecimal totalAPagar) {
+		this.totalAPagar = totalAPagar;
+	}
+
 }

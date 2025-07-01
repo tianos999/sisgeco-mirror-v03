@@ -5,70 +5,68 @@
  */
 package pojo;
 
-import java.math.BigDecimal;
-
 /**
  *
  * @author denyl
  */
 public class LevantarImpedimentos {
-    
-    private Long numInscripcion;            
-    private String fechaSubsanacion;
-    private String observacionSubsanacion;
-    private String observacion;
-    
 
-    public LevantarImpedimentos() {
-    }
+	private Long numInscripcion;
+	private String fechaSubsanacion;
+	private String observacionSubsanacion;
+	private String observacion;
 
-    public LevantarImpedimentos(Long numInscripcion, String fechaSubsanacion, String observacionSubsanacion) {
-        this.numInscripcion = numInscripcion;
-        this.fechaSubsanacion = fechaSubsanacion;
-        this.observacionSubsanacion = observacionSubsanacion;
-    }
+	public LevantarImpedimentos() {
+	}
 
-    public LevantarImpedimentos(Long numInscripcion, String fechaSubsanacion, String observacionSubsanacion, String observacion) {
-        this.numInscripcion = numInscripcion;
-        this.fechaSubsanacion = fechaSubsanacion;
-        this.observacionSubsanacion = observacionSubsanacion;
-        this.observacion = observacion;
-    }
-    
-    public LevantarImpedimentos(String observacion) {
-        this.observacion = observacion;
-    }
-    
-    public Long getNumInscripcion() {
-        return numInscripcion;
-    }
+	public LevantarImpedimentos(Long numInscripcion, String fechaSubsanacion, String observacionSubsanacion) {
+		this.numInscripcion = numInscripcion;
+		this.fechaSubsanacion = fechaSubsanacion;
+		this.observacionSubsanacion = observacionSubsanacion;
+	}
 
-    public void setNumInscripcion(Long numInscripcion) {
-        this.numInscripcion = numInscripcion;
-    }        
+	public LevantarImpedimentos(Long numInscripcion, String fechaSubsanacion, String observacionSubsanacion,
+			String observacion) {
+		this.numInscripcion = numInscripcion;
+		this.fechaSubsanacion = fechaSubsanacion;
+		this.observacionSubsanacion = observacionSubsanacion;
+		this.observacion = observacion;
+	}
 
-    public String getFechaSubsanacion() {
-        return fechaSubsanacion;
-    }
+	public LevantarImpedimentos(String observacion) {
+		this.observacion = observacion;
+	}
 
-    public void setFechaSubsanacion(String fechaSubsanacion) {
-        this.fechaSubsanacion = fechaSubsanacion;
-    }
+	public Long getNumInscripcion() {
+		return numInscripcion;
+	}
 
-    public String getObservacionSubsanacion() {
-        return observacionSubsanacion;
-    }
+	public void setNumInscripcion(Long numInscripcion) {
+		this.numInscripcion = numInscripcion;
+	}
 
-    public void setObservacionSubsanacion(String observacionSubsanacion) {
-        this.observacionSubsanacion = observacionSubsanacion;
-    }
-    
-    public String getObservacion() {
-        return observacion;
-    }
+	public String getFechaSubsanacion() {
+		return fechaSubsanacion;
+	}
 
-    public void setObservacion(String observacion) {
-        this.observacion = observacion;
-    }
-    
+	public void setFechaSubsanacion(String fechaSubsanacion) {
+		this.fechaSubsanacion = fechaSubsanacion;
+	}
+
+	public String getObservacionSubsanacion() {
+		return observacionSubsanacion;
+	}
+
+	public void setObservacionSubsanacion(String observacionSubsanacion) {
+		this.observacionSubsanacion = observacionSubsanacion;
+	}
+
+	public String getObservacion() {
+		return observacion;
+	}
+
+	public void setObservacion(String observacion) {
+		this.observacion = observacion;
+	}
+
 }

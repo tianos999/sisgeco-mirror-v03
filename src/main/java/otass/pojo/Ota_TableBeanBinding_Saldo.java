@@ -5,15 +5,14 @@
  */
 package otass.pojo;
 
-
 import java.io.Serializable;
-import java.math.BigDecimal;
-import javax.persistence.Entity;
-import javax.persistence.EntityResult;
-import javax.persistence.Id;
-import javax.persistence.NamedNativeQueries;
-import javax.persistence.NamedNativeQuery;
-import javax.persistence.SqlResultSetMapping;
+
+import jakarta.persistence.Entity;
+import jakarta.persistence.EntityResult;
+import jakarta.persistence.Id;
+import jakarta.persistence.NamedNativeQueries;
+import jakarta.persistence.NamedNativeQuery;
+import jakarta.persistence.SqlResultSetMapping;
 
 /**
  *
@@ -21,151 +20,151 @@ import javax.persistence.SqlResultSetMapping;
  */
 @Entity
 @NamedNativeQueries({
-    @NamedNativeQuery(name = "Ota_TableBeanBinding_Saldo.sp_ota_saldos", query = "select * from sp_ota_saldos()", resultSetMapping = "Ota_TableBeanBinding_Proyecto_getSaldo"),
-    @NamedNativeQuery(name = "Ota_TableBeanBinding_Saldo.sp_ota_saldo", query = "select * from sp_ota_saldo(?)", resultSetMapping = "Ota_TableBeanBinding_Proyecto_getSaldo")
-})
-@SqlResultSetMapping(name = "Ota_TableBeanBinding_Proyecto_getSaldo", entities = {@EntityResult(entityClass = Ota_TableBeanBinding_Saldo.class)})
+		@NamedNativeQuery(name = "Ota_TableBeanBinding_Saldo.sp_ota_saldos", query = "select * from sp_ota_saldos()", resultSetMapping = "Ota_TableBeanBinding_Proyecto_getSaldo"),
+		@NamedNativeQuery(name = "Ota_TableBeanBinding_Saldo.sp_ota_saldo", query = "select * from sp_ota_saldo(?)", resultSetMapping = "Ota_TableBeanBinding_Proyecto_getSaldo") })
+@SqlResultSetMapping(name = "Ota_TableBeanBinding_Proyecto_getSaldo", entities = {
+		@EntityResult(entityClass = Ota_TableBeanBinding_Saldo.class) })
 
 public class Ota_TableBeanBinding_Saldo implements Serializable {
 
-    @Id
-    private Long idSaldo;
-    private String idSaldoAux;
-    private Integer idTipoSaldoT;
-    private String desTipoSaldoT;
-    private Integer idTipoPersonalT;
-    private String desTipoPersonalT;
-    private Integer idTipoBienServicioT;
-    private String desTipoBienServicioT;
-    private String nombreProyectoOtass;
-    private Integer idProyectoOtassZonal;
-    private String descripcion;
-    private String totalMetaFisica;
-    private Integer idUnidadMedidaMetaFisicaT;
-    private String desUnidadMedidaMetaFisicaT;
-    private String totalMetaFinanciera;
+	@Id
+	private Long idSaldo;
+	private String idSaldoAux;
+	private Integer idTipoSaldoT;
+	private String desTipoSaldoT;
+	private Integer idTipoPersonalT;
+	private String desTipoPersonalT;
+	private Integer idTipoBienServicioT;
+	private String desTipoBienServicioT;
+	private String nombreProyectoOtass;
+	private Integer idProyectoOtassZonal;
+	private String descripcion;
+	private String totalMetaFisica;
+	private Integer idUnidadMedidaMetaFisicaT;
+	private String desUnidadMedidaMetaFisicaT;
+	private String totalMetaFinanciera;
 
-    public Ota_TableBeanBinding_Saldo() {
-    }
+	public Ota_TableBeanBinding_Saldo() {
+	}
 
-    public Long getIdSaldo() {
-        return idSaldo;
-    }
+	public Long getIdSaldo() {
+		return idSaldo;
+	}
 
-    public void setIdSaldo(Long idSaldo) {
-        this.idSaldo = idSaldo;
-    }
+	public void setIdSaldo(Long idSaldo) {
+		this.idSaldo = idSaldo;
+	}
 
-    public String getIdSaldoAux() {
-        return idSaldoAux;
-    }
+	public String getIdSaldoAux() {
+		return idSaldoAux;
+	}
 
-    public void setIdSaldoAux(String idSaldoAux) {
-        this.idSaldoAux = idSaldoAux;
-    }
+	public void setIdSaldoAux(String idSaldoAux) {
+		this.idSaldoAux = idSaldoAux;
+	}
 
-    public Integer getIdTipoSaldoT() {
-        return idTipoSaldoT;
-    }
+	public Integer getIdTipoSaldoT() {
+		return idTipoSaldoT;
+	}
 
-    public void setIdTipoSaldoT(Integer idTipoSaldoT) {
-        this.idTipoSaldoT = idTipoSaldoT;
-    }
+	public void setIdTipoSaldoT(Integer idTipoSaldoT) {
+		this.idTipoSaldoT = idTipoSaldoT;
+	}
 
-    public String getDesTipoSaldoT() {
-        return desTipoSaldoT;
-    }
+	public String getDesTipoSaldoT() {
+		return desTipoSaldoT;
+	}
 
-    public void setDesTipoSaldoT(String desTipoSaldoT) {
-        this.desTipoSaldoT = desTipoSaldoT;
-    }
+	public void setDesTipoSaldoT(String desTipoSaldoT) {
+		this.desTipoSaldoT = desTipoSaldoT;
+	}
 
-    public Integer getIdTipoPersonalT() {
-        return idTipoPersonalT;
-    }
+	public Integer getIdTipoPersonalT() {
+		return idTipoPersonalT;
+	}
 
-    public void setIdTipoPersonalT(Integer idTipoPersonalT) {
-        this.idTipoPersonalT = idTipoPersonalT;
-    }
+	public void setIdTipoPersonalT(Integer idTipoPersonalT) {
+		this.idTipoPersonalT = idTipoPersonalT;
+	}
 
-    public String getDesTipoPersonalT() {
-        return desTipoPersonalT;
-    }
+	public String getDesTipoPersonalT() {
+		return desTipoPersonalT;
+	}
 
-    public void setDesTipoPersonalT(String desTipoPersonalT) {
-        this.desTipoPersonalT = desTipoPersonalT;
-    }
+	public void setDesTipoPersonalT(String desTipoPersonalT) {
+		this.desTipoPersonalT = desTipoPersonalT;
+	}
 
-    public Integer getIdTipoBienServicioT() {
-        return idTipoBienServicioT;
-    }
+	public Integer getIdTipoBienServicioT() {
+		return idTipoBienServicioT;
+	}
 
-    public void setIdTipoBienServicioT(Integer idTipoBienServicioT) {
-        this.idTipoBienServicioT = idTipoBienServicioT;
-    }
+	public void setIdTipoBienServicioT(Integer idTipoBienServicioT) {
+		this.idTipoBienServicioT = idTipoBienServicioT;
+	}
 
-    public String getDesTipoBienServicioT() {
-        return desTipoBienServicioT;
-    }
+	public String getDesTipoBienServicioT() {
+		return desTipoBienServicioT;
+	}
 
-    public void setDesTipoBienServicioT(String desTipoBienServicioT) {
-        this.desTipoBienServicioT = desTipoBienServicioT;
-    }   
+	public void setDesTipoBienServicioT(String desTipoBienServicioT) {
+		this.desTipoBienServicioT = desTipoBienServicioT;
+	}
 
-    public String getNombreProyectoOtass() {
-        return nombreProyectoOtass;
-    }
+	public String getNombreProyectoOtass() {
+		return nombreProyectoOtass;
+	}
 
-    public void setNombreProyectoOtass(String nombreProyectoOtass) {
-        this.nombreProyectoOtass = nombreProyectoOtass;
-    }
-    
-    public Integer getIdProyectoOtassZonal() {
-        return idProyectoOtassZonal;
-    }
+	public void setNombreProyectoOtass(String nombreProyectoOtass) {
+		this.nombreProyectoOtass = nombreProyectoOtass;
+	}
 
-    public void setIdProyectoOtassZonal(Integer idProyectoOtassZonal) {
-        this.idProyectoOtassZonal = idProyectoOtassZonal;
-    }
-    
-    public String getDescripcion() {
-        return descripcion;
-    }
+	public Integer getIdProyectoOtassZonal() {
+		return idProyectoOtassZonal;
+	}
 
-    public void seDescripcion(String descripcion) {
-        this.descripcion = descripcion;
-    }
+	public void setIdProyectoOtassZonal(Integer idProyectoOtassZonal) {
+		this.idProyectoOtassZonal = idProyectoOtassZonal;
+	}
 
-    public String getTotalMetaFisica() {
-        return totalMetaFisica;
-    }
+	public String getDescripcion() {
+		return descripcion;
+	}
 
-    public void setTotalMetaFisica(String totalMetaFisica) {
-        this.totalMetaFisica = totalMetaFisica;
-    }
+	public void seDescripcion(String descripcion) {
+		this.descripcion = descripcion;
+	}
 
-    public Integer getIdUnidadMedidaMetaFisicaT() {
-        return idUnidadMedidaMetaFisicaT;
-    }
+	public String getTotalMetaFisica() {
+		return totalMetaFisica;
+	}
 
-    public void setIdUnidadMedidaMetaFisicaT(Integer idUnidadMedidaMetaFisicaT) {
-        this.idUnidadMedidaMetaFisicaT = idUnidadMedidaMetaFisicaT;
-    }
+	public void setTotalMetaFisica(String totalMetaFisica) {
+		this.totalMetaFisica = totalMetaFisica;
+	}
 
-    public String getDesUnidadMedidaMetaFisicaT() {
-        return desUnidadMedidaMetaFisicaT;
-    }
+	public Integer getIdUnidadMedidaMetaFisicaT() {
+		return idUnidadMedidaMetaFisicaT;
+	}
 
-    public void setDesUnidadMedidaMetaFisicaT(String desUnidadMedidaMetaFisicaT) {
-        this.desUnidadMedidaMetaFisicaT = desUnidadMedidaMetaFisicaT;
-    }
-    
-    public String getTotalMetaFinanciera() {
-        return totalMetaFinanciera;
-    }
+	public void setIdUnidadMedidaMetaFisicaT(Integer idUnidadMedidaMetaFisicaT) {
+		this.idUnidadMedidaMetaFisicaT = idUnidadMedidaMetaFisicaT;
+	}
 
-    public void setTotalMetaFinanciera(String totalMetaFinanciera) {
-        this.totalMetaFinanciera = totalMetaFinanciera;
-    }
+	public String getDesUnidadMedidaMetaFisicaT() {
+		return desUnidadMedidaMetaFisicaT;
+	}
+
+	public void setDesUnidadMedidaMetaFisicaT(String desUnidadMedidaMetaFisicaT) {
+		this.desUnidadMedidaMetaFisicaT = desUnidadMedidaMetaFisicaT;
+	}
+
+	public String getTotalMetaFinanciera() {
+		return totalMetaFinanciera;
+	}
+
+	public void setTotalMetaFinanciera(String totalMetaFinanciera) {
+		this.totalMetaFinanciera = totalMetaFinanciera;
+	}
 
 }

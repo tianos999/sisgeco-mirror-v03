@@ -5,90 +5,89 @@
 package pojo;
 
 import java.io.Serializable;
-import javax.persistence.Entity;
-import javax.persistence.EntityResult;
-import javax.persistence.Id;
-import javax.persistence.NamedNativeQuery;
-import javax.persistence.SqlResultSetMapping;
+
+import jakarta.persistence.Entity;
+import jakarta.persistence.EntityResult;
+import jakarta.persistence.Id;
+import jakarta.persistence.NamedNativeQuery;
+import jakarta.persistence.SqlResultSetMapping;
 
 /**
  *
  * @author pablojesus
  */
 @Entity
-@NamedNativeQuery(name = "TableBeanBinding_App_Gotita_Recibos.sp_app_gotita_recibos",
-query = "select * from sp_app_gotita_recibos(?);",
-resultSetMapping = "mapping_TableBeanBinding_App_Gotita_Recibos")
-@SqlResultSetMapping(name = "mapping_TableBeanBinding_App_Gotita_Recibos", entities = {@EntityResult(entityClass = TableBeanBinding_App_Gotita_Recibos.class)})
+@NamedNativeQuery(name = "TableBeanBinding_App_Gotita_Recibos.sp_app_gotita_recibos", query = "select * from sp_app_gotita_recibos(?);", resultSetMapping = "mapping_TableBeanBinding_App_Gotita_Recibos")
+@SqlResultSetMapping(name = "mapping_TableBeanBinding_App_Gotita_Recibos", entities = {
+		@EntityResult(entityClass = TableBeanBinding_App_Gotita_Recibos.class) })
 public class TableBeanBinding_App_Gotita_Recibos implements Serializable {
-   
-    @Id
-    private String nroinscripcion;
-    private String serie;
-    private String nrodocumento;
-    private String mes;
-    private String anio;
-    private String nrofacturacion;
-    private String total; 
-    
-    public TableBeanBinding_App_Gotita_Recibos() { 
-    }
 
-    public String getNroinscripcion() {
-        return nroinscripcion;
-    }
+	@Id
+	private String nroinscripcion;
+	private String serie;
+	private String nrodocumento;
+	private String mes;
+	private String anio;
+	private String nrofacturacion;
+	private String total;
 
-    public void setNroinscripcion(String nroinscripcion) {
-        this.nroinscripcion = nroinscripcion;
-    }
+	public TableBeanBinding_App_Gotita_Recibos() {
+	}
 
-    public String getSerie() {
-        return serie;
-    }
+	public String getNroinscripcion() {
+		return nroinscripcion;
+	}
 
-    public void setSerie(String serie) {
-        this.serie = serie;
-    }
+	public void setNroinscripcion(String nroinscripcion) {
+		this.nroinscripcion = nroinscripcion;
+	}
 
-    public String getNrodocumento() {
-        return nrodocumento;
-    }
+	public String getSerie() {
+		return serie;
+	}
 
-    public void setNrodocumento(String nrodocumento) {
-        this.nrodocumento = nrodocumento;
-    }
+	public void setSerie(String serie) {
+		this.serie = serie;
+	}
 
-    public String getMes() {
-        return mes;
-    }
+	public String getNrodocumento() {
+		return nrodocumento;
+	}
 
-    public void setMes(String mes) {
-        this.mes = mes;
-    }
+	public void setNrodocumento(String nrodocumento) {
+		this.nrodocumento = nrodocumento;
+	}
 
-    public String getAnio() {
-        return anio;
-    }
+	public String getMes() {
+		return mes;
+	}
 
-    public void setAnio(String anio) {
-        this.anio = anio;
-    }
+	public void setMes(String mes) {
+		this.mes = mes;
+	}
 
-    public String getNrofacturacion() {
-        return nrofacturacion;
-    }
+	public String getAnio() {
+		return anio;
+	}
 
-    public void setNrofacturacion(String nrofacturacion) {
-        this.nrofacturacion = nrofacturacion;
-    }
+	public void setAnio(String anio) {
+		this.anio = anio;
+	}
 
-    public String getTotal() {
-        return total;
-    }
+	public String getNrofacturacion() {
+		return nrofacturacion;
+	}
 
-    public void setTotal(String total) {
-        this.total = total;
-    }
+	public void setNrofacturacion(String nrofacturacion) {
+		this.nrofacturacion = nrofacturacion;
+	}
 
-    
+	public String getTotal() {
+		return total;
+	}
+
+	public void setTotal(String total) {
+		this.total = total;
+	}
+
 }

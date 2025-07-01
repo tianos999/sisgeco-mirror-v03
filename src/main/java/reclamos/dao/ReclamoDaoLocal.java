@@ -4,11 +4,19 @@
  */
 package reclamos.dao;
 
+import java.math.BigInteger;
+import java.text.ParseException;
+import java.util.List;
+
+import org.hibernate.HibernateException;
+import org.hibernate.Session;
+
+import comercial.dao.entity.TbReclamoFacadeLocal;
 import comercial.entity.TbQueja;
 import comercial.entity.TbQuejaPruebas;
-import comercial.dao.entity.TbReclamoFacadeLocal;
 import comercial.entity.TbQuejaSolicitante;
 import comercial.entity.TbReclamo;
+import comercial.entity.TbReclamoActaExtrajudicial;
 import comercial.entity.TbReclamoDetalleRecibos;
 import comercial.entity.TbReclamoInspeccionExterna;
 import comercial.entity.TbReclamoInspeccionInterna;
@@ -18,19 +26,11 @@ import comercial.entity.TbReclamoMedidorPc;
 import comercial.entity.TbReclamoMesesReclamados;
 import comercial.entity.TbReclamoPruebas;
 import comercial.entity.TbReclamoSolicitante;
-import comercial.entity.TbReclamoActaExtrajudicial;
 import comercial.entity.TbRecursoApelacion;
 import comercial.entity.TbSeguimientoReclamos;
-import comercial.entity.TbSeguimientoRecursoApelacion;
-import comercial.entity.TbSeguimientoRecursoReconsideracion;
 import comercial.entity.TbSolicitudAplicacion;
 import comercial.entity.TbSolicitudAplicacionMesesRefacturar;
 import comercial.helper.Parametro;
-import java.math.BigInteger;
-import java.text.ParseException;
-import java.util.List;
-import org.hibernate.HibernateException;
-import org.hibernate.Session;
 import pojo.TableBeanBinding_Recurso_Apelacion;
 import pojo.ca_TableBeanBinding_ReclamosPendientes;
 
@@ -40,42 +40,64 @@ import pojo.ca_TableBeanBinding_ReclamosPendientes;
  */
 public interface ReclamoDaoLocal {
 
-    public void registrarReclamo(Session s, TbReclamo tbReclamo, TbReclamoSolicitante tbReclamoSolicitante, List<TbReclamoDetalleRecibos> listaTbReclamoDetalleRecibos, TbReclamoMedidorPc tbReclamoMedidorPc, List<TbReclamoPruebas> listaReclamoPruebases, List<TbReclamoMesesReclamados> listaMesesReclamados, TbReclamoInspeccionExterna TbReclamoInspeccionExterna, TbReclamoInspeccionPersona TbReclamoInspeccionPersona, TbReclamoInspeccionInterna tbReclamoInspeccionInterna) throws Exception;
+	public void registrarReclamo(Session s, TbReclamo tbReclamo, TbReclamoSolicitante tbReclamoSolicitante,
+			List<TbReclamoDetalleRecibos> listaTbReclamoDetalleRecibos, TbReclamoMedidorPc tbReclamoMedidorPc,
+			List<TbReclamoPruebas> listaReclamoPruebases, List<TbReclamoMesesReclamados> listaMesesReclamados,
+			TbReclamoInspeccionExterna TbReclamoInspeccionExterna,
+			TbReclamoInspeccionPersona TbReclamoInspeccionPersona,
+			TbReclamoInspeccionInterna tbReclamoInspeccionInterna) throws Exception;
 
-    public void derivarReclamo(Session s, TbSeguimientoReclamos tbSeguimientoReclamos) throws HibernateException;
+	public void derivarReclamo(Session s, TbSeguimientoReclamos tbSeguimientoReclamos) throws HibernateException;
 
-    public int buscarIdAreaActualReclamo(Session s, long numReclamo);
-    /* En TbReclamoFacade.java
-    public TbSeguimientoReclamos buscarUltimoSeguimientoReclamo(Session s, long numReclamo);
-    
-    public TbSeguimientoRecursoReconsideracion buscarUltimoSeguimientoRecursoReconsideracion(Session s, long numRecursoReconsideracion);
-    
-    public TbSeguimientoRecursoApelacion buscarUltimoSeguimientoRecursoApelacion(Session s, long numRecursoApelacion);
-    */
-    public TbReclamoInspeccionInterna buscarTbReclamoInspeccionInterna(Session s, Integer tipoBusqueda, Long numDocumento) throws Exception;
+	public int buscarIdAreaActualReclamo(Session s, long numReclamo);
 
-    public TbReclamoInspeccionExterna buscarTbReclamoInspeccionExterna(Session s, Integer tipoBusqueda, Long numDocumento) throws Exception;
+	/*
+	 * En TbReclamoFacade.java public TbSeguimientoReclamos
+	 * buscarUltimoSeguimientoReclamo(Session s, long numReclamo);
+	 * 
+	 * public TbSeguimientoRecursoReconsideracion
+	 * buscarUltimoSeguimientoRecursoReconsideracion(Session s, long
+	 * numRecursoReconsideracion);
+	 * 
+	 * public TbSeguimientoRecursoApelacion
+	 * buscarUltimoSeguimientoRecursoApelacion(Session s, long numRecursoApelacion);
+	 */
+	public TbReclamoInspeccionInterna buscarTbReclamoInspeccionInterna(Session s, Integer tipoBusqueda,
+			Long numDocumento) throws Exception;
 
-    public TbReclamoInspeccionPersona buscarTbReclamoInspeccionPersona(Session s, Long idInspeccionPersona) throws Exception;
+	public TbReclamoInspeccionExterna buscarTbReclamoInspeccionExterna(Session s, Integer tipoBusqueda,
+			Long numDocumento) throws Exception;
 
-    public List<TbReclamoInspeccionInternaInstalaciones> buscarInspeccionInternaInstalaciones(Session s, Long idCorrReclamoInspeccionInterna) throws Exception;
+	public TbReclamoInspeccionPersona buscarTbReclamoInspeccionPersona(Session s, Long idInspeccionPersona)
+			throws Exception;
 
-    public void guardarInspeccionInternaExterna(Session s, TbReclamoInspeccionInterna trii, TbReclamoInspeccionPersona tripi, TbReclamoInspeccionExterna trie, List<TbReclamoInspeccionInternaInstalaciones> instalaciones);
+	public List<TbReclamoInspeccionInternaInstalaciones> buscarInspeccionInternaInstalaciones(Session s,
+			Long idCorrReclamoInspeccionInterna) throws Exception;
 
-    public BigInteger obtenerCorrelativoNotificacionInspeccion(Session s);
+	public void guardarInspeccionInternaExterna(Session s, TbReclamoInspeccionInterna trii,
+			TbReclamoInspeccionPersona tripi, TbReclamoInspeccionExterna trie,
+			List<TbReclamoInspeccionInternaInstalaciones> instalaciones);
 
-    public BigInteger obtenerCorrelativoNotificacionAudiencia(Session s);
+	public BigInteger obtenerCorrelativoNotificacionInspeccion(Session s);
 
-    public List<ca_TableBeanBinding_ReclamosPendientes> obtenerReclamosPendientes(Session s, long numDoc, Parametro tipoDocReclamo, String idArea,int idProvincia, int idDistrito, String fechaInicial, String fechaFinal, Integer estadoProblema)throws ParseException;
+	public BigInteger obtenerCorrelativoNotificacionAudiencia(Session s);
 
-    public Long guardarSolicitudAplicacion(Session s, TbRecursoApelacion ra , TbSolicitudAplicacion tsa, List<TbSolicitudAplicacionMesesRefacturar> list)throws Exception;
-    
-    public TbSolicitudAplicacion buscarSolicitudAplicacionPorNumRecursoApelacion(Session s, Long numRecursoApelacion) ;
-    
-    public TableBeanBinding_Recurso_Apelacion buscarTableBeanBindingRecursoApelacion(Session s, long numApelacion)throws Exception;
-    
-    public Long registrarActaExtrajudicial(Session s, TbReclamoActaExtrajudicial tbReclamoActaExtrajudicial, TbReclamoFacadeLocal tbReclamoFacadeLocal)throws Exception;    
+	public List<ca_TableBeanBinding_ReclamosPendientes> obtenerReclamosPendientes(Session s, long numDoc,
+			Parametro tipoDocReclamo, String idArea, int idProvincia, int idDistrito, String fechaInicial,
+			String fechaFinal, Integer estadoProblema) throws ParseException;
 
-    public Boolean registrarQueja(Session s, TbQueja tbQueja,TbQuejaSolicitante tbQuejaSolicitante,List<TbQuejaPruebas> listaQuejaPruebas) throws Exception;
+	public Long guardarSolicitudAplicacion(Session s, TbRecursoApelacion ra, TbSolicitudAplicacion tsa,
+			List<TbSolicitudAplicacionMesesRefacturar> list) throws Exception;
+
+	public TbSolicitudAplicacion buscarSolicitudAplicacionPorNumRecursoApelacion(Session s, Long numRecursoApelacion);
+
+	public TableBeanBinding_Recurso_Apelacion buscarTableBeanBindingRecursoApelacion(Session s, long numApelacion)
+			throws Exception;
+
+	public Long registrarActaExtrajudicial(Session s, TbReclamoActaExtrajudicial tbReclamoActaExtrajudicial,
+			TbReclamoFacadeLocal tbReclamoFacadeLocal) throws Exception;
+
+	public Boolean registrarQueja(Session s, TbQueja tbQueja, TbQuejaSolicitante tbQuejaSolicitante,
+			List<TbQuejaPruebas> listaQuejaPruebas) throws Exception;
 
 }

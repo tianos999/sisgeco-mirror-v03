@@ -12,74 +12,78 @@ import java.math.BigDecimal;
  */
 public class ConvenioCuota {
 
-    private BigDecimal cuotaInicial;
-    private BigDecimal montoPlazo;
-    private BigDecimal cuotaMensual;
-    private int cantidadCuotas;
-    private long idCorrConvenios;
-    private BigDecimal tasaInteresContrato;
-    public ConvenioCuota() {
-    }
+	private BigDecimal cuotaInicial;
+	private BigDecimal montoPlazo;
+	private BigDecimal cuotaMensual;
+	private int cantidadCuotas;
+	private long idCorrConvenios;
+	private BigDecimal tasaInteresContrato;
 
-    public ConvenioCuota(long idCorrConvenios, BigDecimal cuotaInicial, BigDecimal cuotaMensual, BigDecimal montoPlazo, int cantidadCuotas, BigDecimal tasaInteresContrato) {
-        this.idCorrConvenios = idCorrConvenios;
-        this.cuotaInicial = cuotaInicial;
-        this.cuotaMensual = cuotaMensual;
-        this.montoPlazo = montoPlazo;
-        this.cantidadCuotas = cantidadCuotas;
-        this.tasaInteresContrato = tasaInteresContrato;
-    }
+	public ConvenioCuota() {
+	}
 
-    public int getCantidadCuotas() {
-        return cantidadCuotas;
-    }
+	public ConvenioCuota(long idCorrConvenios, BigDecimal cuotaInicial, BigDecimal cuotaMensual, BigDecimal montoPlazo,
+			int cantidadCuotas, BigDecimal tasaInteresContrato) {
+		this.idCorrConvenios = idCorrConvenios;
+		this.cuotaInicial = cuotaInicial;
+		this.cuotaMensual = cuotaMensual;
+		this.montoPlazo = montoPlazo;
+		this.cantidadCuotas = cantidadCuotas;
+		this.tasaInteresContrato = tasaInteresContrato;
+	}
 
-    public BigDecimal getCuotaInicial() {
-        return cuotaInicial;
-    }
+	public int getCantidadCuotas() {
+		return cantidadCuotas;
+	}
 
-    public BigDecimal getCuotaMensual() {
-        return cuotaMensual;
-    }
+	public BigDecimal getCuotaInicial() {
+		return cuotaInicial;
+	}
 
-    public long getIdCorrConvenios() {
-        return idCorrConvenios;
-    }
+	public BigDecimal getCuotaMensual() {
+		return cuotaMensual;
+	}
 
-    public BigDecimal getMontoPlazo() {
-        return montoPlazo;
-    }
+	public long getIdCorrConvenios() {
+		return idCorrConvenios;
+	}
 
-    public void setCantidadCuotas(int cantidadCuotas) {
-        this.cantidadCuotas = cantidadCuotas;
-    }
+	public BigDecimal getMontoPlazo() {
+		return montoPlazo;
+	}
 
-    public void setCuotaInicial(BigDecimal cuotaInicial) {
-        this.cuotaInicial = cuotaInicial;
-    }
+	public void setCantidadCuotas(int cantidadCuotas) {
+		this.cantidadCuotas = cantidadCuotas;
+	}
 
-    public void setCuotaMensual(BigDecimal cuotaMensual) {
-        this.cuotaMensual = cuotaMensual;
-    }
+	public void setCuotaInicial(BigDecimal cuotaInicial) {
+		this.cuotaInicial = cuotaInicial;
+	}
 
-    public void setIdCorrConvenios(long idCorrConvenios) {
-        this.idCorrConvenios = idCorrConvenios;
-    }
+	public void setCuotaMensual(BigDecimal cuotaMensual) {
+		this.cuotaMensual = cuotaMensual;
+	}
 
-    public void setMontoPlazo(BigDecimal montoPlazo) {
-        this.montoPlazo = montoPlazo;
-    }
+	public void setIdCorrConvenios(long idCorrConvenios) {
+		this.idCorrConvenios = idCorrConvenios;
+	}
 
-    public BigDecimal getTasaInteresContrato() {
-        return tasaInteresContrato;
-    }
+	public void setMontoPlazo(BigDecimal montoPlazo) {
+		this.montoPlazo = montoPlazo;
+	}
 
-    public void setTasaInteresContrato(BigDecimal tasaInteresContrato) {
-        this.tasaInteresContrato = tasaInteresContrato;
-    }
+	public BigDecimal getTasaInteresContrato() {
+		return tasaInteresContrato;
+	}
 
-    @Override
-    public String toString() {
-        return "ConvenioCuota{" + "cuotaInicial=" + cuotaInicial + ", montoPlazo=" + montoPlazo + ", cuotaMensual=" + cuotaMensual + ", cantidadCuotas=" + cantidadCuotas + ", idCorrConvenios=" + idCorrConvenios + ", tasaInteresContrato=" + tasaInteresContrato + '}';
-    }    
+	public void setTasaInteresContrato(BigDecimal tasaInteresContrato) {
+		this.tasaInteresContrato = tasaInteresContrato;
+	}
+
+	@Override
+	public String toString() {
+		return "ConvenioCuota{" + "cuotaInicial=" + cuotaInicial + ", montoPlazo=" + montoPlazo + ", cuotaMensual="
+				+ cuotaMensual + ", cantidadCuotas=" + cantidadCuotas + ", idCorrConvenios=" + idCorrConvenios
+				+ ", tasaInteresContrato=" + tasaInteresContrato + '}';
+	}
 }

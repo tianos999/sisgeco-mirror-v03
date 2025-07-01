@@ -6,168 +6,168 @@
 
 package pojo;
 
+import java.io.Serializable;
+import java.math.BigDecimal;
+import java.util.Date;
+
 import comercial.entity.TbConvenio;
 import comercial.entity.TbCuentaCorriente;
 import comercial.entity.TbNota;
 import comercial.entity.TbNotaCobranza;
 import comercial.entity.TbReciboColateral;
 import comercial.entity.TbReciboFacturacion;
-import java.io.Serializable;
-import java.math.BigDecimal;
-import java.util.Date;
 
 /**
  *
  * @author USUARIO
  */
-public class CuentaCorrienteDetalle implements Serializable{
-    
-    private Long idCorrTbCuentaCorrienteDetalle;
-    private Date fecha;
-    private Date hora;
-    private long idCorrConceptoCuentaCorriente;
-    private BigDecimal montoCargo;
-    private BigDecimal montoAbono;
-    private BigDecimal montoSaldo;
-    private Integer numCuota;
-    private TbReciboFacturacion tbReciboFacturacion;
-    private TbReciboColateral tbReciboColateral;
-    private TbNota tbNota;    
-    private TbNotaCobranza tbNotaCobranza;    
-    private TbCuentaCorriente tbCuentaCorriente;    
-    private TbConvenio tbConvenio;
-    private Long idCorrTicket;
-    //private Collection<TbPagoDoble> tbPagoDobleCollection;    
+public class CuentaCorrienteDetalle implements Serializable {
 
-    public CuentaCorrienteDetalle() {
-    }
+	private Long idCorrTbCuentaCorrienteDetalle;
+	private Date fecha;
+	private Date hora;
+	private long idCorrConceptoCuentaCorriente;
+	private BigDecimal montoCargo;
+	private BigDecimal montoAbono;
+	private BigDecimal montoSaldo;
+	private Integer numCuota;
+	private TbReciboFacturacion tbReciboFacturacion;
+	private TbReciboColateral tbReciboColateral;
+	private TbNota tbNota;
+	private TbNotaCobranza tbNotaCobranza;
+	private TbCuentaCorriente tbCuentaCorriente;
+	private TbConvenio tbConvenio;
+	private Long idCorrTicket;
+	// private Collection<TbPagoDoble> tbPagoDobleCollection;
 
-    public Long getIdCorrTbCuentaCorrienteDetalle() {
-        return idCorrTbCuentaCorrienteDetalle;
-    }
+	public CuentaCorrienteDetalle() {
+	}
 
-    public void setIdCorrTbCuentaCorrienteDetalle(Long idCorrTbCuentaCorrienteDetalle) {
-        this.idCorrTbCuentaCorrienteDetalle = idCorrTbCuentaCorrienteDetalle;
-    }
-    
-    public Date getFecha() {
-        return fecha;
-    }
-    
-    public void setFecha(Date fecha) {
-        this.fecha = fecha;
-    }
+	public Long getIdCorrTbCuentaCorrienteDetalle() {
+		return idCorrTbCuentaCorrienteDetalle;
+	}
 
-    public Date getHora() {
-        return hora;
-    }
+	public void setIdCorrTbCuentaCorrienteDetalle(Long idCorrTbCuentaCorrienteDetalle) {
+		this.idCorrTbCuentaCorrienteDetalle = idCorrTbCuentaCorrienteDetalle;
+	}
 
-    public void setHora(Date hora) {
-        this.hora = hora;
-    }
-    
-    public long getIdCorrConceptoCuentaCorriente() {
-        return idCorrConceptoCuentaCorriente;
-    }
+	public Date getFecha() {
+		return fecha;
+	}
 
-    public void setIdCorrConceptoCuentaCorriente(long idCorrConceptoCuentaCorriente) {
-        this.idCorrConceptoCuentaCorriente = idCorrConceptoCuentaCorriente;
-    }
+	public void setFecha(Date fecha) {
+		this.fecha = fecha;
+	}
 
-    public BigDecimal getMontoCargo() {
-        return montoCargo;
-    }
+	public Date getHora() {
+		return hora;
+	}
 
-    public void setMontoCargo(BigDecimal montoCargo) {
-        this.montoCargo = montoCargo;
-    }
+	public void setHora(Date hora) {
+		this.hora = hora;
+	}
 
-    public BigDecimal getMontoAbono() {
-        return montoAbono;
-    }
+	public long getIdCorrConceptoCuentaCorriente() {
+		return idCorrConceptoCuentaCorriente;
+	}
 
-    public void setMontoAbono(BigDecimal montoAbono) {
-        this.montoAbono = montoAbono;
-    }
+	public void setIdCorrConceptoCuentaCorriente(long idCorrConceptoCuentaCorriente) {
+		this.idCorrConceptoCuentaCorriente = idCorrConceptoCuentaCorriente;
+	}
 
-    public BigDecimal getMontoSaldo() {
-        return montoSaldo;
-    }
+	public BigDecimal getMontoCargo() {
+		return montoCargo;
+	}
 
-    public void setMontoSaldo(BigDecimal montoSaldo) {
-        this.montoSaldo = montoSaldo;
-    }
+	public void setMontoCargo(BigDecimal montoCargo) {
+		this.montoCargo = montoCargo;
+	}
 
-    public Integer getNumCuota() {
-        return numCuota;
-    }
+	public BigDecimal getMontoAbono() {
+		return montoAbono;
+	}
 
-    public void setNumCuota(Integer numCuota) {
-        this.numCuota = numCuota;
-    }
-    
-    public TbReciboFacturacion getTbReciboFacturacion() {
-        return tbReciboFacturacion;
-    }
+	public void setMontoAbono(BigDecimal montoAbono) {
+		this.montoAbono = montoAbono;
+	}
 
-    public void setTbReciboFacturacion(TbReciboFacturacion tbReciboFacturacion) {
-        this.tbReciboFacturacion = tbReciboFacturacion;
-    }
-    
-    public TbReciboColateral getTbReciboColateral() {
-        return tbReciboColateral;
-    }
+	public BigDecimal getMontoSaldo() {
+		return montoSaldo;
+	}
 
-    public void setTbReciboColateral(TbReciboColateral tbReciboColateral) {
-        this.tbReciboColateral = tbReciboColateral;
-    }
+	public void setMontoSaldo(BigDecimal montoSaldo) {
+		this.montoSaldo = montoSaldo;
+	}
 
-    public TbNota getTbNota() {
-        return tbNota;
-    }
+	public Integer getNumCuota() {
+		return numCuota;
+	}
 
-    public void setTbNota(TbNota tbNota) {
-        this.tbNota = tbNota;
-    }
+	public void setNumCuota(Integer numCuota) {
+		this.numCuota = numCuota;
+	}
 
-    public TbNotaCobranza getTbNotaCobranza() {
-        return tbNotaCobranza;
-    }
+	public TbReciboFacturacion getTbReciboFacturacion() {
+		return tbReciboFacturacion;
+	}
 
-    public void setTbNotaCobranza(TbNotaCobranza tbNotaCobranza) {
-        this.tbNotaCobranza = tbNotaCobranza;
-    }
-    
-    public TbCuentaCorriente getTbCuentaCorriente() {
-        return tbCuentaCorriente;
-    }
+	public void setTbReciboFacturacion(TbReciboFacturacion tbReciboFacturacion) {
+		this.tbReciboFacturacion = tbReciboFacturacion;
+	}
 
-    public void setTbCuentaCorriente(TbCuentaCorriente tbCuentaCorriente) {
-        this.tbCuentaCorriente = tbCuentaCorriente;
-    }
-    
-    public TbConvenio getTbConvenio() {
-        return tbConvenio;
-    }
+	public TbReciboColateral getTbReciboColateral() {
+		return tbReciboColateral;
+	}
 
-    public void setTbConvenio(TbConvenio tbConvenio) {
-        this.tbConvenio = tbConvenio;
-    }   
-    /*
-    public Collection<TbPagoDoble> getTbPagoDobleCollection() {
-        return tbPagoDobleCollection;
-    }
+	public void setTbReciboColateral(TbReciboColateral tbReciboColateral) {
+		this.tbReciboColateral = tbReciboColateral;
+	}
 
-    public void setTbPagoDobleCollection(Collection<TbPagoDoble> tbPagoDobleCollection) {
-        this.tbPagoDobleCollection = tbPagoDobleCollection;
-    }
-    */ 
+	public TbNota getTbNota() {
+		return tbNota;
+	}
 
-    public Long getIdCorrTicket() {
-        return idCorrTicket;
-    }
+	public void setTbNota(TbNota tbNota) {
+		this.tbNota = tbNota;
+	}
 
-    public void setIdCorrTicket(Long idCorrTicket) {
-        this.idCorrTicket = idCorrTicket;
-    }
+	public TbNotaCobranza getTbNotaCobranza() {
+		return tbNotaCobranza;
+	}
+
+	public void setTbNotaCobranza(TbNotaCobranza tbNotaCobranza) {
+		this.tbNotaCobranza = tbNotaCobranza;
+	}
+
+	public TbCuentaCorriente getTbCuentaCorriente() {
+		return tbCuentaCorriente;
+	}
+
+	public void setTbCuentaCorriente(TbCuentaCorriente tbCuentaCorriente) {
+		this.tbCuentaCorriente = tbCuentaCorriente;
+	}
+
+	public TbConvenio getTbConvenio() {
+		return tbConvenio;
+	}
+
+	public void setTbConvenio(TbConvenio tbConvenio) {
+		this.tbConvenio = tbConvenio;
+	}
+	/*
+	 * public Collection<TbPagoDoble> getTbPagoDobleCollection() { return
+	 * tbPagoDobleCollection; }
+	 * 
+	 * public void setTbPagoDobleCollection(Collection<TbPagoDoble>
+	 * tbPagoDobleCollection) { this.tbPagoDobleCollection = tbPagoDobleCollection;
+	 * }
+	 */
+
+	public Long getIdCorrTicket() {
+		return idCorrTicket;
+	}
+
+	public void setIdCorrTicket(Long idCorrTicket) {
+		this.idCorrTicket = idCorrTicket;
+	}
 }

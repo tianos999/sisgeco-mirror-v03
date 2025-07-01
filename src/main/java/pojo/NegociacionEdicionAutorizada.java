@@ -5,7 +5,6 @@
  */
 package pojo;
 
-import java.util.Date;
 import to.TO_Negociacion;
 
 /**
@@ -13,122 +12,123 @@ import to.TO_Negociacion;
  * @author Roberto Carlos
  */
 public class NegociacionEdicionAutorizada {
-    
-    private Long idCorrNegociacionEdicionAutorizada;    
-    private String fechaAutorizacion;    
-    private String idUsuarioAutorizacion;    
-    private String nombreUsuarioAutorizacion;    
-    private Boolean flagEdicionResolucion;    
-    private Boolean flagEdicionActa;    
-    private Boolean flagEdicionRecibo;        
-    private String fechaEdicion;    
-    private String idUsuarioEdicion;        
-    private String nombreUsuarioEdicion;    
-    private String observacion;    
-    private TO_Negociacion toNegociacion;  
 
-    public NegociacionEdicionAutorizada() {       
-    }
-    
-    public NegociacionEdicionAutorizada(Boolean flagEdicionResolucion, Boolean flagEdicionActa, Boolean flagEdicionRecibo) {
-        this.flagEdicionResolucion = flagEdicionResolucion;
-        this.flagEdicionActa = flagEdicionActa;
-        this.flagEdicionRecibo = flagEdicionRecibo;
-    }
-    
-    public Long getIdCorrNegociacionEdicionAutorizada() {
-        return idCorrNegociacionEdicionAutorizada;
-    }
+	private Long idCorrNegociacionEdicionAutorizada;
+	private String fechaAutorizacion;
+	private String idUsuarioAutorizacion;
+	private String nombreUsuarioAutorizacion;
+	private Boolean flagEdicionResolucion;
+	private Boolean flagEdicionActa;
+	private Boolean flagEdicionRecibo;
+	private String fechaEdicion;
+	private String idUsuarioEdicion;
+	private String nombreUsuarioEdicion;
+	private String observacion;
+	private TO_Negociacion toNegociacion;
 
-    public void setIdCorrNegociacionEdicionAutorizada(Long idCorrNegociacionEdicionAutorizada) {
-        this.idCorrNegociacionEdicionAutorizada = idCorrNegociacionEdicionAutorizada;
-    }    
+	public NegociacionEdicionAutorizada() {
+	}
 
-    public String getFechaAutorizacion() {
-        return fechaAutorizacion;
-    }
+	public NegociacionEdicionAutorizada(Boolean flagEdicionResolucion, Boolean flagEdicionActa,
+			Boolean flagEdicionRecibo) {
+		this.flagEdicionResolucion = flagEdicionResolucion;
+		this.flagEdicionActa = flagEdicionActa;
+		this.flagEdicionRecibo = flagEdicionRecibo;
+	}
 
-    public void setFechaAutorizacion(String fechaAutorizacion) {
-        this.fechaAutorizacion = fechaAutorizacion;
-    }
-    
-    public String getIdUsuarioAutorizacion() {
-        return idUsuarioAutorizacion;
-    }
+	public Long getIdCorrNegociacionEdicionAutorizada() {
+		return idCorrNegociacionEdicionAutorizada;
+	}
 
-    public void setIdUsuarioAutorizacion(String idUsuarioAutorizacion) {
-        this.idUsuarioAutorizacion = idUsuarioAutorizacion;
-    }
+	public void setIdCorrNegociacionEdicionAutorizada(Long idCorrNegociacionEdicionAutorizada) {
+		this.idCorrNegociacionEdicionAutorizada = idCorrNegociacionEdicionAutorizada;
+	}
 
-    public String getNombreUsuarioAutorizacion() {
-        return nombreUsuarioAutorizacion;
-    }
+	public String getFechaAutorizacion() {
+		return fechaAutorizacion;
+	}
 
-    public void setNombreUsuarioAutorizacion(String nombreUsuarioAutorizacion) {
-        this.nombreUsuarioAutorizacion = nombreUsuarioAutorizacion;
-    }
-    
-    public Boolean getFlagEdicionResolucion() {
-        return flagEdicionResolucion;
-    }
+	public void setFechaAutorizacion(String fechaAutorizacion) {
+		this.fechaAutorizacion = fechaAutorizacion;
+	}
 
-    public void setFlagEdicionResolucion(Boolean flagEdicionResolucion) {
-        this.flagEdicionResolucion = flagEdicionResolucion;
-    }
+	public String getIdUsuarioAutorizacion() {
+		return idUsuarioAutorizacion;
+	}
 
-    public Boolean getFlagEdicionActa() {
-        return flagEdicionActa;
-    }
+	public void setIdUsuarioAutorizacion(String idUsuarioAutorizacion) {
+		this.idUsuarioAutorizacion = idUsuarioAutorizacion;
+	}
 
-    public void setFlagEdicionActa(Boolean flagEdicionActa) {
-        this.flagEdicionActa = flagEdicionActa;
-    }
+	public String getNombreUsuarioAutorizacion() {
+		return nombreUsuarioAutorizacion;
+	}
 
-    public Boolean getFlagEdicionRecibo() {
-        return flagEdicionRecibo;
-    }
+	public void setNombreUsuarioAutorizacion(String nombreUsuarioAutorizacion) {
+		this.nombreUsuarioAutorizacion = nombreUsuarioAutorizacion;
+	}
 
-    public void setFlagEdicionRecibo(Boolean flagEdicionRecibo) {
-        this.flagEdicionRecibo = flagEdicionRecibo;
-    }
+	public Boolean getFlagEdicionResolucion() {
+		return flagEdicionResolucion;
+	}
 
-    public String getFechaEdicion() {
-        return fechaEdicion;
-    }
+	public void setFlagEdicionResolucion(Boolean flagEdicionResolucion) {
+		this.flagEdicionResolucion = flagEdicionResolucion;
+	}
 
-    public void setFechaEdicion(String fechaEdicion) {
-        this.fechaEdicion = fechaEdicion;
-    }
-    
-    public String getIdUsuarioEdicion() {
-        return idUsuarioEdicion;
-    }
+	public Boolean getFlagEdicionActa() {
+		return flagEdicionActa;
+	}
 
-    public void setIdUsuarioEdicion(String idUsuarioEdicion) {
-        this.idUsuarioEdicion = idUsuarioEdicion;
-    }
+	public void setFlagEdicionActa(Boolean flagEdicionActa) {
+		this.flagEdicionActa = flagEdicionActa;
+	}
 
-    public String getNombreUsuarioEdicion() {
-        return nombreUsuarioEdicion;
-    }
+	public Boolean getFlagEdicionRecibo() {
+		return flagEdicionRecibo;
+	}
 
-    public void setNombreUsuarioEdicion(String nombreUsuarioEdicion) {
-        this.nombreUsuarioEdicion = nombreUsuarioEdicion;
-    }
-    
-    public String getObservacion() {
-        return observacion;
-    }
+	public void setFlagEdicionRecibo(Boolean flagEdicionRecibo) {
+		this.flagEdicionRecibo = flagEdicionRecibo;
+	}
 
-    public void setObservacion(String observacion) {
-        this.observacion = observacion;
-    }
+	public String getFechaEdicion() {
+		return fechaEdicion;
+	}
 
-    public TO_Negociacion getToNegociacion() {
-        return toNegociacion;
-    }
+	public void setFechaEdicion(String fechaEdicion) {
+		this.fechaEdicion = fechaEdicion;
+	}
 
-    public void setToNegociacion(TO_Negociacion toNegociacion) {
-        this.toNegociacion = toNegociacion;
-    }    
+	public String getIdUsuarioEdicion() {
+		return idUsuarioEdicion;
+	}
+
+	public void setIdUsuarioEdicion(String idUsuarioEdicion) {
+		this.idUsuarioEdicion = idUsuarioEdicion;
+	}
+
+	public String getNombreUsuarioEdicion() {
+		return nombreUsuarioEdicion;
+	}
+
+	public void setNombreUsuarioEdicion(String nombreUsuarioEdicion) {
+		this.nombreUsuarioEdicion = nombreUsuarioEdicion;
+	}
+
+	public String getObservacion() {
+		return observacion;
+	}
+
+	public void setObservacion(String observacion) {
+		this.observacion = observacion;
+	}
+
+	public TO_Negociacion getToNegociacion() {
+		return toNegociacion;
+	}
+
+	public void setToNegociacion(TO_Negociacion toNegociacion) {
+		this.toNegociacion = toNegociacion;
+	}
 }

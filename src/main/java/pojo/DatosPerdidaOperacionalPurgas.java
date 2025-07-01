@@ -6,7 +6,6 @@
 package pojo;
 
 import java.math.BigDecimal;
-import java.math.BigInteger;
 import java.util.Date;
 
 /**
@@ -14,154 +13,153 @@ import java.util.Date;
  * @author EPS GRAU
  */
 public class DatosPerdidaOperacionalPurgas {
-    
-    private Integer idProvincia;
-    private Integer idDistrito;
-    private Integer periodo;
-    private Date fecha;
-    private String direccion;
-    private Integer tipoTrabajo;
-    private BigDecimal latitud;
-    private BigDecimal longitud;
-    private double diametroOrificio;
-    private double presion;
-    private String horaInicio;
-    private String horaFin;
-    private double tiempoPurga;
-    private double caudal;
-    private double volumen;
-    private String observacion;
 
-    public DatosPerdidaOperacionalPurgas() {
-    }
+	private Integer idProvincia;
+	private Integer idDistrito;
+	private Integer periodo;
+	private Date fecha;
+	private String direccion;
+	private Integer tipoTrabajo;
+	private BigDecimal latitud;
+	private BigDecimal longitud;
+	private double diametroOrificio;
+	private double presion;
+	private String horaInicio;
+	private String horaFin;
+	private double tiempoPurga;
+	private double caudal;
+	private double volumen;
+	private String observacion;
 
-    public Integer getIdProvincia() {
-        return idProvincia;
-    }
+	public DatosPerdidaOperacionalPurgas() {
+	}
 
-    public void setIdProvincia(Integer idProvincia) {
-        this.idProvincia = idProvincia;
-    }
+	public Integer getIdProvincia() {
+		return idProvincia;
+	}
 
-    public Integer getIdDistrito() {
-        return idDistrito;
-    }
+	public void setIdProvincia(Integer idProvincia) {
+		this.idProvincia = idProvincia;
+	}
 
-    public void setIdDistrito(Integer idDistrito) {
-        this.idDistrito = idDistrito;
-    }
+	public Integer getIdDistrito() {
+		return idDistrito;
+	}
 
-    public Integer getPeriodo() {
-        return periodo;
-    }
+	public void setIdDistrito(Integer idDistrito) {
+		this.idDistrito = idDistrito;
+	}
 
-    public void setPeriodo(Integer periodo) {
-        this.periodo = periodo;
-    }
+	public Integer getPeriodo() {
+		return periodo;
+	}
 
-    public Date getFecha() {
-        return fecha;
-    }
+	public void setPeriodo(Integer periodo) {
+		this.periodo = periodo;
+	}
 
-    public void setFecha(Date fecha) {
-        this.fecha = fecha;
-    }
+	public Date getFecha() {
+		return fecha;
+	}
 
-    public String getDireccion() {
-        return direccion;
-    }
+	public void setFecha(Date fecha) {
+		this.fecha = fecha;
+	}
 
-    public void setDireccion(String direccion) {
-        this.direccion = direccion;
-    }
+	public String getDireccion() {
+		return direccion;
+	}
 
-    public Integer getTipoTrabajo() {
-        return tipoTrabajo;
-    }
+	public void setDireccion(String direccion) {
+		this.direccion = direccion;
+	}
 
-    public void setTipoTrabajo(Integer tipoTrabajo) {
-        this.tipoTrabajo = tipoTrabajo;
-    }
+	public Integer getTipoTrabajo() {
+		return tipoTrabajo;
+	}
 
-    public BigDecimal getLatitud() {
-        return latitud;
-    }
+	public void setTipoTrabajo(Integer tipoTrabajo) {
+		this.tipoTrabajo = tipoTrabajo;
+	}
 
-    public void setLatitud(BigDecimal latitud) {
-        this.latitud = latitud;
-    }
+	public BigDecimal getLatitud() {
+		return latitud;
+	}
 
-    public BigDecimal getLongitud() {
-        return longitud;
-    }
+	public void setLatitud(BigDecimal latitud) {
+		this.latitud = latitud;
+	}
 
-    public void setLongitud(BigDecimal longitud) {
-        this.longitud = longitud;
-    }
+	public BigDecimal getLongitud() {
+		return longitud;
+	}
 
-    public double getDiametroOrificio() {
-        return diametroOrificio;
-    }
+	public void setLongitud(BigDecimal longitud) {
+		this.longitud = longitud;
+	}
 
-    public void setDiametroOrificio(double diametroOrificio) {
-        this.diametroOrificio = diametroOrificio;
-    }
+	public double getDiametroOrificio() {
+		return diametroOrificio;
+	}
 
-    public double getPresion() {
-        return presion;
-    }
+	public void setDiametroOrificio(double diametroOrificio) {
+		this.diametroOrificio = diametroOrificio;
+	}
 
-    public void setPresion(double presion) {
-        this.presion = presion;
-    }
+	public double getPresion() {
+		return presion;
+	}
 
-    public String getHoraInicio() {
-        return horaInicio;
-    }
+	public void setPresion(double presion) {
+		this.presion = presion;
+	}
 
-    public void setHoraInicio(String horaInicio) {
-        this.horaInicio = horaInicio;
-    }
+	public String getHoraInicio() {
+		return horaInicio;
+	}
 
-    public String getHoraFin() {
-        return horaFin;
-    }
+	public void setHoraInicio(String horaInicio) {
+		this.horaInicio = horaInicio;
+	}
 
-    public void setHoraFin(String horaFin) {
-        this.horaFin = horaFin;
-    }
+	public String getHoraFin() {
+		return horaFin;
+	}
 
-    public double getTiempoPurga() {
-        return tiempoPurga;
-    }
+	public void setHoraFin(String horaFin) {
+		this.horaFin = horaFin;
+	}
 
-    public void setTiempoPurga(double tiempoPurga) {
-        this.tiempoPurga = tiempoPurga;
-    }
+	public double getTiempoPurga() {
+		return tiempoPurga;
+	}
 
-    public double getCaudal() {
-        return caudal;
-    }
+	public void setTiempoPurga(double tiempoPurga) {
+		this.tiempoPurga = tiempoPurga;
+	}
 
-    public void setCaudal(double caudal) {
-        this.caudal = caudal;
-    }
+	public double getCaudal() {
+		return caudal;
+	}
 
-    public double getVolumen() {
-        return volumen;
-    }
+	public void setCaudal(double caudal) {
+		this.caudal = caudal;
+	}
 
-    public void setVolumen(double volumen) {
-        this.volumen = volumen;
-    }
+	public double getVolumen() {
+		return volumen;
+	}
 
-    public String getObservacion() {
-        return observacion;
-    }
+	public void setVolumen(double volumen) {
+		this.volumen = volumen;
+	}
 
-    public void setObservacion(String observacion) {
-        this.observacion = observacion;
-    }
-    
-    
+	public String getObservacion() {
+		return observacion;
+	}
+
+	public void setObservacion(String observacion) {
+		this.observacion = observacion;
+	}
+
 }

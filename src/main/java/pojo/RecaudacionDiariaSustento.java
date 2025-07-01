@@ -12,43 +12,43 @@ import java.math.BigDecimal;
  *
  * @author Matrix
  */
-public class RecaudacionDiariaSustento implements Serializable{
-    
-    private Long idCorrTicket;
-    private Integer idTipoPago;
-    private BigDecimal monto;
-    private String detalle;
+public class RecaudacionDiariaSustento implements Serializable {
 
-    public Long getIdCorrTicket() {
-        return idCorrTicket;
-    }
+	private Long idCorrTicket;
+	private Integer idTipoPago;
+	private BigDecimal monto;
+	private String detalle;
 
-    public void setIdCorrTicket(Long idCorrTicket) {
-        this.idCorrTicket = idCorrTicket;
-    }
+	public Long getIdCorrTicket() {
+		return idCorrTicket;
+	}
 
-    public Integer getIdTipoPago() {
-        return idTipoPago;
-    }
+	public void setIdCorrTicket(Long idCorrTicket) {
+		this.idCorrTicket = idCorrTicket;
+	}
 
-    public void setIdTipoPago(Integer idTipoPago) {
-        this.idTipoPago = idTipoPago;
-    }
+	public Integer getIdTipoPago() {
+		return idTipoPago;
+	}
 
-    public BigDecimal getMonto() {
-        return monto;
-    }
+	public void setIdTipoPago(Integer idTipoPago) {
+		this.idTipoPago = idTipoPago;
+	}
 
-    public void setMonto(BigDecimal monto) {
-        this.monto = monto;
-    }
+	public BigDecimal getMonto() {
+		return monto;
+	}
 
-    public String getDetalle() {
-        return detalle;
-    }
+	public void setMonto(BigDecimal monto) {
+		this.monto = monto;
+	}
 
-    public void setDetalle(String detalle) {
-        this.detalle = detalle;
-    }
-        
+	public String getDetalle() {
+		return detalle;
+	}
+
+	public void setDetalle(String detalle) {
+		this.detalle = detalle;
+	}
+
 }

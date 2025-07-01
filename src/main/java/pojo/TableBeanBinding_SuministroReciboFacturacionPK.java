@@ -10,28 +10,28 @@ import java.io.Serializable;
  *
  * @author test
  */
-public class TableBeanBinding_SuministroReciboFacturacionPK implements Serializable{
-    
-    private Long numInscripcion;
-    private Long idCorrRecibo;
+public class TableBeanBinding_SuministroReciboFacturacionPK implements Serializable {
 
-    public TableBeanBinding_SuministroReciboFacturacionPK() {
-    }
+	private Long numInscripcion;
+	private Long idCorrRecibo;
 
-    public Long getIdCorrRecibo() {
-        return idCorrRecibo;
-    }
+	public TableBeanBinding_SuministroReciboFacturacionPK() {
+	}
 
-    public void setIdCorrRecibo(Long idCorrRecibo) {
-        this.idCorrRecibo = idCorrRecibo;
-    }
+	public Long getIdCorrRecibo() {
+		return idCorrRecibo;
+	}
 
-    public Long getNumInscripcion() {
-        return numInscripcion;
-    }
+	public void setIdCorrRecibo(Long idCorrRecibo) {
+		this.idCorrRecibo = idCorrRecibo;
+	}
 
-    public void setNumInscripcion(Long numInscripcion) {
-        this.numInscripcion = numInscripcion;
-    }
-        
+	public Long getNumInscripcion() {
+		return numInscripcion;
+	}
+
+	public void setNumInscripcion(Long numInscripcion) {
+		this.numInscripcion = numInscripcion;
+	}
+
 }

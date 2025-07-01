@@ -4,7 +4,7 @@
  */
 package micomet;
 
-import javax.servlet.AsyncContext;
+import jakarta.servlet.AsyncContext;
 
 /**
  *
@@ -12,25 +12,25 @@ import javax.servlet.AsyncContext;
  */
 public class Cliente {
 
-    private int idProvincia;
-    private int idDistrito;
-    private AsyncContext contextoAsincrono;
+	private int idProvincia;
+	private int idDistrito;
+	private AsyncContext contextoAsincrono;
 
-    public Cliente(int idProvincia, int idDistrito, AsyncContext contextoAsincrono) {
-        this.idProvincia = idProvincia;
-        this.idDistrito = idDistrito;
-        this.contextoAsincrono = contextoAsincrono;
-    }
+	public Cliente(int idProvincia, int idDistrito, AsyncContext contextoAsincrono) {
+		this.idProvincia = idProvincia;
+		this.idDistrito = idDistrito;
+		this.contextoAsincrono = contextoAsincrono;
+	}
 
-    public AsyncContext getContextoAsincrono() {
-        return contextoAsincrono;
-    }
+	public AsyncContext getContextoAsincrono() {
+		return contextoAsincrono;
+	}
 
-    public int getIdDistrito() {
-        return idDistrito;
-    }
+	public int getIdDistrito() {
+		return idDistrito;
+	}
 
-    public int getIdProvincia() {
-        return idProvincia;
-    }
+	public int getIdProvincia() {
+		return idProvincia;
+	}
 }

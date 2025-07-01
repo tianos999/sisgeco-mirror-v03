@@ -5,129 +5,121 @@
 package pojo;
 
 import java.io.Serializable;
-import javax.persistence.Entity;
-import javax.persistence.EntityResult;
-import javax.persistence.FieldResult;
-import javax.persistence.Id;
-import javax.persistence.NamedNativeQueries;
-import javax.persistence.NamedNativeQuery;
-import javax.persistence.SqlResultSetMapping;
+
+import jakarta.persistence.Entity;
+import jakarta.persistence.EntityResult;
+import jakarta.persistence.FieldResult;
+import jakarta.persistence.Id;
+import jakarta.persistence.NamedNativeQueries;
+import jakarta.persistence.NamedNativeQuery;
+import jakarta.persistence.SqlResultSetMapping;
+
 /**
  *
  * @author jacosta
  */
 @Entity
 @NamedNativeQueries({
-@NamedNativeQuery(name = "TableBeanBinding_SuministroMensajesReciboFacturacion.getReciboNumInscripcion",
-        query = "select * from sp_fac_findrecibonuminscripcion( ?,?,?);",
-        resultSetMapping = "mapping_SumiMsjReciboFacturacion"),
-@NamedNativeQuery(name = "TableBeanBinding_SuministroMensajesReciboFacturacion.getReciboCodCatastral",
-        query = "select * from sp_fac_findrecibocodcatastral( ?,?,?,?,?,?,?,?,?,?);",
-        resultSetMapping = "mapping_SumiMsjReciboFacturacion"),
-@NamedNativeQuery(name = "TableBeanBinding_SuministroMensajesReciboFacturacion.getReciboRangoCodCatastral",
-        query = "select * from sp_fac_findreciborangocodcatastral( ?,?,?,?,?,?,?,?,?,?,?,?);",
-        resultSetMapping = "mapping_SumiMsjReciboFacturacion"),
-@NamedNativeQuery(name = "TableBeanBinding_SuministroMensajesReciboFacturacion.getReciboZona",
-        query = "select * from sp_fac_findreciboZona( ?,?,?,?,?,?,?);",
-        resultSetMapping = "mapping_SumiMsjReciboFacturacion")
-})
+		@NamedNativeQuery(name = "TableBeanBinding_SuministroMensajesReciboFacturacion.getReciboNumInscripcion", query = "select * from sp_fac_findrecibonuminscripcion( ?,?,?);", resultSetMapping = "mapping_SumiMsjReciboFacturacion"),
+		@NamedNativeQuery(name = "TableBeanBinding_SuministroMensajesReciboFacturacion.getReciboCodCatastral", query = "select * from sp_fac_findrecibocodcatastral( ?,?,?,?,?,?,?,?,?,?);", resultSetMapping = "mapping_SumiMsjReciboFacturacion"),
+		@NamedNativeQuery(name = "TableBeanBinding_SuministroMensajesReciboFacturacion.getReciboRangoCodCatastral", query = "select * from sp_fac_findreciborangocodcatastral( ?,?,?,?,?,?,?,?,?,?,?,?);", resultSetMapping = "mapping_SumiMsjReciboFacturacion"),
+		@NamedNativeQuery(name = "TableBeanBinding_SuministroMensajesReciboFacturacion.getReciboZona", query = "select * from sp_fac_findreciboZona( ?,?,?,?,?,?,?);", resultSetMapping = "mapping_SumiMsjReciboFacturacion") })
 @SqlResultSetMapping(name = "mapping_SumiMsjReciboFacturacion", entities = {
-	    @EntityResult(entityClass = TableBeanBinding_SuministroMensajesReciboFacturacion.class, fields = {
-	        @FieldResult(name = "numInscripcion", column = "num_inscrip"),
-	        @FieldResult(name = "nombreUsuario", column = "nom_usuario"),
-	        @FieldResult(name = "numRecibo", column = "num_recibo"),
-                @FieldResult(name = "importeTotalRecibo", column = "total_recibo"),
-                @FieldResult(name = "msjBasico", column = "msn_basico"),
-                @FieldResult(name = "msjAviso", column = "msn_aviso"),
-                @FieldResult(name = "msjEspecial", column = "msn_especial"),
-                @FieldResult(name = "msjDirigido", column = "msn_dirigido"),
-                @FieldResult(name = "idCorrRecibo", column = "id_corr_recibo")
-            }) })
-public class TableBeanBinding_SuministroMensajesReciboFacturacion implements Serializable{
-    
-    @Id
-    private Long numInscripcion;
-    private String nombreUsuario;
-    private String numRecibo;
-    private Double importeTotalRecibo;
-    private String msjBasico;
-    private String msjAviso;
-    private String msjEspecial;
-    private String msjDirigido;
-    private Long idCorrRecibo;
+		@EntityResult(entityClass = TableBeanBinding_SuministroMensajesReciboFacturacion.class, fields = {
+				@FieldResult(name = "numInscripcion", column = "num_inscrip"),
+				@FieldResult(name = "nombreUsuario", column = "nom_usuario"),
+				@FieldResult(name = "numRecibo", column = "num_recibo"),
+				@FieldResult(name = "importeTotalRecibo", column = "total_recibo"),
+				@FieldResult(name = "msjBasico", column = "msn_basico"),
+				@FieldResult(name = "msjAviso", column = "msn_aviso"),
+				@FieldResult(name = "msjEspecial", column = "msn_especial"),
+				@FieldResult(name = "msjDirigido", column = "msn_dirigido"),
+				@FieldResult(name = "idCorrRecibo", column = "id_corr_recibo") }) })
+public class TableBeanBinding_SuministroMensajesReciboFacturacion implements Serializable {
 
-    public TableBeanBinding_SuministroMensajesReciboFacturacion() {
-    }
+	@Id
+	private Long numInscripcion;
+	private String nombreUsuario;
+	private String numRecibo;
+	private Double importeTotalRecibo;
+	private String msjBasico;
+	private String msjAviso;
+	private String msjEspecial;
+	private String msjDirigido;
+	private Long idCorrRecibo;
 
-    public Double getImporteTotalRecibo() {
-        return importeTotalRecibo;
-    }
+	public TableBeanBinding_SuministroMensajesReciboFacturacion() {
+	}
 
-    public void setImporteTotalRecibo(Double importeTotalRecibo) {
-        this.importeTotalRecibo = importeTotalRecibo;
-    }
+	public Double getImporteTotalRecibo() {
+		return importeTotalRecibo;
+	}
 
-    public String getMsjAviso() {
-        return msjAviso;
-    }
+	public void setImporteTotalRecibo(Double importeTotalRecibo) {
+		this.importeTotalRecibo = importeTotalRecibo;
+	}
 
-    public void setMsjAviso(String msjAviso) {
-        this.msjAviso = msjAviso;
-    }
+	public String getMsjAviso() {
+		return msjAviso;
+	}
 
-    public String getMsjBasico() {
-        return msjBasico;
-    }
+	public void setMsjAviso(String msjAviso) {
+		this.msjAviso = msjAviso;
+	}
 
-    public void setMsjBasico(String msjBasico) {
-        this.msjBasico = msjBasico;
-    }
+	public String getMsjBasico() {
+		return msjBasico;
+	}
 
-    public String getMsjDirigido() {
-        return msjDirigido;
-    }
+	public void setMsjBasico(String msjBasico) {
+		this.msjBasico = msjBasico;
+	}
 
-    public void setMsjDirigido(String msjDirigido) {
-        this.msjDirigido = msjDirigido;
-    }
+	public String getMsjDirigido() {
+		return msjDirigido;
+	}
 
-    public String getMsjEspecial() {
-        return msjEspecial;
-    }
+	public void setMsjDirigido(String msjDirigido) {
+		this.msjDirigido = msjDirigido;
+	}
 
-    public void setMsjEspecial(String msjEspecial) {
-        this.msjEspecial = msjEspecial;
-    }
+	public String getMsjEspecial() {
+		return msjEspecial;
+	}
 
-    public String getNombreUsuario() {
-        return nombreUsuario;
-    }
+	public void setMsjEspecial(String msjEspecial) {
+		this.msjEspecial = msjEspecial;
+	}
 
-    public void setNombreUsuario(String nombreUsuario) {
-        this.nombreUsuario = nombreUsuario;
-    }
+	public String getNombreUsuario() {
+		return nombreUsuario;
+	}
 
-    public Long getNumInscripcion() {
-        return numInscripcion;
-    }
+	public void setNombreUsuario(String nombreUsuario) {
+		this.nombreUsuario = nombreUsuario;
+	}
 
-    public void setNumInscripcion(Long numInscripcion) {
-        this.numInscripcion = numInscripcion;
-    }
+	public Long getNumInscripcion() {
+		return numInscripcion;
+	}
 
-    public String getNumRecibo() {
-        return numRecibo;
-    }
+	public void setNumInscripcion(Long numInscripcion) {
+		this.numInscripcion = numInscripcion;
+	}
 
-    public void setNumRecibo(String numRecibo) {
-        this.numRecibo = numRecibo;
-    }
+	public String getNumRecibo() {
+		return numRecibo;
+	}
 
-    public Long getIdCorrRecibo() {
-        return idCorrRecibo;
-    }
+	public void setNumRecibo(String numRecibo) {
+		this.numRecibo = numRecibo;
+	}
 
-    public void setIdCorrRecibo(Long idCorrRecibo) {
-        this.idCorrRecibo = idCorrRecibo;
-    }        
+	public Long getIdCorrRecibo() {
+		return idCorrRecibo;
+	}
+
+	public void setIdCorrRecibo(Long idCorrRecibo) {
+		this.idCorrRecibo = idCorrRecibo;
+	}
 }

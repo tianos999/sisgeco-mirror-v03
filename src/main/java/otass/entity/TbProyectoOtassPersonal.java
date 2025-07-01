@@ -8,23 +8,23 @@ package otass.entity;
 import java.io.Serializable;
 import java.util.Collection;
 import java.util.Date;
-import javax.persistence.Basic;
-import javax.persistence.CascadeType;
-import javax.persistence.Column;
-import javax.persistence.Entity;
-import javax.persistence.FetchType;
-import javax.persistence.Id;
-import javax.persistence.JoinColumn;
-import javax.persistence.ManyToOne;
-import javax.persistence.NamedQueries;
-import javax.persistence.NamedQuery;
-import javax.persistence.OneToMany;
-import javax.persistence.Table;
-import javax.persistence.Temporal;
-import javax.persistence.TemporalType;
-import javax.persistence.Transient;
-import javax.xml.bind.annotation.XmlRootElement;
-import javax.xml.bind.annotation.XmlTransient;
+
+import jakarta.persistence.Basic;
+import jakarta.persistence.CascadeType;
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.FetchType;
+import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
+import jakarta.persistence.NamedQueries;
+import jakarta.persistence.NamedQuery;
+import jakarta.persistence.OneToMany;
+import jakarta.persistence.Table;
+import jakarta.persistence.Temporal;
+import jakarta.persistence.TemporalType;
+import jakarta.xml.bind.annotation.XmlRootElement;
+import jakarta.xml.bind.annotation.XmlTransient;
 
 /**
  *
@@ -34,372 +34,380 @@ import javax.xml.bind.annotation.XmlTransient;
 @Table(name = "tb_proyecto_otass_personal")
 @XmlRootElement
 @NamedQueries({
-    @NamedQuery(name = "TbProyectoOtassPersonal.findAll", query = "SELECT t FROM TbProyectoOtassPersonal t"),
-    @NamedQuery(name = "TbProyectoOtassPersonal.findByIdProyectoOtassPersonal", query = "SELECT t FROM TbProyectoOtassPersonal t WHERE t.idProyectoOtassPersonal = :idProyectoOtassPersonal"),
-    @NamedQuery(name = "TbProyectoOtassPersonal.findByIdPersona", query = "SELECT t FROM TbProyectoOtassPersonal t WHERE t.idPersona = :idPersona"),    
-    @NamedQuery(name = "TbProyectoOtassPersonal.findByNombres", query = "SELECT t FROM TbProyectoOtassPersonal t WHERE t.nombres = :nombres"),
-    @NamedQuery(name = "TbProyectoOtassPersonal.findByApellidoPaterno", query = "SELECT t FROM TbProyectoOtassPersonal t WHERE t.apellidoPaterno = :apellidoPaterno"),
-    @NamedQuery(name = "TbProyectoOtassPersonal.findByApellidoMaterno", query = "SELECT t FROM TbProyectoOtassPersonal t WHERE t.apellidoMaterno = :apellidoMaterno"),
-    @NamedQuery(name = "TbProyectoOtassPersonal.findByIdSuperior", query = "SELECT t FROM TbProyectoOtassPersonal t WHERE t.idSuperior = :idSuperior"),
-    @NamedQuery(name = "TbProyectoOtassPersonal.findByIdPersonaByIdProyectoOtass", query = "SELECT t FROM TbProyectoOtassPersonal t WHERE t.idPersona = :idPersona and t.tbProyectoOtass.idProyectoOtass = :idProyectoOtass")
-})
+		@NamedQuery(name = "TbProyectoOtassPersonal.findAll", query = "SELECT t FROM TbProyectoOtassPersonal t"),
+		@NamedQuery(name = "TbProyectoOtassPersonal.findByIdProyectoOtassPersonal", query = "SELECT t FROM TbProyectoOtassPersonal t WHERE t.idProyectoOtassPersonal = :idProyectoOtassPersonal"),
+		@NamedQuery(name = "TbProyectoOtassPersonal.findByIdPersona", query = "SELECT t FROM TbProyectoOtassPersonal t WHERE t.idPersona = :idPersona"),
+		@NamedQuery(name = "TbProyectoOtassPersonal.findByNombres", query = "SELECT t FROM TbProyectoOtassPersonal t WHERE t.nombres = :nombres"),
+		@NamedQuery(name = "TbProyectoOtassPersonal.findByApellidoPaterno", query = "SELECT t FROM TbProyectoOtassPersonal t WHERE t.apellidoPaterno = :apellidoPaterno"),
+		@NamedQuery(name = "TbProyectoOtassPersonal.findByApellidoMaterno", query = "SELECT t FROM TbProyectoOtassPersonal t WHERE t.apellidoMaterno = :apellidoMaterno"),
+		@NamedQuery(name = "TbProyectoOtassPersonal.findByIdSuperior", query = "SELECT t FROM TbProyectoOtassPersonal t WHERE t.idSuperior = :idSuperior"),
+		@NamedQuery(name = "TbProyectoOtassPersonal.findByIdPersonaByIdProyectoOtass", query = "SELECT t FROM TbProyectoOtassPersonal t WHERE t.idPersona = :idPersona and t.tbProyectoOtass.idProyectoOtass = :idProyectoOtass") })
 public class TbProyectoOtassPersonal implements Serializable {
 
-    private static final long serialVersionUID = 1L;
-    @Id    
-    @Basic(optional = false)
-    @Column(name = "id_proyecto_otass_personal")
-    private Long idProyectoOtassPersonal;    
-    @Basic(optional = false)
-    @Column(name = "id_tipo_documento_t")
-    private String idTipoDocumentoT;     
-    @Basic(optional = false)
-    @Column(name = "id_persona")
-    private String idPersona;
-    @Basic(optional = false)
-    @Column(name = "nombre_proyecto_otass")
-    private String nombreProyectoOtass;
-    @Basic(optional = false)
-    @Column(name = "id_provincia")
-    private int idProvincia;    
-    @Basic(optional = false)
-    @Column(name = "des_provincia")
-    private String desProvincia;
-    @Basic(optional = false)
-    @Column(name = "id_distrito")
-    private int idDistrito;    
-    @Basic(optional = false)
-    @Column(name = "des_distrito")
-    private String desDistrito;
-    @Basic(optional = false)
-    @Column(name = "id_tipo_personal_t")
-    private int idTipoPersonalT;
-    @Basic(optional = false)
-    @Column(name = "des_tipo_personal_t")
-    private String desTipoPersonalT;
-    @Basic(optional = false)
-    @Column(name = "nombres")
-    private String nombres;
-    @Basic(optional = false)
-    @Column(name = "apellido_paterno")
-    private String apellidoPaterno;
-    @Basic(optional = false)
-    @Column(name = "apellido_materno")
-    private String apellidoMaterno;
-    @Basic(optional = false)
-    @Column(name = "nombre_completo")
-    private String nombreCompleto;
-    @Column(name = "id_superior")
-    private String idSuperior;
-    @Basic(optional = false)
-    @Column(name = "fecha_inicio_trabajo")
-    @Temporal(TemporalType.TIMESTAMP)
-    private Date fechaInicioTrabajo;
-    @Basic(optional = false)
-    @Column(name = "fecha_fin_trabajo")
-    @Temporal(TemporalType.TIMESTAMP)
-    private Date fechaFinTrabajo;
-    @Column(name = "nombre_archivo_legajo")
-    private String nombreArchivoLegajo;
-    @Column(name = "url_archivo_legajo")
-    private String urlArchivoLegajo;
-    @Basic(optional = false)
-    @Column(name = "flag_vacante")
-    private Boolean flagVacante;        
-    @Basic(optional = false)
-    @Column(name = "flag_habilitado")
-    private Boolean flagHabilitado;        
-    @Column(name = "fecha_cambia_flag_habilitado")
-    @Temporal(TemporalType.TIMESTAMP)
-    private Date fechaCambiaFlagHabilitado;    
-    @Column(name = "id_usuario_cambia_flag_habilitado")
-    private String idUsuarioCambiaFlagHabilitado;
-    @Column(name = "observacion_cambia_flag_habilitado")
-    private String observacionCambiaFlagHabilitado;  
-    @Basic(optional = false)
-    @Column(name = "fecha_registro")
-    @Temporal(TemporalType.TIMESTAMP)
-    private Date fechaRegistro;
-    @Basic(optional = false)
-    @Column(name = "id_usuario_registro")
-    private String idUsuarioRegistro;
-    @JoinColumn(name = "id_proyecto_otass_zonal", referencedColumnName = "id_proyecto_otass_zonal")
-    @ManyToOne(optional = false)
-    private TbProyectoOtassZonal tbProyectoOtassZonal;
-    @JoinColumn(name = "id_proyecto_otass", referencedColumnName = "id_proyecto_otass")
-    @ManyToOne(optional = false, fetch = FetchType.EAGER)
-    private TbProyectoOtass tbProyectoOtass;  
-    @OneToMany(cascade = CascadeType.ALL, mappedBy = "tbProyectoOtassPersonal")
-    private Collection<TbProyectoOtassPersonalMeta> tbProyectoOtassPersonalMetaCollection;
+	private static final long serialVersionUID = 1L;
+	@Id
+	@Basic(optional = false)
+	@Column(name = "id_proyecto_otass_personal")
+	private Long idProyectoOtassPersonal;
+	@Basic(optional = false)
+	@Column(name = "id_tipo_documento_t")
+	private String idTipoDocumentoT;
+	@Basic(optional = false)
+	@Column(name = "id_persona")
+	private String idPersona;
+	@Basic(optional = false)
+	@Column(name = "nombre_proyecto_otass")
+	private String nombreProyectoOtass;
+	@Basic(optional = false)
+	@Column(name = "id_provincia")
+	private int idProvincia;
+	@Basic(optional = false)
+	@Column(name = "des_provincia")
+	private String desProvincia;
+	@Basic(optional = false)
+	@Column(name = "id_distrito")
+	private int idDistrito;
+	@Basic(optional = false)
+	@Column(name = "des_distrito")
+	private String desDistrito;
+	@Basic(optional = false)
+	@Column(name = "id_tipo_personal_t")
+	private int idTipoPersonalT;
+	@Basic(optional = false)
+	@Column(name = "des_tipo_personal_t")
+	private String desTipoPersonalT;
+	@Basic(optional = false)
+	@Column(name = "nombres")
+	private String nombres;
+	@Basic(optional = false)
+	@Column(name = "apellido_paterno")
+	private String apellidoPaterno;
+	@Basic(optional = false)
+	@Column(name = "apellido_materno")
+	private String apellidoMaterno;
+	@Basic(optional = false)
+	@Column(name = "nombre_completo")
+	private String nombreCompleto;
+	@Column(name = "id_superior")
+	private String idSuperior;
+	@Basic(optional = false)
+	@Column(name = "fecha_inicio_trabajo")
+	@Temporal(TemporalType.TIMESTAMP)
+	private Date fechaInicioTrabajo;
+	@Basic(optional = false)
+	@Column(name = "fecha_fin_trabajo")
+	@Temporal(TemporalType.TIMESTAMP)
+	private Date fechaFinTrabajo;
+	@Column(name = "nombre_archivo_legajo")
+	private String nombreArchivoLegajo;
+	@Column(name = "url_archivo_legajo")
+	private String urlArchivoLegajo;
+	@Basic(optional = false)
+	@Column(name = "flag_vacante")
+	private Boolean flagVacante;
+	@Basic(optional = false)
+	@Column(name = "flag_habilitado")
+	private Boolean flagHabilitado;
+	@Column(name = "fecha_cambia_flag_habilitado")
+	@Temporal(TemporalType.TIMESTAMP)
+	private Date fechaCambiaFlagHabilitado;
+	@Column(name = "id_usuario_cambia_flag_habilitado")
+	private String idUsuarioCambiaFlagHabilitado;
+	@Column(name = "observacion_cambia_flag_habilitado")
+	private String observacionCambiaFlagHabilitado;
+	@Basic(optional = false)
+	@Column(name = "fecha_registro")
+	@Temporal(TemporalType.TIMESTAMP)
+	private Date fechaRegistro;
+	@Basic(optional = false)
+	@Column(name = "id_usuario_registro")
+	private String idUsuarioRegistro;
+	@JoinColumn(name = "id_proyecto_otass_zonal", referencedColumnName = "id_proyecto_otass_zonal")
+	@ManyToOne(optional = false)
+	private TbProyectoOtassZonal tbProyectoOtassZonal;
+	@JoinColumn(name = "id_proyecto_otass", referencedColumnName = "id_proyecto_otass")
+	@ManyToOne(optional = false, fetch = FetchType.EAGER)
+	private TbProyectoOtass tbProyectoOtass;
+	@OneToMany(cascade = CascadeType.ALL, mappedBy = "tbProyectoOtassPersonal")
+	private Collection<TbProyectoOtassPersonalMeta> tbProyectoOtassPersonalMetaCollection;
 
-    public TbProyectoOtassPersonal() {
-    }
+	public TbProyectoOtassPersonal() {
+	}
 
-    public TbProyectoOtassPersonal(Long idProyectoOtassPersonal) {
-        this.idProyectoOtassPersonal = idProyectoOtassPersonal;
-    }
+	public TbProyectoOtassPersonal(Long idProyectoOtassPersonal) {
+		this.idProyectoOtassPersonal = idProyectoOtassPersonal;
+	}
 
-    public Long getIdProyectoOtassPersonal() {
-        return idProyectoOtassPersonal;
-    }
+	public Long getIdProyectoOtassPersonal() {
+		return idProyectoOtassPersonal;
+	}
 
-    public void setIdProyectoOtassPersonal(Long idProyectoOtassPersonal) {
-        this.idProyectoOtassPersonal = idProyectoOtassPersonal;
-    }
+	public void setIdProyectoOtassPersonal(Long idProyectoOtassPersonal) {
+		this.idProyectoOtassPersonal = idProyectoOtassPersonal;
+	}
 
-    public String getIdTipoDocumentoT() {
-        return idTipoDocumentoT;
-    }
+	public String getIdTipoDocumentoT() {
+		return idTipoDocumentoT;
+	}
 
-    public void setIdTipoDocumentoT(String idTipoDocumentoT) {
-        this.idTipoDocumentoT = idTipoDocumentoT;
-    }
+	public void setIdTipoDocumentoT(String idTipoDocumentoT) {
+		this.idTipoDocumentoT = idTipoDocumentoT;
+	}
 
-    public String getNombreProyectoOtass() {
-        return nombreProyectoOtass;
-    }
+	public String getNombreProyectoOtass() {
+		return nombreProyectoOtass;
+	}
 
-    public void setNombreProyectoOtass(String nombreProyectoOtass) {
-        this.nombreProyectoOtass = nombreProyectoOtass;
-    }
-        
-    public int getIdProvincia() {
-        return idProvincia;
-    }
+	public void setNombreProyectoOtass(String nombreProyectoOtass) {
+		this.nombreProyectoOtass = nombreProyectoOtass;
+	}
 
-    public void setIdProvincia(int idProvincia) {
-        this.idProvincia = idProvincia;
-    }
+	public int getIdProvincia() {
+		return idProvincia;
+	}
 
-    public String getDesProvincia() {
-        return desProvincia;
-    }
+	public void setIdProvincia(int idProvincia) {
+		this.idProvincia = idProvincia;
+	}
 
-    public void setDesProvincia(String desProvincia) {
-        this.desProvincia = desProvincia;
-    }
+	public String getDesProvincia() {
+		return desProvincia;
+	}
 
-    public int getIdDistrito() {
-        return idDistrito;
-    }
+	public void setDesProvincia(String desProvincia) {
+		this.desProvincia = desProvincia;
+	}
 
-    public void setIdDistrito(int idDistrito) {
-        this.idDistrito = idDistrito;
-    }
-    
-    public String getDesDistrito() {
-        return desDistrito;
-    }
+	public int getIdDistrito() {
+		return idDistrito;
+	}
 
-    public void setDesDistrito(String desDistrito) {
-        this.desDistrito = desDistrito;
-    }
-    
-    public String getIdPersona() {
-        return idPersona;
-    }
+	public void setIdDistrito(int idDistrito) {
+		this.idDistrito = idDistrito;
+	}
 
-    public void setIdPersona(String idPersona) {
-        this.idPersona = idPersona;
-    }
+	public String getDesDistrito() {
+		return desDistrito;
+	}
 
-    public int getIdTipoPersonalT() {
-        return idTipoPersonalT;
-    }
+	public void setDesDistrito(String desDistrito) {
+		this.desDistrito = desDistrito;
+	}
 
-    public void setIdTipoPersonalT(int idTipoPersonalT) {
-        this.idTipoPersonalT = idTipoPersonalT;
-    }
+	public String getIdPersona() {
+		return idPersona;
+	}
 
-    public String getDesTipoPersonalT() {
-        return desTipoPersonalT;
-    }
+	public void setIdPersona(String idPersona) {
+		this.idPersona = idPersona;
+	}
 
-    public void setDesTipoPersonalT(String desTipoPersonalT) { 
-        this.desTipoPersonalT = desTipoPersonalT;
-    }
+	public int getIdTipoPersonalT() {
+		return idTipoPersonalT;
+	}
 
-    public String getNombres() {
-        return nombres;
-    }
+	public void setIdTipoPersonalT(int idTipoPersonalT) {
+		this.idTipoPersonalT = idTipoPersonalT;
+	}
 
-    public void setNombres(String nombres) {
-        this.nombres = nombres;
-    }
+	public String getDesTipoPersonalT() {
+		return desTipoPersonalT;
+	}
 
-    public String getApellidoPaterno() {
-        return apellidoPaterno;
-    }
+	public void setDesTipoPersonalT(String desTipoPersonalT) {
+		this.desTipoPersonalT = desTipoPersonalT;
+	}
 
-    public void setApellidoPaterno(String apellidoPaterno) {
-        this.apellidoPaterno = apellidoPaterno;
-    }
+	public String getNombres() {
+		return nombres;
+	}
 
-    public String getApellidoMaterno() {
-        return apellidoMaterno;
-    }
+	public void setNombres(String nombres) {
+		this.nombres = nombres;
+	}
 
-    public void setApellidoMaterno(String apellidoMaterno) {
-        this.apellidoMaterno = apellidoMaterno;
-    }
+	public String getApellidoPaterno() {
+		return apellidoPaterno;
+	}
 
-    public String getNombreCompleto() {
-        return nombreCompleto;
-    }
+	public void setApellidoPaterno(String apellidoPaterno) {
+		this.apellidoPaterno = apellidoPaterno;
+	}
 
-    public void setNombreCompleto(String nombreCompleto) {
-        this.nombreCompleto = nombreCompleto;
-    }
+	public String getApellidoMaterno() {
+		return apellidoMaterno;
+	}
 
-    public String getIdSuperior() {
-        return idSuperior;
-    }
+	public void setApellidoMaterno(String apellidoMaterno) {
+		this.apellidoMaterno = apellidoMaterno;
+	}
 
-    public void setIdSuperior(String idSuperior) {
-        this.idSuperior = idSuperior;
-    }
+	public String getNombreCompleto() {
+		return nombreCompleto;
+	}
 
-    public Date getFechaRegistro() {
-        return fechaRegistro;
-    }
+	public void setNombreCompleto(String nombreCompleto) {
+		this.nombreCompleto = nombreCompleto;
+	}
 
-    public void setFechaRegistro(Date fechaRegistro) {
-        this.fechaRegistro = fechaRegistro;
-    }
+	public String getIdSuperior() {
+		return idSuperior;
+	}
 
-    public Boolean getFlagHabilitado() {
-        return flagHabilitado;
-    }
+	public void setIdSuperior(String idSuperior) {
+		this.idSuperior = idSuperior;
+	}
 
-    public void setFlagHabilitado(Boolean flagHabilitado) {
-        this.flagHabilitado = flagHabilitado;
-    }    
+	public Date getFechaRegistro() {
+		return fechaRegistro;
+	}
 
-    public Date getFechaCambiaFlagHabilitado() {
-        return fechaCambiaFlagHabilitado;
-    }
+	public void setFechaRegistro(Date fechaRegistro) {
+		this.fechaRegistro = fechaRegistro;
+	}
 
-    public void setFechaCambiaFlagHabilitado(Date fechaCambiaFlagHabilitado) {
-        this.fechaCambiaFlagHabilitado = fechaCambiaFlagHabilitado;
-    }
+	public Boolean getFlagHabilitado() {
+		return flagHabilitado;
+	}
 
-    public String getIdUsuarioCambiaFlagHabilitado() {
-        return idUsuarioCambiaFlagHabilitado;
-    }
+	public void setFlagHabilitado(Boolean flagHabilitado) {
+		this.flagHabilitado = flagHabilitado;
+	}
 
-    public void setIdUsuarioCambiaFlagHabilitado(String idUsuarioCambiaFlagHabilitado) {
-        this.idUsuarioCambiaFlagHabilitado = idUsuarioCambiaFlagHabilitado;
-    }
-    
-    public String getObservacionCambiaFlagHabilitado() {
-        return observacionCambiaFlagHabilitado;
-    }
+	public Date getFechaCambiaFlagHabilitado() {
+		return fechaCambiaFlagHabilitado;
+	}
 
-    public void setObservacionCambiaFlagHabilitado(String observacionCambiaFlagHabilitado) {
-        this.observacionCambiaFlagHabilitado = observacionCambiaFlagHabilitado;
-    }
-    
-    public String getIdUsuarioRegistro() {
-        return idUsuarioRegistro;
-    }
+	public void setFechaCambiaFlagHabilitado(Date fechaCambiaFlagHabilitado) {
+		this.fechaCambiaFlagHabilitado = fechaCambiaFlagHabilitado;
+	}
 
-    public void setIdUsuarioRegistro(String idUsuarioRegistro) {
-        this.idUsuarioRegistro = idUsuarioRegistro;
-    }
+	public String getIdUsuarioCambiaFlagHabilitado() {
+		return idUsuarioCambiaFlagHabilitado;
+	}
 
-    public TbProyectoOtassZonal getTbProyectoOtassZonal() {
-        return tbProyectoOtassZonal;
-    }
+	public void setIdUsuarioCambiaFlagHabilitado(String idUsuarioCambiaFlagHabilitado) {
+		this.idUsuarioCambiaFlagHabilitado = idUsuarioCambiaFlagHabilitado;
+	}
 
-    public void setTbProyectoOtassZonal(TbProyectoOtassZonal tbProyectoOtassZonal) {
-        this.tbProyectoOtassZonal = tbProyectoOtassZonal;
-    }
-    
-    public TbProyectoOtass getTbProyectoOtass() {
-        return tbProyectoOtass;
-    }
+	public String getObservacionCambiaFlagHabilitado() {
+		return observacionCambiaFlagHabilitado;
+	}
 
-    public void setTbProyectoOtass(TbProyectoOtass tbProyectoOtass) {
-        this.tbProyectoOtass = tbProyectoOtass;
-    }
-    
-    @Override
-    public int hashCode() {
-        int hash = 0;
-        hash += (idProyectoOtassPersonal != null ? idProyectoOtassPersonal.hashCode() : 0);
-        return hash;
-    }
+	public void setObservacionCambiaFlagHabilitado(String observacionCambiaFlagHabilitado) {
+		this.observacionCambiaFlagHabilitado = observacionCambiaFlagHabilitado;
+	}
 
-    public Date getFechaInicioTrabajo() {
-        return fechaInicioTrabajo;
-    }
+	public String getIdUsuarioRegistro() {
+		return idUsuarioRegistro;
+	}
 
-    public void setFechaInicioTrabajo(Date fechaInicioTrabajo) {
-        this.fechaInicioTrabajo = fechaInicioTrabajo;
-    }
+	public void setIdUsuarioRegistro(String idUsuarioRegistro) {
+		this.idUsuarioRegistro = idUsuarioRegistro;
+	}
 
-    public Date getFechaFinTrabajo() {
-        return fechaFinTrabajo;
-    }
+	public TbProyectoOtassZonal getTbProyectoOtassZonal() {
+		return tbProyectoOtassZonal;
+	}
 
-    public void setFechaFinTrabajo(Date fechaFinTrabajo) {
-        this.fechaFinTrabajo = fechaFinTrabajo;
-    }
+	public void setTbProyectoOtassZonal(TbProyectoOtassZonal tbProyectoOtassZonal) {
+		this.tbProyectoOtassZonal = tbProyectoOtassZonal;
+	}
 
-    public String getNombreArchivoLegajo() {
-        return nombreArchivoLegajo;
-    }
+	public TbProyectoOtass getTbProyectoOtass() {
+		return tbProyectoOtass;
+	}
 
-    public void setNombreArchivoLegajo(String nombreArchivoLegajo) {
-        this.nombreArchivoLegajo = nombreArchivoLegajo;
-    }
+	public void setTbProyectoOtass(TbProyectoOtass tbProyectoOtass) {
+		this.tbProyectoOtass = tbProyectoOtass;
+	}
 
-    public String getUrlArchivoLegajo() {
-        return urlArchivoLegajo;
-    }
+	@Override
+	public int hashCode() {
+		int hash = 0;
+		hash += (idProyectoOtassPersonal != null ? idProyectoOtassPersonal.hashCode() : 0);
+		return hash;
+	}
 
-    public void setUrlArchivoLegajo(String urlArchivoLegajo) {
-        this.urlArchivoLegajo = urlArchivoLegajo;
-    }
+	public Date getFechaInicioTrabajo() {
+		return fechaInicioTrabajo;
+	}
 
-    public Boolean getFlagVacante() {
-        return flagVacante;
-    }
+	public void setFechaInicioTrabajo(Date fechaInicioTrabajo) {
+		this.fechaInicioTrabajo = fechaInicioTrabajo;
+	}
 
-    public void setFlagVacante(Boolean flagVacante) {
-        this.flagVacante = flagVacante;
-    }
-    
-    @Override
-    public boolean equals(Object object) {
-        // TODO: Warning - this method won't work in the case the id fields are not set
-        if (!(object instanceof TbProyectoOtassPersonal)) {
-            return false;
-        }
-        TbProyectoOtassPersonal other = (TbProyectoOtassPersonal) object;
-        if ((this.idProyectoOtassPersonal == null && other.idProyectoOtassPersonal != null) || (this.idProyectoOtassPersonal != null && !this.idProyectoOtassPersonal.equals(other.idProyectoOtassPersonal))) {
-            return false;
-        }
-        return true;
-    }
-    @XmlTransient
-    public Collection<TbProyectoOtassPersonalMeta> getTbProyectoOtassPersonalMetaCollection() {
-        return tbProyectoOtassPersonalMetaCollection;
-    }
+	public Date getFechaFinTrabajo() {
+		return fechaFinTrabajo;
+	}
 
-    public void setTbProyectoOtassPersonalMetaCollection(Collection<TbProyectoOtassPersonalMeta> tbProyectoOtassPersonalMetaCollection) {
-        this.tbProyectoOtassPersonalMetaCollection = tbProyectoOtassPersonalMetaCollection;
-    }
+	public void setFechaFinTrabajo(Date fechaFinTrabajo) {
+		this.fechaFinTrabajo = fechaFinTrabajo;
+	}
 
-    @Override
-    public String toString() {
-        return "TbProyectoOtassPersonal{" + "idProyectoOtassPersonal=" + idProyectoOtassPersonal + ", idTipoDocumentoT=" + idTipoDocumentoT + ", idPersona=" + idPersona + ", nombreProyectoOtass=" + nombreProyectoOtass + 
-        ", idProvincia=" + idProvincia + ", desProvincia=" + desProvincia + ", idDistrito=" + idDistrito + ", desDistrito=" + desDistrito + ", idTipoPersonalT=" + idTipoPersonalT + ", desTipoPersonalT=" + desTipoPersonalT + 
-        ", nombres=" + nombres + ", apellidoPaterno=" + apellidoPaterno + ", apellidoMaterno=" + apellidoMaterno + ", nombreCompleto=" + nombreCompleto + ", idSuperior=" + idSuperior + ", fechaInicioTrabajo=" + fechaInicioTrabajo + 
-        ", fechaFinTrabajo=" + fechaFinTrabajo + ", nombreArchivoLegajo=" + nombreArchivoLegajo + ", urlArchivoLegajo=" + urlArchivoLegajo + ", flagVacante=" + flagVacante + ", flagHabilitado=" + flagHabilitado + 
-        ", fechaCambiaFlagHabilitado=" + fechaCambiaFlagHabilitado + ", idUsuarioCambiaFlagHabilitado=" + idUsuarioCambiaFlagHabilitado + ", observacionCambiaFlagHabilitado=" + observacionCambiaFlagHabilitado + 
-        ", fechaRegistro=" + fechaRegistro + ", idUsuarioRegistro=" + idUsuarioRegistro + '}';
-    }
-    
-    
+	public String getNombreArchivoLegajo() {
+		return nombreArchivoLegajo;
+	}
+
+	public void setNombreArchivoLegajo(String nombreArchivoLegajo) {
+		this.nombreArchivoLegajo = nombreArchivoLegajo;
+	}
+
+	public String getUrlArchivoLegajo() {
+		return urlArchivoLegajo;
+	}
+
+	public void setUrlArchivoLegajo(String urlArchivoLegajo) {
+		this.urlArchivoLegajo = urlArchivoLegajo;
+	}
+
+	public Boolean getFlagVacante() {
+		return flagVacante;
+	}
+
+	public void setFlagVacante(Boolean flagVacante) {
+		this.flagVacante = flagVacante;
+	}
+
+	@Override
+	public boolean equals(Object object) {
+		// TODO: Warning - this method won't work in the case the id fields are not set
+		if (!(object instanceof TbProyectoOtassPersonal)) {
+			return false;
+		}
+		TbProyectoOtassPersonal other = (TbProyectoOtassPersonal) object;
+		if ((this.idProyectoOtassPersonal == null && other.idProyectoOtassPersonal != null)
+				|| (this.idProyectoOtassPersonal != null
+						&& !this.idProyectoOtassPersonal.equals(other.idProyectoOtassPersonal))) {
+			return false;
+		}
+		return true;
+	}
+
+	@XmlTransient
+	public Collection<TbProyectoOtassPersonalMeta> getTbProyectoOtassPersonalMetaCollection() {
+		return tbProyectoOtassPersonalMetaCollection;
+	}
+
+	public void setTbProyectoOtassPersonalMetaCollection(
+			Collection<TbProyectoOtassPersonalMeta> tbProyectoOtassPersonalMetaCollection) {
+		this.tbProyectoOtassPersonalMetaCollection = tbProyectoOtassPersonalMetaCollection;
+	}
+
+	@Override
+	public String toString() {
+		return "TbProyectoOtassPersonal{" + "idProyectoOtassPersonal=" + idProyectoOtassPersonal + ", idTipoDocumentoT="
+				+ idTipoDocumentoT + ", idPersona=" + idPersona + ", nombreProyectoOtass=" + nombreProyectoOtass
+				+ ", idProvincia=" + idProvincia + ", desProvincia=" + desProvincia + ", idDistrito=" + idDistrito
+				+ ", desDistrito=" + desDistrito + ", idTipoPersonalT=" + idTipoPersonalT + ", desTipoPersonalT="
+				+ desTipoPersonalT + ", nombres=" + nombres + ", apellidoPaterno=" + apellidoPaterno
+				+ ", apellidoMaterno=" + apellidoMaterno + ", nombreCompleto=" + nombreCompleto + ", idSuperior="
+				+ idSuperior + ", fechaInicioTrabajo=" + fechaInicioTrabajo + ", fechaFinTrabajo=" + fechaFinTrabajo
+				+ ", nombreArchivoLegajo=" + nombreArchivoLegajo + ", urlArchivoLegajo=" + urlArchivoLegajo
+				+ ", flagVacante=" + flagVacante + ", flagHabilitado=" + flagHabilitado + ", fechaCambiaFlagHabilitado="
+				+ fechaCambiaFlagHabilitado + ", idUsuarioCambiaFlagHabilitado=" + idUsuarioCambiaFlagHabilitado
+				+ ", observacionCambiaFlagHabilitado=" + observacionCambiaFlagHabilitado + ", fechaRegistro="
+				+ fechaRegistro + ", idUsuarioRegistro=" + idUsuarioRegistro + '}';
+	}
+
 }

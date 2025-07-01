@@ -8,20 +8,19 @@ package otass.entity;
 import java.io.Serializable;
 import java.math.BigDecimal;
 import java.util.Date;
-import javax.persistence.Basic;
-import javax.persistence.Column;
-import javax.persistence.Entity;
-import javax.persistence.FetchType;
-import javax.persistence.Id;
-import javax.persistence.JoinColumn;
-import javax.persistence.ManyToOne;
-import javax.persistence.NamedQueries;
-import javax.persistence.NamedQuery;
-import javax.persistence.Table;
-import javax.persistence.Temporal;
-import javax.persistence.TemporalType;
-import javax.xml.bind.annotation.XmlRootElement;
-import org.hibernate.annotations.ManyToAny;
+
+import jakarta.persistence.Basic;
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
+import jakarta.persistence.NamedQueries;
+import jakarta.persistence.NamedQuery;
+import jakarta.persistence.Table;
+import jakarta.persistence.Temporal;
+import jakarta.persistence.TemporalType;
+import jakarta.xml.bind.annotation.XmlRootElement;
 
 /**
  *
@@ -31,126 +30,126 @@ import org.hibernate.annotations.ManyToAny;
 @Table(name = "tb_proyecto_otass_actividad")
 @XmlRootElement
 @NamedQueries({
-    @NamedQuery(name = "TbProyectoOtassActividad.findAll", query = "SELECT t FROM TbProyectoOtassActividad t"),
-    @NamedQuery(name = "TbProyectoOtassActividad.findByIdActividad", query = "SELECT t FROM TbProyectoOtassActividad t WHERE t.idActividad = :idActividad"),
-    @NamedQuery(name = "TbProyectoOtassActividad.findByDescripcion", query = "SELECT t FROM TbProyectoOtassActividad t WHERE t.descripcion = :descripcion"),
-    @NamedQuery(name = "TbProyectoOtassActividad.findByPrecio", query = "SELECT t FROM TbProyectoOtassActividad t WHERE t.precio = :precio"),
-    @NamedQuery(name = "TbProyectoOtassActividad.findByObservacion", query = "SELECT t FROM TbProyectoOtassActividad t WHERE t.observacion = :observacion"),
-    @NamedQuery(name = "TbProyectoOtassActividad.findByFlagHabilitado", query = "SELECT t FROM TbProyectoOtassActividad t WHERE t.flagHabilitado = :flagHabilitado"),
-    @NamedQuery(name = "TbProyectoOtassActividad.findByIdProyectoOtass", query = "SELECT t FROM TbProyectoOtassActividad t WHERE t.tbProyectoOtass.idProyectoOtass = :idProyectoOtass")})
+		@NamedQuery(name = "TbProyectoOtassActividad.findAll", query = "SELECT t FROM TbProyectoOtassActividad t"),
+		@NamedQuery(name = "TbProyectoOtassActividad.findByIdActividad", query = "SELECT t FROM TbProyectoOtassActividad t WHERE t.idActividad = :idActividad"),
+		@NamedQuery(name = "TbProyectoOtassActividad.findByDescripcion", query = "SELECT t FROM TbProyectoOtassActividad t WHERE t.descripcion = :descripcion"),
+		@NamedQuery(name = "TbProyectoOtassActividad.findByPrecio", query = "SELECT t FROM TbProyectoOtassActividad t WHERE t.precio = :precio"),
+		@NamedQuery(name = "TbProyectoOtassActividad.findByObservacion", query = "SELECT t FROM TbProyectoOtassActividad t WHERE t.observacion = :observacion"),
+		@NamedQuery(name = "TbProyectoOtassActividad.findByFlagHabilitado", query = "SELECT t FROM TbProyectoOtassActividad t WHERE t.flagHabilitado = :flagHabilitado"),
+		@NamedQuery(name = "TbProyectoOtassActividad.findByIdProyectoOtass", query = "SELECT t FROM TbProyectoOtassActividad t WHERE t.tbProyectoOtass.idProyectoOtass = :idProyectoOtass") })
 public class TbProyectoOtassActividad implements Serializable {
 
-    private static final long serialVersionUID = 1L;
-    @Id    
-    @Basic(optional = false)
-    @Column(name = "id_actividad")
-    private Integer idActividad;
-    @Basic(optional = false)
-    @Column(name = "descripcion")
-    private String descripcion;    
-    @Basic(optional = false)
-    @Column(name = "precio")
-    private BigDecimal precio;
+	private static final long serialVersionUID = 1L;
+	@Id
+	@Basic(optional = false)
+	@Column(name = "id_actividad")
+	private Integer idActividad;
+	@Basic(optional = false)
+	@Column(name = "descripcion")
+	private String descripcion;
+	@Basic(optional = false)
+	@Column(name = "precio")
+	private BigDecimal precio;
 //    @Basic(optional = false)
-    @Column(name = "id_tipo_actividad_t")
-    private String idTipoActividadT;
+	@Column(name = "id_tipo_actividad_t")
+	private String idTipoActividadT;
 //    @Basic(optional = false)
-    @Column(name = "des_tipo_actividad_t")
-    private String desTipoActividadT;
-    @Column(name = "observacion")
-    private String observacion;
-    @Column(name = "flag_habilitado")
-    private Boolean flagHabilitado;
+	@Column(name = "des_tipo_actividad_t")
+	private String desTipoActividadT;
+	@Column(name = "observacion")
+	private String observacion;
+	@Column(name = "flag_habilitado")
+	private Boolean flagHabilitado;
 //    @Basic(optional = false)
-    @Column(name = "fecha_registro")
-    @Temporal(TemporalType.TIMESTAMP)
-    private Date fechaRegistro;
+	@Column(name = "fecha_registro")
+	@Temporal(TemporalType.TIMESTAMP)
+	private Date fechaRegistro;
 //    @Basic(optional = false)
-    @Column(name = "id_usuario_registro")
-    private String idUsuarioRegistro;
-    @JoinColumn(name = "id_proyecto_otass", referencedColumnName = "id_proyecto_otass")
-    @ManyToOne(optional = false) 
-    private TbProyectoOtass tbProyectoOtass;
+	@Column(name = "id_usuario_registro")
+	private String idUsuarioRegistro;
+	@JoinColumn(name = "id_proyecto_otass", referencedColumnName = "id_proyecto_otass")
+	@ManyToOne(optional = false)
+	private TbProyectoOtass tbProyectoOtass;
 
-    public TbProyectoOtassActividad() {
-    }
+	public TbProyectoOtassActividad() {
+	}
 
-    public TbProyectoOtassActividad(Integer idActividad) {
-        this.idActividad = idActividad;
-    }
-    
-    public Integer getIdActividad() {
-        return idActividad;
-    }
+	public TbProyectoOtassActividad(Integer idActividad) {
+		this.idActividad = idActividad;
+	}
 
-    public void setIdActividad(Integer idActividad) {
-        this.idActividad = idActividad;
-    }
+	public Integer getIdActividad() {
+		return idActividad;
+	}
 
-    public String getDescripcion() {
-        return descripcion;
-    }
+	public void setIdActividad(Integer idActividad) {
+		this.idActividad = idActividad;
+	}
 
-    public void setDescripcion(String descripcion) {
-        this.descripcion = descripcion;
-    }
+	public String getDescripcion() {
+		return descripcion;
+	}
 
-    public BigDecimal getPrecio() {
-        return precio;
-    }
+	public void setDescripcion(String descripcion) {
+		this.descripcion = descripcion;
+	}
 
-    public void setPrecio(BigDecimal precio) {
-        this.precio = precio;
-    }
+	public BigDecimal getPrecio() {
+		return precio;
+	}
 
-    public String getIdTipoActividadT() {
-        return idTipoActividadT;
-    }
+	public void setPrecio(BigDecimal precio) {
+		this.precio = precio;
+	}
 
-    public void setIdTipoActividadT(String idTipoActividadT) {
-        this.idTipoActividadT = idTipoActividadT;
-    }
+	public String getIdTipoActividadT() {
+		return idTipoActividadT;
+	}
 
-    public String getDesTipoActividadT() {
-        return desTipoActividadT;
-    }
+	public void setIdTipoActividadT(String idTipoActividadT) {
+		this.idTipoActividadT = idTipoActividadT;
+	}
 
-    public void setDesTipoActividadT(String desTipoActividadT) {
-        this.desTipoActividadT = desTipoActividadT;
-    }
-    
-    public String getObservacion() {
-        return observacion;
-    }
+	public String getDesTipoActividadT() {
+		return desTipoActividadT;
+	}
 
-    public void setObservacion(String observacion) {
-        this.observacion = observacion;
-    }
+	public void setDesTipoActividadT(String desTipoActividadT) {
+		this.desTipoActividadT = desTipoActividadT;
+	}
 
-    public Boolean getFlagHabilitado() {
-        return flagHabilitado;
-    }
+	public String getObservacion() {
+		return observacion;
+	}
 
-    public void setFlagHabilitado(Boolean flagHabilitado) {
-        this.flagHabilitado = flagHabilitado;
-    }
+	public void setObservacion(String observacion) {
+		this.observacion = observacion;
+	}
 
-    public Date getFechaRegistro() {
-        return fechaRegistro;
-    }
+	public Boolean getFlagHabilitado() {
+		return flagHabilitado;
+	}
 
-    public void setFechaRegistro(Date fechaRegistro) {
-        this.fechaRegistro = fechaRegistro;
-    }
+	public void setFlagHabilitado(Boolean flagHabilitado) {
+		this.flagHabilitado = flagHabilitado;
+	}
 
-    public String getIdUsuarioRegistro() {
-        return idUsuarioRegistro;
-    }
+	public Date getFechaRegistro() {
+		return fechaRegistro;
+	}
 
-    public void setIdUsuarioRegistro(String idUsuarioRegistro) {
-        this.idUsuarioRegistro = idUsuarioRegistro;
-    }
-    
+	public void setFechaRegistro(Date fechaRegistro) {
+		this.fechaRegistro = fechaRegistro;
+	}
+
+	public String getIdUsuarioRegistro() {
+		return idUsuarioRegistro;
+	}
+
+	public void setIdUsuarioRegistro(String idUsuarioRegistro) {
+		this.idUsuarioRegistro = idUsuarioRegistro;
+	}
+
 //    @XmlTransient
 //    public Collection<TbProyectoOtassZonal> getTbProyectoOtassZonalCollection() {
 //        return tbProyectoOtassZonalCollection;
@@ -159,37 +158,38 @@ public class TbProyectoOtassActividad implements Serializable {
 //    public void setTbProyectoOtassZonalCollection(Collection<TbProyectoOtassZonal> tbProyectoOtassZonalCollection) {
 //        this.tbProyectoOtassZonalCollection = tbProyectoOtassZonalCollection;
 //    }
-    public TbProyectoOtass getTbProyectoOtass() {
-        return tbProyectoOtass;
-    }
+	public TbProyectoOtass getTbProyectoOtass() {
+		return tbProyectoOtass;
+	}
 
-    public void setTbProyectoOtass(TbProyectoOtass tbProyectoOtass) {
-        this.tbProyectoOtass = tbProyectoOtass;
-    }
-    
-    @Override
-    public int hashCode() {
-        int hash = 0;
-        hash += (idActividad != null ? idActividad.hashCode() : 0);
-        return hash;
-    }
+	public void setTbProyectoOtass(TbProyectoOtass tbProyectoOtass) {
+		this.tbProyectoOtass = tbProyectoOtass;
+	}
 
-    @Override
-    public boolean equals(Object object) {
-        // TODO: Warning - this method won't work in the case the id fields are not set
-        if (!(object instanceof TbProyectoOtassActividad)) {
-            return false;
-        }
-        TbProyectoOtassActividad other = (TbProyectoOtassActividad) object;
-        if ((this.idActividad == null && other.idActividad != null) || (this.idActividad != null && !this.idActividad.equals(other.idActividad))) {
-            return false;
-        }
-        return true;
-    }
+	@Override
+	public int hashCode() {
+		int hash = 0;
+		hash += (idActividad != null ? idActividad.hashCode() : 0);
+		return hash;
+	}
 
-    @Override
-    public String toString() {
-        return "entidades.TbProyectoOtassActividad[ idServicio=" + idActividad + " ]";
-    }
-    
+	@Override
+	public boolean equals(Object object) {
+		// TODO: Warning - this method won't work in the case the id fields are not set
+		if (!(object instanceof TbProyectoOtassActividad)) {
+			return false;
+		}
+		TbProyectoOtassActividad other = (TbProyectoOtassActividad) object;
+		if ((this.idActividad == null && other.idActividad != null)
+				|| (this.idActividad != null && !this.idActividad.equals(other.idActividad))) {
+			return false;
+		}
+		return true;
+	}
+
+	@Override
+	public String toString() {
+		return "entidades.TbProyectoOtassActividad[ idServicio=" + idActividad + " ]";
+	}
+
 }

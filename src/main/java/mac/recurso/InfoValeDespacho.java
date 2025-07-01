@@ -13,161 +13,161 @@ import java.math.BigDecimal;
  */
 public class InfoValeDespacho implements Serializable {
 
-    private long idCorrVale;
-    private long idCorrCompra;
-    private String enumVale;
-    private BigDecimal volumenDespacho;
-    private long idPozo;
-    private String descPozo;
-    private String cisternaParticular;
-    private String cisternaEPS;
-    private String nombreCliente;
-    private String zonal;
-    private String codigoMedidor;
-    private Integer volumenInicial;
-    private Integer volumenFinal;
-    private String fechaRegistroVale;
-    private String fechaVencimientoVale;
-    
-    public InfoValeDespacho() {
-    }
+	private long idCorrVale;
+	private long idCorrCompra;
+	private String enumVale;
+	private BigDecimal volumenDespacho;
+	private long idPozo;
+	private String descPozo;
+	private String cisternaParticular;
+	private String cisternaEPS;
+	private String nombreCliente;
+	private String zonal;
+	private String codigoMedidor;
+	private Integer volumenInicial;
+	private Integer volumenFinal;
+	private String fechaRegistroVale;
+	private String fechaVencimientoVale;
 
-    public String getCisternaEPS() {
-        return cisternaEPS;
-    }
+	public InfoValeDespacho() {
+	}
 
-    public void setCisternaEPS(String cisternaEPS) {
-        this.cisternaEPS = cisternaEPS;
-    }
+	public String getCisternaEPS() {
+		return cisternaEPS;
+	}
 
-    public String getCisternaParticular() {
-        return cisternaParticular;
-    }
+	public void setCisternaEPS(String cisternaEPS) {
+		this.cisternaEPS = cisternaEPS;
+	}
 
-    public void setCisternaParticular(String cisternaParticular) {
-        this.cisternaParticular = cisternaParticular;
-    }
+	public String getCisternaParticular() {
+		return cisternaParticular;
+	}
 
-    public String getDescPozo() {
-        return descPozo;
-    }
+	public void setCisternaParticular(String cisternaParticular) {
+		this.cisternaParticular = cisternaParticular;
+	}
 
-    public void setDescPozo(String descPozo) {
-        this.descPozo = descPozo;
-    }
+	public String getDescPozo() {
+		return descPozo;
+	}
 
-    public String getEnumVale() {
-        return enumVale;
-    }
+	public void setDescPozo(String descPozo) {
+		this.descPozo = descPozo;
+	}
 
-    public void setEnumVale(String enumVale) {
-        this.enumVale = enumVale;
-    }
+	public String getEnumVale() {
+		return enumVale;
+	}
 
-    public long getIdCorrVale() {
-        return idCorrVale;
-    }
+	public void setEnumVale(String enumVale) {
+		this.enumVale = enumVale;
+	}
 
-    public void setIdCorrVale(long idCorrVale) {
-        this.idCorrVale = idCorrVale;
-    }
+	public long getIdCorrVale() {
+		return idCorrVale;
+	}
 
-    public long getIdPozo() {
-        return idPozo;
-    }
+	public void setIdCorrVale(long idCorrVale) {
+		this.idCorrVale = idCorrVale;
+	}
 
-    public void setIdPozo(long idPozo) {
-        this.idPozo = idPozo;
-    }
+	public long getIdPozo() {
+		return idPozo;
+	}
 
-    public String getNombreCliente() {
-        return nombreCliente;
-    }
+	public void setIdPozo(long idPozo) {
+		this.idPozo = idPozo;
+	}
 
-    public void setNombreCliente(String nombreCliente) {
-        this.nombreCliente = nombreCliente;
-    }
+	public String getNombreCliente() {
+		return nombreCliente;
+	}
 
-    public BigDecimal getVolumenDespacho() {
-        return volumenDespacho;
-    }
+	public void setNombreCliente(String nombreCliente) {
+		this.nombreCliente = nombreCliente;
+	}
 
-    public void setVolumenDespacho(BigDecimal volumenDespacho) {
-        this.volumenDespacho = volumenDespacho;
-    }
+	public BigDecimal getVolumenDespacho() {
+		return volumenDespacho;
+	}
 
-    public long getIdCorrCompra() {
-        return idCorrCompra;
-    }
+	public void setVolumenDespacho(BigDecimal volumenDespacho) {
+		this.volumenDespacho = volumenDespacho;
+	}
 
-    public void setIdCorrCompra(long idCorrCompra) {
-        this.idCorrCompra = idCorrCompra;
-    }
-    
-    public void setZonal(String zonal){
-        this.zonal = zonal;
-    }
-    
-    public String getZonal(){
-        return zonal;
-    }
+	public long getIdCorrCompra() {
+		return idCorrCompra;
+	}
 
-    public String getFechaRegistroVale() {
-        return fechaRegistroVale;
-    }
+	public void setIdCorrCompra(long idCorrCompra) {
+		this.idCorrCompra = idCorrCompra;
+	}
 
-    public void setFechaRegistroVale(String fechaRegistroVale) {
-        this.fechaRegistroVale = fechaRegistroVale;
-    }
+	public void setZonal(String zonal) {
+		this.zonal = zonal;
+	}
 
-    /**
-     * @return the codigoMedidor
-     */
-    public String getCodigoMedidor() {
-        return codigoMedidor;
-    }
+	public String getZonal() {
+		return zonal;
+	}
 
-    /**
-     * @param codigoMedidor the codigoMedidor to set
-     */
-    public void setCodigoMedidor(String codigoMedidor) {
-        this.codigoMedidor = codigoMedidor;
-    }
+	public String getFechaRegistroVale() {
+		return fechaRegistroVale;
+	}
 
-    /**
-     * @return the volumenInicial
-     */
-    public Integer getVolumenInicial() {
-        return volumenInicial;
-    }
+	public void setFechaRegistroVale(String fechaRegistroVale) {
+		this.fechaRegistroVale = fechaRegistroVale;
+	}
 
-    /**
-     * @param volumenInicial the volumenInicial to set
-     */
-    public void setVolumenInicial(Integer volumenInicial) {
-        this.volumenInicial = volumenInicial;
-    }
+	/**
+	 * @return the codigoMedidor
+	 */
+	public String getCodigoMedidor() {
+		return codigoMedidor;
+	}
 
-    /**
-     * @return the volumenFinal
-     */
-    public Integer getVolumenFinal() {
-        return volumenFinal;
-    }
+	/**
+	 * @param codigoMedidor the codigoMedidor to set
+	 */
+	public void setCodigoMedidor(String codigoMedidor) {
+		this.codigoMedidor = codigoMedidor;
+	}
 
-    /**
-     * @param volumenFinal the volumenFinal to set
-     */
-    public void setVolumenFinal(Integer volumenFinal) {
-        this.volumenFinal = volumenFinal;
-    }
+	/**
+	 * @return the volumenInicial
+	 */
+	public Integer getVolumenInicial() {
+		return volumenInicial;
+	}
 
-    public String getFechaVencimientoVale() {
-        return fechaVencimientoVale;
-    }
+	/**
+	 * @param volumenInicial the volumenInicial to set
+	 */
+	public void setVolumenInicial(Integer volumenInicial) {
+		this.volumenInicial = volumenInicial;
+	}
 
-    public void setFechaVencimientoVale(String fechaVencimientoVale) {
-        this.fechaVencimientoVale = fechaVencimientoVale;
-    }
-    
+	/**
+	 * @return the volumenFinal
+	 */
+	public Integer getVolumenFinal() {
+		return volumenFinal;
+	}
+
+	/**
+	 * @param volumenFinal the volumenFinal to set
+	 */
+	public void setVolumenFinal(Integer volumenFinal) {
+		this.volumenFinal = volumenFinal;
+	}
+
+	public String getFechaVencimientoVale() {
+		return fechaVencimientoVale;
+	}
+
+	public void setFechaVencimientoVale(String fechaVencimientoVale) {
+		this.fechaVencimientoVale = fechaVencimientoVale;
+	}
+
 }

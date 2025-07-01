@@ -5,8 +5,9 @@
 
 package otass.dao;
 
-import comercial.dao.entity.*;
-import otass.entity.TbProyectoOtass;
+import org.springframework.stereotype.Repository;
+
+import comercial.dao.entity.AbstractFacade;
 import otass.entity.TbProyectoOtassPadronDetalle;
 
 /**
@@ -14,9 +15,11 @@ import otass.entity.TbProyectoOtassPadronDetalle;
  * @author USUARIO
  */
 
-public class TbProyectoOtassPadronDetalleFacade extends AbstractFacade<TbProyectoOtassPadronDetalle> implements TbProyectoOtassPadronDetalleFacadeLocal {
-    
-    public TbProyectoOtassPadronDetalleFacade() {
-        super(TbProyectoOtassPadronDetalle.class);
-    }    
+@Repository
+public class TbProyectoOtassPadronDetalleFacade extends AbstractFacade<TbProyectoOtassPadronDetalle>
+		implements TbProyectoOtassPadronDetalleFacadeLocal {
+
+	public TbProyectoOtassPadronDetalleFacade() {
+		super(TbProyectoOtassPadronDetalle.class);
+	}
 }
