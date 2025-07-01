@@ -37,6 +37,8 @@ import mac.dao.ConsultaMACDAOLocal;
 import org.hibernate.Session;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.beans.factory.annotation.Autowired;
+
 import pojo.DetalleServConc;
 import pojo.NotaCobranza;
 import pojo.ReciboFacCol;
@@ -51,10 +53,15 @@ import servicio.ServicioParametros;
 public class AdministrarNotaBusiness implements AdministrarNotaBusinessLocal {
 	private static final long serialVersionUID = 1L;
 	
+	@Autowired
     private ServicioUsuario servicioUsuario;
+	@Autowired
     private AdministrarReciboDAOLocal administrarReciboDAOLocal;
+	@Autowired
     private AdministrarPagosLocal administrarPagosLocal;
+	@Autowired
     private ConsultaMACDAOLocal consultaMACDAOLocal;
+	@Autowired
     private ServicioParametros servicioParametros;
     
     private static Logger verlog = LoggerFactory.getLogger(AdministrarNotaBusiness.class);

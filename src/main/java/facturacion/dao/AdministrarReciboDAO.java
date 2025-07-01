@@ -48,6 +48,7 @@ import org.hibernate.query.Query;
 import org.hibernate.transform.Transformers;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.jdbc.datasource.DataSourceTransactionManager;
 import org.springframework.stereotype.Repository;
 
@@ -81,14 +82,21 @@ public class AdministrarReciboDAO implements AdministrarReciboDAOLocal {
 	
 	private static Logger verlog = LoggerFactory.getLogger(AdministrarReciboDAO.class);
 	
-    private TbReciboFacturacionFacadeLocal tbReciboFacturacionFacadeLocal;
     private DataSource dsComercial;
     private DataSourceTransactionManager traComercial;
     private TbPeriodoFacadeLocal periodoFacadeLocal;
+	
+    @Autowired
+    private TbReciboFacturacionFacadeLocal tbReciboFacturacionFacadeLocal;
+    @Autowired
     private AdministrarAsientosContabilidadDAO administrarAsientosContabilidadDAO;
+    @Autowired
     ServicioUsuario servicioUsuario;
+    @Autowired
     private ServicioParametros servicioParametros;
+    @Autowired
     private AdministrarSolicitudesDAOLocal administrarSolicitudesDAOLocal;
+
 
     public DataSource getDsComercial() {
         return dsComercial;

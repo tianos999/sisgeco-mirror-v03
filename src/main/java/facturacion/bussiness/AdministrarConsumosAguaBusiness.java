@@ -9,6 +9,7 @@ import java.util.ArrayList;
 import java.util.List;
 import medicion.dao.AdministrarPadronLecturasDAOLocal;
 import org.hibernate.Session;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import seguridad.servicios.ServicioUsuario;
 
@@ -22,6 +23,7 @@ public class AdministrarConsumosAguaBusiness implements AdministrarConsumosAguaB
 
     AdministrarConsumosAguaDAOLocal administrarConsumosAguaDAOLocal;
     
+    @Autowired
     private ServicioUsuario servicioUsuario;
     
     AdministrarTablasDAO administrarTablasDAO;

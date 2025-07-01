@@ -21,6 +21,8 @@ import java.util.Date;
 import org.hibernate.Session;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.beans.factory.annotation.Autowired;
+
 import pojo.CronogramaFacturacion;
 import seguridad.servicios.ServicioUsuario;
 
@@ -31,13 +33,13 @@ import seguridad.servicios.ServicioUsuario;
 public class AdministrarCronogramaFacturacionBusiness implements AdministrarCronogramaFacturacionBusinessLocal {
 
     private ProgramaFacturacionDAOLocal programaFacturacionDAOLocal;
-    
+    @Autowired
     private AdministrarTablasDAOLocal administrarTablasDAOLocal;
-    
+    @Autowired
     private TbPeriodoEstadoDistritoFacadeLocal tbPeriodoEstadoDistritoFacadeLocal;
-    
+    @Autowired
     private TbPeriodoFacadeLocal tbPeriodoFacadeLocal;
-    
+    @Autowired
     ServicioUsuario servicioUsuario;
     
     private static Logger verlog = LoggerFactory.getLogger(AdministrarCronogramaFacturacionBusiness.class);

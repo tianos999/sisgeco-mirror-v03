@@ -13,6 +13,8 @@ import helper.Fecha;
 import java.util.Date;
 import org.hibernate.Session;
 import org.hibernate.Transaction;
+import org.springframework.beans.factory.annotation.Autowired;
+
 import pojo.DatosPerdidaOperacionalDespachoCisternaHidrojetNoMonetario;
 import pojo.DatosPerdidaOperacionalPurgas;
 import seguridad.servicios.ServicioUsuario;
@@ -22,7 +24,8 @@ import seguridad.servicios.ServicioUsuario;
  * @author papu
  */
 public class BusinessGisteco implements BusinessGistecoLocal {
-
+	
+	@Autowired
     private ServicioUsuario servicioUsuario;
 
     @Override

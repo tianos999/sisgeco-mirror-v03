@@ -12,6 +12,7 @@ import java.math.BigDecimal;
 import java.util.Date;
 import java.util.List;
 
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import pojo.SuministroParaEnvioReciboPorSMS;
@@ -31,6 +32,8 @@ import to.TO_ReciboFacturacion;
 @Service("administrarReciboFacade")
 public class AdministrarReciboFacade implements AdministrarReciboFacadeLocal {
 	private static final long serialVersionUID = 1L;
+	
+	@Autowired
     private AdministrarReciboBusinessLocal administrarReciboBusinessLocal;
 
     @Override
