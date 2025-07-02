@@ -10,21 +10,21 @@ package pojo;
  * @author Roberto Carlos
  */
 public class DatosDocumentoNotificar {
-        
-    ObjetoNegociacion objetoNegociacion;
 
-    public DatosDocumentoNotificar() {
-    }
+	ObjetoNegociacion objetoNegociacion;
 
-    public DatosDocumentoNotificar(ObjetoNegociacion objetoNegociacion) {
-        this.objetoNegociacion = objetoNegociacion;
-    }
+	public DatosDocumentoNotificar() {
+	}
 
-    public ObjetoNegociacion getObjetoNegociacion() {
-        return objetoNegociacion;
-    }
+	public DatosDocumentoNotificar(ObjetoNegociacion objetoNegociacion) {
+		this.objetoNegociacion = objetoNegociacion;
+	}
 
-    public void setObjetoNegociacion(ObjetoNegociacion objetoNegociacion) {
-        this.objetoNegociacion = objetoNegociacion;
-    }        
+	public ObjetoNegociacion getObjetoNegociacion() {
+		return objetoNegociacion;
+	}
+
+	public void setObjetoNegociacion(ObjetoNegociacion objetoNegociacion) {
+		this.objetoNegociacion = objetoNegociacion;
+	}
 }

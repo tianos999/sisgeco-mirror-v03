@@ -1,7 +1,3 @@
-/*
- * To change this template, choose Tools | Templates
- * and open the template in the editor.
- */
 package facturacion.dao;
 
 import comercial.dao.entity.TbAvanceCicloConsumoImporteFacade;
@@ -9,9 +5,9 @@ import comercial.entity.TbAvanceCicloConsumoImporte;
 import comercial.entity.TbAvanceCicloConsumoImportePK;
 import java.util.List;
 import javax.sql.DataSource;
-import org.hibernate.Query;
 import org.hibernate.Session;
 import org.hibernate.Transaction;
+import org.hibernate.query.Query;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.jdbc.datasource.DataSourceTransactionManager;
@@ -82,8 +78,11 @@ public class AdministrarConsumosAguaDAO  implements AdministrarConsumosAguaDAOLo
 
         List<TbAvanceCicloConsumoImporte> ListTbAvanceCicloConsumoImporte = null;
         try {
-
-            Query query = s.createQuery("from TbAvanceCicloConsumoImporte where tbAvanceCicloConsumoImportePK.periodoAnio=? and tbAvanceCicloConsumoImportePK.periodoMes=? and tbAvanceCicloConsumoImportePK.idProvincia=?").setInteger(0, anio).setInteger(1, mes).setInteger(2, provincia);
+        	Query query = s.createQuery("from TbAvanceCicloConsumoImporte where tbAvanceCicloConsumoImportePK.periodoAnio=? and tbAvanceCicloConsumoImportePK.periodoMes=? and tbAvanceCicloConsumoImportePK.idProvincia=?")
+        		.setParameter(0, anio)
+        		.setParameter(1, mes)
+        		.setParameter(2, provincia);
+            
             if (query != null) {
                 ListTbAvanceCicloConsumoImporte = query.list();
             }

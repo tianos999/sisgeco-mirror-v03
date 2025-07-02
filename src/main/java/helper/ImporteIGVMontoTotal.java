@@ -50,20 +50,13 @@ public class ImporteIGVMontoTotal {
             importeNoImponible = importeNoImponible.add(importeDetalle.getPrecioUnitario().multiply(BigDecimal.valueOf(importeDetalle.getCantidad())));
         }
 
-//        System.out.println("Importe imponible "+importeImponible);
-//        System.out.println("IGV "+iigvmt.IGV);
         iigvmt.montoBruto = importeImponible;
         iigvmt.montoIGV = helper.Funciones.productoIGV(importeImponible, iigvmt.IGV);
-//        System.out.println("monto igv " + iigvmt.montoIGV);
-        //iigvmt.montoTotal = iigvmt.montoBruto.multiply(iigvmt.IGV.add(BigDecimal.ONE)).setScale(2, RoundingMode.HALF_EVEN);        
         iigvmt.montoBruto = iigvmt.montoBruto.add(importeNoImponible);
-//        System.out.println("monto bruto " + iigvmt.montoBruto);
         iigvmt.montoTotal = iigvmt.montoBruto.add(iigvmt.montoIGV);
-//        System.out.println("monto total " + iigvmt.montoTotal);
         iigvmt.montoTotalPago = helper.Funciones.redondeaMonto(iigvmt.montoTotal);
-//        System.out.println("monto total pago " + iigvmt.montoTotalPago);
         iigvmt.redondeo = iigvmt.montoTotalPago.subtract(iigvmt.montoTotal);
-//        System.out.println("redondeo " + iigvmt.redondeo);
+        
         return iigvmt;
     }
     

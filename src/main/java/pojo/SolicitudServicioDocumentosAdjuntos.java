@@ -12,35 +12,35 @@ import java.io.Serializable;
  * @author Pk
  */
 public class SolicitudServicioDocumentosAdjuntos implements Serializable {
-    
-    private String desTipoDocumentoAdjuntoT;
-    private String nombreArchivo;
-    private String url;
-    
-    public SolicitudServicioDocumentosAdjuntos() {
-    }            
 
-    public String getDesTipoDocumentoAdjuntoT() {
-        return desTipoDocumentoAdjuntoT;
-    }
+	private String desTipoDocumentoAdjuntoT;
+	private String nombreArchivo;
+	private String url;
 
-    public void setDesTipoDocumentoAdjuntoT(String desTipoDocumentoAdjuntoT) {
-        this.desTipoDocumentoAdjuntoT = desTipoDocumentoAdjuntoT;
-    }
+	public SolicitudServicioDocumentosAdjuntos() {
+	}
 
-    public String getNombreArchivo() {
-        return nombreArchivo;
-    }
+	public String getDesTipoDocumentoAdjuntoT() {
+		return desTipoDocumentoAdjuntoT;
+	}
 
-    public void setNombreArchivo(String nombreArchivo) {
-        this.nombreArchivo = nombreArchivo;
-    }
+	public void setDesTipoDocumentoAdjuntoT(String desTipoDocumentoAdjuntoT) {
+		this.desTipoDocumentoAdjuntoT = desTipoDocumentoAdjuntoT;
+	}
 
-    public String getUrl() {
-        return url;
-    }
+	public String getNombreArchivo() {
+		return nombreArchivo;
+	}
 
-    public void setUrl(String url) {
-        this.url = url;
-    }        
+	public void setNombreArchivo(String nombreArchivo) {
+		this.nombreArchivo = nombreArchivo;
+	}
+
+	public String getUrl() {
+		return url;
+	}
+
+	public void setUrl(String url) {
+		this.url = url;
+	}
 }

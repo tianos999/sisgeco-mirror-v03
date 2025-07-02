@@ -11,96 +11,108 @@ import java.math.BigInteger;
  *
  * @author test
  */
-public class FactibilidadAguasResiduales implements Serializable{
-    
-    private BigInteger numFactibilidad;
-    private Boolean flagPotencialUsuarioNoDomestico;
-    private String idCiiuT;
-    private String descCiiu;
-    private Boolean flagTratamientoPuntoMuestreo;
-    private Boolean flagTratamientoPuntoMuestreoInterno;
-    private Boolean flagAguasintresnodomesticasIndAguasresidualesaseoydesechos;
-    private Boolean flagCuentacajadescargainternadeaguasresidualesNoDomesticas;
-    private Boolean flagCuentacajadescargainternadeaguasresidualesAseoDesechos;
-    
-    public FactibilidadAguasResiduales(){
-        
-    }
+public class FactibilidadAguasResiduales implements Serializable {
 
-    public BigInteger getNumFactibilidad() {
-        return numFactibilidad;
-    }
+	private BigInteger numFactibilidad;
+	private Boolean flagPotencialUsuarioNoDomestico;
+	private String idCiiuT;
+	private String descCiiu;
+	private Boolean flagTratamientoPuntoMuestreo;
+	private Boolean flagTratamientoPuntoMuestreoInterno;
+	private Boolean flagAguasintresnodomesticasIndAguasresidualesaseoydesechos;
+	private Boolean flagCuentacajadescargainternadeaguasresidualesNoDomesticas;
+	private Boolean flagCuentacajadescargainternadeaguasresidualesAseoDesechos;
 
-    public void setNumFactibilidad(BigInteger numFactibilidad) {
-        this.numFactibilidad = numFactibilidad;
-    }
+	public FactibilidadAguasResiduales() {
 
-    public Boolean getFlagPotencialUsuarioNoDomestico() {
-        return flagPotencialUsuarioNoDomestico;
-    }
+	}
 
-    public void setFlagPotencialUsuarioNoDomestico(Boolean flagPotencialUsuarioNoDomestico) {
-        this.flagPotencialUsuarioNoDomestico = flagPotencialUsuarioNoDomestico;
-    }
+	public BigInteger getNumFactibilidad() {
+		return numFactibilidad;
+	}
 
-    public Boolean getFlagTratamientoPuntoMuestreo() {
-        return flagTratamientoPuntoMuestreo;
-    }
+	public void setNumFactibilidad(BigInteger numFactibilidad) {
+		this.numFactibilidad = numFactibilidad;
+	}
 
-    public void setFlagTratamientoPuntoMuestreo(Boolean flagTratamientoPuntoMuestreo) {
-        this.flagTratamientoPuntoMuestreo = flagTratamientoPuntoMuestreo;
-    }
+	public Boolean getFlagPotencialUsuarioNoDomestico() {
+		return flagPotencialUsuarioNoDomestico;
+	}
 
-    public Boolean getFlagTratamientoPuntoMuestreoInterno() {
-        return flagTratamientoPuntoMuestreoInterno;
-    }
+	public void setFlagPotencialUsuarioNoDomestico(Boolean flagPotencialUsuarioNoDomestico) {
+		this.flagPotencialUsuarioNoDomestico = flagPotencialUsuarioNoDomestico;
+	}
 
-    public void setFlagTratamientoPuntoMuestreoInterno(Boolean flagTratamientoPuntoMuestreoInterno) {
-        this.flagTratamientoPuntoMuestreoInterno = flagTratamientoPuntoMuestreoInterno;
-    }
+	public Boolean getFlagTratamientoPuntoMuestreo() {
+		return flagTratamientoPuntoMuestreo;
+	}
 
-    public String getIdCiiuT() {
-        return idCiiuT;
-    }
+	public void setFlagTratamientoPuntoMuestreo(Boolean flagTratamientoPuntoMuestreo) {
+		this.flagTratamientoPuntoMuestreo = flagTratamientoPuntoMuestreo;
+	}
 
-    public void setIdCiiuT(String idCiiuT) {
-        this.idCiiuT = idCiiuT;
-    }
+	public Boolean getFlagTratamientoPuntoMuestreoInterno() {
+		return flagTratamientoPuntoMuestreoInterno;
+	}
 
-    public String getDescCiiu() {
-        return descCiiu;
-    }
+	public void setFlagTratamientoPuntoMuestreoInterno(Boolean flagTratamientoPuntoMuestreoInterno) {
+		this.flagTratamientoPuntoMuestreoInterno = flagTratamientoPuntoMuestreoInterno;
+	}
 
-    public void setDescCiiu(String descCiiu) {
-        this.descCiiu = descCiiu;
-    }
+	public String getIdCiiuT() {
+		return idCiiuT;
+	}
 
-    public Boolean getFlagAguasintresnodomesticasIndAguasresidualesaseoydesechos() {
-        return flagAguasintresnodomesticasIndAguasresidualesaseoydesechos;
-    }
+	public void setIdCiiuT(String idCiiuT) {
+		this.idCiiuT = idCiiuT;
+	}
 
-    public void setFlagAguasintresnodomesticasIndAguasresidualesaseoydesechos(Boolean flagAguasintresnodomesticasIndAguasresidualesaseoydesechos) {
-        this.flagAguasintresnodomesticasIndAguasresidualesaseoydesechos = flagAguasintresnodomesticasIndAguasresidualesaseoydesechos;
-    }
+	public String getDescCiiu() {
+		return descCiiu;
+	}
 
-    public Boolean getFlagCuentacajadescargainternadeaguasresidualesAseoDesechos() {
-        return flagCuentacajadescargainternadeaguasresidualesAseoDesechos;
-    }
+	public void setDescCiiu(String descCiiu) {
+		this.descCiiu = descCiiu;
+	}
 
-    public void setFlagCuentacajadescargainternadeaguasresidualesAseoDesechos(Boolean flagCuentacajadescargainternadeaguasresidualesAseoDesechos) {
-        this.flagCuentacajadescargainternadeaguasresidualesAseoDesechos = flagCuentacajadescargainternadeaguasresidualesAseoDesechos;
-    }
+	public Boolean getFlagAguasintresnodomesticasIndAguasresidualesaseoydesechos() {
+		return flagAguasintresnodomesticasIndAguasresidualesaseoydesechos;
+	}
 
-    public Boolean getFlagCuentacajadescargainternadeaguasresidualesNoDomesticas() {
-        return flagCuentacajadescargainternadeaguasresidualesNoDomesticas;
-    }
+	public void setFlagAguasintresnodomesticasIndAguasresidualesaseoydesechos(
+			Boolean flagAguasintresnodomesticasIndAguasresidualesaseoydesechos) {
+		this.flagAguasintresnodomesticasIndAguasresidualesaseoydesechos = flagAguasintresnodomesticasIndAguasresidualesaseoydesechos;
+	}
 
-    public void setFlagCuentacajadescargainternadeaguasresidualesNoDomesticas(Boolean flagCuentacajadescargainternadeaguasresidualesNoDomesticas) {
-        this.flagCuentacajadescargainternadeaguasresidualesNoDomesticas = flagCuentacajadescargainternadeaguasresidualesNoDomesticas;
-    }
+	public Boolean getFlagCuentacajadescargainternadeaguasresidualesAseoDesechos() {
+		return flagCuentacajadescargainternadeaguasresidualesAseoDesechos;
+	}
 
-    @Override
-    public String toString() {
-        return "FactibilidadAguasResiduales{" + "numFactibilidad=" + numFactibilidad + ", flagPotencialUsuarioNoDomestico=" + flagPotencialUsuarioNoDomestico + ", idCiiuT=" + idCiiuT + ", descCiiu=" + descCiiu + ", flagTratamientoPuntoMuestreo=" + flagTratamientoPuntoMuestreo + ", flagTratamientoPuntoMuestreoInterno=" + flagTratamientoPuntoMuestreoInterno + ", flagAguasintresnodomesticasIndAguasresidualesaseoydesechos=" + flagAguasintresnodomesticasIndAguasresidualesaseoydesechos + ", flagCuentacajadescargainternadeaguasresidualesNoDomesticas=" + flagCuentacajadescargainternadeaguasresidualesNoDomesticas + ", flagCuentacajadescargainternadeaguasresidualesAseoDesechos=" + flagCuentacajadescargainternadeaguasresidualesAseoDesechos + '}';
-    }
+	public void setFlagCuentacajadescargainternadeaguasresidualesAseoDesechos(
+			Boolean flagCuentacajadescargainternadeaguasresidualesAseoDesechos) {
+		this.flagCuentacajadescargainternadeaguasresidualesAseoDesechos = flagCuentacajadescargainternadeaguasresidualesAseoDesechos;
+	}
+
+	public Boolean getFlagCuentacajadescargainternadeaguasresidualesNoDomesticas() {
+		return flagCuentacajadescargainternadeaguasresidualesNoDomesticas;
+	}
+
+	public void setFlagCuentacajadescargainternadeaguasresidualesNoDomesticas(
+			Boolean flagCuentacajadescargainternadeaguasresidualesNoDomesticas) {
+		this.flagCuentacajadescargainternadeaguasresidualesNoDomesticas = flagCuentacajadescargainternadeaguasresidualesNoDomesticas;
+	}
+
+	@Override
+	public String toString() {
+		return "FactibilidadAguasResiduales{" + "numFactibilidad=" + numFactibilidad
+				+ ", flagPotencialUsuarioNoDomestico=" + flagPotencialUsuarioNoDomestico + ", idCiiuT=" + idCiiuT
+				+ ", descCiiu=" + descCiiu + ", flagTratamientoPuntoMuestreo=" + flagTratamientoPuntoMuestreo
+				+ ", flagTratamientoPuntoMuestreoInterno=" + flagTratamientoPuntoMuestreoInterno
+				+ ", flagAguasintresnodomesticasIndAguasresidualesaseoydesechos="
+				+ flagAguasintresnodomesticasIndAguasresidualesaseoydesechos
+				+ ", flagCuentacajadescargainternadeaguasresidualesNoDomesticas="
+				+ flagCuentacajadescargainternadeaguasresidualesNoDomesticas
+				+ ", flagCuentacajadescargainternadeaguasresidualesAseoDesechos="
+				+ flagCuentacajadescargainternadeaguasresidualesAseoDesechos + '}';
+	}
 }

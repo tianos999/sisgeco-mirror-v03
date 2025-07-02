@@ -14,32 +14,32 @@ import java.math.BigDecimal;
  */
 public class CuotaPagoCredito implements Serializable {
 
-    private Integer numCouta;
-    private BigDecimal montoCuota;
-    private String fechaCuota;
+	private Integer numCouta;
+	private BigDecimal montoCuota;
+	private String fechaCuota;
 
-    public Integer getNumCouta() {
-        return numCouta;
-    }
+	public Integer getNumCouta() {
+		return numCouta;
+	}
 
-    public void setNumCouta(Integer numCouta) {
-        this.numCouta = numCouta;
-    }
+	public void setNumCouta(Integer numCouta) {
+		this.numCouta = numCouta;
+	}
 
-    public BigDecimal getMontoCuota() {
-        return montoCuota;
-    }
+	public BigDecimal getMontoCuota() {
+		return montoCuota;
+	}
 
-    public void setMontoCuota(BigDecimal montoCuota) {
-        this.montoCuota = montoCuota;
-    }
+	public void setMontoCuota(BigDecimal montoCuota) {
+		this.montoCuota = montoCuota;
+	}
 
-    public String getFechaCuota() {
-        return fechaCuota;
-    }
+	public String getFechaCuota() {
+		return fechaCuota;
+	}
 
-    public void setFechaCuota(String fechaCuota) {
-        this.fechaCuota = fechaCuota;
-    }
+	public void setFechaCuota(String fechaCuota) {
+		this.fechaCuota = fechaCuota;
+	}
 
 }

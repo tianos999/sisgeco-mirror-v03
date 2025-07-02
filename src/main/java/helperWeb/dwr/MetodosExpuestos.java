@@ -24,6 +24,7 @@ public class MetodosExpuestos {
     @Autowired
     CalidadBusiness calidadBusiness;
 
+
     public boolean validarRUC(String ruc) {
         return validaRUC(ruc);
     }
@@ -40,8 +41,20 @@ public class MetodosExpuestos {
         return JSONSerializer.toJSON(listas.obtenerListaLocalidadesDeZonal(zonal)).toString();
     }
 
-    public String generarMuestraAleatoriaCloroResidualRedesDeDistribucion(Long idZonal, Long idLocalidad, String inicio, Integer cantidadMuestras, Integer tipo_generado, String array_suministros) throws ParseException, Exception {
-        return JSONSerializer.toJSON(calidadBusiness.generarMuestraAleatoriaCloroResidualRedesDeDistribucion(idZonal, idLocalidad, new Fecha(inicio).getDate(), cantidadMuestras, tipo_generado, array_suministros)).toString();
+    public String generarMuestraAleatoriaCloroResidualRedesDeDistribucion(
+		Long idZonal, Long idLocalidad, String inicio, Integer cantidadMuestras, 
+		Integer tipo_generado, String array_suministros) throws ParseException, Exception {
+    	
+    	// TO DO JAFETH
+    	return null;
+    	
+    	/*
+    	return JSONSerializer.toJSON(
+    		calidadBusiness.generarMuestraAleatoriaCloroResidualRedesDeDistribucion(
+				idZonal, idLocalidad, new Fecha(inicio).getDate(), cantidadMuestras, tipo_generado, array_suministros
+			)
+		).toString();
+		*/
     }
 
     public String obtenerListadoPuntosPorDistrito(Integer tipoBusqueda, Integer idProvincia, Integer idDistrito, Integer idZonal, Integer categoriaPunto) throws ParseException {

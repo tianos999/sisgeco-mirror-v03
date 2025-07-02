@@ -4,10 +4,11 @@
  */
 package pojo;
 
+import java.util.List;
+
 import comercial.entity.TbReclamoInspeccionExterna;
 import comercial.entity.TbReclamoInspeccionInterna;
 import comercial.entity.TbReclamoInspeccionPersona;
-import java.util.List;
 import to.TO_ReciboFacturacion;
 
 /**
@@ -16,70 +17,70 @@ import to.TO_ReciboFacturacion;
  */
 public class ObjetoRegistrarReclamo {
 
-    private DatoSolicitanteReclamo datoSolicitanteReclamo;
-    private List<String> relacionPruebasEntregadas;
-    private List<TO_ReciboFacturacion> listaRecibosFacturacion;
-    private PojoReclamo pojoReclamo;
-    private TbReclamoInspeccionExterna tbReclamoInspeccionExterna;
-    private TbReclamoInspeccionInterna tbReclamoInspeccionInterna;
-    private TbReclamoInspeccionPersona tbReclamoInspeccionPersona;
-    
-    public ObjetoRegistrarReclamo() {
-    }
+	private DatoSolicitanteReclamo datoSolicitanteReclamo;
+	private List<String> relacionPruebasEntregadas;
+	private List<TO_ReciboFacturacion> listaRecibosFacturacion;
+	private PojoReclamo pojoReclamo;
+	private TbReclamoInspeccionExterna tbReclamoInspeccionExterna;
+	private TbReclamoInspeccionInterna tbReclamoInspeccionInterna;
+	private TbReclamoInspeccionPersona tbReclamoInspeccionPersona;
 
-    public DatoSolicitanteReclamo getDatoSolicitanteReclamo() {
-        return datoSolicitanteReclamo;
-    }
+	public ObjetoRegistrarReclamo() {
+	}
 
-    public void setDatoSolicitanteReclamo(DatoSolicitanteReclamo datoSolicitanteReclamo) {
-        this.datoSolicitanteReclamo = datoSolicitanteReclamo;
-    }
+	public DatoSolicitanteReclamo getDatoSolicitanteReclamo() {
+		return datoSolicitanteReclamo;
+	}
 
-    public List<String> getRelacionPruebasEntregadas() {
-        return relacionPruebasEntregadas;
-    }
+	public void setDatoSolicitanteReclamo(DatoSolicitanteReclamo datoSolicitanteReclamo) {
+		this.datoSolicitanteReclamo = datoSolicitanteReclamo;
+	}
 
-    public void setRelacionPruebasEntregadas(List<String> relacionPruebasEntregadas) {
-        this.relacionPruebasEntregadas = relacionPruebasEntregadas;
-    }
+	public List<String> getRelacionPruebasEntregadas() {
+		return relacionPruebasEntregadas;
+	}
 
-    public List<TO_ReciboFacturacion> getListaRecibosFacturacion() {
-        return listaRecibosFacturacion;
-    }
+	public void setRelacionPruebasEntregadas(List<String> relacionPruebasEntregadas) {
+		this.relacionPruebasEntregadas = relacionPruebasEntregadas;
+	}
 
-    public void setListaRecibosFacturacion(List<TO_ReciboFacturacion> listaRecibosFacturacion) {
-        this.listaRecibosFacturacion = listaRecibosFacturacion;
-    }
+	public List<TO_ReciboFacturacion> getListaRecibosFacturacion() {
+		return listaRecibosFacturacion;
+	}
 
-    public PojoReclamo getPojoReclamo() {
-        return pojoReclamo;
-    }
+	public void setListaRecibosFacturacion(List<TO_ReciboFacturacion> listaRecibosFacturacion) {
+		this.listaRecibosFacturacion = listaRecibosFacturacion;
+	}
 
-    public void setPojoReclamo(PojoReclamo pojoReclamo) {
-        this.pojoReclamo = pojoReclamo;
-    }
+	public PojoReclamo getPojoReclamo() {
+		return pojoReclamo;
+	}
 
-    public TbReclamoInspeccionExterna getTbReclamoInspeccionExterna() {
-        return tbReclamoInspeccionExterna;
-    }
+	public void setPojoReclamo(PojoReclamo pojoReclamo) {
+		this.pojoReclamo = pojoReclamo;
+	}
 
-    public void setTbReclamoInspeccionExterna(TbReclamoInspeccionExterna tbReclamoInspeccionExterna) {
-        this.tbReclamoInspeccionExterna = tbReclamoInspeccionExterna;
-    }
+	public TbReclamoInspeccionExterna getTbReclamoInspeccionExterna() {
+		return tbReclamoInspeccionExterna;
+	}
 
-    public TbReclamoInspeccionInterna getTbReclamoInspeccionInterna() {
-        return tbReclamoInspeccionInterna;
-    }
+	public void setTbReclamoInspeccionExterna(TbReclamoInspeccionExterna tbReclamoInspeccionExterna) {
+		this.tbReclamoInspeccionExterna = tbReclamoInspeccionExterna;
+	}
 
-    public void setTbReclamoInspeccionInterna(TbReclamoInspeccionInterna tbReclamoInspeccionInterna) {
-        this.tbReclamoInspeccionInterna = tbReclamoInspeccionInterna;
-    }
+	public TbReclamoInspeccionInterna getTbReclamoInspeccionInterna() {
+		return tbReclamoInspeccionInterna;
+	}
 
-    public TbReclamoInspeccionPersona getTbReclamoInspeccionPersona() {
-        return tbReclamoInspeccionPersona;
-    }
+	public void setTbReclamoInspeccionInterna(TbReclamoInspeccionInterna tbReclamoInspeccionInterna) {
+		this.tbReclamoInspeccionInterna = tbReclamoInspeccionInterna;
+	}
 
-    public void setTbReclamoInspeccionPersona(TbReclamoInspeccionPersona tbReclamoInspeccionPersona) {
-        this.tbReclamoInspeccionPersona = tbReclamoInspeccionPersona;
-    }   
+	public TbReclamoInspeccionPersona getTbReclamoInspeccionPersona() {
+		return tbReclamoInspeccionPersona;
+	}
+
+	public void setTbReclamoInspeccionPersona(TbReclamoInspeccionPersona tbReclamoInspeccionPersona) {
+		this.tbReclamoInspeccionPersona = tbReclamoInspeccionPersona;
+	}
 }

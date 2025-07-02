@@ -7,8 +7,6 @@ package analisisconsumos.dao;
 
 import org.hibernate.Session;
 
-
-
 /**
  *
  * @author Vanessa Velarde Silva
@@ -16,8 +14,8 @@ import org.hibernate.Session;
 
 public interface PaginacionDAOLocal {
 
-    public java.util.List getConsulta(Session s,java.lang.String consulta, int pag_actual, int pag_tamanio);
+	public java.util.List getConsulta(Session s, java.lang.String consulta, int pag_actual, int pag_tamanio);
 
-    public java.util.List getConsulta(Session s,java.lang.String consulta);
-    
+	public java.util.List getConsulta(Session s, java.lang.String consulta);
+
 }

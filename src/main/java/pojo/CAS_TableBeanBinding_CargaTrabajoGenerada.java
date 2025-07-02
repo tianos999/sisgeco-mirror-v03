@@ -5,240 +5,233 @@
 package pojo;
 
 import java.io.Serializable;
-import javax.persistence.Entity;
-import javax.persistence.EntityResult;
-import javax.persistence.FieldResult;
-import javax.persistence.GeneratedValue;
-import javax.persistence.Id;
-import javax.persistence.NamedNativeQueries;
-import javax.persistence.NamedNativeQuery;
-import javax.persistence.SqlResultSetMapping;
+
+import jakarta.persistence.Entity;
+import jakarta.persistence.EntityResult;
+import jakarta.persistence.FieldResult;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.Id;
+import jakarta.persistence.NamedNativeQueries;
+import jakarta.persistence.NamedNativeQuery;
+import jakarta.persistence.SqlResultSetMapping;
+
 /**
  *
  * @author jacosta
  */
 
 @Entity
-@NamedNativeQueries({    
-     @NamedNativeQuery(name = "CAS_TableBeanBinding_CargaTrabajoGenerada.getCargaTrabajo",
-        query = "select * from sp_cas_GenerarCargaTrabajo(?,?);", resultSetMapping = "miMappingGetCargaTrabajoGenerada"),
-     @NamedNativeQuery(name = "CAS_TableBeanBinding_CargaTrabajoGenerada.getCargaTrabajoByAccion",
-        query = "select * from sp_cas_GenerarCargaTrabajoByAccion(?,?,?);", resultSetMapping = "miMappingGetCargaTrabajoGenerada")    
-})
+@NamedNativeQueries({
+		@NamedNativeQuery(name = "CAS_TableBeanBinding_CargaTrabajoGenerada.getCargaTrabajo", query = "select * from sp_cas_GenerarCargaTrabajo(?,?);", resultSetMapping = "miMappingGetCargaTrabajoGenerada"),
+		@NamedNativeQuery(name = "CAS_TableBeanBinding_CargaTrabajoGenerada.getCargaTrabajoByAccion", query = "select * from sp_cas_GenerarCargaTrabajoByAccion(?,?,?);", resultSetMapping = "miMappingGetCargaTrabajoGenerada") })
 @SqlResultSetMapping(name = "miMappingGetCargaTrabajoGenerada", entities = {
-	   @EntityResult(entityClass = CAS_TableBeanBinding_CargaTrabajoGenerada.class, fields = {
-                @FieldResult(name = "idAccion", column = "idaccion"),
-                @FieldResult(name = "numInscripcion", column = "numinscripcion"),
-                @FieldResult(name = "nombreCliente", column = "nombrecliente"),
-                @FieldResult(name = "direccionCliente", column = "direccioncliente"),
-                @FieldResult(name = "codTipoAccion", column = "codtipoaccion"),
-                @FieldResult(name = "descTipoAccion", column = "desctipoaccion"),
-                @FieldResult(name = "fechaRegistro", column = "fecharegistro"),                
-                @FieldResult(name = "fechaRecepcion", column = "fecharecepcion"),
-                @FieldResult(name = "fechaEjecucion", column = "fechaejecucion"),
-                @FieldResult(name = "seEjecuto", column = "v_ejecutada"),
-                @FieldResult(name = "codTipoObservacion", column = "codtipoobservacion"),
-                @FieldResult(name = "obserAccion", column = "observacionaccion"),
-                @FieldResult(name = "obserEjecucion", column = "observacionejecucion"),
-                @FieldResult(name = "numProgramaCorte", column = "numprogcorte"),
-                @FieldResult(name = "idAreaT", column = "v_id_area"),
-                @FieldResult(name = "idUsuario", column = "v_id_usuario"),
-                @FieldResult(name = "dniOperadorEjec1", column = "v_dni_operadorejec1"),
-                @FieldResult(name = "dniOperadorEjec2", column = "v_dni_operadorejec2"),
-                @FieldResult(name = "nroPapeleta", column = "v_dni_nropapeleta"),
-                @FieldResult(name = "dniSupervisor", column = "v_dni_supervisor")
-            }) })
-public class CAS_TableBeanBinding_CargaTrabajoGenerada implements Serializable{
+		@EntityResult(entityClass = CAS_TableBeanBinding_CargaTrabajoGenerada.class, fields = {
+				@FieldResult(name = "idAccion", column = "idaccion"),
+				@FieldResult(name = "numInscripcion", column = "numinscripcion"),
+				@FieldResult(name = "nombreCliente", column = "nombrecliente"),
+				@FieldResult(name = "direccionCliente", column = "direccioncliente"),
+				@FieldResult(name = "codTipoAccion", column = "codtipoaccion"),
+				@FieldResult(name = "descTipoAccion", column = "desctipoaccion"),
+				@FieldResult(name = "fechaRegistro", column = "fecharegistro"),
+				@FieldResult(name = "fechaRecepcion", column = "fecharecepcion"),
+				@FieldResult(name = "fechaEjecucion", column = "fechaejecucion"),
+				@FieldResult(name = "seEjecuto", column = "v_ejecutada"),
+				@FieldResult(name = "codTipoObservacion", column = "codtipoobservacion"),
+				@FieldResult(name = "obserAccion", column = "observacionaccion"),
+				@FieldResult(name = "obserEjecucion", column = "observacionejecucion"),
+				@FieldResult(name = "numProgramaCorte", column = "numprogcorte"),
+				@FieldResult(name = "idAreaT", column = "v_id_area"),
+				@FieldResult(name = "idUsuario", column = "v_id_usuario"),
+				@FieldResult(name = "dniOperadorEjec1", column = "v_dni_operadorejec1"),
+				@FieldResult(name = "dniOperadorEjec2", column = "v_dni_operadorejec2"),
+				@FieldResult(name = "nroPapeleta", column = "v_dni_nropapeleta"),
+				@FieldResult(name = "dniSupervisor", column = "v_dni_supervisor") }) })
+public class CAS_TableBeanBinding_CargaTrabajoGenerada implements Serializable {
 
-    public CAS_TableBeanBinding_CargaTrabajoGenerada() {
-    }
-    
-    public int getCodTipoAccion() {
-        return codTipoAccion;
-    }
+	public CAS_TableBeanBinding_CargaTrabajoGenerada() {
+	}
 
-    public void setCodTipoAccion(int codTipoAccion) {
-        this.codTipoAccion = codTipoAccion;
-    }
-    
+	public int getCodTipoAccion() {
+		return codTipoAccion;
+	}
 
-    public String getCodTipoObservacion() {
-        return codTipoObservacion;
-    }
+	public void setCodTipoAccion(int codTipoAccion) {
+		this.codTipoAccion = codTipoAccion;
+	}
 
-    public void setCodTipoObservacion(String codTipoObservacion) {
-        this.codTipoObservacion = codTipoObservacion;
-    }
-    
+	public String getCodTipoObservacion() {
+		return codTipoObservacion;
+	}
 
-    public String getDescTipoAccion() {
-        return descTipoAccion;
-    }
+	public void setCodTipoObservacion(String codTipoObservacion) {
+		this.codTipoObservacion = codTipoObservacion;
+	}
 
-    public void setDescTipoAccion(String descTipoAccion) {
-        this.descTipoAccion = descTipoAccion;
-    }
-    
+	public String getDescTipoAccion() {
+		return descTipoAccion;
+	}
 
-    public String getDireccionCliente() {
-        return direccionCliente;
-    }
+	public void setDescTipoAccion(String descTipoAccion) {
+		this.descTipoAccion = descTipoAccion;
+	}
 
-    public void setDireccionCliente(String direccionCliente) {
-        this.direccionCliente = direccionCliente;
-    }
+	public String getDireccionCliente() {
+		return direccionCliente;
+	}
 
-    public String getFechaEjecucion() {
-        return fechaEjecucion;
-    }
+	public void setDireccionCliente(String direccionCliente) {
+		this.direccionCliente = direccionCliente;
+	}
 
-    public void setFechaEjecucion(String fechaEjecucion) {
-        this.fechaEjecucion = fechaEjecucion;
-    } 
-    
-    public String getFechaRecepcion() {
-        return fechaRecepcion;
-    }
+	public String getFechaEjecucion() {
+		return fechaEjecucion;
+	}
 
-    public void setFechaRecepcion(String fechaRecepcion) {
-        this.fechaRecepcion = fechaRecepcion;
-    }
+	public void setFechaEjecucion(String fechaEjecucion) {
+		this.fechaEjecucion = fechaEjecucion;
+	}
 
-    public String getFechaRegistro() {
-        return fechaRegistro;
-    }
+	public String getFechaRecepcion() {
+		return fechaRecepcion;
+	}
 
-    public void setFechaRegistro(String fechaRegistro) {
-        this.fechaRegistro = fechaRegistro;
-    }
+	public void setFechaRecepcion(String fechaRecepcion) {
+		this.fechaRecepcion = fechaRecepcion;
+	}
 
-    public Long getIdAccion() {
-        return idAccion;
-    }
+	public String getFechaRegistro() {
+		return fechaRegistro;
+	}
 
-    public void setIdAccion(Long idAccion) {
-        this.idAccion = idAccion;
-    }
+	public void setFechaRegistro(String fechaRegistro) {
+		this.fechaRegistro = fechaRegistro;
+	}
 
-    public String getNombreCliente() {
-        return nombreCliente;
-    }
+	public Long getIdAccion() {
+		return idAccion;
+	}
 
-    public void setNombreCliente(String nombreCliente) {
-        this.nombreCliente = nombreCliente;
-    }
+	public void setIdAccion(Long idAccion) {
+		this.idAccion = idAccion;
+	}
 
-    public String getNroPapeleta() {
-        return nroPapeleta;
-    }
+	public String getNombreCliente() {
+		return nombreCliente;
+	}
 
-    public void setNroPapeleta(String nroPapeleta) {
-        this.nroPapeleta = nroPapeleta;
-    }
+	public void setNombreCliente(String nombreCliente) {
+		this.nombreCliente = nombreCliente;
+	}
 
-    public Long getNumInscripcion() {
-        return numInscripcion;
-    }
+	public String getNroPapeleta() {
+		return nroPapeleta;
+	}
 
-    public void setNumInscripcion(Long numInscripcion) {
-        this.numInscripcion = numInscripcion;
-    }
+	public void setNroPapeleta(String nroPapeleta) {
+		this.nroPapeleta = nroPapeleta;
+	}
 
-    public Long getNumProgramaCorte() {
-        return numProgramaCorte;
-    }
+	public Long getNumInscripcion() {
+		return numInscripcion;
+	}
 
-    public void setNumProgramaCorte(Long numProgramaCorte) {
-        this.numProgramaCorte = numProgramaCorte;
-    }
+	public void setNumInscripcion(Long numInscripcion) {
+		this.numInscripcion = numInscripcion;
+	}
 
-    public String getObserAccion() {
-        return obserAccion;
-    }
+	public Long getNumProgramaCorte() {
+		return numProgramaCorte;
+	}
 
-    public void setObserAccion(String obserAccion) {
-        this.obserAccion = obserAccion;
-    }
+	public void setNumProgramaCorte(Long numProgramaCorte) {
+		this.numProgramaCorte = numProgramaCorte;
+	}
 
-    public String getObserEjecucion() {
-        return obserEjecucion;
-    }
+	public String getObserAccion() {
+		return obserAccion;
+	}
 
-    public void setObserEjecucion(String obserEjecucion) {
-        this.obserEjecucion = obserEjecucion;
-    }
+	public void setObserAccion(String obserAccion) {
+		this.obserAccion = obserAccion;
+	}
 
-    public String getDniOperadorEjec1() {
-        return dniOperadorEjec1;
-    }
+	public String getObserEjecucion() {
+		return obserEjecucion;
+	}
 
-    public void setDniOperadorEjec1(String dniOperadorEjec1) {
-        this.dniOperadorEjec1 = dniOperadorEjec1;
-    }
+	public void setObserEjecucion(String obserEjecucion) {
+		this.obserEjecucion = obserEjecucion;
+	}
 
-    public String getDniOperadorEjec2() {
-        return dniOperadorEjec2;
-    }
+	public String getDniOperadorEjec1() {
+		return dniOperadorEjec1;
+	}
 
-    public void setDniOperadorEjec2(String dniOperadorEjec2) {
-        this.dniOperadorEjec2 = dniOperadorEjec2;
-    }
+	public void setDniOperadorEjec1(String dniOperadorEjec1) {
+		this.dniOperadorEjec1 = dniOperadorEjec1;
+	}
 
-    public String getDniSupervisor() {
-        return dniSupervisor;
-    }
+	public String getDniOperadorEjec2() {
+		return dniOperadorEjec2;
+	}
 
-    public void setDniSupervisor(String dniSupervisor) {
-        this.dniSupervisor = dniSupervisor;
-    }
+	public void setDniOperadorEjec2(String dniOperadorEjec2) {
+		this.dniOperadorEjec2 = dniOperadorEjec2;
+	}
 
-    public Integer getIdAreaT() {
-        return idAreaT;
-    }
+	public String getDniSupervisor() {
+		return dniSupervisor;
+	}
 
-    public void setIdAreaT(Integer idAreaT) {
-        this.idAreaT = idAreaT;
-    }
+	public void setDniSupervisor(String dniSupervisor) {
+		this.dniSupervisor = dniSupervisor;
+	}
 
-    public String getIdUsuario() {
-        return idUsuario;
-    }
+	public Integer getIdAreaT() {
+		return idAreaT;
+	}
 
-    public void setIdUsuario(String idUsuario) {
-        this.idUsuario = idUsuario;
-    }
+	public void setIdAreaT(Integer idAreaT) {
+		this.idAreaT = idAreaT;
+	}
 
-    public Boolean getSeEjecuto() {
-        return seEjecuto;
-    }
+	public String getIdUsuario() {
+		return idUsuario;
+	}
 
-    public void setSeEjecuto(Boolean seEjecuto) {
-        this.seEjecuto = seEjecuto;
-    }
+	public void setIdUsuario(String idUsuario) {
+		this.idUsuario = idUsuario;
+	}
 
-    
-    
-    @Id
-    @GeneratedValue
-    private Long idAccion;
-    private Long numInscripcion;
-    private String nombreCliente;
-    private String direccionCliente;
-    private int codTipoAccion;
-    private String descTipoAccion;
-    private String fechaRegistro;    
-    private String fechaRecepcion;
-    private String fechaEjecucion;
-    private Boolean seEjecuto;
-    private String codTipoObservacion;
-    private String obserAccion;
-    private String obserEjecucion;
-    private Long numProgramaCorte;
-    private Integer idAreaT;
-    private String idUsuario;
-    private String dniOperadorEjec1;
-    private String dniOperadorEjec2;
-    private String nroPapeleta;
-    private String dniSupervisor;
-    
+	public Boolean getSeEjecuto() {
+		return seEjecuto;
+	}
+
+	public void setSeEjecuto(Boolean seEjecuto) {
+		this.seEjecuto = seEjecuto;
+	}
+
+	@Id
+	@GeneratedValue
+	private Long idAccion;
+	private Long numInscripcion;
+	private String nombreCliente;
+	private String direccionCliente;
+	private int codTipoAccion;
+	private String descTipoAccion;
+	private String fechaRegistro;
+	private String fechaRecepcion;
+	private String fechaEjecucion;
+	private Boolean seEjecuto;
+	private String codTipoObservacion;
+	private String obserAccion;
+	private String obserEjecucion;
+	private Long numProgramaCorte;
+	private Integer idAreaT;
+	private String idUsuario;
+	private String dniOperadorEjec1;
+	private String dniOperadorEjec2;
+	private String nroPapeleta;
+	private String dniSupervisor;
+
 }

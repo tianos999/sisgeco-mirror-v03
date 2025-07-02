@@ -11,7 +11,7 @@ import java.util.List;
 import org.apache.commons.fileupload.FileItem;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import org.springframework.web.multipart.commons.CommonsMultipartFile;
+import org.springframework.web.multipart.MultipartFile;
 import pojo.TableBeanBindingFileExcelCuotasConvenioEncargo;
 import to.TO_CuotasConvenioEncargo;
 
@@ -21,7 +21,7 @@ import to.TO_CuotasConvenioEncargo;
  */
 public class SubirFicheroCuotasConvenioEncargado implements Serializable {
 
-    private CommonsMultipartFile archivoSubirFicheroCuotasConvenio;
+    private MultipartFile archivoSubirFicheroCuotasConvenio;
     private boolean subidaExitosa;
     private boolean procesoExitoso;
     private FileItem fileItem;
@@ -42,7 +42,7 @@ public class SubirFicheroCuotasConvenioEncargado implements Serializable {
         listaRepetidos = new ArrayList<TableBeanBindingFileExcelCuotasConvenioEncargo>();
     }
 
-    public CommonsMultipartFile getArchivoSubirFicheroCuotasConvenio() {
+    public MultipartFile getArchivoSubirFicheroCuotasConvenio() {
         return archivoSubirFicheroCuotasConvenio;
     }
 
@@ -54,7 +54,7 @@ public class SubirFicheroCuotasConvenioEncargado implements Serializable {
         this.id_proyecto_CCCE_Mac = id_proyecto_CCCE_Mac;
     }
 
-    public void setArchivoSubirFicheroCuotasConvenio(CommonsMultipartFile archivoSubirFicheroCuotasConvenio) {
+    public void setArchivoSubirFicheroCuotasConvenio(MultipartFile archivoSubirFicheroCuotasConvenio) {
         String nuevonombre = archivoSubirFicheroCuotasConvenio.getOriginalFilename();
         if (nuevonombre.indexOf('.') == -1) {
             nuevonombre = nuevonombre + ".xls";
@@ -63,7 +63,9 @@ public class SubirFicheroCuotasConvenioEncargado implements Serializable {
         String cadHora = "_" + fecha.getDiaMes() + "_" + fecha.getMes() + "_" + fecha.getAnio() + "_" + fecha.getHora() + "_" + fecha.getMinuto() + "_" + fecha.getSegundo();
         nuevonombre = nuevonombre.substring(0, nuevonombre.lastIndexOf('.')).replace(" ", "_") + cadHora
                 + nuevonombre.substring(nuevonombre.lastIndexOf('.'));
-        this.fileItem = archivoSubirFicheroCuotasConvenio.getFileItem();
+        
+        // TO DO JAFETH
+        //this.fileItem = archivoSubirFicheroCuotasConvenio.getFileItem();
         setNombreNeoFile(nuevonombre);
     }
 

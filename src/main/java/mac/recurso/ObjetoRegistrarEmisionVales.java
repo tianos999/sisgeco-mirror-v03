@@ -6,6 +6,7 @@ package mac.recurso;
 
 import java.io.Serializable;
 import java.math.BigDecimal;
+
 import to.TO_ValeGuiaRemision;
 
 /**
@@ -14,144 +15,144 @@ import to.TO_ValeGuiaRemision;
  */
 public class ObjetoRegistrarEmisionVales implements Serializable {
 
-    private long numCompraVale;
-    private BigDecimal cantidadM3;
-    private boolean valesIguales;
-    private long idPozo;
-    private Long numInscripcion;
-    private String descPozo;
-    private String idMedioDespacho;
-    private String placaCisterna;
-    private String idCorrValesGenerados; // servidor 
-    private Integer numZonaDestino;
-    private Integer numViaDestino;    
-    private String referenciaDestino;
-    private BigDecimal importeTotalVale;
-    private int numDiasFechaVencimiento; 
-    
-    private TO_ValeGuiaRemision toValeGuiaRemision;
-       
-    public ObjetoRegistrarEmisionVales() {
-    }
+	private long numCompraVale;
+	private BigDecimal cantidadM3;
+	private boolean valesIguales;
+	private long idPozo;
+	private Long numInscripcion;
+	private String descPozo;
+	private String idMedioDespacho;
+	private String placaCisterna;
+	private String idCorrValesGenerados; // servidor
+	private Integer numZonaDestino;
+	private Integer numViaDestino;
+	private String referenciaDestino;
+	private BigDecimal importeTotalVale;
+	private int numDiasFechaVencimiento;
 
-    public BigDecimal getCantidadM3() {
-        return cantidadM3;
-    }
+	private TO_ValeGuiaRemision toValeGuiaRemision;
 
-    public void setCantidadM3(BigDecimal cantidadM3) {
-        this.cantidadM3 = cantidadM3;
-    }
+	public ObjetoRegistrarEmisionVales() {
+	}
 
-    public String getIdMedioDespacho() {
-        return idMedioDespacho;
-    }
+	public BigDecimal getCantidadM3() {
+		return cantidadM3;
+	}
 
-    public void setIdMedioDespacho(String idMedioDespacho) {
-        this.idMedioDespacho = idMedioDespacho;
-    }
+	public void setCantidadM3(BigDecimal cantidadM3) {
+		this.cantidadM3 = cantidadM3;
+	}
 
-    public long getIdPozo() {
-        return idPozo;
-    }
+	public String getIdMedioDespacho() {
+		return idMedioDespacho;
+	}
 
-    public void setIdPozo(long idPozo) {
-        this.idPozo = idPozo;
-    }
+	public void setIdMedioDespacho(String idMedioDespacho) {
+		this.idMedioDespacho = idMedioDespacho;
+	}
 
-    public long getNumCompraVale() {
-        return numCompraVale;
-    }
+	public long getIdPozo() {
+		return idPozo;
+	}
 
-    public void setNumCompraVale(long numCompraVale) {
-        this.numCompraVale = numCompraVale;
-    }
+	public void setIdPozo(long idPozo) {
+		this.idPozo = idPozo;
+	}
 
-    public String getPlacaCisterna() {
-        return placaCisterna;
-    }
+	public long getNumCompraVale() {
+		return numCompraVale;
+	}
 
-    public void setPlacaCisterna(String placaCisterna) {
-        this.placaCisterna = placaCisterna;
-    }
+	public void setNumCompraVale(long numCompraVale) {
+		this.numCompraVale = numCompraVale;
+	}
 
-    public boolean isValesIguales() {
-        return valesIguales;
-    }
+	public String getPlacaCisterna() {
+		return placaCisterna;
+	}
 
-    public void setValesIguales(boolean valesIguales) {
-        this.valesIguales = valesIguales;
-    }
+	public void setPlacaCisterna(String placaCisterna) {
+		this.placaCisterna = placaCisterna;
+	}
 
-    public String getDescPozo() {
-        return descPozo;
-    }
+	public boolean isValesIguales() {
+		return valesIguales;
+	}
 
-    public void setDescPozo(String descPozo) {
-        this.descPozo = descPozo;
-    }
+	public void setValesIguales(boolean valesIguales) {
+		this.valesIguales = valesIguales;
+	}
 
-    public Long getNumInscripcion() {
-        return numInscripcion;
-    }
+	public String getDescPozo() {
+		return descPozo;
+	}
 
-    public void setNumInscripcion(Long numInscripcion) {
-        this.numInscripcion = numInscripcion;
-    }
+	public void setDescPozo(String descPozo) {
+		this.descPozo = descPozo;
+	}
 
-    public String getIdCorrValesGenerados() {
-        return idCorrValesGenerados;
-    }
+	public Long getNumInscripcion() {
+		return numInscripcion;
+	}
 
-    public void setIdCorrValesGenerados(String idCorrValesGenerados) {
-        this.idCorrValesGenerados = idCorrValesGenerados;
-    }
+	public void setNumInscripcion(Long numInscripcion) {
+		this.numInscripcion = numInscripcion;
+	}
 
-    public Integer getNumViaDestino() {
-        return numViaDestino;
-    }
+	public String getIdCorrValesGenerados() {
+		return idCorrValesGenerados;
+	}
 
-    public void setNumViaDestino(Integer numViaDestino) {
-        this.numViaDestino = numViaDestino;
-    }
+	public void setIdCorrValesGenerados(String idCorrValesGenerados) {
+		this.idCorrValesGenerados = idCorrValesGenerados;
+	}
 
-    public Integer getNumZonaDestino() {
-        return numZonaDestino;
-    }
+	public Integer getNumViaDestino() {
+		return numViaDestino;
+	}
 
-    public void setNumZonaDestino(Integer numZonaDestino) {
-        this.numZonaDestino = numZonaDestino;
-    }
+	public void setNumViaDestino(Integer numViaDestino) {
+		this.numViaDestino = numViaDestino;
+	}
 
-    public BigDecimal getImporteTotalVale() {
-        return importeTotalVale;
-    }
+	public Integer getNumZonaDestino() {
+		return numZonaDestino;
+	}
 
-    public void setImporteTotalVale(BigDecimal importeTotalVale) {
-        this.importeTotalVale = importeTotalVale;
-    }
+	public void setNumZonaDestino(Integer numZonaDestino) {
+		this.numZonaDestino = numZonaDestino;
+	}
 
-    public int getNumDiasFechaVencimiento() {
-        return numDiasFechaVencimiento;
-    }
+	public BigDecimal getImporteTotalVale() {
+		return importeTotalVale;
+	}
 
-    public void setNumDiasFechaVencimiento(int numDiasFechaVencimiento) {
-        this.numDiasFechaVencimiento = numDiasFechaVencimiento;
-    }
+	public void setImporteTotalVale(BigDecimal importeTotalVale) {
+		this.importeTotalVale = importeTotalVale;
+	}
 
-    public TO_ValeGuiaRemision getToValeGuiaRemision() {
-        return toValeGuiaRemision;
-    }
+	public int getNumDiasFechaVencimiento() {
+		return numDiasFechaVencimiento;
+	}
 
-    public void setToValeGuiaRemision(TO_ValeGuiaRemision toValeGuiaRemision) {
-        this.toValeGuiaRemision = toValeGuiaRemision;
-    }
+	public void setNumDiasFechaVencimiento(int numDiasFechaVencimiento) {
+		this.numDiasFechaVencimiento = numDiasFechaVencimiento;
+	}
 
-    public String getReferenciaDestino() {
-        return referenciaDestino;
-    }
+	public TO_ValeGuiaRemision getToValeGuiaRemision() {
+		return toValeGuiaRemision;
+	}
 
-    public void setReferenciaDestino(String referenciaDestino) {
-        this.referenciaDestino = referenciaDestino;
-    }
-    
+	public void setToValeGuiaRemision(TO_ValeGuiaRemision toValeGuiaRemision) {
+		this.toValeGuiaRemision = toValeGuiaRemision;
+	}
+
+	public String getReferenciaDestino() {
+		return referenciaDestino;
+	}
+
+	public void setReferenciaDestino(String referenciaDestino) {
+		this.referenciaDestino = referenciaDestino;
+	}
+
 }

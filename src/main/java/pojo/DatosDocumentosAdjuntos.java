@@ -11,74 +11,76 @@ import java.io.Serializable;
  *
  * @author Pk
  */
-public class DatosDocumentosAdjuntos implements Serializable{
-    
-    private String idTipoDocumentoAdjuntoT;
-    private String url;
-    private byte[] archivo;    
-    private String nombreArchivo;
-    private String contentType;
-    private String extension;
-    private String descripcion;
+public class DatosDocumentosAdjuntos implements Serializable {
 
-    public String getIdTipoDocumentoAdjuntoT() {
-        return idTipoDocumentoAdjuntoT;
-    }
+	private String idTipoDocumentoAdjuntoT;
+	private String url;
+	private byte[] archivo;
+	private String nombreArchivo;
+	private String contentType;
+	private String extension;
+	private String descripcion;
 
-    public void setIdTipoDocumentoAdjuntoT(String idTipoDocumentoAdjuntoT) {
-        this.idTipoDocumentoAdjuntoT = idTipoDocumentoAdjuntoT;
-    }
-    
-    public String getUrl() {
-        return url;
-    }
+	public String getIdTipoDocumentoAdjuntoT() {
+		return idTipoDocumentoAdjuntoT;
+	}
 
-    public void setUrl(String url) {
-        this.url = url;
-    }
+	public void setIdTipoDocumentoAdjuntoT(String idTipoDocumentoAdjuntoT) {
+		this.idTipoDocumentoAdjuntoT = idTipoDocumentoAdjuntoT;
+	}
 
-    public byte[] getArchivo() {
-        return archivo;
-    }
+	public String getUrl() {
+		return url;
+	}
 
-    public void setArchivo(byte[] archivo) {
-        this.archivo = archivo;
-    }
+	public void setUrl(String url) {
+		this.url = url;
+	}
 
-    public String getNombreArchivo() {
-        return nombreArchivo;
-    }
+	public byte[] getArchivo() {
+		return archivo;
+	}
 
-    public void setNombreArchivo(String nombreArchivo) {
-        this.nombreArchivo = nombreArchivo;
-    }
+	public void setArchivo(byte[] archivo) {
+		this.archivo = archivo;
+	}
 
-    public String getContentType() {
-        return contentType;
-    }
+	public String getNombreArchivo() {
+		return nombreArchivo;
+	}
 
-    public void setContentType(String contentType) {
-        this.contentType = contentType;
-    }
+	public void setNombreArchivo(String nombreArchivo) {
+		this.nombreArchivo = nombreArchivo;
+	}
 
-    public String getExtension() {
-        return extension;
-    }
+	public String getContentType() {
+		return contentType;
+	}
 
-    public void setExtension(String extension) {
-        this.extension = extension;
-    }
+	public void setContentType(String contentType) {
+		this.contentType = contentType;
+	}
 
-    public String getDescripcion() {
-        return descripcion;
-    }
+	public String getExtension() {
+		return extension;
+	}
 
-    public void setDescripcion(String descripcion) {
-        this.descripcion = descripcion;
-    }
+	public void setExtension(String extension) {
+		this.extension = extension;
+	}
 
-    @Override
-    public String toString() {
-        return "DatosDocumentosAdjuntos{" + "idTipoDocumentoAdjuntoT=" + idTipoDocumentoAdjuntoT + ", url=" + url + ", archivo=" + archivo + ", nombreArchivo=" + nombreArchivo + ", contentType=" + contentType + ", extension=" + extension + ", descripcion=" + descripcion + '}';
-    }    
+	public String getDescripcion() {
+		return descripcion;
+	}
+
+	public void setDescripcion(String descripcion) {
+		this.descripcion = descripcion;
+	}
+
+	@Override
+	public String toString() {
+		return "DatosDocumentosAdjuntos{" + "idTipoDocumentoAdjuntoT=" + idTipoDocumentoAdjuntoT + ", url=" + url
+				+ ", archivo=" + archivo + ", nombreArchivo=" + nombreArchivo + ", contentType=" + contentType
+				+ ", extension=" + extension + ", descripcion=" + descripcion + '}';
+	}
 }

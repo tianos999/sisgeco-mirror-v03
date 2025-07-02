@@ -1,33 +1,19 @@
-/*
- * To change this license header, choose License Headers in Project Properties.
- * To change this template file, choose Tools | Templates
- * and open the template in the editor.
- */
 package facturacionelectronica.dao;
 
 import comercial.dao.entity.facturacionelectronica.TbComprobantePagoFacadeLocal;
 import comercial.entity.TbComprobantePago;
-import comercial.entity.TbComprobantePagoDetalle;
-import comercial.entity.TbServicio;
 import comercial.helper.Parametro;
-import helper.Fecha;
 import helper.Funciones;
+
 import java.math.BigDecimal;
 import java.util.Date;
 import java.util.List;
-import org.hibernate.Criteria;
 import org.hibernate.HibernateException;
-import org.hibernate.Query;
 import org.hibernate.Session;
-import org.hibernate.criterion.DetachedCriteria;
-import org.hibernate.criterion.MatchMode;
-import org.hibernate.criterion.Order;
-import org.hibernate.criterion.Projections;
-import org.hibernate.criterion.Restrictions;
-import org.hibernate.criterion.Subqueries;
-import org.hibernate.transform.AliasToBeanResultTransformer;
+import org.hibernate.query.Query;
 import org.hibernate.type.StandardBasicTypes;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Repository;
 import to.TO_ComprobantePago;
 import to.TO_Servicio;
 
@@ -35,9 +21,11 @@ import to.TO_Servicio;
  *
  * @author jacostap
  */
+
+@Repository
 public class FacturacionElectronicaDAO {
 
-    @Autowired
+	@Autowired
     private TbComprobantePagoFacadeLocal tbComprobantePagoFacadeLocal;
 
     public FacturacionElectronicaDAO() {
@@ -48,13 +36,23 @@ public class FacturacionElectronicaDAO {
         Long reccolCodigo = 1L;
         synchronized (this) {
             try {
-                Criteria filtro = s.createCriteria(TbComprobantePago.class);
-                filtro.add(Restrictions.eq("reccolSerie", serie));
-                filtro.addOrder(Order.desc("reccolCodigo"));
-                filtro.setProjection(Projections.property("reccolCodigo"));
+            	
+            	String hql = """
+        			SELECT MAX(reccolCodigo) 
+        			FROM TbComprobantePago 
+        			WHERE reccolSerie = :reccolSerie
+        			order by reccolCodigo desc
+    			""";
+            	
+            	Query filtro = s.createQuery(hql, TbComprobantePago.class);
+                filtro.setParameter("reccolSerie", serie);
+                
+                // TO DO JAFETH
+                //filtro.setProjection(Projections.property("reccolCodigo"));
                 filtro.setMaxResults(1);
                 result = filtro.uniqueResult();
                 reccolCodigo = Long.parseLong(result != null ? result.toString() : "0") + 1L;
+                
             } catch (HibernateException ex) {
                 throw ex;
             } finally {
@@ -68,20 +66,29 @@ public class FacturacionElectronicaDAO {
     }
 
     public void actualizarComprobanteAfectadoPorNota(TbComprobantePago tbComprobantePago, Session s) throws Exception {
-        String hql = "UPDATE TbComprobantePago set flagAfectadoNota = true,idCorrComprobanteNota = :idNota, idEstadoReciboT = :idEstado WHERE idCorrComprobante = :idCom";
-        Query query = s.createQuery(hql);        
+        String hql = """
+        	UPDATE 
+        	TbComprobantePago set flagAfectadoNota = true, 
+        	idCorrComprobanteNota = :idNota, 
+        	idEstadoReciboT = :idEstado 
+        	WHERE idCorrComprobante = :idCom""";
+        
+        short idEstado = tbComprobantePago.getIdTipoComprobanteT().equalsIgnoreCase(Parametro.idTipoComprobanteFE_NOTA_CREDITO.getVal()) 
+        	? Parametro.idEstadoReciboFE_EN_NOTA_CREDITO.getShort() : Parametro.idEstadoReciboFE_EN_NOTA_DEBITO.getShort();
+        
+        Query query = s.createQuery(hql);
         query.setParameter("idCom", tbComprobantePago.getTbComprobantePago().getIdCorrComprobante());
-        //query.setParameter("idCom", tbComprobantePago.getIdCorrComprobanteAfectado());
         query.setParameter("idNota", tbComprobantePago.getIdCorrComprobante());
-        query.setParameter("idEstado", tbComprobantePago.getIdTipoComprobanteT().equalsIgnoreCase(Parametro.idTipoComprobanteFE_NOTA_CREDITO.getVal()) ? Parametro.idEstadoReciboFE_EN_NOTA_CREDITO.getShort() : Parametro.idEstadoReciboFE_EN_NOTA_DEBITO.getShort());
+        query.setParameter("idEstado", idEstado);
         query.executeUpdate();
     }
 
     public TO_ComprobantePago buscarDatosComprobantePagoElect(String serie, String numero, Boolean incluirServicios, String[] idsTipoDocumento, Session s) {
 
+    	// TODO JAFETH
+    	/*
         DetachedCriteria totalComprobanteSQ = DetachedCriteria.forClass(TbComprobantePago.class, "compn");
         totalComprobanteSQ.add(Restrictions.eqProperty("compn.tbComprobantePago.idCorrComprobante", "comp.idCorrComprobante"));
-        //totalComprobanteSQ.add(Restrictions.eqProperty("compn.idCorrComprobanteAfectado", "comp.idCorrComprobante"));
         totalComprobanteSQ.setProjection(Projections.sum("compn.totalPendiente"));
 
         TO_ComprobantePago TO_comprobantePago = null;
@@ -111,10 +118,16 @@ public class FacturacionElectronicaDAO {
             TO_comprobantePago.setServicios(this.obtenerServiciosDeComprobantePago(TO_comprobantePago.getId(), s));
         }
         return TO_comprobantePago;
+        */
+        
+        return null;
     }
 
     private List<TO_Servicio> obtenerServiciosDeComprobantePago(Long idComprobante, Session s) {
-        DetachedCriteria tbComprobantePagoDetalleCriteria = DetachedCriteria.forClass(TbComprobantePagoDetalle.class);
+        
+    	// TODO JAFETH
+    	/*
+    	DetachedCriteria tbComprobantePagoDetalleCriteria = DetachedCriteria.forClass(TbComprobantePagoDetalle.class);
         tbComprobantePagoDetalleCriteria.add(Restrictions.eq("tbComprobantePago.id", idComprobante));
         tbComprobantePagoDetalleCriteria.setProjection(Projections.property("numServicio"));
 
@@ -130,10 +143,16 @@ public class FacturacionElectronicaDAO {
         filtro.setResultTransformer(new AliasToBeanResultTransformer(TO_Servicio.class));
 
         return filtro.list();
+        */
+        
+        return null;
     }
 
     public List<TO_ComprobantePago> buscarComprobantesPagoElect(String serie, String numero, String numDocum, String cliente, String[] idsTipoDocumento, Session s) {
-        DetachedCriteria totalComprobanteSQ = DetachedCriteria.forClass(TbComprobantePago.class, "compn");
+        
+    	// TODO JAFETH
+    	/*
+    	DetachedCriteria totalComprobanteSQ = DetachedCriteria.forClass(TbComprobantePago.class, "compn");
         totalComprobanteSQ.add(Restrictions.eqProperty("compn.idCorrComprobanteAfectado", "comp.idCorrComprobante"));
         totalComprobanteSQ.setProjection(Projections.sum("compn.totalPendiente"));
 
@@ -157,10 +176,16 @@ public class FacturacionElectronicaDAO {
 
         filtro.setResultTransformer(new AliasToBeanResultTransformer(TO_ComprobantePago.class));
         return filtro.list();
+        */
+        
+        return null;
     }
 
     public List<TO_ComprobantePago> obtenerComprobantesRangoFechas(Date fechaInicio, Date fechaFin, Session s) {
-
+    	
+    	
+    	// TODO JAFETH
+    	/*
         Criteria filtro = s.createCriteria(TbComprobantePago.class);
         filtro.add(Restrictions.ge("fechaEmision", Fecha.obtenerInicioDia(fechaInicio)));
         filtro.add(Restrictions.le("fechaEmision", Fecha.sumarDiasToFecha(fechaFin, 1)));
@@ -178,31 +203,51 @@ public class FacturacionElectronicaDAO {
 
         filtro.setResultTransformer(new AliasToBeanResultTransformer(TO_ComprobantePago.class));
         return filtro.list();
+        */
+    	
+    	return null;
     }
 
     public BigDecimal obtenerTotalEnNota(Long idCorrComprobante, Session s) {
+    	
+    	// TODO JAFETH
+    	/*
         Criteria filtro = s.createCriteria(TbComprobantePago.class);
         filtro.add(Restrictions.eq("tbComprobantePago.idCorrComprobante", idCorrComprobante));
         filtro.setProjection(Projections.sum("totalPendiente"));
 
         return (BigDecimal) filtro.uniqueResult();
+    	 */
+
+    	return null;
     }
 
     public BigDecimal obtenerTotalComprobante(Long idCorrComprobante, Session s) {
-        Criteria filtro = s.createCriteria(TbComprobantePago.class);
+    	
+    	// TODO JAFETH
+    	/*
+    	Criteria filtro = s.createCriteria(TbComprobantePago.class);
         filtro.add(Restrictions.eq("idCorrComprobante", idCorrComprobante));
         filtro.setProjection(Projections.property("totalPendiente"));
 
         filtro.setMaxResults(1);
         return (BigDecimal) filtro.uniqueResult();
+        */
+        
+        return null;
     }
 
     public String obtenerCabeceraComprobantePago(Session s, Long idCorrComprobante) throws Exception {
         String cabecera;
         try {
-            cabecera = (String) s.createSQLQuery("select * from facturacion_electronica.sp_obtener_cabecera_comprobante_pago_un_registro(?);")
-                    .setLong(0, idCorrComprobante)
-                    .uniqueResult();
+        	
+        	String hql = """
+    			select * from facturacion_electronica.sp_obtener_cabecera_comprobante_pago_un_registro(?);
+    			""";
+        	
+            cabecera = s.createQuery(hql, String.class)
+                .setParameter(0, idCorrComprobante)
+                .uniqueResult();
         } catch (Exception e) {
             throw e;
         }
@@ -212,9 +257,14 @@ public class FacturacionElectronicaDAO {
     public List<String> obtenerDetalleComprobantePago(Session s, Long idCorrComprobante) throws Exception {
         List<String> listaDetalle;
         try {
-            listaDetalle = s.createSQLQuery("select * from facturacion_electronica.sp_obtener_detalle_comprobante_pago_un_registro(?);")
-                    .setLong(0, idCorrComprobante)
-                    .list();
+        	
+        	String hql = """
+    			select * from facturacion_electronica.sp_obtener_detalle_comprobante_pago_un_registro(?);
+    			""";
+        	
+            listaDetalle = s.createQuery(hql, String.class)
+                .setParameter(0, idCorrComprobante)
+                .list();
         } catch (Exception e) {
             throw e;
         }
@@ -224,9 +274,14 @@ public class FacturacionElectronicaDAO {
     public List<String> obtenerTributoComprobantePago(Session s, Long idCorrComprobante) throws Exception {
         List<String> listaDetalle;
         try {
-            listaDetalle = s.createSQLQuery("select * from facturacion_electronica.sp_obtener_tributo_comprobante_pago_un_registro(?);")
-                    .setLong(0, idCorrComprobante)
-                    .list();
+        	
+        	String hql = """
+    			select * from facturacion_electronica.sp_obtener_tributo_comprobante_pago_un_registro(?);
+    			""";
+        	
+            listaDetalle = s.createQuery(hql, String.class)
+                .setParameter(0, idCorrComprobante)
+                .list();
         } catch (Exception e) {
             throw e;
         }
@@ -236,9 +291,14 @@ public class FacturacionElectronicaDAO {
     public List<String> obtenerLeyendaComprobantePago(Session s, Long idCorrComprobante) throws Exception {
         List<String> listaDetalle;
         try {
-            listaDetalle = s.createSQLQuery("select * from facturacion_electronica.sp_obtener_leyenda_comprobante_pago_un_registro(?);")
-                    .setLong(0, idCorrComprobante)
-                    .list();
+        	
+        	String hql = """
+    			select * from facturacion_electronica.sp_obtener_leyenda_comprobante_pago_un_registro(?);
+    			""";
+        	
+            listaDetalle = s.createQuery(hql, String.class)
+                .setParameter(0, idCorrComprobante)
+                .list();
         } catch (Exception e) {
             throw e;
         }
@@ -248,9 +308,14 @@ public class FacturacionElectronicaDAO {
     public String obtenerCabeceraComprobantePagoNota(Session s, Long idCorrComprobante) throws Exception {
         String cabeceraNota;
         try {
-            cabeceraNota = (String) s.createSQLQuery("select * from facturacion_electronica.sp_obtener_cabecera_comprobante_pago_nota_un_registro(?);")
-                    .setLong(0, idCorrComprobante)
-                    .uniqueResult();
+        	
+        	String hql = """
+    			select * from facturacion_electronica.sp_obtener_cabecera_comprobante_pago_nota_un_registro(?);
+    			""";
+        	
+            cabeceraNota = s.createQuery(hql, String.class)
+                .setParameter(0, idCorrComprobante)
+                .uniqueResult();
         } catch (Exception e) {
             throw e;
         }
@@ -260,9 +325,14 @@ public class FacturacionElectronicaDAO {
     public String obtenerComunicacionBajaComprobantePago(Session s, Long idCorrComprobante) throws Exception {
         String comunicacionBaja;
         try {
-            comunicacionBaja = (String) s.createSQLQuery("select * from facturacion_electronica.sp_obtener_baja_comprobante_pago_un_registro(?);")
-                    .setLong(0, idCorrComprobante)
-                    .uniqueResult();
+        	
+        	String hql = """
+    			select * from facturacion_electronica.sp_obtener_baja_comprobante_pago_un_registro(?);
+    			""";
+        	
+            comunicacionBaja = s.createQuery(hql, String.class)
+                .setParameter(0, idCorrComprobante)
+                .uniqueResult();
         } catch (Exception e) {
             throw e;
         }
@@ -285,9 +355,14 @@ public class FacturacionElectronicaDAO {
     public String obtenerComprobantePago_Envio_OSE_SUNAT(Session s, Long idCorrComprobante) throws Exception {
         String contenidoParaOSE;
         try {
-            contenidoParaOSE = (String) s.createSQLQuery("select * from facturacion_electronica.sp_obtener_comprobante_pago_envio_nubefact(?);")
-                    .setLong(0, idCorrComprobante)
-                    .uniqueResult();
+        	
+        	String hql = """
+    			select * from facturacion_electronica.sp_obtener_comprobante_pago_envio_nubefact(?);
+    			""";
+        	
+            contenidoParaOSE = s.createQuery(hql, String.class)
+	            .setParameter(0, idCorrComprobante)
+	            .uniqueResult();
         } catch (Exception e) {
             throw e;
         }
@@ -297,14 +372,19 @@ public class FacturacionElectronicaDAO {
     public List<String> obtenerEstructuraEnvioServiciosPublicos(Session s, String idTipoComprobanteEnviar, String fechaInicio, String fechaFin, String fechaEmision, Integer periodoAnio, Integer periodoMes) throws Exception {
         List<String> estructuraEnvio;
         try {
-            estructuraEnvio = s.createSQLQuery("select * from facturacion_electronica.sp_estructura_envio_comproba_electro_servi_publicos(?,?,?,?,?,?);")
-                    .setString(0, idTipoComprobanteEnviar)
-                    .setString(1, fechaInicio)
-                    .setString(2, fechaFin)
-                    .setParameter(3, periodoAnio, StandardBasicTypes.INTEGER)
-                    .setParameter(4, periodoMes, StandardBasicTypes.INTEGER)
-                    .setString(5, fechaEmision)
-                    .list();
+        	
+        	String hql = """
+    			select * from facturacion_electronica.sp_estructura_envio_comproba_electro_servi_publicos(?,?,?,?,?,?);
+    			""";
+        	
+            estructuraEnvio = s.createQuery(hql, String.class)
+	            .setParameter(0, idTipoComprobanteEnviar)
+	            .setParameter(1, fechaInicio)
+	            .setParameter(2, fechaFin)
+	            .setParameter(3, periodoAnio, StandardBasicTypes.INTEGER)
+	            .setParameter(4, periodoMes, StandardBasicTypes.INTEGER)
+	            .setParameter(5, fechaEmision)
+	            .list();
         } catch (Exception e) {
             throw e;
         }
@@ -314,31 +394,41 @@ public class FacturacionElectronicaDAO {
     public List<String> obtenerEstructuraEnvioBajaServiciosPublicos(Session s, String idTipoComprobanteEnviar, String fechaInicio, String fechaFin, String fechaEmision, Integer periodoAnio, Integer periodoMes) throws Exception {
         List<String> estructuraEnvioBaja;
         try {
-            estructuraEnvioBaja = s.createSQLQuery("select * from facturacion_electronica.sp_estructura_baja_comproba_electro_servi_publicos(?,?,?,?,?,?);")
-                    .setString(0, idTipoComprobanteEnviar)
-                    .setString(1, fechaInicio)
-                    .setString(2, fechaFin)
-                    .setParameter(3, periodoAnio, StandardBasicTypes.INTEGER)
-                    .setParameter(4, periodoMes, StandardBasicTypes.INTEGER)
-                    .setString(5, fechaEmision)
-                    .list();
+        	
+        	String hql = """
+    			select * from facturacion_electronica.sp_estructura_baja_comproba_electro_servi_publicos(?,?,?,?,?,?);
+    			""";
+        	
+            estructuraEnvioBaja = s.createQuery(hql, String.class)
+	            .setParameter(0, idTipoComprobanteEnviar)
+	            .setParameter(1, fechaInicio)
+	            .setParameter(2, fechaFin)
+	            .setParameter(3, periodoAnio, StandardBasicTypes.INTEGER)
+	            .setParameter(4, periodoMes, StandardBasicTypes.INTEGER)
+	            .setParameter(5, fechaEmision)
+	            .list();
         } catch (Exception e) {
             throw e;
         }
+        
         return estructuraEnvioBaja;
     }
     
     public String marcarFlagArchivoGeneradoRecibosServiciosPublicos(Session s, String idTipoComprobanteEnviar, String fechaInicio, String fechaFin, String fechaEmision, Integer periodoAnio, Integer periodoMes) throws Exception {
         String mensajeConfirmacion;
         try {
-            mensajeConfirmacion = (String)s.createSQLQuery("select * from facturacion_electronica.sp_actu_flag_archivo_generado_reci_servi_publicos(?,?,?,?,?,?);")
-                    .setString(0, idTipoComprobanteEnviar)
-                    .setString(1, fechaInicio)
-                    .setString(2, fechaFin)
-                    .setParameter(3, periodoAnio, StandardBasicTypes.INTEGER)
-                    .setParameter(4, periodoMes, StandardBasicTypes.INTEGER)
-                    .setString(5, fechaEmision)
-                    .uniqueResult();
+        	
+        	String hql = """
+    			select * from facturacion_electronica.sp_actu_flag_archivo_generado_reci_servi_publicos(?,?,?,?,?,?);
+    			""";
+        	
+        	mensajeConfirmacion = s.createQuery(hql, String.class)
+	            .setParameter(0, idTipoComprobanteEnviar)
+	            .setParameter(1, fechaInicio)
+	            .setParameter(2, fechaFin)
+	            .setParameter(3, periodoAnio, StandardBasicTypes.INTEGER)
+	            .setParameter(4, periodoMes, StandardBasicTypes.INTEGER)
+	            .setParameter(5, fechaEmision).uniqueResult();
         } catch (Exception e) {
             throw e;
         }
@@ -348,8 +438,8 @@ public class FacturacionElectronicaDAO {
     public TbComprobantePago buscarComprobantePagoNumSolicitud(Session s, Long numSolicitud) throws Exception {
         TbComprobantePago tbComprobantePago;
         try {
-            tbComprobantePago = (TbComprobantePago)s.getNamedQuery("TbComprobantePago.findByNumSolicitud")
-                .setLong("numSolicitud", numSolicitud)
+            tbComprobantePago = (TbComprobantePago) s.getNamedQuery("TbComprobantePago.findByNumSolicitud")
+                .setParameter("numSolicitud", numSolicitud)
                 .uniqueResult();
         } catch (Exception e) {
             throw e;

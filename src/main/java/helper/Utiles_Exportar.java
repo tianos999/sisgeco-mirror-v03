@@ -30,7 +30,7 @@ public class Utiles_Exportar {
         this.clases = null;
     }
     
-    public Utiles_Exportar( String narch, String extarch, String del, ArrayList dat, ArrayList cl ) {                    
+    public Utiles_Exportar( String narch, String extarch, String del, ArrayList dat, ArrayList cl ) {
         
         this.setNombreArchivo( narch );       
         this.setExtensionArchivo( extarch );

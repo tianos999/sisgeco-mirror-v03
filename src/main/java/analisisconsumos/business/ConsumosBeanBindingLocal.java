@@ -15,9 +15,10 @@ import pojo.TableBeanBinding_PeriodosProcesados;
 
 public interface ConsumosBeanBindingLocal {
 
-    public java.util.List<TableBeanBinding_HistoricoConsumoDiario> getListaHistoricoLecturasDiarias(java.lang.String numInscrip, java.lang.String periodo);
+	public java.util.List<TableBeanBinding_HistoricoConsumoDiario> getListaHistoricoLecturasDiarias(
+			java.lang.String numInscrip, java.lang.String periodo);
 
-    public java.util.List<TableBeanBinding_PeriodosProcesados> getTableBeanBinding_PeriodosProcesados(java.lang.String periodo);
+	public java.util.List<TableBeanBinding_PeriodosProcesados> getTableBeanBinding_PeriodosProcesados(
+			java.lang.String periodo);
 
-        
 }

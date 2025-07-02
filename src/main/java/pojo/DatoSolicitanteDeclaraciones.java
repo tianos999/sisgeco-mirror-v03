@@ -10,192 +10,200 @@ import java.io.Serializable;
  *
  * @author jacosta
  */
-public class DatoSolicitanteDeclaraciones implements Serializable{
+public class DatoSolicitanteDeclaraciones implements Serializable {
 
-        
-    private String idCliente;
-    private String idTipoDocumentoT;
-    private String apellidoPaterno;
-    private String apellidoMaterno;
-    private String nombreCliente;
-    private String emailCliente;
-    private String telefonoCliente;
-    private String celularCliente;
-    private String idTipoFiliacion;
-    private String especifiqueOther;
-    private String motivo;
-    private String idTipoCalidad;
-    private String especifiqueOtherTipoCalidad;
-    private Boolean flagCateDomI;
-    private Boolean flagCateDomII;
-    private Boolean flagCateCome;
-    private Boolean flagCateEsta;
-    private Boolean flagCateIndr;
-    private Boolean flagCateSoci;
-    
-    public DatoSolicitanteDeclaraciones() {
-    }
+	private String idCliente;
+	private String idTipoDocumentoT;
+	private String apellidoPaterno;
+	private String apellidoMaterno;
+	private String nombreCliente;
+	private String emailCliente;
+	private String telefonoCliente;
+	private String celularCliente;
+	private String idTipoFiliacion;
+	private String especifiqueOther;
+	private String motivo;
+	private String idTipoCalidad;
+	private String especifiqueOtherTipoCalidad;
+	private Boolean flagCateDomI;
+	private Boolean flagCateDomII;
+	private Boolean flagCateCome;
+	private Boolean flagCateEsta;
+	private Boolean flagCateIndr;
+	private Boolean flagCateSoci;
 
-    public String getApellidoMaterno() {
-        return apellidoMaterno;
-    }
+	public DatoSolicitanteDeclaraciones() {
+	}
 
-    public void setApellidoMaterno(String apellidoMaterno) {
-        this.apellidoMaterno = apellidoMaterno;
-    }
+	public String getApellidoMaterno() {
+		return apellidoMaterno;
+	}
 
-    public String getApellidoPaterno() {
-        return apellidoPaterno;
-    }
+	public void setApellidoMaterno(String apellidoMaterno) {
+		this.apellidoMaterno = apellidoMaterno;
+	}
 
-    public void setApellidoPaterno(String apellidoPaterno) {
-        this.apellidoPaterno = apellidoPaterno;
-    }
+	public String getApellidoPaterno() {
+		return apellidoPaterno;
+	}
 
-    public String getCelularCliente() {
-        return celularCliente;
-    }
+	public void setApellidoPaterno(String apellidoPaterno) {
+		this.apellidoPaterno = apellidoPaterno;
+	}
 
-    public void setCelularCliente(String celularCliente) {
-        this.celularCliente = celularCliente;
-    }
+	public String getCelularCliente() {
+		return celularCliente;
+	}
 
-    public String getEmailCliente() {
-        return emailCliente;
-    }
+	public void setCelularCliente(String celularCliente) {
+		this.celularCliente = celularCliente;
+	}
 
-    public void setEmailCliente(String emailCliente) {
-        this.emailCliente = emailCliente;
-    }
+	public String getEmailCliente() {
+		return emailCliente;
+	}
 
-    public String getEspecifiqueOther() {
-        return especifiqueOther;
-    }
+	public void setEmailCliente(String emailCliente) {
+		this.emailCliente = emailCliente;
+	}
 
-    public void setEspecifiqueOther(String especifiqueOther) {
-        this.especifiqueOther = especifiqueOther;
-    }
+	public String getEspecifiqueOther() {
+		return especifiqueOther;
+	}
 
-    public String getIdCliente() {
-        return idCliente;
-    }
+	public void setEspecifiqueOther(String especifiqueOther) {
+		this.especifiqueOther = especifiqueOther;
+	}
 
-    public void setIdCliente(String idCliente) {
-        this.idCliente = idCliente;
-    }
+	public String getIdCliente() {
+		return idCliente;
+	}
 
-    public String getIdTipoDocumentoT() {
-        return idTipoDocumentoT;
-    }
+	public void setIdCliente(String idCliente) {
+		this.idCliente = idCliente;
+	}
 
-    public void setIdTipoDocumentoT(String idTipoDocumentoT) {
-        this.idTipoDocumentoT = idTipoDocumentoT;
-    }
+	public String getIdTipoDocumentoT() {
+		return idTipoDocumentoT;
+	}
 
-    public String getIdTipoFiliacion() {
-        return idTipoFiliacion;
-    }
+	public void setIdTipoDocumentoT(String idTipoDocumentoT) {
+		this.idTipoDocumentoT = idTipoDocumentoT;
+	}
 
-    public void setIdTipoFiliacion(String idTipoFiliacion) {
-        this.idTipoFiliacion = idTipoFiliacion;
-    }
+	public String getIdTipoFiliacion() {
+		return idTipoFiliacion;
+	}
 
-    public String getMotivo() {
-        return motivo;
-    }
+	public void setIdTipoFiliacion(String idTipoFiliacion) {
+		this.idTipoFiliacion = idTipoFiliacion;
+	}
 
-    public void setMotivo(String motivo) {
-        this.motivo = motivo;
-    }
+	public String getMotivo() {
+		return motivo;
+	}
 
-    public String getNombreCliente() {
-        return nombreCliente;
-    }
+	public void setMotivo(String motivo) {
+		this.motivo = motivo;
+	}
 
-    public void setNombreCliente(String nombreCliente) {
-        this.nombreCliente = nombreCliente;
-    }
+	public String getNombreCliente() {
+		return nombreCliente;
+	}
 
-    public String getTelefonoCliente() {
-        return telefonoCliente;
-    }
+	public void setNombreCliente(String nombreCliente) {
+		this.nombreCliente = nombreCliente;
+	}
 
-    public void setTelefonoCliente(String telefonoCliente) {
-        this.telefonoCliente = telefonoCliente;
-    }
-    
-    public String getNombreCompleto() {        
-        String aP = this.apellidoPaterno == null || this.apellidoPaterno.trim().isEmpty() ? "" : " " + this.apellidoPaterno.trim();
-        String aM = this.apellidoMaterno == null || this.apellidoMaterno.trim().isEmpty() ? "" : " " + this.apellidoMaterno.trim();
-        return this.nombreCliente + aP + aM;
-    }
+	public String getTelefonoCliente() {
+		return telefonoCliente;
+	}
 
-    public String getEspecifiqueOtherTipoCalidad() {
-        return especifiqueOtherTipoCalidad;
-    }
+	public void setTelefonoCliente(String telefonoCliente) {
+		this.telefonoCliente = telefonoCliente;
+	}
 
-    public void setEspecifiqueOtherTipoCalidad(String especifiqueOtherTipoCalidad) {
-        this.especifiqueOtherTipoCalidad = especifiqueOtherTipoCalidad;
-    }
+	public String getNombreCompleto() {
+		String aP = this.apellidoPaterno == null || this.apellidoPaterno.trim().isEmpty() ? ""
+				: " " + this.apellidoPaterno.trim();
+		String aM = this.apellidoMaterno == null || this.apellidoMaterno.trim().isEmpty() ? ""
+				: " " + this.apellidoMaterno.trim();
+		return this.nombreCliente + aP + aM;
+	}
 
-    public Boolean getFlagCateCome() {
-        return flagCateCome;
-    }
+	public String getEspecifiqueOtherTipoCalidad() {
+		return especifiqueOtherTipoCalidad;
+	}
 
-    public void setFlagCateCome(Boolean flagCateCome) {
-        this.flagCateCome = flagCateCome;
-    }
+	public void setEspecifiqueOtherTipoCalidad(String especifiqueOtherTipoCalidad) {
+		this.especifiqueOtherTipoCalidad = especifiqueOtherTipoCalidad;
+	}
 
-    public Boolean getFlagCateDomI() {
-        return flagCateDomI;
-    }
+	public Boolean getFlagCateCome() {
+		return flagCateCome;
+	}
 
-    public void setFlagCateDomI(Boolean flagCateDomI) {
-        this.flagCateDomI = flagCateDomI;
-    }
+	public void setFlagCateCome(Boolean flagCateCome) {
+		this.flagCateCome = flagCateCome;
+	}
 
-    public Boolean getFlagCateDomII() {
-        return flagCateDomII;
-    }
+	public Boolean getFlagCateDomI() {
+		return flagCateDomI;
+	}
 
-    public void setFlagCateDomII(Boolean flagCateDomII) {
-        this.flagCateDomII = flagCateDomII;
-    }
+	public void setFlagCateDomI(Boolean flagCateDomI) {
+		this.flagCateDomI = flagCateDomI;
+	}
 
-    public Boolean getFlagCateEsta() {
-        return flagCateEsta;
-    }
+	public Boolean getFlagCateDomII() {
+		return flagCateDomII;
+	}
 
-    public void setFlagCateEsta(Boolean flagCateEsta) {
-        this.flagCateEsta = flagCateEsta;
-    }
+	public void setFlagCateDomII(Boolean flagCateDomII) {
+		this.flagCateDomII = flagCateDomII;
+	}
 
-    public Boolean getFlagCateIndr() {
-        return flagCateIndr;
-    }
+	public Boolean getFlagCateEsta() {
+		return flagCateEsta;
+	}
 
-    public void setFlagCateIndr(Boolean flagCateIndr) {
-        this.flagCateIndr = flagCateIndr;
-    }
+	public void setFlagCateEsta(Boolean flagCateEsta) {
+		this.flagCateEsta = flagCateEsta;
+	}
 
-    public Boolean getFlagCateSoci() {
-        return flagCateSoci;
-    }
+	public Boolean getFlagCateIndr() {
+		return flagCateIndr;
+	}
 
-    public void setFlagCateSoci(Boolean flagCateSoci) {
-        this.flagCateSoci = flagCateSoci;
-    }
-    
-    public String getIdTipoCalidad() {
-        return idTipoCalidad;
-    }
+	public void setFlagCateIndr(Boolean flagCateIndr) {
+		this.flagCateIndr = flagCateIndr;
+	}
 
-    public void setIdTipoCalidad(String idTipoCalidad) {
-        this.idTipoCalidad = idTipoCalidad;
-    }   
+	public Boolean getFlagCateSoci() {
+		return flagCateSoci;
+	}
 
-    @Override
-    public String toString() {
-        return "DatoSolicitanteDeclaraciones{" + "idCliente=" + idCliente + ", idTipoDocumentoT=" + idTipoDocumentoT + ", apellidoPaterno=" + apellidoPaterno + ", apellidoMaterno=" + apellidoMaterno + ", nombreCliente=" + nombreCliente + ", emailCliente=" + emailCliente + ", telefonoCliente=" + telefonoCliente + ", celularCliente=" + celularCliente + ", idTipoFiliacion=" + idTipoFiliacion + ", especifiqueOther=" + especifiqueOther + ", motivo=" + motivo + ", idTipoCalidad=" + idTipoCalidad + ", especifiqueOtherTipoCalidad=" + especifiqueOtherTipoCalidad + ", flagCateDomI=" + flagCateDomI + ", flagCateDomII=" + flagCateDomII + ", flagCateCome=" + flagCateCome + ", flagCateEsta=" + flagCateEsta + ", flagCateIndr=" + flagCateIndr + ", flagCateSoci=" + flagCateSoci + '}';
-    }    
+	public void setFlagCateSoci(Boolean flagCateSoci) {
+		this.flagCateSoci = flagCateSoci;
+	}
+
+	public String getIdTipoCalidad() {
+		return idTipoCalidad;
+	}
+
+	public void setIdTipoCalidad(String idTipoCalidad) {
+		this.idTipoCalidad = idTipoCalidad;
+	}
+
+	@Override
+	public String toString() {
+		return "DatoSolicitanteDeclaraciones{" + "idCliente=" + idCliente + ", idTipoDocumentoT=" + idTipoDocumentoT
+				+ ", apellidoPaterno=" + apellidoPaterno + ", apellidoMaterno=" + apellidoMaterno + ", nombreCliente="
+				+ nombreCliente + ", emailCliente=" + emailCliente + ", telefonoCliente=" + telefonoCliente
+				+ ", celularCliente=" + celularCliente + ", idTipoFiliacion=" + idTipoFiliacion + ", especifiqueOther="
+				+ especifiqueOther + ", motivo=" + motivo + ", idTipoCalidad=" + idTipoCalidad
+				+ ", especifiqueOtherTipoCalidad=" + especifiqueOtherTipoCalidad + ", flagCateDomI=" + flagCateDomI
+				+ ", flagCateDomII=" + flagCateDomII + ", flagCateCome=" + flagCateCome + ", flagCateEsta="
+				+ flagCateEsta + ", flagCateIndr=" + flagCateIndr + ", flagCateSoci=" + flagCateSoci + '}';
+	}
 }

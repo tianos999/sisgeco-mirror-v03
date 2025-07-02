@@ -7,50 +7,53 @@
 package pojo;
 
 import java.io.Serializable;
-import javax.persistence.Column;
-import javax.persistence.Embeddable;
+
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+
+import jakarta.persistence.Column;
+import jakarta.persistence.Embeddable;
 
 /**
  *
  * @author jacostap
  */
 @Embeddable
-public class fac_TableBeanBinding_Baja_Recibos_SectoresComercialesPK implements Serializable{
-    private static Logger verlog = LoggerFactory.getLogger(fac_TableBeanBinding_Baja_Recibos_SectoresComercialesPK.class);
-    @Column(name = "id_provincia")
-    private Integer idProvincia;
-    @Column(name = "id_distrito")
-    private Integer idDistrito;
-    @Column(name = "id_sector_comercial")
-    private Integer idSectorComercial;
-    
-    public fac_TableBeanBinding_Baja_Recibos_SectoresComercialesPK() {
-    }
+public class fac_TableBeanBinding_Baja_Recibos_SectoresComercialesPK implements Serializable {
+	private static Logger verlog = LoggerFactory
+			.getLogger(fac_TableBeanBinding_Baja_Recibos_SectoresComercialesPK.class);
+	@Column(name = "id_provincia")
+	private Integer idProvincia;
+	@Column(name = "id_distrito")
+	private Integer idDistrito;
+	@Column(name = "id_sector_comercial")
+	private Integer idSectorComercial;
 
-    public Integer getIdProvincia() {
-        return idProvincia;
-    }
+	public fac_TableBeanBinding_Baja_Recibos_SectoresComercialesPK() {
+	}
 
-    public void setIdProvincia(Integer idProvincia) {
-        this.idProvincia = idProvincia;
-    }
+	public Integer getIdProvincia() {
+		return idProvincia;
+	}
 
-    public Integer getIdDistrito() {
-        return idDistrito;
-    }
+	public void setIdProvincia(Integer idProvincia) {
+		this.idProvincia = idProvincia;
+	}
 
-    public void setIdDistrito(Integer idDistrito) {
-        this.idDistrito = idDistrito;
-    }
+	public Integer getIdDistrito() {
+		return idDistrito;
+	}
 
-    public Integer getIdSectorComercial() {
-        return idSectorComercial;
-    }
+	public void setIdDistrito(Integer idDistrito) {
+		this.idDistrito = idDistrito;
+	}
 
-    public void setIdSectorComercial(Integer idSectorComercial) {
-        this.idSectorComercial = idSectorComercial;
-    }
-    
+	public Integer getIdSectorComercial() {
+		return idSectorComercial;
+	}
+
+	public void setIdSectorComercial(Integer idSectorComercial) {
+		this.idSectorComercial = idSectorComercial;
+	}
+
 }

@@ -1,7 +1,3 @@
-/*
- * To change this template, choose Tools | Templates
- * and open the template in the editor.
- */
 package helper;
 
 import catastro.dao.AdministrarSuministroDAOLocal;
@@ -60,7 +56,6 @@ import comercial.entity.TbReciboColateral;
 import comercial.entity.TbReciboFacturacion;
 import comercial.entity.TbReciboFacturacionCargos;
 import comercial.entity.TbReclamoMedioProbatorio;
-import comercial.entity.TbResponsableReclamosProblemas;
 import comercial.entity.TbRutaLectura;
 import comercial.entity.TbRutaReparto;
 import comercial.entity.TbSectorAgua;
@@ -85,7 +80,6 @@ import comercial.entity.TbVia;
 import comercial.entity.TbZona;
 import comercial.entity.TbZonal;
 import comercial.helper.Parametro;
-import static comercial.helper.Parametro.IdTipoOrigenNotaCobranza_REGULARIZACION_POR_SALDO_PENDIENTE;
 import controlmedidores.delegate.GestionDelegate;
 import exceptions.ParseExcelException;
 import helperWeb.HelperCadenas;
@@ -186,7 +180,6 @@ import to.TO_Usuario;
 import to.TO_Zonal;
 import to.TableBeanBindingFileExcelCriticas;
 import java.util.Calendar;
-import javax.mail.Multipart;
 import org.springframework.web.multipart.MultipartFile;
 import otass.entity.TbProyectoOtass;
 import otass.entity.TbProyectoOtassActividad;

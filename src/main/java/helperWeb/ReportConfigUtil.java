@@ -25,7 +25,7 @@ public class ReportConfigUtil {
 	 */
 		
 	private static void setCompileTempDir(ServletContext context, String uri) {
-		//System.setProperty("jasper.reports.compile.temp", context.getRealPath(uri));
+		
 	}
 		
 	/*

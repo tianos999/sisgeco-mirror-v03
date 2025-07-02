@@ -5,113 +5,112 @@
  */
 package otass.pojo;
 
-import to.*;
 import java.io.Serializable;
 
 /**
  *
  * @author root
  */
-public class TO_FichaCatastralCliente_Otass implements Serializable{
-    
-    private String idTipoDocT;
-    private String idCliente;
-    private String nombres;
-    private String apellidoPaterno;
-    private String apellidoMaterno;
-    private String razonSocial;
-    private String telefono;
-    private String celular;    
-    private String idTipoResponsableT;    
-    private String email;    
-    private Boolean flagNombresActualizados;    
+public class TO_FichaCatastralCliente_Otass implements Serializable {
 
-    public String getIdTipoDocT() {
-        return idTipoDocT;
-    }
+	private String idTipoDocT;
+	private String idCliente;
+	private String nombres;
+	private String apellidoPaterno;
+	private String apellidoMaterno;
+	private String razonSocial;
+	private String telefono;
+	private String celular;
+	private String idTipoResponsableT;
+	private String email;
+	private Boolean flagNombresActualizados;
 
-    public void setIdTipoDocT(String idTipoDocT) {
-        this.idTipoDocT = idTipoDocT;
-    }
+	public String getIdTipoDocT() {
+		return idTipoDocT;
+	}
 
-    public String getIdCliente() {
-        return idCliente;
-    }
+	public void setIdTipoDocT(String idTipoDocT) {
+		this.idTipoDocT = idTipoDocT;
+	}
 
-    public void setIdCliente(String idCliente) {
-        this.idCliente = idCliente;
-    }
+	public String getIdCliente() {
+		return idCliente;
+	}
 
-    public String getNombres() {
-        return nombres;
-    }
+	public void setIdCliente(String idCliente) {
+		this.idCliente = idCliente;
+	}
 
-    public void setNombres(String nombres) {
-        this.nombres = nombres;
-    }
+	public String getNombres() {
+		return nombres;
+	}
 
-    public String getApellidoPaterno() {
-        return apellidoPaterno;
-    }
+	public void setNombres(String nombres) {
+		this.nombres = nombres;
+	}
 
-    public void setApellidoPaterno(String apellidoPaterno) {
-        this.apellidoPaterno = apellidoPaterno;
-    }
+	public String getApellidoPaterno() {
+		return apellidoPaterno;
+	}
 
-    public String getApellidoMaterno() {
-        return apellidoMaterno;
-    }
+	public void setApellidoPaterno(String apellidoPaterno) {
+		this.apellidoPaterno = apellidoPaterno;
+	}
 
-    public void setApellidoMaterno(String apellidoMaterno) {
-        this.apellidoMaterno = apellidoMaterno;
-    }
+	public String getApellidoMaterno() {
+		return apellidoMaterno;
+	}
 
-    public String getRazonSocial() {
-        return razonSocial;
-    }
+	public void setApellidoMaterno(String apellidoMaterno) {
+		this.apellidoMaterno = apellidoMaterno;
+	}
 
-    public void setRazonSocial(String razonSocial) {
-        this.razonSocial = razonSocial;
-    }
+	public String getRazonSocial() {
+		return razonSocial;
+	}
 
-    public String getTelefono() {
-        return telefono;
-    }
+	public void setRazonSocial(String razonSocial) {
+		this.razonSocial = razonSocial;
+	}
 
-    public void setTelefono(String telefono) {
-        this.telefono = telefono;
-    }
+	public String getTelefono() {
+		return telefono;
+	}
 
-    public String getCelular() {
-        return celular;
-    }
+	public void setTelefono(String telefono) {
+		this.telefono = telefono;
+	}
 
-    public void setCelular(String celular) {
-        this.celular = celular;
-    }
+	public String getCelular() {
+		return celular;
+	}
 
-    public String getIdTipoResponsableT() {
-        return idTipoResponsableT;
-    }
+	public void setCelular(String celular) {
+		this.celular = celular;
+	}
 
-    public void setIdTipoResponsableT(String idTipoResponsableT) {
-        this.idTipoResponsableT = idTipoResponsableT;
-    }
+	public String getIdTipoResponsableT() {
+		return idTipoResponsableT;
+	}
 
-    public String getEmail() {
-        return email;
-    }
+	public void setIdTipoResponsableT(String idTipoResponsableT) {
+		this.idTipoResponsableT = idTipoResponsableT;
+	}
 
-    public void setEmail(String email) {
-        this.email = email;
-    }    
+	public String getEmail() {
+		return email;
+	}
 
-    public Boolean getFlagNombresActualizados() {
-        return flagNombresActualizados;
-    }
+	public void setEmail(String email) {
+		this.email = email;
+	}
 
-    public void setFlagNombresActualizados(Boolean flagNombresActualizados) {
-        this.flagNombresActualizados = flagNombresActualizados;
-    }
-    
+	public Boolean getFlagNombresActualizados() {
+		return flagNombresActualizados;
+	}
+
+	public void setFlagNombresActualizados(Boolean flagNombresActualizados) {
+		this.flagNombresActualizados = flagNombresActualizados;
+	}
+
 }

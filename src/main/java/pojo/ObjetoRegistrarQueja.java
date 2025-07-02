@@ -12,44 +12,44 @@ import java.util.List;
  */
 public class ObjetoRegistrarQueja {
 
-    private PojoQueja pojoQueja;
-    private DatosQuejaSolicitante datoSolicitanteQueja;
-    private List<String> relacionPruebasEntregadas;
-    private List<DatosDocumentosAdjuntos> listaDocumentosAdjuntos;    
-    
-    public ObjetoRegistrarQueja() {
-    }
+	private PojoQueja pojoQueja;
+	private DatosQuejaSolicitante datoSolicitanteQueja;
+	private List<String> relacionPruebasEntregadas;
+	private List<DatosDocumentosAdjuntos> listaDocumentosAdjuntos;
 
-    public DatosQuejaSolicitante getDatoSolicitanteQueja() {
-        return datoSolicitanteQueja;
-    }
+	public ObjetoRegistrarQueja() {
+	}
 
-    public void setDatoSolicitanteQueja(DatosQuejaSolicitante datoSolicitanteQueja) {
-        this.datoSolicitanteQueja = datoSolicitanteQueja;
-    }
+	public DatosQuejaSolicitante getDatoSolicitanteQueja() {
+		return datoSolicitanteQueja;
+	}
 
-    public List<String> getRelacionPruebasEntregadas() {
-        return relacionPruebasEntregadas;
-    }
+	public void setDatoSolicitanteQueja(DatosQuejaSolicitante datoSolicitanteQueja) {
+		this.datoSolicitanteQueja = datoSolicitanteQueja;
+	}
 
-    public void setRelacionPruebasEntregadas(List<String> relacionPruebasEntregadas) {
-        this.relacionPruebasEntregadas = relacionPruebasEntregadas;
-    }
+	public List<String> getRelacionPruebasEntregadas() {
+		return relacionPruebasEntregadas;
+	}
 
-    public PojoQueja getPojoQueja() {
-        return pojoQueja;
-    }
+	public void setRelacionPruebasEntregadas(List<String> relacionPruebasEntregadas) {
+		this.relacionPruebasEntregadas = relacionPruebasEntregadas;
+	}
 
-    public void setPojoQueja(PojoQueja pojoQueja) {
-        this.pojoQueja = pojoQueja;
-    }
+	public PojoQueja getPojoQueja() {
+		return pojoQueja;
+	}
 
-    public List<DatosDocumentosAdjuntos> getListaDocumentosAdjuntos() {
-        return listaDocumentosAdjuntos;
-    }
+	public void setPojoQueja(PojoQueja pojoQueja) {
+		this.pojoQueja = pojoQueja;
+	}
 
-    public void setListaDocumentosAdjuntos(List<DatosDocumentosAdjuntos> listaDocumentosAdjuntos) {
-        this.listaDocumentosAdjuntos = listaDocumentosAdjuntos;
-    }
-    
+	public List<DatosDocumentosAdjuntos> getListaDocumentosAdjuntos() {
+		return listaDocumentosAdjuntos;
+	}
+
+	public void setListaDocumentosAdjuntos(List<DatosDocumentosAdjuntos> listaDocumentosAdjuntos) {
+		this.listaDocumentosAdjuntos = listaDocumentosAdjuntos;
+	}
+
 }

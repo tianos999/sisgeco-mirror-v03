@@ -12,18 +12,21 @@ import comercial.entity.TbZonalJefe;
 import comercial.helper.Sesion;
 import java.util.List;
 import org.hibernate.Session;
-import org.hibernate.criterion.Restrictions;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.stereotype.Repository;
 
 /**
  *
  * @author test
  */
+
+@Repository
 public class AdministrarTablasDAO implements AdministrarTablasDAOLocal {
 
-    TbZonalJefeFacade TbZonalJefeFacade;
-    private static Logger verlog = LoggerFactory.getLogger(AdministrarTablasDAO.class);
+	private static Logger verlog = LoggerFactory.getLogger(AdministrarTablasDAO.class);
+	
+	TbZonalJefeFacade TbZonalJefeFacade;
 
     @Override
     public TbZonalJefe registrarTbZonalJefe(Session s, TbZonalJefe tbZonalJefe) throws Exception {
@@ -58,7 +61,7 @@ public class AdministrarTablasDAO implements AdministrarTablasDAOLocal {
     @Override
     public void eliminarTbZonalJefe(Session s, TbZonalJefe tbZonalJefe) throws Exception {
         try {
-            s.delete(tbZonalJefe);
+            s.remove(tbZonalJefe);
             s.flush();
         } catch (Exception e) {
             verlog.debug("AdministrarTablasDAO-->eliminarTbZonalJefe",e);
@@ -110,10 +113,11 @@ public class AdministrarTablasDAO implements AdministrarTablasDAOLocal {
         }
         return tbZonal;
     }
+    
     @Override
     public void eliminarTbZonal(Session s, TbZonal tbZonal)throws Exception{
         try {
-            s.delete(tbZonal);
+            s.remove(tbZonal);
             s.flush();
         } catch (Exception e) {
             verlog.debug("AdministrarTablasDAO-->eliminarTbZonal",e);
@@ -122,10 +126,11 @@ public class AdministrarTablasDAO implements AdministrarTablasDAOLocal {
             Sesion.cerrarSession(s);
         }
     }
+    
     @Override
-     public void eliminarTbZonalCoordinadorComercial(Session s,TbZonalCoordinadorComercial tbZonalCoordinadorComercial)throws Exception{
+     public void eliminarTbZonalCoordinadorComercial(Session s,TbZonalCoordinadorComercial tbZonalCoordinadorComercial)throws Exception {
         try {
-            s.delete(tbZonalCoordinadorComercial);
+            s.remove(tbZonalCoordinadorComercial);
             s.flush();
         } catch (Exception e) {
             verlog.debug("AdministrarTablasDAO-->eliminarTbZonalCoordinadorComercial",e);
@@ -134,8 +139,9 @@ public class AdministrarTablasDAO implements AdministrarTablasDAOLocal {
             Sesion.cerrarSession(s);
         }
     }
+    
     @Override
-    public TbZonal buscarTbZonal(Session s,Long id) throws Exception{
+    public TbZonal buscarTbZonal(Session s,Long id) throws Exception {
         TbZonal tbZonal;
         try {
             tbZonal=(TbZonal) s.get(TbZonal.class,id);
@@ -150,12 +156,19 @@ public class AdministrarTablasDAO implements AdministrarTablasDAOLocal {
     }
     
     @Override
-    public List<TbMetasZonales> buscarMetasZonalesPorPeriodo(Session s, Integer mes, Integer anio) throws Exception{
+    public List<TbMetasZonales> buscarMetasZonalesPorPeriodo(Session s, Integer mes, Integer anio) throws Exception {
         List<TbMetasZonales> listaMetas;
         try {
-            listaMetas = s.createCriteria(TbMetasZonales.class)
-                    .add(Restrictions.eq("periodoMes", mes))
-                    .add(Restrictions.eq("periodoAnio", anio)).list();
+        	
+        	String hql = """
+        		FROM TbMetasZonales 
+        		WHERE periodoMes = :periodoMes 
+        		AND periodoAnio = :periodoAnio""";
+        	
+            listaMetas = s.createQuery(hql, TbMetasZonales.class)
+        		.setParameter("periodoMes", mes)
+                .setParameter("periodoAnio", anio)
+            	.list();
         } catch (Exception e) {
             verlog.debug("AdministrarTablasDAO-->buscarTbZonalJefe",e);
             throw e;

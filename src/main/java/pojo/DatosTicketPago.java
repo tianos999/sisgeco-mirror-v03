@@ -8,199 +8,197 @@ package pojo;
 import java.io.Serializable;
 import java.math.BigDecimal;
 import java.util.List;
-import javax.persistence.Entity;
-import javax.persistence.EntityResult;
-import javax.persistence.FieldResult;
-import javax.persistence.Id;
-import javax.persistence.NamedNativeQuery;
-import javax.persistence.SqlResultSetMapping;
-import javax.persistence.Transient;
+
+import jakarta.persistence.Entity;
+import jakarta.persistence.EntityResult;
+import jakarta.persistence.FieldResult;
+import jakarta.persistence.Id;
+import jakarta.persistence.NamedNativeQuery;
+import jakarta.persistence.SqlResultSetMapping;
+import jakarta.persistence.Transient;
 import to.TO_TicketDetalle;
 
- /**
+/**
  *
  * @author Matrix
  */
 @Entity
-@NamedNativeQuery(name = "DatosTicketPago.getDatosTicketPagoCorregir",
-query = "select * from sp_rec_getdatosticketpagocorregir(:v_id_corr_ticket);",
-resultSetMapping = "mappingDatosTicketPago")
+@NamedNativeQuery(name = "DatosTicketPago.getDatosTicketPagoCorregir", query = "select * from sp_rec_getdatosticketpagocorregir(:v_id_corr_ticket);", resultSetMapping = "mappingDatosTicketPago")
 @SqlResultSetMapping(name = "mappingDatosTicketPago", entities = {
-    @EntityResult(entityClass = DatosTicketPago.class, fields = {
-        @FieldResult(name = "idCorrTicket", column = "id_corr_ticket"),
-        @FieldResult(name = "numInscripcion", column = "num_inscripcion"), 
-        @FieldResult(name = "nombreCliente", column = "nombre_cliente"), 
-        @FieldResult(name = "idCliente", column = "id_cliente"), 
-        @FieldResult(name = "monto", column = "monto"), 
-        @FieldResult(name = "idTipoPago", column = "id_tipo_pago"), 
-        @FieldResult(name = "descTipoPago", column = "desc_tipo_pago"), 
-        @FieldResult(name = "dniRecaudador", column = "dni_recaudador"), 
-        @FieldResult(name = "nombreRecaudador", column = "nombre_recaudador"),
-        @FieldResult(name = "idCorrOficina", column = "id_corr_oficina"), 
-        @FieldResult(name = "descOficina", column = "desc_oficina"), 
-        @FieldResult(name = "fechaHora", column = "fecha_hora"),     
-        @FieldResult(name = "idDeposito", column = "v_id_corr_deposito_comercial") ,     
-        @FieldResult(name = "idCierreCajero", column = "v_id_cierre_cajero"),
-        @FieldResult(name = "montoRedondeoCobranza", column = "monto_redondeo_cobranza"),
-        
-    })})
-public class DatosTicketPago implements Serializable{
-    
-    @Id
-    private Long idCorrTicket;
-    private Long numInscripcion;
-    private BigDecimal monto;
-    private BigDecimal montoRedondeoCobranza;
-    private String idCliente;
-    private String nombreCliente;
-    private Integer idTipoPago;
-    private String descTipoPago;
-    private String dniRecaudador;
-    private String nombreRecaudador;
-    private Long idCorrOficina;
-    private String descOficina;
-    private String fechaHora;
-    private Long idDeposito;
-    private Long idCierreCajero;
-    @Transient
-    private PagoRecibo pagoRecibo;
-    @Transient
-    List<TO_TicketDetalle> listRecibosPagados;
+		@EntityResult(entityClass = DatosTicketPago.class, fields = {
+				@FieldResult(name = "idCorrTicket", column = "id_corr_ticket"),
+				@FieldResult(name = "numInscripcion", column = "num_inscripcion"),
+				@FieldResult(name = "nombreCliente", column = "nombre_cliente"),
+				@FieldResult(name = "idCliente", column = "id_cliente"), @FieldResult(name = "monto", column = "monto"),
+				@FieldResult(name = "idTipoPago", column = "id_tipo_pago"),
+				@FieldResult(name = "descTipoPago", column = "desc_tipo_pago"),
+				@FieldResult(name = "dniRecaudador", column = "dni_recaudador"),
+				@FieldResult(name = "nombreRecaudador", column = "nombre_recaudador"),
+				@FieldResult(name = "idCorrOficina", column = "id_corr_oficina"),
+				@FieldResult(name = "descOficina", column = "desc_oficina"),
+				@FieldResult(name = "fechaHora", column = "fecha_hora"),
+				@FieldResult(name = "idDeposito", column = "v_id_corr_deposito_comercial"),
+				@FieldResult(name = "idCierreCajero", column = "v_id_cierre_cajero"),
+				@FieldResult(name = "montoRedondeoCobranza", column = "monto_redondeo_cobranza"),
 
-    public Long getIdCorrTicket() {
-        return idCorrTicket;
-    }
+		}) })
+public class DatosTicketPago implements Serializable {
 
-    public void setIdCorrTicket(Long idCorrTicket) {
-        this.idCorrTicket = idCorrTicket;
-    }
+	@Id
+	private Long idCorrTicket;
+	private Long numInscripcion;
+	private BigDecimal monto;
+	private BigDecimal montoRedondeoCobranza;
+	private String idCliente;
+	private String nombreCliente;
+	private Integer idTipoPago;
+	private String descTipoPago;
+	private String dniRecaudador;
+	private String nombreRecaudador;
+	private Long idCorrOficina;
+	private String descOficina;
+	private String fechaHora;
+	private Long idDeposito;
+	private Long idCierreCajero;
+	@Transient
+	private PagoRecibo pagoRecibo;
+	@Transient
+	List<TO_TicketDetalle> listRecibosPagados;
 
-    public Long getNumInscripcion() {
-        return numInscripcion;
-    }
+	public Long getIdCorrTicket() {
+		return idCorrTicket;
+	}
 
-    public void setNumInscripcion(Long numInscripcion) {
-        this.numInscripcion = numInscripcion;
-    }
+	public void setIdCorrTicket(Long idCorrTicket) {
+		this.idCorrTicket = idCorrTicket;
+	}
 
-    public BigDecimal getMonto() {
-        return monto;
-    }
+	public Long getNumInscripcion() {
+		return numInscripcion;
+	}
 
-    public void setMonto(BigDecimal monto) {
-        this.monto = monto;
-    }
+	public void setNumInscripcion(Long numInscripcion) {
+		this.numInscripcion = numInscripcion;
+	}
 
-    public BigDecimal getMontoRedondeoCobranza() {
-        return montoRedondeoCobranza;
-    }
+	public BigDecimal getMonto() {
+		return monto;
+	}
 
-    public void setMontoRedondeoCobranza(BigDecimal montoRedondeoCobranza) {
-        this.montoRedondeoCobranza = montoRedondeoCobranza;
-    }
+	public void setMonto(BigDecimal monto) {
+		this.monto = monto;
+	}
 
-    public String getNombreCliente() {
-        return nombreCliente;
-    }
+	public BigDecimal getMontoRedondeoCobranza() {
+		return montoRedondeoCobranza;
+	}
 
-    public void setNombreCliente(String nombreCliente) {
-        this.nombreCliente = nombreCliente;
-    }
+	public void setMontoRedondeoCobranza(BigDecimal montoRedondeoCobranza) {
+		this.montoRedondeoCobranza = montoRedondeoCobranza;
+	}
 
-    public Integer getIdTipoPago() {
-        return idTipoPago;
-    }
+	public String getNombreCliente() {
+		return nombreCliente;
+	}
 
-    public void setIdTipoPago(Integer idTipoPago) {
-        this.idTipoPago = idTipoPago;
-    }
+	public void setNombreCliente(String nombreCliente) {
+		this.nombreCliente = nombreCliente;
+	}
 
-    public String getDescTipoPago() {
-        return descTipoPago;
-    }
+	public Integer getIdTipoPago() {
+		return idTipoPago;
+	}
 
-    public void setDescTipoPago(String descTipoPago) {
-        this.descTipoPago = descTipoPago;
-    }
+	public void setIdTipoPago(Integer idTipoPago) {
+		this.idTipoPago = idTipoPago;
+	}
 
-    public String getDniRecaudador() {
-        return dniRecaudador;
-    }
+	public String getDescTipoPago() {
+		return descTipoPago;
+	}
 
-    public void setDniRecaudador(String dniRecaudador) {
-        this.dniRecaudador = dniRecaudador;
-    }
+	public void setDescTipoPago(String descTipoPago) {
+		this.descTipoPago = descTipoPago;
+	}
 
-    public String getNombreRecaudador() {
-        return nombreRecaudador;
-    }
+	public String getDniRecaudador() {
+		return dniRecaudador;
+	}
 
-    public void setNombreRecaudador(String nombreRecaudador) {
-        this.nombreRecaudador = nombreRecaudador;
-    }
+	public void setDniRecaudador(String dniRecaudador) {
+		this.dniRecaudador = dniRecaudador;
+	}
 
-    public Long getIdCorrOficina() {
-        return idCorrOficina;
-    }
+	public String getNombreRecaudador() {
+		return nombreRecaudador;
+	}
 
-    public void setIdCorrOficina(Long idCorrOficina) {
-        this.idCorrOficina = idCorrOficina;
-    }
+	public void setNombreRecaudador(String nombreRecaudador) {
+		this.nombreRecaudador = nombreRecaudador;
+	}
 
-    public String getDescOficina() {
-        return descOficina;
-    }
+	public Long getIdCorrOficina() {
+		return idCorrOficina;
+	}
 
-    public void setDescOficina(String descOficina) {
-        this.descOficina = descOficina;
-    }
+	public void setIdCorrOficina(Long idCorrOficina) {
+		this.idCorrOficina = idCorrOficina;
+	}
 
-    public String getFechaHora() {
-        return fechaHora;
-    }
+	public String getDescOficina() {
+		return descOficina;
+	}
 
-    public void setFechaHora(String fechaHora) {
-        this.fechaHora = fechaHora;
-    }
+	public void setDescOficina(String descOficina) {
+		this.descOficina = descOficina;
+	}
 
-    public String getIdCliente() {
-        return idCliente;
-    }
+	public String getFechaHora() {
+		return fechaHora;
+	}
 
-    public void setIdCliente(String idCliente) {
-        this.idCliente = idCliente;
-    }
+	public void setFechaHora(String fechaHora) {
+		this.fechaHora = fechaHora;
+	}
 
-    public PagoRecibo getPagoRecibo() {
-        return pagoRecibo;
-    }
+	public String getIdCliente() {
+		return idCliente;
+	}
 
-    public void setPagoRecibo(PagoRecibo pagoRecibo) {
-        this.pagoRecibo = pagoRecibo;
-    }
+	public void setIdCliente(String idCliente) {
+		this.idCliente = idCliente;
+	}
 
-    public Long getIdDeposito() {
-        return idDeposito;
-    }
+	public PagoRecibo getPagoRecibo() {
+		return pagoRecibo;
+	}
 
-    public void setIdDeposito(Long idDeposito) {
-        this.idDeposito = idDeposito;
-    }
+	public void setPagoRecibo(PagoRecibo pagoRecibo) {
+		this.pagoRecibo = pagoRecibo;
+	}
 
-    public Long getIdCierreCajero() {
-        return idCierreCajero;
-    }
+	public Long getIdDeposito() {
+		return idDeposito;
+	}
 
-    public void setIdCierreCajero(Long idCierreCajero) {
-        this.idCierreCajero = idCierreCajero;
-    }
+	public void setIdDeposito(Long idDeposito) {
+		this.idDeposito = idDeposito;
+	}
 
-    public List<TO_TicketDetalle> getListRecibosPagados() {
-        return listRecibosPagados;
-    }
+	public Long getIdCierreCajero() {
+		return idCierreCajero;
+	}
 
-    public void setListRecibosPagados(List<TO_TicketDetalle> listRecibosPagados) {
-        this.listRecibosPagados = listRecibosPagados;
-    }
-    
+	public void setIdCierreCajero(Long idCierreCajero) {
+		this.idCierreCajero = idCierreCajero;
+	}
+
+	public List<TO_TicketDetalle> getListRecibosPagados() {
+		return listRecibosPagados;
+	}
+
+	public void setListRecibosPagados(List<TO_TicketDetalle> listRecibosPagados) {
+		this.listRecibosPagados = listRecibosPagados;
+	}
+
 }

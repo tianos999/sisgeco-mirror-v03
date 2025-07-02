@@ -37,8 +37,8 @@ import to.TO_UserSistema;
  * @author cristina
  */
 public class SeguridadDelegate {
-
-    @Autowired
+	
+	@Autowired
     ServicioUsuario servicioUsuario;
 
     public TbSistema buscarTbSistema(Integer codigo) throws Exception {

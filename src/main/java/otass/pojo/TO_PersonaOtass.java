@@ -5,129 +5,127 @@
 package otass.pojo;
 
 import java.io.Serializable;
-import java.util.List;
-import otass.entity.TbProyectoOtassActividad;
 
-public class TO_PersonaOtass implements Serializable{
-        
-    private String idUsuario;
-    private String nombre;
-    private String apellidoPaterno;
-    private String apellidoMaterno;
-    private String nombreCompletoUsuario;
-    private Long idProyectoOtass;
-    private Long idProyectoOtassZonal;    
-    private Integer idTipoPersonalT;    
-    private String desTipoPersonalT;    
-    private String idSuperior;    
-    private String fechaInicioTrabajo;    
-    private String fechaFinTrabajo;    
-    private Boolean flagHabilitado;    
-    
-    public TO_PersonaOtass() {
-    }
+public class TO_PersonaOtass implements Serializable {
 
-    public String getIdUsuario() {
-        return idUsuario;
-    }
+	private String idUsuario;
+	private String nombre;
+	private String apellidoPaterno;
+	private String apellidoMaterno;
+	private String nombreCompletoUsuario;
+	private Long idProyectoOtass;
+	private Long idProyectoOtassZonal;
+	private Integer idTipoPersonalT;
+	private String desTipoPersonalT;
+	private String idSuperior;
+	private String fechaInicioTrabajo;
+	private String fechaFinTrabajo;
+	private Boolean flagHabilitado;
 
-    public void setIdUsuario(String idUsuario) {
-        this.idUsuario = idUsuario;
-    }
+	public TO_PersonaOtass() {
+	}
 
-    public String getNombre() {
-        return nombre;
-    }
+	public String getIdUsuario() {
+		return idUsuario;
+	}
 
-    public void setNombre(String nombre) {
-        this.nombre = nombre;
-    }
+	public void setIdUsuario(String idUsuario) {
+		this.idUsuario = idUsuario;
+	}
 
-    public String getApellidoPaterno() {
-        return apellidoPaterno;
-    }
+	public String getNombre() {
+		return nombre;
+	}
 
-    public void setApellidoPaterno(String apellidoPaterno) {
-        this.apellidoPaterno = apellidoPaterno;
-    }
+	public void setNombre(String nombre) {
+		this.nombre = nombre;
+	}
 
-    public String getApellidoMaterno() {
-        return apellidoMaterno;
-    }
+	public String getApellidoPaterno() {
+		return apellidoPaterno;
+	}
 
-    public void setApellidoMaterno(String apellidoMaterno) {
-        this.apellidoMaterno = apellidoMaterno;
-    }
+	public void setApellidoPaterno(String apellidoPaterno) {
+		this.apellidoPaterno = apellidoPaterno;
+	}
 
-    public String getNombreCompletoUsuario() {
-        return nombreCompletoUsuario;
-    }
+	public String getApellidoMaterno() {
+		return apellidoMaterno;
+	}
 
-    public void setNombreCompletoUsuario(String nombreCompletoUsuario) {
-        this.nombreCompletoUsuario = nombreCompletoUsuario;
-    }
+	public void setApellidoMaterno(String apellidoMaterno) {
+		this.apellidoMaterno = apellidoMaterno;
+	}
 
-    public Integer getIdTipoPersonalT() {
-        return idTipoPersonalT;
-    }
+	public String getNombreCompletoUsuario() {
+		return nombreCompletoUsuario;
+	}
 
-    public void setIdTipoPersonalT(Integer idTipoPersonalT) {
-        this.idTipoPersonalT = idTipoPersonalT;
-    }
+	public void setNombreCompletoUsuario(String nombreCompletoUsuario) {
+		this.nombreCompletoUsuario = nombreCompletoUsuario;
+	}
 
-    public String getDesTipoPersonalT() {
-        return desTipoPersonalT;
-    }
+	public Integer getIdTipoPersonalT() {
+		return idTipoPersonalT;
+	}
 
-    public void setDesTipoPersonalT(String desTipoPersonalT) {
-        this.desTipoPersonalT = desTipoPersonalT;
-    }
+	public void setIdTipoPersonalT(Integer idTipoPersonalT) {
+		this.idTipoPersonalT = idTipoPersonalT;
+	}
 
-    public Long getIdProyectoOtass() {
-        return idProyectoOtass;
-    }
+	public String getDesTipoPersonalT() {
+		return desTipoPersonalT;
+	}
 
-    public void setIdProyectoOtass(Long idProyectoOtass) {
-        this.idProyectoOtass = idProyectoOtass;
-    }
+	public void setDesTipoPersonalT(String desTipoPersonalT) {
+		this.desTipoPersonalT = desTipoPersonalT;
+	}
 
-    public Long getIdProyectoOtassZonal() {
-        return idProyectoOtassZonal;
-    }
+	public Long getIdProyectoOtass() {
+		return idProyectoOtass;
+	}
 
-    public void setIdProyectoOtassZonal(Long idProyectoOtassZonal) {
-        this.idProyectoOtassZonal = idProyectoOtassZonal;
-    }   
+	public void setIdProyectoOtass(Long idProyectoOtass) {
+		this.idProyectoOtass = idProyectoOtass;
+	}
 
-    public String getFechaInicioTrabajo() {
-        return fechaInicioTrabajo;
-    }
+	public Long getIdProyectoOtassZonal() {
+		return idProyectoOtassZonal;
+	}
 
-    public void setFechaInicioTrabajo(String fechaInicioTrabajo) {
-        this.fechaInicioTrabajo = fechaInicioTrabajo;
-    }
+	public void setIdProyectoOtassZonal(Long idProyectoOtassZonal) {
+		this.idProyectoOtassZonal = idProyectoOtassZonal;
+	}
 
-    public String getFechaFinTrabajo() {
-        return fechaFinTrabajo;
-    }
+	public String getFechaInicioTrabajo() {
+		return fechaInicioTrabajo;
+	}
 
-    public void setFechaFinTrabajo(String fechaFinTrabajo) {
-        this.fechaFinTrabajo = fechaFinTrabajo;
-    }
+	public void setFechaInicioTrabajo(String fechaInicioTrabajo) {
+		this.fechaInicioTrabajo = fechaInicioTrabajo;
+	}
 
-    public String getIdSuperior() {
-        return idSuperior;
-    }
+	public String getFechaFinTrabajo() {
+		return fechaFinTrabajo;
+	}
 
-    public void setIdSuperior(String idSuperior) {
-        this.idSuperior = idSuperior;
-    }
+	public void setFechaFinTrabajo(String fechaFinTrabajo) {
+		this.fechaFinTrabajo = fechaFinTrabajo;
+	}
 
-    public Boolean getFlagHabilitado() {
-        return flagHabilitado;
-    }
+	public String getIdSuperior() {
+		return idSuperior;
+	}
 
-    public void setFlagHabilitado(Boolean flagHabilitado) {
-        this.flagHabilitado = flagHabilitado;
-    }
+	public void setIdSuperior(String idSuperior) {
+		this.idSuperior = idSuperior;
+	}
+
+	public Boolean getFlagHabilitado() {
+		return flagHabilitado;
+	}
+
+	public void setFlagHabilitado(Boolean flagHabilitado) {
+		this.flagHabilitado = flagHabilitado;
+	}
 }

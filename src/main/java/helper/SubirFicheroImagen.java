@@ -8,15 +8,16 @@ package helper;
 
 import java.io.Serializable;
 import org.apache.commons.fileupload.FileItem;
-import org.springframework.web.multipart.commons.CommonsMultipartFile;
+import org.springframework.web.multipart.MultipartFile;
 
 /**
  *
  * @author jacostap
  */
 public class SubirFicheroImagen implements Serializable{
-    private Long idAccion;
-    private CommonsMultipartFile archivoSubirFicheroImagen;
+    
+	private Long idAccion;
+    private MultipartFile archivoSubirFicheroImagen;
     private boolean subidaExitosa;
     private String nombreSubida;
     private String directorioImagenesImpedimentosCas;
@@ -91,11 +92,11 @@ public class SubirFicheroImagen implements Serializable{
         this.directorioImagenesImpedimentosCas = directorioImagenesImpedimentosCas;
     }
 
-    public CommonsMultipartFile getArchivoSubirFicheroImagen() {
+    public MultipartFile getArchivoSubirFicheroImagen() {
         return archivoSubirFicheroImagen;
     }
 
-    public void setArchivoSubirFicheroImagen(CommonsMultipartFile archivoSubirFicheroImagen) {
+    public void setArchivoSubirFicheroImagen(MultipartFile archivoSubirFicheroImagen) {
         String nuevonombre = archivoSubirFicheroImagen.getOriginalFilename();
              
         if (nuevonombre.indexOf('.') == -1) {
@@ -103,7 +104,9 @@ public class SubirFicheroImagen implements Serializable{
         }        
         nuevonombre = nuevonombre.substring(0, nuevonombre.lastIndexOf('.')).replace(" ", "_") + String.valueOf(new java.util.Random().nextDouble())
                 + nuevonombre.substring(nuevonombre.lastIndexOf('.'));
-        this.fileItem = archivoSubirFicheroImagen.getFileItem();
+        
+        // TO DO JAFETH
+        //this.fileItem = archivoSubirFicheroImagen.getFileItem();
         setNombreSubida(nuevonombre);
     }
     

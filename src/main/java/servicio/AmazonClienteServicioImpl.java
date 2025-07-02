@@ -20,7 +20,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
 import servicio.SisgecoUtil;
 
-//@Service
+@Service
 public class AmazonClienteServicioImpl implements AmazonClienteServicio {
 
     private AmazonS3 s3Client;

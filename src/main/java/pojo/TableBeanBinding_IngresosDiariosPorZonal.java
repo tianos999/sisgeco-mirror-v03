@@ -7,12 +7,13 @@ package pojo;
 
 import java.io.Serializable;
 import java.math.BigDecimal;
-import javax.persistence.Entity;
-import javax.persistence.EntityResult;
-import javax.persistence.FieldResult;
-import javax.persistence.Id;
-import javax.persistence.NamedNativeQuery;
-import javax.persistence.SqlResultSetMapping;
+
+import jakarta.persistence.Entity;
+import jakarta.persistence.EntityResult;
+import jakarta.persistence.FieldResult;
+import jakarta.persistence.Id;
+import jakarta.persistence.NamedNativeQuery;
+import jakarta.persistence.SqlResultSetMapping;
 
 /**
  *
@@ -20,55 +21,52 @@ import javax.persistence.SqlResultSetMapping;
  */
 
 @Entity
-@NamedNativeQuery(name = "TableBeanBinding_IngresosDiariosPorZonal.spIngresosDiariosPorZonalDiaAnterior",
-        query = "select * from sp_obtener_ingresos_diarios_service_sisgea();",
-        resultSetMapping = "mappingIngresosDiariosPorZonal")
+@NamedNativeQuery(name = "TableBeanBinding_IngresosDiariosPorZonal.spIngresosDiariosPorZonalDiaAnterior", query = "select * from sp_obtener_ingresos_diarios_service_sisgea();", resultSetMapping = "mappingIngresosDiariosPorZonal")
 @SqlResultSetMapping(name = "mappingIngresosDiariosPorZonal", entities = {
-	    @EntityResult(entityClass = TableBeanBinding_IngresosDiariosPorZonal.class, fields = {
-	        @FieldResult(name = "idZonal", column = "id_zonal"),
-	        @FieldResult(name = "descZonal", column = "desc_zonal"),
-	        @FieldResult(name = "montoRecaudado", column = "monto"),
-                @FieldResult(name = "fechaRecaudacion", column = "dia")
-            }) })
-public class TableBeanBinding_IngresosDiariosPorZonal  implements Serializable {
-    @Id
-    private Long idZonal;
-    private String descZonal;
-    private BigDecimal montoRecaudado;
-    private String fechaRecaudacion;
+		@EntityResult(entityClass = TableBeanBinding_IngresosDiariosPorZonal.class, fields = {
+				@FieldResult(name = "idZonal", column = "id_zonal"),
+				@FieldResult(name = "descZonal", column = "desc_zonal"),
+				@FieldResult(name = "montoRecaudado", column = "monto"),
+				@FieldResult(name = "fechaRecaudacion", column = "dia") }) })
+public class TableBeanBinding_IngresosDiariosPorZonal implements Serializable {
+	@Id
+	private Long idZonal;
+	private String descZonal;
+	private BigDecimal montoRecaudado;
+	private String fechaRecaudacion;
 
-    public TableBeanBinding_IngresosDiariosPorZonal() {
-    }
-    
-    public Long getIdZonal() {
-        return idZonal;
-    }
+	public TableBeanBinding_IngresosDiariosPorZonal() {
+	}
 
-    public void setIdZonal(Long idZonal) {
-        this.idZonal = idZonal;
-    }
+	public Long getIdZonal() {
+		return idZonal;
+	}
 
-    public String getDescZonal() {
-        return descZonal;
-    }
+	public void setIdZonal(Long idZonal) {
+		this.idZonal = idZonal;
+	}
 
-    public void setDescZonal(String descZonal) {
-        this.descZonal = descZonal;
-    }
+	public String getDescZonal() {
+		return descZonal;
+	}
 
-    public BigDecimal getMontoRecaudado() {
-        return montoRecaudado;
-    }
+	public void setDescZonal(String descZonal) {
+		this.descZonal = descZonal;
+	}
 
-    public void setMontoRecaudado(BigDecimal montoRecaudado) {
-        this.montoRecaudado = montoRecaudado;
-    }
+	public BigDecimal getMontoRecaudado() {
+		return montoRecaudado;
+	}
 
-    public String getFechaRecaudacion() {
-        return fechaRecaudacion;
-    }
+	public void setMontoRecaudado(BigDecimal montoRecaudado) {
+		this.montoRecaudado = montoRecaudado;
+	}
 
-    public void setFechaRecaudacion(String fechaRecaudacion) {
-        this.fechaRecaudacion = fechaRecaudacion;
-    }
+	public String getFechaRecaudacion() {
+		return fechaRecaudacion;
+	}
+
+	public void setFechaRecaudacion(String fechaRecaudacion) {
+		this.fechaRecaudacion = fechaRecaudacion;
+	}
 }

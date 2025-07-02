@@ -12,43 +12,48 @@ package pojo;
 
 import java.io.Serializable;
 import java.math.BigInteger;
-import javax.persistence.Column;
-import javax.persistence.Embeddable;
+
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+import jakarta.persistence.Column;
+import jakarta.persistence.Embeddable;
+
 @Embeddable
-public class fac_TableBeanBinding_Baja_Recibos_Datos3PK implements Serializable{
-    private static Logger verlog = LoggerFactory.getLogger(fac_TableBeanBinding_Baja_Recibos_Datos3PK.class);
-    public fac_TableBeanBinding_Baja_Recibos_Datos3PK(){}
-    @Column(name = "id_periodo_anio")
-    private Integer idPeriodoAnio;
-    @Column(name = "id_periodo_mes")
-    private Integer idPeriodoMes;
-    @Column(name = "num_inscripcion")
-    private BigInteger numInscripcion;
+public class fac_TableBeanBinding_Baja_Recibos_Datos3PK implements Serializable {
+	private static Logger verlog = LoggerFactory.getLogger(fac_TableBeanBinding_Baja_Recibos_Datos3PK.class);
 
-    public Integer getIdPeriodoAnio() {
-        return idPeriodoAnio;
-    }
+	public fac_TableBeanBinding_Baja_Recibos_Datos3PK() {
+	}
 
-    public void setIdPeriodoAnio(Integer idPeriodoAnio) {
-        this.idPeriodoAnio = idPeriodoAnio;
-    }
+	@Column(name = "id_periodo_anio")
+	private Integer idPeriodoAnio;
+	@Column(name = "id_periodo_mes")
+	private Integer idPeriodoMes;
+	@Column(name = "num_inscripcion")
+	private BigInteger numInscripcion;
 
-    public Integer getIdPeriodoMes() {
-        return idPeriodoMes;
-    }
+	public Integer getIdPeriodoAnio() {
+		return idPeriodoAnio;
+	}
 
-    public void setIdPeriodoMes(Integer idPeriodoMes) {
-        this.idPeriodoMes = idPeriodoMes;
-    }
+	public void setIdPeriodoAnio(Integer idPeriodoAnio) {
+		this.idPeriodoAnio = idPeriodoAnio;
+	}
 
-    public BigInteger getNumInscripcion() {
-        return numInscripcion;
-    }
+	public Integer getIdPeriodoMes() {
+		return idPeriodoMes;
+	}
 
-    public void setNumInscripcion(BigInteger numInscripcion) {
-        this.numInscripcion = numInscripcion;
-    }
+	public void setIdPeriodoMes(Integer idPeriodoMes) {
+		this.idPeriodoMes = idPeriodoMes;
+	}
+
+	public BigInteger getNumInscripcion() {
+		return numInscripcion;
+	}
+
+	public void setNumInscripcion(BigInteger numInscripcion) {
+		this.numInscripcion = numInscripcion;
+	}
 }

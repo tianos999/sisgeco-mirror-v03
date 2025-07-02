@@ -15,26 +15,26 @@ import java.util.Date;
  */
 public class Fechas {
 
-    private static final String DDMMYYYY = "dd/MM/yyyy";
-    private static final SimpleDateFormat sdf = new SimpleDateFormat(DDMMYYYY);
+	private static final String DDMMYYYY = "dd/MM/yyyy";
+	private static final SimpleDateFormat sdf = new SimpleDateFormat(DDMMYYYY);
 
-    /**
-     * Convierte una cadena de texto a un Objeto Date
-     *
-     * @param fecha
-     * @return
-     */
-    public static Date convertirStringDate(String fecha) throws ParseException {
-        return fecha != null ? sdf.parse(fecha) : null;
-    }
+	/**
+	 * Convierte una cadena de texto a un Objeto Date
+	 *
+	 * @param fecha
+	 * @return
+	 */
+	public static Date convertirStringDate(String fecha) throws ParseException {
+		return fecha != null ? sdf.parse(fecha) : null;
+	}
 
-    /**
-     * Convierte un Objeto Date a una cadena de texto
-     *
-     * @param fecha
-     * @return
-     */
-    public static String convertirDateString(Date fecha) {
-        return fecha != null ? sdf.format(fecha) : null;
-    }
+	/**
+	 * Convierte un Objeto Date a una cadena de texto
+	 *
+	 * @param fecha
+	 * @return
+	 */
+	public static String convertirDateString(Date fecha) {
+		return fecha != null ? sdf.format(fecha) : null;
+	}
 }

@@ -13,71 +13,71 @@ import java.util.List;
  * @author jacostap
  */
 public class DatosParaPagoEspecialSinSesion {
-    private Long numSuministro;
-    private String dniRecaudadorElectronico;
-    private BigDecimal montoDeudaAPagar;
-    private String tipoPagoElectronicoRecibo;
-    private String idTransaccion;
-    private List<Long> arrayIdsRecibosFacturacion;
-    private String idCanal;
+	private Long numSuministro;
+	private String dniRecaudadorElectronico;
+	private BigDecimal montoDeudaAPagar;
+	private String tipoPagoElectronicoRecibo;
+	private String idTransaccion;
+	private List<Long> arrayIdsRecibosFacturacion;
+	private String idCanal;
 
-    public DatosParaPagoEspecialSinSesion() {
-    }
-    
-    public Long getNumSuministro() {
-        return numSuministro;
-    }
+	public DatosParaPagoEspecialSinSesion() {
+	}
 
-    public void setNumSuministro(Long numSuministro) {
-        this.numSuministro = numSuministro;
-    }
+	public Long getNumSuministro() {
+		return numSuministro;
+	}
 
-    public String getDniRecaudadorElectronico() {
-        return dniRecaudadorElectronico;
-    }
+	public void setNumSuministro(Long numSuministro) {
+		this.numSuministro = numSuministro;
+	}
 
-    public void setDniRecaudadorElectronico(String dniRecaudadorElectronico) {
-        this.dniRecaudadorElectronico = dniRecaudadorElectronico;
-    }
+	public String getDniRecaudadorElectronico() {
+		return dniRecaudadorElectronico;
+	}
 
-    public BigDecimal getMontoDeudaAPagar() {
-        return montoDeudaAPagar;
-    }
+	public void setDniRecaudadorElectronico(String dniRecaudadorElectronico) {
+		this.dniRecaudadorElectronico = dniRecaudadorElectronico;
+	}
 
-    public void setMontoDeudaAPagar(BigDecimal montoDeudaAPagar) {
-        this.montoDeudaAPagar = montoDeudaAPagar;
-    }
+	public BigDecimal getMontoDeudaAPagar() {
+		return montoDeudaAPagar;
+	}
 
-    public String getTipoPagoElectronicoRecibo() {
-        return tipoPagoElectronicoRecibo;
-    }
+	public void setMontoDeudaAPagar(BigDecimal montoDeudaAPagar) {
+		this.montoDeudaAPagar = montoDeudaAPagar;
+	}
 
-    public void setTipoPagoElectronicoRecibo(String tipoPagoElectronicoRecibo) {
-        this.tipoPagoElectronicoRecibo = tipoPagoElectronicoRecibo;
-    }
+	public String getTipoPagoElectronicoRecibo() {
+		return tipoPagoElectronicoRecibo;
+	}
 
-    public String getIdTransaccion() {
-        return idTransaccion;
-    }
+	public void setTipoPagoElectronicoRecibo(String tipoPagoElectronicoRecibo) {
+		this.tipoPagoElectronicoRecibo = tipoPagoElectronicoRecibo;
+	}
 
-    public void setIdTransaccion(String idTransaccion) {
-        this.idTransaccion = idTransaccion;
-    }
+	public String getIdTransaccion() {
+		return idTransaccion;
+	}
 
-    public List<Long> getArrayIdsRecibosFacturacion() {
-        return arrayIdsRecibosFacturacion;
-    }
+	public void setIdTransaccion(String idTransaccion) {
+		this.idTransaccion = idTransaccion;
+	}
 
-    public void setArrayIdsRecibosFacturacion(List<Long> arrayIdsRecibosFacturacion) {
-        this.arrayIdsRecibosFacturacion = arrayIdsRecibosFacturacion;
-    }
+	public List<Long> getArrayIdsRecibosFacturacion() {
+		return arrayIdsRecibosFacturacion;
+	}
 
-    public String getIdCanal() {
-        return idCanal;
-    }
+	public void setArrayIdsRecibosFacturacion(List<Long> arrayIdsRecibosFacturacion) {
+		this.arrayIdsRecibosFacturacion = arrayIdsRecibosFacturacion;
+	}
 
-    public void setIdCanal(String idCanal) {
-        this.idCanal = idCanal;
-    }
-    
+	public String getIdCanal() {
+		return idCanal;
+	}
+
+	public void setIdCanal(String idCanal) {
+		this.idCanal = idCanal;
+	}
+
 }

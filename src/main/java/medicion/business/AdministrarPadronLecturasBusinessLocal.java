@@ -4,6 +4,12 @@
  */
 package medicion.business;
 
+import java.util.Date;
+import java.util.List;
+
+import org.hibernate.HibernateException;
+import org.hibernate.Session;
+
 import comercial.entity.TbCicloMedicion;
 import comercial.entity.TbCicloMedicionPK;
 import comercial.entity.TbFileExcelPadronLecturas;
@@ -26,18 +32,13 @@ import comercial.helper.Parametro;
 import exceptions.ExceptionAdministrarPadronLecturas;
 import exceptions.ExceptionComercial;
 import exceptions.ExceptionPeriodo;
-import java.util.Date;
-import java.util.List;
 import net.sf.json.JSONArray;
-import org.hibernate.HibernateException;
-import org.hibernate.Session;
 import pojo.DataInformeConsumoAtipico;
 import pojo.DataInspeccionConsumoAtipico;
 import pojo.DataSuministrosZonaCmr;
 import pojo.DatosSuministroAsignarVolumen;
 import pojo.LevantaLecturaRechazo;
 import pojo.TableBeanBindingFileExcelCuotasConvenioEncargo;
-import pojo.TableBeanBinding_Excel_Suministros;
 import pojo.TableBeanBinding_HistoricoLecturasCriticas;
 import pojo.TableBeanBinding_Padron_Detalle_Asignado_Suministros_Toma_Lectura;
 import pojo.TableBeanBinding_Padron_Detalle_Suministros_Toma_Lectura;
@@ -68,216 +69,306 @@ import to.TableBeanBindingFileExcelCriticas;
  */
 public interface AdministrarPadronLecturasBusinessLocal {
 
-    public TO_CriticasLecturasMasivo procesarCriticasLecturasMasivo(List<TableBeanBindingFileExcelCriticas> lecturas) throws RuntimeException;
+	public TO_CriticasLecturasMasivo procesarCriticasLecturasMasivo(List<TableBeanBindingFileExcelCriticas> lecturas)
+			throws RuntimeException;
 
 //    public List<TbTipoObservacion> buscarObservaciones() throws Exception;
-    public boolean registrarLecturaIndividual(TbHistoricoLecturas tbHistoricoLecturasT) throws Exception;
+	public boolean registrarLecturaIndividual(TbHistoricoLecturas tbHistoricoLecturasT) throws Exception;
 
-    public List<me_TableBeanBinding_PadronLecturas> generarPrevioPadronLecturas(int id_provincia, int id_distrito, int id_ciclo, int id_ruta) throws HibernateException;
+	public List<me_TableBeanBinding_PadronLecturas> generarPrevioPadronLecturas(int id_provincia, int id_distrito,
+			int id_ciclo, int id_ruta) throws HibernateException;
 
-    public String generarPadronLecturas(int id_provincia, int id_distrito, int id_ciclo) throws HibernateException;
+	public String generarPadronLecturas(int id_provincia, int id_distrito, int id_ciclo) throws HibernateException;
 
-    public List<me_TableBeanBinding_PrevioRutasPadronLecturas> generarPrevioRutasPadronLecturas(int id_provincia, int id_distrito, int id_ciclo, int id_sector) throws HibernateException;
+	public List<me_TableBeanBinding_PrevioRutasPadronLecturas> generarPrevioRutasPadronLecturas(int id_provincia,
+			int id_distrito, int id_ciclo, int id_sector) throws HibernateException;
 
-    public List<me_TableBeanBinding_EmitirRutasPadronLecturas> obtenerRutas_EmisionPadronLecturas(int periodoAnio, int periodoMes, int id_provincia, int id_distrito, int id_ciclo) throws HibernateException;
+	public List<me_TableBeanBinding_EmitirRutasPadronLecturas> obtenerRutas_EmisionPadronLecturas(int periodoAnio,
+			int periodoMes, int id_provincia, int id_distrito, int id_ciclo) throws HibernateException;
 
-    public List<me_TableBeanBinding_SuministrosSinSecuenciaLect> buscarSuministros_SinSecuenciaLectura(int id_provincia, int id_distrito, int id_ciclo) throws HibernateException;
+	public List<me_TableBeanBinding_SuministrosSinSecuenciaLect> buscarSuministros_SinSecuenciaLectura(int id_provincia,
+			int id_distrito, int id_ciclo) throws HibernateException;
 
-    public List<me_TableBeanBinding_Rutas_para_Criticar> buscarRutas_para_Criticar(int anio_per, int mes_per, int id_provincia, int id_distrito, int id_ciclo, int id_sector) throws HibernateException;
+	public List<me_TableBeanBinding_Rutas_para_Criticar> buscarRutas_para_Criticar(int anio_per, int mes_per,
+			int id_provincia, int id_distrito, int id_ciclo, int id_sector) throws HibernateException;
 
-    public TbPeriodo obtenerPeriodoActual();
+	public TbPeriodo obtenerPeriodoActual();
 
-    public boolean darByCriticadoIndividual(TbHistoricoLecturas tbHistoricoLecturas) throws Exception;
+	public boolean darByCriticadoIndividual(TbHistoricoLecturas tbHistoricoLecturas) throws Exception;
 
-    public List<TbHistoricoLecturas> generarCritica_Ruta(int anio, int mes, int idProvincia, int idDistrito, int idSector, int idCiclo, List<Integer> lista_Rutas, List<TO_CategoriasACriticar> lista_categorias_criticar, List<String> lista_Observaciones, Boolean consumo_cero, Boolean consumo_negativo, Boolean considerarLecturasConImpedimento, Integer diferenciaConsumo) throws Exception;
+	public List<TbHistoricoLecturas> generarCritica_Ruta(int anio, int mes, int idProvincia, int idDistrito,
+			int idSector, int idCiclo, List<Integer> lista_Rutas,
+			List<TO_CategoriasACriticar> lista_categorias_criticar, List<String> lista_Observaciones,
+			Boolean consumo_cero, Boolean consumo_negativo, Boolean considerarLecturasConImpedimento,
+			Integer diferenciaConsumo) throws Exception;
 
-    public TO_HistoricoLecturas buscarLecturaSuministroPeriodoParaLevantarTO(Long numInscripcion, TbPeriodoPK tbPeriodoPK) throws ExceptionAdministrarPadronLecturas, Exception;
+	public TO_HistoricoLecturas buscarLecturaSuministroPeriodoParaLevantarTO(Long numInscripcion,
+			TbPeriodoPK tbPeriodoPK) throws ExceptionAdministrarPadronLecturas, Exception;
 
-    public TO_HistoricoLecturas buscarLecturaSuministroPeriodoParaCorregirTO(Long numInscripcion, TbPeriodoPK tbPeriodoPK) throws ExceptionPeriodo, ExceptionAdministrarPadronLecturas, Exception;
+	public TO_HistoricoLecturas buscarLecturaSuministroPeriodoParaCorregirTO(Long numInscripcion,
+			TbPeriodoPK tbPeriodoPK) throws ExceptionPeriodo, ExceptionAdministrarPadronLecturas, Exception;
 
-    public List<TbMedicionCodigos> buscarCodigosLectura() throws RuntimeException;
+	public List<TbMedicionCodigos> buscarCodigosLectura() throws RuntimeException;
 
-    public LevantaLecturaRechazo obtenerAvanceLecturaRechazados(List<me_TableBeanBindingFileExcelAvanceLecturas> avanceLecturas) throws ExceptionAdministrarPadronLecturas;
+	public LevantaLecturaRechazo obtenerAvanceLecturaRechazados(
+			List<me_TableBeanBindingFileExcelAvanceLecturas> avanceLecturas) throws ExceptionAdministrarPadronLecturas;
 
-    public void cargarAvanceLecturaPorPadron(List<me_TableBeanBindingFileExcelAvanceLecturas> lecturas, TbFileExcelPadronLecturas tbFileExcelPadronLecturas) throws Exception;
+	public void cargarAvanceLecturaPorPadron(List<me_TableBeanBindingFileExcelAvanceLecturas> lecturas,
+			TbFileExcelPadronLecturas tbFileExcelPadronLecturas) throws Exception;
 
-    public boolean darByCriticadoMasivo(List<TbHistoricoLecturas> listaTbHistoricoLecturasT) throws Exception;
+	public boolean darByCriticadoMasivo(List<TbHistoricoLecturas> listaTbHistoricoLecturasT) throws Exception;
 
-    public TO_CuotasConvenioEncargo procesarCuotasConvenioEncargo(List<TableBeanBindingFileExcelCuotasConvenioEncargo> cuotasConvenio);
+	public TO_CuotasConvenioEncargo procesarCuotasConvenioEncargo(
+			List<TableBeanBindingFileExcelCuotasConvenioEncargo> cuotasConvenio);
 
-    public void levantarCriticaLecturaIndividual(long numHistoricoLectura, int nuevaLectura, Date fechaNuevaLectura, Integer idImpedimento, Integer idObservacion) throws ExceptionPeriodo, ExceptionAdministrarPadronLecturas, Exception;
+	public void levantarCriticaLecturaIndividual(long numHistoricoLectura, int nuevaLectura, Date fechaNuevaLectura,
+			Integer idImpedimento, Integer idObservacion)
+			throws ExceptionPeriodo, ExceptionAdministrarPadronLecturas, Exception;
 
-    public boolean generacionConsumos(int id_provincia, int id_distrito, int id_ciclo, int anio, int mes, String usuario_responsable) throws Exception;
+	public boolean generacionConsumos(int id_provincia, int id_distrito, int id_ciclo, int anio, int mes,
+			String usuario_responsable) throws Exception;
 
-    public boolean generacionConsumos_x_Ruta(int id_provincia, int id_distrito, int id_ciclo, int anio, int mes, int id_ruta, String usuario_responsable) throws Exception;
+	public boolean generacionConsumos_x_Ruta(int id_provincia, int id_distrito, int id_ciclo, int anio, int mes,
+			int id_ruta, String usuario_responsable) throws Exception;
 
-    public boolean aptoForLevantarLecturaByNumInscripcionPeriodo(Long numInscripcion, TbPeriodoPK tbPeriodoPK) throws Exception;
+	public boolean aptoForLevantarLecturaByNumInscripcionPeriodo(Long numInscripcion, TbPeriodoPK tbPeriodoPK)
+			throws Exception;
 
-    public TbRutaAvanceMedicion buscarRutaAvanceMedicionByRutaLectura(Integer numRuta) throws Exception;
+	public TbRutaAvanceMedicion buscarRutaAvanceMedicionByRutaLectura(Integer numRuta) throws Exception;
 
-    public void updateRutaAvanceMedicion(TbRutaAvanceMedicion tbRutaAvanceMedicion) throws Exception;
+	public void updateRutaAvanceMedicion(TbRutaAvanceMedicion tbRutaAvanceMedicion) throws Exception;
 
-    public String generarPadronLecturasByStoredProcedure(int anio, int mes, int id_provincia, int id_distrito, int id_ciclo) throws Exception;
+	public String generarPadronLecturasByStoredProcedure(int anio, int mes, int id_provincia, int id_distrito,
+			int id_ciclo) throws Exception;
 
-    public List<me_TableBeanBinding_SuministrosConsumos_Ruta> obtenerConsumosSuministros_Ruta(int id_provincia, int id_distrito, int id_sector, int id_ciclo, int periodoAnio, int periodoMes, int num_ruta) throws Exception;
+	public List<me_TableBeanBinding_SuministrosConsumos_Ruta> obtenerConsumosSuministros_Ruta(int id_provincia,
+			int id_distrito, int id_sector, int id_ciclo, int periodoAnio, int periodoMes, int num_ruta)
+			throws Exception;
 
-    /**
-     * *Secuenciar suministros*
-     */
-    public boolean guardaSecuenciaLectura(int numCorrRuta, long inscripcion, int secuencia, String obs) throws Exception;
+	/**
+	 * *Secuenciar suministros*
+	 */
+	public boolean guardaSecuenciaLectura(int numCorrRuta, long inscripcion, int secuencia, String obs)
+			throws Exception;
 
-    public TbSecuenciaLectura buscaSecuenciaLectura(TbSecuenciaLecturaPK tbSecuenciaLecturaPK) throws Exception;
+	public TbSecuenciaLectura buscaSecuenciaLectura(TbSecuenciaLecturaPK tbSecuenciaLecturaPK) throws Exception;
 
-    public boolean editaSecuenciaLectura(TbSecuenciaLectura tbSecuenciaLectura) throws Exception;
+	public boolean editaSecuenciaLectura(TbSecuenciaLectura tbSecuenciaLectura) throws Exception;
 
-    /**
-     * **Rutas de Lecturas **
-     */
-    public List<TbRutaLectura> buscaRutaLectura(Integer prov, Integer dist) throws Exception;
+	/**
+	 * **Rutas de Lecturas **
+	 */
+	public List<TbRutaLectura> buscaRutaLectura(Integer prov, Integer dist) throws Exception;
 
-    public void registrarRutaLectura(TbRutaLectura rutaLectura) throws Exception;
+	public void registrarRutaLectura(TbRutaLectura rutaLectura) throws Exception;
 
-    public void actualizarRutaLectura(TbRutaLectura rutaLectura) throws Exception;
+	public void actualizarRutaLectura(TbRutaLectura rutaLectura) throws Exception;
 
-    public List<TbRutaLectura> obtenerRutasLectura(Integer idProvincia, Integer idDistrito, Integer idSectorComercial) throws Exception;
+	public List<TbRutaLectura> obtenerRutasLectura(Integer idProvincia, Integer idDistrito, Integer idSectorComercial)
+			throws Exception;
 
-    public List<TbRutaReparto> obtenerRutasReparto(Integer idProvincia, Integer idDistrito, Integer idSectorComercial) throws Exception;
+	public List<TbRutaReparto> obtenerRutasReparto(Integer idProvincia, Integer idDistrito, Integer idSectorComercial)
+			throws Exception;
 
-    public Long getCantidadSuministrosConMedidor(int id_provincia, int id_distrito, int id_ciclo) throws Exception;
+	public Long getCantidadSuministrosConMedidor(int id_provincia, int id_distrito, int id_ciclo) throws Exception;
 
-    public List<TbRutaLectura> buscaRutasLecturaRutaIniRutaFinal(Integer idProvincia, Integer idDistrito, Integer idCorrRutaIni, Integer idCorrRutaFin) throws Exception;
+	public List<TbRutaLectura> buscaRutasLecturaRutaIniRutaFinal(Integer idProvincia, Integer idDistrito,
+			Integer idCorrRutaIni, Integer idCorrRutaFin) throws Exception;
 
-    public void cerrarRuta(TbRutaAvanceMedicion tbRutaAvanceMedicion) throws Exception;
+	public void cerrarRuta(TbRutaAvanceMedicion tbRutaAvanceMedicion) throws Exception;
 
-    public TbRutaAvanceMedicion buscarTbRutaAvanceMedicion(Session s, TbRutaAvanceMedicionPK tbRutaAvanceMedicionPK) throws Exception;
+	public TbRutaAvanceMedicion buscarTbRutaAvanceMedicion(Session s, TbRutaAvanceMedicionPK tbRutaAvanceMedicionPK)
+			throws Exception;
 
-    public List<TbRutaAvanceMedicion> buscarTbRutasAvanceMedicion(TbRutaAvanceMedicionPK tbRutaAvanceMedicionPK) throws Exception;
+	public List<TbRutaAvanceMedicion> buscarTbRutasAvanceMedicion(TbRutaAvanceMedicionPK tbRutaAvanceMedicionPK)
+			throws Exception;
 
-    public void cerrarCicloAvanceMedicion(TbCicloMedicionPK tbCicloMedicionPK) throws Exception;
+	public void cerrarCicloAvanceMedicion(TbCicloMedicionPK tbCicloMedicionPK) throws Exception;
 
-    public List<TbRutaAvanceMedicion> buscarTbRutasAvanceMedicion(int idProvincia, int idDistrito, int idCiclo, TbPeriodoPK tbPeriodoPK) throws Exception;
+	public List<TbRutaAvanceMedicion> buscarTbRutasAvanceMedicion(int idProvincia, int idDistrito, int idCiclo,
+			TbPeriodoPK tbPeriodoPK) throws Exception;
 
-    public TbCicloMedicion buscarTbCicloMedicion(int periodoAnio, int periodoMes, int idProvincia, int idDistrito, int idCiclo) throws Exception;
+	public TbCicloMedicion buscarTbCicloMedicion(int periodoAnio, int periodoMes, int idProvincia, int idDistrito,
+			int idCiclo) throws Exception;
 
-    public boolean hayCicloMedicionActual(int periodoAnio, int periodoMes, int idProvincia, int idDistrito, int idCiclo) throws Exception;
+	public boolean hayCicloMedicionActual(int periodoAnio, int periodoMes, int idProvincia, int idDistrito, int idCiclo)
+			throws Exception;
 
-    public TbPeriodo buscarPeriodo(TbPeriodoPK periodoPK) throws Exception;
+	public TbPeriodo buscarPeriodo(TbPeriodoPK periodoPK) throws Exception;
 
-    public int buscarCantidadPadronLecturas(int idProvincia, int idDistrito, int periodoAnio, int periodoMes, int idSector, int numRuta, int id_ciclo) throws Exception;
+	public int buscarCantidadPadronLecturas(int idProvincia, int idDistrito, int periodoAnio, int periodoMes,
+			int idSector, int numRuta, int id_ciclo) throws Exception;
 
-    public List<me_TableBeanBinding_EmitirPadronLecturas> emitirPadronLecturas(int id_provincia, int id_distrito, int anio, int mes, int id_sector, int id_ruta, int id_ciclo) throws Exception;
+	public List<me_TableBeanBinding_EmitirPadronLecturas> emitirPadronLecturas(int id_provincia, int id_distrito,
+			int anio, int mes, int id_sector, int id_ruta, int id_ciclo) throws Exception;
 
-    public List<me_TableBeanBinding_ConsultarConsumos> buscarConsumosPeriodo(int anio, int mes, int idProvincia, int idDistrito, int idSector, int idCiclo) throws Exception;
+	public List<me_TableBeanBinding_ConsultarConsumos> buscarConsumosPeriodo(int anio, int mes, int idProvincia,
+			int idDistrito, int idSector, int idCiclo) throws Exception;
 
-    public boolean guardarTbFileExcelPadronLecturas(TbFileExcelPadronLecturas tbFileExcelPadronLecturas) throws Exception;
+	public boolean guardarTbFileExcelPadronLecturas(TbFileExcelPadronLecturas tbFileExcelPadronLecturas)
+			throws Exception;
 
-    public boolean registrarTbFileExcelPadronLecturas(TbFileExcelPadronLecturas tbFileExcelPadronLecturas) throws Exception;
+	public boolean registrarTbFileExcelPadronLecturas(TbFileExcelPadronLecturas tbFileExcelPadronLecturas)
+			throws Exception;
 
-    public TbFileExcelPadronLecturas buscarTbFileExcelPadronLecturas(Long idArchivo) throws RuntimeException;
+	public TbFileExcelPadronLecturas buscarTbFileExcelPadronLecturas(Long idArchivo) throws RuntimeException;
 
-    public TbNotificacionInspeccion buscarTbNotificacion(Long num_notificacion) throws Exception;
+	public TbNotificacionInspeccion buscarTbNotificacion(Long num_notificacion) throws Exception;
 
-    public void actualizarTbNotificacionInspeccion(TbNotificacionInspeccion notificacionInspeccion) throws Exception;
+	public void actualizarTbNotificacionInspeccion(TbNotificacionInspeccion notificacionInspeccion) throws Exception;
 
-    public TbHistoricoLecturas buscarHistoricoLecturas(Long idHistorico) throws Exception;
+	public TbHistoricoLecturas buscarHistoricoLecturas(Long idHistorico) throws Exception;
 
-    public List<me_TableBeanBinding_EmitirCriticasPadronLecturas> emitirCriticasPadronLecturas(int anio, int mes, int id_provincia, int id_distrito, int id_ruta, int id_ciclo, int id_sector, int idTipoListaCriticas) throws HibernateException;
+	public List<me_TableBeanBinding_EmitirCriticasPadronLecturas> emitirCriticasPadronLecturas(int anio, int mes,
+			int id_provincia, int id_distrito, int id_ruta, int id_ciclo, int id_sector, int idTipoListaCriticas)
+			throws HibernateException;
 
-    public void actualizarTbCicloMedicion(TbCicloMedicion cicloMedicion) throws Exception;
+	public void actualizarTbCicloMedicion(TbCicloMedicion cicloMedicion) throws Exception;
 
-    public Integer obtenerCantidadSuministros_SinSecuenciaLectura(int id_provincia, int id_distrito, int id_ciclo) throws HibernateException;
+	public Integer obtenerCantidadSuministros_SinSecuenciaLectura(int id_provincia, int id_distrito, int id_ciclo)
+			throws HibernateException;
 
-    public Integer obtenerCantidadSuministros_SinSecuenciaReparto(int id_provincia, int id_distrito, int id_ciclo) throws HibernateException;
+	public Integer obtenerCantidadSuministros_SinSecuenciaReparto(int id_provincia, int id_distrito, int id_ciclo)
+			throws HibernateException;
 
-    public List<me_TableBeanBinding_SuministrosSinSecuenciaReparto> buscarSuministros_SinSecuenciaReparto(int id_provincia, int id_distrito, int id_ciclo) throws HibernateException;
+	public List<me_TableBeanBinding_SuministrosSinSecuenciaReparto> buscarSuministros_SinSecuenciaReparto(
+			int id_provincia, int id_distrito, int id_ciclo) throws HibernateException;
 
-    public boolean verificarAmbitoDistrito(Integer id_provincia, Integer id_distrito) throws Exception;
+	public boolean verificarAmbitoDistrito(Integer id_provincia, Integer id_distrito) throws Exception;
 
-    public boolean verficarUnicoPeriodoAbierto(Integer id_provincia, Integer id_distrito) throws Exception;
+	public boolean verficarUnicoPeriodoAbierto(Integer id_provincia, Integer id_distrito) throws Exception;
 
-    public List<TO_ObjetoTipo> obtenerRutasRepartoTO(Integer idProvincia, Integer idDistrito, Integer idSectorComercial);
+	public List<TO_ObjetoTipo> obtenerRutasRepartoTO(Integer idProvincia, Integer idDistrito,
+			Integer idSectorComercial);
 
-    public List<TO_ObjetoTipo> obtenerRutasLecturaTO(Integer idProvincia, Integer idDistrito, Integer idSectorComercial);
+	public List<TO_ObjetoTipo> obtenerRutasLecturaTO(Integer idProvincia, Integer idDistrito,
+			Integer idSectorComercial);
 
-    public TbParametrosCriticasDefault buscarParametrosCriticasDefault(TbParametrosCriticasDefaultPK tpcd) throws Exception;
+	public TbParametrosCriticasDefault buscarParametrosCriticasDefault(TbParametrosCriticasDefaultPK tpcd)
+			throws Exception;
 
-    public boolean actualizarParametrosCriticasDefault(TbParametrosCriticasDefault tpcd) throws Exception;
+	public boolean actualizarParametrosCriticasDefault(TbParametrosCriticasDefault tpcd) throws Exception;
 
-    public boolean eliminarParametrosCriticasDefault(TbParametrosCriticasDefault tpcd) throws Exception;
+	public boolean eliminarParametrosCriticasDefault(TbParametrosCriticasDefault tpcd) throws Exception;
 
-    public boolean guardarParametrosCriticasDefault(TbParametrosCriticasDefault tpcd) throws Exception;
+	public boolean guardarParametrosCriticasDefault(TbParametrosCriticasDefault tpcd) throws Exception;
 
-    public List<TbRutaLectura> obtenerRutasLecturaProvinciaDistrito(Integer idProvincia, Integer idDistrito) throws Exception;
+	public List<TbRutaLectura> obtenerRutasLecturaProvinciaDistrito(Integer idProvincia, Integer idDistrito)
+			throws Exception;
 
-    public DatosSuministroAsignarVolumen buscarSuministroParaAsignarVolumen(Long numInscripcion) throws ExceptionComercial, Exception;
+	public DatosSuministroAsignarVolumen buscarSuministroParaAsignarVolumen(Long numInscripcion)
+			throws ExceptionComercial, Exception;
 
-    public DatosSuministroAsignarVolumen buscarSuministroParaAsignarVolumenDesagueSuministroFuentePropia(Long numInscripcion) throws ExceptionComercial, Exception;
+	public DatosSuministroAsignarVolumen buscarSuministroParaAsignarVolumenDesagueSuministroFuentePropia(
+			Long numInscripcion) throws ExceptionComercial, Exception;
 
-    public boolean asignarVolumenSuministro(Long numInscripcion, Integer volumenAsignar, String idTipoVolumen, Integer duracionAsignacion, String motivoPromedioAsignado) throws Exception;
+	public boolean asignarVolumenSuministro(Long numInscripcion, Integer volumenAsignar, String idTipoVolumen,
+			Integer duracionAsignacion, String motivoPromedioAsignado) throws Exception;
 
-    public boolean asignarVolumenSuministroFuentePropia(Long numInscripcion, Integer volumenAsignar, String idTipoVolumen, Integer duracionAsignacion, String motivoPromedioAsignado) throws Exception;
+	public boolean asignarVolumenSuministroFuentePropia(Long numInscripcion, Integer volumenAsignar,
+			String idTipoVolumen, Integer duracionAsignacion, String motivoPromedioAsignado) throws Exception;
 
-    public String generarVolumenPromedioSuministro(long num_inscripcion, int anio, int mes) throws Exception;
+	public String generarVolumenPromedioSuministro(long num_inscripcion, int anio, int mes) throws Exception;
 
-    public List<me_TableBeanBinding_Rutas_para_Criticar> consultarRutasAvanceMedicionCriticas(int anio_per, int mes_per, int id_provincia, int id_distrito, int id_ciclo, int id_sector) throws HibernateException;
+	public List<me_TableBeanBinding_Rutas_para_Criticar> consultarRutasAvanceMedicionCriticas(int anio_per, int mes_per,
+			int id_provincia, int id_distrito, int id_ciclo, int id_sector) throws HibernateException;
 
-    public List<TableBeanBinding_HistoricoLecturasCriticas> getHistoricoLecturasCriticas(Long numInscripcion, int idPeriodoAnio, int idPeriodoMes) throws Exception;
+	public List<TableBeanBinding_HistoricoLecturasCriticas> getHistoricoLecturasCriticas(Long numInscripcion,
+			int idPeriodoAnio, int idPeriodoMes) throws Exception;
 
-    public void corregirLecturaOrigenPadron(long numHistoricoLectura, int nuevaLectura, Date fechaNuevaLectura, Integer idImpedimento, Integer idObservacion) throws ExceptionPeriodo, ExceptionAdministrarPadronLecturas, Exception;
+	public void corregirLecturaOrigenPadron(long numHistoricoLectura, int nuevaLectura, Date fechaNuevaLectura,
+			Integer idImpedimento, Integer idObservacion)
+			throws ExceptionPeriodo, ExceptionAdministrarPadronLecturas, Exception;
 
-    public boolean verificarPreConsumosGenerados(int anio, int mes, int id_provincia, int id_distrito, int id_ciclo) throws Exception;
+	public boolean verificarPreConsumosGenerados(int anio, int mes, int id_provincia, int id_distrito, int id_ciclo)
+			throws Exception;
 
-    public boolean generacionPreConsumosUsuariosConMedicion(int id_provincia, int id_distrito, int id_ciclo, int anio, int mes, String usuario_responsable) throws Exception;
+	public boolean generacionPreConsumosUsuariosConMedicion(int id_provincia, int id_distrito, int id_ciclo, int anio,
+			int mes, String usuario_responsable) throws Exception;
 
-    public List<TbRutaAvanceMedicion> buscarTbRutasAvanceMedicionNoCerradas(int idProvincia, int idDistrito, int idCiclo, TbPeriodoPK tbPeriodoPK) throws Exception;
+	public List<TbRutaAvanceMedicion> buscarTbRutasAvanceMedicionNoCerradas(int idProvincia, int idDistrito,
+			int idCiclo, TbPeriodoPK tbPeriodoPK) throws Exception;
 
-    public TbRutaAvanceMedicion buscarRutaAvanceMedicionByNumInscripcion(Long numInscripcion) throws Exception;
+	public TbRutaAvanceMedicion buscarRutaAvanceMedicionByNumInscripcion(Long numInscripcion) throws Exception;
 
-    public List<String> generarArchivoTextoPadronLecturas(int anio, int mes, int idProvincia, int idDistrito, int idCiclo) throws Exception;
+	public List<String> generarArchivoTextoPadronLecturas(int anio, int mes, int idProvincia, int idDistrito,
+			int idCiclo) throws Exception;
 
-    public boolean tieneLecturaPorPadronSuministroPeriodo(Long numInscripcion, TbPeriodoPK tbPeriodoPK) throws ExceptionAdministrarPadronLecturas, Exception;
+	public boolean tieneLecturaPorPadronSuministroPeriodo(Long numInscripcion, TbPeriodoPK tbPeriodoPK)
+			throws ExceptionAdministrarPadronLecturas, Exception;
 
-    public TbPeriodoPK obtenerUltimoPeriodoMedicionSuministro(Long numSuministro) throws ExceptionComercial;
+	public TbPeriodoPK obtenerUltimoPeriodoMedicionSuministro(Long numSuministro) throws ExceptionComercial;
 
-    public void ingresarLecturaSuministro(Long numInscripcion, String idMedidor, int lectura, Date fechaLectura, Integer idImpedimento, Integer idObservacion, TbPeriodoPK tbPeriodoPK) throws ExceptionAdministrarPadronLecturas, Exception;
+	public void ingresarLecturaSuministro(Long numInscripcion, String idMedidor, int lectura, Date fechaLectura,
+			Integer idImpedimento, Integer idObservacion, TbPeriodoPK tbPeriodoPK)
+			throws ExceptionAdministrarPadronLecturas, Exception;
 
-    public List<me_TableBeanBinding_Rutas_Lectura> consultarRutasLecturaAvanceMedicion(int anio, int mes, int id_provincia, int id_distrito, int id_ciclo, int id_sector, boolean rutasCerradas) throws HibernateException;
+	public List<me_TableBeanBinding_Rutas_Lectura> consultarRutasLecturaAvanceMedicion(int anio, int mes,
+			int id_provincia, int id_distrito, int id_ciclo, int id_sector, boolean rutasCerradas)
+			throws HibernateException;
 
-    public void ingresarLecturaSuministroWS(TO_LecturaSuministro tO_LecturaSuministro) throws ExceptionComercial, Exception;
+	public void ingresarLecturaSuministroWS(TO_LecturaSuministro tO_LecturaSuministro)
+			throws ExceptionComercial, Exception;
 
-    public DataInformeConsumoAtipico buscarDataInformeConsumoAtipicoOficioIdentificacion(String idTipoInformeT, String idAreaResponsableT, long numInscripcion, int mes, int anio) throws ExceptionComercial, Exception;
+	public DataInformeConsumoAtipico buscarDataInformeConsumoAtipicoOficioIdentificacion(String idTipoInformeT,
+			String idAreaResponsableT, long numInscripcion, int mes, int anio) throws ExceptionComercial, Exception;
 
-    public DataInformeConsumoAtipico buscarDataConsumoAtipicoNotificar(String idTipoInformeT, String idAreaResponsableT, Long numInscripcion, Integer mes, Integer anio, Parametro idTipoDocumentoNotificarT) throws ExceptionComercial, Exception;
+	public DataInformeConsumoAtipico buscarDataConsumoAtipicoNotificar(String idTipoInformeT, String idAreaResponsableT,
+			Long numInscripcion, Integer mes, Integer anio, Parametro idTipoDocumentoNotificarT)
+			throws ExceptionComercial, Exception;
 
-    public void guardarIdentificacionInvestConsumoAtipico(DataInformeConsumoAtipico dataInformeConsumoAtipico) throws ExceptionComercial, Exception;
+	public void guardarIdentificacionInvestConsumoAtipico(DataInformeConsumoAtipico dataInformeConsumoAtipico)
+			throws ExceptionComercial, Exception;
 
-    public DataInformeConsumoAtipico buscarDataConsumoAtipicoInspeccion(String idTipoInformeT, String idAreaResponsableT, Long numInscripcion, Integer mes, Integer anio) throws ExceptionComercial, Exception;
+	public DataInformeConsumoAtipico buscarDataConsumoAtipicoInspeccion(String idTipoInformeT,
+			String idAreaResponsableT, Long numInscripcion, Integer mes, Integer anio)
+			throws ExceptionComercial, Exception;
 
-    public void guardarInspeccionesConsumoAtipico(DataInspeccionConsumoAtipico dataInspeccionConsumoAtipico) throws ExceptionComercial, Exception;
-    
-    public DataInformeConsumoAtipico buscarDataConsumoAtipicoDecision(String idTipoInformeT, String idAreaResponsableT, Long numInscripcion, Integer mes, Integer anio) throws ExceptionComercial, Exception;
+	public void guardarInspeccionesConsumoAtipico(DataInspeccionConsumoAtipico dataInspeccionConsumoAtipico)
+			throws ExceptionComercial, Exception;
 
-    public void guardarDecisionConsumoAtipico(Long numInscripcion, String idTipoInformeT, String idAreaResponsableT, Integer mes, Integer anio, String idModalidadFacturacion, Integer volumenFacturado, String observaciones, String idTipoDecisionCalculada, Boolean flagTieneDecisionPromedio,String idModalidadFaturacionCalculada, Integer promedioConsumosMostrado, Integer diferenciaLecturasMostrado, Boolean flagModificarModalidad, Boolean flagProcedimientoValido, Boolean flagVerificacionLectura, Boolean flagNotificacionInspeccionInternaExterna, Boolean flagAvisoNotificacionSegundaVisita, Boolean flagActaInspeccionInternaExterna, Boolean flagNotificacionReparacionFugasNoVisibles, Boolean flagActaInspeccionFugasNoVisibles) throws ExceptionComercial, Exception;
+	public DataInformeConsumoAtipico buscarDataConsumoAtipicoDecision(String idTipoInformeT, String idAreaResponsableT,
+			Long numInscripcion, Integer mes, Integer anio) throws ExceptionComercial, Exception;
 
-    public void registrarPresionContinuidad(TbPresionContinuidad tbPresionContinuidad) throws ExceptionComercial, Exception;
+	public void guardarDecisionConsumoAtipico(Long numInscripcion, String idTipoInformeT, String idAreaResponsableT,
+			Integer mes, Integer anio, String idModalidadFacturacion, Integer volumenFacturado, String observaciones,
+			String idTipoDecisionCalculada, Boolean flagTieneDecisionPromedio, String idModalidadFaturacionCalculada,
+			Integer promedioConsumosMostrado, Integer diferenciaLecturasMostrado, Boolean flagModificarModalidad,
+			Boolean flagProcedimientoValido, Boolean flagVerificacionLectura,
+			Boolean flagNotificacionInspeccionInternaExterna, Boolean flagAvisoNotificacionSegundaVisita,
+			Boolean flagActaInspeccionInternaExterna, Boolean flagNotificacionReparacionFugasNoVisibles,
+			Boolean flagActaInspeccionFugasNoVisibles) throws ExceptionComercial, Exception;
 
-    public List<DataSuministrosZonaCmr> buscarDataSuministrosZonaCmr(Integer idProvincia, Integer idDistrito, Integer idTipoZonaCmr) throws ExceptionComercial, Exception;
-    
-    public TbReciboFacturacion obtenerReciboFacturacionSegunPrimerConsumoParaCalculoPromedio(Long numInscripcion, int consumoPromedio) throws Exception;
-    
-    public void levantarCriticaLecturaIndividual_WS(TO_LecturaSuministro tO_LecturaSuministro) throws ExceptionAdministrarPadronLecturas, Exception;
-    
-    public Object[] cargarArchivoExcelParaGenerarPadronSuministrosTomaLectura(String csvData) throws Exception;      
-    
-    public TableBeanBinding_Padron_Suministros_Toma_Lectura registrarActualizarPadronSuministrosTomaLectura(String registrarActualizar, Long idPadron, Integer idProvincia, Integer idDistrito, String idPersonaAsignada, String nombrePadron, JSONArray jsonArraySuministros) throws Exception;
-    
-    public TableBeanBinding_Padron_Suministros_Toma_Lectura buscarPadronSuministrosTomaLectura(Long idPadron) throws Exception;
+	public void registrarPresionContinuidad(TbPresionContinuidad tbPresionContinuidad)
+			throws ExceptionComercial, Exception;
 
-    public List<TableBeanBinding_Padron_Suministros_Toma_Lectura> buscarPadronesSuministrosTomaLectura(Integer idProvincia, Integer idDistrito) throws Exception;
-    
-    public List<TableBeanBinding_Padron_Detalle_Suministros_Toma_Lectura> buscarPadronDetallesSuministrosTomaLectura(Long idPadron) throws Exception;
-    
-    public List<TableBeanBinding_Padron_Detalle_Asignado_Suministros_Toma_Lectura> buscarPadronDetalleAsignadoSuministrosTomaLectura(String idPersona) throws Exception;
-    
-    public List<TableBeanBinding_Padron_Detalle_Asignado_Suministros_Toma_Lectura> buscarSuministrosAsignadosTomaLectura(String idPersona) throws Exception;
+	public List<DataSuministrosZonaCmr> buscarDataSuministrosZonaCmr(Integer idProvincia, Integer idDistrito,
+			Integer idTipoZonaCmr) throws ExceptionComercial, Exception;
+
+	public TbReciboFacturacion obtenerReciboFacturacionSegunPrimerConsumoParaCalculoPromedio(Long numInscripcion,
+			int consumoPromedio) throws Exception;
+
+	public void levantarCriticaLecturaIndividual_WS(TO_LecturaSuministro tO_LecturaSuministro)
+			throws ExceptionAdministrarPadronLecturas, Exception;
+
+	public Object[] cargarArchivoExcelParaGenerarPadronSuministrosTomaLectura(String csvData) throws Exception;
+
+	public TableBeanBinding_Padron_Suministros_Toma_Lectura registrarActualizarPadronSuministrosTomaLectura(
+			String registrarActualizar, Long idPadron, Integer idProvincia, Integer idDistrito,
+			String idPersonaAsignada, String nombrePadron, JSONArray jsonArraySuministros) throws Exception;
+
+	public TableBeanBinding_Padron_Suministros_Toma_Lectura buscarPadronSuministrosTomaLectura(Long idPadron)
+			throws Exception;
+
+	public List<TableBeanBinding_Padron_Suministros_Toma_Lectura> buscarPadronesSuministrosTomaLectura(
+			Integer idProvincia, Integer idDistrito) throws Exception;
+
+	public List<TableBeanBinding_Padron_Detalle_Suministros_Toma_Lectura> buscarPadronDetallesSuministrosTomaLectura(
+			Long idPadron) throws Exception;
+
+	public List<TableBeanBinding_Padron_Detalle_Asignado_Suministros_Toma_Lectura> buscarPadronDetalleAsignadoSuministrosTomaLectura(
+			String idPersona) throws Exception;
+
+	public List<TableBeanBinding_Padron_Detalle_Asignado_Suministros_Toma_Lectura> buscarSuministrosAsignadosTomaLectura(
+			String idPersona) throws Exception;
 }

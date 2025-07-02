@@ -12,34 +12,34 @@ import java.util.Date;
  *
  * @author Cmop
  */
-public class RegistroInterpretadoCajaPiura extends RegistroInterpretado{
-    
-    private Date fechaVencimiento;
-    private Double nImPago;
-    private Double nImpMora;
+public class RegistroInterpretadoCajaPiura extends RegistroInterpretado {
 
-    public Date getFechaVencimiento() {
-        return fechaVencimiento;
-    }
+	private Date fechaVencimiento;
+	private Double nImPago;
+	private Double nImpMora;
 
-    public void setFechaVencimiento(Date fechaVencimiento) {
-        this.fechaVencimiento = fechaVencimiento;
-    }
+	public Date getFechaVencimiento() {
+		return fechaVencimiento;
+	}
 
-    public Double getnImPago() {
-        return nImPago;
-    }
+	public void setFechaVencimiento(Date fechaVencimiento) {
+		this.fechaVencimiento = fechaVencimiento;
+	}
 
-    public void setnImPago(Double nImPago) {
-        this.nImPago = nImPago;
-    }
+	public Double getnImPago() {
+		return nImPago;
+	}
 
-    public Double getnImpMora() {
-        return nImpMora;
-    }
+	public void setnImPago(Double nImPago) {
+		this.nImPago = nImPago;
+	}
 
-    public void setnImpMora(Double nImpMora) {
-        this.nImpMora = nImpMora;
-    }
-    
+	public Double getnImpMora() {
+		return nImpMora;
+	}
+
+	public void setnImpMora(Double nImpMora) {
+		this.nImpMora = nImpMora;
+	}
+
 }

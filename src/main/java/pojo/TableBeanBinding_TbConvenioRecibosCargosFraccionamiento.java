@@ -3,9 +3,11 @@
  * and open the template in the editor.
  */
 package pojo;
+
 import java.io.Serializable;
 import java.math.BigDecimal;
 import java.math.BigInteger;
+
 /**
  *
  * @author test
@@ -25,124 +27,125 @@ import java.math.BigInteger;
 //                @FieldResult(name = "flagPendiente", column = "flag_pendiente")
 //            }) })
 public class TableBeanBinding_TbConvenioRecibosCargosFraccionamiento implements Serializable {
-    
-    private BigInteger corrConvenioRecibosCargos;
-    private BigInteger idCorrConvenioDocumentos;
-    private BigInteger idConcepto;
-    private BigInteger numServicio;
-    private String conceptoCargo;
-    private BigDecimal montoPendienteOriginal;
-    private BigDecimal montoPendienteActual;
-    private boolean flagPendiente;
-    private BigInteger idConvenio;
-    private String idEstadoConvenioT;
-    private Integer numCuota;
 
-    public TableBeanBinding_TbConvenioRecibosCargosFraccionamiento() {
-    }
+	private BigInteger corrConvenioRecibosCargos;
+	private BigInteger idCorrConvenioDocumentos;
+	private BigInteger idConcepto;
+	private BigInteger numServicio;
+	private String conceptoCargo;
+	private BigDecimal montoPendienteOriginal;
+	private BigDecimal montoPendienteActual;
+	private boolean flagPendiente;
+	private BigInteger idConvenio;
+	private String idEstadoConvenioT;
+	private Integer numCuota;
 
-    public TableBeanBinding_TbConvenioRecibosCargosFraccionamiento(BigInteger corrConvenioRecibosCargos, BigInteger idCorrConvenioDocumentos, BigInteger idConcepto, BigInteger numServicio, String conceptoCargo, BigDecimal montoPendienteOriginal, BigDecimal montoPendienteActual, boolean flagPendiente, BigInteger idConvenio, String idEstadoConvenioT, Integer numCuota) {
-        this.corrConvenioRecibosCargos = corrConvenioRecibosCargos;
-        this.idCorrConvenioDocumentos = idCorrConvenioDocumentos;
-        this.idConcepto = idConcepto;
-        this.numServicio = numServicio;
-        this.conceptoCargo = conceptoCargo;
-        this.montoPendienteOriginal = montoPendienteOriginal;
-        this.montoPendienteActual = montoPendienteActual;
-        this.flagPendiente = flagPendiente;
-        this.idConvenio = idConvenio;
-        this.idEstadoConvenioT = idEstadoConvenioT;
-        this.numCuota = numCuota;
-    }
+	public TableBeanBinding_TbConvenioRecibosCargosFraccionamiento() {
+	}
 
-    public void setCorrConvenioRecibosCargos(BigInteger corrConvenioRecibosCargos) {
-        this.corrConvenioRecibosCargos = corrConvenioRecibosCargos;
-    }
+	public TableBeanBinding_TbConvenioRecibosCargosFraccionamiento(BigInteger corrConvenioRecibosCargos,
+			BigInteger idCorrConvenioDocumentos, BigInteger idConcepto, BigInteger numServicio, String conceptoCargo,
+			BigDecimal montoPendienteOriginal, BigDecimal montoPendienteActual, boolean flagPendiente,
+			BigInteger idConvenio, String idEstadoConvenioT, Integer numCuota) {
+		this.corrConvenioRecibosCargos = corrConvenioRecibosCargos;
+		this.idCorrConvenioDocumentos = idCorrConvenioDocumentos;
+		this.idConcepto = idConcepto;
+		this.numServicio = numServicio;
+		this.conceptoCargo = conceptoCargo;
+		this.montoPendienteOriginal = montoPendienteOriginal;
+		this.montoPendienteActual = montoPendienteActual;
+		this.flagPendiente = flagPendiente;
+		this.idConvenio = idConvenio;
+		this.idEstadoConvenioT = idEstadoConvenioT;
+		this.numCuota = numCuota;
+	}
 
-    public BigInteger getCorrConvenioRecibosCargos() {
-        return corrConvenioRecibosCargos;
-    }
-    
-    public String getConceptoCargo() {
-        return conceptoCargo;
-    }
+	public void setCorrConvenioRecibosCargos(BigInteger corrConvenioRecibosCargos) {
+		this.corrConvenioRecibosCargos = corrConvenioRecibosCargos;
+	}
 
-    public void setConceptoCargo(String conceptoCargo) {
-        this.conceptoCargo = conceptoCargo;
-    }
+	public BigInteger getCorrConvenioRecibosCargos() {
+		return corrConvenioRecibosCargos;
+	}
 
-    public boolean isFlagPendiente() {
-        return flagPendiente;
-    }
+	public String getConceptoCargo() {
+		return conceptoCargo;
+	}
 
-    public void setFlagPendiente(boolean flagPendiente) {
-        this.flagPendiente = flagPendiente;
-    }
+	public void setConceptoCargo(String conceptoCargo) {
+		this.conceptoCargo = conceptoCargo;
+	}
 
-    public BigInteger getIdConcepto() {
-        return idConcepto;
-    }
+	public boolean isFlagPendiente() {
+		return flagPendiente;
+	}
 
-    public void setIdConcepto(BigInteger idConcepto) {
-        this.idConcepto = idConcepto;
-    }
+	public void setFlagPendiente(boolean flagPendiente) {
+		this.flagPendiente = flagPendiente;
+	}
 
-    public BigInteger getIdCorrConvenioDocumentos() {
-        return idCorrConvenioDocumentos;
-    }
+	public BigInteger getIdConcepto() {
+		return idConcepto;
+	}
 
-    public void setIdCorrConvenioDocumentos(BigInteger idCorrConvenioDocumentos) {
-        this.idCorrConvenioDocumentos = idCorrConvenioDocumentos;
-    }
+	public void setIdConcepto(BigInteger idConcepto) {
+		this.idConcepto = idConcepto;
+	}
 
-    public BigDecimal getMontoPendienteActual() {
-        return montoPendienteActual;
-    }
+	public BigInteger getIdCorrConvenioDocumentos() {
+		return idCorrConvenioDocumentos;
+	}
 
-    public void setMontoPendienteActual(BigDecimal montoPendienteActual) {
-        this.montoPendienteActual = montoPendienteActual;
-    }
+	public void setIdCorrConvenioDocumentos(BigInteger idCorrConvenioDocumentos) {
+		this.idCorrConvenioDocumentos = idCorrConvenioDocumentos;
+	}
 
-    public BigDecimal getMontoPendienteOriginal() {
-        return montoPendienteOriginal;
-    }
+	public BigDecimal getMontoPendienteActual() {
+		return montoPendienteActual;
+	}
 
-    public void setMontoPendienteOriginal(BigDecimal montoPendienteOriginal) {
-        this.montoPendienteOriginal = montoPendienteOriginal;
-    }
+	public void setMontoPendienteActual(BigDecimal montoPendienteActual) {
+		this.montoPendienteActual = montoPendienteActual;
+	}
 
-    public BigInteger getNumServicio() {
-        return numServicio;
-    }
+	public BigDecimal getMontoPendienteOriginal() {
+		return montoPendienteOriginal;
+	}
 
-    public void setNumServicio(BigInteger numServicio) {
-        this.numServicio = numServicio;
-    }
+	public void setMontoPendienteOriginal(BigDecimal montoPendienteOriginal) {
+		this.montoPendienteOriginal = montoPendienteOriginal;
+	}
 
-    public BigInteger getIdConvenio() {
-        return idConvenio;
-    }
+	public BigInteger getNumServicio() {
+		return numServicio;
+	}
 
-    public void setIdConvenio(BigInteger idConvenio) {
-        this.idConvenio = idConvenio;
-    } 
+	public void setNumServicio(BigInteger numServicio) {
+		this.numServicio = numServicio;
+	}
 
-    public String getIdEstadoConvenioT() {
-        return idEstadoConvenioT;
-    }
+	public BigInteger getIdConvenio() {
+		return idConvenio;
+	}
 
-    public void setIdEstadoConvenioT(String idEstadoConvenioT) {
-        this.idEstadoConvenioT = idEstadoConvenioT;
-    }
+	public void setIdConvenio(BigInteger idConvenio) {
+		this.idConvenio = idConvenio;
+	}
 
-    public Integer getNumCuota() {
-        return numCuota;
-    }
+	public String getIdEstadoConvenioT() {
+		return idEstadoConvenioT;
+	}
 
-    public void setNumCuota(Integer numCuota) {
-        this.numCuota = numCuota;
-    }
-    
+	public void setIdEstadoConvenioT(String idEstadoConvenioT) {
+		this.idEstadoConvenioT = idEstadoConvenioT;
+	}
+
+	public Integer getNumCuota() {
+		return numCuota;
+	}
+
+	public void setNumCuota(Integer numCuota) {
+		this.numCuota = numCuota;
+	}
+
 }
-
-    
