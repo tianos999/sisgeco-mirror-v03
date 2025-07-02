@@ -415,7 +415,7 @@ function generarGMCRRD(fecha, tipo_generado, array_suministros) {
             bloqueaContenedorProgressBar("#divGMCRRD", "#divProgressBarGMCRRD");
         }
         gotoHead();
-        metodosJava.generarMuestraAleatoriaCloroResidualRedesDeDistribucion(datos.zonal, datos.localidad, datos.inicio, datos.cantidad, datos.tipo_generado, datos.array_suministros, {
+       /* metodosJava.generarMuestraAleatoriaCloroResidualRedesDeDistribucion(datos.zonal, datos.localidad, datos.inicio, datos.cantidad, datos.tipo_generado, datos.array_suministros, {
             callback: function (data) {
                 var data_de_grid = [];
                 var dataGrid = $("#tbDepPenGMCRRDC").getGridParam('data');
@@ -471,7 +471,89 @@ function generarGMCRRD(fecha, tipo_generado, array_suministros) {
                     cantidad_por_generar_guardar_GMCRRD = 1;
                     desbloqueaContenedorProgressBar("#divGMCRRD");
                 }
-            }});
+            }});*/
+		function generarMuestraAleatoriaCloroResidualRedesDeDistribucion(data) {
+			                var data_de_grid = [];
+			                var dataGrid = $("#tbDepPenGMCRRDC").getGridParam('data');
+			                for (var i in dataGrid) {
+			                    var objeto_row = new Object();
+			                    if (dataGrid[i].id == fecha) {
+			                        dataGrid[i].cantidad = datos.cantidad;
+			                        dataGrid[i].puntos = JSON.parse(data).data;
+			                        if (tipo_generado == 1) {
+			                            dataGrid[i].estado = "GENERADO";
+			                            dataGrid[i].btnGenerar = '<button onclick="elegirTipoGeneracionNuevamente(' + dataGrid[i].id + ');" class="btnx120g">VOLVER A GENERAR</button>';
+			                        } else if (tipo_generado == 2) {
+			                            dataGrid[i].estado = "GENERADO Y GUARDADO";
+			                            dataGrid[i].btnGenerar = "----";
+			                        }
+			                        objeto_row.btnGenerar = dataGrid[i].btnGenerar;
+			                        objeto_row.btnDetalle = '<button onclick="verDetalleGMCRRD(' + dataGrid[i].id + ');" class="btnx120d">VER DETALLE</button>';
+			                        objeto_row.cantidad = dataGrid[i].cantidad;
+			                        objeto_row.estado = dataGrid[i].estado;
+			                        objeto_row.fecha = dataGrid[i].fecha;
+			                        objeto_row.id = dataGrid[i].id;
+			                        objeto_row.puntos = dataGrid[i].puntos;
+			                        data_de_grid.push(objeto_row);
+			                    } else {
+			                        objeto_row.btnGenerar = dataGrid[i].btnGenerar;
+			                        objeto_row.btnDetalle = dataGrid[i].btnDetalle;
+			                        if ($("#txt" + dataGrid[i].id + "").val() != undefined) {
+			                            objeto_row.cantidad = '<input id="txt' + dataGrid[i].id + '" style="text-align:center;" value="' + $("#txt" + dataGrid[i].id + "").val() + '" type="text" size="5">'
+			                        } else {
+			                            objeto_row.cantidad = dataGrid[i].cantidad;
+			                        }
+			                        objeto_row.estado = dataGrid[i].estado;
+			                        objeto_row.fecha = dataGrid[i].fecha;
+			                        objeto_row.id = dataGrid[i].id;
+			                        objeto_row.puntos = dataGrid[i].puntos;
+			                        data_de_grid.push(objeto_row);
+			                    }
+			                }
+			                $("#tbDepPenGMCRRDC").setDataJQrid(data_de_grid);
+			                $("#tbDepPenGMCRRDC").trigger('reloadGrid');
+			                cantidad_generado_guardado_GMCRRD++;
+			                setValorMensajeProgressBar("#divProgressBarGMCRRD", (cantidad_generado_guardado_GMCRRD * 100) / cantidad_por_generar_guardar_GMCRRD);
+			                var datajson = JSON.parse(data);
+			                if (cantidad_generado_guardado_GMCRRD == cantidad_por_generar_guardar_GMCRRD) {
+			                    if (datajson.id == 1) {
+			                        $("#mensajeGMCRRD").html("<span class='lbinfo'>" + datajson.mensaje + "</span>");
+			                    } else if (datajson.id == 0 || datajson.id == 2) {
+			                        $("#mensajeGMCRRD").html("<span class='lbFracaso'>" + datajson.mensaje + "</span>");
+			                    } else if (datajson.id == 3) {
+			                        $("#mensajeGMCRRD").html("<span class='lbFracaso'>" + datajson.mensaje + "</span>");
+			                    }
+			                    cantidad_generado_guardado_GMCRRD = 0;
+			                    cantidad_por_generar_guardar_GMCRRD = 1;
+			                    desbloqueaContenedorProgressBar("#divGMCRRD");
+			                }
+		}
+ 
+		  const params = new URLSearchParams({
+			idZonal: datos.zonal, 
+			idLocalidad: datos.localidad, 
+			inicio: datos.inicio, 
+			cantidadMuestras: datos.cantidad, 
+			tipo_generado: datos.tipo_generado, 
+			array_suministros: datos.array_suministros
+		  });
+
+		  fetch(`/SistemaComercialEPS/api/metodos/muestra-aleatoria-cloro?${params}`)
+		    .then(response => {
+		      if (!response.ok) {
+		        throw new Error(`HTTP error! status: ${response.status}`);
+		      }
+		      return response.json();
+		    })
+		    .then(data => {
+		      console.log('Resultado:', data);
+			  generarMuestraAleatoriaCloroResidualRedesDeDistribucion(data);
+		    })
+		    .catch(error => {
+		      console.error('Error al hacer fetch:', error);
+		    });
+
+		  
     } else {
         $("#mensajeGMCRRD").html("<span class='lbFracaso'>EL TAMA&Nacute;O DE LA MUESTRA DEBE SER MAYOR A 0 CERO</span>");
     }
