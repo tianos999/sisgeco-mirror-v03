@@ -5,7 +5,7 @@
  */
 package sisgeco.seguridad.ws.unicasesion;
 
-import javax.servlet.http.HttpSession;
+import jakarta.servlet.http.HttpSession;
 
 /**
  *

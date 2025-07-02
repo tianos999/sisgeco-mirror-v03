@@ -120,13 +120,13 @@ public class BusinessUsuariosPotencialesVMA implements BusinessUsuariosPotencial
             numSuministro = ((numSuministro != null) ? numSuministro : -1);
             idEstadoUsuarioPotencial = ((idEstadoUsuarioPotencial != null) ? idEstadoUsuarioPotencial : -1);
             listaUsuariosPotencialesVMA = s.getNamedQuery("TableBeanBinding_UsuariosPotencialesVMA.spUsuariosPotencialesVMAParaNotificar")
-                    .setInteger(0, tipoBusqueda)
-                    .setInteger(1, idProvincia)
-                    .setInteger(2, idDistrito)
-                    .setInteger(3, idCategoria)
-                    .setString(4, idCiuu)
-                    .setInteger(5, idEstadoUsuarioPotencial)
-                    .setLong(6, numSuministro)
+                    .setParameter(0, tipoBusqueda)
+                    .setParameter(1, idProvincia)
+                    .setParameter(2, idDistrito)
+                    .setParameter(3, idCategoria)
+                    .setParameter(4, idCiuu)
+                    .setParameter(5, idEstadoUsuarioPotencial)
+                    .setParameter(6, numSuministro)
                     .list();
         } finally {
             Sesion.cerrarSession(s);
@@ -140,15 +140,15 @@ public class BusinessUsuariosPotencialesVMA implements BusinessUsuariosPotencial
         Transaction tx = null;
         try {
             s = Sesion.getSesionComercial();
-            TbUsuarioPotencialUnd tbUsuarioPotencialUnd = (TbUsuarioPotencialUnd) s.getNamedQuery("TbUsuarioPotencialUnd.findByIdCorrUsuarioPotencialUnd").setLong("idCorrUsuarioPotencialUnd", tO_UsuarioPotencialVMA.getIdCorrUsuarioPotencialVMA()).uniqueResult();
+            TbUsuarioPotencialUnd tbUsuarioPotencialUnd = (TbUsuarioPotencialUnd) s.getNamedQuery("TbUsuarioPotencialUnd.findByIdCorrUsuarioPotencialUnd").setParameter("idCorrUsuarioPotencialUnd", tO_UsuarioPotencialVMA.getIdCorrUsuarioPotencialVMA()).uniqueResult();
             if (tbUsuarioPotencialUnd == null) {
                 throw new ExceptionComercial("USUARIO POTENCIAL VMA NO ENCONTRADO");
             }
-            TbSuministro tbSuministro = (TbSuministro) s.getNamedQuery("TbSuministro.findByNumInscripcion").setLong("numInscripcion", tO_UsuarioPotencialVMA.getNumInscripcion()).uniqueResult();
+            TbSuministro tbSuministro = (TbSuministro) s.getNamedQuery("TbSuministro.findByNumInscripcion").setParameter("numInscripcion", tO_UsuarioPotencialVMA.getNumInscripcion()).uniqueResult();
             if (tbSuministro == null) {
                 throw new ExceptionComercial("SUMINISTRO NO ENCONTRADO");
             }
-            TbUsuarioPotencialNotificado tbUsuarioPotencialNotificadoExistente = (TbUsuarioPotencialNotificado) s.getNamedQuery("TbUsuarioPotencialNotificado.findByIdCorrUsuarioPotencialUnd").setLong("idCorrUsuarioPotencialUnd", tbUsuarioPotencialUnd.getIdCorrUsuarioPotencialUnd()).uniqueResult();
+            TbUsuarioPotencialNotificado tbUsuarioPotencialNotificadoExistente = (TbUsuarioPotencialNotificado) s.getNamedQuery("TbUsuarioPotencialNotificado.findByIdCorrUsuarioPotencialUnd").setParameter("idCorrUsuarioPotencialUnd", tbUsuarioPotencialUnd.getIdCorrUsuarioPotencialUnd()).uniqueResult();
             if (tbUsuarioPotencialNotificadoExistente != null) {
                 throw new ExceptionComercial("USUARIO POTENCIAL VMA YA HA SIDO NOTIFICADO");
             }
@@ -190,11 +190,11 @@ public class BusinessUsuariosPotencialesVMA implements BusinessUsuariosPotencial
             if (tbUsuarioPotencialUnd == null) {
                 throw new ExceptionComercial("USUARIO POTENCIAL VMA NO ENCONTRADO");
             }
-            TbSuministro tbSuministro = (TbSuministro) s.getNamedQuery("TbSuministro.findByNumInscripcion").setLong("numInscripcion", Long.parseLong(tbUsuarioPotencialUnd.getNumInscripcion().toString())).uniqueResult();
+            TbSuministro tbSuministro = (TbSuministro) s.getNamedQuery("TbSuministro.findByNumInscripcion").setParameter("numInscripcion", Long.parseLong(tbUsuarioPotencialUnd.getNumInscripcion().toString())).uniqueResult();
             if (tbSuministro == null) {
                 throw new ExceptionComercial("ERROR SUMINISTRO NO ENCONTRADO");
             }
-            TbUsuarioPotencialNotificado tbUsuarioPotencialNotificado = (TbUsuarioPotencialNotificado) s.getNamedQuery("TbUsuarioPotencialNotificado.findByIdCorrUsuarioPotencialUnd").setLong("idCorrUsuarioPotencialUnd", tbUsuarioPotencialUnd.getIdCorrUsuarioPotencialUnd()).uniqueResult();
+            TbUsuarioPotencialNotificado tbUsuarioPotencialNotificado = (TbUsuarioPotencialNotificado) s.getNamedQuery("TbUsuarioPotencialNotificado.findByIdCorrUsuarioPotencialUnd").setParameter("idCorrUsuarioPotencialUnd", tbUsuarioPotencialUnd.getIdCorrUsuarioPotencialUnd()).uniqueResult();
             if (tbUsuarioPotencialNotificado == null) {
                 throw new ExceptionComercial("USUARIO POTENCIAL VMA NO HA SIDO NOTIFICADO");
             }
@@ -246,21 +246,21 @@ public class BusinessUsuariosPotencialesVMA implements BusinessUsuariosPotencial
         Long idCorrUsuarioPotencialInspeccionado = null;
         try {
             s = Sesion.getSesionComercial();
-            TbSuministro tbSuministro = (TbSuministro) s.getNamedQuery("TbSuministro.findByNumInscripcion").setLong("numInscripcion", tO_UsuarioPotencialVMA.getNumInscripcion()).uniqueResult();
+            TbSuministro tbSuministro = (TbSuministro) s.getNamedQuery("TbSuministro.findByNumInscripcion").setParameter("numInscripcion", tO_UsuarioPotencialVMA.getNumInscripcion()).uniqueResult();
             if (tbSuministro == null) {
                 throw new ExceptionComercial("SUMINISTRO NO ENCONTRADO");
             }
 
-            TbUsuarioPotencialUnd tbUsuarioPotencialUnd = (TbUsuarioPotencialUnd) s.getNamedQuery("TbUsuarioPotencialUnd.findByIdCorrUsuarioPotencialUnd").setLong("idCorrUsuarioPotencialUnd", tO_UsuarioPotencialVMA.getIdCorrUsuarioPotencialVMA()).uniqueResult();
+            TbUsuarioPotencialUnd tbUsuarioPotencialUnd = (TbUsuarioPotencialUnd) s.getNamedQuery("TbUsuarioPotencialUnd.findByIdCorrUsuarioPotencialUnd").setParameter("idCorrUsuarioPotencialUnd", tO_UsuarioPotencialVMA.getIdCorrUsuarioPotencialVMA()).uniqueResult();
             if (tbUsuarioPotencialUnd == null) {
                 throw new ExceptionComercial("USUARIO POTENCIAL VMA NO ENCONTRADO");
             }
 
-            TbUsuarioPotencialNotificado tbUsuarioPotencialNotificado = (TbUsuarioPotencialNotificado) s.getNamedQuery("TbUsuarioPotencialNotificado.findByIdCorrUsuarioPotencialUnd").setLong("idCorrUsuarioPotencialUnd", tbUsuarioPotencialUnd.getIdCorrUsuarioPotencialUnd()).uniqueResult();
+            TbUsuarioPotencialNotificado tbUsuarioPotencialNotificado = (TbUsuarioPotencialNotificado) s.getNamedQuery("TbUsuarioPotencialNotificado.findByIdCorrUsuarioPotencialUnd").setParameter("idCorrUsuarioPotencialUnd", tbUsuarioPotencialUnd.getIdCorrUsuarioPotencialUnd()).uniqueResult();
             if (tbUsuarioPotencialNotificado == null) {
                 throw new ExceptionComercial("USUARIO POTENCIAL VMA NO HA SIDO NOTIFICADO");
             }
-            TbUsuarioPotencialInspeccionado tbUsuarioPotencialInspeccionadoExistente = (TbUsuarioPotencialInspeccionado) s.getNamedQuery("TbUsuarioPotencialInspeccionado.findByIdCorrUsuarioPotencialUnd").setLong("idCorrUsuarioPotencialUnd", tbUsuarioPotencialUnd.getIdCorrUsuarioPotencialUnd()).uniqueResult();
+            TbUsuarioPotencialInspeccionado tbUsuarioPotencialInspeccionadoExistente = (TbUsuarioPotencialInspeccionado) s.getNamedQuery("TbUsuarioPotencialInspeccionado.findByIdCorrUsuarioPotencialUnd").setParameter("idCorrUsuarioPotencialUnd", tbUsuarioPotencialUnd.getIdCorrUsuarioPotencialUnd()).uniqueResult();
             if (tbUsuarioPotencialInspeccionadoExistente != null && !tO_UsuarioPotencialVMA.getFlagSinNotificar()) {
                 throw new ExceptionComercial("USUARIO POTENCIAL VMA YA HA SIDO INSPECCIONADO");
             }
@@ -325,11 +325,11 @@ public class BusinessUsuariosPotencialesVMA implements BusinessUsuariosPotencial
             idCiuu = ((idCiuu != null) ? idCiuu : "-1");
             numSuministro = ((numSuministro != null) ? numSuministro : -1);
             listaUsuariosPotencialesVMAInspeccionadosParaRegistroUnd = s.getNamedQuery("TableBeanBinding_UsuariosPotencialesVMAInspeccionadosParaRegistroUnd.spUsuariosPotencialesVMAInspeccionadosParaRegistroUnd")
-                    .setInteger(0, tipoBusqueda)
-                    .setInteger(1, idProvincia)
-                    .setInteger(2, idDistrito)
-                    .setString(3, idCiuu)
-                    .setLong(4, numSuministro)
+                    .setParameter(0, tipoBusqueda)
+                    .setParameter(1, idProvincia)
+                    .setParameter(2, idDistrito)
+                    .setParameter(3, idCiuu)
+                    .setParameter(4, numSuministro)
                     .list();
         } finally {
             Sesion.cerrarSession(s);
@@ -348,21 +348,21 @@ public class BusinessUsuariosPotencialesVMA implements BusinessUsuariosPotencial
                 tx = s.beginTransaction();
                 tx.begin();
                 for (TO_UsuarioPotencialVMA tO_UsuarioPotencialVMA : listaTO_UsuarioPotencialVMA) {
-                    TbSuministro tbSuministro = (TbSuministro) s.getNamedQuery("TbSuministro.findByNumInscripcion").setLong("numInscripcion", tO_UsuarioPotencialVMA.getNumInscripcion()).uniqueResult();
+                    TbSuministro tbSuministro = (TbSuministro) s.getNamedQuery("TbSuministro.findByNumInscripcion").setParameter("numInscripcion", tO_UsuarioPotencialVMA.getNumInscripcion()).uniqueResult();
                     if (tbSuministro == null) {
                         throw new ExceptionComercial("SUMINISTRO NO ENCONTRADO");
                     }
 
-                    TbUsuarioPotencialUnd tbUsuarioPotencialUnd = (TbUsuarioPotencialUnd) s.getNamedQuery("TbUsuarioPotencialUnd.findByIdCorrUsuarioPotencialUnd").setLong("idCorrUsuarioPotencialUnd", tO_UsuarioPotencialVMA.getIdCorrUsuarioPotencialVMA()).uniqueResult();
+                    TbUsuarioPotencialUnd tbUsuarioPotencialUnd = (TbUsuarioPotencialUnd) s.getNamedQuery("TbUsuarioPotencialUnd.findByIdCorrUsuarioPotencialUnd").setParameter("idCorrUsuarioPotencialUnd", tO_UsuarioPotencialVMA.getIdCorrUsuarioPotencialVMA()).uniqueResult();
                     if (tbUsuarioPotencialUnd == null) {
                         throw new ExceptionComercial("USUARIO POTENCIAL VMA NO ENCONTRADO");
                     }
 
-                    TbUsuarioPotencialNotificado tbUsuarioPotencialNotificado = (TbUsuarioPotencialNotificado) s.getNamedQuery("TbUsuarioPotencialNotificado.findByIdCorrUsuarioPotencialUnd").setLong("idCorrUsuarioPotencialUnd", tbUsuarioPotencialUnd.getIdCorrUsuarioPotencialUnd()).uniqueResult();
+                    TbUsuarioPotencialNotificado tbUsuarioPotencialNotificado = (TbUsuarioPotencialNotificado) s.getNamedQuery("TbUsuarioPotencialNotificado.findByIdCorrUsuarioPotencialUnd").setParameter("idCorrUsuarioPotencialUnd", tbUsuarioPotencialUnd.getIdCorrUsuarioPotencialUnd()).uniqueResult();
                     if (tbUsuarioPotencialNotificado == null) {
                         throw new ExceptionComercial("USUARIO POTENCIAL VMA NO HA SIDO NOTIFICADO");
                     }
-                    TbUsuarioPotencialInspeccionado tbUsuarioPotencialInspeccionado = (TbUsuarioPotencialInspeccionado) s.getNamedQuery("TbUsuarioPotencialInspeccionado.findByIdCorrUsuarioPotencialInspeccionado").setLong("idCorrUsuarioPotencialInspeccionado", tO_UsuarioPotencialVMA.getIdCorrUsuarioPotencialInspeccionado()).uniqueResult();
+                    TbUsuarioPotencialInspeccionado tbUsuarioPotencialInspeccionado = (TbUsuarioPotencialInspeccionado) s.getNamedQuery("TbUsuarioPotencialInspeccionado.findByIdCorrUsuarioPotencialInspeccionado").setParameter("idCorrUsuarioPotencialInspeccionado", tO_UsuarioPotencialVMA.getIdCorrUsuarioPotencialInspeccionado()).uniqueResult();
                     if (tbUsuarioPotencialInspeccionado == null) {
                         throw new ExceptionComercial("USUARIO POTENCIAL VMA NO HA SIDO INSPECCIONADO");
                     }
@@ -402,7 +402,7 @@ public class BusinessUsuariosPotencialesVMA implements BusinessUsuariosPotencial
         Session s = null;
         try {
             s = Sesion.getSesionComercial();
-            tbUsuarioPotencialInspeccionado = (TbUsuarioPotencialInspeccionado) s.getNamedQuery("TbUsuarioPotencialInspeccionado.findByIdCorrUsuarioPotencialInspeccionado").setLong("idCorrUsuarioPotencialInspeccionado", iddCorrUsuarioPotencialInspeccionado).uniqueResult();
+            tbUsuarioPotencialInspeccionado = (TbUsuarioPotencialInspeccionado) s.getNamedQuery("TbUsuarioPotencialInspeccionado.findByIdCorrUsuarioPotencialInspeccionado").setParameter("idCorrUsuarioPotencialInspeccionado", iddCorrUsuarioPotencialInspeccionado).uniqueResult();
             if (tbUsuarioPotencialInspeccionado == null) {
                 throw new ExceptionComercial("USUARIO VMA POTENCIAL INSPECCIONADO NO ENCONTRADO");
             }
@@ -513,7 +513,7 @@ public class BusinessUsuariosPotencialesVMA implements BusinessUsuariosPotencial
             tbDesagueIndustrialInspeccion.setExcedeAnexo1(excedeAnexo1);
 
             TbUsuarioPotencialUnd tbUsuarioPotencialUnd = (TbUsuarioPotencialUnd) session.getNamedQuery("TbUsuarioPotencialUnd.findByIdCorrUsuarioPotencialUnd")
-                    .setLong("idCorrUsuarioPotencialUnd", idCorrUsuarioPotencialUnd)
+                    .setParameter("idCorrUsuarioPotencialUnd", idCorrUsuarioPotencialUnd)
                     .uniqueResult();
             if (tbUsuarioPotencialUnd == null) {
                 throw new ExceptionComercial("USUARIO POTENCIAL VMA NO ENCONTRADO");
@@ -688,7 +688,7 @@ public class BusinessUsuariosPotencialesVMA implements BusinessUsuariosPotencial
         try {
             s = Sesion.getSesionComercial();
             tbDesagueIndustrialInspeccion = (TbDesagueIndustrialInspeccion) s.createQuery("FROM TbDesagueIndustrialInspeccion as o WHERE o.numInscripcion=? ORDER BY o.idCorrDesagueIndustrialInspeccion DESC ")
-                    .setLong(0, num_inscripcion)
+                    .setParameter(0, num_inscripcion)
                     .setMaxResults(1)
                     .uniqueResult();
             tO_Desague_Industrial_Inspeccion = this.convierteTODesagueIndustrialInspeccion(tbDesagueIndustrialInspeccion);
@@ -707,7 +707,7 @@ public class BusinessUsuariosPotencialesVMA implements BusinessUsuariosPotencial
         try {
             s = Sesion.getSesionComercial();
             tbDesagueIndustrialInspeccion = (TbDesagueIndustrialInspeccion) s.createQuery("FROM TbDesagueIndustrialInspeccion t WHERE t.idCorrDesagueIndustrialInspeccion =?")
-                    .setLong(0, idCorrInspeccionDesagueIndustrial)
+                    .setParameter(0, idCorrInspeccionDesagueIndustrial)
                     .setMaxResults(1)
                     .uniqueResult();
             if (tbDesagueIndustrialInspeccion == null) {
@@ -734,7 +734,7 @@ public class BusinessUsuariosPotencialesVMA implements BusinessUsuariosPotencial
                 for (TO_TransferDesagueIndustrial tO_TransferDesagueIndustrial : listaTO_TransferDesagueIndustrial) {
                     boolean actualizarRegistro = Boolean.FALSE;
                     TbDesagueIndustrialInspeccion tbDesagueIndustrialInspeccion = (TbDesagueIndustrialInspeccion) session.getNamedQuery("TbDesagueIndustrialInspeccion.findByIdCorrDesagueIndustrialInspeccion")
-                            .setLong("idCorrDesagueIndustrialInspeccion", tO_TransferDesagueIndustrial.getIdCorrDesagueIndustrialInspeccion())
+                            .setParameter("idCorrDesagueIndustrialInspeccion", tO_TransferDesagueIndustrial.getIdCorrDesagueIndustrialInspeccion())
                             .uniqueResult();
                     if (tbDesagueIndustrialInspeccion == null) {
                         throw new ExceptionComercial("INSPECCIÓN DE DESAGÜE INDUSTRIAL NO ENCONTRADA");
@@ -797,12 +797,12 @@ public class BusinessUsuariosPotencialesVMA implements BusinessUsuariosPotencial
         List<TO_InspeccionUnd> listaTOInspeccionUnd = null;
         try {
             s = Sesion.getSesionComercial();
-            TbSuministro tbSuministro = (TbSuministro) s.getNamedQuery("TbSuministro.findByNumInscripcion").setLong("numInscripcion", num_inscripcion).uniqueResult();
+            TbSuministro tbSuministro = (TbSuministro) s.getNamedQuery("TbSuministro.findByNumInscripcion").setParameter("numInscripcion", num_inscripcion).uniqueResult();
             if (tbSuministro == null) {
                 throw new ExceptionComercial("SUMINISTRO NO ENCONTRADO");
             }
             tbUsuarioPotencialInspeccionado = s.createQuery("FROM TbUsuarioPotencialInspeccionado t WHERE t.tbSuministro =? ")
-                    .setLong(0, num_inscripcion).list();
+                    .setParameter(0, num_inscripcion).list();
             if (tbUsuarioPotencialInspeccionado == null) {
                 throw new ExceptionComercial("TOMA DE MUESTRA UND NO ENCONTRADO");
             }
@@ -899,8 +899,8 @@ public class BusinessUsuariosPotencialesVMA implements BusinessUsuariosPotencial
             s = Sesion.getSesionComercial();
             tx = s.beginTransaction();
             tx.begin();
-            fecha = (Date) s.createSQLQuery("select * from acosta_obtener_fecha_solo_dias_habiles(?,?)")
-                    .setDate(0, fechaInicio).setInteger(1, cantidadDias).uniqueResult();
+            fecha = (Date) s.createQuery("select * from acosta_obtener_fecha_solo_dias_habiles(?,?)")
+                    .setParameter(0, fechaInicio).setParameter(1, cantidadDias).uniqueResult();
             if (fecha == null) {
                 throw new ExceptionComercial("ERROR LA FECHA NO SE ENCUENTRA REGISTRADA EN NUESTRO CALENDARIO");
             }
@@ -924,21 +924,21 @@ public class BusinessUsuariosPotencialesVMA implements BusinessUsuariosPotencial
             s = Sesion.getSesionComercial();
             tx = s.beginTransaction();
             tx.begin();
-            TbUsuarioPotencialUnd tbUsuarioPotencialUnd = (TbUsuarioPotencialUnd) s.getNamedQuery("TbUsuarioPotencialUnd.findByIdCorrUsuarioPotencialUnd").setLong("idCorrUsuarioPotencialUnd", idCorrUsuarioPotencia).uniqueResult();
+            TbUsuarioPotencialUnd tbUsuarioPotencialUnd = (TbUsuarioPotencialUnd) s.getNamedQuery("TbUsuarioPotencialUnd.findByIdCorrUsuarioPotencialUnd").setParameter("idCorrUsuarioPotencialUnd", idCorrUsuarioPotencia).uniqueResult();
             if (tbUsuarioPotencialUnd == null) {
                 throw new ExceptionComercial("USUARIO POTENCIAL VMA NO ENCONTRADO");
             }
-            TbSuministro tbSuministro = (TbSuministro) s.getNamedQuery("TbSuministro.findByNumInscripcion").setLong("numInscripcion", tbUsuarioPotencialUnd.getNumInscripcion()).uniqueResult();
+            TbSuministro tbSuministro = (TbSuministro) s.getNamedQuery("TbSuministro.findByNumInscripcion").setParameter("numInscripcion", tbUsuarioPotencialUnd.getNumInscripcion()).uniqueResult();
             if (tbSuministro == null) {
                 throw new ExceptionComercial("SUMINISTRO NO ENCONTRADO");
             }
             toUPV = new TO_UsuarioPotencialVerificacionVMA();
-            TbDesagueIndustrialInspeccion tbdii = (TbDesagueIndustrialInspeccion) s.getNamedQuery("TbDesagueIndustrialInspeccion.findByPrueba").setLong("tbUsuarioPotencialUnd", idCorrUsuarioPotencia).setMaxResults(1).uniqueResult();
+            TbDesagueIndustrialInspeccion tbdii = (TbDesagueIndustrialInspeccion) s.getNamedQuery("TbDesagueIndustrialInspeccion.findByPrueba").setParameter("tbUsuarioPotencialUnd", idCorrUsuarioPotencia).setMaxResults(1).uniqueResult();
             if (tbdii == null) {
                 throw new ExceptionComercial("AUN NO SE HAN REGISTRADO LOS RESULTADOS");
             }
 
-            TbDesagueIndustrialInspeccionAnexo02 tbdii2 = (TbDesagueIndustrialInspeccionAnexo02) s.getNamedQuery("TbDesagueIndustrialInspeccionAnexo02.findByIdCorrDesagueIndustrialInspeccion").setLong("idCorrDesagueIndustrialInspeccion", tbdii.getIdCorrDesagueIndustrialInspeccion()).uniqueResult();
+            TbDesagueIndustrialInspeccionAnexo02 tbdii2 = (TbDesagueIndustrialInspeccionAnexo02) s.getNamedQuery("TbDesagueIndustrialInspeccionAnexo02.findByIdCorrDesagueIndustrialInspeccion").setParameter("idCorrDesagueIndustrialInspeccion", tbdii.getIdCorrDesagueIndustrialInspeccion()).uniqueResult();
 
             toUPV.setNumInscripcion(tbUsuarioPotencialUnd.getNumInscripcion());
             toUPV.setDescCategoria(tbUsuarioPotencialUnd.getDescripcionCategoria());
@@ -984,7 +984,7 @@ public class BusinessUsuariosPotencialesVMA implements BusinessUsuariosPotencial
             s = Sesion.getSesionComercial();
             tx = s.beginTransaction();
             tx.begin();
-            tbupap = (TbUsuarioPotencialAsignacionPlazos) s.getNamedQuery("TbUsuarioPotencialAsignacionPlazos.findByIdCorrUsuarioPotencialAsignacionPlazos").setLong("idCorrUsuarioPotencialAsignacionPlazos", numAsignacionPlazo).uniqueResult();
+            tbupap = (TbUsuarioPotencialAsignacionPlazos) s.getNamedQuery("TbUsuarioPotencialAsignacionPlazos.findByIdCorrUsuarioPotencialAsignacionPlazos").setParameter("idCorrUsuarioPotencialAsignacionPlazos", numAsignacionPlazo).uniqueResult();
             if (tbupap == null) {
                 throw new ExceptionComercial("EL NUMERO DE ASIGNACION DE PLAZO UND NO EXISTE");
             }
@@ -1029,7 +1029,7 @@ public class BusinessUsuariosPotencialesVMA implements BusinessUsuariosPotencial
             tx = s.beginTransaction();
             tx.begin();
             System.out.println(numAsignacionPlazo + "--------eeee--------" + fecha_ampliacion + "-----------" + observacion_autorizacion);
-            tbupap = (TbUsuarioPotencialAsignacionPlazos) s.getNamedQuery("TbUsuarioPotencialAsignacionPlazos.findByIdCorrUsuarioPotencialAsignacionPlazos").setLong("idCorrUsuarioPotencialAsignacionPlazos", numAsignacionPlazo).uniqueResult();
+            tbupap = (TbUsuarioPotencialAsignacionPlazos) s.getNamedQuery("TbUsuarioPotencialAsignacionPlazos.findByIdCorrUsuarioPotencialAsignacionPlazos").setParameter("idCorrUsuarioPotencialAsignacionPlazos", numAsignacionPlazo).uniqueResult();
             if (tbupap == null) {
                 throw new ExceptionComercial("EL NUMERO DE ASIGNACION DE PLAZO UND NO EXISTE");
             }
@@ -1068,12 +1068,12 @@ public class BusinessUsuariosPotencialesVMA implements BusinessUsuariosPotencial
             s = Sesion.getSesionComercial();
             tx = s.beginTransaction();
             tx.begin();
-            TbSuministro tbSuministro = (TbSuministro) s.getNamedQuery("TbSuministro.findByNumInscripcion").setLong("numInscripcion", numInscripcion).uniqueResult();
+            TbSuministro tbSuministro = (TbSuministro) s.getNamedQuery("TbSuministro.findByNumInscripcion").setParameter("numInscripcion", numInscripcion).uniqueResult();
             if (tbSuministro == null) {
                 throw new ExceptionComercial("SUMINISTRO NO ENCONTRADO");
             }
             // parametrizado para luego poder traer listas
-            tableBeanBinding_datosUserUND = (TableBeanBinding_datosUsuarioSuministroUND) s.getNamedQuery("TableBeanBinding_UsuarioUND.buscar_cliente_vma").setLong(0, numInscripcion).uniqueResult();
+            tableBeanBinding_datosUserUND = (TableBeanBinding_datosUsuarioSuministroUND) s.getNamedQuery("TableBeanBinding_UsuarioUND.buscar_cliente_vma").setParameter(0, numInscripcion).uniqueResult();
             if (tableBeanBinding_datosUserUND == null) {
                 throw new ExceptionComercial("SUMINISTRO NO ES UN USUARIO POTENCIAL");
             }
@@ -1118,7 +1118,7 @@ public class BusinessUsuariosPotencialesVMA implements BusinessUsuariosPotencial
             s = Sesion.getSesionComercial();
             tx = s.beginTransaction();
             tx.begin();
-            TbUsuarioPotencialUnd tbUsuarioPotencialUnd = (TbUsuarioPotencialUnd) s.getNamedQuery("TbUsuarioPotencialUnd.findByIdCorrUsuarioPotencialUnd").setLong("idCorrUsuarioPotencialUnd", idCorrUsuarioPotencial).uniqueResult();
+            TbUsuarioPotencialUnd tbUsuarioPotencialUnd = (TbUsuarioPotencialUnd) s.getNamedQuery("TbUsuarioPotencialUnd.findByIdCorrUsuarioPotencialUnd").setParameter("idCorrUsuarioPotencialUnd", idCorrUsuarioPotencial).uniqueResult();
             if (tbUsuarioPotencialUnd == null) {
                 throw new ExceptionComercial("USUARIO POTENCIAL VMA NO ENCONTRADO");
             }
@@ -1127,13 +1127,13 @@ public class BusinessUsuariosPotencialesVMA implements BusinessUsuariosPotencial
             }
             //validando que haya tenido asignacion de plazo
             System.out.println("tipoAccion================>"+tipoAccion);
-            asignacionPlazo = (TbUsuarioPotencialAsignacionPlazos) s.getNamedQuery("TbUsuarioPotencialAsignacionPlazos.findByIdUndTipoControl").setLong("idCorrUsuarioPotencialUnd", idCorrUsuarioPotencial).setString("idTipoControlT", tipoAccion).setMaxResults(1).uniqueResult();
+            asignacionPlazo = (TbUsuarioPotencialAsignacionPlazos) s.getNamedQuery("TbUsuarioPotencialAsignacionPlazos.findByIdUndTipoControl").setParameter("idCorrUsuarioPotencialUnd", idCorrUsuarioPotencial).setParameter("idTipoControlT", tipoAccion).setMaxResults(1).uniqueResult();
             if (asignacionPlazo == null) {
                 throw new ExceptionComercial("AUN NO SE HA REALIZADO NINGUN TIPO DE CONTROL SELECCIONADO AL UND N° " + idCorrUsuarioPotencial);
             }
-            TbAccion tbAccion=(TbAccion) s.getNamedQuery("TbAccion.findByUndTipoControl").setLong("tbUsuarioPotencialUnd", idCorrUsuarioPotencial).setString("tipoControl", tipoAccion).setMaxResults(1).uniqueResult();
+            TbAccion tbAccion=(TbAccion) s.getNamedQuery("TbAccion.findByUndTipoControl").setParameter("tbUsuarioPotencialUnd", idCorrUsuarioPotencial).setParameter("tipoControl", tipoAccion).setMaxResults(1).uniqueResult();
             if(tbAccion!=null){
-                TbResultados tbResultados=(TbResultados) s.getNamedQuery("TbResultados.findByIdAccion").setLong("idAccion", tbAccion.getIdAccion()).uniqueResult();
+                TbResultados tbResultados=(TbResultados) s.getNamedQuery("TbResultados.findByIdAccion").setParameter("idAccion", tbAccion.getIdAccion()).uniqueResult();
                 if(tbResultados!=null){
                     if(Boolean.FALSE.equals(tbResultados.getFlagEjecutada())){
                         throw new ExceptionComercial("EL USUARIO POTENCIAL YA TIENE UNA ACCION REALIZADA CON IMPEDIMENTO");
@@ -1144,7 +1144,7 @@ public class BusinessUsuariosPotencialesVMA implements BusinessUsuariosPotencial
             }
             //validando si ya ya se le ha registrado el corte
             tbupap = (TableBeanBinding_UndCorteReaperturaVMA) s.getNamedQuery("TableBeanBinding_UndCorteReaperturaVMA.spObtenerUsuarioCorteReapertura")
-                    .setLong(0, idCorrUsuarioPotencial).uniqueResult();
+                    .setParameter(0, idCorrUsuarioPotencial).uniqueResult();
             if (tbupap == null) {
                 throw new ExceptionComercial("EL UND NO CUMPLE LOS REQUERISITOS");
             }
@@ -1171,7 +1171,7 @@ public class BusinessUsuariosPotencialesVMA implements BusinessUsuariosPotencial
             tx = sesion.beginTransaction();
             tx.begin();
             TbUsuarioPotencialUnd tbUsuarioPotencialUnd = (TbUsuarioPotencialUnd) sesion.getNamedQuery("TbUsuarioPotencialUnd.findByIdCorrUsuarioPotencialUnd")
-                    .setLong("idCorrUsuarioPotencialUnd", idCorrUsuarioPotencialUnd)
+                    .setParameter("idCorrUsuarioPotencialUnd", idCorrUsuarioPotencialUnd)
                     .uniqueResult();
             if (tbUsuarioPotencialUnd == null) {
                 throw new ExceptionComercial("USUARIO POTENCIAL VMA NO ENCONTRADO");

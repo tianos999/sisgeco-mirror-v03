@@ -15,7 +15,7 @@ import com.amazonaws.util.IOUtils;
 import java.io.File;
 import java.io.IOException;
 import java.io.InputStream;
-import javax.annotation.PostConstruct;
+import jakarta.annotation.PostConstruct;
 import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
 import servicio.SisgecoUtil;
