@@ -5,10 +5,9 @@
 package sisgeco.seguridad.dao;
 
 import java.util.List;
-import org.hibernate.Query;
 import org.hibernate.Session;
 import org.hibernate.Transaction;
-import org.hibernate.criterion.Order;
+import org.hibernate.query.Query;
 import org.hibernate.transform.Transformers;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -101,7 +100,7 @@ public class DaoSeguridad implements DaoSeguridadLocal {
     public TbSistema buscarTbSistema(Session s, int codigo) {
 
         TbSistema tbSistema;
-        tbSistema = (TbSistema) s.getNamedQuery("TbSistema.findByNumSistema").setInteger("numSistema", codigo).uniqueResult();
+        tbSistema = (TbSistema) s.getNamedQuery("TbSistema.findByNumSistema").setParameter("numSistema", codigo).uniqueResult();
 
         return tbSistema;
     }
@@ -132,10 +131,9 @@ public class DaoSeguridad implements DaoSeguridadLocal {
     @Override
     public List<TbSistema> obtenerListaStmas(Session s) throws Exception {
         List<TbSistema> tbSistema;
-//return s.createCriteria(TbServicio.class).add(Expression.eq("flagSolicitudSimple", true)).addOrder(Order.asc("numServicio")).list();
-//        tbSistema = s.getNamedQuery("TbSistema.findAll").list();
-        tbSistema = s.createCriteria(TbSistema.class).addOrder(Order.asc("numSistema")).list();
-        
+        String hql = "select distinct c from TbSistema c " +
+            "order by c.numSistema";
+        tbSistema = s.createQuery(hql, TbSistema.class).getResultList();
         return tbSistema;
     }
 
@@ -162,16 +160,11 @@ public class DaoSeguridad implements DaoSeguridadLocal {
     public List<TbRoles> obtenerListaRolesStma(Session s, Integer idSistema) {
         List<TbRoles> tbRoles = null;
         try {
-            Query query = s.createQuery("FROM TbRoles t WHERE t.numSistema.numSistema =? or t.rolPadre=-1").setInteger(0, idSistema);
-
-            if (query.list() != null) {
-                tbRoles = query.list();
-            }
-
+            List<TbRoles> consulta = s.createNamedQuery("tbRoles.class")
+                .setParameter(0, idSistema).getResultList();
         } catch (Exception e) {
             verlog.warn(e.getMessage(), e);
         }
-
         return tbRoles;
     }
 
@@ -209,7 +202,7 @@ public class DaoSeguridad implements DaoSeguridadLocal {
 
         TbRoles tbRoles = null;
         try {
-            tbRoles = (TbRoles) s.getNamedQuery("TbRoles.findByNumRol").setLong("numRol", codRolPadre).uniqueResult();
+            tbRoles = (TbRoles) s.getNamedQuery("TbRoles.findByNumRol").setParameter("numRol", codRolPadre).uniqueResult();
         } catch (Exception e) {
             verlog.warn("Error en DAOSEGURIDA buscarCodRol" + e.getMessage(), e);
         }
@@ -267,10 +260,11 @@ public class DaoSeguridad implements DaoSeguridadLocal {
         tx = s.beginTransaction();
         graba = false;
         try {
-            query = s.createSQLQuery("select nextval('secuencia_entidades')");
+            query = s.createQuery("select nextval('secuencia_entidades')");
             if (query != null) {
                 corr = Integer.parseInt(query.uniqueResult().toString());
             }
+
             if (tbUsuario.getIdTipoUsuario() == 3) {
                 idUsuario = "" + corr;
                 idUsuario = "E" + Funciones.lpad(idUsuario, '0', 7);
@@ -294,7 +288,7 @@ public class DaoSeguridad implements DaoSeguridadLocal {
     public TbUsuario buscarTbUsuario(Session s, String idUsuario) throws Exception {
         TbUsuario tbUsu = null;
         try {
-            tbUsu = (TbUsuario) s.getNamedQuery("TbUsuario.findByIdUsuario").setString("idUsuario", idUsuario).uniqueResult();
+            tbUsu = (TbUsuario) s.getNamedQuery("TbUsuario.findByIdUsuario").setParameter("idUsuario", idUsuario).uniqueResult();
         } catch (Exception e) {
             verlog.warn("Error e" + e.getMessage());
             throw e;
@@ -336,7 +330,7 @@ public class DaoSeguridad implements DaoSeguridadLocal {
         List<TbRolesPredeterminadosRoles> lstRolPredeterminadoRoles = null;
         try {
 
-            lstRolPredeterminadoRoles = s.getNamedQuery("TbRolesPredeterminadosRoles.findByNumRolPredeterminado").setInteger("numRolPredeterminado", idRolPredeterminado).list();
+            lstRolPredeterminadoRoles = s.getNamedQuery("TbRolesPredeterminadosRoles.findByNumRolPredeterminado").setParameter("numRolPredeterminado", idRolPredeterminado).list();
 
         } catch (Exception e) {
             verlog.warn("Error DAOSEGURIDAD buscarTbRolPredeterminadoRoles" + e.getMessage(), e);
@@ -350,7 +344,7 @@ public class DaoSeguridad implements DaoSeguridadLocal {
     public List<TbDetalleUsuarioRol> buscarTbDetalleUsuarioRol(Session s, String idUsuario) throws Exception {
         List<TbDetalleUsuarioRol> lista;
         try {
-            lista = s.getNamedQuery("TbDetalleUsuarioRol.findByIdUsuario").setString("idUsuario", idUsuario).list();
+            lista = s.getNamedQuery("TbDetalleUsuarioRol.findByIdUsuario").setParameter("idUsuario", idUsuario).list();
         } catch (Exception e) {
             verlog.warn("Error DAOSEGURIDAD buscarTbDetalleUsuarioRol" + e.getMessage(), e);
             throw e;
@@ -361,7 +355,7 @@ public class DaoSeguridad implements DaoSeguridadLocal {
     @Override
     public TbMotivoBloqueo buscarTbMotivoBloqueo(Session s, Long nroMotivoBloqueo) throws Exception {
         TbMotivoBloqueo tbmb;
-        tbmb = (TbMotivoBloqueo) s.getNamedQuery("TbMotivoBloqueo.findByNumMotivoBloqueo").setLong("numMotivoBloqueo", nroMotivoBloqueo).uniqueResult();
+        tbmb = (TbMotivoBloqueo) s.getNamedQuery("TbMotivoBloqueo.findByNumMotivoBloqueo").setParameter("numMotivoBloqueo", nroMotivoBloqueo).uniqueResult();
 
         return tbmb;
     }
@@ -408,8 +402,8 @@ public class DaoSeguridad implements DaoSeguridadLocal {
 
     @Override
     public void eliminaRolesRolPredeterminado(Session s, Integer numRolPredeterminado) {
-        Query createQuery = s.createQuery("DELETE FROM TbRolesPredeterminadosRoles t WHERE t.tbRolesPredeterminadosRolesPK.numRolPredeterminado = :numRolPredeterminado");
-        createQuery.setInteger("numRolPredeterminado", numRolPredeterminado);
+        Query<Object> createQuery  = s.createQuery("DELETE FROM TbRolesPredeterminadosRoles t WHERE t.tbRolesPredeterminadosRolesPK.numRolPredeterminado = :numRolPredeterminado", Object.class);
+        createQuery.setParameter("numRolPredeterminado", numRolPredeterminado);
         createQuery.executeUpdate();
     }
 
@@ -418,7 +412,7 @@ public class DaoSeguridad implements DaoSeguridadLocal {
             int idRolPredeterminado) {
         TbRolesPredeterminados tbRolesPredeterminados = new TbRolesPredeterminados();
 
-        tbRolesPredeterminados = (TbRolesPredeterminados) s.getNamedQuery("TbRolesPredeterminados.findByNumRolPredeterminado").setInteger("numRolPredeterminado", idRolPredeterminado).uniqueResult();
+        tbRolesPredeterminados = (TbRolesPredeterminados) s.getNamedQuery("TbRolesPredeterminados.findByNumRolPredeterminado").setParameter("numRolPredeterminado", idRolPredeterminado).uniqueResult();
 
         return tbRolesPredeterminados;
     }
@@ -453,28 +447,28 @@ public class DaoSeguridad implements DaoSeguridadLocal {
     public void eliminarDetalleUsuarioRol(Session s, TbDetalleUsuarioRol rolesAnt) throws Exception {
 
         Query createQuery = s.createQuery("DELETE FROM TbDetalleUsuarioRol t WHERE t.numDetalleUsuarioRol = :numDetalleUsuarioRol");
-        createQuery.setLong("numDetalleUsuarioRol", rolesAnt.getNumDetalleUsuarioRol());
+        createQuery.setParameter("numDetalleUsuarioRol", rolesAnt.getNumDetalleUsuarioRol());
         createQuery.executeUpdate();
     }
 
     @Override
     public List<Usuario> getListaUsuarioNotificar(Session s, String idTipoNotificacionT, int idProvincia, int idDistrito) {
         List<Usuario> listaUsuario;       
-        listaUsuario = s.createSQLQuery("select * from f_getlista_usuario_notificar(?,?,?)")
-                .setString(0, idTipoNotificacionT)
-                .setInteger(1, idProvincia)
-                .setInteger(2, idDistrito)
+        listaUsuario = s.createQuery("select * from f_getlista_usuario_notificar(?,?,?)")
+                .setParameter(0, idTipoNotificacionT)
+                .setParameter(1, idProvincia)
+                .setParameter(2, idDistrito)
                 .setResultTransformer(Transformers.aliasToBean(Usuario.class)).list();
         return listaUsuario;
     }
-    
+
     @Override
     public List<Usuario> obtenerListaUsuariosByProvinciaDistrito(Session s, Integer idProvincia, Integer idDistrito) {
         List<Usuario> listaUsuarios = null;
         try {
-            listaUsuarios = s.createSQLQuery("select * from f_get_lista_usuario_provincia_distrito(?,?)")
-                    .setInteger(0, idProvincia)
-                    .setInteger(1, idDistrito)
+            listaUsuarios = s.createQuery("select * from f_get_lista_usuario_provincia_distrito(?,?)")
+                    .setParameter(0, idProvincia)
+                    .setParameter(1, idDistrito)
                     .setResultTransformer(Transformers.aliasToBean(Usuario.class)).list();
         } catch (Exception e) {
             verlog.warn(e.getMessage(), e);

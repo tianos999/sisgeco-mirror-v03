@@ -618,7 +618,8 @@ public class Listas {
         Session s = null;
         try {
             s = Sesion.getSesionComercial();
-            rpta = s.createCriteria(TbLocalidad.class).list();
+            String hql = "select distinct l from TbLocalidad l ";
+            rpta = s.createQuery(hql,TbLocalidad.class).list();
         } catch (Exception ex) {
             verlog.warn("Listas.java obtenerListaLocalidades(): " + ex.toString());
         } finally {
@@ -631,11 +632,12 @@ public class Listas {
 
     public List<TO_Localidad> obtenerListaLocalidadesDeZonal(Long idZonal) {
         verlog.debug("obtenerListaLocalidadesDeZonal: ");
-        List<TO_Localidad> rpta = null;
+        //List<TO_Localidad> rpta = null;
+        List<TO_Localidad> rpta = new ArrayList<>();
         Session s = null;
         try {
             s = Sesion.getSesionComercial();
-            rpta = s.createSQLQuery("select distinct on (td.id_corr_localidad) td.id_corr_localidad as id,tl.descripcion_localidad as descripcion from tb_distrito td inner join tb_localidad tl on td.id_corr_localidad=tl.id_corr_localidad where td.id_corr_zonal=" + idZonal + " order by 1;").addScalar("id", StandardBasicTypes.LONG).addScalar("descripcion", StandardBasicTypes.STRING).setResultTransformer(Transformers.aliasToBean(TO_Localidad.class)).list();
+            rpta = s.createNativeQuery("select distinct on (td.id_corr_localidad) td.id_corr_localidad as id,tl.descripcion_localidad as descripcion from tb_distrito td inner join tb_localidad tl on td.id_corr_localidad=tl.id_corr_localidad where td.id_corr_zonal=" + idZonal + " order by 1;").addScalar("id", StandardBasicTypes.LONG).addScalar("descripcion", StandardBasicTypes.STRING).setResultTransformer(Transformers.aliasToBean(TO_Localidad.class)).list();
         } catch (Exception ex) {
             verlog.warn("Listas.java obtenerListaLocalidadesDeZonal(): " + ex.toString());
         } finally {

@@ -10,7 +10,7 @@ import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.concurrent.CopyOnWriteArrayList;
-import javax.servlet.http.HttpSession;
+import jakarta.servlet.http.HttpSession;
 import seguridad.servicios.ServicioUsuario;
 
 /**

@@ -36,6 +36,7 @@ import medicion.delegate.DelegateMedicion;
 import net.sf.json.JSONArray;
 import net.sf.json.JSONObject;
 import net.sf.json.JSONSerializer;
+import org.springframework.stereotype.Service;
 import sisgeco.seguridad.entity.TbSistema;
 import to.TO_Grupo;
 import to.TO_ServiciosFactibilidad;
@@ -44,6 +45,7 @@ import to.TO_ServiciosFactibilidad;
  *
  * @author pablojesus
  */
+@Service
 public class ServicioFiltroListas {
 
     private GestionDelegate delegateCM;
