@@ -35,6 +35,7 @@ import org.hibernate.Query;
 import org.hibernate.Session;
 import org.hibernate.Transaction;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
 import pojo.TableBeanBinding_ImpedimentosPermanentesSuministro;
 import seguridad.servicios.ServicioUsuario;
 import sisgeco.seguridad.entity.TbSistema;
@@ -46,6 +47,7 @@ import to.TO_TipoClasificacionAccionArea;
  *
  * @author JACOSTA
  */
+@Service
 public class RegistrarAccionesBusiness implements RegistrarAccionesBusinessLocal {
 
     @Autowired
