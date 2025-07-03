@@ -29,7 +29,7 @@ import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.core.userdetails.UserDetails;
-import org.springframework.stereotype.Repository;
+import org.springframework.stereotype.Service;
 import org.springframework.web.client.HttpClientErrorException;
 
 import cas.dao.ConsultaCASDAOLocal;
@@ -175,9 +175,9 @@ import to.TO_SuministroHeader;
  *
  * @author cmop
  */
-@Repository
+@Service
 public class BusinessPagos implements BusinessPagosLocal {
-
+	
 	private AdministrarPagosLocal administrarPagosLocal;
 	private AdministrarSolicitudesDAOLocal administrarSolicitudesDAOLocal;
 	private AdministrarSuministroDAOLocal administrarSuministroDAOLocal;
