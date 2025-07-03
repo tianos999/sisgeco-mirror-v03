@@ -177,7 +177,6 @@ import to.TO_SuministroHeader;
  */
 @Service
 public class BusinessPagos implements BusinessPagosLocal {
-
 	
 	private AdministrarPagosLocal administrarPagosLocal;
 	private AdministrarSolicitudesDAOLocal administrarSolicitudesDAOLocal;
