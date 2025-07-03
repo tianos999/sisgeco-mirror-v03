@@ -1,22 +1,22 @@
-/*
- * To change this template, choose Tools | Templates
- * and open the template in the editor.
- */
 package seguridad.servicios;
 
-import javax.servlet.http.HttpServletRequest;
-import javax.servlet.http.HttpServletResponse;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
+import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.userdetails.UserDetailsService;
+import org.springframework.security.web.authentication.RememberMeServices;
 import org.springframework.security.web.authentication.rememberme.RememberMeAuthenticationFilter;
 
-/**
- *
- * @author USUARIO
- */
 public class MyRememberMeProcessingFilter extends RememberMeAuthenticationFilter {
 
     private UserDetailsService usrServ;
+
+    public MyRememberMeProcessingFilter(
+        AuthenticationManager authenticationManager,
+        RememberMeServices rememberMeServices) {
+        super(authenticationManager, rememberMeServices);
+    }
 
     @Override
     protected void onSuccessfulAuthentication(HttpServletRequest request, HttpServletResponse response, Authentication authResult) {

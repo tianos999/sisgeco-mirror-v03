@@ -45,6 +45,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.jdbc.datasource.DataSourceTransactionManager;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.core.userdetails.UserDetails;
+import org.springframework.stereotype.Repository;
 import pojo.BeanGestionMedidores;
 import seguridad.servicios.ServicioUsuario;
 import to.TO_VerificacionMedidor;
@@ -53,6 +54,7 @@ import to.TO_VerificacionMedidor;
  *
  * 
  */
+@Repository
 public class AdministrarMedidorDAO implements AdministrarMedidorDAOLocal {
     @Autowired
     private ServicioUsuario servicioUsuario;

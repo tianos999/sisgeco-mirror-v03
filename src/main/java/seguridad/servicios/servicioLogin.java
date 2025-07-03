@@ -35,12 +35,10 @@ public class servicioLogin {
   @RequestMapping(method = RequestMethod.POST)
   @ResponseBody
   public LoginStatus login(@RequestParam("j_username") String username,
-                           @RequestParam("j_password") String password) {
+      @RequestParam("j_password") String password) {
 
-    UsernamePasswordAuthenticationToken token = new UsernamePasswordAuthenticationToken(username, password);
-
-    //User details = new User(username);
-    //token.setDetails(details);
+    UsernamePasswordAuthenticationToken token = new UsernamePasswordAuthenticationToken(username,
+        password);
 
     try {
       Authentication auth = authenticationManager.authenticate(token);
@@ -51,22 +49,7 @@ public class servicioLogin {
     }
   }
 
-  public class LoginStatus {
+  public record LoginStatus(boolean loggedIn, String username) {
 
-    private final boolean loggedIn;
-    private final String username;
-
-    public LoginStatus(boolean loggedIn, String username) {
-      this.loggedIn = loggedIn;
-      this.username = username;
-    }
-
-    public boolean isLoggedIn() {
-      return loggedIn;
-    }
-
-    public String getUsername() {
-      return username;
-    }
   }
 }
