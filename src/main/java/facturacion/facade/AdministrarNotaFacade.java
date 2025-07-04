@@ -9,7 +9,6 @@ import exceptions.ExceptionComercial;
 import facturacion.bussiness.AdministrarNotaBusinessLocal;
 import java.math.BigDecimal;
 import java.util.List;
-import org.springframework.beans.factory.annotation.Autowired;
 import pojo.DetalleServConc;
 import pojo.NotaCobranza;
 import pojo.ReciboFacCol;

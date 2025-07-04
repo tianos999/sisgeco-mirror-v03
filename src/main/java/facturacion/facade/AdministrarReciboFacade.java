@@ -11,7 +11,10 @@ import facturacion.bussiness.AdministrarReciboBusinessLocal;
 import java.math.BigDecimal;
 import java.util.Date;
 import java.util.List;
+
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+
 import pojo.SuministroParaEnvioReciboPorSMS;
 import pojo.TablaBeanBinding_Conceptos;
 import pojo.Table_Lecturas_Telemetria_Suministro;
@@ -25,9 +28,12 @@ import to.TO_ReciboFacturacion;
  *
  * @author pablojesus
  */
-public class AdministrarReciboFacade implements AdministrarReciboFacadeLocal {
 
-    @Autowired
+@Service("administrarReciboFacade")
+public class AdministrarReciboFacade implements AdministrarReciboFacadeLocal {
+	private static final long serialVersionUID = 1L;
+	
+	@Autowired
     private AdministrarReciboBusinessLocal administrarReciboBusinessLocal;
 
     @Override
@@ -109,12 +115,6 @@ public class AdministrarReciboFacade implements AdministrarReciboFacadeLocal {
     public String insertarAsientoContableRecibosFacturacionGenerados(int v_anio_facturacion, int v_mes_facturacion, int v_id_provincia, int v_id_distrito, int v_id_ciclo) throws Exception {
         return administrarReciboBusinessLocal.insertarAsientoContableRecibosFacturacionGenerados(v_anio_facturacion, v_mes_facturacion, v_id_provincia, v_id_distrito, v_id_ciclo);
     }
-    /*
-     @Override
-     public RecibosFacturacionCobradosPorBancosObservados LeerRecibosFacturacionCobradosPorBancos(SubirFicheroRecibosFacturacionCanceladosEnBancos subirFicheroRecibosFacturacionCanceladosEnBancos) throws Exception {
-     return administrarReciboBusinessLocal.LeerRecibosFacturacionCobradosPorBancos(subirFicheroRecibosFacturacionCanceladosEnBancos);
-     }
-     */
 
     @Override
     public TbReciboFacturacion obtenerReciboFacturacionByNumInscripcionPeriodo(long num_inscripcion, int anio, int mes) throws Exception {

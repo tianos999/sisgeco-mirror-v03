@@ -1639,24 +1639,60 @@ function isNotVacio(valor) {
 
 function validaRUC(ruc) {
     var rpta = false;
-    metodosJava.validarRUC(ruc, {
+    /*metodosJava.validarRUC(ruc, {
         callback: function (data) {
             rpta = data;
         },
         async: false
-    });
-    return rpta;
+    });*/
+	function validarRUC(data) {
+		rpta = data;
+	}
+  
+	
+    return 	fetch(`/SistemaComercialEPS/api/metodos/validarruc/${ruc}`)
+	    .then(response => {
+	      if (!response.ok) {
+	        throw new Error(`HTTP error! status: ${response.status}`);
+	      }
+	      return response.json();
+	    })
+	    .then(data => {
+	      console.log('Resultado:', data);
+		  validarRUC(data);
+		  return data;  // Aquí regresas el resultado de la API
+	    })
+	    .catch(error => {
+	      console.error('Error al hacer fetch:', error);
+	    });
 }
 
 function obtenerfechaAPartirDeNumeroDeDias(numDias) {
     var rpta = "";
-    metodosJava.obtenerfechaAPartirDeNumeroDeDias(numDias, {
+    /*metodosJava.obtenerfechaAPartirDeNumeroDeDias(numDias, {
         callback: function (data) {
             rpta = data;
         },
         async: false
-    });
-    return rpta;
+    });*/
+	function obtenerfechaAPartirDeNumeroDeDias(data) {
+        rpta = data;
+    }
+	return fetch(`/api/metodos/obtenerfecha/${numDias}`)
+	    .then(response => {
+	        if (!response.ok) {
+	            throw new Error(`HTTP error! status: ${response.status}`);
+	        }
+	        return response.json();
+	    })
+	    .then(data => {
+			obtenerfechaAPartirDeNumeroDeDias(data);
+	        return data;  // Aquí regresas el resultado de la API
+	    })
+	    .catch(error => {
+	        console.error('Error al obtener la fecha:', error);
+	        throw error;  // Opcionalmente puedes manejar el error aquí
+	    });
 }
 
 function isMontoValidoPagoChequeTransferencia(montoPago) {

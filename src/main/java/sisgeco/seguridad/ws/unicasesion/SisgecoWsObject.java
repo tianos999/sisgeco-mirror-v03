@@ -5,7 +5,7 @@
  */
 package sisgeco.seguridad.ws.unicasesion;
 
-import javax.websocket.Session;
+import jakarta.websocket.Session;
 
 /**
  *

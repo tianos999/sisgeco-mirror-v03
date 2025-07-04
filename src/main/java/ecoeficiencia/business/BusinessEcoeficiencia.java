@@ -19,7 +19,8 @@ import java.util.Collection;
 import java.util.List;
 import org.hibernate.Session;
 import org.hibernate.Transaction;
-import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Repository;
+
 import seguridad.servicios.ServicioUsuario;
 import servicio.AmazonClienteServicioImpl;
 import to.TO_DetalleFichaEcoeficiencia;
@@ -30,12 +31,13 @@ import to.TO_FichaEcoeficienciaDetalle;
  *
  * @author jacos
  */
+@Repository
 public class BusinessEcoeficiencia implements BusinessEcoeficienciaLocal {
 
     private AdministrarFichaEcoeficienciaLocal administrarFichaEcoeficienciaLocal;
-    @Autowired
+    
     private ServicioUsuario servicioUsuario;
-    @Autowired
+    
     private AmazonClienteServicioImpl amazonClienteServicioImpl;
 
     public AdministrarFichaEcoeficienciaLocal getAdministrarFichaEcoeficienciaLocal() {
@@ -56,15 +58,15 @@ public class BusinessEcoeficiencia implements BusinessEcoeficienciaLocal {
                 session = Sesion.getSesionComercial();
                 tx = session.beginTransaction();
                 tx.begin();
-                TbUsuarioEcoeficiencia tbUsuarioEcoeficiencia = (TbUsuarioEcoeficiencia) session.getNamedQuery("TbUsuarioEcoeficiencia.findByIdUsuarioEcoeficiencia")
-                        .setShort("idUsuarioEcoeficiencia", Short.parseShort(idUsuarioEcoeficiencia))
+                TbUsuarioEcoeficiencia tbUsuarioEcoeficiencia = (TbUsuarioEcoeficiencia) session.createNamedQuery("TbUsuarioEcoeficiencia.findByIdUsuarioEcoeficiencia")
+                        .setParameter("idUsuarioEcoeficiencia", Short.parseShort(idUsuarioEcoeficiencia))
                         .uniqueResult();
                 if (tbUsuarioEcoeficiencia == null) {
                     throw new ExceptionComercial("USUARIO DE ECOEFICIENCIA NO ENCONTRADO");
                 }
-                TbFichaEcoeficienciaPeriodo tbFichaEcoefienciaPeriodo = (TbFichaEcoeficienciaPeriodo) session.getNamedQuery("TbFichaEcoeficienciaPeriodo.findByAnioMes")
-                        .setInteger("idPeriodoAnio", anio)
-                        .setInteger("idPeriodoMes", mes)
+                TbFichaEcoeficienciaPeriodo tbFichaEcoefienciaPeriodo = (TbFichaEcoeficienciaPeriodo) session.createNamedQuery("TbFichaEcoeficienciaPeriodo.findByAnioMes")
+                        .setParameter("idPeriodoAnio", anio)
+                        .setParameter("idPeriodoMes", mes)
                         .uniqueResult();
                 if (tbFichaEcoefienciaPeriodo == null) {
                     throw new ExceptionComercial("PERIODO DE ECOEFICIENCIA NO ENCONTRADO");
@@ -72,10 +74,10 @@ public class BusinessEcoeficiencia implements BusinessEcoeficienciaLocal {
                 if (tbFichaEcoefienciaPeriodo.getFlagCerrado()) {
                     throw new ExceptionComercial("PERIODO DE ECOEFICIENCIA SE ENCUENTRA CERRADO");
                 }
-                TbFichaEcoeficiencia tbFichaEcoeficienciaExistente = (TbFichaEcoeficiencia) session.getNamedQuery("TbFichaEcoeficiencia.findByAnioMesUsuarioEcoeficiencia")
-                        .setShort("anio", (short) anio)
-                        .setShort("mes", (short) mes)
-                        .setShort("idUsuarioEcoeficiencia", Short.parseShort(idUsuarioEcoeficiencia))
+                TbFichaEcoeficiencia tbFichaEcoeficienciaExistente = (TbFichaEcoeficiencia) session.createNamedQuery("TbFichaEcoeficiencia.findByAnioMesUsuarioEcoeficiencia")
+                        .setParameter("anio", (short) anio)
+                        .setParameter("mes", (short) mes)
+                        .setParameter("idUsuarioEcoeficiencia", Short.parseShort(idUsuarioEcoeficiencia))
                         .uniqueResult();
                 if (tbFichaEcoeficienciaExistente != null) {
                     throw new ExceptionComercial("YA HA REGISTRADO UNA FICHA DE ECOEFICIENCIA PARA EL PERIODO Y USUARIO SELECCIONADO");
@@ -133,15 +135,15 @@ public class BusinessEcoeficiencia implements BusinessEcoeficienciaLocal {
                 session = Sesion.getSesionComercial();
                 tx = session.beginTransaction();
                 tx.begin();
-                TbUsuarioEcoeficiencia tbUsuarioEcoeficiencia = (TbUsuarioEcoeficiencia) session.getNamedQuery("TbUsuarioEcoeficiencia.findByIdUsuarioEcoeficiencia")
-                        .setShort("idUsuarioEcoeficiencia", Short.parseShort(idUsuarioEcoeficiencia))
+                TbUsuarioEcoeficiencia tbUsuarioEcoeficiencia = (TbUsuarioEcoeficiencia) session.createNamedQuery("TbUsuarioEcoeficiencia.findByIdUsuarioEcoeficiencia")
+                        .setParameter("idUsuarioEcoeficiencia", Short.parseShort(idUsuarioEcoeficiencia))
                         .uniqueResult();
                 if (tbUsuarioEcoeficiencia == null) {
                     throw new ExceptionComercial("USUARIO DE ECOEFICIENCIA NO ENCONTRADO");
                 }
-                TbFichaEcoeficienciaPeriodo tbFichaEcoefienciaPeriodo = (TbFichaEcoeficienciaPeriodo) session.getNamedQuery("TbFichaEcoeficienciaPeriodo.findByAnioMes")
-                        .setInteger("idPeriodoAnio", anio)
-                        .setInteger("idPeriodoMes", mes)
+                TbFichaEcoeficienciaPeriodo tbFichaEcoefienciaPeriodo = (TbFichaEcoeficienciaPeriodo) session.createNamedQuery("TbFichaEcoeficienciaPeriodo.findByAnioMes")
+                        .setParameter("idPeriodoAnio", anio)
+                        .setParameter("idPeriodoMes", mes)
                         .uniqueResult();
                 if (tbFichaEcoefienciaPeriodo == null) {
                     throw new ExceptionComercial("PERIODO DE ECOEFICIENCIA NO ENCONTRADO");
@@ -149,10 +151,10 @@ public class BusinessEcoeficiencia implements BusinessEcoeficienciaLocal {
                 if (tbFichaEcoefienciaPeriodo.getFlagCerrado()) {
                     throw new ExceptionComercial("PERIODO DE ECOEFICIENCIA SE ENCUENTRA CERRADO");
                 }
-                TbFichaEcoeficiencia tbFichaEcoeficiencia = (TbFichaEcoeficiencia) session.getNamedQuery("TbFichaEcoeficiencia.findByAnioMesUsuarioEcoeficiencia")
-                        .setShort("anio", (short) anio)
-                        .setShort("mes", (short) mes)
-                        .setShort("idUsuarioEcoeficiencia", Short.parseShort(idUsuarioEcoeficiencia))
+                TbFichaEcoeficiencia tbFichaEcoeficiencia = (TbFichaEcoeficiencia) session.createNamedQuery("TbFichaEcoeficiencia.findByAnioMesUsuarioEcoeficiencia")
+                        .setParameter("anio", (short) anio)
+                        .setParameter("mes", (short) mes)
+                        .setParameter("idUsuarioEcoeficiencia", Short.parseShort(idUsuarioEcoeficiencia))
                         .uniqueResult();
                 if (tbFichaEcoeficiencia == null) {
                     throw new ExceptionComercial("ERROR LA FICHA NO SE PUDO ACTUALIZAR");
@@ -168,8 +170,8 @@ public class BusinessEcoeficiencia implements BusinessEcoeficienciaLocal {
                 session.flush();
                 for (TO_DetalleFichaEcoeficiencia tO_DetalleFichaEcoeficiencia : listaTO_DetalleFichaEcoeficiencia) {
 
-                    TbFichaEcoeficienciaDetalle tbFichaEcoeficienciaDetalle = (TbFichaEcoeficienciaDetalle) session.getNamedQuery("TbFichaEcoeficienciaDetalle.findByIdCorrFichaEcoeficienciaDetalle")
-                            .setLong("idCorrFichaEcoeficienciaDetalle", tO_DetalleFichaEcoeficiencia.getIdCorrFichaEcoeficienciaDetalle())
+                    TbFichaEcoeficienciaDetalle tbFichaEcoeficienciaDetalle = (TbFichaEcoeficienciaDetalle) session.createNamedQuery("TbFichaEcoeficienciaDetalle.findByIdCorrFichaEcoeficienciaDetalle")
+                            .setParameter("idCorrFichaEcoeficienciaDetalle", tO_DetalleFichaEcoeficiencia.getIdCorrFichaEcoeficienciaDetalle())
                             .uniqueResult();
                     if (tbFichaEcoeficienciaDetalle == null) {
                         throw new ExceptionComercial("ERROR LA FICHA NO SE PUDO ACTUALIZAR");
@@ -200,9 +202,9 @@ public class BusinessEcoeficiencia implements BusinessEcoeficienciaLocal {
                     session.update(tbFichaEcoeficienciaDetalle);
                 }
                 session.flush();
-                TbFichaEcoeficienciaEdicionAutorizada tbFichaEcoeficienciaEdicionAutorizada = (TbFichaEcoeficienciaEdicionAutorizada) session.getNamedQuery("TbFichaEcoeficienciaEdicionAutorizada.findByIdCorrFichaEcoEdicionAutorizadaFlagAutorizacionUsada")
-                        .setLong("idCorrFichaEcoeficiencia", tbFichaEcoeficiencia.getIdCorrFichaEcoeficiencia())
-                        .setBoolean("flagAutorizacionUsada", Boolean.FALSE)
+                TbFichaEcoeficienciaEdicionAutorizada tbFichaEcoeficienciaEdicionAutorizada = (TbFichaEcoeficienciaEdicionAutorizada) session.createNamedQuery("TbFichaEcoeficienciaEdicionAutorizada.findByIdCorrFichaEcoEdicionAutorizadaFlagAutorizacionUsada")
+                        .setParameter("idCorrFichaEcoeficiencia", tbFichaEcoeficiencia.getIdCorrFichaEcoeficiencia())
+                        .setParameter("flagAutorizacionUsada", Boolean.FALSE)
                         .uniqueResult();
                 if (tbFichaEcoefienciaPeriodo == null) {
                     throw new ExceptionComercial("NO SE HA ENCONTRADO NINGUNA AUTORIZACION DE EDICION PENDIENTE PARA LOS PARAMETROS INGRESADOS");
@@ -231,15 +233,15 @@ public class BusinessEcoeficiencia implements BusinessEcoeficienciaLocal {
         TO_FichaEcoeficiencia to_FichaEcoeficiencia = null;
         try {
             session = Sesion.getSesionComercial();
-            TbUsuarioEcoeficiencia tbUsuarioEcoeficiencia = (TbUsuarioEcoeficiencia) session.getNamedQuery("TbUsuarioEcoeficiencia.findByIdUsuarioEcoeficiencia")
-                    .setShort("idUsuarioEcoeficiencia", Short.parseShort(idUsuarioEcoeficiencia))
+            TbUsuarioEcoeficiencia tbUsuarioEcoeficiencia = (TbUsuarioEcoeficiencia) session.createNamedQuery("TbUsuarioEcoeficiencia.findByIdUsuarioEcoeficiencia")
+                    .setParameter("idUsuarioEcoeficiencia", Short.parseShort(idUsuarioEcoeficiencia))
                     .uniqueResult();
             if (tbUsuarioEcoeficiencia == null) {
                 throw new ExceptionComercial("USUARIO DE ECOEFICIENCIA NO ENCONTRADO");
             }
-            TbFichaEcoeficienciaPeriodo tbFichaEcoefienciaPeriodo = (TbFichaEcoeficienciaPeriodo) session.getNamedQuery("TbFichaEcoeficienciaPeriodo.findByAnioMes")
-                    .setInteger("idPeriodoAnio", anio)
-                    .setInteger("idPeriodoMes", mes)
+            TbFichaEcoeficienciaPeriodo tbFichaEcoefienciaPeriodo = (TbFichaEcoeficienciaPeriodo) session.createNamedQuery("TbFichaEcoeficienciaPeriodo.findByAnioMes")
+                    .setParameter("idPeriodoAnio", anio)
+                    .setParameter("idPeriodoMes", mes)
                     .uniqueResult();
             if (tbFichaEcoefienciaPeriodo == null) {
                 throw new ExceptionComercial("PERIODO DE ECOEFICIENCIA NO ENCONTRADO");
@@ -247,10 +249,10 @@ public class BusinessEcoeficiencia implements BusinessEcoeficienciaLocal {
             if (tbFichaEcoefienciaPeriodo.getFlagCerrado()) {
                 throw new ExceptionComercial("PERIODO DE ECOEFICIENCIA SE ENCUENTRA CERRADO");
             }
-            TbFichaEcoeficiencia tbFichaEcoeficienciaExistente = (TbFichaEcoeficiencia) session.getNamedQuery("TbFichaEcoeficiencia.findByAnioMesUsuarioEcoeficiencia")
-                    .setShort("anio", (short) anio)
-                    .setShort("mes", (short) mes)
-                    .setShort("idUsuarioEcoeficiencia", Short.parseShort(idUsuarioEcoeficiencia))
+            TbFichaEcoeficiencia tbFichaEcoeficienciaExistente = (TbFichaEcoeficiencia) session.createNamedQuery("TbFichaEcoeficiencia.findByAnioMesUsuarioEcoeficiencia")
+                    .setParameter("anio", (short) anio)
+                    .setParameter("mes", (short) mes)
+                    .setParameter("idUsuarioEcoeficiencia", Short.parseShort(idUsuarioEcoeficiencia))
                     .uniqueResult();
             if (tbFichaEcoeficienciaExistente != null) {
                 if (!isEdicionFicha) {
@@ -275,8 +277,8 @@ public class BusinessEcoeficiencia implements BusinessEcoeficienciaLocal {
         TO_FichaEcoeficiencia to_FichaEcoeficiencia = null;
         try {
             session = Sesion.getSesionComercial();
-            TbFichaEcoeficiencia tbFichaEcoeficiencia = (TbFichaEcoeficiencia) session.getNamedQuery("TbFichaEcoeficiencia.findByIdCorrFichaEcoeficiencia")
-                    .setLong("idCorrFichaEcoeficiencia", idCorrFichaEcoeficiencia)
+            TbFichaEcoeficiencia tbFichaEcoeficiencia = (TbFichaEcoeficiencia) session.createNamedQuery("TbFichaEcoeficiencia.findByIdCorrFichaEcoeficiencia")
+                    .setParameter("idCorrFichaEcoeficiencia", idCorrFichaEcoeficiencia)
                     .uniqueResult();
             if (tbFichaEcoeficiencia == null) {
                 throw new ExceptionComercial("FICHA DE ECOEFICIENCIA NO ENCONTRADA");
@@ -331,15 +333,15 @@ public class BusinessEcoeficiencia implements BusinessEcoeficienciaLocal {
         try {
             session = Sesion.getSesionComercial();
             System.out.println("--------------" + idCorrFichaEcoeficiencia);
-            TbFichaEcoeficiencia tbFichaEcoeficiencia = (TbFichaEcoeficiencia) session.getNamedQuery("TbFichaEcoeficiencia.findByIdCorrFichaEcoeficiencia")
-                    .setLong("idCorrFichaEcoeficiencia", idCorrFichaEcoeficiencia)
+            TbFichaEcoeficiencia tbFichaEcoeficiencia = (TbFichaEcoeficiencia) session.createNamedQuery("TbFichaEcoeficiencia.findByIdCorrFichaEcoeficiencia")
+                    .setParameter("idCorrFichaEcoeficiencia", idCorrFichaEcoeficiencia)
                     .uniqueResult();
             if (tbFichaEcoeficiencia == null) {
                 throw new ExceptionComercial("FICHA DE ECOEFICIENCIA NO ENCONTRADA");
             }
-            TbFichaEcoeficienciaPeriodo tbFichaEcoefienciaPeriodo = (TbFichaEcoeficienciaPeriodo) session.getNamedQuery("TbFichaEcoeficienciaPeriodo.findByAnioMes")
-                    .setInteger("idPeriodoAnio", tbFichaEcoeficiencia.getAnio())
-                    .setInteger("idPeriodoMes", tbFichaEcoeficiencia.getMes())
+            TbFichaEcoeficienciaPeriodo tbFichaEcoefienciaPeriodo = (TbFichaEcoeficienciaPeriodo) session.createNamedQuery("TbFichaEcoeficienciaPeriodo.findByAnioMes")
+                    .setParameter("idPeriodoAnio", tbFichaEcoeficiencia.getAnio())
+                    .setParameter("idPeriodoMes", tbFichaEcoeficiencia.getMes())
                     .uniqueResult();
             if (tbFichaEcoefienciaPeriodo == null) {
                 throw new ExceptionComercial("PERIODO DE ECOEFICIENCIA NO ENCONTRADO");
@@ -347,9 +349,9 @@ public class BusinessEcoeficiencia implements BusinessEcoeficienciaLocal {
             if (tbFichaEcoefienciaPeriodo.getFlagCerrado()) {
                 throw new ExceptionComercial("PERIODO DE ECOEFICIENCIA SE ENCUENTRA CERRADO");
             }
-            TbFichaEcoeficienciaEdicionAutorizada tbFichaEcoeficienciaEdicionAutorizada = (TbFichaEcoeficienciaEdicionAutorizada) session.getNamedQuery("TbFichaEcoeficienciaEdicionAutorizada.findByIdCorrFichaEcoEdicionAutorizadaFlagAutorizacionUsada")
-                    .setLong("idCorrFichaEcoeficiencia", tbFichaEcoeficiencia.getIdCorrFichaEcoeficiencia())
-                    .setBoolean("flagAutorizacionUsada", Boolean.FALSE)
+            TbFichaEcoeficienciaEdicionAutorizada tbFichaEcoeficienciaEdicionAutorizada = (TbFichaEcoeficienciaEdicionAutorizada) session.createNamedQuery("TbFichaEcoeficienciaEdicionAutorizada.findByIdCorrFichaEcoEdicionAutorizadaFlagAutorizacionUsada")
+                    .setParameter("idCorrFichaEcoeficiencia", tbFichaEcoeficiencia.getIdCorrFichaEcoeficiencia())
+                    .setParameter("flagAutorizacionUsada", Boolean.FALSE)
                     .uniqueResult();
             if (tbFichaEcoeficienciaEdicionAutorizada == null) {
                 to_FichaEcoeficiencia = this.convertFichaEcoeficienciaATO(tbFichaEcoeficiencia, false);
@@ -374,8 +376,8 @@ public class BusinessEcoeficiencia implements BusinessEcoeficienciaLocal {
             session = Sesion.getSesionComercial();
             tx = session.beginTransaction();
             tx.begin();
-            TbFichaEcoeficiencia tbFichaEcoeficiencia = (TbFichaEcoeficiencia) session.getNamedQuery("TbFichaEcoeficiencia.findByIdCorrFichaEcoeficiencia")
-                    .setInteger("idCorrFichaEcoeficiencia", idCorrFichaEcoefiencia)
+            TbFichaEcoeficiencia tbFichaEcoeficiencia = (TbFichaEcoeficiencia) session.createNamedQuery("TbFichaEcoeficiencia.findByIdCorrFichaEcoeficiencia")
+                    .setParameter("idCorrFichaEcoeficiencia", idCorrFichaEcoefiencia)
                     .uniqueResult();
             if (tbFichaEcoeficiencia == null) {
                 throw new ExceptionComercial("FICHA DE ECOEFICIENCIA NO ENCONTRADO");
@@ -417,7 +419,7 @@ public class BusinessEcoeficiencia implements BusinessEcoeficienciaLocal {
             session = Sesion.getSesionComercial();
             tx = session.beginTransaction();
             tx.begin();
-            tbFichaEcoeficiencia = session.getNamedQuery("TbFichaEcoeficienciaPeriodo.findAll").list();
+            tbFichaEcoeficiencia = session.createNamedQuery("TbFichaEcoeficienciaPeriodo.findAll").list();
             if (tbFichaEcoeficiencia == null) {
                 throw new ExceptionComercial("ERROR AL CARGAR LOS PERIODOS");
             }
@@ -441,8 +443,8 @@ public class BusinessEcoeficiencia implements BusinessEcoeficienciaLocal {
             session = Sesion.getSesionComercial();
             tx = session.beginTransaction();
             tx.begin();
-            TbFichaEcoeficienciaPeriodo tbFichaEcoefienciaPeriodo = (TbFichaEcoeficienciaPeriodo) session.getNamedQuery("TbFichaEcoeficienciaPeriodo.findByIdCorrPeriodoEcoeficiencia")
-                    .setInteger("idCorrPeriodoEcoeficiencia", idCorrPeriodoEcoefiencia)
+            TbFichaEcoeficienciaPeriodo tbFichaEcoefienciaPeriodo = (TbFichaEcoeficienciaPeriodo) session.createNamedQuery("TbFichaEcoeficienciaPeriodo.findByIdCorrPeriodoEcoeficiencia")
+                    .setParameter("idCorrPeriodoEcoeficiencia", idCorrPeriodoEcoefiencia)
                     .uniqueResult();
             if (tbFichaEcoefienciaPeriodo == null) {
                 throw new ExceptionComercial("PERIODO DE ECOEFICIENCIA NO ENCONTRADO");
@@ -477,9 +479,9 @@ public class BusinessEcoeficiencia implements BusinessEcoeficienciaLocal {
             session = Sesion.getSesionComercial();
             tx = session.beginTransaction();
             tx.begin();
-            TbFichaEcoeficienciaPeriodo tbFichaEcoefienciaPeriodo = (TbFichaEcoeficienciaPeriodo) session.getNamedQuery("TbFichaEcoeficienciaPeriodo.findByAnioMes")
-                    .setInteger("idPeriodoAnio", anio)
-                    .setInteger("idPeriodoMes", mes)
+            TbFichaEcoeficienciaPeriodo tbFichaEcoefienciaPeriodo = (TbFichaEcoeficienciaPeriodo) session.createNamedQuery("TbFichaEcoeficienciaPeriodo.findByAnioMes")
+                    .setParameter("idPeriodoAnio", anio)
+                    .setParameter("idPeriodoMes", mes)
                     .uniqueResult();
             if (tbFichaEcoefienciaPeriodo == null) {
                 throw new ExceptionComercial("PERIODO DE ECOEFICIENCIA NO ENCONTRADO");
@@ -487,18 +489,18 @@ public class BusinessEcoeficiencia implements BusinessEcoeficienciaLocal {
             if (tbFichaEcoefienciaPeriodo.getFlagCerrado()) {
                 throw new ExceptionComercial("PERIODO DE ECOEFICIENCIA SE ENCUENTRA CERRADO");
             }
-            TbFichaEcoeficiencia tbFichaEcoeficiencia = (TbFichaEcoeficiencia) session.getNamedQuery("TbFichaEcoeficiencia.findByAnioMesUsuarioEcoeficiencia")
-                    .setInteger("anio", anio)
-                    .setInteger("mes", mes)
-                    .setShort("idUsuarioEcoeficiencia", Short.parseShort(idUsuarioEcoeficiencia))
+            TbFichaEcoeficiencia tbFichaEcoeficiencia = (TbFichaEcoeficiencia) session.createNamedQuery("TbFichaEcoeficiencia.findByAnioMesUsuarioEcoeficiencia")
+                    .setParameter("anio", anio)
+                    .setParameter("mes", mes)
+                    .setParameter("idUsuarioEcoeficiencia", Short.parseShort(idUsuarioEcoeficiencia))
                     .uniqueResult();
             if (tbFichaEcoeficiencia == null) {
                 throw new ExceptionComercial("AUN NO SE REGISTRO NINGUNA FICHA CON LOS PARAMETROS INGRESADOS");
             }
 
-            TbFichaEcoeficienciaEdicionAutorizada tbFichaEcoeficienciaEdicionAutorizada = (TbFichaEcoeficienciaEdicionAutorizada) session.getNamedQuery("TbFichaEcoeficienciaEdicionAutorizada.findByIdCorrFichaEcoEdicionAutorizadaFlagAutorizacionUsada")
-                    .setLong("idCorrFichaEcoeficiencia", tbFichaEcoeficiencia.getIdCorrFichaEcoeficiencia())
-                    .setBoolean("flagAutorizacionUsada", Boolean.FALSE)
+            TbFichaEcoeficienciaEdicionAutorizada tbFichaEcoeficienciaEdicionAutorizada = (TbFichaEcoeficienciaEdicionAutorizada) session.createNamedQuery("TbFichaEcoeficienciaEdicionAutorizada.findByIdCorrFichaEcoEdicionAutorizadaFlagAutorizacionUsada")
+                    .setParameter("idCorrFichaEcoeficiencia", tbFichaEcoeficiencia.getIdCorrFichaEcoeficiencia())
+                    .setParameter("flagAutorizacionUsada", Boolean.FALSE)
                     .uniqueResult();
             if (tbFichaEcoeficienciaEdicionAutorizada == null) {
                 throw new ExceptionComercial("NO SE HA ENCONTRADO NINGUNA AUTORIZACION DE EDICION PENDIENTE PARA LOS PARAMETROS INGRESADOS");

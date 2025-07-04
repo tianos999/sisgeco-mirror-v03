@@ -3,16 +3,17 @@
  * To change this template file, choose Tools | Templates
  * and open the template in the editor.
  */
-package otass.pojo;  
+package otass.pojo;
 
 import java.io.Serializable;
 import java.math.BigDecimal;
-import javax.persistence.Entity;
-import javax.persistence.EntityResult;
-import javax.persistence.Id;
-import javax.persistence.NamedNativeQueries;
-import javax.persistence.NamedNativeQuery;
-import javax.persistence.SqlResultSetMapping;
+
+import jakarta.persistence.Entity;
+import jakarta.persistence.EntityResult;
+import jakarta.persistence.Id;
+import jakarta.persistence.NamedNativeQueries;
+import jakarta.persistence.NamedNativeQuery;
+import jakarta.persistence.SqlResultSetMapping;
 
 /**
  *
@@ -20,123 +21,123 @@ import javax.persistence.SqlResultSetMapping;
  */
 @Entity
 @NamedNativeQueries({
-    @NamedNativeQuery(name = "Ota_TableBeanBinding_Metas.sp_ota_metas", query = "select * from sp_ota_metas()", resultSetMapping = "Ota_TableBeanBinding_getMetas"),
-    @NamedNativeQuery(name = "Ota_TableBeanBinding_Metas.sp_ota_metas_parametros", query = "select * from sp_ota_metas(?,?,?)", resultSetMapping = "Ota_TableBeanBinding_getMetas")
-})
-@SqlResultSetMapping(name = "Ota_TableBeanBinding_getMetas", entities = {@EntityResult(entityClass = Ota_TableBeanBinding_Metas.class)})
+		@NamedNativeQuery(name = "Ota_TableBeanBinding_Metas.sp_ota_metas", query = "select * from sp_ota_metas()", resultSetMapping = "Ota_TableBeanBinding_getMetas"),
+		@NamedNativeQuery(name = "Ota_TableBeanBinding_Metas.sp_ota_metas_parametros", query = "select * from sp_ota_metas(?,?,?)", resultSetMapping = "Ota_TableBeanBinding_getMetas") })
+@SqlResultSetMapping(name = "Ota_TableBeanBinding_getMetas", entities = {
+		@EntityResult(entityClass = Ota_TableBeanBinding_Metas.class) })
 
-public class Ota_TableBeanBinding_Metas implements Serializable {          
-    
-    @Id
-    private Long idMeta;            
-    private String idMetaAux;            
-    private String idPersona;
-    private String nombreCompleto;  
-    private String desTipoPersonalT;  
-    private String nombreProyectoOtass;
-    private String desProvincia;
-    private String desDistrito;
-    private String idSuperior;
-    private Integer totalMetaFisica;
-    private BigDecimal totalMetaFinanciera;
-    private Boolean flagHabilitado;
+public class Ota_TableBeanBinding_Metas implements Serializable {
 
-    public Ota_TableBeanBinding_Metas() {
-    }
+	@Id
+	private Long idMeta;
+	private String idMetaAux;
+	private String idPersona;
+	private String nombreCompleto;
+	private String desTipoPersonalT;
+	private String nombreProyectoOtass;
+	private String desProvincia;
+	private String desDistrito;
+	private String idSuperior;
+	private Integer totalMetaFisica;
+	private BigDecimal totalMetaFinanciera;
+	private Boolean flagHabilitado;
 
-    public Long getIdMeta() {
-        return idMeta;
-    }
+	public Ota_TableBeanBinding_Metas() {
+	}
 
-    public void setIdMeta(Long idMeta) {
-        this.idMeta = idMeta;
-    }
+	public Long getIdMeta() {
+		return idMeta;
+	}
 
-    public String getIdMetaAux() {
-        return idMetaAux;
-    }
+	public void setIdMeta(Long idMeta) {
+		this.idMeta = idMeta;
+	}
 
-    public void setIdMetaAux(String idMetaAux) {
-        this.idMetaAux = idMetaAux;
-    }
-    
-    public String getIdPersona() {
-        return idPersona;
-    }
+	public String getIdMetaAux() {
+		return idMetaAux;
+	}
 
-    public void setIdPersona(String idPersona) {
-        this.idPersona = idPersona;
-    }
+	public void setIdMetaAux(String idMetaAux) {
+		this.idMetaAux = idMetaAux;
+	}
 
-    public String getNombreCompleto() {
-        return nombreCompleto;
-    }
+	public String getIdPersona() {
+		return idPersona;
+	}
 
-    public void setNombreCompleto(String nombreCompleto) {
-        this.nombreCompleto = nombreCompleto;
-    }
+	public void setIdPersona(String idPersona) {
+		this.idPersona = idPersona;
+	}
 
-    public String getDesTipoPersonalT() {
-        return desTipoPersonalT;
-    }
+	public String getNombreCompleto() {
+		return nombreCompleto;
+	}
 
-    public void setDesTipoPersonalT(String desTipoPersonalT) {
-        this.desTipoPersonalT = desTipoPersonalT;
-    }
+	public void setNombreCompleto(String nombreCompleto) {
+		this.nombreCompleto = nombreCompleto;
+	}
 
-    public String getNombreProyectoOtass() {
-        return nombreProyectoOtass;
-    }
+	public String getDesTipoPersonalT() {
+		return desTipoPersonalT;
+	}
 
-    public void setNombreProyectoOtass(String nombreProyectoOtass) {
-        this.nombreProyectoOtass = nombreProyectoOtass;
-    }
+	public void setDesTipoPersonalT(String desTipoPersonalT) {
+		this.desTipoPersonalT = desTipoPersonalT;
+	}
 
-    public String getDesProvincia() {
-        return desProvincia;
-    }
+	public String getNombreProyectoOtass() {
+		return nombreProyectoOtass;
+	}
 
-    public void setDesProvincia(String desProvincia) {
-        this.desProvincia = desProvincia;
-    }
+	public void setNombreProyectoOtass(String nombreProyectoOtass) {
+		this.nombreProyectoOtass = nombreProyectoOtass;
+	}
 
-    public String getDesDistrito() {
-        return desDistrito;
-    }
+	public String getDesProvincia() {
+		return desProvincia;
+	}
 
-    public void setDesDistrito(String desDistrito) {
-        this.desDistrito = desDistrito;
-    }
+	public void setDesProvincia(String desProvincia) {
+		this.desProvincia = desProvincia;
+	}
 
-    public String getIdSuperior() {
-        return idSuperior;
-    }
+	public String getDesDistrito() {
+		return desDistrito;
+	}
 
-    public void setIdSuperior(String idSuperior) {
-        this.idSuperior = idSuperior;
-    }
+	public void setDesDistrito(String desDistrito) {
+		this.desDistrito = desDistrito;
+	}
 
-    public Integer getTotalMetaFisica() {
-        return totalMetaFisica;
-    }
+	public String getIdSuperior() {
+		return idSuperior;
+	}
 
-    public void setTotalMetaFisica(Integer totalMetaFisica) {
-        this.totalMetaFisica = totalMetaFisica;
-    }
+	public void setIdSuperior(String idSuperior) {
+		this.idSuperior = idSuperior;
+	}
 
-    public BigDecimal getTotalMetaFinanciera() {
-        return totalMetaFinanciera;
-    }
+	public Integer getTotalMetaFisica() {
+		return totalMetaFisica;
+	}
 
-    public void setTotalMetaFinanciera(BigDecimal totalMetaFinanciera) {
-        this.totalMetaFinanciera = totalMetaFinanciera;
-    }
+	public void setTotalMetaFisica(Integer totalMetaFisica) {
+		this.totalMetaFisica = totalMetaFisica;
+	}
 
-    public Boolean getFlagHabilitado() {
-        return flagHabilitado;
-    }
+	public BigDecimal getTotalMetaFinanciera() {
+		return totalMetaFinanciera;
+	}
 
-    public void setFlagHabilitado(Boolean flagHabilitado) {
-        this.flagHabilitado = flagHabilitado;
-    }
+	public void setTotalMetaFinanciera(BigDecimal totalMetaFinanciera) {
+		this.totalMetaFinanciera = totalMetaFinanciera;
+	}
+
+	public Boolean getFlagHabilitado() {
+		return flagHabilitado;
+	}
+
+	public void setFlagHabilitado(Boolean flagHabilitado) {
+		this.flagHabilitado = flagHabilitado;
+	}
 }

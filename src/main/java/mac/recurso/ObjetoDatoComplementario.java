@@ -12,39 +12,39 @@ import comercial.entity.TbSolicitudDatosComplementarios;
  *
  * @author pablojesus
  */
-public class ObjetoDatoComplementario  implements Serializable{
+public class ObjetoDatoComplementario implements Serializable {
 
-    public ObjetoDatoComplementario() {
-    
-    }
+	public ObjetoDatoComplementario() {
 
-    public TbSolicitudDatosComplementarios getPredio() {
-        return predio;
-    }
+	}
 
-    public void setPredio(TbSolicitudDatosComplementarios predio) {
-        this.predio = predio;
-    }
+	public TbSolicitudDatosComplementarios getPredio() {
+		return predio;
+	}
 
-    public TbSolicitudDatosComplementarios getRepresentante() {
-        return representante;
-    }
+	public void setPredio(TbSolicitudDatosComplementarios predio) {
+		this.predio = predio;
+	}
 
-    public void setRepresentante(TbSolicitudDatosComplementarios representante) {
-        this.representante = representante;
-    }
+	public TbSolicitudDatosComplementarios getRepresentante() {
+		return representante;
+	}
 
-    public TbSolicitudDatosComplementarios getSolicitante() {
-        return solicitante;
-    }
+	public void setRepresentante(TbSolicitudDatosComplementarios representante) {
+		this.representante = representante;
+	}
 
-    public void setSolicitante(TbSolicitudDatosComplementarios solicitante) {
-        this.solicitante = solicitante;
-    }
-    
-    //NECESARIOS
-    private TbSolicitudDatosComplementarios solicitante;
-    private TbSolicitudDatosComplementarios predio;
-    //NO NECESARIO
-    private TbSolicitudDatosComplementarios representante;    
+	public TbSolicitudDatosComplementarios getSolicitante() {
+		return solicitante;
+	}
+
+	public void setSolicitante(TbSolicitudDatosComplementarios solicitante) {
+		this.solicitante = solicitante;
+	}
+
+	// NECESARIOS
+	private TbSolicitudDatosComplementarios solicitante;
+	private TbSolicitudDatosComplementarios predio;
+	// NO NECESARIO
+	private TbSolicitudDatosComplementarios representante;
 }

@@ -1,12 +1,17 @@
 
 package otass.dao;
 
-import comercial.dao.entity.*;
+import org.springframework.stereotype.Repository;
+
+import comercial.dao.entity.AbstractFacade;
 import otass.entity.TbProyectoOtassDocumentoSustento;
 
-public class TbProyectoOtassDocumentoSustentoFacade extends AbstractFacade<TbProyectoOtassDocumentoSustento> implements TbProyectoOtassDocumentoSustentoFacadeLocal {
-    
-    public TbProyectoOtassDocumentoSustentoFacade() {
-        super(TbProyectoOtassDocumentoSustento.class);
-    }    
+
+@Repository
+public class TbProyectoOtassDocumentoSustentoFacade extends AbstractFacade<TbProyectoOtassDocumentoSustento>
+		implements TbProyectoOtassDocumentoSustentoFacadeLocal {
+
+	public TbProyectoOtassDocumentoSustentoFacade() {
+		super(TbProyectoOtassDocumentoSustento.class);
+	}
 }

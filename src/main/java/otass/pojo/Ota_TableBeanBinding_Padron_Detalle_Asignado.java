@@ -6,14 +6,13 @@
 package otass.pojo;
 
 import java.io.Serializable;
-import java.math.BigDecimal;
-import javax.persistence.Entity;
-import javax.persistence.EntityResult;
-import javax.persistence.Id;
-import javax.persistence.NamedNativeQueries;
-import javax.persistence.NamedNativeQuery;
-import javax.persistence.SqlResultSetMapping;
-import javax.persistence.Transient;
+
+import jakarta.persistence.Entity;
+import jakarta.persistence.EntityResult;
+import jakarta.persistence.Id;
+import jakarta.persistence.NamedNativeQueries;
+import jakarta.persistence.NamedNativeQuery;
+import jakarta.persistence.SqlResultSetMapping;
 
 /**
  *
@@ -21,41 +20,41 @@ import javax.persistence.Transient;
  */
 @Entity
 @NamedNativeQueries({
-    @NamedNativeQuery(name = "Ota_TableBeanBinding_Padron_Detalle_Asignado.sp_ota_padron_detalle_asignado", query = "select * from sp_ota_padron_detalle_asignado(?,?)", resultSetMapping = "Ota_TableBeanBinding_getPadronDetalleAsignado")
-})
-@SqlResultSetMapping(name = "Ota_TableBeanBinding_getPadronDetalleAsignado", entities = {@EntityResult(entityClass = Ota_TableBeanBinding_Padron_Detalle_Asignado.class)})
+		@NamedNativeQuery(name = "Ota_TableBeanBinding_Padron_Detalle_Asignado.sp_ota_padron_detalle_asignado", query = "select * from sp_ota_padron_detalle_asignado(?,?)", resultSetMapping = "Ota_TableBeanBinding_getPadronDetalleAsignado") })
+@SqlResultSetMapping(name = "Ota_TableBeanBinding_getPadronDetalleAsignado", entities = {
+		@EntityResult(entityClass = Ota_TableBeanBinding_Padron_Detalle_Asignado.class) })
 
-public class Ota_TableBeanBinding_Padron_Detalle_Asignado implements Serializable {       
-    
-    private Long idPadron;
-    @Id
-    private Long idPadronDetalle;            
-    private Long numInscripcion;
+public class Ota_TableBeanBinding_Padron_Detalle_Asignado implements Serializable {
 
-    public Ota_TableBeanBinding_Padron_Detalle_Asignado() {
-    }
+	private Long idPadron;
+	@Id
+	private Long idPadronDetalle;
+	private Long numInscripcion;
 
-    public Long getIdPadron() {
-        return idPadron;
-    }
+	public Ota_TableBeanBinding_Padron_Detalle_Asignado() {
+	}
 
-    public void setIdPadron(Long idPadron) {
-        this.idPadron = idPadron;
-    }
+	public Long getIdPadron() {
+		return idPadron;
+	}
 
-    public Long getIdPadronDetalle() {
-        return idPadronDetalle;
-    }
+	public void setIdPadron(Long idPadron) {
+		this.idPadron = idPadron;
+	}
 
-    public void setIdPadronDetalle(Long idPadronDetalle) {
-        this.idPadronDetalle = idPadronDetalle;
-    }
+	public Long getIdPadronDetalle() {
+		return idPadronDetalle;
+	}
 
-    public Long getNumInscripcion() {
-        return numInscripcion;
-    }
+	public void setIdPadronDetalle(Long idPadronDetalle) {
+		this.idPadronDetalle = idPadronDetalle;
+	}
 
-    public void setNumInscripcion(Long numInscripcion) {
-        this.numInscripcion = numInscripcion;
-    }
+	public Long getNumInscripcion() {
+		return numInscripcion;
+	}
+
+	public void setNumInscripcion(Long numInscripcion) {
+		this.numInscripcion = numInscripcion;
+	}
 }

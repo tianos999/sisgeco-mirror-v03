@@ -37,8 +37,7 @@ public class Utiles_Varios {
             //Cargando propiedades de archivo
             Properties propiedades = new Properties();
             propiedades.load(new FileInputStream("F:/SistemasComercial/ControlMedidores/config/config.properties"));
-//            
-//            propiedades.load(Utiles_Varios.class.getResourceAsStream("./config/config.properties"));
+            
             //Asignando propiedades
             String logo = propiedades.getProperty(propiedad);
 

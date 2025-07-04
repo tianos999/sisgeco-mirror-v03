@@ -17,294 +17,293 @@ import to.TO_ValeGuiaRemision;
  */
 public class InfoSolicitudEmisionVales implements Serializable {
 
-    private long numSolicitud;
-    private long numCompraVale;
-    private String nombreCompleto;
-    private String numDocumentoSolicitante;
-    private String descTipDocSolicitante;
-    private String fechaSolicitud;
-    private String descCategoria;
-    private String idCategoria;
-    private Long numInscripcion;
-    private String idConceptoVenta;
-    private String descConceptoVenta;
-    private String idMotivoVenta;
-    private String descMotivoVenta;
-    private String idTipoPago;
-    private String descTipoPago;
-    private BigDecimal total;
-    private BigDecimal cantidadCompra;
-    private BigDecimal cantidadPendiente;
-    private List<TO_ObjetoTipo> listaPozos;
-    private String listaZonas;
-    private String listaVias;
-    private boolean necesitaDestino;
-    private boolean existeSaldo;
-    private String fecVencimientoVale;
-    private int numDiasVencimientoVale;
-    private String direccion;
-    private String idTipoMedioDespachoT;
-    private String placaCisterna;
-    private Integer numZona;
-    private Integer numVia;
-    private String referencia;
-    private TO_ValeGuiaRemision toGuiaRemision;
-    
+	private long numSolicitud;
+	private long numCompraVale;
+	private String nombreCompleto;
+	private String numDocumentoSolicitante;
+	private String descTipDocSolicitante;
+	private String fechaSolicitud;
+	private String descCategoria;
+	private String idCategoria;
+	private Long numInscripcion;
+	private String idConceptoVenta;
+	private String descConceptoVenta;
+	private String idMotivoVenta;
+	private String descMotivoVenta;
+	private String idTipoPago;
+	private String descTipoPago;
+	private BigDecimal total;
+	private BigDecimal cantidadCompra;
+	private BigDecimal cantidadPendiente;
+	private List<TO_ObjetoTipo> listaPozos;
+	private String listaZonas;
+	private String listaVias;
+	private boolean necesitaDestino;
+	private boolean existeSaldo;
+	private String fecVencimientoVale;
+	private int numDiasVencimientoVale;
+	private String direccion;
+	private String idTipoMedioDespachoT;
+	private String placaCisterna;
+	private Integer numZona;
+	private Integer numVia;
+	private String referencia;
+	private TO_ValeGuiaRemision toGuiaRemision;
 
-    public boolean isExisteSaldo() {
-        return existeSaldo;
-    }
+	public boolean isExisteSaldo() {
+		return existeSaldo;
+	}
 
-    public void setExisteSaldo(boolean existeSaldo) {
-        this.existeSaldo = existeSaldo;
-    }
+	public void setExisteSaldo(boolean existeSaldo) {
+		this.existeSaldo = existeSaldo;
+	}
 
-    public BigDecimal getCantidadCompra() {
-        return cantidadCompra;
-    }
-    
-    public void setDireccion(String direccion){
-        this.direccion = direccion;
-    }
-    
-    public String getDireccion(){
-        return direccion;
-    }
+	public BigDecimal getCantidadCompra() {
+		return cantidadCompra;
+	}
 
-    public void setCantidadCompra(BigDecimal cantidadCompra) {
-        this.cantidadCompra = cantidadCompra;
-    }
+	public void setDireccion(String direccion) {
+		this.direccion = direccion;
+	}
 
-    public BigDecimal getCantidadPendiente() {
-        return cantidadPendiente;
-    }
+	public String getDireccion() {
+		return direccion;
+	}
 
-    public void setCantidadPendiente(BigDecimal cantidadPendiente) {
-        this.cantidadPendiente = cantidadPendiente;
-    }
+	public void setCantidadCompra(BigDecimal cantidadCompra) {
+		this.cantidadCompra = cantidadCompra;
+	}
 
-    public String getDescCategoria() {
-        return descCategoria;
-    }
+	public BigDecimal getCantidadPendiente() {
+		return cantidadPendiente;
+	}
 
-    public void setDescCategoria(String descCategoria) {
-        this.descCategoria = descCategoria;
-    }
+	public void setCantidadPendiente(BigDecimal cantidadPendiente) {
+		this.cantidadPendiente = cantidadPendiente;
+	}
 
-    public String getDescConceptoVenta() {
-        return descConceptoVenta;
-    }
+	public String getDescCategoria() {
+		return descCategoria;
+	}
 
-    public void setDescConceptoVenta(String descConceptoVenta) {
-        this.descConceptoVenta = descConceptoVenta;
-    }
+	public void setDescCategoria(String descCategoria) {
+		this.descCategoria = descCategoria;
+	}
 
-    public String getDescMotivoVenta() {
-        return descMotivoVenta;
-    }
+	public String getDescConceptoVenta() {
+		return descConceptoVenta;
+	}
 
-    public void setDescMotivoVenta(String descMotivoVenta) {
-        this.descMotivoVenta = descMotivoVenta;
-    }
+	public void setDescConceptoVenta(String descConceptoVenta) {
+		this.descConceptoVenta = descConceptoVenta;
+	}
 
-    public String getDescTipoPago() {
-        return descTipoPago;
-    }
+	public String getDescMotivoVenta() {
+		return descMotivoVenta;
+	}
 
-    public void setDescTipoPago(String descTipoPago) {
-        this.descTipoPago = descTipoPago;
-    }
+	public void setDescMotivoVenta(String descMotivoVenta) {
+		this.descMotivoVenta = descMotivoVenta;
+	}
 
-    public String getFechaSolicitud() {
-        return fechaSolicitud;
-    }
+	public String getDescTipoPago() {
+		return descTipoPago;
+	}
 
-    public void setFechaSolicitud(String fechaSolicitud) {
-        this.fechaSolicitud = fechaSolicitud;
-    }
+	public void setDescTipoPago(String descTipoPago) {
+		this.descTipoPago = descTipoPago;
+	}
 
-    public String getIdCategoria() {
-        return idCategoria;
-    }
+	public String getFechaSolicitud() {
+		return fechaSolicitud;
+	}
 
-    public void setIdCategoria(String idCategoria) {
-        this.idCategoria = idCategoria;
-    }
+	public void setFechaSolicitud(String fechaSolicitud) {
+		this.fechaSolicitud = fechaSolicitud;
+	}
 
-    public String getIdConceptoVenta() {
-        return idConceptoVenta;
-    }
+	public String getIdCategoria() {
+		return idCategoria;
+	}
 
-    public void setIdConceptoVenta(String idConceptoVenta) {
-        this.idConceptoVenta = idConceptoVenta;
-    }
+	public void setIdCategoria(String idCategoria) {
+		this.idCategoria = idCategoria;
+	}
 
-    public String getIdMotivoVenta() {
-        return idMotivoVenta;
-    }
+	public String getIdConceptoVenta() {
+		return idConceptoVenta;
+	}
 
-    public void setIdMotivoVenta(String idMotivoVenta) {
-        this.idMotivoVenta = idMotivoVenta;
-    }
+	public void setIdConceptoVenta(String idConceptoVenta) {
+		this.idConceptoVenta = idConceptoVenta;
+	}
 
-    public String getIdTipoPago() {
-        return idTipoPago;
-    }
+	public String getIdMotivoVenta() {
+		return idMotivoVenta;
+	}
 
-    public void setIdTipoPago(String idTipoPago) {
-        this.idTipoPago = idTipoPago;
-    }
+	public void setIdMotivoVenta(String idMotivoVenta) {
+		this.idMotivoVenta = idMotivoVenta;
+	}
 
-    public String getNombreCompleto() {
-        return nombreCompleto;
-    }
+	public String getIdTipoPago() {
+		return idTipoPago;
+	}
 
-    public void setNombreCompleto(String nombreCompleto) {
-        this.nombreCompleto = nombreCompleto;
-    }
+	public void setIdTipoPago(String idTipoPago) {
+		this.idTipoPago = idTipoPago;
+	}
 
-    public Long getNumInscripcion() {
-        return numInscripcion;
-    }
+	public String getNombreCompleto() {
+		return nombreCompleto;
+	}
 
-    public void setNumInscripcion(Long numInscripcion) {
-        this.numInscripcion = numInscripcion;
-    }
+	public void setNombreCompleto(String nombreCompleto) {
+		this.nombreCompleto = nombreCompleto;
+	}
 
-    public long getNumSolicitud() {
-        return numSolicitud;
-    }
+	public Long getNumInscripcion() {
+		return numInscripcion;
+	}
 
-    public void setNumSolicitud(long numSolicitud) {
-        this.numSolicitud = numSolicitud;
-    }
+	public void setNumInscripcion(Long numInscripcion) {
+		this.numInscripcion = numInscripcion;
+	}
 
-    public BigDecimal getTotal() {
-        return total;
-    }
+	public long getNumSolicitud() {
+		return numSolicitud;
+	}
 
-    public void setTotal(BigDecimal total) {
-        this.total = total;
-    }
+	public void setNumSolicitud(long numSolicitud) {
+		this.numSolicitud = numSolicitud;
+	}
 
-    public String getNumDocumentoSolicitante() {
-        return numDocumentoSolicitante;
-    }
+	public BigDecimal getTotal() {
+		return total;
+	}
 
-    public void setNumDocumentoSolicitante(String numDocumentoSolicitante) {
-        this.numDocumentoSolicitante = numDocumentoSolicitante;
-    }
+	public void setTotal(BigDecimal total) {
+		this.total = total;
+	}
 
-    public List<TO_ObjetoTipo> getListaPozos() {
-        return listaPozos;
-    }
+	public String getNumDocumentoSolicitante() {
+		return numDocumentoSolicitante;
+	}
 
-    public void setListaPozos(List<TO_ObjetoTipo> listaPozos) {
-        this.listaPozos = listaPozos;
-    }
+	public void setNumDocumentoSolicitante(String numDocumentoSolicitante) {
+		this.numDocumentoSolicitante = numDocumentoSolicitante;
+	}
 
-    public long getNumCompraVale() {
-        return numCompraVale;
-    }
+	public List<TO_ObjetoTipo> getListaPozos() {
+		return listaPozos;
+	}
 
-    public void setNumCompraVale(long numCompraVale) {
-        this.numCompraVale = numCompraVale;
-    }
+	public void setListaPozos(List<TO_ObjetoTipo> listaPozos) {
+		this.listaPozos = listaPozos;
+	}
 
-    public String getListaVias() {
-        return listaVias;
-    }
+	public long getNumCompraVale() {
+		return numCompraVale;
+	}
 
-    public void setListaVias(String listaVias) {
-        this.listaVias = listaVias;
-    }
+	public void setNumCompraVale(long numCompraVale) {
+		this.numCompraVale = numCompraVale;
+	}
 
-    public String getListaZonas() {
-        return listaZonas;
-    }
+	public String getListaVias() {
+		return listaVias;
+	}
 
-    public void setListaZonas(String listaZonas) {
-        this.listaZonas = listaZonas;
-    }
+	public void setListaVias(String listaVias) {
+		this.listaVias = listaVias;
+	}
 
-    public boolean isNecesitaDestino() {
-        return necesitaDestino;
-    }
+	public String getListaZonas() {
+		return listaZonas;
+	}
 
-    public void setNecesitaDestino(boolean necesitaDestino) {
-        this.necesitaDestino = necesitaDestino;
-    }
+	public void setListaZonas(String listaZonas) {
+		this.listaZonas = listaZonas;
+	}
 
-    public String getFecVencimientoVale() {
-        return fecVencimientoVale;
-    }
+	public boolean isNecesitaDestino() {
+		return necesitaDestino;
+	}
 
-    public void setFecVencimientoVale(String fecVencimientoVale) {
-        this.fecVencimientoVale = fecVencimientoVale;
-    }
+	public void setNecesitaDestino(boolean necesitaDestino) {
+		this.necesitaDestino = necesitaDestino;
+	}
 
-    public int getNumDiasVencimientoVale() {
-        return numDiasVencimientoVale;
-    }
+	public String getFecVencimientoVale() {
+		return fecVencimientoVale;
+	}
 
-    public void setNumDiasVencimientoVale(int numDiasVencimientoVale) {
-        this.numDiasVencimientoVale = numDiasVencimientoVale;
-    }
+	public void setFecVencimientoVale(String fecVencimientoVale) {
+		this.fecVencimientoVale = fecVencimientoVale;
+	}
 
-    public String getDescTipDocSolicitante() {
-        return descTipDocSolicitante;
-    }
+	public int getNumDiasVencimientoVale() {
+		return numDiasVencimientoVale;
+	}
 
-    public void setDescTipDocSolicitante(String descTipDocSolicitante) {
-        this.descTipDocSolicitante = descTipDocSolicitante;
-    }
+	public void setNumDiasVencimientoVale(int numDiasVencimientoVale) {
+		this.numDiasVencimientoVale = numDiasVencimientoVale;
+	}
 
-    public TO_ValeGuiaRemision getToGuiaRemision() {
-        return toGuiaRemision;
-    }
+	public String getDescTipDocSolicitante() {
+		return descTipDocSolicitante;
+	}
 
-    public void setToGuiaRemision(TO_ValeGuiaRemision toGuiaRemision) {
-        this.toGuiaRemision = toGuiaRemision;
-    }
+	public void setDescTipDocSolicitante(String descTipDocSolicitante) {
+		this.descTipDocSolicitante = descTipDocSolicitante;
+	}
 
-    public String getIdTipoMedioDespachoT() {
-        return idTipoMedioDespachoT;
-    }
+	public TO_ValeGuiaRemision getToGuiaRemision() {
+		return toGuiaRemision;
+	}
 
-    public void setIdTipoMedioDespachoT(String idTipoMedioDespachoT) {
-        this.idTipoMedioDespachoT = idTipoMedioDespachoT;
-    }
+	public void setToGuiaRemision(TO_ValeGuiaRemision toGuiaRemision) {
+		this.toGuiaRemision = toGuiaRemision;
+	}
 
-    public String getPlacaCisterna() {
-        return placaCisterna;
-    }
+	public String getIdTipoMedioDespachoT() {
+		return idTipoMedioDespachoT;
+	}
 
-    public void setPlacaCisterna(String placaCisterna) {
-        this.placaCisterna = placaCisterna;
-    }
+	public void setIdTipoMedioDespachoT(String idTipoMedioDespachoT) {
+		this.idTipoMedioDespachoT = idTipoMedioDespachoT;
+	}
 
-    public Integer getNumZona() {
-        return numZona;
-    }
+	public String getPlacaCisterna() {
+		return placaCisterna;
+	}
 
-    public void setNumZona(Integer numZona) {
-        this.numZona = numZona;
-    }
+	public void setPlacaCisterna(String placaCisterna) {
+		this.placaCisterna = placaCisterna;
+	}
 
-    public Integer getNumVia() {
-        return numVia;
-    }
+	public Integer getNumZona() {
+		return numZona;
+	}
 
-    public void setNumVia(Integer numVia) {
-        this.numVia = numVia;
-    }
+	public void setNumZona(Integer numZona) {
+		this.numZona = numZona;
+	}
 
-    public String getReferencia() {
-        return referencia;
-    }
+	public Integer getNumVia() {
+		return numVia;
+	}
 
-    public void setReferencia(String referencia) {
-        this.referencia = referencia;
-    }
-    
+	public void setNumVia(Integer numVia) {
+		this.numVia = numVia;
+	}
+
+	public String getReferencia() {
+		return referencia;
+	}
+
+	public void setReferencia(String referencia) {
+		this.referencia = referencia;
+	}
+
 }

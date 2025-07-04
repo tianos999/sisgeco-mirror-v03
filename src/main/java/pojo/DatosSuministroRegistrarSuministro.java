@@ -7,235 +7,230 @@
 package pojo;
 
 import java.io.Serializable;
-import java.util.Date;
-import javax.persistence.Id;
 
 /**
  *
  * @author Nilson Pk
  */
-   
+
 public class DatosSuministroRegistrarSuministro implements Serializable {
 
-    private String codCatastral;
-    private Integer numContrato;
-    private String direccion;
-    private String servicioActivo;
-    private String nombre;
-    private String idCliente;
-    private Long numInscripcion;
-    private String idTipoDocumento;
-    private String tipoDocumento;    
-    private String tipoServicio;
-    private String tipoSuministro;
-    private String habilitado;
-    private Double volumenPromedio;
-    private String situacionConAgua;
-    private String situacionConDesague;
-    private String estadoFacturacion;
-    private String estadoTomaLectura;    
-    private Double saldoFavor;
-    private String estadoPredio;
-    private String numMedidor;
-    private String categorias;    
-    private String ciclo;
-    private String mensajeOpcional;
-    
-    /*AUN DATOS NO NECESARIOS
-    private String idEstadoPredioT;
-    private String idSituacionConeAguaT;
-    private String idSituacionConeDesagueT;    
-    private Date fechaConexionAgua;    
-    private Date fechaConexionDesague;
-    */
-    
-    public DatosSuministroRegistrarSuministro() {
-        
-    }
+	private String codCatastral;
+	private Integer numContrato;
+	private String direccion;
+	private String servicioActivo;
+	private String nombre;
+	private String idCliente;
+	private Long numInscripcion;
+	private String idTipoDocumento;
+	private String tipoDocumento;
+	private String tipoServicio;
+	private String tipoSuministro;
+	private String habilitado;
+	private Double volumenPromedio;
+	private String situacionConAgua;
+	private String situacionConDesague;
+	private String estadoFacturacion;
+	private String estadoTomaLectura;
+	private Double saldoFavor;
+	private String estadoPredio;
+	private String numMedidor;
+	private String categorias;
+	private String ciclo;
+	private String mensajeOpcional;
 
-    public Double getSaldoFavor() {
-        return saldoFavor;
-    }
+	/*
+	 * AUN DATOS NO NECESARIOS private String idEstadoPredioT; private String
+	 * idSituacionConeAguaT; private String idSituacionConeDesagueT; private Date
+	 * fechaConexionAgua; private Date fechaConexionDesague;
+	 */
 
-    public void setSaldoFavor(Double saldoFavor) {
-        this.saldoFavor = saldoFavor;
-    }
+	public DatosSuministroRegistrarSuministro() {
 
-    public Double getVolumenPromedio() {
-        return volumenPromedio;
-    }
+	}
 
-    public void setVolumenPromedio(Double volumenPromedio) {
-        this.volumenPromedio = volumenPromedio;
-    }
+	public Double getSaldoFavor() {
+		return saldoFavor;
+	}
 
-    public String getHabilitado() {
-        return habilitado;
-    }
+	public void setSaldoFavor(Double saldoFavor) {
+		this.saldoFavor = saldoFavor;
+	}
 
-    public void setHabilitado(String habilitado) {
-        this.habilitado = habilitado;
-    }
+	public Double getVolumenPromedio() {
+		return volumenPromedio;
+	}
 
-    public String getDireccion() {
-        return direccion;
-    }
+	public void setVolumenPromedio(Double volumenPromedio) {
+		this.volumenPromedio = volumenPromedio;
+	}
 
-    public void setDireccion(String direccion) {
-        this.direccion = direccion;
-    }
+	public String getHabilitado() {
+		return habilitado;
+	}
 
-    public String getNombre() {
-        return nombre;
-    }
+	public void setHabilitado(String habilitado) {
+		this.habilitado = habilitado;
+	}
 
-    public void setNombre(String nombre) {
-        this.nombre = nombre;
-    }
+	public String getDireccion() {
+		return direccion;
+	}
 
-    public String getSituacionConAgua() {
-        return situacionConAgua;
-    }
+	public void setDireccion(String direccion) {
+		this.direccion = direccion;
+	}
 
-    public void setSituacionConAgua(String situacionConAgua) {
-        this.situacionConAgua = situacionConAgua;
-    }
+	public String getNombre() {
+		return nombre;
+	}
 
-    public String getSituacionConDesague() {
-        return situacionConDesague;
-    }
+	public void setNombre(String nombre) {
+		this.nombre = nombre;
+	}
 
-    public void setSituacionConDesague(String situacionConDesague) {
-        this.situacionConDesague = situacionConDesague;
-    }
-    
-    public String getEstadoFacturacion() {
-        return estadoFacturacion;
-    }
+	public String getSituacionConAgua() {
+		return situacionConAgua;
+	}
 
-    public void setEstadoFacturacion(String estadoFacturacion) {
-        this.estadoFacturacion = estadoFacturacion;
-    }
+	public void setSituacionConAgua(String situacionConAgua) {
+		this.situacionConAgua = situacionConAgua;
+	}
 
-    public String getEstadoPredio() {
-        return estadoPredio;
-    }
+	public String getSituacionConDesague() {
+		return situacionConDesague;
+	}
 
-    public void setEstadoPredio(String estadoPredio) {
-        this.estadoPredio = estadoPredio;
-    }
+	public void setSituacionConDesague(String situacionConDesague) {
+		this.situacionConDesague = situacionConDesague;
+	}
 
-    public String getIdTipoDocumento() {
-        return idTipoDocumento;
-    }
+	public String getEstadoFacturacion() {
+		return estadoFacturacion;
+	}
 
-    public void setIdTipoDocumento(String idTipoDocumento) {
-        this.idTipoDocumento = idTipoDocumento;
-    }
+	public void setEstadoFacturacion(String estadoFacturacion) {
+		this.estadoFacturacion = estadoFacturacion;
+	}
 
-    public String getNumMedidor() {
-        return numMedidor;
-    }
+	public String getEstadoPredio() {
+		return estadoPredio;
+	}
 
-    public void setNumMedidor(String numMedidor) {
-        this.numMedidor = numMedidor;
-    }
-    
-    public String getCategorias() {
-        return categorias;
-    }
+	public void setEstadoPredio(String estadoPredio) {
+		this.estadoPredio = estadoPredio;
+	}
 
-    public void setCategorias(String categorias) {
-        this.categorias = categorias;
-    }
+	public String getIdTipoDocumento() {
+		return idTipoDocumento;
+	}
 
-    public String getEstadoTomaLectura() {
-        return estadoTomaLectura;
-    }
+	public void setIdTipoDocumento(String idTipoDocumento) {
+		this.idTipoDocumento = idTipoDocumento;
+	}
 
-    public void setEstadoTomaLectura(String estadoTomaLectura) {
-        this.estadoTomaLectura = estadoTomaLectura;
-    }
+	public String getNumMedidor() {
+		return numMedidor;
+	}
 
-    public String getCiclo() {
-        return ciclo;
-    }
+	public void setNumMedidor(String numMedidor) {
+		this.numMedidor = numMedidor;
+	}
 
-    public void setCiclo(String ciclo) {
-        this.ciclo = ciclo;
-    }
+	public String getCategorias() {
+		return categorias;
+	}
 
-    public String getCodCatastral() {
-        return codCatastral;
-    }
+	public void setCategorias(String categorias) {
+		this.categorias = categorias;
+	}
 
-    public void setCodCatastral(String codCatastral) {
-        this.codCatastral = codCatastral;
-    }
+	public String getEstadoTomaLectura() {
+		return estadoTomaLectura;
+	}
 
-    public Integer getNumContrato() {
-        return numContrato;
-    }
+	public void setEstadoTomaLectura(String estadoTomaLectura) {
+		this.estadoTomaLectura = estadoTomaLectura;
+	}
 
-    public void setNumContrato(Integer numContrato) {
-        this.numContrato = numContrato;
-    }
+	public String getCiclo() {
+		return ciclo;
+	}
 
-    public String getServicioActivo() {
-        return servicioActivo;
-    }
+	public void setCiclo(String ciclo) {
+		this.ciclo = ciclo;
+	}
 
-    public void setServicioActivo(String servicioActivo) {
-        this.servicioActivo = servicioActivo;
-    }
-    
-    public String getIdCliente() {
-        return idCliente;
-    }
+	public String getCodCatastral() {
+		return codCatastral;
+	}
 
-    public void setIdCliente(String idCliente) {
-        this.idCliente = idCliente;
-    }
+	public void setCodCatastral(String codCatastral) {
+		this.codCatastral = codCatastral;
+	}
 
-    public Long getNumInscripcion() {
-        return numInscripcion;
-    }
+	public Integer getNumContrato() {
+		return numContrato;
+	}
 
-    public void setNumInscripcion(Long numInscripcion) {
-        this.numInscripcion = numInscripcion;
-    }
+	public void setNumContrato(Integer numContrato) {
+		this.numContrato = numContrato;
+	}
 
-    public String getTipoDocumento() {
-        return tipoDocumento;
-    }
+	public String getServicioActivo() {
+		return servicioActivo;
+	}
 
-    public void setTipoDocumento(String tipoDocumento) {
-        this.tipoDocumento = tipoDocumento;
-    }
+	public void setServicioActivo(String servicioActivo) {
+		this.servicioActivo = servicioActivo;
+	}
 
-    public String getTipoServicio() {
-        return tipoServicio;
-    }
+	public String getIdCliente() {
+		return idCliente;
+	}
 
-    public void setTipoServicio(String tipoServicio) {
-        this.tipoServicio = tipoServicio;
-    }
+	public void setIdCliente(String idCliente) {
+		this.idCliente = idCliente;
+	}
 
-    public String getTipoSuministro() {
-        return tipoSuministro;
-    }
+	public Long getNumInscripcion() {
+		return numInscripcion;
+	}
 
-    public void setTipoSuministro(String tipoSuministro) {
-        this.tipoSuministro = tipoSuministro;
-    }
+	public void setNumInscripcion(Long numInscripcion) {
+		this.numInscripcion = numInscripcion;
+	}
 
-    public String getMensajeOpcional() {
-        return mensajeOpcional;
-    }
+	public String getTipoDocumento() {
+		return tipoDocumento;
+	}
 
-    public void setMensajeOpcional(String mensajeOpcional) {
-        this.mensajeOpcional = mensajeOpcional;
-    }
-    
+	public void setTipoDocumento(String tipoDocumento) {
+		this.tipoDocumento = tipoDocumento;
+	}
+
+	public String getTipoServicio() {
+		return tipoServicio;
+	}
+
+	public void setTipoServicio(String tipoServicio) {
+		this.tipoServicio = tipoServicio;
+	}
+
+	public String getTipoSuministro() {
+		return tipoSuministro;
+	}
+
+	public void setTipoSuministro(String tipoSuministro) {
+		this.tipoSuministro = tipoSuministro;
+	}
+
+	public String getMensajeOpcional() {
+		return mensajeOpcional;
+	}
+
+	public void setMensajeOpcional(String mensajeOpcional) {
+		this.mensajeOpcional = mensajeOpcional;
+	}
+
 }
-

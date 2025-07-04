@@ -15,11 +15,12 @@ import pojo.mac_TableBeanBinding_Deudas_Cliente;
  */
 public interface FacadeClienteLocal {
 
-    public mac_TableBeanBinding_Deudas_Cliente buscarDeudasCliente(String tipoDoc, String numDoc) throws Exception;
-    
-    public List<mac_TableBeanBinding_Deudas_Cliente> buscarDeudasClientes(String tipoDoc, String numDoc) throws Exception;
-      
-    public List<TbModelosCartasUsuario> getListaTbModelosCartasUsuario() throws Exception;
+	public mac_TableBeanBinding_Deudas_Cliente buscarDeudasCliente(String tipoDoc, String numDoc) throws Exception;
 
-    public Boolean buscarClienteReportadoInfocorp(String tipoDoc, String numDoc)  throws Exception ;
+	public List<mac_TableBeanBinding_Deudas_Cliente> buscarDeudasClientes(String tipoDoc, String numDoc)
+			throws Exception;
+
+	public List<TbModelosCartasUsuario> getListaTbModelosCartasUsuario() throws Exception;
+
+	public Boolean buscarClienteReportadoInfocorp(String tipoDoc, String numDoc) throws Exception;
 }

@@ -24,21 +24,21 @@ import pojo.CategoriaBean;
  */
 public interface ConsumosConsultaTipoDAOLocal {
 
-     public List<TbDistrito> getDistritos(Session s,  int regcod )throws Exception;
+	public List<TbDistrito> getDistritos(Session s, int regcod) throws Exception;
 
-    public List<TbProvincia> getProvincias(Session s)throws Exception;
+	public List<TbProvincia> getProvincias(Session s) throws Exception;
 
-    public List<CategoriaBean> getCategorias() throws Exception;
+	public List<CategoriaBean> getCategorias() throws Exception;
 
-    public TbPeriodo buscarPeriodo(Session s,java.lang.String periodo) throws Exception;
+	public TbPeriodo buscarPeriodo(Session s, java.lang.String periodo) throws Exception;
 
-    public java.util.List<TbZona> getZonas(Session s,int regcod, int locacod) throws Exception;
+	public java.util.List<TbZona> getZonas(Session s, int regcod, int locacod) throws Exception;
 
-    public java.util.List<TbVia> getVias(Session s,int regcod, int zoncod) throws Exception;
+	public java.util.List<TbVia> getVias(Session s, int regcod, int zoncod) throws Exception;
 
-    public java.util.List<TbSectorComercial> getSectores(Session s,int regcod, int zoncod) throws Exception;
+	public java.util.List<TbSectorComercial> getSectores(Session s, int regcod, int zoncod) throws Exception;
 
-    public List<TbGrupo> getGrupos(Session s, int regcod) throws Exception;
+	public List<TbGrupo> getGrupos(Session s, int regcod) throws Exception;
 
-    public java.util.List<TbObjetoTipo> getTipoAnalisis(Session s) throws Exception;
+	public java.util.List<TbObjetoTipo> getTipoAnalisis(Session s) throws Exception;
 }

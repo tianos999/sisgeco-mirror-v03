@@ -37,8 +37,8 @@ import to.TO_UserSistema;
  * @author cristina
  */
 public class SeguridadDelegate {
-
-    @Autowired
+	
+	@Autowired
     ServicioUsuario servicioUsuario;
 
     public TbSistema buscarTbSistema(Integer codigo) throws Exception {
@@ -297,7 +297,7 @@ public class SeguridadDelegate {
         TbUsuario usuario = buscarTbUsuario(id);
         if (usuario.getContrasena().trim().equals(Funciones.convierteToMD5(password).trim())) {
             if (usuario.getFlagSesionIniciada()) {
-                rpta.setMensaje("Usuario ya ha Iniciado Sesión");
+                rpta.setMensaje("Usuario ya ha Iniciado Sesiï¿½n");
             } else if (usuario.getFlagHabilitado()) {
                 rpta.setBan(1);
                 rpta.setMensaje("Login Exitoso");

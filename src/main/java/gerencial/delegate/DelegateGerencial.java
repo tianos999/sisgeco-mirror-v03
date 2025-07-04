@@ -29,15 +29,14 @@ public class DelegateGerencial {
     @Autowired
     private FacadeBeanBindingRecaudacionLocal facadeBeanBindingRecaudacionLocal;
 
+
     public FacadeAdministrarTablasLocal getFacadeAdministrarTablasLocal() {
         return facadeAdministrarTablasLocal;
     }
     
     public void setFacadeAdministrarTablasLocal(FacadeAdministrarTablasLocal facadeAdministrarTablasLocal) {
         this.facadeAdministrarTablasLocal = facadeAdministrarTablasLocal;
-    }       
-    
-    /**********************************************************************************************************/
+    }
     
     public TbZonalJefe registrarTbZonalJefe(TbZonalJefe tbZonalJefe)throws Exception{
         return facadeAdministrarTablasLocal.registrarTbZonalJefe(tbZonalJefe);

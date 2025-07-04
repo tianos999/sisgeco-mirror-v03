@@ -11,19 +11,20 @@ import java.util.ArrayList;
  *
  * @author Administrador
  */
-public class RecibosFacturacionCobradosPorEntidadesFinancierasObservados implements Serializable{
-    
-    private ArrayList<RecibosFacturacionCobradosPorEntidadesFinancierasRechazados> listaRecibosObservados;
+public class RecibosFacturacionCobradosPorEntidadesFinancierasObservados implements Serializable {
 
-    public RecibosFacturacionCobradosPorEntidadesFinancierasObservados() {
-    }
+	private ArrayList<RecibosFacturacionCobradosPorEntidadesFinancierasRechazados> listaRecibosObservados;
 
-    public ArrayList<RecibosFacturacionCobradosPorEntidadesFinancierasRechazados> getListaRecibosObservados() {
-        return listaRecibosObservados;
-    }
+	public RecibosFacturacionCobradosPorEntidadesFinancierasObservados() {
+	}
 
-    public void setListaRecibosObservados(ArrayList<RecibosFacturacionCobradosPorEntidadesFinancierasRechazados> listaRecibosObservados) {
-        this.listaRecibosObservados = listaRecibosObservados;
-    }
-        
+	public ArrayList<RecibosFacturacionCobradosPorEntidadesFinancierasRechazados> getListaRecibosObservados() {
+		return listaRecibosObservados;
+	}
+
+	public void setListaRecibosObservados(
+			ArrayList<RecibosFacturacionCobradosPorEntidadesFinancierasRechazados> listaRecibosObservados) {
+		this.listaRecibosObservados = listaRecibosObservados;
+	}
+
 }

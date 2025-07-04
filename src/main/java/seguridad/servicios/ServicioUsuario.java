@@ -11,7 +11,6 @@ import comercial.entity.TbZonal;
 import comercial.helper.Parametro;
 import exceptions.ExceptionUsuario;
 import helper.Fecha;
-import java.util.Collection;
 import java.util.List;
 import javax.servlet.http.HttpServletRequest;
 import org.slf4j.Logger;
@@ -19,7 +18,6 @@ import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.security.core.Authentication;
-import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.stereotype.Service;
@@ -37,15 +35,14 @@ public class ServicioUsuario {
 
     @Autowired
     private SeguridadDelegate miGestionDelegateSeguridad;
+    
     @Autowired
     private servicio.ServicioListas servicioListas;
+    
     @Value("${entorno}")
     private String entorno;
         
     private static Logger verlog = LoggerFactory.getLogger(ServicioUsuario.class);
-//    private String ipUsuarioRemote;
-//    private String hostUsuarioRemote;
-//    private String macUsuarioRemote;
 
     public String getUsuarioLogueado() {
         

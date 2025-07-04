@@ -5,50 +5,52 @@
 package pojo;
 
 import java.io.Serializable;
+
 import to.TO_SuministroHeader;
 
 /**
  *
  * @author jacosta
  */
-public class DatosSuministroAsignarVolumen implements Serializable{
-    private TO_SuministroHeader suministroHeader;
-    private Integer volumenPromedioUlt;
-    private String idTipoVolumenPromedio;
-    private Integer volumenPromedioAsignadoDuracion;
-    public DatosSuministroAsignarVolumen() {
-    }
+public class DatosSuministroAsignarVolumen implements Serializable {
+	private TO_SuministroHeader suministroHeader;
+	private Integer volumenPromedioUlt;
+	private String idTipoVolumenPromedio;
+	private Integer volumenPromedioAsignadoDuracion;
 
-    public TO_SuministroHeader getSuministroHeader() {
-        return suministroHeader;
-    }
+	public DatosSuministroAsignarVolumen() {
+	}
 
-    public void setSuministroHeader(TO_SuministroHeader suministroHeader) {
-        this.suministroHeader = suministroHeader;
-    }
+	public TO_SuministroHeader getSuministroHeader() {
+		return suministroHeader;
+	}
 
-    public String getIdTipoVolumenPromedio() {
-        return idTipoVolumenPromedio;
-    }
+	public void setSuministroHeader(TO_SuministroHeader suministroHeader) {
+		this.suministroHeader = suministroHeader;
+	}
 
-    public void setIdTipoVolumenPromedio(String idTipoVolumenPromedio) {
-        this.idTipoVolumenPromedio = idTipoVolumenPromedio;
-    }
+	public String getIdTipoVolumenPromedio() {
+		return idTipoVolumenPromedio;
+	}
 
-    public Integer getVolumenPromedioAsignadoDuracion() {
-        return volumenPromedioAsignadoDuracion;
-    }
+	public void setIdTipoVolumenPromedio(String idTipoVolumenPromedio) {
+		this.idTipoVolumenPromedio = idTipoVolumenPromedio;
+	}
 
-    public void setVolumenPromedioAsignadoDuracion(Integer volumenPromedioAsignadoDuracion) {
-        this.volumenPromedioAsignadoDuracion = volumenPromedioAsignadoDuracion;
-    }
+	public Integer getVolumenPromedioAsignadoDuracion() {
+		return volumenPromedioAsignadoDuracion;
+	}
 
-    public Integer getVolumenPromedioUlt() {
-        return volumenPromedioUlt;
-    }
+	public void setVolumenPromedioAsignadoDuracion(Integer volumenPromedioAsignadoDuracion) {
+		this.volumenPromedioAsignadoDuracion = volumenPromedioAsignadoDuracion;
+	}
 
-    public void setVolumenPromedioUlt(Integer volumenPromedioUlt) {
-        this.volumenPromedioUlt = volumenPromedioUlt;
-    }
-    
+	public Integer getVolumenPromedioUlt() {
+		return volumenPromedioUlt;
+	}
+
+	public void setVolumenPromedioUlt(Integer volumenPromedioUlt) {
+		this.volumenPromedioUlt = volumenPromedioUlt;
+	}
+
 }

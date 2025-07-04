@@ -5,72 +5,75 @@
  */
 package otass.pojo;
 
-import to.*;
 import java.io.Serializable;
 import java.util.List;
+
+import to.TO_ConexionAgua;
+import to.TO_ConexionDesague;
+import to.TO_UnidadUso;
 
 /**
  *
  * @author root
  */
-public class TO_FichaCatastralSuministro_Otass implements Serializable{
-    
-    private String idTipoSuministroT;
-    private String idTipoServicioT;
-    private Integer idCorrCategoriaPrincipal;
-    private List<TO_UnidadUso> listUnidadesUso;
-    private TO_ConexionAgua toConexionAgua;
-    private TO_ConexionDesague toConexionDesague;
+public class TO_FichaCatastralSuministro_Otass implements Serializable {
 
-    public TO_FichaCatastralSuministro_Otass() {
-    }   
+	private String idTipoSuministroT;
+	private String idTipoServicioT;
+	private Integer idCorrCategoriaPrincipal;
+	private List<TO_UnidadUso> listUnidadesUso;
+	private TO_ConexionAgua toConexionAgua;
+	private TO_ConexionDesague toConexionDesague;
 
-    public String getIdTipoSuministroT() {
-        return idTipoSuministroT;
-    }
+	public TO_FichaCatastralSuministro_Otass() {
+	}
 
-    public void setIdTipoSuministroT(String idTipoSuministroT) {
-        this.idTipoSuministroT = idTipoSuministroT;
-    }
+	public String getIdTipoSuministroT() {
+		return idTipoSuministroT;
+	}
 
-    public String getIdTipoServicioT() {
-        return idTipoServicioT;
-    }
+	public void setIdTipoSuministroT(String idTipoSuministroT) {
+		this.idTipoSuministroT = idTipoSuministroT;
+	}
 
-    public void setIdTipoServicioT(String idTipoServicioT) {
-        this.idTipoServicioT = idTipoServicioT;
-    }
+	public String getIdTipoServicioT() {
+		return idTipoServicioT;
+	}
 
-    public List<TO_UnidadUso> getListUnidadesUso() {
-        return listUnidadesUso;
-    }
+	public void setIdTipoServicioT(String idTipoServicioT) {
+		this.idTipoServicioT = idTipoServicioT;
+	}
 
-    public void setListUnidadesUso(List<TO_UnidadUso> listUnidadesUso) {
-        this.listUnidadesUso = listUnidadesUso;
-    }
+	public List<TO_UnidadUso> getListUnidadesUso() {
+		return listUnidadesUso;
+	}
 
-    public TO_ConexionAgua getToConexionAgua() {
-        return toConexionAgua;
-    }
+	public void setListUnidadesUso(List<TO_UnidadUso> listUnidadesUso) {
+		this.listUnidadesUso = listUnidadesUso;
+	}
 
-    public void setToConexionAgua(TO_ConexionAgua toConexionAgua) {
-        this.toConexionAgua = toConexionAgua;
-    }
+	public TO_ConexionAgua getToConexionAgua() {
+		return toConexionAgua;
+	}
 
-    public TO_ConexionDesague getToConexionDesague() {
-        return toConexionDesague;
-    }
+	public void setToConexionAgua(TO_ConexionAgua toConexionAgua) {
+		this.toConexionAgua = toConexionAgua;
+	}
 
-    public void setToConexionDesague(TO_ConexionDesague toConexionDesague) {
-        this.toConexionDesague = toConexionDesague;
-    }
+	public TO_ConexionDesague getToConexionDesague() {
+		return toConexionDesague;
+	}
 
-    public Integer getIdCorrCategoriaPrincipal() {
-        return idCorrCategoriaPrincipal;
-    }
+	public void setToConexionDesague(TO_ConexionDesague toConexionDesague) {
+		this.toConexionDesague = toConexionDesague;
+	}
 
-    public void setIdCorrCategoriaPrincipal(Integer idCorrCategoriaPrincipal) {
-        this.idCorrCategoriaPrincipal = idCorrCategoriaPrincipal;
-    }
-    
+	public Integer getIdCorrCategoriaPrincipal() {
+		return idCorrCategoriaPrincipal;
+	}
+
+	public void setIdCorrCategoriaPrincipal(Integer idCorrCategoriaPrincipal) {
+		this.idCorrCategoriaPrincipal = idCorrCategoriaPrincipal;
+	}
+
 }

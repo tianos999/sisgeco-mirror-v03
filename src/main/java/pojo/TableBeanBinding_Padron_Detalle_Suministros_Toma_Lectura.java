@@ -5,16 +5,14 @@
  */
 package pojo;
 
-import otass.pojo.*;
 import java.io.Serializable;
-import java.math.BigDecimal;
-import javax.persistence.Entity;
-import javax.persistence.EntityResult;
-import javax.persistence.Id;
-import javax.persistence.NamedNativeQueries;
-import javax.persistence.NamedNativeQuery;
-import javax.persistence.SqlResultSetMapping;
-import javax.persistence.Transient;
+
+import jakarta.persistence.Entity;
+import jakarta.persistence.EntityResult;
+import jakarta.persistence.Id;
+import jakarta.persistence.NamedNativeQueries;
+import jakarta.persistence.NamedNativeQuery;
+import jakarta.persistence.SqlResultSetMapping;
 
 /**
  *
@@ -22,79 +20,79 @@ import javax.persistence.Transient;
  */
 @Entity
 @NamedNativeQueries({
-    @NamedNativeQuery(name = "TableBeanBinding_Padron_Detalle_Suministros_Toma_Lectura.sp_med_padron_detalles_suministros_toma_lectura", query = "select * from sp_med_padron_detalles_suministros_toma_lectura(?)", resultSetMapping = "TableBeanBinding_Padron_Detalle_Suministros_Toma_Lectura_getPadronDetallesSuministrosTomaLectura"),       
-    @NamedNativeQuery(name = "TableBeanBinding_Padron_Detalle_Suministros_Toma_Lectura.sp_med_padron_detalle_suministros_toma_lectura", query = "select * from sp_med_padron_detalle_suministros_toma_lectura(?)", resultSetMapping = "TableBeanBinding_Padron_Detalle_Suministros_Toma_Lectura_getPadronDetallesSuministrosTomaLectura")
-})
-@SqlResultSetMapping(name = "TableBeanBinding_Padron_Detalle_Suministros_Toma_Lectura_getPadronDetallesSuministrosTomaLectura", entities = {@EntityResult(entityClass = TableBeanBinding_Padron_Detalle_Suministros_Toma_Lectura.class)})
+		@NamedNativeQuery(name = "TableBeanBinding_Padron_Detalle_Suministros_Toma_Lectura.sp_med_padron_detalles_suministros_toma_lectura", query = "select * from sp_med_padron_detalles_suministros_toma_lectura(?)", resultSetMapping = "TableBeanBinding_Padron_Detalle_Suministros_Toma_Lectura_getPadronDetallesSuministrosTomaLectura"),
+		@NamedNativeQuery(name = "TableBeanBinding_Padron_Detalle_Suministros_Toma_Lectura.sp_med_padron_detalle_suministros_toma_lectura", query = "select * from sp_med_padron_detalle_suministros_toma_lectura(?)", resultSetMapping = "TableBeanBinding_Padron_Detalle_Suministros_Toma_Lectura_getPadronDetallesSuministrosTomaLectura") })
+@SqlResultSetMapping(name = "TableBeanBinding_Padron_Detalle_Suministros_Toma_Lectura_getPadronDetallesSuministrosTomaLectura", entities = {
+		@EntityResult(entityClass = TableBeanBinding_Padron_Detalle_Suministros_Toma_Lectura.class) })
 
-public class TableBeanBinding_Padron_Detalle_Suministros_Toma_Lectura implements Serializable {       
-    
-    @Id
-    private Long idPadronDetalle;    
-    private Long numInscripcion;
-    private String nombreTitular;  
-    private String direccionPredio;  
-    private String provincia;  
-    private String distrito;      
-    private String personaAsignada;      
-    
-    public TableBeanBinding_Padron_Detalle_Suministros_Toma_Lectura() {
-    }
+public class TableBeanBinding_Padron_Detalle_Suministros_Toma_Lectura implements Serializable {
 
-    public Long getIdPadronDetalle() {
-        return idPadronDetalle;
-    }
+	@Id
+	private Long idPadronDetalle;
+	private Long numInscripcion;
+	private String nombreTitular;
+	private String direccionPredio;
+	private String provincia;
+	private String distrito;
+	private String personaAsignada;
 
-    public void setIdPadronDetalle(Long idPadronDetalle) {
-        this.idPadronDetalle = idPadronDetalle;
-    }
+	public TableBeanBinding_Padron_Detalle_Suministros_Toma_Lectura() {
+	}
 
-    public Long getNumInscripcion() {
-        return numInscripcion;
-    }
+	public Long getIdPadronDetalle() {
+		return idPadronDetalle;
+	}
 
-    public void setNumInscripcion(Long numInscripcion) {
-        this.numInscripcion = numInscripcion;
-    }
+	public void setIdPadronDetalle(Long idPadronDetalle) {
+		this.idPadronDetalle = idPadronDetalle;
+	}
 
-    public String getNombreTitular() {
-        return nombreTitular;
-    }
+	public Long getNumInscripcion() {
+		return numInscripcion;
+	}
 
-    public void setNombreTitular(String nombreTitular) {
-        this.nombreTitular = nombreTitular;
-    }
+	public void setNumInscripcion(Long numInscripcion) {
+		this.numInscripcion = numInscripcion;
+	}
 
-    public String getDireccionPredio() {
-        return direccionPredio;
-    }
+	public String getNombreTitular() {
+		return nombreTitular;
+	}
 
-    public void setDireccionPredio(String direccionPredio) {
-        this.direccionPredio = direccionPredio;
-    }
+	public void setNombreTitular(String nombreTitular) {
+		this.nombreTitular = nombreTitular;
+	}
 
-    public String getProvincia() {
-        return provincia;
-    }
+	public String getDireccionPredio() {
+		return direccionPredio;
+	}
 
-    public void setProvincia(String provincia) {
-        this.provincia = provincia;
-    }
+	public void setDireccionPredio(String direccionPredio) {
+		this.direccionPredio = direccionPredio;
+	}
 
-    public String getDistrito() {
-        return distrito;
-    }
+	public String getProvincia() {
+		return provincia;
+	}
 
-    public void setDistrito(String distrito) {
-        this.distrito = distrito;
-    }
+	public void setProvincia(String provincia) {
+		this.provincia = provincia;
+	}
 
-    public String getPersonaAsignada() {
-        return personaAsignada;
-    }
+	public String getDistrito() {
+		return distrito;
+	}
 
-    public void setPersonaAsignada(String personaAsignada) {
-        this.personaAsignada = personaAsignada;
-    }    
-  
+	public void setDistrito(String distrito) {
+		this.distrito = distrito;
+	}
+
+	public String getPersonaAsignada() {
+		return personaAsignada;
+	}
+
+	public void setPersonaAsignada(String personaAsignada) {
+		this.personaAsignada = personaAsignada;
+	}
+
 }

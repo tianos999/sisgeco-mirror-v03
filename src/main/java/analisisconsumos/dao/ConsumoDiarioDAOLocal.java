@@ -5,7 +5,6 @@
 
 package analisisconsumos.dao;
 
-
 /**
  *
  * @author Cabina01

@@ -9,7 +9,7 @@ import com.obs.services.model.PutObjectResult;
 import java.io.File;
 import java.io.IOException;
 import java.io.InputStream;
-import javax.annotation.PostConstruct;
+import jakarta.annotation.PostConstruct;
 import org.apache.commons.io.IOUtils;
 import org.springframework.web.multipart.MultipartFile;
 import servicio.SisgecoUtil;

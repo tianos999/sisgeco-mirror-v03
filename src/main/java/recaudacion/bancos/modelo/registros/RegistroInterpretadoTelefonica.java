@@ -11,43 +11,43 @@ import java.util.Date;
  *
  * @author Cmop
  */
-public class RegistroInterpretadoTelefonica extends RegistroInterpretado{
-    
-    private Date fechaVencimiento;
-    private Date fechaFacturacion;
-    private Double nImPago;
-    private Double nImpMora;
+public class RegistroInterpretadoTelefonica extends RegistroInterpretado {
 
-    public Date getFechaVencimiento() {
-        return fechaVencimiento;
-    }
+	private Date fechaVencimiento;
+	private Date fechaFacturacion;
+	private Double nImPago;
+	private Double nImpMora;
 
-    public void setFechaVencimiento(Date fechaVencimiento) {
-        this.fechaVencimiento = fechaVencimiento;
-    }
+	public Date getFechaVencimiento() {
+		return fechaVencimiento;
+	}
 
-    public Double getnImPago() {
-        return nImPago;
-    }
+	public void setFechaVencimiento(Date fechaVencimiento) {
+		this.fechaVencimiento = fechaVencimiento;
+	}
 
-    public void setnImPago(Double nImPago) {
-        this.nImPago = nImPago;
-    }
+	public Double getnImPago() {
+		return nImPago;
+	}
 
-    public Double getnImpMora() {
-        return nImpMora;
-    }
+	public void setnImPago(Double nImPago) {
+		this.nImPago = nImPago;
+	}
 
-    public void setnImpMora(Double nImpMora) {
-        this.nImpMora = nImpMora;
-    }
+	public Double getnImpMora() {
+		return nImpMora;
+	}
 
-    public void setFechaFacturacion(Date fechaFacturacion) {
-        this.fechaFacturacion = fechaFacturacion;
-    }
+	public void setnImpMora(Double nImpMora) {
+		this.nImpMora = nImpMora;
+	}
 
-    public Date getFechaFacturacion() {
-        return fechaFacturacion;
-    }
+	public void setFechaFacturacion(Date fechaFacturacion) {
+		this.fechaFacturacion = fechaFacturacion;
+	}
+
+	public Date getFechaFacturacion() {
+		return fechaFacturacion;
+	}
 
 }

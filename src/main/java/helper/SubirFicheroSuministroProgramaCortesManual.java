@@ -7,7 +7,8 @@ package helper;
 
 import java.io.Serializable;
 import org.apache.commons.fileupload.FileItem;
-import org.springframework.web.multipart.commons.CommonsMultipartFile;
+import org.springframework.web.multipart.MultipartFile;
+
 import pojo.SuministrosAptosProgramaCortesArchivo;
 import pojo.SuministrosProgramaCortesRechazo;
 
@@ -17,7 +18,7 @@ import pojo.SuministrosProgramaCortesRechazo;
  */
 public class SubirFicheroSuministroProgramaCortesManual implements Serializable{
 
-    private CommonsMultipartFile archivoSubirFicheroProgramaCortesManual;
+    private MultipartFile archivoSubirFicheroProgramaCortesManual;
     private boolean subidaExitosa;
     private FileItem fileItem;
     private String nombreNeoFile;
@@ -35,11 +36,11 @@ public class SubirFicheroSuministroProgramaCortesManual implements Serializable{
         this.suministrosAptosProgramaCortesArchivo = null;
     }
 
-    public CommonsMultipartFile getArchivoSubirFicheroProgramaCortesManual() {
+    public MultipartFile getArchivoSubirFicheroProgramaCortesManual() {
         return archivoSubirFicheroProgramaCortesManual;
     }
 
-    public void setArchivoSubirFicheroProgramaCortesManual(CommonsMultipartFile archivoSubirFicheroProgramaCortesManual) {
+    public void setArchivoSubirFicheroProgramaCortesManual(MultipartFile archivoSubirFicheroProgramaCortesManual) {
         String nuevonombre = archivoSubirFicheroProgramaCortesManual.getOriginalFilename();
         if (nuevonombre.indexOf('.') == -1) {
             nuevonombre = nuevonombre + ".xls";
@@ -48,7 +49,9 @@ public class SubirFicheroSuministroProgramaCortesManual implements Serializable{
         String cadHora = "_" + fecha.getDiaMes() + "_" + fecha.getMes() + "_" + fecha.getAnio() + "_" + fecha.getHora() + "_" + fecha.getMinuto() + "_" + fecha.getSegundo();
         nuevonombre = nuevonombre.substring(0, nuevonombre.lastIndexOf('.')).replace(" ", "_") + cadHora
                 + nuevonombre.substring(nuevonombre.lastIndexOf('.'));
-        this.fileItem = archivoSubirFicheroProgramaCortesManual.getFileItem();
+        
+        // TO DO JAFETH
+        //this.fileItem = archivoSubirFicheroProgramaCortesManual.getFileItem();
         setNombreNeoFile(nuevonombre);
     }
     

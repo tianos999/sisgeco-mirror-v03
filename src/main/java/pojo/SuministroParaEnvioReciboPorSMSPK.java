@@ -6,33 +6,34 @@
 package pojo;
 
 import java.io.Serializable;
-import javax.persistence.Embeddable;
+
+import jakarta.persistence.Embeddable;
 
 /**
  *
  * @author jacostap
  */
 @Embeddable
-public class SuministroParaEnvioReciboPorSMSPK implements Serializable{
-    private Long idReciboFacturacion;
-    private String celularCliente;
+public class SuministroParaEnvioReciboPorSMSPK implements Serializable {
+	private Long idReciboFacturacion;
+	private String celularCliente;
 
-    public SuministroParaEnvioReciboPorSMSPK() {
-    }
+	public SuministroParaEnvioReciboPorSMSPK() {
+	}
 
-    public Long getIdReciboFacturacion() {
-        return idReciboFacturacion;
-    }
+	public Long getIdReciboFacturacion() {
+		return idReciboFacturacion;
+	}
 
-    public void setIdReciboFacturacion(Long idReciboFacturacion) {
-        this.idReciboFacturacion = idReciboFacturacion;
-    }
+	public void setIdReciboFacturacion(Long idReciboFacturacion) {
+		this.idReciboFacturacion = idReciboFacturacion;
+	}
 
-    public String getCelularCliente() {
-        return celularCliente;
-    }
+	public String getCelularCliente() {
+		return celularCliente;
+	}
 
-    public void setCelularCliente(String celularCliente) {
-        this.celularCliente = celularCliente;
-    }
+	public void setCelularCliente(String celularCliente) {
+		this.celularCliente = celularCliente;
+	}
 }

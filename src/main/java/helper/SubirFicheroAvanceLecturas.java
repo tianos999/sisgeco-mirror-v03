@@ -6,7 +6,7 @@ package helper;
 
 import java.io.Serializable;
 import org.apache.commons.fileupload.FileItem;
-import org.springframework.web.multipart.commons.CommonsMultipartFile;
+import org.springframework.web.multipart.MultipartFile;
 import pojo.LevantaLecturaRechazo;
 
 /**
@@ -15,7 +15,7 @@ import pojo.LevantaLecturaRechazo;
  */
 public class SubirFicheroAvanceLecturas implements Serializable {
 
-    private CommonsMultipartFile archivoSubirFicheroAvanceLecturas;
+    private MultipartFile archivoSubirFicheroAvanceLecturas;
     private boolean subidaExitosa;
     private FileItem fileItem;
     private String nombreNeoFile;
@@ -31,7 +31,7 @@ public class SubirFicheroAvanceLecturas implements Serializable {
         levantaLecturaRechazo = null;
     }
 
-    public CommonsMultipartFile getArchivoSubirFicheroAvanceLecturas() {
+    public MultipartFile getArchivoSubirFicheroAvanceLecturas() {
         return archivoSubirFicheroAvanceLecturas;
     }
 
@@ -43,7 +43,7 @@ public class SubirFicheroAvanceLecturas implements Serializable {
         return levantaLecturaRechazo;
     }
 
-    public void setArchivoSubirFicheroAvanceLecturas(CommonsMultipartFile archivoSubirFicheroAvanceLecturas) {
+    public void setArchivoSubirFicheroAvanceLecturas(MultipartFile archivoSubirFicheroAvanceLecturas) {
         String nuevonombre = archivoSubirFicheroAvanceLecturas.getOriginalFilename();
         if (nuevonombre.indexOf('.') == -1) {
             nuevonombre = nuevonombre + ".xls";
@@ -52,7 +52,10 @@ public class SubirFicheroAvanceLecturas implements Serializable {
         String cadHora = "_" + fecha.getDiaMes() + "_" + fecha.getMes() + "_" + fecha.getAnio() + "_" + fecha.getHora() + "_" + fecha.getMinuto() + "_" + fecha.getSegundo();
         nuevonombre = nuevonombre.substring(0, nuevonombre.lastIndexOf('.')).replace(" ", "_") + cadHora
                 + nuevonombre.substring(nuevonombre.lastIndexOf('.'));
-        this.fileItem = archivoSubirFicheroAvanceLecturas.getFileItem();
+        
+        // TO DO JAFETH
+        //this.fileItem = archivoSubirFicheroAvanceLecturas.getFileItem();
+        
         setNombreNeoFile(nuevonombre);
     }
 

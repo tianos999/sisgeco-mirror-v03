@@ -14,17 +14,15 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map.Entry;
 import java.util.Set;
-import org.hibernate.Query;
-import org.hibernate.Session;
 import org.hibernate.Transaction;
+import org.hibernate.Session;
+import org.hibernate.query.Query;
+import org.springframework.stereotype.Repository;
 import pojo.me_TableBeanBinding_DataClie;
 import service.entity.TbContratoService;
 import service.entity.TbService;
 
-/**
- *
- * @author jacostap
- */
+@Repository
 public class AdministrarServiceBusiness implements AdministrarServiceBusinessLocal{
     @Override
     public void registrarTbContratoService( TbContratoService tbContratoService) throws Exception{
@@ -111,7 +109,7 @@ public class AdministrarServiceBusiness implements AdministrarServiceBusinessLoc
         Session sesion = null;
         try{
             sesion = Sesion.getSesionComercialService();
-            listaService = sesion.getNamedQuery("TbService.findByFlagHabilitado").setBoolean("flagHabilitado", Boolean.TRUE).list();
+            listaService = sesion.getNamedQuery("TbService.findByFlagHabilitado").setParameter("flagHabilitado", Boolean.TRUE).list();
         }finally{
             Sesion.cerrarSession(sesion);
         }
@@ -129,7 +127,7 @@ public class AdministrarServiceBusiness implements AdministrarServiceBusinessLoc
         try{
             sesion = Sesion.getSesionComercialService();            
             tbService = (TbService)sesion.getNamedQuery("TbService.findByIdCorrTbService")
-                    .setLong("idCorrTbService", idService).uniqueResult();
+                    .setParameter("idCorrTbService", idService).uniqueResult();
             if(tbService == null){
                 throw new ExceptionComercial("SERVICE NO ENCONTRADA");
             }
@@ -146,7 +144,7 @@ public class AdministrarServiceBusiness implements AdministrarServiceBusinessLoc
             tbContratoService.setTbService(tbService);
             sesion.save(tbContratoService);
             sesion.flush();
-            numSuministrosAgregados = (Integer)sesion.createSQLQuery("select * from cob_genera_facturacion_cortada ("+tbContratoService.getIdCorrContratoService()+")").uniqueResult();
+            numSuministrosAgregados = (Integer)sesion.createNativeQuery("select * from cob_genera_facturacion_cortada ("+tbContratoService.getIdCorrContratoService()+")").uniqueResult();
             mapa.put(tbContratoService.getIdCorrContratoService(), numSuministrosAgregados);
             entrySet = mapa.entrySet();
             tx.commit();
@@ -169,9 +167,10 @@ public class AdministrarServiceBusiness implements AdministrarServiceBusinessLoc
         List<me_TableBeanBinding_DataClie> lista = null;
         try {
             s = Sesion.getSesionComercial();
-            Query consulta = s.getNamedQuery("me_TableBeanBinding_DataClie.getDataClieFacturacionCortada")
-                    .setLong(0, idContratoService);
-            lista = consulta.list();
+            Query<me_TableBeanBinding_DataClie> consulta = s.createNamedQuery("me_TableBeanBinding_DataClie.getDataClieFacturacionCortada", me_TableBeanBinding_DataClie.class )
+                .setParameter(0, idContratoService);
+            lista = consulta.getResultList();
+
         } finally {
             Sesion.cerrarSession(s);
         }
@@ -185,11 +184,11 @@ public class AdministrarServiceBusiness implements AdministrarServiceBusinessLoc
         List<me_TableBeanBinding_DataClie> lista = null;
         try {
             s = Sesion.getSesionComercial();
-            Query consulta = s.getNamedQuery("me_TableBeanBinding_DataClie.getDataClieProvinciaDistritoCiclo")
-                    .setInteger(0, id_provincia)
-                    .setInteger(1, id_distrito)
-                    .setInteger(2, id_ciclo);
-            lista = consulta.list();
+            Query<me_TableBeanBinding_DataClie> consulta = s.createNamedQuery("me_TableBeanBinding_DataClie.getDataClieProvinciaDistritoCiclo", me_TableBeanBinding_DataClie.class)
+                    .setParameter(0, id_provincia)
+                    .setParameter(1, id_distrito)
+                    .setParameter(2, id_ciclo);
+            lista = consulta.getResultList();
         } finally {
             Sesion.cerrarSession(s);
         }

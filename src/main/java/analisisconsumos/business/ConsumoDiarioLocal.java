@@ -14,6 +14,5 @@ public interface ConsumoDiarioLocal {
 //    public java.lang.Double obtenerConsumoMensual(TbHistoricoConsumoDiario tbHistoricoConsumoDiario, TbDurPeriodo tbPeriodo);
 //
 //    public TbDurPeriodo buscarPeriodo(java.lang.String periodo); 
-   
-    
+
 }

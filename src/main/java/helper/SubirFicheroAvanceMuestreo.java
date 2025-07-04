@@ -6,15 +6,16 @@ package helper;
 
 import java.io.Serializable;
 import org.apache.commons.fileupload.FileItem;
-import org.springframework.web.multipart.commons.CommonsMultipartFile;
+import org.springframework.web.multipart.MultipartFile;
 import pojo.LevantaMuestreoRechazo;
 
 /**
  *
  * @author jacostap
  */
-public class SubirFicheroAvanceMuestreo implements Serializable{
-    private CommonsMultipartFile archivoSubirFicheroAvanceMuestreo;
+public class SubirFicheroAvanceMuestreo implements Serializable {
+	
+    private MultipartFile archivoSubirFicheroAvanceMuestreo;
     private boolean subidaExitosa;
     private FileItem fileItem;
     private String nombreNeoFile;
@@ -37,11 +38,11 @@ public class SubirFicheroAvanceMuestreo implements Serializable{
         this.levantaMuestreoRechazo = levantaMuestreoRechazo;
     }
 
-    public CommonsMultipartFile getArchivoSubirFicheroAvanceMuestreo() {
+    public MultipartFile getArchivoSubirFicheroAvanceMuestreo() {
         return archivoSubirFicheroAvanceMuestreo;
     }
 
-    public void setArchivoSubirFicheroAvanceMuestreo(CommonsMultipartFile archivoSubirFicheroAvanceMuestreo) {
+    public void setArchivoSubirFicheroAvanceMuestreo(MultipartFile archivoSubirFicheroAvanceMuestreo) {
         String nuevonombre = archivoSubirFicheroAvanceMuestreo.getOriginalFilename();
         if (nuevonombre.indexOf('.') == -1) {
             nuevonombre = nuevonombre + ".xls";
@@ -50,7 +51,10 @@ public class SubirFicheroAvanceMuestreo implements Serializable{
         String cadHora = "_" + fecha.getDiaMes() + "_" + fecha.getMes() + "_" + fecha.getAnio() + "_" + fecha.getHora() + "_" + fecha.getMinuto() + "_" + fecha.getSegundo();
         nuevonombre = nuevonombre.substring(0, nuevonombre.lastIndexOf('.')).replace(" ", "_") + cadHora
                 + nuevonombre.substring(nuevonombre.lastIndexOf('.'));
-        this.fileItem = archivoSubirFicheroAvanceMuestreo.getFileItem();
+        
+        // TO DO JAFETH
+        //this.fileItem = archivoSubirFicheroAvanceMuestreo.getFileItem();
+        
         setNombreNeoFile(nuevonombre);
     }
 

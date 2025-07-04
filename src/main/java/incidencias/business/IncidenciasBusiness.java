@@ -1,7 +1,3 @@
-/*
- * To change this template, choose Tools | Templates
- * and open the template in the editor.
- */
 package incidencias.business;
 
 import catastro.dao.AdministrarSuministroDAOLocal;
@@ -36,6 +32,7 @@ import org.hibernate.Transaction;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Repository;
 import pojo.AccionIncidencia;
 import pojo.DatosDerivarReclamo;
 import pojo.Incidencia;
@@ -54,6 +51,8 @@ import to.TO_SeguimientoReclamo;
  *
  * @author aandres
  */
+
+@Repository("incidenciasBusiness")
 public class IncidenciasBusiness implements IncidenciasBusinessLocal {
 
     @Autowired
@@ -106,7 +105,7 @@ public class IncidenciasBusiness implements IncidenciasBusinessLocal {
             incidenciaDaoLocal.registrarIncidencia(s, tbIncidencia);
             derivarIncidenciaDespuesDeRegistrar(s, tbIncidencia, tbIncidencia.getEmailSolicitante());            
             if(tbIncidencia.getTbSuministro() != null) registrarComportamientoComercialRegistroIncidencia(s, tbIncidencia); 
-            //if(tbIncidencia.getEmailSolicitante()!= null && tbIncidencia.getEmailSolicitante().trim().length()>0) enviarIncidenciaPorEmail(tbIncidencia);
+            
             enviarIncidenciaPorEmail(tbIncidencia);
             transaction.commit();
         } catch (Exception e) {
@@ -125,8 +124,8 @@ public class IncidenciasBusiness implements IncidenciasBusinessLocal {
         try {
             s = Sesion.getSesionComercial();
             tbIncidencia = tbIncidenciaFacadeLocal.find(s, numIncidencia);
-            if (tbIncidencia == null) throw new ExceptionReclamos("NO EXISTE LA INCIDENCIA " + numIncidencia);            
-//            if (!tbIncidencia.isFlagPendiente()) throw new ExceptionReclamos("ERROR: incidencia Num. " + numIncidencia + " ya termino el proceso");            
+            if (tbIncidencia == null) throw new ExceptionReclamos("NO EXISTE LA INCIDENCIA " + numIncidencia);
+            
             incidencia = new Incidencia();
             incidencia.setNumIncidencia(numIncidencia);
             incidencia.setDesIncidencia(tbIncidencia.getDescripcionIncidencia());
@@ -143,12 +142,12 @@ public class IncidenciasBusiness implements IncidenciasBusinessLocal {
         try {
             s = Sesion.getSesionComercial();
             TbIncidencia tbIncidencia = tbIncidenciaFacadeLocal.find(s, accionIncidencia.getNumIncidencia());
-            if (tbIncidencia == null) throw new ExceptionComercial("LA INCIDENCIA " + accionIncidencia.getNumIncidencia() + " NO EXISTE");            
+            if (tbIncidencia == null) throw new ExceptionComercial("LA INCIDENCIA " + accionIncidencia.getNumIncidencia() + " NO EXISTE");
+            
             tbSeguimientoIncidencia = new TbSeguimientoIncidencia();
             tbSeguimientoIncidencia.setFechaTareaRealizada(Fecha.getDate(accionIncidencia.getFechaAccionRealizada()));
             tbSeguimientoIncidencia.setTareaAreaActual(accionIncidencia.getAccionRealizada());
             tbSeguimientoIncidencia.setIdUsuario(accionIncidencia.getIdUsuario());
-//            tbIncidencia.setFlagPendiente(!accionIncidencia.getIncidenciaSolucionada());
             tbSeguimientoIncidencia.setTbIncidencia(tbIncidencia);
             incidenciaDaoLocal.registrarAccionIncidencia(s, tbSeguimientoIncidencia);
         } catch (ParseException ex) {
@@ -197,11 +196,11 @@ public class IncidenciasBusiness implements IncidenciasBusinessLocal {
         tbSeguimientoIncidencia.setTareaAreaSiguiente("EVALUAR INCIDENCIA.");
         tbSeguimientoIncidencia.setFechaSeguimiento(tbIncidencia.getFechaRegistroIncidencia());
         tbSeguimientoIncidencia.setIdUsuario(tbIncidencia.getIdUsuarioRegistro());
-        s.save(tbSeguimientoIncidencia);       
+        s.persist(tbSeguimientoIncidencia);
         s.flush();
         tbIncidencia.setNumSeguimientoUlt(tbSeguimientoIncidencia.getIdCorrSeguimientoIncidencias().intValue());
         tbIncidencia.setFechaSeguimientoUlt(tbSeguimientoIncidencia.getFechaSeguimiento());
-        s.update(tbSeguimientoIncidencia);
+        s.merge(tbSeguimientoIncidencia);
         s.flush();
     }
     
@@ -215,9 +214,13 @@ public class IncidenciasBusiness implements IncidenciasBusinessLocal {
         comportamientoComercial.setFechaProceso(tbIncidencia.getFechaRegistroIncidencia());
         comportamientoComercial.setIdTipoAnexo(Parametro.IdAnexo_PROBLEMA.getVal());
         comportamientoComercial.setNumAnexo("" + tbIncidencia.getIdCorrIncidencia());
-        TbSuministro tbSuministro = (TbSuministro) s.getNamedQuery("TbSuministro.findByNumInscripcion").setLong("numInscripcion", tbIncidencia.getTbSuministro().getNumInscripcion()).uniqueResult();
+        
+        TbSuministro tbSuministro = (TbSuministro) s.createNamedQuery("TbSuministro.findByNumInscripcion")
+        	.setParameter("numInscripcion", tbIncidencia.getTbSuministro().getNumInscripcion())
+        	.uniqueResult();
+        
         comportamientoComercial.setTbSuministro(tbSuministro);
-        s.save(comportamientoComercial);
+        s.persist(comportamientoComercial);
     }
     
     @Override //METODO COPIADO DE buscarDatosProblemaParaDerivar (ProblemaBusiness.java)
@@ -230,7 +233,7 @@ public class IncidenciasBusiness implements IncidenciasBusinessLocal {
             s = Sesion.getSesionComercial();
             tbIncidencia = tbIncidenciaFacadeLocal.find(s, numIncidencia);
             int idAreaActualIncidencia;
-            if (tbIncidencia == null) throw new ExceptionReclamos("NO EXISTE INCIDENCIA " + numIncidencia);            
+            if (tbIncidencia == null) throw new ExceptionReclamos("NO EXISTE INCIDENCIA " + numIncidencia);
             long numSeguimientoUlt = tbIncidencia.getNumSeguimientoUlt();
             TbSeguimientoIncidencia tbSeguimientoIncidencia = tbSeguimientoIncidenciaFacadeLocal.find(s, numSeguimientoUlt);
             idAreaActualIncidencia = Integer.parseInt(tbSeguimientoIncidencia.getIdAreaSiguienteT());
@@ -242,6 +245,7 @@ public class IncidenciasBusiness implements IncidenciasBusinessLocal {
                 String nombreCompletoSolicitante = tbIncidencia.getNombreCompletoSolicitante();
                 String codCatastral = "", direccion = "";
                 String desIncidencia = tbIncidencia.getTbTipoIncidencia().getDescripcion();
+                
                 if (tbSuministro != null) {
                     codCatastral = Funciones.generarCodigoCatastral(tbSuministro.getIdProvincia(), tbSuministro.getIdDistrito(), tbSuministro.getIdSector(), tbSuministro.getIdManzana(), tbSuministro.getLote(), tbSuministro.getSublote());
                     direccion = tbSuministro.getDireccionPredio();
@@ -279,11 +283,8 @@ public class IncidenciasBusiness implements IncidenciasBusinessLocal {
             if (Parametro.IdArea_CLIENTE.compare(tbSeguimientoIncidencia.getIdAreaSiguienteT())) {
                 tbSeguimientoIncidencia.getTbIncidencia().setFlagPendiente(Boolean.FALSE);
                 //se pasará atendido el problema solo cuando se de conformidad, si ya tiene conformidad y se pasará a a atendido el problema
-                //if(tbIncidencia.getTbIncidenciaConformidad()!=null) tbSeguimientoIncidencia.getTbIncidencia().setFlagPendiente(Boolean.FALSE);
-                //else throw new ExceptionComercial("UTILICE LA OPCIÓN: CONFORMIDAD A PROBLEMA, PARA PODER DAR COMO ATENDIDO AL PROBLEMA");
             }
             incidenciaDaoLocal.derivarIncidencia(s, tbSeguimientoIncidencia);
-            //notificarDerivacionIncideciaUsuariosAreaDestino(tbIncidencia, tbSeguimientoIncidencia);
         } catch (ParseException ex) {
             verlog.warn("ERROR EN PARSEO DE FECHA");
         } finally {
@@ -320,21 +321,9 @@ public class IncidenciasBusiness implements IncidenciasBusinessLocal {
             seguimientoReclamo.setNumDocReclamo(numIncidencia);
             seguimientoReclamo.setTipoProblema(tbTipoIncidencia.getDescripcion());
             Parametro par;
-            /*
-            if (tbTipoIncidencia.getFlagEsIncidencia()) {
-                par = Parametro.getTipoDias(tbTipoIncidencia.getIdTipoDiasT1());
-                seguimientoReclamo.setPlazoMaxAtencion(tbTipoIncidencia.getPlazoAtencionComoIncidencia() == null ? "" : "" + tbTipoIncidencia.getPlazoAtencionComoIncidencia() + " " + par.getDescripcion());
-            } else {
-                par = Parametro.getTipoDias(tbTipoIncidencia.getIdTipoDiasT2());
-                seguimientoReclamo.setPlazoMaxAtencion((Integer) (tbTipoIncidencia.getPlazoAtencionComoReclamo()) == null ? "" : "" + tbTipoIncidencia.getPlazoAtencionComoReclamo() + " " + par.getDescripcion());
-            }*/
             Calendar fecInicio = new GregorianCalendar();
             fecInicio.setTime(tbIncidencia.getFechaRegistroIncidencia());
             Calendar fecFin = Calendar.getInstance();
-            /*if(tbIncidencia.getTbIncidenciaConformidad() != null) {
-                Date fechaSolucionIncidencia = tbIncidencia.getTbIncidenciaConformidad().getFechaSolucionado();
-                if(fechaSolucionIncidencia != null) fecFin.setTime(fechaSolucionIncidencia);                
-            }*/            
             seguimientoReclamo.setNumDiasTransc(Fecha.numeroDeDiasCalendarioEntreFechas(fecInicio, fecFin));
             par = (tbIncidencia.getIdEstadoIncidenciaT()==null) ? Parametro.getEstadoBasicoIncidencia(tbIncidencia.getFlagPendiente() ? "1" : "0") : Parametro.getEstadoIncidencia(tbIncidencia.getIdEstadoIncidenciaT());
             seguimientoReclamo.setDesEstadoReclamo(par.getDescripcion());

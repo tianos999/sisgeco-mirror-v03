@@ -36,29 +36,57 @@ import sisgeco.seguridad.entity.TbUsuario;
  */
 public interface ConvenioDaoLocal {
 
-    public List<TbConveniosSuministro> buscarConveniosPendientes(Session s, long numInscripcion) throws RuntimeException;
+	public List<TbConveniosSuministro> buscarConveniosPendientes(Session s, long numInscripcion)
+			throws RuntimeException;
 
-    public List<TbReciboFacturacion> buscarRecibosFacturacionPorEstado(Session s, long numInscripcion, Parametro... estadoRecibo) throws RuntimeException;
-    
-    public List<TbReciboColateral> buscarRecibosColateralPorEstado(Session s, long numInscripcion, Parametro... estadoRecibo) throws RuntimeException;
-    
-    public List<TbNota> buscarNotasPorEstado(Session s, long numInscripcion, Parametro... estadoNota) throws RuntimeException;
+	public List<TbReciboFacturacion> buscarRecibosFacturacionPorEstado(Session s, long numInscripcion,
+			Parametro... estadoRecibo) throws RuntimeException;
 
-    public void registrarConvenio(Session s, TbConvenio tbConvenio, TbConvenioSolicitante tbConvenioSolicitante, List<TbConvenioCuotas> listConvenioCuotases, TbNota tbNota, TbNotaDetalleCargos tbNotaDetalleCargosInicial, List<TbReciboFacturacion> listaTbReciboFacturacion, List<TbNota> listaTbNota, List<TbReciboColateral> listaTbReciboColateral, Map<Object, List<TbConvenioRecibosCargos>> mapListaConvenioRecibosCargosFacturacion,TbConvenioDeclaracionJurada01 tbConvenioDeclaracionJurada01,TbConvenioDeclaracionJurada02 tbConvenioDeclaracionJurada02, TbCuentaCorrienteDetalle corrienteDetalle,TbConvenioDeudaParametrosAutorizados tcdpa,List<TbNotaCobranza> listaTbNotaCobranza) throws Exception;
-    
-    public void registrarConvenioRefinanciar(Session s, TbConvenio tbConvenio, TbConvenioSolicitante tbConvenioSolicitante, List<TbConvenioCuotas> listConvenioCuotases, TbNota tbNota, TbNotaDetalleCargos tbNotaDetalleCargosInicial, List<TbReciboFacturacion> listaTbReciboFacturacion, List<TbNota> listaTbNota, List<TbReciboColateral> listaTbReciboColateral, Map<Object, List<TbConvenioRecibosCargos>> mapListaConvenioRecibosCargosFacturacion,TbConvenioDeclaracionJurada01 tbConvenioDeclaracionJurada01,TbConvenioDeclaracionJurada02 tbConvenioDeclaracionJurada02, TbCuentaCorrienteDetalle corrienteDetalle,TbConvenioDeudaParametrosAutorizados tcdpa,List<TbNotaCobranza> listaTbNotaCobranza, TbSuministro tbSuministro, TbUsuario usuario) throws Exception;
+	public List<TbReciboColateral> buscarRecibosColateralPorEstado(Session s, long numInscripcion,
+			Parametro... estadoRecibo) throws RuntimeException;
 
-    public TbCarteraDetalle buscarTbCarteraDetalle(Session s, long idCategoria, int nroRecibos) throws Exception;
-    
-    public TbCarteraDetalle buscarTbCarteraDetalle(Session s, Long idCorrCarteraDetalle) throws Exception;
-    
-    public List<TbCarteraDetalle> buscarTbCarteraDetalleXIdCartera(Session s, Long idCartera) throws Exception;
-    
-    public TbCartera buscarTbCarteraXIdCartera(Session s, Long idCartera) throws Exception;
-    
-    public List<TbNotaCobranza> buscarNotasCobranzaPorEstado(Session s, long numInscripcion, Parametro... estadoRecibo);
-    
-    public void registrarConvenioPorDecretoUrgencia(Session s, TbConvenio tbConvenio, TbConvenioSolicitante tbConvenioSolicitante, List<TbConvenioCuotas> listConvenioCuotases, List<TbReciboFacturacion> listaTbReciboFacturacion, List<TbNota> listaTbNota, Map<Object, List<TbConvenioRecibosCargos>> mapListaConvenioRecibosCargosFacturacion, TbConvenioDeclaracionJurada01 tbConvenioDeclaracionJurada01, TbCuentaCorrienteDetalle corrienteDetalle, TbSuministro tbSuministro) throws Exception;
-    
-    public void agregandoReciboNotasAFraccionamientoPorDU(Session s, TbConvenio tbConvenio,List<TbConvenioCuotas> listConvenioCuotases, List<TbReciboFacturacion> listaTbReciboFacturacion, List<TbNota> listaTbNota, List<TbConvenioRecibos> listaTbConvenioRecibos, Map<Object, List<TbConvenioRecibosCargos>> mapListaConvenioRecibosCargosFacturacion, TbCuentaCorrienteDetalle corrienteDetalle, TbSuministro tbSuministro) throws Exception;
+	public List<TbNota> buscarNotasPorEstado(Session s, long numInscripcion, Parametro... estadoNota)
+			throws RuntimeException;
+
+	public void registrarConvenio(Session s, TbConvenio tbConvenio, TbConvenioSolicitante tbConvenioSolicitante,
+			List<TbConvenioCuotas> listConvenioCuotases, TbNota tbNota, TbNotaDetalleCargos tbNotaDetalleCargosInicial,
+			List<TbReciboFacturacion> listaTbReciboFacturacion, List<TbNota> listaTbNota,
+			List<TbReciboColateral> listaTbReciboColateral,
+			Map<Object, List<TbConvenioRecibosCargos>> mapListaConvenioRecibosCargosFacturacion,
+			TbConvenioDeclaracionJurada01 tbConvenioDeclaracionJurada01,
+			TbConvenioDeclaracionJurada02 tbConvenioDeclaracionJurada02, TbCuentaCorrienteDetalle corrienteDetalle,
+			TbConvenioDeudaParametrosAutorizados tcdpa, List<TbNotaCobranza> listaTbNotaCobranza) throws Exception;
+
+	public void registrarConvenioRefinanciar(Session s, TbConvenio tbConvenio,
+			TbConvenioSolicitante tbConvenioSolicitante, List<TbConvenioCuotas> listConvenioCuotases, TbNota tbNota,
+			TbNotaDetalleCargos tbNotaDetalleCargosInicial, List<TbReciboFacturacion> listaTbReciboFacturacion,
+			List<TbNota> listaTbNota, List<TbReciboColateral> listaTbReciboColateral,
+			Map<Object, List<TbConvenioRecibosCargos>> mapListaConvenioRecibosCargosFacturacion,
+			TbConvenioDeclaracionJurada01 tbConvenioDeclaracionJurada01,
+			TbConvenioDeclaracionJurada02 tbConvenioDeclaracionJurada02, TbCuentaCorrienteDetalle corrienteDetalle,
+			TbConvenioDeudaParametrosAutorizados tcdpa, List<TbNotaCobranza> listaTbNotaCobranza,
+			TbSuministro tbSuministro, TbUsuario usuario) throws Exception;
+
+	public TbCarteraDetalle buscarTbCarteraDetalle(Session s, long idCategoria, int nroRecibos) throws Exception;
+
+	public TbCarteraDetalle buscarTbCarteraDetalle(Session s, Long idCorrCarteraDetalle) throws Exception;
+
+	public List<TbCarteraDetalle> buscarTbCarteraDetalleXIdCartera(Session s, Long idCartera) throws Exception;
+
+	public TbCartera buscarTbCarteraXIdCartera(Session s, Long idCartera) throws Exception;
+
+	public List<TbNotaCobranza> buscarNotasCobranzaPorEstado(Session s, long numInscripcion, Parametro... estadoRecibo);
+
+	public void registrarConvenioPorDecretoUrgencia(Session s, TbConvenio tbConvenio,
+			TbConvenioSolicitante tbConvenioSolicitante, List<TbConvenioCuotas> listConvenioCuotases,
+			List<TbReciboFacturacion> listaTbReciboFacturacion, List<TbNota> listaTbNota,
+			Map<Object, List<TbConvenioRecibosCargos>> mapListaConvenioRecibosCargosFacturacion,
+			TbConvenioDeclaracionJurada01 tbConvenioDeclaracionJurada01, TbCuentaCorrienteDetalle corrienteDetalle,
+			TbSuministro tbSuministro) throws Exception;
+
+	public void agregandoReciboNotasAFraccionamientoPorDU(Session s, TbConvenio tbConvenio,
+			List<TbConvenioCuotas> listConvenioCuotases, List<TbReciboFacturacion> listaTbReciboFacturacion,
+			List<TbNota> listaTbNota, List<TbConvenioRecibos> listaTbConvenioRecibos,
+			Map<Object, List<TbConvenioRecibosCargos>> mapListaConvenioRecibosCargosFacturacion,
+			TbCuentaCorrienteDetalle corrienteDetalle, TbSuministro tbSuministro) throws Exception;
 }

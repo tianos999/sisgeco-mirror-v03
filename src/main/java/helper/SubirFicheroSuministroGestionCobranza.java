@@ -7,22 +7,18 @@ package helper;
 
 import java.io.Serializable;
 import org.apache.commons.fileupload.FileItem;
-import org.springframework.web.multipart.commons.CommonsMultipartFile;
+import org.springframework.web.multipart.MultipartFile;
 import pojo.SuministrosAceptados;
-import pojo.SuministrosAptosProgramaCortesArchivo;
-import pojo.SuministrosProgramaCortesRechazo;
 import pojo.SuministrosRechazados;
 
 public class SubirFicheroSuministroGestionCobranza implements Serializable{
     
-    private CommonsMultipartFile ficheroSuministroGestionCobranza;    
+    private MultipartFile ficheroSuministroGestionCobranza;
     private FileItem fileItem;
     private String nombreNeoFile;
     private String nombreArchivo;
-    private String mensajeArchivoSubido;    
+    private String mensajeArchivoSubido;
     private String mensajeArchivoProcesado;
-//    private SuministrosProgramaCortesRechazo suministrosProgramaCortesRechazo;    
-//    private SuministrosAptosProgramaCortesArchivo suministrosAptosProgramaCortesArchivo;
     private SuministrosAceptados suministrosAceptados;
     private SuministrosRechazados suministrosRechazados;
     private Boolean flagArchivoProcesado;
@@ -36,11 +32,11 @@ public class SubirFicheroSuministroGestionCobranza implements Serializable{
         this.suministrosRechazados = null;    
     }
 
-    public CommonsMultipartFile getFicheroSuministroGestionCobranza() {
+    public MultipartFile getFicheroSuministroGestionCobranza() {
         return ficheroSuministroGestionCobranza;
     }
 
-    public void setFicheroSuministroGestionCobranza(CommonsMultipartFile archivoSubirFicheroProgramaCortesManual) {
+    public void setFicheroSuministroGestionCobranza(MultipartFile archivoSubirFicheroProgramaCortesManual) {
         String nuevonombre = archivoSubirFicheroProgramaCortesManual.getOriginalFilename();
         setNombreArchivo(nuevonombre);
         if (nuevonombre.indexOf('.') == -1) {
@@ -50,7 +46,9 @@ public class SubirFicheroSuministroGestionCobranza implements Serializable{
         String cadHora = "_" + fecha.getDiaMes() + "_" + fecha.getMes() + "_" + fecha.getAnio() + "_" + fecha.getHora() + "_" + fecha.getMinuto() + "_" + fecha.getSegundo();
         nuevonombre = nuevonombre.substring(0, nuevonombre.lastIndexOf('.')).replace(" ", "_") + cadHora
                 + nuevonombre.substring(nuevonombre.lastIndexOf('.'));
-        this.fileItem = archivoSubirFicheroProgramaCortesManual.getFileItem();        
+        
+        // TO DO JAFETH
+        //this.fileItem = archivoSubirFicheroProgramaCortesManual.getFileItem();
         setNombreNeoFile(nuevonombre);
     }
     

@@ -5,89 +5,88 @@
 package pojo;
 
 import java.io.Serializable;
-import javax.persistence.Entity;
-import javax.persistence.EntityResult;
-import javax.persistence.Id;
-import javax.persistence.NamedNativeQuery;
-import javax.persistence.SqlResultSetMapping;
+
+import jakarta.persistence.Entity;
+import jakarta.persistence.EntityResult;
+import jakarta.persistence.Id;
+import jakarta.persistence.NamedNativeQuery;
+import jakarta.persistence.SqlResultSetMapping;
 
 /**
  *
  * @author pablojesus
  */
 @Entity
-@NamedNativeQuery(name = "TableBeanBinding_App_Gotita_Pagos.sp_app_gotita_pagos",
-query = "select * from sp_app_gotita_pagos(?);",
-resultSetMapping = "mapping_TableBeanBinding_App_Gotita_Pagos")
-@SqlResultSetMapping(name = "mapping_TableBeanBinding_App_Gotita_Pagos", entities = {@EntityResult(entityClass = TableBeanBinding_App_Gotita_Pagos.class)})
+@NamedNativeQuery(name = "TableBeanBinding_App_Gotita_Pagos.sp_app_gotita_pagos", query = "select * from sp_app_gotita_pagos(?);", resultSetMapping = "mapping_TableBeanBinding_App_Gotita_Pagos")
+@SqlResultSetMapping(name = "mapping_TableBeanBinding_App_Gotita_Pagos", entities = {
+		@EntityResult(entityClass = TableBeanBinding_App_Gotita_Pagos.class) })
 public class TableBeanBinding_App_Gotita_Pagos implements Serializable {
-   
-    
-    @Id
-    private Long idcorrrecaudaciondiaria;
-    private String fechapago;
-    private String horapago;
-    private String lugarpago;
-    private String serie;
-    private String documento;
-    private String montopago;
-    
-    public TableBeanBinding_App_Gotita_Pagos() { 
-    }
 
-    public Long getIdcorrrecaudaciondiaria() {
-        return idcorrrecaudaciondiaria;
-    }
+	@Id
+	private Long idcorrrecaudaciondiaria;
+	private String fechapago;
+	private String horapago;
+	private String lugarpago;
+	private String serie;
+	private String documento;
+	private String montopago;
 
-    public void setIdcorrrecaudaciondiaria(Long idcorrrecaudaciondiaria) {
-        this.idcorrrecaudaciondiaria = idcorrrecaudaciondiaria;
-    }
+	public TableBeanBinding_App_Gotita_Pagos() {
+	}
 
-    public String getFechapago() {
-        return fechapago;
-    }
+	public Long getIdcorrrecaudaciondiaria() {
+		return idcorrrecaudaciondiaria;
+	}
 
-    public void setFechapago(String fechapago) {
-        this.fechapago = fechapago;
-    }
+	public void setIdcorrrecaudaciondiaria(Long idcorrrecaudaciondiaria) {
+		this.idcorrrecaudaciondiaria = idcorrrecaudaciondiaria;
+	}
 
-    public String getHorapago() {
-        return horapago;
-    }
+	public String getFechapago() {
+		return fechapago;
+	}
 
-    public void setHorapago(String horapago) {
-        this.horapago = horapago;
-    }
+	public void setFechapago(String fechapago) {
+		this.fechapago = fechapago;
+	}
 
-    public String getLugarpago() {
-        return lugarpago;
-    }
+	public String getHorapago() {
+		return horapago;
+	}
 
-    public void setLugarpago(String lugarpago) {
-        this.lugarpago = lugarpago;
-    }
+	public void setHorapago(String horapago) {
+		this.horapago = horapago;
+	}
 
-    public String getSerie() {
-        return serie;
-    }
+	public String getLugarpago() {
+		return lugarpago;
+	}
 
-    public void setSerie(String serie) {
-        this.serie = serie;
-    }
+	public void setLugarpago(String lugarpago) {
+		this.lugarpago = lugarpago;
+	}
 
-    public String getDocumento() {
-        return documento;
-    }
+	public String getSerie() {
+		return serie;
+	}
 
-    public void setDocumento(String documento) {
-        this.documento = documento;
-    }
+	public void setSerie(String serie) {
+		this.serie = serie;
+	}
 
-    public String getMontopago() {
-        return montopago;
-    }
+	public String getDocumento() {
+		return documento;
+	}
 
-    public void setMontopago(String montopago) {
-        this.montopago = montopago;
-    }
+	public void setDocumento(String documento) {
+		this.documento = documento;
+	}
+
+	public String getMontopago() {
+		return montopago;
+	}
+
+	public void setMontopago(String montopago) {
+		this.montopago = montopago;
+	}
 }

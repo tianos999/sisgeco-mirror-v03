@@ -38,11 +38,12 @@ import java.util.Date;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-import org.hibernate.Query;
 import org.hibernate.Session;
 import org.hibernate.Transaction;
-import org.hibernate.criterion.Expression;
+import org.hibernate.query.Query;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Repository;
+
 import pojo.CuotaPagoCredito;
 import pojo.DatosComprobantePagoElectronico;
 import pojo.ServicioSolicitado;
@@ -55,23 +56,21 @@ import to.TO_RespuestaOseSunat;
  *
  * @author jacostap
  */
+
+@Repository
 public class FacturacionElectronicaBusiness {
 
+    private AdministrarAsientosContabilidadDAO administrarAsientosContabilidadDAO;
+    private String directorioSunat;
+	
     @Autowired
     private FacturacionElectronicaDAO facturacionElectronicaDAO;
-
     @Autowired
     private ServicioUsuario servicioUsuario;
-
     @Autowired
     private ServicioParametros servicioParametros;
-
     @Autowired
     private TbServicioFacadeLocal tbServicioFacade;
-
-    private AdministrarAsientosContabilidadDAO administrarAsientosContabilidadDAO;
-
-    private String directorioSunat;
 
     private final String EXTENSION_CABECERA_BOLETA_FACTURA = ".CAB";
     private final String EXTENSION_CABECERA_NOTA = ".NOT";
@@ -116,24 +115,23 @@ public class FacturacionElectronicaBusiness {
                 if (tbComprobantePago.getTbComprobantePago() != null) {
                     System.out.println("tbComprobantePago.getIdCorrComprobanteAfectado(: " + tbComprobantePago.getTbComprobantePago().getIdCorrComprobante());
                 }
-                //System.out.println("tbComprobantePago.getIdCorrComprobanteAfectado(: " + tbComprobantePago.getIdCorrComprobanteAfectado());
+                
                 System.out.println("tbComprobantePago.getIdCorrComprobante(): " + tbComprobantePago.getIdCorrComprobante());
                 esTotalNotaValido = esTotalNotaValido(tbComprobantePago, s);
                 System.out.println("esTotalNotaValido(tbComprobantePago, s): " + esTotalNotaValido);
                 if (tbComprobantePago.getTbComprobantePago() != null && esTotalNotaValido) {
-                    //if (tbComprobantePago.getIdCorrComprobanteAfectado()!= null && tbComprobantePago.getIdCorrComprobante() != null && esTotalNotaValido(tbComprobantePago, s)) {
-                    s.save(tbComprobantePago);
+                    s.persist(tbComprobantePago);
                     agregandoCuotaPagoCreditoParaNC(tbComprobantePago, s);
                     facturacionElectronicaDAO.actualizarComprobanteAfectadoPorNota(tbComprobantePago, s);
                 } else if (tbComprobantePago.getTbComprobantePago() == null || tbComprobantePago.getIdCorrComprobante() == null) {
-                    //} else if (tbComprobantePago.getIdCorrComprobanteAfectado() == null || tbComprobantePago.getIdCorrComprobante() == null) {
-                    s.save(tbComprobantePago);
+                    s.persist(tbComprobantePago);
                 } else {
                     throw new ExceptionFactElectronica("EL TOTAL DEL COMPROBANTE ES MENOR AL TOTAL EN NOTA");
                 }
             } else {
-               s.save(tbComprobantePago);
+               s.persist(tbComprobantePago);
             }
+            
             List<TbComprobantePagoDetalle> listaComprobantePagoDetalle = (List<TbComprobantePagoDetalle>) tbComprobantePago.getTbComprobantePagoDetalleCollection();
             registrarAsientoContableComprobantePago(s, tbComprobantePago, listaComprobantePagoDetalle);
             registrarEmisionComprobantePago_CuentaCorriente(s, tbComprobantePago);
@@ -150,7 +148,7 @@ public class FacturacionElectronicaBusiness {
         } finally {
             Sesion.cerrarSession(s);
         }
-
+        
         return dataCompCreado;
     }
 
@@ -159,13 +157,11 @@ public class FacturacionElectronicaBusiness {
         BigDecimal totalComprobante;
         if (tbComprobantePago.getTbComprobantePago() != null) {
             BigDecimal totalNota = facturacionElectronicaDAO.obtenerTotalEnNota(tbComprobantePago.getTbComprobantePago().getIdCorrComprobante(), s);
-            //BigDecimal totalNota = facturacionElectronicaDAO.obtenerTotalEnNota(tbComprobantePago.getIdCorrComprobanteAfectado(), s);
-        //    System.out.println("totalNota: " + totalNota);
+            
             if (totalNota != null) {
                 totalNota = totalNota.add(tbComprobantePago.getTotalPendiente());
                 System.out.println("tbComprobantePago.getTotalPendiente(): " + tbComprobantePago.getTotalPendiente());
                 totalComprobante = facturacionElectronicaDAO.obtenerTotalComprobante(tbComprobantePago.getTbComprobantePago().getIdCorrComprobante(), s);
-                //totalComprobante = facturacionElectronicaDAO.obtenerTotalComprobante(tbComprobantePago.getIdCorrComprobanteAfectado(), s);
                 System.out.println("totalComprobante: " + totalComprobante);
                 if (totalNota.compareTo(totalComprobante) == 1) {
                     throw new ExceptionFactElectronica("IMPORTE TOTAL DE NOTAS: S/. " + totalNota + ", ES MAYOR AL IMPORTE DE LA FACTURA ELECTRÓNICA: S/. " + totalComprobante + ". YA NO PUEDE GENERARLE MÁS NOTAS DE CRÉDITO");
@@ -400,11 +396,12 @@ public class FacturacionElectronicaBusiness {
         tbComprobantePago.setIgvUtilizado(datosComprobante.getIgvUtilizado());
         System.out.println("datosComprobante.getIdComprobanteAfectado(): " + datosComprobante.getIdComprobanteAfectado());
         tbComprobantePago.setTbComprobantePago(datosComprobante.getIdComprobanteAfectado() == null ? null : (TbComprobantePago) s.get(TbComprobantePago.class, datosComprobante.getIdComprobanteAfectado()));
-        //tbComprobantePago.setIdCorrComprobanteAfectado(datosComprobante.getIdComprobanteAfectado());
+        
         if (datosComprobante.getNumSolicitud() != null) {
             TbSolicitudServicio tbSolicitudServicio = (TbSolicitudServicio) s.getNamedQuery("TbSolicitudServicio.findByNumSolicitud")
-                    .setLong("numSolicitud", datosComprobante.getNumSolicitud())
-                    .uniqueResult();
+                .setParameter("numSolicitud", datosComprobante.getNumSolicitud())
+                .uniqueResult();
+            
             if (tbSolicitudServicio == null) {
                 throw new ExceptionFactElectronica("SOLICITUD DE SERVICIO N° " + datosComprobante.getNumSolicitud() + " NO ENCONTRADA.");
             }
@@ -420,7 +417,7 @@ public class FacturacionElectronicaBusiness {
                     throw new ExceptionFactElectronica("NO SE PUEDE ASIGNAR SOLICITUD DE SERVICIO N° " + datosComprobante.getNumSolicitud() + " A FACTURA ELECTRÓNICA. ESTADO ACTUAL DE SOLICITUD DE SERVICO ES : " + param.getDescripcion());
             }
             TbComprobantePago tbComprobantePagoConSolicitudServicio = (TbComprobantePago) s.getNamedQuery("TbComprobantePago.findByNumSolicitud")
-                    .setLong("numSolicitud", datosComprobante.getNumSolicitud())
+                    .setParameter("numSolicitud", datosComprobante.getNumSolicitud())
                     .uniqueResult();
             if (tbComprobantePagoConSolicitudServicio != null) {
                 String numeroFactura = tbComprobantePagoConSolicitudServicio.getReccolSerie() + "-" + tbComprobantePagoConSolicitudServicio.getReccolCodigo();
@@ -447,7 +444,7 @@ public class FacturacionElectronicaBusiness {
         tbComprobantePago.setNumInscripcion(datosComprobante.getNumInscripcion());
         if(datosComprobante.getNumInscripcion() != null) {
             TbSuministro tbSuministro = (TbSuministro)s.getNamedQuery("TbSuministro.findByNumInscripcion")
-                    .setLong("numInscripcion", datosComprobante.getNumInscripcion())
+                    .setParameter("numInscripcion", datosComprobante.getNumInscripcion())
                     .uniqueResult();
             if(tbSuministro == null){
                 throw new ExceptionFactElectronica("SUMINISTRO NO ENCONTRADO");
@@ -482,8 +479,12 @@ public class FacturacionElectronicaBusiness {
         montosPen.put('N', BigDecimal.ZERO); // Monto no imponible
         Character keyMontoPen;
         BigDecimal igv = new BigDecimal(datosComprobante.getIgvUtilizado());
+        
         for (ServicioSolicitado servicio : datosComprobante.getListaServicios()) {
-            TbServicio tbServicio = (TbServicio) s.getNamedQuery("TbServicio.findByNumServicio").setInteger("numServicio", servicio.getNumServicio()).uniqueResult();
+            TbServicio tbServicio = (TbServicio) s.getNamedQuery("TbServicio.findByNumServicio")
+        		.setParameter("numServicio", servicio.getNumServicio())
+        		.uniqueResult();
+            
             if (tbServicio == null) {
                 throw new ExceptionFactElectronica("SERVICIO N° " + servicio.getNumServicio() + " NO ENCONTRADO.");
             }
@@ -568,11 +569,12 @@ public class FacturacionElectronicaBusiness {
         if (esNota) {
             if (tbComprobantePago.getTbComprobantePago() != null) {
                 Long idCorrComprobanteAfectado = tbComprobantePago.getTbComprobantePago().getIdCorrComprobante();
-                //Long idCorrComprobanteAfectado = tbComprobantePago.getIdCorrComprobanteAfectado();
+                
                 if (idCorrComprobanteAfectado != null) {
-                    //Long idCorr = tbComprobantePago.getTbComprobantePago().getIdCorrComprobante();                
-                    //TbComprobantePago tbComprobantePagoOriginal = (TbComprobantePago) s.getNamedQuery("TbComprobantePago.findByIdCorrComprobante").setLong("idCorrComprobante", tbComprobantePago.getIdCorrComprobanteAfectado()).uniqueResult();
-                    TbComprobantePago tbComprobantePagoOriginal = (TbComprobantePago) s.getNamedQuery("TbComprobantePago.findByIdCorrComprobante").setLong("idCorrComprobante", idCorrComprobanteAfectado).uniqueResult();
+                    TbComprobantePago tbComprobantePagoOriginal = (TbComprobantePago) s.getNamedQuery("TbComprobantePago.findByIdCorrComprobante")
+                		.setParameter("idCorrComprobante", idCorrComprobanteAfectado)
+                		.uniqueResult();
+                    
                     if (tbComprobantePagoOriginal == null) {
                         throw new ExceptionFactElectronica("NOTA HA GENERAR NO TIENE COMPROBANTE AFECTADO");
                     }
@@ -593,7 +595,10 @@ public class FacturacionElectronicaBusiness {
         }
         boolean esConceptoConCuentaContableDieciSeis = Boolean.FALSE;
         for (TbComprobantePagoDetalle tbComprobantePagoDetalle : listaComprobantePagoDetalle) {
-            TbConceptos tbConcepto = (TbConceptos) s.getNamedQuery("TbConceptos.findByIdConcepto").setLong("idConcepto", tbComprobantePagoDetalle.getIdConcepto()).uniqueResult();
+            TbConceptos tbConcepto = (TbConceptos) s.getNamedQuery("TbConceptos.findByIdConcepto")
+        		.setParameter("idConcepto", tbComprobantePagoDetalle.getIdConcepto())
+        		.uniqueResult();
+            
             if (tbConcepto == null) {
                 throw new ExceptionFactElectronica("CONCEPTO N° " + tbComprobantePagoDetalle.getIdConcepto() + " NO ENCONTRADO");
             }
@@ -616,9 +621,15 @@ public class FacturacionElectronicaBusiness {
     private boolean esConceptoConCuentaContableDieciSeis(Session s, long idConcepto, int idMomentoAsientoContable) {
         boolean esConceptoConCuentaContableDieciSeis = Boolean.FALSE;
         String dieciSeis = "16";
-        List<TbAsientosInterface> listaAsientosInterface = s.createCriteria(TbAsientosInterface.class
-        )
-                .add(Expression.eq("tbConceptos.idConcepto", idConcepto)).list();
+        
+        String hql = """
+    		FROM TbAsientosInterface a 
+    		WHERE a.tbAsientosInterfacePK.idConcepto = :tbConceptos.idConcepto""";
+        
+        List<TbAsientosInterface> listaAsientosInterface = s.createQuery(hql, TbAsientosInterface.class)
+    		.setParameter("tbConceptos.idConcepto", idConcepto)
+    		.list();
+        
         if (listaAsientosInterface != null && listaAsientosInterface.size() > 0) {
             for (TbAsientosInterface temp : listaAsientosInterface) {
                 if (idMomentoAsientoContable == temp.getTbAsientosInterfacePK().getIdMomento()) {
@@ -637,20 +648,26 @@ public class FacturacionElectronicaBusiness {
         }
         return esConceptoConCuentaContableDieciSeis;
     }
-
+    
     public void registrarEmisionComprobantePago_CuentaCorriente(Session s, TbComprobantePago tbComprobantePago) throws RuntimeException {
         Date now = tbComprobantePago.getFechaEmision();
         Long numInscripcion = tbComprobantePago.getNumInscripcion();
         Integer idConceptoCTACTE = null;
         boolean isNotaCredito = Boolean.FALSE;
         if (numInscripcion != null) {
-            TbCuentaCorrienteDetalle corrienteDetalle_actual = (TbCuentaCorrienteDetalle) s.createQuery("from TbCuentaCorrienteDetalle as o where o.tbCuentaCorriente.numInscripcion=? order by o.idCorrTbCuentaCorrienteDetalle desc limit 1")
-                    .setLong(0, numInscripcion)
-                    .setMaxResults(1)
-                    .uniqueResult();
+        	
+        	String hql = """
+    			FROM TbCuentaCorrienteDetalle ccd WHERE ccd.tbCuentaCorriente.numInscripcion = ?1 ORDER BY ccd.fecha DESC, ccd.hora DESC""";
+        	
+            TbCuentaCorrienteDetalle corrienteDetalle_actual = (TbCuentaCorrienteDetalle) s.createQuery(hql)
+                .setParameter(0, numInscripcion)
+                .setMaxResults(1)
+                .uniqueResult();
+            
             if (corrienteDetalle_actual == null) {
                 throw new ExceptionComercial("Tabla TbCuentaCorrienteDetalle NO PRESENTA N° DE INSCRIPCIÓN: " + numInscripcion);
             }
+            
             if (tbComprobantePago.esFactura()) {
                 idConceptoCTACTE = Parametro.IdConceptoCTACTE_FACTURA_ELECTRONICA.getInt();
             } else if (tbComprobantePago.esNotaCredito()) {
@@ -661,6 +678,7 @@ public class FacturacionElectronicaBusiness {
             } else if (tbComprobantePago.esBoleta()) {
                 idConceptoCTACTE = Parametro.IdConceptoCTACTE_BV_ELECTRONICA.getInt();
             }
+            
             TbCuentaCorrienteDetalle ccd = new TbCuentaCorrienteDetalle();
             ccd.setFecha(now);
             ccd.setHora(now);
@@ -675,21 +693,23 @@ public class FacturacionElectronicaBusiness {
                 ccd.setMontoAbono(BigDecimal.ZERO);
             }
             ccd.setMontoSaldo(corrienteDetalle_actual.getMontoSaldo().add(ccd.getMontoCargo()).subtract(ccd.getMontoAbono()));
-            s.save(ccd);
+            s.persist(ccd);
         }
     }
 
     private void registroComportamientoComercialRegistrarComprobantePago(Session s, TbComprobantePago tbComprobantePago) {
         if (tbComprobantePago != null && tbComprobantePago.getNumInscripcion() != null) {
             TbSuministro tbSuministro = (TbSuministro) s.getNamedQuery("TbSuministro.findByNumInscripcion")
-                    .setLong("numInscripcion", tbComprobantePago.getNumInscripcion()).uniqueResult();
+                .setParameter("numInscripcion", tbComprobantePago.getNumInscripcion())
+                .uniqueResult();
+            
             TbComportamientoComercial comportamientoComercial = new TbComportamientoComercial();
             comportamientoComercial.setDescripcion("REGISTRO DE COMPROBANTE ELECTRÓNICO N° " + tbComprobantePago.getReccolSerie() + " - " + tbComprobantePago.getReccolCodigo() + ", POR EL USUARIO: " + servicioUsuario.getDniUsuario() + " - " + servicioUsuario.getUsuarioLogueado());
             comportamientoComercial.setFechaProceso(Calendar.getInstance().getTime());
             comportamientoComercial.setIdTipoAnexo(Parametro.IdAnexo_REGISTRAR_COMPROBANTE_PAGO_ELECTRONICO.getVal());
             comportamientoComercial.setNumAnexo(tbComprobantePago.getIdCorrComprobante().toString());
             comportamientoComercial.setTbSuministro(tbSuministro);
-            s.save(comportamientoComercial);
+            s.persist(comportamientoComercial);
         }
     }
 
@@ -714,8 +734,9 @@ public class FacturacionElectronicaBusiness {
             if (tO_RespuestaOseSunat != null) {
                 s = Sesion.getSesionComercial();
                 TbComprobantePago tbComprobantePago = (TbComprobantePago) s.getNamedQuery("TbComprobantePago.findByIdCorrComprobante")
-                        .setLong("idCorrComprobante", tO_RespuestaOseSunat.getId_corr_comprobante())
-                        .uniqueResult();
+                    .setParameter("idCorrComprobante", tO_RespuestaOseSunat.getId_corr_comprobante())
+                    .uniqueResult();
+                
                 if (tbComprobantePago == null) {
                     throw new Exception("COMPROBANTE ELECTRÓNICO NO ENCONTRADO");
                 }
@@ -736,11 +757,11 @@ public class FacturacionElectronicaBusiness {
                 tbRespuestaOseSunat.setEnlaceDelXml(tO_RespuestaOseSunat.getEnlace_del_xml());
                 tbRespuestaOseSunat.setEnlaceDelCdr(tO_RespuestaOseSunat.getEnlace_del_cdr());
                 tbRespuestaOseSunat.setIdCorrComprobante(tO_RespuestaOseSunat.getId_corr_comprobante());
-                s.save(tbRespuestaOseSunat);
+                s.persist(tbRespuestaOseSunat);
 
                 tbComprobantePago.setFlagArchivoGenerado(Boolean.TRUE);
                 tbComprobantePago.setFlagValidadoSunat(Boolean.TRUE);
-                s.update(tbComprobantePago);
+                s.merge(tbComprobantePago);
                 s.flush();
                 registroInsertado = Boolean.TRUE;
             }
@@ -778,8 +799,9 @@ public class FacturacionElectronicaBusiness {
         try {
             if (tO_RespuestaOseSunat != null) {
                 TbComprobantePago tbComprobantePago = (TbComprobantePago) s.getNamedQuery("TbComprobantePago.findByIdCorrComprobante")
-                        .setLong("idCorrComprobante", tO_RespuestaOseSunat.getId_corr_comprobante())
-                        .uniqueResult();
+                    .setParameter("idCorrComprobante", tO_RespuestaOseSunat.getId_corr_comprobante())
+                    .uniqueResult();
+                
                 if (tbComprobantePago == null) {
                     throw new Exception("COMPROBANTE ELECTRÓNICO NO ENCONTRADO");
                 }
@@ -800,11 +822,11 @@ public class FacturacionElectronicaBusiness {
                 tbRespuestaOseSunat.setEnlaceDelXml(tO_RespuestaOseSunat.getEnlace_del_xml());
                 tbRespuestaOseSunat.setEnlaceDelCdr(tO_RespuestaOseSunat.getEnlace_del_cdr());
                 tbRespuestaOseSunat.setIdCorrComprobante(tO_RespuestaOseSunat.getId_corr_comprobante());
-                s.save(tbRespuestaOseSunat);
+                s.persist(tbRespuestaOseSunat);
 
                 tbComprobantePago.setFlagArchivoGenerado(Boolean.TRUE);
                 tbComprobantePago.setFlagValidadoSunat(Boolean.TRUE);
-                s.update(tbComprobantePago);
+                s.merge(tbComprobantePago);
                 s.flush();
                 registroInsertado = Boolean.TRUE;
             }
@@ -818,14 +840,23 @@ public class FacturacionElectronicaBusiness {
     private void registrarSeguimientoSolicitudFacturaElectronica(Session s, TbComprobantePago tbComprobante) {
         if (tbComprobante.getNumSolicitud() != null) {
             TbSolicitudServicio tbSolicitudServicio = (TbSolicitudServicio) s.getNamedQuery("TbSolicitudServicio.findByNumSolicitud")
-                    .setLong("numSolicitud", tbComprobante.getNumSolicitud())
-                    .uniqueResult();
+                .setParameter("numSolicitud", tbComprobante.getNumSolicitud())
+                .uniqueResult();
+            
             if (tbSolicitudServicio == null) {
                 throw new ExceptionFactElectronica("SOLICITUD DE SERVICIO N° " + tbComprobante.getNumSolicitud() + " NO ENCONTRADA.");
             }
             String numeroFactura = tbComprobante.getReccolSerie() + "-" + tbComprobante.getReccolCodigo();
             TbSeguimientoSolicitudServicio tbSeguimientoSolicitud, tbSeguimientoSolicitudUltimo;
-            Query q = s.createQuery("from TbSeguimientoSolicitudServicio as o where o.tbSolicitudServicio.numSolicitud=?  order by o.numSeguimiento desc").setLong(0, tbSolicitudServicio.getNumSolicitud());
+            
+            String hql = """
+				FROM TbSeguimientoSolicitudServicio tss
+				WHERE tss.tbSolicitudServicio.numSolicitud = ?
+				ORDER BY tss.numSeguimiento DESC""";
+            
+            Query q = s.createQuery(hql)
+        		.setParameter(0, tbSolicitudServicio.getNumSolicitud());
+            
             tbSeguimientoSolicitudUltimo = (TbSeguimientoSolicitudServicio) q.list().get(0);
             tbSeguimientoSolicitud = new TbSeguimientoSolicitudServicio();
             tbSeguimientoSolicitud.setFechaSeguimiento(tbComprobante.getFechaEmision());
@@ -836,10 +867,10 @@ public class FacturacionElectronicaBusiness {
             tbSeguimientoSolicitud.setIdAreaSiguienteT(Parametro.IdArea_RECAUDACION.getVal());
             tbSeguimientoSolicitud.setIdUsuario(tbComprobante.getIdUsuarioGeneracion());
             tbSeguimientoSolicitud.setTbSolicitudServicio(tbSolicitudServicio);
-            s.save(tbSeguimientoSolicitud);
+            s.persist(tbSeguimientoSolicitud);
             tbSolicitudServicio.setNumSeguimientoUlt(tbSeguimientoSolicitud.getNumSeguimiento());
             tbSolicitudServicio.setFechaSeguimientoUlt(tbSeguimientoSolicitud.getFechaSeguimiento());
-            s.update(tbSolicitudServicio);
+            s.merge(tbSolicitudServicio);
             s.flush();
         }
     }
@@ -852,17 +883,18 @@ public class FacturacionElectronicaBusiness {
                     TbComprobantePago tbComprobantePagoAfectado= tbComprobantePago.getTbComprobantePago();
                     if(tbComprobantePagoAfectado != null && tbComprobantePagoAfectado.isFlagEsPagoCredito()) {
                         tbComprobantePago.setFlagEsPagoCredito(Boolean.TRUE);
-                        s.update(tbComprobantePago);
+                        s.merge(tbComprobantePago);
                         TbCuotaPagoCredito tbCuotaPagoCredito = (TbCuotaPagoCredito)s.getNamedQuery("TbCuotaPagoCredito.findByIdCorrComprobante")
-                                .setLong("idCorrComprobante", tbComprobantePagoAfectado.getIdCorrComprobante())
-                                .uniqueResult();
-                        if(tbCuotaPagoCredito != null) {
+                    		.setParameter("idCorrComprobante", tbComprobantePagoAfectado.getIdCorrComprobante())
+                            .uniqueResult();
+                        
+                        if (tbCuotaPagoCredito != null) {
                             TbCuotaPagoCredito tbCuotaPagoCreditoParaNC = new TbCuotaPagoCredito();
                             tbCuotaPagoCreditoParaNC.setNumCuota(tbCuotaPagoCredito.getNumCuota());
                             tbCuotaPagoCreditoParaNC.setFechaCuota(tbComprobantePago.getFechaVencimiento());
                             tbCuotaPagoCreditoParaNC.setMontoCuota(tbCuotaPagoCredito.getMontoCuota());
                             tbCuotaPagoCreditoParaNC.setTbComprobantePago(tbComprobantePago);
-                            s.save(tbCuotaPagoCreditoParaNC);
+                            s.persist(tbCuotaPagoCreditoParaNC);
                         }
                     }
                     break;

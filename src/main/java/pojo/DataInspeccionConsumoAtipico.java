@@ -10,54 +10,56 @@ package pojo;
  * @author LuisGabriel
  */
 public class DataInspeccionConsumoAtipico {
- 
-    private Long numInscripcion;
-    private Integer idPeriodoAnio;
-    private Integer idPeriodoMes;
-    private DataInspeccionInternaConsumoAtipico dataInspeccionInternaConsumoAtipico;
-    private DataInspeccionExternaConsumoAtipico dataInspeccionExternaConsumoAtipico;
 
-    public DataInspeccionConsumoAtipico() {
-    }
+	private Long numInscripcion;
+	private Integer idPeriodoAnio;
+	private Integer idPeriodoMes;
+	private DataInspeccionInternaConsumoAtipico dataInspeccionInternaConsumoAtipico;
+	private DataInspeccionExternaConsumoAtipico dataInspeccionExternaConsumoAtipico;
 
-    public Long getNumInscripcion() {
-        return numInscripcion;
-    }
+	public DataInspeccionConsumoAtipico() {
+	}
 
-    public void setNumInscripcion(Long numInscripcion) {
-        this.numInscripcion = numInscripcion;
-    }
+	public Long getNumInscripcion() {
+		return numInscripcion;
+	}
 
-    public Integer getIdPeriodoAnio() {
-        return idPeriodoAnio;
-    }
+	public void setNumInscripcion(Long numInscripcion) {
+		this.numInscripcion = numInscripcion;
+	}
 
-    public void setIdPeriodoAnio(Integer idPeriodoAnio) {
-        this.idPeriodoAnio = idPeriodoAnio;
-    }
+	public Integer getIdPeriodoAnio() {
+		return idPeriodoAnio;
+	}
 
-    public Integer getIdPeriodoMes() {
-        return idPeriodoMes;
-    }
+	public void setIdPeriodoAnio(Integer idPeriodoAnio) {
+		this.idPeriodoAnio = idPeriodoAnio;
+	}
 
-    public void setIdPeriodoMes(Integer idPeriodoMes) {
-        this.idPeriodoMes = idPeriodoMes;
-    }
+	public Integer getIdPeriodoMes() {
+		return idPeriodoMes;
+	}
 
-    public DataInspeccionInternaConsumoAtipico getDataInspeccionInternaConsumoAtipico() {
-        return dataInspeccionInternaConsumoAtipico;
-    }
+	public void setIdPeriodoMes(Integer idPeriodoMes) {
+		this.idPeriodoMes = idPeriodoMes;
+	}
 
-    public void setDataInspeccionInternaConsumoAtipico(DataInspeccionInternaConsumoAtipico dataInspeccionInternaConsumoAtipico) {
-        this.dataInspeccionInternaConsumoAtipico = dataInspeccionInternaConsumoAtipico;
-    }
+	public DataInspeccionInternaConsumoAtipico getDataInspeccionInternaConsumoAtipico() {
+		return dataInspeccionInternaConsumoAtipico;
+	}
 
-    public DataInspeccionExternaConsumoAtipico getDataInspeccionExternaConsumoAtipico() {
-        return dataInspeccionExternaConsumoAtipico;
-    }
+	public void setDataInspeccionInternaConsumoAtipico(
+			DataInspeccionInternaConsumoAtipico dataInspeccionInternaConsumoAtipico) {
+		this.dataInspeccionInternaConsumoAtipico = dataInspeccionInternaConsumoAtipico;
+	}
 
-    public void setDataInspeccionExternaConsumoAtipico(DataInspeccionExternaConsumoAtipico dataInspeccionExternaConsumoAtipico) {
-        this.dataInspeccionExternaConsumoAtipico = dataInspeccionExternaConsumoAtipico;
-    }
-    
+	public DataInspeccionExternaConsumoAtipico getDataInspeccionExternaConsumoAtipico() {
+		return dataInspeccionExternaConsumoAtipico;
+	}
+
+	public void setDataInspeccionExternaConsumoAtipico(
+			DataInspeccionExternaConsumoAtipico dataInspeccionExternaConsumoAtipico) {
+		this.dataInspeccionExternaConsumoAtipico = dataInspeccionExternaConsumoAtipico;
+	}
+
 }

@@ -11,27 +11,27 @@ import java.math.BigInteger;
  *
  * @author test
  */
-public class FactibilidadCroquis implements Serializable{
-    
-    private BigInteger num_factibilidad;
-    private String imagen_croquis;
+public class FactibilidadCroquis implements Serializable {
 
-    public FactibilidadCroquis() {
-    }
+	private BigInteger num_factibilidad;
+	private String imagen_croquis;
 
-    public String getImagen_croquis() {
-        return imagen_croquis;
-    }
+	public FactibilidadCroquis() {
+	}
 
-    public void setImagen_croquis(String imagen_croquis) {
-        this.imagen_croquis = imagen_croquis;
-    }
+	public String getImagen_croquis() {
+		return imagen_croquis;
+	}
 
-    public BigInteger getNum_factibilidad() {
-        return num_factibilidad;
-    }
+	public void setImagen_croquis(String imagen_croquis) {
+		this.imagen_croquis = imagen_croquis;
+	}
 
-    public void setNum_factibilidad(BigInteger num_factibilidad) {
-        this.num_factibilidad = num_factibilidad;
-    }
+	public BigInteger getNum_factibilidad() {
+		return num_factibilidad;
+	}
+
+	public void setNum_factibilidad(BigInteger num_factibilidad) {
+		this.num_factibilidad = num_factibilidad;
+	}
 }

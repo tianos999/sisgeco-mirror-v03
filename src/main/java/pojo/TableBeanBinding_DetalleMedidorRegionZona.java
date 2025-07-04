@@ -11,203 +11,207 @@ import java.io.Serializable;
  *
  * @author vanessa
  */
-public class TableBeanBinding_DetalleMedidorRegionZona implements Serializable{
+public class TableBeanBinding_DetalleMedidorRegionZona implements Serializable {
 
-    public TableBeanBinding_DetalleMedidorRegionZona(){
-        
-    }
-    public TableBeanBinding_DetalleMedidorRegionZona(String medidor, String modelo, String marca, String serie, String lote, String fechafab, String diametro, String lugarfab, String tipoTransmision, String tipoEsfera, String sentidoFlujo, String tipoLectura, String perCarga, String tipo, String subTipo, String clase, String capacidad, String procedencia, String estado) {
-        this.medidor = medidor;
-        this.modelo = modelo;
-        this.marca = marca;
-        this.serie = serie;
-        this.lote = lote;
-        this.fechafab = fechafab;
-        this.diametro = diametro;
-        this.lugarfab = lugarfab;
-        this.tipoTransmision = tipoTransmision;
-        this.tipoEsfera = tipoEsfera;
-        this.sentidoFlujo = sentidoFlujo;
-        this.tipoLectura = tipoLectura;
-        this.perCarga = perCarga;
-        this.tipo = tipo;
-        this.subTipo = subTipo;
-        this.clase = clase;
-        this.capacidad = capacidad;
-        this.procedencia = procedencia;
-        this.estado = estado;
-    }
+	public TableBeanBinding_DetalleMedidorRegionZona() {
 
-    public String getCapacidad() {
-        return capacidad;
-    }
+	}
 
-    public void setCapacidad(String capacidad) {
-        this.capacidad = capacidad;
-    }
+	public TableBeanBinding_DetalleMedidorRegionZona(String medidor, String modelo, String marca, String serie,
+			String lote, String fechafab, String diametro, String lugarfab, String tipoTransmision, String tipoEsfera,
+			String sentidoFlujo, String tipoLectura, String perCarga, String tipo, String subTipo, String clase,
+			String capacidad, String procedencia, String estado) {
+		this.medidor = medidor;
+		this.modelo = modelo;
+		this.marca = marca;
+		this.serie = serie;
+		this.lote = lote;
+		this.fechafab = fechafab;
+		this.diametro = diametro;
+		this.lugarfab = lugarfab;
+		this.tipoTransmision = tipoTransmision;
+		this.tipoEsfera = tipoEsfera;
+		this.sentidoFlujo = sentidoFlujo;
+		this.tipoLectura = tipoLectura;
+		this.perCarga = perCarga;
+		this.tipo = tipo;
+		this.subTipo = subTipo;
+		this.clase = clase;
+		this.capacidad = capacidad;
+		this.procedencia = procedencia;
+		this.estado = estado;
+	}
 
-    public String getClase() {
-        return clase;
-    }
+	public String getCapacidad() {
+		return capacidad;
+	}
 
-    public void setClase(String clase) {
-        this.clase = clase;
-    }
+	public void setCapacidad(String capacidad) {
+		this.capacidad = capacidad;
+	}
 
-    public String getDiametro() {
-        return diametro;
-    }
+	public String getClase() {
+		return clase;
+	}
 
-    public void setDiametro(String diametro) {
-        this.diametro = diametro;
-    }
+	public void setClase(String clase) {
+		this.clase = clase;
+	}
 
-    public String getEstado() {
-        return estado;
-    }
+	public String getDiametro() {
+		return diametro;
+	}
 
-    public void setEstado(String estado) {
-        this.estado = estado;
-    }
+	public void setDiametro(String diametro) {
+		this.diametro = diametro;
+	}
 
-    public String getFechafab() {
-        return fechafab;
-    }
+	public String getEstado() {
+		return estado;
+	}
 
-    public void setFechafab(String fechafab) {
-        this.fechafab = fechafab;
-    }
+	public void setEstado(String estado) {
+		this.estado = estado;
+	}
 
-    public String getLote() {
-        return lote;
-    }
+	public String getFechafab() {
+		return fechafab;
+	}
 
-    public void setLote(String lote) {
-        this.lote = lote;
-    }
+	public void setFechafab(String fechafab) {
+		this.fechafab = fechafab;
+	}
 
-    public String getLugarfab() {
-        return lugarfab;
-    }
+	public String getLote() {
+		return lote;
+	}
 
-    public void setLugarfab(String lugarfab) {
-        this.lugarfab = lugarfab;
-    }
+	public void setLote(String lote) {
+		this.lote = lote;
+	}
 
-    public String getMarca() {
-        return marca;
-    }
+	public String getLugarfab() {
+		return lugarfab;
+	}
 
-    public void setMarca(String marca) {
-        this.marca = marca;
-    }
+	public void setLugarfab(String lugarfab) {
+		this.lugarfab = lugarfab;
+	}
 
-    public String getMedidor() {
-        return medidor;
-    }
+	public String getMarca() {
+		return marca;
+	}
 
-    public void setMedidor(String medidor) {
-        this.medidor = medidor;
-    }
+	public void setMarca(String marca) {
+		this.marca = marca;
+	}
 
-    public String getModelo() {
-        return modelo;
-    }
+	public String getMedidor() {
+		return medidor;
+	}
 
-    public void setModelo(String modelo) {
-        this.modelo = modelo;
-    }
+	public void setMedidor(String medidor) {
+		this.medidor = medidor;
+	}
 
-    public String getPerCarga() {
-        return perCarga;
-    }
+	public String getModelo() {
+		return modelo;
+	}
 
-    public void setPerCarga(String perCarga) {
-        this.perCarga = perCarga;
-    }
+	public void setModelo(String modelo) {
+		this.modelo = modelo;
+	}
 
-    public String getProcedencia() {
-        return procedencia;
-    }
+	public String getPerCarga() {
+		return perCarga;
+	}
 
-    public void setProcedencia(String procedencia) {
-        this.procedencia = procedencia;
-    }
+	public void setPerCarga(String perCarga) {
+		this.perCarga = perCarga;
+	}
 
-    public String getSentidoFlujo() {
-        return sentidoFlujo;
-    }
+	public String getProcedencia() {
+		return procedencia;
+	}
 
-    public void setSentidoFlujo(String sentidoFlujo) {
-        this.sentidoFlujo = sentidoFlujo;
-    }
+	public void setProcedencia(String procedencia) {
+		this.procedencia = procedencia;
+	}
 
-    public String getSerie() {
-        return serie;
-    }
+	public String getSentidoFlujo() {
+		return sentidoFlujo;
+	}
 
-    public void setSerie(String serie) {
-        this.serie = serie;
-    }
+	public void setSentidoFlujo(String sentidoFlujo) {
+		this.sentidoFlujo = sentidoFlujo;
+	}
 
-    public String getSubTipo() {
-        return subTipo;
-    }
+	public String getSerie() {
+		return serie;
+	}
 
-    public void setSubTipo(String subTipo) {
-        this.subTipo = subTipo;
-    }
+	public void setSerie(String serie) {
+		this.serie = serie;
+	}
 
-    public String getTipo() {
-        return tipo;
-    }
+	public String getSubTipo() {
+		return subTipo;
+	}
 
-    public void setTipo(String tipo) {
-        this.tipo = tipo;
-    }
+	public void setSubTipo(String subTipo) {
+		this.subTipo = subTipo;
+	}
 
-    public String getTipoEsfera() {
-        return tipoEsfera;
-    }
+	public String getTipo() {
+		return tipo;
+	}
 
-    public void setTipoEsfera(String tipoEsfera) {
-        this.tipoEsfera = tipoEsfera;
-    }
+	public void setTipo(String tipo) {
+		this.tipo = tipo;
+	}
 
-    public String getTipoLectura() {
-        return tipoLectura;
-    }
+	public String getTipoEsfera() {
+		return tipoEsfera;
+	}
 
-    public void setTipoLectura(String tipoLectura) {
-        this.tipoLectura = tipoLectura;
-    }
+	public void setTipoEsfera(String tipoEsfera) {
+		this.tipoEsfera = tipoEsfera;
+	}
 
-    public String getTipoTransmision() {
-        return tipoTransmision;
-    }
+	public String getTipoLectura() {
+		return tipoLectura;
+	}
 
-    public void setTipoTransmision(String tipoTransmision) {
-        this.tipoTransmision = tipoTransmision;
-    }
-    
-    private String medidor;
-    private String modelo;
-    private String marca;
-    private String serie;
-    private String lote;
-    private String fechafab;
-    private String diametro;
-    private String lugarfab;
-    private String tipoTransmision;
-    private String tipoEsfera;
-    private String sentidoFlujo;
-    private String tipoLectura;
-    private String perCarga;
-    private String tipo;
-    private String subTipo;
-    private String clase;
-    private String capacidad;
-    private String procedencia;
-    private String estado;
- 
+	public void setTipoLectura(String tipoLectura) {
+		this.tipoLectura = tipoLectura;
+	}
+
+	public String getTipoTransmision() {
+		return tipoTransmision;
+	}
+
+	public void setTipoTransmision(String tipoTransmision) {
+		this.tipoTransmision = tipoTransmision;
+	}
+
+	private String medidor;
+	private String modelo;
+	private String marca;
+	private String serie;
+	private String lote;
+	private String fechafab;
+	private String diametro;
+	private String lugarfab;
+	private String tipoTransmision;
+	private String tipoEsfera;
+	private String sentidoFlujo;
+	private String tipoLectura;
+	private String perCarga;
+	private String tipo;
+	private String subTipo;
+	private String clase;
+	private String capacidad;
+	private String procedencia;
+	private String estado;
+
 }

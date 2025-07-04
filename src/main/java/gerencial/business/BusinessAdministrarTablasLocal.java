@@ -18,7 +18,7 @@ import to.TO_MetasZonales;
  *
  * @author test
  */
-public interface  BusinessAdministrarTablasLocal {     
+public interface  BusinessAdministrarTablasLocal {
     
     public TbZonalJefe registrarTbZonalJefe(TbZonalJefe tbZonalJefe) throws Exception;
     
@@ -26,7 +26,7 @@ public interface  BusinessAdministrarTablasLocal {
     
     public void eliminarTbZonalJefe(TbZonalJefe tbZonalJefe)throws Exception;
     
-    public void eliminarTbZonalCoordinadorComercial(TbZonalCoordinadorComercial tbZonalCoordinadorComercial)throws Exception;        
+    public void eliminarTbZonalCoordinadorComercial(TbZonalCoordinadorComercial tbZonalCoordinadorComercial)throws Exception;
     
     public TbZonalJefe buscarTbZonalJefe(Long idCorrTbZonalJefe) throws Exception;
     

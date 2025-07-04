@@ -6,11 +6,11 @@ package helper;
  */
 import java.io.Serializable;
 import org.apache.commons.fileupload.FileItem;
-import org.springframework.web.multipart.commons.CommonsMultipartFile;
+import org.springframework.web.multipart.MultipartFile;
 
 public class SubirFicheroPadronLecturasMasivo implements Serializable {
 
-    private CommonsMultipartFile archivoSubirFicheroPadron;
+    private MultipartFile archivoSubirFicheroPadron;
     //propiedades para uso del servicio
     private String dniUsuario;
     private boolean subidaExitosa;
@@ -21,7 +21,9 @@ public class SubirFicheroPadronLecturasMasivo implements Serializable {
 
     public SubirFicheroPadronLecturasMasivo() {}
 
-    public SubirFicheroPadronLecturasMasivo(CommonsMultipartFile archivoSubirFicheroPadron, String dniUsuario, boolean subidaExitosa, String nombreSubida, String directorioDestino, String mensajeGuardado, FileItem fileItem) {
+    public SubirFicheroPadronLecturasMasivo(MultipartFile archivoSubirFicheroPadron, String dniUsuario, 
+		boolean subidaExitosa, String nombreSubida, String directorioDestino, String mensajeGuardado, FileItem fileItem) {
+    	
         this.archivoSubirFicheroPadron = archivoSubirFicheroPadron;
         this.dniUsuario = dniUsuario;
         this.subidaExitosa = subidaExitosa;
@@ -31,19 +33,16 @@ public class SubirFicheroPadronLecturasMasivo implements Serializable {
         this.fileItem = fileItem;
     }
     
-    public void setArchivoSubirFicheroPadron(CommonsMultipartFile archivoSubirFicheroPadron) {
+    public void setArchivoSubirFicheroPadron(MultipartFile archivoSubirFicheroPadron) {
         
         String nuevonombre = archivoSubirFicheroPadron.getOriginalFilename();
-//        if (nuevonombre.indexOf('.') == -1) {
-//            nuevonombre = nuevonombre + ".txt";
-//        }
-//        nuevonombre = nuevonombre.substring(0, nuevonombre.lastIndexOf('.')).replace(" ", "_") + String.valueOf(new java.util.Random().nextDouble())
-//                + nuevonombre.substring(nuevonombre.lastIndexOf('.'));
-        this.fileItem = archivoSubirFicheroPadron.getFileItem();
+        
+        // TO DO JAFETH
+        //this.fileItem = archivoSubirFicheroPadron.getFileItem();
         setNombreSubida(nuevonombre);
     }
 
-    public CommonsMultipartFile getArchivoSubirFicheroPadron() {
+    public MultipartFile getArchivoSubirFicheroPadron() {
         return archivoSubirFicheroPadron;
     }
     

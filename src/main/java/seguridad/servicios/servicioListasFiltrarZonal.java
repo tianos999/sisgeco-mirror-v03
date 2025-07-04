@@ -1,7 +1,3 @@
-/*
- * To change this template, choose Tools | Templates
- * and open the template in the editor.
- */
 package seguridad.servicios;
 
 import comercial.entity.TbDistrito;
@@ -9,13 +5,15 @@ import comercial.entity.TbProvincia;
 import java.util.ArrayList;
 import java.util.List;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
 import servicio.ServicioListas;
 
-//myServicioFiltrarListas
+@Service
 public class servicioListasFiltrarZonal {
 
     @Autowired
     private ServicioUsuario servicioUsuario;
+
     private ServicioListas sl;
 
     public servicioListasFiltrarZonal() {
@@ -58,16 +56,7 @@ public class servicioListasFiltrarZonal {
                 }
             }
             tempDistrito.removeAll(tempDistritoRemover);
-
             tempDistritoRemover.clear();
-//
-//            for (TbDistrito tbDistrito : tempDistrito) {
-//                if (tbDistrito.getTbDistritoPK().getIdDistrito() == 0) {
-//                    tempDistritoRemover.add(tbDistrito);
-//                }
-//            }
-//            tempDistrito.removeAll(tempDistritoRemover);
-
         }
 
 
@@ -75,8 +64,8 @@ public class servicioListasFiltrarZonal {
     }
 
     public List<TbProvincia> filtrarListadoProvincias(int provincia) throws Exception {
-        List<TbProvincia> tempProvincia = new ArrayList(1);
-        List<TbProvincia> tempProvinciaRemover = new ArrayList(1);
+        List<TbProvincia> tempProvincia = new ArrayList<>(1);
+        List<TbProvincia> tempProvinciaRemover = new ArrayList<>(1);
         tempProvincia.addAll(sl.getListadoProvincias());
         if (provincia != 0) {
             for (TbProvincia tp : tempProvincia) {
@@ -98,7 +87,7 @@ public class servicioListasFiltrarZonal {
     }
 
     public List<TbProvincia> obtenerTodosProvincias(int provincia) throws Exception {
-        List<TbProvincia> tempProvincia = new ArrayList(1);
+        List<TbProvincia> tempProvincia = new ArrayList<>(1);
         if (provincia != 0) {
             tempProvincia.addAll(this.filtrarListadoProvincias(provincia));
         } else {

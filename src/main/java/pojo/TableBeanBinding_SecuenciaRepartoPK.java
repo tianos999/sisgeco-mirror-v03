@@ -5,34 +5,35 @@
 package pojo;
 
 import java.io.Serializable;
-import javax.persistence.Embeddable;
+
+import jakarta.persistence.Embeddable;
 
 /**
  *
  * @author jacostap
  */
 @Embeddable
-public class TableBeanBinding_SecuenciaRepartoPK implements Serializable{
-    private Integer numSecReparto;
-    private long numInscripcion;
+public class TableBeanBinding_SecuenciaRepartoPK implements Serializable {
+	private Integer numSecReparto;
+	private long numInscripcion;
 
-    public TableBeanBinding_SecuenciaRepartoPK() {
-    }
+	public TableBeanBinding_SecuenciaRepartoPK() {
+	}
 
-    public Integer getNumSecReparto() {
-        return numSecReparto;
-    }
+	public Integer getNumSecReparto() {
+		return numSecReparto;
+	}
 
-    public void setNumSecReparto(Integer numSecReparto) {
-        this.numSecReparto = numSecReparto;
-    }
+	public void setNumSecReparto(Integer numSecReparto) {
+		this.numSecReparto = numSecReparto;
+	}
 
-    public long getNumInscripcion() {
-        return numInscripcion;
-    }
+	public long getNumInscripcion() {
+		return numInscripcion;
+	}
 
-    public void setNumInscripcion(long numInscripcion) {
-        this.numInscripcion = numInscripcion;
-    }
-    
+	public void setNumInscripcion(long numInscripcion) {
+		this.numInscripcion = numInscripcion;
+	}
+
 }

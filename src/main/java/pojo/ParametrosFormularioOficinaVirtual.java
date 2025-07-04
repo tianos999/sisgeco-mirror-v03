@@ -11,42 +11,43 @@ import java.io.Serializable;
  *
  * @author Pk
  */
-public class ParametrosFormularioOficinaVirtual implements Serializable{
-    
-    private int maximoTamanoArchivoSubirMB;
-    private Double costoFactibilidadAgua;
-    private Double costoFactibilidadDesague;
+public class ParametrosFormularioOficinaVirtual implements Serializable {
 
-    public ParametrosFormularioOficinaVirtual() {
-    }
+	private int maximoTamanoArchivoSubirMB;
+	private Double costoFactibilidadAgua;
+	private Double costoFactibilidadDesague;
 
-    public ParametrosFormularioOficinaVirtual(int maximoTamanoArchivoSubirMB, Double costoFactibilidadAgua, Double costoFactibilidadDesague) {
-        this.maximoTamanoArchivoSubirMB = maximoTamanoArchivoSubirMB;
-        this.costoFactibilidadAgua = costoFactibilidadAgua;
-        this.costoFactibilidadDesague = costoFactibilidadDesague;
-    }
-    
-    public int getMaximoTamanoArchivoSubirMB() {
-        return maximoTamanoArchivoSubirMB;
-    }
+	public ParametrosFormularioOficinaVirtual() {
+	}
 
-    public void setMaximoTamanoArchivoSubirMB(int maximoTamanoArchivoSubirMB) {
-        this.maximoTamanoArchivoSubirMB = maximoTamanoArchivoSubirMB;
-    }
+	public ParametrosFormularioOficinaVirtual(int maximoTamanoArchivoSubirMB, Double costoFactibilidadAgua,
+			Double costoFactibilidadDesague) {
+		this.maximoTamanoArchivoSubirMB = maximoTamanoArchivoSubirMB;
+		this.costoFactibilidadAgua = costoFactibilidadAgua;
+		this.costoFactibilidadDesague = costoFactibilidadDesague;
+	}
 
-    public Double getCostoFactibilidadAgua() {
-        return costoFactibilidadAgua;
-    }
+	public int getMaximoTamanoArchivoSubirMB() {
+		return maximoTamanoArchivoSubirMB;
+	}
 
-    public void setCostoFactibilidadAgua(Double costoFactibilidadAgua) {
-        this.costoFactibilidadAgua = costoFactibilidadAgua;
-    }
+	public void setMaximoTamanoArchivoSubirMB(int maximoTamanoArchivoSubirMB) {
+		this.maximoTamanoArchivoSubirMB = maximoTamanoArchivoSubirMB;
+	}
 
-    public Double getCostoFactibilidadDesague() {
-        return costoFactibilidadDesague;
-    }
+	public Double getCostoFactibilidadAgua() {
+		return costoFactibilidadAgua;
+	}
 
-    public void setCostoFactibilidadDesague(Double costoFactibilidadDesague) {
-        this.costoFactibilidadDesague = costoFactibilidadDesague;
-    }            
+	public void setCostoFactibilidadAgua(Double costoFactibilidadAgua) {
+		this.costoFactibilidadAgua = costoFactibilidadAgua;
+	}
+
+	public Double getCostoFactibilidadDesague() {
+		return costoFactibilidadDesague;
+	}
+
+	public void setCostoFactibilidadDesague(Double costoFactibilidadDesague) {
+		this.costoFactibilidadDesague = costoFactibilidadDesague;
+	}
 }

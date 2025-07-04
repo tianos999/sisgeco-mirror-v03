@@ -7,148 +7,146 @@ package pojo;
 
 import java.io.Serializable;
 import java.util.Date;
-import javax.persistence.Entity;
-import javax.persistence.EntityResult;
-import javax.persistence.FieldResult;
-import javax.persistence.Id;
-import javax.persistence.NamedNativeQuery;
-import javax.persistence.SqlResultSetMapping;
-import javax.persistence.Temporal;
-import javax.persistence.TemporalType;
+
+import jakarta.persistence.Entity;
+import jakarta.persistence.EntityResult;
+import jakarta.persistence.FieldResult;
+import jakarta.persistence.Id;
+import jakarta.persistence.NamedNativeQuery;
+import jakarta.persistence.SqlResultSetMapping;
+import jakarta.persistence.Temporal;
+import jakarta.persistence.TemporalType;
+
 /**
  *
  * @author pablojesus
  */
 @Entity
-@NamedNativeQuery(name = "TableBeanBinding_SuministroTitular.getSuministroTitular",
-        query = "select * from sp_ca_getsuministrotitular (?);",
-        resultSetMapping = "mappingSuministroTitular")
+@NamedNativeQuery(name = "TableBeanBinding_SuministroTitular.getSuministroTitular", query = "select * from sp_ca_getsuministrotitular (?);", resultSetMapping = "mappingSuministroTitular")
 @SqlResultSetMapping(name = "mappingSuministroTitular", entities = {
-	    @EntityResult(entityClass = TableBeanBinding_SuministroTitular.class, fields = {
-	        @FieldResult(name = "id", column = "id_corr_detalle_suministro_usuario"),
-                @FieldResult(name = "numInscripcion", column = "num_inscripcion"),
-                @FieldResult(name = "idTipoDocumentoT", column = "id_tipo_documento_t"),
-                @FieldResult(name = "idCliente", column = "id_cliente"),
-                @FieldResult(name = "idProvincia", column = "id_provincia"),
-                @FieldResult(name = "idDistrito", column = "id_distrito"),
-                @FieldResult(name = "idTipoResponsableT", column = "id_tipo_responsable_t"),
-                @FieldResult(name = "habilitado", column = "habilitado"),
-                @FieldResult(name = "fechaAlta", column = "fecha_alta"),
-	        @FieldResult(name = "fechaBaja", column = "fecha_baja")
-            }) })
-public class TableBeanBinding_SuministroTitular implements Serializable{
-    @Id
-    private Long id;
-    private Long numInscripcion;
-    private String idTipoDocumentoT;
-    private String idCliente;
-    private Integer idProvincia;
-    private Integer idDistrito;
-    private String idTipoResponsableT;
-    private boolean habilitado;    
-    @Temporal(TemporalType.TIMESTAMP)
-    private Date fechaAlta; 
-    @Temporal(TemporalType.TIMESTAMP)
-    private Date fechaBaja; 
-    
-    public TableBeanBinding_SuministroTitular(){
-        
-    }
+		@EntityResult(entityClass = TableBeanBinding_SuministroTitular.class, fields = {
+				@FieldResult(name = "id", column = "id_corr_detalle_suministro_usuario"),
+				@FieldResult(name = "numInscripcion", column = "num_inscripcion"),
+				@FieldResult(name = "idTipoDocumentoT", column = "id_tipo_documento_t"),
+				@FieldResult(name = "idCliente", column = "id_cliente"),
+				@FieldResult(name = "idProvincia", column = "id_provincia"),
+				@FieldResult(name = "idDistrito", column = "id_distrito"),
+				@FieldResult(name = "idTipoResponsableT", column = "id_tipo_responsable_t"),
+				@FieldResult(name = "habilitado", column = "habilitado"),
+				@FieldResult(name = "fechaAlta", column = "fecha_alta"),
+				@FieldResult(name = "fechaBaja", column = "fecha_baja") }) })
+public class TableBeanBinding_SuministroTitular implements Serializable {
+	@Id
+	private Long id;
+	private Long numInscripcion;
+	private String idTipoDocumentoT;
+	private String idCliente;
+	private Integer idProvincia;
+	private Integer idDistrito;
+	private String idTipoResponsableT;
+	private boolean habilitado;
+	@Temporal(TemporalType.TIMESTAMP)
+	private Date fechaAlta;
+	@Temporal(TemporalType.TIMESTAMP)
+	private Date fechaBaja;
 
-    public TableBeanBinding_SuministroTitular(Long id, Long numInscripcion, String idTipoDocumentoT, String idCliente, Integer idProvincia, Integer idDistrito, String idTipoResponsableT, boolean habilitado, Date fechaAlta, Date fechaBaja) {
-        this.id = id;
-        this.numInscripcion = numInscripcion;
-        this.idTipoDocumentoT = idTipoDocumentoT;
-        this.idCliente = idCliente;
-        this.idProvincia = idProvincia;
-        this.idDistrito = idDistrito;
-        this.idTipoResponsableT = idTipoResponsableT;
-        this.habilitado = habilitado;
-        this.fechaAlta = fechaAlta;
-        this.fechaBaja = fechaBaja;
-    }
+	public TableBeanBinding_SuministroTitular() {
 
-    public Date getFechaAlta() {
-        return fechaAlta;
-    }
+	}
 
-    public void setFechaAlta(Date fechaAlta) {
-        this.fechaAlta = fechaAlta;
-    }
+	public TableBeanBinding_SuministroTitular(Long id, Long numInscripcion, String idTipoDocumentoT, String idCliente,
+			Integer idProvincia, Integer idDistrito, String idTipoResponsableT, boolean habilitado, Date fechaAlta,
+			Date fechaBaja) {
+		this.id = id;
+		this.numInscripcion = numInscripcion;
+		this.idTipoDocumentoT = idTipoDocumentoT;
+		this.idCliente = idCliente;
+		this.idProvincia = idProvincia;
+		this.idDistrito = idDistrito;
+		this.idTipoResponsableT = idTipoResponsableT;
+		this.habilitado = habilitado;
+		this.fechaAlta = fechaAlta;
+		this.fechaBaja = fechaBaja;
+	}
 
-    public Date getFechaBaja() {
-        return fechaBaja;
-    }
+	public Date getFechaAlta() {
+		return fechaAlta;
+	}
 
-    public void setFechaBaja(Date fechaBaja) {
-        this.fechaBaja = fechaBaja;
-    }
+	public void setFechaAlta(Date fechaAlta) {
+		this.fechaAlta = fechaAlta;
+	}
 
-    public boolean isHabilitado() {
-        return habilitado;
-    }
+	public Date getFechaBaja() {
+		return fechaBaja;
+	}
 
-    public void setHabilitado(boolean habilitado) {
-        this.habilitado = habilitado;
-    }
+	public void setFechaBaja(Date fechaBaja) {
+		this.fechaBaja = fechaBaja;
+	}
 
-    public Long getId() {
-        return id;
-    }
+	public boolean isHabilitado() {
+		return habilitado;
+	}
 
-    public void setId(Long id) {
-        this.id = id;
-    }
+	public void setHabilitado(boolean habilitado) {
+		this.habilitado = habilitado;
+	}
 
-    public String getIdCliente() {
-        return idCliente;
-    }
+	public Long getId() {
+		return id;
+	}
 
-    public void setIdCliente(String idCliente) {
-        this.idCliente = idCliente;
-    }
+	public void setId(Long id) {
+		this.id = id;
+	}
 
-    public Integer getIdDistrito() {
-        return idDistrito;
-    }
+	public String getIdCliente() {
+		return idCliente;
+	}
 
-    public void setIdDistrito(Integer idDistrito) {
-        this.idDistrito = idDistrito;
-    }
+	public void setIdCliente(String idCliente) {
+		this.idCliente = idCliente;
+	}
 
-    public Integer getIdProvincia() {
-        return idProvincia;
-    }
+	public Integer getIdDistrito() {
+		return idDistrito;
+	}
 
-    public void setIdProvincia(Integer idProvincia) {
-        this.idProvincia = idProvincia;
-    }
+	public void setIdDistrito(Integer idDistrito) {
+		this.idDistrito = idDistrito;
+	}
 
-    public String getIdTipoDocumentoT() {
-        return idTipoDocumentoT;
-    }
+	public Integer getIdProvincia() {
+		return idProvincia;
+	}
 
-    public void setIdTipoDocumentoT(String idTipoDocumentoT) {
-        this.idTipoDocumentoT = idTipoDocumentoT;
-    }
+	public void setIdProvincia(Integer idProvincia) {
+		this.idProvincia = idProvincia;
+	}
 
-    public String getIdTipoResponsableT() {
-        return idTipoResponsableT;
-    }
+	public String getIdTipoDocumentoT() {
+		return idTipoDocumentoT;
+	}
 
-    public void setIdTipoResponsableT(String idTipoResponsableT) {
-        this.idTipoResponsableT = idTipoResponsableT;
-    }
+	public void setIdTipoDocumentoT(String idTipoDocumentoT) {
+		this.idTipoDocumentoT = idTipoDocumentoT;
+	}
 
-    public Long getNumInscripcion() {
-        return numInscripcion;
-    }
+	public String getIdTipoResponsableT() {
+		return idTipoResponsableT;
+	}
 
-    public void setNumInscripcion(Long numInscripcion) {
-        this.numInscripcion = numInscripcion;
-    }
-    
-    
+	public void setIdTipoResponsableT(String idTipoResponsableT) {
+		this.idTipoResponsableT = idTipoResponsableT;
+	}
 
-    
+	public Long getNumInscripcion() {
+		return numInscripcion;
+	}
+
+	public void setNumInscripcion(Long numInscripcion) {
+		this.numInscripcion = numInscripcion;
+	}
+
 }

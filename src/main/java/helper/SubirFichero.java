@@ -8,7 +8,7 @@ import java.io.Serializable;
 import org.apache.commons.fileupload.FileItem;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import org.springframework.web.multipart.commons.CommonsMultipartFile;
+import org.springframework.web.multipart.MultipartFile;
 
 /**
  *
@@ -21,7 +21,8 @@ public class SubirFichero implements Serializable {
     private String numInscripcionSubirFicheroCastro;
     private String tipoDocSubirFicheroCastro;
     private String numSolicitudSubirFicheroCastro;
-    private CommonsMultipartFile archivoSubirFicheroCastro;
+    private MultipartFile archivoSubirFicheroCastro;
+    
     //propiedades para uso del servicio
     private String dniUsuario;
     private boolean subidaExitosa;
@@ -70,7 +71,7 @@ public class SubirFichero implements Serializable {
         this.tipoDocSubirFicheroCastro = tipoDocSubirFicheroCastro;
     }
 
-    public void setArchivoSubirFicheroCastro(CommonsMultipartFile archivoSubirFicheroCastro)  {
+    public void setArchivoSubirFicheroCastro(MultipartFile archivoSubirFicheroCastro)  {
         
         String nuevonombre = archivoSubirFicheroCastro.getOriginalFilename();
              
@@ -79,11 +80,14 @@ public class SubirFichero implements Serializable {
         }        
         nuevonombre = nuevonombre.substring(0, nuevonombre.lastIndexOf('.')).replace(" ", "_") + String.valueOf(new java.util.Random().nextDouble())
                 + nuevonombre.substring(nuevonombre.lastIndexOf('.'));
-        this.fileItem = archivoSubirFicheroCastro.getFileItem();
+        
+        // TO DO JAFETH
+        //this.fileItem = archivoSubirFicheroCastro.getFileItem();
+        
         setNombreSubida(nuevonombre);
     }
 
-    public CommonsMultipartFile getArchivoSubirFicheroCastro() {
+    public MultipartFile getArchivoSubirFicheroCastro() {
         return archivoSubirFicheroCastro;
     }
 

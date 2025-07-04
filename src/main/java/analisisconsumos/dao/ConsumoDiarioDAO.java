@@ -4,15 +4,16 @@
  */
 
 package analisisconsumos.dao;
+
 /**
  *
  * @author Cabina01
  */
 
 public class ConsumoDiarioDAO implements ConsumoDiarioDAOLocal {
-    
-    // Add business logic below. (Right-click in editor and choose
-    // "Insert Code > Add Business Method" or "Web Service > Add Operation")
+
+	// Add business logic below. (Right-click in editor and choose
+	// "Insert Code > Add Business Method" or "Web Service > Add Operation")
 
 //     public void insertarHistConsumoDiario(TbHistoricoConsumoDiario tbHistoricoConsumoDiario)
 //    {
@@ -30,7 +31,7 @@ public class ConsumoDiarioDAO implements ConsumoDiarioDAOLocal {
 //     }
 //
 //    public String actualizaConsumoAnterior(TbHistoricoConsumoDiario tbHistoricoConsumoDiario)throws SQLException{
-    
+
 //        String ban = "";
 //        Connection cn = null ;
 //        CallableStatement cs = null;
@@ -57,7 +58,6 @@ public class ConsumoDiarioDAO implements ConsumoDiarioDAOLocal {
 //        return ban;
 //
 //    }
-
 
 //    public TbHistoricoConsumoDiario buscaTbHistoricoConsumoDiario( Object id ) {
 //        return tbHistoricoConsumoDiarioFacadeLocal.find(Session s, id );
