@@ -20,11 +20,11 @@ public class HuaweiClienteServicioImpl implements HuaweiClienteServicio {
     // private AmazonS3 s3Client;
     private ObsClient obsClient;
 
-//    @Value("${amazon.endpoint-url}") //Anotación no valida para spring 3.0.5
+//    @Value("${obs.endpoint-url}") //Anotación no valida para spring 3.0.5
     private String endpointUrl;    
-//    @Value("${amazon.access-key}")
+//    @Value("${obs.access-key}")
     private String accessKey;
-//    @Value("${amazon.secret-key}")
+//    @Value("${obs.secret-key}")
     private String secretKey;  
     private String bucketNameOtass;
     private String bucketNameOtassIntervencionesIntervencion3;
