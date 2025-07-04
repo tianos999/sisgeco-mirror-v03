@@ -193,9 +193,9 @@ public class BeanBindingCobranzaBusiness implements BeanBindingCobranzaBusinessL
                         tbCheque.setIdTipoRegimenT(!"".equals(datosRegistroChequeTransferencia.getIdTipoRegimenT()) ? datosRegistroChequeTransferencia.getIdTipoRegimenT() : null);
                         tbCheque.setNroExpediente(!"".equals(datosRegistroChequeTransferencia.getNumExpediente()) ? datosRegistroChequeTransferencia.getNumExpediente() : null);
                         tbCheque.setFlagRetencionJudicial(datosRegistroChequeTransferencia.getFlagJudicial());
-                        if(datosRegistroChequeTransferencia.getCuentaContable() == null){//NO ES RETENCIÓN
+                        if(datosRegistroChequeTransferencia.getCuentaContable() == null){//NO ES RETENCION
                             TbBancoEmpresaCuentaCorriente tbBancoEmpresaCuentaCorriente = (TbBancoEmpresaCuentaCorriente)s.getNamedQuery("TbBancoEmpresaCuentaCorriente.findByIdCorrBancoEmpresaCuentaCorriente").setLong("idCorrBancoEmpresaCuentaCorriente", datosRegistroChequeTransferencia.getIdCorrBancoEmpresaCTACTE()).uniqueResult();
-                            if(tbBancoEmpresaCuentaCorriente ==null) throw new ExceptionComercial("NO SE ENCONTRÓ CUENTA CONTABLE PARA EL NÚMERO DE CUENTA CORRIENTE BANCARIA SELECCIONADA");                            
+                            if(tbBancoEmpresaCuentaCorriente ==null) throw new ExceptionComercial("NO SE ENCONTRÃ“ CUENTA CONTABLE PARA EL NÃšMERO DE CUENTA CORRIENTE BANCARIA SELECCIONADA");                            
                             tbCheque.setCuentaContable(tbBancoEmpresaCuentaCorriente.getCuentaContableBancos());
                         }else tbCheque.setCuentaContable(datosRegistroChequeTransferencia.getCuentaContable());                                                
                         break;
@@ -343,7 +343,7 @@ public class BeanBindingCobranzaBusiness implements BeanBindingCobranzaBusinessL
                     .setBoolean(18, flagTotalizado == null ? false: flagTotalizado)
                     .setBoolean(19, flagArchivo)
                     .setString(20, nombreArchivo.length() > 0 ? nombreArchivo:null)
-                    .setString(21, cadenaSuministro) // se envía los suministros de la tabla detalle
+                    .setString(21, cadenaSuministro) // se envia los suministros de la tabla detalle
                     .setBoolean(22, recibosVencidos)
                     .uniqueResult();
             

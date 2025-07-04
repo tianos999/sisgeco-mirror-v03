@@ -40,7 +40,7 @@ public class TbRecaudacionDiariaFacade extends AbstractFacade<TbRecaudacionDiari
         fi.add(Calendar.DATE, -1);
         Calendar ff = f.getCalendar();
         ff.add(Calendar.DATE, 1);
-        //PARA CONTEMPLAR CASO EN QUE RECAUDADOR PUEDE COBRAR EN MAS DE UNA OFICINA POR DÍA
+        //PARA CONTEMPLAR CASO EN QUE RECAUDADOR PUEDE COBRAR EN MAS DE UNA OFICINA POR DIA
         Long idCorrOficinaRecaudacion = (Long) (s.createQuery("select r.tbRecaudadorPK.idCorrOficinaRecaudacion from TbRecaudador r where r.tbRecaudadorPK.dniRecaudador = ?").setString(0, dniRecaudador).uniqueResult());
         Criteria criteria = s.createCriteria(TbRecaudacionDiaria.class);
         criteria.add(Restrictions.eq("dniRecaudador", dniRecaudador));
@@ -230,51 +230,51 @@ public class TbRecaudacionDiariaFacade extends AbstractFacade<TbRecaudacionDiari
             for(TbRecaudacionDiaria tbRecaudacionDiaria : lista){
                 String dniRecaudador = tbRecaudacionDiaria.getDniRecaudador();
                 Parametro parametro = Parametro.getRecaudadorElectronico(dniRecaudador);
-                if(parametro == null){//NO ES RECAUDADOR ELECTRÓNICO
+                if(parametro == null){//NO ES RECAUDADOR ELECTRONICO
                     listaFiltrada.add(tbRecaudacionDiaria);
                 }else{
-                    boolean agregarRecaudaciónRecaudadorElectronico = agregarRecaudaciónRecaudadorElectronico(dniRecaudador, dniRecaudadorElectronico_VISANET, cajeroElectronicoVISANETCerroCaja);
-                    if(agregarRecaudaciónRecaudadorElectronico){
+                    boolean agregarRecaudacionRecaudadorElectronico = agregarRecaudacionRecaudadorElectronico(dniRecaudador, dniRecaudadorElectronico_VISANET, cajeroElectronicoVISANETCerroCaja);
+                    if(agregarRecaudacionRecaudadorElectronico){
                         listaFiltrada.add(tbRecaudacionDiaria);
                     }
-                    agregarRecaudaciónRecaudadorElectronico = agregarRecaudaciónRecaudadorElectronico(dniRecaudador, dniRecaudadorElectronico_CAJAPIURA, cajeroElectronicoCAJAPIURACerroCaja);
-                    if(agregarRecaudaciónRecaudadorElectronico){
+                    agregarRecaudacionRecaudadorElectronico = agregarRecaudacionRecaudadorElectronico(dniRecaudador, dniRecaudadorElectronico_CAJAPIURA, cajeroElectronicoCAJAPIURACerroCaja);
+                    if(agregarRecaudacionRecaudadorElectronico){
                         listaFiltrada.add(tbRecaudacionDiaria);
                     }
-                    agregarRecaudaciónRecaudadorElectronico = agregarRecaudaciónRecaudadorElectronico(dniRecaudador, dniRecaudadorElectronico_BILLETERAVIRTUALVISANET, cajeroElectronicoBILLETERAVIRTUALVISANET);
-                    if(agregarRecaudaciónRecaudadorElectronico){
+                    agregarRecaudacionRecaudadorElectronico = agregarRecaudacionRecaudadorElectronico(dniRecaudador, dniRecaudadorElectronico_BILLETERAVIRTUALVISANET, cajeroElectronicoBILLETERAVIRTUALVISANET);
+                    if(agregarRecaudacionRecaudadorElectronico){
                         listaFiltrada.add(tbRecaudacionDiaria);
                     }
-                    agregarRecaudaciónRecaudadorElectronico = agregarRecaudaciónRecaudadorElectronico(dniRecaudador, dniRecaudadorElectronico_PAGOPROGRAMADOVISANET, cajeroElectronicoPAGOPROGRAMADOVISANET);
-                    if(agregarRecaudaciónRecaudadorElectronico){
+                    agregarRecaudacionRecaudadorElectronico = agregarRecaudacionRecaudadorElectronico(dniRecaudador, dniRecaudadorElectronico_PAGOPROGRAMADOVISANET, cajeroElectronicoPAGOPROGRAMADOVISANET);
+                    if(agregarRecaudacionRecaudadorElectronico){
                         listaFiltrada.add(tbRecaudacionDiaria);
                     }
-                    agregarRecaudaciónRecaudadorElectronico = agregarRecaudaciónRecaudadorElectronico(dniRecaudador, dniRecaudadorElectronico_REDDIGITAL, cajeroElectronicoREDDIGITAL);
-                    if(agregarRecaudaciónRecaudadorElectronico){
+                    agregarRecaudacionRecaudadorElectronico = agregarRecaudacionRecaudadorElectronico(dniRecaudador, dniRecaudadorElectronico_REDDIGITAL, cajeroElectronicoREDDIGITAL);
+                    if(agregarRecaudacionRecaudadorElectronico){
                         listaFiltrada.add(tbRecaudacionDiaria);
                     }
-                    agregarRecaudaciónRecaudadorElectronico = agregarRecaudaciónRecaudadorElectronico(dniRecaudador, dniRecaudadorElectronico_SCOTIABANK, cajeroElectronicoSCOTIABANK);
-                    if(agregarRecaudaciónRecaudadorElectronico){
+                    agregarRecaudacionRecaudadorElectronico = agregarRecaudacionRecaudadorElectronico(dniRecaudador, dniRecaudadorElectronico_SCOTIABANK, cajeroElectronicoSCOTIABANK);
+                    if(agregarRecaudacionRecaudadorElectronico){
                         listaFiltrada.add(tbRecaudacionDiaria);
                     }
-                    agregarRecaudaciónRecaudadorElectronico = agregarRecaudaciónRecaudadorElectronico(dniRecaudador, dniRecaudadorElectronico_BANCODECREDITO, cajeroElectronicoBANCODECREDITO);
-                    if(agregarRecaudaciónRecaudadorElectronico){
+                    agregarRecaudacionRecaudadorElectronico = agregarRecaudacionRecaudadorElectronico(dniRecaudador, dniRecaudadorElectronico_BANCODECREDITO, cajeroElectronicoBANCODECREDITO);
+                    if(agregarRecaudacionRecaudadorElectronico){
                         listaFiltrada.add(tbRecaudacionDiaria);
                     }
-                    agregarRecaudaciónRecaudadorElectronico = agregarRecaudaciónRecaudadorElectronico(dniRecaudador, dniRecaudadorElectronico_CAJASULLANA, cajeroElectronicoCAJASULLANA);
-                    if(agregarRecaudaciónRecaudadorElectronico){
+                    agregarRecaudacionRecaudadorElectronico = agregarRecaudacionRecaudadorElectronico(dniRecaudador, dniRecaudadorElectronico_CAJASULLANA, cajeroElectronicoCAJASULLANA);
+                    if(agregarRecaudacionRecaudadorElectronico){
                         listaFiltrada.add(tbRecaudacionDiaria);
                     }
-                    agregarRecaudaciónRecaudadorElectronico = agregarRecaudaciónRecaudadorElectronico(dniRecaudador, dniRecaudadorElectronico_BANCOCONTINENTAL, cajeroElectronicoBANCOCONTINENTAL);
-                    if(agregarRecaudaciónRecaudadorElectronico){
+                    agregarRecaudacionRecaudadorElectronico = agregarRecaudacionRecaudadorElectronico(dniRecaudador, dniRecaudadorElectronico_BANCOCONTINENTAL, cajeroElectronicoBANCOCONTINENTAL);
+                    if(agregarRecaudacionRecaudadorElectronico){
                         listaFiltrada.add(tbRecaudacionDiaria);
                     }
-                    agregarRecaudaciónRecaudadorElectronico = agregarRecaudaciónRecaudadorElectronico(dniRecaudador, dniRecaudadorElectronico_APPGOTITAS, cajeroElectronicoAPPGOTITAS);
-                    if(agregarRecaudaciónRecaudadorElectronico){
+                    agregarRecaudacionRecaudadorElectronico = agregarRecaudacionRecaudadorElectronico(dniRecaudador, dniRecaudadorElectronico_APPGOTITAS, cajeroElectronicoAPPGOTITAS);
+                    if(agregarRecaudacionRecaudadorElectronico){
                         listaFiltrada.add(tbRecaudacionDiaria);
                     }
-                    agregarRecaudaciónRecaudadorElectronico = agregarRecaudaciónRecaudadorElectronico(dniRecaudador, dniRecaudadorElectronico_CAJAAREQUIPA, cajeroElectronicoCAJAAREQUIPA);
-                    if(agregarRecaudaciónRecaudadorElectronico){
+                    agregarRecaudacionRecaudadorElectronico = agregarRecaudacionRecaudadorElectronico(dniRecaudador, dniRecaudadorElectronico_CAJAAREQUIPA, cajeroElectronicoCAJAAREQUIPA);
+                    if(agregarRecaudacionRecaudadorElectronico){
                         listaFiltrada.add(tbRecaudacionDiaria);
                     }
                 }
@@ -283,12 +283,12 @@ public class TbRecaudacionDiariaFacade extends AbstractFacade<TbRecaudacionDiari
         return listaFiltrada;
     }
     
-    private boolean agregarRecaudaciónRecaudadorElectronico(String dniRecaudador, String dniRecaudadorElectronico, boolean cajeroElectronicoCerroCaja){
-        Boolean agregarRecaudaciónRecaudadorElectronico = Boolean.FALSE;
+    private boolean agregarRecaudacionRecaudadorElectronico(String dniRecaudador, String dniRecaudadorElectronico, boolean cajeroElectronicoCerroCaja){
+        Boolean agregarRecaudacionRecaudadorElectronico = Boolean.FALSE;
         if(dniRecaudador.equals(dniRecaudadorElectronico) && cajeroElectronicoCerroCaja){
-            agregarRecaudaciónRecaudadorElectronico = Boolean.TRUE;
+            agregarRecaudacionRecaudadorElectronico = Boolean.TRUE;
         }
-        return agregarRecaudaciónRecaudadorElectronico;
+        return agregarRecaudacionRecaudadorElectronico;
     }
     private boolean cajeroElectronicoCerroCajaSegunDiaACerrar(Session s, String dniCajero, Date diaACerrar){
         Boolean cerroCaja = Boolean.FALSE;

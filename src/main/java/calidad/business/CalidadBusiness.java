@@ -128,7 +128,7 @@ public class CalidadBusiness {
             .uniqueResult();
         if (tbSectorAgua == null) {
           throw new ExceptionComercial(
-              "NO SE ENCONTRÓ SECTOR DE AGUA PARA NUM ZONA = " + tbZona.getNumZona()
+              "NO SE ENCONTRÃ“ SECTOR DE AGUA PARA NUM ZONA = " + tbZona.getNumZona()
                   + ", ID PROVINCIA = " + tbSuministro.getIdProvincia() + " Y DISTRITO = "
                   + tbSuministro.getIdDistrito());
         }
@@ -467,7 +467,7 @@ public class CalidadBusiness {
             break;
           }
           case 4: {
-            jsono.put("idanalisis", "HIDROBIOLÓGICO");
+            jsono.put("idanalisis", "HIDROBIOLÃ“GICO");
             break;
           }
           default: {

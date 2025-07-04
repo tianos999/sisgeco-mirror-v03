@@ -16,18 +16,18 @@ public class Constantes {
     public static final String CORREO_TEST_PK = "denyls@hotmail.com";
     //===============================SOLICITUD DE CONVENIO
     //MENSAJES DE A VALIDAR SUMINISTRO
-    public static final String MENSAJE_GET_INDICAR_DEBE_REGISTRARSE_CONVENIO_DU = "A TRAV…S DE NUESTRA P¡GINA INSTITUCIONAL";
+    public static final String MENSAJE_GET_INDICAR_DEBE_REGISTRARSE_CONVENIO_DU = "A TRAV√âS DE NUESTRA P√ÅGINA INSTITUCIONAL";
     public static final String MENSAJE_SET_INDICAR_DEBE_REGISTRARSE_CONVENIO_DU = "<a href='https://epsgrau.pe/webpage/oficinavirtual/fraccionamiento/'>AQUI</a>";
     public static final String MENSAJE_SET_INDICAR_CARTERA_SUMINISTRO_NO_PERMITE_ESA_CANTIDAD_RECIBOS = "SUMINISTRO NO PUEDE HACER CONVENIO SOLO CON ";
     public static final String MENSAJE_NO_COINCIDENCIA_NOMBRE_TITULAR_INGRESADO_CON_REGISTRADO_SISTEMA = "NOMBRE DE TITULAR DEL SUMINISTRO INGRESADO NO COINCIDE CON EL REGISTRADO EN EL SISTEMA";    
     //MENSAJES AL CONFIRMAR CORREO
-    public static final String MENSAJE_TOKEN_NO_ENCONTRADO = "TOKEN DE AFILIACI”N NO ENCONTRADO";
-    public static final String MENSAJE_ENLACE_YA_CONFIRMADO = "YA SE CONFIRM” ANTERIORMENTE CON ESTE ENLACE.";
-    public static final String MENSAJE_EXPIRACION_TIEMPO_CONFIRMACION = "YA EXPIR” EL TIEMPO DE ESPERA PARA LA CONFIRMACI”N.";
+    public static final String MENSAJE_TOKEN_NO_ENCONTRADO = "TOKEN DE AFILIACI√ìN NO ENCONTRADO";
+    public static final String MENSAJE_ENLACE_YA_CONFIRMADO = "YA SE CONFIRM√Å ANTERIORMENTE CON ESTE ENLACE.";
+    public static final String MENSAJE_EXPIRACION_TIEMPO_CONFIRMACION = "YA EXPIR√ì EL TIEMPO DE ESPERA PARA LA CONFIRMACI√ìN.";
     public static final String MENSAJE_ESTADO_SOLICITUD_INCORRECTO = "EL ESTADO DE LA SOLICITUD NO PERMITE CONFIRMAR: ";
-    //NO SE CONFIRM” CORREO
-    public static final String SOLICITANTE_NO_CONFIRMO_POR_CORREO_SOLICITUD = "EL SOLICITANTE NO CONFIRM” POR CORREO EL REGISTRO DE LA SOLICITUD";
-    public static final String OBSERVACION_SOLICITUD_CONVENIO = "EN EL LAPSO DE 24 HORAS H¡BILES LE INFORMAREMOS A SU DIRECCION ELECTR”NICA SI SU SOLICITUD HA SIDO ACEPTADA O DENEGADA.";
+    //NO SE CONFIRMA CORREO
+    public static final String SOLICITANTE_NO_CONFIRMO_POR_CORREO_SOLICITUD = "EL SOLICITANTE NO CONFIRM√ì POR CORREO EL REGISTRO DE LA SOLICITUD";
+    public static final String OBSERVACION_SOLICITUD_CONVENIO = "EN EL LAPSO DE 24 HORAS H√ÅBILES LE INFORMAREMOS A SU DIRECCION ELECTR√ìNICA SI SU SOLICITUD HA SIDO ACEPTADA O DENEGADA.";
     //CODIGOS PARA CORREO
     public static final String CODIGO_PARA_CORREO_SOLICITUD_CONVENIO = "SC";    
     //PLANTILLAS
@@ -39,64 +39,64 @@ public class Constantes {
     public static final String PLANTILLA_CONFIRMACION_ATENCION_PROBLEMA_OBSERVACION = "confirmacion-atencion-problema_observacion";
     //CODIGOS PARA CORREO    
     public static final String PR_CODIGO_PARA_CORREO = "PR";
-    public static final String PR_NOMBRE_ARCHIVO_ENVIAR_CORREO = "PROBLEMA N∞ ";
-    public static final String PR_TITULO_EMAIL_SOLICITANTE = "REGISTRO DE PROBLEMA N∞ ";
-    public static final String PR_TITULO_EMAIL_SOLICITANTE_2 = "NOTIFICACI”N DE SOLICITUD DE PROBLEMA ";
-    public static final String PR_TITULO_EMAIL_SOLICITANTE_FORMATO1 = "(FORMATO 1) N∞ "; 
-    public static final String PR_TITULO_EMAIL_SOLICITANTE_ANEXO6 = "(ANEXO 6) N∞ "; 
+    public static final String PR_NOMBRE_ARCHIVO_ENVIAR_CORREO = "PROBLEMA Nro ";
+    public static final String PR_TITULO_EMAIL_SOLICITANTE = "REGISTRO DE PROBLEMA Nro ";
+    public static final String PR_TITULO_EMAIL_SOLICITANTE_2 = "NOTIFICACI√ìN DE SOLICITUD DE PROBLEMA ";
+    public static final String PR_TITULO_EMAIL_SOLICITANTE_FORMATO1 = "(FORMATO 1) Nro "; 
+    public static final String PR_TITULO_EMAIL_SOLICITANTE_ANEXO6 = "(ANEXO 6) Nro "; 
     public static final String PR_MENSAJE_CUERPO_EMAIL_INICIO = "Estimado(a) usuario(a) mediante el presente procedemos a notificarle el ";
-    public static final String PR_MENSAJE_CUERPO_EMAIL_REGISTRO = "SE REGISTR” EL PROBLEMA N∞ ";    
+    public static final String PR_MENSAJE_CUERPO_EMAIL_REGISTRO = "SE REGISTR√ì EL PROBLEMA Nro ";    
     public static final String PR_MENSAJE_CUERPO_EMAIL_REGISTRO_2 = "registro de su solicitud de problema ";
-    public static final String PR_MENSAJE_CUERPO_EMAIL_TIPOLOGIA = " por la tipologÌa ";
+    public static final String PR_MENSAJE_CUERPO_EMAIL_TIPOLOGIA = " por la tipolog√≠a ";
     public static final String PR_MENSAJE_CUERPO_EMAIL_COPIA_DOC_ADJ = "Se le ha enviado la copia del problema como archivo adjunto.";
     public static final String PR_MENSAJE_CUERPO_EMAIL_COPIA_DOC_ADJ_2 = ", de la cual se adjunta copia digital.";
-    public static final String PR_MENSAJE_CUERPO_EMAIL_PLAZO_CONFORMIDAD = "Asimismo, le solicitamos que nos responda el presente dando conformidad a la recepciÛn de la indicada solicitud en el lapso de tres (3) dÌas h·biles, caso contrario daremos por bien notificada la misma.";    
+    public static final String PR_MENSAJE_CUERPO_EMAIL_PLAZO_CONFORMIDAD = "Asimismo, le solicitamos que nos responda el presente dando conformidad a la recepci√≥n de la indicada solicitud en el lapso de tres (3) d√≠as h√°biles, caso contrario daremos por bien notificada la misma.";    
     //MENSAJES AL RESPONDER CLIENTE EMAIL DE ATENCION    
     public static final String PR_MENSAJE_ENLACE_CONFORMIDAD_YA_USADO = "YA SE USO ANTERIORMENTE ESTE ENLACE PARA INDICAR SU CONFORMIDAD.";
     public static final String PR_MENSAJE_ENLACE_INCONFORMIDAD_YA_USADO = "YA SE USO ANTERIORMENTE ESTE ENLACE PARA INDICAR SU INCONFORMIDAD.";
-    public static final String PR_MENSAJE_YA_RESPONDIO_ATENCION_INDICANDO_CONFORMIDAD = "USTED YA RESPONDI” LA ATENCION DE ESTE PROBLEMA INDICANDO QUE ESTA CONFORME.";
-    public static final String PR_MENSAJE_YA_RESPONDIO_ATENCION_INDICANDO_INCONFORMIDAD = "USTED YA RESPONDI” LA ATENCI”N DE ESTE PROBLEMA INDICANDO QUE ESTA INCONFORME.";
-    public static final String PR_TITULO_EMAIL_CONFIRMACION = "CONFIRMACI”N DE ATENCI”N DE PROBLEMA N∞ ";
-    public static final String PR_TITULO_EMAIL_CONFIRMACION_2 = "NOTIFICACI”N DE LA ATENCI”N Y/O SOLUCI”N DE LA SOLICITUD DE PROBLEMA ";
-    public static final String PR_OBSERVACION_SUPERA_NUM_MAX_CARACTERES_PERMITIDOS = "LA OBERVACION INGRESADA SUPERA EL NUMERO M¡XIMO DE CARACTERES PERMITIDOS";
+    public static final String PR_MENSAJE_YA_RESPONDIO_ATENCION_INDICANDO_CONFORMIDAD = "USTED YA RESPONDI√ì LA ATENCION DE ESTE PROBLEMA INDICANDO QUE ESTA CONFORME.";
+    public static final String PR_MENSAJE_YA_RESPONDIO_ATENCION_INDICANDO_INCONFORMIDAD = "USTED YA RESPONDI√ì LA ATENCI√ìN DE ESTE PROBLEMA INDICANDO QUE ESTA INCONFORME.";
+    public static final String PR_TITULO_EMAIL_CONFIRMACION = "CONFIRMACI√ìN DE ATENCI√ìN DE PROBLEMA Nro ";
+    public static final String PR_TITULO_EMAIL_CONFIRMACION_2 = "NOTIFICACI√ìN DE LA ATENCI√ìN Y/O SOLUCI√ìN DE LA SOLICITUD DE PROBLEMA ";
+    public static final String PR_OBSERVACION_SUPERA_NUM_MAX_CARACTERES_PERMITIDOS = "LA OBERVACION INGRESADA SUPERA EL NUMERO M√ÅXIMO DE CARACTERES PERMITIDOS";
     //===============================RECLAMOS SISGECO Y OFICINA VIRTUAL
-    public static final String OBSERVACION_SOLICITUD_RECLAMO = "EN EL LAPSO DE 24 HORAS H¡BILES LE NOTIFICAREMOS EL FORMATO 2 DEL RECLAMO, UNA VEZ CONFIRMADO QUE LA SOLICITUD NO PRESENTA INCONSISTENCIAS O FALTANTES. CASO CONTRARIO NOS COMUNICAREMOS USTED PARA LA CORRESPONDIENTE SUBSANACI”N.";
+    public static final String OBSERVACION_SOLICITUD_RECLAMO = "EN EL LAPSO DE 24 HORAS H√ÅBILES LE NOTIFICAREMOS EL FORMATO 2 DEL RECLAMO, UNA VEZ CONFIRMADO QUE LA SOLICITUD NO PRESENTA INCONSISTENCIAS O FALTANTES. CASO CONTRARIO NOS COMUNICAREMOS USTED PARA LA CORRESPONDIENTE SUBSANACI√ìN.";
     public static final String PLANTILLA_RESPUESTA_REGISTRO_RECLAMO = "respuesta-registro-reclamo";
     public static final String RR_CODIGO_PARA_CORREO = "RR";    
-    public static final String RR_MENSAJE_CUERPO_EMAIL_REGISTRO = "SE REGISTR” EL RECLAMO N∞ ";
-    public static final String RR_MENSAJE_CUERPO_EMAIL_REGISTRO_2 = "NOTIFICACI”N ELECTR”NICA DE SOLICITUD DE RECLAMO N∞ ";
-    public static final String RR_MENSAJE_CUERPO_EMAIL_SOLICITUD = "A PARTIR DE LA SOLICITUD N∞ ";    
+    public static final String RR_MENSAJE_CUERPO_EMAIL_REGISTRO = "SE REGISTR√ì EL RECLAMO Nro ";
+    public static final String RR_MENSAJE_CUERPO_EMAIL_REGISTRO_2 = "NOTIFICACI√ìN ELECTR√ìNICA DE SOLICITUD DE RECLAMO Nro ";
+    public static final String RR_MENSAJE_CUERPO_EMAIL_SOLICITUD = "A PARTIR DE LA SOLICITUD Nro ";    
     public static final String RR_MENSAJE_CUERPO_EMAIL_COPIA_DOC_ADJ = "Se le ha enviado la copia del reclamo como archivo adjunto.";
     public static final String PLANTILLA_RESPUESTA_FINALIZACION_RECLAMO = "respuesta-finalizacion-reclamo"; // FINALIZACION RECLAMO
-    public static final String FR_MENSAJE_CUERPO_EMAIL_REGISTRO = "SE REGISTR” LA FINALIZACI”N DEL RECLAMO N∞ "; // FINALIZACION RECLAMO
+    public static final String FR_MENSAJE_CUERPO_EMAIL_REGISTRO = "SE REGISTR√ì LA FINALIZACI√ìN DEL RECLAMO Nro "; // FINALIZACION RECLAMO
     public static final String PLANTILLA_CONFIRMACION_EMAIL_RECLAMO = "respuesta-confirmacion_email_reclamo";
     //===============================RECURSO DE RECONSIDERACION SISGECO Y OFICINA VIRTUAL    
     public static final String PLANTILLA_RESPUESTA_REGISTRO_RECURSO_RECONSIDERACION = "respuesta-registro-recurso-reconsideracion";
     public static final String RRR_CODIGO_PARA_CORREO = "RRR"; // REGISTRO DE RECURSO DE RECONSIDERACION    
-    public static final String RRR_MENSAJE_CUERPO_EMAIL_REGISTRO = "SE REGISTR” EL RECURSO DE RECONSIDERACI”N N∞ ";        
+    public static final String RRR_MENSAJE_CUERPO_EMAIL_REGISTRO = "SE REGISTR√ì EL RECURSO DE RECONSIDERACI√ìN Nro ";        
     public static final String RRR_MENSAJE_CUERPO_EMAIL_COPIA_DOC_ADJ = "Se le ha enviado la copia del recurso de reconsideracion (Formato 8) como archivo adjunto.";            
     //===============================FACTIBILIDAD
-    public static final String OBSERVACION_SOLICITUD_FACTIBILIDAD = "EN EL LAPSO DE 72 HORAS H¡BILES LE INFORMAREMOS A SU DIRECCION ELECTR”NICA SI SU SOLICITUD HA SIDO ACEPTADA O DENEGADA.";
+    public static final String OBSERVACION_SOLICITUD_FACTIBILIDAD = "EN EL LAPSO DE 72 HORAS H√ÅBILES LE INFORMAREMOS A SU DIRECCION ELECTR√ìNICA SI SU SOLICITUD HA SIDO ACEPTADA O DENEGADA.";
     //===============================IMPUGNACION
-    public static final String OBSERVACION_SOLICITUD_IMPUGNACION = "EN EL LAPSO DE 24 HORAS H¡BILES LE NOTIFICAREMOS EL FORMATO 8 o 9, SEG⁄N CORRESPONDA, UNA VEZ CONFIRMADO QUE LA SOLICITUD NO PRESENTA INCONSISTENCIAS O FALTANTES. CASO CONTRARIO NOS COMUNICAREMOS USTED PARA LA CORRESPONDIENTE SUBSANACI”N.";
+    public static final String OBSERVACION_SOLICITUD_IMPUGNACION = "EN EL LAPSO DE 24 HORAS H√ÅBILES LE NOTIFICAREMOS EL FORMATO 8 o 9, SEG√öN CORRESPONDA, UNA VEZ CONFIRMADO QUE LA SOLICITUD NO PRESENTA INCONSISTENCIAS O FALTANTES. CASO CONTRARIO NOS COMUNICAREMOS USTED PARA LA CORRESPONDIENTE SUBSANACI√ìN.";
     //===============================QUEJA
     public static final String PLANTILLA_RESPUESTA_REGISTRO_QUEJA = "respuesta-registro-queja";            
     public static final String QU_CODIGO_PARA_CORREO = "QU";
-    public static final String QU_NOMBRE_ARCHIVO_ENVIAR_CORREO = "QUEJA N∞ ";
-    public static final String QU_TITULO_EMAIL_SOLICITANTE = "REGISTRO DE QUEJA N∞ ";
-    public static final String QU_MENSAJE_CUERPO_EMAIL_REGISTRO = "SE REGISTR” LA QUEJA N∞ ";
+    public static final String QU_NOMBRE_ARCHIVO_ENVIAR_CORREO = "QUEJA Nro ";
+    public static final String QU_TITULO_EMAIL_SOLICITANTE = "REGISTRO DE QUEJA Nro ";
+    public static final String QU_MENSAJE_CUERPO_EMAIL_REGISTRO = "SE REGISTR√ì LA QUEJA Nro ";
     public static final String QU_MENSAJE_CUERPO_EMAIL_COPIA_DOC_ADJ = "Se le ha enviado la copia de la queja como archivo adjunto.";
     //===============================QUEJA
-    public static final String IN_MENSAJE_CUERPO_EMAIL_REGISTRO = "Se ha reportado la incidencia N∞ ";
+    public static final String IN_MENSAJE_CUERPO_EMAIL_REGISTRO = "Se ha reportado la incidencia Nro ";
     public static final String IN_MENSAJE_CUERPO_EMAIL_TIPO = " de tipo ";
     public static final String PLANTILLA_RESPUESTA_REGISTRO_INCIDENCIA = "respuesta-registro-incidencia";
     public static final String IN_CODIGO_PARA_CORREO = "IN";
-    public static final String IN_TITULO_EMAIL_SOLICITANTE = "REPORTE DE INCIDENCIA  N∞ ";
+    public static final String IN_TITULO_EMAIL_SOLICITANTE = "REPORTE DE INCIDENCIA  Nro ";
     //===============================ACTA DE NEGOCIACION
     public static final String PLANTILLA_RESPUESTA_REGISTRO_ACTA_NEGOCIACION = "respuesta-registro-acta-negociacion";
-    public static final String AN_MENSAJE_CUERPO_EMAIL_REGISTRO = "SE REGISTR” EL ACTA DE NEGOCIACI”N N∞ ";
-    public static final String OBSERVACION_SOLICITUD_SERVICIO_WEB = "EN EL LAPSO DE 24 HORAS H¡BILES LE NOTIFICAREMOS, UNA VEZ CONFIRMADO QUE LA SOLICITUD NO PRESENTA INCONSISTENCIAS O FALTANTES. CASO CONTRARIO NOS COMUNICAREMOS USTED PARA LA CORRESPONDIENTE SUBSANACI”N.";
-    //public static final String AN_MENSAJE_CUERPO_EMAIL_COPIA_DOC_ADJ = "Se le ha enviado la copia del acta de negociaciÛn como archivo adjunto.";
+    public static final String AN_MENSAJE_CUERPO_EMAIL_REGISTRO = "SE REGISTR√ì EL ACTA DE NEGOCIACI√ìN Nro ";
+    public static final String OBSERVACION_SOLICITUD_SERVICIO_WEB = "EN EL LAPSO DE 24 HORAS H√ÅBILES LE NOTIFICAREMOS, UNA VEZ CONFIRMADO QUE LA SOLICITUD NO PRESENTA INCONSISTENCIAS O FALTANTES. CASO CONTRARIO NOS COMUNICAREMOS USTED PARA LA CORRESPONDIENTE SUBSANACI√ìN.";
+    //public static final String AN_MENSAJE_CUERPO_EMAIL_COPIA_DOC_ADJ = "Se le ha enviado la copia del acta de negociacion como archivo adjunto.";
     //===============================TIKCET DE PAGO
     public static final String TITULO_TICKET = "TICKET DE PAGO";
     public static final String NOMBRE_EMPRESA = "EPS GRAU  S.A.";
@@ -106,26 +106,26 @@ public class Constantes {
     public static final String SANGRIA_REIBOS_DETALLE = "  ";
     public static final String SANGRIA_REIBOS_DETALLE_IMPORTE = "      ";  
     public static final String SANGRIA_REIBOS_TOTALES = "             ";     
-    public static final String DISPOSICION_MINISTERIO_VIVIENDA = "POR DISPOSICI”N (MINISTERIO DE VIVIENDA)";
-    public static final String EXITO = "…XITO";
+    public static final String DISPOSICION_MINISTERIO_VIVIENDA = "POR DISPOSICI√ìN (MINISTERIO DE VIVIENDA)";
+    public static final String EXITO = "√âXITO";
     
     public static String getRRMensajeCuerpoEmail(Long numeroSolicitudReclamo){
-        return "Se le informa que despuÈs de la verificaciÛn de la informaciÛn que nos enviÛ en la solicitud N∞ " + numeroSolicitudReclamo + " se ha admitido y registrado su reclamo. ";
+        return "Se le informa que despu√©s de la verificaci√≥n de la informaci√≥n que nos envi√≥ en la solicitud Nro " + numeroSolicitudReclamo + " se ha admitido y registrado su reclamo. ";
     }
     
     public static String getRRMensajeCuerpoEmail2(Long idCorrReclamo, String desTipologia){
-        return "Estimado(a) usuario(a) mediante el presente procedemos a notificarle el registro de su solicitud de reclamo N∞ " + idCorrReclamo + " por la tipologÌa " + desTipologia + " Se le adjunta en el correo una copia digital." ;
+        return "Estimado(a) usuario(a) mediante el presente procedemos a notificarle el registro de su solicitud de reclamo Nro " + idCorrReclamo + " por la tipolog√≠a " + desTipologia + " Se le adjunta en el correo una copia digital." ;
     }
     
     public static String getANMensajeCuerpoEmail(String docummentoNegociado){
-        return "Mediante el presente se le notifica en archivo adjunto lo indicado en el asunto de esta comunicaciÛn. Dicha acta corresponde al procedimiento de atenciÛn del " + docummentoNegociado + ". Finalmente, le solicitamos que en el lapso de dos dÌas h·biles nos confirme la recepciÛn del presente. Atentamente.";
+        return "Mediante el presente se le notifica en archivo adjunto lo indicado en el asunto de esta comunicaci√≥n. Dicha acta corresponde al procedimiento de atenci√≥n del " + docummentoNegociado + ". Finalmente, le solicitamos que en el lapso de dos d√≠as h√°biles nos confirme la recepci√≥n del presente. Atentamente.";
     }
     
     public static String getFRMensajeCuerpoEmail(Long idCorrReclamo, String tipologiaReclamo, String tipologiaaReclamo){
-        return "Mediante el presente se le notifica la finalizaciÛn por plazo vencido para presentar impugnaciÛn del proceso del reclamo N∞ " + idCorrReclamo + " interpuesto el dia "  + tipologiaaReclamo + " de tipologÌa " + tipologiaReclamo;
+        return "Mediante el presente se le notifica la finalizaci√≥n por plazo vencido para presentar impugnaci√≥n del proceso del reclamo Nro " + idCorrReclamo + " interpuesto el dia "  + tipologiaaReclamo + " de tipolog√≠a " + tipologiaReclamo;
     }
     
     public static String getRRRMensajeCuerpoEmail2(Long idCorrRecursoReconsideracion, Long idCorrReclamo, String desTipologia){
-        return "Estimado(a) usuario(a) mediante el presente procedemos a notificarle el registro de su recurso de reconsideracion N∞ "  + idCorrRecursoReconsideracion + " del reclamo N∞ " + idCorrReclamo + " por la tipologÌa " + desTipologia + " Se le adjunta en el correo una copia digital." ;
+        return "Estimado(a) usuario(a) mediante el presente procedemos a notificarle el registro de su recurso de reconsideracion Nro "  + idCorrRecursoReconsideracion + " del reclamo Nro " + idCorrReclamo + " por la tipolog√≠a " + desTipologia + " Se le adjunta en el correo una copia digital." ;
     }
 }

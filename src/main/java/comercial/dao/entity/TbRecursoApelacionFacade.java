@@ -69,7 +69,7 @@ public class TbRecursoApelacionFacade extends AbstractFacade<TbRecursoApelacion>
         // REGISTRANDO COMPORTAMIENTO COMERCIAL
         if(tbRecursoApelacion.getNumInscripcion() != null) {
             TbComportamientoComercial comportamientoComercial = new TbComportamientoComercial();
-            comportamientoComercial.setDescripcion("REGISTRO DE RECURSO DE APELACION DE RECLAMO N° "+tbRecursoApelacion.getTbReclamo().getIdCorrReclamo()+" POR USUARIO "+ servicioUsuario.getDniUsuario() + " - " + servicioUsuario.getUsuarioLogueado());
+            comportamientoComercial.setDescripcion("REGISTRO DE RECURSO DE APELACION DE RECLAMO Nro "+tbRecursoApelacion.getTbReclamo().getIdCorrReclamo()+" POR USUARIO "+ servicioUsuario.getDniUsuario() + " - " + servicioUsuario.getUsuarioLogueado());
             comportamientoComercial.setFechaProceso(tbRecursoApelacion.getFechaRecursoApelacion());
             comportamientoComercial.setIdTipoAnexo(Parametro.IdAnexo_RECURSO_APELACION.getVal());
             comportamientoComercial.setNumAnexo("" + tbRecursoApelacion.getIdCorrRecursoApelacion());
@@ -83,7 +83,7 @@ public class TbRecursoApelacionFacade extends AbstractFacade<TbRecursoApelacion>
         tbSeguimientoRecursoApelacion.setTbRecursoApelacion(tbRecursoApelacion);
         tbSeguimientoRecursoApelacion.setFechaTareaRealizada(tbRecursoApelacion.getFechaRecursoApelacion());
         tbSeguimientoRecursoApelacion.setIdAreaActualT(Parametro.IdArea_COMERCIALIZACION.getVal());
-        tbSeguimientoRecursoApelacion.setTareaAreaActual("REGISTRO DE RECURSO DE APELACION N° "+tbRecursoApelacion.getIdCorrRecursoApelacion());
+        tbSeguimientoRecursoApelacion.setTareaAreaActual("REGISTRO DE RECURSO DE APELACION Nro "+tbRecursoApelacion.getIdCorrRecursoApelacion());
         tbSeguimientoRecursoApelacion.setIdAreaSiguienteT(Parametro.IdArea_COMERCIALIZACION.getVal());
         tbSeguimientoRecursoApelacion.setTareaAreaSiguiente("EVALUAR RECURSO DE APELACION");
         tbSeguimientoRecursoApelacion.setFechaSeguimiento(tbRecursoApelacion.getFechaRecursoApelacion());

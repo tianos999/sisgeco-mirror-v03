@@ -594,7 +594,7 @@ public class GestionDelegate implements Serializable {
         return this.gestionFacadeRemote.buscarObjeto(idTabla, idObjeto);
     }
 
-    //Métodos de GestionAnalisisConsumoFacadeRemote
+    //Metodos de GestionAnalisisConsumoFacadeRemote
     public void procesarDatosConsumoAnio(String anio) {
         gestionAnalisisConsumoFacadeRemote.procesarDatosConsumoAnio(anio);
     }

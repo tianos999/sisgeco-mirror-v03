@@ -148,7 +148,7 @@ public class ControladorAlertas {
         TO_Respuesta respuesta = new TO_Respuesta();
         try {
             String dniUsuario = servicioUsuario.getDniUsuario();
-            //La Primera vez que se cargan las notificaciones verificar si existe recurso de apelación está próximo a vencer al plazo de envió de expediente a la SUNASS.
+            //La Primera vez que se cargan las notificaciones verificar si existe recurso de apelacion esta proximo a vencer al plazo de envio de expediente a la SUNASS.
             if(isPrimeraCargaNotificaciones){
                 delegateReclamos.notificarEnvioDeApelacionesASunass();
             }

@@ -56,22 +56,22 @@ import seguridad.servicios.ServicioUsuario;
 /**
  * Servicio de negocio responsable de procesar, validar y registrar los resultados de acciones
  * operativas relacionadas con cortes, reaperturas, levantamientos y otras intervenciones sobre
- * suministros de agua y desag¸e.
+ * suministros de agua y desague.
  *
- * <p>Esta clase implementa la lÛgica central de:
+ * <p>Esta clase implementa la logica central de:
  * <ul>
- *   <li>ValidaciÛn de resultados desde archivos Excel cargados por operadores.</li>
- *   <li>Persistencia de resultados y detalles adicionales seg˙n el tipo de acciÛn.</li>
- *   <li>ActualizaciÛn de estados de conexiones, suministros y servicios relacionados.</li>
+ *   <li>Validacion de resultados desde archivos Excel cargados por operadores.</li>
+ *   <li>Persistencia de resultados y detalles adicionales segun el tipo de accion.</li>
+ *   <li>Actualizacion de estados de conexiones, suministros y servicios relacionados.</li>
  *   <li>Control de impedimentos, observaciones, y condiciones especiales como adicionales o retiros.</li>
  * </ul>
  *
- * <p><strong>RefactorizaciÛn aplicada:</strong></p>
+ * <p><strong>Refactorizacion aplicada:</strong></p>
  * <ul>
- *   <li>SeparaciÛn de responsabilidades de acceso a datos vÌa DAOs inyectados.</li>
- *   <li>Uso de constantes y par·metros centralizados (clase {@code Parameter}).</li>
+ *   <li>Separacion de responsabilidades de acceso a datos vea DAOs inyectados.</li>
+ *   <li>Uso de constantes y parametros centralizados (clase {@code Parameter}).</li>
  *   <li>Mejora de trazabilidad mediante uso de logger SLF4J.</li>
- *   <li>ModularizaciÛn de validaciones complejas en mÈtodos privados especializados.</li>
+ *   <li>Modularizacion de validaciones complejas en metodos privados especializados.</li>
  * </ul>
  *
  * <p>Dependencias externas: DAOs de lectura, recibo, solicitudes y servicios auxiliares.</p>
@@ -822,7 +822,7 @@ public class ResultadoAccionesBusiness implements ResultadoAccionesBusinessLocal
               }
               tbConexionAgua.setIdSituacionConaguaT(Parametro.IdSituacionConexion_CORTADA.getVal());
               esCorte = Boolean.TRUE;
-              //SEG⁄N MEMORANDUM N∞ 033-2019-EPS GRAU SA -310
+              //SEGUN MEMORANDUM No 033-2019-EPS GRAU SA -310
               tbConexionDesague = obtenerTbConexionDesaguePorInscripcion(s,
                   tbSuministro.getNumInscripcion());
               if (tbConexionDesague != null && tbConexionDesague.getIdSituacionCodesaT()
@@ -887,7 +887,7 @@ public class ResultadoAccionesBusiness implements ResultadoAccionesBusinessLocal
                   tbSuministro.getNumInscripcion());
               tbConexionAgua.setIdSituacionConaguaT(Parametro.IdSituacionConexion_CORTADA.getVal());
               esCorte = Boolean.TRUE;
-              //SEG⁄N MEMORANDUM N∞ 033-2019-EPS GRAU SA -310
+              //SEGUN MEMORANDUM No 033-2019-EPS GRAU SA -310
               tbConexionDesague = obtenerTbConexionDesaguePorInscripcion(s,
                   tbSuministro.getNumInscripcion());
               if (tbConexionDesague != null && tbConexionDesague.getIdSituacionCodesaT()
@@ -944,7 +944,7 @@ public class ResultadoAccionesBusiness implements ResultadoAccionesBusinessLocal
               esCorte = Boolean.TRUE;
               tieneSolicitudReaperturaAguaPosteriorCorte = Boolean.FALSE;
               esCorteAPeticion = Boolean.TRUE;
-              //SEG⁄N MEMORANDUM N∞ 033-2019-EPS GRAU SA -310
+              //SEGUN MEMORANDUM No 033-2019-EPS GRAU SA -310
               tbConexionDesague = obtenerTbConexionDesaguePorInscripcion(s,
                   tbSuministro.getNumInscripcion());
               if (tbConexionDesague != null && tbConexionDesague.getIdSituacionCodesaT()
@@ -964,7 +964,7 @@ public class ResultadoAccionesBusiness implements ResultadoAccionesBusinessLocal
               tbConexionAgua.setIdSituacionConaguaT(Parametro.IdSituacionConexion_ACTIVA.getVal());
               esReapertura = Boolean.TRUE;
               tieneSolicitudReaperturaAguaPosteriorCorte = Boolean.FALSE;
-              //SEG⁄N CORREO ELECTR”NICO DEL SR. ENRIQUE CAVERO DEL DÕA 19/02/2019
+              //SEGUN CORREO ELECTRONICO DEL SR. ENRIQUE CAVERO DEL DIA 19/02/2019
               tbConexionDesague = obtenerTbConexionDesaguePorInscripcion(s,
                   tbSuministro.getNumInscripcion());
               if (tbConexionDesague != null && tbConexionDesague.getIdSituacionCodesaT()
@@ -1015,7 +1015,7 @@ public class ResultadoAccionesBusiness implements ResultadoAccionesBusinessLocal
               tbConexionAgua.setIdSituacionConaguaT(Parametro.IdSituacionConexion_ACTIVA.getVal());
               esReapertura = Boolean.TRUE;
               tieneSolicitudReaperturaAguaPosteriorCorte = Boolean.FALSE;
-              //SEG⁄N CORREO ELECTR”NICO DEL SR. ENRIQUE CAVERO DEL DÕA 19/02/2019
+              //SEGUN CORREO ELECTRONICO DEL SR. ENRIQUE CAVERO DEL DIA 19/02/2019
               tbConexionDesague = obtenerTbConexionDesaguePorInscripcion(s,
                   tbSuministro.getNumInscripcion());
               if (tbConexionDesague != null && tbConexionDesague.getIdSituacionCodesaT()
@@ -1034,7 +1034,7 @@ public class ResultadoAccionesBusiness implements ResultadoAccionesBusinessLocal
               tbConexionAgua.setIdSituacionConaguaT(Parametro.IdSituacionConexion_ACTIVA.getVal());
               esReapertura = Boolean.TRUE;
               tieneSolicitudReaperturaAguaPosteriorCorte = Boolean.FALSE;
-              //SEG⁄N CORREO ELECTR”NICO DEL SR. ENRIQUE CAVERO DEL DÕA 19/02/2019
+              //SEGUN CORREO ELECTRONICO DEL SR. ENRIQUE CAVERO DEL DIA 19/02/2019
               tbConexionDesague = obtenerTbConexionDesaguePorInscripcion(s,
                   tbSuministro.getNumInscripcion());
               if (tbConexionDesague != null && tbConexionDesague.getIdSituacionCodesaT()
@@ -1076,7 +1076,7 @@ public class ResultadoAccionesBusiness implements ResultadoAccionesBusinessLocal
               tbConexionAgua.setIdSituacionConaguaT(Parametro.IdSituacionConexion_ACTIVA.getVal());
               esReapertura = Boolean.TRUE;
               tieneSolicitudReaperturaAguaPosteriorCorte = Boolean.FALSE;
-              //SEG⁄N CORREO ELECTR”NICO DEL SR. ENRIQUE CAVERO DEL DÕA 19/02/2019
+              //SEGUN CORREO ELECTRONICO DEL SR. ENRIQUE CAVERO DEL DIA 19/02/2019
               tbConexionDesague = obtenerTbConexionDesaguePorInscripcion(s,
                   tbSuministro.getNumInscripcion());
               if (tbConexionDesague != null && tbConexionDesague.getIdSituacionCodesaT()
@@ -1286,7 +1286,7 @@ public class ResultadoAccionesBusiness implements ResultadoAccionesBusinessLocal
                   tbSuministro.getNumInscripcion());
               tbConexionAgua.setIdSituacionConaguaT(Parametro.IdSituacionConexion_CORTADA.getVal());
               esCorte = Boolean.TRUE;
-              //SEG⁄N MEMORANDUM N∞ 033-2019-EPS GRAU SA -310
+              //SEGUN MEMORANDUM No 033-2019-EPS GRAU SA -310
               tbConexionDesague = obtenerTbConexionDesaguePorInscripcion(s,
                   tbSuministro.getNumInscripcion());
               if (tbConexionDesague != null && tbConexionDesague.getIdSituacionCodesaT()
@@ -1306,7 +1306,7 @@ public class ResultadoAccionesBusiness implements ResultadoAccionesBusinessLocal
               tbConexionAgua.setIdSituacionConaguaT(Parametro.IdSituacionConexion_ACTIVA.getVal());
               esReapertura = Boolean.TRUE;
               tieneSolicitudReaperturaAguaPosteriorCorte = Boolean.FALSE;
-              //SEG⁄N CORREO ELECTR”NICO DEL SR. ENRIQUE CAVERO DEL DÕA 19/02/2019
+              //SEGUN CORREO ELECTRONICO DEL SR. ENRIQUE CAVERO DEL DIA 19/02/2019
               tbConexionDesague = obtenerTbConexionDesaguePorInscripcion(s,
                   tbSuministro.getNumInscripcion());
               if (tbConexionDesague != null && tbConexionDesague.getIdSituacionCodesaT()
@@ -1321,7 +1321,7 @@ public class ResultadoAccionesBusiness implements ResultadoAccionesBusinessLocal
             if (esCorteAPeticion) {
               TbCorteServicioPeticion tbCorteServicioPeticion = obtenerTbCorteServicioPeticion(s,
                   tbAccion, tbSuministro);
-              // CORTE A PETICI”N NO SE LE GENERA CARGO DEBIDO A QUE YA PAG” COLATERAL
+              // CORTE A PETICION NO SE LE GENERA CARGO DEBIDO A QUE YA PAGO COLATERAL
               if (tbCorteServicioPeticion != null) {
                 actualizarCorteServicioPeticion(s, tbCorteServicioPeticion);
               } else {
@@ -1351,10 +1351,10 @@ public class ResultadoAccionesBusiness implements ResultadoAccionesBusinessLocal
             guardarRegistroTbHistoricoCortesReaperturasSuministro(tbAccion, tbResultados, s);
             LOGGER.info("Suministro: " + tbSuministro.getNumInscripcion() + ", "
                 + tbAccion.getNroProgCorte());
-            //anular convenio si es corte --No se programÛ por situacion con respecto a los convenios
+            //anular convenio si es corte --No se programa por situacion con respecto a los convenios
             if (esCorte && tbAccion.getNroProgCorte() != null) {
               guardarFechaEjecucionCorteASuministro(s, tbSuministro, tbAccion, tbResultados,
-                  tbCargosSuministro);//registrar la fecha de ejecuciÛn del corte
+                  tbCargosSuministro);//registrar la fecha de ejecucion del corte
             }
           }
           if (esLevantamientoUnaConexion) {
@@ -1367,7 +1367,7 @@ public class ResultadoAccionesBusiness implements ResultadoAccionesBusinessLocal
                     esReaperturaDrasticaPagadaPeroConAdicionalPendiente)) : null;
             if (tbAccion.getNroProgLevantamiento() != null) {
               guardarFechaEjecucionLevantamientASuministro(s, tbSuministro, tbAccion, tbResultados,
-                  tbCargosSuministro);//registrar la fecha de ejecuciÛn del levantamiento
+                  tbCargosSuministro);//registrar la fecha de ejecucion del levantamiento
             }
           }
           if (esLevantamientoAmbasConexiones) {
@@ -1376,8 +1376,8 @@ public class ResultadoAccionesBusiness implements ResultadoAccionesBusinessLocal
           }
           if (esReapertura && numSolicitud != null) {
             administrarSolicitudesDAOLocal.derivarSolicitud(s, numSolicitud,
-                Calendar.getInstance().getTime(), "SE EJECUT” LA ACCI”N: " + codTipoAccion + " - "
-                    + desTipoAccionCorteReaperturaLevantamiento + ", EL DÕA "
+                Calendar.getInstance().getTime(), "SE EJECUT√Å LA ACCI√ìN: " + codTipoAccion + " - "
+                    + desTipoAccionCorteReaperturaLevantamiento + ", EL D√çA "
                     + Fecha.cambiarFormatoInmediato(tbResultados.getFechaEjecucion(),
                     Fecha.DATE_FORMAT_DEFAULT), Parametro.IdArea_CLIENTE.getVal(), null,
                 servicioUsuario.getDniUsuario());
@@ -1445,9 +1445,9 @@ public class ResultadoAccionesBusiness implements ResultadoAccionesBusinessLocal
             } else {
               if (lecturaMedidor == null) {
                 throw new ExceptionComercial(
-                    "AL MEDIDOR ENCONTRADO N∞ " + codigoMedidorEncontrado + " DEL SUMINISTRO N∞ "
+                    "AL MEDIDOR ENCONTRADO No " + codigoMedidorEncontrado + " DEL SUMINISTRO No "
                         + tbSuministro.getNumInscripcion()
-                        + " LE EST¡ PONIENDO LECTURA VACÕA. DEBE INGRESAR LECTURA");
+                        + " LE EST√â PONIENDO LECTURA VAC√çA. DEBE INGRESAR LECTURA");
               }
               historicoLecturas.setIdTipoImpedimentoT(
                   Parametro.idTipoImpedimento_SIN_IMPEDIMENTO.getVal());
@@ -1505,8 +1505,8 @@ public class ResultadoAccionesBusiness implements ResultadoAccionesBusinessLocal
     if (tbConexionDesague != null) {
       s.merge(tbConexionDesague);
     }
-    //PENDIENTE DE CONVERSACI”N CON ¡REA COMERCIAL.
-    //Preguntar si ambas conexiones son levantadas, øQue hacer?
+    //PENDIENTE DE CONVERSACION CON AREA COMERCIAL.
+    //Preguntar si ambas conexiones son levantadas, Que hacer?
   }
 
   private TbCargosSuministro registrarCargoSuministro(Session s, int idPeriodoAnioAsignar,
@@ -2264,10 +2264,10 @@ public class ResultadoAccionesBusiness implements ResultadoAccionesBusinessLocal
   }
 
   /**
-   * Recupera una instancia de {@link TbServicio} seg˙n su n˙mero de servicio.
+   * Recupera una instancia de {@link TbServicio} segun su numero de servicio.
    *
-   * @param s           SesiÛn de Hibernate.
-   * @param numServicio N˙mero de servicio a buscar.
+   * @param s           Sesion de Hibernate.
+   * @param numServicio Numero de servicio a buscar.
    * @return Instancia de {@code TbServicio} si se encuentra, o {@code null} en caso contrario.
    */
   private TbServicio obtenerTbServicioPorNumero(Session s, int numServicio) {
@@ -2276,15 +2276,15 @@ public class ResultadoAccionesBusiness implements ResultadoAccionesBusinessLocal
   }
 
   /**
-   * Recupera la lista de suministros habilitados asociados a un n˙mero de predio especÌfico.
+   * Recupera la lista de suministros habilitados asociados a un numero de predio especifico.
    *
    * <p>Utiliza la consulta nombrada {@code TbSuministro.findSuministrosHabilitadoByNumPredio}
-   * para filtrar ˙nicamente los suministros en estado habilitado.</p>
+   * para filtrar unicamente los suministros en estado habilitado.</p>
    *
-   * @param s         SesiÛn de Hibernate utilizada para ejecutar la consulta.
-   * @param numPredio N˙mero de predio del cual se desean obtener los suministros habilitados.
+   * @param s         Sesion de Hibernate utilizada para ejecutar la consulta.
+   * @param numPredio Numero de predio del cual se desean obtener los suministros habilitados.
    * @return Lista de suministros habilitados asociados al predio especificado. Si no existen,
-   * retorna una lista vacÌa.
+   * retorna una lista vacia.
    */
   public List<TbSuministro> obtenerSuministrosHabilitadoByNumPredio(Session s, Long numPredio) {
     return s.createNamedQuery("TbSuministro.findSuministrosHabilitadoByNumPredio",
@@ -2292,12 +2292,12 @@ public class ResultadoAccionesBusiness implements ResultadoAccionesBusinessLocal
   }
 
   /**
-   * Obtiene la conexiÛn de agua para un n˙mero de inscripciÛn dado.
+   * Obtiene la conexion de agua para un numero de inscripcion dado.
    *
-   * @param s              SesiÛn de Hibernate.
-   * @param numInscripcion N˙mero de inscripciÛn del suministro.
-   * @return ConexiÛn de agua correspondiente.
-   * @throws ExceptionAdministrarResultadoAcciones Si no se encuentra la conexiÛn.
+   * @param s              Sesion de Hibernate.
+   * @param numInscripcion Numero de inscripcion del suministro.
+   * @return Conexion de agua correspondiente.
+   * @throws ExceptionAdministrarResultadoAcciones Si no se encuentra la conexion.
    */
   private TbConexionAgua obtenerTbConexionAguaPorInscripcion(Session s, Long numInscripcion)
       throws ExceptionAdministrarResultadoAcciones {
@@ -2308,11 +2308,11 @@ public class ResultadoAccionesBusiness implements ResultadoAccionesBusinessLocal
   }
 
   /**
-   * Obtiene la conexiÛn de desag¸e para un n˙mero de inscripciÛn dado.
+   * Obtiene la conexion de desague para un numero de inscripcion dado.
    *
-   * @param s              SesiÛn de Hibernate.
-   * @param numInscripcion N˙mero de inscripciÛn del suministro.
-   * @return ConexiÛn de desag¸e correspondiente o {@code null} si no existe.
+   * @param s              Sesion de Hibernate.
+   * @param numInscripcion Numero de inscripcion del suministro.
+   * @return Conexion de desague correspondiente o {@code null} si no existe.
    */
   private TbConexionDesague obtenerTbConexionDesaguePorInscripcion(Session s, Long numInscripcion) {
     return s.createNamedQuery("TbConexionDesague.findByNumInscripcion", TbConexionDesague.class)
@@ -2322,8 +2322,8 @@ public class ResultadoAccionesBusiness implements ResultadoAccionesBusinessLocal
   /**
    * Recupera un detalle de resultado asociado a un servicio.
    *
-   * @param s        SesiÛn de Hibernate.
-   * @param idAccion Identificador de la acciÛn.
+   * @param s        Sesion de Hibernate.
+   * @param idAccion Identificador de la accion.
    * @return Detalle del resultado o {@code null} si no existe.
    */
   private TbResultadoDetalle obtenerTbResultadoDetallePorIdAccion(Session s, Long idAccion) {
@@ -2332,12 +2332,12 @@ public class ResultadoAccionesBusiness implements ResultadoAccionesBusinessLocal
   }
 
   /**
-   * Obtiene el tipo de observaciÛn seg˙n su cÛdigo.
+   * Obtiene el tipo de observacion segun su codigo.
    *
-   * @param s                  SesiÛn de Hibernate.
-   * @param codTipoObservacion CÛdigo del tipo de observaciÛn.
-   * @return Tipo de observaciÛn correspondiente.
-   * @throws ExceptionAdministrarResultadoAcciones Si no se encuentra el tipo de observaciÛn.
+   * @param s                  Sesion de Hibernate.
+   * @param codTipoObservacion Codigo del tipo de observacion.
+   * @return Tipo de observacion correspondiente.
+   * @throws ExceptionAdministrarResultadoAcciones Si no se encuentra el tipo de observacion.
    */
   private TbTipoObservacion obtenerTbTipoObservacion(Session s, String codTipoObservacion) {
     return s.createNamedQuery("TbTipoObservacion.findByCodTipoObservacion", TbTipoObservacion.class)
@@ -2347,9 +2347,9 @@ public class ResultadoAccionesBusiness implements ResultadoAccionesBusinessLocal
   }
 
   /**
-   * Obtiene el medidor seg˙n su identificador.
+   * Obtiene el medidor segun su identificador.
    *
-   * @param s         SesiÛn de Hibernate.
+   * @param s         Sesion de Hibernate.
    * @param idMedidor Identificador del medidor.
    * @return Medidor correspondiente.
    * @throws ExceptionAdministrarResultadoAcciones Si el medidor no existe.
@@ -2364,8 +2364,8 @@ public class ResultadoAccionesBusiness implements ResultadoAccionesBusinessLocal
   /**
    * Obtiene el ID del medidor asignado al suministro indicado.
    *
-   * @param s             SesiÛn de Hibernate.
-   * @param numSuministro N˙mero del suministro.
+   * @param s             Sesion de Hibernate.
+   * @param numSuministro Numero del suministro.
    * @return ID del medidor asignado.
    * @throws ExceptionAdministrarResultadoAcciones Si el suministro no tiene medidor asignado.
    */
@@ -2378,10 +2378,10 @@ public class ResultadoAccionesBusiness implements ResultadoAccionesBusinessLocal
   }
 
   /**
-   * Recupera el resultado asociado a una acciÛn especÌfica.
+   * Recupera el resultado asociado a una accion especifica.
    *
-   * @param s        SesiÛn de Hibernate.
-   * @param idAccion Identificador de la acciÛn.
+   * @param s        Sesion de Hibernate.
+   * @param idAccion Identificador de la accion.
    * @return Resultado correspondiente o {@code null} si no se encuentra.
    */
   private TbResultados obtenerTbResultadosPorIdAccion(Session s, Long idAccion) {
@@ -2390,11 +2390,11 @@ public class ResultadoAccionesBusiness implements ResultadoAccionesBusinessLocal
   }
 
   /**
-   * Recupera el ˙ltimo impedimento registrado para un n˙mero de inscripciÛn dado.
+   * Recupera el ultimo impedimento registrado para un numero de inscripcion dado.
    *
-   * @param s              SesiÛn de Hibernate.
-   * @param numInscripcion N˙mero de inscripciÛn del suministro.
-   * @return ⁄ltimo impedimento encontrado o {@code null} si no existe.
+   * @param s              Sesion de Hibernate.
+   * @param numInscripcion Numero de inscripcion del suministro.
+   * @return ultimo impedimento encontrado o {@code null} si no existe.
    */
   private TbClienteImpedimento obtenerUltimoImpedimentoNumInscripcion(Session s,
       Long numInscripcion) {
@@ -2404,13 +2404,13 @@ public class ResultadoAccionesBusiness implements ResultadoAccionesBusinessLocal
   }
 
   /**
-   * Obtiene una lista de solicitudes de servicio anuladas seg˙n n˙mero de inscripciÛn, fecha de
+   * Obtiene una lista de solicitudes de servicio anuladas segun numero de inscripcion, fecha de
    * registro y estado.
    *
-   * @param s                 SesiÛn de Hibernate.
-   * @param numInscripcion    N˙mero de inscripciÛn del suministro.
+   * @param s                 Sesion de Hibernate.
+   * @param numInscripcion    Numero de inscripcion del suministro.
    * @param fechaRegistro     Fecha de registro de la solicitud.
-   * @param idEstadoAtencionT CÛdigo del estado de atenciÛn.
+   * @param idEstadoAtencionT Codigo del estado de atencion.
    * @return Lista de solicitudes de servicio coincidentes.
    */
   private List<TbSolicitudServicio> obtenerTbSolicitudServicioAnuladoPorSuministroFecha(Session s,
@@ -2422,11 +2422,11 @@ public class ResultadoAccionesBusiness implements ResultadoAccionesBusinessLocal
   }
 
   /**
-   * Busca la lista de TbSolicitudServiciosSolicitados por n˙mero de solicitud.
+   * Busca la lista de TbSolicitudServiciosSolicitados por numero de solicitud.
    *
-   * @param s            SesiÛn Hibernate activa
-   * @param numSolicitud N˙mero de solicitud
-   * @return Lista de TbSolicitudServiciosSolicitados, lista vacÌa si no hay resultados.
+   * @param s            Sesion Hibernate activa
+   * @param numSolicitud Numero de solicitud
+   * @return Lista de TbSolicitudServiciosSolicitados, lista vacia si no hay resultados.
    */
   private List<TbSolicitudServiciosSolicitados> buscarTbSolicitudServiciosSolicitadosPorNumSolicitud(
       Session s, Long numSolicitud) {
@@ -2436,17 +2436,17 @@ public class ResultadoAccionesBusiness implements ResultadoAccionesBusinessLocal
   }
 
   /**
-   * Obtiene el ˙ltimo ciclo de mediciÛn registrado para el suministro especificado, considerando la
+   * Obtiene el ultimo ciclo de medicion registrado para el suministro especificado, considerando la
    * provincia, distrito y ciclo asociados.
    *
    * <p>La consulta construida con Criteria API filtra por los identificadores del
    * ciclo relacionados con el {@code TbSuministro}, y ordena los resultados de forma descendente
-   * por aÒo y mes de periodo, devolviendo solo el m·s reciente.</p>
+   * por a√±o y mes de periodo, devolviendo solo el mas reciente.</p>
    *
-   * @param s            SesiÛn de Hibernate utilizada para construir y ejecutar la consulta.
-   * @param tbSuministro Suministro desde el cual se extraen los criterios de b˙squeda: provincia,
+   * @param s            Sesion de Hibernate utilizada para construir y ejecutar la consulta.
+   * @param tbSuministro Suministro desde el cual se extraen los criterios de busqueda: provincia,
    *                     distrito y ciclo.
-   * @return El ˙ltimo {@code TbCicloMedicion} correspondiente al suministro, o {@code null} si no
+   * @return El ultimo {@code TbCicloMedicion} correspondiente al suministro, o {@code null} si no
    * se encuentra ninguno.
    */
   public TbCicloMedicion obtenerUltimoTbCicloMedicion(Session s, TbSuministro tbSuministro) {

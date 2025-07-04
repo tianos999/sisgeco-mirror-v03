@@ -45,7 +45,7 @@ public class Util_Request {
         	/*
             int longitudCadenaMaxima = entidad.getDeclaredField(atributo).getAnnotation(javax.persistence.Column.class).length();
             if (valor.length() > longitudCadenaMaxima) {
-                throw new RuntimeException(etiqueta + " EXCEDE EL TAMAÑO PERMITIDO (" + longitudCadenaMaxima + " CARACTERES)");
+                throw new RuntimeException(etiqueta + " EXCEDE EL TAMAÃ‘O PERMITIDO (" + longitudCadenaMaxima + " CARACTERES)");
             }
             */
         	

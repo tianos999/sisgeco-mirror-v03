@@ -962,7 +962,7 @@ public class ControladorSeguridad {
              tbProgramaMantenimientoObras.setIdUsuarioRegistro(idUsuarioRegistro);
              tbProgramaMantenimientoObras.setNombreUsuarioRegistro(servicioUsuario.getUsuario().getNombreCalculado());
              */
-            respuesta.setMensaje("SE GUARDÓ NOTIFICACIONES DE CORREO A USUARIO " + idUsuario);
+            respuesta.setMensaje("SE GUARDÃ“ NOTIFICACIONES DE CORREO A USUARIO " + idUsuario);
             respuesta.setId(TO_Respuesta.EXITO);
             respuesta.setData(idUsuario);
         } catch (Exception ex) {
@@ -1067,7 +1067,7 @@ public class ControladorSeguridad {
             tbNotificacionSisgeco.setNombreUsuarioRegistro(servicioUsuario.getUsuarioLogueado());
             mygestionDelegate.guardarNotificacionSisgeco(tbNotificacionSisgeco);
             respuesta.setId(TO_Respuesta.EXITO);
-            respuesta.setMensaje("SE GUARDÓ CORRECTAMENTE LA NOTIFICACIÓN");
+            respuesta.setMensaje("SE GUARDÃ“ CORRECTAMENTE LA NOTIFICACIÃ“N");
         } catch (ExceptionComercial ec) {
             respuesta.setId(TO_Respuesta.FRACASO);
             respuesta.setMensaje(ec.toString());

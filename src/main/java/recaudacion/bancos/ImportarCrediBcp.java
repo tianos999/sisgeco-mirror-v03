@@ -42,7 +42,7 @@ public class ImportarCrediBcp implements MetodosImportacion<RegistroInterpretado
 		try {
 			BufferedReader buf = new BufferedReader(new FileReader(archivo));
 			String string;
-			/* Archivo no tiene cabecera, como los demás archivos de banco */
+			/* Archivo no tiene cabecera, como los demas archivos de banco */
 			while ((string = buf.readLine()) != null && string.trim().length() >= 104) {
 				if (esPagoAceptadoCrediBcp(string)) {
 					ai.add(leerLinea(string.trim()));

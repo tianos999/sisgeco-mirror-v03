@@ -39,7 +39,7 @@ public class TbProblemaFacade extends AbstractFacade<TbProblema> implements TbPr
             TbProblema tbProblema = (TbProblema) s.get(TbProblema.class, problema.getId_corr_tb_problemas());
             finalizarProcesoProblema(s, tbProblema, problema.getDias_transcurridos_conformidad_notificada());                        
         }
-        return "SE FINALIZARON " + listaProblemasParaFinalizar.size() + " PROBLEMA(S) AUTOM¡TICAMENTE";        
+        return "SE FINALIZARON " + listaProblemasParaFinalizar.size() + " PROBLEMA(S) AUTOM√ìTICAMENTE";        
     }  
     
     @Override
@@ -76,8 +76,8 @@ public class TbProblemaFacade extends AbstractFacade<TbProblema> implements TbPr
     public void derivarProblemaFinalizado(Session s, TbProblema tbProblema, Integer diasTranscurridosConformidadNotificada, Date fecha) {        
         TbSeguimientoProblema tbSeguimientoProblema = new TbSeguimientoProblema();
         TbSeguimientoProblema tbSeguimientoProblemaUltimo = buscarUltimoSeguimientoProblema(s, tbProblema.getIdCorrTbProblemas());
-        String tareaAreaActual = "SE FINALIZ” EL PROCESO DEL PROBLEMA N∞ " + tbProblema.getIdCorrTbProblemas() + " PORQUE VENCÕO EL PLAZO DE 3 DÕAS PARA RESPONDER ATENCI”N" + " (" + diasTranscurridosConformidadNotificada + " DIA(S))";
-        // AHORA A PESAR QUE YA EST… EN CLIENTE SE GENERAR¡ MOVIMIENTO DE FINALIZACI”N PARA TENER SEGUIMEINTO ASÕ LO HAYAN ENVIADO A CLIENTE
+        String tareaAreaActual = "SE FINALIZ√ì EL PROCESO DEL PROBLEMA Nro " + tbProblema.getIdCorrTbProblemas() + " PORQUE VENC√çO EL PLAZO DE 3 D√çAS PARA RESPONDER ATENCI√ìN" + " (" + diasTranscurridosConformidadNotificada + " DIA(S))";
+        // AHORA A PESAR QUE YA ESTA EN CLIENTE SE GENERARA MOVIMIENTO DE FINALIZACION PARA TENER SEGUIMEINTO ASI LO HAYAN ENVIADO A CLIENTE
         //if (!Parametro.IdArea_CLIENTE.getVal().equals(tbSeguimientoReclamosUltimo.getIdAreaSiguienteT())) {
             if (!Parametro.IdArea_COMERCIALIZACION.getVal().equals(tbSeguimientoProblemaUltimo.getIdAreaSiguienteT())) {
                 tbSeguimientoProblema.setTbProblema(tbProblema);
@@ -85,7 +85,7 @@ public class TbProblemaFacade extends AbstractFacade<TbProblema> implements TbPr
                 tbSeguimientoProblema.setIdAreaActualT(tbSeguimientoProblemaUltimo.getIdAreaSiguienteT());
                 tbSeguimientoProblema.setTareaAreaActual(tareaAreaActual);
                 tbSeguimientoProblema.setIdAreaSiguienteT(Parametro.IdArea_COMERCIALIZACION.getVal());
-                tbSeguimientoProblema.setTareaAreaSiguiente("INFORMAR A CLIENTE. (DERIVACI”N AUTOM¡TICA)");
+                tbSeguimientoProblema.setTareaAreaSiguiente("INFORMAR A CLIENTE. (DERIVACI√ìN AUTOM√ÅTICA)");
                 tbSeguimientoProblema.setFechaSeguimiento(fecha);
                 tbSeguimientoProblema.setIdUsuario(Parametro.idUsuarioSistema_USUARIO_SISTEMA_1.getVal());
                 s.save(tbSeguimientoProblema);
@@ -98,7 +98,7 @@ public class TbProblemaFacade extends AbstractFacade<TbProblema> implements TbPr
             tbSeguimientoProblema.setIdAreaActualT(Parametro.IdArea_COMERCIALIZACION.getVal());
             tbSeguimientoProblema.setTareaAreaActual("INFORMAR A CLIENTE. " + tareaAreaActual);
             tbSeguimientoProblema.setIdAreaSiguienteT(Parametro.IdArea_CLIENTE.getVal());
-            tbSeguimientoProblema.setTareaAreaSiguiente("ARCHIVAR PROBLEMA. (DERIVACI”N AUTOM¡TICA)");
+            tbSeguimientoProblema.setTareaAreaSiguiente("ARCHIVAR PROBLEMA. (DERIVACI√ìN AUTOM√ÅTICA)");
             tbSeguimientoProblema.setFechaSeguimiento(fecha);
             tbSeguimientoProblema.setIdUsuario(Parametro.idUsuarioSistema_USUARIO_SISTEMA_1.getVal());
             s.save(tbSeguimientoProblema);
@@ -121,7 +121,7 @@ public class TbProblemaFacade extends AbstractFacade<TbProblema> implements TbPr
     private void registrarComportamientoComercialFinalizacionProblema(Session s, TbProblema tbProblema, Integer diasTranscurridosConformidadNotificada, Date fecha) throws Exception {
         if(tbProblema.getTbSuministro() != null) {            
             TbComportamientoComercial comportamientoComercial = new TbComportamientoComercial();            
-            comportamientoComercial.setDescripcion("PROBLEMA N∞ " + tbProblema.getIdCorrTbProblemas()+ " FINALIZ” PORQUE VENCÕO EL PLAZO DE 3 DÕAS PARA RESPONDER ATENCI”N " + " (" + diasTranscurridosConformidadNotificada + " DIA(S)) (AUTOMATICO)");
+            comportamientoComercial.setDescripcion("PROBLEMA Nro " + tbProblema.getIdCorrTbProblemas()+ " FINALIZ√ì PORQUE VENC√çO EL PLAZO DE 3 D√çAS PARA RESPONDER ATENCI√ìN " + " (" + diasTranscurridosConformidadNotificada + " DIA(S)) (AUTOMATICO)");
             comportamientoComercial.setFechaProceso(fecha);
             comportamientoComercial.setIdTipoAnexo(Parametro.IdAnexo_FINALIZACION_PROBLEMA.getVal());
             comportamientoComercial.setNumAnexo(tbProblema.getIdCorrTbProblemas().toString());
@@ -134,6 +134,6 @@ public class TbProblemaFacade extends AbstractFacade<TbProblema> implements TbPr
     @Override
     public void verificarTieneQueja(TbProblema tbProblema) {
         if (tbProblema == null) throw new ExceptionComercial("PROBLEMA NO EXISTE.");
-        if (Boolean.TRUE.equals(tbProblema.getFlagTieneQueja()) && !Boolean.TRUE.equals(tbProblema.getFlagQuejaAtendida())) throw new ExceptionComercial("PROBLEMA TIENE LA QUEJA N∞ " + tbProblema.getIdCorrQueja() + " EN CURSO");
+        if (Boolean.TRUE.equals(tbProblema.getFlagTieneQueja()) && !Boolean.TRUE.equals(tbProblema.getFlagQuejaAtendida())) throw new ExceptionComercial("PROBLEMA TIENE LA QUEJA Nro " + tbProblema.getIdCorrQueja() + " EN CURSO");
     }
 }

@@ -27,12 +27,12 @@ public class RespuestaData {
 	private Boolean flagAutorizaCuotaInicial;
 	private Boolean flagAutorizaNumeroCuotas;
 	private Boolean flagPermiteUnRecibo;
-	private BigDecimal totalDeuda;// Incluído el monto del convenio activo
-	private BigDecimal totalDeudaSinMontoNoNegociable;// Incluído el monto del convenio activo
+	private BigDecimal totalDeuda;// Incluido el monto del convenio activo
+	private BigDecimal totalDeudaSinMontoNoNegociable;// Incluido el monto del convenio activo
 	private BigDecimal saldoSuministro;
 	private BigDecimal diferenciaSaldoDeuda;
 	private int maximoCuotasPermitidas; // Para el caso de convenios por DU
-	private int totalRecibos; // Incluídos los convenios anteriores.
+	private int totalRecibos; // Incluidos los convenios anteriores.
 	private Long numSolicitud;
 	private String emailEPS;
 	private int maximoTamanoArchivoSubirMB;

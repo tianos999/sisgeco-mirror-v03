@@ -694,7 +694,7 @@ public class AdministrarReciboBusiness implements AdministrarReciboBusinessLocal
             int id_distrito = suministro.getIdDistrito();
             int id_ciclo = suministro.getTbCiclo().getTbCicloPK().getIdCiclo();
             //s.close();
-            mensaje = administrarReciboDAOLocal.generar_nota_recibo_refacturado_by_volumen(s, num_inscripcion, anio, mes, id_provincia, id_distrito, id_ciclo, consumo_agua, consumo_desague, consumo_area, codUsuario, numSolicitud);//Se agregÛ campo numSolicitud para emision de notas por Volumen
+            mensaje = administrarReciboDAOLocal.generar_nota_recibo_refacturado_by_volumen(s, num_inscripcion, anio, mes, id_provincia, id_distrito, id_ciclo, consumo_agua, consumo_desague, consumo_area, codUsuario, numSolicitud);//Se agrego campo numSolicitud para emision de notas por Volumen
             TbNota tbNota = (TbNota) s.get(TbNota.class, Long.parseLong(mensaje));
             Date now = Calendar.getInstance().getTime();
             administrarReciboDAOLocal.registrarComportamientoComercialEmitirNota(s, tbNota, Parametro.IdAnexo_EMITIR_NOTA_REGULARIZACION_VOLUMEN, now);
@@ -942,9 +942,9 @@ public class AdministrarReciboBusiness implements AdministrarReciboBusinessLocal
                 verlog.info("Total Rutas Reparto = " + BajarReciboRutasReparto.size());
                 sqlr.guardarReciboFacturacionRutasReparto(BajarReciboRutasReparto);
 
-                verlog.info("Consulta de Desag¸e industrial facturado");
+                verlog.info("Consulta de Desag√∫e industrial facturado");
                 List<fac_TableBeanBinding_Baja_Desague_Industrial_Facturado> listaDesagueIndustrialFacturado = administrarReciboDAOLocal.bajarDesagueIndustrialFacturado(s, anio, mes, id_provincia, id_distrito, id_ciclo, idSector);
-                verlog.info("Total Desag¸e industrial facturado = " + listaDesagueIndustrialFacturado.size());
+                verlog.info("Total Desag√∫e industrial facturado = " + listaDesagueIndustrialFacturado.size());
                 sqlr.guardarDesagueIndustrialFacturado(listaDesagueIndustrialFacturado);
 
 //                verlog.info("Consulta de Caritas Suministro");
@@ -2415,7 +2415,7 @@ public class AdministrarReciboBusiness implements AdministrarReciboBusinessLocal
         recaudacionDiaria.setIdTipoComprobante(Parametro.IdTipoComprobante_BOLETA.getInt());
         recaudacionDiaria.setIdTipoDocumentoPagado(Parametro.IdTipoDocumentoPago_NOTA_COBRANZA.getInt());
         recaudacionDiaria.setMontoRecaudado(tbNotaCobranza.getTotalPendiente());
-        recaudacionDiaria.setMontoRedondeo(BigDecimal.ZERO); // NO SE APLICAR¡ REDONDEO
+        recaudacionDiaria.setMontoRedondeo(BigDecimal.ZERO); // NO SE APLICARA REDONDEO
         recaudacionDiaria.setNumInscripcion(tbNotaCobranza.getNumInscripcion());
         recaudacionDiaria.setFlagSaneamiento(Boolean.FALSE);
         recaudacionDiaria.setIdCorrOficinaRecaudacion(idCorrOficina);
@@ -2588,7 +2588,7 @@ public class AdministrarReciboBusiness implements AdministrarReciboBusinessLocal
             int id_ciclo = suministro.getTbCiclo().getTbCicloPK().getIdCiclo();
             int tipoTablaConsultar = Parametro.idTipoTablaConsultar_TB_SOLICITUD_APLICACION_MESES_REFACTURAR_CONCEPTOS.getInt();
             String recibosRefacturados = " ";
-            if (tbReclamo.getTbTipoReclamoProblema().getIdCorrTipoReclamoProblema() != (long) Parametro.idTipoReclamoProblema_CONSUMO_ATRIBUIBLE_USUARIO_ANTERIOR.getInt()) { //No es por consumo atribuÌble            
+            if (tbReclamo.getTbTipoReclamoProblema().getIdCorrTipoReclamoProblema() != (long) Parametro.idTipoReclamoProblema_CONSUMO_ATRIBUIBLE_USUARIO_ANTERIOR.getInt()) { //No es por consumo atribuible            
                 Collection<TbSolicitudAplicacionMesesRefacturar> tbSolicitudAplicacionMesesRefacturarCollection = tbSolicitudAplicacion.getTbSolicitudAplicacionMesesRefacturarCollection();
                 for (TbSolicitudAplicacionMesesRefacturar tbSolicitudAplicacionMesesRefacturar : tbSolicitudAplicacionMesesRefacturarCollection) {
                     BigDecimal numeroPatron = new BigDecimal("0.00");
@@ -2600,7 +2600,7 @@ public class AdministrarReciboBusiness implements AdministrarReciboBusinessLocal
                             if (tbSolicitudAplicacionMesesRefacturar.getMonto().compareTo(numeroPatron) > 0) {
                                 mensaje = administrarReciboDAOLocal.generar_nota_recibo_refacturado_by_monto(s, tipoTablaConsultar, tbSolicitudAplicacionMesesRefacturar.getIdTipoDocumentoPago(), tbReciboFacturacion.getIdCorrRecfac(), servicioUsuario.getDniUsuario(), tbSolicitudAplicacionMesesRefacturar.getIdCorrSolicitudAplicacionMesesRefacturar());
                             } else if (tbSolicitudAplicacionMesesRefacturar.getVolumen() >= 0) {
-                                    mensaje = administrarReciboDAOLocal.generar_nota_recibo_refacturado_by_volumen(s, suministro.getNumInscripcion(), tbReciboFacturacion.getAnioFacturacion(), tbReciboFacturacion.getMesFacturacion(), id_provincia, id_distrito, id_ciclo, tbReciboFacturacion.getVolumenAgua() == 0 ? 0 : tbSolicitudAplicacionMesesRefacturar.getVolumen(), tbReciboFacturacion.getVolumenDesague() == 0 ? 0 : tbSolicitudAplicacionMesesRefacturar.getVolumen(), BigDecimal.ZERO, servicioUsuario.getDniUsuario(), Long.valueOf(0));//Se agregÛ campo numSolicitud para emision de notas por Volumen    
+                                    mensaje = administrarReciboDAOLocal.generar_nota_recibo_refacturado_by_volumen(s, suministro.getNumInscripcion(), tbReciboFacturacion.getAnioFacturacion(), tbReciboFacturacion.getMesFacturacion(), id_provincia, id_distrito, id_ciclo, tbReciboFacturacion.getVolumenAgua() == 0 ? 0 : tbSolicitudAplicacionMesesRefacturar.getVolumen(), tbReciboFacturacion.getVolumenDesague() == 0 ? 0 : tbSolicitudAplicacionMesesRefacturar.getVolumen(), BigDecimal.ZERO, servicioUsuario.getDniUsuario(), Long.valueOf(0));//Se agrego campo numSolicitud para emision de notas por Volumen    
                             } else mensaje = administrarReciboDAOLocal.generar_nota_recibo_refacturado_by_monto(s, tipoTablaConsultar, tbSolicitudAplicacionMesesRefacturar.getIdTipoDocumentoPago(), tbReciboFacturacion.getIdCorrRecfac(), servicioUsuario.getDniUsuario(), tbSolicitudAplicacionMesesRefacturar.getIdCorrSolicitudAplicacionMesesRefacturar());//pagarNotaReciboFacturacionPagoCero(tbReciboFacturacion, s); SIGNIFICA QUE LA FACTURA SE VA A REBAJAR EN SU TOTALIDAD                                                                               
                             
                             if (mensaje.contains("EXITO") && Short.valueOf(Parametro.IdTipoNotaGeneradaT_CREDITO.getVal()).equals(tbSolicitudAplicacionMesesRefacturar.getIdTipoNotaGeneradaT()))  cantNotasCredito++;
@@ -2620,11 +2620,11 @@ public class AdministrarReciboBusiness implements AdministrarReciboBusinessLocal
                         }
                     }
                 }
-                if (cantNotasCredito != 0 || cantNotasDebito != 0) mensaje = "SE GENER” " + cantNotasCredito + " NOTA(S) DE CR…DITO, " + cantNotasDebito + " NOTA(S) DE D…BITO.";
+                if (cantNotasCredito != 0 || cantNotasDebito != 0) mensaje = "SE GENER√Å " + cantNotasCredito + " NOTA(S) DE CR√âDITO, " + cantNotasDebito + " NOTA(S) DE D√âBITO.";
                 else mensaje = "SE GENERARON NOTAS SATISFACTORIAMENTE.";
             } else {
                 if(!flagSinSeparacionDeuda) mensaje = administrarReciboDAOLocal.atenderReclamoConsumoAtribuibleUsuarioAnterior(s, suministro.getNumInscripcion(), servicioUsuario.getDniUsuario(), Parametro.IdTipoFinalizacionReclamoT_CONSUMO_ATRIBUIBLE_USUARIO_ANTERIOR_SOLICITUD_APLICACION.getInt(), numSolicitudAplicacion, numRecibos);
-                else mensaje = "SE FINALIZ” SOLICITUD DE APLICACI”N SATISFACTORIAMENTE.";
+                else mensaje = "SE FINALIZ√ì SOLICITUD DE APLICACI√ìN SATISFACTORIAMENTE.";
             }
             tx.commit();
             s.close();//Para tener actualizados los atributos de la entidad modificados por SP, cerrar y abrir sesion
@@ -2667,7 +2667,7 @@ public class AdministrarReciboBusiness implements AdministrarReciboBusinessLocal
             int id_ciclo = suministro.getTbCiclo().getTbCicloPK().getIdCiclo();
             int tipoTablaConsultar = Parametro.idTipoTablaConsultar_TB_QUEJA_MESES_REFACTURAR_CONCEPTOS.getInt();
             String recibosRefacturados = " ";
-            if (tbQueja.getTbTipoReclamoProblema().getIdCorrTipoReclamoProblema() != (long) Parametro.idTipoReclamoProblema_CONSUMO_ATRIBUIBLE_USUARIO_ANTERIOR.getInt()) { //No es por consumo atribuÌble            
+            if (tbQueja.getTbTipoReclamoProblema().getIdCorrTipoReclamoProblema() != (long) Parametro.idTipoReclamoProblema_CONSUMO_ATRIBUIBLE_USUARIO_ANTERIOR.getInt()) { //No es por consumo atribuible            
                 Collection<TbQuejaResolucionSunassMesesRefacturar> tbQuejaRefacturarCollection = tbQueja.getTbQuejaResolucionSunassMesesRefacturarCollection();
                 for (TbQuejaResolucionSunassMesesRefacturar tbQuejaResolucionSunassMesesRefacturar : tbQuejaRefacturarCollection) {
                     BigDecimal numeroPatron = new BigDecimal("0.00");
@@ -2683,7 +2683,7 @@ public class AdministrarReciboBusiness implements AdministrarReciboBusinessLocal
                                         tbReciboFacturacion.getAnioFacturacion(), tbReciboFacturacion.getMesFacturacion(), id_provincia, id_distrito, id_ciclo, 
                                         tbReciboFacturacion.getVolumenAgua() == 0 ? 0 : tbQuejaResolucionSunassMesesRefacturar.getVolumen(), 
                                         tbReciboFacturacion.getVolumenDesague() == 0 ? 0 : tbQuejaResolucionSunassMesesRefacturar.getVolumen(), 
-                                        BigDecimal.ZERO, servicioUsuario.getDniUsuario(), Long.valueOf(0));//Se agregÛ campo numSolicitud para emision de notas por Volumen    
+                                        BigDecimal.ZERO, servicioUsuario.getDniUsuario(), Long.valueOf(0));//Se agrego campo numSolicitud para emision de notas por Volumen    
                             } else mensaje = administrarReciboDAOLocal.generar_nota_recibo_refacturado_by_monto(s, tipoTablaConsultar, tbQuejaResolucionSunassMesesRefacturar.getIdTipoDocumentoPago(), tbReciboFacturacion.getIdCorrRecfac(), servicioUsuario.getDniUsuario(), tbQuejaResolucionSunassMesesRefacturar.getIdCorrQuejaResolucionSunassMesesRefacturar());//pagarNotaReciboFacturacionPagoCero(tbReciboFacturacion, s); SIGNIFICA QUE LA FACTURA SE VA A REBAJAR EN SU TOTALIDAD                                                   
                             
                             if (mensaje.contains("EXITO") && Short.valueOf(Parametro.IdTipoNotaGeneradaT_CREDITO.getVal()).equals(tbQuejaResolucionSunassMesesRefacturar.getIdTipoNotaGeneradaT())) cantNotasCredito++;
@@ -2704,12 +2704,12 @@ public class AdministrarReciboBusiness implements AdministrarReciboBusinessLocal
                         }
                     }
                 }
-                if (cantNotasCredito != 0 || cantNotasDebito != 0) mensaje = "SE GENER” " + cantNotasCredito + " NOTA(S) DE CR…DITO, " + cantNotasDebito + " NOTA(S) DE D…BITO.";
+                if (cantNotasCredito != 0 || cantNotasDebito != 0) mensaje = "SE GENER√Å " + cantNotasCredito + " NOTA(S) DE CR√âDITO, " + cantNotasDebito + " NOTA(S) DE D√âBITO.";
                 else mensaje = "SE GENERARON NOTAS SATISFACTORIAMENTE.";               
             } else {
                 //System.out.println("falta programar por separacion de deuda :(");
                 if(!flagSinSeparacionDeuda) mensaje = administrarReciboDAOLocal.atenderReclamoConsumoAtribuibleUsuarioAnterior(s, suministro.getNumInscripcion(), servicioUsuario.getDniUsuario(), Parametro.IdTipoFinalizacionReclamoT_REFACTURACION_QUEJA.getInt(), numQueja, numRecibos);
-                else mensaje = "SE FINALIZ” QUEJA SATISFACTORIAMENTE.";
+                else mensaje = "SE FINALIZ√ì QUEJA SATISFACTORIAMENTE.";
             }
             tx.commit();
             s.close();//Para tener actualizados los atributos de la entidad modificados por SP, cerrar y abrir sesion
@@ -2741,7 +2741,7 @@ public class AdministrarReciboBusiness implements AdministrarReciboBusinessLocal
             tx = s.beginTransaction();
             tx.begin();
             TbRecursoReconsideracion tbRecursoReconsideracion = (TbRecursoReconsideracion) s.get(TbRecursoReconsideracion.class, numRecursoReconsideracion);
-            if (tbRecursoReconsideracion == null) throw new ExceptionComercial("RECURSO DE RECONSIDERACI”N NO ENCONTRADO");
+            if (tbRecursoReconsideracion == null) throw new ExceptionComercial("RECURSO DE RECONSIDERACI√ìN NO ENCONTRADO");
             TbReclamo tbReclamo = tbRecursoReconsideracion.getTbReclamo();
             if (tbReclamo == null) throw new ExceptionComercial("RECLAMO NO ENCONTRADO");           
             TbSuministro suministro = tbReclamo.getTbSuministro();
@@ -2754,7 +2754,7 @@ public class AdministrarReciboBusiness implements AdministrarReciboBusinessLocal
             String recibosRefacturados = " ";
             TbNegociacion tbNegociacion = (TbNegociacion) s.createNamedQuery("TbNegociacion.findByIdRecursoReconsideracion").setParameter("idCorrRecursoReconsideracion", tbRecursoReconsideracion.getIdCorrRecursoReconsideracion()).uniqueResult();
             if (tbNegociacion != null) {
-                if (tbReclamo.getTbTipoReclamoProblema().getIdCorrTipoReclamoProblema() != (long) Parametro.idTipoReclamoProblema_CONSUMO_ATRIBUIBLE_USUARIO_ANTERIOR.getInt()) { //No es por consumo atribuÌble
+                if (tbReclamo.getTbTipoReclamoProblema().getIdCorrTipoReclamoProblema() != (long) Parametro.idTipoReclamoProblema_CONSUMO_ATRIBUIBLE_USUARIO_ANTERIOR.getInt()) { //No es por consumo atribuible
                     Collection<TbRecursoReconsideracionMesesRefacturar> tbRecursoReconsideracionMesesRefacturarCollection = tbNegociacion.getTbRecursoReconsideracionMesesRefacturarCollection();
                     for (TbRecursoReconsideracionMesesRefacturar tbRecursoReconsideracionMesesRefacturar : tbRecursoReconsideracionMesesRefacturarCollection) {
                         BigDecimal numeroPatron = new BigDecimal("0.00");
@@ -2765,7 +2765,7 @@ public class AdministrarReciboBusiness implements AdministrarReciboBusinessLocal
                                 if (tbRecursoReconsideracionMesesRefacturar.getMonto().compareTo(numeroPatron) > 0) {
                                     mensaje = administrarReciboDAOLocal.generar_nota_recibo_refacturado_by_monto(s, tipoTablaConsultar, tbRecursoReconsideracionMesesRefacturar.getIdTipoDocumentoPago(), tbReciboFacturacion.getIdCorrRecfac(), servicioUsuario.getDniUsuario(), tbRecursoReconsideracionMesesRefacturar.getIdCorrRecursoReconsideracionMesesRefacturar());
                                 } else if (tbRecursoReconsideracionMesesRefacturar.getVolumen() >= 0) {
-                                    mensaje = administrarReciboDAOLocal.generar_nota_recibo_refacturado_by_volumen(s, suministro.getNumInscripcion(), tbReciboFacturacion.getAnioFacturacion(), tbReciboFacturacion.getMesFacturacion(), id_provincia, id_distrito, id_ciclo, tbReciboFacturacion.getVolumenAgua() == 0 ? 0 : tbRecursoReconsideracionMesesRefacturar.getVolumen(), tbReciboFacturacion.getVolumenDesague() == 0 ? 0 : tbRecursoReconsideracionMesesRefacturar.getVolumen(), BigDecimal.ZERO, servicioUsuario.getDniUsuario(), Long.valueOf(0));//Se agregÛ campo numSolicitud para emision de notas por Volumen                             
+                                    mensaje = administrarReciboDAOLocal.generar_nota_recibo_refacturado_by_volumen(s, suministro.getNumInscripcion(), tbReciboFacturacion.getAnioFacturacion(), tbReciboFacturacion.getMesFacturacion(), id_provincia, id_distrito, id_ciclo, tbReciboFacturacion.getVolumenAgua() == 0 ? 0 : tbRecursoReconsideracionMesesRefacturar.getVolumen(), tbReciboFacturacion.getVolumenDesague() == 0 ? 0 : tbRecursoReconsideracionMesesRefacturar.getVolumen(), BigDecimal.ZERO, servicioUsuario.getDniUsuario(), Long.valueOf(0));//Se agrego campo numSolicitud para emision de notas por Volumen                             
                                 } else mensaje = administrarReciboDAOLocal.generar_nota_recibo_refacturado_by_monto(s, tipoTablaConsultar, tbRecursoReconsideracionMesesRefacturar.getIdTipoDocumentoPago(), tbReciboFacturacion.getIdCorrRecfac(), servicioUsuario.getDniUsuario(), tbRecursoReconsideracionMesesRefacturar.getIdCorrRecursoReconsideracionMesesRefacturar());//pagarNotaReciboFacturacionPagoCero(tbReciboFacturacion, s); SIGNIFICA QUE LA FACTURA SE VA A REBAJAR EN SU TOTALIDAD                                            
                                 
                                 if (mensaje.contains("EXITO") && Short.valueOf(Parametro.IdTipoNotaGeneradaT_CREDITO.getVal()).equals(tbRecursoReconsideracionMesesRefacturar.getIdTipoNotaGeneradaT())) cantNotasCredito++;
@@ -2785,11 +2785,11 @@ public class AdministrarReciboBusiness implements AdministrarReciboBusinessLocal
                             }
                         }
                     }
-                    if (cantNotasCredito != 0 || cantNotasDebito != 0) mensaje = "SE GENER” " + cantNotasCredito + " NOTA(S) DE CR…DITO, " + cantNotasDebito + " NOTA(S) DE D…BITO.";
+                    if (cantNotasCredito != 0 || cantNotasDebito != 0) mensaje = "SE GENER√Å " + cantNotasCredito + " NOTA(S) DE CR√âDITO, " + cantNotasDebito + " NOTA(S) DE D√âBITO.";
                     else mensaje = "SE GENERARON NOTAS SATISFACTORIAMENTE.";
                 } else {
                     if(!flagSinSeparacionDeuda) mensaje = administrarReciboDAOLocal.atenderReclamoConsumoAtribuibleUsuarioAnterior(s, suministro.getNumInscripcion(), servicioUsuario.getDniUsuario(), Parametro.IdTipoFinalizacionReclamoT_CONSUMO_ATRIBUIBLE_USUARIO_ANTERIOR_RECONSIDERACION.getInt(), numRecursoReconsideracion, numRecibos);
-                    else mensaje = "SE FINALIZ” RECURSO DE RECONSIDERACI”N SATISFACTORIAMENTE.";                    
+                    else mensaje = "SE FINALIZ√ì RECURSO DE RECONSIDERACI√ìN SATISFACTORIAMENTE.";                    
                 }
                 tx.commit();
                 s.close();//Para tener actualizados los atributos de la entidad modificados por SP, cerrar y abrir sesion
@@ -2801,7 +2801,7 @@ public class AdministrarReciboBusiness implements AdministrarReciboBusinessLocal
                 //tbReclamoFacadeLocal.derivarReclamoFinalizado(s, tbReclamo, Parametro.IdTipoFinalizacionReclamoT_REFACTURACION.getInt(), recibosRefacturados);
                 tbReclamoFacadeLocal.finalizarProcesoReclamo(s, tbReclamo, (numRecibos == null) ? Parametro.IdTipoFinalizacionReclamoT_REFACTURACION_RECONSIDERACION : Parametro.IdTipoFinalizacionReclamoT_CONSUMO_ATRIBUIBLE_USUARIO_ANTERIOR_RECONSIDERACION, null, recibosRefacturados, tbRecursoReconsideracion.getIdCorrRecursoReconsideracion().toString(), false, null, Boolean.FALSE);
                 tx.commit();
-            } else throw new ExceptionComercial("NEGOCIACI”N NO ENCONTRADA");
+            } else throw new ExceptionComercial("NEGOCIACI√ìN NO ENCONTRADA");
         } catch (Exception e) {
             verlog.warn("AdministrarRecibosBusiness, generar_notas_recibo_refacturado_por_recurso_reconsideracion-------->" + e.getMessage());
             if (tx != null) tx.rollback();
@@ -2832,7 +2832,7 @@ public class AdministrarReciboBusiness implements AdministrarReciboBusinessLocal
             String recibosRefacturados = " ";
             if (tbReclamo != null) {
 //                 System.out.println("1");
-                if (tbReclamo.getTbTipoReclamoProblema().getIdCorrTipoReclamoProblema() != (long) Parametro.idTipoReclamoProblema_CONSUMO_ATRIBUIBLE_USUARIO_ANTERIOR.getInt()) { //No es por consumo atribuÌble                     
+                if (tbReclamo.getTbTipoReclamoProblema().getIdCorrTipoReclamoProblema() != (long) Parametro.idTipoReclamoProblema_CONSUMO_ATRIBUIBLE_USUARIO_ANTERIOR.getInt()) { //No es por consumo atribuible                     
                     Collection<TbReclamoMesesRefacturar> tbReclamoMesesRefacturarCollection = tbReclamo.getTbNegociacion().getTbReclamoMesesRefacturarCollection();
                     for (TbReclamoMesesRefacturar tbReclamoMesesRefacturar : tbReclamoMesesRefacturarCollection) {
                         BigDecimal numeroPatron = new BigDecimal("0.00");
@@ -2843,7 +2843,7 @@ public class AdministrarReciboBusiness implements AdministrarReciboBusinessLocal
                                 if (tbReclamoMesesRefacturar.getMonto().compareTo(numeroPatron) > 0) {
                                     mensaje = administrarReciboDAOLocal.generar_nota_recibo_refacturado_by_monto(s, tipoTablaConsultar, tbReclamoMesesRefacturar.getIdTipoDocumentoPago(), tbReciboFacturacion.getIdCorrRecfac(), servicioUsuario.getDniUsuario(), tbReclamoMesesRefacturar.getIdCorrReclamoMesesRefacturar());
                                 } else if (tbReclamoMesesRefacturar.getVolumen() >= 0) {
-                                    mensaje = administrarReciboDAOLocal.generar_nota_recibo_refacturado_by_volumen(s, suministro.getNumInscripcion(), tbReciboFacturacion.getAnioFacturacion(), tbReciboFacturacion.getMesFacturacion(), id_provincia, id_distrito, id_ciclo, tbReciboFacturacion.getVolumenAgua() == 0 ? 0 : tbReclamoMesesRefacturar.getVolumen(), tbReciboFacturacion.getVolumenDesague() == 0 ? 0 : tbReclamoMesesRefacturar.getVolumen(), BigDecimal.ZERO, servicioUsuario.getDniUsuario(), Long.valueOf(0));//Se agregÛ campo numSolicitud para emision de notas por Volumen
+                                    mensaje = administrarReciboDAOLocal.generar_nota_recibo_refacturado_by_volumen(s, suministro.getNumInscripcion(), tbReciboFacturacion.getAnioFacturacion(), tbReciboFacturacion.getMesFacturacion(), id_provincia, id_distrito, id_ciclo, tbReciboFacturacion.getVolumenAgua() == 0 ? 0 : tbReclamoMesesRefacturar.getVolumen(), tbReciboFacturacion.getVolumenDesague() == 0 ? 0 : tbReclamoMesesRefacturar.getVolumen(), BigDecimal.ZERO, servicioUsuario.getDniUsuario(), Long.valueOf(0));//Se agrego campo numSolicitud para emision de notas por Volumen
                                 } else mensaje = administrarReciboDAOLocal.generar_nota_recibo_refacturado_by_monto(s, tipoTablaConsultar, tbReclamoMesesRefacturar.getIdTipoDocumentoPago(), tbReciboFacturacion.getIdCorrRecfac(), servicioUsuario.getDniUsuario(), tbReclamoMesesRefacturar.getIdCorrReclamoMesesRefacturar()); //pagarNotaReciboFacturacionPagoCero(tbReciboFacturacion, s); SIGNIFICA QUE LA FACTURA SE VA A REBAJAR EN SU TOTALIDAD                                            
                                 
                                 if (mensaje.contains("EXITO") && Short.valueOf(Parametro.IdTipoNotaGeneradaT_CREDITO.getVal()).equals(tbReclamoMesesRefacturar.getIdTipoNotaGeneradaT()))  cantNotasCredito++;
@@ -2863,11 +2863,11 @@ public class AdministrarReciboBusiness implements AdministrarReciboBusinessLocal
                             }
                         }
                     }
-                    if (cantNotasCredito != 0 || cantNotasDebito != 0) mensaje = "SE GENER” " + cantNotasCredito + " NOTA(S) DE CR…DITO, " + cantNotasDebito + " NOTA(S) DE D…BITO.";
+                    if (cantNotasCredito != 0 || cantNotasDebito != 0) mensaje = "SE GENER√Å " + cantNotasCredito + " NOTA(S) DE CR√âDITO, " + cantNotasDebito + " NOTA(S) DE D√âBITO.";
                     else mensaje = "SE GENERARON NOTAS SATISFACTORIAMENTE.";                    
                 } else {
                     if(!flagSinSeparacionDeuda) mensaje = administrarReciboDAOLocal.atenderReclamoConsumoAtribuibleUsuarioAnterior(s, suministro.getNumInscripcion(), servicioUsuario.getDniUsuario(), Parametro.IdTipoFinalizacionReclamoT_CONSUMO_ATRIBUIBLE_USUARIO_ANTERIOR_RECLAMO.getInt(), numReclamo, numRecibos);
-                    else mensaje = "SE FINALIZ” RECLAMO SATISFACTORIAMENTE.";
+                    else mensaje = "SE FINALIZ√ì RECLAMO SATISFACTORIAMENTE.";
                 }
                 tx.commit();
                 s.close();//Para tener actualizados los atributos de la entidad modificados por SP, cerrar y abrir sesion
@@ -3033,12 +3033,11 @@ public class AdministrarReciboBusiness implements AdministrarReciboBusinessLocal
                 sqlr.guardarReciboFacturacionSectoresComerciales(BajarReciboSectoresComerciales);
                 verlog.debug("Total Rutas de Reparto = " + BajarReciboRutasReparto.size());
                 sqlr.guardarReciboFacturacionRutasReparto(BajarReciboRutasReparto);
-                verlog.debug("Consulta de Desag¸e industrial facturado");
+                verlog.debug("Consulta de Desag√∫e industrial facturado");
                 List<fac_TableBeanBinding_Baja_Desague_Industrial_Facturado> listaDesagueIndustrialFacturado = administrarReciboDAOLocal.bajarDesagueIndustrialFacturadoPeriodoSuministros(s, anio, mes, suministrosParaImpresion);
-                verlog.debug("Total Desag¸e industrial facturado = " + listaDesagueIndustrialFacturado.size());
+                verlog.debug("Total Desag√∫e industrial facturado = " + listaDesagueIndustrialFacturado.size());
                 sqlr.guardarDesagueIndustrialFacturado(listaDesagueIndustrialFacturado);
-//                List<fac_TableBeanBinding_Baja_Caritas_Suministro> listaCaritasSuministro = administrarReciboDAOLocal.BajarReciboCaritasSuministroIndividual(s, anio, mes, suministrosParaImpresion);
-//                sqlr.guardarCaritasSuministro(listaCaritasSuministro);
+                
                 List<fac_TableBeanBinding_Baja_QR_Visa_Suministro> listaQRVIsaSuministro = administrarReciboDAOLocal.BajarReciboQRVisaSuministroIndividual(s, anio, mes, suministrosParaImpresion);
                 sqlr.guardarCodigoQRVisauministro(listaQRVIsaSuministro);
                 /////////////////////////////////////////////////////////////////
@@ -3983,7 +3982,7 @@ public class AdministrarReciboBusiness implements AdministrarReciboBusinessLocal
         		.uniqueResult();
 
             if (tbAfiliadoPagoProgramadoVisanet == null) {
-                throw new ExceptionComercial("NO SE ENCONTR” PEDIDO " + idPedido);
+                throw new ExceptionComercial("NO SE ENCONTR√ì PEDIDO " + idPedido);
             } else {//GENERAMOS EL PEDIDO
                 tbAfiliadoPagoProgramadoVisanet.setToken(token);
                 tbAfiliadoPagoProgramadoVisanet.setNumeroTarjeta(numTarjeta);
@@ -3994,7 +3993,7 @@ public class AdministrarReciboBusiness implements AdministrarReciboBusinessLocal
                 s.persist(tbAfiliadoPagoProgramadoVisanet);
                 s.flush();
                 //Enviamos mensaje a correo
-                String asuntoEmail = "AFILIACI”N A D…BITO AUTOM¡TICO. ";
+                String asuntoEmail = "AFILIACI√ìN A D√âBITO AUTOM√ÅTICO. ";
                 
                 String mensajeMail = "";
                 String inicioDocumento = "<!DOCTYPE html><html lang='es'><head><meta charset='utf-8'></head><body style='font-family: Candara;'>";
@@ -4005,22 +4004,22 @@ public class AdministrarReciboBusiness implements AdministrarReciboBusinessLocal
                 mensajeMail += inicioDocumento;
                 mensajeMail += inicioContainer;
                 mensajeMail += "<img style='max-width: 100%' src='https://www.epsgrau.pe/webpage/controlador/archivos/20517.png'/>";
-                mensajeMail += "<br><br><p style='color: #071877;display: inline;font-family:Candara;font-size:15px;'>°HOLA " + tbAfiliadoPagoProgramadoVisanet.getNombreTarjetahabiente().toUpperCase() + ", GRACIAS POR AFILIARTE A D…BITO AUTOM¡TICO!</p>";
+                mensajeMail += "<br><br><p style='color: #071877;display: inline;font-family:Candara;font-size:15px;'>!HOLA " + tbAfiliadoPagoProgramadoVisanet.getNombreTarjetahabiente().toUpperCase() + ", GRACIAS POR AFILIARTE A D√âBITO AUTOM√ÅTICO!</p>";
 
                 mensajeMail += "<br><p style='color: #071877;font-family:Candara;font-size:14px;'>SUMINISTRO: " + tbAfiliadoPagoProgramadoVisanet.getNumInscripcion();
-                mensajeMail += "<br><br>DÕA DE PAGO: " + "DÕA " + tbAfiliadoPagoProgramadoVisanet.getDiaPago() + " DE CADA MES";
-                mensajeMail += "<br><br>MONTO M¡XIMO:  S/ " + tbAfiliadoPagoProgramadoVisanet.getMontoMaximo();
-                mensajeMail += "<br><br>FECHA AFILIACI”N: " + Fecha.cambiarFormatoInmediato(tbAfiliadoPagoProgramadoVisanet.getFechaAlta(), "dd/MM/YYYY hh:mm:ss a") + "</p>";
+                mensajeMail += "<br><br>D√çA DE PAGO: " + "D√çA " + tbAfiliadoPagoProgramadoVisanet.getDiaPago() + " DE CADA MES";
+                mensajeMail += "<br><br>MONTO M√ÅXIMO:  S/ " + tbAfiliadoPagoProgramadoVisanet.getMontoMaximo();
+                mensajeMail += "<br><br>FECHA AFILIACI√ìN: " + Fecha.cambiarFormatoInmediato(tbAfiliadoPagoProgramadoVisanet.getFechaAlta(), "dd/MM/YYYY hh:mm:ss a") + "</p>";
                 mensajeMail += "<br><br><p><img style='max-width: 100%' src='https://www.epsgrau.pe/webpage/controlador/archivos/20523.png'/></p>";
-                mensajeMail += "<br><br><p style='margin:0 auto;text-align:left;color: #071877;font-family:Candara;font-size:13px;'>La fecha indicada como \"Dia de Pago\" ser· el primer dia en que se intentar· debitar el monto total de su deuda, de su tarjeta afiliada, en caso no sea posible debitar la deuda(Por diversos motivos, por ejemplo: Saldo insuficiente), se realizar·n como m·ximo 4 intentos m·s cada dos dÌas.<br>"
-                        + "Ejemplo dÌa de pago asignado: 4 de cada mes<br>"
-                        + "Primer Intento: dÌa 4.<br>"
-                        + "Segundo Intento: dÌa 6.<br>"
-                        + "Tercer Intento: dÌa 8.<br>"
+                mensajeMail += "<br><br><p style='margin:0 auto;text-align:left;color: #071877;font-family:Candara;font-size:13px;'>La fecha indicada como \"Dia de Pago\" ser√° el primer dia en que se intentar√° debitar el monto total de su deuda, de su tarjeta afiliada, en caso no sea posible debitar la deuda(Por diversos motivos, por ejemplo: Saldo insuficiente), se realizar√°n como m√°ximo 4 intentos m√°s cada dos d√≠as.<br>"
+                        + "Ejemplo d√≠a de pago asignado: 4 de cada mes<br>"
+                        + "Primer Intento: d√≠a 4.<br>"
+                        + "Segundo Intento: d√≠a 6.<br>"
+                        + "Tercer Intento: d√≠a 8.<br>"
                         + "Cuarto Intento: dia 10.<br>"
-                        + "Quinto Intento: dÌa 12, en caso no sea posible debitar en el quinto intento, ya no se debitar· en el mes.<br>";
-                mensajeMail += "El monto indicado como \"Monto M·ximo\" ser· verificado antes de realizar el dÈbito automatico, en caso la deuda total sea superior al monto m·ximo indicado, no se realizar· el dÈbito autom·tico.<br><br>";
-                mensajeMail += "<strong style='font-family:Candara;font-size:13px;'>Por favor, no respondas a este correo electrÛnico.</strong> Esta comunicaciÛn ha sido enviada por EPS GRAU S.A. El contenido de este email es confidencial, si lo ha recibido por error ignÛrelo.<br></p>";
+                        + "Quinto Intento: d√≠a 12, en caso no sea posible debitar en el quinto intento, ya no se debitar√° en el mes.<br>";
+                mensajeMail += "El monto indicado como \"Monto M√°ximo\" ser√° verificado antes de realizar el d√©bito automatico, en caso la deuda total sea superior al monto m√°ximo indicado, no se realizar√° el d√©bito autom√°tico.<br><br>";
+                mensajeMail += "<strong style='font-family:Candara;font-size:13px;'>Por favor, no respondas a este correo electr√≥nico.</strong> Esta comunicaci√≥n ha sido enviada por EPS GRAU S.A. El contenido de este email es confidencial, si lo ha recibido por error ign√≥relo.<br></p>";
                 mensajeMail += "<img style='max-width: 100%' src='https://www.epsgrau.pe/webpage/controlador/archivos/20519.png'/>";
                 mensajeMail += findiv;//fin de container
                 mensajeMail += finDocumento;//fin de documento
@@ -4061,7 +4060,7 @@ public class AdministrarReciboBusiness implements AdministrarReciboBusinessLocal
                     correoElectronicoEmisor = this.mensajeroRecibosPensionesAClientesMail.obtenerCorreoElectronicoEmisor();
                     break;
                 default:
-                    throw new ExceptionComercial("TIPO DE ELECCI”N INCORRECTA.");
+                    throw new ExceptionComercial("TIPO DE ELECCI√ìN INCORRECTA.");
             }
             
             s = Sesion.getSesionProcesosComerciales();
@@ -4074,7 +4073,7 @@ public class AdministrarReciboBusiness implements AdministrarReciboBusinessLocal
 	            .toString());
             
             if (!sePuedeEnviarRecibos) {
-                throw new ExceptionComercial("YA NO SE PUEDE SEGUIR ENVIADO RECIBOS DE PENSIONES POR CORREO ELECTR”NICO. HA LLEGADO A LA CUOTA M¡XIMA DE ENVÕO. INT…NTELO PASANDO 24 HORAS.");
+                throw new ExceptionComercial("YA NO SE PUEDE SEGUIR ENVIADO RECIBOS DE PENSIONES POR CORREO ELECTR√ìNICO. HA LLEGADO A LA CUOTA M√ÅXIMA DE ENV√çO. INT√âNTELO PASANDO 24 HORAS.");
             }
             TbPeriodo tbPeriodo = this.tbPeriodoFacadeLocal.buscarPeriodoActual(s);
             int periodoAnioActual = tbPeriodo.getTbPeriodoPK().getIdPeriodoAnio();
@@ -4107,7 +4106,7 @@ public class AdministrarReciboBusiness implements AdministrarReciboBusinessLocal
                 tx.commit();
                 cantidadRecibosEnviados++;
             }
-            mensajeEnvio = "SE ENVIARON " + cantidadRecibosEnviados + " RECIBOS DE PENSIONES A LOS CORREOS ELECTR”NICOS DE LOS CLIENTES.";
+            mensajeEnvio = "SE ENVIARON " + cantidadRecibosEnviados + " RECIBOS DE PENSIONES A LOS CORREOS ELECTR√ìNICOS DE LOS CLIENTES.";
         } catch (Exception e) {
             if (tx != null) {
                 tx.rollback();
@@ -4158,26 +4157,26 @@ public class AdministrarReciboBusiness implements AdministrarReciboBusinessLocal
         mensajeMail += inicioContainer;
         if(envioParaAfiliadosReciboDigital){
             mensajeMail += "<img style='max-width: 100%' src='https://www.epsgrau.pe/webpage/controlador/archivos/20057.png'/>";
-            mensajeMail += "<br><br><p style='color: #26457C;display: inline;'>A continuaciÛn te enviamos la informaciÛn de tu recibo</p>";
+            mensajeMail += "<br><br><p style='color: #26457C;display: inline;'>A continuaci√≥n te enviamos la informaci√≥n de tu recibo</p>";
             mensajeMail += "<br><br><br><br><p style='color: #26457C'>TOTAL: <strong>" + totalPendienteRecibo.toString() + "</strong>";
             mensajeMail += "<br><br>Fecha de vencimiento: " + fechaVencimientoRecibo + "</p>";
             mensajeMail += "<br><br><p><img style='max-width: 100%' src='https://www.epsgrau.pe/webpage/controlador/archivos/20056.png'/></p>";
             mensajeMail += "<br><br><p><a href='https://www.epsgrau.pe/webpage/oficinavirtual/pagos-digitales/'><img style='max-width: 100%' src='https://www.epsgrau.pe/webpage/controlador/archivos/23513.png'/></a></p>";
             mensajeMail += "<br><br><p style='color: #26457C'>Adicionalmente, ten en cuenta lo siguiente:<br><br>"
-                    + "* Solo puedes realizar tus pagos con el cÛdigo de tu suministro.<br>"
-                    + "* Los pagos realizados en la web institucional, cÛdigo QR, dÈbito autom·tico, CARs, oficinas y agente red digital se registran en tiempo real.<br>"
-                    + "* El uso de la web o las oficinas de otros bancos o agentes autorizados est·n sujetos a restricciones y condiciones de la entidad.<br>"
+                    + "* Solo puedes realizar tus pagos con el c√≥digo de tu suministro.<br>"
+                    + "* Los pagos realizados en la web institucional, c√≥digo QR, d√©bito autom√°tico, CARs, oficinas y agente red digital se registran en tiempo real.<br>"
+                    + "* El uso de la web o las oficinas de otros bancos o agentes autorizados est√°n sujetos a restricciones y condiciones de la entidad.<br>"
                     + "</p>";
             mensajeMail += "<img style='max-width: 100%' src='https://www.epsgrau.pe/webpage/controlador/archivos/35891.png'/>";
         }else{
             mensajeMail += "<img style='max-width: 100%' src='https://www.epsgrau.pe/webpage/controlador/archivos/23772.png'/>";
             mensajeMail += "<br><br><p style='color: #26457C;display: inline;'><strong>Estimado usuario</strong></p>";
-            mensajeMail += "<br><br><p style='color: #26457C;text-align:justify;max-width:1000px;display:inline-block;'>Agosto, mes de la Patrona de las AmÈricas Santa Rosa de Lima, nos encomendamos a ella por la salud, la familia, el trabajo y la uniÛn.<br><br>"
+            mensajeMail += "<br><br><p style='color: #26457C;text-align:justify;max-width:1000px;display:inline-block;'>Agosto, mes de la Patrona de las Am√©ricas Santa Rosa de Lima, nos encomendamos a ella por la salud, la familia, el trabajo y la uni√≥n.<br><br>"
                     + "Gracias por ser parte fundamental de esta empresa, y aportar a su cadena de valor, con tu aporte "
-                    + "y el de otros usuarios podremos seguir creciendo para llegar a m·s Piuranos y mejorar cada dÌa "
+                    + "y el de otros usuarios podremos seguir creciendo para llegar a m√°s Piuranos y mejorar cada d√≠a "
                     + "nuestros servicios.<br><br>"
                     + "Comprometidos con tu salud y tu bienestar; que agosto sea un mes lleno de prosperidad, salud, "
-                    + "uniÛn familiar y trabajo.<br><br></p>";
+                    + "uni√≥n familiar y trabajo.<br><br></p>";
             mensajeMail += "<br><br><p><a href='https://www.epsgrau.pe/webpage/oficinavirtual/pagos-digitales/'><img style='max-width: 100%' src='https://www.epsgrau.pe/webpage/controlador/archivos/23513.png'/></a></p><br><br>";
             mensajeMail += "<img style='max-width: 100%' src='https://www.epsgrau.pe/webpage/controlador/archivos/23488.png'/>";
         }
@@ -4253,11 +4252,11 @@ public class AdministrarReciboBusiness implements AdministrarReciboBusinessLocal
 	            .uniqueResult();
             
             if (tbParametrosNotificacionesSms == null) {
-                throw new ExceptionComercial("N⁄MERO DE TEL…FONO NO ENCONTRADO");
+                throw new ExceptionComercial("N√öMERO DE TEL√âFONO NO ENCONTRADO");
             }
             
             if (!tbParametrosNotificacionesSms.getVigente()) {
-                throw new ExceptionComercial("N⁄MERO DE TEL…FONO NO VIGENTE");
+                throw new ExceptionComercial("N√öMERO DE TEL√âFONO NO VIGENTE");
             }
             
             tokenNotificacionSMS = tbParametrosNotificacionesSms.getTokenScm();
@@ -4316,7 +4315,7 @@ public class AdministrarReciboBusiness implements AdministrarReciboBusinessLocal
                     .setParameter(1, periodoMesActual)
                     .list();
             if (listaSuministroParaEnvioReciboPorSMS == null) {
-                throw new ExceptionComercial("NO SE ENCONTRARON RECIBOS DE FACTIRACI”N PENDIENTES PARA ENVIAR");
+                throw new ExceptionComercial("NO SE ENCONTRARON RECIBOS DE FACTURACI√ìN PENDIENTES PARA ENVIAR");
             }
         }finally{
             Sesion.cerrarSession(s);
@@ -4333,14 +4332,14 @@ public class AdministrarReciboBusiness implements AdministrarReciboBusinessLocal
                     .setParameter("idCorrRecfac", idCorRecFac)
                     .uniqueResult();
             if(tbReciboFacturacion == null){
-                throw new ExceptionComercial("RECIBO DE FACTURACI”N NO ENCONTRADO");
+                throw new ExceptionComercial("RECIBO DE FACTURACI√ìN NO ENCONTRADO");
             }
             TbReciboEnviadoSms tbReciboYaEnviadoPorSMS = (TbReciboEnviadoSms)s.createNamedQuery("TbReciboEnviadoSms.findByIdCorrRecfacNumeroCelular")
                     .setParameter("idCorrRecfac", idCorRecFac)
                     .setParameter("numeroCelular", numeroCelular)
                     .uniqueResult();
             if(tbReciboYaEnviadoPorSMS != null){
-                throw new ExceptionComercial("RECIBO DE FACTURACI”N YA FUE ENVIADO AL CELULAR N∞ "+numeroCelular+" POR SMS.");
+                throw new ExceptionComercial("RECIBO DE FACTURACI√ìN YA FUE ENVIADO AL CELULAR Nro "+numeroCelular+" POR SMS.");
             }
             Date fechaEnvio = Calendar.getInstance().getTime();
             TbReciboEnviadoSms tbReciboEnviadoSms = new TbReciboEnviadoSms();
@@ -4369,15 +4368,15 @@ public class AdministrarReciboBusiness implements AdministrarReciboBusinessLocal
                     .setParameter(2, periodoMesActual)
                     .list();
             if (listaSuministroParaEnvioReciboPorSMS == null || listaSuministroParaEnvioReciboPorSMS.isEmpty()) {
-                throw new ExceptionComercial("NO SE ENCONTR” RECIBO DE FACTURACI”N DE ESTE PERIODO PARA ENVIAR");
+                throw new ExceptionComercial("NO SE ENCONTR√ì RECIBO DE FACTURACI√ìN DE ESTE PERIODO PARA ENVIAR");
             }
             for(SuministroParaEnvioReciboPorSMS suministroParaEnvioReciboPorSMS : listaSuministroParaEnvioReciboPorSMS){
                 String numeroCelularTitularSuministro = suministroParaEnvioReciboPorSMS.getSuministroParaEnvioReciboPorSMSPK().getCelularCliente();
                 if(numeroCelularTitularSuministro == null || numeroCelularTitularSuministro.isEmpty()){
-                    throw new ExceptionComercial("SUMINISTRO NO TIENE REGISTRADO CELULAR DEL TITULAR PARA ENVIAR RECIBO DE FACTURACI”N POR SMS");
+                    throw new ExceptionComercial("SUMINISTRO NO TIENE REGISTRADO CELULAR DEL TITULAR PARA ENVIAR RECIBO DE FACTURACI√ìN POR SMS");
                 }
                 if(numeroCelularTitularSuministro.length()<9){
-                    throw new ExceptionComercial("CELULAR N∞ "+numeroCelularTitularSuministro+" DEL TITULAR NO ES V¡LIDO. YA QUE LA CANTIDAD DE CARACTERES ES "+numeroCelularTitularSuministro.length());
+                    throw new ExceptionComercial("CELULAR Nro "+numeroCelularTitularSuministro+" DEL TITULAR NO ES V√ÅLIDO. YA QUE LA CANTIDAD DE CARACTERES ES "+numeroCelularTitularSuministro.length());
                 }
             }
         }finally{
@@ -4449,14 +4448,14 @@ public class AdministrarReciboBusiness implements AdministrarReciboBusinessLocal
 				.uniqueResult();
             
             if (tbReciboFacturacion == null) {
-                throw new ExceptionComercial("RECIBO DE FACTURACI”N NO ENCONTRADO");
+                throw new ExceptionComercial("RECIBO DE FACTURACI√ìN NO ENCONTRADO");
             }
             
             TbReciboFacturacionEntregado tbReciboFacturacionEntregadoExistente = (TbReciboFacturacionEntregado) s.createNamedQuery("TbReciboFacturacionEntregado.findByIdCorrRecfac")
                     .setParameter("idCorrRecfac", tbReciboFacturacion.getIdCorrRecfac())
                     .uniqueResult();
             if (tbReciboFacturacionEntregadoExistente != null) {
-                throw new ExceptionComercial("RECIBO DE FACTURACI”N YA HA SIDO ENTREGADO");
+                throw new ExceptionComercial("RECIBO DE FACTURACI√ìN YA HA SIDO ENTREGADO");
             }
             tx = s.beginTransaction();
             tx.begin();

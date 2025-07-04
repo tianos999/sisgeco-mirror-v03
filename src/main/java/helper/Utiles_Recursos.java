@@ -24,7 +24,7 @@ public class Utiles_Recursos {
         Resource resource;
         ReporterService reporter = (ReporterService) appContext.getBean("reporterService");
         resource = reporter.getResource("classpath:/" + abc);
-        verlog.debug("¿Recurso existe? = " + resource.exists() + " / Ruta al Reporte=" + resource.getFile().getCanonicalPath());        
+        verlog.debug("Recurso existe? = " + resource.exists() + " / Ruta al Reporte=" + resource.getFile().getCanonicalPath());        
         return resource;
     }
 

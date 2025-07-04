@@ -169,7 +169,7 @@ public class ReconsideracionDao implements ReconsideracionDaoLocal {
 			String descDistrito = servicioUsuario.getDescripcionDistrito(tbRecursoReconsideracion.getIdProvincia(),
 					tbRecursoReconsideracion.getIdDistrito());
 			String desNumInscripcion = tbRecursoReconsideracion.getNumInscripcion() == null ? ""
-					: " DEL SUMINISTRO N° " + tbRecursoReconsideracion.getNumInscripcion();
+					: " DEL SUMINISTRO Nro " + tbRecursoReconsideracion.getNumInscripcion();
 			TbReclamo tbReclamo = tbRecursoReconsideracion.getTbReclamo();
 			String desTipologia = tbReclamo.getTbTipoReclamoProblema().getDescripcion();
 
@@ -216,18 +216,18 @@ public class ReconsideracionDao implements ReconsideracionDaoLocal {
 			parametrosReporteRecursoReconsideracion.put("SUBREPORT_DIR", helper.Utiles_Recursos.getSUBREPORT_DIR());
 //            jpFormatoReclamo = reporteDAOLocal.generarReporte(s, esReclamoVMA ? "Rep_MAC_FormatoReclamoReferidoVMA_Nuevo.jasper" : "Rep_MAC_Reclamo_Presentacion.jasper", parametrosReporteReclamo);
 //            archivoFormatoReclamo = JasperExportManager.exportReportToPdf(jpFormatoReclamo);
-//            String nombreArchivoFormatoReclamo = "RECLAMO N° " + tbReclamo.getIdCorrReclamo() + ".pdf";
+//            String nombreArchivoFormatoReclamo = "RECLAMO Nro " + tbReclamo.getIdCorrReclamo() + ".pdf";
 //            documentosAdjuntos.put(nombreArchivoFormatoReclamo, archivoFormatoReclamo); 
 
 //            byte[] archivoDocumentoIdentidad = huaweiClienteServicio.downloadFileTos3bucket(urlImagenDocumentoIdentidad);
 //            documentosAdjuntosParaMacPorRecursoReconsideracionOV.put(nombreArchivoFormatoReclamo, archivoFormatoReclamo);
 //            documentosAdjuntosParaMacPorRecursoReconsideracionOV.put(nombreArchivoDocumentoIdentidad, archivoDocumentoIdentidad);
 //            System.out.println("=== SE ENVIARA CORREO A SOLICITANTE");
-//            if (!mensajero.sendEmailDesdeNuevoCorreo(emailZonal, passwordZonal, tbRecursoReconsideracionSolicitante.getEmail().trim(), tituloEmailASolicitante, mensaje, null, null, null, documentosAdjuntos)) throw new ExceptionComercial("OCURRIÓ UN ERROR AL ENVIAR CORREO POR REGISTRO DE RECLAMO");
+//            if (!mensajero.sendEmailDesdeNuevoCorreo(emailZonal, passwordZonal, tbRecursoReconsideracionSolicitante.getEmail().trim(), tituloEmailASolicitante, mensaje, null, null, null, documentosAdjuntos)) throw new ExceptionComercial("OCURRIÃ“ UN ERROR AL ENVIAR CORREO POR REGISTRO DE RECLAMO");
 //            System.out.println("=== SE ENVIARA CORREO A SISGECO");
-//            if (!mensajero.sendEmailDesdeNuevoCorreo(emailZonal, passwordZonal, Constantes.CORREO_SISGECO, tituloEmailASolicitante, mensaje, null, null, null, documentosAdjuntos)) throw new ExceptionComercial("OCURRIÓ UN ERROR AL ENVIAR CORREO POR REGISTRO DE RECLAMO");                        
+//            if (!mensajero.sendEmailDesdeNuevoCorreo(emailZonal, passwordZonal, Constantes.CORREO_SISGECO, tituloEmailASolicitante, mensaje, null, null, null, documentosAdjuntos)) throw new ExceptionComercial("OCURRIÃ“ UN ERROR AL ENVIAR CORREO POR REGISTRO DE RECLAMO");                        
 //            System.out.println("=== SE ENVIARA CORREO A ZONAL");
-//            if (!mensajero.sendEmail(emailZonal, tituloEmailAMacReclamoOV, mensaje, null, null, null, documentosAdjuntosParaMacPorReclamoOV)) throw new ExceptionComercial("OCURRIÓ UN ERROR AL ENVIAR CORREO POR REGISTRO DE RECLAMO");            
+//            if (!mensajero.sendEmail(emailZonal, tituloEmailAMacReclamoOV, mensaje, null, null, null, documentosAdjuntosParaMacPorReclamoOV)) throw new ExceptionComercial("OCURRIÃ“ UN ERROR AL ENVIAR CORREO POR REGISTRO DE RECLAMO");            
 		}
 		System.out.println("=== CORREOS ENVIADO ===");
 	}
@@ -237,7 +237,7 @@ public class ReconsideracionDao implements ReconsideracionDaoLocal {
 		// REGISTRANDO COMPORTAMIENTO COMERCIAL
 		if (tbRecursoReconsideracion.getNumInscripcion() != null) {
 			TbComportamientoComercial comportamientoComercial = new TbComportamientoComercial();
-			comportamientoComercial.setDescripcion("REGISTRO DE RECURSO DE RECONSIDERACIÓN DE RECLAMO N° "
+			comportamientoComercial.setDescripcion("REGISTRO DE RECURSO DE RECONSIDERACIÃ“N DE RECLAMO Nro "
 					+ tbRecursoReconsideracion.getTbReclamo().getIdCorrReclamo() + " POR USUARIO "
 					+ servicioUsuario.getDniUsuario() + " - " + servicioUsuario.getUsuarioLogueado());
 			comportamientoComercial.setFechaProceso(tbRecursoReconsideracion.getFechaRecursoReconsideracion());

@@ -655,7 +655,7 @@ public class AdministrarPredioDAO implements AdministrarPredioDAOLocal {
                 tbPredio.setIdEstadoPredioT(predio.getIdEstadoPredioT());
             }
             
-            /*DETECTAR SI HAY CAMBIOS EN LA DIRECCIÓN DEL PREDIO PARA REGISTRAR EN COMPORTAMIENTO COMERCIAL*/
+            /*DETECTAR SI HAY CAMBIOS EN LA DIRECCION DEL PREDIO PARA REGISTRAR EN COMPORTAMIENTO COMERCIAL*/
             String cambios = getCambiosEnDireccionDelPredio(tbPredio, predioDireccion, predio.getDireccionPredioConjunta());
             if(!cambios.isEmpty()){
                 List<TbSuministro> listSuministros = buscarSuministrosPorPredio(s, predio.getNumPredio());
@@ -776,11 +776,11 @@ public class AdministrarPredioDAO implements AdministrarPredioDAOLocal {
             throw e;
         }
 
-        return "1-EL PREDIO SE ACTUALIZÓ CON ÉXITO";
+        return "1-EL PREDIO SE ACTUALIZÃ“ CON Ã‰XITO";
     }
     
     /**
-     * Verifica si en los cambios a actualizar existen cambios en la dirección del predio
+     * Verifica si en los cambios a actualizar existen cambios en la direccion del predio
      * @param predio
      * @param direccionNueva
      * @param direcCjtaNueva
@@ -792,11 +792,11 @@ public class AdministrarPredioDAO implements AdministrarPredioDAOLocal {
             String refAntes = predio.getTbPredioDireccion().getReferencia(), refNueva = direccionNueva.getReferencia();
             refAntes = refAntes!=null?refAntes.trim():""; refNueva = refNueva!=null?refNueva.trim():"";
             if(refAntes.compareTo(refNueva)!=0){
-                cambios = "SE ACTUALIZÓ LA REFERENCIA DE DIRECCIÓN DEL PREDIO, DE %s A REFERENCIA %s, POR USUARIO %s";
+                cambios = "SE ACTUALIZÃ“ LA REFERENCIA DE DIRECCIÃ“N DEL PREDIO, DE %s A REFERENCIA %s, POR USUARIO %s";
                 cambios = String.format(cambios, refAntes, refNueva, (servicioUsuario.getDniUsuario() + " - " + servicioUsuario.getUsuarioLogueado()));
             }
         }else{
-            cambios = "SE ACTUALIZÓ DIRECCIÓN DEL PREDIO, DE %s A DIRECCIÓN %s, POR USUARIO %s";
+            cambios = "SE ACTUALIZÃ“ DIRECCIÃ“N DEL PREDIO, DE %s A DIRECCIÃ“N %s, POR USUARIO %s";
             cambios = String.format(cambios, dirAntes, direcCjtaNueva, (servicioUsuario.getDniUsuario() + " - " +servicioUsuario.getUsuarioLogueado()));
         }
         return cambios;

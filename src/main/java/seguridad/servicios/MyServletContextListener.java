@@ -102,7 +102,7 @@ public class MyServletContextListener implements ServletContextListener {
       TbTest tbTest = s.createQuery("from TbTest o where o.valor = :valor order by o.numero desc",
               TbTest.class).setParameter("valor", "MyServletContextListenerFinalizarProcesoReclamo")
           .setMaxResults(1).uniqueResult();
-      Sesion.cerrarSession(s);//TEST SER¡ NULO LA PRIMERA VEZ
+      Sesion.cerrarSession(s);//TEST SER√Å NULO LA PRIMERA VEZ
       String fechaUltimoTestFormateada = tbTest == null ? null
           : Fecha.cambiarFormatoInmediato(tbTest.getFecha(), Fecha.DATE_FORMAT_DEFAULT);
       String fechaActualFormateada = Fecha.cambiarFormatoInmediato(Calendar.getInstance().getTime(),

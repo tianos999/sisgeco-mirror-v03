@@ -117,9 +117,9 @@ public class ControladorEstadistico {
                     break;
                 case 2:
                     if (format.equals("pdf")) {
-                        visualizarReporteWeb(format, parametros, "Rep_OI_Estadistica_Mensual_Convenios_Facilidades_Pago_Plazo_Pactado", req, res, "ESTADÕSTICA MENSUAL DE CONVENIOS DE FACILIDADES DE PAGO POR PLAZO PACTADO");
+                        visualizarReporteWeb(format, parametros, "Rep_OI_Estadistica_Mensual_Convenios_Facilidades_Pago_Plazo_Pactado", req, res, "ESTAD√çSTICA MENSUAL DE CONVENIOS DE FACILIDADES DE PAGO POR PLAZO PACTADO");
                     } else {
-                        visualizarReporteWeb(format, parametros, "Rep_OI_Estadistica_Mensual_Convenios_Facilidades_Pago_Plazo_Pactado_Excel", req, res, "ESTADÕSTICA MENSUAL DE CONVENIOS DE FACILIDADES DE PAGO POR PLAZO PACTADO");
+                        visualizarReporteWeb(format, parametros, "Rep_OI_Estadistica_Mensual_Convenios_Facilidades_Pago_Plazo_Pactado_Excel", req, res, "ESTAD√çSTICA MENSUAL DE CONVENIOS DE FACILIDADES DE PAGO POR PLAZO PACTADO");
                     }
                     break;
                 case 3:
@@ -157,7 +157,7 @@ public class ControladorEstadistico {
                     visualizarReporteWeb(format, parametros, "Rep_OI_Resumen_Notas_Cargo_Mes", req, res, "RESUMEN DE NOTAS DE CARGO EMITIDAS EN EL MES");
                     break;*/
                 case 14:
-                    visualizarReporteWeb(format, parametros, "Rep_OI_ReporteMensualReclamoPorTipo", req, res, "ESTADÕSTICA MENSUAL DE RECLAMOS POR TIPO");
+                    visualizarReporteWeb(format, parametros, "Rep_OI_ReporteMensualReclamoPorTipo", req, res, "ESTAD√çSTICA MENSUAL DE RECLAMOS POR TIPO");
                     break;
                 case 15:
                     visualizarReporteWeb(format, parametros, "Rep_OI_Resumen_Cobranza_Total_Mes", req, res, "RESUMEN DE COBRANZA TOTAL DEL MES");
@@ -175,13 +175,13 @@ public class ControladorEstadistico {
                     visualizarReporteWeb(format, parametros, "Rep_OI_NotasEmitidas_MES_PER_ANT", req, res, "RESUMEN DE NOTAS EMITIDAS EN EL MES");
                     break;
                 case 21:
-                    visualizarReporteWeb(format, parametros, "Rep_OI_SaldosNuevo", req, res, "CONCILIACI”N DE CUENTAS POR COBRAR");
+                    visualizarReporteWeb(format, parametros, "Rep_OI_SaldosNuevo", req, res, "CONCILIACI√ìN DE CUENTAS POR COBRAR");
                     break;
                 case 26:
                     visualizarReporteWeb(format, parametros, "Rep_Op_UsuariosPorFuentesAbastecimiento", req, res, "USUARIOS POR FUENTE DE ABASTECIMIENTO");
                     break;
                 case 27:
-                    visualizarReporteWeb(format, parametros, "Rep_OI_Facturacion_electronica_momento10", req, res, "FACTURACI”N ELECTR”NICA BRUTA");
+                    visualizarReporteWeb(format, parametros, "Rep_OI_Facturacion_electronica_momento10", req, res, "FACTURACI√ìN ELECTR√ìNICA BRUTA");
                     break;
                 case 28:
                     visualizarReporteWeb(format, parametros, "Rep_OI_Facturacion_nota_credito_debito_electronica", req, res, "NOTA DE CREDITO ELECTRONICA");
@@ -232,7 +232,7 @@ public class ControladorEstadistico {
                     visualizarReporteWeb(format, parametros, "Rep_OI_Venta_Colaterales", req, res, "DETALLES VENTA DE COLATERALES");
                     break;
                 case 4:
-                    visualizarReporteWeb(format, parametros, "Rep_Rec_Tickets_Cars", req, res, "TICKETS DE RECAUDACI”N DE LOS CARS");
+                    visualizarReporteWeb(format, parametros, "Rep_Rec_Tickets_Cars", req, res, "TICKETS DE RECAUDACI√ìN DE LOS CARS");
                     break;
                 case 5:
 //                    if(!Fecha.esPeriodoValido(mes, anio))throw new ExceptionComercial("EL PERIODO INDICADO PARA GENERAR EL REPORTE ES MAYOR AL PERIODO ACTUAL");
@@ -247,7 +247,7 @@ public class ControladorEstadistico {
                     }
                     break;
                 case 7:
-                    visualizarReporteWeb(format, parametros, "Rep_OI_AnalisisRecaudacionSobreFacturacion", req, res, "AN¡LISIS DE RECAUDACI”N SOBRE FACTURACI”N");
+                    visualizarReporteWeb(format, parametros, "Rep_OI_AnalisisRecaudacionSobreFacturacion", req, res, "AN√ÅLISIS DE RECAUDACI√ìN SOBRE FACTURACI√ìN");
                     break;
                 case 9:
                     visualizarReporteWeb(format, parametros, "Rep_Ger_Inconsistencia_saldos", req, res, "REPORTE PARA CONSISTENCIA DE SALDOS");
@@ -262,19 +262,19 @@ public class ControladorEstadistico {
                     visualizarReporteWeb(format, parametros, "Rep_Ger_ConexionesAguaDesague", req, res, "CONSULTAR CONEXIONES");
                     break;
                 case 13:
-                    visualizarReporteWeb(format, parametros, "Rep_Ger_ComparativoConexionesAguaEstadisticoVsActual", req, res, "COMPARATIVO CONEXIONES DE AGUA ENTRE ESTADÕSTICO Y PERÕODO ACTUAL");
+                    visualizarReporteWeb(format, parametros, "Rep_Ger_ComparativoConexionesAguaEstadisticoVsActual", req, res, "COMPARATIVO CONEXIONES DE AGUA ENTRE ESTAD√ìSTICO Y PER√çODO ACTUAL");
                     break;
                 case 14:
-                    visualizarReporteWeb(format, parametros, "Rep_Ger_HistoricoRecaudacionDiariaPorMes", req, res, "RECAUDACI”N DIARIA POR MESES");
+                    visualizarReporteWeb(format, parametros, "Rep_Ger_HistoricoRecaudacionDiariaPorMes", req, res, "RECAUDACI√ìN DIARIA POR MESES");
                     break;
                 case 15:
                     visualizarReporteWeb(format, parametros, "Rep_Ger_PromedioConsumoFacturacion", req, res, "PROMEDIO DE CONSUMO Y FACTURACION");
                     break;
                 case 16:
-                    visualizarReporteWeb(format, parametros, "Rep_Ger_RecaudacionProvDistUsuario_RecaudadorCarBancoOficina", req, res, "RECAUDACI”N AGRUPADA POR PROVINCIA/DISTRITO CLIENTE Y RECAUDADOR/CAR/BANCO/OFICINA (SIN FONAVI)");
+                    visualizarReporteWeb(format, parametros, "Rep_Ger_RecaudacionProvDistUsuario_RecaudadorCarBancoOficina", req, res, "RECAUDACI√ìN AGRUPADA POR PROVINCIA/DISTRITO CLIENTE Y RECAUDADOR/CAR/BANCO/OFICINA (SIN FONAVI)");
                     break;
                 case 17:
-                    visualizarReporteWeb(format, parametros, "Rep_Ger_RecaudacionEstructuraFlujoCaja", req, res, "RECAUDACI”N AGRUPADA USANDO ESTRUCTURA DE FLUJO DE CAJA");
+                    visualizarReporteWeb(format, parametros, "Rep_Ger_RecaudacionEstructuraFlujoCaja", req, res, "RECAUDACI√ìN AGRUPADA USANDO ESTRUCTURA DE FLUJO DE CAJA");
                     break;
                 case 18:
                     visualizarReporteWeb(format, parametros, "Rep_Ger_CortesAguaPorPeriodo", req, res, "CORTES DE AGUA POR PERIODO");
@@ -409,7 +409,7 @@ public class ControladorEstadistico {
 
         } catch (ConstraintViolationException ex) {
             respuesta.setId(TO_Respuesta.FRACASO);
-            respuesta.setMensaje("USUARIO CON DNI N∞ " + usuarioDni + " YA EST¡ ASIGNADO A UNA ZONAL");
+            respuesta.setMensaje("USUARIO CON DNI Nro " + usuarioDni + " YA EST√â ASIGNADO A UNA ZONAL");
 
         } catch (Exception ex) {
             respuesta.setId(TO_Respuesta.ERROR_EXCEPCION);
@@ -547,7 +547,7 @@ public class ControladorEstadistico {
 
         } catch (ConstraintViolationException ex) {
             respuesta.setId(TO_Respuesta.FRACASO);
-            respuesta.setMensaje("USUARIO CON DNI N∞ " + usuarioDni + " YA EST¡ ASIGNADO A UNA ZONAL");
+            respuesta.setMensaje("USUARIO CON DNI Nro " + usuarioDni + " YA EST√Å ASIGNADO A UNA ZONAL");
         } catch (Exception ex) {
 //            System.out.println("error de ingreso");
             respuesta.setId(TO_Respuesta.ERROR_EXCEPCION);
@@ -753,7 +753,7 @@ public class ControladorEstadistico {
                 JSONArray listaConsumos = JSONArray.fromObject(lConsumosExtras);
                 List<TO_ConsumosExtras> lista = getConsumosExtras(listaConsumos);
                 delegateGerencial.registrarConsumosExtras(mes, anio, idProvincia, idMotivoConsumo, lista);
-                rpta.setMensaje("SE REGISTR&Oacute; SATISFACTORIAMENTE LOS CONSUMOS DEL PERÕODO " + String.format("%02d", mes) + "-" + anio);
+                rpta.setMensaje("SE REGISTR&Oacute; SATISFACTORIAMENTE LOS CONSUMOS DEL PER√çODO " + String.format("%02d", mes) + "-" + anio);
                 rpta.setId(TO_Respuesta.EXITO);
             } else {
                 rpta.setId(TO_Respuesta.FRACASO);
@@ -785,14 +785,14 @@ public class ControladorEstadistico {
             Integer anio = Util_Request.getInt(request, "anio");
             Integer mes = Util_Request.getInt(request, "mes");
             if (anio == null) {
-                throw new Exception("A—O INGRESADO NO PUEDE SER VACÕO");
+                throw new Exception("A√ëO INGRESADO NO PUEDE SER VAC√çO");
             }
             if (mes == null) {
-                throw new Exception("MES INGRESADO NO PUEDE SER VACÕO");
+                throw new Exception("MES INGRESADO NO PUEDE SER VAC√çO");
             }
             TO_IngresosDiariosMetasPorZonales tO_IngresosDiariosMetasPorZonales = this.delegateGerencial.obtenerTO_IngresosDiariosMetasPorZonales(anio, mes);
             respuesta.setData(JSONSerializer.toJSON(tO_IngresosDiariosMetasPorZonales).toString());
-            respuesta.setMensaje("INFORMACI”N ENCONTRADA");
+            respuesta.setMensaje("INFORMACI√ìN ENCONTRADA");
             respuesta.setId(TO_Respuesta.EXITO);
         } catch (ExceptionComercial ec) {
             respuesta.setId(TO_Respuesta.FRACASO);

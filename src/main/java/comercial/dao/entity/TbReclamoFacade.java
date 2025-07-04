@@ -93,15 +93,15 @@ public class TbReclamoFacade extends AbstractFacade<TbReclamo> implements TbRecl
                 Fecha fechaOperacionReclamo = new Fecha(tbReclamoOperaciones.getFechaOperacion());
                 if(param != null){
                     switch (param) {
-                        case idTipoOperacionProcesoReclamoT_ELIMINAR_RECLAMO: throw new ExceptionReclamos("RECLAMO N∞ "+numReclamo+" FUE ANULADO EL "+fechaOperacionReclamo.getFecha()+", MOTIVO: "+tbReclamoOperaciones.getObservaciones());
+                        case idTipoOperacionProcesoReclamoT_ELIMINAR_RECLAMO: throw new ExceptionReclamos("RECLAMO Nro "+numReclamo+" FUE ANULADO EL "+fechaOperacionReclamo.getFecha()+", MOTIVO: "+tbReclamoOperaciones.getObservaciones());
                     }
                 }
             }
             TbReclamo tbReclamo=(TbReclamo)s.getNamedQuery("TbReclamo.findByIdCorrReclamo").setLong("idCorrReclamo", numReclamo).uniqueResult();
-            if(tbReclamo == null) throw new ExceptionReclamos("RECLAMO N∞ "+numReclamo+" NO ENCONTRADO");
+            if(tbReclamo == null) throw new ExceptionReclamos("RECLAMO Nro "+numReclamo+" NO ENCONTRADO");
             //comprobando que no haya audiencia
             TbNegociacion tbNegociacion=(TbNegociacion)s.createQuery("FROM TbNegociacion t WHERE t.tbReclamo.idCorrReclamo=? order by t.idCorrNegociacion desc").setLong(0, numReclamo).setMaxResults(1).uniqueResult();
-            if(tbNegociacion!= null) throw new ExceptionReclamos("RECLAMO N∞ "+numReclamo+" YA CUENTA CON AUDIENCIA");
+            if(tbNegociacion!= null) throw new ExceptionReclamos("RECLAMO Nro "+numReclamo+" YA CUENTA CON AUDIENCIA");
             informacionReclamo = (ca_TableBeanBinding_BuscarInformeTecnicoOperacional_ope) s.getNamedQuery("ca_TableBeanBinding_BuscarInformeTecnicoOperacional_ope.getdatosInforme_Tecnico").setLong(0, numReclamo).uniqueResult();                        
             //comprobando que ya exista el informe operacional en 
             TbInformeTecnicoOperacional tbInformeTecnicoOperacional = (TbInformeTecnicoOperacional)s.createQuery("FROM TbInformeTecnicoOperacional t WHERE t.numReclamo=? order by t.idCorrInformeTec desc")
@@ -110,13 +110,13 @@ public class TbReclamoFacade extends AbstractFacade<TbReclamo> implements TbRecl
                                 .uniqueResult();
             if(tbInformeTecnicoOperacional != null && informacionReclamo.getFechaAutorizacion()==null){
                 Fecha fechaRegistro = new Fecha(tbInformeTecnicoOperacional.getFechaRegistro(), Fecha.DATE_FORMAT_NOW);
-                throw new ExceptionReclamos("RECLAMO N∞ "+numReclamo+" YA CUENTA CON INFORME T…CNICO OPERACIONAL N∞ "+tbInformeTecnicoOperacional.getIdCorrInformeTec()+" REGISTRADO EL "+fechaRegistro.getFecha());
+                throw new ExceptionReclamos("RECLAMO Nro "+numReclamo+" YA CUENTA CON INFORME T√âCNICO OPERACIONAL Nro "+tbInformeTecnicoOperacional.getIdCorrInformeTec()+" REGISTRADO EL "+fechaRegistro.getFecha());
             }
             //comprobando si existe autorizacion
             if(informacionReclamo.getIdCorrInformeTecAutorizacion()!=null){
                  SimpleDateFormat formatter = new SimpleDateFormat("dd/MM/yyyy");
                  String fechaActual = formatter.format(new Date());
-                 if(!fechaActual.equals(informacionReclamo.getFechaAutorizacion())) throw new ExceptionReclamos("EL PLAZO DE EDICI”N CON FECHA "+informacionReclamo.getFechaAutorizacion()+" DEL RECLAMO N∞ "+numReclamo+" HA EXPIRADO");
+                 if(!fechaActual.equals(informacionReclamo.getFechaAutorizacion())) throw new ExceptionReclamos("EL PLAZO DE EDICI√ìN CON FECHA "+informacionReclamo.getFechaAutorizacion()+" DEL RECLAMO Nro "+numReclamo+" HA EXPIRADO");
             }
         } catch (ExceptionReclamos ex) {
             throw ex;
@@ -177,14 +177,14 @@ public class TbReclamoFacade extends AbstractFacade<TbReclamo> implements TbRecl
     //Cuando Reclamo termine por: acta extrajudicial o refacturacion
     @Override
     public void derivarReclamoFinalizado(Session s, TbReclamo tbReclamo, Parametro tipoFinalizacionReclamo, String recibosRefacturados, String numDocumentoFinalizacion, Integer diasTrancurridosDesdeUltimaNotificacionResolucion, Date fecha, Boolean finalizacionAutomatica) {
-        //DERIVAMOS MAC, NUNCA ESTAR¡ EN MAC POR ESO PRIMERO SE MANDA A ESA ¡REA
+        //DERIVAMOS MAC, NUNCA ESTARA EN MAC POR ESO PRIMERO SE MANDA A ESA AREA
         TbSeguimientoReclamos tbSeguimientoReclamos = new TbSeguimientoReclamos();
         TbSeguimientoReclamos tbSeguimientoReclamosUltimo = buscarUltimoSeguimientoReclamo(s, tbReclamo.getIdCorrReclamo());
         String tareaAreaActual = tipoFinalizacionReclamo.getDescripcion();        
         TbUsuario tbUsuario = (finalizacionAutomatica) ? new TbUsuario(Parametro.idUsuarioSistema_USUARIO_SISTEMA_1.getVal()) : servicioUsuario.getUsuario();
-        String numDocumentoFinalizacionAux = Parametro.IdTipoFinalizacionReclamoT_PLAZO_IMPUGNACION_RESOLUCION_VENCIDO.equals(tipoFinalizacionReclamo) ? "":" N∞ " + numDocumentoFinalizacion;
+        String numDocumentoFinalizacionAux = Parametro.IdTipoFinalizacionReclamoT_PLAZO_IMPUGNACION_RESOLUCION_VENCIDO.equals(tipoFinalizacionReclamo) ? "":" Nro " + numDocumentoFinalizacion;
         String diasTrancurridosDesdeUltimaNotificacionResolucionAux = Parametro.IdTipoFinalizacionReclamoT_PLAZO_IMPUGNACION_RESOLUCION_VENCIDO.equals(tipoFinalizacionReclamo) ? " (" + diasTrancurridosDesdeUltimaNotificacionResolucion + " DIA(S))" : "";
-        // AHORA A PESAR QUE YA EST… EN CLIENTE SE GENERAR¡ MOVIMIENTO DE FINALIZACI”N PARA TENER SEGUIMEINTO ASÕ LO HAYAN ENVIADO A CLIENTE
+        // AHORA A PESAR QUE YA ESTA EN CLIENTE SE GENERARA MOVIMIENTO DE FINALIZACION PARA TENER SEGUIMEINTO ASI LO HAYAN ENVIADO A CLIENTE
         //if (!Parametro.IdArea_CLIENTE.getVal().equals(tbSeguimientoReclamosUltimo.getIdAreaSiguienteT())) {
             if (!Parametro.IdArea_COMERCIALIZACION.getVal().equals(tbSeguimientoReclamosUltimo.getIdAreaSiguienteT())) {
                 tbSeguimientoReclamos.setTbReclamo(tbReclamo);
@@ -192,7 +192,7 @@ public class TbReclamoFacade extends AbstractFacade<TbReclamo> implements TbRecl
                 tbSeguimientoReclamos.setIdAreaActualT(tbSeguimientoReclamosUltimo.getIdAreaSiguienteT());
                 tbSeguimientoReclamos.setTareaAreaActual(tareaAreaActual + numDocumentoFinalizacionAux);
                 tbSeguimientoReclamos.setIdAreaSiguienteT(Parametro.IdArea_COMERCIALIZACION.getVal());
-                tbSeguimientoReclamos.setTareaAreaSiguiente("INFORMAR A CLIENTE. (DERIVACI”N AUTOM¡TICA)");
+                tbSeguimientoReclamos.setTareaAreaSiguiente("INFORMAR A CLIENTE. (DERIVACI√ìN AUTOM√ÅTICA)");
                 tbSeguimientoReclamos.setFechaSeguimiento(fecha);
                 tbSeguimientoReclamos.setIdUsuario(Parametro.idUsuarioSistema_USUARIO_SISTEMA_1.getVal());
                 s.save(tbSeguimientoReclamos);
@@ -200,14 +200,14 @@ public class TbReclamoFacade extends AbstractFacade<TbReclamo> implements TbRecl
             }
             //DERIVAMOS A CLIENTE
             tbSeguimientoReclamosUltimo = buscarUltimoSeguimientoReclamo(s, tbReclamo.getIdCorrReclamo());
-            tareaAreaActual = "INFORMAR A CLIENTE. RECLAMO N∞ " + tbReclamo.getIdCorrReclamo() +  " FINALIZ” POR " + tareaAreaActual + numDocumentoFinalizacionAux + diasTrancurridosDesdeUltimaNotificacionResolucionAux;            
+            tareaAreaActual = "INFORMAR A CLIENTE. RECLAMO Nro " + tbReclamo.getIdCorrReclamo() +  " FINALIZ√ì POR " + tareaAreaActual + numDocumentoFinalizacionAux + diasTrancurridosDesdeUltimaNotificacionResolucionAux;            
             tbSeguimientoReclamos = new TbSeguimientoReclamos();
             tbSeguimientoReclamos.setTbReclamo(tbReclamo);
             tbSeguimientoReclamos.setFechaTareaRealizada(fecha);
             tbSeguimientoReclamos.setIdAreaActualT(tbSeguimientoReclamosUltimo.getIdAreaSiguienteT());
             tbSeguimientoReclamos.setTareaAreaActual(tareaAreaActual);
             tbSeguimientoReclamos.setIdAreaSiguienteT(Parametro.IdArea_CLIENTE.getVal());
-            tbSeguimientoReclamos.setTareaAreaSiguiente("ARCHIVAR RECLAMO. (DERIVACI”N AUTOM¡TICA)");
+            tbSeguimientoReclamos.setTareaAreaSiguiente("ARCHIVAR RECLAMO. (DERIVACI√ìN AUTOM√ÅTICA)");
             tbSeguimientoReclamos.setFechaSeguimiento(fecha);
             tbSeguimientoReclamos.setIdUsuario(Parametro.idUsuarioSistema_USUARIO_SISTEMA_1.getVal());
             s.save(tbSeguimientoReclamos);
@@ -232,14 +232,14 @@ public class TbReclamoFacade extends AbstractFacade<TbReclamo> implements TbRecl
 
     @Override
     public void derivarReconsideracionFinalizado(Session s, TbReclamo tbReclamo, Parametro tipoFinalizacionReclamo, String recibosRefacturados, String numDocumentoFinalizacion, Integer diasTrancurridosDesdeUltimaNotificacionResolucion, Date fecha) {
-        //DERIVAMOS MAC, NUNCA ESTAR¡ EN MAC POR ESO PRIMERO SE MANDA A ESA ¡REA
+        //DERIVAMOS MAC, NUNCA ESTARA EN MAC POR ESO PRIMERO SE MANDA A ESA AREA
         TbRecursoReconsideracion tbRecursoReconsideracion = tbReclamo.getTbRecursoReconsideracion();
         TbSeguimientoRecursoReconsideracion tbSeguimientoRecursoReconsideracion = new TbSeguimientoRecursoReconsideracion();
         TbSeguimientoRecursoReconsideracion tbSeguimientoRecursoReconsideracionUltimo = buscarUltimoSeguimientoRecursoReconsideracion(s, tbRecursoReconsideracion.getIdCorrRecursoReconsideracion());
         String tareaAreaActual = tipoFinalizacionReclamo.getDescripcion();
-        String numDocumentoFinalizacionAux = Parametro.IdTipoFinalizacionReclamoT_PLAZO_IMPUGNACION_RESOLUCION_VENCIDO.equals(tipoFinalizacionReclamo) ? "":" N∞ " + numDocumentoFinalizacion;
+        String numDocumentoFinalizacionAux = Parametro.IdTipoFinalizacionReclamoT_PLAZO_IMPUGNACION_RESOLUCION_VENCIDO.equals(tipoFinalizacionReclamo) ? "":" Nro " + numDocumentoFinalizacion;
         String diasTrancurridosDesdeUltimaNotificacionResolucionAux = Parametro.IdTipoFinalizacionReclamoT_PLAZO_IMPUGNACION_RESOLUCION_VENCIDO.equals(tipoFinalizacionReclamo) ? " (" + diasTrancurridosDesdeUltimaNotificacionResolucion + " DIA(S))" : "";
-        // AHORA A PESAR QUE YA EST… EN CLIENTE SE GENERAR¡ MOVIMIENTO DE FINALIZACI”N PARA TENER SEGUIMEINTO ASÕ LO HAYAN ENVIADO A CLIENTE
+        // AHORA A PESAR QUE YA ESTA EN CLIENTE SE GENERARA MOVIMIENTO DE FINALIZACION PARA TENER SEGUIMEINTO ASI LO HAYAN ENVIADO A CLIENTE
         //if (!Parametro.IdArea_CLIENTE.getVal().equals(tbSeguimientoRecursoReconsideracionUltimo.getIdAreaSiguienteT())) {
             if (!Parametro.IdArea_COMERCIALIZACION.getVal().equals(tbSeguimientoRecursoReconsideracionUltimo.getIdAreaSiguienteT())) {
                 tbSeguimientoRecursoReconsideracion.setTbRecursoReconsideracion(tbRecursoReconsideracion);
@@ -247,7 +247,7 @@ public class TbReclamoFacade extends AbstractFacade<TbReclamo> implements TbRecl
                 tbSeguimientoRecursoReconsideracion.setIdAreaActualT(tbSeguimientoRecursoReconsideracionUltimo.getIdAreaSiguienteT());
                 tbSeguimientoRecursoReconsideracion.setTareaAreaActual(tareaAreaActual + numDocumentoFinalizacionAux);
                 tbSeguimientoRecursoReconsideracion.setIdAreaSiguienteT(Parametro.IdArea_COMERCIALIZACION.getVal());
-                tbSeguimientoRecursoReconsideracion.setTareaAreaSiguiente("INFORMAR A CLIENTE. (DERIVACI”N AUTOM¡TICA)");
+                tbSeguimientoRecursoReconsideracion.setTareaAreaSiguiente("INFORMAR A CLIENTE. (DERIVACI√ìN AUTOM√ÅTICA)");
                 tbSeguimientoRecursoReconsideracion.setFechaSeguimiento(fecha);
                 tbSeguimientoRecursoReconsideracion.setIdUsuario(Parametro.idUsuarioSistema_USUARIO_SISTEMA_1.getVal());
                 s.save(tbSeguimientoRecursoReconsideracion);
@@ -255,14 +255,14 @@ public class TbReclamoFacade extends AbstractFacade<TbReclamo> implements TbRecl
             }
             //DERIVAMOS A CLIENTE
             tbSeguimientoRecursoReconsideracionUltimo = buscarUltimoSeguimientoRecursoReconsideracion(s, tbRecursoReconsideracion.getIdCorrRecursoReconsideracion());
-            tareaAreaActual = "INFORMAR A CLIENTE. RECLAMO N∞ " + tbReclamo.getIdCorrReclamo() + " FINALIZ” POR " + tareaAreaActual + numDocumentoFinalizacionAux + diasTrancurridosDesdeUltimaNotificacionResolucionAux;
+            tareaAreaActual = "INFORMAR A CLIENTE. RECLAMO Nro " + tbReclamo.getIdCorrReclamo() + " FINALIZ√ì POR " + tareaAreaActual + numDocumentoFinalizacionAux + diasTrancurridosDesdeUltimaNotificacionResolucionAux;
             tbSeguimientoRecursoReconsideracion = new TbSeguimientoRecursoReconsideracion();
             tbSeguimientoRecursoReconsideracion.setTbRecursoReconsideracion(tbRecursoReconsideracion);
             tbSeguimientoRecursoReconsideracion.setFechaTareaRealizada(fecha);
             tbSeguimientoRecursoReconsideracion.setIdAreaActualT(tbSeguimientoRecursoReconsideracionUltimo.getIdAreaSiguienteT());
             tbSeguimientoRecursoReconsideracion.setTareaAreaActual(tareaAreaActual);
             tbSeguimientoRecursoReconsideracion.setIdAreaSiguienteT(Parametro.IdArea_CLIENTE.getVal());
-            tbSeguimientoRecursoReconsideracion.setTareaAreaSiguiente("ARCHIVAR RECONSIDERACI”N. (DERIVACI”N AUTOM¡TICA)");
+            tbSeguimientoRecursoReconsideracion.setTareaAreaSiguiente("ARCHIVAR RECONSIDERACI√ìN. (DERIVACI√ìN AUTOM√ÅTICA)");
             tbSeguimientoRecursoReconsideracion.setFechaSeguimiento(fecha);
             tbSeguimientoRecursoReconsideracion.setIdUsuario(Parametro.idUsuarioSistema_USUARIO_SISTEMA_1.getVal());
             s.save(tbSeguimientoRecursoReconsideracion);
@@ -280,14 +280,14 @@ public class TbReclamoFacade extends AbstractFacade<TbReclamo> implements TbRecl
 
     @Override
     public void derivarApelacionFinalizado(Session s, TbReclamo tbReclamo, Parametro tipoFinalizacionReclamo, String recibosRefacturados, String numDocumentoFinalizacion, Integer diasTrancurridosDesdeUltimaNotificacionResolucion, Date fecha) {
-        //DERIVAMOS MAC, NUNCA ESTAR¡ EN MAC POR ESO PRIMERO SE MANDA A ESA ¡REA
+        //DERIVAMOS MAC, NUNCA ESTARA EN MAC POR ESO PRIMERO SE MANDA A ESA AREA
         TbRecursoApelacion tbRecursoApelacion = tbReclamo.getTbRecursoApelacion();
         TbSeguimientoRecursoApelacion tbSeguimientoRecursoApelacion = new TbSeguimientoRecursoApelacion();
         TbSeguimientoRecursoApelacion tbSeguimientoRecursoApelacionUltimo = buscarUltimoSeguimientoRecursoApelacion(s, tbRecursoApelacion.getIdCorrRecursoApelacion());
         String tareaAreaActual = tipoFinalizacionReclamo.getDescripcion();        
-        String numDocumentoFinalizacionAux = Parametro.IdTipoFinalizacionReclamoT_PLAZO_IMPUGNACION_RESOLUCION_VENCIDO.equals(tipoFinalizacionReclamo) ? "":" N∞ " + numDocumentoFinalizacion;
+        String numDocumentoFinalizacionAux = Parametro.IdTipoFinalizacionReclamoT_PLAZO_IMPUGNACION_RESOLUCION_VENCIDO.equals(tipoFinalizacionReclamo) ? "":" Nro " + numDocumentoFinalizacion;
         String diasTrancurridosDesdeUltimaNotificacionResolucionAux = Parametro.IdTipoFinalizacionReclamoT_PLAZO_IMPUGNACION_RESOLUCION_VENCIDO.equals(tipoFinalizacionReclamo) ? " (" + diasTrancurridosDesdeUltimaNotificacionResolucion + " DIA(S))" : "";
-        // AHORA A PESAR QUE YA EST… EN CLIENTE SE GENERAR¡ MOVIMIENTO DE FINALIZACI”N PARA TENER SEGUIMEINTO ASÕ LO HAYAN ENVIADO A CLIENTE
+        // AHORA A PESAR QUE YA ESTA EN CLIENTE SE GENERARA MOVIMIENTO DE FINALIZACION PARA TENER SEGUIMEINTO ASI LO HAYAN ENVIADO A CLIENTE
         //if (!Parametro.IdArea_CLIENTE.getVal().equals(tbSeguimientoRecursoApelacionUltimo.getIdAreaSiguienteT())) {
             if (!Parametro.IdArea_COMERCIALIZACION.getVal().equals(tbSeguimientoRecursoApelacionUltimo.getIdAreaSiguienteT())) {
                 tbSeguimientoRecursoApelacion.setTbRecursoApelacion(tbRecursoApelacion);
@@ -295,7 +295,7 @@ public class TbReclamoFacade extends AbstractFacade<TbReclamo> implements TbRecl
                 tbSeguimientoRecursoApelacion.setIdAreaActualT(tbSeguimientoRecursoApelacionUltimo.getIdAreaSiguienteT());
                 tbSeguimientoRecursoApelacion.setTareaAreaActual(tareaAreaActual + numDocumentoFinalizacionAux);
                 tbSeguimientoRecursoApelacion.setIdAreaSiguienteT(Parametro.IdArea_COMERCIALIZACION.getVal());
-                tbSeguimientoRecursoApelacion.setTareaAreaSiguiente("INFORMAR A CLIENTE. (DERIVACI”N AUTOM¡TICA)");
+                tbSeguimientoRecursoApelacion.setTareaAreaSiguiente("INFORMAR A CLIENTE. (DERIVACI√ìN AUTOM√ÅTICA)");
                 tbSeguimientoRecursoApelacion.setFechaSeguimiento(fecha);
                 tbSeguimientoRecursoApelacion.setIdUsuario(Parametro.idUsuarioSistema_USUARIO_SISTEMA_1.getVal());
                 s.save(tbSeguimientoRecursoApelacion);
@@ -303,14 +303,14 @@ public class TbReclamoFacade extends AbstractFacade<TbReclamo> implements TbRecl
             }
             //DERIVAMOS A CLIENTE
             tbSeguimientoRecursoApelacionUltimo = buscarUltimoSeguimientoRecursoApelacion(s, tbRecursoApelacion.getIdCorrRecursoApelacion());
-            tareaAreaActual = "INFORMAR A CLIENTE. RECLAMO N∞ " + tbReclamo.getIdCorrReclamo() + " FINALIZ” POR " + tareaAreaActual + numDocumentoFinalizacionAux + diasTrancurridosDesdeUltimaNotificacionResolucionAux;
+            tareaAreaActual = "INFORMAR A CLIENTE. RECLAMO Nro " + tbReclamo.getIdCorrReclamo() + " FINALIZ√ì POR " + tareaAreaActual + numDocumentoFinalizacionAux + diasTrancurridosDesdeUltimaNotificacionResolucionAux;
             tbSeguimientoRecursoApelacion = new TbSeguimientoRecursoApelacion();
             tbSeguimientoRecursoApelacion.setTbRecursoApelacion(tbRecursoApelacion);
             tbSeguimientoRecursoApelacion.setFechaTareaRealizada(fecha);
             tbSeguimientoRecursoApelacion.setIdAreaActualT(tbSeguimientoRecursoApelacionUltimo.getIdAreaSiguienteT());
             tbSeguimientoRecursoApelacion.setTareaAreaActual(tareaAreaActual);
             tbSeguimientoRecursoApelacion.setIdAreaSiguienteT(Parametro.IdArea_CLIENTE.getVal());
-            tbSeguimientoRecursoApelacion.setTareaAreaSiguiente("ARCHIVAR APELACI”N. (DERIVACION AUTOM¡TICA)");
+            tbSeguimientoRecursoApelacion.setTareaAreaSiguiente("ARCHIVAR APELACI√ìN. (DERIVACION AUTOM√ÅTICA)");
             tbSeguimientoRecursoApelacion.setFechaSeguimiento(fecha);
             tbSeguimientoRecursoApelacion.setIdUsuario(Parametro.idUsuarioSistema_USUARIO_SISTEMA_1.getVal());
             s.save(tbSeguimientoRecursoApelacion);
@@ -386,7 +386,7 @@ public class TbReclamoFacade extends AbstractFacade<TbReclamo> implements TbRecl
             System.out.println("tbReclamo.getIdCorrReclamo: " + tbReclamo.getIdCorrReclamo());
             finalizarProcesoReclamo(s, tbReclamo, Parametro.IdTipoFinalizacionReclamoT_PLAZO_IMPUGNACION_RESOLUCION_VENCIDO, reclamo.getPeriodos_reclamados(), null, tbReclamo.getIdCorrReclamo().toString(), false, reclamo.getDias_transcurridos_notificacion_ultima_resolucion(), Boolean.TRUE);                        
         }
-        return "SE FINALIZARON " + listaReclamosParaFinalizar.size() + " RECLAMO(S) AUTOM¡TICAMENTE";
+        return "SE FINALIZARON " + listaReclamosParaFinalizar.size() + " RECLAMO(S) AUTOM√ÅTICAMENTE";
     }
     
     public void registrarOperacionFinalizacionAutomatica(Session s, Date fecha, TbReclamo tbReclamo, String recibos){
@@ -408,7 +408,7 @@ public class TbReclamoFacade extends AbstractFacade<TbReclamo> implements TbRecl
             String usuario = (finalizacionAutomatica) ? "" : ". POR USUARIO " + servicioUsuario.getDniUsuario() + " - " + servicioUsuario.getUsuarioLogueado();
             TbComportamientoComercial comportamientoComercial = new TbComportamientoComercial();
             String diasTrancurridosDesdeUltimaNotificacionResolucionAux = Parametro.IdTipoFinalizacionReclamoT_PLAZO_IMPUGNACION_RESOLUCION_VENCIDO.equals(tipoFinalizacionReclamo) ? " (" + diasTrancurridosDesdeUltimaNotificacionResolucion + " DIA(S)) (AUTOMATICO)" : "";
-            comportamientoComercial.setDescripcion("RECLAMO N∞ " + tbReclamo.getIdCorrReclamo() + " FINALIZ” POR " + tipoFinalizacionReclamo.getDescripcion() + diasTrancurridosDesdeUltimaNotificacionResolucionAux + usuario);
+            comportamientoComercial.setDescripcion("RECLAMO Nro " + tbReclamo.getIdCorrReclamo() + " FINALIZ√ì POR " + tipoFinalizacionReclamo.getDescripcion() + diasTrancurridosDesdeUltimaNotificacionResolucionAux + usuario);
             comportamientoComercial.setFechaProceso(fecha);
             comportamientoComercial.setIdTipoAnexo(Parametro.IdAnexo_FINALIZACION_RECLAMO.getVal());
             comportamientoComercial.setNumAnexo(numDocumentoFinalizacion);
@@ -438,7 +438,7 @@ public class TbReclamoFacade extends AbstractFacade<TbReclamo> implements TbRecl
             tbReclamo = tbRecursoReconsideracion.getTbReclamo();
             TbSeguimientoRecursoReconsideracion tbSeguimientoRecursoReconsideracionUltimo = buscarUltimoSeguimientoRecursoReconsideracion(s, tbRecursoReconsideracion.getIdCorrRecursoReconsideracion());
             idAreaActual = tbSeguimientoRecursoReconsideracionUltimo.getIdAreaSiguienteT();
-            descTipoTabla = "RECONDERACI”N";
+            descTipoTabla = "RECONDERACI√ìN";
             idCorrTipoTabla = tbRecursoReconsideracion.getIdCorrRecursoReconsideracion();
         }
         if (recRecApe instanceof TbRecursoApelacion) {
@@ -446,7 +446,7 @@ public class TbReclamoFacade extends AbstractFacade<TbReclamo> implements TbRecl
             tbReclamo = tbRecursoApelacion.getTbReclamo();
             TbSeguimientoRecursoApelacion tbSeguimientoRecursoApelacionUltimo = buscarUltimoSeguimientoRecursoApelacion(s, tbRecursoApelacion.getIdCorrRecursoApelacion());
             idAreaActual = tbSeguimientoRecursoApelacionUltimo.getIdAreaSiguienteT();
-            descTipoTabla = "APELACI”N";
+            descTipoTabla = "APELACI√ìN";
             idCorrTipoTabla = tbRecursoApelacion.getIdCorrRecursoApelacion();
         }
         if (recRecApe instanceof TbQueja){
@@ -459,7 +459,7 @@ public class TbReclamoFacade extends AbstractFacade<TbReclamo> implements TbRecl
         if(tbReclamo!=null)
             if (Boolean.TRUE == tbReclamo.getFlagReclamoFinalizado())throw new ExceptionReclamos(tbReclamo.getObservacionFin());
         
-        if (!area.getVal().equals(idAreaActual)) throw new ExceptionReclamos(descTipoTabla + " N∞ " + idCorrTipoTabla + " se encuentra en " + Parametro.getArea(String.valueOf(idAreaActual)).getDescripcion() + ". Debe Derivarse a " + area.getDescripcion());
+        if (!area.getVal().equals(idAreaActual)) throw new ExceptionReclamos(descTipoTabla + " Nro " + idCorrTipoTabla + " se encuentra en " + Parametro.getArea(String.valueOf(idAreaActual)).getDescripcion() + ". Debe Derivarse a " + area.getDescripcion());
     }
     
     @Override
@@ -493,7 +493,7 @@ public class TbReclamoFacade extends AbstractFacade<TbReclamo> implements TbRecl
                 TbReclamosResoluciones tbReclamosResolucionesReclamo = tbNegociacionReclamo.getTbReclamosResoluciones();
                 if(Boolean.TRUE.equals(tbNegociacionReclamo.getFlagTieneResolucion()) && tbReclamosResolucionesReclamo != null)                
                     if(Boolean.FALSE.equals(tbReclamosResolucionesReclamo.getFlagNotificado()) || tbReclamosResolucionesReclamo.getFlagNotificado() == null)
-                        mensajeResolucionReclamo += "RESOLUCI”N DE NEGOCIACI”N DE RECLAMO N∞ " + tbReclamo.getIdCorrReclamo() + " NO NOTIFICADO"; 
+                        mensajeResolucionReclamo += "RESOLUCI√ìN DE NEGOCIACI√ìN DE RECLAMO Nro " + tbReclamo.getIdCorrReclamo() + " NO NOTIFICADO"; 
             }
             TbRecursoReconsideracion tbRecursoReconsideracion = tbReclamo.getTbRecursoReconsideracion();
             if(tbRecursoReconsideracion != null){
@@ -502,7 +502,7 @@ public class TbReclamoFacade extends AbstractFacade<TbReclamo> implements TbRecl
                     TbReclamosResoluciones tbReclamosResolucionesRecursoResconsideracion = tbNegociacionRecursoReconsideracion.getTbReclamosResoluciones();
                     if(Boolean.TRUE.equals(tbNegociacionRecursoReconsideracion.getFlagTieneResolucion()) &&  tbReclamosResolucionesRecursoResconsideracion != null)
                         if(Boolean.FALSE.equals(tbReclamosResolucionesRecursoResconsideracion.getFlagNotificado()) || tbReclamosResolucionesRecursoResconsideracion.getFlagNotificado() == null)
-                            mensajeResolucionRecursoReconsideracion += "RESOLUCI”N DE NEGOCIACI”N DE RECONSIDERACION N∞ " + tbRecursoReconsideracion.getIdCorrRecursoReconsideracion() + " NO NOTIFICADO";            
+                            mensajeResolucionRecursoReconsideracion += "RESOLUCI√ìN DE NEGOCIACI√ìN DE RECONSIDERACION Nro " + tbRecursoReconsideracion.getIdCorrRecursoReconsideracion() + " NO NOTIFICADO";            
                 }
             }
             mensajeResolucion = (mensajeResolucionReclamo.length() > 0 &&  mensajeResolucionRecursoReconsideracion.length() > 0) ? mensajeResolucionReclamo + " Y " + mensajeResolucionRecursoReconsideracion: mensajeResolucionReclamo + mensajeResolucionRecursoReconsideracion;
@@ -542,7 +542,7 @@ public class TbReclamoFacade extends AbstractFacade<TbReclamo> implements TbRecl
                 TbSeguimientoRecursoReconsideracion tbSeguimientoRecursoReconsideracionUltimo = null;
                 TbRecursoReconsideracion tbRecursoReconsideracion = (TbRecursoReconsideracion) reclamoReconsideracionApelacion;
                 tbSeguimientoRecursoReconsideracionUltimo = buscarUltimoSeguimientoRecursoReconsideracion(s, tbRecursoReconsideracion.getIdCorrRecursoReconsideracion());
-                if (tbSeguimientoRecursoReconsideracionUltimo == null) throw new ExceptionComercial("SEGUIMIENTO DE RECURSO DE RECONSIDERACI”N NO ENCONTRADO.");                
+                if (tbSeguimientoRecursoReconsideracionUltimo == null) throw new ExceptionComercial("SEGUIMIENTO DE RECURSO DE RECONSIDERACI√ìN NO ENCONTRADO.");                
                 String idAreaSiguiente = (areaDerivar == null) ? tbSeguimientoRecursoReconsideracionUltimo.getIdAreaSiguienteT() : areaDerivar.getVal();
                 
                 Date fecha = Calendar.getInstance().getTime();
@@ -612,7 +612,7 @@ public class TbReclamoFacade extends AbstractFacade<TbReclamo> implements TbRecl
     @Override
     public void verificarTieneQueja(TbReclamo tbReclamo) {
         if (tbReclamo == null) throw new ExceptionComercial("RECLAMO NO EXISTE.");
-        if (Boolean.TRUE.equals(tbReclamo.getFlagTieneQueja()) && !Boolean.TRUE.equals(tbReclamo.getFlagQuejaAtendida())) throw new ExceptionComercial("RECLAMO " + tbReclamo.getIdCorrReclamo() + " TIENE LA QUEJA N∞ " + tbReclamo.getIdCorrQueja() + " EN CURSO");
+        if (Boolean.TRUE.equals(tbReclamo.getFlagTieneQueja()) && !Boolean.TRUE.equals(tbReclamo.getFlagQuejaAtendida())) throw new ExceptionComercial("RECLAMO " + tbReclamo.getIdCorrReclamo() + " TIENE LA QUEJA N√ì " + tbReclamo.getIdCorrQueja() + " EN CURSO");
     }
     
 //    @Override
@@ -646,7 +646,7 @@ public class TbReclamoFacade extends AbstractFacade<TbReclamo> implements TbRecl
             String emailSolicitante = tbReclamo.getTbReclamoSolicitante().getEmail() == null ?  null : tbReclamo.getTbReclamoSolicitante().getEmail().trim();
             if(emailSolicitante != null && !emailSolicitante.isEmpty()){            
                 //SEGUIMIENTO
-                String tarea = "SE NOTIFIC” AL EMAIL " + emailSolicitante + " LA FINALIZACION DE RECLAMO N∞ " + tbReclamo.getIdCorrReclamo();
+                String tarea = "SE NOTIFIC√ì AL EMAIL " + emailSolicitante + " LA FINALIZACION DE RECLAMO Nro " + tbReclamo.getIdCorrReclamo();
                 TbSeguimientoReclamos tbSeguimientoReclamos = new TbSeguimientoReclamos();
                 tbSeguimientoReclamos.setFechaSeguimiento(fecha);
                 tbSeguimientoReclamos.setFechaTareaRealizada(fecha);
@@ -667,7 +667,7 @@ public class TbReclamoFacade extends AbstractFacade<TbReclamo> implements TbRecl
                     String usuario = (finalizacionAutomatica) ? "" : ". POR USUARIO " + servicioUsuario.getDniUsuario() + " - " + servicioUsuario.getUsuarioLogueado();
                     String diasTrancurridosDesdeUltimaNotificacionResolucionAux = Parametro.IdTipoFinalizacionReclamoT_PLAZO_IMPUGNACION_RESOLUCION_VENCIDO.equals(tipoFinalizacionReclamo) ? " (" + diasTrancurridosDesdeUltimaNotificacionResolucion + " DIA(S))" : "";
                     TbComportamientoComercial comportamientoComercial = new TbComportamientoComercial();                
-                    comportamientoComercial.setDescripcion("SE NOTIFICO AL CORREO " + emailSolicitante + " LA FINALIZACION DEL PROCESO DE RECLAMO N∞ " + tbReclamo.getIdCorrReclamo() + " POR " + tipoFinalizacionReclamo.getDescripcion() + diasTrancurridosDesdeUltimaNotificacionResolucionAux + usuario);
+                    comportamientoComercial.setDescripcion("SE NOTIFICO AL CORREO " + emailSolicitante + " LA FINALIZACION DEL PROCESO DE RECLAMO Nro " + tbReclamo.getIdCorrReclamo() + " POR " + tipoFinalizacionReclamo.getDescripcion() + diasTrancurridosDesdeUltimaNotificacionResolucionAux + usuario);
                     comportamientoComercial.setFechaProceso(fecha);
                     comportamientoComercial.setIdTipoAnexo(Parametro.IdAnexo_ENVIO_EMAIL_SOLICITANTE_NOTIFICACION_FINALIZACION_PROCESO_RECLAMO.getVal());
                     comportamientoComercial.setNumAnexo(tbReclamo.getIdCorrReclamo().toString());
@@ -679,16 +679,16 @@ public class TbReclamoFacade extends AbstractFacade<TbReclamo> implements TbRecl
                 //ENVIO DE CORREO
                 String emailZonal = servicioUsuario.getEmailZonal(tbReclamo.getIdProvinciaSuministro()); //"atencionclientegraupiura@epsgrau.com.pe"
                 String passwordZonal = servicioUsuario.getPasswordEmailZonal(tbReclamo.getIdProvinciaSuministro()); // "Eps.Gr@u.Piura.2022"
-                String tituloEmailASolicitante = "NOTIFICACI”N DE LA FINALIZACI”N DEL PROCESO DEl RECLAMO N∞ " + tbReclamo.getIdCorrReclamo();
+                String tituloEmailASolicitante = "NOTIFICACI√ìN DE LA FINALIZACI√ìN DEL PROCESO DEl RECLAMO Nro " + tbReclamo.getIdCorrReclamo();
                 Map<String, Object> parametrosEmail = new HashMap<String, Object>();
-                String desNumInscripcion = tbReclamo.getTbSuministro() == null ? "" : " DEL SUMINISTRO N∞ " + tbReclamo.getTbSuministro().getNumInscripcion();
+                String desNumInscripcion = tbReclamo.getTbSuministro() == null ? "" : " DEL SUMINISTRO Nro " + tbReclamo.getTbSuministro().getNumInscripcion();
                 String descProvincia = servicioUsuario.getDescripcionProvincia(tbReclamo.getIdProvinciaSuministro()); // getSesionSisgecoSeguridad            
                 String descDistrito = servicioUsuario.getDescripcionDistrito(tbReclamo.getIdProvinciaSuministro(), tbReclamo.getIdDistritoSuministro());
                 parametrosEmail.put("MENSAJE", Constantes.FR_MENSAJE_CUERPO_EMAIL_REGISTRO + tbReclamo.getIdCorrReclamo() + desNumInscripcion + " DE " + descProvincia + " - " + descDistrito);
                 parametrosEmail.put("SUB_MENSAJE", Constantes.getFRMensajeCuerpoEmail(tbReclamo.getIdCorrReclamo(), tbReclamo.getTbTipoReclamoProblema().getDescripcion(), Fecha.cambiarFormatoInmediato(tbReclamo.getFechaReclamo(), Fecha.DATE_FORMAT_DEFAULT)));
                 String mensaje = plantillaServicio.procesarPlantilla(Constantes.PLANTILLA_RESPUESTA_REGISTRO_ACTA_NEGOCIACION, parametrosEmail);
-                if (!mensajero.sendEmailDesdeNuevoCorreo(emailZonal, passwordZonal, emailSolicitante, tituloEmailASolicitante, mensaje, null, null, null, null)) throw new ExceptionComercial("OCURRI” UN ERROR AL ENVIAR CORREO POR FINALIZACION DE RECLAMO");
-                if (!mensajero.sendEmailDesdeNuevoCorreo(emailZonal, passwordZonal, Constantes.CORREO_SISGECO, tituloEmailASolicitante, mensaje, null, null, null, null)) throw new ExceptionComercial("OCURRI” UN ERROR AL ENVIAR CORREO POR FINALIZACION DE RECLAMO");            
+                if (!mensajero.sendEmailDesdeNuevoCorreo(emailZonal, passwordZonal, emailSolicitante, tituloEmailASolicitante, mensaje, null, null, null, null)) throw new ExceptionComercial("OCURRI√ì UN ERROR AL ENVIAR CORREO POR FINALIZACION DE RECLAMO");
+                if (!mensajero.sendEmailDesdeNuevoCorreo(emailZonal, passwordZonal, Constantes.CORREO_SISGECO, tituloEmailASolicitante, mensaje, null, null, null, null)) throw new ExceptionComercial("OCURRI√ì UN ERROR AL ENVIAR CORREO POR FINALIZACION DE RECLAMO");            
             }
         }
     }

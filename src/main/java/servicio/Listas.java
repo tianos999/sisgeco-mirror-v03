@@ -723,7 +723,7 @@ public class Listas {
         return lista2;
     }
     
-    // FUNCIOM LLAMADA EN MAPA PARA LLENAR EL PERSONAL EN LA TABLA AL CARGAR PAGINA, AHORA SE USARÁ MISMA UNCION DE OTASS BUSINESS
+    // FUNCIOM LLAMADA EN MAPA PARA LLENAR EL PERSONAL EN LA TABLA AL CARGAR PAGINA, AHORA SE USARA MISMA UNCION DE OTASS BUSINESS
     public List<TbProyectoOtass> obtenerProyectosOtass() {
         List<TbProyectoOtass> lista = null;
         Session s = null;
@@ -741,7 +741,7 @@ public class Listas {
         return lista;
     }
     
-     // FUNCIOM LLAMADA EN MAPA PARA LLENAR LOS PROYECTOS ZONAL EN LA TABLA AL CARGAR PAGINA, AHORA SE USARÁ MISMA UNCION DE OTASS BUSINESS
+     // FUNCIOM LLAMADA EN MAPA PARA LLENAR LOS PROYECTOS ZONAL EN LA TABLA AL CARGAR PAGINA, AHORA SE USARA MISMA UNCION DE OTASS BUSINESS
      public List<TbProyectoOtassZonal> obtenerProyectosOtassZonal() {
         List<TbProyectoOtassZonal> lista = null;
         Session s = null;
@@ -759,7 +759,7 @@ public class Listas {
         return lista;
     }
      
-    // FUNCIOM LLAMADA EN MAPA PARA LLENAR EL PERSONAL EN LA TABLA AL CARGAR PAGINA. AHORA SE USARÁ MISMA UNCION DE OTASS BUSINESS
+    // FUNCIOM LLAMADA EN MAPA PARA LLENAR EL PERSONAL EN LA TABLA AL CARGAR PAGINA. AHORA SE USARA MISMA UNCION DE OTASS BUSINESS
     public List<TbProyectoOtassPersonal> obtenerProyectosOtassPersonal() {
         List<TbProyectoOtassPersonal> lista = null;
         Session s = null; 

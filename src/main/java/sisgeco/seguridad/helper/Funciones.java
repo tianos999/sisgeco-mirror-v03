@@ -108,9 +108,9 @@ public class Funciones {
 
         if (numero != null && numero > 0) {
             if ((mzn != null && !mzn.isEmpty()) && (lote != null && lote > 0)) {
-                direccion = tvia + " " + via + " N° " + numero + " - " + tzona + " " + zona + " MZ. " + mzn + " LT. " + lote + dep;
+                direccion = tvia + " " + via + " Nro " + numero + " - " + tzona + " " + zona + " MZ. " + mzn + " LT. " + lote + dep;
             } else if ((mzn == null || mzn.isEmpty()) && (lote == null || lote == 0)) {
-                direccion = tvia + " " + via + " N° " + numero + " - " + tzona + " " + zona + dep;
+                direccion = tvia + " " + via + " Nro " + numero + " - " + tzona + " " + zona + dep;
             }
         } else {
             if ((mzn != null && !mzn.isEmpty()) && (lote != null && lote > 0)) {

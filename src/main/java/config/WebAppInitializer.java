@@ -77,7 +77,7 @@ public class WebAppInitializer implements WebApplicationInitializer {
     servletContext.setInitParameter("welcomeFile", "redirect.jsp");
 
     /*
-    // Contexto raíz
+    // Contexto raiz
     AnnotationConfigWebApplicationContext rootContext = new AnnotationConfigWebApplicationContext();
     rootContext.register(HibernateConfig.class, DataSourceConfig.class, SecurityConfig.class);
     servletContext.addListener(new ContextLoaderListener(rootContext));

@@ -749,7 +749,7 @@ public class AdministrarReciboDAO implements AdministrarReciboDAOLocal {
         for (TbNotaDetalleCargos tbNotaDetalleCargos : listaDetalleCargosNota)
             //(Session s, long idConcepto, double cantidadConcepto, int tipoDocumento, int anio, int mes, String serie_documento, String numero_documento, String verificacion_documento, int idMomentoAsientoContable, BigDecimal precioServicio, int idProvincia, int idDistrito, Long num_inscripcion, String serie_documentoOri, String numero_documentoOri, String verificacion_documentoOri, String tipoReciboOrigen, Long numAsientoContableGenerado, Integer idProvinciaCancelado, Integer idDistritoCancelado, Integer anioOrigen,Integer mesOrigen, Integer idMomentoAsientoContableUtilizar, String cuentaContableUsar)
             administrarAsientosContabilidadDAO.guardarAsientoContable(s, tbNotaDetalleCargos.getTbConceptos().getIdConcepto(), 1, idTipoDocumentoSustento, new Fecha(tbNota.getFechaEmision()).getAnio(), new Fecha(tbNota.getFechaEmision()).getMes() + 1, tbNota.getNotaSerie(), tbNota.getNotaCodigo(), tbNota.getNotaVerificacion(), idMomentoAsientoContable, Parametro.IdTipoNotaT_PAGO.equals(parametroTipoNota) ? tbNotaDetalleCargos.getMontoCargado().abs() : tbNotaDetalleCargos.getMontoNota().abs(), tbNota.getIdProvincia(), tbNota.getIdDistrito(), tbNota.getNumInscripcion(), docuSerieOri, docuNumeroOri, docuVerificacionOri, tipoReciboOrigen, numAsientoContableGenerado, null, null, anioOrigen, mesOrigen, null, null, tipoCarteraContable);        
-        //SE GENERARÁ EL ASIENTO PARA CUANDO LA NOTA SEA POR DEVOLUCION                
+        //SE GENERARA EL ASIENTO PARA CUANDO LA NOTA SEA POR DEVOLUCION                
         if(parametroTipoNota.equals(Parametro.IdTipoNotaT_DEVOLUCION_CHEQUE) || parametroTipoNota.equals(Parametro.IdTipoNotaT_DEVOLUCION_COMPENSACON)){
             System.out.println("ASIENTOS PARA DEVOLUCION");
             System.out.println("tbNota.getIdConceptoDevolucion(): " + tbNota.getIdConceptoDevolucion());
@@ -817,7 +817,7 @@ public class AdministrarReciboDAO implements AdministrarReciboDAOLocal {
                 mesGeneraSaldos = mes - 1;
             }
             /**
-             * SE COMENTÓ PORQUE LA FACTURACIÓN A VECES NO SE HACE EL 1ERO DE
+             * SE COMENTA PORQUE LA FACTURACION A VECES NO SE HACE EL 1ERO DE
              * CADA MES System.out.println("*********************call
              * estadisticos.sp_genera_saldos"); cs = cn.prepareCall("{ call
              * estadisticos.sp_genera_saldos(?,?,?,?,?,?,?) }"); cs.setInt(1,
@@ -1939,7 +1939,7 @@ public class AdministrarReciboDAO implements AdministrarReciboDAOLocal {
                     .setParameter(2, mes);
             List<me_TableBeanBinding_Suministros_para_Consumos> lista = q.list();
             int bloques = 0;
-            verlog.debug("GENERANDO VOLÚMENES PROMEDIO AUTOMÁTICO");
+            verlog.debug("GENERANDO VOLÃšMENES PROMEDIO AUTOMÃTICO");
             s.doWork(new Work() {
                 @Override
                 public void execute(Connection cn) throws SQLException {
@@ -1980,16 +1980,16 @@ public class AdministrarReciboDAO implements AdministrarReciboDAOLocal {
                             System.out.println("dif_lecturas: "+dif_lecturas);
                             if (dif_lecturas >= 0) {
                                 if (lectura.getId_tipo_lectura() == Parametro.idTipoLectura_MEDICION_NORMAL.getInt() || lectura.getId_tipo_lectura() == Parametro.idTipoLectura_MEDICION_INICIAL.getInt()) {// ke tenga medicion normal o medicion inicial
-                                    if (lectura.getId_servicio_generado() >= Parametro.IdTipoServicioT_AGUA_Y_DESAGUE.getInt() && lectura.getId_servicio_generado() <= Parametro.IdTipoServicioT_AGUA.getInt()) { // TIENE SERVICIO DE AGUA Y DESAGÜE O SÓLO AGUA
+                                    if (lectura.getId_servicio_generado() >= Parametro.IdTipoServicioT_AGUA_Y_DESAGUE.getInt() && lectura.getId_servicio_generado() <= Parametro.IdTipoServicioT_AGUA.getInt()) { // TIENE SERVICIO DE AGUA Y DESAGUE O SOLO AGUA
                                         if(lectura.getDias() == null){
                                             tbConsumo.setIdOrigenConsumoT(Parametro.IdOrigenConsumo_Promedio.getVal());
                                             tbConsumo.setConsumoAguaReal(lectura.getPromedio_con().setScale(0, BigDecimal.ROUND_HALF_UP).intValue());
                                             tbConsumo.setIdPuntoQuiebre(27);
-                                        } else if (lectura.getDias() >= Parametro.idDiaLecturaMedidor_MINIMO.getInt() && lectura.getDias() <= Parametro.idDiaLecturaMedidor_MAXIMO.getInt()) {//Si Cumple los N° de Dias establecidos por Norma 
+                                        } else if (lectura.getDias() >= Parametro.idDiaLecturaMedidor_MINIMO.getInt() && lectura.getDias() <= Parametro.idDiaLecturaMedidor_MAXIMO.getInt()) {//Si Cumple los Nro de Dias establecidos por Norma 
                                             if (lectura.getId_medidor_act().equals(lectura.getId_medidor_ant())) {
                                                 if (lectura.getNum_unid_uso() != null) {//tipos diferentes de multifamiliar
                                                     if (lectura.getSubcategoria() == Parametro.IdCategoria_DOMESTICA_I.getInt() || lectura.getSubcategoria() == Parametro.IdCategoria_DOMESTICA_II.getInt() || lectura.getSubcategoria() == Parametro.IdCategoria_SOCIAL.getInt()) {//Dom I,Dom II,Social
-                                                        if (!lectura.getSuministroEsClaseResidencial()) {//SI LA CLASE DEL SUMINISTRO ES NO RESIDENCIAL A PESAR QUE LA CATEGORÍA DE LA UNIDAD DE USO LO SEA NO SE APLICA GRADUALIDAD
+                                                        if (!lectura.getSuministroEsClaseResidencial()) {//SI LA CLASE DEL SUMINISTRO ES NO RESIDENCIAL A PESAR QUE LA CATEGORIA DE LA UNIDAD DE USO LO SEA NO SE APLICA GRADUALIDAD
                                                             tbConsumo.setIdOrigenConsumoT(Parametro.IdOrigenConsumo_DifLecturas.getVal());
                                                             tbConsumo.setConsumoAguaReal(dif_lecturas);
                                                             tbConsumo.setIdPuntoQuiebre(36);
@@ -2098,7 +2098,7 @@ public class AdministrarReciboDAO implements AdministrarReciboDAOLocal {
                                             }
 
                                             //abajo
-                                        } else { // NO ESTÁ EN EL RANGO DE DÍAS VÁLIDOS DE LECTURA
+                                        } else { // NO ESTA EN EL RANGO DE DIAS VALIDOS DE LECTURA
                                             /*
                                              * 1:si es usuario nuevo con medidor nuevo;el consumo es lo medido
                                              * 2:si ya es usuario y recien se le pone medidor y nunka a tenido medidor o ya tiene con mas de 12 meses con consumo igual a promedio , el consumo es igual al asignado ,
@@ -2120,7 +2120,7 @@ public class AdministrarReciboDAO implements AdministrarReciboDAOLocal {
                                                 
                                                 switch (decision) {
                                                     case 1: {
-                                                        if (!lectura.getSuministroEsClaseResidencial()) {//SI LA CLASE DEL SUMINISTRO ES NO RESIDENCIAL A PESAR QUE LA CATEGORÍA DE LA UNIDAD DE USO LO SEA NO SE APLICA GRADUALIDAD
+                                                        if (!lectura.getSuministroEsClaseResidencial()) {//SI LA CLASE DEL SUMINISTRO ES NO RESIDENCIAL A PESAR QUE LA CATEGORIA DE LA UNIDAD DE USO LO SEA NO SE APLICA GRADUALIDAD
                                                             tbConsumo.setIdOrigenConsumoT(Parametro.IdOrigenConsumo_DifLecturas.getVal());
                                                             tbConsumo.setConsumoAguaReal(dif_lecturas);
                                                             tbConsumo.setIdPuntoQuiebre(37);
@@ -2179,8 +2179,8 @@ public class AdministrarReciboDAO implements AdministrarReciboDAOLocal {
                                                 }
                                             }
                                             
-                                        }// FIN DE NO ESTÁ EN EL RANGO DE DÍAS VÁLIDOS DE LECTURA
-                                    }// FIN TIENE SERVICIO DE AGUA Y DESAGÜE O SÓLO AGUA
+                                        }// FIN DE NO ESTA EN EL RANGO DE DIAS VALIDOS DE LECTURA
+                                    }// FIN TIENE SERVICIO DE AGUA Y DESAGUE O SOLO AGUA
                                     if (lectura.getId_servicio_generado() == Parametro.IdTipoServicioT_DESAGUE.getInt()) {
                                         tbConsumo.setConsumoAguaFacturable(0);
                                         tbConsumo.setConsumoAguaDiferencial(0);
@@ -2313,7 +2313,7 @@ public class AdministrarReciboDAO implements AdministrarReciboDAOLocal {
                             cantidadUnidadesUsoAux = 1;
                         }else{
                             if(consumoRestante >= 0){
-                                if(cantidadUnidadesUsoAux == cantidadUnidadesUsoDelsuministro){//ÚLTIMA UNIDAD DE USO DEL SUMINISTRO A EVALUAR
+                                if(cantidadUnidadesUsoAux == cantidadUnidadesUsoDelsuministro){//ULTIMA UNIDAD DE USO DEL SUMINISTRO A EVALUAR
                                     consumo_redondeado = consumoRestante;
                                 }else{
                                     if(consumoRestante < consumo_redondeado){
@@ -2568,9 +2568,9 @@ public class AdministrarReciboDAO implements AdministrarReciboDAOLocal {
         tbSeguimientoSolicitudServicio.setTbSolicitudServicio(tbSolicitudServicio);
         tbSeguimientoSolicitudServicio.setFechaTareaRealizada(now);
         tbSeguimientoSolicitudServicio.setIdAreaActualT(tbSeguimientoSolicitudServicioUltimo.getIdAreaSiguienteT());
-        tbSeguimientoSolicitudServicio.setTareaAreaActual("SE EMITIÓ UNA NOTA DE " + Parametro.getTipoNota(tbNotaDevolucion.getIdTipoNota()).getDescripcion() + " POR EL MONTO DE " + tbNotaDevolucion.getTotalNota());
+        tbSeguimientoSolicitudServicio.setTareaAreaActual("SE EMITIÃ“ UNA NOTA DE " + Parametro.getTipoNota(tbNotaDevolucion.getIdTipoNota()).getDescripcion() + " POR EL MONTO DE " + tbNotaDevolucion.getTotalNota());
         tbSeguimientoSolicitudServicio.setIdAreaSiguienteT(Parametro.IdArea_TESORERIA.getVal());
-        tbSeguimientoSolicitudServicio.setTareaAreaSiguiente("SEGUIR CON EL PROCESO. (DERIVACIÓN AUTOMÁTICA)");
+        tbSeguimientoSolicitudServicio.setTareaAreaSiguiente("SEGUIR CON EL PROCESO. (DERIVACIÃ“N AUTOMÃTICA)");
         tbSeguimientoSolicitudServicio.setFechaSeguimiento(now);
         tbSeguimientoSolicitudServicio.setIdUsuario(Parametro.idUsuarioSistema_USUARIO_SISTEMA_1.getVal());
         s.persist(tbSeguimientoSolicitudServicio);

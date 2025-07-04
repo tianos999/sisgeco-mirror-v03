@@ -75,7 +75,7 @@ public class TO_SuministroHeader implements Serializable {
     private List<Long> otrosSuministrosConPredio;//Asigna a otro suministro con el comparte el mismo predio
     private me_TableBeanBinding_DataLecturaAnteriorParaCriticar meAnteriorParaCriticar;
     private Boolean independizacion;
-    private Integer idCorrCategoria; // Si tuviera más de una categoría sería la prooritaria
+    private Integer idCorrCategoria; // Si tuviera mÃ¡s de una categoria seria la prooritaria
     private String descCategoria;
     private String descProvincia;
     private String descDistrito;

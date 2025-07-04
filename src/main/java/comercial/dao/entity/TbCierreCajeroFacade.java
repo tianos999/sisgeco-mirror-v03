@@ -40,7 +40,7 @@ public class TbCierreCajeroFacade extends AbstractFacade<TbCierreCajero> impleme
         fi.add(Calendar.DATE, -1);
         Calendar ff = f.getCalendar();
         ff.add(Calendar.DATE, 1);
-        //PARA CONTEMPLAR CASO EN QUE RECAUDADOR PUEDE COBRAR EN MAS DE UNA OFICINA POR DÍA
+        //PARA CONTEMPLAR CASO EN QUE RECAUDADOR PUEDE COBRAR EN MAS DE UNA OFICINA POR DIA
         Long idCorrOficinaRecaudacion = (Long) (s.createQuery("select r.tbRecaudadorPK.idCorrOficinaRecaudacion from TbRecaudador r where r.tbRecaudadorPK.dniRecaudador = ?").setString(0, dniRecaudador).uniqueResult());
 //        System.out.println("idCorrOficinaRecaudacion : " + idCorrOficinaRecaudacion);        
         Criteria criteriaCierreCajero = s.createCriteria(TbCierreCajero.class);

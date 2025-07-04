@@ -538,7 +538,7 @@ public class ControladorControlMedidores {
             }
         } else {
             respuesta.setId(TO_Respuesta.FRACASO);
-            respuesta.setMensaje("DEBE INGRESAR C”DIGO");
+            respuesta.setMensaje("DEBE INGRESAR C√ìDIGO");
         }
         return JSONSerializer.toJSON(respuesta).toString();
     }
@@ -1052,7 +1052,7 @@ public class ControladorControlMedidores {
             respuesta.setMensaje("EL MEDIDOR SE HA DECLARADO INOPERATIVO SATISFACTORIAMENTE");
         } catch (ParseException ex) {
             respuesta.setId(TO_Respuesta.ERROR_EXCEPCION);
-            respuesta.setMensaje("EXCEPCI&Oacute;N: La fecha es inv·lida, " + ex.toString());
+            respuesta.setMensaje("EXCEPCI&Oacute;N: La fecha es inv√°lida, " + ex.toString());
         } catch (Exception ex) {
             respuesta.setId(TO_Respuesta.ERROR_EXCEPCION);
             respuesta.setMensaje("EXCEPCI&Oacute;N: " + ex.toString());
@@ -1159,10 +1159,10 @@ public class ControladorControlMedidores {
                                     respuesta.setMensaje(" SUMINISTRO ENCONTRADO ");
                                     msg2 = " SUMINISTRO ENCONTRADO ";
                                 }else{
-                                    msg2 = "LA SITUACI”N DE LA CONEXI”N DE AGUA ES: SIN CONEXI”N";
+                                    msg2 = "LA SITUACI√ìN DE LA CONEXI√ìN DE AGUA ES: SIN CONEXI√ìN";
                                 }
                             } else {
-                                msg2 = "EL SUMINISTRO NO TIENE CONEXI”N DE AGUA";
+                                msg2 = "EL SUMINISTRO NO TIENE CONEXI√ìN DE AGUA";
 
                             }
                         } else {
@@ -1215,10 +1215,10 @@ public class ControladorControlMedidores {
                         guardar = true;
                     }
                 } else {
-                    MsgPaginas = "Ingrese el cÛdigo del medidor";
+                    MsgPaginas = "Ingrese el c√≥digo del medidor";
                 }
             } else {
-                MsgPaginas = "Ingrese el cÛdigo del medidor";
+                MsgPaginas = "Ingrese el c√≥digo del medidor";
             }
         } catch (Exception e) {
             MsgPaginas = "ERROR:" + e.toString();
@@ -1231,7 +1231,7 @@ public class ControladorControlMedidores {
         String MsgPaginas = "";
         try {
             if (tbMedidor == null) {
-                MsgPaginas = "Medidor no v·lido";
+                MsgPaginas = "Medidor no v√°lido";
                 return MsgPaginas;
             }
             try {
@@ -1242,23 +1242,23 @@ public class ControladorControlMedidores {
             if (cad != null && !cad.trim().equals("")) {
                 tbMedidor.setIdEstadoMedidorT(Parametro.IdEstadoMedidorT_OPERATIVO.getVal()); //"01");
             } else {
-                MsgPaginas = "N˙mero de medidor inv·lido";
+                MsgPaginas = "N√∫mero de medidor inv√°lido";
                 return MsgPaginas;
             }
 
             cad = tbMedidor.getIdCondicionIngresoT();
             if (cad == null || cad.trim().equals("-1")) {
-                MsgPaginas = "CondiciÛn de Ingreso del medidor inv·lido";
+                MsgPaginas = "Condici√≥n de Ingreso del medidor inv√°lido";
                 return MsgPaginas;
             }
             if (tbMedidor.getAnio() == null || tbMedidor.getAnio().trim().isEmpty() || tbMedidor.getAnio().trim().equals("-1")) {
-                MsgPaginas = "AÒo de FabricaciÛn del medidor inv·lido";
+                MsgPaginas = "A√±o de Fabricaci√≥n del medidor inv√°lido";
                 return MsgPaginas;
             }
 
             cad = tbMedidor.getIdDiametroT();
             if (cad == null || cad.trim().equals("-1")) {
-                MsgPaginas = "Di·metro Nominal del medidor inv·lido";
+                MsgPaginas = "Di√°metro Nominal del medidor inv√°lido";
                 return MsgPaginas;
             }
             TbModeloMarca tbModeloMarca = null;
@@ -1274,22 +1274,22 @@ public class ControladorControlMedidores {
             if (tbModeloMarca != null) {
                 tbMedidor.setTbModeloMarca(tbModeloMarca);
             } else {
-                MsgPaginas = "Modelo del medidor inv·lido";
+                MsgPaginas = "Modelo del medidor inv√°lido";
                 return MsgPaginas;
             }
             cad = tbMedidor.getIdClaseMedidorT();
             if (cad == null || cad.trim().equals("-1")) {
-                MsgPaginas = "Clase de medidor inv·lido";
+                MsgPaginas = "Clase de medidor inv√°lido";
                 return MsgPaginas;
             }
             cad = tbMedidor.getIdProcedenciaT();
             if (cad == null || cad.trim().equals("-1")) {
-                MsgPaginas = "Procedencia de medidor inv·lido";
+                MsgPaginas = "Procedencia de medidor inv√°lido";
                 return MsgPaginas;
             }
             cad = tbMedidor.getIdCapacidadMedidorT();
             if (cad == null || cad.trim().equals("-1")) {
-                MsgPaginas = "Capacidad de medidor inv·lido";
+                MsgPaginas = "Capacidad de medidor inv√°lido";
                 return MsgPaginas;
             }
         } catch (Exception ex) {
@@ -1320,16 +1320,16 @@ public class ControladorControlMedidores {
             tmm.setTbMedidor(mt);
             cad = tmm.getIdTipoMovimientoT();
             if (cad == null || cad.trim().equals("-1")) {
-                MsgPaginas = "Tipo de Movimiento inv·lido";
+                MsgPaginas = "Tipo de Movimiento inv√°lido";
                 return MsgPaginas;
             }
             cad = tmm.getIdMotivoT();
             if (cad == null || cad.trim().equals("-1")) {
-                MsgPaginas = "Motivo de Movimiento inv·lido";
+                MsgPaginas = "Motivo de Movimiento inv√°lido";
                 return MsgPaginas;
             }
             if (tmm.getFecha() == null) {
-                MsgPaginas = "Fecha del Movimiento inv·lido";
+                MsgPaginas = "Fecha del Movimiento inv√°lido";
                 return MsgPaginas;
             }
         } catch (Exception e) {
@@ -1471,7 +1471,7 @@ public class ControladorControlMedidores {
                     visualizarReporteWeb("pdf", parametros, "Rep_Cmed_MedidoresEnviadosLaboratorioByFecha", req, res, "MEDIDORES ENVIADOS AL LABORATORIO POR FECHA", false);
                     break;
                 case 19:
-                    visualizarReporteWeb("pdf", parametros, "Rep_Cmed_HistoricoMedidoresSuministro", req, res, "HIST”RICO MEDIDORES DE SUMINISTRO", false);
+                    visualizarReporteWeb("pdf", parametros, "Rep_Cmed_HistoricoMedidoresSuministro", req, res, "HIST√ìRICO MEDIDORES DE SUMINISTRO", false);
                     break;
                 case 20:
                     visualizarReporteWeb("pdf", parametros, "Rep_Cmed_ListadoMedidoresRobados", req, res, "LISTADO DE MEDIDORES ROBADOS", false);
@@ -1579,7 +1579,7 @@ public class ControladorControlMedidores {
                  * (JRXlsExporterParameter.IS_ONE_PAGE_PER_SHEET, Boolean.TRUE);
                  * exporter.exportReport (); ----- ExporterXLS JRXlsExporter =
                  * new JRXlsExporter (); exporterXLS.setParameter
-                 * (JRXlsExporterParameter.JA SPER_PRINT, impresiÛn);
+                 * (JRXlsExporterParameter.JA SPER_PRINT, impresion);
                  * exporterXLS.setParameter (JRXlsExporterParameter.OU
                  * TPUT_STREAM, outputByteArray); exporterXLS.setParameter
                  * (JRXlsExporterParameter.IS _ONE_PAGE_PER_SHEET,
@@ -1625,7 +1625,7 @@ public class ControladorControlMedidores {
             res.getOutputStream().close();
             fis.close();
             if (miFile.exists()) {
-                verlog.info("GENERACI”N DE ARCHIVO TERMINADA");
+                verlog.info("GENERACI√ìN DE ARCHIVO TERMINADA");
                 miFile.delete();
             }
         } catch (Exception e) {
@@ -2633,7 +2633,7 @@ public class ControladorControlMedidores {
                 tbPruebaContrastacion.setMedidorModelo(med.getTbModeloMarca().getTbModeloMarcaPK().getIdModelo());
             } else {
                 respuesta.setId(TO_Respuesta.FRACASO);
-                respuesta.setMensaje("Datos del Medidor inv·lidos, Actualice datos del medidor.");
+                respuesta.setMensaje("Datos del Medidor inv√°lidos, Actualice datos del medidor.");
             }
 
             //Obtener nombre del contrastador y jefe del laboratorio
@@ -2657,7 +2657,7 @@ public class ControladorControlMedidores {
             return JSONSerializer.toJSON(respuesta).toString();
         }
         respuesta.setId(TO_Respuesta.EXITO);
-        respuesta.setMensaje("La prueba de contrastaciÛn se guard&oacute; satisfactoriamente. Num. Prueba : " + tbPruebaContrastacion.getNumPrueba());
+        respuesta.setMensaje("La prueba de contrastaci√≥n se guard&oacute; satisfactoriamente. Num. Prueba : " + tbPruebaContrastacion.getNumPrueba());
         respuesta.setData(tbPruebaContrastacion.getNumPrueba().toString());
         return JSONSerializer.toJSON(respuesta).toString();
     }
@@ -2670,7 +2670,7 @@ public class ControladorControlMedidores {
             Map parametros = new HashMap();
             parametros.put("NUM_PRUEBA", Integer.parseInt(numPrue));
             try {
-                this.generarReporteWeb("pdf", parametros, "Rep_Acta_Contrastacion.jasper", req, res, "PRUEBA CONTRASTACION N∞: " + numPrue, false);
+                this.generarReporteWeb("pdf", parametros, "Rep_Acta_Contrastacion.jasper", req, res, "PRUEBA CONTRASTACION Nro: " + numPrue, false);
             } catch (Exception ex) {
                 verlog.warn("ReporteContrast.htm", ex);
             }
@@ -2885,7 +2885,7 @@ public class ControladorControlMedidores {
             Map parametros = new HashMap();
             parametros.put("NUM_PRUEBA", Integer.parseInt(numPrue));
             try {
-                this.generarReporteWeb("pdf", parametros, "Rep_Acta_Contrastacion.jasper", req, res, "PRUEBA CONTRASTACION N∞: " + numPrue, false);
+                this.generarReporteWeb("pdf", parametros, "Rep_Acta_Contrastacion.jasper", req, res, "PRUEBA CONTRASTACION Nro: " + numPrue, false);
             } catch (Exception ex) {
                 verlog.warn("ReporteContrast_Cons.htm", ex);
             }
@@ -3181,7 +3181,7 @@ public class ControladorControlMedidores {
             try {
                 out = response.getOutputStream();
                 int nfila = dat.size();
-                String cabecera = "N∞ Inscrip. \t Cod catastral \t Nombre \t Reclamo \t SituaciÛn \t Estado \t Per. Ini. \t Per. Fin. \t Prob. \t Prov \t Dist \r\n";
+                String cabecera = "Nro Inscrip. \t Cod catastral \t Nombre \t Reclamo \t Situaci√≥n \t Estado \t Per. Ini. \t Per. Fin. \t Prob. \t Prov \t Dist \r\n";
                 out.write(cabecera.getBytes(), 0, cabecera.length());
                 for (int i = 0; i < nfila; i++) {
                     String cadena = "" + dat.get(i).getNum_inscripcion() + "\t"
@@ -3259,9 +3259,9 @@ public class ControladorControlMedidores {
         }
 
         if (tipo_archivo.equalsIgnoreCase("pdf")) {
-            visualizarReporteWeb(tipo_archivo, parametros, "Rep_Cmed_MedidoresEnMantenimiento_x_NumPlan", req, res, "Detalle Plan de Mantenimiento N∞:" + num_plan, false);
+            visualizarReporteWeb(tipo_archivo, parametros, "Rep_Cmed_MedidoresEnMantenimiento_x_NumPlan", req, res, "Detalle Plan de Mantenimiento Nro:" + num_plan, false);
         } else {
-            visualizarReporteWeb(tipo_archivo, parametros, "Rep_Cmed_MedidoresEnMantenimiento_x_NumPlan_XLS", req, res, "Detalle Plan de Mantenimiento N∞:" + num_plan, false);
+            visualizarReporteWeb(tipo_archivo, parametros, "Rep_Cmed_MedidoresEnMantenimiento_x_NumPlan_XLS", req, res, "Detalle Plan de Mantenimiento Nro:" + num_plan, false);
             //"Criticas_"+id_provincia+"_"+id_distrito+"_"+id_sector+"_"+id_ciclo+"-Per_"+mes+"_"+anio
         }
 
@@ -3349,7 +3349,7 @@ public class ControladorControlMedidores {
                 }
                 boolean tieneEnvioPendiente = gestionDelegate.medidorTieneEnvioLaboratorioPendiente(idMedidor);
                 if (tieneEnvioPendiente) {
-                    throw new ExceptionComercial("MEDIDOR TIENE ENVIO AL LABORATORIO Y NO SE LE HA REALIZADO PRUEBA DE CONTRASTACI”N");
+                    throw new ExceptionComercial("MEDIDOR TIENE ENVIO AL LABORATORIO Y NO SE LE HA REALIZADO PRUEBA DE CONTRASTACI√ìN");
                 }
                 jsonObject.element("idMedidor", "" + obj.getIdMedidor());
                 String cap = "";
@@ -3441,7 +3441,7 @@ public class ControladorControlMedidores {
             TbMedidorEnvioLaboratorio tbMedidorEnvioLaboratorio = gestionDelegate.enviarMedidorToLaboratorio(datosEnvioMedidorLaboratorio);
 
             respuesta.setId(TO_Respuesta.EXITO);
-            respuesta.setMensaje("SE ENVIO MEDIDOR A LABORATORIO SATISFACTORIAMENTE. N∞ DE ENVIO: " + tbMedidorEnvioLaboratorio.getIdEnvio());
+            respuesta.setMensaje("SE ENVIO MEDIDOR A LABORATORIO SATISFACTORIAMENTE. NNroDE ENVIO: " + tbMedidorEnvioLaboratorio.getIdEnvio());
 
         } catch (ExceptionComercial ex) {
             respuesta.setId(TO_Respuesta.FRACASO);
@@ -3517,7 +3517,7 @@ public class ControladorControlMedidores {
             cfInfo.setAlignment(Alignment.LEFT);
             cfInfo.setVerticalAlignment(VerticalAlignment.TOP);
             cfInfo.setWrap(true);
-            //Posicion y tamaÒo de las celdas            
+            //Posicion y tama√±o de las celdas            
             sheet.setColumnView(0, anchoCol2);
             sheet.setColumnView(1, anchoCol2);
             sheet.setColumnView(2, anchoCol2);
@@ -3536,7 +3536,7 @@ public class ControladorControlMedidores {
             sheet.setRowView(1, 470);
             sheet.setRowView(3, 430);           
 
-            Label labelTitulo = new Label(0, 0, "REPORTE DE CONTRASTACI”N EN EL LABORATORIO DE MEDIDORES DE AGUA POTABLE", cfTitle);
+            Label labelTitulo = new Label(0, 0, "REPORTE DE CONTRASTACI√ìN EN EL LABORATORIO DE MEDIDORES DE AGUA POTABLE", cfTitle);
             sheet.addCell(labelTitulo);
             sheet.mergeCells(0, 0, 16, 0);
 
@@ -3549,7 +3549,7 @@ public class ControladorControlMedidores {
             Label labelInfoPeriodoFin = new Label(4, 1, "PERIODO FINAL: ", cfInfo);
             sheet.addCell(labelInfoPeriodoFin);
 
-            String[] nombreColumnas = {"N∞ REGISTRO", "N∞ INSCRIPCION", "ID MEDIDOR", "MARCA", "DIAMETRO", "ALTA", "MEDIA", "BAJA",
+            String[] nombreColumnas = {"Nro REGISTRO", "Nro INSCRIPCION", "ID MEDIDOR", "MARCA", "DIAMETRO", "ALTA", "MEDIA", "BAJA",
                 "NOMBRE", "DIRECCION", "DISTRITO", "FECHA", "CALIFICACION"};
 
             Label label1 = new Label(0, posXTabla, nombreColumnas[0], cf);
@@ -3766,7 +3766,7 @@ public class ControladorControlMedidores {
                 if (tbMedidor != null) {
                     toVerificacionMedidor = gestionDelegate.buscarVerificacionInicial(codigoMedidor);
                     if (toVerificacionMedidor != null) {
-                        mensaje = "MEDIDOR ENCONTRADO " + codigoMedidor + ". YA SE REGISTR” VERIFICACI”N INICIAL, PUEDE ACTUALIZAR INFORMACI”N";
+                        mensaje = "MEDIDOR ENCONTRADO " + codigoMedidor + ". YA SE REGISTR√ì VERIFICACI√ìN INICIAL, PUEDE ACTUALIZAR INFORMACI√ìN";
                     } else {
                         toVerificacionMedidor = new TO_VerificacionMedidor();
                     }
@@ -3795,7 +3795,7 @@ public class ControladorControlMedidores {
                     System.out.println("JSONSerializer.toJSON(toVerificacionMedidor).toString() = " + JSONSerializer.toJSON(toVerificacionMedidor).toString());
                     respuesta.setId(TO_Respuesta.EXITO);
                     respuesta.setData(JSONSerializer.toJSON(toVerificacionMedidor).toString());
-                    respuesta.setMensaje(mensaje.length() == 0 ? "MEDIDOR ENCONTRADO, PROCEDA A REGISTRAR VERIFICACI”N INICIAL." : mensaje);
+                    respuesta.setMensaje(mensaje.length() == 0 ? "MEDIDOR ENCONTRADO, PROCEDA A REGISTRAR VERIFICACI√ìN INICIAL." : mensaje);
                     return JSONSerializer.toJSON(respuesta).toString();
                 } else {
                     respuesta.setId(TO_Respuesta.FRACASO);
@@ -3837,7 +3837,7 @@ public class ControladorControlMedidores {
             }
             respuesta.setId(TO_Respuesta.EXITO);
             respuesta.setData(JSONSerializer.toJSON(toVerificacionMedidor).toString());
-            respuesta.setMensaje("SE GUARD” CORRECTAMENTE LA VERIFICACION INICIAL");
+            respuesta.setMensaje("SE GUARD√ì CORRECTAMENTE LA VERIFICACION INICIAL");
             return JSONSerializer.toJSON(respuesta).toString();
         } catch (NoResultException e) {
             respuesta.setId(TO_Respuesta.ERROR_EXCEPCION);

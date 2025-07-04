@@ -186,7 +186,7 @@ public class IncidenciasBusiness implements IncidenciasBusinessLocal {
     
     private void derivarIncidenciaDespuesDeRegistrar(Session s, TbIncidencia tbIncidencia, String emailSolicitante) {        
         
-        String tareaActual = "SE REGISTRÓ INCIDENCIA N° " + tbIncidencia.getIdCorrIncidencia() + (emailSolicitante != null ? ". SE ENVIÓ NOTIFIACIÓN AL EMAIL DEL SOLICITANTE " + emailSolicitante: "") + ". DESCRIPCIÓN: " + tbIncidencia.getDescripcionIncidencia() + ".";
+        String tareaActual = "SE REGISTRÃ“ INCIDENCIA Nro " + tbIncidencia.getIdCorrIncidencia() + (emailSolicitante != null ? ". SE ENVIÃ“ NOTIFIACIÃ“N AL EMAIL DEL SOLICITANTE " + emailSolicitante: "") + ". DESCRIPCIÃ“N: " + tbIncidencia.getDescripcionIncidencia() + ".";
         TbSeguimientoIncidencia tbSeguimientoIncidencia = new TbSeguimientoIncidencia();
         tbSeguimientoIncidencia.setTbIncidencia(tbIncidencia);
         tbSeguimientoIncidencia.setFechaTareaRealizada(tbIncidencia.getFechaRegistroIncidencia());
@@ -207,10 +207,10 @@ public class IncidenciasBusiness implements IncidenciasBusinessLocal {
     private void registrarComportamientoComercialRegistroIncidencia(Session s, TbIncidencia tbIncidencia) {
         // REGISTRANDO COMPORTAMIENTO COMERCIAL
         TbComportamientoComercial comportamientoComercial = new TbComportamientoComercial();
-        String email = tbIncidencia.getEmailSolicitante()!= null ? "":" Y NOTIFICACIÓN AL EMAIL " + tbIncidencia.getEmailSolicitante();
+        String email = tbIncidencia.getEmailSolicitante()!= null ? "":" Y NOTIFICACIÃ“N AL EMAIL " + tbIncidencia.getEmailSolicitante();
         Parametro parametroUsuarioAppGiz = Parametro.idUsuarioSistema_USUARIO_APP_GIZ;
-        if (parametroUsuarioAppGiz.getVal().equals(tbIncidencia.getIdUsuarioRegistro())) comportamientoComercial.setDescripcion("REGISTRO DE INCIDENCIA N° " + tbIncidencia.getIdCorrIncidencia() + email +" POR USUARIO " + parametroUsuarioAppGiz.getVal() + " - " + parametroUsuarioAppGiz.getDescripcion());
-        else  comportamientoComercial.setDescripcion("REGISTRO DE INCIDENCIA N° " + tbIncidencia.getIdCorrIncidencia() + email + " POR USUARIO " + servicioUsuario.getDniUsuario() + " - " + servicioUsuario.getUsuarioLogueado());        
+        if (parametroUsuarioAppGiz.getVal().equals(tbIncidencia.getIdUsuarioRegistro())) comportamientoComercial.setDescripcion("REGISTRO DE INCIDENCIA Nro " + tbIncidencia.getIdCorrIncidencia() + email +" POR USUARIO " + parametroUsuarioAppGiz.getVal() + " - " + parametroUsuarioAppGiz.getDescripcion());
+        else  comportamientoComercial.setDescripcion("REGISTRO DE INCIDENCIA Nro " + tbIncidencia.getIdCorrIncidencia() + email + " POR USUARIO " + servicioUsuario.getDniUsuario() + " - " + servicioUsuario.getUsuarioLogueado());        
         comportamientoComercial.setFechaProceso(tbIncidencia.getFechaRegistroIncidencia());
         comportamientoComercial.setIdTipoAnexo(Parametro.IdAnexo_PROBLEMA.getVal());
         comportamientoComercial.setNumAnexo("" + tbIncidencia.getIdCorrIncidencia());
@@ -237,8 +237,8 @@ public class IncidenciasBusiness implements IncidenciasBusinessLocal {
             long numSeguimientoUlt = tbIncidencia.getNumSeguimientoUlt();
             TbSeguimientoIncidencia tbSeguimientoIncidencia = tbSeguimientoIncidenciaFacadeLocal.find(s, numSeguimientoUlt);
             idAreaActualIncidencia = Integer.parseInt(tbSeguimientoIncidencia.getIdAreaSiguienteT());
-            if (idArea != idAreaActualIncidencia) throw new ExceptionReclamos("La incidencia N° " + numIncidencia + " no puede ser atendido por esta area");            
-            if (!tbIncidencia.getFlagPendiente()) throw new ExceptionReclamos("La incidencia N° " + numIncidencia + " ya termino el proceso");            
+            if (idArea != idAreaActualIncidencia) throw new ExceptionReclamos("La incidencia Nro " + numIncidencia + " no puede ser atendido por esta area");            
+            if (!tbIncidencia.getFlagPendiente()) throw new ExceptionReclamos("La incidencia Nro " + numIncidencia + " ya termino el proceso");            
             if (tbIncidencia.getFlagPendiente()) {
                 TbSuministro tbSuministro = null;                
                 if (tbIncidencia.getTbSuministro() != null) tbSuministro = administrarSuministroDAOLocal.buscarSuministro_L(s, tbIncidencia.getTbSuministro().getNumInscripcion());                                
@@ -282,7 +282,7 @@ public class IncidenciasBusiness implements IncidenciasBusinessLocal {
             tbSeguimientoIncidencia.setTbIncidencia(tbIncidencia);
             if (Parametro.IdArea_CLIENTE.compare(tbSeguimientoIncidencia.getIdAreaSiguienteT())) {
                 tbSeguimientoIncidencia.getTbIncidencia().setFlagPendiente(Boolean.FALSE);
-                //se pasará atendido el problema solo cuando se de conformidad, si ya tiene conformidad y se pasará a a atendido el problema
+                //se pasara atendido el problema solo cuando se de conformidad, si ya tiene conformidad y se pasara a a atendido el problema
             }
             incidenciaDaoLocal.derivarIncidencia(s, tbSeguimientoIncidencia);
         } catch (ParseException ex) {
@@ -372,10 +372,10 @@ public class IncidenciasBusiness implements IncidenciasBusinessLocal {
             desTipoIncidencia = tbIncidencia.getTbTipoIncidencia().getDescripcion();
             descProvincia = tbIncidencia.getIdProvincia() == null ? "" : servicioUsuario.getDescripcionProvincia(tbIncidencia.getIdProvincia());
             descDistrito = tbIncidencia.getIdDistrito() == null ? "" : servicioUsuario.getDescripcionDistrito(tbIncidencia.getIdProvincia(), tbIncidencia.getIdDistrito());        
-            desNumInscripcion = tbIncidencia.getTbSuministro() == null ? "":" DEL SUMINISTRO N° " + tbIncidencia.getTbSuministro().getNumInscripcion();                
+            desNumInscripcion = tbIncidencia.getTbSuministro() == null ? "":" DEL SUMINISTRO Nro " + tbIncidencia.getTbSuministro().getNumInscripcion();                
 
             parametrosEmail.put("MENSAJE", Constantes.IN_MENSAJE_CUERPO_EMAIL_REGISTRO + tbIncidencia.getIdCorrIncidencia()+ Constantes.IN_MENSAJE_CUERPO_EMAIL_TIPO + "\""+ desTipoIncidencia + "\", "+ desNumInscripcion + (tbIncidencia.getIdProvincia() == null ? "" : " de ") + descProvincia + (tbIncidencia.getIdProvincia() == null ? "" : " - ") + descDistrito);
-            parametrosEmail.put("SUB_MENSAJE", "Descripción de la incidencia: " + tbIncidencia.getDescripcionIncidencia());
+            parametrosEmail.put("SUB_MENSAJE", "DescripciÃ³n de la incidencia: " + tbIncidencia.getDescripcionIncidencia());
             parametrosEmail.put("SUB_MENSAJE_2", "Direccion: " + tbIncidencia.getDireccionFormateada());
             parametrosEmail.put("FOTO", tbIncidencia.getUrl());
             parametrosEmail.put("ENLACE_GOOGLE_MAPS", tbIncidencia.getEnlaceGoogleMaps());
@@ -388,8 +388,8 @@ public class IncidenciasBusiness implements IncidenciasBusinessLocal {
             String emailZonal = tbIncidencia.getIdProvincia() == null ? "" : servicioUsuario.getEmailZonal(tbIncidencia.getIdProvincia());
             String passwordZonal = tbIncidencia.getIdProvincia() == null ? "" : servicioUsuario.getPasswordEmailZonal(tbIncidencia.getIdProvincia());
 
-            if(emailZonal.length()> 0 && tbIncidencia.getEmailSolicitante() != null) if (!mensajero.sendEmailDesdeNuevoCorreo(emailZonal, passwordZonal, tbIncidencia.getEmailSolicitante().trim(), tituloEmailASolicitante, mensaje, null, null, null, null)) throw new ExceptionComercial("OCURRIÓ UN PROBLEMA AL ENVIAR CORREO");
-            if(emailZonal.length()> 0) if (!mensajero.sendEmailDesdeNuevoCorreo(emailZonal, passwordZonal, Constantes.CORREO_TEST_PK, tituloEmailAMac, mensaje, null, null, null, null)) throw new ExceptionComercial("OCURRIÓ UN PROBLEMA AL ENVIAR CORREO");            
+            if(emailZonal.length()> 0 && tbIncidencia.getEmailSolicitante() != null) if (!mensajero.sendEmailDesdeNuevoCorreo(emailZonal, passwordZonal, tbIncidencia.getEmailSolicitante().trim(), tituloEmailASolicitante, mensaje, null, null, null, null)) throw new ExceptionComercial("OCURRIÃ“ UN PROBLEMA AL ENVIAR CORREO");
+            if(emailZonal.length()> 0) if (!mensajero.sendEmailDesdeNuevoCorreo(emailZonal, passwordZonal, Constantes.CORREO_TEST_PK, tituloEmailAMac, mensaje, null, null, null, null)) throw new ExceptionComercial("OCURRIÃ“ UN PROBLEMA AL ENVIAR CORREO");            
 
         } catch (Exception ex) {
             System.out.println("Exception_enviarIncidenciaPorEmail: " + ex.toString());            
