@@ -22,7 +22,7 @@ public class ObjetoNegociacion {
 	private TO_Negociacion toNegociacion;
 	private TO_ReclamosResoluciones toReclamosResoluciones;
 	private String mensajeRegistroNegociacion;
-	// Datos necesarios para mostrar en "Autorizar edición negociacion"
+	// Datos necesarios para mostrar en "Autorizar edicion negociacion"
 	private TO_Reclamo toReclamo;
 	private NegociacionEdicionAutorizada negociacionEdicionAutorizada;
 	private Integer idTipoOperacionNegociacion;

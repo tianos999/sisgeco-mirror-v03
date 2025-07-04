@@ -398,7 +398,7 @@ public class AdministrarProgramaCortesBusiness implements AdministrarProgramaCor
             verificarSuministro(tbSuministro);
             servicioUsuario.verificarUsuarioProvDist(tbSuministro.getIdProvincia(), tbSuministro.getIdDistrito());
             validarSuministroPrincipalActCorFact(tbSuministro);
-            if(tbSuministro.getFlagFacturacion()){ //TIENE LA FACTURACIÓN ACTIVA
+            if(tbSuministro.getFlagFacturacion()){ //TIENE LA FACTURACION ACTIVA
                 verificarConexionesSuministro(s, tbSuministro.getNumInscripcion());
             }
             suministroHeader = Utiles_Convert_Entidad_TO.convierteSuministroHeaderATO(tbSuministro);
@@ -492,7 +492,7 @@ public class AdministrarProgramaCortesBusiness implements AdministrarProgramaCor
             if(flagFacturacion && !suministroPadre.getFlagFacturacion()){ 
                 suministroPadre.setFlagFacturacion(flagFacturacion);
                 s.update(suministroPadre);
-                observaciones = " POR ACTIVAR FACTURACIÓN A SUMINISTRO HIJO "+tbSuministro.getNumInscripcion();
+                observaciones = " POR ACTIVAR FACTURACIÃ“N A SUMINISTRO HIJO "+tbSuministro.getNumInscripcion();
                 registrarComportamientoComercialActivarCortarFacturacion(s, suministroPadre, flagFacturacion, observaciones);
             }else if(!flagFacturacion && suministroPadre.getFlagFacturacion()){
                 List<ca_TableBeanBinding_Suministros_Hijos> suminHijos = administrarSuministroDAOLocal.buscarSuministrosHijos(s, tbSuministro.getNumInscripcionPadre());
@@ -510,7 +510,7 @@ public class AdministrarProgramaCortesBusiness implements AdministrarProgramaCor
                 if(hijosCortados){
                     suministroPadre.setFlagFacturacion(flagFacturacion);
                     s.update(suministroPadre);
-                    observaciones = " POR TENER TODOS SUS SUMINISTROS SECUNDARIOS CON FACTURACIÓN CORTADA";
+                    observaciones = " POR TENER TODOS SUS SUMINISTROS SECUNDARIOS CON FACTURACIÃ“N CORTADA";
                     registrarComportamientoComercialActivarCortarFacturacion(s, suministroPadre, flagFacturacion, observaciones);
                 }
             }
@@ -520,10 +520,10 @@ public class AdministrarProgramaCortesBusiness implements AdministrarProgramaCor
     @Override
     public void registrarComportamientoComercialActivarCortarFacturacion(Session s,TbSuministro tbSuministro,boolean flagFacturacion, String observaciones){
         // REGISTRANDO COMPORTAMIENTO COMERCIAL
-        String motivo = flagFacturacion?"ACTIVÓ":"CORTÓ";
+        String motivo = flagFacturacion?"ACTIVÃ“":"CORTÃ“";
         String idTipoAnexo = flagFacturacion?Parametro.IdAnexo_ACTIVAR_FACTURACION.getVal():Parametro.IdAnexo_CORTAR_FACTURACION.getVal();
         TbComportamientoComercial comportamientoComercial = new TbComportamientoComercial();
-        comportamientoComercial.setDescripcion("SE " + motivo + " FACTURACIÓN POR USUARIO " + servicioUsuario.getDniUsuario() + " - " + servicioUsuario.getUsuarioLogueado() + ". MOTIVO: " + observaciones);
+        comportamientoComercial.setDescripcion("SE " + motivo + " FACTURACIÃ“N POR USUARIO " + servicioUsuario.getDniUsuario() + " - " + servicioUsuario.getUsuarioLogueado() + ". MOTIVO: " + observaciones);
         comportamientoComercial.setFechaProceso(new Fecha().getDate());
         comportamientoComercial.setIdTipoAnexo(idTipoAnexo);
         comportamientoComercial.setNumAnexo("" + servicioUsuario.getDniUsuario());
@@ -560,7 +560,7 @@ public class AdministrarProgramaCortesBusiness implements AdministrarProgramaCor
     
     private void registrarComportamientoComercialActivarCortarTomaLectura(Session s, TbSuministro tbSuministro, boolean flagTomaLectura, String motivo) {
         // REGISTRANDO COMPORTAMIENTO COMERCIAL
-        String accion = flagTomaLectura ? "CORTÓ" : "ACTIVÓ";
+        String accion = flagTomaLectura ? "CORTÃ“" : "ACTIVÃ“";
         String idTipoAnexo = flagTomaLectura ? Parametro.IdAnexo_CORTAR_TOMA_LECTURA.getVal() : Parametro.IdAnexo_ACTIVAR_TOMA_LECTURA.getVal();
         TbComportamientoComercial comportamientoComercial = new TbComportamientoComercial();
         comportamientoComercial.setDescripcion("SE " + accion + " TOMA DE LECTURA POR USUARIO " + servicioUsuario.getDniUsuario() + " - " + servicioUsuario.getUsuarioLogueado() + ". MOTIVO: " + motivo);
@@ -608,7 +608,7 @@ public class AdministrarProgramaCortesBusiness implements AdministrarProgramaCor
         if(tbConexionAgua != null){
             String situacionConexionAgua = tbConexionAgua.getIdSituacionConaguaT();
             if(situacionConexionAgua.equals(Parametro.IdSituacionConexion_ACTIVA.getVal())){
-                throw new ExceptionAdministrarSuministro("SUMINISTRO TIENE LA CONEXIÓN DE AGUA ACTIVA. NO PUEDE CORTAR FACTURACIÓN");
+                throw new ExceptionAdministrarSuministro("SUMINISTRO TIENE LA CONEXIÃ“N DE AGUA ACTIVA. NO PUEDE CORTAR FACTURACIÃ“N");
             }
             
         }
@@ -617,7 +617,7 @@ public class AdministrarProgramaCortesBusiness implements AdministrarProgramaCor
         if(tbConexionDesague != null){
             String situacionConexionDesague = tbConexionDesague.getIdSituacionCodesaT();
             if(situacionConexionDesague.equals(Parametro.IdSituacionConexion_ACTIVA.getVal())){
-                throw new ExceptionAdministrarSuministro("SUMINISTRO TIENE LA CONEXIÓN DE ALCANTARILLADO ACTIVA. NO PUEDE CORTAR FACTURACIÓN");
+                throw new ExceptionAdministrarSuministro("SUMINISTRO TIENE LA CONEXIÃ“N DE ALCANTARILLADO ACTIVA. NO PUEDE CORTAR FACTURACIÃ“N");
             }
         }
     }

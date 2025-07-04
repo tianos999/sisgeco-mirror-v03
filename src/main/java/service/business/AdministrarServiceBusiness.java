@@ -200,7 +200,7 @@ public class AdministrarServiceBusiness implements AdministrarServiceBusinessLoc
         Collection<TbContratoService> tbContratoServiceCollection = tbService.getTbContratoServiceCollection();
         for (TbContratoService temp : tbContratoServiceCollection){
             if(temp.getNumContrato().equals(numContratoService) && temp.getFechaContrato().equals(fechaContratoService)){
-                throw new ExceptionComercial("YA SE HA GENERADO FACTURACIÓN CORTADA PARA EL NÚMERO Y FECHA DE CONTRATO DE LA SERVICE");
+                throw new ExceptionComercial("YA SE HA GENERADO FACTURACIÃ“N CORTADA PARA EL NÃšMERO Y FECHA DE CONTRATO DE LA SERVICE");
             }
         }
     }

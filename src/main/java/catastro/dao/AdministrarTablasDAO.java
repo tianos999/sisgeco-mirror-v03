@@ -956,7 +956,7 @@ public class AdministrarTablasDAO implements AdministrarTablasDAOLocal {
         boolean clienteIngresadoPorOficinaVirtual = Boolean.TRUE.equals(tbCliente.getFlagActualizadoPorOv());
         System.out.println("clienteIngresadoPorOficinaVirtual: " + clienteIngresadoPorOficinaVirtual);
         String dniUsuario = servicioUsuario.getDniUsuarioPlataforma();
-        String descripcion = clienteIngresadoPorOficinaVirtual ? "SE ACTUALIZÓ DATOS DEL "+ parametro.getDescripcion() + " N° " + tbCliente.getTbClientePK().getIdCliente()+ ", MEDIANTE LA OFICINA VIRTUAL" : "SE ACTUALIZÓ DATOS DEL "+ parametro.getDescripcion() + " N° " + tbCliente.getTbClientePK().getIdCliente()+ ", POR USUARIO " + dniUsuario + " - " + servicioUsuario.getUsuarioLogueadoPlataforma();
+        String descripcion = clienteIngresadoPorOficinaVirtual ? "SE ACTUALIZÃ“ DATOS DEL "+ parametro.getDescripcion() + " Nro " + tbCliente.getTbClientePK().getIdCliente()+ ", MEDIANTE LA OFICINA VIRTUAL" : "SE ACTUALIZÃ“ DATOS DEL "+ parametro.getDescripcion() + " Nro " + tbCliente.getTbClientePK().getIdCliente()+ ", POR USUARIO " + dniUsuario + " - " + servicioUsuario.getUsuarioLogueadoPlataforma();
         if(parametro == null) throw new ExceptionComercial("TIPO DE DOCUMENTO NO ENCONTRADO");
         TbComportamientoComercial comportamientoComercial = new TbComportamientoComercial();        
         comportamientoComercial.setDescripcion(descripcion);

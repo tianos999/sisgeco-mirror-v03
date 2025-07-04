@@ -20,8 +20,8 @@ public class TextoProcesoQueja {
         
        Long numQueja=tbQueja.getIdCorrQueja();
        Long numProblemaReclamo=tbQueja.getIdCorrProblemaReclamo();
-       String problemaReclamo = (tbQueja.getIdTipoDocumentoQuejaT().equals(Parametro.IdTipoDocumentoQuejaT_PROBLEMA.getVal()) ?"PROBLEMA":"RECLAMO") + " N∞ " +  numProblemaReclamo;
-       return "QUEJA N∞ " +numQueja + " DE " + problemaReclamo +  " FINALIZ” POR " + tipoRefacturacion + " N∞ "+ numDocumentoFinalizacion +" DE RECIBOS" + recibosRefacturados + "EL DIA "+ fecha + " POR USUARIO " + tbUsuario.getIdUsuario() + " - "+ tbUsuario.getNombreCalculado();
+       String problemaReclamo = (tbQueja.getIdTipoDocumentoQuejaT().equals(Parametro.IdTipoDocumentoQuejaT_PROBLEMA.getVal()) ?"PROBLEMA":"RECLAMO") + " Nro " +  numProblemaReclamo;
+       return "QUEJA Nro " +numQueja + " DE " + problemaReclamo +  " FINALIZ√ì POR " + tipoRefacturacion + " Nro "+ numDocumentoFinalizacion +" DE RECIBOS" + recibosRefacturados + "EL DIA "+ fecha + " POR USUARIO " + tbUsuario.getIdUsuario() + " - "+ tbUsuario.getNombreCalculado();
     }
     
     //ID TIPO FINALIZACION: 2
@@ -29,8 +29,8 @@ public class TextoProcesoQueja {
         
        Long numQueja=tbQueja.getIdCorrQueja();
        Long numProblemaReclamo=tbQueja.getIdCorrProblemaReclamo();
-       String problemaReclamo = (tbQueja.getIdTipoDocumentoQuejaT().equals(Parametro.IdTipoDocumentoQuejaT_PROBLEMA.getVal()) ?"PROBLEMA":"RECLAMO") + " N∞ " +  numProblemaReclamo;
-       return "QUEJA N∞ " +numQueja + " DE " + problemaReclamo + " FINALIZ” POR RESOLUCI”N SUNASS NO FUNDADO N∞ " + numDocumentoFinalizacion+ " EL DÕA "+ fecha + " REGISTRADO POR USUARIO " + tbUsuario.getIdUsuario() + " - "+ tbUsuario.getNombreCalculado();
+       String problemaReclamo = (tbQueja.getIdTipoDocumentoQuejaT().equals(Parametro.IdTipoDocumentoQuejaT_PROBLEMA.getVal()) ?"PROBLEMA":"RECLAMO") + " Nro " +  numProblemaReclamo;
+       return "QUEJA Nro " +numQueja + " DE " + problemaReclamo + " FINALIZ√ì POR RESOLUCI√ìN SUNASS NO FUNDADO Nro " + numDocumentoFinalizacion+ " EL D√çA "+ fecha + " REGISTRADO POR USUARIO " + tbUsuario.getIdUsuario() + " - "+ tbUsuario.getNombreCalculado();
     }                   
     
     public static String descripcionQuejaFinalizada(Parametro tipoFinalizacionQueja, TbQueja tbQueja, TbUsuario tbUsuario, String recibosRefacturados, String numDocumentoFinalizacion, Integer diasTrancurridosDesdeUltimaNotificacionResolucionAux, Date fecha){

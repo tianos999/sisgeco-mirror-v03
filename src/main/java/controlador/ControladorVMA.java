@@ -157,11 +157,11 @@ public class ControladorVMA {
         try {
             TO_SuministroHeader obtenerSuministroDesaIndustrial = this.delegateRecaudacion.buscarSuministroNumInscripcion(numInscripcion);
             if (obtenerSuministroDesaIndustrial.getIdTipoServicio().equals(Parametro.IdTipoServicioT_AGUA.getVal())) {
-                throw new ExceptionComercial("SUMINISTRO NO TIENE SERVICIO DE DESAG‹E");
+                throw new ExceptionComercial("SUMINISTRO NO TIENE SERVICIO DE DESAG√öE");
             }
 
             JSONObject obj = new JSONObject();
-            obj.put("data1", JSONSerializer.toJSON(obtenerSuministroDesaIndustrial).toString());//<<<<<<<<<<<<<<
+            obj.put("data1", JSONSerializer.toJSON(obtenerSuministroDesaIndustrial).toString());
 
             TbConexionDesague tbConexionDesague = this.delegateCatastro.buscarConexionDesague(numInscripcion);
             if (tbConexionDesague.getIdTipoDesechoT().equals(Parametro.idTipoDesechoT_INDUSTRIAL.getVal())) {
@@ -285,10 +285,10 @@ public class ControladorVMA {
                 }
                 respuesta.setData(JSONSerializer.toJSON(o.toString()).toString());
                 respuesta.setId(TO_Respuesta.EXITO);
-                respuesta.setMensaje("SE ENCONTR&Oacute; INSPECCI&OacuteN DE DESAGUE INDUSTRIAL N∞ " + id + " DE SUMINISTRO " + tbDesagueIndustrialInspeccion.getNumInscripcion());
+                respuesta.setMensaje("SE ENCONTR&Oacute; INSPECCI&OacuteN DE DESAGUE INDUSTRIAL Nro " + id + " DE SUMINISTRO " + tbDesagueIndustrialInspeccion.getNumInscripcion());
             } else {
                 respuesta.setId(TO_Respuesta.FRACASO);
-                respuesta.setMensaje("INSPECCI&OacuteN DE DESAGUE INDUSTRIAL N∞ " + id + " NO ENCONTRADA.");
+                respuesta.setMensaje("INSPECCI&OacuteN DE DESAGUE INDUSTRIAL Nro " + id + " NO ENCONTRADA.");
             }
         } catch (ExceptionComercial ec) {
             respuesta.setId(TO_Respuesta.FRACASO);
@@ -516,7 +516,7 @@ public class ControladorVMA {
         } catch (Exception ex) {
             verlog.warn("Rep_Cat_InspeccionVMA.htm", ex);
         }
-        visualizarReporteWeb("pdf", parametros, "Rep_Cat_InspeccionVMA", request, response, "INSPECCION VMA N∞ " + idCorrDesagueIndustrialInspeccion);
+        visualizarReporteWeb("pdf", parametros, "Rep_Cat_InspeccionVMA", request, response, "INSPECCION VMA Nro " + idCorrDesagueIndustrialInspeccion);
         return "#";
     }
 
@@ -647,7 +647,7 @@ public class ControladorVMA {
         try {
             TO_SuministroHeader obtenerSuministroDesaIndustrial = this.delegateRecaudacion.buscarSuministroNumInscripcion(numInscripcion);
             if (obtenerSuministroDesaIndustrial.getIdTipoServicio().equals(Parametro.IdTipoServicioT_AGUA.getVal())) {
-                throw new ExceptionComercial("SUMINISTRO NO TIENE SERVICIO DE DESAG‹E");
+                throw new ExceptionComercial("SUMINISTRO NO TIENE SERVICIO DE DESAG√öE");
             }
 
             JSONObject obj = new JSONObject();
@@ -655,20 +655,20 @@ public class ControladorVMA {
 
             TbConexionDesague tbConexionDesague = this.delegateCatastro.buscarConexionDesague(numInscripcion);
             if (!tbConexionDesague.getIdTipoDesechoT().equals(Parametro.idTipoDesechoT_INDUSTRIAL.getVal())) {
-                throw new ExceptionComercial("LA CONEXI”N DE DESAG‹E DEL SUMINISTRO NO ES DEL TIPO DESECHO INDUSTRIAL");
+                throw new ExceptionComercial("LA CONEXI√ìN DE DESAG√öE DEL SUMINISTRO NO ES DEL TIPO DESECHO INDUSTRIAL");
             }
 
             TbDesagueIndustrialInspeccion tbDesagueIndustrialInspeccion = delegateCatastro.obtenerUltimoTbDesagueIndustrialInspeccionDeSuministro(numInscripcion);
             if (tbDesagueIndustrialInspeccion == null) {
-                throw new ExceptionComercial("SUMINISTRO NO TIENE INSPECCI”N DE DESAG‹E INDUSTRIAL.");
+                throw new ExceptionComercial("SUMINISTRO NO TIENE INSPECCI√ìN DE DESAG√öE INDUSTRIAL.");
             }
             Parametro param = Parametro.getDesagueIndustrialInspeccion(tbDesagueIndustrialInspeccion.getIdEstadoDesagueIndustrialInspeccionT());
             if (param == null) {
-                throw new ExceptionComercial("ESTADO ACTUAL: " + tbDesagueIndustrialInspeccion.getIdEstadoDesagueIndustrialInspeccionT() + " DE INSPECCI”N DE DESAG‹E INDUSTRIAL N∞ " + tbDesagueIndustrialInspeccion.getIdCorrDesagueIndustrialInspeccion() + " NO ES UN ESTADO V¡LIDO.");
+                throw new ExceptionComercial("ESTADO ACTUAL: " + tbDesagueIndustrialInspeccion.getIdEstadoDesagueIndustrialInspeccionT() + " DE INSPECCI√ìN DE DESAG√öE INDUSTRIAL Nro " + tbDesagueIndustrialInspeccion.getIdCorrDesagueIndustrialInspeccion() + " NO ES UN ESTADO V√ÅLIDO.");
             }
             switch (param) {
                 case IdEstadoDesagueIndustrialInspeccionT_TERMINADA:
-                    throw new ExceptionComercial("INSPECCI”N DE DESAG‹E INDUSTRIAL N∞ " + tbDesagueIndustrialInspeccion.getIdCorrDesagueIndustrialInspeccion() + " YA SE ENCUENTRA " + param.getDescripcion() + ".");
+                    throw new ExceptionComercial("INSPECCI√ìN DE DESAG√öE INDUSTRIAL Nro " + tbDesagueIndustrialInspeccion.getIdCorrDesagueIndustrialInspeccion() + " YA SE ENCUENTRA " + param.getDescripcion() + ".");
             }
             JSONObject obj_1 = new JSONObject();
             obj_1.put("fechaInspeccion", new Fecha(tbDesagueIndustrialInspeccion.getFechaInspeccion()).getFecha());
@@ -721,12 +721,12 @@ public class ControladorVMA {
         try {
             TbDesagueIndustrialInspeccion tbDesagueIndustrialInspeccion = delegateCatastro.buscarInspeccionDesagueIndustrial(idCorrDesagueIndustrialInspeccion);
             if (tbDesagueIndustrialInspeccion == null) {
-                throw new ExceptionComercial("SUMINISTRO NO TIENE INSPECCI”N DE DESAG‹E INDUSTRIAL.");
+                throw new ExceptionComercial("SUMINISTRO NO TIENE INSPECCI√ìN DE DESAG√öE INDUSTRIAL.");
             }
             Parametro param = Parametro.getDesagueIndustrialInspeccion(tbDesagueIndustrialInspeccion.getIdEstadoDesagueIndustrialInspeccionT());
             switch (param) {
                 case IdEstadoDesagueIndustrialInspeccionT_TERMINADA:
-                    throw new ExceptionComercial("INSPECCI”N DE DESAG‹E INDUSTRIAL N∞ " + tbDesagueIndustrialInspeccion.getIdCorrDesagueIndustrialInspeccion() + " YA SE ENCUENTRA " + param.getDescripcion() + ".");
+                    throw new ExceptionComercial("INSPECCI√ìN DE DESAG√öE INDUSTRIAL Nro " + tbDesagueIndustrialInspeccion.getIdCorrDesagueIndustrialInspeccion() + " YA SE ENCUENTRA " + param.getDescripcion() + ".");
             }
             Date now = Calendar.getInstance().getTime();
             tbDesagueIndustrialInspeccion.setFechaBaja(now);
@@ -737,7 +737,7 @@ public class ControladorVMA {
             tbDesagueIndustrialInspeccion.setNombreOperadorInhabilitacion(servicioUsuario.getUsuarioLogueado());
             this.delegateCatastro.actualizarTbDesagueIndustrialInspeccion(tbDesagueIndustrialInspeccion);
             rpta.setId(TO_Respuesta.EXITO);
-            rpta.setMensaje("SE INHABILIT” INSPECCI”N DE DESAG‹E INDUSTRIAL SATISFACTORIAMENTE.");
+            rpta.setMensaje("SE INHABILIT√ì INSPECCI√ìN DE DESAG√öE INDUSTRIAL SATISFACTORIAMENTE.");
         } catch (RuntimeException ex) {
             rpta.setId(TO_Respuesta.FRACASO);
             rpta.setMensaje(ex.toString());
@@ -767,7 +767,7 @@ public class ControladorVMA {
             String direccion = Util_Request.getString(request, "direccion");
             List<TO_UsuarioPotencialUnd> lista = delegateCatastro.buscarUsuariosPotencialesUnd(tipoBusqueda, numInscripcion, idProvincia, idDistrito, idCategoria, idEstadoDesague, codCiiu, consumoMin, consumoMax,direccion);
             rpta.setId(TO_Respuesta.EXITO);
-            rpta.setMensaje("B⁄SQUEDA EXITOSA");
+            rpta.setMensaje("B√öSQUEDA EXITOSA");
             rpta.setData(JSONSerializer.toJSON(lista).toString());
         } catch (Exception e) {
             rpta.setId(TO_Respuesta.ERROR_EXCEPCION);
@@ -864,10 +864,10 @@ public class ControladorVMA {
             Integer idEstadoUsuarioPotencial = Util_Request.getInt(request, "idEstadoUsuarioPotencial");
             List<TableBeanBinding_UsuariosPotencialesVMA> lista = this.delegateVMA.obtenerUsuariosPotencialesVMAParaNotificar(tipoBusqueda, idProvincia, idDistrito, idCategoria, idCiuu, numInscripcion, idEstadoUsuarioPotencial);
             if (lista == null || lista.isEmpty()) {
-                throw new ExceptionComercial("NO SE ENCONTRARON RESULTADOS SEG⁄N CRITERIOS DE B⁄SQUEDA");
+                throw new ExceptionComercial("NO SE ENCONTRARON RESULTADOS SEG√öN CRITERIOS DE B√öSQUEDA");
             }
             rpta.setId(TO_Respuesta.EXITO);
-            rpta.setMensaje("B⁄SQUEDA EXITOSA");
+            rpta.setMensaje("B√öSQUEDA EXITOSA");
             rpta.setData(JSONSerializer.toJSON(lista).toString());
         } catch (ExceptionComercial ec) {
             rpta.setId(TO_Respuesta.FRACASO);
@@ -895,7 +895,7 @@ public class ControladorVMA {
             TO_UsuarioPotencialVMA tO_UsuarioPotencialVMA = Utiles_Convert_Entidad_TO.generateTO_UsuarioPotencialVMA(idCorrUsuarioPotencialVMA, numInscripcion, fechaNotificacion, cartaNPU_VMA, notificador);
             this.delegateVMA.notificarUsuarioPotencialVMA(tO_UsuarioPotencialVMA);
             rpta.setId(TO_Respuesta.EXITO);
-            rpta.setMensaje("SE REGISTR” LA NOTIFICACI”N SATISFACTORIAMENTE");
+            rpta.setMensaje("SE REGISTR√ì LA NOTIFICACI√ìN SATISFACTORIAMENTE");
         } catch (ExceptionComercial e) {
             rpta.setId(TO_Respuesta.FRACASO);
             rpta.setMensaje(e.toString());
@@ -933,7 +933,7 @@ public class ControladorVMA {
                 }
             }
             rpta.setId(TO_Respuesta.EXITO);
-            rpta.setMensaje("B⁄SQUEDA EXITOSA");
+            rpta.setMensaje("B√öSQUEDA EXITOSA");
             rpta.setData(JSONSerializer.toJSON(tbUsuarioPotencialUnd).toString());
         } catch (ExceptionComercial ec) {
             rpta.setId(TO_Respuesta.FRACASO);
@@ -990,7 +990,7 @@ public class ControladorVMA {
             Long idCorrUsuarioPotencialInspeccionado = this.delegateVMA.registrarUsuarioPotencialIspeccionadoVMA(tO_UsuarioPotencialVMA);
             rpta.setData(String.valueOf(idCorrUsuarioPotencialInspeccionado));
             rpta.setId(TO_Respuesta.EXITO);
-            rpta.setMensaje("SE REGISTR” SATISFACTORIAMENTE LA INSPECCI”N N∞ " + idCorrUsuarioPotencialInspeccionado);
+            rpta.setMensaje("SE REGISTR√ì SATISFACTORIAMENTE LA INSPECCI√ìN Nro " + idCorrUsuarioPotencialInspeccionado);
         } catch (ExceptionComercial e) {
             rpta.setId(TO_Respuesta.FRACASO);
             rpta.setMensaje(e.toString());
@@ -1019,7 +1019,7 @@ public class ControladorVMA {
         } catch (Exception ex) {
             verlog.warn("imprimirInspeccionUnd.htm", ex);
         }
-        visualizarReporteWeb("pdf", parametros, "Rep_Vma_formato_inspeccion_und", request, response, "INSPECCION UND N∞ :" + numInspeccionUnd);
+        visualizarReporteWeb("pdf", parametros, "Rep_Vma_formato_inspeccion_und", request, response, "INSPECCION UND Nro :" + numInspeccionUnd);
         return "#";
     }
 
@@ -1035,10 +1035,10 @@ public class ControladorVMA {
             Long numInscripcion = Util_Request.getLong(request, "numInscripcion");
             List<TableBeanBinding_UsuariosPotencialesVMAInspeccionadosParaRegistroUnd> lista = this.delegateVMA.obtenerUsuariosPotencialesVMAInspeccionadosParaRegistroUnd(tipoBusqueda, idProvincia, idDistrito, idCiuu, numInscripcion);
             if (lista == null || lista.isEmpty()) {
-                throw new ExceptionComercial("NO SE ENCONTRARON RESULTADOS SEG⁄N CRITERIOS DE B⁄SQUEDA");
+                throw new ExceptionComercial("NO SE ENCONTRARON RESULTADOS SEG√öN CRITERIOS DE B√öSQUEDA");
             }
             rpta.setId(TO_Respuesta.EXITO);
-            rpta.setMensaje("B⁄SQUEDA EXITOSA");
+            rpta.setMensaje("B√öSQUEDA EXITOSA");
             rpta.setData(JSONSerializer.toJSON(lista).toString());
         } catch (ExceptionComercial ec) {
             rpta.setId(TO_Respuesta.FRACASO);
@@ -1139,7 +1139,7 @@ public class ControladorVMA {
 
             TO_Anexos_VMA tO_Anexos_VMA = this.delegateVMA.obtenerAnexosDesagueIndustrialVMA();
             rpta.setId(TO_Respuesta.EXITO);
-            rpta.setMensaje("B⁄SQUEDA EXITOSA");
+            rpta.setMensaje("B√öSQUEDA EXITOSA");
             rpta.setData(JSONSerializer.toJSON(tO_Anexos_VMA).toString());
         } catch (ExceptionComercial ec) {
             rpta.setId(TO_Respuesta.FRACASO);
@@ -1230,7 +1230,7 @@ public class ControladorVMA {
             if (isUpdate) {
                 mensajeMostrar = "LA INSPECCI&Oacute;N N&deg; " + idInspeccion + " SE ACTUALIZ&Oacute; SATISFACTORIAMENTE. CON UN FACTOR DE AJUSTE DE " + factorAjusteTotal + ". ";
             } else {
-                mensajeMostrar = "SE REGISTRO EL RESULTADO UND N∞ " + idInspeccion + " SATISFACTORIAMENTE. CON UN FACTOR DE AJUSTE DE " + factorAjusteTotal + ". ";
+                mensajeMostrar = "SE REGISTRO EL RESULTADO UND Nro " + idInspeccion + " SATISFACTORIAMENTE. CON UN FACTOR DE AJUSTE DE " + factorAjusteTotal + ". ";
             }
             rpta.setId(TO_Respuesta.EXITO);
             rpta.setMensaje(mensajeMostrar + mensaje);
@@ -1364,7 +1364,7 @@ public class ControladorVMA {
             }
             tbUsuarioPotencialUnd.setListaTODesagueIndustrialInspeccion(this.delegateVMA.buscarInspeccionesDesagueIndustrialxSuministro(tbUsuarioPotencialUnd.getNumInscripcion()));
             rpta.setId(TO_Respuesta.EXITO);
-            rpta.setMensaje("B⁄SQUEDA EXITOSA");
+            rpta.setMensaje("B√öSQUEDA EXITOSA");
             rpta.setData(JSONSerializer.toJSON(tbUsuarioPotencialUnd).toString());
         } catch (ExceptionComercial ec) {
             rpta.setId(TO_Respuesta.FRACASO);
@@ -1437,7 +1437,7 @@ public class ControladorVMA {
         } catch (Exception ex) {
             verlog.warn("imprimirRegistroResultadosTomaMuestraUnd.htm", ex);
         }
-        visualizarReporteWeb("pdf", parametros, "Rep_Vma_formato_resultado_toma_muestra_und", request, response, "RESULTADO TOMA DE MUESTRA UND N∞ :" + id_corr_desague_industrial_inspeccion);
+        visualizarReporteWeb("pdf", parametros, "Rep_Vma_formato_resultado_toma_muestra_und", request, response, "RESULTADO TOMA DE MUESTRA UND Nro :" + id_corr_desague_industrial_inspeccion);
         return "#";
     }
 
@@ -1450,7 +1450,7 @@ public class ControladorVMA {
 
             TO_HistoricoInspeccionesUnd toHistoricoInspeccionesUnd = this.delegateVMA.buscarInspeccionesUNDxSuministro(numInscripcion);
             rpta.setId(TO_Respuesta.EXITO);
-            rpta.setMensaje("B⁄SQUEDA EXITOSA");
+            rpta.setMensaje("B√öSQUEDA EXITOSA");
             rpta.setData(JSONSerializer.toJSON(toHistoricoInspeccionesUnd).toString());
         } catch (ExceptionComercial ec) {
             rpta.setId(TO_Respuesta.FRACASO);
@@ -1519,7 +1519,7 @@ public class ControladorVMA {
             System.out.println("============================>>>>>>>"+idTipoControl);
             Long idAmplicacion = this.delegateVMA.registrarAsignacionPlazoUnd(ap);
             rpta.setId(TO_Respuesta.EXITO);
-            rpta.setMensaje("SE REGISTR” LA AMPLIACI”N DE PLAZO N∞ " + idAmplicacion);
+            rpta.setMensaje("SE REGISTR√ì LA AMPLIACI√ìN DE PLAZO Nro " + idAmplicacion);
             rpta.setData(idAmplicacion + "");
         } catch (ExceptionComercial e) {
             rpta.setId(TO_Respuesta.FRACASO);
@@ -1543,7 +1543,7 @@ public class ControladorVMA {
             System.out.println(fechaNotificacion+"----------------"+dias);
             Date fecha = this.delegateVMA.obtenerFechaDiasHabiles(fechaNotificacion, dias);
             rpta.setId(TO_Respuesta.EXITO);
-            rpta.setMensaje("SE OBTUVO CORRECTAMENTE EL PLAZO M¡XIMO " + fecha);
+            rpta.setMensaje("SE OBTUVO CORRECTAMENTE EL PLAZO M√ÅXIMO " + fecha);
             rpta.setData(new Fecha(fecha, Fecha.DATE_FORMAT_DEFAULT).getFecha());
         } catch (ExceptionComercial e) {
             rpta.setId(TO_Respuesta.FRACASO);
@@ -1567,7 +1567,7 @@ public class ControladorVMA {
         } catch (Exception ex) {
             verlog.warn("imprimirAmpliacionPlazoUnd.htm", ex);
         }
-        visualizarReporteWeb("pdf", parametros, "Rep_vma_formato_asignacion_plazos", request, response, "ASIGNACION DE PLAZOS N∞ :" + id_corr_ampliacion_plazo);
+        visualizarReporteWeb("pdf", parametros, "Rep_vma_formato_asignacion_plazos", request, response, "ASIGNACION DE PLAZOS Nro :" + id_corr_ampliacion_plazo);
         return "#";
     }
 
@@ -1579,7 +1579,7 @@ public class ControladorVMA {
             Long idCorrUsuarioPotencia = Util_Request.getLong(request, "idCorrUsuarioPotencial");
             TO_UsuarioPotencialVerificacionVMA controlDocumentacion = this.delegateVMA.obtenerUndAPControlDocumentacion(idCorrUsuarioPotencia);
             rpta.setId(TO_Respuesta.EXITO);
-            rpta.setMensaje("B⁄SQUEDA EXITOSA");
+            rpta.setMensaje("B√öSQUEDA EXITOSA");
             rpta.setData(JSONSerializer.toJSON(controlDocumentacion).toString());
         } catch (ExceptionComercial ec) {
             rpta.setId(TO_Respuesta.FRACASO);
@@ -1603,7 +1603,7 @@ public class ControladorVMA {
             TO_Usuario_Potencial_Asignacion_Plazos upap = this.delegateVMA.buscarAsignacionPlazoUnd(numAsignacionPlazo);
             System.out.println("''''''''''''''''''''''''''" + upap.getFechaNotificacion());
             rpta.setId(TO_Respuesta.EXITO);
-            rpta.setMensaje("B⁄SQUEDA EXITOSA");
+            rpta.setMensaje("B√öSQUEDA EXITOSA");
             rpta.setData(JSONSerializer.toJSON(upap).toString());
         } catch (ExceptionComercial ec) {
             rpta.setId(TO_Respuesta.FRACASO);
@@ -1660,22 +1660,22 @@ public class ControladorVMA {
                 visualizarReporteWebPorTipoDoc("docx", parametros, "Rep_Vma_carta0001", request, response, "CARTA IMPRESA PARA EL SUMINISTROS :" + numSuministro);
                 break;
             case 2:
-                visualizarReporteWebPorTipoDoc("docx", parametros, "Rep_Vma_carta0002", request, response, "CARTA ACTUALIZACI”N REGISTRO UND DEL SUMINISTRO :" + numSuministro);
+                visualizarReporteWebPorTipoDoc("docx", parametros, "Rep_Vma_carta0002", request, response, "CARTA ACTUALIZACI√ìN REGISTRO UND DEL SUMINISTRO :" + numSuministro);
                 break;
             case 3:
-                visualizarReporteWebPorTipoDoc("docx", parametros, "Rep_Vma_carta0003", request, response, "CARTA CIERRE DE LOS SERVICIOS POR MANTENER EXCESO VMA ANEXO N∞ 2 DEL SUMINISTRO :" + numSuministro);
+                visualizarReporteWebPorTipoDoc("docx", parametros, "Rep_Vma_carta0003", request, response, "CARTA CIERRE DE LOS SERVICIOS POR MANTENER EXCESO VMA ANEXO Nro 2 DEL SUMINISTRO :" + numSuministro);
                 break;
             case 4:
-                visualizarReporteWebPorTipoDoc("docx", parametros, "Rep_Vma_carta0004", request, response, "CARTA INSCRIPCI”N REGISTRO UND DEL SUMINISTRO :" + numSuministro);
+                visualizarReporteWebPorTipoDoc("docx", parametros, "Rep_Vma_carta0004", request, response, "CARTA INSCRIPCI√ìN REGISTRO UND DEL SUMINISTRO :" + numSuministro);
                 break;
             case 5:
-                visualizarReporteWebPorTipoDoc("docx", parametros, "Rep_Vma_carta0005", request, response, "CARTA OTORGAMIENTO PLAZO DE AMPLIACI”N ADECUACI”N DEL SUMINISTRO :" + numSuministro);
+                visualizarReporteWebPorTipoDoc("docx", parametros, "Rep_Vma_carta0005", request, response, "CARTA OTORGAMIENTO PLAZO DE AMPLIACI√ìN ADECUACI√ìN DEL SUMINISTRO :" + numSuministro);
                 break;
             case 6:
-                visualizarReporteWebPorTipoDoc("docx", parametros, "Rep_Vma_carta0006", request, response, "CARTA RECORDATORIO ADECUACI”N VMA-UND ANEXO N∫02 DEL SUMINISTRO :" + numSuministro);
+                visualizarReporteWebPorTipoDoc("docx", parametros, "Rep_Vma_carta0006", request, response, "CARTA RECORDATORIO ADECUACI√ìN VMA-UND ANEXO Nro02 DEL SUMINISTRO :" + numSuministro);
                 break;
             case 7:
-                visualizarReporteWebPorTipoDoc("pdf", parametros, "Rep_Vma_carta0007", request, response, "CARTA RESULTADOS MONITOREO VMA-UND EXCEDE ANEXO N∫01 Y N∫02 DEL SUMINISTRO :" + numSuministro);
+                visualizarReporteWebPorTipoDoc("pdf", parametros, "Rep_Vma_carta0007", request, response, "CARTA RESULTADOS MONITOREO VMA-UND EXCEDE ANEXO Nro01 Y Nro02 DEL SUMINISTRO :" + numSuministro);
                 break;
         }
 
@@ -1692,7 +1692,7 @@ public class ControladorVMA {
             Boolean upap = this.delegateVMA.verificarCartaUsuarioUnd(numSuministro, opcion);
             System.out.println("''''''''''''''''''''''''''" + upap);
             rpta.setId(TO_Respuesta.EXITO);
-            rpta.setMensaje("B⁄SQUEDA EXITOSA");
+            rpta.setMensaje("B√öSQUEDA EXITOSA");
             rpta.setData(upap.toString());
         } catch (ExceptionComercial ec) {
             rpta.setId(TO_Respuesta.FRACASO);
@@ -1725,7 +1725,7 @@ public class ControladorVMA {
         try {
             TableBeanBinding_UndCorteReaperturaVMA data = this.delegateVMA.verificarUsuarierificaroUndCorteReapertura(idCorrUsuarioPotencial, tipoAccion);
             rpta.setId(TO_Respuesta.EXITO);
-            rpta.setMensaje("B⁄SQUEDA EXITOSA");
+            rpta.setMensaje("B√öSQUEDA EXITOSA");
             rpta.setData(JSONSerializer.toJSON(data).toString());
         } catch (ExceptionComercial ec) {
             rpta.setId(TO_Respuesta.FRACASO);
@@ -1941,7 +1941,7 @@ public class ControladorVMA {
             Integer dias = Util_Request.getInt(request, "dias");
             Date fecha = this.delegateVMA.obtenerFechaDiasHabiles(fechaBase, dias);
             rpta.setId(TO_Respuesta.EXITO);
-            rpta.setMensaje("SE OBTUVO CORRECTAMENTE LA NUEVA FECHA SEG⁄N LOS DÕAS: " + fecha);
+            rpta.setMensaje("SE OBTUVO CORRECTAMENTE LA NUEVA FECHA SEG√öN LOS D√çAS: " + fecha);
             rpta.setData(new Fecha(fecha, Fecha.DATE_FORMAT_DEFAULT).getFecha());
         } catch (ExceptionComercial e) {
             rpta.setId(TO_Respuesta.FRACASO);

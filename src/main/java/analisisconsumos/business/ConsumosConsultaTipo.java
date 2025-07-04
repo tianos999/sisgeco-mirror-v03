@@ -123,7 +123,7 @@ public class ConsumosConsultaTipo implements ConsumosConsultaTipoLocal {
 			tbPeriodoPK = new TbPeriodoPK(hoyFecha.getAnio(), (hoyFecha.getMes() + 1));
 			System.out.println("tbPeriodoPK = " + tbPeriodoPK);
 
-			// Modificaci�n Criteria con Hibernate 6.5.2 y Jakarta
+			// Modificacion Criteria con Hibernate 6.5.2 y Jakarta
 			CriteriaBuilder cb = s.getCriteriaBuilder();
 			CriteriaQuery<TbPeriodo> cq = cb.createQuery(TbPeriodo.class);
 			Root<TbPeriodo> root = cq.from(TbPeriodo.class);

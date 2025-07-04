@@ -20,7 +20,7 @@ public class TbCierreCajeroAutorizadoFacade extends AbstractFacade<TbCierreCajer
 
     @Override
     public TbCierreCajeroAutorizado buscarRecaudadorPendiente(Session s, String dniRecaudador) throws RuntimeException {
-        //DEBE VERIFICARSE LA AUTORIZACIÓN DE CIERRE PARA QUE OFICINA FUE AUTORIZADA.
+        //DEBE VERIFICARSE LA AUTORIZACION DE CIERRE PARA QUE OFICINA FUE AUTORIZADA.
         TbCierreCajeroAutorizado tbCierreCajeroAutorizado = (TbCierreCajeroAutorizado) s.createCriteria(TbCierreCajeroAutorizado.class).
                 add(Expression.eq("dniRecaudador", dniRecaudador)).
                 add(Expression.eq("flagPendiente", true)).

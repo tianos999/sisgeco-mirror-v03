@@ -11,12 +11,14 @@
     <name>SistemaComercialEPS</name>
 
     <properties>
-        <project.build.sourceEncoding>windows-1252</project.build.sourceEncoding>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <java.version>21</java.version>
         <org.springframework.version>6.2.7</org.springframework.version>
         <org.springframework.security.version>6.5.1</org.springframework.security.version>
         <hibernate.version>6.5.2.Final</hibernate.version>
         <jakarta.ee.version>11.0.0</jakarta.ee.version>
+        <mi.directoriosalida.value>SISGECOPRODUCCION</mi.directoriosalida.value>
+        <mi.nombrefinal.value>SistemaComercialEPS</mi.nombrefinal.value>
     </properties>
 
     <!--unificar versiones de Spring y Jakarta-->
@@ -274,7 +276,7 @@
     </dependencies>
 
     <build>
-        <finalName>WAR_NAME_POLLO_555</finalName>
+        <finalName>${mi.nombrefinal.value}</finalName>
         <directory>${mi.directoriosalida.value}</directory>
         <plugins>
             <plugin>

@@ -10,7 +10,7 @@ package exceptions;
  */
 public class ExceptionAdministrarPadronMuestreo extends ExceptionComercial{
     public static enum ErrorAvanceMuestreo {
-        VACIO_TIPO_RESULTADO_MUESTRA("TIPO DE RESULTADO MUESTRA VACÕO"),
+        VACIO_TIPO_RESULTADO_MUESTRA("TIPO DE RESULTADO MUESTRA VAC√çO"),
         NO_TIPO_RESULTADO_MUESTRA("NO EXISTE EL TIPO DE RESULTADO MUESTRA");
         private String val;
 

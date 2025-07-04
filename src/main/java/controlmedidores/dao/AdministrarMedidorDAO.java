@@ -191,7 +191,7 @@ public class AdministrarMedidorDAO implements AdministrarMedidorDAOLocal {
     public TbPrecinto buscarPrecintoMedidor(Session session, Object id) throws Exception {
         return tbPrecintoFacadeLocal.find(session, id);
     }
-    //Lugar de Prueba de Contrastación
+    //Lugar de Prueba de Contrastacion
 
     @Override
     public void registrarLugarContrastacion(Session session, TbLugarContrastacion tbLugarContrastacion) throws Exception {
@@ -833,10 +833,10 @@ public class AdministrarMedidorDAO implements AdministrarMedidorDAOLocal {
             tbVerificacionInicial.setIdUsuarioRegistro(servicioUsuario.getDniUsuario());
             Date hoyDate = Calendar.getInstance().getTime();
             tbVerificacionInicial.setFechaRegistro(hoyDate);
-            System.out.println(">>>>> Se procederá a guardar");
+            System.out.println(">>>>> Se procedera a guardar");
             session.saveOrUpdate(tbVerificacionInicial);
             session.flush();
-            System.out.println(">>>>> Se guardó");
+            System.out.println(">>>>> Se guardo");
         }
     }
     

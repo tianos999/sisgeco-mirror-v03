@@ -248,7 +248,7 @@ public class ReclamoDao implements ReclamoDaoLocal {
 	                                                   .setMaxResults(1)
 	                                                   .uniqueResultOptional().orElse(null);
 
-		String tareaActual = "SE REGISTR” RECLAMO N∞ " + idCorrReclamo + " A PARTIR DE SOLICITUD N∞ " + numSolicitud;
+		String tareaActual = "SE REGISTR√ì RECLAMO Nro " + idCorrReclamo + " A PARTIR DE SOLICITUD Nro " + numSolicitud;
 		if (!Parametro.IdAreaCas_Comercializacion.getVal()
 				.equals(tbSeguimientoSolicitudServicioUltimo.getIdAreaSiguienteT())) {
 			TbSeguimientoSolicitudServicio tbSeguimientoSolicitudServicio = new TbSeguimientoSolicitudServicio();
@@ -257,7 +257,7 @@ public class ReclamoDao implements ReclamoDaoLocal {
 			tbSeguimientoSolicitudServicio.setIdAreaActualT(tbSeguimientoSolicitudServicioUltimo.getIdAreaSiguienteT());
 			tbSeguimientoSolicitudServicio.setTareaAreaActual(tareaActual);
 			tbSeguimientoSolicitudServicio.setIdAreaSiguienteT(Parametro.IdArea_COMERCIALIZACION.getVal());
-			tbSeguimientoSolicitudServicio.setTareaAreaSiguiente("INFORMAR A CLIENTE. (DERIVACION AUTOM¡TICA)");
+			tbSeguimientoSolicitudServicio.setTareaAreaSiguiente("INFORMAR A CLIENTE. (DERIVACION AUTOM√ÅTICA)");
 			tbSeguimientoSolicitudServicio.setFechaSeguimiento(fechaProceso);
 			tbSeguimientoSolicitudServicio.setIdUsuario(servicioUsuario.getDniUsuario());
 			s.save(tbSeguimientoSolicitudServicio);
@@ -271,7 +271,7 @@ public class ReclamoDao implements ReclamoDaoLocal {
 		tbSeguimientoSolicitudServicio.setIdAreaActualT(tbSeguimientoSolicitudServicioUltimo.getIdAreaSiguienteT());
 		tbSeguimientoSolicitudServicio.setTareaAreaActual("INFORMAR A CLIENTE. " + tareaActual);
 		tbSeguimientoSolicitudServicio.setIdAreaSiguienteT(Parametro.IdArea_CLIENTE.getVal());
-		tbSeguimientoSolicitudServicio.setTareaAreaSiguiente("ARCHIVAR SOLICITUD. (DERIVACI”N AUTOM¡TICA)");
+		tbSeguimientoSolicitudServicio.setTareaAreaSiguiente("ARCHIVAR SOLICITUD. (DERIVACI√ìN AUTOM√ÅTICA)");
 		tbSeguimientoSolicitudServicio.setFechaSeguimiento(fechaProceso);
 		tbSeguimientoSolicitudServicio.setIdUsuario(servicioUsuario.getDniUsuario());
 		s.save(tbSeguimientoSolicitudServicio);
@@ -323,7 +323,7 @@ public class ReclamoDao implements ReclamoDaoLocal {
 			descDistrito = servicioUsuario.getDescripcionDistrito(tbReclamo.getIdProvinciaSuministro(),
 					tbReclamo.getIdDistritoSuministro());
 			desNumInscripcion = tbReclamo.getTbSuministro() == null ? ""
-					: " DEL SUMINISTRO N∞ " + tbReclamo.getTbSuministro().getNumInscripcion();
+					: " DEL SUMINISTRO Nro " + tbReclamo.getTbSuministro().getNumInscripcion();
 
 			parametrosEmail.put("MENSAJE", Constantes.RR_MENSAJE_CUERPO_EMAIL_REGISTRO + tbReclamo.getIdCorrReclamo()
 					+ desNumInscripcion + " DE " + descProvincia + " - " + descDistrito);
@@ -333,17 +333,17 @@ public class ReclamoDao implements ReclamoDaoLocal {
 				fechaInspeccion = Fecha.getFechaFull(tbReclamo.getFechaInspeccion());
 				horaInspeccion1 = Fecha.getHoraBD(tbReclamo.getHoraInspeccion());
 				horaInspeccion2 = Fecha.getHoraLocale(Fecha.sumarHoras(tbReclamo.getHoraInspeccion(), 2));
-				parametrosEmail.put("SUB_MENSAJE_1", "ï La inspecciÛn interna/externa se realizar· el "
+				parametrosEmail.put("SUB_MENSAJE_1", "- La inspecci√≥n interna/externa se realizar√° el "
 						+ fechaInspeccion + ", entre las " + horaInspeccion1 + " y " + horaInspeccion2 + ".");
 			}
 			if (tbReclamo.getFechaNegociacion() != null && !esReclamoVMA) {
 				fechaNegociacion = Fecha.getFechaFull(tbReclamo.getFechaNegociacion());
 				horaNegociacion = Fecha.getHoraBD(tbReclamo.getHoraNegociacion());
-				parametrosEmail.put("SUB_MENSAJE_2", "ï La reuniÛn de conciliaciÛn se realizar· el " + fechaNegociacion
+				parametrosEmail.put("SUB_MENSAJE_2", "- La reuni√≥n de conciliaci√≥n se realizar√° el " + fechaNegociacion
 						+ " a la(s) " + horaNegociacion + ".");
-				parametrosEmail.put("SUB_MENSAJE_3", "ï La reuniÛn de conciliaciÛn ser· de manera presencial.");
+				parametrosEmail.put("SUB_MENSAJE_3", "- La reuni√≥n de conciliaci√≥n ser√° de manera presencial.");
 			}
-			parametrosEmail.put("SUB_MENSAJE_4", "ï El plazo de atenciÛn de su reclamo es de 30 dÌas h·biles.");
+			parametrosEmail.put("SUB_MENSAJE_4", "- El plazo de atenci√≥n de su reclamo es de 30 d√≠as h√°biles.");
 			parametrosEmail.put("OTRA_SOLICITUD_CONVENIO_BTN", false);
 			// ARCHIVOS MULTIPLES
 			parametrosReporteReclamo.put("num_reclamo", tbReclamo.getIdCorrReclamo());
@@ -354,7 +354,7 @@ public class ReclamoDao implements ReclamoDaoLocal {
 							: "Rep_MAC_Reclamo_Presentacion.jasper",
 					parametrosReporteReclamo);
 			archivoFormatoReclamo = JasperExportManager.exportReportToPdf(jpFormatoReclamo);
-			String nombreArchivoFormatoReclamo = "RECLAMO N∞ " + tbReclamo.getIdCorrReclamo() + ".pdf";
+			String nombreArchivoFormatoReclamo = "RECLAMO Nro " + tbReclamo.getIdCorrReclamo() + ".pdf";
 			documentosAdjuntos.put(nombreArchivoFormatoReclamo, archivoFormatoReclamo);
 
 			jpCartillaInformativa = reporteDAOLocal.generarReporte(s,
@@ -377,7 +377,7 @@ public class ReclamoDao implements ReclamoDaoLocal {
 				documentosAdjuntos.put(nombreArchivoSolicitudVerificacionPosterior,
 						archivoSolicitudVerificacionPosterior);
 				parametrosEmail.put("SUB_MENSAJE_5",
-						"ï En caso de reclamar porque considera que su consumo es menor al facturado en base a diferencia de lecturas (Consumo medido), se le informa que tiene derecho de solicitar la VerificaciÛn Posterior de su medidor para mayor detalle ver documento adjunto al respecto.");
+						"- En caso de reclamar porque considera que su consumo es menor al facturado en base a diferencia de lecturas (Consumo medido), se le informa que tiene derecho de solicitar la Verificaci√≥n Posterior de su medidor para mayor detalle ver documento adjunto al respecto.");
 				textoDocumentosAdjuntos += ", solicitud de verificacion posterior";
 				// NUEVOS ARCHIVOS
 				parametrosReporteSolicitudVerificacionPosteriorFormato07.put("SUBREPORT_DIR",
@@ -400,7 +400,7 @@ public class ReclamoDao implements ReclamoDaoLocal {
 			textoDocumentosAdjuntos += ".";
 			parametrosEmail.put("SUB_MENSAJE_6", textoDocumentosAdjuntos);
 			parametrosEmail.put("SUB_MENSAJE_7",
-					"Finalmente, le solicitamos que brinde conformidad de recepciÛn de la solicitud de reclamo. En caso de no recibirse respuesta autom·tica de recepciÛn en un plazo m·ximo de dos (2) dÌas h·biles contados desde el dÌa siguiente de efectuado el acto de notificaciÛn vÌa correo electrÛnico, se procede a notificar por cÈdula conforme al inciso 20.1.1 del TUO DE LA LEY DE PROCEDIMIENTO ADMINISTRATIVO GENERAL, volviÈndose a computar el plazo establecido en el numeral 24.1 del artÌculo 24. (24.1 Toda notificaciÛn deber· practicarse a m·s tardar dentro del plazo de cinco (5) dÌas, a partir de la expediciÛn del acto que se notifique). Para dar conformidad por favor hacer clic en el botÛn confirmar recepciÛn.");
+					"Finalmente, le solicitamos que brinde conformidad de recepci√≥n de la solicitud de reclamo. En caso de no recibirse respuesta autom√°tica de recepci√≥n en un plazo m√°ximo de dos (2) d√≠as h√°biles contados desde el d√≠a siguiente de efectuado el acto de notificaci√≥n v√≠a correo electr√≥nico, se procede a notificar por c√©dula conforme al inciso 20.1.1 del TUO DE LA LEY DE PROCEDIMIENTO ADMINISTRATIVO GENERAL, volvi√©ndose a computar el plazo establecido en el numeral 24.1 del art√≠culo 24. (24.1 Toda notificaci√≥n deber√° practicarse a m√°s tardar dentro del plazo de cinco (5) d√≠as, a partir de la expedici√≥n del acto que se notifique). Para dar conformidad por favor hacer clic en el bot√≥n confirmar recepci√≥n.");
 
 			// obteniendo token para correo
 			if (tbReclamo.getNumSolicitud() != null) {
@@ -437,11 +437,11 @@ public class ReclamoDao implements ReclamoDaoLocal {
 //            
 			if (!mensajero.sendEmailDesdeNuevoCorreo(emailZonal, passwordZonal, tbReclamoSolicitante.getEmail().trim(),
 					tituloEmailASolicitante, mensaje, null, null, null, documentosAdjuntos))
-				throw new ExceptionComercial("OCURRI” UN ERROR AL ENVIAR CORREO POR REGISTRO DE RECLAMO");
+				throw new ExceptionComercial("OCURRI√ì UN ERROR AL ENVIAR CORREO POR REGISTRO DE RECLAMO");
 			System.out.println("=== SE ENVIARA CORREO A SISGECO");
 			if (!mensajero.sendEmailDesdeNuevoCorreo(emailZonal, passwordZonal, Constantes.CORREO_SISGECO,
 					tituloEmailASolicitante, mensaje, null, null, null, documentosAdjuntos))
-				throw new ExceptionComercial("OCURRI” UN ERROR AL ENVIAR CORREO POR REGISTRO DE RECLAMO");
+				throw new ExceptionComercial("OCURRI√ì UN ERROR AL ENVIAR CORREO POR REGISTRO DE RECLAMO");
 			if (esReclamoRegistradoPorWeb) { // REGISTRADO POR OFICINA VIRTUAL
 				System.out.println("=== SE ENVIARA CORREO A ZONAL");
 				String idTipoDocumentoT = tbReclamoSolicitante.getIdTipoDocumentoT();
@@ -469,7 +469,7 @@ public class ReclamoDao implements ReclamoDaoLocal {
 				documentosAdjuntosParaMacPorReclamoOV.put(nombreArchivoDocumentoIdentidad, archivoDocumentoIdentidad);
 				if (!mensajero.sendEmail(emailZonal, tituloEmailAMacReclamoOV, mensaje, null, null, null,
 						documentosAdjuntosParaMacPorReclamoOV))
-					throw new ExceptionComercial("OCURRI” UN ERROR AL ENVIAR CORREO POR REGISTRO DE RECLAMO");
+					throw new ExceptionComercial("OCURRI√ì UN ERROR AL ENVIAR CORREO POR REGISTRO DE RECLAMO");
 			}
 			System.out.println("=== CORREOS ENVIADO ===");
 		} catch (Exception ex) {
@@ -557,7 +557,7 @@ public class ReclamoDao implements ReclamoDaoLocal {
 	private void registrarComportamientoComercialReclamo(Session s, TbReclamo tbReclamo) {
 		// REGISTRANDO COMPORTAMIENTO COMERCIAL
 		TbComportamientoComercial comportamientoComercial = new TbComportamientoComercial();
-		comportamientoComercial.setDescripcion("REGISTRO DE RECLAMO N∞ " + tbReclamo.getIdCorrReclamo()
+		comportamientoComercial.setDescripcion("REGISTRO DE RECLAMO Nro " + tbReclamo.getIdCorrReclamo()
 				+ " POR USUARIO " + servicioUsuario.getDniUsuarioPlataforma() + " - "
 				+ servicioUsuario.getUsuarioLogueadoPlataforma());
 		comportamientoComercial.setFechaProceso(tbReclamo.getFechaReclamo());
@@ -784,9 +784,9 @@ public class ReclamoDao implements ReclamoDaoLocal {
 		// REGISTRANDO COMPORTAMIENTO COMERCIAL
 		TbComportamientoComercial comportamientoComercial = new TbComportamientoComercial();
 		String descripcion = (isInsert
-				? "REGISTRO DE MANTENIMIENTO DE INSPECCI”N INTERNA DE RECLAMO N∞ "
+				? "REGISTRO DE MANTENIMIENTO DE INSPECCI√ìN INTERNA DE RECLAMO Nro "
 						+ trii.getTbReclamo().getIdCorrReclamo()
-				: "INGRESO DE DATOS EN MANTENIMIENTO DE INSPECCI”N INTERNA DE RECLAMO N∞ "
+				: "INGRESO DE DATOS EN MANTENIMIENTO DE INSPECCI√ìN INTERNA DE RECLAMO Nro "
 						+ trii.getTbReclamo().getIdCorrReclamo())
 				+ ", POR USUARIO " + servicioUsuario.getDniUsuarioPlataforma() + " - "
 				+ servicioUsuario.getUsuarioLogueadoPlataforma();
@@ -809,9 +809,9 @@ public class ReclamoDao implements ReclamoDaoLocal {
 		// REGISTRANDO COMPORTAMIENTO COMERCIAL
 		TbComportamientoComercial comportamientoComercial = new TbComportamientoComercial();
 		String descripcion = (isInsert
-				? "REGISTRO DE MANTENIMIENTO DE INSPECCI”N EXTERNA DE RECLAMO N∞ "
+				? "REGISTRO DE MANTENIMIENTO DE INSPECCI√ìN EXTERNA DE RECLAMO Nro "
 						+ trie.getTbReclamo().getIdCorrReclamo()
-				: "INGRESO DE DATOS EN MANTENIMIENTO DE INSPECCI”N EXTERNA DE RECLAMO N∞ "
+				: "INGRESO DE DATOS EN MANTENIMIENTO DE INSPECCI√ìN EXTERNA DE RECLAMO Nro "
 						+ trie.getTbReclamo().getIdCorrReclamo())
 				+ ", POR USUARIO " + servicioUsuario.getDniUsuarioPlataforma() + " - "
 				+ servicioUsuario.getUsuarioLogueadoPlataforma();
@@ -1133,7 +1133,7 @@ public class ReclamoDao implements ReclamoDaoLocal {
 			TbSolicitudAplicacion tbSolicitudAplicacion) {
 		// REGISTRANDO COMPORTAMIENTO COMERCIAL
 		TbComportamientoComercial comportamientoComercial = new TbComportamientoComercial();
-		comportamientoComercial.setDescripcion("REGISTRO DE SOLICITUD DE APLICACI”N DE RECLAMO N∞ "
+		comportamientoComercial.setDescripcion("REGISTRO DE SOLICITUD DE APLICACI√ìN DE RECLAMO Nro "
 				+ tbSolicitudAplicacion.getTbRecursoApelacion().getTbReclamo().getIdCorrReclamo() + " POR USUARIO "
 				+ servicioUsuario.getDniUsuario() + " - " + servicioUsuario.getUsuarioLogueado());
 		comportamientoComercial.setFechaProceso(tbSolicitudAplicacion.getFechaSolicitud());
@@ -1263,7 +1263,7 @@ public class ReclamoDao implements ReclamoDaoLocal {
 			TbComportamientoComercial comportamientoComercial = new TbComportamientoComercial();
 			comportamientoComercial.setDescripcion(
 					"REGISTRO DE ACTA EXTRAJUDICIAL POR " + (flagDesistimiento ? "DESISTIMIENTO" : "ACUERDO")
-							+ " DE RECLAMO N∞ " + tbReclamo.getIdCorrReclamo() + ", POR USUARIO "
+							+ " DE RECLAMO Nro " + tbReclamo.getIdCorrReclamo() + ", POR USUARIO "
 							+ servicioUsuario.getDniUsuario() + " - " + servicioUsuario.getUsuarioLogueado());
 			comportamientoComercial.setFechaProceso(new Date());
 			comportamientoComercial.setIdTipoAnexo(Parametro.IdAnexo_ACTA_EXTRAJUDICIAL.getVal());
@@ -1289,8 +1289,8 @@ public class ReclamoDao implements ReclamoDaoLocal {
 			tbSeguimientoRecursoApelacion.setFechaTareaRealizada(fecha);
 			tbSeguimientoRecursoApelacion.setIdAreaActualT(tbSeguimientoRecursoApelacionUltimo.getIdAreaSiguienteT());
 			tbSeguimientoRecursoApelacion.setTareaAreaActual(
-					"SE REGISTR” SOLICITUD DE APLICACI”N N∞ " + tbSolicitudAplicacion.getIdCorrTbSolicitudAplicacion()
-							+ ", DE APELACI”N N∞ " + tbRecursoApelacion.getIdCorrRecursoApelacion() + ", DE RECLAMO N∞ "
+					"SE REGISTR√ì SOLICITUD DE APLICACI√ìN Nro " + tbSolicitudAplicacion.getIdCorrTbSolicitudAplicacion()
+							+ ", DE APELACI√ìN Nro " + tbRecursoApelacion.getIdCorrRecursoApelacion() + ", DE RECLAMO Nro "
 							+ tbRecursoApelacion.getTbReclamo().getIdCorrReclamo());
 			tbSeguimientoRecursoApelacion.setIdAreaSiguienteT(Parametro.IdArea_FACTURACION.getVal());
 			tbSeguimientoRecursoApelacion.setTareaAreaSiguiente("EJECUTAR REBAJA.");
@@ -1374,7 +1374,7 @@ public class ReclamoDao implements ReclamoDaoLocal {
 			descDistrito = servicioUsuario.getDescripcionDistrito(tbQueja.getIdProvincia(), tbQueja.getIdDistrito());
 
 			desNumInscripcion = tbQueja.getTbSuministro() == null ? ""
-					: " DEL SUMINISTRO N∞ " + tbQueja.getTbSuministro().getNumInscripcion();
+					: " DEL SUMINISTRO Nro " + tbQueja.getTbSuministro().getNumInscripcion();
 
 			if (Parametro.idTipoPlataformaT_PAGINA_WEB.getInteger().equals(tbQueja.getIdTipoPlataformaT())) {
 				documentosAdjuntosParaEmailAux.append("\n\nDocumentos adjuntos cargados: ");
@@ -1415,13 +1415,13 @@ public class ReclamoDao implements ReclamoDaoLocal {
 					+ descDistrito + ")";
 			String tituloEmailASolicitante = Constantes.QU_TITULO_EMAIL_SOLICITANTE + tbQueja.getIdCorrQueja();
 			String tituloEmailAMac = tituloEmailASolicitante + " " + anexoTituloMensaje;
-			String nombreArchivoEnviar = "QUEJA N∞ " + tbQueja.getIdCorrQueja() + ".pdf";
+			String nombreArchivoEnviar = "QUEJA Nro " + tbQueja.getIdCorrQueja() + ".pdf";
 			if (!mensajero.sendEmail(tbQuejaSolicitante.getEmail().trim(), tituloEmailASolicitante, mensaje, null,
 					nombreArchivoEnviar, archivo, null))
-				throw new ExceptionComercial("OCURRI” UN PROBLEMA AL ENVIAR CORREO");
+				throw new ExceptionComercial("OCURRI√ì UN PROBLEMA AL ENVIAR CORREO");
 			if (!mensajero.sendEmail(servicioUsuario.getEmailZonal(tbQueja.getIdProvincia()), tituloEmailAMac, mensaje,
 					null, nombreArchivoEnviar, archivo, null))
-				throw new ExceptionComercial("OCURRI” UN PROBLEMA AL ENVIAR CORREO");
+				throw new ExceptionComercial("OCURRI√ì UN PROBLEMA AL ENVIAR CORREO");
 
 		} catch (IOException ex) {
 			System.out.println("JRException: " + ex.toString());
@@ -1460,9 +1460,9 @@ public class ReclamoDao implements ReclamoDaoLocal {
 		TbComportamientoComercial comportamientoComercial = new TbComportamientoComercial();
 		Long numProblemaReclamo = tbQueja.getIdCorrProblemaReclamo();
 		String problemaReclamo = (tbQueja.getIdTipoDocumentoQuejaT()
-				.equals(Parametro.IdTipoDocumentoQuejaT_PROBLEMA.getVal()) ? "PROBLEMA" : "RECLAMO") + " N∞ "
+				.equals(Parametro.IdTipoDocumentoQuejaT_PROBLEMA.getVal()) ? "PROBLEMA" : "RECLAMO") + " Nro "
 				+ numProblemaReclamo;
-		comportamientoComercial.setDescripcion("REGISTRO DE QUEJA N∞ " + tbQueja.getIdCorrQueja() + " DE "
+		comportamientoComercial.setDescripcion("REGISTRO DE QUEJA Nro " + tbQueja.getIdCorrQueja() + " DE "
 				+ problemaReclamo + " POR USUARIO " + servicioUsuario.getDniUsuarioPlataforma() + " - "
 				+ servicioUsuario.getUsuarioLogueadoPlataforma());
 		comportamientoComercial.setFechaProceso(tbQueja.getFechaRegistro());

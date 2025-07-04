@@ -327,7 +327,7 @@ public class BusinessAdministrarTablas implements BusinessAdministrarTablasLocal
                 .list();
             
             if (lista.isEmpty()) {
-                throw new ExceptionComercial("NO SE ECNOTRARON DATOS CON LOS PAR¡METROS INGRESADOS");
+                throw new ExceptionComercial("NO SE ECNOTRARON DATOS CON LOS PAR√ÅMETROS INGRESADOS");
             }
         } catch (Exception e) {
             throw e;

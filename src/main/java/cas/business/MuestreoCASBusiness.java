@@ -134,7 +134,7 @@ public class MuestreoCASBusiness implements MuestreoCASBusinessLocal {
                     muestreoGenerado = true;
                 }
                 if(muestreoGenerado){
-                    throw new ExceptionComercial("YA SE HA GENERADO MUESTREO DE "+Parametro.idTipoMuestreoT_REPARTO_RECIBOS.getDescripcion()+" PARA LOS PAR¡METROS SELECCIONADOS");
+                    throw new ExceptionComercial("YA SE HA GENERADO MUESTREO DE "+Parametro.idTipoMuestreoT_REPARTO_RECIBOS.getDescripcion()+" PARA LOS PAR√ÅMETROS SELECCIONADOS");
                 }
                 
             }
@@ -176,7 +176,7 @@ public class MuestreoCASBusiness implements MuestreoCASBusinessLocal {
                     muestreoGenerado = true;
                 }
                 if(muestreoGenerado){
-                    throw new ExceptionComercial("YA SE HA GENERADO MUESTREO DE " + Parametro.idTipoMuestreoT_TOMA_LECTURAS.getDescripcion() + " PARA LOS PAR¡METROS SELECCIONADOS (N∫ " + tbMuestreo.getIdMuestreo() + ")");
+                    throw new ExceptionComercial("YA SE HA GENERADO MUESTREO DE " + Parametro.idTipoMuestreoT_TOMA_LECTURAS.getDescripcion() + " PARA LOS PAR√ÅMETROS SELECCIONADOS (Nro " + tbMuestreo.getIdMuestreo() + ")");
                 }
                 
             }
@@ -255,7 +255,7 @@ public class MuestreoCASBusiness implements MuestreoCASBusinessLocal {
         if(resultado!= null){
             poblacion = Integer.parseInt(resultado.toString());
             if (poblacion == 0){
-                throw new ExceptionComercial("NO SE ENCONTRARON RESULTADOS SEG⁄N PAR¡METROS DE B⁄SQUEDA"); 
+                throw new ExceptionComercial("NO SE ENCONTRARON RESULTADOS SEG√öN PAR√ÅMETROS DE B√öSQUEDA"); 
             }
             numeroMuestra = Funciones.obtenerTamanioMuestra(poblacion);
         }
@@ -274,7 +274,7 @@ public class MuestreoCASBusiness implements MuestreoCASBusinessLocal {
         if(resultado!= null){
             poblacion = Integer.parseInt(resultado.toString());
             if (poblacion == 0){
-                throw new ExceptionComercial("NO SE ENCONTRARON RESULTADOS SEG⁄N PAR¡METROS DE B⁄SQUEDA"); 
+                throw new ExceptionComercial("NO SE ENCONTRARON RESULTADOS SEG√öN PAR√ÅMETROS DE B√öSQUEDA"); 
             }
             numeroMuestra = Funciones.obtenerTamanioMuestra(poblacion);
         }

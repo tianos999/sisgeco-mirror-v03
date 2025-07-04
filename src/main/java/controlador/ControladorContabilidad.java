@@ -176,7 +176,7 @@ public class ControladorContabilidad {
                 parametros.put("P_VERIFICACION", verificacionDocumento);
                 parametros.put("P_TIPO_DOCUMENTO", tipoDocumento);
                 parametros.put("desc_tipo_documento", descripcionTipoDocumentoSustento);
-                visualizarReporteWeb("pdf", parametros, "Rep_Conta_Asiento_Contable", req, res, "ASIENTOS CONTABLES POR N∞ DOCUMENTO", false);
+                visualizarReporteWeb("pdf", parametros, "Rep_Conta_Asiento_Contable", req, res, "ASIENTOS CONTABLES POR Nro DOCUMENTO", false);
                 break;
             case 3:
                 Parametro tipoMovimientoContableParametro = Parametro.getTipoMovimientoAsientoContable(tipoMovimientoContable);
@@ -190,7 +190,7 @@ public class ControladorContabilidad {
                 }
                 break;
             case 4:
-                visualizarReporteWeb(format, parametros, "Rep_Conta_DepositosMasDeUnVoucher", req, res, "TICKETS DE DEP”SITO QUE TIENEN M¡S DE UN VOUCHER - " + descMes + " " + anio, false);
+                visualizarReporteWeb(format, parametros, "Rep_Conta_DepositosMasDeUnVoucher", req, res, "TICKETS DE DEP√ìSITO QUE TIENEN M√ÅS DE UN VOUCHER - " + descMes + " " + anio, false);
                 break;
             case 5:
                 Calendar fi = Calendar.getInstance();
@@ -331,7 +331,7 @@ public class ControladorContabilidad {
             res.getOutputStream().close();
             fis.close();
             if (miFile.exists()) {
-                verlog.info("GENERACI”N DE ARCHIVO TERMINADA");
+                verlog.info("GENERACI√ìN DE ARCHIVO TERMINADA");
                 miFile.delete();
             }
         } catch (Exception e) {
@@ -430,7 +430,7 @@ public class ControladorContabilidad {
             if (tbDCVT != null) {
                 respuesta.setId(TO_Respuesta.FRACASO);
                 respuesta.setData("");
-                respuesta.setMensaje("ERROR! Ya se han registrado montos de dÌa: " + fecha + " , Localidad: " + localidad + ", Grupo" + descGrupo + " y Tipo de pago: " + tarjeta + " ; por usuario " + tbDCVT.getIdUsuarioRegistro() + " - " + tbDCVT.getNombresUsuarioRegistro() + ". Actualice la b˙squeda");
+                respuesta.setMensaje("ERROR! Ya se han registrado montos de d√≠a: " + fecha + " , Localidad: " + localidad + ", Grupo" + descGrupo + " y Tipo de pago: " + tarjeta + " ; por usuario " + tbDCVT.getIdUsuarioRegistro() + " - " + tbDCVT.getNombresUsuarioRegistro() + ". Actualice la b√∫squeda");
             } else {
                 String idTipoTarjetaAdicional = "";
                 String idTipoTarjeta = idTipoPago.toString();
@@ -495,7 +495,7 @@ public class ControladorContabilidad {
             } else {
                 respuesta.setData("");
                 respuesta.setId(TO_Respuesta.FRACASO);
-                respuesta.setMensaje("NO SE ENCONTR” MONTO");
+                respuesta.setMensaje("NO SE ENCONTR√ì MONTO");
             }
         } catch (Exception e) {
             verlog.warn(e.toString(), e);
@@ -519,9 +519,9 @@ public class ControladorContabilidad {
                 Map parametros = new HashMap();
                 parametros.put("id_deposito", tbDCVT.getIdCorrDepositosComercialesVoucherTarjetas());
                 parametros.put("SUBREPORT_DIR", helper.Utiles_Recursos.getSUBREPORT_DIR());
-                visualizarReporteWeb("pdf", parametros, "Rep_Con_DepositoComTarjeta", req, res, "DEP”SITO COMERCIAL DE VOUCHER TARJETAS", false);
+                visualizarReporteWeb("pdf", parametros, "Rep_Con_DepositoComTarjeta", req, res, "DEP√ìSITO COMERCIAL DE VOUCHER TARJETAS", false);
             } else {
-                throw new RuntimeException("DEP”SITO NO ENCONTRADO");
+                throw new RuntimeException("DEP√ìSITO NO ENCONTRADO");
             }
         } catch (ExceptionComercial ex) {
             verlog.warn("imprimirDepositoComercialTarjetaVoucher.htm ------- " + ex.toString(), ex);
@@ -673,7 +673,7 @@ public class ControladorContabilidad {
                 jsono.put("idGrupo",tbDepositosComercialesVouchersTarjetas.getIdGrupoRecaudadorT());
                 respuesta.setData(jsono.toString());
                 respuesta.setId(TO_Respuesta.EXITO);
-                respuesta.setMensaje("SE ENCONTR” MONTOS DE TARJETA ADICIONAL");
+                respuesta.setMensaje("SE ENCONTR√ì MONTOS DE TARJETA ADICIONAL");
             } else {
                 respuesta.setData("");
                 respuesta.setId(TO_Respuesta.FRACASO);

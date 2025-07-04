@@ -269,11 +269,11 @@ public class ServicioSubirFicheros {
                         confirmacion = Boolean.TRUE;
                     } else {
                         subirFicheroImagen.setSubidaExitosa(false);
-                        rpta = "ERROR: RESULTADO DE ACCIÓN NO PRESENTA IMPEDIMENTO";
+                        rpta = "ERROR: RESULTADO DE ACCIÃ“N NO PRESENTA IMPEDIMENTO";
                     }
                 } else {
                     subirFicheroImagen.setSubidaExitosa(false);
-                    rpta = "ERROR: ACCIÓN NO PRESENTA RESULTADO REGISTRADO";
+                    rpta = "ERROR: ACCIÃ“N NO PRESENTA RESULTADO REGISTRADO";
                 }
                 if (confirmacion) {
                     this.myDelegateCAS.actualizarTbResultados(tbResultados);
@@ -296,7 +296,7 @@ public class ServicioSubirFicheros {
                 subirFicheroImagen.setSubidaExitosa(false);
             }
         } else {
-            rpta = "ERROR:EL ID ACCIÓN NO EXISTE";
+            rpta = "ERROR:EL ID ACCIÃ“N NO EXISTE";
             subirFicheroImagen.setSubidaExitosa(false);
         }
         subirFicheroImagen.setMensajeGuardado(rpta);
@@ -409,7 +409,7 @@ public class ServicioSubirFicheros {
             myDelegateMedicion.cargarAvanceLecturaPorPadron(lecturasCorrectas, tbFileExcelPadronLecturas);
             List<se_TableBeanBinding_UsuariosPorSistema> lista = seguridadDelegate.listaUsuariosPorSistema(Parametro.IdArea_MEDICION.getInt());
             subirFicheroAvanceLecturas.setArchivoProcesado(true);
-            //subirFicheroAvanceLecturas.setMensajeArchivoProcesado("PADRON DE LECTURAS N° " + tbFileExcelPadronLecturas.getIdArchivo() + " PROCESADO SATISFACTORIAMENTE");
+            //subirFicheroAvanceLecturas.setMensajeArchivoProcesado("PADRON DE LECTURAS Nro " + tbFileExcelPadronLecturas.getIdArchivo() + " PROCESADO SATISFACTORIAMENTE");
             TbDistrito tbDistrito = servicioListas.buscarDistrito(tbFileExcelPadronLecturas.getIdProvincia(), tbFileExcelPadronLecturas.getIdDistrito());
 
             subirFicheroAvanceLecturas.setMensajeArchivoProcesado("PADR&Oacute;N DE LECTURAS DE " + tbDistrito.getTbProvincia().getDescripcionProvincia() + "-" + tbDistrito.getDescripcionDistrito() + ",CICLO " + tbFileExcelPadronLecturas.getIdCiclo() + ", SECTOR " + tbFileExcelPadronLecturas.getIdSector() + "; SE HA CARGADO CORRECTAMENTE, LISTA PARA CRITICAR");
@@ -875,7 +875,7 @@ public class ServicioSubirFicheros {
 
         if (!lecturasConMalFormato.isEmpty() || !lecturasInconsistentes.isEmpty()) {
             subirFicheroAvanceLecturas.setLevantaLecturaRechazo(lecturaRechazo);
-            String mensaje = "NO SE HA PROCESADO EL PADRON N° " + idArchivo + " DEBIDO A ";
+            String mensaje = "NO SE HA PROCESADO EL PADRON Nro " + idArchivo + " DEBIDO A ";
             String inconsistencias = lecturasInconsistentes.size() + " REGISTRO(S) INCONSISTENTE(S)";
             String malFormato = lecturasConMalFormato.size() + " REGISTRO(S) CON MAL FORMATO";
             if (!lecturasInconsistentes.isEmpty()) {
@@ -1133,7 +1133,7 @@ public class ServicioSubirFicheros {
             subirFicheroCriticas.vaciarListas();
             subirFicheroCriticas.setSubidaExitosa(Boolean.FALSE);
             subirFicheroCriticas.setProcesoExitoso(Boolean.FALSE);
-            subirFicheroCriticas.setMensaje("LA RUTA DE MEDICIÓN SE ENCUENTRA CERRADA, LAS LECTURAS NO PUEDEN SER CARGADAS");
+            subirFicheroCriticas.setMensaje("LA RUTA DE MEDICIÃ“N SE ENCUENTRA CERRADA, LAS LECTURAS NO PUEDEN SER CARGADAS");
             return false;
         }
         return true;
@@ -1207,7 +1207,7 @@ public class ServicioSubirFicheros {
             } else {
                 boolean rutaAbierta = verificarRutaAbiertaArchivoCritica(subirFicheroCriticas, listaCriticas);
                 if (rutaAbierta) {
-                    verlog.debug("éxito al subir y evaluar archivo");
+                    verlog.debug("Ã©xito al subir y evaluar archivo");
                     TO_CriticasLecturasMasivo criticasLecturasMasivo = administrarPadronLecturasBusinessLocal.procesarCriticasLecturasMasivo(listaCriticas);
                     if (criticasLecturasMasivo.getLecturasRechazadas().isEmpty()) {
                         notificarExitoEnProcesoArchivoCritica(subirFicheroCriticas, listaCriticas, criticasLecturasMasivo);
@@ -1252,7 +1252,7 @@ public class ServicioSubirFicheros {
                 notificarInconsistenciasEnArchivoCoutasConvenioEncargo(subirFicheroCuotasConvenioEncargado, listaRepetidos, listaParse);
             } else {
 
-                verlog.debug("éxito al subir y evaluar archivo");
+                verlog.debug("Ã©xito al subir y evaluar archivo");
                 TO_CuotasConvenioEncargo cuotasConvenioEncargo = administrarPadronLecturasBusinessLocal.procesarCuotasConvenioEncargo(lista_cuotasConvenio);
                 if (cuotasConvenioEncargo.getLecturasRechazadas().isEmpty()) {
                     notificarExitoEnProcesoArchivoCuotaConvenioEncargo(subirFicheroCuotasConvenioEncargado, lista_cuotasConvenio, cuotasConvenioEncargo);
@@ -1711,7 +1711,7 @@ public class ServicioSubirFicheros {
 
         if (!muestreosConMalFormato.isEmpty() || !muestreosInconsistentes.isEmpty()) {
             subirFicheroAvanceMuestreo.setLevantaMuestreoRechazo(muestreoRechazo);
-            String mensaje = "NO SE HA PROCESADO EL PADRON N° " + idArchivo + " DEBIDO A ";
+            String mensaje = "NO SE HA PROCESADO EL PADRON Nro " + idArchivo + " DEBIDO A ";
             String inconsistencias = muestreosInconsistentes.size() + " REGISTRO(S) INCONSISTENTE(S)";
             String malFormato = muestreosConMalFormato.size() + " REGISTRO(S) CON MAL FORMATO";
             if (!muestreosInconsistentes.isEmpty()) {

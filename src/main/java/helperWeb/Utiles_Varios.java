@@ -84,7 +84,7 @@ public class Utiles_Varios {
         DefaultTableCellRenderer tcr = new DefaultTableCellRenderer();
         tcr.setHorizontalAlignment(SwingConstants.CENTER);
 
-        //Alineación de Detalle
+        //Alineacion de Detalle
         for (int i = 0; i < c; i++) {
             jt.getColumnModel().getColumn(i).setCellRenderer(tcr);
         }

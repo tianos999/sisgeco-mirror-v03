@@ -111,7 +111,7 @@ public class BusinessEcoeficiencia implements BusinessEcoeficienciaLocal {
                 }
                 session.flush();
                 tx.commit();
-                mensaje = "SE REGISTRÓ SATISFACTORIAMENTE LA FICHA DE ECOEFICIENCIA N° " + tbFichaEcoeficiencia.getIdCorrFichaEcoeficiencia();
+                mensaje = "SE REGISTRÃ“ SATISFACTORIAMENTE LA FICHA DE ECOEFICIENCIA Nro " + tbFichaEcoeficiencia.getIdCorrFichaEcoeficiencia();
             }
 
         } catch (Exception e) {
@@ -213,7 +213,7 @@ public class BusinessEcoeficiencia implements BusinessEcoeficienciaLocal {
                 tbFichaEcoeficienciaEdicionAutorizada.setFlagAutorizacionUsada(Boolean.TRUE);
                 session.update(tbFichaEcoeficienciaEdicionAutorizada);
                 tx.commit();
-                mensaje = "SE ACTUALIZÓ SATISFACTORIAMENTE LA FICHA DE ECOEFICIENCIA N° " + tbFichaEcoeficiencia.getIdCorrFichaEcoeficiencia();
+                mensaje = "SE ACTUALIZÃ“ SATISFACTORIAMENTE LA FICHA DE ECOEFICIENCIA Nro " + tbFichaEcoeficiencia.getIdCorrFichaEcoeficiencia();
             }
 
         } catch (Exception e) {
@@ -261,7 +261,7 @@ public class BusinessEcoeficiencia implements BusinessEcoeficienciaLocal {
                 to_FichaEcoeficiencia = this.convertFichaEcoeficienciaATO(tbFichaEcoeficienciaExistente, true);
 
             } else if (isEdicionFicha) {
-                throw new ExceptionComercial("FICHA DE ECOEFICIENCIA NO ENCONTRADA PARA SU EDICIÓN");
+                throw new ExceptionComercial("FICHA DE ECOEFICIENCIA NO ENCONTRADA PARA SU EDICIÃ“N");
             }
         } catch (Exception e) {
             throw e;

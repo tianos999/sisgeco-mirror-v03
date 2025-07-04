@@ -168,9 +168,9 @@ public class Funciones {
 
         if (numero != null && numero > 0) {
             if ((mzn != null && !mzn.isEmpty()) && (lote != null && lote > 0)) {
-                direccion = tvia + " " + via + " N° " + numero + " - " + tzona + " " + zona + " MZ. " + mzn + " LT. " + lote + dep;
+                direccion = tvia + " " + via + " Nro " + numero + " - " + tzona + " " + zona + " MZ. " + mzn + " LT. " + lote + dep;
             } else if ((mzn == null || mzn.isEmpty()) && (lote == null || lote == 0)) {
-                direccion = tvia + " " + via + " N° " + numero + " - " + tzona + " " + zona + dep;
+                direccion = tvia + " " + via + " Nro " + numero + " - " + tzona + " " + zona + dep;
             }
         } else {
             if ((mzn != null && !mzn.isEmpty()) && (lote != null && lote > 0)) {
@@ -388,7 +388,7 @@ public class Funciones {
         return md5;
     }
 
-    public static String obtenerFechaVencimientoSoloDíasHabiles(Fecha fechaInicial, int dias_vencimiento) throws Exception {
+    public static String obtenerFechaVencimientoSoloDiasHabiles(Fecha fechaInicial, int dias_vencimiento) throws Exception {
         int diasRealesTomar = 0;
         int i = 0;
         Calendar miCalendario = Calendar.getInstance();
@@ -431,7 +431,7 @@ public class Funciones {
 
     /**
      * *
-     * calcula que la cifra de las centimas del monto recaudado sea 0 ó 5.
+     * calcula que la cifra de las centimas del monto recaudado sea 0 y 5.
      *
      * @param total
      * @return
@@ -547,8 +547,8 @@ public class Funciones {
         String[] sufijos = {"!", "@", "#", "Xyz", "ABC", "2025"};
         Random random = new Random();
         String iniciales = cad1.substring(0, 1).toUpperCase() + cad2.substring(0, 1).toUpperCase() + cad3.substring(0, 1).toUpperCase();
-        int numeroAleatorio = 100 + random.nextInt(900); // Número de 3 dígitos aleatorio
-        String sufijo = sufijos[new Random().nextInt(sufijos.length)]; // Método para agregar un sufijo especial
+        int numeroAleatorio = 100 + random.nextInt(900); // Numero de 3 digitos aleatorio
+        String sufijo = sufijos[new Random().nextInt(sufijos.length)]; // Metodo para agregar un sufijo especial
         
         return iniciales + numeroAleatorio + sufijo;
     }    

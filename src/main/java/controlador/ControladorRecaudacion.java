@@ -271,7 +271,7 @@ public class ControladorRecaudacion {
                                 if (toReciboPagado != null) {
                                     respuesta.setId(TO_Respuesta.EXITO);
                                     toReciboPagado.setNumReciboPagado(codigoRecibo[3]);
-                                    rpta = "EL RECIBO COLATERAL " + codigoRecibo[3] + " HA SIDO PAGADO EN EL SISTEMA. TICKET N∞ " + toReciboPagado.getIdCorrTicket();
+                                    rpta = "EL RECIBO COLATERAL " + codigoRecibo[3] + " HA SIDO PAGADO EN EL SISTEMA. TICKET Nro " + toReciboPagado.getIdCorrTicket();
                                     respuesta.setMensaje(rpta);
                                     respuesta.setData(JSONSerializer.toJSON(toReciboPagado).toString());
                                 } else {
@@ -342,7 +342,7 @@ public class ControladorRecaudacion {
             toReciboPagado = delegateRecaudacion.pagarReciboNota(pagoRecibo);
             toReciboPagado.setNumReciboPagado(codigoRecibo[3]);
             respuesta.setId(TO_Respuesta.EXITO);
-            respuesta.setMensaje("LA NOTA " + codigoRecibo[3] + " HA SIDO PAGADO EN EL SISTEMA. TICKET N∞ " + toReciboPagado.getIdCorrTicket());
+            respuesta.setMensaje("LA NOTA " + codigoRecibo[3] + " HA SIDO PAGADO EN EL SISTEMA. TICKET Nro " + toReciboPagado.getIdCorrTicket());
             respuesta.setData(JSONSerializer.toJSON(toReciboPagado).toString());
         } catch (ExceptionComercial ec) {
             respuesta.setId(TO_Respuesta.FRACASO);
@@ -471,7 +471,7 @@ public class ControladorRecaudacion {
             toReciboPagado.setNumReciboPagado(codigoRecibo[3]);
             respuesta.setId(TO_Respuesta.EXITO);
             respuesta.setData(JSONSerializer.toJSON(toReciboPagado).toString());
-            respuesta.setMensaje("EL RECIBO DE FACTURACION " + codigoRecibo[3] + " HA SIDO PAGADO EN EL SISTEMA. TICKET N∞ " + toReciboPagado.getIdCorrTicket());
+            respuesta.setMensaje("EL RECIBO DE FACTURACION " + codigoRecibo[3] + " HA SIDO PAGADO EN EL SISTEMA. TICKET Nro " + toReciboPagado.getIdCorrTicket());
         } catch (ExceptionComercial ec) {
             respuesta.setId(TO_Respuesta.FRACASO);
             respuesta.setMensaje(ec.getMessage());
@@ -643,7 +643,7 @@ public class ControladorRecaudacion {
             if (toReciboPagado != null) {
                 toReciboPagado.setNumReciboPagado(num_cheque);
                 respuesta.setId(TO_Respuesta.EXITO);
-                rpta = "LOS RECIBOS DE LA LISTA FUERON PAGADOS EXITOSAMENTE CON EL CHEQUE " + num_cheque + ". TICKET N∞ " + toReciboPagado.getIdCorrTicket();
+                rpta = "LOS RECIBOS DE LA LISTA FUERON PAGADOS EXITOSAMENTE CON EL CHEQUE " + num_cheque + ". TICKET Nro " + toReciboPagado.getIdCorrTicket();
                 respuesta.setMensaje(rpta);
                 respuesta.setData(JSONSerializer.toJSON(toReciboPagado).toString());
             } else {
@@ -959,10 +959,10 @@ public class ControladorRecaudacion {
                         throw new ExceptionAdministrarPagos("TIPO DE NOTA NO ENCONTRADO");
                     }
                     switch (tipoNota) {
-                        case IdTipoNotaT_PAGO: // S”LO NOTAS DE PAGO SE PUEDEN CANCELAR EN ESTA OPCI”N
+                        case IdTipoNotaT_PAGO: // S√ìLO NOTAS DE PAGO SE PUEDEN CANCELAR EN ESTA OPCI√ìN
                             break;
                         default:
-                            throw new ExceptionAdministrarPagos("ES NOTA DE " + tipoNota.getDescripcion() + ". NO SE PUEDE CANCELAR EN ESTA OPCI”N.");
+                            throw new ExceptionAdministrarPagos("ES NOTA DE " + tipoNota.getDescripcion() + ". NO SE PUEDE CANCELAR EN ESTA OPCI√ìN.");
                     }
                     JSONObject obj = new JSONObject();
                     List<rec_TableBeanBinding_DetalleReciboNota> detalleReciboNota = delegateRecaudacion.getDetalleReciboNota(tbNotaTemp.getIdCorrTbNota());
@@ -1271,7 +1271,7 @@ public class ControladorRecaudacion {
                 }
             } else {
                 rpta.setId(TO_Respuesta.EXITO);
-                rpta.setMensaje("LA LIQUIDACI”N YA HA SIDO REGISTRADA EN ESTE DIA");
+                rpta.setMensaje("LA LIQUIDACI√ìN YA HA SIDO REGISTRADA EN ESTE DIA");
                 JSONObject o1 = new JSONObject();
                 o1.put("num_liquidacion", "" + diaria.getIdLiquidacion());
                 o1.put("data", "");
@@ -1307,7 +1307,7 @@ public class ControladorRecaudacion {
             }
             Long num_liquidacion = delegateRecaudacion.guardarConceptos_LiquidacionDiaria(fecha, id_provincia, id_distrito);
             rpta.setId(TO_Respuesta.EXITO);
-            rpta.setMensaje("Liquidacion de Cobranza N∞ :" + num_liquidacion);
+            rpta.setMensaje("Liquidacion de Cobranza Nro :" + num_liquidacion);
             rpta.setData("" + num_liquidacion);
         } catch (ExceptionAdministrarPagos eap) {
             verlog.warn(eap.toString());
@@ -1438,7 +1438,7 @@ public class ControladorRecaudacion {
          exporter.exportReport ();
          -----
          ExporterXLS JRXlsExporter = new JRXlsExporter ();
-         exporterXLS.setParameter (JRXlsExporterParameter.JA SPER_PRINT, impresiÛn);
+         exporterXLS.setParameter (JRXlsExporterParameter.JA SPER_PRINT, impresion);
          exporterXLS.setParameter (JRXlsExporterParameter.OU TPUT_STREAM, outputByteArray);
          exporterXLS.setParameter (JRXlsExporterParameter.IS _ONE_PAGE_PER_SHEET, Boolean.FALSE);
          exporterXLS.setParameter (JRXlsExporterParameter.IS _AUTO_DETECT_CELL_TYPE, Boolean.TRUE);
@@ -1767,7 +1767,7 @@ public class ControladorRecaudacion {
 //                    String dni_recaudador = Util_Request.getString(request, "dni_recaudador");
 //                    delegateRecaudacion.verificaOrigenRecaudador(idProvincia, idDistrito, dni_recaudador);
                     rpta.setId(TO_Respuesta.EXITO);
-                    rpta.setMensaje("VALIDACI”N CORRECTA");
+                    rpta.setMensaje("VALIDACI√ìN CORRECTA");
                     break;
                 }
                 case 2: {
@@ -1917,7 +1917,7 @@ public class ControladorRecaudacion {
                     visualizarReporteWeb("xls", parametros, "Rep_Rec_pagosSuministrosEspecialesPeriodos", req, res, " PAGOS DE SUMINISTROS ESPECIALES POR PERIODO");
                     break;
                 case 21:
-                    visualizarReporteWeb(format, parametros, "Rep_Rec_CierreOficinas", req, res, " CIERRE DE OFICINAS DE RECAUDACI”N");
+                    visualizarReporteWeb(format, parametros, "Rep_Rec_CierreOficinas", req, res, " CIERRE DE OFICINAS DE RECAUDACI√ìN");
                     break;
                 case 22:
                     visualizarReporteWeb(format, parametros, "Rep_Rec_CobranzaRecaudadoresElectronicos", req, res, "COBRANZA DE RECAUDADORES ELECTRONICOS");
@@ -2682,7 +2682,7 @@ public class ControladorRecaudacion {
                 resp.put("isMax", lista.size() >= 100);
                 resp.put("lista", lista);
                 rpta.setId(TO_Respuesta.EXITO);
-                rpta.setMensaje("ENCONTRADO(S) " + lista.size() + " RECIBO(S) DE FACTURACI”N");
+                rpta.setMensaje("ENCONTRADO(S) " + lista.size() + " RECIBO(S) DE FACTURACI√ìN");
                 rpta.setData(resp.toString());
             } else {
                 rpta.setId(TO_Respuesta.FRACASO);
@@ -3028,7 +3028,7 @@ public class ControladorRecaudacion {
             if (toReciboPagado != null) {
                 rpta.setId(TO_Respuesta.EXITO);
                 rpta.setData(JSONSerializer.toJSON(toReciboPagado).toString());
-                rpta.setMensaje("SE PAGARON " + recibosPagar.size() + " RECIBOS DE FACTURACI”N CON …XITO. TICKET N∞ " + toReciboPagado.getIdCorrTicket());
+                rpta.setMensaje("SE PAGARON " + recibosPagar.size() + " RECIBOS DE FACTURACI√ìN CON √âXITO. TICKET Nro " + toReciboPagado.getIdCorrTicket());
             }
         } catch (ExceptionRecaudacion e) {
             rpta.setId(TO_Respuesta.FRACASO);
@@ -3086,7 +3086,7 @@ public class ControladorRecaudacion {
                         respuesta.setMensaje("RECAUDADOR " + dniRecaudador + " HA CERRADO CAJA. GENERANDO REPORTE, ESPERE POR FAVOR ...");
                     } else {
                         respuesta.setId(TO_Respuesta.FRACASO);
-                        respuesta.setMensaje("RECAUDADOR " + dniRecaudador + " NO HA CERRADO CAJA EL DÕA " + fecha.getFecha());
+                        respuesta.setMensaje("RECAUDADOR " + dniRecaudador + " NO HA CERRADO CAJA EL D√çA " + fecha.getFecha());
                     }
                     break;
                 case 3:
@@ -3098,7 +3098,7 @@ public class ControladorRecaudacion {
                         respuesta.setMensaje("OFICINA RECAUDACI&Oacute;N CERRADA. GENERANDO REPORTE, ESPERE POR FAVOR ...");
                     } else {
                         respuesta.setId(TO_Respuesta.FRACASO);
-                        respuesta.setMensaje("OFICINA RECAUDACI&Oacute;N NO HA CERRADO EL DÕA " + fecha.getFecha());
+                        respuesta.setMensaje("OFICINA RECAUDACI&Oacute;N NO HA CERRADO EL D√çA " + fecha.getFecha());
                     }
                     break;
                 case 4:
@@ -3288,7 +3288,7 @@ public class ControladorRecaudacion {
             if (toReciboPagado != null) {
                 rpta.setId(TO_Respuesta.EXITO);
                 rpta.setData(JSONSerializer.toJSON(toReciboPagado).toString());
-                rpta.setMensaje("PAGO DOBLE DE RECIBO " + pagoRecibo.getCodigoRecibo() + " REGISTRADO EXITOSAMENTE. SE GENER” NOTA DE COBRANZA " + toReciboPagado.getNumReciboPagado() + ". N∞ DE TICKET " + toReciboPagado.getIdCorrTicket() + ".");
+                rpta.setMensaje("PAGO DOBLE DE RECIBO " + pagoRecibo.getCodigoRecibo() + " REGISTRADO EXITOSAMENTE. SE GENER√Å NOTA DE COBRANZA " + toReciboPagado.getNumReciboPagado() + ". Nro DE TICKET " + toReciboPagado.getIdCorrTicket() + ".");
             } else {
                 rpta.setId(TO_Respuesta.FRACASO);
                 rpta.setMensaje("ERROR AL REGISTRAR PAGO DOBLE");
@@ -3399,7 +3399,7 @@ public class ControladorRecaudacion {
             toReciboPagado = delegateRecaudacion.realizarPagoAnticipo(pagoRecibo);
             rpta.setId(TO_Respuesta.EXITO);
             rpta.setData(JSONSerializer.toJSON(toReciboPagado).toString());
-            rpta.setMensaje("SE REALIZ&Oacute; PAGO ANTICIPO EXITOSAMENTE. SE GENER&Oacute; NOTA DE COBRANZA " + toReciboPagado.getNumReciboPagado() + ". N∞ DE TICKET " + toReciboPagado.getIdCorrTicket() + ".");
+            rpta.setMensaje("SE REALIZ&Oacute; PAGO ANTICIPO EXITOSAMENTE. SE GENER&Oacute; NOTA DE COBRANZA " + toReciboPagado.getNumReciboPagado() + ". Nro DE TICKET " + toReciboPagado.getIdCorrTicket() + ".");
         } catch (ExceptionAdministrarPagos e) {
             verlog.warn("EXCEPTION", e);
             rpta.setId(TO_Respuesta.FRACASO);
@@ -3456,7 +3456,7 @@ public class ControladorRecaudacion {
             toReciboPagado = delegateRecaudacion.realizarPagoACuenta(pagoRecibo);
             rpta.setId(TO_Respuesta.EXITO);
             rpta.setData(JSONSerializer.toJSON(toReciboPagado).toString());
-            rpta.setMensaje("SE REALIZ&Oacute; PAGO A CUENTA EXITOSAMENTE. SE GENER&Oacute; NOTA DE COBRANZA " + toReciboPagado.getNumReciboPagado() + ". N∞ DE TICKET " + toReciboPagado.getIdCorrTicket() + ".");
+            rpta.setMensaje("SE REALIZ&Oacute; PAGO A CUENTA EXITOSAMENTE. SE GENER&Oacute; NOTA DE COBRANZA " + toReciboPagado.getNumReciboPagado() + ". Nro DE TICKET " + toReciboPagado.getIdCorrTicket() + ".");
         } catch (ExceptionAdministrarPagos e) {
             verlog.warn("EXCEPTION", e);
             rpta.setId(TO_Respuesta.FRACASO);
@@ -4161,7 +4161,7 @@ public class ControladorRecaudacion {
                 respuesta.setMensaje("CAJERO HA CERRADO CAJA");
             } else {
                 respuesta.setId(TO_Respuesta.FRACASO);
-                respuesta.setMensaje("NO HA CERRADO CAJA EL DÕA " + fechaRecaudacion);
+                respuesta.setMensaje("NO HA CERRADO CAJA EL D√çA " + fechaRecaudacion);
             }
         } catch (ExceptionComercial ec) {
             respuesta.setId(TO_Respuesta.FRACASO);
@@ -4437,7 +4437,7 @@ public class ControladorRecaudacion {
                 rpta.setMensaje("SE ENCONTRARON " + listaSuministroSaldoFavor.size() + " SUMINISTRO(S) PARA APLICAR SALDO A FAVOR");
             } else {
                 rpta.setId(TO_Respuesta.FRACASO);
-                rpta.setMensaje("NO EXISTEN SUMINISTROS CON SALDO A FAVOR CON LOS PAR¡METROS INGRESADOS");
+                rpta.setMensaje("NO EXISTEN SUMINISTROS CON SALDO A FAVOR CON LOS PAR√ÅMETROS INGRESADOS");
             }
         } catch (ExceptionComercial e) {
             verlog.warn("EXCEPTION", e);
@@ -4476,7 +4476,7 @@ public class ControladorRecaudacion {
                 respuesta.setData(JSONSerializer.toJSON(jsono).toString());
             } else {
                 respuesta.setId(TO_Respuesta.FRACASO);
-                respuesta.setMensaje("NO SE ENCONTR&Oacute; RECIBO DE PERÕODO " + Parametro.getMes(mes).getDescripcion() + " " + anio + " DE SUMINISTRO " + suministro);
+                respuesta.setMensaje("NO SE ENCONTR&Oacute; RECIBO DE PER√çODO " + Parametro.getMes(mes).getDescripcion() + " " + anio + " DE SUMINISTRO " + suministro);
             }
         } catch (Exception e) {
             respuesta.setId(TO_Respuesta.ERROR_EXCEPCION);
@@ -4558,7 +4558,7 @@ public class ControladorRecaudacion {
             if (toReciboPagado != null) {
                 rpta.setId(TO_Respuesta.EXITO);
                 rpta.setData(JSONSerializer.toJSON(toReciboPagado).toString());
-                rpta.setMensaje("SE PAG&Oacute; " + listComprobantes.size() + " COMPROBANTE(S) DE FACTURACI&Oacute;N ELECTR&Oacute;NICA. TICKET N∞ " + toReciboPagado.getIdCorrTicket());
+                rpta.setMensaje("SE PAG&Oacute; " + listComprobantes.size() + " COMPROBANTE(S) DE FACTURACI&Oacute;N ELECTR&Oacute;NICA. TICKET Nro " + toReciboPagado.getIdCorrTicket());
             }
         } catch (ExceptionRecaudacion e) {
             rpta.setId(TO_Respuesta.FRACASO);
@@ -4652,7 +4652,7 @@ public class ControladorRecaudacion {
             tbSuministroAutorizacionPagoEspecial.setObservacion(observacion);
             delegateRecaudacion.autorizarPagoEspecialRecibos(tbSuministroAutorizacionPagoEspecial);
             respuesta.setId(TO_Respuesta.EXITO);
-            respuesta.setMensaje("SE AUTORIZ” PAGO ESPECIAL A SUMINISTRO N∞ " + numInscripcion);
+            respuesta.setMensaje("SE AUTORIZ√Å PAGO ESPECIAL A SUMINISTRO Nro " + numInscripcion);
         } catch (ExceptionComercial ec) {
             respuesta.setId(TO_Respuesta.FRACASO);
             respuesta.setMensaje(ec.toString());
@@ -4673,7 +4673,7 @@ public class ControladorRecaudacion {
         try {
             delegateRecaudacion.verificarAccesoUsuarioHost();
             respuesta.setId(TO_Respuesta.EXITO);
-            respuesta.setMensaje("HOST PERMITIO PARA USO DE LA OPCI”N.");
+            respuesta.setMensaje("HOST PERMITIO PARA USO DE LA OPCI√ìN.");
         } catch (ExceptionComercial ec) {
             respuesta.setId(TO_Respuesta.FRACASO);
             respuesta.setMensaje(ec.toString());
@@ -4722,12 +4722,12 @@ public class ControladorRecaudacion {
             String idRecaudadorElectronico = null;
             Parametro miParametroTipoRecaudadorElectronico = Parametro.getTipoRecaudadorElectronico(idTipoRecaudadorElectronico);
             if (miParametroTipoRecaudadorElectronico == null) {
-                throw new ExceptionComercial("TIPO DE RECAUDADOR ELECTR”NICO NO ENCONTRADO");
+                throw new ExceptionComercial("TIPO DE RECAUDADOR ELECTR√ìNICO NO ENCONTRADO");
             }
             idRecaudadorElectronico = this.delegateRecaudacion.buscarIdRecaudadorElectronico(idTipoRecaudadorElectronico);
             boolean cajeroElectronicoCerrado = delegateRecaudacion.isCajeroCerrado(idRecaudadorElectronico);
             if (cajeroElectronicoCerrado) {
-                throw new ExceptionComercial("CAJA ELECTR”NICA CERRADA.");
+                throw new ExceptionComercial("CAJA ELECTR√ìNICA CERRADA.");
             }
             TO_InfoSuministroParaPagoElectronico tO_InfoSuministroParaPago = delegateRecaudacion.obtenerTO_InfoSuministroParaPagoElectronico(numSuministro);
             respuesta.setData(JSONSerializer.toJSON(tO_InfoSuministroParaPago).toString());
@@ -4772,7 +4772,7 @@ public class ControladorRecaudacion {
             Long fechaFinalizacionSesionLong = Util_Request.getLong(request, "fechaFinalizacionSesionLong");
             Date fechaFinalizacionSesion = new Date(fechaFinalizacionSesionLong);
             delegateRecaudacion.actualizarFechaFinalizacionSesion(tokenParaPago, fechaFinalizacionSesion);
-            respuesta.setMensaje("SE ACTUALIZ” CORRECTAMENTE LA FECHA DE FINALIZACI”N DE SESI”N DE PAGO");
+            respuesta.setMensaje("SE ACTUALIZ√ì CORRECTAMENTE LA FECHA DE FINALIZACI√ìN DE SESI√ìN DE PAGO");
             respuesta.setId(TO_Respuesta.EXITO);
         } catch (ExceptionComercial ec) {
             respuesta.setId(TO_Respuesta.FRACASO);
@@ -4795,16 +4795,16 @@ public class ControladorRecaudacion {
             String idRecaudadorElectronico = null;
             Parametro miParametroTipoRecaudadorElectronico = Parametro.getTipoRecaudadorElectronico(idTipoRecaudadorElectronico);
             if (miParametroTipoRecaudadorElectronico == null) {
-                throw new ExceptionComercial("TIPO DE RECAUDADOR ELECTR”NICO NO ENCONTRADO");
+                throw new ExceptionComercial("TIPO DE RECAUDADOR ELECTR√ìNICO NO ENCONTRADO");
             }
             idRecaudadorElectronico = this.delegateRecaudacion.buscarIdRecaudadorElectronico(idTipoRecaudadorElectronico);
             boolean cajeroElectronicoCerrado = delegateRecaudacion.isCajeroCerrado(idRecaudadorElectronico);
             if (cajeroElectronicoCerrado) {
-                throw new ExceptionComercial("CAJA ELECTR”NICA CERRADA.");
+                throw new ExceptionComercial("CAJA ELECTR√ìNICA CERRADA.");
             }
             delegateRecaudacion.registroPagoElectronico(tokenParaPago, idRecaudadorElectronico, tipoPagoElectronicoRecibo);
             respuesta.setId(TO_Respuesta.EXITO);
-            respuesta.setMensaje("SE REGISTR” PAGO ELECTR”NICO SATISFACTORIAMENTE");
+            respuesta.setMensaje("SE REGISTR√ì PAGO ELECTR√ìNICO SATISFACTORIAMENTE");
         } catch (ExceptionComercial ec) {
             respuesta.setId(TO_Respuesta.FRACASO);
             respuesta.setMensaje(ec.toString());
@@ -4829,8 +4829,8 @@ public class ControladorRecaudacion {
             }
             boolean cajeroElectronicoCerrado = delegateRecaudacion.isCajeroCerrado(recaudador.getDni());
             if (cajeroElectronicoCerrado) {
-                respuesta.setParametroError(ParametroErrores.idError_CAJA_RECAUDACI”N_CERRADA);
-                throw new ExceptionComercial("CAJA ELECTR”NICA CERRADA.");
+                respuesta.setParametroError(ParametroErrores.idError_CAJA_RECAUDACI√ìN_CERRADA);
+                throw new ExceptionComercial("CAJA ELECTR√ìNICA CERRADA.");
             }
             TO_InfoSuministroParaPagoElectronico tO_InfoSuministroParaPago;
             if (dniRecaudadorElectronico.equals(Parametro.codRecaudadorVISANET.getVal())) {
@@ -4871,8 +4871,8 @@ public class ControladorRecaudacion {
             }
             boolean cajeroElectronicoCerrado = delegateRecaudacion.isCajeroCerrado(recaudador.getDni());
             if (cajeroElectronicoCerrado) {
-                respuesta.setParametroError(ParametroErrores.idError_CAJA_RECAUDACI”N_CERRADA);
-                throw new ExceptionComercial("CAJA ELECTR”NICA CERRADA.");
+                respuesta.setParametroError(ParametroErrores.idError_CAJA_RECAUDACI√ìN_CERRADA);
+                throw new ExceptionComercial("CAJA ELECTR√ìNICA CERRADA.");
             }
             if (idTransaccion != null && !idTransaccion.isEmpty()) {
                 delegateRecaudacion.registrarTbTransaccionPagoExterna(idTransaccion, dniRecaudadorElectronico, numSuministro, montoDeuda);
@@ -4884,7 +4884,7 @@ public class ControladorRecaudacion {
             }
             respuesta.setId(TO_Respuesta.EXITO);
             respuesta.setData(idCorrTicket.toString());
-            respuesta.setMensaje("SE REGISTR” PAGO ELECTR”NICO SATISFACTORIAMENTE");
+            respuesta.setMensaje("SE REGISTR√ì PAGO ELECTR√ìNICO SATISFACTORIAMENTE");
         } catch (ExceptionComercial ec) {
             respuesta.setId(TO_Respuesta.FRACASO);
             respuesta.setMensaje(ec.toString());
@@ -4914,7 +4914,7 @@ public class ControladorRecaudacion {
             } else {
                 TbUsuario tbUsuario = this.servicioUsuario.getUsuario(idUsuarioAnulacion);
                 if (tbUsuario == null) {
-                    throw new ExceptionComercial("USUARIO N∞ " + idUsuarioAnulacion + " NO ENCONTRADO");
+                    throw new ExceptionComercial("USUARIO Nro " + idUsuarioAnulacion + " NO ENCONTRADO");
                 }
                 idUsuarioAnulacion = tbUsuario.getIdUsuario();
                 nombreUsuarioAnulacion = tbUsuario.getNombreCalculado();
@@ -4929,7 +4929,7 @@ public class ControladorRecaudacion {
             }
             List<TableBeanBinding_Relacion_Comprobantes_Anulacion_Recaudacion> listaComprobantesAnulados = this.delegateRecaudacion.anularPagoTicketRecaudacion(nroTicket, idUsuarioAnulacion, motivoAnulacion, tbRecaudacionDiariaAnulacionAutorizada);
             respuesta.setId(TO_Respuesta.EXITO);
-            respuesta.setMensaje("SE ANUL” PAGO SATISFACTORIAMENTE");
+            respuesta.setMensaje("SE ANUL√ì PAGO SATISFACTORIAMENTE");
             respuesta.setData(JSONSerializer.toJSON(listaComprobantesAnulados).toString());
         } catch (ExceptionComercial ec) {
             respuesta.setId(TO_Respuesta.FRACASO);
@@ -4958,7 +4958,7 @@ public class ControladorRecaudacion {
             } else {
                 TbUsuario tbUsuario = this.servicioUsuario.getUsuario(dniUsuarioGeneraAutorizacion);
                 if (tbUsuario == null) {
-                    throw new ExceptionComercial("USUARIO N∞ " + dniUsuarioGeneraAutorizacion + " NO ENCONTRADO");
+                    throw new ExceptionComercial("USUARIO Nro " + dniUsuarioGeneraAutorizacion + " NO ENCONTRADO");
                 }
                 dniUsuarioGeneraAutorizacion = tbUsuario.getIdUsuario();
                 nombreUsuarioAutorizacion = tbUsuario.getNombreCalculado();
@@ -4971,7 +4971,7 @@ public class ControladorRecaudacion {
             tbRecaudacionDiariaAnulacionAutorizada.setObservacionAutorizacion(observacion);
             this.delegateRecaudacion.autorizarAnulacionPagoTicketRecaudacion(tbRecaudacionDiariaAnulacionAutorizada);
             respuesta.setId(TO_Respuesta.EXITO);
-            respuesta.setMensaje("SE AUTORIZ” LA ANULACI”N DE TICKET DE PAGO N∞ " + idCorrTicket);
+            respuesta.setMensaje("SE AUTORIZ√Å LA ANULACI√ìN DE TICKET DE PAGO Nro " + idCorrTicket);
         } catch (ExceptionComercial ec) {
             respuesta.setId(TO_Respuesta.FRACASO);
             respuesta.setMensaje(ec.toString());
@@ -5002,7 +5002,7 @@ public class ControladorRecaudacion {
 
             if (tbRecaudacionDiariaAnulacionAutorizada != null && new Fecha(tbRecaudacionDiariaAnulacionAutorizada.getFechaAutorizacion(), Fecha.DATE_FORMAT_DEFAULT).getFecha().equals(new Fecha(Calendar.getInstance().getTime(), Fecha.DATE_FORMAT_DEFAULT).getFecha()) && !tbRecaudacionDiariaAnulacionAutorizada.getFlagAutorizacionUsada()) {
                 respuesta.setId(TO_Respuesta.FRACASO);
-                respuesta.setMensaje("EL TICKET DE PAGO N∞" + idCorrTicket + ", YA TIENE AUTORIZACI”N DE ANULACI”N");
+                respuesta.setMensaje("EL TICKET DE PAGO Nro" + idCorrTicket + ", YA TIENE AUTORIZACI√ìN DE ANULACI√ìN");
                 respuesta.setData("");
             } else {
                 respuesta.setId(TO_Respuesta.EXITO);
@@ -5031,11 +5031,11 @@ public class ControladorRecaudacion {
             TbRecaudacionDiariaAnulacionAutorizada tbRecaudacionDiariaAnulacionAutorizada = this.delegateRecaudacion.buscarTbRecaudacionDiariaAnulacionAutorizadaByTicket(idCorrTicket);
             if (tbRecaudacionDiariaAnulacionAutorizada == null) {
                 respuesta.setId(TO_Respuesta.FRACASO);
-                respuesta.setMensaje("NO SE ENCONTR” AUTORIZACI”N DE ANULACI”N PENDIENTE PARA TICKET DE PAGO " + idCorrTicket);
+                respuesta.setMensaje("NO SE ENCONTR√ì AUTORIZACI√ìN DE ANULACI√ìN PENDIENTE PARA TICKET DE PAGO " + idCorrTicket);
                 respuesta.setData("");
             } else if (tbRecaudacionDiariaAnulacionAutorizada.getFlagAutorizacionUsada() == true) {
                 respuesta.setId(TO_Respuesta.FRACASO);
-                respuesta.setMensaje("TICKET DE PAGO N∞ " + tbRecaudacionDiariaAnulacionAutorizada.getIdCorrTicket() + " HA SIDO ANULADO POR USUARIO " + tbRecaudacionDiariaAnulacionAutorizada.getIdUsuarioAnulacion() + " - " + tbRecaudacionDiariaAnulacionAutorizada.getNombreUsuarioAnulacion());
+                respuesta.setMensaje("TICKET DE PAGO Nro " + tbRecaudacionDiariaAnulacionAutorizada.getIdCorrTicket() + " HA SIDO ANULADO POR USUARIO " + tbRecaudacionDiariaAnulacionAutorizada.getIdUsuarioAnulacion() + " - " + tbRecaudacionDiariaAnulacionAutorizada.getNombreUsuarioAnulacion());
                 respuesta.setData("");
             } else {
                 DatosTicketPago ticket = delegateRecaudacion.buscarTicketPagoParaAnulacion(idCorrTicket);
@@ -5071,7 +5071,7 @@ public class ControladorRecaudacion {
                 List<TO_Voucher> lTOVouchers = getVouchersDeposito(listVouchers);
                 delegateRecaudacion.registrarVouchersDepositoCorregir(idCorrTicket, codigoCheque, lTOVouchers);
                 rpta.setId(TO_Respuesta.EXITO);
-                rpta.setMensaje("SE REGISTR” VOUCHER DE DEP&Oacute;SITOS EXITOSAMENTE PARA EL TICKET " + idCorrTicket);
+                rpta.setMensaje("SE REGISTR√ì VOUCHER DE DEP&Oacute;SITOS EXITOSAMENTE PARA EL TICKET " + idCorrTicket);
             } else {
                 rpta.setId(TO_Respuesta.FRACASO);
                 rpta.setMensaje("NO SE HA RECONOCIDO LOS DATOS DE VOUCHER A REGISTRAR");
@@ -5095,7 +5095,7 @@ public class ControladorRecaudacion {
             Long fechaFinalizacionSesionLong = Util_Request.getLong(request, "fechaFinalizacionSesionLong");
             Date fechaFinalizacionSesion = new Date(fechaFinalizacionSesionLong);
             delegateRecaudacion.actualizarFechaFinalizacionSesionNeoVISA(tokenParaPago, tokenSeguridadVISA, tokenSessionVISA, fechaFinalizacionSesion);
-            respuesta.setMensaje("SE ACTUALIZ” CORRECTAMENTE LA FECHA DE FINALIZACI”N DE SESI”N DE PAGO");
+            respuesta.setMensaje("SE ACTUALIZ√ì CORRECTAMENTE LA FECHA DE FINALIZACI√ìN DE SESI√ìN DE PAGO");
             respuesta.setId(TO_Respuesta.EXITO);
         } catch (ExceptionComercial ec) {
             respuesta.setId(TO_Respuesta.FRACASO);
@@ -5150,7 +5150,7 @@ public class ControladorRecaudacion {
                 TbUsuario tbUsuario = this.servicioUsuario.getUsuario(idUsuarioAnulacion);
                 if (tbUsuario == null) {
                     respuesta.setParametroError(ParametroErrores.idError_USUARIO_SISTEMA_NO_ENCONTRADO);
-                    throw new ExceptionComercial("USUARIO N∞ " + idUsuarioAnulacion + " NO ENCONTRADO");
+                    throw new ExceptionComercial("USUARIO Nro " + idUsuarioAnulacion + " NO ENCONTRADO");
                 }
                 idUsuarioAnulacion = tbUsuario.getIdUsuario();
                 nombreUsuarioAnulacion = tbUsuario.getNombreCalculado();
@@ -5168,7 +5168,7 @@ public class ControladorRecaudacion {
                 }
                 List<TableBeanBinding_Relacion_Comprobantes_Anulacion_Recaudacion> listaComprobantesAnulados = this.delegateRecaudacion.anularPagoTicketRecaudacionNoTRACE(nroTicket, idUsuarioAnulacion, motivoAnulacion, tbRecaudacionDiariaAnulacionAutorizada, tbTransaccionPagoExterna);
                 respuesta.setId(TO_Respuesta.EXITO);
-                respuesta.setMensaje("SE ANUL” PAGO SATISFACTORIAMENTE");
+                respuesta.setMensaje("SE ANUL√ì PAGO SATISFACTORIAMENTE");
                 respuesta.setData(JSONSerializer.toJSON(listaComprobantesAnulados).toString());
             }
         } catch (ExceptionComercial ec) {
@@ -5219,12 +5219,12 @@ public class ControladorRecaudacion {
             String idRecaudadorElectronico = null;
             Parametro miParametroTipoRecaudadorElectronico = Parametro.getTipoRecaudadorElectronico(idTipoRecaudadorElectronico);
             if (miParametroTipoRecaudadorElectronico == null) {
-                throw new ExceptionComercial("TIPO DE RECAUDADOR ELECTR”NICO NO ENCONTRADO");
+                throw new ExceptionComercial("TIPO DE RECAUDADOR ELECTR√ìNICO NO ENCONTRADO");
             }
             idRecaudadorElectronico = this.delegateRecaudacion.buscarIdRecaudadorElectronico(idTipoRecaudadorElectronico);
             boolean cajeroElectronicoCerrado = delegateRecaudacion.isCajeroCerrado(idRecaudadorElectronico);
             if (cajeroElectronicoCerrado) {
-                throw new ExceptionComercial("CAJA ELECTR”NICA CERRADA.");
+                throw new ExceptionComercial("CAJA ELECTR√ìNICA CERRADA.");
             }
             TO_InfoSuministroParaPagoElectronico tO_InfoSuministroParaPago = delegateRecaudacion.obtenerInformacionSuministroParaPagoElectronico_Especial(numSuministro);
             respuesta.setData(JSONSerializer.toJSON(tO_InfoSuministroParaPago).toString());
@@ -5275,7 +5275,7 @@ public class ControladorRecaudacion {
                 throw new ExceptionComercial("MONTO TOTAL A PAGAR: " + montoTotalAPagar + ", ES DIFERENTE A LA SUMATORIA DE LOS MONTOS DE LOS RECIBOS A PAGAR: " + sumatoriaMontoTotalRecibos);
             }
             delegateRecaudacion.actualizarFechaFinalizacionSesion_PagoEspecial(tokenParaPago, fechaFinalizacionSesion, listaSesionPagoVisaDetalleRecibos, montoTotalAPagar);
-            respuesta.setMensaje("SE ACTUALIZ” CORRECTAMENTE LA FECHA DE FINALIZACI”N DE SESI”N DE PAGO");
+            respuesta.setMensaje("SE ACTUALIZ√ì CORRECTAMENTE LA FECHA DE FINALIZACI√ìN DE SESI√ìN DE PAGO");
             respuesta.setId(TO_Respuesta.EXITO);
         } catch (ExceptionComercial ec) {
             respuesta.setId(TO_Respuesta.FRACASO);
@@ -5298,16 +5298,16 @@ public class ControladorRecaudacion {
             String idRecaudadorElectronico = null;
             Parametro miParametroTipoRecaudadorElectronico = Parametro.getTipoRecaudadorElectronico(idTipoRecaudadorElectronico);
             if (miParametroTipoRecaudadorElectronico == null) {
-                throw new ExceptionComercial("TIPO DE RECAUDADOR ELECTR”NICO NO ENCONTRADO");
+                throw new ExceptionComercial("TIPO DE RECAUDADOR ELECTR√ìNICO NO ENCONTRADO");
             }
             idRecaudadorElectronico = this.delegateRecaudacion.buscarIdRecaudadorElectronico(idTipoRecaudadorElectronico);
             boolean cajeroElectronicoCerrado = delegateRecaudacion.isCajeroCerrado(idRecaudadorElectronico);
             if (cajeroElectronicoCerrado) {
-                throw new ExceptionComercial("CAJA ELECTR”NICA CERRADA.");
+                throw new ExceptionComercial("CAJA ELECTR√ìNICA CERRADA.");
             }
             delegateRecaudacion.registroPagoElectronico_Especial(tokenParaPago, idRecaudadorElectronico, tipoPagoElectronicoRecibo);
             respuesta.setId(TO_Respuesta.EXITO);
-            respuesta.setMensaje("SE REGISTR” PAGO ELECTR”NICO SATISFACTORIAMENTE");
+            respuesta.setMensaje("SE REGISTR√ì PAGO ELECTR√ìNICO SATISFACTORIAMENTE");
         } catch (ExceptionComercial ec) {
             respuesta.setId(TO_Respuesta.FRACASO);
             respuesta.setMensaje(ec.toString());
@@ -5328,13 +5328,13 @@ public class ControladorRecaudacion {
             String idRecaudadorElectronico = null;
             Parametro miParametroTipoRecaudadorElectronico = Parametro.getTipoRecaudadorElectronico(idTipoRecaudadorElectronico);
             if (miParametroTipoRecaudadorElectronico == null) {
-                throw new ExceptionComercial("TIPO DE RECAUDADOR ELECTR”NICO NO ENCONTRADO");
+                throw new ExceptionComercial("TIPO DE RECAUDADOR ELECTR√ìNICO NO ENCONTRADO");
             }
 
             idRecaudadorElectronico = this.delegateRecaudacion.buscarIdRecaudadorElectronico(idTipoRecaudadorElectronico);
             boolean cajeroElectronicoCerrado = delegateRecaudacion.isCajeroCerrado(idRecaudadorElectronico);
             if (cajeroElectronicoCerrado) {
-                throw new ExceptionComercial("CAJA ELECTR”NICA CERRADA.");
+                throw new ExceptionComercial("CAJA ELECTR√ìNICA CERRADA.");
             }
             String[] arregloCodigoRecibo = Funciones.getCodigoComprobantePagarPorWEB(Util_Request.getString(request, "numComprobante"));
             String serieRecibo = arregloCodigoRecibo[0];
@@ -5364,16 +5364,16 @@ public class ControladorRecaudacion {
             String idRecaudadorElectronico = null;
             Parametro miParametroTipoRecaudadorElectronico = Parametro.getTipoRecaudadorElectronico(idTipoRecaudadorElectronico);
             if (miParametroTipoRecaudadorElectronico == null) {
-                throw new ExceptionComercial("TIPO DE RECAUDADOR ELECTR”NICO NO ENCONTRADO");
+                throw new ExceptionComercial("TIPO DE RECAUDADOR ELECTR√ìNICO NO ENCONTRADO");
             }
             idRecaudadorElectronico = this.delegateRecaudacion.buscarIdRecaudadorElectronico(idTipoRecaudadorElectronico);
             boolean cajeroElectronicoCerrado = delegateRecaudacion.isCajeroCerrado(idRecaudadorElectronico);
             if (cajeroElectronicoCerrado) {
-                throw new ExceptionComercial("CAJA ELECTR”NICA CERRADA.");
+                throw new ExceptionComercial("CAJA ELECTR√ìNICA CERRADA.");
             }
             delegateRecaudacion.registrarPagoOtrosComprobantes_WS(tokenParaPago, idRecaudadorElectronico, tipoPagoElectronicoRecibo);
             respuesta.setId(TO_Respuesta.EXITO);
-            respuesta.setMensaje("SE REGISTR” PAGO ELECTR”NICO SATISFACTORIAMENTE");
+            respuesta.setMensaje("SE REGISTR√ì PAGO ELECTR√ìNICO SATISFACTORIAMENTE");
         } catch (ExceptionComercial ec) {
             respuesta.setId(TO_Respuesta.FRACASO);
             respuesta.setMensaje(ec.toString());
@@ -5395,11 +5395,11 @@ public class ControladorRecaudacion {
             DatosAfiliacionDebitoAutomatico afiliacion = delegateRecaudacion.buscarDatosAfiliacionDebitoAutomatico(numInscripcion);
             if (afiliacion != null) {
                 respuesta.setId(TO_Respuesta.EXITO);
-                respuesta.setMensaje("SE ENCONTR&Oacute; AFILIACI”N DE SUMINISTRO N∫ " + numInscripcion + ".");
+                respuesta.setMensaje("SE ENCONTR&Oacute; AFILIACI√ìN DE SUMINISTRO Nro " + numInscripcion + ".");
                 respuesta.setData(JSONSerializer.toJSON(afiliacion).toString());
             } else {
                 respuesta.setId(TO_Respuesta.FRACASO);
-                respuesta.setMensaje("NO SE ENCONTR&Oacute; AFILIACI”N ACTIVA DE SUMINISTRO N∫ " + numInscripcion + ".");
+                respuesta.setMensaje("NO SE ENCONTR&Oacute; AFILIACI√ìN ACTIVA DE SUMINISTRO Nro " + numInscripcion + ".");
                 respuesta.setData("");
             }
         } catch (ExceptionComercial ec) {
@@ -5437,17 +5437,17 @@ public class ControladorRecaudacion {
                 afiliado.setIdUsuarioBaja(servicioUsuario.getDniUsuario());
                 afiliado.setFechaBaja(hoy.getDate());
                 afiliado.setDescripcionDesafiliacion(descripcionDesafiliacion);
-                descripcion = "SE DESAFILI” CORRECTAMENTE A D…BITO AUTOM¡TICO. " + descripcionDesafiliacion;
+                descripcion = "SE DESAFILI√ì CORRECTAMENTE A D√âBITO AUTOM√ÅTICO. " + descripcionDesafiliacion;
                 idTipoAsuntoEmail = Parametro.idTipoAsuntoEmailNiubiz_DESAFILIACION_DEBITO_AUTOMATICO.getVal();
             } else {
                 String datosActualizados = "";
                 if (diaPago != null) {
                     afiliado.setDiaPago(diaPago);
-                    datosActualizados = datosActualizados + "DÕA DE D…BITO " + diaPago + " DE CADA MES. ";
+                    datosActualizados = datosActualizados + "D√çA DE D√âBITO " + diaPago + " DE CADA MES. ";
                 }
                 if (montoMaximo != null) {
                     afiliado.setMontoMaximo(montoMaximo);
-                    datosActualizados = datosActualizados + "MONTO M¡XIMO S/ " + montoMaximo + " SOLES. ";
+                    datosActualizados = datosActualizados + "MONTO M√ÅXIMO S/ " + montoMaximo + " SOLES. ";
                 }
                 if (celular != null) {
                     afiliado.setCelularTarjetahabiente(celular);
@@ -5455,15 +5455,15 @@ public class ControladorRecaudacion {
                 }
                 if (correo != null) {
                     afiliado.setCorreoTarjetahabiente(correo);
-                    datosActualizados = datosActualizados + "CORREO ELECTR”NICO " + correo + ". ";
+                    datosActualizados = datosActualizados + "CORREO ELECTR√ìNICO " + correo + ". ";
                 }
-                descripcion = "SE ACTUALIZ” CORRECTAMENTE LOS SIGUIENTES DATOS: " + datosActualizados;
+                descripcion = "SE ACTUALIZ√ì CORRECTAMENTE LOS SIGUIENTES DATOS: " + datosActualizados;
                 idTipoAsuntoEmail = Parametro.idTipoAsuntoEmailNiubiz_ACTUALIZACION_AFILIACION_DEBITO_AUTOMATICO.getVal();
             }
             TbAfiliadoPagoProgramadoVisanet afiliadoActualizado = delegateRecaudacion.actualizarAfiliadoPagoProgramadoVisanet(afiliado, idTipoAsuntoEmail, descripcion);
 
             respuesta.setId(TO_Respuesta.EXITO);
-            respuesta.setMensaje("SE MODIFIC” LA AFILIACI”N A D…BITO AUTOM¡TICO SATISFACTORIAMENTE");
+            respuesta.setMensaje("SE MODIFIC√ì LA AFILIACI√ìN A D√âBITO AUTOM√ÅTICO SATISFACTORIAMENTE");
             respuesta.setData("");
         } catch (ExceptionComercial ec) {
             respuesta.setId(TO_Respuesta.FRACASO);
@@ -5486,11 +5486,11 @@ public class ControladorRecaudacion {
             DatosPedidoPagoWeb pedido = delegateRecaudacion.buscarDatosPedidoPagoWeb(numPedido);
             if (pedido != null) {
                 respuesta.setId(TO_Respuesta.EXITO);
-                respuesta.setMensaje("SE ENCONTR&Oacute; PEDIDO N∫ " + numPedido + ".");
+                respuesta.setMensaje("SE ENCONTR&Oacute; PEDIDO Nro " + numPedido + ".");
                 respuesta.setData(JSONSerializer.toJSON(pedido).toString());
             } else {
                 respuesta.setId(TO_Respuesta.FRACASO);
-                respuesta.setMensaje("NO SE ENCONTR&Oacute; PEDIDO N∫ " + numPedido + ".");
+                respuesta.setMensaje("NO SE ENCONTR&Oacute; PEDIDO Nro " + numPedido + ".");
                 respuesta.setData("");
             }
         } catch (ExceptionComercial ec) {
@@ -5560,11 +5560,11 @@ public class ControladorRecaudacion {
             DatosPedidoPagoQR pedido = delegateRecaudacion.buscarDatosPedidoPagoQR(numPedido);
             if (pedido != null) {
                 respuesta.setId(TO_Respuesta.EXITO);
-                respuesta.setMensaje("SE ENCONTR&Oacute; PEDIDO N∫ " + numPedido + ".");
+                respuesta.setMensaje("SE ENCONTR&Oacute; PEDIDO Nro " + numPedido + ".");
                 respuesta.setData(JSONSerializer.toJSON(pedido).toString());
             } else {
                 respuesta.setId(TO_Respuesta.FRACASO);
-                respuesta.setMensaje("NO SE ENCONTR&Oacute; PEDIDO N∫ " + numPedido + ".");
+                respuesta.setMensaje("NO SE ENCONTR&Oacute; PEDIDO Nro " + numPedido + ".");
                 respuesta.setData("");
             }
         } catch (ExceptionComercial ec) {
@@ -5621,7 +5621,7 @@ public class ControladorRecaudacion {
                 arrayIdsRecibosFacturacion.add(idCorrRecibo);
                 if (idCorrRecibo == Parametro.idCorrRecFac_GENERICO.getLong()) {
                     if (cantidadComprobantesAPagar > 1) {
-                        throw new ExceptionComercial("CANTIDAD DE COMPROBANTES A PAGAR NO PUEDE SER MAYOR A UNO CUANDO ES PAGO GEN…RICO.");
+                        throw new ExceptionComercial("CANTIDAD DE COMPROBANTES A PAGAR NO PUEDE SER MAYOR A UNO CUANDO ES PAGO GEN√âRICO.");
                     }
                     isPagoGenerico = Boolean.TRUE;
                 }
@@ -5634,13 +5634,13 @@ public class ControladorRecaudacion {
             if(idCanal != null && !idCanal.isEmpty()) {
                 TbRecaudadorCanalPago tbRecaudadorCanalPago = this.delegateRecaudacion.buscarTbRecaudadorCanalPago(dniRecaudadorElectronico, idCanal);
                 if(tbRecaudadorCanalPago == null) {
-                    throw new ExceptionComercial("CANAL DE PAGO DEL RECAUDADOR ELECTR”NICO NO ENCONTRADO.");
+                    throw new ExceptionComercial("CANAL DE PAGO DEL RECAUDADOR ELECTR√ìNICO NO ENCONTRADO.");
                 }
             }
             boolean cajeroElectronicoCerrado = delegateRecaudacion.isCajeroCerrado(recaudador.getDni());
             if (cajeroElectronicoCerrado) {
-                respuesta.setParametroError(ParametroErrores.idError_CAJA_RECAUDACI”N_CERRADA);
-                throw new ExceptionComercial("CAJA ELECTR”NICA CERRADA.");
+                respuesta.setParametroError(ParametroErrores.idError_CAJA_RECAUDACI√ìN_CERRADA);
+                throw new ExceptionComercial("CAJA ELECTR√ìNICA CERRADA.");
             }
             if (idTransaccion != null && !idTransaccion.isEmpty()) {
                 delegateRecaudacion.registrarTbTransaccionPagoExterna(idTransaccion, dniRecaudadorElectronico, numSuministro, montoDeudaAPagar);
@@ -5660,7 +5660,7 @@ public class ControladorRecaudacion {
             }
             respuesta.setId(TO_Respuesta.EXITO);
             respuesta.setData(idCorrTicket.toString());
-            respuesta.setMensaje("SE REGISTR” PAGO ELECTR”NICO SATISFACTORIAMENTE");
+            respuesta.setMensaje("SE REGISTR√ì PAGO ELECTR√ìNICO SATISFACTORIAMENTE");
         } catch (ExceptionComercial ec) {
             respuesta.setId(TO_Respuesta.FRACASO);
             respuesta.setMensaje(ec.toString());
@@ -5753,11 +5753,11 @@ public class ControladorRecaudacion {
             TableBeanBinding_App_Gotita_Cliente tableBeanBinding_App_Gotita_Cliente = delegateRecaudacion.obtenerCliente(nroinscripcion);
             if (tableBeanBinding_App_Gotita_Cliente == null) {
                 respuesta.setId(TO_Respuesta.FRACASO);
-                respuesta.setMensaje("NO SE ENCONTR” DATOS DE SUMINISTRO");
+                respuesta.setMensaje("NO SE ENCONTR√ì DATOS DE SUMINISTRO");
             } else {
                 respuesta.setId(TO_Respuesta.EXITO);
                 respuesta.setData(JSONSerializer.toJSON(tableBeanBinding_App_Gotita_Cliente).toString());
-                respuesta.setMensaje("SE ENCONTR” DATOS DE SUMINISTRO");
+                respuesta.setMensaje("SE ENCONTR√ì DATOS DE SUMINISTRO");
             }
         } catch (Exception e) {
             respuesta.setId(TO_Respuesta.ERROR_EXCEPCION);
@@ -5778,11 +5778,11 @@ public class ControladorRecaudacion {
             List<TableBeanBinding_App_Gotita_Recibos> listaRecibos = delegateRecaudacion.obtenerRecibos(nroinscripcion);
             if (listaRecibos == null || listaRecibos.isEmpty()) {
                 respuesta.setId(TO_Respuesta.FRACASO);
-                respuesta.setMensaje("NO SE ENCONTR” DATOS DE SUMINISTRO");
+                respuesta.setMensaje("NO SE ENCONTR√ì DATOS DE SUMINISTRO");
             } else {
                 respuesta.setId(TO_Respuesta.EXITO);
                 respuesta.setData(JSONSerializer.toJSON(listaRecibos).toString());
-                respuesta.setMensaje("SE ENCONTR” DATOS DE SUMINISTRO");
+                respuesta.setMensaje("SE ENCONTR√ì DATOS DE SUMINISTRO");
             }
         } catch (Exception e) {
             respuesta.setId(TO_Respuesta.ERROR_EXCEPCION);
@@ -5854,7 +5854,7 @@ public class ControladorRecaudacion {
             System.out.println(idCorrTicket+".............."+dniRecaudador);
             delegateRecaudacion.cambiarTicketPagoCambioRecaudador(idCorrTicket,dniRecaudador);
             rpta.setId(TO_Respuesta.EXITO);
-            rpta.setMensaje("SE ACTUALIZ” EL RECAUDADOR DEL TICKET N∞ "+idCorrTicket);
+            rpta.setMensaje("SE ACTUALIZ√ì EL RECAUDADOR DEL TICKET Nro "+idCorrTicket);
         } catch (ExceptionComercial ec) {
             rpta.setId(TO_Respuesta.FRACASO);
             rpta.setMensaje(ec.getMessage());

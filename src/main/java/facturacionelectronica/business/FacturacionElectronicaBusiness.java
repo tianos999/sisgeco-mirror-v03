@@ -164,7 +164,7 @@ public class FacturacionElectronicaBusiness {
                 totalComprobante = facturacionElectronicaDAO.obtenerTotalComprobante(tbComprobantePago.getTbComprobantePago().getIdCorrComprobante(), s);
                 System.out.println("totalComprobante: " + totalComprobante);
                 if (totalNota.compareTo(totalComprobante) == 1) {
-                    throw new ExceptionFactElectronica("IMPORTE TOTAL DE NOTAS: S/. " + totalNota + ", ES MAYOR AL IMPORTE DE LA FACTURA ELECTR”NICA: S/. " + totalComprobante + ". YA NO PUEDE GENERARLE M¡S NOTAS DE CR…DITO");
+                    throw new ExceptionFactElectronica("IMPORTE TOTAL DE NOTAS: S/. " + totalNota + ", ES MAYOR AL IMPORTE DE LA FACTURA ELECTR√ìNICA: S/. " + totalComprobante + ". YA NO PUEDE GENERARLE M√ÅS NOTAS DE CR√âDITO");
                 }
             }
         }
@@ -403,25 +403,25 @@ public class FacturacionElectronicaBusiness {
                 .uniqueResult();
             
             if (tbSolicitudServicio == null) {
-                throw new ExceptionFactElectronica("SOLICITUD DE SERVICIO N∞ " + datosComprobante.getNumSolicitud() + " NO ENCONTRADA.");
+                throw new ExceptionFactElectronica("SOLICITUD DE SERVICIO Nro " + datosComprobante.getNumSolicitud() + " NO ENCONTRADA.");
             }
             Parametro param = Parametro.getEstadoAtencionSolicitud(tbSolicitudServicio.getIdEstadoAtencionT());
             if (param == null) {
-                throw new ExceptionFactElectronica("ESTADO DE ATENCI”N DE SOLICITUD DE SERVICIO N∞ " + datosComprobante.getNumSolicitud() + " NO ENCONTRADO.");
+                throw new ExceptionFactElectronica("ESTADO DE ATENCI√ìN DE SOLICITUD DE SERVICIO Nro " + datosComprobante.getNumSolicitud() + " NO ENCONTRADO.");
             }
             switch (param) {
                 case IdEstadoAtencionSolicitudT_RECEPCIONADO:
                 case IdEstadoAtencionSolicitudT_ESPERA_DOCUMENTOS:
                     break;
                 default:
-                    throw new ExceptionFactElectronica("NO SE PUEDE ASIGNAR SOLICITUD DE SERVICIO N∞ " + datosComprobante.getNumSolicitud() + " A FACTURA ELECTR”NICA. ESTADO ACTUAL DE SOLICITUD DE SERVICO ES : " + param.getDescripcion());
+                    throw new ExceptionFactElectronica("NO SE PUEDE ASIGNAR SOLICITUD DE SERVICIO Nro " + datosComprobante.getNumSolicitud() + " A FACTURA ELECTR√ìNICA. ESTADO ACTUAL DE SOLICITUD DE SERVICO ES : " + param.getDescripcion());
             }
             TbComprobantePago tbComprobantePagoConSolicitudServicio = (TbComprobantePago) s.getNamedQuery("TbComprobantePago.findByNumSolicitud")
                     .setParameter("numSolicitud", datosComprobante.getNumSolicitud())
                     .uniqueResult();
             if (tbComprobantePagoConSolicitudServicio != null) {
                 String numeroFactura = tbComprobantePagoConSolicitudServicio.getReccolSerie() + "-" + tbComprobantePagoConSolicitudServicio.getReccolCodigo();
-                throw new ExceptionFactElectronica("SOLICITUD DE SERVICIO N∞ " + datosComprobante.getNumSolicitud() + " YA EST¡ ASIGNADA A LA FACTURA ELECTR”NICA N∞ " + numeroFactura);
+                throw new ExceptionFactElectronica("SOLICITUD DE SERVICIO Nro " + datosComprobante.getNumSolicitud() + " YA EST√Å ASIGNADA A LA FACTURA ELECTR√ìNICA Nro " + numeroFactura);
             }
             tbComprobantePago.setNumSolicitud(tbSolicitudServicio.getNumSolicitud());
             tbComprobantePago.setIdAreaSiguienteT(tbSolicitudServicio.getIdAreaSiguienteT());
@@ -486,7 +486,7 @@ public class FacturacionElectronicaBusiness {
         		.uniqueResult();
             
             if (tbServicio == null) {
-                throw new ExceptionFactElectronica("SERVICIO N∞ " + servicio.getNumServicio() + " NO ENCONTRADO.");
+                throw new ExceptionFactElectronica("SERVICIO Nro " + servicio.getNumServicio() + " NO ENCONTRADO.");
             }
             tbComprobantePagoDetalle = new TbComprobantePagoDetalle();
             tbConcepto = tbServicioFacade.obtenerConceptoDeServicio(s, servicio.getNumServicio());
@@ -600,7 +600,7 @@ public class FacturacionElectronicaBusiness {
         		.uniqueResult();
             
             if (tbConcepto == null) {
-                throw new ExceptionFactElectronica("CONCEPTO N∞ " + tbComprobantePagoDetalle.getIdConcepto() + " NO ENCONTRADO");
+                throw new ExceptionFactElectronica("CONCEPTO Nro " + tbComprobantePagoDetalle.getIdConcepto() + " NO ENCONTRADO");
             }
             esConceptoConCuentaContableDieciSeis = esConceptoConCuentaContableDieciSeis(s, tbConcepto.getIdConcepto(), idMomentoAsientoContable);
             administrarAsientosContabilidadDAO.guardarAsientoContable(s, tbConcepto.getIdConcepto(), tbComprobantePagoDetalle.getCantidad().doubleValue(), idTipoDocumentoSustento, new Fecha(tbComprobantePago.getFechaEmision()).getAnio(), new Fecha(tbComprobantePago.getFechaEmision()).getMes() + 1, tbComprobantePago.getReccolSerie(), tbComprobantePago.getReccolCodigo(), tbComprobantePago.getReccolVerificacion(), idMomentoAsientoContable, tbComprobantePagoDetalle.getMontoUnitario(), tbComprobantePago.getIdProvinciaGeneracion(), tbComprobantePago.getIdDistritoGeneracion(), tbComprobantePago.getNumInscripcion(), docuSerieOri, docuNumeroOri, docuVerificacionOri, tipoReciboOrigen, numAsientoContableGenerado, idProvinciaCancelado, idDistritoCancelado, anioOrigen, mesOrigen, null, null, null);
@@ -665,7 +665,7 @@ public class FacturacionElectronicaBusiness {
                 .uniqueResult();
             
             if (corrienteDetalle_actual == null) {
-                throw new ExceptionComercial("Tabla TbCuentaCorrienteDetalle NO PRESENTA N∞ DE INSCRIPCI”N: " + numInscripcion);
+                throw new ExceptionComercial("Tabla TbCuentaCorrienteDetalle NO PRESENTA Nro DE INSCRIPCI√ìN: " + numInscripcion);
             }
             
             if (tbComprobantePago.esFactura()) {
@@ -704,7 +704,7 @@ public class FacturacionElectronicaBusiness {
                 .uniqueResult();
             
             TbComportamientoComercial comportamientoComercial = new TbComportamientoComercial();
-            comportamientoComercial.setDescripcion("REGISTRO DE COMPROBANTE ELECTR”NICO N∞ " + tbComprobantePago.getReccolSerie() + " - " + tbComprobantePago.getReccolCodigo() + ", POR EL USUARIO: " + servicioUsuario.getDniUsuario() + " - " + servicioUsuario.getUsuarioLogueado());
+            comportamientoComercial.setDescripcion("REGISTRO DE COMPROBANTE ELECTR√ìNICO Nro " + tbComprobantePago.getReccolSerie() + " - " + tbComprobantePago.getReccolCodigo() + ", POR EL USUARIO: " + servicioUsuario.getDniUsuario() + " - " + servicioUsuario.getUsuarioLogueado());
             comportamientoComercial.setFechaProceso(Calendar.getInstance().getTime());
             comportamientoComercial.setIdTipoAnexo(Parametro.IdAnexo_REGISTRAR_COMPROBANTE_PAGO_ELECTRONICO.getVal());
             comportamientoComercial.setNumAnexo(tbComprobantePago.getIdCorrComprobante().toString());
@@ -738,7 +738,7 @@ public class FacturacionElectronicaBusiness {
                     .uniqueResult();
                 
                 if (tbComprobantePago == null) {
-                    throw new Exception("COMPROBANTE ELECTR”NICO NO ENCONTRADO");
+                    throw new Exception("COMPROBANTE ELECTR√ìNICO NO ENCONTRADO");
                 }
                 tbRespuestaOseSunatPK = new TbRespuestaOseSunatPK();
                 tbRespuestaOseSunatPK.setTipoDeComprobante(tO_RespuestaOseSunat.getTipo_de_comprobante());
@@ -803,7 +803,7 @@ public class FacturacionElectronicaBusiness {
                     .uniqueResult();
                 
                 if (tbComprobantePago == null) {
-                    throw new Exception("COMPROBANTE ELECTR”NICO NO ENCONTRADO");
+                    throw new Exception("COMPROBANTE ELECTR√ìNICO NO ENCONTRADO");
                 }
                 tbRespuestaOseSunatPK = new TbRespuestaOseSunatPK();
                 tbRespuestaOseSunatPK.setTipoDeComprobante(tO_RespuestaOseSunat.getTipo_de_comprobante());
@@ -844,7 +844,7 @@ public class FacturacionElectronicaBusiness {
                 .uniqueResult();
             
             if (tbSolicitudServicio == null) {
-                throw new ExceptionFactElectronica("SOLICITUD DE SERVICIO N∞ " + tbComprobante.getNumSolicitud() + " NO ENCONTRADA.");
+                throw new ExceptionFactElectronica("SOLICITUD DE SERVICIO Nro " + tbComprobante.getNumSolicitud() + " NO ENCONTRADA.");
             }
             String numeroFactura = tbComprobante.getReccolSerie() + "-" + tbComprobante.getReccolCodigo();
             TbSeguimientoSolicitudServicio tbSeguimientoSolicitud, tbSeguimientoSolicitudUltimo;
@@ -862,8 +862,8 @@ public class FacturacionElectronicaBusiness {
             tbSeguimientoSolicitud.setFechaSeguimiento(tbComprobante.getFechaEmision());
             tbSeguimientoSolicitud.setFechaTareaRealizada(tbComprobante.getFechaEmision());
             tbSeguimientoSolicitud.setIdAreaActualT(tbSeguimientoSolicitudUltimo.getIdAreaSiguienteT());
-            tbSeguimientoSolicitud.setTareaAreaActual("SE GENER” FACTURA ELECTR”NICA N∞ " + numeroFactura);
-            tbSeguimientoSolicitud.setTareaAreaSiguiente("REGISTRAR PAGO DE COMPROBANTE ELECTR”NICO");
+            tbSeguimientoSolicitud.setTareaAreaActual("SE GENER√Å FACTURA ELECTR√ìNICA Nro " + numeroFactura);
+            tbSeguimientoSolicitud.setTareaAreaSiguiente("REGISTRAR PAGO DE COMPROBANTE ELECTR√ìNICO");
             tbSeguimientoSolicitud.setIdAreaSiguienteT(Parametro.IdArea_RECAUDACION.getVal());
             tbSeguimientoSolicitud.setIdUsuario(tbComprobante.getIdUsuarioGeneracion());
             tbSeguimientoSolicitud.setTbSolicitudServicio(tbSolicitudServicio);

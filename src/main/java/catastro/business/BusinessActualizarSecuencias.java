@@ -45,7 +45,7 @@ public class BusinessActualizarSecuencias implements BusinessActualizarSecuencia
                 cs.close();
             }
         });
-        System.out.println("Se reseteó y actualizó secuencias Generales");
+        System.out.println("Se reseteo y actualizo secuencias Generales");
     }
     private void actualizandoSecuenciaContratoSuministro(Session s) throws Exception{
         Long numMaxContratoPendiente = null;
@@ -76,7 +76,7 @@ public class BusinessActualizarSecuencias implements BusinessActualizarSecuencia
         }
     }
     /*
-    private void actualizandoSecuenciaProblemaReclamo(Session s) throws Exception{ // PROBLEMA Y RECLAMO AHORA TENDRÁN DIFERENTES SECUENCIAS
+    private void actualizandoSecuenciaProblemaReclamo(Session s) throws Exception{ // PROBLEMA Y RECLAMO AHORA TENDRAN DIFERENTES SECUENCIAS
         Long numMaxIdCorrProblema = null;
         Long numMaxIdCorrReclamo = null;
         Object resultadoNumMaxIdCorrProblema = s.createSQLQuery("select max(id_corr_tb_problemas) from tb_problema").uniqueResult();

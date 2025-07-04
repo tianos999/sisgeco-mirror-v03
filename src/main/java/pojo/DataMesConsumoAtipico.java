@@ -40,7 +40,7 @@ public class DataMesConsumoAtipico implements Serializable {
 	 * flagFugasNoVisiblesPrimeraInspeccionInterna; private Boolean
 	 * flagFugasVisiblesPrimeraInspeccionExterna; private Boolean
 	 * flagFugasNoVisiblesPrimeraInspeccionExterna; private String
-	 * fechaNotificacionSegundaInspeccion;//Reparación de Fugas private String
+	 * fechaNotificacionSegundaInspeccion;//Reparacion de Fugas private String
 	 * horaInicioNotificacionSegundaInspeccion; private String
 	 * horaFinalNotificacionSegundaInspeccion; private Integer
 	 * numeroActaSegundaInspeccionInterna; private Integer

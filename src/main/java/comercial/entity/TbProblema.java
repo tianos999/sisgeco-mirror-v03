@@ -56,7 +56,7 @@ public class TbProblema implements Serializable {
     @Basic(optional = false)
     @Column(name = "id_corr_tb_problemas", nullable = false)
     @GeneratedValue(strategy = GenerationType.SEQUENCE, generator = "myGeneradorTbProblema")
-    @SequenceGenerator(name = "myGeneradorTbProblema", sequenceName = "tb_problema_id_corr_tb_problemas_seq", allocationSize = 1) // APUNTA A LA SECUENCIA DE RECLAMO, SE LE DARÁ OTRA SECUENCUA
+    @SequenceGenerator(name = "myGeneradorTbProblema", sequenceName = "tb_problema_id_corr_tb_problemas_seq", allocationSize = 1) // APUNTA A LA SECUENCIA DE RECLAMO, SE LE DARA OTRA SECUENCUA
     private Long idCorrTbProblemas;
     @Basic(optional = false)
     @Column(name = "id_modalidad_problema_reclamo_t")

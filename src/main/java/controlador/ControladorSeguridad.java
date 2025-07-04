@@ -105,17 +105,17 @@ public class ControladorSeguridad {
                         gestionDelegate.actualizaUsuario(usuario);
                         rpta.put(Literales.rpta, "exito");
                     } else {
-                        rpta.put(Literales.rpta, "El DNI no puede ser la contraseÒa");
+                        rpta.put(Literales.rpta, "El DNI no puede ser la Contrase√±a");
                     }
                 } else {
-                    rpta.put(Literales.rpta, "Usuario no tiene permiso de actualizar la contraseÒa");
+                    rpta.put(Literales.rpta, "Usuario no tiene permiso de actualizar la Contrase√±a");
                 }
             } catch (Exception ex) {
                 verlog.warn("cambiarContrasenaUsuario.htm(if)", ex);
-                rpta.put(Literales.rpta, "Error en la ActualizaciÛn");
+                rpta.put(Literales.rpta, "Error en la Actualizaci√≥n");
             }
         } else {
-            rpta.put(Literales.rpta, "La ContraseÒa no puede ser vacÌa");
+            rpta.put(Literales.rpta, "La Contrase√±a no puede ser vac√≠a");
         }
         return rpta.toString();
     }
@@ -151,29 +151,29 @@ public class ControladorSeguridad {
                     StringBuilder mensajeMail = new StringBuilder();
                     String retcar = "\n";
                     mensajeMail.append("Sistema Comercial EPS GRAU S.A").append(retcar).append(retcar);
-                    mensajeMail.append("Se ha solicitado el cambio de contraseÒa").append(retcar);
+                    mensajeMail.append("Se ha solicitado el cambio de Contrase√±a").append(retcar);
                     mensajeMail.append("Nombre Usuario: ").append(usuario.getNombreCalculado()).append(retcar);
                     mensajeMail.append("Id Usuario: ").append(usuario.getIdUsuario()).append(retcar);
-                    mensajeMail.append("ContraseÒa Sugerida: ").append(nc).append(retcar);
-                    mensajeMail.append("Para cambiar la contraseÒa, utilize el siguiente link (v·lido hasta medianoche)").append(retcar);
+                    mensajeMail.append("Contrase√±a Sugerida: ").append(nc).append(retcar);
+                    mensajeMail.append("Para cambiar la Contrase√±a, utilize el siguiente link (v√°lido hasta medianoche)").append(retcar);
                     mensajeMail.append(request.getRequestURL().substring(0, request.getRequestURL().lastIndexOf("/") + 1));
                     mensajeMail.append("cambiarContrasena_.htm?tk=").append(ta).append(retcar).append(retcar);
                     mensajeMail.append("--------------------------------------------------------------------------------").append(retcar);
-                    mensajeMail.append("El contenido de este email es confidencial, si lo ha recibido por error ignÛrelo").append(retcar);
+                    mensajeMail.append("El contenido de este email es confidencial, si lo ha recibido por error ign√≥relo").append(retcar);
                     mensajeMail.append("--------------------------------------------------------------------------------").append(retcar);
                     mensajeMail.append(new Date().toString()).append(retcar);
                     if (mensajero.conectarServidorMail()) {
-                        mensajero.completaDatos(mensajero.getUsuario(), usuario.getEmail(), "Solicitud cambio contraseÒa", mensajeMail.toString(), null, null, null, null);
+                        mensajero.completaDatos(mensajero.getUsuario(), usuario.getEmail(), "Solicitud cambio Contrase√±a", mensajeMail.toString(), null, null, null, null);
                         mensajero.ejecutarEnvio();
                     }
                 }
-                mensaje.put("exito", "La contraseÒa ha sido enviada a su correo electrÛnico");
+                mensaje.put("exito", "La Contrase√±a ha sido enviada a su correo electr√≥nico");
             } else {
                 mensaje.put("error", "El usuario no se encuentra registrado");
             }
         } catch (Exception ex) {
             verlog.warn("OlvidoContrasenia", ex);
-            mensaje.put("error", "OcurriÛ un error al enviar el correo");
+            mensaje.put("error", "Ocurri√≥ un error al enviar el correo");
         }
         return mensaje.toString();
     }
@@ -271,7 +271,7 @@ public class ControladorSeguridad {
             verlog.debug("No se pudo detectar entorno de Despliegue");
         } else {
             if (getEntorno().equals("produccion")) {
-                verlog.debug("El entorno es de Produccion, se desloguear· todos los usuarios logueados");
+                verlog.debug("El entorno es de Produccion, se desloguear√° todos los usuarios logueados");
                 gestionDelegate.desloguearTodosUsuarios();
             } else if (getEntorno().equals("desarrollo")) {
                 verlog.debug("El entorno es de Desarrollo, todos los usuarios logueados se mantienen");

@@ -87,7 +87,7 @@ public class TbCronogramaFacturacion implements Serializable {
     @Basic(optional = false)
     @Column(name = "fecha_vencimiento_recibos_convenio")
     @Temporal(TemporalType.DATE)
-    private Date fechaVencimientoRecibosConvenio;//Guardará la fecha de vencimiento de los recibos de 02 meses
+    private Date fechaVencimientoRecibosConvenio;//Guardara la fecha de vencimiento de los recibos de 02 meses
     @Basic(optional = false)
     @Column(name = "fecha_inicio_emision_recibos")
     @Temporal(TemporalType.DATE)

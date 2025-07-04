@@ -68,9 +68,9 @@ public class TO_FichaCatastralListas_Otass implements Serializable {
 	List<TO_ObjetoTipo> listaEstadoTapaConDesa;
 	List<TO_ObjetoTipo> listaEstadoCajaDesague;
 	// DATOS COMPLEMENTARIOS
-	List<TO_ObjetoTipo> listaRespuestaBasica; // PISTA, VEREDA, PISCINA, 1. CONEXI”N DE AGUA CONECTADA AL INTERIOR, 2.
-												// CONEXI”N DE DESAGUE CONECTADA AL INTERIOR, 3. LA CASA U HOGAR TAMBI…N
-												// SIRVE PARA NEGOCIO, 4. ¡REA DONDE ESTA EL NEGOCIO TIENE PUNTO AGUA
+	List<TO_ObjetoTipo> listaRespuestaBasica; // PISTA, VEREDA, PISCINA, 1. CONEXI√ìN DE AGUA CONECTADA AL INTERIOR, 2.
+												// CONEXI√ìN DE DESAGUE CONECTADA AL INTERIOR, 3. LA CASA U HOGAR TAMBIEN
+												// SIRVE PARA NEGOCIO, 4. √ÅREA DONDE ESTA EL NEGOCIO TIENE PUNTO AGUA
 	List<TO_ObjetoTipo> listaTipoMaterialPista;
 	List<TO_ObjetoTipo> listaNivelPresionConAgua;
 

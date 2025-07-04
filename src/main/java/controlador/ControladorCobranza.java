@@ -247,7 +247,7 @@ public class ControladorCobranza {
                     if (lista != null && !lista.isEmpty()) {
                         respuesta.setId(TO_Respuesta.EXITO);
                         respuesta.setData(JSONSerializer.toJSON(lista).toString());
-                        respuesta.setMensaje("SE ENCONTR” "+lista.size() +" SUMINISTRO(S) PARA CORTE");
+                        respuesta.setMensaje("SE ENCONTR√ì "+lista.size() +" SUMINISTRO(S) PARA CORTE");
                     } else {
                         respuesta.setId(TO_Respuesta.FRACASO);
                         respuesta.setMensaje("NO SE ENCONTRARON SUMINISTROS DEUDORES CON LOS PAR&Aacute;METROS SELECCIONADOS ");
@@ -255,9 +255,9 @@ public class ControladorCobranza {
                 } else {
                     respuesta.setId(TO_Respuesta.FRACASO);
                     if (dia_actual < diaInicioGeneracionCortes) {
-                        respuesta.setMensaje("LA FECHA ESTABLECIDA PARA EMPEZAR A GENERAR PROGRAMA DE CORTES ES EL DÕA: " + new Fecha(cronogramaFacturacion.getFechaInicioCortes()).getFecha());
+                        respuesta.setMensaje("LA FECHA ESTABLECIDA PARA EMPEZAR A GENERAR PROGRAMA DE CORTES ES EL D√çA: " + new Fecha(cronogramaFacturacion.getFechaInicioCortes()).getFecha());
                     } else {
-                        respuesta.setMensaje("YA NO PUEDE GENERAR PROGRAMAS DE CORTES:  FECHA DE FIN DE GENERACI”N DE PROGRAMA DE CORTES FUE EL DÕA : " + new Fecha(cronogramaFacturacion.getFechaFinCortes()).getFecha());
+                        respuesta.setMensaje("YA NO PUEDE GENERAR PROGRAMAS DE CORTES:  FECHA DE FIN DE GENERACI√ìN DE PROGRAMA DE CORTES FUE EL D√çA : " + new Fecha(cronogramaFacturacion.getFechaFinCortes()).getFecha());
                     }
                 }
             } else {
@@ -335,9 +335,9 @@ public class ControladorCobranza {
                 } else {
                     respuesta.setId(TO_Respuesta.FRACASO);
                     if (dia_actual < diaInicioGeneracionCortes) {
-                        respuesta.setMensaje("LA FECHA ESTABLECIDA PARA EMPEZAR A GENERAR PROGRAMA DE CORTES ES EL DÕA: " + new Fecha(cronogramaFacturacion.getFechaInicioCortes()).getFecha());
+                        respuesta.setMensaje("LA FECHA ESTABLECIDA PARA EMPEZAR A GENERAR PROGRAMA DE CORTES ES EL D√çA: " + new Fecha(cronogramaFacturacion.getFechaInicioCortes()).getFecha());
                     } else {
-                        respuesta.setMensaje("YA NO PUEDE GENERAR PROGRAMAS DE CORTES:  FECHA DE FIN DE GENERACI”N DE PROGRAMA DE CORTES FUE EL DÕA : " + new Fecha(cronogramaFacturacion.getFechaFinCortes()).getFecha());
+                        respuesta.setMensaje("YA NO PUEDE GENERAR PROGRAMAS DE CORTES:  FECHA DE FIN DE GENERACI√ìN DE PROGRAMA DE CORTES FUE EL D√çA : " + new Fecha(cronogramaFacturacion.getFechaFinCortes()).getFecha());
                     }
                 }
             } else {
@@ -370,7 +370,7 @@ public class ControladorCobranza {
                 switch(param){
                     case IdTipoServicioCortar_AGUA:
                         if(programa.getCorteDrastico()){
-                            tipoServicioCortar = "DR¡STICO DE "+param.getDescripcion();
+                            tipoServicioCortar = "DR√ÅSTICO DE "+param.getDescripcion();
                         }else{
                             tipoServicioCortar = "SIMPLE DE "+param.getDescripcion();
                         }
@@ -386,7 +386,7 @@ public class ControladorCobranza {
             parametros.put("periodo", String.format("%02d", programa.getIdPeriodoMes())+ " - " +programa.getIdPeriodoAnio());
             parametros.put("SUBREPORT_DIR", helper.Utiles_Recursos.getSUBREPORT_DIR());
             parametros.put("tipoServicioCortar", tipoServicioCortar);
-            visualizarReporteWeb(parametros, "Rep_Cob_programaCortesDetalle", req, res, "PROGRAMA DE CORTES "+tipoServicioCortar+" N∞ " + numPrograma);
+            visualizarReporteWeb(parametros, "Rep_Cob_programaCortesDetalle", req, res, "PROGRAMA DE CORTES "+tipoServicioCortar+" Nro " + numPrograma);
         } catch (Exception ex) {
             verlog.warn(ex.toString(), ex);
         }
@@ -412,7 +412,7 @@ public class ControladorCobranza {
             parametros.put("periodo", String.format("%02d", programa.getIdPeriodoMes())+ " - " +programa.getIdPeriodoAnio());
             parametros.put("SUBREPORT_DIR", helper.Utiles_Recursos.getSUBREPORT_DIR());
             parametros.put("tipoServicioLevantar", tipoServicioLevantar);
-            visualizarReporteWeb(parametros, "Rep_Cob_programaLevantamientosDetalle", req, res, "PROGRAMA DE LEVANTAMIENTOS "+tipoServicioLevantar+" N∞ " + numPrograma);
+            visualizarReporteWeb(parametros, "Rep_Cob_programaLevantamientosDetalle", req, res, "PROGRAMA DE LEVANTAMIENTOS "+tipoServicioLevantar+" Nro " + numPrograma);
         } catch (Exception ex) {
             verlog.warn(ex.toString(), ex);
         }
@@ -433,7 +433,7 @@ public class ControladorCobranza {
                 switch(param){
                     case IdTipoServicioCortar_AGUA:
                         if(programa.getCorteDrastico()){
-                            tipoServicioCortar = "DR¡STICO DE "+param.getDescripcion();
+                            tipoServicioCortar = "DR√ÅSTICO DE "+param.getDescripcion();
                         }else{
                             tipoServicioCortar = "SIMPLE DE "+param.getDescripcion();
                         }
@@ -449,7 +449,7 @@ public class ControladorCobranza {
             parametros.put("periodo", String.format("%02d", programa.getIdPeriodoMes())+ " - " +programa.getIdPeriodoAnio());
             parametros.put("SUBREPORT_DIR", helper.Utiles_Recursos.getSUBREPORT_DIR());
             parametros.put("tipoServicioCortar", tipoServicioCortar);
-            visualizarReporteWeb(parametros, "Rep_Cob_CortesPendientesprogramaCortesDetalle", req, res, "PROGRAMA DE CORTES "+tipoServicioCortar+"N∞ " + numPrograma);
+            visualizarReporteWeb(parametros, "Rep_Cob_CortesPendientesprogramaCortesDetalle", req, res, "PROGRAMA DE CORTES "+tipoServicioCortar+"Nro " + numPrograma);
         } catch (Exception ex) {
             verlog.warn(ex.toString(), ex);
         }
@@ -527,7 +527,7 @@ public class ControladorCobranza {
             parametros.put("flag_inserta_accion", Boolean.TRUE);
             parametros.put("dni_usuario", this.serviUsuario.getDniUsuario());
             parametros.put("SUBREPORT_DIR", helper.Utiles_Recursos.getSUBREPORT_DIR());
-            visualizarReporteWeb(parametros, "Rep_Cob_reapertura_conexion_detalle", req, res, "REAPERTURAS CONEXI”N ");
+            visualizarReporteWeb(parametros, "Rep_Cob_reapertura_conexion_detalle", req, res, "REAPERTURAS CONEXI√ìN ");
         } catch (Exception ex) {
             verlog.warn(ex.toString(), ex);
         }
@@ -671,7 +671,7 @@ public class ControladorCobranza {
                     visualizarReporteWebPorTipoDoc("pdf",parametros, "Rep_Cob_Suministros_Facturacion_Anulada", req, res, "RECIBOS CON FACTURACION ANULADA");//num_insc
                     break;
                 case 5:
-                    visualizarReporteWebPorTipoDoc("pdf",parametros, "Rep_Cob_HistoricoCortesReaperturasSuministro", req, res, "HIST”RICO CORTES/REAPERTURAS POR SUMINISTRO");//num_insc
+                    visualizarReporteWebPorTipoDoc("pdf",parametros, "Rep_Cob_HistoricoCortesReaperturasSuministro", req, res, "HIST√ìRICO CORTES/REAPERTURAS POR SUMINISTRO");//num_insc
                     break;
                 case 6:
                     visualizarReporteWebPorTipoDoc(format,parametros, "Rep_Cob_ConsultarEjecucionRegularizacionCortesByPeriodo", req, res, "CONTROL DE PROGRAMA DE CORTES POR PERIODO");//num_insc
@@ -701,7 +701,7 @@ public class ControladorCobranza {
                     visualizarReporteWebPorTipoDoc(format, parametros, "Rep_Cob_SuministrosImpedimentoTemporal", req, res, "SUMINISTROS CON IMPEDIMENTO TEMPORAL");
                     break;
                 case 15:
-                    visualizarReporteWebPorTipoDoc(format, parametros, "Rep_Cob_SuministrosCambioSituacionConexionYEstadoFacturacionSinPrograma", req, res, "SUMINISTROS CON CAMBIOS EN SITUACI”N DE CONEXIONES(SIN PROGRAMA DE CORTES)");
+                    visualizarReporteWebPorTipoDoc(format, parametros, "Rep_Cob_SuministrosCambioSituacionConexionYEstadoFacturacionSinPrograma", req, res, "SUMINISTROS CON CAMBIOS EN SITUACI√ìN DE CONEXIONES(SIN PROGRAMA DE CORTES)");
                     break;
                 case 16:
                     visualizarReporteWebPorTipoDoc(format, parametros, "Rep_Cob_Incidencias_Facturacion", req, res, "INFORME DE INCIDENCIAS DE FACTURACION");
@@ -710,14 +710,14 @@ public class ControladorCobranza {
                     visualizarReporteWebPorTipoDoc(format, parametros, "Rep_Cob_historico_de_cobranza", req, res, "HISTORICO DE CONSUMOS");
                     break;    
                 case 18:
-                    visualizarReporteWebPorTipoDoc(format, parametros, "Rep_Cob_InformeIncidenciasFacturacion", req, res, "INFORME DE INCIDENCIAS DE FACTURACI”N");
+                    visualizarReporteWebPorTipoDoc(format, parametros, "Rep_Cob_InformeIncidenciasFacturacion", req, res, "INFORME DE INCIDENCIAS DE FACTURACI√ìN");
                     break;    
                 case 19:
                     visualizarReporteWebPorTipoDoc(format, parametros, "Rep_Cob_DocumentoEmitidosTipoDocumentoSolicitante", req, res, "DOCUMENTOS EMITIDOS(COLATERALES/FACTURAS ELECTRONICAS)");
                     break;  
                 case 20:
                     parametros.put("dni_usuario", this.serviUsuario.getDniUsuario());
-                    visualizarReporteWebPorTipoDoc(format, parametros, "Rep_Cob_ResumenFacturacionPagoCuotasConvenio", req, res, "RESUMEN DE FACTURACI”N Y PAGO DE CUOTAS DE CONVENIO");
+                    visualizarReporteWebPorTipoDoc(format, parametros, "Rep_Cob_ResumenFacturacionPagoCuotasConvenio", req, res, "RESUMEN DE FACTURACI√ìN Y PAGO DE CUOTAS DE CONVENIO");
                     break;
                 case 101:
                     parametros.put("esconfecha", true);
@@ -1467,7 +1467,7 @@ public class ControladorCobranza {
                 numSuministrosAgregados = myEntry.getValue();
             }
             rpta.setId(TO_Respuesta.EXITO);
-            rpta.setMensaje("SE HA GENERADO FACTURACI”N CORTADA CON  "+numSuministrosAgregados+" SUMINISTRO(S)");
+            rpta.setMensaje("SE HA GENERADO FACTURACI√ìN CORTADA CON  "+numSuministrosAgregados+" SUMINISTRO(S)");
             rpta.setData(""+idCorrContratoService);
         } catch (ExceptionComercial e) {
             rpta.setId(TO_Respuesta.FRACASO);
@@ -2480,7 +2480,7 @@ public class ControladorCobranza {
             String respuestaRegistroChequeTransferencia = delegateCobranza.registrarChequeTransferencia(idTipoChTrT, chequeTransf);
             if (respuestaRegistroChequeTransferencia != null) {
                 respuesta.setId(TO_Respuesta.EXITO);
-                respuesta.setMensaje("SE REGISTR” "+idTipoChTrT.getDescripcion()+" SATISFACTORIAMENTE. C&Oacute;DIGO GENERADO "+respuestaRegistroChequeTransferencia);
+                respuesta.setMensaje("SE REGISTR√ì "+idTipoChTrT.getDescripcion()+" SATISFACTORIAMENTE. C&Oacute;DIGO GENERADO "+respuestaRegistroChequeTransferencia);
             } else {
                 respuesta.setId(TO_Respuesta.FRACASO);
                 respuesta.setMensaje("PROBLEMAS AL REGISTRAR CHEQUE/TRANSFERENCIA");
@@ -2647,9 +2647,9 @@ public class ControladorCobranza {
                 } else {
                     respuesta.setId(TO_Respuesta.FRACASO);
                     if (dia_actual < diaInicioGeneracionCortes) {
-                        respuesta.setMensaje("LA FECHA ESTABLECIDA PARA EMPEZAR A GENERAR PROGRAMA DE CORTES ES EL DÕA: " + new Fecha(cronogramaFacturacion.getFechaInicioCortes()).getFecha());
+                        respuesta.setMensaje("LA FECHA ESTABLECIDA PARA EMPEZAR A GENERAR PROGRAMA DE CORTES ES EL D√çA: " + new Fecha(cronogramaFacturacion.getFechaInicioCortes()).getFecha());
                     } else {
-                        respuesta.setMensaje("YA NO PUEDE GENERAR PROGRAMAS DE CORTES:  FECHA DE FIN DE GENERACI”N DE PROGRAMA DE CORTES FUE EL DÕA : " + new Fecha(cronogramaFacturacion.getFechaFinCortes()).getFecha());
+                        respuesta.setMensaje("YA NO PUEDE GENERAR PROGRAMAS DE CORTES:  FECHA DE FIN DE GENERACI√ìN DE PROGRAMA DE CORTES FUE EL D√çA : " + new Fecha(cronogramaFacturacion.getFechaFinCortes()).getFecha());
                     }
                 }
             } else {
@@ -2745,9 +2745,9 @@ public class ControladorCobranza {
                /* } else {
                     respuesta.setId(TO_Respuesta.FRACASO);
                     if (dia_actual < diaInicioGeneracionCortes) {
-                        respuesta.setMensaje("LA FECHA ESTABLECIDA PARA EMPEZAR A GENERAR PROGRAMA DE CORTES ES EL DÕA: " + new Fecha(cronogramaFacturacion.getFechaInicioCortes()).getFecha());
+                        respuesta.setMensaje("LA FECHA ESTABLECIDA PARA EMPEZAR A GENERAR PROGRAMA DE CORTES ES EL DIA: " + new Fecha(cronogramaFacturacion.getFechaInicioCortes()).getFecha());
                     } else {
-                        respuesta.setMensaje("YA NO PUEDE GENERAR PROGRAMAS DE CORTES:  FECHA DE FIN DE GENERACI”N DE PROGRAMA DE CORTES FUE EL DÕA : " + new Fecha(cronogramaFacturacion.getFechaFinCortes()).getFecha());
+                        respuesta.setMensaje("YA NO PUEDE GENERAR PROGRAMAS DE CORTES:  FECHA DE FIN DE GENERACION DE PROGRAMA DE CORTES FUE EL DIA : " + new Fecha(cronogramaFacturacion.getFechaFinCortes()).getFecha());
                     }
                 }*/
             /*} else {
@@ -2806,7 +2806,7 @@ public class ControladorCobranza {
                     if (lista != null && !lista.isEmpty()) {
                         respuesta.setId(TO_Respuesta.EXITO);
                         respuesta.setData(JSONSerializer.toJSON(lista).toString());
-                        respuesta.setMensaje("SE ENCONTR” "+lista.size() +" SUMINISTRO(S) PARA CORTE");
+                        respuesta.setMensaje("SE ENCONTR√ì "+lista.size() +" SUMINISTRO(S) PARA CORTE");
                     } else {
                         respuesta.setId(TO_Respuesta.FRACASO);
                         respuesta.setMensaje("NO SE ENCONTRARON SUMINISTROS DEUDORES CON LOS PAR&Aacute;METROS SELECCIONADOS ");
@@ -2814,9 +2814,9 @@ public class ControladorCobranza {
                 } else {
                     respuesta.setId(TO_Respuesta.FRACASO);
                     if (dia_actual < diaInicioGeneracionCortes) {
-                        respuesta.setMensaje("LA FECHA ESTABLECIDA PARA EMPEZAR A GENERAR PROGRAMA DE CORTES ES EL DÕA: " + new Fecha(cronogramaFacturacion.getFechaInicioCortes()).getFecha());
+                        respuesta.setMensaje("LA FECHA ESTABLECIDA PARA EMPEZAR A GENERAR PROGRAMA DE CORTES ES EL D√çA: " + new Fecha(cronogramaFacturacion.getFechaInicioCortes()).getFecha());
                     } else {
-                        respuesta.setMensaje("YA NO PUEDE GENERAR PROGRAMAS DE CORTES:  FECHA DE FIN DE GENERACI”N DE PROGRAMA DE CORTES FUE EL DÕA : " + new Fecha(cronogramaFacturacion.getFechaFinCortes()).getFecha());
+                        respuesta.setMensaje("YA NO PUEDE GENERAR PROGRAMAS DE CORTES:  FECHA DE FIN DE GENERACI√ìN DE PROGRAMA DE CORTES FUE EL D√çA : " + new Fecha(cronogramaFacturacion.getFechaFinCortes()).getFecha());
                     }
                 }
             } else {
@@ -2892,9 +2892,9 @@ public class ControladorCobranza {
                 } else {
                     respuesta.setId(TO_Respuesta.FRACASO);
                     if (dia_actual < diaInicioGeneracionCortes) {
-                        respuesta.setMensaje("LA FECHA ESTABLECIDA PARA EMPEZAR A GENERAR PROGRAMA DE CORTES ES EL DÕA: " + new Fecha(cronogramaFacturacion.getFechaInicioCortes()).getFecha());
+                        respuesta.setMensaje("LA FECHA ESTABLECIDA PARA EMPEZAR A GENERAR PROGRAMA DE CORTES ES EL D√çA: " + new Fecha(cronogramaFacturacion.getFechaInicioCortes()).getFecha());
                     } else {
-                        respuesta.setMensaje("YA NO PUEDE GENERAR PROGRAMAS DE CORTES:  FECHA DE FIN DE GENERACI”N DE PROGRAMA DE CORTES FUE EL DÕA : " + new Fecha(cronogramaFacturacion.getFechaFinCortes()).getFecha());
+                        respuesta.setMensaje("YA NO PUEDE GENERAR PROGRAMAS DE CORTES:  FECHA DE FIN DE GENERACI√ìN DE PROGRAMA DE CORTES FUE EL D√çA : " + new Fecha(cronogramaFacturacion.getFechaFinCortes()).getFecha());
                     }
                 }
             } else {
@@ -2954,7 +2954,7 @@ public class ControladorCobranza {
                     if (lista != null && !lista.isEmpty()) {
                         respuesta.setId(TO_Respuesta.EXITO);
                         respuesta.setData(JSONSerializer.toJSON(lista).toString());
-                        respuesta.setMensaje("SE ENCONTR” "+lista.size() +" SUMINISTRO(S) PARA CORTE");
+                        respuesta.setMensaje("SE ENCONTR√ì "+lista.size() +" SUMINISTRO(S) PARA CORTE");
                     } else {
                         respuesta.setId(TO_Respuesta.FRACASO);
                         respuesta.setMensaje("NO SE ENCONTRARON SUMINISTROS DEUDORES CON LOS PAR&Aacute;METROS SELECCIONADOS ");
@@ -2962,9 +2962,9 @@ public class ControladorCobranza {
                 } else {
                     respuesta.setId(TO_Respuesta.FRACASO);
                     if (dia_actual < diaInicioGeneracionCortes) {
-                        respuesta.setMensaje("LA FECHA ESTABLECIDA PARA EMPEZAR A GENERAR PROGRAMA DE CORTES ES EL DÕA: " + new Fecha(cronogramaFacturacion.getFechaInicioCortes()).getFecha());
+                        respuesta.setMensaje("LA FECHA ESTABLECIDA PARA EMPEZAR A GENERAR PROGRAMA DE CORTES ES EL D√çA: " + new Fecha(cronogramaFacturacion.getFechaInicioCortes()).getFecha());
                     } else {
-                        respuesta.setMensaje("YA NO PUEDE GENERAR PROGRAMAS DE CORTES:  FECHA DE FIN DE GENERACI”N DE PROGRAMA DE CORTES FUE EL DÕA : " + new Fecha(cronogramaFacturacion.getFechaFinCortes()).getFecha());
+                        respuesta.setMensaje("YA NO PUEDE GENERAR PROGRAMAS DE CORTES:  FECHA DE FIN DE GENERACI√ìN DE PROGRAMA DE CORTES FUE EL D√çA : " + new Fecha(cronogramaFacturacion.getFechaFinCortes()).getFecha());
                     }
                 }
             } else {
@@ -3040,9 +3040,9 @@ public class ControladorCobranza {
                 } else {
                     respuesta.setId(TO_Respuesta.FRACASO);
                     if (dia_actual < diaInicioGeneracionCortes) {
-                        respuesta.setMensaje("LA FECHA ESTABLECIDA PARA EMPEZAR A GENERAR PROGRAMA DE CORTES ES EL DÕA: " + new Fecha(cronogramaFacturacion.getFechaInicioCortes()).getFecha());
+                        respuesta.setMensaje("LA FECHA ESTABLECIDA PARA EMPEZAR A GENERAR PROGRAMA DE CORTES ES EL D√çA: " + new Fecha(cronogramaFacturacion.getFechaInicioCortes()).getFecha());
                     } else {
-                        respuesta.setMensaje("YA NO PUEDE GENERAR PROGRAMAS DE CORTES:  FECHA DE FIN DE GENERACI”N DE PROGRAMA DE CORTES FUE EL DÕA : " + new Fecha(cronogramaFacturacion.getFechaFinCortes()).getFecha());
+                        respuesta.setMensaje("YA NO PUEDE GENERAR PROGRAMAS DE CORTES:  FECHA DE FIN DE GENERACI√ìN DE PROGRAMA DE CORTES FUE EL D√çA : " + new Fecha(cronogramaFacturacion.getFechaFinCortes()).getFecha());
                     }
                 }
             } else {
@@ -3097,7 +3097,7 @@ public class ControladorCobranza {
                     if (lista != null && !lista.isEmpty()) {
                         respuesta.setId(TO_Respuesta.EXITO);
                         respuesta.setData(JSONSerializer.toJSON(lista).toString());
-                        respuesta.setMensaje("SE ENCONTR” "+lista.size() +" SUMINISTRO(S) PARA LEVANTAMIENTO");
+                        respuesta.setMensaje("SE ENCONTR√ì "+lista.size() +" SUMINISTRO(S) PARA LEVANTAMIENTO");
                     } else {
                         respuesta.setId(TO_Respuesta.FRACASO);
                         respuesta.setMensaje("NO SE ENCONTRARON SUMINISTROS CON LOS PAR&Aacute;METROS SELECCIONADOS ");
@@ -3105,9 +3105,9 @@ public class ControladorCobranza {
                 } else {
                     respuesta.setId(TO_Respuesta.FRACASO);
                     if (dia_actual < diaInicioGeneracionCortes) {
-                        respuesta.setMensaje("LA FECHA ESTABLECIDA PARA EMPEZAR A GENERAR PROGRAMA DE CORTES ES EL DÕA: " + new Fecha(cronogramaFacturacion.getFechaInicioCortes()).getFecha());
+                        respuesta.setMensaje("LA FECHA ESTABLECIDA PARA EMPEZAR A GENERAR PROGRAMA DE CORTES ES EL D√çA: " + new Fecha(cronogramaFacturacion.getFechaInicioCortes()).getFecha());
                     } else {
-                        respuesta.setMensaje("YA NO PUEDE GENERAR PROGRAMAS DE CORTES:  FECHA DE FIN DE GENERACI”N DE PROGRAMA DE CORTES FUE EL DÕA : " + new Fecha(cronogramaFacturacion.getFechaFinCortes()).getFecha());
+                        respuesta.setMensaje("YA NO PUEDE GENERAR PROGRAMAS DE CORTES:  FECHA DE FIN DE GENERACI√ìN DE PROGRAMA DE CORTES FUE EL D√çA : " + new Fecha(cronogramaFacturacion.getFechaFinCortes()).getFecha());
                     }
                 }*/
                 /*
@@ -3333,7 +3333,7 @@ public class ControladorCobranza {
             String cadenaSuministro = Util_Request.getStringFromJSONArray(suministros, "numSuministro");
             BigInteger idGestionCobranza = delegateCobranza.gestionCobranzaDetalleGuardar(idTipoGestionCobranzaT, idProvincia, idDistrito, idSector, idCiclo, numZona, idSituacionConaguaT, idClaseCategoriaT, idModoConvenioT, deudaMinima, idProvinciaDet, idDistritoDet, idCategoriaDet, idSectorDet, numCaso, desCaso, flagTotalizado, flagArchivo, nombreArchivo, cadenaSuministro, recibosVencidos);
             rpta.setId(TO_Respuesta.EXITO);
-            rpta.setMensaje("SE REGISTR” EXITOSAMENTE DETALLE DE COBRANZA N∞ " + idGestionCobranza);
+            rpta.setMensaje("SE REGISTR√ì EXITOSAMENTE DETALLE DE COBRANZA Nro " + idGestionCobranza);
             rpta.setData(idGestionCobranza.toString());          
         } catch (ExceptionComercial ec) {            
             verlog.warn(ec.toString(), ec);
@@ -3462,7 +3462,7 @@ public class ControladorCobranza {
                     codigoGenerado = "TR"+idCorrCheque;
                     break;
                 default:
-                    System.out.println("****DOCUMENTO NO V¡LIDO****");
+                    System.out.println("****DOCUMENTO NO V√ÅLIDO****");
             }
             TO_ChequeTransferencia to_ChequeTransferencia = delegateCobranza.buscarChequeTransferenciaCodigoGeneradoTO(codigoGenerado);
             if (monto.compareTo(to_ChequeTransferencia.getMontoUtilizado()) >= 0) {
@@ -3507,7 +3507,7 @@ public class ControladorCobranza {
                     codigoGenerado = "TR" + idCorrCheque;
                     break;
                 default:
-                    System.out.println("****DOCUMENTO NO V¡LIDO****");
+                    System.out.println("****DOCUMENTO NO V√ÅLIDO****");
             }
             TO_ChequeTransferencia to_ChequeTransferencia = delegateCobranza.buscarChequeTransferenciaCodigoGeneradoTO(codigoGenerado);
             if (to_ChequeTransferencia.getMontoUtilizado().equals(new BigDecimal(0))) {
@@ -3668,9 +3668,9 @@ public class ControladorCobranza {
                 } else {
                     respuesta.setId(TO_Respuesta.FRACASO);
                     if (dia_actual < diaInicioGeneracionCortes) {
-                        respuesta.setMensaje("LA FECHA ESTABLECIDA PARA EMPEZAR A GENERAR CARGA DE TRABAJO ES EL DÕA: " + new Fecha(cronogramaFacturacion.getFechaInicioCortes()).getFecha());
+                        respuesta.setMensaje("LA FECHA ESTABLECIDA PARA EMPEZAR A GENERAR CARGA DE TRABAJO ES EL D√çA: " + new Fecha(cronogramaFacturacion.getFechaInicioCortes()).getFecha());
                     } else {
-                        respuesta.setMensaje("YA NO PUEDE GENERAR CARGA DE TRABAJO:  FECHA DE FIN DE GENERACI”N DE CARGA DE TRABAJO FUE EL DÕA : " + new Fecha(cronogramaFacturacion.getFechaFinCortes()).getFecha());
+                        respuesta.setMensaje("YA NO PUEDE GENERAR CARGA DE TRABAJO:  FECHA DE FIN DE GENERACI√ìN DE CARGA DE TRABAJO FUE EL D√çA : " + new Fecha(cronogramaFacturacion.getFechaFinCortes()).getFecha());
                     }
                 }
             } else {
@@ -3707,7 +3707,7 @@ public class ControladorCobranza {
             parametros.put("periodo", String.format("%02d", tbCargaTrabajo.getIdPeriodoMes())+ " - " +tbCargaTrabajo.getIdPeriodoAnio());
             parametros.put("SUBREPORT_DIR", helper.Utiles_Recursos.getSUBREPORT_DIR());
             parametros.put("tipoMotivoCargaTrabajo", tipoMotivoCargaTrabajo);
-            visualizarReporteWeb(parametros, "Rep_Cob_CargaTrabajoDetalle", req, res, "CARGA DE TRABAJO "+tipoMotivoCargaTrabajo+" N∞ " + numCargaTrabajo);
+            visualizarReporteWeb(parametros, "Rep_Cob_CargaTrabajoDetalle", req, res, "CARGA DE TRABAJO "+tipoMotivoCargaTrabajo+" Nro " + numCargaTrabajo);
         } catch (Exception ex) {
             verlog.warn(ex.toString(), ex);
         }
