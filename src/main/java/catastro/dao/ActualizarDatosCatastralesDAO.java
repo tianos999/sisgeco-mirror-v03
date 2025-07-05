@@ -20,7 +20,7 @@ import helper.PropiedadesSistema;
 import java.io.Serializable;
 import java.util.Calendar;
 import java.util.List;
-import javax.persistence.Parameter;
+import jakarta.persistence.Parameter;
 import org.hibernate.Query;
 import org.hibernate.Session;
 import org.hibernate.Transaction;
