@@ -15,8 +15,8 @@ import jakarta.persistence.NamedQueries;
 import jakarta.persistence.NamedQuery;
 import jakarta.persistence.OneToMany;
 import jakarta.persistence.Table;
-import javax.xml.bind.annotation.XmlRootElement;
-import javax.xml.bind.annotation.XmlTransient;
+import jakarta.xml.bind.annotation.XmlRootElement;
+import jakarta.xml.bind.annotation.XmlTransient;
 
 /**
  *
@@ -47,8 +47,8 @@ public class TbTipoClasificacionAccionArea implements Serializable {
         this.tbTipoClasificacionAccionAreaPK = tbTipoClasificacionAccionAreaPK;
     }
 
-    public TbTipoClasificacionAccionArea(int codTipoAccion, String idClasificacionAccionT, int idAreaT) {
-        this.tbTipoClasificacionAccionAreaPK = new TbTipoClasificacionAccionAreaPK(codTipoAccion, idClasificacionAccionT, idAreaT);
+    public TbTipoClasificacionAccionArea(int codTipoAccion, String idClasificacionAccionT, int idAreaT, int codSistema) {
+        this.tbTipoClasificacionAccionAreaPK = new TbTipoClasificacionAccionAreaPK(codTipoAccion, idClasificacionAccionT, idAreaT, codSistema);
     }
 
     public TbTipoClasificacionAccionAreaPK getTbTipoClasificacionAccionAreaPK() {

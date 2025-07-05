@@ -27,12 +27,13 @@ public class AmazonClienteServicioImpl implements AmazonClienteServicio {
 
     private AmazonS3 s3Client;
 
-    //    @Value("${amazon.endpoint-url}") //Anotaci�n no valida para spring 3.0.5
+    //    @Value("${amazon.endpoint-url}") //Anotacion no valida para spring 3.0.5
     private String endpointUrl;
     //    @Value("${amazon.access-key}")
     private String accessKey;
     //    @Value("${amazon.secret-key}")
     private String secretKey;
+
     private String bucketNameOtass;
     private String bucketNameOtassIntervencionesIntervencion3;
     private String bucketNameOtassIntervencionesIntervencion3ArchivosExportados;

@@ -419,7 +419,7 @@ public class AdministrarPadronLecturasDAO implements AdministrarPadronLecturasDA
 					}
 
 					TbTipoClasificacionAccionArea cla = (TbTipoClasificacionAccionArea) s.createQuery(
-							"from TbTipoClasificacionAccionArea as o where o.tbTipoClasificacionAccionAreaPK.codSistema =5 and o.tbTipoClasificacionAccionAreaPK.codTipoAccion =1280 and o.tbTipoClasificacionAccionAreaPK.idClasificacionAccionT ='GR'")
+							"from TbTipoClasificacionAccionArea as o where o.tbTipoClasificacionAccionAreaPK.codSistema = 5 and o.tbTipoClasificacionAccionAreaPK.codTipoAccion =1280 and o.tbTipoClasificacionAccionAreaPK.idClasificacionAccionT ='GR'")
 							.uniqueResult();
 					if (lista.size() > 0) {
 						for (me_TableBeanBinding_DataPadronLecturas obj : lista) {

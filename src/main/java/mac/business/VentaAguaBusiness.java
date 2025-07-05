@@ -534,7 +534,7 @@ public class VentaAguaBusiness implements VentaAguaBusinessLocal {
 					}
 					break;
 				}
-				case IdMotivoVentaAgua_POBLACION_RURAL_A_TRAVÉS_DE_CONVENIOS: {
+				case IdMotivoVentaAgua_POBLACION_RURAL_A_TRAVES_DE_CONVENIOS: {
 //                            throw new ExceptionAdministrarSolicitudes("PARA " + tipoVentaAgua.getDescripcion() + " A UN NO CLIENTE LOGICA DE MOTIVO NO IMPLEMENTADA");
 					// NO SE MODIFICA NADA DEL PRECIO DE CLIENTE
 					orsva.setIdCategoria(null);
@@ -749,7 +749,7 @@ public class VentaAguaBusiness implements VentaAguaBusinessLocal {
 			tbCompraVales.setTelefonoChofer(toChofer.getTelefonoChofer());
 			if (Parametro.IdMotivoVentaAgua_POBLACIONES_DOMESTICAS_A_TRAVES_DE_CONVENIOS
 					.compare(orsva.getIdMotivoVentaT())
-					|| Parametro.IdMotivoVentaAgua_POBLACION_RURAL_A_TRAVÉS_DE_CONVENIOS
+					|| Parametro.IdMotivoVentaAgua_POBLACION_RURAL_A_TRAVES_DE_CONVENIOS
 							.compare(orsva.getIdMotivoVentaT())) {
 				tbCompraVales.setAutorizadoPor(orsva.getAutorizadoPor());
 			}

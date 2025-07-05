@@ -1886,7 +1886,7 @@ public class AdministrarSolicitudesDAO implements AdministrarSolicitudesDAOLocal
 						idProvinciaCancelado, idDistritoCancelado, null, null, null, null, null);
 			} else {
 				administrarAsientosContabilidadDAO.guardarAsientoContable(s, tbConceptos.getIdConcepto(),
-						new Double("1"), Parametro.idTipoDocumentoSustentoRC_ASIENTOS_CONTABLES.getInt(),
+						Double.parseDouble("1"), Parametro.idTipoDocumentoSustentoRC_ASIENTOS_CONTABLES.getInt(),
 						new Fecha(tbReciboColateral.getFechaEmision()).getAnio(),
 						new Fecha(tbReciboColateral.getFechaEmision()).getMes() + 1, tbReciboColateral.getReccolSerie(),
 						tbReciboColateral.getReccolCodigo(), tbReciboColateral.getReccolVerificacion(),
