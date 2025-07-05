@@ -372,7 +372,7 @@ public class AdministrarMedidorBusiness implements AdministrarMedidorBusinessLoc
             
             if (tbPruebaContrastacion.getNumInscrip() != null) {
                 TbComportamientoComercial comportamientoComercial = new TbComportamientoComercial();
-                comportamientoComercial.setDescripcion("REGISTRO DE PRUEBA DE CONTRASTACI”N " + tbPruebaContrastacion.getNumPrueba() + ", POR USUARIO " + servicioUsuario.getDniUsuario() + " - " + servicioUsuario.getUsuarioLogueado());
+                comportamientoComercial.setDescripcion("REGISTRO DE PRUEBA DE CONTRASTACI√ìN " + tbPruebaContrastacion.getNumPrueba() + ", POR USUARIO " + servicioUsuario.getDniUsuario() + " - " + servicioUsuario.getUsuarioLogueado());
                 comportamientoComercial.setFechaProceso(tbPruebaContrastacion.getFecha());
                 comportamientoComercial.setIdTipoAnexo("101");
                 comportamientoComercial.setNumAnexo("" + tbPruebaContrastacion.getNumPrueba());
@@ -907,7 +907,7 @@ public class AdministrarMedidorBusiness implements AdministrarMedidorBusinessLoc
 
             TbPeriodo tbPeriodo = (TbPeriodo) session.get(TbPeriodo.class, new TbPeriodoPK(f.getAnio(), f.getMes() + 1));
             if (tbPeriodo == null) {
-                throw new ExceptionComercial("PERIODO DE FECHA DE INSTALACI”N O RETIRO DEL MEDIDOR NO ENCONTRADO");
+                throw new ExceptionComercial("PERIODO DE FECHA DE INSTALACI√ìN O RETIRO DEL MEDIDOR NO ENCONTRADO");
             }
             historicoLecturas.setTbPeriodo(tbPeriodo);//
             verlog.debug(f.getAnio() + "----" + f.getMes());
@@ -948,7 +948,7 @@ public class AdministrarMedidorBusiness implements AdministrarMedidorBusinessLoc
                     session.update(tbConexionAgua);
                 }
                 String movimiento = "";
-                String mensaje = "UD. SER¡ REDIRIGIDO A  LA PANTALLA ACTUALIZACI&Oacute;N HIST&Oacute;RICA DE MEDIDORES.";
+                String mensaje = "UD. SER√Å REDIRIGIDO A  LA PANTALLA ACTUALIZACI&Oacute;N HIST&Oacute;RICA DE MEDIDORES.";
                 Integer id_origen = 0;
                 Fecha f = new Fecha(tbDetalleClienteMedidor.getFechaInstalacion());
                 q = session.createQuery("FROM TbSuministro where numInscripcion=? ").setLong(0, tbDetalleClienteMedidor.getNumInscripcion());
@@ -1013,7 +1013,7 @@ public class AdministrarMedidorBusiness implements AdministrarMedidorBusinessLoc
                 }
                 
                 if (tbPeriodo == null) {
-                    throw new ExceptionComercial("PERIODO DE FECHA DE INSTALACI”N O RETIRO DEL MEDIDOR NO ENCONTRADO");
+                    throw new ExceptionComercial("PERIODO DE FECHA DE INSTALACI√ìN O RETIRO DEL MEDIDOR NO ENCONTRADO");
                 }
                 
                 historicoLecturas.setTbPeriodo(tbPeriodo);
@@ -1040,7 +1040,7 @@ public class AdministrarMedidorBusiness implements AdministrarMedidorBusinessLoc
                         int idProvinciaUsuario = usuarioCat.getProvincia();
                         int idDistritoUsuario = usuarioCat.getDistrito();
                         if (idProvinciaUsuario == 0 || (idProvinciaUsuario == tbDetalleClienteMedidor.getIdProvincia() && (idDistritoUsuario == 0 || idDistritoUsuario == tbDetalleClienteMedidor.getIdDistrito()))) {
-//                            String msj = "SECUENCIAR AL  SUMINISTRO N∞:" + tbDetalleClienteMedidor.getNumInscripcion() + " CON MEDIDOR " + tbDetalleClienteMedidor.getIdMedidor() + "";
+//                            String msj = "SECUENCIAR AL  SUMINISTRO Nro:" + tbDetalleClienteMedidor.getNumInscripcion() + " CON MEDIDOR " + tbDetalleClienteMedidor.getIdMedidor() + "";
 //                            administrarAlertasDAO.guardarNotificacion(tbDetalleClienteMedidor.getUsuario(), usuarioCat.getId_usuario(), msj);
 
                         }
@@ -1074,7 +1074,7 @@ public class AdministrarMedidorBusiness implements AdministrarMedidorBusinessLoc
     }
     private void registrarComportamientoComercialActivarCortarTomaLectura(Session s,TbSuministro tbSuministro,boolean flagTomaLectura){
         // REGISTRANDO COMPORTAMIENTO COMERCIAL
-        String motivo = flagTomaLectura?"CORT”":"ACTIV”";
+        String motivo = flagTomaLectura?"CORT√ì":"ACTIV√ì";
         String idTipoAnexo = flagTomaLectura?Parametro.IdAnexo_CORTAR_TOMA_LECTURA.getVal():Parametro.IdAnexo_ACTIVAR_TOMA_LECTURA.getVal();
         TbComportamientoComercial comportamientoComercial = new TbComportamientoComercial();
         comportamientoComercial.setDescripcion("SE " + motivo + " TOMA DE LECTURA POR USUARIO " + servicioUsuario.getDniUsuario() + " - " + servicioUsuario.getUsuarioLogueado());
@@ -1125,7 +1125,7 @@ public class AdministrarMedidorBusiness implements AdministrarMedidorBusinessLoc
             session.delete(tbDetalleClienteMedidor);
             session.delete(tbDetalleClienteMedidor.getTbClienteMedidorHistorico());
             administrarMedidorDAOLocal.actualizarDatosClienteMedidor(session, tbDetalleClienteMedidor);
-            registrarComportamientoComercialEliminaciÛnMovimientoMedidor(session, tbDetalleClienteMedidor);
+            registrarComportamientoComercialEliminacionMovimientoMedidor(session, tbDetalleClienteMedidor);
             tx.commit();
         } catch (Exception e) {
             if (tx != null) {
@@ -1147,7 +1147,7 @@ public class AdministrarMedidorBusiness implements AdministrarMedidorBusinessLoc
         }
         tbMedidoresInoperativos.setIdMotivoT(Parametro.IdTipoMotivoDescarte_DESCARTE_DEFINITIVO.getVal());
         Parametro param = Parametro.getResultadoContrastacion(tbPruebaContrastacion.getIdResultadoT());
-        tbMedidoresInoperativos.setObservacion("SE DESCART” EN PRUEBA DE CONTRASTACION N∞: "+tbPruebaContrastacion.getNumPrueba()+", RESULTADO DE MEDIDOR EN PRUEBA: "+param.getDescripcion());
+        tbMedidoresInoperativos.setObservacion("SE DESCART√Å EN PRUEBA DE CONTRASTACION Nro: "+tbPruebaContrastacion.getNumPrueba()+", RESULTADO DE MEDIDOR EN PRUEBA: "+param.getDescripcion());
 
         tbMedidoresInoperativos.setNumMovimiento(tbMovimientoMedidor.getNumMovimiento());
         tbMedidoresInoperativos.setFecha(tbPruebaContrastacion.getFecha());
@@ -1182,7 +1182,7 @@ public class AdministrarMedidorBusiness implements AdministrarMedidorBusinessLoc
                 tbDetalleClienteMedidorHistorico.setIdUbicacionMedidorT(tbDetalleClienteMedidorHistoricoUltimo.getIdUbicacionMedidorT());
                 tbDetalleClienteMedidorHistorico.setIdEstadoCajaMedidorT(tbDetalleClienteMedidorHistoricoUltimo.getIdEstadoCajaMedidorT());
                 tbDetalleClienteMedidorHistorico.setIdTipoCajaT(tbDetalleClienteMedidorHistoricoUltimo.getIdTipoCajaT());
-                tbDetalleClienteMedidorHistorico.setObservaciones("SE RETIRO DEFINITIVAMENTE EN PRUEBA DE CONTRASTACION N∞ "+tbPruebaContrastacion.getNumPrueba() +", RESULTADO DE MEDIDOR EN PRUEBA: "+param.getDescripcion());
+                tbDetalleClienteMedidorHistorico.setObservaciones("SE RETIRO DEFINITIVAMENTE EN PRUEBA DE CONTRASTACION Nro "+tbPruebaContrastacion.getNumPrueba() +", RESULTADO DE MEDIDOR EN PRUEBA: "+param.getDescripcion());
                 tbDetalleClienteMedidorHistorico.setFechaInstalacion(tbPruebaContrastacion.getFecha());
                 tbDetalleClienteMedidorHistorico.setFechaProceso(Calendar.getInstance().getTime());
                 tbDetalleClienteMedidorHistorico.setUsuario(this.servicioUsuario.getDniUsuario());
@@ -1220,7 +1220,7 @@ public class AdministrarMedidorBusiness implements AdministrarMedidorBusinessLoc
                 tbDetalleClienteMedidorHistorico.setIdUbicacionMedidorT(tbDetalleClienteMedidorHistoricoUltimo.getIdUbicacionMedidorT());
                 tbDetalleClienteMedidorHistorico.setIdEstadoCajaMedidorT(tbDetalleClienteMedidorHistoricoUltimo.getIdEstadoCajaMedidorT());
                 tbDetalleClienteMedidorHistorico.setIdTipoCajaT(tbDetalleClienteMedidorHistoricoUltimo.getIdTipoCajaT());
-                tbDetalleClienteMedidorHistorico.setObservaciones("SE RETIRO DEFINITIVAMENTE EN PRUEBA DE CONTRASTACION N∞ "+tbPruebaContrastacion.getNumPrueba() +", RESULTADO DE MEDIDOR EN PRUEBA: "+param.getDescripcion());
+                tbDetalleClienteMedidorHistorico.setObservaciones("SE RETIRO DEFINITIVAMENTE EN PRUEBA DE CONTRASTACION Nro "+tbPruebaContrastacion.getNumPrueba() +", RESULTADO DE MEDIDOR EN PRUEBA: "+param.getDescripcion());
                 tbDetalleClienteMedidorHistorico.setFechaInstalacion(tbPruebaContrastacion.getFecha());
                 tbDetalleClienteMedidorHistorico.setFechaProceso(Calendar.getInstance().getTime());
                 tbDetalleClienteMedidorHistorico.setUsuario(this.servicioUsuario.getDniUsuario());
@@ -1244,7 +1244,7 @@ public class AdministrarMedidorBusiness implements AdministrarMedidorBusinessLoc
             }
             if (tbPruebaContrastacion.getNumInscrip() != null) {
                 TbComportamientoComercial comportamientoComercial = new TbComportamientoComercial();
-                comportamientoComercial.setDescripcion("PRUEBA DE CONTRASTACI”N " + tbPruebaContrastacion.getNumPrueba() + ", POR USUARIO " + servicioUsuario.getDniUsuario() + " - " + servicioUsuario.getUsuarioLogueado());
+                comportamientoComercial.setDescripcion("PRUEBA DE CONTRASTACI√ìN " + tbPruebaContrastacion.getNumPrueba() + ", POR USUARIO " + servicioUsuario.getDniUsuario() + " - " + servicioUsuario.getUsuarioLogueado());
                 comportamientoComercial.setFechaProceso(tbPruebaContrastacion.getFecha());
                 comportamientoComercial.setIdTipoAnexo("101");
                 comportamientoComercial.setNumAnexo("" + tbPruebaContrastacion.getNumPrueba());
@@ -1390,7 +1390,7 @@ public class AdministrarMedidorBusiness implements AdministrarMedidorBusinessLoc
                 session.save(tbMedidorEnvioLaboratorio);
                 session.flush();
             }else{
-                throw new ExceptionComercial("DATOS VACÕOS");
+                throw new ExceptionComercial("DATOS VAC√çOS");
             }
         }finally {
             Sesion.cerrarSession(session);
@@ -1418,13 +1418,12 @@ public class AdministrarMedidorBusiness implements AdministrarMedidorBusinessLoc
             int idDistritoUsuario = usuarioCat.getDistrito();
             if (idProvinciaUsuario == 0 || (idProvinciaUsuario == tbDetalleClienteMedidor.getIdProvincia() && (idDistritoUsuario == 0 || idDistritoUsuario == tbDetalleClienteMedidor.getIdDistrito()))) {
                 Fecha fechaRetiro = new Fecha(tbDetalleClienteMedidor.getFechaInstalacion());
-                String msj =  "SE HA RETIRADO TEMPORALMENTE EL MEDIDOR N∞: " + tbDetalleClienteMedidor.getIdMedidor() + " AL  SUMINISTRO :" + tbDetalleClienteMedidor.getNumInscripcion() +" EL DÕA "+fechaRetiro.getFecha();
-//                administrarAlertasDAO.guardarNotificacion(tbDetalleClienteMedidor.getUsuario(), usuarioCat.getId_usuario(), msj);
+                String msj =  "SE HA RETIRADO TEMPORALMENTE EL MEDIDOR Nro: " + tbDetalleClienteMedidor.getIdMedidor() + " AL  SUMINISTRO :" + tbDetalleClienteMedidor.getNumInscripcion() +" EL D√çA "+fechaRetiro.getFecha();
 
             }
         }
     }
-    private void registrarComportamientoComercialEliminaciÛnMovimientoMedidor(Session s, TbDetalleClienteMedidorHistorico tbDetalleClienteMedidor) {
+    private void registrarComportamientoComercialEliminacionMovimientoMedidor(Session s, TbDetalleClienteMedidorHistorico tbDetalleClienteMedidor) {
         // REGISTRANDO COMPORTAMIENTO COMERCIAL
         TbSuministro tbSuministro = null;
         tbSuministro = (TbSuministro)s.getNamedQuery("TbSuministro.findByNumInscripcion")
@@ -1439,7 +1438,7 @@ public class AdministrarMedidorBusiness implements AdministrarMedidorBusinessLoc
             throw new ExceptionComercial("TIPO DE MOVIMIENTO NO ENCONTRADO: "+tbDetalleClienteMedidor.getIdTipoMovT());
         }
         TbComportamientoComercial comportamientoComercial = new TbComportamientoComercial();
-        comportamientoComercial.setDescripcion("SE ELIMIN” DETALLE CLIENTE MEDIDOR TIPO: " +param.getDescripcion()+ ", POR USUARIO " + servicioUsuario.getDniUsuario() + " - " + servicioUsuario.getUsuarioLogueado());
+        comportamientoComercial.setDescripcion("SE ELIMIN√ì DETALLE CLIENTE MEDIDOR TIPO: " +param.getDescripcion()+ ", POR USUARIO " + servicioUsuario.getDniUsuario() + " - " + servicioUsuario.getUsuarioLogueado());
         comportamientoComercial.setFechaProceso(Calendar.getInstance().getTime());
         comportamientoComercial.setIdTipoAnexo(Parametro.IdAnexo_ELIMINACION_DETALLE_CLIENTE_MEDIDOR.getVal());
         comportamientoComercial.setNumAnexo(tbDetalleClienteMedidor.getNumDetalle().toString());

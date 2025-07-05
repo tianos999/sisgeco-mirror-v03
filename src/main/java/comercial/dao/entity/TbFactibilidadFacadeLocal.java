@@ -7,7 +7,7 @@ package comercial.dao.entity;
 
 import comercial.entity.TbFactibilidad;
 import java.util.List;
-import javax.ejb.Local;
+import jakarta.ejb.Local;
 import org.hibernate.Session;
 
 /**

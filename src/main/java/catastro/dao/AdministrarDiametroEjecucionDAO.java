@@ -7,7 +7,7 @@ package catastro.dao;
 import comercial.dao.entity.TbDiametroEjecutorFacadeLocal;
 import comercial.entity.TbDiametroEjecutor;
 import java.util.List;
-import javax.ejb.Stateless;
+import jakarta.ejb.Stateless;
 import org.hibernate.Session;
 import pojo.ca_TableBeanBinding_DiametroEjecucion;
 

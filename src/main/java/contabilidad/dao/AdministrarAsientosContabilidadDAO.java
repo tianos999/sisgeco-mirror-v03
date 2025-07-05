@@ -313,8 +313,8 @@ public class AdministrarAsientosContabilidadDAO {
         try {
             numAsientoContableGenerado = DAOTbAsientosContables.insertarNumeroAsientoContable(s);
         } catch (Exception ex) {
-            verlog.warn("NO SE GUARDO NÚMERO DE ASIENTO CONTABLE " + ex.getMessage(), ex);
-            throw new RuntimeException("NO SE GUARDO NÚMERO DE ASIENTO CONTABLE " + ex.getMessage());
+            verlog.warn("NO SE GUARDO NÃšMERO DE ASIENTO CONTABLE " + ex.getMessage(), ex);
+            throw new RuntimeException("NO SE GUARDO NÃšMERO DE ASIENTO CONTABLE " + ex.getMessage());
         }
         return numAsientoContableGenerado;
     }

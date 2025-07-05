@@ -496,7 +496,7 @@ public class AdministrarPadronLecturasBusiness implements AdministrarPadronLectu
 						lectura.getIdHistoricoLecturas());
 				if (historicoLecturas == null)
 					throw new RuntimeException(
-							"NO SE ENCONTR” REGISTRO EN HIST”RICO DE LECTURAS. ARCHIVO PADR”N DE LECTURAS NO ES EL ORIGINAL");
+							"NO SE ENCONTR√ì REGISTRO EN HIST√ìRICO DE LECTURAS. ARCHIVO PADR√ìN DE LECTURAS NO ES EL ORIGINAL");
 				historicoLecturas = convertir_me_TableBeanBindingFileExcelAvanceLecturas_A_TbHistoricoLecturas(lectura,
 						historicoLecturas);
 				historicoLecturas.setLecturaFlagFinal(Boolean.TRUE);
@@ -507,8 +507,8 @@ public class AdministrarPadronLecturasBusiness implements AdministrarPadronLectu
 				avanceMedicion = administrarPadronLecturasDAOLocal.buscarRutaAvanceMedicionByNumInscripcion(s,
 						historicoLecturas.getTbSuministro().getNumInscripcion());
 				if (avanceMedicion == null)
-					throw new RuntimeException("NO SE ENCONTR” RUTA DE LECTURA DEL SUMINISTRO:"
-							+ historicoLecturas.getTbSuministro().getNumInscripcion() + " EN RUTA DE AVANCE MEDICI”N");
+					throw new RuntimeException("NO SE ENCONTR√ì RUTA DE LECTURA DEL SUMINISTRO:"
+							+ historicoLecturas.getTbSuministro().getNumInscripcion() + " EN RUTA DE AVANCE MEDICI√ìN");
 				if (num_corr_ruta_lectura != avanceMedicion.getTbRutaAvanceMedicionPK().getNumCorrRutaLectura()) {
 					if (actualizarRutaAvanceMedicion) {
 						avanceMedicionAnterior.setNroSuministrosLeidos(
@@ -524,7 +524,7 @@ public class AdministrarPadronLecturasBusiness implements AdministrarPadronLectu
 			}
 
 			administrarPadronLecturasDAOLocal.actualizarAvanceRutasPorPadron(s, historicos, tbFileExcelPadronLecturas);
-			// ACTUALIZANDO EL ⁄LTIMO LOTE DE RUTA AVANCE DE MEDICI”N
+			// ACTUALIZANDO EL √öLTIMO LOTE DE RUTA AVANCE DE MEDICI√ìN
 			avanceMedicion.setNroSuministrosLeidos(avanceMedicion.getNroSuministrosLeidos() + cantidad_leidos);
 			administrarPadronLecturasDAOLocal.actualizarRutaAvanceMedicion(s, avanceMedicion);
 			// ELIMINANDO PADRON DE LECTURAS DE TABLA TbFileExcelPadronLecturas
@@ -984,7 +984,7 @@ public class AdministrarPadronLecturasBusiness implements AdministrarPadronLectu
 						.setParameter("numCorrRuta", numCorrRuta).uniqueResult();
 
 				TbComportamientoComercial comportamientoComercial = new TbComportamientoComercial();
-				comportamientoComercial.setDescripcion("ASIGNACI”N RUTA LECTURA: " + tbRutaLectura.getIdRutaLectura()
+				comportamientoComercial.setDescripcion("ASIGNACI√ìN RUTA LECTURA: " + tbRutaLectura.getIdRutaLectura()
 						+ ", CON SECUENCIA: " + secuencia + " POR USUARIO " + servicioUsuario.getDniUsuario() + " - "
 						+ servicioUsuario.getUsuarioLogueado());
 				comportamientoComercial.setFechaProceso(Calendar.getInstance().getTime());
@@ -1712,7 +1712,7 @@ public class AdministrarPadronLecturasBusiness implements AdministrarPadronLectu
 				tbHistoricoLecturasLevantarCritica.setLecturaDiametroMayor(0);
 				tbHistoricoLecturasLevantarCritica.setLecturaDiametroMenor(0);
 			}
-		} else { // NO HAY LECTURA ANTERIOR POR PADR”N DE LECTURAS
+		} else { // NO HAY LECTURA ANTERIOR POR PADR√ìN DE LECTURAS
 			if (tbHistoricoLecturasLevantarCritica.getLecturaSupervisionCritica() != null) {
 				tbHistoricoLecturasLevantarCritica
 						.setLecturaDiametroMayor(tbHistoricoLecturasLevantarCritica.getLecturaSupervisionCritica());
@@ -1836,7 +1836,7 @@ public class AdministrarPadronLecturasBusiness implements AdministrarPadronLectu
 				tbHistoricoLecturas.setLecturaDiametroMayor(0);
 				tbHistoricoLecturas.setLecturaDiametroMenor(0);
 			}
-		} else { // NO HAY LECTURA ANTERIOR POR PADR”N DE LECTURAS
+		} else { // NO HAY LECTURA ANTERIOR POR PADR√ìN DE LECTURAS
 			if (tbHistoricoLecturas.getLecturaSupervisionCritica() != null) {
 				tbHistoricoLecturas.setLecturaDiametroMayor(tbHistoricoLecturas.getLecturaSupervisionCritica());
 			}
@@ -2449,7 +2449,7 @@ public class AdministrarPadronLecturasBusiness implements AdministrarPadronLectu
 			verificarSuministro(tbSuministro);
 			servicioUsuario.verificarUsuarioProvDist(tbSuministro.getIdProvincia(), tbSuministro.getIdDistrito());
 			verificarServicioSuministro(tbSuministro);
-			// SE COMENT” VERIFICACI”N SUMINISTRO TIENE MEDIDOR SEG⁄N CORREO DEL SR. JUAN
+			// SE COMENTO VERIFICACI√ìN SUMINISTRO TIENE MEDIDOR SEG√öN CORREO DEL SR. JUAN
 			// MORALES RIVAS
 			// verificarSuministroTieneMedidor(s, numInscripcion);
 			TO_SuministroHeader suministroHeader = Utiles_Convert_Entidad_TO.convierteSuministroHeaderATO(tbSuministro);
@@ -2517,7 +2517,7 @@ public class AdministrarPadronLecturasBusiness implements AdministrarPadronLectu
 
 	private void verificarServicioSuministro(TbSuministro tbSuministro) throws ExceptionComercial {
 		if (tbSuministro.getIdTipoServicioT().equals(Parametro.IdTipoServicioT_DESAGUE.getVal())) {
-			throw new ExceptionComercial("SUMINISTRO SOLO CUENTA CON SERVICIO DE DESAG‹E. NO PUEDE ASIGNAR VOLUMEN");
+			throw new ExceptionComercial("SUMINISTRO SOLO CUENTA CON SERVICIO DE DESAG√öE. NO PUEDE ASIGNAR VOLUMEN");
 		}
 		if (tbSuministro.getIdTipoServicioT().equals(Parametro.IdTipoServicioT_SIN_SERVICIO.getVal())) {
 			throw new ExceptionComercial("SUMINISTRO SIN SERVICIOS. NO PUEDE ASIGNAR VOLUMEN");
@@ -2529,7 +2529,7 @@ public class AdministrarPadronLecturasBusiness implements AdministrarPadronLectu
 			throw new ExceptionComercial("SUMINISTRO CUENTA CON SERVICIO DE AGUA. NO PUEDE ASIGNAR VOLUMEN");
 		}
 		if (tbSuministro.getIdTipoServicioT().equals(Parametro.IdTipoServicioT_AGUA.getVal())) {
-			throw new ExceptionComercial("SUMINISTRO NO CUENTA CON SERVICIO DE DESAG‹E. NO PUEDE ASIGNAR VOLUMEN");
+			throw new ExceptionComercial("SUMINISTRO NO CUENTA CON SERVICIO DE DESAG√öE. NO PUEDE ASIGNAR VOLUMEN");
 		}
 		if (tbSuministro.getIdTipoServicioT().equals(Parametro.IdTipoServicioT_SIN_SERVICIO.getVal())) {
 			throw new ExceptionComercial("SUMINISTRO SIN SERVICIOS. NO PUEDE ASIGNAR VOLUMEN");
@@ -2545,9 +2545,9 @@ public class AdministrarPadronLecturasBusiness implements AdministrarPadronLectu
 					.setParameter("numInscripcion", num_inscripcion).getResultList();
 
 			if (lista != null && !lista.isEmpty()) {
-				TbDetalleClienteMedidorHistorico tbDetalleClienteMedidorHistorico = lista.get(0);// Obtengo el ˙ltimo
+				TbDetalleClienteMedidorHistorico tbDetalleClienteMedidorHistorico = lista.get(0);// Obtengo el ultimo
 																									// movimiento. Lista
-																									// est· ordenada
+																									// esta ordenada
 																									// descendentemente.
 				if (tbDetalleClienteMedidorHistorico.getIdTipoMovT()
 						.equals(Parametro.IdTipoMovimientoT_INSTALACION.getVal())) {
@@ -2653,7 +2653,7 @@ public class AdministrarPadronLecturasBusiness implements AdministrarPadronLectu
 					.list();
 
 			if (lista == null || lista.isEmpty()) {
-				throw new ExceptionComercial("SUMINISTRO NO TIENE LECTURAS Y/O CRÕTICAS EN EL PERIODO SELECCIONADO");
+				throw new ExceptionComercial("SUMINISTRO NO TIENE LECTURAS Y/O CR√çTICAS EN EL PERIODO SELECCIONADO");
 			}
 		} finally {
 			Sesion.cerrarSession(s);
@@ -2867,7 +2867,7 @@ public class AdministrarPadronLecturasBusiness implements AdministrarPadronLectu
 					.uniqueResultOptional().orElse(null);
 
 			if (tbCicloMedicion == null) {
-				throw new ExceptionComercial("NO SE ENCONTR” CICLO DE MEDICI”N AL SUMINISTRO N∞ " + numSuministro);
+				throw new ExceptionComercial("NO SE ENCONTR√ì CICLO DE MEDICI√ìN AL SUMINISTRO Nro " + numSuministro);
 			}
 
 			tbPeriodoPK = new TbPeriodoPK(tbCicloMedicion.getTbCicloMedicionPK().getIdPeriodoAnio(),
@@ -2976,7 +2976,7 @@ public class AdministrarPadronLecturasBusiness implements AdministrarPadronLectu
 			tbHistoricoLecturasTmp = administrarPadronLecturasDAOLocal.buscarHistoricoLecturas(session,
 					tO_LecturaSuministro.getNumHistoricoLectura());
 			if (tbHistoricoLecturasTmp == null) {
-				throw new ExceptionComercial("NO SE ENCONTR” REGISTRO EN HIST”RICO DE LECTURAS.");
+				throw new ExceptionComercial("NO SE ENCONTR√ì REGISTRO EN HIST√ìRICO DE LECTURAS.");
 			}
 			if (tbHistoricoLecturasTmp.getLecturaFlagFinal()) {
 				throw new ExceptionComercial("LECTURA DEL SUMINISTRO ES FINAL.");
@@ -3041,7 +3041,7 @@ public class AdministrarPadronLecturasBusiness implements AdministrarPadronLectu
 			if (tipoCritica != null) {
 				Parametro parametroTipoCritica = Parametro.getTipoLecturaCritica(tipoCritica);
 				if (parametroTipoCritica == null) {
-					throw new ExceptionComercial("TIPO DE CRÕTICA NO ENCONTRADO");
+					throw new ExceptionComercial("TIPO DE CR√çTICA NO ENCONTRADO");
 				}
 				if (!tipoCritica.equals(Parametro.IdTipoLecturaCriticaT_APROBADA.getVal())) {
 					tbHistoricoLecturasTmp
@@ -3073,8 +3073,8 @@ public class AdministrarPadronLecturasBusiness implements AdministrarPadronLectu
 			TbRutaAvanceMedicion tbRutaAvanceMedicion = administrarPadronLecturasDAOLocal
 					.buscarRutaAvanceMedicionByNumInscripcion(session, tbSuministro.getNumInscripcion());
 			if (tbRutaAvanceMedicion == null) {
-				throw new RuntimeException("NO SE ENCONTR” RUTA DE LECTURA DEL SUMINISTRO:"
-						+ tbSuministro.getNumInscripcion() + " EN RUTA DE AVANCE MEDICI”N");
+				throw new RuntimeException("NO SE ENCONTR√ì RUTA DE LECTURA DEL SUMINISTRO:"
+						+ tbSuministro.getNumInscripcion() + " EN RUTA DE AVANCE MEDICI√ìN");
 			}
 			int nroSuministrosLeidos = tbRutaAvanceMedicion.getNroSuministrosLeidos();
 			tbRutaAvanceMedicion.setNroSuministrosLeidos(nroSuministrosLeidos + 1);
@@ -3159,7 +3159,7 @@ public class AdministrarPadronLecturasBusiness implements AdministrarPadronLectu
 		tbResultados.setFechaEjecucion(tbHistoricoLecturas.getFechaLectura());
 		tbResultados.setIdUsuario(tbHistoricoLecturas.getIdUsuarioCorreccionLectura());
 		tbResultados.setFlagEjecutada(Boolean.TRUE);
-		// Tiene observaciÛn
+		// Tiene observacion
 		TbMedicionCodigos tbMedicionCodigos = null;
 		if (tbHistoricoLecturas.getIdTipoObservacionT() != null && !tbHistoricoLecturas.getIdTipoObservacionT()
 				.equals(Parametro.idTipoObservacion_SIN_OBSERVACION.getVal())) { // "-1")) {
@@ -3222,7 +3222,7 @@ public class AdministrarPadronLecturasBusiness implements AdministrarPadronLectu
 
 			if (tbIdentificacionConsumoAtipico != null) {
 				throw new ExceptionComercial(
-						"YA SE REGISTR” IDENTIFICACI”N E INVESTIGACI”N DE CONSUMO ATÕPICO DE SUMINISTRO N∞ "
+						"YA SE REGISTR√ì IDENTIFICACI√ìN E INVESTIGACI√ìN DE CONSUMO AT√çPICO DE SUMINISTRO Nro "
 								+ numInscripcion + " EN EL PERIODO " + mes + " " + anio);
 			}
 
@@ -3241,16 +3241,16 @@ public class AdministrarPadronLecturasBusiness implements AdministrarPadronLectu
 					|| (Boolean.FALSE.equals(tbConsumosAtipicosPeriodo.getFlagAtipica())
 							&& tbConsumosAtipicosPeriodo.getLecturaPrimera() != null && tbConsumosAtipicosPeriodo
 									.getLecturaPrimera().equals(tbConsumosAtipicosPeriodo.getLecturaFinal()))) {
-				throw new ExceptionComercial("NO SE DETECT” LECTURA ATÕPICA DEL SUMINISTRO N∞ " + numInscripcion
+				throw new ExceptionComercial("NO SE DETECT√ì LECTURA AT√çPICA DEL SUMINISTRO Nro " + numInscripcion
 						+ " EN EL PERIODO " + mes + " " + anio);
 			}
 
-			// BUSCAMOS DATOS DE CONSUMO ATÕPICO
+			// BUSCAMOS DATOS DE CONSUMO AT√çPICO
 			dataInformeConsumoAtipico = administrarPadronLecturasDAOLocal.buscarDataParaInformeConsumoAtipicoOficio(s,
 					numInscripcion, mes, anio);
 
 			// Buscamos que no haya tenido un mes procedimiento valido (esto sigue siendo
-			// funciÛn SQL nativa)
+			// funcion SQL nativa)
 			Boolean flagExisteMesProcesoValido = s
 					.createNativeQuery("select * from f_existe_mes_proceso_valido_consumo_atipico(?,?,?);",
 							Boolean.class)
@@ -3292,7 +3292,7 @@ public class AdministrarPadronLecturasBusiness implements AdministrarPadronLectu
 					.orElse(null);
 
 			if (tbConsumosAtipicosPeriodo == null) {
-				throw new ExceptionComercial("NO SE ENCONTR” CONSUMO ATÕPICO DE SUMINISTRO N∞ "
+				throw new ExceptionComercial("NO SE ENCONTR√ì CONSUMO AT√çPICO DE SUMINISTRO Nro "
 						+ dataInformeConsumoAtipico.getNumInscripcion() + " EN EL PERIODO "
 						+ dataInformeConsumoAtipico.getIdPeriodoMes() + " "
 						+ dataInformeConsumoAtipico.getIdPeriodoAnio());
@@ -3314,7 +3314,7 @@ public class AdministrarPadronLecturasBusiness implements AdministrarPadronLectu
 
 			if (tbIdentificacionConsumoAtipicoOld != null) {
 				throw new ExceptionComercial(
-						"YA SE REGISTR” IDENTIFICACI”N E INVESTIGACI”N DE CONSUMO ATÕPICO DE SUMINISTRO N∞ "
+						"YA SE REGISTR√ì IDENTIFICACI√ìN E INVESTIGACI√ìN DE CONSUMO AT√çPICO DE SUMINISTRO Nro "
 								+ dataInformeConsumoAtipico.getNumInscripcion() + " EN EL PERIODO "
 								+ dataInformeConsumoAtipico.getIdPeriodoMes() + " "
 								+ dataInformeConsumoAtipico.getIdPeriodoAnio());
@@ -3351,7 +3351,7 @@ public class AdministrarPadronLecturasBusiness implements AdministrarPadronLectu
 				}
 			}
 
-			// Resto de lÛgica de persistencia igual que en tu cÛdigo original...
+			// Resto de logica de persistencia igual que en tu c√≥digo original...
 			tbIdentificacionConsumoAtipico
 					.setIdTipoInformeAtipicoT(dataInformeConsumoAtipico.getIdTipoInformeAtipicoT());
 			tbIdentificacionConsumoAtipico.setIdAreaResponsableT(dataInformeConsumoAtipico.getIdAreaResponsableT());
@@ -3454,11 +3454,11 @@ public class AdministrarPadronLecturasBusiness implements AdministrarPadronLectu
 					.uniqueResultOptional().orElse(null);
 
 			if (tbConsumosAtipicosPeriodo == null) {
-				throw new ExceptionComercial("NO SE ENCONTR” LECTURA ATÕPICA DEL SUMINISTRO N∞ " + numInscripcion
+				throw new ExceptionComercial("NO SE ENCONTR√ì LECTURA AT√çPICA DEL SUMINISTRO Nro " + numInscripcion
 						+ " EN EL PERIODO " + mes + " " + anio);
 			}
 
-			// BUSCAMOS DATOS DE CONSUMO ATÕPICO
+			// BUSCAMOS DATOS DE CONSUMO AT√çPICO
 			dataInformeConsumoAtipico = administrarPadronLecturasDAOLocal.buscarDataParaInformeConsumoAtipicoOficio(s,
 					numInscripcion, mes, anio);
 		} finally {
@@ -3484,11 +3484,11 @@ public class AdministrarPadronLecturasBusiness implements AdministrarPadronLectu
 					.uniqueResultOptional().orElse(null);
 
 			if (tbConsumosAtipicosPeriodo == null) {
-				throw new ExceptionComercial("NO SE ENCONTR” LECTURA ATÕPICA DEL SUMINISTRO N∞ " + numInscripcion
+				throw new ExceptionComercial("NO SE ENCONTR√ì LECTURA AT√çPICA DEL SUMINISTRO Nro " + numInscripcion
 						+ " EN EL PERIODO " + mes + " " + anio);
 			}
 
-			// BUSCAMOS DATOS DE CONSUMO ATÕPICO
+			// BUSCAMOS DATOS DE CONSUMO AT√çPICO
 			dataInformeConsumoAtipico = administrarPadronLecturasDAOLocal.buscarDataDeInformeConsumoAtipicoOficio(s,
 					numInscripcion, mes, anio);
 		} finally {
@@ -3518,7 +3518,7 @@ public class AdministrarPadronLecturasBusiness implements AdministrarPadronLectu
 					.setParameter("idPeriodoMes", dataInspeccionConsumoAtipico.getIdPeriodoMes())
 					.setParameter("flagAtipica", Boolean.TRUE).uniqueResultOptional().orElse(null);
 			if (tbConsumosAtipicosPeriodo == null) {
-				throw new ExceptionComercial("NO SE DETECT” LECTURA ATÕPICA DEL SUMINISTRO N∞ "
+				throw new ExceptionComercial("NO SE DETECT√ì LECTURA AT√çPICA DEL SUMINISTRO Nro "
 						+ dataInspeccionConsumoAtipico.getNumInscripcion() + " EN EL PERIODO "
 						+ dataInspeccionConsumoAtipico.getIdPeriodoMes() + " "
 						+ dataInspeccionConsumoAtipico.getIdPeriodoAnio());
@@ -3671,34 +3671,34 @@ public class AdministrarPadronLecturasBusiness implements AdministrarPadronLectu
 					.uniqueResultOptional().orElse(null);
 
 			if (tbConsumosAtipicosPeriodo == null) {
-				throw new ExceptionComercial("NO SE ENCONTR” LECTURA ATÕPICA DEL SUMINISTRO N∞ " + numInscripcion
+				throw new ExceptionComercial("NO SE ENCONTR√ì LECTURA AT√çPICA DEL SUMINISTRO Nro " + numInscripcion
 						+ " EN EL PERIODO " + mes + " " + anio);
 			}
 			if (tbConsumosAtipicosPeriodo.getIdCorrDecision() != null) {
-				throw new ExceptionComercial("YA SE REGISTR” DECISI”N DE CONSUMO ATÕPICO DE SUMINISTRO N∞ "
+				throw new ExceptionComercial("YA SE REGISTR√ì DECISI√ìN DE CONSUMO AT√çPICO DE SUMINISTRO Nro "
 						+ numInscripcion + " EN EL PERIODO " + mes + " " + anio);
 			}
-			// Buscar Promedio V·lido
+			// Buscar Promedio Valido
 			Integer promedioValido = s
 					.createNativeQuery("select * from f_obtener_promedio_valido(?,?,?);", Integer.class)
 					.setParameter(1, numInscripcion).setParameter(2, mes).setParameter(3, anio).uniqueResultOptional()
 					.orElse(null);
-			// BUSCAMOS DATOS DE CONSUMO ATÕPICO
+			// BUSCAMOS DATOS DE CONSUMO AT√çPICO
 			dataInformeConsumoAtipico = administrarPadronLecturasDAOLocal.buscarDataDeInformeConsumoAtipicoOficio(s,
 					numInscripcion, mes, anio);
 			dataInformeConsumoAtipico.setPromedioValido(promedioValido);
 
-			// Evaluamos decisiÛn
+			// Evaluamos decision
 			boolean continuar = true;
 			if (dataInformeConsumoAtipico.getIdCorrIdentificacion() == null) {
-				throw new ExceptionComercial("NO HA REGISTRADO IDENTIFICACI”N DE CONSUMO ATÕPICO DE SUMINISTRO N∞ "
+				throw new ExceptionComercial("NO HA REGISTRADO IDENTIFICACI√ìN DE CONSUMO AT√çPICO DE SUMINISTRO Nro "
 						+ numInscripcion + " EN EL PERIODO " + mes + " " + anio);
 			} else if (dataInformeConsumoAtipico.getFlagTuvoMesProcedimientoValido() != null
 					&& dataInformeConsumoAtipico.getFlagTuvoMesProcedimientoValido()) {
-				mensaje = ", SE DETECT” PROCEDIMIENTO V¡LIDO DE CONSUMO ATÕPICO EN EL(LOS) MES(ES): "
+				mensaje = ", SE DETECT√ì PROCEDIMIENTO V√ÅLIDO DE CONSUMO AT√çPICO EN EL(LOS) MES(ES): "
 						+ (dataInformeConsumoAtipico.getMesProcedimientoValido()) + ". "
 						+ (dataInformeConsumoAtipico.getDiferenciaLecturas() == null
-								? "NO SE ENCONTR” DIFERENCIA LECTURAS"
+								? "NO SE ENCONTR√ì DIFERENCIA LECTURAS"
 								: "");
 				dataInformeConsumoAtipico
 						.setIdModalidadFacturacionDecision(Parametro.IdOrigenConsumo_DifLecturas.getVal());
@@ -3708,19 +3708,19 @@ public class AdministrarPadronLecturasBusiness implements AdministrarPadronLectu
 				continuar = false;
 			} else if (dataInformeConsumoAtipico.getIdCorrIdentificacion() == null) {
 				throw new ExceptionComercial(
-						"NO HA REGISTRADO IDENTIFICACI”N E INVESTIGACI”N DE CONSUMO ATÕPICO DE SUMINISTRO N∞ "
+						"NO HA REGISTRADO IDENTIFICACI√ìN E INVESTIGACI√ìN DE CONSUMO AT√çPICO DE SUMINISTRO Nro "
 								+ numInscripcion + " EN EL PERIODO " + mes + " " + anio);
 			} else if (dataInformeConsumoAtipico.getIdCorrInspeccionInterna() == null) {
 				throw new ExceptionComercial(
-						"NO HA REGISTRADO INSPECCI”N INTERNA Y EXTERNA DE CONSUMO ATÕPICO DE SUMINISTRO N∞ "
+						"NO HA REGISTRADO INSPECCI√ìN INTERNA Y EXTERNA DE CONSUMO AT√çPICO DE SUMINISTRO Nro "
 								+ numInscripcion + " EN EL PERIODO " + mes + " " + anio);
 			} else {
 				if (dataInformeConsumoAtipico.getFlagInspeccionExternaRealizada()) {
 					if (dataInformeConsumoAtipico.getFlagFugaCaja()) {
 						if (dataInformeConsumoAtipico.getFlagFugaCajaDespuesMedidor()) {
-							mensaje = ", TIENE FUGA EN CAJA, DESPU…S DE MEDIDOR. "
+							mensaje = ", TIENE FUGA EN CAJA, DESPU√âS DE MEDIDOR. "
 									+ (dataInformeConsumoAtipico.getPromedioValido() == null
-											? "NO SE ENCONTR” PROMEDIO V¡LIDO"
+											? "NO SE ENCONTR√ì PROMEDIO V√ÅLIDO"
 											: "");
 							dataInformeConsumoAtipico
 									.setIdModalidadFacturacionDecision(Parametro.IdOrigenConsumo_Promedio.getVal());
@@ -3738,7 +3738,7 @@ public class AdministrarPadronLecturasBusiness implements AdministrarPadronLectu
 							if (dataInformeConsumoAtipico.getFlagFugasVisiblesInterna()) {
 								mensaje = ", TIENE FUGA VISIBLE. "
 										+ (dataInformeConsumoAtipico.getDiferenciaLecturas() == null
-												? "NO SE ENCONTR” DIFERENCIA LECTURAS"
+												? "NO SE ENCONTR√ì DIFERENCIA LECTURAS"
 												: "");
 								dataInformeConsumoAtipico.setIdModalidadFacturacionDecision(
 										Parametro.IdOrigenConsumo_DifLecturas.getVal());
@@ -3748,17 +3748,17 @@ public class AdministrarPadronLecturasBusiness implements AdministrarPadronLectu
 							} else if (dataInformeConsumoAtipico.getFlagFugasNoVisiblesInterna()) {
 								if (dataInformeConsumoAtipico.getIdCorrNotificacionInspeccionReparacion() == null) {
 									throw new ExceptionComercial(
-											"NO HA REGISTRADO NOTIFICACI”N DE INSPECCI”N DE REPARACI”N DE FUGAS DE CONSUMO ATÕPICO DE SUMINISTRO N∞ "
+											"NO HA REGISTRADO NOTIFICACI√ìN DE INSPECCI√ìN DE REPARACI√ìN DE FUGAS DE CONSUMO AT√çPICO DE SUMINISTRO Nro "
 													+ numInscripcion + " EN EL PERIODO " + mes + " " + anio);
 								} else if (dataInformeConsumoAtipico.getIdCorrInspeccionInternaReparacion() == null) {
 									throw new ExceptionComercial(
-											"NO HA REGISTRADO INSPECCI”N DE REPARACI”N DE FUGAS DE CONSUMO ATÕPICO DE SUMINISTRO N∞ "
+											"NO HA REGISTRADO INSPECCI√ìN DE REPARACI√ìN DE FUGAS DE CONSUMO AT√çPICO DE SUMINISTRO Nro "
 													+ numInscripcion + " EN EL PERIODO " + mes + " " + anio);
 								} else if (dataInformeConsumoAtipico.getFlagInspeccionInternaReparacionRealizada()) {
 									if (dataInformeConsumoAtipico.getFlagFugasNoVisiblesInternaReparadas()) {
 										mensaje = ", LAS FUGAS NO VISIBLES FUERON REPARADAS. "
 												+ (dataInformeConsumoAtipico.getPromedioValido() == null
-														? "NO SE ENCONTR” PROMEDIO V¡LIDO"
+														? "NO SE ENCONTR√ì PROMEDIO V√ÅLIDO"
 														: "");
 										dataInformeConsumoAtipico.setIdModalidadFacturacionDecision(
 												Parametro.IdOrigenConsumo_Promedio.getVal());
@@ -3768,7 +3768,7 @@ public class AdministrarPadronLecturasBusiness implements AdministrarPadronLectu
 									} else {
 										mensaje = ",  LAS FUGAS NO VISIBLES NO FUERON REPARADAS. "
 												+ (dataInformeConsumoAtipico.getDiferenciaLecturas() == null
-														? "NO SE ENCONTR” DIFERENCIA LECTURAS"
+														? "NO SE ENCONTR√ì DIFERENCIA LECTURAS"
 														: "");
 										dataInformeConsumoAtipico.setIdModalidadFacturacionDecision(
 												Parametro.IdOrigenConsumo_DifLecturas.getVal());
@@ -3777,9 +3777,9 @@ public class AdministrarPadronLecturasBusiness implements AdministrarPadronLectu
 										dataInformeConsumoAtipico.setIdTipoDecisionCalculada("4");// TDCRDCA_Med
 									}
 								} else if (dataInformeConsumoAtipico.getFlagCausaTitularInternaReparacion()) {
-									mensaje = ", NO SE REALIZ” INSPECCION REPARACI”N FUGAS POR CAUSA ATRIBUIBLE AL TITULAR DE LA CONEXI”N O AL USUARIO. "
+									mensaje = ", NO SE REALIZ√ì INSPECCION REPARACI√ìN FUGAS POR CAUSA ATRIBUIBLE AL TITULAR DE LA CONEXI√ìN O AL USUARIO. "
 											+ (dataInformeConsumoAtipico.getDiferenciaLecturas() == null
-													? "NO SE ENCONTR” DIFERENCIA LECTURAS"
+													? "NO SE ENCONTR√ì DIFERENCIA LECTURAS"
 													: "");
 									dataInformeConsumoAtipico.setIdModalidadFacturacionDecision(
 											Parametro.IdOrigenConsumo_DifLecturas.getVal());
@@ -3787,9 +3787,9 @@ public class AdministrarPadronLecturasBusiness implements AdministrarPadronLectu
 											dataInformeConsumoAtipico.getDiferenciaLecturas());
 									dataInformeConsumoAtipico.setIdTipoDecisionCalculada("5");// TDCRDCA_Med
 								} else {
-									mensaje = ", NO SE REALIZ” INSPECCION REPARACI”N FUGAS POR CAUSA ATRIBUIBLE A EPS GRAU. "
+									mensaje = ", NO SE REALIZ√ì INSPECCION REPARACI√ìN FUGAS POR CAUSA ATRIBUIBLE A EPS GRAU. "
 											+ (dataInformeConsumoAtipico.getPromedioValido() == null
-													? "NO SE ENCONTR” PROMEDIO V¡LIDO"
+													? "NO SE ENCONTR√ì PROMEDIO V√ÅLIDO"
 													: "");
 									dataInformeConsumoAtipico.setIdModalidadFacturacionDecision(
 											Parametro.IdOrigenConsumo_Promedio.getVal());
@@ -3800,7 +3800,7 @@ public class AdministrarPadronLecturasBusiness implements AdministrarPadronLectu
 							}
 						} else {
 							mensaje = ", NO EXISTEN FUGAS. " + (dataInformeConsumoAtipico.getPromedioValido() == null
-									? "NO SE ENCONTR” PROMEDIO V¡LIDO"
+									? "NO SE ENCONTR√ì PROMEDIO V√ÅLIDO"
 									: "");
 							dataInformeConsumoAtipico
 									.setIdModalidadFacturacionDecision(Parametro.IdOrigenConsumo_Promedio.getVal());
@@ -3810,9 +3810,9 @@ public class AdministrarPadronLecturasBusiness implements AdministrarPadronLectu
 						}
 					} else {
 						if (dataInformeConsumoAtipico.getFlagCausaTitularInterna()) {
-							mensaje = ", NO SE REALIZ” INSPECCI”N POR CAUSA ATRIBUIBLE AL TITULAR DE LA CONEXI”N O AL USUARIO. "
+							mensaje = ", NO SE REALIZ√ì INSPECCI√ìN POR CAUSA ATRIBUIBLE AL TITULAR DE LA CONEXI√ìN O AL USUARIO. "
 									+ (dataInformeConsumoAtipico.getDiferenciaLecturas() == null
-											? "NO SE ENCONTR” DIFERENCIA LECTURAS"
+											? "NO SE ENCONTR√ì DIFERENCIA LECTURAS"
 											: "");
 							dataInformeConsumoAtipico
 									.setIdModalidadFacturacionDecision(Parametro.IdOrigenConsumo_DifLecturas.getVal());
@@ -3820,9 +3820,9 @@ public class AdministrarPadronLecturasBusiness implements AdministrarPadronLectu
 									.setVolumenFacturadoDecision(dataInformeConsumoAtipico.getDiferenciaLecturas());
 							dataInformeConsumoAtipico.setIdTipoDecisionCalculada("8");// TDCRDCA_Med
 						} else {
-							mensaje = ", NO SE REALIZ” INSPECCI”N POR CAUSA ATRIBUIBLE A EPS GRAU. "
+							mensaje = ", NO SE REALIZ√ì INSPECCI√ìN POR CAUSA ATRIBUIBLE A EPS GRAU. "
 									+ (dataInformeConsumoAtipico.getPromedioValido() == null
-											? "NO SE ENCONTR” PROMEDIO V¡LIDO"
+											? "NO SE ENCONTR√ì PROMEDIO V√ÅLIDO"
 											: "");
 							dataInformeConsumoAtipico
 									.setIdModalidadFacturacionDecision(Parametro.IdOrigenConsumo_Promedio.getVal());
@@ -3866,11 +3866,11 @@ public class AdministrarPadronLecturasBusiness implements AdministrarPadronLectu
 					.setParameter("flagAtipica", Boolean.TRUE).uniqueResultOptional().orElse(null);
 
 			if (tbConsumosAtipicosPeriodo == null) {
-				throw new ExceptionComercial("NO SE DETECT” LECTURA ATÕPICA DEL SUMINISTRO N∞ " + numInscripcion
+				throw new ExceptionComercial("NO SE DETECT√ì LECTURA AT√çPICA DEL SUMINISTRO Nro " + numInscripcion
 						+ " EN EL PERIODO " + mes + " " + anio);
 			}
 			if (tbConsumosAtipicosPeriodo.getIdCorrDecision() != null) {
-				throw new ExceptionComercial("YA SE REGISTR” DECISI”N DE CONSUMO ATÕPICO DE SUMINISTRO N∞ "
+				throw new ExceptionComercial("YA SE REGISTR√ì DECISI√ìN DE CONSUMO AT√çPICO DE SUMINISTRO Nro "
 						+ numInscripcion + " EN EL PERIODO " + mes + " " + anio);
 			}
 			tbConsumoAtipicoDecision = new TbConsumoAtipicoDecision();
@@ -3961,7 +3961,7 @@ public class AdministrarPadronLecturasBusiness implements AdministrarPadronLectu
 				SimpleDateFormat formatter = new SimpleDateFormat("dd/MM/yyyy");
 				String fecha1 = formatter.format(presionContinuidad.getFechaLectura());
 				throw new ExceptionComercial("SUMINISTRO " + presionContinuidad.getNumInscripcion()
-						+ " YA CUENTA CON REGISTRO DE PRESION Y CONTINUIDAD N∞ "
+						+ " YA CUENTA CON REGISTRO DE PRESION Y CONTINUIDAD Nro "
 						+ presionContinuidad.getIdCorrPresionContinuidad() + " CON FECHA " + fecha1);
 			} else {
 				s.persist(tbPresionContinuidad);

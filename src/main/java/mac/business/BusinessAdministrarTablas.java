@@ -901,15 +901,15 @@ public class BusinessAdministrarTablas implements BusinessAdministrarTablasLocal
         TbTasaMunicipal tbTasaMunicipal = null;
         try {
             s = Sesion.getSesionComercial();
-            // 1. Obt�n CriteriaBuilder
+            // 1. Obten CriteriaBuilder
             CriteriaBuilder cb = s.getCriteriaBuilder();
             // 2. Crea CriteriaQuery
             CriteriaQuery<TbTasaMunicipal> cq = cb.createQuery(TbTasaMunicipal.class);
             // 3. Define el root (FROM)
             Root<TbTasaMunicipal> root = cq.from(TbTasaMunicipal.class);
-            // 4. Agrega la condici�n WHERE
+            // 4. Agrega la condicion WHERE
             cq.select(root).where(cb.equal(root.get("idCorrTasaMunicipal"), idCorrTasaMunicipal));
-            // 5. Ejecuta y obtiene el resultado �nico
+            // 5. Ejecuta y obtiene el resultado unico
             tbTasaMunicipal = s.createQuery(cq).uniqueResult();
         } catch (Exception e) {
             throw e;
@@ -1081,15 +1081,15 @@ public class BusinessAdministrarTablas implements BusinessAdministrarTablasLocal
 		TbTasaMunicipal tbTasaMunicipal = null;
 		try {
 			s = Sesion.getSesionComercial();
-			// 1. Obt�n CriteriaBuilder
+			// 1. Obten CriteriaBuilder
 			CriteriaBuilder cb = s.getCriteriaBuilder();
 			// 2. Crea CriteriaQuery
 			CriteriaQuery<TbTasaMunicipal> cq = cb.createQuery(TbTasaMunicipal.class);
 			// 3. Define el root (FROM)
 			Root<TbTasaMunicipal> root = cq.from(TbTasaMunicipal.class);
-			// 4. Agrega la condici�n WHERE
+			// 4. Agrega la condicion WHERE
 			cq.select(root).where(cb.equal(root.get("idCorrTasaMunicipal"), idCorrTasaMunicipal));
-			// 5. Ejecuta y obtiene el resultado �nico
+			// 5. Ejecuta y obtiene el resultado unico
 			tbTasaMunicipal = s.createQuery(cq).uniqueResult();
 		} catch (Exception e) {
 			throw e;

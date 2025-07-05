@@ -5,7 +5,7 @@
 package comercial.dao.entity;
 
 import comercial.entity.TbClienteDireccion;
-import javax.ejb.Stateless;
+import jakarta.ejb.Stateless;
 
 /**
  *

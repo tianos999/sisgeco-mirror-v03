@@ -38,7 +38,7 @@ public abstract class AbstractFacade<T> {
 		Transaction tx = null;
 		try {
 			tx = s.beginTransaction();
-			s.merge(entity); // mejor que update, más robusto
+			s.merge(entity); // mejor que update, mas robusto
 			tx.commit();
 		} catch (Exception e) {
 			if (tx != null) {

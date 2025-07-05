@@ -85,7 +85,7 @@ public class MyAuthenticationProvider extends AbstractUserDetailsAuthenticationP
               tbPagoProgramadoEjecucion.setFecha(new Fecha().getDate());
               tbPagoProgramadoEjecucion.setFechaRegistro(fechaActual.getDate());
               tbPagoProgramadoEjecucion.setObservacion(
-                  "PAGO PROGRAMADO ACTIVADO POR USUARIO " + eposta + " EN INICIO DE SESIÓN");
+                  "PAGO PROGRAMADO ACTIVADO POR USUARIO " + eposta + " EN INICIO DE SESIÃ“N");
               s.persist(tbPagoProgramadoEjecucion);
               s.flush();
             } else {
@@ -109,8 +109,8 @@ public class MyAuthenticationProvider extends AbstractUserDetailsAuthenticationP
                   ">>> ERROR AL EJECUTAR PAGO PROGRAMADO ACTIVADO POR USUARIO " + e.getMessage());
             } finally {
               Sesion.cerrarSession(s);
-              System.out.println(">>> FIN DE EJECUCIÓN PAGO PROGRAMADO ACTIVADO POR USUARIO");
-              verlog.info(">>> FIN DE EJECUCIÓN PAGO PROGRAMADO ACTIVADO POR USUARIO.");
+              System.out.println(">>> FIN DE EJECUCIÃ“N PAGO PROGRAMADO ACTIVADO POR USUARIO");
+              verlog.info(">>> FIN DE EJECUCIÃ“N PAGO PROGRAMADO ACTIVADO POR USUARIO.");
             }
           }
         }

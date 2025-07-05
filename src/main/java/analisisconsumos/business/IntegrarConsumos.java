@@ -49,7 +49,7 @@ public class IntegrarConsumos implements IntegrarConsumosLocal {
 						}
 					}
 				} else {
-					ban = "El Trabajo de Integraci�n de Resultados no puede ser iniciado";
+					ban = "El Trabajo de Integración de Resultados no puede ser iniciado";
 				}
 			} else {
 				ban = "El Trabajo de Integración de Resultados ya ha sido iniciado";

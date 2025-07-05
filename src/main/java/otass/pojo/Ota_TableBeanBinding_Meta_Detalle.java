@@ -28,7 +28,7 @@ import jakarta.persistence.SqlResultSetMapping;
 
 public class Ota_TableBeanBinding_Meta_Detalle implements Serializable {
 
-	@Id // NO HAY PORBLEMA SI EL SP TIENE M¡S COLUMNAS.
+	@Id // NO HAY PORBLEMA SI EL SP TIENE M√ÅS COLUMNAS.
 	private Long idMetaDetalle;
 	private Integer entregable;
 	private Integer metaFisica;

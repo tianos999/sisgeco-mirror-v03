@@ -6,7 +6,7 @@ package comercial.dao.entity;
 
 import comercial.entity.TbSolicitudDatosComplementarios;
 import java.util.List;
-import javax.ejb.Stateless;
+import jakarta.ejb.Stateless;
 import org.hibernate.Session;
 
 /**

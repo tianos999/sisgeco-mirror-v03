@@ -14,8 +14,8 @@ import java.util.HashMap;
 import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
-import javax.servlet.http.HttpServletRequest;
-import javax.servlet.http.HttpServletResponse;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
 import net.sf.jasperreports.engine.JRException;
 import net.sf.jasperreports.engine.JRExporter;
 import net.sf.jasperreports.engine.JRExporterParameter;
@@ -80,7 +80,7 @@ public class Utiles_Reporte {
             Object obj = null;
             JasperPrint jasperPrint = null;
             
-            // PARA REPPRTES DIFERRENTES QUE VAN DENTRO DE OTRO REPORTE QUE TAMBIÉN PUEDE CONTENER OTRO REPORTES
+            // PARA REPPRTES DIFERRENTES QUE VAN DENTRO DE OTRO REPORTE QUE TAMBIEN PUEDE CONTENER OTRO REPORTES
             if(params!=null){
                 Iterator it = params.entrySet().iterator();
                 List jasperPrintList = new ArrayList<JasperPrint>();
@@ -93,7 +93,7 @@ public class Utiles_Reporte {
                         System.out.println("==PK: " +e.getKey()  + " / " + e.getValue());                        
                     }            
                 } 
-                jasperPrint = (nomReporte != null) ? reporteBusinessLocal.generarReporte(nomReporte, params) : null; // si nomReporte is null, el reporte sera fromado por reportes indepemdientes. Si no es null, además de reportes independientes  hay un reporte que contiene otros reportes.
+                jasperPrint = (nomReporte != null) ? reporteBusinessLocal.generarReporte(nomReporte, params) : null; // si nomReporte is null, el reporte sera fromado por reportes indepemdientes. Si no es null, ademas de reportes independientes  hay un reporte que contiene otros reportes.
                 boolean mayorAcero = jasperPrintList.size() > 0;  
                 exporterParameter = (mayorAcero) ? JRExporterParameter.JASPER_PRINT_LIST : JRExporterParameter.JASPER_PRINT;
                 obj = (mayorAcero) ? jasperPrintList : jasperPrint;

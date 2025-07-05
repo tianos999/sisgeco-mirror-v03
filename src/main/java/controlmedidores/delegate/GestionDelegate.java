@@ -50,7 +50,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 import javax.naming.NamingException;
-import javax.servlet.ServletException;
+import jakarta.servlet.ServletException;
 import net.sf.jasperreports.engine.JRException;
 import net.sf.jasperreports.engine.JasperPrint;
 import net.sf.json.JSONArray;
@@ -594,7 +594,7 @@ public class GestionDelegate implements Serializable {
         return this.gestionFacadeRemote.buscarObjeto(idTabla, idObjeto);
     }
 
-    //Métodos de GestionAnalisisConsumoFacadeRemote
+    //Metodos de GestionAnalisisConsumoFacadeRemote
     public void procesarDatosConsumoAnio(String anio) {
         gestionAnalisisConsumoFacadeRemote.procesarDatosConsumoAnio(anio);
     }

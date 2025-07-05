@@ -169,7 +169,7 @@ public class AdministrarLecturasBusiness implements AdministrarLecturasBusinessL
 							tbPeriodoPK.getIdPeriodoMes(), idProvincia, idDistrito, idCiclo);
 			if (lista != null && !lista.isEmpty()) {
 				throw new ExceptionComercial(
-						"SE ENCONTRÓ " + lista.size() + " SUMINISTRO(S) QUE NO LE HAN SUBIDO LA(S) LECTURA(S)");
+						"SE ENCONTRÃ“ " + lista.size() + " SUMINISTRO(S) QUE NO LE HAN SUBIDO LA(S) LECTURA(S)");
 			}
 			rutas: for (TbRutaAvanceMedicion tbRutaAvanceMedicion1 : listaTbRutaAvanceMedicions) {
 				List<EstadoLectura> estadoLecturas = administrarLecturasDAOLocal.buscarHistoricoLectPorPeriodoRuta(s,
@@ -179,7 +179,7 @@ public class AdministrarLecturasBusiness implements AdministrarLecturasBusinessL
 						tbRutaAvanceMedicion1.getTbRutaAvanceMedicionPK().getIdDistritoCiclo(),
 						tbRutaAvanceMedicion1.getTbRutaAvanceMedicionPK().getIdCiclo());
 
-				/*--LAS RUTAS SE PUEDEN CERRAR SIN QUE TODAS LAS CRÍTICAS DE LECTURAS ESTEN LEVANTADAS EXCEPTO LAS KE TIENE LECTURAS QUE GENERAN CONSUMOS NEGATIVOS
+				/*--LAS RUTAS SE PUEDEN CERRAR SIN QUE TODAS LAS CRITICAS DE LECTURAS ESTEN LEVANTADAS EXCEPTO LAS KE TIENE LECTURAS QUE GENERAN CONSUMOS NEGATIVOS
 				 * 
 				 * lecturas:*/
 				for (EstadoLectura estadoLectura : estadoLecturas) {

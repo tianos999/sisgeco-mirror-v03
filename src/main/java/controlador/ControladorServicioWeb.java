@@ -36,7 +36,7 @@ import java.util.Map;
 import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.concurrent.atomic.AtomicReference;
 import java.util.logging.Level;
-import javax.persistence.Column;
+import jakarta.persistence.Column;
 import javax.print.DocFlavor;
 import javax.print.DocPrintJob;
 import javax.print.PrintException;
@@ -50,8 +50,8 @@ import javax.print.attribute.PrintRequestAttributeSet;
 import javax.print.attribute.standard.JobName;
 import javax.print.event.PrintJobEvent;
 import javax.print.event.PrintJobListener;
-import javax.servlet.http.HttpServletRequest;
-import javax.servlet.http.HttpServletResponse;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
 import mac.delegate.DelegateMAC;
 import mac.recurso.SimulacionConvenio;
 import medicion.delegate.DelegateMedicion;
@@ -176,7 +176,7 @@ public class ControladorServicioWeb {
             System.out.println("conformeInconforme: " + conformeInconforme);
             Boolean flagConformeInconforme = conformeInconforme.equals("1") ? Boolean.TRUE : (conformeInconforme.equals("2") ? Boolean.FALSE : null);            
             delegateReclamos.respuestaClienteNotificacionAtencionProblema(token, flagConformeInconforme);
-            parametrosPlantilla.put("mensaje", "Se registrÛ correctamente su respuesta, gracias." + token + "/" + conformeInconforme);
+            parametrosPlantilla.put("mensaje", "Se registr√≥ correctamente su respuesta, gracias." + token + "/" + conformeInconforme);
         } catch (ExceptionComercial ec) {
             respuesta.setId(TO_Respuesta.FRACASO);
             respuesta.setMensaje(ec.toString());
@@ -186,7 +186,7 @@ public class ControladorServicioWeb {
             respuesta.setId(TO_Respuesta.ERROR_EXCEPCION);
             respuesta.setMensaje(ex.toString());
             verlog.warn(ex.toString(), ex);
-            parametrosPlantilla.put("mensaje", "Ocurrio un error inesperado, por favor intente m·s tarde." + ex.toString());
+            parametrosPlantilla.put("mensaje", "Ocurrio un error inesperado, por favor intente m√°s tarde." + ex.toString());
         }
         return new ResponseEntity<String>(plantillaServicio.procesarPlantilla(Constantes.PLANTILLA_MENSAJE, parametrosPlantilla), HttpStatus.OK);        
     }*/        
@@ -212,7 +212,7 @@ public class ControladorServicioWeb {
             String observacion = x_btnCon != null ? x_obsCon : (x_btnInc != null ? x_obsInc : null);
             System.out.println("Token / flagConformeInconforme / observacion : " + (token + " / " + flagConformeInconforme + " / " + observacion));
             delegateReclamos.respuestaClienteNotificacionAtencionProblema(token, flagConformeInconforme, observacion);
-            //parametrosPlantilla.put("mensaje", "Se registrÛ correctamente su respuesta, gracias.");
+            //parametrosPlantilla.put("mensaje", "Se registr√≥ correctamente su respuesta, gracias.");
             parametrosPlantilla.put("mensaje", "Se ha registrado correctamente su respuesta, gracias.");
         } catch (ExceptionComercial ec) {
             respuesta.setId(TO_Respuesta.FRACASO);
@@ -223,7 +223,7 @@ public class ControladorServicioWeb {
             respuesta.setId(TO_Respuesta.ERROR_EXCEPCION);
             respuesta.setMensaje(ex.toString());
             verlog.warn(ex.toString(), ex);
-            //parametrosPlantilla.put("mensaje", "OcurriÛ un error inesperado, por favor intente m·s tarde." + ex.toString());
+            //parametrosPlantilla.put("mensaje", "Ocurri√≥ un error inesperado, por favor intente m√°s tarde." + ex.toString());
             parametrosPlantilla.put("mensaje", "Ha ocurrido un error inesperado, por favor intente luego." + ex.toString());
         }
         return new ResponseEntity<String>(plantillaServicio.procesarPlantilla(Constantes.PLANTILLA_MENSAJE, parametrosPlantilla), HttpStatus.OK);        
@@ -256,7 +256,7 @@ public class ControladorServicioWeb {
             respuesta.setId(TO_Respuesta.ERROR_EXCEPCION);
             respuesta.setMensaje(ex.toString());
             verlog.warn(ex.toString(), ex);
-            parametrosPlantilla.put("mensaje", "Ocurrio un error inesperado, por favor intente m·s tarde." + ex.toString());
+            parametrosPlantilla.put("mensaje", "Ocurrio un error inesperado, por favor intente m√°s tarde." + ex.toString());
         }
         return new ResponseEntity<String>(plantillaServicio.procesarPlantilla(Constantes.PLANTILLA_CONFIRMACION_ATENCION_PROBLEMA_OBSERVACION, parametrosPlantilla), HttpStatus.OK);        
     }
@@ -265,7 +265,7 @@ public class ControladorServicioWeb {
     @RequestMapping(value = "/responderAtencionProblema.htm")
     public ResponseEntity<String> respuestaClienteNotificacionAtencionProblema(
             ModelMap modelo, 
-            @RequestParam String obsCon, // ya no lleva "x_" antes porque se enviar· desde la web no desde el email
+            @RequestParam String obsCon, // ya no lleva "x_" antes porque se enviara desde la web no desde el email
             @RequestParam String tokCon, 
             @RequestParam String btnCon)            
         {
@@ -288,7 +288,7 @@ public class ControladorServicioWeb {
             respuesta.setId(TO_Respuesta.ERROR_EXCEPCION);
             respuesta.setMensaje(ex.toString());
             verlog.warn(ex.toString(), ex);
-            //parametrosPlantilla.put("mensaje", "OcurriÛ un error inesperado, por favor intente m·s tarde." + ex.toString());
+            //parametrosPlantilla.put("mensaje", "Ocurri√≥ un error inesperado, por favor intente m√°s tarde." + ex.toString());
             parametrosPlantilla.put("mensaje", "Ha ocurrido un error inesperado, por favor intente luego." + ex.toString());
         }
         return new ResponseEntity<String>(plantillaServicio.procesarPlantilla(Constantes.PLANTILLA_MENSAJE, parametrosPlantilla), HttpStatus.OK);        
@@ -307,13 +307,13 @@ public class ControladorServicioWeb {
         Calendar now = Calendar.getInstance();
         Fecha actual = new Fecha(now.getTime(),Fecha.DATE_FORMAT_BASIC_1);
         model.addAttribute("fecha", actual.getFecha());
-        return "pruebas.html"; // SE DEBE ESPECIFICAR LA EXTENSICON CUANDO HAYA M¡S DE UN VIEW RESOLVER
+        return "pruebas.html"; // SE DEBE ESPECIFICAR LA EXTENSICON CUANDO HAYA M√ÅS DE UN VIEW RESOLVER
     }
     
     @RequestMapping(value = "/test_2.htm")
     public ResponseEntity<String> test_2(Model model) {        
         Map<String, Object> parametrosPlantilla = new HashMap<String, Object>();
-        parametrosPlantilla.put("mensaje", "Se registrÛ correctamente su respuesta, gracias.");
+        parametrosPlantilla.put("mensaje", "Se registr√≥ correctamente su respuesta, gracias.");
         return new ResponseEntity<String>(plantillaServicio.procesarPlantilla(Constantes.PLANTILLA_MENSAJE, parametrosPlantilla), HttpStatus.OK);
     }
     
@@ -401,7 +401,7 @@ public class ControladorServicioWeb {
         Calendar now = Calendar.getInstance();
         Fecha actual = new Fecha(now.getTime(),Fecha.DATE_FORMAT_BASIC_1);
         model.addAttribute("fecha", param1 + " - " + param2);
-        return "pruebas.html"; // SE DEBE ESPECIFICAR LA EXTENSICON CUANDO HAYA M¡S DE UN VIEW RESOLVER
+        return "pruebas.html"; // SE DEBE ESPECIFICAR LA EXTENSICON CUANDO HAYA M√ÅS DE UN VIEW RESOLVER
 
     }
     
@@ -420,7 +420,7 @@ public class ControladorServicioWeb {
             
             this.delegateFacturacion.registrarEntregaReciboDeFacturacion(numeroRecibo, longitud, latitud, dniUsuarioRegistro);
             rpta.setId(TO_Respuesta.EXITO);
-            rpta.setMensaje("SE REGISTR” SATISFACTORIAMENTE LA ENTREGA DE RECIBO DE FACTURACI”N");
+            rpta.setMensaje("SE REGISTR√ì SATISFACTORIAMENTE LA ENTREGA DE RECIBO DE FACTURACI√ìN");
         } catch (ExceptionComercial e) {
             rpta.setId(TO_Respuesta.FRACASO);
             rpta.setMensaje(e.toString()); 
@@ -732,7 +732,7 @@ public class ControladorServicioWeb {
             System.out.println("SERVICIO_eliminarVisitaProyectoOtass");    
             otassBusinessLocal.eliminarVisitaProyectoOtass(idPadronDetalleVisita, idPersona, nombreCompleto);
             rpta.setId(TO_Respuesta.EXITO);
-            rpta.setMensaje("SE ELIMIN” SATISFACTORIAMENTE");
+            rpta.setMensaje("SE ELIMIN√ì SATISFACTORIAMENTE");
         } catch (ExceptionComercial e) {
             rpta.setId(TO_Respuesta.FRACASO);
             rpta.setMensaje(e.toString());
@@ -758,7 +758,7 @@ public class ControladorServicioWeb {
             String nombreCompleto = Util_Request.getString(req, "nombreCompleto");         
             otassBusinessLocal.restaurarVisitaProyectoOtass(idPadronDetalleVisita, idPersona, nombreCompleto);
             rpta.setId(TO_Respuesta.EXITO);
-            rpta.setMensaje("SE ELIMIN” SATISFACTORIAMENTE");
+            rpta.setMensaje("SE ELIMIN√ì SATISFACTORIAMENTE");
         } catch (ExceptionComercial e) {
             rpta.setId(TO_Respuesta.FRACASO);
             rpta.setMensaje(e.toString());
@@ -819,7 +819,7 @@ public class ControladorServicioWeb {
                 respuesta.setData(JSONSerializer.toJSON(tO_SimuladorConvenio.getListaSimulacionConvenio()).toString());
             } else {
                 respuesta.setId(TO_Respuesta.FRACASO);
-                respuesta.setMensaje("ERROR AL GENERAR CUOTAS EN SIMULACI”N DE CONVENIO");
+                respuesta.setMensaje("ERROR AL GENERAR CUOTAS EN SIMULACI√ìN DE CONVENIO");
             }
         } catch (ExceptionComercial ex) {
             respuesta.setId(TO_Respuesta.FRACASO);
@@ -844,7 +844,7 @@ public class ControladorServicioWeb {
             System.out.println("SERVICIO_registrarAppInOut");                                   
             otassBusinessLocal.registrarAppInOut(idPersona, nombreCompleto, idTipoMovimientoT, idCelular, ipCelular, modeloCelular, versionSo, observacion);            
             rpta.setId(TO_Respuesta.EXITO);
-            rpta.setMensaje("SE RGEISTR” LOG DE INGRESO SALIDA");
+            rpta.setMensaje("SE REGISTR√ì LOG DE INGRESO SALIDA");
         } catch (ExceptionComercial e) {
             rpta.setId(TO_Respuesta.FRACASO);
             rpta.setMensaje(e.toString()); 
@@ -870,7 +870,7 @@ public class ControladorServicioWeb {
             String url = otassBusinessLocal.exportarArchivo(idPersona, nombreCompleto, idProyectoOtass, nombreArchivo, archivo);
             rpta.setId(TO_Respuesta.EXITO);
             rpta.setData(url);
-            rpta.setMensaje("SE EXPORT” SATISFACTORIAMENTE");
+            rpta.setMensaje("SE EXPORT√ì SATISFACTORIAMENTE");
         } catch (ExceptionComercial e) {
             rpta.setId(TO_Respuesta.FRACASO);
             rpta.setMensaje(e.toString());
@@ -1089,11 +1089,11 @@ public class ControladorServicioWeb {
             TableBeanBinding_App_Gotita_Cliente tableBeanBinding_App_Gotita_Cliente = delegateRecaudacion.obtenerCliente(nroinscripcion);            
             if(tableBeanBinding_App_Gotita_Cliente == null){
                 respuesta.setId(TO_Respuesta.FRACASO);                         
-                respuesta.setMensaje("NO SE ENCONTR” DATOS DE SUMINISTRO");   
+                respuesta.setMensaje("NO SE ENCONTR√ì DATOS DE SUMINISTRO");   
             } else{
                 respuesta.setId(TO_Respuesta.EXITO);         
                 respuesta.setData(JSONSerializer.toJSON(tableBeanBinding_App_Gotita_Cliente).toString()); 
-                respuesta.setMensaje("SE ENCONTR” DATOS DE SUMINISTRO");
+                respuesta.setMensaje("SE ENCONTR√ì DATOS DE SUMINISTRO");
             }                            
         } catch (Exception e) {   
             respuesta.setId(TO_Respuesta.ERROR_EXCEPCION);

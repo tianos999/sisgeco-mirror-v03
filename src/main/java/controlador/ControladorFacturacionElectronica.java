@@ -19,8 +19,8 @@ import java.util.HashMap;
 import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
-import javax.servlet.http.HttpServletRequest;
-import javax.servlet.http.HttpServletResponse;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
 import net.sf.jasperreports.engine.JRExporter;
 import net.sf.jasperreports.engine.JRExporterParameter;
 import net.sf.jasperreports.engine.JasperPrint;
@@ -415,7 +415,7 @@ public class ControladorFacturacionElectronica {
                 parametros.put("COMPROBANTE_ID", id_comprobante);
                 parametros.put("RUC_EPS_GRAU", servicioParametros.getRuc_empresa());
                 parametros.put("SUBREPORT_DIR", helper.Utiles_Recursos.getSUBREPORT_DIR());
-                visualizarReporteWeb(tipo_archivo, parametros, nombreReporte, req, res, "COMPROBANTE ELECTR”NICO " + tO_ComprobantePago.getSerie() + "-" + tO_ComprobantePago.getNumero());
+                visualizarReporteWeb(tipo_archivo, parametros, nombreReporte, req, res, "COMPROBANTE ELECTR√ìNICO " + tO_ComprobantePago.getSerie() + "-" + tO_ComprobantePago.getNumero());
             }
         } catch (Exception ex) {
             verlog.warn(ex.toString(), ex);
@@ -447,7 +447,7 @@ public class ControladorFacturacionElectronica {
 
             rutaSunat = facturacionElectronicaBusiness.generarArchivosRecibosServicioPublicoParaSunat(idTipoEnvio, idTipoComprobante, fechaInicio, fechaFin, fechaEmision, anio, mes);
             rpta.setId(TO_Respuesta.EXITO);
-            rpta.setMensaje("SE GENERARON CORRECTAMENTE LOS ARCHIVOS DE RECIBOS DE SERVICIOS P⁄BLICO PARA SUNAT.");
+            rpta.setMensaje("SE GENERARON CORRECTAMENTE LOS ARCHIVOS DE RECIBOS DE SERVICIOS P√öBLICO PARA SUNAT.");
             rpta.setData(rutaSunat);
         } catch (ExceptionFactElectronica exfe) {
             rpta.setId(TO_Respuesta.FRACASO);
@@ -534,7 +534,7 @@ public class ControladorFacturacionElectronica {
             res.getOutputStream().close();
             fis.close();
             if (miFile.exists()) {
-                verlog.info("GENERACI”N DE ARCHIVO TERMINADA");
+                verlog.info("GENERACI√ìN DE ARCHIVO TERMINADA");
                 miFile.delete();
             }
         } catch (Exception e) {
@@ -731,18 +731,18 @@ public class ControladorFacturacionElectronica {
                     registroInsertado = facturacionElectronicaBusiness.registrandoRespuestaOSE_SUNAT(tO_RespuestaOseSunat);
                     if (registroInsertado) {
                         respuesta.setId(TO_Respuesta.EXITO);
-                        respuesta.setMensaje("ENVÕO A OSE SATISFACTORIAMENTE");
+                        respuesta.setMensaje("ENV√çO A OSE SATISFACTORIAMENTE");
                     } else {
                         respuesta.setId(TO_Respuesta.FRACASO);
-                        respuesta.setMensaje("NO SE ENVÕO A OSE");
+                        respuesta.setMensaje("NO SE ENV√çO A OSE");
                     }
                 } else {
                     respuesta.setId(TO_Respuesta.FRACASO);
-                    respuesta.setMensaje("MAP RESPUESTA VACÕO");
+                    respuesta.setMensaje("MAP RESPUESTA VAC√çO");
                 }
             } else {
                 respuesta.setId(TO_Respuesta.FRACASO);
-                respuesta.setMensaje("COMPROBANTE DE PAGO PARA ENVÕO DE OSE VACÕO");
+                respuesta.setMensaje("COMPROBANTE DE PAGO PARA ENV√çO DE OSE VAC√çO");
             }
         } catch (Exception e) {
             respuesta.setId(TO_Respuesta.ERROR_EXCEPCION);
@@ -774,13 +774,13 @@ public class ControladorFacturacionElectronica {
                             if (tocp.getNumInscripcion() == null) {
                                 switch (paramTipoComprobanteFacturacionElectronica) {
                                     case idTipoComprobanteFE_NOTA_CREDITO:
-                                        throw new ExceptionFactElectronica("COMPROBANTE ELECTR”NICO EST¡ " + param.getDescripcion() + ". NO PUEDE GENERARLE M¡S NOTAS.");
+                                        throw new ExceptionFactElectronica("COMPROBANTE ELECTR√ìNICO EST√Å " + param.getDescripcion() + ". NO PUEDE GENERARLE M√ÅS NOTAS.");
                                 }
 
                             }
                             break;
                         case idEstadoReciboFE_ANULADO:
-                            throw new ExceptionFactElectronica("COMPROBANTE ELECTR”NICO EST¡ " + param.getDescripcion() + ". NO PUEDE GENERARLE M¡S NOTAS.");
+                            throw new ExceptionFactElectronica("COMPROBANTE ELECTR√ìNICO EST√Å " + param.getDescripcion() + ". NO PUEDE GENERARLE M√ÅS NOTAS.");
                     }
                 }
             }
@@ -813,7 +813,7 @@ public class ControladorFacturacionElectronica {
             if (tO_ComprobantePago == null) {
                 throw new ExceptionFactElectronica("NO SE ENCONTR&Oacute; RECIBO COLATERAL");
             }
-            String nombre_archivo_comprobante = "FACTURA ELECTR”NICA N∞ " + tO_ComprobantePago.getSerie() + "-" + tO_ComprobantePago.getNumero();
+            String nombre_archivo_comprobante = "FACTURA ELECTR√ìNICA Nro " + tO_ComprobantePago.getSerie() + "-" + tO_ComprobantePago.getNumero();
             nombreReporte = "Rep_Facelec_Factura";
             parametros.put("COMPROBANTE_ID", tO_ComprobantePago.getId());
             parametros.put("RUC_EPS_GRAU", servicioParametros.getRuc_empresa());

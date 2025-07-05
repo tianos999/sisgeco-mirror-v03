@@ -258,7 +258,7 @@ public class ConsultaCASBusiness implements ConsultaCASBusinessLocal {
                         case 2: 
                             observacion = cell.getStringCellValue(); 
                             break;
-                        default:throw new Exception("NÚMERO DE CELDA NO ESPERADA");
+                        default:throw new Exception("NÃšMERO DE CELDA NO ESPERADA");
                     }                        
                 }
                 csvData.append(numInscripcion.toString()).append(",").append(fechaSubsanacion).append(",").append(observacion).append(";");
@@ -316,7 +316,7 @@ public class ConsultaCASBusiness implements ConsultaCASBusinessLocal {
                     // Si la celda es una fecha, convierte a String en el formato deseado
                     return cell.getDateCellValue().toString();
                 } else {
-                    // Si es numérico, convierte a String sin notación científica
+                    // Si es numerico, convierte a String sin notacion cientifica
                     return String.valueOf((long) cell.getNumericCellValue());
                 }
             case Cell.CELL_TYPE_BOOLEAN:
@@ -324,7 +324,7 @@ public class ConsultaCASBusiness implements ConsultaCASBusinessLocal {
                 return String.valueOf(cell.getBooleanCellValue());
             case Cell.CELL_TYPE_FORMULA:
                 System.out.println("CELL_TYPE_FORMULA");
-                // Evaluar la fórmula y obtener el valor como texto
+                // Evaluar la formula y obtener el valor como texto
                 FormulaEvaluator evaluator = cell.getSheet().getWorkbook().getCreationHelper().createFormulaEvaluator();
                 CellValue cellValue = evaluator.evaluate(cell);
                 switch (cellValue.getCellType()) {

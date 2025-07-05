@@ -117,10 +117,10 @@ import java.util.Map;
 import java.util.Map.Entry;
 import java.util.Set;
 import javax.annotation.PostConstruct;
-import javax.persistence.NoResultException;
-import javax.servlet.ServletOutputStream;
-import javax.servlet.http.HttpServletRequest;
-import javax.servlet.http.HttpServletResponse;
+import jakarta.persistence.NoResultException;
+import jakarta.servlet.ServletOutputStream;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
 import mac.delegate.DelegateMAC;
 import medicion.delegate.DelegateMedicion;
 import net.sf.jasperreports.engine.JRExporter;
@@ -1377,7 +1377,7 @@ public class ControladorCatastro {
                     }
                 } else {
                     respuesta.setId(TO_Respuesta.FRACASO);
-                    respuesta.setMensaje("SOLICITUD NO SE ENCUENTRA EN EL ¡REA DE " + Parametro.getArea(idAreaActual.trim()).getDescripcion() + " SINO EN EL AREA DE " + Parametro.getArea(tbSeguimientoSolicitudUltimo.getIdAreaSiguienteT().trim()).getDescripcion());
+                    respuesta.setMensaje("SOLICITUD NO SE ENCUENTRA EN EL √ÅREA DE " + Parametro.getArea(idAreaActual.trim()).getDescripcion() + " SINO EN EL AREA DE " + Parametro.getArea(tbSeguimientoSolicitudUltimo.getIdAreaSiguienteT().trim()).getDescripcion());
                 }
             } else {
                 respuesta.setId(TO_Respuesta.FRACASO);
@@ -1499,7 +1499,7 @@ public class ControladorCatastro {
                     return JSONSerializer.toJSON(listaTOPredios).toString();//Utiles_Convert_Entidad_TO.convierteSuministroToAdministrarSuministroTO(suministro, listaUnidadUso, listaSumiUsuario, tbConexionAgua, tbConexionDesague);
                 }
             } catch (NoResultException e) {
-                rpta = "EXCEPCI&Oacute;N****: No hay Predios con este CÛdigo Catastral";
+                rpta = "EXCEPCI&Oacute;N****: No hay Predios con este C√≥digo Catastral";
             } catch (Exception ex) {
                 rpta = "EXCEPCI&Oacute;N****: " + ex.toString();
             }
@@ -2441,7 +2441,7 @@ public class ControladorCatastro {
         } catch (Exception ex) {
             verlog.warn("GenerarReporteCambioCodCatastral.htm", ex);
         }
-        visualizarReporteWeb(parametros, "Rep_Ca_CambioCodCatastral", req, res, "CAMBIO COD_CATASTRAL: DOC. N∞ " + nro_documento);//num_insc
+        visualizarReporteWeb(parametros, "Rep_Ca_CambioCodCatastral", req, res, "CAMBIO COD_CATASTRAL: DOC. Nro " + nro_documento);//num_insc
         return "#";
     }
 
@@ -2998,7 +2998,7 @@ public class ControladorCatastro {
 
             } else {
                 respuesta.setId(TO_Respuesta.FRACASO);
-                respuesta.setMensaje("NO HAY PREDIOS CON ESTOS PAR¡METROS");
+                respuesta.setMensaje("NO HAY PREDIOS CON ESTOS PAR√ÅMETROS");
             }
         } catch (NoResultException e) {
             respuesta.setId(TO_Respuesta.ERROR_EXCEPCION);
@@ -4158,7 +4158,7 @@ public class ControladorCatastro {
             Long numUnidad = Util_Request.getLong(request, "numUnidad");
             if (numUnidad == null) {
                 rpta.setId(TO_Respuesta.FRACASO);
-                rpta.setMensaje("INGRESE EL N∞ DE UNIDAD USO");
+                rpta.setMensaje("INGRESE EL Nro DE UNIDAD USO");
             } else {
                 TbUnidadUso unidadUso = delegateCatastro.buscarUnidadUso(numUnidad);
 
@@ -4280,7 +4280,7 @@ public class ControladorCatastro {
             delegateCatastro.registrarUnidadUso(tbUnidadUso, numInscripcion, cliente, listaUnidProrr, tbUnidadUsoNombreComercial);
 
             respuesta.setId(TO_Respuesta.EXITO);
-            respuesta.setMensaje("LA UNIDAD DE USO SE GUARD&Oacute; CON &Eacute;XITO. N∞ UNIDAD: " + tbUnidadUso.getNumUnidadUso());
+            respuesta.setMensaje("LA UNIDAD DE USO SE GUARD&Oacute; CON &Eacute;XITO. Nro UNIDAD: " + tbUnidadUso.getNumUnidadUso());
         } catch (ExceptionComercial ec) {
             respuesta.setId(TO_Respuesta.FRACASO);
             respuesta.setMensaje(ec.toString());
@@ -4343,7 +4343,7 @@ public class ControladorCatastro {
             delegateCatastro.actualizarUnidadUso(tbUnidadUso, cliente, listaUnidProrr, tbUnidadUsoNombreComercial);
 
             respuesta.setId(TO_Respuesta.EXITO);
-            respuesta.setMensaje("LA UNIDAD DE USO SE GUARD&Oacute; CON &Eacute;XITO. N∞ UNIDAD: " + tbUnidadUso.getNumUnidadUso());
+            respuesta.setMensaje("LA UNIDAD DE USO SE GUARD&Oacute; CON &Eacute;XITO. Nro UNIDAD: " + tbUnidadUso.getNumUnidadUso());
         } catch (ExceptionComercial ec) {
             respuesta.setId(TO_Respuesta.FRACASO);
             respuesta.setMensaje(ec.toString());
@@ -5769,7 +5769,7 @@ public class ControladorCatastro {
             Boolean independizacion=Util_Request.getBoolean(request, "independizacion");
             DataSuministroFactibilidad tosfs = delegateCatastro.buscarServiciosSuministro(numInscripcion,independizacion);
             if (tosfs.getFaltante() != null) {
-                respuesta.setMensaje("EL SUMINISTRO " + numInscripcion + " PUEDE SOLICITAR CONEXI”N DE " + tosfs.getFaltante().getDescripcion());
+                respuesta.setMensaje("EL SUMINISTRO " + numInscripcion + " PUEDE SOLICITAR CONEXI√ìN DE " + tosfs.getFaltante().getDescripcion());
                 respuesta.setId(TO_Respuesta.EXITO);
             } else {
                 respuesta.setMensaje("EL SUMINISTRO " + numInscripcion + " YA TIENE EL SERVICIO DE AGUA Y DESAG&Uuml;E");
@@ -5868,7 +5868,7 @@ public class ControladorCatastro {
                 respuesta.setId(TO_Respuesta.EXITO);
             } else {
                 respuesta.setId(TO_Respuesta.FRACASO);
-                respuesta.setMensaje("OCURRI” ERROR AL ASIGNAR GRUPO AL SUMINISTRO");
+                respuesta.setMensaje("OCURRI√ì ERROR AL ASIGNAR GRUPO AL SUMINISTRO");
             }
         } catch (ExceptionComercial ec) {
             respuesta.setId(TO_Respuesta.FRACASO);
@@ -5900,7 +5900,7 @@ public class ControladorCatastro {
             verlog.warn("GenerarRep_Cat_Factibilidad.htm", ex);
         }
 
-        visualizarReporteWeb(parametros, "Rep_Cat_Factibilidad", request, response, mensaje + "FACTIBILIDAD N∞ " + numFactibilidad);
+        visualizarReporteWeb(parametros, "Rep_Cat_Factibilidad", request, response, mensaje + "FACTIBILIDAD Nro " + numFactibilidad);
 
         return "#";
     }
@@ -5923,7 +5923,7 @@ public class ControladorCatastro {
             verlog.warn("GenerarRep_Cat_Formato_Factibilidad.htm", ex);
         }
 
-        visualizarReporteWeb(parametros, "Rep_Ca_Factibilidad_Nueva", request, response, mensaje + "FORMATO FACTIBILIDAD N∞ SOLICITUD " + num_solicitud);
+        visualizarReporteWeb(parametros, "Rep_Ca_Factibilidad_Nueva", request, response, mensaje + "FORMATO FACTIBILIDAD Nro SOLICITUD " + num_solicitud);
 
         return "#";
     }
@@ -7165,13 +7165,13 @@ public class ControladorCatastro {
                 if (tipo_busq == 1) {
                     rpta.setMensaje("SUMINISTRO ENCONTRADO");
                 } else {
-                    rpta.setMensaje("SE ENCONTR” " + lista.size() + " COINCIDENCIA(S)");
+                    rpta.setMensaje("SE ENCONTR√ì " + lista.size() + " COINCIDENCIA(S)");
                 }
 
                 rpta.setData(JSONSerializer.toJSON(objeto).toString());
             } else {
                 rpta.setId(TO_Respuesta.FRACASO);
-                rpta.setMensaje("LA B⁄SQUEDA NO DEVUELVE RESULTADOS");
+                rpta.setMensaje("LA B√öSQUEDA NO DEVUELVE RESULTADOS");
             }
         } catch (Exception e) {
             rpta.setId(TO_Respuesta.ERROR_EXCEPCION);
@@ -7216,7 +7216,7 @@ public class ControladorCatastro {
                 tbRecuperoDirecto.setManzana(tbSuministro.getIdManzana());
                 tbRecuperoDirecto.setLote(tbSuministro.getLote());
                 tbRecuperoDirecto.setSublote(tbSuministro.getSublote());
-            } else if (tipo_busq == 2) { //NO ES SUMINISTRO PERO TIENE C”DIGO CATASTRAL 
+            } else if (tipo_busq == 2) { //NO ES SUMINISTRO PERO TIENE CODIGO CATASTRAL 
                 tbRecuperoDirecto.setProvincia(idProvincia);
                 tbRecuperoDirecto.setDistrito(idDistrito);
                 tbRecuperoDirecto.setSector(idSector);
@@ -7244,7 +7244,7 @@ public class ControladorCatastro {
             }
             Long idCorrRecuperoDirecto = this.delegateCatastro.registrarNotificacionRecuperoUsuario(tbRecuperoDirecto, listaTbRecuperoDirectoHecho);
             respuesta.setId(TO_Respuesta.EXITO);
-            respuesta.setMensaje("SE REGISTR” SATISFACTORIAMENTE NOTIFICACI”N N∞" + idCorrRecuperoDirecto);
+            respuesta.setMensaje("SE REGISTR√ì SATISFACTORIAMENTE NOTIFICACI√ìN Nro " + idCorrRecuperoDirecto);
             respuesta.setData(idCorrRecuperoDirecto.toString());
         } catch (ExceptionComercial ec) {
             respuesta.setId(TO_Respuesta.FRACASO);
@@ -7272,7 +7272,7 @@ public class ControladorCatastro {
             parametros.put("duplicado", duplicado);
             parametros.put("SUBREPORT_DIR", helper.Utiles_Recursos.getSUBREPORT_DIR());
 
-            visualizarReporteWeb(parametros, "Rep_CA_Notificacion_Recupero_Usuario", req, res, "RECUPERO DIRECTO N⁄MERO " + idCorrRecuperoDirecto);//num_insc
+            visualizarReporteWeb(parametros, "Rep_CA_Notificacion_Recupero_Usuario", req, res, "RECUPERO DIRECTO N√öMERO " + idCorrRecuperoDirecto);//num_insc
         } catch (Exception ex) {
             verlog.warn(ex.toString(), ex);
         }
@@ -7318,7 +7318,7 @@ public class ControladorCatastro {
             //Para flagPredioFactibleDeuda que viene con valor null y siga con null al pasar a json 
             respuesta.setData(JSONSerializer.toJSON(datosReclamoRegistroSuministro, x).toString());
             respuesta.setId(TO_Respuesta.EXITO);
-            respuesta.setMensaje("SE ENCONTR” " + descripcionDocumento + " N∞ " + numDocumentoReclamo);
+            respuesta.setMensaje("SE ENCONTR√ì " + descripcionDocumento + " Nro " + numDocumentoReclamo);
 
         } catch (ExceptionComercial ec) {
             respuesta.setId(TO_Respuesta.FRACASO);
@@ -7350,7 +7350,7 @@ public class ControladorCatastro {
             respuesta.setData(JSONSerializer.toJSON(datosSuministroRegistrarSuministro).toString());
             respuesta.setId(TO_Respuesta.EXITO);
 
-            respuesta.setMensaje("SE REGISTR” SUMINISTRO N∞ " + datosSuministroRegistrarSuministro.getNumInscripcion() + ". " + datosSuministroRegistrarSuministro.getMensajeOpcional());
+            respuesta.setMensaje("SE REGISTR√ì SUMINISTRO Nro " + datosSuministroRegistrarSuministro.getNumInscripcion() + ". " + datosSuministroRegistrarSuministro.getMensajeOpcional());
 
         } catch (ExceptionComercial ec) {
             respuesta.setId(TO_Respuesta.FRACASO);
@@ -7436,11 +7436,11 @@ public class ControladorCatastro {
                 obj.put("numRuc", tbClienteRucEstablecimiento.getTbCliente().getTbClientePK().getIdCliente());
                 obj.put("razonSocial", tbClienteRucEstablecimiento.getRazonSocial());
                 rpta.setId(TO_Respuesta.EXITO);
-                rpta.setMensaje("SE ENCONTR” ESTABLECIMIENTO DE SUMINISTRO N∞ " + numInscripcion);
+                rpta.setMensaje("SE ENCONTR√ì ESTABLECIMIENTO DE SUMINISTRO Nro " + numInscripcion);
                 rpta.setData(JSONSerializer.toJSON(obj).toString());
             } else {
                 rpta.setId(TO_Respuesta.FRACASO);
-                rpta.setMensaje("NO SE ENCONTR” ESTABLECIMIENTO ASOCIADO A SUMINISTRO N∞ " + numInscripcion);
+                rpta.setMensaje("NO SE ENCONTR√ì ESTABLECIMIENTO ASOCIADO A SUMINISTRO Nro " + numInscripcion);
             }
         } catch (ExceptionComercial e) {
             rpta.setId(TO_Respuesta.FRACASO);
@@ -7464,7 +7464,7 @@ public class ControladorCatastro {
             delegateCatastro.guardarClienteRucEstablecimiento(numInscripcion, idCorrClienteRucEstablecimiento, razonSocial);
             JSONObject obj = new JSONObject();
             rpta.setId(TO_Respuesta.EXITO);
-            rpta.setMensaje("SE CAMBI” ESTABLECIMIENTO CORRECTAMENTE");
+            rpta.setMensaje("SE CAMBI√ì ESTABLECIMIENTO CORRECTAMENTE");
             rpta.setData(JSONSerializer.toJSON(obj).toString());
         } catch (ExceptionComercial e) {
             rpta.setId(TO_Respuesta.FRACASO);
@@ -7586,7 +7586,7 @@ public class ControladorCatastro {
             obj.put("listaCategorias", JSONSerializer.toJSON(listCategorias).toString());
             rpta.setData(JSONSerializer.toJSON(obj).toString());
             rpta.setId(TO_Respuesta.EXITO);
-            rpta.setMensaje("SE ENCONTR” SUMINISTRO N∞ " + numInscripcion + ", PROCEDA A ACTUALIZAR DIRECCI”N DE REPARTO");
+            rpta.setMensaje("SE ENCONTR√ì SUMINISTRO Nro " + numInscripcion + ", PROCEDA A ACTUALIZAR DIRECCI√ìN DE REPARTO");
         } catch (ExceptionComercial e) {
             rpta.setId(TO_Respuesta.FRACASO);
             rpta.setMensaje(e.toString());
@@ -7608,7 +7608,7 @@ public class ControladorCatastro {
             delegateCatastro.guardarDireccionRepartoRecibo(numInscripcion, direccionReparto);
             JSONObject obj = new JSONObject();
             rpta.setId(TO_Respuesta.EXITO);
-            rpta.setMensaje("SE CAMBI” DIRECCI”N DE REPARTO DE RECIBO CORRECTAMENTE");
+            rpta.setMensaje("SE CAMBI√ì DIRECCI√ìN DE REPARTO DE RECIBO CORRECTAMENTE");
             rpta.setData(JSONSerializer.toJSON(obj).toString());
         } catch (ExceptionComercial e) {
             rpta.setId(TO_Respuesta.FRACASO);
@@ -7651,7 +7651,7 @@ public class ControladorCatastro {
         try {
             delegateCatastro.anularFichaCatastral(idCorrFichaCatastral, motivoAnulacion);
             rpta.setId(TO_Respuesta.EXITO);
-            rpta.setMensaje("SE ANUL” FICHA CATASTRAL N&deg; " + idCorrFichaCatastral);
+            rpta.setMensaje("SE ANUL√ì FICHA CATASTRAL N&deg; " + idCorrFichaCatastral);
             rpta.setData("" + idCorrFichaCatastral);
         } catch (ExceptionComercial ec) {
             rpta.setId(TO_Respuesta.FRACASO);
@@ -7702,7 +7702,7 @@ public class ControladorCatastro {
             consumo.setIdUsuario(idusuario);
             consumo.setFechaRegistro(fechaRegistro);
             delegateCatastro.registrarConsumoEps(consumo);
-            msje = "SE REGISTRO SATISFACTORIAMENTE CONSUMO DE SUMINISTRO N∞: "+numInscripcion;
+            msje = "SE REGISTRO SATISFACTORIAMENTE CONSUMO DE SUMINISTRO Nro: "+numInscripcion;
             respuesta.setId(TO_Respuesta.EXITO);
             respuesta.setMensaje(msje);
             respuesta.setData(numInscripcion+"");
@@ -7710,7 +7710,7 @@ public class ControladorCatastro {
         } catch (ConstraintViolationException ex) {
             respuesta.setId(TO_Respuesta.FRACASO);
             if("could not insert: [comercial.entity.TbConsumoEps]".equals(ex.getMessage())){
-                respuesta.setMensaje("YA SE REGISTRO EL CONSUMO CON FECHA: "+Util_Request.getInt(request, "mes")+"/"+Util_Request.getInt(request, "anio")+" PARA SUMINISTRO N∞ "+Util_Request.getLong(request, "numInscripcion"));
+                respuesta.setMensaje("YA SE REGISTRO EL CONSUMO CON FECHA: "+Util_Request.getInt(request, "mes")+"/"+Util_Request.getInt(request, "anio")+" PARA SUMINISTRO Nro "+Util_Request.getLong(request, "numInscripcion"));
             }else{
                   respuesta.setMensaje("error al registrar");
             }
@@ -7791,7 +7791,7 @@ public class ControladorCatastro {
                     tbSuministroUsuarioNuevo.setTbCliente(tbCliente);
                     tbSuministroUsuarioNuevo.setTbSuministro(new TbSuministro(numInscripcion));
                     delegateCatastro.reemplazarTitularSuministro(tbSuministroTitularBaja, tbSuministroUsuarioNuevo, suministro);
-                    respuesta.setMensaje("SE GUARD” SATISFACTORIAMENTE NUEVO TITULAR");
+                    respuesta.setMensaje("SE GUARD√ì SATISFACTORIAMENTE NUEVO TITULAR");
                     respuesta.setId(TO_Respuesta.EXITO);
                 }
             } else {
@@ -7834,7 +7834,7 @@ public class ControladorCatastro {
             }
             respuesta.setData(JSONSerializer.toJSON(toSuministroSubsidiado).toString());
             respuesta.setId(TO_Respuesta.EXITO);
-            respuesta.setMensaje("DATOS OBTENIDOS DEL SUMINISTRO N∞:"+numInscripcion);
+            respuesta.setMensaje("DATOS OBTENIDOS DEL SUMINISTRO Nro:"+numInscripcion);
         }catch (ExceptionComercial ex) {
             respuesta.setMensaje(ex.toString());
             respuesta.setId(TO_Respuesta.FRACASO);
@@ -7872,7 +7872,7 @@ public class ControladorCatastro {
             delegateCatastro.registrarSuministroSubsidiado(tbSuministroSubsidiado,isUpdate);
             respuesta.setData(tbSuministroSubsidiado.getIdCorrSuministroSubsidiado()+"");
             respuesta.setId(TO_Respuesta.EXITO);
-            respuesta.setMensaje("SE "+(isUpdate?"ACTUALIZO":"REGISTRO")+" SATISFACTORIAMENTE SUMINISTRO SUBSIDIADO N∞: "+tbSuministroSubsidiado.getIdCorrSuministroSubsidiado());
+            respuesta.setMensaje("SE "+(isUpdate?"ACTUALIZO":"REGISTRO")+" SATISFACTORIAMENTE SUMINISTRO SUBSIDIADO Nro: "+tbSuministroSubsidiado.getIdCorrSuministroSubsidiado());
         }catch (ExceptionComercial ex) {
             respuesta.setMensaje(ex.toString());
             respuesta.setId(TO_Respuesta.FRACASO);
@@ -7906,7 +7906,7 @@ public class ControladorCatastro {
             delegateCatastro.anularSuministroSubsidiado(toSuministroSubsidiado);
             respuesta.setData(toSuministroSubsidiado.getIdCorrSuministroSubsidiado()+"");
             respuesta.setId(TO_Respuesta.EXITO);
-            respuesta.setMensaje("SE ANULO SATISFACTORIAMENTE SUMINISTRO SUBSIDIADO N∞: "+toSuministroSubsidiado.getIdCorrSuministroSubsidiado());
+            respuesta.setMensaje("SE ANULO SATISFACTORIAMENTE SUMINISTRO SUBSIDIADO Nro: "+toSuministroSubsidiado.getIdCorrSuministroSubsidiado());
         }catch (ExceptionComercial ex) {
             respuesta.setMensaje(ex.toString());
             respuesta.setId(TO_Respuesta.FRACASO);

@@ -27,7 +27,7 @@ import to.ResponseVerificarToken;
 
 public class VisanetUtil {
 
-    //Se usa para enviar Petición de QR, Procesar Respuesta de QR y Afiliación Pago Programado
+    //Se usa para enviar Peticion de QR, Procesar Respuesta de QR y Afiliacion Pago Programado
     public static String crearTokenSeguridad(String securityApi, String accessKey, String secretKey) throws NoSuchAlgorithmException, KeyManagementException {
         SSLContext ctx = SSLContext.getInstance("TLSv1.2");
         ctx.init(null, null, null);
@@ -37,7 +37,7 @@ public class VisanetUtil {
         return restTemplate.exchange(securityApi, HttpMethod.POST, requestBody, String.class).getBody();
     }
     
-    //Se usa en Afiliación Pago Programado
+    //Se usa en Afiliacion Pago Programado
     public static String crearSesionVisa(String sesionApi, String token) throws NoSuchAlgorithmException, KeyManagementException {
         SSLContext ctx = SSLContext.getInstance("TLSv1.2");
         ctx.init(null, null, null);

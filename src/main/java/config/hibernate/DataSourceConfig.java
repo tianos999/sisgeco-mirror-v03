@@ -92,7 +92,7 @@ public class DataSourceConfig {
     return new DataSourceTransactionManager(sistemaComercialServiceDataSource());
   }
 
-  // Método reutilizable para JNDI lookup
+  // Metodo reutilizable para JNDI lookup
   private DataSource jndiDataSource(String jndiName) throws NamingException {
     JndiObjectFactoryBean jndiFactory = new JndiObjectFactoryBean();
     jndiFactory.setJndiName(jndiName);

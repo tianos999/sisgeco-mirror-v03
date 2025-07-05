@@ -737,7 +737,7 @@ public class BusinessUsuariosPotencialesVMA implements BusinessUsuariosPotencial
                             .setParameter("idCorrDesagueIndustrialInspeccion", tO_TransferDesagueIndustrial.getIdCorrDesagueIndustrialInspeccion())
                             .uniqueResult();
                     if (tbDesagueIndustrialInspeccion == null) {
-                        throw new ExceptionComercial("INSPECCIÓN DE DESAGÜE INDUSTRIAL NO ENCONTRADA");
+                        throw new ExceptionComercial("INSPECCIÃ“N DE DESAGÃšE INDUSTRIAL NO ENCONTRADA");
                     }
                     if (tO_TransferDesagueIndustrial.isFacturar() && tbDesagueIndustrialInspeccion.getIdEstadoDesagueIndustrialInspeccionT().equals(Parametro.IdEstadoDesagueIndustrialInspeccionT_STANDBY.getVal())) {
                         tbDesagueIndustrialInspeccion.setIdEstadoDesagueIndustrialInspeccionT(Parametro.IdEstadoDesagueIndustrialInspeccionT_PENDIENTE.getVal());
@@ -756,7 +756,7 @@ public class BusinessUsuariosPotencialesVMA implements BusinessUsuariosPotencial
                 }
             }
             tx.commit();
-            mensaje = "ACTUALIZACIÓN SATISFACTORIA DE LA INSPECCIÓN DE DESAGÜE INDUSTRIAL";
+            mensaje = "ACTUALIZACIÃ“N SATISFACTORIA DE LA INSPECCIÃ“N DE DESAGÃšE INDUSTRIAL";
         } catch (Exception e) {
             if (tx != null) {
                 tx.rollback();
@@ -989,7 +989,7 @@ public class BusinessUsuariosPotencialesVMA implements BusinessUsuariosPotencial
                 throw new ExceptionComercial("EL NUMERO DE ASIGNACION DE PLAZO UND NO EXISTE");
             }
             if ((tbupap.getIdTipoControlT().trim()).equals(Parametro.idTipoControlObstaculizacion.getInt() + "")) {
-                throw new ExceptionComercial("LA ASIGNACIÓN DE PLAZO N° " + numAsignacionPlazo + " NO LE CORRESPONDE AMPLIACION POR SER OBSTACILIZACIÓN");
+                throw new ExceptionComercial("LA ASIGNACIÃ“N DE PLAZO Nro " + numAsignacionPlazo + " NO LE CORRESPONDE AMPLIACION POR SER OBSTACILIZACIÃ“N");
             }
 
             if (tbupap.getFlagAmpliacionPlazo()) {
@@ -998,7 +998,7 @@ public class BusinessUsuariosPotencialesVMA implements BusinessUsuariosPotencial
             Integer dias = Fecha.numeroDeDiasEntreFechas(tbupap.getFechaPlazoMaximoNotificacion(), (new Date()));
             System.out.println("===>" + dias);
             if (dias <= 0) {
-                throw new ExceptionComercial("EL USUARIO AUN ESTA DENTRO DEL PLAZO MAXIMO DE NOTIFICACIÓN FECHA:" + tbupap.getFechaPlazoMaximoNotificacion());
+                throw new ExceptionComercial("EL USUARIO AUN ESTA DENTRO DEL PLAZO MAXIMO DE NOTIFICACIÃ“N FECHA:" + tbupap.getFechaPlazoMaximoNotificacion());
             }
             undAsignacion = new TO_Usuario_Potencial_Asignacion_Plazos();
             undAsignacion.setIdCorrUsuarioPotencialVMA(tbupap.getIdCorrUsuarioPotencialUnd());
@@ -1044,7 +1044,7 @@ public class BusinessUsuariosPotencialesVMA implements BusinessUsuariosPotencial
             s.update(tbupap);
             s.flush();
             tx.commit();
-            mensaje = "SE AMPLIÓ CORRECTAMENTE LA FECHA DE LA ASIGNACIÓN DE PLAZOS N°" + numAsignacionPlazo;
+            mensaje = "SE AMPLIÃ CORRECTAMENTE LA FECHA DE LA ASIGNACIÃ“N DE PLAZOS Nro" + numAsignacionPlazo;
         } catch (Exception re) {
             if (tx != null) {
                 tx.rollback();
@@ -1129,7 +1129,7 @@ public class BusinessUsuariosPotencialesVMA implements BusinessUsuariosPotencial
             System.out.println("tipoAccion================>"+tipoAccion);
             asignacionPlazo = (TbUsuarioPotencialAsignacionPlazos) s.getNamedQuery("TbUsuarioPotencialAsignacionPlazos.findByIdUndTipoControl").setParameter("idCorrUsuarioPotencialUnd", idCorrUsuarioPotencial).setParameter("idTipoControlT", tipoAccion).setMaxResults(1).uniqueResult();
             if (asignacionPlazo == null) {
-                throw new ExceptionComercial("AUN NO SE HA REALIZADO NINGUN TIPO DE CONTROL SELECCIONADO AL UND N° " + idCorrUsuarioPotencial);
+                throw new ExceptionComercial("AUN NO SE HA REALIZADO NINGUN TIPO DE CONTROL SELECCIONADO AL UND Nro " + idCorrUsuarioPotencial);
             }
             TbAccion tbAccion=(TbAccion) s.getNamedQuery("TbAccion.findByUndTipoControl").setParameter("tbUsuarioPotencialUnd", idCorrUsuarioPotencial).setParameter("tipoControl", tipoAccion).setMaxResults(1).uniqueResult();
             if(tbAccion!=null){

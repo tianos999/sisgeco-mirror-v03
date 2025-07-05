@@ -41,7 +41,7 @@ public class AdministrarTbConceptoPrioridadPagoXCuotaConvenioBussiness implement
            // TbConceptoPrioridadPagoXCuotaConvenio tbcp = administrarTbConceptoPrioridadPagoXCuotaConvenioDAOLocal.buscarConceptoPorPrioridad(s, prioridad);
             //if (tbcp != null) {
            //     flag= false;
-           //     throw new ExceptionComercial("PRIORIDAD N° " + prioridad + " YA SE ENCUENTRA ASIGNADA AL CONCEPTO N° " + tbcp.getIdConcepto());
+           //     throw new ExceptionComercial("PRIORIDAD Nro " + prioridad + " YA SE ENCUENTRA ASIGNADA AL CONCEPTO Nro " + tbcp.getIdConcepto());
           //  } else {
                 flag = administrarTbConceptoPrioridadPagoXCuotaConvenioDAOLocal.guardaConceptoPrioridad(id_concepto, prioridad);
           //  }

@@ -49,15 +49,15 @@ public class ResultadosCASDAO   implements ResultadosCASDAOLocal{
             tipoObservacion = tbTipoObservacionFacadeLocal.find(s, obj.getIdTipoObservacion());
 
             if( accion == null ){
-                throw new Exception( "No se encontró el código de acción asociado al resultado" + obj.getIdAccion() );
+                throw new Exception( "No se encontrÃ³ el cÃ³digo de acciÃ³n asociado al resultado" + obj.getIdAccion() );
             }
 
             if( isEjecutada == null){
-                throw new Exception( "No se encontró el código de Tipo de Ejecucion asociado al resultado" + obj.getIdAccion() );
+                throw new Exception( "No se encontrÃ³ el cÃ³digo de Tipo de Ejecucion asociado al resultado" + obj.getIdAccion() );
             }
 
             if( tipoObservacion == null ){
-                throw new Exception( "No se encontró el código de Tipo de Observacion asociado al resultado" + obj.getIdAccion() );
+                throw new Exception( "No se encontrÃ³ el cÃ³digo de Tipo de Observacion asociado al resultado" + obj.getIdAccion() );
             }
         }
         
@@ -83,7 +83,7 @@ public class ResultadosCASDAO   implements ResultadosCASDAOLocal{
                             accionBus.getFechaRegistro(),
                             accionBus.getTbTipoClasificacionAccionArea().getTbTipoClasificacionAccionAreaPK().getIdClasificacionAccionT(),
                             ""+accionBus.getTbTipoClasificacionAccionArea().getTbTipoClasificacionAccionAreaPK().getCodTipoAccion(),
-                            "La acción no tiene datos de ejecución", id_usuario);*/
+                            "La accion no tiene datos de ejecucion", id_usuario);*/
                 }else{
                     if(obj.getIdAccion() != null && obj.getIdAccion()!= 0){                        
                         //Id Accion no vacia
@@ -99,7 +99,7 @@ public class ResultadosCASDAO   implements ResultadosCASDAOLocal{
                                     accionBus.getFechaRegistro(),
                                     accionBus.getTbTipoClasificacionAccionArea().getTbTipoClasificacionAccionAreaPK().getIdClasificacionAccionT(),
                                     ""+accionBus.getTbTipoClasificacionAccionArea().getTbTipoClasificacionAccionAreaPK().getCodTipoAccion(),
-                                    "Acción ya tienen resultado registrado", id_usuario);*/
+                                    "Accion ya tienen resultado registrado", id_usuario);*/
                             }else{
                                 //La accion no tiene resultado
 				//Verificamos si existen impedimentos

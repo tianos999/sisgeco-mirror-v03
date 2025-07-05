@@ -225,7 +225,7 @@ public interface ControladorSpringHttpRemotoInterface {
     
     public String listaTipoUnidadUso();           
         
-    //IMPUGNACIÓN
+    //IMPUGNACION
     public String validarReclamoParaSolicitudImpugnacion(String numReclamo);
     
     public String registrarSolicitudImpugnacion(String idTipoSolicitanteImpugnacionT, String datosComplementariosSolicitanteRepresentante, String datosSolictudImpugnacion, String recibos, String listaDocumentosAdjuntos);

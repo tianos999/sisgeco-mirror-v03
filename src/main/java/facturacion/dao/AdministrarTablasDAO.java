@@ -1195,7 +1195,7 @@ public class AdministrarTablasDAO implements AdministrarTablasDAOLocal {
         		.uniqueResult();
             
             if (tbDatosConexionQr == null) {
-                throw new ExceptionComercial("NO SE ENCONTRÓ DATOS DE CONEXIÓN");
+                throw new ExceptionComercial("NO SE ENCONTRÃ“ DATOS DE CONEXIÃ“N");
             }
             
             String tokenSeguridad = VisanetUtil.crearTokenSeguridad(tbDatosConexionQr.getSecurityApi(), tbDatosConexionQr.getAccessKey(), tbDatosConexionQr.getSecretKey());
@@ -1230,7 +1230,7 @@ public class AdministrarTablasDAO implements AdministrarTablasDAOLocal {
             cantidadTotalRegistros = 0;
             tbPeticionCodigoQr = new TbPeticionCodigoQr();
             
-            if (cantidad > 0) {//Se envió cantidad
+            if (cantidad > 0) {//Se envio cantidad
                 limit = cantidad;
                 lista = s.getNamedQuery("QrReciboFacturacion.getQrReciboFacturacionPaginado")
                         .setParameter(0, (new Fecha(fechaEmision)).getDate())
@@ -1247,7 +1247,6 @@ public class AdministrarTablasDAO implements AdministrarTablasDAOLocal {
                 }
             } else {
                 if (cantRegistros >= 1200) {//Paginamos si es >= 1200
-                   // System.out.println("ENTRÓ PAGINADO");
                     double maximoPartes = 6.0;
                     cantRegistrosPaginado = Math.round(cantRegistros / maximoPartes);
                     limit = (int) cantRegistrosPaginado;
@@ -1293,7 +1292,7 @@ public class AdministrarTablasDAO implements AdministrarTablasDAOLocal {
             }
             bw.close();
             if (cantidadTotalRegistros == 0) {
-                throw new ExceptionComercial("NO SE ENVIÓ PETICIÓN, CANTIDAD DE RECIBOS ENCONTRADOS ES 0(CERO)");
+                throw new ExceptionComercial("NO SE ENVIÃ“ PETICIÃ“N, CANTIDAD DE RECIBOS ENCONTRADOS ES 0(CERO)");
             }
             System.out.println("Fin Creacion Archivo Txt");
             ZipOutputStream zous = new ZipOutputStream(new FileOutputStream(directorio_tmp + nombreArchivo + ".zip"));
@@ -1384,7 +1383,7 @@ public class AdministrarTablasDAO implements AdministrarTablasDAOLocal {
                 .uniqueResult();
             
             if (tbPeticionCodigoQr == null) {
-                throw new ExceptionComercial("NO SE ENCONTRÓ PETICIÓN CON ID PROCESO = " + idProceso);
+                throw new ExceptionComercial("NO SE ENCONTRÃ“ PETICIÃ“N CON ID PROCESO = " + idProceso);
             }
             if (tbPeticionCodigoQr.getStatusRespuesta() != null && tbPeticionCodigoQr.getStatusRespuesta().equals("DONE")) {
                 respuesta = "YA SE HAN REGISTRADO LOS QRS DEL PROCESO " + idProceso;
@@ -1409,7 +1408,7 @@ public class AdministrarTablasDAO implements AdministrarTablasDAOLocal {
                     }
                     archivoTxt.close();
                     zis.closeEntry();
-                    System.out.println("Fin Extracción de Archivo del ZIP : " + salida.getName());
+                    System.out.println("Fin ExtracciÃ³n de Archivo del ZIP : " + salida.getName());
                     String cadena;
                     FileReader f = new FileReader(directorio_tmp + salida.getName());
                     BufferedReader b = new BufferedReader(f);
@@ -1494,7 +1493,7 @@ public class AdministrarTablasDAO implements AdministrarTablasDAOLocal {
         		.uniqueResult();
             
             if (tbDatosConexionPagoProgramado == null) {
-                throw new ExceptionComercial("NO SE ENCONTRÓ DATOS DE CONEXIÓN PAGO PROGRAMADO");
+                throw new ExceptionComercial("NO SE ENCONTRÃ“ DATOS DE CONEXIÃ“N PAGO PROGRAMADO");
             }
             
             String tokenSeguridad = VisanetUtil.crearTokenSeguridad(tbDatosConexionPagoProgramado.getUrlSecurity(), tbDatosConexionPagoProgramado.getAccessKey(), tbDatosConexionPagoProgramado.getSecretKey());
@@ -1542,7 +1541,7 @@ public class AdministrarTablasDAO implements AdministrarTablasDAOLocal {
     			.uniqueResult();
             
             if (tbDatosConexionPagoProgramado == null) {
-                throw new ExceptionComercial("NO SE ENCONTRÓ DATOS DE CONEXIÓN PAGO PROGRAMADO");
+                throw new ExceptionComercial("NO SE ENCONTRÃ“ DATOS DE CONEXIÃ“N PAGO PROGRAMADO");
             }
             
             libreria = tbDatosConexionPagoProgramado.getUrlLibreriaJS();

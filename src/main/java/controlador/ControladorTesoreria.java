@@ -6,7 +6,7 @@
 package controlador;
 
 import helper.Util_Request;
-import javax.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletRequest;
 import net.sf.json.JSONSerializer;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -42,7 +42,7 @@ public class ControladorTesoreria {
             TO_SolicitudDevolucion toSolicitudDevolucion = delegateTesoreria.buscarSolicitudDevolucionCheque(numSolicitud);
             respuesta.setId(TO_Respuesta.EXITO);
             respuesta.setData(JSONSerializer.toJSON(toSolicitudDevolucion).toString());
-            respuesta.setMensaje("SE ECONTRÓ SOLICITUD DE DEVOLUCIÓN POR CHEQUE");
+            respuesta.setMensaje("SE ENCONTRÃ“ SOLICITUD DE DEVOLUCIÃ“N POR CHEQUE");
         }catch(Exception e) {
             respuesta.setId(TO_Respuesta.ERROR_EXCEPCION);
         }                

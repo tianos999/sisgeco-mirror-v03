@@ -587,7 +587,7 @@ public class AdministrarSuministroDAO implements AdministrarSuministroDAOLocal {
         String mensaje;
         try {
             tbSuministroFacadeLocal.edit(s, tbSuministro);
-            mensaje = "Se Actualizó Suministro Correctamente";
+            mensaje = "Se ActualizÃ³ Suministro Correctamente";
         } catch (Exception e) {
             verlog.warn("AdministrarSuministroDAO-------->" + e.getMessage());
             mensaje = "Error al guardar Suministro:\t" + e.getMessage();
@@ -1810,7 +1810,7 @@ public class AdministrarSuministroDAO implements AdministrarSuministroDAOLocal {
                 int executeUpdate = createSQLQuery.executeUpdate();
                 if (tbSuministro.getTbGrupo() == null || !(tbSuministro.getTbGrupo().getNumGrupo().equals(suministroGrupo.getNumGrupo()))) {
                     TbComportamientoComercial tbComportamientoComercial = new TbComportamientoComercial();
-                    tbComportamientoComercial.setDescripcion("SE ASIGNÓ GRUPO: " + suministroGrupo.getNumGrupo() + " - " + tbGrupo.getDescripcionGrupo() + " POR USUARIO " + servicioUsuario.getDniUsuario() + " - " + servicioUsuario.getUsuarioLogueado());
+                    tbComportamientoComercial.setDescripcion("SE ASIGNÃ“ GRUPO: " + suministroGrupo.getNumGrupo() + " - " + tbGrupo.getDescripcionGrupo() + " POR USUARIO " + servicioUsuario.getDniUsuario() + " - " + servicioUsuario.getUsuarioLogueado());
                     tbComportamientoComercial.setFechaProceso(new Fecha().getDate());
                     tbComportamientoComercial.setIdTipoAnexo(Parametro.IdAnexo_ASIGNAR_GRUPO_A_SUMINISTRO_MASIVO.getVal());
                     tbComportamientoComercial.setNumAnexo("" + suministroGrupo.getNumGrupo());
@@ -1863,7 +1863,7 @@ public class AdministrarSuministroDAO implements AdministrarSuministroDAOLocal {
         int executeUpdate = createSQLQuery.executeUpdate();
         if (retirarDeGrupo || !(tbGrupo.equals(tbSuministro.getTbGrupo()))) {
             TbComportamientoComercial tbComportamientoComercial = new TbComportamientoComercial();
-            tbComportamientoComercial.setDescripcion((retirarDeGrupo ? "SE RETIRÓ DE GRUPO: " + numGrupoAnterior + " - " + tbGrupo.getDescripcionGrupo() + ", CON MOTIVO : " + motivo + " POR USUARIO " + servicioUsuario.getDniUsuario() + " - " + servicioUsuario.getUsuarioLogueado() : "SE ASIGNÓ GRUPO: " + numGrupo + " - " + tbGrupo.getDescripcionGrupo() + " POR USUARIO " + servicioUsuario.getDniUsuario() + " - " + servicioUsuario.getUsuarioLogueado()));
+            tbComportamientoComercial.setDescripcion((retirarDeGrupo ? "SE RETIRÃ“ DE GRUPO: " + numGrupoAnterior + " - " + tbGrupo.getDescripcionGrupo() + ", CON MOTIVO : " + motivo + " POR USUARIO " + servicioUsuario.getDniUsuario() + " - " + servicioUsuario.getUsuarioLogueado() : "SE ASIGNÃ“ GRUPO: " + numGrupo + " - " + tbGrupo.getDescripcionGrupo() + " POR USUARIO " + servicioUsuario.getDniUsuario() + " - " + servicioUsuario.getUsuarioLogueado()));
             tbComportamientoComercial.setFechaProceso(new Fecha().getDate());
             tbComportamientoComercial.setIdTipoAnexo((retirarDeGrupo ? Parametro.IdAnexo_RETIRAR_GRUPO_A_SUMINISTRO.getVal() : Parametro.IdAnexo_ASIGNAR_GRUPO_A_SUMINISTRO.getVal()));
             tbComportamientoComercial.setNumAnexo((numGrupo != null ? "" + numGrupo : ""));

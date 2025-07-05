@@ -42,7 +42,7 @@ public class Fecha implements Serializable {
     public static final String DATE_DESCRIPTA_CON_HORA = "dd ' de ' MMMM 'del' yyyy, hh:mm a";
     public static final String DATE_PERIODO = "MMyyyy";
     public static final String DATE_FORMAT_SIMPLE = "yyyy-MM-dd";
-    public static final String DATE_FORMAT_BASIC_1 = "yyyy-mm-dd";// para fechas traídas de BD
+    public static final String DATE_FORMAT_BASIC_1 = "yyyy-mm-dd";// para fechas traidas de BD
     public static final String DATE_FORMAT_BASIC_2 = "dd/mm/yyyy";
     public static final String DATE_FORMAT_NOW_FILE = "dd-MM-yyyy HH-mm-ss";
     public static final String DATE_FORMAT_BANCO = "yyyyMMdd";
@@ -201,22 +201,22 @@ public class Fecha implements Serializable {
     public static Date sumarHoras(Date fecha, int horas) {
         Calendar calendar = Calendar.getInstance();
         calendar.setTime(fecha); // Configuramos la fecha que se recibe
-        calendar.add(Calendar.HOUR, horas);  // numero de días a añadir, o restar en caso de días<0
-        return calendar.getTime(); // Devuelve el objeto Date con los nuevos días añadidos
+        calendar.add(Calendar.HOUR, horas);  // numero de dÃ­as a aÃ±adir, o restar en caso de dÃ­as<0
+        return calendar.getTime(); // Devuelve el objeto Date con los nuevos dÃ­as aÃ±adidos
     }
     
     public Date sumarDiasFecha(Date fecha, int dias) {
         Calendar calendar = Calendar.getInstance();
         calendar.setTime(fecha); // Configuramos la fecha que se recibe
-        calendar.add(Calendar.DAY_OF_YEAR, dias);  // numero de días a añadir, o restar en caso de días<0
-        return calendar.getTime(); // Devuelve el objeto Date con los nuevos días añadidos
+        calendar.add(Calendar.DAY_OF_YEAR, dias);  // numero de dÃ­as a aÃ±adir, o restar en caso de dÃ­as<0
+        return calendar.getTime(); // Devuelve el objeto Date con los nuevos dÃ­as aÃ±adidos
     }
 
     public static Date sumarDiasToFecha(Date fecha, int dias) {
         Calendar calendar = Calendar.getInstance();
         calendar.setTime(fecha); // Configuramos la fecha que se recibe
-        calendar.add(Calendar.DAY_OF_YEAR, dias);  // numero de días a añadir, o restar en caso de días<0
-        return calendar.getTime(); // Devuelve el objeto Date con los nuevos días añadidos
+        calendar.add(Calendar.DAY_OF_YEAR, dias);  // numero de dÃ­as a aÃ±adir, o restar en caso de dÃ­as<0
+        return calendar.getTime(); // Devuelve el objeto Date con los nuevos dÃ­as aÃ±adidos
     }
 
     public static Date obtenerInicioDia(Date fecha) {
@@ -233,8 +233,8 @@ public class Fecha implements Serializable {
     public Date sumarMesesFecha(Date fecha, int meses) {
         Calendar calendar = Calendar.getInstance();
         calendar.setTime(fecha); // Configuramos la fecha que se recibe
-        calendar.add(Calendar.MONTH, meses);  // numero de días a añadir, o restar en caso de días<0
-        return calendar.getTime(); // Devuelve el objeto Date con los nuevos días añadidos
+        calendar.add(Calendar.MONTH, meses);  // numero de dÃ­as a aÃ±adir, o restar en caso de dÃ­as<0
+        return calendar.getTime(); // Devuelve el objeto Date con los nuevos dÃ­as aÃ±adidos
     }
 
     public String getFechaFull() {
@@ -427,7 +427,7 @@ public class Fecha implements Serializable {
 
     public static int numeroDeDiasHabilesEntreFechas(Calendar fechaInicial, Calendar fechaFinal) {
         //System.out.println("========fechaInicial " + fechaInicial.getTime().toString());//Tue Oct 20 16:46:41 COT 2015
-        //System.out.println("========fechaFinal " + fechaFinal.getTime().toString());// Tue Oct 20 16:46:43 COT 2015 días=0
+        //System.out.println("========fechaFinal " + fechaFinal.getTime().toString());// Tue Oct 20 16:46:43 COT 2015 dÃ­as=0
         int numDias = 0;
         //add la condicion igual por si las fechas a comparar solo tienen date y no time. por ejm en ProblemaBussines.java buscarSeguimientoProblema()
         while (fechaInicial.before(fechaFinal) || fechaInicial.equals(fechaFinal)) {

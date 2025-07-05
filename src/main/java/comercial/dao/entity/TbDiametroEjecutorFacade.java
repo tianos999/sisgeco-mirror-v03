@@ -6,7 +6,7 @@ package comercial.dao.entity;
 
 import comercial.entity.TbDiametroEjecutor;
 import java.util.List;
-import javax.ejb.Stateless;
+import jakarta.ejb.Stateless;
 import org.hibernate.Query;
 import org.hibernate.Session;
 import pojo.ca_TableBeanBinding_DiametroEjecucion;

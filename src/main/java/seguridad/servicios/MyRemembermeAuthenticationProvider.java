@@ -63,7 +63,7 @@ public class MyRemembermeAuthenticationProvider extends RememberMeAuthentication
 
       return sb.toString();
     } catch (NoSuchAlgorithmException e) {
-      throw new IllegalStateException("El algoritmo MD5 no est· disponible en esta JVM", e);
+      throw new IllegalStateException("El algoritmo MD5 no est√° disponible en esta JVM", e);
     }
   }
 }
