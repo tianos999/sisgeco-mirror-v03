@@ -6,7 +6,7 @@ package comercial.dao.entity;
 
 import comercial.entity.TbSustentoCambio;
 import java.util.List;
-import javax.ejb.Local;
+import jakarta.ejb.Local;
 import org.hibernate.Session;
 
 /**

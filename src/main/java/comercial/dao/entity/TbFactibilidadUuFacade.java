@@ -5,7 +5,7 @@
 package comercial.dao.entity;
 
 import comercial.entity.TbFactibilidadUu;
-import javax.ejb.Stateless;
+import jakarta.ejb.Stateless;
 
 /**
  *
