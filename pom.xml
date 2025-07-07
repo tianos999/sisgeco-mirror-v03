@@ -24,6 +24,11 @@
     <!--unificar versiones de Spring y Jakarta-->
     <dependencyManagement>
         <dependencies>
+        	<dependency>
+			    <groupId>org.springframework</groupId>
+			    <artifactId>spring-context-support</artifactId>
+			    <version>6.2.1</version> <!-- versión disponible -->
+			</dependency>
             <dependency>
                 <groupId>org.springframework</groupId>
                 <artifactId>spring-framework-bom</artifactId>
@@ -35,6 +40,10 @@
     </dependencyManagement>
 
     <dependencies>
+	    <dependency>
+		  <groupId>org.springframework</groupId>
+		  <artifactId>spring-context-support</artifactId>
+		</dependency>
         <!-- SPRING CORE -->
         <dependency>
             <groupId>org.springframework</groupId>
