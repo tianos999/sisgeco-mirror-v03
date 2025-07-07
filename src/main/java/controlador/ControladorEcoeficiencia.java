@@ -17,8 +17,8 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-import javax.servlet.http.HttpServletRequest;
-import javax.servlet.http.HttpServletResponse;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
 import net.sf.jasperreports.engine.JRExporter;
 import net.sf.jasperreports.engine.JRExporterParameter;
 import net.sf.jasperreports.engine.JasperPrint;
@@ -233,7 +233,7 @@ public class ControladorEcoeficiencia {
             Long idCorrFichaEcoefiencia = Util_Request.getLong(request, "id_corr_ficha_ecoeficiencia");
             TO_FichaEcoeficiencia ficha = this.delegateEcoeficiencia.buscarAutorizacionFichaEcoeficencia(idCorrFichaEcoefiencia);
             respuesta.setId(TO_Respuesta.EXITO);
-            respuesta.setMensaje("AUTORICE LA EDICIÓN DE LA FICHA ECOEFICIENCIA N° " + idCorrFichaEcoefiencia);
+            respuesta.setMensaje("AUTORICE LA EDICIÃ“N DE LA FICHA ECOEFICIENCIA Nro " + idCorrFichaEcoefiencia);
             respuesta.setData(JSONSerializer.toJSON(ficha).toString());
         } catch (ExceptionComercial ec) {
             respuesta.setId(TO_Respuesta.FRACASO);
@@ -258,7 +258,7 @@ public class ControladorEcoeficiencia {
             String observacionAutorizacion = Util_Request.getString(request, "observacion_autorizacion");
             this.delegateEcoeficiencia.autorizarEdicionFichaEcoeficiencia(idCorrFichaEcoefiencia, observacionAutorizacion);
             respuesta.setId(TO_Respuesta.EXITO);
-            respuesta.setMensaje("SE AUTORIZÓ LA EDICIÓN DE LA FICHA ECOEFICIENCIA N° " + idCorrFichaEcoefiencia);
+            respuesta.setMensaje("SE AUTORIZÃ“ LA EDICIÃ“N DE LA FICHA ECOEFICIENCIA Nro " + idCorrFichaEcoefiencia);
         } catch (ExceptionComercial ec) {
             respuesta.setId(TO_Respuesta.FRACASO);
             respuesta.setMensaje(ec.toString());

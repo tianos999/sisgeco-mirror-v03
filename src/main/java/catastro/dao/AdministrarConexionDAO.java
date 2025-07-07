@@ -117,7 +117,7 @@ public class AdministrarConexionDAO implements AdministrarConexionDAOLocal {
                 sesion.flush();
             }
             TbComportamientoComercial comportamientoComercial = new TbComportamientoComercial();
-            comportamientoComercial.setDescripcion("NUEVA CONEXIÓN DE AGUA. REGISTRADA POR USUARIO " + servicioUsuario.getDniUsuario() + " - " + servicioUsuario.getUsuarioLogueado());
+            comportamientoComercial.setDescripcion("NUEVA CONEXIÃ“N DE AGUA. REGISTRADA POR USUARIO " + servicioUsuario.getDniUsuario() + " - " + servicioUsuario.getUsuarioLogueado());
             comportamientoComercial.setFechaProceso(tbConexionAgua.getFechaRegistro());
             comportamientoComercial.setIdTipoAnexo(Parametro.IdAnexo_NUEVA_CONEXION_AGUA.getVal());
             comportamientoComercial.setNumAnexo("");
@@ -164,7 +164,7 @@ public class AdministrarConexionDAO implements AdministrarConexionDAOLocal {
                 sesion.flush();
             }
             TbComportamientoComercial comportamientoComercial = new TbComportamientoComercial();
-            comportamientoComercial.setDescripcion("NUEVA CONEXIÓN DE DESAGÜE. REGISTRADA POR USUARIO " + servicioUsuario.getDniUsuario() + " - " + servicioUsuario.getUsuarioLogueado());
+            comportamientoComercial.setDescripcion("NUEVA CONEXIÃ“N DE DESAGÃšE. REGISTRADA POR USUARIO " + servicioUsuario.getDniUsuario() + " - " + servicioUsuario.getUsuarioLogueado());
             comportamientoComercial.setFechaProceso(tbConexionDesague.getFechaRegistro());
             comportamientoComercial.setIdTipoAnexo(Parametro.IdAnexo_NUEVA_CONEXION_DESAGUE.getVal());
             comportamientoComercial.setNumAnexo("");

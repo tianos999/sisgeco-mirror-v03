@@ -355,7 +355,7 @@ public class BussinessFactibilidad implements BussinessFactibilidadLocal {
             s = Sesion.getSesionComercial();
             tbFactibilidad = administrarFactibilidadDAOLocal.buscarFactibilidad(s, numFactibilidad);
             if (tbFactibilidad != null && Boolean.TRUE == tbFactibilidad.getFlagAnulada()) {
-                throw new ExceptionAdministrarFactibilidad("FACTIBILIDAD N∞ " + tbFactibilidad.getNumFactibilidad() + " ANULADA");
+                throw new ExceptionAdministrarFactibilidad("FACTIBILIDAD No " + tbFactibilidad.getNumFactibilidad() + " ANULADA");
             }
         } finally {
             Sesion.cerrarSession(s);
@@ -422,7 +422,7 @@ public class BussinessFactibilidad implements BussinessFactibilidadLocal {
                 Parametro param = Parametro.getArea(idAreaConsulta);
                 if (!param.compare(tbSeguimientoSolicitudServicio.getIdAreaSiguienteT().trim())) throw new ExceptionAdministrarFactibilidad("LA SOLICITUD NO HA SIDO DERIVADA A " + param.getDescripcion());                
                 if (obj.getNumPredio() != null)
-                    if (!obj.getIdEstadoDeudaT().equals(Parametro.IdEstadoDeuda_CANCELADACOMPLETAMENTE.getVal())) throw new ExceptionAdministrarFactibilidad("El USUARIO " + obj.getNombre() + " CON A PREDIO N∞ " + obj.getNumPredio() + ", POSEE UNA DEUDA DE S/" + obj.getMontoDeuda());                                    
+                    if (!obj.getIdEstadoDeudaT().equals(Parametro.IdEstadoDeuda_CANCELADACOMPLETAMENTE.getVal())) throw new ExceptionAdministrarFactibilidad("El USUARIO " + obj.getNombre() + " CON A PREDIO No " + obj.getNumPredio() + ", POSEE UNA DEUDA DE S/" + obj.getMontoDeuda());                                    
                 tO_SuministroHeader = new TO_SuministroHeader();
                 tO_SuministroHeader.setNumSolicitud(obj.getNum_solicit());
                 tO_SuministroHeader.setNombreCliente(obj.getCodigo() + " - " + obj.getNombre());
@@ -480,7 +480,7 @@ public class BussinessFactibilidad implements BussinessFactibilidadLocal {
                 throw new ExceptionAdministrarFactibilidad("NO SE ENCONTR&Oacute; NUM FACTIBILIDAD");
             }
             if (Boolean.TRUE == tbFactibilidad.getFlagAnulada()) {
-                throw new ExceptionAdministrarFactibilidad("FACTIBILIDAD N∞ " + numFact + " ANULADA");
+                throw new ExceptionAdministrarFactibilidad("FACTIBILIDAD No " + numFact + " ANULADA");
             }
             TbSolicitudServicio tbSolicitudServicio = tbFactibilidad.getTbSolicitudServicio();
             long numSolicitud = tbSolicitudServicio.getNumSolicitud();
@@ -656,7 +656,7 @@ public class BussinessFactibilidad implements BussinessFactibilidadLocal {
             if (Parametro.IdTipoServicioT_AGUA.compare(fns.getIdTipoServicioFactibleT())) {
                 parametro = Parametro.IdTipoServicioT_AGUA;
             } else if(Parametro.IdTipoServicioT_AGUA_Y_DESAGUE.compare(fns.getIdTipoServicioFactibleT())) {
-                throw new ExceptionAdministrarFactibilidad("LOS SERVICIOS DE AGUA Y DESAG‹E EST¡N FACTIBLES PERO EST¡ OPCI”N ES SOLO PARA AGREGAR UN SERVICIO.");
+                throw new ExceptionAdministrarFactibilidad("LOS SERVICIOS DE AGUA Y DESAG√öE EST√ÅN FACTIBLES PERO EST√Å OPCI√ìN ES SOLO PARA AGREGAR UN SERVICIO.");
             } else {
                 parametro = Parametro.IdTipoServicioT_DESAGUE;
             }
@@ -670,23 +670,23 @@ public class BussinessFactibilidad implements BussinessFactibilidadLocal {
                 case 1://agua y desague
                     tbConexionAgua = tbSuministro.getTbConexionAgua();
                     if (tbConexionAgua != null && (fns.getIndependizacion()==null || fns.getIndependizacion()==false ))  {
-                        throw new ExceptionAdministrarFactibilidad("LA SOLICITUD N∞ " + fns.getNumSolicitud() + " ES DE SERVICIO DE AGUA Y DESAG‹E, PERO EL SUMINISTRO " + tbSuministro.getNumInscripcion() + " YA CUENTA CON CONEXI”N DE AGUA");
+                        throw new ExceptionAdministrarFactibilidad("LA SOLICITUD Nro " + fns.getNumSolicitud() + " ES DE SERVICIO DE AGUA Y DESAG√öE, PERO EL SUMINISTRO " + tbSuministro.getNumInscripcion() + " YA CUENTA CON CONEXI√ìN DE AGUA");
                     }
                     tbConexionDesague = tbSuministro.getTbConexionDesague();
                     if (tbConexionDesague != null && (fns.getIndependizacion()==null || fns.getIndependizacion()==false )) {
-                        throw new ExceptionAdministrarFactibilidad("LA SOLICITUD N∞ " + fns.getNumSolicitud() + " ES DE SERVICIO DE AGUA Y DESAG‹E, PERO EL SUMINISTRO " + tbSuministro.getNumInscripcion() + " YA CUENTA CON CONEXI”N DE DESAG‹E");
+                        throw new ExceptionAdministrarFactibilidad("LA SOLICITUD Nro " + fns.getNumSolicitud() + " ES DE SERVICIO DE AGUA Y DESAG√öE, PERO EL SUMINISTRO " + tbSuministro.getNumInscripcion() + " YA CUENTA CON CONEXI√ìN DE DESAG√öE");
                     }
                     break;
                 case 2://agua 
                     tbConexionAgua = tbSuministro.getTbConexionAgua();
                     if (tbConexionAgua != null && (fns.getIndependizacion()==null || fns.getIndependizacion()==false )) {
-                        throw new ExceptionAdministrarFactibilidad("LA SOLICITUD N∞ " + fns.getNumSolicitud() + " ES DE SERVICIO DE AGUA, PERO EL SUMINISTRO " + tbSuministro.getNumInscripcion() + " YA CUENTA CON ESTA CONEXI”N");
+                        throw new ExceptionAdministrarFactibilidad("LA SOLICITUD Nro " + fns.getNumSolicitud() + " ES DE SERVICIO DE AGUA, PERO EL SUMINISTRO " + tbSuministro.getNumInscripcion() + " YA CUENTA CON ESTA CONEXI√ìN");
                     }
                     break;
                 case 3://desague
                     tbConexionDesague = tbSuministro.getTbConexionDesague();
                     if (tbConexionDesague != null && (fns.getIndependizacion()==null || fns.getIndependizacion()==false )) {
-                        throw new ExceptionAdministrarFactibilidad("LA SOLICITUD N∞ " + fns.getNumSolicitud() + " ES DE SERVICIO DE DESAG‹E, PERO EL SUMINISTRO " + tbSuministro.getNumInscripcion() + " YA CUENTA CON ESTA CONEXI”N");
+                        throw new ExceptionAdministrarFactibilidad("LA SOLICITUD Nro " + fns.getNumSolicitud() + " ES DE SERVICIO DE DESAG√öE, PERO EL SUMINISTRO " + tbSuministro.getNumInscripcion() + " YA CUENTA CON ESTA CONEXI√ìN");
                     }
                     break;
             }
@@ -835,7 +835,7 @@ public class BussinessFactibilidad implements BussinessFactibilidadLocal {
                 throw new ExceptionAdministrarFactibilidad("FACTIBLIDAD NO ENCONTRADA");
             }
             if (tbFactibilidad.getFlagAnulada()) {
-                throw new ExceptionAdministrarFactibilidad("FACTIBLIDAD N∞ " + numFactibilidad + " SE ENCUENTRA ANULADA");
+                throw new ExceptionAdministrarFactibilidad("FACTIBLIDAD Nro " + numFactibilidad + " SE ENCUENTRA ANULADA");
             }
             boolean coaguaResultadoFactibilidad = tbFactibilidad.getCoaguaResultadoFactibilidad();
             boolean codesaResultadoFactibilidad = tbFactibilidad.getCodesaResultadoFactibilidad();
@@ -926,7 +926,7 @@ public class BussinessFactibilidad implements BussinessFactibilidadLocal {
                 throw new ExceptionAdministrarFactibilidad("FACTIBILIDAD NO ENCONTRADA");
             }
             if (tbFactibilidad.getFlagAnulada()) {
-                throw new ExceptionAdministrarFactibilidad("FACTIBILIDAD N∞ " + numFactibilidad + " SE ENCUENTRA ANULADA");
+                throw new ExceptionAdministrarFactibilidad("FACTIBILIDAD Nro " + numFactibilidad + " SE ENCUENTRA ANULADA");
             }
             boolean coaguaResultadoFactibilidad = tbFactibilidad.getCoaguaResultadoFactibilidad();
             boolean codesaResultadoFactibilidad = tbFactibilidad.getCodesaResultadoFactibilidad();
@@ -1368,7 +1368,7 @@ public class BussinessFactibilidad implements BussinessFactibilidadLocal {
                             /*INSTALACION DE CONEXION DOMICILIARIA*/
                             Parametro tipoDiametroCoAgua = Parametro.getTipoDiametroCoagua(tbFactibilidad.getIdCoaguaDiametroT());
                             if (tipoDiametroCoAgua == null) {
-                                throw new ExceptionAdministrarFactibilidad("NO SE HA ENCONTRADO DI¡METRO DE CONEXI”N DE AGUA CON C”DIGO " + tbFactibilidad.getIdCoaguaDiametroT());
+                                throw new ExceptionAdministrarFactibilidad("NO SE HA ENCONTRADO DI√ÅMETRO DE CONEXI√ìN DE AGUA CON C√ìDIGO " + tbFactibilidad.getIdCoaguaDiametroT());
                             }
                             /*AGREGAR TENDIDO E INSTALACION CAJA MEDIDOR*/
                             switch (tipoDiametroCoAgua) {
@@ -1423,12 +1423,12 @@ public class BussinessFactibilidad implements BussinessFactibilidadLocal {
                                     agregarServicioAListPresupuesto(cantidad, tbServicio, lista, true);
                                     break;
                                 default:
-                                    throw new ExceptionAdministrarFactibilidad("DI¡METRO DE CONEXI”N AGUA CON C”DIGO " + tbFactibilidad.getIdCoaguaDiametroT() + " NO ENCONTRADO EN SERVICIO TENDIDO DE TUBERÕA DE AGUA");
+                                    throw new ExceptionAdministrarFactibilidad("DI√ÅMETRO DE CONEXI√ìN AGUA CON C√ìDIGO " + tbFactibilidad.getIdCoaguaDiametroT() + " NO ENCONTRADO EN SERVICIO TENDIDO DE TUBER√çA DE AGUA");
                             }
                             
                             Parametro tipoDiametroRedCoAgua = Parametro.getTipoDiametroRedAgua(tbFactibilidad.getIdDiametroRedConaguaT());
                             if (tipoDiametroRedCoAgua == null) {
-                                throw new ExceptionAdministrarFactibilidad("NO SE HA ENCONTRADO DI¡METRO DE RED DE AGUA CON C”DIGO " + tbFactibilidad.getIdDiametroRedConaguaT());
+                                throw new ExceptionAdministrarFactibilidad("NO SE HA ENCONTRADO DI√ÅMETRO DE RED DE AGUA CON C√ìDIGO " + tbFactibilidad.getIdDiametroRedConaguaT());
                             }
                             BigDecimal diametroCoagua = new BigDecimal(tipoDiametroCoAgua.getDescripcion());
                             BigDecimal diametroRedConexion = new BigDecimal(tipoDiametroRedCoAgua.getDescripcion());
@@ -1849,10 +1849,10 @@ public class BussinessFactibilidad implements BussinessFactibilidadLocal {
                                     }
                                 break;
                             }
-                            /* INSTALACI”N DE CONEXI”N DOMICILIARIA DE DESAG‹E*/
+                            /* INSTALACION DE CONEXION DOMICILIARIA DE DESAGUE*/
                             Parametro tipoDiametroCoDesa = Parametro.getTipoDiametroCodesa(tbFactibilidad.getIdCodesaDiametroT());
                             if (tipoDiametroCoDesa == null) {
-                                throw new ExceptionAdministrarFactibilidad("NO SE HA ENCONTRADO DI¡METRO DE CONEXI”N DE DESAG‹E CON C”DIGO " + tbFactibilidad.getIdCodesaDiametroT());
+                                throw new ExceptionAdministrarFactibilidad("NO SE HA ENCONTRADO DI√ÅMETRO DE CONEXI√ìN DE DESAG√öE CON C√ìDIGO " + tbFactibilidad.getIdCodesaDiametroT());
                             }
                             /*TENDIDO DE TUBERIA E INSTALACION DE CAJA DE REGISTRO*/
                             if (tbFactibilidad.getCodesaLongitud() > new Double("0.00")) {
@@ -1878,7 +1878,7 @@ public class BussinessFactibilidad implements BussinessFactibilidadLocal {
                                         agregarServicioAListPresupuesto(cantidad, tbServicio, lista, true);
                                         break;
                                     default:
-                                        throw new ExceptionAdministrarFactibilidad("DI¡METRO DE CONEXI”N DESAGUE CON C”DIGO " + tbFactibilidad.getIdCodesaDiametroT() + " NO ENCONTRADO EN SERVICIO TENDIDO DE TUBERÕA DE DESAGUE");
+                                        throw new ExceptionAdministrarFactibilidad("DI√ÅMETRO DE CONEXI√ìN DESAGUE CON C√ìDIGO " + tbFactibilidad.getIdCodesaDiametroT() + " NO ENCONTRADO EN SERVICIO TENDIDO DE TUBER√çA DE DESAGUE");
                                 }
                             }
                              /*ELIMINACION DE DESMONTE*/
@@ -1888,7 +1888,7 @@ public class BussinessFactibilidad implements BussinessFactibilidadLocal {
                             
                             Parametro tipoDiametroRedCoDesa = Parametro.getTipoDiametroRedDesague(tbFactibilidad.getIdDiametroRedCondesaT());
                             if (tipoDiametroRedCoDesa == null) {
-                                throw new ExceptionAdministrarFactibilidad("NO SE HA ENCONTRADO DI¡METRO DE RED DE DESAG‹E CON C”DIGO " + tbFactibilidad.getIdDiametroRedCondesaT());
+                                throw new ExceptionAdministrarFactibilidad("NO SE HA ENCONTRADO DI√ÅMETRO DE RED DE DESAG√öE CON C√ìDIGO " + tbFactibilidad.getIdDiametroRedCondesaT());
                             }
                             BigDecimal diametroCodesa = new BigDecimal(tipoDiametroCoDesa.getDescripcion());
                             BigDecimal diametroRedConexion = new BigDecimal(tipoDiametroRedCoDesa.getDescripcion());
@@ -2020,7 +2020,6 @@ public class BussinessFactibilidad implements BussinessFactibilidadLocal {
                     parametro = (tipoServicio == Parametro.IdTipoServicioT_AGUA.getInt() ? Parametro.SERVICIO_IncorporacionServicioAguaConexionesMasiva : Parametro.SERVICIO_IncorporacionServicioAlcantarilladoConexionesMasiva);
                 }
                 continuar = false;
-//                System.out.println("Es Incorporacion ConexiÛn Masiva 0 ");
             }
         }
         if (continuar) {
@@ -2029,7 +2028,6 @@ public class BussinessFactibilidad implements BussinessFactibilidadLocal {
             } else {
                 parametro = (tipoServicio == Parametro.IdTipoServicioT_AGUA.getInt() ? Parametro.SERVICIO_AperturaDelServicioDeAguaDeConexionesMasivas : Parametro.SERVICIO_AperturaDelServicioDeAlcantarilladoDeConexionesMasivas);
             }
-//            System.out.println("Es Otro (Û Recupero de usuarios)");
         }
         return parametro;
     }

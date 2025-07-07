@@ -259,7 +259,7 @@ public class PaginacionHisConsDAO implements PaginacionHisConsDAOLocal {
 
 	@Override
 	public List<TotfacBean> getTotfacDetalle(Session s, int pag_actual, int pag_tamanio) {
-		return null; // Sin implementación real
+		return null; // Sin implementacion real
 	}
 
 	// Getters & Setters

@@ -704,7 +704,7 @@ public class GestionFacadeMAC implements GestionFacadeMACRemote {
 	@Override
 	public void confirmarSolicitudServicio(
 			SolicitudServicioConfirmacionRespuesta solicitudServicioConfirmacionRespuesta) throws Exception {
-		registroSolicitudesLocal.registrarSolicitudServicioConfirmación(solicitudServicioConfirmacionRespuesta);
+		registroSolicitudesLocal.registrarSolicitudServicioConfirmacion(solicitudServicioConfirmacionRespuesta);
 	}
 
 	@Override

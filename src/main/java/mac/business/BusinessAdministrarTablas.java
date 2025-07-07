@@ -800,66 +800,66 @@ public class BusinessAdministrarTablas implements BusinessAdministrarTablasLocal
 
 
 
-    
-    @Override
-    public List<TbProblemaResponsable> buscarTodosProblemasResponsables(){
-       Session s = null;
-        List<TbProblemaResponsable> lista = null;
-        try {
-            s = Sesion.getSesionComercial();
-            lista = s.getNamedQuery("TbProblemaResponsable.findAll").list();
-        } finally {
-            Sesion.cerrarSession(s);
-        }
-        return lista;
-    }
-    
-    @Override
-    public TbProblemaResponsable restriccionProblemaResponsable(Long idCorrProblemaResponsable,Integer idProvincia, Integer idDistrito) throws Exception {
-        Session s = null;
-        TbProblemaResponsable responsable = null;
-        try {
-            s = Sesion.getSesionComercial();
-            responsable = s.createNativeQuery(
-            		"from TbProblemaResponsable as o where o.idCorrTipoReclamoProblema=? and o.idProvincia=? and o.idDistrito=?", TbProblemaResponsable.class)
-            		.setParameter(1, idCorrProblemaResponsable)
-            		.setParameter(2,idProvincia)
-            		.setParameter(3,idDistrito).uniqueResult();
-        } finally {
-            Sesion.cerrarSession(s);
-        }
-        return responsable;
-    }
-    
-    @Override
-    public TbProblemaResponsable buscarProblemaResponsable(Long idCorrResponsable) throws Exception {
-        Session s = null;
-        TbProblemaResponsable responsable = null;
-        try {
-            s = Sesion.getSesionComercial();
-            responsable = (TbProblemaResponsable) s.get(TbProblemaResponsable.class,idCorrResponsable );
-        } finally {
-            Sesion.cerrarSession(s);
-        }
-        return responsable;
-    }
-    
-    @Override
-    public void guardarActualizarTbProblemaResponsable(TbProblemaResponsable responsable,Boolean isUpdate) throws Exception {
-        Session s = null;
-        try {
-            s = Sesion.getSesionComercial();
-            if(isUpdate){
-                s.merge(responsable);
-            }else{
-                s.persist(responsable);
-            }
-            s.flush();
-        } finally {
-            Sesion.cerrarSession(s);
-        }
-    }
-    
+
+//    @Override
+//    public List<TbProblemaResponsable> buscarTodosProblemasResponsables(){
+//       Session s = null;
+//        List<TbProblemaResponsable> lista = null;
+//        try {
+//            s = Sesion.getSesionComercial();
+//            lista = s.getNamedQuery("TbProblemaResponsable.findAll").list();
+//        } finally {
+//            Sesion.cerrarSession(s);
+//        }
+//        return lista;
+//    }
+
+//    @Override
+//    public TbProblemaResponsable restriccionProblemaResponsable(Long idCorrProblemaResponsable,Integer idProvincia, Integer idDistrito) throws Exception {
+//        Session s = null;
+//        TbProblemaResponsable responsable = null;
+//        try {
+//            s = Sesion.getSesionComercial();
+//            responsable = s.createNativeQuery(
+//            		"from TbProblemaResponsable as o where o.idCorrTipoReclamoProblema=? and o.idProvincia=? and o.idDistrito=?", TbProblemaResponsable.class)
+//            		.setParameter(1, idCorrProblemaResponsable)
+//            		.setParameter(2,idProvincia)
+//            		.setParameter(3,idDistrito).uniqueResult();
+//        } finally {
+//            Sesion.cerrarSession(s);
+//        }
+//        return responsable;
+//    }
+//
+//    @Override
+//    public TbProblemaResponsable buscarProblemaResponsable(Long idCorrResponsable) throws Exception {
+//        Session s = null;
+//        TbProblemaResponsable responsable = null;
+//        try {
+//            s = Sesion.getSesionComercial();
+//            responsable = (TbProblemaResponsable) s.get(TbProblemaResponsable.class,idCorrResponsable );
+//        } finally {
+//            Sesion.cerrarSession(s);
+//        }
+//        return responsable;
+//    }
+
+//    @Override
+//    public void guardarActualizarTbProblemaResponsable(TbProblemaResponsable responsable,Boolean isUpdate) throws Exception {
+//        Session s = null;
+//        try {
+//            s = Sesion.getSesionComercial();
+//            if(isUpdate){
+//                s.merge(responsable);
+//            }else{
+//                s.persist(responsable);
+//            }
+//            s.flush();
+//        } finally {
+//            Sesion.cerrarSession(s);
+//        }
+//    }
+
     @Override
     public void actualizarTbResponsableReclamosProblemas(TbResponsableReclamosProblemas responsable) throws Exception {
         Session s = null;
@@ -872,52 +872,52 @@ public class BusinessAdministrarTablas implements BusinessAdministrarTablasLocal
             Sesion.cerrarSession(s);
         }
     }
-    
-    @Override
-    public List<mac_TableBeanBinding_TasasMunicipales> buscarTasasMunicipalesByProvinciaDistrito(Integer idProvincia, Integer idDistrito) throws Exception {
-        Session s = null;
-        List<mac_TableBeanBinding_TasasMunicipales> lista = new ArrayList<mac_TableBeanBinding_TasasMunicipales>();
-        try {
-            s = Sesion.getSesionComercial();
-            String sql;
-            sql = "select * from sp_mac_gettasasmunicipales(?,?)";
-            Query<mac_TableBeanBinding_TasasMunicipales> q = s.createNativeQuery(sql, mac_TableBeanBinding_TasasMunicipales.class)
-            		.setParameter(1, idProvincia)
-            		.setParameter(2, idDistrito);
-            if (q.list() != null) {
-                lista = q.getResultList();
-            }
-        } catch (Exception e) {
-            throw e;
-        } finally {
-            Sesion.cerrarSession(s);
-        }
-        return lista;
-    }
 
-    @Override
-    public TbTasaMunicipal buscarTasaMunicipalById(Long idCorrTasaMunicipal) throws Exception {
-        Session s = null;
-        TbTasaMunicipal tbTasaMunicipal = null;
-        try {
-            s = Sesion.getSesionComercial();
-            // 1. Obt�n CriteriaBuilder
-            CriteriaBuilder cb = s.getCriteriaBuilder();
-            // 2. Crea CriteriaQuery
-            CriteriaQuery<TbTasaMunicipal> cq = cb.createQuery(TbTasaMunicipal.class);
-            // 3. Define el root (FROM)
-            Root<TbTasaMunicipal> root = cq.from(TbTasaMunicipal.class);
-            // 4. Agrega la condici�n WHERE
-            cq.select(root).where(cb.equal(root.get("idCorrTasaMunicipal"), idCorrTasaMunicipal));
-            // 5. Ejecuta y obtiene el resultado �nico
-            tbTasaMunicipal = s.createQuery(cq).uniqueResult();
-        } catch (Exception e) {
-            throw e;
-        } finally {
-            Sesion.cerrarSession(s);
-        }
-        return tbTasaMunicipal;
-    }
+//    @Override
+//    public List<mac_TableBeanBinding_TasasMunicipales> buscarTasasMunicipalesByProvinciaDistrito(Integer idProvincia, Integer idDistrito) throws Exception {
+//        Session s = null;
+//        List<mac_TableBeanBinding_TasasMunicipales> lista = new ArrayList<mac_TableBeanBinding_TasasMunicipales>();
+//        try {
+//            s = Sesion.getSesionComercial();
+//            String sql;
+//            sql = "select * from sp_mac_gettasasmunicipales(?,?)";
+//            Query<mac_TableBeanBinding_TasasMunicipales> q = s.createNativeQuery(sql, mac_TableBeanBinding_TasasMunicipales.class)
+//            		.setParameter(1, idProvincia)
+//            		.setParameter(2, idDistrito);
+//            if (q.list() != null) {
+//                lista = q.getResultList();
+//            }
+//        } catch (Exception e) {
+//            throw e;
+//        } finally {
+//            Sesion.cerrarSession(s);
+//        }
+//        return lista;
+//    }
+
+//    @Override
+//    public TbTasaMunicipal buscarTasaMunicipalById(Long idCorrTasaMunicipal) throws Exception {
+//        Session s = null;
+//        TbTasaMunicipal tbTasaMunicipal = null;
+//        try {
+//            s = Sesion.getSesionComercial();
+//            // 1. Obten CriteriaBuilder
+//            CriteriaBuilder cb = s.getCriteriaBuilder();
+//            // 2. Crea CriteriaQuery
+//            CriteriaQuery<TbTasaMunicipal> cq = cb.createQuery(TbTasaMunicipal.class);
+//            // 3. Define el root (FROM)
+//            Root<TbTasaMunicipal> root = cq.from(TbTasaMunicipal.class);
+//            // 4. Agrega la condicion WHERE
+//            cq.select(root).where(cb.equal(root.get("idCorrTasaMunicipal"), idCorrTasaMunicipal));
+//            // 5. Ejecuta y obtiene el resultado unico
+//            tbTasaMunicipal = s.createQuery(cq).uniqueResult();
+//        } catch (Exception e) {
+//            throw e;
+//        } finally {
+//            Sesion.cerrarSession(s);
+//        }
+//        return tbTasaMunicipal;
+//    }
 
 	@Override
 	public List<TbNotificador> getListaTbNotificadorPorProvincia(Integer idProvincia) throws Exception {
@@ -1040,19 +1040,6 @@ public class BusinessAdministrarTablas implements BusinessAdministrarTablasLocal
 	}
 
 	@Override
-	public void actualizarTbResponsableReclamosProblemas(TbResponsableReclamosProblemas responsable) throws Exception {
-		Session s = null;
-		try {
-			s = Sesion.getSesionComercial();
-			System.out.println("dato--------" + responsable.getNombres());
-			s.merge(responsable);
-			s.flush();
-		} finally {
-			Sesion.cerrarSession(s);
-		}
-	}
-
-	@Override
 	public List<mac_TableBeanBinding_TasasMunicipales> buscarTasasMunicipalesByProvinciaDistrito(Integer idProvincia,
 			Integer idDistrito) throws Exception {
 		Session s = null;
@@ -1081,15 +1068,15 @@ public class BusinessAdministrarTablas implements BusinessAdministrarTablasLocal
 		TbTasaMunicipal tbTasaMunicipal = null;
 		try {
 			s = Sesion.getSesionComercial();
-			// 1. Obt�n CriteriaBuilder
+			// 1. Obten CriteriaBuilder
 			CriteriaBuilder cb = s.getCriteriaBuilder();
 			// 2. Crea CriteriaQuery
 			CriteriaQuery<TbTasaMunicipal> cq = cb.createQuery(TbTasaMunicipal.class);
 			// 3. Define el root (FROM)
 			Root<TbTasaMunicipal> root = cq.from(TbTasaMunicipal.class);
-			// 4. Agrega la condici�n WHERE
+			// 4. Agrega la condicion WHERE
 			cq.select(root).where(cb.equal(root.get("idCorrTasaMunicipal"), idCorrTasaMunicipal));
-			// 5. Ejecuta y obtiene el resultado �nico
+			// 5. Ejecuta y obtiene el resultado unico
 			tbTasaMunicipal = s.createQuery(cq).uniqueResult();
 		} catch (Exception e) {
 			throw e;

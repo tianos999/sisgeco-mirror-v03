@@ -31,11 +31,8 @@ import java.util.Set;
 import java.util.TreeSet;
 import net.sf.json.JSONArray;
 import net.sf.json.JSONObject;
-import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.hibernate.Transaction;
-import org.hibernate.criterion.Order;
-import org.hibernate.criterion.Restrictions;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -128,7 +125,7 @@ public class CalidadBusiness {
             .uniqueResult();
         if (tbSectorAgua == null) {
           throw new ExceptionComercial(
-              "NO SE ENCONTRÓ SECTOR DE AGUA PARA NUM ZONA = " + tbZona.getNumZona()
+              "NO SE ENCONTRÃ“ SECTOR DE AGUA PARA NUM ZONA = " + tbZona.getNumZona()
                   + ", ID PROVINCIA = " + tbSuministro.getIdProvincia() + " Y DISTRITO = "
                   + tbSuministro.getIdDistrito());
         }
@@ -467,7 +464,7 @@ public class CalidadBusiness {
             break;
           }
           case 4: {
-            jsono.put("idanalisis", "HIDROBIOLÓGICO");
+            jsono.put("idanalisis", "HIDROBIOLÃ“GICO");
             break;
           }
           default: {

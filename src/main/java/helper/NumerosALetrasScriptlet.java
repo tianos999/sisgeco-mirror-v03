@@ -328,7 +328,7 @@ public class NumerosALetrasScriptlet {
 		return num_letradmm;
 	}
 
-     //este sera el metodo que llamará desde el reporte
+     //este sera el metodo que llamara desde el reporte
 	public static String convertirLetras(int numero){
 		num_letras = decmillon(numero);
 		return num_letras.toUpperCase();

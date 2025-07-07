@@ -309,7 +309,7 @@ public class BussinessSolicitudes implements BussinessSolicitudesLocal {
 					}
 					Fecha fechaRegistroSolicitud = new Fecha(recorridoSolicitud.getFechaSolicitud());
 					String fechaVencimientoSolicitud = Funciones
-							.obtenerFechaVencimientoSoloDíasHabiles(fechaRegistroSolicitud, maxDiaAtencion);
+							.obtenerFechaVencimientoSoloDiasHabiles(fechaRegistroSolicitud, maxDiaAtencion);
 					recorridoSolicitud.setFechaVencimientoSolicitud(fechaVencimientoSolicitud);
 					recorridoSolicitud.setListSeguimientoSolicitud(seguimientoSolicituds);
 					String desServicios = administrarSolicitudesDAOLocal.buscarServicios_SolicitudSep(s, numSolicitud);
@@ -374,7 +374,7 @@ public class BussinessSolicitudes implements BussinessSolicitudesLocal {
 																							// 3:acabado
 				tableBeanBinding_SolicitudesPendientes.setEstadoTiempoAtencion(estadoTiempoAtencion);
 				String fechaVencimientoSolicitud = Funciones
-						.obtenerFechaVencimientoSoloDíasHabiles(fechaRegistroSolicitud, ta);
+						.obtenerFechaVencimientoSoloDiasHabiles(fechaRegistroSolicitud, ta);
 				tableBeanBinding_SolicitudesPendientes.setFechaVencimientoSolicitud(fechaVencimientoSolicitud);
 				tableBeanBinding_SolicitudesPendientes.setFechaRegistro(fechaRegistroSolicitud.getFecha());
 				Fecha fechaSeguimientoSolicitud = new Fecha(
@@ -403,7 +403,7 @@ public class BussinessSolicitudes implements BussinessSolicitudesLocal {
 			throws Exception {
 		int idProvincia = Integer.parseInt(servicioUsuario.getUsuarioLogueadoProvincia());
 		int idDistrito = Integer.parseInt(servicioUsuario.getUsuarioLogueadoDistrito());
-		return alertarSolicitudesPendientes(new Long(-1), idAreaSig, idProvincia, idDistrito, "", "");
+		return alertarSolicitudesPendientes(-1L, idAreaSig, idProvincia, idDistrito, "", "");
 	}
 
 	@Override

@@ -28,16 +28,13 @@ import jakarta.persistence.SqlResultSetMapping;
 
 public class Ota_TableBeanBinding_Bienes_Servicios_Meta_Detalle implements Serializable {
 
-	@Id // NO HAY PORBLEMA SI EL SP TIENE M¡S COLUMNAS.
+	@Id // NO HAY PORBLEMA SI EL SP TIENE M√ÅS COLUMNAS.
 	private Long idBienServicioDetalle;
 	private Integer entregable;
 	private String numDocumento;
 	private String nombreProveedor;
 	private Integer metaFisica;
-//    private Integer avanceFisico;
-	private BigDecimal metaFinanciera;
-//    private BigDecimal avanceFinanciero;
-//    private String porcentajeAvance;  
+	private BigDecimal metaFinanciera; 
 	private Integer diasPlazo;
 	private String fechaInicio;
 	private String fechaFin;

@@ -23,7 +23,7 @@ import helper.Utiles_Convert_Entidad_TO;
 import helper.Utiles_Varios;
 import java.math.BigDecimal;
 import java.text.ParseException;
-import javax.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletRequest;
 import net.sf.json.JSONArray;
 import net.sf.json.JSONObject;
 import net.sf.json.JSONSerializer;
@@ -37,7 +37,7 @@ import to.TO_Respuesta;
 import java.util.Date;
 import java.util.List;
 import java.util.Map;
-import javax.servlet.http.HttpServletResponse;
+import jakarta.servlet.http.HttpServletResponse;
 import net.sf.jasperreports.engine.JRExporter;
 import net.sf.jasperreports.engine.JRExporterParameter;
 import net.sf.jasperreports.engine.JasperPrint;
@@ -521,7 +521,7 @@ public class ControladorCalidad {
                  exporter.exportReport ();
                  -----
                  * ExporterXLS JRXlsExporter = new JRXlsExporter ();
-                 exporterXLS.setParameter (JRXlsExporterParameter.JA SPER_PRINT, impresiÛn);
+                 exporterXLS.setParameter (JRXlsExporterParameter.JA SPER_PRINT, impresion);
                  exporterXLS.setParameter (JRXlsExporterParameter.OU TPUT_STREAM, outputByteArray);
                  exporterXLS.setParameter (JRXlsExporterParameter.IS _ONE_PAGE_PER_SHEET, Boolean.FALSE);
                  exporterXLS.setParameter (JRXlsExporterParameter.IS _AUTO_DETECT_CELL_TYPE, Boolean.TRUE);
@@ -612,7 +612,7 @@ public class ControladorCalidad {
                 if (!hay_nulos && cantidad == tamano) {
                     respuesta.setData(array_devuelto.toString());
                     respuesta.setId(TO_Respuesta.FRACASO);
-                    respuesta.setMensaje(" YA INGRESARON TODOS LOS DATOS DE INSPECCI”N DE LOS SUMINISTROS PARA EL DÕA " + fechaProgramada);
+                    respuesta.setMensaje(" YA INGRESARON TODOS LOS DATOS DE INSPECCI√ìN DE LOS SUMINISTROS PARA EL D√çA " + fechaProgramada);
                 } else {
                     respuesta.setData(array_devuelto.toString());
 
@@ -621,7 +621,7 @@ public class ControladorCalidad {
             } else {
                 respuesta.setData("");
                 respuesta.setId(TO_Respuesta.FRACASO);
-                respuesta.setMensaje("NO SE ENCONTR” INSPECCI”N PROGRAMADA DE CLORO RESIDUAL EN REDES DE DISTRIBUCI”N PARA LOS DATOS INGRESADOS");
+                respuesta.setMensaje("NO SE ENCONTR√ì INSPECCI√ìN PROGRAMADA DE CLORO RESIDUAL EN REDES DE DISTRIBUCI√ìN PARA LOS DATOS INGRESADOS");
             }
         } catch (Exception ex) {
             respuesta.setMensaje("EXCEPCI&Oacute;N: " + ex.toString());

@@ -419,7 +419,7 @@ public class AdministrarPadronLecturasDAO implements AdministrarPadronLecturasDA
 					}
 
 					TbTipoClasificacionAccionArea cla = (TbTipoClasificacionAccionArea) s.createQuery(
-							"from TbTipoClasificacionAccionArea as o where o.tbTipoClasificacionAccionAreaPK.codSistema =5 and o.tbTipoClasificacionAccionAreaPK.codTipoAccion =1280 and o.tbTipoClasificacionAccionAreaPK.idClasificacionAccionT ='GR'")
+							"from TbTipoClasificacionAccionArea as o where o.tbTipoClasificacionAccionAreaPK.codSistema = 5 and o.tbTipoClasificacionAccionAreaPK.codTipoAccion =1280 and o.tbTipoClasificacionAccionAreaPK.idClasificacionAccionT ='GR'")
 							.uniqueResult();
 					if (lista.size() > 0) {
 						for (me_TableBeanBinding_DataPadronLecturas obj : lista) {
@@ -849,7 +849,7 @@ public class AdministrarPadronLecturasDAO implements AdministrarPadronLecturasDA
 			tx.commit();
 			tx.begin();
 			int bloques = 0;
-			verlog.debug("GENERANDO VOL⁄MENES PROMEDIO AUTOM¡TICO");
+			verlog.debug("GENERANDO VOL√öMENES PROMEDIO AUTOM√ÅTICO");
 			s.doWork(new Work() {
 				@Override
 				public void execute(Connection cn) throws SQLException {
@@ -908,7 +908,7 @@ public class AdministrarPadronLecturasDAO implements AdministrarPadronLecturasDA
 								if (lectura.getId_servicio_generado() >= Parametro.IdTipoServicioT_AGUA_Y_DESAGUE
 										.getInt()
 										&& lectura.getId_servicio_generado() <= Parametro.IdTipoServicioT_AGUA
-												.getInt()) { // TIENE SERVICIO DE AGUA Y DESAG‹E O S”LO AGUA
+												.getInt()) { // TIENE SERVICIO DE AGUA Y DESAG√öE O S√ìLO AGUA
 									if (lectura.getDias() == null) {
 										tbConsumo.setIdOrigenConsumoT(Parametro.IdOrigenConsumo_Promedio.getVal());
 										tbConsumo.setConsumoAguaReal(lectura.getPromedio_con()
@@ -918,7 +918,7 @@ public class AdministrarPadronLecturasDAO implements AdministrarPadronLecturasDA
 											&& lectura.getDias() <= Parametro.idDiaLecturaMedidor_MAXIMO.getInt()) {// Si
 																													// Cumple
 																													// los
-																													// N∞
+																													// No
 																													// de
 																													// Dias
 																													// establecidos
@@ -938,7 +938,7 @@ public class AdministrarPadronLecturasDAO implements AdministrarPadronLecturasDA
 																										// NO
 																										// RESIDENCIAL A
 																										// PESAR QUE LA
-																										// CATEGORÕA DE
+																										// CATEGOR√çA DE
 																										// LA UNIDAD DE
 																										// USO LO SEA NO
 																										// SE APLICA
@@ -1072,7 +1072,7 @@ public class AdministrarPadronLecturasDAO implements AdministrarPadronLecturasDA
 										}
 
 										// abajo
-									} else // NO EST¡ EN EL RANGO DE DÕAS V¡LIDOS DE LECTURA
+									} else // NO ESTA EN EL RANGO DE D√çAS V√ÅLIDOS DE LECTURA
 									/*
 									 * 1:si es usuario nuevo con medidor nuevo;el consumo es lo medido 2:si ya es
 									 * usuario y recien se le pone medidor y nunka a tenido medidor o ya tiene con
@@ -1102,7 +1102,7 @@ public class AdministrarPadronLecturasDAO implements AdministrarPadronLecturasDA
 											if (!lectura.getSuministroEsClaseResidencial()) {// SI LA CLASE DEL
 																								// SUMINISTRO ES NO
 																								// RESIDENCIAL A PESAR
-																								// QUE LA CATEGORÕA DE
+																								// QUE LA CATEGOR√çA DE
 																								// LA UNIDAD DE USO LO
 																								// SEA NO SE APLICA
 																								// GRADUALIDAD
@@ -1168,8 +1168,8 @@ public class AdministrarPadronLecturasDAO implements AdministrarPadronLecturasDA
 										}
 											break;
 										}
-									} // FIN DE NO EST¡ EN EL RANGO DE DÕAS V¡LIDOS DE LECTURA
-								} // FIN TIENE SERVICIO DE AGUA Y DESAG‹E O S”LO AGUA
+									} // FIN DE NO ESTA EN EL RANGO DE D√çAS V√ÅLIDOS DE LECTURA
+								} // FIN TIENE SERVICIO DE AGUA Y DESAG√öE O S√ìLO AGUA
 								if (lectura.getId_servicio_generado() == Parametro.IdTipoServicioT_DESAGUE.getInt()) {
 									tbConsumo.setConsumoAguaFacturable(0);
 									tbConsumo.setConsumoAguaDiferencial(0);
@@ -1358,7 +1358,7 @@ public class AdministrarPadronLecturasDAO implements AdministrarPadronLecturasDA
 							cantidadUnidadesUsoAux = 1;
 						} else {
 							if (consumoRestante >= 0) {
-								if (cantidadUnidadesUsoAux == cantidadUnidadesUsoDelsuministro) {// ⁄LTIMA UNIDAD DE USO
+								if (cantidadUnidadesUsoAux == cantidadUnidadesUsoDelsuministro) {// ULTIMA UNIDAD DE USO
 																									// DEL SUMINISTRO A
 																									// EVALUAR
 									consumo_redondeado = consumoRestante;
@@ -1437,9 +1437,9 @@ public class AdministrarPadronLecturasDAO implements AdministrarPadronLecturasDA
 				}
 				/*
 				 * SE HA COMENTADO PORQUE YA NO SE GENERA DE ESTA FORMA LOS SUMINISTROS
-				 * SECUNDARIOS SIN MEDICI”N SE LES GENERA CONSUMO EN FUNCI”N
-				 * sp_med_gene_consu_sumi_no_presentes_padron_lecturas LUEGO SE RECALCULA SEG⁄N
-				 * EL MEDIDOR DEL MULTIFAMILIAR PRINCIPAL EN FUNCI”N
+				 * SECUNDARIOS SIN MEDICI√ìN SE LES GENERA CONSUMO EN FUNCION
+				 * sp_med_gene_consu_sumi_no_presentes_padron_lecturas LUEGO SE RECALCULA SEG√öN
+				 * EL MEDIDOR DEL MULTIFAMILIAR PRINCIPAL EN FUNCION
 				 * f_med_gen_consumos_por_area_comun ATTE................... JACOSTA :D else {
 				 * //SOLO SE TOMARA EN CUENTA LOS SUMINISTRO MULTIFAMILIARES DONDE TODOS LOS
 				 * SUMINISTROS HIJOS NO TENGAN MEDICION Integer nro_suministro_unidad_HIJOS =
@@ -1527,8 +1527,8 @@ public class AdministrarPadronLecturasDAO implements AdministrarPadronLecturasDA
 				 * }
 				 * 
 				 * }else{//Suministro Multifamiliar principal que tiene secundarios con/sin
-				 * medicion. Se les genera consumo a los que tienen mediciÛn..... pero NO genera
-				 * consumo a los sin medicÛn
+				 * medicion. Se les genera consumo a los que tienen medicion..... pero NO genera
+				 * consumo a los sin medicon
 				 * 
 				 * }
 				 * 
@@ -2230,7 +2230,7 @@ public class AdministrarPadronLecturasDAO implements AdministrarPadronLecturasDA
 				tbResultados.setFechaEjecucion(tbHistoricoLecturas.getFechaLectura());
 				tbResultados.setIdUsuario(servicioUsuario.getDniUsuario());
 				tbResultados.setFlagEjecutada(Boolean.TRUE);
-				// Tiene observaciÛn
+				// Tiene observacion
 				TbMedicionCodigos tbMedicionCodigos = null;
 				if (tbHistoricoLecturas.getIdTipoObservacionT() != null && !tbHistoricoLecturas.getIdTipoObservacionT()
 						.equals(Parametro.idTipoObservacion_SIN_OBSERVACION.getVal())) { // "-1")) {
@@ -2239,7 +2239,7 @@ public class AdministrarPadronLecturasDAO implements AdministrarPadronLecturasDA
 							.uniqueResultOptional().orElse(null);
 					if (tbMedicionCodigos != null) {
 						if (!tbMedicionCodigos.getFlagHabilitado()) {
-							throw new RuntimeException("OBSERVACI”N N∞ " + tbMedicionCodigos.getId() + " - "
+							throw new RuntimeException("OBSERVACI√ìN Nro " + tbMedicionCodigos.getId() + " - "
 									+ tbMedicionCodigos.getDescripcion().toUpperCase() + " SE ENCUENTRA DESHABILITADA");
 						}
 						if (tbMedicionCodigos.getCodigoCas() != null) {
@@ -2261,7 +2261,7 @@ public class AdministrarPadronLecturasDAO implements AdministrarPadronLecturasDA
 							.uniqueResultOptional().orElse(null);
 					if (tbMedicionCodigos != null) {
 						if (!tbMedicionCodigos.getFlagHabilitado()) {
-							throw new RuntimeException("IMPEDIMENTO N∞ " + tbMedicionCodigos.getId() + " - "
+							throw new RuntimeException("IMPEDIMENTO Nro " + tbMedicionCodigos.getId() + " - "
 									+ tbMedicionCodigos.getDescripcion().toUpperCase() + " SE ENCUENTRA DESHABILITADO");
 						}
 						if (tbMedicionCodigos.getCodigoCas() != null) {
@@ -2559,7 +2559,7 @@ public class AdministrarPadronLecturasDAO implements AdministrarPadronLecturasDA
 								if (lectura.getId_servicio_generado() >= Parametro.IdTipoServicioT_AGUA_Y_DESAGUE
 										.getInt()
 										&& lectura.getId_servicio_generado() <= Parametro.IdTipoServicioT_AGUA
-												.getInt()) { // TIENE SERVICIO DE AGUA Y DESAG‹E O S”LO AGUA
+												.getInt()) { // TIENE SERVICIO DE AGUA Y DESAG√öE O S√ìLO AGUA
 									if (lectura.getDias() == null) {
 										tbPreConsumo.setIdOrigenConsumoT(Parametro.IdOrigenConsumo_Promedio.getVal());
 										tbPreConsumo.setConsumoAguaReal(lectura.getPromedio_con()
@@ -2569,7 +2569,7 @@ public class AdministrarPadronLecturasDAO implements AdministrarPadronLecturasDA
 											&& lectura.getDias() <= Parametro.idDiaLecturaMedidor_MAXIMO.getInt()) {// Si
 																													// Cumple
 																													// los
-																													// N∞
+																													// No
 																													// de
 																													// Dias
 																													// establecidos
@@ -2589,7 +2589,7 @@ public class AdministrarPadronLecturasDAO implements AdministrarPadronLecturasDA
 																										// NO
 																										// RESIDENCIAL A
 																										// PESAR QUE LA
-																										// CATEGORÕA DE
+																										// CATEGOR√çA DE
 																										// LA UNIDAD DE
 																										// USO LO SEA NO
 																										// SE APLICA
@@ -2723,7 +2723,7 @@ public class AdministrarPadronLecturasDAO implements AdministrarPadronLecturasDA
 										}
 
 										// abajo
-									} else // NO EST¡ EN EL RANGO DE DÕAS V¡LIDOS DE LECTURA
+									} else // NO ESTA EN EL RANGO DE D√çAS V√ÅLIDOS DE LECTURA
 									/*
 									 * 1:si es usuario nuevo con medidor nuevo;el consumo es lo medido 2:si ya es
 									 * usuario y recien se le pone medidor y nunka a tenido medidor o ya tiene con
@@ -2753,7 +2753,7 @@ public class AdministrarPadronLecturasDAO implements AdministrarPadronLecturasDA
 											if (!lectura.getSuministroEsClaseResidencial()) {// SI LA CLASE DEL
 																								// SUMINISTRO ES NO
 																								// RESIDENCIAL A PESAR
-																								// QUE LA CATEGORÕA DE
+																								// QUE LA CATEGOR√çA DE
 																								// LA UNIDAD DE USO LO
 																								// SEA NO SE APLICA
 																								// GRADUALIDAD
@@ -2822,8 +2822,8 @@ public class AdministrarPadronLecturasDAO implements AdministrarPadronLecturasDA
 										}
 											break;
 										}
-									} // FIN DE NO EST¡ EN EL RANGO DE DÕAS V¡LIDOS DE LECTURA
-								} // FIN TIENE SERVICIO DE AGUA Y DESAG‹E O S”LO AGUA
+									} // FIN DE NO ESTA EN EL RANGO DE D√çAS V√ÅLIDOS DE LECTURA
+								} // FIN TIENE SERVICIO DE AGUA Y DESAG√öE O S√ìLO AGUA
 								if (lectura.getId_servicio_generado() == Parametro.IdTipoServicioT_DESAGUE.getInt()) {
 									tbPreConsumo.setConsumoAguaFacturable(0);
 									tbPreConsumo.setConsumoAguaDiferencial(0);
@@ -3016,7 +3016,7 @@ public class AdministrarPadronLecturasDAO implements AdministrarPadronLecturasDA
 							cantidadUnidadesUsoAux = 1;
 						} else {
 							if (consumoRestante >= 0) {
-								if (cantidadUnidadesUsoAux == cantidadUnidadesUsoDelsuministro) {// ⁄LTIMA UNIDAD DE USO
+								if (cantidadUnidadesUsoAux == cantidadUnidadesUsoDelsuministro) {// ULTIMA UNIDAD DE USO
 																									// DEL SUMINISTRO A
 																									// EVALUAR
 									consumo_redondeado = consumoRestante;
@@ -3124,7 +3124,7 @@ public class AdministrarPadronLecturasDAO implements AdministrarPadronLecturasDA
 				tx.begin();
 			}
 			// **************************************INSERTANDO LOS PRECONSUMOS A LOS
-			// SUMINISTROS SIN MEDICI”N**************************
+			// SUMINISTROS SIN MEDICI√ìN**************************
 			s.doWork(new Work() {
 				@Override
 				public void execute(Connection cn) throws SQLException {
@@ -3222,8 +3222,8 @@ public class AdministrarPadronLecturasDAO implements AdministrarPadronLecturasDA
 					.setParameter(1, numInscripcion).setParameter(2, mes).setParameter(3, anio).uniqueResultOptional()
 					.orElse(null);
 			if (dataInformeConsumoAtipico == null) {
-				throw new RuntimeException("NO SE ENCONTR” INFORMACI”N DE CONSUMO ATÕPICO DEL SUMINISTRO N∞ "
-						+ numInscripcion + " EN EL PERÕODO " + mes + " " + anio);
+				throw new RuntimeException("NO SE ENCONTR√ì INFORMACI√ìN DE CONSUMO AT√çPICO DEL SUMINISTRO Nro "
+						+ numInscripcion + " EN EL PER√çODO " + mes + " " + anio);
 			}
 			// Buscamos 12 meses Historico Consumos
 			listaDataHistoricoConsumoAtipico = s
@@ -3250,8 +3250,8 @@ public class AdministrarPadronLecturasDAO implements AdministrarPadronLecturasDA
 					.setParameter(1, numInscripcion).setParameter(2, mes).setParameter(3, anio).uniqueResultOptional()
 					.orElse(null);
 			if (dataInformeConsumoAtipico == null) {
-				throw new RuntimeException("NO SE ENCONTR” INFORMACI”N DE CONSUMO ATÕPICO DEL SUMINISTRO N∞ "
-						+ numInscripcion + " EN EL PERÕODO " + mes + " " + anio);
+				throw new RuntimeException("NO SE ENCONTR√ì INFORMACI√ìN DE CONSUMO AT√çPICO DEL SUMINISTRO Nro "
+						+ numInscripcion + " EN EL PER√çODO " + mes + " " + anio);
 			}
 			// Buscamos 12 meses Historico Consumos
 			listaDataHistoricoConsumoAtipico = s
@@ -3364,7 +3364,7 @@ public class AdministrarPadronLecturasDAO implements AdministrarPadronLecturasDA
 						TbSuministrosTomaLecturaPadron.class)
 				.setParameter("nombrePadron", nombrePadron).getResultList();
 		if (!listaTbSuministrosTomaLecturaPadron.isEmpty())
-			throw new ExceptionComercial("NOMBRE DE PADR”N YA EXISTE");
+			throw new ExceptionComercial("NOMBRE DE PADR√ìN YA EXISTE");
 		tbSuministrosTomaLecturaPadron.setNombrePadron(nombrePadron);
 		tbSuministrosTomaLecturaPadron.setIdPersonaAsignada(idPersonaAsignada);
 		tbSuministrosTomaLecturaPadron.setIdUsuarioRegistro(servicioUsuario.getDniUsuario());

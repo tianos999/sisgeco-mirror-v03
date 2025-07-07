@@ -9,10 +9,10 @@ import alertas.to.TO_Mensaje_Usuario;
 import alertas.to.TO_NotidicacionAlerta_Usuario;
 import exceptions.ExceptionComercial;
 import helper.Util_Request;
+import jakarta.annotation.PostConstruct;
+import jakarta.servlet.http.HttpServletRequest;
 import java.util.ArrayList;
 import java.util.List;
-import javax.annotation.PostConstruct;
-import javax.servlet.http.HttpServletRequest;
 import net.sf.json.JSONSerializer;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -148,7 +148,7 @@ public class ControladorAlertas {
         TO_Respuesta respuesta = new TO_Respuesta();
         try {
             String dniUsuario = servicioUsuario.getDniUsuario();
-            //La Primera vez que se cargan las notificaciones verificar si existe recurso de apelación está próximo a vencer al plazo de envió de expediente a la SUNASS.
+            //La Primera vez que se cargan las notificaciones verificar si existe recurso de apelacion esta proximo a vencer al plazo de envio de expediente a la SUNASS.
             if(isPrimeraCargaNotificaciones){
                 delegateReclamos.notificarEnvioDeApelacionesASunass();
             }

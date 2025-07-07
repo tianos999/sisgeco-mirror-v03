@@ -153,7 +153,7 @@ public class TbConvenioRecibosCargosFacade extends AbstractFacade<TbConvenioReci
                                     }
                                     tbConvenioRecibosCargos.add(tcrc);
                                 }else{
-                                    throw new Exception("NO SE PUEDE ANULAR EL FRACCIONAMIENTO PORQUE EL CONVENIO POR DEUDA N° " + aux.getIdConvenio() +" NO ESTA ACTIVO");
+                                    throw new Exception("NO SE PUEDE ANULAR EL FRACCIONAMIENTO PORQUE EL CONVENIO POR DEUDA Nro " + aux.getIdConvenio() +" NO ESTA ACTIVO");
                                 }
 
                             }

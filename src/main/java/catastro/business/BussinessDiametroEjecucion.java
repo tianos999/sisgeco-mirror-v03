@@ -11,7 +11,7 @@ import exceptions.ExceptionAdministrarPredio;
 import java.util.ArrayList;
 import java.util.Calendar;
 import java.util.List;
-import javax.ejb.Stateless;
+import jakarta.ejb.Stateless;
 import org.hibernate.Session;
 import pojo.ca_TableBeanBinding_DiametroEjecucion;
 

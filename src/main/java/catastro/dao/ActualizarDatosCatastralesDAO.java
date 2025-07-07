@@ -20,7 +20,7 @@ import helper.PropiedadesSistema;
 import java.io.Serializable;
 import java.util.Calendar;
 import java.util.List;
-import javax.persistence.Parameter;
+import jakarta.persistence.Parameter;
 import org.hibernate.Query;
 import org.hibernate.Session;
 import org.hibernate.Transaction;
@@ -251,7 +251,7 @@ public class ActualizarDatosCatastralesDAO implements ActualizarDatosCatastrales
             s.save(tbSustentoCambio);
             
             TbComportamientoComercial comportamientoComercial = new TbComportamientoComercial();
-            comportamientoComercial.setDescripcion("SE CAMBIÓ CÓDIGO CATASTRAL DE " + tbSustentoCambio.getAntiguoValor() + " A " + tbSustentoCambio.getNuevoValor() + " POR USUARIO " + servicioUsuario.getDniUsuario() + " - " + servicioUsuario.getUsuarioLogueado());
+            comportamientoComercial.setDescripcion("SE CAMBIÃ“ CÃ“DIGO CATASTRAL DE " + tbSustentoCambio.getAntiguoValor() + " A " + tbSustentoCambio.getNuevoValor() + " POR USUARIO " + servicioUsuario.getDniUsuario() + " - " + servicioUsuario.getUsuarioLogueado());
             comportamientoComercial.setFechaProceso(Calendar.getInstance().getTime());
             comportamientoComercial.setIdTipoAnexo(Parametro.IdAnexo_CAMBIO_CODIGO_CATASTRAL.getVal());
             comportamientoComercial.setNumAnexo("" +tbSustentoCambio.getNroDocumento());

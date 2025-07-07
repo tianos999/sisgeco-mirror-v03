@@ -4,7 +4,7 @@
  */
 package catastro.facade;
 
-import javax.ejb.Local;
+import jakarta.ejb.Local;
 
 /**
  *

@@ -204,13 +204,13 @@ public class OtassDAO implements OtassDAOLocal {
 							} else
 								throw new ExceptionComercial("USUARIO DESHABILITADO");
 						else
-							throw new ExceptionComercial("USUARIO TIENE ABIERTA UNA SESIÓN");
+							throw new ExceptionComercial("USUARIO TIENE ABIERTA UNA SESIÃ“N");
 					else
 						throw new ExceptionComercial("CREDENCIALES INCORRECTAS");
 				else
 					throw new ExceptionComercial("LOGIN INCORRECTO");
 			else
-				throw new ExceptionComercial("APP DESACTUALIZADA. DESCARGUE AQUÍ LA ÚLTIMA VERSIÓN: "
+				throw new ExceptionComercial("APP DESACTUALIZADA. DESCARGUE AQUÃ LA ÃšLTIMA VERSIÃ“N: "
 						+ servicioParametros.getParametro("URL_DESCARGA_APP_SISGECO_OTASS"));
 		else
 			throw new ExceptionComercial(servicioParametros.getParametro("MOTIVO_APP_SISGECO_OTASS_DESABILITADO"));
@@ -552,10 +552,10 @@ public class OtassDAO implements OtassDAOLocal {
 					String emailCobranzaZonal = servicioUsuario.getEmailCobranzaZonal(tbSuministro.getIdProvincia());
 					String mensaje = "Se le informa que se ha registrado la actividad: " + descripcionActividad
 							+ " con estado: " + desEstadoVisitaT
-							+ ", por parte del personal de OTASS de la intervención 3: " + nombreCompleto
+							+ ", por parte del personal de OTASS de la intervenciÃ³n 3: " + nombreCompleto
 							+ " al suministro " + numInscripcion;
 					if (!mensajero.sendEmail(emailCobranzaZonal, asuntoCorreo, mensaje, null, null, null, null))
-						throw new ExceptionComercial("OCURRIÓ UN PROBLEMA AL ENVIAR CORREO");
+						throw new ExceptionComercial("OCURRIÃ“ UN PROBLEMA AL ENVIAR CORREO");
 					registrarOtassLog(s, Parametro.idTipoLog_EMAIL.getInteger(), "APP",
 							"tb_proyecto_otass_padron_detalle_visita",
 							tbProyectoOtassPadronDetalleVisita.getIdPadronDetalleVisita(), null, null, null, null,
@@ -1363,7 +1363,7 @@ public class OtassDAO implements OtassDAOLocal {
 				.createNamedQuery("TbProyectoOtassPadron.findByNombrePadron", TbProyectoOtassPadron.class)
 				.setParameter("nombrePadron", nombrePadron).getResultList();
 		if (!listaTbProyectoOtassPadron.isEmpty())
-			throw new ExceptionComercial("NOMBRE DE PADRÓN YA EXISTE");
+			throw new ExceptionComercial("NOMBRE DE PADRÃ“N YA EXISTE");
 		tbProyectoOtassPadron.setNombrePadron(nombrePadron);
 		tbProyectoOtassPadron.setIdPersonaAsignada(idPersonaAsignada);
 		tbProyectoOtassPadron.setIdUsuarioRegistro(servicioUsuario.getDniUsuario());
@@ -1622,7 +1622,7 @@ public class OtassDAO implements OtassDAOLocal {
 
 		String url = archivo == null ? null
 				: huaweiClienteServicio.uploadFileTos3bucketOtassIntervencionesDocumentoSustento(archivo,
-						(archivo.getOriginalFilename().replace("Ñ", "N").replace("ñ", "n")));
+						(archivo.getOriginalFilename().replace("N", "N").replace("n", "n")));
 		System.out.println("url: " + url);
 
 		tbProyectoOtassDocumentoSustento.setIdTipoDocumentoSustentoT(idTipoDocumentoSustentoT);
@@ -1638,7 +1638,7 @@ public class OtassDAO implements OtassDAOLocal {
 		tbProyectoOtassDocumentoSustento.setMonto(monto);
 		tbProyectoOtassDocumentoSustento.setDescripcion(descripcion);
 		tbProyectoOtassDocumentoSustento.setNombreArchivo(
-				archivo == null ? null : (archivo.getOriginalFilename().replace("Ñ", "N").replace("ñ", "n")));
+				archivo == null ? null : (archivo.getOriginalFilename().replace("N", "N").replace("n", "n")));
 		tbProyectoOtassDocumentoSustento.setContentType(archivo == null ? null : archivo.getContentType());
 		tbProyectoOtassDocumentoSustento.setExtension(archivo == null ? null
 				: archivo.getOriginalFilename().split("\\.")[(archivo.getOriginalFilename().split("\\.").length - 1)]);
@@ -2186,14 +2186,9 @@ public class OtassDAO implements OtassDAOLocal {
 			throws IOException {
 
 		System.out.println("========== SE VA A GUARDAR LA FOTO");
-		// String urlS3 = archivo == null ? null :
-		// amazonClienteServicio.uploadFileTos3bucketOtassIntervencionesDocumentoSustento(archivo,
-		// (archivo.getOriginalFilename().replace("Ñ", "N").replace("ñ", "n")));
-		// System.out.println(">>> S3 url: " + urlS3);
-		// System.out.println("=======================================");
 		String urlOBS = archivo == null ? null
 				: huaweiClienteServicio.uploadFileTos3bucketOtassIntervencionesDocumentoSustento(archivo,
-						(archivo.getOriginalFilename().replace("Ñ", "N").replace("ñ", "n")));
+						(archivo.getOriginalFilename().replace("N", "N").replace("n", "n")));
 		System.out.println(">>> OBS url: " + urlOBS);
 		return null;
 	}

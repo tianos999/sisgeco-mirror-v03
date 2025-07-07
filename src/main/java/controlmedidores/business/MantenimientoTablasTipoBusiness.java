@@ -56,7 +56,7 @@ public class MantenimientoTablasTipoBusiness implements MantenimientoTablasTipoB
             }
         } finally {
             Sesion.cerrarSession(session);
-            servicioListas.cargarListaOT(tbObjetoTipoPK.getIdTablaTipo()); // SE LLAMA DESPUES QUE SE CIERRA LA SESION PORQUE EN EL CONTEXT EL jdbc/SistemaComercial SÓLO TIENE UNA SESION ACTIVA.
+            servicioListas.cargarListaOT(tbObjetoTipoPK.getIdTablaTipo()); // SE LLAMA DESPUES QUE SE CIERRA LA SESION PORQUE EN EL CONTEXT EL jdbc/SistemaComercial SÃ“LO TIENE UNA SESION ACTIVA.
         }
     }
 
@@ -307,7 +307,7 @@ public class MantenimientoTablasTipoBusiness implements MantenimientoTablasTipoB
             }
         } finally {
             Sesion.cerrarSession(session);
-            servicioListas.cargarListaOT(tbObjetoTipoPK.getIdTablaTipo()); // SE LLAMA DESPUES QUE SE CIERRA LA SESION PORQUE EN EL CONTEXT EL jdbc/SistemaComercial SÓLO TIENE UNA SESION ACTIVA.
+            servicioListas.cargarListaOT(tbObjetoTipoPK.getIdTablaTipo()); // SE LLAMA DESPUES QUE SE CIERRA LA SESION PORQUE EN EL CONTEXT EL jdbc/SistemaComercial SÃ“LO TIENE UNA SESION ACTIVA.
         }
     }
     

@@ -27,35 +27,35 @@ public class TextoProcesoReclamo {
     public static String reclamoFinalizadoPorRefacturacion(TbReclamo tbReclamo, TbUsuario tbUsuario, String recibosRefacturados, String tipoRefacturacion, String numDocumentoFinalizacion, String fecha){
         
        Long numReclamo=tbReclamo.getIdCorrReclamo();              
-       return "RECLAMO N∞ " +numReclamo + " FINALIZ” POR " + tipoRefacturacion + " N∞ "+ numDocumentoFinalizacion +" DE RECIBOS" + recibosRefacturados + "EL DIA "+ fecha + " POR USUARIO " + tbUsuario.getIdUsuario() + " - "+ tbUsuario.getNombreCalculado();
+       return "RECLAMO Nro " +numReclamo + " FINALIZ√ì POR " + tipoRefacturacion + " Nro "+ numDocumentoFinalizacion +" DE RECIBOS" + recibosRefacturados + "EL DIA "+ fecha + " POR USUARIO " + tbUsuario.getIdUsuario() + " - "+ tbUsuario.getNombreCalculado();
     }
     
     //ID TIPO FINALIZACION: 4
     public static String reclamoFinalizadoPorActaExtrajudicial(TbReclamo tbReclamo, TbUsuario tbUsuario, String numDocumentoFinalizacion, String fecha, Boolean flagDesistimiento){
         
        Long numReclamo=tbReclamo.getIdCorrReclamo();       
-       return "RECLAMO N∞ " +numReclamo + " FINALIZ” POR ACTA EXTRAJUDICIAL POR " + (flagDesistimiento ? "DESISTIMIENTO":"ACUERDO") + " N∞ " +numDocumentoFinalizacion+ " EL DIA "+ fecha + " POR USUARIO " + tbUsuario.getIdUsuario() + " - "+ tbUsuario.getNombreCalculado();
+       return "RECLAMO Nro " +numReclamo + " FINALIZ√ì POR ACTA EXTRAJUDICIAL POR " + (flagDesistimiento ? "DESISTIMIENTO":"ACUERDO") + " Nro " +numDocumentoFinalizacion+ " EL DIA "+ fecha + " POR USUARIO " + tbUsuario.getIdUsuario() + " - "+ tbUsuario.getNombreCalculado();
     }
     
     //ID TIPO FINALIZACION: 5
     public static String reclamoFinalizadoPorResolucionSunassNoFundado(TbReclamo tbReclamo, TbUsuario tbUsuario, String numDocumentoFinalizacion, String fecha){
         
        Long numReclamo=tbReclamo.getIdCorrReclamo();                      
-       return "RECLAMO N∞ " +numReclamo + " FINALIZ” POR RESOLUCI”N SUNASS NO FUNDADO N∞ " + numDocumentoFinalizacion+ " EL DÕA "+ fecha + " REGISTRADO POR USUARIO " + tbUsuario.getIdUsuario() + " - "+ tbUsuario.getNombreCalculado();
+       return "RECLAMO Nro " +numReclamo + " FINALIZ√ì POR RESOLUCI√ìN SUNASS NO FUNDADO Nro " + numDocumentoFinalizacion+ " EL D√çA "+ fecha + " REGISTRADO POR USUARIO " + tbUsuario.getIdUsuario() + " - "+ tbUsuario.getNombreCalculado();
     }
     
     //ID TIPO FINALIZACION: 6
     public static String reclamoFinalizadoPorPlazoImpugnacionResolucionVencido(TbReclamo tbReclamo, TbUsuario tbUsuario, Integer diasTrancurridosDesdeUltimaNotificacionResolucion, String fecha){
         
        Long numReclamo=tbReclamo.getIdCorrReclamo();                      
-       return "RECLAMO N∞ " +numReclamo + " FINALIZ” POR PLAZO DE IMPUGNACION DE RESOLUCION VENCIDO (" + diasTrancurridosDesdeUltimaNotificacionResolucion+ " DIA(S)) EL DIA "+ fecha ;              
+       return "RECLAMO Nro " +numReclamo + " FINALIZ√ì POR PLAZO DE IMPUGNACION DE RESOLUCION VENCIDO (" + diasTrancurridosDesdeUltimaNotificacionResolucion+ " DIA(S)) EL DIA "+ fecha ;              
     }
     
     //ID TIPO FINALIZACION: 7,8,9
     public static String reclamoFinalizadoPorConsumoAtribuibleUsuarioAnterior(TbReclamo tbReclamo, TbUsuario tbUsuario, String descripcionFinalizacion, String numDocumentoFinalizacion, String fecha){
         
        Long numReclamo=tbReclamo.getIdCorrReclamo();              
-       return "RECLAMO N∞ " +numReclamo + " FINALIZ” POR " + descripcionFinalizacion + " N∞ "+ numDocumentoFinalizacion + " EL DIA "+ fecha + " POR USUARIO " + tbUsuario.getIdUsuario() + " - "+ tbUsuario.getNombreCalculado();
+       return "RECLAMO Nro " +numReclamo + " FINALIZ√ì POR " + descripcionFinalizacion + " Nro "+ numDocumentoFinalizacion + " EL DIA "+ fecha + " POR USUARIO " + tbUsuario.getIdUsuario() + " - "+ tbUsuario.getNombreCalculado();
     }
     
     //ID TIPO FINALIZACION: 13
@@ -63,21 +63,21 @@ public class TextoProcesoReclamo {
         
        Long numReclamo=tbReclamo.getIdCorrReclamo();
        Long numQueja=tbReclamo.getIdCorrQueja();
-       return "RECLAMO N∞ " +numReclamo + " FINALIZ” POR RESOLUCI”N SUNASS NO FUNDADO N∞ " + numDocumentoFinalizacion+ " POR QUEJA N∞ " + numQueja + " EL DÕA "+ fecha + " REGISTRADO POR USUARIO " + tbUsuario.getIdUsuario() + " - "+ tbUsuario.getNombreCalculado();
+       return "RECLAMO Nro " +numReclamo + " FINALIZ√ì POR RESOLUCI√ìN SUNASS NO FUNDADO Nro " + numDocumentoFinalizacion+ " POR QUEJA Nro " + numQueja + " EL D√çA "+ fecha + " REGISTRADO POR USUARIO " + tbUsuario.getIdUsuario() + " - "+ tbUsuario.getNombreCalculado();
     }
     
     public static String articuloPrimeroActaExtrajudicial(){
-        return "y el CLIENTE en mutuo acuerdo dan por finalizado el reclamo a travÈs de la presente acta de TransacciÛn Extrajudicial.";
+        return "y el CLIENTE en mutuo acuerdo dan por finalizado el reclamo a trav√©s de la presente acta de Transacci√≥n Extrajudicial.";
         }
     
     public static String articuloSegundoActaExtrajudicial(long numReclamo, String fechaReclamo, String descripcionReclamo){
-        return "El CLIENTE desiste de continuar con la interposiciÛn del reclamo N∞ " + numReclamo + " de fecha "+ fechaReclamo +  " por los siguientes documentos: "+descripcionReclamo;
+        return "El CLIENTE desiste de continuar con la interposici√≥n del reclamo Nro " + numReclamo + " de fecha "+ fechaReclamo +  " por los siguientes documentos: "+descripcionReclamo;
     }
     
     public static String reclamoFinalizadoPorNegociacionReclamoReconsideracionInfundadaClienteAcuerdo(TbReclamo tbReclamo, TbUsuario tbUsuario, String descripcionFinalizacion, String numDocumentoFinalizacion, String fecha){
         
        Long numReclamo=tbReclamo.getIdCorrReclamo();                      
-       return "RECLAMO N∞ " +numReclamo + " FINALIZ” POR " + descripcionFinalizacion + " N∞ " + numDocumentoFinalizacion+ " EL DÕA "+ fecha + " REGISTRADO POR USUARIO " + tbUsuario.getIdUsuario() + " - "+ tbUsuario.getNombreCalculado();
+       return "RECLAMO Nro " +numReclamo + " FINALIZ√ì POR " + descripcionFinalizacion + " Nro " + numDocumentoFinalizacion+ " EL D√çA "+ fecha + " REGISTRADO POR USUARIO " + tbUsuario.getIdUsuario() + " - "+ tbUsuario.getNombreCalculado();
     }       
     
     public static String descripcionReclamoFinalizado(Parametro tipoFinalizacionReclamo, TbReclamo tbReclamo, TbUsuario tbUsuario, String recibosRefacturados, String numDocumentoFinalizacion, Integer diasTrancurridosDesdeUltimaNotificacionResolucionAux, Date fecha){
@@ -123,9 +123,9 @@ public class TextoProcesoReclamo {
                
         String fechaReclamoReconsideracion = ((tbReclamo == null) ? Fecha.cambiarFormatoInmediato(tbRecursoReconsideracion.getFechaRecursoReconsideracion(), "dd/MM/yyyy") : reclamoParaNegociacion.getFechaReclamo());
         String predio = reclamoParaNegociacion.getNumInscripcion() == null ? "" : ", conductor del predio sito en " + reclamoParaNegociacion.getDireccionSuministro();
-        String suministro = reclamoParaNegociacion.getNumInscripcion() == null ? "": ", con cÛdigo de suministro " + reclamoParaNegociacion.getNumInscripcion();
-        return "El " + ((tbReclamo == null) ? "Recurso de ReconsideraciÛn" : "Reclamo") + " N∞ " + ((tbReclamo == null) ? tbRecursoReconsideracion.getIdCorrRecursoReconsideracion() : reclamoParaNegociacion.getNumReclamo()) + " de fecha " + fechaReclamoReconsideracion + " presentado por el seÒor (a) "
-        + reclamoParaNegociacion.getSolicitante() + predio + suministro + ", con tipologÌa de " + reclamoParaNegociacion.getDescTipoReclamoProblema();
+        String suministro = reclamoParaNegociacion.getNumInscripcion() == null ? "": ", con c√≥digo de suministro " + reclamoParaNegociacion.getNumInscripcion();
+        return "El " + ((tbReclamo == null) ? "Recurso de Reconsideraci√≥n" : "Reclamo") + " Nro " + ((tbReclamo == null) ? tbRecursoReconsideracion.getIdCorrRecursoReconsideracion() : reclamoParaNegociacion.getNumReclamo()) + " de fecha " + fechaReclamoReconsideracion + " presentado por el se√±or (a) "
+        + reclamoParaNegociacion.getSolicitante() + predio + suministro + ", con tipolog√≠a de " + reclamoParaNegociacion.getDescTipoReclamoProblema();
     }
     
     public static String resolucionNegociacion_MATERIACONTROVERTIDA(TbReclamo tbReclamo, TbRecursoReconsideracion tbRecursoReconsideracion){            
@@ -170,7 +170,7 @@ public class TextoProcesoReclamo {
             String tipoPersonaPresenteInpInt = ""; String personaPresenteObservacionesInsInt = "";
             if(flagInpInt){
                 Integer numUnidadesUsoOcupadoDesocupadoInsInt = tbReclamoInspeccionInterna.getNroSocialOcupada() + tbReclamoInspeccionInterna.getNroSocialDesocupada() + tbReclamoInspeccionInterna.getNroDomesticaOcupada() + tbReclamoInspeccionInterna.getNroDomesticaDesocupada() + tbReclamoInspeccionInterna.getNroComercialOcupada() + tbReclamoInspeccionInterna.getNroComercialDesocupada() + tbReclamoInspeccionInterna.getNroIndustrialOcupada() + tbReclamoInspeccionInterna.getNroIndustrialDesocupada() + tbReclamoInspeccionInterna.getNroEstatalOcupada() + tbReclamoInspeccionInterna.getNroEstatalDesocupada();             
-                unidadesUsoDescripcionInsInt = (numUnidadesUsoOcupadoDesocupadoInsInt == 0) ? " actualmente el suministro tiene ": "se constatÚ en inspecciÚn que el suminitro cuenta con ";           
+                unidadesUsoDescripcionInsInt = (numUnidadesUsoOcupadoDesocupadoInsInt == 0) ? " actualmente el suministro tiene ": "se constat√≥ en inspecci√≥n que el suminitro cuenta con ";           
                 
                 cantidadUnidadesUsoInsInt = (numUnidadesUsoOcupadoDesocupadoInsInt == 0) ? (flagTieneSuministro ? tbReclamo.getTbSuministro().getNumUnidades().toString() : "") : numUnidadesUsoOcupadoDesocupadoInsInt.toString();            
                 String unidadesUsoEncontradasInsInt = "";
@@ -220,20 +220,14 @@ public class TextoProcesoReclamo {
                 tipoPersonaPresenteInpInt = Parametro.getTipoPersonaInspeccionIntExt(tbReclamoInspeccionInterna.getTbReclamoInspeccionPersona().getIdPersonaPresenteTipoT()).getDescripcion();
                 personaPresenteObservacionesInsInt = tbReclamoInspeccionInterna.getTbReclamoInspeccionPersona().getPersonaPresenteObservaciones();
             }
-            /*
-            inspeccionInt = "\n\nQue con fecha " + fechaInsInt + (flagInpInt ? "SÕ " : "NO ") + "se realizÛ el acta de inspecciÛn Interna N∞ _______" //+ tbReclamoInspeccionInterna.getIdCorrReclamoInspeccionInterna() //NUM TOMADO DE FORMATO DE SERVICE 
-                    + (flagInpInt ? ", se constatÛ que " : ", dado que ") + ": "
-                    + (flagInpInt ? ((observacionInstalacionesInsInt == null ||
-            ("").equals(observacionInstalacionesInsInt.trim())) ? "NO PRESENT” OBSERVACIONES." : ((observacionInstalacionesInsInt == null || ("").equals(observacionInstalacionesInsInt.trim()) ? "" : observacionInstalacionesInsInt) + "."))
-                            : personaPresenteObservacionesInsInt);
-            */            
-            inspeccionInt = "\n\nQue con fecha " + fechaInsInt + (flagInpInt ? " SÕ " : " NO ") + "se realizÛ la inspecciÛn Interna"
-                    + ", con acta N∞ " + numActaInsInt + " de " + horaIniciaInsInt + " a " + horaFinaInsInt 
+            
+            inspeccionInt = "\n\nQue con fecha " + fechaInsInt + (flagInpInt ? " S√ç " : " NO ") + "se realiz√° la inspecci√≥n Interna"
+                    + ", con acta Nro " + numActaInsInt + " de " + horaIniciaInsInt + " a " + horaFinaInsInt 
                     + (flagInpInt ? (
-                    "," + unidadesUsoDescripcionInsInt + cantidadUnidadesUsoInsInt + " unidad(es) de uso (" + unidadesUsoInsInt + "), el estado del abastecimiento durante la inspecciÛn fue " + estadoAbastecimientoInsInt
+                    "," + unidadesUsoDescripcionInsInt + cantidadUnidadesUsoInsInt + " unidad(es) de uso (" + unidadesUsoInsInt + "), el estado del abastecimiento durante la inspecci√≥n fue " + estadoAbastecimientoInsInt
                     + (canTotalInstalacionesSanitarias > 0 ? ". El predio cuenta con las siguientes instalaciones sanitarias: " + instalacionesSanitariasInsInt : "")
-                    + ". Se observÛ durante inspecciÛn " + observacionInstalacionesInsInt + "."
-                    + (flagInpInt ? (" Estuvo presente en la inspecciÛn " + nombrePersonaPresenteInpInt + " quien es "+  tipoPersonaPresenteInpInt +" con DNI N∞" + dniPersonaPresenteInpInt + (personaPresenteObservacionesInsInt == null ? ".":" quiÈn manifestÛ " + personaPresenteObservacionesInsInt + ".")) : "")
+                    + ". Se observ√≥ durante inspecci√≥n " + observacionInstalacionesInsInt + "."
+                    + (flagInpInt ? (" Estuvo presente en la inspecci√≥n " + nombrePersonaPresenteInpInt + " quien es "+  tipoPersonaPresenteInpInt +" con DNI Nro" + dniPersonaPresenteInpInt + (personaPresenteObservacionesInsInt == null ? ".":" qui√©n manifest√≥ " + personaPresenteObservacionesInsInt + ".")) : "")
                     ) : ".");
             
             // INSPECCION EXTERNA                    
@@ -248,7 +242,7 @@ public class TextoProcesoReclamo {
             if(flagInpExt){
                 personaPresenteObservacionesInsExt = tbReclamoInspeccionExterna.getPersonaPresenteObservaciones();                                            
                 estadoSuministroInsExt = Parametro.getEstadoSuministroInspeccion(tbReclamoInspeccionExterna.getIdEstadoSuministroInspeccionT()).getDescripcion();            
-                siNoHayFugaInsExt = Boolean.TRUE.equals(tbReclamoInspeccionExterna.getFlagFugaEnCaja()) ? "SÕ": "NO";           
+                siNoHayFugaInsExt = Boolean.TRUE.equals(tbReclamoInspeccionExterna.getFlagFugaEnCaja()) ? "S√ç": "NO";           
                 tipoFugaCajaInsExt = Boolean.TRUE.equals(tbReclamoInspeccionExterna.getFlagFugaEnCaja()) ? " " + Parametro.getTipoFugaCajaMedidor(tbReclamoInspeccionExterna.getIdTipoFugaCajaMedidorT()).getDescripcion(): "";            
                 estadoMedidorInsExt = Boolean.TRUE.equals(tbReclamoInspeccionExterna.getFlagFunciona()) ? "FUNCIONA": "NO FUNCIONA";            
                 numeroMedidorInsExt = tbReclamoInspeccionExterna.getIdMedidor();
@@ -259,34 +253,26 @@ public class TextoProcesoReclamo {
                 tipoPersonaPresenteInpExt = Parametro.getTipoPersonaInspeccionIntExt(tbReclamoInspeccionExterna.getIdPersonaPresenteTipoT()).getDescripcion();
                 personaPresenteObservacionesInpExt = tbReclamoInspeccionExterna.getPersonaPresenteObservaciones();
             }
-       
-            /*
-            inspeccionExt = "\n\nQue con fecha " + fechaInsExt + (flagInpExt ? "SÕ " : "NO ") + "se realizÛ el acta de inspecciÛn Externa N∞ _______"
-                    + (flagInpExt ? ", se constatÛ que " : ", dado que ") + ": "
-                    + (flagInpExt ? ((observacionesSuministroInsExt == null || ("").equals(observacionesSuministroInsExt.trim())) && (observacionesMedidorInsExt == null || ("").equals(observacionesMedidorInsExt.trim())) ? "NO PRESENT” OBSERVACIONES."
-                                    : ((observacionesSuministroInsExt == null || ("").equals(observacionesSuministroInsExt.trim()) ? "" : observacionesSuministroInsExt + " ") + (observacionesMedidorInsExt == null || ("").equals(observacionesMedidorInsExt.trim()) ? "" : observacionesMedidorInsExt) + "."))
-                            : personaPresenteObservacionesInsExt);               
-            */
             
-            inspeccionExt = "\n\nQue con fecha " + fechaInsExt + (flagInpExt ? " SÕ " : " NO ") + "se realizÛ la inspecciÛn Externa" 
-                    + ", con acta N∞ " + numActaInsExt + " de " + horaIniciaInsExt + " a " + horaFinaInsExt
+            inspeccionExt = "\n\nQue con fecha " + fechaInsExt + (flagInpExt ? " S√ç " : " NO ") + "se realiz√≥ la inspecci√≥n Externa" 
+                    + ", con acta Nro " + numActaInsExt + " de " + horaIniciaInsExt + " a " + horaFinaInsExt
                     + (flagInpInt ? (
-                    ", se constatÛ que: la caja del medidor est· ubicada en " + ubicacionCajaAguaInsExt + ". El estado del suministro es " + estadoSuministroInsExt
-                    + ". En cuanto al estado de la caja de conexion de agua  " + siNoHayFugaInsExt + " hay fuga" + tipoFugaCajaInsExt + ". El estado del medidor " + estadoMedidorInsExt + (numeroMedidorInsExt == null ? "":", N∞ medidor "+ numeroMedidorInsExt) + (lecturaInsExt == null ? "":", con lectura" + lecturaInsExt + " m3") + "."
-                    + (flagInpExt ? " Estuvo presente en la inspecciÛn " + nombrePersonaPresenteInpExt + " quien es " + tipoPersonaPresenteInpExt + " con DNI N∞ " + dniPersonaPresenteInpExt + (personaPresenteObservacionesInsExt == null ? ".":", manifestÛ "  + personaPresenteObservacionesInsExt + ".") : "")
+                    ", se constat√≥ que: la caja del medidor est√° ubicada en " + ubicacionCajaAguaInsExt + ". El estado del suministro es " + estadoSuministroInsExt
+                    + ". En cuanto al estado de la caja de conexion de agua  " + siNoHayFugaInsExt + " hay fuga" + tipoFugaCajaInsExt + ". El estado del medidor " + estadoMedidorInsExt + (numeroMedidorInsExt == null ? "":", Nro medidor "+ numeroMedidorInsExt) + (lecturaInsExt == null ? "":", con lectura" + lecturaInsExt + " m3") + "."
+                    + (flagInpExt ? " Estuvo presente en la inspecci√≥n " + nombrePersonaPresenteInpExt + " quien es " + tipoPersonaPresenteInpExt + " con DNI Nro " + dniPersonaPresenteInpExt + (personaPresenteObservacionesInsExt == null ? ".":", manifest√≥ "  + personaPresenteObservacionesInsExt + ".") : "")
                     ):".");
          }
         inspeccionIntExt = inspeccionInt + inspeccionExt;
-        //NumeroNotificacionAudiencia, puede ser de tb_recurso_reconsideracion o de tb_reclamo, se considera siempre el ˙ltimo
+        //NumeroNotificacionAudiencia, puede ser de tb_recurso_reconsideracion o de tb_reclamo, se considera siempre el ultimo
         String fechaReclamoReconsideracion = ((tbReclamo == null) ? Fecha.cambiarFormatoInmediato(tbRecursoReconsideracion.getFechaRecursoReconsideracion(), "dd/MM/yyyy") : reclamoParaNegociacion.getFechaReclamo());
-        String estadoCliente = "EL CLIENTE EST¡ DE ACUERDO"; // "estado_cliente"        
+        String estadoCliente = "EL CLIENTE EST√Å DE ACUERDO"; // "estado_cliente"        
         
-        return "Que, conforme consta en el expediente el recurrente presentÛ con fecha " + reclamoParaNegociacion.getFechaReclamo() + " un reclamo por "
-        + reclamoParaNegociacion.getDescTipoReclamoProblema() + "." + inspeccionIntExt + "\n\nQue, con notificaciÛn N∞ "
-        + (reclamoParaNegociacion.getNumeroNotificacionAudiencia() == null ? "____" : reclamoParaNegociacion.getNumeroNotificacionAudiencia()) + " de fecha " + fechaReclamoReconsideracion + " en garantÌa del derecho del declarante, se invitÛ al recurrente para el dÌa "
-        + (reclamoParaNegociacion.getFechaNegociacion() == null || ("").equals(reclamoParaNegociacion.getFechaNegociacion()) ? "_________" : reclamoParaNegociacion.getFechaNegociacion()) + " a la ReuniÛn de NegociaciÛn a la misma que " + estadoCliente + ", procediÈndose a levantar el Acta de NegociaciÛn N∞ " + "AUTOGENERADO"
-        + ", EN CONTROVERSIA, cumpliendo estrictamente lo estipulado en el artÌculo 19 de la RCD N∞ 066-2006-SUNASS-CD.\nQue, en concordancia a lo estipulado en el Inciso (A), Numeral (1), ArtÌculo 87 (f) y Art. (88,1). De la RCD N∞ 011-2007-SUNASS-CD.\n\nY conforme con el ArtÌculo (2,1) de la RCD N∞ 066-2006-SUNASS-CD,"
-        + " el mismo que se contempla en el Anexo N∞ 1 modificado por la RCD N∞ 088-2007-SUNASS-CD, el Coordinador Comercial, procede a emitir la presente resoluciÛn del plazo de ley.\n\nCon la visaciÛn del Jefe del Proceso de AtenciÛn al Cliente.";
+        return "Que, conforme consta en el expediente el recurrente present√≥ con fecha " + reclamoParaNegociacion.getFechaReclamo() + " un reclamo por "
+        + reclamoParaNegociacion.getDescTipoReclamoProblema() + "." + inspeccionIntExt + "\n\nQue, con notificaci√≥n Nro "
+        + (reclamoParaNegociacion.getNumeroNotificacionAudiencia() == null ? "____" : reclamoParaNegociacion.getNumeroNotificacionAudiencia()) + " de fecha " + fechaReclamoReconsideracion + " en garant√≠a del derecho del declarante, se invit√≥ al recurrente para el d√≠a "
+        + (reclamoParaNegociacion.getFechaNegociacion() == null || ("").equals(reclamoParaNegociacion.getFechaNegociacion()) ? "_________" : reclamoParaNegociacion.getFechaNegociacion()) + " a la Reuni√≥n de Negociaci√≥n a la misma que " + estadoCliente + ", procedi√©ndose a levantar el Acta de Negociaci√≥n Nro " + "AUTOGENERADO"
+        + ", EN CONTROVERSIA, cumpliendo estrictamente lo estipulado en el art√≠culo 19 de la RCD Nro 066-2006-SUNASS-CD.\nQue, en concordancia a lo estipulado en el Inciso (A), Numeral (1), Art√≠culo 87 (f) y Art. (88,1). De la RCD Nro 011-2007-SUNASS-CD.\n\nY conforme con el Art√≠culo (2,1) de la RCD Nro 066-2006-SUNASS-CD,"
+        + " el mismo que se contempla en el Anexo Nro 1 modificado por la RCD Nro 088-2007-SUNASS-CD, el Coordinador Comercial, procede a emitir la presente resoluci√≥n del plazo de ley.\n\nCon la visaci√≥n del Jefe del Proceso de Atenci√≥n al Cliente.";
 
     }
     
@@ -294,9 +280,9 @@ public class TextoProcesoReclamo {
         
         String resultadoReclamo = "FUNDADO"; // "resultado_reclamo"
         String predio = reclamoParaNegociacion.getNumInscripcion() == null ? "" : ", conductor del predio sito en " + reclamoParaNegociacion.getDireccionSuministro();
-        String suministro = reclamoParaNegociacion.getNumInscripcion() == null ? "": ", con cÛdigo de suministro " + reclamoParaNegociacion.getNumInscripcion();
-        return "ARTÕCULO 01\n\nDeclarar " + resultadoReclamo + " el reclamo presentado por el seÒor (a) " + reclamoParaNegociacion.getSolicitante() + predio + suministro + ", por lo siguiente: "
-                + "\n\nARTÕCULO 02\n\nEl recurrente podr· interponer recurso impugnativo de reconsideraciÛn o apelaciÛn en el tÈrmino m·ximo de quince dÌas h·biles, despuÈs de notificada la presente de acuerdo a Ley.";
+        String suministro = reclamoParaNegociacion.getNumInscripcion() == null ? "": ", con c√≥digo de suministro " + reclamoParaNegociacion.getNumInscripcion();
+        return "ART√çCULO 01\n\nDeclarar " + resultadoReclamo + " el reclamo presentado por el se√±or (a) " + reclamoParaNegociacion.getSolicitante() + predio + suministro + ", por lo siguiente: "
+                + "\n\nART√çCULO 02\n\nEl recurrente podr√° interponer recurso impugnativo de reconsideraci√≥n o apelaci√≥n en el t√©rmino m√°ximo de quince d√≠as h√°biles, despu√©s de notificada la presente de acuerdo a Ley.";
     }
     
     public static String cartaDesestimiento(String localidad, TbReclamo tbReclamo ) throws ParseException{     
@@ -305,18 +291,18 @@ public class TextoProcesoReclamo {
         Utiles_Varios.getEspaciosEnBlancoHTML(73) + "MODELO DE DESISTIMIENTO"
         + "<br><br><br>" + Utiles_Varios.getEspaciosEnBlancoHTML(1) + (new Fecha().getFechaDescritaConHora())
         + "<br><br>"+ Utiles_Varios.getEspaciosEnBlancoHTML(74) +"SUMILLA: " + "Desistimiento de Reclamo por los Servicios de Saneamiento"
-        + "<br><br>" + "SeÒor"
+        + "<br><br>" + "Se√±or"
         + "<br>" + "Gerente General de EPS Grau S.A."
         + "<br>" + localidad + ".-"
-        + "<br><br>" + "Referencia: " + "Solicitud de Reclamo N∞ " + tbReclamo.getIdCorrReclamo()
+        + "<br><br>" + "Referencia: " + "Solicitud de Reclamo Nro " + tbReclamo.getIdCorrReclamo()
         + "<br><br>" + "De nuestra consideracion: " 
         + "<br><br>" + (tbReclamo.getTbReclamoSolicitante().getNombres() + " " +  tbReclamo.getTbReclamoSolicitante().getApPaterno() + " " + tbReclamo.getTbReclamoSolicitante().getApMaterno()) + " identificada con DNI/RUC " +  tbReclamo.getTbReclamoSolicitante().getIdCliente() + " "
         + "domiciliada en " + tbReclamo.getTbReclamoSolicitante().getDireccionPredio() + ","
-        //+ "debidamente representada por " + "NOMBRE_REPRESENTANTE" + " con DNI N∞ " + "NUM_DOC_REPRESENTANTE" + " "
+        //+ "debidamente representada por " + "NOMBRE_REPRESENTANTE" + " con DNI Nro " + "NUM_DOC_REPRESENTANTE" + " "
         + " por medio del presente me desisto de continuar con el reclamo interpuesto mediante el documento de la referencia, sobre "
         + " " + tbReclamo.getTbTipoReclamoProblema().getDescripcion() + " (" + tbReclamo.getBreveDescripcion()+  ") "
-        + (tbReclamo.getTbSuministro() == null ? "." : "correspondiente al suministro N∞ " + tbReclamo.getTbSuministro().getNumInscripcion() + ".")
-        + "<br><br>El presente lo emito en base a la disposiciÛn prevista en el artÌculo 20∞ de la ResoluciÛn de Consejo Directivo N∞ 066-2006-SUNASS-CD."
+        + (tbReclamo.getTbSuministro() == null ? "." : "correspondiente al suministro Nro " + tbReclamo.getTbSuministro().getNumInscripcion() + ".")
+        + "<br><br>El presente lo emito en base a la disposici√≥n prevista en el art√≠culo 20 de la Resoluci√≥n de Consejo Directivo Nro 066-2006-SUNASS-CD."
         + "<br><br>Atentamente,"
         + "<br><br><br>"+Utiles_Varios.getEspaciosEnBlancoHTML(80)+"_________________"
         + "<br>"+ Utiles_Varios.getEspaciosEnBlancoHTML(84) +"Firma y huella";

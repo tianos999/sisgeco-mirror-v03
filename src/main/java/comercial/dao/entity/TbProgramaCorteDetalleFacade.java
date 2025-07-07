@@ -50,7 +50,7 @@ public class TbProgramaCorteDetalleFacade extends AbstractFacade<TbProgramaCorte
                 if (lista.size() == 1) {
                     tbProgramaCorteDetalle = lista.get(0);
                 } else {
-                    String mensaje = "EXISTE MÁS DE UN DETALLE PROGRAMA DE CORTE PARA EL SUMINISTRO %d EN EL PERIODO %d-%d ";
+                    String mensaje = "EXISTE MÃS DE UN DETALLE PROGRAMA DE CORTE PARA EL SUMINISTRO %d EN EL PERIODO %d-%d ";
                     String salida = String.format(mensaje, tbSuministro.getNumInscripcion().intValue(), periodoPK.getIdPeriodoAnio(), periodoPK.getIdPeriodoMes());
                     throw new ExceptionComercial(salida);
                 }

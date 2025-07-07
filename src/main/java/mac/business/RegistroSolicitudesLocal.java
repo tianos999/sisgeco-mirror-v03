@@ -25,7 +25,7 @@ public interface RegistroSolicitudesLocal {
 	public void registrarSolicitudServicioFact(ObjetoRegistrarSolicitudServicio objetoRegistrarSolicitudServicio)
 			throws Exception;
 
-	public void registrarSolicitudServicioConfirmación(
+	public void registrarSolicitudServicioConfirmacion(
 			SolicitudServicioConfirmacionRespuesta solicitudServicioConfirmacionRespuesta) throws Exception;
 
 	public void registrarSolicitudServicioColateral(ObjetoRegistrarSolicitudServicio objetoRegistrarSolicitudServicio)

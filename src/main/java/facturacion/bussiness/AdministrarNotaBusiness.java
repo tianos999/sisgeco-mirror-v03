@@ -251,9 +251,9 @@ public class AdministrarNotaBusiness implements AdministrarNotaBusinessLocal {
     /**
      *
      * @param s Session de Hibernate
-     * @param tbReciboFacturacion Datos del Recibo de FacturaciÛn que origina la
+     * @param tbReciboFacturacion Datos del Recibo de Facturacion que origina la
      * nota
-     * @param tbNota Recibe la instancia de Nota que se crear· en la BD
+     * @param tbNota Recibe la instancia de Nota que se creara en la BD
      * @param cargosNota Recibe la lista de los cargos que llegan desde la vista
      * @throws ExceptionComercial
      * @throws RuntimeException
@@ -562,12 +562,12 @@ public class AdministrarNotaBusiness implements AdministrarNotaBusinessLocal {
     }
     private void evaluarReciboFacturacionNota(TbReciboFacturacion tbReciboFacturacion) throws ExceptionComercial {
         if (tbReciboFacturacion == null) throw new ExceptionComercial("RECIBO DE FACTURACI&Oacute;N NO ENCONTRADO");       
-        if (tbReciboFacturacion.getFlagJudicial()) throw new ExceptionComercial("RECIBO DE FACTURACI”N SE ENCUENTRA EN JUICIO");        
-        if (tbReciboFacturacion.getFlagSaneado()) throw new ExceptionComercial("RECIBO DE FACTURACI”N SE ENCUENTRA SANEADO");                
-        if (tbReciboFacturacion.getTbNota() != null) throw new ExceptionComercial("RECIBO DE FACTURACI”N YA TIENE NOTA GENERADA");
+        if (tbReciboFacturacion.getFlagJudicial()) throw new ExceptionComercial("RECIBO DE FACTURACI√ìN SE ENCUENTRA EN JUICIO");        
+        if (tbReciboFacturacion.getFlagSaneado()) throw new ExceptionComercial("RECIBO DE FACTURACI√ìN SE ENCUENTRA SANEADO");                
+        if (tbReciboFacturacion.getTbNota() != null) throw new ExceptionComercial("RECIBO DE FACTURACI√ìN YA TIENE NOTA GENERADA");
         short idEstadoReciboT = tbReciboFacturacion.getIdEstadoReciboT();
         Parametro estadoPagoReciboFacturacion = Parametro.getEstadoPagoRF(idEstadoReciboT);
-        if (!estadoPagoReciboFacturacion.equals(Parametro.IdEstadoPagoRF_PENDIENTE) && !estadoPagoReciboFacturacion.equals(Parametro.IdEstadoPagoRF_CANCELADO)) throw new ExceptionComercial("NO PERMITIDO LA REFACTURACI”N DE RECIBOS DE PENSIONES EN ESTADO \"" + estadoPagoReciboFacturacion.getDescripcion() + "\". ");        
+        if (!estadoPagoReciboFacturacion.equals(Parametro.IdEstadoPagoRF_PENDIENTE) && !estadoPagoReciboFacturacion.equals(Parametro.IdEstadoPagoRF_CANCELADO)) throw new ExceptionComercial("NO PERMITIDO LA REFACTURACI√ìN DE RECIBOS DE PENSIONES EN ESTADO \"" + estadoPagoReciboFacturacion.getDescripcion() + "\". ");        
     }
 
     private void evaluarReciboFacturacionNegociacion(TbReciboFacturacion tbReciboFacturacion) throws ExceptionComercial {
@@ -580,7 +580,7 @@ public class AdministrarNotaBusiness implements AdministrarNotaBusinessLocal {
         if (tbReciboColateral.getTbNota() != null) throw new ExceptionComercial("RECIBO COLATERAL YA TIENE NOTA GENERADA");        
         short idEstadoReciboT = (short) tbReciboColateral.getIdEstadoReciboT();
         Parametro estadoPagoRC = Parametro.getEstadoPagoRC(idEstadoReciboT);
-        if (!estadoPagoRC.equals(Parametro.IdEstadoPagoRC_PENDIENTE) && !estadoPagoRC.equals(Parametro.IdEstadoPagoRC_CANCELADO)) throw new ExceptionComercial("NO PERMITIDO LA REFACTURACI”N DE RECIBOS COLATERALES EN ESTADO \"" + estadoPagoRC.getDescripcion() + "\". ");                        
+        if (!estadoPagoRC.equals(Parametro.IdEstadoPagoRC_PENDIENTE) && !estadoPagoRC.equals(Parametro.IdEstadoPagoRC_CANCELADO)) throw new ExceptionComercial("NO PERMITIDO LA REFACTURACI√ìN DE RECIBOS COLATERALES EN ESTADO \"" + estadoPagoRC.getDescripcion() + "\". ");                        
         TbSolicitudServicio tbSolicitudServicio = tbReciboColateral.getTbSolicitudServicio();
         if (tbSolicitudServicio == null) throw new ExceptionComercial("NO EXISTE SOLICITUD DE SERVICIO DE RECIBO COLATERAL");        
     }
@@ -629,7 +629,7 @@ public class AdministrarNotaBusiness implements AdministrarNotaBusinessLocal {
      * @param s Session de Hibernate
      * @param tbReciboColateral Datos del Recibo de Colateral que origina la
      * nota
-     * @param tbNota Recibe la instancia de Nota que se crear· en la BD
+     * @param tbNota Recibe la instancia de Nota que se creara en la BD
      * @param cargosNota Recibe la lista de los cargos que llegan desde la vista
      * @throws ExceptionComercial
      * @throws RuntimeException
@@ -1001,7 +1001,7 @@ public class AdministrarNotaBusiness implements AdministrarNotaBusinessLocal {
         TbSolicitudServicio tbSolicitudServicio = (TbSolicitudServicio) s.get(TbSolicitudServicio.class, numSolicitud);
         if (!tbNotaCobranza.getNumInscripcion().equals(tbSolicitudServicio.getTbSuministro().getNumInscripcion())) throw new ExceptionComercial("LA NOTA DE COBRANZA TIENE UN NUMERO DE SUMINISTRO ("+ tbNotaCobranza.getNumInscripcion() +") DIFERENTE AL DE LA SOLICITUD (" + tbSolicitudServicio.getTbSuministro().getNumInscripcion() + ")");
         short idEstadoNotaCobranza = (short) tbNotaCobranza.getIdEstadoReciboT();
-        if (idEstadoNotaCobranza == Parametro.IdEstadoNotaCobranza_EXTORNO.getShort()) throw new ExceptionComercial("YA SE GENER” DEVOLUCI”N PARA LA NOTA DE COBRANZA CONSULTADA");        
+        if (idEstadoNotaCobranza == Parametro.IdEstadoNotaCobranza_EXTORNO.getShort()) throw new ExceptionComercial("YA SE GENER√Å DEVOLUCI√ìN PARA LA NOTA DE COBRANZA CONSULTADA");        
         Parametro estadoNotaCobranza = Parametro.getEstadoPagoNOTACOBRANZA(idEstadoNotaCobranza);        
         if (!estadoNotaCobranza.equals(Parametro.IdEstadoNotaCobranza_PENDIENTE)) throw new ExceptionComercial("NO PERMITIDO LA DEVOLUCION PARA NOTAS DE COBRANZA EN ESTADO \"" + estadoNotaCobranza.getDescripcion() + "\", ");
         Parametro tipoOrigenNotaCobranza = Parametro.getTipoOrigenNotaCobranza(tbNotaCobranza.getIdTipoOrigenNotaCobranzaT());        

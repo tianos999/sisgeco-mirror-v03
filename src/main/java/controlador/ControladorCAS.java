@@ -37,10 +37,10 @@ import java.util.Date;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-import javax.persistence.NoResultException;
-import javax.servlet.ServletOutputStream;
-import javax.servlet.http.HttpServletRequest;
-import javax.servlet.http.HttpServletResponse;
+import jakarta.persistence.NoResultException;
+import jakarta.servlet.ServletOutputStream;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
 import jxl.CellView;
 import jxl.SheetSettings;
 import jxl.Workbook;
@@ -570,10 +570,10 @@ public class ControladorCAS {
             seAnulo = this.delegateCAS.AnularAccion(listaAccionesAnular, motivo, this.servicioUsuario.getDniUsuario());            
             if (seAnulo!=null && seAnulo) {
                 rpta.setId(TO_Respuesta.EXITO);
-                rpta.setMensaje("SE ANULÓ:" + listaAccionesAnular.size() + " ACCION(ES) CON &Eacute;XITO");
+                rpta.setMensaje("SE ANULÃ“:" + listaAccionesAnular.size() + " ACCION(ES) CON &Eacute;XITO");
             } else {
                 rpta.setId(TO_Respuesta.FRACASO);
-                rpta.setMensaje("NO SE ANULÓ: " + listaAccionesAnular.size() + " ACCION(ES) ");
+                rpta.setMensaje("NO SE ANULÃ“: " + listaAccionesAnular.size() + " ACCION(ES) ");
             }
         } catch (Exception e) {
             verlog.warn("EXCEPTION", e);
@@ -655,7 +655,7 @@ public class ControladorCAS {
             if (idMuestreo != null) {
                 respuesta.setId(TO_Respuesta.FRACASO);
                 respuesta.setData((idMuestreo).toString());
-                respuesta.setMensaje("YA SE GENERÓ MUESTREO N° " + idMuestreo + ", PUEDE DESCARGARLO");
+                respuesta.setMensaje("YA SE GENERÃ“ MUESTREO Nro " + idMuestreo + ", PUEDE DESCARGARLO");
             } else {
                 switch (opcionGeneracionMuestreo) {
                     case 1:
@@ -709,7 +709,7 @@ public class ControladorCAS {
             Long numMuestreoGenerado = delegateCAS.generarMuestreo(anio, mes, idProvincia, idDistrito, idCiclo, suministrosParaMuestreo, tipoMuestreo);
             if (numMuestreoGenerado != null) {
                 rpta.setId(TO_Respuesta.EXITO);
-                rpta.setMensaje("SE HA GENERADO MUESTREO N° "+numMuestreoGenerado);
+                rpta.setMensaje("SE HA GENERADO MUESTREO Nro "+numMuestreoGenerado);
                 rpta.setData(""+numMuestreoGenerado);
             }
         } catch (ExceptionComercial e) {
@@ -830,7 +830,7 @@ public class ControladorCAS {
             sheet.setRowView(0, 500);
             sheet.setRowView(6, 430);
 
-            Label labelTitulo = new Label(0, 0, "PADRON DE MUESTREO N° "+idMuestreo, cfTitle);
+            Label labelTitulo = new Label(0, 0, "PADRON DE MUESTREO Nro "+idMuestreo, cfTitle);
             sheet.addCell(labelTitulo);
             sheet.mergeCells(0, 0, 5, 0);
             Label labelInfoProvincia = new Label(0, 1, "PROVINCIA", cfInfo);
@@ -1482,7 +1482,7 @@ public class ControladorCAS {
                 rpta.setMensaje("N&Uacute;MERO DE SUMINISTRO(S) ENCONTRADO(S): " + lista.size());
             } else {
                 rpta.setId(TO_Respuesta.FRACASO);
-                rpta.setMensaje("NO SE ENCONTRÓ SUMINISTRO(S) CON IMPEDIMENTO(S)");
+                rpta.setMensaje("NO SE ENCONTRÃ“ SUMINISTRO(S) CON IMPEDIMENTO(S)");
             }
         } catch (Exception e) {
             rpta.setId(TO_Respuesta.ERROR_EXCEPCION);
@@ -1733,7 +1733,7 @@ public class ControladorCAS {
                  jsona.add(jsono);
             }
             rpta.setId(TO_Respuesta.EXITO);
-            rpta.setMensaje("BÚSQUEDA EXITOSA");
+            rpta.setMensaje("BÃšSQUEDA EXITOSA");
             rpta.setData(JSONSerializer.toJSON(jsona).toString());
         } catch (Exception ex) {
             verlog.error(ex.toString(), ex);
@@ -1759,7 +1759,7 @@ public class ControladorCAS {
                  jsona.add(jsono);
             }
             rpta.setId(TO_Respuesta.EXITO);
-            rpta.setMensaje("BÚSQUEDA EXITOSA");
+            rpta.setMensaje("BÃšSQUEDA EXITOSA");
             rpta.setData(JSONSerializer.toJSON(jsona).toString());
         } catch (Exception ex) {
             verlog.error(ex.toString(), ex);
@@ -1799,7 +1799,7 @@ public class ControladorCAS {
             delegateCAS.guardarIncidenciaOperacional(tbIncidenciaOperacional);
             rpta.setId(TO_Respuesta.EXITO);
             rpta.setData(tbIncidenciaOperacional.getIdCorrIncidenciaOperacional().toString());
-            rpta.setMensaje("SE REGISTRO LA INCIDENCIA OPERACIONAL N°" +tbIncidenciaOperacional.getIdCorrIncidenciaOperacional());
+            rpta.setMensaje("SE REGISTRO LA INCIDENCIA OPERACIONAL Nro" +tbIncidenciaOperacional.getIdCorrIncidenciaOperacional());
         } catch (ExceptionComercial e) {
             rpta.setId(TO_Respuesta.FRACASO);
             rpta.setMensaje(e.toString());
@@ -1827,7 +1827,7 @@ public class ControladorCAS {
         } catch (Exception ex) {
             verlog.warn("GenerarRepIncidenciaOperacional.htm", ex);
         }
-        visualizarReporteWeb("pdf", parametros, "Rep_Cas_Incidencia_Operacional", request, response, "INCIDENCIA OPERACIONAL N° :" + numIncidencia);
+        visualizarReporteWeb("pdf", parametros, "Rep_Cas_Incidencia_Operacional", request, response, "INCIDENCIA OPERACIONAL Nro :" + numIncidencia);
         return "#";
     }
     

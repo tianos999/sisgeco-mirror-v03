@@ -108,7 +108,7 @@ public class TbSuministroUsuarioFacade extends AbstractFacade<TbSuministroTitula
         Criteria criteria = s.createCriteria(TbSuministroTitular.class);
         criteria.add(Expression.eq("tbSuministro.numInscripcion", numInscripcion));        
         //criteria.add(Expression.eq("habilitado", true));
-        //criteria.add(Expression.eq("idTipoResponsableT", Parametro.IdTipoResponsableT_PROPIETARIO.getVal()));//Siempre el tipo responsable será propietario
+        //criteria.add(Expression.eq("idTipoResponsableT", Parametro.IdTipoResponsableT_PROPIETARIO.getVal()));//Siempre el tipo responsable sera propietario
         //tbSuministroTitular = (TbSuministroTitular) criteria.uniqueResult();
         List<TbSuministroTitular> tbSuministroTitularList = criteria.list();
         if(tbSuministroTitularList.isEmpty())

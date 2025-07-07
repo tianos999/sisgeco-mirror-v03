@@ -40,7 +40,7 @@ public class NotificacionesSunassBusiness implements NotificacionesSunassBusines
 	public String enviarNotificacionSunassCorreo(String idUsuario, String correoElectronicoDestinatario,
 			String asuntoEmail, String mensajeMail, String rutaArchivoEnviarAdjunto) throws Exception {
 		TbUsuario tbUsuario = this.servicioUsuario.getUsuario(idUsuario);
-		Boolean seEnvioCorreo = Boolean.FALSE;
+		boolean seEnvioCorreo = Boolean.FALSE;
 		String mensajeEnvioCorreo = null;
 		if (tbUsuario == null) {
 			throw new ExceptionComercial("USUARIO NO ENCONTRADO");

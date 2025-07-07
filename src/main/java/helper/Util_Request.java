@@ -8,7 +8,8 @@ import java.math.BigDecimal;
 import java.sql.Time;
 import java.text.ParseException;
 import java.util.Date;
-import javax.servlet.http.HttpServletRequest;
+
+import jakarta.servlet.http.HttpServletRequest;
 import net.sf.json.JSONArray;
 import net.sf.json.JSONObject;
 
@@ -45,7 +46,7 @@ public class Util_Request {
         	/*
             int longitudCadenaMaxima = entidad.getDeclaredField(atributo).getAnnotation(javax.persistence.Column.class).length();
             if (valor.length() > longitudCadenaMaxima) {
-                throw new RuntimeException(etiqueta + " EXCEDE EL TAMAÑO PERMITIDO (" + longitudCadenaMaxima + " CARACTERES)");
+                throw new RuntimeException(etiqueta + " EXCEDE EL TAMAÃ‘O PERMITIDO (" + longitudCadenaMaxima + " CARACTERES)");
             }
             */
         	

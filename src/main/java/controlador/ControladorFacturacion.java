@@ -62,9 +62,9 @@ import java.util.List;
 import java.util.Map;
 import java.util.StringTokenizer;
 import javax.annotation.PostConstruct;
-import javax.servlet.ServletOutputStream;
-import javax.servlet.http.HttpServletRequest;
-import javax.servlet.http.HttpServletResponse;
+import jakarta.servlet.ServletOutputStream;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
 import mac.delegate.DelegateMAC;
 import medicion.delegate.DelegateMedicion;
 import net.sf.jasperreports.engine.JRExporter;
@@ -140,11 +140,11 @@ import to.TO_SuministroHeader;
 import org.apache.pdfbox.pdmodel.PDDocument;
 import org.apache.pdfbox.pdmodel.PDPage;
 
-import javax.servlet.ServletException;
-import javax.servlet.annotation.WebServlet;
-import javax.servlet.http.HttpServlet;
-import javax.servlet.http.HttpServletRequest;
-import javax.servlet.http.HttpServletResponse;
+import jakarta.servlet.ServletException;
+import jakarta.servlet.annotation.WebServlet;
+import jakarta.servlet.http.HttpServlet;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
 import java.io.File;
 import java.io.FileInputStream;
 import java.io.IOException;
@@ -1595,7 +1595,7 @@ public class ControladorFacturacion {
                         tbPeriodo = delegateFacturacion.obtenerPeriodo(anio, mes);
                         if (tbPeriodo.getTasaInteres().compareTo(bigDecimalZero) <= 0) {
                             rpta.setId(TO_Respuesta.FRACASO);
-                            rpta.setMensaje("NO PUEDE GENERAR LA PRE-FACTURACI&Oacute;N. LA TASA DE INTER…S DEL PERIODO DEBE SER MAYOR A " + tbPeriodo.getTasaInteres());
+                            rpta.setMensaje("NO PUEDE GENERAR LA PRE-FACTURACI&Oacute;N. LA TASA DE INTER√âS DEL PERIODO DEBE SER MAYOR A " + tbPeriodo.getTasaInteres());
                         } else {
                             String cad = procesosComerciales.tarea_generarPreFacturacion(anio, mes, id_provincia, id_distrito, id_ciclo, usuario_responsable);
                             rpta.setId(TO_Respuesta.EXITO);
@@ -1649,7 +1649,7 @@ public class ControladorFacturacion {
                         tbPeriodo = delegateFacturacion.obtenerPeriodo(anio, mes);
                         if (tbPeriodo.getTasaInteres().compareTo(bigDecimalZero) <= 0) {
                             rpta.setId(TO_Respuesta.FRACASO);
-                            rpta.setMensaje("NO PUEDE GENERAR LA FACTURACI&Oacute;N. LA TASA DE INTER…S DEL PERIODO DEBE SER MAYOR A " + tbPeriodo.getTasaInteres());
+                            rpta.setMensaje("NO PUEDE GENERAR LA FACTURACI&Oacute;N. LA TASA DE INTER√âS DEL PERIODO DEBE SER MAYOR A " + tbPeriodo.getTasaInteres());
                         } else {
                             boolean dismimuirDuracionVolPromedioAsignadoSuministros = true;
                             String cad = procesosComerciales.tarea_generarFacturacion(anio, mes, id_provincia, id_distrito, id_ciclo, usuario_responsable, dismimuirDuracionVolPromedioAsignadoSuministros);
@@ -1668,7 +1668,7 @@ public class ControladorFacturacion {
                                 tbPeriodo = delegateFacturacion.obtenerPeriodo(anio, mes);
                                 if (tbPeriodo.getTasaInteres().compareTo(bigDecimalZero) <= 0) {
                                     rpta.setId(TO_Respuesta.FRACASO);
-                                    rpta.setMensaje("NO PUEDE GENERAR LA FACTURACI&Oacute;N. LA TASA DE INTER…S DEL PERIODO DEBE SER MAYOR A " + tbPeriodo.getTasaInteres());
+                                    rpta.setMensaje("NO PUEDE GENERAR LA FACTURACI&Oacute;N. LA TASA DE INTER√âS DEL PERIODO DEBE SER MAYOR A " + tbPeriodo.getTasaInteres());
                                 } else {
                                     boolean dismimuirDuracionVolPromedioAsignadoSuministros = true;
                                     String cad = procesosComerciales.tarea_generarFacturacionDirecta(anio, mes, id_provincia, id_distrito, id_ciclo, usuario_responsable, dismimuirDuracionVolPromedioAsignadoSuministros);
@@ -1766,7 +1766,7 @@ public class ControladorFacturacion {
                             tbPeriodo = delegateFacturacion.obtenerPeriodo(anio, mes);
                             if (tbPeriodo.getTasaInteres().compareTo(bigDecimalZero) <= 0) {
                                 rpta.setId(TO_Respuesta.FRACASO);
-                                rpta.setMensaje("NO PUEDE GENERAR LA PRE-FACTURACI&Oacute;N. LA TASA DE INTER…S DEL PERIODO DEBE SER MAYOR A " + tbPeriodo.getTasaInteres());
+                                rpta.setMensaje("NO PUEDE GENERAR LA PRE-FACTURACI&Oacute;N. LA TASA DE INTER√âS DEL PERIODO DEBE SER MAYOR A " + tbPeriodo.getTasaInteres());
                             } else {
                                 int cantidad = delegateFacturacion.buscarCantidadSuministros_a_Facturar(anio, mes, id_provincia, id_distrito, id_ciclo);
                                 rpta.setId(TO_Respuesta.EXITO);
@@ -1831,7 +1831,7 @@ public class ControladorFacturacion {
                                         tbPeriodo = delegateFacturacion.obtenerPeriodo(anio, mes);
                                         if (tbPeriodo.getTasaInteres().compareTo(bigDecimalZero) <= 0) {
                                             rpta.setId(TO_Respuesta.FRACASO);
-                                            rpta.setMensaje("NO PUEDE GENERAR LA FACTURACI&Oacute;N. LA TASA DE INTER…S DEL PERIODO DEBE SER MAYOR A " + tbPeriodo.getTasaInteres());
+                                            rpta.setMensaje("NO PUEDE GENERAR LA FACTURACI&Oacute;N. LA TASA DE INTER√âS DEL PERIODO DEBE SER MAYOR A " + tbPeriodo.getTasaInteres());
                                         } else {
                                             int cantidad = delegateFacturacion.buscarCantidadSuministros_a_Facturar(anio, mes, id_provincia, id_distrito, id_ciclo);
                                             rpta.setId(TO_Respuesta.EXITO);
@@ -1839,7 +1839,7 @@ public class ControladorFacturacion {
                                         }
                                     } else {
                                         rpta.setId(TO_Respuesta.FRACASO);
-                                        rpta.setMensaje("NO PUEDE GENERAR LA FACTURACI”N DEBIDO A QUE HAY " + lista.size() + " CONCEPTOS QUE NO TIENEN ASIENTO CONTABLE");
+                                        rpta.setMensaje("NO PUEDE GENERAR LA FACTURACI√ìN DEBIDO A QUE HAY " + lista.size() + " CONCEPTOS QUE NO TIENEN ASIENTO CONTABLE");
                                         rpta.setData(JSONSerializer.toJSON(lista).toString());
                                     }
 
@@ -2146,12 +2146,12 @@ public class ControladorFacturacion {
                             ob.put("lectura_ant", obj1.getLectura_ant());
                             rpta.setMensaje("IMPORTES ENCONTRADOS PARA EL SUMINISTRO");
                         } else {
-                            ob.put("fecha_lectura", obj1.getFecha_lectura() != null ? new Fecha(obj1.getFecha_lectura()).getFecha() : "SUMINISTRO SIN MEDICI”N");
-                            ob.put("fecha_lectura_ant", obj1.getFecha_lectura_ant() != null ? new Fecha(obj1.getFecha_lectura_ant()).getFecha() : "SUMINISTRO SIN MEDICI”N");
-                            ob.put("tipo_impedimento", "SUMINISTRO SIN MEDICI”N");
-                            ob.put("tipo_lectura", "SUMINISTRO SIN MEDICI”N");
-                            ob.put("lectura", "SUMINISTRO SIN MEDICI”N");
-                            ob.put("lectura_ant", "SUMINISTRO SIN MEDICI”N");
+                            ob.put("fecha_lectura", obj1.getFecha_lectura() != null ? new Fecha(obj1.getFecha_lectura()).getFecha() : "SUMINISTRO SIN MEDICI√ìN");
+                            ob.put("fecha_lectura_ant", obj1.getFecha_lectura_ant() != null ? new Fecha(obj1.getFecha_lectura_ant()).getFecha() : "SUMINISTRO SIN MEDICI√ìN");
+                            ob.put("tipo_impedimento", "SUMINISTRO SIN MEDICI√ìN");
+                            ob.put("tipo_lectura", "SUMINISTRO SIN MEDICI√ìN");
+                            ob.put("lectura", "SUMINISTRO SIN MEDICI√ìN");
+                            ob.put("lectura_ant", "SUMINISTRO SIN MEDICI√ìN");
                             rpta.setMensaje("IMPORTES ENCONTRADOS , EL SUMINISTRO NO CUENTA CON MEDICION");
                         }
 
@@ -2171,7 +2171,7 @@ public class ControladorFacturacion {
                         ob.put("data", JSONSerializer.toJSON(array.toString()).toString());
                         ob.put("requiereNota", requiereNota);
                         if (requiereNota) {
-                            throw new ExceptionComercial("ESTA OPCI”N ES S”LO PARA PREFACTURACI”N");
+                            throw new ExceptionComercial("ESTA OPCI√ìN ES S√ìLO PARA PREFACTURACI√ìN");
                         }
                         rpta.setId(TO_Respuesta.EXITO);
                         rpta.setData(JSONSerializer.toJSON(ob.toString()).toString());
@@ -2256,12 +2256,12 @@ public class ControladorFacturacion {
                         ob.put("lectura_ant", obj1.getLectura_ant());
                         rpta.setMensaje("IMPORTES ENCONTRADOS PARA EL SUMINISTRO");
                     } else {
-                        ob.put("fecha_lectura", obj1.getFecha_lectura() != null ? new Fecha(obj1.getFecha_lectura()).getFecha() : "SUMINISTRO SIN MEDICI”N");
-                        ob.put("fecha_lectura_ant", obj1.getFecha_lectura_ant() != null ? new Fecha(obj1.getFecha_lectura_ant()).getFecha() : "SUMINISTRO SIN MEDICI”N");
-                        ob.put("tipo_impedimento", "SUMINISTRO SIN MEDICI”N");
-                        ob.put("tipo_lectura", "SUMINISTRO SIN MEDICI”N");
-                        ob.put("lectura", "SUMINISTRO SIN MEDICI”N");
-                        ob.put("lectura_ant", "SUMINISTRO SIN MEDICI”N");
+                        ob.put("fecha_lectura", obj1.getFecha_lectura() != null ? new Fecha(obj1.getFecha_lectura()).getFecha() : "SUMINISTRO SIN MEDICI√ìN");
+                        ob.put("fecha_lectura_ant", obj1.getFecha_lectura_ant() != null ? new Fecha(obj1.getFecha_lectura_ant()).getFecha() : "SUMINISTRO SIN MEDICI√ìN");
+                        ob.put("tipo_impedimento", "SUMINISTRO SIN MEDICI√ìN");
+                        ob.put("tipo_lectura", "SUMINISTRO SIN MEDICI√ìN");
+                        ob.put("lectura", "SUMINISTRO SIN MEDICI√ìN");
+                        ob.put("lectura_ant", "SUMINISTRO SIN MEDICI√ìN");
                         rpta.setMensaje("IMPORTES ENCONTRADOS , EL SUMINISTRO NO CUENTA CON MEDICION");
                     }
 
@@ -2328,7 +2328,7 @@ public class ControladorFacturacion {
             respuesta.setMensaje("ERROR: " + ex.toString());
             respuesta.setId(TO_Respuesta.FRACASO);
         } catch (Exception ex) {
-            respuesta.setMensaje("EXCEPCI”N: " + ex.toString());
+            respuesta.setMensaje("EXCEPCI√ìN: " + ex.toString());
             respuesta.setId(TO_Respuesta.ERROR_EXCEPCION);
         }
         return JSONSerializer.toJSON(respuesta).toString();
@@ -2356,7 +2356,7 @@ public class ControladorFacturacion {
                 respuesta.setMensaje("");
                 respuesta.setId(TO_Respuesta.EXITO);
             } else {
-                respuesta.setMensaje("NO SE ENCONTR” VOLUMEN  ASIGNADO PARA PROVINCIA-DISTRITO-CATEGORÕA SELECCIONADA");
+                respuesta.setMensaje("NO SE ENCONTR√ì VOLUMEN  ASIGNADO PARA PROVINCIA-DISTRITO-CATEGOR√çA SELECCIONADA");
                 respuesta.setId(TO_Respuesta.FRACASO);
             }
         } catch (ExceptionAdministrarTablas ex) {
@@ -2364,7 +2364,7 @@ public class ControladorFacturacion {
             respuesta.setId(TO_Respuesta.FRACASO);
         } catch (Exception ex) {
             verlog.warn(ex.toString(), ex);
-            respuesta.setMensaje("EXCEPCI”N: " + ex.toString());
+            respuesta.setMensaje("EXCEPCI√ìN: " + ex.toString());
             respuesta.setId(TO_Respuesta.ERROR_EXCEPCION);
         }
         return JSONSerializer.toJSON(respuesta).toString();
@@ -2394,7 +2394,7 @@ public class ControladorFacturacion {
                     rpta.setMensaje("NO SE GENERO BD. RECIBOS DE FACTURACION NO ENCONTRADOS");
                 } else {
                     rpta.setId(TO_Respuesta.ERROR_EXCEPCION);
-                    rpta.setMensaje("NO SE QUE PAS”,");
+                    rpta.setMensaje("NO SE QUE PAS√ì,");
                 }
             }
         } catch (Exception e) {
@@ -2418,7 +2418,7 @@ public class ControladorFacturacion {
             String codigo = codigoRecibo[1];
             String verificacion = codigoRecibo[2];
             reciboFacCol = delegateFacturacion.buscarReciboFacturacionDetalle_Nota(serie, codigo, verificacion, numSolicitud);
-            if (reciboFacCol == null) throw new ExceptionComercial("RECIBO DE FACTURACI”N NO ENCONTRADO");
+            if (reciboFacCol == null) throw new ExceptionComercial("RECIBO DE FACTURACI√ìN NO ENCONTRADO");
             respuesta.setData(JSONSerializer.toJSON(reciboFacCol).toString());
             respuesta.setId(TO_Respuesta.EXITO);
         } catch (ExceptionComercial ec) {
@@ -2428,7 +2428,7 @@ public class ControladorFacturacion {
             verlog.warn("detalleReciboFacturacionNota.htm --------- " + ec.getMessage(), ec);
         } catch (Exception ex) {
             respuesta.setId(TO_Respuesta.ERROR_EXCEPCION);
-            respuesta.setMensaje("EXCEPCI”N:" + ex.toString());
+            respuesta.setMensaje("EXCEPCI√ìN:" + ex.toString());
 //            System.out.println("error 2");
             verlog.warn(ex.toString(), ex);
         }
@@ -2444,10 +2444,10 @@ public class ControladorFacturacion {
             long idCorrRecFac = Util_Request.getLong(request, "idCorrRecFac");
             reciboFacCol = delegateFacturacion.buscarReciboFacturacionDetalle_Negociacion(idCorrRecFac);
             if (reciboFacCol == null) {
-                throw new ExceptionComercial("RECIBO DE FACTURACI”N NO ENCONTRADO");
+                throw new ExceptionComercial("RECIBO DE FACTURACI√ìN NO ENCONTRADO");
             }
             String generarCodigoRecibo = Funciones.generarCodigoRecibo(reciboFacCol.getSerie(), reciboFacCol.getCodigo(), reciboFacCol.getVerificacion());
-            respuesta.setMensaje("RECIBO DE FACTURACI”N " + generarCodigoRecibo + " ENCONTRADO");
+            respuesta.setMensaje("RECIBO DE FACTURACI√ìN " + generarCodigoRecibo + " ENCONTRADO");
             respuesta.setData(JSONSerializer.toJSON(reciboFacCol).toString());
             respuesta.setId(TO_Respuesta.EXITO);
         } catch (ExceptionComercial ec) {
@@ -2456,7 +2456,7 @@ public class ControladorFacturacion {
             verlog.warn("detalleReciboFacturacionNegociacion.htm --------- " + ec.getMessage(), ec);
         } catch (Exception ex) {
             respuesta.setId(TO_Respuesta.ERROR_EXCEPCION);
-            respuesta.setMensaje("EXCEPCI”N:" + ex.toString());
+            respuesta.setMensaje("EXCEPCI√ìN:" + ex.toString());
             verlog.warn(ex.toString(), ex);
         }
         return JSONSerializer.toJSON(respuesta).toString();
@@ -2483,7 +2483,7 @@ public class ControladorFacturacion {
             verlog.warn("detalleReciboColateralNota.htm --------- " + ec.getMessage(), ec);
         } catch (Exception ex) {
             respuesta.setId(TO_Respuesta.ERROR_EXCEPCION);
-            respuesta.setMensaje("EXCEPCI”N:" + ex.toString());
+            respuesta.setMensaje("EXCEPCI√ìN:" + ex.toString());
             verlog.warn(ex.toString(), ex);
         }
         return JSONSerializer.toJSON(respuesta).toString();
@@ -2533,7 +2533,7 @@ public class ControladorFacturacion {
             json.put("idCorrTbNotaDevolucion", tbNota.getIdCorrTbNotaDevolucion());
             respuesta.setId(TO_Respuesta.EXITO);
             respuesta.setData(JSONSerializer.toJSON(json.toString()).toString());
-            respuesta.setMensaje("SE HA GUARDADO SATISFACTORIAMENTE LA NOTA DE " + Parametro.getTipoNota(tbNota.getIdTipoNota()).getDescripcion() + " N∞ " + tbNota.getIdCorrTbNota() + (tbNota.getIdCorrTbNotaDevolucion() == null ? "." : " Y LA NOTA DE DEVOLUCION N∞ " + tbNota.getIdCorrTbNotaDevolucion()));
+            respuesta.setMensaje("SE HA GUARDADO SATISFACTORIAMENTE LA NOTA DE " + Parametro.getTipoNota(tbNota.getIdTipoNota()).getDescripcion() + " Nro " + tbNota.getIdCorrTbNota() + (tbNota.getIdCorrTbNotaDevolucion() == null ? "." : " Y LA NOTA DE DEVOLUCION Nro " + tbNota.getIdCorrTbNotaDevolucion()));
         } catch (ExceptionComercial ec) {
             respuesta.setId(TO_Respuesta.FRACASO);
             respuesta.setMensaje(ec.toString());
@@ -2568,8 +2568,8 @@ public class ControladorFacturacion {
             json.put("idCorrTbNotaDevolucion", tbNota.getIdCorrTbNotaDevolucion());            
             respuesta.setId(TO_Respuesta.EXITO);
             respuesta.setData(JSONSerializer.toJSON(json.toString()).toString());;
-            //respuesta.setMensaje("SE HA REGISTRADO SATISFACTORIAMENTE LA NOTA N∞ " + tbNota.getIdCorrTbNota());
-            respuesta.setMensaje("SE HA GUARDADO SATISFACTORIAMENTE LA NOTA DE " + Parametro.getTipoNota(tbNota.getIdTipoNota()).getDescripcion() + " N∞ " + tbNota.getIdCorrTbNota() + (tbNota.getIdCorrTbNotaDevolucion() == null ? "." : " Y LA NOTA DE DEVOLUCION N∞ " + tbNota.getIdCorrTbNotaDevolucion()));
+            //respuesta.setMensaje("SE HA REGISTRADO SATISFACTORIAMENTE LA NOTA Nro " + tbNota.getIdCorrTbNota());
+            respuesta.setMensaje("SE HA GUARDADO SATISFACTORIAMENTE LA NOTA DE " + Parametro.getTipoNota(tbNota.getIdTipoNota()).getDescripcion() + " Nro " + tbNota.getIdCorrTbNota() + (tbNota.getIdCorrTbNotaDevolucion() == null ? "." : " Y LA NOTA DE DEVOLUCION Nro " + tbNota.getIdCorrTbNotaDevolucion()));
         } catch (ExceptionComercial ec) {
             respuesta.setId(TO_Respuesta.FRACASO);
             respuesta.setMensaje(ec.toString());
@@ -2738,11 +2738,11 @@ public class ControladorFacturacion {
                     break;
             }
 //            TbPeriodo periodo = delegateMedicion.obtenerPeriodoActual();
-            if (anio_refacturar == null) throw new ExceptionComercial("A—O NO PUEDE SER VACÕO");            
-            if (mes_refacturar == null) throw new ExceptionComercial("MES NO PUEDE SER VACÕO");            
+            if (anio_refacturar == null) throw new ExceptionComercial("A√ëO NO PUEDE SER VAC√çO");
+            if (mes_refacturar == null) throw new ExceptionComercial("MES NO PUEDE SER VAC√çO");
             if (generarNota != null && generarNota) {
                 idCorrNotaGenerado = delegateFacturacion.generar_nota_recibo_refacturado(num_inscripcion, anio_refacturar, mes_refacturar, consumo_agua, consumo_desague, consumo_area, servicioUsuario.getDniUsuario(), numSolicitud);
-                rpta.setMensaje("SE HA GENERADO NOTA N∞ " + idCorrNotaGenerado);
+                rpta.setMensaje("SE HA GENERADO NOTA Nro " + idCorrNotaGenerado);
                 rpta.setData(idCorrNotaGenerado);
             } else {
                 delegateFacturacion.actualizar_consumos_suministro(num_inscripcion, anio_refacturar, mes_refacturar, consumo_agua, consumo_desague, consumo_area);
@@ -3129,7 +3129,7 @@ public class ControladorFacturacion {
         int nro_rep = Util_Request.getInt(req, "bREP_FAC");
         switch (nro_rep) {
             case 1:
-                visualizarReporteWeb("pdf", parametros, "Rep_Me_Historico_Consumos_Unidad_Uso", req, res, "HISTORICO DE CONSUMOS POR UNIDAD DE USO ,N∞:" + num_inscripcion);
+                visualizarReporteWeb("pdf", parametros, "Rep_Me_Historico_Consumos_Unidad_Uso", req, res, "HISTORICO DE CONSUMOS POR UNIDAD DE USO ,Nro:" + num_inscripcion);
                 break;
             case 2:
                 try {
@@ -3165,7 +3165,7 @@ public class ControladorFacturacion {
                 visualizarReporteWeb("pdf", parametros, "Rep_Fac_Secuencia_reparto", req, res, "SECUENCIA DE REPARTO POR RUTA DE REPARTO");
                 break;
             case 4:
-                visualizarReporteWeb("pdf", parametros, "Rep_Fac_Ocurrencias_Facturacion", req, res, "OCURRENCIAS DE FACTURACI”N");
+                visualizarReporteWeb("pdf", parametros, "Rep_Fac_Ocurrencias_Facturacion", req, res, "OCURRENCIAS DE FACTURACI√ìN");
                 break;
             case 5:
                 visualizarReporteWeb("pdf", parametros, "Rep_Fac_Recibos_Facturacion_Ruta_Reparto", req, res, "RECIBOS GENERADOS");
@@ -3184,7 +3184,7 @@ public class ControladorFacturacion {
                 String descripcionMomentoFacturacion = Parametro.idMomento_FACTURACION_ASIENTOS_CONTABLES.getDescripcion();
                 parametros.put("id_momento", idMomentoFacturacion);
                 parametros.put("desc_momento", descripcionMomentoFacturacion);
-                visualizarReporteWeb("pdf", parametros, "Rep_Fac_Asientos_Contables_Por_Momento", req, res, "RESUMEN ASIENTOS CONTABLES POR FACTURACI”N");
+                visualizarReporteWeb("pdf", parametros, "Rep_Fac_Asientos_Contables_Por_Momento", req, res, "RESUMEN ASIENTOS CONTABLES POR FACTURACI√ìN");
                 break;
             case 10:
                 visualizarReporteWeb(format, parametros, "Rep_Fac_Refacturaciones", req, res, "REPORTE DE REFACTURACIONES");
@@ -3272,7 +3272,7 @@ public class ControladorFacturacion {
         try {
             lista = delegateFacturacion.buscarAmbitoTarifarioTarifaPorLocalidadCategoria(idProvincia, idDistrito, idCategoria);
             respuesta.setId(TO_Respuesta.EXITO);
-            respuesta.setMensaje("SE ENCONTRO " + lista.size() + " TARIFA(S) PARA LA PROVINCIA - DISTRITO Y CATEGORÕA SELECCIONADAS");
+            respuesta.setMensaje("SE ENCONTRO " + lista.size() + " TARIFA(S) PARA LA PROVINCIA - DISTRITO Y CATEGOR√çA SELECCIONADAS");
         } catch (ExceptionComercial ec) {
             respuesta.setId(TO_Respuesta.FRACASO);
             respuesta.setMensaje(ec.getMessage());
@@ -3353,7 +3353,7 @@ public class ControladorFacturacion {
             parametros.put("id_momento", idMomentoFacturacion);
             parametros.put("desc_momento", descripcionMomentoFacturacion);
             parametros.put("SUBREPORT_DIR", helper.Utiles_Recursos.getSUBREPORT_DIR());
-            visualizarReporteWeb(parametros, "Rep_Fac_Asientos_Contables_Por_Momento", req, res, "RESUMEN ASIENTOS CONTABLES POR FACTURACI”N");
+            visualizarReporteWeb(parametros, "Rep_Fac_Asientos_Contables_Por_Momento", req, res, "RESUMEN ASIENTOS CONTABLES POR FACTURACI√ìN");
         } catch (Exception ex) {
             verlog.warn(ex.toString(), ex);
         }
@@ -3374,7 +3374,7 @@ public class ControladorFacturacion {
             boolean suministroTieneDesagueIndustrialFacturado = Boolean.FALSE;
             TbReciboFacturacion tbReciboFacturacion = delegateMAC.buscarReciboFacturacion(id_corr_recfac);
             if(tbReciboFacturacion == null){
-                throw new ExceptionComercial("RECIBO DE FACTURACI”N NO ENCONTRADO");
+                throw new ExceptionComercial("RECIBO DE FACTURACI√ìN NO ENCONTRADO");
             }
             Integer idPeriodoAnio = tbReciboFacturacion.getAnioFacturacion();
             Integer idPeriodoMes = tbReciboFacturacion.getMesFacturacion();
@@ -3754,7 +3754,7 @@ public class ControladorFacturacion {
                         Parametro param = Parametro.getEstadoPagoRF(tbReciboFacturacion.getIdEstadoReciboT());
                         throw new ExceptionComercial("NO PUEDE REFACTURAR. RECIBO EN ESTADO: " + param.getDescripcion());
                     } else {
-                        if (tbNota != null) throw new ExceptionComercial("RECIBO YA TIENE NOTA GENERADA N ∞ " + tbNota.getNotaSerie() + "-" + tbNota.getNotaCodigo() + "-" + tbNota.getNotaVerificacion());
+                        if (tbNota != null) throw new ExceptionComercial("RECIBO YA TIENE NOTA GENERADA Nro " + tbNota.getNotaSerie() + "-" + tbNota.getNotaCodigo() + "-" + tbNota.getNotaVerificacion());
                         else requiereNota = true;
                     }
                 }
@@ -3787,12 +3787,12 @@ public class ControladorFacturacion {
                             ob.put("lectura_ant", obj1.getLectura_ant());
                             rpta.setMensaje("IMPORTES ENCONTRADOS PARA EL SUMINISTRO.");
                         } else {
-                            ob.put("fecha_lectura", obj1.getFecha_lectura() != null ? new Fecha(obj1.getFecha_lectura()).getFecha() : "SUMINISTRO SIN MEDICI”N.");
-                            ob.put("fecha_lectura_ant", obj1.getFecha_lectura_ant() != null ? new Fecha(obj1.getFecha_lectura_ant()).getFecha() : "SUMINISTRO SIN MEDICI”N.");
-                            ob.put("tipo_impedimento", "SUMINISTRO SIN MEDICI”N.");
-                            ob.put("tipo_lectura", "SUMINISTRO SIN MEDICI”N.");
-                            ob.put("lectura", "SUMINISTRO SIN MEDICI”N.");
-                            ob.put("lectura_ant", "SUMINISTRO SIN MEDICI”N.");
+                            ob.put("fecha_lectura", obj1.getFecha_lectura() != null ? new Fecha(obj1.getFecha_lectura()).getFecha() : "SUMINISTRO SIN MEDICI√ìN.");
+                            ob.put("fecha_lectura_ant", obj1.getFecha_lectura_ant() != null ? new Fecha(obj1.getFecha_lectura_ant()).getFecha() : "SUMINISTRO SIN MEDICI√ìN.");
+                            ob.put("tipo_impedimento", "SUMINISTRO SIN MEDICI√ìN.");
+                            ob.put("tipo_lectura", "SUMINISTRO SIN MEDICI√ìN.");
+                            ob.put("lectura", "SUMINISTRO SIN MEDICI√ìN.");
+                            ob.put("lectura_ant", "SUMINISTRO SIN MEDICI√ìN.");
                             rpta.setMensaje("IMPORTES ENCONTRADOS , EL SUMINISTRO NO CUENTA CON MEDICION.");
                         }
 
@@ -3811,7 +3811,7 @@ public class ControladorFacturacion {
                         ob.put("data", JSONSerializer.toJSON(array.toString()).toString());
                         ob.put("requiereNota", requiereNota);
                         if (!requiereNota) {
-                            throw new ExceptionComercial("ESTA OPCI”N NO ES DE PREFACTURACI”N.");
+                            throw new ExceptionComercial("ESTA OPCI√ìN NO ES DE PREFACTURACI√ìN.");
                         }
                         rpta.setId(TO_Respuesta.EXITO);
                         rpta.setData(JSONSerializer.toJSON(ob.toString()).toString());
@@ -3961,7 +3961,7 @@ public class ControladorFacturacion {
         } catch (Exception ex) {
             verlog.warn("generarCuadroAnaliticoRefacturacion.htm", ex);
         }
-        visualizarReporteWeb(format, parametros, "Rep_Fac_cuadroAnaliticoRefacturacion_1", req, res, "CUADRO ANALITICO DE REFACTURACION " + (tipoBusqueda == 1 ? "RECLAMO N∞ " + numReclamo : ""));
+        visualizarReporteWeb(format, parametros, "Rep_Fac_cuadroAnaliticoRefacturacion_1", req, res, "CUADRO ANALITICO DE REFACTURACION " + (tipoBusqueda == 1 ? "RECLAMO Nro " + numReclamo : ""));
         return "#";
     }
     
@@ -4008,7 +4008,7 @@ public class ControladorFacturacion {
             TO_InfoImprimirReciboFacturacion tO_InfoImprimirReciboFacturacion = this.delegateFacturacion.bajarRecibosFacturacionPeriodoSuministroParaImpresionEspecial(anio, mes, numInscripcion);
             respuesta.setId(TO_Respuesta.EXITO);
             respuesta.setData(JSONSerializer.toJSON(tO_InfoImprimirReciboFacturacion).toString());
-            respuesta.setMensaje("INFORMACI”N DE RECIBO DE FACTURACI”N");
+            respuesta.setMensaje("INFORMACI√ìN DE RECIBO DE FACTURACI√ìN");
         } catch (ExceptionComercial ec) {
             respuesta.setId(TO_Respuesta.FRACASO);
             respuesta.setMensaje(ec.getMessage());
@@ -4039,7 +4039,7 @@ public class ControladorFacturacion {
             if (idProceso != null) {
                 respuesta.setId(TO_Respuesta.EXITO);
                 respuesta.setData(idProceso);
-                respuesta.setMensaje("SE ENVI” SOLICITUD CORRECTAMENTE");
+                respuesta.setMensaje("SE ENVI√ì SOLICITUD CORRECTAMENTE");
             } else {
                 respuesta.setId(TO_Respuesta.FRACASO);
                 respuesta.setData("");
@@ -4072,7 +4072,7 @@ public class ControladorFacturacion {
             if (resp!=null && resp.equals("DONE")) {
                 respuesta.setId(TO_Respuesta.EXITO);
                 respuesta.setData("");
-                respuesta.setMensaje("SE GUARD” CORRECTAMENTE LOS QRS DEL PROCESO " + idProceso);
+                respuesta.setMensaje("SE GUARD√ì CORRECTAMENTE LOS QRS DEL PROCESO " + idProceso);
             } else {
                 respuesta.setId(TO_Respuesta.FRACASO);
                 respuesta.setData("");
@@ -4094,7 +4094,7 @@ public class ControladorFacturacion {
         return JSONSerializer.toJSON(respuesta).toString();
     }
     
-    //Se usa para no perder sesion de usuario, se mejorar· mostrando una barra de avance
+    //Se usa para no perder sesion de usuario, se mejoraro mostrando una barra de avance
     @RequestMapping(value = "verificarProcesoQR.htm")
     public @ResponseBody
     String verificarProcesoQR(ModelMap modelo, HttpServletRequest request) {
@@ -4104,8 +4104,8 @@ public class ControladorFacturacion {
         try {
             respuesta.setId(TO_Respuesta.EXITO);
             respuesta.setData("");
-            respuesta.setMensaje("MANTENIENDO SESI”N ACTIVA ..." + Fecha.cambiarFormatoInmediato(Calendar.getInstance().getTime(), Fecha.DATE_DESCRIPTA_CON_HORA));
-            System.out.println("MANTENIENDO SESI”N ACTIVA ..." + Fecha.cambiarFormatoInmediato(Calendar.getInstance().getTime(), Fecha.DATE_DESCRIPTA_CON_HORA));
+            respuesta.setMensaje("MANTENIENDO SESI√ìN ACTIVA ..." + Fecha.cambiarFormatoInmediato(Calendar.getInstance().getTime(), Fecha.DATE_DESCRIPTA_CON_HORA));
+            System.out.println("MANTENIENDO SESI√ìN ACTIVA ..." + Fecha.cambiarFormatoInmediato(Calendar.getInstance().getTime(), Fecha.DATE_DESCRIPTA_CON_HORA));
         } catch (ExceptionComercial ec) {
             respuesta.setId(TO_Respuesta.FRACASO);
             respuesta.setMensaje(ec.getMessage());
@@ -4327,7 +4327,7 @@ public class ControladorFacturacion {
                     rpta.setMensaje("SIMULACION DE FACTURACI&Oacute;N EN PROCESO");
                 } else if(estadoDistrito.getPorcentajeAvanceProceso() == Parametro.PorcentajeAvanceProceso_ERROR.getInt()){
                     rpta.setId(TO_Respuesta.FRACASO);
-                    rpta.setMensaje("OCURRI” UN ERROR EN EL PROCESO DE SIMULACION DE FACTURACI&Oacute;N");
+                    rpta.setMensaje("OCURRI√ì UN ERROR EN EL PROCESO DE SIMULACION DE FACTURACI&Oacute;N");
                 }
             } else {
                 String cad = procesosComerciales.tarea_generarSimulacionFacturacion(anio, mes, id_provincia, id_distrito);
@@ -4413,12 +4413,12 @@ public class ControladorFacturacion {
             if (afiliado != null) {
                 respuesta.setData(JSONSerializer.toJSON(Utiles_Convert_Entidad_TO.convierteTbAfiliadoPagoProgramadoVisanetATO(afiliado)).toString());
                 respuesta.setId(TO_Respuesta.EXITO);
-                respuesta.setMensaje("SE REGISTRO PEDIDO DE AFILIACI”N CON EXITO");
-                System.out.println("SE REGISTRO PEDIDO DE AFILIACI”N CON EXITO " + afiliado.getIdCorrAfiliadoPagoProgramadoVisanet());
+                respuesta.setMensaje("SE REGISTRO PEDIDO DE AFILIACI√ìN CON EXITO");
+                System.out.println("SE REGISTRO PEDIDO DE AFILIACI√ìN CON EXITO " + afiliado.getIdCorrAfiliadoPagoProgramadoVisanet());
             } else {
                 respuesta.setId(TO_Respuesta.FRACASO);
-                respuesta.setMensaje("ERROR AL ASIGNAR PEDIDO DE AFILIACI”N");
-                System.out.println("ERROR AL ASIGNAR PEDIDO DE AFILIACI”N" + afiliado.getNumInscripcion());
+                respuesta.setMensaje("ERROR AL ASIGNAR PEDIDO DE AFILIACI√ìN");
+                System.out.println("ERROR AL ASIGNAR PEDIDO DE AFILIACI√ìN" + afiliado.getNumInscripcion());
             }
         } catch (ExceptionComercial ec) {
             respuesta.setId(TO_Respuesta.FRACASO);
@@ -4447,8 +4447,8 @@ public class ControladorFacturacion {
             if (afiliado != null) {
                 respuesta.setData(JSONSerializer.toJSON(Utiles_Convert_Entidad_TO.convierteTbAfiliadoPagoProgramadoVisanetATO(afiliado)).toString());
                 respuesta.setId(TO_Respuesta.EXITO);
-                respuesta.setMensaje("SE AFILI” CORRECTAMENTE");
-                System.out.println("SE AFILI” CORRECTAMENTE PEDIDO " + afiliado.getIdCorrAfiliadoPagoProgramadoVisanet());
+                respuesta.setMensaje("SE AFILI√ì CORRECTAMENTE");
+                System.out.println("SE AFILI√ì CORRECTAMENTE PEDIDO " + afiliado.getIdCorrAfiliadoPagoProgramadoVisanet());
             } else {
                 respuesta.setId(TO_Respuesta.FRACASO);
                 respuesta.setMensaje("ERROR AL AFILIAR");
@@ -4510,7 +4510,7 @@ public class ControladorFacturacion {
             List<Long> nis = new ArrayList<Long>(1);
             TbReciboFacturacion tbReciboFacturacion = delegateFacturacion.obtenerReciboFacturacionByNumInscripcionPeriodo(numSuministro, idPeriodoAnio, idPeriodoMes);
             if(tbReciboFacturacion == null){
-                throw new ExceptionComercial("RECIBO DE FACTURACI”N NO ENCONTRADO");
+                throw new ExceptionComercial("RECIBO DE FACTURACI√ìN NO ENCONTRADO");
             }
             nis.add(tbReciboFacturacion.getTbSuministro().getNumInscripcion());
             String bd = delegateFacturacion.bajarRecibosFacturacionPeriodoSuministrosParaImpresion(tbReciboFacturacion.getAnioFacturacion(), tbReciboFacturacion.getMesFacturacion(), nis);
@@ -4559,7 +4559,7 @@ public class ControladorFacturacion {
             String tokenParaAfiliacion = delegateFacturacion.registrarSolicitudAfiliacionReciboDigital(solicitanteReciboDigital);
             respuesta.setId(TO_Respuesta.EXITO);
             respuesta.setData(tokenParaAfiliacion);
-            respuesta.setMensaje("REGISTRO SATISFACTORIO. REVISE CORREO ELECTR”NICO PARA QUE CONFIRME SU AFILIACI”N" );
+            respuesta.setMensaje("REGISTRO SATISFACTORIO. REVISE CORREO ELECTR√ìNICO PARA QUE CONFIRME SU AFILIACI√ìN" );
         } catch (ExceptionComercial ec) {
             respuesta.setId(TO_Respuesta.FRACASO);
             respuesta.setMensaje(ec.toString());
@@ -4578,7 +4578,7 @@ public class ControladorFacturacion {
             String tokenParaAfiliacion = Util_Request.getString(request, "tokenParaAfiliacion");
             delegateFacturacion.afiliarClienteAReciboDigital(tokenParaAfiliacion);
             respuesta.setId(TO_Respuesta.EXITO);
-            respuesta.setMensaje("AFILIACI”N SATISFACTORIA" );
+            respuesta.setMensaje("AFILIACI√ìN SATISFACTORIA" );
         } catch (ExceptionComercial ec) {
             respuesta.setId(TO_Respuesta.FRACASO);
             respuesta.setMensaje(ec.toString());
@@ -4620,7 +4620,7 @@ public class ControladorFacturacion {
             String tokenParaDesafiliacion = Util_Request.getString(request, "tokenParaDesafiliacion");
             delegateFacturacion.desafiliarClienteAReciboDigital(tokenParaDesafiliacion);
             respuesta.setId(TO_Respuesta.EXITO);
-            respuesta.setMensaje("DESAFILIACI”N SATISFACTORIA" );
+            respuesta.setMensaje("DESAFILIACI√ìN SATISFACTORIA" );
         } catch (ExceptionComercial ec) {
             respuesta.setId(TO_Respuesta.FRACASO);
             respuesta.setMensaje(ec.toString());
@@ -4640,7 +4640,7 @@ public class ControladorFacturacion {
         try {
             String fechaDescriptiva = Fecha.cambiarFormatoInmediato(Calendar.getInstance().getTime(), Fecha.DATE_DESCRIPTA_CON_HORA);
             respuesta.setId(TO_Respuesta.EXITO);
-            respuesta.setMensaje("MANTENIENDO SESI”N ACTIVA..." + fechaDescriptiva);
+            respuesta.setMensaje("MANTENIENDO SESI√ìN ACTIVA..." + fechaDescriptiva);
             verlog.info("******fechaDescriptiva: "+fechaDescriptiva);
         } catch (ExceptionComercial ec) {
             respuesta.setId(TO_Respuesta.FRACASO);
@@ -4840,17 +4840,17 @@ public class ControladorFacturacion {
                     } else {
                         Boolean reciboEnQueja = tbReciboFacturacion.getFlagEnQueja();
                         if(reciboEnQueja != null && reciboEnQueja){
-                            throw new ExceptionComercial("NO PUEDE REFACTURAR. RECIBO EST¡ EN QUEJA");
+                            throw new ExceptionComercial("NO PUEDE REFACTURAR. RECIBO EST√Å EN QUEJA");
                         }
                         TbNota tbNota = tbReciboFacturacion.getTbNota();
                         if (tbNota != null) {
                             if(tbNota.getIdTipoNota()== Parametro.IdTipoNotaGeneradaT_CREDITO.getShort()){
-                                throw new ExceptionComercial("RECIBO YA TIENE NOTA DE CR…DITO GENERADA N ∞ " + tbNota.getNotaSerie() + "-" + tbNota.getNotaCodigo() + "-" + tbNota.getNotaVerificacion());
+                                throw new ExceptionComercial("RECIBO YA TIENE NOTA DE CR√âDITO GENERADA Nro " + tbNota.getNotaSerie() + "-" + tbNota.getNotaCodigo() + "-" + tbNota.getNotaVerificacion());
                             }
                             String mensajeVerificacion = "NOTA GENERADA POR PRORRATEO";
                             String mensajeBasicoNota = tbNota.getMensajeBasico();
                             if(mensajeBasicoNota.indexOf(mensajeVerificacion)== -1){
-                                throw new ExceptionComercial("RECIBO NO TIENE NOTA DE D…BITO GENERADA POR PRORRATEO DE CONSUMOS SEG⁄N ART. 13 DEL RCD N∞012-2020-SUNASS-CD.");
+                                throw new ExceptionComercial("RECIBO NO TIENE NOTA DE D√âBITO GENERADA POR PRORRATEO DE CONSUMOS SEG√öN ART. 13 DEL RCD Nro 012-2020-SUNASS-CD.");
                             }
                             int volumenAguaNota = tbNota.getVolAguaFacturado();
                             int volumenDesagueNota = tbReciboFacturacion.getVolumenDesague();
@@ -4862,7 +4862,7 @@ public class ControladorFacturacion {
                             }  
                             
                         } else{
-                            throw new ExceptionComercial("RECIBO NO TIENE NOTA GENERADA. DEBE USAR LA OPCI”N: GENERAR NOTA POR VOLUMEN O GENERAR NOTA POR IMPORTES.");
+                            throw new ExceptionComercial("RECIBO NO TIENE NOTA GENERADA. DEBE USAR LA OPCI√ìN: GENERAR NOTA POR VOLUMEN O GENERAR NOTA POR IMPORTES.");
                         }
                     }
                     List<fa_TableBeanBinding_Importes_PreFacturacion> lista = delegateFacturacion.buscarImportesPreFacturacion(anio, mes, num_inscripcion);
@@ -4893,12 +4893,12 @@ public class ControladorFacturacion {
                                 ob.put("lectura_ant", obj1.getLectura_ant());
                                 rpta.setMensaje("IMPORTES ENCONTRADOS PARA EL SUMINISTRO.");
                             } else {
-                                ob.put("fecha_lectura", obj1.getFecha_lectura() != null ? new Fecha(obj1.getFecha_lectura()).getFecha() : "SUMINISTRO SIN MEDICI”N.");
-                                ob.put("fecha_lectura_ant", obj1.getFecha_lectura_ant() != null ? new Fecha(obj1.getFecha_lectura_ant()).getFecha() : "SUMINISTRO SIN MEDICI”N.");
-                                ob.put("tipo_impedimento", "SUMINISTRO SIN MEDICI”N.");
-                                ob.put("tipo_lectura", "SUMINISTRO SIN MEDICI”N.");
-                                ob.put("lectura", "SUMINISTRO SIN MEDICI”N.");
-                                ob.put("lectura_ant", "SUMINISTRO SIN MEDICI”N.");
+                                ob.put("fecha_lectura", obj1.getFecha_lectura() != null ? new Fecha(obj1.getFecha_lectura()).getFecha() : "SUMINISTRO SIN MEDICI√ìN.");
+                                ob.put("fecha_lectura_ant", obj1.getFecha_lectura_ant() != null ? new Fecha(obj1.getFecha_lectura_ant()).getFecha() : "SUMINISTRO SIN MEDICI√ìN.");
+                                ob.put("tipo_impedimento", "SUMINISTRO SIN MEDICI√ìN.");
+                                ob.put("tipo_lectura", "SUMINISTRO SIN MEDICI√ìN.");
+                                ob.put("lectura", "SUMINISTRO SIN MEDICI√ìN.");
+                                ob.put("lectura_ant", "SUMINISTRO SIN MEDICI√ìN.");
                                 rpta.setMensaje("IMPORTES ENCONTRADOS , EL SUMINISTRO NO CUENTA CON MEDICION.");
                             }
 
@@ -4917,7 +4917,7 @@ public class ControladorFacturacion {
                             ob.put("data", JSONSerializer.toJSON(array.toString()).toString());
                             ob.put("requiereNota", requiereNota);
                             if (!requiereNota) {
-                                throw new ExceptionComercial("ESTA OPCI”N NO ES DE PREFACTURACI”N.");
+                                throw new ExceptionComercial("ESTA OPCI√ìN NO ES DE PREFACTURACI√ìN.");
                             }
                             rpta.setId(TO_Respuesta.EXITO);
                             rpta.setData(JSONSerializer.toJSON(ob.toString()).toString());
@@ -4939,7 +4939,7 @@ public class ControladorFacturacion {
                         rpta.setId(TO_Respuesta.FRACASO);
                     }
                 }else {
-                    rpta.setMensaje("RECIBO DE FACTURACI”N NO ENCONTRADO");
+                    rpta.setMensaje("RECIBO DE FACTURACI√ìN NO ENCONTRADO");
                     rpta.setId(TO_Respuesta.FRACASO);
                 }
                 
@@ -4991,14 +4991,14 @@ public class ControladorFacturacion {
             }
             
             if (anio_refacturar == null) {
-                throw new ExceptionComercial("A—O NO PUEDE SER VACÕO");
+                throw new ExceptionComercial("A√ëO NO PUEDE SER VAC√çO");
             }
             if (mes_refacturar == null) {
-                throw new ExceptionComercial("MES NO PUEDE SER VACÕO");
+                throw new ExceptionComercial("MES NO PUEDE SER VAC√çO");
             }
             if (generarNota != null && generarNota) {
                 idCorrNotaGenerado = delegateFacturacion.generarNotaCreditoPorNotaDebitoProrrateo(num_inscripcion, anio_refacturar, mes_refacturar, consumo_agua, consumo_desague, consumo_area, servicioUsuario.getDniUsuario(), numSolicitud);
-                rpta.setMensaje("SE HA GENERADO NOTA N∞ " + idCorrNotaGenerado);
+                rpta.setMensaje("SE HA GENERADO NOTA Nro " + idCorrNotaGenerado);
                 rpta.setData(idCorrNotaGenerado);
             }
             
@@ -5025,7 +5025,7 @@ public class ControladorFacturacion {
             JSONObject objeto = new JSONObject();
             if (tbSolicitudServicio == null) {
                 respuesta.setId(TO_Respuesta.FRACASO);
-                respuesta.setMensaje("NO SE ENCONTR” SOLICITUD N∞ " + numSolicitud);
+                respuesta.setMensaje("NO SE ENCONTR√ì SOLICITUD Nro " + numSolicitud);
                 respuesta.setData("");
             } else if (lista == null) {
                 respuesta.setId(TO_Respuesta.FRACASO);//aqui
@@ -5034,7 +5034,7 @@ public class ControladorFacturacion {
             } else if (lista.get(0).getTbServicio().getNumServicio() == Parametro.SERVICIO_DevolucionDePagoCheque.getInt()) {
                 //Boolean esSolicitudDevolucion = lista.get(0).getTbServicio().getNumServicio() == Parametro.SERVICIO_DevolucionDePagoCheque.getInt() || lista.get(0).getTbServicio().getNumServicio() == Parametro.SERVICIO_DevolucionDePagoCompensacion.getInt();
                 respuesta.setId(TO_Respuesta.EXITO);
-                respuesta.setMensaje("SE ENCONTR” SOLICITUD DE DEVOLUCION");
+                respuesta.setMensaje("SE ENCONTR√ì SOLICITUD DE DEVOLUCION");
                 objeto.put("numInscripcion", tbSolicitudServicio.getTbSuministro() == null ? null : tbSolicitudServicio.getTbSuministro().getNumInscripcion());
                 objeto.put("servicioSolicitado", lista.get(0).getTbServicio().getDescripcion());
                 objeto.put("flagSolicitudDevolucionPago", (lista.get(0).getTbServicio().getNumServicio() == Parametro.SERVICIO_DevolucionDePagoCheque.getInt()));
@@ -5042,7 +5042,7 @@ public class ControladorFacturacion {
                 respuesta.setData(JSONSerializer.toJSON(objeto).toString());
             } else {
                 respuesta.setId(TO_Respuesta.FRACASO);
-                respuesta.setMensaje("SOLICITUD N∞ " + numSolicitud + " NO ES DE DEVOLUCION");
+                respuesta.setMensaje("SOLICITUD Nro " + numSolicitud + " NO ES DE DEVOLUCION");
                 respuesta.setData("");
             }
         } catch (ExceptionComercial ec) {
@@ -5077,7 +5077,7 @@ public class ControladorFacturacion {
             verlog.warn("verificarNotaCobranzaParaDevolucion.htm --------- " + ec.getMessage(), ec);
         } catch (Exception ex) {
             respuesta.setId(TO_Respuesta.ERROR_EXCEPCION);
-            respuesta.setMensaje("EXCEPCI”N:" + ex.toString());
+            respuesta.setMensaje("EXCEPCI√ìN:" + ex.toString());
             verlog.warn(ex.toString(), ex);
         }
         return JSONSerializer.toJSON(respuesta).toString();
@@ -5113,7 +5113,7 @@ public class ControladorFacturacion {
             String dniUsuarioRegistro = Util_Request.getString(request, "dniUsuarioRegistro");
             this.delegateFacturacion.registrarEntregaReciboDeFacturacion(numeroRecibo, longitud, latitud, dniUsuarioRegistro);
             rpta.setId(TO_Respuesta.EXITO);
-            rpta.setMensaje("SE REGISTR” SATISFACTORIAMENTE LA ENTREGA DE RECIBO DE FACTURACI”N");
+            rpta.setMensaje("SE REGISTR√ì SATISFACTORIAMENTE LA ENTREGA DE RECIBO DE FACTURACI√ìN");
         } catch (ExceptionComercial e) {
             rpta.setId(TO_Respuesta.FRACASO);
             rpta.setMensaje(e.toString());
@@ -5346,7 +5346,7 @@ public class ControladorFacturacion {
             String motivoDesafiliacion = Util_Request.getString(request, "motivoDesafiliacion");
             delegateFacturacion.desafiliarClienteAReciboDigital(idSuministroReciboDigital, tokenParaDesafiliacion, motivoDesafiliacion);
             respuesta.setId(TO_Respuesta.EXITO);
-            respuesta.setMensaje("SE DESAFILI” SUMINISTRO AL RECIBO DIGITAL SATISFACTORIAMENTE" );
+            respuesta.setMensaje("SE DESAFILI√ì SUMINISTRO AL RECIBO DIGITAL SATISFACTORIAMENTE" );
         } catch (ExceptionComercial ec) {
             respuesta.setId(TO_Respuesta.FRACASO);
             respuesta.setMensaje(ec.toString());
@@ -5420,7 +5420,7 @@ public class ControladorFacturacion {
             datosSuministroReciboDigital.setEsPersonaJuridica(esPersonaJuridica);
             this.delegateFacturacion.registrarAfiliacionSuministroReciboDigital(datosSuministroReciboDigital);
             respuesta.setId(TO_Respuesta.EXITO);
-            respuesta.setMensaje("SE AFILI” SUMINISTRO AL RECIBO DIGITAL SATISFACTORIAMENTE" );
+            respuesta.setMensaje("SE AFILI√ì SUMINISTRO AL RECIBO DIGITAL SATISFACTORIAMENTE" );
         } catch (ExceptionComercial ec) {
             respuesta.setId(TO_Respuesta.FRACASO);
             respuesta.setMensaje(ec.toString());

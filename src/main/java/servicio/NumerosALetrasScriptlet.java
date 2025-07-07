@@ -330,7 +330,7 @@ private int flag;
 		return num_letradmm;
 	}
 
-     //este sera el metodo que llamaré desde el reporte
+     //este sera el metodo que llamara desde el reporte
 	public String convertirLetras(int numero)throws JRScriptletException{
 		num_letras = decmillon(numero);
 		return num_letras.toUpperCase();

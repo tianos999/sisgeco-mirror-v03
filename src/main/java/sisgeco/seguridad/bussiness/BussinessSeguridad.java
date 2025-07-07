@@ -1043,7 +1043,7 @@ public class BussinessSeguridad implements BussinessSeguridadLocal {
             if (tbUsuario != null) {
                 if (tbUsuario.getContrasena().trim().equals(Funciones.convierteToMD5(password).trim())) {
                     if (tbUsuario.getFlagSesionIniciada()) {
-                        throw new Exception("USUARIO YA HA INICIADO SESIÓN");
+                        throw new Exception("USUARIO YA HA INICIADO SESIÃ“N");
                     } else if (tbUsuario.getFlagHabilitado()) {
                         tO_UserSistema = convierteTbUsuarioA_TO(tbUsuario);
                         if(tO_UserSistema != null){
@@ -1065,7 +1065,7 @@ public class BussinessSeguridad implements BussinessSeguridadLocal {
                         throw new Exception("USUARIO DESHABILITADO");
                     }
                 } else {
-                    throw new Exception("USUARIO O CONTRASEÑA INCORRECTA");
+                    throw new Exception("USUARIO O CONTRASEÃ‘A INCORRECTA");
                 }
             }else{
                 throw new Exception("USUARIO NO ENCONTRADO");

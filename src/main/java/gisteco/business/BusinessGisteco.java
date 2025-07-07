@@ -63,7 +63,7 @@ public class BusinessGisteco implements BusinessGistecoLocal {
             session.save(pop);
             session.flush();
             tx.commit();
-            mensaje = "SE REGISTRO CORRECTAMENTE LA PURGA N° " + pop.getIdCorrPerOpePurga();
+            mensaje = "SE REGISTRO CORRECTAMENTE LA PURGA Nro " + pop.getIdCorrPerOpePurga();
         } catch (Exception e) {
             if (tx != null) {
                 tx.rollback();
@@ -105,7 +105,7 @@ public class BusinessGisteco implements BusinessGistecoLocal {
             session.flush();
             tx.commit();
             String cadena=pdodcnm.getIdTipoVehiculo().equals(Parametro.idTipoVehiculo_CISTERNA.getInt())?Parametro.idTipoVehiculo_CISTERNA.getDescripcion():Parametro.idTipoVehiculo_HIDROJET.getDescripcion();
-            mensaje = "SE REGISTRO CORRECTAMENTE EL DESPACHO DE "+cadena+" NO MONETARIA N° " + tbpo.getIdCorrPerOpeDespCistNoMon();
+            mensaje = "SE REGISTRO CORRECTAMENTE EL DESPACHO DE "+cadena+" NO MONETARIA Nro " + tbpo.getIdCorrPerOpeDespCistNoMon();
         } catch (Exception e) {
             if (tx != null) {
                 tx.rollback();

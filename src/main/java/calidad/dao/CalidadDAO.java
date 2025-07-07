@@ -981,7 +981,7 @@ public class CalidadDAO {
                 }
                 break;
               default:
-                System.out.println("Días incorrectos");
+                System.out.println("DÃ­as incorrectos");
                 break;
             }
           }
