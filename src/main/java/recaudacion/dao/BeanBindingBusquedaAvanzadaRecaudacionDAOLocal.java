@@ -7,7 +7,6 @@ package recaudacion.dao;
 import java.util.List;
 
 import org.hibernate.Session;
-import org.springframework.stereotype.Repository;
 
 import pojo.rec_TableBeanBinding_Nota_Pago_Busqueda_Avanzada;
 import pojo.rec_TableBeanBinding_Recibo_Colateral_Busqueda_Avanzada;
@@ -17,7 +16,6 @@ import pojo.rec_TableBeanBinding_Recibo_Facturacion_Busqueda_Avanzada;
  *
  * @author test
  */
-@Repository
 public interface BeanBindingBusquedaAvanzadaRecaudacionDAOLocal {
 
 	public List<rec_TableBeanBinding_Recibo_Facturacion_Busqueda_Avanzada> buscarReciboFacturacion_x_numInscripcion(

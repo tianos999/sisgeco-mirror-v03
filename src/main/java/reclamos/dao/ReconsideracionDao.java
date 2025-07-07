@@ -72,13 +72,13 @@ public class ReconsideracionDao implements ReconsideracionDaoLocal {
 		tbSeguimientoRecursoRecosideracion
 				.setFechaSeguimiento(tbRecursoReconsideracion.getFechaRecursoReconsideracion());
 		tbSeguimientoRecursoRecosideracion.setIdUsuario(tbRecursoReconsideracion.getDniUsuario());
-		s.save(tbSeguimientoRecursoRecosideracion);
+		s.persist(tbSeguimientoRecursoRecosideracion);
 		s.flush();
 
 		tbRecursoReconsideracion.setNumSeguimientoUlt(
 				tbSeguimientoRecursoRecosideracion.getIdCorrSeguimientoRecursoReconsideracion().intValue());
 		tbRecursoReconsideracion.setFechaSeguimientoUlt(tbSeguimientoRecursoRecosideracion.getFechaSeguimiento());
-		s.update(tbSeguimientoRecursoRecosideracion);
+		s.merge(tbSeguimientoRecursoRecosideracion);
 		s.flush();
 	}
 
@@ -95,51 +95,51 @@ public class ReconsideracionDao implements ReconsideracionDaoLocal {
 			TbReclamoMedidorPc tbReclamoMedidorPc) throws Exception {
 		Transaction transaction = s.beginTransaction();
 		try {
-			s.save(tbRecursoReconsideracion);
+			s.persist(tbRecursoReconsideracion);
 			TbReclamo tbReclamo = tbRecursoReconsideracion.getTbReclamo();
 			tbReclamo.setIdEstadoReclamoT(Parametro.IdEstadoReclamo_RECONSIDERACION.getVal());
-			s.save(tbReclamo);
+			s.persist(tbReclamo);
 			tbRecursoReconsideracionSolicitante
 					.setIdCorrRecursoReconsideracion(tbRecursoReconsideracion.getIdCorrRecursoReconsideracion());
 			tbRecursoReconsideracionSolicitante.setTbRecursoReconsideracion(tbRecursoReconsideracion);
-			s.save(tbRecursoReconsideracionSolicitante);
+			s.persist(tbRecursoReconsideracionSolicitante);
 			for (TbRecursoReconsideracionPruebas tbRecursoReconsideracionPruebas : listaTbRecursoReconsideracionPruebas) {
 				tbRecursoReconsideracionPruebas.setTbRecursoReconsideracion(tbRecursoReconsideracion);
-				s.save(tbRecursoReconsideracionPruebas);
+				s.persist(tbRecursoReconsideracionPruebas);
 			}
 			for (TbRecursoReconsideracionDetalleRecibos tbRecursoReconsideracionDetalleRecibos : listaReconsideracionDetalleReciboses) {
 				tbRecursoReconsideracionDetalleRecibos.setTbRecursoReconsideracion(tbRecursoReconsideracion);
-				s.save(tbRecursoReconsideracionDetalleRecibos);
+				s.persist(tbRecursoReconsideracionDetalleRecibos);
 			}
 			for (TbRecursoReconsideracionMesesReclamados tbRecursoReconsideracionMesesReclamados : listaReconsideracionMesesReclamadoses) {
 				tbRecursoReconsideracionMesesReclamados.setTbRecursoReconsideracion(tbRecursoReconsideracion);
-				s.save(tbRecursoReconsideracionMesesReclamados);
+				s.persist(tbRecursoReconsideracionMesesReclamados);
 			}
 			if (tbReclamoMedidorPc != null) {
 				tbReclamoMedidorPc.setTbRecursoReconsideracion(tbRecursoReconsideracion);
-				s.save(tbReclamoMedidorPc);
+				s.persist(tbReclamoMedidorPc);
 			}
 			Boolean flagUsuarioSolicitaInspeccion = tbRecursoReconsideracion.getFlagUsuarioSolicitaInspeccion();
 			verlog.debug("flagUsuarioSolicitaInspeccion: " + flagUsuarioSolicitaInspeccion);
 			if (flagUsuarioSolicitaInspeccion != null && Boolean.TRUE.equals(flagUsuarioSolicitaInspeccion)) {
-				s.save(tbReclamoInspeccionPersona);
+				s.persist(tbReclamoInspeccionPersona);
 				tbReclamoInspeccionExterna.setTbRecursoReconsideracion(tbRecursoReconsideracion);
 				tbReclamoInspeccionInterna.setTbRecursoReconsideracion(tbRecursoReconsideracion);
 				tbReclamoInspeccionInterna.setIdCorrTbReclamoInspeccionPersona(
 						BigInteger.valueOf(tbReclamoInspeccionPersona.getIdCorrTbReclamoInspeccionPersona()));
 				tbReclamoInspeccionExterna.setIdCorrTbReclamoInspeccionPersona(
 						BigInteger.valueOf(tbReclamoInspeccionPersona.getIdCorrTbReclamoInspeccionPersona()));
-				s.save(tbReclamoInspeccionExterna);
-				s.save(tbReclamoInspeccionInterna);
+				s.persist(tbReclamoInspeccionExterna);
+				s.persist(tbReclamoInspeccionInterna);
 				tbReclamoInspeccionPersona.setTbReclamoInspeccionExterna(tbReclamoInspeccionExterna);
 				tbReclamoInspeccionPersona.setTbReclamoInspeccionInterna(tbReclamoInspeccionInterna);
-				s.update(tbReclamoInspeccionPersona);
+				s.merge(tbReclamoInspeccionPersona);
 			}
 			if (tbRecursoReconsideracion.getFlagEsExtemporaneo()) {// Si es null -> esExtemporanea
 				tbReclamosResolucionesExtemporaneas.setIdCorrTbReclamosResolucionesExtemporaneas(
 						tbRecursoReconsideracion.getIdCorrRecursoReconsideracion());
 				tbReclamosResolucionesExtemporaneas.setTbRecursoReconsideracion(tbRecursoReconsideracion);
-				s.save(tbReclamosResolucionesExtemporaneas);
+				s.persist(tbReclamosResolucionesExtemporaneas);
 			}
 			s.flush();
 			derivarReconsideracionDespuesDeRegistrar(s, tbRecursoReconsideracion);
@@ -169,7 +169,7 @@ public class ReconsideracionDao implements ReconsideracionDaoLocal {
 			String descDistrito = servicioUsuario.getDescripcionDistrito(tbRecursoReconsideracion.getIdProvincia(),
 					tbRecursoReconsideracion.getIdDistrito());
 			String desNumInscripcion = tbRecursoReconsideracion.getNumInscripcion() == null ? ""
-					: " DEL SUMINISTRO Nro " + tbRecursoReconsideracion.getNumInscripcion();
+					: " DEL SUMINISTRO N° " + tbRecursoReconsideracion.getNumInscripcion();
 			TbReclamo tbReclamo = tbRecursoReconsideracion.getTbReclamo();
 			String desTipologia = tbReclamo.getTbTipoReclamoProblema().getDescripcion();
 
@@ -216,18 +216,18 @@ public class ReconsideracionDao implements ReconsideracionDaoLocal {
 			parametrosReporteRecursoReconsideracion.put("SUBREPORT_DIR", helper.Utiles_Recursos.getSUBREPORT_DIR());
 //            jpFormatoReclamo = reporteDAOLocal.generarReporte(s, esReclamoVMA ? "Rep_MAC_FormatoReclamoReferidoVMA_Nuevo.jasper" : "Rep_MAC_Reclamo_Presentacion.jasper", parametrosReporteReclamo);
 //            archivoFormatoReclamo = JasperExportManager.exportReportToPdf(jpFormatoReclamo);
-//            String nombreArchivoFormatoReclamo = "RECLAMO Nro " + tbReclamo.getIdCorrReclamo() + ".pdf";
+//            String nombreArchivoFormatoReclamo = "RECLAMO N° " + tbReclamo.getIdCorrReclamo() + ".pdf";
 //            documentosAdjuntos.put(nombreArchivoFormatoReclamo, archivoFormatoReclamo); 
 
 //            byte[] archivoDocumentoIdentidad = huaweiClienteServicio.downloadFileTos3bucket(urlImagenDocumentoIdentidad);
 //            documentosAdjuntosParaMacPorRecursoReconsideracionOV.put(nombreArchivoFormatoReclamo, archivoFormatoReclamo);
 //            documentosAdjuntosParaMacPorRecursoReconsideracionOV.put(nombreArchivoDocumentoIdentidad, archivoDocumentoIdentidad);
 //            System.out.println("=== SE ENVIARA CORREO A SOLICITANTE");
-//            if (!mensajero.sendEmailDesdeNuevoCorreo(emailZonal, passwordZonal, tbRecursoReconsideracionSolicitante.getEmail().trim(), tituloEmailASolicitante, mensaje, null, null, null, documentosAdjuntos)) throw new ExceptionComercial("OCURRIÃ“ UN ERROR AL ENVIAR CORREO POR REGISTRO DE RECLAMO");
+//            if (!mensajero.sendEmailDesdeNuevoCorreo(emailZonal, passwordZonal, tbRecursoReconsideracionSolicitante.getEmail().trim(), tituloEmailASolicitante, mensaje, null, null, null, documentosAdjuntos)) throw new ExceptionComercial("OCURRIÓ UN ERROR AL ENVIAR CORREO POR REGISTRO DE RECLAMO");
 //            System.out.println("=== SE ENVIARA CORREO A SISGECO");
-//            if (!mensajero.sendEmailDesdeNuevoCorreo(emailZonal, passwordZonal, Constantes.CORREO_SISGECO, tituloEmailASolicitante, mensaje, null, null, null, documentosAdjuntos)) throw new ExceptionComercial("OCURRIÃ“ UN ERROR AL ENVIAR CORREO POR REGISTRO DE RECLAMO");                        
+//            if (!mensajero.sendEmailDesdeNuevoCorreo(emailZonal, passwordZonal, Constantes.CORREO_SISGECO, tituloEmailASolicitante, mensaje, null, null, null, documentosAdjuntos)) throw new ExceptionComercial("OCURRIÓ UN ERROR AL ENVIAR CORREO POR REGISTRO DE RECLAMO");                        
 //            System.out.println("=== SE ENVIARA CORREO A ZONAL");
-//            if (!mensajero.sendEmail(emailZonal, tituloEmailAMacReclamoOV, mensaje, null, null, null, documentosAdjuntosParaMacPorReclamoOV)) throw new ExceptionComercial("OCURRIÃ“ UN ERROR AL ENVIAR CORREO POR REGISTRO DE RECLAMO");            
+//            if (!mensajero.sendEmail(emailZonal, tituloEmailAMacReclamoOV, mensaje, null, null, null, documentosAdjuntosParaMacPorReclamoOV)) throw new ExceptionComercial("OCURRIÓ UN ERROR AL ENVIAR CORREO POR REGISTRO DE RECLAMO");            
 		}
 		System.out.println("=== CORREOS ENVIADO ===");
 	}
@@ -237,14 +237,14 @@ public class ReconsideracionDao implements ReconsideracionDaoLocal {
 		// REGISTRANDO COMPORTAMIENTO COMERCIAL
 		if (tbRecursoReconsideracion.getNumInscripcion() != null) {
 			TbComportamientoComercial comportamientoComercial = new TbComportamientoComercial();
-			comportamientoComercial.setDescripcion("REGISTRO DE RECURSO DE RECONSIDERACIÃ“N DE RECLAMO Nro "
+			comportamientoComercial.setDescripcion("REGISTRO DE RECURSO DE RECONSIDERACIÓN DE RECLAMO N° "
 					+ tbRecursoReconsideracion.getTbReclamo().getIdCorrReclamo() + " POR USUARIO "
 					+ servicioUsuario.getDniUsuario() + " - " + servicioUsuario.getUsuarioLogueado());
 			comportamientoComercial.setFechaProceso(tbRecursoReconsideracion.getFechaRecursoReconsideracion());
 			comportamientoComercial.setIdTipoAnexo(Parametro.IdAnexo_RECURSO_RECONSIDERACION.getVal());
 			comportamientoComercial.setNumAnexo("" + tbRecursoReconsideracion.getIdCorrRecursoReconsideracion());
 			comportamientoComercial.setTbSuministro(tbRecursoReconsideracion.getTbReclamo().getTbSuministro());
-			s.save(comportamientoComercial);
+			s.persist(comportamientoComercial);
 		}
 	}
 
@@ -254,13 +254,13 @@ public class ReconsideracionDao implements ReconsideracionDaoLocal {
 		Transaction tx = s.beginTransaction();
 		tx.begin();
 		try {
-			s.save(tbSeguimientoRecursoRecosideracion);
+			s.persist(tbSeguimientoRecursoRecosideracion);
 			TbRecursoReconsideracion tbRecursoReconsideracion = tbSeguimientoRecursoRecosideracion
 					.getTbRecursoReconsideracion();
 			tbRecursoReconsideracion.setNumSeguimientoUlt(
 					tbSeguimientoRecursoRecosideracion.getIdCorrSeguimientoRecursoReconsideracion().intValue());
 			tbRecursoReconsideracion.setFechaSeguimientoUlt(tbSeguimientoRecursoRecosideracion.getFechaSeguimiento());
-			s.update(tbRecursoReconsideracion);
+			s.merge(tbRecursoReconsideracion);
 			s.flush();
 			tx.commit();
 		} catch (HibernateException e) {
