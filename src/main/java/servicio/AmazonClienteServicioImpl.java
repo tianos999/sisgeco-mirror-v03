@@ -12,9 +12,11 @@ import com.amazonaws.services.s3.model.GetObjectRequest;
 import com.amazonaws.services.s3.model.PutObjectRequest;
 import com.amazonaws.services.s3.model.S3Object;
 import com.amazonaws.util.IOUtils;
+
 import java.io.File;
 import java.io.IOException;
 import java.io.InputStream;
+
 import jakarta.annotation.PostConstruct;
 import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
@@ -25,12 +27,13 @@ public class AmazonClienteServicioImpl implements AmazonClienteServicio {
 
     private AmazonS3 s3Client;
 
-//    @Value("${amazon.endpoint-url}") //Anotacion no valida para spring 3.0.5
-    private String endpointUrl;    
-//    @Value("${amazon.access-key}")
+    //    @Value("${amazon.endpoint-url}") //Anotacion no valida para spring 3.0.5
+    private String endpointUrl;
+    //    @Value("${amazon.access-key}")
     private String accessKey;
-//    @Value("${amazon.secret-key}")
-    private String secretKey;  
+    //    @Value("${amazon.secret-key}")
+    private String secretKey;
+
     private String bucketNameOtass;
     private String bucketNameOtassIntervencionesIntervencion3;
     private String bucketNameOtassIntervencionesIntervencion3ArchivosExportados;
@@ -47,11 +50,13 @@ public class AmazonClienteServicioImpl implements AmazonClienteServicio {
     @PostConstruct
     private void initAmazon() {
         System.out.println("======= AMAZON AWS =======");
-        System.out.println("endpointUrl_: " + this.endpointUrl); System.out.println("Access Key_: " + this.accessKey); System.out.println("Secret Key_: " + this.secretKey);
+        System.out.println("endpointUrl_: " + this.endpointUrl);
+        System.out.println("Access Key_: " + this.accessKey);
+        System.out.println("Secret Key_: " + this.secretKey);
         AWSCredentials credentials = new BasicAWSCredentials(this.accessKey, this.secretKey);
         this.s3Client = new AmazonS3Client(credentials);
     }
-    
+
     public AmazonS3 getS3Client() {
         return s3Client;
     }
@@ -107,7 +112,7 @@ public class AmazonClienteServicioImpl implements AmazonClienteServicio {
     public void setBucketNameOtassIntervencionesIntervencion3ArchivosExportados(String bucketNameOtassIntervencionesIntervencion3ArchivosExportados) {
         this.bucketNameOtassIntervencionesIntervencion3ArchivosExportados = bucketNameOtassIntervencionesIntervencion3ArchivosExportados;
     }
-    
+
     public String getBucketNameOtassIntervencionesIntervencion4() {
         return bucketNameOtassIntervencionesIntervencion4;
     }
@@ -123,7 +128,7 @@ public class AmazonClienteServicioImpl implements AmazonClienteServicio {
     public void setBucketNameOtassIntervencionesIntervencion5(String bucketNameOtassIntervencionesIntervencion5) {
         this.bucketNameOtassIntervencionesIntervencion5 = bucketNameOtassIntervencionesIntervencion5;
     }
-    
+
     public String getBucketNameOtassIntervencionesDocumentoSustento() {
         return bucketNameOtassIntervencionesDocumentoSustento;
     }
@@ -131,7 +136,7 @@ public class AmazonClienteServicioImpl implements AmazonClienteServicio {
     public void setBucketNameOtassIntervencionesDocumentoSustento(String bucketNameOtassIntervencionesDocumentoSustento) {
         this.bucketNameOtassIntervencionesDocumentoSustento = bucketNameOtassIntervencionesDocumentoSustento;
     }
-    
+
     public String getBucketNameSunassNotificacion() {
         return bucketNameSunassNotificacion;
     }
@@ -147,7 +152,7 @@ public class AmazonClienteServicioImpl implements AmazonClienteServicio {
     public void setBucketNameAppInventario(String bucketNameAppInventario) {
         this.bucketNameAppInventario = bucketNameAppInventario;
     }
-    
+
     public String getRutaCarpetaArchivosAdjuntos() {
         return rutaCarpetaArchivosAdjuntos;
     }
@@ -179,69 +184,70 @@ public class AmazonClienteServicioImpl implements AmazonClienteServicio {
     public void setBucketNameSisgecoProcesoReclamoNotificacionRespuestaSunassDocumentos(String bucketNameSisgecoProcesoReclamoNotificacionRespuestaSunassDocumentos) {
         this.bucketNameSisgecoProcesoReclamoNotificacionRespuestaSunassDocumentos = bucketNameSisgecoProcesoReclamoNotificacionRespuestaSunassDocumentos;
     }
-    
+
     // XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXxx
-    
-    
+
+
     @Override
     public String uploadFileTos3bucketOtass(MultipartFile multipartFile) throws IOException {
         return uploadFileTos3bucket(multipartFile, bucketNameOtass);
     }
-    
+
     @Override
     public String uploadFileTos3bucketOtassIntervencionesIntervencion3(MultipartFile multipartFile) throws IOException {
         return uploadFileTos3bucket(multipartFile, bucketNameOtassIntervencionesIntervencion3);
     }
-    
+
     @Override
     public String uploadFileTos3bucketOtassIntervencionesIntervencion3(MultipartFile multipartFile, String nombreArchivo) throws IOException {
         return uploadFileTos3bucket(multipartFile, bucketNameOtassIntervencionesIntervencion3, nombreArchivo);
     }
-    
+
     @Override
     public String uploadFileTos3bucketOtassIntervencionesIntervencion3ArchivosExportados(MultipartFile multipartFile, String nombreArchivo) throws IOException {
         return uploadFileTos3bucket(multipartFile, bucketNameOtassIntervencionesIntervencion3ArchivosExportados, nombreArchivo);
     }
-    
+
     @Override
     public String uploadFileTos3bucketOtassIntervencionesIntervencion4(MultipartFile multipartFile) throws IOException {
         return uploadFileTos3bucket(multipartFile, bucketNameOtassIntervencionesIntervencion4);
     }
+
     @Override
     public String uploadFileTos3bucketOtassIntervencionesIntervencion5(MultipartFile multipartFile) throws IOException {
         return uploadFileTos3bucket(multipartFile, bucketNameOtassIntervencionesIntervencion5);
     }
-    
+
     @Override
     public String uploadFileTos3bucketOtassIntervencionesDocumentoSustento(MultipartFile multipartFile) throws IOException {
         return uploadFileTos3bucket(multipartFile, bucketNameOtassIntervencionesDocumentoSustento);
     }
-    
+
     @Override
     public String uploadFileTos3bucketOtassIntervencionesDocumentoSustento(MultipartFile multipartFile, String nombreArchivo) throws IOException {
         return uploadFileTos3bucket(multipartFile, bucketNameOtassIntervencionesDocumentoSustento, nombreArchivo);
     }
-    
+
     @Override
     public String uploadFileTos3bucketSunassNotificacion(MultipartFile multipartFile) throws IOException {
         return uploadFileTos3bucket(multipartFile, bucketNameSunassNotificacion);
     }
-    
+
     @Override
     public String uploadFileTos3bucketAppInventario(MultipartFile multipartFile) throws IOException {
         return uploadFileTos3bucket(multipartFile, bucketNameAppInventario);
     }
-    
+
     @Override
     public String uploadFileTos3bucketVMA(MultipartFile multipartFile) throws IOException {
         return uploadFileTos3bucket(multipartFile, this.bucketNameVMA);
     }
-    
+
     @Override
     public String uploadFileTos3bucketEcoeficiencia(MultipartFile multipartFile) throws IOException {
         return uploadFileTos3bucket(multipartFile, this.bucketNameEcoeficiencia);
     }
-    
+
     @Override
     public String uploadFileTos3bucket(MultipartFile multipartFile, String bucketName) throws IOException {
         File file = SisgecoUtil.convertMultiPartToFile(multipartFile, rutaCarpetaArchivosAdjuntos);
@@ -251,7 +257,7 @@ public class AmazonClienteServicioImpl implements AmazonClienteServicio {
         file.delete();
         return fileUrl;
     }
-    
+
     @Override
     public String uploadFileTos3bucket(MultipartFile multipartFile, String bucketName, String nombreArchivo) throws IOException {
         File file = SisgecoUtil.convertMultiPartToFile(multipartFile, rutaCarpetaArchivosAdjuntos);
@@ -263,20 +269,21 @@ public class AmazonClienteServicioImpl implements AmazonClienteServicio {
     }
 
     @Override
-    public void deleteFileFromS3Bucket(String fileUrl) {;
+    public void deleteFileFromS3Bucket(String fileUrl) {
+        ;
         AmazonS3URI as3uri = new AmazonS3URI(fileUrl);
         s3Client.deleteObject(new DeleteObjectRequest(as3uri.getBucket(), as3uri.getKey()));
     }
-    
+
     @Override
-    public byte[] downloadFileTos3bucket(String fileUrl) throws IOException{
-        AmazonS3URI as3uri = new AmazonS3URI(fileUrl); 
+    public byte[] downloadFileTos3bucket(String fileUrl) throws IOException {
+        AmazonS3URI as3uri = new AmazonS3URI(fileUrl);
         S3Object s3Object = s3Client.getObject(new GetObjectRequest(as3uri.getBucket(), as3uri.getKey()));
         InputStream is = s3Object.getObjectContent();
         byte[] archivo = IOUtils.toByteArray(is);
-        return archivo;        
+        return archivo;
     }
-        
+
 
     @Override
     public void deleteFileFromS3Bucket(String fileUrl, String nameBucket) {
@@ -287,5 +294,5 @@ public class AmazonClienteServicioImpl implements AmazonClienteServicio {
     @Override
     public String uploadFileTos3bucketNameSisgecoProcesoReclamoNotificacionRespuestaSunassDocumentos(MultipartFile multipartFile, String nombreArchivo) throws IOException {
         return uploadFileTos3bucket(multipartFile, bucketNameSisgecoProcesoReclamoNotificacionRespuestaSunassDocumentos, nombreArchivo);
-    }    
+    }
 }

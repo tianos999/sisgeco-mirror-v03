@@ -1329,7 +1329,7 @@ public class ConsultaMACDAO implements ConsultaMACDAOLocal {
 				if (tbZonal.getCorrAnioOficio().equals(anio)) {
 					corrNumDocumento = tbZonal.getCorrNumOficio() + 1;
 				} else if (tbZonal.getCorrAnioOficio().intValue() < anio.intValue()) {
-					corrNumDocumento = new Long(1);
+					corrNumDocumento = 1L;
 					tbZonal.setCorrAnioOficio(anio);
 					tbZonal.setCorrNumCarta(corrNumDocumento);
 				}
@@ -1340,7 +1340,7 @@ public class ConsultaMACDAO implements ConsultaMACDAOLocal {
 				if (tbZonal.getCorrAnioOficio().equals(anio)) {
 					corrNumDocumento = tbZonal.getCorrNumCarta() + 1;
 				} else if (tbZonal.getCorrAnioOficio().intValue() < anio.intValue()) {
-					corrNumDocumento = new Long(1);
+					corrNumDocumento = 1L;
 					tbZonal.setCorrAnioOficio(anio);
 					tbZonal.setCorrNumOficio(corrNumDocumento);
 				}

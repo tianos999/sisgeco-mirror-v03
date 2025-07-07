@@ -3,8 +3,8 @@
   <component name="CompilerConfiguration">
     <annotationProcessing>
       <profile name="Annotation profile for SistemaComercialEPS" enabled="true">
-        <sourceOutputDir name="${mi.directoriosalida.value}/generated-sources/annotations" />
-        <sourceTestOutputDir name="${mi.directoriosalida.value}/generated-test-sources/test-annotations" />
+        <sourceOutputDir name="SISGECOPRODUCCION/generated-sources/annotations" />
+        <sourceTestOutputDir name="SISGECOPRODUCCION/generated-test-sources/test-annotations" />
         <outputRelativeToContentRoot value="true" />
         <module name="SistemaComercialEPS" />
       </profile>

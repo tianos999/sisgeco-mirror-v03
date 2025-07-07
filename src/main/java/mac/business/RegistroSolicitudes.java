@@ -190,7 +190,7 @@ public class RegistroSolicitudes implements RegistroSolicitudesLocal {
 	}
 
 	@Override
-	public void registrarSolicitudServicioConfirmación(SolicitudServicioConfirmacionRespuesta sscr) throws Exception {
+	public void registrarSolicitudServicioConfirmacion(SolicitudServicioConfirmacionRespuesta sscr) throws Exception {
 		Session s = null;
 		TbSolicitudServicio tbSolicitudServicio;
 		try {
@@ -544,14 +544,6 @@ public class RegistroSolicitudes implements RegistroSolicitudesLocal {
 		asignarServicioAContratarEnSolicitud(tbSolicitudServicio, seleccionAgua, seleccionAlcantarillado);
 	}
 
-	/**
-	 * Actualizar tipo de servicio a otorgar en solicitud, en caso no desee ambos
-	 * servicios factibles
-	 * 
-	 * @param s
-	 * @param tbOficioRpta
-	 * @throws Exception
-	 */
 	private void asignarServicioAContratarEnSolicitud(TbSolicitudServicio tbSolicitudServicio, Boolean contrataAgua,
 			Boolean contrataDesague) {
 		Parametro idServicioContratado;
