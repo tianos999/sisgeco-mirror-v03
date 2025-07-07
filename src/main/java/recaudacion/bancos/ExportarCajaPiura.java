@@ -76,11 +76,11 @@ public class ExportarCajaPiura implements ExportadorBancos {
 						regBco.getNombreCompletoCliente().length() > 40 ? 40
 								: regBco.getNombreCompletoCliente().length()),
 						40)
-				+ Utiles_Cadena.completaEspaciosFinal("", 30) // Direccion¿INICIO O FINAL?
+				+ Utiles_Cadena.completaEspaciosFinal("", 30) // Direccion INICIO O FINAL?
 				+ Utiles_Cadena.completaEspaciosFinal(regBco.getReciboSerie() + "-" + regBco.getReciboNumero(), 20) // Codigo
 																													// Documento
 				+ Utiles_Cadena.completaEspaciosFinal("PENSIONES AGUA", 20) // Descripcion Documento
-				+ Fecha.getFechaVisanet(regBco.getFechaEmision()) // Fecha Emisión
+				+ Fecha.getFechaVisanet(regBco.getFechaEmision()) // Fecha Emision
 				+ Fecha.getFechaVisanet(regBco.getFechaVencimiento()) // Fecha Vencimiento
 				+ String.format("%02d", (per.getMes() + 1)) + per.getAnio() + ParametrosBanco.NumeroCuotaCPiura.getId()
 				+ eMonto + dMonto + String.format("%036d", 0)// Importe Deuda 2,3 y 4 (12*3)

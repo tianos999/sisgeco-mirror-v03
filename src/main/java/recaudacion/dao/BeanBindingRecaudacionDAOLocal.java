@@ -24,7 +24,7 @@ import pojo.TableBeanBinding_SuministroMensajesReciboFacturacion;
  *
  * @author jacosta
  */
-
+@Repository
 public interface BeanBindingRecaudacionDAOLocal {
 
 	public List<TableBeanBinding_SuministroMensajesReciboFacturacion> buscarMensajesReciboFacturacionByCodCatasral(

@@ -37,8 +37,9 @@ public class ImportarTelefonica implements MetodosImportacion<RegistroInterpreta
 	@Override
 	public ArchivoInterpretado<RegistroInterpretadoTelefonica> ImportarArchivo(String archivo)
 			throws FileNotFoundException, IOException, ParseException {
-		ArchivoInterpretado<RegistroInterpretadoTelefonica> ai = new ArchivoInterpretado<RegistroInterpretadoTelefonica>();
-		try (BufferedReader buf = new BufferedReader(new FileReader(archivo))) {
+		ArchivoInterpretado<RegistroInterpretadoTelefonica> ai = new ArchivoInterpretado();
+		try {
+			BufferedReader buf = new BufferedReader(new FileReader(archivo));
 			String string;
 			buf.readLine();
 			while ((string = buf.readLine()) != null && string.trim().length() >= 106) {

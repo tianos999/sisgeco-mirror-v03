@@ -38,10 +38,11 @@ public class ImportarCrediBcp implements MetodosImportacion<RegistroInterpretado
 	@Override
 	public ArchivoInterpretado<RegistroInterpretadoCrediBcp> ImportarArchivo(String archivo)
 			throws FileNotFoundException, IOException, ParseException {
-		ArchivoInterpretado<RegistroInterpretadoCrediBcp> ai = new ArchivoInterpretado<RegistroInterpretadoCrediBcp>();
-		try (BufferedReader buf = new BufferedReader(new FileReader(archivo))) {
+		ArchivoInterpretado<RegistroInterpretadoCrediBcp> ai = new ArchivoInterpretado();
+		try {
+			BufferedReader buf = new BufferedReader(new FileReader(archivo));
 			String string;
-			/* Archivo no tiene cabecera, como los demás archivos de banco */
+			/* Archivo no tiene cabecera, como los demas archivos de banco */
 			while ((string = buf.readLine()) != null && string.trim().length() >= 104) {
 				if (esPagoAceptadoCrediBcp(string)) {
 					ai.add(leerLinea(string.trim()));

@@ -508,7 +508,7 @@ public class AdministrarPagos implements AdministrarPagosLocal {
 						|| tbSolicitudServicio.getIdTipoServicioT().equals(Parametro.IdTipoServicioT_AGUA.getVal())
 						|| tbSolicitudServicio.getIdTipoServicioT().equals(Parametro.IdTipoServicioT_DESAGUE.getVal())))
 			tbSolicitudServicio.setFlagD4(true);
-		s.merge(tbSolicitudServicio);
+		s.update(tbSolicitudServicio);
 		s.flush();
 		registrarSeguimientoSolicitudReciboColateral(s, tbReciboColateral, tbSolicitudServicio, ahora, dniUsuario);
 	}
@@ -520,7 +520,7 @@ public class AdministrarPagos implements AdministrarPagosLocal {
 		tbReciboColateral.setIdUsuarioPago(idUsuario);
 		tbReciboColateral.setIdProvinciaCancelado(idProv);
 		tbReciboColateral.setIdDistritoCancelado(idDist);
-		s.merge(tbReciboColateral);
+		s.update(tbReciboColateral);
 		s.flush();
 	}
 
@@ -566,7 +566,7 @@ public class AdministrarPagos implements AdministrarPagosLocal {
 			tbCorteServicioPeticion.setIdTipoServicio(Parametro.IdTipoServicioT_AGUA.getVal());
 			tbCorteServicioPeticion.setTbSolicitudServicio(tbSolicitudServicio);
 			tbCorteServicioPeticion.setTbSuministro(tbSolicitudServicio.getTbSuministro());
-			s.persist(tbCorteServicioPeticion);
+			s.save(tbCorteServicioPeticion);
 		}
 	}
 
@@ -605,50 +605,50 @@ public class AdministrarPagos implements AdministrarPagosLocal {
 					ejecutarCommitRollbackEnEsteMetodo = false;
 			}
 			/**/
-			s.merge(tbNota);
+			s.update(tbNota);
 			TbReciboColateral tbReciboColateral = tbNota.getTbReciboColateral();
 			if (tbReciboColateral != null)
-				s.merge(tbReciboColateral);
+				s.update(tbReciboColateral);
 			TbReciboFacturacion tbReciboFacturacion = tbNota.getTbReciboFacturacion();
 			if (tbReciboFacturacion != null)
-				s.merge(tbReciboFacturacion);
+				s.update(tbReciboFacturacion);
 			if (solicitudUltimoSeguimiento != null) {
 				if (solicitudUltimoSeguimiento.getTbSeguimientoSolicitudServicio() != null)
-					s.persist(solicitudUltimoSeguimiento.getTbSeguimientoSolicitudServicio());
+					s.save(solicitudUltimoSeguimiento.getTbSeguimientoSolicitudServicio());
 				if (solicitudUltimoSeguimiento.getTbSolicitudServicio() != null) {
 					solicitudUltimoSeguimiento.getTbSolicitudServicio().setNumSeguimientoUlt(
 							solicitudUltimoSeguimiento.getTbSeguimientoSolicitudServicio().getNumSeguimiento());
-					s.merge(solicitudUltimoSeguimiento.getTbSolicitudServicio());
+					s.update(solicitudUltimoSeguimiento.getTbSolicitudServicio());
 				}
 			}
 
-			s.persist(tbRecaudacionDiaria);
+			s.save(tbRecaudacionDiaria);
 			s.flush();
 			pcc.setIdCorrTicket(tbRecaudacionDiaria.getIdCorrTicket());
 			List<TbConvenio> listTbConvenio = pcc.getListTbConvenio();
 			if (listTbConvenio != null && !listTbConvenio.isEmpty()) {
 				for (TbConvenioCuotas tbConvenioCuotas : pcc.getListTbConvenioCuotas()) {
 					tbConvenioCuotas.setFechaPagoCuota(tbNota.getFechaCancelado());
-					s.merge(tbConvenioCuotas);
+					s.update(tbConvenioCuotas);
 				}
 				for (TbConvenioRecibos tbConvenioRecibos : pcc.getListTbConvenioRecibos()) {
 					tbConvenioRecibos.setIdCorrTicket(pcc.getIdCorrTicket());
-					s.merge(tbConvenioRecibos);
+					s.update(tbConvenioRecibos);
 				}
 				for (TbConvenioRecibosCargos tbConvenioRecibosCargos : pcc.getListTbConvenioRecibosCargos()) {
 					tbConvenioRecibosCargos.setIdCorrTicket(pcc.getIdCorrTicket());
-					s.merge(tbConvenioRecibosCargos);
+					s.update(tbConvenioRecibosCargos);
 				}
 				for (TbConvenio tbConvenio : listTbConvenio)
-					s.merge(tbConvenio);
+					s.update(tbConvenio);
 				for (TbReciboFacturacion tbReciboFacturacionEnConvenio : pcc.getListTbReciboFacturacionEnConvenio())
-					s.merge(tbReciboFacturacionEnConvenio);
+					s.update(tbReciboFacturacionEnConvenio);
 				for (TbNota tbNotaEnconvenio : pcc.getListTbNotaEnConvenio())
-					s.merge(tbNotaEnconvenio);
+					s.update(tbNotaEnconvenio);
 				for (TbReciboColateral tbReciboColateralEnConvenio : pcc.getListTbReciboColateralEnConvenio())
-					s.merge(tbReciboColateralEnConvenio);
+					s.update(tbReciboColateralEnConvenio);
 				for (TbNotaCobranza tbNotaCobranzaEnConvenio : pcc.getListTbNotaCobranzaEnConvenio())
-					s.merge(tbNotaCobranzaEnConvenio);
+					s.update(tbNotaCobranzaEnConvenio);
 			}
 
 			if (tbNota.getNumInscripcion() != null) {
@@ -700,30 +700,30 @@ public class AdministrarPagos implements AdministrarPagosLocal {
 					ejecutarCommitRollbackEnEsteMetodo = false;
 			}
 			/**/
-			s.merge(tbNota);
+			s.update(tbNota);
 			TbReciboColateral tbReciboColateral = tbNota.getTbReciboColateral();
 			if (tbReciboColateral != null)
-				s.merge(tbReciboColateral);
+				s.update(tbReciboColateral);
 			TbReciboFacturacion tbReciboFacturacion = tbNota.getTbReciboFacturacion();
 			if (tbReciboFacturacion != null)
-				s.merge(tbReciboFacturacion);
+				s.update(tbReciboFacturacion);
 			if (solicitudUltimoSeguimiento != null) {
 				if (solicitudUltimoSeguimiento.getTbSeguimientoSolicitudServicio() != null)
-					s.persist(solicitudUltimoSeguimiento.getTbSeguimientoSolicitudServicio());
+					s.save(solicitudUltimoSeguimiento.getTbSeguimientoSolicitudServicio());
 				if (solicitudUltimoSeguimiento.getTbSolicitudServicio() != null) {
 					solicitudUltimoSeguimiento.getTbSolicitudServicio().setNumSeguimientoUlt(
 							solicitudUltimoSeguimiento.getTbSeguimientoSolicitudServicio().getNumSeguimiento());
-					s.merge(solicitudUltimoSeguimiento.getTbSolicitudServicio());
+					s.update(solicitudUltimoSeguimiento.getTbSolicitudServicio());
 				}
 			}
 
-			s.persist(tbRecaudacionDiaria);
+			s.save(tbRecaudacionDiaria);
 			s.flush();
 			pcc.setIdCorrTicket(tbRecaudacionDiaria.getIdCorrTicket());
 			List<TbConvenio> listTbConvenio = pcc.getListTbConvenio();
 			if (listTbConvenio != null && !listTbConvenio.isEmpty()) {
 				for (TbConvenioCuotas tbConvenioCuotas : pcc.getListTbConvenioCuotas())
-					s.merge(tbConvenioCuotas);
+					s.update(tbConvenioCuotas);
 				for (TbConvenioRecibos tbConvenioRecibos : pcc.getListTbConvenioRecibos()) {
 					tbConvenioRecibos.setIdCorrTicket(pcc.getIdCorrTicket());
 					s.merge(tbConvenioRecibos);
@@ -733,15 +733,15 @@ public class AdministrarPagos implements AdministrarPagosLocal {
 					s.merge(tbConvenioRecibosCargos);
 				}
 				for (TbConvenio tbConvenio : listTbConvenio)
-					s.merge(tbConvenio);
+					s.update(tbConvenio);
 				for (TbReciboFacturacion tbReciboFacturacionEnConvenio : pcc.getListTbReciboFacturacionEnConvenio())
-					s.merge(tbReciboFacturacionEnConvenio);
+					s.update(tbReciboFacturacionEnConvenio);
 				for (TbNota tbNotaEnconvenio : pcc.getListTbNotaEnConvenio())
-					s.merge(tbNotaEnconvenio);
+					s.update(tbNotaEnconvenio);
 				for (TbReciboColateral tbReciboColateralEnConvenio : pcc.getListTbReciboColateralEnConvenio())
-					s.merge(tbReciboColateralEnConvenio);
+					s.update(tbReciboColateralEnConvenio);
 				for (TbNotaCobranza tbNotaCobranzaEnConvenio : pcc.getListTbNotaCobranzaEnConvenio())
-					s.merge(tbNotaCobranzaEnConvenio);
+					s.update(tbNotaCobranzaEnConvenio);
 			}
 
 			if (tbNota.getNumInscripcion() != null) {
@@ -823,11 +823,11 @@ public class AdministrarPagos implements AdministrarPagosLocal {
 				tbSolicitudServicio.setIdEstadoPagoT(Parametro.IdEstadoPagoSolicitudT_CANCELADA.getInt());
 				tbSeguimientoSolicitud.setTbSolicitudServicio(tbSolicitudServicio);
 				// if (bussinessSolicitudesLocal.derivarSolicitud(tbSeguimientoSolicitud)) {
-				s.persist(tbSeguimientoSolicitud);
+				s.save(tbSeguimientoSolicitud);
 				TbSolicitudServicio obj = tbSeguimientoSolicitud.getTbSolicitudServicio();
 				obj.setNumSeguimientoUlt(tbSeguimientoSolicitud.getNumSeguimiento());
 				obj.setFechaSeguimientoUlt(tbSeguimientoSolicitud.getFechaSeguimiento());
-				s.merge(obj);
+				s.update(obj);
 			}
 
 			for (Iterator<TbNotaDetalleCargos> it = lista_detalle.iterator(); it.hasNext();) {
@@ -924,7 +924,7 @@ public class AdministrarPagos implements AdministrarPagosLocal {
 								Parametro miParamEstadoConvenio = Parametro
 										.getEstadoConvenio(tbConvenioConcepto.getIdEstadoConvenioT());
 								throw new ExceptionAdministrarPagos(
-										"EN EL RECIBO N∞ " + cod.toString() + ", El CONVENIO N∞ " + idCorrConvenios
+										"EN EL RECIBO Nro " + cod.toString() + ", El CONVENIO Nro " + idCorrConvenios
 												+ " SE ENCUENTRA EN ESTADO " + miParamEstadoConvenio.getDescripcion());
 							}
 						}
@@ -1026,7 +1026,7 @@ public class AdministrarPagos implements AdministrarPagosLocal {
 					.getNumServicio() == Parametro.SERVICIO_VENTA_AGUA_TANCADA.getInt())
 				cantidad = tbSolicitudServiciosSolicitados.getCantidad();
 			else
-				cantidad = 1d;
+				cantidad = new Double("1");
 			if (precioServicioSolicitado.compareTo(BigDecimal.ZERO) > 0)
 				administrarAsientosContabilidadDAO.guardarAsientoContable(s, tbConceptos.getIdConcepto(), cantidad,
 						Parametro.idTipoDocumentoSustentoRC_ASIENTOS_CONTABLES.getInt(),
@@ -1130,8 +1130,6 @@ public class AdministrarPagos implements AdministrarPagosLocal {
 		case IdTipoNotaT_PAGO:
 			tipoDocSustento = Parametro.idTipoDocumentoSustentoNP_ASIENTOS_CONTABLES;
 			isNotaPago = true;
-			break;
-		default:
 			break;
 		}
 
@@ -1420,7 +1418,7 @@ public class AdministrarPagos implements AdministrarPagosLocal {
 				tbNotaCobranza.getIdProvincia(), tbNotaCobranza.getIdDistrito(), tbNotaCobranza.getNumInscripcion(),
 				null, null, null, null, numeroAsiento, idProvinciaCancelado, idDistritoCancelado, null, null,
 				Parametro.idMomento_COBRANZA_ASIENTOS_CONTABLES.getInt(), null, null);
-		if (numAsiento == null) { // No agregar asiento de caja para aplicaciÛn de saldo a favor
+		if (numAsiento == null) { // No agregar asiento de caja para aplicacion de saldo a favor
 			administrarAsientosContabilidadDAO.guardarAsientoContable(s, Parametro.IdConcepto_CAJA.getInt(), 1,
 					tipoDocSustento.getInt(), new Fecha(tbNotaCobranza.getFechaEmision()).getAnio(),
 					new Fecha(tbNotaCobranza.getFechaEmision()).getMes() + 1, tbNotaCobranza.getNcobSerie(),
@@ -1573,9 +1571,9 @@ public class AdministrarPagos implements AdministrarPagosLocal {
 							.obtenerUltimoProgramaCorteSuministro(s, tbSuministro);
 					if (tbProgramaCorteDetalle != null && tbProgramaCorteDetalle.getFechaEjecucion() != null) {
 						tbProgramaCorteDetalle.setFlagRegularizar(Boolean.TRUE);// Al cambiar el true el cliente se
-																				// acercÛ a regularizar su conexiÛn de
+																				// acerco a regularizar su conexion de
 																				// agua cortada
-						s.merge(tbProgramaCorteDetalle);
+						s.update(tbProgramaCorteDetalle);
 					}
 				}
 			}
@@ -1589,7 +1587,7 @@ public class AdministrarPagos implements AdministrarPagosLocal {
 			TbRecaudacionDiaria tbRecaudacionDiaria, PagoCuotasConvenios pcc, Long numeroAsiento,
 			boolean calcularInteres) throws RuntimeException, Exception {
 		pcc.setIdCorrTicket(tbRecaudacionDiaria.getIdCorrTicket());
-		s.merge(tbReciboFacturacion);
+		s.update(tbReciboFacturacion);
 		// verlog.info("UPDATE RF: " + tbReciboFacturacion);
 		registrarPagoCuotasDeConvenio(s, pcc);
 		// verlog.info("SAVE CUOTAS DE CONVENIO: " + tbReciboFacturacion);
@@ -1597,7 +1595,7 @@ public class AdministrarPagos implements AdministrarPagosLocal {
 				tbReciboFacturacion, pcc, tbRecaudacionDiaria);
 		// verlog.info("cantidadRegistrosSatisfactorios: " +
 		// cantidadRegistrosSatisfactorios);
-		s.persist(tbRecaudacionDiaria);
+		s.save(tbRecaudacionDiaria);
 		s.flush();
 		// verlog.info("SAVE RECAUDACION DIARIA: " + tbRecaudacionDiaria);
 		if (calcularInteres)
@@ -1635,7 +1633,7 @@ public class AdministrarPagos implements AdministrarPagosLocal {
 		}
 	}
 
-	@Override // (mÈtodo copiado de nota de cobranza)
+	@Override // (metodo copiado de nota de cobranza)
 	public void pagarReciboColateral(Session s, TbReciboColateral tbReciboColateral,
 			TbRecaudacionDiaria tbRecaudacionDiaria, Long numeroAsiento) throws RuntimeException {
 		Transaction tx = null;
@@ -1654,8 +1652,8 @@ public class AdministrarPagos implements AdministrarPagosLocal {
 			}
 			/**/
 
-			s.merge(tbReciboColateral);
-			s.persist(tbRecaudacionDiaria);
+			s.update(tbReciboColateral);
+			s.save(tbRecaudacionDiaria);
 			s.flush();
 			actualizarSolicitudServicioReciboColateral(s, tbReciboColateral, tbReciboColateral.getTbSolicitudServicio(),
 					tbReciboColateral.getFechaCancelado(), tbRecaudacionDiaria.getDniRecaudador());
@@ -1712,42 +1710,42 @@ public class AdministrarPagos implements AdministrarPagosLocal {
 					ejecutarCommitRollbackEnEsteMetodo = false;
 			}
 			/**/
-			s.merge(tbNota);
+			s.update(tbNota);
 			TbReciboColateral tbReciboColateral = tbNota.getTbReciboColateral();
 			if (tbReciboColateral != null)
-				s.merge(tbReciboColateral);
+				s.update(tbReciboColateral);
 			TbReciboFacturacion tbReciboFacturacion = tbNota.getTbReciboFacturacion();
 			if (tbReciboFacturacion != null)
-				s.merge(tbReciboFacturacion);
+				s.update(tbReciboFacturacion);
 			if (solicitudUltimoSeguimiento != null) {
 				if (solicitudUltimoSeguimiento.getTbSeguimientoSolicitudServicio() != null)
-					s.persist(solicitudUltimoSeguimiento.getTbSeguimientoSolicitudServicio());
+					s.save(solicitudUltimoSeguimiento.getTbSeguimientoSolicitudServicio());
 				if (solicitudUltimoSeguimiento.getTbSolicitudServicio() != null) {
 					solicitudUltimoSeguimiento.getTbSolicitudServicio().setNumSeguimientoUlt(
 							solicitudUltimoSeguimiento.getTbSeguimientoSolicitudServicio().getNumSeguimiento());
-					s.merge(solicitudUltimoSeguimiento.getTbSolicitudServicio());
+					s.update(solicitudUltimoSeguimiento.getTbSolicitudServicio());
 				}
 			}
 
 			List<TbConvenio> listTbConvenio = pcc.getListTbConvenio();
 			if (listTbConvenio != null && !listTbConvenio.isEmpty()) {
 				for (TbConvenioCuotas tbConvenioCuotas : pcc.getListTbConvenioCuotas())
-					s.merge(tbConvenioCuotas);
+					s.update(tbConvenioCuotas);
 				for (TbConvenioRecibos tbConvenioRecibos : pcc.getListTbConvenioRecibos())
-					s.merge(tbConvenioRecibos);
+					s.update(tbConvenioRecibos);
 				for (TbConvenioRecibosCargos tbConvenioRecibosCargos : pcc.getListTbConvenioRecibosCargos())
-					s.merge(tbConvenioRecibosCargos);
+					s.update(tbConvenioRecibosCargos);
 				for (TbConvenio tbConvenio : listTbConvenio)
-					s.merge(tbConvenio);
+					s.update(tbConvenio);
 				for (TbReciboFacturacion tbReciboFacturacionEnConvenio : pcc.getListTbReciboFacturacionEnConvenio())
-					s.merge(tbReciboFacturacionEnConvenio);
+					s.update(tbReciboFacturacionEnConvenio);
 				for (TbNota tbNotaEnconvenio : pcc.getListTbNotaEnConvenio())
-					s.merge(tbNotaEnconvenio);
+					s.update(tbNotaEnconvenio);
 				for (TbReciboColateral tbReciboColateralEnConvenio : pcc.getListTbReciboColateralEnConvenio())
-					s.merge(tbReciboColateralEnConvenio);
+					s.update(tbReciboColateralEnConvenio);
 			}
 
-			s.persist(tbRecaudacionDiaria);
+			s.save(tbRecaudacionDiaria);
 			s.flush();
 			if (tbNota.getNumInscripcion() != null) {
 				TbSuministro suministro = (TbSuministro) s.get(TbSuministro.class, tbNota.getNumInscripcion());
@@ -1795,8 +1793,8 @@ public class AdministrarPagos implements AdministrarPagosLocal {
 			}
 			/**/
 
-			s.merge(tbNotaCobranza);
-			s.persist(tbRecaudacionDiaria);
+			s.update(tbNotaCobranza);
+			s.save(tbRecaudacionDiaria);
 			s.flush();
 			if (tbNotaCobranza.getNumInscripcion() != null) {
 				TbSuministro suministro = (TbSuministro) s.get(TbSuministro.class, tbNotaCobranza.getNumInscripcion());
@@ -1900,7 +1898,7 @@ public class AdministrarPagos implements AdministrarPagosLocal {
 		try {
 			tx = s.beginTransaction();
 			tx.begin();
-			s.merge(tbReciboFacturacion);
+			s.update(tbReciboFacturacion);
 
 //            rpta = true;
 			// ======================
@@ -1948,7 +1946,7 @@ public class AdministrarPagos implements AdministrarPagosLocal {
 			}
 			TbRecaudacionDiaria tbRecaudacionDiaria = getTbRecaudacionDiaria_Pago_ReciboFacturacion(s,
 					tbReciboFacturacion, estaEnSaneamiento, recaudador, idCorrTicket, pagoRecibo);
-			s.persist(tbRecaudacionDiaria);
+			s.save(tbRecaudacionDiaria);
 			if (!estaEnSaneamiento)
 				calcularInteresPorMora(s, tbReciboFacturacion, tbRecaudacionDiaria.getDniRecaudador());
 			registrarPagoReciboFacturacion_CuentaCorriente(s, tbReciboFacturacion, lista_CargoCuotaConvenio,
@@ -2025,7 +2023,7 @@ public class AdministrarPagos implements AdministrarPagosLocal {
 			throws Exception {
 		if (reciboFacturacion.getFechaCancelado() == null)
 			throw new ExceptionRecaudacion(
-					"RECIBO DE FACTURACI”N DEL PERIODO " + String.format("%02d", reciboFacturacion.getMesFacturacion())
+					"RECIBO DE FACTURACI√ìN DEL PERIODO " + String.format("%02d", reciboFacturacion.getMesFacturacion())
 							+ "/" + reciboFacturacion.getAnioFacturacion() + " NO TIENE FECHA DE CANCELADO");
 		if (reciboFacturacion.getTbNota() == null) {// RECIBO NO DEBE ESTAR EN NOTA
 			long fechaDiaPago = reciboFacturacion.getFechaCancelado().getTime();
@@ -2109,7 +2107,7 @@ public class AdministrarPagos implements AdministrarPagosLocal {
 							}
 						}
 
-						s.persist(cargosSuministro);
+						s.save(cargosSuministro);
 					}
 
 				}
@@ -2205,7 +2203,7 @@ public class AdministrarPagos implements AdministrarPagosLocal {
 		ccd.setIdCorrTicket(recaudacionDiaria.getIdCorrTicket());
 //        verlog.debug("PAGO DE RECIBO NOTA " + tbNota.toString() + " EN CTA CTE DE SUMINISTRO " + tbNota.getNumInscripcion());
 		if (!Parametro.IdTipoNotaT_PAGO.compare(String.valueOf(tbNota.getIdTipoNota()))) {
-			s.persist(ccd);
+			s.save(ccd);
 			s.flush();
 		} else
 			ccd.setMontoSaldo(montoSaldoCtaCte);
@@ -2244,7 +2242,7 @@ public class AdministrarPagos implements AdministrarPagosLocal {
 				ccd_convenio.setTbCuentaCorriente(new TbCuentaCorriente(numInscripcion));
 				ccd_convenio.setIdCorrTicket(recaudacionDiaria.getIdCorrTicket());
 //                verlog.debug("PAGO DE CONVENIO " + cargos_CuotaConvenio.getTbConvenio() + " CUOTA " + cargos_CuotaConvenio.getNumCuota() + " EN RECIBO NOTA " + tbNota.toString() + " EN CTA CTE DE SUMINISTRO " + tbNota.getNumInscripcion());
-				s.persist(ccd_convenio);
+				s.save(ccd_convenio);
 				s.flush();
 			}
 		}
@@ -2288,7 +2286,7 @@ public class AdministrarPagos implements AdministrarPagosLocal {
 		verlog.debug(
 				"PAGO DE RECIBO NOTA " + tbNota.toString() + " EN CTA CTE DE SUMINISTRO " + tbNota.getNumInscripcion());
 		if (!Parametro.IdTipoNotaT_PAGO.compare(String.valueOf(tbNota.getIdTipoNota()))) {
-			s.persist(ccd);
+			s.save(ccd);
 			s.flush();
 		} else
 			ccd.setMontoSaldo(montoSaldoCtaCte);
@@ -2330,7 +2328,7 @@ public class AdministrarPagos implements AdministrarPagosLocal {
 				verlog.debug("PAGO DE CONVENIO " + cargos_CuotaConvenio.getTbConvenio() + " CUOTA "
 						+ cargos_CuotaConvenio.getNumCuota() + " EN RECIBO NOTA " + tbNota.toString()
 						+ " EN CTA CTE DE SUMINISTRO " + tbNota.getNumInscripcion());
-				s.persist(ccd_convenio);
+				s.save(ccd_convenio);
 				s.flush();
 			}
 		}
@@ -2372,8 +2370,8 @@ public class AdministrarPagos implements AdministrarPagosLocal {
 		ccd.setMontoAbono(BigDecimal.ZERO);
 		ccd.setMontoSaldo(montoSaldoCtaCte.add(ccd.getMontoCargo()));
 		ccd.setIdCorrTicket(recaudacionDiaria.getIdCorrTicket());
-		s.persist(ccd);
-		s.persist(recaudacionDiaria);
+		s.save(ccd);
+		s.save(recaudacionDiaria);
 		verlog.debug("APLICACION DE NOTA CREDITO " + tbNota.toString() + " EN CTA CTE DE SUMINISTRO "
 				+ tbNota.getNumInscripcion());
 	}
@@ -3119,7 +3117,7 @@ public class AdministrarPagos implements AdministrarPagosLocal {
 		boolean boo = false;
 		TbCierreCajero cierreCajero;
 		// PARA CONTEMPLAR CASO EN QUE RECAUDADOR PUEDE COBRAR EN MAS DE UNA OFICINA POR
-		// DÕA
+		// D√çA
 		// cierreCajero = (TbCierreCajero) s.createQuery("from TbCierreCajero as o where
 		// o.dniRecaudador=? order by o.idCorrCierreOperador desc ").setString(0,
 		// dni_usuario).setMaxResults(1).uniqueResult();
@@ -3863,7 +3861,7 @@ public class AdministrarPagos implements AdministrarPagosLocal {
 				.setParameter(3, motivoAnulacion)
 				.getResultList();
 		if (listaComprobantes == null) {
-			throw new ExceptionComercial("NO SE ANUL” TICKET DE PAGO");
+			throw new ExceptionComercial("NO SE ANUL√ì TICKET DE PAGO");
 		}
 		return listaComprobantes;
 	}
@@ -3890,7 +3888,7 @@ public class AdministrarPagos implements AdministrarPagosLocal {
 				.setParameter(3, motivoAnulacion)
 				.getResultList();
 		if (listaComprobantes == null) {
-			throw new ExceptionComercial("NO SE ANUL” TICKET DE PAGO");
+			throw new ExceptionComercial("NO SE ANUL√ì TICKET DE PAGO");
 		}
 		return listaComprobantes;
 	}

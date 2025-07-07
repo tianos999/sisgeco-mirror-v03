@@ -9,6 +9,7 @@ import java.util.Date;
 import java.util.List;
 
 import org.hibernate.Session;
+import org.springframework.stereotype.Repository;
 
 import comercial.entity.TbAfiliadoPagoProgramadoVisanet;
 import comercial.entity.TbCheque;
@@ -60,6 +61,7 @@ import to.TO_SuministroHeader;
  *
  * @author cmop
  */
+@Repository
 public interface BusinessPagosLocal {
 
 	public void verificarUsuarioRecaudador() throws ExceptionAdministrarPagos;

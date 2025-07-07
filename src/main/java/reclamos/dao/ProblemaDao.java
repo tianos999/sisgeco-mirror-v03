@@ -76,13 +76,13 @@ public class ProblemaDao implements ProblemaDaoLocal {
 		TbTipoReclamoProblema tbTipoReclamoProblema = tbProblema.getTbTipoReclamoProblema();
 		if (tbTipoReclamoProblema.getIdAreaSiguienteT() == null)
 			throw new ExceptionReclamos(
-					"TIPO PROBLEMA SELECCIONADO NO TIENE DEFINIDO EL ¡REA A DERIVAR. ACTUALICE EN MANTENIMIENTO DE TIPO DE RECLAMO PROBLEMAS.");
+					"TIPO PROBLEMA SELECCIONADO NO TIENE DEFINIDO EL √ÅREA A DERIVAR. ACTUALICE EN MANTENIMIENTO DE TIPO DE RECLAMO PROBLEMAS.");
 		String descripcionProblema = tbProblema.getDescripcionProblema();
-		String tareaActual = "SE REGISTR” PROBLEMA N∞ " + tbProblema.getIdCorrTbProblemas()
+		String tareaActual = "SE REGISTR√ì PROBLEMA Nro " + tbProblema.getIdCorrTbProblemas()
 				+ (emailSolicitante != null
-						? ". SE ENVI” FORMATO DE PROBLEMA AL EMAIL DEL SOLICITANTE " + emailSolicitante
+						? ". SE ENVI√ì FORMATO DE PROBLEMA AL EMAIL DEL SOLICITANTE " + emailSolicitante
 						: "")
-				+ ". DESCRIPCI”N: " + descripcionProblema + ".";
+				+ ". DESCRIPCI√ìN: " + descripcionProblema + ".";
 		TbSeguimientoProblema tbSeguimientoProblema = new TbSeguimientoProblema();
 		tbSeguimientoProblema.setTbProblema(tbProblema);
 		tbSeguimientoProblema.setFechaTareaRealizada(tbProblema.getFecha());
@@ -92,11 +92,11 @@ public class ProblemaDao implements ProblemaDaoLocal {
 		tbSeguimientoProblema.setTareaAreaSiguiente("EVALUAR PROBLEMA.");
 		tbSeguimientoProblema.setFechaSeguimiento(tbProblema.getFecha());
 		tbSeguimientoProblema.setIdUsuario(tbProblema.getDniUsuarioRecepcion());
-		s.persist(tbSeguimientoProblema);
+		s.save(tbSeguimientoProblema);
 		s.flush();
 		tbProblema.setNumSeguimientoUlt(tbSeguimientoProblema.getIdCorrSeguimientoProblemas().intValue());
 		tbProblema.setFechaSeguimientoUlt(tbSeguimientoProblema.getFechaSeguimiento());
-		s.merge(tbSeguimientoProblema);
+		s.update(tbSeguimientoProblema);
 		s.flush();
 	}
 
@@ -112,11 +112,11 @@ public class ProblemaDao implements ProblemaDaoLocal {
 			tbOrdenTrabajo.setTbProblema(tbProblema);
 			tbOrdenTrabajo.setIdEstado(Parametro.IdEstadoOrdenTrabajo_EMITIDA.getVal());
 
-			s.persist(tbProblema);
+			s.save(tbProblema);
 			s.flush();
 			tbProblemaSolicitante.setTbProblema(tbProblema);
 			tbProblemaSolicitante.setIdCorrTbProblemas(tbProblema.getIdCorrTbProblemas());
-			s.persist(tbProblemaSolicitante);
+			s.save(tbProblemaSolicitante);
 			s.flush();
 			if (tbProblemaDocumentosAdjuntos != null && tbProblemaDocumentosAdjuntos.getUrl() != null) {
 				tbProblemaDocumentosAdjuntos.setTbProblema(tbProblema); // tbProblemaDocumentosAdjuntos.setIdCorrTbProblemas(tbProblema.getIdCorrTbProblemas());
@@ -153,7 +153,7 @@ public class ProblemaDao implements ProblemaDaoLocal {
 			Fecha fechaRegistroProblema = new Fecha(tbProblema.getFecha());
 			Fecha horaRegistroProblema = new Fecha(tbProblema.getHora(), Fecha.DATE_FORMAT_HOUR);
 			Fecha horaSolucionProblema = new Fecha(Calendar.getInstance().getTime());
-			String asuntoEmail = "CONFORMIDAD DE PROBLEMA EPSGRAU S.A. N∞ " + tbProblema.getIdCorrTbProblemas();
+			String asuntoEmail = "CONFORMIDAD DE PROBLEMA EPSGRAU S.A. Nro " + tbProblema.getIdCorrTbProblemas();
 			String mensajeMail = "";
 			String inicioDocumento = "<!DOCTYPE html><html lang='es'><head><meta charset='utf-8'></head><body style='font-family: Helvetica;'>";
 			String inicioContainer = "<div style='margin:0 auto;text-align:center;'>";
@@ -199,7 +199,7 @@ public class ProblemaDao implements ProblemaDaoLocal {
 			descDistrito = servicioUsuario.getDescripcionDistrito(tbProblema.getIdProvincia(),
 					tbProblema.getIdDistrito());
 			desNumInscripcion = tbProblema.getTbSuministro() == null ? ""
-					: " DEL SUMINISTRO N∞ " + tbProblema.getTbSuministro().getNumInscripcion();
+					: " DEL SUMINISTRO Nro " + tbProblema.getTbSuministro().getNumInscripcion();
 
 			parametrosReporteProblema.put("id_corr_problema", tbProblema.getIdCorrTbProblemas());
 			parametrosReporteProblema.put("duplicado", false);
@@ -242,21 +242,21 @@ public class ProblemaDao implements ProblemaDaoLocal {
 			String tituloEmailASolicitante = Constantes.PR_TITULO_EMAIL_SOLICITANTE_2 + formato1_o_anexo6
 					+ tbProblema.getIdCorrTbProblemas();
 			String tituloEmailAMac = tituloEmailASolicitante + " " + anexoTituloMensaje;
-			String nombreArchivoEnviar = "PROBLEMA N∞ " + tbProblema.getIdCorrTbProblemas() + ".pdf";
+			String nombreArchivoEnviar = "PROBLEMA Nro " + tbProblema.getIdCorrTbProblemas() + ".pdf";
 			String emailZonal = servicioUsuario.getEmailZonal(tbProblema.getIdProvincia());
 			String passwordZonal = servicioUsuario.getPasswordEmailZonal(tbProblema.getIdProvincia());
 
 			if (!mensajero.sendEmailDesdeNuevoCorreo(emailZonal, passwordZonal, tbProblemaSolicitante.getEmail().trim(),
 					tituloEmailASolicitante, mensaje, null, nombreArchivoEnviar, archivo, null))
-				throw new ExceptionComercial("OCURRI” UN PROBLEMA AL ENVIAR CORREO");
+				throw new ExceptionComercial("OCURRI√ì UN PROBLEMA AL ENVIAR CORREO");
 			if (!mensajero.sendEmailDesdeNuevoCorreo(emailZonal, passwordZonal, Constantes.CORREO_SISGECO,
 					tituloEmailASolicitante, mensaje, null, nombreArchivoEnviar, archivo, null))
-				throw new ExceptionComercial("OCURRI” UN PROBLEMA AL ENVIAR CORREO");
+				throw new ExceptionComercial("OCURRI√ì UN PROBLEMA AL ENVIAR CORREO");
 			// if(Parametro.idTipoPlataformaT_SISGECO.getInt() ==
 			// tbProblema.getIdTipoPlataformaT()) if
 			// (!mensajero.sendEmail(servicioUsuario.getEmailZonal(tbProblema.getIdProvincia(),
 			// tbProblema.getIdDistrito()), tituloEmailAMac, mensaje, null,
-			// nombreArchivoEnviar, archivo)) throw new ExceptionComercial("OCURRI” UN
+			// nombreArchivoEnviar, archivo)) throw new ExceptionComercial("OCURRI√ì UN
 			// PROBLEMA AL ENVIAR CORREO");
 
 		} catch (IOException ex) {
@@ -272,15 +272,15 @@ public class ProblemaDao implements ProblemaDaoLocal {
 			String emailSolicitante) {
 		// REGISTRANDO COMPORTAMIENTO COMERCIAL
 		TbComportamientoComercial comportamientoComercial = new TbComportamientoComercial();
-		String email = emailSolicitante != null ? "" : " Y NOTIFICACI”N AL EMAIL " + emailSolicitante;
+		String email = emailSolicitante != null ? "" : " Y NOTIFICACI√ìN AL EMAIL " + emailSolicitante;
 		Parametro parametroUsuarioWeb = Parametro.idUsuarioSistema_USUARIO_WEB;
 		if (parametroUsuarioWeb.getVal().equals(tbProblema.getDniUsuarioRecepcion()))
 			comportamientoComercial.setDescripcion(
-					"REGISTRO DE PROBLEMA N∞ " + tbProblema.getIdCorrTbProblemas() + email + " POR USUARIO "
+					"REGISTRO DE PROBLEMA Nro " + tbProblema.getIdCorrTbProblemas() + email + " POR USUARIO "
 							+ parametroUsuarioWeb.getVal() + " - " + parametroUsuarioWeb.getDescripcion());
 		else
 			comportamientoComercial.setDescripcion(
-					"REGISTRO DE PROBLEMA N∞ " + tbProblema.getIdCorrTbProblemas() + email + " POR USUARIO "
+					"REGISTRO DE PROBLEMA Nro " + tbProblema.getIdCorrTbProblemas() + email + " POR USUARIO "
 							+ servicioUsuario.getDniUsuario() + " - " + servicioUsuario.getUsuarioLogueado());
 		comportamientoComercial.setFechaProceso(tbProblema.getFecha());
 		comportamientoComercial.setIdTipoAnexo(Parametro.IdAnexo_PROBLEMA.getVal());
@@ -327,19 +327,19 @@ public class ProblemaDao implements ProblemaDaoLocal {
 
 		// if (!mensajero.sendEmail(tbProblemaSolicitante.getEmail().trim(),
 		// tituloEmailASolicitante, mensaje, null, null, null, null)) throw new
-		// ExceptionComercial("OCURRI” UN PROBLEMA AL ENVIAR CORREO");
+		// ExceptionComercial("OCURRI√ì UN PROBLEMA AL ENVIAR CORREO");
 		if (!mensajero.sendEmailDesdeNuevoCorreo(emailZonal, passwordZonal, tbProblemaSolicitante.getEmail().trim(),
 				tituloEmailASolicitante, mensaje, null, null, null, null))
-			throw new ExceptionComercial("OCURRI” UN PROBLEMA AL ENVIAR CORREO");
+			throw new ExceptionComercial("OCURRI√ì UN PROBLEMA AL ENVIAR CORREO");
 		if (!mensajero.sendEmailDesdeNuevoCorreo(emailZonal, passwordZonal, Constantes.CORREO_SISGECO,
 				tituloEmailASolicitante, mensaje, null, null, null, null))
-			throw new ExceptionComercial("OCURRI” UN PROBLEMA AL ENVIAR CORREO");
+			throw new ExceptionComercial("OCURRI√ì UN PROBLEMA AL ENVIAR CORREO");
 
 		// if (!mensajero.sendEmail("denls@hotmail.com", tituloEmailASolicitante,
-		// mensaje, null, null, null)) throw new ExceptionComercial("OCURRI” UN PROBLEMA
+		// mensaje, null, null, null)) throw new ExceptionComercial("OCURRI√ì UN PROBLEMA
 		// AL ENVIAR CORREO");
 		// if (!mensajero.sendEmail("denylspunk@gmail.com", tituloEmailASolicitante,
-		// mensaje, null, null, null, null)) throw new ExceptionComercial("OCURRI” UN
+		// mensaje, null, null, null, null)) throw new ExceptionComercial("OCURRI√ì UN
 		// PROBLEMA AL ENVIAR CORREO");
 	}
 
@@ -477,10 +477,10 @@ public class ProblemaDao implements ProblemaDaoLocal {
 		TbSeguimientoProblema tbSeguimientoProblema = new TbSeguimientoProblema();
 		TbSeguimientoProblema tbSeguimientoProblemaUltimo = buscarUltimoSeguimientoProblema(s,
 				tbProblema.getIdCorrTbProblemas());
-		String obsConInc = observacion.isEmpty() ? "" : " OBSERVACI”N : " + observacion;
-		String tareaActual = "CLIENTE RESPONDI” EMAIL SOBRE LA ATENCI”N DEL PROBLEMA Y MANIFEST” QUE EST¡ "
+		String obsConInc = observacion.isEmpty() ? "" : " OBSERVACI√ìN : " + observacion;
+		String tareaActual = "CLIENTE RESPONDI√ì EMAIL SOBRE LA ATENCI√ìN DEL PROBLEMA Y MANIFEST√ì QUE EST√Å "
 				+ (conformeInconforme ? "CONFORME." : "INCONFORME.") + obsConInc;
-		String tareaSiguiente = "REVISAR LA ATENCI”N DE PROBLEMA PORQUE EL CLIENTE INDICA QUE EST¡ INCONFORME";
+		String tareaSiguiente = "REVISAR LA ATENCI√ìN DE PROBLEMA PORQUE EL CLIENTE INDICA QUE EST√Å INCONFORME";
 		if (!Parametro.IdArea_COMERCIALIZACION.getVal().equals(tbSeguimientoProblemaUltimo.getIdAreaSiguienteT())) {
 			tbSeguimientoProblema.setTbProblema(tbProblema);
 			tbSeguimientoProblema.setFechaTareaRealizada(fechaActual);
@@ -488,8 +488,8 @@ public class ProblemaDao implements ProblemaDaoLocal {
 			tbSeguimientoProblema.setTareaAreaActual(tareaActual);
 			tbSeguimientoProblema.setIdAreaSiguienteT(Parametro.IdArea_COMERCIALIZACION.getVal());
 			tbSeguimientoProblema.setTareaAreaSiguiente(
-					(conformeInconforme ? "FINALIZAR ATENCION DEL PROBLEMA PORQUE CLIENTE INDICA QUE EST¡ CONFORME"
-							: tareaSiguiente) + ". (DERIVACI”N AUTOM¡TICA)");
+					(conformeInconforme ? "FINALIZAR ATENCION DEL PROBLEMA PORQUE CLIENTE INDICA QUE EST√Å CONFORME"
+							: tareaSiguiente) + ". (DERIVACI√ìN AUTOM√ÅTICA)");
 			tbSeguimientoProblema.setFechaSeguimiento(fechaActual);
 			tbSeguimientoProblema.setIdUsuario(Parametro.idUsuarioSistema_USUARIO_SISTEMA_1.getVal());
 			s.persist(tbSeguimientoProblema);
@@ -504,7 +504,7 @@ public class ProblemaDao implements ProblemaDaoLocal {
 		tbSeguimientoProblema.setIdAreaSiguienteT(
 				conformeInconforme ? Parametro.IdArea_CLIENTE.getVal() : Parametro.IdArea_COMERCIALIZACION.getVal());
 		tbSeguimientoProblema.setTareaAreaSiguiente(
-				(conformeInconforme ? "ARCHIVAR" : tareaSiguiente) + ". (DERIVACI”N AUTOM¡TICA)");
+				(conformeInconforme ? "ARCHIVAR" : tareaSiguiente) + ". (DERIVACI√ìN AUTOM√ÅTICA)");
 		tbSeguimientoProblema.setFechaSeguimiento(fechaActual);
 		tbSeguimientoProblema.setIdUsuario(Parametro.idUsuarioSistema_USUARIO_SISTEMA_1.getVal());
 		s.persist(tbSeguimientoProblema);
@@ -534,7 +534,7 @@ public class ProblemaDao implements ProblemaDaoLocal {
 
 	public void registrarComportamientoComercialRespuestaClienteNotificacionAtencionProblema(Session s,
 			TbProblema tbProblema, Boolean conformeInconforme, Date fechaActual, String observacion) {
-		String obsConInc = observacion.isEmpty() ? "" : " OBSERVACI”N : " + observacion;
+		String obsConInc = observacion.isEmpty() ? "" : " OBSERVACI√ìN : " + observacion;
 		TbComportamientoComercial comportamientoComercial = new TbComportamientoComercial();
 		comportamientoComercial.setDescripcion(
 				(conformeInconforme ? Parametro.IdAnexo_RESPUESTA_CLIENTE_EMAIL_CONFORME.getDescripcion()
