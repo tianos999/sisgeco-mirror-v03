@@ -11,9 +11,9 @@ import java.util.Calendar;
 import java.util.List;
 import java.util.Map;
 import java.util.TreeMap;
-import javax.annotation.PostConstruct;
-import javax.annotation.PreDestroy;
-import javax.servlet.http.HttpSession;
+import jakarta.annotation.PostConstruct;
+import jakarta.annotation.PreDestroy;
+import jakarta.servlet.http.HttpSession;
 import net.sf.json.JSONSerializer;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -123,7 +123,7 @@ public class SisgecoWsLector {
                 while (continuar) {
                     verlog.debug("continuar=true");
                     //Object[] array = SisgecoWsSpring.sesionesCreadasDesdeLogin.toArray();
-                    verlog.debug("tamaño de la lista " + SisgecoWsSpring.sesionesCreadasDesdeLogin.size());
+                    verlog.debug("tamaÃ±o de la lista " + SisgecoWsSpring.sesionesCreadasDesdeLogin.size());
                     if (!SisgecoWsSpring.sesionesCreadasDesdeLogin.isEmpty()) {
                         try {
                             for (HttpSession ss : SisgecoWsSpring.sesionesCreadasDesdeLogin) {
@@ -231,7 +231,7 @@ public class SisgecoWsLector {
 
     public static final int TIEMPO_NOTIFICACION_CIERRE_SESSION_MILLIS = 300;
     public static final int TIEMPO_MAXIMO_SESSION_COLGADA = 0;
-    public static final String MENSAJE_NOTIFICACION_CIERRE_SESSION = "LA SESIÓN ESTA POR TERMINAR EN 60 SEGUNDOS";
+    public static final String MENSAJE_NOTIFICACION_CIERRE_SESSION = "LA SESIÃ“N ESTA POR TERMINAR EN 60 SEGUNDOS";
 
     public void purgar(SisgecoWs e) {
         listaMensajes.remove(e.getUsuarioId());

@@ -11,110 +11,109 @@ import java.util.Date;
  *
  * @author Vanessa
  */
-public class TbResultadoS implements Serializable {   
-    
-    private Long idAccion;
-    private Date fechaEjecucion;    
-    private Date fechaRegistro;    
-    private Boolean flagEjecutada;
-    private String observacion;    
-    private String dniOpe1;    
-    private String dniOpe2;
-    private String nroPapeleta;    
-    private String idUsuario;            
-    private String idTipoObservacion;
-    private String dniSupervisor;
+public class TbResultadoS implements Serializable {
 
-    public TbResultadoS() {
-    }
+	private Long idAccion;
+	private Date fechaEjecucion;
+	private Date fechaRegistro;
+	private Boolean flagEjecutada;
+	private String observacion;
+	private String dniOpe1;
+	private String dniOpe2;
+	private String nroPapeleta;
+	private String idUsuario;
+	private String idTipoObservacion;
+	private String dniSupervisor;
 
-    public Date getFechaEjecucion() {
-        return fechaEjecucion;
-    }
+	public TbResultadoS() {
+	}
 
-    public void setFechaEjecucion(Date fechaEjecucion) {
-        this.fechaEjecucion = fechaEjecucion;
-    }
-    
-    public Long getIdAccion() {
-        return idAccion;
-    }
+	public Date getFechaEjecucion() {
+		return fechaEjecucion;
+	}
 
-    public void setIdAccion(Long idAccion) {
-        this.idAccion = idAccion;
-    }
+	public void setFechaEjecucion(Date fechaEjecucion) {
+		this.fechaEjecucion = fechaEjecucion;
+	}
 
-    public String getIdTipoObservacion() {
-        return idTipoObservacion;
-    }
+	public Long getIdAccion() {
+		return idAccion;
+	}
 
-    public void setIdTipoObservacion(String idTipoObservacion) {
-        this.idTipoObservacion = idTipoObservacion;
-    }    
+	public void setIdAccion(Long idAccion) {
+		this.idAccion = idAccion;
+	}
 
-    public String getNroPapeleta() {
-        return nroPapeleta;
-    }
+	public String getIdTipoObservacion() {
+		return idTipoObservacion;
+	}
 
-    public void setNroPapeleta(String nroPapeleta) {
-        this.nroPapeleta = nroPapeleta;
-    }
+	public void setIdTipoObservacion(String idTipoObservacion) {
+		this.idTipoObservacion = idTipoObservacion;
+	}
 
-    public String getObservacion() {
-        return observacion;
-    }
+	public String getNroPapeleta() {
+		return nroPapeleta;
+	}
 
-    public void setObservacion(String observacion) {
-        this.observacion = observacion;
-    }
-    public String getDniSupervisor() {
-        return dniSupervisor;
-    }
+	public void setNroPapeleta(String nroPapeleta) {
+		this.nroPapeleta = nroPapeleta;
+	}
 
-    public void setDniSupervisor(String dniSupervisor) {
-        this.dniSupervisor = dniSupervisor;
-    }
+	public String getObservacion() {
+		return observacion;
+	}
 
-    public String getDniOpe1() {
-        return dniOpe1;
-    }
+	public void setObservacion(String observacion) {
+		this.observacion = observacion;
+	}
 
-    public void setDniOpe1(String dniOpe1) {
-        this.dniOpe1 = dniOpe1;
-    }
+	public String getDniSupervisor() {
+		return dniSupervisor;
+	}
 
-    public String getDniOpe2() {
-        return dniOpe2;
-    }
+	public void setDniSupervisor(String dniSupervisor) {
+		this.dniSupervisor = dniSupervisor;
+	}
 
-    public void setDniOpe2(String dniOpe2) {
-        this.dniOpe2 = dniOpe2;
-    }
+	public String getDniOpe1() {
+		return dniOpe1;
+	}
 
-    public Date getFechaRegistro() {
-        return fechaRegistro;
-    }
+	public void setDniOpe1(String dniOpe1) {
+		this.dniOpe1 = dniOpe1;
+	}
 
-    public void setFechaRegistro(Date fechaRegistro) {
-        this.fechaRegistro = fechaRegistro;
-    }
+	public String getDniOpe2() {
+		return dniOpe2;
+	}
 
-    public Boolean getFlagEjecutada() {
-        return flagEjecutada;
-    }
+	public void setDniOpe2(String dniOpe2) {
+		this.dniOpe2 = dniOpe2;
+	}
 
-    public void setFlagEjecutada(Boolean flagEjecutada) {
-        this.flagEjecutada = flagEjecutada;
-    }
+	public Date getFechaRegistro() {
+		return fechaRegistro;
+	}
 
-    public String getIdUsuario() {
-        return idUsuario;
-    }
+	public void setFechaRegistro(Date fechaRegistro) {
+		this.fechaRegistro = fechaRegistro;
+	}
 
-    public void setIdUsuario(String idUsuario) {
-        this.idUsuario = idUsuario;
-    }
-   
+	public Boolean getFlagEjecutada() {
+		return flagEjecutada;
+	}
+
+	public void setFlagEjecutada(Boolean flagEjecutada) {
+		this.flagEjecutada = flagEjecutada;
+	}
+
+	public String getIdUsuario() {
+		return idUsuario;
+	}
+
+	public void setIdUsuario(String idUsuario) {
+		this.idUsuario = idUsuario;
+	}
+
 }
-
-

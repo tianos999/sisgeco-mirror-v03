@@ -60,7 +60,7 @@ public class TbServicioFacade extends AbstractFacade<TbServicio> implements TbSe
             for(TbServicio tbServicio: listaServicios){
                 if(tbServicio.getFlagHabilitado()) {
                     TbConceptos tbConceptos = tbServicio.getTbConceptos();
-                    if(tbConceptos.isFlagHabilitado()){//SOLO SERVICIOS QUE SU CONCEPTO ESTÉ HABILITADO
+                    if(tbConceptos.isFlagHabilitado()){//SOLO SERVICIOS QUE SU CONCEPTO ESTA HABILITADO
                         listaServiciosConceptosHabilitados.add(tbServicio);
                     }
                 }

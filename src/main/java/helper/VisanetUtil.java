@@ -13,7 +13,6 @@ import java.math.BigDecimal;
 import java.security.KeyManagementException;
 import java.security.NoSuchAlgorithmException;
 import java.text.ParseException;
-import java.util.Date;
 import java.util.HashMap;
 import java.util.Map;
 import javax.net.ssl.SSLContext;
@@ -28,19 +27,8 @@ import to.ResponseVerificarToken;
 
 public class VisanetUtil {
 
-//    private static final String ENDPOINT_SECURITY_API = "https://apitestenv.vnforapps.com/api.security/v1/security";
-//    private static final String ENDPOINT_CREATEQR_API = "https://apitestenv.vnforapps.com/api.qr.manager/v1/qr/";
-//    private static final String ENDPOINT_CREATEQR_DATOS = "https://apitestenv.vnforapps.com/api.qr.batch/qr/batch";
-//    private static final String ENDPOINT_RESPONSEQR_DATOS = "https://apitestenv.vnforapps.com/api.qr.batch/qr/status";
-//    private static final String MERCHANT_ID = "100128038";
-//    private static final String ACCESS_KEY_ID = "integraciones.visanet@necomplus.com";
-//    private static final String SECRET_KEY_ID = "d5e7nk$M";
-
-    //Se usa para enviar Petición de QR, Procesar Respuesta de QR y Afiliación Pago Programado
+    //Se usa para enviar Peticion de QR, Procesar Respuesta de QR y Afiliacion Pago Programado
     public static String crearTokenSeguridad(String securityApi, String accessKey, String secretKey) throws NoSuchAlgorithmException, KeyManagementException {
-//        SSLContext context = SSLContext.getInstance("TLSv1.2");
-//        context.init(null, null, null);
-        // CloseableHttpClient httpClient = HttpClientBuilder.create().setSSLContext(context).build();
         SSLContext ctx = SSLContext.getInstance("TLSv1.2");
         ctx.init(null, null, null);
         SSLContext.setDefault(ctx);
@@ -49,7 +37,7 @@ public class VisanetUtil {
         return restTemplate.exchange(securityApi, HttpMethod.POST, requestBody, String.class).getBody();
     }
     
-    //Se usa en Afiliación Pago Programado
+    //Se usa en Afiliacion Pago Programado
     public static String crearSesionVisa(String sesionApi, String token) throws NoSuchAlgorithmException, KeyManagementException {
         SSLContext ctx = SSLContext.getInstance("TLSv1.2");
         ctx.init(null, null, null);
@@ -86,147 +74,10 @@ public class VisanetUtil {
         RestTemplate restTemplate = new RestTemplate();
         Map body = new HashMap<String, Object>();
         body.put("idProcess", idProceso);
-//        body.put("status", true);
         HttpEntity<Object> requestBody = new HttpEntity<Object>(body, crearHeaders(token, null));
         return restTemplate.exchange(responseqrApi, HttpMethod.POST, requestBody, ResponseQRVisa.class).getBody();
     }
     
-    /*
-    public static ResponseQRVisa generarQR(Long numInscripcion, BigDecimal monto, String token) {
-
-        System.out.println("<<<<<------------ GENERAR QR ------------>>>>>>");
-        RestTemplate restTemplate = new RestTemplate();
-        Map body = new HashMap<String, Object>();
-        Map parametro = new HashMap<String, String>();
-        Object[] parametros = new Object[3];
-        body.put("enabled", true);
-        parametro.put("name", "merchantId");
-        parametro.put("value", "438933213");
-        parametros[0] = parametro;
-        parametro = new HashMap<String, String>();
-        parametro.put("name", "transactionCurrency");
-        parametro.put("value", "604");
-        parametros[1] = parametro;
-        parametro = new HashMap<String, String>();
-        parametro.put("name", "transactionAmount");
-        parametro.put("value", monto.toString());
-        parametros[2] = parametro;
-        body.put("param", parametros);
-
-       /* Map comp = new HashMap<String, String>();
-        comp.put("name", "cliente");
-        Map tags = new HashMap<String, String>();
-        tags.put("tag", "suministro");
-        tags.put("value", numInscripcion.toString());
-        comp.put("tags", "tags");
-        body.put("comp", comp);
-        body.put("tagType", "STATIC");
-        body.put("validityDate", "31122019");
-        HttpEntity<Object> requestBody = new HttpEntity<Object>(body, crearHeaders(token));
-        return restTemplate.exchange(ENDPOINT_CREATEQR_API, HttpMethod.POST, requestBody, ResponseQRVisa.class).getBody();
-    }*/
-    /*
-    public static ResponsePagoProgramadoAfiliaciones consultarAfiliadosPagoProgramado(String requestApi, String accessKey, String secretKey, String merchantId) throws NoSuchAlgorithmException, KeyManagementException, ParseException {
-        SSLContext ctx = SSLContext.getInstance("TLSv1.2");
-        ctx.init(null, null, null);
-        SSLContext.setDefault(ctx);
-        RestTemplate restTemplate = new RestTemplate();
-        Map body = new HashMap<String, Object>();
-        Date hoy = new Date();
-        String fecha = Fecha.getFechaHoraVisanet(hoy);
-//        String fechaInicio = Fecha.getFechaSimple((new Fecha()).sumarMesesFecha(hoy, -1));
-        String fechaInicio = Fecha.getFechaSimple((new Fecha("04/09/2019").getDate()));
-        String fechaFin = Fecha.getFechaSimple(hoy);
-        body.put("merchantId", merchantId);
-        body.put("dateTime", fecha);
-        Map dataMap = new HashMap<String, String>();
-        dataMap.put("affiliationDateFrom", fechaInicio);
-        dataMap.put("affiliationDateTo", fechaFin);
-        dataMap.put("merchantId", merchantId);
-        dataMap.put("channelId", "6");
-        dataMap.put("status", "0");//Solo los que estan afiliados
-        body.put("dataMap", dataMap);
-
-        HttpEntity<Object> requestBody = new HttpEntity<Object>(body, crearHeaders(crearBasicAuthString(accessKey, secretKey), "Basic"));
-        return restTemplate.exchange(requestApi, HttpMethod.POST, requestBody, ResponsePagoProgramadoAfiliaciones.class).getBody();
-    }
-    
-    public static ResponsePagoProgramadoAfiliaciones creacionCargo(String requestApi, String accessKey, String secretKey, String merchantId, BigDecimal monto, String codigoProducto, Long idBeneficiario) throws NoSuchAlgorithmException, KeyManagementException, ParseException {
-        SSLContext ctx = SSLContext.getInstance("TLSv1.2");
-        ctx.init(null, null, null);
-        SSLContext.setDefault(ctx);
-        RestTemplate restTemplate = new RestTemplate();
-        Map body = new HashMap<String, Object>();
-        Date hoy = new Date();
-        String fecha = Fecha.getFechaHoraVisanet(hoy);
-        String fechaCargo = Fecha.getFechaSimple((new Fecha()).sumarDiasFecha(hoy, 1));
-
-        body.put("merchantId", merchantId);
-        body.put("dateTime", fecha);
-        Map dataMap = new HashMap<String, String>();
-        dataMap.put("merchantId", merchantId);
-        dataMap.put("chargeDate", fechaCargo);
-        dataMap.put("chargeAmount", monto);
-        dataMap.put("operationType", "C");
-        dataMap.put("channelId", "6");
-        dataMap.put("productCode", codigoProducto);
-        dataMap.put("beneficiaryId", idBeneficiario);
-        body.put("dataMap", dataMap);
-
-        HttpEntity<Object> requestBody = new HttpEntity<Object>(body, crearHeaders(crearBasicAuthString(accessKey, secretKey), "Basic"));
-        return restTemplate.exchange(requestApi, HttpMethod.POST, requestBody, ResponsePagoProgramadoAfiliaciones.class).getBody();
-    }
-    
-    public static ResponsePagoProgramadoAfiliaciones consultarCargosAutorizados(String requestApi, String accessKey, String secretKey, String merchantId) throws NoSuchAlgorithmException, KeyManagementException, ParseException {
-        SSLContext ctx = SSLContext.getInstance("TLSv1.2");
-        ctx.init(null, null, null);
-        SSLContext.setDefault(ctx);
-        RestTemplate restTemplate = new RestTemplate();
-        Map body = new HashMap<String, Object>();
-        Date hoy = new Date();
-        String fecha = Fecha.getFechaHoraVisanet(hoy);
-        String fechaInicio = Fecha.getFechaSimple((new Fecha()).sumarDiasFecha(hoy, -7));
-        String fechaFinal = Fecha.getFechaSimple(hoy);
-
-        body.put("merchantId", merchantId);
-        body.put("dateTime", fecha);
-        Map dataMap = new HashMap<String, String>();
-        dataMap.put("merchantId", merchantId);
-        dataMap.put("channelAffiliation", "6");
-        dataMap.put("channelId", "6");
-        dataMap.put("status", "5");
-        dataMap.put("requestDateFrom", fechaInicio);
-        dataMap.put("requestDateTo", fechaFinal);
-        body.put("dataMap", dataMap);
-
-        HttpEntity<Object> requestBody = new HttpEntity<Object>(body, crearHeaders(crearBasicAuthString(accessKey, secretKey), "Basic"));
-        return restTemplate.exchange(requestApi, HttpMethod.POST, requestBody, ResponsePagoProgramadoAfiliaciones.class).getBody();
-    }
-    
-    public static ResponsePagoProgramadoAfiliaciones consultarCargosbyIdBeneficiario(String requestApi, String accessKey, String secretKey, String merchantId, Long idBeneficiario, String fechaCargo) throws NoSuchAlgorithmException, KeyManagementException, ParseException {
-        SSLContext ctx = SSLContext.getInstance("TLSv1.2");
-        ctx.init(null, null, null);
-        SSLContext.setDefault(ctx);
-        RestTemplate restTemplate = new RestTemplate();
-        Map body = new HashMap<String, Object>();
-        Date hoy = new Date();
-        String fecha = Fecha.getFechaHoraVisanet(hoy);
-
-        body.put("merchantId", merchantId);
-        body.put("dateTime", fecha);
-        Map dataMap = new HashMap<String, String>();
-        dataMap.put("merchantId", merchantId);
-        dataMap.put("channelAffiliation", "6");
-        dataMap.put("channelId", "6");
-        dataMap.put("beneficiaryId", idBeneficiario);
-        dataMap.put("requestDateFrom", fechaCargo);
-        dataMap.put("requestDateTo", fechaCargo);
-        body.put("dataMap", dataMap);
-
-        HttpEntity<Object> requestBody = new HttpEntity<Object>(body, crearHeaders(crearBasicAuthString(accessKey, secretKey), "Basic"));
-        return restTemplate.exchange(requestApi, HttpMethod.POST, requestBody, ResponsePagoProgramadoAfiliaciones.class).getBody();
-    }
-    */
     public static ResponsePagoAutorizacion autorizarCargoConToken(String requestApi, String tokenTarjeta, String email, BigDecimal monto, String tokenVisa, Long idPedido) throws NoSuchAlgorithmException, KeyManagementException, ParseException {
         SSLContext ctx = SSLContext.getInstance("TLSv1.2");
         ctx.init(null, null, null);

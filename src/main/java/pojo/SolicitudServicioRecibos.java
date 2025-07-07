@@ -12,62 +12,62 @@ import java.io.Serializable;
  * @author Pk
  */
 public class SolicitudServicioRecibos implements Serializable {
-    
-    String codigoRecibo;
-    String estadoReciboRegistro;
-    String estadoReciboActual;
-    String fechaEmision;
-    String periodo;
-    String monto;
-    
-    public SolicitudServicioRecibos() {
-    }
 
-    public String getFechaEmision() {
-        return fechaEmision;
-    }
+	String codigoRecibo;
+	String estadoReciboRegistro;
+	String estadoReciboActual;
+	String fechaEmision;
+	String periodo;
+	String monto;
 
-    public String getCodigoRecibo() {
-        return codigoRecibo;
-    }
+	public SolicitudServicioRecibos() {
+	}
 
-    public void setCodigoRecibo(String codigoRecibo) {
-        this.codigoRecibo = codigoRecibo;
-    }
+	public String getFechaEmision() {
+		return fechaEmision;
+	}
 
-    public String getEstadoReciboRegistro() {
-        return estadoReciboRegistro;
-    }
+	public String getCodigoRecibo() {
+		return codigoRecibo;
+	}
 
-    public void setEstadoReciboRegistro(String estadoReciboRegistro) {
-        this.estadoReciboRegistro = estadoReciboRegistro;
-    }
+	public void setCodigoRecibo(String codigoRecibo) {
+		this.codigoRecibo = codigoRecibo;
+	}
 
-    public String getEstadoReciboActual() {
-        return estadoReciboActual;
-    }
+	public String getEstadoReciboRegistro() {
+		return estadoReciboRegistro;
+	}
 
-    public void setEstadoReciboActual(String estadoReciboActual) {
-        this.estadoReciboActual = estadoReciboActual;
-    }
-       
-    public void setFechaEmision(String fechaEmision) {
-        this.fechaEmision = fechaEmision;
-    }
+	public void setEstadoReciboRegistro(String estadoReciboRegistro) {
+		this.estadoReciboRegistro = estadoReciboRegistro;
+	}
 
-    public String getMonto() {
-        return monto;
-    }
+	public String getEstadoReciboActual() {
+		return estadoReciboActual;
+	}
 
-    public void setMonto(String monto) {
-        this.monto = monto;
-    }            
+	public void setEstadoReciboActual(String estadoReciboActual) {
+		this.estadoReciboActual = estadoReciboActual;
+	}
 
-    public String getPeriodo() {
-        return periodo;
-    }
+	public void setFechaEmision(String fechaEmision) {
+		this.fechaEmision = fechaEmision;
+	}
 
-    public void setPeriodo(String periodo) {
-        this.periodo = periodo;
-    }    
+	public String getMonto() {
+		return monto;
+	}
+
+	public void setMonto(String monto) {
+		this.monto = monto;
+	}
+
+	public String getPeriodo() {
+		return periodo;
+	}
+
+	public void setPeriodo(String periodo) {
+		this.periodo = periodo;
+	}
 }

@@ -14,8 +14,8 @@ import java.text.ParseException;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
-import javax.servlet.http.HttpServletRequest;
-import javax.servlet.http.HttpServletResponse;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
 import net.sf.json.JSONArray;
 import net.sf.json.JSONObject;
 import net.sf.json.JSONSerializer;
@@ -962,7 +962,7 @@ public class ControladorSeguridad {
              tbProgramaMantenimientoObras.setIdUsuarioRegistro(idUsuarioRegistro);
              tbProgramaMantenimientoObras.setNombreUsuarioRegistro(servicioUsuario.getUsuario().getNombreCalculado());
              */
-            respuesta.setMensaje("SE GUARDÓ NOTIFICACIONES DE CORREO A USUARIO " + idUsuario);
+            respuesta.setMensaje("SE GUARDÃ“ NOTIFICACIONES DE CORREO A USUARIO " + idUsuario);
             respuesta.setId(TO_Respuesta.EXITO);
             respuesta.setData(idUsuario);
         } catch (Exception ex) {
@@ -1067,7 +1067,7 @@ public class ControladorSeguridad {
             tbNotificacionSisgeco.setNombreUsuarioRegistro(servicioUsuario.getUsuarioLogueado());
             mygestionDelegate.guardarNotificacionSisgeco(tbNotificacionSisgeco);
             respuesta.setId(TO_Respuesta.EXITO);
-            respuesta.setMensaje("SE GUARDÓ CORRECTAMENTE LA NOTIFICACIÓN");
+            respuesta.setMensaje("SE GUARDÃ“ CORRECTAMENTE LA NOTIFICACIÃ“N");
         } catch (ExceptionComercial ec) {
             respuesta.setId(TO_Respuesta.FRACASO);
             respuesta.setMensaje(ec.toString());

@@ -7,16 +7,17 @@ package otass.entity;
 
 import java.io.Serializable;
 import java.math.BigDecimal;
-import javax.persistence.Basic;
-import javax.persistence.Column;
-import javax.persistence.Entity;
-import javax.persistence.Id;
-import javax.persistence.JoinColumn;
-import javax.persistence.ManyToOne;
-import javax.persistence.NamedQueries;
-import javax.persistence.NamedQuery;
-import javax.persistence.Table;
-import javax.xml.bind.annotation.XmlRootElement;
+
+import jakarta.persistence.Basic;
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
+import jakarta.persistence.NamedQueries;
+import jakarta.persistence.NamedQuery;
+import jakarta.persistence.Table;
+import jakarta.xml.bind.annotation.XmlRootElement;
 
 /**
  *
@@ -26,170 +27,175 @@ import javax.xml.bind.annotation.XmlRootElement;
 @Table(name = "tb_proyecto_otass_padron_base_detalle")
 @XmlRootElement
 @NamedQueries({
-    @NamedQuery(name = "TbProyectoOtassPadronBaseDetalle.findAll", query = "SELECT t FROM TbProyectoOtassPadronBaseDetalle t"),
-    @NamedQuery(name = "TbProyectoOtassPadronBaseDetalle.findByIdPadronBaseDetalle", query = "SELECT t FROM TbProyectoOtassPadronBaseDetalle t WHERE t.idPadronBaseDetalle = :idPadronBaseDetalle"),
-    @NamedQuery(name = "TbProyectoOtassPadronBaseDetalle.findByNumInscripcion", query = "SELECT t FROM TbProyectoOtassPadronBaseDetalle t WHERE t.numInscripcion = :numInscripcion")})
+		@NamedQuery(name = "TbProyectoOtassPadronBaseDetalle.findAll", query = "SELECT t FROM TbProyectoOtassPadronBaseDetalle t"),
+		@NamedQuery(name = "TbProyectoOtassPadronBaseDetalle.findByIdPadronBaseDetalle", query = "SELECT t FROM TbProyectoOtassPadronBaseDetalle t WHERE t.idPadronBaseDetalle = :idPadronBaseDetalle"),
+		@NamedQuery(name = "TbProyectoOtassPadronBaseDetalle.findByNumInscripcion", query = "SELECT t FROM TbProyectoOtassPadronBaseDetalle t WHERE t.numInscripcion = :numInscripcion") })
 public class TbProyectoOtassPadronBaseDetalle implements Serializable {
 
-    private static final long serialVersionUID = 1L;
-    @Id    
-    @Basic(optional = false)
-    @Column(name = "id_padron_base_detalle")
-    private Long idPadronBaseDetalle;
-    @Column(name = "num_inscripcion")
-    private Long numInscripcion;
-    @Column(name = "id_corr_categoria")
-    private Integer idCorrCategoria;
-    @Column(name = "desc_categoria")
-    private String descCategoria;
-    @Column(name = "num_meses_deuda")
-    private Integer numMesesDeuda;
-    @Column(name = "monto_meses_deuda")
-    private BigDecimal montoMesesDeuda;
-    
-    @Column(name = "saldo_cta_cte")
-    private BigDecimal saldoCtaCte;
-    @Column(name = "id_situacion_conagua_t")
-    private String idSituacionConaguaT;
-    @Column(name = "des_situacion_conagua_t")
-    private String desSituacionConaguaT;
-    
-    @JoinColumn(name = "id_proyecto_otass_zonal", referencedColumnName = "id_proyecto_otass_zonal")
-    @ManyToOne(optional = false)
-    private TbProyectoOtassZonal tbProyectoOtassZonal;
-    @JoinColumn(name = "id_padron_base", referencedColumnName = "id_padron_base")
-    @ManyToOne(optional = false)
-    private TbProyectoOtassPadronBase tbProyectoOtassPadronBase;
-    @JoinColumn(name = "id_proyecto_otass", referencedColumnName = "id_proyecto_otass")
-    @ManyToOne(optional = false)
-    private TbProyectoOtass tbProyectoOtass;    
+	private static final long serialVersionUID = 1L;
+	@Id
+	@Basic(optional = false)
+	@Column(name = "id_padron_base_detalle")
+	private Long idPadronBaseDetalle;
+	@Column(name = "num_inscripcion")
+	private Long numInscripcion;
+	@Column(name = "id_corr_categoria")
+	private Integer idCorrCategoria;
+	@Column(name = "desc_categoria")
+	private String descCategoria;
+	@Column(name = "num_meses_deuda")
+	private Integer numMesesDeuda;
+	@Column(name = "monto_meses_deuda")
+	private BigDecimal montoMesesDeuda;
 
-    public TbProyectoOtassPadronBaseDetalle() {
-    }
+	@Column(name = "saldo_cta_cte")
+	private BigDecimal saldoCtaCte;
+	@Column(name = "id_situacion_conagua_t")
+	private String idSituacionConaguaT;
+	@Column(name = "des_situacion_conagua_t")
+	private String desSituacionConaguaT;
 
-    public TbProyectoOtassPadronBaseDetalle(Long idPadronBaseDetalle) {
-        this.idPadronBaseDetalle = idPadronBaseDetalle;
-    }
+	@JoinColumn(name = "id_proyecto_otass_zonal", referencedColumnName = "id_proyecto_otass_zonal")
+	@ManyToOne(optional = false)
+	private TbProyectoOtassZonal tbProyectoOtassZonal;
+	@JoinColumn(name = "id_padron_base", referencedColumnName = "id_padron_base")
+	@ManyToOne(optional = false)
+	private TbProyectoOtassPadronBase tbProyectoOtassPadronBase;
+	@JoinColumn(name = "id_proyecto_otass", referencedColumnName = "id_proyecto_otass")
+	@ManyToOne(optional = false)
+	private TbProyectoOtass tbProyectoOtass;
 
-    public Long getIdPadronBaseDetalle() {
-        return idPadronBaseDetalle;
-    }
+	public TbProyectoOtassPadronBaseDetalle() {
+	}
 
-    public void setIdPadronBaseDetalle(Long idPadronBaseDetalle) {
-        this.idPadronBaseDetalle = idPadronBaseDetalle;
-    }
-    
-    public Long getNumInscripcion() {
-        return numInscripcion;
-    }
+	public TbProyectoOtassPadronBaseDetalle(Long idPadronBaseDetalle) {
+		this.idPadronBaseDetalle = idPadronBaseDetalle;
+	}
 
-    public void setNumInscripcion(Long numInscripcion) {
-        this.numInscripcion = numInscripcion;
-    }
+	public Long getIdPadronBaseDetalle() {
+		return idPadronBaseDetalle;
+	}
 
-    public Integer getIdCorrCategoria() {
-        return idCorrCategoria;
-    }
+	public void setIdPadronBaseDetalle(Long idPadronBaseDetalle) {
+		this.idPadronBaseDetalle = idPadronBaseDetalle;
+	}
 
-    public void setIdCorrCategoria(Integer idCorrCategoria) {
-        this.idCorrCategoria = idCorrCategoria;
-    }
+	public Long getNumInscripcion() {
+		return numInscripcion;
+	}
 
-    public String getDescCategoria() {
-        return descCategoria;
-    }
+	public void setNumInscripcion(Long numInscripcion) {
+		this.numInscripcion = numInscripcion;
+	}
 
-    public void setDescCategoria(String descCategoria) {
-        this.descCategoria = descCategoria;
-    }
+	public Integer getIdCorrCategoria() {
+		return idCorrCategoria;
+	}
 
-    public Integer getNumMesesDeuda() {
-        return numMesesDeuda;
-    }
+	public void setIdCorrCategoria(Integer idCorrCategoria) {
+		this.idCorrCategoria = idCorrCategoria;
+	}
 
-    public void setNumMesesDeuda(Integer numMesesDeuda) {
-        this.numMesesDeuda = numMesesDeuda;
-    }
+	public String getDescCategoria() {
+		return descCategoria;
+	}
 
-    public BigDecimal getMontoMesesDeuda() {
-        return montoMesesDeuda;
-    }
+	public void setDescCategoria(String descCategoria) {
+		this.descCategoria = descCategoria;
+	}
 
-    public void setMontoMesesDeuda(BigDecimal montoMesesDeuda) {
-        this.montoMesesDeuda = montoMesesDeuda;
-    }
+	public Integer getNumMesesDeuda() {
+		return numMesesDeuda;
+	}
 
-    public BigDecimal getSaldoCtaCte() {
-        return saldoCtaCte;
-    }
+	public void setNumMesesDeuda(Integer numMesesDeuda) {
+		this.numMesesDeuda = numMesesDeuda;
+	}
 
-    public void setSaldoCtaCte(BigDecimal saldoCtaCte) {
-        this.saldoCtaCte = saldoCtaCte;
-    }
+	public BigDecimal getMontoMesesDeuda() {
+		return montoMesesDeuda;
+	}
 
-    public String getIdSituacionConaguaT() {
-        return idSituacionConaguaT;
-    }
+	public void setMontoMesesDeuda(BigDecimal montoMesesDeuda) {
+		this.montoMesesDeuda = montoMesesDeuda;
+	}
 
-    public void setIdSituacionConaguaT(String idSituacionConaguaT) {
-        this.idSituacionConaguaT = idSituacionConaguaT;
-    }
+	public BigDecimal getSaldoCtaCte() {
+		return saldoCtaCte;
+	}
 
-    public String getDesSituacionConaguaT() {
-        return desSituacionConaguaT;
-    }
+	public void setSaldoCtaCte(BigDecimal saldoCtaCte) {
+		this.saldoCtaCte = saldoCtaCte;
+	}
 
-    public void setDesSituacionConaguaT(String desSituacionConaguaT) {
-        this.desSituacionConaguaT = desSituacionConaguaT;
-    }
-    
-    public TbProyectoOtassZonal getTbProyectoOtassZonal() {
-        return tbProyectoOtassZonal;
-    }
+	public String getIdSituacionConaguaT() {
+		return idSituacionConaguaT;
+	}
 
-    public void setTbProyectoOtassZonal(TbProyectoOtassZonal tbProyectoOtassZonal) {
-        this.tbProyectoOtassZonal = tbProyectoOtassZonal;
-    }
+	public void setIdSituacionConaguaT(String idSituacionConaguaT) {
+		this.idSituacionConaguaT = idSituacionConaguaT;
+	}
 
-    public TbProyectoOtass getTbProyectoOtass() {
-        return tbProyectoOtass;
-    }
+	public String getDesSituacionConaguaT() {
+		return desSituacionConaguaT;
+	}
 
-    public void setTbProyectoOtass(TbProyectoOtass tbProyectoOtass) {
-        this.tbProyectoOtass = tbProyectoOtass;
-    }
+	public void setDesSituacionConaguaT(String desSituacionConaguaT) {
+		this.desSituacionConaguaT = desSituacionConaguaT;
+	}
 
-    public TbProyectoOtassPadronBase getTbProyectoOtassPadronBase() {
-        return tbProyectoOtassPadronBase;
-    }
+	public TbProyectoOtassZonal getTbProyectoOtassZonal() {
+		return tbProyectoOtassZonal;
+	}
 
-    public void setTbProyectoOtassPadronBase(TbProyectoOtassPadronBase tbProyectoOtassPadronBase) {
-        this.tbProyectoOtassPadronBase = tbProyectoOtassPadronBase;
-    }
-        
-    @Override
-    public int hashCode() {
-        int hash = 0;
-        hash += (idPadronBaseDetalle != null ? idPadronBaseDetalle.hashCode() : 0);
-        return hash;
-    }
+	public void setTbProyectoOtassZonal(TbProyectoOtassZonal tbProyectoOtassZonal) {
+		this.tbProyectoOtassZonal = tbProyectoOtassZonal;
+	}
 
-    @Override
-    public boolean equals(Object object) {
-        // TODO: Warning - this method won't work in the case the id fields are not set
-        if (!(object instanceof TbProyectoOtassPadronBaseDetalle)) {
-            return false;
-        }
-        TbProyectoOtassPadronBaseDetalle other = (TbProyectoOtassPadronBaseDetalle) object;
-        if ((this.idPadronBaseDetalle == null && other.idPadronBaseDetalle != null) || (this.idPadronBaseDetalle != null && !this.idPadronBaseDetalle.equals(other.idPadronBaseDetalle))) {
-            return false;
-        }
-        return true;
-    }
+	public TbProyectoOtass getTbProyectoOtass() {
+		return tbProyectoOtass;
+	}
 
-    @Override
-    public String toString() {
-        return "TbProyectoOtassPadronBaseDetalle{" + "idPadronBaseDetalle=" + idPadronBaseDetalle + ", numInscripcion=" + numInscripcion + ", idCorrCategoria=" + idCorrCategoria + ", descCategoria=" + descCategoria + ", numMesesDeuda=" + numMesesDeuda + ", montoMesesDeuda=" + montoMesesDeuda + ", saldoCtaCte=" + saldoCtaCte + ", idSituacionConaguaT=" + idSituacionConaguaT + ", desSituacionConaguaT=" + desSituacionConaguaT + '}';
-    }
-    
+	public void setTbProyectoOtass(TbProyectoOtass tbProyectoOtass) {
+		this.tbProyectoOtass = tbProyectoOtass;
+	}
+
+	public TbProyectoOtassPadronBase getTbProyectoOtassPadronBase() {
+		return tbProyectoOtassPadronBase;
+	}
+
+	public void setTbProyectoOtassPadronBase(TbProyectoOtassPadronBase tbProyectoOtassPadronBase) {
+		this.tbProyectoOtassPadronBase = tbProyectoOtassPadronBase;
+	}
+
+	@Override
+	public int hashCode() {
+		int hash = 0;
+		hash += (idPadronBaseDetalle != null ? idPadronBaseDetalle.hashCode() : 0);
+		return hash;
+	}
+
+	@Override
+	public boolean equals(Object object) {
+		// TODO: Warning - this method won't work in the case the id fields are not set
+		if (!(object instanceof TbProyectoOtassPadronBaseDetalle)) {
+			return false;
+		}
+		TbProyectoOtassPadronBaseDetalle other = (TbProyectoOtassPadronBaseDetalle) object;
+		if ((this.idPadronBaseDetalle == null && other.idPadronBaseDetalle != null)
+				|| (this.idPadronBaseDetalle != null && !this.idPadronBaseDetalle.equals(other.idPadronBaseDetalle))) {
+			return false;
+		}
+		return true;
+	}
+
+	@Override
+	public String toString() {
+		return "TbProyectoOtassPadronBaseDetalle{" + "idPadronBaseDetalle=" + idPadronBaseDetalle + ", numInscripcion="
+				+ numInscripcion + ", idCorrCategoria=" + idCorrCategoria + ", descCategoria=" + descCategoria
+				+ ", numMesesDeuda=" + numMesesDeuda + ", montoMesesDeuda=" + montoMesesDeuda + ", saldoCtaCte="
+				+ saldoCtaCte + ", idSituacionConaguaT=" + idSituacionConaguaT + ", desSituacionConaguaT="
+				+ desSituacionConaguaT + '}';
+	}
+
 }

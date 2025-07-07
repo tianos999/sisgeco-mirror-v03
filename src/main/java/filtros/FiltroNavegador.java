@@ -6,14 +6,14 @@ package filtros;
 
 import java.io.IOException;
 import java.util.ArrayList;
-import javax.servlet.Filter;
-import javax.servlet.FilterChain;
-import javax.servlet.FilterConfig;
-import javax.servlet.ServletException;
-import javax.servlet.ServletRequest;
-import javax.servlet.ServletResponse;
-import javax.servlet.http.HttpServletRequest;
-import javax.servlet.http.HttpServletResponse;
+import jakarta.servlet.Filter;
+import jakarta.servlet.FilterChain;
+import jakarta.servlet.FilterConfig;
+import jakarta.servlet.ServletException;
+import jakarta.servlet.ServletRequest;
+import jakarta.servlet.ServletResponse;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -27,7 +27,7 @@ public final class FiltroNavegador implements Filter {
     private final String USER_AGENT = "User-Agent";
 
     @Override
-    public void init(FilterConfig filterConfig) throws ServletException {        
+    public void init(FilterConfig filterConfig) throws ServletException {
         this.filterConfig = filterConfig;
         listaOmisos.add("http://localhost");
         listaOmisos.add("/servicioWeb");        
@@ -37,17 +37,13 @@ public final class FiltroNavegador implements Filter {
         listaOmisos.add("/filtronavegador.htm");
         listaOmisos.add("/js/jquery.client.js");
         listaOmisos.add("/js/jquery-1.5.min.js");
-        listaOmisos.add("/sisgecosoa/SISGECOREMOTING");                        
+        listaOmisos.add("/sisgecosoa/SISGECOREMOTING");
     }
 
     @Override
     public void doFilter(ServletRequest request, ServletResponse response, FilterChain chain) throws IOException, ServletException {
         HttpServletRequest httpServletRequest = ((HttpServletRequest) request);
-        HttpServletResponse httpServletResponse = ((HttpServletResponse) response);                
-//        String address = request.getRemoteAddr();
-//        String host = request.getRemoteHost();
-        //verlog.debug("IP = " + httpServletRequest.getRemoteAddr()+", HOSTNAME = "+httpServletRequest.getRemoteHost()+" ,AGENTE-DETECTADO = "+ httpServletRequest.getHeader("User-Agent").toLowerCase());
-        //verlog.debug(httpServletRequest.getRequestURL().toString());
+        HttpServletResponse httpServletResponse = ((HttpServletResponse) response);
         
         httpServletResponse.addHeader("Access-Control-Allow-Origin", "*");
         httpServletResponse.addHeader("Access-Control-Allow-Methods", "POST, GET, PUT, UPDATE, OPTIONS, DELETE");
@@ -72,7 +68,7 @@ public final class FiltroNavegador implements Filter {
             }
             if (!invalido) {
                 chain.doFilter(request, response);
-            } else {                
+            } else {
                 verlog.warn("NAVEGADOR INVALIDO DETECTADO :" + browser);
                 httpServletResponse.sendRedirect(httpServletRequest.getContextPath() + "/filtronavegador.htm");
             }

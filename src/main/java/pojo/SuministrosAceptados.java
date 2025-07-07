@@ -7,30 +7,30 @@ package pojo;
 
 import java.io.Serializable;
 import java.util.ArrayList;
-import to.TO_Suministro;
+
 import to.TO_SuministroDatos;
 
 /**
  *
  * @author Roberto Carlos
  */
-public class SuministrosAceptados implements Serializable{
-    
-    private ArrayList<TO_SuministroDatos> listaTOSuministroDatos;
+public class SuministrosAceptados implements Serializable {
 
-    public SuministrosAceptados() {
-    }
+	private ArrayList<TO_SuministroDatos> listaTOSuministroDatos;
 
-    public ArrayList<TO_SuministroDatos> getListaTOSuministroDatos() {
-        return listaTOSuministroDatos;
-    }
+	public SuministrosAceptados() {
+	}
 
-    public void setListaTOSuministroDatos(ArrayList<TO_SuministroDatos> listaTOSuministroDatos) {
-        this.listaTOSuministroDatos = listaTOSuministroDatos;
-    }
+	public ArrayList<TO_SuministroDatos> getListaTOSuministroDatos() {
+		return listaTOSuministroDatos;
+	}
 
-    @Override
-    public String toString() {
-        return "SuministrosAceptados{" + "listaTOSuministroDatos=" + listaTOSuministroDatos + '}';
-    }    
+	public void setListaTOSuministroDatos(ArrayList<TO_SuministroDatos> listaTOSuministroDatos) {
+		this.listaTOSuministroDatos = listaTOSuministroDatos;
+	}
+
+	@Override
+	public String toString() {
+		return "SuministrosAceptados{" + "listaTOSuministroDatos=" + listaTOSuministroDatos + '}';
+	}
 }

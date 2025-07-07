@@ -49,13 +49,11 @@ import java.util.Set;
 import mac.delegate.DelegateMAC;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.stereotype.Service;
 import pojo.ConvenioEncargatura;
 import pojo.DesagueIndustrial;
 
-/**
- *
- * @author cmop
- */
+@Service
 public class ServicioListas {
 
     private GestionDelegate gd;

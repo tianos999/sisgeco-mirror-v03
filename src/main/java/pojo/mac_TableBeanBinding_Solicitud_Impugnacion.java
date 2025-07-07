@@ -6,218 +6,216 @@
 package pojo;
 
 import java.io.Serializable;
-import javax.persistence.Entity;
-import javax.persistence.EntityResult;
-import javax.persistence.FieldResult;
-import javax.persistence.Id;
-import javax.persistence.NamedNativeQuery;
-import javax.persistence.SqlResultSetMapping;
-import javax.persistence.Transient;
+
+import jakarta.persistence.Entity;
+import jakarta.persistence.EntityResult;
+import jakarta.persistence.Id;
+import jakarta.persistence.NamedNativeQuery;
+import jakarta.persistence.SqlResultSetMapping;
+import jakarta.persistence.Transient;
 
 /**
  *
  * @author Pk
  */
 @Entity
-@NamedNativeQuery(name = "mac_TableBeanBinding_Solicitud_Impugnacion.getSolicitudImpugnacion",
-query = "select * from sp_mac_solicitud_impugnacion(?,?,?)",
-resultSetMapping = "mac_TableBeanBinding_getSolicitudImpugnacion")
+@NamedNativeQuery(name = "mac_TableBeanBinding_Solicitud_Impugnacion.getSolicitudImpugnacion", query = "select * from sp_mac_solicitud_impugnacion(?,?,?)", resultSetMapping = "mac_TableBeanBinding_getSolicitudImpugnacion")
 @SqlResultSetMapping(name = "mac_TableBeanBinding_getSolicitudImpugnacion", entities = {
-    @EntityResult(entityClass = mac_TableBeanBinding_Solicitud_Impugnacion.class)})
+		@EntityResult(entityClass = mac_TableBeanBinding_Solicitud_Impugnacion.class) })
 
 public class mac_TableBeanBinding_Solicitud_Impugnacion implements Serializable {
-       
-    private String nombreCompleto;
-    @Id
-    private Long numSolicitud;
-    private Integer idProvincia;
-    private Integer idDistrito;
-    private String fecha;
-    private Long numInscripcion;        
-    private String estadoSolicitud;    
-    private String telefonoCelular;    
-    private String email;
-    private Boolean flagHabilitado;    
-    private Long numSolicitudImpugnacion;
-    private Long idCorrTipoReclamoProblema;
-    @Transient
-    private String tipoReclamoProblema;    
-    @Transient
-    private String fundamentoReclamo;
-    @Transient
-    private String idCorrReclamoGenerado;
-    @Transient
-    private String fechaReclamoGenerado;
-    @Transient
-    private String idCorrTipoReclamoProblemaFinal;
-    @Transient
-    private String direccionPredio;
-    @Transient
-    private String observacionAdicional;
-    @Transient
-    private String requiereInspeccionFinal;
 
-    public mac_TableBeanBinding_Solicitud_Impugnacion() {
-    }
+	private String nombreCompleto;
+	@Id
+	private Long numSolicitud;
+	private Integer idProvincia;
+	private Integer idDistrito;
+	private String fecha;
+	private Long numInscripcion;
+	private String estadoSolicitud;
+	private String telefonoCelular;
+	private String email;
+	private Boolean flagHabilitado;
+	private Long numSolicitudImpugnacion;
+	private Long idCorrTipoReclamoProblema;
+	@Transient
+	private String tipoReclamoProblema;
+	@Transient
+	private String fundamentoReclamo;
+	@Transient
+	private String idCorrReclamoGenerado;
+	@Transient
+	private String fechaReclamoGenerado;
+	@Transient
+	private String idCorrTipoReclamoProblemaFinal;
+	@Transient
+	private String direccionPredio;
+	@Transient
+	private String observacionAdicional;
+	@Transient
+	private String requiereInspeccionFinal;
 
-    public String getNombreCompleto() {
-        return nombreCompleto;
-    }
+	public mac_TableBeanBinding_Solicitud_Impugnacion() {
+	}
 
-    public void setNombreCompleto(String nombreCompleto) {
-        this.nombreCompleto = nombreCompleto;
-    }
+	public String getNombreCompleto() {
+		return nombreCompleto;
+	}
 
-    public Long getNumSolicitud() {
-        return numSolicitud;
-    }
+	public void setNombreCompleto(String nombreCompleto) {
+		this.nombreCompleto = nombreCompleto;
+	}
 
-    public void setNumSolicitud(Long numSolicitud) {
-        this.numSolicitud = numSolicitud;
-    }
+	public Long getNumSolicitud() {
+		return numSolicitud;
+	}
 
-    public Integer getIdProvincia() {
-        return idProvincia;
-    }
+	public void setNumSolicitud(Long numSolicitud) {
+		this.numSolicitud = numSolicitud;
+	}
 
-    public void setIdProvincia(Integer idProvincia) {
-        this.idProvincia = idProvincia;
-    }
+	public Integer getIdProvincia() {
+		return idProvincia;
+	}
 
-    public Integer getIdDistrito() {
-        return idDistrito;
-    }
+	public void setIdProvincia(Integer idProvincia) {
+		this.idProvincia = idProvincia;
+	}
 
-    public void setIdDistrito(Integer idDistrito) {
-        this.idDistrito = idDistrito;
-    }
+	public Integer getIdDistrito() {
+		return idDistrito;
+	}
 
-    public String getFecha() {
-        return fecha;
-    }
+	public void setIdDistrito(Integer idDistrito) {
+		this.idDistrito = idDistrito;
+	}
 
-    public void setFecha(String fecha) {
-        this.fecha = fecha;
-    }
+	public String getFecha() {
+		return fecha;
+	}
 
-    public Long getNumInscripcion() {
-        return numInscripcion;
-    }
+	public void setFecha(String fecha) {
+		this.fecha = fecha;
+	}
 
-    public void setNumInscripcion(Long numInscripcion) {
-        this.numInscripcion = numInscripcion;
-    }
+	public Long getNumInscripcion() {
+		return numInscripcion;
+	}
 
-    public String getEstadoSolicitud() {
-        return estadoSolicitud;
-    }
+	public void setNumInscripcion(Long numInscripcion) {
+		this.numInscripcion = numInscripcion;
+	}
 
-    public void setEstadoSolicitud(String estadoSolicitud) {
-        this.estadoSolicitud = estadoSolicitud;
-    }
+	public String getEstadoSolicitud() {
+		return estadoSolicitud;
+	}
 
-    public String getTelefonoCelular() {
-        return telefonoCelular;
-    }
+	public void setEstadoSolicitud(String estadoSolicitud) {
+		this.estadoSolicitud = estadoSolicitud;
+	}
 
-    public void setTelefonoCelular(String telefonoCelular) {
-        this.telefonoCelular = telefonoCelular;
-    }
+	public String getTelefonoCelular() {
+		return telefonoCelular;
+	}
 
-    public String getEmail() {
-        return email;
-    }
+	public void setTelefonoCelular(String telefonoCelular) {
+		this.telefonoCelular = telefonoCelular;
+	}
 
-    public void setEmail(String email) {
-        this.email = email;
-    }
+	public String getEmail() {
+		return email;
+	}
 
-    public Boolean getFlagHabilitado() {
-        return flagHabilitado;
-    }
+	public void setEmail(String email) {
+		this.email = email;
+	}
 
-    public void setFlagHabilitado(Boolean flagHabilitado) {
-        this.flagHabilitado = flagHabilitado;
-    }
+	public Boolean getFlagHabilitado() {
+		return flagHabilitado;
+	}
 
-    public Long getNumSolicitudImpugnacion() {
-        return numSolicitudImpugnacion;
-    }
+	public void setFlagHabilitado(Boolean flagHabilitado) {
+		this.flagHabilitado = flagHabilitado;
+	}
 
-    public void setNumSolicitudImpugnacion(Long numSolicitudImpugnacion) {
-        this.numSolicitudImpugnacion = numSolicitudImpugnacion;
-    }
-    
-    public Long getIdCorrTipoReclamoProblema() {
-        return idCorrTipoReclamoProblema;
-    }
+	public Long getNumSolicitudImpugnacion() {
+		return numSolicitudImpugnacion;
+	}
 
-    public void setIdCorrTipoReclamoProblema(Long idCorrTipoReclamoProblema) {
-        this.idCorrTipoReclamoProblema = idCorrTipoReclamoProblema;
-    }
+	public void setNumSolicitudImpugnacion(Long numSolicitudImpugnacion) {
+		this.numSolicitudImpugnacion = numSolicitudImpugnacion;
+	}
 
-    public String getTipoReclamoProblema() {
-        return tipoReclamoProblema;
-    }
+	public Long getIdCorrTipoReclamoProblema() {
+		return idCorrTipoReclamoProblema;
+	}
 
-    public void setTipoReclamoProblema(String tipoReclamoProblema) {
-        this.tipoReclamoProblema = tipoReclamoProblema;
-    }
+	public void setIdCorrTipoReclamoProblema(Long idCorrTipoReclamoProblema) {
+		this.idCorrTipoReclamoProblema = idCorrTipoReclamoProblema;
+	}
 
-    public String getFundamentoReclamo() {
-        return fundamentoReclamo;
-    }
+	public String getTipoReclamoProblema() {
+		return tipoReclamoProblema;
+	}
 
-    public void setFundamentoReclamo(String fundamentoReclamo) {
-        this.fundamentoReclamo = fundamentoReclamo;
-    }
+	public void setTipoReclamoProblema(String tipoReclamoProblema) {
+		this.tipoReclamoProblema = tipoReclamoProblema;
+	}
 
-    public String getIdCorrReclamoGenerado() {
-        return idCorrReclamoGenerado;
-    }
+	public String getFundamentoReclamo() {
+		return fundamentoReclamo;
+	}
 
-    public void setIdCorrReclamoGenerado(String idCorrReclamoGenerado) {
-        this.idCorrReclamoGenerado = idCorrReclamoGenerado;
-    }
+	public void setFundamentoReclamo(String fundamentoReclamo) {
+		this.fundamentoReclamo = fundamentoReclamo;
+	}
 
-    public String getFechaReclamoGenerado() {
-        return fechaReclamoGenerado;
-    }
+	public String getIdCorrReclamoGenerado() {
+		return idCorrReclamoGenerado;
+	}
 
-    public void setFechaReclamoGenerado(String fechaReclamoGenerado) {
-        this.fechaReclamoGenerado = fechaReclamoGenerado;
-    }
+	public void setIdCorrReclamoGenerado(String idCorrReclamoGenerado) {
+		this.idCorrReclamoGenerado = idCorrReclamoGenerado;
+	}
 
-    public String getIdCorrTipoReclamoProblemaFinal() {
-        return idCorrTipoReclamoProblemaFinal;
-    }
+	public String getFechaReclamoGenerado() {
+		return fechaReclamoGenerado;
+	}
 
-    public void setIdCorrTipoReclamoProblemaFinal(String idCorrTipoReclamoProblemaFinal) {
-        this.idCorrTipoReclamoProblemaFinal = idCorrTipoReclamoProblemaFinal;
-    }
+	public void setFechaReclamoGenerado(String fechaReclamoGenerado) {
+		this.fechaReclamoGenerado = fechaReclamoGenerado;
+	}
 
-    public String getDireccionPredio() {
-        return direccionPredio;
-    }
+	public String getIdCorrTipoReclamoProblemaFinal() {
+		return idCorrTipoReclamoProblemaFinal;
+	}
 
-    public void setDireccionPredio(String direccionPredio) {
-        this.direccionPredio = direccionPredio;
-    }
+	public void setIdCorrTipoReclamoProblemaFinal(String idCorrTipoReclamoProblemaFinal) {
+		this.idCorrTipoReclamoProblemaFinal = idCorrTipoReclamoProblemaFinal;
+	}
 
-    public String getObservacionAdicional() {
-        return observacionAdicional;
-    }
+	public String getDireccionPredio() {
+		return direccionPredio;
+	}
 
-    public void setObservacionAdicional(String observacionAdicional) {
-        this.observacionAdicional = observacionAdicional;
-    }
+	public void setDireccionPredio(String direccionPredio) {
+		this.direccionPredio = direccionPredio;
+	}
 
-    public String getRequiereInspeccionFinal() {
-        return requiereInspeccionFinal;
-    }
+	public String getObservacionAdicional() {
+		return observacionAdicional;
+	}
 
-    public void setRequiereInspeccionFinal(String requiereInspeccionFinal) {
-        this.requiereInspeccionFinal = requiereInspeccionFinal;
-    }
-    
+	public void setObservacionAdicional(String observacionAdicional) {
+		this.observacionAdicional = observacionAdicional;
+	}
+
+	public String getRequiereInspeccionFinal() {
+		return requiereInspeccionFinal;
+	}
+
+	public void setRequiereInspeccionFinal(String requiereInspeccionFinal) {
+		this.requiereInspeccionFinal = requiereInspeccionFinal;
+	}
+
 }

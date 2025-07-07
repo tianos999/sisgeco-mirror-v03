@@ -73,7 +73,7 @@ public class TO_TipoReclamoProblema {
         this.otroCampo = otroCampo;
     }
 
-    public Boolean getFlagRequiereInspeccion() { //con isFlagRequiereInspeccion() no se envía dentro del json a la vista
+    public Boolean getFlagRequiereInspeccion() { //con isFlagRequiereInspeccion() no se envia dentro del json a la vista
         return flagRequiereInspeccion;
     }
 

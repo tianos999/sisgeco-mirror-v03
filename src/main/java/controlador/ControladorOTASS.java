@@ -27,8 +27,8 @@ import java.util.Date;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-import javax.servlet.http.HttpServletRequest;
-import javax.servlet.http.HttpServletResponse;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
 import net.sf.jasperreports.engine.JasperPrint;
 import net.sf.json.JSONSerializer;
 import net.sf.json.JsonConfig;
@@ -461,7 +461,7 @@ public class ControladorOTASS {
             parametros.put("idPadron", idPadron);            
             parametros.put("fechaInicio", fechaInicio);
             parametros.put("fechaFin", fechaFin);            
-            utiles_Reporte.generarReporteWeb(format, parametros, null, "Rep_Ota_Monitoreo_Proyecto_Otass_Pagos_Suministros.jasper", request, response, "REPORTE PAGOS DE PADRON N° " + idPadron);
+            utiles_Reporte.generarReporteWeb(format, parametros, null, "Rep_Ota_Monitoreo_Proyecto_Otass_Pagos_Suministros.jasper", request, response, "REPORTE PAGOS DE PADRON Nro " + idPadron);
             otassBusinessLocal.registrarOtassLog(Parametro.idTipoLog_EXPORTAR.getInteger(), "MONITOREO DE PROYECTOS OTASS", null, null, "sp_ota_pagos_suministros("+ idPadron +", "+ Fecha.cambiarFormatoInmediato(fechaInicio, Fecha.DATE_FORMAT_DEFAULT)  +", "+ Fecha.cambiarFormatoInmediato(fechaFin, Fecha.DATE_FORMAT_DEFAULT)  + ")", null, null, null, null, null, null);
                                 
         } catch (ExceptionComercial e) {
@@ -512,7 +512,7 @@ public class ControladorOTASS {
             Ota_TableBeanBinding_Proyecto_Otass ota_TableBeanBinding_Proyecto_Otass = otassBusinessLocal.buscarProyectoOtass(idProyectoOtass);
             rpta.setId(TO_Respuesta.EXITO);
             rpta.setData(JSONSerializer.toJSON(ota_TableBeanBinding_Proyecto_Otass).toString());
-            rpta.setMensaje("SE ENCONTRÓ PROYECTO OTASS");
+            rpta.setMensaje("SE ENCONTRÃ“ PROYECTO OTASS");
         } catch (ExceptionComercial e) {
             rpta.setId(TO_Respuesta.FRACASO);
             rpta.setMensaje(e.toString());
@@ -533,7 +533,7 @@ public class ControladorOTASS {
             otassBusinessLocal.eliminarProyectoOtass(idProyectoOtass);            
             rpta.setId(TO_Respuesta.EXITO);
             rpta.setData(idProyectoOtass.toString());
-            rpta.setMensaje("SE ELIMINÓ CORRECTAMENTE EL PROYECTO OTASS");            
+            rpta.setMensaje("SE ELIMINÃ“ CORRECTAMENTE EL PROYECTO OTASS");            
         } catch (ExceptionComercial e) {
             rpta.setId(TO_Respuesta.FRACASO);
             rpta.setMensaje(e.toString());
@@ -582,7 +582,7 @@ public class ControladorOTASS {
             Ota_TableBeanBinding_Proyecto_Otass_Zonal ota_TableBeanBinding_Proyecto_Otass_Zonal = otassBusinessLocal.buscarProyectoOtassZonal(idProyectoOtassZonal);
             rpta.setId(TO_Respuesta.EXITO);
             rpta.setData(JSONSerializer.toJSON(ota_TableBeanBinding_Proyecto_Otass_Zonal).toString());
-            rpta.setMensaje("SE ENCONTRÓ PROYECTO OTASS ZONAL");
+            rpta.setMensaje("SE ENCONTRÃ“ PROYECTO OTASS ZONAL");
         } catch (ExceptionComercial e) {
             rpta.setId(TO_Respuesta.FRACASO);
             rpta.setMensaje(e.toString());
@@ -603,7 +603,7 @@ public class ControladorOTASS {
             otassBusinessLocal.eliminarProyectoOtassZonal(idProyectoOtassZonal);
             rpta.setId(TO_Respuesta.EXITO);
             rpta.setData(idProyectoOtassZonal.toString());
-            rpta.setMensaje("SE ELIMINÓ CORRECTAMENTE EL PROYECTO OTASS ZONAL");            
+            rpta.setMensaje("SE ELIMINÃ“ CORRECTAMENTE EL PROYECTO OTASS ZONAL");            
         } catch (ExceptionComercial e) {
             rpta.setId(TO_Respuesta.FRACASO);
             rpta.setMensaje(e.toString());
@@ -666,7 +666,7 @@ public class ControladorOTASS {
             Ota_TableBeanBinding_Padron ota_TableBeanBinding_Padron = otassBusinessLocal.buscarPadron(idPadron);
             rpta.setId(TO_Respuesta.EXITO);
             rpta.setData(JSONSerializer.toJSON(ota_TableBeanBinding_Padron).toString());
-            rpta.setMensaje("SE ENCONTRÓ PADRON");
+            rpta.setMensaje("SE ENCONTRÃ“ PADRON");
         } catch (ExceptionComercial e) {
             rpta.setId(TO_Respuesta.FRACASO);
             rpta.setMensaje(e.toString());
@@ -709,7 +709,7 @@ public class ControladorOTASS {
             Long idPadronBase = Util_Request.getLong(request, "idPadronBase");            
             List<Ota_TableBeanBinding_Padron_Base_Detalle> lista = otassBusinessLocal.buscarPadronBaseDetalles(idPadronBase);
             if (lista != null && !lista.isEmpty()) {                
-                respuesta.setMensaje(lista.size() + " ELEMENTOS ENCONTRADOS DEL PADRON N° " + idPadronBase);
+                respuesta.setMensaje(lista.size() + " ELEMENTOS ENCONTRADOS DEL PADRON Nro " + idPadronBase);
                 respuesta.setId(TO_Respuesta.EXITO);
                 respuesta.setData(JSONSerializer.toJSON(lista).toString());
             } else {
@@ -758,7 +758,7 @@ public class ControladorOTASS {
                 JsonConfig x = new JsonConfig();                
                 JSON_Util.registrarValorPorDefecto(x, Integer.class, "");
                 JSON_Util.registrarValorPorDefecto(x, BigDecimal.class, "");                
-                respuesta.setMensaje(lista.size() + " ELEMENTOS ENCONTRADOS DEL PADRON N° " + idPadron);
+                respuesta.setMensaje(lista.size() + " ELEMENTOS ENCONTRADOS DEL PADRON Nro " + idPadron);
                 respuesta.setId(TO_Respuesta.EXITO);
                 respuesta.setData(JSONSerializer.toJSON(lista, x).toString());
             } else {
@@ -868,7 +868,7 @@ public class ControladorOTASS {
             TO_PersonaOtass tO_PersonaOtass = otassBusinessLocal.buscarPersonaOtass(dni);
             rpta.setId(TO_Respuesta.EXITO);
             rpta.setData(JSONSerializer.toJSON(tO_PersonaOtass).toString());
-            rpta.setMensaje("SE ENCONTRÓ A PERSONA");
+            rpta.setMensaje("SE ENCONTRÃ“ A PERSONA");
         } catch (ExceptionComercial e) {
             rpta.setId(TO_Respuesta.FRACASO);
             rpta.setMensaje(e.toString());
@@ -917,7 +917,7 @@ public class ControladorOTASS {
             otassBusinessLocal.eliminarPersonaOtass(idPersona);            
             rpta.setId(TO_Respuesta.EXITO);
             rpta.setData(idPersona);
-            rpta.setMensaje("SE ELIMINÓ CORRECTAMENTE A LA PERSONA");            
+            rpta.setMensaje("SE ELIMINÃ“ CORRECTAMENTE A LA PERSONA");            
         } catch (ExceptionComercial e) {
             rpta.setId(TO_Respuesta.FRACASO);
             rpta.setMensaje(e.toString());
@@ -972,7 +972,7 @@ public class ControladorOTASS {
             TO_UserSistema tO_UserSistema = otassBusinessLocal.buscarUsuarioSisgeco(dni);
             rpta.setId(TO_Respuesta.EXITO);
             rpta.setData(JSONSerializer.toJSON(tO_UserSistema).toString());
-            rpta.setMensaje("SE ENCONTRÓ A USUARIO");
+            rpta.setMensaje("SE ENCONTRÃ“ A USUARIO");
         } catch (ExceptionComercial e) {
             rpta.setId(TO_Respuesta.FRACASO);
             rpta.setMensaje(e.toString());
@@ -1114,7 +1114,7 @@ public class ControladorOTASS {
             TO_UserSistema tO_UserSistema = otassBusinessLocal.buscarPersonaOtassParaRegistrarMeta(dni);
             rpta.setId(TO_Respuesta.EXITO);
             rpta.setData(JSONSerializer.toJSON(tO_UserSistema).toString());
-            rpta.setMensaje("SE ENCONTRÓ A PERSONA");
+            rpta.setMensaje("SE ENCONTRÃ“ A PERSONA");
         } catch (ExceptionComercial e) {
             rpta.setId(TO_Respuesta.FRACASO);
             rpta.setMensaje(e.toString());
@@ -1168,7 +1168,7 @@ public class ControladorOTASS {
             Ota_TableBeanBinding_Meta_Detalle ota_TableBeanBinding_Meta_Detalle = otassBusinessLocal.buscarMetaDetalle(idMetaDetalle);
             rpta.setId(TO_Respuesta.EXITO);
             rpta.setData(JSONSerializer.toJSON(ota_TableBeanBinding_Meta_Detalle).toString());
-            rpta.setMensaje("SE ENCONTRÓ RESULTADO");
+            rpta.setMensaje("SE ENCONTRÃ“ RESULTADO");
         } catch (ExceptionComercial e) {
             rpta.setId(TO_Respuesta.FRACASO);
             rpta.setMensaje(e.toString());
@@ -1188,7 +1188,7 @@ public class ControladorOTASS {
             otassBusinessLocal.eliminarMetaDetalle(idMetaDetalle);            
             rpta.setId(TO_Respuesta.EXITO);
             rpta.setData(idMetaDetalle.toString());
-            rpta.setMensaje("SE ELIMINÓ CORRECTAMENTE LA META DETALLE");            
+            rpta.setMensaje("SE ELIMINÃ“ CORRECTAMENTE LA META DETALLE");            
         } catch (ExceptionComercial e) {
             rpta.setId(TO_Respuesta.FRACASO);
             rpta.setMensaje(e.toString());
@@ -1349,7 +1349,7 @@ public class ControladorOTASS {
             Ota_TableBeanBinding_Meta_Detalle ota_TableBeanBinding_Meta_Detalle = otassBusinessLocal.buscarMetaDetalle(idBienServicioDetalle);
             rpta.setId(TO_Respuesta.EXITO);
             rpta.setData(JSONSerializer.toJSON(ota_TableBeanBinding_Meta_Detalle).toString());
-            rpta.setMensaje("SE ENCONTRÓ RESULTADO");
+            rpta.setMensaje("SE ENCONTRÃ“ RESULTADO");
         } catch (ExceptionComercial e) {
             rpta.setId(TO_Respuesta.FRACASO);
             rpta.setMensaje(e.toString());
@@ -1369,7 +1369,7 @@ public class ControladorOTASS {
             otassBusinessLocal.eliminarBienesServiciosMetaDetalle(idBienServicioDetalle);            
             rpta.setId(TO_Respuesta.EXITO);
             rpta.setData(idBienServicioDetalle.toString());
-            rpta.setMensaje("SE ELIMINÓ CORRECTAMENTE LA META DETALLE DEL BIEN O SERVICIO");            
+            rpta.setMensaje("SE ELIMINÃ“ CORRECTAMENTE LA META DETALLE DEL BIEN O SERVICIO");            
         } catch (ExceptionComercial e) {
             rpta.setId(TO_Respuesta.FRACASO);
             rpta.setMensaje(e.toString());
@@ -1427,7 +1427,7 @@ public class ControladorOTASS {
             Ota_TableBeanBinding_Documento_Sustento ota_TableBeanBinding_Documento_Sustento = otassBusinessLocal.buscarDocumentoSustento(idDocumentoSustento);
             rpta.setId(TO_Respuesta.EXITO);
             rpta.setData(JSONSerializer.toJSON(ota_TableBeanBinding_Documento_Sustento).toString());
-            rpta.setMensaje("SE ENCONTRÓ RESULTADO");
+            rpta.setMensaje("SE ENCONTRÃ“ RESULTADO");
         } catch (ExceptionComercial e) {
             rpta.setId(TO_Respuesta.FRACASO);
             rpta.setMensaje(e.toString());
@@ -1450,10 +1450,10 @@ public class ControladorOTASS {
             if(ota_TableBeanBinding_Documento_Sustento != null){
                 rpta.setId(TO_Respuesta.EXITO);
                 rpta.setData(JSONSerializer.toJSON(ota_TableBeanBinding_Documento_Sustento).toString());
-                rpta.setMensaje("SE ENCONTRÓ DATOS DE ÚLTIMO DOCUMENTO ORIGEN");
+                rpta.setMensaje("SE ENCONTRÃ“ DATOS DE ÃšLTIMO DOCUMENTO ORIGEN");
             } else{
                 rpta.setId(TO_Respuesta.FRACASO);                
-                rpta.setMensaje("NO SE ENCONTRÓ DATOS DE ÚLTIMO DOCUMENTO ORIGEN");
+                rpta.setMensaje("NO SE ENCONTRÃ“ DATOS DE ÃšLTIMO DOCUMENTO ORIGEN");
             }            
         } catch (ExceptionComercial e) { 
             rpta.setId(TO_Respuesta.FRACASO);
@@ -1475,7 +1475,7 @@ public class ControladorOTASS {
             otassBusinessLocal.eliminarDocumentoSustento(idDocumentoSustento);
             rpta.setId(TO_Respuesta.EXITO);
             rpta.setData(idDocumentoSustento.toString());
-            rpta.setMensaje("SE ELIMINÓ CORRECTAMENTE EL DOCUMENTO SUSTENTO");
+            rpta.setMensaje("SE ELIMINÃ“ CORRECTAMENTE EL DOCUMENTO SUSTENTO");
         } catch (ExceptionComercial e) {
             rpta.setId(TO_Respuesta.FRACASO);
             rpta.setMensaje(e.toString());
@@ -1589,7 +1589,7 @@ public class ControladorOTASS {
             Ota_TableBeanBinding_Bienes_Servicios ota_TableBeanBinding_Bienes_Servicios = otassBusinessLocal.buscarBienesServicios(idBienServicio);
             rpta.setId(TO_Respuesta.EXITO);
             rpta.setData(JSONSerializer.toJSON(ota_TableBeanBinding_Bienes_Servicios).toString());
-            rpta.setMensaje("SE ENCONTRÓ RESULTADO");
+            rpta.setMensaje("SE ENCONTRÃ“ RESULTADO");
         } catch (ExceptionComercial e) {
             rpta.setId(TO_Respuesta.FRACASO);
             rpta.setMensaje(e.toString());
@@ -1610,7 +1610,7 @@ public class ControladorOTASS {
             otassBusinessLocal.eliminarBienesServicios(idBienServicio);
             rpta.setId(TO_Respuesta.EXITO);
             rpta.setData(idBienServicio.toString());
-            rpta.setMensaje("SE ELIMINÓ CORRECTAMENTE EL BIENES SERVICIOS");
+            rpta.setMensaje("SE ELIMINÃ“ CORRECTAMENTE EL BIENES SERVICIOS");
         } catch (ExceptionComercial e) {
             rpta.setId(TO_Respuesta.FRACASO);
             rpta.setMensaje(e.toString());
@@ -1683,7 +1683,7 @@ public class ControladorOTASS {
             Ota_TableBeanBinding_Saldo ota_TableBeanBinding_Saldo = otassBusinessLocal.buscarSaldo(idSaldo);
             rpta.setId(TO_Respuesta.EXITO);
             rpta.setData(JSONSerializer.toJSON(ota_TableBeanBinding_Saldo).toString());
-            rpta.setMensaje("SE ENCONTRÓ RESULTADO");
+            rpta.setMensaje("SE ENCONTRÃ“ RESULTADO");
         } catch (ExceptionComercial e) {
             rpta.setId(TO_Respuesta.FRACASO);
             rpta.setMensaje(e.toString());
@@ -1704,7 +1704,7 @@ public class ControladorOTASS {
             otassBusinessLocal.eliminarSaldo(idSaldo);
             rpta.setId(TO_Respuesta.EXITO);
             rpta.setData(idSaldo.toString());
-            rpta.setMensaje("SE ELIMINÓ CORRECTAMENTE EL SALDO");
+            rpta.setMensaje("SE ELIMINÃ“ CORRECTAMENTE EL SALDO");
         } catch (ExceptionComercial e) {
             rpta.setId(TO_Respuesta.FRACASO);
             rpta.setMensaje(e.toString());

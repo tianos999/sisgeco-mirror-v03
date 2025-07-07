@@ -127,7 +127,7 @@ function cargarInfraestructuras_CALREP(tipoBusqueda, idProvincia, idDistrito, id
     }
 
     if (lugarSeleccionado) {
-        metodosJava.obtenerListadoPuntosPorDistrito(tipoBusqueda, idProvincia, idDistrito, idZonal, idTipoInfraestructura, {
+        /*metodosJava.obtenerListadoPuntosPorDistrito(tipoBusqueda, idProvincia, idDistrito, idZonal, idTipoInfraestructura, {
             callback: function (data) {
                 var datajson = JSON.parse(decodificaHtml(data));
                 var datos = JSON.parse(datajson.data);
@@ -143,7 +143,46 @@ function cargarInfraestructuras_CALREP(tipoBusqueda, idProvincia, idDistrito, id
                     $("#msjREP_CAL").html("<span class='lbFracaso'>NO SE ENCONTRARON INFRAESTRUCTURAS </span>");
                 }
             }
-        });
+        });*/
+		
+		function obtenerListadoPuntosPorDistrito(data) {
+            var datajson = JSON.parse(decodificaHtml(data));
+            var datos = JSON.parse(datajson.data);
+            cargaDataAutoComp(datos, "#txtIdInfraestructuraRep_Cal", "#txtDescInfraestructuraRep_Cal", "#txtIdInfraestructuraRep_Cal", function () {
+            }, null, null);
+            $("#txtIdInfraestructuraRep_Cal").val('');
+            $("#txtDescInfraestructuraRep_Cal").val('');
+            if (datos != "") {
+                $("#txtIdInfraestructuraRep_Cal").focus();
+                $("#msjREP_CAL").html("<span class='lbinfo'>SE CARGARON INFRAESTRUCTURAS CORRECTAMENTE</span>");
+            } else {
+                $("#txtIdTipoInfraestructuraRep_Cal").focus();
+                $("#msjREP_CAL").html("<span class='lbFracaso'>NO SE ENCONTRARON INFRAESTRUCTURAS </span>");
+            }
+        }
+		   
+		const params = new URLSearchParams({
+						tipoBusqueda:1, 
+						idProvincia:$("#txt_idZonalPIPF").val(), 
+						idDistrito:$("#txt_idLocalidadPIPF").val(), 
+						idZonal:0, 
+						categoriaPunto:$("#txt_idTipoFuentePIPF").val()
+		  });
+
+		  fetch(`/SistemaComercialEPS/api/metodos/listado-puntos-distrito?${params}`)
+		    .then(response => {
+		      if (!response.ok) {
+		        throw new Error(`HTTP error! status: ${response.status}`);
+		      }
+		      return response.json();
+		    })
+		    .then(data => {
+		      console.log('Resultado:', data);
+			  obtenerListadoPuntosPorDistrito(data);
+		    })
+		    .catch(error => {
+		      console.error('Error al hacer fetch:', error);
+		    });
     }
 }
 

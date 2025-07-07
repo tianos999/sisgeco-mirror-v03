@@ -10,5 +10,5 @@ package recaudacion.business;
  * @author denyl
  */
 class TableBeanBinding_App_Gotita_Cliente {
-    
+
 }

@@ -1,7 +1,3 @@
-/*
- * To change this template, choose Tools | Templates
- * and open the template in the editor.
- */
 package incidencias.facade;
 
 import comercial.entity.TbIncidencia;
@@ -10,7 +6,7 @@ import comercial.entity.TbTipoIncidencia;
 import incidencias.business.IncidenciasBusinessLocal;
 import java.util.Date;
 import java.util.List;
-import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
 import pojo.AccionIncidencia;
 import pojo.Incidencia;
 
@@ -18,9 +14,11 @@ import pojo.Incidencia;
  *
  * @author aandres
  */
-public class IncidenciasFacade implements IncidenciasFacadeLocal {
 
-    @Autowired
+@Service("incidenciasFacade")
+public class IncidenciasFacade implements IncidenciasFacadeLocal {
+	
+	private static final long serialVersionUID = 1L;
     private IncidenciasBusinessLocal incidenciasBusinessLocal;
 
     @Override

@@ -11,128 +11,128 @@ import java.math.BigInteger;
  *
  * @author test
  */
-public class FactibilidadCasosEspeciales implements Serializable{
-    
-    private BigInteger numFactibilidad;
-    private Boolean flagConjuntoHabitacional;//antes flagDomestico
-    private Boolean flagPotencialUsuarioNoDomestico;//antes flagNoDomestico
-    private Boolean flagEdificioMultifamiliar;//antes flagEdificacionPropiedadHorizontal
-    private Boolean flagIndependizacion;
-    private Boolean flagSubdivisionPropiedad;
-    private Boolean flagAcumulacionPredios;
-    private Boolean flagConexionesAdicionalesALasExistentes;//antes flagSolicitaMultipleConexiones
-    private Boolean flagAmpliacionDiametro;
-    private Boolean flagReubicacionConexion;
-    private Boolean flagHabilitacionUrbana;//antes flagNuevasHabilitacionesUrbanas
-    private Boolean flagPiletasPublicas;
-    private Boolean flagServicioTemporal;
-    
-    public FactibilidadCasosEspeciales(){
-        
-    }
+public class FactibilidadCasosEspeciales implements Serializable {
 
-    public BigInteger getNumFactibilidad() {
-        return numFactibilidad;
-    }
+	private BigInteger numFactibilidad;
+	private Boolean flagConjuntoHabitacional;// antes flagDomestico
+	private Boolean flagPotencialUsuarioNoDomestico;// antes flagNoDomestico
+	private Boolean flagEdificioMultifamiliar;// antes flagEdificacionPropiedadHorizontal
+	private Boolean flagIndependizacion;
+	private Boolean flagSubdivisionPropiedad;
+	private Boolean flagAcumulacionPredios;
+	private Boolean flagConexionesAdicionalesALasExistentes;// antes flagSolicitaMultipleConexiones
+	private Boolean flagAmpliacionDiametro;
+	private Boolean flagReubicacionConexion;
+	private Boolean flagHabilitacionUrbana;// antes flagNuevasHabilitacionesUrbanas
+	private Boolean flagPiletasPublicas;
+	private Boolean flagServicioTemporal;
 
-    public void setNumFactibilidad(BigInteger numFactibilidad) {
-        this.numFactibilidad = numFactibilidad;
-    }
-    
-    public Boolean getFlagConjuntoHabitacional() {
-        return flagConjuntoHabitacional;
-    }
+	public FactibilidadCasosEspeciales() {
 
-    public void setConjuntoHabitacional(Boolean flagConjuntoHabitacional) {
-        this.flagConjuntoHabitacional = flagConjuntoHabitacional;
-    }
+	}
 
-    public Boolean getFlagAcumulacionPredios() {
-        return flagAcumulacionPredios;
-    }
+	public BigInteger getNumFactibilidad() {
+		return numFactibilidad;
+	}
 
-    public void setFlagAcumulacionPredios(Boolean flagAcumulacionPredios) {
-        this.flagAcumulacionPredios = flagAcumulacionPredios;
-    }
+	public void setNumFactibilidad(BigInteger numFactibilidad) {
+		this.numFactibilidad = numFactibilidad;
+	}
 
-    public Boolean getFlagAmpliacionDiametro() {
-        return flagAmpliacionDiametro;
-    }
+	public Boolean getFlagConjuntoHabitacional() {
+		return flagConjuntoHabitacional;
+	}
 
-    public void setFlagAmpliacionDiametro(Boolean flagAmpliacionDiametro) {
-        this.flagAmpliacionDiametro = flagAmpliacionDiametro;
-    }
+	public void setConjuntoHabitacional(Boolean flagConjuntoHabitacional) {
+		this.flagConjuntoHabitacional = flagConjuntoHabitacional;
+	}
 
-    public Boolean getFlagIndependizacion() {
-        return flagIndependizacion;
-    }
+	public Boolean getFlagAcumulacionPredios() {
+		return flagAcumulacionPredios;
+	}
 
-    public void setFlagIndependizacion(Boolean flagIndependizacion) {
-        this.flagIndependizacion = flagIndependizacion;
-    }
+	public void setFlagAcumulacionPredios(Boolean flagAcumulacionPredios) {
+		this.flagAcumulacionPredios = flagAcumulacionPredios;
+	}
 
-    public Boolean getFlagPotencialUsuarioNoDomestico() {
-        return flagPotencialUsuarioNoDomestico;
-    }
+	public Boolean getFlagAmpliacionDiametro() {
+		return flagAmpliacionDiametro;
+	}
 
-    public void setFlagPotencialUsuarioNoDomestico(Boolean flagPotencialUsuarioNoDomestico) {
-        this.flagPotencialUsuarioNoDomestico = flagPotencialUsuarioNoDomestico;
-    }
+	public void setFlagAmpliacionDiametro(Boolean flagAmpliacionDiametro) {
+		this.flagAmpliacionDiametro = flagAmpliacionDiametro;
+	}
 
-    public Boolean getFlagHabilitacionUrbana() {
-        return flagHabilitacionUrbana;
-    }
+	public Boolean getFlagIndependizacion() {
+		return flagIndependizacion;
+	}
 
-    public void setFlagHabilitacionUrbana(Boolean flagHabilitacionUrbana) {
-        this.flagHabilitacionUrbana = flagHabilitacionUrbana;
-    }
+	public void setFlagIndependizacion(Boolean flagIndependizacion) {
+		this.flagIndependizacion = flagIndependizacion;
+	}
 
-    public Boolean getFlagReubicacionConexion() {
-        return flagReubicacionConexion;
-    }
+	public Boolean getFlagPotencialUsuarioNoDomestico() {
+		return flagPotencialUsuarioNoDomestico;
+	}
 
-    public void setFlagReubicacionConexion(Boolean flagReubicacionConexion) {
-        this.flagReubicacionConexion = flagReubicacionConexion;
-    }
+	public void setFlagPotencialUsuarioNoDomestico(Boolean flagPotencialUsuarioNoDomestico) {
+		this.flagPotencialUsuarioNoDomestico = flagPotencialUsuarioNoDomestico;
+	}
 
-    public Boolean getFlagSubdivisionPropiedad() {
-        return flagSubdivisionPropiedad;
-    }
+	public Boolean getFlagHabilitacionUrbana() {
+		return flagHabilitacionUrbana;
+	}
 
-    public void setFlagSubdivisionPropiedad(Boolean flagSubdivisionPropiedad) {
-        this.flagSubdivisionPropiedad = flagSubdivisionPropiedad;
-    }
+	public void setFlagHabilitacionUrbana(Boolean flagHabilitacionUrbana) {
+		this.flagHabilitacionUrbana = flagHabilitacionUrbana;
+	}
 
-    public Boolean getFlagEdificioMultifamiliar() {
-        return flagEdificioMultifamiliar;
-    }
+	public Boolean getFlagReubicacionConexion() {
+		return flagReubicacionConexion;
+	}
 
-    public void setFlagEdificioMultifamiliar(Boolean flagEdificioMultifamiliar) {
-        this.flagEdificioMultifamiliar = flagEdificioMultifamiliar;
-    }
+	public void setFlagReubicacionConexion(Boolean flagReubicacionConexion) {
+		this.flagReubicacionConexion = flagReubicacionConexion;
+	}
 
-    public Boolean getFlagConexionesAdicionalesALasExistentes() {
-        return flagConexionesAdicionalesALasExistentes;
-    }
+	public Boolean getFlagSubdivisionPropiedad() {
+		return flagSubdivisionPropiedad;
+	}
 
-    public void setFlagConexionesAdicionalesALasExistentes(Boolean flagConexionesAdicionalesALasExistentes) {
-        this.flagConexionesAdicionalesALasExistentes = flagConexionesAdicionalesALasExistentes;
-    }
+	public void setFlagSubdivisionPropiedad(Boolean flagSubdivisionPropiedad) {
+		this.flagSubdivisionPropiedad = flagSubdivisionPropiedad;
+	}
 
-    public Boolean getFlagPiletasPublicas() {
-        return flagPiletasPublicas;
-    }
+	public Boolean getFlagEdificioMultifamiliar() {
+		return flagEdificioMultifamiliar;
+	}
 
-    public void setFlagPiletasPublicas(Boolean flagPiletasPublicas) {
-        this.flagPiletasPublicas = flagPiletasPublicas;
-    }
+	public void setFlagEdificioMultifamiliar(Boolean flagEdificioMultifamiliar) {
+		this.flagEdificioMultifamiliar = flagEdificioMultifamiliar;
+	}
 
-    public Boolean getFlagServicioTemporal() {
-        return flagServicioTemporal;
-    }
+	public Boolean getFlagConexionesAdicionalesALasExistentes() {
+		return flagConexionesAdicionalesALasExistentes;
+	}
 
-    public void setFlagServicioTemporal(Boolean flagServicioTemporal) {
-        this.flagServicioTemporal = flagServicioTemporal;
-    }
-    
+	public void setFlagConexionesAdicionalesALasExistentes(Boolean flagConexionesAdicionalesALasExistentes) {
+		this.flagConexionesAdicionalesALasExistentes = flagConexionesAdicionalesALasExistentes;
+	}
+
+	public Boolean getFlagPiletasPublicas() {
+		return flagPiletasPublicas;
+	}
+
+	public void setFlagPiletasPublicas(Boolean flagPiletasPublicas) {
+		this.flagPiletasPublicas = flagPiletasPublicas;
+	}
+
+	public Boolean getFlagServicioTemporal() {
+		return flagServicioTemporal;
+	}
+
+	public void setFlagServicioTemporal(Boolean flagServicioTemporal) {
+		this.flagServicioTemporal = flagServicioTemporal;
+	}
+
 }

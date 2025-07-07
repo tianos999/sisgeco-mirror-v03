@@ -49,7 +49,7 @@ public class TO_Cliente implements Serializable {
     private String nombreTitularSuministro; //NOMBRE COMPLETO DEL TITULAR QUE SALE EN RECIBO N + AP + AM 
     private String idTipoSolicitanteReclamoT;
     private String digitoVerificadorDni;
-    private String idDocumentoIdentidadTitular; // DATO QUE SE REGISTRARÁ EN EL REGISTRO E RECLAMO
+    private String idDocumentoIdentidadTitular; // DATO QUE SE REGISTRARA EN EL REGISTRO E RECLAMO
 
    // private TableBeanBinding_ClienteDireccion tbbClienteDireccion;
     public TO_Cliente() {

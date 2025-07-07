@@ -6,10 +6,9 @@
 package analisisconsumos.business;
 
 public class ConsumoDiario implements ConsumoDiarioLocal {
-    
-    // Add business logic below. (Right-click in editor and choose
-    // "Insert Code > Add Business Method" or "Web Service > Add Operation")
 
+	// Add business logic below. (Right-click in editor and choose
+	// "Insert Code > Add Business Method" or "Web Service > Add Operation")
 
 //    public void actualizarTbHistoricoConsumoDiario(TbHistoricoConsumoDiario tbHistoricoConsumoDiario) {
 //
@@ -111,4 +110,3 @@ public class ConsumoDiario implements ConsumoDiarioLocal {
 //
 //    ConsumosConsultaTipoDAOLocal consultaTipoDAOLocal;
 }
-

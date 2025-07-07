@@ -7,34 +7,35 @@
 package pojo;
 
 import java.io.Serializable;
-import javax.persistence.Embeddable;
+
+import jakarta.persistence.Embeddable;
 
 /**
  *
  * @author jacostap
  */
 @Embeddable
-public class DataUsuariosEmpresaPK implements Serializable{
-    private String numSuministro;
-    private Long numPredio;
+public class DataUsuariosEmpresaPK implements Serializable {
+	private String numSuministro;
+	private Long numPredio;
 
-    public DataUsuariosEmpresaPK() {
-    }
-    
-    public String getNumSuministro() {
-        return numSuministro;
-    }
+	public DataUsuariosEmpresaPK() {
+	}
 
-    public void setNumSuministro(String numSuministro) {
-        this.numSuministro = numSuministro;
-    }
+	public String getNumSuministro() {
+		return numSuministro;
+	}
 
-    public Long getNumPredio() {
-        return numPredio;
-    }
+	public void setNumSuministro(String numSuministro) {
+		this.numSuministro = numSuministro;
+	}
 
-    public void setNumPredio(Long numPredio) {
-        this.numPredio = numPredio;
-    }
-    
+	public Long getNumPredio() {
+		return numPredio;
+	}
+
+	public void setNumPredio(Long numPredio) {
+		this.numPredio = numPredio;
+	}
+
 }

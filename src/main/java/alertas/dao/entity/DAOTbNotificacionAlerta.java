@@ -18,11 +18,9 @@ import java.util.List;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 import javax.sql.DataSource;
+import org.springframework.stereotype.Repository;
 
-/**
- *
- * @author martin
- */
+@Repository
 public class DAOTbNotificacionAlerta {
 
     public static void insertar(DataSource dataSource, TbNotificacionAlerta alerta) throws SQLException {

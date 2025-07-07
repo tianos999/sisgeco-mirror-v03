@@ -1,27 +1,21 @@
-/*
- * To change this template, choose Tools | Templates
- * and open the template in the editor.
- */
 package servicio;
 
-/**
- *
- * @author Vanessa
- */
 import org.springframework.context.ResourceLoaderAware;
 import org.springframework.core.io.Resource;
 import org.springframework.core.io.ResourceLoader;
+import org.springframework.stereotype.Service;
 
+@Service
 public class ReporterService implements ResourceLoaderAware {
 
-    private ResourceLoader resourceLoader;
+  private ResourceLoader resourceLoader;
 
-    @Override
-    public void setResourceLoader(ResourceLoader resourceLoader) {
-        this.resourceLoader = resourceLoader;
-    }
+  @Override
+  public void setResourceLoader(ResourceLoader resourceLoader) {
+    this.resourceLoader = resourceLoader;
+  }
 
-    public Resource getResource(String location) {
-        return resourceLoader.getResource(location);
-    }
+  public Resource getResource(String location) {
+    return resourceLoader.getResource(location);
+  }
 }

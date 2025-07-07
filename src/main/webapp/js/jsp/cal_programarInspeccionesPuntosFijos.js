@@ -284,7 +284,7 @@ function iniciarPIPF() {
 function buscarPIPF() {
     $("#btnGenerarPIPF").button("option", "disabled", true);
     cargarParametrosPorDefecto();
-    metodosJava.obtenerListadoPuntosPorDistrito(1, $("#txt_idZonalPIPF").val(), $("#txt_idLocalidadPIPF").val(), 0, $("#txt_idTipoFuentePIPF").val(), {
+    /*metodosJava.obtenerListadoPuntosPorDistrito(1, $("#txt_idZonalPIPF").val(), $("#txt_idLocalidadPIPF").val(), 0, $("#txt_idTipoFuentePIPF").val(), {
         callback: function (data) {
             var datajson = JSON.parse(decodificaHtml(data));
             var datos = JSON.parse(datajson.data);
@@ -304,7 +304,49 @@ function buscarPIPF() {
                 gotoHead();
             }
         }, async: false
-    });
+    });*/
+	
+	function obtenerListadoPuntosPorDistrito(data) {
+	            var datajson = JSON.parse(decodificaHtml(data));
+	            var datos = JSON.parse(datajson.data);
+	            cargaDataAutoComp(datos, "#txt_idPuntoPIPF", "#txt_descPuntoPIPF", "#txt_idPuntoPIPF", function () {
+	                cargarParametrosPorDefecto();
+	                existe_programa_punto($("#txt_idPuntoPIPF").val());
+	            }, null, null);
+	            $("#txt_idPuntoPIPF").val('');
+	            $("#txt_descPuntoPIPF").val('');
+	            if (datos != "") {
+	                //                $("#btnGenerarPIPF").button("option", "disabled", true);
+	                $("#txt_idPuntoPIPF").focus();
+	                $("#mensajePIPF").html("<span class='lbinfo'>SE CARGARON PUNTOS CORRECTAMENTE</span>");
+	            } else {
+	                $("#txt_idTipoFuentePIPF").focus();
+	                $("#mensajePIPF").html("<span class='lbFracaso'>ERROR : NO SE ENCONTRARON PUNTOS</span>");
+	                gotoHead();
+	            }
+	}
+	const params = new URLSearchParams({
+				tipoBusqueda:1, 
+				idProvincia:$("#txt_idZonalPIPF").val(), 
+				idDistrito:$("#txt_idLocalidadPIPF").val(), 
+				idZonal:0, 
+				categoriaPunto:$("#txt_idTipoFuentePIPF").val()
+			  });
+
+			  fetch(`/SistemaComercialEPS/api/metodos/listado-puntos-distrito?${params}`)
+			    .then(response => {
+			      if (!response.ok) {
+			        throw new Error(`HTTP error! status: ${response.status}`);
+			      }
+			      return response.json();
+			    })
+			    .then(data => {
+			      console.log('Resultado:', data);
+				  obtenerListadoPuntosPorDistrito(data);
+			    })
+			    .catch(error => {
+			      console.error('Error al hacer fetch:', error);
+			    });
 }
 
 function existe_programa_punto(idPunto) {
@@ -332,7 +374,7 @@ function existe_programa_punto(idPunto) {
     );
 }
 function cargarParametrosPorDefecto() {
-    metodosJava.obtenerParametrosPruebas({
+    /*metodosJava.obtenerParametrosPruebas({
         callback: function (data2) {
             var datajson2 = JSON.parse(decodificaHtml(data2));
             var datos2 = JSON.parse(datajson2.data);
@@ -344,7 +386,34 @@ function cargarParametrosPorDefecto() {
             $("#tbDepPenPIPFC").setDataJQrid(datos2);
             $("#tbDepPenPIPFC").trigger('reloadGrid');
         }, async: true
+    });*/
+	function obtenerParametrosPruebas(data2) {
+	            var datajson2 = JSON.parse(decodificaHtml(data2));
+	            var datos2 = JSON.parse(datajson2.data);
+	            for (var i in datos2) {
+	                //datos2[i].frecuencia = '';
+	                datos2[i].fechaini = '';
+	            }
+	            $("#tbDepPenPIPFC").clearGridData();
+	            $("#tbDepPenPIPFC").setDataJQrid(datos2);
+	            $("#tbDepPenPIPFC").trigger('reloadGrid');
+	}
+
+  fetch(`/SistemaComercialEPS/api/metodos/obtener-parametros-pruebas`)
+    .then(response => {
+      if (!response.ok) {
+        throw new Error(`HTTP error! status: ${response.status}`);
+      }
+      return response.json();
+    })
+    .then(data => {
+      console.log('Resultado:', data);
+	  obtenerParametrosPruebas(data);
+    })
+    .catch(error => {
+      console.error('Error al hacer fetch:', error);
     });
+
 }
 
 function pickdates(id) {

@@ -64,8 +64,8 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import javax.annotation.PostConstruct;
-import javax.servlet.http.HttpServletRequest;
-import javax.servlet.http.HttpServletResponse;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
 import javax.xml.bind.DatatypeConverter;
 import jxl.SheetSettings;
 import jxl.Workbook;
@@ -292,7 +292,7 @@ public class ControladorMedicion {
             int periodoGenerarPadronEnMeses = anio * 12 + mes;
             int diffEntrePeriodos = periodoGenerarPadronEnMeses - periodoActualEnMeses;
             if (diffEntrePeriodos != 1) {
-                throw new ExceptionComercial("NO SE PUEDE GENERAR PREVIO DE PADR”N DE LECTURAS DEL PERIODO " + String.format("%02d", mes) + "/" + anio + ". YA QUE EL PERIODO ACTUAL ES " + String.format("%02d", tbPeriodoActual.getTbPeriodoPK().getIdPeriodoMes()) + "/" + tbPeriodoActual.getTbPeriodoPK().getIdPeriodoAnio());
+                throw new ExceptionComercial("NO SE PUEDE GENERAR PREVIO DE PADR√ìN DE LECTURAS DEL PERIODO " + String.format("%02d", mes) + "/" + anio + ". YA QUE EL PERIODO ACTUAL ES " + String.format("%02d", tbPeriodoActual.getTbPeriodoPK().getIdPeriodoMes()) + "/" + tbPeriodoActual.getTbPeriodoPK().getIdPeriodoAnio());
             }
             TbPeriodo periodo = delegateMedicion.buscarPeriodo(new TbPeriodoPK(anio, mes));
             if (periodo != null) {
@@ -450,7 +450,7 @@ public class ControladorMedicion {
             int periodoGenerarPadronEnMeses = anio * 12 + mes;
             int diffEntrePeriodos = periodoGenerarPadronEnMeses - periodoActualEnMeses;
             if (diffEntrePeriodos != 1) {
-                throw new ExceptionComercial("NO SE PUEDE GENERAR PADR”N DE LECTURAS DEL PERIODO " + String.format("%02d", mes) + "/" + anio + ". YA QUE EL PERIODO ACTUAL ES " + String.format("%02d", tbPeriodoActual.getTbPeriodoPK().getIdPeriodoMes()) + "/" + tbPeriodoActual.getTbPeriodoPK().getIdPeriodoAnio());
+                throw new ExceptionComercial("NO SE PUEDE GENERAR PADR√ìN DE LECTURAS DEL PERIODO " + String.format("%02d", mes) + "/" + anio + ". YA QUE EL PERIODO ACTUAL ES " + String.format("%02d", tbPeriodoActual.getTbPeriodoPK().getIdPeriodoMes()) + "/" + tbPeriodoActual.getTbPeriodoPK().getIdPeriodoAnio());
             }
             String msg = delegateMedicion.generarPadronLecturasByStoredProcedure(anio, mes, idProvincia, idDistrito, idCiclo);
             if (msg.indexOf("EXITO") == -1) {
@@ -730,7 +730,7 @@ public class ControladorMedicion {
 
             List<TableBeanBinding_SuministroNoHanSubidoLectura> listaSuministroNoHanSubidoLectura = delegateMedicion.obtenerSuministroQueNoHanSubidoLecturaBySector(anio, mes, idProvincia, idDistrito, idCiclo, idSector);
             if (listaSuministroNoHanSubidoLectura != null && !listaSuministroNoHanSubidoLectura.isEmpty()) {
-                throw new ExceptionComercial("SE ENCONTR” " + listaSuministroNoHanSubidoLectura.size() + " SUMINISTRO(S) QUE NO LE HAN SUBIDO LA(S) LECTURA(S)");
+                throw new ExceptionComercial("SE ENCONTR√ì " + listaSuministroNoHanSubidoLectura.size() + " SUMINISTRO(S) QUE NO LE HAN SUBIDO LA(S) LECTURA(S)");
             }
             List<TbHistoricoLecturas> lista_Criticas = delegateMedicion.generarCritica_Ruta(anio, mes, idProvincia, idDistrito, idSector, idCiclo, lista_rutas, lista_Catgoria_criticar, lista_observaciones, consumo_cero, consumo_negativo, considerarLecturasConImpedimento, diferenciaConsumo);
             int cont_atipicas = 0;
@@ -957,7 +957,7 @@ public class ControladorMedicion {
                 visualizarReporteWeb("pdf", parametros, "Rep_Med_Perdida_Masa_Por_Gradualidad", req, res, "REPORTE PERDIDA DE MASA DE AGUA POR APLICACCION DE GRADUALIDAD", false);
                 break;
             case 3:
-                visualizarReporteWeb("pdf", parametros, "Rep_Me_Historico_Consumos_Unidad_Uso", req, res, "HISTORICO DE CONSUMOS POR UNIDAD DE USO ,N∞:" + parametros.get("num_inscripcion"), false);
+                visualizarReporteWeb("pdf", parametros, "Rep_Me_Historico_Consumos_Unidad_Uso", req, res, "HISTORICO DE CONSUMOS POR UNIDAD DE USO ,Nro:" + parametros.get("num_inscripcion"), false);
                 break;
             case 4:
                 visualizarReporteWeb("pdf", parametros, "Rep_Me_Ocurrencia_Lecturas", req, res, "OCURRENCIA POR CODIGO DE LECTURAS", false);
@@ -1053,22 +1053,22 @@ public class ControladorMedicion {
                 visualizarReporteWeb(format, parametros, "Rep_Med_TomaLecturaCortada", req, res, "TOMA DE LECTURA CORTADAS POR MES", false);
                 break;
             case 25:
-                visualizarReporteWeb(format, parametros, "Rep_Med_ConsumosClientesEspeciales", req, res, "CONSUMOS DE CLIENTES ESPECIALES - DIRECTIVA N∞ 009 - 2017", false);
+                visualizarReporteWeb(format, parametros, "Rep_Med_ConsumosClientesEspeciales", req, res, "CONSUMOS DE CLIENTES ESPECIALES - DIRECTIVA Nro 009 - 2017", false);
                 break;
             case 26:
                 visualizarReporteWeb(format, parametros, "Rep_Med_RangosUsuariosFacturados", req, res, "ESTADISTICA POR RANGOS DE USUARIOS FACTURADOS", false);
                 break;
             case 27:
-                visualizarReporteWeb(format, parametros, "Rep_Med_IndicadorCriticaLecturasAtipicas", req, res, "INDICADOR DE LECTURAS ATÕPICAS", false);
+                visualizarReporteWeb(format, parametros, "Rep_Med_IndicadorCriticaLecturasAtipicas", req, res, "INDICADOR DE LECTURAS AT√çPICAS", false);
                 break;
             case 28:
-                visualizarReporteWeb(format, parametros, "Rep_Med_DetalleLecturasAtipicas", req, res, "DETALLE DE LECTURAS ATÕPICAS", false);
+                visualizarReporteWeb(format, parametros, "Rep_Med_DetalleLecturasAtipicas", req, res, "DETALLE DE LECTURAS AT√çPICAS", false);
                 break;
             case 29:
                 visualizarReporteWeb(format, parametros, "Rep_Fac_Promedio_Suministro", req, res, "PROMEDIO DE SUMINISTRO", false);
                 break;
             case 30:
-                visualizarReporteWeb(format, parametros, "Rep_Med_InformeOperacionalConsumoAtipico", req, res, "INFORME OPERACIONAL DE CONSUMO ATÕPICO POR " + Parametro.getTipoInformeConsumoAtipico(parametros.get("id_tipo_informe").toString()).getDescripcion(), false);
+                visualizarReporteWeb(format, parametros, "Rep_Med_InformeOperacionalConsumoAtipico", req, res, "INFORME OPERACIONAL DE CONSUMO AT√çPICO POR " + Parametro.getTipoInformeConsumoAtipico(parametros.get("id_tipo_informe").toString()).getDescripcion(), false);
                 break;
             case 31:
                 visualizarReporteWeb(format, parametros, "Rep_Med_ListaConsumosAtipicos", req, res, "LISTA LECTURAS ATIPICAS POR PERIODO CICLO", false);
@@ -1179,7 +1179,7 @@ public class ControladorMedicion {
                  exporter.exportReport ();
                  -----
                  * ExporterXLS JRXlsExporter = new JRXlsExporter ();
-                 exporterXLS.setParameter (JRXlsExporterParameter.JA SPER_PRINT, impresiÛn);
+                 exporterXLS.setParameter (JRXlsExporterParameter.JA SPER_PRINT, impresion);
                  exporterXLS.setParameter (JRXlsExporterParameter.OU TPUT_STREAM, outputByteArray);
                  exporterXLS.setParameter (JRXlsExporterParameter.IS _ONE_PAGE_PER_SHEET, Boolean.FALSE);
                  exporterXLS.setParameter (JRXlsExporterParameter.IS _AUTO_DETECT_CELL_TYPE, Boolean.TRUE);
@@ -1227,7 +1227,7 @@ public class ControladorMedicion {
             res.getOutputStream().close();
             fis.close();
             if (miFile.exists()) {
-                verlog.info("GENERACI”N DE ARCHIVO TERMINADA");
+                verlog.info("GENERACI√ìN DE ARCHIVO TERMINADA");
                 miFile.delete();
             }
         } catch (Exception e) {
@@ -1452,7 +1452,7 @@ public class ControladorMedicion {
                 } else {
                     Boolean hayCriticasSinLevantar = delegateMedicion.verificarHayCriticasSinLevantar(anio, mes, id_provincia, id_distrito, id_ciclo);
                     if (hayCriticasSinLevantar) {
-                        throw new ExceptionComercial("HAY CRÕTICAS SIN LEVANTAR!!!!. VERIFIQUE Y COMUNÕQUESE CON INFORM¡TICA....");
+                        throw new ExceptionComercial("HAY CR√çTICAS SIN LEVANTAR!!!!. VERIFIQUE Y COMUN√çQUESE CON INFORM√ÅTICA....");
                     }
                     TbPeriodoEstadoDistrito estadoDistrito = delegateFacturacion.buscarPeriodoEstado(id_provincia, id_distrito, id_ciclo, anio, mes);
                     if (estadoDistrito != null) {
@@ -3710,7 +3710,7 @@ public class ControladorMedicion {
             boolean confirmaActualizacion = delegateMedicion.asignarVolumenSuministroFuentePropia(numInscripcion, volumenAsignar, idTipoVolumen, duracionAsignacion, motivoPromedioAsignado);
             if (confirmaActualizacion) {
                 rpta.setId(TO_Respuesta.EXITO);
-                rpta.setMensaje("SE ASIGN” VOLUMEN A SUMINISTRO SATISFACTORIAMENTE");
+                rpta.setMensaje("SE ASIGN√ì VOLUMEN A SUMINISTRO SATISFACTORIAMENTE");
             } else {
                 rpta.setId(TO_Respuesta.FRACASO);
                 rpta.setMensaje("NO SE PUDO ASIGNAR VOLUMEN A SUMINISTRO");
@@ -3768,7 +3768,7 @@ public class ControladorMedicion {
             boolean confirmaActualizacion = delegateMedicion.asignarVolumenSuministro(numInscripcion, volumenAsignar, idTipoVolumen, duracionAsignacion, motivoPromedioAsignado);
             if (confirmaActualizacion) {
                 rpta.setId(TO_Respuesta.EXITO);
-                rpta.setMensaje("SE ASIGN” VOLUMEN A SUMINISTRO SATISFACTORIAMENTE");
+                rpta.setMensaje("SE ASIGN√ì VOLUMEN A SUMINISTRO SATISFACTORIAMENTE");
             } else {
                 rpta.setId(TO_Respuesta.FRACASO);
                 rpta.setMensaje("NO SE PUDO ASIGNAR VOLUMEN A SUMINISTRO");
@@ -4166,7 +4166,7 @@ public class ControladorMedicion {
                                     if (estadoDistrito.getPorcentajeAvanceProceso() == 100) {
                                         o.put("id_estado", Parametro.idProceso_TERMINADO.getInt());//TERMINADO
                                     } else if (estadoDistrito.getPorcentajeAvanceProceso() > 0) {
-                                        o.put("id_estado", Parametro.idProceso_EN_CURSO.getInt());//SE EST¡ GENERANDO
+                                        o.put("id_estado", Parametro.idProceso_EN_CURSO.getInt());//SE ESTA GENERANDO
                                         o.put("porc_avance", estadoDistrito.getPorcentajeAvanceProceso());
                                     } else {
                                         o.put("id_estado", Parametro.idProceso_NO_INICIADO.getInt());//NO SE HA INICIADO
@@ -4402,10 +4402,10 @@ public class ControladorMedicion {
                     }
                     rpta.setData(JSONSerializer.toJSON(buscarInfoSuministro).toString());
                     rpta.setId(TO_Respuesta.EXITO);
-                    rpta.setMensaje("NO SE ENCONTR” LECTURA POR ORIGEN PADR”N DE LECTURAS. INGRESE LECTURA.");
+                    rpta.setMensaje("NO SE ENCONTR√ì LECTURA POR ORIGEN PADR√ìN DE LECTURAS. INGRESE LECTURA.");
                 } else {
                     rpta.setId(TO_Respuesta.FRACASO);
-                    rpta.setMensaje("SUMINISTRO YA TIENE LECTURA POR ORIGEN PADR”N DE LECTURAS.");
+                    rpta.setMensaje("SUMINISTRO YA TIENE LECTURA POR ORIGEN PADR√ìN DE LECTURAS.");
                 }
             }
 
@@ -4451,7 +4451,7 @@ public class ControladorMedicion {
                     rpta.setMensaje("SE HA INGRESADO LECTURA SATISFACTORIAMENTE");
                 } else {
                     rpta.setId(TO_Respuesta.FRACASO);
-                    rpta.setMensaje("SUMINISTRO YA TIENE LECTURA POR ORIGEN PADR”N DE LECTURAS.");
+                    rpta.setMensaje("SUMINISTRO YA TIENE LECTURA POR ORIGEN PADR√ìN DE LECTURAS.");
                 }
             }
 
@@ -4484,7 +4484,7 @@ public class ControladorMedicion {
             res.getOutputStream().close();
             fis.close();
             if (miFile.exists()) {
-                verlog.info("GENERACI”N DE ARCHIVO TERMINADA");
+                verlog.info("GENERACI√ìN DE ARCHIVO TERMINADA");
                 miFile.delete();
             }
         } catch (Exception e) {
@@ -4732,7 +4732,7 @@ public class ControladorMedicion {
             dataInformeConsumoAtipicoOficio = delegateMedicion.buscarDataInformeConsumoAtipicoOficioIdentificacion(idTipoInformeT, idAreaResponsableT, numInscripcion, mes, anio);
             respuesta.setData(JSONSerializer.toJSON(dataInformeConsumoAtipicoOficio).toString());
             respuesta.setId(TO_Respuesta.EXITO);
-            respuesta.setMensaje("SUMINISTRO " + numInscripcion + " ENCONTRADO EN LISTA DE VERIFICACI”N, PROCEDA A REGISTRAR IDENTIFICACI”N E INVESTIGACI”N");
+            respuesta.setMensaje("SUMINISTRO " + numInscripcion + " ENCONTRADO EN LISTA DE VERIFICACI√ìN, PROCEDA A REGISTRAR IDENTIFICACI√ìN E INVESTIGACI√ìN");
         } catch (ExceptionComercial ec) {
             respuesta.setId(TO_Respuesta.FRACASO);
             respuesta.setMensaje(ec.toString());
@@ -4759,7 +4759,7 @@ public class ControladorMedicion {
             Funciones.aNullString(informe, true);
             delegateMedicion.guardarIdentificacionInvestConsumoAtipico(informe);
             rpta.setId(TO_Respuesta.EXITO);
-            rpta.setMensaje("SE REGISTR” IDENTIFICACI”N E INVESTIGACI”N DE CONSUMO ATÕPICO SATISFACTORIAMENTE.");
+            rpta.setMensaje("SE REGISTR√ì IDENTIFICACI√ìN E INVESTIGACI√ìN DE CONSUMO AT√çPICO SATISFACTORIAMENTE.");
             rpta.setData(informe.getIdCorrIdentificacionConsumoAtipico().toString());
         } catch (ExceptionComercial ec) {
             rpta.setId(TO_Respuesta.FRACASO);
@@ -4798,7 +4798,7 @@ public class ControladorMedicion {
             parametros.put("id_tipo_informe", tipoInforme);
             parametros.put("id_area", area);
             parametros.put("SUBREPORT_DIR", helper.Utiles_Recursos.getSUBREPORT_DIR());
-            visualizarReporteWeb("pdf", parametros, "Rep_Med_InformeOperacionalConsumoAtipico", req, res, "INFORME OPERACIONAL DE CONSUMO ATÕPICO POR " + Parametro.getTipoInformeConsumoAtipico(tipoInforme).getDescripcion(), false);
+            visualizarReporteWeb("pdf", parametros, "Rep_Med_InformeOperacionalConsumoAtipico", req, res, "INFORME OPERACIONAL DE CONSUMO AT√çPICO POR " + Parametro.getTipoInformeConsumoAtipico(tipoInforme).getDescripcion(), false);
         } catch (Exception ex) {
             verlog.error("Error imprimirInformeConsumoAtipico", ex);
         }
@@ -4835,11 +4835,11 @@ public class ControladorMedicion {
                                 Boolean hayAtipicosRegistrados = delegateMedicion.verificarHayAtipicosRegistradosPeriodoProvDistCicloSector(anio, mes, idProvincia, idDistrito, idCiclo, idSector);
                                 if (!hayAtipicosRegistrados) {
                                     rpta.setId(TO_Respuesta.EXITO);
-                                    rpta.setMensaje("NO SE ENCONTRARON CRÕTICAS SIN LEVANTAR, PROCEDA A GENERAR LISTA DE LECTURAS ATÕPICAS");
+                                    rpta.setMensaje("NO SE ENCONTRARON CR√çTICAS SIN LEVANTAR, PROCEDA A GENERAR LISTA DE LECTURAS AT√çPICAS");
                                     rpta.setData("");
                                 } else {
                                     rpta.setId(TO_Respuesta.FRACASO);
-                                    rpta.setMensaje("YA SE HAN REGISTRADO LECTURAS ATÕPICAS EN ESTE SECTOR");
+                                    rpta.setMensaje("YA SE HAN REGISTRADO LECTURAS AT√çPICAS EN ESTE SECTOR");
                                     rpta.setData("imprimir");
                                 }
                             } else {
@@ -4856,7 +4856,7 @@ public class ControladorMedicion {
                 } else {
                     if (dia_actual < diaInicioTomaLecturas) {
                         rpta.setId(TO_Respuesta.FRACASO);
-                        rpta.setMensaje("NO PUEDE GUARDAR LECTURAS ATÕPICAS, ESTAS DEBEN DETERMINARSE DESPU…S LA FECHA DE INICIO DE TOMA DE LECTURAS: " + new Fecha(cronogramaFacturacion.getFechaInicioTomaLecturas()).getFecha());
+                        rpta.setMensaje("NO PUEDE GUARDAR LECTURAS AT√çPICAS, ESTAS DEBEN DETERMINARSE DESPU√âS LA FECHA DE INICIO DE TOMA DE LECTURAS: " + new Fecha(cronogramaFacturacion.getFechaInicioTomaLecturas()).getFecha());
                         rpta.setData("");
                     } else if (dia_actual > diaFacturacion) {
                         rpta.setId(TO_Respuesta.FRACASO);
@@ -4892,10 +4892,10 @@ public class ControladorMedicion {
             Integer cantidadAgregadas = delegateMedicion.guardarListaConsumosAtipicos(idPeriodoAnio, idPeriodoMes, idProvincia, idDistrito, idCiclo, idSector);
             if (cantidadAgregadas > 0) {
                 rpta.setId(TO_Respuesta.EXITO);
-                rpta.setMensaje("SE AGREGARON " + cantidadAgregadas + " LECTURAS ATÕPICAS");
+                rpta.setMensaje("SE AGREGARON " + cantidadAgregadas + " LECTURAS AT√çPICAS");
             } else {
                 rpta.setId(TO_Respuesta.FRACASO);
-                rpta.setMensaje("SE AGREGARON " + cantidadAgregadas + " LECTURAS ATÕPICAS");
+                rpta.setMensaje("SE AGREGARON " + cantidadAgregadas + " LECTURAS AT√çPICAS");
             }
         } catch (ExceptionComercial e) {
             rpta.setId(TO_Respuesta.FRACASO);
@@ -4958,7 +4958,7 @@ public class ControladorMedicion {
             dataInformeConsumoAtipicoOficio = delegateMedicion.buscarDataConsumoAtipicoNotificar(idTipoInformeT, idAreaResponsableT, numInscripcion, mes, anio, idTipoDocumento);
             respuesta.setData(JSONSerializer.toJSON(dataInformeConsumoAtipicoOficio).toString());
             respuesta.setId(TO_Respuesta.EXITO);
-            respuesta.setMensaje("CONSUMO ATÕPICO ENCONTRADO");
+            respuesta.setMensaje("CONSUMO AT√çPICO ENCONTRADO");
         } catch (ExceptionComercial ec) {
             respuesta.setId(TO_Respuesta.FRACASO);
             respuesta.setMensaje(ec.toString());
@@ -4989,7 +4989,7 @@ public class ControladorMedicion {
             dataInformeConsumoAtipicoOficio = delegateMedicion.buscarDataConsumoAtipicoInspeccion(idTipoInformeT, idAreaResponsableT, numInscripcion, mes, anio);
             respuesta.setData(JSONSerializer.toJSON(dataInformeConsumoAtipicoOficio).toString());
             respuesta.setId(TO_Respuesta.EXITO);
-            respuesta.setMensaje("CONSUMO ATÕPICO ENCONTRADO");
+            respuesta.setMensaje("CONSUMO AT√çPICO ENCONTRADO");
         } catch (ExceptionComercial ec) {
             respuesta.setId(TO_Respuesta.FRACASO);
             respuesta.setMensaje(ec.toString());
@@ -5015,7 +5015,7 @@ public class ControladorMedicion {
             Funciones.aNullString(dataRecibida, true);
             delegateMedicion.guardarInspeccionesConsumoAtipico(dataRecibida);
             rpta.setId(TO_Respuesta.EXITO);
-            rpta.setMensaje("SE REGISTR” INSPECCI”N INTERNA Y EXTERNA DE CONSUMO ATÕPICO SATISFACTORIAMENTE.");
+            rpta.setMensaje("SE REGISTR√ì INSPECCI√ìN INTERNA Y EXTERNA DE CONSUMO AT√çPICO SATISFACTORIAMENTE.");
             rpta.setData("1");
         } catch (ExceptionComercial ec) {
             rpta.setId(TO_Respuesta.FRACASO);
@@ -5054,7 +5054,7 @@ public class ControladorMedicion {
             dataInformeConsumoAtipicoOficio = delegateMedicion.buscarDataConsumoAtipicoDecision(idTipoInformeT, idAreaResponsableT, numInscripcion, mes, anio);
             respuesta.setData(JSONSerializer.toJSON(dataInformeConsumoAtipicoOficio).toString());
             respuesta.setId(TO_Respuesta.EXITO);
-            respuesta.setMensaje("DECISI”N DE CONSUMO ATÕPICO CALCULADA" + dataInformeConsumoAtipicoOficio.getMensaje());
+            respuesta.setMensaje("DECISI√ìN DE CONSUMO AT√çPICO CALCULADA" + dataInformeConsumoAtipicoOficio.getMensaje());
         } catch (ExceptionComercial ec) {
             respuesta.setId(TO_Respuesta.FRACASO);
             respuesta.setMensaje(ec.toString());
@@ -5096,7 +5096,7 @@ public class ControladorMedicion {
             Boolean flagActaInspeccionFugasNoVisibles = Util_Request.getBoolean(request, "flagActaInspeccionFugasNoVisibles");
             delegateMedicion.guardarDecisionConsumoAtipico(numInscripcion, idTipoInformeT, idAreaResponsableT, mes, anio, idModalidadFacturacion, volumenFacturado, observaciones, idTipoDecisionCalculada, flagTieneDecisionPromedio, idModalidadFaturacionCalculada, promedioConsumosMostrado, diferenciaLecturasMostrado, flagModificarModalidad, flagProcedimientoValido, flagVerificacionLectura, flagNotificacionInspeccionInternaExterna, flagAvisoNotificacionSegundaVisita, flagActaInspeccionInternaExterna, flagNotificacionReparacionFugasNoVisibles, flagActaInspeccionFugasNoVisibles);
             rpta.setId(TO_Respuesta.EXITO);
-            rpta.setMensaje("SE REGISTR” DECISI”N DE CONSUMO ATÕPICO SATISFACTORIAMENTE.");
+            rpta.setMensaje("SE REGISTR√ì DECISI√ìN DE CONSUMO AT√çPICO SATISFACTORIAMENTE.");
             rpta.setData("1");
         } catch (ExceptionComercial ec) {
             rpta.setId(TO_Respuesta.FRACASO);
@@ -5193,7 +5193,7 @@ public class ControladorMedicion {
             presionContinuidad.setAnio(anio);
             delegateMedicion.registrarPresionContinuidad(presionContinuidad);
             rpta.setId(TO_Respuesta.EXITO);
-            rpta.setMensaje("SE REGISTR” PRESION Y CONTINUIDAD PARA EL SUMINISTRO " + numInscripcion);
+            rpta.setMensaje("SE REGISTR√ì PRESION Y CONTINUIDAD PARA EL SUMINISTRO " + numInscripcion);
         } catch (ExceptionComercial ec) {
             rpta.setId(TO_Respuesta.FRACASO);
             rpta.setMensaje(ec.getMessage());
@@ -5226,7 +5226,7 @@ public class ControladorMedicion {
                     if (tbCicloMedicion != null) {
                         if (tbCicloMedicion.getFlagCierre()) {
                             rpta.setId(TO_Respuesta.FRACASO);
-                            rpta.setMensaje("CICLO DE MEDICI”N CERRADO ");
+                            rpta.setMensaje("CICLO DE MEDICI√ìN CERRADO ");
                         } else {
                             infoSuministrosParaSubirLecturasWS = delegateMedicion.obtenerInfoSuministrosParaSubirLecturasWS(anio, mes, id_provincia, id_distrito, id_ciclo, numRuta);
                             if (infoSuministrosParaSubirLecturasWS != null) {
@@ -5235,21 +5235,21 @@ public class ControladorMedicion {
                                 rpta.setMensaje("SUMINISTRO PARA TOMA DE LECTURAS");
                             } else {
                                 rpta.setId(TO_Respuesta.FRACASO);
-                                rpta.setMensaje("NO SE ENCONTRARON SUMINISTROS RELACIONADOS CON LOS PAR¡METROS DE B⁄SQUEDA");
+                                rpta.setMensaje("NO SE ENCONTRARON SUMINISTROS RELACIONADOS CON LOS PAR√ÅMETROS DE B√öSQUEDA");
                             }
                         }
                     } else {
                         rpta.setId(TO_Respuesta.FRACASO);
-                        rpta.setMensaje("NO SE ENCONTR” CICLO MEDICI”N ");
+                        rpta.setMensaje("NO SE ENCONTR√ì CICLO MEDICI√ìN ");
                     }
 
                 } else {
                     if (dia_actual < diaInicioTomaLecturas) {
                         rpta.setId(TO_Respuesta.FRACASO);
-                        rpta.setMensaje("NO PUEDE EMITIR PADR”N DE LECTURAS PARA ESTE PERIODO-DISTRITO-CICLO. DEBE EMITIRSE DESDE LA FECHA DE INICIO DE TOMA DE LECTURAS: " + new Fecha(cronogramaFacturacion.getFechaInicioTomaLecturas()).getFecha());
+                        rpta.setMensaje("NO PUEDE EMITIR PADR√ìN DE LECTURAS PARA ESTE PERIODO-DISTRITO-CICLO. DEBE EMITIRSE DESDE LA FECHA DE INICIO DE TOMA DE LECTURAS: " + new Fecha(cronogramaFacturacion.getFechaInicioTomaLecturas()).getFecha());
                     } else if (dia_actual > diaFinTomaLecturas) {
                         rpta.setId(TO_Respuesta.FRACASO);
-                        rpta.setMensaje("NO PUEDE EMITIR PADR”N DE LECTURAS PARA ESTE PERIODO-DISTRITO-CICLO. DEBE EMITIRSE ANTES DE LA FECHA DE FIN DE TOMA DE LECTURAS: " + new Fecha(cronogramaFacturacion.getFechaFinTomaLecturas()).getFecha());
+                        rpta.setMensaje("NO PUEDE EMITIR PADR√ìN DE LECTURAS PARA ESTE PERIODO-DISTRITO-CICLO. DEBE EMITIRSE ANTES DE LA FECHA DE FIN DE TOMA DE LECTURAS: " + new Fecha(cronogramaFacturacion.getFechaFinTomaLecturas()).getFecha());
                     }
                 }
             } else {
@@ -5289,7 +5289,7 @@ public class ControladorMedicion {
                         if (tbCicloMedicion != null) {
                             if (tbCicloMedicion.getFlagCierre()) {
                                 rpta.setId(TO_Respuesta.FRACASO);
-                                rpta.setMensaje("CICLO DE MEDICI”N CERRADO");
+                                rpta.setMensaje("CICLO DE MEDICI√ìN CERRADO");
                             } else {
                                 infoSuministroParaSubirLecturaWS = delegateMedicion.obtenerInfoSuministroParaSubirLecturaWS(numSuministro, anio, mes);
                                 if (infoSuministroParaSubirLecturaWS != null) {
@@ -5298,21 +5298,21 @@ public class ControladorMedicion {
                                     rpta.setMensaje("SUMINISTRO PARA TOMA DE LECTURAS");
                                 } else {
                                     rpta.setId(TO_Respuesta.FRACASO);
-                                    rpta.setMensaje("NO SE ENCONTR” SUMINISTRO RELACIONADO CON LOS PAR¡METROS DE B⁄SQUEDA");
+                                    rpta.setMensaje("NO SE ENCONTR√ì SUMINISTRO RELACIONADO CON LOS PAR√ÅMETROS DE B√öSQUEDA");
                                 }
                             }
                         } else {
                             rpta.setId(TO_Respuesta.FRACASO);
-                            rpta.setMensaje("NO SE ENCONTR” CICLO MEDICI”N ");
+                            rpta.setMensaje("NO SE ENCONTR√ì CICLO MEDICI√ìN ");
                         }
 
                     } else {
                         if (dia_actual < diaInicioTomaLecturas) {
                             rpta.setId(TO_Respuesta.FRACASO);
-                            rpta.setMensaje("NO PUEDE OBTENER INFORMACI”N DE LECTURAS DEL SUMINISTRO PARA ESTE PERIODO-DISTRITO-CICLO. PUEDE OBTENERLA DESDE LA FECHA DE INICIO DE TOMA DE LECTURAS: " + new Fecha(cronogramaFacturacion.getFechaInicioTomaLecturas()).getFecha());
+                            rpta.setMensaje("NO PUEDE OBTENER INFORMACI√ìN DE LECTURAS DEL SUMINISTRO PARA ESTE PERIODO-DISTRITO-CICLO. PUEDE OBTENERLA DESDE LA FECHA DE INICIO DE TOMA DE LECTURAS: " + new Fecha(cronogramaFacturacion.getFechaInicioTomaLecturas()).getFecha());
                         } else if (dia_actual > diaFinTomaLecturas) {
                             rpta.setId(TO_Respuesta.FRACASO);
-                            rpta.setMensaje("NO PUEDE OBTENER INFORMACI”N DE LECTURAS DEL SUMINISTRO PARA ESTE PERIODO-DISTRITO-CICLO. PUEDE OBTENERLA ANTES DE LA FECHA DE FIN DE TOMA DE LECTURAS: " + new Fecha(cronogramaFacturacion.getFechaFinTomaLecturas()).getFecha());
+                            rpta.setMensaje("NO PUEDE OBTENER INFORMACI√ìN DE LECTURAS DEL SUMINISTRO PARA ESTE PERIODO-DISTRITO-CICLO. PUEDE OBTENERLA ANTES DE LA FECHA DE FIN DE TOMA DE LECTURAS: " + new Fecha(cronogramaFacturacion.getFechaFinTomaLecturas()).getFecha());
                         }
                     }
                 } else {
@@ -5357,7 +5357,7 @@ public class ControladorMedicion {
             tO_LecturaSuministro.setListaUrls(listaUrls);
             this.delegateMedicion.levantarCriticaLecturaIndividual_WS(tO_LecturaSuministro);
             rpta.setId(TO_Respuesta.EXITO);
-            rpta.setMensaje("SE HA LEVANTADO LA CRITICA DE LECTURA, Y SE ACTUALIZ” LA TABLA RUTA MEDICI”N");
+            rpta.setMensaje("SE HA LEVANTADO LA CRITICA DE LECTURA, Y SE ACTUALIZ√ì LA TABLA RUTA MEDICI√ìN");
         } catch (ExceptionAdministrarPadronLecturas ex) {
             rpta.setId(TO_Respuesta.FRACASO);
             rpta.setMensaje(ex.toString());
@@ -5398,7 +5398,7 @@ public class ControladorMedicion {
 //                        case 1: dniPersonaAsignada = String.valueOf(cell.getNumericCellValue()); System.out.println("dniPersonaAsignada_pk2: " + dniPersonaAsignada); break; 
                         case 1: dniPersonaAsignada = getCellValueAsString(cell); System.out.println("dniPersonaAsignada_pk3: " + dniPersonaAsignada); break;  
 //                        case 1: dniPersonaAsignada = String.valueOf((long) cell.getNumericCellValue()); System.out.println("dniPersonaAsignada_pk4: " + dniPersonaAsignada); break; 
-                        default:throw new Exception("N⁄MERO DE CELDA NO ESPERADA"); 
+                        default:throw new Exception("N√öMERO DE CELDA NO ESPERADA"); 
                     }
                 }
                 csvData.append(numInscripcion.toString()).append("|").append(dniPersonaAsignada).append(";");  
@@ -5441,7 +5441,7 @@ public class ControladorMedicion {
                     // Si la celda es una fecha, convierte a String en el formato deseado
                     return cell.getDateCellValue().toString();
                 } else {
-                    // Si es numÈrico, convierte a String sin notaciÛn cientÌfica
+                    // Si es numerico, convierte a String sin notacion cientifica
                     return String.valueOf((long) cell.getNumericCellValue());
                 }
             case Cell.CELL_TYPE_BOOLEAN:
@@ -5449,7 +5449,7 @@ public class ControladorMedicion {
                 return String.valueOf(cell.getBooleanCellValue());
             case Cell.CELL_TYPE_FORMULA:
                 System.out.println("CELL_TYPE_FORMULA");
-                // Evaluar la fÛrmula y obtener el valor como texto
+                // Evaluar la formula y obtener el valor como texto
                 FormulaEvaluator evaluator = cell.getSheet().getWorkbook().getCreationHelper().createFormulaEvaluator();
                 CellValue cellValue = evaluator.evaluate(cell);
                 switch (cellValue.getCellType()) {
@@ -5531,7 +5531,7 @@ public class ControladorMedicion {
                 JsonConfig x = new JsonConfig();                
                 JSON_Util.registrarValorPorDefecto(x, Integer.class, "");
                 JSON_Util.registrarValorPorDefecto(x, BigDecimal.class, "");                
-                respuesta.setMensaje(lista.size() + " ELEMENTOS ENCONTRADOS DEL PADRON N∞ " + idPadron);
+                respuesta.setMensaje(lista.size() + " ELEMENTOS ENCONTRADOS DEL PADRON Nro " + idPadron);
                 respuesta.setId(TO_Respuesta.EXITO);
                 respuesta.setData(JSONSerializer.toJSON(lista, x).toString());
             } else {

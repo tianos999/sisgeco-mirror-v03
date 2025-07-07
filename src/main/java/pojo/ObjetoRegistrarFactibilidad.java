@@ -4,6 +4,8 @@
  */
 package pojo;
 
+import java.util.List;
+
 import comercial.entity.TbFactibilidad;
 import comercial.entity.TbFactibilidadAguasResiduales;
 import comercial.entity.TbFactibilidadCroquis;
@@ -12,97 +14,99 @@ import comercial.entity.TbFactibilidadEspeciales;
 import comercial.entity.TbFactibilidadMat;
 import comercial.entity.TbFactibilidadPredio;
 import comercial.entity.TbFactibilidadUu;
-import java.util.List;
 
 /**
  *
  * @author test
  */
 public class ObjetoRegistrarFactibilidad {
-    
-    private TbFactibilidad tbFactibilidad;
-    private List<TbFactibilidadMat> listMateriales;
-    private List<TbFactibilidadUu> listUnidUso;
-    private TbFactibilidadPredio tbFactibilidadPredio;
-    private TbFactibilidadEspeciales tbFactibilidadEspeciales;
-    private TbFactibilidadAguasResiduales tbFactibilidadAguasResiduales;
-    private TbFactibilidadDatosTecnicos tbFactibilidadDatosTecnicos;
-    private TbFactibilidadCroquis tbFactibilidadCroquis;
 
-    public ObjetoRegistrarFactibilidad() {
-    }
-    
-    public ObjetoRegistrarFactibilidad(TbFactibilidad tbFactibilidad, List<TbFactibilidadMat> listMateriales, List<TbFactibilidadUu> listUnidUso, TbFactibilidadPredio tbFactibilidadPredio, TbFactibilidadEspeciales tbFactibilidadEspeciales, TbFactibilidadAguasResiduales tbFactibilidadAguasResiduales) {
-        this.tbFactibilidad = tbFactibilidad;
-        this.listMateriales = listMateriales;
-        this.listUnidUso = listUnidUso;
-        this.tbFactibilidadPredio = tbFactibilidadPredio;
-        this.tbFactibilidadEspeciales = tbFactibilidadEspeciales;
-        this.tbFactibilidadAguasResiduales = tbFactibilidadAguasResiduales;
-    }
+	private TbFactibilidad tbFactibilidad;
+	private List<TbFactibilidadMat> listMateriales;
+	private List<TbFactibilidadUu> listUnidUso;
+	private TbFactibilidadPredio tbFactibilidadPredio;
+	private TbFactibilidadEspeciales tbFactibilidadEspeciales;
+	private TbFactibilidadAguasResiduales tbFactibilidadAguasResiduales;
+	private TbFactibilidadDatosTecnicos tbFactibilidadDatosTecnicos;
+	private TbFactibilidadCroquis tbFactibilidadCroquis;
 
-    public List<TbFactibilidadMat> getListMateriales() {
-        return listMateriales;
-    }
+	public ObjetoRegistrarFactibilidad() {
+	}
 
-    public void setListMateriales(List<TbFactibilidadMat> listMateriales) {
-        this.listMateriales = listMateriales;
-    }
+	public ObjetoRegistrarFactibilidad(TbFactibilidad tbFactibilidad, List<TbFactibilidadMat> listMateriales,
+			List<TbFactibilidadUu> listUnidUso, TbFactibilidadPredio tbFactibilidadPredio,
+			TbFactibilidadEspeciales tbFactibilidadEspeciales,
+			TbFactibilidadAguasResiduales tbFactibilidadAguasResiduales) {
+		this.tbFactibilidad = tbFactibilidad;
+		this.listMateriales = listMateriales;
+		this.listUnidUso = listUnidUso;
+		this.tbFactibilidadPredio = tbFactibilidadPredio;
+		this.tbFactibilidadEspeciales = tbFactibilidadEspeciales;
+		this.tbFactibilidadAguasResiduales = tbFactibilidadAguasResiduales;
+	}
 
-    public List<TbFactibilidadUu> getListUnidUso() {
-        return listUnidUso;
-    }
+	public List<TbFactibilidadMat> getListMateriales() {
+		return listMateriales;
+	}
 
-    public void setListUnidUso(List<TbFactibilidadUu> listUnidUso) {
-        this.listUnidUso = listUnidUso;
-    }
+	public void setListMateriales(List<TbFactibilidadMat> listMateriales) {
+		this.listMateriales = listMateriales;
+	}
 
-    public TbFactibilidad getTbFactibilidad() {
-        return tbFactibilidad;
-    }
+	public List<TbFactibilidadUu> getListUnidUso() {
+		return listUnidUso;
+	}
 
-    public void setTbFactibilidad(TbFactibilidad tbFactibilidad) {
-        this.tbFactibilidad = tbFactibilidad;
-    }
+	public void setListUnidUso(List<TbFactibilidadUu> listUnidUso) {
+		this.listUnidUso = listUnidUso;
+	}
 
-    public TbFactibilidadAguasResiduales getTbFactibilidadAguasResiduales() {
-        return tbFactibilidadAguasResiduales;
-    }
+	public TbFactibilidad getTbFactibilidad() {
+		return tbFactibilidad;
+	}
 
-    public void setTbFactibilidadAguasResiduales(TbFactibilidadAguasResiduales tbFactibilidadAguasResiduales) {
-        this.tbFactibilidadAguasResiduales = tbFactibilidadAguasResiduales;
-    }
+	public void setTbFactibilidad(TbFactibilidad tbFactibilidad) {
+		this.tbFactibilidad = tbFactibilidad;
+	}
 
-    public TbFactibilidadEspeciales getTbFactibilidadEspeciales() {
-        return tbFactibilidadEspeciales;
-    }
+	public TbFactibilidadAguasResiduales getTbFactibilidadAguasResiduales() {
+		return tbFactibilidadAguasResiduales;
+	}
 
-    public void setTbFactibilidadEspeciales(TbFactibilidadEspeciales tbFactibilidadEspeciales) {
-        this.tbFactibilidadEspeciales = tbFactibilidadEspeciales;
-    }
+	public void setTbFactibilidadAguasResiduales(TbFactibilidadAguasResiduales tbFactibilidadAguasResiduales) {
+		this.tbFactibilidadAguasResiduales = tbFactibilidadAguasResiduales;
+	}
 
-    public TbFactibilidadPredio getTbFactibilidadPredio() {
-        return tbFactibilidadPredio;
-    }
+	public TbFactibilidadEspeciales getTbFactibilidadEspeciales() {
+		return tbFactibilidadEspeciales;
+	}
 
-    public void setTbFactibilidadPredio(TbFactibilidadPredio tbFactibilidadPredio) {
-        this.tbFactibilidadPredio = tbFactibilidadPredio;
-    }
+	public void setTbFactibilidadEspeciales(TbFactibilidadEspeciales tbFactibilidadEspeciales) {
+		this.tbFactibilidadEspeciales = tbFactibilidadEspeciales;
+	}
 
-    public TbFactibilidadDatosTecnicos getTbFactibilidadDatosTecnicos() {
-        return tbFactibilidadDatosTecnicos;
-    }
+	public TbFactibilidadPredio getTbFactibilidadPredio() {
+		return tbFactibilidadPredio;
+	}
 
-    public void setTbFactibilidadDatosTecnicos(TbFactibilidadDatosTecnicos tbFactibilidadDatosTecnicos) {
-        this.tbFactibilidadDatosTecnicos = tbFactibilidadDatosTecnicos;
-    }
+	public void setTbFactibilidadPredio(TbFactibilidadPredio tbFactibilidadPredio) {
+		this.tbFactibilidadPredio = tbFactibilidadPredio;
+	}
 
-    public TbFactibilidadCroquis getTbFactibilidadCroquis() {
-        return tbFactibilidadCroquis;
-    }
+	public TbFactibilidadDatosTecnicos getTbFactibilidadDatosTecnicos() {
+		return tbFactibilidadDatosTecnicos;
+	}
 
-    public void setTbFactibilidadCroquis(TbFactibilidadCroquis tbFactibilidadCroquis) {
-        this.tbFactibilidadCroquis = tbFactibilidadCroquis;
-    }
-    
+	public void setTbFactibilidadDatosTecnicos(TbFactibilidadDatosTecnicos tbFactibilidadDatosTecnicos) {
+		this.tbFactibilidadDatosTecnicos = tbFactibilidadDatosTecnicos;
+	}
+
+	public TbFactibilidadCroquis getTbFactibilidadCroquis() {
+		return tbFactibilidadCroquis;
+	}
+
+	public void setTbFactibilidadCroquis(TbFactibilidadCroquis tbFactibilidadCroquis) {
+		this.tbFactibilidadCroquis = tbFactibilidadCroquis;
+	}
+
 }

@@ -14,21 +14,19 @@ import java.util.Date;
 import org.hibernate.Session;
 import org.hibernate.Transaction;
 import org.springframework.beans.factory.annotation.Autowired;
+
 import pojo.DatosPerdidaOperacionalDespachoCisternaHidrojetNoMonetario;
 import pojo.DatosPerdidaOperacionalPurgas;
 import seguridad.servicios.ServicioUsuario;
-import servicio.AmazonClienteServicioImpl;
 
 /**
  *
  * @author papu
  */
 public class BusinessGisteco implements BusinessGistecoLocal {
-
-    @Autowired
+	
+	@Autowired
     private ServicioUsuario servicioUsuario;
-//    @Autowired
-//    private AmazonClienteServicioImpl amazonClienteServicioImpl;
 
     @Override
     public String registrarCalculoPurga(DatosPerdidaOperacionalPurgas pdp) throws Exception {
@@ -65,7 +63,7 @@ public class BusinessGisteco implements BusinessGistecoLocal {
             session.save(pop);
             session.flush();
             tx.commit();
-            mensaje = "SE REGISTRO CORRECTAMENTE LA PURGA N° " + pop.getIdCorrPerOpePurga();
+            mensaje = "SE REGISTRO CORRECTAMENTE LA PURGA Nro " + pop.getIdCorrPerOpePurga();
         } catch (Exception e) {
             if (tx != null) {
                 tx.rollback();
@@ -107,7 +105,7 @@ public class BusinessGisteco implements BusinessGistecoLocal {
             session.flush();
             tx.commit();
             String cadena=pdodcnm.getIdTipoVehiculo().equals(Parametro.idTipoVehiculo_CISTERNA.getInt())?Parametro.idTipoVehiculo_CISTERNA.getDescripcion():Parametro.idTipoVehiculo_HIDROJET.getDescripcion();
-            mensaje = "SE REGISTRO CORRECTAMENTE EL DESPACHO DE "+cadena+" NO MONETARIA N° " + tbpo.getIdCorrPerOpeDespCistNoMon();
+            mensaje = "SE REGISTRO CORRECTAMENTE EL DESPACHO DE "+cadena+" NO MONETARIA Nro " + tbpo.getIdCorrPerOpeDespCistNoMon();
         } catch (Exception e) {
             if (tx != null) {
                 tx.rollback();

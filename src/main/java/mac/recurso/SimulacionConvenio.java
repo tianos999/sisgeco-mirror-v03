@@ -12,89 +12,90 @@ import java.math.BigDecimal;
  * @author Luis Gabriel
  */
 public class SimulacionConvenio {
-    private String id;
-    private String num_cuota;
-    private String periodo;
-    private BigDecimal capital;
-    private BigDecimal intereses;
-    private BigDecimal total_cuota;
-    private BigDecimal moraCalculada;
-    private BigDecimal moraIncluida;
-    
-    public SimulacionConvenio() {
-    }
+	private String id;
+	private String num_cuota;
+	private String periodo;
+	private BigDecimal capital;
+	private BigDecimal intereses;
+	private BigDecimal total_cuota;
+	private BigDecimal moraCalculada;
+	private BigDecimal moraIncluida;
 
-    public SimulacionConvenio(String id, String num_cuota, String periodo, BigDecimal capital, BigDecimal intereses, BigDecimal total_cuota) {
-        this.id = id;
-        this.num_cuota = num_cuota;
-        this.periodo = periodo;
-        this.capital = capital;
-        this.intereses = intereses;
-        this.total_cuota = total_cuota;
-    }
+	public SimulacionConvenio() {
+	}
 
-    public String getId() {
-        return id;
-    }
+	public SimulacionConvenio(String id, String num_cuota, String periodo, BigDecimal capital, BigDecimal intereses,
+			BigDecimal total_cuota) {
+		this.id = id;
+		this.num_cuota = num_cuota;
+		this.periodo = periodo;
+		this.capital = capital;
+		this.intereses = intereses;
+		this.total_cuota = total_cuota;
+	}
 
-    public void setId(String id) {
-        this.id = id;
-    }
+	public String getId() {
+		return id;
+	}
 
-    public String getNum_cuota() {
-        return num_cuota;
-    }
+	public void setId(String id) {
+		this.id = id;
+	}
 
-    public void setNum_cuota(String num_cuota) {
-        this.num_cuota = num_cuota;
-    }
+	public String getNum_cuota() {
+		return num_cuota;
+	}
 
-    public String getPeriodo() {
-        return periodo;
-    }
+	public void setNum_cuota(String num_cuota) {
+		this.num_cuota = num_cuota;
+	}
 
-    public void setPeriodo(String periodo) {
-        this.periodo = periodo;
-    }
+	public String getPeriodo() {
+		return periodo;
+	}
 
-    public BigDecimal getCapital() {
-        return capital;
-    }
+	public void setPeriodo(String periodo) {
+		this.periodo = periodo;
+	}
 
-    public void setCapital(BigDecimal capital) {
-        this.capital = capital;
-    }
+	public BigDecimal getCapital() {
+		return capital;
+	}
 
-    public BigDecimal getIntereses() {
-        return intereses;
-    }
+	public void setCapital(BigDecimal capital) {
+		this.capital = capital;
+	}
 
-    public void setIntereses(BigDecimal intereses) {
-        this.intereses = intereses;
-    }
+	public BigDecimal getIntereses() {
+		return intereses;
+	}
 
-    public BigDecimal getTotal_cuota() {
-        return total_cuota;
-    }
+	public void setIntereses(BigDecimal intereses) {
+		this.intereses = intereses;
+	}
 
-    public void setTotal_cuota(BigDecimal total_cuota) {
-        this.total_cuota = total_cuota;
-    }
+	public BigDecimal getTotal_cuota() {
+		return total_cuota;
+	}
 
-    public BigDecimal getMoraCalculada() {
-        return moraCalculada;
-    }
+	public void setTotal_cuota(BigDecimal total_cuota) {
+		this.total_cuota = total_cuota;
+	}
 
-    public void setMoraCalculada(BigDecimal moraCalculada) {
-        this.moraCalculada = moraCalculada;
-    }
+	public BigDecimal getMoraCalculada() {
+		return moraCalculada;
+	}
 
-    public BigDecimal getMoraIncluida() {
-        return moraIncluida;
-    }
+	public void setMoraCalculada(BigDecimal moraCalculada) {
+		this.moraCalculada = moraCalculada;
+	}
 
-    public void setMoraIncluida(BigDecimal moraIncluida) {
-        this.moraIncluida = moraIncluida;
-    }
-    
+	public BigDecimal getMoraIncluida() {
+		return moraIncluida;
+	}
+
+	public void setMoraIncluida(BigDecimal moraIncluida) {
+		this.moraIncluida = moraIncluida;
+	}
+
 }

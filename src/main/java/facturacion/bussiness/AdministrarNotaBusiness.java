@@ -18,7 +18,6 @@ import comercial.entity.TbSolicitudDatosComplementarios;
 import comercial.entity.TbSolicitudDatosComplementariosPK;
 import comercial.entity.TbSolicitudServicio;
 import comercial.entity.TbSolicitudServiciosSolicitados;
-import comercial.entity.TbSolicitudServiciosSolicitadosPK;
 import comercial.entity.TbSuministro;
 import comercial.helper.Parametro;
 import comercial.helper.Sesion;
@@ -36,10 +35,10 @@ import java.util.Date;
 import java.util.List;
 import mac.dao.ConsultaMACDAOLocal;
 import org.hibernate.Session;
-import org.hibernate.criterion.Restrictions;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
+
 import pojo.DetalleServConc;
 import pojo.NotaCobranza;
 import pojo.ReciboFacCol;
@@ -52,17 +51,19 @@ import servicio.ServicioParametros;
  * @author pablojesus
  */
 public class AdministrarNotaBusiness implements AdministrarNotaBusinessLocal {
-
-    @Autowired
+	private static final long serialVersionUID = 1L;
+	
+	@Autowired
     private ServicioUsuario servicioUsuario;
-    @Autowired
+	@Autowired
     private AdministrarReciboDAOLocal administrarReciboDAOLocal;
-    @Autowired
+	@Autowired
     private AdministrarPagosLocal administrarPagosLocal;
-    @Autowired
+	@Autowired
     private ConsultaMACDAOLocal consultaMACDAOLocal;
-    @Autowired
+	@Autowired
     private ServicioParametros servicioParametros;
+    
     private static Logger verlog = LoggerFactory.getLogger(AdministrarNotaBusiness.class);
 
     private ReciboFacCol getReciboFacCol_ReciboFacturacion_Nota(Session s, TbReciboFacturacion tbReciboFacturacion) {
@@ -250,9 +251,9 @@ public class AdministrarNotaBusiness implements AdministrarNotaBusinessLocal {
     /**
      *
      * @param s Session de Hibernate
-     * @param tbReciboFacturacion Datos del Recibo de FacturaciÛn que origina la
+     * @param tbReciboFacturacion Datos del Recibo de Facturacion que origina la
      * nota
-     * @param tbNota Recibe la instancia de Nota que se crear· en la BD
+     * @param tbNota Recibe la instancia de Nota que se creara en la BD
      * @param cargosNota Recibe la lista de los cargos que llegan desde la vista
      * @throws ExceptionComercial
      * @throws RuntimeException
@@ -267,12 +268,10 @@ public class AdministrarNotaBusiness implements AdministrarNotaBusinessLocal {
         BigDecimal montoTotalReciboFacturacion = tbReciboFacturacion.getTotalPendiente();
         boolean cargoModificado = false;
         boolean esMontoTotalConRedondeoAnterior = Funciones.esMontoTotalConRedondeoAnterior(montoTotalReciboFacturacion);
-//        System.out.println("TIPO NOTA: " + tbNota.getIdTipoNota());
+        
         Parametro idTipoNotaT = Parametro.getTipoNota(tbNota.getIdTipoNota());
-        //Parametro momentoNota = idTipoNotaT.equals(Parametro.IdTipoNotaT_DEBITO) ? Parametro.idMomento_ND_ASIENTOS_CONTABLES: (idTipoNotaT.equals(Parametro.IdTipoNotaT_CREDITO) ? Parametro.idMomento_NC_ASIENTOS_CONTABLES : null);
         Parametro idEstadoPagoReciboT = idTipoNotaT.equals(Parametro.IdTipoNotaT_DEBITO) ? Parametro.IdEstadoPagoRF_EN_NOTA_DEBITO: (idTipoNotaT.equals(Parametro.IdTipoNotaT_CREDITO) ? Parametro.IdEstadoPagoRF_EN_NOTA_CREDITO : null);
-        for (DetalleServConc cargoNota : cargosNota) {            
-//            System.out.println("==CargoNota: " + cargoNota.toString());
+        for (DetalleServConc cargoNota : cargosNota) {
             /*En esta primera verificacion el IGV y el REDONDEO se dejan pasar porque son necesarios como cargos*/
             if (cargoNota.getIdConcepto() != Parametro.IdConcepto_TOTAL.getInt() && cargoNota.getIdConcepto() != Parametro.IdConcepto_DIFERENCIA.getInt()) {
                 TbReciboFacturacionCargos cargoRecibo = (TbReciboFacturacionCargos) s.get(TbReciboFacturacionCargos.class, cargoNota.getIdCorrRecFac());
@@ -282,7 +281,7 @@ public class AdministrarNotaBusiness implements AdministrarNotaBusinessLocal {
                     TbNotaDetalleCargos cargo = new TbNotaDetalleCargos();
                     cargo.setMontoOriginal(cargoRecibo.getMontoCargado());
                     cargo.setMontoCargado(BigDecimal.valueOf(cargoNota.getMonto()));
-                    cargo.setMontoNota(cargo.getMontoOriginal().subtract(cargo.getMontoCargado()));                    
+                    cargo.setMontoNota(cargo.getMontoOriginal().subtract(cargo.getMontoCargado()));
                     cargo.setImponible(cargoRecibo.getImponible());
                     cargo.setConceptoCargo(cargoRecibo.getConceptoCargo());
                     cargo.setTbConceptos(cargoRecibo.getTbConceptos());
@@ -310,8 +309,7 @@ public class AdministrarNotaBusiness implements AdministrarNotaBusinessLocal {
         for (TbNotaDetalleCargos buscaTotales : tbNotaDetalleCargos)
             if (buscaTotales.getTbConceptos().getIdConcepto() == Parametro.IdConcepto_REDONDEO.getInt()) buscaTotales.setMontoNota(montoRedondeoNota);
             else if (buscaTotales.getTbConceptos().getIdConcepto() == Parametro.IdConcepto_IGV.getInt()) buscaTotales.setMontoNota(montoIgvNota);                  
-        
-//        System.out.println("Imponible / No Imponible / IGV / montoNota / Redondeo: " + montoImponibleNota + " / " +  montoNoImponibleNota + " / " + montoIgvNota  + " / " + montoTotalNota + " / " + montoRedondeoNota);         
+                 
         //if (idTipoNotaT == null && idEstadoPagoReciboT == null) throw new ExceptionComercial("NO SE PUEDE GENERAR NOTA, NO HAY CAMBIOS EN MONTOS");        
         tbReciboFacturacion.setFlagAfectadoNota(Boolean.TRUE);
         tbReciboFacturacion.setIdEstadoReciboT(tbReciboFacturacion.getIdEstadoReciboT() == Parametro.IdEstadoPagoRF_CANCELADO.getShort() || tbReciboFacturacion.getIdEstadoReciboT() == Parametro.IdEstadoPagoRF_PENDIENTE_CONVENIO.getShort() ? tbReciboFacturacion.getIdEstadoReciboT() : idEstadoPagoReciboT.getShort());
@@ -341,7 +339,6 @@ public class AdministrarNotaBusiness implements AdministrarNotaBusinessLocal {
         double totalPagoUsuario = 0;
         int i = 0;
         for (DetalleServConc detalle : listaDetalleServConcsd) {
-//            System.out.println("detalle.getIdConcepto()::detalle.getIdCorrRecFac()********" + detalle.getIdConcepto() + "::" + detalle.getIdCorrRecFac());
             if (Parametro.IdConcepto_IGV.compare("" + detalle.getIdConcepto())) {
                 igv = detalle.getMonto();
             } else if (Parametro.IdConcepto_REDONDEO.compare("" + detalle.getIdConcepto())) {
@@ -372,7 +369,6 @@ public class AdministrarNotaBusiness implements AdministrarNotaBusinessLocal {
         bd:
         for (TbReciboFacturacionCargos tbReciboFacturacionCargos : tbReciboFacturacionCargosCollection) {
             Long id = tbReciboFacturacionCargos.getIdCorrReciboFacturacionCargos();
-//            if (tbReciboFacturacionCargos.getImponible() == true) {
             cliente:
             for (DetalleServConc detalle : listaDetalleServConcsd) {
                 if (id.longValue() == detalle.getIdCorrRecFac().longValue()) { // EL idCorrRecFac de TOTAL Y DIFERENCIA ES CERO POR ESO NO SON CONSIDERADOS COMO CARGOS DE LA NOTA
@@ -431,7 +427,6 @@ public class AdministrarNotaBusiness implements AdministrarNotaBusinessLocal {
         tbNota.setTotalNota(BigDecimal.valueOf(totalNota));//
         tbNota.setMontoPendiente(BigDecimal.valueOf(montoImponible));
         tbNota.setTotalPagoUsuario(BigDecimal.valueOf(totalPagoUsuario));//Se me Pidio ke solo cambie el orden en ke se guarde esos 2 campos : total_nota,totalPagoUsuario
-        // BigDecimal redondeoNotaActual = tbNota.getTotalPagoUsuario().subtract(tbNota.getMontoPendiente().add(tbNota.getIgvCalculado()));
         tbNota.setRedondeo(redondeoNotaActual);
     }
 
@@ -494,7 +489,7 @@ public class AdministrarNotaBusiness implements AdministrarNotaBusinessLocal {
         TbSolicitudServicio tbSolicitudServicioSolicitado = (TbSolicitudServicio) s.get(TbSolicitudServicio.class, numSolicitud);
         List<TbSolicitudServiciosSolicitados> listaTbSolicitudServiciosSolicitados = (tbSolicitudServicioSolicitado == null ? null : (List<TbSolicitudServiciosSolicitados>) tbSolicitudServicioSolicitado.getTbSolicitudServiciosSolicitadosCollection());                        
         Integer idFormaDevolucionT = listaTbSolicitudServiciosSolicitados == null ? null : (listaTbSolicitudServiciosSolicitados.get(0).getTbServicio().getNumServicio().equals(Parametro.SERVICIO_DevolucionDePagoCheque.getInteger()) ?  Parametro.idFormaDevolucionPago_CHEQUE.getInteger():(listaTbSolicitudServiciosSolicitados.get(0).getTbServicio().getNumServicio().equals(Parametro.SERVICIO_DevolucionDePagoCompensacion.getInteger()) ? Parametro.idFormaDevolucionPago_COMPENSACION.getInteger(): null));        
-//        System.out.println("idFormaDevolucionT: " + idFormaDevolucionT);
+        
         Short estadoNota = idFormaDevolucionT != null ? Parametro.IdEstadoPagoRC_EXTORNO.getShort(): (short) Parametro.IdEstadoPagoRC_PENDIENTE.getShort();
         Short tipoNota = (montoOriginal.subtract(montoNuevo)).compareTo(BigDecimal.ZERO) == 1 ? Parametro.IdTipoNotaT_CREDITO.getShort(): Parametro.IdTipoNotaT_DEBITO.getShort();
         
@@ -541,11 +536,19 @@ public class AdministrarNotaBusiness implements AdministrarNotaBusinessLocal {
         tbNota.setDireccionCompleta(direccionCompleta);
         tbNota.setIdAreaSiguienteT(tbReciboColateral.getIdAreaSiguienteT());
         if (tbReciboColateral.getNumInscripcion() != null) {
-            TbSuministro suministro = (TbSuministro) s.createCriteria(TbSuministro.class).add(Restrictions.eq("numInscripcion", tbReciboColateral.getNumInscripcion())).uniqueResult();
+        
+            String hql = "FROM TbSuministro s WHERE s.numInscripcion = :numInscripcion";
+            
+            TbSuministro suministro = (TbSuministro) s.createQuery(hql, TbSuministro.class)
+        		.setParameter("numInscripcion", tbReciboColateral.getNumInscripcion())
+        		.uniqueResult();
+        	
             tbNota.setNumInscripcion(suministro.getNumInscripcion());
             tbNota.setIdProvincia(suministro.getIdProvincia());
             tbNota.setIdDistrito(suministro.getIdDistrito());
+            
         } else  tbNota.setNumInscripcion(Long.valueOf(0));
+        
         tbNota.setIdTipoNota(tipoNota);
         tbNota.setIdFormaDevolucionT(idFormaDevolucionT);
         return tbNota;
@@ -559,12 +562,12 @@ public class AdministrarNotaBusiness implements AdministrarNotaBusinessLocal {
     }
     private void evaluarReciboFacturacionNota(TbReciboFacturacion tbReciboFacturacion) throws ExceptionComercial {
         if (tbReciboFacturacion == null) throw new ExceptionComercial("RECIBO DE FACTURACI&Oacute;N NO ENCONTRADO");       
-        if (tbReciboFacturacion.getFlagJudicial()) throw new ExceptionComercial("RECIBO DE FACTURACI”N SE ENCUENTRA EN JUICIO");        
-        if (tbReciboFacturacion.getFlagSaneado()) throw new ExceptionComercial("RECIBO DE FACTURACI”N SE ENCUENTRA SANEADO");                
-        if (tbReciboFacturacion.getTbNota() != null) throw new ExceptionComercial("RECIBO DE FACTURACI”N YA TIENE NOTA GENERADA");
+        if (tbReciboFacturacion.getFlagJudicial()) throw new ExceptionComercial("RECIBO DE FACTURACI√ìN SE ENCUENTRA EN JUICIO");        
+        if (tbReciboFacturacion.getFlagSaneado()) throw new ExceptionComercial("RECIBO DE FACTURACI√ìN SE ENCUENTRA SANEADO");                
+        if (tbReciboFacturacion.getTbNota() != null) throw new ExceptionComercial("RECIBO DE FACTURACI√ìN YA TIENE NOTA GENERADA");
         short idEstadoReciboT = tbReciboFacturacion.getIdEstadoReciboT();
         Parametro estadoPagoReciboFacturacion = Parametro.getEstadoPagoRF(idEstadoReciboT);
-        if (!estadoPagoReciboFacturacion.equals(Parametro.IdEstadoPagoRF_PENDIENTE) && !estadoPagoReciboFacturacion.equals(Parametro.IdEstadoPagoRF_CANCELADO)) throw new ExceptionComercial("NO PERMITIDO LA REFACTURACI”N DE RECIBOS DE PENSIONES EN ESTADO \"" + estadoPagoReciboFacturacion.getDescripcion() + "\". ");        
+        if (!estadoPagoReciboFacturacion.equals(Parametro.IdEstadoPagoRF_PENDIENTE) && !estadoPagoReciboFacturacion.equals(Parametro.IdEstadoPagoRF_CANCELADO)) throw new ExceptionComercial("NO PERMITIDO LA REFACTURACI√ìN DE RECIBOS DE PENSIONES EN ESTADO \"" + estadoPagoReciboFacturacion.getDescripcion() + "\". ");        
     }
 
     private void evaluarReciboFacturacionNegociacion(TbReciboFacturacion tbReciboFacturacion) throws ExceptionComercial {
@@ -577,7 +580,7 @@ public class AdministrarNotaBusiness implements AdministrarNotaBusinessLocal {
         if (tbReciboColateral.getTbNota() != null) throw new ExceptionComercial("RECIBO COLATERAL YA TIENE NOTA GENERADA");        
         short idEstadoReciboT = (short) tbReciboColateral.getIdEstadoReciboT();
         Parametro estadoPagoRC = Parametro.getEstadoPagoRC(idEstadoReciboT);
-        if (!estadoPagoRC.equals(Parametro.IdEstadoPagoRC_PENDIENTE) && !estadoPagoRC.equals(Parametro.IdEstadoPagoRC_CANCELADO)) throw new ExceptionComercial("NO PERMITIDO LA REFACTURACI”N DE RECIBOS COLATERALES EN ESTADO \"" + estadoPagoRC.getDescripcion() + "\". ");                        
+        if (!estadoPagoRC.equals(Parametro.IdEstadoPagoRC_PENDIENTE) && !estadoPagoRC.equals(Parametro.IdEstadoPagoRC_CANCELADO)) throw new ExceptionComercial("NO PERMITIDO LA REFACTURACI√ìN DE RECIBOS COLATERALES EN ESTADO \"" + estadoPagoRC.getDescripcion() + "\". ");                        
         TbSolicitudServicio tbSolicitudServicio = tbReciboColateral.getTbSolicitudServicio();
         if (tbSolicitudServicio == null) throw new ExceptionComercial("NO EXISTE SOLICITUD DE SERVICIO DE RECIBO COLATERAL");        
     }
@@ -626,7 +629,7 @@ public class AdministrarNotaBusiness implements AdministrarNotaBusinessLocal {
      * @param s Session de Hibernate
      * @param tbReciboColateral Datos del Recibo de Colateral que origina la
      * nota
-     * @param tbNota Recibe la instancia de Nota que se crear· en la BD
+     * @param tbNota Recibe la instancia de Nota que se creara en la BD
      * @param cargosNota Recibe la lista de los cargos que llegan desde la vista
      * @throws ExceptionComercial
      * @throws RuntimeException
@@ -998,7 +1001,7 @@ public class AdministrarNotaBusiness implements AdministrarNotaBusinessLocal {
         TbSolicitudServicio tbSolicitudServicio = (TbSolicitudServicio) s.get(TbSolicitudServicio.class, numSolicitud);
         if (!tbNotaCobranza.getNumInscripcion().equals(tbSolicitudServicio.getTbSuministro().getNumInscripcion())) throw new ExceptionComercial("LA NOTA DE COBRANZA TIENE UN NUMERO DE SUMINISTRO ("+ tbNotaCobranza.getNumInscripcion() +") DIFERENTE AL DE LA SOLICITUD (" + tbSolicitudServicio.getTbSuministro().getNumInscripcion() + ")");
         short idEstadoNotaCobranza = (short) tbNotaCobranza.getIdEstadoReciboT();
-        if (idEstadoNotaCobranza == Parametro.IdEstadoNotaCobranza_EXTORNO.getShort()) throw new ExceptionComercial("YA SE GENER” DEVOLUCI”N PARA LA NOTA DE COBRANZA CONSULTADA");        
+        if (idEstadoNotaCobranza == Parametro.IdEstadoNotaCobranza_EXTORNO.getShort()) throw new ExceptionComercial("YA SE GENER√Å DEVOLUCI√ìN PARA LA NOTA DE COBRANZA CONSULTADA");        
         Parametro estadoNotaCobranza = Parametro.getEstadoPagoNOTACOBRANZA(idEstadoNotaCobranza);        
         if (!estadoNotaCobranza.equals(Parametro.IdEstadoNotaCobranza_PENDIENTE)) throw new ExceptionComercial("NO PERMITIDO LA DEVOLUCION PARA NOTAS DE COBRANZA EN ESTADO \"" + estadoNotaCobranza.getDescripcion() + "\", ");
         Parametro tipoOrigenNotaCobranza = Parametro.getTipoOrigenNotaCobranza(tbNotaCobranza.getIdTipoOrigenNotaCobranzaT());        

@@ -7,11 +7,13 @@ package comercial.dao.entity;
 import comercial.entity.TbPeriodo;
 import org.hibernate.Query;
 import org.hibernate.Session;
+import org.springframework.stereotype.Repository;
 
 /**
  *
  * @author luico
  */
+@Repository
 public class TbPeriodoFacade extends AbstractFacade<TbPeriodo> implements TbPeriodoFacadeLocal {
 
     public TbPeriodoFacade() {

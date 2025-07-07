@@ -17,11 +17,11 @@ import exceptions.ExceptionCronogramaFacturacion;
 import helper.OrdenaListas;
 import java.math.BigDecimal;
 import java.util.List;
-import org.hibernate.Query;
 import org.hibernate.Session;
 import org.hibernate.Transaction;
-import org.hibernate.criterion.Restrictions;
+import org.hibernate.query.Query;
 import org.springframework.beans.factory.annotation.Autowired;
+
 import pojo.CronogramaFacturacion;
 import seguridad.servicios.ServicioUsuario;
 
@@ -31,15 +31,34 @@ import seguridad.servicios.ServicioUsuario;
  * @author pablojesus
  */
 public class ProgramaFacturacionDAO implements ProgramaFacturacionDAOLocal {
-    @Autowired
+	
+	@Autowired
     ServicioUsuario servicioUsuario;
+	
+    private TbCronogramaFacturacionFacadeLocal tbCronogramaFacturacionFacadeLocal;
+    private TbPeriodoEstadoDistritoFacadeLocal tbPeriodoEstadoDistritoFacadeLocal;
+    private TbPeriodoFacadeLocal tbPeriodoFacadeLocal;
     
     @Override
     public void registrarCronograma(Session s, TbCronogramaFacturacion tbCronogramaFacturacion) throws RuntimeException {
-        Query q = s.createQuery("from TbCronogramaFacturacion as o where o.tbCronogramaFacturacionPK.anio=?"
-                + "and o.tbCronogramaFacturacionPK.mes=? and o.tbCronogramaFacturacionPK.idProvincia=?"
-                + "and o.tbCronogramaFacturacionPK.idDistrito=? and o.tbCronogramaFacturacionPK.ciclo=? ").setInteger(0, tbCronogramaFacturacion.getTbCronogramaFacturacionPK().getAnio()).setInteger(1, tbCronogramaFacturacion.getTbCronogramaFacturacionPK().getMes()).setInteger(2, tbCronogramaFacturacion.getTbCronogramaFacturacionPK().getIdProvincia()).setInteger(3, tbCronogramaFacturacion.getTbCronogramaFacturacionPK().getIdDistrito()).setInteger(4, tbCronogramaFacturacion.getTbCronogramaFacturacionPK().getCiclo());
+    	
+    	String hql = """
+    		from TbCronogramaFacturacion as o 
+    		where o.tbCronogramaFacturacionPK.anio=?
+			and o.tbCronogramaFacturacionPK.mes=? 
+			and o.tbCronogramaFacturacionPK.idProvincia=?
+			and o.tbCronogramaFacturacionPK.idDistrito=? 
+			and o.tbCronogramaFacturacionPK.ciclo=?""";
+    	
+        Query q = s.createQuery(hql)
+        		.setParameter(0, tbCronogramaFacturacion.getTbCronogramaFacturacionPK().getAnio())
+        		.setParameter(1, tbCronogramaFacturacion.getTbCronogramaFacturacionPK().getMes())
+        		.setParameter(2, tbCronogramaFacturacion.getTbCronogramaFacturacionPK().getIdProvincia())
+        		.setParameter(3, tbCronogramaFacturacion.getTbCronogramaFacturacionPK().getIdDistrito())
+        		.setParameter(4, tbCronogramaFacturacion.getTbCronogramaFacturacionPK().getCiclo());
+        
         TbCronogramaFacturacion temp = (TbCronogramaFacturacion) q.uniqueResult();
+        
         if (temp != null) {
             throw new ExceptionCronogramaFacturacion("CRONOGRAMA FACTURACION YA SE ENCUENTRA REGISTRADO", ExceptionCronogramaFacturacion.Error.CRONOGRAMA_YA_EXISTE);
         } else {
@@ -53,19 +72,30 @@ public class ProgramaFacturacionDAO implements ProgramaFacturacionDAOLocal {
     @Override
     public boolean buscarCicloAnteriorCronograma(Session s, CronogramaFacturacion cronogramaFacturacion) throws RuntimeException {
         boolean resultado = false;
-        Query q = s.createQuery("from TbCronogramaFacturacion as o where o.tbCronogramaFacturacionPK.anio=?"
-                + "and o.tbCronogramaFacturacionPK.mes<=? and o.tbCronogramaFacturacionPK.idProvincia=?"
-                + "and o.tbCronogramaFacturacionPK.idDistrito=? and o.tbCronogramaFacturacionPK.ciclo=? and o.fechaInicioCiclo>= ?").
-                setInteger(0, cronogramaFacturacion.getAnio()).
-                setInteger(1, cronogramaFacturacion.getMes()).
-                setInteger(2, cronogramaFacturacion.getIdProvincia()).
-                setInteger(3, cronogramaFacturacion.getIdDistrito()).
-                setInteger(4, cronogramaFacturacion.getCiclo()).
-                setDate(5, cronogramaFacturacion.getFechaInicioCiclo());
+        
+        String hql = """
+			from TbCronogramaFacturacion as o 
+			where o.tbCronogramaFacturacionPK.anio=?
+			and o.tbCronogramaFacturacionPK.mes=? 
+			and o.tbCronogramaFacturacionPK.idProvincia=?
+			and o.tbCronogramaFacturacionPK.idDistrito=? 
+			and o.tbCronogramaFacturacionPK.ciclo=?
+			and o.fechaInicioCiclo<?""";
+        
+        Query q = s.createQuery(hql)
+            .setParameter(0, cronogramaFacturacion.getAnio())
+            .setParameter(1, cronogramaFacturacion.getMes())
+            .setParameter(2, cronogramaFacturacion.getIdProvincia())
+            .setParameter(3, cronogramaFacturacion.getIdDistrito())
+            .setParameter(4, cronogramaFacturacion.getCiclo())
+            .setParameter(5, cronogramaFacturacion.getFechaInicioCiclo());
+        
         TbCronogramaFacturacion temp = (TbCronogramaFacturacion) q.uniqueResult();
+        
         if (temp != null) {
             resultado = true;
         }
+        
         return resultado;
     }
 
@@ -84,7 +114,6 @@ public class ProgramaFacturacionDAO implements ProgramaFacturacionDAOLocal {
         return tbCronogramaFacturacionFacadeLocal.buscarInmediatoAnterior(s, tbCronogramaFacturacionPK);
     }
 
-    //<editor-fold defaultstate="collapsed" desc="set&get">
     public void setTbCronogramaFacturacionFacadeLocal(TbCronogramaFacturacionFacadeLocal tbCronogramaFacturacionFacadeLocal) {
         this.tbCronogramaFacturacionFacadeLocal = tbCronogramaFacturacionFacadeLocal;
     }
@@ -92,17 +121,25 @@ public class ProgramaFacturacionDAO implements ProgramaFacturacionDAOLocal {
     public TbCronogramaFacturacionFacadeLocal getTbCronogramaFacturacionFacadeLocal() {
         return tbCronogramaFacturacionFacadeLocal;
     }
-    //</editor-fold>   
-    private TbCronogramaFacturacionFacadeLocal tbCronogramaFacturacionFacadeLocal;
-    @Autowired
-    private TbPeriodoEstadoDistritoFacadeLocal tbPeriodoEstadoDistritoFacadeLocal;
-    @Autowired
-    private TbPeriodoFacadeLocal tbPeriodoFacadeLocal;
-
+    
     @Override
     public TbCronogramaFacturacion obtenerCronogramaPendiente(Session s, int idProvincia, int idDistrito, int idCiclo) {
         TbCronogramaFacturacion tbCronogramaFacturacion = null;
-        List<TbCronogramaFacturacion> list = s.createCriteria(TbCronogramaFacturacion.class).add(Restrictions.eq("tbCronogramaFacturacionPK.provincia", idProvincia)).add(Restrictions.eq("tbCronogramaFacturacionPK.distrito", idDistrito)).add(Restrictions.eq("tbCronogramaFacturacionPK.ciclo", idCiclo)).add(Restrictions.eq("flag_pendiente", true)).list();
+        
+        String hql = """
+			from TbCronogramaFacturacion as o 
+			where o.tbCronogramaFacturacionPK.idProvincia=:tbCronogramaFacturacionPK.provincia
+			and o.tbCronogramaFacturacionPK.idDistrito=:tbCronogramaFacturacionPK.distrito
+			and o.tbCronogramaFacturacionPK.ciclo=:tbCronogramaFacturacionPK.ciclo
+			and o.flagPendiente=:flag_pendiente""";
+        
+        List<TbCronogramaFacturacion> list = s.createQuery(hql, TbCronogramaFacturacion.class)
+    		.setParameter("tbCronogramaFacturacionPK.provincia", idProvincia)
+    		.setParameter("tbCronogramaFacturacionPK.distrito", idDistrito)
+    		.setParameter("tbCronogramaFacturacionPK.ciclo", idCiclo)
+    		.setParameter("flag_pendiente", true)
+    		.list();
+        
         OrdenaListas.ordenarTbCronogramaFacturacion(list, true);
         if (!list.isEmpty()) {
             tbCronogramaFacturacion = list.get(0);

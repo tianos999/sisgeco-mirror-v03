@@ -189,7 +189,7 @@ public class TbTipoReclamoProblemaFacade extends AbstractFacade<TbTipoReclamoPro
         return lista;
     }
     
-    /*MÉTODOS CON NUEVA CLASIFICACIÓN*/
+    /*METODOS CON NUEVA CLASIFICACION*/
     @Override
      public List<TbTipoReclamoProblema> getListaReclamoProblemaPorTipo(Session s, int reclamoProblema, String idTipoReclamoProblema, String idTipoReclamoProblemaAdicional) throws Exception {
          List<TbTipoReclamoProblema> lista = null; //1: RECLAMO, 2: PROBLEMA 3: TODOS LOS RECLAMOS 4: TODOS LOS PROBLEMAS

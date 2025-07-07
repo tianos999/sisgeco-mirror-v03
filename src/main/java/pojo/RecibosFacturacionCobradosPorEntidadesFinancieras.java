@@ -11,101 +11,100 @@ import java.util.Date;
  *
  * @author Administrador
  */
-public class RecibosFacturacionCobradosPorEntidadesFinancieras implements Serializable{
+public class RecibosFacturacionCobradosPorEntidadesFinancieras implements Serializable {
 
-    private Long numInscripcion;
-    private Date fechaPago;
-    private Date fechaVencimiento;
-    private Double impPago;
-    private Double impMora;
-    private Double impTotalPago;
-    private String nombreUsuario;
-    private String numOperacion;
-    private Integer numAgencia;
-    private Date fechaFacturacion;
-    
-    public RecibosFacturacionCobradosPorEntidadesFinancieras() {
-    }
+	private Long numInscripcion;
+	private Date fechaPago;
+	private Date fechaVencimiento;
+	private Double impPago;
+	private Double impMora;
+	private Double impTotalPago;
+	private String nombreUsuario;
+	private String numOperacion;
+	private Integer numAgencia;
+	private Date fechaFacturacion;
 
-    public Date getFechaFacturacion() {
-        return fechaFacturacion;
-    }
+	public RecibosFacturacionCobradosPorEntidadesFinancieras() {
+	}
 
-    public void setFechaFacturacion(Date fechaFacturacion) {
-        this.fechaFacturacion = fechaFacturacion;
-    }
+	public Date getFechaFacturacion() {
+		return fechaFacturacion;
+	}
 
-    public Date getFechaPago() {
-        return fechaPago;
-    }
+	public void setFechaFacturacion(Date fechaFacturacion) {
+		this.fechaFacturacion = fechaFacturacion;
+	}
 
-    public void setFechaPago(Date fechaPago) {
-        this.fechaPago = fechaPago;
-    }
+	public Date getFechaPago() {
+		return fechaPago;
+	}
 
-    public Date getFechaVencimiento() {
-        return fechaVencimiento;
-    }
+	public void setFechaPago(Date fechaPago) {
+		this.fechaPago = fechaPago;
+	}
 
-    public void setFechaVencimiento(Date fechaVencimiento) {
-        this.fechaVencimiento = fechaVencimiento;
-    }
+	public Date getFechaVencimiento() {
+		return fechaVencimiento;
+	}
 
-    public Double getImpMora() {
-        return impMora;
-    }
+	public void setFechaVencimiento(Date fechaVencimiento) {
+		this.fechaVencimiento = fechaVencimiento;
+	}
 
-    public void setImpMora(Double impMora) {
-        this.impMora = impMora;
-    }
+	public Double getImpMora() {
+		return impMora;
+	}
 
-    public Double getImpPago() {
-        return impPago;
-    }
+	public void setImpMora(Double impMora) {
+		this.impMora = impMora;
+	}
 
-    public void setImpPago(Double impPago) {
-        this.impPago = impPago;
-    }
+	public Double getImpPago() {
+		return impPago;
+	}
 
-    public Double getImpTotalPago() {
-        return impTotalPago;
-    }
+	public void setImpPago(Double impPago) {
+		this.impPago = impPago;
+	}
 
-    public void setImpTotalPago(Double impTotalPago) {
-        this.impTotalPago = impTotalPago;
-    }
+	public Double getImpTotalPago() {
+		return impTotalPago;
+	}
 
-    public String getNombreUsuario() {
-        return nombreUsuario;
-    }
+	public void setImpTotalPago(Double impTotalPago) {
+		this.impTotalPago = impTotalPago;
+	}
 
-    public void setNombreUsuario(String nombreUsuario) {
-        this.nombreUsuario = nombreUsuario;
-    }
+	public String getNombreUsuario() {
+		return nombreUsuario;
+	}
 
-    public Integer getNumAgencia() {
-        return numAgencia;
-    }
+	public void setNombreUsuario(String nombreUsuario) {
+		this.nombreUsuario = nombreUsuario;
+	}
 
-    public void setNumAgencia(Integer numAgencia) {
-        this.numAgencia = numAgencia;
-    }
+	public Integer getNumAgencia() {
+		return numAgencia;
+	}
 
-    public Long getNumInscripcion() {
-        return numInscripcion;
-    }
+	public void setNumAgencia(Integer numAgencia) {
+		this.numAgencia = numAgencia;
+	}
 
-    public void setNumInscripcion(Long numInscripcion) {
-        this.numInscripcion = numInscripcion;
-    }
+	public Long getNumInscripcion() {
+		return numInscripcion;
+	}
 
-    public String getNumOperacion() {
-        return numOperacion;
-    }
+	public void setNumInscripcion(Long numInscripcion) {
+		this.numInscripcion = numInscripcion;
+	}
 
-    public void setNumOperacion(String numOperacion) {
-        this.numOperacion = numOperacion;
-    }
-    
-    
+	public String getNumOperacion() {
+		return numOperacion;
+	}
+
+	public void setNumOperacion(String numOperacion) {
+		this.numOperacion = numOperacion;
+	}
+
 }

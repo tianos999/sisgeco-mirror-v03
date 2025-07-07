@@ -11,32 +11,32 @@ import java.io.Serializable;
  *
  * @author jacostap
  */
-public class SuministroProgramaCortesError implements Serializable{
-    
-    private Long numInscripcion;
-    private int error;
-    
-    public SuministroProgramaCortesError() {
-    }
+public class SuministroProgramaCortesError implements Serializable {
 
-    public SuministroProgramaCortesError(Long numInscripcion, int error) {
-        this.numInscripcion = numInscripcion;
-        this.error = error;
-    }
-    
-    public Long getNumInscripcion() {
-        return numInscripcion;
-    }
+	private Long numInscripcion;
+	private int error;
 
-    public void setNumInscripcion(Long numInscripcion) {
-        this.numInscripcion = numInscripcion;
-    }
+	public SuministroProgramaCortesError() {
+	}
 
-    public int getError() {
-        return error;
-    }
+	public SuministroProgramaCortesError(Long numInscripcion, int error) {
+		this.numInscripcion = numInscripcion;
+		this.error = error;
+	}
 
-    public void setError(int error) {
-        this.error = error;
-    }        
+	public Long getNumInscripcion() {
+		return numInscripcion;
+	}
+
+	public void setNumInscripcion(Long numInscripcion) {
+		this.numInscripcion = numInscripcion;
+	}
+
+	public int getError() {
+		return error;
+	}
+
+	public void setError(int error) {
+		this.error = error;
+	}
 }

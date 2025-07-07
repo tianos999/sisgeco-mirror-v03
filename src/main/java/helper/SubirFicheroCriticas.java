@@ -10,7 +10,7 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import org.apache.commons.fileupload.FileItem;
-import org.springframework.web.multipart.commons.CommonsMultipartFile;
+import org.springframework.web.multipart.MultipartFile;
 import to.TO_CriticasLecturasMasivo;
 import to.TableBeanBindingFileExcelCriticas;
 
@@ -20,7 +20,7 @@ import to.TableBeanBindingFileExcelCriticas;
  */
 public class SubirFicheroCriticas implements Serializable {
 
-    private CommonsMultipartFile archivoSubirFicheroCriticas;
+    private MultipartFile archivoSubirFicheroCriticas;
     private boolean subidaExitosa;
     private boolean procesoExitoso;
     private FileItem fileItem;
@@ -41,11 +41,11 @@ public class SubirFicheroCriticas implements Serializable {
         listaRepetidos = new ArrayList<TableBeanBindingFileExcelCriticas>();
     }
 
-    public CommonsMultipartFile getArchivoSubirFicheroCriticas() {
+    public MultipartFile getArchivoSubirFicheroCriticas() {
         return archivoSubirFicheroCriticas;
     }
 
-    public void setArchivoSubirFicheroCriticas(CommonsMultipartFile archivoSubirFicheroCriticas) {
+    public void setArchivoSubirFicheroCriticas(MultipartFile archivoSubirFicheroCriticas) {
         String nuevonombre = archivoSubirFicheroCriticas.getOriginalFilename();
         if (nuevonombre.indexOf('.') == -1) {
             nuevonombre = nuevonombre + ".xls";
@@ -54,7 +54,9 @@ public class SubirFicheroCriticas implements Serializable {
         String cadHora = "_" + fecha.getDiaMes() + "_" + fecha.getMes() + "_" + fecha.getAnio() + "_" + fecha.getHora() + "_" + fecha.getMinuto() + "_" + fecha.getSegundo();
         nuevonombre = nuevonombre.substring(0, nuevonombre.lastIndexOf('.')).replace(" ", "_") + cadHora
                 + nuevonombre.substring(nuevonombre.lastIndexOf('.'));
-        this.fileItem = archivoSubirFicheroCriticas.getFileItem();
+        
+        // TO DO JAFETH
+        //this.fileItem = archivoSubirFicheroCriticas.getFileItem();
         setNombreNeoFile(nuevonombre);
     }
 

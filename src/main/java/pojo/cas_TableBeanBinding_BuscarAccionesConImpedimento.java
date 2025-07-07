@@ -7,13 +7,14 @@
 package pojo;
 
 import java.io.Serializable;
-import javax.persistence.Entity;
-import javax.persistence.EntityResult;
-import javax.persistence.FieldResult;
-import javax.persistence.Id;
-import javax.persistence.NamedNativeQueries;
-import javax.persistence.NamedNativeQuery;
-import javax.persistence.SqlResultSetMapping;
+
+import jakarta.persistence.Entity;
+import jakarta.persistence.EntityResult;
+import jakarta.persistence.FieldResult;
+import jakarta.persistence.Id;
+import jakarta.persistence.NamedNativeQueries;
+import jakarta.persistence.NamedNativeQuery;
+import jakarta.persistence.SqlResultSetMapping;
 
 /**
  *
@@ -26,110 +27,105 @@ import javax.persistence.SqlResultSetMapping;
 //query = "select * from sp_cat_buscar_suministros_tipo_documento( ?,?);", resultSetMapping = "mappingCatastro1")
 //)
 @NamedNativeQueries({
-    @NamedNativeQuery(name = "cas_TableBeanBinding_BuscarAccionesConImpedimento.getAccionesConImpedimentoSuministroNumSuministro",
-    query = "select * from sp_cas_buscar_accion_impedimentos_num_inscripcion(?);", resultSetMapping = "mappingcas_TableBeanBinding_BuscarAccionesConImpedimento"),
-    @NamedNativeQuery(name = "cas_TableBeanBinding_BuscarAccionesConImpedimento.getAccionesConImpedimentoSuministroTipoDocumento",
-    query = "select * from sp_cas_buscar_accion_impedimentos_tipo_documento(?,?);", resultSetMapping = "mappingcas_TableBeanBinding_BuscarAccionesConImpedimento"),
-    @NamedNativeQuery(name = "cas_TableBeanBinding_BuscarAccionesConImpedimento.getAccionesConImpedimentoSuministroNombreTitular",
-    query = "select * from sp_cas_buscar_accion_impedimentos_nombre_titular(?);", resultSetMapping = "mappingcas_TableBeanBinding_BuscarAccionesConImpedimento")
-})
+		@NamedNativeQuery(name = "cas_TableBeanBinding_BuscarAccionesConImpedimento.getAccionesConImpedimentoSuministroNumSuministro", query = "select * from sp_cas_buscar_accion_impedimentos_num_inscripcion(?);", resultSetMapping = "mappingcas_TableBeanBinding_BuscarAccionesConImpedimento"),
+		@NamedNativeQuery(name = "cas_TableBeanBinding_BuscarAccionesConImpedimento.getAccionesConImpedimentoSuministroTipoDocumento", query = "select * from sp_cas_buscar_accion_impedimentos_tipo_documento(?,?);", resultSetMapping = "mappingcas_TableBeanBinding_BuscarAccionesConImpedimento"),
+		@NamedNativeQuery(name = "cas_TableBeanBinding_BuscarAccionesConImpedimento.getAccionesConImpedimentoSuministroNombreTitular", query = "select * from sp_cas_buscar_accion_impedimentos_nombre_titular(?);", resultSetMapping = "mappingcas_TableBeanBinding_BuscarAccionesConImpedimento") })
 @SqlResultSetMapping(name = "mappingcas_TableBeanBinding_BuscarAccionesConImpedimento", entities = {
-    @EntityResult(entityClass = cas_TableBeanBinding_BuscarAccionesConImpedimento.class, fields = {
-        @FieldResult(name = "idAccion", column = "v_id_accion"),
-        @FieldResult(name = "num_inscripcion", column = "v_num_inscripcion"),
-        @FieldResult(name = "nombre", column = "v_nombre"),
-        @FieldResult(name = "direccion", column = "v_direccion_predio"),
-        @FieldResult(name = "descripcionTipoAccion", column = "v_desc_tipo_accion"),
-        @FieldResult(name = "descripcionTipoImpedimento", column = "v_desc_tipo_impedimento"),
-        @FieldResult(name = "fechaRegistro", column = "v_fecha_registro"),
-        @FieldResult(name = "fechaEjecucion", column = "v_fecha_ejecucion"),
-        @FieldResult(name = "habilitado", column = "v_habilitado")
-    })})
-public class cas_TableBeanBinding_BuscarAccionesConImpedimento implements Serializable{
-    @Id
-    private Long idAccion;
-    private Long num_inscripcion;
-    private String nombre;
-    private String direccion;
-    private String descripcionTipoAccion;
-    private String descripcionTipoImpedimento;
-    private String fechaRegistro;
-    private String fechaEjecucion;
-    private Boolean habilitado;
+		@EntityResult(entityClass = cas_TableBeanBinding_BuscarAccionesConImpedimento.class, fields = {
+				@FieldResult(name = "idAccion", column = "v_id_accion"),
+				@FieldResult(name = "num_inscripcion", column = "v_num_inscripcion"),
+				@FieldResult(name = "nombre", column = "v_nombre"),
+				@FieldResult(name = "direccion", column = "v_direccion_predio"),
+				@FieldResult(name = "descripcionTipoAccion", column = "v_desc_tipo_accion"),
+				@FieldResult(name = "descripcionTipoImpedimento", column = "v_desc_tipo_impedimento"),
+				@FieldResult(name = "fechaRegistro", column = "v_fecha_registro"),
+				@FieldResult(name = "fechaEjecucion", column = "v_fecha_ejecucion"),
+				@FieldResult(name = "habilitado", column = "v_habilitado") }) })
+public class cas_TableBeanBinding_BuscarAccionesConImpedimento implements Serializable {
+	@Id
+	private Long idAccion;
+	private Long num_inscripcion;
+	private String nombre;
+	private String direccion;
+	private String descripcionTipoAccion;
+	private String descripcionTipoImpedimento;
+	private String fechaRegistro;
+	private String fechaEjecucion;
+	private Boolean habilitado;
 
-    public cas_TableBeanBinding_BuscarAccionesConImpedimento() {
-    }
+	public cas_TableBeanBinding_BuscarAccionesConImpedimento() {
+	}
 
-    public Long getIdAccion() {
-        return idAccion;
-    }
+	public Long getIdAccion() {
+		return idAccion;
+	}
 
-    public void setIdAccion(Long idAccion) {
-        this.idAccion = idAccion;
-    }
+	public void setIdAccion(Long idAccion) {
+		this.idAccion = idAccion;
+	}
 
-    public Long getNum_inscripcion() {
-        return num_inscripcion;
-    }
+	public Long getNum_inscripcion() {
+		return num_inscripcion;
+	}
 
-    public void setNum_inscripcion(Long num_inscripcion) {
-        this.num_inscripcion = num_inscripcion;
-    }
-    
-    public String getNombre() {
-        return nombre;
-    }
+	public void setNum_inscripcion(Long num_inscripcion) {
+		this.num_inscripcion = num_inscripcion;
+	}
 
-    public void setNombre(String nombre) {
-        this.nombre = nombre;
-    }
+	public String getNombre() {
+		return nombre;
+	}
 
-    public String getDireccion() {
-        return direccion;
-    }
+	public void setNombre(String nombre) {
+		this.nombre = nombre;
+	}
 
-    public void setDireccion(String direccion) {
-        this.direccion = direccion;
-    }
+	public String getDireccion() {
+		return direccion;
+	}
 
-    public String getDescripcionTipoAccion() {
-        return descripcionTipoAccion;
-    }
+	public void setDireccion(String direccion) {
+		this.direccion = direccion;
+	}
 
-    public void setDescripcionTipoAccion(String descripcionTipoAccion) {
-        this.descripcionTipoAccion = descripcionTipoAccion;
-    }
+	public String getDescripcionTipoAccion() {
+		return descripcionTipoAccion;
+	}
 
-    public String getDescripcionTipoImpedimento() {
-        return descripcionTipoImpedimento;
-    }
+	public void setDescripcionTipoAccion(String descripcionTipoAccion) {
+		this.descripcionTipoAccion = descripcionTipoAccion;
+	}
 
-    public void setDescripcionTipoImpedimento(String descripcionTipoImpedimento) {
-        this.descripcionTipoImpedimento = descripcionTipoImpedimento;
-    }
+	public String getDescripcionTipoImpedimento() {
+		return descripcionTipoImpedimento;
+	}
 
-    public String getFechaRegistro() {
-        return fechaRegistro;
-    }
+	public void setDescripcionTipoImpedimento(String descripcionTipoImpedimento) {
+		this.descripcionTipoImpedimento = descripcionTipoImpedimento;
+	}
 
-    public void setFechaRegistro(String fechaRegistro) {
-        this.fechaRegistro = fechaRegistro;
-    }
+	public String getFechaRegistro() {
+		return fechaRegistro;
+	}
 
-    public String getFechaEjecucion() {
-        return fechaEjecucion;
-    }
+	public void setFechaRegistro(String fechaRegistro) {
+		this.fechaRegistro = fechaRegistro;
+	}
 
-    public void setFechaEjecucion(String fechaEjecucion) {
-        this.fechaEjecucion = fechaEjecucion;
-    }
+	public String getFechaEjecucion() {
+		return fechaEjecucion;
+	}
 
-    public Boolean getHabilitado() {
-        return habilitado;
-    }
+	public void setFechaEjecucion(String fechaEjecucion) {
+		this.fechaEjecucion = fechaEjecucion;
+	}
 
-    public void setHabilitado(Boolean habilitado) {
-        this.habilitado = habilitado;
-    }
+	public Boolean getHabilitado() {
+		return habilitado;
+	}
+
+	public void setHabilitado(Boolean habilitado) {
+		this.habilitado = habilitado;
+	}
 
 }

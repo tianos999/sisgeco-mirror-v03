@@ -4,22 +4,23 @@
  */
 package medicion.dao;
 
+import java.util.List;
+
+import org.hibernate.Session;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.springframework.stereotype.Repository;
+
 import comercial.dao.entity.TbGrupoFacadeLocal;
 import comercial.entity.TbCicloMedicion;
 import comercial.entity.TbCicloMedicionPK;
 import comercial.entity.TbGrupo;
 import comercial.entity.TbRutaLectura;
 import comercial.entity.TbSecuenciaLectura;
-import java.util.HashMap;
-import java.util.List;
-import org.hibernate.Criteria;
-import org.hibernate.FetchMode;
-import org.hibernate.Query;
-import org.hibernate.Session;
-import org.hibernate.criterion.Expression;
-import org.hibernate.transform.Transformers;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
+import jakarta.persistence.criteria.CriteriaBuilder;
+import jakarta.persistence.criteria.CriteriaQuery;
+import jakarta.persistence.criteria.Predicate;
+import jakarta.persistence.criteria.Root;
 import pojo.TablaBeanBinding_SeisUltimosConsumos;
 import pojo.TableBeanBinding_SuministrosSinMedidoresCateNoDomestica;
 import pojo.me_TableBeanBinding_CicloMedicionAbiertos;
@@ -30,195 +31,225 @@ import to.TO_Grupo;
  *
  * @author JACOSTA
  */
+@Repository
 public class BeanBindingMedicionDAO implements BeanBindingMedicionDAOLocal {
 
-    @Override
-    public List<TableBeanBinding_SuministrosSinMedidoresCateNoDomestica> getListaSuministroSinMedidorCateNoDomestica(Session s, Integer idProvincia, Integer idDistrito,int id_ciclo) throws Exception {
-        List<TableBeanBinding_SuministrosSinMedidoresCateNoDomestica> lista = null;
-        try { 
+	@Override
+	public List<TableBeanBinding_SuministrosSinMedidoresCateNoDomestica> getListaSuministroSinMedidorCateNoDomestica(
+			Session s, Integer idProvincia, Integer idDistrito, int id_ciclo) throws Exception {
+		List<TableBeanBinding_SuministrosSinMedidoresCateNoDomestica> lista = null;
+		try {
 
-            Query consulta = s.getNamedQuery("TableBeanBinding_SuministrosSinMedidoresCateNoDomestica.getSuministroSinMedidorCateNoDomestica").setInteger(0, idProvincia).setInteger(1, idDistrito).setInteger(2, id_ciclo);
-            lista = consulta.list();
-        } catch (Exception e) {
-            throw e;
-        } finally {
-        }
-        return lista;
-    }
+			lista = s.createNamedQuery(
+					"TableBeanBinding_SuministrosSinMedidoresCateNoDomestica.getSuministroSinMedidorCateNoDomestica",
+					TableBeanBinding_SuministrosSinMedidoresCateNoDomestica.class).setParameter(1, idProvincia)
+					.setParameter(2, idDistrito).setParameter(3, id_ciclo).getResultList();
+		} catch (Exception e) {
+			throw e;
+		} finally {
+		}
+		return lista;
+	}
 
-    @Override
-    public List<TO_Grupo> listarTbGrupoByProvinciaDistrito(Session s, int idProvincia, int idDistrito) throws Exception {
-        List<TO_Grupo> lista = null;
-        try {
-            if (idProvincia != 0 && idDistrito != 0) {
-                lista = s.createSQLQuery("select num_grupo as numgrupo,descripcion_grupo as descripciongrupo,num_grupo_antes as numgrupoantes"
-                        + " from tb_grupo  where id_provincia =" + idProvincia + " and id_distrito =" + idDistrito).setResultTransformer(Transformers.aliasToBean(TO_Grupo.class)).list();
-            } else if (idProvincia != 0 && idDistrito == 0) {
-                lista = s.createSQLQuery("select num_grupo as numgrupo,descripcion_grupo as descripciongrupo,num_grupo_antes as numgrupoantes"
-                        + " from tb_grupo where id_provincia =" + idProvincia).setResultTransformer(Transformers.aliasToBean(TO_Grupo.class)).list();
-            } else {
-                lista = s.createSQLQuery("select num_grupo as numgrupo,descripcion_grupo as descripciongrupo,num_grupo_antes as numgrupoantes"
-                        + " from tb_grupo ").setResultTransformer(Transformers.aliasToBean(TO_Grupo.class)).list();
-            }
-        } catch (Exception e) {
-            throw e; // or display error message
-        } finally {
-        }
-        return lista;
-    }
+	@Override
+	public List<TO_Grupo> listarTbGrupoByProvinciaDistrito(Session s, int idProvincia, int idDistrito)
+			throws Exception {
+		List<TO_Grupo> lista = null;
+		try {
+			if (idProvincia != 0 && idDistrito != 0) {
+				lista = s.createNativeQuery(
+						"select num_grupo as numgrupo,descripcion_grupo as descripciongrupo,num_grupo_antes as numgrupoantes"
+								+ " from tb_grupo  where id_provincia =" + idProvincia + " and id_distrito ="
+								+ idDistrito,
+						TO_Grupo.class).getResultList();
+			} else if (idProvincia != 0 && idDistrito == 0) {
+				lista = s.createNativeQuery(
+						"select num_grupo as numgrupo,descripcion_grupo as descripciongrupo,num_grupo_antes as numgrupoantes"
+								+ " from tb_grupo where id_provincia =" + idProvincia,
+						TO_Grupo.class).getResultList();
+			} else {
+				lista = s.createNativeQuery(
+						"select num_grupo as numgrupo,descripcion_grupo as descripciongrupo,num_grupo_antes as numgrupoantes"
+								+ " from tb_grupo ",
+						TO_Grupo.class).getResultList();
+			}
+		} catch (Exception e) {
+			throw e; // or display error message
+		} finally {
+		}
+		return lista;
+	}
 
-    @Override
-    public List<TbRutaLectura> listaRutasLecturas(Session s, int idProvincia, int idDistrito) throws Exception {
-        List<TbRutaLectura> lista = null;
-        try {
-            lista = s.createQuery("from TbRutaLectura as o where o.tbDistrito.tbDistritoPK.idProvincia=? and o.tbDistrito.tbDistritoPK.idDistrito=? ").setInteger(0, idProvincia).setInteger(1, idDistrito).list();
-        } catch (Exception e) {
-            verlog.warn("EXCEPTION", e);
-            throw e;
-        } finally {
-        }
-        return lista;
-    }
+	@Override
+	public List<TbRutaLectura> listaRutasLecturas(Session s, int idProvincia, int idDistrito) throws Exception {
+		List<TbRutaLectura> lista = null;
+		try {
+			lista = s.createNativeQuery(
+					"from TbRutaLectura as o where o.tbDistrito.tbDistritoPK.idProvincia=? and o.tbDistrito.tbDistritoPK.idDistrito=? ",
+					TbRutaLectura.class).setParameter(1, idProvincia).setParameter(2, idDistrito).getResultList();
+		} catch (Exception e) {
+			verlog.warn("EXCEPTION", e);
+			throw e;
+		} finally {
+		}
+		return lista;
+	}
 
-    @Override
-    public List<me_TableBeanBinding_CicloMedicionAbiertos> listaCiclosMedicionAbiertos(Session s, int idProvincia, int idDistrito) throws Exception {
-        List<me_TableBeanBinding_CicloMedicionAbiertos> lista = null;
-        try {
+	@Override
+	public List<me_TableBeanBinding_CicloMedicionAbiertos> listaCiclosMedicionAbiertos(Session s, int idProvincia,
+			int idDistrito) throws Exception {
+		List<me_TableBeanBinding_CicloMedicionAbiertos> lista = null;
+		try {
 
-            lista = s.getNamedQuery("me_TableBeanBinding_CicloMedicionAbiertos.getDataCicloMed").list();
+			lista = s.createNamedQuery("me_TableBeanBinding_CicloMedicionAbiertos.getDataCicloMed",
+					me_TableBeanBinding_CicloMedicionAbiertos.class).getResultList();
+		} catch (Exception e) {
+			verlog.warn("EXCEPTION", e);
+			throw e;
+		} finally {
+		}
+		return lista;
+	}
 
+	@Override
+	public List<me_TableBeanBinding_notificaciones_consumos_altos> listaNotificaciones_Consumos_Altos(Session s,
+			String fecha, int idProvincia, int idDistrito, int idCiclo, int idSector, int idManzana) throws Exception {
+		List<me_TableBeanBinding_notificaciones_consumos_altos> lista = null;
+		try {
+			lista = s
+					.createNamedQuery("me_TableBeanBinding_notificaciones_consumos_altos.getnotificaciones_consumos",
+							me_TableBeanBinding_notificaciones_consumos_altos.class)
+					.setParameter(1, fecha).setParameter(2, idProvincia).setParameter(3, idDistrito)
+					.setParameter(4, idCiclo).setParameter(5, idSector).setParameter(6, idManzana).getResultList();
+		} catch (Exception e) {
+			verlog.warn(e.toString(), e);
+			// verlog.warn("EXCEPTION",e);
+			throw e;
+		} finally {
+		}
+		return lista;
+	}
 
-        } catch (Exception e) {
-            verlog.warn("EXCEPTION", e);
-            throw e;
-        } finally {
-        }
-        return lista;
-    }
+	@Override
+	public TbRutaLectura buscarRutaLectura(Session s, int numCorrelRuta) throws RuntimeException {
+		TbRutaLectura rutaLectura = null;
+		try {
+			CriteriaBuilder cb = s.getCriteriaBuilder();
+			CriteriaQuery<TbRutaLectura> cq = cb.createQuery(TbRutaLectura.class);
+			Root<TbRutaLectura> root = cq.from(TbRutaLectura.class);
 
-    @Override
-    public List<me_TableBeanBinding_notificaciones_consumos_altos> listaNotificaciones_Consumos_Altos(Session s, String fecha, int idProvincia, int idDistrito, int idCiclo,int idSector, int idManzana) throws Exception {
-        List<me_TableBeanBinding_notificaciones_consumos_altos> lista = null;
-        try {
+			// Realizar fetch para las colecciones relacionadas (equivalente a
+			// FetchMode.SELECT)
+			root.fetch("tbSecuenciaLecturaCollection");
+			root.fetch("tbRutaAvanceMedicionCollection");
 
-            Query q = s.getNamedQuery("me_TableBeanBinding_notificaciones_consumos_altos.getnotificaciones_consumos")
-                    .setString(0, fecha)
-                    .setInteger(1, idProvincia)
-                    .setInteger(2, idDistrito)
-                    .setInteger(3, idCiclo)
-                    .setInteger(4, idSector)
-                    .setInteger(5, idManzana);
-            lista = q.list();
+			cq.select(root).where(cb.equal(root.get("numCorrRutaLectura"), numCorrelRuta));
 
-        } catch (Exception e) {
-            verlog.warn(e.toString(),e);
-            //   verlog.warn("EXCEPTION",e);
-            throw e;
-        } finally {
-        }
-        return lista;
-    }
+			rutaLectura = s.createQuery(cq).uniqueResult();
+		} catch (RuntimeException e) {
+			verlog.warn(e.getMessage(), e);
+			throw e;
+		}
+		return rutaLectura;
+	}
 
-    @Override
-    public TbRutaLectura buscarRutaLectura(Session s, int numCorrelRuta) throws RuntimeException {
-        TbRutaLectura rutaLectura = null;
-        try {
+	@Override
+	public TbCicloMedicion buscarCicloMedicion(Session s, TbCicloMedicionPK tbCicloMedicionPK) throws RuntimeException {
+		TbCicloMedicion tbCicloMedicion = null;
+		try {
+			CriteriaBuilder cb = s.getCriteriaBuilder();
+			CriteriaQuery<TbCicloMedicion> cq = cb.createQuery(TbCicloMedicion.class);
+			Root<TbCicloMedicion> root = cq.from(TbCicloMedicion.class);
 
+			// Realiza fetch de las relaciones, equivalente a FetchMode.DEFAULT
+			root.fetch("tbCiclo");
+			root.fetch("tbPeriodo");
 
-            rutaLectura = (TbRutaLectura) s.createCriteria(TbRutaLectura.class).setFetchMode("tbSecuenciaLecturaCollection", FetchMode.SELECT).setFetchMode("tbRutaAvanceMedicionCollection", FetchMode.SELECT).add(Expression.eq("numCorrRutaLectura", numCorrelRuta)).uniqueResult();
+			Predicate predicate = cb.and(
+					cb.equal(root.get("tbCicloMedicionPK").get("idProvinciaCiclo"),
+							tbCicloMedicionPK.getIdProvinciaCiclo()),
+					cb.equal(root.get("tbCicloMedicionPK").get("idDistritoCiclo"),
+							tbCicloMedicionPK.getIdDistritoCiclo()),
+					cb.equal(root.get("tbCicloMedicionPK").get("idCiclo"), tbCicloMedicionPK.getIdCiclo()),
+					cb.equal(root.get("tbCicloMedicionPK").get("idPeriodoAnio"), tbCicloMedicionPK.getIdPeriodoAnio()),
+					cb.equal(root.get("tbCicloMedicionPK").get("idPeriodoMes"), tbCicloMedicionPK.getIdPeriodoMes()));
 
-        } catch (RuntimeException e) {
-            verlog.warn(e.getMessage(), e);
-            throw e;
-        } finally {
+			cq.select(root).where(predicate);
 
-            return rutaLectura;
-        }
-    }
+			tbCicloMedicion = s.createQuery(cq).uniqueResult();
+		} catch (RuntimeException e) {
+			verlog.warn(e.getMessage(), e);
+			throw e;
+		}
+		return tbCicloMedicion;
+	}
 
-    @Override
-    public TbCicloMedicion buscarCicloMedicion(Session s, TbCicloMedicionPK tbCicloMedicionPK) throws RuntimeException {
-        TbCicloMedicion tbCicloMedicion = null;
-        HashMap<String, Object> mapa = new HashMap<String, Object>();
+	@Override
+	public Integer cantSecuencia_RutaLectura(Session s, int numCorre_RutLect) throws Exception {
+		Integer cant = 0;
+		try {
 
+			cant = s.createNativeQuery("select count(*) from tb_secuencia_lectura where num_corr_ruta_lectura=?",
+					Integer.class).setParameter(1, numCorre_RutLect).uniqueResultOptional().orElse(0);
+		} catch (Exception e) {
+			verlog.warn("EXCEPTION", e);
+			throw e;
+		} finally {
+		}
+		return cant;
+	}
 
-        try {
-            mapa.put("tbCicloMedicionPK.idProvinciaCiclo", tbCicloMedicionPK.getIdProvinciaCiclo());
-            mapa.put("tbCicloMedicionPK.idDistritoCiclo", tbCicloMedicionPK.getIdDistritoCiclo());
-            mapa.put("tbCicloMedicionPK.idCiclo", tbCicloMedicionPK.getIdCiclo());
-            mapa.put("tbCicloMedicionPK.idPeriodoAnio", tbCicloMedicionPK.getIdPeriodoAnio());
-            mapa.put("tbCicloMedicionPK.idPeriodoMes", tbCicloMedicionPK.getIdPeriodoMes());
+	@Override
+	public TbSecuenciaLectura buscar_TbSecuenciaLectura(Session s, long num_inscripcion) throws Exception {
+		TbSecuenciaLectura secuenciaLectura;
+		try {
 
-            Criteria criteria = s.createCriteria(TbCicloMedicion.class).setFetchMode("tbCiclo", FetchMode.DEFAULT).setFetchMode("tbPeriodo", FetchMode.DEFAULT).setFetchSize(1).add(Expression.allEq(mapa));
-            tbCicloMedicion = (TbCicloMedicion) criteria.uniqueResult();
-        } catch (RuntimeException e) {
-            verlog.warn(e.getMessage(), e);
-            throw e;
-        } finally {
+			secuenciaLectura = s
+					.createNativeQuery(
+							" from TbSecuenciaLectura as o where o.tbSuministro.numInscripcion=? and o.habilitada=true",
+							TbSecuenciaLectura.class)
+					.setParameter(1, num_inscripcion).uniqueResultOptional().orElse(null);
+		} catch (Exception e) {
+			verlog.warn("EXCEPTION", e);
+			throw e;
+		} finally {
+		}
+		return secuenciaLectura;
+	}
 
-            return tbCicloMedicion;
-        }
-    }
+	@Override
+	public List<TablaBeanBinding_SeisUltimosConsumos> getSeisUltimosConsumos(Session s, long num_inscripcion)
+			throws Exception {
+		List<TablaBeanBinding_SeisUltimosConsumos> seisUltimosConsumos = null;
+		try {
 
-    @Override
-    public Integer cantSecuencia_RutaLectura(Session s, int numCorre_RutLect) throws Exception {
-        Integer cant = 0;
-        try {
+			seisUltimosConsumos = s
+					.createNamedQuery("TablaBeanBinding_SeisUltimosConsumos.getseisultimosconsumos",
+							TablaBeanBinding_SeisUltimosConsumos.class)
+					.setParameter(1, num_inscripcion).getResultList();
 
-            Query q = s.createSQLQuery("select count(*) from tb_secuencia_lectura where num_corr_ruta_lectura=?").setInteger(0, numCorre_RutLect);
-            if (q != null) {
-                cant = Integer.parseInt(q.uniqueResult().toString());
-            }
-        } catch (Exception e) {
-            verlog.warn("EXCEPTION", e);
-            throw e;
-        } finally {
-        }
-        return cant;
-    }
+		} catch (Exception e) {
+			verlog.warn("EXCEPTION", e);
+			throw e;
+		} finally {
+		}
+		return seisUltimosConsumos;
+	}
 
-    @Override
-    public TbSecuenciaLectura buscar_TbSecuenciaLectura(Session s, long num_inscripcion) throws Exception {
-        Integer cant = 0;
-        TbSecuenciaLectura secuenciaLectura;
-        try {
+	@Override
+	public List<TbGrupo> listarTbGrupos(Session s) throws Exception {
+		return this.tbGrupoFacadeLocal.findAll(s);
+	}
 
-            secuenciaLectura = (TbSecuenciaLectura) s.createQuery(" from TbSecuenciaLectura as o where o.tbSuministro.numInscripcion=? and o.habilitada=true").setLong(0, num_inscripcion).uniqueResult();
+	public TbGrupoFacadeLocal getTbGrupoFacadeLocal() {
+		return tbGrupoFacadeLocal;
+	}
 
-        } catch (Exception e) {
-            verlog.warn("EXCEPTION", e);
-            throw e;
-        } finally {
-        }
-        return secuenciaLectura;
-    }
-    @Override
-    public List<TablaBeanBinding_SeisUltimosConsumos>  getSeisUltimosConsumos(Session s, long num_inscripcion) throws Exception {
-        List<TablaBeanBinding_SeisUltimosConsumos> seisUltimosConsumos=null;
-        try {
+	public void setTbGrupoFacadeLocal(TbGrupoFacadeLocal tbGrupoFacadeLocal) {
+		this.tbGrupoFacadeLocal = tbGrupoFacadeLocal;
+	}
 
-            seisUltimosConsumos = s.getNamedQuery("TablaBeanBinding_SeisUltimosConsumos.getseisultimosconsumos").setLong(0, num_inscripcion).list();
-
-        } catch (Exception e) {
-            verlog.warn("EXCEPTION", e);
-            throw e;
-        } finally {
-        }
-        return seisUltimosConsumos;
-    }
-    @Override
-    public List<TbGrupo> listarTbGrupos(Session s) throws Exception {
-        return this.tbGrupoFacadeLocal.findAll(s);
-    }
-
-    public TbGrupoFacadeLocal getTbGrupoFacadeLocal() {
-        return tbGrupoFacadeLocal;
-    }
-
-    public void setTbGrupoFacadeLocal(TbGrupoFacadeLocal tbGrupoFacadeLocal) {
-        this.tbGrupoFacadeLocal = tbGrupoFacadeLocal;
-    }
-    private Session s;
-    private TbGrupoFacadeLocal tbGrupoFacadeLocal;
-  private static Logger verlog = LoggerFactory.getLogger(BeanBindingMedicionDAO.class);
+	private Session s;
+	private TbGrupoFacadeLocal tbGrupoFacadeLocal;
+	private static Logger verlog = LoggerFactory.getLogger(BeanBindingMedicionDAO.class);
 }

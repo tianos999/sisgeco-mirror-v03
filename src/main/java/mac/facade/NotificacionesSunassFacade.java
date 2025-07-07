@@ -5,29 +5,36 @@
  */
 package mac.facade;
 
+import org.springframework.stereotype.Service;
+
 import mac.business.NotificacionesSunassBusinessLocal;
 
 /**
  *
  * @author jacos
  */
+
+@Service
 public class NotificacionesSunassFacade implements NotificacionesSunassFacadeLocal {
-    
-    private NotificacionesSunassBusinessLocal notificacionesSunassBusinessLocal;
 
-    public NotificacionesSunassFacade() {
-    }
+	private NotificacionesSunassBusinessLocal notificacionesSunassBusinessLocal;
 
-    public NotificacionesSunassBusinessLocal getNotificacionesSunassBusinessLocal() {
-        return notificacionesSunassBusinessLocal;
-    }
+	public NotificacionesSunassFacade() {
+	}
 
-    public void setNotificacionesSunassBusinessLocal(NotificacionesSunassBusinessLocal notificacionesSunassBusinessLocal) {
-        this.notificacionesSunassBusinessLocal = notificacionesSunassBusinessLocal;
-    }
-    
-    @Override
-    public String enviarNotificacionSunassCorreo(String idUsuario, String correoElectronicoDestinatario, String asuntoEmail, String mensajeMail, String rutaArchivoEnviarAdjunto) throws Exception {
-        return this.notificacionesSunassBusinessLocal.enviarNotificacionSunassCorreo(idUsuario, correoElectronicoDestinatario, asuntoEmail, mensajeMail, rutaArchivoEnviarAdjunto);
-    }
+	public NotificacionesSunassBusinessLocal getNotificacionesSunassBusinessLocal() {
+		return notificacionesSunassBusinessLocal;
+	}
+
+	public void setNotificacionesSunassBusinessLocal(
+			NotificacionesSunassBusinessLocal notificacionesSunassBusinessLocal) {
+		this.notificacionesSunassBusinessLocal = notificacionesSunassBusinessLocal;
+	}
+
+	@Override
+	public String enviarNotificacionSunassCorreo(String idUsuario, String correoElectronicoDestinatario,
+			String asuntoEmail, String mensajeMail, String rutaArchivoEnviarAdjunto) throws Exception {
+		return this.notificacionesSunassBusinessLocal.enviarNotificacionSunassCorreo(idUsuario,
+				correoElectronicoDestinatario, asuntoEmail, mensajeMail, rutaArchivoEnviarAdjunto);
+	}
 }

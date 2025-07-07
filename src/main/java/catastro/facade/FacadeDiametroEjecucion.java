@@ -7,7 +7,7 @@ package catastro.facade;
 import catastro.business.BussinessDiametroEjecucionLocal;
 import comercial.entity.TbDiametroEjecutor;
 import java.util.List;
-import javax.ejb.Stateless;
+import jakarta.ejb.Stateless;
 import pojo.ca_TableBeanBinding_DiametroEjecucion;
 
 /**

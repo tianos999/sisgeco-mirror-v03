@@ -5,24 +5,22 @@
 package sisgeco.seguridad.bussiness;
 
 import comercial.entity.TbNotificacionSisgeco;
+import comercial.entity.TbZonal;
+import comercial.entity.TbZonalJefe;
 import comercial.helper.Sesion;
 import helper.Fecha;
 import helper.Funciones;
 import java.util.ArrayList;
 import java.util.Calendar;
 import java.util.Date;
-import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
-import java.util.Map;
-import org.hibernate.Query;
 import org.hibernate.Session;
 import org.hibernate.Transaction;
-import org.hibernate.criterion.Order;
-import org.hibernate.criterion.Restrictions;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.security.core.GrantedAuthority;
+import org.springframework.stereotype.Repository;
 import pojo.Usuario;
 import seguridad.pojo.se_TableBeanBinding_UsuariosPorSistema;
 import sisgeco.seguridad.dao.DaoSeguridadLocal;
@@ -49,10 +47,7 @@ import sisgeco.seguridad.pojo.UsuarioPojo;
 import sisgeco.seguridad.pojo.UsuarioRol;
 import to.TO_UserSistema;
 
-/**
- *
- * @author cristina
- */
+@Repository
 public class BussinessSeguridad implements BussinessSeguridadLocal {
 
     @Override
@@ -378,9 +373,8 @@ public class BussinessSeguridad implements BussinessSeguridadLocal {
         Long idRolPadre;
         String desRolPadre = "";
         try {
-            s = Sesion.getSesionSisgecoSeguridad();
-            Query namedQuery = s.getNamedQuery("Rol.getSP");
-            roles.addAll(namedQuery.list());
+            List<TbRoles> consulta = s.createNamedQuery("tbRoles.class")
+                .setParameter(1, roles).getResultList();
         } catch (Exception e) {
             e.printStackTrace();
         } finally {
@@ -745,9 +739,8 @@ public class BussinessSeguridad implements BussinessSeguridadLocal {
         Session s = null;
         List<se_TableBeanBinding_UsuariosPorSistema> list = null;
         try {
-            s = Sesion.getSesionSisgecoSeguridad();
-            Query namedQuery = s.getNamedQuery("se_TableBeanBinding_UsuariosPorSistema.getSP").setInteger(0, sistema);
-            list = namedQuery.list();
+            List<se_TableBeanBinding_UsuariosPorSistema> consulta = s.createNamedQuery("se_TableBeanBinding_UsuariosPorSistema.class")
+                .setParameter(0,sistema).getResultList();
         } finally {
             Sesion.cerrarSession(s);
         }
@@ -760,13 +753,12 @@ public class BussinessSeguridad implements BussinessSeguridadLocal {
         Session s = null;
         List<se_TableBeanBinding_UsuariosPorSistema> list = null;
         try {
-            s = Sesion.getSesionSisgecoSeguridad();
-            Query namedQuery = s.getNamedQuery("se_TableBeanBinding_UsuariosPorSistema.getPorNumSistemaAndNumRol").setInteger(0, sistema).setInteger(1, numrol);
-            list = namedQuery.list();
+            List<se_TableBeanBinding_UsuariosPorSistema> consulta = s.createNamedQuery("se_TableBeanBinding_UsuariosPorSistema.class")
+                .setParameter(0,sistema)
+                .setParameter(1, numrol).getResultList();
         } finally {
             Sesion.cerrarSession(s);
         }
-
         return list;
     }
 
@@ -776,7 +768,7 @@ public class BussinessSeguridad implements BussinessSeguridadLocal {
         TbUsuarioZonal rpta = null;
         try {
             s = Sesion.getSesionSisgecoSeguridad();
-            rpta = (TbUsuarioZonal) s.getNamedQuery("TbUsuarioZonal.findByIdUsuario").setString("idUsuario", id).uniqueResult();
+            rpta = (TbUsuarioZonal) s.getNamedQuery("TbUsuarioZonal.findByIdUsuario").setParameter("idUsuario", id).uniqueResult();
         } finally {
             Sesion.cerrarSession(s);
         }
@@ -798,7 +790,7 @@ public class BussinessSeguridad implements BussinessSeguridadLocal {
         ArrayList<TbUsuario> listaUsuario = null;
         try {
             s = Sesion.getSesionSisgecoSeguridad();
-            List<TbDetalleUsuarioRol> listaDetalle = s.createQuery("from TbDetalleUsuarioRol as o where o.tbRoles.numRol =? ").setInteger(0, numRol).list();
+            List<TbDetalleUsuarioRol> listaDetalle = s.createQuery("from TbDetalleUsuarioRol as o where o.tbRoles.numRol =? ").setParameter(0, numRol).list();
             HashSet<TbUsuario> hsUsuario = new HashSet<TbUsuario>(listaDetalle.size());
             for (TbDetalleUsuarioRol tbDetalleUsuarioRol : listaDetalle) {
                 TbUsuario tbUsuario = tbDetalleUsuarioRol.getIdUsuario();
@@ -817,7 +809,7 @@ public class BussinessSeguridad implements BussinessSeguridadLocal {
         Session s = null;
         try {
             s = Sesion.getSesionSisgecoSeguridad();
-            List<TbDetalleUsuarioRol> listaDetalle = s.getNamedQuery("TbDetalleUsuarioRol.findByIdUsuario").setString("idUsuario", dni).list();
+            List<TbDetalleUsuarioRol> listaDetalle = s.getNamedQuery("TbDetalleUsuarioRol.findByIdUsuario").setParameter("idUsuario", dni).list();
             for (TbDetalleUsuarioRol temp : listaDetalle) {
                 listaRolesAsignadosUsuario.add(temp.getTbRoles());
             }
@@ -865,7 +857,7 @@ public class BussinessSeguridad implements BussinessSeguridadLocal {
         TbSolicitudesCambioContrasena rpta1 = null;
         try {
             s = Sesion.getSesionSisgecoSeguridad();
-            Object o = s.createQuery("from TbSolicitudesCambioContrasena as o where o.token =? ").setString(0, token).uniqueResult();
+            Object o = s.createQuery("from TbSolicitudesCambioContrasena as o where o.token =? ").setParameter(0, token).uniqueResult();
             if (o != null) {
                 rpta1 = (TbSolicitudesCambioContrasena) o;
                 Object o1 = s.get(TbUsuario.class, rpta1.getIdUsuario());
@@ -920,7 +912,7 @@ public class BussinessSeguridad implements BussinessSeguridadLocal {
         try {
             s = Sesion.getSesionSisgecoSeguridad();
             hoy = Calendar.getInstance().getTime();
-            tbUsuario = (TbUsuario)s.getNamedQuery("TbUsuario.findByIdUsuario").setString("idUsuario", idUsuario).uniqueResult();
+            tbUsuario = (TbUsuario)s.getNamedQuery("TbUsuario.findByIdUsuario").setParameter("idUsuario", idUsuario).uniqueResult();
             if(idUsuario != null){
                 tbHistorialLogueosErroneos = new TbHistorialLogueosErroneos();
                 tbHistorialLogueosErroneos.setIdUsuario(idUsuario);
@@ -957,25 +949,24 @@ public class BussinessSeguridad implements BussinessSeguridadLocal {
         List<TbNotificacionSisgeco> lista = null;
         Session s = null;
         try {
-            s = Sesion.getSesionComercial();
-            Map condiciones = new HashMap();
-            condiciones.put("fechaInicio", new Fecha().getDate());
-            lista = s.createCriteria(TbNotificacionSisgeco.class).add(Restrictions.lt("fechaInicio", new Fecha().getDate())).add(Restrictions.ge("fechaFin", new Fecha().getDate())).setMaxResults(50).list();
+
+            String hql = "select distinct n from TbNotificacionSisgeco n ";
+            lista = s.createQuery(hql, TbNotificacionSisgeco.class).getResultList();
         } finally {
             Sesion.cerrarSession(s);
         }
         return lista;
     }
-    
+
     @Override
     public Boolean verificarPermisosSistemasbyUsuario(String dni,String sistemas) throws Exception {
         Boolean tienePermiso = Boolean.FALSE;
         Session s = null;
         try {
             s = Sesion.getSesionSisgecoSeguridad();
-            tienePermiso = (Boolean) s.createSQLQuery("SELECT * FROM f_verificar_permisos_usuario_sistemas(?,?);")
-                    .setString(0, dni)
-                    .setString(1, sistemas)
+            tienePermiso = (Boolean) s.createQuery("SELECT * FROM f_verificar_permisos_usuario_sistemas(?,?);")
+                    .setParameter(0, dni)
+                    .setParameter(1, sistemas)
                     .uniqueResult();
         } finally {
             Sesion.cerrarSession(s);
@@ -1000,8 +991,9 @@ public class BussinessSeguridad implements BussinessSeguridadLocal {
         List<TbNotificacionSisgeco> lista = null;
         Session s = null;
         try {
-            s = Sesion.getSesionComercial();
-            lista = s.createCriteria(TbNotificacionSisgeco.class).addOrder(Order.desc("fechaFin")).setMaxResults(50).list();
+            String hql = "select distinct n from TbNotificacionSisgeco n " +
+                "order by c.fechaFin desc";
+            lista = s.createQuery(hql, TbNotificacionSisgeco.class).getResultList();
         } finally {
             Sesion.cerrarSession(s);
         }
@@ -1014,9 +1006,9 @@ public class BussinessSeguridad implements BussinessSeguridadLocal {
         Session s = null;
         try {
             s = Sesion.getSesionSisgecoSeguridad();
-            tienePermiso = (Boolean) s.createSQLQuery("SELECT * FROM f_verificar_permisos_usuario_rol(?,?);")
-                    .setString(0, dni)
-                    .setString(1, idSpringSecurity)
+            tienePermiso = (Boolean) s.createQuery("SELECT * FROM f_verificar_permisos_usuario_rol(?,?);")
+                    .setParameter(0, dni)
+                    .setParameter(1, idSpringSecurity)
                     .uniqueResult();
         } finally {
             Sesion.cerrarSession(s);
@@ -1051,17 +1043,17 @@ public class BussinessSeguridad implements BussinessSeguridadLocal {
             if (tbUsuario != null) {
                 if (tbUsuario.getContrasena().trim().equals(Funciones.convierteToMD5(password).trim())) {
                     if (tbUsuario.getFlagSesionIniciada()) {
-                        throw new Exception("USUARIO YA HA INICIADO SESIÓN");
+                        throw new Exception("USUARIO YA HA INICIADO SESIÃ“N");
                     } else if (tbUsuario.getFlagHabilitado()) {
                         tO_UserSistema = convierteTbUsuarioA_TO(tbUsuario);
                         if(tO_UserSistema != null){
                             listaDetalleUsuarioRol = s.getNamedQuery("TbDetalleUsuarioRol.findByIdUsuario")
-                                    .setString("idUsuario", idUsuario)
+                                    .setParameter("idUsuario", idUsuario)
                                     .list();
                             listaSpringRoles = rolesUsuario(listaDetalleUsuarioRol);
                             tO_UserSistema.setRolesUsuario(listaSpringRoles);
                             tbUsuarioZonal = (TbUsuarioZonal)s.getNamedQuery("TbUsuarioZonal.findByIdUsuario")
-                                    .setString("idUsuario", idUsuario)
+                                    .setParameter("idUsuario", idUsuario)
                                     .uniqueResult();
                             if(tbUsuarioZonal == null){
                                 throw new Exception("ALCANCE DE PROVINCIA Y DISTRITO DE USUARIO NO ENCONTRADO");
@@ -1073,7 +1065,7 @@ public class BussinessSeguridad implements BussinessSeguridadLocal {
                         throw new Exception("USUARIO DESHABILITADO");
                     }
                 } else {
-                    throw new Exception("USUARIO O CONTRASEÑA INCORRECTA");
+                    throw new Exception("USUARIO O CONTRASEÃ‘A INCORRECTA");
                 }
             }else{
                 throw new Exception("USUARIO NO ENCONTRADO");

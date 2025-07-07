@@ -77,7 +77,7 @@ public class Utiles_Cadena {
             case 1://NOMBRES
                 if(sizeCadenaSplit == 1 || sizeCadenaSplit == 2){//TIENE UNO O DOS ELEMENTOS
                     nombre = cadenaSplit[0];
-                }else if(sizeCadenaSplit>2){//TIENE M¡S DE DOS ELEMENTOS
+                }else if(sizeCadenaSplit>2){//TIENE M√ÅS DE DOS ELEMENTOS
                     for(String nombres:cadenaSplit){
                         if(i<posicionApellidoPaterno){
                             nombre += nombres+" ";
@@ -96,7 +96,7 @@ public class Utiles_Cadena {
                 }
                 break;
             case 3://APELLIDO MATERNO
-                if(sizeCadenaSplit>2){//TIENE M¡S DE DOS ELEMENTOS
+                if(sizeCadenaSplit>2){//TIENE M√ÅS DE DOS ELEMENTOS
                     nombre = cadenaSplit[posicionApellidoMaterno];
                 }
                 break;
@@ -104,7 +104,7 @@ public class Utiles_Cadena {
         nombre = nombre.trim();
         return nombre;
     }
-    //Este mÈtodo se hizo para formatear un numero para la exportaciÛn de dlas planillas electrÛnicas
+    //Este metodo se hizo para formatear un numero para la exportacion de dlas planillas electronicas
     public static String formatearNumero( String num ){
         String cad = null;
         String cad2 = null;        

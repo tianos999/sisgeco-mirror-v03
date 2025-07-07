@@ -8,52 +8,52 @@ package recaudacion.bancos.modelo.registros;
  *
  * @author Administrador
  */
-public class RegistroInterpretadoCajaSullana extends RegistroInterpretado{
-    
-    private Double nImPago;
-    private Double nImpMora;
-    private String nombreUsuario;
-    private String numOperacion;
-    private Integer numAgencia;
+public class RegistroInterpretadoCajaSullana extends RegistroInterpretado {
 
-    public Double getnImPago() {
-        return nImPago;
-    }
+	private Double nImPago;
+	private Double nImpMora;
+	private String nombreUsuario;
+	private String numOperacion;
+	private Integer numAgencia;
 
-    public void setnImPago(Double nImPago) {
-        this.nImPago = nImPago;
-    }
+	public Double getnImPago() {
+		return nImPago;
+	}
 
-    public Double getnImpMora() {
-        return nImpMora;
-    }
+	public void setnImPago(Double nImPago) {
+		this.nImPago = nImPago;
+	}
 
-    public void setnImpMora(Double nImpMora) {
-        this.nImpMora = nImpMora;
-    }
+	public Double getnImpMora() {
+		return nImpMora;
+	}
 
-    public String getNombreUsuario() {
-        return nombreUsuario;
-    }
+	public void setnImpMora(Double nImpMora) {
+		this.nImpMora = nImpMora;
+	}
 
-    public void setNombreUsuario(String nombreUsuario) {
-        this.nombreUsuario = nombreUsuario;
-    }
+	public String getNombreUsuario() {
+		return nombreUsuario;
+	}
 
-    public Integer getNumAgencia() {
-        return numAgencia;
-    }
+	public void setNombreUsuario(String nombreUsuario) {
+		this.nombreUsuario = nombreUsuario;
+	}
 
-    public void setNumAgencia(Integer numAgencia) {
-        this.numAgencia = numAgencia;
-    }
+	public Integer getNumAgencia() {
+		return numAgencia;
+	}
 
-    public String getNumOperacion() {
-        return numOperacion;
-    }
+	public void setNumAgencia(Integer numAgencia) {
+		this.numAgencia = numAgencia;
+	}
 
-    public void setNumOperacion(String numOperacion) {
-        this.numOperacion = numOperacion;
-    }
-    
+	public String getNumOperacion() {
+		return numOperacion;
+	}
+
+	public void setNumOperacion(String numOperacion) {
+		this.numOperacion = numOperacion;
+	}
+
 }

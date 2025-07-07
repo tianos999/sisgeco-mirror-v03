@@ -4,10 +4,11 @@
  */
 package pojo;
 
-import comercial.entity.TbCheque;
 import java.io.Serializable;
 import java.math.BigDecimal;
 import java.util.List;
+
+import comercial.entity.TbCheque;
 
 /**
  *
@@ -15,264 +16,273 @@ import java.util.List;
  */
 public class PagoRecibo implements Serializable {
 
-    private Long idCorr;
-    private String codigoRecibo;
-    private String serie;
-    private String codigo;
-    private String verficacion;
-    private int idTipoPagoT;
-    private BigDecimal montoEntregado;
-    private BigDecimal montoVuelto;
-    private Integer idTipoDocumentoSustento;
-    private Integer periodoMes;
-    private Integer periodoAnio;
-    private Long num_inscripcion;
-    private BigDecimal totalAPagar;
-    private BigDecimal montoRedondeo;
-    private Long numOperacionPos;
-    private String codCheque;
-    private TbCheque tbCheque;
-    private List<RecaudacionDiariaSustento> listaDetallesRecaudacion;
-    private Long idCorrTicket;
-    private Long idCorrRecFac;
-    private Integer cantidadDocumentosPago;
-    private Integer idMedioPagoT;
-    private Boolean flagRegularizarPago;
-    private String dniRecaudador;
-    private String motivoRegularizacion;
-    
-    public PagoRecibo() {
-    }
+	private Long idCorr;
+	private String codigoRecibo;
+	private String serie;
+	private String codigo;
+	private String verficacion;
+	private int idTipoPagoT;
+	private BigDecimal montoEntregado;
+	private BigDecimal montoVuelto;
+	private Integer idTipoDocumentoSustento;
+	private Integer periodoMes;
+	private Integer periodoAnio;
+	private Long num_inscripcion;
+	private BigDecimal totalAPagar;
+	private BigDecimal montoRedondeo;
+	private Long numOperacionPos;
+	private String codCheque;
+	private TbCheque tbCheque;
+	private List<RecaudacionDiariaSustento> listaDetallesRecaudacion;
+	private Long idCorrTicket;
+	private Long idCorrRecFac;
+	private Integer cantidadDocumentosPago;
+	private Integer idMedioPagoT;
+	private Boolean flagRegularizarPago;
+	private String dniRecaudador;
+	private String motivoRegularizacion;
 
-    public PagoRecibo(String codigoRecibo, String serie, String codigo, String verficacion, int idTipoPagoT, BigDecimal montoEntregado, BigDecimal montoVuelto, Integer idTipoDocumentoSustento) {
-        this.codigoRecibo = codigoRecibo;
-        this.serie = serie;
-        this.codigo = codigo;
-        this.verficacion = verficacion;
-        this.idTipoPagoT = idTipoPagoT;
-        this.montoEntregado = montoEntregado;
-        this.montoVuelto = montoVuelto;
-        this.idTipoDocumentoSustento = idTipoDocumentoSustento;
-    }
+	public PagoRecibo() {
+	}
 
-    public PagoRecibo(String serie, String codigo, String verficacion, int idTipoPagoT) {
-        this.serie = serie;
-        this.codigo = codigo;
-        this.verficacion = verficacion;
-        this.idTipoPagoT = idTipoPagoT;
-    }
+	public PagoRecibo(String codigoRecibo, String serie, String codigo, String verficacion, int idTipoPagoT,
+			BigDecimal montoEntregado, BigDecimal montoVuelto, Integer idTipoDocumentoSustento) {
+		this.codigoRecibo = codigoRecibo;
+		this.serie = serie;
+		this.codigo = codigo;
+		this.verficacion = verficacion;
+		this.idTipoPagoT = idTipoPagoT;
+		this.montoEntregado = montoEntregado;
+		this.montoVuelto = montoVuelto;
+		this.idTipoDocumentoSustento = idTipoDocumentoSustento;
+	}
 
-    public PagoRecibo(int idTipoPagoT) {
-        this.idTipoPagoT = idTipoPagoT;
-    }
-    
-    public PagoRecibo(Integer idMedioPagoT) {
-        this.idMedioPagoT = idMedioPagoT;
-    }
+	public PagoRecibo(String serie, String codigo, String verficacion, int idTipoPagoT) {
+		this.serie = serie;
+		this.codigo = codigo;
+		this.verficacion = verficacion;
+		this.idTipoPagoT = idTipoPagoT;
+	}
 
-    public String getCodigo() {
-        return codigo;
-    }
+	public PagoRecibo(int idTipoPagoT) {
+		this.idTipoPagoT = idTipoPagoT;
+	}
 
-    public void setCodigo(String codigo) {
-        this.codigo = codigo;
-    }
+	public PagoRecibo(Integer idMedioPagoT) {
+		this.idMedioPagoT = idMedioPagoT;
+	}
 
-    public int getIdTipoPagoT() {
-        return idTipoPagoT;
-    }
+	public String getCodigo() {
+		return codigo;
+	}
 
-    public void setIdTipoPagoT(int idTipoPagoT) {
-        this.idTipoPagoT = idTipoPagoT;
-    }
+	public void setCodigo(String codigo) {
+		this.codigo = codigo;
+	}
 
-    public String getSerie() {
-        return serie;
-    }
+	public int getIdTipoPagoT() {
+		return idTipoPagoT;
+	}
 
-    public void setSerie(String serie) {
-        this.serie = serie;
-    }
+	public void setIdTipoPagoT(int idTipoPagoT) {
+		this.idTipoPagoT = idTipoPagoT;
+	}
 
-    public String getVerficacion() {
-        return verficacion;
-    }
+	public String getSerie() {
+		return serie;
+	}
 
-    public void setVerficacion(String verficacion) {
-        this.verficacion = verficacion;
-    }
+	public void setSerie(String serie) {
+		this.serie = serie;
+	}
 
-    public String getCodigoRecibo() {
-        return codigoRecibo;
-    }
+	public String getVerficacion() {
+		return verficacion;
+	}
 
-    public void setCodigoRecibo(String codigoRecibo) {
-        this.codigoRecibo = codigoRecibo;
-    }
+	public void setVerficacion(String verficacion) {
+		this.verficacion = verficacion;
+	}
 
-    public BigDecimal getMontoEntregado() {
-        return montoEntregado;
-    }
+	public String getCodigoRecibo() {
+		return codigoRecibo;
+	}
 
-    public void setMontoEntregado(BigDecimal montoEntregado) {
-        this.montoEntregado = montoEntregado;
-    }
+	public void setCodigoRecibo(String codigoRecibo) {
+		this.codigoRecibo = codigoRecibo;
+	}
 
-    public BigDecimal getMontoVuelto() {
-        return montoVuelto;
-    }
+	public BigDecimal getMontoEntregado() {
+		return montoEntregado;
+	}
 
-    public void setMontoVuelto(BigDecimal montoVuelto) {
-        this.montoVuelto = montoVuelto;
-    }
+	public void setMontoEntregado(BigDecimal montoEntregado) {
+		this.montoEntregado = montoEntregado;
+	}
 
-    public void setIdTipoDocumentoSustento(Integer idTipoDocumentoSustento) {
-        this.idTipoDocumentoSustento = idTipoDocumentoSustento;
-    }
+	public BigDecimal getMontoVuelto() {
+		return montoVuelto;
+	}
 
-    public Integer getIdTipoDocumentoSustento() {
-        return idTipoDocumentoSustento;
-    }
+	public void setMontoVuelto(BigDecimal montoVuelto) {
+		this.montoVuelto = montoVuelto;
+	}
 
-    public Integer getPeriodoAnio() {
-        return periodoAnio;
-    }
+	public void setIdTipoDocumentoSustento(Integer idTipoDocumentoSustento) {
+		this.idTipoDocumentoSustento = idTipoDocumentoSustento;
+	}
 
-    public void setPeriodoAnio(Integer periodoAnio) {
-        this.periodoAnio = periodoAnio;
-    }
+	public Integer getIdTipoDocumentoSustento() {
+		return idTipoDocumentoSustento;
+	}
 
-    public Integer getPeriodoMes() {
-        return periodoMes;
-    }
+	public Integer getPeriodoAnio() {
+		return periodoAnio;
+	}
 
-    public void setPeriodoMes(Integer periodoMes) {
-        this.periodoMes = periodoMes;
-    }
+	public void setPeriodoAnio(Integer periodoAnio) {
+		this.periodoAnio = periodoAnio;
+	}
 
-    public void setNum_inscripcion(Long num_inscripcion) {
-        this.num_inscripcion = num_inscripcion;
-    }
+	public Integer getPeriodoMes() {
+		return periodoMes;
+	}
 
-    public Long getNum_inscripcion() {
-        return num_inscripcion;
-    }
+	public void setPeriodoMes(Integer periodoMes) {
+		this.periodoMes = periodoMes;
+	}
 
-    public BigDecimal getTotalAPagar() {
-        return totalAPagar;
-    }
+	public void setNum_inscripcion(Long num_inscripcion) {
+		this.num_inscripcion = num_inscripcion;
+	}
 
-    public void setTotalAPagar(BigDecimal totalAPagar) {
-        this.totalAPagar = totalAPagar;
-    }
+	public Long getNum_inscripcion() {
+		return num_inscripcion;
+	}
 
-    public BigDecimal getMontoRedondeo() {
-        return montoRedondeo;
-    }
+	public BigDecimal getTotalAPagar() {
+		return totalAPagar;
+	}
 
-    public void setMontoRedondeo(BigDecimal montoRedondeo) {
-        this.montoRedondeo = montoRedondeo;
-    }
-    
-    public void setIdCorr(Long idCorr) {
-        this.idCorr = idCorr;
-    }
+	public void setTotalAPagar(BigDecimal totalAPagar) {
+		this.totalAPagar = totalAPagar;
+	}
 
-    public Long getIdCorr() {
-        return idCorr;
-    }
+	public BigDecimal getMontoRedondeo() {
+		return montoRedondeo;
+	}
 
-    public Long getNumOperacionPos() {
-        return numOperacionPos;
-    }
+	public void setMontoRedondeo(BigDecimal montoRedondeo) {
+		this.montoRedondeo = montoRedondeo;
+	}
 
-    public void setNumOperacionPos(Long numOperacionPos) {
-        this.numOperacionPos = numOperacionPos;
-    }
+	public void setIdCorr(Long idCorr) {
+		this.idCorr = idCorr;
+	}
 
-    public String getCodCheque() {
-        return codCheque;
-    }
+	public Long getIdCorr() {
+		return idCorr;
+	}
 
-    public void setCodCheque(String codCheque) {
-        this.codCheque = codCheque;
-    }
+	public Long getNumOperacionPos() {
+		return numOperacionPos;
+	}
 
-    public TbCheque getTbCheque() {
-        return tbCheque;
-    }
+	public void setNumOperacionPos(Long numOperacionPos) {
+		this.numOperacionPos = numOperacionPos;
+	}
 
-    public void setTbCheque(TbCheque tbCheque) {
-        this.tbCheque = tbCheque;
-    }
+	public String getCodCheque() {
+		return codCheque;
+	}
 
-    public List<RecaudacionDiariaSustento> getListaDetallesRecaudacion() {
-        return listaDetallesRecaudacion;
-    }
+	public void setCodCheque(String codCheque) {
+		this.codCheque = codCheque;
+	}
 
-    public void setListaDetallesRecaudacion(List<RecaudacionDiariaSustento> listaDetallesRecaudacion) {
-        this.listaDetallesRecaudacion = listaDetallesRecaudacion;
-    }
+	public TbCheque getTbCheque() {
+		return tbCheque;
+	}
 
-    public Long getIdCorrTicket() {
-        return idCorrTicket;
-    }
+	public void setTbCheque(TbCheque tbCheque) {
+		this.tbCheque = tbCheque;
+	}
 
-    public void setIdCorrTicket(Long idCorrTicket) {
-        this.idCorrTicket = idCorrTicket;
-    }
+	public List<RecaudacionDiariaSustento> getListaDetallesRecaudacion() {
+		return listaDetallesRecaudacion;
+	}
 
-    public Long getIdCorrRecFac() {
-        return idCorrRecFac;
-    }
+	public void setListaDetallesRecaudacion(List<RecaudacionDiariaSustento> listaDetallesRecaudacion) {
+		this.listaDetallesRecaudacion = listaDetallesRecaudacion;
+	}
 
-    public void setIdCorrRecFac(Long idCorrRecFac) {
-        this.idCorrRecFac = idCorrRecFac;
-    }
+	public Long getIdCorrTicket() {
+		return idCorrTicket;
+	}
 
-    public Integer getCantidadDocumentosPago() {
-        return cantidadDocumentosPago;
-    }
+	public void setIdCorrTicket(Long idCorrTicket) {
+		this.idCorrTicket = idCorrTicket;
+	}
 
-    public void setCantidadDocumentosPago(Integer cantidadDocumentosPago) {
-        this.cantidadDocumentosPago = cantidadDocumentosPago;
-    }
+	public Long getIdCorrRecFac() {
+		return idCorrRecFac;
+	}
 
-    public Integer getIdMedioPagoT() {
-        return idMedioPagoT;
-    }
+	public void setIdCorrRecFac(Long idCorrRecFac) {
+		this.idCorrRecFac = idCorrRecFac;
+	}
 
-    public void setIdMedioPagoT(Integer idMedioPagoT) {
-        this.idMedioPagoT = idMedioPagoT;
-    }
+	public Integer getCantidadDocumentosPago() {
+		return cantidadDocumentosPago;
+	}
 
-    public Boolean getFlagRegularizarPago() {
-        return flagRegularizarPago;
-    }
+	public void setCantidadDocumentosPago(Integer cantidadDocumentosPago) {
+		this.cantidadDocumentosPago = cantidadDocumentosPago;
+	}
 
-    public void setFlagRegularizarPago(Boolean flagRegularizarPago) {
-        this.flagRegularizarPago = flagRegularizarPago;
-    }
+	public Integer getIdMedioPagoT() {
+		return idMedioPagoT;
+	}
 
-    public String getDniRecaudador() {
-        return dniRecaudador;
-    }
+	public void setIdMedioPagoT(Integer idMedioPagoT) {
+		this.idMedioPagoT = idMedioPagoT;
+	}
 
-    public void setDniRecaudador(String dniRecaudador) {
-        this.dniRecaudador = dniRecaudador;
-    }
+	public Boolean getFlagRegularizarPago() {
+		return flagRegularizarPago;
+	}
 
-    public String getMotivoRegularizacion() {
-        return motivoRegularizacion;
-    }
+	public void setFlagRegularizarPago(Boolean flagRegularizarPago) {
+		this.flagRegularizarPago = flagRegularizarPago;
+	}
 
-    public void setMotivoRegularizacion(String motivoRegularizacion) {
-        this.motivoRegularizacion = motivoRegularizacion;
-    }
+	public String getDniRecaudador() {
+		return dniRecaudador;
+	}
 
-    @Override
-    public String toString() {
-        return "PagoRecibo{" + "idCorr=" + idCorr + ", codigoRecibo=" + codigoRecibo + ", serie=" + serie + ", codigo=" + codigo + ", verficacion=" + verficacion + ", idTipoPagoT=" + idTipoPagoT + ", montoEntregado=" + montoEntregado + ", montoVuelto=" + montoVuelto + ", idTipoDocumentoSustento=" + idTipoDocumentoSustento + ", periodoMes=" + periodoMes + ", periodoAnio=" + periodoAnio + ", num_inscripcion=" + num_inscripcion + ", totalAPagar=" + totalAPagar + ", montoRedondeo=" + montoRedondeo + ", numOperacionPos=" + numOperacionPos + ", codCheque=" + codCheque + ", tbCheque=" + tbCheque + ", listaDetallesRecaudacion=" + listaDetallesRecaudacion + ", idCorrTicket=" + idCorrTicket + ", idCorrRecFac=" + idCorrRecFac + ", cantidadDocumentosPago=" + cantidadDocumentosPago + ", idMedioPagoT=" + idMedioPagoT + '}';
-    }    
-    
+	public void setDniRecaudador(String dniRecaudador) {
+		this.dniRecaudador = dniRecaudador;
+	}
+
+	public String getMotivoRegularizacion() {
+		return motivoRegularizacion;
+	}
+
+	public void setMotivoRegularizacion(String motivoRegularizacion) {
+		this.motivoRegularizacion = motivoRegularizacion;
+	}
+
+	@Override
+	public String toString() {
+		return "PagoRecibo{" + "idCorr=" + idCorr + ", codigoRecibo=" + codigoRecibo + ", serie=" + serie + ", codigo="
+				+ codigo + ", verficacion=" + verficacion + ", idTipoPagoT=" + idTipoPagoT + ", montoEntregado="
+				+ montoEntregado + ", montoVuelto=" + montoVuelto + ", idTipoDocumentoSustento="
+				+ idTipoDocumentoSustento + ", periodoMes=" + periodoMes + ", periodoAnio=" + periodoAnio
+				+ ", num_inscripcion=" + num_inscripcion + ", totalAPagar=" + totalAPagar + ", montoRedondeo="
+				+ montoRedondeo + ", numOperacionPos=" + numOperacionPos + ", codCheque=" + codCheque + ", tbCheque="
+				+ tbCheque + ", listaDetallesRecaudacion=" + listaDetallesRecaudacion + ", idCorrTicket=" + idCorrTicket
+				+ ", idCorrRecFac=" + idCorrRecFac + ", cantidadDocumentosPago=" + cantidadDocumentosPago
+				+ ", idMedioPagoT=" + idMedioPagoT + '}';
+	}
+
 }

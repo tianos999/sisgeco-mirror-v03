@@ -19,7 +19,7 @@ public class TO_UsuarioPotencialVMA implements Serializable {
     private String fechaNotificacion;
     private String cartaNPU_VMA;
     private String notificador;
-    //PARA INSPECCIÓN
+    //PARA INSPECCIÃ“N
     private String fechaInspeccion;
     private Date horaInspeccion;
     private String inspector;

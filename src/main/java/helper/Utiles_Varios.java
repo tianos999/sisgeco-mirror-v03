@@ -63,18 +63,7 @@ public class Utiles_Varios {
     }
 
     public static double redondear(Double x) {
-//        NumberFormat nf = NumberFormat.getInstance();
-//        //Establecemos el numero de decimales
-//        nf.setMaximumFractionDigits(2);
-//        //Convertimos el numero
-//        String st=nf.format(x);
-//        
-//        st = st.replace(".", "");
-//        st = st.replace(",", ".");
-//        return Double.valueOf(st);
-        //System.out.println("Valor antes Redondear: "+x);
         Double valorRedondeado = Math.rint(x * 100) / 100;
-        //System.out.println("Valor redondeado: "+valorRedondeado);
         return valorRedondeado;
     }
 
@@ -105,7 +94,7 @@ public class Utiles_Varios {
         DefaultTableCellRenderer tcr = new DefaultTableCellRenderer();
         tcr.setHorizontalAlignment(SwingConstants.CENTER);
 
-        //Alineación de Detalle
+        //Alineacion de Detalle
         for (int i = 0; i < c; i++) {
             jt.getColumnModel().getColumn(i).setCellRenderer(tcr);
         }

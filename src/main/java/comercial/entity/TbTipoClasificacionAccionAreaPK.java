@@ -5,9 +5,9 @@
 package comercial.entity;
 
 import java.io.Serializable;
-import javax.persistence.Basic;
-import javax.persistence.Column;
-import javax.persistence.Embeddable;
+import jakarta.persistence.Basic;
+import jakarta.persistence.Column;
+import jakarta.persistence.Embeddable;
 
 /**
  *
@@ -25,13 +25,20 @@ public class TbTipoClasificacionAccionAreaPK implements Serializable {
     @Column(name = "id_area_t")
     private int idAreaT;
 
+
+    @Basic(optional = false)
+    @Column(name = "cod_sistema")
+    private int codSistema;
+
+
     public TbTipoClasificacionAccionAreaPK() {
     }
 
-    public TbTipoClasificacionAccionAreaPK(int codTipoAccion, String idClasificacionAccionT, int idAreaT) {
+    public TbTipoClasificacionAccionAreaPK(int codTipoAccion, String idClasificacionAccionT, int idAreaT, int codSistema) {
         this.codTipoAccion = codTipoAccion;
         this.idClasificacionAccionT = idClasificacionAccionT;
         this.idAreaT = idAreaT;
+        this.codSistema = codSistema;
     }
 
     public int getCodTipoAccion() {

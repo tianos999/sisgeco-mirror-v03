@@ -422,7 +422,7 @@ public class GestionFacadeMedidores implements GestionFacadeMedidoresRemote {
     public void eliminarTbPruebaContrastacion(TbPruebaContrastacion tbPruebaContrastacion) throws Exception {
         administrarMedidorBusinessLocal.eliminarTbPruebaContrastacionBusiness(tbPruebaContrastacion);
     }
-    //Lugar de Contrastación
+    //Lugar de Contrastacion
 
     @Override
     public void registrarLugarContrastacion(TbLugarContrastacion tbLugarContrastacion) throws Exception {

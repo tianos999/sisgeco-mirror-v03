@@ -6,17 +6,17 @@ package comercial.entity;
 
 import java.io.Serializable;
 import java.util.Collection;
-import javax.persistence.CascadeType;
-import javax.persistence.EmbeddedId;
-import javax.persistence.Entity;
-import javax.persistence.JoinColumn;
-import javax.persistence.ManyToOne;
-import javax.persistence.NamedQueries;
-import javax.persistence.NamedQuery;
-import javax.persistence.OneToMany;
-import javax.persistence.Table;
-import javax.xml.bind.annotation.XmlRootElement;
-import javax.xml.bind.annotation.XmlTransient;
+import jakarta.persistence.CascadeType;
+import jakarta.persistence.EmbeddedId;
+import jakarta.persistence.Entity;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
+import jakarta.persistence.NamedQueries;
+import jakarta.persistence.NamedQuery;
+import jakarta.persistence.OneToMany;
+import jakarta.persistence.Table;
+import jakarta.xml.bind.annotation.XmlRootElement;
+import jakarta.xml.bind.annotation.XmlTransient;
 
 /**
  *
@@ -47,8 +47,8 @@ public class TbTipoClasificacionAccionArea implements Serializable {
         this.tbTipoClasificacionAccionAreaPK = tbTipoClasificacionAccionAreaPK;
     }
 
-    public TbTipoClasificacionAccionArea(int codTipoAccion, String idClasificacionAccionT, int idAreaT) {
-        this.tbTipoClasificacionAccionAreaPK = new TbTipoClasificacionAccionAreaPK(codTipoAccion, idClasificacionAccionT, idAreaT);
+    public TbTipoClasificacionAccionArea(int codTipoAccion, String idClasificacionAccionT, int idAreaT, int codSistema) {
+        this.tbTipoClasificacionAccionAreaPK = new TbTipoClasificacionAccionAreaPK(codTipoAccion, idClasificacionAccionT, idAreaT, codSistema);
     }
 
     public TbTipoClasificacionAccionAreaPK getTbTipoClasificacionAccionAreaPK() {

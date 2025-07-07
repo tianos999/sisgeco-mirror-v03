@@ -8,14 +8,15 @@ package pojo;
 import java.io.Serializable;
 import java.math.BigDecimal;
 import java.util.Date;
-import javax.persistence.Entity;
-import javax.persistence.EntityResult;
-import javax.persistence.FieldResult;
-import javax.persistence.Id;
-import javax.persistence.NamedNativeQueries;
-import javax.persistence.NamedNativeQuery;
-import javax.persistence.SqlResultSetMapping;
-import javax.persistence.Temporal;
+
+import jakarta.persistence.Entity;
+import jakarta.persistence.EntityResult;
+import jakarta.persistence.FieldResult;
+import jakarta.persistence.Id;
+import jakarta.persistence.NamedNativeQueries;
+import jakarta.persistence.NamedNativeQuery;
+import jakarta.persistence.SqlResultSetMapping;
+import jakarta.persistence.Temporal;
 
 /**
  * Bean: Detalle de los archivos de banco
@@ -24,79 +25,80 @@ import javax.persistence.Temporal;
  */
 @Entity
 @NamedNativeQueries({
-    @NamedNativeQuery(name = "RegistroBanco.getRegistrosBanco",
-            query = "select * from tb_registros_banco order by num_inscripcion",
-            resultSetMapping = "mappingRegistroBanco"),
-    @NamedNativeQuery(name = "RegistroBanco.getRegistrosBancoPaginado",
-            query = "select * from tb_registros_banco order by num_inscripcion offset ? limit ?",
-            resultSetMapping = "mappingRegistroBanco")
-})
+		@NamedNativeQuery(name = "RegistroBanco.getRegistrosBanco", query = "select * from tb_registros_banco order by num_inscripcion", resultSetMapping = "mappingRegistroBanco"),
+		@NamedNativeQuery(name = "RegistroBanco.getRegistrosBancoPaginado", query = "select * from tb_registros_banco order by num_inscripcion offset ? limit ?", resultSetMapping = "mappingRegistroBanco") })
 @SqlResultSetMapping(name = "mappingRegistroBanco", entities = {
-    @EntityResult(entityClass = RegistroBanco.class, fields = {
-        @FieldResult(name = "numInscripcion", column = "num_inscripcion"),
-        @FieldResult(name = "totalDeuda", column = "total_deuda"),
-        @FieldResult(name = "reciboSerie", column = "recibo_serie"),
-        @FieldResult(name = "reciboNumero", column = "recibo_numero"),
-        /*@FieldResult(name = "idProvincia", column = "id_provincia"),
-        @FieldResult(name = "idDistrito", column = "id_distrito"),
-        @FieldResult(name = "idSector", column = "id_sector"),
-        @FieldResult(name = "idManzana", column = "id_manzana"),
-        @FieldResult(name = "lote", column = "lote"),
-        @FieldResult(name = "subLote", column = "sub_lote"),*/
-        @FieldResult(name = "fechaEmision", column = "fecha_emision"),
-        @FieldResult(name = "fechaVencimiento", column = "fecha_vencimiento"),
-        @FieldResult(name = "nombreCompletoCliente", column = "nombre_cliente")
-    })})
+		@EntityResult(entityClass = RegistroBanco.class, fields = {
+				@FieldResult(name = "numInscripcion", column = "num_inscripcion"),
+				@FieldResult(name = "totalDeuda", column = "total_deuda"),
+				@FieldResult(name = "reciboSerie", column = "recibo_serie"),
+				@FieldResult(name = "reciboNumero", column = "recibo_numero"),
+				/*
+				 * @FieldResult(name = "idProvincia", column = "id_provincia"),
+				 * 
+				 * @FieldResult(name = "idDistrito", column = "id_distrito"),
+				 * 
+				 * @FieldResult(name = "idSector", column = "id_sector"),
+				 * 
+				 * @FieldResult(name = "idManzana", column = "id_manzana"),
+				 * 
+				 * @FieldResult(name = "lote", column = "lote"),
+				 * 
+				 * @FieldResult(name = "subLote", column = "sub_lote"),
+				 */
+				@FieldResult(name = "fechaEmision", column = "fecha_emision"),
+				@FieldResult(name = "fechaVencimiento", column = "fecha_vencimiento"),
+				@FieldResult(name = "nombreCompletoCliente", column = "nombre_cliente") }) })
 public class RegistroBanco implements Serializable {
 
-    @Id
-    private Long numInscripcion;
-    private BigDecimal totalDeuda;
-    private String reciboSerie;
-    private String reciboNumero;
+	@Id
+	private Long numInscripcion;
+	private BigDecimal totalDeuda;
+	private String reciboSerie;
+	private String reciboNumero;
 //    private Integer idProvincia;
 //    private Integer idDistrito;
 //    private Integer idSector;
 //    private Integer idManzana;
 //    private Integer lote;
 //    private Integer subLote;
-    @Temporal(javax.persistence.TemporalType.DATE)
-    private Date fechaEmision;
-    @Temporal(javax.persistence.TemporalType.DATE)
-    private Date fechaVencimiento;
-    private String nombreCompletoCliente;
+	@Temporal(jakarta.persistence.TemporalType.DATE)
+	private Date fechaEmision;
+	@Temporal(jakarta.persistence.TemporalType.DATE)
+	private Date fechaVencimiento;
+	private String nombreCompletoCliente;
 
-    public Long getNumInscripcion() {
-        return numInscripcion;
-    }
+	public Long getNumInscripcion() {
+		return numInscripcion;
+	}
 
-    public void setNumInscripcion(Long numInscripcion) {
-        this.numInscripcion = numInscripcion;
-    }
+	public void setNumInscripcion(Long numInscripcion) {
+		this.numInscripcion = numInscripcion;
+	}
 
-    public BigDecimal getTotalDeuda() {
-        return totalDeuda;
-    }
+	public BigDecimal getTotalDeuda() {
+		return totalDeuda;
+	}
 
-    public void setTotalDeuda(BigDecimal totalDeuda) {
-        this.totalDeuda = totalDeuda;
-    }
+	public void setTotalDeuda(BigDecimal totalDeuda) {
+		this.totalDeuda = totalDeuda;
+	}
 
-    public String getReciboSerie() {
-        return reciboSerie;
-    }
+	public String getReciboSerie() {
+		return reciboSerie;
+	}
 
-    public void setReciboSerie(String reciboSerie) {
-        this.reciboSerie = reciboSerie;
-    }
+	public void setReciboSerie(String reciboSerie) {
+		this.reciboSerie = reciboSerie;
+	}
 
-    public String getReciboNumero() {
-        return reciboNumero;
-    }
+	public String getReciboNumero() {
+		return reciboNumero;
+	}
 
-    public void setReciboNumero(String reciboNumero) {
-        this.reciboNumero = reciboNumero;
-    }
+	public void setReciboNumero(String reciboNumero) {
+		this.reciboNumero = reciboNumero;
+	}
 
 //    public Integer getIdProvincia() {
 //        return idProvincia;
@@ -146,27 +148,27 @@ public class RegistroBanco implements Serializable {
 //        this.subLote = subLote;
 //    }
 
-    public Date getFechaEmision() {
-        return fechaEmision;
-    }
+	public Date getFechaEmision() {
+		return fechaEmision;
+	}
 
-    public void setFechaEmision(Date fechaEmision) {
-        this.fechaEmision = fechaEmision;
-    }
+	public void setFechaEmision(Date fechaEmision) {
+		this.fechaEmision = fechaEmision;
+	}
 
-    public Date getFechaVencimiento() {
-        return fechaVencimiento;
-    }
+	public Date getFechaVencimiento() {
+		return fechaVencimiento;
+	}
 
-    public void setFechaVencimiento(Date fechaVencimiento) {
-        this.fechaVencimiento = fechaVencimiento;
-    }
+	public void setFechaVencimiento(Date fechaVencimiento) {
+		this.fechaVencimiento = fechaVencimiento;
+	}
 
-    public String getNombreCompletoCliente() {
-        return nombreCompletoCliente;
-    }
+	public String getNombreCompletoCliente() {
+		return nombreCompletoCliente;
+	}
 
-    public void setNombreCompletoCliente(String nombreCompletoCliente) {
-        this.nombreCompletoCliente = nombreCompletoCliente;
-    }
+	public void setNombreCompletoCliente(String nombreCompletoCliente) {
+		this.nombreCompletoCliente = nombreCompletoCliente;
+	}
 }

@@ -6,6 +6,7 @@ package pojo;
 
 import java.math.BigDecimal;
 import java.util.List;
+
 import to.TO_Cliente;
 import to.TO_ObjetoTipo;
 import to.TO_ParametroCarteraDetalle;
@@ -19,261 +20,260 @@ import to.TO_SuministroHeader;
  */
 public class RespuestaData {
 
-    private TO_SuministroHeader suministroHeader;    
-    private TO_Cliente cliente;
-    private String mensaje;
-    private List<TO_ObjetoTipo> listCategorias;
-    private Boolean flagAutorizaCuotaInicial;
-    private Boolean flagAutorizaNumeroCuotas;
-    private Boolean flagPermiteUnRecibo;    
-    private BigDecimal totalDeuda;//Incluído el monto del convenio activo
-    private BigDecimal totalDeudaSinMontoNoNegociable;//Incluído el monto del convenio activo
-    private BigDecimal saldoSuministro;
-    private BigDecimal diferenciaSaldoDeuda;
-    private int maximoCuotasPermitidas; //Para el caso de convenios por DU    
-    private int totalRecibos; //Incluídos los convenios anteriores.    
-    private Long numSolicitud;    
-    private String emailEPS;
-    private int maximoTamanoArchivoSubirMB;
-    private String documentosAdjuntosParaEmail;    
-    private TO_ParametroCarteraDetalle parametroCarteraDetalle;
-    private List<TO_Servicio> listaServiciosCortes;    
-    private List<TableBeanBinding_ConveniosSuministro> listaConveniosActivos;
-    private List<TO_ReciboFacturacion> listaReciboFacturacion;    
-    private List<DatosDocumentosAdjuntos> listaDocumentosAdjuntos;
-    private Long idCorrFraccionamientoAgregarRecibos;
-    private int cuotasMaximasAGenerar;
-    private int numCuotasPendientesFraccionamiento;
-    private  BigDecimal montoInteresMoratorioCalculadoSuministro;
-    private  BigDecimal montoInteresMoratorioIncluidoSuministro;
-    private boolean flagEsInstitucionEducativa;
-    
-    public RespuestaData() {
-    }
+	private TO_SuministroHeader suministroHeader;
+	private TO_Cliente cliente;
+	private String mensaje;
+	private List<TO_ObjetoTipo> listCategorias;
+	private Boolean flagAutorizaCuotaInicial;
+	private Boolean flagAutorizaNumeroCuotas;
+	private Boolean flagPermiteUnRecibo;
+	private BigDecimal totalDeuda;// Incluido el monto del convenio activo
+	private BigDecimal totalDeudaSinMontoNoNegociable;// Incluido el monto del convenio activo
+	private BigDecimal saldoSuministro;
+	private BigDecimal diferenciaSaldoDeuda;
+	private int maximoCuotasPermitidas; // Para el caso de convenios por DU
+	private int totalRecibos; // Incluidos los convenios anteriores.
+	private Long numSolicitud;
+	private String emailEPS;
+	private int maximoTamanoArchivoSubirMB;
+	private String documentosAdjuntosParaEmail;
+	private TO_ParametroCarteraDetalle parametroCarteraDetalle;
+	private List<TO_Servicio> listaServiciosCortes;
+	private List<TableBeanBinding_ConveniosSuministro> listaConveniosActivos;
+	private List<TO_ReciboFacturacion> listaReciboFacturacion;
+	private List<DatosDocumentosAdjuntos> listaDocumentosAdjuntos;
+	private Long idCorrFraccionamientoAgregarRecibos;
+	private int cuotasMaximasAGenerar;
+	private int numCuotasPendientesFraccionamiento;
+	private BigDecimal montoInteresMoratorioCalculadoSuministro;
+	private BigDecimal montoInteresMoratorioIncluidoSuministro;
+	private boolean flagEsInstitucionEducativa;
 
-    public TO_SuministroHeader getSuministroHeader() {
-        return suministroHeader;
-    }
+	public RespuestaData() {
+	}
 
-    public void setSuministroHeader(TO_SuministroHeader suministroHeader) {
-        this.suministroHeader = suministroHeader;
-    }
+	public TO_SuministroHeader getSuministroHeader() {
+		return suministroHeader;
+	}
 
-    public void setListaReciboFacturacion(List<TO_ReciboFacturacion> listaReciboFacturacion) {
-        this.listaReciboFacturacion = listaReciboFacturacion;
-    }
+	public void setSuministroHeader(TO_SuministroHeader suministroHeader) {
+		this.suministroHeader = suministroHeader;
+	}
 
-    public List<TO_ReciboFacturacion> getListaReciboFacturacion() {
-        return listaReciboFacturacion;
-    }
+	public void setListaReciboFacturacion(List<TO_ReciboFacturacion> listaReciboFacturacion) {
+		this.listaReciboFacturacion = listaReciboFacturacion;
+	}
 
-    public TO_Cliente getCliente() {
-        return cliente;
-    }
+	public List<TO_ReciboFacturacion> getListaReciboFacturacion() {
+		return listaReciboFacturacion;
+	}
 
-    public void setCliente(TO_Cliente cliente) {
-        this.cliente = cliente;
-    }
+	public TO_Cliente getCliente() {
+		return cliente;
+	}
 
-    public String getMensaje() {
-        return mensaje;
-    }
+	public void setCliente(TO_Cliente cliente) {
+		this.cliente = cliente;
+	}
 
-    public void setMensaje(String mensaje) {
-        this.mensaje = mensaje;
-    }
+	public String getMensaje() {
+		return mensaje;
+	}
 
-    public List<TO_ObjetoTipo> getListCategorias() {
-        return listCategorias;
-    }
+	public void setMensaje(String mensaje) {
+		this.mensaje = mensaje;
+	}
 
-    public void setListCategorias(List<TO_ObjetoTipo> listCategorias) {
-        this.listCategorias = listCategorias;
-    }
+	public List<TO_ObjetoTipo> getListCategorias() {
+		return listCategorias;
+	}
 
-    public Boolean getFlagAutorizaCuotaInicial() {
-        return flagAutorizaCuotaInicial;
-    }
+	public void setListCategorias(List<TO_ObjetoTipo> listCategorias) {
+		this.listCategorias = listCategorias;
+	}
 
-    public void setFlagAutorizaCuotaInicial(Boolean flagAutorizaCuotaInicial) {
-        this.flagAutorizaCuotaInicial = flagAutorizaCuotaInicial;
-    }
+	public Boolean getFlagAutorizaCuotaInicial() {
+		return flagAutorizaCuotaInicial;
+	}
 
-    public Boolean getFlagAutorizaNumeroCuotas() {
-        return flagAutorizaNumeroCuotas;
-    }
+	public void setFlagAutorizaCuotaInicial(Boolean flagAutorizaCuotaInicial) {
+		this.flagAutorizaCuotaInicial = flagAutorizaCuotaInicial;
+	}
 
-    public void setFlagAutorizaNumeroCuotas(Boolean flagAutorizaNumeroCuotas) {
-        this.flagAutorizaNumeroCuotas = flagAutorizaNumeroCuotas;
-    }
+	public Boolean getFlagAutorizaNumeroCuotas() {
+		return flagAutorizaNumeroCuotas;
+	}
 
-    public Boolean getFlagPermiteUnRecibo() {
-        return flagPermiteUnRecibo;
-    }
+	public void setFlagAutorizaNumeroCuotas(Boolean flagAutorizaNumeroCuotas) {
+		this.flagAutorizaNumeroCuotas = flagAutorizaNumeroCuotas;
+	}
 
-    public void setFlagPermiteUnRecibo(Boolean flagPermiteUnRecibo) {
-        this.flagPermiteUnRecibo = flagPermiteUnRecibo;
-    }
+	public Boolean getFlagPermiteUnRecibo() {
+		return flagPermiteUnRecibo;
+	}
 
-    public List<TO_Servicio> getListaServiciosCortes() {
-        return listaServiciosCortes;
-    }
+	public void setFlagPermiteUnRecibo(Boolean flagPermiteUnRecibo) {
+		this.flagPermiteUnRecibo = flagPermiteUnRecibo;
+	}
 
-    public void setListaServiciosCortes(List<TO_Servicio> listaServiciosCortes) {
-        this.listaServiciosCortes = listaServiciosCortes;
-    }
+	public List<TO_Servicio> getListaServiciosCortes() {
+		return listaServiciosCortes;
+	}
 
-    public List<TableBeanBinding_ConveniosSuministro> getListaConveniosActivos() {
-        return listaConveniosActivos;
-    }
+	public void setListaServiciosCortes(List<TO_Servicio> listaServiciosCortes) {
+		this.listaServiciosCortes = listaServiciosCortes;
+	}
 
-    public void setListaConveniosActivos(List<TableBeanBinding_ConveniosSuministro> listaConveniosActivos) {
-        this.listaConveniosActivos = listaConveniosActivos;
-    }
-    
-    public BigDecimal getTotalDeuda() {
-        return totalDeuda;
-    }
+	public List<TableBeanBinding_ConveniosSuministro> getListaConveniosActivos() {
+		return listaConveniosActivos;
+	}
 
-    public void setTotalDeuda(BigDecimal totalDeuda) {
-        this.totalDeuda = totalDeuda;
-    }
+	public void setListaConveniosActivos(List<TableBeanBinding_ConveniosSuministro> listaConveniosActivos) {
+		this.listaConveniosActivos = listaConveniosActivos;
+	}
 
-    public BigDecimal getTotalDeudaSinMontoNoNegociable() {
-        return totalDeudaSinMontoNoNegociable;
-    }
+	public BigDecimal getTotalDeuda() {
+		return totalDeuda;
+	}
 
-    public void setTotalDeudaSinMontoNoNegociable(BigDecimal totalDeudaSinMontoNoNegociable) {
-        this.totalDeudaSinMontoNoNegociable = totalDeudaSinMontoNoNegociable;
-    }
-    
-    public BigDecimal getSaldoSuministro() {
-        return saldoSuministro;
-    }
+	public void setTotalDeuda(BigDecimal totalDeuda) {
+		this.totalDeuda = totalDeuda;
+	}
 
-    public void setSaldoSuministro(BigDecimal saldoSuministro) {
-        this.saldoSuministro = saldoSuministro;
-    }    
+	public BigDecimal getTotalDeudaSinMontoNoNegociable() {
+		return totalDeudaSinMontoNoNegociable;
+	}
 
-    public BigDecimal getDiferenciaSaldoDeuda() {
-        return diferenciaSaldoDeuda;
-    }
+	public void setTotalDeudaSinMontoNoNegociable(BigDecimal totalDeudaSinMontoNoNegociable) {
+		this.totalDeudaSinMontoNoNegociable = totalDeudaSinMontoNoNegociable;
+	}
 
-    public void setDiferenciaSaldoDeuda(BigDecimal diferenciaSaldoDeuda) {
-        this.diferenciaSaldoDeuda = diferenciaSaldoDeuda;
-    }
+	public BigDecimal getSaldoSuministro() {
+		return saldoSuministro;
+	}
 
-    public int getMaximoCuotasPermitidas() {
-        return maximoCuotasPermitidas;
-    }
+	public void setSaldoSuministro(BigDecimal saldoSuministro) {
+		this.saldoSuministro = saldoSuministro;
+	}
 
-    public void setMaximoCuotasPermitidas(int maximoCuotasPermitidas) {
-        this.maximoCuotasPermitidas = maximoCuotasPermitidas;
-    }
+	public BigDecimal getDiferenciaSaldoDeuda() {
+		return diferenciaSaldoDeuda;
+	}
 
-    public int getTotalRecibos() {
-        return totalRecibos;
-    }
+	public void setDiferenciaSaldoDeuda(BigDecimal diferenciaSaldoDeuda) {
+		this.diferenciaSaldoDeuda = diferenciaSaldoDeuda;
+	}
 
-    public void setTotalRecibos(int totalRecibos) {
-        this.totalRecibos = totalRecibos;
-    }
-        
-    public TO_ParametroCarteraDetalle getParametroCarteraDetalle() {
-        return parametroCarteraDetalle;
-    }
+	public int getMaximoCuotasPermitidas() {
+		return maximoCuotasPermitidas;
+	}
 
-    public void setParametroCarteraDetalle(TO_ParametroCarteraDetalle parametroCarteraDetalle) {
-        this.parametroCarteraDetalle = parametroCarteraDetalle;
-    }
+	public void setMaximoCuotasPermitidas(int maximoCuotasPermitidas) {
+		this.maximoCuotasPermitidas = maximoCuotasPermitidas;
+	}
 
-    public Long getNumSolicitud() {
-        return numSolicitud;
-    }
+	public int getTotalRecibos() {
+		return totalRecibos;
+	}
 
-    public void setNumSolicitud(Long numSolicitud) {
-        this.numSolicitud = numSolicitud;
-    }
+	public void setTotalRecibos(int totalRecibos) {
+		this.totalRecibos = totalRecibos;
+	}
 
-    public String getEmailEPS() {
-        return emailEPS;
-    }
+	public TO_ParametroCarteraDetalle getParametroCarteraDetalle() {
+		return parametroCarteraDetalle;
+	}
 
-    public void setEmailEPS(String emailEPS) {
-        this.emailEPS = emailEPS;
-    }
+	public void setParametroCarteraDetalle(TO_ParametroCarteraDetalle parametroCarteraDetalle) {
+		this.parametroCarteraDetalle = parametroCarteraDetalle;
+	}
 
-    public int getMaximoTamanoArchivoSubirMB() {
-        return maximoTamanoArchivoSubirMB;
-    }
+	public Long getNumSolicitud() {
+		return numSolicitud;
+	}
 
-    public void setMaximoTamanoArchivoSubirMB(int maximoTamanoArchivoSubirMB) {
-        this.maximoTamanoArchivoSubirMB = maximoTamanoArchivoSubirMB;
-    }
+	public void setNumSolicitud(Long numSolicitud) {
+		this.numSolicitud = numSolicitud;
+	}
 
-    public String getDocumentosAdjuntosParaEmail() {
-        return documentosAdjuntosParaEmail;
-    }
+	public String getEmailEPS() {
+		return emailEPS;
+	}
 
-    public void setDocumentosAdjuntosParaEmail(String documentosAdjuntosParaEmail) {
-        this.documentosAdjuntosParaEmail = documentosAdjuntosParaEmail;
-    }
-    
-    public List<DatosDocumentosAdjuntos> getListaDocumentosAdjuntos() {
-        return listaDocumentosAdjuntos;
-    }
+	public void setEmailEPS(String emailEPS) {
+		this.emailEPS = emailEPS;
+	}
 
-    public void setListaDocumentosAdjuntos(List<DatosDocumentosAdjuntos> listaDocumentosAdjuntos) {
-        this.listaDocumentosAdjuntos = listaDocumentosAdjuntos;
-    }
+	public int getMaximoTamanoArchivoSubirMB() {
+		return maximoTamanoArchivoSubirMB;
+	}
 
-    public Long getIdCorrFraccionamientoAgregarRecibos() {
-        return idCorrFraccionamientoAgregarRecibos;
-    }
+	public void setMaximoTamanoArchivoSubirMB(int maximoTamanoArchivoSubirMB) {
+		this.maximoTamanoArchivoSubirMB = maximoTamanoArchivoSubirMB;
+	}
 
-    public void setIdCorrFraccionamientoAgregarRecibos(Long idCorrFraccionamientoAgregarRecibos) {
-        this.idCorrFraccionamientoAgregarRecibos = idCorrFraccionamientoAgregarRecibos;
-    }
+	public String getDocumentosAdjuntosParaEmail() {
+		return documentosAdjuntosParaEmail;
+	}
 
-    public int getCuotasMaximasAGenerar() {
-        return cuotasMaximasAGenerar;
-    }
+	public void setDocumentosAdjuntosParaEmail(String documentosAdjuntosParaEmail) {
+		this.documentosAdjuntosParaEmail = documentosAdjuntosParaEmail;
+	}
 
-    public void setCuotasMaximasAGenerar(int cuotasMaximasAGenerar) {
-        this.cuotasMaximasAGenerar = cuotasMaximasAGenerar;
-    }
+	public List<DatosDocumentosAdjuntos> getListaDocumentosAdjuntos() {
+		return listaDocumentosAdjuntos;
+	}
 
-    public int getNumCuotasPendientesFraccionamiento() {
-        return numCuotasPendientesFraccionamiento;
-    }
+	public void setListaDocumentosAdjuntos(List<DatosDocumentosAdjuntos> listaDocumentosAdjuntos) {
+		this.listaDocumentosAdjuntos = listaDocumentosAdjuntos;
+	}
 
-    public void setNumCuotasPendientesFraccionamiento(int numCuotasPendientesFraccionamiento) {
-        this.numCuotasPendientesFraccionamiento = numCuotasPendientesFraccionamiento;
-    }
+	public Long getIdCorrFraccionamientoAgregarRecibos() {
+		return idCorrFraccionamientoAgregarRecibos;
+	}
 
-    public BigDecimal getMontoInteresMoratorioCalculadoSuministro() {
-        return montoInteresMoratorioCalculadoSuministro;
-    }
+	public void setIdCorrFraccionamientoAgregarRecibos(Long idCorrFraccionamientoAgregarRecibos) {
+		this.idCorrFraccionamientoAgregarRecibos = idCorrFraccionamientoAgregarRecibos;
+	}
 
-    public void setMontoInteresMoratorioCalculadoSuministro(BigDecimal montoInteresMoratorioCalculadoSuministro) {
-        this.montoInteresMoratorioCalculadoSuministro = montoInteresMoratorioCalculadoSuministro;
-    }
+	public int getCuotasMaximasAGenerar() {
+		return cuotasMaximasAGenerar;
+	}
 
-    public BigDecimal getMontoInteresMoratorioIncluidoSuministro() {
-        return montoInteresMoratorioIncluidoSuministro;
-    }
+	public void setCuotasMaximasAGenerar(int cuotasMaximasAGenerar) {
+		this.cuotasMaximasAGenerar = cuotasMaximasAGenerar;
+	}
 
-    public void setMontoInteresMoratorioIncluidoSuministro(BigDecimal montoInteresMoratorioIncluidoSuministro) {
-        this.montoInteresMoratorioIncluidoSuministro = montoInteresMoratorioIncluidoSuministro;
-    }
+	public int getNumCuotasPendientesFraccionamiento() {
+		return numCuotasPendientesFraccionamiento;
+	}
 
-    public boolean getFlagEsInstitucionEducativa() {
-        return flagEsInstitucionEducativa;
-    }
+	public void setNumCuotasPendientesFraccionamiento(int numCuotasPendientesFraccionamiento) {
+		this.numCuotasPendientesFraccionamiento = numCuotasPendientesFraccionamiento;
+	}
 
-    public void setFlagEsInstitucionEducativa(boolean flagEsInstitucionEducativa) {
-        this.flagEsInstitucionEducativa = flagEsInstitucionEducativa;
-    }
-    
-    
+	public BigDecimal getMontoInteresMoratorioCalculadoSuministro() {
+		return montoInteresMoratorioCalculadoSuministro;
+	}
+
+	public void setMontoInteresMoratorioCalculadoSuministro(BigDecimal montoInteresMoratorioCalculadoSuministro) {
+		this.montoInteresMoratorioCalculadoSuministro = montoInteresMoratorioCalculadoSuministro;
+	}
+
+	public BigDecimal getMontoInteresMoratorioIncluidoSuministro() {
+		return montoInteresMoratorioIncluidoSuministro;
+	}
+
+	public void setMontoInteresMoratorioIncluidoSuministro(BigDecimal montoInteresMoratorioIncluidoSuministro) {
+		this.montoInteresMoratorioIncluidoSuministro = montoInteresMoratorioIncluidoSuministro;
+	}
+
+	public boolean getFlagEsInstitucionEducativa() {
+		return flagEsInstitucionEducativa;
+	}
+
+	public void setFlagEsInstitucionEducativa(boolean flagEsInstitucionEducativa) {
+		this.flagEsInstitucionEducativa = flagEsInstitucionEducativa;
+	}
+
 }

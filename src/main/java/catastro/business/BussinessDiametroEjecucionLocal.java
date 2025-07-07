@@ -4,7 +4,7 @@
  */
 package catastro.business;
 
-import javax.ejb.Local;
+import jakarta.ejb.Local;
 
 /**
  *

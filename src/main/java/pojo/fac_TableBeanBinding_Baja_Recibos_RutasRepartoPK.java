@@ -11,34 +11,39 @@ package pojo;
  */
 
 import java.io.Serializable;
-import javax.persistence.Column;
-import javax.persistence.Embeddable;
+
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+
+import jakarta.persistence.Column;
+import jakarta.persistence.Embeddable;
+
 @Embeddable
-public class fac_TableBeanBinding_Baja_Recibos_RutasRepartoPK implements Serializable{
-    private static Logger verlog = LoggerFactory.getLogger(fac_TableBeanBinding_Baja_Recibos_RutasRepartoPK.class);
-    public fac_TableBeanBinding_Baja_Recibos_RutasRepartoPK(){}
+public class fac_TableBeanBinding_Baja_Recibos_RutasRepartoPK implements Serializable {
+	private static Logger verlog = LoggerFactory.getLogger(fac_TableBeanBinding_Baja_Recibos_RutasRepartoPK.class);
 
-    @Column(name = "id_sector_comercial")
-    private Integer idSectorComercial;
-    @Column(name = "num_ruta_reparto")
-    private Integer numRutaReparto;
+	public fac_TableBeanBinding_Baja_Recibos_RutasRepartoPK() {
+	}
 
-    public Integer getIdSectorComercial() {
-        return idSectorComercial;
-    }
+	@Column(name = "id_sector_comercial")
+	private Integer idSectorComercial;
+	@Column(name = "num_ruta_reparto")
+	private Integer numRutaReparto;
 
-    public void setIdSectorComercial(Integer idSectorComercial) {
-        this.idSectorComercial = idSectorComercial;
-    }
+	public Integer getIdSectorComercial() {
+		return idSectorComercial;
+	}
 
-    public Integer getNumRutaReparto() {
-        return numRutaReparto;
-    }
+	public void setIdSectorComercial(Integer idSectorComercial) {
+		this.idSectorComercial = idSectorComercial;
+	}
 
-    public void setNumRutaReparto(Integer numRutaReparto) {
-        this.numRutaReparto = numRutaReparto;
-    }
+	public Integer getNumRutaReparto() {
+		return numRutaReparto;
+	}
+
+	public void setNumRutaReparto(Integer numRutaReparto) {
+		this.numRutaReparto = numRutaReparto;
+	}
 
 }

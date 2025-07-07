@@ -5,9 +5,11 @@
 
 package analisisconsumos.dao.modelo;
 
-import comercial.entity.TbPeriodo;
 import java.util.List;
+
 import org.hibernate.Session;
+
+import comercial.entity.TbPeriodo;
 
 /**
  *
@@ -16,17 +18,17 @@ import org.hibernate.Session;
 
 public interface TbPeriodoFacadeLocal {
 
-    void create(Session s,TbPeriodo tbPeriodo);
+	void create(Session s, TbPeriodo tbPeriodo);
 
-    void edit(Session s,TbPeriodo tbPeriodo);
+	void edit(Session s, TbPeriodo tbPeriodo);
 
-    void remove(Session s,TbPeriodo tbPeriodo);
+	void remove(Session s, TbPeriodo tbPeriodo);
 
-    TbPeriodo find(Session s,Object id);
+	TbPeriodo find(Session s, Object id);
 
-    List<TbPeriodo> findAll(Session s);
+	List<TbPeriodo> findAll(Session s);
 
-    List<TbPeriodo> findRange(int[] range);
+	List<TbPeriodo> findRange(int[] range);
 
-    int count(Session s);
+	int count(Session s);
 }

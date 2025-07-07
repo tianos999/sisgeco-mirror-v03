@@ -23,11 +23,9 @@ import java.math.BigDecimal;
 import java.util.List;
 import org.hibernate.Session;
 import org.hibernate.Transaction;
-import org.hibernate.criterion.Restrictions;
 import org.hibernate.transform.Transformers;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import org.springframework.beans.factory.annotation.Autowired;
 import pojo.TableBeanBinding_IngresosDiariosPorZonal;
 import pojo.mac_TableBeanBinding_IngresosDiariosPorZonales;
 import pojo.mac_TableBeanBinding_MetasIngresosDiariosPorZonales;
@@ -42,13 +40,11 @@ import to.TO_MetasZonales;
  */
 public class BusinessAdministrarTablas implements BusinessAdministrarTablasLocal{
     
-    AdministrarTablasDAOLocal administrarTablasDAOLocal;
-    @Autowired
-    private TbPeriodoFacadeLocal tbPeriodoFacadeLocal;
-    @Autowired
-    private ServicioUsuario servicioUsuario;
-    
     private static Logger verlog = LoggerFactory.getLogger(BusinessAdministrarTablas.class);
+	
+    AdministrarTablasDAOLocal administrarTablasDAOLocal;
+    private TbPeriodoFacadeLocal tbPeriodoFacadeLocal;
+    private ServicioUsuario servicioUsuario;
 
     public AdministrarTablasDAOLocal getAdministrarTablasDAOLocal() {
         return administrarTablasDAOLocal;
@@ -118,7 +114,6 @@ public class BusinessAdministrarTablas implements BusinessAdministrarTablasLocal
         TbZonalJefe tbZonalJefe;
         try {
             s = Sesion.getSesionComercial();
-            //tbZonalJefe = (TbZonalJefe) s.get(TbZonalJefe.class, id);
             tbZonalJefe = administrarTablasDAOLocal.buscarTbZonalJefe(s,id);
         } catch (Exception e) {
             throw e;
@@ -134,7 +129,6 @@ public class BusinessAdministrarTablas implements BusinessAdministrarTablasLocal
         TbZonalCoordinadorComercial tbZonalCoordinadorComercial;
         try {
             s = Sesion.getSesionComercial();
-            //tbZonalCoordinadorComercial = (TbZonalCoordinadorComercial) s.get(TbZonalCoordinadorComercial.class, id);
             tbZonalCoordinadorComercial = administrarTablasDAOLocal.buscarTbZonalCoordinadorComercial(s,idCorrTbZonalCoordinadorComercial);
         } catch (Exception e) {
             throw e;
@@ -149,7 +143,7 @@ public class BusinessAdministrarTablas implements BusinessAdministrarTablasLocal
         Session s=null;
         try {
             s=Sesion.getSesionComercial();
-            tbZonal=administrarTablasDAOLocal.registrarTbZonal(s, tbZonal);            
+            tbZonal=administrarTablasDAOLocal.registrarTbZonal(s, tbZonal);
         } catch (Exception e) {
             throw e;
         } finally {
@@ -230,7 +224,7 @@ public class BusinessAdministrarTablas implements BusinessAdministrarTablasLocal
             tx = s.beginTransaction();
             tx.begin();
             validarPeriodoMetasZonales(s, anio, mes);
-            metas = administrarTablasDAOLocal.buscarMetasZonalesPorPeriodo(s, mes, anio);            
+            metas = administrarTablasDAOLocal.buscarMetasZonalesPorPeriodo(s, mes, anio);
             validarSiMetasExisten(anio, mes, metas);  
             guardarMetasZonales(s, anio, mes, listaMetas);
             tx.commit();
@@ -290,7 +284,7 @@ public class BusinessAdministrarTablas implements BusinessAdministrarTablasLocal
             meta.setMetaCobranzaPmo(toMeta.getMetaCobranzaPMO());
             meta.setIdUsuarioRegistro(servicioUsuario.getDniUsuario());
             meta.setFechaRegistro(new Fecha().getDate());
-            s.save(meta);
+            s.persist(meta);
         }
     }
     
@@ -301,7 +295,7 @@ public class BusinessAdministrarTablas implements BusinessAdministrarTablasLocal
             if(toMeta != null){
                 tbMeta.setMetaCobranzaPlanOperativo(toMeta.getMetaCobranzaPlanOperativo());
                 tbMeta.setMetaCobranzaPmo(toMeta.getMetaCobranzaPMO());
-                s.update(tbMeta);
+                s.merge(tbMeta);
             }else{
                 TbZonal zonal = tbMeta.getTbZonal();
                 throw new ExceptionComercial("NO EXISTEN METAS PARA LA ZONAL "+zonal.getIdCorrZonal()+" - "+zonal.getDescripcionZonal()
@@ -325,10 +319,15 @@ public class BusinessAdministrarTablas implements BusinessAdministrarTablasLocal
         List<TO_ConsumosExtras> lista;
         try {
             s = Sesion.getSesionComercial();
-            lista = s.createSQLQuery("select * from f_obtener_consumos_extras(" + mes + "," + anio + "," + idProvincia + ",'" + (idMotivoConsumo).trim() + "')").
-                    setResultTransformer(Transformers.aliasToBean(TO_ConsumosExtras.class)).list();
+            
+            String hql = "select * from f_obtener_consumos_extras(" + mes + "," + anio + "," + idProvincia + ",'" + (idMotivoConsumo).trim() + "')";
+            
+            lista = s.createQuery(hql)
+                .setResultTransformer(Transformers.aliasToBean(TO_ConsumosExtras.class))
+                .list();
+            
             if (lista.isEmpty()) {
-                throw new ExceptionComercial("NO SE ECNOTRARON DATOS CON LOS PARÁMETROS INGRESADOS");
+                throw new ExceptionComercial("NO SE ECNOTRARON DATOS CON LOS PARÃMETROS INGRESADOS");
             }
         } catch (Exception e) {
             throw e;
@@ -348,15 +347,29 @@ public class BusinessAdministrarTablas implements BusinessAdministrarTablasLocal
             tx = s.beginTransaction();
             tx.begin();
             for (TO_ConsumosExtras consumosExtras : listaConsumos) {
-                TbConsumosExtras tbConsumosExtras = (TbConsumosExtras) s.createCriteria(TbConsumosExtras.class).add(Restrictions.eq("idProvincia", idProvincia)).add(Restrictions.eq("idDistrito", consumosExtras.getIdDistrito()))
-                        .add(Restrictions.eq("idMotivoConsumoT", idMotivoConsumo)).add(Restrictions.eq("anio", anio)).add(Restrictions.eq("mes", mes))
-                        .uniqueResult();
+            	
+            	String hql = """
+            		from TbConsumosExtras 
+            		where idProvincia = :idProvincia 
+            		and idDistrito = :idDistrito 
+            		and idMotivoConsumoT = :idMotivoConsumoT 
+            		and anio = :anio 
+            		and mes = :mes""";
+            	
+                TbConsumosExtras tbConsumosExtras = (TbConsumosExtras) s.createQuery(hql, TbConsumosExtras.class)
+            		.setParameter("idProvincia", idProvincia)
+            		.setParameter("idDistrito", consumosExtras.getIdDistrito())
+                    .setParameter("idMotivoConsumoT", idMotivoConsumo)
+                    .setParameter("anio", anio)
+                    .setParameter("mes", mes)
+                    .uniqueResult();
+                
                 if (tbConsumosExtras != null) {
                     if (!tbConsumosExtras.getConsumoExtra().equals(consumosExtras.getCantidad())) {
                         tbConsumosExtras.setConsumoExtra(consumosExtras.getCantidad());
                         tbConsumosExtras.setIdUsuarioRegistro(servicioUsuario.getDniUsuario());
                         tbConsumosExtras.setFechaRegistro(new Fecha().getDate());
-                        s.update(tbConsumosExtras);
+                        s.merge(tbConsumosExtras);
                     }
                 } else {
                     tbConsumosExtras = new TbConsumosExtras();
@@ -368,7 +381,7 @@ public class BusinessAdministrarTablas implements BusinessAdministrarTablasLocal
                     tbConsumosExtras.setMes(mes);
                     tbConsumosExtras.setIdUsuarioRegistro(servicioUsuario.getDniUsuario());
                     tbConsumosExtras.setFechaRegistro(new Fecha().getDate());
-                    s.save(tbConsumosExtras);
+                    s.persist(tbConsumosExtras);
                 }
             }
             tx.commit();
@@ -390,8 +403,16 @@ public class BusinessAdministrarTablas implements BusinessAdministrarTablasLocal
         Session s = null;
         try {
             s = Sesion.getSesionComercial();
-            listaIngresosDiariosPorZonales = s.getNamedQuery("mac_TableBeanBinding_IngresosDiariosPorZonales.getIngresosDiariosPorZonales").setInteger(0, anio).setInteger(1, mes).list();
-            listaMetasIngresosDiariosPorZonales = s.getNamedQuery("mac_TableBeanBinding_MetasIngresosDiariosPorZonales.getMetasIngresosDiariosPorZonales").setInteger(0, anio).setInteger(1, mes).list();
+            listaIngresosDiariosPorZonales = s.createNamedQuery("mac_TableBeanBinding_IngresosDiariosPorZonales.getIngresosDiariosPorZonales")
+        		.setParameter(0, anio)
+        		.setParameter(1, mes)
+        		.list();
+            
+            listaMetasIngresosDiariosPorZonales = s.createNamedQuery("mac_TableBeanBinding_MetasIngresosDiariosPorZonales.getMetasIngresosDiariosPorZonales")
+        		.setParameter(0, anio)
+        		.setParameter(1, mes)
+        		.list();
+            
             tO_IngresosDiariosMetasPorZonales = new TO_IngresosDiariosMetasPorZonales();
             tO_IngresosDiariosMetasPorZonales.setListaIngresosDiariosPorZonales(listaIngresosDiariosPorZonales);
             tO_IngresosDiariosMetasPorZonales.setListaMetasIngresosDiariosPorZonales(listaMetasIngresosDiariosPorZonales);
@@ -408,12 +429,13 @@ public class BusinessAdministrarTablas implements BusinessAdministrarTablasLocal
             BigDecimal bigDecimalZero = BigDecimal.ZERO;
             BigDecimal tasaInteres = tbPeriodo.getTasaInteres();
             if(tasaInteres.compareTo(bigDecimalZero)>0){
-                TbParametros tbParametros = (TbParametros)s.getNamedQuery("TbParametros.findByIdParametro")
-                        .setString("idParametro", NombreCampo.TAM)
-                        .uniqueResult();
+                TbParametros tbParametros = (TbParametros) s.createNamedQuery("TbParametros.findByIdParametro")
+                    .setParameter("idParametro", NombreCampo.TAM)
+                    .uniqueResult();
+                
                 if(tbParametros != null){
                     tbParametros.setValor(tasaInteres.toString());
-                    s.update(tbParametros);
+                    s.merge(tbParametros);
                     s.flush();
                 }
             }
@@ -426,7 +448,8 @@ public class BusinessAdministrarTablas implements BusinessAdministrarTablasLocal
         List<TableBeanBinding_IngresosDiariosPorZonal> listaIngresosDiariosPorZonal;
         try {
             s = Sesion.getSesionComercial();
-            listaIngresosDiariosPorZonal = s.getNamedQuery("TableBeanBinding_IngresosDiariosPorZonal.spIngresosDiariosPorZonalDiaAnterior").list();
+            listaIngresosDiariosPorZonal = s.createNamedQuery("TableBeanBinding_IngresosDiariosPorZonal.spIngresosDiariosPorZonalDiaAnterior")
+        		.list();
         } finally {
             Sesion.cerrarSession(s);
         }

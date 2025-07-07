@@ -13,172 +13,171 @@ import java.util.Date;
  * @author LuisGabriel
  */
 public class DataInspeccionExternaConsumoAtipico implements Serializable {
-    
-    private Long idCorrConsumoAtipicoInspeccionExterna;
-    private String idTipoInspeccionConsumoAtipicoT;
-    private String fecha;
-    private String horaInicio;
-    private String horaFin;
-    private Integer numActa;
-    private Boolean flagFugasVisibles;
-    private Boolean flagFugasNoVisibles;
-    private Boolean flagFugasReparadas;
-    private Boolean flagInspeccionRealizada;
-    private Boolean flagCausaTitular;
-    private Boolean flagCausaEps;
-    private String observaciones;
-    private String idUsuarioRegistro;
-    private Date fechaRegistro;
-    private Boolean flagFugaCaja;
-    private Boolean flagFugaCajaAntesMedidor;
-    private Boolean flagFugaCajaDespuesMedidor;
 
-    public DataInspeccionExternaConsumoAtipico() {
-    }
+	private Long idCorrConsumoAtipicoInspeccionExterna;
+	private String idTipoInspeccionConsumoAtipicoT;
+	private String fecha;
+	private String horaInicio;
+	private String horaFin;
+	private Integer numActa;
+	private Boolean flagFugasVisibles;
+	private Boolean flagFugasNoVisibles;
+	private Boolean flagFugasReparadas;
+	private Boolean flagInspeccionRealizada;
+	private Boolean flagCausaTitular;
+	private Boolean flagCausaEps;
+	private String observaciones;
+	private String idUsuarioRegistro;
+	private Date fechaRegistro;
+	private Boolean flagFugaCaja;
+	private Boolean flagFugaCajaAntesMedidor;
+	private Boolean flagFugaCajaDespuesMedidor;
 
-    public Long getIdCorrConsumoAtipicoInspeccionExterna() {
-        return idCorrConsumoAtipicoInspeccionExterna;
-    }
+	public DataInspeccionExternaConsumoAtipico() {
+	}
 
-    public void setIdCorrConsumoAtipicoInspeccionExterna(Long idCorrConsumoAtipicoInspeccionExterna) {
-        this.idCorrConsumoAtipicoInspeccionExterna = idCorrConsumoAtipicoInspeccionExterna;
-    }
+	public Long getIdCorrConsumoAtipicoInspeccionExterna() {
+		return idCorrConsumoAtipicoInspeccionExterna;
+	}
 
-    public String getIdTipoInspeccionConsumoAtipicoT() {
-        return idTipoInspeccionConsumoAtipicoT;
-    }
+	public void setIdCorrConsumoAtipicoInspeccionExterna(Long idCorrConsumoAtipicoInspeccionExterna) {
+		this.idCorrConsumoAtipicoInspeccionExterna = idCorrConsumoAtipicoInspeccionExterna;
+	}
 
-    public void setIdTipoInspeccionConsumoAtipicoT(String idTipoInspeccionConsumoAtipicoT) {
-        this.idTipoInspeccionConsumoAtipicoT = idTipoInspeccionConsumoAtipicoT;
-    }
+	public String getIdTipoInspeccionConsumoAtipicoT() {
+		return idTipoInspeccionConsumoAtipicoT;
+	}
 
-    public String getFecha() {
-        return fecha;
-    }
+	public void setIdTipoInspeccionConsumoAtipicoT(String idTipoInspeccionConsumoAtipicoT) {
+		this.idTipoInspeccionConsumoAtipicoT = idTipoInspeccionConsumoAtipicoT;
+	}
 
-    public void setFecha(String fecha) {
-        this.fecha = fecha;
-    }
+	public String getFecha() {
+		return fecha;
+	}
 
-    public String getHoraInicio() {
-        return horaInicio;
-    }
+	public void setFecha(String fecha) {
+		this.fecha = fecha;
+	}
 
-    public void setHoraInicio(String horaInicio) {
-        this.horaInicio = horaInicio;
-    }
+	public String getHoraInicio() {
+		return horaInicio;
+	}
 
-    public String getHoraFin() {
-        return horaFin;
-    }
+	public void setHoraInicio(String horaInicio) {
+		this.horaInicio = horaInicio;
+	}
 
-    public void setHoraFin(String horaFin) {
-        this.horaFin = horaFin;
-    }
+	public String getHoraFin() {
+		return horaFin;
+	}
 
-    public Integer getNumActa() {
-        return numActa;
-    }
+	public void setHoraFin(String horaFin) {
+		this.horaFin = horaFin;
+	}
 
-    public void setNumActa(Integer numActa) {
-        this.numActa = numActa;
-    }
+	public Integer getNumActa() {
+		return numActa;
+	}
 
-    public Boolean getFlagFugasVisibles() {
-        return flagFugasVisibles;
-    }
+	public void setNumActa(Integer numActa) {
+		this.numActa = numActa;
+	}
 
-    public void setFlagFugasVisibles(Boolean flagFugasVisibles) {
-        this.flagFugasVisibles = flagFugasVisibles;
-    }
+	public Boolean getFlagFugasVisibles() {
+		return flagFugasVisibles;
+	}
 
-    public Boolean getFlagFugasNoVisibles() {
-        return flagFugasNoVisibles;
-    }
+	public void setFlagFugasVisibles(Boolean flagFugasVisibles) {
+		this.flagFugasVisibles = flagFugasVisibles;
+	}
 
-    public void setFlagFugasNoVisibles(Boolean flagFugasNoVisibles) {
-        this.flagFugasNoVisibles = flagFugasNoVisibles;
-    }
+	public Boolean getFlagFugasNoVisibles() {
+		return flagFugasNoVisibles;
+	}
 
-    public Boolean getFlagFugasReparadas() {
-        return flagFugasReparadas;
-    }
+	public void setFlagFugasNoVisibles(Boolean flagFugasNoVisibles) {
+		this.flagFugasNoVisibles = flagFugasNoVisibles;
+	}
 
-    public void setFlagFugasReparadas(Boolean flagFugasReparadas) {
-        this.flagFugasReparadas = flagFugasReparadas;
-    }
+	public Boolean getFlagFugasReparadas() {
+		return flagFugasReparadas;
+	}
 
-    public Boolean getFlagInspeccionRealizada() {
-        return flagInspeccionRealizada;
-    }
+	public void setFlagFugasReparadas(Boolean flagFugasReparadas) {
+		this.flagFugasReparadas = flagFugasReparadas;
+	}
 
-    public void setFlagInspeccionRealizada(Boolean flagInspeccionRealizada) {
-        this.flagInspeccionRealizada = flagInspeccionRealizada;
-    }
+	public Boolean getFlagInspeccionRealizada() {
+		return flagInspeccionRealizada;
+	}
 
-    public Boolean getFlagCausaTitular() {
-        return flagCausaTitular;
-    }
+	public void setFlagInspeccionRealizada(Boolean flagInspeccionRealizada) {
+		this.flagInspeccionRealizada = flagInspeccionRealizada;
+	}
 
-    public void setFlagCausaTitular(Boolean flagCausaTitular) {
-        this.flagCausaTitular = flagCausaTitular;
-    }
+	public Boolean getFlagCausaTitular() {
+		return flagCausaTitular;
+	}
 
-    public Boolean getFlagCausaEps() {
-        return flagCausaEps;
-    }
+	public void setFlagCausaTitular(Boolean flagCausaTitular) {
+		this.flagCausaTitular = flagCausaTitular;
+	}
 
-    public void setFlagCausaEps(Boolean flagCausaEps) {
-        this.flagCausaEps = flagCausaEps;
-    }
+	public Boolean getFlagCausaEps() {
+		return flagCausaEps;
+	}
 
-    public String getObservaciones() {
-        return observaciones;
-    }
+	public void setFlagCausaEps(Boolean flagCausaEps) {
+		this.flagCausaEps = flagCausaEps;
+	}
 
-    public void setObservaciones(String observaciones) {
-        this.observaciones = observaciones;
-    }
+	public String getObservaciones() {
+		return observaciones;
+	}
 
-    public String getIdUsuarioRegistro() {
-        return idUsuarioRegistro;
-    }
+	public void setObservaciones(String observaciones) {
+		this.observaciones = observaciones;
+	}
 
-    public void setIdUsuarioRegistro(String idUsuarioRegistro) {
-        this.idUsuarioRegistro = idUsuarioRegistro;
-    }
+	public String getIdUsuarioRegistro() {
+		return idUsuarioRegistro;
+	}
 
-    public Date getFechaRegistro() {
-        return fechaRegistro;
-    }
+	public void setIdUsuarioRegistro(String idUsuarioRegistro) {
+		this.idUsuarioRegistro = idUsuarioRegistro;
+	}
 
-    public void setFechaRegistro(Date fechaRegistro) {
-        this.fechaRegistro = fechaRegistro;
-    }
+	public Date getFechaRegistro() {
+		return fechaRegistro;
+	}
 
-    public Boolean getFlagFugaCaja() {
-        return flagFugaCaja;
-    }
+	public void setFechaRegistro(Date fechaRegistro) {
+		this.fechaRegistro = fechaRegistro;
+	}
 
-    public void setFlagFugaCaja(Boolean flagFugaCaja) {
-        this.flagFugaCaja = flagFugaCaja;
-    }
+	public Boolean getFlagFugaCaja() {
+		return flagFugaCaja;
+	}
 
-    public Boolean getFlagFugaCajaAntesMedidor() {
-        return flagFugaCajaAntesMedidor;
-    }
+	public void setFlagFugaCaja(Boolean flagFugaCaja) {
+		this.flagFugaCaja = flagFugaCaja;
+	}
 
-    public void setFlagFugaCajaAntesMedidor(Boolean flagFugaCajaAntesMedidor) {
-        this.flagFugaCajaAntesMedidor = flagFugaCajaAntesMedidor;
-    }
+	public Boolean getFlagFugaCajaAntesMedidor() {
+		return flagFugaCajaAntesMedidor;
+	}
 
-    public Boolean getFlagFugaCajaDespuesMedidor() {
-        return flagFugaCajaDespuesMedidor;
-    }
+	public void setFlagFugaCajaAntesMedidor(Boolean flagFugaCajaAntesMedidor) {
+		this.flagFugaCajaAntesMedidor = flagFugaCajaAntesMedidor;
+	}
 
-    public void setFlagFugaCajaDespuesMedidor(Boolean flagFugaCajaDespuesMedidor) {
-        this.flagFugaCajaDespuesMedidor = flagFugaCajaDespuesMedidor;
-    }
-    
-    
+	public Boolean getFlagFugaCajaDespuesMedidor() {
+		return flagFugaCajaDespuesMedidor;
+	}
+
+	public void setFlagFugaCajaDespuesMedidor(Boolean flagFugaCajaDespuesMedidor) {
+		this.flagFugaCajaDespuesMedidor = flagFugaCajaDespuesMedidor;
+	}
+
 }

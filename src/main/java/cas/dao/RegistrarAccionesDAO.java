@@ -212,7 +212,7 @@ public class RegistrarAccionesDAO  implements RegistrarAccionesDAOLocal{
         if(accionConCargo != null && accionConCargo){
             sinCargo="";
         }
-        comportamientoComercial.setDescripcion("SE REGISTRÓ OCURRENCIA DEL LA ACCIÓN N° " + tbAccionCliente.getTbAccion().getTbTipoClasificacionAccionArea().getTbTipoAccion().getCodTipoAccion()+" - "+tbAccionCliente.getTbAccion().getTbTipoClasificacionAccionArea().getTbTipoAccion().getDescripcionAccion()+sinCargo+ " POR USUARIO " + servicioUsuario.getDniUsuario() + " - " + servicioUsuario.getUsuarioLogueado());
+        comportamientoComercial.setDescripcion("SE REGISTRÃ“ OCURRENCIA DEL LA ACCIÃ“N No " + tbAccionCliente.getTbAccion().getTbTipoClasificacionAccionArea().getTbTipoAccion().getCodTipoAccion()+" - "+tbAccionCliente.getTbAccion().getTbTipoClasificacionAccionArea().getTbTipoAccion().getDescripcionAccion()+sinCargo+ " POR USUARIO " + servicioUsuario.getDniUsuario() + " - " + servicioUsuario.getUsuarioLogueado());
         comportamientoComercial.setFechaProceso(Calendar.getInstance().getTime());
         comportamientoComercial.setIdTipoAnexo(Parametro.IdAnexo_REGISTRAR_OCURRENCIA.getVal());
         comportamientoComercial.setNumAnexo(tbAccionCliente.getIdAccion().toString());

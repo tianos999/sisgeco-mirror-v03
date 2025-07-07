@@ -13,63 +13,62 @@ import java.io.Serializable;
  */
 public class TableBeanBinding_Reporte implements Serializable {
 
-    public TableBeanBinding_Reporte(){
-        
-    }
-    public TableBeanBinding_Reporte(int codigo, String nomReporte, String descParametros) {
-        this.codigo = codigo;
-        this.nomReporte = nomReporte;
-        this.descParametros = descParametros;
-    }
+	public TableBeanBinding_Reporte() {
 
-    public TableBeanBinding_Reporte(int codigo, String nomReporte, String descParametros, String descReporte) {
-        this.codigo = codigo;
-        this.nomReporte = nomReporte;
-        this.descParametros = descParametros;
-        this.descReporte = descReporte;
-    }
-    
+	}
 
-    public int getCodigo() {
-        return codigo;
-    }
+	public TableBeanBinding_Reporte(int codigo, String nomReporte, String descParametros) {
+		this.codigo = codigo;
+		this.nomReporte = nomReporte;
+		this.descParametros = descParametros;
+	}
 
-    public void setCodigo(int codigo) {
-        this.codigo = codigo;
-    }
+	public TableBeanBinding_Reporte(int codigo, String nomReporte, String descParametros, String descReporte) {
+		this.codigo = codigo;
+		this.nomReporte = nomReporte;
+		this.descParametros = descParametros;
+		this.descReporte = descReporte;
+	}
 
-    public String getDescParametros() {
-        return descParametros;
-    }
+	public int getCodigo() {
+		return codigo;
+	}
 
-    public void setDescParametros(String descParametros) {
-        this.descParametros = descParametros;
-    }
+	public void setCodigo(int codigo) {
+		this.codigo = codigo;
+	}
 
-    public String getNomReporte() {
-        return nomReporte;
-    }
+	public String getDescParametros() {
+		return descParametros;
+	}
 
-    public void setNomReporte(String nomReporte) {
-        this.nomReporte = nomReporte;
-    }
+	public void setDescParametros(String descParametros) {
+		this.descParametros = descParametros;
+	}
 
-    public String getDescReporte() {
-        return descReporte;
-    }
+	public String getNomReporte() {
+		return nomReporte;
+	}
 
-    public void setDescReporte(String descReporte) {
-        this.descReporte = descReporte;
-    }
+	public void setNomReporte(String nomReporte) {
+		this.nomReporte = nomReporte;
+	}
 
+	public String getDescReporte() {
+		return descReporte;
+	}
 
-    @Override
-    public String toString() {
-        return codigo +" - " + nomReporte;
-    }
+	public void setDescReporte(String descReporte) {
+		this.descReporte = descReporte;
+	}
 
-    private int codigo;
-    private String  nomReporte;
-    private String  descParametros;
-    private String  descReporte;
+	@Override
+	public String toString() {
+		return codigo + " - " + nomReporte;
+	}
+
+	private int codigo;
+	private String nomReporte;
+	private String descParametros;
+	private String descReporte;
 }

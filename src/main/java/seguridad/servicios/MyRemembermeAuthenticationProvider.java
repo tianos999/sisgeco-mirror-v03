@@ -1,62 +1,69 @@
-/*
- * To change this template, choose Tools | Templates
- * and open the template in the editor.
- */
 package seguridad.servicios;
 
+import java.nio.charset.StandardCharsets;
+import java.security.MessageDigest;
+import java.security.NoSuchAlgorithmException;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.RememberMeAuthenticationProvider;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
-import org.springframework.security.authentication.encoding.Md5PasswordEncoder;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.AuthenticationException;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.core.userdetails.UserDetailsService;
 
-/**
- *
- * @author USUARIO
- */
 public class MyRemembermeAuthenticationProvider extends RememberMeAuthenticationProvider {
 
-    private AuthenticationManager authenticationManager;
-    private UserDetailsService userDetailsService;
-    private Md5PasswordEncoder md5Encoder;
+  private AuthenticationManager authenticationManager;
+  private UserDetailsService userDetailsService;
 
-    public AuthenticationManager getAuthenticationManager() {
-        return authenticationManager;
+  public MyRemembermeAuthenticationProvider(String key) {
+    super(key);
+  }
+
+  public AuthenticationManager getAuthenticationManager() {
+    return authenticationManager;
+  }
+
+  public void setAuthenticationManager(AuthenticationManager authenticationManager) {
+    this.authenticationManager = authenticationManager;
+  }
+
+  public UserDetailsService getUserDetailsService() {
+    return userDetailsService;
+  }
+
+  public void setUserDetailsService(UserDetailsService userDetailsService) {
+    this.userDetailsService = userDetailsService;
+  }
+
+  @Override
+  public Authentication authenticate(Authentication authentication) throws AuthenticationException {
+    UserDetails userDetails = (UserDetails) authentication.getPrincipal();
+    authentication = authenticationManager.authenticate(
+        new UsernamePasswordAuthenticationToken(userDetails.getUsername(),
+            userDetails.getPassword()));
+    SecurityContextHolder.getContext().setAuthentication(authentication);
+    return authentication;
+  }
+
+  private String encriptarMd5(String textoPlano) {
+    if (textoPlano == null) {
+      throw new IllegalArgumentException("El texto no puede ser nulo");
     }
 
-    public void setAuthenticationManager(AuthenticationManager authenticationManager) {
-        this.authenticationManager = authenticationManager;
-    }
+    try {
+      MessageDigest md = MessageDigest.getInstance("MD5");
+      byte[] hashBytes = md.digest(textoPlano.getBytes(StandardCharsets.UTF_8));
 
-    public UserDetailsService getUserDetailsService() {
-        return userDetailsService;
-    }
+      StringBuilder sb = new StringBuilder(32);
+      for (byte b : hashBytes) {
+        sb.append(String.format("%02x", b & 0xff));
+      }
 
-    public void setUserDetailsService(UserDetailsService userDetailsService) {
-        this.userDetailsService = userDetailsService;
+      return sb.toString();
+    } catch (NoSuchAlgorithmException e) {
+      throw new IllegalStateException("El algoritmo MD5 no está disponible en esta JVM", e);
     }
-
-    public Md5PasswordEncoder getMd5Encoder() {
-        return md5Encoder;
-    }
-
-    public void setMd5Encoder(Md5PasswordEncoder md5Encoder) {
-        this.md5Encoder = md5Encoder;
-    }
-
-    public MyRemembermeAuthenticationProvider() {
-        super();
-    }
-
-    @Override
-    public Authentication authenticate(Authentication authentication) throws AuthenticationException {
-        UserDetails userDetails = (UserDetails) authentication.getPrincipal();
-        authentication = authenticationManager.authenticate(new UsernamePasswordAuthenticationToken(userDetails.getUsername(), userDetails.getPassword()));
-        SecurityContextHolder.getContext().setAuthentication(authentication);
-        return authentication;
-    }
+  }
 }

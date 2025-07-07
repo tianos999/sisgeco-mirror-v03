@@ -37,8 +37,7 @@ public class Utiles_Varios {
             //Cargando propiedades de archivo
             Properties propiedades = new Properties();
             propiedades.load(new FileInputStream("F:/SistemasComercial/ControlMedidores/config/config.properties"));
-//            
-//            propiedades.load(Utiles_Varios.class.getResourceAsStream("./config/config.properties"));
+            
             //Asignando propiedades
             String logo = propiedades.getProperty(propiedad);
 
@@ -85,7 +84,7 @@ public class Utiles_Varios {
         DefaultTableCellRenderer tcr = new DefaultTableCellRenderer();
         tcr.setHorizontalAlignment(SwingConstants.CENTER);
 
-        //Alineación de Detalle
+        //Alineacion de Detalle
         for (int i = 0; i < c; i++) {
             jt.getColumnModel().getColumn(i).setCellRenderer(tcr);
         }

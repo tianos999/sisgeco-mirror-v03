@@ -9,83 +9,83 @@ import to.TO_SuministroHeader;
 
 /**
  *
- * @author PK 
+ * @author PK
  */
 public class DataSuministroClienteOficinaVirtual {
 
-    private TO_SuministroHeader suministroHeader;
-    private TO_Cliente cliente;
-    private String contrasena;
-    private String emailEPS;
-    private String flagVerificacionDNI;  
-    private String flagVerificacionDigitoVerificadorDNI;
-    private int maximoTamanoArchivoSubirMB;    
-    private String urlImagenDocumentoIdentidad;
+	private TO_SuministroHeader suministroHeader;
+	private TO_Cliente cliente;
+	private String contrasena;
+	private String emailEPS;
+	private String flagVerificacionDNI;
+	private String flagVerificacionDigitoVerificadorDNI;
+	private int maximoTamanoArchivoSubirMB;
+	private String urlImagenDocumentoIdentidad;
 
-    public DataSuministroClienteOficinaVirtual() {
-    }
+	public DataSuministroClienteOficinaVirtual() {
+	}
 
-    public TO_Cliente getCliente() {
-        return cliente;
-    }
+	public TO_Cliente getCliente() {
+		return cliente;
+	}
 
-    public void setCliente(TO_Cliente cliente) {
-        this.cliente = cliente;
-    }
-    
-    public TO_SuministroHeader getSuministroHeader() {
-        return suministroHeader;
-    }
+	public void setCliente(TO_Cliente cliente) {
+		this.cliente = cliente;
+	}
 
-    public void setSuministroHeader(TO_SuministroHeader suministroHeader) {    
-        this.suministroHeader = suministroHeader;
-    }
+	public TO_SuministroHeader getSuministroHeader() {
+		return suministroHeader;
+	}
 
-    public String getContrasena() {
-        return contrasena;
-    }
+	public void setSuministroHeader(TO_SuministroHeader suministroHeader) {
+		this.suministroHeader = suministroHeader;
+	}
 
-    public void setContrasena(String contrasena) {
-        this.contrasena = contrasena;
-    }
-    
-    public String getEmailEPS() {
-        return emailEPS;
-    }
+	public String getContrasena() {
+		return contrasena;
+	}
 
-    public void setEmailEPS(String emailEPS) {
-        this.emailEPS = emailEPS;
-    }
+	public void setContrasena(String contrasena) {
+		this.contrasena = contrasena;
+	}
 
-    public String getFlagVerificacionDNI() {
-        return flagVerificacionDNI;
-    }
+	public String getEmailEPS() {
+		return emailEPS;
+	}
 
-    public void setFlagVerificacionDNI(String flagVerificacionDNI) {
-        this.flagVerificacionDNI = flagVerificacionDNI;
-    }
+	public void setEmailEPS(String emailEPS) {
+		this.emailEPS = emailEPS;
+	}
 
-    public String getFlagVerificacionDigitoVerificadorDNI() {
-        return flagVerificacionDigitoVerificadorDNI;
-    }
+	public String getFlagVerificacionDNI() {
+		return flagVerificacionDNI;
+	}
 
-    public void setFlagVerificacionDigitoVerificadorDNI(String flagVerificacionDigitoVerificadorDNI) {
-        this.flagVerificacionDigitoVerificadorDNI = flagVerificacionDigitoVerificadorDNI;
-    }   
+	public void setFlagVerificacionDNI(String flagVerificacionDNI) {
+		this.flagVerificacionDNI = flagVerificacionDNI;
+	}
 
-    public int getMaximoTamanoArchivoSubirMB() {
-        return maximoTamanoArchivoSubirMB;
-    }
+	public String getFlagVerificacionDigitoVerificadorDNI() {
+		return flagVerificacionDigitoVerificadorDNI;
+	}
 
-    public void setMaximoTamanoArchivoSubirMB(int maximoTamanoArchivoSubirMB) {
-        this.maximoTamanoArchivoSubirMB = maximoTamanoArchivoSubirMB;
-    } 
+	public void setFlagVerificacionDigitoVerificadorDNI(String flagVerificacionDigitoVerificadorDNI) {
+		this.flagVerificacionDigitoVerificadorDNI = flagVerificacionDigitoVerificadorDNI;
+	}
 
-    public String getUrlImagenDocumentoIdentidad() {
-        return urlImagenDocumentoIdentidad;
-    }
+	public int getMaximoTamanoArchivoSubirMB() {
+		return maximoTamanoArchivoSubirMB;
+	}
 
-    public void setUrlImagenDocumentoIdentidad(String urlImagenDocumentoIdentidad) {
-        this.urlImagenDocumentoIdentidad = urlImagenDocumentoIdentidad;
-    }
+	public void setMaximoTamanoArchivoSubirMB(int maximoTamanoArchivoSubirMB) {
+		this.maximoTamanoArchivoSubirMB = maximoTamanoArchivoSubirMB;
+	}
+
+	public String getUrlImagenDocumentoIdentidad() {
+		return urlImagenDocumentoIdentidad;
+	}
+
+	public void setUrlImagenDocumentoIdentidad(String urlImagenDocumentoIdentidad) {
+		this.urlImagenDocumentoIdentidad = urlImagenDocumentoIdentidad;
+	}
 }

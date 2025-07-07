@@ -35,6 +35,7 @@ import org.hibernate.Query;
 import org.hibernate.Session;
 import org.hibernate.Transaction;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
 import pojo.TableBeanBinding_ImpedimentosPermanentesSuministro;
 import seguridad.servicios.ServicioUsuario;
 import sisgeco.seguridad.entity.TbSistema;
@@ -46,6 +47,7 @@ import to.TO_TipoClasificacionAccionArea;
  *
  * @author JACOSTA
  */
+@Service
 public class RegistrarAccionesBusiness implements RegistrarAccionesBusinessLocal {
 
     @Autowired
@@ -136,7 +138,7 @@ public class RegistrarAccionesBusiness implements RegistrarAccionesBusinessLocal
                         bandera = true;
                     }
                 } else {
-                    throw new ExceptionRegistrarAccion("SUMINISTRO YA CUENTA CON TIPO DE ACCI”N: \"" + objetoRegistrarAccion.getTbTipoClasificacionAccionArea().getTbTipoAccion().getDescripcionAccion() + "\" REGISTRADA.");
+                    throw new ExceptionRegistrarAccion("SUMINISTRO YA CUENTA CON TIPO DE ACCI√ìN: \"" + objetoRegistrarAccion.getTbTipoClasificacionAccionArea().getTbTipoAccion().getDescripcionAccion() + "\" REGISTRADA.");
                 }
             }
         } catch (Exception e) {
@@ -347,7 +349,7 @@ public class RegistrarAccionesBusiness implements RegistrarAccionesBusinessLocal
                         tbAccion.setIdDistrito(tbSuministro.getIdDistrito());
                         tbAccion.setIdCiclo(tbSuministro.getTbCiclo().getTbCicloPK().getIdCiclo());
                         tbAccion.setIdUsuario(dniUsuarioRegistro);
-                        tbAccion.setObservacion("REAPERTURA GENERADA A USUARIO QUE NO TIENE RECIBOS PENDIENTES Y TIENE LA CONEXI”N DE AGUA CORTADA");
+                        tbAccion.setObservacion("REAPERTURA GENERADA A USUARIO QUE NO TIENE RECIBOS PENDIENTES Y TIENE LA CONEXI√ìN DE AGUA CORTADA");
                         tbAccion.setIdPeriodoAnio(periodoAnioActual);
                         tbAccion.setIdPeriodoMes(periodoMesActual);
                         tbAccion.setFlagPorOcurrencia(Boolean.FALSE);
@@ -370,7 +372,7 @@ public class RegistrarAccionesBusiness implements RegistrarAccionesBusinessLocal
                         s.flush();
                         registrarCargoSuministro(s, periodoAnioActual, periodoMesActual, tbServicio, tbSuministro);
                     } else {
-                        throw new ExceptionRegistrarAccion("SUMINISTRO YA CUENTA CON TIPO DE ACCI”N: \"" + tbTipoClasificacionAccionArea.getTbTipoAccion().getDescripcionAccion() + "\" REGISTRADA.");
+                        throw new ExceptionRegistrarAccion("SUMINISTRO YA CUENTA CON TIPO DE ACCI√ìN: \"" + tbTipoClasificacionAccionArea.getTbTipoAccion().getDescripcionAccion() + "\" REGISTRADA.");
                     }
                 }
                 tx.commit();
@@ -408,10 +410,10 @@ public class RegistrarAccionesBusiness implements RegistrarAccionesBusinessLocal
                             .setLong("numInscripcion", numSuministro)
                             .uniqueResult();
                     if (tbConexionAgua == null) {
-                        throw new ExceptionRegistrarAccion("SUMINISTRO NO TIENE CONEXI”N DE AGUA");
+                        throw new ExceptionRegistrarAccion("SUMINISTRO NO TIENE CONEXI√ìN DE AGUA");
                     }
                     situacionConexion = tbConexionAgua.getIdSituacionConaguaT();
-                    mensajeSituacionConexion = "EL SUMINISTRO NO PUEDE SER CONSIDERADO PARA CORTE PORQUE LA SITUACI”N DE LA CONEXI”N DE AGUA ES ";
+                    mensajeSituacionConexion = "EL SUMINISTRO NO PUEDE SER CONSIDERADO PARA CORTE PORQUE LA SITUACI√ìN DE LA CONEXI√ìN DE AGUA ES ";
                     esAccionCorte = Boolean.TRUE;
                     break;
                 case IdTipoAccion_CierreSimpleAguaPorExcesoVMA:
@@ -424,10 +426,10 @@ public class RegistrarAccionesBusiness implements RegistrarAccionesBusinessLocal
                             .setLong("numInscripcion", numSuministro)
                             .uniqueResult();
                     if (tbConexionAgua == null) {
-                        throw new ExceptionRegistrarAccion("SUMINISTRO NO TIENE CONEXI”N DE AGUA");
+                        throw new ExceptionRegistrarAccion("SUMINISTRO NO TIENE CONEXI√ìN DE AGUA");
                     }
                     situacionConexion = tbConexionAgua.getIdSituacionConaguaT();
-                    mensajeSituacionConexion = "EL SUMINISTRO NO PUEDE SER CONSIDERADO PARA CORTE PORQUE LA SITUACI”N DE LA CONEXI”N DE AGUA ES ";
+                    mensajeSituacionConexion = "EL SUMINISTRO NO PUEDE SER CONSIDERADO PARA CORTE PORQUE LA SITUACI√ìN DE LA CONEXI√ìN DE AGUA ES ";
                     esAccionCorte = Boolean.TRUE;
                     esAccionPorVMA = Boolean.TRUE;
                     break;
@@ -436,20 +438,20 @@ public class RegistrarAccionesBusiness implements RegistrarAccionesBusinessLocal
                             .setLong("numInscripcion", numSuministro)
                             .uniqueResult();
                     if (tbConexionAgua == null) {
-                        throw new ExceptionRegistrarAccion("SUMINISTRO NO TIENE CONEXI”N DE AGUA");
+                        throw new ExceptionRegistrarAccion("SUMINISTRO NO TIENE CONEXI√ìN DE AGUA");
                     }
                     situacionConexion = tbConexionAgua.getIdSituacionConaguaT();
-                    mensajeSituacionConexion = "EL SUMINISTRO NO PUEDE SER CONSIDERADO PARA CORTE PORQUE LA SITUACI”N DE LA CONEXI”N DE AGUA ES ";
+                    mensajeSituacionConexion = "EL SUMINISTRO NO PUEDE SER CONSIDERADO PARA CORTE PORQUE LA SITUACI√ìN DE LA CONEXI√ìN DE AGUA ES ";
                     break;
                 case IdTipoAccion_CierreDesague:
                     tbConexionDesague = (TbConexionDesague) s.getNamedQuery("TbConexionDesague.findByNumInscripcion")
                             .setLong("numInscripcion", numSuministro)
                             .uniqueResult();
                     if (tbConexionDesague == null) {
-                        throw new ExceptionRegistrarAccion("SUMINISTRO NO TIENE CONEXI”N DE DESAG‹E");
+                        throw new ExceptionRegistrarAccion("SUMINISTRO NO TIENE CONEXI√ìN DE DESAG√öE");
                     }
                     situacionConexion = tbConexionDesague.getIdSituacionCodesaT();
-                    mensajeSituacionConexion = "EL SUMINISTRO NO PUEDE SER CONSIDERADO PARA CORTE PORQUE LA SITUACI”N DE LA CONEXI”N DE DESAG‹E ES ";
+                    mensajeSituacionConexion = "EL SUMINISTRO NO PUEDE SER CONSIDERADO PARA CORTE PORQUE LA SITUACI√ìN DE LA CONEXI√ìN DE DESAG√öE ES ";
                     esAccionCorte = Boolean.TRUE;
                     break;
                 case IdTipoAccion_SeEncontroServicioDesagueCortado:
@@ -457,10 +459,10 @@ public class RegistrarAccionesBusiness implements RegistrarAccionesBusinessLocal
                             .setLong("numInscripcion", numSuministro)
                             .uniqueResult();
                     if (tbConexionDesague == null) {
-                        throw new ExceptionRegistrarAccion("SUMINISTRO NO TIENE CONEXI”N DE DESAG‹E");
+                        throw new ExceptionRegistrarAccion("SUMINISTRO NO TIENE CONEXI√ìN DE DESAG√öE");
                     }
                     situacionConexion = tbConexionDesague.getIdSituacionCodesaT();
-                    mensajeSituacionConexion = "EL SUMINISTRO NO PUEDE SER CONSIDERADO PARA CORTE PORQUE LA SITUACI”N DE LA CONEXI”N DE DESAG‹E ES ";
+                    mensajeSituacionConexion = "EL SUMINISTRO NO PUEDE SER CONSIDERADO PARA CORTE PORQUE LA SITUACI√ìN DE LA CONEXI√ìN DE DESAG√öE ES ";
                     break;
                 case IdTipoAccion_CierreServicioAlcantarilladoExcesoVMA:
                 case IdTipoAccion_CierreServicioAlcantarilladoOposicionMuestreoInopinadoVMA:
@@ -469,10 +471,10 @@ public class RegistrarAccionesBusiness implements RegistrarAccionesBusinessLocal
                             .setLong("numInscripcion", numSuministro)
                             .uniqueResult();
                     if (tbConexionDesague == null) {
-                        throw new ExceptionRegistrarAccion("SUMINISTRO NO TIENE CONEXI”N DE DESAG‹E");
+                        throw new ExceptionRegistrarAccion("SUMINISTRO NO TIENE CONEXI√ìN DE DESAG√öE");
                     }
                     situacionConexion = tbConexionDesague.getIdSituacionCodesaT();
-                    mensajeSituacionConexion = "EL SUMINISTRO NO PUEDE SER CONSIDERADO PARA CORTE PORQUE LA SITUACI”N DE LA CONEXI”N DE DESAG‹E ES ";
+                    mensajeSituacionConexion = "EL SUMINISTRO NO PUEDE SER CONSIDERADO PARA CORTE PORQUE LA SITUACI√ìN DE LA CONEXI√ìN DE DESAG√öE ES ";
                     esAccionCorte = Boolean.TRUE;
                     esAccionPorVMA = Boolean.TRUE;
                     break;
@@ -482,7 +484,7 @@ public class RegistrarAccionesBusiness implements RegistrarAccionesBusinessLocal
                             .setLong("numInscripcion", numSuministro)
                             .uniqueResult();
                     if (tbConexionAgua == null) {
-                        throw new ExceptionRegistrarAccion("SUMINISTRO NO TIENE CONEXI”N DE AGUA");
+                        throw new ExceptionRegistrarAccion("SUMINISTRO NO TIENE CONEXI√ìN DE AGUA");
                     }
                     break;
                 case IdTipoAccion_LevantamientoConexionDesague:
@@ -491,7 +493,7 @@ public class RegistrarAccionesBusiness implements RegistrarAccionesBusinessLocal
                             .setLong("numInscripcion", numSuministro)
                             .uniqueResult();
                     if (tbConexionDesague == null) {
-                        throw new ExceptionRegistrarAccion("SUMINISTRO NO TIENE CONEXI”N DE DESAG‹E");
+                        throw new ExceptionRegistrarAccion("SUMINISTRO NO TIENE CONEXI√ìN DE DESAG√öE");
                     }
                     break;
                 case IdTipoAccion_LevantamientoConexionAguaDesague:
@@ -499,13 +501,13 @@ public class RegistrarAccionesBusiness implements RegistrarAccionesBusinessLocal
                             .setLong("numInscripcion", numSuministro)
                             .uniqueResult();
                     if (tbConexionAgua == null) {
-                        throw new ExceptionRegistrarAccion("SUMINISTRO NO TIENE CONEXI”N DE AGUA");
+                        throw new ExceptionRegistrarAccion("SUMINISTRO NO TIENE CONEXI√ìN DE AGUA");
                     }
                     tbConexionDesague = (TbConexionDesague) s.getNamedQuery("TbConexionDesague.findByNumInscripcion")
                             .setLong("numInscripcion", numSuministro)
                             .uniqueResult();
                     if (tbConexionDesague == null) {
-                        throw new ExceptionRegistrarAccion("SUMINISTRO NO TIENE CONEXI”N DE DESAG‹E");
+                        throw new ExceptionRegistrarAccion("SUMINISTRO NO TIENE CONEXI√ìN DE DESAG√öE");
                     }
                     break;
                 case IdTipoAccion_ReaperturaSimpleActivos:
@@ -517,7 +519,7 @@ public class RegistrarAccionesBusiness implements RegistrarAccionesBusinessLocal
                             .setLong("numInscripcion", numSuministro)
                             .uniqueResult();
                     if (tbConexionAgua == null) {
-                        throw new ExceptionRegistrarAccion("SUMINISTRO NO TIENE CONEXI”N DE AGUA");
+                        throw new ExceptionRegistrarAccion("SUMINISTRO NO TIENE CONEXI√ìN DE AGUA");
                     }
                     break;
                 case IdTipoAccion_ReaperturaSimpleAguaPorAdecuacionVMA:
@@ -530,7 +532,7 @@ public class RegistrarAccionesBusiness implements RegistrarAccionesBusinessLocal
                             .setLong("numInscripcion", numSuministro)
                             .uniqueResult();
                     if (tbConexionAgua == null) {
-                        throw new ExceptionRegistrarAccion("SUMINISTRO NO TIENE CONEXI”N DE AGUA");
+                        throw new ExceptionRegistrarAccion("SUMINISTRO NO TIENE CONEXI√ìN DE AGUA");
                     }
                     esAccionPorVMA = Boolean.TRUE;
                     break;
@@ -540,7 +542,7 @@ public class RegistrarAccionesBusiness implements RegistrarAccionesBusinessLocal
                             .setLong("numInscripcion", numSuministro)
                             .uniqueResult();
                     if (tbConexionDesague == null) {
-                        throw new ExceptionRegistrarAccion("SUMINISTRO NO TIENE CONEXI”N DE DESAG‹E");
+                        throw new ExceptionRegistrarAccion("SUMINISTRO NO TIENE CONEXI√ìN DE DESAG√öE");
                     }
                     break;
                 case IdTipoAccion_ReaperturaServicioAlcantarilladoAdecuacionVMA:
@@ -550,12 +552,12 @@ public class RegistrarAccionesBusiness implements RegistrarAccionesBusinessLocal
                             .setLong("numInscripcion", numSuministro)
                             .uniqueResult();
                     if (tbConexionDesague == null) {
-                        throw new ExceptionRegistrarAccion("SUMINISTRO NO TIENE CONEXI”N DE DESAG‹E");
+                        throw new ExceptionRegistrarAccion("SUMINISTRO NO TIENE CONEXI√ìN DE DESAG√öE");
                     }
                     esAccionPorVMA = Boolean.TRUE;
                     break;
                 case IdTipoAccion_CorteTemporalServicioDeAguaAPeticion:
-                    throw new ExceptionRegistrarAccion("LA ACCI”N \"" + parametro.getVal() + "-" + parametro.getDescripcion() + "\" NO SE GENERA EN LA OPCI”N \"REGISTRAR OCURRENCIA\". DEBE HACERLO MEDIANTE SOLICITUD DE SERVICIOS");
+                    throw new ExceptionRegistrarAccion("LA ACCI√ìN \"" + parametro.getVal() + "-" + parametro.getDescripcion() + "\" NO SE GENERA EN LA OPCI√ìN \"REGISTRAR OCURRENCIA\". DEBE HACERLO MEDIANTE SOLICITUD DE SERVICIOS");
             }
             if (esAccionCorte) {
                 Parametro param = Parametro.getSituacionConexion(situacionConexion);
@@ -569,7 +571,7 @@ public class RegistrarAccionesBusiness implements RegistrarAccionesBusinessLocal
                         throw new ExceptionRegistrarAccion(mensajeSituacionConexion + param.getDescripcion());
                 }
                 if (situacionActiva) {
-                    if (accionConCargo != null && accionConCargo && !esAccionPorVMA) {//S”LO CORTES CON CARGO SE LES HACE ESTAS VALIDACIONES
+                    if (accionConCargo != null && accionConCargo && !esAccionPorVMA) {//SOLO CORTES CON CARGO SE LES HACE ESTAS VALIDACIONES
                         Long numMesesAtrasado = Long.parseLong(s.createSQLQuery("select * from f_meses_deuda_suministro_para_corte(?);").setLong(0, numSuministro).uniqueResult().toString());
                         if (numMesesAtrasado == 0) {
                             throw new ExceptionRegistrarAccion("EL SUMINISTRO NO PUEDE SER CONSIDERADO PARA CORTE PORQUE NO TIENE RECIBOS DEUDORES");
@@ -577,7 +579,7 @@ public class RegistrarAccionesBusiness implements RegistrarAccionesBusinessLocal
                         if (numMesesAtrasado == 1) {
                             Boolean suministroTieneConvenioActivo = Boolean.parseBoolean(s.createSQLQuery("select * from f_suministro_tiene_convenio_activo_ignorar_encargatura(?);").setLong(0, numSuministro).uniqueResult().toString());
                             if (!suministroTieneConvenioActivo) {
-                                throw new ExceptionRegistrarAccion("EL SUMINISTRO NO PUEDE SER CONSIDERADO PARA CORTE PORQUE S”LO TIENE UN RECIBO DEUDOR");
+                                throw new ExceptionRegistrarAccion("EL SUMINISTRO NO PUEDE SER CONSIDERADO PARA CORTE PORQUE S√ìLO TIENE UN RECIBO DEUDOR");
                             }
                         }
                     }
@@ -605,7 +607,7 @@ public class RegistrarAccionesBusiness implements RegistrarAccionesBusinessLocal
                 }
                 switch (parametroTipoAccion) {
                     case IdTipoAccion_InstalacionMedidorParaAfericion:
-                        //⁄LTIMO MOVIMIENTO DEL MEDIDOR(EL MEDIDOR NO DEBE ESTAR ASIGNADO A OTRO SUMINISTRO).
+                        //OLTIMO MOVIMIENTO DEL MEDIDOR(EL MEDIDOR NO DEBE ESTAR ASIGNADO A OTRO SUMINISTRO).
                         query = s.createQuery("FROM TbDetalleClienteMedidorHistorico where idMedidor=? order by numDetalle desc")
                                 .setString(0, codMedidor)
                                 .setMaxResults(1);
@@ -617,16 +619,16 @@ public class RegistrarAccionesBusiness implements RegistrarAccionesBusinessLocal
                             switch (parametroTipoMovimientoMedidor) {
                                 case IdTipoMovimientoT_RETIRO_TEMPORAL:
                                     if (suministroEncontradoEnTbDetalleClienteMedidorHistorico != numSuministro) {
-                                        throw new ExceptionRegistrarAccion("EL ⁄LTIMO MOVIMIENTO DEL MEDIDOR ES DE RETIRO TEMPORAL Y EL SUMINISTRO ES DIFERENTE AL SUMINISTRO QUE SE LE VA A INSTALAR EL MEDIDOR.");
+                                        throw new ExceptionRegistrarAccion("EL √öLTIMO MOVIMIENTO DEL MEDIDOR ES DE RETIRO TEMPORAL Y EL SUMINISTRO ES DIFERENTE AL SUMINISTRO QUE SE LE VA A INSTALAR EL MEDIDOR.");
                                     }
                                     break;
                                 case IdTipoMovimientoT_RETIRO_DEFINITIVO:
                                     break;
                                 default:
-                                    throw new ExceptionRegistrarAccion("EL ⁄LTIMO MOVIMIENTO DEL MEDIDOR ES DE " + parametroTipoMovimientoMedidor.getDescripcion());
+                                    throw new ExceptionRegistrarAccion("EL √öLTIMO MOVIMIENTO DEL MEDIDOR ES DE " + parametroTipoMovimientoMedidor.getDescripcion());
                             }
                         }
-                        //⁄LTIMO MOVIMIENTO DEL SUMINISTRO(EL SUMINISTRO NO DEBE ESTAR MEDIDOR ASIGNADO).
+                        //ULTIMO MOVIMIENTO DEL SUMINISTRO(EL SUMINISTRO NO DEBE ESTAR MEDIDOR ASIGNADO).
                         query = s.createQuery("FROM TbDetalleClienteMedidorHistorico where numInscripcion=? order by numDetalle desc")
                                 .setLong(0, numSuministro)
                                 .setMaxResults(1);
@@ -644,18 +646,18 @@ public class RegistrarAccionesBusiness implements RegistrarAccionesBusinessLocal
                                 case IdTipoMovimientoT_RETIRO_DEFINITIVO:
                                     break;
                                 default:
-                                    throw new ExceptionRegistrarAccion("EL ⁄LTIMO MOVIMIENTO DEL SUMINISTRO ES DE " + parametroTipoMovimientoMedidor.getDescripcion());
+                                    throw new ExceptionRegistrarAccion("EL √öLTIMO MOVIMIENTO DEL SUMINISTRO ES DE " + parametroTipoMovimientoMedidor.getDescripcion());
                             }
                         }
                         break;
                     case IdTipoAccion_RetiroMedidorParaAfericion:
-                        //⁄LTIMO MOVIMIENTO DEL MEDIDOR(EL MEDIDOR DEBE ESTAR ASIGNADO AL SUMINISTRO QUE SE LE VA A RETIRAR).
+                        //ULTIMO MOVIMIENTO DEL MEDIDOR(EL MEDIDOR DEBE ESTAR ASIGNADO AL SUMINISTRO QUE SE LE VA A RETIRAR).
                         query = s.createQuery("FROM TbDetalleClienteMedidorHistorico where idMedidor=? order by numDetalle desc")
                                 .setString(0, codMedidor)
                                 .setMaxResults(1);
                         tbDetalleClienteMedidorHistorico = (TbDetalleClienteMedidorHistorico) query.uniqueResult();
                         if (tbDetalleClienteMedidorHistorico == null) {
-                            throw new ExceptionRegistrarAccion("MEDIDOR NO EST¡ ASIGNADO A NING⁄N SUMINISTRO.");
+                            throw new ExceptionRegistrarAccion("MEDIDOR NO EST√Å ASIGNADO A NING√öN SUMINISTRO.");
                         } else {
                             ultimoIdTipoMovimientEncontradoEnTbDetalleClienteMedidorHistorico = tbDetalleClienteMedidorHistorico.getIdTipoMovT();
                             suministroEncontradoEnTbDetalleClienteMedidorHistorico = tbDetalleClienteMedidorHistorico.getNumInscripcion();
@@ -665,23 +667,23 @@ public class RegistrarAccionesBusiness implements RegistrarAccionesBusinessLocal
                                 case IdTipoMovimientoT_REINSTALACION:
                                 case IdTipoMovimientoT_RETIRO_TEMPORAL:
                                     if (suministroEncontradoEnTbDetalleClienteMedidorHistorico != numSuministro) {
-                                        throw new ExceptionRegistrarAccion("EL SUMINISTRO QUE EST¡ ASIGNADO AL MEDIDOR ES DIFERENTE AL SUMINISTRO QUE SE LE VA A RETIRAR EL MEDIDOR.");
+                                        throw new ExceptionRegistrarAccion("EL SUMINISTRO QUE EST√Å ASIGNADO AL MEDIDOR ES DIFERENTE AL SUMINISTRO QUE SE LE VA A RETIRAR EL MEDIDOR.");
                                     }
                                     break;
                                 case IdTipoMovimientoT_RETIRO_DEFINITIVO:
                                     if (suministroEncontradoEnTbDetalleClienteMedidorHistorico == numSuministro) {
-                                        throw new ExceptionRegistrarAccion("EL ⁄LTIMO MOVIMIENTO DEL MEDIDOR ES DE RETIRO DEFINITIVO CON EL MISMO SUMINISTRO QUE SE LE QUIERE RETIRAR EL MEDIDOR.");
+                                        throw new ExceptionRegistrarAccion("EL √öLTIMO MOVIMIENTO DEL MEDIDOR ES DE RETIRO DEFINITIVO CON EL MISMO SUMINISTRO QUE SE LE QUIERE RETIRAR EL MEDIDOR.");
                                     }
                                     break;
                             }
                         }
-                        //⁄LTIMO MOVIMIENTO DEL SUMINISTRO(EL SUMINISTRO DEBE TENER EL MEDIDOR A RETIRAR).
+                        //ULTIMO MOVIMIENTO DEL SUMINISTRO(EL SUMINISTRO DEBE TENER EL MEDIDOR A RETIRAR).
                         query = s.createQuery("FROM TbDetalleClienteMedidorHistorico where numInscripcion=? order by numDetalle desc")
                                 .setLong(0, numSuministro)
                                 .setMaxResults(1);
                         tbDetalleClienteMedidorHistorico = (TbDetalleClienteMedidorHistorico) query.uniqueResult();
                         if (tbDetalleClienteMedidorHistorico == null) {
-                            throw new ExceptionRegistrarAccion("SUMINISTRO NO TIENE ASIGNADO NING⁄N MEDIDOR");
+                            throw new ExceptionRegistrarAccion("SUMINISTRO NO TIENE ASIGNADO NING√öN MEDIDOR");
                         } else {
                             ultimoIdTipoMovimientEncontradoEnTbDetalleClienteMedidorHistorico = tbDetalleClienteMedidorHistorico.getIdTipoMovT();
                             medidorEncontradoEnTbDetalleClienteMedidorHistorico = tbDetalleClienteMedidorHistorico.getIdMedidor();
@@ -691,12 +693,12 @@ public class RegistrarAccionesBusiness implements RegistrarAccionesBusinessLocal
                                 case IdTipoMovimientoT_REINSTALACION:
                                 case IdTipoMovimientoT_RETIRO_TEMPORAL:
                                     if (medidorEncontradoEnTbDetalleClienteMedidorHistorico.compareTo(codMedidor) != 0) {
-                                        throw new ExceptionRegistrarAccion("EL MEDIDOR QUE EST¡ ASIGNADO AL SUMINISTRO ES DIFERENTE AL MEDIDOR QUE SE LE VA A RETIRAR.");
+                                        throw new ExceptionRegistrarAccion("EL MEDIDOR QUE EST√Å ASIGNADO AL SUMINISTRO ES DIFERENTE AL MEDIDOR QUE SE LE VA A RETIRAR.");
                                     }
                                     break;
                                 case IdTipoMovimientoT_RETIRO_DEFINITIVO:
                                     if (medidorEncontradoEnTbDetalleClienteMedidorHistorico.compareTo(codMedidor) == 0) {
-                                        throw new ExceptionRegistrarAccion("EL ⁄LTIMO MOVIMIENTO DEL SUMINISTRO ES DE RETIRO DEFINITIVO CON EL MISMO MEDIDOR QUE SE LE QUIERE RETIRAR.");
+                                        throw new ExceptionRegistrarAccion("EL √öLTIMO MOVIMIENTO DEL SUMINISTRO ES DE RETIRO DEFINITIVO CON EL MISMO MEDIDOR QUE SE LE QUIERE RETIRAR.");
                                     }
                                     break;
                             }
@@ -792,7 +794,7 @@ public class RegistrarAccionesBusiness implements RegistrarAccionesBusinessLocal
                             bandera = true;
                         }
                     } else {
-                        throw new ExceptionRegistrarAccion("SUMINISTRO YA CUENTA CON TIPO DE ACCI”N: \"" + objetoRegistrarAccion.getTbTipoClasificacionAccionArea().getTbTipoAccion().getDescripcionAccion() + "\" REGISTRADA.");
+                        throw new ExceptionRegistrarAccion("SUMINISTRO YA CUENTA CON TIPO DE ACCI√ìN: \"" + objetoRegistrarAccion.getTbTipoClasificacionAccionArea().getTbTipoAccion().getDescripcionAccion() + "\" REGISTRADA.");
                     }
                 }
             }
@@ -834,7 +836,7 @@ public class RegistrarAccionesBusiness implements RegistrarAccionesBusinessLocal
         if (accionConCargo != null && accionConCargo) {
             sinCargo = "";
         }
-        comportamientoComercial.setDescripcion("SE REGISTR” OCURRENCIA DEL LA ACCI”N N∞ " + tbAccionCliente.getTbAccion().getTbTipoClasificacionAccionArea().getTbTipoAccion().getCodTipoAccion() + " - " + tbAccionCliente.getTbAccion().getTbTipoClasificacionAccionArea().getTbTipoAccion().getDescripcionAccion() + sinCargo + " POR USUARIO " + servicioUsuario.getDniUsuario() + " - " + servicioUsuario.getUsuarioLogueado());
+        comportamientoComercial.setDescripcion("SE REGISTR√ì OCURRENCIA DEL LA ACCI√ìN No " + tbAccionCliente.getTbAccion().getTbTipoClasificacionAccionArea().getTbTipoAccion().getCodTipoAccion() + " - " + tbAccionCliente.getTbAccion().getTbTipoClasificacionAccionArea().getTbTipoAccion().getDescripcionAccion() + sinCargo + " POR USUARIO " + servicioUsuario.getDniUsuario() + " - " + servicioUsuario.getUsuarioLogueado());
         comportamientoComercial.setFechaProceso(Calendar.getInstance().getTime());
         comportamientoComercial.setIdTipoAnexo(Parametro.IdAnexo_REGISTRAR_OCURRENCIA.getVal());
         comportamientoComercial.setNumAnexo(tbAccionCliente.getIdAccion().toString());

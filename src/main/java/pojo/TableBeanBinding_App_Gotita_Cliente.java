@@ -5,216 +5,215 @@
 package pojo;
 
 import java.io.Serializable;
-import javax.persistence.Entity;
-import javax.persistence.EntityResult;
-import javax.persistence.Id;
-import javax.persistence.NamedNativeQuery;
-import javax.persistence.SqlResultSetMapping;
+
+import jakarta.persistence.Entity;
+import jakarta.persistence.EntityResult;
+import jakarta.persistence.Id;
+import jakarta.persistence.NamedNativeQuery;
+import jakarta.persistence.SqlResultSetMapping;
 
 /**
  *
  * @author pablojesus
  */
 @Entity
-@NamedNativeQuery(name = "TableBeanBinding_App_Gotita_Cliente.sp_app_gotita_cliente",
-query = "select * from sp_app_gotita_cliente(?);",
-resultSetMapping = "mapping_TableBeanBinding_App_Gotita_Cliente")
-@SqlResultSetMapping(name = "mapping_TableBeanBinding_App_Gotita_Cliente", entities = {@EntityResult(entityClass = TableBeanBinding_App_Gotita_Cliente.class)})
+@NamedNativeQuery(name = "TableBeanBinding_App_Gotita_Cliente.sp_app_gotita_cliente", query = "select * from sp_app_gotita_cliente(?);", resultSetMapping = "mapping_TableBeanBinding_App_Gotita_Cliente")
+@SqlResultSetMapping(name = "mapping_TableBeanBinding_App_Gotita_Cliente", entities = {
+		@EntityResult(entityClass = TableBeanBinding_App_Gotita_Cliente.class) })
 public class TableBeanBinding_App_Gotita_Cliente implements Serializable {
-   
-    private String codsuc;
-    private String codsector;
-    @Id
-    private Long nroinscripcion;
-    private String razon_social;
-    private String categoria;
-    private String direccion;
-    private String uu;
-    private String estadoconexion;
-    private String medidor;
-    private String fechareg;
-    private String lecturaultima;
-    private String lecturapromedio;
-    private String tipfac;
-    private String tiposer;
-    private String tipopredio;
-    private String ult_fc;
-    private String total;
-    private String consumo;
-    private String fechaemision;
-    private String fechavencnormal;
-    private String fechacorte;
 
-    public TableBeanBinding_App_Gotita_Cliente() {
-    }
+	private String codsuc;
+	private String codsector;
+	@Id
+	private Long nroinscripcion;
+	private String razon_social;
+	private String categoria;
+	private String direccion;
+	private String uu;
+	private String estadoconexion;
+	private String medidor;
+	private String fechareg;
+	private String lecturaultima;
+	private String lecturapromedio;
+	private String tipfac;
+	private String tiposer;
+	private String tipopredio;
+	private String ult_fc;
+	private String total;
+	private String consumo;
+	private String fechaemision;
+	private String fechavencnormal;
+	private String fechacorte;
 
-    public String getCodsuc() {
-        return codsuc;
-    }
+	public TableBeanBinding_App_Gotita_Cliente() {
+	}
 
-    public void setCodsuc(String codsuc) {
-        this.codsuc = codsuc;
-    }
+	public String getCodsuc() {
+		return codsuc;
+	}
 
-    public String getCodsector() {
-        return codsector;
-    }
+	public void setCodsuc(String codsuc) {
+		this.codsuc = codsuc;
+	}
 
-    public void setCodsector(String codsector) {
-        this.codsector = codsector;
-    }
+	public String getCodsector() {
+		return codsector;
+	}
 
-    public Long getNroinscripcion() {
-        return nroinscripcion;
-    }
+	public void setCodsector(String codsector) {
+		this.codsector = codsector;
+	}
 
-    public void setNroinscripcion(Long nroinscripcion) {
-        this.nroinscripcion = nroinscripcion;
-    }
+	public Long getNroinscripcion() {
+		return nroinscripcion;
+	}
 
-    public String getRazon_social() {
-        return razon_social;
-    }
+	public void setNroinscripcion(Long nroinscripcion) {
+		this.nroinscripcion = nroinscripcion;
+	}
 
-    public void setRazon_social(String razon_social) {
-        this.razon_social = razon_social;
-    }
+	public String getRazon_social() {
+		return razon_social;
+	}
 
-    public String getCategoria() {
-        return categoria;
-    }
+	public void setRazon_social(String razon_social) {
+		this.razon_social = razon_social;
+	}
 
-    public void setCategoria(String categoria) {
-        this.categoria = categoria;
-    }
+	public String getCategoria() {
+		return categoria;
+	}
 
-    public String getDireccion() {
-        return direccion;
-    }
+	public void setCategoria(String categoria) {
+		this.categoria = categoria;
+	}
 
-    public void setDireccion(String direccion) {
-        this.direccion = direccion;
-    }
+	public String getDireccion() {
+		return direccion;
+	}
 
-    public String getUu() {
-        return uu;
-    }
+	public void setDireccion(String direccion) {
+		this.direccion = direccion;
+	}
 
-    public void setUu(String uu) {
-        this.uu = uu;
-    }
+	public String getUu() {
+		return uu;
+	}
 
-    public String getEstadoconexion() {
-        return estadoconexion;
-    }
+	public void setUu(String uu) {
+		this.uu = uu;
+	}
 
-    public void setEstadoconexion(String estadoconexion) {
-        this.estadoconexion = estadoconexion;
-    }
+	public String getEstadoconexion() {
+		return estadoconexion;
+	}
 
-    public String getMedidor() {
-        return medidor;
-    }
+	public void setEstadoconexion(String estadoconexion) {
+		this.estadoconexion = estadoconexion;
+	}
 
-    public void setMedidor(String medidor) {
-        this.medidor = medidor;
-    }
+	public String getMedidor() {
+		return medidor;
+	}
 
-    public String getFechareg() {
-        return fechareg;
-    }
+	public void setMedidor(String medidor) {
+		this.medidor = medidor;
+	}
 
-    public void setFechareg(String fechareg) {
-        this.fechareg = fechareg;
-    }
+	public String getFechareg() {
+		return fechareg;
+	}
 
-    public String getLecturaultima() {
-        return lecturaultima;
-    }
+	public void setFechareg(String fechareg) {
+		this.fechareg = fechareg;
+	}
 
-    public void setLecturaultima(String lecturaultima) {
-        this.lecturaultima = lecturaultima;
-    }
+	public String getLecturaultima() {
+		return lecturaultima;
+	}
 
-    public String getLecturapromedio() {
-        return lecturapromedio;
-    }
+	public void setLecturaultima(String lecturaultima) {
+		this.lecturaultima = lecturaultima;
+	}
 
-    public void setLecturapromedio(String lecturapromedio) {
-        this.lecturapromedio = lecturapromedio;
-    }
+	public String getLecturapromedio() {
+		return lecturapromedio;
+	}
 
-    public String getTipfac() {
-        return tipfac;
-    }
+	public void setLecturapromedio(String lecturapromedio) {
+		this.lecturapromedio = lecturapromedio;
+	}
 
-    public void setTipfac(String tipfac) {
-        this.tipfac = tipfac;
-    }
+	public String getTipfac() {
+		return tipfac;
+	}
 
-    public String getTiposer() {
-        return tiposer;
-    }
+	public void setTipfac(String tipfac) {
+		this.tipfac = tipfac;
+	}
 
-    public void setTiposer(String tiposer) {
-        this.tiposer = tiposer;
-    }
+	public String getTiposer() {
+		return tiposer;
+	}
 
-    public String getTipopredio() {
-        return tipopredio;
-    }
+	public void setTiposer(String tiposer) {
+		this.tiposer = tiposer;
+	}
 
-    public void setTipopredio(String tipopredio) {
-        this.tipopredio = tipopredio;
-    }
+	public String getTipopredio() {
+		return tipopredio;
+	}
 
-    public String getUlt_fc() {
-        return ult_fc;
-    }
+	public void setTipopredio(String tipopredio) {
+		this.tipopredio = tipopredio;
+	}
 
-    public void setUlt_fc(String ult_fc) {
-        this.ult_fc = ult_fc;
-    }
+	public String getUlt_fc() {
+		return ult_fc;
+	}
 
-    public String getTotal() {
-        return total;
-    }
+	public void setUlt_fc(String ult_fc) {
+		this.ult_fc = ult_fc;
+	}
 
-    public void setTotal(String total) {
-        this.total = total;
-    }
+	public String getTotal() {
+		return total;
+	}
 
-    public String getConsumo() {
-        return consumo;
-    }
+	public void setTotal(String total) {
+		this.total = total;
+	}
 
-    public void setConsumo(String consumo) {
-        this.consumo = consumo;
-    }
+	public String getConsumo() {
+		return consumo;
+	}
 
-    public String getFechaemision() {
-        return fechaemision;
-    }
+	public void setConsumo(String consumo) {
+		this.consumo = consumo;
+	}
 
-    public void setFechaemision(String fechaemision) {
-        this.fechaemision = fechaemision;
-    }
+	public String getFechaemision() {
+		return fechaemision;
+	}
 
-    public String getFechavencnormal() {
-        return fechavencnormal;
-    }
+	public void setFechaemision(String fechaemision) {
+		this.fechaemision = fechaemision;
+	}
 
-    public void setFechavencnormal(String fechavencnormal) {
-        this.fechavencnormal = fechavencnormal;
-    }
+	public String getFechavencnormal() {
+		return fechavencnormal;
+	}
 
-    public String getFechacorte() {
-        return fechacorte;
-    }
+	public void setFechavencnormal(String fechavencnormal) {
+		this.fechavencnormal = fechavencnormal;
+	}
 
-    public void setFechacorte(String fechacorte) {
-        this.fechacorte = fechacorte;
-    }
-    
-    
+	public String getFechacorte() {
+		return fechacorte;
+	}
+
+	public void setFechacorte(String fechacorte) {
+		this.fechacorte = fechacorte;
+	}
+
 }

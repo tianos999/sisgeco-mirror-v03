@@ -7,203 +7,203 @@ package pojo;
 
 import java.io.Serializable;
 import java.math.BigDecimal;
-import java.util.Date;
 import java.util.List;
 
 /**
  *
  * @author Pk
  */
-public class DatosSolicitudImpugnacion implements Serializable{
-    //pojo atributos que no tienes datoscomplementarios  se necesitan  para guardar "public"."tb_solicitud_servicio_impugnacion" 
-    private long numInscripcion;
-    //NUEVOS CAMPOS PARA TITULAR
-    private String idTipoDocumentoTitularT;
-    private String idTitular;    
-    private String nombreTitular;
-    private String apellidoPaternoTitular;
-    private String apellidoMaternoTitular;        
-    //
-    private String nombreCompletoTitular;        
-    private String digitoVerificador;        
-    private int idCorrCategoria;
-    
-    private String idTipoFiliacionT;
-    private String filiciacionOtro;          
-    // DATOS PARA RECLAMO
-    //tb_reclamo    
-    private Long idCorrReclamo;
-    private Long idCorrRecursoReconsideracion;
-    
-    private String idTipoDocumentoNegociacionUltima;
-    private Long idCorrNegociacionUltima;
-    private Long idCorrReclamoResolucionUltima;
+public class DatosSolicitudImpugnacion implements Serializable {
+	// pojo atributos que no tienes datoscomplementarios se necesitan para guardar
+	// "public"."tb_solicitud_servicio_impugnacion"
+	private long numInscripcion;
+	// NUEVOS CAMPOS PARA TITULAR
+	private String idTipoDocumentoTitularT;
+	private String idTitular;
+	private String nombreTitular;
+	private String apellidoPaternoTitular;
+	private String apellidoMaternoTitular;
+	//
+	private String nombreCompletoTitular;
+	private String digitoVerificador;
+	private int idCorrCategoria;
+
+	private String idTipoFiliacionT;
+	private String filiciacionOtro;
+	// DATOS PARA RECLAMO
+	// tb_reclamo
+	private Long idCorrReclamo;
+	private Long idCorrRecursoReconsideracion;
+
+	private String idTipoDocumentoNegociacionUltima;
+	private Long idCorrNegociacionUltima;
+	private Long idCorrReclamoResolucionUltima;
 //    private Date fechaResolucionUltima;
-    private String fechaResolucionUltima;
-    private String mensajeResolucionUltima;
-    
-    private Long idCorrTipoReclamoProblema;
-    private String DesTipoReclamoProblema;    
-    private String fundamentoImpugnacion;
-    private Boolean flagSolicitaInspeccion;
-    private Boolean flagUsuarioSolicitaContrastacion;    
-    // tb_reclamo_solicitante
-    private Integer provincia;
-    private Integer distrito;
-    private String via;
-    private String zona;
-    private String manzana;
-    private String lote;
-    private String numero;
-    private Integer provinciaProcesal;
-    private Integer distritoProcesal;
-    private String via_procesal;
-    private String zona_procesal;
-    private String manzana_procesal;
-    private String lote_procesal;
-    private String numero_procesal;
-    private String direccion_procesal;
-    private String telefonoCelularProcesal;
-    private String correoElectronicoProcesal;
-    // tb_reclamo_medidor_pc
-    private String idMedidor;
-    // ===    
-    private int numRecibos;
-    private BigDecimal montoTotalRecibos;    
-    private int numDocumentosAdjuntos;
-    private String Observacion;   
-    private List<DatosDocumentosAdjuntos> listaDocumentosAdjuntos;    
-    private List<Long> listaRecibos;
-    private String periodos;
-    private boolean flagAceptaNotificadoEmail;
+	private String fechaResolucionUltima;
+	private String mensajeResolucionUltima;
 
-    public long getNumInscripcion() {
-        return numInscripcion;
-    }
+	private Long idCorrTipoReclamoProblema;
+	private String DesTipoReclamoProblema;
+	private String fundamentoImpugnacion;
+	private Boolean flagSolicitaInspeccion;
+	private Boolean flagUsuarioSolicitaContrastacion;
+	// tb_reclamo_solicitante
+	private Integer provincia;
+	private Integer distrito;
+	private String via;
+	private String zona;
+	private String manzana;
+	private String lote;
+	private String numero;
+	private Integer provinciaProcesal;
+	private Integer distritoProcesal;
+	private String via_procesal;
+	private String zona_procesal;
+	private String manzana_procesal;
+	private String lote_procesal;
+	private String numero_procesal;
+	private String direccion_procesal;
+	private String telefonoCelularProcesal;
+	private String correoElectronicoProcesal;
+	// tb_reclamo_medidor_pc
+	private String idMedidor;
+	// ===
+	private int numRecibos;
+	private BigDecimal montoTotalRecibos;
+	private int numDocumentosAdjuntos;
+	private String Observacion;
+	private List<DatosDocumentosAdjuntos> listaDocumentosAdjuntos;
+	private List<Long> listaRecibos;
+	private String periodos;
+	private boolean flagAceptaNotificadoEmail;
 
-    public void setNumInscripcion(long numInscripcion) {
-        this.numInscripcion = numInscripcion;
-    }
+	public long getNumInscripcion() {
+		return numInscripcion;
+	}
 
-    public String getIdTipoDocumentoTitularT() {
-        return idTipoDocumentoTitularT;
-    }
+	public void setNumInscripcion(long numInscripcion) {
+		this.numInscripcion = numInscripcion;
+	}
 
-    public void setIdTipoDocumentoTitularT(String idTipoDocumentoTitularT) {
-        this.idTipoDocumentoTitularT = idTipoDocumentoTitularT;
-    }
+	public String getIdTipoDocumentoTitularT() {
+		return idTipoDocumentoTitularT;
+	}
 
-    public String getIdTitular() {
-        return idTitular;
-    }
+	public void setIdTipoDocumentoTitularT(String idTipoDocumentoTitularT) {
+		this.idTipoDocumentoTitularT = idTipoDocumentoTitularT;
+	}
 
-    public void setIdTitular(String idTitular) {
-        this.idTitular = idTitular;
-    }
+	public String getIdTitular() {
+		return idTitular;
+	}
 
-    public String getNombreTitular() {
-        return nombreTitular;
-    }
+	public void setIdTitular(String idTitular) {
+		this.idTitular = idTitular;
+	}
 
-    public void setNombreTitular(String nombreTitular) {
-        this.nombreTitular = nombreTitular;
-    }
+	public String getNombreTitular() {
+		return nombreTitular;
+	}
 
-    public String getApellidoPaternoTitular() {
-        return apellidoPaternoTitular;
-    }
+	public void setNombreTitular(String nombreTitular) {
+		this.nombreTitular = nombreTitular;
+	}
 
-    public void setApellidoPaternoTitular(String apellidoPaternoTitular) {
-        this.apellidoPaternoTitular = apellidoPaternoTitular;
-    }
+	public String getApellidoPaternoTitular() {
+		return apellidoPaternoTitular;
+	}
 
-    public String getApellidoMaternoTitular() {
-        return apellidoMaternoTitular;
-    }
+	public void setApellidoPaternoTitular(String apellidoPaternoTitular) {
+		this.apellidoPaternoTitular = apellidoPaternoTitular;
+	}
 
-    public void setApellidoMaternoTitular(String apellidoMaternoTitular) {
-        this.apellidoMaternoTitular = apellidoMaternoTitular;
-    }
-    
-    public String getNombreCompletoTitular() {
-        return nombreCompletoTitular;
-    }
+	public String getApellidoMaternoTitular() {
+		return apellidoMaternoTitular;
+	}
 
-    public void setNombreCompletoTitular(String nombreCompletoTitular) {
-        this.nombreCompletoTitular = nombreCompletoTitular;
-    }
+	public void setApellidoMaternoTitular(String apellidoMaternoTitular) {
+		this.apellidoMaternoTitular = apellidoMaternoTitular;
+	}
 
-    public String getDigitoVerificador() {
-        return digitoVerificador;
-    }
+	public String getNombreCompletoTitular() {
+		return nombreCompletoTitular;
+	}
 
-    public void setDigitoVerificador(String digitoVerificador) {
-        this.digitoVerificador = digitoVerificador;
-    }
+	public void setNombreCompletoTitular(String nombreCompletoTitular) {
+		this.nombreCompletoTitular = nombreCompletoTitular;
+	}
 
-    public int getIdCorrCategoria() {
-        return idCorrCategoria;
-    }
+	public String getDigitoVerificador() {
+		return digitoVerificador;
+	}
 
-    public void setIdCorrCategoria(int idCorrCategoria) {
-        this.idCorrCategoria = idCorrCategoria;
-    }
+	public void setDigitoVerificador(String digitoVerificador) {
+		this.digitoVerificador = digitoVerificador;
+	}
 
-    public String getIdTipoFiliacionT() {
-        return idTipoFiliacionT;
-    }
+	public int getIdCorrCategoria() {
+		return idCorrCategoria;
+	}
 
-    public void setIdTipoFiliacionT(String idTipoFiliacionT) {
-        this.idTipoFiliacionT = idTipoFiliacionT;
-    }
+	public void setIdCorrCategoria(int idCorrCategoria) {
+		this.idCorrCategoria = idCorrCategoria;
+	}
 
-    public String getFiliciacionOtro() {
-        return filiciacionOtro;
-    }
+	public String getIdTipoFiliacionT() {
+		return idTipoFiliacionT;
+	}
 
-    public void setFiliciacionOtro(String filiciacionOtro) {
-        this.filiciacionOtro = filiciacionOtro;
-    }
+	public void setIdTipoFiliacionT(String idTipoFiliacionT) {
+		this.idTipoFiliacionT = idTipoFiliacionT;
+	}
 
-    public Long getIdCorrReclamo() {
-        return idCorrReclamo;
-    }
+	public String getFiliciacionOtro() {
+		return filiciacionOtro;
+	}
 
-    public void setIdCorrReclamo(Long idCorrReclamo) {
-        this.idCorrReclamo = idCorrReclamo;
-    }
+	public void setFiliciacionOtro(String filiciacionOtro) {
+		this.filiciacionOtro = filiciacionOtro;
+	}
 
-    public Long getIdCorrRecursoReconsideracion() {
-        return idCorrRecursoReconsideracion;
-    }
+	public Long getIdCorrReclamo() {
+		return idCorrReclamo;
+	}
 
-    public void setIdCorrRecursoReconsideracion(Long idCorrRecursoReconsideracion) {
-        this.idCorrRecursoReconsideracion = idCorrRecursoReconsideracion;
-    }
+	public void setIdCorrReclamo(Long idCorrReclamo) {
+		this.idCorrReclamo = idCorrReclamo;
+	}
 
-    public String getIdTipoDocumentoNegociacionUltima() {
-        return idTipoDocumentoNegociacionUltima;
-    }
+	public Long getIdCorrRecursoReconsideracion() {
+		return idCorrRecursoReconsideracion;
+	}
 
-    public void setIdTipoDocumentoNegociacionUltima(String idTipoDocumentoNegociacionUltima) {
-        this.idTipoDocumentoNegociacionUltima = idTipoDocumentoNegociacionUltima;
-    }
+	public void setIdCorrRecursoReconsideracion(Long idCorrRecursoReconsideracion) {
+		this.idCorrRecursoReconsideracion = idCorrRecursoReconsideracion;
+	}
 
-    public Long getIdCorrNegociacionUltima() {
-        return idCorrNegociacionUltima;
-    }
+	public String getIdTipoDocumentoNegociacionUltima() {
+		return idTipoDocumentoNegociacionUltima;
+	}
 
-    public void setIdCorrNegociacionUltima(Long idCorrNegociacionUltima) {
-        this.idCorrNegociacionUltima = idCorrNegociacionUltima;
-    }
+	public void setIdTipoDocumentoNegociacionUltima(String idTipoDocumentoNegociacionUltima) {
+		this.idTipoDocumentoNegociacionUltima = idTipoDocumentoNegociacionUltima;
+	}
 
-    public Long getIdCorrReclamoResolucionUltima() {
-        return idCorrReclamoResolucionUltima;
-    }
+	public Long getIdCorrNegociacionUltima() {
+		return idCorrNegociacionUltima;
+	}
 
-    public void setIdCorrReclamoResolucionUltima(Long idCorrReclamoResolucionUltima) {
-        this.idCorrReclamoResolucionUltima = idCorrReclamoResolucionUltima;
-    }
+	public void setIdCorrNegociacionUltima(Long idCorrNegociacionUltima) {
+		this.idCorrNegociacionUltima = idCorrNegociacionUltima;
+	}
+
+	public Long getIdCorrReclamoResolucionUltima() {
+		return idCorrReclamoResolucionUltima;
+	}
+
+	public void setIdCorrReclamoResolucionUltima(Long idCorrReclamoResolucionUltima) {
+		this.idCorrReclamoResolucionUltima = idCorrReclamoResolucionUltima;
+	}
 
 //    public Date getFechaResolucionUltima() {
 //        return fechaResolucionUltima;
@@ -213,267 +213,267 @@ public class DatosSolicitudImpugnacion implements Serializable{
 //        this.fechaResolucionUltima = fechaResolucionUltima;
 //    }
 
-    public String getFechaResolucionUltima() {
-        return fechaResolucionUltima;
-    }
+	public String getFechaResolucionUltima() {
+		return fechaResolucionUltima;
+	}
 
-    public void setFechaResolucionUltima(String fechaResolucionUltima) {
-        this.fechaResolucionUltima = fechaResolucionUltima;
-    }           
+	public void setFechaResolucionUltima(String fechaResolucionUltima) {
+		this.fechaResolucionUltima = fechaResolucionUltima;
+	}
 
-    public String getMensajeResolucionUltima() {
-        return mensajeResolucionUltima;
-    }
+	public String getMensajeResolucionUltima() {
+		return mensajeResolucionUltima;
+	}
 
-    public void setMensajeResolucionUltima(String mensajeResolucionUltima) {
-        this.mensajeResolucionUltima = mensajeResolucionUltima;
-    }
-    
-    public Long getIdCorrTipoReclamoProblema() {
-        return idCorrTipoReclamoProblema;
-    }
+	public void setMensajeResolucionUltima(String mensajeResolucionUltima) {
+		this.mensajeResolucionUltima = mensajeResolucionUltima;
+	}
 
-    public void setIdCorrTipoReclamoProblema(Long idCorrTipoReclamoProblema) {
-        this.idCorrTipoReclamoProblema = idCorrTipoReclamoProblema;
-    }
+	public Long getIdCorrTipoReclamoProblema() {
+		return idCorrTipoReclamoProblema;
+	}
 
-    public String getDesTipoReclamoProblema() {
-        return DesTipoReclamoProblema;
-    }
+	public void setIdCorrTipoReclamoProblema(Long idCorrTipoReclamoProblema) {
+		this.idCorrTipoReclamoProblema = idCorrTipoReclamoProblema;
+	}
 
-    public void setDesTipoReclamoProblema(String DesTipoReclamoProblema) {
-        this.DesTipoReclamoProblema = DesTipoReclamoProblema;
-    }
+	public String getDesTipoReclamoProblema() {
+		return DesTipoReclamoProblema;
+	}
 
-    public String getFundamentoImpugnacion() {
-        return fundamentoImpugnacion;
-    }
+	public void setDesTipoReclamoProblema(String DesTipoReclamoProblema) {
+		this.DesTipoReclamoProblema = DesTipoReclamoProblema;
+	}
 
-    public void setFundamentoImpugnacion(String fundamentoImpugnacion) {
-        this.fundamentoImpugnacion = fundamentoImpugnacion;
-    }
-    
-    public Boolean getFlagSolicitaInspeccion() {
-        return flagSolicitaInspeccion;
-    }
+	public String getFundamentoImpugnacion() {
+		return fundamentoImpugnacion;
+	}
 
-    public void setFlagSolicitaInspeccion(Boolean flagSolicitaInspeccion) {
-        this.flagSolicitaInspeccion = flagSolicitaInspeccion;
-    }
+	public void setFundamentoImpugnacion(String fundamentoImpugnacion) {
+		this.fundamentoImpugnacion = fundamentoImpugnacion;
+	}
 
-    public Boolean getFlagUsuarioSolicitaContrastacion() {
-        return flagUsuarioSolicitaContrastacion;
-    }
+	public Boolean getFlagSolicitaInspeccion() {
+		return flagSolicitaInspeccion;
+	}
 
-    public void setFlagUsuarioSolicitaContrastacion(Boolean flagUsuarioSolicitaContrastacion) {
-        this.flagUsuarioSolicitaContrastacion = flagUsuarioSolicitaContrastacion;
-    }
-   
-    public Integer getProvincia() {
-        return provincia;
-    }
+	public void setFlagSolicitaInspeccion(Boolean flagSolicitaInspeccion) {
+		this.flagSolicitaInspeccion = flagSolicitaInspeccion;
+	}
 
-    public void setProvincia(Integer provincia) {
-        this.provincia = provincia;
-    }
+	public Boolean getFlagUsuarioSolicitaContrastacion() {
+		return flagUsuarioSolicitaContrastacion;
+	}
 
-    public Integer getDistrito() {
-        return distrito;
-    }
+	public void setFlagUsuarioSolicitaContrastacion(Boolean flagUsuarioSolicitaContrastacion) {
+		this.flagUsuarioSolicitaContrastacion = flagUsuarioSolicitaContrastacion;
+	}
 
-    public void setDistrito(Integer distrito) {
-        this.distrito = distrito;
-    }
+	public Integer getProvincia() {
+		return provincia;
+	}
 
-    public String getVia() {
-        return via;
-    }
+	public void setProvincia(Integer provincia) {
+		this.provincia = provincia;
+	}
 
-    public void setVia(String via) {
-        this.via = via;
-    }
+	public Integer getDistrito() {
+		return distrito;
+	}
 
-    public String getZona() {
-        return zona;
-    }
+	public void setDistrito(Integer distrito) {
+		this.distrito = distrito;
+	}
 
-    public void setZona(String zona) {
-        this.zona = zona;
-    }
+	public String getVia() {
+		return via;
+	}
 
-    public String getManzana() {
-        return manzana;
-    }
+	public void setVia(String via) {
+		this.via = via;
+	}
 
-    public void setManzana(String manzana) {
-        this.manzana = manzana;
-    }
+	public String getZona() {
+		return zona;
+	}
 
-    public String getLote() {
-        return lote;
-    }
+	public void setZona(String zona) {
+		this.zona = zona;
+	}
 
-    public void setLote(String lote) {
-        this.lote = lote;
-    }
+	public String getManzana() {
+		return manzana;
+	}
 
-    public String getNumero() {
-        return numero;
-    }
+	public void setManzana(String manzana) {
+		this.manzana = manzana;
+	}
 
-    public void setNumero(String numero) {
-        this.numero = numero;
-    }
+	public String getLote() {
+		return lote;
+	}
 
-    public Integer getProvinciaProcesal() {
-        return provinciaProcesal;
-    }
+	public void setLote(String lote) {
+		this.lote = lote;
+	}
 
-    public void setProvinciaProcesal(Integer provinciaProcesal) {
-        this.provinciaProcesal = provinciaProcesal;
-    }
+	public String getNumero() {
+		return numero;
+	}
 
-    public Integer getDistritoProcesal() {
-        return distritoProcesal;
-    }
+	public void setNumero(String numero) {
+		this.numero = numero;
+	}
 
-    public void setDistritoProcesal(Integer distritoProcesal) {
-        this.distritoProcesal = distritoProcesal;
-    }
+	public Integer getProvinciaProcesal() {
+		return provinciaProcesal;
+	}
 
-    public String getVia_procesal() {
-        return via_procesal;
-    }
+	public void setProvinciaProcesal(Integer provinciaProcesal) {
+		this.provinciaProcesal = provinciaProcesal;
+	}
 
-    public void setVia_procesal(String via_procesal) {
-        this.via_procesal = via_procesal;
-    }
+	public Integer getDistritoProcesal() {
+		return distritoProcesal;
+	}
 
-    public String getZona_procesal() {
-        return zona_procesal;
-    }
+	public void setDistritoProcesal(Integer distritoProcesal) {
+		this.distritoProcesal = distritoProcesal;
+	}
 
-    public void setZona_procesal(String zona_procesal) {
-        this.zona_procesal = zona_procesal;
-    }
+	public String getVia_procesal() {
+		return via_procesal;
+	}
 
-    public String getManzana_procesal() {
-        return manzana_procesal;
-    }
+	public void setVia_procesal(String via_procesal) {
+		this.via_procesal = via_procesal;
+	}
 
-    public void setManzana_procesal(String manzana_procesal) {
-        this.manzana_procesal = manzana_procesal;
-    }
+	public String getZona_procesal() {
+		return zona_procesal;
+	}
 
-    public String getLote_procesal() {
-        return lote_procesal;
-    }
+	public void setZona_procesal(String zona_procesal) {
+		this.zona_procesal = zona_procesal;
+	}
 
-    public void setLote_procesal(String lote_procesal) {
-        this.lote_procesal = lote_procesal;
-    }
+	public String getManzana_procesal() {
+		return manzana_procesal;
+	}
 
-    public String getNumero_procesal() {
-        return numero_procesal;
-    }
+	public void setManzana_procesal(String manzana_procesal) {
+		this.manzana_procesal = manzana_procesal;
+	}
 
-    public void setNumero_procesal(String numero_procesal) {
-        this.numero_procesal = numero_procesal;
-    }
+	public String getLote_procesal() {
+		return lote_procesal;
+	}
 
-    public String getDireccion_procesal() {
-        return direccion_procesal;
-    }
+	public void setLote_procesal(String lote_procesal) {
+		this.lote_procesal = lote_procesal;
+	}
 
-    public void setDireccion_procesal(String direccion_procesal) {
-        this.direccion_procesal = direccion_procesal;
-    }
+	public String getNumero_procesal() {
+		return numero_procesal;
+	}
 
-    public String getTelefonoCelularProcesal() {
-        return telefonoCelularProcesal;
-    }
+	public void setNumero_procesal(String numero_procesal) {
+		this.numero_procesal = numero_procesal;
+	}
 
-    public void setTelefonoCelularProcesal(String telefonoCelularProcesal) {
-        this.telefonoCelularProcesal = telefonoCelularProcesal;
-    }
+	public String getDireccion_procesal() {
+		return direccion_procesal;
+	}
 
-    public String getCorreoElectronicoProcesal() {
-        return correoElectronicoProcesal;
-    }
+	public void setDireccion_procesal(String direccion_procesal) {
+		this.direccion_procesal = direccion_procesal;
+	}
 
-    public void setCorreoElectronicoProcesal(String correoElectronicoProcesal) {
-        this.correoElectronicoProcesal = correoElectronicoProcesal;
-    }
+	public String getTelefonoCelularProcesal() {
+		return telefonoCelularProcesal;
+	}
 
-    public String getIdMedidor() {
-        return idMedidor;
-    }
+	public void setTelefonoCelularProcesal(String telefonoCelularProcesal) {
+		this.telefonoCelularProcesal = telefonoCelularProcesal;
+	}
 
-    public void setIdMedidor(String idMedidor) {
-        this.idMedidor = idMedidor;
-    }
+	public String getCorreoElectronicoProcesal() {
+		return correoElectronicoProcesal;
+	}
 
-    public int getNumRecibos() {
-        return numRecibos;
-    }
+	public void setCorreoElectronicoProcesal(String correoElectronicoProcesal) {
+		this.correoElectronicoProcesal = correoElectronicoProcesal;
+	}
 
-    public void setNumRecibos(int numRecibos) {
-        this.numRecibos = numRecibos;
-    }
+	public String getIdMedidor() {
+		return idMedidor;
+	}
 
-    public BigDecimal getMontoTotalRecibos() {
-        return montoTotalRecibos;
-    }
+	public void setIdMedidor(String idMedidor) {
+		this.idMedidor = idMedidor;
+	}
 
-    public void setMontoTotalRecibos(BigDecimal montoTotalRecibos) {
-        this.montoTotalRecibos = montoTotalRecibos;
-    }
+	public int getNumRecibos() {
+		return numRecibos;
+	}
 
-    public int getNumDocumentosAdjuntos() {
-        return numDocumentosAdjuntos;
-    }
+	public void setNumRecibos(int numRecibos) {
+		this.numRecibos = numRecibos;
+	}
 
-    public void setNumDocumentosAdjuntos(int numDocumentosAdjuntos) {
-        this.numDocumentosAdjuntos = numDocumentosAdjuntos;
-    }
+	public BigDecimal getMontoTotalRecibos() {
+		return montoTotalRecibos;
+	}
 
-    public String getObservacion() {
-        return Observacion;
-    }
+	public void setMontoTotalRecibos(BigDecimal montoTotalRecibos) {
+		this.montoTotalRecibos = montoTotalRecibos;
+	}
 
-    public void setObservacion(String Observacion) {
-        this.Observacion = Observacion;
-    }
+	public int getNumDocumentosAdjuntos() {
+		return numDocumentosAdjuntos;
+	}
 
-    public List<DatosDocumentosAdjuntos> getListaDocumentosAdjuntos() {
-        return listaDocumentosAdjuntos;
-    }
+	public void setNumDocumentosAdjuntos(int numDocumentosAdjuntos) {
+		this.numDocumentosAdjuntos = numDocumentosAdjuntos;
+	}
 
-    public void setListaDocumentosAdjuntos(List<DatosDocumentosAdjuntos> listaDocumentosAdjuntos) {
-        this.listaDocumentosAdjuntos = listaDocumentosAdjuntos;
-    }
+	public String getObservacion() {
+		return Observacion;
+	}
 
-    public List<Long> getListaRecibos() {
-        return listaRecibos;
-    }
+	public void setObservacion(String Observacion) {
+		this.Observacion = Observacion;
+	}
 
-    public void setListaRecibos(List<Long> listaRecibos) {
-        this.listaRecibos = listaRecibos;
-    }
+	public List<DatosDocumentosAdjuntos> getListaDocumentosAdjuntos() {
+		return listaDocumentosAdjuntos;
+	}
 
-    public String getPeriodos() {
-        return periodos;
-    }
+	public void setListaDocumentosAdjuntos(List<DatosDocumentosAdjuntos> listaDocumentosAdjuntos) {
+		this.listaDocumentosAdjuntos = listaDocumentosAdjuntos;
+	}
 
-    public void setPeriodos(String periodos) {
-        this.periodos = periodos;
-    }
+	public List<Long> getListaRecibos() {
+		return listaRecibos;
+	}
 
-    public boolean getFlagAceptaNotificadoEmail() {
-        return flagAceptaNotificadoEmail;
-    }
+	public void setListaRecibos(List<Long> listaRecibos) {
+		this.listaRecibos = listaRecibos;
+	}
 
-    public void setFlagAceptaNotificadoEmail(boolean flagAceptaNotificadoEmail) {
-        this.flagAceptaNotificadoEmail = flagAceptaNotificadoEmail;
-    }    
+	public String getPeriodos() {
+		return periodos;
+	}
+
+	public void setPeriodos(String periodos) {
+		this.periodos = periodos;
+	}
+
+	public boolean getFlagAceptaNotificadoEmail() {
+		return flagAceptaNotificadoEmail;
+	}
+
+	public void setFlagAceptaNotificadoEmail(boolean flagAceptaNotificadoEmail) {
+		this.flagAceptaNotificadoEmail = flagAceptaNotificadoEmail;
+	}
 }

@@ -4,8 +4,9 @@
  */
 package pojo;
 
-import comercial.helper.Parametro;
 import java.util.List;
+
+import comercial.helper.Parametro;
 import to.TO_Cliente;
 import to.TO_Direccion;
 import to.TO_SuministroHeader;
@@ -16,184 +17,181 @@ import to.TO_SuministroHeader;
  */
 public class DataSuministroFactibilidad {
 
-    private boolean faltaAgua;
-    private boolean faltaDesague;
-    private Parametro faltante;
-    private TO_Direccion direccionPredio;
-    private TO_Direccion direccionTitular;
-    private TO_Cliente cliente;
-    private int idTipoServicioContenido;
-    private long numInscripcion;
-    private String descripcionEstablecimientoCliente;
-    private int idCategoria;       
-    //PARA WS    
-    private int maximoTamanoArchivoSubirMB;
-    private Long numSolicitud;
-    private String emailEPS;
-    private String documentosAdjuntosParaEmail;
-    private List<DatosDocumentosAdjuntos> listaDocumentosAdjuntos;
-    private TO_SuministroHeader suministroHeader;    
-    private String mensaje;
-    private Double costoFactibilidadAgua;
-    private Double costoFactibilidadDesague;
+	private boolean faltaAgua;
+	private boolean faltaDesague;
+	private Parametro faltante;
+	private TO_Direccion direccionPredio;
+	private TO_Direccion direccionTitular;
+	private TO_Cliente cliente;
+	private int idTipoServicioContenido;
+	private long numInscripcion;
+	private String descripcionEstablecimientoCliente;
+	private int idCategoria;
+	// PARA WS
+	private int maximoTamanoArchivoSubirMB;
+	private Long numSolicitud;
+	private String emailEPS;
+	private String documentosAdjuntosParaEmail;
+	private List<DatosDocumentosAdjuntos> listaDocumentosAdjuntos;
+	private TO_SuministroHeader suministroHeader;
+	private String mensaje;
+	private Double costoFactibilidadAgua;
+	private Double costoFactibilidadDesague;
 
-    public void setFaltante(Parametro faltante) {
-        this.faltante = faltante;
-    }
+	public void setFaltante(Parametro faltante) {
+		this.faltante = faltante;
+	}
 
-    public Parametro getFaltante() {
-        return faltante;
-    }
+	public Parametro getFaltante() {
+		return faltante;
+	}
 
-    public void setDireccionPredio(TO_Direccion direccionPredio) {
-        this.direccionPredio = direccionPredio;
-    }
+	public void setDireccionPredio(TO_Direccion direccionPredio) {
+		this.direccionPredio = direccionPredio;
+	}
 
-    public void setDireccionTitular(TO_Direccion direccionTitular) {
-        this.direccionTitular = direccionTitular;
-    }   
+	public void setDireccionTitular(TO_Direccion direccionTitular) {
+		this.direccionTitular = direccionTitular;
+	}
 
-    public TO_Direccion getDireccionPredio() {
-        return direccionPredio;
-    }
-    
-    public TO_Cliente getCliente() {
-        return cliente;
-    }
+	public TO_Direccion getDireccionPredio() {
+		return direccionPredio;
+	}
 
-    public void setCliente(TO_Cliente cliente) {
-        this.cliente = cliente;
-    }    
-    
-    public TO_Direccion getDireccionTitular() {
-        return direccionTitular;
-    }
-    /*
-    public TO_Cliente getTitular() {
-        return titular;
-    }
-    
-    public void setTitular(TO_Cliente titular) {
-        this.titular = titular;
-    }
-    */
-    
-    public boolean isFaltaAgua() {
-        return faltaAgua;
-    }
+	public TO_Cliente getCliente() {
+		return cliente;
+	}
 
-    public boolean isFaltaDesague() {
-        return faltaDesague;
-    }
+	public void setCliente(TO_Cliente cliente) {
+		this.cliente = cliente;
+	}
 
-    public void setFaltaAgua(boolean faltaAgua) {
-        this.faltaAgua = faltaAgua;
-    }
+	public TO_Direccion getDireccionTitular() {
+		return direccionTitular;
+	}
+	/*
+	 * public TO_Cliente getTitular() { return titular; }
+	 * 
+	 * public void setTitular(TO_Cliente titular) { this.titular = titular; }
+	 */
 
-    public void setFaltaDesague(boolean faltaDesague) {
-        this.faltaDesague = faltaDesague;
-    }
+	public boolean isFaltaAgua() {
+		return faltaAgua;
+	}
 
-    public void setIdTipoServicioContenido(int idTipoServicioContenido) {
-        this.idTipoServicioContenido = idTipoServicioContenido;
-    }
+	public boolean isFaltaDesague() {
+		return faltaDesague;
+	}
 
-    public int getIdTipoServicioContenido() {
-        return idTipoServicioContenido;
-    }
+	public void setFaltaAgua(boolean faltaAgua) {
+		this.faltaAgua = faltaAgua;
+	}
 
-    public void setNumInscripcion(long numInscripcion) {
-        this.numInscripcion = numInscripcion;
-    }
+	public void setFaltaDesague(boolean faltaDesague) {
+		this.faltaDesague = faltaDesague;
+	}
 
-    public long getNumInscripcion() {
-        return numInscripcion;
-    }
+	public void setIdTipoServicioContenido(int idTipoServicioContenido) {
+		this.idTipoServicioContenido = idTipoServicioContenido;
+	}
 
-    public String getDescripcionEstablecimientoCliente() {
-        return descripcionEstablecimientoCliente;
-    }
+	public int getIdTipoServicioContenido() {
+		return idTipoServicioContenido;
+	}
 
-    public void setDescripcionEstablecimientoCliente(String descripcionEstablecimientoCliente) {
-        this.descripcionEstablecimientoCliente = descripcionEstablecimientoCliente;
-    }
+	public void setNumInscripcion(long numInscripcion) {
+		this.numInscripcion = numInscripcion;
+	}
 
-    public int getIdCategoria() {
-        return idCategoria;
-    }
+	public long getNumInscripcion() {
+		return numInscripcion;
+	}
 
-    public void setIdCategoria(int idCategoria) {
-        this.idCategoria = idCategoria;
-    }
+	public String getDescripcionEstablecimientoCliente() {
+		return descripcionEstablecimientoCliente;
+	}
 
-    public int getMaximoTamanoArchivoSubirMB() {
-        return maximoTamanoArchivoSubirMB;
-    }
+	public void setDescripcionEstablecimientoCliente(String descripcionEstablecimientoCliente) {
+		this.descripcionEstablecimientoCliente = descripcionEstablecimientoCliente;
+	}
 
-    public void setMaximoTamanoArchivoSubirMB(int maximoTamanoArchivoSubirMB) {
-        this.maximoTamanoArchivoSubirMB = maximoTamanoArchivoSubirMB;
-    }
+	public int getIdCategoria() {
+		return idCategoria;
+	}
 
-    public Long getNumSolicitud() {
-        return numSolicitud;
-    }
+	public void setIdCategoria(int idCategoria) {
+		this.idCategoria = idCategoria;
+	}
 
-    public void setNumSolicitud(Long numSolicitud) {
-        this.numSolicitud = numSolicitud;
-    }
+	public int getMaximoTamanoArchivoSubirMB() {
+		return maximoTamanoArchivoSubirMB;
+	}
 
-    public String getEmailEPS() {
-        return emailEPS;
-    }
+	public void setMaximoTamanoArchivoSubirMB(int maximoTamanoArchivoSubirMB) {
+		this.maximoTamanoArchivoSubirMB = maximoTamanoArchivoSubirMB;
+	}
 
-    public void setEmailEPS(String emailEPS) {
-        this.emailEPS = emailEPS;
-    }
+	public Long getNumSolicitud() {
+		return numSolicitud;
+	}
 
-    public String getDocumentosAdjuntosParaEmail() {
-        return documentosAdjuntosParaEmail;
-    }
-    public void setDocumentosAdjuntosParaEmail(String documentosAdjuntosParaEmail) {
-        this.documentosAdjuntosParaEmail = documentosAdjuntosParaEmail;
-    }
+	public void setNumSolicitud(Long numSolicitud) {
+		this.numSolicitud = numSolicitud;
+	}
 
-    public List<DatosDocumentosAdjuntos> getListaDocumentosAdjuntos() {
-        return listaDocumentosAdjuntos;
-    }
+	public String getEmailEPS() {
+		return emailEPS;
+	}
 
-    public void setListaDocumentosAdjuntos(List<DatosDocumentosAdjuntos> listaDocumentosAdjuntos) {
-        this.listaDocumentosAdjuntos = listaDocumentosAdjuntos;
-    }    
+	public void setEmailEPS(String emailEPS) {
+		this.emailEPS = emailEPS;
+	}
 
-    public TO_SuministroHeader getSuministroHeader() {
-        return suministroHeader;
-    }
+	public String getDocumentosAdjuntosParaEmail() {
+		return documentosAdjuntosParaEmail;
+	}
 
-    public void setSuministroHeader(TO_SuministroHeader suministroHeader) {
-        this.suministroHeader = suministroHeader;
-    }       
+	public void setDocumentosAdjuntosParaEmail(String documentosAdjuntosParaEmail) {
+		this.documentosAdjuntosParaEmail = documentosAdjuntosParaEmail;
+	}
 
-    public String getMensaje() {
-        return mensaje;
-    }
+	public List<DatosDocumentosAdjuntos> getListaDocumentosAdjuntos() {
+		return listaDocumentosAdjuntos;
+	}
 
-    public void setMensaje(String mensaje) {
-        this.mensaje = mensaje;
-    }    
+	public void setListaDocumentosAdjuntos(List<DatosDocumentosAdjuntos> listaDocumentosAdjuntos) {
+		this.listaDocumentosAdjuntos = listaDocumentosAdjuntos;
+	}
 
-    public Double getCostoFactibilidadAgua() {
-        return costoFactibilidadAgua;
-    }
+	public TO_SuministroHeader getSuministroHeader() {
+		return suministroHeader;
+	}
 
-    public void setCostoFactibilidadAgua(Double costoFactibilidadAgua) {
-        this.costoFactibilidadAgua = costoFactibilidadAgua;
-    }
+	public void setSuministroHeader(TO_SuministroHeader suministroHeader) {
+		this.suministroHeader = suministroHeader;
+	}
 
-    public Double getCostoFactibilidadDesague() {
-        return costoFactibilidadDesague;
-    }
+	public String getMensaje() {
+		return mensaje;
+	}
 
-    public void setCostoFactibilidadDesague(Double costoFactibilidadDesague) {
-        this.costoFactibilidadDesague = costoFactibilidadDesague;
-    }    
+	public void setMensaje(String mensaje) {
+		this.mensaje = mensaje;
+	}
+
+	public Double getCostoFactibilidadAgua() {
+		return costoFactibilidadAgua;
+	}
+
+	public void setCostoFactibilidadAgua(Double costoFactibilidadAgua) {
+		this.costoFactibilidadAgua = costoFactibilidadAgua;
+	}
+
+	public Double getCostoFactibilidadDesague() {
+		return costoFactibilidadDesague;
+	}
+
+	public void setCostoFactibilidadDesague(Double costoFactibilidadDesague) {
+		this.costoFactibilidadDesague = costoFactibilidadDesague;
+	}
 }

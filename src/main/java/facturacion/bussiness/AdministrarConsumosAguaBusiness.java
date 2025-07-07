@@ -1,35 +1,31 @@
-/*
- * To change this template, choose Tools | Templates
- * and open the template in the editor.
- */
 package facturacion.bussiness;
 
 import catastro.dao.AdministrarTablasDAO;
 import comercial.entity.TbAvanceCicloConsumoImporte;
 import comercial.entity.TbPeriodo;
 import comercial.helper.Sesion;
-import exceptions.ExceptionComercial;
 import facturacion.dao.AdministrarConsumosAguaDAOLocal;
-import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.List;
 import medicion.dao.AdministrarPadronLecturasDAOLocal;
 import org.hibernate.Session;
-import org.hibernate.transform.Transformers;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Repository;
 import seguridad.servicios.ServicioUsuario;
-import to.TO_GestionCobranzaTotales;
-import to.TO_GestionMedicionConsumosTotales;
 
 /**
  *
  * @author kelly
  */
+
+@Repository("administrarConsumosAguaBusiness")
 public class AdministrarConsumosAguaBusiness implements AdministrarConsumosAguaBusinessLocal {
 
     AdministrarConsumosAguaDAOLocal administrarConsumosAguaDAOLocal;
+    
     @Autowired
     private ServicioUsuario servicioUsuario;
+    
     AdministrarTablasDAO administrarTablasDAO;
     AdministrarPadronLecturasDAOLocal administrarPadronLecturasDAOLocal;
 

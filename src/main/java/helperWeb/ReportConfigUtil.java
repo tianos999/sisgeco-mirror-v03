@@ -4,8 +4,8 @@ import java.io.File;
 import java.io.PrintWriter;
 import java.util.Map;
 import javax.faces.FacesException;
-import javax.servlet.ServletContext;
-import javax.servlet.ServletOutputStream;
+import jakarta.servlet.ServletContext;
+import jakarta.servlet.ServletOutputStream;
 import net.sf.jasperreports.engine.JRAbstractExporter;
 import net.sf.jasperreports.engine.JRDataSource;
 import net.sf.jasperreports.engine.JRException;
@@ -25,7 +25,7 @@ public class ReportConfigUtil {
 	 */
 		
 	private static void setCompileTempDir(ServletContext context, String uri) {
-		//System.setProperty("jasper.reports.compile.temp", context.getRealPath(uri));
+		
 	}
 		
 	/*
