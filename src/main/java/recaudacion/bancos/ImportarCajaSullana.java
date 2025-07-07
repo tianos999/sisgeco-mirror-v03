@@ -37,9 +37,8 @@ public class ImportarCajaSullana implements MetodosImportacion<RegistroInterpret
 	@Override
 	public ArchivoInterpretado<RegistroInterpretadoCajaSullana> ImportarArchivo(String archivo)
 			throws FileNotFoundException, IOException, ParseException {
-		ArchivoInterpretado<RegistroInterpretadoCajaSullana> ai = new ArchivoInterpretado();
-		try {
-			BufferedReader buf = new BufferedReader(new FileReader(archivo));
+		ArchivoInterpretado<RegistroInterpretadoCajaSullana> ai = new ArchivoInterpretado<RegistroInterpretadoCajaSullana>();
+		try (BufferedReader buf = new BufferedReader(new FileReader(archivo))) {
 			String string;
 			// ai.setCuentaEPS(leerPrimeraLinea(buf.readLine()));
 			buf.readLine();

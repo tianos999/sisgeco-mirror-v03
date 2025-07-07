@@ -153,14 +153,14 @@ public class ReconsideracionBusiness implements ReconsideracionBusinessLocal {
 			if (tbReclamosResoluciones != null) {
 				Fecha fechaResolucion = new Fecha(tbReclamosResoluciones.getFechaProceso());
 				int diasNotificacionResolucionReclamo = 10;
-				fechaNotificacionResolucion = Funciones.obtenerFechaVencimientoSoloDiasHabiles(fechaResolucion,
+				fechaNotificacionResolucion = Funciones.obtenerFechaVencimientoSoloDíasHabiles(fechaResolucion,
 						diasNotificacionResolucionReclamo);
 				Fecha fechaActual = new Fecha();
 				int diasMaxNotificarResolucionRecursoReconsideracion = Parametro.numDiasMaximoParaAtenderReconsideracion
-						.getInt() + Parametro.NumDiasMaximoParaNotificarResolucion.getInt(); // 15 dÃ­as para resolver y
-																								// 10 dÃ­as para
+						.getInt() + Parametro.NumDiasMaximoParaNotificarResolucion.getInt(); // 15 días para resolver y
+																								// 10 días para
 																								// notificar
-				fechaMaxNotificacionResolucionRecursoReconsideracion = Funciones.obtenerFechaVencimientoSoloDiasHabiles(
+				fechaMaxNotificacionResolucionRecursoReconsideracion = Funciones.obtenerFechaVencimientoSoloDíasHabiles(
 						fechaActual, diasMaxNotificarResolucionRecursoReconsideracion);
 			}
 			reconsideracion.setFechaNotifica(fechaNotificacionResolucion);
@@ -315,12 +315,12 @@ public class ReconsideracionBusiness implements ReconsideracionBusinessLocal {
 		String idEstadoReclamoT = tbReclamo.getIdEstadoReclamoT();
 		if (!Parametro.IdEstadoReclamo_NEGOCIACION_RECLAMO_REALIZADA.compare(idEstadoReclamoT)
 				&& !Parametro.IdEstadoReclamo_APELACION.compare(idEstadoReclamoT))
-			throw new ExceptionComercial("EL RECLAMO Nro " + tbReclamo.getIdCorrReclamo() + " SE ENCUENTRA EN ESTADO: "
+			throw new ExceptionComercial("EL RECLAMO N° " + tbReclamo.getIdCorrReclamo() + " SE ENCUENTRA EN ESTADO: "
 					+ Parametro.getEstadoReclamo(idEstadoReclamoT).getDescripcion());
 		TbNegociacion tbNegociacion = tbReclamo.getTbNegociacion();
 		if (tbNegociacion == null)
 			throw new ExceptionComercial(
-					"RECLAMO Nro " + tbReclamo.getIdCorrReclamo() + " NO CUENTA CON UNA NEGOCIACION");
+					"RECLAMO N° " + tbReclamo.getIdCorrReclamo() + " NO CUENTA CON UNA NEGOCIACION");
 		// Solo hay una resolucion por negociacion
 		// Collection<TbReclamosResoluciones> tbReclamosResolucionesCollection =
 		// tbNegociacion.getTbReclamosResolucionesCollection();
@@ -330,12 +330,12 @@ public class ReconsideracionBusiness implements ReconsideracionBusinessLocal {
 				&& !tbRecursoApelacion.getIdEstadoApelacionT().equals(Parametro.IdEstadoApelacion_ANULADO.getVal())
 				&& !tbRecursoApelacion.getIdEstadoApelacionT()
 						.equals(Parametro.IdEstadoApelacion_RECALIFICADO_RECONSIDERACION.getVal()))
-			throw new ExceptionComercial("RECLAMO Nro " + tbReclamo.getIdCorrReclamo()
-					+ " YA CUENTA CON UN RECURSO DE APELACION Nro " + tbRecursoApelacion.getIdCorrRecursoApelacion());
+			throw new ExceptionComercial("RECLAMO N° " + tbReclamo.getIdCorrReclamo()
+					+ " YA CUENTA CON UN RECURSO DE APELACION N° " + tbRecursoApelacion.getIdCorrRecursoApelacion());
 		TbRecursoReconsideracion tbRecursoReconsideracion = tbReclamo.getTbRecursoReconsideracion();
 		if (tbRecursoReconsideracion != null)
 			throw new ExceptionComercial(
-					"RECLAMO Nro " + tbReclamo.getIdCorrReclamo() + " YA CUENTA CON UN RECURSO DE RECONSIDERACIÃ“N Nro "
+					"RECLAMO N° " + tbReclamo.getIdCorrReclamo() + " YA CUENTA CON UN RECURSO DE RECONSIDERACIÓN N° "
 							+ tbRecursoReconsideracion.getIdCorrRecursoReconsideracion());
 	}
 
@@ -493,7 +493,7 @@ public class ReconsideracionBusiness implements ReconsideracionBusinessLocal {
 		if (!tbRecursoReconsideracion.getFlagEsExtemporaneo()) {
 			if (tbRecursoReconsideracion.getFlagUsuarioSolicitaContrastacion()
 					&& tbReclamo.getFlagUsuarioSolicitaContrastacion()) {
-				throw new ExceptionReclamos("USUARIO YA SOLICITÃ“ CONTRASTACIÃ“N AL PRESENTAR EL RECLAMO");
+				throw new ExceptionReclamos("USUARIO YA SOLICITÓ CONTRASTACIÓN AL PRESENTAR EL RECLAMO");
 			}
 			if (tbRecursoReconsideracion.getFlagUsuarioSolicitaContrastacion()) {
 				verlog.debug("SI SOLICITA CNTRASTACION");
@@ -618,7 +618,7 @@ public class ReconsideracionBusiness implements ReconsideracionBusinessLocal {
 		List<TbRecursoReconsideracionPruebas> listaReconsideracionPruebases = new ArrayList<TbRecursoReconsideracionPruebas>();
 		/*
 		 * LAS PRUEBAS DEL RECLAMO YA NO DEBEN REGISTRARSE COMO PRUEBAS EN EL RECURSO DE
-		 * RECONSIDERACIÃ“N. EN EL RECURSO DE RECONSIDERACIÃ“N VAN NUEVAS PRUEBAS O SIN
+		 * RECONSIDERACIÓN. EN EL RECURSO DE RECONSIDERACIÓN VAN NUEVAS PRUEBAS O SIN
 		 * PRUEBAS(ES DE PURO DERECHO). Collection<TbReclamoPruebas>
 		 * tbReclamoPruebasCollection = tbReclamo.getTbReclamoPruebasCollection(); for
 		 * (TbReclamoPruebas tbReclamoPruebas : tbReclamoPruebasCollection) {
@@ -725,7 +725,7 @@ public class ReconsideracionBusiness implements ReconsideracionBusinessLocal {
 			tbSeguimientoRecursoRecosideracion.setTareaAreaSiguiente(ddr.getTareaAreaSiguiente());
 			tbSeguimientoRecursoRecosideracion.setIdAreaSiguienteT(ddr.getIdAreaSiguiente());
 			tbSeguimientoRecursoRecosideracion.setIdUsuario(ddr.getIdusuario());
-			// No debe modificarse el estado de la resolucion
+			// No debe modificarse el estado de la resolución
 			// tbRecursoReconsideracion.setIdEstadoReconsideracionT(Parametro.IdEstadoReconsideracion_EN_ATENCION.getVal());
 			tbSeguimientoRecursoRecosideracion.setTbRecursoReconsideracion(tbRecursoReconsideracion);
 			if (Parametro.IdArea_CLIENTE.compare(tbSeguimientoRecursoRecosideracion.getIdAreaSiguienteT()))

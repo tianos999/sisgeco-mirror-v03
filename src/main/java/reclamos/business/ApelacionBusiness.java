@@ -105,11 +105,11 @@ public class ApelacionBusiness implements ApelacionBusinessLocal {
 			int idAreaActualReclamo = Integer.parseInt(tbSeguimientoRecursoApelacion.getIdAreaSiguienteT());
 			if (idArea != idAreaActualReclamo) {
 				throw new ExceptionReclamos("La apelacion num. " + numApelacion
-						+ " no puede ser atendido por esta area, ACTUALMENTE SE ENCUENTRA EN √ÅREA "
+						+ " no puede ser atendido por esta area, ACTUALMENTE SE ENCUENTRA EN ¡REA "
 						+ Parametro.getArea(String.valueOf(idAreaActualReclamo)).getDescripcion() + ".");
 			}
 			if (Parametro.IdEstadoApelacion_ATENDIDO.compare(tbRecursoApelacion.getIdEstadoApelacionT())) {
-				throw new ExceptionReclamos("Apelacion Nro " + numApelacion + " ya termino el proceso");
+				throw new ExceptionReclamos("Apelacion N∞ " + numApelacion + " ya termino el proceso");
 			}
 			if (!Parametro.IdEstadoApelacion_ATENDIDO.compare(tbRecursoApelacion.getIdEstadoApelacionT())) { // ||
 																												// Parametro.IdEstadoApelacion_RECEPCIONADO.compare(tbRecursoApelacion.getIdEstadoApelacionT())
@@ -137,7 +137,7 @@ public class ApelacionBusiness implements ApelacionBusinessLocal {
 				ra.setDireccion(direccion);
 				ra.setDesReclamo(desReclamo);
 			} else
-				throw new ExceptionReclamos("LA APELACION Nro " + numApelacion + " YA SE ECUENTRA ATENDIDA.");
+				throw new ExceptionReclamos("LA APELACION N ∞ " + numApelacion + " YA SE ECUENTRA ATENDIDA.");
 		} finally {
 			Sesion.cerrarSession(s);
 		}
@@ -162,7 +162,7 @@ public class ApelacionBusiness implements ApelacionBusinessLocal {
 //            if (!Parametro.IdEstadoApelacion_RECEPCIONADO.compare(tbRecursoApelacion.getIdEstadoApelacionT()) && !Parametro.IdEstadoApelacion_EN_ATENCION.compare(tbRecursoApelacion.getIdEstadoApelacionT())) {
 			if (tbRecursoApelacion.getIdUsuarioEnvioExpedienteSunass() != null)
 				throw new ExceptionReclamos(
-						"APELACION Nro " + numApelacion + " YA TIENE REGISTRADO EL ENV√çO DE EXPEDIENTE A SUNASS.");
+						"APELACION N∞ " + numApelacion + " YA TIENE REGISTRADO EL ENVÕO DE EXPEDIENTE A SUNASS.");
 			// else throw new ExceptionReclamos("APELACION NUM. " + numApelacion + " NO
 			// PUEDE SER ENVIADA A SUNASS POR ENCONTRARSE
 			// "+Parametro.getEstadoApelacion(tbRecursoApelacion.getIdEstadoApelacionT()).getDescripcion());
@@ -238,9 +238,9 @@ public class ApelacionBusiness implements ApelacionBusinessLocal {
 			tbRecursoApelacion.setTbReclamo(tbReclamo);
 			List<TbRecursoApelacionPruebas> listaReconsideracionPruebases = new ArrayList<TbRecursoApelacionPruebas>();
 			/*
-			 * LAS PRUEBAS DEL RECLAMO Y DEL RECURSO DE RECONSIDERACI√ìN YA NO DEBEN
-			 * REGISTRARSE COMO PRUEBAS EN EL RECURSO DE APELACI√ìN. EN EL RECURSO DE
-			 * APELACI√ìN VAN NUEVAS PRUEBAS. Collection<TbReclamoPruebas>
+			 * LAS PRUEBAS DEL RECLAMO Y DEL RECURSO DE RECONSIDERACI”N YA NO DEBEN
+			 * REGISTRARSE COMO PRUEBAS EN EL RECURSO DE APELACI”N. EN EL RECURSO DE
+			 * APELACI”N VAN NUEVAS PRUEBAS. Collection<TbReclamoPruebas>
 			 * tbReclamoPruebasCollection = tbReclamo.getTbReclamoPruebasCollection(); for
 			 * (TbReclamoPruebas tbReclamoPruebas : tbReclamoPruebasCollection) {
 			 * TbRecursoApelacionPruebas tbRecursoApelacionPruebas = new
@@ -349,8 +349,8 @@ public class ApelacionBusiness implements ApelacionBusinessLocal {
 			tbSeguimientoRecursoApelacion.setFechaTareaRealizada(Fecha.getDate(ddr.getFechaTareaRealizada()));
 			tbSeguimientoRecursoApelacion.setIdAreaActualT(ddr.getIdAreaActual());
 			tbSeguimientoRecursoApelacion.setTareaAreaActual(
-					"ENVIO DE EXPEDIENTE A SUNASS DE APELACION Nro " + tbRecursoApelacion.getIdCorrRecursoApelacion()
-							+ ", DE RECLAMO Nro " + tbRecursoApelacion.getTbReclamo().getIdCorrReclamo());
+					"ENVIO DE EXPEDIENTE A SUNASS DE APELACION N∞ " + tbRecursoApelacion.getIdCorrRecursoApelacion()
+							+ ", DE RECLAMO N∞ " + tbRecursoApelacion.getTbReclamo().getIdCorrReclamo());
 			tbSeguimientoRecursoApelacion.setTareaAreaSiguiente(ddr.getTareaAreaSiguiente());
 			tbSeguimientoRecursoApelacion.setIdAreaSiguienteT(ddr.getIdAreaSiguiente());
 			tbSeguimientoRecursoApelacion.setIdUsuario(ddr.getIdusuario());
@@ -520,7 +520,7 @@ public class ApelacionBusiness implements ApelacionBusinessLocal {
 		// REGISTRANDO COMPORTAMIENTO COMERCIAL
 		if (tbRecursoApelacion.getNumInscripcion() != null) {
 			TbComportamientoComercial comportamientoComercial = new TbComportamientoComercial();
-			comportamientoComercial.setDescripcion("REGISTRO DE ENV√çO DE APELACI√ìN A SUNASS DE RECLAMO Nro "
+			comportamientoComercial.setDescripcion("REGISTRO DE ENVÕO DE APELACI”N A SUNASS DE RECLAMO N∞ "
 					+ tbRecursoApelacion.getTbReclamo().getIdCorrReclamo() + ", POR USUARIO "
 					+ servicioUsuario.getDniUsuario() + " - " + servicioUsuario.getUsuarioLogueado());
 			comportamientoComercial.setFechaProceso(new Date());

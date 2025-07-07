@@ -48,9 +48,8 @@ public class ImportarContinental implements MetodosImportacion<RegistroInterpret
 	@Override
 	public ArchivoInterpretado<RegistroInterpretadoContinental> ImportarArchivo(String archivo)
 			throws FileNotFoundException, IOException, ParseException {
-		ArchivoInterpretado<RegistroInterpretadoContinental> ai = new ArchivoInterpretado();
-		try {
-			BufferedReader buf = new BufferedReader(new FileReader(archivo));
+		ArchivoInterpretado<RegistroInterpretadoContinental> ai = new ArchivoInterpretado<RegistroInterpretadoContinental>();
+		try (BufferedReader buf = new BufferedReader(new FileReader(archivo))) {
 			String string;
 //            ai.setFechaCobranza(leerPrimeraLinea(buf.readLine()));
 			leerPrimeraLinea(buf.readLine());
@@ -88,7 +87,7 @@ public class ImportarContinental implements MetodosImportacion<RegistroInterpret
 	 */
 	@Override
 	public Date leerPrimeraLinea(String linea) {
-		Long rpta = null;
+		
 		try {
 			StringBuilder fechaCobranza = new StringBuilder();
 			fechaCobranza.append(linea.substring(25, 27)).append("/");
