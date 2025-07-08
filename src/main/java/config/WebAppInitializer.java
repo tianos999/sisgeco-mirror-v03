@@ -5,9 +5,11 @@ import config.hibernate.HibernateConfig;
 import config.security.SecurityConfig;
 import jakarta.servlet.DispatcherType;
 import jakarta.servlet.FilterRegistration;
+import jakarta.servlet.Servlet;
 import jakarta.servlet.ServletContext;
 import jakarta.servlet.ServletRegistration;
 import jakarta.servlet.SessionCookieConfig;
+import org.directwebremoting.servlet.DwrServlet;
 import org.springframework.web.WebApplicationInitializer;
 import org.springframework.web.context.ContextLoaderListener;
 import org.springframework.web.context.support.AnnotationConfigWebApplicationContext;
@@ -28,7 +30,6 @@ public class WebAppInitializer implements WebApplicationInitializer {
     AnnotationConfigWebApplicationContext rootContext = new AnnotationConfigWebApplicationContext();
     rootContext.register(
         DataSourceConfig.class,
-        DataSourceConfig.class,
         HibernateConfig.class,
         SecurityConfig.class,
         WebFlowConfig.class
@@ -43,7 +44,7 @@ public class WebAppInitializer implements WebApplicationInitializer {
     dispatcherContext.register(WebMvcConfig.class);
     ServletRegistration.Dynamic dispatcher = servletContext.addServlet("dispatcher", new DispatcherServlet(dispatcherContext));
     dispatcher.setLoadOnStartup(2);
-    dispatcher.addMapping("*.htm");
+    dispatcher.addMapping("/", "*.htm");
 
     ServletRegistration.Dynamic dwr = servletContext.addServlet("dwr-invoker", "org.directwebremoting.servlet.DwrServlet");
     dwr.setInitParameter("debug", "true");
@@ -66,8 +67,7 @@ public class WebAppInitializer implements WebApplicationInitializer {
     servletContext.addFilter("SetCharacterEncodingFilter", encodingFilter)
         .addMappingForUrlPatterns(EnumSet.of(DispatcherType.REQUEST), false, "/*");
 
-    FilterRegistration.Dynamic navegadorFilter = servletContext.addFilter("filtroNavegador",
-        String.valueOf(new FiltroNavegador()));
+    FilterRegistration.Dynamic navegadorFilter = servletContext.addFilter("filtroNavegador", new FiltroNavegador());
     navegadorFilter.addMappingForUrlPatterns(EnumSet.of(DispatcherType.REQUEST), false, "/*");
 
     servletContext.setSessionTimeout(35);
@@ -75,26 +75,5 @@ public class WebAppInitializer implements WebApplicationInitializer {
     cookieConfig.setName("SISGECOID");
 
     servletContext.setInitParameter("welcomeFile", "redirect.jsp");
-
-    /*
-    // Contexto raiz
-    AnnotationConfigWebApplicationContext rootContext = new AnnotationConfigWebApplicationContext();
-    rootContext.register(HibernateConfig.class, DataSourceConfig.class, SecurityConfig.class);
-    servletContext.addListener(new ContextLoaderListener(rootContext));
-
-    // Dispatcher Servlet para MVC
-    AnnotationConfigWebApplicationContext dispatcherContext = new AnnotationConfigWebApplicationContext();
-    dispatcherContext.register(WebMvcConfig.class);
-
-    ServletRegistration.Dynamic dispatcher = servletContext.addServlet("dispatcher",
-        new DispatcherServlet(dispatcherContext));
-    dispatcher.setLoadOnStartup(1);
-    dispatcher.addMapping("*.htm");
-
-    // Registra DwrServlet - usa cast a Servlet para Jakarta EE 11
-    Servlet dwrServletInstance = (Servlet) new DwrServlet();
-    ServletRegistration.Dynamic dwrServlet = servletContext.addServlet("dwrServlet", dwrServletInstance);
-    dwrServlet.addMapping("/dwr/*");
-    dwrServlet.setLoadOnStartup(2);*/
   }
 }
