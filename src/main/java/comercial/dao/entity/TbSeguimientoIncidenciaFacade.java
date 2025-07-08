@@ -7,7 +7,7 @@ package comercial.dao.entity;
 
 import comercial.entity.TbSeguimientoIncidencia;
 import java.util.List;
-import org.hibernate.Query;
+import org.hibernate.query.Query;
 import org.hibernate.Session;
 
 /**
@@ -24,7 +24,7 @@ public class TbSeguimientoIncidenciaFacade extends AbstractFacade<TbSeguimientoI
     public List<TbSeguimientoIncidencia> getAccionesPorIncidencia(Session s, Long numIncidencia) throws Exception {
         List<TbSeguimientoIncidencia> lista = null;
         try {
-            Query consulta = s.createQuery("FROM TbSeguimientoIncidencia as si where si.tbIncidencia.idCorrTbIncidencia=? order by si.fechaAccionRealizada DESC").setLong(0, numIncidencia);
+            Query consulta = s.createQuery("FROM TbSeguimientoIncidencia as si where si.tbIncidencia.idCorrTbIncidencia=? order by si.fechaAccionRealizada DESC").setParameter(0, numIncidencia);
             if (consulta.list() != null) {
                 lista = consulta.list();
             }

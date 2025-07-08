@@ -238,7 +238,7 @@ public class ApelacionBusiness implements ApelacionBusinessLocal {
 			tbRecursoApelacion.setTbReclamo(tbReclamo);
 			List<TbRecursoApelacionPruebas> listaReconsideracionPruebases = new ArrayList<TbRecursoApelacionPruebas>();
 			/*
-			 * LAS PRUEBAS DEL RECLAMO Y DEL RECURSO DE RECONSIDERACIÓN YA NO DEBEN
+			 * LAS PRUEBAS DEL RECLAMO Y DEL RECURSO DE RECONSIDERACION YA NO DEBEN
 			 * REGISTRARSE COMO PRUEBAS EN EL RECURSO DE APELACIÓN. EN EL RECURSO DE
 			 * APELACIÓN VAN NUEVAS PRUEBAS. Collection<TbReclamoPruebas>
 			 * tbReclamoPruebasCollection = tbReclamo.getTbReclamoPruebasCollection(); for

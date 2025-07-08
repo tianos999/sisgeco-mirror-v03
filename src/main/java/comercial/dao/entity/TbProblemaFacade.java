@@ -1,7 +1,3 @@
-/*
- * To change this template, choose Tools | Templates
- * and open the template in the editor.
- */
 package comercial.dao.entity;
 
 import static comercial.dao.entity.AbstractFacade.verlog;
@@ -14,10 +10,9 @@ import exceptions.ExceptionComercial;
 import java.util.Calendar;
 import java.util.Date;
 import java.util.List;
-import org.hibernate.Criteria;
 import org.hibernate.Session;
-import org.hibernate.criterion.Expression;
-import org.hibernate.criterion.Order;
+import org.hibernate.query.Query;
+
 import pojo.TableBeanBinding_Problemas_Para_Finalizar;
 
 /**
@@ -47,7 +42,7 @@ public class TbProblemaFacade extends AbstractFacade<TbProblema> implements TbPr
         List<TableBeanBinding_Problemas_Para_Finalizar> listaProblemasParaFinalizar = null;
         try {
             // parametrizado para luego poder traer listas
-            listaProblemasParaFinalizar = s.getNamedQuery("TableBeanBinding_Problemas_Para_Finalizar.buscar_problemas_para_finalizar").setLong(0, 0).setInteger(1, 0).setInteger(2, 0).setDate(3, null).setDate(4, null).list();
+            listaProblemasParaFinalizar = s.getNamedQuery("TableBeanBinding_Problemas_Para_Finalizar.buscar_problemas_para_finalizar").setParameter(0, 0).setParameter(1, 0).setParameter(2, 0).setParameter(3, null).setParameter(4, null).list();
             System.out.println("TableBeanBinding_Problemas_Para_Finalizar: " + listaProblemasParaFinalizar.size());
         } catch (Exception ex) {
             verlog.error("Error buscarProblemasParaFinalizar: " + ex.getMessage(), ex);
@@ -69,7 +64,7 @@ public class TbProblemaFacade extends AbstractFacade<TbProblema> implements TbPr
         tbProblema.setFlagPendiente(Boolean.FALSE);
         tbProblema.setFechaFinalizado(fecha);
         tbProblema.setFlagFinalizadoAutomatico(Boolean.TRUE);
-        s.update(tbProblema);
+        s.merge(tbProblema);
         s.flush();
     }
         
@@ -105,7 +100,7 @@ public class TbProblemaFacade extends AbstractFacade<TbProblema> implements TbPr
             s.flush();
             tbProblema.setNumSeguimientoUlt(Integer.parseInt(tbSeguimientoProblema.getIdCorrSeguimientoProblemas().toString()));
             tbProblema.setFechaSeguimientoUlt(fecha);
-            s.update(tbProblema);
+            s.merge(tbProblema);
             s.flush();
                     
     }
@@ -113,7 +108,16 @@ public class TbProblemaFacade extends AbstractFacade<TbProblema> implements TbPr
     //Copiado de ProblemaDao.java
     public TbSeguimientoProblema buscarUltimoSeguimientoProblema(Session s, long numProblema) {
         
-        Criteria criteria = s.createCriteria(TbSeguimientoProblema.class).add(Expression.eq("tbProblema.idCorrTbProblemas", numProblema)).addOrder(Order.desc("idCorrSeguimientoProblemas")).setMaxResults(1);
+        String hql = """
+			FROM TbSeguimientoProblema t
+			WHERE t.tbProblema.idCorrTbProblemas = :tbProblema.idCorrTbProblemas
+			ORDER BY t.idCorrSeguimientoProblemas DESC
+			""";
+    	
+        Query criteria = s.createQuery(hql, TbSeguimientoProblema.class)
+    		.setParameter("tbProblema.idCorrTbProblemas", numProblema)
+			.setMaxResults(1);
+    		
         TbSeguimientoProblema tbSeguimientoProblema = (TbSeguimientoProblema) criteria.uniqueResult();
         return tbSeguimientoProblema;
     }

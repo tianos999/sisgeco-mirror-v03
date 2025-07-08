@@ -11,11 +11,9 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Iterator;
 import java.util.List;
-import org.hibernate.Criteria;
 import org.hibernate.FetchMode;
 import org.hibernate.Session;
-import org.hibernate.criterion.Expression;
-import org.hibernate.criterion.Restrictions;
+import org.hibernate.query.Query;
 
 /**
  *
@@ -30,7 +28,15 @@ public class TbCompraValesFacade extends AbstractFacade<TbCompraVales> implement
     @Override
     public TbCompraVales buscarPorSolicitud(Session s, long numSolicitud) throws RuntimeException {
         TbCompraVales tbCompraVales = null;
-        Object uniqueResult = s.createCriteria(TbCompraVales.class).add(Expression.eq("tbSolicitudServicio.numSolicitud", numSolicitud)).uniqueResult();
+        
+        String hql = """
+			FROM TbCompraVales cv 
+			WHERE cv.tbSolicitudServicio.numSolicitud = :tbSolicitudServicio.numSolicitud""";
+        
+        Object uniqueResult = s.createQuery(hql, TbCompraVales.class)
+    		.setParameter("tbSolicitudServicio.numSolicitud", numSolicitud)
+			.uniqueResult();
+			
         if (uniqueResult != null) {
             tbCompraVales = (TbCompraVales) uniqueResult;
         }
@@ -42,19 +48,29 @@ public class TbCompraValesFacade extends AbstractFacade<TbCompraVales> implement
         List<TbCompraVales> lista;
         boolean flagRecupero = true;
         boolean flagRecuperoRecuperado = false;
-        Criteria criteria = s.createCriteria(TbCompraVales.class);
-        criteria.setFetchMode("tbSolicitudServicio", FetchMode.JOIN);
-        criteria.add(Expression.eq("numInscripcion", BigInteger.valueOf(numInscripcion)));
-        criteria.add(Expression.eq("flagRecupero", flagRecupero));
-        criteria.add(Expression.eq("flagRecuperoRecuperado", flagRecuperoRecuperado));
+        
+        String hql = """
+        	FROM TbCompraVales cv 
+        	WHERE cv.tbSolicitudServicio.numInscripcion = :numInscripcion 
+			AND cv.flagRecupero = :flagRecupero 
+			AND cv.flagRecuperoRecuperado = :flagRecuperoRecuperado 
+			ORDER BY cv.fechaCreacion DESC""";
+        
+        Query criteria = s.createQuery(hql, TbCompraVales.class);
+        //criteria.setFetchMode("tbSolicitudServicio", FetchMode.JOIN); // TODO JAFETH
+        criteria.setParameter("numInscripcion", BigInteger.valueOf(numInscripcion));
+        criteria.setParameter("flagRecupero", flagRecupero);
+        criteria.setParameter("flagRecuperoRecuperado", flagRecuperoRecuperado);
         lista = criteria.list();
         Iterator<TbCompraVales> itVales = lista.iterator();
-        while(itVales.hasNext()){
+        
+        while (itVales.hasNext()) {
             TbCompraVales compraVale = itVales.next();
-            if(Parametro.IdEstadoAtencionSolicitudT_ANULADO.compare(compraVale.getTbSolicitudServicio().getIdEstadoAtencionT())){
+            if (Parametro.IdEstadoAtencionSolicitudT_ANULADO.compare(compraVale.getTbSolicitudServicio().getIdEstadoAtencionT())) {
                 itVales.remove();
             }
         }
+        
         return lista;
     }
 }

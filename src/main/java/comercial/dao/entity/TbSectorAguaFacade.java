@@ -1,19 +1,9 @@
-/*
- * To change this template, choose Tools | Templates
- * and open the template in the editor.
- */
 package comercial.dao.entity;
 
 import comercial.entity.TbSectorAgua;
 import comercial.entity.TbSectorCalidadAgua;
-import java.util.HashMap;
 import java.util.List;
-import java.util.Map;
-import org.hibernate.FetchMode;
 import org.hibernate.Session;
-import org.hibernate.criterion.Expression;
-import org.hibernate.criterion.Order;
-import org.hibernate.criterion.Restrictions;
 
 public class TbSectorAguaFacade extends AbstractFacade<TbSectorAgua> implements TbSectorAguaFacadeLocal {
 
@@ -24,37 +14,87 @@ public class TbSectorAguaFacade extends AbstractFacade<TbSectorAgua> implements 
     @Override
     public List<TbSectorAgua> buscarSectorAgua(Session s, int idProvincia, int idDistrito) throws RuntimeException {
         List<TbSectorAgua> lista = null;
-        lista = s.createCriteria(TbSectorAgua.class).add(Expression.eq("tbSectorAguaPK.idProvincia", idProvincia)).add(Expression.eq("tbSectorAguaPK.idDistrito", idDistrito)).setFetchMode("tbDistrito", FetchMode.JOIN).list();
+        
+        String hql = """
+			from TbSectorAgua
+			where tbSectorAguaPK.idProvincia = :tbSectorAguaPK.idProvincia
+			and tbSectorAguaPK.idDistrito = :tbSectorAguaPK.idDistrito
+		""";
+        
+        lista = s.createNamedQuery(hql, TbSectorAgua.class)
+    		.setParameter("tbSectorAguaPK.idProvincia", idProvincia)
+    		.setParameter("tbSectorAguaPK.idDistrito", idDistrito)
+    		//.setFetchMode("tbDistrito", FetchMode.JOIN) // TODO JAFETH
+    		.list();
+        
         return lista;
     }
 
     @Override
     public List<TbSectorAgua> buscarSectorAgua(Session s, int idProvincia) throws RuntimeException {
         List<TbSectorAgua> lista = null;
-        lista = s.createCriteria(TbSectorAgua.class).add(Expression.eq("tbSectorAguaPK.idProvincia", idProvincia)).setFetchMode("tbDistrito", FetchMode.JOIN).list();
+        
+        String hql = """
+			from TbSectorAgua
+			where tbSectorAguaPK.idProvincia = :tbSectorAguaPK.idProvincia
+		""";
+        
+        lista = s.createQuery(hql, TbSectorAgua.class)
+    		.setParameter("tbSectorAguaPK.idProvincia", idProvincia)
+    		//.setFetchMode("tbDistrito", FetchMode.JOIN) // TODO JAFETH
+    		.list();
         return lista;
     }
 
     @Override
     public List<TbSectorAgua> buscarSectorAgua(Session s) throws RuntimeException {
         List<TbSectorAgua> lista = null;
-        lista = s.createCriteria(TbSectorAgua.class).setFetchMode("tbDistrito", FetchMode.JOIN).list();
+        
+        String hql = """
+			from TbSectorAgua
+		""";
+        
+        lista = s.createQuery(hql, TbSectorAgua.class)
+    		//.setFetchMode("tbDistrito", FetchMode.JOIN)
+    		.list();
         return lista;
     }
-
+    
     @Override
     public TbSectorAgua buscarSectorAgua(Session s, int idProvincia, int idDistrito, int numSectorAgua) throws RuntimeException {
         TbSectorAgua tbSectorAgua = null;
-        tbSectorAgua = (TbSectorAgua) s.createCriteria(TbSectorAgua.class).add(Expression.eq("tbSectorAguaPK.idProvincia", idProvincia)).add(Expression.eq("tbSectorAguaPK.idDistrito", idDistrito)).add(Expression.eq("tbSectorAguaPK.numSectorAgua", numSectorAgua)).setFetchMode("tbDistrito", FetchMode.JOIN).uniqueResult();
+        
+        String hql = """
+			from TbSectorAgua
+			where tbSectorAguaPK.idProvincia = :tbSectorAguaPK.idProvincia
+			and tbSectorAguaPK.idDistrito = :tbSectorAguaPK.idDistrito
+			and tbSectorAguaPK.numSectorAgua = :tbSectorAguaPK.numSectorAgua
+		""";
+        
+        tbSectorAgua = s.createNamedQuery(hql, TbSectorAgua.class)
+    		.setParameter("tbSectorAguaPK.idProvincia", idProvincia)
+    		.setParameter("tbSectorAguaPK.idDistrito", idDistrito)
+    		.setParameter("tbSectorAguaPK.numSectorAgua", numSectorAgua)
+    		//.setFetchMode("tbDistrito", FetchMode.JOIN) // TODO JAFETH
+    		.uniqueResult();
+        
         return tbSectorAgua;
     }
     
     @Override
     public List<TbSectorAgua> buscarSectorAguaBySectorCalidad(Session s, int idSectorCalidadAgua) throws RuntimeException {
         List<TbSectorAgua> lista = null;
-        Map condiciones = new HashMap();
-        condiciones.put("tbSectorCalidadAgua", new TbSectorCalidadAgua(idSectorCalidadAgua));
-        lista = s.createCriteria(TbSectorAgua.class).add(Restrictions.allEq(condiciones)).addOrder(Order.asc("tbSectorAguaPK.numSectorAgua")).list();
+        
+        String hql = """
+			from TbSectorAgua
+			where tbSectorCalidadAgua = :tbSectorCalidadAgua
+			order by tbSectorAguaPK.numSectorAgua
+		""";
+        
+        lista = s.createNamedQuery(hql, TbSectorAgua.class)
+    		.setParameter("tbSectorCalidadAgua", new TbSectorCalidadAgua(idSectorCalidadAgua))
+    		.list();
+        
         return lista;
     }
     

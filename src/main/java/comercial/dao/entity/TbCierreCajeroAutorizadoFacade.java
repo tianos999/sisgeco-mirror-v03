@@ -6,7 +6,6 @@ package comercial.dao.entity;
 
 import comercial.entity.TbCierreCajeroAutorizado;
 import org.hibernate.Session;
-import org.hibernate.criterion.Expression;
 
 /**
  *
@@ -20,11 +19,20 @@ public class TbCierreCajeroAutorizadoFacade extends AbstractFacade<TbCierreCajer
 
     @Override
     public TbCierreCajeroAutorizado buscarRecaudadorPendiente(Session s, String dniRecaudador) throws RuntimeException {
-        //DEBE VERIFICARSE LA AUTORIZACION DE CIERRE PARA QUE OFICINA FUE AUTORIZADA.
-        TbCierreCajeroAutorizado tbCierreCajeroAutorizado = (TbCierreCajeroAutorizado) s.createCriteria(TbCierreCajeroAutorizado.class).
-                add(Expression.eq("dniRecaudador", dniRecaudador)).
-                add(Expression.eq("flagPendiente", true)).
-                setMaxResults(1).uniqueResult();
+        
+    	String hql = """
+			FROM TbCierreCajeroAutorizado tcca
+			WHERE tcca.idUsuarioRegistro = :dniRecaudador
+			AND tcca.flagPendiente = :flagPendiente
+			ORDER BY tcca.fechaRegistro DESC""";
+    	
+    	//DEBE VERIFICARSE LA AUTORIZACION DE CIERRE PARA QUE OFICINA FUE AUTORIZADA.
+        TbCierreCajeroAutorizado tbCierreCajeroAutorizado = (TbCierreCajeroAutorizado) s.createQuery(hql, TbCierreCajeroAutorizado.class)
+			.setParameter("dniRecaudador", dniRecaudador)
+			.setParameter("flagPendiente", true)
+			.setMaxResults(1)
+			.uniqueResult();
+        
         return tbCierreCajeroAutorizado;
     }
 }

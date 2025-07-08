@@ -37,9 +37,8 @@ public class ImportarSagaFalabella implements MetodosImportacion<RegistroInterpr
 	@Override
 	public ArchivoInterpretado<RegistroInterpretadoSagaFalabella> ImportarArchivo(String archivo)
 			throws FileNotFoundException, IOException, ParseException {
-		ArchivoInterpretado<RegistroInterpretadoSagaFalabella> ai = new ArchivoInterpretado();
-		try {
-			BufferedReader buf = new BufferedReader(new FileReader(archivo));
+		ArchivoInterpretado<RegistroInterpretadoSagaFalabella> ai = new ArchivoInterpretado<RegistroInterpretadoSagaFalabella>();
+		try (BufferedReader buf = new BufferedReader(new FileReader(archivo))) {
 			String string;
 			ai.setCuentaEPS(leerPrimeraLinea(buf.readLine()));
 			while ((string = buf.readLine()) != null && string.trim().length() >= 118) {
@@ -49,6 +48,9 @@ public class ImportarSagaFalabella implements MetodosImportacion<RegistroInterpr
 			throw new FileNotFoundException("No se ha podido Acceder al archivo:" + archivo);
 		} catch (IOException ex) {
 			throw new IOException("No se ha podico leer el archivo");
+		} catch (NumberFormatException e) {
+			// TODO Auto-generated catch block
+			e.printStackTrace();
 		}
 		return ai;
 	}

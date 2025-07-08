@@ -19,7 +19,7 @@ public class TbSectorFacade extends AbstractFacade<TbSectorComercial> implements
     public List<TbSectorComercial> findAllByRegCod(Session s, int regcod,int zoncod ) throws Exception{
         List<TbSectorComercial> lista = null;
         try {
-            lista=s.createQuery("from TbSectorComercial as o where o.tbSectorComercialPK.idProvincia =? and o.tbSectorComercialPK.idDistrito =?").setInteger(0, regcod).setInteger(1, zoncod).list();            
+            lista=s.createQuery("from TbSectorComercial as o where o.tbSectorComercialPK.idProvincia =? and o.tbSectorComercialPK.idDistrito =?").setParameter(0, regcod).setParameter(1, zoncod).list();            
         } catch (RuntimeException e) {            
             throw e;
         }

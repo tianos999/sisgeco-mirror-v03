@@ -15,8 +15,6 @@ import java.util.Calendar;
 import java.util.List;
 import javax.sql.DataSource;
 import org.hibernate.Session;
-import org.hibernate.criterion.Expression;
-import org.hibernate.criterion.Restrictions;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.jdbc.datasource.DataSourceTransactionManager;
@@ -40,29 +38,60 @@ public class AdministrarAsientosContabilidadDAO {
         this.dataSourceContabilidad = dsComercialContabilidad.getDataSource();
     }
 
-    public void guardarAsientoContable(Session s, long idConcepto, double cantidadConcepto, int tipoDocumento, int anio, int mes, String serie_documento, String numero_documento, String verificacion_documento, int idMomentoAsientoContable, BigDecimal precioServicio, int idProvincia, int idDistrito, Long num_inscripcion, String serie_documentoOri, String numero_documentoOri, String verificacion_documentoOri, String tipoReciboOrigen, Long numAsientoContableGenerado, Integer idProvinciaCancelado, Integer idDistritoCancelado, Integer anioOrigen,Integer mesOrigen, Integer idMomentoAsientoContableUtilizar, String cuentaContableUsar, String tipoCarteraContable) throws RuntimeException {
-//        System.out.println("idConcepto: " + idConcepto + " - cantidadConcepto: " + cantidadConcepto + " - tipoDocumento: " + tipoDocumento + " - anio_mes: " + anio + "-" + mes + " - serieDocumento: " + serie_documento + " - numero_documento: " + numero_documento + " - verificacion_documento: " + verificacion_documento + " - idMomentoAsientoContable: " + idMomentoAsientoContable + " - precioServicio: " + precioServicio + " - idProvincia: " + idProvincia + " - idDistrito: " + idDistrito + " - num_inscripcion: " + num_inscripcion + " - serie_documentoOri: " + serie_documentoOri + " - numero_documentoOri: " + numero_documentoOri + " - numAsientoContableGenerado: " + numAsientoContableGenerado + " - anioOrigen_mesOrigen: " + anioOrigen + "-" + mesOrigen + " - idMomentoAsientoContableUtilizar: " + idMomentoAsientoContableUtilizar + " - cuentaContableUsar: " + cuentaContableUsar);        
-        List<TbAsientosInterface> listaAsientosInterface = s.createCriteria(TbAsientosInterface.class).add(Expression.eq("tbConceptos.idConcepto", idConcepto)).list();
-        TbDistrito distrito = (TbDistrito) s.createCriteria(TbDistrito.class).add(Restrictions.eq("tbDistritoPK.idProvincia", idProvincia)).add(Restrictions.eq("tbDistritoPK.idDistrito", idDistrito)).uniqueResult();
+    public void guardarAsientoContable(
+		Session s, long idConcepto, double cantidadConcepto, 
+		int tipoDocumento, int anio, int mes, String serie_documento, 
+		String numero_documento, String verificacion_documento, 
+		int idMomentoAsientoContable, BigDecimal precioServicio, 
+		int idProvincia, int idDistrito, Long num_inscripcion, 
+		String serie_documentoOri, String numero_documentoOri, 
+		String verificacion_documentoOri, String tipoReciboOrigen, 
+		Long numAsientoContableGenerado, Integer idProvinciaCancelado, 
+		Integer idDistritoCancelado, Integer anioOrigen,Integer mesOrigen, 
+		Integer idMomentoAsientoContableUtilizar, String cuentaContableUsar, 
+		String tipoCarteraContable) throws RuntimeException {
+    	
+        String hql01 = """
+			FROM TbAsientosInterface t
+    		WHERE t.tbConceptos.idConcepto = :idConcepto
+        """;
+    	
+    	List<TbAsientosInterface> listaAsientosInterface = s.createNamedQuery(hql01, TbAsientosInterface.class)
+			.setParameter("tbConceptos.idConcepto", idConcepto)
+			.list();
+        
+        String hql02 = """
+        	FROM TbDistrito t
+			WHERE t.tbDistritoPK.idProvincia = :idProvincia
+			AND t.tbDistritoPK.idDistrito = :idDistrito
+        """;
+        
+        TbDistrito distrito = (TbDistrito) s.createNamedQuery(hql02, TbDistrito.class)
+    		.setParameter("tbDistritoPK.idProvincia", idProvincia)
+    		.setParameter("tbDistritoPK.idDistrito", idDistrito)
+    		.uniqueResult();
+        
         int idMomentoAsientoContableUtilizarFinal = idMomentoAsientoContable;
+        
         if (listaAsientosInterface != null && listaAsientosInterface.size() > 0) {
             for (TbAsientosInterface temp : listaAsientosInterface) {
                 if (idMomentoAsientoContable == temp.getTbAsientosInterfacePK().getIdMomento()) {
                     try {
-                        //System.out.println("GUARDANDO ASIENTO CONTABLE(Verifica 12 y 16) : idConcepto = " + idConcepto + " idMomentoAsientoContable = " + idMomentoAsientoContable);
+                        
                         long cuentaContableDebe = Long.parseLong(temp.getNroCuentaDebe());
                         long cuentaContableHaber = Long.parseLong(temp.getNroCuentaHaber());
                         long cuentaContableDebeReclas = Long.parseLong(temp.getReclasificacionCuentaDebe() != null ? !("").equals(temp.getReclasificacionCuentaDebe()) ? temp.getReclasificacionCuentaDebe() : "0" : "0");
                         long cuentaContableHaberReclas = Long.parseLong(temp.getReclasificacionCuentaHaber() != null ? !("").equals(temp.getReclasificacionCuentaHaber()) ? temp.getReclasificacionCuentaHaber() : "0" : "0");
-                        //System.out.println("cuentaContableDebe = " + cuentaContableDebe + " cuentaContableHaber = " + cuentaContableHaber + " cuentaContableDebeReclas" + cuentaContableDebeReclas + " cuentaContableHaberReclas" + cuentaContableHaberReclas);
+                        
                         String cuentaContableAPoner = "";
                         String doce = "12";
                         String dieciSeis = "16";
                         String substringCuentaContable = "";
                         TbAsientosContables tbAsientosContables = null;
-                        if(idMomentoAsientoContableUtilizar != null) idMomentoAsientoContableUtilizarFinal = idMomentoAsientoContableUtilizar;                                                
+                        
+                        if(idMomentoAsientoContableUtilizar != null) idMomentoAsientoContableUtilizarFinal = idMomentoAsientoContableUtilizar;
+                        
                         if (cuentaContableDebe > 0) {
-//                            System.out.println("idConcepto: " + idConcepto + " - cantidadConcepto: " + cantidadConcepto + " - cuentaContableDebe: " + cuentaContableDebe);
                             if (idConcepto == Parametro.IdConcepto_CAJA.getInt() && null != distrito && null != distrito.getCuentaCaja()) temp.setNroCuentaDebe(distrito.getCuentaCaja());                            
                             cuentaContableAPoner = temp.getNroCuentaDebe();
                             if(cuentaContableUsar != null){
@@ -73,30 +102,20 @@ public class AdministrarAsientosContabilidadDAO {
                             DAOTbAsientosContables.insertarAsientoContable(s, tbAsientosContables);
                         }
                         if (cuentaContableUsar == null || (cuentaContableUsar != null ? (((cuentaContableUsar.substring(0, 2)).compareTo(doce) == 0) || ((cuentaContableUsar.substring(0, 2)).compareTo(doce) == 0)) : Boolean.FALSE)) {//solo hacemos con cuentas 12 o cuando no se pase cuentaAPoner
-                            //System.out.println(" >>>cuentaContableUsar = " + cuentaContableUsar);
-                            if (cuentaContableUsar != null) {
-                                //System.out.println("(cuentaContableUsar.substring(0, 2)).compareTo(doce) == 0 : " + ((cuentaContableUsar.substring(0, 2)).compareTo(doce) == 0));
-                                //System.out.println("(cuentaContableUsar.substring(0, 2)).compareTo(doce) == 0 : " + ((cuentaContableUsar.substring(0, 2)).compareTo(doce) == 0));
-                            }
                             //Para Reclasificacion Debe
                             if (cuentaContableDebeReclas > 0) {
-                                //System.out.println("Reclasificacion Debe");
                                 cuentaContableAPoner = temp.getReclasificacionCuentaDebe();
-                                //System.out.println("idConcepto = " + idConcepto + " cuentaContableAPoner = " + cuentaContableAPoner);
                                 tbAsientosContables = asignaTbAsientosContables(idConcepto, cantidadConcepto, tipoDocumento, anio, mes, serie_documento, numero_documento, verificacion_documento, Parametro.idTipoMovimiento_DEBE_ASIENTOS_CONTABLES.getInt(), cuentaContableAPoner, idMomentoAsientoContableUtilizarFinal, precioServicio, idProvincia, idDistrito, num_inscripcion, serie_documentoOri, numero_documentoOri, verificacion_documentoOri, tipoReciboOrigen, numAsientoContableGenerado, idProvinciaCancelado, idDistritoCancelado, anioOrigen, mesOrigen, Boolean.TRUE, tipoCarteraContable);
                                 DAOTbAsientosContables.insertarAsientoContable(s, tbAsientosContables);
                             }
                             //Para Reclasificacion Haber
                             if (cuentaContableHaberReclas > 0) {
-                                //System.out.println("Reclasificacion Haber");
                                 cuentaContableAPoner = temp.getReclasificacionCuentaHaber();
-                                //System.out.println("idConcepto = " + idConcepto + " cuentaContableAPoner = " + cuentaContableAPoner);
                                 tbAsientosContables = asignaTbAsientosContables(idConcepto, cantidadConcepto, tipoDocumento, anio, mes, serie_documento, numero_documento, verificacion_documento, Parametro.idTipoMovimiento_HABER_ASIENTOS_CONTABLES.getInt(), cuentaContableAPoner, idMomentoAsientoContableUtilizarFinal, precioServicio, idProvincia, idDistrito, num_inscripcion, serie_documentoOri, numero_documentoOri, verificacion_documentoOri, tipoReciboOrigen, numAsientoContableGenerado, idProvinciaCancelado, idDistritoCancelado, anioOrigen, mesOrigen, Boolean.TRUE, tipoCarteraContable);
                                 DAOTbAsientosContables.insertarAsientoContable(s, tbAsientosContables);
                             }
                         }
                         if (cuentaContableHaber > 0) {
-//                            System.out.println("idConcepto: " + idConcepto + " - cantidadConcepto: " + cantidadConcepto + " - cuentaContableHaber: " + cuentaContableHaber);                            
                             if (idConcepto == Parametro.IdConcepto_CAJA.getInt() && null != distrito && null != distrito.getCuentaCaja()) temp.setNroCuentaHaber(distrito.getCuentaCaja());                            
                             cuentaContableAPoner = temp.getNroCuentaHaber();
                             if(cuentaContableUsar != null){
@@ -111,24 +130,30 @@ public class AdministrarAsientosContabilidadDAO {
                         throw new RuntimeException("NO SE GUARDO ASIENTO CONTABLE (Concepto = " + idConcepto + ") " + ex.getMessage());
                     }
                 }
-
             }
         }
-
     }
 
     public void guardarAsientoContableAplicacionNotaCredito(Session s, long idConcepto, double cantidadConcepto, int tipoDocumento, int anio, int mes, String serie_documento, String numero_documento, String verificacion_documento, int idMomentoAsientoContable, BigDecimal precioServicio, int idProvincia, int idDistrito, Long num_inscripcion, String serie_documentoOri, String numero_documentoOri, String verificacion_documentoOri, String tipoReciboOrigen, Long numAsientoContableGenerado, Integer idProvinciaCancelado, Integer idDistritoCancelado,Integer anioOrigen,Integer mesOrigen, String tipoCarteraContable) throws RuntimeException {
-        List<TbAsientosInterface> listaAsientosInterface = s.createCriteria(TbAsientosInterface.class).add(Expression.eq("tbConceptos.idConcepto", idConcepto)).list();
+        
+        String hql = """
+    		FROM TbAsientosInterface t
+    		WHERE t.tbConceptos.idConcepto = :tbConceptos.idConcepto
+        """;
+    	
+    	List<TbAsientosInterface> listaAsientosInterface = s.createNamedQuery(hql, TbAsientosInterface.class)
+			.setParameter("tbConceptos.idConcepto", idConcepto)
+			.list();
+        
         if (listaAsientosInterface != null && listaAsientosInterface.size() > 0) {
             for (TbAsientosInterface temp : listaAsientosInterface) {
                 if (idMomentoAsientoContable == temp.getTbAsientosInterfacePK().getIdMomento()) {
                     try {
-//                        System.out.println("Aplicacion NOta de credito | idConcepto = " + idConcepto + " idMomentoAsientoContable = " + idMomentoAsientoContable);
                         long cuentaContableDebe = Long.parseLong(temp.getNroCuentaDebe());
                         long cuentaContableHaber = Long.parseLong(temp.getNroCuentaHaber());
                         long cuentaContableDebeReclas = Long.parseLong(temp.getReclasificacionCuentaDebe()!= null ? !("").equals(temp.getReclasificacionCuentaDebe()) ? temp.getReclasificacionCuentaDebe() : "0" : "0");
                         long cuentaContableHaberReclas = Long.parseLong(temp.getReclasificacionCuentaHaber()!= null ? !("").equals(temp.getReclasificacionCuentaHaber()) ? temp.getReclasificacionCuentaHaber() : "0" : "0");
-                        //System.out.println("cuentaContableDebe = " + cuentaContableDebe + " cuentaContableHaber = " + cuentaContableHaber + " cuentaContableDebeReclas = " + cuentaContableDebeReclas + " cuentaContableHaberReclas = " + cuentaContableHaberReclas);
+                        
                         TbAsientosContables tbAsientosContables = null;
                         if (idConcepto != Parametro.IdConcepto_REDONDEO.getInt()) {
                             if (cuentaContableHaber > 0) {
@@ -154,26 +179,27 @@ public class AdministrarAsientosContabilidadDAO {
                             DAOTbAsientosContables.insertarAsientoContable(s, tbAsientosContables);
                         }
                     } catch (Exception ex) {
-//                        System.out.println("idConcepto = " + idConcepto);
-//                        System.out.println("idMomentoAsientoContable = " + idMomentoAsientoContable);
-//                        System.out.println("tipoDocumento = " + tipoDocumento);
-//                        System.out.println("anio = " + anio);
-//                        System.out.println("mes = " + mes);
-//                        System.out.println("serie_documento,  numero_documento,  verificacion_documento = " + serie_documento + "-" + numero_documento + "-" + verificacion_documento);
-//                        System.out.println("suminsitro = " + num_inscripcion);
-//                        System.out.println("serie_documento,  numero_documento,  verificacion_documento = " + serie_documentoOri + "-" + numero_documentoOri + "-" + verificacion_documentoOri);
-                        verlog.warn("NO SE GUARDO ASIENTO CONTABLE (Concepto = " + idConcepto + ") " + ex.getMessage(), ex);
+                    	verlog.warn("NO SE GUARDO ASIENTO CONTABLE (Concepto = " + idConcepto + ") " + ex.getMessage(), ex);
                         throw new RuntimeException("NO SE GUARDO ASIENTO CONTABLE (Concepto = " + idConcepto + ") " + ex.getMessage());
                     }
                     break;
                 }
             }
         }
-
     }
+    
     //Copiado de guardarAsientoContableAplicacionNotaCredito()
     public void guardarAsientoContableAplicacionNotaCreditoElectronica(Session s, long idConcepto, double cantidadConcepto, int tipoDocumento, int anio, int mes, String serie_documento, String numero_documento, String verificacion_documento, int idMomentoAsientoContable, BigDecimal precioServicio, int idProvincia, int idDistrito, Long num_inscripcion, String serie_documentoOri, String numero_documentoOri, String verificacion_documentoOri, String tipoReciboOrigen, Long numAsientoContableGenerado, Integer idProvinciaCancelado, Integer idDistritoCancelado,Integer anioOrigen,Integer mesOrigen, String cuentaContableUsar, String tipoCarteraContable) throws RuntimeException {
-        List<TbAsientosInterface> listaAsientosInterface = s.createCriteria(TbAsientosInterface.class).add(Expression.eq("tbConceptos.idConcepto", idConcepto)).list();
+        
+    	String hql = """
+			FROM TbAsientosInterface t
+			WHERE t.tbConceptos.idConcepto = :tbConceptos.idConcepto
+		""";
+    	
+    	List<TbAsientosInterface> listaAsientosInterface = s.createNamedQuery(hql, TbAsientosInterface.class)
+			.setParameter("tbConceptos.idConcepto", idConcepto)
+			.list();
+        
         if (listaAsientosInterface != null && listaAsientosInterface.size() > 0) {
             for (TbAsientosInterface temp : listaAsientosInterface) {
                 if (idMomentoAsientoContable == temp.getTbAsientosInterfacePK().getIdMomento()) {
@@ -231,7 +257,16 @@ public class AdministrarAsientosContabilidadDAO {
     }
 
     public void guardarAsientoContableAplicacionNotaCobranza(Session s, long idConcepto, double cantidadConcepto, int tipoDocumento, int anio, int mes, String serie_documento, String numero_documento, String verificacion_documento, int idMomentoAsientoContable, BigDecimal precioServicio, int idProvincia, int idDistrito, Long num_inscripcion, String serie_documentoOri, String numero_documentoOri, String verificacion_documentoOri, String tipoReciboOrigen, Long numAsientoContableGenerado, Integer idProvinciaCancelado, Integer idDistritoCancelado,Integer anioOrigen,Integer mesOrigen) throws RuntimeException {
-        List<TbAsientosInterface> listaAsientosInterface = s.createCriteria(TbAsientosInterface.class).add(Expression.eq("tbConceptos.idConcepto", idConcepto)).list();
+        
+    	String hql = """
+			FROM TbAsientosInterface t
+			WHERE t.tbConceptos.idConcepto = :tbConceptos.idConcepto
+		""";
+    	
+    	List<TbAsientosInterface> listaAsientosInterface = s.createNamedQuery(hql, TbAsientosInterface.class)
+			.setParameter("tbConceptos.idConcepto", idConcepto)
+			.list();
+    	
         if (listaAsientosInterface != null && listaAsientosInterface.size() > 0) {
             for (TbAsientosInterface temp : listaAsientosInterface) {
                 if (idMomentoAsientoContable == temp.getTbAsientosInterfacePK().getIdMomento()) {

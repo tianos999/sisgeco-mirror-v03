@@ -7,7 +7,7 @@ package comercial.dao.entity;
 import comercial.entity.TbTipoObservacion;
 import java.util.List;
 import org.hibernate.HibernateException;
-import org.hibernate.Query;
+import org.hibernate.query.Query;
 import org.hibernate.Session;
 
 /**
@@ -24,7 +24,7 @@ public class TbTipoObservacionFacade extends AbstractFacade<TbTipoObservacion> i
     public List<TbTipoObservacion> buscarObservaciones(Session s, boolean flagImpedimento) throws HibernateException {
         List<TbTipoObservacion> lista = null;
         try {
-            Query q = s.createQuery("from TbTipoObservacion as o where o.flagImpedimento=? ").setBoolean(0, flagImpedimento);
+            Query q = s.createQuery("from TbTipoObservacion as o where o.flagImpedimento=? ").setParameter(0, flagImpedimento);
             lista = q.list();
         } catch (HibernateException he) {
             throw he;

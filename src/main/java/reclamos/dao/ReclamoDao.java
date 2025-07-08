@@ -131,7 +131,7 @@ public class ReclamoDao implements ReclamoDaoLocal {
 		try {
 			transaccion = s.beginTransaction();
 			transaccion.begin();
-			s.save(tbReclamo);
+			s.persist(tbReclamo);
 			TbTipoReclamoProblema tbTipoReclamoProblema = tbReclamo.getTbTipoReclamoProblema();
 			if (tbTipoReclamoProblema.getIdCorrTipoReclamoProblema() == Parametro.idTipoReclamoProblema_CONSUMO_MEDIDO
 					.getInt())
@@ -139,30 +139,30 @@ public class ReclamoDao implements ReclamoDaoLocal {
 			if (tbReclamo.getTbSuministro() != null)
 				registrarComportamientoComercialReclamo(s, tbReclamo);
 			tbReclamoSolicitante.setIdCorrReclamo(tbReclamo.getIdCorrReclamo());
-			s.save(tbReclamoSolicitante);
+			s.persist(tbReclamoSolicitante);
 			if (listaTbReclamoDetalleRecibos != null) {
 				for (TbReclamoDetalleRecibos temp : listaTbReclamoDetalleRecibos) {
-					s.save(temp);
+					s.persist(temp);
 					TbReciboFacturacion tbReciboFacturacion = temp.getTbReciboFacturacion();
 					tbReciboFacturacion.setIdEstadoReciboT((short) Parametro.IdEstadoPagoRF_RECLAMO.getInt());
 					tbReciboFacturacion.setIdEstadoReciboReclamoT(
 							Parametro.IdEstadoReciboReclamoT_EN_RECLAMO_SIN_REFACTURAR.getInt());
-					s.update(tbReciboFacturacion);
+					s.merge(tbReciboFacturacion);
 					if (esReclamoConsumoMedido)
 						bloqueandoConsumosSuministroPorReclamo(s, tbReciboFacturacion);
 				}
 			}
 			if (tbReclamoMedidorPc != null)
-				s.save(tbReclamoMedidorPc);
+				s.persist(tbReclamoMedidorPc);
 			if (listaReclamoPruebases != null)
 				for (TbReclamoPruebas temp : listaReclamoPruebases)
-					s.save(temp);
+					s.persist(temp);
 			if (listaMesesReclamados != null)
 				for (TbReclamoMesesReclamados temp : listaMesesReclamados)
-					s.save(temp);
+					s.persist(temp);
 			if (tbReclamoInspeccionExterna != null) {
 				tbReclamoInspeccionExterna.setTbReclamo(tbReclamo);
-				s.save(tbReclamoInspeccionExterna);
+				s.persist(tbReclamoInspeccionExterna);
 				if (tbReclamo.getTbSuministro() != null)
 					registrarComportamientoComercialInspeccionExterna(s, tbReclamoInspeccionExterna, true); // TRUE
 																											// registro
@@ -171,12 +171,12 @@ public class ReclamoDao implements ReclamoDaoLocal {
 																											// externa
 			}
 			if (tbReclamoInspeccionPersona != null)
-				s.save(tbReclamoInspeccionPersona);
+				s.persist(tbReclamoInspeccionPersona);
 			if (tbReclamoInspeccionInterna != null) {
 				tbReclamoInspeccionInterna.setTbReclamo(tbReclamo);
 				tbReclamoInspeccionInterna.setIdCorrTbReclamoInspeccionPersona(
 						BigInteger.valueOf(tbReclamoInspeccionPersona.getIdCorrTbReclamoInspeccionPersona()));
-				s.save(tbReclamoInspeccionInterna);
+				s.persist(tbReclamoInspeccionInterna);
 				if (tbReclamo.getTbSuministro() != null)
 					registrarComportamientoComercialInspeccionInterna(s, tbReclamoInspeccionInterna, true); // TRUE
 																											// registro
@@ -227,7 +227,7 @@ public class ReclamoDao implements ReclamoDaoLocal {
 				.setIdCorrTipoReclamoProblemaFinal(tbReclamo.getTbTipoReclamoProblema().getIdCorrTipoReclamoProblema());
 		tbSolicitudServicioReclamo.setObservacionAdicional(tbReclamo.getObservacionAdicional());
 		tbSolicitudServicioReclamo.setFlagSolicitaInspeccionFinal(tbReclamo.getFlagSolicitaInspeccion());
-		s.update(tbSolicitudServicioReclamo);
+		s.merge(tbSolicitudServicioReclamo);
 		s.flush();
 		// DERIVAR
 		TbSolicitudServicio tbSolicitudServicio = tbSolicitudServicioReclamo.getTbSolicitudServicio();
@@ -260,7 +260,7 @@ public class ReclamoDao implements ReclamoDaoLocal {
 			tbSeguimientoSolicitudServicio.setTareaAreaSiguiente("INFORMAR A CLIENTE. (DERIVACION AUTOMÁTICA)");
 			tbSeguimientoSolicitudServicio.setFechaSeguimiento(fechaProceso);
 			tbSeguimientoSolicitudServicio.setIdUsuario(servicioUsuario.getDniUsuario());
-			s.save(tbSeguimientoSolicitudServicio);
+			s.persist(tbSeguimientoSolicitudServicio);
 			s.flush();
 			tbSeguimientoSolicitudServicioUltimo = tbSeguimientoSolicitudServicio;
 		}
@@ -274,13 +274,13 @@ public class ReclamoDao implements ReclamoDaoLocal {
 		tbSeguimientoSolicitudServicio.setTareaAreaSiguiente("ARCHIVAR SOLICITUD. (DERIVACIÓN AUTOMÁTICA)");
 		tbSeguimientoSolicitudServicio.setFechaSeguimiento(fechaProceso);
 		tbSeguimientoSolicitudServicio.setIdUsuario(servicioUsuario.getDniUsuario());
-		s.save(tbSeguimientoSolicitudServicio);
+		s.persist(tbSeguimientoSolicitudServicio);
 
 		// ACTUALIZA ESTADO DE SOLICITUD
 		tbSolicitudServicio.setIdEstadoAtencionT(Parametro.IdEstadoAtencionSolicitudT_ATENDIDO.getVal());
 		tbSolicitudServicio.setNumSeguimientoUlt(tbSeguimientoSolicitudServicio.getNumSeguimiento());
 		tbSolicitudServicio.setFechaSeguimientoUlt(fechaProceso);
-		s.update(tbSolicitudServicio);
+		s.merge(tbSolicitudServicio);
 
 		// AGREGAMOS COMPORTAMIENTO COMERCIAL
 		if (tbReclamo.getTbSuministro() != null) {
@@ -292,7 +292,7 @@ public class ReclamoDao implements ReclamoDaoLocal {
 			comportamientoComercial.setNumAnexo(String.valueOf(numSolicitud));
 			comportamientoComercial.setTbSuministro(tbReclamo.getTbSuministro());
 			comportamientoComercial.setIdUsuarioRegistro(servicioUsuario.getDniUsuario());
-			s.save(comportamientoComercial);
+			s.persist(comportamientoComercial);
 			s.flush();
 		}
 	}
@@ -333,7 +333,7 @@ public class ReclamoDao implements ReclamoDaoLocal {
 				fechaInspeccion = Fecha.getFechaFull(tbReclamo.getFechaInspeccion());
 				horaInspeccion1 = Fecha.getHoraBD(tbReclamo.getHoraInspeccion());
 				horaInspeccion2 = Fecha.getHoraLocale(Fecha.sumarHoras(tbReclamo.getHoraInspeccion(), 2));
-				parametrosEmail.put("SUB_MENSAJE_1", "- La inspección interna/externa se realizará el "
+				parametrosEmail.put("SUB_MENSAJE_1", "- La INSPECCIÓN interna/externa se realizará el "
 						+ fechaInspeccion + ", entre las " + horaInspeccion1 + " y " + horaInspeccion2 + ".");
 			}
 			if (tbReclamo.getFechaNegociacion() != null && !esReclamoVMA) {
@@ -489,7 +489,7 @@ public class ReclamoDao implements ReclamoDaoLocal {
 				Parametro param = Parametro.getTipoOrigenConsumo(tbHistoricoConsumos.getIdOrigenConsumoT());
 				if (param != null && param.equals(Parametro.IdOrigenConsumo_DifLecturas)) {
 					tbHistoricoConsumos.setFlagReclamo(Boolean.TRUE);
-					s.update(tbHistoricoConsumos);
+					s.merge(tbHistoricoConsumos);
 				}
 			}
 		}
@@ -545,11 +545,11 @@ public class ReclamoDao implements ReclamoDaoLocal {
 		tbSeguimientoReclamos.setFechaSeguimiento(tbReclamo.getFechaReclamo());
 		tbSeguimientoReclamos.setIdUsuario(tbReclamo.getIdUsuario());
 
-		s.save(tbSeguimientoReclamos);
+		s.persist(tbSeguimientoReclamos);
 		tbReclamo.setNumSeguimientoUlt(tbSeguimientoReclamos.getIdCorrSeguimientoReclamos().intValue());
 		tbReclamo.setFechaSeguimientoUlt(tbSeguimientoReclamos.getFechaSeguimiento());
 		tbReclamo.setIdEstadoReclamoT(Parametro.IdEstadoReclamo_EN_ATENCION.getVal());
-		s.update(tbReclamo);
+		s.merge(tbReclamo);
 		s.flush();
 
 	}
@@ -564,7 +564,7 @@ public class ReclamoDao implements ReclamoDaoLocal {
 		comportamientoComercial.setIdTipoAnexo(Parametro.IdAnexo_RECLAMO.getVal());
 		comportamientoComercial.setNumAnexo("" + tbReclamo.getIdCorrReclamo());
 		comportamientoComercial.setTbSuministro(tbReclamo.getTbSuministro());
-		s.save(comportamientoComercial);
+		s.persist(comportamientoComercial);
 	}
 
 	@Override
@@ -572,11 +572,11 @@ public class ReclamoDao implements ReclamoDaoLocal {
 		Transaction tx = s.beginTransaction();
 		tx.begin();
 		try {
-			s.save(tbSeguimientoReclamos);
+			s.persist(tbSeguimientoReclamos);
 			TbReclamo tbReclamo = tbSeguimientoReclamos.getTbReclamo();
 			tbReclamo.setNumSeguimientoUlt(tbSeguimientoReclamos.getIdCorrSeguimientoReclamos().intValue());
 			tbReclamo.setFechaSeguimientoUlt(tbSeguimientoReclamos.getFechaSeguimiento());
-			s.update(tbReclamo);
+			s.merge(tbReclamo);
 			s.flush();
 			tx.commit();
 
@@ -749,14 +749,14 @@ public class ReclamoDao implements ReclamoDaoLocal {
 			transaccion = s.beginTransaction();
 			transaccion.begin();
 			if (trii != null) {
-				s.update(trii);
+				s.merge(trii);
 				registrarComportamientoComercialInspeccionInterna(s, trii, false);// FALSE ingreso de datos
 			}
 			if (tripi != null) {
-				s.update(tripi);
+				s.merge(tripi);
 			}
 			if (trie != null) {
-				s.update(trie);
+				s.merge(trie);
 				registrarComportamientoComercialInspeccionExterna(s, trie, false);// FALSE ingreso de datos
 			}
 			if (!instalaciones.isEmpty()) {
@@ -801,7 +801,7 @@ public class ReclamoDao implements ReclamoDaoLocal {
 			tbSuministro = trii.getTbRecursoReconsideracion().getTbReclamo().getTbSuministro();
 		}
 		comportamientoComercial.setTbSuministro(tbSuministro);
-		s.save(comportamientoComercial);
+		s.persist(comportamientoComercial);
 	}
 
 	private void registrarComportamientoComercialInspeccionExterna(Session s, TbReclamoInspeccionExterna trie,
@@ -826,7 +826,7 @@ public class ReclamoDao implements ReclamoDaoLocal {
 			tbSuministro = trie.getTbRecursoReconsideracion().getTbReclamo().getTbSuministro();
 		}
 		comportamientoComercial.setTbSuministro(tbSuministro);
-		s.save(comportamientoComercial);
+		s.persist(comportamientoComercial);
 	}
 
 	private void instalacionInspeccionInternaSaveOrUpdate(Session s, TbReclamoInspeccionInternaInstalaciones triii)
@@ -868,7 +868,7 @@ public class ReclamoDao implements ReclamoDaoLocal {
 		List<ca_TableBeanBinding_ReclamosPendientes> lista = null;
 		ca_TableBeanBinding_ReclamosPendientes objRecPendiente = new ca_TableBeanBinding_ReclamosPendientes();
 		try {
-			Query q = null;
+			Query<ca_TableBeanBinding_ReclamosPendientes> q = null;
 			Date fechaI = ((fechaInicial.equals("")) ? (null) : (new Fecha(fechaInicial).getDate()));
 			Date fechaF = ((fechaFinal.equals("")) ? (null) : (new Fecha(fechaFinal).getDate()));
 			idArea = ((idArea.equals("")) ? (null) : (idArea));
@@ -876,7 +876,7 @@ public class ReclamoDao implements ReclamoDaoLocal {
 			case IdTipoDocumentoReclamo_RECLAMO:
 				if (numDoc == -1) {
 					q = s.createNamedQuery(
-							"ca_TableBeanBinding_ReclamosPendientes.getReclamosPendientesByProvinciaDistritoFechaiFechaf");
+							"ca_TableBeanBinding_ReclamosPendientes.getReclamosPendientesByProvinciaDistritoFechaiFechaf", ca_TableBeanBinding_ReclamosPendientes.class);
 					q.setParameter(1, idProvincia);
 					q.setParameter(2, idDistrito);
 					q.setParameter(3, numDoc);
@@ -923,7 +923,7 @@ public class ReclamoDao implements ReclamoDaoLocal {
 			case IdTipoDocumentoReclamo_APELACION:
 				if (numDoc == -1) {
 					q = s.createNamedQuery(
-							"ca_TableBeanBinding_ReclamosPendientes.getApelacionesPendientesByProvinciaDistritoFechaiFechaf");
+							"ca_TableBeanBinding_ReclamosPendientes.getApelacionesPendientesByProvinciaDistritoFechaiFechaf", ca_TableBeanBinding_ReclamosPendientes.class);
 					q.setParameter(1, idProvincia);
 					q.setParameter(2, idDistrito);
 					q.setParameter(3, numDoc);
@@ -972,7 +972,7 @@ public class ReclamoDao implements ReclamoDaoLocal {
 			case IdTipoDocumentoReclamo_RECONSIDERACION:
 				if (numDoc == -1) {
 					q = s.createNamedQuery(
-							"ca_TableBeanBinding_ReclamosPendientes.getReconsideracionesPendientesByProvinciaDistritoFechaiFechaf");
+							"ca_TableBeanBinding_ReclamosPendientes.getReconsideracionesPendientesByProvinciaDistritoFechaiFechaf", ca_TableBeanBinding_ReclamosPendientes.class);
 					q.setParameter(1, idProvincia);
 					q.setParameter(2, idDistrito);
 					q.setParameter(3, numDoc);
@@ -1024,7 +1024,7 @@ public class ReclamoDao implements ReclamoDaoLocal {
 			case IdTipoDocumentoReclamo_PROBLEMA:
 				if (numDoc == -1) {
 					q = s.createNamedQuery(
-							"ca_TableBeanBinding_ReclamosPendientes.getProblemasPendientesByProvinciaDistritoFechaiFechaf");
+							"ca_TableBeanBinding_ReclamosPendientes.getProblemasPendientesByProvinciaDistritoFechaiFechaf", ca_TableBeanBinding_ReclamosPendientes.class);
 					q.setParameter(1, idProvincia);
 					q.setParameter(2, idDistrito);
 					q.setParameter(3, numDoc);
@@ -1073,10 +1073,12 @@ public class ReclamoDao implements ReclamoDaoLocal {
 					objRecPendiente.setDescripcionTipoReclamoProblema(tbTipoReclamoProblema.getDescripcion());
 				}
 				break;
+			default:
+				break;
 			}
 
 			if (q != null && q.list() != null) {
-				lista = q.list();
+				lista = q.getResultList();
 				System.out.println("lista.size: " + lista.size());
 			} else {
 				servicioUsuario.verificarUsuarioProvDist(objRecPendiente.getIdProvincia(),
@@ -1099,17 +1101,17 @@ public class ReclamoDao implements ReclamoDaoLocal {
 		try {
 			transaccion = s.beginTransaction();
 			transaccion.begin();
-			s.update(ra);
+			s.merge(ra);
 			if (tbSolicitudAplicacion != null) {
-				s.save(tbSolicitudAplicacion);
+				s.persist(tbSolicitudAplicacion);
 				for (TbSolicitudAplicacionMesesRefacturar tbSolicitudAplicacionMesesRefacturar : list) {
 					tbSolicitudAplicacionMesesRefacturar.setTbSolicitudAplicacion(tbSolicitudAplicacion);
-					s.save(tbSolicitudAplicacionMesesRefacturar);
+					s.persist(tbSolicitudAplicacionMesesRefacturar);
 					Collection<TbSolicitudAplicacionMesesRefacturarConceptos> tbSolicitudAplicacionMesesRefacturarConceptosCollection = tbSolicitudAplicacionMesesRefacturar
 							.getTbSolicitudAplicacionMesesRefacturarConceptosCollection();
 					if (tbSolicitudAplicacionMesesRefacturarConceptosCollection != null) {
 						for (TbSolicitudAplicacionMesesRefacturarConceptos tbSolicitudAplicacionMesesRefacturarConceptos : tbSolicitudAplicacionMesesRefacturarConceptosCollection) {
-							s.save(tbSolicitudAplicacionMesesRefacturarConceptos);
+							s.persist(tbSolicitudAplicacionMesesRefacturarConceptos);
 						}
 					}
 				}
@@ -1212,7 +1214,7 @@ public class ReclamoDao implements ReclamoDaoLocal {
 						.setIdEstadoProcesoReclamoT(Parametro.IdEstadoProcesoReclamoT_APELACION.getInt());
 			}
 			tbReclamo.setTbReclamoActaExtrajudicial(tbReclamoActaExtrajudicial);
-			s.save(tbReclamoActaExtrajudicial);
+			s.persist(tbReclamoActaExtrajudicial);
 			// tbReclamoFacadeLocal.revertirEstadoOriginalRecibosEnReclamo(s, tbReclamo);
 			// tbReclamoFacadeLocal.derivarReclamoFinalizado(s, tbReclamo,
 			// Parametro.IdTipoFinalizacionReclamo_ACTA_EXTRAJUDICIAL.getVal(),
@@ -1270,7 +1272,7 @@ public class ReclamoDao implements ReclamoDaoLocal {
 			comportamientoComercial
 					.setNumAnexo("" + tbReclamo.getTbReclamoActaExtrajudicial().getIdCorrReclamoActaExtrajudicial());
 			comportamientoComercial.setTbSuministro(tbReclamo.getTbSuministro());
-			s.save(comportamientoComercial);
+			s.persist(comportamientoComercial);
 		}
 	}
 
@@ -1296,7 +1298,7 @@ public class ReclamoDao implements ReclamoDaoLocal {
 			tbSeguimientoRecursoApelacion.setTareaAreaSiguiente("EJECUTAR REBAJA.");
 			tbSeguimientoRecursoApelacion.setFechaSeguimiento(fecha);
 			tbSeguimientoRecursoApelacion.setIdUsuario(servicioUsuario.getDniUsuario());
-			s.save(tbSeguimientoRecursoApelacion);
+			s.persist(tbSeguimientoRecursoApelacion);
 			s.flush();
 
 			tbRecursoApelacion.setNumSeguimientoUlt(
@@ -1304,7 +1306,7 @@ public class ReclamoDao implements ReclamoDaoLocal {
 			tbRecursoApelacion.setFechaSeguimientoUlt(fecha);
 			// esto debe hacerse al registrar la resolucion
 			// tbRecursoApelacion.setIdEstadoApelacionT(Parametro.IdEstadoApelacion_RESUELTO_POR_SUNASS.getVal());
-			s.update(tbRecursoApelacion);
+			s.merge(tbRecursoApelacion);
 			s.flush();
 		}
 	}
@@ -1319,15 +1321,15 @@ public class ReclamoDao implements ReclamoDaoLocal {
 //            transaccion.begin();            
 			Long idCorrQueja = Funciones.getSiguienteCorrelativoTabla(s, "TbQueja", "idCorrQueja");
 			tbQueja.setIdCorrQueja(idCorrQueja);
-			s.save(tbQueja);
+			s.persist(tbQueja);
 			tbQuejaSolicitante.setIdCorrQueja(tbQueja.getIdCorrQueja());
-			s.save(tbQuejaSolicitante);
+			s.persist(tbQuejaSolicitante);
 			if (listaQuejaPruebas != null)
 				for (TbQuejaPruebas tbQuejaPruebas : listaQuejaPruebas) {
 					Long idCorrQuejaPruebas = Funciones.getSiguienteCorrelativoTabla(s, "TbQuejaPruebas",
 							"idCorrQuejaPruebas");
 					tbQuejaPruebas.setIdCorrQuejaPruebas(idCorrQuejaPruebas);
-					s.save(tbQuejaPruebas);
+					s.persist(tbQuejaPruebas);
 				}
 			if (tbQueja.getIdTipoDocumentoQuejaT().equals(Parametro.IdTipoDocumentoQuejaT_PROBLEMA.getVal())) {
 				TbProblema tbProblema = (TbProblema) s.get(TbProblema.class, tbQueja.getIdCorrProblemaReclamo());
@@ -1446,11 +1448,11 @@ public class ReclamoDao implements ReclamoDaoLocal {
 		tbSeguimientoQuejas.setFechaSeguimiento(tbQueja.getFechaRegistro());
 		tbSeguimientoQuejas.setIdUsuario(tbQueja.getIdUsuarioRegistro());
 
-		s.save(tbSeguimientoQuejas);
+		s.persist(tbSeguimientoQuejas);
 		tbQueja.setNumSeguimientoUlt(tbSeguimientoQuejas.getIdCorrSeguimientoQuejas().intValue());
 		tbQueja.setFechaSeguimientoUlt(tbSeguimientoQuejas.getFechaSeguimiento());
 		tbQueja.setIdEstadoQuejaT(Parametro.IdEstadoQueja_RECEPCIONADO.getVal());
-		s.update(tbQueja);
+		s.merge(tbQueja);
 		s.flush();
 
 	}
@@ -1469,6 +1471,6 @@ public class ReclamoDao implements ReclamoDaoLocal {
 		comportamientoComercial.setIdTipoAnexo(Parametro.IdAnexo_QUEJA.getVal());
 		comportamientoComercial.setNumAnexo("" + tbQueja.getIdCorrQueja());
 		comportamientoComercial.setTbSuministro(tbQueja.getTbSuministro());
-		s.save(comportamientoComercial);
+		s.persist(comportamientoComercial);
 	}
 }

@@ -3,10 +3,8 @@ package comercial.dao.entity;
 import comercial.entity.TbDistritoPK;
 import comercial.entity.TbSectorOperacional;
 import java.util.List;
-import org.hibernate.Criteria;
 import org.hibernate.Session;
-import org.hibernate.criterion.Order;
-import org.hibernate.criterion.Restrictions;
+import org.hibernate.query.Query;
 
 /**
  *
@@ -22,14 +20,23 @@ public class TbSectorOperacionalFacade extends AbstractFacade<TbSectorOperaciona
     @Override
     public List<TbSectorOperacional> buscaSectoresOperacionales(Session s, int idProvincia, int idDistrito) throws Exception {
         List<TbSectorOperacional> lista;
-        Criteria cq = s.createCriteria(TbSectorOperacional.class);
-        Order orderIdSector = Order.asc("tbSectorOperacionalPK.idCorrSectorOperacional");
-        Order orderIdProvincia = Order.asc("tbSectorOperacionalPK.idProvincia");
-        Order orderIdDistrito = Order.asc("tbSectorOperacionalPK.idDistrito");
-        cq = cq.add(Restrictions.eq("tbSectorOperacionalPK.idProvincia", idProvincia));
-        cq = cq.add(Restrictions.eq("tbSectorOperacionalPK.idDistrito", idDistrito));
-        cq.addOrder(orderIdProvincia).addOrder(orderIdDistrito).addOrder(orderIdSector);
+        
+        String hql = """
+			FROM TbSectorOperacional t
+			WHERE t.tbSectorOperacionalPK.idProvincia = :tbSectorOperacionalPK.idProvincia
+			AND t.tbSectorOperacionalPK.idDistrito = :tbSectorOperacionalPK.idDistrito
+			AND t.habilitado = :habilitado
+			ORDER BY t.tbSectorOperacionalPK.idProvincia, 
+					 t.tbSectorOperacionalPK.idDistrito, 
+					 t.tbSectorOperacionalPK.idCorrSectorOperacional
+		""";
+        
+        Query cq = s.createNamedQuery(hql, TbSectorOperacional.class);
+        cq = cq.setParameter("tbSectorOperacionalPK.idProvincia", idProvincia);
+        cq = cq.setParameter("tbSectorOperacionalPK.idDistrito", idDistrito);
+        
         lista = cq.list();
+        
         return lista;
     }
 

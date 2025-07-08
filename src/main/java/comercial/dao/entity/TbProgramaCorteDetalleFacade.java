@@ -1,7 +1,3 @@
-/*
- * To change this template, choose Tools | Templates
- * and open the template in the editor.
- */
 package comercial.dao.entity;
 
 import comercial.entity.TbPeriodoPK;
@@ -9,9 +5,8 @@ import comercial.entity.TbProgramaCorteDetalle;
 import comercial.entity.TbSuministro;
 import exceptions.ExceptionComercial;
 import java.util.List;
-import org.hibernate.Query;
+import org.hibernate.query.Query;
 import org.hibernate.Session;
-import org.hibernate.criterion.Restrictions;
 
 /**
  *
@@ -26,8 +21,17 @@ public class TbProgramaCorteDetalleFacade extends AbstractFacade<TbProgramaCorte
     @Override
     public TbProgramaCorteDetalle buscarProgramaCorteDellatePorNumProgramaYSuministro(Session s, Long numPrograma, Long numSuministro) throws RuntimeException {
         TbProgramaCorteDetalle tbProgramaCorteDetalle;
-        tbProgramaCorteDetalle = (TbProgramaCorteDetalle) s.createCriteria(TbProgramaCorteDetalle.class).add(Restrictions.eq("tbProgramaCorte.numPrograma", numPrograma))
-                .add(Restrictions.eq("tbSuministro.numInscripcion", numSuministro)).uniqueResult();
+        
+        String hql = """
+        	FROM TbProgramaCorteDetalle as pc 
+			WHERE pc.tbProgramaCorte.numPrograma = :numPrograma 
+			AND pc.tbSuministro.numInscripcion = :numInscripcion""";
+        
+        tbProgramaCorteDetalle = (TbProgramaCorteDetalle) s.createQuery(hql, TbProgramaCorteDetalle.class)
+    		.setParameter("tbProgramaCorte.numPrograma", numPrograma)
+        	.setParameter("tbSuministro.numInscripcion", numSuministro)
+        	.uniqueResult();
+        
         return tbProgramaCorteDetalle;
     }
 
@@ -41,9 +45,9 @@ public class TbProgramaCorteDetalleFacade extends AbstractFacade<TbProgramaCorte
                     + "AND pc.tbProgramaCorte.idPeriodoAnio = :anio";
 
             Query queryDetalle = s.createQuery(hql)
-                    .setInteger("anio", periodoPK.getIdPeriodoAnio())
-                    .setInteger("mes", periodoPK.getIdPeriodoMes())
-                    .setLong("numInscripcion", tbSuministro.getNumInscripcion());
+                    .setParameter("anio", periodoPK.getIdPeriodoAnio())
+                    .setParameter("mes", periodoPK.getIdPeriodoMes())
+                    .setParameter("numInscripcion", tbSuministro.getNumInscripcion());
 
             List<TbProgramaCorteDetalle> lista = queryDetalle.list();
             if (lista != null && !lista.isEmpty()) {
@@ -61,17 +65,19 @@ public class TbProgramaCorteDetalleFacade extends AbstractFacade<TbProgramaCorte
         }
         return tbProgramaCorteDetalle;
     }
+    
     @Override
     public TbProgramaCorteDetalle obtenerUltimoProgramaCorteSuministro(Session s, TbSuministro tbSuministro) throws RuntimeException {
         TbProgramaCorteDetalle tbProgramaCorteDetalle = null;
         try {
-            String hql = "FROM TbProgramaCorteDetalle as pc "
-                    + "WHERE pc.tbSuministro.numInscripcion = :numInscripcion"
-                    + " ORDER BY pc.numDetalleProg desc";
+            String hql = """
+            	FROM TbProgramaCorteDetalle as pc "
+        		WHERE pc.tbSuministro.numInscripcion = :numInscripcion"
+        		ORDER BY pc.numDetalleProg desc""";
 
             Query queryDetalle = s.createQuery(hql)
-                    .setLong("numInscripcion", tbSuministro.getNumInscripcion())
-                    .setMaxResults(1);
+				.setParameter("numInscripcion", tbSuministro.getNumInscripcion())
+				.setMaxResults(1);
 
             tbProgramaCorteDetalle = (TbProgramaCorteDetalle)queryDetalle.uniqueResult();
         } catch (Exception e) {

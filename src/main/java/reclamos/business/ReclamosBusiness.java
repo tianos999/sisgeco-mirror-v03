@@ -546,7 +546,7 @@ public class ReclamosBusiness implements ReclamosBusinessLocal {
 			TbReclamosResoluciones tbReclamosResoluciones = tbNegociacion.getTbReclamosResoluciones();
 			Fecha fechaResolucion = new Fecha(tbReclamosResoluciones.getFechaProceso());
 			int diasNotificacionResolucionReclamo = Parametro.NumDiasMaximoParaNotificarResolucion.getInt();// 10
-			String fechaNotificacionResolucion = Funciones.obtenerFechaVencimientoSoloDiasHabiles(fechaResolucion,
+			String fechaNotificacionResolucion = Funciones.obtenerFechaVencimientoSoloDíasHabiles(fechaResolucion,
 					diasNotificacionResolucionReclamo);
 			Fecha fechaActual = new Fecha();
 			int diasMaxNotificarResolucionRecursoReconsideracion = Parametro.numDiasMaximoParaAtenderApelacion.getInt(); // 5
@@ -567,7 +567,7 @@ public class ReclamosBusiness implements ReclamosBusinessLocal {
 																															// dias
 																															// para
 																															// notificar
-			String fechaMaxNotificacionResolucionRecursoApelacion = Funciones.obtenerFechaVencimientoSoloDiasHabiles(
+			String fechaMaxNotificacionResolucionRecursoApelacion = Funciones.obtenerFechaVencimientoSoloDíasHabiles(
 					fechaActual, diasMaxNotificarResolucionRecursoReconsideracion);
 
 			reclamoParaApelacion.setFechaNotifica(fechaNotificacionResolucion);
@@ -788,6 +788,8 @@ public class ReclamosBusiness implements ReclamosBusinessLocal {
 				cuerpoCarta.setAttribute("direccionSuministro", tbSuministro.getDireccionPredio());
 				tO_CartaUsuarioParametros.setReferenciaCarta("SUMINISTRO Nro " + tbSuministro.getNumInscripcion());
 				break;
+			default:
+				break;
 			}
 			tO_CartaUsuarioParametros.setCuerpoCarta(cuerpoCarta.toString());
 		}
@@ -1003,7 +1005,7 @@ public class ReclamosBusiness implements ReclamosBusinessLocal {
 		Session s = null;
 		try {
 			s = Sesion.getSesionComercial();
-			s.save(reclamoProblema);
+			s.persist(reclamoProblema);
 			s.flush();
 		} catch (Exception e) {
 			throw e;
@@ -1018,7 +1020,7 @@ public class ReclamosBusiness implements ReclamosBusinessLocal {
 		Session s = null;
 		try {
 			s = Sesion.getSesionComercial();
-			s.delete(reclamoProblema);
+			s.remove(reclamoProblema);
 			s.flush();
 		} catch (Exception e) {
 			throw e;
@@ -1400,7 +1402,7 @@ public class ReclamosBusiness implements ReclamosBusinessLocal {
 			if (flagNegociacionInspeccion) {
 				cantidadDiasNegociacion++;
 				cantidadDiasInspeccion++;
-				// dias máximo de negociacion = 10
+				// Dias maximo de negociacion = 10
 				if (cantidadDiasNegociacion >= Integer.valueOf(parametro.getValor())
 						&& cantidadDiasNegociacion <= Parametro.idDiaMaximoNegociacionReclamo.getInt()) {
 					diaNegociacionActualizar = obtenerDiaHoraNegociacionValido(diasNegociacion, localidadParametros);
@@ -1440,7 +1442,7 @@ public class ReclamosBusiness implements ReclamosBusinessLocal {
 			System.out.println("diaNegociacionActualizar : " + diaNegociacionActualizar.getDia());
 			System.out.println(
 					"horaNegociacionActualizar : " + diaNegociacionActualizar.getUltimaHoraNegociacionUtilizada());
-			s.update(diaNegociacionActualizar);
+			s.merge(diaNegociacionActualizar);
 			s.flush();
 			if (tbReclamo != null) {
 				tbReclamo.setFechaNegociacion(diaNegociacionActualizar.getDia());
@@ -1772,7 +1774,7 @@ public class ReclamosBusiness implements ReclamosBusinessLocal {
 		Session s = null;
 		try {
 			s = Sesion.getSesionComercial();
-			s.save(tbReclamoInspeccionExterna);
+			s.persist(tbReclamoInspeccionExterna);
 			s.flush();
 		} catch (Exception e) {
 			throw e;
@@ -2247,7 +2249,7 @@ public class ReclamosBusiness implements ReclamosBusinessLocal {
 			// tbReclamo.setIdEstadoReclamoT(Parametro.IdEstadoReclamo_EN_ATENCION.getVal());
 			tbSeguimientoReclamos.setTbReclamo(tbReclamo);
 			// HAY DEFINIR EN QUE PARTE SE TERMINA UN RECLAMO. POR ERROR PUEDEN FINALIZARLO
-			// AQUi
+			// AQUI
 			if (Parametro.IdArea_CLIENTE.compare(tbSeguimientoReclamos.getIdAreaSiguienteT())) {
 				tbSeguimientoReclamos.getTbReclamo().setIdEstadoReclamoT(Parametro.IdEstadoReclamo_ATENDIDO.getVal());
 			}
@@ -2825,6 +2827,8 @@ public class ReclamosBusiness implements ReclamosBusinessLocal {
 			mensaje = tiempoAtencionCola > tiempoAtencion ? "PROBLEMA CON OPCION A RECLAMO"
 					: "PROBLEMA ESTA DENTRO DEL PLAZO DE ATENCION";
 			break;
+		default:
+			break;
 		}
 		return mensaje;
 	}
@@ -3079,14 +3083,14 @@ public class ReclamosBusiness implements ReclamosBusinessLocal {
 		TbRecursoApelacion tbRecursoApelacion = tbReclamo.getTbRecursoApelacion();
 		if (tbRecursoApelacion != null) {// !tbRecursoApelacionCollection.isEmpty()) {
 			/*
-			 * VALIDACIÓN QUITADA A PEDIDO DE SR CAVERO 31/07/2015 Fecha
+			 * VALIDACION QUITADA A PEDIDO DE SR CAVERO 31/07/2015 Fecha
 			 * fechaRecursoApelacion = new
 			 * Fecha(tbRecursoApelacion.getFechaRecursoApelacion()); int
 			 * numDiasTranscurridos =
 			 * Fecha.numeroDeDiasHabilesEntreFechas(fechaRecursoApelacion.getCalendar(),
 			 * Calendar.getInstance()); if (numDiasTranscurridos >
 			 * Parametro.Tiempo_Registro_Acta_Extrajudicial.getInt()) { throw new
-			 * ExceptionComercial("SE VENCIO EL TIEMPO MÁXIMO DE 5 DIAAS PARA REGISTRAR ACTA EXTRAJUDICIAL. RECURSO DE APELACION REGISTRADO: "
+			 * ExceptionComercial("SE VENCIO EL TIEMPO MAXIMO DE 5 DIAAS PARA REGISTRAR ACTA EXTRAJUDICIAL. RECURSO DE APELACION REGISTRADO: "
 			 * +
 			 * Fecha.cambiarFormatoInmediato(tbRecursoApelacion.getFechaRecursoApelacion(),
 			 * "dd/MM/yyyy hh:mm a")); }
@@ -3144,7 +3148,7 @@ public class ReclamosBusiness implements ReclamosBusinessLocal {
 								+ Parametro.NumDiasMaximoParaPresentarRecursoApelacion.getInt());
 				Fecha fechaResolucion = new Fecha(tbReclamosResoluciones.getFechaProceso());
 				int diasNotificacionResolucionReclamo = Parametro.NumDiasMaximoParaNotificarResolucion.getInt();
-				fechaNotificacionResolucion = Funciones.obtenerFechaVencimientoSoloDiasHabiles(fechaResolucion,
+				fechaNotificacionResolucion = Funciones.obtenerFechaVencimientoSoloDíasHabiles(fechaResolucion,
 						diasNotificacionResolucionReclamo);
 			}
 			TbRecursoReconsideracion tbRecursoReconsideracion = tbReclamo.getTbRecursoReconsideracion();
@@ -3156,9 +3160,9 @@ public class ReclamosBusiness implements ReclamosBusinessLocal {
 				idCorrRecursoApelacion = tbApelacion.getIdCorrRecursoApelacion();
 				Fecha fechaActual = new Fecha();
 				int diasMaxNotificarResolucionRecursoReconsideracion = Parametro.numDiasMaximoParaAtenderApelacion
-						.getInt(); // 5 días para elevar a Lima, 30 días que tiene Sunass para resolver y 10 dias
+						.getInt(); // 5 dias para elevar a Lima, 30 dias que tiene Sunass para resolver y 10 días
 									// para notificar
-				fechaMaxNotificacionResolucionRecursoApelacion = Funciones.obtenerFechaVencimientoSoloDiasHabiles(
+				fechaMaxNotificacionResolucionRecursoApelacion = Funciones.obtenerFechaVencimientoSoloDíasHabiles(
 						fechaActual, diasMaxNotificarResolucionRecursoReconsideracion);
 			}
 		}
@@ -3731,7 +3735,7 @@ public class ReclamosBusiness implements ReclamosBusinessLocal {
 						Long idCorrQuejaMesesReclamados = Funciones.getSiguienteCorrelativoTabla(s,
 								"TbQuejaMesesReclamados", "idCorrQuejaMesesReclamados");
 						temp.setIdCorrQuejaMesesReclamados(idCorrQuejaMesesReclamados);
-						s.save(temp);
+						s.persist(temp);
 						s.flush();
 					}
 				}
@@ -4066,7 +4070,7 @@ public class ReclamosBusiness implements ReclamosBusinessLocal {
 			tbSeguimientoQuejas.setIdUsuario(ddr.getIdusuario());
 			tbQueja.setIdEstadoQuejaT(Parametro.IdEstadoQueja_REMITIDO_A_SUNASS.getVal());
 			tbSeguimientoQuejas.setTbQueja(tbQueja);
-			s.save(tbSeguimientoQuejas);
+			s.persist(tbSeguimientoQuejas);
 			tbQueja.setNumSeguimientoUlt(tbSeguimientoQuejas.getIdCorrSeguimientoQuejas().intValue());
 			tbQueja.setFechaSeguimientoUlt(tbSeguimientoQuejas.getFechaSeguimiento());
 			tbQueja.setIdUsuarioEnvioQuejaSunass(servicioUsuario.getDniUsuario());
@@ -4074,7 +4078,7 @@ public class ReclamosBusiness implements ReclamosBusinessLocal {
 			tbQueja.setFechaEnvioQuejaSunass(
 					new Fecha(ddr.getFechaTareaRealizada(), Fecha.DATE_FORMAT_DEFAULT).getDate());
 
-			s.update(tbQueja);
+			s.merge(tbQueja);
 			if (tbQueja.getTbSuministro() != null) {
 				registrarComportamientoComercialQuejaEnvioSunass(s, tbQueja);
 			}
@@ -4107,7 +4111,7 @@ public class ReclamosBusiness implements ReclamosBusinessLocal {
 		comportamientoComercial.setIdTipoAnexo(Parametro.IdAnexo_ENVIO_QUEJA_SUNASS.getVal());
 		comportamientoComercial.setNumAnexo("" + tbQueja.getIdCorrQueja());
 		comportamientoComercial.setTbSuministro(tbQueja.getTbSuministro());
-		s.save(comportamientoComercial);
+		s.persist(comportamientoComercial);
 	}
 
 	@Override
@@ -4141,10 +4145,10 @@ public class ReclamosBusiness implements ReclamosBusinessLocal {
 			tbSeguimientoQuejas.setIdAreaSiguienteT(ddr.getIdAreaSiguiente());
 			tbSeguimientoQuejas.setIdUsuario(ddr.getIdusuario());
 			tbSeguimientoQuejas.setTbQueja(tbQueja);
-			s.save(tbSeguimientoQuejas);
+			s.persist(tbSeguimientoQuejas);
 			tbQueja.setNumSeguimientoUlt(tbSeguimientoQuejas.getIdCorrSeguimientoQuejas().intValue());
 			tbQueja.setFechaSeguimientoUlt(tbSeguimientoQuejas.getFechaSeguimiento());
-			s.update(tbQueja);
+			s.merge(tbQueja);
 			tx.commit();
 		} catch (Exception ex) {
 			try {
@@ -4283,7 +4287,7 @@ public class ReclamosBusiness implements ReclamosBusinessLocal {
 			tbQuejaResolucionSunass.setMateriaControvertida(r.getMateriaControvertida());
 			tbQuejaResolucionSunass.setAnalisis(r.getAnalisis());
 			tbQuejaResolucionSunass.setResolucionSunass(r.getResolucionSunass());
-			s.save(tbQuejaResolucionSunass);
+			s.persist(tbQuejaResolucionSunass);
 			s.flush();
 			idCorrTbQuejaResolucionSunassTmp = tbQuejaResolucionSunass.getIdCorrTbQuejaResolucionSunass();
 			// ADD QuejaResolucionSunassArticulos
@@ -4311,12 +4315,12 @@ public class ReclamosBusiness implements ReclamosBusinessLocal {
 						s, lista);
 				for (TbQuejaResolucionSunassMesesRefacturar tbQuejaResolucionSunassMesesRefacturar : listaTbSolicitudAplicacionMesesRefacturar) {
 					tbQuejaResolucionSunassMesesRefacturar.setTbQueja(tbQueja);
-					s.save(tbQuejaResolucionSunassMesesRefacturar);
+					s.persist(tbQuejaResolucionSunassMesesRefacturar);
 					Collection<TbQuejaResolucionSunassMesesRefacturarConceptos> tbQuejaResolucionSunassMesesRefacturarConceptosCollection = tbQuejaResolucionSunassMesesRefacturar
 							.getTbQuejaResolucionSunassMesesRefacturarConceptosCollection();
 					if (tbQuejaResolucionSunassMesesRefacturarConceptosCollection != null) {
 						for (TbQuejaResolucionSunassMesesRefacturarConceptos tbQuejaResolucionSunassMesesRefacturarConceptos : tbQuejaResolucionSunassMesesRefacturarConceptosCollection) {
-							s.save(tbQuejaResolucionSunassMesesRefacturarConceptos);
+							s.persist(tbQuejaResolucionSunassMesesRefacturarConceptos);
 						}
 					}
 				}
@@ -4324,7 +4328,7 @@ public class ReclamosBusiness implements ReclamosBusinessLocal {
 			}
 			tbQueja.setIdEstadoQuejaT(Parametro.IdEstadoQueja_RESUELTO_POR_SUNASS.getVal());
 			tbQueja.setTbQuejaResolucionSunass(tbQuejaResolucionSunass);
-			s.update(tbQueja);
+			s.merge(tbQueja);
 			s.flush();
 			if (Parametro.IdTipoDocumentoQuejaT_RECLAMO.getVal().equals(tbQueja.getIdTipoDocumentoQuejaT().trim())) {
 				derivarReclamoQuejaRegistroResolucionSunnas(s, tbQueja, r.getIdTipoSalaT(), poseeArticuloFundado);
@@ -4373,7 +4377,7 @@ public class ReclamosBusiness implements ReclamosBusinessLocal {
 			tbQuejaResolucionSunassArticulos
 					.setTbQuejaResolucionSunass(new TbQuejaResolucionSunass(r.getId_corr_queja_resolucion_sunass()));
 			// s = Sesion.getSesionComercial();
-			s.save(tbQuejaResolucionSunassArticulos);
+			s.persist(tbQuejaResolucionSunassArticulos);
 			s.flush();
 			b = true;
 		} catch (Exception ex) {
@@ -4445,11 +4449,11 @@ public class ReclamosBusiness implements ReclamosBusinessLocal {
 		tbSeguimientoQuejas.setTareaAreaSiguiente(tareaSiguiente + ". (DERIVACIÓN AUTOMÁTICA)");
 		tbSeguimientoQuejas.setFechaSeguimiento(fecha);
 		tbSeguimientoQuejas.setIdUsuario(Parametro.idUsuarioSistema_USUARIO_SISTEMA_1.getVal());
-		s.save(tbSeguimientoQuejas);
+		s.persist(tbSeguimientoQuejas);
 		s.flush();
 		tbQueja.setNumSeguimientoUlt(tbSeguimientoQuejas.getIdCorrSeguimientoQuejas().intValue());
 		tbQueja.setFechaSeguimientoUlt(fecha);
-		s.update(tbQueja);
+		s.merge(tbQueja);
 		s.flush();
 		if (poseeArticuloFundado) { // derivacion automatica si es fundado
 			TbSeguimientoQuejas tbSeguimientoQueja = new TbSeguimientoQuejas();
@@ -4463,11 +4467,11 @@ public class ReclamosBusiness implements ReclamosBusinessLocal {
 			tbSeguimientoQueja.setTareaAreaSiguiente("REFACTURAR");
 			tbSeguimientoQueja.setFechaSeguimiento(fecha);
 			tbSeguimientoQueja.setIdUsuario(Parametro.idUsuarioSistema_USUARIO_SISTEMA_1.getVal());
-			s.save(tbSeguimientoQueja);
+			s.persist(tbSeguimientoQueja);
 			s.flush();
 			tbQueja.setNumSeguimientoUlt(tbSeguimientoQueja.getIdCorrSeguimientoQuejas().intValue());
 			tbQueja.setFechaSeguimientoUlt(fecha);
-			s.update(tbQueja);
+			s.merge(tbQueja);
 			s.flush();
 		}
 
@@ -4495,11 +4499,11 @@ public class ReclamosBusiness implements ReclamosBusinessLocal {
 		tbSeguimientoQuejas.setIdAreaSiguienteT(Parametro.IdArea_COMERCIALIZACION.getVal());
 		tbSeguimientoQuejas.setIdUsuario(Parametro.idUsuarioSistema_USUARIO_SISTEMA_1.getVal());
 		tbSeguimientoQuejas.setTbQueja(tbQueja);
-		s.save(tbSeguimientoQuejas);
+		s.persist(tbSeguimientoQuejas);
 		tbQueja.setNumSeguimientoUlt(tbSeguimientoQuejas.getIdCorrSeguimientoQuejas().intValue());
 		tbQueja.setFechaSeguimientoUlt(tbSeguimientoQuejas.getFechaSeguimiento());
 		// tbQueja.setTbQuejaResolucionSunass(tbQuejaResolucionSunass);
-		s.update(tbQueja);
+		s.merge(tbQueja);
 		s.flush();
 	}
 
@@ -4523,7 +4527,7 @@ public class ReclamosBusiness implements ReclamosBusinessLocal {
 					.setNumAnexo("" + String.format("%1$04d", Integer.valueOf(tbQuejaResolucionSunass.getRsNumero()))
 							+ '-' + tbQuejaResolucionSunass.getRsAnio());
 			comportamientoComercial.setTbSuministro(tbQuejaResolucionSunass.getTbQueja().getTbSuministro());
-			s.save(comportamientoComercial);
+			s.persist(comportamientoComercial);
 		}
 	}
 
@@ -4643,7 +4647,7 @@ public class ReclamosBusiness implements ReclamosBusinessLocal {
 		Session s = null;
 		try {
 			s = Sesion.getSesionComercial();
-			s.save(tbReclamoEliminacionAutorizada);
+			s.persist(tbReclamoEliminacionAutorizada);
 			s.flush();
 		} catch (Exception e) {
 			throw e;
@@ -4771,11 +4775,11 @@ public class ReclamosBusiness implements ReclamosBusinessLocal {
 			tbReclamoEliminado.setNombreSolicitante(tbReclamo.getTbReclamoSolicitante().getApPaterno() + " "
 					+ tbReclamo.getTbReclamoSolicitante().getApMaterno() + " "
 					+ tbReclamo.getTbReclamoSolicitante().getNombres());
-			s.save(tbReclamoEliminado);
+			s.persist(tbReclamoEliminado);
 			s.flush();
 			tbReclamoEliminacionAutorizada.setfechaEliminacion(new Date());
 			tbReclamoEliminacionAutorizada.setFlagAutorizacionUsada(Boolean.TRUE);
-			s.update(tbReclamoEliminacionAutorizada);
+			s.merge(tbReclamoEliminacionAutorizada);
 			s.flush();
 
 		} catch (Exception e) {
@@ -5070,12 +5074,12 @@ public class ReclamosBusiness implements ReclamosBusinessLocal {
 			tbReclamoReversionFinalizacion.setNombreSolicitante(tbReclamo.getTbReclamoSolicitante().getApPaterno() + " "
 					+ tbReclamo.getTbReclamoSolicitante().getApMaterno() + " "
 					+ tbReclamo.getTbReclamoSolicitante().getNombres());
-			s.save(tbReclamoReversionFinalizacion);
+			s.persist(tbReclamoReversionFinalizacion);
 			s.flush();
 
 			tbReclamoReversionFinalizacionAutorizada.setFechaReversionFinalizacion(new Date());
 			tbReclamoReversionFinalizacionAutorizada.setFlagAutorizacionUsada(Boolean.TRUE);
-			s.update(tbReclamoReversionFinalizacionAutorizada);
+			s.merge(tbReclamoReversionFinalizacionAutorizada);
 			this.registrarComportamientoComercialRevertirFinalizacionProcesoReclamo(s, tbReclamoReversionFinalizacion);
 			s.flush();
 		} catch (ExceptionComercial ex) {
@@ -5100,7 +5104,7 @@ public class ReclamosBusiness implements ReclamosBusinessLocal {
 			comportamientoComercial.setIdTipoAnexo(Parametro.IdAnexo_REVERSION_FINALIZACION_RECLAMO.getVal());
 			comportamientoComercial.setNumAnexo("" + tbReclamoReversionFinalizacion.getTbReclamo().getIdCorrReclamo());
 			comportamientoComercial.setTbSuministro(tbReclamoReversionFinalizacion.getTbReclamo().getTbSuministro());
-			s.save(comportamientoComercial);
+			s.persist(comportamientoComercial);
 		}
 	}
 }

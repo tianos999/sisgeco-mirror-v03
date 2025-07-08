@@ -23,7 +23,7 @@ public class TbViaFacade extends AbstractFacade<TbVia> implements TbViaFacadeLoc
     public List<TbVia> findAllByRegCod(Session s,int provcod, int distcod) throws Exception{
         List<TbVia> lista = null;
         try {                        
-            lista=s.createQuery("FROM TbVia t WHERE t.tbDistrito.tbDistritoPK.idProvincia =? and t.tbDistrito.tbDistritoPK.idDistrito= ?").setInteger(0, provcod).setInteger(1, distcod).list();            
+            lista=s.createQuery("FROM TbVia t WHERE t.tbDistrito.tbDistritoPK.idProvincia =? and t.tbDistrito.tbDistritoPK.idDistrito= ?").setParameter(0, provcod).setParameter(1, distcod).list();            
         } catch (Exception e) {                        
             throw e;
         }

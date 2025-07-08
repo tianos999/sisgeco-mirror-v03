@@ -190,7 +190,7 @@ public class ProblemasBusiness implements ProblemasBusinessLocal {
 						 * VENCIDO. if (tiempoPasadoDesdeRegistro - plazoAtencionComoProblema >
 						 * tiempoMaximo) { throw new ExceptionComercial("PROBLEMA Nro " +
 						 * tbProblema.getIdCorrTbProblemas() +
-						 * " TIENE TIEMPO MÁXIMO PARA PRESENTAR RECLAMO (" + tiempoMaximo + " " +
+						 * " TIENE TIEMPO MAXIMO PARA PRESENTAR RECLAMO (" + tiempoMaximo + " " +
 						 * descTipoDiasT1 + ") VENCIDO." + " FECHA REGISTRO " +
 						 * Fecha.cambiarFormatoInmediato(fechaRegistro, "dd/MM/YYYY") +
 						 * ".PLAZO DE ATENCIÓN ("+ plazoAtencionComoProblema + descTipoDiasT1 + "). "+
@@ -311,13 +311,10 @@ public class ProblemasBusiness implements ProblemasBusinessLocal {
 			}
 			TbProblema tbProblema = tbProblemaConformidad.getTbProblema();
 			Date fechaConfirmacionCliente = Calendar.getInstance().getTime();
-//            tbProblemaConformidad.setIdEstadoConfirmacion(Parametro.idTipoEstadoProblemaConformidad_CONFORME.getVal());
-//            tbProblemaConformidad.setFechaConfirmacion(fechaConfirmacionCliente);
-//            tbProblemaConformidad.setHoraConfirmacion(fechaConfirmacionCliente);
-			s.update(tbProblemaConformidad);
+			s.merge(tbProblemaConformidad);
 			tbProblema.setFlagPendiente(Boolean.FALSE);
 			tbProblema.setTbProblemaConformidad(tbProblemaConformidad);
-			s.update(tbProblema);
+			s.merge(tbProblema);
 			s.flush();
 			derivarProblemaDespuesDeDarConformidadProblema(s, tbProblema);
 			if (tbProblema.getTbSuministro() != null)
@@ -383,7 +380,7 @@ public class ProblemasBusiness implements ProblemasBusinessLocal {
 			tbOrdenTrabajo.setFechaResultado(Calendar.getInstance().getTime());
 			tbOrdenTrabajo.setIdEstado(Parametro.IdEstadoOrdenTrabajo_EVALUADA.getVal());
 			tbOrdenTrabajo.setIdUsuarioResultado(servicioUsuario.getDniUsuario());
-			s.update(tbOrdenTrabajo);
+			s.merge(tbOrdenTrabajo);
 			s.flush();
 		} catch (RuntimeException e) {
 			throw e;

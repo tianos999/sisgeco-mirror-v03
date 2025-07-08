@@ -72,13 +72,13 @@ public class ReconsideracionDao implements ReconsideracionDaoLocal {
 		tbSeguimientoRecursoRecosideracion
 				.setFechaSeguimiento(tbRecursoReconsideracion.getFechaRecursoReconsideracion());
 		tbSeguimientoRecursoRecosideracion.setIdUsuario(tbRecursoReconsideracion.getDniUsuario());
-		s.save(tbSeguimientoRecursoRecosideracion);
+		s.persist(tbSeguimientoRecursoRecosideracion);
 		s.flush();
 
 		tbRecursoReconsideracion.setNumSeguimientoUlt(
 				tbSeguimientoRecursoRecosideracion.getIdCorrSeguimientoRecursoReconsideracion().intValue());
 		tbRecursoReconsideracion.setFechaSeguimientoUlt(tbSeguimientoRecursoRecosideracion.getFechaSeguimiento());
-		s.update(tbSeguimientoRecursoRecosideracion);
+		s.merge(tbSeguimientoRecursoRecosideracion);
 		s.flush();
 	}
 
@@ -95,51 +95,51 @@ public class ReconsideracionDao implements ReconsideracionDaoLocal {
 			TbReclamoMedidorPc tbReclamoMedidorPc) throws Exception {
 		Transaction transaction = s.beginTransaction();
 		try {
-			s.save(tbRecursoReconsideracion);
+			s.persist(tbRecursoReconsideracion);
 			TbReclamo tbReclamo = tbRecursoReconsideracion.getTbReclamo();
 			tbReclamo.setIdEstadoReclamoT(Parametro.IdEstadoReclamo_RECONSIDERACION.getVal());
-			s.save(tbReclamo);
+			s.persist(tbReclamo);
 			tbRecursoReconsideracionSolicitante
 					.setIdCorrRecursoReconsideracion(tbRecursoReconsideracion.getIdCorrRecursoReconsideracion());
 			tbRecursoReconsideracionSolicitante.setTbRecursoReconsideracion(tbRecursoReconsideracion);
-			s.save(tbRecursoReconsideracionSolicitante);
+			s.persist(tbRecursoReconsideracionSolicitante);
 			for (TbRecursoReconsideracionPruebas tbRecursoReconsideracionPruebas : listaTbRecursoReconsideracionPruebas) {
 				tbRecursoReconsideracionPruebas.setTbRecursoReconsideracion(tbRecursoReconsideracion);
-				s.save(tbRecursoReconsideracionPruebas);
+				s.persist(tbRecursoReconsideracionPruebas);
 			}
 			for (TbRecursoReconsideracionDetalleRecibos tbRecursoReconsideracionDetalleRecibos : listaReconsideracionDetalleReciboses) {
 				tbRecursoReconsideracionDetalleRecibos.setTbRecursoReconsideracion(tbRecursoReconsideracion);
-				s.save(tbRecursoReconsideracionDetalleRecibos);
+				s.persist(tbRecursoReconsideracionDetalleRecibos);
 			}
 			for (TbRecursoReconsideracionMesesReclamados tbRecursoReconsideracionMesesReclamados : listaReconsideracionMesesReclamadoses) {
 				tbRecursoReconsideracionMesesReclamados.setTbRecursoReconsideracion(tbRecursoReconsideracion);
-				s.save(tbRecursoReconsideracionMesesReclamados);
+				s.persist(tbRecursoReconsideracionMesesReclamados);
 			}
 			if (tbReclamoMedidorPc != null) {
 				tbReclamoMedidorPc.setTbRecursoReconsideracion(tbRecursoReconsideracion);
-				s.save(tbReclamoMedidorPc);
+				s.persist(tbReclamoMedidorPc);
 			}
 			Boolean flagUsuarioSolicitaInspeccion = tbRecursoReconsideracion.getFlagUsuarioSolicitaInspeccion();
 			verlog.debug("flagUsuarioSolicitaInspeccion: " + flagUsuarioSolicitaInspeccion);
 			if (flagUsuarioSolicitaInspeccion != null && Boolean.TRUE.equals(flagUsuarioSolicitaInspeccion)) {
-				s.save(tbReclamoInspeccionPersona);
+				s.persist(tbReclamoInspeccionPersona);
 				tbReclamoInspeccionExterna.setTbRecursoReconsideracion(tbRecursoReconsideracion);
 				tbReclamoInspeccionInterna.setTbRecursoReconsideracion(tbRecursoReconsideracion);
 				tbReclamoInspeccionInterna.setIdCorrTbReclamoInspeccionPersona(
 						BigInteger.valueOf(tbReclamoInspeccionPersona.getIdCorrTbReclamoInspeccionPersona()));
 				tbReclamoInspeccionExterna.setIdCorrTbReclamoInspeccionPersona(
 						BigInteger.valueOf(tbReclamoInspeccionPersona.getIdCorrTbReclamoInspeccionPersona()));
-				s.save(tbReclamoInspeccionExterna);
-				s.save(tbReclamoInspeccionInterna);
+				s.persist(tbReclamoInspeccionExterna);
+				s.persist(tbReclamoInspeccionInterna);
 				tbReclamoInspeccionPersona.setTbReclamoInspeccionExterna(tbReclamoInspeccionExterna);
 				tbReclamoInspeccionPersona.setTbReclamoInspeccionInterna(tbReclamoInspeccionInterna);
-				s.update(tbReclamoInspeccionPersona);
+				s.merge(tbReclamoInspeccionPersona);
 			}
 			if (tbRecursoReconsideracion.getFlagEsExtemporaneo()) {// Si es null -> esExtemporanea
 				tbReclamosResolucionesExtemporaneas.setIdCorrTbReclamosResolucionesExtemporaneas(
 						tbRecursoReconsideracion.getIdCorrRecursoReconsideracion());
 				tbReclamosResolucionesExtemporaneas.setTbRecursoReconsideracion(tbRecursoReconsideracion);
-				s.save(tbReclamosResolucionesExtemporaneas);
+				s.persist(tbReclamosResolucionesExtemporaneas);
 			}
 			s.flush();
 			derivarReconsideracionDespuesDeRegistrar(s, tbRecursoReconsideracion);
@@ -244,7 +244,7 @@ public class ReconsideracionDao implements ReconsideracionDaoLocal {
 			comportamientoComercial.setIdTipoAnexo(Parametro.IdAnexo_RECURSO_RECONSIDERACION.getVal());
 			comportamientoComercial.setNumAnexo("" + tbRecursoReconsideracion.getIdCorrRecursoReconsideracion());
 			comportamientoComercial.setTbSuministro(tbRecursoReconsideracion.getTbReclamo().getTbSuministro());
-			s.save(comportamientoComercial);
+			s.persist(comportamientoComercial);
 		}
 	}
 
@@ -254,13 +254,13 @@ public class ReconsideracionDao implements ReconsideracionDaoLocal {
 		Transaction tx = s.beginTransaction();
 		tx.begin();
 		try {
-			s.save(tbSeguimientoRecursoRecosideracion);
+			s.persist(tbSeguimientoRecursoRecosideracion);
 			TbRecursoReconsideracion tbRecursoReconsideracion = tbSeguimientoRecursoRecosideracion
 					.getTbRecursoReconsideracion();
 			tbRecursoReconsideracion.setNumSeguimientoUlt(
 					tbSeguimientoRecursoRecosideracion.getIdCorrSeguimientoRecursoReconsideracion().intValue());
 			tbRecursoReconsideracion.setFechaSeguimientoUlt(tbSeguimientoRecursoRecosideracion.getFechaSeguimiento());
-			s.update(tbRecursoReconsideracion);
+			s.merge(tbRecursoReconsideracion);
 			s.flush();
 			tx.commit();
 		} catch (HibernateException e) {

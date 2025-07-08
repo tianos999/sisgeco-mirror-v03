@@ -25,8 +25,8 @@ public class TbTipoClasificacionAccionAreaFacade extends AbstractFacade<TbTipoCl
             tbTipoClasificacionAccionArea=(TbTipoClasificacionAccionArea)s.createQuery("from TbTipoClasificacionAccionArea as o "
                     + "where o.tbTipoClasificacionAccionAreaPK.idAreaT =? and o.tbTipoClasificacionAccionAreaPK.codTipoAccion =? "
                     + "and o.tbTipoClasificacionAccionAreaPK.idClasificacionAccionT ='I' and o.tbTipoAccion.flagVigente=true")
-                    .setInteger(0, codSistema)
-                    .setInteger(1, codTipoAccion)
+                    .setParameter(0, codSistema)
+                    .setParameter(1, codTipoAccion)
                     .uniqueResult();            
         } catch (Exception e) {
             throw e;
@@ -43,7 +43,7 @@ public class TbTipoClasificacionAccionAreaFacade extends AbstractFacade<TbTipoCl
             String sql ="from TbTipoClasificacionAccionArea as o where o.tbTipoClasificacionAccionAreaPK.idClasificacionAccionT ='I' and o.tbTipoAccion.flagVigente=true";
             if(codSistema!=-1){
                 sql= sql+" and o.tbTipoClasificacionAccionAreaPK.idAreaT =? order by o.tbTipoClasificacionAccionAreaPK.codTipoAccion";
-                lista = s.createQuery(sql).setInteger(0, codSistema).list();
+                lista = s.createQuery(sql).setParameter(0, codSistema).list();
             }else{
                 sql= sql+" order by o.tbTipoClasificacionAccionAreaPK.codTipoAccion";
                 lista = s.createQuery(sql).list();
@@ -62,7 +62,7 @@ public class TbTipoClasificacionAccionAreaFacade extends AbstractFacade<TbTipoCl
             
             String sql = "from TbTipoClasificacionAccionArea as o where o.tbTipoClasificacionAccionAreaPK.codTipoAccion in(1140,1141)";
             if(codSistema!=-1){
-                lista = s.createQuery(" and o.tbTipoClasificacionAccionAreaPK.idAreaT =? ").setInteger(0, codSistema).list();
+                lista = s.createQuery(" and o.tbTipoClasificacionAccionAreaPK.idAreaT =? ").setParameter(0, codSistema).list();
             }else{
                 lista = s.createQuery(sql).list();
             }
@@ -81,7 +81,7 @@ public class TbTipoClasificacionAccionAreaFacade extends AbstractFacade<TbTipoCl
             String sql ="from TbTipoClasificacionAccionArea as o ";
             if(codSistema!=-1){
                 sql= sql+" where o.tbTipoClasificacionAccionAreaPK.idAreaT =? and o.tbTipoAccion.flagVigente=true";
-                lista = s.createQuery(sql).setInteger(0, codSistema).list();
+                lista = s.createQuery(sql).setParameter(0, codSistema).list();
             }else{
                 lista = s.createQuery(sql).list();
             }
@@ -98,7 +98,7 @@ public class TbTipoClasificacionAccionAreaFacade extends AbstractFacade<TbTipoCl
         try {
             
             String sql ="select id_clasificacion_accion_t from tb_tipo_clasificacion_accion_area group by id_clasificacion_accion_t ";
-            lista = s.createSQLQuery(sql).list();                        
+            lista = s.createNativeQuery(sql).list();                        
         } catch (Exception e) {
             throw e;
         } 

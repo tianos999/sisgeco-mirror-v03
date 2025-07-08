@@ -5,11 +5,8 @@
 package comercial.dao.entity;
 
 import comercial.entity.TbConvenioCuotas;
-import org.hibernate.Criteria;
 import org.hibernate.Session;
-import org.hibernate.criterion.Expression;
-import org.hibernate.criterion.Projections;
-import org.hibernate.criterion.Restrictions;
+import org.hibernate.query.Query;
 
 /**
  *
@@ -24,18 +21,36 @@ public class TbConvenioCuotasFacade extends AbstractFacade<TbConvenioCuotas> imp
     @Override
     public int countByTbConvenio(Session s, long idCorrConvenio) {
         int count = 0;
-        Criteria criteria = s.createCriteria(TbConvenioCuotas.class);
-        criteria.add(Expression.eq("tbConvenio.idCorrConvenios", idCorrConvenio)).add(Expression.eq("flagCuotaInicial", false));
-        criteria.setProjection(Projections.rowCount());
-        count = ((Long)(criteria.list().get(0))).intValue();
+        
+        String hql = """
+			SELECT COUNT(*) 
+			FROM TbConvenioCuotas tcc 
+			WHERE tcc.tbConvenio.idCorrConvenios = :tbConvenio.idCorrConvenios 
+			AND tcc.flagCuotaInicial = :flagCuotaInicial""";
+        
+        Query criteria = s.createQuery(hql, TbConvenioCuotas.class);
+        criteria.setParameter("tbConvenio.idCorrConvenios", idCorrConvenio);
+        criteria.setParameter("flagCuotaInicial", false);
+        //criteria.setProjection(Projections.rowCount()); // TODO JAFETH
+        
+        count = ((Long) (criteria.list().get(0))).intValue();
+        
         return count;
     }
     
     @Override
-    public TbConvenioCuotas getCuotaConvenioXNumCuotaAndIdConvenio(Session s, Integer numCuota, Long idCorrConvenio){
-        return 
-            (TbConvenioCuotas)s.createCriteria(TbConvenioCuotas.class)
-                        .add(Restrictions.eq("tbConvenioCuotasPK.numCuota", numCuota))
-                        .add(Restrictions.eq("tbConvenioCuotasPK.idCorrConvenios", idCorrConvenio)).uniqueResult();
+    public TbConvenioCuotas getCuotaConvenioXNumCuotaAndIdConvenio(Session s, Integer numCuota, Long idCorrConvenio) {
+        
+        String hql = """
+			FROM TbConvenioCuotas tcc 
+			WHERE tcc.numCuota = :tbConvenioCuotasPK.numCuota 
+    		AND tcc.idCorrConvenios = :tbConvenioCuotasPK.idCorrConvenios
+			""";
+    	
+    	Query q = s.createQuery(hql, TbConvenioCuotas.class)
+            	.setParameter("tbConvenioCuotasPK.numCuota", numCuota)
+				.setParameter("tbConvenioCuotasPK.idCorrConvenios", idCorrConvenio);
+    	
+    	return (TbConvenioCuotas) q.uniqueResult();
     }
 }

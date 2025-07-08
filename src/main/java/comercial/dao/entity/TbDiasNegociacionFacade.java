@@ -8,7 +8,7 @@ import comercial.entity.TbDiasNegociacion;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
-import org.hibernate.Query;
+import org.hibernate.query.Query;
 import org.hibernate.Session;
 import org.hibernate.Transaction;
 
@@ -27,7 +27,7 @@ public class TbDiasNegociacionFacade extends AbstractFacade<TbDiasNegociacion> i
     public List<TbDiasNegociacion> mostrarTodosDiasNegociacion(Session s, long corrLocalidad) throws Exception {
         List<TbDiasNegociacion> diasNegociacion = new ArrayList<TbDiasNegociacion>(1);
         try {
-            Query query = s.createQuery("FROM TbDiasNegociacion t WHERE t.tbLocalidad.idCorrLocalidad = ?").setLong(0, corrLocalidad);
+            Query query = s.createQuery("FROM TbDiasNegociacion t WHERE t.tbLocalidad.idCorrLocalidad = ?").setParameter(0, corrLocalidad);
             if (query.list() != null) {
                 diasNegociacion = query.list();
             }
@@ -62,7 +62,7 @@ public class TbDiasNegociacionFacade extends AbstractFacade<TbDiasNegociacion> i
     public TbDiasNegociacion buscarDiaNegociacion(Session s, long idCorrLocalidad, Date fecha) throws Exception {
         TbDiasNegociacion diasNegociacion = null;
         try {
-            Query query = s.createQuery("FROM TbDiasNegociacion t WHERE t.tbLocalidad.idCorrLocalidad = ? and t.dia = ?").setLong(0, idCorrLocalidad).setDate(1, fecha);
+            Query query = s.createQuery("FROM TbDiasNegociacion t WHERE t.tbLocalidad.idCorrLocalidad = ? and t.dia = ?").setParameter(0, idCorrLocalidad).setParameter(1, fecha);
             if (query.uniqueResult() != null) {
                 diasNegociacion = (TbDiasNegociacion) query.uniqueResult();
             }
@@ -78,7 +78,7 @@ public class TbDiasNegociacionFacade extends AbstractFacade<TbDiasNegociacion> i
         boolean rpta = false;
         Transaction transaction = s.beginTransaction();
         try {
-            s.update(tbDiasNegociacion);
+            s.merge(tbDiasNegociacion);
             s.flush();
             transaction.commit();
 //            this.tbDiasNegociacionFacadeLocal.edit(s, tbDiasNegociacion);
@@ -101,7 +101,7 @@ public class TbDiasNegociacionFacade extends AbstractFacade<TbDiasNegociacion> i
             for (TbDiasNegociacion tbDiasNegociacionAux : tbDiasNegociacion) {                         
                 tbDiasNegociacionAux.setNumeroInspectores(numInspectores);
                 tbDiasNegociacionAux.setNumeroNegociadores(numNegociadores);
-                s.update(tbDiasNegociacionAux);
+                s.merge(tbDiasNegociacionAux);
                 s.flush();                
             }            
             transaction.commit();
@@ -120,8 +120,8 @@ public class TbDiasNegociacionFacade extends AbstractFacade<TbDiasNegociacion> i
     public List<TbDiasNegociacion> listaDiasNegociacionDisponiblesPorMesDia(Session s, long corrLocalidad, int anio, int mes, int dia) throws Exception {
         List<TbDiasNegociacion> diasNegociacion = new ArrayList<TbDiasNegociacion>(1);        
         try {            
-            diasNegociacion = (dia==0)? s.createQuery("FROM TbDiasNegociacion t WHERE t.tbLocalidad.idCorrLocalidad = ? and t.flagHabilitado=true and year(t.dia) = ? and month(t.dia) = ? ").setLong(0, corrLocalidad).setInteger(1, anio).setInteger(2, mes).list()
-                                    :s.createQuery("FROM TbDiasNegociacion t WHERE t.tbLocalidad.idCorrLocalidad = ? and t.flagHabilitado=true and year(t.dia) = ? and month(t.dia) = ? and day(t.dia) = ?").setLong(0, corrLocalidad).setInteger(1, anio).setInteger(2, mes).setInteger(3, dia).list();            
+            diasNegociacion = (dia==0)? s.createQuery("FROM TbDiasNegociacion t WHERE t.tbLocalidad.idCorrLocalidad = ? and t.flagHabilitado=true and year(t.dia) = ? and month(t.dia) = ? ").setParameter(0, corrLocalidad).setParameter(1, anio).setParameter(2, mes).list()
+                                    :s.createQuery("FROM TbDiasNegociacion t WHERE t.tbLocalidad.idCorrLocalidad = ? and t.flagHabilitado=true and year(t.dia) = ? and month(t.dia) = ? and day(t.dia) = ?").setParameter(0, corrLocalidad).setParameter(1, anio).setParameter(2, mes).setParameter(3, dia).list();            
 
         } catch (Exception e) {
             verlog.warn("TbDiasNegociacion, ingresarDiaNegociacion-------->" + e.getMessage());

@@ -287,7 +287,7 @@ public class BusinessPagos implements BusinessPagosLocal {
 		comportamientoComercial.setNumAnexo("" + tbReciboColateral.getReccolSerie() + "-"
 				+ tbReciboColateral.getReccolCodigo() + "-" + tbReciboColateral.getReccolVerificacion());
 		comportamientoComercial.setTbSuministro(solicitudServicio.getTbSuministro());
-		s.save(comportamientoComercial);
+		s.persist(comportamientoComercial);
 	}
 
 	public void registrarActividadComercialReciboNota(Session s, TbSolicitudServicio solicitudServicio, TbNota tbNota,
@@ -301,7 +301,7 @@ public class BusinessPagos implements BusinessPagosLocal {
 		comportamientoComercial.setNumAnexo(
 				"" + tbNota.getNotaCodigo() + "-" + tbNota.getNotaSerie() + "-" + tbNota.getNotaVerificacion());
 		comportamientoComercial.setTbSuministro(solicitudServicio.getTbSuministro());
-		s.save(comportamientoComercial);
+		s.persist(comportamientoComercial);
 	}
 
 	@Override
@@ -318,8 +318,8 @@ public class BusinessPagos implements BusinessPagosLocal {
 
 	public void verificarUsuarioRecaudador(Session s) throws ExceptionAdministrarPagos {
 		String dniUsuario = servicioUsuario.getDniUsuario();
-		TbRecaudador recaudador = (TbRecaudador) s
-				.createQuery("from TbRecaudador as o where o.tbRecaudadorPK.dniRecaudador=?")
+		TbRecaudador recaudador = s
+				.createQuery("from TbRecaudador as o where o.tbRecaudadorPK.dniRecaudador=?", TbRecaudador.class)
 				.setParameter(1, dniUsuario)
 				.uniqueResultOptional()
 				.orElse(null);
@@ -549,6 +549,8 @@ public class BusinessPagos implements BusinessPagosLocal {
 							.setMaxResults(1)
 							.uniqueResultOptional()
 							.orElse(null);
+					break;
+				default:
 					break;
 				}
 				if (tbAccionCorteAnteriorReapertura != null) {
@@ -1261,6 +1263,8 @@ public class BusinessPagos implements BusinessPagosLocal {
 						"NO SE PUEDE BAJAR CONVENIO " + tbConvenio.getIdCorrConvenios() + " DEBIDO A QUE HA CULMINADO");
 //                default:
 //                    throw new ExceptionConvenio("NO SE PUEDE BAJAR CONVENIO " + tbConvenio.getIdCorrConvenios() + " NO PRESENTA ESTADO " + estadoConvenio);
+			default:
+				break;
 			}
 
 			List<TbConvenioCuotas> lista = new ArrayList<TbConvenioCuotas>(1);
@@ -2373,7 +2377,7 @@ public class BusinessPagos implements BusinessPagosLocal {
 	public boolean puedeSolicitarReapertura(Session s, TbSuministro tbSuministro, TO_SuministroCorte toSuministroCorte)
 			throws Exception {
 		TbConexionAgua tbConexionAgua = tbSuministro.getTbConexionAgua();
-		// SI TIENE CONEXIÓN DE AGUA CORTADA Y TIENE A LO MUCHO UN RECIBO PENDIENTE
+		// SI TIENE CONEXION DE AGUA CORTADA Y TIENE A LO MUCHO UN RECIBO PENDIENTE
 		// ENTONCES QUE LE SALGA VENTANA PARA GENERAR REAPERTURA
 		if (tbConexionAgua != null
 				&& Parametro.IdSituacionConexion_CORTADA.compare(tbConexionAgua.getIdSituacionConaguaT())) {
@@ -2469,7 +2473,7 @@ public class BusinessPagos implements BusinessPagosLocal {
 		Boolean hayRedondeoPorAplicar = (redondeoAcumulado.abs()).compareTo(redondeoPago) < 0;
 //        System.out.println( "redondeoPago: " + redondeoPago + " /  redondeoRecibo: " + redondeoRecibo + " redondeoRestante: " + redondeoRestante);
 //        System.out.println( "x: " + ((esDocumentoParaPagar) ? redondeoRecibo:redondeoRecibo.negate()) + " /  y: " + redondeoPago.subtract(redondeoAcumulado.abs()) + " y: " +  (redondeoAcumulado.abs()).compareTo(redondeoPago));
-		// SE APLICA REDONDEO AL PRIMER RF QUE LO NECESITE, SI ES EL ÚLTIMO RECIBO SE
+		// SE APLICA REDONDEO AL PRIMER RF QUE LO NECESITE, SI ES EL ULTIMO RECIBO SE
 		// APLICA EL REDONDEO RESTANTE
 		if (((reciboTieneRedondeo && redondeoReciboEsMenorARedondeoRestante) || esElUltimoRecibo)
 				&& hayRedondeoPorAplicar) {
@@ -2740,7 +2744,7 @@ public class BusinessPagos implements BusinessPagosLocal {
 //                System.out.println("1");
 				recaudacionDiaria.setMontoRecaudado(tbNota.getTotalPagoUsuario().negate());
 				recaudacionDiaria.setMontoRedondeo(BigDecimal.ZERO); // PARA PAGO CON VISA Y POR SALDO A FAVOR NO SE
-																		// REALIZARA CON REDONDEO NUEVO
+																		// REALIZARÁ CON REDONDEO NUEVO
 			}
 		} else {
 			if (pagoRecibo.getIdMedioPagoT().equals(Parametro.idMedioPagoT_VENTANILLA.getInteger())) { // PAGO POR
@@ -2761,7 +2765,7 @@ public class BusinessPagos implements BusinessPagosLocal {
 //                System.out.println("2");
 				recaudacionDiaria.setMontoRecaudado(tbNota.getTotalPagoUsuario());
 				recaudacionDiaria.setMontoRedondeo(BigDecimal.ZERO); // PARA PAGO CON VISA Y POR SALDO A FAVOR NO SE
-																		// REALIZARA CON REDONDEO NUEVO
+																		// REALIZARÁ CON REDONDEO NUEVO
 			}
 		}
 		recaudacionDiaria.setNumInscripcion(tbNota.getNumInscripcion());
@@ -3051,7 +3055,7 @@ public class BusinessPagos implements BusinessPagosLocal {
 			// o.dniRecaudador=? order by o.idCorrCierreOperador desc ").setString(0,
 			// dni).setMaxResults(1).uniqueResult();
 			// PARA CONTEMPLAR CASO EN QUE RECAUDADOR PUEDE COBRAR EN MAS DE UNA OFICINA POR
-			// DÍA
+			// DIA
 			cierreCajero = s.createQuery(
 					"from TbCierreCajero as o where o.dniRecaudador = ? and o.idCorrOficinaRecaudacion in (select tbOficinaRecaudacion.idCorrOficinaRecaudacion from TbRecaudador as r where tbRecaudadorPK.dniRecaudador = ?) order by o.idCorrCierreOperador desc ", TbCierreCajero.class)
 					.setParameter(1, dni)
@@ -4929,7 +4933,7 @@ public class BusinessPagos implements BusinessPagosLocal {
 						ticketPago.getIdCorrTicket());
 				tx.commit();
 				s.flush();
-				verlog.info("Aplicación exitosa del suministro " + tbSuministro.getNumInscripcion());
+				verlog.info("aplicacion exitosa del suministro " + tbSuministro.getNumInscripcion());
 			} else {
 				verlog.info("Suministro " + tbSuministro.getNumInscripcion() + " no tiene saldo a favor");
 				// registrar ocurrencia que suministro no tiene saldo a favor;
@@ -5830,7 +5834,7 @@ public class BusinessPagos implements BusinessPagosLocal {
 			TbSuministro tbSuministro = (TbSuministro) s.get(TbSuministro.class,
 					tbSuministroAutorizacionPagoEspecial.getTbSuministro().getNumInscripcion());
 			// tbNegociacion.setTbNegociacionEdicionAutorizada(tbNegociacionEdicionAutorizada);
-			// //Se guardara cuando se edite la negociacion
+			// //Se guardaro cuando se edite la negociacion
 			// s.update(tbNegociacion);
 			registrarComportamientoComercialAutorizarPagoEspecialRecibos(s, tbSuministro,
 					tbSuministroAutorizacionPagoEspecial,
@@ -5856,7 +5860,7 @@ public class BusinessPagos implements BusinessPagosLocal {
 		TbComportamientoComercial comportamientoComercial = new TbComportamientoComercial();
 		comportamientoComercial.setDescripcion("SE "
 				+ (idTipoOperacionPagoEspecialRecibos.equals(
-						Parametro.IdAnexo_AUTORIZACION_PAGO_ESPECIAL_RECIBOS.getInt()) ? "AUTORIZÁ" : "REGISTRÓ")
+						Parametro.IdAnexo_AUTORIZACION_PAGO_ESPECIAL_RECIBOS.getInt()) ? "AUTORIZÓ" : "REGISTRÓ")
 				+ " PAGO ESPECIAL DE RECIBOS A SUMINISTRO POR USUARIO " + servicioUsuario.getDniUsuario() + " - "
 				+ servicioUsuario.getUsuarioLogueado());
 		comportamientoComercial.setFechaProceso(tbSuministroAutorizacionPagoEspecial.getFechaAutorizacion());
@@ -5922,8 +5926,7 @@ public class BusinessPagos implements BusinessPagosLocal {
 					}
 				}
 			}
-//            System.out.println("nombreHostAccesoPermitido : " + nombreHostAccesoPermitido + "(" + nombreHostActual +")");
-
+			
 			if (!ipHostAccesoPermitido || !nombreHostAccesoPermitido) {
 				throw new ExceptionComercial("ACCESO DESDE UBICACIÓN GEOGRÁFICA ACTUAL NO PERMITIDA PARA ESTA OPCIÓN ("
 						+ ipHostActual + " - " + nombreHostActual + ")");
@@ -6392,7 +6395,7 @@ public class BusinessPagos implements BusinessPagosLocal {
 			pr.setPeriodoMes(recibo.getMesFacturacion());
 			pr.setNum_inscripcion(recibo.getTbSuministro().getNumInscripcion());
 			pr.setTotalAPagar(recibo.getTotalPendiente());
-			pr.setMontoRedondeo(BigDecimal.ZERO); // PARA PAGO CON VISA NO SE REALIZARA CON REDONDEO NUEVO
+			pr.setMontoRedondeo(BigDecimal.ZERO); // PARA PAGO CON VISA NO SE REALIZARÁ CON REDONDEO NUEVO
 			pr.setIdMedioPagoT(Parametro.idMedioPagoT_WEB.getInteger());
 			lista.add(pr);
 		}
@@ -6434,7 +6437,7 @@ public class BusinessPagos implements BusinessPagosLocal {
 				}
 				}
 				pr.setTotalAPagar(nota.getTotalNota());
-				pr.setMontoRedondeo(BigDecimal.ZERO); // PARA PAGO CON VISA NO SE REALIZARA CON REDONDEO NUEVO
+				pr.setMontoRedondeo(BigDecimal.ZERO); // PARA PAGO CON VISA NO SE REALIZARÁ CON REDONDEO NUEVO
 				pr.setIdMedioPagoT(Parametro.idMedioPagoT_WEB.getInteger());
 				lista.add(pr);
 			}
@@ -6469,7 +6472,7 @@ public class BusinessPagos implements BusinessPagosLocal {
 				pr.setPeriodoMes(calendario.get(Calendar.MONTH));
 				pr.setNum_inscripcion(recibo.getNumInscripcion());
 				pr.setTotalAPagar(recibo.getTotalPendiente());
-				pr.setMontoRedondeo(BigDecimal.ZERO); // PARA PAGO CON VISA NO SE REALIZARA CON REDONDEO NUEVO
+				pr.setMontoRedondeo(BigDecimal.ZERO); // PARA PAGO CON VISA NO SE REALIZARÁ CON REDONDEO NUEVO
 				pr.setIdMedioPagoT(Parametro.idMedioPagoT_WEB.getInteger());
 				lista.add(pr);
 			}
@@ -6504,7 +6507,7 @@ public class BusinessPagos implements BusinessPagosLocal {
 				pr.setPeriodoMes(calendario.get(Calendar.MONTH));
 				pr.setNum_inscripcion(recibo.getNumInscripcion());
 				pr.setTotalAPagar(recibo.getTotalPendiente());
-				pr.setMontoRedondeo(BigDecimal.ZERO); // PARA PAGO CON VISA NO SE REALIZARA CON REDONDEO NUEVO
+				pr.setMontoRedondeo(BigDecimal.ZERO); // PARA PAGO CON VISA NO SE REALIZARÁ CON REDONDEO NUEVO
 				pr.setIdMedioPagoT(Parametro.idMedioPagoT_WEB.getInteger());
 				lista.add(pr);
 			}
@@ -7633,7 +7636,7 @@ public class BusinessPagos implements BusinessPagosLocal {
 			tbEmailDebitoAutomatico.setDebitoRealizado(Boolean.FALSE);
 			asuntoEmail = "ERROR AL DEBITAR DEUDA ACTUAL - EPS GRAU S.A. ";
 			color = "#CB3234";// Rojo
-			mensajeMailIntermedio += "<br><br>MOTIVO:  La tarjeta afiliada al débito automático se encuentra vencida, por ello se ha procedido a desafiliarla automáticamente. Puede volver a afiliarse con otra tarjeta en el siguiente enlace: https://sisgeco.epsgrau.pe/sisgeco-ws/tokenizacion/solicitud_afiliacion. Recuerda que puedes pagar tu deuda por nuestra página web https://epsgrau.pe/webpage/oficinavirtual/pagos-digitales/ o por cualquiera de nuestros canales de recaudación.";
+			mensajeMailIntermedio += "<br><br>MOTIVO:  La tarjeta afiliada al débito ESTÁ se encuentra vencida, por ello se ha procedido a desafiliarla automáticamente. Puede volver a afiliarse con otra tarjeta en el siguiente enlace: https://sisgeco.epsgrau.pe/sisgeco-ws/tokenizacion/solicitud_afiliacion. Recuerda que puedes pagar tu deuda por nuestra página web https://epsgrau.pe/webpage/oficinavirtual/pagos-digitales/ o por cualquiera de nuestros canales de recaudación.";
 			afiliado.setIdEstadoAfiliacionT(Parametro.idEstadoAfiliacionVisanetPagoProgramado_DESAFILIADO.getVal());
 			afiliado.setFechaBaja(hoy.getDate());
 			s.update(afiliado);
@@ -7706,7 +7709,7 @@ public class BusinessPagos implements BusinessPagosLocal {
 		mensajeMail += mensajeMailIntermedio;
 		mensajeMail += "<br><br>TARJETA AFILIADA: " + afiliado.getNumeroTarjeta() + "</p>";
 		if (flagIntentoDebito) {
-			mensajeMail += "<br><br>Si deseas desafiliarte de débito automático o modificar el día de pago(Día en que se debita tu deuda de tu tarjeta afiliada) o el monto máximo(monto máximo a debitar por mes), escribe un correo a atencionclientegraupiura@epsgrau.com.pe indicando tu suministro y los últimos cuatro(4) dígitos de tu tarjeta afiliada. Si deseas realizar una modificación de la afiliación debes también indicar el nuevo día y/o el nuevo monto máximo</p>";
+			mensajeMail += "<br><br>Si deseas desafiliarte de débito ESTÁ o modificar el día de pago(Día en que se debita tu deuda de tu tarjeta afiliada) o el monto máximo(monto máximo a debitar por mes), escribe un correo a atencionclientegraupiura@epsgrau.com.pe indicando tu suministro y los últimos cuatro(4) dígitos de tu tarjeta afiliada. Si deseas realizar una modificación de la afiliación debes también indicar el nuevo día y/o el nuevo monto máximo</p>";
 		}
 		mensajeMail += "<br><br><p><img style='max-width: 100%' src='https://www.epsgrau.pe/webpage/controlador/archivos/20523.png'/></p>";
 		mensajeMail += "<br><br><p style='font-family:Candara;font-size:13px;'><strong style='font-family:Candara;font-size:13px;'>Este correo es enviado automáticamente, por favor no respondas a este correo electrónico.</strong> Esta comunicación ha sido enviada por EPS GRAU S.A. El contenido de este email es confidencial, si lo ha recibido por error ignórelo.";

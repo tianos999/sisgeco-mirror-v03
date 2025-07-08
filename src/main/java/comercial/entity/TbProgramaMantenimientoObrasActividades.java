@@ -58,9 +58,11 @@ public class TbProgramaMantenimientoObrasActividades implements Serializable {
     @Size(max = 2147483647)
     @Column(name = "observacion")
     private String observacion;
+    
     @Column(name = "fecha_fin_prevista")
-    @Temporal(javax.persistence.TemporalType.DATE)
+    @Temporal(TemporalType.DATE)
     private Date fechaPrevistaFin;
+    
     @JoinColumn(name = "id_corr_programa_mantenimiento_obras", referencedColumnName = "id_corr_programa_mantenimiento_obras")
     @ManyToOne(optional = false)
     private TbProgramaMantenimientoObras idCorrProgramaMantenimientoObras;

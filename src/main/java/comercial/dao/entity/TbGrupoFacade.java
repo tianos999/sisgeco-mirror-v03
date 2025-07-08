@@ -6,9 +6,8 @@ package comercial.dao.entity;
 
 import comercial.entity.TbGrupo;
 import java.util.List;
-import org.hibernate.Criteria;
 import org.hibernate.Session;
-import org.hibernate.criterion.Order;
+import org.hibernate.query.Query;
 
 public class TbGrupoFacade extends AbstractFacade<TbGrupo> implements TbGrupoFacadeLocal {
 
@@ -19,8 +18,12 @@ public class TbGrupoFacade extends AbstractFacade<TbGrupo> implements TbGrupoFac
     @Override
     public List<TbGrupo> findAll(Session s) {
         List<TbGrupo> lista = null;
-        Order o = Order.asc("numGrupo");
-        Criteria cq = s.createCriteria(TbGrupo.class).addOrder(o);
+        
+        String hql = """
+    		FROM TbGrupo g 
+    		ORDER BY g.numGrupo""";
+        
+        Query cq = s.createNamedQuery(hql, TbGrupo.class);
         lista = cq.list();
         return lista;
     }

@@ -10,7 +10,6 @@ import java.util.Date;
 import java.util.List;
 
 import org.hibernate.Session;
-import org.springframework.stereotype.Repository;
 
 import comercial.entity.TbCars;
 import comercial.entity.TbCierreCajeroAutorizado;
@@ -55,7 +54,6 @@ import to.TO_Voucher;
  *
  * @author jacosta
  */
-@Repository
 public interface BusinessBeanBindingRecaudacionLocal {
 
 	public List<TableBeanBinding_SuministroMensajesReciboFacturacion> buscarMensajesReciboFacturacionByCodCatasral(

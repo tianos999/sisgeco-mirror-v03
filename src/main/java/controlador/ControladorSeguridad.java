@@ -8,7 +8,7 @@ import controlador.remoting.ControladorSOA;
 import helper.Literales;
 import helper.Util_Request;
 import java.util.Date;
-import javax.annotation.PostConstruct;
+import jakarta.annotation.PostConstruct;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import net.sf.json.JSONObject;

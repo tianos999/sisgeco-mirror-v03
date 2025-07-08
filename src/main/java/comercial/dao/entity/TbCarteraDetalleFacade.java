@@ -6,7 +6,7 @@ package comercial.dao.entity;
 
 import comercial.entity.TbCarteraDetalle;
 import exceptions.ExceptionComercial;
-import org.hibernate.Query;
+import org.hibernate.query.Query;
 import org.hibernate.Session;
 
 /**
@@ -24,8 +24,8 @@ public class TbCarteraDetalleFacade extends AbstractFacade<TbCarteraDetalle> imp
         int cantidad = 0;
         String sql = "FROM TbCarteraDetalle AS cd WHERE cd.tbCartera.idCorrCartera=? AND cd.tbCategoria.idCorrCategoria=? ORDER BY cd.nroRecibosDeuda asc";
         Query cq = s.createQuery(sql);
-        cq.setLong(0, idCorrCartera);
-        cq.setLong(1, idCorrCategoria);
+        cq.setParameter(0, idCorrCartera);
+        cq.setParameter(1, idCorrCategoria);
         cq.setMaxResults(1);
         TbCarteraDetalle tbCarteraDetalle = (TbCarteraDetalle) cq.uniqueResult();
         if (tbCarteraDetalle == null) {
@@ -40,9 +40,9 @@ public class TbCarteraDetalleFacade extends AbstractFacade<TbCarteraDetalle> imp
         TbCarteraDetalle tbCarteraDetalle = null;
         String sql = "FROM TbCarteraDetalle AS cd WHERE cd.tbCartera.idCorrCartera=? AND cd.tbCategoria.idCorrCategoria=? AND cd.nroRecibosDeuda<=? order by cd.nroRecibosDeuda desc";
         Query cq = s.createQuery(sql);
-        cq.setLong(0, idCorrCartera);
-        cq.setLong(1, idCorrCategoria);
-        cq.setInteger(2, nroRecibos);
+        cq.setParameter(0, idCorrCartera);
+        cq.setParameter(1, idCorrCategoria);
+        cq.setParameter(2, nroRecibos);
         cq.setMaxResults(1);
         tbCarteraDetalle = (TbCarteraDetalle) cq.uniqueResult();
         return tbCarteraDetalle;

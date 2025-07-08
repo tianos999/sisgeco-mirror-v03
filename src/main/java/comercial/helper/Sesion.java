@@ -1,7 +1,3 @@
-/*
- * To change this template, choose Tools | Templates
- * and open the template in the editor.
- */
 package comercial.helper;
 
 import static comercial.helper.Parametro.idTipoSession_SESION_COMERCIAL;
@@ -30,17 +26,14 @@ public class Sesion {
     private static SessionFactory sesionConsultasComercial = null;
     private static SessionFactory sessionFactorySisgecoSeguridad = null;
     private static SessionFactory sesionComercialService = null;
+    
     public static void cargarSessionFactory() {
-//        appContext = new ClassPathXmlApplicationContext("hibernate-conf.xml");
-//        sesionComercial = (SessionFactory) appContext.getBean("defaultSessionFactory");
-//        sesionSeguridad = (SessionFactory) appContext.getBean("defaultSessionFactorySeguridad");
-//        sesionReportes = (SessionFactory) appContext.getBean("SessionFactoryReportes");
+    	
     }
 
     public Sesion() {
         appContext = new ClassPathXmlApplicationContext("hibernate-conf.xml");
         sesionComercial = (SessionFactory) appContext.getBean("defaultSessionFactory");
-//        sesionSeguridad = (SessionFactory) appContext.getBean("defaultSessionFactorySeguridad");
         sesionReportes = (SessionFactory) appContext.getBean("SessionFactoryReportes");
         sesionProcesosComerciales = (SessionFactory) appContext.getBean("SessionFactoryProcesosComerciales");
         sesionConsultasComercial = (SessionFactory) appContext.getBean("defaultSessionConsultasFactory");
@@ -79,13 +72,13 @@ public class Sesion {
     public static Session getSesionPorIdSTipoSession(Parametro idTipoSession) {
         switch (idTipoSession) {
             case idTipoSession_SESION_COMERCIAL: System.out.println("idTipoSession_SESION_COMERCIAL"); return sesionComercial.openSession();
-            case idTipoSession_SESION_SEGURIDAD: System.out.println("idTipoSession_SESION_SEGURIDAD"); return sesionSeguridad.openSession();                 
-            case idTipoSession_SESION_REPORTES: System.out.println("idTipoSession_SESION_REPORTES"); return sesionReportes.openSession();                 
-            case idTipoSession_SESION_PROCESOS_COMERCIALES: System.out.println("idTipoSession_SESION_PROCESOS_COMERCIALES"); return sesionProcesosComerciales.openSession();                 
-            case idTipoSession_SESION_CONSULTAS_COMERCIAL: System.out.println("idTipoSession_SESION_CONSULTAS_COMERCIAL"); return sesionConsultasComercial.openSession();                 
-            case idTipoSession_SESION_SISGECO_SEGURIDAD: System.out.println("idTipoSession_SESION_SISGECO_SEGURIDAD"); return sessionFactorySisgecoSeguridad.openSession();                 
-            case idTipoSession_SESION_COMERCIAL_SERVICE: System.out.println("idTipoSession_SESION_COMERCIAL_SERVICE"); return sesionComercialService.openSession();                 
-            default: return sesionComercial.openSession();          
+            case idTipoSession_SESION_SEGURIDAD: System.out.println("idTipoSession_SESION_SEGURIDAD"); return sesionSeguridad.openSession();
+            case idTipoSession_SESION_REPORTES: System.out.println("idTipoSession_SESION_REPORTES"); return sesionReportes.openSession();
+            case idTipoSession_SESION_PROCESOS_COMERCIALES: System.out.println("idTipoSession_SESION_PROCESOS_COMERCIALES"); return sesionProcesosComerciales.openSession();
+            case idTipoSession_SESION_CONSULTAS_COMERCIAL: System.out.println("idTipoSession_SESION_CONSULTAS_COMERCIAL"); return sesionConsultasComercial.openSession();
+            case idTipoSession_SESION_SISGECO_SEGURIDAD: System.out.println("idTipoSession_SESION_SISGECO_SEGURIDAD"); return sessionFactorySisgecoSeguridad.openSession();
+            case idTipoSession_SESION_COMERCIAL_SERVICE: System.out.println("idTipoSession_SESION_COMERCIAL_SERVICE"); return sesionComercialService.openSession();
+            default: return sesionComercial.openSession();
         }
     }
     
@@ -94,11 +87,7 @@ public class Sesion {
             try{
                 s.close();
             }catch(Exception e){
-                try{
-                    s.disconnect();
-                }catch(Exception e2){
-                    
-                }
+				System.out.println("Error al cerrar la sesión: " + e.getMessage());
             }
         }
     }

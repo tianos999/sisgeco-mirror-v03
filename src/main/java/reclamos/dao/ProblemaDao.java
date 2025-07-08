@@ -92,11 +92,11 @@ public class ProblemaDao implements ProblemaDaoLocal {
 		tbSeguimientoProblema.setTareaAreaSiguiente("EVALUAR PROBLEMA.");
 		tbSeguimientoProblema.setFechaSeguimiento(tbProblema.getFecha());
 		tbSeguimientoProblema.setIdUsuario(tbProblema.getDniUsuarioRecepcion());
-		s.save(tbSeguimientoProblema);
+		s.persist(tbSeguimientoProblema);
 		s.flush();
 		tbProblema.setNumSeguimientoUlt(tbSeguimientoProblema.getIdCorrSeguimientoProblemas().intValue());
 		tbProblema.setFechaSeguimientoUlt(tbSeguimientoProblema.getFechaSeguimiento());
-		s.update(tbSeguimientoProblema);
+		s.merge(tbSeguimientoProblema);
 		s.flush();
 	}
 
@@ -112,11 +112,11 @@ public class ProblemaDao implements ProblemaDaoLocal {
 			tbOrdenTrabajo.setTbProblema(tbProblema);
 			tbOrdenTrabajo.setIdEstado(Parametro.IdEstadoOrdenTrabajo_EMITIDA.getVal());
 
-			s.save(tbProblema);
+			s.persist(tbProblema);
 			s.flush();
 			tbProblemaSolicitante.setTbProblema(tbProblema);
 			tbProblemaSolicitante.setIdCorrTbProblemas(tbProblema.getIdCorrTbProblemas());
-			s.save(tbProblemaSolicitante);
+			s.persist(tbProblemaSolicitante);
 			s.flush();
 			if (tbProblemaDocumentosAdjuntos != null && tbProblemaDocumentosAdjuntos.getUrl() != null) {
 				tbProblemaDocumentosAdjuntos.setTbProblema(tbProblema); // tbProblemaDocumentosAdjuntos.setIdCorrTbProblemas(tbProblema.getIdCorrTbProblemas());
@@ -478,7 +478,7 @@ public class ProblemaDao implements ProblemaDaoLocal {
 		TbSeguimientoProblema tbSeguimientoProblemaUltimo = buscarUltimoSeguimientoProblema(s,
 				tbProblema.getIdCorrTbProblemas());
 		String obsConInc = observacion.isEmpty() ? "" : " OBSERVACIÓN : " + observacion;
-		String tareaActual = "CLIENTE RESPONDIÓ EMAIL SOBRE LA ATENCIÓN DEL PROBLEMA Y MANIFESTÓ QUE ESTÁ "
+		String tareaActual = "CLIENTE RESPONDIÓ EMAIL SOBRE LA ATENCIÓN DEL PROBLEMA Y MANIFESTÁ QUE ESTÁ "
 				+ (conformeInconforme ? "CONFORME." : "INCONFORME.") + obsConInc;
 		String tareaSiguiente = "REVISAR LA ATENCIÓN DE PROBLEMA PORQUE EL CLIENTE INDICA QUE ESTÁ INCONFORME";
 		if (!Parametro.IdArea_COMERCIALIZACION.getVal().equals(tbSeguimientoProblemaUltimo.getIdAreaSiguienteT())) {

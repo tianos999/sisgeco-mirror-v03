@@ -434,8 +434,9 @@ public class BusinessBeanBindingRecaudacion implements BusinessBeanBindingRecaud
 		try {
 			s = Sesion.getSesionComercial();
 			lista = s.createQuery(
-					"from TbOficinaRecaudacion as o  where o.flagHabilitado=true order by idCorrOficinaRecaudacion")
-					.list();
+					"from TbOficinaRecaudacion as o  where o.flagHabilitado=true order by idCorrOficinaRecaudacion",
+					TbOficinaRecaudacion.class)
+					.getResultList();
 		} catch (Exception e) {
 			lista = new ArrayList<TbOficinaRecaudacion>(1);
 			verlog.warn(e.getMessage());
@@ -536,10 +537,10 @@ public class BusinessBeanBindingRecaudacion implements BusinessBeanBindingRecaud
 			TbSupervisor tbSupervisorAdmin = tbSupervisorFacadeLocal.buscar(s, dniUsuario);
 			if (tbSupervisorAdmin != null) {
 				supervisor = Utiles_Convert_Entidad_TO.convierteSupervisorATO(tbSupervisorAdmin);
-				List<TbOficinaRecaudacion> listTbOficinaRecaudacion = tbOficinaRecaudacionFacadeLocal
+				List<TbOficinaRecaudacion> listTbOficinaRecaudación = tbOficinaRecaudacionFacadeLocal
 						.buscarTodasOficinasRecaudacionHabilitadas(s);
 				List<TO_ObjetoTipo> listOficinaRecaudacion = Utiles_Convert_Entidad_TO
-						.convierteListTbOficinaRecaudacionAListObjetoTipo(listTbOficinaRecaudacion);
+						.convierteListTbOficinaRecaudacionAListObjetoTipo(listTbOficinaRecaudación);
 				supervisor.setListaOficinaRecaudacion(listOficinaRecaudacion);
 			}
 		} catch (RuntimeException e) {
@@ -2031,7 +2032,7 @@ public class BusinessBeanBindingRecaudacion implements BusinessBeanBindingRecaud
 	}
 
 	public void anulaConvenioNota(Session s, TbConvenio tbConvenio, TbUsuario operador, Fecha now) throws Exception {
-		// no utilizo el metodo de conveniobusiness porque este convenio no debia ser
+		// no utilizo el metodo de conveniobusiness porque este convenio no debio ser
 		// facturado
 		tbConvenio.setIdEstadoConvenioT(Parametro.IdEstadoConvenio_ANULADO.getVal());
 //        Calendar calendario = Calendar.getInstance();

@@ -25,6 +25,7 @@ import jakarta.persistence.OneToMany;
 import jakarta.persistence.SequenceGenerator;
 import jakarta.persistence.Table;
 import jakarta.persistence.Temporal;
+import jakarta.persistence.TemporalType;
 import jakarta.persistence.Transient;
 import javax.xml.bind.annotation.XmlRootElement;
 import javax.xml.bind.annotation.XmlTransient;
@@ -70,12 +71,12 @@ public class TbZona implements Serializable {
     @Column(name = "id_usuario_registro")
     private String idUsuarioRegistro;
     @Column(name = "fecha_registro")
-    @Temporal(javax.persistence.TemporalType.TIMESTAMP)
+    @Temporal(TemporalType.TIMESTAMP)
     private Date fechaRegistro;
     @Column(name = "id_usuario_actualiza")
     private String idUsuarioActualiza;
     @Column(name = "fecha_actualiza")
-    @Temporal(javax.persistence.TemporalType.TIMESTAMP)
+    @Temporal(TemporalType.TIMESTAMP)
     private Date fechaActualiza;
     @Column(name = "id_corr_centro_poblado")
     private Long idCorrCentroPoblado;

@@ -708,7 +708,7 @@ public class NegociacionBusiness implements NegociacionBusinessLocal {
 				validarAsignarReclamoReconsideracionATbNegociacion(s, orn, tbNegociacion);
 				s.save(tbNegociacion);
 				registrarComportamientoComercialNegociacionResolucion(s, tbNegociacion, false, fecha); // FALSE porque
-																										// se registraro
+																										// se registrara
 																										// comportamiento
 																										// para
 																										// negociacion
@@ -716,7 +716,7 @@ public class NegociacionBusiness implements NegociacionBusinessLocal {
 					registrarResolucionFromNegociacion(s, tbNegociacion, orn.getToReclamosResoluciones(), fecha);
 					registrarComportamientoComercialNegociacionResolucion(s, tbNegociacion, true, fecha);// TRUE porque
 																											// se
-																											// registraro
+																											// registrara
 																											// comportamiento
 																											// comercial
 																											// para la
@@ -749,11 +749,11 @@ public class NegociacionBusiness implements NegociacionBusinessLocal {
 								Parametro.IdEstadoReclamo_NEGOCIACION_RECONSIDERACION_REALIZADA.getVal());
 					tbNegociacion.getTbRecursoReconsideracion().setIdEstadoReconsideracionT(
 							Parametro.IdEstadoReconsideracion_NEGOCIACION_REALIZADA.getVal());
-					s.update(tbNegociacion.getTbRecursoReconsideracion());
+					s.merge(tbNegociacion.getTbRecursoReconsideracion());
 				} else if (tbNegociacion.getTbReclamo() != null) {
 					tbNegociacion.getTbReclamo()
 							.setIdEstadoReclamoT(Parametro.IdEstadoReclamo_NEGOCIACION_RECLAMO_REALIZADA.getVal());
-					s.update(tbNegociacion.getTbReclamo());
+					s.merge(tbNegociacion.getTbReclamo());
 				}
 				orn.getToNegociacion().setIdCorrNegociacion(tbNegociacion.getIdCorrNegociacion());
 				// NOTIFICAR POR CORREO
@@ -767,7 +767,7 @@ public class NegociacionBusiness implements NegociacionBusinessLocal {
 							orn.getToNegociacion().getIdCorrNegociacion());
 					TbReclamosResoluciones tbReclamosResoluciones = tbNegociacion.getTbReclamosResoluciones();
 					// TbNegociacionEdicionAutorizada tbNegociacionEdicionAutorizada =
-					// tbNegociacion.getTbNegociacionEdicionAutorizada(); //Se guardaro el
+					// tbNegociacion.getTbNegociacionEdicionAutorizada(); //Se guardara el
 					// correlativo de autorizacion sino hasta que se registre la edicion
 					TbNegociacionEdicionAutorizada tbNegociacionEdicionAutorizada = (TbNegociacionEdicionAutorizada) s
 							.createNamedQuery("TbNegociacionEdicionAutorizada.findByNegociacion", TbNegociacionEdicionAutorizada.class)
@@ -802,7 +802,7 @@ public class NegociacionBusiness implements NegociacionBusinessLocal {
 										.setConsideracion(orn.getToReclamosResoluciones().getConsideracion());
 								tbReclamosResoluciones.setAnalisis(orn.getToReclamosResoluciones().getAnalisis());
 								tbReclamosResoluciones.setResolucion(orn.getToReclamosResoluciones().getResolucion());
-								s.update(tbReclamosResoluciones);
+								s.merge(tbReclamosResoluciones);
 								s.flush();
 							} else {
 								registrarResolucionFromNegociacion(s, tbNegociacion, orn.getToReclamosResoluciones(),
@@ -836,7 +836,7 @@ public class NegociacionBusiness implements NegociacionBusinessLocal {
 						tbNegociacion.setPuntosAcuerdo(orn.getToNegociacion().getPuntosAcuerdo());
 						tbNegociacion.setPuntosDesacuerdo(orn.getToNegociacion().getPuntosDesacuerdo());
 						tbNegociacion.setObservaciones(orn.getToNegociacion().getObservaciones());
-						// campos que no deberían cambiar solo cuando se edite recibos
+						// campos que no deberian cambiar solo cuando se edite recibos
 						tbNegociacion.setFlagFundado(orn.getToNegociacion().getFlagFundado());
 						tbNegociacion.setFlagImprocedente(orn.getToNegociacion().getFlagImprocedente());
 						tbNegociacion.setFlagClienteDesacuerdo(orn.getToNegociacion().getFlagClienteDesacuerdo());
@@ -845,18 +845,18 @@ public class NegociacionBusiness implements NegociacionBusinessLocal {
 						tbNegociacion.setFlagClientePresente(orn.getToNegociacion().getFlagClientePresente());
 						tbNegociacion.setFlagTieneResolucion(flagTieneResolucion);
 						tbNegociacion.setFlagSubsisteReclamo(orn.getToNegociacion().getFlagSubsisteReclamo());
-						s.update(tbNegociacion);
+						s.merge(tbNegociacion);
 						s.flush();
 					}
 
 					// SE AGREGA LA ULTIMA CONDICION PORQUE PUEDE QUE LA NEGOCIACION SEA INFUNDADA Y
 					// NO TENGA RECIBOS REFACTURADOS PERO EN LA EDICION SE DECLARE FUNDADO POR LO
 					// QUE DEBERIA REGISTRARSE LA REFACTURACION GUARDAD SIN IMPORTAR QUE NO SE HAYA
-					// HABILITADO LA EDICION DE RECIBOS
+					// HABILIRADO LA EDICION DE RECIBOS
 
 					if (tbNegociacionEdicionAutorizada.getFlagEdicionRecibo()
 							|| Boolean.TRUE.equals(orn.getToNegociacion().getFlagFundado())) {
-						// NEGOCIACIÓN DE RECLAMO
+						// NEGOCIACION DE RECLAMO
 						if (tbNegociacion.getTbReclamo() != null) {
 							List<TbReclamoMesesRefacturar> listaTbReclamoMesesRefacturar = new ArrayList<TbReclamoMesesRefacturar>(
 									tbNegociacion.getTbReclamoMesesRefacturarCollection());
@@ -892,7 +892,7 @@ public class NegociacionBusiness implements NegociacionBusinessLocal {
 											.setMontoNota(tbReclamoMesesRefacturar.getMontoNota());
 									tbNegociacionEdicionAutorizadaMesesRefacturar
 											.setIdTipoNotaGeneradaT(tbReclamoMesesRefacturar.getIdTipoNotaGeneradaT());
-									s.save(tbNegociacionEdicionAutorizadaMesesRefacturar);
+									s.persist(tbNegociacionEdicionAutorizadaMesesRefacturar);
 									s.flush();
 
 									if (!listaTbReclamoMesesRefacturarConceptos.isEmpty()
@@ -917,17 +917,17 @@ public class NegociacionBusiness implements NegociacionBusinessLocal {
 											tbNegociacionEdicionAutorizadaMesesRefacturarConceptos.setNuevoMontoCargado(
 													tbReclamoMesesRefacturarConceptos.getNuevoMontoCargado());
 
-											s.delete(tbReclamoMesesRefacturarConceptos);
-											s.save(tbNegociacionEdicionAutorizadaMesesRefacturarConceptos);
+											s.remove(tbReclamoMesesRefacturarConceptos);
+											s.persist(tbNegociacionEdicionAutorizadaMesesRefacturarConceptos);
 										}
 									}
-									s.delete(tbReclamoMesesRefacturar);
+									s.remove(tbReclamoMesesRefacturar);
 									s.flush();
 								}
 							}
 							registrarMesesReclamadosSegunNegociacion(s, orn.getListaRecibosFacturacionNegociacion(),
 									tbNegociacion);
-						} // NEGOCIACIÓN DE RECONSIDERACION
+						} // NEGOCIACION DE RECONSIDERACION
 						else {
 							List<TbRecursoReconsideracionMesesRefacturar> listaTbRecursoReconsideracionMesesRefacturar = new ArrayList<TbRecursoReconsideracionMesesRefacturar>(
 									tbNegociacion.getTbRecursoReconsideracionMesesRefacturarCollection());
@@ -967,7 +967,7 @@ public class NegociacionBusiness implements NegociacionBusinessLocal {
 											.setMontoNota(tbRecursoReconsideracionMesesRefacturar.getMontoNota());
 									tbNegociacionEdicionAutorizadaMesesRefacturar.setIdTipoNotaGeneradaT(
 											tbRecursoReconsideracionMesesRefacturar.getIdTipoNotaGeneradaT());
-									s.save(tbNegociacionEdicionAutorizadaMesesRefacturar);
+									s.persist(tbNegociacionEdicionAutorizadaMesesRefacturar);
 									s.flush();
 
 									if (!listaTbRecursoReconsideracionMesesRefacturarConceptos.isEmpty()
@@ -997,11 +997,11 @@ public class NegociacionBusiness implements NegociacionBusinessLocal {
 													tbRecursoReconsideracionMesesRefacturarConceptos
 															.getNuevoMontoCargado());
 
-											s.delete(tbRecursoReconsideracionMesesRefacturarConceptos);
-											s.save(tbNegociacionEdicionAutorizadaMesesRefacturarConceptos);
+											s.remove(tbRecursoReconsideracionMesesRefacturarConceptos);
+											s.persist(tbNegociacionEdicionAutorizadaMesesRefacturarConceptos);
 										}
 									}
-									s.delete(tbRecursoReconsideracionMesesRefacturar);
+									s.remove(tbRecursoReconsideracionMesesRefacturar);
 									s.flush();
 								}
 							}
@@ -1013,11 +1013,11 @@ public class NegociacionBusiness implements NegociacionBusinessLocal {
 					tbNegociacionEdicionAutorizada.setIdUsuarioEdicion(servicioUsuario.getDniUsuario());
 					tbNegociacionEdicionAutorizada.setNombreUsuarioEdicion(servicioUsuario.getUsuarioLogueado());
 					tbNegociacionEdicionAutorizada.setFlagAutorizacionUsada(Boolean.TRUE);
-					s.update(tbNegociacionEdicionAutorizada);
+					s.merge(tbNegociacionEdicionAutorizada);
 					// Ahora se guarda el correlativo de autorizacion cuando se registra no cuando
 					// se autoriza
 					tbNegociacion.setTbNegociacionEdicionAutorizada(tbNegociacionEdicionAutorizada);
-					s.update(tbNegociacion);
+					s.merge(tbNegociacion);
 
 					Parametro parametroFundadoInfundado = (tbNegociacion.getFlagFundado()
 							? Parametro.resultadoNegociacion_FUNDADO
@@ -1085,11 +1085,11 @@ public class NegociacionBusiness implements NegociacionBusinessLocal {
 				tbSeguimientoRecursoReconsideracion.setTareaAreaSiguiente("SEGUIR CON PROCESO.");
 				tbSeguimientoRecursoReconsideracion.setIdUsuario(Parametro.idUsuarioSistema_USUARIO_SISTEMA_1.getVal());
 				tbSeguimientoRecursoReconsideracion.setTbRecursoReconsideracion(tbRecursoReconsideracion);
-				s.save(tbSeguimientoRecursoReconsideracion);
+				s.persist(tbSeguimientoRecursoReconsideracion);
 				tbRecursoReconsideracion.setNumSeguimientoUlt(
 						tbSeguimientoRecursoReconsideracion.getIdCorrSeguimientoRecursoReconsideracion().intValue());
 				tbRecursoReconsideracion.setFechaSeguimientoUlt(fecha);
-				s.update(tbRecursoReconsideracion);
+				s.merge(tbRecursoReconsideracion);
 				s.flush();
 			}
 			if (tbNegociacion.getTbReclamo() != null) {
@@ -1110,10 +1110,10 @@ public class NegociacionBusiness implements NegociacionBusinessLocal {
 				tbSeguimientoReclamos.setTareaAreaSiguiente("SEGUIR CON PROCESO.");
 				tbSeguimientoReclamos.setIdUsuario(Parametro.idUsuarioSistema_USUARIO_SISTEMA_1.getVal());
 				tbSeguimientoReclamos.setTbReclamo(tbReclamo);
-				s.save(tbSeguimientoReclamos);
+				s.persist(tbSeguimientoReclamos);
 				tbReclamo.setNumSeguimientoUlt(tbSeguimientoReclamos.getIdCorrSeguimientoReclamos().intValue());
 				tbReclamo.setFechaSeguimientoUlt(fecha);
-				s.update(tbReclamo);
+				s.merge(tbReclamo);
 				s.flush();
 			}
 			// COMPORTAMIENTO COMERCIAL
@@ -1126,7 +1126,7 @@ public class NegociacionBusiness implements NegociacionBusinessLocal {
 						: Parametro.IdAnexo_ENVIO_EMAIL_SOLICITANTE_ACTA_NEGOCIACION_RECLAMO.getVal());
 				comportamientoComercial.setNumAnexo(tbNegociacion.getIdCorrNegociacion().toString());
 				comportamientoComercial.setTbSuministro(tbReclamo.getTbSuministro());
-				s.save(comportamientoComercial);
+				s.persist(comportamientoComercial);
 			}
 			// ENVIO ENAIL
 			String emailZonal = servicioUsuario.getEmailZonal(tbReclamo.getIdProvinciaSuministro());
@@ -1202,24 +1202,24 @@ public class NegociacionBusiness implements NegociacionBusinessLocal {
 					s, lista);
 			for (TbRecursoReconsideracionMesesRefacturar tbRecursoReconsideracionMesesRefacturar : listaTbRecursoReconsideracionMesesRefacturar) {
 				tbRecursoReconsideracionMesesRefacturar.setTbNegociacion(tbNegociacion);
-				s.save(tbRecursoReconsideracionMesesRefacturar);
+				s.persist(tbRecursoReconsideracionMesesRefacturar);
 				Collection<TbRecursoReconsideracionMesesRefacturarConceptos> tbRecursoReconsideracionMesesRefacturarConceptosCollection = tbRecursoReconsideracionMesesRefacturar
 						.getTbRecursoReconsideracionMesesRefacturarConceptosCollection();
 				if (tbRecursoReconsideracionMesesRefacturarConceptosCollection != null)
 					for (TbRecursoReconsideracionMesesRefacturarConceptos tbRecursoReconsideracionMesesRefacturarConceptos : tbRecursoReconsideracionMesesRefacturarConceptosCollection)
-						s.save(tbRecursoReconsideracionMesesRefacturarConceptos);
+						s.persist(tbRecursoReconsideracionMesesRefacturarConceptos);
 			}
 		} else if (tbNegociacion.getTbReclamo() != null) {
 			List<TbReclamoMesesRefacturar> listaTbReclamoMesesRefacturar = getListaTbReclamoMesesRefacturar_Negociacion(
 					s, lista);
 			for (TbReclamoMesesRefacturar tbReclamoMesesRefacturar : listaTbReclamoMesesRefacturar) {
 				tbReclamoMesesRefacturar.setTbNegociacion(tbNegociacion);
-				s.save(tbReclamoMesesRefacturar);
+				s.persist(tbReclamoMesesRefacturar);
 				Collection<TbReclamoMesesRefacturarConceptos> tbReclamoMesesRefacturarConceptosCollection = tbReclamoMesesRefacturar
 						.getTbReclamoMesesRefacturarConceptosCollection();
 				if (tbReclamoMesesRefacturarConceptosCollection != null)
 					for (TbReclamoMesesRefacturarConceptos tbReclamoMesesRefacturarConceptos : tbReclamoMesesRefacturarConceptosCollection)
-						s.save(tbReclamoMesesRefacturarConceptos);
+						s.persist(tbReclamoMesesRefacturarConceptos);
 			}
 		}
 	}
@@ -1253,7 +1253,7 @@ public class NegociacionBusiness implements NegociacionBusinessLocal {
 				else if (tbNegociacion.getTbRecursoReconsideracion() != null)
 					tbSuministro = tbNegociacion.getTbRecursoReconsideracion().getTbReclamo().getTbSuministro();
 				comportamientoComercial.setTbSuministro(tbSuministro);
-				s.save(comportamientoComercial);
+				s.persist(comportamientoComercial);
 				// s.flush();
 			}
 		} catch (RuntimeException e) {
@@ -1276,7 +1276,7 @@ public class NegociacionBusiness implements NegociacionBusinessLocal {
 			// Parametro.IdArea_FACTURACION.getVal(), tbReclamo);
 			tbReclamoFacadeLocal.verificarAreaReclamoReconsideracionApelacion(s, Parametro.IdArea_FACTURACION,
 					tbReclamo);
-			// tbReclamoFacadeLocal.verificarTieneQueja(tbReclamo); // SOLICITUD DE PATIO
+			// tbReclamoFacadeLocal.verificarTieneQueja(tbReclamo); // SOLICITUD DE PATIÑO
 			rpn = generarRecibosRefacturadosPorReclamo(tbReclamo, null, null);
 			listaReciboDeReclamo = buscarRecibosParaRefacturarPorReclamo(tbReclamo, s);
 			rpn.setListaReciboDeReclamo(listaReciboDeReclamo);
@@ -1410,12 +1410,12 @@ public class NegociacionBusiness implements NegociacionBusinessLocal {
 		 * tiempoTranscurridoDesdeNegociacion); if (tiempoTranscurridoDesdeNegociacion
 		 * <= Parametro.NumDiasMinimoRebajaReclamoFundadoClienteAusente.getInt()) {
 		 * System.out.println("es menor"); throw new
-		 * ExceptionReclamos("SEGÚN NEGOCIACIÓN Nro " +
+		 * ExceptionReclamos("SEGUN NEGOCIACION Nro " +
 		 * tbNegociacion.getIdCorrNegociacion() +
-		 * ", RECLAMO FUNDADO CON USUARIO AUSENTE. EJECUCIÓN DISPONIBLE DESPUÉS DE " +
+		 * ", RECLAMO FUNDADO CON USUARIO AUSENTE. EJECUCION DISPONIBLE DESPUES DE " +
 		 * Parametro.NumDiasMinimoRebajaReclamoFundadoClienteAusente.getInt() +
-		 * " DÍAS HÁBILES. TRANSCURRIDOS " + tiempoTranscurridoDesdeNegociacion +
-		 * "  DÍAS."); } } }
+		 * " DIAS HABILES. TRANSCURRIDOS " + tiempoTranscurridoDesdeNegociacion +
+		 * "  DIAS."); } } }
 		 */
 		if (Parametro.IdEstadoReclamo_ANULADO.compare(tbReclamo.getIdEstadoReclamoT()))
 			throw new ExceptionReclamos("RECLAMO NroM. " + tbReclamo.getIdCorrReclamo() + " SE ENCUENTRA ANULADO.");
@@ -1764,7 +1764,7 @@ public class NegociacionBusiness implements NegociacionBusinessLocal {
 						.setMaxResults(1)
 						.uniqueResult();
 				TbReclamosResoluciones tbReclamosResoluciones = tbNegociacion.getTbReclamosResoluciones();
-				// Resolucion (si se edita recibos tambien)
+				// Resolucion (si se edita recibos tambin)
 				if (tbNegociacionEdicionAutorizada.getFlagEdicionResolucion()
 						|| tbNegociacionEdicionAutorizada.getFlagEdicionRecibo()) {
 					if (tbReclamosResoluciones != null) {
@@ -1904,7 +1904,7 @@ public class NegociacionBusiness implements NegociacionBusinessLocal {
 	private String[] getMensajeClientePresente(TbNegociacion tbNegociacion) {
 		String mensajeClientePresente[] = { "", "0" };
 		if (!tbNegociacion.getFlagClientePresente()) {
-			// verificamos que pasen 15 días para rebajar, usamos la fecha de notificacion
+			// verificamos que pasen 15 dias para rebajar, usamos la fecha de notificacion
 			// de la resolucion.
 			Calendar fechaActual = Calendar.getInstance();
 			// Calendar fechaNegociacion = new GregorianCalendar();
@@ -1938,7 +1938,7 @@ public class NegociacionBusiness implements NegociacionBusinessLocal {
 			}
 		}
 		if (tbNegociacion.getFlagClienteDesacuerdo()) {
-			// verificamos que pasen 15 días para rebajar, usamos la fecha de notificacion
+			// verificamos que pasen 15 dias para rebajar, usamos la fecha de notificacion
 			// de la resolucion.
 			Calendar fechaActual = Calendar.getInstance();
 			/*
@@ -2331,7 +2331,7 @@ public class NegociacionBusiness implements NegociacionBusinessLocal {
 	}
 
 	/*
-	 * REEMPLAZANO POR MÉTODO verificarAreaReclamoReconsideracionApelacion() private
+	 * REEMPLAZANO POR METODO verificarAreaReclamoReconsideracionApelacion() private
 	 * void verificarAreaReclamo(Session s, String idArea, TbReclamo tbReclamo) {
 	 * 
 	 * TbSeguimientoReclamos tbSeguimientoReclamosUltimo =
@@ -2419,7 +2419,7 @@ public class NegociacionBusiness implements NegociacionBusinessLocal {
 					+ fundadoInfundado.getDescripcion() + " CON CLIENTE "
 					+ (tbNegociacion.getFlagClientePresente() ? "PRESENTE." + mensajeAcuerdoDesacuerdo
 							: "AUSENTE. " + mensajeDerivacion));
-			// TareaAreaSiguiente : LIMITADO A ACEPTAR COMO MÁXIMO 400 CARACTERES
+			// TareaAreaSiguiente : LIMITADO A ACEPTAR COMO MAXIMO 400 CARACTERES
 			if (fundadoInfundado == Parametro.resultadoNegociacion_FUNDADO)
 				tbSeguimientoReclamos
 						.setTareaAreaSiguiente(
@@ -2450,12 +2450,12 @@ public class NegociacionBusiness implements NegociacionBusinessLocal {
 			tbSeguimientoReclamos.setIdAreaSiguienteT(areaDerivar.getVal());
 			tbSeguimientoReclamos.setIdUsuario(servicioUsuario.getDniUsuario());
 			tbSeguimientoReclamos.setTbReclamo(tbReclamoAux);
-			s.save(tbSeguimientoReclamos);
+			s.persist(tbSeguimientoReclamos);
 			// Actualizar reclamo
 			TbReclamo tbReclamo = tbReclamoFacadeLocal.find(s, tbReclamoAux.getIdCorrReclamo());
 			tbReclamo.setNumSeguimientoUlt(tbSeguimientoReclamos.getIdCorrSeguimientoReclamos().intValue());
 			tbReclamo.setFechaSeguimientoUlt(fecha);
-			s.update(tbReclamo);
+			s.merge(tbReclamo);
 			orn.setMensajeRegistroNegociacion(
 					"RECLAMO DERIVADO AUTOMÁTICAMENTE A " + areaDerivar.getDescripcion() + ". " + mensajeDerivacion);
 			s.flush();
@@ -2513,14 +2513,14 @@ public class NegociacionBusiness implements NegociacionBusinessLocal {
 				tbSeguimientoRecursoReconsideracion.setIdAreaSiguienteT(areaDerivar.getVal());
 				tbSeguimientoRecursoReconsideracion.setIdUsuario(servicioUsuario.getDniUsuario());
 				tbSeguimientoRecursoReconsideracion.setTbRecursoReconsideracion(tbRecursoReconsideracionAux);
-				s.save(tbSeguimientoRecursoReconsideracion);
+				s.persist(tbSeguimientoRecursoReconsideracion);
 				// Actualizar REcurso reconsideracion
 				TbRecursoReconsideracion tbRecursoReconsideracion = tbRecursoReconsideracionFacadeLocal.find(s,
 						tbRecursoReconsideracionAux.getIdCorrRecursoReconsideracion());
 				tbRecursoReconsideracion.setNumSeguimientoUlt(
 						tbSeguimientoRecursoReconsideracion.getIdCorrSeguimientoRecursoReconsideracion().intValue());
 				tbRecursoReconsideracion.setFechaSeguimientoUlt(fecha);
-				s.update(tbRecursoReconsideracion);
+				s.merge(tbRecursoReconsideracion);
 				orn.setMensajeRegistroNegociacion("RECURSO DE RECONSIDERACIÓN DERIVADO AUTOMÁTICAMENTE A "
 						+ areaDerivar.getDescripcion() + ". " + mensajeDerivacion);
 				s.flush();
@@ -2797,13 +2797,13 @@ public class NegociacionBusiness implements NegociacionBusinessLocal {
 			s = Sesion.getSesionComercial();
 			transaccion = s.beginTransaction();
 			transaccion.begin();
-			s.save(tbNegociacionEdicionAutorizada);
+			s.persist(tbNegociacionEdicionAutorizada);
 			s.flush();
 			TbNegociacion tbNegociacion = (TbNegociacion) s.get(TbNegociacion.class,
 					tbNegociacionEdicionAutorizada.getTbNegociacion().getIdCorrNegociacion());
 			// tbNegociacion.setTbNegociacionEdicionAutorizada(tbNegociacionEdicionAutorizada);
 			// //Se guardara cuando se edite la negociacion
-			s.update(tbNegociacion);
+			s.merge(tbNegociacion);
 			registrarComportamientoComercialAutorizacionRegistroEdicionNegociacion(s, tbNegociacion,
 					tbNegociacionEdicionAutorizada, Parametro.idTipoOperacionNegociacion_AUTORIZAR.getInt());
 			s.flush();
@@ -2844,7 +2844,7 @@ public class NegociacionBusiness implements NegociacionBusinessLocal {
 			comportamientoComercial
 					.setDescripcion("SE "
 							+ (idTipoOperacionNegociacion.equals(
-									Parametro.idTipoOperacionNegociacion_AUTORIZAR.getInt()) ? "AUTORIZÁ" : "REGISTRÓ")
+									Parametro.idTipoOperacionNegociacion_AUTORIZAR.getInt()) ? "AUTORIZÓ" : "REGISTRÓ")
 							+ " EDICIÓN DE NEGOCIACIÓN ("
 							+ (editados.substring(0, editados.length() - 2) + ") DE " + reclamoReconsideracion)
 							+ ", POR USUARIO " + servicioUsuario.getDniUsuario() + " - "
@@ -2856,7 +2856,7 @@ public class NegociacionBusiness implements NegociacionBusinessLocal {
 							: Parametro.IdAnexo_REGISTRO_EDICION_NEGOCIACION.getVal());
 			comportamientoComercial.setNumAnexo(tbNegociacion.getIdCorrNegociacion().toString());
 			comportamientoComercial.setTbSuministro(tbSuministro);
-			s.save(comportamientoComercial);
+			s.persist(comportamientoComercial);
 		}
 	}
 
@@ -3011,7 +3011,7 @@ public class NegociacionBusiness implements NegociacionBusinessLocal {
 						.setObservacionNotificacion(objNotificacion.getString("observacion_notificacion"));
 				tbReclamosResoluciones.setTbReclamosResolucionesNotificacion(tbReclamosResolucionesNotificacion);
 				// s.update(tbReclamosResolucionesNotificacion);
-				s.save(tbReclamosResolucionesNotificacion);
+				s.persist(tbReclamosResolucionesNotificacion);
 			}
 			s.flush();
 			registrarComportamientoComercialRegistroNotificacionResolucion(s, tbNegociacion, tbReclamosResoluciones,

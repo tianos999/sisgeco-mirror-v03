@@ -6,6 +6,8 @@
 package comercial.entity;
 
 import java.io.Serializable;
+import java.sql.Types;
+
 import jakarta.persistence.Basic;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
@@ -20,6 +22,8 @@ import jakarta.persistence.NamedQuery;
 import jakarta.persistence.SequenceGenerator;
 import jakarta.persistence.Table;
 import javax.xml.bind.annotation.XmlRootElement;
+
+import org.hibernate.annotations.JdbcTypeCode;
 import org.hibernate.annotations.Type;
 
 /**
@@ -57,8 +61,10 @@ public class TbSolicitudServicioFactibilidadDocumentosAdjuntos implements Serial
     @Basic(optional = false)
     @Column(name = "url")
     private String url;
+    
+    //@Type(type="org.hibernate.type.BinaryType") // para que pueda guardar en BD (error oid)
     @Lob
-    @Type(type="org.hibernate.type.BinaryType") // para que pueda guardar en BD (error oid)
+    @JdbcTypeCode(Types.VARBINARY)
     @Column(name = "archivo")
     private byte[] archivo;
     @Basic(optional = false)

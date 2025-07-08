@@ -25,7 +25,7 @@ public class TbDistritoFacade extends AbstractFacade<TbDistrito> implements TbDi
       List<TbDistrito> lista = null;
         try {
                         
-            lista=s.createQuery("from TbDistrito as o where o.tbDistritoPK.idProvincia =?").setInteger(0, regcod).list();
+            lista=s.createQuery("from TbDistrito as o where o.tbDistritoPK.idProvincia =?").setParameter(0, regcod).list();
         } catch (Exception e) {            
             throw e; // or display error message
         }
@@ -34,10 +34,10 @@ public class TbDistritoFacade extends AbstractFacade<TbDistrito> implements TbDi
     
     @Override
     public List<Integer> getIdsDistritosDeLocalidad(Session s, int idProvincia, int idDistrito) throws Exception {
-        List<Integer> idsDistritos = s.createSQLQuery("SELECT id_distrito FROM tb_distrito WHERE id_corr_localidad = ("
+        List<Integer> idsDistritos = s.createNativeQuery("SELECT id_distrito FROM tb_distrito WHERE id_corr_localidad = ("
                 + "SELECT id_corr_localidad FROM tb_distrito WHERE id_provincia = ? and id_distrito = ? )")
                 .addScalar("id_distrito", StandardBasicTypes.INTEGER)
-                .setInteger(0, idProvincia).setInteger(1, idDistrito).list();
+                .setParameter(0, idProvincia).setParameter(1, idDistrito).list();
         return idsDistritos;
     }
 }
