@@ -1,10 +1,8 @@
-/*
- * To change this template, choose Tools | Templates
- * and open the template in the editor.
- */
 package facturacion.bussiness;
 
+import catastro.business.BussinessSuministroLocal;
 import catastro.dao.AdministrarSuministroDAOLocal;
+import comercial.dao.entity.TbServicioFacadeLocal;
 import comercial.entity.TbAmbitoTarifario;
 import comercial.entity.TbAmbitoTarifarioCategoria;
 import comercial.entity.TbAmbitoTarifarioCategoriaVolumenMinimo;
@@ -53,6 +51,8 @@ import java.util.Date;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
+
+import mac.business.RegistroSolicitudesLocal;
 import mac.dao.AdministrarSolicitudesDAOLocal;
 import net.sf.json.JSONArray;
 import net.sf.json.JSONObject;
@@ -74,6 +74,7 @@ import pojo.ImporteGeneradosConsumoCategoria;
 import pojo.ImporteGeneradosSuministro;
 import pojo.InfoSuministroReciboDigital;
 import seguridad.servicios.ServicioUsuario;
+import servicio.ServicioFiltroListas;
 import servicio.ServicioListas;
 import to.ResponseAfiliaciacionVisanet;
 import to.TO_AmbitoTarifario;
