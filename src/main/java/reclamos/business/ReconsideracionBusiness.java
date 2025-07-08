@@ -153,14 +153,14 @@ public class ReconsideracionBusiness implements ReconsideracionBusinessLocal {
 			if (tbReclamosResoluciones != null) {
 				Fecha fechaResolucion = new Fecha(tbReclamosResoluciones.getFechaProceso());
 				int diasNotificacionResolucionReclamo = 10;
-				fechaNotificacionResolucion = Funciones.obtenerFechaVencimientoSoloDíasHabiles(fechaResolucion,
+				fechaNotificacionResolucion = Funciones.obtenerFechaVencimientoSoloDiasHabiles(fechaResolucion,
 						diasNotificacionResolucionReclamo);
 				Fecha fechaActual = new Fecha();
 				int diasMaxNotificarResolucionRecursoReconsideracion = Parametro.numDiasMaximoParaAtenderReconsideracion
 						.getInt() + Parametro.NumDiasMaximoParaNotificarResolucion.getInt(); // 15 días para resolver y
 																								// 10 días para
 																								// notificar
-				fechaMaxNotificacionResolucionRecursoReconsideracion = Funciones.obtenerFechaVencimientoSoloDíasHabiles(
+				fechaMaxNotificacionResolucionRecursoReconsideracion = Funciones.obtenerFechaVencimientoSoloDiasHabiles(
 						fechaActual, diasMaxNotificarResolucionRecursoReconsideracion);
 			}
 			reconsideracion.setFechaNotifica(fechaNotificacionResolucion);
