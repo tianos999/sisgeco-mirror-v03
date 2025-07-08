@@ -5,12 +5,15 @@
  */
 package sisgeco.seguridad.dao.entity;
 
+import org.springframework.stereotype.Component;
+
 import sisgeco.seguridad.entity.TbSolicitudesCambioContrasena;
 
 /**
  *
  * @author Cmop
  */
+@Component
 public class TbSolicitudesCambioContrasenaFacade extends AbstractFacade<TbSolicitudesCambioContrasena> implements TbSolicitudesCambioContrasenaFacadeLocal {
 
     public TbSolicitudesCambioContrasenaFacade() {

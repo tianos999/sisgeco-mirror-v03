@@ -7,7 +7,9 @@
 package sisgeco.seguridad.dao.entity;
 
 import java.util.List;
+
 import org.hibernate.Session;
+
 import sisgeco.seguridad.entity.TbSolicitudesCambioContrasena;
 
 /**

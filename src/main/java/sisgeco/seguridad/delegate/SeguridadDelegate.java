@@ -4,15 +4,18 @@
  */
 package sisgeco.seguridad.delegate;
 
-import comercial.entity.TbNotificacionSisgeco;
-import helper.Funciones;
 import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
+
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.core.GrantedAuthority;
+import org.springframework.stereotype.Service;
+
+import comercial.entity.TbNotificacionSisgeco;
+import helper.Funciones;
 import pojo.Usuario;
 import seguridad.pojo.PojoSeguridadMensaje;
 import seguridad.pojo.se_TableBeanBinding_UsuariosPorSistema;
@@ -36,6 +39,7 @@ import to.TO_UserSistema;
  *
  * @author cristina
  */
+@Service
 public class SeguridadDelegate {
 	
 	@Autowired

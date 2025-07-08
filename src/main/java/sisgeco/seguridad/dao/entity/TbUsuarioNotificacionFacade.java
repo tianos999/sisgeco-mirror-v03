@@ -5,19 +5,22 @@
  */
 package sisgeco.seguridad.dao.entity;
 
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
-import org.hibernate.Session;
-import org.hibernate.criterion.Restrictions;
-import sisgeco.seguridad.entity.TbUsuario;
 
+import java.util.List;
+import org.hibernate.Session;
+import org.springframework.stereotype.Component;
+import sisgeco.seguridad.entity.TbUsuario;
 import sisgeco.seguridad.entity.TbUsuarioNotificacion;
+import jakarta.persistence.criteria.CriteriaBuilder;
+import jakarta.persistence.criteria.CriteriaQuery;
+import jakarta.persistence.criteria.Root;
+import jakarta.persistence.criteria.Predicate;
 
 /**
  *
  * @author Luis Gabriel
  */
+@Component
 public class TbUsuarioNotificacionFacade extends AbstractFacade<TbUsuarioNotificacion> implements TbUsuarioNotificacionFacadeLocal {
 
     public TbUsuarioNotificacionFacade() {
@@ -25,14 +28,15 @@ public class TbUsuarioNotificacionFacade extends AbstractFacade<TbUsuarioNotific
     }
 
     @Override
-    public List<TbUsuarioNotificacion> listarTodosTbUsuarioNotificacionByIdUsuario(Session s, TbUsuario tbUsuario) {
-        Map condiciones = new HashMap();
-        condiciones.put("tbUsuario", tbUsuario);
-        List<TbUsuarioNotificacion> lista;
-        lista = s.createCriteria(TbUsuarioNotificacion.class)
-                .add(Restrictions.allEq(condiciones)).list();
+    public List<TbUsuarioNotificacion> listarTodosTbUsuarioNotificacionByIdUsuario(Session session, TbUsuario tbUsuario) {
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<TbUsuarioNotificacion> query = builder.createQuery(TbUsuarioNotificacion.class);
+        Root<TbUsuarioNotificacion> root = query.from(TbUsuarioNotificacion.class);
 
-        return lista;
+        // where tbUsuario = :tbUsuario
+        Predicate condition = builder.equal(root.get("tbUsuario"), tbUsuario);
+        query.select(root).where(condition);
 
+        return session.createQuery(query).getResultList();
     }
 }

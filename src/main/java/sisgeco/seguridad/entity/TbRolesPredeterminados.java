@@ -6,6 +6,7 @@ package sisgeco.seguridad.entity;
 
 import java.io.Serializable;
 import java.util.Collection;
+
 import jakarta.persistence.Basic;
 import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;

@@ -5,11 +5,11 @@
  */
 package sisgeco.seguridad.ws.unicasesion;
 
-import comercial.context.spring.ContextoAplicacion;
-import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.concurrent.CopyOnWriteArrayList;
+
+import comercial.context.spring.ContextoAplicacion;
 import jakarta.servlet.http.HttpSession;
 import seguridad.servicios.ServicioUsuario;
 

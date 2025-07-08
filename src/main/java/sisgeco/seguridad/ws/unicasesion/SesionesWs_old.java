@@ -7,13 +7,16 @@ package sisgeco.seguridad.ws.unicasesion;
 
 import java.util.HashMap;
 import java.util.Map;
+
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.stereotype.Service;
 
 /**
  *
  * @author Cmop
  */
+@Service
 public class SesionesWs_old {
 
     private Map<String, SesionWsObject> sesionesActivas = new HashMap<String, SesionWsObject>();

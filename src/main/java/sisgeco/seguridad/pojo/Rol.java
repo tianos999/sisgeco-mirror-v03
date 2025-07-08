@@ -10,6 +10,7 @@ package sisgeco.seguridad.pojo;
  * @author cristina
  */
 import java.io.Serializable;
+
 import jakarta.persistence.Entity;
 import jakarta.persistence.EntityResult;
 import jakarta.persistence.FieldResult;

@@ -5,6 +5,7 @@
 package sisgeco.seguridad.pojo;
 
 import java.util.ArrayList;
+
 import sisgeco.seguridad.entity.TbRolesPredeterminados;
 import sisgeco.seguridad.entity.TbRolesPredeterminadosRoles;
 

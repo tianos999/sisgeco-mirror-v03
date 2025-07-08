@@ -5,6 +5,7 @@
 package sisgeco.seguridad.pojo;
 
 import java.io.Serializable;
+
 import jakarta.persistence.Entity;
 import jakarta.persistence.EntityResult;
 import jakarta.persistence.FieldResult;

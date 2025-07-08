@@ -6,6 +6,7 @@ package sisgeco.seguridad.helper;
 
 import java.util.ArrayList;
 import java.util.List;
+
 import sisgeco.seguridad.entity.TbDetalleUsuarioRol;
 import sisgeco.seguridad.entity.TbRolesPredeterminados;
 import sisgeco.seguridad.entity.TbRolesPredeterminadosRoles;

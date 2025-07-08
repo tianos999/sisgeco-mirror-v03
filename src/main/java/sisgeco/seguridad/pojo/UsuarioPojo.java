@@ -5,6 +5,7 @@
 package sisgeco.seguridad.pojo;
 
 import java.io.Serializable;
+
 import sisgeco.seguridad.to.TO_ObjetoTipo;
 
 /**
