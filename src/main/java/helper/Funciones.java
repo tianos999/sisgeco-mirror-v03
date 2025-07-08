@@ -388,7 +388,7 @@ public class Funciones {
         return md5;
     }
 
-    public static String obtenerFechaVencimientoSoloDiasHabiles(Fecha fechaInicial, int dias_vencimiento) throws Exception {
+    public static String obtenerFechaVencimientoSoloDíasHabiles(Fecha fechaInicial, int dias_vencimiento) throws Exception {
         int diasRealesTomar = 0;
         int i = 0;
         Calendar miCalendario = Calendar.getInstance();
