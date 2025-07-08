@@ -6,7 +6,10 @@ package sisgeco.seguridad.helper;
 
 import java.sql.Time;
 import java.text.ParseException;
+import java.time.LocalTime;
+import java.time.format.DateTimeFormatter;
 import java.util.Date;
+
 import jakarta.servlet.http.HttpServletRequest;
 /**
  *
@@ -59,15 +62,16 @@ public class Util_Request  {
         return stringParameter==null || stringParameter.trim().isEmpty()||stringParameter.trim().equalsIgnoreCase("null")? null: Boolean.valueOf(stringParameter);
     }
     
-    public static Time getHora(HttpServletRequest request, String name) throws ParseException{
-        String  stringParameter = request.getParameter(name);
-        
-        if(stringParameter==null || stringParameter.trim().isEmpty()||stringParameter.trim().equalsIgnoreCase("null")){
+    public static Time getHora(HttpServletRequest request, String name) throws ParseException {
+        String stringParameter = request.getParameter(name);
+
+        if (stringParameter == null || stringParameter.trim().isEmpty() || stringParameter.trim().equalsIgnoreCase("null")) {
             return null;
-        }else{
-            stringParameter=Fecha.cambiarFormato(stringParameter,"hh:mm a","HH:mm");
-            return new Time(Integer.parseInt(stringParameter.substring(0, 2)),Integer.parseInt(stringParameter.substring(3, 5)),0);
+        } else {
+
+            stringParameter = Fecha.cambiarFormato(stringParameter, "hh:mm a", "HH:mm");
+            LocalTime localTime = LocalTime.parse(stringParameter, DateTimeFormatter.ofPattern("HH:mm"));
+            return Time.valueOf(localTime);
         }
-            
     }
 }

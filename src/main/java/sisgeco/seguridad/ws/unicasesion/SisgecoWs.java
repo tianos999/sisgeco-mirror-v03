@@ -1,18 +1,15 @@
 package sisgeco.seguridad.ws.unicasesion;
 
 import java.io.IOException;
-import java.sql.SQLException;
-import java.util.ArrayList;
-import java.util.List;
-import java.util.logging.Level;
-import java.util.logging.Logger;
+
+import org.apache.tomcat.websocket.WsSession;
+
 import jakarta.servlet.http.HttpSession;
-import jakarta.websocket.Session;
 import jakarta.websocket.OnClose;
 import jakarta.websocket.OnMessage;
 import jakarta.websocket.OnOpen;
+import jakarta.websocket.Session;
 import jakarta.websocket.server.ServerEndpoint;
-import org.apache.tomcat.websocket.WsSession;
 
 @ServerEndpoint(value = "/ws/salirsisgeco")
 public class SisgecoWs {

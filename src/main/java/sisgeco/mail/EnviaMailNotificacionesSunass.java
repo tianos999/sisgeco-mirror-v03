@@ -10,6 +10,10 @@ package sisgeco.mail;
  * @author jacostap
  */
 import java.util.Properties;
+
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+
 import jakarta.activation.DataHandler;
 import jakarta.activation.FileDataSource;
 import jakarta.mail.Authenticator;
@@ -24,8 +28,6 @@ import jakarta.mail.internet.InternetAddress;
 import jakarta.mail.internet.MimeBodyPart;
 import jakarta.mail.internet.MimeMessage;
 import jakarta.mail.internet.MimeMultipart;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
 
 public class EnviaMailNotificacionesSunass {
     private static Logger verlog = LoggerFactory.getLogger(EnviaMailNotificacionesSunass.class);

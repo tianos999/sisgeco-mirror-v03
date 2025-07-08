@@ -5,12 +5,15 @@
  */
 package sisgeco.seguridad.dao;
 
-import comercial.helper.Sesion;
 import java.util.List;
-import net.sf.json.JSONArray;
-import net.sf.json.JSONObject;
+
 import org.hibernate.Session;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+
+import comercial.helper.Sesion;
+import net.sf.json.JSONArray;
+import net.sf.json.JSONObject;
 import sisgeco.seguridad.dao.entity.TbUsuarioNotificacionFacadeLocal;
 import sisgeco.seguridad.entity.TbUsuario;
 import sisgeco.seguridad.entity.TbUsuarioNotificacion;
@@ -21,6 +24,7 @@ import sisgeco.seguridad.to.TO_Respuesta;
  *
  * @author Luis Gabriel
  */
+@Service
 public class TbUsuarioNotificacionDAO {
 
     @Autowired

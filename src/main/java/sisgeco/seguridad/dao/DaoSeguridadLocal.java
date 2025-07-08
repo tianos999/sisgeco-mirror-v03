@@ -5,7 +5,9 @@
 package sisgeco.seguridad.dao;
 
 import java.util.List;
+
 import org.hibernate.Session;
+
 import pojo.Usuario;
 import sisgeco.seguridad.entity.TbDetalleUsuarioRol;
 import sisgeco.seguridad.entity.TbMotivoBloqueo;

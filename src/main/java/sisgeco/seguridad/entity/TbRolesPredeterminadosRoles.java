@@ -5,6 +5,7 @@
 package sisgeco.seguridad.entity;
 
 import java.io.Serializable;
+
 import jakarta.persistence.Column;
 import jakarta.persistence.EmbeddedId;
 import jakarta.persistence.Entity;

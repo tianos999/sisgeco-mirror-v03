@@ -5,6 +5,7 @@
 package sisgeco.seguridad.dao.entity;
 
 import org.hibernate.Session;
+
 import sisgeco.seguridad.entity.TbUsuario;
 
 /**

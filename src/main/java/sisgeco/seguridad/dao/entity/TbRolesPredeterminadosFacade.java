@@ -4,12 +4,15 @@
  */
 package sisgeco.seguridad.dao.entity;
 
+import org.springframework.stereotype.Component;
+
 import sisgeco.seguridad.entity.TbRolesPredeterminados;
 
 /**
  *
  * @author cristina
  */
+@Component
 public class TbRolesPredeterminadosFacade extends AbstractFacade<TbRolesPredeterminados> implements TbRolesPredeterminadosFacadeLocal {
 
     public TbRolesPredeterminadosFacade() {

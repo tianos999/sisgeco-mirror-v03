@@ -6,7 +6,9 @@
 package sisgeco.seguridad.dao.entity;
 
 import java.util.List;
+
 import org.hibernate.Session;
+
 import sisgeco.seguridad.entity.TbUsuario;
 import sisgeco.seguridad.entity.TbUsuarioNotificacion;
 

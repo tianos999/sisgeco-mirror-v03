@@ -4,12 +4,15 @@
  */
 package sisgeco.seguridad.dao.entity;
 
+import org.springframework.stereotype.Component;
+
 import sisgeco.seguridad.entity.TbUsuario;
 
 /**
  *
  * @author cristina
  */
+@Component
 public class TbUsuarioFacade extends AbstractFacade<TbUsuario> implements TbUsuarioFacadeLocal {
 
     public TbUsuarioFacade(){

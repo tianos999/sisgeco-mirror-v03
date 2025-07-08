@@ -4,10 +4,13 @@
  */
 package sisgeco.seguridad.facade;
 
-import comercial.entity.TbNotificacionSisgeco;
 import java.util.ArrayList;
 import java.util.List;
+
 import org.springframework.security.core.GrantedAuthority;
+import org.springframework.stereotype.Service;
+
+import comercial.entity.TbNotificacionSisgeco;
 import pojo.Usuario;
 import seguridad.pojo.se_TableBeanBinding_UsuariosPorSistema;
 import sisgeco.seguridad.bussiness.BussinessSeguridadLocal;
@@ -29,6 +32,7 @@ import to.TO_UserSistema;
  *
  * @author cristina
  */
+@Service
 public class FacadeSeguridad implements FacadeSeguridadLocal {
 
     @Override

@@ -40,7 +40,6 @@ import to.TO_TbSolicitudAplicacion;
  *
  * @author jacosta
  */
-@Service
 public interface FacadeReclamoRemote {
 
 	public TbReclamo registrarReclamo(ObjetoRegistrarReclamo orr) throws ExceptionComercial, Exception;

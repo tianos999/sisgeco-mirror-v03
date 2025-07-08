@@ -6,17 +6,22 @@ package sisgeco.seguridad.dao.entity;
 
 import java.io.Serializable;
 import java.util.List;
-import org.hibernate.Criteria;
+
 import org.hibernate.HibernateException;
 import org.hibernate.Session;
 import org.hibernate.Transaction;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.stereotype.Component;
 
+import jakarta.persistence.criteria.CriteriaBuilder;
+import jakarta.persistence.criteria.CriteriaQuery;
+import jakarta.persistence.criteria.Root;
 /**
  *
  * @author USUARIO
  */
+@Component
 public abstract class AbstractFacade<T> {
 
     private Class<T> entityClass;
@@ -48,7 +53,7 @@ public abstract class AbstractFacade<T> {
             tx = s.beginTransaction();
             tx.begin();
             //TablaTemporal tablaTemporal = (TablaTemporal) s.getNamedQuery("TablaTemporal.CreaTablaTemp").setString(0, SecurityContextHolder.getContext().getAuthentication() != null ? ((UserDetails) SecurityContextHolder.getContext().getAuthentication().getPrincipal()).getUsername() : "TestPrueba").setString(1, PropiedadesSistema.getIp()).setString(2, PropiedadesSistema.getHost()).uniqueResult();
-            s.update(entity);
+            s.merge(entity);
             tx.commit();
         } catch (HibernateException he) {
             verlog.warn("AbstractFacade-------->" + he.getMessage());
@@ -65,7 +70,7 @@ public abstract class AbstractFacade<T> {
             tx = s.beginTransaction();
             tx.begin();
             //TablaTemporal tablaTemporal = (TablaTemporal) s.getNamedQuery("TablaTemporal.CreaTablaTemp").setString(0, SecurityContextHolder.getContext().getAuthentication() != null ? ((UserDetails) SecurityContextHolder.getContext().getAuthentication().getPrincipal()).getUsername() : "TestPrueba").setString(1, PropiedadesSistema.getIp()).setString(2, PropiedadesSistema.getHost()).uniqueResult();
-            s.delete(entity);
+            s.remove(entity);
             tx.commit();
         } catch (HibernateException he) {
             verlog.warn("AbstractFacade-------->" + he.getMessage());
@@ -87,11 +92,15 @@ public abstract class AbstractFacade<T> {
         return obj;
     }
 
-    public List<T> findAll(Session s) throws HibernateException {
+    public List<T> findAll(Session session) throws HibernateException {
         List<T> lista = null;
         try {
-            Criteria cq = s.createCriteria(entityClass);
-            lista = cq.list();
+            CriteriaBuilder builder = session.getCriteriaBuilder();
+            CriteriaQuery<T> query = builder.createQuery(entityClass);
+            Root<T> root = query.from(entityClass);
+            query.select(root);
+
+            lista = session.createQuery(query).getResultList();
         } catch (HibernateException he) {
             verlog.warn("AbstractFacade-------->" + he.getMessage());
             throw he;
@@ -103,15 +112,18 @@ public abstract class AbstractFacade<T> {
         return null;
     }
 
-    public int count(Session s) throws HibernateException {
+    public int count(Session session) throws HibernateException {
         int num = -1;
         try {
-            num = ((Long) s.createQuery("select count(*) from " + entityClass.getSimpleName()).iterate().next()).intValue();
+            num = session.createQuery(
+                    "select count(e) from " + entityClass.getSimpleName() + " e", Integer.class)
+                .getSingleResult();
         } catch (HibernateException he) {
             verlog.warn("AbstractFacade-------->" + he.getMessage());
             throw he;
         }
         return num;
     }
+    
     static Logger verlog = LoggerFactory.getLogger(AbstractFacade.class);
 }
