@@ -35,9 +35,8 @@ public class ImportarBanBif implements MetodosImportacion<RegistroInterpretadoBa
 	@Override
 	public ArchivoInterpretado<RegistroInterpretadoBanBif> ImportarArchivo(String archivo)
 			throws FileNotFoundException, IOException, ParseException {
-		ArchivoInterpretado<RegistroInterpretadoBanBif> ai = new ArchivoInterpretado();
-		try {
-			BufferedReader buf = new BufferedReader(new FileReader(archivo));
+		ArchivoInterpretado<RegistroInterpretadoBanBif> ai = new ArchivoInterpretado<RegistroInterpretadoBanBif>();
+		try (BufferedReader buf = new BufferedReader(new FileReader(archivo))) {
 			String string;
 //            ai.setCuentaEPS(leerPrimeraLinea(buf.readLine()));
 			while ((string = buf.readLine()) != null && string.trim().length() >= 222) {
