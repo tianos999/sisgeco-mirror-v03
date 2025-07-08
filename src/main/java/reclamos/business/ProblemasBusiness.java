@@ -145,7 +145,7 @@ public class ProblemasBusiness implements ProblemasBusinessLocal {
 					.orElse(null);
 			if (tbReclamo != null) {
 				Fecha fechaRegistroReclamo = new Fecha(tbReclamo.getFechaReclamo());
-				throw new ExceptionComercial("PROBLEMA YA TIENE RECLAMO GENERADO N∞ "
+				throw new ExceptionComercial("PROBLEMA YA TIENE RECLAMO GENERADO Nro "
 						+ String.format("%08d", tbReclamo.getIdCorrReclamo()) + " - " + fechaRegistroReclamo.getAnio());
 			}
 			Date fechaRegistro = tbProblema.getFecha();
@@ -159,19 +159,19 @@ public class ProblemasBusiness implements ProblemasBusinessLocal {
 					|| plazoAtencionComoProblema == null) {
 				if (!Boolean.TRUE == flagEsReclamo)
 					throw new ExceptionComercial(
-							"PROBLEMA N∞ " + tbProblema.getIdCorrTbProblemas() + " CON TIPO DE RECLAMO-PROBLEMA N∞ "
+							"PROBLEMA Nro " + tbProblema.getIdCorrTbProblemas() + " CON TIPO DE RECLAMO-PROBLEMA Nro "
 									+ tbProblema.getTbTipoReclamoProblema().getIdCorrTipoReclamoProblema()
-									+ " NO EST¡ CONSIDERADO COMO RECLAMO.");
+									+ " NO EST√Å CONSIDERADO COMO RECLAMO.");
 				if (idTipoDiasT1 == null || idTipoDiasT1.trim().isEmpty())
-					throw new ExceptionComercial("PROBLEMA NO TIENE TIPO DÕAS DE ATENCI”N COMO PROBLEMA V¡LIDO.");
+					throw new ExceptionComercial("PROBLEMA NO TIENE TIPO D√çAS DE ATENCI√ìN COMO PROBLEMA V√ÅLIDO.");
 				if (plazoAtencionComoProblema == null)
-					throw new ExceptionComercial("PROBLEMA NO TIENE PLAZO DE ATENCI”N COMO PROBLEMA DEFINIDO.");
+					throw new ExceptionComercial("PROBLEMA NO TIENE PLAZO DE ATENCI√ìN COMO PROBLEMA DEFINIDO.");
 			} else {
 				if ((idTipoDiasT2 == null || idTipoDiasT2.trim().isEmpty()) || plazoAtencionComoReclamo == null) {
 					if (idTipoDiasT2 == null || idTipoDiasT2.trim().isEmpty())
-						throw new ExceptionComercial("PROBLEMA NO TIENE TIPO DÕAS DE ATENCI”N COMO RECLAMO V¡LIDO.");
+						throw new ExceptionComercial("PROBLEMA NO TIENE TIPO D√çAS DE ATENCI√ìN COMO RECLAMO V√ÅLIDO.");
 					if (plazoAtencionComoReclamo == null)
-						throw new ExceptionComercial("PROBLEMA NO TIENE PLAZO DE ATENCI”N COMO RECLAMO DEFINIDO.");
+						throw new ExceptionComercial("PROBLEMA NO TIENE PLAZO DE ATENCI√ìN COMO RECLAMO DEFINIDO.");
 				} else {
 					int tiempoPasadoDesdeRegistro = tiempoPasadoDesdeRegistroProblemaEnTipoDia(
 							Integer.parseInt(idTipoDiasT1), fechaRegistro, horaRegistro);
@@ -186,19 +186,19 @@ public class ProblemasBusiness implements ProblemasBusinessLocal {
 					verlog.debug("tiempoMaximo: " + tiempoMaximo);
 					if (tiempoPasadoDesdeRegistro > plazoAtencionComoProblema) {// Vencido la fecha de solucion
 						/*
-						 * SE SOLICIT” QUE SE REGISTRE PROBLEMAS A RECLAMOS SIN IMPORTAR EL PLAZO
+						 * SE SOLICITO QUE SE REGISTRE PROBLEMAS A RECLAMOS SIN IMPORTAR EL PLAZO
 						 * VENCIDO. if (tiempoPasadoDesdeRegistro - plazoAtencionComoProblema >
-						 * tiempoMaximo) { throw new ExceptionComercial("PROBLEMA N∞ " +
+						 * tiempoMaximo) { throw new ExceptionComercial("PROBLEMA Nro " +
 						 * tbProblema.getIdCorrTbProblemas() +
-						 * " TIENE TIEMPO M¡XIMO PARA PRESENTAR RECLAMO (" + tiempoMaximo + " " +
+						 * " TIENE TIEMPO MAXIMO PARA PRESENTAR RECLAMO (" + tiempoMaximo + " " +
 						 * descTipoDiasT1 + ") VENCIDO." + " FECHA REGISTRO " +
 						 * Fecha.cambiarFormatoInmediato(fechaRegistro, "dd/MM/YYYY") +
-						 * ".PLAZO DE ATENCI”N ("+ plazoAtencionComoProblema + descTipoDiasT1 + "). "+
+						 * ".PLAZO DE ATENCI√ìN ("+ plazoAtencionComoProblema + descTipoDiasT1 + "). "+
 						 * tiempoPasadoDesdeRegistro + " " + descTipoDiasT1 +" TRANSCURRIDOS."); }
 						 */
 					} else {
-						throw new ExceptionComercial("PROBLEMA N∞ " + tbProblema.getIdCorrTbProblemas()
-								+ " TIENE A⁄N PLAZO DE ATENCION (" + plazoAtencionComoProblema + " " + descTipoDiasT1
+						throw new ExceptionComercial("PROBLEMA Nro " + tbProblema.getIdCorrTbProblemas()
+								+ " TIENE A√öN PLAZO DE ATENCION (" + plazoAtencionComoProblema + " " + descTipoDiasT1
 								+ "). FECHA REGISTRO " + Fecha.cambiarFormatoInmediato(fechaRegistro, "dd/MM/YYYY")
 								+ ". " + tiempoPasadoDesdeRegistro + " " + descTipoDiasT1 + " TRANSCURRIDOS.");
 					}
@@ -232,7 +232,7 @@ public class ProblemasBusiness implements ProblemasBusinessLocal {
 			break;
 		case 4:
 			throw new ExceptionComercial(
-					"EL PROBLEMA CONSULTADO TIENE PLAZO DE ATENCI”N INMEDIATO. NO SE NECESITA REGISTRAR RECLAMO.");
+					"EL PROBLEMA CONSULTADO TIENE PLAZO DE ATENCI√ìN INMEDIATO. NO SE NECESITA REGISTRAR RECLAMO.");
 		default:
 			throw new ExceptionComercial("COLUMNA idTipoDiasT1 DE TABLA CONTIENE VALORES DIFERENTES A 1,2,3 o 4");
 		}
@@ -300,20 +300,17 @@ public class ProblemasBusiness implements ProblemasBusinessLocal {
 					.orElse(null);
 			
 			if (tbProblemaConformidad == null)
-				throw new ExceptionComercial("TOKEN DE CONFIRMACI”N NO ENCONTRADO");
+				throw new ExceptionComercial("TOKEN DE CONFIRMACI√ìN NO ENCONTRADO");
 			Parametro parametroEstadoProblemaConformidadActual = Parametro.getTipoEstadoProblemaConformidad(null);// tbProblemaConformidad.getIdEstadoConfirmacion());
 			switch (parametroEstadoProblemaConformidadActual) {
 			case idTipoEstadoProblemaConformidad_EN_ESPERA:
 				break;
 			default:
-				throw new ExceptionComercial("YA NO PUEDE CONFIRMAR. ESTADO ACTUAL DE CONFIRMACI”N: "
+				throw new ExceptionComercial("YA NO PUEDE CONFIRMAR. ESTADO ACTUAL DE CONFIRMACI√ìN: "
 						+ parametroEstadoProblemaConformidadActual.getDescripcion());
 			}
 			TbProblema tbProblema = tbProblemaConformidad.getTbProblema();
 			Date fechaConfirmacionCliente = Calendar.getInstance().getTime();
-//            tbProblemaConformidad.setIdEstadoConfirmacion(Parametro.idTipoEstadoProblemaConformidad_CONFORME.getVal());
-//            tbProblemaConformidad.setFechaConfirmacion(fechaConfirmacionCliente);
-//            tbProblemaConformidad.setHoraConfirmacion(fechaConfirmacionCliente);
 			s.merge(tbProblemaConformidad);
 			tbProblema.setFlagPendiente(Boolean.FALSE);
 			tbProblema.setTbProblemaConformidad(tbProblemaConformidad);
@@ -463,7 +460,7 @@ public class ProblemasBusiness implements ProblemasBusinessLocal {
 		String lote = ((lote = tbProblemaSolicitante.getLote()) == null ? "" : lote);
 		String numero = ((numero = tbProblemaSolicitante.getNumero()) == null ? "" : numero);
 		TbDistrito tbDistrito = servicioListas.buscarDistrito(idProvincia, idDistrito);
-		String sformat = " %s N∞ %s Lt. %s - %s MZ. %s, %s - %s";
+		String sformat = " %s Nro %s Lt. %s - %s MZ. %s, %s - %s";
 		boolean flagPendiente = tbProblema.getFlagPendiente();
 		Date fecha = tbProblema.getFecha();
 		Date hora = tbProblema.getHora();
@@ -594,14 +591,14 @@ public class ProblemasBusiness implements ProblemasBusinessLocal {
 		String lote = ((lote = tbProblemaSolicitante.getLote()) == null ? "" : lote);
 		String numero = ((numero = tbProblemaSolicitante.getNumero()) == null ? "" : numero);
 		TbDistrito tbDistrito = servicioListas.buscarDistrito(idProvincia, idDistrito);
-		String sformat = " %s N∞ %s Lt. %s - %s MZ. %s, %s - %s";
+		String sformat = " %s Nro %s Lt. %s - %s MZ. %s, %s - %s";
 		String direccion = String.format(sformat, via, numero, lote, zona, manzana, tbDistrito.getDescripcionDistrito(),
 				tbDistrito.getTbProvincia().getDescripcionProvincia());
 		boolean flagPendiente = tbProblema.getFlagPendiente();
 		String idTipoReclamoT = tbProblema.getTbTipoReclamoProblema().getIdTipoReclamoT();
 		if (idTipoReclamoT == null)
 			throw new ExceptionComercial(
-					"NO EST¡ DEFINIDO EL TIPO DE RECLAMO PARA LA TIPOLOGIA DE. PROBLEMA INGRESADO");
+					"NO EST√Å DEFINIDO EL TIPO DE RECLAMO PARA LA TIPOLOGIA DE. PROBLEMA INGRESADO");
 		Parametro tipoReclamo = Parametro.getTipoReclamo(idTipoReclamoT);
 		String descripcionTipoReclamoT = tipoReclamo.getDescripcion();
 		String idTipoProblemaT = tbProblema.getTbTipoReclamoProblema().getIdTipoProblemaT();
@@ -693,9 +690,9 @@ public class ProblemasBusiness implements ProblemasBusinessLocal {
 			 * if(idTipoProblema.equals(Parametro.IdTipoProblema_GENERAL_OPERACIONAL.getVal(
 			 * ))) enviarCorreoProblemaAlcanceGeneral(s, tbProblema); } }); t.start();
 			 */
-			// Usamos hilos, envÌo de correo demora por lo que el registro del problema se
+			// Usamos hilos, envio de correo demora por lo que el registro del problema se
 			// retrasa
-			// El registro de problema y envÌo de correo en hilos diferentes hace que no se
+			// El registro de problema y envio de correo en hilos diferentes hace que no se
 			// genere el id corr de problema que necesita el eail. Por el primero no va en
 			// hilo.
 			/*
@@ -791,7 +788,7 @@ public class ProblemasBusiness implements ProblemasBusinessLocal {
 		direccion = direccion + via;
 		if (tbProblemaSolicitante.getNumero() != null) {
 			numero = tbProblemaSolicitante.getNumero();
-			direccion = direccion + " N∞ " + numero;
+			direccion = direccion + " Nro " + numero;
 		}
 		direccion = direccion + " - " + zona;
 		if (tbProblemaSolicitante.getManzana() != null) {
@@ -860,9 +857,9 @@ public class ProblemasBusiness implements ProblemasBusinessLocal {
 			TbSeguimientoProblema tbSeguimientoProblema = tbSeguimientoProblemaFacadeLocal.find(s, numSeguimientoUlt);
 			idAreaActualProblema = Integer.parseInt(tbSeguimientoProblema.getIdAreaSiguienteT());
 			if (idArea != idAreaActualProblema)
-				throw new ExceptionReclamos("El problema N∞ " + numProblema + " no puede ser atendido por esta area");
+				throw new ExceptionReclamos("El problema Nro " + numProblema + " no puede ser atendido por esta area");
 			if (!tbProblema.getFlagPendiente())
-				throw new ExceptionReclamos("El problema N∞ " + numProblema + " ya termino el proceso");
+				throw new ExceptionReclamos("El problema Nro " + numProblema + " ya termino el proceso");
 			if (tbProblema.getFlagPendiente()) {
 				TbSuministro tbSuministro = null;
 				if (tbProblema.getTbSuministro() != null)
@@ -921,7 +918,7 @@ public class ProblemasBusiness implements ProblemasBusinessLocal {
 					throw new ExceptionAdministrarSolicitudes(
 							"EL PROBLEMA NUM. " + numProblema + " ESTA EN AREA CLIENTE");
 			if (!tbProblema.getFlagPendiente())
-				throw new ExceptionReclamos("El problema N∞ " + numProblema + " ya termino el proceso");
+				throw new ExceptionReclamos("El problema Nro " + numProblema + " ya termino el proceso");
 			if (tbProblema.getFlagPendiente()) {
 				TbSuministro tbSuministro = null;
 				if (tbProblema.getTbSuministro() != null)
@@ -971,13 +968,13 @@ public class ProblemasBusiness implements ProblemasBusinessLocal {
 			tbSeguimientoProblema.setIdUsuario(ddr.getIdusuario());
 			tbSeguimientoProblema.setTbProblema(tbProblema);
 			if (Parametro.IdArea_CLIENTE.compare(tbSeguimientoProblema.getIdAreaSiguienteT())) {
-				// se pasar· atendido el problema solo cuando se de conformidad, si ya tiene
-				// conformidad y se pasar· a a atendido el problema
+				// se pasara atendido el problema solo cuando se de conformidad, si ya tiene
+				// conformidad y se pasara a a atendido el problema
 				if (tbProblema.getTbProblemaConformidad() != null)
 					tbSeguimientoProblema.getTbProblema().setFlagPendiente(Boolean.FALSE);
 				else
 					throw new ExceptionComercial(
-							"UTILICE LA OPCI”N: CONFORMIDAD A PROBLEMA, PARA PODER DAR COMO ATENDIDO AL PROBLEMA");
+							"UTILICE LA OPCI√ìN: CONFORMIDAD A PROBLEMA, PARA PODER DAR COMO ATENDIDO AL PROBLEMA");
 			}
 			problemaDaoLocal.derivarProblema(s, tbSeguimientoProblema);
 			notificarDerivacionProblemaUsuariosAreaDestino(tbProblema, tbSeguimientoProblema);
@@ -1103,7 +1100,7 @@ public class ProblemasBusiness implements ProblemasBusinessLocal {
 					problemaDaoLocal.enviarEmailNotificacionAtencionProblema(s, tbProblema,
 							tbProblema.getTbProblemaSolicitante(), tbProblemaConformidadRealizada);
 				} else
-					throw new ExceptionComercial("CODIGO DE ACCI”N PARA ANTENDER PROBLEMA NO RECONOCIDA");
+					throw new ExceptionComercial("CODIGO DE ACCI√ìN PARA ANTENDER PROBLEMA NO RECONOCIDA");
 			}
 			transaction.commit();
 		} catch (RuntimeException e) {
@@ -1130,7 +1127,7 @@ public class ProblemasBusiness implements ProblemasBusinessLocal {
 			tbSeguimientoProblema.setFechaTareaRealizada(fechaActual);
 			tbSeguimientoProblema.setIdAreaActualT(tbSeguimientoProblemaUltimo.getIdAreaSiguienteT());
 			tbSeguimientoProblema
-					.setTareaAreaActual("SE REGISTR” CONFORMIDAD A PROBLEMA N∞ " + tbProblema.getIdCorrTbProblemas());
+					.setTareaAreaActual("SE REGISTR√ì CONFORMIDAD A PROBLEMA Nro " + tbProblema.getIdCorrTbProblemas());
 			tbSeguimientoProblema.setIdAreaSiguienteT(Parametro.IdArea_COMERCIALIZACION.getVal());
 			tbSeguimientoProblema.setTareaAreaSiguiente("PROBLEMA SOLUCIONADO.");
 			tbSeguimientoProblema.setFechaSeguimiento(fechaActual);
@@ -1146,8 +1143,8 @@ public class ProblemasBusiness implements ProblemasBusinessLocal {
 				.setFechaTareaRealizada(new Fecha(tbProblema.getTbProblemaConformidad().getFechaSolucionado(),
 						tbProblema.getTbProblemaConformidad().getHoraSolucinado(), Fecha.DATE_FORMAT_NOW_2).getDate());
 		tbSeguimientoProblema.setIdAreaActualT(Parametro.IdArea_COMERCIALIZACION.getVal());
-		tbSeguimientoProblema.setTareaAreaActual("ARCHIVAR SOLICITUD DE PROBLEMA  N∞ "
-				+ tbProblema.getIdCorrTbProblemas() + " PORQUE SE REGISTR” CONFORMIDAD.");
+		tbSeguimientoProblema.setTareaAreaActual("ARCHIVAR SOLICITUD DE PROBLEMA  Nro "
+				+ tbProblema.getIdCorrTbProblemas() + " PORQUE SE REGISTR√ì CONFORMIDAD.");
 		tbSeguimientoProblema.setIdAreaSiguienteT(Parametro.IdArea_CLIENTE.getVal());
 		tbSeguimientoProblema.setTareaAreaSiguiente("ARCHIVAR.");
 		tbSeguimientoProblema.setFechaSeguimiento(fechaActual);
@@ -1170,8 +1167,8 @@ public class ProblemasBusiness implements ProblemasBusinessLocal {
 		tbSeguimientoProblema.setTbProblema(tbProblema);
 		tbSeguimientoProblema.setFechaTareaRealizada(fechaRegistro);
 		tbSeguimientoProblema.setIdAreaActualT(tbSeguimientoProblemaUltimo.getIdAreaSiguienteT());
-		tbSeguimientoProblema.setTareaAreaActual("SE NOTIFIC” AL EMAL DEL CLIENTE  "
-				+ tbProblema.getTbProblemaSolicitante().getEmail() + " LA ATENCI”N DEL PROBLEMA.");
+		tbSeguimientoProblema.setTareaAreaActual("SE NOTIFIC√ì AL EMAL DEL CLIENTE  "
+				+ tbProblema.getTbProblemaSolicitante().getEmail() + " LA ATENCI√ìN DEL PROBLEMA.");
 		tbSeguimientoProblema.setIdAreaSiguienteT(Parametro.IdArea_COMERCIALIZACION.getVal());
 		tbSeguimientoProblema.setTareaAreaSiguiente("ESPERAR LA RESPUESTA DE CONFORMIDAD O INFORMIDAD DE CLIENTE.");
 		tbSeguimientoProblema.setFechaSeguimiento(fechaRegistro);
@@ -1191,7 +1188,7 @@ public class ProblemasBusiness implements ProblemasBusinessLocal {
 		int idProvincia = tbProblema.getIdProvincia();
 		int idDistrito = tbProblema.getIdDistrito();
 //        String idUsuario = ((UserDetails) SecurityContextHolder.getContext().getAuthentication().getPrincipal()).getUsername().toUpperCase();
-//        String msj = "ATENDER SOLICITUD DE PROBLEMA N∞:" + tbProblema.getIdCorrTbProblemas() + ". TIPO DE PROBLEMA: " + tbProblema.getTbTipoReclamoProblema().getDescripcion().toUpperCase();
+//        String msj = "ATENDER SOLICITUD DE PROBLEMA Nro:" + tbProblema.getIdCorrTbProblemas() + ". TIPO DE PROBLEMA: " + tbProblema.getTbTipoReclamoProblema().getDescripcion().toUpperCase();
 		List<se_TableBeanBinding_UsuariosPorSistema> lista = seguridadDelegate
 				.listaUsuariosPorSistema(Integer.parseInt(tbSeguimientoProblema.getIdAreaSiguienteT()));
 		ArrayList<String> listaIdsUsuario = new ArrayList<String>(1);
@@ -1213,7 +1210,7 @@ public class ProblemasBusiness implements ProblemasBusinessLocal {
 		TbSeguimientoProblema tbSeguimientoProblemaUltimo = buscarUltimoSeguimientoProblema(s,
 				tbProblema.getIdCorrTbProblemas());
 		if (Parametro.IdArea_CLIENTE.getVal().equals(tbSeguimientoProblemaUltimo.getIdAreaSiguienteT()))
-			throw new ExceptionComercial("NO PUEDE DARSE CONFORMIDAD A UN PROBLEMA QUE SE ENCUENTRA EN ¡REA CLIENTE.");
+			throw new ExceptionComercial("NO PUEDE DARSE CONFORMIDAD A UN PROBLEMA QUE SE ENCUENTRA EN √ÅREA CLIENTE.");
 	}
 
 	public TbSeguimientoProblema buscarUltimoSeguimientoProblema(Session s, long numProblema) {
@@ -1251,8 +1248,8 @@ public class ProblemasBusiness implements ProblemasBusinessLocal {
 	public void registrarComportamientoComercialConformidadProblema(Session s, TbProblema tbProblema, int codAccion,
 			Date fechaRegistro) {
 		String descripcion = codAccion == Parametro.codigoAccionAtencionProblema_REGISTRAR_CONFORMIDAD.getInt()
-				? ("REGISTRO DE CONFORMIDAD DE PROBLEMA N∞ " + tbProblema.getIdCorrTbProblemas())
-				: "SE ENVÕO POR EMAIL LA NOTIFICACION DE ATENCION DEL PROBLEMA N∞ " + tbProblema.getIdCorrTbProblemas();
+				? ("REGISTRO DE CONFORMIDAD DE PROBLEMA Nro " + tbProblema.getIdCorrTbProblemas())
+				: "SE ENV√çO POR EMAIL LA NOTIFICACION DE ATENCION DEL PROBLEMA Nro " + tbProblema.getIdCorrTbProblemas();
 		String idTipoAnexo = codAccion == Parametro.codigoAccionAtencionProblema_REGISTRAR_CONFORMIDAD.getInt()
 				? Parametro.IdAnexo_CONFORMIDAD_PROBLEMA.getVal()
 				: Parametro.IdAnexo_NOTIFICACION_EMAIL_ATENCION_PROBLEMA.getVal();
@@ -1272,23 +1269,23 @@ public class ProblemasBusiness implements ProblemasBusinessLocal {
 		String descripcionTipoProblema = Parametro
 				.getTipoProblema(tbProblema.getTbTipoReclamoProblema().getIdTipoProblemaT()).getDescripcion();
 		String descripcionProblema = tbProblema.getTbTipoReclamoProblema().getDescripcion();
-		String asuntoEmail = "NOTIFICACI”N SISGECO. " + descripcionTipoProblema;
+		String asuntoEmail = "NOTIFICACI√ìN SISGECO. " + descripcionTipoProblema;
 
 		StringBuilder mensajeMail = new StringBuilder();
 		String saltoLinea = "\n";
 		mensajeMail.append("Sistema Comercial EPS GRAU S.A").append(saltoLinea).append(saltoLinea);
 		mensajeMail.append("Se ha ingresado un problema de tipo ").append(descripcionTipoProblema).append(saltoLinea);
-		mensajeMail.append("N∞ problema: ").append(tbProblema.getIdCorrTbProblemas()).append(saltoLinea);
+		mensajeMail.append("Nro problema: ").append(tbProblema.getIdCorrTbProblemas()).append(saltoLinea);
 		mensajeMail.append("Fecha - Hora registro: ")
 				.append(Fecha.cambiarFormatoInmediato(tbProblema.getFecha(), "dd/MM/YYYY")).append(" - ")
 				.append(Fecha.cambiarFormatoInmediato(tbProblema.getHora(), "hh:mm:ss a")).append(saltoLinea);
 		mensajeMail.append("Tipo problema: ").append(descripcionProblema).append(saltoLinea);
-		mensajeMail.append("Plazo atenciÛn: ").append(tbProblema.getPlazoAtencion()).append(" ")
+		mensajeMail.append("Plazo atenci√≥n: ").append(tbProblema.getPlazoAtencion()).append(" ")
 				.append(Parametro.getTipoDias(tbProblema.getTbTipoReclamoProblema().getIdTipoDiasT1()).getDescripcion())
 				.append(saltoLinea);
 		mensajeMail.append("Referencia: ").append(tbProblema.getOrdenTrabajoEntre01()).append(" - ")
 				.append(tbProblema.getOrdenTrabajoEntre01()).append(saltoLinea);
-		mensajeMail.append("Breve descripciÛn del problema: ").append(tbProblema.getDescripcionProblema())
+		mensajeMail.append("Breve descripci√≥n del problema: ").append(tbProblema.getDescripcionProblema())
 				.append(saltoLinea);
 		mensajeMail.append("Enlace formato problema(abrir con Firefox): ").append(saltoLinea);
 		// mensajeMail.append("http://localhost:8080/SistemaComercialEPS/seguridadComercial/imprimirSolicitudAtencionProblema.htm?filename=DuplicadoProblema&format=pdf&duplicado=true&idCorrProblema="+tbProblema.getIdCorrTbProblemas()+"&idTipoProblema=3&visorpdf").append(saltoLinea);;

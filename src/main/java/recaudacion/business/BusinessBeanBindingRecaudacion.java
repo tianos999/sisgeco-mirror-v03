@@ -1079,7 +1079,7 @@ public class BusinessBeanBindingRecaudacion implements BusinessBeanBindingRecaud
 					} else {
 						/* True */ }
 				} else {
-					/* se analizar� en la recaudacion diaria del recaudador */
+					/* se analizara en la recaudacion diaria del recaudador */
 
 				}
 			} else {
@@ -1120,7 +1120,7 @@ public class BusinessBeanBindingRecaudacion implements BusinessBeanBindingRecaud
 				}
 
 			} else {
-				String mensaje = "YA CERR� CAJA DEL D�A " + fechaUltimaRecaudacion + ", ";
+				String mensaje = "YA CERRÓ CAJA DEL DÍA " + fechaUltimaRecaudacion + ", ";
 				boolean isOficinaCerrada = administrarPagosLocal.isOficinaCerrada(s,
 						tbRecaudador.getTbOficinaRecaudacion().getIdCorrOficinaRecaudacion().intValue(),
 						diaUltimaRecaudacion);
@@ -1258,7 +1258,7 @@ public class BusinessBeanBindingRecaudacion implements BusinessBeanBindingRecaud
 				}
 				break;
 			case IdTipoDocumentoPago_COMPROBANTE_ELECTRONICO:
-				verlog.info("Comprobante Electr�nico");
+				verlog.info("Comprobante Electronico");
 				if (!tbRecaudacionDiaria.isFlagSaneamiento()) {
 					listaRD_COMPROBELECTR.add(tbRecaudacionDiaria);
 				} //
@@ -1891,7 +1891,7 @@ public class BusinessBeanBindingRecaudacion implements BusinessBeanBindingRecaud
 					solicitudServicio.setFechaAnulacion(now.getDate());
 					solicitudServicio.setDniUsuarioAnulacion(operador.getIdUsuario());
 					solicitudServicio.setMotivoAnulacion(
-							"CIERRE DE OFICINA N� " + tbOficinaRecaudacion.getIdCorrOficinaRecaudacion() + " DEL D�A "
+							"CIERRE DE OFICINA Nro " + tbOficinaRecaudacion.getIdCorrOficinaRecaudacion() + " DEL DÍA "
 									+ new Fecha(fechaAutorizadaCierre).getFecha());
 					s.update(solicitudServicio);
 					anularReaperturaCorte(s, solicitudServicio);
@@ -2032,7 +2032,7 @@ public class BusinessBeanBindingRecaudacion implements BusinessBeanBindingRecaud
 	}
 
 	public void anulaConvenioNota(Session s, TbConvenio tbConvenio, TbUsuario operador, Fecha now) throws Exception {
-		// no utilizo el metodo de conveniobusiness porque este convenio no debi� ser
+		// no utilizo el metodo de conveniobusiness porque este convenio no debio ser
 		// facturado
 		tbConvenio.setIdEstadoConvenioT(Parametro.IdEstadoConvenio_ANULADO.getVal());
 //        Calendar calendario = Calendar.getInstance();
@@ -2043,7 +2043,7 @@ public class BusinessBeanBindingRecaudacion implements BusinessBeanBindingRecaud
 		tbConvenio.setObservacionesAnulacionConvenio("SUPERVISOR " + servicioUsuario.getDniUsuario() + " - "
 				+ Funciones.getNombreCompleto(operador.getNombres(), operador.getApellidoPaterno(),
 						operador.getApellidoMaterno())
-				+ " ANUL� EL CONVENIO " + tbConvenio.getIdCorrConvenios() + ". MOTIVO DE ANULACI�N: "
+				+ " ANULÓ EL CONVENIO " + tbConvenio.getIdCorrConvenios() + ". MOTIVO DE ANULACIÓN: "
 				+ Parametro.IdMotivoAnulacionConvenio_AUTOMATICO_POR_CIERRE_DIARIO.getDescripcion() + ", EL DIA: "
 				+ now.getFecha() + ".");
 		tbConvenio.setIdUsuarioAnulado(operador.getIdUsuario());
@@ -2055,7 +2055,7 @@ public class BusinessBeanBindingRecaudacion implements BusinessBeanBindingRecaud
 		bussinessConvenio.revetirEstadoRecibosAnularConvenio(s, listaConvenioRecibos);
 		/* FIN REVERTIR RECIBOS DEL CONVENIO A SU ESTADO ORIGINAL */
 		Boolean tienePagos = false;// Al no pagar la nota el usuario pierde un intento de 3 para hacer convenios al
-									// a�o
+									// año
 		bussinessConvenio.registrarAnulacionConvenio_CtaCte(s, tbConvenio, tienePagos, false);
 		// anular colateral, solicitud , limpiar oficionro de solicitud
 		revertirConveniosAnuladosPorNotaNoPagada(s, tbConvenio);
@@ -2420,7 +2420,7 @@ public class BusinessBeanBindingRecaudacion implements BusinessBeanBindingRecaud
 			}
 
 			if (pendientes.isEmpty()) {
-				throw new ExceptionRecaudacion("SUMINISTRO NO TIENE RECIBOS DE FACTURACI�N PENDIENTES DE PAGO");
+				throw new ExceptionRecaudacion("SUMINISTRO NO TIENE RECIBOS DE FACTURACIÓN PENDIENTES DE PAGO");
 			} else {
 				Collections.sort(pendientes, new Comparator<SuministroDocumentosNegocio>() {
 
@@ -2800,9 +2800,9 @@ public class BusinessBeanBindingRecaudacion implements BusinessBeanBindingRecaud
 	}
 
 	/**
-	 * * Metodo que retorna la recaudaci�n pendiente de depositar. En caso el
+	 * * Metodo que retorna la recaudacion pendiente de depositar. En caso el
 	 *
-	 * @param soloEfectivo  es TRUE s�lo es consideradao el TIPO DE PAGO: DINEERO EN
+	 * @param soloEfectivo  es TRUE solo es consideradao el TIPO DE PAGO: DINEERO EN
 	 *                      EFECTIVO
 	 *
 	 * @param dniRecaudador
@@ -2877,7 +2877,7 @@ public class BusinessBeanBindingRecaudacion implements BusinessBeanBindingRecaud
 							todet.setIdTipoPago(Parametro.idTipoPagoRecibo_TRANSFERENCIA_ELECTRONICA.getVal());
 							todet.setTipoPago(Parametro.idTipoPagoRecibo_TRANSFERENCIA_ELECTRONICA.getDescripcion());
 							todet.setMonto(totalTransferencias);
-							todet.setTipoMoneda("TRANSFERENCIAS ELECTR�NICAS");
+							todet.setTipoMoneda("TRANSFERENCIAS ELECTRÓNICAS");
 							lToDetalles.add(todet);
 							montoTotal = montoTotal.add(totalTransferencias);
 						}
@@ -3207,7 +3207,7 @@ public class BusinessBeanBindingRecaudacion implements BusinessBeanBindingRecaud
 	private void validarBancoRegistroVoucher(TbBancoEmpresa banco, Long idCorrBanco) {
 		if (banco == null) {
 			throw new ExceptionRecaudacion(
-					"NO EXISTE BANCO CON C&Oacute;DIGO " + idCorrBanco + " SE�ALADO EN EL VOUCHER HA REGISTRAR");
+					"NO EXISTE BANCO CON C&Oacute;DIGO " + idCorrBanco + " SEÑALADO EN EL VOUCHER HA REGISTRAR");
 		}
 	}
 
@@ -3812,7 +3812,7 @@ public class BusinessBeanBindingRecaudacion implements BusinessBeanBindingRecaud
 			if (listaDepositos != null && !listaDepositos.isEmpty()) {
 				listaTO = getListaTicketsTORecaudador(listaDepositos);
 			} else {
-				throw new ExceptionRecaudacion("NO HAY RESULTADOS DE LA B�SQUEDA.");
+				throw new ExceptionRecaudacion("NO HAY RESULTADOS DE LA BÚSQUEDA.");
 			}
 		} catch (ExceptionComercial e) {
 			verlog.warn(e.getMessage());
@@ -3859,7 +3859,7 @@ public class BusinessBeanBindingRecaudacion implements BusinessBeanBindingRecaud
 			now = new Fecha();
 			anio = now.getAnio();
 			mes = now.getMes() + 1;
-			verlog.info("PASO 0: ELIMINACI�N DE TABLA");
+			verlog.info("PASO 0: ELIMINACIÓN DE TABLA");
 			administrarPagosLocal.eliminarTablaArchivoBanco(s, ParametrosBanco.NombreTablaArchivoBanco.getId());
 			verlog.info("PASO I: CREAR TABLA PARA LLENAR ARCHIVO");
 			administrarPagosLocal.crearTablaArchivoBanco(s, ParametrosBanco.NombreTablaArchivoBanco.getId(), anio, mes);
@@ -3867,10 +3867,10 @@ public class BusinessBeanBindingRecaudacion implements BusinessBeanBindingRecaud
 			cabecera = administrarPagosLocal.getDatosCabeceraArchivoBanco(s,
 					ParametrosBanco.NombreTablaArchivoBanco.getId());
 			verificarCabeceraArchivoBanco(cabecera);
-			verlog.info("PASO III: INICIO DE GENERACI�N DE ARCHIVOS POR BANCO.");
+			verlog.info("PASO III: INICIO DE GENERACIÓN DE ARCHIVOS POR BANCO.");
 			archivoComprimido = directorio_tmp + "archivos_cobranza_banco_" + anio + "_" + mes;
 			iniciarGeneracionArchivoBancos(s, archivoComprimido, listaBancos, cabecera, anio, mes);
-			verlog.info("PASO IX: ELIMINACI�N DE TABLA");
+			verlog.info("PASO IX: ELIMINACIÓN DE TABLA");
 			administrarPagosLocal.eliminarTablaArchivoBanco(s, ParametrosBanco.NombreTablaArchivoBanco.getId());
 		} catch (ExceptionComercial e) {
 			verlog.warn(e.getMessage());
@@ -4411,10 +4411,10 @@ public class BusinessBeanBindingRecaudacion implements BusinessBeanBindingRecaud
 					.orElse(null);
 
 			if (tbSesionPagoVisa == null) {
-				throw new ExceptionComercial("NO SE ENCONTR� SESI�N DE PAGO");
+				throw new ExceptionComercial("NO SE ENCONTRÓ SESIÓN DE PAGO");
 			}
 			if (tbSesionPagoVisa.getFlagSesionPagoFinalizada()) {
-				throw new ExceptionComercial("SESI�N DE PAGO FINALIZADA");
+				throw new ExceptionComercial("SESIÓN DE PAGO FINALIZADA");
 			}
 			if (tbSesionPagoVisa.getFechaFinalizacionSesion() != null) {
 				long fechaFinalizacionSesionLong = tbSesionPagoVisa.getFechaFinalizacionSesion().getTime();
@@ -4425,7 +4425,7 @@ public class BusinessBeanBindingRecaudacion implements BusinessBeanBindingRecaud
 					tbSesionPagoVisa.setFlagSesionPagoFinalizada(Boolean.TRUE);
 					s.update(tbSesionPagoVisa);
 					s.flush();
-					throw new ExceptionComercial("SESI�N DE PAGO A EXPIRADO");
+					throw new ExceptionComercial("SESIÓN DE PAGO A EXPIRADO");
 				}
 			}
 			tO_InfoSuministroParaPagoElectronico = convierteTbSesionPagoVisaATO(tbSesionPagoVisa);
@@ -4446,13 +4446,13 @@ public class BusinessBeanBindingRecaudacion implements BusinessBeanBindingRecaud
 					.uniqueResultOptional()
 					.orElse(null);
 			if (tbSesionPagoVisa == null) {
-				throw new ExceptionComercial("NO SE ENCONTR� SESI�N DE PAGO");
+				throw new ExceptionComercial("NO SE ENCONTRÓ SESIÓN DE PAGO");
 			}
 			if (tbSesionPagoVisa.getFlagSesionPagoFinalizada()) {
-				throw new ExceptionComercial("SESI�N DE PAGO FINALIZADA");
+				throw new ExceptionComercial("SESIÓN DE PAGO FINALIZADA");
 			}
 			if (tbSesionPagoVisa.getFechaFinalizacionSesion() != null) {
-				throw new ExceptionComercial("SESI�N DE PAGO YA TIENE FECHA DE FINALIZACI�N");
+				throw new ExceptionComercial("SESIÓN DE PAGO YA TIENE FECHA DE FINALIZACIÓN");
 			}
 			tbSesionPagoVisa.setFechaFinalizacionSesion(fechaFinalizacionSesion);
 			s.update(tbSesionPagoVisa);
@@ -4546,7 +4546,7 @@ public class BusinessBeanBindingRecaudacion implements BusinessBeanBindingRecaud
 						banco = tbBancoEmpresaFacadeLocal.find(s, voucher.getIdCorrBanco());
 						validarBancoRegistroVoucher(banco, voucher.getIdCorrBanco());
 						tbVoucher = generarVoucherDeposito(voucher, depositoComercial, banco, tbCheque, idUsuario);
-						tbVoucher.setObservaciones("SE AGREG� EN OPCI�N CORREGIR VOUCHER DE DEP�SITO");
+						tbVoucher.setObservaciones("SE AGREGÓ EN OPCIÓN CORREGIR VOUCHER DE DEPÓSITO");
 						s.save(tbVoucher);
 					}
 					tx.commit();
@@ -4585,13 +4585,13 @@ public class BusinessBeanBindingRecaudacion implements BusinessBeanBindingRecaud
 					.uniqueResultOptional()
 					.orElse(null);
 			if (tbSesionPagoVisa == null) {
-				throw new ExceptionComercial("NO SE ENCONTR� SESI�N DE PAGO");
+				throw new ExceptionComercial("NO SE ENCONTRÓ SESIÓN DE PAGO");
 			}
 			if (tbSesionPagoVisa.getFlagSesionPagoFinalizada()) {
-				throw new ExceptionComercial("SESI�N DE PAGO FINALIZADA");
+				throw new ExceptionComercial("SESIÓN DE PAGO FINALIZADA");
 			}
 			if (tbSesionPagoVisa.getFechaFinalizacionSesion() != null) {
-				throw new ExceptionComercial("SESI�N DE PAGO YA TIENE FECHA DE FINALIZACI�N");
+				throw new ExceptionComercial("SESIÓN DE PAGO YA TIENE FECHA DE FINALIZACIÓN");
 			}
 			tbSesionPagoVisa.setFechaFinalizacionSesion(fechaFinalizacionSesion);
 			tbSesionPagoVisa.setTokenSeguridadVisa(tokenSeguridadVISA);
@@ -4651,7 +4651,7 @@ public class BusinessBeanBindingRecaudacion implements BusinessBeanBindingRecaud
 
 	        Boolean booleanFalse = Boolean.FALSE;
 
-	        // -- MIGRACI�N: Usar HQL en lugar de Criteria API --
+	        // -- MIGRACION: Usar HQL en lugar de Criteria API --
 	        String hql = "FROM TbReciboFacturacion r " +
 	                "WHERE r.tbSuministro.numInscripcion = :numInscripcion " +
 	                "AND r.idEstadoReciboT IN :estados " +
@@ -4818,7 +4818,7 @@ public class BusinessBeanBindingRecaudacion implements BusinessBeanBindingRecaud
 		}
 
 		if (pendientes.isEmpty()) {
-			throw new ExceptionRecaudacion("SUMINISTRO NO TIENE RECIBOS DE FACTURACI�N PENDIENTES DE PAGO");
+			throw new ExceptionRecaudacion("SUMINISTRO NO TIENE RECIBOS DE FACTURACIÓN PENDIENTES DE PAGO");
 		} else {
 			Collections.sort(pendientes, new Comparator<SuministroDocumentosNegocio>() {
 
@@ -4847,13 +4847,13 @@ public class BusinessBeanBindingRecaudacion implements BusinessBeanBindingRecaud
 					.setParameter("tokenParaPago", tokenParaPago)
 					.uniqueResult();
 			if (tbSesionPagoVisa == null) {
-				throw new ExceptionComercial("NO SE ENCONTR� SESI�N DE PAGO");
+				throw new ExceptionComercial("NO SE ENCONTRÓ SESIÓN DE PAGO");
 			}
 			if (tbSesionPagoVisa.getFlagSesionPagoFinalizada()) {
-				throw new ExceptionComercial("SESI�N DE PAGO FINALIZADA");
+				throw new ExceptionComercial("SESIÓN DE PAGO FINALIZADA");
 			}
 			if (tbSesionPagoVisa.getFechaFinalizacionSesion() != null) {
-				throw new ExceptionComercial("SESI�N DE PAGO YA TIENE FECHA DE FINALIZACI�N");
+				throw new ExceptionComercial("SESIÓN DE PAGO YA TIENE FECHA DE FINALIZACIÓN");
 			}
 			tbSesionPagoVisa.setFechaFinalizacionSesion(fechaFinalizacionSesion);
 			tbSesionPagoVisa.setMontoPagado(montoTotalAPagar);
@@ -4932,7 +4932,7 @@ public class BusinessBeanBindingRecaudacion implements BusinessBeanBindingRecaud
 				break;
 			default:
 				throw new ExceptionComercial("TIPO DE COMPROBANTE A PAGAR: " + param.getDescripcion()
-						+ ". NO SE PUEDE CANCELAR EN ESTA OPCI�N.");
+						+ ". NO SE PUEDE CANCELAR EN ESTA OPCIÓN.");
 			}
 		} finally {
 			Sesion.cerrarSession(s);
@@ -4964,7 +4964,7 @@ public class BusinessBeanBindingRecaudacion implements BusinessBeanBindingRecaud
 			break;
 		default:
 			throw new ExceptionComercial(
-					"ES NOTA DE " + tipoNota.getDescripcion() + ". NO SE PUEDE CANCELAR EN ESTA OPCI�N.");
+					"ES NOTA DE " + tipoNota.getDescripcion() + ". NO SE PUEDE CANCELAR EN ESTA OPCIÓN.");
 		}
 		if (tbNotaTemp.getFlagSaneado()) {
 			throw new ExceptionComercial("NOTA DE PAGO SE ENCUENTRA SANEADA");
@@ -5129,12 +5129,12 @@ public class BusinessBeanBindingRecaudacion implements BusinessBeanBindingRecaud
 		    .uniqueResult();
 		
 		if (tbComprobantePago == null) {
-			throw new ExceptionComercial("COMPROBANTE ELECTR�NICO NO ENCONTRAD0");
+			throw new ExceptionComercial("COMPROBANTE ELECTRÓNICO NO ENCONTRAD0");
 		}
 		Parametro tipoComprobanteElectronico = Parametro
 				.getTipoComprobanteFacturacionElectronica(tbComprobantePago.getIdTipoComprobanteT());
 		if (tipoComprobanteElectronico == null) {
-			throw new ExceptionComercial("TIPO DE COMPROBANTE ELECTR�NICO NO ENCONTRADO");
+			throw new ExceptionComercial("TIPO DE COMPROBANTE ELECTRÓNICO NO ENCONTRADO");
 		}
 		switch (tipoComprobanteElectronico) {
 		case idTipoComprobanteFE_FACTURA:
@@ -5144,20 +5144,20 @@ public class BusinessBeanBindingRecaudacion implements BusinessBeanBindingRecaud
 			tipoDocumentoElectronico = Parametro.IdTipoDocumentoSustento_NDE.getInt();
 			break;
 		default:
-			throw new ExceptionComercial("TIPO DE COMPROBANTE ELECTR�NICO: "
-					+ tipoComprobanteElectronico.getDescripcion() + ". NO SE PUEDE PAGAR POR ESTA OPCI�N");
+			throw new ExceptionComercial("TIPO DE COMPROBANTE ELECTRÓNICO: "
+					+ tipoComprobanteElectronico.getDescripcion() + ". NO SE PUEDE PAGAR POR ESTA OPCIÓN");
 		}
 		Parametro estadoPagoComprobanteElectronico = Parametro
 				.getEstadoPagoComprobanteElectronico(tbComprobantePago.getIdEstadoReciboT());
 		if (estadoPagoComprobanteElectronico == null) {
-			throw new ExceptionComercial("ESTADO DE COMPROBANTE ELECTR�NICO NO ENCONTRADO");
+			throw new ExceptionComercial("ESTADO DE COMPROBANTE ELECTRÓNICO NO ENCONTRADO");
 		}
 		switch (estadoPagoComprobanteElectronico) {
 		case idEstadoReciboFE_PENDIENTE:
 		case idEstadoReciboFE_EN_NOTA_DEBITO:
 			break;
 		default:
-			throw new ExceptionComercial("COMPROBANTE ELECTR�NICO SE ENCUENTRA EN ESTADO: "
+			throw new ExceptionComercial("COMPROBANTE ELECTRÓNICO SE ENCUENTRA EN ESTADO: "
 					+ estadoPagoComprobanteElectronico.getDescripcion() + ". ");
 		}
 
@@ -5192,7 +5192,7 @@ public class BusinessBeanBindingRecaudacion implements BusinessBeanBindingRecaud
 			tO_InfoComprobanteParaPagoElectronico.setTokenParaPago(tokenGenerado);
 			generandoSessionPagoElectronicoDeComprobante(s, tO_InfoComprobanteParaPagoElectronico);
 		} else {
-			throw new ExceptionComercial("MONTO A PAGAR DE RECIBO ELECTR�NICO ES DE S/. " + montoTotalPagarComprobante
+			throw new ExceptionComercial("MONTO A PAGAR DE RECIBO ELECTRÓNICO ES DE S/. " + montoTotalPagarComprobante
 					+ ". MONTO A PAGAR DEBE SER MAYO A CERO");
 		}
 
@@ -5325,7 +5325,7 @@ public class BusinessBeanBindingRecaudacion implements BusinessBeanBindingRecaud
 			String descripcionOficina = tbOficinaRecaudacion.getIdCorrOficinaRecaudacion() + " - "
 					+ tbOficinaRecaudacion.getDescripcion();
 			if (tbCierreDiarioOficinaRecaudacion != null) {
-				throw new ExceptionComercial("OFICINA DE RECAUDACI�N: " + descripcionOficina + " YA CERR� EL D�A "
+				throw new ExceptionComercial("OFICINA DE RECAUDACIÓN: " + descripcionOficina + " YA CERRÓ EL DÍA "
 						+ fechaAuto.getFecha() + ". NO SE PUEDE AUTORIZAR REAPERTURA DE CAJA A RECAUDADOR.");
 			}
 		}
@@ -5400,7 +5400,7 @@ public class BusinessBeanBindingRecaudacion implements BusinessBeanBindingRecaud
 						+ " NO HA RECAUDADO EL DIA " + fechaAutorizacionReapertura.getFecha());
 			}
 			mensajeAlert = "RECAUDADOR: " + dniRecaudador
-					+ " TIENE UNA AUTORIZACI�N DE REAPERTURA DE CAJA PENDIENTE PARA EL DIA "
+					+ " TIENE UNA AUTORIZACIÓN DE REAPERTURA DE CAJA PENDIENTE PARA EL DIA "
 					+ fechaAutorizacionReapertura.getFecha();
 			Recaudador recaudador = Utiles_Convert_Entidad_TO.convierteRecaudadorATO(tbRecaudador);
 			reaperturaCajaRecaudador = generarObjetoReaperturaCajaRecaudador(listaRecaudacionDiariaRecaudador);
@@ -5436,18 +5436,18 @@ public class BusinessBeanBindingRecaudacion implements BusinessBeanBindingRecaud
 				.buscarTbReaperturaCajeroAutorizadoPendiente(s, dniRecaudador);
 		if (tbReaperturaCajeroAutorizado == null) {
 			throw new ExceptionComercial("RECAUDADOR: " + dniRecaudador
-					+ " NO TIENE UNA AUTORIZACI�N DE REAPERTURA DE CAJA PENDIENTE PARA EL DIA "
+					+ " NO TIENE UNA AUTORIZACIÓN DE REAPERTURA DE CAJA PENDIENTE PARA EL DIA "
 					+ fechaAutorizacionReapertura.getFecha());
 		}
 		Fecha fechaAutorizacion = new Fecha(tbReaperturaCajeroAutorizado.getFechaAutorizadaReaperturaCaja());
 		if (!fechaAutorizacionReapertura.getFecha().equals(fechaAutorizacion.getFecha())) {
 			throw new ExceptionComercial("EL RECAUDADOR:  " + dniRecaudador
-					+ ", TIENE UNA AUTORIZACI�N DE REAPERTURA DE CAJA PARA UNA FECHA DIFERENTE A "
+					+ ", TIENE UNA AUTORIZACIÓN DE REAPERTURA DE CAJA PARA UNA FECHA DIFERENTE A "
 					+ fechaAutorizacionReapertura.getFecha());
 		}
 		if (!tbReaperturaCajeroAutorizado.getFlagPendiente()) {
 			throw new ExceptionComercial(
-					"RECAUDADOR: " + dniRecaudador + " YA UTILIZ� LA AUTORIZACI�N DE REAPERTURA DE CAJA PARA EL DIA "
+					"RECAUDADOR: " + dniRecaudador + " YA UTILIZÓ LA AUTORIZACIÓN DE REAPERTURA DE CAJA PARA EL DIA "
 							+ fechaAutorizacionReapertura.getFecha());
 		}
 		TbCierreCajero tbCierreCajero = tbCierreCajeroFacadeLocal.buscarPorRecaudadorFecha(s, dniRecaudador,
@@ -5543,7 +5543,7 @@ public class BusinessBeanBindingRecaudacion implements BusinessBeanBindingRecaud
 					.buscarTbReaperturaCajeroAutorizadoPendiente(s, dniRecaudador);
 			if (tbReaperturaCajeroAutorizado == null) {
 				throw new ExceptionComercial("RECAUDADOR: " + dniRecaudador
-						+ " NO TIENE UNA AUTORIZACI�N DE REAPERTURA DE CAJA PENDIENTE PARA EL DIA "
+						+ " NO TIENE UNA AUTORIZACIÓN DE REAPERTURA DE CAJA PENDIENTE PARA EL DIA "
 						+ fechaAutorizacionReapertura.getFecha());
 			}
 			TbCierreCajero tbCierreCajero = tbCierreCajeroFacadeLocal.buscarPorRecaudadorFecha(s, dniRecaudador,

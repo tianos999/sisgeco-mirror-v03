@@ -924,7 +924,7 @@ public class AdministrarPagos implements AdministrarPagosLocal {
 								Parametro miParamEstadoConvenio = Parametro
 										.getEstadoConvenio(tbConvenioConcepto.getIdEstadoConvenioT());
 								throw new ExceptionAdministrarPagos(
-										"EN EL RECIBO N° " + cod.toString() + ", El CONVENIO N° " + idCorrConvenios
+										"EN EL RECIBO Nro " + cod.toString() + ", El CONVENIO Nro " + idCorrConvenios
 												+ " SE ENCUENTRA EN ESTADO " + miParamEstadoConvenio.getDescripcion());
 							}
 						}
@@ -1420,7 +1420,7 @@ public class AdministrarPagos implements AdministrarPagosLocal {
 				tbNotaCobranza.getIdProvincia(), tbNotaCobranza.getIdDistrito(), tbNotaCobranza.getNumInscripcion(),
 				null, null, null, null, numeroAsiento, idProvinciaCancelado, idDistritoCancelado, null, null,
 				Parametro.idMomento_COBRANZA_ASIENTOS_CONTABLES.getInt(), null, null);
-		if (numAsiento == null) { // No agregar asiento de caja para aplicación de saldo a favor
+		if (numAsiento == null) { // No agregar asiento de caja para aplicacion de saldo a favor
 			administrarAsientosContabilidadDAO.guardarAsientoContable(s, Parametro.IdConcepto_CAJA.getInt(), 1,
 					tipoDocSustento.getInt(), new Fecha(tbNotaCobranza.getFechaEmision()).getAnio(),
 					new Fecha(tbNotaCobranza.getFechaEmision()).getMes() + 1, tbNotaCobranza.getNcobSerie(),
@@ -1573,7 +1573,7 @@ public class AdministrarPagos implements AdministrarPagosLocal {
 							.obtenerUltimoProgramaCorteSuministro(s, tbSuministro);
 					if (tbProgramaCorteDetalle != null && tbProgramaCorteDetalle.getFechaEjecucion() != null) {
 						tbProgramaCorteDetalle.setFlagRegularizar(Boolean.TRUE);// Al cambiar el true el cliente se
-																				// acercó a regularizar su conexión de
+																				// acerca a regularizar su conexion de
 																				// agua cortada
 						s.merge(tbProgramaCorteDetalle);
 					}
@@ -1635,7 +1635,7 @@ public class AdministrarPagos implements AdministrarPagosLocal {
 		}
 	}
 
-	@Override // (método copiado de nota de cobranza)
+	@Override // (metodo copiado de nota de cobranza)
 	public void pagarReciboColateral(Session s, TbReciboColateral tbReciboColateral,
 			TbRecaudacionDiaria tbRecaudacionDiaria, Long numeroAsiento) throws RuntimeException {
 		Transaction tx = null;
@@ -2025,7 +2025,7 @@ public class AdministrarPagos implements AdministrarPagosLocal {
 			throws Exception {
 		if (reciboFacturacion.getFechaCancelado() == null)
 			throw new ExceptionRecaudacion(
-					"RECIBO DE FACTURACIÓN DEL PERIODO " + String.format("%02d", reciboFacturacion.getMesFacturacion())
+					"RECIBO DE FACTURACIÃ“N DEL PERIODO " + String.format("%02d", reciboFacturacion.getMesFacturacion())
 							+ "/" + reciboFacturacion.getAnioFacturacion() + " NO TIENE FECHA DE CANCELADO");
 		if (reciboFacturacion.getTbNota() == null) {// RECIBO NO DEBE ESTAR EN NOTA
 			long fechaDiaPago = reciboFacturacion.getFechaCancelado().getTime();
@@ -3119,7 +3119,7 @@ public class AdministrarPagos implements AdministrarPagosLocal {
 		boolean boo = false;
 		TbCierreCajero cierreCajero;
 		// PARA CONTEMPLAR CASO EN QUE RECAUDADOR PUEDE COBRAR EN MAS DE UNA OFICINA POR
-		// DÍA
+		// DIA
 		// cierreCajero = (TbCierreCajero) s.createQuery("from TbCierreCajero as o where
 		// o.dniRecaudador=? order by o.idCorrCierreOperador desc ").setString(0,
 		// dni_usuario).setMaxResults(1).uniqueResult();
@@ -3863,7 +3863,7 @@ public class AdministrarPagos implements AdministrarPagosLocal {
 				.setParameter(3, motivoAnulacion)
 				.getResultList();
 		if (listaComprobantes == null) {
-			throw new ExceptionComercial("NO SE ANULÓ TICKET DE PAGO");
+			throw new ExceptionComercial("NO SE ANULÃ“ TICKET DE PAGO");
 		}
 		return listaComprobantes;
 	}
@@ -3890,7 +3890,7 @@ public class AdministrarPagos implements AdministrarPagosLocal {
 				.setParameter(3, motivoAnulacion)
 				.getResultList();
 		if (listaComprobantes == null) {
-			throw new ExceptionComercial("NO SE ANULÓ TICKET DE PAGO");
+			throw new ExceptionComercial("NO SE ANULÃ“ TICKET DE PAGO");
 		}
 		return listaComprobantes;
 	}
