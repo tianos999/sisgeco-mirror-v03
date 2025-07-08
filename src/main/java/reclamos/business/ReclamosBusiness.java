@@ -546,7 +546,7 @@ public class ReclamosBusiness implements ReclamosBusinessLocal {
 			TbReclamosResoluciones tbReclamosResoluciones = tbNegociacion.getTbReclamosResoluciones();
 			Fecha fechaResolucion = new Fecha(tbReclamosResoluciones.getFechaProceso());
 			int diasNotificacionResolucionReclamo = Parametro.NumDiasMaximoParaNotificarResolucion.getInt();// 10
-			String fechaNotificacionResolucion = Funciones.obtenerFechaVencimientoSoloDíasHabiles(fechaResolucion,
+			String fechaNotificacionResolucion = Funciones.obtenerFechaVencimientoSoloDiasHabiles(fechaResolucion,
 					diasNotificacionResolucionReclamo);
 			Fecha fechaActual = new Fecha();
 			int diasMaxNotificarResolucionRecursoReconsideracion = Parametro.numDiasMaximoParaAtenderApelacion.getInt(); // 5
@@ -567,7 +567,7 @@ public class ReclamosBusiness implements ReclamosBusinessLocal {
 																															// dias
 																															// para
 																															// notificar
-			String fechaMaxNotificacionResolucionRecursoApelacion = Funciones.obtenerFechaVencimientoSoloDíasHabiles(
+			String fechaMaxNotificacionResolucionRecursoApelacion = Funciones.obtenerFechaVencimientoSoloDiasHabiles(
 					fechaActual, diasMaxNotificarResolucionRecursoReconsideracion);
 
 			reclamoParaApelacion.setFechaNotifica(fechaNotificacionResolucion);
@@ -3148,7 +3148,7 @@ public class ReclamosBusiness implements ReclamosBusinessLocal {
 								+ Parametro.NumDiasMaximoParaPresentarRecursoApelacion.getInt());
 				Fecha fechaResolucion = new Fecha(tbReclamosResoluciones.getFechaProceso());
 				int diasNotificacionResolucionReclamo = Parametro.NumDiasMaximoParaNotificarResolucion.getInt();
-				fechaNotificacionResolucion = Funciones.obtenerFechaVencimientoSoloDíasHabiles(fechaResolucion,
+				fechaNotificacionResolucion = Funciones.obtenerFechaVencimientoSoloDiasHabiles(fechaResolucion,
 						diasNotificacionResolucionReclamo);
 			}
 			TbRecursoReconsideracion tbRecursoReconsideracion = tbReclamo.getTbRecursoReconsideracion();
@@ -3162,7 +3162,7 @@ public class ReclamosBusiness implements ReclamosBusinessLocal {
 				int diasMaxNotificarResolucionRecursoReconsideracion = Parametro.numDiasMaximoParaAtenderApelacion
 						.getInt(); // 5 dias para elevar a Lima, 30 dias que tiene Sunass para resolver y 10 días
 									// para notificar
-				fechaMaxNotificacionResolucionRecursoApelacion = Funciones.obtenerFechaVencimientoSoloDíasHabiles(
+				fechaMaxNotificacionResolucionRecursoApelacion = Funciones.obtenerFechaVencimientoSoloDiasHabiles(
 						fechaActual, diasMaxNotificarResolucionRecursoReconsideracion);
 			}
 		}
