@@ -66,10 +66,10 @@ import java.util.HashMap;
 import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
-import javax.annotation.PostConstruct;
+import jakarta.annotation.PostConstruct;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
-import javax.xml.bind.DatatypeConverter;
+import jakarta.xml.bind.DatatypeConverter;
 import mac.delegate.DelegateMAC;
 import net.sf.jasperreports.engine.JRExporter;
 import net.sf.jasperreports.engine.JRExporterParameter;
@@ -4829,7 +4829,7 @@ public class ControladorRecaudacion {
             }
             boolean cajeroElectronicoCerrado = delegateRecaudacion.isCajeroCerrado(recaudador.getDni());
             if (cajeroElectronicoCerrado) {
-                respuesta.setParametroError(ParametroErrores.idError_CAJA_RECAUDACIÓN_CERRADA);
+                respuesta.setParametroError(ParametroErrores.idError_CAJA_RECAUDACION_CERRADA);
                 throw new ExceptionComercial("CAJA ELECTRÓNICA CERRADA.");
             }
             TO_InfoSuministroParaPagoElectronico tO_InfoSuministroParaPago;
@@ -4871,7 +4871,7 @@ public class ControladorRecaudacion {
             }
             boolean cajeroElectronicoCerrado = delegateRecaudacion.isCajeroCerrado(recaudador.getDni());
             if (cajeroElectronicoCerrado) {
-                respuesta.setParametroError(ParametroErrores.idError_CAJA_RECAUDACIÓN_CERRADA);
+                respuesta.setParametroError(ParametroErrores.idError_CAJA_RECAUDACION_CERRADA);
                 throw new ExceptionComercial("CAJA ELECTRÓNICA CERRADA.");
             }
             if (idTransaccion != null && !idTransaccion.isEmpty()) {
@@ -5639,7 +5639,7 @@ public class ControladorRecaudacion {
             }
             boolean cajeroElectronicoCerrado = delegateRecaudacion.isCajeroCerrado(recaudador.getDni());
             if (cajeroElectronicoCerrado) {
-                respuesta.setParametroError(ParametroErrores.idError_CAJA_RECAUDACIÓN_CERRADA);
+                respuesta.setParametroError(ParametroErrores.idError_CAJA_RECAUDACION_CERRADA);
                 throw new ExceptionComercial("CAJA ELECTRÓNICA CERRADA.");
             }
             if (idTransaccion != null && !idTransaccion.isEmpty()) {

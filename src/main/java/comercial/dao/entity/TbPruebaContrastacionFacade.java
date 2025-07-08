@@ -1,15 +1,8 @@
-/*
- * To change this template, choose Tools | Templates
- * and open the template in the editor.
- */
-
 package comercial.dao.entity;
 
 import comercial.entity.TbPruebaContrastacion;
-import org.hibernate.Criteria;
-import org.hibernate.FetchMode;
 import org.hibernate.Session;
-import org.hibernate.criterion.Expression;
+import org.hibernate.query.Query;
 
 
 public class TbPruebaContrastacionFacade extends AbstractFacade<TbPruebaContrastacion> implements TbPruebaContrastacionFacadeLocal {
@@ -20,12 +13,22 @@ public class TbPruebaContrastacionFacade extends AbstractFacade<TbPruebaContrast
     @Override
     public TbPruebaContrastacion buscaTbPruebaContrastacion_E(Session s,int numPrueba)throws Exception{
         TbPruebaContrastacion pruebaContrastacion;
-        try{
-             Criteria criteria = s.createCriteria(TbPruebaContrastacion.class).setFetchMode("tbMovimientoMedidor", FetchMode.JOIN).add(Expression.eq("numPrueba", numPrueba));
+        
+        try {
+        	
+			String hql = """
+				FROM TbPruebaContrastacion as pc 
+				WHERE pc.numPrueba = :numPrueba""";
+			
+             Query criteria = s.createQuery(hql, TbPruebaContrastacion.class)
+        		//.setFetchMode("tbMovimientoMedidor", FetchMode.JOIN) // TODO JAFETH
+        		.setParameter("numPrueba", numPrueba);
+             
             pruebaContrastacion = (TbPruebaContrastacion) criteria.uniqueResult();
         }catch(Exception e){
             throw e;
         }
+        
         return pruebaContrastacion;
     }
     

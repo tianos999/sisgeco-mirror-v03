@@ -6,10 +6,10 @@ package comercial.dao.entity;
 
 import java.io.Serializable;
 import java.util.List;
-import org.hibernate.Criteria;
 import org.hibernate.HibernateException;
 import org.hibernate.Session;
 import org.hibernate.Transaction;
+import org.hibernate.query.Query;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -30,10 +30,7 @@ public abstract class AbstractFacade<T> {
         try {
             tx = s.beginTransaction();
             tx.begin();
-            //TablaTemporal tablaTemporal = (TablaTemporal) s.getNamedQuery("TablaTemporal.CreaTablaTemp").setString(0, SecurityContextHolder.getContext().getAuthentication() != null ? ((UserDetails) SecurityContextHolder.getContext().getAuthentication().getPrincipal()).getUsername() : "TestPrueba").setString(1, PropiedadesSistema.getIp()).setString(2, PropiedadesSistema.getHost()).uniqueResult();
-            //String a=((UserDetails) SecurityContextHolder.getContext().getAuthentication().getPrincipal()).getUsername();
-
-            s.persist(entity);//getHibernateTemplate().persist(entity);
+            s.persist(entity);
             tx.commit();
         } catch (HibernateException he) {
             verlog.warn("AbstractFacade-------->" + he.getMessage());
@@ -49,8 +46,7 @@ public abstract class AbstractFacade<T> {
         try {
             tx = s.beginTransaction();
             tx.begin();
-            //TablaTemporal tablaTemporal = (TablaTemporal) s.getNamedQuery("TablaTemporal.CreaTablaTemp").setString(0, SecurityContextHolder.getContext().getAuthentication() != null ? ((UserDetails) SecurityContextHolder.getContext().getAuthentication().getPrincipal()).getUsername() : "TestPrueba").setString(1, PropiedadesSistema.getIp()).setString(2, PropiedadesSistema.getHost()).uniqueResult();
-            s.update(entity);//getHibernateTemplate().update(entity);
+            s.merge(entity);
             tx.commit();
         } catch (HibernateException he) {
             verlog.warn("AbstractFacade-------->" + he.getMessage());
@@ -66,8 +62,7 @@ public abstract class AbstractFacade<T> {
         try {
             tx = s.beginTransaction();
             tx.begin();
-            //TablaTemporal tablaTemporal = (TablaTemporal) s.getNamedQuery("TablaTemporal.CreaTablaTemp").setString(0, SecurityContextHolder.getContext().getAuthentication() != null ? ((UserDetails) SecurityContextHolder.getContext().getAuthentication().getPrincipal()).getUsername() : "TestPrueba").setString(1, PropiedadesSistema.getIp()).setString(2, PropiedadesSistema.getHost()).uniqueResult();
-            s.delete(entity);//getHibernateTemplate().delete(entity);
+            s.remove(entity);
             tx.commit();
         } catch (HibernateException he) {
             verlog.warn("AbstractFacade-------->" + he.getMessage());
@@ -92,7 +87,10 @@ public abstract class AbstractFacade<T> {
     public List<T> findAll(Session s) throws HibernateException {
         List<T> lista = null;
         try {
-            Criteria cq = s.createCriteria(entityClass);
+            
+        	String hql = "FROM " + entityClass.getSimpleName();
+			hql += " WHERE flagVigente = :flagVigente ORDER BY id";
+			Query<T> cq = s.createQuery(hql, entityClass);
             lista = cq.list();
         } catch (HibernateException he) {
             verlog.warn("AbstractFacade-------->" + he.getMessage());
@@ -108,7 +106,15 @@ public abstract class AbstractFacade<T> {
     public int count(Session s) throws HibernateException {
         int num = -1;
         try {
-            num = ((Long) s.createQuery("select count(*) from " + entityClass.getSimpleName()).iterate().next()).intValue();
+        	
+        	String hql = "SELECT COUNT(*) FROM " + entityClass.getSimpleName();
+            
+        	// TODO JAFETH
+        	/*
+        	num = ((Long) s.createQuery("select count(*) from " + entityClass.getSimpleName())
+        			.iterate().next())
+        			.intValue();
+			*/    			
         } catch (HibernateException he) {
             verlog.warn("AbstractFacade-------->" + he.getMessage());
             throw he;

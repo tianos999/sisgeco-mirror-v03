@@ -9,8 +9,6 @@ import comercial.dao.entity.AbstractFacade;
 import comercial.entity.TbControlCalidadPuntos;
 import java.util.List;
 import org.hibernate.Session;
-import org.hibernate.criterion.Order;
-import org.hibernate.criterion.Restrictions;
 
 /**
  *
@@ -25,9 +23,16 @@ public class TbControlCalidadPuntosFacade extends AbstractFacade<TbControlCalida
     @Override
     public List<TbControlCalidadPuntos> listarTodosTbControlCalidadPuntosFacade(Session s){
        List<TbControlCalidadPuntos> lista;
-        lista = s.createCriteria(TbControlCalidadPuntos.class)
-                .add(Restrictions.not(Restrictions.ilike("idCodigoPunto", "RDN%")))
-                .addOrder(Order.asc("idCodigoPunto")).list();
+       
+       String hql = """
+			FROM TbControlCalidadPuntos
+			WHERE idCodigoPunto NOT LIKE 'RDN%'
+			ORDER BY idCodigoPunto
+		""";
+       
+        lista = s.createNamedQuery(hql, TbControlCalidadPuntos.class)
+    		.list();
+        
         return lista;  
     }
     

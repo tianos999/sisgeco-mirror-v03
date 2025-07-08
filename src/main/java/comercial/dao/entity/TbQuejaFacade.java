@@ -1,8 +1,3 @@
-/*
- * To change this license header, choose License Headers in Project Properties.
- * To change this template file, choose Tools | Templates
- * and open the template in the editor.
- */
 package comercial.dao.entity;
 
 import comercial.entity.TbComportamientoComercial;
@@ -18,10 +13,8 @@ import java.util.Date;
 import java.util.ArrayList;
 import java.util.Calendar;
 import java.util.List;
-import org.hibernate.Criteria;
 import org.hibernate.Session;
-import org.hibernate.criterion.Order;
-import org.hibernate.criterion.Restrictions;
+import org.hibernate.query.Query;
 import org.springframework.beans.factory.annotation.Autowired;
 import seguridad.servicios.ServicioUsuario;
 import sisgeco.seguridad.entity.TbUsuario;
@@ -43,7 +36,16 @@ public class TbQuejaFacade extends AbstractFacade<TbQueja> implements TbQuejaFac
     public TbSeguimientoQuejas buscarUltimoSeguimientoQueja(Session s, long numQueja) {
 
         TbSeguimientoQuejas tbSeguimientoQuejas = null;
-        Criteria criteria = s.createCriteria(TbSeguimientoQuejas.class).add(Restrictions.eq("tbQueja.idCorrQueja", numQueja)).addOrder(Order.desc("idCorrSeguimientoQuejas")).setMaxResults(1);
+        
+        String hql = """
+			FROM TbSeguimientoQuejas as t
+			WHERE t.tbQueja.idCorrQueja = :tbQueja.idCorrQueja
+			ORDER BY t.idCorrSeguimientoQuejas DESC""";
+        
+        Query criteria = s.createQuery(hql, TbSeguimientoQuejas.class)
+    		.setParameter("tbQueja.idCorrQueja", numQueja)
+			.setMaxResults(1);
+    		
         tbSeguimientoQuejas = (TbSeguimientoQuejas) criteria.uniqueResult();
         return tbSeguimientoQuejas;
     }
@@ -65,7 +67,7 @@ public class TbQuejaFacade extends AbstractFacade<TbQueja> implements TbQuejaFac
             for (TbQuejaMesesReclamados temp : listaTbQuejaMesesReclamados) {
                 TbReciboFacturacion tbReciboFacturacion = temp.getTbReciboFacturacion();                
                 tbReciboFacturacion.setFlagEnQueja(Boolean.FALSE);                
-                s.update(tbReciboFacturacion);                              
+                s.merge(tbReciboFacturacion);                              
             }        
     }
     
@@ -119,18 +121,18 @@ public class TbQuejaFacade extends AbstractFacade<TbQueja> implements TbQuejaFac
         tbQueja.setFlagQuejaFinalizada(Boolean.TRUE);
         tbQueja.setFlagFinalizadoAutomatico(finalizacionAutomatica);
         tbQueja.setIdTipoFinalizacionQuejaT(tipoFinalizacionQueja.getInt());
-        s.update(tbQueja);
+        s.merge(tbQueja);
         
-        if(tbQueja.getIdTipoDocumentoQuejaT().equals(Parametro.IdTipoDocumentoQuejaT_PROBLEMA.getVal())){
-            TbProblema tbProblema =  (TbProblema) s.get( TbReclamo.class,tbQueja.getIdCorrProblemaReclamo());
+        if (tbQueja.getIdTipoDocumentoQuejaT().equals(Parametro.IdTipoDocumentoQuejaT_PROBLEMA.getVal())) {
+            TbProblema tbProblema = (TbProblema) s.get(TbProblema.class, tbQueja.getIdCorrProblemaReclamo());
             tbProblema.setFlagQuejaAtendida(Boolean.TRUE);
-            s.update(tbProblema);
+            s.merge(tbProblema);
         }
         
         if(tbQueja.getIdTipoDocumentoQuejaT().equals(Parametro.IdTipoDocumentoQuejaT_RECLAMO.getVal())){
-            TbReclamo tbReclamo =  (TbReclamo) s.get( TbReclamo.class,tbQueja.getIdCorrProblemaReclamo());
+            TbReclamo tbReclamo =  (TbReclamo) s.get(TbReclamo.class, tbQueja.getIdCorrProblemaReclamo());
             tbReclamo.setFlagQuejaAtendida(Boolean.TRUE);
-            s.update(tbReclamo);
+            s.merge(tbReclamo);
         }
         
         s.flush();

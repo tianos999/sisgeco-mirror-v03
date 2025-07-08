@@ -19,7 +19,7 @@ public class TbDetallePlanMantenimientoFacade extends AbstractFacade<TbDetallePl
         TbDetallePlanMantenimiento detalle = (TbDetallePlanMantenimiento) s.get(TbDetallePlanMantenimiento.class, new TbDetallePlanMantenimientoPK(num_plan, cod_medidor));
         detalle.setEjecutado(true);
         detalle.setNumMovimiento(num_movimiento);
-        s.update(detalle);
+        s.merge(detalle);
         s.flush();
     }
 }

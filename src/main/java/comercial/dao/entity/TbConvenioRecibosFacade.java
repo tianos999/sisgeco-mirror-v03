@@ -7,8 +7,6 @@ package comercial.dao.entity;
 import comercial.entity.TbConvenioRecibos;
 import java.util.List;
 import org.hibernate.Session;
-import org.hibernate.criterion.Expression;
-import org.hibernate.criterion.Order;
 
 /**
  *
@@ -23,9 +21,16 @@ public class TbConvenioRecibosFacade extends AbstractFacade<TbConvenioRecibos> i
     public List<TbConvenioRecibos> buscarTbConvenioRecibosXIdCorrConvenio(Session s, Long idCorrConvenios) throws RuntimeException {
         List<TbConvenioRecibos> tbConvenioRecibos = null;        
         try {
-            //tbNota = (TbNota) s.createCriteria(TbNota.class).setFetchMode("", FetchMode.JOIN).add(Expression.eq("notaSerie", serie)).add(Expression.eq("notaCodigo", codigo)).add(Expression.eq("notaVerificacion", verificacion)).setMaxResults(1).uniqueResult();
-            Order order = Order.asc("idCorrConvenioDocumentos");
-            tbConvenioRecibos =  s.createCriteria(TbConvenioRecibos.class).add(Expression.eq("tbConvenio.idCorrConvenios", idCorrConvenios)).addOrder(order).list();
+        	
+        	String hql = """
+				FROM TbConvenioRecibos tbConvenioRecibos
+				WHERE tbConvenioRecibos.tbConvenio.idCorrConvenios = :tbConvenio.idCorrConvenios
+				ORDER BY tbConvenioRecibos.idCorrConvenioDocumentos
+			""";
+        	
+            tbConvenioRecibos =  s.createQuery(hql, TbConvenioRecibos.class)
+        		.setParameter("tbConvenio.idCorrConvenios", idCorrConvenios)
+				.list();
         } catch (RuntimeException e) {
             verlog.warn(e.getMessage(), e);
             throw e;

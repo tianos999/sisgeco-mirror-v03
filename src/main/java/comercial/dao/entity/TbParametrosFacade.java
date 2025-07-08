@@ -1,13 +1,8 @@
-/*
- * To change this template, choose Tools | Templates
- * and open the template in the editor.
- */
 package comercial.dao.entity;
 
 import comercial.entity.TbParametros;
-import org.hibernate.Criteria;
 import org.hibernate.Session;
-import org.hibernate.criterion.Expression;
+import org.hibernate.query.Query;
 
 /**
  *
@@ -23,8 +18,14 @@ public class TbParametrosFacade extends AbstractFacade<TbParametros> implements 
     public TbParametros buscarParametro(Session s,String id) throws Exception {
         TbParametros obj = null;
         try {
+        	
+        	String hql = """
+        			FROM TbParametros p 
+        			WHERE p.idParametro = :idParametro""";
             
-            Criteria add = s.createCriteria(TbParametros.class).add(Expression.eq("idParametro", id));
+            Query add = s.createQuery(hql, TbParametros.class)
+            		.setParameter("idParametro", id);
+            
             obj = (TbParametros) add.uniqueResult();
         } catch (Exception e) {
             throw e;

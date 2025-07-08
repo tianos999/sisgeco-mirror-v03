@@ -1,8 +1,3 @@
-/*
- * To change this license header, choose License Headers in Project Properties.
- * To change this template file, choose Tools | Templates
- * and open the template in the editor.
- */
 package comercial.dao.entity;
 
 import comercial.entity.TbCierreCajero;
@@ -12,7 +7,6 @@ import java.util.List;
 import org.hibernate.HibernateException;
 import org.hibernate.Session;
 import org.hibernate.Transaction;
-import org.hibernate.criterion.Expression;
 
 /**
  *
@@ -25,10 +19,18 @@ public class TbReaperturaCajeroAutorizadoFacade extends AbstractFacade<TbReapert
     
     @Override
     public TbReaperturaCajeroAutorizado buscarTbReaperturaCajeroAutorizadoPendiente(Session s, String dniRecaudador) throws RuntimeException {
-        TbReaperturaCajeroAutorizado tbReaperturaCajeroAutorizado = (TbReaperturaCajeroAutorizado) s.createCriteria(TbReaperturaCajeroAutorizado.class).
-                add(Expression.eq("dniRecaudador", dniRecaudador)).
-                add(Expression.eq("flagPendiente", true)).
-                setMaxResults(1).uniqueResult();
+    	
+    	String hql = """
+			FROM TbReaperturaCajeroAutorizado as t
+			WHERE t.dniRecaudador = :dniRecaudador
+		""";
+    	
+        TbReaperturaCajeroAutorizado tbReaperturaCajeroAutorizado = (TbReaperturaCajeroAutorizado) s.createQuery(hql, TbReaperturaCajeroAutorizado.class)
+			.setParameter("dniRecaudador", dniRecaudador)
+			.setParameter("flagPendiente", true)
+			.setMaxResults(1)
+			.uniqueResult();
+        
         return tbReaperturaCajeroAutorizado;
     }
     
@@ -38,20 +40,21 @@ public class TbReaperturaCajeroAutorizadoFacade extends AbstractFacade<TbReapert
         try {
             tx = s.beginTransaction();
             tx.begin();
+            
             for (TbRecaudacionDiaria tbRecaudacionDiaria : lista) {
                 if (!tbRecaudacionDiaria.isFlagSaneamiento()) {
                     tbRecaudacionDiaria.setTbCierreCajero(null);
-                    s.update(tbRecaudacionDiaria);
+                    s.merge(tbRecaudacionDiaria);
                     s.flush();
                 }
 
             }
-            s.delete(tbCierreCajero);
+            s.remove(tbCierreCajero);
             s.flush();
             if (tbReaperturaCajeroAutorizado != null) {
                 tbReaperturaCajeroAutorizado.setFlagPendiente(false);
                 tbReaperturaCajeroAutorizado.setFechaUsoReaperturaCaja(tbCierreCajero.getFechaProceso());
-                s.update(tbReaperturaCajeroAutorizado);
+                s.merge(tbReaperturaCajeroAutorizado);
                 s.flush();
             }
             tx.commit();

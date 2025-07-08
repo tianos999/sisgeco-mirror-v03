@@ -9,7 +9,7 @@ import comercial.helper.Parametro;
 import exceptions.ExceptionComercial;
 import java.util.ArrayList;
 import java.util.List;
-import org.hibernate.Query;
+import org.hibernate.query.Query;
 import org.hibernate.Session;
 
 /**
@@ -27,7 +27,7 @@ public class TbTipoReclamoProblemaFacade extends AbstractFacade<TbTipoReclamoPro
         List<TbTipoReclamoProblema> lista = null;
         try {
             //lista = session.createCriteria(TbTipoPagoRecibo.class).addOrder(Order.asc("idCorrTipoPagoRecibo")).list();
-            Query consulta = s.createQuery("FROM TbTipoReclamoProblema as tpr where tpr.flagEsProblema=? and  tpr.idTipoReclamoT= ?").setBoolean(0, true).setString(1, Parametro.IdTipoProblemaReclamo_OPERACIONALPARTICULAR.getVal());
+            Query consulta = s.createQuery("FROM TbTipoReclamoProblema as tpr where tpr.flagEsProblema=? and  tpr.idTipoReclamoT= ?").setParameter(0, true).setParameter(1, Parametro.IdTipoProblemaReclamo_OPERACIONALPARTICULAR.getVal());
             if (consulta.list() != null) {
                 lista = consulta.list();
             }
@@ -43,7 +43,7 @@ public class TbTipoReclamoProblemaFacade extends AbstractFacade<TbTipoReclamoPro
         List<TbTipoReclamoProblema> lista = null;
         try {
             //lista = session.createCriteria(TbTipoPagoRecibo.class).addOrder(Order.asc("idCorrTipoPagoRecibo")).list();
-            Query consulta = s.createQuery("FROM TbTipoReclamoProblema as tpr where tpr.flagEsProblema=? and  tpr.idTipoReclamoT =?").setBoolean(0, true).setString(1, Parametro.IdTipoProblemaReclamo_COMERCIAL_PARTICULAR_NRF.getVal());
+            Query consulta = s.createQuery("FROM TbTipoReclamoProblema as tpr where tpr.flagEsProblema=? and  tpr.idTipoReclamoT =?").setParameter(0, true).setParameter(1, Parametro.IdTipoProblemaReclamo_COMERCIAL_PARTICULAR_NRF.getVal());
             if (consulta.list() != null) {
                 lista = consulta.list();
             }
@@ -59,7 +59,7 @@ public class TbTipoReclamoProblemaFacade extends AbstractFacade<TbTipoReclamoPro
         List<TbTipoReclamoProblema> lista = null;
         try {
             //lista = session.createCriteria(TbTipoPagoRecibo.class).addOrder(Order.asc("idCorrTipoPagoRecibo")).list();
-            Query consulta = s.createQuery("FROM TbTipoReclamoProblema as tpr where tpr.flagEsProblema=? and  tpr.idTipoReclamoT =?").setBoolean(0, true).setString(1, Parametro.IdTipoProblemaReclamo_OPERACIONALGENERAL.getVal());
+            Query consulta = s.createQuery("FROM TbTipoReclamoProblema as tpr where tpr.flagEsProblema=? and  tpr.idTipoReclamoT =?").setParameter(0, true).setParameter(1, Parametro.IdTipoProblemaReclamo_OPERACIONALGENERAL.getVal());
             if (consulta.list() != null) {
                 lista = consulta.list();
             }
@@ -75,7 +75,7 @@ public class TbTipoReclamoProblemaFacade extends AbstractFacade<TbTipoReclamoPro
         List<TbTipoReclamoProblema> lista = null;
         try {
             //lista = session.createCriteria(TbTipoPagoRecibo.class).addOrder(Order.asc("idCorrTipoPagoRecibo")).list();
-            Query consulta = s.createQuery("FROM TbTipoReclamoProblema as tpr where tpr.flagEsProblema=? and  tpr.idTipoReclamoT =?").setBoolean(0, true).setString(1, Parametro.IdTipoProblemaReclamo_COMERCIAL_GENERAL_NRF.getVal());
+            Query consulta = s.createQuery("FROM TbTipoReclamoProblema as tpr where tpr.flagEsProblema=? and  tpr.idTipoReclamoT =?").setParameter(0, true).setParameter(1, Parametro.IdTipoProblemaReclamo_COMERCIAL_GENERAL_NRF.getVal());
             if (consulta.list() != null) {
                 lista = consulta.list();
             }
@@ -90,7 +90,7 @@ public class TbTipoReclamoProblemaFacade extends AbstractFacade<TbTipoReclamoPro
     public List<TbTipoReclamoProblema> getListaProblema(Session s) throws Exception {
         List<TbTipoReclamoProblema> lista = null;
         try {            
-            Query consulta = s.createQuery("FROM TbTipoReclamoProblema as tpr where tpr.flagEsProblema=? order by tpr.idCorrTipoReclamoProblema").setBoolean(0, true);
+            Query consulta = s.createQuery("FROM TbTipoReclamoProblema as tpr where tpr.flagEsProblema=? order by tpr.idCorrTipoReclamoProblema").setParameter(0, true);
             if (consulta.list() != null) {
                 lista = consulta.list();
             }
@@ -105,7 +105,7 @@ public class TbTipoReclamoProblemaFacade extends AbstractFacade<TbTipoReclamoPro
     public List<TbTipoReclamoProblema> getListaProblemasGenerales(Session s) throws Exception {
         List<TbTipoReclamoProblema> lista = null;
         try {            
-            Query consulta = s.createQuery("FROM TbTipoReclamoProblema as tpr where tpr.flagEsProblema=? and  tpr.idTipoProblemaT in (?,?,?)").setBoolean(0, true).setString(1, Parametro.IdTipoProblema_GENERAL_OPERACIONAL.getVal()).setString(2, Parametro.IdTipoProblema_GENERAL_COMERCIAL_NRF.getVal()).setString(3, Parametro.IdTipoProblema_GENERAL_COMERCIAL_RF.getVal());
+            Query consulta = s.createQuery("FROM TbTipoReclamoProblema as tpr where tpr.flagEsProblema=? and  tpr.idTipoProblemaT in (?,?,?)").setParameter(0, true).setParameter(1, Parametro.IdTipoProblema_GENERAL_OPERACIONAL.getVal()).setParameter(2, Parametro.IdTipoProblema_GENERAL_COMERCIAL_NRF.getVal()).setParameter(3, Parametro.IdTipoProblema_GENERAL_COMERCIAL_RF.getVal());
             if (consulta.list() != null) lista = consulta.list();            
         } catch (Exception e) {
             verlog.warn("getListaProblemasGenerales-------->" + e.getMessage());
@@ -118,7 +118,7 @@ public class TbTipoReclamoProblemaFacade extends AbstractFacade<TbTipoReclamoPro
     public List<TbTipoReclamoProblema> getListaProblemasParticulares(Session s) throws Exception {
         List<TbTipoReclamoProblema> lista = null;
         try {            
-            Query consulta = s.createQuery("FROM TbTipoReclamoProblema as tpr where tpr.flagEsProblema=? and  tpr.idTipoProblemaT in (?,?)").setBoolean(0, true).setString(1, Parametro.IdTipoProblema_PARTICULAR_OPERACIONAL.getVal()).setString(2, Parametro.IdTipoProblema_PARTICULAR_COMERCIAL_NRF.getVal());
+            Query consulta = s.createQuery("FROM TbTipoReclamoProblema as tpr where tpr.flagEsProblema=? and  tpr.idTipoProblemaT in (?,?)").setParameter(0, true).setParameter(1, Parametro.IdTipoProblema_PARTICULAR_OPERACIONAL.getVal()).setParameter(2, Parametro.IdTipoProblema_PARTICULAR_COMERCIAL_NRF.getVal());
             if (consulta.list() != null) lista = consulta.list();            
         } catch (Exception e) {
             verlog.warn("getListaProblemasGenerales-------->" + e.getMessage());
@@ -131,7 +131,7 @@ public class TbTipoReclamoProblemaFacade extends AbstractFacade<TbTipoReclamoPro
     public List<TbTipoReclamoProblema> getListaTipoReclamoComercialRelativoFacturacion(Session s) throws Exception {
         List<TbTipoReclamoProblema> lista = null;
         try {
-            Query consulta = s.createQuery("FROM TbTipoReclamoProblema as tpr where tpr.flagEsReclamo=? and  tpr.idTipoReclamoT =?").setBoolean(0, true).setString(1, Parametro.IdTipoProblemaReclamo_COMERCIAL_RF.getVal());
+            Query consulta = s.createQuery("FROM TbTipoReclamoProblema as tpr where tpr.flagEsReclamo=? and  tpr.idTipoReclamoT =?").setParameter(0, true).setParameter(1, Parametro.IdTipoProblemaReclamo_COMERCIAL_RF.getVal());
 //            System.out.println("consulta.list(): " + consulta.list().size());
             if (consulta.list() != null) {
                 lista = consulta.list();
@@ -147,7 +147,7 @@ public class TbTipoReclamoProblemaFacade extends AbstractFacade<TbTipoReclamoPro
     public List<TbTipoReclamoProblema> getListaTipoReclamoComercialParticularNoRelativoFacturacion(Session s) throws Exception {
         List<TbTipoReclamoProblema> lista = null;
         try {
-            Query consulta = s.createQuery("FROM TbTipoReclamoProblema as tpr where tpr.flagEsReclamo=? and  tpr.idTipoReclamoT =?").setBoolean(0, true).setString(1, Parametro.IdTipoProblemaReclamo_COMERCIAL_PARTICULAR_NRF.getVal());
+            Query consulta = s.createQuery("FROM TbTipoReclamoProblema as tpr where tpr.flagEsReclamo=? and  tpr.idTipoReclamoT =?").setParameter(0, true).setParameter(1, Parametro.IdTipoProblemaReclamo_COMERCIAL_PARTICULAR_NRF.getVal());
             if (consulta.list() != null) {
                 lista = consulta.list();
             }
@@ -164,7 +164,7 @@ public class TbTipoReclamoProblemaFacade extends AbstractFacade<TbTipoReclamoPro
         TbTipoReclamoProblema tbTipoReclamoProblema = null;
         try {
             //lista = session.createCriteria(TbTipoPagoRecibo.class).addOrder(Order.asc("idCorrTipoPagoRecibo")).list();
-            Query consulta = s.createQuery("FROM TbTipoReclamoProblema as tpr where tpr.idCorrTipoReclamoProblema=?").setLong(0, idCorrTipoReclamoProblema);
+            Query consulta = s.createQuery("FROM TbTipoReclamoProblema as tpr where tpr.idCorrTipoReclamoProblema=?").setParameter(0, idCorrTipoReclamoProblema);
             if (consulta.uniqueResult() != null)
                 tbTipoReclamoProblema =  (TbTipoReclamoProblema) consulta.uniqueResult();            
         } catch (Exception e) {
@@ -178,7 +178,7 @@ public class TbTipoReclamoProblemaFacade extends AbstractFacade<TbTipoReclamoPro
      public List<TbTipoReclamoProblema> getListaTipoReclamoRelativoVMA(Session s) throws Exception {
          List<TbTipoReclamoProblema> lista = null;
         try {
-            Query consulta = s.createQuery("FROM TbTipoReclamoProblema as tpr where tpr.flagEsReclamo=? and  tpr.idTipoReclamoT =? order by tpr.abreviaturaSunass").setBoolean(0, true).setString(1, Parametro.IdTipoProblemaReclamo_RELATIVO_VMA.getVal());
+            Query consulta = s.createQuery("FROM TbTipoReclamoProblema as tpr where tpr.flagEsReclamo=? and  tpr.idTipoReclamoT =? order by tpr.abreviaturaSunass").setParameter(0, true).setParameter(1, Parametro.IdTipoProblemaReclamo_RELATIVO_VMA.getVal());
             if (consulta.list() != null) {
                 lista = consulta.list();
             }
@@ -203,7 +203,7 @@ public class TbTipoReclamoProblemaFacade extends AbstractFacade<TbTipoReclamoPro
                 consulta = s.createQuery("FROM TbTipoReclamoProblema as tpr where " + flagEsReclamoProblema +" order by tpr.idCorrTipoReclamoProblema");            
             else{
                 idTipoReclamoProblemaAdicional = idTipoReclamoProblemaAdicional == null ? idTipoReclamoProblema : idTipoReclamoProblemaAdicional;
-                consulta = s.createQuery("FROM TbTipoReclamoProblema as tpr where " + flagEsReclamoProblema +" and "+ idTipoReclamoProblemaT+" in (?, ?) order by tpr.idCorrTipoReclamoProblema").setString(0, idTipoReclamoProblema).setString(1, idTipoReclamoProblemaAdicional);
+                consulta = s.createQuery("FROM TbTipoReclamoProblema as tpr where " + flagEsReclamoProblema +" and "+ idTipoReclamoProblemaT+" in (?, ?) order by tpr.idCorrTipoReclamoProblema").setParameter(0, idTipoReclamoProblema).setParameter(1, idTipoReclamoProblemaAdicional);
             }
             
             if (consulta.list() != null) {
@@ -226,7 +226,7 @@ public class TbTipoReclamoProblemaFacade extends AbstractFacade<TbTipoReclamoPro
             flagEsReclamoProblema = (reclamoProblema==Parametro.ReclamoProblema_RECLAMO.getInt())? "flagEsReclamo": ((reclamoProblema==Parametro.ReclamoProblema_PROBLEMA.getInt())?"flagEsProblema":"");
             idTipoReclamoProblemaT = (reclamoProblema==Parametro.ReclamoProblema_RECLAMO.getInt())? "idClaseReclamoT": ((reclamoProblema==Parametro.ReclamoProblema_PROBLEMA.getInt())?"idClaseProblemaT":"");
             //if(idTipoReclamoProblemaT.isEmpty() || idTipoReclamoProblemaT.isEmpty()) throw new ExceptionComercial("PARAMETRO");
-            Query consulta = s.createQuery("FROM TbTipoReclamoProblema as tpr where tpr." + flagEsReclamoProblema +" =? and  tpr."+ idTipoReclamoProblemaT+" =? order by tpr.idCorrTipoReclamoProblema").setBoolean(0, true).setString(1, idClaseReclamoProblema);
+            Query consulta = s.createQuery("FROM TbTipoReclamoProblema as tpr where tpr." + flagEsReclamoProblema +" =? and  tpr."+ idTipoReclamoProblemaT+" =? order by tpr.idCorrTipoReclamoProblema").setParameter(0, true).setParameter(1, idClaseReclamoProblema);
             if (consulta.list() != null) {
                 lista = consulta.list();    
             }

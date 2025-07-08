@@ -12,18 +12,30 @@ import comercial.entity.TbMedidor;
 import comercial.entity.TbPlanMantenimiento;
 import comercial.helper.Parametro;
 import helper.Fecha;
+import net.sf.jasperreports.engine.JRException;
+import net.sf.jasperreports.engine.JRParameter;
+import net.sf.jasperreports.engine.JasperFillManager;
+import net.sf.jasperreports.engine.JasperPrint;
+import net.sf.jasperreports.engine.JasperReport;
+import net.sf.jasperreports.engine.util.JRLoader;
+
+import java.io.IOException;
+import java.io.InputStream;
 import java.sql.CallableStatement;
 import java.sql.Connection;
 import java.sql.SQLException;
 import java.util.Calendar;
 import java.util.Date;
 import java.util.List;
+import java.util.Locale;
+
 import javax.sql.DataSource;
-import org.hibernate.Query;
+import org.hibernate.query.Query;
 import org.hibernate.Session;
 import org.hibernate.Transaction;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.core.io.Resource;
 import org.springframework.jdbc.datasource.DataSourceTransactionManager;
 import pojo.TableBeanBinding_Detalle_PlanMantenimientoPreventivo;
 
@@ -47,7 +59,22 @@ public class PlanMantenimientoDAO implements PlanMantenimientoDAOLocal {
             TbPlanMantenimiento plan = new TbPlanMantenimiento();
             for(int i=0;i<listProvincias.length;i++){
                 if(cantidad>cantSuma){
-                    Query q = session.getNamedQuery("TableBeanBinding_Detalle_PlanMantenimientoPreventivo.getDetalle").setInteger(0, 1).setInteger(1, listProvincias[i]).setInteger(2, listDistritos[i]).setInteger(3, cod_sector).setInteger(4, cod_cate).setInteger(5, cod_urba).setInteger(6, cod_calle).setInteger(7, meses).setInteger(8, anio).setString(9, id_marca).setInteger(10, id_diametro).setInteger(11, volumen).setInteger(12, id_grupo).setInteger(13, cantTemp);
+                    Query q = session.getNamedQuery("TableBeanBinding_Detalle_PlanMantenimientoPreventivo.getDetalle")
+                		.setParameter(0, 1)
+                		.setParameter(1, listProvincias[i])
+                		.setParameter(2, listDistritos[i])
+                		.setParameter(3, cod_sector)
+                		.setParameter(4, cod_cate)
+                		.setParameter(5, cod_urba)
+                		.setParameter(6, cod_calle)
+                		.setParameter(7, meses)
+                		.setParameter(8, anio)
+                		.setParameter(9, id_marca)
+                		.setParameter(10, id_diametro)
+                		.setParameter(11, volumen)
+                		.setParameter(12, id_grupo)
+                		.setParameter(13, cantTemp);
+                    
                     if (q.list() != null) {
                         lista = q.list();
                         if(cantSuma==0){                            
@@ -90,7 +117,7 @@ public class PlanMantenimientoDAO implements PlanMantenimientoDAOLocal {
     @Override
     public int obtenerNumMedidorPlanMantenimientoActual(Session session, Integer idProvincia, Integer idDistrito, Integer cod_sector, Integer cod_cate, Integer cod_urba, Integer cod_calle, Integer meses, Integer anio, String id_marca, Integer id_diametro, Integer volumen, Integer id_grupo, Integer cantidad) throws RuntimeException {
         int ban = 0;
-        Query q = session.createSQLQuery("select count(*) from sp_cmed_previo_plan_mantenimiento(?,?,?,?,?,?,?,?,?,?,?,?,?,?)").setInteger(0, 1).setInteger(1, idProvincia).setInteger(2, idDistrito).setInteger(3, cod_sector).setInteger(4, cod_cate).setInteger(5, cod_urba).setInteger(6, cod_calle).setInteger(7, meses).setInteger(8, anio).setString(9, id_marca).setInteger(10, id_diametro).setInteger(11, volumen).setInteger(12, id_grupo).setInteger(13, cantidad);
+        Query q = session.createNamedQuery("select count(*) from sp_cmed_previo_plan_mantenimiento(?,?,?,?,?,?,?,?,?,?,?,?,?,?)").setParameter(0, 1).setParameter(1, idProvincia).setParameter(2, idDistrito).setParameter(3, cod_sector).setParameter(4, cod_cate).setParameter(5, cod_urba).setParameter(6, cod_calle).setParameter(7, meses).setParameter(8, anio).setParameter(9, id_marca).setParameter(10, id_diametro).setParameter(11, volumen).setParameter(12, id_grupo).setParameter(13, cantidad);
         if (q.uniqueResult() != null) {
             ban = Integer.parseInt(q.uniqueResult().toString());
         }
@@ -101,7 +128,13 @@ public class PlanMantenimientoDAO implements PlanMantenimientoDAOLocal {
     public int obtenerNumMedidorPlanMantenimientoCorrectivoActual(Session session, Integer idProvincia, Integer idDistrito,
             Integer cod_cate,Integer num_anios, Boolean reclamo) throws Exception {
         int ban = 0;
-        Query q = session.createSQLQuery("select count(*) from sp_cmed_previo_plan_mantenimiento_correctivo(?,?,?,?,?)").setInteger(0, idProvincia).setInteger(1, idDistrito).setInteger(2, cod_cate).setInteger(3, num_anios).setBoolean(4, reclamo);
+        Query q = session.createNamedQuery("select count(*) from sp_cmed_previo_plan_mantenimiento_correctivo(?,?,?,?,?)")
+    		.setParameter(0, idProvincia)
+    		.setParameter(1, idDistrito)
+    		.setParameter(2, cod_cate)
+    		.setParameter(3, num_anios)
+    		.setParameter(4, reclamo);
+        
         if (q.uniqueResult() != null) {
             ban = Integer.parseInt(q.uniqueResult().toString());
         }
@@ -120,7 +153,14 @@ public class PlanMantenimientoDAO implements PlanMantenimientoDAOLocal {
             TbPlanMantenimiento plan = new TbPlanMantenimiento();
             if(cantidad>0){
                 for(int i=0;i<listProvincias.length;i++){
-                    Query q = session.getNamedQuery("TableBeanBinding_Detalle_PlanMantenimientoCorrectivo.getDetalle").setInteger(0, listProvincias[i]).setInteger(1, listDistritos[i]).setInteger(2, cod_cate).setInteger(3, num_anios).setBoolean(4, reclamo);
+                	
+                    Query q = session.getNamedQuery("TableBeanBinding_Detalle_PlanMantenimientoCorrectivo.getDetalle")
+                		.setParameter(0, listProvincias[i])
+                		.setParameter(1, listDistritos[i])
+                		.setParameter(2, cod_cate)
+                		.setParameter(3, num_anios)
+                		.setParameter(4, reclamo);
+                    
                     if (q.list() != null) {
                         lista = q.list();
                         if(cantSuma==0){                            
@@ -156,63 +196,39 @@ public class PlanMantenimientoDAO implements PlanMantenimientoDAOLocal {
             throw e;
         }
         return ""+cantSuma;
-        /*try {
-            cn = session.connection();
-            cs = cn.prepareCall("{ call sp_cmed_generarplanmantenimientocorrectivo( ?,?,?,?,?,?,?,?,?,?,?,?,?,?) }");
-            cs.setBoolean(1, reclamo);
-            cs.setString(2, id_prob);
-            cs.setInt(3, idProvincia);
-            cs.setInt(4, idDistrito);
-            cs.setString(5, obser);
-            cs.setInt(6, cod_sector);
-            cs.setInt(7, cod_urba);
-            cs.setInt(8, cod_calle);
-            cs.setInt(9, cod_subgrupo);
-            cs.setInt(10, cod_cate);
-            cs.setString(11, SecurityContextHolder.getContext().getAuthentication() != null ? ((UserDetails) SecurityContextHolder.getContext().getAuthentication().getPrincipal()).getUsername() : "TestPrueba");
-            cs.setString(12, PropiedadesSistema.getIp());
-            cs.setString(13, PropiedadesSistema.getHost());
-            cs.registerOutParameter(14, java.sql.Types.VARCHAR);
-            cs.execute();
-            ban = cs.getString(14);
-            cs.close();
-        } catch (SQLException ex) {
-            throw new SQLException(ex);
-        } finally {
-            if (cn != null && !cn.isClosed()) {
-                cn.close();
-            }
-        }*/
     }
 
     @Override
     public String eliminarPlanMantenimiento(Session session, TbPlanMantenimiento tbPlanMantenimiento) throws Exception {
-        String ban = "";
-        Connection cn = null;
-        CallableStatement cs = null;
-        try {
-            cn = session.connection();
-            cs = cn.prepareCall("{ call sp_cmed_eliminarplanmantenimiento( ?, ?) }");
-            cs.setInt(1, tbPlanMantenimiento.getNumPlanMantenimiento());
-            cs.registerOutParameter(2, java.sql.Types.CHAR);
-            cs.execute();
-            ban = cs.getString(2);
-            cs.close();
-        } catch (SQLException ex) {
-            throw new SQLException(ex);
-        } finally {
-            if (cn != null && !cn.isClosed()) {
-                cn.close();
-            }
-        }
-        return ban;
+    	
+        session.doReturningWork(connection -> {
+	        try {
+	        	
+	            Connection cn = null;
+	            CallableStatement cs = null;
+	        	
+	            cs = cn.prepareCall("{ call sp_cmed_eliminarplanmantenimiento( ?, ?) }");
+	            cs.setInt(1, tbPlanMantenimiento.getNumPlanMantenimiento());
+	            cs.registerOutParameter(2, java.sql.Types.CHAR);
+	            cs.execute();
+	            return cs.getString(2);
+	            //cs.close(); // TODO JAFETH
+	        } catch (SQLException e) {
+	            verlog.warn("EXCEPTION", e);
+	            throw new RuntimeException(e);
+	        }
+        });
+        
+        return null;
     }
 
     @Override
     public List<TbDetallePlanMantenimiento> buscarDetallePlanMantenimiento(Session session, TbPlanMantenimiento tbPlanMantenimiento) throws RuntimeException {
         List<TbDetallePlanMantenimiento> lista = null;
         String sql = "select * from tb_detalle_plan_mantenimiento where tb_detalle_plan_mantenimiento.num_plan_mantenimiento=? ";
-        Query consulta = session.createSQLQuery(sql).setInteger(0, tbPlanMantenimiento.getNumPlanMantenimiento());
+        Query consulta = session.createNamedQuery(sql)
+    		.setParameter(0, tbPlanMantenimiento.getNumPlanMantenimiento());
+        
         lista = consulta.list();
         return lista;
     }

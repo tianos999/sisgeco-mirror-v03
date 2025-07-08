@@ -21,7 +21,7 @@ public class TbLiquidacionDiariaFacade extends AbstractFacade<TbLiquidacionDiari
         TbLiquidacionDiaria tbLiquidacionDiaria = null;
         try {
             tbLiquidacionDiaria=(TbLiquidacionDiaria) s.createQuery("FROM TbLiquidacionDiaria as o where o.fechaLiquidacion=? and o.idProvincia=? and o.idDistrito=?")
-                    .setDate(0, new Fecha(fecha).getDate()).setInteger(1, idProvincia).setInteger(2, idDistrito).uniqueResult();
+                    .setParameter(0, new Fecha(fecha).getDate()).setParameter(1, idProvincia).setParameter(2, idDistrito).uniqueResult();
         } catch (Exception e) {
             throw e;
         }         

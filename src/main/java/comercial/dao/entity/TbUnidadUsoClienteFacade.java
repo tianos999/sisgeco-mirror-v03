@@ -24,7 +24,7 @@ public class TbUnidadUsoClienteFacade extends AbstractFacade<TbUnidadUsoCliente>
         try {
             
             String sql = "from TbUnidadUsoCliente as o where o.tbUnidadUso.numUnidadUso=? and o.tbUnidadUso.tbSuministro.numInscripcion=?";
-            lista = s.createQuery(sql).setLong(0, numUnidadUso).setLong(1, numInscripcion).list();
+            lista = s.createQuery(sql).setParameter(0, numUnidadUso).setParameter(1, numInscripcion).list();
                         
         } catch (Exception e) {
             throw e;

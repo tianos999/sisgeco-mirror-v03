@@ -1,15 +1,8 @@
-/*
- * To change this license header, choose License Headers in Project Properties.
- * To change this template file, choose Tools | Templates
- * and open the template in the editor.
- */
-
 package comercial.dao.entity;
 
 import comercial.entity.TbPlanillaBancos;
 import comercial.entity.TbPlanillaBancosDetalle;
 import org.hibernate.Session;
-import org.hibernate.criterion.Restrictions;
 
 /**
  *
@@ -23,13 +16,30 @@ public class TbPlanillaBancosFacade extends AbstractFacade<TbPlanillaBancos> imp
     
     @Override
     public TbPlanillaBancos buscarXIdEntFinAndNombre(Session s, String idEntFin, String nombre) throws Exception{
-        return (TbPlanillaBancos)s.createCriteria(TbPlanillaBancos.class).add(Restrictions.eq("idEntidadFinancieraT",idEntFin))
-                .add(Restrictions.eq("nombrePlanilla", nombre)).uniqueResult();
+        
+    	String hql = """
+			FROM TbPlanillaBancos p 
+			WHERE p.idEntidadFinancieraT = :idEntidadFinancieraT 
+			AND p.nombrePlanilla = :nombrePlanilla""";
+    	
+    	return (TbPlanillaBancos) s.createQuery(hql, TbPlanillaBancos.class)
+    		.setParameter("idEntidadFinancieraT",idEntFin)
+            .setParameter("nombrePlanilla", nombre)
+			.uniqueResult();
     }    
     
     @Override
-    public TbPlanillaBancosDetalle buscarDetallePlanilla(Session s, TbPlanillaBancos planillaBco, Long numInscripcion) throws Exception{    
-        return (TbPlanillaBancosDetalle)s.createCriteria(TbPlanillaBancosDetalle.class).add(Restrictions.eq("tbPlanillaBancos",planillaBco))
-                .add(Restrictions.eq("numInscripcion", numInscripcion)).uniqueResult();
+    public TbPlanillaBancosDetalle buscarDetallePlanilla(Session s, TbPlanillaBancos planillaBco, Long numInscripcion) throws Exception {
+    	
+    	String hql = """
+			FROM TbPlanillaBancosDetalle d 
+			WHERE d.tbPlanillaBancos = :tbPlanillaBancos
+			AND d.numInscripcion = :numInscripcion
+			""";
+    	
+        return (TbPlanillaBancosDetalle) s.createQuery(hql, TbPlanillaBancosDetalle.class)
+    		.setParameter("tbPlanillaBancos",planillaBco)
+    		.setParameter("numInscripcion", numInscripcion)
+    		.uniqueResult();
     }    
 }

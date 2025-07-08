@@ -1,7 +1,3 @@
-/*
- * To change this template, choose Tools | Templates
- * and open the template in the editor.
- */
 package comercial.dao.entity;
 
 import comercial.entity.TbUnidadUso;
@@ -9,7 +5,6 @@ import java.util.List;
 import org.hibernate.FetchMode;
 import org.hibernate.Session;
 import org.hibernate.Transaction;
-import org.hibernate.criterion.Expression;
 
 public class TbUnidusoFacade extends AbstractFacade<TbUnidadUso> implements TbUnidusoFacadeLocal {
 
@@ -21,44 +16,70 @@ public class TbUnidusoFacade extends AbstractFacade<TbUnidadUso> implements TbUn
     public List<TbUnidadUso> findUnidUsobyNumInscri(Session s, Long numInscrip )throws Exception {
          List<TbUnidadUso> lista = null;
         try {
-            lista=s.createQuery("from TbUnidadUso as o where o.tbSuministro.numInscripcion=?").setLong(0, numInscrip).list();
+            lista=s.createQuery("from TbUnidadUso as o where o.tbSuministro.numInscripcion=?")
+        		.setParameter(0, numInscrip)
+        		.list();
         } catch (Exception e) {
             throw e;
         }
         return lista;
-
     }
+    
     @Override
     public TbUnidadUso findUnidUsobyNumInscriAndNumUnidad(Session s, Long numInscrip,Long numUnidad )throws Exception {
          TbUnidadUso tbUnidadUso = null;
         try {
-            tbUnidadUso=(TbUnidadUso)s.createQuery("from TbUnidadUso as o where o.tbUnidadUsoPK.numInscripcion=? and o.tbUnidadUsoPK.numUnidadUso=?").setLong(0, numInscrip).setLong(1, numUnidad).uniqueResult();
+        	
+        	String hql = """
+    			from TbUnidadUso as o 
+    			where o.tbUnidadUsoPK.numInscripcion=? 
+    			and o.tbUnidadUsoPK.numUnidadUso=?
+    			""";
+        	
+            tbUnidadUso=(TbUnidadUso)s.createQuery(hql)
+        		.setParameter(0, numInscrip)
+        		.setParameter(1, numUnidad)
+        		.uniqueResult();
+            
         } catch (Exception e) {
             throw e;
         }
         return tbUnidadUso;
-
     }
+    
     @Override
     public void guardarOrUpdate(Session s,TbUnidadUso tbUniduso)throws Exception {
         Transaction tx = null;
-        try {            
+        try {
             tx = s.beginTransaction();
             s.saveOrUpdate(tbUniduso);
             tx.commit();
         } catch (Exception e) {
             if (tx != null) {
                 tx.rollback();
-            }                        
+            }
             throw e;
         }
     }
+    
     @Override
     public List<TbUnidadUso> buscarUnidadUsoPorNumInscripcion_DC(Session s, long num_inscripcion) throws RuntimeException{
         List<TbUnidadUso> listaUnidadUso = null;
         try {
-            listaUnidadUso = s.createCriteria(TbUnidadUso.class).setFetchMode("tbSuministro", FetchMode.JOIN).setFetchMode("tbCategoria", FetchMode.JOIN).add(Expression.eq("tbSuministro.numInscripcion", num_inscripcion)).list();
-        } catch (RuntimeException e) {            
+        	
+        	String hql = """
+				from TbUnidadUso t
+				inner join t.tbSuministro tbSuministro
+				where tbSuministro.numInscripcion = :tbSuministro.numInscripcion
+    			""";
+        	
+            listaUnidadUso = s.createNamedQuery(hql, TbUnidadUso.class)
+        		//.setFetchMode("tbSuministro", FetchMode.JOIN) // TODO JAFETH
+        		//.setFetchMode("tbCategoria", FetchMode.JOIN)
+        		.setParameter("tbSuministro.numInscripcion", num_inscripcion)
+        		.list();
+            
+        } catch (RuntimeException e) {
             throw e;
         }
         return listaUnidadUso;

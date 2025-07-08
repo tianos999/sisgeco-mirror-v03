@@ -22,7 +22,7 @@ public class TbModeloMarcaFacade extends AbstractFacade<TbModeloMarca> implement
             
             List l= s.createQuery("from TbModeloMarca as o"
                     + " where o.tbModeloMarcaPK.idMarca =? "
-                    + " and   o.tbModeloMarcaPK.idModelo=?").setString(0, idMarca).setString(1, idModelo).list();
+                    + " and   o.tbModeloMarcaPK.idModelo=?").setParameter(0, idMarca).setParameter(1, idModelo).list();
             if(l.size()>0)
             obj = (TbModeloMarca)l.get(0);
         } catch (Exception e) {            

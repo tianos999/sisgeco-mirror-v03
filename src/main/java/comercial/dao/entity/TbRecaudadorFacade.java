@@ -1,12 +1,7 @@
-/*
- * To change this template, choose Tools | Templates
- * and open the template in the editor.
- */
 package comercial.dao.entity;
 
 import comercial.entity.TbRecaudador;
 import org.hibernate.Session;
-import org.hibernate.criterion.Restrictions;
 
 /**
  *
@@ -21,10 +16,20 @@ public class TbRecaudadorFacade extends AbstractFacade<TbRecaudador> implements 
     @Override
     public TbRecaudador buscar(Session s, String dniRecaudador) throws RuntimeException {
         TbRecaudador tbRecaudador = null;
-        Object uniqueResult = s.createCriteria(TbRecaudador.class).add(Restrictions.eq("tbRecaudadorPK.dniRecaudador", dniRecaudador)).uniqueResult();
+        
+        String hql = """
+			FROM TbRecaudador tbRecaudador 
+			WHERE tbRecaudador.tbRecaudadorPK.dniRecaudador = :tbRecaudadorPK.dniRecaudador
+    		""";
+        
+        Object uniqueResult = s.createQuery(hql, TbRecaudador.class)
+    		.setParameter("tbRecaudadorPK.dniRecaudador", dniRecaudador)
+    		.uniqueResult();
+        
         if (uniqueResult != null) {
             tbRecaudador = (TbRecaudador) uniqueResult;
         }
+        
         return tbRecaudador;
     }
 }

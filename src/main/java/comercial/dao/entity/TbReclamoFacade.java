@@ -1,7 +1,3 @@
-/*
- * To change this template, choose Tools | Templates
- * and open the template in the editor.
- */
 package comercial.dao.entity;
 
 import comercial.entity.TbComportamientoComercial;
@@ -35,10 +31,8 @@ import java.util.Date;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-import org.hibernate.Criteria;
 import org.hibernate.Session;
-import org.hibernate.criterion.Order;
-import org.hibernate.criterion.Restrictions;
+import org.hibernate.query.Query;
 import org.springframework.beans.factory.annotation.Autowired;
 import pojo.TableBeanBinding_Reclamo;
 import pojo.TableBeanBinding_Reclamos_Para_Finalizar;
@@ -75,7 +69,14 @@ public class TbReclamoFacade extends AbstractFacade<TbReclamo> implements TbRecl
         TableBeanBinding_Reclamo tableBeanBinding_Reclamo = null;
         try {
             // parametrizado para luego poder traer listas
-            tableBeanBinding_Reclamo = (TableBeanBinding_Reclamo) s.getNamedQuery("TableBeanBinding_Reclamo.buscar_reclamo").setLong(0, numReclamo).setInteger(1, 0).setInteger(2, 0).setDate(3, null).setDate(4, null).uniqueResult();                        
+            tableBeanBinding_Reclamo = (TableBeanBinding_Reclamo) s.getNamedQuery("TableBeanBinding_Reclamo.buscar_reclamo")
+        		.setParameter(0, numReclamo)
+        		.setParameter(1, 0)
+        		.setParameter(2, 0)
+        		.setParameter(3, null)
+        		.setParameter(4, null)
+        		.uniqueResult();
+            
         } catch (Exception ex) {
             verlog.error("Error buscarReclamo: " + ex.getMessage(), ex);
             throw ex;
@@ -87,7 +88,18 @@ public class TbReclamoFacade extends AbstractFacade<TbReclamo> implements TbRecl
     public ca_TableBeanBinding_BuscarInformeTecnicoOperacional_ope buscarReclamoIO(Session s, Long numReclamo)throws Exception{
         ca_TableBeanBinding_BuscarInformeTecnicoOperacional_ope informacionReclamo = null;
         try {
-            TbReclamoOperaciones tbReclamoOperaciones=(TbReclamoOperaciones)s.createCriteria(TbReclamoOperaciones.class).add(Restrictions.eq("idCorrReclamo", numReclamo)).addOrder(Order.desc("idCorrReclamoOperaciones")).setMaxResults(1).uniqueResult();
+        	
+        	String hql = """
+    			SELECT t FROM TbReclamoOperaciones t
+    			WHERE t.idCorrReclamo = :idCorrReclamo
+    			Order By t.idCorrReclamoOperaciones DESC
+			""";
+        	
+            TbReclamoOperaciones tbReclamoOperaciones=(TbReclamoOperaciones) s.createQuery(hql, TbReclamoOperaciones.class)
+        		.setParameter("idCorrReclamo", numReclamo)
+				.setMaxResults(1)
+				.uniqueResult();
+        		
             if(tbReclamoOperaciones != null){
                 Parametro param = Parametro.getTipoOperacionProcesoReclamo(String.valueOf(tbReclamoOperaciones.getIdTipoOperacionProcesoReclamoT()));
                 Fecha fechaOperacionReclamo = new Fecha(tbReclamoOperaciones.getFechaOperacion());
@@ -97,15 +109,15 @@ public class TbReclamoFacade extends AbstractFacade<TbReclamo> implements TbRecl
                     }
                 }
             }
-            TbReclamo tbReclamo=(TbReclamo)s.getNamedQuery("TbReclamo.findByIdCorrReclamo").setLong("idCorrReclamo", numReclamo).uniqueResult();
+            TbReclamo tbReclamo=(TbReclamo)s.getNamedQuery("TbReclamo.findByIdCorrReclamo").setParameter("idCorrReclamo", numReclamo).uniqueResult();
             if(tbReclamo == null) throw new ExceptionReclamos("RECLAMO Nro "+numReclamo+" NO ENCONTRADO");
             //comprobando que no haya audiencia
-            TbNegociacion tbNegociacion=(TbNegociacion)s.createQuery("FROM TbNegociacion t WHERE t.tbReclamo.idCorrReclamo=? order by t.idCorrNegociacion desc").setLong(0, numReclamo).setMaxResults(1).uniqueResult();
+            TbNegociacion tbNegociacion=(TbNegociacion)s.createQuery("FROM TbNegociacion t WHERE t.tbReclamo.idCorrReclamo=? order by t.idCorrNegociacion desc").setParameter(0, numReclamo).setMaxResults(1).uniqueResult();
             if(tbNegociacion!= null) throw new ExceptionReclamos("RECLAMO Nro "+numReclamo+" YA CUENTA CON AUDIENCIA");
-            informacionReclamo = (ca_TableBeanBinding_BuscarInformeTecnicoOperacional_ope) s.getNamedQuery("ca_TableBeanBinding_BuscarInformeTecnicoOperacional_ope.getdatosInforme_Tecnico").setLong(0, numReclamo).uniqueResult();                        
+            informacionReclamo = (ca_TableBeanBinding_BuscarInformeTecnicoOperacional_ope) s.getNamedQuery("ca_TableBeanBinding_BuscarInformeTecnicoOperacional_ope.getdatosInforme_Tecnico").setParameter(0, numReclamo).uniqueResult();                        
             //comprobando que ya exista el informe operacional en 
             TbInformeTecnicoOperacional tbInformeTecnicoOperacional = (TbInformeTecnicoOperacional)s.createQuery("FROM TbInformeTecnicoOperacional t WHERE t.numReclamo=? order by t.idCorrInformeTec desc")
-                                .setLong(0, numReclamo)
+                                .setParameter(0, numReclamo)
                                 .setMaxResults(1)
                                 .uniqueResult();
             if(tbInformeTecnicoOperacional != null && informacionReclamo.getFechaAutorizacion()==null){
@@ -132,7 +144,7 @@ public class TbReclamoFacade extends AbstractFacade<TbReclamo> implements TbRecl
         List<TableBeanBinding_Reclamos_Para_Finalizar> listaReclamosParaFinalizar = null;
         try {
             // parametrizado para luego poder traer listas
-            listaReclamosParaFinalizar = s.getNamedQuery("TableBeanBinding_Reclamos_Para_Finalizar.buscar_reclamos_para_finalizar").setLong(0, 0).setInteger(1, 0).setInteger(2, 0).setDate(3, null).setDate(4, null).list();            
+            listaReclamosParaFinalizar = s.getNamedQuery("TableBeanBinding_Reclamos_Para_Finalizar.buscar_reclamos_para_finalizar").setParameter(0, 0).setParameter(1, 0).setParameter(2, 0).setParameter(3, null).setParameter(4, null).list();            
             System.out.println("tableBeanBinding_Reclamos_Para_Finalizar: " + listaReclamosParaFinalizar.size());
         } catch (Exception ex) {
             verlog.error("Error buscarReclamosParaFinalizar: " + ex.getMessage(), ex);
@@ -159,14 +171,14 @@ public class TbReclamoFacade extends AbstractFacade<TbReclamo> implements TbRecl
                     //}
                     tbReciboFacturacion.setIdEstadoReciboT(idEstadoDocumentoPagoT.shortValue());
                     tbReciboFacturacion.setIdEstadoReciboReclamoT(reingresoReclamo ? Parametro.IdEstadoReciboReclamoT_REINGRESO_RECLAMO.getInt() : Parametro.IdEstadoReciboReclamoT_EN_RECLAMO_SIN_REFACTURAR.getInt());
-                    s.update(tbReciboFacturacion);
+                    s.merge(tbReciboFacturacion);
                 } else {//Por si se liberan recibos en negociacion                    
                     if (tbReciboFacturacion.getIdEstadoReciboT() == Parametro.IdEstadoPagoRF_EN_NOTA_CREDITO.getInt() || tbReciboFacturacion.getIdEstadoReciboT() == Parametro.IdEstadoPagoRF_EN_NOTA_DEBITO.getInt()) {
                         tbReciboFacturacion.setIdEstadoReciboReclamoT(Parametro.IdEstadoReciboReclamoT_EN_RECLAMO_REFACTURADO.getInt());
-                        s.update(tbReciboFacturacion);
+                        s.merge(tbReciboFacturacion);
                     } else {
                         tbReciboFacturacion.setIdEstadoReciboReclamoT(Parametro.IdEstadoReciboReclamoT_EN_RECLAMO_SIN_REFACTURAR.getInt());
-                        s.update(tbReciboFacturacion);
+                        s.merge(tbReciboFacturacion);
                     }
                 }
                 liberarConsumosSuministroPorReclamo(s, tbReciboFacturacion);
@@ -226,7 +238,7 @@ public class TbReclamoFacade extends AbstractFacade<TbReclamo> implements TbRecl
         tbReclamo.setFlagReclamoFinalizado(Boolean.TRUE);
         tbReclamo.setFlagFinalizadoAutomatico(finalizacionAutomatica);
         tbReclamo.setIdTipoFinalizacionReclamoT(tipoFinalizacionReclamo.getInt());
-        s.update(tbReclamo);
+        s.merge(tbReclamo);
         s.flush();
     }
 
@@ -274,7 +286,7 @@ public class TbReclamoFacade extends AbstractFacade<TbReclamo> implements TbRecl
             //tbRecursoReconsideracion.setIdEstadoReconsideracionT(Parametro.IdEstadoReconsideracion_ATENDIDO.getVal());        
         //}
         tbRecursoReconsideracion.setIdEstadoReconsideracionT(Parametro.IdEstadoReconsideracion_ATENDIDO.getVal());
-        s.update(tbRecursoReconsideracion);
+        s.merge(tbRecursoReconsideracion);
         s.flush();
     }
 
@@ -322,14 +334,24 @@ public class TbReclamoFacade extends AbstractFacade<TbReclamo> implements TbRecl
             //tbRecursoApelacion.setIdEstadoApelacionT(Parametro.IdEstadoApelacion_ATENDIDO.getVal());
         //}
         tbRecursoApelacion.setIdEstadoApelacionT(Parametro.IdEstadoApelacion_ATENDIDO.getVal());
-        s.update(tbRecursoApelacion);
+        s.merge(tbRecursoApelacion);
         s.flush();
     }
 
     @Override
     public TbSeguimientoReclamos buscarUltimoSeguimientoReclamo(Session s, long numReclamo) {
         TbSeguimientoReclamos tbSeguimientoReclamos = null;
-        Criteria criteria = s.createCriteria(TbSeguimientoReclamos.class).add(Restrictions.eq("tbReclamo.idCorrReclamo", numReclamo)).addOrder(Order.desc("idCorrSeguimientoReclamos")).setMaxResults(1);
+        
+        String hql = """
+			FROM TbSeguimientoReclamos t
+			WHERE t.tbReclamo.idCorrReclamo = :tbReclamo.idCorrReclamo
+			ORDER BY t.idCorrSeguimientoReclamos DESC
+		""";
+        
+        Query criteria = s.createQuery(hql, TbSeguimientoReclamos.class)
+    		.setParameter("tbReclamo.idCorrReclamo", numReclamo)
+			.setMaxResults(1);
+    		
         tbSeguimientoReclamos = (TbSeguimientoReclamos) criteria.uniqueResult();
         return tbSeguimientoReclamos;
     }
@@ -338,7 +360,17 @@ public class TbReclamoFacade extends AbstractFacade<TbReclamo> implements TbRecl
     public TbSeguimientoRecursoReconsideracion buscarUltimoSeguimientoRecursoReconsideracion(Session s, long numRecursoReconsideracion) {
 
         TbSeguimientoRecursoReconsideracion tbSeguimientoRecursoReconsideracion = null;
-        Criteria criteria = s.createCriteria(TbSeguimientoRecursoReconsideracion.class).add(Restrictions.eq("tbRecursoReconsideracion.idCorrRecursoReconsideracion", numRecursoReconsideracion)).addOrder(Order.desc("idCorrSeguimientoRecursoReconsideracion")).setMaxResults(1);
+        
+        String hql = """
+        	FROM TbSeguimientoRecursoReconsideracion t
+			WHERE t.tbRecursoReconsideracion.idCorrRecursoReconsideracion = :tbRecursoReconsideracion.idCorrRecursoReconsideracion
+			ORDER BY t.idCorrSeguimientoRecursoReconsideracion DESC
+			""";
+        
+        Query criteria = s.createQuery(hql, TbSeguimientoRecursoReconsideracion.class)
+    		.setParameter("tbRecursoReconsideracion.idCorrRecursoReconsideracion", numRecursoReconsideracion)
+			.setMaxResults(1);
+    		
         tbSeguimientoRecursoReconsideracion = (TbSeguimientoRecursoReconsideracion) criteria.uniqueResult();
         return tbSeguimientoRecursoReconsideracion;
     }
@@ -347,7 +379,17 @@ public class TbReclamoFacade extends AbstractFacade<TbReclamo> implements TbRecl
     public TbSeguimientoRecursoApelacion buscarUltimoSeguimientoRecursoApelacion(Session s, long numRecursoApelacion) {
 
         TbSeguimientoRecursoApelacion tbSeguimientoRecursoApelacion = null;
-        Criteria criteria = s.createCriteria(TbSeguimientoRecursoApelacion.class).add(Restrictions.eq("tbRecursoApelacion.idCorrRecursoApelacion", numRecursoApelacion)).addOrder(Order.desc("idCorrSeguimientoRecursoApelacion")).setMaxResults(1);
+        
+        String hql = """
+        	FROM TbSeguimientoRecursoApelacion t
+			WHERE t.tbRecursoApelacion.idCorrRecursoApelacion = :tbRecursoApelacion.idCorrRecursoApelacion
+			ORDER BY t.idCorrSeguimientoRecursoApelacion DESC
+			""";
+        
+        Query criteria = s.createQuery(hql, TbSeguimientoRecursoApelacion.class)
+    		.setParameter("tbRecursoApelacion.idCorrRecursoApelacion", numRecursoApelacion)
+			.setMaxResults(1);
+    		
         tbSeguimientoRecursoApelacion = (TbSeguimientoRecursoApelacion) criteria.uniqueResult();
         return tbSeguimientoRecursoApelacion;
     }
@@ -356,7 +398,7 @@ public class TbReclamoFacade extends AbstractFacade<TbReclamo> implements TbRecl
 //    public TbSeguimientoQuejas buscarUltimoSeguimientoQueja(Session s, long numQueja) {
 //
 //        TbSeguimientoQuejas tbSeguimientoQuejas = null;
-//        Criteria criteria = s.createCriteria(TbSeguimientoQuejas.class).add(Restrictions.eq("tbQueja.idCorrQueja", numQueja)).addOrder(Order.desc("idCorrSeguimientoQuejas")).setMaxResults(1);
+//        Criteria criteria = s.createCriteria(TbSeguimientoQuejas.class).setParameter("tbQueja.idCorrQueja", numQueja)).addOrder(Order.desc("idCorrSeguimientoQuejas")).setMaxResults(1);
 //        tbSeguimientoQuejas = (TbSeguimientoQuejas) criteria.uniqueResult();
 //        return tbSeguimientoQuejas;
 //    }
@@ -534,7 +576,7 @@ public class TbReclamoFacade extends AbstractFacade<TbReclamo> implements TbRecl
                         
             tbReclamo.setNumSeguimientoUlt(tbSeguimientoReclamos.getIdCorrSeguimientoReclamos().intValue());
             tbReclamo.setFechaSeguimientoUlt(fecha);
-            s.update(tbReclamo);            
+            s.merge(tbReclamo);            
             s.flush();            
 
         } else {
@@ -560,7 +602,7 @@ public class TbReclamoFacade extends AbstractFacade<TbReclamo> implements TbRecl
                 //TbRecursoReconsideracion tbRecursoReconsideracion = tbRecursoReconsideracionFacadeLocal.find(s, tbRecursoReconsideracionAux.getIdCorrRecursoReconsideracion());
                 tbRecursoReconsideracion.setNumSeguimientoUlt(tbSeguimientoRecursoReconsideracion.getIdCorrSeguimientoRecursoReconsideracion().intValue());
                 tbRecursoReconsideracion.setFechaSeguimientoUlt(fecha);
-                s.update(tbRecursoReconsideracion);                
+                s.merge(tbRecursoReconsideracion);                
                 s.flush();                
             } else {
                 if (reclamoReconsideracionApelacion instanceof TbRecursoApelacion) {                
@@ -585,7 +627,7 @@ public class TbReclamoFacade extends AbstractFacade<TbReclamo> implements TbRecl
                 //TbRecursoApelacion tbRecursoApelacion = tbRecursoApelacionFacadeLocal.find(s, tbRecursoApelacion.getIdCorrRecursoApelacion());
                 tbRecursoApelacion.setNumSeguimientoUlt(tbSeguimientoRecursoApelacion.getIdCorrSeguimientoRecursoApelacion().intValue());
                 tbRecursoApelacion.setFechaSeguimientoUlt(fecha);
-                s.update(tbRecursoApelacion);                
+                s.merge(tbRecursoApelacion);                
                 s.flush();                
                 }
                 else{
@@ -597,13 +639,13 @@ public class TbReclamoFacade extends AbstractFacade<TbReclamo> implements TbRecl
     
     private void liberarConsumosSuministroPorReclamo(Session s, TbReciboFacturacion tbReciboFacturacion) {
         List<TbHistoricoConsumos> listaTbHistoricoConsumos = null;
-        listaTbHistoricoConsumos = s.getNamedQuery("TbHistoricoConsumos.findBySuministroPeriodo").setLong("numInscripcion", tbReciboFacturacion.getTbSuministro().getNumInscripcion()).setInteger("idPeriodoAnio", tbReciboFacturacion.getAnioFacturacion()).setInteger("idPeriodoMes", tbReciboFacturacion.getMesFacturacion()).list();
+        listaTbHistoricoConsumos = s.getNamedQuery("TbHistoricoConsumos.findBySuministroPeriodo").setParameter("numInscripcion", tbReciboFacturacion.getTbSuministro().getNumInscripcion()).setParameter("idPeriodoAnio", tbReciboFacturacion.getAnioFacturacion()).setParameter("idPeriodoMes", tbReciboFacturacion.getMesFacturacion()).list();
         if (listaTbHistoricoConsumos != null && !listaTbHistoricoConsumos.isEmpty()) {
             for (TbHistoricoConsumos tbHistoricoConsumos : listaTbHistoricoConsumos) {
                 Parametro param = Parametro.getTipoOrigenConsumo(tbHistoricoConsumos.getIdOrigenConsumoT());
                 if (param != null && param.equals(Parametro.IdOrigenConsumo_DifLecturas)) {
                     tbHistoricoConsumos.setFlagReclamo(Boolean.FALSE);
-                    s.update(tbHistoricoConsumos);
+                    s.merge(tbHistoricoConsumos);
                 }
             }
         }
@@ -633,7 +675,7 @@ public class TbReclamoFacade extends AbstractFacade<TbReclamo> implements TbRecl
 //        tbQueja.setFechaFinalizacionQueja(new Date());
 //        tbQueja.setTipoFinalizacionQueja(tipoFinalizacionQueja.getVal());
 //        tbQueja.setIdUsuarioFinalizacionQueja(servicioUsuario.getDniUsuario());
-//        s.update(tbQueja);
+//        s.merge(tbQueja);
 //        s.flush();
 //    }
     
@@ -659,7 +701,7 @@ public class TbReclamoFacade extends AbstractFacade<TbReclamo> implements TbRecl
                 s.save(tbSeguimientoReclamos);            
                 tbReclamo.setNumSeguimientoUlt(tbSeguimientoReclamos.getIdCorrSeguimientoReclamos().intValue());
                 tbReclamo.setFechaSeguimientoUlt(fecha);
-                s.update(tbReclamo);                
+                s.merge(tbReclamo);                
                 s.flush();
 
                 //COMPORTAMIENTO COMERCIAL

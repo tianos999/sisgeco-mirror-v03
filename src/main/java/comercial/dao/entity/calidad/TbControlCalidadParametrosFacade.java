@@ -10,7 +10,6 @@ import comercial.entity.TbControlCalidadParametros;
 import java.math.BigDecimal;
 import java.util.List;
 import org.hibernate.Session;
-import org.hibernate.criterion.Order;
 
 /**
  *
@@ -26,7 +25,15 @@ public class TbControlCalidadParametrosFacade extends AbstractFacade<TbControlCa
     public List<TbControlCalidadParametros> listarTodosTbControlCalidadParametrosFacade(Session s) {
 
         List<TbControlCalidadParametros> lista;
-        lista = s.createCriteria(TbControlCalidadParametros.class).addOrder(Order.asc("codigoParametro")).list();
+        
+        String hql = """
+    		FROM TbControlCalidadParametros
+    		ORDER BY codigoParametro
+		""";
+        
+        lista = s.createNamedQuery(hql, TbControlCalidadParametros.class)
+    		.list();
+        
         for (TbControlCalidadParametros control : lista) {
             if (control.getLmp() != null) {
                 control.setLmp(control.getLmp().setScale(3, BigDecimal.ROUND_HALF_UP));
@@ -45,15 +52,22 @@ public class TbControlCalidadParametrosFacade extends AbstractFacade<TbControlCa
     public List<TbControlCalidadParametros> listarTodosTbControlCalidadParametrosFacadeOrderDescripcion(Session s) {
 
         List<TbControlCalidadParametros> lista;
-        lista = s.createCriteria(TbControlCalidadParametros.class)
-                .addOrder(Order.asc("descripcion")).list();
+        
+        String hql = """
+    		FROM TbControlCalidadParametros 
+    		ORDER BY descripcion""";
+        
+        lista = s.createNamedQuery(hql, TbControlCalidadParametros.class)
+    		.list();
+        
+        // Ajustar la escala de los valores numéricos
         for (TbControlCalidadParametros control : lista) {
             if (control.getLmp() != null) {
                 control.setLmp(control.getLmp().setScale(3, BigDecimal.ROUND_HALF_UP));
             }
         }
+        
         return lista;
-
     }
 
 }

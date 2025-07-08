@@ -1,13 +1,8 @@
-/*
- * To change this template, choose Tools | Templates
- * and open the template in the editor.
- */
 package comercial.dao.entity;
 
 import comercial.entity.TbPozo;
 import java.util.List;
 import org.hibernate.Session;
-import org.hibernate.criterion.Expression;
 
 /**
  *
@@ -22,7 +17,19 @@ public class TbPozoFacade extends AbstractFacade<TbPozo> implements TbPozoFacade
     @Override
     public List<TbPozo> buscarPorLocalidadHabilitados(Session s, int idProvincia, int idDistrito) throws RuntimeException {
         List<TbPozo> lista = null;
-        List list = s.createCriteria(TbPozo.class).add(Expression.eq("idProvincia", idProvincia)).add(Expression.eq("idDistrito", idDistrito)).add(Expression.eq("habilitado", true)).list();
+        
+        String hql = """
+			FROM TbPozo p 
+			WHERE p.idProvincia = :idProvincia 
+			AND p.idDistrito = :idDistrito 
+			AND p.habilitado = true""";
+        
+        List list = s.createQuery(hql, TbPozo.class)
+    		.setParameter("idProvincia", idProvincia)
+    		.setParameter("idDistrito", idDistrito)
+    		.setParameter("habilitado", true)
+    		.list();
+        
         if (list != null) {
             lista = list;
         }

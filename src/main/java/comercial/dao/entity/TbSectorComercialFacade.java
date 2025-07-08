@@ -2,12 +2,8 @@ package comercial.dao.entity;
 
 import comercial.entity.TbSectorComercial;
 import java.util.List;
-import org.hibernate.Criteria;
 import org.hibernate.Session;
-import org.hibernate.criterion.Expression;
-import org.hibernate.criterion.Order;
-import org.hibernate.criterion.Projections;
-import org.hibernate.criterion.Restrictions;
+import org.hibernate.query.Query;
 
 /**
  *
@@ -23,15 +19,22 @@ public class TbSectorComercialFacade extends AbstractFacade<TbSectorComercial> i
     @Override
     public List<TbSectorComercial> buscaSectoresComerciales(Session s, int idProvincia, int idDistrito) throws Exception {
 
+        String hql = """
+			FROM TbSectorComercial t 
+			WHERE t.tbSectorComercialPK.idProvincia = :tbSectorComercialPK.idProvincia 
+			AND t.tbSectorComercialPK.idDistrito = :tbSectorComercialPK.idDistrito 
+			AND t.habilitado = :habilitado
+			ORDER BY t.tbSectorComercialPK.idProvincia, 
+					 t.tbSectorComercialPK.idDistrito, 
+					 t.tbSectorComercialPK.idSectorComercial
+		""";
+    	
         List<TbSectorComercial> lista;
-        Criteria cq = s.createCriteria(TbSectorComercial.class);
-        Order orderIdSector = Order.asc("tbSectorComercialPK.idSectorComercial");
-        Order orderIdProvincia = Order.asc("tbSectorComercialPK.idProvincia");
-        Order orderIdDistrito = Order.asc("tbSectorComercialPK.idDistrito");
-        cq = cq.add(Restrictions.eq("tbSectorComercialPK.idProvincia", idProvincia));
-        cq = cq.add(Restrictions.eq("tbSectorComercialPK.idDistrito", idDistrito));
-        cq = cq.add(Restrictions.eq("habilitado", Boolean.TRUE));
-        cq.addOrder(orderIdProvincia).addOrder(orderIdDistrito).addOrder(orderIdSector);
+        Query cq = s.createNamedQuery(hql, TbSectorComercial.class);
+        cq = cq.setParameter("tbSectorComercialPK.idProvincia", idProvincia);
+        cq = cq.setParameter("tbSectorComercialPK.idDistrito", idDistrito);
+        cq = cq.setParameter("habilitado", Boolean.TRUE);
+        
         lista = cq.list();
         return lista;
     }
@@ -39,10 +42,24 @@ public class TbSectorComercialFacade extends AbstractFacade<TbSectorComercial> i
     @Override
     public Integer getMaxSector(Session s, int idProvincia, int idDistrito) throws Exception {
         Integer maximo = null;
-        Criteria cq = s.createCriteria(TbSectorComercial.class).add(Expression.eq("tbSectorComercialPK.idProvincia", idProvincia)).add(Expression.eq("tbSectorComercialPK.idDistrito", idDistrito)).setProjection(Projections.projectionList().add(Projections.max("tbSectorComercialPK.idSectorComercial")));
+        
+        String hql = """
+			SELECT MAX(t.tbSectorComercialPK.idSectorComercial)
+			FROM TbSectorComercial t 
+			WHERE t.tbSectorComercialPK.idProvincia = :tbSectorComercialPK.idProvincia
+			AND t.tbSectorComercialPK.idDistrito = :tbSectorComercialPK.idDistrito
+		""";
+        
+        Query cq = s.createNamedQuery(hql, TbSectorComercial.class)
+    		.setParameter("tbSectorComercialPK.idProvincia", idProvincia)
+    		.setParameter("tbSectorComercialPK.idDistrito", idDistrito)
+    		//.setProjection(Projections.projectionList().add(Projections.max("tbSectorComercialPK.idSectorComercial"))) //TODO JAFETH
+    		;
+        
         if (cq.uniqueResult() != null) {
             maximo = Integer.parseInt(cq.uniqueResult().toString());
-        }        
+        }
+        
         return maximo;
     }    
 }

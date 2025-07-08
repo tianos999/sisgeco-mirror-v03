@@ -61,7 +61,7 @@ import java.util.ArrayList;
 import java.util.Calendar;
 import java.util.HashMap;
 import java.util.Set;
-import javax.annotation.PostConstruct;
+import jakarta.annotation.PostConstruct;
 import medicion.delegate.DelegateMedicion;
 import net.sf.jasperreports.engine.export.ooxml.JRDocxExporter;
 import org.springframework.web.multipart.MultipartFile;

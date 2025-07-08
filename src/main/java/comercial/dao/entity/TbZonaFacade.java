@@ -22,7 +22,7 @@ public class TbZonaFacade extends AbstractFacade<TbZona> implements TbZonaFacade
         try {
                         
             lista=s.createQuery("from TbZona as o where o.tbZonaPK.idProvincia = ?"
-                 + " and o.tbZonaPK.idDistrito=?").setInteger(0, provcod).setInteger(1,distcod).list();            
+                 + " and o.tbZonaPK.idDistrito=?").setParameter(0, provcod).setParameter(1,distcod).list();            
         } catch (Exception e) {
             throw e;
         }

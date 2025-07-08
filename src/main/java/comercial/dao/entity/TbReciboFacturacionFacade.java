@@ -1,7 +1,3 @@
-/*
- * To change this template, choose Tools | Templates
- * and open the template in the editor.
- */
 package comercial.dao.entity;
 
 import comercial.entity.TbNota;
@@ -11,8 +7,6 @@ import exceptions.ExceptionRecaudacion;
 import java.util.List;
 import org.hibernate.HibernateException;
 import org.hibernate.Session;
-import org.hibernate.criterion.Expression;
-import org.hibernate.criterion.Restrictions;
 
 /**
  *
@@ -28,10 +22,19 @@ public class TbReciboFacturacionFacade extends AbstractFacade<TbReciboFacturacio
     public TbReciboFacturacion buscarReciboFacturacion(Session s, String serie, String codigo, String verfi) throws ExceptionRecaudacion {
         TbReciboFacturacion tbReciboFacturacion = null;
         try {
-            tbReciboFacturacion = (TbReciboFacturacion)s.createCriteria(TbReciboFacturacion.class).
-                    add(Expression.eq("reccolSerie", serie)).
-                    add(Expression.eq("reccolCodigo", codigo)).
-                    add(Expression.eq("reccolVerificacion", verfi)).uniqueResult();
+        	
+        	String hql = """
+				from TbReciboFacturacion as o
+				where o.reccolSerie = :reccolSerie
+				and o.reccolCodigo = :reccolCodigo
+				and o.reccolVerificacion = :reccolVerificacion
+			""";
+        	
+            tbReciboFacturacion = (TbReciboFacturacion) s.createQuery(hql, TbReciboFacturacion.class).
+                    setParameter("reccolSerie", serie).
+                    setParameter("reccolCodigo", codigo).
+                    setParameter("reccolVerificacion", verfi)
+                    .uniqueResult();
 
         } catch (HibernateException ex) {
             throw new ExceptionRecaudacion("ERROR AL CONSULTAR RECIBO DE FACTURACI&Oacute;N :"+ex.getMessage());
@@ -43,12 +46,23 @@ public class TbReciboFacturacionFacade extends AbstractFacade<TbReciboFacturacio
     public TbReciboFacturacion buscarReciboXFlag(Session s, String serie, String codigo, String verfi, int flag) throws ExceptionRecaudacion {
         TbReciboFacturacion tbReciboFacturacion = null;
         String campo=(flag==1)?"flagAfectadoNota":(flag==2)?"flagEnConvenio":(flag==3)?"flagJudicial":(flag==4)?"flagSaneado":null;
+        
         try {
-            tbReciboFacturacion = (TbReciboFacturacion)s.createCriteria(TbReciboFacturacion.class).
-                    add(Expression.eq("reccolSerie", serie)).
-                    add(Expression.eq("reccolCodigo", codigo)).
-                    add(Expression.eq("reccolVerificacion", verfi)).
-                    add(Expression.eq(campo, true)).uniqueResult();
+        	
+        	String hql = """
+				from TbReciboFacturacion as o
+				where o.reccolSerie = :reccolSerie
+				and o.reccolCodigo = :reccolCodigo
+				and o.reccolVerificacion = :reccolVerificacion
+				and o.""".concat(campo).concat(" = :").concat(campo).concat("""
+				""");
+        	
+            tbReciboFacturacion = (TbReciboFacturacion) s.createQuery(hql, TbReciboFacturacion.class)
+				.setParameter("reccolSerie", serie)
+				.setParameter("reccolCodigo", codigo)
+				.setParameter("reccolVerificacion", verfi)
+				.setParameter(campo, true)
+				.uniqueResult();
 
         } catch (HibernateException ex) {
             throw new ExceptionRecaudacion("ERROR AL CONSULTAR RECIBO DE FACTURACI&Oacute;N :"+ex.getMessage());
@@ -60,9 +74,20 @@ public class TbReciboFacturacionFacade extends AbstractFacade<TbReciboFacturacio
     public int numRecibosFacturacionPendientesDeSuministro(Session s, Long numInscripcion) throws RuntimeException {
         int numRecibos = 0;
         List<TbReciboFacturacion> listRecibos;
-        try{
-            listRecibos = s.createCriteria(TbReciboFacturacion.class).add(Restrictions.eq("tbSuministro.numInscripcion", numInscripcion))
-                    .add(Restrictions.eq("idEstadoReciboT", Short.parseShort(Parametro.IdEstadoPagoRF_PENDIENTE.getVal()))).list();
+        try {
+        	
+        	String hql = """
+				from TbReciboFacturacion as tbReciboFacturacion
+				inner join fetch tbReciboFacturacion.tbSuministro as tbSuministro
+				where tbSuministro.numInscripcion = :tbSuministro.numInscripcion
+				and tbReciboFacturacion.idEstadoReciboT = :idEstadoReciboT
+			""";
+        	
+            listRecibos = s.createQuery(hql, TbReciboFacturacion.class)
+        		.setParameter("tbSuministro.numInscripcion", numInscripcion)
+        		.setParameter("idEstadoReciboT", Short.parseShort(Parametro.IdEstadoPagoRF_PENDIENTE.getVal()))
+				.list();
+				
             if(listRecibos!=null && !listRecibos.isEmpty()){
                 for(TbReciboFacturacion rf:listRecibos){
                     if(rf.getFlagAfectadoNota()){

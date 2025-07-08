@@ -6,7 +6,7 @@ package comercial.dao.entity;
 
 import comercial.entity.TbPredioDireccion;
 import java.util.List;
-import org.hibernate.Query;
+import org.hibernate.query.Query;
 import org.hibernate.Session;
 
 /**
@@ -26,19 +26,19 @@ public class TbDireccionFacade extends AbstractFacade<TbPredioDireccion> impleme
         
         if (lote!=-1) {
             q=s.createQuery(" from TbPredioDireccion as o where o.idProvincia=? and o.idDistrito=? and o.tbZona.numZona=? and o.tbVia.numVia=? and manzana ilike %?% ")
-                    .setInteger(0, idProvincia)
-                    .setInteger(1, idDistrito)
-                    .setInteger(2, numZona)
-                    .setInteger(3, numVia)
-                    .setString(4, manzana)
+                    .setParameter(0, idProvincia)
+                    .setParameter(1, idDistrito)
+                    .setParameter(2, numZona)
+                    .setParameter(3, numVia)
+                    .setParameter(4, manzana)
                     ;
         } else {
             q=s.createQuery(" from TbPredioDireccion as o where o.idProvincia=? and o.idDistrito=? and o.tbZona.numZona=? and o.tbVia.numVia=? and o.numero=?  ")
-                    .setInteger(0, idProvincia)
-                    .setInteger(1, idDistrito)
-                    .setInteger(2, numZona)
-                    .setInteger(3, numVia)
-                    .setInteger(4, lote)
+                    .setParameter(0, idProvincia)
+                    .setParameter(1, idDistrito)
+                    .setParameter(2, numZona)
+                    .setParameter(3, numVia)
+                    .setParameter(4, lote)
                     ;
             
         }

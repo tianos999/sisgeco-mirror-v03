@@ -1,15 +1,9 @@
-/*
- * To change this license header, choose License Headers in Project Properties.
- * To change this template file, choose Tools | Templates
- * and open the template in the editor.
- */
 package comercial.dao.entity;
 
 import static comercial.dao.entity.AbstractFacade.verlog;
 import comercial.entity.TbComprobantePago;
 import comercial.entity.TbNota;
 import org.hibernate.Session;
-import org.hibernate.criterion.Expression;
 
 /**
  *
@@ -20,12 +14,26 @@ public class TbReciboElectronicoFacade extends AbstractFacade<TbComprobantePago>
     public TbReciboElectronicoFacade() {
         super(TbComprobantePago.class);
     }
+    
     @Override
     public TbComprobantePago buscarReciboElectronico(Session s, String serie, String codigo, String verificacion) throws RuntimeException {
         TbComprobantePago tbComprobantePago = null;        
         try {
-            //tbNota = (TbNota) s.createCriteria(TbNota.class).setFetchMode("", FetchMode.JOIN).add(Expression.eq("notaSerie", serie)).add(Expression.eq("notaCodigo", codigo)).add(Expression.eq("notaVerificacion", verificacion)).setMaxResults(1).uniqueResult();
-            tbComprobantePago = (TbComprobantePago) s.createCriteria(TbComprobantePago.class).add(Expression.eq("notaSerie", serie)).add(Expression.eq("notaCodigo", codigo)).add(Expression.eq("notaVerificacion", verificacion)).setMaxResults(1).uniqueResult();
+            
+            String hql = """
+				from TbComprobantePago as o
+				where o.notaSerie = :notaSerie
+				and o.notaCodigo = :notaCodigo
+				and o.notaVerificacion = :notaVerificacion
+        		""";
+        	
+            tbComprobantePago = (TbComprobantePago) s.createQuery(hql, TbComprobantePago.class)
+        		.setParameter("notaSerie", serie)
+        		.setParameter("notaCodigo", codigo)
+        		.setParameter("notaVerificacion", verificacion)
+        		.setMaxResults(1)
+        		.uniqueResult();
+            
         } catch (RuntimeException e) {
             verlog.warn(e.getMessage(), e);
             tbComprobantePago = null;
@@ -38,7 +46,17 @@ public class TbReciboElectronicoFacade extends AbstractFacade<TbComprobantePago>
         String codigoReciboEle = null;
         TbComprobantePago tbComprobantePago = null;
         try {
-            tbComprobantePago = (TbComprobantePago) s.createCriteria(TbNota.class).add(Expression.eq("idCorrTbNota", idCorrRecEle)).setMaxResults(1).uniqueResult();
+            
+            String hql = """
+				from TbComprobantePago as o
+				where o.idCorrTbNota = :idCorrTbNota
+        		""";
+        	
+    		tbComprobantePago = (TbComprobantePago) s.createQuery(hql, TbComprobantePago.class)
+				.setParameter("idCorrTbNota", idCorrRecEle)
+				.setMaxResults(1)
+				.uniqueResult();
+				
             codigoReciboEle=tbComprobantePago.getReccolSerie()+"-"+tbComprobantePago.getReccolCodigo()+"-"+tbComprobantePago.getReccolVerificacion();
         } catch (RuntimeException e) {
             verlog.warn(e.getMessage(), e);
