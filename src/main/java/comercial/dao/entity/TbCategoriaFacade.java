@@ -6,7 +6,7 @@ package comercial.dao.entity;
 
 import comercial.entity.TbCategoria;
 import java.util.List;
-import org.hibernate.Query;
+import org.hibernate.query.Query;
 import org.hibernate.Session;
 
 /**
@@ -23,7 +23,7 @@ public class TbCategoriaFacade extends AbstractFacade<TbCategoria> implements Tb
     public List<TbCategoria> buscarCategoriaPorAmbito(Session s, int idAmbito) throws RuntimeException {
 
         List l1 = null;
-        Query q = s.createQuery("FROM TbCategoria o WHERE o.tbCategoriaPK.idAmbitoT = ?").setInteger(0, idAmbito);
+        Query q = s.createQuery("FROM TbCategoria o WHERE o.tbCategoriaPK.idAmbitoT = ?").setParameter(0, idAmbito);
         l1 = q.list();
         return l1;
     }
@@ -31,7 +31,7 @@ public class TbCategoriaFacade extends AbstractFacade<TbCategoria> implements Tb
     @Override
     public List<TbCategoria> buscarPorCategoriaYAmbito(Session s, int idCategoria, int idAmbito) throws RuntimeException {
         List l1 = null;
-        Query q = s.createQuery("FROM TbCategoria o WHERE o.tbCategoriaPK.idCategoriaT= ? and o.tbCategoriaPK.idAmbitoT = ? ").setInteger(0, idCategoria).setInteger(1, idAmbito);
+        Query q = s.createQuery("FROM TbCategoria o WHERE o.tbCategoriaPK.idCategoriaT= ? and o.tbCategoriaPK.idAmbitoT = ? ").setParameter(0, idCategoria).setParameter(1, idAmbito);
         l1 = q.list();
         return l1;
     }
@@ -40,7 +40,7 @@ public class TbCategoriaFacade extends AbstractFacade<TbCategoria> implements Tb
     public boolean buscarCategoriaPorDescripcion(Session s, String descripcion) throws RuntimeException {
         boolean result = false;
         List l1 = null;
-        Query q = s.createQuery("FROM TbCategoria o WHERE trim(o.descripcionCategoria) = ?").setString(0, descripcion.trim());
+        Query q = s.createQuery("FROM TbCategoria o WHERE trim(o.descripcionCategoria) = ?").setParameter(0, descripcion.trim());
         if (q.list().size() > 0) {
             result = true;
         }

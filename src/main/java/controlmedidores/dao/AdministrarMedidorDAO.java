@@ -36,8 +36,6 @@ import java.util.Date;
 import java.util.List;
 import javax.sql.DataSource;
 import org.hibernate.Session;
-import org.hibernate.criterion.Expression;
-import org.hibernate.criterion.Restrictions;
 import org.hibernate.transform.Transformers;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -142,8 +140,14 @@ public class AdministrarMedidorDAO implements AdministrarMedidorDAOLocal {
     public TbMovimientoMedidor buscarMovimientoMedidor(Session session, Integer id) throws Exception {
         TbMovimientoMedidor tbMovimientoMedidor = null;
         try {
-            tbMovimientoMedidor = (TbMovimientoMedidor) session.createCriteria(TbMovimientoMedidor.class).add(Expression.eq("numMovimiento", id)).uniqueResult();
-            //System.out.println("" + tbMovimientoMedidor.getNumMovimiento());
+        	
+        	String hql = """
+    			FROM TbMovimientoMedidor 
+    			WHERE numMovimiento = :numMovimiento""";
+        	
+            tbMovimientoMedidor = (TbMovimientoMedidor) session.createNamedQuery(hql, TbMovimientoMedidor.class)
+        		.setParameter("numMovimiento", id)
+        		.uniqueResult();
         } catch (Exception r) {
             throw r;
         }
@@ -154,8 +158,14 @@ public class AdministrarMedidorDAO implements AdministrarMedidorDAOLocal {
     public List<TbMantenimiento> buscarMantenimientosDesdeMovimientos(Session session, Integer numMovimiento) throws Exception {
         List<TbMantenimiento> listMantenimiento = null;
 
-        listMantenimiento = session.createCriteria(TbMantenimiento.class).add(Expression.eq("tbMovimientoMedidor.numMovimiento", numMovimiento)).list();
-        //System.out.println(listMantenimiento);
+    	String hql = """
+			FROM TbMantenimiento 
+			WHERE tbMovimientoMedidor.numMovimiento = :numMovimiento
+		""";
+        
+        listMantenimiento = session.createNamedQuery(hql, TbMantenimiento.class)
+    		.setParameter("tbMovimientoMedidor.numMovimiento", numMovimiento)
+    		.list();
 
         return listMantenimiento;
     }
@@ -164,8 +174,16 @@ public class AdministrarMedidorDAO implements AdministrarMedidorDAOLocal {
     public List<TbPruebaContrastacion> buscarPruebasContrastacionDesdeMovimientos(Session session, Integer numMovimiento) throws Exception {
         List<TbPruebaContrastacion> listaPruebaContrastacions = null;
         try {
-            listaPruebaContrastacions = session.createCriteria(TbPruebaContrastacion.class).add(Expression.eq("tbMovimientoMedidor.numMovimiento", numMovimiento)).list();
-            //System.out.println(listaPruebaContrastacions);
+        	
+        	String hql = """
+				FROM TbPruebaContrastacion 
+				WHERE tbMovimientoMedidor.numMovimiento = :tbMovimientoMedidor.numMovimiento
+			""";
+        	
+            listaPruebaContrastacions = session.createNamedQuery(hql, TbPruebaContrastacion.class)
+        		.setParameter("tbMovimientoMedidor.numMovimiento", numMovimiento)
+        		.list();
+            
         } catch (Exception r) {
             throw r;
         }
@@ -221,55 +239,55 @@ public class AdministrarMedidorDAO implements AdministrarMedidorDAOLocal {
 
     @Override
     public String actualizarUltimaFechaContrastacion(Session session, TbPruebaContrastacion tbPruebaContrastacion) throws Exception {
-        String ban = "";
-        Connection cn = null;
-        CallableStatement cs = null;
-        try {
-            cn = session.connection();//this.dsComercial.getConnection();
-            cs = cn.prepareCall("{ call sp_cmed_insertar_prueba_contrastacion( ?,?,?,?,?) }");
-            cs.setString(1, tbPruebaContrastacion.getIdMedidor());
-            cs.setString(2, SecurityContextHolder.getContext().getAuthentication() != null ? ((UserDetails) SecurityContextHolder.getContext().getAuthentication().getPrincipal()).getUsername() : "TestPrueba");
-            cs.setString(3, PropiedadesSistema.getIp());
-            cs.setString(4, PropiedadesSistema.getHost());
-            cs.registerOutParameter(5, java.sql.Types.VARCHAR);
-            cs.execute();
-            ban = cs.getString(5);
-            cs.close();
-        } catch (SQLException ex) {
-            throw new Exception(ex);
-        } finally {
-            if (cn != null && !cn.isClosed()) {
-                cn.close();
-            }
-        }
-        return ban;
+        
+    	session.doReturningWork(connection -> {
+    	    try {
+    	    	
+    	        Connection cn = null;
+    	        CallableStatement cs = null;
+    	    	
+                cs = cn.prepareCall("{ call sp_cmed_insertar_prueba_contrastacion( ?,?,?,?,?) }");
+                cs.setString(1, tbPruebaContrastacion.getIdMedidor());
+                cs.setString(2, SecurityContextHolder.getContext().getAuthentication() != null ? ((UserDetails) SecurityContextHolder.getContext().getAuthentication().getPrincipal()).getUsername() : "TestPrueba");
+                cs.setString(3, PropiedadesSistema.getIp());
+                cs.setString(4, PropiedadesSistema.getHost());
+                cs.registerOutParameter(5, java.sql.Types.VARCHAR);
+                cs.execute();
+                return cs.getString(5);
+    	        //cs.close(); // TODO JAFETH
+    	    } catch (SQLException e) {
+    	        verlog.warn("EXCEPTION", e);
+    	        throw new RuntimeException(e);
+    	    }
+    	});
+
+    	return null;
     }
 
     @Override
     public String actualizarUltimoMovimiento(Session session, TbMovimientoMedidor tbMovimientoMedidor) throws Exception {
-        String ban = "";
-        Connection cn = null;
-        CallableStatement cs = null;
-        try {
-
-            cn = session.connection();//this.dsComercial.getConnection();
-            cs = cn.prepareCall("{ call sp_cmed_insertar_movimiento( ?,?,?,?,?) }");
-            cs.setString(1, tbMovimientoMedidor.getTbMedidor().getIdMedidor());
-            cs.setString(2, SecurityContextHolder.getContext().getAuthentication() != null ? ((UserDetails) SecurityContextHolder.getContext().getAuthentication().getPrincipal()).getUsername() : "TestPrueba");
-            cs.setString(3, PropiedadesSistema.getIp());
-            cs.setString(4, PropiedadesSistema.getHost());
-            cs.registerOutParameter(5, java.sql.Types.VARCHAR);
-            cs.execute();
-            ban = cs.getString(5);
-            cs.close();
-        } catch (SQLException ex) {
-            throw new Exception(ex);
-        } finally {
-            if (cn != null && !cn.isClosed()) {
-                cn.close();
-            }
-        }
-        return ban;
+        session.doReturningWork(connection -> {
+	        try {
+	        	
+	            Connection cn = null;
+	            CallableStatement cs = null;
+	        	
+	            cs = cn.prepareCall("{ call sp_cmed_insertar_movimiento( ?,?,?,?,?) }");
+	            cs.setString(1, tbMovimientoMedidor.getTbMedidor().getIdMedidor());
+	            cs.setString(2, SecurityContextHolder.getContext().getAuthentication() != null ? ((UserDetails) SecurityContextHolder.getContext().getAuthentication().getPrincipal()).getUsername() : "TestPrueba");
+	            cs.setString(3, PropiedadesSistema.getIp());
+	            cs.setString(4, PropiedadesSistema.getHost());
+	            cs.registerOutParameter(5, java.sql.Types.VARCHAR);
+	            cs.execute();
+	            return cs.getString(5);
+	            //cs.close(); // TODO JAFETH
+	        } catch (SQLException e) {
+	            verlog.warn("EXCEPTION", e);
+	            throw new RuntimeException(e);
+	        }
+        });
+        
+        return null;
     }
 
     @Override
@@ -300,49 +318,47 @@ public class AdministrarMedidorDAO implements AdministrarMedidorDAOLocal {
 
     @Override
     public String registrarTbDetalleClienteMedidor_sp(Session session, TbDetalleClienteMedidorHistorico tbDetalleClienteMedidor) throws Exception {
-        String ban = "";
-        Connection cn = null;
-        CallableStatement cs = null;
-        try {
-            cn = session.connection();//this.dsComercial.getConnection();
-            cs = cn.prepareCall("{ call sp_cmed_insertar_historico_cliente_medidor_1( ?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?) }");
-            cs.setString(1, tbDetalleClienteMedidor.getIdMedidor());
-            cs.setLong(2, tbDetalleClienteMedidor.getNumInscripcion());
-            cs.setString(3, tbDetalleClienteMedidor.getFechaInstalacion().toString());
-            cs.setDouble(4, tbDetalleClienteMedidor.getLecturaInicial());
-            cs.setString(5, tbDetalleClienteMedidor.getIdMotivoT());
-            cs.setInt(6, tbDetalleClienteMedidor.getIdDistrito());
-            cs.setInt(7, tbDetalleClienteMedidor.getIdProvincia());
-            cs.setString(8, tbDetalleClienteMedidor.getIdUbicacionMedidorT());
-            cs.setString(9, tbDetalleClienteMedidor.getIdTipoMovT());
-            cs.setBoolean(10, tbDetalleClienteMedidor.getFlagDefinitivo());
-            cs.setString(11, tbDetalleClienteMedidor.getUsuario());
-            cs.setInt(12, tbDetalleClienteMedidor.getRutaLectura());
-            cs.setBoolean(13, tbDetalleClienteMedidor.getFlagPunteroGirando());
-            cs.setBoolean(14, tbDetalleClienteMedidor.getFlagPrecintoSeguridad());
-            cs.setBoolean(15, tbDetalleClienteMedidor.getFlagVisorImposibilidadLectura());
-            cs.setString(16, tbDetalleClienteMedidor.getIdTipoCajaT());
-            cs.setString(17, tbDetalleClienteMedidor.getIdEstadoCajaMedidorT());
-            cs.setString(18, tbDetalleClienteMedidor.getObservaciones());
-            cs.setString(19, SecurityContextHolder.getContext().getAuthentication() != null ? ((UserDetails) SecurityContextHolder.getContext().getAuthentication().getPrincipal()).getUsername() : "TestPrueba");
-            cs.setString(20, PropiedadesSistema.getIp());
-            cs.setString(21, PropiedadesSistema.getHost());
-            cs.registerOutParameter(22, java.sql.Types.VARCHAR);
-            cs.execute();
-            ban = cs.getString(22);
-            cs.close();
-        } catch (SQLException ex) {
-            try {
-                throw new Exception(ex);
-            } catch (Exception ex1) {
-                verlog.warn(ex1.toString(), ex1);
-            }
-        } finally {
-            if (cn != null && !cn.isClosed()) {
-                cn.close();
-            }
-        }
-        return ban;
+    	
+        session.doReturningWork(connection -> {
+	        try {
+	        	
+	            Connection cn = null;
+	            CallableStatement cs = null;
+	        	
+	            cs = cn.prepareCall("{ call sp_cmed_insertar_historico_cliente_medidor_1( ?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?) }");
+	            cs.setString(1, tbDetalleClienteMedidor.getIdMedidor());
+	            cs.setLong(2, tbDetalleClienteMedidor.getNumInscripcion());
+	            cs.setString(3, tbDetalleClienteMedidor.getFechaInstalacion().toString());
+	            cs.setDouble(4, tbDetalleClienteMedidor.getLecturaInicial());
+	            cs.setString(5, tbDetalleClienteMedidor.getIdMotivoT());
+	            cs.setInt(6, tbDetalleClienteMedidor.getIdDistrito());
+	            cs.setInt(7, tbDetalleClienteMedidor.getIdProvincia());
+	            cs.setString(8, tbDetalleClienteMedidor.getIdUbicacionMedidorT());
+	            cs.setString(9, tbDetalleClienteMedidor.getIdTipoMovT());
+	            cs.setBoolean(10, tbDetalleClienteMedidor.getFlagDefinitivo());
+	            cs.setString(11, tbDetalleClienteMedidor.getUsuario());
+	            cs.setInt(12, tbDetalleClienteMedidor.getRutaLectura());
+	            cs.setBoolean(13, tbDetalleClienteMedidor.getFlagPunteroGirando());
+	            cs.setBoolean(14, tbDetalleClienteMedidor.getFlagPrecintoSeguridad());
+	            cs.setBoolean(15, tbDetalleClienteMedidor.getFlagVisorImposibilidadLectura());
+	            cs.setString(16, tbDetalleClienteMedidor.getIdTipoCajaT());
+	            cs.setString(17, tbDetalleClienteMedidor.getIdEstadoCajaMedidorT());
+	            cs.setString(18, tbDetalleClienteMedidor.getObservaciones());
+	            cs.setString(19, SecurityContextHolder.getContext().getAuthentication() != null ? ((UserDetails) SecurityContextHolder.getContext().getAuthentication().getPrincipal()).getUsername() : "TestPrueba");
+	            cs.setString(20, PropiedadesSistema.getIp());
+	            cs.setString(21, PropiedadesSistema.getHost());
+	            cs.registerOutParameter(22, java.sql.Types.VARCHAR);
+	            cs.execute();
+	            return cs.getString(22);
+	            
+	            //cs.close(); // TODO JAFETH
+	        } catch (SQLException e) {
+	            verlog.warn("EXCEPTION", e);
+	            throw new RuntimeException(e);
+	        }
+        });
+        
+        return null;
     }
 
     @Override
@@ -398,12 +414,17 @@ public class AdministrarMedidorDAO implements AdministrarMedidorDAOLocal {
 
     @Override
     public String actualizarDatosClienteMedidor(Session session, TbDetalleClienteMedidorHistorico tbDetalleClienteMedidor) throws Exception {
-        String ban = "";
-        Connection cn = null;
-        CallableStatement cs = null;
-        try {
-            cn = session.connection();//this.dsComercial.getConnection();
-            if (tbDetalleClienteMedidor != null) {
+        
+    	session.doReturningWork(connection -> {
+    	    try {
+    	    	
+    	        Connection cn = null;
+    	        CallableStatement cs = null;
+    	    	
+                if (tbDetalleClienteMedidor == null) {
+                	return null;
+                }
+    	        
                 cs = cn.prepareCall("{ call sp_cmed_insertar_historico_cliente_medidor( ?,?,?,?,?,?) }");
                 cs.setString(1, tbDetalleClienteMedidor.getIdMedidor());
 
@@ -414,18 +435,18 @@ public class AdministrarMedidorDAO implements AdministrarMedidorDAOLocal {
                 cs.setString(5, PropiedadesSistema.getHost());
                 cs.registerOutParameter(6, java.sql.Types.VARCHAR);
                 cs.execute();
-                ban = cs.getString(6);
-                cs.close();
-            }
+                return cs.getString(6);
+    	        
+    	        //cs.close(); // TODO JAFETH
+    	    } catch (SQLException e) {
+    	        verlog.warn("EXCEPTION", e);
+    	        throw new RuntimeException(e);
+    	    }
+    	});
 
-        } catch (SQLException ex) {
-            throw new Exception(ex);
-        } finally {
-            if (cn != null && !cn.isClosed()) {
-                cn.close();
-            }
-        }
-        return ban;
+    	return null;
+    	
+    	
     }
 
     @Override
@@ -543,8 +564,16 @@ public class AdministrarMedidorDAO implements AdministrarMedidorDAOLocal {
     @Override
     public TbMedidoresInoperativos buscarMedidorInoperativo(Session session, String idMedidor) throws RuntimeException {
         TbMedidoresInoperativos tbMedidoresIno = null;
-        tbMedidoresIno = (TbMedidoresInoperativos) session.createCriteria(TbMedidoresInoperativos.class).
-                add(Expression.eq("tbMedidor.idMedidor", idMedidor)).uniqueResult();
+        
+        String hql = """
+			FROM TbMedidoresInoperativos
+			WHERE tbMedidor.idMedidor = :tbMedidor.idMedidor
+		""";
+        
+        tbMedidoresIno = (TbMedidoresInoperativos) session.createNamedQuery(hql, TbMedidoresInoperativos.class)
+    		.setParameter("tbMedidor.idMedidor", idMedidor)
+    		.uniqueResult();
+        
         return tbMedidoresIno;
     }
 
@@ -567,8 +596,10 @@ public class AdministrarMedidorDAO implements AdministrarMedidorDAOLocal {
     public TbMedidorEnvioLaboratorio obtenerTbMedidorEnvioLaboratorioByCodMedidor(Session s, String id_medidor)throws Exception{
         TbMedidorEnvioLaboratorio tbMedidorEnvioLaboratorio = null;
         tbMedidorEnvioLaboratorio = (TbMedidorEnvioLaboratorio)s.getNamedQuery("TbMedidorEnvioLaboratorio.findUltEnvioByTbMedidor")
-                .setString("idMedidor", id_medidor)
-                .setMaxResults(1).uniqueResult();
+			.setParameter("idMedidor", id_medidor)
+			.setMaxResults(1)
+			.uniqueResult();
+        
         return tbMedidorEnvioLaboratorio;
     }
     
@@ -576,20 +607,30 @@ public class AdministrarMedidorDAO implements AdministrarMedidorDAOLocal {
     public String obtenerMedidorAsignadoSuministro(Session s, Long numInscripcion)throws Exception{
         Object objectMedidorAsignado = null;
         String numMedidorAsignado = null;
-        objectMedidorAsignado = s.createSQLQuery("select*from sp_cmed_buscarmedidorasignado_num_inscripcion(?)").setLong(0, numInscripcion).uniqueResult();
+        objectMedidorAsignado = s.createNamedQuery("select*from sp_cmed_buscarmedidorasignado_num_inscripcion(?)")
+    		.setParameter(0, numInscripcion)
+    		.uniqueResult();
+        
         if(objectMedidorAsignado!=null) numMedidorAsignado = objectMedidorAsignado.toString();
         return numMedidorAsignado;
     }
     
     @Override
     public List<BeanGestionMedidores> obtenerResumenGestionMedidores(Session s, Integer idProvincia, Integer idDistrito, Integer idSector) throws Exception {
-        return s.createSQLQuery("select * from sp_cmed_gestion_medidores(:idProv,:idDist,:idSect)").setInteger("idProv", idProvincia).setInteger("idDist", idDistrito).setInteger("idSect", idSector)
-                .setResultTransformer(Transformers.aliasToBean(BeanGestionMedidores.class)).list();
+        return s.createNamedQuery("select * from sp_cmed_gestion_medidores(:idProv,:idDist,:idSect)")
+    		.setParameter("idProv", idProvincia)
+    		.setParameter("idDist", idDistrito)
+    		.setParameter("idSect", idSector)
+            .setResultTransformer(Transformers.aliasToBean(BeanGestionMedidores.class))
+            .list();
     }
     
     @Override
     public TbClienteMedidorHistorico obtenerUltimoDetalleClienteMedidor(Session s, Long numInscripcion) throws Exception {
-        return (TbClienteMedidorHistorico)s.createQuery("FROM TbClienteMedidorHistorico where tbSuministro.numInscripcion=? order by numDetalle desc").setLong(0, numInscripcion).setMaxResults(1).uniqueResult();
+        return (TbClienteMedidorHistorico)s.createQuery("FROM TbClienteMedidorHistorico where tbSuministro.numInscripcion=? order by numDetalle desc")
+    		.setParameter(0, numInscripcion)
+    		.setMaxResults(1)
+    		.uniqueResult();
     }
     //*****************************************************************************************
     public TbDetalleClienteMedidorFacadeLocal buscarTbDetalleClienteMedidorFacadeLocal() throws Exception {
@@ -715,8 +756,16 @@ public class AdministrarMedidorDAO implements AdministrarMedidorDAOLocal {
     @Override
     public TO_VerificacionMedidor buscarVerificacionInicial(Session session, String idMedidor) throws RuntimeException {
         TO_VerificacionMedidor toVerificacionMedidor = null;
-        TbVerificacionInicial tbVerificacionMedidor = (TbVerificacionInicial) session.createCriteria(TbVerificacionInicial.class).add(Restrictions.eq("idMedidor", idMedidor))
-                .uniqueResult();
+        
+        String hql = """
+			FROM TbVerificacionInicial 
+			WHERE idMedidor = :idMedidor
+		""";
+        
+        TbVerificacionInicial tbVerificacionMedidor = (TbVerificacionInicial) session.createNamedQuery(hql, TbVerificacionInicial.class)
+    		.setParameter("idMedidor", idMedidor)
+            .uniqueResult();
+        
         if (tbVerificacionMedidor != null) {
             System.out.println("|||||||||||||||||||ssssssss||||||||||||||||");
             toVerificacionMedidor = new TO_VerificacionMedidor();
@@ -852,9 +901,10 @@ public class AdministrarMedidorDAO implements AdministrarMedidorDAOLocal {
     public Long obtenerSuministroAsignadoMedidor(Session s, String idMedidor)throws Exception{
         Object objectSuministroAsignado = null;
         Long numSuministroAsignado = null;
-        objectSuministroAsignado = s.createSQLQuery("select*from sp_cmed_buscarsuministroasignado_medidor(?)")
-                .setString(0, idMedidor)
-                .uniqueResult();
+        objectSuministroAsignado = s.createNamedQuery("select*from sp_cmed_buscarsuministroasignado_medidor(?)")
+            .setParameter(0, idMedidor)
+            .uniqueResult();
+        
         if(objectSuministroAsignado!=null) {
             numSuministroAsignado = Long.parseLong(objectSuministroAsignado.toString());
         }
@@ -865,12 +915,13 @@ public class AdministrarMedidorDAO implements AdministrarMedidorDAOLocal {
     public String pasarMedidorANuevoSuministro(Session s, Long numSuministroAnterior, String idMedidorPasar, Long numSuministroNeo, String dniOperadorSistema)throws Exception {
         Object objectMedidorAsignado = null;
         String mensajeAsignacionMedidor = null;
-        objectMedidorAsignado = s.createSQLQuery("select * from f_pasar_medidor_detalle_cliente_a_neo_suministro(?,?,?,?)")
-                .setLong(0, numSuministroAnterior)
-                .setString(1, idMedidorPasar)
-                .setLong(2, numSuministroNeo)
-                .setString(3, dniOperadorSistema)
-                .uniqueResult();
+        objectMedidorAsignado = s.createNamedQuery("select * from f_pasar_medidor_detalle_cliente_a_neo_suministro(?,?,?,?)")
+            .setParameter(0, numSuministroAnterior)
+            .setParameter(1, idMedidorPasar)
+            .setParameter(2, numSuministroNeo)
+            .setParameter(3, dniOperadorSistema)
+            .uniqueResult();
+        //System.out.println("objectMedidorAsignado = " + objectMedidorAsignado);
         if(objectMedidorAsignado!=null) mensajeAsignacionMedidor = objectMedidorAsignado.toString();
         return mensajeAsignacionMedidor;
     }

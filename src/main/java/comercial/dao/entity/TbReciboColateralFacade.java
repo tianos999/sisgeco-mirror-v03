@@ -1,14 +1,9 @@
-/*
- * To change this template, choose Tools | Templates
- * and open the template in the editor.
- */
 package comercial.dao.entity;
 
 import comercial.entity.TbReciboColateral;
 import java.util.List;
 import org.hibernate.FetchMode;
 import org.hibernate.Session;
-import org.hibernate.criterion.Expression;
 
 /**
  *
@@ -24,7 +19,22 @@ public class TbReciboColateralFacade extends AbstractFacade<TbReciboColateral> i
     public TbReciboColateral buscarReciboColateral(Session s, String reccol_serie, String reccol_codigo, String reccol_verificacion) throws RuntimeException {
         TbReciboColateral tbReciboColateral;
         try {
-            tbReciboColateral = (TbReciboColateral) s.createCriteria(TbReciboColateral.class).setFetchMode("tbSolicitudServicio", FetchMode.JOIN).add(Expression.eq("reccolSerie", reccol_serie)).add(Expression.eq("reccolCodigo", reccol_codigo)).add(Expression.eq("reccolVerificacion", reccol_verificacion)).setMaxResults(1).uniqueResult();
+        	
+            String hql = """
+				from TbReciboColateral as o
+				where o.reccolSerie = :reccolSerie
+				and o.reccolCodigo = :reccolCodigo
+				and o.reccolVerificacion = :reccolVerificacion
+        		""";
+        	
+            tbReciboColateral = (TbReciboColateral) s.createQuery(hql, TbReciboColateral.class)
+        		//.setFetchMode("tbSolicitudServicio", FetchMode.JOIN) // TODO JAFETH
+        		.setParameter("reccolSerie", reccol_serie)
+				.setParameter("reccolCodigo", reccol_codigo)
+				.setParameter("reccolVerificacion", reccol_verificacion)
+				.setMaxResults(1)
+				.uniqueResult();
+            
         } catch (RuntimeException e) {
             verlog.warn(e.getMessage(), e);
             tbReciboColateral = null;
@@ -39,7 +49,10 @@ public class TbReciboColateralFacade extends AbstractFacade<TbReciboColateral> i
         List<TbReciboColateral> lista = null;
         TbReciboColateral colateral = null;
         try {
-            lista = s.createQuery("from TbReciboColateral as o where o.numSolicitud=?").setLong(0, numSolicitud).list();//puede ver mas de un recibo
+            lista = s.createQuery("from TbReciboColateral as o where o.numSolicitud=?")
+        		.setParameter(0, numSolicitud)
+        		.list();//puede ver mas de un recibo
+            
             if (lista.size() > 0) {
                 colateral = lista.get(0);
             }

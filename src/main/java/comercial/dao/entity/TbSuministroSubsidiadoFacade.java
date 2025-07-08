@@ -22,7 +22,7 @@ public class TbSuministroSubsidiadoFacade extends AbstractFacade<TbSuministroSub
     @Override
     public TbSuministroSubsidiado buscar(Session s,Long idCorrSuministroSubsidiado) throws RuntimeException {
         TbSuministroSubsidiado tbSuministroSubsidiado = null;
-        tbSuministroSubsidiado = (TbSuministroSubsidiado) s.createQuery("from tb_suministro_subsidiado as ss where s.id_corr_suministro_subsidiado=?").setLong(0, idCorrSuministroSubsidiado).uniqueResult();
+        tbSuministroSubsidiado = (TbSuministroSubsidiado) s.createQuery("from tb_suministro_subsidiado as ss where s.id_corr_suministro_subsidiado=?").setParameter(0, idCorrSuministroSubsidiado).uniqueResult();
         return tbSuministroSubsidiado;
     }
     

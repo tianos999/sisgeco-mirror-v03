@@ -6,6 +6,7 @@
 package comercial.entity;
 
 import java.io.Serializable;
+import java.sql.Types;
 import java.util.Collection;
 import java.util.Date;
 import jakarta.persistence.Basic;
@@ -16,7 +17,6 @@ import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
-import jakarta.persistence.JoinColumns;
 import jakarta.persistence.Lob;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.NamedQueries;
@@ -29,7 +29,7 @@ import jakarta.persistence.TemporalType;
 import jakarta.persistence.Transient;
 import javax.xml.bind.annotation.XmlRootElement;
 import javax.xml.bind.annotation.XmlTransient;
-import org.hibernate.annotations.Type;
+import org.hibernate.annotations.JdbcTypeCode;
 
 /**
  *
@@ -172,10 +172,14 @@ public class TbIncidencia implements Serializable {
     private String enlaceGis;
     @Column(name = "url")
     private String url;
+    
+    
+    //@Type(type="org.hibernate.type.BinaryType") // TODO JAFETH
     @Lob
-    @Type(type="org.hibernate.type.BinaryType")
+    @JdbcTypeCode(Types.VARBINARY)
     @Column(name = "archivo")
     private byte[] archivo;
+    
     @Column(name = "nombre_archivo")
     private String nombreArchivo;
     @Column(name = "content_type")

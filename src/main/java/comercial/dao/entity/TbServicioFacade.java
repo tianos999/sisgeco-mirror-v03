@@ -1,7 +1,3 @@
-/*
- * To change this template, choose Tools | Templates
- * and open the template in the editor.
- */
 package comercial.dao.entity;
 
 import comercial.entity.TbConceptos;
@@ -9,15 +5,12 @@ import comercial.entity.TbServicio;
 import comercial.helper.Parametro;
 import java.util.ArrayList;
 import java.util.List;
-import org.hibernate.Criteria;
 import org.hibernate.FetchMode;
-import org.hibernate.Query;
+import org.hibernate.query.Query;
 import org.hibernate.Session;
-import org.hibernate.criterion.Order;
-import org.hibernate.criterion.Projections;
-import org.hibernate.criterion.Restrictions;
 import org.hibernate.transform.AliasToBeanResultTransformer;
-import org.hibernate.type.IntegerType;
+import org.hibernate.type.descriptor.java.BigIntegerJavaType;
+
 import to.TO_Servicio;
 
 public class TbServicioFacade extends AbstractFacade<TbServicio> implements TbServicioFacadeLocal {
@@ -28,7 +21,16 @@ public class TbServicioFacade extends AbstractFacade<TbServicio> implements TbSe
 
     @Override
     public List<TbServicio> buscarServiciosSolicitudSimple(Session s) {
-        return s.createCriteria(TbServicio.class).add(Restrictions.eq("flagSolicitudSimple", true)).addOrder(Order.asc("numServicio")).list();
+    	
+        String hql = """
+			from TbServicio
+			where flagSolicitudSimple = :flagSolicitudSimple
+			ORDER BY numServicio
+		""";
+    	
+        return s.createNamedQuery(hql, TbServicio.class)
+    		.setParameter("flagSolicitudSimple", true)
+    		.list();
     }
 
     @Override
@@ -54,8 +56,12 @@ public class TbServicioFacade extends AbstractFacade<TbServicio> implements TbSe
     private List<TbServicio> buscarServiciosPorClaseActividad(Session s, Parametro idClaseActividadServ) {
         List<TbServicio> listaServicios = null;
         List<TbServicio> listaServiciosConceptosHabilitados = null;
-        listaServicios = s.getNamedQuery("TbServicio.findByIdClaseActividadT").setParameter("idClaseActividadT", idClaseActividadServ.getInt()).list();
-        if(listaServicios != null && !listaServicios.isEmpty()){
+        
+        listaServicios = s.getNamedQuery("TbServicio.findByIdClaseActividadT")
+    		.setParameter("idClaseActividadT", idClaseActividadServ.getInt())
+    		.list();
+        
+        if (listaServicios != null && !listaServicios.isEmpty()) {
             listaServiciosConceptosHabilitados = new ArrayList<TbServicio>(1);
             for(TbServicio tbServicio: listaServicios){
                 if(tbServicio.getFlagHabilitado()) {
@@ -66,6 +72,7 @@ public class TbServicioFacade extends AbstractFacade<TbServicio> implements TbSe
                 }
             }
         }
+        
         return listaServiciosConceptosHabilitados;
     }
 
@@ -73,7 +80,7 @@ public class TbServicioFacade extends AbstractFacade<TbServicio> implements TbSe
     public List<TbServicio> buscarActividadesPorServicio(Session s, int numServicio) {
 
         List<TbServicio> servicios = null;
-        servicios = s.getNamedQuery("TbServicio.findByIdServicioPadre").setInteger("idServicioPadre", numServicio).list();
+        servicios = s.getNamedQuery("TbServicio.findByIdServicioPadre").setParameter("idServicioPadre", numServicio).list();
         return servicios;
 
     }
@@ -82,8 +89,8 @@ public class TbServicioFacade extends AbstractFacade<TbServicio> implements TbSe
     public List<TbServicio> buscarActividadesPorServicioYTipoServicio(Session s, int numServicio, String idTipoServicioT) {
 
         List<TbServicio> servicios;
-        servicios = s.getNamedQuery("TbServicio.findByIdServicioPadreAndTipoServicio").setInteger("idServicioPadre", numServicio)
-                .setString("idTipoServicioT", idTipoServicioT).list();
+        servicios = s.getNamedQuery("TbServicio.findByIdServicioPadreAndTipoServicio").setParameter("idServicioPadre", numServicio)
+                .setParameter("idTipoServicioT", idTipoServicioT).list();
         return servicios;
 
     }
@@ -95,10 +102,15 @@ public class TbServicioFacade extends AbstractFacade<TbServicio> implements TbSe
     }
     
     private TbServicio buscarServicioComoConcepto(Session s, long idConcepto, Integer... clasesActividadServ) {
-        String hql = "FROM TbServicio AS t WHERE t.tbConceptos.idConcepto = :idConcepto AND idClaseActividadT IN ( :idClaseActividadT )";
-        Query query = s.createQuery(hql)
-                .setLong("idConcepto", idConcepto)
-                .setParameterList("idClaseActividadT", clasesActividadServ, IntegerType.INSTANCE);
+        String hql = """
+    		FROM TbServicio AS t 
+    		WHERE t.tbConceptos.idConcepto = :idConcepto 
+    		AND idClaseActividadT IN ( :idClaseActividadT )""";
+        
+        Query query = s.createNamedQuery(hql)
+    		.setParameter("idConcepto", idConcepto)
+    		.setParameter("idClaseActividadT", clasesActividadServ);
+        
         TbServicio tbServicio = (TbServicio) query.uniqueResult();
         return tbServicio;
     }
@@ -106,24 +118,30 @@ public class TbServicioFacade extends AbstractFacade<TbServicio> implements TbSe
     @Override
     public List<TbServicio> buscarServicios(Session s, Integer... numServicios) {
         List<TbServicio> servicios = null;
-        servicios = s.getNamedQuery("TbServicio.findByNumServicios").setParameterList("numServicios", numServicios, IntegerType.INSTANCE).list();
+        
+        servicios = s.getNamedQuery("TbServicio.findByNumServicios")
+    		.setParameter("numServicios", numServicios)
+    		.list();
+        
         return servicios;
     }
     
     @Override
-    public TbConceptos obtenerConceptoDeServicio(Session s, Integer idServicio){
-        Criteria filtro = s.createCriteria(TbServicio.class);
-        filtro.add(Restrictions.eq("numServicio", idServicio));
-        filtro.createAlias("tbConceptos","con");
-        
-        filtro.setProjection(Projections.projectionList()
-                .add(Projections.property("con.idConcepto"), "idConcepto")
-                .add(Projections.property("con.descripcion"), "descripcion")
-                .add(Projections.property("con.imponible"), "imponible"));
-        
+    public TbConceptos obtenerConceptoDeServicio(Session s, Integer idServicio) {
+    	
+        String hql = """
+			SELECT con.idConcepto, con.descripcion, con.imponible
+			FROM TbServicio AS t
+			INNER JOIN t.tbConceptos AS con
+			WHERE t.numServicio = :numServicio
+			AND con.flagHabilitado = true
+		""";
+    	
+        Query filtro = s.createNamedQuery(hql, TbServicio.class);
+        filtro.setParameter("numServicio", idServicio);
         filtro.setResultTransformer(new AliasToBeanResultTransformer(TbConceptos.class));
-        
         filtro.setMaxResults(1);
+        
         return (TbConceptos) filtro.uniqueResult();
     }
 
@@ -134,18 +152,22 @@ public class TbServicioFacade extends AbstractFacade<TbServicio> implements TbSe
     }
     
     @Override
-    public List<TO_Servicio> obtenerServiciosPorClase(Session s, Integer... idsClaseActividadServ){
-        Criteria filtro = s.createCriteria(TbServicio.class);
-        filtro.add(Restrictions.in("idClaseActividadT", idsClaseActividadServ));        
-        filtro.createAlias("tbConceptos","con");
-        filtro.add(Restrictions.eq("con.flagHabilitado", true));
-        filtro.setProjection(Projections.projectionList()
-                .add(Projections.property("numServicio"), "id")
-                .add(Projections.property("descripcion"), "descripcion")
-                .add(Projections.property("con.imponible"), "imponible"));
+    public List<TO_Servicio> obtenerServiciosPorClase(Session s, Integer... idsClaseActividadServ) {
+    	
+        String hql = """
+			SELECT new to.TO_Servicio(t.numServicio, t.descripcion, con.imponible)
+			FROM TbServicio AS t
+			INNER JOIN t.tbConceptos AS con
+			WHERE t.idClaseActividadT IN (:idsClaseActividadServ)
+			AND con.flagHabilitado = true
+		""";
+    	
+        Query filtro = s.createNamedQuery(hql, TbServicio.class);
+        filtro.setParameter("con.flagHabilitado", true);
+        filtro.setParameter("idsClaseActividadServ", idsClaseActividadServ);
         
         filtro.setResultTransformer(new AliasToBeanResultTransformer(TO_Servicio.class));
-
+        
         return filtro.list();
     }
 }

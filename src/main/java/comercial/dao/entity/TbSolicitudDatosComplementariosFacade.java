@@ -24,7 +24,7 @@ public class TbSolicitudDatosComplementariosFacade extends AbstractFacade<TbSoli
     public List<TbSolicitudDatosComplementarios> findByNumSolicitud(Session s,long numSolicitud){
         List<TbSolicitudDatosComplementarios> lista = null;
         try {
-             lista=s.createQuery("from TbSolicitudDatosComplementarios as o  where o.tbSolicitudDatosComplementariosPK.numSolicitud=?").setLong(0, numSolicitud).list();
+             lista=s.createQuery("from TbSolicitudDatosComplementarios as o  where o.tbSolicitudDatosComplementariosPK.numSolicitud=?").setParameter(0, numSolicitud).list();
         } catch (RuntimeException e) {
             throw e;
         }

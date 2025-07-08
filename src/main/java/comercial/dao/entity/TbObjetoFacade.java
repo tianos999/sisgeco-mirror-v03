@@ -6,7 +6,7 @@ package comercial.dao.entity;
 
 import comercial.entity.TbObjetoTipo;
 import java.util.List;
-import org.hibernate.Query;
+import org.hibernate.query.Query;
 import org.hibernate.Session;
 import pojo.ca_TableBeanBinding_ObjetoTipo;
 
@@ -19,7 +19,7 @@ public class TbObjetoFacade extends AbstractFacade<TbObjetoTipo> implements TbOb
     @Override
     public List<TbObjetoTipo> buscarObjeto(Session s, String idTabla) throws RuntimeException {
         List<TbObjetoTipo> obj = null;
-        obj = s.createQuery("from TbObjeto as o where  o.tbObjetoPK.idTabla= ?").setString(0, idTabla).list();
+        obj = s.createQuery("from TbObjeto as o where  o.tbObjetoPK.idTabla= ?").setParameter(0, idTabla).list();
         return obj;
     }
     
@@ -30,7 +30,7 @@ public class TbObjetoFacade extends AbstractFacade<TbObjetoTipo> implements TbOb
         try{
             
             Query q=s.getNamedQuery("ca_TableBeanBinding_ObjetoTipo.getSituacionConexion")
-                    .setString(0, nombreColumna);
+                    .setParameter(0, nombreColumna);
             lista=q.list();
         }catch(Exception e){
             throw new Exception("ERROR****:AL CARGAR EJECUCIONES POR DIAMETRO"+e.getMessage());
@@ -44,7 +44,7 @@ public class TbObjetoFacade extends AbstractFacade<TbObjetoTipo> implements TbOb
         TbObjetoTipo obj = null;
         List l = s.createQuery("from TbObjetoTipo as o"
                 + " where o.tbObjetoTipoPK.idObjetoTipo =? "
-                + " and o.tbObjetoTipoPK.idTablaTipo= ?").setString(0, idObjeto).setString(1, idTabla).list();
+                + " and o.tbObjetoTipoPK.idTablaTipo= ?").setParameter(0, idObjeto).setParameter(1, idTabla).list();
         if (l.size() > 0) {
             obj = (TbObjetoTipo) l.get(0);
         }

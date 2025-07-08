@@ -32,8 +32,6 @@ public class ContabilidadBusiness {
 
     @Autowired
     private ServicioUsuario servicioUsuario;
-    @Autowired
-    private ContabilidadDAO contabilidadDAO;
 
     public ContabilidadBusiness() {
     }
@@ -44,11 +42,13 @@ public class ContabilidadBusiness {
         TO_Respuesta rpta = new TO_Respuesta();
         try {
             s = Sesion.getSesionComercial();
-            List<TO_DepositoComercialesVoucherTarjetas> listaBD = s.createSQLQuery("SELECT * FROM sp_cob_montostarjetas(?)")
-                    .setDate(0, new Fecha(fecha).getDate())
-                    .setResultTransformer(Transformers.aliasToBean(TO_DepositoComercialesVoucherTarjetas.class))
-                    .list();
+            List<TO_DepositoComercialesVoucherTarjetas> listaBD = s.createNativeQuery("SELECT * FROM sp_cob_montostarjetas(?)")
+				.setParameter(0, new Fecha(fecha).getDate())
+				.setResultTransformer(Transformers.aliasToBean(TO_DepositoComercialesVoucherTarjetas.class))
+				.list();
+            
             JSONArray array = new JSONArray();
+            
             if (!listaBD.isEmpty()) {
                 for (TO_DepositoComercialesVoucherTarjetas o : listaBD) {
                     JSONObject jsono = new JSONObject();
@@ -89,10 +89,11 @@ public class ContabilidadBusiness {
         TO_Respuesta rpta = new TO_Respuesta();
         try {
             s = Sesion.getSesionComercial();
-            List<TO_DepositoComercialesVoucherTarjetas> listaBD = s.createSQLQuery("SELECT * FROM sp_cob_montos_reddigital(?)")
-                    .setDate(0, new Fecha(fecha).getDate())
-                    .setResultTransformer(Transformers.aliasToBean(TO_DepositoComercialesVoucherTarjetas.class))
-                    .list();
+            List<TO_DepositoComercialesVoucherTarjetas> listaBD = s.createNativeQuery("SELECT * FROM sp_cob_montos_reddigital(?)")
+	            .setParameter(0, new Fecha(fecha).getDate())
+	            .setResultTransformer(Transformers.aliasToBean(TO_DepositoComercialesVoucherTarjetas.class))
+	            .list();
+            
             JSONArray array = new JSONArray();
             if (!listaBD.isEmpty()) {
                 for (TO_DepositoComercialesVoucherTarjetas o : listaBD) {
@@ -132,8 +133,8 @@ public class ContabilidadBusiness {
         TO_Respuesta rpta = new TO_Respuesta();
         try {
             s = Sesion.getSesionComercial();
-            List<TO_DepositoComercialesVoucherTarjetas> listaBD = s.createSQLQuery("SELECT * FROM sp_cob_montos_scotiabank(?)")
-                    .setDate(0, new Fecha(fecha).getDate())
+            List<TO_DepositoComercialesVoucherTarjetas> listaBD = s.createNativeQuery("SELECT * FROM sp_cob_montos_scotiabank(?)")
+                    .setParameter(0, new Fecha(fecha).getDate())
                     .setResultTransformer(Transformers.aliasToBean(TO_DepositoComercialesVoucherTarjetas.class))
                     .list();
             JSONArray array = new JSONArray();
@@ -183,11 +184,11 @@ public class ContabilidadBusiness {
 
             s.save(tbDepositosComercialesVouchersTarjetas);
             s.flush();
-            Boolean existe = (Boolean) s.createSQLQuery("SELECT * FROM f_existe_depositotarjeta(?,?,?,?)")
-                    .setDate(0, tbDepositosComercialesVouchersTarjetas.getFecha())
-                    .setLong(1, tbDepositosComercialesVouchersTarjetas.getIdCorrLocalidad())
-                    .setLong(2, tbDepositosComercialesVouchersTarjetas.getIdCorrTipoPagoRecibo())
-                    .setInteger(3, tbDepositosComercialesVouchersTarjetas.getIdGrupoRecaudadorT())
+            Boolean existe = (Boolean) s.createNativeQuery("SELECT * FROM f_existe_depositotarjeta(?,?,?,?)")
+                    .setParameter(0, tbDepositosComercialesVouchersTarjetas.getFecha())
+                    .setParameter(1, tbDepositosComercialesVouchersTarjetas.getIdCorrLocalidad())
+                    .setParameter(2, tbDepositosComercialesVouchersTarjetas.getIdCorrTipoPagoRecibo())
+                    .setParameter(3, tbDepositosComercialesVouchersTarjetas.getIdGrupoRecaudadorT())
                     .uniqueResult();
             if (existe) {
 
@@ -235,11 +236,11 @@ public class ContabilidadBusiness {
                 }
             }
 
-            Boolean existe = (Boolean) s.createSQLQuery("SELECT * FROM f_existe_depositotarjeta(?,?,?,?)")
-                    .setDate(0, fecha)
-                    .setLong(1, idLocalidad)
-                    .setLong(2, idTipoPago)
-                    .setInteger(3, idGrupo)
+            Boolean existe = (Boolean) s.createNativeQuery("SELECT * FROM f_existe_depositotarjeta(?,?,?,?)")
+                    .setParameter(0, fecha)
+                    .setParameter(1, idLocalidad)
+                    .setParameter(2, idTipoPago)
+                    .setParameter(3, idGrupo)
                     .uniqueResult();
             if (!existe) {
                 Integer actualizaRecaudacionDiario = actualizarIdCorrDepositoTarjetaRecaudacionDiario(s, fecha, idLocalidad, idTipoPago, new Long(0), "",idGrupo);
@@ -270,13 +271,13 @@ public class ContabilidadBusiness {
 
         Integer retorno = null;
         try {
-            retorno = (Integer) s.createSQLQuery("SELECT * FROM sp_actualizar_id_deposito_tarjeta_recaudacion_diaria(?,?,?,?,?,?)")
-                    .setDate(0, fecha)
-                    .setLong(1, idLocalidad)
-                    .setLong(2, idTipoPago)
-                    .setLong(3, valor)
-                    .setString(4, idTarjetaAdicional)
-                    .setInteger(5, idGrupo)
+            retorno = (Integer) s.createNativeQuery("SELECT * FROM sp_actualizar_id_deposito_tarjeta_recaudacion_diaria(?,?,?,?,?,?)")
+                    .setParameter(0, fecha)
+                    .setParameter(1, idLocalidad)
+                    .setParameter(2, idTipoPago)
+                    .setParameter(3, valor)
+                    .setParameter(4, idTarjetaAdicional)
+                    .setParameter(5, idGrupo)
                     .uniqueResult();
         } catch (Exception e) {
             verlog.warn(e.toString(), e);
@@ -289,10 +290,10 @@ public class ContabilidadBusiness {
 
         Integer retorno = null;
         try {
-            retorno = (Integer) s.createSQLQuery("SELECT * FROM sp_actualizar_id_deposito_tarjeta_recaudacion_diaria_idrd(?,?,?)")
-                    .setLong(0, idRD)
-                    .setLong(1, idDeposito)
-                    .setString(2, idTarjetaAdicional)
+            retorno = (Integer) s.createNativeQuery("SELECT * FROM sp_actualizar_id_deposito_tarjeta_recaudacion_diaria_idrd(?,?,?)")
+                    .setParameter(0, idRD)
+                    .setParameter(1, idDeposito)
+                    .setParameter(2, idTarjetaAdicional)
                     .uniqueResult();
         } catch (Exception e) {
             verlog.warn(e.toString(), e);
@@ -305,13 +306,13 @@ public class ContabilidadBusiness {
 
         Integer retorno = null;
         try {
-            retorno = (Integer) s.createSQLQuery("SELECT * FROM sp_actualizar_id_deposito_tarjeta_recaudacion_diaria_sustento(?,?,?,?,?,?)")
-                    .setDate(0, fecha)
-                    .setLong(1, idLocalidad)
-                    .setLong(2, idTipoPago)
-                    .setLong(3, valor)
-                    .setString(4, idTarjetaAdicional)
-                    .setInteger(5, idGrupo)
+            retorno = (Integer) s.createNativeQuery("SELECT * FROM sp_actualizar_id_deposito_tarjeta_recaudacion_diaria_sustento(?,?,?,?,?,?)")
+                    .setParameter(0, fecha)
+                    .setParameter(1, idLocalidad)
+                    .setParameter(2, idTipoPago)
+                    .setParameter(3, valor)
+                    .setParameter(4, idTarjetaAdicional)
+                    .setParameter(5, idGrupo)
                     .uniqueResult();
         } catch (Exception e) {
             verlog.warn(e.toString(), e);
@@ -325,10 +326,10 @@ public class ContabilidadBusiness {
         Integer retorno = null;
 
         try {
-            retorno = (Integer) s.createSQLQuery("SELECT * FROM sp_actualizar_id_deposito_tarjeta_recaudacion_diaria_sustento_idrds(?,?,?)")
-                    .setLong(0, idRDS)
-                    .setLong(1, idDeposito)
-                    .setString(2, idTarjetaAdicional)
+            retorno = (Integer) s.createNativeQuery("SELECT * FROM sp_actualizar_id_deposito_tarjeta_recaudacion_diaria_sustento_idrds(?,?,?)")
+                    .setParameter(0, idRDS)
+                    .setParameter(1, idDeposito)
+                    .setParameter(2, idTarjetaAdicional)
                     .uniqueResult();
         } catch (Exception e) {
             verlog.warn(e.toString(), e);
@@ -344,13 +345,14 @@ public class ContabilidadBusiness {
         Parametro param = Parametro.getTarjetaAdicional(idTarjetaAdicional);
         try {
             s = Sesion.getSesionComercial();
-            List<TO_RecibosMastercardDepositosComerciales> listaBD = s.createSQLQuery("SELECT * FROM sp_con_recibostarjetasmatercard(?,?,?,?)")
-                    .setDate(0, new Fecha(fecha).getDate())
-                    .setInteger(1, idLocalidad)
-                    .setString(2, idTarjetaAdicional)
-                    .setInteger(3, idGrupo)
-                    .setResultTransformer(Transformers.aliasToBean(TO_RecibosMastercardDepositosComerciales.class))
-                    .list();
+            List<TO_RecibosMastercardDepositosComerciales> listaBD = s.createNativeQuery("SELECT * FROM sp_con_recibostarjetasmatercard(?,?,?,?)")
+                .setParameter(0, new Fecha(fecha).getDate())
+                .setParameter(1, idLocalidad)
+                .setParameter(2, idTarjetaAdicional)
+                .setParameter(3, idGrupo)
+                .setResultTransformer(Transformers.aliasToBean(TO_RecibosMastercardDepositosComerciales.class))
+                .list();
+            
             JSONArray array = new JSONArray();
             if (!listaBD.isEmpty()) {
                 for (TO_RecibosMastercardDepositosComerciales o : listaBD) {
@@ -448,9 +450,9 @@ public class ContabilidadBusiness {
         TO_Respuesta rpta = new TO_Respuesta();
         try {
             s = Sesion.getSesionComercial();
-            List<TO_RecibosMastercardDepositosComerciales> listaBD = s.createSQLQuery("SELECT * FROM sp_con_recibostarjetavisanet(?,?)")
-                    .setDate(0, new Fecha(fecha).getDate())
-                    .setInteger(1, idLocalidad)
+            List<TO_RecibosMastercardDepositosComerciales> listaBD = s.createNativeQuery("SELECT * FROM sp_con_recibostarjetavisanet(?,?)")
+                    .setParameter(0, new Fecha(fecha).getDate())
+                    .setParameter(1, idLocalidad)
                     .setResultTransformer(Transformers.aliasToBean(TO_RecibosMastercardDepositosComerciales.class))//Usamos la misma clase de recibos en mastercard
                     .list();
             JSONArray array = new JSONArray();
@@ -488,9 +490,9 @@ public class ContabilidadBusiness {
         TO_Respuesta rpta = new TO_Respuesta();
         try {
             s = Sesion.getSesionComercial();
-            List<TO_RecibosMastercardDepositosComerciales> listaBD = s.createSQLQuery("SELECT * FROM sp_con_recibos_reddigital(?,?)")
-                    .setDate(0, new Fecha(fecha).getDate())
-                    .setInteger(1, idLocalidad)
+            List<TO_RecibosMastercardDepositosComerciales> listaBD = s.createNativeQuery("SELECT * FROM sp_con_recibos_reddigital(?,?)")
+                    .setParameter(0, new Fecha(fecha).getDate())
+                    .setParameter(1, idLocalidad)
                     .setResultTransformer(Transformers.aliasToBean(TO_RecibosMastercardDepositosComerciales.class))//Usamos la misma clase de recibos en mastercard
                     .list();
             JSONArray array = new JSONArray();
@@ -528,9 +530,9 @@ public class ContabilidadBusiness {
         TO_Respuesta rpta = new TO_Respuesta();
         try {
             s = Sesion.getSesionComercial();
-            List<TO_RecibosMastercardDepositosComerciales> listaBD = s.createSQLQuery("SELECT * FROM sp_con_recibos_scotiabank(?,?)")
-                    .setDate(0, new Fecha(fecha).getDate())
-                    .setInteger(1, idLocalidad)
+            List<TO_RecibosMastercardDepositosComerciales> listaBD = s.createNativeQuery("SELECT * FROM sp_con_recibos_scotiabank(?,?)")
+                    .setParameter(0, new Fecha(fecha).getDate())
+                    .setParameter(1, idLocalidad)
                     .setResultTransformer(Transformers.aliasToBean(TO_RecibosMastercardDepositosComerciales.class))//Usamos la misma clase de recibos en mastercard
                     .list();
             JSONArray array = new JSONArray();

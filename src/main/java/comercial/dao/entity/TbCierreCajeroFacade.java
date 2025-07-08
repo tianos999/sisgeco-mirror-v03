@@ -14,13 +14,11 @@ import helper.Fecha;
 import java.util.Calendar;
 import java.util.Date;
 import java.util.List;
-import org.hibernate.Criteria;
 import org.hibernate.FetchMode;
 import org.hibernate.HibernateException;
 import org.hibernate.Session;
 import org.hibernate.Transaction;
-import org.hibernate.criterion.Expression;
-import org.hibernate.criterion.Restrictions;
+import org.hibernate.query.Query;
 
 /**
  *
@@ -40,20 +38,40 @@ public class TbCierreCajeroFacade extends AbstractFacade<TbCierreCajero> impleme
         fi.add(Calendar.DATE, -1);
         Calendar ff = f.getCalendar();
         ff.add(Calendar.DATE, 1);
+        
+        String hql01 = """
+			SELECT r.tbRecaudadorPK.idCorrOficinaRecaudacion 
+			FROM TbRecaudador r 
+			WHERE r.tbRecaudadorPK.dniRecaudador = ?0""";
+        
         //PARA CONTEMPLAR CASO EN QUE RECAUDADOR PUEDE COBRAR EN MAS DE UNA OFICINA POR DIA
-        Long idCorrOficinaRecaudacion = (Long) (s.createQuery("select r.tbRecaudadorPK.idCorrOficinaRecaudacion from TbRecaudador r where r.tbRecaudadorPK.dniRecaudador = ?").setString(0, dniRecaudador).uniqueResult());
-//        System.out.println("idCorrOficinaRecaudacion : " + idCorrOficinaRecaudacion);        
-        Criteria criteriaCierreCajero = s.createCriteria(TbCierreCajero.class);
-        criteriaCierreCajero.add(Expression.eq("dniRecaudador", dniRecaudador));        
-        criteriaCierreCajero.add(Expression.between("fecha", fi.getTime(), ff.getTime()));        
-        criteriaCierreCajero.add(Restrictions.eq("idCorrOficinaRecaudacion", idCorrOficinaRecaudacion));
+        Long idCorrOficinaRecaudacion = (Long) (
+    		s.createQuery(hql01)
+    		.setParameter(0, dniRecaudador)
+    		.uniqueResult()
+		);
+        
+        String hql02 = """
+			FROM TbCierreCajero tcc 
+			WHERE tcc.tbCierreCajeroPK.dniRecaudador = :dniRecaudador 
+			AND tcc.tbCierreCajeroPK.fechaProceso BETWEEN :fechaInicio AND :fechaFin 
+			AND tcc.tbCierreCajeroPK.idCorrOficinaRecaudacion = :idCorrOficinaRecaudacion""";
+        
+        Query criteriaCierreCajero = s.createQuery(hql02, TbCierreCajero.class);
+        criteriaCierreCajero.setParameter("dniRecaudador", dniRecaudador, String.class);
+        criteriaCierreCajero.setParameter("fechaInicio", fi.getTime(), String.class);
+        criteriaCierreCajero.setParameter("fechaFin", ff.getTime(), String.class);
+        criteriaCierreCajero.setParameter("idCorrOficinaRecaudacion", idCorrOficinaRecaudacion);
+        
         List<TbCierreCajero> lista = criteriaCierreCajero.list();
+        
         if (lista != null && !lista.isEmpty()) {
             if (lista.size() > 1) {
                 throw new ExceptionComercial("EXISTE MAS DE UN CIERRE DE CAJA DIARIO PARA EL RECAUDADOR: " + dniRecaudador + ", EN LA FECHA: " + (new Fecha(dia)).getFecha());
             }
             tbCierreCajero = lista.get(0);
         }
+        
         return tbCierreCajero;
     }
 
@@ -63,14 +81,12 @@ public class TbCierreCajeroFacade extends AbstractFacade<TbCierreCajero> impleme
         try {
             tx = s.beginTransaction();
             tx.begin();
-            //Date dateProceso = Calendar.getInstance().getTime();
-            //tbCierreCajero.setFechaProceso(dateProceso);//seteado en BusinessBeanBindingRecaudacion
             s.persist(tbCierreCajero);
             s.flush();
             for (TbRecaudacionDiaria tbRecaudacionDiaria : lista) {
                 if (!tbRecaudacionDiaria.isFlagSaneamiento()) {
                     tbRecaudacionDiaria.setTbCierreCajero(tbCierreCajero);
-                    s.update(tbRecaudacionDiaria);
+                    s.merge(tbRecaudacionDiaria);
                     s.flush();
                 }
 
@@ -78,7 +94,7 @@ public class TbCierreCajeroFacade extends AbstractFacade<TbCierreCajero> impleme
             if (tbCierreCajeroAutorizado != null) {
                 tbCierreCajeroAutorizado.setFlagPendiente(false);
                 tbCierreCajeroAutorizado.setFechaCierre(tbCierreCajero.getFechaProceso());
-                s.update(tbCierreCajeroAutorizado);
+                s.merge(tbCierreCajeroAutorizado);
                 s.flush();
             }
             tx.commit();
@@ -99,8 +115,14 @@ public class TbCierreCajeroFacade extends AbstractFacade<TbCierreCajero> impleme
         fi.add(Calendar.DATE, -1);
         Calendar ff = f.getCalendar();
         ff.add(Calendar.DATE, 1);
-        Criteria criteria = s.createCriteria(TbCierreCajero.class);
-        criteria.add(Expression.between("fecha", fi.getTime(), ff.getTime()));
+        
+        String hql = """
+        	FROM TbCierreCajero tcc 
+			WHERE tcc.tbCierreCajeroPK.fechaProceso BETWEEN :fechaInicio AND :fechaFin""";
+        
+        Query criteria = s.createQuery(hql, TbCierreCajero.class);
+        criteria.setParameter("fechaInicio", fi.getTime(), String.class);
+        criteria.setParameter("fechaFin", ff.getTime(), String.class);
         lista = criteria.list();
         return lista;
     }
@@ -113,9 +135,16 @@ public class TbCierreCajeroFacade extends AbstractFacade<TbCierreCajero> impleme
         fi.add(Calendar.DATE, -1);
         Calendar ff = f.getCalendar();
         ff.add(Calendar.DATE, 1);
-        Criteria criteria = s.createCriteria(TbCierreCajero.class);
-        criteria.add(Expression.eq("idCorrOficinaRecaudacion", idCorrOficinaRecaudacion));
-        criteria.add(Expression.between("fecha", fi.getTime(), ff.getTime()));
+        
+        String hql = """
+			FROM TbCierreCajero tcc
+			WHERE tcc.tbCierreCajeroPK.idCorrOficinaRecaudacion = :idCorrOficinaRecaudacion
+    		AND tcc.tbCierreCajeroPK.fechaProceso BETWEEN :fechaInicio AND :fechaFin""";
+        
+        Query criteria = s.createQuery(hql, TbCierreCajero.class);
+        criteria.setParameter("idCorrOficinaRecaudacion", idCorrOficinaRecaudacion);
+        criteria.setParameter("fechaInicio", fi.getTime(), String.class);
+        criteria.setParameter("fechaFin", ff.getTime(), String.class);
         lista = criteria.list();
         return lista;
     }

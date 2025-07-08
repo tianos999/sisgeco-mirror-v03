@@ -22,7 +22,7 @@ public class TbResultadoFacade extends AbstractFacade<TbResultados> implements T
     public List<TbResultados> findAllByAccion(Session s, Long idAccion ) throws Exception{
         List<TbResultados> lista = null;
         try {                        
-            lista=s.createQuery("from TbResultados as o where o.idAccion =?").setLong(0, idAccion).list();            
+            lista=s.createQuery("from TbResultados as o where o.idAccion =?").setParameter(0, idAccion).list();            
         } catch (Exception e) {            
             throw e;
         }

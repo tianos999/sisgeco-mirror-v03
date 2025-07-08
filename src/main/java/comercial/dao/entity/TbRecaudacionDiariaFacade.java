@@ -1,7 +1,3 @@
-/*
- * To change this template, choose Tools | Templates
- * and open the template in the editor.
- */
 package comercial.dao.entity;
 
 import comercial.entity.TbCierreCajero;
@@ -13,13 +9,8 @@ import java.util.ArrayList;
 import java.util.Calendar;
 import java.util.Date;
 import java.util.List;
-import org.hibernate.Criteria;
-import org.hibernate.Hibernate;
-import org.hibernate.Query;
-import org.hibernate.SQLQuery;
+import org.hibernate.query.Query;
 import org.hibernate.Session;
-import org.hibernate.criterion.Order;
-import org.hibernate.criterion.Restrictions;
 import pojo.RecaudacionDiaria;
 
 /**
@@ -41,12 +32,20 @@ public class TbRecaudacionDiariaFacade extends AbstractFacade<TbRecaudacionDiari
         Calendar ff = f.getCalendar();
         ff.add(Calendar.DATE, 1);
         //PARA CONTEMPLAR CASO EN QUE RECAUDADOR PUEDE COBRAR EN MAS DE UNA OFICINA POR DIA
-        Long idCorrOficinaRecaudacion = (Long) (s.createQuery("select r.tbRecaudadorPK.idCorrOficinaRecaudacion from TbRecaudador r where r.tbRecaudadorPK.dniRecaudador = ?").setString(0, dniRecaudador).uniqueResult());
-        Criteria criteria = s.createCriteria(TbRecaudacionDiaria.class);
-        criteria.add(Restrictions.eq("dniRecaudador", dniRecaudador));
-        criteria.add(Restrictions.between("fecha", fi.getTime(), ff.getTime()));
-        criteria.add(Restrictions.eq("idCorrOficinaRecaudacion", idCorrOficinaRecaudacion));
+        Long idCorrOficinaRecaudacion = (Long) (s.createQuery("select r.tbRecaudadorPK.idCorrOficinaRecaudacion from TbRecaudador r where r.tbRecaudadorPK.dniRecaudador = ?").setParameter(0, dniRecaudador).uniqueResult());
+        
+        String hql = """
+    		from TbRecaudacionDiaria as o 
+    		where o.dniRecaudador = :dniRecaudador 
+    		and o.fecha between :fechaInicio and :fechaFin and o.idCorrOficinaRecaudacion = :idCorrOficinaRecaudacion""";
+        
+        Query criteria = s.createQuery(hql, TbRecaudacionDiaria.class);
+        criteria.setParameter("dniRecaudador", dniRecaudador);
+        criteria.setParameter("fechaInicio", fi.getTime());
+        criteria.setParameter("fechaFin", ff.getTime());
+        criteria.setParameter("idCorrOficinaRecaudacion", idCorrOficinaRecaudacion);
         lista = criteria.list();
+        
         return lista;
     }
 
@@ -58,10 +57,20 @@ public class TbRecaudacionDiariaFacade extends AbstractFacade<TbRecaudacionDiari
         fi.add(Calendar.DATE, -1);
         Calendar ff = f.getCalendar();
         ff.add(Calendar.DATE, 1);
-        Criteria criteria = s.createCriteria(TbRecaudacionDiaria.class);
-        criteria.add(Restrictions.eq("idCorrOficinaRecaudacion", idCorrOficinaRecaudacion));
-        criteria.add(Restrictions.between("fecha", fi.getTime(), ff.getTime()));
+        
+        String hql = """
+			from TbRecaudacionDiaria as o
+			where o.idCorrOficinaRecaudacion = :idCorrOficinaRecaudacion
+			and o.fecha between :fechaInicio and :fechaFin
+			order by o.fecha, o.dniRecaudador
+    		""";
+        
+        Query criteria = s.createQuery(hql, TbRecaudacionDiaria.class);
+        criteria.setParameter("idCorrOficinaRecaudacion", idCorrOficinaRecaudacion);
+        criteria.setParameter("fechaInicio", fi.getTime());
+        criteria.setParameter("fechaFin", ff.getTime());
         lista = criteria.list();
+        
         return lista;
     }
 
@@ -71,15 +80,19 @@ public class TbRecaudacionDiariaFacade extends AbstractFacade<TbRecaudacionDiari
         List<String> listaDnis = null;
         String sql = "select distinct dni_recaudador from tb_recaudacion_diaria where id_corr_oficina_recaudacion= " + idCorrOficinaRecaudacion + " and fecha = '" + f.getFecha() + "'";
         verlog.debug(sql);
-        SQLQuery query = s.createSQLQuery(sql);
-        query.addScalar("dni_recaudador", Hibernate.STRING);
+        
+        Query query = s.createNativeQuery(sql);
+        //query.addScalar("dni_recaudador", Hibernate.STRING); // TODO JAFETH
+        
         List list = query.list();
+        
         if (list != null) {
             listaDnis = new ArrayList<String>(list.size());
             for (Object object : list) {
                 listaDnis.add(object.toString());
             }
         }
+        
         return listaDnis;
     }
 
@@ -90,9 +103,21 @@ public class TbRecaudacionDiariaFacade extends AbstractFacade<TbRecaudacionDiari
         instance.setTime(dia);
         Funciones.setHoraCero(instance);
         dia.setTime(instance.getTimeInMillis());
-        Query createQuery = s.createQuery("from TbRecaudacionDiaria as o where o.dniRecaudador = :dni and o.fecha <= :fecha order by fecha desc").setString("dni", dniRecaudador).setDate("fecha", dia).setMaxResults(1);
+        
+        String hql = """
+    		from TbRecaudacionDiaria as o 
+    		where o.dniRecaudador = :dni 
+    		and o.fecha <= :fecha 
+    		order by fecha desc
+    		""";
+        
+        Query createQuery = s.createQuery(hql, TbRecaudacionDiaria.class)
+    		.setParameter("dni", dniRecaudador)
+    		.setParameter("fecha", dia)
+    		.setMaxResults(1);
        
         Object uniqueResult = createQuery.uniqueResult();
+        
         if(uniqueResult!= null){
             tbRecaudacionDiaria = (TbRecaudacionDiaria) uniqueResult;
         }
@@ -106,7 +131,18 @@ public class TbRecaudacionDiariaFacade extends AbstractFacade<TbRecaudacionDiari
         instance.setTime(dia);
         Funciones.setHoraCero(instance);
         dia.setTime(instance.getTimeInMillis());
-        Query createQuery = s.createQuery("from TbRecaudacionDiaria as o where o.idCorrOficinaRecaudacion = :idOficina and o.fecha <= :fecha order by fecha desc").setLong("idOficina", idOficina).setDate("fecha", dia).setMaxResults(1);
+        
+        String hql = """
+    		from TbRecaudacionDiaria as o 
+    		where o.idCorrOficinaRecaudacion = :idOficina 
+    		and o.fecha <= :fecha 
+    		order by fecha desc
+    		""";
+        
+        Query createQuery = s.createQuery("")
+    		.setParameter("idOficina", idOficina)
+    		.setParameter("fecha", dia)
+    		.setMaxResults(1);
        
         Object uniqueResult = createQuery.uniqueResult();
         if(uniqueResult!= null){
@@ -118,8 +154,12 @@ public class TbRecaudacionDiariaFacade extends AbstractFacade<TbRecaudacionDiari
     @Override
     public Long buscarTbRecaudacionDiariaPorTicket(Session s, Long idCorrTicket) throws RuntimeException{
         Long numTicket=null;
-        Query q = s.createQuery("from TbRecaudacionDiaria as o where o.idCorrTicket = :idCorrTicket").setLong("idCorrTicket", idCorrTicket).setMaxResults(1);        
+        Query q = s.createQuery("from TbRecaudacionDiaria as o where o.idCorrTicket = :idCorrTicket")
+    		.setParameter("idCorrTicket", idCorrTicket)
+    		.setMaxResults(1);
+        
         TbRecaudacionDiaria rd= (TbRecaudacionDiaria)q.uniqueResult();
+        
         if(rd!=null)numTicket=rd.getIdCorrTicket();
         return  numTicket;
     }
@@ -128,56 +168,113 @@ public class TbRecaudacionDiariaFacade extends AbstractFacade<TbRecaudacionDiari
     public RecaudacionDiaria obtenerDatosArchivoBcoProcesado(Session s, String planillaEntFin, Integer idEntFin) throws Exception{
         RecaudacionDiaria datos = null;
         TbRecaudacionDiaria trd;
-        trd = (TbRecaudacionDiaria)s.createQuery("FROM TbRecaudacionDiaria t "
-                +" WHERE t.planillaEntidadFinanciera = :planillaEntFin AND id_entidad_financiera = :idEntFin ")
-                .setString("planillaEntFin", planillaEntFin).setShort("idEntFin", idEntFin.shortValue()).setMaxResults(1)
+        
+        String hql = """
+			FROM TbRecaudacionDiaria t "
+			WHERE t.planillaEntidadFinanciera = :planillaEntFin 
+			AND id_entidad_financiera = :idEntFin
+			""";
+        
+        trd = (TbRecaudacionDiaria)s.createQuery(hql)
+                .setParameter("planillaEntFin", planillaEntFin)
+                .setParameter("idEntFin", idEntFin.shortValue())
+                .setMaxResults(1)
                 .uniqueResult();
+        
         if(trd != null){
             datos = new RecaudacionDiaria();
             datos.setDniRecaudador(trd.getDniRecaudador());
             datos.setFecha(trd.getFecha());
         }
-        return datos;        
+        
+        return datos;
     }
     
     @Override
     public TbRecaudacionDiaria buscarTbRecaudacionDiariaPorCodigoRecibo(Session s, Integer idTipoDoc, String serie, String codigo, String verificacion) throws RuntimeException{
         TbRecaudacionDiaria tbRecaudacionDiaria;
-        tbRecaudacionDiaria = (TbRecaudacionDiaria)s.createCriteria(TbRecaudacionDiaria.class)
-                .add(Restrictions.eq("idTipoDocumentoPagado", idTipoDoc)).add(Restrictions.eq("documentoSerie", serie))
-                .add(Restrictions.eq("documentoCodigo", codigo)).add(Restrictions.eq("documentoVerificacion", verificacion))
-                .addOrder(Order.desc("idCorrTicket")).setMaxResults(1).uniqueResult();
+        
+        String hql = """
+			FROM TbRecaudacionDiaria t
+			WHERE t.idTipoDocumentoPagado = :idTipoDocumentoPagado
+			AND t.documentoSerie = :documentoSerie
+			AND t.documentoCodigo = :documentoCodigo
+			AND t.documentoVerificacion = :documentoVerificacion
+			ORDER BY t.idCorrTicket DESC
+			""";
+        
+        tbRecaudacionDiaria = (TbRecaudacionDiaria) s.createQuery(hql, TbRecaudacionDiaria.class)
+                .setParameter("idTipoDocumentoPagado", idTipoDoc)
+                .setParameter("documentoSerie", serie)
+                .setParameter("documentoCodigo", codigo)
+                .setParameter("documentoVerificacion", verificacion)
+                .setMaxResults(1)
+                .uniqueResult();
+                
         return  tbRecaudacionDiaria;
     }
     
     @Override
-    public TbRecaudacionDiaria buscarPorTicket(Session s, Long idCorrTicket) throws RuntimeException{
-        return (TbRecaudacionDiaria)s.createCriteria(TbRecaudacionDiaria.class)
-                .add(Restrictions.eq("idCorrTicket", idCorrTicket))
-                .addOrder(Order.asc("idCorrRecaudacionDiaria")).setMaxResults(1).uniqueResult();
+    public TbRecaudacionDiaria buscarPorTicket(Session s, Long idCorrTicket) throws RuntimeException {
+    	
+        String hql = """
+			FROM TbRecaudacionDiaria t
+			WHERE t.idCorrTicket = :idCorrTicket
+			ORDER BY t.idCorrRecaudacionDiaria ASC
+			""";
+    	
+        return (TbRecaudacionDiaria) s.createQuery(hql, TbRecaudacionDiaria.class)
+                .setParameter("idCorrTicket", idCorrTicket)
+                .setMaxResults(1)
+                .uniqueResult();
     }
     
     @Override
     public TbRecaudacionDiaria buscarPorDocumento(Session s, String serie, String codigo, String verificacion) throws RuntimeException {
-        return (TbRecaudacionDiaria) s.createCriteria(TbRecaudacionDiaria.class)
-                .add(Restrictions.eq("documentoSerie", serie))
-                .add(Restrictions.eq("documentoCodigo", codigo))
-                .add(Restrictions.eq("documentoVerificacion", verificacion))
-                .addOrder(Order.asc("idCorrRecaudacionDiaria")).setMaxResults(1).uniqueResult();
+        
+        String hql = """
+			FROM TbRecaudacionDiaria t
+			WHERE t.documentoSerie = :documentoSerie
+			AND t.documentoCodigo = :documentoCodigo
+			AND t.documentoVerificacion = :documentoVerificacion
+			ORDER BY t.idCorrRecaudacionDiaria ASC
+			""";
+    	
+    	return (TbRecaudacionDiaria) s.createQuery(hql, TbRecaudacionDiaria.class)
+                .setParameter("documentoSerie", serie)
+                .setParameter("documentoCodigo", codigo)
+                .setParameter("documentoVerificacion", verificacion)
+                .setMaxResults(1)
+                .uniqueResult();
     }
     
     @Override
     public List<TbRecaudacionDiaria> obtenerRecibosPorTicket(Session s, Long idCorrTicket)throws Exception{
-        return s.createCriteria(TbRecaudacionDiaria.class)
-                .add(Restrictions.eq("idCorrTicket", idCorrTicket))
-                .addOrder(Order.asc("idCorrRecaudacionDiaria")).list();
+        
+        String hql = """
+			FROM TbRecaudacionDiaria t
+			WHERE t.idCorrTicket = :idCorrTicket
+			order by t.idCorrRecaudacionDiaria ASC
+			""";
+    	
+    	return s.createQuery(hql, TbRecaudacionDiaria.class)
+			.setParameter("idCorrTicket", idCorrTicket)
+			.list();
     }
     
     @Override
     public List<TbRecaudacionDiaria> obtenerRecaudacionPorDepositoYRecaudador(Session s, Long idCorrDeposito, String dniRecaudador)throws Exception{
-        return s.createCriteria(TbRecaudacionDiaria.class)
-                .add(Restrictions.eq("tbDepositosComerciales.idCorrDepositosComerciales", idCorrDeposito))
-                .add(Restrictions.eq("dniRecaudador", dniRecaudador)).list();
+        
+        String hql = """
+			FROM TbRecaudacionDiaria t
+			WHERE t.idCorrTicket = :idCorrTicket
+			order by t.idCorrRecaudacionDiaria ASC
+			""";
+    	
+    	return s.createQuery(hql, TbRecaudacionDiaria.class)
+			.setParameter("tbDepositosComerciales.idCorrDepositosComerciales", idCorrDeposito)
+			.setParameter("dniRecaudador", dniRecaudador)
+			.list();
     }
     
     @Override
@@ -200,10 +297,20 @@ public class TbRecaudacionDiariaFacade extends AbstractFacade<TbRecaudacionDiari
         fi.add(Calendar.DATE, -1);
         Calendar ff = f.getCalendar();
         ff.add(Calendar.DATE, 1);
-        Criteria criteria = s.createCriteria(TbRecaudacionDiaria.class);
-        criteria.add(Restrictions.eq("idCorrOficinaRecaudacion", idCorrOficinaRecaudacion));
-        criteria.add(Restrictions.between("fecha", fi.getTime(), ff.getTime()));
+        
+        String hql = """
+			from TbRecaudacionDiaria as o
+			where o.idCorrOficinaRecaudacion = :idCorrOficinaRecaudacion
+			and o.fecha between :fechaInicio and :fechaFin
+			order by o.fecha, o.dniRecaudador
+			""";
+        
+        Query criteria = s.createQuery(hql, TbRecaudacionDiaria.class);
+        criteria.setParameter("idCorrOficinaRecaudacion", idCorrOficinaRecaudacion);
+        criteria.setParameter("fechaInicio", fi.getTime());
+        criteria.setParameter("fechaFin", ff.getTime());
         lista = criteria.list();
+        
         if(lista!= null && !lista.isEmpty()){
             String dniRecaudadorElectronico_VISANET = Parametro.codRecaudadorVISANET.getVal();
             String dniRecaudadorElectronico_CAJAPIURA = Parametro.codRecaudadorCAJAPIURA.getVal();
@@ -227,6 +334,7 @@ public class TbRecaudacionDiariaFacade extends AbstractFacade<TbRecaudacionDiari
             cajeroElectronicoBANCOCONTINENTAL = this.cajeroElectronicoCerroCajaSegunDiaACerrar(s, dniRecaudadorElectronico_BANCOCONTINENTAL, dia);
             cajeroElectronicoAPPGOTITAS = this.cajeroElectronicoCerroCajaSegunDiaACerrar(s, dniRecaudadorElectronico_APPGOTITAS, dia);
             cajeroElectronicoCAJAAREQUIPA = this.cajeroElectronicoCerroCajaSegunDiaACerrar(s, dniRecaudadorElectronico_CAJAAREQUIPA, dia);
+            
             for(TbRecaudacionDiaria tbRecaudacionDiaria : lista){
                 String dniRecaudador = tbRecaudacionDiaria.getDniRecaudador();
                 Parametro parametro = Parametro.getRecaudadorElectronico(dniRecaudador);
@@ -294,7 +402,7 @@ public class TbRecaudacionDiariaFacade extends AbstractFacade<TbRecaudacionDiari
         Boolean cerroCaja = Boolean.FALSE;
         TbCierreCajero ultimoCierreCajero;
         ultimoCierreCajero = (TbCierreCajero) s.createQuery("from TbCierreCajero as o where o.dniRecaudador=? order by o.idCorrCierreOperador desc ")
-                .setString(0, dniCajero).setMaxResults(1).uniqueResult();
+                .setParameter(0, dniCajero).setMaxResults(1).uniqueResult();
         if (ultimoCierreCajero != null) {
             String fechaCierre = new Fecha(diaACerrar).getFecha();
             String fechaUltimoCierreCajero = new Fecha(ultimoCierreCajero.getFecha()).getFecha();

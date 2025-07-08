@@ -20,7 +20,7 @@ public class TbOrdenTrabajoFacade extends AbstractFacade<TbOrdenTrabajo> impleme
     @Override
     public TbOrdenTrabajo findByProblema(Session s, long idCorrProblema) {
         TbOrdenTrabajo tbOrdenTrabajo = null;
-        Object uniqueResult = s.createQuery("SELECT t FROM TbOrdenTrabajo t WHERE t.tbProblema.idCorrTbProblemas = :idCorrTbProblemas").setLong("idCorrTbProblemas", idCorrProblema).uniqueResult();
+        Object uniqueResult = s.createQuery("SELECT t FROM TbOrdenTrabajo t WHERE t.tbProblema.idCorrTbProblemas = :idCorrTbProblemas").setParameter("idCorrTbProblemas", idCorrProblema).uniqueResult();
         if (uniqueResult != null) {
             tbOrdenTrabajo = (TbOrdenTrabajo) uniqueResult;
         }

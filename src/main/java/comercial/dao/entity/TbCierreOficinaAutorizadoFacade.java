@@ -6,7 +6,6 @@ package comercial.dao.entity;
 
 import comercial.entity.TbCierreOficinaAutorizado;
 import org.hibernate.Session;
-import org.hibernate.criterion.Expression;
 
 /**
  *
@@ -20,10 +19,18 @@ public class TbCierreOficinaAutorizadoFacade extends AbstractFacade<TbCierreOfic
 
     @Override
     public TbCierreOficinaAutorizado buscarOficinaPendiente(Session s, long idOficina) {
-        TbCierreOficinaAutorizado tbCierreCajeroAutorizado = (TbCierreOficinaAutorizado) s.createCriteria(TbCierreOficinaAutorizado.class).
-                add(Expression.eq("idCorrOficinaRecaudacion", idOficina)).
-                add(Expression.eq("flagPendiente", true)).
-                setMaxResults(1).uniqueResult();
+    	
+    	String hql = """
+			FROM TbCierreOficinaAutorizado t 
+			WHERE t.idCorrOficinaRecaudacion = :idCorrOficinaRecaudacion 
+			AND t.flagPendiente = :flagPendiente""";
+    	
+        TbCierreOficinaAutorizado tbCierreCajeroAutorizado = (TbCierreOficinaAutorizado) s.createQuery(hql, TbCierreOficinaAutorizado.class)
+	        .setParameter("idCorrOficinaRecaudacion", idOficina)
+	        .setParameter("flagPendiente", true)
+	        .setMaxResults(1)
+	        .uniqueResult();
+                
         return tbCierreCajeroAutorizado;
     }
 }

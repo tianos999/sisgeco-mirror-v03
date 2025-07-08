@@ -93,7 +93,7 @@ public class TbRecursoApelacionFacade extends AbstractFacade<TbRecursoApelacion>
 
         tbRecursoApelacion.setNumSeguimientoUlt(tbSeguimientoRecursoApelacion.getIdCorrSeguimientoRecursoApelacion().intValue());
         tbRecursoApelacion.setFechaSeguimientoUlt(tbSeguimientoRecursoApelacion.getFechaSeguimiento());
-        s.update(tbSeguimientoRecursoApelacion);
+        s.merge(tbSeguimientoRecursoApelacion);
         s.flush();
     }
 
@@ -106,7 +106,7 @@ public class TbRecursoApelacionFacade extends AbstractFacade<TbRecursoApelacion>
             TbRecursoApelacion tbRecursoApelacion = tbSeguimientoRecursoApelacion.getTbRecursoApelacion();
             tbRecursoApelacion.setNumSeguimientoUlt(tbSeguimientoRecursoApelacion.getIdCorrSeguimientoRecursoApelacion().intValue());
             tbRecursoApelacion.setFechaSeguimientoUlt(tbSeguimientoRecursoApelacion.getFechaSeguimiento());
-            s.update(tbRecursoApelacion);
+            s.merge(tbRecursoApelacion);
             s.flush();
             tx.commit();
         } catch (HibernateException e) {

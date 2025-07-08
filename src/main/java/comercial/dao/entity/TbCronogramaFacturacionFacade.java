@@ -8,8 +8,6 @@ import comercial.entity.TbCronogramaFacturacion;
 import comercial.entity.TbCronogramaFacturacionPK;
 import java.util.List;
 import org.hibernate.Session;
-import org.hibernate.criterion.Expression;
-import org.hibernate.criterion.Order;
 
 /**
  *
@@ -24,11 +22,21 @@ public class TbCronogramaFacturacionFacade extends AbstractFacade<TbCronogramaFa
     @Override
     public TbCronogramaFacturacion buscarInmediatoAnterior(Session s, TbCronogramaFacturacionPK tbCronogramaFacturacionPK) {
         TbCronogramaFacturacion tbCronogramaFacturacionUltimo = null;
-        List list = s.createCriteria(TbCronogramaFacturacion.class).add(Expression.eq("tbCronogramaFacturacionPK.idProvincia", tbCronogramaFacturacionPK.getIdProvincia()))
-                                                     .add(Expression.eq("tbCronogramaFacturacionPK.idDistrito", tbCronogramaFacturacionPK.getIdDistrito()))
-                                                     .add(Expression.eq("tbCronogramaFacturacionPK.ciclo", tbCronogramaFacturacionPK.getCiclo()))
-                                                     .addOrder(Order.desc("tbCronogramaFacturacionPK.anio"))
-                                                     .addOrder(Order.desc("tbCronogramaFacturacionPK.mes")).setMaxResults(1).list();
+        
+        String hql = """
+			SELECT t from TbCronogramaFacturacion t 
+			WHERE t.tbCronogramaFacturacionPK.idProvincia = :tbCronogramaFacturacionPK.idProvincia
+			AND t.tbCronogramaFacturacionPK.idDistrito = :tbCronogramaFacturacionPK.idDistrito
+			AND t.tbCronogramaFacturacionPK.ciclo = :tbCronogramaFacturacionPK.ciclo
+			ORDER BY t.tbCronogramaFacturacionPK.anio DESC, t.tbCronogramaFacturacionPK.mes DESC""";
+        
+        List list = s.createQuery(hql, TbCronogramaFacturacion.class)
+    		.setParameter("tbCronogramaFacturacionPK.idProvincia", tbCronogramaFacturacionPK.getIdProvincia())
+			.setParameter("tbCronogramaFacturacionPK.idDistrito", tbCronogramaFacturacionPK.getIdDistrito())
+			.setParameter("tbCronogramaFacturacionPK.ciclo", tbCronogramaFacturacionPK.getCiclo())
+			.setMaxResults(1)
+			.list();
+			
         if(list!= null && !list.isEmpty()){
             tbCronogramaFacturacionUltimo = (TbCronogramaFacturacion) list.get(0);
         }

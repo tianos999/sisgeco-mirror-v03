@@ -6,6 +6,8 @@
 package comercial.entity;
 
 import java.io.Serializable;
+import java.sql.Types;
+
 import jakarta.persistence.Basic;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
@@ -21,6 +23,8 @@ import jakarta.persistence.NamedQuery;
 import jakarta.persistence.OneToOne;
 import jakarta.persistence.Table;
 import javax.xml.bind.annotation.XmlRootElement;
+
+import org.hibernate.annotations.JdbcTypeCode;
 import org.hibernate.annotations.Type;
 
 /**
@@ -57,10 +61,13 @@ public class TbQuejaPruebas implements Serializable {
 //    @Basic(optional = false)
     @Column(name = "url")
     private String url;
+    
     @Lob
-    @Type(type="org.hibernate.type.BinaryType") // para que pueda guardar en BD (error oid)
+    //@Type(type="org.hibernate.type.BinaryType") // para que pueda guardar en BD (error oid) - // TODO JAFETH
+    @JdbcTypeCode(Types.VARBINARY)
     @Column(name = "archivo")
     private byte[] archivo;
+    
 //    @Basic(optional = false)
     @Column(name = "nombre_archivo")
     private String nombreArchivo;

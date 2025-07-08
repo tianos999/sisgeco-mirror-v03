@@ -1,8 +1,3 @@
-/*
- * To change this license header, choose License Headers in Project Properties.
- * To change this template file, choose Tools | Templates
- * and open the template in the editor.
- */
 package comercial.dao.entity;
 
 import comercial.entity.TbCheque;
@@ -20,9 +15,8 @@ import java.util.HashMap;
 import java.util.Map;
 import net.sf.json.JSONObject;
 import org.hibernate.HibernateException;
-import org.hibernate.Query;
+import org.hibernate.query.Query;
 import org.hibernate.Session;
-import org.hibernate.criterion.Restrictions;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -38,6 +32,7 @@ import servicio.ServicioParametros;
 public class TbNotaCobranzaFacade extends AbstractFacade<TbNotaCobranza> implements TbNotaCobranzaFacadeLocal {
 
     private static Logger verlog = LoggerFactory.getLogger(TbNotaCobranzaFacade.class);
+    
     @Autowired
     private ServicioParametros servicioParametros;
     
@@ -72,13 +67,13 @@ public class TbNotaCobranzaFacade extends AbstractFacade<TbNotaCobranza> impleme
 
         //UPD tbSuministro    
         Long numInscripcion = cuentaCorrienteDetalle.getTbCuentaCorriente().getNumInscripcion();
-        TbSuministro tbSuministro = (TbSuministro) s.getNamedQuery("TbSuministro.findByNumInscripcion").setLong("numInscripcion", numInscripcion).uniqueResult();
+        TbSuministro tbSuministro = (TbSuministro) s.getNamedQuery("TbSuministro.findByNumInscripcion").setParameter("numInscripcion", numInscripcion).uniqueResult();
         BigDecimal saldoPendiente = new BigDecimal(tbSuministro.getSaldoPendiente()).add(tbNotaCobranza.getTotalPendiente());
         tbSuministro.setSaldoPendiente(new Double(saldoPendiente.toString()));
-        s.update(tbSuministro);
+        s.merge(tbSuministro);
 
         //ADD cuenta corriente            
-        TbCuentaCorrienteDetalle corrienteDetalleActual = (TbCuentaCorrienteDetalle) s.createQuery("from TbCuentaCorrienteDetalle as o where o.tbCuentaCorriente.numInscripcion=? order by o.idCorrTbCuentaCorrienteDetalle desc limit 1").setLong(0, cuentaCorrienteDetalle.getTbCuentaCorriente().getNumInscripcion()).setMaxResults(1).uniqueResult();
+        TbCuentaCorrienteDetalle corrienteDetalleActual = (TbCuentaCorrienteDetalle) s.createQuery("from TbCuentaCorrienteDetalle as o where o.tbCuentaCorriente.numInscripcion=? order by o.idCorrTbCuentaCorrienteDetalle desc limit 1").setParameter(0, cuentaCorrienteDetalle.getTbCuentaCorriente().getNumInscripcion()).setMaxResults(1).uniqueResult();
         TbCuentaCorrienteDetalle tccd = new TbCuentaCorrienteDetalle();
         tccd.setFecha(fecha);
         tccd.setHora(fecha);
@@ -116,7 +111,7 @@ public class TbNotaCobranzaFacade extends AbstractFacade<TbNotaCobranza> impleme
     /*
      @Override    
      public TbCuentaCorrienteDetalle getTbCuentaCorrienteDetalle(Session s, CuentaCorrienteDetalle cuentaCorrienteDetalle) {
-     TbCuentaCorrienteDetalle corrienteDetalleActual = (TbCuentaCorrienteDetalle) s.createQuery("from TbCuentaCorrienteDetalle as o where o.tbCuentaCorriente.numInscripcion=? order by o.idCorrTbCuentaCorrienteDetalle desc limit 1").setLong(0, cuentaCorrienteDetalle.getTbCuentaCorriente().getNumInscripcion()).setMaxResults(1).uniqueResult();
+     TbCuentaCorrienteDetalle corrienteDetalleActual = (TbCuentaCorrienteDetalle) s.createQuery("from TbCuentaCorrienteDetalle as o where o.tbCuentaCorriente.numInscripcion=? order by o.idCorrTbCuentaCorrienteDetalle desc limit 1").setParameter(0, cuentaCorrienteDetalle.getTbCuentaCorriente().getNumInscripcion()).setMaxResults(1).uniqueResult();
      TbCuentaCorrienteDetalle tbCuentaCorrienteDetalle;
      try{
      JSONObject jsonoCCD = JSONObject.fromObject(cuentaCorrienteDetalle);
@@ -133,7 +128,7 @@ public class TbNotaCobranzaFacade extends AbstractFacade<TbNotaCobranza> impleme
 
     @Override
     public TbCuentaCorrienteDetalle getTbCuentaCorrienteDetalle(Session s, CuentaCorrienteDetalle cuentaCorrienteDetalle) {        
-        TbCuentaCorrienteDetalle corrienteDetalleActual = (TbCuentaCorrienteDetalle) s.createQuery("from TbCuentaCorrienteDetalle as o where o.tbCuentaCorriente.numInscripcion=? order by o.idCorrTbCuentaCorrienteDetalle desc limit 1").setLong(0, cuentaCorrienteDetalle.getTbCuentaCorriente().getNumInscripcion()).setMaxResults(1).uniqueResult();
+        TbCuentaCorrienteDetalle corrienteDetalleActual = (TbCuentaCorrienteDetalle) s.createQuery("from TbCuentaCorrienteDetalle as o where o.tbCuentaCorriente.numInscripcion=? order by o.idCorrTbCuentaCorrienteDetalle desc limit 1").setParameter(0, cuentaCorrienteDetalle.getTbCuentaCorriente().getNumInscripcion()).setMaxResults(1).uniqueResult();
         TbCuentaCorrienteDetalle tbCuentaCorrienteDetalle = new TbCuentaCorrienteDetalle();
         tbCuentaCorrienteDetalle.setFecha(cuentaCorrienteDetalle.getTbNotaCobranza().getFechaEmision());
         tbCuentaCorrienteDetalle.setHora(cuentaCorrienteDetalle.getTbNotaCobranza().getFechaEmision());
@@ -157,7 +152,7 @@ public class TbNotaCobranzaFacade extends AbstractFacade<TbNotaCobranza> impleme
 
     @Override
     public TbRecaudacionDiaria getTbRecaudacionDiaria(Session s, RecaudacionDiaria recaudacionDiaria) {
-        Long secuencia = Long.parseLong(s.createSQLQuery("SELECT nextval('se_corr_recaudacion_diaria')").uniqueResult().toString());
+        Long secuencia = Long.parseLong(s.createNativeQuery("SELECT nextval('se_corr_recaudacion_diaria')").uniqueResult().toString());
         TbRecaudacionDiaria tbRecaudacionDiaria;
         JSONObject jsonoRD = JSONObject.fromObject(recaudacionDiaria);
         tbRecaudacionDiaria = (TbRecaudacionDiaria) JSONObject.toBean(jsonoRD, TbRecaudacionDiaria.class);        
@@ -202,10 +197,18 @@ public class TbNotaCobranzaFacade extends AbstractFacade<TbNotaCobranza> impleme
     
     @Override
     public TbNotaCobranza buscarNotaCobranza(Session s, String serie, String codigo, String verificacion) throws RuntimeException{
-        return (TbNotaCobranza)s.createCriteria(TbNotaCobranza.class)
-                .add(Restrictions.eq("ncobSerie", serie))
-                .add(Restrictions.eq("ncobCodigo", codigo))
-                .add(Restrictions.eq("ncobVerificacion", verificacion)).uniqueResult();
+    	
+    	String hql = """
+    			FROM TbNotaCobranza o 
+    			WHERE o.ncobSerie = :ncobSerie 
+    			AND o.ncobCodigo = :ncobCodigo 
+    			AND o.ncobVerificacion = :ncobVerificacion""";
+    	
+        return (TbNotaCobranza)s.createQuery(hql, TbNotaCobranza.class)
+                .setParameter("ncobSerie", serie)
+                .setParameter("ncobCodigo", codigo)
+                .setParameter("ncobVerificacion", verificacion)
+                .uniqueResult();
     }
     
 }

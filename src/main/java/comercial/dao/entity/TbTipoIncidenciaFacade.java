@@ -6,7 +6,7 @@ package comercial.dao.entity;
 
 import comercial.entity.TbTipoIncidencia;
 import java.util.List;
-import org.hibernate.Query;
+import org.hibernate.query.Query;
 import org.hibernate.Session;
 
 /**
@@ -23,7 +23,7 @@ public class TbTipoIncidenciaFacade extends AbstractFacade<TbTipoIncidencia> imp
     public List<TbTipoIncidencia> getListaIncidenciasPorTipo(Session s, String idTipoIncidenciaT) throws Exception {
         List<TbTipoIncidencia> lista = null;
         try {
-            Query consulta = s.createQuery("FROM TbTipoIncidencia as ti where ti.idTipoIncidenciaT=? order by ti.idCorrTipoIncidencia").setString(0, idTipoIncidenciaT);
+            Query consulta = s.createQuery("FROM TbTipoIncidencia as ti where ti.idTipoIncidenciaT=? order by ti.idCorrTipoIncidencia").setParameter(0, idTipoIncidenciaT);
             if (consulta.list() != null) {
                 lista = consulta.list();
             }

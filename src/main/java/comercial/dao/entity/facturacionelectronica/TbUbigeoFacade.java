@@ -8,10 +8,8 @@ package comercial.dao.entity.facturacionelectronica;
 import comercial.dao.entity.AbstractFacade;
 import comercial.entity.TbUbigeo;
 import java.util.List;
-import org.hibernate.Criteria;
 import org.hibernate.Session;
-import org.hibernate.criterion.Projections;
-import org.hibernate.criterion.Restrictions;
+import org.hibernate.query.Query;
 import org.hibernate.transform.AliasToBeanResultTransformer;
 import to.TO_Ubigeo;
 
@@ -27,13 +25,27 @@ public class TbUbigeoFacade extends AbstractFacade<TbUbigeo> implements TbUbigeo
 
     @Override
     public List<TO_Ubigeo> findAllTOByTipo(Session s,String tipo) {
-        Criteria filtro = s.createCriteria(TbUbigeo.class);
-        filtro.add(Restrictions.eq("flagVigente", Boolean.TRUE));
-        filtro.add(Restrictions.eq("idTipoUbigeoT", tipo));
+		if (tipo == null || tipo.isEmpty()) {
+			throw new IllegalArgumentException("El parámetro tipo no puede ser nulo o vacío.");
+		}
+		
+		String hql = """
+		FROM TbUbigeo 
+		WHERE flagVigente = :flagVigente 
+		AND idTipoUbigeoT = :idTipoUbigeoT
+		ORDER BY nombre""";
+    			
+        Query filtro = s.createQuery(hql, TbUbigeo.class);
+        filtro.setParameter("flagVigente", Boolean.TRUE);
+        filtro.setParameter("idTipoUbigeoT", tipo);
+        
+        // TO DO JAFETH
+        /*
         filtro.setProjection(Projections.projectionList()
                 .add(Projections.property("idUbigeo"), "otroCampo")
                 .add(Projections.property("codUbigeo"), "id")
                 .add(Projections.property("nombre"), "descripcion"));
+        */
         
         filtro.setResultTransformer(new AliasToBeanResultTransformer(TO_Ubigeo.class));
         return filtro.list();

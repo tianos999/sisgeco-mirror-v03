@@ -6,10 +6,8 @@ package comercial.dao.entity;
 
 import comercial.entity.TbPredioDeudasPendientesRecibos;
 import exceptions.ExceptionRecaudacion;
-import org.hibernate.FetchMode;
 import org.hibernate.HibernateException;
 import org.hibernate.Session;
-import org.hibernate.criterion.Expression;
 
 /**
  *
@@ -25,8 +23,17 @@ public class TbPredioDeudasPendientesRecibosFacade extends AbstractFacade<TbPred
     public TbPredioDeudasPendientesRecibos getPredioDeudasPendientesRecibosXIdCorrRecFac(Session s, Long idCorrRecfac) throws RuntimeException {
         TbPredioDeudasPendientesRecibos tbPredioDeudasPendientesRecibos = null;
         try {
-            tbPredioDeudasPendientesRecibos = (TbPredioDeudasPendientesRecibos)s.createCriteria(TbPredioDeudasPendientesRecibos.class).                    
-            setFetchMode("tbReciboFacturacion", FetchMode.JOIN).add(Expression.eq("tbReciboFacturacion.idCorrRecfac", idCorrRecfac)).uniqueResult();
+        	
+            String hql = """
+    			FROM TbPozo p 
+    			WHERE p.idProvincia = :idProvincia 
+    			AND p.idDistrito = :idDistrito 
+    			AND p.habilitado = true""";
+        	
+            tbPredioDeudasPendientesRecibos = (TbPredioDeudasPendientesRecibos) s.createQuery(hql, TbPredioDeudasPendientesRecibos.class)
+        		//.setFetchMode("tbReciboFacturacion", FetchMode.JOIN) // TODO JAFETH
+        		.setParameter("tbReciboFacturacion.idCorrRecfac", idCorrRecfac)
+        		.uniqueResult();
 
         } catch (HibernateException ex) {
             throw new ExceptionRecaudacion("ERROR AL CONSULTAR RECIBO DE FACTURACI&Oacute;N :"+ex.getMessage());
