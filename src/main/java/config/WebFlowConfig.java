@@ -1,6 +1,7 @@
 package config;
 
 import java.util.Collections;
+import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.web.servlet.ViewResolver;
@@ -45,7 +46,8 @@ public class WebFlowConfig extends AbstractFlowConfiguration {
   }
 
   @Bean
-  public MvcViewFactoryCreator viewFactoryCreator(ViewResolver viewResolver) {
+  public MvcViewFactoryCreator viewFactoryCreator(
+      @Qualifier("internalResourceViewResolver")  ViewResolver viewResolver) {
     MvcViewFactoryCreator factoryCreator = new MvcViewFactoryCreator();
     factoryCreator.setViewResolvers(Collections.singletonList(viewResolver));
     factoryCreator.setUseSpringBeanBinding(true);
