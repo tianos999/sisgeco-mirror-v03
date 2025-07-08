@@ -35,6 +35,8 @@ import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
+
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.multipart.MultipartFile;
 import pojo.AmbitoTarifarioCategoriaVolumenesAsignados_TO;
 import pojo.CronogramaFacturacion;
@@ -75,6 +77,7 @@ public class DelegateFacturacion {
     private AdministrarCronogramaFacturacionFacadeLocal administrarCronogramaFacturacionFacadeLocal;
     private AdministrarTablasFacadeLocal administrarTablasFacadeLocal;
     private AdministrarConsumosAguaFacadeLocal administrarConsumosAguaFacadeLocal;
+    
     @Autowired
     private AdministrarReciboFacadeLocal administrarReciboFacadeLocal;
     @Autowired

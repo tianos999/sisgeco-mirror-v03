@@ -73,6 +73,7 @@ import pojo.AmbitoTarifarioCategoriaVolumenesAsignados_TO;
 import pojo.ImporteGeneradosConsumoCategoria;
 import pojo.ImporteGeneradosSuministro;
 import pojo.QrReciboFacturacion;
+import recaudacion.business.BusinessBeanBindingRecaudacionLocal;
 import seguridad.servicios.ServicioUsuario;
 import to.ResponseAfiliaciacionVisanet;
 import to.ResponseQRVisa;
@@ -93,14 +94,15 @@ public class AdministrarTablasDAO implements AdministrarTablasDAOLocal {
     private TbDistritoAmbitoTarifarioFacadeLocal tbDistritoAmbitoTarifarioFacadeLocal;
     private TbParametrosFacadeLocal tbParametrosFacadeLocal;
     private TbConceptosFacadeLocal tbConceptosFacadeLocal;
+    private TbAmbitoTarifarioCategoriaVolumenMinimoFacadeLocal tbAmbitoTarifarioCategoriaVolumenMinimoFacadeLocal;
+    private TbCategoriaFacadeLocal tbCategoriaFacadeLocal;
+    
     @Autowired
     private TbAmbitoTarifarioFacadeLocal tbAmbitoTarifarioFacadeLocal;
     @Autowired
     private TbAmbitoTarifarioCategoriaFacadeLocal tbAmbitoTarifarioCategoriaFacadeLocal;
     @Autowired
     private ServicioUsuario servicioUsuario;
-    @Autowired
-    private BusinessBeanBindingRecaudacionLocal businessBeanBindingRecaudacionLocal;
 
     public void setDirectorio_tmp(String directorio_tmp) {
         this.directorio_tmp = directorio_tmp;
