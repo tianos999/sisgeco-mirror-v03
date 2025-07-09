@@ -31,7 +31,6 @@ import java.util.ArrayList;
 import java.util.Calendar;
 import java.util.Date;
 import java.util.List;
-import org.hibernate.Query;
 import org.hibernate.Session;
 import org.hibernate.Transaction;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -59,7 +58,7 @@ public class RegistrarAccionesBusiness implements RegistrarAccionesBusinessLocal
 
     @Override
     public List<ObjetoAccionNoRegistrada> registrarAccionByLote(List<ObjetoRegistrarAccion> objetoRegistrarSuministros) throws NullPointerException, IllegalArgumentException, Exception {
-        List<ObjetoAccionNoRegistrada> lista = new ArrayList(1);
+        List<ObjetoAccionNoRegistrada> lista = new ArrayList<>(1);
         for (ObjetoRegistrarAccion objRegAcc : objetoRegistrarSuministros) {
             try {
                 if (!registraAccionIndividual(objRegAcc)) {
@@ -231,7 +230,8 @@ public class RegistrarAccionesBusiness implements RegistrarAccionesBusinessLocal
             tx = s.beginTransaction();
             tx.begin();
             for (Long idAccion : listaIdAcciones) {
-                TbAccion tbAccion = (TbAccion) s.getNamedQuery("TbAccion.findByIdAccion").setLong("idAccion", idAccion).uniqueResult();
+                TbAccion tbAccion = s.createNamedQuery("TbAccion.findByIdAccion", TbAccion.class)
+                    .setParameter("idAccion", idAccion).uniqueResult();
                 registrarAccionesDAOLocal.anularTbAccion(s, tbAccion, motivoAnulacion, dniUsuarioAnulacion);
             }
             s.flush();
@@ -258,12 +258,13 @@ public class RegistrarAccionesBusiness implements RegistrarAccionesBusinessLocal
             tx = s.beginTransaction();
             tx.begin();
             for (Long idAccion : acciones) {
-                TbAccion tbAccion = (TbAccion) s.getNamedQuery("TbAccion.findByIdAccion").setLong("idAccion", idAccion).uniqueResult();
+                TbAccion tbAccion = s.createNamedQuery("TbAccion.findByIdAccion", TbAccion.class)
+                    .setParameter("idAccion", idAccion).uniqueResult();
                 if (tbAccion.getFechaEnvio() == null) {
                     Calendar calendar = Calendar.getInstance();
                     tbAccion.setFechaEnvio(calendar.getTime());
                     tbAccion.setIdUsuarioEnvio(servicioUsuario.getDniUsuario());
-                    s.update(tbAccion);
+                    s.merge(tbAccion);
                     cant++;
                 }
             }
@@ -296,8 +297,9 @@ public class RegistrarAccionesBusiness implements RegistrarAccionesBusinessLocal
                 int periodoMesActual = tbPeriodo.getTbPeriodoPK().getIdPeriodoMes();
                 Integer codSistema = Parametro.IdAreaCas_Cobranza.getInt();
                 for (Long numSuministro : listaSuministros) {
-                    TbSuministro tbSuministro = (TbSuministro) s.getNamedQuery("TbSuministro.findByNumInscripcion")
-                            .setLong("numInscripcion", numSuministro).uniqueResult();
+                    TbSuministro tbSuministro = s.createNamedQuery(
+                            "TbSuministro.findByNumInscripcion", TbSuministro.class)
+                            .setParameter("numInscripcion", numSuministro).uniqueResult();
                     if (tbSuministro == null) {
                         throw new ExceptionRegistrarAccion("SUMINISTRO NO ENCONTRADO");
                     }
@@ -305,12 +307,12 @@ public class RegistrarAccionesBusiness implements RegistrarAccionesBusinessLocal
                     //***************BUSCANDO QUE TIPO DE CORTE SE LE HIZO.
                     Integer codTipoAccionReaperturaGenerar = null;
                     TbServicio tbServicio = null;
-                    TbAccion tbAccionCorteAnteriorReapertura = tbAccionCorteAnteriorReapertura = (TbAccion) s.createQuery("FROM TbAccion t WHERE t.tbAccionCliente.tbSuministro.numInscripcion=? "
-                            + "and t.tbTipoClasificacionAccionArea.tbTipoClasificacionAccionAreaPK.codTipoAccion in(?,?,?) order by t.idAccion desc")
-                            .setLong(0, tbSuministro.getNumInscripcion())
-                            .setInteger(1, Parametro.IdTipoAccion_CierreSimpleActivos.getInt())
-                            .setInteger(2, Parametro.IdTipoAccion_CierreMedioMetroTuberia.getInt())
-                            .setInteger(3, Parametro.IdTipoAccion_CierreAguaPotableConElementoDeObturacion.getInt())
+                    TbAccion tbAccionCorteAnteriorReapertura = s.createQuery("FROM TbAccion t WHERE t.tbAccionCliente.tbSuministro.numInscripcion=? "
+                            + "and t.tbTipoClasificacionAccionArea.tbTipoClasificacionAccionAreaPK.codTipoAccion in(?,?,?) order by t.idAccion desc", TbAccion.class)
+                            .setParameter(0, tbSuministro.getNumInscripcion())
+                            .setParameter(1, Parametro.IdTipoAccion_CierreSimpleActivos.getInt())
+                            .setParameter(2, Parametro.IdTipoAccion_CierreMedioMetroTuberia.getInt())
+                            .setParameter(3, Parametro.IdTipoAccion_CierreAguaPotableConElementoDeObturacion.getInt())
                             .setMaxResults(1)
                             .uniqueResult();
                     if (tbAccionCorteAnteriorReapertura != null) {
@@ -320,21 +322,25 @@ public class RegistrarAccionesBusiness implements RegistrarAccionesBusinessLocal
                             switch (miParametroCorte) {
                                 case IdTipoAccion_CierreSimpleActivos:
                                     codTipoAccionReaperturaGenerar = Parametro.IdTipoAccion_ReaperturaSimpleActivos.getInt();
-                                    tbServicio = (TbServicio) s.getNamedQuery("TbServicio.findByNumServicio").setLong("numServicio", Parametro.SERVICIO_ReaperturaConexionDomiciliariaAguaPotable.getInt()).uniqueResult();
+                                    tbServicio = s.createNamedQuery(
+                                            "TbServicio.findByNumServicio", TbServicio.class)
+                                        .setParameter("numServicio", Parametro.SERVICIO_ReaperturaConexionDomiciliariaAguaPotable.getInt()).uniqueResult();
                                     break;
                                 case IdTipoAccion_CierreMedioMetroTuberia:
                                     codTipoAccionReaperturaGenerar = Parametro.IdTipoAccion_ReaperturaMedioMetroTuberia.getInt();
-                                    tbServicio = (TbServicio) s.getNamedQuery("TbServicio.findByNumServicio").setLong("numServicio", Parametro.SERVICIO_ReaperturaReposicionMedioMetroTuberiaAguaPotable.getInt()).uniqueResult();
+                                    tbServicio = s.createNamedQuery("TbServicio.findByNumServicio",
+                                        TbServicio.class).setParameter("numServicio", Parametro.SERVICIO_ReaperturaReposicionMedioMetroTuberiaAguaPotable.getInt()).uniqueResult();
                                     break;
                                 case IdTipoAccion_CierreAguaPotableConElementoDeObturacion:
                                     codTipoAccionReaperturaGenerar = Parametro.IdTipoAccion_ReaperturaAguaPotableConElementoDeObturacion.getInt();
-                                    tbServicio = (TbServicio) s.getNamedQuery("TbServicio.findByNumServicio").setLong("numServicio", Parametro.SERVICIO_ReaperturaCortesEspeciales.getInt()).uniqueResult();
+                                    tbServicio = s.createNamedQuery("TbServicio.findByNumServicio", TbServicio.class).setParameter("numServicio", Parametro.SERVICIO_ReaperturaCortesEspeciales.getInt()).uniqueResult();
                                     break;
                             }
                         }
                     } else {
                         codTipoAccionReaperturaGenerar = Parametro.IdTipoAccion_ReaperturaSimpleActivos.getInt();
-                        tbServicio = (TbServicio) s.getNamedQuery("TbServicio.findByNumServicio").setLong("numServicio", Parametro.SERVICIO_ReaperturaConexionDomiciliariaAguaPotable.getInt()).uniqueResult();
+                        tbServicio = s.createNamedQuery("TbServicio.findByNumServicio", TbServicio.class)
+                            .setParameter("numServicio", Parametro.SERVICIO_ReaperturaConexionDomiciliariaAguaPotable.getInt()).uniqueResult();
                     }
 
                     TbTipoClasificacionAccionArea tbTipoClasificacionAccionArea = this.consultaCASDAOLocal.getTipoAccionBySistemaIndividuales(s, codSistema, codTipoAccionReaperturaGenerar);
@@ -368,7 +374,7 @@ public class RegistrarAccionesBusiness implements RegistrarAccionesBusinessLocal
                         }
                         tbAccionCliente.setIdAccion(tbAccion.getIdAccion());
                         tbAccionCliente.setTbAccion(tbAccion);
-                        s.save(tbAccionCliente);
+                        s.persist(tbAccionCliente);
                         s.flush();
                         registrarCargoSuministro(s, periodoAnioActual, periodoMesActual, tbServicio, tbSuministro);
                     } else {
@@ -406,8 +412,9 @@ public class RegistrarAccionesBusiness implements RegistrarAccionesBusinessLocal
                 case IdTipoAccion_CierreAguaPotableConElementoDeObturacion:
                 case IdTipoAccion_CierreAguaPotableConElementoDeObturacionInactivos:
                 case IdTipoAccion_CortePorAutoReapertura:
-                    tbConexionAgua = (TbConexionAgua) s.getNamedQuery("TbConexionAgua.findByNumInscripcion")
-                            .setLong("numInscripcion", numSuministro)
+                    tbConexionAgua = s.createNamedQuery(
+                            "TbConexionAgua.findByNumInscripcion", TbConexionAgua.class)
+                            .setParameter("numInscripcion", numSuministro)
                             .uniqueResult();
                     if (tbConexionAgua == null) {
                         throw new ExceptionRegistrarAccion("SUMINISTRO NO TIENE CONEXIÓN DE AGUA");
@@ -422,8 +429,9 @@ public class RegistrarAccionesBusiness implements RegistrarAccionesBusinessLocal
                 case IdTipoAccion_CierreMedioMetroPorOposicionMuestroInopinadoVMA:
                 case IdTipoAccion_CierreSimpleAguaPorControlDocumentacionVMA:
                 case IdTipoAccion_CierreMedioMetroPorControlDocumentacionVMA:
-                    tbConexionAgua = (TbConexionAgua) s.getNamedQuery("TbConexionAgua.findByNumInscripcion")
-                            .setLong("numInscripcion", numSuministro)
+                    tbConexionAgua = s.createNamedQuery(
+                            "TbConexionAgua.findByNumInscripcion", TbConexionAgua.class)
+                            .setParameter("numInscripcion", numSuministro)
                             .uniqueResult();
                     if (tbConexionAgua == null) {
                         throw new ExceptionRegistrarAccion("SUMINISTRO NO TIENE CONEXIÓN DE AGUA");
@@ -434,8 +442,9 @@ public class RegistrarAccionesBusiness implements RegistrarAccionesBusinessLocal
                     esAccionPorVMA = Boolean.TRUE;
                     break;
                 case IdTipoAccion_SeEncontroServicioAguaCortado:
-                    tbConexionAgua = (TbConexionAgua) s.getNamedQuery("TbConexionAgua.findByNumInscripcion")
-                            .setLong("numInscripcion", numSuministro)
+                    tbConexionAgua = s.createNamedQuery(
+                            "TbConexionAgua.findByNumInscripcion", TbConexionAgua.class)
+                            .setParameter("numInscripcion", numSuministro)
                             .uniqueResult();
                     if (tbConexionAgua == null) {
                         throw new ExceptionRegistrarAccion("SUMINISTRO NO TIENE CONEXIÓN DE AGUA");
@@ -444,8 +453,9 @@ public class RegistrarAccionesBusiness implements RegistrarAccionesBusinessLocal
                     mensajeSituacionConexion = "EL SUMINISTRO NO PUEDE SER CONSIDERADO PARA CORTE PORQUE LA SITUACIÓN DE LA CONEXIÓN DE AGUA ES ";
                     break;
                 case IdTipoAccion_CierreDesague:
-                    tbConexionDesague = (TbConexionDesague) s.getNamedQuery("TbConexionDesague.findByNumInscripcion")
-                            .setLong("numInscripcion", numSuministro)
+                    tbConexionDesague = s.createNamedQuery(
+                            "TbConexionDesague.findByNumInscripcion", TbConexionDesague.class)
+                            .setParameter("numInscripcion", numSuministro)
                             .uniqueResult();
                     if (tbConexionDesague == null) {
                         throw new ExceptionRegistrarAccion("SUMINISTRO NO TIENE CONEXIÓN DE DESAGÚE");
@@ -455,8 +465,8 @@ public class RegistrarAccionesBusiness implements RegistrarAccionesBusinessLocal
                     esAccionCorte = Boolean.TRUE;
                     break;
                 case IdTipoAccion_SeEncontroServicioDesagueCortado:
-                    tbConexionDesague = (TbConexionDesague) s.getNamedQuery("TbConexionDesague.findByNumInscripcion")
-                            .setLong("numInscripcion", numSuministro)
+                    tbConexionDesague = s.createNamedQuery("TbConexionDesague.findByNumInscripcion", TbConexionDesague.class)
+                            .setParameter("numInscripcion", numSuministro)
                             .uniqueResult();
                     if (tbConexionDesague == null) {
                         throw new ExceptionRegistrarAccion("SUMINISTRO NO TIENE CONEXIÓN DE DESAGÚE");
@@ -467,8 +477,8 @@ public class RegistrarAccionesBusiness implements RegistrarAccionesBusinessLocal
                 case IdTipoAccion_CierreServicioAlcantarilladoExcesoVMA:
                 case IdTipoAccion_CierreServicioAlcantarilladoOposicionMuestreoInopinadoVMA:
                 case IdTipoAccion_CierreServicioAlcantarilladoPorControlDocumentacionVMA:
-                    tbConexionDesague = (TbConexionDesague) s.getNamedQuery("TbConexionDesague.findByNumInscripcion")
-                            .setLong("numInscripcion", numSuministro)
+                    tbConexionDesague = s.createNamedQuery("TbConexionDesague.findByNumInscripcion", TbConexionDesague.class)
+                            .setParameter("numInscripcion", numSuministro)
                             .uniqueResult();
                     if (tbConexionDesague == null) {
                         throw new ExceptionRegistrarAccion("SUMINISTRO NO TIENE CONEXIÓN DE DESAGÚE");
@@ -480,8 +490,8 @@ public class RegistrarAccionesBusiness implements RegistrarAccionesBusinessLocal
                     break;
                 case IdTipoAccion_LevantamientoConexionAgua:
                 case IdTipoAccion_LevantamientoConexionAguaVMA:
-                    tbConexionAgua = (TbConexionAgua) s.getNamedQuery("TbConexionAgua.findByNumInscripcion")
-                            .setLong("numInscripcion", numSuministro)
+                    tbConexionAgua = s.createNamedQuery("TbConexionAgua.findByNumInscripcion", TbConexionAgua.class)
+                            .setParameter("numInscripcion", numSuministro)
                             .uniqueResult();
                     if (tbConexionAgua == null) {
                         throw new ExceptionRegistrarAccion("SUMINISTRO NO TIENE CONEXIÓN DE AGUA");
@@ -489,22 +499,22 @@ public class RegistrarAccionesBusiness implements RegistrarAccionesBusinessLocal
                     break;
                 case IdTipoAccion_LevantamientoConexionDesague:
                 case IdTipoAccion_LevantamientoConexionDesagueVMA:
-                    tbConexionDesague = (TbConexionDesague) s.getNamedQuery("TbConexionDesague.findByNumInscripcion")
-                            .setLong("numInscripcion", numSuministro)
+                    tbConexionDesague = s.createNamedQuery("TbConexionDesague.findByNumInscripcion", TbConexionDesague.class)
+                            .setParameter("numInscripcion", numSuministro)
                             .uniqueResult();
                     if (tbConexionDesague == null) {
                         throw new ExceptionRegistrarAccion("SUMINISTRO NO TIENE CONEXIÓN DE DESAGÚE");
                     }
                     break;
                 case IdTipoAccion_LevantamientoConexionAguaDesague:
-                    tbConexionAgua = (TbConexionAgua) s.getNamedQuery("TbConexionAgua.findByNumInscripcion")
-                            .setLong("numInscripcion", numSuministro)
+                    tbConexionAgua = s.createNamedQuery("TbConexionAgua.findByNumInscripcion",TbConexionAgua.class)
+                            .setParameter("numInscripcion", numSuministro)
                             .uniqueResult();
                     if (tbConexionAgua == null) {
                         throw new ExceptionRegistrarAccion("SUMINISTRO NO TIENE CONEXIÓN DE AGUA");
                     }
-                    tbConexionDesague = (TbConexionDesague) s.getNamedQuery("TbConexionDesague.findByNumInscripcion")
-                            .setLong("numInscripcion", numSuministro)
+                    tbConexionDesague = s.createNamedQuery("TbConexionDesague.findByNumInscripcion", TbConexionDesague.class)
+                            .setParameter("numInscripcion", numSuministro)
                             .uniqueResult();
                     if (tbConexionDesague == null) {
                         throw new ExceptionRegistrarAccion("SUMINISTRO NO TIENE CONEXIÓN DE DESAGÚE");
@@ -515,8 +525,8 @@ public class RegistrarAccionesBusiness implements RegistrarAccionesBusinessLocal
                 case IdTipoAccion_ReaperturaMedioMetroTuberia:
                 case IdTipoAccion_ReaperturaAguaPotableConElementoDeObturacion:
                 case IdTipoAccion_ReaperturaAguaPotableConElementoDeObturacionInactivos:
-                    tbConexionAgua = (TbConexionAgua) s.getNamedQuery("TbConexionAgua.findByNumInscripcion")
-                            .setLong("numInscripcion", numSuministro)
+                    tbConexionAgua = s.createNamedQuery("TbConexionAgua.findByNumInscripcion", TbConexionAgua.class)
+                            .setParameter("numInscripcion", numSuministro)
                             .uniqueResult();
                     if (tbConexionAgua == null) {
                         throw new ExceptionRegistrarAccion("SUMINISTRO NO TIENE CONEXIÓN DE AGUA");
@@ -528,8 +538,8 @@ public class RegistrarAccionesBusiness implements RegistrarAccionesBusinessLocal
                 case IdTipoAccion_ReaperturaMedioMetroPorConfirmacionMuestroInopinadoVMA:
                 case IdTipoAccion_ReaperturaSimpleAguaPorControlDocumentacionVMA:
                 case IdTipoAccion_ReaperturaMedioMetroPorControlDocumentacionVMA:
-                    tbConexionAgua = (TbConexionAgua) s.getNamedQuery("TbConexionAgua.findByNumInscripcion")
-                            .setLong("numInscripcion", numSuministro)
+                    tbConexionAgua = s.createNamedQuery("TbConexionAgua.findByNumInscripcion", TbConexionAgua.class)
+                            .setParameter("numInscripcion", numSuministro)
                             .uniqueResult();
                     if (tbConexionAgua == null) {
                         throw new ExceptionRegistrarAccion("SUMINISTRO NO TIENE CONEXIÓN DE AGUA");
@@ -538,8 +548,8 @@ public class RegistrarAccionesBusiness implements RegistrarAccionesBusinessLocal
                     break;
                 case IdTipoAccion_ReaperturaDesague:
                 case IdTipoAccion_ReaperturaDesagueInacActivos:
-                    tbConexionDesague = (TbConexionDesague) s.getNamedQuery("TbConexionDesague.findByNumInscripcion")
-                            .setLong("numInscripcion", numSuministro)
+                    tbConexionDesague = s.createNamedQuery("TbConexionDesague.findByNumInscripcion", TbConexionDesague.class)
+                            .setParameter("numInscripcion", numSuministro)
                             .uniqueResult();
                     if (tbConexionDesague == null) {
                         throw new ExceptionRegistrarAccion("SUMINISTRO NO TIENE CONEXIÓN DE DESAGÚE");
@@ -548,8 +558,8 @@ public class RegistrarAccionesBusiness implements RegistrarAccionesBusinessLocal
                 case IdTipoAccion_ReaperturaServicioAlcantarilladoAdecuacionVMA:
                 case IdTipoAccion_ReaperturaServicioAlcantarilladoConfirmacionMuestreoInopinadoVMA:
                 case IdTipoAccion_ReaperturaServicioAlcantarilladoPorControlDocumentacionVMA:
-                    tbConexionDesague = (TbConexionDesague) s.getNamedQuery("TbConexionDesague.findByNumInscripcion")
-                            .setLong("numInscripcion", numSuministro)
+                    tbConexionDesague = s.createNamedQuery("TbConexionDesague.findByNumInscripcion", TbConexionDesague.class)
+                            .setParameter("numInscripcion", numSuministro)
                             .uniqueResult();
                     if (tbConexionDesague == null) {
                         throw new ExceptionRegistrarAccion("SUMINISTRO NO TIENE CONEXIÓN DE DESAGÚE");
@@ -572,12 +582,12 @@ public class RegistrarAccionesBusiness implements RegistrarAccionesBusinessLocal
                 }
                 if (situacionActiva) {
                     if (accionConCargo != null && accionConCargo && !esAccionPorVMA) {//SOLO CORTES CON CARGO SE LES HACE ESTAS VALIDACIONES
-                        Long numMesesAtrasado = Long.parseLong(s.createSQLQuery("select * from f_meses_deuda_suministro_para_corte(?);").setLong(0, numSuministro).uniqueResult().toString());
+                        Long numMesesAtrasado = Long.parseLong(s.createNativeQuery("select * from f_meses_deuda_suministro_para_corte(?)", Long.class).setParameter(0, numSuministro).uniqueResult().toString());
                         if (numMesesAtrasado == 0) {
                             throw new ExceptionRegistrarAccion("EL SUMINISTRO NO PUEDE SER CONSIDERADO PARA CORTE PORQUE NO TIENE RECIBOS DEUDORES");
                         }
                         if (numMesesAtrasado == 1) {
-                            Boolean suministroTieneConvenioActivo = Boolean.parseBoolean(s.createSQLQuery("select * from f_suministro_tiene_convenio_activo_ignorar_encargatura(?);").setLong(0, numSuministro).uniqueResult().toString());
+                            Boolean suministroTieneConvenioActivo = Boolean.parseBoolean(s.createNativeQuery("select * from f_suministro_tiene_convenio_activo_ignorar_encargatura(?);", Boolean.class).setParameter(0, numSuministro).uniqueResult().toString());
                             if (!suministroTieneConvenioActivo) {
                                 throw new ExceptionRegistrarAccion("EL SUMINISTRO NO PUEDE SER CONSIDERADO PARA CORTE PORQUE SÓLO TIENE UN RECIBO DEUDOR");
                             }
@@ -591,7 +601,6 @@ public class RegistrarAccionesBusiness implements RegistrarAccionesBusinessLocal
 
     private void validarMovimientoMedidorASuministro(Session s, int codTipoAccion, Long numSuministro, String codMedidor) throws ExceptionRegistrarAccion {
         TbDetalleClienteMedidorHistorico tbDetalleClienteMedidorHistorico = null;
-        Query query = null;
         long suministroEncontradoEnTbDetalleClienteMedidorHistorico = 0L;
         String medidorEncontradoEnTbDetalleClienteMedidorHistorico = null;
         String ultimoIdTipoMovimientEncontradoEnTbDetalleClienteMedidorHistorico = null;
@@ -599,8 +608,8 @@ public class RegistrarAccionesBusiness implements RegistrarAccionesBusinessLocal
             Parametro parametroTipoAccion = Parametro.getTipoAccionMovimientoMedidor(String.valueOf(codTipoAccion));
             Parametro parametroTipoMovimientoMedidor = null;
             if (parametroTipoAccion != null) {
-                TbMedidor medidor = (TbMedidor) s.getNamedQuery("TbMedidor.findByIdMedidor")
-                        .setString("idMedidor", codMedidor)
+                TbMedidor medidor = s.createNamedQuery("TbMedidor.findByIdMedidor", TbMedidor.class)
+                        .setParameter("idMedidor", codMedidor)
                         .uniqueResult();
                 if (medidor == null) {
                     throw new ExceptionRegistrarAccion("MEDIDOR NO SE ENCUENTRA REGISTRADO EN EL SISTEMA");
@@ -608,10 +617,9 @@ public class RegistrarAccionesBusiness implements RegistrarAccionesBusinessLocal
                 switch (parametroTipoAccion) {
                     case IdTipoAccion_InstalacionMedidorParaAfericion:
                         //OLTIMO MOVIMIENTO DEL MEDIDOR(EL MEDIDOR NO DEBE ESTAR ASIGNADO A OTRO SUMINISTRO).
-                        query = s.createQuery("FROM TbDetalleClienteMedidorHistorico where idMedidor=? order by numDetalle desc")
-                                .setString(0, codMedidor)
-                                .setMaxResults(1);
-                        tbDetalleClienteMedidorHistorico = (TbDetalleClienteMedidorHistorico) query.uniqueResult();
+                      tbDetalleClienteMedidorHistorico = s.createQuery("FROM TbDetalleClienteMedidorHistorico where idMedidor=? order by numDetalle desc", TbDetalleClienteMedidorHistorico.class)
+                                .setParameter(0, codMedidor)
+                                .setMaxResults(1).uniqueResult();
                         if (tbDetalleClienteMedidorHistorico != null) {
                             ultimoIdTipoMovimientEncontradoEnTbDetalleClienteMedidorHistorico = tbDetalleClienteMedidorHistorico.getIdTipoMovT();
                             suministroEncontradoEnTbDetalleClienteMedidorHistorico = tbDetalleClienteMedidorHistorico.getNumInscripcion();
@@ -629,10 +637,9 @@ public class RegistrarAccionesBusiness implements RegistrarAccionesBusinessLocal
                             }
                         }
                         //ULTIMO MOVIMIENTO DEL SUMINISTRO(EL SUMINISTRO NO DEBE ESTAR MEDIDOR ASIGNADO).
-                        query = s.createQuery("FROM TbDetalleClienteMedidorHistorico where numInscripcion=? order by numDetalle desc")
-                                .setLong(0, numSuministro)
-                                .setMaxResults(1);
-                        tbDetalleClienteMedidorHistorico = (TbDetalleClienteMedidorHistorico) query.uniqueResult();
+                      tbDetalleClienteMedidorHistorico = s.createQuery("FROM TbDetalleClienteMedidorHistorico where numInscripcion=? order by numDetalle desc", TbDetalleClienteMedidorHistorico.class)
+                                .setParameter(0, numSuministro)
+                                .setMaxResults(1).uniqueResult();
                         if (tbDetalleClienteMedidorHistorico != null) {
                             ultimoIdTipoMovimientEncontradoEnTbDetalleClienteMedidorHistorico = tbDetalleClienteMedidorHistorico.getIdTipoMovT();
                             medidorEncontradoEnTbDetalleClienteMedidorHistorico = tbDetalleClienteMedidorHistorico.getIdMedidor();
@@ -652,10 +659,9 @@ public class RegistrarAccionesBusiness implements RegistrarAccionesBusinessLocal
                         break;
                     case IdTipoAccion_RetiroMedidorParaAfericion:
                         //ULTIMO MOVIMIENTO DEL MEDIDOR(EL MEDIDOR DEBE ESTAR ASIGNADO AL SUMINISTRO QUE SE LE VA A RETIRAR).
-                        query = s.createQuery("FROM TbDetalleClienteMedidorHistorico where idMedidor=? order by numDetalle desc")
-                                .setString(0, codMedidor)
-                                .setMaxResults(1);
-                        tbDetalleClienteMedidorHistorico = (TbDetalleClienteMedidorHistorico) query.uniqueResult();
+                      tbDetalleClienteMedidorHistorico = s.createQuery("FROM TbDetalleClienteMedidorHistorico where idMedidor=? order by numDetalle desc", TbDetalleClienteMedidorHistorico.class)
+                                .setParameter(0, codMedidor)
+                                .setMaxResults(1).uniqueResult();
                         if (tbDetalleClienteMedidorHistorico == null) {
                             throw new ExceptionRegistrarAccion("MEDIDOR NO ESTÁ ASIGNADO A NINGÚN SUMINISTRO.");
                         } else {
@@ -678,10 +684,9 @@ public class RegistrarAccionesBusiness implements RegistrarAccionesBusinessLocal
                             }
                         }
                         //ULTIMO MOVIMIENTO DEL SUMINISTRO(EL SUMINISTRO DEBE TENER EL MEDIDOR A RETIRAR).
-                        query = s.createQuery("FROM TbDetalleClienteMedidorHistorico where numInscripcion=? order by numDetalle desc")
-                                .setLong(0, numSuministro)
-                                .setMaxResults(1);
-                        tbDetalleClienteMedidorHistorico = (TbDetalleClienteMedidorHistorico) query.uniqueResult();
+                      tbDetalleClienteMedidorHistorico = s.createQuery("FROM TbDetalleClienteMedidorHistorico where numInscripcion=? order by numDetalle desc", TbDetalleClienteMedidorHistorico.class)
+                                .setParameter(0, numSuministro)
+                                .setMaxResults(1).uniqueResult();
                         if (tbDetalleClienteMedidorHistorico == null) {
                             throw new ExceptionRegistrarAccion("SUMINISTRO NO TIENE ASIGNADO NINGÚN MEDIDOR");
                         } else {

@@ -18,6 +18,7 @@ import java.util.Date;
 import java.util.List;
 import org.hibernate.Session;
 import org.hibernate.Transaction;
+import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
 import pojo.LevantarImpedimentos;
 import pojo.TableBeanBinding_ImpedimentosPermanentesSuministro;
@@ -40,6 +41,7 @@ import org.apache.poi.ss.usermodel.FormulaEvaluator;
  *
  * @author JACOSTA
  */
+@Service
 public class ConsultaCASBusiness implements ConsultaCASBusinessLocal {
 
     
@@ -156,7 +158,8 @@ public class ConsultaCASBusiness implements ConsultaCASBusinessLocal {
         Session s = null;
         try {
             s = Sesion.getSesionComercial();
-            tbResultados = (TbResultados)s.getNamedQuery("TbResultados.findByIdAccion").setLong("idAccion", idAccion).uniqueResult();
+            tbResultados = s.createNamedQuery("TbResultados.findByIdAccion", TbResultados.class)
+                .setParameter("idAccion", idAccion).uniqueResult();
         } finally {
             Sesion.cerrarSession(s);
         }
@@ -183,7 +186,8 @@ public class ConsultaCASBusiness implements ConsultaCASBusinessLocal {
         List<TableBeanBinding_ImpedimentosPermanentesSuministro> listaImpedimentosPermanentes = null;
         try {
             s = Sesion.getSesionComercial();
-            TbSuministro tbSuministro = (TbSuministro)s.getNamedQuery("TbSuministro.findByNumInscripcion").setLong("numInscripcion", numInscripcion).uniqueResult();
+            TbSuministro tbSuministro = s.createNamedQuery(
+                "TbSuministro.findByNumInscripcion", TbSuministro.class).setParameter("numInscripcion", numInscripcion).uniqueResult();
             if (tbSuministro == null) {
                 throw new ExceptionComercial("SUMINISTRO NO EXISTE");
             }
@@ -201,7 +205,9 @@ public class ConsultaCASBusiness implements ConsultaCASBusinessLocal {
         TbClienteImpedimento tbClienteImpedimento = null;
         try {
             s = Sesion.getSesionComercial();
-            tbClienteImpedimento = (TbClienteImpedimento)s.getNamedQuery("TbClienteImpedimento.findByIdCorrClienteImpedimento").setLong("idCorrClienteImpedimento", idCorrClienteImpedimento).uniqueResult();
+            tbClienteImpedimento = s.createNamedQuery(
+                    "TbClienteImpedimento.findByIdCorrClienteImpedimento", TbClienteImpedimento.class)
+                .setParameter("idCorrClienteImpedimento", idCorrClienteImpedimento).uniqueResult();
             if (tbClienteImpedimento == null) throw new ExceptionComercial("IMPEDIMENTO PERMANENTE NO ENCONTRADO");            
             Date now = Calendar.getInstance().getTime();
             tbClienteImpedimento.setObservacionSubsanacion(observacionLevantamiento);
@@ -209,7 +215,7 @@ public class ConsultaCASBusiness implements ConsultaCASBusinessLocal {
             tbClienteImpedimento.setSubsanado(Boolean.TRUE);
             tbClienteImpedimento.setDniUsuarioSubsanacion(dniUsuario);
             tbClienteImpedimento.setFechaActualizacionImpedimento(now);
-            s.update(tbClienteImpedimento);
+            s.merge(tbClienteImpedimento);
             s.flush();
         } finally {
             Sesion.cerrarSession(s);
@@ -265,13 +271,13 @@ public class ConsultaCASBusiness implements ConsultaCASBusinessLocal {
             }
             String idUsuarioRegistro = servicioUsuario.getDniUsuario();
             System.out.println("csvData: " + csvData); 
-            String resultado = (String) s.createSQLQuery("SELECT * FROM sp_levantar_impedimentos_masivo(?,?,?)")                    
-                    .setInteger(0, idProvincia)
-                    .setString(1, csvData.substring(0, csvData.length() - 1))
-                    .setString(2,idUsuarioRegistro)
+            String resultado = s.createNativeQuery("SELECT * FROM sp_levantar_impedimentos_masivo(?,?,?)", String.class)
+                    .setParameter(0, idProvincia)
+                    .setParameter(1, csvData.substring(0, csvData.length() - 1))
+                    .setParameter(2,idUsuarioRegistro)
                     .uniqueResult();
-            lista = new ArrayList<LevantarImpedimentos>();
-            if (resultado.length()>0){
+            lista = new ArrayList<>();
+            if (!resultado.isEmpty()){
                 String [] arrayListaConCodigo = resultado.split("\\|");                
                 codigo = Integer.parseInt(arrayListaConCodigo[0]);                                
                 

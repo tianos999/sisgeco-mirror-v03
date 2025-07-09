@@ -17,9 +17,12 @@ import org.springframework.web.bind.annotation.ResponseBody;
 @RequestMapping("/api/login.json")
 public class servicioLogin {
 
+  private final AuthenticationManager authenticationManager;
+
   @Autowired
-  @Qualifier("authenticationManager")
-  AuthenticationManager authenticationManager;
+  public servicioLogin(@Qualifier("authenticationManager")AuthenticationManager authenticationManager) {
+    this.authenticationManager = authenticationManager;
+  }
 
   @RequestMapping(method = RequestMethod.GET)
   @ResponseBody

@@ -24,10 +24,6 @@ public class MyServletContextListener implements ServletContextListener {
     System.out.println("SE FINALIZAA PROBLEMA");
   }
 
-  @Override
-  public void contextDestroyed(ServletContextEvent contextEvent) {
-  }
-
   public void finalizarProcesoReclamoAutomatico() {
     try {
       Session s = Sesion.getSesionComercial();
@@ -78,9 +74,7 @@ public class MyServletContextListener implements ServletContextListener {
             "TbTareaProgramadaSistema.findByIdTipoTareaProgramadaSistemaTYFecha",
             TbTareaProgramadaSistema.class)
         .setParameter("idTipoTareaProgramadaSistemaT", idTipoTareaProgramadaSistemaT)
-        .setParameter("fecha", fechaFormateada)
-        .setMaxResults(1)
-        .uniqueResult();
+        .setParameter("fecha", fechaFormateada).setMaxResults(1).uniqueResult();
     Sesion.cerrarSession(s);
     return tbTareaProgramadaSistema != null;
   }

@@ -5,11 +5,13 @@
 package cas.business;
 
 import cas.dao.ResultadosCASDAOLocal;
+import org.springframework.stereotype.Service;
 
 /**
  *
  * @author jacosta
  */
+@Service
 public class ResultadosCASBusiness implements  ResultadosCASBusinessLocal{
     
     public ResultadosCASDAOLocal getResultadosCASDAOLocal() {

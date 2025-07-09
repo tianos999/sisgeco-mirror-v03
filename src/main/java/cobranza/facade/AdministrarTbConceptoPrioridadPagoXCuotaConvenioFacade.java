@@ -1,37 +1,31 @@
-/*
- * To change this template, choose Tools | Templates
- * and open the template in the editor.
- */
 package cobranza.facade;
 
 import cobranza.bussiness.AdministrarTbConceptoPrioridadPagoXCuotaConvenioBussinessLocal;
 import comercial.entity.TbConceptoPrioridadPagoXCuotaConvenio;
 import java.util.List;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
 
-/**
- *
- * @author cesar
- */
-public class AdministrarTbConceptoPrioridadPagoXCuotaConvenioFacade implements AdministrarTbConceptoPrioridadPagoXCuotaConvenioFacadeLocal {
+@Service
+public class AdministrarTbConceptoPrioridadPagoXCuotaConvenioFacade implements
+    AdministrarTbConceptoPrioridadPagoXCuotaConvenioFacadeLocal {
 
-    @Override
-    public List<TbConceptoPrioridadPagoXCuotaConvenio> buscarConceptoPrioridad() throws Exception {
-        return administrarTbConceptoPrioridadPagoXCuotaConvenioBussinessLocal.buscarConceptoPrioridad();
-    }
+  private final AdministrarTbConceptoPrioridadPagoXCuotaConvenioBussinessLocal administrarTbConceptoPrioridadPagoXCuotaConvenioBussinessLocal;
 
-    public AdministrarTbConceptoPrioridadPagoXCuotaConvenioBussinessLocal getAdministrarTbConceptoPrioridadPagoXCuotaConvenioBussinessLocal() {
-        return administrarTbConceptoPrioridadPagoXCuotaConvenioBussinessLocal;
-    }
+  @Autowired
+  public AdministrarTbConceptoPrioridadPagoXCuotaConvenioFacade(
+      AdministrarTbConceptoPrioridadPagoXCuotaConvenioBussinessLocal administrarTbConceptoPrioridadPagoXCuotaConvenioBussinessLocal) {
+    this.administrarTbConceptoPrioridadPagoXCuotaConvenioBussinessLocal = administrarTbConceptoPrioridadPagoXCuotaConvenioBussinessLocal;
+  }
 
-    public void setAdministrarTbConceptoPrioridadPagoXCuotaConvenioBussinessLocal(AdministrarTbConceptoPrioridadPagoXCuotaConvenioBussinessLocal administrarTbConceptoPrioridadPagoXCuotaConvenioBussinessLocal) {
-        this.administrarTbConceptoPrioridadPagoXCuotaConvenioBussinessLocal = administrarTbConceptoPrioridadPagoXCuotaConvenioBussinessLocal;
-    }
-    @Override
-    public boolean guardaConceptoPrioridad(Long id_concepto, Integer prioridad) throws Exception{
-        return administrarTbConceptoPrioridadPagoXCuotaConvenioBussinessLocal.guardaConceptoPrioridad(id_concepto, prioridad);
-    }
+  @Override
+  public List<TbConceptoPrioridadPagoXCuotaConvenio> buscarConceptoPrioridad() throws Exception {
+    return administrarTbConceptoPrioridadPagoXCuotaConvenioBussinessLocal.buscarConceptoPrioridad();
+  }
 
-  
-    
-    private AdministrarTbConceptoPrioridadPagoXCuotaConvenioBussinessLocal administrarTbConceptoPrioridadPagoXCuotaConvenioBussinessLocal;
+  @Override
+  public boolean guardaConceptoPrioridad(Long id_concepto, Integer prioridad) throws Exception {
+    return administrarTbConceptoPrioridadPagoXCuotaConvenioBussinessLocal.guardaConceptoPrioridad(
+        id_concepto, prioridad);
+  }
 }

@@ -1,78 +1,68 @@
-/*
- * To change this template, choose Tools | Templates
- * and open the template in the editor.
- */
 package comercial.dao.entity;
 
 import comercial.entity.TbCiclo;
 import java.util.List;
-import org.hibernate.FetchMode;
 import org.hibernate.Session;
-import org.hibernate.query.Query;
+import org.springframework.stereotype.Repository;
 
-/**
- *
- * @author jacosta
- */
+@Repository
 public class TbCicloFacade extends AbstractFacade<TbCiclo> implements TbCicloFacadeLocal {
 
-    public TbCicloFacade() {
-        super(TbCiclo.class);
-    }
+  public TbCicloFacade() {
+    super(TbCiclo.class);
+  }
 
-    @Override
-    public List<TbCiclo> findAll(Session s,int idProvincia, int idDistrito) throws Exception {
-        List<TbCiclo> lista = null;
-        
-        String hql = """
-			FROM TbCiclo 
-			WHERE tbCicloPK.idProvinciaCiclo = :tbCicloPK.idProvinciaCiclo 
-			AND tbCicloPK.idDistritoCiclo = :tbCicloPK.idDistritoCiclo
-			ORDER BY tbCicloPK.idCiclo""";
-        
-        Query cq = s.createQuery(hql, TbCiclo.class);
-		//cq.setFetchMode("tbDistrito", FetchMode.JOIN); // TODO JAFETH
-        cq = cq.setParameter("tbCicloPK.idProvinciaCiclo", idProvincia);
-        cq = cq.setParameter("tbCicloPK.idDistritoCiclo", idDistrito);
-        lista = cq.list();
-        return lista;
-    }
-    
-    @Override
-    public int count(Session s, int idProvincia, int idDistrito) throws Exception{
-        int cantidadCiclos = 0;
-        
-        String hql = """
-        		SELECT COUNT(*)
-        		FROM TbCiclo 
-				WHERE tbCicloPK.idProvinciaCiclo = :tbCicloPK.idProvinciaCiclo 
-				AND tbCicloPK.idDistritoCiclo = :tbCicloPK.idDistritoCiclo""";
-        
-        Query criteria = s.createQuery(hql, TbCiclo.class);
-        //criteria.setFetchMode("tbDistrito", FetchMode.JOIN); // TODO JAFETH
-        criteria = criteria.setParameter("tbCicloPK.idProvinciaCiclo", idProvincia);
-        criteria = criteria.setParameter("tbCicloPK.idDistritoCiclo", idDistrito);
-        cantidadCiclos = criteria.list().size();
-        return cantidadCiclos;
-    }
-    
-    @Override
-    public List<TbCiclo> buscarCiclosVigentes(Session s,int idProvincia, int idDistrito) throws Exception {
-        List<TbCiclo> lista = null;
-        
-        String hql = """
-        	FROM TbCiclo 
-			WHERE tbCicloPK.idProvinciaCiclo = :tbCicloPK.idProvinciaCiclo
-			AND tbCicloPK.idDistritoCiclo = :tbCicloPK.idDistritoCiclo
-			AND vigente = :vigente
-			ORDER BY tbCicloPK.idCiclo""";
-        
-        Query cq = s.createQuery(hql, TbCiclo.class);
-        //cq = cq.setFetchMode("tbDistrito", FetchMode.JOIN); // TODO JAFETH
-        cq = cq.setParameter("tbCicloPK.idProvinciaCiclo", idProvincia);
-        cq = cq.setParameter("tbCicloPK.idDistritoCiclo", idDistrito);
-        cq = cq.setParameter("vigente", Boolean.TRUE);
-        lista = cq.list();
-        return lista;
-    }
+  @Override
+  public List<TbCiclo> findAll(Session s, int idProvincia, int idDistrito) throws Exception {
+    String hql = """
+        FROM TbCiclo c
+        JOIN FETCH c.tbDistrito d
+        WHERE c.tbCicloPK.idProvinciaCiclo = :provincia
+          AND c.tbCicloPK.idDistritoCiclo   = :distrito
+        ORDER BY c.tbCicloPK.idCiclo ASC
+        """;
+    return s.createQuery(hql, TbCiclo.class)
+        .setParameter("provincia", idProvincia)
+        .setParameter("distrito", idDistrito)
+        .getResultList();
+  }
+
+  @Override
+  public List<TbCiclo> findRange(int[] range) {
+    return List.of();
+  }
+
+  @Override
+  public int count(Session s, int idProvincia, int idDistrito) throws Exception {
+    String hql = """
+        select count(c)
+          from TbCiclo c
+         where c.tbCicloPK.idProvinciaCiclo = :provincia
+           and c.tbCicloPK.idDistritoCiclo   = :distrito
+        """;
+
+    Long resultado = s.createQuery(hql, Long.class)
+        .setParameter("provincia", idProvincia)
+        .setParameter("distrito", idDistrito)
+        .getSingleResult();
+
+    return resultado.intValue();
+  }
+
+  @Override
+  public List<TbCiclo> buscarCiclosVigentes(Session s, int idProvincia, int idDistrito) {
+    String hql = """
+        FROM TbCiclo c
+        JOIN FETCH c.tbDistrito d
+        WHERE c.tbCicloPK.idProvinciaCiclo = :provincia
+          AND c.tbCicloPK.idDistritoCiclo   = :distrito
+          AND c.vigente                     = true
+        ORDER BY c.tbCicloPK.idCiclo ASC
+        """;
+
+    return s.createQuery(hql, TbCiclo.class)
+        .setParameter("provincia", idProvincia)
+        .setParameter("distrito", idDistrito)
+        .getResultList();
+  }
 }

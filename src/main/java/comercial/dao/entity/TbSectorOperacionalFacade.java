@@ -1,43 +1,37 @@
 package comercial.dao.entity;
 
-import comercial.entity.TbDistritoPK;
 import comercial.entity.TbSectorOperacional;
 import java.util.List;
 import org.hibernate.Session;
-import org.hibernate.query.Query;
+import org.springframework.stereotype.Repository;
 
-/**
- *
- * @author cesar
- * 
- */
-public class TbSectorOperacionalFacade extends AbstractFacade<TbSectorOperacional> implements TbSectorOperacionalFacadeLocal {
+@Repository
+public class TbSectorOperacionalFacade extends AbstractFacade<TbSectorOperacional> implements
+    TbSectorOperacionalFacadeLocal {
 
-    public TbSectorOperacionalFacade() {
-        super(TbSectorOperacional.class);
-    }
+  public TbSectorOperacionalFacade() {
+    super(TbSectorOperacional.class);
+  }
 
-    @Override
-    public List<TbSectorOperacional> buscaSectoresOperacionales(Session s, int idProvincia, int idDistrito) throws Exception {
-        List<TbSectorOperacional> lista;
-        
-        String hql = """
-			FROM TbSectorOperacional t
-			WHERE t.tbSectorOperacionalPK.idProvincia = :tbSectorOperacionalPK.idProvincia
-			AND t.tbSectorOperacionalPK.idDistrito = :tbSectorOperacionalPK.idDistrito
-			AND t.habilitado = :habilitado
-			ORDER BY t.tbSectorOperacionalPK.idProvincia, 
-					 t.tbSectorOperacionalPK.idDistrito, 
-					 t.tbSectorOperacionalPK.idCorrSectorOperacional
-		""";
-        
-        Query cq = s.createNamedQuery(hql, TbSectorOperacional.class);
-        cq = cq.setParameter("tbSectorOperacionalPK.idProvincia", idProvincia);
-        cq = cq.setParameter("tbSectorOperacionalPK.idDistrito", idDistrito);
-        
-        lista = cq.list();
-        
-        return lista;
-    }
+  @Override
+  public List<TbSectorOperacional> buscaSectoresOperacionales(Session s, int idProvincia,
+      int idDistrito) throws Exception {
+    String hql = """
+        FROM TbSectorOperacional so
+        WHERE so.tbSectorOperacionalPK.idProvincia = :idProvincia
+          AND so.tbSectorOperacionalPK.idDistrito = :idDistrito
+        ORDER BY so.tbSectorOperacionalPK.idProvincia,
+                 so.tbSectorOperacionalPK.idDistrito,
+                 so.tbSectorOperacionalPK.idCorrSectorOperacional
+        """;
+    return s.createQuery(hql, TbSectorOperacional.class)
+        .setParameter("idProvincia", idProvincia)
+        .setParameter("idDistrito", idDistrito)
+        .getResultList();
+  }
 
+  @Override
+  public List<TbSectorOperacional> findRange(int[] range) {
+    return List.of();
+  }
 }

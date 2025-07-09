@@ -1,20 +1,13 @@
-/*
- * To change this template, choose Tools | Templates
- * and open the template in the editor.
- */
 package comercial.dao.entity;
 
 import comercial.entity.TbClienteDireccion;
-import jakarta.ejb.Stateless;
+import org.springframework.stereotype.Repository;
 
-/**
- *
- * @author pablojesus
- */
-@Stateless
-public class TbClienteDireccionFacade extends AbstractFacade<TbClienteDireccion> implements TbClienteDireccionFacadeLocal {
+@Repository
+public class TbClienteDireccionFacade extends AbstractFacade<TbClienteDireccion> implements
+    TbClienteDireccionFacadeLocal {
 
-    public TbClienteDireccionFacade() {
-        super(TbClienteDireccion.class);
-    }
+  public TbClienteDireccionFacade() {
+    super(TbClienteDireccion.class);
+  }
 }

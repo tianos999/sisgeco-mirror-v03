@@ -1,86 +1,60 @@
-/*
- * To change this template, choose Tools | Templates
- * and open the template in the editor.
- */
 package comercial.dao.entity;
 
 import comercial.entity.TbSectorDesague;
 import java.util.List;
-import org.hibernate.FetchMode;
 import org.hibernate.Session;
+import org.springframework.stereotype.Repository;
 
-public class TbSectorDesagueFacade extends AbstractFacade<TbSectorDesague> implements TbSectorDesagueFacadeLocal {
+@Repository
+public class TbSectorDesagueFacade extends AbstractFacade<TbSectorDesague> implements
+    TbSectorDesagueFacadeLocal {
 
-    public TbSectorDesagueFacade() {
-        super(TbSectorDesague.class);
-    }
+  public TbSectorDesagueFacade() {
+    super(TbSectorDesague.class);
+  }
 
-    @Override
-    public List<TbSectorDesague> buscarSectorDesague(Session s, int idProvincia, int idDistrito) throws RuntimeException {
-        List<TbSectorDesague> lista = null;
-        
-        String hql = """
-			FROM TbSectorDesague t
-			WHERE t.tbSectorDesaguePK.idProvincia = :tbSectorDesaguePK.idProvincia
-			AND t.tbSectorDesaguePK.idDistrito = :tbSectorDesaguePK.idDistrito
-		""";
-        
-        lista = s.createNamedQuery(hql, TbSectorDesague.class)
-    		.setParameter("tbSectorDesaguePK.idProvincia", idProvincia)
-    		.setParameter("tbSectorDesaguePK.idDistrito", idDistrito)
-    		.list();
-        
-        return lista;
-    }
+  @Override
+  public List<TbSectorDesague> buscarSectorDesague(Session s, int idProvincia, int idDistrito)
+      throws RuntimeException {
+    String hql = """
+    from TbSectorDesague sd where sd.tbSectorDesaguePK.idProvincia = :idProvincia
+    and sd.tbSectorDesaguePK.idDistrito = :idDistrito
+    """;
+    return s.createQuery(hql, TbSectorDesague.class).setParameter("idProvincia", idProvincia)
+        .setParameter("idDistrito", idDistrito).getResultList();
+  }
 
-    @Override
-    public List<TbSectorDesague> buscarSectorDesague(Session s, int idProvincia) throws RuntimeException {
-        List<TbSectorDesague> lista = null;
-        
-        String hql = """
-			FROM TbSectorDesague t
-			WHERE t.tbSectorDesaguePK.idProvincia = :tbSectorDesaguePK.idProvincia
-		""";
-        
-        lista = s.createNamedQuery(hql, TbSectorDesague.class)
-    		.setParameter("tbSectorDesaguePK.idProvincia", idProvincia)
-    		.list();
-    		
-        return lista;
-    }
+  @Override
+  public List<TbSectorDesague> buscarSectorDesague(Session s, int idProvincia)
+      throws RuntimeException {
+    String hql = "from TbSectorDesague sd where sd.tbSectorDesaguePK.idProvincia = :idProvincia";
+    return s.createQuery(hql, TbSectorDesague.class).setParameter("idProvincia", idProvincia)
+        .getResultList();
+  }
 
-    @Override
-    public List<TbSectorDesague> buscarSectorDesague(Session s) throws RuntimeException {
-        List<TbSectorDesague> lista = null;
-        
-        String hql = """
-			FROM TbSectorDesague t
-		""";
-        
-        lista = s.createNamedQuery(hql, TbSectorDesague.class)
-    		.list();
-        
-        return lista;
-    }
+  @Override
+  public List<TbSectorDesague> buscarSectorDesague(Session s) throws RuntimeException {
+    String hql = "from TbSectorDesague";
+    return s.createQuery(hql, TbSectorDesague.class).getResultList();
+  }
 
-    @Override
-    public TbSectorDesague buscarSectorDesague(Session s, int idProvincia, int idDistrito, int numSectorDesague) throws RuntimeException {
-        TbSectorDesague tbSectorDesague = null;
-        
-        String hql = """
-			FROM TbSectorDesague t
-			WHERE t.tbSectorDesaguePK.idProvincia = :tbSectorDesaguePK.idProvincia
-			AND t.tbSectorDesaguePK.idDistrito = :tbSectorDesaguePK.idDistrito
-			AND t.tbSectorDesaguePK.numSectorDesague = :tbSectorDesaguePK.numSectorDesague
-		""";
-        
-        tbSectorDesague = (TbSectorDesague) s.createNamedQuery(hql, TbSectorDesague.class)
-    		.setParameter("tbSectorDesaguePK.idProvincia", idProvincia)
-    		.setParameter("tbSectorDesaguePK.idDistrito", idDistrito)
-    		.setParameter("tbSectorDesaguePK.numSectorDesague", numSectorDesague)
-    		//.setFetchMode("tbDistrito", FetchMode.JOIN) // TODO JAFETH
-    		.uniqueResult();
-        
-        return tbSectorDesague;
-    }
+  @Override
+  public List<TbSectorDesague> findRange(int[] range) {
+    return List.of();
+  }
+
+  @Override
+  public TbSectorDesague buscarSectorDesague(Session s, int idProvincia, int idDistrito,
+      int numSectorDesague) throws RuntimeException {
+    String hql = """
+        from TbSectorDesague sd
+        join fetch sd.tbDistrito d
+        where sd.tbSectorDesaguePK.idProvincia = :idProvincia
+        and sd.tbSectorDesaguePK.idDistrito = :idDistrito
+        and sd.tbSectorDesaguePK.numSectorDesague = :numSectorDesague
+        """;
+    return s.createQuery(hql, TbSectorDesague.class).setParameter("idProvincia", idProvincia)
+        .setParameter("idDistrito", idDistrito).setParameter("numSectorDesague", numSectorDesague)
+        .uniqueResult();
+  }
 }

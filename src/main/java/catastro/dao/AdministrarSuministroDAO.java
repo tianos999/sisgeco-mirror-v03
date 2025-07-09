@@ -4,6 +4,8 @@
  */
 package catastro.dao;
 
+import static helper.HibernateUtil.persistOrMerge;
+
 import catastro.recurso.RespuestaRegistrarSuministro;
 import comercial.dao.entity.TbClienteFacadeLocal;
 import comercial.dao.entity.TbConexionAguaFacadeLocal;
@@ -79,7 +81,6 @@ import exceptions.ExceptionComercial;
 import helper.Fecha;
 import helper.Funciones;
 import helper.PropiedadesSistema;
-import java.io.Serializable;
 import java.math.BigDecimal;
 import java.sql.CallableStatement;
 import java.sql.Connection;
@@ -88,15 +89,11 @@ import java.util.ArrayList;
 import java.util.List;
 import javax.sql.DataSource;
 import net.sf.json.JSONObject;
-import org.hibernate.Criteria;
-import org.hibernate.FetchMode;
-import org.hibernate.Query;
-import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.hibernate.Transaction;
-import org.hibernate.criterion.Expression;
-import org.hibernate.criterion.Restrictions;
 import org.hibernate.jdbc.Work;
+import org.hibernate.query.NativeQuery;
+import org.hibernate.query.Query;
 import org.hibernate.transform.Transformers;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -104,6 +101,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.jdbc.datasource.DataSourceTransactionManager;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.core.userdetails.UserDetails;
+import org.springframework.stereotype.Repository;
 import pojo.Suministro;
 import pojo.TablaTemporal;
 import pojo.TableBeanBinding_BuscarPredioPorNumInscripcion;
@@ -133,6 +131,7 @@ import to.TO_TableBeanBinding_UnidadUso;
  *
  * @author Propietario
  */
+@Repository
 public class AdministrarSuministroDAO implements AdministrarSuministroDAOLocal {
 
     @Autowired
@@ -196,41 +195,41 @@ public class AdministrarSuministroDAO implements AdministrarSuministroDAOLocal {
             transaccion = sesion.beginTransaction();
             transaccion.begin();
             if (tbSuministroUsuario != null) {
-                Query qx = sesion.createSQLQuery("select  count(*)  from tb_cliente as o where o.id_tipo_documento_t=? and o.id_cliente=?").setString(0, tbSuministroUsuario.getTbCliente().getTbClientePK().getIdTipoDocumentoT()).setString(1, tbSuministroUsuario.getTbCliente().getTbClientePK().getIdCliente());
-                int num_clien = Integer.parseInt(qx.uniqueResult().toString());
+                Query<Integer> qx = sesion.createNativeQuery("select  count(*)  from tb_cliente as o where o.id_tipo_documento_t=? and o.id_cliente=?", Integer.class).setParameter(0, tbSuministroUsuario.getTbCliente().getTbClientePK().getIdTipoDocumentoT()).setParameter(1, tbSuministroUsuario.getTbCliente().getTbClientePK().getIdCliente());
+                int num_clien = qx.uniqueResult();
                 if (num_clien < 1) {
-                    sesion.save(tbSuministroUsuario.getTbCliente().getTbClienteDireccion());
+                    sesion.persist(tbSuministroUsuario.getTbCliente().getTbClienteDireccion());
                     TbCliente tbCliente = tbSuministroUsuario.getTbCliente();
-                    Long idCorrCliente = Long.parseLong(sesion.createSQLQuery("SELECT nextval('tb_cliente_id_corr_cliente_seq')").uniqueResult().toString());
+                    Long idCorrCliente = sesion.createNativeQuery("SELECT nextval('tb_cliente_id_corr_cliente_seq')", Long.class).uniqueResult();
                     tbCliente.setFechaRegistro(new Fecha().getDate());
                     tbCliente.setIdUsuarioRegistro(servicioUsuario.getUsuario().getIdUsuario());
                     tbCliente.setNombreUsuarioRegistro(servicioUsuario.getUsuario().getNombreCalculado());
                     tbCliente.setIdCorrCliente(idCorrCliente);
-                    sesion.save(tbCliente);
+                    sesion.persist(tbCliente);
                 }
 //                else {
-//                    sesion.saveOrUpdate(tbSuministroUsuario.getTbCliente().getTbClienteDireccion());
-//                    sesion.update(tbSuministroUsuario.getTbCliente());
+//                    persistOrMerge(tbSuministroUsuario.getTbCliente().getTbClienteDireccion());
+//                    sesion.merge(tbSuministroUsuario.getTbCliente());
 //                }
                 sesion.flush();
             }
             if (tbSuministro.getTbClienteRucEstablecimiento() != null) {
-                sesion.save(tbSuministro.getTbClienteRucEstablecimiento());
+                sesion.persist(tbSuministro.getTbClienteRucEstablecimiento());
                 sesion.flush();
             }
             tbSuministro.setVolumenPromUlt(-1);
             tbSuministro.setIdTipoVolumenPromedioT(Parametro.idTipoVolumen_AUTOMATICO.getVal());
             tbSuministro.setVolumenPendiente(0);
-            tbSuministro.setSaldoPendiente(Double.valueOf(0));
+            tbSuministro.setSaldoPendiente((double) 0);
             tbSuministro.setFlagVentaAguaCredito(Boolean.FALSE);
             //agregamos datos de usuario que registra suministro
             tbSuministro.setIdUsuarioRegistro(servicioUsuario.getUsuario().getIdUsuario());
             tbSuministro.setNombreUsuarioRegistro(servicioUsuario.getUsuario().getNombreCalculado());
-            sesion.save(tbSuministro);
+            sesion.persist(tbSuministro);
             sesion.flush();
 
             if (tbPredio != null) {
-                sesion.update(tbPredio);
+                sesion.merge(tbPredio);
                 sesion.flush();
             }
             if (tbConexionAgua != null) {
@@ -259,39 +258,43 @@ public class AdministrarSuministroDAO implements AdministrarSuministroDAOLocal {
             }
             boolean isConsumoMedido = false;
             if (listaTOUnidadUso != null) {
-                if (listaTOUnidadUso.size() > 0) {
-                    for (int i = 0; i < listaTOUnidadUso.size(); i++) {
-                        TO_TableBeanBinding_UnidadUso toTemp = listaTOUnidadUso.get(i);
-                        TbUnidadUso tbUnidadUso = toTemp.getTbUnidadUso();
-                        tbUnidadUso.setIdProvincia(tbSuministro.getIdProvincia());
-                        tbUnidadUso.setIdDistrito(tbSuministro.getIdDistrito());
-                        tbUnidadUso.setTbSuministro(tbSuministro);
+                if (!listaTOUnidadUso.isEmpty()) {
+                  for (TO_TableBeanBinding_UnidadUso toTemp : listaTOUnidadUso) {
+                    TbUnidadUso tbUnidadUso = toTemp.getTbUnidadUso();
+                    tbUnidadUso.setIdProvincia(tbSuministro.getIdProvincia());
+                    tbUnidadUso.setIdDistrito(tbSuministro.getIdDistrito());
+                    tbUnidadUso.setTbSuministro(tbSuministro);
 //                        tbUnidadUso.setTbSubcategoria(tbUnidadUso.getTbSubcategoria());
-                        tbUnidadUso.setNumHabitantes(tbUnidadUso.getNumHabitantes());
-                        tbUnidadUso.setProrrateo(tbUnidadUso.getProrrateo());
-                        tbUnidadUso.setIdCiiuT(tbUnidadUso.getIdCiiuT());
-                        if (tbUnidadUso.getIdTipoConsumoT().equals("1")) {
-                            isConsumoMedido = true;
-                        }
-                        tbUnidadUso.setIdTipoConsumoT(tbUnidadUso.getIdTipoConsumoT());
-                        tbUnidadUso.setVigente(tbUnidadUso.getVigente());
-
-                        sesion.save(tbUnidadUso);
-
-                        TbUnidadUsoCliente toClienteUU = toTemp.getTbUnidadUsoCliente();
-                        toClienteUU.setTbUnidadUso(tbUnidadUso);
-
-                        Query qx = sesion.createSQLQuery("select  count(*)  from tb_cliente as o where o.id_tipo_documento_t=? and o.id_cliente=?").setString(0, toClienteUU.getTbCliente().getTbClientePK().getIdTipoDocumentoT()).setString(1, toClienteUU.getTbCliente().getTbClientePK().getIdCliente());
-                        int num_clien = Integer.parseInt(qx.uniqueResult().toString());
-                        if (num_clien < 1) {
-                            sesion.save(toClienteUU.getTbCliente().getTbClienteDireccion());
-                            sesion.save(toClienteUU.getTbCliente());
-                        }
-                        sesion.save(toClienteUU);
-
-                        sesion.flush();
-                        sesion.clear();
+                    tbUnidadUso.setNumHabitantes(tbUnidadUso.getNumHabitantes());
+                    tbUnidadUso.setProrrateo(tbUnidadUso.getProrrateo());
+                    tbUnidadUso.setIdCiiuT(tbUnidadUso.getIdCiiuT());
+                    if (tbUnidadUso.getIdTipoConsumoT().equals("1")) {
+                      isConsumoMedido = true;
                     }
+                    tbUnidadUso.setIdTipoConsumoT(tbUnidadUso.getIdTipoConsumoT());
+                    tbUnidadUso.setVigente(tbUnidadUso.getVigente());
+
+                    sesion.persist(tbUnidadUso);
+
+                    TbUnidadUsoCliente toClienteUU = toTemp.getTbUnidadUsoCliente();
+                    toClienteUU.setTbUnidadUso(tbUnidadUso);
+
+                    Query<Integer> qx = sesion.createNativeQuery(
+                            "select  count(*)  from tb_cliente as o where o.id_tipo_documento_t=? and o.id_cliente=?", Integer.class)
+                        .setParameter(0,
+                            toClienteUU.getTbCliente().getTbClientePK().getIdTipoDocumentoT())
+                        .setParameter(1,
+                            toClienteUU.getTbCliente().getTbClientePK().getIdCliente());
+                    int num_clien = qx.uniqueResult();
+                    if (num_clien < 1) {
+                      sesion.persist(toClienteUU.getTbCliente().getTbClienteDireccion());
+                      sesion.persist(toClienteUU.getTbCliente());
+                    }
+                    sesion.persist(toClienteUU);
+
+                    sesion.flush();
+                    sesion.clear();
+                  }
 
                 }
             }
@@ -343,7 +346,7 @@ public class AdministrarSuministroDAO implements AdministrarSuministroDAOLocal {
                 sesion.persist(tbSeguimientoSolicitudServicio);
                 sesion.flush();
                 tbSolicitudServicio.setNumSeguimientoUlt(tbSeguimientoSolicitudServicio.getNumSeguimiento());
-                sesion.update(tbSolicitudServicio);
+                sesion.merge(tbSolicitudServicio);
                 sesion.flush();
             }
             int idProvincia = tbSuministro.getIdProvincia();
@@ -370,7 +373,7 @@ public class AdministrarSuministroDAO implements AdministrarSuministroDAOLocal {
             cuentaCorriente.setNumInscripcion(tbSuministro.getNumInscripcion());
             cuentaCorriente.setMontoNegociable(BigDecimal.ZERO);
             cuentaCorriente.setTbSuministro(tbSuministro);
-            sesion.save(cuentaCorriente);
+            sesion.persist(cuentaCorriente);
             sesion.flush();
 
             registrarComportamientoComercial_CuentaCorriente_Inicial(sesion, tbSuministro.getNumInscripcion());
@@ -401,15 +404,15 @@ public class AdministrarSuministroDAO implements AdministrarSuministroDAOLocal {
     private void registrarTbCliente_ParaRS(Session sesion, TbCliente tbCliente) {
         TbClientePK tbClientePK = tbCliente.getTbClientePK();
         TbClienteDireccion tbClienteDireccion = tbCliente.getTbClienteDireccion();
-        Query qx = sesion.createSQLQuery("select  count(*)  from tb_cliente as o where o.id_tipo_documento_t=? and o.id_cliente=?").setString(0, tbClientePK.getIdTipoDocumentoT()).setString(1, tbClientePK.getIdCliente());
+        Query<Integer> qx = sesion.createNativeQuery("select  count(*)  from tb_cliente as o where o.id_tipo_documento_t=? and o.id_cliente=?", Integer.class).setParameter(0, tbClientePK.getIdTipoDocumentoT()).setParameter(1, tbClientePK.getIdCliente());
         int num_clien = Integer.parseInt(qx.uniqueResult().toString());
         if (num_clien < 1) {
-            Long idCorrCliente = Long.parseLong(sesion.createSQLQuery("SELECT nextval('tb_cliente_id_corr_cliente_seq')").uniqueResult().toString());
+            Long idCorrCliente = sesion.createNativeQuery("SELECT nextval('tb_cliente_id_corr_cliente_seq')", Long.class).uniqueResult();
             if (tbClienteDireccion != null) {
-                sesion.save(tbClienteDireccion);
+                sesion.persist(tbClienteDireccion);
             }
             tbCliente.setIdCorrCliente(idCorrCliente);
-            sesion.save(tbCliente);
+            sesion.persist(tbCliente);
 //            sesion.flush();
         }
     }
@@ -427,13 +430,13 @@ public class AdministrarSuministroDAO implements AdministrarSuministroDAOLocal {
             registrarTbCliente_ParaRS(sesion, tbCliente);
 
             if (tbSuministro.getTbClienteRucEstablecimiento() != null) {
-                sesion.save(tbSuministro.getTbClienteRucEstablecimiento());
+                sesion.persist(tbSuministro.getTbClienteRucEstablecimiento());
                 sesion.flush();
             }
             //agregamos datos de usuario que registra suministro
             tbSuministro.setIdUsuarioRegistro(servicioUsuario.getUsuario().getIdUsuario());
             tbSuministro.setNombreUsuarioRegistro(servicioUsuario.getUsuario().getNombreCalculado());
-            sesion.save(tbSuministro);
+            sesion.persist(tbSuministro);
             sesion.flush();
 
             if (tbConexionAgua != null) {
@@ -464,12 +467,12 @@ public class AdministrarSuministroDAO implements AdministrarSuministroDAOLocal {
                     if (Parametro.IdTipoConsumo_MEDIDO.compare(tbUnidadUso.getIdTipoConsumoT())) {
                         isConsumoMedido = true;
                     }
-                    sesion.save(tbUnidadUso);
+                    sesion.persist(tbUnidadUso);
                     TbUnidadUsoCliente tbUnidadUsoCliente = listaTbUnidadUsoClientes.get(i);
                     tbUnidadUsoCliente.setTbUnidadUso(tbUnidadUso);
                     TbCliente tbClienteUU = tbUnidadUsoCliente.getTbCliente();
                     registrarTbCliente_ParaRS(sesion, tbClienteUU);
-                    sesion.save(tbUnidadUsoCliente);
+                    sesion.persist(tbUnidadUsoCliente);
                     sesion.flush();
                 }
             }
@@ -497,12 +500,12 @@ public class AdministrarSuministroDAO implements AdministrarSuministroDAOLocal {
 
                 tbSolicitudServicio.setNumSeguimientoUlt(tbSeguimientoSolicitudServicio.getNumSeguimiento());
                 tbSolicitudServicio.setIdEstadoAtencionT(Parametro.IdEstadoAtencionSolicitudT_ATENDIDO.getVal());
-                sesion.update(tbSolicitudServicio);
+                sesion.merge(tbSolicitudServicio);
                 sesion.flush();
             }
 
             if (tbPredio != null) {
-                sesion.update(tbPredio);
+                sesion.merge(tbPredio);
                 sesion.flush();
                 TbHistoricoCodigoCatastral tbHistoricoCodigoCatastral = obtenerTbHistoricoCodigoCatastral(tbPredio);
                 sesion.persist(tbHistoricoCodigoCatastral);
@@ -620,18 +623,18 @@ public class AdministrarSuministroDAO implements AdministrarSuministroDAOLocal {
             if (tbConexionAgua != null) {
                 tbConexionAgua.setNumInscripcion(tbSumini.getNumInscripcion());
                 tbConexionAgua.setTbSuministro(tbSumini);
-                sesion.saveOrUpdate(tbConexionAgua);
+                persistOrMerge(sesion, tbConexionAgua);
             }
             if (tbConexionDesague != null) {
                 tbConexionDesague.setNumInscripcion(tbSumini.getNumInscripcion());
                 tbConexionDesague.setTbSuministro(tbSumini);
-                sesion.saveOrUpdate(tbConexionDesague);
+                persistOrMerge(sesion, tbConexionDesague);
             }
 ////            if (lista_tbSuministroUsuario.size() > 0) {
 ////                for (int i = 0; i < lista_tbSuministroUsuario.size(); i++) {
 ////                    TbSuministroTitular temp = lista_tbSuministroUsuario.get(i);
 ////                    temp.setTbSuministro(tbSumini);
-////                    sesion.saveOrUpdate(temp);//ya que tb_suministro_usuario es un tabla historica
+////                    persistOrMerge(temp);//ya que tb_suministro_usuario es un tabla historica
 ////                }
 ////                
 ////            }
@@ -640,7 +643,7 @@ public class AdministrarSuministroDAO implements AdministrarSuministroDAOLocal {
              TbUnidadUso temp = lista_tbUnidadUso.get(i);
              temp.getTbUnidadUsoPK().setNumInscripcion(tbSumini.getNumInscripcion());
              temp.setTbSuministro(tbSumini);
-             sesion.saveOrUpdate(temp);
+             persistOrMerge(temp);
              }
             
              }*/
@@ -649,7 +652,7 @@ public class AdministrarSuministroDAO implements AdministrarSuministroDAOLocal {
             tbSumini.setTbConexionDesague(tbConexionDesague);
 //            tbSumini.setTbSuministroTitularCollection(lista_tbSuministroUsuario);
             //  tbSumini.setTbUnidadUsoCollection(lista_tbUnidadUso);
-            sesion.update(tbSumini);
+            sesion.merge(tbSumini);
             sesion.flush();
 
             String cod_catastral_nuevo = Funciones.generarCodigoCatastral(tbSumini.getIdProvincia(), tbSumini.getIdDistrito(), tbSumini.getIdSector(), tbSumini.getIdManzana(), tbSumini.getLote(), tbSumini.getSublote());
@@ -688,7 +691,7 @@ public class AdministrarSuministroDAO implements AdministrarSuministroDAOLocal {
     @Override
     public List<ca_TableBeanBinding_Suministros_Hijos> buscarSuministrosHijos(Session sesion, long num_inscrip_padre) throws RuntimeException {
         List<ca_TableBeanBinding_Suministros_Hijos> lista = new ArrayList<ca_TableBeanBinding_Suministros_Hijos>();
-        Query consulta = sesion.getNamedQuery("ca_TableBeanBinding_Suministros_Hijos.getSuministros_Hijos").setLong(0, num_inscrip_padre);
+        Query consulta = sesion.getNamedQuery("ca_TableBeanBinding_Suministros_Hijos.getSuministros_Hijos").setParameter(0, num_inscrip_padre);
         if (consulta.list() != null) {
             lista = consulta.list();
         }
@@ -696,18 +699,25 @@ public class AdministrarSuministroDAO implements AdministrarSuministroDAOLocal {
 
     }
 
-    @Override
+  @Override
+  public void guardarOrUpdateSuministroUsuario(Session sesion,
+      TbSuministroTitular tbSuministroUsuario, TbSuministro tbSuministro, boolean actuSuministro)
+      throws Exception {
+
+  }
+
+  @Override
     public TbCliente buscarCliente_UnidadUso(Session sesion, Long numUnidad) throws Exception {
         TbCliente cliente = null;
         try {
 
-            Query consulta = sesion.createSQLQuery("select cast(id_tipo_documento_t||'-'||id_Cliente||'-' as varchar) from tb_unidad_uso_cliente as uuc where uuc.num_unidad_uso=? and habilitado=true ").setLong(0, numUnidad);
+            Query<String> consulta = sesion.createNativeQuery("select cast(id_tipo_documento_t||'-'||id_Cliente||'-' as varchar) from tb_unidad_uso_cliente as uuc where uuc.num_unidad_uso=? and habilitado=true ", String.class).setParameter(0, numUnidad);
             if (consulta.uniqueResult() != null) {
                 String id_cliente = consulta.uniqueResult().toString();
                 String id_tipo_doc = id_cliente.split("-")[0];
                 String id_cli = id_cliente.split("-")[1];
                 TbClientePK pk = new TbClientePK(id_tipo_doc, id_cli);
-                cliente = (TbCliente) sesion.get(TbCliente.class, (Serializable) pk);
+                cliente = sesion.get(TbCliente.class, pk);
             }
         } catch (Exception e) {
             verlog.warn("AdministrarSuministroDAO-------->" + e.getMessage());
@@ -738,45 +748,49 @@ public class AdministrarSuministroDAO implements AdministrarSuministroDAOLocal {
 
     @Override
     public TbSuministro buscarSuministro_E(Session sesion, Long numInscripcion) throws RuntimeException {
-        TbSuministro tbSuministro = null;
-
-        tbSuministro = (TbSuministro) sesion.createCriteria(TbSuministro.class).
-                setFetchMode("tbPredio", FetchMode.JOIN).
-                setFetchMode("tbGrupo", FetchMode.JOIN).
-                setFetchMode("tbCiclo", FetchMode.JOIN).
-                setFetchMode("tbClienteRucEstablecimiento", FetchMode.JOIN).
-                add(Expression.eq("numInscripcion", numInscripcion)).uniqueResult();
-        return tbSuministro;
-
+      return sesion.createQuery("""
+            FROM TbSuministro s
+            JOIN FETCH s.tbPredio
+            JOIN FETCH s.tbGrupo
+            JOIN FETCH s.tbCiclo
+            JOIN FETCH s.tbClienteRucEstablecimiento
+            WHERE s.numInscripcion = :numInscripcion
+        """, TbSuministro.class)
+          .setParameter("numInscripcion", numInscripcion)
+          .uniqueResult();
     }
 
     @Override
     public TbSuministro buscarSuministro_L(Session sesion, Long numInscripcion) throws RuntimeException {
-        TbSuministro tbSuministro = null;
-        try {//Join TbPredio para usar direccion
-            tbSuministro = (TbSuministro) sesion.createCriteria(TbSuministro.class).
-                    setFetchMode("tbPredio", FetchMode.JOIN).
-                    setFetchMode("tbSuministroTitularCollection", FetchMode.JOIN).
-                    add(Expression.eq("numInscripcion", numInscripcion)).uniqueResult();
-        } catch (RuntimeException e) {
-            verlog.warn("AdministrarSuministroDAO-------->" + e.getMessage());
-            tbSuministro = null;
-            throw e;
-        }
-        return tbSuministro;
+      try {
+        return sesion.createQuery("""
+                SELECT s
+                FROM TbSuministro s
+                JOIN FETCH s.tbPredio
+                LEFT JOIN FETCH s.tbSuministroTitularCollection
+                WHERE s.numInscripcion = :numInscripcion
+            """, TbSuministro.class)
+            .setParameter("numInscripcion", numInscripcion)
+            .uniqueResult();
+      } catch (RuntimeException e) {
+        verlog.warn("AdministrarSuministroDAO-------->" + e.getMessage());
+        throw e;
+      }
     }
 
     @Override
     public TbSuministro buscarSuministro(Session sesion, Long numInscripcion) throws RuntimeException {
-        TbSuministro tbSuministro = null;
-        try {
-            tbSuministro = (TbSuministro) sesion.createCriteria(TbSuministro.class).add(Expression.eq("numInscripcion", numInscripcion)).uniqueResult();
-        } catch (RuntimeException e) {
-            verlog.warn("AdministrarSuministroDAO-------->" + e.getMessage());
-            tbSuministro = null;
-            throw e;
-        }
-        return tbSuministro;
+      try {
+        return sesion.createQuery("""
+                FROM TbSuministro s
+                WHERE s.numInscripcion = :numInscripcion
+            """, TbSuministro.class)
+            .setParameter("numInscripcion", numInscripcion)
+            .uniqueResult();
+      } catch (RuntimeException e) {
+        verlog.warn("AdministrarSuministroDAO-------->" + e.getMessage());
+        throw e;
+      }
     }
 
     @Override
@@ -786,48 +800,64 @@ public class AdministrarSuministroDAO implements AdministrarSuministroDAOLocal {
 
     @Override
     public TbUnidadUso buscarUnidadUso(Session sesion, Long numUnidad) throws RuntimeException {
-        TbUnidadUso unidadUso = null;
-        try {
-            unidadUso = (TbUnidadUso) sesion.createCriteria(TbUnidadUso.class).add(Restrictions.idEq(numUnidad)).uniqueResult();
-        } catch (RuntimeException e) {
-            verlog.warn("AdministrarSuministroDAO-------->" + e.getMessage());
-            throw e;
-        }
-        return unidadUso;
+      try {
+        return sesion.createQuery("""
+                FROM TbUnidadUso u
+                WHERE u.id = :id
+            """, TbUnidadUso.class)
+            .setParameter("id", numUnidad)
+            .uniqueResult();
+      } catch (RuntimeException e) {
+        verlog.warn("AdministrarSuministroDAO-------->" + e.getMessage());
+        throw e;
+      }
     }
 
     @Override
     public TbUnidadUsoCliente buscarClienteUnidadUso(Session sesion, Long numUnidad) throws RuntimeException {
-        TbUnidadUsoCliente unidadUsoCliente = null;
-        try {
-            unidadUsoCliente = (TbUnidadUsoCliente) sesion.createCriteria(TbUnidadUsoCliente.class).add(Restrictions.eq("tbUnidadUso.numUnidadUso", numUnidad)).add(Restrictions.eq("habilitado", true)).uniqueResult();
-        } catch (RuntimeException e) {
-            verlog.warn("AdministrarSuministroDAO-------->" + e.getMessage());
-            throw e;
-        }
-        return unidadUsoCliente;
+      try {
+        return sesion.createQuery("""
+                FROM TbUnidadUsoCliente c
+                WHERE c.tbUnidadUso.numUnidadUso = :numUnidad
+                AND c.habilitado = true
+            """, TbUnidadUsoCliente.class)
+            .setParameter("numUnidad", numUnidad)
+            .uniqueResult();
+      } catch (RuntimeException e) {
+        verlog.warn("AdministrarSuministroDAO-------->" + e.getMessage());
+        throw e;
+      }
     }
 
     @Override
     public TbUnidadUsoNombreComercial buscarUnidadUsoNombreComercial(Session sesion, Long numUnidad) {
-        TbUnidadUsoNombreComercial unidadUsoNombreComercial = null;
-        try {
-            unidadUsoNombreComercial = (TbUnidadUsoNombreComercial) sesion.createCriteria(TbUnidadUsoNombreComercial.class).add(Restrictions.eq("tbUnidadUso.numUnidadUso", numUnidad)).add(Restrictions.eq("habilitado", true)).uniqueResult();
-        } catch (RuntimeException e) {
-            verlog.warn("AdministrarSuministroDAO-------->" + e.getMessage());
-            throw e;
-        }
-        return unidadUsoNombreComercial;
+      try {
+        return sesion.createQuery("""
+                FROM TbUnidadUsoNombreComercial u
+                WHERE u.tbUnidadUso.numUnidadUso = :numUnidad
+                AND u.habilitado = true
+            """, TbUnidadUsoNombreComercial.class)
+            .setParameter("numUnidad", numUnidad)
+            .uniqueResult();
+      } catch (RuntimeException e) {
+        verlog.warn("AdministrarSuministroDAO-------->" + e.getMessage());
+        throw e;
+      }
     }
 
     @Override
     public List<TbUnidadUso> buscarUnidadUsoPorSuministro(Session s, Long numInscripcion) throws RuntimeException {
-        List<TbUnidadUso> lista = null;
-        Criteria consulta = s.createCriteria(TbUnidadUso.class).add(Expression.eq("tbSuministro.numInscripcion", numInscripcion));
-        if (consulta.list() != null) {
-            lista = consulta.list();
-        }
-        return lista;
+      try {
+        return s.createQuery("""
+                FROM TbUnidadUso u
+                WHERE u.tbSuministro.numInscripcion = :numInscripcion
+            """, TbUnidadUso.class)
+            .setParameter("numInscripcion", numInscripcion)
+            .list();
+      } catch (RuntimeException e) {
+        verlog.warn("AdministrarSuministroDAO-------->" + e.getMessage());
+        throw e;
+      }
     }
 
     @Override
@@ -850,26 +880,19 @@ public class AdministrarSuministroDAO implements AdministrarSuministroDAOLocal {
         return this.tbUnidusoFacadeLocal.findUnidUsobyNumInscriAndNumUnidad(s, numInscrip, numUnidad);
     }
 
-    @Override
-    public void guardarOrUpdate(Session sesion, TbUnidadUso tbUniduso, TbSuministro sumi) throws Exception {
-        Transaction transaccion = null;
-        try {
-            transaccion = sesion.beginTransaction();
-            transaccion.begin();
-            TablaTemporal tablaTemporal = (TablaTemporal) sesion.getNamedQuery("TablaTemporal.CreaTablaTemp").setString(0, SecurityContextHolder.getContext().getAuthentication() != null ? ((UserDetails) SecurityContextHolder.getContext().getAuthentication().getPrincipal()).getUsername() : "TestPrueba").setString(1, PropiedadesSistema.getIp()).setString(2, PropiedadesSistema.getHost()).uniqueResult();
-            sesion.saveOrUpdate(tbUniduso);
-            sesion.update(sumi);
-            sesion.flush();
-            transaccion.commit();
-        } catch (Exception e) {
-            verlog.warn("AdministrarSuministroDAO-------->" + e.getMessage());
-            if (transaccion != null) {
-                transaccion.rollback();
-            }
-            throw e;
-        }
+  @Override
+  public void guardarOrUpdate(Session sesion, TbUnidadUso tbUniduso, TbSuministro sumi)
+      throws Exception {
 
-    }
+  }
+
+  @Override
+  public void guardarOrUpdateUnidadUsoSuministro(Session sesion, List<TbUnidadUso> listaTbUniduso,
+      TbSuministro tbSuministro,
+      List<TO_TableBeanBinding_Cliente_UnidadUso> listaTOClienteUnidadUso,
+      boolean noChangeProrrateo, boolean noChangeCliente) throws Exception {
+
+  }
 
     @Override
     public void darAltaUnidadUso(Session sesion, TbUnidadUso tbUniduso, TbSuministro sumi) throws Exception {
@@ -877,9 +900,9 @@ public class AdministrarSuministroDAO implements AdministrarSuministroDAOLocal {
         try {
             transaccion = sesion.beginTransaction();
             transaccion.begin();
-            TablaTemporal tablaTemporal = (TablaTemporal) sesion.getNamedQuery("TablaTemporal.CreaTablaTemp").setString(0, SecurityContextHolder.getContext().getAuthentication() != null ? ((UserDetails) SecurityContextHolder.getContext().getAuthentication().getPrincipal()).getUsername() : "TestPrueba").setString(1, PropiedadesSistema.getIp()).setString(2, PropiedadesSistema.getHost()).uniqueResult();
-            sesion.saveOrUpdate(tbUniduso);
-            sesion.update(sumi);
+            TablaTemporal tablaTemporal = sesion.createNamedQuery("TablaTemporal.CreaTablaTemp", TablaTemporal.class).setParameter(0, SecurityContextHolder.getContext().getAuthentication() != null ? ((UserDetails) SecurityContextHolder.getContext().getAuthentication().getPrincipal()).getUsername() : "TestPrueba").setParameter(1, PropiedadesSistema.getIp()).setParameter(2, PropiedadesSistema.getHost()).uniqueResult();
+            persistOrMerge(sesion, tbUniduso);
+            sesion.merge(sumi);
             sesion.flush();
             transaccion.commit();
         } catch (Exception e) {
@@ -890,142 +913,6 @@ public class AdministrarSuministroDAO implements AdministrarSuministroDAOLocal {
             throw e;
         }
 
-    }
-
-    @Override
-    public void guardarOrUpdateSuministroUsuario(Session sesion, TbSuministroTitular tbSuministroUsuario, TbSuministro tbSuministro, boolean actuSuministro) throws Exception {
-        Transaction transaccion = null;
-        try {
-            transaccion = sesion.beginTransaction();
-            transaccion.begin();
-//            TablaTemporal tablaTemporal = (TablaTemporal) sesion.getNamedQuery("TablaTemporal.CreaTablaTemp").setString(0, SecurityContextHolder.getContext().getAuthentication() != null ? ((UserDetails) SecurityContextHolder.getContext().getAuthentication().getPrincipal()).getUsername() : "TestPrueba").setString(1, PropiedadesSistema.getIp()).setString(2, PropiedadesSistema.getHost()).uniqueResult();
-            sesion.saveOrUpdate(tbSuministroUsuario);
-
-            if (actuSuministro) {
-                sesion.update(tbSuministro);
-            }
-            sesion.flush();
-            //Actualizamos titular de Predio(para el suministro)
-            TbPredioTitular tbPredioTitular = (TbPredioTitular) sesion.createCriteria(TbPredioTitular.class).add(Restrictions.eq("numPredio", tbSuministro.getTbPredio().getNumPredio()))
-                    .add(Restrictions.eq("habilitado", Boolean.TRUE))
-                    .uniqueResult();
-            if (tbPredioTitular != null) {//Existe PredioTitular
-                if (tbSuministroUsuario.getHabilitado() && tbSuministroUsuario.getIdTipoResponsableT().equals(Parametro.IdTipoResponsableT_PROPIETARIO.getVal())) {//Se esta habilitando nuevo
-                    tbPredioTitular.setIdTipoDocumentoT(tbSuministroUsuario.getTbCliente().getTbClientePK().getIdTipoDocumentoT());
-                    tbPredioTitular.setIdCliente(tbSuministroUsuario.getTbCliente().getTbClientePK().getIdCliente());
-                    tbPredioTitular.setIdProvincia(tbSuministroUsuario.getIdProvincia());
-                    tbPredioTitular.setIdDistrito(tbSuministroUsuario.getIdDistrito());
-                    tbPredioTitular.setFechaAlta(new Fecha().getDate());
-                    tbPredioTitular.setApellidoPaterno(tbSuministroUsuario.getTbCliente().getApellidoPaterno());
-                    tbPredioTitular.setApellidoMaterno(tbSuministroUsuario.getTbCliente().getApellidoMaterno());
-                    tbPredioTitular.setNombre(tbSuministroUsuario.getTbCliente().getNombreCliente());
-                    tbPredioTitular.setIdUsuarioRegistroAlta(servicioUsuario.getDniUsuario());
-                    sesion.update(tbPredioTitular);
-                    sesion.flush();
-                }
-            }
-            //Actualizamos Unidad de uso Cliente
-            List<TbUnidadUso> unidadesUso = sesion.createCriteria(TbUnidadUso.class).add(Restrictions.eq("tbSuministro", tbSuministro)).add(Restrictions.eq("vigente", Boolean.TRUE)).list();
-            for (TbUnidadUso tbUnidadUso : unidadesUso) {
-                if (tbSuministroUsuario.getHabilitado() && tbSuministroUsuario.getIdTipoResponsableT().equals(Parametro.IdTipoResponsableT_PROPIETARIO.getVal())) {//Se esta habilitando
-                    TbUnidadUsoCliente tbUnidadUsoCliente = (TbUnidadUsoCliente) sesion.createCriteria(TbUnidadUsoCliente.class).add(Restrictions.eq("tbUnidadUso", tbUnidadUso))
-                            .add(Restrictions.eq("habilitado", Boolean.TRUE))
-                            .uniqueResult();
-                    tbUnidadUsoCliente.setFechaAlta(new Fecha().getDate());
-                    tbUnidadUsoCliente.setTbCliente(tbSuministroUsuario.getTbCliente());
-                    tbUnidadUsoCliente.setIdUsuarioRegistroAlta(servicioUsuario.getDniUsuario());
-                    sesion.update(tbUnidadUsoCliente);
-                    sesion.flush();
-                }
-            }
-            transaccion.commit();
-        } catch (Exception e) {
-            verlog.warn("AdministrarSuministroDAO-------->" + e.getMessage());
-            if (transaccion != null) {
-                transaccion.rollback();
-            }
-            throw e;
-        }
-
-    }
-
-    @Override
-    public void guardarOrUpdateUnidadUsoSuministro(Session sesion, List<TbUnidadUso> listaTbUniduso, TbSuministro tbSuministro, List<TO_TableBeanBinding_Cliente_UnidadUso> listaTOClienteUnidadUso, boolean noChangeProrrateo, boolean noChangeCliente) throws Exception {
-        Transaction transaccion = null;
-        try {
-            transaccion = sesion.beginTransaction();
-            transaccion.begin();
-            int cant_unid = 0;
-            TablaTemporal tablaTemporal = (TablaTemporal) sesion.getNamedQuery("TablaTemporal.CreaTablaTemp").setString(0, SecurityContextHolder.getContext().getAuthentication() != null ? ((UserDetails) SecurityContextHolder.getContext().getAuthentication().getPrincipal()).getUsername() : "TestPrueba").setString(1, PropiedadesSistema.getIp()).setString(2, PropiedadesSistema.getHost()).uniqueResult();
-            if (noChangeProrrateo) {
-                for (TO_TableBeanBinding_Cliente_UnidadUso temp : listaTOClienteUnidadUso) {
-                    sesion.update(temp.getTbUnidadUso());
-                    if (!noChangeCliente) {
-                        TbUnidadUsoCliente tbUnidadUsoCliente = new TbUnidadUsoCliente();
-                        tbUnidadUsoCliente.setHabilitado(true);
-                        tbUnidadUsoCliente.setFechaAlta(new Fecha().getDate());
-                        tbUnidadUsoCliente.setTbCliente(temp.getTbCliente());
-                        tbUnidadUsoCliente.setTbUnidadUso(temp.getTbUnidadUso());
-                        tbUnidadUsoCliente.setIdUsuarioRegistroAlta(servicioUsuario.getDniUsuario());
-                        String sql = "from TbUnidadUsoCliente as o where o.tbUnidadUso.numUnidadUso=? and o.tbUnidadUso.tbSuministro.numInscripcion=?";
-//                        List<TbUnidadUsoCliente> listaUnidadUsoCliente = sesion.createQuery(sql).setLong(0, temp.getTbUnidadUso().getNumUnidadUso()).setLong(1, temp.getTbUnidadUso().getTbSuministro().getNumInscripcion()).list();
-//                        if (listaUnidadUsoCliente != null) {
-//                            for (TbUnidadUsoCliente disabledClienteUnidadUso : listaUnidadUsoCliente) {
-//                                if (disabledClienteUnidadUso.getHabilitado()) {
-//                                    disabledClienteUnidadUso.setFechaBaja(new Fecha().getDate());
-//                                }
-//                                disabledClienteUnidadUso.setHabilitado(false);
-//                                sesion.update(disabledClienteUnidadUso);
-//                            }
-//                        }
-//                        sesion.save(tbUnidadUsoCliente);
-                    }
-                }
-
-            } else {
-                for (TbUnidadUso t : listaTbUniduso) {
-                    if (t.getVigente()) {
-                        cant_unid++;
-                    }
-                    sesion.saveOrUpdate(t);
-                }
-                tbSuministro.setNumUnidades(cant_unid);
-                sesion.update(tbSuministro);
-                sesion.flush();
-                for (TO_TableBeanBinding_Cliente_UnidadUso temp : listaTOClienteUnidadUso) {
-                    if (!noChangeCliente) {
-                        TbUnidadUsoCliente tbUnidadUsoCliente = new TbUnidadUsoCliente();
-                        tbUnidadUsoCliente.setHabilitado(true);
-                        tbUnidadUsoCliente.setFechaAlta(new Fecha().getDate());
-                        tbUnidadUsoCliente.setTbCliente(temp.getTbCliente());
-                        tbUnidadUsoCliente.setTbUnidadUso(temp.getTbUnidadUso());
-                        tbUnidadUsoCliente.setIdUsuarioRegistroAlta(servicioUsuario.getDniUsuario());
-                        String sql = "from TbUnidadUsoCliente as o where o.tbUnidadUso.numUnidadUso=? and o.tbUnidadUso.tbSuministro.numInscripcion=?";
-//                        List<TbUnidadUsoCliente> listaUnidadUsoCliente = sesion.createQuery(sql).setLong(0, temp.getTbUnidadUso().getNumUnidadUso()).setLong(1, temp.getTbUnidadUso().getTbSuministro().getNumInscripcion()).list();
-//                        if (listaUnidadUsoCliente != null) {
-//                            for (TbUnidadUsoCliente disabledClienteUnidadUso : listaUnidadUsoCliente) {
-//                                if (disabledClienteUnidadUso.getHabilitado()) {
-//                                    disabledClienteUnidadUso.setFechaBaja(new Fecha().getDate());
-//                                }
-//                                disabledClienteUnidadUso.setHabilitado(false);
-//                                sesion.update(disabledClienteUnidadUso);
-//                            }
-//                        }
-                        sesion.save(tbUnidadUsoCliente);
-                    }
-                }
-
-            }
-
-            sesion.flush();
-            transaccion.commit();
-        } catch (Exception e) {
-            verlog.warn("AdministrarSuministroDAO-------->" + e.getMessage());
-            if (transaccion != null) {
-                transaccion.rollback();
-            }
-            throw e;
-        }
     }
 
     @Override
@@ -1065,11 +952,19 @@ public class AdministrarSuministroDAO implements AdministrarSuministroDAOLocal {
         String tipo_doc;
         String id_cliente;
         try {
-            String clientePk = (String) (sesion.createSQLQuery("select id_tipo_documento_t||'_'||id_cliente as clientepk from tb_suministro_titular where num_inscripcion=" + num_inscripcion + " and trim(id_tipo_responsable_t)='1' and habilitado=true").uniqueResult());
+            String clientePk = sesion.createNativeQuery("select id_tipo_documento_t||'_'||id_cliente as clientepk from tb_suministro_titular where num_inscripcion=" + num_inscripcion + " and trim(id_tipo_responsable_t)='1' and habilitado=true", String.class).uniqueResult();
             if (clientePk != null) {
                 tipo_doc = clientePk.substring(0, clientePk.indexOf("_"));
                 id_cliente = clientePk.substring(clientePk.indexOf("_") + 1);
-                cliente = (TbCliente) sesion.createCriteria(TbCliente.class).setFetchMode("tbClienteDireccion", FetchMode.JOIN).add(Expression.eq("tbClientePK", new TbClientePK(tipo_doc, id_cliente))).uniqueResult();//get(TbCliente.class, (Serializable) (new TbClientePK(tipo_doc, id_cliente)));
+              cliente = sesion.createQuery("""
+                  FROM TbCliente c
+                  JOIN FETCH c.tbClienteDireccion
+                  WHERE c.tbClientePK.idTipoDocumentoT = :tipoDoc
+                    AND c.tbClientePK.idCliente = :idCliente
+              """, TbCliente.class)
+                  .setParameter("tipoDoc", tipo_doc)
+                  .setParameter("idCliente", id_cliente)
+                  .uniqueResult();
             }
         } catch (RuntimeException e) {
             verlog.warn("AdministrarSuministroDAO-------->" + e.getMessage());
@@ -1082,7 +977,7 @@ public class AdministrarSuministroDAO implements AdministrarSuministroDAOLocal {
     public boolean existeSuministro(Session sesion, Long numInscripcion) throws Exception {
         Object object = null;
         try {
-            Query query = sesion.createSQLQuery("select num_inscripcion from tb_suministro where num_inscripcion = ?").setParameter(0, numInscripcion);
+            Query<Object> query = sesion.createNativeQuery("select num_inscripcion from tb_suministro where num_inscripcion = ?", Object.class).setParameter(0, numInscripcion);
             if (query.uniqueResult() != null) {
                 object = query.uniqueResult();
             }
@@ -1095,12 +990,10 @@ public class AdministrarSuministroDAO implements AdministrarSuministroDAOLocal {
 
     @Override
     public boolean verificarSuministroHabilitado(Session sesion, Long numInscripcion) throws RuntimeException {
-        Object object = null;
         boolean habilitado = false;
-        Query query = sesion.createSQLQuery("select habilitado from tb_suministro where num_inscripcion = ?").setParameter(0, numInscripcion);
+        Query<Boolean> query = sesion.createNativeQuery("select habilitado from tb_suministro where num_inscripcion = ?", Boolean.class).setParameter(0, numInscripcion);
         if (query.uniqueResult() != null) {
-            object = query.uniqueResult().toString();
-            if (Boolean.parseBoolean(object.toString())) {
+            if (query.uniqueResult()) {
                 habilitado = true;
             }
         }
@@ -1172,7 +1065,7 @@ public class AdministrarSuministroDAO implements AdministrarSuministroDAOLocal {
 
             for (TbSuministroTitular tbSuministroTitularHijo : tbSuministroTitulars) {
                 TbCliente tbClienteTitularHijo = tbSuministroTitularHijo.getTbCliente();
-                sesion.saveOrUpdate(tbClienteTitularHijo);
+                persistOrMerge(sesion, tbClienteTitularHijo);
                 sesion.flush();
                 verlog.debug("INSERTO O ACTUALIZ&Oacute; CLIENTE");
                 tbSuministroTitularHijo.setTbSuministro(tbSuministroHijo);
@@ -1213,7 +1106,7 @@ public class AdministrarSuministroDAO implements AdministrarSuministroDAOLocal {
         List<ca_TableBinding_SuministroPorPredio> tbspp = null;
         try {
 
-            Query query = sesion.getNamedQuery("ca_TableBeanBinding_SuministroPorPredio.getSuministroXPredio").setLong(0, numPredio);
+            Query query = sesion.getNamedQuery("ca_TableBeanBinding_SuministroPorPredio.getSuministroXPredio").setParameter(0, numPredio);
             tbspp = query.list();
         } catch (Exception e) {
             verlog.warn("AdministrarSuministroDAO-------->" + e.getMessage());
@@ -1232,8 +1125,8 @@ public class AdministrarSuministroDAO implements AdministrarSuministroDAOLocal {
         boolean existe = false;
         try {
 
-            Query query = sesion.createSQLQuery("select num_inscripcion from tb_suministro where id_corr_num_contrato = ?").setParameter(0, numContrato);
-            existe = (query.list() != null) ? (!query.list().isEmpty()) : false;
+            Query<Boolean> query = sesion.createNativeQuery("select num_inscripcion from tb_suministro where id_corr_num_contrato = ?", Boolean.class).setParameter(0, numContrato);
+            existe = query.list() != null && (!query.list().isEmpty());
         } catch (RuntimeException e) {
             verlog.warn("AdministrarSuministroDAO-------->" + e.getMessage());
             throw e;
@@ -1247,7 +1140,7 @@ public class AdministrarSuministroDAO implements AdministrarSuministroDAOLocal {
         List<ca_TableBeanBinding_UnidadUso_Suministro> lista = new ArrayList<ca_TableBeanBinding_UnidadUso_Suministro>();
         try {
 
-            Query q = sesion.getNamedQuery("ca_TableBeanBinding_UnidadUso_Suministro.getUnidadUsoSuministros").setLong(0, num_inscripcion);
+            Query q = sesion.getNamedQuery("ca_TableBeanBinding_UnidadUso_Suministro.getUnidadUsoSuministros").setParameter(0, num_inscripcion);
             lista = q.list();
 
         } catch (RuntimeException e) {
@@ -1262,8 +1155,12 @@ public class AdministrarSuministroDAO implements AdministrarSuministroDAOLocal {
         TbSuministro tbSuministro = null;
         try {
 
-            tbSuministro = (TbSuministro) sesion.createCriteria(TbSuministro.class).setFetchMode("sel", FetchMode.SELECT).add(Restrictions.eq("numInscripcion", numInscripcion)).uniqueResult();
-
+          tbSuministro = sesion.createQuery("""
+              FROM TbSuministro t
+              WHERE t.numInscripcion = :numInscripcion
+          """, TbSuministro.class)
+                    .setParameter("numInscripcion", numInscripcion)
+                    .uniqueResult();
         } catch (Exception e) {
             verlog.warn("AdministrarSuministroDAO-------->" + e.getMessage());
             throw e;
@@ -1276,7 +1173,7 @@ public class AdministrarSuministroDAO implements AdministrarSuministroDAOLocal {
         String id_tipo_suministro_t = null;
         try {
 
-            Query query = sesion.createSQLQuery("SELECT id_tipo_suministro_t FROM tb_suministro WHERE num_inscripcion=?").setParameter(0, numInscripcion);
+            Query<String> query = sesion.createNativeQuery("SELECT id_tipo_suministro_t FROM tb_suministro WHERE num_inscripcion=?", String.class).setParameter(0, numInscripcion);
             Object uniqueResult = query.uniqueResult();
             if (uniqueResult != null) {
                 id_tipo_suministro_t = uniqueResult.toString();
@@ -1294,7 +1191,7 @@ public class AdministrarSuministroDAO implements AdministrarSuministroDAOLocal {
         Integer numContrato = null;
         try {
 
-            Query query = sesion.createSQLQuery("SELECT id_corr_num_contrato FROM tb_suministro WHERE num_inscripcion=?").setParameter(0, numInscripcion);
+            Query<Integer> query = sesion.createNativeQuery("SELECT id_corr_num_contrato FROM tb_suministro WHERE num_inscripcion=?", Integer.class).setParameter(0, numInscripcion);
             if (query.uniqueResult() != null) {
                 Object uniqueResult = query.uniqueResult();
                 numContrato = Integer.parseInt(uniqueResult.toString());
@@ -1312,7 +1209,7 @@ public class AdministrarSuministroDAO implements AdministrarSuministroDAOLocal {
         Long numInscripcionAC = null;
         try {
 
-            Query query = sesion.createSQLQuery("SELECT num_inscripcion FROM tb_suministro WHERE  id_tipo_suministro_t='3' and num_inscripcion_padre=? limit 1").setParameter(0, numInscripcion);
+            Query query = sesion.createNativeQuery("SELECT num_inscripcion FROM tb_suministro WHERE  id_tipo_suministro_t='3' and num_inscripcion_padre=? limit 1").setParameter(0, numInscripcion);
 
             if (query.uniqueResult() != null) {
                 Object uniqueResult = query.uniqueResult();
@@ -1341,7 +1238,7 @@ public class AdministrarSuministroDAO implements AdministrarSuministroDAOLocal {
         TableBeanBinding_BuscarPredioPorNumInscripcion tbbbppni = null;
         try {
 
-            Query consulta = sesion.getNamedQuery("TableBeanBinding_BuscarPredioPorNumInscripcion.getdatosfromsuministro").setLong(0, numInscripcion);
+            Query consulta = sesion.getNamedQuery("TableBeanBinding_BuscarPredioPorNumInscripcion.getdatosfromsuministro").setParameter(0, numInscripcion);
             tbbbppni = (TableBeanBinding_BuscarPredioPorNumInscripcion) consulta.uniqueResult();
         } catch (RuntimeException e) {
             verlog.warn("AdministrarSuministroDAO-------->" + e.getMessage());
@@ -1355,7 +1252,7 @@ public class AdministrarSuministroDAO implements AdministrarSuministroDAOLocal {
         TableBeanBinding_BuscarPredioPorNumInscripcion tbbbppni = null;
         int count = 0;
         try {
-            Query q = sesion.createSQLQuery("  select count(*) from tb_unidad_uso_cliente where num_unidad_uso=? and habilitado=true").setLong(0, numUnidad);
+            Query q = sesion.createNativeQuery("  select count(*) from tb_unidad_uso_cliente where num_unidad_uso=? and habilitado=true").setParameter(0, numUnidad);
             if (q.uniqueResult() != null) {
                 count = Integer.parseInt(q.uniqueResult().toString());
             }
@@ -1372,7 +1269,7 @@ public class AdministrarSuministroDAO implements AdministrarSuministroDAOLocal {
         try {
 //            tx = sesion.beginTransaction();
 //            tx.begin();
-            sesion.save(tbUnidadUso);
+            sesion.persist(tbUnidadUso);
             TbSuministro tbSuministro = tbUnidadUso.getTbSuministro();
             TbUnidadUsoCliente unidadUsoClienteNuevo = new TbUnidadUsoCliente();
             unidadUsoClienteNuevo.setFechaAlta(new Fecha().getDate());
@@ -1380,27 +1277,32 @@ public class AdministrarSuministroDAO implements AdministrarSuministroDAOLocal {
             unidadUsoClienteNuevo.setTbUnidadUso(tbUnidadUso);
             unidadUsoClienteNuevo.setTbCliente(new TbCliente(cliente));
             unidadUsoClienteNuevo.setIdUsuarioRegistroAlta(servicioUsuario.getDniUsuario());
-            sesion.save(unidadUsoClienteNuevo);
+            sesion.persist(unidadUsoClienteNuevo);
 
             if (tbUnidadUsoNombreComercial != null) {
                 tbUnidadUsoNombreComercial.setFechaAlta(new Fecha().getDate());
                 tbUnidadUsoNombreComercial.setTbUnidadUso(tbUnidadUso);
                 tbUnidadUsoNombreComercial.setHabilitado(true);
-                sesion.save(tbUnidadUsoNombreComercial);
+                sesion.persist(tbUnidadUsoNombreComercial);
             }
 
             for (int i = 0; i < listaUnidProrr.size(); i++) {
                 TbUnidadUso obj = listaUnidProrr.get(i);
-                TbUnidadUso unidadUso1 = (TbUnidadUso) sesion.get(TbUnidadUso.class, obj.getNumUnidadUso());
+                TbUnidadUso unidadUso1 = sesion.get(TbUnidadUso.class, obj.getNumUnidadUso());
                 unidadUso1.setProrrateo(obj.getProrrateo());
-                sesion.update(unidadUso1);
+                sesion.merge(unidadUso1);
             }
 
             int cant_unid = listaUnidProrr.size();
 
-            Query createQuery = sesion.createQuery("UPDATE TbSuministro SET numUnidades = " + cant_unid + " WHERE numInscripcion =:numInscrip");
-            createQuery.setLong("numInscrip", tbSuministro.getNumInscripcion());
-            createQuery.executeUpdate();
+          Query<Object> query = sesion.createQuery("""
+              UPDATE TbSuministro
+              SET numUnidades = :cantUnid
+              WHERE numInscripcion = :numInscrip
+          """, Object.class);
+          query.setParameter("cantUnid", cant_unid);
+          query.setParameter("numInscrip", tbSuministro.getNumInscripcion());
+          query.executeUpdate();
 
             sesion.flush();
             sesion.clear();
@@ -1423,7 +1325,7 @@ public class AdministrarSuministroDAO implements AdministrarSuministroDAOLocal {
 
         TbUnidadUsoNombreComercial tbUnidadUsoNombreComercialVig = null;
 
-        Query qNC = sesion.createQuery("from TbUnidadUsoNombreComercial as usnc where usnc.tbUnidadUso.numUnidadUso=?").setLong(0, tbUnidadUso.getNumUnidadUso());
+        Query qNC = sesion.createQuery("from TbUnidadUsoNombreComercial as usnc where usnc.tbUnidadUso.numUnidadUso=?").setParameter(0, tbUnidadUso.getNumUnidadUso());
         List<TbUnidadUsoNombreComercial> listaNC = qNC.list();
         for (TbUnidadUsoNombreComercial nombreComercial : listaNC) {
             if (nombreComercial.getHabilitado()) {
@@ -1449,14 +1351,14 @@ public class AdministrarSuministroDAO implements AdministrarSuministroDAOLocal {
         if ((tbUnidadUsoNombreComercial == null && tbUnidadUsoNombreComercialVig != null) || darBajaNombreComercialVig) {
             tbUnidadUsoNombreComercialVig.setFechaBaja(new Fecha().getDate());
             tbUnidadUsoNombreComercialVig.setHabilitado(false);
-            sesion.update(tbUnidadUsoNombreComercialVig);
+            sesion.merge(tbUnidadUsoNombreComercialVig);
         }
 
         if (tbUnidadUsoNombreComercial != null && (cambioNombreComercial || tbUnidadUsoNombreComercialVig == null)) {
             tbUnidadUsoNombreComercial.setFechaAlta(new Fecha().getDate());
             tbUnidadUsoNombreComercial.setTbUnidadUso(tbUnidadUso);
             tbUnidadUsoNombreComercial.setHabilitado(true);
-            sesion.save(tbUnidadUsoNombreComercial);
+            sesion.persist(tbUnidadUsoNombreComercial);
         }
     }
 
@@ -1466,11 +1368,11 @@ public class AdministrarSuministroDAO implements AdministrarSuministroDAOLocal {
         try {
 //            tx = sesion.beginTransaction();
 //            tx.begin();
-            sesion.update(tbUnidadUso);
+            sesion.merge(tbUnidadUso);
             actualizarNombreComercial(sesion, tbUnidadUsoNombreComercial, tbUnidadUso);
 
             TbUnidadUsoCliente unidadUsoClienteVigente = null;
-            Query q = sesion.createQuery("from TbUnidadUsoCliente as o where o.tbUnidadUso.numUnidadUso=?").setLong(0, tbUnidadUso.getNumUnidadUso());
+            Query q = sesion.createQuery("from TbUnidadUsoCliente as o where o.tbUnidadUso.numUnidadUso=?").setParameter(0, tbUnidadUso.getNumUnidadUso());
             List<TbUnidadUsoCliente> lista = q.list();
             for (TbUnidadUsoCliente tbUnidadUsoCliente : lista) {
                 if (tbUnidadUsoCliente.getHabilitado()) {
@@ -1486,14 +1388,14 @@ public class AdministrarSuministroDAO implements AdministrarSuministroDAOLocal {
                 if (!(clienteVigente.equals(clienteNuevo) && tipo_docVigente.equals(tipo_docNuevo))) {
                     unidadUsoClienteVigente.setFechaBaja(new Fecha().getDate());
                     unidadUsoClienteVigente.setHabilitado(false);
-                    sesion.update(unidadUsoClienteVigente);
+                    sesion.merge(unidadUsoClienteVigente);
                     TbUnidadUsoCliente unidadUsoClienteNuevo = new TbUnidadUsoCliente();
                     unidadUsoClienteNuevo.setFechaAlta(new Fecha().getDate());
                     unidadUsoClienteNuevo.setHabilitado(true);
                     unidadUsoClienteNuevo.setTbUnidadUso(tbUnidadUso);
                     unidadUsoClienteNuevo.setTbCliente(new TbCliente(cliente));
                     unidadUsoClienteNuevo.setIdUsuarioRegistroAlta(servicioUsuario.getDniUsuario());
-                    sesion.save(unidadUsoClienteNuevo);
+                    sesion.persist(unidadUsoClienteNuevo);
                 }
             }
             for (int i = 0; i < listaUnidProrr.size(); i++) {
@@ -1501,7 +1403,7 @@ public class AdministrarSuministroDAO implements AdministrarSuministroDAOLocal {
                 TbUnidadUso unidadUso1 = (TbUnidadUso) sesion.get(TbUnidadUso.class, obj.getNumUnidadUso());
                 unidadUso1.setProrrateo(obj.getProrrateo());
                 unidadUso1.setIdTipoConsumoT(obj.getIdTipoConsumoT());
-                sesion.update(unidadUso1);
+                sesion.merge(unidadUso1);
             }
             sesion.flush();
             sesion.clear();
@@ -1523,25 +1425,25 @@ public class AdministrarSuministroDAO implements AdministrarSuministroDAOLocal {
         try {
 //            tx = session.beginTransaction();
 //            tx.begin();
-            session.update(tbUnidadUso);
+            session.merge(tbUnidadUso);
 
-            Query qNC = session.createQuery("from TbUnidadUsoNombreComercial as usnc where usnc.tbUnidadUso.numUnidadUso=?").setLong(0, tbUnidadUso.getNumUnidadUso());
+            Query qNC = session.createQuery("from TbUnidadUsoNombreComercial as usnc where usnc.tbUnidadUso.numUnidadUso=?").setParameter(0, tbUnidadUso.getNumUnidadUso());
             List<TbUnidadUsoNombreComercial> listaNC = qNC.list();
             for (TbUnidadUsoNombreComercial tbUnidadUsoNombreComercial : listaNC) {
                 if (tbUnidadUsoNombreComercial.getHabilitado()) {
                     tbUnidadUsoNombreComercial.setFechaBaja(new Fecha().getDate());
                     tbUnidadUsoNombreComercial.setHabilitado(false);
-                    session.update(tbUnidadUsoNombreComercial);
+                    session.merge(tbUnidadUsoNombreComercial);
                 }
             }
 
-            Query q = session.createQuery("from TbUnidadUsoCliente as o where o.tbUnidadUso.numUnidadUso=?").setLong(0, tbUnidadUso.getNumUnidadUso());
+            Query q = session.createQuery("from TbUnidadUsoCliente as o where o.tbUnidadUso.numUnidadUso=?").setParameter(0, tbUnidadUso.getNumUnidadUso());
             List<TbUnidadUsoCliente> lista = q.list();
             for (TbUnidadUsoCliente tbUnidadUsoCliente : lista) {
                 if (tbUnidadUsoCliente.getHabilitado()) {
                     tbUnidadUsoCliente.setFechaBaja(new Fecha().getDate());
                     tbUnidadUsoCliente.setHabilitado(false);
-                    session.update(tbUnidadUsoCliente);
+                    session.merge(tbUnidadUsoCliente);
                 }
             }
 
@@ -1549,16 +1451,21 @@ public class AdministrarSuministroDAO implements AdministrarSuministroDAOLocal {
                 TbUnidadUso obj = tbUnidadUsos.get(i);
                 TbUnidadUso unidadUso1 = (TbUnidadUso) session.get(TbUnidadUso.class, obj.getNumUnidadUso());
                 unidadUso1.setProrrateo(obj.getProrrateo());
-                session.update(unidadUso1);
+                session.merge(unidadUso1);
             }
 
             int cant_unid = tbUnidadUsos.size();
 
-            Query createQuery = session.createQuery("UPDATE TbSuministro SET numUnidades = " + cant_unid + " WHERE numInscripcion =:numInscrip");
-            createQuery.setLong("numInscrip", tbUnidadUso.getTbSuministro().getNumInscripcion());
-            createQuery.executeUpdate();
+          Query<Object> query = session.createQuery("""
+              UPDATE TbSuministro
+              SET numUnidades = :cantUnid
+              WHERE numInscripcion = :numInscrip
+          """, Object.class);
+          query.setParameter("cantUnid", cant_unid);
+          query.setParameter("numInscrip", tbUnidadUso.getTbSuministro().getNumInscripcion());
+          query.executeUpdate();
 
-            session.flush();
+          session.flush();
             session.clear();
 //            tx.commit();
 
@@ -1575,7 +1482,7 @@ public class AdministrarSuministroDAO implements AdministrarSuministroDAOLocal {
     public TableBeanBinding_Cliente buscarTableBeanBinding_Cliente(Session sesion, TbClientePK tbClientePK) throws RuntimeException {
         TableBeanBinding_Cliente tbbp = null;
         try {
-            Query query = sesion.getNamedQuery("TableBeanBinding_Cliente.getCliente").setString(0, tbClientePK.getIdCliente()).setString(1, tbClientePK.getIdTipoDocumentoT());
+            Query query = sesion.getNamedQuery("TableBeanBinding_Cliente.getCliente").setParameter(0, tbClientePK.getIdCliente()).setParameter(1, tbClientePK.getIdTipoDocumentoT());
             tbbp = query.uniqueResult() == null ? null : (TableBeanBinding_Cliente) query.uniqueResult();
         } catch (RuntimeException e) {
             verlog.warn("AdministrarSuministroDAO-------->" + e.getMessage());
@@ -1589,7 +1496,7 @@ public class AdministrarSuministroDAO implements AdministrarSuministroDAOLocal {
         Suministro suministro = null;
         try {
             String sql = "SELECT * FROM sp_cat_obtener_suministro(?)";
-            Query query = sesion.createSQLQuery(sql).setLong(0, numInscripcion).setResultTransformer(Transformers.aliasToBean(Suministro.class));
+            Query query = sesion.createNativeQuery(sql).setParameter(0, numInscripcion).setResultTransformer(Transformers.aliasToBean(Suministro.class));
             suministro = (Suministro) query.uniqueResult();
         } catch (RuntimeException e) {
             verlog.warn("AdministrarSuministroDAO-------->" + e.getMessage());
@@ -1602,7 +1509,7 @@ public class AdministrarSuministroDAO implements AdministrarSuministroDAOLocal {
     public TableBeanBinding_ClienteDireccion buscarTableBeanBinding_ClienteDireccion(Session sesion, Long idDireccionCliente) throws RuntimeException {
         TableBeanBinding_ClienteDireccion tbbp = null;
 
-        Query query = sesion.getNamedQuery("TableBeanBinding_ClienteDireccion.getClienteDireccion").setLong(0, idDireccionCliente);
+        Query query = sesion.getNamedQuery("TableBeanBinding_ClienteDireccion.getClienteDireccion").setParameter(0, idDireccionCliente);
         tbbp = query.uniqueResult() == null ? null : (TableBeanBinding_ClienteDireccion) query.uniqueResult();
         return tbbp;
     }
@@ -1611,7 +1518,7 @@ public class AdministrarSuministroDAO implements AdministrarSuministroDAOLocal {
     public TableBeanBinding_SuministroDireccion buscarTableBeanBinding_SuministroDireccion(Session sesion, Long numSuministro) throws RuntimeException {
         TableBeanBinding_SuministroDireccion tbbp = null;
 
-        Query query = sesion.getNamedQuery("TableBeanBinding_SuministroDireccion.getSuministroDireccion").setLong(0, numSuministro);
+        Query query = sesion.getNamedQuery("TableBeanBinding_SuministroDireccion.getSuministroDireccion").setParameter(0, numSuministro);
         tbbp = query.uniqueResult() == null ? null : (TableBeanBinding_SuministroDireccion) query.uniqueResult();
         return tbbp;
     }
@@ -1620,7 +1527,7 @@ public class AdministrarSuministroDAO implements AdministrarSuministroDAOLocal {
     public TableBeanBinding_SuministroTitular buscarTableBeanBinding_SuministroTitular(Session sesion, Long numInscripcion) throws Exception {
         TableBeanBinding_SuministroTitular tbbp = null;
         try {
-            Query query = sesion.getNamedQuery("TableBeanBinding_SuministroTitular.getSuministroTitular").setLong(0, numInscripcion);
+            Query query = sesion.getNamedQuery("TableBeanBinding_SuministroTitular.getSuministroTitular").setParameter(0, numInscripcion);
             tbbp = query.uniqueResult() == null ? null : (TableBeanBinding_SuministroTitular) query.uniqueResult();
         } catch (Exception e) {
             verlog.warn("AdministrarSuministroDAO-------->" + e.getMessage());
@@ -1634,7 +1541,7 @@ public class AdministrarSuministroDAO implements AdministrarSuministroDAOLocal {
     public TableBeanBinding_ConexionAgua buscarTableBeanBinding_ConexionAgua(Session sesion, Long numInscripcion) throws RuntimeException {
         TableBeanBinding_ConexionAgua tbbp = null;
         try {
-            Query query = sesion.getNamedQuery("TableBeanBinding_ConexionAgua.getConagua").setLong(0, numInscripcion);
+            Query query = sesion.getNamedQuery("TableBeanBinding_ConexionAgua.getConagua").setParameter(0, numInscripcion);
             tbbp = query.uniqueResult() == null ? null : (TableBeanBinding_ConexionAgua) query.uniqueResult();
         } catch (RuntimeException e) {
             verlog.warn("AdministrarSuministroDAO-------->" + e.getMessage());
@@ -1647,7 +1554,7 @@ public class AdministrarSuministroDAO implements AdministrarSuministroDAOLocal {
     public TableBeanBinding_ConexionDesague buscarTableBeanBinding_ConexionDesague(Session sesion, Long numInscripcion) throws RuntimeException {
         TableBeanBinding_ConexionDesague tbbp = null;
         try {
-            Query query = sesion.getNamedQuery("TableBeanBinding_ConexionDesague.getCondesague").setLong(0, numInscripcion);
+            Query query = sesion.getNamedQuery("TableBeanBinding_ConexionDesague.getCondesague").setParameter(0, numInscripcion);
             tbbp = query.uniqueResult() == null ? null : (TableBeanBinding_ConexionDesague) query.uniqueResult();
         } catch (RuntimeException e) {
             verlog.warn("AdministrarSuministroDAO-------->" + e.getMessage());
@@ -1748,16 +1655,26 @@ public class AdministrarSuministroDAO implements AdministrarSuministroDAOLocal {
 
     @Override
     public TbConexionAgua buscarConexionAgua(Session sesion, Long numInscripcion) throws Exception {
-        TbConexionAgua conexionAgua = null;
-        conexionAgua = (TbConexionAgua) sesion.createCriteria(TbConexionAgua.class).setFetchMode("tbSectorAgua", FetchMode.JOIN).add(Expression.eq("numInscripcion", numInscripcion)).uniqueResult();
-        return conexionAgua;
+      return sesion.createQuery("""
+        SELECT c
+        FROM TbConexionAgua c
+        JOIN FETCH c.tbSectorAgua
+        WHERE c.numInscripcion = :numInscripcion
+        """, TbConexionAgua.class)
+          .setParameter("numInscripcion", numInscripcion)
+          .uniqueResult();
     }
 
     @Override
     public TbConexionDesague buscarConexionDesague(Session sesion, Long numInscripcion) throws Exception {
-        TbConexionDesague conexionDesague = null;
-        conexionDesague = (TbConexionDesague) sesion.createCriteria(TbConexionDesague.class).setFetchMode("tbSectorDesague", FetchMode.JOIN).add(Expression.eq("numInscripcion", numInscripcion)).uniqueResult();
-        return conexionDesague;
+      return sesion.createQuery("""
+          SELECT c
+          FROM TbConexionDesague c
+          JOIN FETCH c.tbSectorDesague
+          WHERE c.numInscripcion = :numInscripcion
+          """, TbConexionDesague.class)
+          .setParameter("numInscripcion", numInscripcion)
+          .uniqueResult();
     }
 
     @Override
@@ -1772,17 +1689,17 @@ public class AdministrarSuministroDAO implements AdministrarSuministroDAOLocal {
         try {
 //            transaccion = sesion.beginTransaction();
 //            transaccion.begin();
-//            TablaTemporal tablaTemporal = (TablaTemporal) sesion.getNamedQuery("TablaTemporal.CreaTablaTemp").setString(0, SecurityContextHolder.getContext().getAuthentication() != null ? ((UserDetails) SecurityContextHolder.getContext().getAuthentication().getPrincipal()).getUsername() : "TestPrueba").setString(1, PropiedadesSistema.getIp()).setString(2, PropiedadesSistema.getHost()).uniqueResult();
+//            TablaTemporal tablaTemporal = (TablaTemporal) sesion.getNamedQuery("TablaTemporal.CreaTablaTemp").setParameter(0, SecurityContextHolder.getContext().getAuthentication() != null ? ((UserDetails) SecurityContextHolder.getContext().getAuthentication().getPrincipal()).getUsername() : "TestPrueba").setParameter(1, PropiedadesSistema.getIp()).setParameter(2, PropiedadesSistema.getHost()).uniqueResult();
             if (!listTbSuministro.isEmpty()) {
                 for (TbSuministro tbSuministro : listTbSuministro) {
-                    sesion.update(tbSuministro);
+                    sesion.merge(tbSuministro);
                     sesion.flush();
                 }
 //                transaccion.commit();
             }
             if (!listPredios.isEmpty()) {
                 for (TbPredio tbPredio : listPredios) {
-                    sesion.update(tbPredio);
+                    sesion.merge(tbPredio);
                     sesion.flush();
                 }
             }
@@ -1801,13 +1718,22 @@ public class AdministrarSuministroDAO implements AdministrarSuministroDAOLocal {
         String cadenaSQL = "";
         for (TO_SuministroGrupo suministroGrupo : suministroGrupos) {
             try {
-                TbSuministro tbSuministro = (TbSuministro) sesion.createCriteria(TbSuministro.class).add(Restrictions.eq("numInscripcion", suministroGrupo.getNumInscripcion())).uniqueResult();
-                TbGrupo tbGrupo = (TbGrupo) sesion.createCriteria(TbGrupo.class).add(Restrictions.eq("numGrupo", suministroGrupo.getNumGrupo())).uniqueResult();
+                TbSuministro tbSuministro = sesion
+                    .createQuery("FROM TbSuministro WHERE numInscripcion = :numInscripcion", TbSuministro.class)
+                    .setParameter("numInscripcion", suministroGrupo.getNumInscripcion())
+                    .uniqueResult();
+                TbGrupo tbGrupo = sesion
+                    .createQuery("FROM TbGrupo WHERE numGrupo = :numGrupo", TbGrupo.class)
+                    .setParameter("numGrupo", suministroGrupo.getNumGrupo())
+                    .uniqueResult();
                 cadenaSQL = "UPDATE tb_suministro SET num_grupo_control= :numGrupo WHERE num_inscripcion = :numInscripcion or num_inscripcion_padre = :numInscripcion";
-                if(grupoParaImpresionRecibos) cadenaSQL = "UPDATE tb_suministro SET num_grupo_control= :numGrupo, num_grupo= :numGrupo WHERE num_inscripcion = :numInscripcion or num_inscripcion_padre = :numInscripcion";                
-                SQLQuery createSQLQuery = sesion.createSQLQuery(cadenaSQL);
-                createSQLQuery.setParameter("numGrupo", suministroGrupo.getNumGrupo()).setParameter("numInscripcion", suministroGrupo.getNumInscripcion());
-                int executeUpdate = createSQLQuery.executeUpdate();
+                if(grupoParaImpresionRecibos) {
+                  cadenaSQL = "UPDATE tb_suministro SET num_grupo_control= :numGrupo, num_grupo= :numGrupo WHERE num_inscripcion = :numInscripcion or num_inscripcion_padre = :numInscripcion";
+                  int updatedRows = sesion.createNativeQuery(cadenaSQL, Integer.class)
+                      .setParameter("numGrupo", suministroGrupo.getNumGrupo())
+                      .setParameter("numInscripcion", suministroGrupo.getNumInscripcion())
+                      .executeUpdate();
+                }
                 if (tbSuministro.getTbGrupo() == null || !(tbSuministro.getTbGrupo().getNumGrupo().equals(suministroGrupo.getNumGrupo()))) {
                     TbComportamientoComercial tbComportamientoComercial = new TbComportamientoComercial();
                     tbComportamientoComercial.setDescripcion("SE ASIGNÓ GRUPO: " + suministroGrupo.getNumGrupo() + " - " + tbGrupo.getDescripcionGrupo() + " POR USUARIO " + servicioUsuario.getDniUsuario() + " - " + servicioUsuario.getUsuarioLogueado());
@@ -1816,7 +1742,7 @@ public class AdministrarSuministroDAO implements AdministrarSuministroDAOLocal {
                     tbComportamientoComercial.setNumAnexo("" + suministroGrupo.getNumGrupo());
                     tbComportamientoComercial.setTbSuministro(new TbSuministro(suministroGrupo.getNumInscripcion()));
                     tbComportamientoComercial.setIdUsuarioRegistro(servicioUsuario.getDniUsuario());
-                    sesion.save(tbComportamientoComercial);
+                    sesion.persist(tbComportamientoComercial);
                     sesion.flush();
                 }
             } catch (Exception ex) {
@@ -1838,39 +1764,73 @@ public class AdministrarSuministroDAO implements AdministrarSuministroDAOLocal {
             throw new ExceptionAdministrarSuministro("EL SUMINISTRO SE ENCUENTRA ANULADO");
         }
         Integer numGrupoAnterior = numGrupo;
-        TbSuministro tbSuministro = (TbSuministro) sesion.createCriteria(TbSuministro.class).add(Restrictions.eq("numInscripcion", numInscripcion))
-                .uniqueResult();
-        TbGrupo tbGrupo = (TbGrupo) sesion.createCriteria(TbGrupo.class).add(Restrictions.eq("numGrupo", numGrupoAnterior))
-                .uniqueResult();
+        String hqlSuministro = "FROM TbSuministro WHERE numInscripcion = :numInscripcion";
+        TbSuministro tbSuministro = sesion.createQuery(hqlSuministro, TbSuministro.class)
+            .setParameter("numInscripcion", numInscripcion)
+            .uniqueResult();
+        String hql = "FROM TbGrupo WHERE numGrupo = :numGrupo";
+        TbGrupo tbGrupo = sesion.createQuery(hql, TbGrupo.class)
+            .setParameter("numGrupo", numGrupoAnterior)
+            .uniqueResult();
         numGrupo = (retirarDeGrupo ? null : numGrupo);
-        SQLQuery createSQLQuery;
+        String hqlQuery;
+        Query<?> query;
+
         if (numGrupo != null) {
-            cadenaSQL = "UPDATE tb_suministro SET num_grupo_control= :numGrupo WHERE num_inscripcion = :numInscripcion or num_inscripcion_padre = :numInscripcion";
-            if(grupoParaImpresionRecibos){
-                cadenaSQL = "UPDATE tb_suministro SET num_grupo_control= :numGrupo, num_grupo= :numGrupo WHERE num_inscripcion = :numInscripcion or num_inscripcion_padre = :numInscripcion";
-            }
-            createSQLQuery = sesion.createSQLQuery(cadenaSQL);
-            createSQLQuery.setParameter("numGrupo", numGrupo).setParameter("numInscripcion", numInscripcion);
+          if (grupoParaImpresionRecibos) {
+            hqlQuery = "UPDATE TbSuministro SET numGrupoControl = :numGrupo, tbGrupo = :numGrupo " +
+                "WHERE numInscripcion = :numInscripcion OR numInscripcionPadre = :numInscripcion";
+          } else {
+            hqlQuery = "UPDATE TbSuministro SET numGrupoControl = :numGrupo " +
+                "WHERE numInscripcion = :numInscripcion OR numInscripcionPadre = :numInscripcion";
+          }
+
+          query = sesion.createQuery(hqlQuery, Object.class)
+              .setParameter("numGrupo", numGrupo)
+              .setParameter("numInscripcion", numInscripcion);
+
         } else {
-            cadenaSQL = "UPDATE tb_suministro SET num_grupo = null WHERE num_inscripcion = :numInscripcion or num_inscripcion_padre = :numInscripcion";
-            if(grupoParaImpresionRecibos){
-                cadenaSQL = "UPDATE tb_suministro SET num_grupo_control= null, num_grupo= null WHERE num_inscripcion = :numInscripcion or num_inscripcion_padre = :numInscripcion";
-            }
-            createSQLQuery = sesion.createSQLQuery(cadenaSQL);
-            createSQLQuery.setParameter("numInscripcion", numInscripcion);
+          if (grupoParaImpresionRecibos) {
+            hql = "UPDATE TbSuministro SET numGrupoControl = null, tbGrupo = null " +
+                "WHERE numInscripcion = :numInscripcion OR numInscripcionPadre = :numInscripcion";
+          } else {
+            hql = "UPDATE TbSuministro SET tbGrupo = null " +
+                "WHERE numInscripcion = :numInscripcion OR numInscripcionPadre = :numInscripcion";
+          }
+
+          query = sesion.createQuery(hql, Object.class)
+              .setParameter("numInscripcion", numInscripcion);
         }
 
-        int executeUpdate = createSQLQuery.executeUpdate();
-        if (retirarDeGrupo || !(tbGrupo.equals(tbSuministro.getTbGrupo()))) {
-            TbComportamientoComercial tbComportamientoComercial = new TbComportamientoComercial();
-            tbComportamientoComercial.setDescripcion((retirarDeGrupo ? "SE RETIRÓ DE GRUPO: " + numGrupoAnterior + " - " + tbGrupo.getDescripcionGrupo() + ", CON MOTIVO : " + motivo + " POR USUARIO " + servicioUsuario.getDniUsuario() + " - " + servicioUsuario.getUsuarioLogueado() : "SE ASIGNÓ GRUPO: " + numGrupo + " - " + tbGrupo.getDescripcionGrupo() + " POR USUARIO " + servicioUsuario.getDniUsuario() + " - " + servicioUsuario.getUsuarioLogueado()));
-            tbComportamientoComercial.setFechaProceso(new Fecha().getDate());
-            tbComportamientoComercial.setIdTipoAnexo((retirarDeGrupo ? Parametro.IdAnexo_RETIRAR_GRUPO_A_SUMINISTRO.getVal() : Parametro.IdAnexo_ASIGNAR_GRUPO_A_SUMINISTRO.getVal()));
-            tbComportamientoComercial.setNumAnexo((numGrupo != null ? "" + numGrupo : ""));
-            tbComportamientoComercial.setTbSuministro(new TbSuministro(numInscripcion));
-            tbComportamientoComercial.setIdUsuarioRegistro(servicioUsuario.getDniUsuario());
-            tbComportamientoComercial.setValorAnterior((retirarDeGrupo ? "" + numGrupoAnterior : (tbSuministro.getTbGrupo() != null ? "" + tbSuministro.getTbGrupo().getNumGrupo() : "")));
-            sesion.save(tbComportamientoComercial);
+        int updateCount = query.executeUpdate();
+        // Registrar comportamiento comercial si corresponde
+        if (retirarDeGrupo || (tbGrupo != null && !tbGrupo.equals(tbSuministro.getTbGrupo()))) {
+          TbComportamientoComercial tbComportamientoComercial = new TbComportamientoComercial();
+
+          String descripcion;
+          if (retirarDeGrupo) {
+            descripcion = "SE RETIRÓ DE GRUPO: " + numGrupoAnterior + " - " + tbGrupo.getDescripcionGrupo() +
+                ", CON MOTIVO : " + motivo + " POR USUARIO " + servicioUsuario.getDniUsuario() +
+                " - " + servicioUsuario.getUsuarioLogueado();
+          } else {
+            descripcion = "SE ASIGNÓ GRUPO: " + numGrupo + " - " + tbGrupo.getDescripcionGrupo() +
+                " POR USUARIO " + servicioUsuario.getDniUsuario() +
+                " - " + servicioUsuario.getUsuarioLogueado();
+          }
+
+          tbComportamientoComercial.setDescripcion(descripcion);
+          tbComportamientoComercial.setFechaProceso(new Fecha().getDate());
+          tbComportamientoComercial.setIdTipoAnexo(retirarDeGrupo
+              ? Parametro.IdAnexo_RETIRAR_GRUPO_A_SUMINISTRO.getVal()
+              : Parametro.IdAnexo_ASIGNAR_GRUPO_A_SUMINISTRO.getVal());
+          tbComportamientoComercial.setNumAnexo(numGrupo != null ? String.valueOf(numGrupo) : "");
+          tbComportamientoComercial.setTbSuministro(new TbSuministro(numInscripcion));
+          tbComportamientoComercial.setIdUsuarioRegistro(servicioUsuario.getDniUsuario());
+          tbComportamientoComercial.setValorAnterior(retirarDeGrupo
+              ? String.valueOf(numGrupoAnterior)
+              : (tbSuministro.getTbGrupo() != null ? String.valueOf(tbSuministro.getTbGrupo().getNumGrupo()) : ""));
+
+          sesion.persist(tbComportamientoComercial);
         }
         sesion.flush();
         respuesta = true;
@@ -1879,33 +1839,34 @@ public class AdministrarSuministroDAO implements AdministrarSuministroDAOLocal {
 
     @Override
     public boolean actualizarCicloSuministro(Session sesion, long numInscripcion, int idCiclo) throws ExceptionAdministrarSuministro {
-        boolean respuesta = false;
-        SQLQuery createSQLQuery = null;
-        createSQLQuery = sesion.createSQLQuery("UPDATE tb_suministro SET id_ciclo= :idCiclo WHERE num_inscripcion = :numInscripcion");
-        createSQLQuery.setParameter("idCiclo", idCiclo).setParameter("numInscripcion", numInscripcion);
-        createSQLQuery.executeUpdate();
-        respuesta = true;
-        return respuesta;
+      boolean respuesta = false;
+      try {
+        String hql = "UPDATE TbSuministro SET tbCiclo.tbCicloPK.idCiclo = :idCiclo WHERE numInscripcion = :numInscripcion";
+        Query<Object> query = sesion.createQuery(hql, Object.class);
+        query.setParameter("idCiclo", idCiclo);
+        query.setParameter("numInscripcion", numInscripcion);
+
+        int filasAfectadas = query.executeUpdate();
+        respuesta = (filasAfectadas > 0);
+      } catch (Exception e) {
+        throw new ExceptionAdministrarSuministro("Error al actualizar el ciclo del suministro");
+      }
+      return respuesta;
     }
 
     @Override
     public List<TbSecuenciaLectura> buscarSecuenciasRutaLectura(Session s, int id_Ruta) throws Exception {
-        List<TbSecuenciaLectura> lista = null;
-        Query q = s.createQuery("from TbSecuenciaLectura as o where o.tbSecuenciaLecturaPK.numCorrRutaLectura=?").setInteger(0, id_Ruta);
-        lista = q.list();
-
-        return lista;
-
+        return s.createQuery("from TbSecuenciaLectura as o where o.tbSecuenciaLecturaPK.numCorrRutaLectura=?",
+            TbSecuenciaLectura.class).setParameter(0, id_Ruta).getResultList();
     }
 
     @Override
     public List<ca_Suministros_Secuenciar_x_Grupo> buscarSuministros_x_Grupo(Session s, int num_grupo) throws Exception {
-        List<ca_Suministros_Secuenciar_x_Grupo> lista = null;
-        Query q = s.getNamedQuery("ca_Suministros_Secuenciar_x_Grupo.getdatosSuministro").setInteger(0, num_grupo);
-        lista = q.list();
-
-        return lista;
-
+      List<ca_Suministros_Secuenciar_x_Grupo> lista;
+      Query<ca_Suministros_Secuenciar_x_Grupo> q = s.createNamedQuery("ca_Suministros_Secuenciar_x_Grupo.getdatosSuministro", ca_Suministros_Secuenciar_x_Grupo.class);
+      q.setParameter("numGrupo", num_grupo);
+      lista = q.getResultList();
+      return lista;
     }
 
     @Override
@@ -1917,10 +1878,10 @@ public class AdministrarSuministroDAO implements AdministrarSuministroDAOLocal {
             tx.begin();
             for (TO_SecuenciarSuministro_x_Grupo obj1 : lista) {
                 try {
-                    List<TbSecuenciaLectura> lista_secuenciaLectura = s.createQuery("from TbSecuenciaLectura as o where o.tbSuministro.numInscripcion=? ").setLong(0, obj1.getNum_inscripcion()).list();
+                    List<TbSecuenciaLectura> lista_secuenciaLectura = s.createQuery("from TbSecuenciaLectura as o where o.tbSuministro.numInscripcion=? ", TbSecuenciaLectura.class).setParameter(0, obj1.getNum_inscripcion()).list();
                     for (TbSecuenciaLectura tbSecuenciaLectura : lista_secuenciaLectura) {
                         tbSecuenciaLectura.setHabilitada(false);
-                        s.update(tbSecuenciaLectura);
+                        s.merge(tbSecuenciaLectura);
                         s.flush();
                     }
 
@@ -1929,7 +1890,7 @@ public class AdministrarSuministroDAO implements AdministrarSuministroDAOLocal {
                     objG.setNumSecuenciaLectura(obj1.getSecuencia());
                     objG.setObservacion("Secuencia por Grupo");
 
-                    s.save(objG);
+                    s.persist(objG);
                     s.flush();
                 } catch (Exception e) {
                     lista_errores.add(obj1.getNum_inscripcion());
@@ -1946,7 +1907,7 @@ public class AdministrarSuministroDAO implements AdministrarSuministroDAOLocal {
 
     @Override
     public void registrarComportamientoComercial_CuentaCorriente_Inicial(Session s, Long num_inscripcion) throws RuntimeException {
-        List<mac_TableBeanBinding_ComportamientoComercial_Inicial> lista = s.getNamedQuery("mac_TableBeanBinding_ComportamientoComercial_Inicial.getComportamientoComercialInicial").setLong(0, num_inscripcion).list();
+        List<mac_TableBeanBinding_ComportamientoComercial_Inicial> lista = s.createNamedQuery("mac_TableBeanBinding_ComportamientoComercial_Inicial.getComportamientoComercialInicial", mac_TableBeanBinding_ComportamientoComercial_Inicial.class).setParameter(0, num_inscripcion).list();
         for (mac_TableBeanBinding_ComportamientoComercial_Inicial obj : lista) {
             TbComportamientoComercial comportamientoComercial = new TbComportamientoComercial();
             comportamientoComercial.setDescripcion(obj.getDescrip());
@@ -1954,17 +1915,17 @@ public class AdministrarSuministroDAO implements AdministrarSuministroDAOLocal {
             comportamientoComercial.setIdTipoAnexo(obj.getId_anexo());
             comportamientoComercial.setNumAnexo(obj.getNumero_anexo());
             comportamientoComercial.setTbSuministro(new TbSuministro(obj.getNum_inscrip()));
-            s.save(comportamientoComercial);
+            s.persist(comportamientoComercial);
 
         }
 
-        List<mac_TableBeanBinding_Cuenta_Corriente_Inicial> lista2 = s.getNamedQuery("mac_TableBeanBinding_Cuenta_Corriente_Inicial.getCuentaCorrienteInicial").setLong(0, num_inscripcion).list();
+        List<mac_TableBeanBinding_Cuenta_Corriente_Inicial> lista2 = s.createNamedQuery("mac_TableBeanBinding_Cuenta_Corriente_Inicial.getCuentaCorrienteInicial", mac_TableBeanBinding_Cuenta_Corriente_Inicial.class).setParameter(0, num_inscripcion).list();
 
         /*ABCD - Correcion de crear siempre la cuenta corriente y agregar por lo menos un movimiento*/
         TbCuentaCorriente cuentaCorriente = (TbCuentaCorriente) s.get(TbCuentaCorriente.class, num_inscripcion);
         if (cuentaCorriente == null) {
             cuentaCorriente = new TbCuentaCorriente(num_inscripcion);
-            s.save(cuentaCorriente);
+            s.persist(cuentaCorriente);
             s.flush();
         }
 
@@ -1982,7 +1943,7 @@ public class AdministrarSuministroDAO implements AdministrarSuministroDAOLocal {
             ccdSaldoInicial.setTbNota(null);
             ccdSaldoInicial.setTbReciboColateral(null);
             ccdSaldoInicial.setTbReciboFacturacion(null);
-            s.save(ccdSaldoInicial);
+            s.persist(ccdSaldoInicial);
         } else {
             for (mac_TableBeanBinding_Cuenta_Corriente_Inicial obj2 : lista2) {
                 TbCuentaCorrienteDetalle ccd = new TbCuentaCorrienteDetalle();
@@ -1999,7 +1960,7 @@ public class AdministrarSuministroDAO implements AdministrarSuministroDAOLocal {
                 ccd.setTbReciboColateral(obj2.getCorr_reccol() != null ? new TbReciboColateral(obj2.getCorr_reccol()) : null);
                 ccd.setTbReciboFacturacion(obj2.getCorr_recfac() != null ? new TbReciboFacturacion(obj2.getCorr_recfac()) : null);
                 ccd.setTbComprobantePago(obj2.getCorr_tb_comprobante()!= null ? new TbComprobantePago(obj2.getCorr_tb_comprobante()) : null);
-                s.save(ccd);
+                s.persist(ccd);
             }
         }
         /*Fin ABCD*/
@@ -2029,90 +1990,71 @@ public class AdministrarSuministroDAO implements AdministrarSuministroDAOLocal {
 
     @Override
     public TbSecuenciaReparto buscaSecuenciaRuta(Session s, long nunInscripcion) throws Exception {
-        Criteria criteria = null;
-        try {
-            criteria = s.createCriteria(TbSecuenciaReparto.class).
-                    add(Expression.eq("tbSecuenciaRepartoPK.numInscripcion", nunInscripcion));
-            return (TbSecuenciaReparto) criteria.uniqueResult();
-        } catch (Exception ex) {
-            throw ex;
-        }
+      try {
+        String hql = "FROM TbSecuenciaReparto t WHERE t.tbSecuenciaRepartoPK.numInscripcion = :numInscripcion";
+        Query<TbSecuenciaReparto> query = s.createQuery(hql, TbSecuenciaReparto.class);
+        query.setParameter("numInscripcion", nunInscripcion);
+        return query.uniqueResult();
+      } catch (Exception ex) {
+        throw ex;
+      }
     }
 
     @Override
     public boolean guardaSecuenciaReparto(Integer rutaReparto, Long inscripcion, Integer secuencia, String obs, Integer prov, Integer dist) throws Exception {
-        boolean ban = false;
-        Connection cn = null;
-        CallableStatement cs = null;
-        try {
-            cn = this.dsComercial.getConnection();
-            cs = cn.prepareCall("{ call f_secuenciar_reparto(?, ?, ?, ?, ?)}");
-            cs.setInt(1, rutaReparto);
-            cs.setLong(2, inscripcion);
-            cs.setInt(3, secuencia);
-            cs.setString(4, obs);
-            cs.registerOutParameter(5, java.sql.Types.BOOLEAN);
-            cs.execute();
-            ban = cs.getBoolean(5);
-            cs.close();
-        } catch (Exception ex) {
-            throw ex;
-        } finally {
-            if (cn != null && !cn.isClosed()) {
-                cn.close();
-            }
-        }
+      boolean ban = false;
+      Connection cn = null;
+      CallableStatement cs = null;
+      try {
+        cn = this.dsComercial.getConnection();
+        cs = cn.prepareCall("{ call f_secuenciar_reparto(?, ?, ?, ?, ?) }");
 
-        return ban;
+        cs.setInt(1, rutaReparto);
+        cs.setLong(2, inscripcion);
+        cs.setInt(3, secuencia);
+        cs.setString(4, obs);
+        cs.registerOutParameter(5, java.sql.Types.BOOLEAN);
+
+        cs.execute();
+        ban = cs.getBoolean(5);
+      } catch (Exception ex) {
+        throw ex;
+      } finally {
+        if (cs != null) cs.close();
+        if (cn != null && !cn.isClosed()) cn.close();
+      }
+      return ban;
     }
 
     @Override
     public TbSecuenciaReparto buscarSecuenciaReparto(Session s, TbSecuenciaRepartoPK repartoPK) throws Exception {
-        Criteria criteria = null;
-        try {
-            criteria = s.createCriteria(TbSecuenciaReparto.class).
-                    add(Expression.eq("tbSecuenciaRepartoPK.idCorrRutaReparto", repartoPK.getIdCorrRutaReparto())).
-                    add(Expression.eq("tbSecuenciaRepartoPK.numInscripcion", repartoPK.getNumInscripcion()));
-            return (TbSecuenciaReparto) criteria.uniqueResult();
-        } catch (Exception ex) {
-            throw ex;
-        }
+      String hql = "FROM TbSecuenciaReparto t WHERE t.tbSecuenciaRepartoPK.idCorrRutaReparto = :idCorrRutaReparto AND t.tbSecuenciaRepartoPK.numInscripcion = :numInscripcion";
+      return s.createQuery(hql, TbSecuenciaReparto.class)
+          .setParameter("idCorrRutaReparto", repartoPK.getIdCorrRutaReparto())
+          .setParameter("numInscripcion", repartoPK.getNumInscripcion())
+          .uniqueResult();
     }
 
     @Override
-    public TbSecuenciaReparto buscarSecuenciaRepartoPorRutaReparto(Session s, int idCorrRutaReparto) throws Exception {
-        Criteria criteria = null;
-        //List<TbSecuenciaReparto>lista=null;
-        TbSecuenciaReparto tbSecuenciaReparto = null;
-        try {
-            criteria = s.createCriteria(TbSecuenciaReparto.class).
-                    add(Expression.eq("tbSecuenciaRepartoPK.idCorrRutaReparto", idCorrRutaReparto)).
-                    add(Expression.eq("habilitada", true));
-            tbSecuenciaReparto = (TbSecuenciaReparto) criteria.uniqueResult();
-            return tbSecuenciaReparto;
-        } catch (Exception ex) {
-            throw ex;
-        }
+    public TbSecuenciaReparto buscarSecuenciaRepartoPorRutaReparto(Session s, int idCorrRutaReparto) {
+      String hql = "FROM TbSecuenciaReparto t WHERE t.tbSecuenciaRepartoPK.idCorrRutaReparto = :idCorrRutaReparto AND t.habilitada = true";
+      return s.createQuery(hql, TbSecuenciaReparto.class)
+          .setParameter("idCorrRutaReparto", idCorrRutaReparto)
+          .uniqueResult();
     }
 
     @Override
     public TbRutaReparto buscarRutaReparto(Session s, int idCorrRutaReparto) throws Exception {
-        Criteria criteria = null;
-        try {
-            criteria = s.createCriteria(TbRutaReparto.class).
-                    add(Expression.eq("idCorrRutaReparto", idCorrRutaReparto));
-            return (TbRutaReparto) criteria.uniqueResult();
-        } catch (Exception ex) {
-            throw ex;
-        }
+      String hql = "FROM TbRutaReparto r WHERE r.idCorrRutaReparto = :idCorrRutaReparto";
+      return s.createQuery(hql, TbRutaReparto.class)
+          .setParameter("idCorrRutaReparto", idCorrRutaReparto)
+          .uniqueResult();
     }
 
     @Override
     public List<TableBeanBinding_SecuenciaReparto> buscarTBBSecuenciasRutaReparto(Session s, int numCorrRuta) {
-        List<TableBeanBinding_SecuenciaReparto> lista;
-        Query consulta = s.getNamedQuery("TableBeanBinding_SecuenciaReparto.getListaSecuenciaReparto").setInteger(0, numCorrRuta);
-        lista = consulta.list();
-        return lista;
+      return s.createNamedQuery("TableBeanBinding_SecuenciaReparto.getListaSecuenciaReparto",
+          TableBeanBinding_SecuenciaReparto.class).setParameter(0, numCorrRuta).getResultList();
     }
 
     @Override
@@ -2121,17 +2063,17 @@ public class AdministrarSuministroDAO implements AdministrarSuministroDAOLocal {
         try {
             registrarTbCliente_ParaRS(s, tbCliente);
             if (tbSuministro.getTbClienteRucEstablecimiento() != null) {
-                s.save(tbSuministro.getTbClienteRucEstablecimiento());
+                s.persist(tbSuministro.getTbClienteRucEstablecimiento());
             }
-            s.save(contrato);
-            s.save(contratoActual);
-            s.update(oficio);
-            s.update(tbSolicitudServicio);
-            s.update(tbSolicitudServicioCambioTitular);
-            s.save(tbSuministroTitular);
-            s.update(tbSuministroTitularOld);
-            s.update(tbSuministro);
-            s.delete(tbContratoSuministroPendiente);
+            s.persist(contrato);
+            s.persist(contratoActual);
+            s.merge(oficio);
+            s.merge(tbSolicitudServicio);
+            s.merge(tbSolicitudServicioCambioTitular);
+            s.persist(tbSuministroTitular);
+            s.merge(tbSuministroTitularOld);
+            s.merge(tbSuministro);
+            s.remove(tbContratoSuministroPendiente);
             tx.commit();
         } catch (Exception ex) {
             if (tx != null) {
@@ -2143,33 +2085,32 @@ public class AdministrarSuministroDAO implements AdministrarSuministroDAOLocal {
 
     @Override
     public List<med_TableBeanBinding_HistoricoConsumoPeriodo> obtenerHistoricoConsumoPorSuministro(Session s, Long numInscripcion) throws RuntimeException {
-        List<med_TableBeanBinding_HistoricoConsumoPeriodo> lista = null;
-        try {
-            Query consulta = s.getNamedQuery("med_TableBeanBinding_HistoricoConsumoPeriodo.consultarConsumosPorSuministro").setLong(0, numInscripcion);
-            lista = consulta.list();
-        } catch (RuntimeException e) {
-            verlog.warn("AdministrarSuministroDAO-------->" + e.getMessage());
-            throw e;
-        }
-        return lista;
+      return s.createNamedQuery(
+              "med_TableBeanBinding_HistoricoConsumoPeriodo.consultarConsumosPorSuministro", med_TableBeanBinding_HistoricoConsumoPeriodo.class)
+          .setParameter(0, numInscripcion).getResultList();
     }
 
     @Override
     public TbAmbitoTarifarioCategoriaVolumenesAsignados getVoumenAsignadoSuministroPorCategoria(Session s, TbSuministro tbSuministro, TbCategoria tbCategoria) throws RuntimeException {
-        TbAmbitoTarifarioCategoriaVolumenesAsignados volAsignado;
-        try {
-            TbDistritoAmbitoTarifario ambitoDistrito = (TbDistritoAmbitoTarifario) s.createCriteria(TbDistritoAmbitoTarifario.class)
-                    .add(Restrictions.eq("tbDistritoAmbitoTarifarioPK", new TbDistritoPK(tbSuministro.getIdProvincia(), tbSuministro.getIdDistrito()))).uniqueResult();
-            TbAmbitoTarifarioCategoria ambitoCategoria = (TbAmbitoTarifarioCategoria) s.createCriteria(TbAmbitoTarifarioCategoria.class)
-                    .add(Restrictions.eq("tbCategoria", tbCategoria)).add(Restrictions.eq("tbAmbitoTarifario", ambitoDistrito.getIdAmbitoTarifario()))
-                    .add(Restrictions.eq("habilitado", true)).uniqueResult();
-            volAsignado = (TbAmbitoTarifarioCategoriaVolumenesAsignados) s.createCriteria(TbAmbitoTarifarioCategoriaVolumenesAsignados.class)
-                    .add(Restrictions.eq("tbAmbitoTarifarioCategoria", ambitoCategoria)).add(Restrictions.eq("pmo", true))
-                    .add(Restrictions.eq("habilitado", true)).uniqueResult();
-        } catch (RuntimeException e) {
-            throw e;
-        }
-        return volAsignado;
+      // 1. Obtener el ambito distrito
+      String hql1 = "FROM TbDistritoAmbitoTarifario d WHERE d.tbDistritoAmbitoTarifarioPK.idProvincia = :provincia AND d.tbDistritoAmbitoTarifarioPK.idDistrito = :distrito";
+      TbDistritoAmbitoTarifario ambitoDistrito = s.createQuery(hql1, TbDistritoAmbitoTarifario.class)
+          .setParameter("provincia", tbSuministro.getIdProvincia())
+          .setParameter("distrito", tbSuministro.getIdDistrito())
+          .uniqueResult();
+
+      // 2. Obtener la relación de categoría y ámbito
+      String hql2 = "FROM TbAmbitoTarifarioCategoria a WHERE a.tbCategoria = :categoria AND a.tbAmbitoTarifario = :ambito AND a.habilitado = true";
+      TbAmbitoTarifarioCategoria ambitoCategoria = s.createQuery(hql2, TbAmbitoTarifarioCategoria.class)
+          .setParameter("categoria", tbCategoria)
+          .setParameter("ambito", ambitoDistrito.getIdAmbitoTarifario())
+          .uniqueResult();
+
+      // 3. Obtener el volumen asignado
+      String hql3 = "FROM TbAmbitoTarifarioCategoriaVolumenesAsignados v WHERE v.tbAmbitoTarifarioCategoria = :ambitoCategoria AND v.pmo = true AND v.habilitado = true";
+      return s.createQuery(hql3, TbAmbitoTarifarioCategoriaVolumenesAsignados.class)
+          .setParameter("ambitoCategoria", ambitoCategoria)
+          .uniqueResult();
     }
 
     @Override
@@ -2184,99 +2125,96 @@ public class AdministrarSuministroDAO implements AdministrarSuministroDAOLocal {
 
     @Override
     public Long registrarSuministroReclamo(Session session, final long numInscripcion, final String idUsuario, final int idTipoFinalizacionReclamo, final long numDocumentoReclamo, final String idTipoDocumentoT, final String numDocumentoTitular) throws Exception {
-        final Long[] numInscripcionNuevo = {null};
-        try {
-            session.doWork(new Work() {
-                @Override
-                public void execute(Connection cn) throws SQLException {
-                    CallableStatement cs = cn.prepareCall("{ call f_duplicar_suministro(?,?,?,?,?,?,?) }");
-                    cs.setLong(1, numInscripcion);
-                    cs.setString(2, idUsuario);
-                    cs.setInt(3, idTipoFinalizacionReclamo);
-                    cs.setLong(4, numDocumentoReclamo);
-                    cs.setString(5, idTipoDocumentoT);
-                    cs.setString(6, numDocumentoTitular);
-                    cs.registerOutParameter(7, java.sql.Types.BIGINT);
-                    cs.execute();
-                    numInscripcionNuevo[0] = cs.getLong(7);
-                    cs.close();
-                }
-            });
-
-        } catch (Exception ex) {
-            throw ex;
+      final Long[] numInscripcionNuevo = {null};
+      session.doWork(cn -> {
+        try (CallableStatement cs = cn.prepareCall("{ call f_duplicar_suministro(?,?,?,?,?,?,?) }")) {
+          cs.setLong(1, numInscripcion);
+          cs.setString(2, idUsuario);
+          cs.setInt(3, idTipoFinalizacionReclamo);
+          cs.setLong(4, numDocumentoReclamo);
+          cs.setString(5, idTipoDocumentoT);
+          cs.setString(6, numDocumentoTitular);
+          cs.registerOutParameter(7, java.sql.Types.BIGINT);
+          cs.execute();
+          numInscripcionNuevo[0] = cs.getLong(7);
         }
-        return numInscripcionNuevo[0];
+      });
+      return numInscripcionNuevo[0];
     }
     
     @Override
     public void actualizarIdCorrCategoriaSuministro(Session session, Long numInscripcion) throws RuntimeException {
-        SQLQuery createSQLQuery;
-        try {
-            createSQLQuery = session.createSQLQuery("UPDATE tb_suministro SET id_corr_categoria = f_categoria_principal_suministro(:numInscripcion),desc_categoria = f_nombrecategoria(f_categoria_principal_suministro(:numInscripcion)) WHERE num_inscripcion = :numInscripcion");
-            createSQLQuery.setParameter("numInscripcion", numInscripcion);
-            int executeUpdate = createSQLQuery.executeUpdate();
-        } catch (RuntimeException ex) {
-            verlog.warn("actualizarIdCorrCategoriaSuministro-------->" + ex.getMessage());
-            throw ex;
-        }
+      try {
+        String sql = """
+            update tb_suministro
+            set id_corr_categoria = f_categoria_principal_suministro(:numInscripcion),
+                desc_categoria = f_nombrecategoria(f_categoria_principal_suministro(:numInscripcion))
+            where num_inscripcion = :numInscripcion
+        """;
+        NativeQuery<?> query = session.createNativeQuery(sql, Object.class);
+        query.setParameter("numInscripcion", numInscripcion);
+        query.executeUpdate();
+      } catch (RuntimeException ex) {
+        verlog.warn("actualizarIdCorrCategoriaSuministro --------> {}", ex.getMessage(), ex);
+        throw ex;
+      }
     }
     
     @Override
     public void registrarFichaCatastral(Session s, TbFichaCatastral tbFicha, TbFichaCatastralCliente tbFichaCliente, TbFichaCatastralPredio tbFichaPredio, TbFichaCatastralPredioDireccion tbFichaPredioDireccion, TbFichaCatastralSuministro tbFichaSuministro, List<TbFichaCatastralUnidadUso> listFichaUnidadUso, TbFichaCatastralMedidor tbFichaMedidor, TbFichaCatastralConexionAgua tbFichaConexionAgua, TbFichaCatastralConexionDesague tbFichaConexionDesague, TbFichaCatastralCroquis tbFichaCatastralCroquis) throws Exception, RuntimeException {
 
-        s.save(tbFicha);
+        s.persist(tbFicha);
         tbFichaCliente.setIdCorrFicha(tbFicha.getIdCorrFicha());
         tbFichaCliente.setTbFichaCatastral(tbFicha);
-        s.save(tbFichaCliente);
+        s.persist(tbFichaCliente);
 
         tbFichaPredio.setIdCorrFicha(tbFicha.getIdCorrFicha());
         tbFichaPredio.setTbFichaCatastral(tbFicha);
-        s.save(tbFichaPredio);
+        s.persist(tbFichaPredio);
 
         tbFichaPredioDireccion.setIdCorrFicha(tbFicha.getIdCorrFicha());
         tbFichaPredioDireccion.setTbFichaCatastral(tbFicha);
-        s.save(tbFichaPredioDireccion);
+        s.persist(tbFichaPredioDireccion);
         
         if (tbFichaSuministro != null) {
             tbFichaSuministro.setIdCorrFicha(tbFicha.getIdCorrFicha());
             tbFichaSuministro.setTbFichaCatastral(tbFicha);
-            s.save(tbFichaSuministro);
+            s.persist(tbFichaSuministro);
         }
 
         for (TbFichaCatastralUnidadUso tfuu : listFichaUnidadUso) {
             tfuu.setTbFichaCatastral(tbFicha);
-            s.save(tfuu);
+            s.persist(tfuu);
         }
         if (tbFichaMedidor != null) {
             tbFichaMedidor.setIdCorrFicha(tbFicha.getIdCorrFicha());
             tbFichaMedidor.setTbFichaCatastral(tbFicha);
-            s.save(tbFichaMedidor);
+            s.persist(tbFichaMedidor);
         }
         if (tbFichaConexionAgua != null) {
             tbFichaConexionAgua.setIdCorrFicha(tbFicha.getIdCorrFicha());
             tbFichaConexionAgua.setTbFichaCatastral(tbFicha);
-            s.save(tbFichaConexionAgua);
+            s.persist(tbFichaConexionAgua);
         }
         if (tbFichaConexionDesague != null) {
             tbFichaConexionDesague.setIdCorrFicha(tbFicha.getIdCorrFicha());
             tbFichaConexionDesague.setTbFichaCatastral(tbFicha);
-            s.save(tbFichaConexionDesague);
+            s.persist(tbFichaConexionDesague);
         }
         tbFichaCatastralCroquis.setTbFichaCatastral(tbFicha);
-        s.save(tbFichaCatastralCroquis);
+        s.persist(tbFichaCatastralCroquis);
 
     }
     
     @Override
     public BigDecimal montoPendienteConvenioEnReciboNoDisponible(Session sesion, Long numInscripcion) throws RuntimeException {
-        BigDecimal monto = BigDecimal.ZERO;
+        BigDecimal monto;
         try {
-            monto = (BigDecimal) sesion.createSQLQuery("SELECT * FROM f_monto_pendiente_convenio_recibo_no_disponible(?)")
-                    .setLong(0, numInscripcion)
+            monto = sesion.createNativeQuery("SELECT * FROM f_monto_pendiente_convenio_recibo_no_disponible(?)", BigDecimal.class)
+                    .setParameter(0, numInscripcion)
                     .uniqueResult();
         } catch (RuntimeException e) {
-            verlog.warn("montoPendienteConvenioEnReciboNoDisponible-------->" + e.getMessage());
+          verlog.warn("montoPendienteConvenioEnReciboNoDisponible-------->{}", e.getMessage());
             throw e;
         }
         return monto;
@@ -2284,16 +2222,15 @@ public class AdministrarSuministroDAO implements AdministrarSuministroDAOLocal {
     
     @Override
     public BigDecimal montoPendienteNoNegociable(Session sesion, Long numInscripcion) throws RuntimeException {
-        BigDecimal monto = BigDecimal.ZERO;
-        try {
-            monto = (BigDecimal) sesion.createSQLQuery("SELECT * FROM f_monto_no_negociable_pendiente(?)")
-                    .setLong(0, numInscripcion)
-                    .uniqueResult();
-        } catch (RuntimeException e) {
-            verlog.warn("montoPendienteNoNegociable-------->" + e.getMessage());
-            throw e;
-        }
-        return monto;
+      try {
+        String sql = "SELECT f_monto_no_negociable_pendiente(:numInscripcion)";
+        return sesion.createNativeQuery(sql, BigDecimal.class)
+            .setParameter("numInscripcion", numInscripcion)
+            .getSingleResult();
+      } catch (RuntimeException e) {
+        verlog.warn("montoPendienteNoNegociable--------> {}", e.getMessage(), e);
+        throw e;
+      }
     }
     
     @Override
@@ -2303,21 +2240,22 @@ public class AdministrarSuministroDAO implements AdministrarSuministroDAOLocal {
             transaccion = sesion.beginTransaction();
             transaccion.begin();
             
-            sesion.update(tbSuministro);
+            sesion.merge(tbSuministro);
             sesion.flush();
             
             tbSuministroUsuarioAlta.setIdUsuarioRegistroAlta(servicioUsuario.getDniUsuario());
-            sesion.save(tbSuministroUsuarioAlta);
+            sesion.persist(tbSuministroUsuarioAlta);
             sesion.flush();
             
             tbSuministroUsuarioBaja.setIdUsuarioRegistroBaja(servicioUsuario.getDniUsuario());
-            sesion.update(tbSuministroUsuarioBaja);
+            sesion.merge(tbSuministroUsuarioBaja);
             sesion.flush();
             
             //Actualizamos titular de Predio(para el suministro)
-            TbPredioTitular tbPredioTitular = (TbPredioTitular) sesion.createCriteria(TbPredioTitular.class).add(Restrictions.eq("numPredio", tbSuministro.getTbPredio().getNumPredio()))
-                    .add(Restrictions.eq("habilitado", Boolean.TRUE))
-                    .uniqueResult();
+            String hql = "FROM TbPredioTitular WHERE numPredio = :numPredio AND habilitado = true";
+            TbPredioTitular tbPredioTitular = sesion.createQuery(hql, TbPredioTitular.class)
+                .setParameter("numPredio", tbSuministro.getTbPredio().getNumPredio())
+                .uniqueResult();
             if (tbPredioTitular != null) {//Existe PredioTitular
                 tbPredioTitular.setIdTipoDocumentoT(tbSuministroUsuarioAlta.getTbCliente().getTbClientePK().getIdTipoDocumentoT());
                 tbPredioTitular.setIdCliente(tbSuministroUsuarioAlta.getTbCliente().getTbClientePK().getIdCliente());
@@ -2328,22 +2266,27 @@ public class AdministrarSuministroDAO implements AdministrarSuministroDAOLocal {
                 tbPredioTitular.setApellidoMaterno(tbSuministroUsuarioAlta.getTbCliente().getApellidoMaterno());
                 tbPredioTitular.setNombre(tbSuministroUsuarioAlta.getTbCliente().getNombreCliente());
                 tbPredioTitular.setIdUsuarioRegistroAlta(servicioUsuario.getDniUsuario());
-                sesion.update(tbPredioTitular);
+                sesion.merge(tbPredioTitular);
                 sesion.flush();
             }
             //Actualizamos Unidad de uso Cliente
-            List<TbUnidadUso> unidadesUso = sesion.createCriteria(TbUnidadUso.class).add(Restrictions.eq("tbSuministro", tbSuministro)).add(Restrictions.eq("vigente", Boolean.TRUE)).list();
-            for (TbUnidadUso tbUnidadUso : unidadesUso) {
-                TbUnidadUsoCliente tbUnidadUsoCliente = (TbUnidadUsoCliente) sesion.createCriteria(TbUnidadUsoCliente.class).add(Restrictions.eq("tbUnidadUso", tbUnidadUso))
-                        .add(Restrictions.eq("habilitado", Boolean.TRUE))
-                        .uniqueResult();
+          String hqlUnidadesUso = "FROM TbUnidadUso WHERE tbSuministro = :suministro AND vigente = true";
+          List<TbUnidadUso> unidadesUso = sesion.createQuery(hqlUnidadesUso, TbUnidadUso.class)
+              .setParameter("suministro", tbSuministro)
+              .getResultList();
+
+          for (TbUnidadUso tbUnidadUso : unidadesUso) {
+                String hqlTbUnidadUsoCliente = "FROM TbUnidadUsoCliente WHERE tbUnidadUso = :unidadUso AND habilitado = true";
+                TbUnidadUsoCliente tbUnidadUsoCliente = sesion.createQuery(hqlTbUnidadUsoCliente, TbUnidadUsoCliente.class)
+                    .setParameter("unidadUso", tbUnidadUso)
+                    .uniqueResult();
                 if (tbUnidadUsoCliente.getTbCliente().getTbClientePK().getIdTipoDocumentoT().equals(tbSuministroUsuarioBaja.getTbCliente().getTbClientePK().getIdTipoDocumentoT())
                         && tbUnidadUsoCliente.getTbCliente().getTbClientePK().getIdCliente().equals(tbSuministroUsuarioBaja.getTbCliente().getTbClientePK().getIdCliente())) {
                     //Damos de baja
                     tbUnidadUsoCliente.setFechaBaja(new Fecha().getDate());
                     tbUnidadUsoCliente.setHabilitado(Boolean.FALSE);
                     tbUnidadUsoCliente.setIdUsuarioRegistroBaja(servicioUsuario.getDniUsuario());
-                    sesion.update(tbUnidadUsoCliente);
+                    sesion.merge(tbUnidadUsoCliente);
                     sesion.flush();
                     //Damos de alta
                     TbUnidadUsoCliente tbUnidadUsoClienteNuevo = new TbUnidadUsoCliente();
@@ -2352,7 +2295,7 @@ public class AdministrarSuministroDAO implements AdministrarSuministroDAOLocal {
                     tbUnidadUsoClienteNuevo.setFechaAlta(new Fecha().getDate());
                     tbUnidadUsoClienteNuevo.setHabilitado(Boolean.TRUE);
                     tbUnidadUsoClienteNuevo.setIdUsuarioRegistroAlta(servicioUsuario.getDniUsuario());
-                    sesion.save(tbUnidadUsoClienteNuevo);
+                    sesion.persist(tbUnidadUsoClienteNuevo);
                     sesion.flush();
                 }
 
@@ -2385,8 +2328,8 @@ public class AdministrarSuministroDAO implements AdministrarSuministroDAOLocal {
     public BigDecimal montoInteresMoratorioCalculadoSuministro(Session sesion, Long numInscripcion) throws RuntimeException {
         BigDecimal monto = BigDecimal.ZERO;
         try {
-            monto = (BigDecimal) sesion.createSQLQuery("SELECT * FROM sp_fa_calculo_interes_moratorio_calculado_suministro(?)")
-                    .setLong(0, numInscripcion)
+            monto = (BigDecimal) sesion.createNativeQuery("SELECT * FROM sp_fa_calculo_interes_moratorio_calculado_suministro(?)")
+                    .setParameter(0, numInscripcion)
                     .uniqueResult();
         } catch (RuntimeException e) {
             verlog.warn("montoInteresMoratorioCalculadoSuministro-------->" + e.getMessage());
@@ -2399,8 +2342,8 @@ public class AdministrarSuministroDAO implements AdministrarSuministroDAOLocal {
     public BigDecimal montoInteresMoratorioIncluidoSuministro(Session sesion, Long numInscripcion) throws RuntimeException {
         BigDecimal monto = BigDecimal.ZERO;
         try {
-            monto = (BigDecimal) sesion.createSQLQuery("SELECT * FROM sp_fa_calculo_interes_moratorio_incluido_suministro(?)")
-                    .setLong(0, numInscripcion)
+            monto = (BigDecimal) sesion.createNativeQuery("SELECT * FROM sp_fa_calculo_interes_moratorio_incluido_suministro(?)")
+                    .setParameter(0, numInscripcion)
                     .uniqueResult();
         } catch (RuntimeException e) {
             verlog.warn("montoInteresMoratorioIncluidoSuministro-------->" + e.getMessage());
@@ -2413,9 +2356,9 @@ public class AdministrarSuministroDAO implements AdministrarSuministroDAOLocal {
     public String obtenerNombreTitularSuministro(Session sesion, long numInscripcion) throws Exception {
         String nombreTitularSuministro = null;
         try {
-            List<TbSuministroTitular> listTSuministroTitular = sesion.getNamedQuery("TbSuministroTitular.findTitularSuministroHabilitadoBySuministro")
-                    .setLong("numInscripcion", numInscripcion)
-                    .setBoolean("habilitado", Boolean.TRUE).list();
+            List<TbSuministroTitular> listTSuministroTitular = sesion.createNamedQuery("TbSuministroTitular.findTitularSuministroHabilitadoBySuministro", TbSuministroTitular.class)
+                    .setParameter("numInscripcion", numInscripcion)
+                    .setParameter("habilitado", Boolean.TRUE).list();
             if (listTSuministroTitular == null && listTSuministroTitular.isEmpty()) {
                 throw new ExceptionComercial("EL SUMINISTRO NO TIENE TITULAR HABILITADO");
             }
@@ -2440,7 +2383,7 @@ public class AdministrarSuministroDAO implements AdministrarSuministroDAOLocal {
         try {
             s = Sesion.getSesionComercial();
             tbSuministroSubsidiado = (TbSuministroSubsidiado)s.createQuery("TbSuministroSubsidiado t WHERE t.idCorrSuministroSubsidiado = :idCorrSuministroSubsidiado")
-                                .setLong("idCorrSuministroSubsidiado", idCorrSuministroSubsidiado)
+                                .setParameter("idCorrSuministroSubsidiado", idCorrSuministroSubsidiado)
                                 .setMaxResults(1)
                                 .uniqueResult();
         } catch (Exception e) {

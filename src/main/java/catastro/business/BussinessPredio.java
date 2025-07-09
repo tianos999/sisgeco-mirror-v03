@@ -16,16 +16,15 @@ import comercial.entity.TbZona;
 import comercial.helper.Parametro;
 import comercial.helper.Sesion;
 import exceptions.ExceptionAdministrarPredio;
-import exceptions.ExceptionAdministrarSolicitudes;
 import exceptions.ExceptionComercial;
 import helper.Fecha;
-import helper.Utiles_Convert_Entidad_TO;
 import java.util.ArrayList;
 import java.util.List;
 import org.hibernate.HibernateException;
 import org.hibernate.Session;
 import org.hibernate.Transaction;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
 import pojo.TableBeanBinding_Predio;
 import pojo.TableBeanBinding_PredioComplementario;
 import pojo.TableBeanBinding_PredioDireccion;
@@ -48,6 +47,7 @@ import to.TO_ProyectoConexiones;
  *
  * @author cesar
  */
+@Service
 public class BussinessPredio implements BussinessPredioLocal {
 
     private AdministrarPredioDAOLocal administrarPredioDAOLocal;

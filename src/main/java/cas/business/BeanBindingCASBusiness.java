@@ -15,6 +15,7 @@ import java.util.List;
 import org.hibernate.Session;
 import org.hibernate.transform.Transformers;
 import org.hibernate.type.StandardBasicTypes;
+import org.springframework.stereotype.Service;
 import pojo.CAS_TableBeanBinding_AccionesBySistemaFechaRegistro;
 import pojo.CAS_TableBeanBinding_CargaTrabajoGenerada;
 import pojo.DetalleSeguimientoCargaTrabajo;
@@ -28,6 +29,7 @@ import to.TO_SeguimientoCargaTrabajo;
  *
  * @author JACOSTA
  */
+@Service
 public class BeanBindingCASBusiness implements BeanBindingCASBusinessLocal{
 
     @Override
@@ -125,12 +127,12 @@ public class BeanBindingCASBusiness implements BeanBindingCASBusinessLocal{
                 lista = this.beanBindingCASDAOLocal.getListaAccionesBySistemaFechaRegistroAccion(s,sistema, fechaRegistro, codTipoAccion, idProvincia, idDistrito, idCiclo, idTipoService);
             }else{
                 lista = this.beanBindingCASDAOLocal.getListaAccionesBySistemaFechaRegistro(s, sistema, fechaRegistro, idProvincia, idDistrito, idCiclo, idTipoService);
-            }            
+            }
             if(lista != null && !lista.isEmpty()){
                 carga = new TO_CargaTrabajo();
                 carga.setListaAcciones(lista);
                 carga.setToResumenCargaTrabajo(generarResumenCargaTrabajo(lista));
-            }            
+            }
         } finally{
             Sesion.cerrarSession(s);
         }
@@ -160,7 +162,7 @@ public class BeanBindingCASBusiness implements BeanBindingCASBusinessLocal{
         }
         return lista;
     }
-    
+
     @Override
     public List<TableBeanBinding_SuministroImpedimento> getListaSuministrosConImpedimentosByNumSuministro(Long numInscripcion) throws Exception{
         Session s = null;
@@ -173,7 +175,7 @@ public class BeanBindingCASBusiness implements BeanBindingCASBusinessLocal{
         }
         return lista;
     }
-    
+
     @Override
     public List<TableBeanBinding_SuministroImpedimento> getListaSuministrosConImpedimentosByProvinciaDistritoCiclo(int idProvincia, int idDistrito, int idCiclo, String codImpedimento) throws Exception{
         Session s = null;
@@ -191,35 +193,46 @@ public class BeanBindingCASBusiness implements BeanBindingCASBusinessLocal{
         Session s = null;
         List<TbTipoObservacion> lista = null;
         try {
-            s = Sesion.getSesionComercial();
-            lista = s.getNamedQuery("TbTipoObservacion.findByFlagImpedimentoTipiImpedimento").setBoolean("flagImpedimento", Boolean.TRUE).setString("tipoImpedimento", Parametro.idTipoObservaciobImpedimento_IMPEDIMENTO_PERMANENTE.getVal()).list();
+          s = Sesion.getSesionComercial();
+          lista = s.createNamedQuery("TbTipoObservacion.findByFlagImpedimentoTipiImpedimento", TbTipoObservacion.class)
+              .setParameter("flagImpedimento", Boolean.TRUE)
+              .setParameter("tipoImpedimento", Parametro.idTipoObservaciobImpedimento_IMPEDIMENTO_PERMANENTE.getVal())
+              .getResultList();
         } finally{
             Sesion.cerrarSession(s);
         }
         return lista;
     }
-    
+
     @Override
     public List<TbTipoObservacion> getListaImpedimentosTemporales() throws Exception {
         Session s = null;
         List<TbTipoObservacion> lista = null;
         try {
-            s = Sesion.getSesionComercial();
-            lista = s.getNamedQuery("TbTipoObservacion.findByFlagImpedimentoTipiImpedimento").setBoolean("flagImpedimento", Boolean.TRUE).setString("tipoImpedimento", Parametro.idTipoObservaciobImpedimento_IMPEDIMENTO_TEMPORAL.getVal()).list();
+          s = Sesion.getSesionComercial();
+          lista = s.createNamedQuery(
+                  "TbTipoObservacion.findByFlagImpedimentoTipiImpedimento",
+                  TbTipoObservacion.class)
+              .setParameter("flagImpedimento", Boolean.TRUE)
+              .setParameter("tipoImpedimento", Parametro.idTipoObservaciobImpedimento_IMPEDIMENTO_TEMPORAL.getVal())
+              .getResultList();
         } finally {
             Sesion.cerrarSession(s);
         }
         return lista;
     }
-    
+
     @Override
     public List<cas_TableBeanBinding_BuscarAccionesConImpedimento> getAccionesConImpedimentoSuministroNumSuministro(Long numInscripcion) throws Exception{
         Session s = null;
         List<cas_TableBeanBinding_BuscarAccionesConImpedimento> lista = null;
         try {
-            s = Sesion.getSesionComercial();
-            lista = s.getNamedQuery("cas_TableBeanBinding_BuscarAccionesConImpedimento.getAccionesConImpedimentoSuministroNumSuministro")
-                    .setLong(0, numInscripcion).list();
+          s = Sesion.getSesionComercial();
+          lista = s.createNamedQuery(
+                  "cas_TableBeanBinding_BuscarAccionesConImpedimento.getAccionesConImpedimentoSuministroNumSuministro",
+                  cas_TableBeanBinding_BuscarAccionesConImpedimento.class)
+              .setParameter("numInscripcion", numInscripcion)
+              .getResultList();
         } finally{
             Sesion.cerrarSession(s);
         }
@@ -230,9 +243,14 @@ public class BeanBindingCASBusiness implements BeanBindingCASBusinessLocal{
         Session s = null;
         List<cas_TableBeanBinding_BuscarAccionesConImpedimento> lista = null;
         try {
-            s = Sesion.getSesionComercial();
-            lista = s.getNamedQuery("cas_TableBeanBinding_BuscarAccionesConImpedimento.getAccionesConImpedimentoSuministroTipoDocumento")
-                    .setString(0, tipoDocumento).setString(1, numeroDocumento).list();
+          s = Sesion.getSesionComercial();
+          lista = s.createNamedQuery(
+                  "cas_TableBeanBinding_BuscarAccionesConImpedimento.getAccionesConImpedimentoSuministroTipoDocumento",
+                  cas_TableBeanBinding_BuscarAccionesConImpedimento.class)
+              .setParameter("tipoDocumento", tipoDocumento)
+              .setParameter("numeroDocumento", numeroDocumento)
+              .getResultList();
+
         } finally{
             Sesion.cerrarSession(s);
         }
@@ -243,39 +261,67 @@ public class BeanBindingCASBusiness implements BeanBindingCASBusinessLocal{
         Session s = null;
         List<cas_TableBeanBinding_BuscarAccionesConImpedimento> lista = null;
         try {
-            s = Sesion.getSesionComercial();
-            lista = s.getNamedQuery("cas_TableBeanBinding_BuscarAccionesConImpedimento.getAccionesConImpedimentoSuministroNombreTitular")
-                    .setString(0, nombreTitular).list();
+          s = Sesion.getSesionComercial();
+          lista = s.createNamedQuery(
+                  "cas_TableBeanBinding_BuscarAccionesConImpedimento.getAccionesConImpedimentoSuministroNombreTitular",
+                  cas_TableBeanBinding_BuscarAccionesConImpedimento.class)
+              .setParameter("nombreTitular", nombreTitular)
+              .getResultList();
+
         } finally{
             Sesion.cerrarSession(s);
         }
         return lista;
     }
-    
+
     @Override
-    public List<TO_SeguimientoCargaTrabajo> obtenerSeguimientoCargaTrabajo(Integer idProvincia, Integer idDistrito, Integer idAreaT, Integer idTipoAccion, Date fecha)throws Exception{
+    public List<TO_SeguimientoCargaTrabajo> obtenerSeguimientoCargaTrabajo(Integer idProvincia,
+        Integer idDistrito, Integer idAreaT, Integer idTipoAccion, Date fecha) {
         Session s = null;
         List<TO_SeguimientoCargaTrabajo> lista = null;
         try {
             s = Sesion.getSesionComercial();
-            lista = s.createSQLQuery("select * from sp_cas_getresultadosseguimientoacciones(?,?,?,?,?)")                    
-                    .setInteger(0, idProvincia)
-                    .setInteger(1, idDistrito)
-                    .setInteger(2, idAreaT)
-                    .setParameter(3, idTipoAccion, StandardBasicTypes.INTEGER)
-                    .setDate(4, fecha)
-                    .setResultTransformer(Transformers.aliasToBean(TO_SeguimientoCargaTrabajo.class))
-                    .list();
-            if(lista.isEmpty()){
+            List<Object[]> respuesta = s.createNativeQuery("SELECT * FROM sp_cas_getresultadosseguimientoacciones(?,?,?,?,?)", Object[].class)
+            .setParameter(1, idProvincia)
+            .setParameter(2, idDistrito)
+            .setParameter(3, idAreaT)
+            .setParameter(4, idTipoAccion)
+            .setParameter(5, fecha)
+            .getResultList();
+            if(respuesta.isEmpty()){
                 throw new ExceptionComercial("NO HAY ACCIONES GENERADAS CON LOS PAR&Aacute;METROS INDICADOS");
+            } else{
+              for (Object[] fila : respuesta) {
+                TO_SeguimientoCargaTrabajo dto = getToSeguimientoCargaTrabajo(fila);
+                assert false;
+                lista.add(dto);
+              }
             }
         } finally{
             Sesion.cerrarSession(s);
         }
         return lista;
     }
-    
-    @Override
+
+  private static TO_SeguimientoCargaTrabajo getToSeguimientoCargaTrabajo(Object[] fila) {
+    TO_SeguimientoCargaTrabajo dto = new TO_SeguimientoCargaTrabajo();
+    dto.setIdProvincia((Integer) fila[0]);
+    dto.setDescProvincia((String) fila[1]);
+    dto.setIdDistrito((Integer) fila[2]);
+    dto.setDescDistrito((String) fila[3]);
+    dto.setIdCiclo((Integer) fila[4]);
+    dto.setReportadasEjecutadas((Integer) fila[5]);
+    dto.setReportadasNoEjecutadas((Integer) fila[6]);
+    dto.setTotalReportadas((Integer) fila[7]);
+    dto.setTotalNoReportadas((Integer) fila[8]);
+    dto.setTotalEnviadas((Integer) fila[9]);
+    dto.setTotalNoEnviadas((Integer) fila[10]);
+    dto.setTotalAnuladas((Integer) fila[11]);
+    dto.setTotalAcciones((Integer) fila[12]);
+    return dto;
+  }
+
+  @Override
     public List<DetalleSeguimientoCargaTrabajo> detallarSeguimientoCargaTrabajo(Integer idProvincia, Integer idDistrito, Integer idCiclo, Integer idAreaT, Integer idTipoAccion, Date fecha, Integer idFiltroSeguimiento)throws Exception{
         Session s = null;
         List<DetalleSeguimientoCargaTrabajo> lista = null;
@@ -288,13 +334,13 @@ public class BeanBindingCASBusiness implements BeanBindingCASBusinessLocal{
         }
         try {
             s = Sesion.getSesionComercial();
-            lista = s.getNamedQuery("DetalleSeguimientoCargaTrabajo.getDetallesSegCargaTrabajo")
-                    .setInteger(0, idProvincia)
-                    .setInteger(1, idDistrito)
-                    .setInteger(2, idCiclo)
-                    .setInteger(3, idAreaT)
+            lista = s.createNamedQuery("DetalleSeguimientoCargaTrabajo.getDetallesSegCargaTrabajo", DetalleSeguimientoCargaTrabajo.class)
+                    .setParameter(0, idProvincia)
+                    .setParameter(1, idDistrito)
+                    .setParameter(2, idCiclo)
+                    .setParameter(3, idAreaT)
                     .setParameter(4, idTipoAccion, StandardBasicTypes.INTEGER)
-                    .setDate(5, fecha)
+                    .setParameter(5, fecha)
                     .setParameter(6, flagEjecutadas, StandardBasicTypes.BOOLEAN)
                     .setParameter(7, flagReportadas, StandardBasicTypes.BOOLEAN)
                     .setParameter(8, flagEnviadas, StandardBasicTypes.BOOLEAN)
@@ -305,7 +351,7 @@ public class BeanBindingCASBusiness implements BeanBindingCASBusinessLocal{
         }
         return lista;
     }
-    
+
     @Override
     public TO_CargaTrabajo getCargaTrabajoBySistemaFechaRegistroAccionNoEnviadas(int sistema,String fechaRegistro,int codTipoAccion,int idProvincia,int idDistrito,int idCiclo,String idTipoService) throws Exception{
         Session s = null;
@@ -317,7 +363,7 @@ public class BeanBindingCASBusiness implements BeanBindingCASBusinessLocal{
                 lista = this.beanBindingCASDAOLocal.getListaAccionesBySistemaFechaRegistroAccionNoEnviadas(s,sistema, fechaRegistro, codTipoAccion, idProvincia, idDistrito, idCiclo, idTipoService);
             }else{
                 lista = this.beanBindingCASDAOLocal.getListaAccionesBySistemaFechaRegistroNoEnviadas(s, sistema, fechaRegistro, idProvincia, idDistrito, idCiclo, idTipoService);
-            }            
+            }
             if (lista != null && !lista.isEmpty()) {
                 Integer cantidadAcciones503 = 0;
                 Integer cantidadAcciones703 = 0;
@@ -344,7 +390,7 @@ public class BeanBindingCASBusiness implements BeanBindingCASBusinessLocal{
                     }
                 }
                 System.out.println("cantidadAcciones503 = " + cantidadAcciones503 + " cantidadAcciones703 = " + cantidadAcciones703 + " cantidadAcciones507 = " + cantidadAcciones507 + " cantidadAcciones508 = " + cantidadAcciones508 + " cantidadAccionesOtras = " + cantidadAccionesOtras);
-                
+
                 if ((cantidadAcciones503 + cantidadAcciones703) > 0 && ((cantidadAcciones507 + cantidadAcciones508 + cantidadAccionesOtras) > 0 || (cantidadAcciones512 + cantidadAcciones513 + cantidadAccionesOtras) > 0)) {
                     if (cantidadAcciones503 > 0 && cantidadAcciones703 > 0) {
                         throw new ExceptionComercial("SE ENCONTRARON " + cantidadAcciones503 + " ACCIONES CON CODIGO 503 Y " + cantidadAcciones703 + " ACCIONES CON CODIGO 703, ESTAS DEBEN GENERARSE EN UNA CARGA DE TRABAJO APARTE");
@@ -375,13 +421,13 @@ public class BeanBindingCASBusiness implements BeanBindingCASBusinessLocal{
                     carga.setToResumenCargaTrabajo(generarResumenCargaTrabajo(lista));
                 }
 
-            }           
+            }
         } finally{
             Sesion.cerrarSession(s);
         }
         return carga;
     }
-    
+
     @Override
     public List<CAS_TableBeanBinding_AccionesBySistemaFechaRegistro> getListaAccionesBySistemaFechaRegistroNoEnviadas(int sistema,String fechaRegistro,int idProvincia,int idDistrito,int idCiclo,String idTipoService) throws Exception{
         Session s = null;
@@ -426,7 +472,7 @@ public class BeanBindingCASBusiness implements BeanBindingCASBusinessLocal{
         lista.add(new TO_DetalleResumenCargaTrabajo("TOTAL ACCIONES GENERADAS", listaCarga.size(), "TOTAL ACCIONES"));
         return lista;
     }
-    
+
     //**************************************************************************
     public BeanBindingCASDAOLocal getBeanBindingCASDAOLocal() {
         return beanBindingCASDAOLocal;
@@ -434,7 +480,7 @@ public class BeanBindingCASBusiness implements BeanBindingCASBusinessLocal{
 
     public void setBeanBindingCASDAOLocal(BeanBindingCASDAOLocal beanBindingCASDAOLocal) {
         this.beanBindingCASDAOLocal = beanBindingCASDAOLocal;
-    }    
-    
+    }
+
     private BeanBindingCASDAOLocal beanBindingCASDAOLocal;
 }

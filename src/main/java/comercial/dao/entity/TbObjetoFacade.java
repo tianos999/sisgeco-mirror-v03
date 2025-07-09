@@ -1,53 +1,49 @@
-/*
- * To change this template, choose Tools | Templates
- * and open the template in the editor.
- */
 package comercial.dao.entity;
 
 import comercial.entity.TbObjetoTipo;
 import java.util.List;
-import org.hibernate.query.Query;
 import org.hibernate.Session;
+import org.hibernate.query.Query;
+import org.springframework.stereotype.Repository;
 import pojo.ca_TableBeanBinding_ObjetoTipo;
 
+@Repository
 public class TbObjetoFacade extends AbstractFacade<TbObjetoTipo> implements TbObjetoFacadeLocal {
 
-    public TbObjetoFacade() {
-        super(TbObjetoTipo.class);
-    }
+  public TbObjetoFacade() {
+    super(TbObjetoTipo.class);
+  }
 
-    @Override
-    public List<TbObjetoTipo> buscarObjeto(Session s, String idTabla) throws RuntimeException {
-        List<TbObjetoTipo> obj = null;
-        obj = s.createQuery("from TbObjeto as o where  o.tbObjetoPK.idTabla= ?").setParameter(0, idTabla).list();
-        return obj;
-    }
-    
-    @Override
-    public List<ca_TableBeanBinding_ObjetoTipo> buscaSituacionConexion(Session s,String nombreColumna) throws Exception {
+  @Override
+  public List<TbObjetoTipo> buscarObjeto(Session s, String idTabla) throws RuntimeException {
+    String hql = "from TbObjetoTipo as o where o.tbObjetoTipoPK.idTablaTipo = :idTabla";
+    return s.createQuery(hql, TbObjetoTipo.class).setParameter("idTabla", idTabla).list();
+  }
 
-        List<ca_TableBeanBinding_ObjetoTipo> lista = null;
-        try{
-            
-            Query q=s.getNamedQuery("ca_TableBeanBinding_ObjetoTipo.getSituacionConexion")
-                    .setParameter(0, nombreColumna);
-            lista=q.list();
-        }catch(Exception e){
-            throw new Exception("ERROR****:AL CARGAR EJECUCIONES POR DIAMETRO"+e.getMessage());
-        }
-        return lista;
-        
+  @Override
+  public List<ca_TableBeanBinding_ObjetoTipo> buscaSituacionConexion(Session s,
+      String nombreColumna) throws Exception {
+    try {
+      Query<ca_TableBeanBinding_ObjetoTipo> q = s.createNamedQuery(
+          "ca_TableBeanBinding_ObjetoTipo.getSituacionConexion",
+          ca_TableBeanBinding_ObjetoTipo.class).setParameter(0, nombreColumna);
+      return q.list();
+    } catch (Exception e) {
+      throw new Exception("ERROR****: AL CARGAR EJECUCIONES POR DIAMETRO: " + e.getMessage(), e);
     }
+  }
 
-    @Override
-    public TbObjetoTipo buscarObjeto(Session s, String idTabla, String idObjeto) throws RuntimeException {
-        TbObjetoTipo obj = null;
-        List l = s.createQuery("from TbObjetoTipo as o"
-                + " where o.tbObjetoTipoPK.idObjetoTipo =? "
-                + " and o.tbObjetoTipoPK.idTablaTipo= ?").setParameter(0, idObjeto).setParameter(1, idTabla).list();
-        if (l.size() > 0) {
-            obj = (TbObjetoTipo) l.get(0);
-        }
-        return obj;
-    }
+  @Override
+  public TbObjetoTipo buscarObjeto(Session s, String idTabla, String idObjeto)
+      throws RuntimeException {
+    String hql = """
+        from TbObjetoTipo as o where o.tbObjetoTipoPK.idObjetoTipo = :idObjeto
+        and o.tbObjetoTipoPK.idTablaTipo = :idTabla
+        """;
+
+    List<TbObjetoTipo> list = s.createQuery(hql, TbObjetoTipo.class)
+        .setParameter("idObjeto", idObjeto).setParameter("idTabla", idTabla).list();
+
+    return list.isEmpty() ? null : list.getFirst();
+  }
 }

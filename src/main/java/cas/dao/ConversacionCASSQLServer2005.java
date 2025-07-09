@@ -1,18 +1,12 @@
-/*
- * To change this template, choose Tools | Templates
- * and open the template in the editor.
- */
 package cas.dao;
 
 import java.sql.CallableStatement;
 import java.sql.Connection;
 import javax.sql.DataSource;
 import org.springframework.jdbc.datasource.DataSourceTransactionManager;
+import org.springframework.stereotype.Repository;
 
-/**
- *
- * @author jacosta
- */
+@Repository
 public class ConversacionCASSQLServer2005 implements ConversacionCASSQLServer2005Local{
     private DataSource dsCas;
     private DataSourceTransactionManager dsTransactionCas;

@@ -1,7 +1,3 @@
-/*
- * To change this template, choose Tools | Templates
- * and open the template in the editor.
- */
 package controlmedidores.facade;
 
 import alertas.dao.AdministrarAlertasDAO;
@@ -59,6 +55,7 @@ import net.sf.jasperreports.engine.JasperPrint;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
 import pojo.BeanGestionMedidores;
 import pojo.BeanGestionMedidoresDetalle;
 import pojo.DatosEnvioMedidorLaboratorio;
@@ -84,10 +81,7 @@ import to.TO_Informacion_Suministro;
 import to.TO_ObjetoTipo;
 import to.TO_VerificacionMedidor;
 
-/**
- *
- * 
- */
+@Service
 public class GestionFacadeMedidores implements GestionFacadeMedidoresRemote {
 
     // Add business logic below. (Right-click in editor and choose

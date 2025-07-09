@@ -1,19 +1,9 @@
-/*
- * To change this template, choose Tools | Templates
- * and open the template in the editor.
- */
 package comercial.dao.entity;
 
 import comercial.entity.TbClienteDireccion;
 import java.util.List;
-import jakarta.ejb.Local;
 import org.hibernate.Session;
 
-/**
- *
- * @author pablojesus
- */
-@Local
 public interface TbClienteDireccionFacadeLocal {
     
     void create(Session s,TbClienteDireccion tbClienteDireccion) throws Exception;
