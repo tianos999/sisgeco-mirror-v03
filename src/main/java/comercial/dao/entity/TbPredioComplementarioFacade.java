@@ -5,6 +5,8 @@
 
 package comercial.dao.entity;
 
+import java.util.List;
+
 import comercial.entity.TbPredioComplementario;
 
 /**
@@ -17,5 +19,11 @@ public class TbPredioComplementarioFacade extends AbstractFacade<TbPredioComplem
     public TbPredioComplementarioFacade() {
         super(TbPredioComplementario.class);
     }
+
+	@Override
+	public List<TbPredioComplementario> findRange(int[] range) {
+		// TODO Auto-generated method stub
+		return null;
+	}
 
 }

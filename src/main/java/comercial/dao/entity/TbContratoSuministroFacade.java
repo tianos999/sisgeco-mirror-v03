@@ -107,4 +107,10 @@ public class TbContratoSuministroFacade extends AbstractFacade<TbContratoSuminis
         tbContratoSuministro = tbSuministro.getTbContratoSuministro();
         return tbContratoSuministro;
     }
+
+	@Override
+	public List<TbContratoSuministro> findRange(int[] range) {
+		// TODO Auto-generated method stub
+		return null;
+	}
 }

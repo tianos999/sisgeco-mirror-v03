@@ -4,6 +4,8 @@
  */
 package comercial.dao.entity;
 
+import java.util.List;
+
 import comercial.entity.TbFactibilidadUu;
 import jakarta.ejb.Stateless;
 
@@ -17,5 +19,11 @@ public class TbFactibilidadUuFacade extends AbstractFacade<TbFactibilidadUu> imp
     public TbFactibilidadUuFacade() {
         super(TbFactibilidadUu.class);
     }
+
+	@Override
+	public List<TbFactibilidadUu> findRange(int[] range) {
+		// TODO Auto-generated method stub
+		return null;
+	}
     
 }

@@ -37,4 +37,10 @@ public class TbConvenioRecibosFacade extends AbstractFacade<TbConvenioRecibos> i
         }
         return tbConvenioRecibos;
     }
+
+	@Override
+	public List<TbConvenioRecibos> findRange(int[] range) {
+		// TODO Auto-generated method stub
+		return null;
+	}
 }

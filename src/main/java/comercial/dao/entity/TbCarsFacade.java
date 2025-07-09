@@ -5,6 +5,8 @@
  */
 package comercial.dao.entity;
 
+import java.util.List;
+
 import comercial.entity.TbCars;
 
 /**
@@ -16,5 +18,11 @@ public class TbCarsFacade extends AbstractFacade<TbCars> implements TbCarsFacade
     public TbCarsFacade() {
         super(TbCars.class);
     }
+
+	@Override
+	public List<TbCars> findRange(int[] range) {
+		// TODO Auto-generated method stub
+		return null;
+	}
         
 }

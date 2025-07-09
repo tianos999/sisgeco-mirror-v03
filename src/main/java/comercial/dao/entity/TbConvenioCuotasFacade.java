@@ -5,6 +5,9 @@
 package comercial.dao.entity;
 
 import comercial.entity.TbConvenioCuotas;
+
+import java.util.List;
+
 import org.hibernate.Session;
 import org.hibernate.query.Query;
 
@@ -53,4 +56,10 @@ public class TbConvenioCuotasFacade extends AbstractFacade<TbConvenioCuotas> imp
     	
     	return (TbConvenioCuotas) q.uniqueResult();
     }
+
+	@Override
+	public List<TbConvenioCuotas> findRange(int[] range) {
+		// TODO Auto-generated method stub
+		return null;
+	}
 }

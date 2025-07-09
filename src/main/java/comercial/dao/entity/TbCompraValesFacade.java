@@ -73,4 +73,10 @@ public class TbCompraValesFacade extends AbstractFacade<TbCompraVales> implement
         
         return lista;
     }
+
+	@Override
+	public List<TbCompraVales> findRange(int[] range) {
+		// TODO Auto-generated method stub
+		return null;
+	}
 }

@@ -126,4 +126,10 @@ public class TbPredioFacade extends AbstractFacade<TbPredio> implements TbPredio
 
         return (num == 0);//significa ke no se reipte el sublote
     }
+
+	@Override
+	public List<TbPredio> findRange(int[] range) {
+		// TODO Auto-generated method stub
+		return null;
+	}
 }

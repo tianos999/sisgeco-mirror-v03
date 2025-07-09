@@ -31,5 +31,11 @@ public class TbSolicitudDatosComplementariosFacade extends AbstractFacade<TbSoli
         
         return lista;
     }
+
+	@Override
+	public List<TbSolicitudDatosComplementarios> findRange(int[] range) {
+		// TODO Auto-generated method stub
+		return null;
+	}
 }
 

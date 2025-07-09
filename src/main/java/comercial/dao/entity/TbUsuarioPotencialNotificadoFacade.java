@@ -5,6 +5,8 @@
  */
 package comercial.dao.entity;
 
+import java.util.List;
+
 import comercial.entity.TbUsuarioPotencialNotificado;
 
 /**
@@ -16,4 +18,10 @@ public class TbUsuarioPotencialNotificadoFacade extends AbstractFacade<TbUsuario
     public TbUsuarioPotencialNotificadoFacade() {
         super(TbUsuarioPotencialNotificado.class);
     }
+
+	@Override
+	public List<TbUsuarioPotencialNotificado> findRange(int[] range) {
+		// TODO Auto-generated method stub
+		return null;
+	}
 }

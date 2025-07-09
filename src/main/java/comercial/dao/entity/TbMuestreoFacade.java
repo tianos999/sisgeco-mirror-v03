@@ -4,6 +4,8 @@
  */
 package comercial.dao.entity;
 
+import java.util.List;
+
 import comercial.entity.TbMuestreo;
 
 /**
@@ -15,4 +17,10 @@ public class TbMuestreoFacade extends AbstractFacade<TbMuestreo> implements TbMu
     public TbMuestreoFacade(){
         super(TbMuestreo.class);
     }
+
+	@Override
+	public List<TbMuestreo> findRange(int[] range) {
+		// TODO Auto-generated method stub
+		return null;
+	}
 }

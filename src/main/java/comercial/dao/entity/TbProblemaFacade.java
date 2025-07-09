@@ -140,4 +140,10 @@ public class TbProblemaFacade extends AbstractFacade<TbProblema> implements TbPr
         if (tbProblema == null) throw new ExceptionComercial("PROBLEMA NO EXISTE.");
         if (Boolean.TRUE.equals(tbProblema.getFlagTieneQueja()) && !Boolean.TRUE.equals(tbProblema.getFlagQuejaAtendida())) throw new ExceptionComercial("PROBLEMA TIENE LA QUEJA Nro " + tbProblema.getIdCorrQueja() + " EN CURSO");
     }
+
+	@Override
+	public List<TbProblema> findRange(int[] range) {
+		// TODO Auto-generated method stub
+		return null;
+	}
 }

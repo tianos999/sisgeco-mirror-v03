@@ -86,4 +86,10 @@ public class TbProgramaCorteDetalleFacade extends AbstractFacade<TbProgramaCorte
         }
         return tbProgramaCorteDetalle;
     }
+
+	@Override
+	public List<TbProgramaCorteDetalle> findRange(int[] range) {
+		// TODO Auto-generated method stub
+		return null;
+	}
 }

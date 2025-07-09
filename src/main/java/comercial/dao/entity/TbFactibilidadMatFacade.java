@@ -4,6 +4,8 @@
  */
 package comercial.dao.entity;
 
+import java.util.List;
+
 import comercial.entity.TbFactibilidadMat;
 import jakarta.ejb.Stateless;
 
@@ -17,5 +19,11 @@ public class TbFactibilidadMatFacade extends AbstractFacade<TbFactibilidadMat> i
     public TbFactibilidadMatFacade() {
         super(TbFactibilidadMat.class);
     }
+
+	@Override
+	public List<TbFactibilidadMat> findRange(int[] range) {
+		// TODO Auto-generated method stub
+		return null;
+	}
     
 }

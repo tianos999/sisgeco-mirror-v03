@@ -61,4 +61,10 @@ public class TbReciboColateralFacade extends AbstractFacade<TbReciboColateral> i
         }
         return colateral;
     }
+
+	@Override
+	public List<TbReciboColateral> findRange(int[] range) {
+		// TODO Auto-generated method stub
+		return null;
+	}
 }

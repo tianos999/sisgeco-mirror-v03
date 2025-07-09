@@ -4,6 +4,8 @@
  */
 package comercial.dao.entity;
 
+import java.util.List;
+
 import comercial.entity.TbDocumentosEscaneados;
 
 public class TbDocumentosEscaneadosFacade extends AbstractFacade<TbDocumentosEscaneados> implements TbDocumentosEscaneadosFacadeLocal {
@@ -11,5 +13,11 @@ public class TbDocumentosEscaneadosFacade extends AbstractFacade<TbDocumentosEsc
     public TbDocumentosEscaneadosFacade() {
         super(TbDocumentosEscaneados.class);
     }
+
+	@Override
+	public List<TbDocumentosEscaneados> findRange(int[] range) {
+		// TODO Auto-generated method stub
+		return null;
+	}
     
 }

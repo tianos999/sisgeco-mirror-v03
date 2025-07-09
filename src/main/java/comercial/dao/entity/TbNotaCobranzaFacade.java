@@ -12,6 +12,7 @@ import java.math.BigDecimal;
 import java.util.Calendar;
 import java.util.Date;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 import net.sf.json.JSONObject;
 import org.hibernate.HibernateException;
@@ -210,5 +211,11 @@ public class TbNotaCobranzaFacade extends AbstractFacade<TbNotaCobranza> impleme
                 .setParameter("ncobVerificacion", verificacion)
                 .uniqueResult();
     }
+
+	@Override
+	public List<TbNotaCobranza> findRange(int[] range) {
+		// TODO Auto-generated method stub
+		return null;
+	}
     
 }

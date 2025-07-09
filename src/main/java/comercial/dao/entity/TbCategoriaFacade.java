@@ -46,4 +46,10 @@ public class TbCategoriaFacade extends AbstractFacade<TbCategoria> implements Tb
         }
         return result;
     }
+
+	@Override
+	public List<TbCategoria> findRange(int[] range) {
+		// TODO Auto-generated method stub
+		return null;
+	}
 }

@@ -43,4 +43,10 @@ public class TbCronogramaFacturacionFacade extends AbstractFacade<TbCronogramaFa
 
         return tbCronogramaFacturacionUltimo;
     }
+
+	@Override
+	public List<TbCronogramaFacturacion> findRange(int[] range) {
+		// TODO Auto-generated method stub
+		return null;
+	}
 }

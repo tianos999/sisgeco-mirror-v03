@@ -32,4 +32,10 @@ public class TbUnidadUsoClienteFacade extends AbstractFacade<TbUnidadUsoCliente>
         
         return lista;
     }
+
+	@Override
+	public List<TbUnidadUsoCliente> findRange(int[] range) {
+		// TODO Auto-generated method stub
+		return null;
+	}
 }

@@ -4,6 +4,8 @@
  */
 package comercial.dao.entity;
 
+import java.util.List;
+
 import comercial.entity.TbHistoricoLecturas;
 
 /**
@@ -15,4 +17,10 @@ public class TbHistoricoLecturasTFacade extends AbstractFacade<TbHistoricoLectur
     public TbHistoricoLecturasTFacade() {
         super(TbHistoricoLecturas.class);
     }
+
+	@Override
+	public List<TbHistoricoLecturas> findRange(int[] range) {
+		// TODO Auto-generated method stub
+		return null;
+	}
 }

@@ -1,6 +1,9 @@
 package comercial.dao.entity;
 
 import comercial.entity.TbParametros;
+
+import java.util.List;
+
 import org.hibernate.Session;
 import org.hibernate.query.Query;
 
@@ -32,4 +35,10 @@ public class TbParametrosFacade extends AbstractFacade<TbParametros> implements 
         }
         return obj;
     }
+
+	@Override
+	public List<TbParametros> findRange(int[] range) {
+		// TODO Auto-generated method stub
+		return null;
+	}
 }

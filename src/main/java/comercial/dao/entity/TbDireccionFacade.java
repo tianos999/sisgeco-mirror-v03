@@ -46,4 +46,10 @@ public class TbDireccionFacade extends AbstractFacade<TbPredioDireccion> impleme
         
         return l1;
     }
+
+	@Override
+	public List<TbPredioDireccion> findRange(int[] range) {
+		// TODO Auto-generated method stub
+		return null;
+	}
 }

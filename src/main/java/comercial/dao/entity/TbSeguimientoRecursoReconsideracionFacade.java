@@ -4,6 +4,8 @@
  */
 package comercial.dao.entity;
 
+import java.util.List;
+
 import comercial.entity.TbSeguimientoRecursoReconsideracion;
 
 /**
@@ -15,4 +17,10 @@ public class TbSeguimientoRecursoReconsideracionFacade extends AbstractFacade<Tb
     public TbSeguimientoRecursoReconsideracionFacade() {
         super(TbSeguimientoRecursoReconsideracion.class);
     }
+
+	@Override
+	public List<TbSeguimientoRecursoReconsideracion> findRange(int[] range) {
+		// TODO Auto-generated method stub
+		return null;
+	}
 }

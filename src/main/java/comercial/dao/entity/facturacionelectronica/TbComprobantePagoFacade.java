@@ -7,6 +7,9 @@ package comercial.dao.entity.facturacionelectronica;
 
 import comercial.dao.entity.AbstractFacade;
 import comercial.entity.TbComprobantePago;
+
+import java.util.List;
+
 import org.hibernate.Session;
 
 /**
@@ -41,4 +44,10 @@ public class TbComprobantePagoFacade extends AbstractFacade<TbComprobantePago> i
                 .setParameter("reccolVerificacion", verificacion)
                 .uniqueResult();
     }
+
+	@Override
+	public List<TbComprobantePago> findRange(int[] range) {
+		// TODO Auto-generated method stub
+		return null;
+	}
 }

@@ -5,6 +5,8 @@
 
 package otass.dao;
 
+import java.util.List;
+
 import org.springframework.stereotype.Repository;
 
 import comercial.dao.entity.AbstractFacade;
@@ -20,5 +22,11 @@ public class TbProyectoOtassFacade extends AbstractFacade<TbProyectoOtass> imple
 
 	public TbProyectoOtassFacade() {
 		super(TbProyectoOtass.class);
+	}
+
+	@Override
+	public List<TbProyectoOtass> findRange(int[] range) {
+		// TODO Auto-generated method stub
+		return null;
 	}
 }

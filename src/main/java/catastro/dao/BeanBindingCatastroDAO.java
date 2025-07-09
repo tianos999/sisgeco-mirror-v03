@@ -14,8 +14,8 @@ public class BeanBindingCatastroDAO implements BeanBindingCatastroDAOLocal{
         try{
             tbCliente = (TbCliente)s.createQuery("SELECT tc FROM TbSuministroTitular st INNER JOIN st.tbCliente tc"+
                     " WHERE st.tbSuministro.numInscripcion = :numInscripcion AND st.idTipoResponsableT = :idTipoResponsableT AND st.habilitado IS TRUE")
-                    .setLong("numInscripcion", numInscripcion)
-                    .setString("idTipoResponsableT", Parametro.IdTipoResponsableT_PROPIETARIO.getVal()).uniqueResult();
+                    .setParameter("numInscripcion", numInscripcion)
+                    .setParameter("idTipoResponsableT", Parametro.IdTipoResponsableT_PROPIETARIO.getVal()).uniqueResult();
         }catch(Exception e){
             throw  e;
         }

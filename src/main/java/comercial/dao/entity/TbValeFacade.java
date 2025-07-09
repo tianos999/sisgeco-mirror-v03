@@ -66,4 +66,10 @@ public class TbValeFacade extends AbstractFacade<TbVale> implements TbValeFacade
         Long numSolicitud = tbCompraVales.getTbSolicitudServicio().getNumSolicitud();
         return numSolicitud;
     }
+
+	@Override
+	public List<TbVale> findRange(int[] range) {
+		// TODO Auto-generated method stub
+		return null;
+	}
 }

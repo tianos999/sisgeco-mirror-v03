@@ -46,8 +46,15 @@ public class TbControlCalidadParametrosFacade extends
       Session s) {
 
     List<TbControlCalidadParametros> lista;
-    lista = s.createCriteria(TbControlCalidadParametros.class).addOrder(Order.asc("descripcion"))
+    
+    String hql = """
+    		from TbControlCalidadParametros
+    		order by descripcion
+			""";
+    
+    lista = s.createNamedQuery(hql, TbControlCalidadParametros.class)
         .list();
+    
     for (TbControlCalidadParametros control : lista) {
       if (control.getLmp() != null) {
         control.setLmp(control.getLmp().setScale(3, BigDecimal.ROUND_HALF_UP));

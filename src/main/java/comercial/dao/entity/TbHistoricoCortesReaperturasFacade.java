@@ -6,6 +6,8 @@
 
 package comercial.dao.entity;
 
+import java.util.List;
+
 import comercial.entity.TbHistoricoCortesReaperturas;
 
 /**
@@ -17,5 +19,11 @@ public class TbHistoricoCortesReaperturasFacade extends AbstractFacade<TbHistori
     public TbHistoricoCortesReaperturasFacade() {
         super(TbHistoricoCortesReaperturas.class);
     }
+
+	@Override
+	public List<TbHistoricoCortesReaperturas> findRange(int[] range) {
+		// TODO Auto-generated method stub
+		return null;
+	}
     
 }

@@ -5,6 +5,8 @@
  */
 package comercial.dao.entity;
 
+import java.util.List;
+
 import comercial.entity.TbProgramaMantenimientoObrasActividades;
 
 /**
@@ -16,4 +18,10 @@ public class TbProgramaMantenimientoObrasActividadesFacade extends AbstractFacad
     public TbProgramaMantenimientoObrasActividadesFacade() {
         super(TbProgramaMantenimientoObrasActividades.class);
     }
+
+	@Override
+	public List<TbProgramaMantenimientoObrasActividades> findRange(int[] range) {
+		// TODO Auto-generated method stub
+		return null;
+	}
 }

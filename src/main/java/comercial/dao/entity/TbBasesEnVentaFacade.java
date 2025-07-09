@@ -4,6 +4,8 @@
  */
 package comercial.dao.entity;
 
+import java.util.List;
+
 import comercial.entity.TbBasesEnVenta;
 
 /**
@@ -15,4 +17,10 @@ public class TbBasesEnVentaFacade extends AbstractFacade<TbBasesEnVenta> impleme
     public TbBasesEnVentaFacade() {
         super(TbBasesEnVenta.class);
     }
+
+	@Override
+	public List<TbBasesEnVenta> findRange(int[] range) {
+		// TODO Auto-generated method stub
+		return null;
+	}
 }

@@ -4,6 +4,8 @@
  */
 package comercial.dao.entity;
 
+import java.util.List;
+
 import comercial.entity.TbConvenio;
 
 /**
@@ -15,4 +17,10 @@ public class TbConvenioFacade extends AbstractFacade<TbConvenio> implements TbCo
     public TbConvenioFacade(){
         super(TbConvenio.class);
     }
+
+	@Override
+	public List<TbConvenio> findRange(int[] range) {
+		// TODO Auto-generated method stub
+		return null;
+	}
 }

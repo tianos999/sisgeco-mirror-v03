@@ -2,6 +2,9 @@ package comercial.dao.entity;
 
 import comercial.entity.TbPlanillaBancos;
 import comercial.entity.TbPlanillaBancosDetalle;
+
+import java.util.List;
+
 import org.hibernate.Session;
 
 /**
@@ -41,5 +44,11 @@ public class TbPlanillaBancosFacade extends AbstractFacade<TbPlanillaBancos> imp
     		.setParameter("tbPlanillaBancos",planillaBco)
     		.setParameter("numInscripcion", numInscripcion)
     		.uniqueResult();
-    }    
+    }
+
+	@Override
+	public List<TbPlanillaBancos> findRange(int[] range) {
+		// TODO Auto-generated method stub
+		return null;
+	}    
 }

@@ -5,6 +5,9 @@
 package comercial.dao.entity;
 
 import comercial.entity.TbOrdenTrabajo;
+
+import java.util.List;
+
 import org.hibernate.Session;
 
 /**
@@ -26,4 +29,10 @@ public class TbOrdenTrabajoFacade extends AbstractFacade<TbOrdenTrabajo> impleme
         }
         return tbOrdenTrabajo;
     }
+
+	@Override
+	public List<TbOrdenTrabajo> findRange(int[] range) {
+		// TODO Auto-generated method stub
+		return null;
+	}
 }
