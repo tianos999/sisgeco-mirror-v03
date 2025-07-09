@@ -6,19 +6,27 @@ package comercial.dao.entity;
 
 import comercial.entity.TbCategoriaTasasConvenio;
 import comercial.entity.TbCategoriaTasasConvenioPK;
+import java.util.List;
 import org.hibernate.Session;
+import org.springframework.stereotype.Service;
 
 /**
  *
  * @author USUARIO
  */
+@Service
 public class TbCategoriaTasasConvenioFacade extends AbstractFacade<TbCategoriaTasasConvenio> implements TbCategoriaTasasConvenioFacadeLocal {
 
     public TbCategoriaTasasConvenioFacade() {
         super(TbCategoriaTasasConvenio.class);
     }
 
-    @Override
+  @Override
+  public List<TbCategoriaTasasConvenio> findRange(int[] range) {
+    return List.of();
+  }
+
+  @Override
     public TbCategoriaTasasConvenio buscar(Session s, TbCategoriaTasasConvenioPK tbCategoriaTasasConvenioPK) {
         TbCategoriaTasasConvenio categoriaTasasConvenio;
         categoriaTasasConvenio = find(s, tbCategoriaTasasConvenioPK);

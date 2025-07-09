@@ -3,63 +3,47 @@ package comercial.dao.entity;
 import comercial.entity.TbSectorComercial;
 import java.util.List;
 import org.hibernate.Session;
-import org.hibernate.query.Query;
+import org.springframework.stereotype.Repository;
 
-/**
- *
- * @author cesar
- * 
- */
-public class TbSectorComercialFacade extends AbstractFacade<TbSectorComercial> implements TbSectorComercialFacadeLocal {
+@Repository
+public class TbSectorComercialFacade extends AbstractFacade<TbSectorComercial> implements
+    TbSectorComercialFacadeLocal {
 
-    public TbSectorComercialFacade() {
-        super(TbSectorComercial.class);
-    }
+  public TbSectorComercialFacade() {
+    super(TbSectorComercial.class);
+  }
 
-    @Override
-    public List<TbSectorComercial> buscaSectoresComerciales(Session s, int idProvincia, int idDistrito) throws Exception {
+  @Override
+  public List<TbSectorComercial> findRange(int[] range) {
+    return List.of();
+  }
 
-        String hql = """
-			FROM TbSectorComercial t 
-			WHERE t.tbSectorComercialPK.idProvincia = :tbSectorComercialPK.idProvincia 
-			AND t.tbSectorComercialPK.idDistrito = :tbSectorComercialPK.idDistrito 
-			AND t.habilitado = :habilitado
-			ORDER BY t.tbSectorComercialPK.idProvincia, 
-					 t.tbSectorComercialPK.idDistrito, 
-					 t.tbSectorComercialPK.idSectorComercial
-		""";
-    	
-        List<TbSectorComercial> lista;
-        Query cq = s.createNamedQuery(hql, TbSectorComercial.class);
-        cq = cq.setParameter("tbSectorComercialPK.idProvincia", idProvincia);
-        cq = cq.setParameter("tbSectorComercialPK.idDistrito", idDistrito);
-        cq = cq.setParameter("habilitado", Boolean.TRUE);
-        
-        lista = cq.list();
-        return lista;
-    }
+  @Override
+  public List<TbSectorComercial> buscaSectoresComerciales(Session s, int idProvincia,
+      int idDistrito) throws Exception {
+    String hql = """
+        FROM TbSectorComercial sc
+        WHERE sc.tbSectorComercialPK.idProvincia = :provincia
+          AND sc.tbSectorComercialPK.idDistrito  = :distrito
+          AND sc.habilitado                      = true
+        ORDER BY
+          sc.tbSectorComercialPK.idProvincia        ASC,
+          sc.tbSectorComercialPK.idDistrito         ASC,
+          sc.tbSectorComercialPK.idSectorComercial  ASC
+        """;
+    return s.createQuery(hql, TbSectorComercial.class).setParameter("provincia", idProvincia)
+        .setParameter("distrito", idDistrito).getResultList();
+  }
 
-    @Override
-    public Integer getMaxSector(Session s, int idProvincia, int idDistrito) throws Exception {
-        Integer maximo = null;
-        
-        String hql = """
-			SELECT MAX(t.tbSectorComercialPK.idSectorComercial)
-			FROM TbSectorComercial t 
-			WHERE t.tbSectorComercialPK.idProvincia = :tbSectorComercialPK.idProvincia
-			AND t.tbSectorComercialPK.idDistrito = :tbSectorComercialPK.idDistrito
-		""";
-        
-        Query cq = s.createNamedQuery(hql, TbSectorComercial.class)
-    		.setParameter("tbSectorComercialPK.idProvincia", idProvincia)
-    		.setParameter("tbSectorComercialPK.idDistrito", idDistrito)
-    		//.setProjection(Projections.projectionList().add(Projections.max("tbSectorComercialPK.idSectorComercial"))) //TODO JAFETH
-    		;
-        
-        if (cq.uniqueResult() != null) {
-            maximo = Integer.parseInt(cq.uniqueResult().toString());
-        }
-        
-        return maximo;
-    }    
+  @Override
+  public Integer getMaxSector(Session s, int idProvincia, int idDistrito) {
+    String hql = """
+        select max(sc.tbSectorComercialPK.idSectorComercial)
+          from TbSectorComercial sc
+         where sc.tbSectorComercialPK.idProvincia = :provincia
+           and sc.tbSectorComercialPK.idDistrito  = :distrito
+        """;
+    return s.createQuery(hql, Integer.class).setParameter("provincia", idProvincia)
+        .setParameter("distrito", idDistrito).uniqueResult();
+  }
 }

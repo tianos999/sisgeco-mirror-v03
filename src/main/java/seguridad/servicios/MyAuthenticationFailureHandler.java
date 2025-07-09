@@ -17,15 +17,15 @@ public class MyAuthenticationFailureHandler extends ExceptionMappingAuthenticati
       MyAuthenticationFailureHandler.class);
 
   @Autowired
-  SeguridadDelegate gestionDelegate;
+  private SeguridadDelegate gestionDelegate;
 
   @Override
   public void onAuthenticationFailure(HttpServletRequest request, HttpServletResponse response,
       AuthenticationException exception) throws IOException, ServletException {
-    String ipUsuario = "";
-    String hostUsuario = "";
-    String macUsuario = "";
-    String idUsuario = "";
+    String ipUsuario;
+    String hostUsuario;
+    String macUsuario;
+    String idUsuario;
     try {
       ipUsuario = request.getRemoteAddr();
       macUsuario = request.getRemoteAddr();

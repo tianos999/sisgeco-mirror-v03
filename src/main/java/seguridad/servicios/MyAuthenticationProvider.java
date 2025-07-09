@@ -80,7 +80,6 @@ public class MyAuthenticationProvider extends AbstractUserDetailsAuthenticationP
               ejecutarHoy = Boolean.TRUE;
               //Guardamos ejecucion
               TbPagoProgramadoEjecucion tbPagoProgramadoEjecucion = new TbPagoProgramadoEjecucion();
-              TbPagoProgramadoEjecucion tbPagoProgramadoEjecucion = new TbPagoProgramadoEjecucion();
               tbPagoProgramadoEjecucion.setDniUsuario(eposta);
               tbPagoProgramadoEjecucion.setFecha(new Fecha().getDate());
               tbPagoProgramadoEjecucion.setFechaRegistro(fechaActual.getDate());

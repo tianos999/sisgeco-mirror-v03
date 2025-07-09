@@ -16,14 +16,15 @@ import helper.Fecha;
 import helper.PropiedadesSistema;
 import java.util.List;
 import org.hibernate.HibernateException;
-import org.hibernate.Query;
 import org.hibernate.Session;
 import org.hibernate.Transaction;
+import org.hibernate.query.MutationQuery;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.core.userdetails.UserDetails;
+import org.springframework.stereotype.Repository;
 import pojo.TablaTemporal;
 import seguridad.servicios.ServicioUsuario;
 import sisgeco.seguridad.entity.TbUsuario;
@@ -32,6 +33,7 @@ import sisgeco.seguridad.entity.TbUsuario;
  *
  * @author pablojesus
  */
+@Repository
 public class AdministrarConexionDAO implements AdministrarConexionDAOLocal {
 
     public TbConexionAguaFacadeLocal getTbConexionAguaFacadeLocal() {
@@ -85,8 +87,8 @@ public class AdministrarConexionDAO implements AdministrarConexionDAOLocal {
     public List<TbDesagueIndustrialInspeccion> obtenerTbDesagueIndustrialXNumInscripcion(Session s, Long numInscripcion) throws HibernateException {
         List<TbDesagueIndustrialInspeccion> lista = null;
         try {
-            lista = s.createQuery("from TbDesagueIndustrialInspeccion as o where o.numInscripcion=? order by o.idCorrDesagueIndustrialInspeccion desc ")
-                    .setLong(0, numInscripcion)
+            lista = s.createQuery("from TbDesagueIndustrialInspeccion as o where o.numInscripcion=? order by o.idCorrDesagueIndustrialInspeccion desc ", TbDesagueIndustrialInspeccion.class)
+                    .setParameter(0, numInscripcion)
                     .list();
         } catch (HibernateException e) {
             verlog.warn("obtenerTbDesagueIndInsp-------->" + e.getMessage());
@@ -103,17 +105,23 @@ public class AdministrarConexionDAO implements AdministrarConexionDAOLocal {
 //        TablaTemporal tablaTemporal = (TablaTemporal) sesion.getNamedQuery("TablaTemporal.CreaTablaTemp").setString(0, SecurityContextHolder.getContext().getAuthentication() != null ? ((UserDetails) SecurityContextHolder.getContext().getAuthentication().getPrincipal()).getUsername() : "TestPrueba").setString(1, PropiedadesSistema.getIp()).setString(2, PropiedadesSistema.getHost()).uniqueResult();
         try {
             if (tbConexionAgua.getFlagIndependizacion()) {
-                Query createQuery = sesion.createQuery("UPDATE TbSuministro SET idTipoServicioT = " + Parametro.IdTipoServicioT_AGUA_Y_DESAGUE.getVal() + " WHERE numInscripcion =:numInscrip");
-                createQuery.setLong("numInscrip", tbConexionAgua.getNumInscripcion());
-                createQuery.executeUpdate();
-                sesion.update(tbConexionAgua);
+                MutationQuery mutation = sesion.createMutationQuery(
+                    "UPDATE TbSuministro SET idTipoServicioT = " + Parametro.IdTipoServicioT_AGUA_Y_DESAGUE.getVal() +
+                        " WHERE numInscripcion = :numInscrip"
+                );
+                mutation.setParameter("numInscrip", tbConexionAgua.getNumInscripcion());
+                mutation.executeUpdate();
+                sesion.merge(tbConexionAgua);
                 sesion.flush();
             } else {
                 sesion.persist(tbConexionAgua);
                 sesion.flush();
-                Query createQuery = sesion.createQuery("UPDATE TbSuministro SET idTipoServicioT = " + Parametro.IdTipoServicioT_AGUA_Y_DESAGUE.getVal() + " WHERE numInscripcion =:numInscrip");
-                createQuery.setLong("numInscrip", tbConexionAgua.getNumInscripcion());
-                createQuery.executeUpdate();
+                var fila = sesion.createMutationQuery(
+                      "UPDATE TbSuministro SET idTipoServicioT = " + Parametro.IdTipoServicioT_AGUA_Y_DESAGUE.getVal() +
+                          " WHERE numInscripcion = :numInscrip"
+                  )
+                  .setParameter("numInscrip", tbConexionAgua.getNumInscripcion())
+                  .executeUpdate();
                 sesion.flush();
             }
             TbComportamientoComercial comportamientoComercial = new TbComportamientoComercial();
@@ -147,20 +155,23 @@ public class AdministrarConexionDAO implements AdministrarConexionDAOLocal {
             TbConexionDesague tbConexionDesagueAux = (TbConexionDesague) sesion.get(TbConexionDesague.class, tbConexionDesague.getNumInscripcion());
             
             if (tbConexionDesagueAux != null && tbConexionDesague.getFlagIndependizacion()) {
-                Query createQuery = sesion.createQuery("UPDATE TbSuministro SET idTipoServicioT = " + Parametro.IdTipoServicioT_AGUA_Y_DESAGUE.getVal() + " WHERE numInscripcion =:numInscrip");
-                createQuery.setLong("numInscrip", tbConexionDesague.getNumInscripcion());
-                createQuery.executeUpdate();
+                MutationQuery mutationQuery = sesion.createMutationQuery(
+                    "UPDATE TbSuministro SET idTipoServicioT = " + Parametro.IdTipoServicioT_AGUA_Y_DESAGUE.getVal() +
+                        " WHERE numInscripcion = :numInscrip"
+                );
+                mutationQuery.setParameter("numInscrip", tbConexionDesague.getNumInscripcion());
+                mutationQuery.executeUpdate();
                 //para el desague
-                sesion.update(tbConexionDesague);
+                sesion.merge(tbConexionDesague);
                 sesion.flush();
                 System.out.println("lucho.........a");
             } else {
 
                 sesion.persist(tbConexionDesague);
                 sesion.flush();
-                Query createQuery = sesion.createQuery("UPDATE TbSuministro SET idTipoServicioT = " + Parametro.IdTipoServicioT_AGUA_Y_DESAGUE.getVal() + " WHERE numInscripcion =:numInscrip");
-                createQuery.setLong("numInscrip", tbConexionDesague.getNumInscripcion());
-                createQuery.executeUpdate();
+                MutationQuery mutationQuery = sesion.createMutationQuery("UPDATE TbSuministro SET idTipoServicioT = " + Parametro.IdTipoServicioT_AGUA_Y_DESAGUE.getVal() + " WHERE numInscripcion =:numInscrip");
+                mutationQuery.setParameter("numInscrip", tbConexionDesague.getNumInscripcion());
+                mutationQuery.executeUpdate();
                 sesion.flush();
             }
             TbComportamientoComercial comportamientoComercial = new TbComportamientoComercial();
@@ -169,7 +180,7 @@ public class AdministrarConexionDAO implements AdministrarConexionDAOLocal {
             comportamientoComercial.setIdTipoAnexo(Parametro.IdAnexo_NUEVA_CONEXION_DESAGUE.getVal());
             comportamientoComercial.setNumAnexo("");
             comportamientoComercial.setTbSuministro(tbConexionDesague.getTbSuministro());
-            sesion.save(comportamientoComercial);
+            sesion.persist(comportamientoComercial);
             sesion.flush();
             transaccion.commit();
         } catch (HibernateException e) {
@@ -188,7 +199,7 @@ public class AdministrarConexionDAO implements AdministrarConexionDAOLocal {
         TbDesagueIndustrialInspeccion tbDesagueIndustrialInspeccion = null;
         try {
             tbDesagueIndustrialInspeccion = (TbDesagueIndustrialInspeccion)s.createQuery("FROM TbDesagueIndustrialInspeccion as o WHERE o.numInscripcion=? ORDER BY o.idCorrDesagueIndustrialInspeccion DESC")
-                    .setLong(0, numInscripcion)
+                    .setParameter(0, numInscripcion)
                     .setMaxResults(1)
                     .uniqueResult();
         } catch (Exception e) {

@@ -1,10 +1,5 @@
-/*
- * To change this template, choose Tools | Templates
- * and open the template in the editor.
- */
 package comercial.dao.entity;
 
-import java.io.Serializable;
 import java.util.List;
 import org.hibernate.HibernateException;
 import org.hibernate.Session;
@@ -13,113 +8,98 @@ import org.hibernate.query.Query;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-/**
- *
- * @author USUARIO
- */
 public abstract class AbstractFacade<T> {
 
-    private Class<T> entityClass;
+  static Logger verlog = LoggerFactory.getLogger(AbstractFacade.class);
 
-    public AbstractFacade(Class<T> entityClass) {
-        this.entityClass = entityClass;
-    }
+  private final Class<T> entityClass;
 
-    public void create(Session s, T entity) throws HibernateException {
-        Transaction tx = null;
-        try {
-            tx = s.beginTransaction();
-            tx.begin();
-            s.persist(entity);
-            tx.commit();
-        } catch (HibernateException he) {
-            verlog.warn("AbstractFacade-------->" + he.getMessage());
-            if (tx != null) {
-                tx.rollback();
-            }
-            throw he;
-        }
-    }
+  public AbstractFacade(Class<T> entityClass) {
+    this.entityClass = entityClass;
+  }
 
-    public void edit(Session s, T entity) throws HibernateException {
-        Transaction tx = null;
-        try {
-            tx = s.beginTransaction();
-            tx.begin();
-            s.merge(entity);
-            tx.commit();
-        } catch (HibernateException he) {
-            verlog.warn("AbstractFacade-------->" + he.getMessage());
-            if (tx != null) {
-                tx.rollback();
-            }
-            throw he;
-        }
+  public void create(Session s, T entity) throws HibernateException {
+    Transaction tx = null;
+    try {
+      tx = s.beginTransaction();
+      s.persist(entity);
+      tx.commit();
+    } catch (HibernateException he) {
+      verlog.warn("AbstractFacade.create --> {}", he.getMessage());
+      if (tx != null) {
+        tx.rollback();
+      }
+      throw he;
     }
+  }
 
-    public void remove(Session s, T entity) throws HibernateException {
-        Transaction tx = null;
-        try {
-            tx = s.beginTransaction();
-            tx.begin();
-            s.remove(entity);
-            tx.commit();
-        } catch (HibernateException he) {
-            verlog.warn("AbstractFacade-------->" + he.getMessage());
-            if (tx != null) {
-                tx.rollback();
-            }
-            throw he;
-        }
+  public void edit(Session session, T entity) throws HibernateException {
+    Transaction tx = null;
+    try {
+      tx = session.beginTransaction();
+      session.merge(entity);
+      tx.commit();
+    } catch (HibernateException he) {
+      verlog.warn("AbstractFacade.edit --> {}", he.getMessage());
+      if (tx != null) tx.rollback();
+      throw he;
     }
+  }
 
-    public T find(Session s, Object id) throws RuntimeException {
-        T obj = null;
-        try {
-            obj = (T) s.get(entityClass, (Serializable) id);
-        } catch (RuntimeException re) {
-            verlog.warn("AbstractFacade-------->" + re.getMessage());
-            throw re;
-        }
-        return obj;
+  public void remove(Session session, T entity) throws HibernateException {
+    Transaction tx = null;
+    try {
+      tx = session.beginTransaction();
+      session.remove(entity);
+      tx.commit();
+    } catch (HibernateException he) {
+      verlog.warn("AbstractFacade.remove --> {}", he.getMessage());
+      if (tx != null) tx.rollback();
+      throw he;
     }
+  }
 
-    public List<T> findAll(Session s) throws HibernateException {
-        List<T> lista = null;
-        try {
-            
-        	String hql = "FROM " + entityClass.getSimpleName();
-			hql += " WHERE flagVigente = :flagVigente ORDER BY id";
-			Query<T> cq = s.createQuery(hql, entityClass);
-            lista = cq.list();
-        } catch (HibernateException he) {
-            verlog.warn("AbstractFacade-------->" + he.getMessage());
-            throw he;
-        }
-        return lista;
+  public T find(Session session, Object id) throws HibernateException {
+    try {
+      return session.get(entityClass, id);
+    } catch (HibernateException he) {
+      verlog.warn("AbstractFacade.find --> {}", he.getMessage());
+      throw he;
     }
+  }
 
-    public List<T> findRange(int[] range) {
-        return null;
+  public List<T> findAll(Session session) throws HibernateException {
+    try {
+      String hql = "from " + entityClass.getSimpleName();
+      Query<T> query = session.createQuery(hql, entityClass);
+      return query.list();
+    } catch (HibernateException he) {
+      verlog.warn("AbstractFacade.findAll --> {}", he.getMessage());
+      throw he;
     }
+  }
 
-    public int count(Session s) throws HibernateException {
-        int num = -1;
-        try {
-        	
-        	String hql = "SELECT COUNT(*) FROM " + entityClass.getSimpleName();
-            
-        	// TODO JAFETH
-        	/*
-        	num = ((Long) s.createQuery("select count(*) from " + entityClass.getSimpleName())
-        			.iterate().next())
-        			.intValue();
-			*/    			
-        } catch (HibernateException he) {
-            verlog.warn("AbstractFacade-------->" + he.getMessage());
-            throw he;
-        }
-        return num;
+  public List<T> findRange(Session session, int[] range) throws HibernateException {
+    try {
+      String hql = "from " + entityClass.getSimpleName();
+      Query<T> query = session.createQuery(hql, entityClass);
+      query.setFirstResult(range[0]);
+      query.setMaxResults(range[1] - range[0]);
+      return query.list();
+    } catch (HibernateException he) {
+      verlog.warn("AbstractFacade.findRange --> {}", he.getMessage());
+      throw he;
     }
-    static Logger verlog = LoggerFactory.getLogger(AbstractFacade.class);
+  }
+
+  public int count(Session session) throws HibernateException {
+    try {
+      String hql = "select count(*) from " + entityClass.getSimpleName();
+      Query<Long> query = session.createQuery(hql, Long.class);
+      return query.getSingleResult().intValue();
+    } catch (HibernateException he) {
+      verlog.warn("AbstractFacade.count --> {}", he.getMessage());
+      throw he;
+    }
+  }
 }

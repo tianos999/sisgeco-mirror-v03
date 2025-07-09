@@ -7,28 +7,23 @@ package catastro.facade;
 import catastro.business.BusinessDocumentosLocal;
 import exceptions.ExceptionComercial;
 import java.util.List;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
 import pojo.ca_TableBeanBinding_Documento_Esc;
 
-/**
- *
- * @author kelly
- */
-public class FacadeDocumentos  implements  FacadeDocumentosLocal{
-    
-    BusinessDocumentosLocal businessDocumentosLocal;
+@Service
+public class FacadeDocumentos implements FacadeDocumentosLocal {
 
-    public BusinessDocumentosLocal getBusinessDocumentosLocal() {
-        return businessDocumentosLocal;
-    }
+  private final BusinessDocumentosLocal businessDocumentosLocal;
 
-    public void setBusinessDocumentosLocal(BusinessDocumentosLocal businessDocumentosLocal) {
-        this.businessDocumentosLocal = businessDocumentosLocal;
-    }
-    
+  @Autowired
+  public FacadeDocumentos(BusinessDocumentosLocal businessDocumentosLocal) {
+    this.businessDocumentosLocal = businessDocumentosLocal;
+  }
 
-    
-    @Override
-    public List<ca_TableBeanBinding_Documento_Esc> getDocumentoEsc(Long num_solicitud, Long num_inscripcion) throws ExceptionComercial, Exception {
-        return businessDocumentosLocal.getDocumentoEsc(num_solicitud, num_inscripcion);
-    }
+  @Override
+  public List<ca_TableBeanBinding_Documento_Esc> getDocumentoEsc(Long num_solicitud,
+      Long num_inscripcion) throws Exception {
+    return businessDocumentosLocal.getDocumentoEsc(num_solicitud, num_inscripcion);
+  }
 }

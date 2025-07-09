@@ -15,6 +15,7 @@ import javax.sql.DataSource;
 import org.hibernate.Session;
 import org.hibernate.jdbc.Work;
 import org.springframework.jdbc.datasource.DataSourceTransactionManager;
+import org.springframework.stereotype.Repository;
 import pojo.TableBeanBinding_ImpedimentosPermanentesSuministro;
 
 
@@ -22,6 +23,7 @@ import pojo.TableBeanBinding_ImpedimentosPermanentesSuministro;
  *
  * @author JACOSTA
  */
+@Repository
 public class ConsultaCASDAO implements ConsultaCASDAOLocal{
     @Override
     public Boolean  verificarExisteAccion(Session session, final Long numInscri, final int cod_tipo_accion ) throws Exception{
@@ -97,7 +99,9 @@ public class ConsultaCASDAO implements ConsultaCASDAOLocal{
     @Override
     public List<TableBeanBinding_ImpedimentosPermanentesSuministro> getListaImpedimentosPermanentesSuministro(Session s,Long numInscripcion) throws Exception {
         List<TableBeanBinding_ImpedimentosPermanentesSuministro> lista = null;
-        lista = s.getNamedQuery("TableBeanBinding_ImpedimentosPermanentesSuministro.getImpedimentosPermanentesSuministro").setLong(0, numInscripcion).list();
+        lista = s.createNamedQuery(
+                "TableBeanBinding_ImpedimentosPermanentesSuministro.getImpedimentosPermanentesSuministro", TableBeanBinding_ImpedimentosPermanentesSuministro.class)
+            .setParameter(0, numInscripcion).getResultList();
         return lista;
     }
     //**************************************************************************
@@ -131,12 +135,12 @@ public class ConsultaCASDAO implements ConsultaCASDAOLocal{
     public Boolean verificarExisteProgramaCortesMesCurso(Session session, Long numInscripcion, Integer mes, Integer anio, Boolean corteDrastico, String tipoServicio) throws Exception {
         Boolean existePrograma = Boolean.FALSE;
         try {
-            existePrograma = (Boolean) session.createSQLQuery("select * from f_suministro_esta_programa_mes_curso(?,?,?,?,?)")
-                    .setLong(0, numInscripcion)
-                    .setInteger(1, mes)
-                    .setInteger(2, anio)
-                    .setBoolean(3, corteDrastico)
-                    .setString(4, tipoServicio).uniqueResult();
+            existePrograma = session.createNativeQuery("select * from f_suministro_esta_programa_mes_curso(?,?,?,?,?)", Boolean.class)
+                    .setParameter(0, numInscripcion)
+                    .setParameter(1, mes)
+                    .setParameter(2, anio)
+                    .setParameter(3, corteDrastico)
+                    .setParameter(4, tipoServicio).uniqueResult();
         } catch (Exception ex) {
             throw ex;
         }

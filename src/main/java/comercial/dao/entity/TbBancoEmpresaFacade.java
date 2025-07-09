@@ -6,11 +6,13 @@
 package comercial.dao.entity;
 
 import comercial.entity.TbBancoEmpresa;
+import org.springframework.stereotype.Service;
 
 /**
  *
  * @author Christian Pulache
  */
+@Service
 public class TbBancoEmpresaFacade extends AbstractFacade<TbBancoEmpresa> implements TbBancoEmpresaFacadeLocal{
 
     public TbBancoEmpresaFacade() {

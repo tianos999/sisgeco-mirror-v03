@@ -10,13 +10,15 @@ import comercial.entity.TbComportamientoComercial;
 import comercial.entity.TbDescuentoPlanilla;
 import exceptions.ExceptionAdministrarDescuentoPlanilla;
 import java.util.List;
-import org.hibernate.Query;
 import org.hibernate.Session;
+import org.hibernate.query.MutationQuery;
+import org.springframework.stereotype.Repository;
 
 /**
  *
  * @author cesar
  */
+@Repository
 public class AdministrarDescuentoPlanillaDAO implements AdministrarDescuentoPlanillaDAOLocal {
 
     @Override
@@ -59,10 +61,9 @@ public class AdministrarDescuentoPlanillaDAO implements AdministrarDescuentoPlan
     public TbComportamientoComercial buscarComportamientoComercial(Session s, TbComportamientoComercial tbComportamientoComercial) throws ExceptionAdministrarDescuentoPlanilla {
         TbComportamientoComercial comportamientoComercial = null;
         try {
-            Query query = s.createQuery("FROM TbComportamientoComercial as t WHERE t.tbSuministro.numInscripcion=? AND t.numAnexo like ?").setLong(0, tbComportamientoComercial.getTbSuministro().getNumInscripcion()).setString(1, tbComportamientoComercial.getNumAnexo());
-            if (query.uniqueResult() != null) {
-                comportamientoComercial = (TbComportamientoComercial) query.uniqueResult();
-            }
+            comportamientoComercial = s.createQuery("FROM TbComportamientoComercial as t WHERE t.tbSuministro.numInscripcion=? AND t.numAnexo like ?", TbComportamientoComercial.class)
+                .setParameter(0, tbComportamientoComercial.getTbSuministro().getNumInscripcion())
+                .setParameter(1, tbComportamientoComercial.getNumAnexo()).uniqueResult();
         } catch (ExceptionAdministrarDescuentoPlanilla ex) {
             throw ex;
         }
@@ -85,8 +86,8 @@ public class AdministrarDescuentoPlanillaDAO implements AdministrarDescuentoPlan
     public boolean eliminarDescuentoPlanilla(Session s, TbDescuentoPlanilla tbDescuentoPlanilla) throws ExceptionAdministrarDescuentoPlanilla {
         boolean eliminar = false;
         try {
-            Query query = s.createQuery("DELETE TbDescuentoPlanilla as o WHERE o.numInscripcion=?").setLong(0, tbDescuentoPlanilla.getNumInscripcion());
-            query.executeUpdate();
+            MutationQuery mutation = s.createMutationQuery("DELETE TbDescuentoPlanilla as o WHERE o.numInscripcion=?").setParameter(0, tbDescuentoPlanilla.getNumInscripcion());
+            mutation.executeUpdate();
             eliminar = true;
         } catch (ExceptionAdministrarDescuentoPlanilla ex) {
             throw ex;
@@ -109,10 +110,8 @@ public class AdministrarDescuentoPlanillaDAO implements AdministrarDescuentoPlan
     public  List<TbDescuentoPlanilla> buscarDescuentoPlanillaPorDniTrabajador(Session s, String dniTrabajador) throws ExceptionAdministrarDescuentoPlanilla {
         List<TbDescuentoPlanilla> listaTbDescuentoPlanilla = null;
         try {
-            Query query = s.getNamedQuery("TbDescuentoPlanilla.findByDniTrabajador").setString("dniTrabajador", dniTrabajador);
-            if (query.list() != null) {
-                listaTbDescuentoPlanilla =  query.list();
-            }
+            listaTbDescuentoPlanilla = s.createNamedQuery("TbDescuentoPlanilla.findByDniTrabajador", TbDescuentoPlanilla.class)
+                .setParameter("dniTrabajador", dniTrabajador).getResultList();
         } catch (ExceptionAdministrarDescuentoPlanilla ex) {
             throw ex;
         }
@@ -123,10 +122,8 @@ public class AdministrarDescuentoPlanillaDAO implements AdministrarDescuentoPlan
     public  List<TbDescuentoPlanilla> buscarDescuentoPlanillaPorNombreTrabajador(Session s, String nombreTrabajador) throws ExceptionAdministrarDescuentoPlanilla {
         List<TbDescuentoPlanilla> listaTbDescuentoPlanilla = null;
         try {
-            Query query = s.createQuery("FROM TbDescuentoPlanilla as t WHERE t.nombres like ?").setString(0, "%"+nombreTrabajador+"%");
-            if (query.list() != null) {
-                listaTbDescuentoPlanilla =  query.list();
-            }
+            listaTbDescuentoPlanilla = s.createQuery("FROM TbDescuentoPlanilla as t WHERE t.nombres like ?",  TbDescuentoPlanilla.class)
+                .setParameter(0, "%"+nombreTrabajador+"%").getResultList();
         } catch (ExceptionAdministrarDescuentoPlanilla ex) {
             throw ex;
         }

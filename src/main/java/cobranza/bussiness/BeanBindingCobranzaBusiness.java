@@ -1,9 +1,3 @@
-/*
- * To change this license header, choose License Headers in Project Properties.
- * To change this template file, choose Tools | Templates
- * and open the template in the editor.
- */
-
 package cobranza.bussiness;
 
 import comercial.dao.entity.TbBancoEmpresaFacadeLocal;
@@ -27,6 +21,7 @@ import org.hibernate.Transaction;
 import org.hibernate.transform.Transformers;
 import org.hibernate.type.StandardBasicTypes;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
 import pojo.TableBeanBinding_HistoricoCortesReaperturasSuministro;
 import pojo.me_TableBeanBinding_Previo_Suministros_Reapertura;
 import recaudacion.dao.AdministrarPagosLocal;
@@ -41,389 +36,561 @@ import to.TO_GestionCobranzaSeguimiento;
 import to.TO_GestionCobranzaTotales;
 import to.TO_SeguimientoCargaTrabajo;
 
-/**
- *
- * @author jacostap
- */
-public class BeanBindingCobranzaBusiness implements BeanBindingCobranzaBusinessLocal{
-    
-    @Autowired
-    private ServicioUsuario servicioUsuario;
-    @Autowired
-    private AdministrarPagosLocal administrarPagosLocal;
-    @Autowired
-    private TbBancoEmpresaFacadeLocal tbBancoEmpresaFacadeLocal;
-    @Autowired
-    private TbChequeFacadeLocal tbChequeFacadeLocal;
-    
-    @Override
-    public List<TableBeanBinding_HistoricoCortesReaperturasSuministro> getListaHistoricoCortesReaperturasByNumSuministro(Long numInscripcion) throws Exception {
-        List<TableBeanBinding_HistoricoCortesReaperturasSuministro> lista = null;
-        Session s = null;
-        try{
-            s = Sesion.getSesionComercial();
-            lista = s.getNamedQuery("TableBeanBinding_HistoricoCortesReaperturasSuministro.sp_cas_getHistoricoCortesReaperturas")
-                    .setLong(0, numInscripcion).list();
-        }finally{
-            Sesion.cerrarSession(s);
-        }
-        
-        return lista;
+@Service
+public class BeanBindingCobranzaBusiness implements BeanBindingCobranzaBusinessLocal {
+
+  private final ServicioUsuario servicioUsuario;
+  private final AdministrarPagosLocal administrarPagosLocal;
+  private final TbBancoEmpresaFacadeLocal tbBancoEmpresaFacadeLocal;
+  private final TbChequeFacadeLocal tbChequeFacadeLocal;
+
+  @Autowired
+  public BeanBindingCobranzaBusiness(ServicioUsuario servicioUsuario,
+      AdministrarPagosLocal administrarPagosLocal,
+      TbBancoEmpresaFacadeLocal tbBancoEmpresaFacadeLocal,
+      TbChequeFacadeLocal tbChequeFacadeLocal) {
+    this.servicioUsuario = servicioUsuario;
+    this.administrarPagosLocal = administrarPagosLocal;
+    this.tbBancoEmpresaFacadeLocal = tbBancoEmpresaFacadeLocal;
+    this.tbChequeFacadeLocal = tbChequeFacadeLocal;
+  }
+
+  @Override
+  public List<TableBeanBinding_HistoricoCortesReaperturasSuministro> getListaHistoricoCortesReaperturasByNumSuministro(
+      Long numInscripcion) throws Exception {
+    List<TableBeanBinding_HistoricoCortesReaperturasSuministro> lista = null;
+    Session s = null;
+    try {
+      s = Sesion.getSesionComercial();
+      lista = s.createNamedQuery(
+              "TableBeanBinding_HistoricoCortesReaperturasSuministro.sp_cas_getHistoricoCortesReaperturas", TableBeanBinding_HistoricoCortesReaperturasSuministro.class)
+          .setParameter(0, numInscripcion).list();
+    } finally {
+      Sesion.cerrarSession(s);
     }
-    
-    @Override
-    public TO_ChequeTransferencia buscarChequeTransferenciaTO(Parametro idTipoChTrT, Long idBanco, String numCheque, String numOperacion, Date fechaOperacion, String idTipoRegimen) throws Exception{
-        TO_ChequeTransferencia tO_ChequeTransferencia = null;
-        TbCheque tbCheque = null;
-        Session s = null;
-        try{
-            s = Sesion.getSesionComercial();
-            switch(idTipoChTrT){
-                case idTipoChequeTransferenciaT_CHEQUE:
-                    tbCheque = (TbCheque)s.getNamedQuery("TbCheque.findByIdBancoNumChequeTipoChequeTransferencia")
-                        .setLong("idBanco", idBanco)
-                        .setString("numCheque", numCheque)
-                        .uniqueResult();
-                    break;
-                case idTipoChequeTransferenciaT_TRANSFERENCIA:
-                    if (idTipoRegimen == null) {
-                        tbCheque = (TbCheque) s.getNamedQuery("TbCheque.findTransfByNumOper")
-                                .setLong("idBanco", idBanco)
-                                .setString("numOperacion", numOperacion)
-                                .setDate("fechaOperacion", fechaOperacion)
-                                .uniqueResult();
-                    } else {//tiene idTipoRegimen
-                        tbCheque = (TbCheque) s.getNamedQuery("TbCheque.findTransfByNumOperIdTipoRegimenT")
-                                .setLong("idBanco", idBanco)
-                                .setString("numOperacion", numOperacion)
-                                .setDate("fechaOperacion", fechaOperacion)
-                                .setString("idTipoRegimenT", idTipoRegimen)
-                                .uniqueResult();
-                    }
-                    break;
-            }            
-            if(tbCheque != null){
-                tO_ChequeTransferencia = new TO_ChequeTransferencia();
-                tO_ChequeTransferencia.setIdCorrCheque(tbCheque.getIdCorrCheque());
-                tO_ChequeTransferencia.setIdCorrBancoEmpresa(tbCheque.getTbBancoEmpresa().getIdCorrBancoEmpresa());
-                tO_ChequeTransferencia.setCodigoCheque(tbCheque.getCodigoCheque());
-                tO_ChequeTransferencia.setCodigoGenerado(tbCheque.getCodigoGenerado());
-                tO_ChequeTransferencia.setMonto(tbCheque.getMonto());
-                tO_ChequeTransferencia.setIdTipoChequeTransferencia(tbCheque.getIdTipoChtT());
-                tO_ChequeTransferencia.setDniUsuarioRegistro(tbCheque.getIdUsuarioRegistro());
-                tO_ChequeTransferencia.setFechaEmision(new Fecha(tbCheque.getFechaCheque()).getFecha());
-                tO_ChequeTransferencia.setFechaRegistro(new Fecha(tbCheque.getFechaRegistro()).getFecha());
-                tO_ChequeTransferencia.setNumCuentaBancoCtaCte(tbCheque.getNumeroCuentaCorriente());
-                tO_ChequeTransferencia.setIdEstadoChequeT(tbCheque.getIdEstadoChequeT());
-                tO_ChequeTransferencia.setDescEstadoChequeT(Parametro.getEstadoCheque(tbCheque.getIdEstadoChequeT()).getDescripcion());
-            }
-        }finally{
-            Sesion.cerrarSession(s);
-        }
-        return tO_ChequeTransferencia;
+
+    return lista;
+  }
+
+  @Override
+  public TO_ChequeTransferencia buscarChequeTransferenciaTO(Parametro idTipoChTrT, Long idBanco,
+      String numCheque, String numOperacion, Date fechaOperacion, String idTipoRegimen)
+      throws Exception {
+    TO_ChequeTransferencia tO_ChequeTransferencia = null;
+    TbCheque tbCheque = null;
+    Session s = null;
+    try {
+      s = Sesion.getSesionComercial();
+      switch (idTipoChTrT) {
+        case idTipoChequeTransferenciaT_CHEQUE:
+          tbCheque = s.createNamedQuery(
+                  "TbCheque.findByIdBancoNumChequeTipoChequeTransferencia", TbCheque.class).setParameter("idBanco", idBanco)
+              .setParameter("numCheque", numCheque).uniqueResult();
+          break;
+        case idTipoChequeTransferenciaT_TRANSFERENCIA:
+          if (idTipoRegimen == null) {
+            tbCheque = s.createNamedQuery("TbCheque.findTransfByNumOper", TbCheque.class)
+                .setParameter("idBanco", idBanco).setParameter("numOperacion", numOperacion)
+                .setParameter("fechaOperacion", fechaOperacion).uniqueResult();
+          } else {//tiene idTipoRegimen
+            tbCheque = s.createNamedQuery("TbCheque.findTransfByNumOperIdTipoRegimenT", TbCheque.class)
+                .setParameter("idBanco", idBanco).setParameter("numOperacion", numOperacion)
+                .setParameter("fechaOperacion", fechaOperacion)
+                .setParameter("idTipoRegimenT", idTipoRegimen).uniqueResult();
+          }
+          break;
+      }
+      if (tbCheque != null) {
+        tO_ChequeTransferencia = new TO_ChequeTransferencia();
+        tO_ChequeTransferencia.setIdCorrCheque(tbCheque.getIdCorrCheque());
+        tO_ChequeTransferencia.setIdCorrBancoEmpresa(
+            tbCheque.getTbBancoEmpresa().getIdCorrBancoEmpresa());
+        tO_ChequeTransferencia.setCodigoCheque(tbCheque.getCodigoCheque());
+        tO_ChequeTransferencia.setCodigoGenerado(tbCheque.getCodigoGenerado());
+        tO_ChequeTransferencia.setMonto(tbCheque.getMonto());
+        tO_ChequeTransferencia.setIdTipoChequeTransferencia(tbCheque.getIdTipoChtT());
+        tO_ChequeTransferencia.setDniUsuarioRegistro(tbCheque.getIdUsuarioRegistro());
+        tO_ChequeTransferencia.setFechaEmision(new Fecha(tbCheque.getFechaCheque()).getFecha());
+        tO_ChequeTransferencia.setFechaRegistro(new Fecha(tbCheque.getFechaRegistro()).getFecha());
+        tO_ChequeTransferencia.setNumCuentaBancoCtaCte(tbCheque.getNumeroCuentaCorriente());
+        tO_ChequeTransferencia.setIdEstadoChequeT(tbCheque.getIdEstadoChequeT());
+        tO_ChequeTransferencia.setDescEstadoChequeT(
+            Parametro.getEstadoCheque(tbCheque.getIdEstadoChequeT()).getDescripcion());
+      }
+    } finally {
+      Sesion.cerrarSession(s);
     }
-    @Override
-    public TO_ChequeTransferencia buscarChequeTransferenciaCodigoGeneradoTO(String codigoGenerado) throws Exception{
-        TO_ChequeTransferencia tO_ChequeTransferencia = null;
-        TbCheque tbCheque;
-        Session s = null;
-        try{
-            s = Sesion.getSesionComercial();
-            tbCheque = (TbCheque)s.getNamedQuery("TbCheque.findByCodigoGenerado")
-                    .setString("codigoGenerado", codigoGenerado)
-                    .uniqueResult();
-            if(tbCheque != null){
-                TbUsuario usuario = servicioUsuario.getUsuario(tbCheque.getIdUsuarioRegistro());
-                TbBancoEmpresa banco = tbCheque.getTbBancoEmpresa();
-                BigDecimal montoRecaudado = administrarPagosLocal.getMontoRecaudadoDeCheque(s, tbCheque);
-                tO_ChequeTransferencia = new TO_ChequeTransferencia();
-                tO_ChequeTransferencia.setIdCorrCheque(tbCheque.getIdCorrCheque());
-                tO_ChequeTransferencia.setIdCorrBancoEmpresa(banco.getIdCorrBancoEmpresa());
-                tO_ChequeTransferencia.setDescBanco(banco.getDescripcion());
-                tO_ChequeTransferencia.setCodigoCheque(tbCheque.getCodigoCheque());
-                tO_ChequeTransferencia.setCodigoGenerado(tbCheque.getCodigoGenerado());
-                tO_ChequeTransferencia.setMonto(tbCheque.getMonto());
-                tO_ChequeTransferencia.setIdTipoChequeTransferencia(tbCheque.getIdTipoChtT());
-                tO_ChequeTransferencia.setDescTipoChtT(Parametro.getTipoChequeTransferencia(tbCheque.getIdTipoChtT()).getDescripcion());
-                tO_ChequeTransferencia.setDniUsuarioRegistro(tbCheque.getIdUsuarioRegistro());
-                tO_ChequeTransferencia.setFechaEmision(new Fecha(tbCheque.getFechaCheque()).getFecha());
-                tO_ChequeTransferencia.setFechaRegistro(new Fecha(tbCheque.getFechaRegistro()).getFecha());
-                tO_ChequeTransferencia.setNumCuentaBancoCtaCte(tbCheque.getNumeroCuentaCorriente());
-                tO_ChequeTransferencia.setDatosUsuarioRegistro(Funciones.getNombreCompletoApellidosNombre(usuario.getNombres(), usuario.getApellidoPaterno(), usuario.getApellidoMaterno()));
-                tO_ChequeTransferencia.setMontoUtilizado(montoRecaudado);
-                tO_ChequeTransferencia.setMontoDisponible(tbCheque.getMonto().subtract(montoRecaudado));
-                tO_ChequeTransferencia.setNumOperacion(tbCheque.getNumOperacion());
-                tO_ChequeTransferencia.setIdEstadoChequeT(tbCheque.getIdEstadoChequeT());
-                tO_ChequeTransferencia.setDescEstadoChequeT(Parametro.getEstadoCheque(tbCheque.getIdEstadoChequeT()).getDescripcion());
-            }
-        }finally{
-            Sesion.cerrarSession(s);
-        }
-        return tO_ChequeTransferencia;
+    return tO_ChequeTransferencia;
+  }
+
+  @Override
+  public TO_ChequeTransferencia buscarChequeTransferenciaCodigoGeneradoTO(String codigoGenerado)
+      throws Exception {
+    TO_ChequeTransferencia tO_ChequeTransferencia = null;
+    TbCheque tbCheque;
+    Session s = null;
+    try {
+      s = Sesion.getSesionComercial();
+      tbCheque = s.createNamedQuery("TbCheque.findByCodigoGenerado", TbCheque.class)
+          .setParameter("codigoGenerado", codigoGenerado).uniqueResult();
+      if (tbCheque != null) {
+        TbUsuario usuario = servicioUsuario.getUsuario(tbCheque.getIdUsuarioRegistro());
+        TbBancoEmpresa banco = tbCheque.getTbBancoEmpresa();
+        BigDecimal montoRecaudado = administrarPagosLocal.getMontoRecaudadoDeCheque(s, tbCheque);
+        tO_ChequeTransferencia = new TO_ChequeTransferencia();
+        tO_ChequeTransferencia.setIdCorrCheque(tbCheque.getIdCorrCheque());
+        tO_ChequeTransferencia.setIdCorrBancoEmpresa(banco.getIdCorrBancoEmpresa());
+        tO_ChequeTransferencia.setDescBanco(banco.getDescripcion());
+        tO_ChequeTransferencia.setCodigoCheque(tbCheque.getCodigoCheque());
+        tO_ChequeTransferencia.setCodigoGenerado(tbCheque.getCodigoGenerado());
+        tO_ChequeTransferencia.setMonto(tbCheque.getMonto());
+        tO_ChequeTransferencia.setIdTipoChequeTransferencia(tbCheque.getIdTipoChtT());
+        tO_ChequeTransferencia.setDescTipoChtT(
+            Parametro.getTipoChequeTransferencia(tbCheque.getIdTipoChtT()).getDescripcion());
+        tO_ChequeTransferencia.setDniUsuarioRegistro(tbCheque.getIdUsuarioRegistro());
+        tO_ChequeTransferencia.setFechaEmision(new Fecha(tbCheque.getFechaCheque()).getFecha());
+        tO_ChequeTransferencia.setFechaRegistro(new Fecha(tbCheque.getFechaRegistro()).getFecha());
+        tO_ChequeTransferencia.setNumCuentaBancoCtaCte(tbCheque.getNumeroCuentaCorriente());
+        tO_ChequeTransferencia.setDatosUsuarioRegistro(
+            Funciones.getNombreCompletoApellidosNombre(usuario.getNombres(),
+                usuario.getApellidoPaterno(), usuario.getApellidoMaterno()));
+        tO_ChequeTransferencia.setMontoUtilizado(montoRecaudado);
+        tO_ChequeTransferencia.setMontoDisponible(tbCheque.getMonto().subtract(montoRecaudado));
+        tO_ChequeTransferencia.setNumOperacion(tbCheque.getNumOperacion());
+        tO_ChequeTransferencia.setIdEstadoChequeT(tbCheque.getIdEstadoChequeT());
+        tO_ChequeTransferencia.setDescEstadoChequeT(
+            Parametro.getEstadoCheque(tbCheque.getIdEstadoChequeT()).getDescripcion());
+      }
+    } finally {
+      Sesion.cerrarSession(s);
     }
-    
-    @Override
-    public synchronized String registrarChequeTransferencia(Parametro idTipoChTrT, DatosRegistroChequeTransferencia datosRegistroChequeTransferencia)throws Exception{
-        Session s = null;
-        String codigoGenerado = "";
-        TbCheque tbCheque;
-        TbBancoEmpresa tbBancoEmpresa;
-        Transaction tx = null;
-        try{
-            s = Sesion.getSesionComercial();
-            if(datosRegistroChequeTransferencia != null){
-                tx = s.beginTransaction();
-                tx.begin();
-                tbBancoEmpresa = tbBancoEmpresaFacadeLocal.find(s, datosRegistroChequeTransferencia.getIdBanco());
-                if(tbBancoEmpresa == null){throw new ExceptionComercial("BANCO CON C&Oacute;DIGO "+datosRegistroChequeTransferencia.getIdBanco()+" NO ENCONTRADO");}
-                tbCheque = new TbCheque();
-                Long idCorrCheque = Long.parseLong(s.createSQLQuery("SELECT nextval('se_corr_cheque')").uniqueResult().toString());
-                tbCheque.setIdCorrCheque(idCorrCheque);
-                switch (idTipoChTrT) {
-                    case idTipoChequeTransferenciaT_CHEQUE:
-                        codigoGenerado = "CH"+idCorrCheque;
-                        tbCheque.setCodigoCheque(datosRegistroChequeTransferencia.getNumCheque());
-                        break;
-                    case idTipoChequeTransferenciaT_TRANSFERENCIA:
-                        codigoGenerado = "TR"+idCorrCheque;
-                        tbCheque.setCodigoCheque("ES TRANSFERENCIA");
-                        tbCheque.setNumeroCuentaCorriente(datosRegistroChequeTransferencia.getNumCuentaBancoCtaCte());
-                        tbCheque.setNumOperacion(datosRegistroChequeTransferencia.getNumOperacion());
-                        tbCheque.setNroDocumento(datosRegistroChequeTransferencia.getNumDocumento());
-                        tbCheque.setIdTipoRegimenT(!"".equals(datosRegistroChequeTransferencia.getIdTipoRegimenT()) ? datosRegistroChequeTransferencia.getIdTipoRegimenT() : null);
-                        tbCheque.setNroExpediente(!"".equals(datosRegistroChequeTransferencia.getNumExpediente()) ? datosRegistroChequeTransferencia.getNumExpediente() : null);
-                        tbCheque.setFlagRetencionJudicial(datosRegistroChequeTransferencia.getFlagJudicial());
-                        if(datosRegistroChequeTransferencia.getCuentaContable() == null){//NO ES RETENCION
-                            TbBancoEmpresaCuentaCorriente tbBancoEmpresaCuentaCorriente = (TbBancoEmpresaCuentaCorriente)s.getNamedQuery("TbBancoEmpresaCuentaCorriente.findByIdCorrBancoEmpresaCuentaCorriente").setLong("idCorrBancoEmpresaCuentaCorriente", datosRegistroChequeTransferencia.getIdCorrBancoEmpresaCTACTE()).uniqueResult();
-                            if(tbBancoEmpresaCuentaCorriente ==null) throw new ExceptionComercial("NO SE ENCONTRÓ CUENTA CONTABLE PARA EL NÚMERO DE CUENTA CORRIENTE BANCARIA SELECCIONADA");                            
-                            tbCheque.setCuentaContable(tbBancoEmpresaCuentaCorriente.getCuentaContableBancos());
-                        }else tbCheque.setCuentaContable(datosRegistroChequeTransferencia.getCuentaContable());                                                
-                        break;
-                }
-                tbCheque.setCodigoGenerado(codigoGenerado);
-                tbCheque.setIdTipoChtT(datosRegistroChequeTransferencia.getIdTipoChequeTransferencia());
-                tbCheque.setIdUsuarioRegistro(this.servicioUsuario.getDniUsuario());
-                tbCheque.setMonto(datosRegistroChequeTransferencia.getMontoChequeTransferencia());
-                tbCheque.setFechaRegistro(new Fecha().getDate());
-                tbCheque.setFechaCheque(new Fecha(datosRegistroChequeTransferencia.getFechaEmision()).getDate());                
-                tbCheque.setTbBancoEmpresa(tbBancoEmpresa);
-                tbCheque.setObservaciones(datosRegistroChequeTransferencia.getObservaciones());
-                tbCheque.setIdEstadoChequeT(Parametro.IdEstadoCheque_ACTIVO.getShort());
-                s.save(tbCheque);
-                s.flush();
-                tx.commit();
-            }
-        }catch(ExceptionComercial e){
-            if (tx != null) {
-                tx.rollback();
-            }
-            throw e;
-        }finally{
-            Sesion.cerrarSession(s);
+    return tO_ChequeTransferencia;
+  }
+
+  @Override
+  public synchronized String registrarChequeTransferencia(Parametro idTipoChTrT,
+      DatosRegistroChequeTransferencia datosRegistroChequeTransferencia) throws Exception {
+    Session s = null;
+    String codigoGenerado = "";
+    TbCheque tbCheque;
+    TbBancoEmpresa tbBancoEmpresa;
+    Transaction tx = null;
+    try {
+      s = Sesion.getSesionComercial();
+      if (datosRegistroChequeTransferencia != null) {
+        tx = s.beginTransaction();
+        tx.begin();
+        tbBancoEmpresa = tbBancoEmpresaFacadeLocal.find(s,
+            datosRegistroChequeTransferencia.getIdBanco());
+        if (tbBancoEmpresa == null) {
+          throw new ExceptionComercial(
+              "BANCO CON C&Oacute;DIGO " + datosRegistroChequeTransferencia.getIdBanco()
+                  + " NO ENCONTRADO");
         }
-        return codigoGenerado;
-    }
-    
-    @Override
-    public List<TO_ChequeTransferencia> buscarChequesTransferencias(Integer opcion, String codGenerado, String idTipoChtT, Long idCorrBanco, Date fecRegistro, String dniRecaudador)throws Exception{
-        Session s = null;
-        List<TO_ChequeTransferencia> lista = null;
-        TO_ChequeTransferencia toCheque;
-        try{
-            s = Sesion.getSesionComercial();
-            switch(opcion){
-                case 1:
-                    lista = new ArrayList<TO_ChequeTransferencia>();
-                    toCheque = buscarChequeTransferenciaCodigoGeneradoTO(codGenerado);
-                    if(toCheque != null)lista.add(toCheque);
-                    break;
-                case 2:
-                    lista = tbChequeFacadeLocal.buscarChequesTransferencias(s, idTipoChtT, idCorrBanco, fecRegistro, dniRecaudador);
-                    break;
+        tbCheque = new TbCheque();
+        Long idCorrCheque = s.createQuery("SELECT nextval('se_corr_cheque')", Long.class).uniqueResult();
+        tbCheque.setIdCorrCheque(idCorrCheque);
+        switch (idTipoChTrT) {
+          case idTipoChequeTransferenciaT_CHEQUE:
+            codigoGenerado = "CH" + idCorrCheque;
+            tbCheque.setCodigoCheque(datosRegistroChequeTransferencia.getNumCheque());
+            break;
+          case idTipoChequeTransferenciaT_TRANSFERENCIA:
+            codigoGenerado = "TR" + idCorrCheque;
+            tbCheque.setCodigoCheque("ES TRANSFERENCIA");
+            tbCheque.setNumeroCuentaCorriente(
+                datosRegistroChequeTransferencia.getNumCuentaBancoCtaCte());
+            tbCheque.setNumOperacion(datosRegistroChequeTransferencia.getNumOperacion());
+            tbCheque.setNroDocumento(datosRegistroChequeTransferencia.getNumDocumento());
+            tbCheque.setIdTipoRegimenT(
+                !"".equals(datosRegistroChequeTransferencia.getIdTipoRegimenT())
+                    ? datosRegistroChequeTransferencia.getIdTipoRegimenT() : null);
+            tbCheque.setNroExpediente(
+                !"".equals(datosRegistroChequeTransferencia.getNumExpediente())
+                    ? datosRegistroChequeTransferencia.getNumExpediente() : null);
+            tbCheque.setFlagRetencionJudicial(datosRegistroChequeTransferencia.getFlagJudicial());
+            if (datosRegistroChequeTransferencia.getCuentaContable() == null) {//NO ES RETENCION
+              TbBancoEmpresaCuentaCorriente tbBancoEmpresaCuentaCorriente = s.createNamedQuery(
+                      "TbBancoEmpresaCuentaCorriente.findByIdCorrBancoEmpresaCuentaCorriente", TbBancoEmpresaCuentaCorriente.class)
+                  .setParameter("idCorrBancoEmpresaCuentaCorriente",
+                      datosRegistroChequeTransferencia.getIdCorrBancoEmpresaCTACTE())
+                  .uniqueResult();
+              if (tbBancoEmpresaCuentaCorriente == null) {
+                throw new ExceptionComercial(
+                    "NO SE ENCONTRÓ CUENTA CONTABLE PARA EL NÚMERO DE CUENTA CORRIENTE BANCARIA SELECCIONADA");
+              }
+              tbCheque.setCuentaContable(tbBancoEmpresaCuentaCorriente.getCuentaContableBancos());
+            } else {
+              tbCheque.setCuentaContable(datosRegistroChequeTransferencia.getCuentaContable());
             }
-        }catch(ExceptionComercial e){
-            throw e;
-        }finally{
-            Sesion.cerrarSession(s);
+            break;
         }
-        return lista;
+        tbCheque.setCodigoGenerado(codigoGenerado);
+        tbCheque.setIdTipoChtT(datosRegistroChequeTransferencia.getIdTipoChequeTransferencia());
+        tbCheque.setIdUsuarioRegistro(this.servicioUsuario.getDniUsuario());
+        tbCheque.setMonto(datosRegistroChequeTransferencia.getMontoChequeTransferencia());
+        tbCheque.setFechaRegistro(new Fecha().getDate());
+        tbCheque.setFechaCheque(
+            new Fecha(datosRegistroChequeTransferencia.getFechaEmision()).getDate());
+        tbCheque.setTbBancoEmpresa(tbBancoEmpresa);
+        tbCheque.setObservaciones(datosRegistroChequeTransferencia.getObservaciones());
+        tbCheque.setIdEstadoChequeT(Parametro.IdEstadoCheque_ACTIVO.getShort());
+        s.save(tbCheque);
+        s.flush();
+        tx.commit();
+      }
+    } catch (ExceptionComercial e) {
+      if (tx != null) {
+        tx.rollback();
+      }
+      throw e;
+    } finally {
+      Sesion.cerrarSession(s);
     }
-    
-    @Override
-    public List<TO_GestionCobranzaTotales> gestionCobranzaTotales(Integer idProvincia, Integer idDistrito, Integer idSector, Integer idCiclo, Integer numZona, String idSituacionConaguaT, String idClaseCategoriaT, String idModoConvenioT, BigDecimal deudaMinima, boolean recibosVencidos) throws Exception{
-        Session s = null;
-        List<TO_GestionCobranzaTotales> lista = null;        
-        try {
-            s = Sesion.getSesionComercial();
-            // select*from sp_cob_gestion_cobranza_total(1,1,-1,0,'-1','-1','1',true);
-            lista = s.createSQLQuery("select*from sp_cob_gestion_cobranza_totales(?,?,?,?,?,?,?,?,?,?,?)")
-                    .setInteger(0, idProvincia)
-                    .setInteger(1, idDistrito)
-                    .setInteger(2, idSector)
-                    .setInteger(3, idCiclo)
-                    .setInteger(4, numZona)
-                    .setString(5, idSituacionConaguaT)
-                    .setString(6, idClaseCategoriaT)
-                    .setString(7, idModoConvenioT)
-                    .setBigDecimal(8, deudaMinima)
-                    .setString(9, servicioUsuario.getDniUsuario())
-                    .setBoolean(10, recibosVencidos)
-                    .setResultTransformer(Transformers.aliasToBean(TO_GestionCobranzaTotales.class))
-                    .list();
-            if(lista == null || lista.isEmpty()){
-                throw new ExceptionComercial("SIN RESULTADOS");
-            }
-        } finally{
-            Sesion.cerrarSession(s);
-        }
-        return lista;
+    return codigoGenerado;
+  }
+
+  @Override
+  public List<TO_ChequeTransferencia> buscarChequesTransferencias(Integer opcion,
+      String codGenerado, String idTipoChtT, Long idCorrBanco, Date fecRegistro,
+      String dniRecaudador) throws Exception {
+    Session s = null;
+    List<TO_ChequeTransferencia> lista = null;
+    TO_ChequeTransferencia toCheque;
+    try {
+      s = Sesion.getSesionComercial();
+      switch (opcion) {
+        case 1:
+          lista = new ArrayList<TO_ChequeTransferencia>();
+          toCheque = buscarChequeTransferenciaCodigoGeneradoTO(codGenerado);
+          if (toCheque != null) {
+            lista.add(toCheque);
+          }
+          break;
+        case 2:
+          lista = tbChequeFacadeLocal.buscarChequesTransferencias(s, idTipoChtT, idCorrBanco,
+              fecRegistro, dniRecaudador);
+          break;
+      }
+    } catch (ExceptionComercial e) {
+      throw e;
+    } finally {
+      Sesion.cerrarSession(s);
     }
-    
-    @Override
-    public List<TO_GestionCobranzaDetalle> gestionCobranzaDetalle(Integer idProvincia, Integer idDistrito, Integer idCategoria, Integer idSector, Integer numCaso, Boolean flagTotalizado, Boolean  flagArchivo, String cadenaSuministro, boolean recibosVencidos) throws Exception{
-        Session s = null;
-        List<TO_GestionCobranzaDetalle> lista = null;
-        try {
-            s = Sesion.getSesionComercial();
-            System.out.print(idProvincia + " - " + idDistrito + " - "+ idCategoria + " - " + idSector + " - " + numCaso);
-            System.out.print(flagTotalizado + " - " + flagArchivo + " - "+ cadenaSuministro);            
-            lista = s.createSQLQuery("select*from sp_cob_gestion_cobranza_detalle(?,?,?,?,?,?,?,?,?,?,?)")                    
-                    .setInteger(0, idProvincia == null ? -1:idProvincia) // SE ENVIA -1 CUANDO SE VA A CARGAR DE ARCHIVO
-                    .setInteger(1, idDistrito == null ? -1:idDistrito)
-                    .setInteger(2, idCategoria == null ? -1:idCategoria)
-                    .setInteger(3, idSector == null ? -1:idSector)
-                    .setInteger(4, numCaso == null ? -1:numCaso)
-                    .setBoolean(5, flagTotalizado == null ? false:flagTotalizado)
-                    .setBoolean(6, flagArchivo)
-                    .setString(7, cadenaSuministro) // para lista de suministros al guardar, lista suministros de archivo
-                    .setString(8, servicioUsuario.getDniUsuario())
-                    .setLong(9, -1)// idGestionCobranza
-                    .setBoolean(10, recibosVencidos)
-                    .setResultTransformer(Transformers.aliasToBean(TO_GestionCobranzaDetalle.class))
-                    .list();
-            if(lista == null || lista.isEmpty()){
-                throw new ExceptionComercial("SIN RESULTADOS");
-            }
-        } finally{
-            Sesion.cerrarSession(s);
-        }
-        return lista;
+    return lista;
+  }
+
+  @Override
+  public List<TO_GestionCobranzaTotales> gestionCobranzaTotales(Integer idProvincia,
+      Integer idDistrito, Integer idSector, Integer idCiclo, Integer numZona,
+      String idSituacionConaguaT, String idClaseCategoriaT, String idModoConvenioT,
+      BigDecimal deudaMinima, boolean recibosVencidos) throws Exception {
+    Session s = null;
+    List<TO_GestionCobranzaTotales> lista = new ArrayList<>();
+
+    try {
+      s = Sesion.getSesionComercial();
+
+      String sql = "SELECT * FROM sp_cob_gestion_cobranza_totales(?,?,?,?,?,?,?,?,?,?,?)";
+
+      List<Object[]> resultados = s.createNativeQuery(sql, Object[].class)
+          .setParameter(1, idProvincia)
+          .setParameter(2, idDistrito)
+          .setParameter(3, idSector)
+          .setParameter(4, idCiclo)
+          .setParameter(5, numZona)
+          .setParameter(6, idSituacionConaguaT)
+          .setParameter(7, idClaseCategoriaT)
+          .setParameter(8, idModoConvenioT)
+          .setParameter(9, deudaMinima)
+          .setParameter(10, servicioUsuario.getDniUsuario())
+          .setParameter(11, recibosVencidos)
+          .getResultList();
+
+      for (Object[] row : resultados) {
+        TO_GestionCobranzaTotales item = new TO_GestionCobranzaTotales();
+        int i = 0;
+        item.setIdProvincia((Integer) row[i++]);
+        item.setIdDistrito((Integer) row[i++]);
+        item.setDescripcionProvincia((String) row[i++]);
+        item.setDescripcionDistrito((String) row[i++]);
+        item.setIdSector((Integer) row[i++]);
+        item.setIdCategoria((Integer) row[i++]);
+        item.setDescripcionCategoria((String) row[i++]);
+        item.setUnMS((BigInteger) row[i++]);
+        item.setUnMD((BigDecimal) row[i++]);
+        item.setDosMS((BigInteger) row[i++]);
+        item.setDosMD((BigDecimal) row[i++]);
+        item.setTresMS((BigInteger) row[i++]);
+        item.setTresMD((BigDecimal) row[i++]);
+        item.setCuatroASeisMS((BigInteger) row[i++]);
+        item.setCuatroASeisMD((BigDecimal) row[i++]);
+        item.setMasDeSeisMS((BigInteger) row[i++]);
+        item.setMasDeSeisMD((BigDecimal) row[i++]);
+        item.setJudicialS((BigInteger) row[i++]);
+        item.setJudicialD((BigDecimal) row[i++]);
+        item.setTotalS((BigInteger) row[i++]);
+        item.setTotalD((BigDecimal) row[i++]);
+        item.setTotalUnMS((BigInteger) row[i++]);
+        item.setTotalUnMD((BigDecimal) row[i++]);
+        item.setTotalDosMS((BigInteger) row[i++]);
+        item.setTotalDosMD((BigDecimal) row[i++]);
+        item.setTotalTresMS((BigInteger) row[i++]);
+        item.setTotalTresMD((BigDecimal) row[i++]);
+        item.setTotalCuatroASeisMS((BigInteger) row[i++]);
+        item.setTotalCuatroASeisMD((BigDecimal) row[i++]);
+        item.setTotalMasDeSeisMS((BigInteger) row[i++]);
+        item.setTotalMasDeSeisMD((BigDecimal) row[i++]);
+        item.setTotalJudicialS((BigInteger) row[i++]);
+        item.setTotalJudicialD((BigDecimal) row[i++]);
+        item.setTotalizadoS((BigInteger) row[i++]);
+        item.setTotalizadoD((BigDecimal) row[i++]);
+        lista.add(item);
+      }
+      if (lista.isEmpty()) {
+        throw new ExceptionComercial("SIN RESULTADOS");
+      }
+    } finally {
+      Sesion.cerrarSession(s);
     }
-    
-    @Override
-    public BigInteger gestionCobranzaDetalleGuardar(String idTipoGestionCobranzaT, Integer idProvincia, Integer idDistrito, Integer idSector, Integer idCiclo, Integer numZona, String idSituacionConaguaT, String idClaseCategoriaT, String idModoConvenioT, BigDecimal deudaMinima, Integer idProvinciaDet, Integer idDistritoDet, Integer idCategoriaDet, Integer idSectorDet, Integer numCaso, String desCaso, Boolean flagTotalizado, Boolean flagArchivo, String nombreArchivo, String cadenaSuministro, boolean recibosVencidos) throws Exception{
-        Session s = null;
-        BigInteger idGestionCobranza = null;
-        try {
-            s = Sesion.getSesionComercial();
+    return lista;
+  }
+
+  @Override
+  public List<TO_GestionCobranzaDetalle> gestionCobranzaDetalle(Integer idProvincia,
+      Integer idDistrito, Integer idCategoria, Integer idSector, Integer numCaso,
+      Boolean flagTotalizado, Boolean flagArchivo, String cadenaSuministro, boolean recibosVencidos)
+      throws Exception {
+    Session s = null;
+    List<TO_GestionCobranzaDetalle> lista = new ArrayList<>();
+
+    try {
+      s = Sesion.getSesionComercial();
+
+      List<Object[]> resultados = s.createNativeQuery("select * from sp_cob_gestion_cobranza_detalle(?,?,?,?,?,?,?,?,?,?,?)", Object[].class)
+          .setParameter(1, idProvincia == null ? -1 : idProvincia)
+          .setParameter(2, idDistrito == null ? -1 : idDistrito)
+          .setParameter(3, idCategoria == null ? -1 : idCategoria)
+          .setParameter(4, idSector == null ? -1 : idSector)
+          .setParameter(5, numCaso == null ? -1 : numCaso)
+          .setParameter(6, flagTotalizado != null && flagTotalizado)
+          .setParameter(7, flagArchivo)
+          .setParameter(8, cadenaSuministro)
+          .setParameter(9, servicioUsuario.getDniUsuario())
+          .setParameter(10, -1L) // id_gestion_cobranza
+          .setParameter(11, recibosVencidos)
+          .getResultList();
+
+      for (Object[] row : resultados) {
+        TO_GestionCobranzaDetalle item = new TO_GestionCobranzaDetalle();
+        int i = 0;
+        item.setNumInscripcion((BigInteger) row[i++]);
+        item.setIdProvincia((Integer) row[i++]);
+        item.setIdDistrito((Integer) row[i++]);
+        item.setIdSector((Integer) row[i++]);
+        item.setCodCatastral((String) row[i++]);
+        item.setIdCategoriaT((Integer) row[i++]);
+        item.setIdTipoDocumentoT((String) row[i++]);
+        item.setDesTipoDocumentoT((String) row[i++]);
+        item.setIdCliente((String) row[i++]);
+        item.setNombreCliente((String) row[i++]);
+        item.setDireccionPredio((String) row[i++]);
+        item.setIdMedidor((String) row[i++]);
+        item.setMesesDeuda((Integer) row[i++]);
+        item.setMontoDeuda((BigDecimal) row[i++]);
+        item.setMontoIncremento((BigDecimal) row[i++]);
+        item.setMontoRebaja((BigDecimal) row[i++]);
+        item.setSaldo((BigDecimal) row[i++]);
+        item.setFlagConvenio((Boolean) row[i++]);
+        item.setFlagJudicial((Boolean) row[i++]);
+        item.setFlagHabilitado((Boolean) row[i++]);
+        item.setUltimoImpedimentoCierre((String) row[i++]);
+        item.setV_fecha_ultimo_recibo_facturado(row[i++] != null ? row[i - 1].toString() : null); // String
+        item.setV_fecha_vencimiento_ultimo_recibo_facturado((Date) row[i++]);
+        item.setV_numero_convenio((String) row[i++]);
+        item.setV_fecha_convenio((Date) row[i++]);
+        item.setV_tipo_convenio((String) row[i++]);
+
+        lista.add(item);
+      }
+
+      if (lista.isEmpty()) {
+        throw new ExceptionComercial("SIN RESULTADOS");
+      }
+
+    } finally {
+      Sesion.cerrarSession(s);
+    }
+
+    return lista;
+  }
+
+  @Override
+  public BigInteger gestionCobranzaDetalleGuardar(String idTipoGestionCobranzaT,
+      Integer idProvincia, Integer idDistrito, Integer idSector, Integer idCiclo, Integer numZona,
+      String idSituacionConaguaT, String idClaseCategoriaT, String idModoConvenioT,
+      BigDecimal deudaMinima, Integer idProvinciaDet, Integer idDistritoDet, Integer idCategoriaDet,
+      Integer idSectorDet, Integer numCaso, String desCaso, Boolean flagTotalizado,
+      Boolean flagArchivo, String nombreArchivo, String cadenaSuministro, boolean recibosVencidos)
+      throws Exception {
+    Session s = null;
+    BigInteger idGestionCobranza = null;
+    try {
+      s = Sesion.getSesionComercial();
 //            System.out.print(servicioUsuario.getDniUsuario() + " - " + servicioUsuario.getUsuarioLogueado() + " - "+ idTipoGestionCobranzaT + " - " + idProvincia + " - " + idDistrito);
 //            System.out.print(idSector + " - " + idCiclo + " - "+ numZona + " - " + idSituacionConaguaT + " - " + idClaseCategoriaT);
 //            System.out.print(idModoConvenioT + " - " + deudaMinima + " - "+ idProvinciaDet + " - " + idDistritoDet + " - " + idCategoriaDet);
 //            System.out.print(idSectorDet + " - " + numCaso + " - "+ desCaso + " - " + flagTotalizado + " - " + flagArchivo);
 //            System.out.print(nombreArchivo + " - " + cadenaSuministro);
-            idGestionCobranza = (BigInteger) s.createSQLQuery("select*from sp_cob_gestion_cobranza_detalle_guardar(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)")
-                    .setString(0, servicioUsuario.getDniUsuario())
-                    .setString(1, servicioUsuario.getUsuarioLogueado())
-                    .setString(2, idTipoGestionCobranzaT)
-                    .setInteger(3, idProvincia == null ? -1: idProvincia)
-                    .setInteger(4, idDistrito == null ? -1: idDistrito)
-                    .setInteger(5, idSector == null ? -1: idSector)
-                    .setInteger(6, idCiclo == null ? -1: idCiclo)
-                    .setInteger(7, numZona == null ? -1: numZona)
-                    .setString(8, idSituacionConaguaT)
-                    .setString(9, idClaseCategoriaT)
-                    .setString(10, idModoConvenioT)
-                    .setBigDecimal(11, deudaMinima)
-                    .setInteger(12, idProvinciaDet == null ? -1: idProvinciaDet)
-                    .setInteger(13, idDistritoDet == null ? -1: idDistritoDet)
-                    .setInteger(14, idCategoriaDet == null ? -1: idCategoriaDet)
-                    .setInteger(15, idSectorDet == null ? -1: idSectorDet)
-                    .setInteger(16, numCaso == null ? -1: numCaso)
-                    .setString(17, desCaso)
-                    .setBoolean(18, flagTotalizado == null ? false: flagTotalizado)
-                    .setBoolean(19, flagArchivo)
-                    .setString(20, nombreArchivo.length() > 0 ? nombreArchivo:null)
-                    .setString(21, cadenaSuministro) // se envia los suministros de la tabla detalle
-                    .setBoolean(22, recibosVencidos)
-                    .uniqueResult();
-            
-            if(idGestionCobranza == null){
-                throw new ExceptionComercial("SIN RESULTADOS");
-            }
-        } finally{
-            Sesion.cerrarSession(s);
-        }
-        return idGestionCobranza;
-    }
-    
-    @Override
-    public List<TO_GestionCobranzaSeguimiento> gestionCobranzaSeguimiento(Long idGestionCobranza, boolean recibosVencidos) throws Exception{
-//    public TO_GestionCobranzaMonitoreo gestionCobranzaSeguimiento(Long idGestionCobranza) throws Exception{
-        Session s = null;
-//        TO_GestionCobranzaMonitoreo to_GestionCobranzaMonitoreo = new TO_GestionCobranzaMonitoreo();
-        List<TO_GestionCobranzaSeguimiento> lista = null;
-        TbGestionCobranza tbGestionCobranza = null;
-        try {
-            s = Sesion.getSesionComercial();            
-            lista = s.createSQLQuery("select*from sp_cob_gestion_cobranza_seguimiento(?,?)")                    
-                    .setLong(0, idGestionCobranza)
-                    .setBoolean(1, recibosVencidos)
-                    .setResultTransformer(Transformers.aliasToBean(TO_GestionCobranzaSeguimiento.class))
-                    .list();
-            if(lista == null || lista.isEmpty()){
-                throw new ExceptionComercial("SIN RESULTADOS");
-            }
-            
-//            tbGestionCobranza = (TbGestionCobranza)s.get(TbGestionCobranza.class, idGestionCobranza);
-//            to_GestionCobranzaMonitoreo.setTo_GestionCobranzaSeguimientoLista(lista);
-//            to_GestionCobranzaMonitoreo.setTbGestionCobranza(tbGestionCobranza);
-        } finally{
-            Sesion.cerrarSession(s);
-        }
-//        return to_GestionCobranzaMonitoreo;
-        return lista;
-    }
-    
-    @Override
-    public List<TO_GestionCobranza> gestionCobranzaBuscar(Integer tipoBusqueda, Integer idProvincia, Integer idDistrito, String fechaInicio, String fechaFin, String nombreArchivo) throws Exception{
-        Session s = null;
-        List<TO_GestionCobranza> lista = null;        
-        try {
-            s = Sesion.getSesionComercial();        
-            lista = s.createSQLQuery("select*from sp_cob_gestion_cobranza_buscar(?,?,?,?,?,?)")                    
-                    .setInteger(0, tipoBusqueda)
-                    .setInteger(1, idProvincia==null ? -1:idProvincia)
-                    .setInteger(2, idDistrito==null ? -1:idDistrito)
-                    .setString(3, fechaInicio)
-                    .setString(4, fechaFin)
-                    .setString(5, nombreArchivo)
-                    .setResultTransformer(Transformers.aliasToBean(TO_GestionCobranza.class))
-                    .list();
-            if(lista == null || lista.isEmpty()){
-                throw new ExceptionComercial("SIN RESULTADOS");
-            }
+      idGestionCobranza = s.createNativeQuery(
+              "select*from sp_cob_gestion_cobranza_detalle_guardar(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)", BigInteger.class)
+          .setParameter(0, servicioUsuario.getDniUsuario())
+          .setParameter(1, servicioUsuario.getUsuarioLogueado()).setParameter(2, idTipoGestionCobranzaT)
+          .setParameter(3, idProvincia == null ? -1 : idProvincia)
+          .setParameter(4, idDistrito == null ? -1 : idDistrito)
+          .setParameter(5, idSector == null ? -1 : idSector)
+          .setParameter(6, idCiclo == null ? -1 : idCiclo)
+          .setParameter(7, numZona == null ? -1 : numZona).setParameter(8, idSituacionConaguaT)
+          .setParameter(9, idClaseCategoriaT).setParameter(10, idModoConvenioT)
+          .setParameter(11, deudaMinima)
+          .setParameter(12, idProvinciaDet == null ? -1 : idProvinciaDet)
+          .setParameter(13, idDistritoDet == null ? -1 : idDistritoDet)
+          .setParameter(14, idCategoriaDet == null ? -1 : idCategoriaDet)
+          .setParameter(15, idSectorDet == null ? -1 : idSectorDet)
+          .setParameter(16, numCaso == null ? -1 : numCaso).setParameter(17, desCaso)
+          .setParameter(18, flagTotalizado != null && flagTotalizado)
+          .setParameter(19, flagArchivo)
+          .setParameter(20, !nombreArchivo.isEmpty() ? nombreArchivo : null)
+          .setParameter(21, cadenaSuministro) // se envia los suministros de la tabla detalle
+          .setParameter(22, recibosVencidos).uniqueResult();
 
-        } finally{
-            Sesion.cerrarSession(s);
-        }
-        return lista;
+      if (idGestionCobranza == null) {
+        throw new ExceptionComercial("SIN RESULTADOS");
+      }
+    } finally {
+      Sesion.cerrarSession(s);
     }
-    
-    @Override
-    public List<me_TableBeanBinding_Previo_Suministros_Reapertura> getListaSuministrosAlDiaParaReaperturas(int idProvincia, int idDistrito, String fechaPago) throws Exception {
-        List<me_TableBeanBinding_Previo_Suministros_Reapertura> lista = null;
-        Session s = null;
-        try{
-            s = Sesion.getSesionComercial();
-            lista = s.getNamedQuery("me_TableBeanBinding_Previo_Suministros_Reapertura.getPrevioSuministrosAlDiaParaReaperturas")
-                    .setInteger(0, idProvincia)
-                    .setInteger(1, idDistrito)
-                    .setString(2, fechaPago)
-                    .list();
-        }finally{
-            Sesion.cerrarSession(s);
-        }
-        
-        return lista;
+    return idGestionCobranza;
+  }
+
+  @Override
+  public List<TO_GestionCobranzaSeguimiento> gestionCobranzaSeguimiento(Long idGestionCobranza,
+      boolean recibosVencidos) {
+    Session s = null;
+    List<TO_GestionCobranzaSeguimiento> lista = new ArrayList<>();
+
+    try {
+      s = Sesion.getSesionComercial();
+
+      List<Object[]> resultados = s.createNativeQuery("select * from sp_cob_gestion_cobranza_seguimiento(?, ?)", Object[].class)
+          .setParameter(1, idGestionCobranza)
+          .setParameter(2, recibosVencidos)
+          .getResultList();
+
+      for (Object[] row : resultados) {
+        TO_GestionCobranzaSeguimiento item = new TO_GestionCobranzaSeguimiento();
+        int i = 0;
+        item.setNumInscripcion((BigInteger) row[i++]);
+        item.setIdCliente((String) row[i++]);
+        item.setNombreCliente((String) row[i++]);
+        item.setDireccionPredio((String) row[i++]);
+        item.setMesesDeudaInicial((Integer) row[i++]);
+        item.setSaldoInicial((BigDecimal) row[i++]);
+        item.setTotalSaldoInicial((BigDecimal) row[i++]);
+        item.setMesesDeudaActual((Integer) row[i++]);
+        item.setSaldoActual((BigDecimal) row[i++]);
+        item.setTotalSaldoActual((BigDecimal) row[i++]);
+        item.setDeudaCancelada((BigDecimal) row[i++]);
+        item.setTotalDeudaCancelada((BigDecimal) row[i++]);
+        item.setEficienciaIndividual((BigDecimal) row[i++]);
+        item.setEficienciaTotal((BigDecimal) row[i++]);
+        item.setDesProvincia((String) row[i++]);
+        item.setDesDistrito((String) row[i++]);
+        item.setDesCategoria((String) row[i++]);
+        item.setIdSector((Integer) row[i++]);
+        item.setZona((String) row[i++]);
+        item.setDeudaMinima((BigDecimal) row[i++]);
+        item.setFechaRegistro((String) row[i++]);
+        item.setDesCaso((String) row[i++]);
+        item.setFlagArchivo((Boolean) row[i++]);
+        item.setNombreArchivo((String) row[i++]);
+
+        lista.add(item);
+      }
+
+      if (lista.isEmpty()) {
+        throw new ExceptionComercial("SIN RESULTADOS");
+      }
+
+    } finally {
+      Sesion.cerrarSession(s);
     }
+
+    return lista;
+  }
+
+  @Override
+  public List<TO_GestionCobranza> gestionCobranzaBuscar(Integer tipoBusqueda, Integer idProvincia,
+      Integer idDistrito, String fechaInicio, String fechaFin, String nombreArchivo)
+      throws Exception {
+    Session s = null;
+    List<TO_GestionCobranza> lista = new ArrayList<>();
+
+    try {
+      s = Sesion.getSesionComercial();
+
+      List<Object[]> resultados = s.createNativeQuery("select * from sp_cob_gestion_cobranza_buscar(?,?,?,?,?,?)", Object[].class)
+          .setParameter(1, tipoBusqueda)
+          .setParameter(2, idProvincia == null ? -1 : idProvincia)
+          .setParameter(3, idDistrito == null ? -1 : idDistrito)
+          .setParameter(4, fechaInicio)
+          .setParameter(5, fechaFin)
+          .setParameter(6, nombreArchivo)
+          .getResultList();
+
+      for (Object[] row : resultados) {
+        TO_GestionCobranza item = new TO_GestionCobranza();
+        int i = 0;
+        item.setIdGestionCobranza((BigInteger) row[i++]);
+        item.setFechaRegistro((String) row[i++]);
+        item.setIdUsuarioGeneracion((String) row[i++]);
+        item.setNombreUsuarioGeneracion((String) row[i++]);
+        item.setTotalSuministro((Integer) row[i++]);
+        item.setTotalDeuda((BigDecimal) row[i++]);
+        item.setDesProvinciaDetalle((String) row[i++]);
+        item.setDesDistritoDetalle((String) row[i++]);
+        item.setDesCategoriaDetalle((String) row[i++]);
+        item.setIdSectorDetalle((Integer) row[i++]);
+        item.setFlagArchivo((Boolean) row[i++]);
+        item.setNombreArchivo((String) row[i++]);
+        lista.add(item);
+      }
+
+      if (lista.isEmpty()) {
+        throw new ExceptionComercial("SIN RESULTADOS");
+      }
+
+    } finally {
+      Sesion.cerrarSession(s);
+    }
+
+    return lista;
+  }
+
+  @Override
+  public List<me_TableBeanBinding_Previo_Suministros_Reapertura> getListaSuministrosAlDiaParaReaperturas(
+      int idProvincia, int idDistrito, String fechaPago) throws Exception {
+    List<me_TableBeanBinding_Previo_Suministros_Reapertura> lista = null;
+    Session s = null;
+    try {
+      s = Sesion.getSesionComercial();
+      lista = s.getNamedQuery(
+              "me_TableBeanBinding_Previo_Suministros_Reapertura.getPrevioSuministrosAlDiaParaReaperturas")
+          .setParameter(0, idProvincia).setParameter(1, idDistrito).setParameter(2, fechaPago).list();
+    } finally {
+      Sesion.cerrarSession(s);
+    }
+
+    return lista;
+  }
 }

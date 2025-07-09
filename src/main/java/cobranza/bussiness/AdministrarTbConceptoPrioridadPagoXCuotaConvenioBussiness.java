@@ -1,7 +1,4 @@
-/*
- * To change this template, choose Tools | Templates
- * and open the template in the editor.
- */
+
 package cobranza.bussiness;
 
 import cobranza.dao.AdministrarTbConceptoPrioridadPagoXCuotaConvenioDAOLocal;
@@ -10,11 +7,9 @@ import comercial.helper.Sesion;
 import java.util.ArrayList;
 import java.util.List;
 import org.hibernate.Session;
+import org.springframework.stereotype.Service;
 
-/**
- *
- * @author cesar
- */
+@Service
 public class AdministrarTbConceptoPrioridadPagoXCuotaConvenioBussiness implements AdministrarTbConceptoPrioridadPagoXCuotaConvenioBussinessLocal {
 
     @Override

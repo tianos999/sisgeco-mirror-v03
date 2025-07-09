@@ -3,6 +3,8 @@ package config.security;
 import java.util.Map;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.security.authentication.AuthenticationManager;
+import org.springframework.security.config.annotation.authentication.configuration.AuthenticationConfiguration;
 import org.springframework.security.config.annotation.method.configuration.EnableMethodSecurity;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
@@ -14,7 +16,6 @@ import org.springframework.security.web.access.expression.WebExpressionAuthoriza
 import seguridad.servicios.MyAuthenticationFailureHandler;
 import seguridad.servicios.MyAuthenticationProvider;
 import seguridad.servicios.MyAuthenticationSuccessHandler;
-import seguridad.servicios.MyUserDetailsService;
 
 @Configuration
 @EnableWebSecurity
@@ -61,14 +62,9 @@ public class SecurityConfig {
   }
 
   @Bean
-  public UserDetailsService userDetailsService() {
-    return new MyUserDetailsService();
-  }
-
-  @Bean
-  public MyAuthenticationProvider authenticationProvider() {
+  public MyAuthenticationProvider authenticationProvider(UserDetailsService userDetailsService) {
     MyAuthenticationProvider provider = new MyAuthenticationProvider();
-    provider.setUserDetailsService(userDetailsService());
+    provider.setUserDetailsService(userDetailsService);
     provider.setPasswordEncoder(passwordEncoder());
     return provider;
   }
@@ -97,5 +93,10 @@ public class SecurityConfig {
         "/login.htm?accdisabled=true"
     ));
     return handler;
+  }
+
+  @Bean
+  public AuthenticationManager authenticationManager(AuthenticationConfiguration authConfig) throws Exception {
+    return authConfig.getAuthenticationManager();
   }
 }

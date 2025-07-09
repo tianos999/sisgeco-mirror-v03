@@ -1,5 +1,6 @@
 package seguridad.servicios;
 
+import jakarta.servlet.FilterChain;
 import java.io.IOException;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
@@ -15,8 +16,9 @@ public class MyAuthenticationProcessingFilter extends UsernamePasswordAuthentica
 
   @Override
   protected void successfulAuthentication(HttpServletRequest request, HttpServletResponse response,
+      FilterChain chain,
       Authentication authResult) throws IOException, ServletException {
-    super.successfulAuthentication(request, response, authResult);
+    super.successfulAuthentication(request, response, chain, authResult);
   }
 
   @Override

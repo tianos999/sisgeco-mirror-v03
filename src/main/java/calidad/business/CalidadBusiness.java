@@ -1,8 +1,3 @@
-/*
- * To change this license header, choose License Headers in Project Properties.
- * To change this template file, choose Tools | Templates
- * and open the template in the editor.
- */
 package calidad.business;
 
 import calidad.dao.CalidadDAO;
@@ -33,31 +28,30 @@ import net.sf.json.JSONArray;
 import net.sf.json.JSONObject;
 import org.hibernate.Session;
 import org.hibernate.Transaction;
+import org.hibernate.query.Query;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
 import seguridad.servicios.ServicioUsuario;
 import servicio.ServicioListas;
 import to.TO_Respuesta;
 
-/**
- * @author cmop
- */
+@Service
 public class CalidadBusiness {
 
-  @Autowired
-  private ServicioUsuario servicioUsuario;
-  @Autowired
-  private CalidadDAO calidadDAO;
-  @Autowired
-  private ServicioListas servicioListas;
-  @Autowired
-  private TbControlCalidadPuntosFacadeLocal tbControlCalidadPuntosFacadeLocal;
-  private static Logger verlog = LoggerFactory.getLogger(CalidadBusiness.class);
-//    @Autowired
-//    private TbSectorAguaFacadeLocal tbSectorAguaFacadeLocal;
+  private static final Logger verlog = LoggerFactory.getLogger(CalidadBusiness.class);
 
-  public CalidadBusiness() {
+  private final ServicioUsuario servicioUsuario;
+  private final CalidadDAO calidadDAO;
+  private final ServicioListas servicioListas;
+
+  @Autowired
+  public CalidadBusiness(ServicioUsuario servicioUsuario, CalidadDAO calidadDAO,
+      ServicioListas servicioListas) {
+    this.servicioUsuario = servicioUsuario;
+    this.calidadDAO = calidadDAO;
+    this.servicioListas = servicioListas;
   }
 
   public TO_Respuesta guardarSuministroEnMuestreo(TbSuministro tbSuministro, Date fecha)
@@ -291,19 +285,22 @@ public class CalidadBusiness {
 
                   //System.out.println(">>>>>> SUMINISTRO = " + valores[0].trim() + " num_sector_agua" + num_sector_agua);
 
-                  var query = s.createMutationQuery("""
-                          INSERT INTO control_calidad.tb_control_calidad_puntos (
-                              id_codigo_punto, id_tipo_punto, id_zonal, id_localidad, id_provincia,
-                              id_distrito, id_sector, id_manzana, num_inscripcion, descripcion, ubicacion,
-                              campo1, campo2, fecha_registro, dni_usuario_reg, usuario_reg, observaciones
-                          ) VALUES (
-                              :codigoPunto, 3, :idZonal, :idLocalidad, :idProvincia, :idDistrito,
-                              :valor5, :valor3, :valor0, :valor1, :valor2,
-                              '', '', :fecha, :dniUsuario, :usuarioLogueado, ''
+                  String hql = """
+                          insert into TbControlCalidadPuntos (
+                              idCodigoPunto, idTipoPunto, idZonal, idLocalidad, idProvincia,
+                              idDistrito, idSector, idManzana, numInscripcion, descripcion, ubicacion,
+                              campo1, campo2, fechaRegistro, dniUsuarioReg, usuarioReg, observaciones,
+                              idCategoriaPuntoT, codigoSunass, numSectorAgua, numSectorComercial, direccion, codigoSiccal
                           )
-                      """);
+                          values (
+                              :codigoPunto, 3, :idZonal, :idLocalidad, :idProvincia,
+                              :idDistrito, :valor5, :valor3, :valor0, :valor1, :valor2,
+                              '', '', :fecha, :dniUsuario, :usuarioLogueado, '',
+                              '', '', -1, -1, '', ''
+                          )
+                      """;
 
-                  int agregadoPunto = query
+                  Integer agregadoPunto = s.createNativeQuery(sql, Integer.class)
                       .setParameter("codigoPunto", "RDN" + valores[0].trim())
                       .setParameter("idZonal", idZonal)
                       .setParameter("idLocalidad", idLocalidad)
@@ -336,11 +333,13 @@ public class CalidadBusiness {
 
                 //agregamos programa punto prueba para los parametros cloro residual, turbiedad, ph
                 for (int i = 1; i <= 3; i++) {
-                  s.createMutationQuery("""
+                  String hql = """
                               INSERT INTO control_calidad.tb_control_calidad_programa_puntos_prueba 
                               (numero_programa_detalle, codigo_parametro, fecha_programada)
                               VALUES (:numeroProgramaDetalle, :codigoParametro, :fechaProgramada)
-                          """)
+                          """;
+
+                  s.createNativeQuery(hql,  Object.class)
                       .setParameter("numeroProgramaDetalle", agregado_programa_punto)
                       .setParameter("codigoParametro", i)
                       .setParameter("fechaProgramada", inicio)
@@ -391,11 +390,14 @@ public class CalidadBusiness {
       Integer idDistrito, Integer idZonal, Integer categoriaPunto) {
     Session s = null;
     TO_Respuesta rpta = new TO_Respuesta();
+
     try {
       s = Sesion.getSesionComercial();
-      Map condiciones = new HashMap();
+
+      Map<String, Object> condiciones = new HashMap<>();
+
       switch (tipoBusquedad) {
-        case 1: //POR PROVINCIA Y DISTRITO
+        case 1: // POR PROVINCIA Y DISTRITO
           if (idProvincia > 0) {
             condiciones.put("idProvincia", idProvincia);
             condiciones.put("idDistrito", idDistrito);
@@ -405,19 +407,22 @@ public class CalidadBusiness {
           condiciones.put("idZonal", idZonal);
           break;
       }
+
       condiciones.put("idCategoriaPuntoT", String.valueOf(categoriaPunto));
 
-
       StringBuilder hql = new StringBuilder("from TbControlCalidadPuntos where 1=1");
-      for (Object key : condiciones.keySet()) {
+
+      for (String key : condiciones.keySet()) {
         hql.append(" and ").append(key).append(" = :").append(key);
       }
-      org.hibernate.query.Query<TbControlCalidadPuntos> query = s.createQuery(hql.toString(), TbControlCalidadPuntos.class);
-      for (Object entry : condiciones.entrySet()) {
+
+      Query<TbControlCalidadPuntos> query = s.createQuery(hql.toString(), TbControlCalidadPuntos.class);
+
+      for (Map.Entry<String, Object> entry : condiciones.entrySet()) {
         query.setParameter(entry.getKey(), entry.getValue());
       }
-      List<TbControlCalidadPuntos> listaBD = query.getResultList();
 
+      List<TbControlCalidadPuntos> listaBD = query.getResultList();
       JSONArray array = new JSONArray();
 
       for (TbControlCalidadPuntos o : listaBD) {
@@ -427,14 +432,17 @@ public class CalidadBusiness {
         jsono.put("descripcion", o.getDescripcion());
         array.add(jsono);
       }
+
       rpta.setData(array.toString());
       rpta.setId(TO_Respuesta.EXITO);
       rpta.setMensaje("Listado de Puntos");
+
     } catch (Exception e) {
       e.printStackTrace();
     } finally {
       Sesion.cerrarSession(s);
     }
+
     return rpta;
   }
 
@@ -444,8 +452,10 @@ public class CalidadBusiness {
 
     try {
       s = Sesion.getSesionComercial();
-      List<TbControlCalidadParametros> listaBD = s.createCriteria(TbControlCalidadParametros.class)
-          .addOrder(Order.asc("idAnalisis")).list();
+      List<TbControlCalidadParametros> listaBD = s.createQuery(
+          "from TbControlCalidadParametros order by idAnalisis",
+          TbControlCalidadParametros.class
+      ).getResultList();
       JSONArray array = new JSONArray();
 
       for (TbControlCalidadParametros o : listaBD) {

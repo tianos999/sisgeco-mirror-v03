@@ -17,12 +17,14 @@ import helper.Funciones;
 import java.util.List;
 import org.hibernate.Session;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
 import seguridad.servicios.ServicioUsuario;
 
 /**
  *
  * @author cesar
  */
+@Service
 public class BussinessAdministrarDescuentoPlanilla implements BussinessAdministrarDescuentoPlanillaLocal {
 
     @Autowired

@@ -18,7 +18,9 @@ import comercial.entity.TbSectorDesague;
 import comercial.entity.TbTablaTipo;
 import java.util.List;
 import org.hibernate.Session;
+import org.springframework.stereotype.Repository;
 
+@Repository
 public class MantenimientoTablasTipoDAO implements MantenimientoTablasTipoDAOLocal {
 
     // Add business logic below. (Right-click in editor and choose

@@ -69,6 +69,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.jdbc.datasource.DataSourceTransactionManager;
+import org.springframework.stereotype.Repository;
 import pojo.AmbitoTarifarioCategoriaVolumenesAsignados_TO;
 import pojo.ImporteGeneradosConsumoCategoria;
 import pojo.ImporteGeneradosSuministro;
@@ -83,6 +84,7 @@ import to.TO_AmbitoTarifarioCategoria;
 import to.TO_AmbitoTarifarioCategoriaVolumenesAsignados;
 import to.TO_AmbitoTarifarioTarifa;
 
+@Repository
 public class AdministrarTablasDAO implements AdministrarTablasDAOLocal {
 
     private static Logger verlog = LoggerFactory.getLogger(AdministrarTablasDAO.class);

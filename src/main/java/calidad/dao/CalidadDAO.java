@@ -1,8 +1,3 @@
-/*
- * To change this license header, choose License Headers in Project Properties.
- * To change this template file, choose Tools | Templates
- * and open the template in the editor.
- */
 package calidad.dao;
 
 import comercial.dao.entity.calidad.TbControlCalidadParametrosFacadeLocal;
@@ -33,38 +28,43 @@ import net.sf.json.JSONObject;
 import org.hibernate.Session;
 import org.hibernate.Transaction;
 import org.hibernate.query.NativeQuery;
-import org.hibernate.transform.Transformers;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Repository;
 import seguridad.servicios.ServicioUsuario;
 import servicio.ServicioListas;
 import to.TO_ControlCalidadPuntos;
 import to.TO_Respuesta;
 import to.TO_SuministroInspeccionCloroResidual;
 
-/**
- * @author Luis Gabriel
- */
+@Repository
 public class CalidadDAO {
 
+  private final TbControlCalidadParametrosFacadeLocal tbControlCalidadParametrosFacadeLocal;
+  private final TbControlCalidadProgramaFacadeLocal tbControlCalidadProgramaFacadeLocal;
+  private final TbControlCalidadProgramaPuntosFacadeLocal tbControlCalidadProgramaPuntosFacadeLocal;
+  private final TbControlCalidadProgramaPuntosPruebaFacadeLocal tbControlCalidadProgramaPuntosPruebaFacadeLocal;
+  private final TbControlCalidadProgramacionAnualFacadeLocal tbControlCalidadProgramacionAnualFacadeLocal;
+  private final TbControlCalidadPuntosFacadeLocal tbControlCalidadPuntosFacadeLocal;
+  private final ServicioListas servicioListas;
+  private final ServicioUsuario servicioUsuario;
+
   @Autowired
-  private TbControlCalidadParametrosFacadeLocal tbControlCalidadParametrosFacadeLocal;
-  @Autowired
-  private TbControlCalidadProgramaFacadeLocal tbControlCalidadProgramaFacadeLocal;
-  @Autowired
-  private TbControlCalidadProgramaPuntosFacadeLocal tbControlCalidadProgramaPuntosFacadeLocal;
-  @Autowired
-  private TbControlCalidadProgramaPuntosPruebaFacadeLocal tbControlCalidadProgramaPuntosPruebaFacadeLocal;
-  @Autowired
-  private TbControlCalidadProgramacionAnualFacadeLocal tbControlCalidadProgramacionAnualFacadeLocal;
-  @Autowired
-  private TbControlCalidadPuntosFacadeLocal tbControlCalidadPuntosFacadeLocal;
-  @Autowired
-  private ServicioListas servicioListas;
-  @Autowired
-  private ServicioUsuario servicioUsuario;
-//    @Autowired
-//    private BusinessAdministrarTablasLocal businessAdministrarTablasLocal;
-//    para TbControlCalidadParametros
+  public CalidadDAO(TbControlCalidadParametrosFacadeLocal tbControlCalidadParametrosFacadeLocal,
+      TbControlCalidadProgramaFacadeLocal tbControlCalidadProgramaFacadeLocal,
+      TbControlCalidadProgramaPuntosFacadeLocal tbControlCalidadProgramaPuntosFacadeLocal,
+      TbControlCalidadProgramaPuntosPruebaFacadeLocal tbControlCalidadProgramaPuntosPruebaFacadeLocal,
+      TbControlCalidadProgramacionAnualFacadeLocal tbControlCalidadProgramacionAnualFacadeLocal,
+      TbControlCalidadPuntosFacadeLocal tbControlCalidadPuntosFacadeLocal,
+      ServicioListas servicioListas, ServicioUsuario servicioUsuario) {
+    this.tbControlCalidadParametrosFacadeLocal = tbControlCalidadParametrosFacadeLocal;
+    this.tbControlCalidadProgramaFacadeLocal = tbControlCalidadProgramaFacadeLocal;
+    this.tbControlCalidadProgramaPuntosFacadeLocal = tbControlCalidadProgramaPuntosFacadeLocal;
+    this.tbControlCalidadProgramaPuntosPruebaFacadeLocal = tbControlCalidadProgramaPuntosPruebaFacadeLocal;
+    this.tbControlCalidadProgramacionAnualFacadeLocal = tbControlCalidadProgramacionAnualFacadeLocal;
+    this.tbControlCalidadPuntosFacadeLocal = tbControlCalidadPuntosFacadeLocal;
+    this.servicioListas = servicioListas;
+    this.servicioUsuario = servicioUsuario;
+  }
 
   public void crearControlCalidadParametros(TbControlCalidadParametros tbControlCalidadParametros)
       throws Exception {
@@ -605,12 +605,14 @@ public class CalidadDAO {
     TO_Respuesta rpta = new TO_Respuesta();
     try {
       s = Sesion.getSesionComercial();
-      List<TbControlCalidadParametros> listaBD = s.createSQLQuery(
-              "SELECT * FROM control_calidad.sp_cal_parametros_programados_by_fecha_punto(?,?)")
-          .addEntity(TbControlCalidadParametros.class)
-          .setDate(0, new Fecha(fechaProgramada).getDate())
-          .setString(1, idCodigoPunto)
-          .list();
+      List<TbControlCalidadParametros> listaBD = s
+          .createNativeQuery(
+              "SELECT * FROM control_calidad.sp_cal_parametros_programados_by_fecha_punto(:fecha, :codigoPunto)",
+              TbControlCalidadParametros.class
+          )
+          .setParameter("fecha", new Fecha(fechaProgramada).getDate())
+          .setParameter("codigoPunto", idCodigoPunto)
+          .getResultList();
       JSONArray array = new JSONArray();
       for (TbControlCalidadParametros o : listaBD) {
         JSONObject jsono = new JSONObject();
@@ -706,12 +708,15 @@ public class CalidadDAO {
     try {
       s = Sesion.getSesionComercial();
       //devuelve datos si no han ingresado datos en ese punto -ll- si devuele datos=no han ingresado datos (debe retornar false) --si devuleve vacio==ya ingresaron datos(debe retorna true)
-      List<TbControlCalidadParametros> listaBD = s.createSQLQuery(
-              "SELECT * FROM control_calidad.sp_cal_prueba_ya_ingresada_en_punto_by_fecha_programada(?,?)")
-          .addEntity(TbControlCalidadParametros.class)
-          .setDate(0, new Fecha(fechaProgramada).getDate())
-          .setString(1, idCodigoPunto)
-          .list();
+      List<TbControlCalidadParametros> listaBD = s
+          .createNativeQuery(
+              "SELECT * FROM control_calidad.sp_cal_prueba_ya_ingresada_en_punto_by_fecha_programada(:fecha, :codigoPunto)",
+              TbControlCalidadParametros.class
+          )
+          .setParameter("fecha", new Fecha(fechaProgramada).getDate())
+          .setParameter("codigoPunto", idCodigoPunto)
+          .getResultList();
+
       if (listaBD.isEmpty()) {
         rpta = true;
       }
@@ -732,62 +737,19 @@ public class CalidadDAO {
 
     try {
       s = Sesion.getSesionComercial();
-      retorno = (Integer) s.createSQLQuery(
-              "SELECT * FROM control_calidad.sp_cal_guardar_parametro_de_inspeccion_en_punto_fijo(?,?,?,?,?,?,?,?,?,?)")
-          .setDate(0, new Fecha(fechaProgramada).getDate())
-          .setString(1, idCodigoPunto)//String(1, idCodigoPunto)
-          .setLong(2, codigoParametro)
-          .setDate(3, fecha)
-          .setBigDecimal(4, valor)
-          .setString(5, hora.toUpperCase())
-          .setTimestamp(6, new Fecha().getDate())
-          .setString(7, servicioUsuario.getDniUsuario())
-          .setString(8, servicioUsuario.getUsuarioLogueado())
-          .setString(9, observacion)
-          .uniqueResult();
-    } catch (Exception e) {
-      e.printStackTrace();
-    } finally {
-      Sesion.cerrarSession(s);
-    }
-    return retorno;
-  }
-
-  public Boolean existePuntoEnProgramaPruebas(Date fechaProgramada, String idCodigoPunto,
-      Long codigoParametro) throws ParseException {
-    Session s = null;
-    Boolean rpta = false;
-    try {
-      s = Sesion.getSesionComercial();
-      List<TbControlCalidadProgramaPuntos> listaBD = s.createSQLQuery(
-              "SELECT * FROM control_calidad.sp_cal_buscar_punto_en_programa_pruebas(?,?,?)")
-          .addEntity(TbControlCalidadProgramaPuntos.class)
-          .setDate(0, fechaProgramada)
-          .setString(1, idCodigoPunto)
-          .setLong(2, codigoParametro)
-          .list();
-      if (!listaBD.isEmpty()) {//si devuelve resultados
-        rpta = true;
-      }
-    } catch (Exception e) {
-      e.printStackTrace();
-    } finally {
-      Sesion.cerrarSession(s);
-    }
-    return rpta;
-  }
-
-  public Integer guardarFechaDeProgramaByPuntoFechaProgramada(String fechaProgramada,
-      String idCodigoPunto) throws ParseException {
-    Session s = null;
-    Integer retorno = 0;
-    try {
-      s = Sesion.getSesionComercial();
-      retorno = (Integer) s.createSQLQuery(
-              "SELECT * FROM control_calidad.sp_cal_update_fecha_programa_by_fecha_programada_punto(?,?,?)")
-          .setDate(0, new Fecha(fechaProgramada).getDate())
-          .setString(1, idCodigoPunto)//String(1, idCodigoPunto)
-          .setDate(2, new Fecha().getDate())
+      retorno = s.createNativeQuery(
+              "SELECT * FROM control_calidad.sp_cal_guardar_parametro_de_inspeccion_en_punto_fijo(?,?,?,?,?,?,?,?,?,?)",
+              Integer.class)
+          .setParameter(0, new Fecha(fechaProgramada).getDate())
+          .setParameter(1, idCodigoPunto)//String(1, idCodigoPunto)
+          .setParameter(2, codigoParametro)
+          .setParameter(3, fecha)
+          .setParameter(4, valor)
+          .setParameter(5, hora.toUpperCase())
+          .setParameter(6, new Fecha().getDate())
+          .setParameter(7, servicioUsuario.getDniUsuario())
+          .setParameter(8, servicioUsuario.getUsuarioLogueado())
+          .setParameter(9, observacion)
           .uniqueResult();
     } catch (Exception e) {
       e.printStackTrace();

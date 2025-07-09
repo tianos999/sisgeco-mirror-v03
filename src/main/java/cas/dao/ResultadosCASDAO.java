@@ -18,6 +18,7 @@ import org.hibernate.Session;
 import org.hibernate.Transaction;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.core.userdetails.UserDetails;
+import org.springframework.stereotype.Repository;
 import pojo.TablaTemporal;
 import pojo.TbResultadoErrores;
 import pojo.TbResultadoS;
@@ -26,6 +27,7 @@ import pojo.TbResultadoS;
  *
  * @author jacosta
  */
+@Repository
 public class ResultadosCASDAO   implements ResultadosCASDAOLocal{
         
     @Override
@@ -64,8 +66,9 @@ public class ResultadosCASDAO   implements ResultadosCASDAOLocal{
         try {
             
             tx = s.beginTransaction();
-            TablaTemporal tablaTemporal=(TablaTemporal)s.getNamedQuery("TablaTemporal.CreaTablaTemp")
-                    .setString(0, SecurityContextHolder.getContext().getAuthentication()!=null?((UserDetails) SecurityContextHolder.getContext().getAuthentication().getPrincipal()).getUsername():"TestPrueba").setString(1, PropiedadesSistema.getIp()).setString(2, PropiedadesSistema.getHost()).uniqueResult();
+            TablaTemporal tablaTemporal = s.createNamedQuery("TablaTemporal.CreaTablaTemp",
+                    TablaTemporal.class)
+                    .setParameter(0, SecurityContextHolder.getContext().getAuthentication()!=null?((UserDetails) SecurityContextHolder.getContext().getAuthentication().getPrincipal()).getUsername():"TestPrueba").setParameter(1, PropiedadesSistema.getIp()).setParameter(2, PropiedadesSistema.getHost()).uniqueResult();
             Integer codigo = null;
             TbAccion accionBus = null;
             for (TbResultadoS obj : resultados) {
