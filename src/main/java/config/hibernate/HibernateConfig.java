@@ -4,8 +4,10 @@ import java.util.Properties;
 import javax.naming.NamingException;
 import javax.sql.DataSource;
 import org.hibernate.SessionFactory;
+import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.context.annotation.Primary;
 import org.springframework.jndi.JndiObjectFactoryBean;
 import org.springframework.orm.hibernate5.HibernateTransactionManager;
 import org.springframework.orm.hibernate5.LocalSessionFactoryBean;
@@ -26,7 +28,7 @@ public class HibernateConfig {
   }
 
   @Bean(name = "defaultSessionFactorySeguridad")
-  public LocalSessionFactoryBean sessionFactorySeguridad(DataSource seguridadComercialDataSource) {
+  public LocalSessionFactoryBean sessionFactorySeguridad(@Qualifier("seguridadDataSource") DataSource seguridadComercialDataSource) {
     LocalSessionFactoryBean sessionFactory = new LocalSessionFactoryBean();
     sessionFactory.setDataSource(seguridadComercialDataSource);
     sessionFactory.setPackagesToScan("seguridad.entity", "seguridad.pojo");
@@ -40,7 +42,7 @@ public class HibernateConfig {
 
   @Bean
   public HibernateTransactionManager transactionManagerSeguridad(
-      SessionFactory defaultSessionFactorySeguridad) {
+		  @Qualifier("defaultSessionFactorySeguridad") SessionFactory defaultSessionFactorySeguridad) {
     return new HibernateTransactionManager(defaultSessionFactorySeguridad);
   }
 }
