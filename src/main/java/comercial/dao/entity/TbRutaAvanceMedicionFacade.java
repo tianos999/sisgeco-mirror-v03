@@ -71,4 +71,10 @@ public class TbRutaAvanceMedicionFacade extends AbstractFacade<TbRutaAvanceMedic
         listaRutas = criteria.list();
         return listaRutas;
     }
+
+	@Override
+	public List<TbRutaAvanceMedicion> findRange(int[] range) {
+		// TODO Auto-generated method stub
+		return null;
+	}
 }

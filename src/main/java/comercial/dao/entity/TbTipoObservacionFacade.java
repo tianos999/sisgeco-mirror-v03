@@ -31,4 +31,10 @@ public class TbTipoObservacionFacade extends AbstractFacade<TbTipoObservacion> i
         }
         return lista;
     }
+
+	@Override
+	public List<TbTipoObservacion> findRange(int[] range) {
+		// TODO Auto-generated method stub
+		return null;
+	}
 }

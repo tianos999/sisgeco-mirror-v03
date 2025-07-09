@@ -5,6 +5,8 @@
 
 package comercial.dao.entity;
 
+import java.util.List;
+
 import comercial.entity.TbCuentaBancaria;
 
 /**
@@ -17,5 +19,11 @@ public class TbCuentaBancariaFacade extends AbstractFacade<TbCuentaBancaria> imp
     public TbCuentaBancariaFacade() {
         super(TbCuentaBancaria.class);
     }
+
+	@Override
+	public List<TbCuentaBancaria> findRange(int[] range) {
+		// TODO Auto-generated method stub
+		return null;
+	}
  
 }

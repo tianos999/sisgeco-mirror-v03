@@ -51,4 +51,10 @@ public class TbUbigeoFacade extends AbstractFacade<TbUbigeo> implements TbUbigeo
         return filtro.list();
         
     }
+
+	@Override
+	public List<TbUbigeo> findRange(int[] range) {
+		// TODO Auto-generated method stub
+		return null;
+	}
 }

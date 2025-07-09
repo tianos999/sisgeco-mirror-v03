@@ -5,6 +5,8 @@
 
 package comercial.dao.entity;
 
+import java.util.List;
+
 import comercial.entity.TbBanco;
 
 /**
@@ -16,5 +18,11 @@ public class TbBancoFacade extends AbstractFacade<TbBanco> implements TbBancoFac
     
     public TbBancoFacade() {
         super(TbBanco.class);
-    }    
+    }
+
+	@Override
+	public List<TbBanco> findRange(int[] range) {
+		// TODO Auto-generated method stub
+		return null;
+	}    
 }

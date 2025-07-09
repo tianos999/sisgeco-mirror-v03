@@ -51,4 +51,10 @@ public class TbCisternaPlacasFacade extends AbstractFacade<TbCisternaPlacas> imp
     		.setParameter("idTipoMedioDespachoT", idMedioDespachoT)
             .list();
     }
+
+	@Override
+	public List<TbCisternaPlacas> findRange(int[] range) {
+		// TODO Auto-generated method stub
+		return null;
+	}
 }

@@ -5,6 +5,8 @@
  */
 package comercial.dao.entity.facturacionelectronica;
 
+import java.util.List;
+
 import comercial.dao.entity.AbstractFacade;
 import comercial.entity.TbComprobantePagoDetalle;
 
@@ -17,4 +19,10 @@ public class TbComprobantePagoDetalleFacade extends AbstractFacade<TbComprobante
     public TbComprobantePagoDetalleFacade() {
         super(TbComprobantePagoDetalle.class);
     }
+
+	@Override
+	public List<TbComprobantePagoDetalle> findRange(int[] range) {
+		// TODO Auto-generated method stub
+		return null;
+	}
 }

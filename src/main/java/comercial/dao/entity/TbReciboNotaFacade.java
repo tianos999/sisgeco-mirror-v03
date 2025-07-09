@@ -1,6 +1,9 @@
 package comercial.dao.entity;
 
 import comercial.entity.TbNota;
+
+import java.util.List;
+
 import org.hibernate.Session;
 
 /**
@@ -62,4 +65,9 @@ public class TbReciboNotaFacade extends AbstractFacade<TbNota> implements TbReci
         }
         return codigoReciboNota;
     }
+	@Override
+	public List<TbNota> findRange(int[] range) {
+		// TODO Auto-generated method stub
+		return null;
+	}
 }

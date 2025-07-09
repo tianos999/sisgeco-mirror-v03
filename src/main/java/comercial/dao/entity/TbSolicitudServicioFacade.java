@@ -6,6 +6,8 @@
 package comercial.dao.entity;
 
 
+import java.util.List;
+
 import comercial.entity.TbSolicitudServicio;
 
 public class TbSolicitudServicioFacade extends AbstractFacade<TbSolicitudServicio> implements TbSolicitudServicioFacadeLocal {
@@ -13,5 +15,11 @@ public class TbSolicitudServicioFacade extends AbstractFacade<TbSolicitudServici
     public TbSolicitudServicioFacade() {
         super(TbSolicitudServicio.class);
     }
+
+	@Override
+	public List<TbSolicitudServicio> findRange(int[] range) {
+		// TODO Auto-generated method stub
+		return null;
+	}
 
 }

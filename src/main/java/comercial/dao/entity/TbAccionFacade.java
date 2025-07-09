@@ -4,6 +4,8 @@
  */
 package comercial.dao.entity;
 
+import java.util.List;
+
 import comercial.entity.TbAccion;
 
 /**
@@ -15,5 +17,11 @@ public class TbAccionFacade extends AbstractFacade<TbAccion> implements TbAccion
     public TbAccionFacade() {
         super(TbAccion.class);
     }
+
+	@Override
+	public List<TbAccion> findRange(int[] range) {
+		// TODO Auto-generated method stub
+		return null;
+	}
     
 }

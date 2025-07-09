@@ -3,6 +3,9 @@ package comercial.dao.entity;
 import comercial.entity.TbNota;
 import comercial.entity.TbReciboColateral;
 import comercial.helper.Parametro;
+
+import java.util.List;
+
 import org.hibernate.Session;
 
 /**
@@ -44,4 +47,10 @@ public class TbNotaFacade extends AbstractFacade<TbNota> implements TbNotaFacade
                 .setParameter("idTipoNota", (short)Parametro.IdTipoNotaT_PAGO.getInt())
                 .uniqueResult();
     }
+
+	@Override
+	public List<TbNota> findRange(int[] range) {
+		// TODO Auto-generated method stub
+		return null;
+	}
 }

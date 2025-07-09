@@ -6,6 +6,9 @@ package comercial.dao.entity;
 
 import comercial.entity.TbPeriodo;
 import org.hibernate.query.Query;
+
+import java.util.List;
+
 import org.hibernate.Session;
 import org.springframework.stereotype.Repository;
 
@@ -68,4 +71,10 @@ public class TbPeriodoFacade extends AbstractFacade<TbPeriodo> implements TbPeri
         return tbPeriodo;
 
     }
+
+	@Override
+	public List<TbPeriodo> findRange(int[] range) {
+		// TODO Auto-generated method stub
+		return null;
+	}
 }

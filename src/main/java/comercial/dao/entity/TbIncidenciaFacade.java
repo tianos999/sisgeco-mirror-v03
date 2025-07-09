@@ -5,6 +5,8 @@
  */
 package comercial.dao.entity;
 
+import java.util.List;
+
 import comercial.entity.TbIncidencia;
 
 /**
@@ -16,4 +18,10 @@ public class TbIncidenciaFacade extends AbstractFacade<TbIncidencia> implements 
     public TbIncidenciaFacade() {
         super(TbIncidencia.class);
     }
+
+	@Override
+	public List<TbIncidencia> findRange(int[] range) {
+		// TODO Auto-generated method stub
+		return null;
+	}
 }

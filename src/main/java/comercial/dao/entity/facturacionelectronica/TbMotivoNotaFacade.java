@@ -46,4 +46,10 @@ public class TbMotivoNotaFacade extends AbstractFacade<TbMotivoNota> implements 
         filtro.setResultTransformer(new AliasToBeanResultTransformer(TO_MotivoNota.class));
         return filtro.list();
     }
+
+	@Override
+	public List<TbMotivoNota> findRange(int[] range) {
+		// TODO Auto-generated method stub
+		return null;
+	}
 }

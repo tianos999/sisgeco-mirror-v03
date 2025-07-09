@@ -7,6 +7,9 @@ package comercial.dao.entity;
 import comercial.entity.TbCarteraDetalle;
 import exceptions.ExceptionComercial;
 import org.hibernate.query.Query;
+
+import java.util.List;
+
 import org.hibernate.Session;
 
 /**
@@ -47,4 +50,10 @@ public class TbCarteraDetalleFacade extends AbstractFacade<TbCarteraDetalle> imp
         tbCarteraDetalle = (TbCarteraDetalle) cq.uniqueResult();
         return tbCarteraDetalle;
     }
+
+	@Override
+	public List<TbCarteraDetalle> findRange(int[] range) {
+		// TODO Auto-generated method stub
+		return null;
+	}
 }

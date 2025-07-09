@@ -25,5 +25,11 @@ public class TbChoferCisternaFacade extends AbstractFacade<TbChoferCisterna> imp
     	
         return s.createQuery(hql, TbChoferCisterna.class).list();
     }
+
+	@Override
+	public List<TbChoferCisterna> findRange(int[] range) {
+		// TODO Auto-generated method stub
+		return null;
+	}
     
 }

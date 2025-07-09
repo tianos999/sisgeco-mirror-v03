@@ -54,5 +54,11 @@ public class TbDiametroEjecutorFacade extends AbstractFacade<TbDiametroEjecutor>
         
         return lista;
     }
+
+	@Override
+	public List<TbDiametroEjecutor> findRange(int[] range) {
+		// TODO Auto-generated method stub
+		return null;
+	}
     
 }

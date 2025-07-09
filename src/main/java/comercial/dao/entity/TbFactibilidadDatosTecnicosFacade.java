@@ -69,4 +69,10 @@ public class TbFactibilidadDatosTecnicosFacade extends AbstractFacade<TbFactibil
             listaTipo.add(parametro);
         }
     }
+
+	@Override
+	public List<TbFactibilidadDatosTecnicos> findRange(int[] range) {
+		// TODO Auto-generated method stub
+		return null;
+	}
 }

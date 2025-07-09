@@ -4,6 +4,8 @@
  */
 package comercial.dao.entity;
 
+import java.util.List;
+
 import comercial.entity.TbSustentoCambio;
 
 
@@ -12,5 +14,11 @@ public class TbSustentoCambioFacade extends AbstractFacade<TbSustentoCambio> imp
     public TbSustentoCambioFacade() {
         super(TbSustentoCambio.class);
     }
+
+	@Override
+	public List<TbSustentoCambio> findRange(int[] range) {
+		// TODO Auto-generated method stub
+		return null;
+	}
     
 }

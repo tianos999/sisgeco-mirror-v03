@@ -129,4 +129,11 @@ public class TbDiasNegociacionFacade extends AbstractFacade<TbDiasNegociacion> i
         }
         return diasNegociacion;
     }
+
+
+	@Override
+	public List<TbDiasNegociacion> findRange(int[] range) {
+		// TODO Auto-generated method stub
+		return null;
+	}
 }

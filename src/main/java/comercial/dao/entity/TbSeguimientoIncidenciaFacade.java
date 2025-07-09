@@ -35,4 +35,10 @@ public class TbSeguimientoIncidenciaFacade extends AbstractFacade<TbSeguimientoI
         return lista;
     }
 
+	@Override
+	public List<TbSeguimientoIncidencia> findRange(int[] range) {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
 }

@@ -33,4 +33,10 @@ public class TbFactibilidadFacade extends AbstractFacade<TbFactibilidad> impleme
 
         return factibilidad;
     }
+
+	@Override
+	public List<TbFactibilidad> findRange(int[] range) {
+		// TODO Auto-generated method stub
+		return null;
+	}
 }

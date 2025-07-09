@@ -6,6 +6,9 @@ package comercial.dao.entity;
 
 import comercial.entity.TbPredioDeudasPendientesRecibos;
 import exceptions.ExceptionRecaudacion;
+
+import java.util.List;
+
 import org.hibernate.HibernateException;
 import org.hibernate.Session;
 
@@ -40,4 +43,10 @@ public class TbPredioDeudasPendientesRecibosFacade extends AbstractFacade<TbPred
         }
         return tbPredioDeudasPendientesRecibos;
     }
+
+	@Override
+	public List<TbPredioDeudasPendientesRecibos> findRange(int[] range) {
+		// TODO Auto-generated method stub
+		return null;
+	}
 }

@@ -1,6 +1,9 @@
 package comercial.dao.entity;
 
 import static comercial.dao.entity.AbstractFacade.verlog;
+
+import java.util.List;
+
 import comercial.entity.TbComprobantePago;
 import comercial.entity.TbNota;
 import org.hibernate.Session;
@@ -65,5 +68,11 @@ public class TbReciboElectronicoFacade extends AbstractFacade<TbComprobantePago>
         }
         return codigoReciboEle;
     }
+
+	@Override
+	public List<TbComprobantePago> findRange(int[] range) {
+		// TODO Auto-generated method stub
+		return null;
+	}
     
 }

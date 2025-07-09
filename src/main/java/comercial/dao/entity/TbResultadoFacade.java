@@ -28,5 +28,11 @@ public class TbResultadoFacade extends AbstractFacade<TbResultados> implements T
         }
         return lista;
     }
+
+	@Override
+	public List<TbResultados> findRange(int[] range) {
+		// TODO Auto-generated method stub
+		return null;
+	}
     
 }

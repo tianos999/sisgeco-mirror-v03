@@ -148,4 +148,10 @@ public class TbSuministroUsuarioFacade extends AbstractFacade<TbSuministroTitula
         
         return tbSuministroTitular;
     }
+
+	@Override
+	public List<TbSuministroTitular> findRange(int[] range) {
+		// TODO Auto-generated method stub
+		return null;
+	}
 }

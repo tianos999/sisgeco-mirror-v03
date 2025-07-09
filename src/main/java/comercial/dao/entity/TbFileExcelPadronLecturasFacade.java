@@ -4,6 +4,8 @@
  */
 package comercial.dao.entity;
 
+import java.util.List;
+
 import comercial.entity.TbFileExcelPadronLecturas;
 
 /**
@@ -15,5 +17,11 @@ public class TbFileExcelPadronLecturasFacade extends AbstractFacade<TbFileExcelP
     public TbFileExcelPadronLecturasFacade() {
         super(TbFileExcelPadronLecturas.class);
     }
+
+	@Override
+	public List<TbFileExcelPadronLecturas> findRange(int[] range) {
+		// TODO Auto-generated method stub
+		return null;
+	}
     
 }

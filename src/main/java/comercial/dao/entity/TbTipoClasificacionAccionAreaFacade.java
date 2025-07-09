@@ -105,4 +105,9 @@ public class TbTipoClasificacionAccionAreaFacade extends AbstractFacade<TbTipoCl
         
         return lista;
     }
+	@Override
+	public List<TbTipoClasificacionAccionArea> findRange(int[] range) {
+		// TODO Auto-generated method stub
+		return null;
+	}
 }

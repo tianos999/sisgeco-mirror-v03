@@ -4,6 +4,8 @@
  */
 package comercial.dao.entity;
 
+import java.util.List;
+
 import comercial.entity.TbPredioTitular;
 
 /**
@@ -14,7 +16,13 @@ public class TbPredioTitularFacade extends AbstractFacade<TbPredioTitular> imple
 
     public TbPredioTitularFacade() {
         super(TbPredioTitular.class);
-    }  
+    }
+
+	@Override
+	public List<TbPredioTitular> findRange(int[] range) {
+		// TODO Auto-generated method stub
+		return null;
+	}  
     
     
 }

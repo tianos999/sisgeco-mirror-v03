@@ -4,6 +4,8 @@
  */
 package comercial.dao.entity;
 
+import java.util.List;
+
 import comercial.entity.TbMetas;
 
 /**
@@ -15,4 +17,10 @@ public class TbMetasFacade extends AbstractFacade<TbMetas> implements TbMetasFac
     public TbMetasFacade(){
         super(TbMetas.class);
     }
+
+	@Override
+	public List<TbMetas> findRange(int[] range) {
+		// TODO Auto-generated method stub
+		return null;
+	}
 }

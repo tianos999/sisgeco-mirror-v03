@@ -5,6 +5,8 @@
 
 package comercial.dao.entity;
 
+import java.util.List;
+
 import comercial.entity.TbConexionAgua;
 
 /**
@@ -17,5 +19,11 @@ public class TbConexionAguaFacade extends AbstractFacade<TbConexionAgua> impleme
     public TbConexionAguaFacade() {
         super(TbConexionAgua.class);
     }
+
+	@Override
+	public List<TbConexionAgua> findRange(int[] range) {
+		// TODO Auto-generated method stub
+		return null;
+	}
 
 }
