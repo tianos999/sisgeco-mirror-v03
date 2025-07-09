@@ -10,12 +10,14 @@ import exceptions.ExceptionComercial;
 import java.util.ArrayList;
 import java.util.List;
 import org.hibernate.query.Query;
+import org.springframework.stereotype.Repository;
 import org.hibernate.Session;
 
 /**
  *
  * @author pablojesus
  */
+@Repository
 public class TbTipoReclamoProblemaFacade extends AbstractFacade<TbTipoReclamoProblema> implements TbTipoReclamoProblemaFacadeLocal {
     
     public TbTipoReclamoProblemaFacade() {

@@ -4,8 +4,10 @@ import comercial.entity.TbClienteMedidorHistorico;
 import comercial.entity.TbMedidor;
 import comercial.entity.TbMedidoresRobados;
 import org.hibernate.query.Query;
+import org.springframework.stereotype.Repository;
 import org.hibernate.Session;
 
+@Repository
 public class TbMedidorFacade extends AbstractFacade<TbMedidor> implements TbMedidorFacadeLocal {
     
     public TbMedidorFacade() {

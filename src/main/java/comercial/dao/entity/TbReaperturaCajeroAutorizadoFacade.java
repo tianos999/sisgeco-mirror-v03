@@ -7,11 +7,13 @@ import java.util.List;
 import org.hibernate.HibernateException;
 import org.hibernate.Session;
 import org.hibernate.Transaction;
+import org.springframework.stereotype.Repository;
 
 /**
  *
  * @author jacos
  */
+@Repository
 public class TbReaperturaCajeroAutorizadoFacade extends AbstractFacade<TbReaperturaCajeroAutorizado> implements TbReaperturaCajeroAutorizadoFacadeLocal {
     public TbReaperturaCajeroAutorizadoFacade() {
         super(TbReaperturaCajeroAutorizado.class);

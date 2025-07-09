@@ -49,6 +49,7 @@ import org.springframework.web.servlet.view.JstlView;
     "service",
     "servicio",
     "sisgeco",
+    "sisgeco.seguridad.delegate",
     "tareasprogramada",
     "tesoreria",
     "to",

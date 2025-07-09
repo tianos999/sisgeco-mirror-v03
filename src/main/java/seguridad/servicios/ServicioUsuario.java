@@ -14,6 +14,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.context.annotation.Lazy;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.context.SecurityContextHolder;
@@ -26,22 +27,25 @@ import sisgeco.seguridad.entity.TbUsuarioZonal;
 
 @Service
 public class ServicioUsuario {
-
-  private final SeguridadDelegate miGestionDelegateSeguridad;
-
-  private final servicio.ServicioListas servicioListas;
+	@Autowired
+	private SeguridadDelegate miGestionDelegateSeguridad;
+	@Autowired
+	private servicio.ServicioListas servicioListas;
 
   @Value("${entorno}")
   private String entorno;
 
   private static final Logger verlog = LoggerFactory.getLogger(ServicioUsuario.class);
-
+  
+  
+  // JAFETH
+  /*
   @Autowired
-  public ServicioUsuario(SeguridadDelegate miGestionDelegateSeguridad,
-      servicio.ServicioListas servicioListas) {
+  public ServicioUsuario(SeguridadDelegate miGestionDelegateSeguridad, @Lazy servicio.ServicioListas servicioListas) {
     this.miGestionDelegateSeguridad = miGestionDelegateSeguridad;
     this.servicioListas = servicioListas;
   }
+  */
 
   public String getUsuarioLogueado() {
     return this.getUsuario().getNombreCalculado();

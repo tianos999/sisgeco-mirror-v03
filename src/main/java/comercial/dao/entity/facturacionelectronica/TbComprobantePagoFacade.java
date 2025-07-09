@@ -11,11 +11,14 @@ import comercial.entity.TbComprobantePago;
 import java.util.List;
 
 import org.hibernate.Session;
+import org.springframework.stereotype.Repository;
+import org.springframework.stereotype.Service;
 
 /**
  *
  * @author jacostap
  */
+@Repository
 public class TbComprobantePagoFacade extends AbstractFacade<TbComprobantePago> implements TbComprobantePagoFacadeLocal{
 
     public TbComprobantePagoFacade() {

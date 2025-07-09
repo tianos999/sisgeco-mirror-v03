@@ -10,6 +10,8 @@ import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.core.GrantedAuthority;
 import org.springframework.stereotype.Component;
+import org.springframework.stereotype.Service;
+
 import pojo.Usuario;
 import seguridad.pojo.PojoSeguridadMensaje;
 import seguridad.pojo.se_TableBeanBinding_UsuariosPorSistema;
@@ -29,7 +31,7 @@ import sisgeco.seguridad.pojo.UsuarioPojo;
 import sisgeco.seguridad.pojo.UsuarioRol;
 import to.TO_UserSistema;
 
-@Component
+@Service
 public class SeguridadDelegate {
 
   @Autowired

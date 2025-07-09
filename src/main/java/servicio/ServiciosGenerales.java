@@ -6,12 +6,15 @@
 
 package servicio;
 
+import org.springframework.stereotype.Service;
+
 import catastro.delegate.DelegateCatastro;
 
 /**
  *
  * @author jacostap
  */
+@Service
 public class ServiciosGenerales {
     private DelegateCatastro myDelegateCatastro;
 

@@ -2,11 +2,13 @@ package comercial.dao.entity;
 
 import comercial.entity.TbRecaudador;
 import org.hibernate.Session;
+import org.springframework.stereotype.Repository;
 
 /**
  *
  * @author pablojesus
  */
+@Repository
 public class TbRecaudadorFacade extends AbstractFacade<TbRecaudador> implements TbRecaudadorFacadeLocal {
 
     public TbRecaudadorFacade() {

@@ -8,12 +8,14 @@ package comercial.dao.entity;
 import comercial.entity.TbSeguimientoIncidencia;
 import java.util.List;
 import org.hibernate.query.Query;
+import org.springframework.stereotype.Repository;
 import org.hibernate.Session;
 
 /**
  *
  * @author aandres
  */
+@Repository
 public class TbSeguimientoIncidenciaFacade extends AbstractFacade<TbSeguimientoIncidencia> implements TbSeguimientoIncidenciaFacadeLocal {
 
     public TbSeguimientoIncidenciaFacade() {

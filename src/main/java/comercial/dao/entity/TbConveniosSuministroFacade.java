@@ -12,11 +12,13 @@ import org.hibernate.FetchMode;
 import org.hibernate.Session;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.stereotype.Repository;
 
 /**
  *
  * @author jacosta
  */
+@Repository
 public class TbConveniosSuministroFacade extends AbstractFacade<TbConveniosSuministro> implements TbConveniosSuministroFacadeLocal {
 
     private static Logger verlog = LoggerFactory.getLogger(TbConveniosSuministroFacade.class);

@@ -14,11 +14,13 @@ import java.util.List;
 import org.hibernate.FetchMode;
 import org.hibernate.Session;
 import org.hibernate.query.Query;
+import org.springframework.stereotype.Repository;
 
 /**
  *
  * @author jacosta
  */
+@Repository
 public class TbCompraValesFacade extends AbstractFacade<TbCompraVales> implements TbCompraValesFacadeLocal {
 
     public TbCompraValesFacade() {

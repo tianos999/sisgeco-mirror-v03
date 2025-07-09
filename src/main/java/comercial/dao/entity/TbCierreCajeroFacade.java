@@ -19,11 +19,13 @@ import org.hibernate.HibernateException;
 import org.hibernate.Session;
 import org.hibernate.Transaction;
 import org.hibernate.query.Query;
+import org.springframework.stereotype.Repository;
 
 /**
  *
  * @author pablojesus
  */
+@Repository
 public class TbCierreCajeroFacade extends AbstractFacade<TbCierreCajero> implements TbCierreCajeroFacadeLocal {
 
     public TbCierreCajeroFacade() {

@@ -7,12 +7,14 @@ package comercial.dao.entity;
 import comercial.entity.TbFactibilidad;
 import java.util.List;
 import org.hibernate.query.Query;
+import org.springframework.stereotype.Repository;
 import org.hibernate.Session;
 
 /**
  *
  * @author luico
  */
+@Repository
 public class TbFactibilidadFacade extends AbstractFacade<TbFactibilidad> implements TbFactibilidadFacadeLocal {
 
     public TbFactibilidadFacade() {

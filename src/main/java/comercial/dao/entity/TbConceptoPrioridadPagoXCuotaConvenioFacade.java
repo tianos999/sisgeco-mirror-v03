@@ -2,9 +2,11 @@ package comercial.dao.entity;
 
 import comercial.entity.TbConceptoPrioridadPagoXCuotaConvenio;
 import java.util.List;
+
+import org.springframework.stereotype.Repository;
 import org.springframework.stereotype.Service;
 
-@Service
+@Repository
 public class TbConceptoPrioridadPagoXCuotaConvenioFacade extends
     AbstractFacade<TbConceptoPrioridadPagoXCuotaConvenio> implements
     TbConceptoPrioridadPagoXCuotaConvenioFacadeLocal {

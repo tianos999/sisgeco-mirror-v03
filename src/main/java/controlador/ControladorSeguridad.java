@@ -37,7 +37,7 @@ import to.TO_UserSistema;
  *
  * @author Propietario
  */
-@Controller
+@Controller("controladorSeguridadControlador")
 public class ControladorSeguridad {
 
     @Autowired

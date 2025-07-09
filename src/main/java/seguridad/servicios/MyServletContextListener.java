@@ -12,10 +12,13 @@ import jakarta.servlet.ServletContextEvent;
 import jakarta.servlet.ServletContextListener;
 import org.hibernate.Session;
 import org.slf4j.LoggerFactory;
+import org.springframework.stereotype.Repository;
+
 import reclamos.business.ProblemasBusiness;
 import reclamos.business.ReclamosBusiness;
 import servicio.ServicioListas;
 
+@Repository
 public class MyServletContextListener implements ServletContextListener {
 
   @Override

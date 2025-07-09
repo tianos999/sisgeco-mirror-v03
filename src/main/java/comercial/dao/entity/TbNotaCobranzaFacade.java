@@ -21,6 +21,8 @@ import org.hibernate.Session;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Repository;
+
 import pojo.CuentaCorrienteDetalle;
 import pojo.NotaCobranza;
 import pojo.RecaudacionDiaria;
@@ -30,6 +32,7 @@ import servicio.ServicioParametros;
  *
  * @author jacostap
  */
+@Repository
 public class TbNotaCobranzaFacade extends AbstractFacade<TbNotaCobranza> implements TbNotaCobranzaFacadeLocal {
 
     private static Logger verlog = LoggerFactory.getLogger(TbNotaCobranzaFacade.class);

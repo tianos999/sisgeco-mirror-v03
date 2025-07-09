@@ -7,11 +7,13 @@ import java.util.List;
 import org.hibernate.FetchMode;
 import org.hibernate.HibernateException;
 import org.hibernate.Session;
+import org.springframework.stereotype.Repository;
 
 /**
  *
  * @author cesar
  */
+@Repository
 public class TbReciboFacturacionCargosFacade extends AbstractFacade<TbReciboFacturacionCargos> implements TbReciboFacturacionCargosFacadeLocal {
 
     public TbReciboFacturacionCargosFacade() {

@@ -8,8 +8,9 @@ package comercial.dao.entity;
 import comercial.entity.TbSectorComercial;
 import java.util.List;
 import org.hibernate.Session;
+import org.springframework.stereotype.Repository;
 
-
+@Repository
 public class TbSectorFacade extends AbstractFacade<TbSectorComercial> implements TbSectorFacadeLocal {
 
     public TbSectorFacade() {

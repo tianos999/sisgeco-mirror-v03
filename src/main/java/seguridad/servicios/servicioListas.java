@@ -5,7 +5,7 @@ import org.springframework.stereotype.Service;
 import sisgeco.seguridad.delegate.SeguridadDelegate;
 import sisgeco.seguridad.entity.TbMotivoBloqueo;
 
-@Service
+@Service("servicioListasSeguridad")
 public class servicioListas {
 
   private SeguridadDelegate gestionDelegate;

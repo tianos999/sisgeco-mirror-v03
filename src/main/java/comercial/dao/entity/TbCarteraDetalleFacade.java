@@ -7,6 +7,7 @@ package comercial.dao.entity;
 import comercial.entity.TbCarteraDetalle;
 import exceptions.ExceptionComercial;
 import org.hibernate.query.Query;
+import org.springframework.stereotype.Repository;
 
 import java.util.List;
 
@@ -16,6 +17,7 @@ import org.hibernate.Session;
  *
  * @author pjatoche
  */
+@Repository
 public class TbCarteraDetalleFacade extends AbstractFacade<TbCarteraDetalle> implements TbCarteraDetalleFacadeLocal {
 
     public TbCarteraDetalleFacade() {

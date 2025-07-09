@@ -11,12 +11,13 @@ import java.util.List;
 
 import org.hibernate.Session;
 import org.springframework.stereotype.Repository;
+import org.springframework.stereotype.Service;
 
 /**
  *
  * @author luico
  */
-@Repository
+@Repository("TbPeriodoFacadeComercial")
 public class TbPeriodoFacade extends AbstractFacade<TbPeriodo> implements TbPeriodoFacadeLocal {
 
     public TbPeriodoFacade() {

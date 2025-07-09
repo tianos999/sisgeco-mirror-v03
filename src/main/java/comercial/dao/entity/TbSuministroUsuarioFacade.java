@@ -9,6 +9,8 @@ import org.hibernate.Session;
 import org.hibernate.Transaction;
 import org.hibernate.query.Query;
 import org.hibernate.transform.Transformers;
+import org.springframework.stereotype.Repository;
+
 import pojo.ca_TableBeanBinding_Suministros_x_CodCastastral;
 import to.TO_TableBeanBinding_SumiUsuario;
 
@@ -16,6 +18,7 @@ import to.TO_TableBeanBinding_SumiUsuario;
  *
  * @author USUARIO
  */
+@Repository
 public class TbSuministroUsuarioFacade extends AbstractFacade<TbSuministroTitular> implements TbSuministroUsuarioFacadeLocal {
 
     public TbSuministroUsuarioFacade() {

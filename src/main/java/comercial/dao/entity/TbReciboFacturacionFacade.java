@@ -7,11 +7,13 @@ import exceptions.ExceptionRecaudacion;
 import java.util.List;
 import org.hibernate.HibernateException;
 import org.hibernate.Session;
+import org.springframework.stereotype.Repository;
 
 /**
  *
  * @author jacosta
  */
+@Repository
 public class TbReciboFacturacionFacade extends AbstractFacade<TbReciboFacturacion> implements TbReciboFacturacionFacadeLocal {
 
     public TbReciboFacturacionFacade() {

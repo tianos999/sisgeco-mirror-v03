@@ -10,10 +10,13 @@ import helperWeb.NombreTabla;
 import java.util.ArrayList;
 import java.util.List;
 
+import org.springframework.stereotype.Service;
+
 /**
  *
  * @author JACOSTA
  */
+@Service
 public class ServicioDescObjetoTipo {
 
     public ServicioDescObjetoTipo() {

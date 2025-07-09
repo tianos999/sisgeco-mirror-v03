@@ -11,12 +11,16 @@ import java.util.List;
 import org.hibernate.Session;
 import org.hibernate.query.Query;
 import org.hibernate.transform.AliasToBeanResultTransformer;
+import org.springframework.stereotype.Repository;
+import org.springframework.stereotype.Service;
+
 import to.TO_MotivoNota;
 
 /**
  *
  * @author Angel
  */
+@Repository
 public class TbMotivoNotaFacade extends AbstractFacade<TbMotivoNota> implements TbMotivoNotaFacadeLocal {
 
     public TbMotivoNotaFacade() {

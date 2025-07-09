@@ -9,6 +9,7 @@ import java.util.List;
 
 import org.hibernate.Session;
 import org.springframework.stereotype.Repository;
+import org.springframework.stereotype.Service;
 
 import comercial.entity.TbHisconsfac;
 

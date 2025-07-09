@@ -7,11 +7,13 @@ package comercial.dao.entity;
 import comercial.entity.TbTipoClasificacionAccionArea;
 import java.util.List;
 import org.hibernate.Session;
+import org.springframework.stereotype.Repository;
 
 /**
  *
  * @author JACOSTA
  */
+@Repository
 public class TbTipoClasificacionAccionAreaFacade extends AbstractFacade<TbTipoClasificacionAccionArea> implements TbTipoClasificacionAccionAreaFacadeLocal{
     
     public TbTipoClasificacionAccionAreaFacade(){

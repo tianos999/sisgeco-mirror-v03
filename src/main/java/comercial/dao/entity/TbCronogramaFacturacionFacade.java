@@ -8,11 +8,13 @@ import comercial.entity.TbCronogramaFacturacion;
 import comercial.entity.TbCronogramaFacturacionPK;
 import java.util.List;
 import org.hibernate.Session;
+import org.springframework.stereotype.Repository;
 
 /**
  *
  * @author USUARIO
  */
+@Repository
 public class TbCronogramaFacturacionFacade extends AbstractFacade<TbCronogramaFacturacion> implements TbCronogramaFacturacionFacadeLocal {
 
     public TbCronogramaFacturacionFacade() {

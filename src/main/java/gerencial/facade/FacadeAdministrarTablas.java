@@ -11,6 +11,9 @@ import comercial.entity.TbZonalCoordinadorComercial;
 import comercial.entity.TbZonalJefe;
 import gerencial.business.BusinessAdministrarTablasLocal;
 import java.util.List;
+
+import org.springframework.stereotype.Service;
+
 import pojo.TableBeanBinding_IngresosDiariosPorZonal;
 import to.TO_ConsumosExtras;
 import to.TO_IngresosDiariosMetasPorZonales;
@@ -20,6 +23,7 @@ import to.TO_MetasZonales;
  *
  * @author pk
  */
+@Service("facadeAdministrarTablasGerencial")
 public class FacadeAdministrarTablas implements FacadeAdministrarTablasLocal{
     
     BusinessAdministrarTablasLocal businessAdministrarTablasLocal;

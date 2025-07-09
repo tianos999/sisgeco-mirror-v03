@@ -6,12 +6,16 @@ package comercial.dao.entity;
 
 import java.util.List;
 
+import org.springframework.stereotype.Repository;
+import org.springframework.stereotype.Service;
+
 import comercial.entity.TbAmbitoTarifarioCategoria;
 
 /**
  *
  * @author USUARIO
  */
+@Repository
 public class TbAmbitoTarifarioCategoriaFacade extends AbstractFacade<TbAmbitoTarifarioCategoria> implements TbAmbitoTarifarioCategoriaFacadeLocal {
 
     public TbAmbitoTarifarioCategoriaFacade() {

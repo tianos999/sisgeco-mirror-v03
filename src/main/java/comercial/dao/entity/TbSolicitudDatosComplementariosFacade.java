@@ -8,12 +8,14 @@ import comercial.entity.TbSolicitudDatosComplementarios;
 import java.util.List;
 import jakarta.ejb.Stateless;
 import org.hibernate.Session;
+import org.springframework.stereotype.Repository;
 
 /**
  *
  * @author pablojesus
  */
 @Stateless
+@Repository
 public class TbSolicitudDatosComplementariosFacade extends AbstractFacade<TbSolicitudDatosComplementarios> implements TbSolicitudDatosComplementariosFacadeLocal {
 
     public TbSolicitudDatosComplementariosFacade() {

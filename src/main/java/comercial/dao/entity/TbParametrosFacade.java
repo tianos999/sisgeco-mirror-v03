@@ -6,11 +6,13 @@ import java.util.List;
 
 import org.hibernate.Session;
 import org.hibernate.query.Query;
+import org.springframework.stereotype.Repository;
 
 /**
  *
  * @author pablojesus
  */
+@Repository
 public class TbParametrosFacade extends AbstractFacade<TbParametros> implements TbParametrosFacadeLocal {
 
     public TbParametrosFacade() {

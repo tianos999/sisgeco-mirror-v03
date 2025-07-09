@@ -11,12 +11,15 @@ import java.util.List;
 import org.hibernate.Session;
 import org.hibernate.query.Query;
 import org.hibernate.transform.AliasToBeanResultTransformer;
+import org.springframework.stereotype.Repository;
+
 import to.TO_Ubigeo;
 
 /**
  *
  * @author jacostap
  */
+@Repository
 public class TbUbigeoFacade extends AbstractFacade<TbUbigeo> implements TbUbigeoFacadeLocal{
 
     public TbUbigeoFacade() {

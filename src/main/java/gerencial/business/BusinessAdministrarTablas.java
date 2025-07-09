@@ -26,6 +26,8 @@ import org.hibernate.Transaction;
 import org.hibernate.transform.Transformers;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.stereotype.Service;
+
 import pojo.TableBeanBinding_IngresosDiariosPorZonal;
 import pojo.mac_TableBeanBinding_IngresosDiariosPorZonales;
 import pojo.mac_TableBeanBinding_MetasIngresosDiariosPorZonales;
@@ -38,6 +40,7 @@ import to.TO_MetasZonales;
  *
  * @author test
  */
+@Service("businessAdministrarTablasGerencial")
 public class BusinessAdministrarTablas implements BusinessAdministrarTablasLocal{
     
     private static Logger verlog = LoggerFactory.getLogger(BusinessAdministrarTablas.class);

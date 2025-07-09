@@ -10,11 +10,13 @@ import java.util.List;
 
 import org.hibernate.Session;
 import org.hibernate.query.Query;
+import org.springframework.stereotype.Repository;
 
 /**
  *
  * @author jacosta
  */
+@Repository
 public class TbConvenioCuotasFacade extends AbstractFacade<TbConvenioCuotas> implements TbConvenioCuotasFacadeLocal {
 
     public TbConvenioCuotasFacade() {

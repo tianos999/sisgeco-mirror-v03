@@ -56,7 +56,7 @@ import to.TO_ObjetoTipo;
  *
  * @author cristina
  */
-@Controller
+@Controller("controladorSeguridadSisgeco")
 @RequestMapping("/seguridadComercial")
 public class ControladorSeguridad {
 

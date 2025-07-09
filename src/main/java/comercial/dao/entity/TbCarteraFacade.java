@@ -8,12 +8,14 @@ import comercial.entity.TbCartera;
 import exceptions.ExceptionComercial;
 import java.util.List;
 import org.hibernate.query.Query;
+import org.springframework.stereotype.Repository;
 import org.hibernate.Session;
 
 /**
  *
  * @author test
  */
+@Repository
 public class TbCarteraFacade extends AbstractFacade<TbCartera> implements TbCarteraFacadeLocal {
 
     public TbCarteraFacade() {

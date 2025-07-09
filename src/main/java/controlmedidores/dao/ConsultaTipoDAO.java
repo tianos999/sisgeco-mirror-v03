@@ -28,10 +28,13 @@ import org.hibernate.query.Query;
 import org.hibernate.Session;
 import org.hibernate.transform.Transformers;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Repository;
+
 import pojo.TableBeanBinding_Suministro;
 import seguridad.servicios.ServicioUsuario;
 import to.TO_Cliente_Nombre_Direccion;
 
+@Repository
 public class ConsultaTipoDAO implements ConsultaTipoDAOLocal {
 
     @Autowired

@@ -6,11 +6,13 @@ import comercial.entity.TbPlanillaBancosDetalle;
 import java.util.List;
 
 import org.hibernate.Session;
+import org.springframework.stereotype.Repository;
 
 /**
  *
  * @author Administrador
  */
+@Repository
 public class TbPlanillaBancosFacade extends AbstractFacade<TbPlanillaBancos> implements TbPlanillaBancosFacadeLocal{
     
     public TbPlanillaBancosFacade() {

@@ -6,11 +6,13 @@ package comercial.dao.entity;
 
 import comercial.entity.TbCierreCajeroAutorizado;
 import org.hibernate.Session;
+import org.springframework.stereotype.Repository;
 
 /**
  *
  * @author pablojesus
  */
+@Repository
 public class TbCierreCajeroAutorizadoFacade extends AbstractFacade<TbCierreCajeroAutorizado> implements TbCierreCajeroAutorizadoFacadeLocal {
 
     public TbCierreCajeroAutorizadoFacade() {

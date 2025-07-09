@@ -8,12 +8,14 @@ import comercial.entity.TbTipoObservacion;
 import java.util.List;
 import org.hibernate.HibernateException;
 import org.hibernate.query.Query;
+import org.springframework.stereotype.Repository;
 import org.hibernate.Session;
 
 /**
  *
  * @author JACOSTA
  */
+@Repository
 public class TbTipoObservacionFacade extends AbstractFacade<TbTipoObservacion> implements TbTipoObservacionFacadeLocal {
 
     public TbTipoObservacionFacade() {

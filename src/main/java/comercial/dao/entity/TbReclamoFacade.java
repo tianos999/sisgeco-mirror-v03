@@ -34,6 +34,8 @@ import java.util.Map;
 import org.hibernate.Session;
 import org.hibernate.query.Query;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Repository;
+
 import pojo.TableBeanBinding_Reclamo;
 import pojo.TableBeanBinding_Reclamos_Para_Finalizar;
 import pojo.ca_TableBeanBinding_BuscarInformeTecnicoOperacional_ope;
@@ -47,6 +49,7 @@ import sisgeco.seguridad.entity.TbUsuario;
  *
  * @author pablojesus
  */
+@Repository
 public class TbReclamoFacade extends AbstractFacade<TbReclamo> implements TbReclamoFacadeLocal {
 
     @Autowired

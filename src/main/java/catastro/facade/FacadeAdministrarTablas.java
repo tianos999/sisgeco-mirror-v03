@@ -38,7 +38,7 @@ import to.TO_Ciclos;
 import to.TO_Consulta;
 import to.TO_SectorServicio;
 
-@Service
+@Service("facadeAdministrarTablasCatastro")
 public class FacadeAdministrarTablas implements FacadeAdministrarTablasLocal {
 
 

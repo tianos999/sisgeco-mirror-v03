@@ -5,11 +5,13 @@ import comercial.entity.TbNota;
 import java.util.List;
 
 import org.hibernate.Session;
+import org.springframework.stereotype.Repository;
 
 /**
  *
  * @author pk
  */
+@Repository
 public class TbReciboNotaFacade extends AbstractFacade<TbNota> implements TbReciboNotaFacadeLocal{
 
     public TbReciboNotaFacade() {

@@ -7,11 +7,13 @@ package comercial.dao.entity;
 import comercial.entity.TbUnidadUsoCliente;
 import java.util.List;
 import org.hibernate.Session;
+import org.springframework.stereotype.Repository;
 
 /**
  *
  * @author JACOSTA
  */
+@Repository
 public class TbUnidadUsoClienteFacade extends AbstractFacade<TbUnidadUsoCliente> implements TbUnidadUsoClienteFacadeLocal{
     
     public TbUnidadUsoClienteFacade(){

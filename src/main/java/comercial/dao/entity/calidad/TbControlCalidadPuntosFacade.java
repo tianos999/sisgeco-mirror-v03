@@ -4,9 +4,10 @@ import comercial.dao.entity.AbstractFacade;
 import comercial.entity.TbControlCalidadPuntos;
 import java.util.List;
 import org.hibernate.Session;
+import org.springframework.stereotype.Repository;
 import org.springframework.stereotype.Service;
 
-@Service
+@Repository
 public class TbControlCalidadPuntosFacade extends AbstractFacade<TbControlCalidadPuntos> implements
     TbControlCalidadPuntosFacadeLocal {
 

@@ -5,11 +5,13 @@ import comercial.helper.Parametro;
 import java.util.ArrayList;
 import java.util.List;
 import org.hibernate.Session;
+import org.springframework.stereotype.Repository;
 
 /**
  *
  * @author luico
  */
+@Repository
 public class TbFactibilidadDatosTecnicosFacade extends AbstractFacade<TbFactibilidadDatosTecnicos> implements TbFactibilidadDatosTecnicosFacadeLocal {
 
     public TbFactibilidadDatosTecnicosFacade() {

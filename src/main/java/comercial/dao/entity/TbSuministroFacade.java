@@ -9,11 +9,13 @@ import comercial.entity.TbSuministro;
 import java.math.BigDecimal;
 import java.util.List;
 import org.hibernate.Session;
+import org.springframework.stereotype.Repository;
 
 /**
  *
  * @author Propietario
  */
+@Repository
 public class TbSuministroFacade extends AbstractFacade<TbSuministro> implements TbSuministroFacadeLocal {
 
     public TbSuministroFacade() {
