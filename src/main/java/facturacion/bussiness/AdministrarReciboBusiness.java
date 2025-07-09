@@ -181,7 +181,7 @@ import to.TO_SuministroHeader;
  * @author jacosta
  */
 
-@Service("AdministrarReciboBusiness")
+@Service("administrarReciboBusiness")
 public class AdministrarReciboBusiness implements AdministrarReciboBusinessLocal {
 	
     private DataSourceTransactionManager traComercial;

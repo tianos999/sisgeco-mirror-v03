@@ -7,11 +7,13 @@ package comercial.dao.entity;
 import comercial.entity.TbConvenioRecibos;
 import java.util.List;
 import org.hibernate.Session;
+import org.springframework.stereotype.Repository;
 
 /**
  *
  * @author jacosta
  */
+@Repository
 public class TbConvenioRecibosFacade extends AbstractFacade<TbConvenioRecibos> implements TbConvenioRecibosFacadeLocal{
     public TbConvenioRecibosFacade(){
         super(TbConvenioRecibos.class);

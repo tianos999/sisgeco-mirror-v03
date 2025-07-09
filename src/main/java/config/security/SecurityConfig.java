@@ -2,6 +2,7 @@ package config.security;
 
 import java.util.Map;
 import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.ComponentScan;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.config.annotation.authentication.configuration.AuthenticationConfiguration;
@@ -20,6 +21,50 @@ import seguridad.servicios.MyAuthenticationSuccessHandler;
 @Configuration
 @EnableWebSecurity
 @EnableMethodSecurity(securedEnabled = true)
+//@ComponentScan(basePackages = "sisgeco.seguridad.delegate")
+@ComponentScan(basePackages = {
+	    "alertas",
+	    "analisisconsumos",
+	    "calidad",
+	    "cas",
+	    "catastro",
+	    "cobranza",
+	    "com",
+	    "comercial",
+	    "config",
+	    "contabilidad",
+	    "controlador",
+	    "controlmedidores",
+	    "ecoeficiencia",
+	    "exceptions",
+	    "facturacion",
+	    "facturacionelectronica",
+	    "filtros",
+	    "gerencial",
+	    "gisteco",
+	    "helper",
+	    "helperWeb",
+	    "herramientasdesarrollo",
+	    "incidencias",
+	    "mac",
+	    "medicion",
+	    "micomet",
+	    "otass",
+	    "pojo",
+	    "recaudacion",
+	    "reclamos",
+	    "reportes",
+	    "resources",
+	    "seguridad",
+	    "service",
+	    "servicio",
+	    "sisgeco",
+	    "sisgeco.seguridad.delegate",
+	    "tareasprogramada",
+	    "tesoreria",
+	    "to",
+	    "vma"
+	})
 public class SecurityConfig {
 
   @Bean
@@ -58,7 +103,7 @@ public class SecurityConfig {
             .maximumSessions(1)
             .expiredUrl("/login.htm")
         );
-    return http.build();
+    return http.getOrBuild();
   }
 
   @Bean

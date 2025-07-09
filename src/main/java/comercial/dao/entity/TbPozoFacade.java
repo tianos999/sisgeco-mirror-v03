@@ -3,11 +3,13 @@ package comercial.dao.entity;
 import comercial.entity.TbPozo;
 import java.util.List;
 import org.hibernate.Session;
+import org.springframework.stereotype.Repository;
 
 /**
  *
  * @author pjatoche
  */
+@Repository
 public class TbPozoFacade extends AbstractFacade<TbPozo> implements TbPozoFacadeLocal {
 
     public TbPozoFacade() {

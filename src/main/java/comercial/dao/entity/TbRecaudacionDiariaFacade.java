@@ -10,6 +10,7 @@ import java.util.Calendar;
 import java.util.Date;
 import java.util.List;
 import org.hibernate.query.Query;
+import org.springframework.stereotype.Repository;
 import org.hibernate.Session;
 import pojo.RecaudacionDiaria;
 
@@ -17,6 +18,7 @@ import pojo.RecaudacionDiaria;
  *
  * @author pablojesus
  */
+@Repository
 public class TbRecaudacionDiariaFacade extends AbstractFacade<TbRecaudacionDiaria> implements TbRecaudacionDiariaFacadeLocal {
 
     public TbRecaudacionDiariaFacade() {

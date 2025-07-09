@@ -6,11 +6,13 @@ import java.util.HashMap;
 import java.util.List;
 import org.hibernate.Session;
 import org.hibernate.query.Query;
+import org.springframework.stereotype.Repository;
 
 /**
  *
  * @author jacosta
  */
+@Repository
 public class TbRutaAvanceMedicionFacade extends AbstractFacade<TbRutaAvanceMedicion> implements TbRutaAvanceMedicionFacadeLocal {
 
     public TbRutaAvanceMedicionFacade() {

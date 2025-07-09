@@ -4,9 +4,11 @@ package comercial.dao.entity.calidad;
 import comercial.dao.entity.AbstractFacade;
 import comercial.entity.TbControlCalidadProgramaPuntosPrueba;
 import java.util.List;
+
+import org.springframework.stereotype.Repository;
 import org.springframework.stereotype.Service;
 
-@Service
+@Repository
 public class TbControlCalidadProgramaPuntosPruebaFacade extends AbstractFacade<TbControlCalidadProgramaPuntosPrueba> implements TbControlCalidadProgramaPuntosPruebaFacadeLocal {
 
     public TbControlCalidadProgramaPuntosPruebaFacade() {

@@ -7,11 +7,13 @@ package comercial.dao.entity;
 import comercial.entity.TbSupervisor;
 import java.util.List;
 import org.hibernate.Session;
+import org.springframework.stereotype.Repository;
 
 /**
  *
  * @author pablojesus
  */
+@Repository
 public class TbSupervisorFacade extends AbstractFacade<TbSupervisor> implements TbSupervisorFacadeLocal {
 
     public TbSupervisorFacade() {

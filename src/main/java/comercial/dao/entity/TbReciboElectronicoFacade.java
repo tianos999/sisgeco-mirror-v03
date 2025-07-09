@@ -7,11 +7,13 @@ import java.util.List;
 import comercial.entity.TbComprobantePago;
 import comercial.entity.TbNota;
 import org.hibernate.Session;
+import org.springframework.stereotype.Repository;
 
 /**
  *
  * @author Pk
  */
+@Repository
 public class TbReciboElectronicoFacade extends AbstractFacade<TbComprobantePago> implements TbReciboElectronicoFacadeLocal{
     
     public TbReciboElectronicoFacade() {

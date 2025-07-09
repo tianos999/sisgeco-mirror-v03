@@ -21,7 +21,7 @@ import org.springframework.stereotype.Repository;
  * @author test
  */
 
-@Repository
+@Repository("administrarTablasDAOGerencial")
 public class AdministrarTablasDAO implements AdministrarTablasDAOLocal {
 
 	private static Logger verlog = LoggerFactory.getLogger(AdministrarTablasDAO.class);

@@ -76,6 +76,8 @@ import org.hibernate.Transaction;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+
 import pojo.CAS_TableBeanBindingFileExcelResultadoAcciones;
 import pojo.LecturaSuministroError;
 import pojo.LevantaLecturaRechazo;
@@ -121,6 +123,7 @@ import to.TableBeanBindingFileExcelCriticas;
  *
  * @author cesar
  */
+@Service
 public class ServicioSubirFicheros {
 
     private DelegateCatastro myDelegateCatastro;

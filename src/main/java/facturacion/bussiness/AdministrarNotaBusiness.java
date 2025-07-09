@@ -38,6 +38,7 @@ import org.hibernate.Session;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
 
 import pojo.DetalleServConc;
 import pojo.NotaCobranza;
@@ -50,6 +51,7 @@ import servicio.ServicioParametros;
  *
  * @author pablojesus
  */
+@Service("administrarNotaBusiness")
 public class AdministrarNotaBusiness implements AdministrarNotaBusinessLocal {
 	private static final long serialVersionUID = 1L;
 	

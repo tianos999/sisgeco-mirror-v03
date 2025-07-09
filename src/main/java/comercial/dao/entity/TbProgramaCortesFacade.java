@@ -6,13 +6,15 @@ package comercial.dao.entity;
 
 import comercial.entity.TbProgramaCorte;
 import java.util.List;
+
+import org.springframework.stereotype.Repository;
 import org.springframework.stereotype.Service;
 
 /**
  *
  * @author jacosta
  */
-@Service
+@Repository
 public class TbProgramaCortesFacade extends AbstractFacade<TbProgramaCorte> implements TbProgramaCortesFacadeLocal{
 
     public TbProgramaCortesFacade() {

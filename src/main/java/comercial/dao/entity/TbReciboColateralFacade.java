@@ -4,11 +4,13 @@ import comercial.entity.TbReciboColateral;
 import java.util.List;
 import org.hibernate.FetchMode;
 import org.hibernate.Session;
+import org.springframework.stereotype.Repository;
 
 /**
  *
  * @author JACOSTA
  */
+@Repository
 public class TbReciboColateralFacade extends AbstractFacade<TbReciboColateral> implements TbReciboColateralFacadeLocal {
 
     public TbReciboColateralFacade() {

@@ -6,12 +6,15 @@ package comercial.dao.entity;
 
 import java.util.List;
 
+import org.springframework.stereotype.Repository;
+
 import comercial.entity.TbSeguimientoRecursoReconsideracion;
 
 /**
  *
  * @author pjatoche
  */
+@Repository
 public class TbSeguimientoRecursoReconsideracionFacade extends AbstractFacade<TbSeguimientoRecursoReconsideracion> implements TbSeguimientoRecursoReconsideracionFacadeLocal {
     
     public TbSeguimientoRecursoReconsideracionFacade() {

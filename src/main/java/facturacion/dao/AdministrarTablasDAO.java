@@ -84,7 +84,7 @@ import to.TO_AmbitoTarifarioCategoria;
 import to.TO_AmbitoTarifarioCategoriaVolumenesAsignados;
 import to.TO_AmbitoTarifarioTarifa;
 
-@Repository
+@Repository("administrarTablasDAOFacturacion")
 public class AdministrarTablasDAO implements AdministrarTablasDAOLocal {
 
     private static Logger verlog = LoggerFactory.getLogger(AdministrarTablasDAO.class);

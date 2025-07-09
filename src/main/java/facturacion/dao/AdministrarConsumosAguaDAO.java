@@ -11,12 +11,14 @@ import org.hibernate.query.Query;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.jdbc.datasource.DataSourceTransactionManager;
+import org.springframework.stereotype.Repository;
 
 
 /**
  *
  * @author kelly
  */
+@Repository
 public class AdministrarConsumosAguaDAO  implements AdministrarConsumosAguaDAOLocal {
 
   private static Logger verlog = LoggerFactory.getLogger(AdministrarTablasDAO.class);

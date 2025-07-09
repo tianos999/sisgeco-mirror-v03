@@ -4,11 +4,13 @@ import comercial.entity.TbRutaLectura;
 import java.util.List;
 import org.hibernate.Session;
 import org.hibernate.query.Query;
+import org.springframework.stereotype.Repository;
 
 /**
  *
  * @author cesar
  */
+@Repository
 public class TbRutaLecturaFacade extends AbstractFacade<TbRutaLectura> implements TbRutaLecturaFacadeLocal {
 
     public TbRutaLecturaFacade() {

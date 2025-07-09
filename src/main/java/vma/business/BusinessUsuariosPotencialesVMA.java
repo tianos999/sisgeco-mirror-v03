@@ -37,6 +37,8 @@ import org.hibernate.Session;
 import org.hibernate.Transaction;
 import org.hibernate.transform.Transformers;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Repository;
+
 import pojo.TableBeanBinding_UndCorteReaperturaVMA;
 import pojo.TableBeanBinding_UsuariosPotencialesVMA;
 import pojo.TableBeanBinding_UsuariosPotencialesVMAInspeccionadosParaRegistroUnd;
@@ -62,6 +64,7 @@ import to.To_UsuarioPotencialCorteReapertura;
  *
  * @author jacos
  */
+@Repository
 public class BusinessUsuariosPotencialesVMA implements BusinessUsuariosPotencialesVMALocal {
 
     private TbUsuarioPotencialUndFacadeLocal tbUsuarioPotencialUndFacadeLocal;

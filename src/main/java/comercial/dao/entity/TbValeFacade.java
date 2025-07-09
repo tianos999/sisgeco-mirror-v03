@@ -10,11 +10,13 @@ import comercial.helper.Parametro;
 import java.util.List;
 import org.hibernate.HibernateException;
 import org.hibernate.Session;
+import org.springframework.stereotype.Repository;
 
 /**
  *
  * @author pjatoche
  */
+@Repository
 public class TbValeFacade extends AbstractFacade<TbVale> implements TbValeFacadeLocal {
     
     public TbValeFacade() {

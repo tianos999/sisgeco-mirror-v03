@@ -7,11 +7,13 @@ import comercial.helper.Parametro;
 import java.util.List;
 
 import org.hibernate.Session;
+import org.springframework.stereotype.Repository;
 
 /**
  *
  * @author USUARIO
  */
+@Repository
 public class TbNotaFacade extends AbstractFacade<TbNota> implements TbNotaFacadeLocal {
 
     public TbNotaFacade() {

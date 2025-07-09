@@ -7,12 +7,14 @@ package comercial.dao.entity;
 
 import comercial.entity.TbSuministroSubsidiado;
 import org.hibernate.Session;
+import org.springframework.stereotype.Repository;
 
 
 /**
  *
  * @author EYLER CRUZ
  */
+@Repository
 public class TbSuministroSubsidiadoFacade extends AbstractFacade<TbSuministroSubsidiado> implements TbSuministroSubsidiadoFacadeLocal{
     
     public TbSuministroSubsidiadoFacade() {

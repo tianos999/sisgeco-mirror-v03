@@ -7,12 +7,14 @@ package comercial.dao.entity;
 import comercial.entity.TbTipoIncidencia;
 import java.util.List;
 import org.hibernate.query.Query;
+import org.springframework.stereotype.Repository;
 import org.hibernate.Session;
 
 /**
  *
  * @author aandres
  */
+@Repository
 public class TbTipoIncidenciaFacade extends AbstractFacade<TbTipoIncidencia> implements TbTipoIncidenciaFacadeLocal {
 
     public TbTipoIncidenciaFacade() {

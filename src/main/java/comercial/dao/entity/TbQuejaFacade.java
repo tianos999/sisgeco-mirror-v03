@@ -16,6 +16,8 @@ import java.util.List;
 import org.hibernate.Session;
 import org.hibernate.query.Query;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Repository;
+
 import seguridad.servicios.ServicioUsuario;
 import sisgeco.seguridad.entity.TbUsuario;
 
@@ -23,6 +25,7 @@ import sisgeco.seguridad.entity.TbUsuario;
  *
  * @author Pk
  */
+@Repository
 public class TbQuejaFacade extends AbstractFacade<TbQueja> implements TbQuejaFacadeLocal {
     
     @Autowired

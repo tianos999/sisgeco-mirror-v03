@@ -8,13 +8,15 @@ package comercial.dao.entity.calidad;
 import comercial.dao.entity.AbstractFacade;
 import comercial.entity.TbControlCalidadPrograma;
 import java.util.List;
+
+import org.springframework.stereotype.Repository;
 import org.springframework.stereotype.Service;
 
 /**
  *
  * @author cmop
  */
-@Service
+@Repository
 public class TbControlCalidadProgramaFacade extends AbstractFacade<TbControlCalidadPrograma> implements TbControlCalidadProgramaFacadeLocal {
 
     public TbControlCalidadProgramaFacade() {

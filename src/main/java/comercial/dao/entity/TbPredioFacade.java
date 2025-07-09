@@ -9,12 +9,14 @@ import java.util.ArrayList;
 import java.util.List;
 import org.hibernate.HibernateException;
 import org.hibernate.query.Query;
+import org.springframework.stereotype.Repository;
 import org.hibernate.Session;
 
 /**
  *
  * @author USUARIO
  */
+@Repository
 public class TbPredioFacade extends AbstractFacade<TbPredio> implements TbPredioFacadeLocal {
       
     public TbPredioFacade() {

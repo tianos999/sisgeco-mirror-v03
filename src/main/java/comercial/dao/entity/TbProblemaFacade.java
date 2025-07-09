@@ -12,6 +12,7 @@ import java.util.Date;
 import java.util.List;
 import org.hibernate.Session;
 import org.hibernate.query.Query;
+import org.springframework.stereotype.Repository;
 
 import pojo.TableBeanBinding_Problemas_Para_Finalizar;
 
@@ -19,6 +20,7 @@ import pojo.TableBeanBinding_Problemas_Para_Finalizar;
  *
  * @author test
  */
+@Repository
 public class TbProblemaFacade extends AbstractFacade<TbProblema> implements TbProblemaFacadeLocal{
 
     public TbProblemaFacade() {

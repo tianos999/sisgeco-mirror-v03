@@ -9,7 +9,9 @@ import org.hibernate.Transaction;
 import org.hibernate.query.Query;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.stereotype.Repository;
 
+@Repository
 public abstract class AbstractFacade<T> {
 
 	private static final Logger verlog = LoggerFactory.getLogger(AbstractFacade.class);

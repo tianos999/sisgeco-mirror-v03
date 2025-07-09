@@ -14,6 +14,7 @@ import org.springframework.security.core.AuthenticationException;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.security.crypto.password.PasswordEncoder;
+import org.springframework.stereotype.Repository;
 import org.springframework.web.context.ContextLoader;
 import org.springframework.web.context.WebApplicationContext;
 import recaudacion.business.BusinessPagosLocal;
@@ -21,6 +22,7 @@ import seguridad.pojo.PojoSeguridadMensaje;
 import sisgeco.seguridad.delegate.SeguridadDelegate;
 import sisgeco.seguridad.helper.Fecha;
 
+@Repository
 public class MyAuthenticationProvider extends AbstractUserDetailsAuthenticationProvider {
 
   UserDetailsService userDetailsService;

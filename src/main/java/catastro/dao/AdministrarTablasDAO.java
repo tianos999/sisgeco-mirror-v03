@@ -76,7 +76,7 @@ import servicio.ServicioParametros;
 import to.TO_Ciclos;
 import to.TO_Consulta;
 
-@Repository
+@Repository("administrarTablasDAOCatastro")
 public class AdministrarTablasDAO implements AdministrarTablasDAOLocal {
 
   private Transaction transaccion;

@@ -9,11 +9,13 @@ import comercial.entity.TbOrdenTrabajo;
 import java.util.List;
 
 import org.hibernate.Session;
+import org.springframework.stereotype.Repository;
 
 /**
  *
  * @author jacosta
  */
+@Repository
 public class TbOrdenTrabajoFacade extends AbstractFacade<TbOrdenTrabajo> implements TbOrdenTrabajoFacadeLocal {
 
     public TbOrdenTrabajoFacade() {

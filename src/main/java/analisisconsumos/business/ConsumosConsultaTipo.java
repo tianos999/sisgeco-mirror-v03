@@ -6,6 +6,7 @@ import java.util.Date;
 import java.util.List;
 
 import org.hibernate.Session;
+import org.springframework.stereotype.Repository;
 
 import analisisconsumos.dao.ConsumosConsultaTipoDAOLocal;
 import comercial.entity.TbGrupo;
@@ -21,6 +22,7 @@ import jakarta.persistence.criteria.CriteriaBuilder;
 import jakarta.persistence.criteria.CriteriaQuery;
 import jakarta.persistence.criteria.Root;
 
+@Repository
 public class ConsumosConsultaTipo implements ConsumosConsultaTipoLocal {
 
 	private ConsumosConsultaTipoDAOLocal consumosConsultaTipoDAOLocal;

@@ -11,11 +11,13 @@ import java.util.List;
 
 import org.hibernate.HibernateException;
 import org.hibernate.Session;
+import org.springframework.stereotype.Repository;
 
 /**
  *
  * @author test
  */
+@Repository
 public class TbPredioDeudasPendientesRecibosFacade extends AbstractFacade<TbPredioDeudasPendientesRecibos> implements TbPredioDeudasPendientesRecibosFacadeLocal {
 
     public TbPredioDeudasPendientesRecibosFacade() {

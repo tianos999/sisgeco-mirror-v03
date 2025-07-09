@@ -5,7 +5,9 @@ import java.util.List;
 import org.hibernate.FetchMode;
 import org.hibernate.Session;
 import org.hibernate.Transaction;
+import org.springframework.stereotype.Repository;
 
+@Repository
 public class TbUnidusoFacade extends AbstractFacade<TbUnidadUso> implements TbUnidusoFacadeLocal {
 
     public TbUnidusoFacade() {

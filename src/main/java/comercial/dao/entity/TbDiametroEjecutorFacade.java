@@ -8,6 +8,7 @@ import comercial.entity.TbDiametroEjecutor;
 import java.util.List;
 import jakarta.ejb.Stateless;
 import org.hibernate.query.Query;
+import org.springframework.stereotype.Repository;
 import org.hibernate.Session;
 import pojo.ca_TableBeanBinding_DiametroEjecucion;
 
@@ -16,6 +17,7 @@ import pojo.ca_TableBeanBinding_DiametroEjecucion;
  * @author luico
  */
 @Stateless
+@Repository
 public class TbDiametroEjecutorFacade extends AbstractFacade<TbDiametroEjecutor> implements TbDiametroEjecutorFacadeLocal {
 
     public TbDiametroEjecutorFacade() {

@@ -6,12 +6,15 @@ package comercial.dao.entity;
 
 import java.util.List;
 
+import org.springframework.stereotype.Repository;
+
 import comercial.entity.TbConceptos;
 
 /**
  *
  * @author USUARIO
  */
+@Repository
 public class TbConceptosFacade extends AbstractFacade<TbConceptos> implements TbConceptosFacadeLocal {
 
     public TbConceptosFacade() {

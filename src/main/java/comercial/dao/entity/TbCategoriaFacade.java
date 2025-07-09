@@ -7,12 +7,14 @@ package comercial.dao.entity;
 import comercial.entity.TbCategoria;
 import java.util.List;
 import org.hibernate.query.Query;
+import org.springframework.stereotype.Repository;
 import org.hibernate.Session;
 
 /**
  *
  * @author USUARIO
  */
+@Repository
 public class TbCategoriaFacade extends AbstractFacade<TbCategoria> implements TbCategoriaFacadeLocal {
 
     public TbCategoriaFacade() {

@@ -5,9 +5,10 @@ import comercial.entity.TbControlCalidadParametros;
 import java.math.BigDecimal;
 import java.util.List;
 import org.hibernate.Session;
+import org.springframework.stereotype.Repository;
 import org.springframework.stereotype.Service;
 
-@Service
+@Repository
 public class TbControlCalidadParametrosFacade extends
     AbstractFacade<TbControlCalidadParametros> implements TbControlCalidadParametrosFacadeLocal {
 

@@ -3,8 +3,9 @@ package comercial.dao.entity;
 import comercial.entity.TbPruebaContrastacion;
 import org.hibernate.Session;
 import org.hibernate.query.Query;
+import org.springframework.stereotype.Repository;
 
-
+@Repository
 public class TbPruebaContrastacionFacade extends AbstractFacade<TbPruebaContrastacion> implements TbPruebaContrastacionFacadeLocal {
 
     public TbPruebaContrastacionFacade() {

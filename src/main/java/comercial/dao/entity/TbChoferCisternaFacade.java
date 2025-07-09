@@ -8,7 +8,9 @@ package comercial.dao.entity;
 import comercial.entity.TbChoferCisterna;
 import java.util.List;
 import org.hibernate.Session;
+import org.springframework.stereotype.Repository;
 
+@Repository
 public class TbChoferCisternaFacade extends AbstractFacade<TbChoferCisterna> implements TbChoferCisternaFacadeLocal {
     
     public TbChoferCisternaFacade() {

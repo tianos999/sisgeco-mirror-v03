@@ -6,6 +6,9 @@ import java.util.Properties;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.stereotype.Component;
+import org.springframework.stereotype.Service;
 
 import jakarta.activation.DataHandler;
 import jakarta.activation.FileDataSource;
@@ -23,6 +26,7 @@ import jakarta.mail.internet.MimeMultipart;
 import jakarta.mail.internet.MimeUtility;
 import jakarta.mail.util.ByteArrayDataSource;
 
+@Component
 public class EnviaMail {
 
     private static Logger verlog = LoggerFactory.getLogger(EnviaMail.class);
@@ -30,9 +34,14 @@ public class EnviaMail {
     private MimeMessage message;
     private MimeMultipart multipartes;
     private final Properties props;
-    private String usuario;    
-    private String password;
     
+    
+    /*
+    @Value("${mail.usuario}") // JAFETH
+    private String usuario;
+    @Value("${mail.password}") // JAFETH
+    private String password;
+    */
 
     public EnviaMail(String usuario, String password) {
         props = new Properties();
@@ -41,8 +50,12 @@ public class EnviaMail {
         props.put("mail.smtp.socketFactory.class", "javax.net.ssl.SSLSocketFactory");
         props.put("mail.smtp.auth", "true");
         props.put("mail.smtp.port", "465");
+        
+        /*
         this.usuario = usuario;
         this.password = password;
+        */
+        
     }
 
     public boolean conectarServidorMail() {
@@ -51,10 +64,11 @@ public class EnviaMail {
             this.session = Session.getInstance(props, new Authenticator() {
                 @Override
                 protected PasswordAuthentication getPasswordAuthentication() {
-                    return new PasswordAuthentication(usuario, password);
+                    //return new PasswordAuthentication(usuario, password); // JAFETH
+                	return null;
                 }  
             });           
-            verlog.info("correo autenticacion: " + usuario);
+            //verlog.info("correo autenticacion: " + usuario);
         /*}catch (NoSuchProviderException e) {
             verlog.warn("conectarServidorMail:****PROVEEDOR NO ENCONTRADO: ", e.toString());*/
         } catch (Exception e) {
@@ -161,7 +175,9 @@ public class EnviaMail {
     
     public boolean sendEmail(String destinatario, String asunto, String mensaje, String rutaArchivo, String nombreArchivo, byte[] archivo, Map archivosAdjuntos) {
         if (conectarServidorMail()) {
-            completaDatos(usuario, destinatario, asunto, mensaje, rutaArchivo, nombreArchivo, archivo, archivosAdjuntos);
+            
+        	// JAFETH
+        	//completaDatos(usuario, destinatario, asunto, mensaje, rutaArchivo, nombreArchivo, archivo, archivosAdjuntos);
             return ejecutarEnvio();
         }
         return false;
@@ -174,12 +190,19 @@ public class EnviaMail {
         }
         return false;
     }
-
+    
+    
+    
     public String getUsuario() {
-        return usuario;
+        //return usuario;
+    	
+    	return null; // | JAFETH
     }
 
     public void setUsuario(String usuario) {
-        this.usuario = usuario;
-    }        
+        //this.usuario = usuario;
+    	// | JAFETH
+    }
+    
+    
 }

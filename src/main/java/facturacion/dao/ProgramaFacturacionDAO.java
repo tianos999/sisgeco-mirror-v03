@@ -21,6 +21,7 @@ import org.hibernate.Session;
 import org.hibernate.Transaction;
 import org.hibernate.query.Query;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Repository;
 
 import pojo.CronogramaFacturacion;
 import seguridad.servicios.ServicioUsuario;
@@ -30,6 +31,7 @@ import seguridad.servicios.ServicioUsuario;
  * 
  * @author pablojesus
  */
+@Repository
 public class ProgramaFacturacionDAO implements ProgramaFacturacionDAOLocal {
 	
 	@Autowired

@@ -7,6 +7,7 @@ package analisisconsumos.dao.modelo;
 
 import java.util.List;
 
+import org.springframework.stereotype.Repository;
 import org.springframework.stereotype.Service;
 
 import comercial.entity.TbPeriodo;
@@ -15,7 +16,7 @@ import comercial.entity.TbPeriodo;
  *
  * @author vanessa
  */
-@Service
+@Repository("TbPeriodoFacadeAnalisisConsumos")
 public class TbPeriodoFacade extends AbstractFacade<TbPeriodo> implements TbPeriodoFacadeLocal {
 
 	public TbPeriodoFacade() {

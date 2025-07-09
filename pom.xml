@@ -237,7 +237,7 @@
     </dependencies>
 
     <build>
-        <finalName>${mi.nombrefinal.value}</finalName>
+        <finalName>POLLO_V099_7799</finalName>
         <directory>${mi.directoriosalida.value}</directory>
         <plugins>
             <plugin>

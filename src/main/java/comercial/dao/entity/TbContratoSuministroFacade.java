@@ -10,6 +10,7 @@ import comercial.entity.TbOficioRpta;
 import comercial.entity.TbSuministro;
 import java.util.List;
 import org.hibernate.query.Query;
+import org.springframework.stereotype.Repository;
 import org.hibernate.Session;
 import org.hibernate.Transaction;
 
@@ -17,6 +18,7 @@ import org.hibernate.Transaction;
  *
  * @author USUARIO
  */
+@Repository
 public class TbContratoSuministroFacade extends AbstractFacade<TbContratoSuministro> implements TbContratoSuministroFacadeLocal {
 
     public TbContratoSuministroFacade() {

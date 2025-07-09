@@ -7,11 +7,13 @@ package comercial.dao.entity;
 import comercial.entity.TbResultados;
 import java.util.List;
 import org.hibernate.Session;
+import org.springframework.stereotype.Repository;
 
 /**
  *
  * @author JACOSTA
  */
+@Repository
 public class TbResultadoFacade extends AbstractFacade<TbResultados> implements TbResultadoFacadeLocal{
     
     public TbResultadoFacade(){

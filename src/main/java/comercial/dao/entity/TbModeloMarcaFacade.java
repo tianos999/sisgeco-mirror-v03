@@ -8,7 +8,9 @@ package comercial.dao.entity;
 import comercial.entity.TbModeloMarca;
 import java.util.List;
 import org.hibernate.Session;
+import org.springframework.stereotype.Repository;
 
+@Repository
 public class TbModeloMarcaFacade extends AbstractFacade<TbModeloMarca> implements TbModeloMarcaFacadeLocal {
 
     public TbModeloMarcaFacade() {

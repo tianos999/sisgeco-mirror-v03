@@ -7,13 +7,15 @@ package comercial.dao.entity;
 
 import comercial.entity.TbProgramaLevantamiento;
 import java.util.List;
+
+import org.springframework.stereotype.Repository;
 import org.springframework.stereotype.Service;
 
 /**
  *
  * @author Luis Gabriel
  */
-@Service
+@Repository
 public class TbProgramaLevantamientoFacade extends AbstractFacade<TbProgramaLevantamiento> implements TbProgramaLevantamientoFacadeLocal{
 
     public TbProgramaLevantamientoFacade() {

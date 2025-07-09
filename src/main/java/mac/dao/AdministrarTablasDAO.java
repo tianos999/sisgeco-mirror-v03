@@ -18,7 +18,7 @@ import org.springframework.stereotype.Repository;
 import comercial.dao.entity.TbServicioFacadeLocal;
 import comercial.entity.TbServicio;
 
-@Repository
+@Repository("administrarTablasDAOMac")
 public class AdministrarTablasDAO implements AdministrarTablasDAOLocal {
 
 	private Session sesion;

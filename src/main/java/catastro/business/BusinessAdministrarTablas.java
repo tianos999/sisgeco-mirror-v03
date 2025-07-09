@@ -56,7 +56,7 @@ import to.TO_SectorServicio;
  *
  * @author pablojesus
  */
-@Service
+@Service("businessAdministrarTablasCatastro")
 public class BusinessAdministrarTablas implements BusinessAdministrarTablasLocal {
 
   @Autowired

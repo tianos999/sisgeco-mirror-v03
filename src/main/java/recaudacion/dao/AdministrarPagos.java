@@ -135,6 +135,7 @@ import to.TO_ReciboPagado;
 public class AdministrarPagos implements AdministrarPagosLocal {
 
 	private TbReciboColateralFacadeLocal tbReciboColateralFacadeLocal;
+	@Autowired
 	private TbReciboFacturacionFacadeLocal tbReciboFacturacionFacadeLocal;
 	private TbReciboFacturacionCargosFacadeLocal tbReciboFacturacionCargosFacadeLocal;
 	private TbReciboNotaFacadeLocal tbReciboNotaFacadeLocal;

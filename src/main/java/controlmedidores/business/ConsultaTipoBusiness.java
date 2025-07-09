@@ -22,8 +22,11 @@ import java.util.ArrayList;
 import java.util.List;
 import org.hibernate.Session;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+
 import to.TO_Cliente_Nombre_Direccion;
 
+@Service
 public class ConsultaTipoBusiness implements ConsultaTipoBusinessLocal {
 
     @Autowired

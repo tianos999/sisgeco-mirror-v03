@@ -9,6 +9,7 @@ import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
 import org.hibernate.query.Query;
+import org.springframework.stereotype.Repository;
 import org.hibernate.Session;
 import org.hibernate.Transaction;
 
@@ -16,6 +17,7 @@ import org.hibernate.Transaction;
  *
  * @author cesar
  */
+@Repository
 public class TbDiasNegociacionFacade extends AbstractFacade<TbDiasNegociacion> implements TbDiasNegociacionFacadeLocal  {
 
     public TbDiasNegociacionFacade() {

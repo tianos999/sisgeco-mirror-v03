@@ -3,11 +3,13 @@ package comercial.dao.entity;
 import comercial.entity.TbCisternaPlacas;
 import java.util.List;
 import org.hibernate.Session;
+import org.springframework.stereotype.Repository;
 
 /**
  *
  * @author pjatoche
  */
+@Repository
 public class TbCisternaPlacasFacade extends AbstractFacade<TbCisternaPlacas> implements TbCisternaPlacasFacadeLocal {
     
     public TbCisternaPlacasFacade() {

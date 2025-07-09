@@ -10,6 +10,8 @@ import org.hibernate.query.Query;
 import org.hibernate.Session;
 import org.hibernate.annotations.Parameter;
 import org.hibernate.transform.Transformers;
+import org.springframework.stereotype.Repository;
+
 import pojo.TableBeanBinding_TbConvenioRecibosCargos;
 import pojo.TableBeanBinding_TbConvenioRecibosCargosFraccionamiento;
 
@@ -17,6 +19,7 @@ import pojo.TableBeanBinding_TbConvenioRecibosCargosFraccionamiento;
  *
  * @author test
  */
+@Repository
 public class TbConvenioRecibosCargosFacade extends AbstractFacade<TbConvenioRecibosCargos> implements TbConvenioRecibosCargosFacadeLocal {
 
     public TbConvenioRecibosCargosFacade() {

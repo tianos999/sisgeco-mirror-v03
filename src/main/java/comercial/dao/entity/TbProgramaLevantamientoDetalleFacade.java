@@ -6,12 +6,14 @@ import comercial.entity.TbSuministro;
 import exceptions.ExceptionComercial;
 import java.util.List;
 import org.hibernate.query.Query;
+import org.springframework.stereotype.Repository;
 import org.hibernate.Session;
 
 /**
  *
  * @author Luis Gabriel
  */
+@Repository
 public class TbProgramaLevantamientoDetalleFacade extends AbstractFacade<TbProgramaLevantamientoDetalle> implements TbProgramaLevantamientoDetalleFacadeLocal {
 
     public TbProgramaLevantamientoDetalleFacade() {
