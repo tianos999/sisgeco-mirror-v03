@@ -6,8 +6,9 @@ package controlmedidores.business;
 
 import controlmedidores.dao.MantenimientoParametrosDAOLocal;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
 
-//import comercial.entity.TbParametros;
+@Service
 public class MantenimientoParametrosBusiness implements MantenimientoParametrosBusinessLocal {
 
     // Add business logic below. (Right-click in editor and choose

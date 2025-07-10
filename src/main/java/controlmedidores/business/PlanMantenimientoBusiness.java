@@ -11,7 +11,9 @@ import controlmedidores.dao.PlanMantenimientoDAOLocal;
 import java.util.List;
 import org.hibernate.Session;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
 
+@Service
 public class PlanMantenimientoBusiness implements PlanMantenimientoBusinessLocal {
 
     @Autowired

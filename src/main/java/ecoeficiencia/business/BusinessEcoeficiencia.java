@@ -20,6 +20,7 @@ import java.util.List;
 import org.hibernate.Session;
 import org.hibernate.Transaction;
 import org.springframework.stereotype.Repository;
+import org.springframework.stereotype.Service;
 
 import seguridad.servicios.ServicioUsuario;
 import servicio.AmazonClienteServicioImpl;
@@ -31,7 +32,7 @@ import to.TO_FichaEcoeficienciaDetalle;
  *
  * @author jacos
  */
-@Repository
+@Service
 public class BusinessEcoeficiencia implements BusinessEcoeficienciaLocal {
 
     private AdministrarFichaEcoeficienciaLocal administrarFichaEcoeficienciaLocal;

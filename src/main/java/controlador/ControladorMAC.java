@@ -380,9 +380,13 @@ import to.TO_presion_continuidad;
 @Controller
 @RequestMapping("/seguridadComercial")
 public class ControladorMAC {
-
+	
+	/*
     @Resource(name = "archivos")
     private Properties propArchivos;
+    */
+	// JAFETH
+    
     private DelegateRecaudacion delegateRecaudacion;
     private DelegateMAC delegateMAC;
     private GestionDelegate delegateCM;
@@ -542,7 +546,7 @@ public class ControladorMAC {
         switch (numArchivo) {
             case 9001: {
                 nombrePropiedad = "formato.convenio_encargatura";
-                nombreArchivo = propArchivos.getProperty(nombrePropiedad);
+                //nombreArchivo = propArchivos.getProperty(nombrePropiedad); // JAFETH
                 break;
             }
             default:

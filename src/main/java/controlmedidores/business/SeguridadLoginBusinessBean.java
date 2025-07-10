@@ -12,9 +12,9 @@ import java.sql.SQLException;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.jdbc.datasource.DriverManagerDataSource;
+import org.springframework.stereotype.Service;
 
-
-
+@Service
 public class SeguridadLoginBusinessBean implements SeguridadLoginBusinessLocal {
     
     // Add business logic below. (Right-click in editor and choose

@@ -7,12 +7,15 @@ package analisisconsumos.business;
 import java.util.List;
 
 import org.hibernate.Session;
+import org.springframework.stereotype.Repository;
+import org.springframework.stereotype.Service;
 
 import analisisconsumos.dao.ConsumosBeanBindingDAOLocal;
 import comercial.helper.Sesion;
 import pojo.TableBeanBinding_HistoricoConsumoDiario;
 import pojo.TableBeanBinding_PeriodosProcesados;
 
+@Service
 public class ConsumosBeanBinding implements ConsumosBeanBindingLocal {
 
 	@Override

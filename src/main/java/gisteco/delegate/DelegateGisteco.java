@@ -5,6 +5,8 @@
  */
 package gisteco.delegate;
 
+import org.springframework.stereotype.Service;
+
 import gisteco.facade.FacadeGistecoLocal;
 import pojo.DatosPerdidaOperacionalDespachoCisternaHidrojetNoMonetario;
 import pojo.DatosPerdidaOperacionalPurgas;
@@ -14,6 +16,7 @@ import pojo.DatosPerdidaOperacionalPurgas;
  *
  * @author papu
  */
+@Service
 public class DelegateGisteco {
 
     private FacadeGistecoLocal facadeGistecoLocal;

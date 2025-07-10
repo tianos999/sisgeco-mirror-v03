@@ -13,6 +13,7 @@ import java.util.Properties;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.stereotype.Component;
 
 import jakarta.activation.DataHandler;
 import jakarta.activation.FileDataSource;
@@ -29,12 +30,15 @@ import jakarta.mail.internet.MimeBodyPart;
 import jakarta.mail.internet.MimeMessage;
 import jakarta.mail.internet.MimeMultipart;
 
+@Component
 public class EnviaMailNotificacionesSunass {
     private static Logger verlog = LoggerFactory.getLogger(EnviaMailNotificacionesSunass.class);
     private Session session;
     private MimeMessage message;
     private MimeMultipart multipartes;
     private final Properties props;
+    
+    /*
     private final String usuario;
     private final String password;
     
@@ -48,6 +52,11 @@ public class EnviaMailNotificacionesSunass {
         this.usuario = usuario;
         this.password = password;
     }
+    */
+    
+    public EnviaMailNotificacionesSunass() {
+        props = new Properties();
+    }
 
     public boolean conectarServidorDeCorreo(){
         try {
@@ -57,7 +66,9 @@ public class EnviaMailNotificacionesSunass {
             this.session = Session.getInstance(props, new Authenticator() {
                 @Override
                 protected PasswordAuthentication getPasswordAuthentication() {
-                    return new PasswordAuthentication(usuario, password);
+                    //return new PasswordAuthentication(usuario, password); // JAFETH
+                	
+                	return null;
                 }
             });
             verlog.info("EnviaMailNotificacionesSunass.conectarServidorDeCorreo: CONECTADO A SERVIDOR SMTP");
@@ -116,6 +127,8 @@ public class EnviaMailNotificacionesSunass {
     }
     
     public String obtenerCorreoElectronicoEmisor(){
-        return this.usuario;
+        //return this.usuario; // TODO: JAFETH
+    	
+    	return null;
     }
 }

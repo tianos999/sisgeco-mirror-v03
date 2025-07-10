@@ -22,6 +22,7 @@ import org.hibernate.Session;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
 
 import pojo.CronogramaFacturacion;
 import seguridad.servicios.ServicioUsuario;
@@ -30,6 +31,7 @@ import seguridad.servicios.ServicioUsuario;
  *
  * @author jacosta
  */
+@Service
 public class AdministrarCronogramaFacturacionBusiness implements AdministrarCronogramaFacturacionBusinessLocal {
 
     private ProgramaFacturacionDAOLocal programaFacturacionDAOLocal;

@@ -14,6 +14,9 @@ import java.util.Enumeration;
 import java.util.HashMap;
 import java.util.Locale;
 import java.util.Map;
+
+import org.springframework.stereotype.Component;
+
 import jakarta.servlet.AsyncContext;
 import jakarta.servlet.DispatcherType;
 import jakarta.servlet.RequestDispatcher;
@@ -34,6 +37,7 @@ import jakarta.servlet.http.Part;
  *
  * @author cmop
  */
+@Component
 public class HttpServletRequestSisgecoRemoto implements HttpServletRequest {
 
     private HashMap<String, String> parametros;

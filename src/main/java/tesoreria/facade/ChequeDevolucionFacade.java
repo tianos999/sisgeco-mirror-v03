@@ -6,6 +6,8 @@
 package tesoreria.facade;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+
 import tesoreria.business.ChequeDevolucionBusinessLocal;
 import to.TO_SolicitudDevolucion;
 
@@ -13,6 +15,7 @@ import to.TO_SolicitudDevolucion;
  *
  * @author Pk
  */
+@Service
 public class ChequeDevolucionFacade implements ChequeDevolucionFacadeLocal {
     
     @Autowired

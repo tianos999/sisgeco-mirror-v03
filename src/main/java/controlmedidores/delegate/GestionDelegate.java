@@ -57,6 +57,9 @@ import net.sf.json.JSONArray;
 import net.sf.json.JSONObject;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.stereotype.Component;
+import org.springframework.stereotype.Service;
+
 import pojo.BeanGestionMedidores;
 import pojo.BeanGestionMedidoresDetalle;
 import pojo.DatosEnvioMedidorLaboratorio;
@@ -87,6 +90,7 @@ import to.TO_VerificacionMedidor;
  *
  *
  */
+@Service
 public class GestionDelegate implements Serializable {
 
     /*********************************************/

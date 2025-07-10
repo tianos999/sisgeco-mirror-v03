@@ -4,12 +4,15 @@
  */
 package controlmedidores.business;
 
+import org.springframework.stereotype.Service;
+
 import controlmedidores.dao.SeguridadLoginDAOLocal;
 
 /**
  *
  * @author cesar
  */
+@Service
 public class SeguridadLoginBusiness implements SeguridadLoginBusinessLocal {
 
     @Override

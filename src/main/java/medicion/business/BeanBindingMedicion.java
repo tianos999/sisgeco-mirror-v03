@@ -9,6 +9,7 @@ import java.util.List;
 
 import org.hibernate.Session;
 import org.springframework.stereotype.Repository;
+import org.springframework.stereotype.Service;
 
 import comercial.entity.TbCicloMedicion;
 import comercial.entity.TbCicloMedicionPK;
@@ -28,7 +29,7 @@ import to.TO_Grupo;
  *
  * @author pablojesus
  */
-@Repository
+@Service
 public class BeanBindingMedicion implements BeanBindingMedicionLocal {
 
 	@Override

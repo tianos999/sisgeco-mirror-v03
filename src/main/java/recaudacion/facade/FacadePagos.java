@@ -11,6 +11,7 @@ import java.util.List;
 import org.hibernate.Session;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
+import org.springframework.stereotype.Service;
 
 import comercial.entity.TbAfiliadoPagoProgramadoVisanet;
 import comercial.entity.TbCheque;
@@ -61,7 +62,7 @@ import to.TO_ReciboPagado;
 import to.TO_Respuesta;
 import to.TO_SuministroHeader;
 
-@Repository
+@Service
 public class FacadePagos implements FacadePagosLocal {
 
 	private BusinessPagosLocal businessPagosLocal;

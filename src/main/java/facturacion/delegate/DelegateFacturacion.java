@@ -37,6 +37,7 @@ import java.util.Date;
 import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
 import pojo.AmbitoTarifarioCategoriaVolumenesAsignados_TO;
 import pojo.CronogramaFacturacion;
@@ -72,6 +73,7 @@ import to.TO_SuministroHeader;
  *
  * @author jacosta
  */
+@Service
 public class DelegateFacturacion {
 
     private AdministrarCronogramaFacturacionFacadeLocal administrarCronogramaFacturacionFacadeLocal;

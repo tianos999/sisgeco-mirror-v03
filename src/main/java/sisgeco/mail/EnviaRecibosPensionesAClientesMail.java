@@ -13,6 +13,7 @@ import java.util.Properties;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.stereotype.Component;
 
 import jakarta.activation.DataHandler;
 import jakarta.activation.FileDataSource;
@@ -29,14 +30,19 @@ import jakarta.mail.internet.MimeBodyPart;
 import jakarta.mail.internet.MimeMessage;
 import jakarta.mail.internet.MimeMultipart;
 
+@Component
 public class EnviaRecibosPensionesAClientesMail {
     private static Logger verlog = LoggerFactory.getLogger(EnviaRecibosPensionesAClientesMail.class);
     private Session session;
     private MimeMessage message;
     private MimeMultipart multipartes;
     private final Properties props;
+    
+    // JAFETH
+    /*
     private final String usuario;
     private final String password;
+    
     
     public EnviaRecibosPensionesAClientesMail(String usuario, String password) {
         props = new Properties();
@@ -48,6 +54,11 @@ public class EnviaRecibosPensionesAClientesMail {
         this.usuario = usuario;
         this.password = password;
     }
+    */
+    
+    public EnviaRecibosPensionesAClientesMail() {
+        props = new Properties();
+    }
 
     public boolean conectarServidorDeCorreo(){
         try {
@@ -57,7 +68,8 @@ public class EnviaRecibosPensionesAClientesMail {
             this.session = Session.getInstance(props, new Authenticator() {
                 @Override
                 protected PasswordAuthentication getPasswordAuthentication() {
-                    return new PasswordAuthentication(usuario, password);
+                    //return new PasswordAuthentication(usuario, password); // JAFETH
+                	return null;
                 }
             });
             verlog.info("EnviaRecibosPensionesAClientesMail.conectarServidorDeCorreo: CONECTADO A SERVIDOR SMTP");
@@ -116,6 +128,8 @@ public class EnviaRecibosPensionesAClientesMail {
     }
     
     public String obtenerCorreoElectronicoEmisor(){
-        return this.usuario;
+        //return this.usuario; // JAFETH
+        
+        return null;
     }
 }

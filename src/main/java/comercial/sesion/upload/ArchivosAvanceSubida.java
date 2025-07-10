@@ -19,7 +19,7 @@ import org.springframework.stereotype.Component;
 @Scope(value = "singleton")
 public class ArchivosAvanceSubida {
 
-    @Value("#{propsubida.dir_bancos}")
+    //@Value("#{propsubida.dir_bancos}") // TODO JAFETH
     private String directorioBancos;
 
     private HashMap<String, ArchivoAvanceLecturas> listadoArchivos = new HashMap();

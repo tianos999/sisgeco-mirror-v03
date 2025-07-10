@@ -12,6 +12,7 @@ import java.util.Map;
 
 import org.hibernate.HibernateException;
 import org.springframework.stereotype.Repository;
+import org.springframework.stereotype.Service;
 
 import comercial.entity.TbCicloMedicion;
 import comercial.entity.TbFileExcelPadronLecturas;
@@ -71,7 +72,7 @@ import to.TO_ObjetoTipo;
  *
  * @author JACOSTA
  */
-@Repository
+@Service
 public class GestionFacadeMedicion implements GestionFacadeMedicionRemote {
 
 	AdministrarLecturasBusinessLocal administrarLecturasBusinessLocal;

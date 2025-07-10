@@ -16,6 +16,8 @@ import org.hibernate.Session;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+
 import pojo.TableBeanBinding_ArchivoSiciHistoricoClienteMedidor;
 import pojo.TableBeanBinding_BuscarMedidor;
 import pojo.TableBeanBinding_CabPlanMantenimiento;
@@ -32,10 +34,7 @@ import pojo.TableBeanBinding_PruebaCMedidor;
 import pojo.TableBeanBinding_TablaTipo;
 import pojo.me_TableBeanBinding_PruebasContrastacionXReclamo;
 
-/**
- *
- * 
- */
+@Service
 public class BeanBindingBusiness implements BeanBindingBusinessLocal {
 
   @Autowired

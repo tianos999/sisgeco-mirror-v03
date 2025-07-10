@@ -11,6 +11,8 @@ import medicion.dao.AdministrarPadronLecturasDAOLocal;
 import org.hibernate.Session;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
+import org.springframework.stereotype.Service;
+
 import seguridad.servicios.ServicioUsuario;
 
 /**
@@ -18,7 +20,7 @@ import seguridad.servicios.ServicioUsuario;
  * @author kelly
  */
 
-@Repository("administrarConsumosAguaBusiness")
+@Service("administrarConsumosAguaBusiness")
 public class AdministrarConsumosAguaBusiness implements AdministrarConsumosAguaBusinessLocal {
 
     AdministrarConsumosAguaDAOLocal administrarConsumosAguaDAOLocal;

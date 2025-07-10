@@ -20,6 +20,8 @@ import comercial.entity.TbSuministrosReciboDigital;
 import exceptions.ExceptionComercial;
 import facturacion.bussiness.AdministrarTablasBusinessLocal;
 import java.util.List;
+
+import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
 import pojo.AmbitoTarifarioCategoriaVolumenesAsignados_TO;
 import pojo.DatosSuministroReciboDigital;
@@ -43,6 +45,7 @@ import to.TO_SuministroHeader;
  *
  * @author kelly
  */
+@Service
 public class AdministrarTablasFacade implements AdministrarTablasFacadeLocal {
 
     AdministrarTablasBusinessLocal administrarTablasBusinessLocal;

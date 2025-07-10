@@ -255,7 +255,17 @@ public class ControladorAlertas {
     @PostConstruct
     public void invertirSeteo() {
         verlog.debug("Invirtiendo la asignacion");
-        this.lectorMensajesWS.setControladorAlertas(this);
+        
+        // JAFETH
+        /*
+        if (this.lectorMensajesWS == null) {
+			this.lectorMensajesWS = new SisgecoWsLector();
+		}
+		*/
+        
+        if (this.lectorMensajesWS != null) {
+        	this.lectorMensajesWS.setControladorAlertas(this);
+        }
     }
     
     @RequestMapping(value = "listaUsuariosByProvinciaDistrito.htm")

@@ -16,6 +16,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.security.core.GrantedAuthority;
 import org.springframework.stereotype.Repository;
+import org.springframework.stereotype.Service;
 
 import comercial.entity.TbNotificacionSisgeco;
 import comercial.helper.Sesion;
@@ -46,7 +47,7 @@ import sisgeco.seguridad.pojo.UsuarioPojo;
 import sisgeco.seguridad.pojo.UsuarioRol;
 import to.TO_UserSistema;
 
-@Repository
+@Service
 public class BussinessSeguridad implements BussinessSeguridadLocal {
 
     @Override

@@ -5,8 +5,11 @@
 
 package controlmedidores.facade;
 
+import org.springframework.stereotype.Service;
+
 import controlmedidores.business.SeguridadLoginBusinessLocal;
 
+@Service
 public class AdminUsuariosGestionFacadeBean implements AdminUsuariosGestionFacadeRemote {
     
     // Add business logic below. (Right-click in editor and choose
@@ -20,6 +23,7 @@ public class AdminUsuariosGestionFacadeBean implements AdminUsuariosGestionFacad
             throw e;
         }
     }
+    
     @Override
     public String actualizaEstado(String login,boolean estado) throws Exception{
         return seguridadLoginBusinessLocal.actualizaEstado(login, estado);
