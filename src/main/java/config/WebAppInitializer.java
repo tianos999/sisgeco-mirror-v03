@@ -44,11 +44,16 @@ public class WebAppInitializer implements WebApplicationInitializer {
     dispatcherContext.register(WebMvcConfig.class);
     ServletRegistration.Dynamic dispatcher = servletContext.addServlet("dispatcher", new DispatcherServlet(dispatcherContext));
     dispatcher.setLoadOnStartup(2);
-    dispatcher.addMapping("/", "*.htm");
+    dispatcher.addMapping("/");
+    //dispatcher.addMapping("/", "*.htm");
+    //dispatcher.addMapping("*.htm");
+    
 
+    /*
     ServletRegistration.Dynamic dwr = servletContext.addServlet("dwr-invoker", "org.directwebremoting.servlet.DwrServlet");
     dwr.setInitParameter("debug", "true");
     dwr.addMapping("/dwr/*");
+    */
 
     /* Otra forma Registra DwrServlet - usa cast a Servlet para Jakarta EE 11
     Servlet dwrServletInstance = (Servlet) new DwrServlet();
@@ -56,9 +61,11 @@ public class WebAppInitializer implements WebApplicationInitializer {
     dwrServlet.addMapping("/dwr/*");
     dwrServlet.setLoadOnStartup(2);*/
 
+    /*
     ServletRegistration.Dynamic sisgeco = servletContext.addServlet("sisgecoRemoting",
         "org.springframework.web.context.support.HttpRequestHandlerServlet");
     sisgeco.addMapping("/sisgecosoa/SISGECOREMOTING");
+    */
 
     FilterRegistration.Dynamic securityFilter = servletContext.addFilter("springSecurityFilterChain", new DelegatingFilterProxy());
     securityFilter.addMappingForUrlPatterns(EnumSet.of(DispatcherType.REQUEST), false, "/*");
