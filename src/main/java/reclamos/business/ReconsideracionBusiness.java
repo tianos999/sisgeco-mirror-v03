@@ -20,6 +20,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
+import org.springframework.stereotype.Service;
 
 import catastro.dao.AdministrarSuministroDAOLocal;
 import comercial.dao.entity.TbReclamoFacadeLocal;
@@ -80,7 +81,7 @@ import to.TO_SeguimientoReclamo;
  *
  * @author pjatoche
  */
-@Repository
+@Service
 public class ReconsideracionBusiness implements ReconsideracionBusinessLocal {
 
 	@Autowired

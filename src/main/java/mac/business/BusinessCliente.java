@@ -10,6 +10,7 @@ import org.hibernate.Session;
 import org.hibernate.query.Query;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
+import org.springframework.stereotype.Service;
 
 import comercial.dao.entity.TbClienteFacadeLocal;
 import comercial.entity.TbCliente;
@@ -24,7 +25,7 @@ import pojo.mac_TableBeanBinding_Deudas_Cliente;
  *
  * @author test
  */
-@Repository
+@Service
 public class BusinessCliente implements BusinessClienteLocal {
 
 	private ClienteDAOLocal clienteDAOLocal;

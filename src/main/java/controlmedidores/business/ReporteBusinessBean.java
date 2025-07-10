@@ -11,8 +11,11 @@ import java.util.Map;
 import net.sf.jasperreports.engine.JasperPrint;
 import org.hibernate.Session;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+
 import pojo.TableBeanBinding_DetalleMedidorZonaSICI;
 
+@Service("reporteBusinessBean")
 public class ReporteBusinessBean implements ReporteBusinessLocal {
 
     @Autowired

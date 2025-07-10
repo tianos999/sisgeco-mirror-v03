@@ -7,11 +7,14 @@ package analisisconsumos.business;
 import java.util.List;
 
 import org.hibernate.Session;
+import org.springframework.stereotype.Repository;
+import org.springframework.stereotype.Service;
 
 import analisisconsumos.dao.ConsultarDAOLocal;
 import comercial.helper.Sesion;
 import pojo.RegistroConsumoBean;
 
+@Service
 public class Consultar implements ConsultarLocal {
 
 	@Override

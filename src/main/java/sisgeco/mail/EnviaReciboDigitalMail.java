@@ -13,6 +13,7 @@ import java.util.Properties;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.stereotype.Component;
 
 import jakarta.activation.DataHandler;
 import jakarta.activation.FileDataSource;
@@ -29,15 +30,25 @@ import jakarta.mail.internet.MimeBodyPart;
 import jakarta.mail.internet.MimeMessage;
 import jakarta.mail.internet.MimeMultipart;
 
+@Component
 public class EnviaReciboDigitalMail {
     private static Logger verlog = LoggerFactory.getLogger(EnviaReciboDigitalMail.class);
     private Session session;
     private MimeMessage message;
     private MimeMultipart multipartes;
     private final Properties props;
+    
+    // JAFETH
+    /*
     private final String usuario;
     private final String password;
+    */
     
+    public EnviaReciboDigitalMail() {
+        props = new Properties();
+    }
+    
+    /*
     public EnviaReciboDigitalMail(String usuario, String password) {
         props = new Properties();
         props.put("mail.smtp.host", "smtp.gmail.com");
@@ -48,6 +59,7 @@ public class EnviaReciboDigitalMail {
         this.usuario = usuario;
         this.password = password;
     }
+    */
 
     public boolean conectarServidorDeCorreo(){
         try {
@@ -57,7 +69,9 @@ public class EnviaReciboDigitalMail {
             this.session = Session.getInstance(props, new Authenticator() {
                 @Override
                 protected PasswordAuthentication getPasswordAuthentication() {
-                    return new PasswordAuthentication(usuario, password);
+                    //return new PasswordAuthentication(usuario, password); // JAFETH
+                	
+                	return null;
                 }
             });
             verlog.info("EnviaReciboDigitalMail.conectarServidorDeCorreo: CONECTADO A SERVIDOR SMTP");
@@ -116,6 +130,8 @@ public class EnviaReciboDigitalMail {
     }
     
     public String obtenerCorreoElectronicoEmisor(){
-        return this.usuario;
+        //return this.usuario; //JAFETH
+    	
+    	return null;
     }
 }

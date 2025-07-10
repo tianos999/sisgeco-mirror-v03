@@ -12,6 +12,8 @@ import comercial.entity.TbZonalJefe;
 import gerencial.facade.FacadeAdministrarTablasLocal;
 import java.util.List;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+
 import pojo.TableBeanBinding_Cobranza_Actual;
 import pojo.TableBeanBinding_IngresosDiariosPorZonal;
 import recaudacion.facade.FacadeBeanBindingRecaudacionLocal;
@@ -23,6 +25,7 @@ import to.TO_MetasZonales;
  *
  * @author pk
  */
+@Service
 public class DelegateGerencial {
 
     private FacadeAdministrarTablasLocal facadeAdministrarTablasLocal;

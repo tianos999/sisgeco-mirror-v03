@@ -14,6 +14,7 @@ import java.util.Date;
 import org.hibernate.Session;
 import org.hibernate.Transaction;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
 
 import pojo.DatosPerdidaOperacionalDespachoCisternaHidrojetNoMonetario;
 import pojo.DatosPerdidaOperacionalPurgas;
@@ -23,6 +24,7 @@ import seguridad.servicios.ServicioUsuario;
  *
  * @author papu
  */
+@Service
 public class BusinessGisteco implements BusinessGistecoLocal {
 	
 	@Autowired

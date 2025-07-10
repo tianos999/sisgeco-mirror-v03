@@ -8,6 +8,9 @@ import exceptions.ExceptionComercial;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+
+import org.springframework.stereotype.Service;
+
 import pojo.me_TableBeanBinding_DataClie;
 import service.entity.TbContratoService;
 import service.entity.TbService;
@@ -17,6 +20,7 @@ import service.facade.AdministrarServiceFacadeLocal;
  *
  * @author jacostap
  */
+@Service
 public class ServiceDelegate {
     private AdministrarServiceFacadeLocal administrarServiceFacadeLocal;
 

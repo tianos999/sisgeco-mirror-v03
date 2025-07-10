@@ -27,6 +27,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.stereotype.Repository;
+import org.springframework.stereotype.Service;
 import org.springframework.util.StringUtils;
 
 import cas.dao.RegistrarAccionesDAOLocal;
@@ -124,7 +125,7 @@ import to.TO_TbSeguimientoSolicitud;
  *
  * @author cesar
  */
-@Repository
+@Service
 public class BussinessSolicitudes implements BussinessSolicitudesLocal {
 
 	private AdministrarSolicitudesDAOLocal administrarSolicitudesDAOLocal;

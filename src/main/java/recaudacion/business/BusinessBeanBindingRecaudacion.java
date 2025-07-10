@@ -33,6 +33,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
+import org.springframework.stereotype.Service;
 
 import alertas.dao.AdministrarAlertasDAO;
 import comercial.dao.entity.TbBancoEmpresaFacadeLocal;
@@ -160,7 +161,7 @@ import to.TO_Voucher;
  *
  * @author jacosta
  */
-@Repository
+@Service
 public class BusinessBeanBindingRecaudacion implements BusinessBeanBindingRecaudacionLocal {
 
 	private static Logger verlog = LoggerFactory.getLogger(BusinessBeanBindingRecaudacion.class);

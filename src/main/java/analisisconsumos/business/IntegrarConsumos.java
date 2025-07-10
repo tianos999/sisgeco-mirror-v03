@@ -8,9 +8,13 @@ package analisisconsumos.business;
 import java.io.File;
 import java.sql.SQLException;
 
+import org.springframework.stereotype.Repository;
+import org.springframework.stereotype.Service;
+
 import analisisconsumos.dao.ConsultarDAOLocal;
 import analisisconsumos.dao.IntegrarConsumosDAOLocal;
 
+@Service
 public class IntegrarConsumos implements IntegrarConsumosLocal {
 
 	// Add business logic below. (Right-click in editor and choose

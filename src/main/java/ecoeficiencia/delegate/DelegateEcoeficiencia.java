@@ -11,6 +11,9 @@ import ecoeficiencia.facade.FacadeEcoeficienciaLocal;
 import java.io.IOException;
 import java.util.List;
 import java.util.Map;
+
+import org.springframework.stereotype.Service;
+
 import mac.facade.FacadeAdministrarTablasLocal;
 import net.sf.jasperreports.engine.JRException;
 import net.sf.jasperreports.engine.JasperPrint;
@@ -21,6 +24,7 @@ import to.TO_FichaEcoeficiencia;
  *
  * @author jacos
  */
+@Service
 public class DelegateEcoeficiencia {
 
     private FacadeEcoeficienciaLocal facadeEcoeficienciaLocal;

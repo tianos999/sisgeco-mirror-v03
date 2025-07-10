@@ -5,6 +5,8 @@
  */
 package controlador.remoting;
 
+import org.springframework.stereotype.Component;
+
 import controlador.ControladorCatastro;
 import controlador.ControladorEstadistico;
 import controlador.ControladorFacturacion;
@@ -21,6 +23,7 @@ import facturacion.bussiness.AdministrarReciboBusinessLocal;
  *
  * @author cmop
  */
+@Component
 public class ControladorSOA {
 
     private static ControladorMAC miControladorMAC;

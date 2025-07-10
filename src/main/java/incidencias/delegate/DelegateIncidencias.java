@@ -11,6 +11,9 @@ import comercial.entity.TbTipoIncidencia;
 import incidencias.facade.IncidenciasFacadeLocal;
 import java.util.Date;
 import java.util.List;
+
+import org.springframework.stereotype.Service;
+
 import pojo.AccionIncidencia;
 import pojo.Incidencia;
 
@@ -18,6 +21,7 @@ import pojo.Incidencia;
  *
  * @author aandres
  */
+@Service
 public class DelegateIncidencias {
 	
     private IncidenciasFacadeLocal incidenciasFacadeLocal;

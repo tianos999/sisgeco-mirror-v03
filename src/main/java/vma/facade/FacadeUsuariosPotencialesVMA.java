@@ -12,6 +12,9 @@ import comercial.entity.TbUsuarioPotencialInspeccionado;
 import java.util.Date;
 import java.util.List;
 import java.util.Map;
+
+import org.springframework.stereotype.Service;
+
 import pojo.TableBeanBinding_UndCorteReaperturaVMA;
 import pojo.TableBeanBinding_UsuariosPotencialesVMA;
 import pojo.TableBeanBinding_UsuariosPotencialesVMAInspeccionadosParaRegistroUnd;
@@ -29,6 +32,7 @@ import vma.business.BusinessUsuariosPotencialesVMALocal;
  *
  * @author jacos
  */
+@Service
 public class FacadeUsuariosPotencialesVMA implements FacadeUsuariosPotencialesVMALocal {
 
     private BusinessUsuariosPotencialesVMALocal businessUsuariosPotencialesVMALocal;

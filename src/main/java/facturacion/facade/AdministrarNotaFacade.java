@@ -11,6 +11,7 @@ import java.math.BigDecimal;
 import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
 
 import pojo.DetalleServConc;
 import pojo.NotaCobranza;
@@ -20,6 +21,7 @@ import pojo.ReciboFacCol;
  *
  * @author pablojesus
  */
+@Service
 public class AdministrarNotaFacade implements AdministrarNotaFacadeLocal {
 
     @Autowired

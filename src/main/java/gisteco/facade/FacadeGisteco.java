@@ -5,6 +5,8 @@
  */
 package gisteco.facade;
 
+import org.springframework.stereotype.Service;
+
 import controlmedidores.business.ReporteBusinessLocal;
 import gisteco.business.BusinessGistecoLocal;
 import pojo.DatosPerdidaOperacionalDespachoCisternaHidrojetNoMonetario;
@@ -14,6 +16,7 @@ import pojo.DatosPerdidaOperacionalPurgas;
  *
  * @author papu
  */
+@Service
 public class FacadeGisteco implements FacadeGistecoLocal {
 
     private BusinessGistecoLocal businessGistecoLocal;

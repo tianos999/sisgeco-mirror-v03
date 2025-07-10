@@ -14,6 +14,7 @@ import org.hibernate.HibernateException;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Repository;
+import org.springframework.stereotype.Service;
 
 import comercial.entity.TbCicloMedicion;
 import comercial.entity.TbFileExcelPadronLecturas;
@@ -77,7 +78,7 @@ import to.TO_ObjetoTipo;
  *
  * @author pablojesus
  */
-@Repository
+@Service
 public class DelegateMedicion {
 
 //    public TO_CriticasLecturasMasivo procesarCriticasLecturasMasivo() throws Exception {

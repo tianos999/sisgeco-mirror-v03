@@ -1,6 +1,8 @@
 package config.security;
 
 import java.util.Map;
+
+import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.ComponentScan;
 import org.springframework.context.annotation.Configuration;
@@ -107,7 +109,7 @@ public class SecurityConfig {
   }
 
   @Bean
-  public MyAuthenticationProvider authenticationProvider(UserDetailsService userDetailsService) {
+  public MyAuthenticationProvider authenticationProvider(@Qualifier("myUserDetailsService") UserDetailsService userDetailsService) {
     MyAuthenticationProvider provider = new MyAuthenticationProvider();
     provider.setUserDetailsService(userDetailsService);
     provider.setPasswordEncoder(passwordEncoder());

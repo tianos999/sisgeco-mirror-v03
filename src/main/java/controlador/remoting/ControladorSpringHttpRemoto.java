@@ -39,6 +39,8 @@ import net.sf.json.JSONObject;
 import net.sf.json.JsonConfig;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.stereotype.Component;
+
 import pojo.DatosDocumentosAdjuntos;
 import pojo.DatosQueja;
 import reclamos.delegate.DelegateReclamos;
@@ -50,6 +52,7 @@ import to.TO_presion_continuidad;
  *
  * @author cmop
  */
+@Component("controladorSpringHttpRemoto")
 public class ControladorSpringHttpRemoto implements ControladorSpringHttpRemotoInterface {
 
     ControladorMAC controladorMAC;

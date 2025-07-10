@@ -7,8 +7,12 @@ package analisisconsumos.business;
 
 import java.io.File;
 
+import org.springframework.stereotype.Repository;
+import org.springframework.stereotype.Service;
+
 import helper.Archivo;
 
+@Service
 public class CopiaArchivosBean implements CopiaArchivosLocal {
 
 	// Add business logic below. (Right-click in editor and choose

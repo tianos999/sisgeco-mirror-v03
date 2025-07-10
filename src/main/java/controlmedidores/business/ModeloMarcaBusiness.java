@@ -10,11 +10,13 @@ import comercial.helper.Sesion;
 import java.util.List;
 import org.hibernate.Session;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
 
 /**
  *
  * @author Propietario
  */
+@Service
 public class ModeloMarcaBusiness implements ModeloMarcaBusinessLocal {
 
     @Autowired

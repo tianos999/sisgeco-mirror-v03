@@ -4,6 +4,8 @@
  */
 package facturacion.facade;
 
+import org.springframework.stereotype.Service;
+
 import comercial.entity.TbCronogramaFacturacion;
 import comercial.entity.TbCronogramaFacturacionPK;
 import exceptions.ExceptionCronogramaFacturacion;
@@ -14,6 +16,7 @@ import pojo.CronogramaFacturacion;
  *
  * @author jacosta
  */
+@Service
 public class AdministrarCronogramaFacturacionFacade implements AdministrarCronogramaFacturacionFacadeLocal {
 
     @Override

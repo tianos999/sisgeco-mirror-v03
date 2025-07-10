@@ -18,11 +18,13 @@ import org.hibernate.Transaction;
 import org.hibernate.Session;
 import org.hibernate.query.Query;
 import org.springframework.stereotype.Repository;
+import org.springframework.stereotype.Service;
+
 import pojo.me_TableBeanBinding_DataClie;
 import service.entity.TbContratoService;
 import service.entity.TbService;
 
-@Repository
+@Service
 public class AdministrarServiceBusiness implements AdministrarServiceBusinessLocal{
     @Override
     public void registrarTbContratoService( TbContratoService tbContratoService) throws Exception{

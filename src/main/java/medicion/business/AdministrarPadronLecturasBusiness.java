@@ -27,6 +27,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
+import org.springframework.stereotype.Service;
 
 import alertas.dao.AdministrarAlertasDAO;
 import catastro.dao.AdministrarPredioDAOLocal;
@@ -137,7 +138,7 @@ import to.TableBeanBindingFileExcelCriticas;
  *
  * @author JACOSTA
  */
-@Repository
+@Service
 public class AdministrarPadronLecturasBusiness implements AdministrarPadronLecturasBusinessLocal {
 
 	private AdministrarPadronLecturasDAOLocal administrarPadronLecturasDAOLocal;
