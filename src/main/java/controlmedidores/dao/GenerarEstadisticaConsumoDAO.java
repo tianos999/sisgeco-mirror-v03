@@ -29,7 +29,9 @@ import java.util.List;
 import org.hibernate.Session;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.stereotype.Repository;
 
+@Repository("generarEstadisticaConsumoDAOControlMedidores")
 public class GenerarEstadisticaConsumoDAO implements GenerarEstadisticaConsumoDAOLocal {
 
     private TbZonaFacadeLocal tbZonaFacadeLocal;

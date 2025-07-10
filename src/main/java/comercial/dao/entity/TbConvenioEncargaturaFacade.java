@@ -4,12 +4,15 @@
  */
 package comercial.dao.entity;
 
+import org.springframework.stereotype.Repository;
+
 import comercial.entity.TbConvenioEncargatura;
 
 /**
  *
  * @author pablojesus
  */
+@Repository
 public class TbConvenioEncargaturaFacade extends AbstractFacade<TbConvenioEncargatura> implements TbConvenioEncargaturaFacadeLocal {
     
     public TbConvenioEncargaturaFacade() {

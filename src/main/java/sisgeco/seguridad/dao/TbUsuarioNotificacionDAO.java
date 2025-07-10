@@ -9,6 +9,7 @@ import java.util.List;
 
 import org.hibernate.Session;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Repository;
 import org.springframework.stereotype.Service;
 
 import comercial.helper.Sesion;
@@ -24,7 +25,7 @@ import sisgeco.seguridad.to.TO_Respuesta;
  *
  * @author Luis Gabriel
  */
-@Service
+@Repository
 public class TbUsuarioNotificacionDAO {
 
     @Autowired

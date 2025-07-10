@@ -165,8 +165,13 @@ public class ControladorRecaudacion {
     private ServicioListas servicioListas1;
     @Autowired
     private ServicioUsuario servicioUsuario;
+    
+    // JAFETH
+    /*
     @Autowired
     private ArchivosAvanceSubida archivosAvanceSubida;
+    */
+    
     @Autowired
     private ServicioSubirFicheros servicioSubirFicheros;
     @Autowired
@@ -4183,7 +4188,9 @@ public class ControladorRecaudacion {
             @RequestParam(value = "partes", defaultValue = "") Integer partes,
             @RequestParam(value = "extension", defaultValue = "") String extension
     ) {
-        return archivosAvanceSubida.generaArchivoBancos(planillaEntidadFinanciera, partes, extension);
+        //return archivosAvanceSubida.generaArchivoBancos(planillaEntidadFinanciera, partes, extension);
+    	// JAFETH
+    	return null;
     }
 
     @RequestMapping(value = "uploadArchivoEntidadesFinancieras1.htm")
@@ -4197,6 +4204,9 @@ public class ControladorRecaudacion {
             @RequestParam(value = "datos") String p_datos
     ) {
         byte[] p_datos_decodificado = DatatypeConverter.parseBase64Binary(p_datos);
+        
+        // JAFETH
+        /*
         archivosAvanceSubida.asignarParte(p_nombre, p_parte, p_datos_decodificado);
         if (archivosAvanceSubida.verificarCompleto(p_nombre)) {
             Path path = Paths.get(archivosAvanceSubida.obtenerRutaFisica(p_nombre));
@@ -4216,6 +4226,8 @@ public class ControladorRecaudacion {
         } else {
             return "true";
         }
+        */
+        
         return "";
     }
 

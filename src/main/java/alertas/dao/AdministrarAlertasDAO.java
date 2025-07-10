@@ -15,6 +15,8 @@ import java.util.List;
 import javax.sql.DataSource;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.jdbc.datasource.DataSourceTransactionManager;
+import org.springframework.stereotype.Repository;
+
 import sisgeco.seguridad.ws.unicasesion.SisgecoWsLector;
 
 
@@ -22,6 +24,7 @@ import sisgeco.seguridad.ws.unicasesion.SisgecoWsLector;
  *
  * @author martin
  */
+@Repository
 public class AdministrarAlertasDAO {
 
     private DataSourceTransactionManager dsComercialAlertas;

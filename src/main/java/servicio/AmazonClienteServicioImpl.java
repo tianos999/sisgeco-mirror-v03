@@ -18,6 +18,8 @@ import java.io.IOException;
 import java.io.InputStream;
 
 import jakarta.annotation.PostConstruct;
+
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
 import servicio.SisgecoUtil;
@@ -27,11 +29,11 @@ public class AmazonClienteServicioImpl implements AmazonClienteServicio {
 
     private AmazonS3 s3Client;
 
-    //    @Value("${amazon.endpoint-url}") //Anotacion no valida para spring 3.0.5
+    @Value("${amazon.endpoint-url}") //Anotacion no valida para spring 3.0.5
     private String endpointUrl;
-    //    @Value("${amazon.access-key}")
+    @Value("${amazon.access-key}")
     private String accessKey;
-    //    @Value("${amazon.secret-key}")
+    @Value("${amazon.secret-key}")
     private String secretKey;
 
     private String bucketNameOtass;

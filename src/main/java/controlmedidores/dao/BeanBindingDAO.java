@@ -12,6 +12,7 @@ import java.util.Collections;
 import java.util.List;
 import java.util.Map;
 import org.hibernate.query.Query;
+import org.springframework.stereotype.Repository;
 import org.hibernate.Session;
 import pojo.TableBeanBinding_ArchivoSiciHistoricoClienteMedidor;
 import pojo.TableBeanBinding_BuscarMedidor;
@@ -29,10 +30,7 @@ import pojo.TableBeanBinding_PruebaCMedidor;
 import pojo.TableBeanBinding_TablaTipo;
 import pojo.me_TableBeanBinding_PruebasContrastacionXReclamo;
 
-/**
- *
- * 
- */
+@Repository
 public class BeanBindingDAO  implements BeanBindingDAOLocal {
     
     

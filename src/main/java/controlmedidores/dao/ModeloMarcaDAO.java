@@ -9,11 +9,13 @@ import comercial.dao.entity.TbModeloMarcaFacadeLocal;
 import comercial.entity.TbModeloMarca;
 import java.util.List;
 import org.hibernate.Session;
+import org.springframework.stereotype.Repository;
 
 /**
  *
  * @author Propietario
  */
+@Repository
 public class ModeloMarcaDAO implements ModeloMarcaDAOLocal{
     @Override
     public List<TbModeloMarca> buscarModeloMarcaAll(Session s)throws Exception {        

@@ -9,8 +9,6 @@ import comercial.entity.TbCliente;
 import java.util.List;
 import org.hibernate.Session;
 
-
-
 public interface TbClienteFacadeLocal {
 
     void create(Session s,TbCliente tbCliente) throws Exception;

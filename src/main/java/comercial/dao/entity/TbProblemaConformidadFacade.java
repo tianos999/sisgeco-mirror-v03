@@ -4,12 +4,15 @@
  */
 package comercial.dao.entity;
 
+import org.springframework.stereotype.Repository;
+
 import comercial.entity.TbProblemaConformidad;
 
 /**
  *
  * @author pablojesus
  */
+@Repository
 public class TbProblemaConformidadFacade extends AbstractFacade<TbProblemaConformidad> implements TbProblemaConformidadFacadeLocal {
     
     public TbProblemaConformidadFacade() {

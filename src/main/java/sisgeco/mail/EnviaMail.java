@@ -42,7 +42,13 @@ public class EnviaMail {
     @Value("${mail.password}") // JAFETH
     private String password;
     */
+    
+    public EnviaMail() {
+		this.props = new Properties();
+    	
+    }
 
+    /*
     public EnviaMail(String usuario, String password) {
         props = new Properties();
         props.put("mail.smtp.host", "smtp.gmail.com");
@@ -50,13 +56,10 @@ public class EnviaMail {
         props.put("mail.smtp.socketFactory.class", "javax.net.ssl.SSLSocketFactory");
         props.put("mail.smtp.auth", "true");
         props.put("mail.smtp.port", "465");
-        
-        /*
         this.usuario = usuario;
         this.password = password;
-        */
-        
     }
+    */
 
     public boolean conectarServidorMail() {
         try {

@@ -4,12 +4,15 @@
  */
 package comercial.dao.entity;
 
+import org.springframework.stereotype.Repository;
+
 import comercial.entity.TbReclamoInspeccionInterna;
 
 /**
  *
  * @author test
  */
+@Repository
 public class TbReclamoInspeccionInternaFacade extends AbstractFacade<TbReclamoInspeccionInterna> implements TbReclamoInspeccionInternaFacadeLocal{
     
     public TbReclamoInspeccionInternaFacade() {

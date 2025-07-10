@@ -9,8 +9,6 @@ import comercial.entity.TbPrecinto;
 import java.util.List;
 import org.hibernate.Session;
 
-
-
 public interface TbPrecintoFacadeLocal {
 
     public void create(Session s,TbPrecinto tbPrecinto)throws RuntimeException;

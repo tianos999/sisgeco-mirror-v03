@@ -13,21 +13,23 @@ import java.io.InputStream;
 
 import jakarta.annotation.PostConstruct;
 import org.apache.commons.io.IOUtils;
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
 import servicio.SisgecoUtil;
 
-//@Service
+@Service
 public class HuaweiClienteServicioImpl implements HuaweiClienteServicio {
 
     // private AmazonS3 s3Client;
     private ObsClient obsClient;
 
 
-    //@Value("${obs.endpoint-url}") //Anotacion no valida para spring 3.0.5
+    @Value("${obs.endpoint-url}") //Anotacion no valida para spring 3.0.5
     private String endpointUrl;
-    //@Value("${obs.access-key}")
+    @Value("${obs.access-key}")
     private String accessKey;
-    //@Value("${obs.secret-key}")
+    @Value("${obs.secret-key}")
     private String secretKey;
 
     private String bucketNameOtass;
