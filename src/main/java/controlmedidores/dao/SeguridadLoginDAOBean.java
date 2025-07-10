@@ -1,10 +1,4 @@
-/*
- * To change this template, choose Tools | Templates
- * and open the template in the editor.
- */
-
 package controlmedidores.dao;
-
 
 import java.sql.CallableStatement;
 import java.sql.Connection;
@@ -12,9 +6,9 @@ import java.sql.SQLException;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.jdbc.datasource.DriverManagerDataSource;
+import org.springframework.stereotype.Repository;
 
-
-
+@Repository
 public class SeguridadLoginDAOBean implements SeguridadLoginDAOLocal {
     
     // Add business logic below. (Right-click in editor and choose

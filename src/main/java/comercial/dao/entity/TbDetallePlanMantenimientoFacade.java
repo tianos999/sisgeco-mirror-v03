@@ -7,7 +7,9 @@ package comercial.dao.entity;
 import comercial.entity.TbDetallePlanMantenimiento;
 import comercial.entity.TbDetallePlanMantenimientoPK;
 import org.hibernate.Session;
+import org.springframework.stereotype.Repository;
 
+@Repository
 public class TbDetallePlanMantenimientoFacade extends AbstractFacade<TbDetallePlanMantenimiento> implements TbDetallePlanMantenimientoFacadeLocal {
 
     public TbDetallePlanMantenimientoFacade() {

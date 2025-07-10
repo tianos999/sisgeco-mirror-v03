@@ -13,11 +13,13 @@ import java.sql.Types;
 import javax.sql.DataSource;
 import org.hibernate.Session;
 import org.hibernate.jdbc.Work;
+import org.springframework.stereotype.Repository;
 
 /**
  *
  * @author jacosta
  */
+@Repository
 public class DAOTbAsientosContables {
     public static void insertarAsientoContable(Session session,final TbAsientosContables asientoContable) throws Exception{
         try {

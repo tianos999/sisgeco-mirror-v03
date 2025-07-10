@@ -13,6 +13,7 @@ import org.hibernate.transform.Transformers;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Component;
+import org.springframework.stereotype.Repository;
 
 import pojo.Usuario;
 import sisgeco.seguridad.dao.entity.TbMotivoBloqueoFacadeLocal;
@@ -36,7 +37,7 @@ import sisgeco.seguridad.pojo.ObjetoRolPredeterminado;
  *
  * @author cristina
  */
-@Component
+@Repository
 public class DaoSeguridad implements DaoSeguridadLocal {
 
     TbSistemaFacadeLocal tbSistemaFacadeLocal;

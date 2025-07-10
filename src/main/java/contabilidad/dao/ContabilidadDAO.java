@@ -8,11 +8,13 @@ package contabilidad.dao;
 import comercial.entity.TbDepositosComercialesVouchersTarjetas;
 import comercial.helper.Sesion;
 import org.hibernate.Session;
+import org.springframework.stereotype.Repository;
 
 /**
  *
  * @author Luis Gabriel
  */
+@Repository
 public class ContabilidadDAO {
 
     public TbDepositosComercialesVouchersTarjetas buscarDepositosComercialesVouchersTarjetas(String fecha, Long idLocalidad, Long idTipoPago, Integer idGrupo) throws Exception {

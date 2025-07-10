@@ -3,8 +3,10 @@ package comercial.dao.entity;
 import comercial.entity.TbSecuenciaLectura;
 import org.hibernate.HibernateException;
 import org.hibernate.query.Query;
+import org.springframework.stereotype.Repository;
 import org.hibernate.Session;
 
+@Repository
 public class TbSecuenciaLecturaFacade extends AbstractFacade<TbSecuenciaLectura> implements TbSecuenciaLecturaFacadeLocal {
 
     public TbSecuenciaLecturaFacade() {

@@ -10,6 +10,7 @@ import java.util.List;
 import org.hibernate.Session;
 import org.hibernate.transform.Transformers;
 import org.hibernate.type.StandardBasicTypes;
+import org.springframework.stereotype.Repository;
 import org.springframework.stereotype.Service;
 import to.TO_ChequeTransferencia;
 
@@ -17,7 +18,7 @@ import to.TO_ChequeTransferencia;
  *
  * @author pk
  */
-@Service
+@Repository
 public class TbChequeFacade extends AbstractFacade<TbCheque> implements TbChequeFacadeLocal {
 
     public TbChequeFacade() {

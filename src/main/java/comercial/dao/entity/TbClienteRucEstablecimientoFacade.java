@@ -4,8 +4,11 @@
  */
 package comercial.dao.entity;
 
+import org.springframework.stereotype.Repository;
+
 import comercial.entity.TbClienteRucEstablecimiento;
 
+@Repository
 public class TbClienteRucEstablecimientoFacade extends AbstractFacade<TbClienteRucEstablecimiento> implements TbClienteRucEstablecimientoFacadeLocal {
 
     public TbClienteRucEstablecimientoFacade() {

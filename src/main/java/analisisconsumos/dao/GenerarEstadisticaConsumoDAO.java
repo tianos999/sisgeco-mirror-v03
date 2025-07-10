@@ -27,7 +27,7 @@ import helper.PropiedadesSistema;
  *
  * @author Vanessa Velarde Silva
  */
-@Repository
+@Repository("GenerarEstadisticaConsumoDAOAnalisisConsumos")
 public class GenerarEstadisticaConsumoDAO implements GenerarEstadisticaConsumoDAOLocal {
 
 	@Override
