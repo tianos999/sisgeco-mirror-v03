@@ -14,6 +14,7 @@ import org.springframework.web.WebApplicationInitializer;
 import org.springframework.web.context.ContextLoaderListener;
 import org.springframework.web.context.support.AnnotationConfigWebApplicationContext;
 import org.springframework.web.servlet.DispatcherServlet;
+import org.springframework.web.servlet.config.annotation.ResourceHandlerRegistry;
 import org.springframework.web.filter.CharacterEncodingFilter;
 import org.springframework.web.filter.DelegatingFilterProxy;
 import seguridad.servicios.MySessionListener;
@@ -32,7 +33,8 @@ public class WebAppInitializer implements WebApplicationInitializer {
         DataSourceConfig.class,
         HibernateConfig.class,
         SecurityConfig.class,
-        WebFlowConfig.class
+        WebFlowConfig.class,
+        WebConfig.class
     );
 
     servletContext.addListener(new ContextLoaderListener(rootContext));
@@ -83,4 +85,6 @@ public class WebAppInitializer implements WebApplicationInitializer {
 
     servletContext.setInitParameter("welcomeFile", "redirect.jsp");
   }
+  
+
 }

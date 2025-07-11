@@ -39,6 +39,7 @@ public class ServicioUsuario {
   
   
   // JAFETH
+  // BUCLE
   /*
   @Autowired
   public ServicioUsuario(SeguridadDelegate miGestionDelegateSeguridad, @Lazy servicio.ServicioListas servicioListas) {

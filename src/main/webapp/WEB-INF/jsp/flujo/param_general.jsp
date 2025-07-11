@@ -6,8 +6,7 @@
 
 <%@page import="comercial.helper.Parametro"%>
 <%@page contentType="text/html" pageEncoding="windows-1252"%>
-<%@taglib uri="http://htmlcompressor.googlecode.com/taglib/compressor" prefix="compress" %>
-<compress:html compressJavaScript="true" jsCompressor="yui" >
+
 <script id="ParamXXXX" lang="javascript" type="text/javascript"  >   
     var T_SMALL = 250;
     var T_NORMAL = 2000;
@@ -43,4 +42,3 @@
         OTRO : 9
     };
 </script>
-</compress:html>

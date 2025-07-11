@@ -10,6 +10,7 @@ import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.config.annotation.authentication.configuration.AuthenticationConfiguration;
 import org.springframework.security.config.annotation.method.configuration.EnableMethodSecurity;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
+import org.springframework.security.config.annotation.web.builders.WebSecurity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
 import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
@@ -68,12 +69,15 @@ import seguridad.servicios.MyAuthenticationSuccessHandler;
 	    "vma"
 	})
 public class SecurityConfig {
-
+	
   @Bean
   public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
     http
         .authorizeHttpRequests(auth -> auth
-            .requestMatchers("/seguridad/**").hasRole("ADMUSU")
+			.requestMatchers("/resources/**").permitAll()
+			.requestMatchers("/css/**").permitAll()
+            .requestMatchers("/seguridad/**").permitAll()
+            //.requestMatchers("/seguridad/**").hasRole("ADMUSU")
             .requestMatchers("/seguridadComercial/**").hasRole("SISGECO")
             .requestMatchers("/reportes/**").hasRole("SISGECO")
             .requestMatchers("/login.htm").permitAll()
