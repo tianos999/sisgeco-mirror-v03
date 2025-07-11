@@ -1,25 +1,21 @@
 <%@ page session="false"%>
 <%@taglib prefix="fn" uri="http://java.sun.com/jsp/jstl/functions" %>
-<%@page import="org.springframework.security.web.authentication.AbstractProcessingFilter" %>
+
 <%@page import="javax.naming.AuthenticationException"%>
 <%@taglib prefix='c' uri='http://java.sun.com/jstl/core_rt' %>
 <%@taglib prefix="spring" uri="http://www.springframework.org/tags" %>
-<%
-    HttpSession session2 = request.getSession(false);
-    if (session2 != null) {
-        session2.invalidate();
-    }
-%>
+
 <html>
     <head>
-        <link href='imagenes/logo.ico' rel='shortcut icon' type='image/x-icon'/>
-        <script src="js/jquery-1.5.min.js?1.0.4" type="text/javascript"></script>
-        <script src="js/funcionesGenerales.js?1.0.4" type="text/javascript"></script>
-        <script src="js/jquery.ui.au.min.js?1.0.4" type="text/javascript"></script>
-        <script src="js/jquery.client.js?1.0.4" type="text/javascript"></script>
-        <script src="js/funcionesLogin.js?1.0.5" type="text/javascript"></script>
-        <link rel="stylesheet" type="text/css" media="screen" href="css/redmond/jquery-ui-1.8.10.custom.css?1.0.4" />
-        <link rel="stylesheet" href="css/AdminUsuarios.css?1.0.4"/>
+        <link href='resources/imagenes/logo.ico' rel='shortcut icon' type='image/x-icon'/>
+        <script src="resources/js/jquery-1.5.min.js?1.0.4" type="text/javascript"></script>
+        <script src="resources/js/funcionesGenerales.js?1.0.4" type="text/javascript"></script>
+        <script src="resources/js/jquery.ui.au.min.js?1.0.4" type="text/javascript"></script>
+        <script src="resources/js/jquery.client.js?1.0.4" type="text/javascript"></script>
+        <script src="resources/js/funcionesLogin.js?1.0.5" type="text/javascript"></script>
+        <link rel="stylesheet" type="text/css" media="screen" href="resources/css/redmond/jquery-ui-1.8.10.custom.css?1.0.4" />
+        <link rel="stylesheet" href="resources/css/AdminUsuarios.css?1.0.4"/>
+        
         <title>INICIO DE SESI&Oacute;N </title>
         <script type="text/javascript">
             if ($.client.os == "Windows") {
