@@ -1,25 +1,16 @@
-/*
- * To change this template, choose Tools | Templates
- * and open the template in the editor.
- */
 package sisgeco.seguridad.dao.entity;
 
 
-import org.springframework.stereotype.Component;
-
+import org.springframework.stereotype.Repository;
 import sisgeco.seguridad.entity.TbMotivoBloqueo;
 
+@Repository
+public class TbMotivoBloqueoFacade extends AbstractFacade<TbMotivoBloqueo> implements
+    TbMotivoBloqueoFacadeLocal {
 
-/**
- *
- * @author cristina
- */
-@Component
-public class TbMotivoBloqueoFacade extends AbstractFacade<TbMotivoBloqueo> implements TbMotivoBloqueoFacadeLocal {
-
-    public TbMotivoBloqueoFacade() {
-        super(TbMotivoBloqueo.class);
-    }
+  public TbMotivoBloqueoFacade() {
+    super(TbMotivoBloqueo.class);
+  }
 
 
 }

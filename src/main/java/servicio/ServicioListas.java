@@ -1,7 +1,3 @@
-/*
- * To change this template, choose Tools | Templates
- * and open the template in the editor.
- */
 package servicio;
 
 import cas.delegate.DelegateCAS;
@@ -54,7 +50,7 @@ import org.springframework.stereotype.Service;
 import pojo.ConvenioEncargatura;
 import pojo.DesagueIndustrial;
 
-@Service("servicioListasServicio")
+@Service
 public class ServicioListas {
 
     private GestionDelegate gd;

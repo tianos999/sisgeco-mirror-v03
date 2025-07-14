@@ -13,40 +13,38 @@ import java.util.List;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.beans.factory.annotation.Value;
-import org.springframework.context.annotation.Lazy;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.stereotype.Service;
 import pojo.Usuario;
+import servicio.ServicioListas;
 import sisgeco.seguridad.delegate.SeguridadDelegate;
 import sisgeco.seguridad.entity.TbUsuario;
 import sisgeco.seguridad.entity.TbUsuarioZonal;
 
 @Service
 public class ServicioUsuario {
-	@Autowired
-	private SeguridadDelegate miGestionDelegateSeguridad;
-	@Autowired
-	private servicio.ServicioListas servicioListas;
+
+  //Inyeccion bucle
+  private final SeguridadDelegate miGestionDelegateSeguridad;
+
+  private final ServicioListas servicioListas;
 
   @Value("${entorno}")
   private String entorno;
 
   private static final Logger verlog = LoggerFactory.getLogger(ServicioUsuario.class);
-  
-  
-  // JAFETH
-  // BUCLE
-  /*
+
   @Autowired
-  public ServicioUsuario(SeguridadDelegate miGestionDelegateSeguridad, @Lazy servicio.ServicioListas servicioListas) {
+  public ServicioUsuario(SeguridadDelegate miGestionDelegateSeguridad,
+      ServicioListas servicioListas) {
     this.miGestionDelegateSeguridad = miGestionDelegateSeguridad;
     this.servicioListas = servicioListas;
   }
-  */
 
   public String getUsuarioLogueado() {
     return this.getUsuario().getNombreCalculado();

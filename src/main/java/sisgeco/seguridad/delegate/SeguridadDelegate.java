@@ -9,9 +9,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.core.GrantedAuthority;
-import org.springframework.stereotype.Component;
 import org.springframework.stereotype.Service;
-
 import pojo.Usuario;
 import seguridad.pojo.PojoSeguridadMensaje;
 import seguridad.pojo.se_TableBeanBinding_UsuariosPorSistema;
@@ -34,8 +32,16 @@ import to.TO_UserSistema;
 @Service
 public class SeguridadDelegate {
 
+  //Inyeccion bucle
+  private final ServicioUsuario servicioUsuario;
+
+  private final FacadeSeguridadLocal facadeStmasLocal;
+
   @Autowired
-  ServicioUsuario servicioUsuario;
+  public SeguridadDelegate(ServicioUsuario servicioUsuario, FacadeSeguridadLocal facadeStmasLocal) {
+    this.servicioUsuario = servicioUsuario;
+    this.facadeStmasLocal = facadeStmasLocal;
+  }
 
   public TbSistema buscarTbSistema(Integer codigo) throws Exception {
 
@@ -169,16 +175,6 @@ public class SeguridadDelegate {
     facadeStmasLocal.asignarRoles(idUsuario, listaTbRoles, idUsuarioGrantAccess);
   }
 
-  FacadeSeguridadLocal facadeStmasLocal;
-
-  public FacadeSeguridadLocal getFacadeStmasLocal() {
-    return facadeStmasLocal;
-  }
-
-  public void setFacadeStmasLocal(FacadeSeguridadLocal facadeStmasLocal) {
-    this.facadeStmasLocal = facadeStmasLocal;
-  }
-
   public ArrayList<UsuarioRol> buscarTbDetalleUsuarioRol(String idUsuario) throws Exception {
     return facadeStmasLocal.buscarTbDetalleUsuarioRol(idUsuario);
   }
@@ -191,7 +187,7 @@ public class SeguridadDelegate {
   /*
    Metodo que loguea al usuario en la BD
    */
-  public int loguearUsuario(String usuario, String jsessionid) throws SQLException {
+  public int loguearUsuario(String usuario, String jsessionid) {
     boolean a = false;
     TbUsuario usuarioSession = null;
     if (usuario == null) {
@@ -203,7 +199,7 @@ public class SeguridadDelegate {
         verlog.warn("loguearUsuario(No se encontro usuario en BD)", ex);
       }
     }
-    verlog.debug("usuarioSession = " + usuarioSession);
+    verlog.debug("usuarioSession = {}", usuarioSession);
     if (usuarioSession != null) {
       usuarioSession.setFlagSesionIniciada(true);
       usuarioSession.setJsessionid(jsessionid);
@@ -214,7 +210,7 @@ public class SeguridadDelegate {
         verlog.warn("loguearUsuario", ex);
       }
     }
-    return a == true ? 1 : 0;
+    return a ? 1 : 0;
   }
 
   /*
