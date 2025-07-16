@@ -140,7 +140,8 @@ public class TbAccion implements Serializable {
     @JoinColumns({
         @JoinColumn(name = "cod_tipo_accion", referencedColumnName = "cod_tipo_accion"),
         @JoinColumn(name = "id_clasificacion_accion_t", referencedColumnName = "id_clasificacion_accion_t"),
-        @JoinColumn(name = "id_area_t", referencedColumnName = "id_area_t")})
+        @JoinColumn(name = "id_area_t", referencedColumnName = "id_area_t"),
+        @JoinColumn(name = "cod_sistema", referencedColumnName = "cod_sistema")})
     @ManyToOne(optional = false)
     private TbTipoClasificacionAccionArea tbTipoClasificacionAccionArea;
     @OneToOne(cascade = CascadeType.ALL, mappedBy = "tbAccion")

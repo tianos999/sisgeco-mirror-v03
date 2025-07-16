@@ -1,7 +1,6 @@
 package sisgeco.seguridad.delegate;
 
 import comercial.entity.TbNotificacionSisgeco;
-import helper.Funciones;
 import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
@@ -9,11 +8,12 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.core.GrantedAuthority;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import pojo.Usuario;
 import seguridad.pojo.PojoSeguridadMensaje;
 import seguridad.pojo.se_TableBeanBinding_UsuariosPorSistema;
-import seguridad.servicios.ServicioUsuario;
+import seguridad.servicios.DelegateUsuarioBrigde;
 import sisgeco.seguridad.entity.TbMotivoBloqueo;
 import sisgeco.seguridad.entity.TbRoles;
 import sisgeco.seguridad.entity.TbRolesPredeterminados;
@@ -32,14 +32,17 @@ import to.TO_UserSistema;
 @Service
 public class SeguridadDelegate {
 
-  //Inyeccion bucle
-  private final ServicioUsuario servicioUsuario;
+  private final PasswordEncoder encoder;
+
+  private final DelegateUsuarioBrigde delegateUsuarioBrigde;
 
   private final FacadeSeguridadLocal facadeStmasLocal;
 
   @Autowired
-  public SeguridadDelegate(ServicioUsuario servicioUsuario, FacadeSeguridadLocal facadeStmasLocal) {
-    this.servicioUsuario = servicioUsuario;
+  public SeguridadDelegate(PasswordEncoder encoder, DelegateUsuarioBrigde delegateUsuarioBrigde,
+      FacadeSeguridadLocal facadeStmasLocal) {
+    this.encoder = encoder;
+    this.delegateUsuarioBrigde = delegateUsuarioBrigde;
     this.facadeStmasLocal = facadeStmasLocal;
   }
 
@@ -191,7 +194,7 @@ public class SeguridadDelegate {
     boolean a = false;
     TbUsuario usuarioSession = null;
     if (usuario == null) {
-      usuarioSession = servicioUsuario.getUsuario();
+      usuarioSession = delegateUsuarioBrigde.getUsuario();
     } else {
       try {
         usuarioSession = facadeStmasLocal.buscarTbUsuario(usuario);
@@ -204,7 +207,8 @@ public class SeguridadDelegate {
       usuarioSession.setFlagSesionIniciada(true);
       usuarioSession.setJsessionid(jsessionid);
       try {
-        a = servicioUsuario.getMiGestionDelegateSeguridad().actualizaUsuario(usuarioSession);
+        //a = delegateUsuarioBrigde.getMiGestionDelegateSeguridad().actualizaUsuario(usuarioSession);
+        a = facadeStmasLocal.actualizaUsuario(usuarioSession);
         verlog.debug("loguearUsuario(Usuario logueado exitosamente)");
       } catch (Exception ex) {
         verlog.warn("loguearUsuario", ex);
@@ -221,7 +225,7 @@ public class SeguridadDelegate {
     TbUsuario usuarioSession = null;
     char ingresoSalida = 0;
     if (usuario == null) {
-      usuarioSession = servicioUsuario.getUsuario();
+      usuarioSession = delegateUsuarioBrigde.getUsuario();
     } else {
       try {
         usuarioSession = buscarTbUsuario(usuario);
@@ -249,7 +253,7 @@ public class SeguridadDelegate {
     TbUsuario usuarioSession = null;
     char ingresoSalida = 0;
     if (usuario == null) {
-      usuarioSession = servicioUsuario.getUsuario();
+      usuarioSession = delegateUsuarioBrigde.getUsuario();
     } else {
       try {
         usuarioSession = buscarTbUsuario(usuario);
@@ -297,7 +301,7 @@ public class SeguridadDelegate {
     PojoSeguridadMensaje rpta = new PojoSeguridadMensaje();
     rpta.setBan(0);
     TbUsuario usuario = buscarTbUsuario(id);
-    if (usuario.getContrasena().trim().equals(Funciones.convierteToMD5(password).trim())) {
+    if (encoder.matches(password, usuario.getContrasena())) {
       if (usuario.getFlagSesionIniciada()) {
         rpta.setMensaje("Usuario ya ha Iniciado Sesión");
       } else if (usuario.getFlagHabilitado()) {

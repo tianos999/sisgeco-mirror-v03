@@ -12,9 +12,8 @@ import org.springframework.security.authentication.UsernamePasswordAuthenticatio
 import org.springframework.security.authentication.dao.AbstractUserDetailsAuthenticationProvider;
 import org.springframework.security.core.AuthenticationException;
 import org.springframework.security.core.userdetails.UserDetails;
-import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.security.crypto.password.PasswordEncoder;
-import org.springframework.stereotype.Repository;
+import org.springframework.stereotype.Service;
 import org.springframework.web.context.ContextLoader;
 import org.springframework.web.context.WebApplicationContext;
 import recaudacion.business.BusinessPagosLocal;
@@ -22,45 +21,43 @@ import seguridad.pojo.PojoSeguridadMensaje;
 import sisgeco.seguridad.delegate.SeguridadDelegate;
 import sisgeco.seguridad.helper.Fecha;
 
-@Repository
+@Service
 public class MyAuthenticationProvider extends AbstractUserDetailsAuthenticationProvider {
 
-  UserDetailsService userDetailsService;
+  private final MyUserDetailsService myUserDetailsService;
+
+  private final SeguridadDelegate gestionDelegate;
+
+  private final BusinessPagosLocal businessPagos;
+
+  private final PasswordEncoder passwordEncoder;
+
+  private static final Logger verlog = LoggerFactory.getLogger(MyAuthenticationProvider.class);
+
   @Autowired
-  SeguridadDelegate gestionDelegate;
-  @Autowired
-  ServicioUsuario servicioUsuario;
-  @Autowired
-  BusinessPagosLocal businessPagos;
-
-  PasswordEncoder passwordEncoder;
-
-  public void setPasswordEncoder(PasswordEncoder passwordEncoder) {
-    this.passwordEncoder = passwordEncoder;
-  }
-
-  public SeguridadDelegate getGestionDelegate() {
-    return gestionDelegate;
-  }
-
-  public void setGestionDelegate(SeguridadDelegate gestionDelegate) {
+  public MyAuthenticationProvider(MyUserDetailsService userDetailsService,
+      BusinessPagosLocal businessPagos, PasswordEncoder passwordEncoder,
+      SeguridadDelegate gestionDelegate) {
+    this.myUserDetailsService = userDetailsService;
     this.gestionDelegate = gestionDelegate;
-  }
-
-  public void setUserDetailsService(UserDetailsService userDetailsService) {
-    this.userDetailsService = userDetailsService;
+    this.businessPagos = businessPagos;
+    this.passwordEncoder = passwordEncoder;
   }
 
   @Override
   protected void additionalAuthenticationChecks(UserDetails userDetails,
       UsernamePasswordAuthenticationToken authentication) throws AuthenticationException {
+    if (!passwordEncoder.matches(authentication.getCredentials().toString(),
+        userDetails.getPassword())) {
+      throw new BadCredentialsException("Credenciales inválidas");
+    }
   }
 
   @Override
   protected UserDetails retrieveUser(String eposta,
       UsernamePasswordAuthenticationToken authentication) throws AuthenticationException {
     UserDetails loadedUser;
-    loadedUser = this.getUserDetailsService().loadUserByUsername(eposta);
+    loadedUser = myUserDetailsService.loadUserByUsername(eposta);
     PojoSeguridadMensaje msj = null;
     int ban = -1;
     Boolean ejecutarHoy = Boolean.FALSE;
@@ -129,11 +126,4 @@ public class MyAuthenticationProvider extends AbstractUserDetailsAuthenticationP
     assert msj != null;
     throw new BadCredentialsException(msj.getMensaje());
   }
-
-  public UserDetailsService getUserDetailsService() {
-    return userDetailsService;
-
-  }
-
-  private static Logger verlog = LoggerFactory.getLogger(MyAuthenticationProvider.class);
 }

@@ -54,10 +54,11 @@ public class TbReclamosResolucionesNotificacion implements Serializable {
     @GeneratedValue(strategy = GenerationType.SEQUENCE,generator="myGeneradorTbReclamosResolucionesNotificacion")
     @SequenceGenerator(name="myGeneradorTbReclamosResolucionesNotificacion", sequenceName="se_reclamos_resoluciones_notificacion",allocationSize=1)
     private Long idCorrReclamosResolucionesNotificacion;
+
     @Basic(optional = false)
     @Column(name = "id_corr_reclamos_resoluciones_notificacion_registro")
-    @GeneratedValue(strategy = GenerationType.SEQUENCE,generator="myGeneradorAuxiliarTbReclamosResolucionesNotificacion")
-    @SequenceGenerator(name="myGeneradorAuxiliarTbReclamosResolucionesNotificacion", sequenceName="se_reclamos_resoluciones_notificacion_registro",allocationSize=1)
+    //@GeneratedValue(strategy = GenerationType.SEQUENCE,generator="myGeneradorAuxiliarTbReclamosResolucionesNotificacion")
+    //@SequenceGenerator(name="myGeneradorAuxiliarTbReclamosResolucionesNotificacion", sequenceName="se_reclamos_resoluciones_notificacion_registro",allocationSize=1)
     private Long idCorrReclamosResolucionesNotificacionRegistro;
     @Column(name = "fecha_registro")
     @Temporal(TemporalType.TIMESTAMP)

@@ -36,8 +36,7 @@ import javax.xml.bind.annotation.XmlTransient;
 @Entity
 @Table(name = "tb_cliente")
 @XmlRootElement
-@NamedQueries({
-    @NamedQuery(name = "TbCliente.findAll", query = "SELECT t FROM TbCliente t"),
+@NamedQueries({@NamedQuery(name = "TbCliente.findAll", query = "SELECT t FROM TbCliente t"),
     @NamedQuery(name = "TbCliente.findByIdTipoDocumentoT", query = "SELECT t FROM TbCliente t WHERE t.tbClientePK.idTipoDocumentoT = :idTipoDocumentoT"),
     @NamedQuery(name = "TbCliente.findByIdCliente", query = "SELECT t FROM TbCliente t WHERE t.tbClientePK.idCliente = :idCliente"),
     @NamedQuery(name = "TbCliente.findByApellidoPaterno", query = "SELECT t FROM TbCliente t WHERE t.apellidoPaterno = :apellidoPaterno"),
@@ -48,340 +47,343 @@ import javax.xml.bind.annotation.XmlTransient;
     @NamedQuery(name = "TbCliente.findByCelularCliente", query = "SELECT t FROM TbCliente t WHERE t.celularCliente = :celularCliente"),
     @NamedQuery(name = "TbCliente.findByFlagDescuentoPlanilla", query = "SELECT t FROM TbCliente t WHERE t.flagDescuentoPlanilla = :flagDescuentoPlanilla"),
     @NamedQuery(name = "TbCliente.findByRecibirEnCorreo", query = "SELECT t FROM TbCliente t WHERE t.recibirEnCorreo = :recibirEnCorreo"),
-    @NamedQuery(name = "TbCliente.findByObservacion", query = "SELECT t FROM TbCliente t WHERE t.recibirEnCorreo = :recibirEnCorreo")
-})
+    @NamedQuery(name = "TbCliente.findByObservacion", query = "SELECT t FROM TbCliente t WHERE t.recibirEnCorreo = :recibirEnCorreo")})
 public class TbCliente implements Serializable {
 
-    private static final long serialVersionUID = 1L;
-    @EmbeddedId
-    protected TbClientePK tbClientePK;
-    @Column(name = "apellido_paterno")
-    private String apellidoPaterno;
-    @Column(name = "apellido_materno")
-    private String apellidoMaterno;
-    @Column(name = "nombre_cliente")
-    private String nombreCliente;
-    @Column(name = "email_cliente")
-    private String emailCliente;
-    @Column(name = "telefono_cliente")
-    private String telefonoCliente;
-    @Column(name = "celular_cliente")
-    private String celularCliente;
-    @Basic(optional = false)
-    @Column(name = "flag_descuento_planilla")
-    private boolean flagDescuentoPlanilla;
-    @Basic(optional = false)
-    @Column(name = "recibir_en_correo")
-    private boolean recibirEnCorreo;
-    @Column(name = "observacion")
-    private String observacion;
-    @OneToMany(cascade = CascadeType.ALL, mappedBy = "tbCliente")
-    private Collection<TbSuministroTitular> tbSuministroTitularCollection;
-    @JoinColumns({
-        @JoinColumn(name = "id_cta", referencedColumnName = "id_cta"),
-        @JoinColumn(name = "id_banco", referencedColumnName = "id_banco")})
-    @ManyToOne(fetch = FetchType.LAZY)
-    private TbCuentaBancaria tbCuentaBancaria;
-    @JoinColumn(name = "id_direccion_cliente", referencedColumnName = "id_direccion_cliente")
-    @ManyToOne(optional = false)
-    private TbClienteDireccion tbClienteDireccion;
-    @OneToMany(cascade = CascadeType.ALL, mappedBy = "tbCliente")
-    private Collection<TbClienteRucEstablecimiento> tbClienteRucEstablecimientoCollection;
-    @OneToMany(cascade = CascadeType.ALL, mappedBy = "tbCliente")
-    private Collection<TbUnidadUsoCliente> tbUnidadUsoClienteCollection;
-    @Column(name = "fecha_registro")
-    @Temporal(TemporalType.TIMESTAMP)
-    private Date fechaRegistro;
-    @Column(name = "id_usuario_registro")
-    private String idUsuarioRegistro;
-    @Column(name = "nombre_usuario_registro")
-    private String nombreUsuarioRegistro;
-    @Column(name = "id_corr_cliente")
-    @GeneratedValue(strategy= GenerationType.SEQUENCE, generator="myGeneradorTbClienteIdCorrCliente")
-    @SequenceGenerator(name="myGeneradorTbClienteIdCorrCliente", sequenceName="tb_cliente_id_corr_cliente_seq", allocationSize=1)
-    private Long idCorrCliente;
-    @Column(name = "fecha_actualizacion")
-    @Temporal(TemporalType.TIMESTAMP)
-    private Date fechaActualizacion;
-    @Column(name = "id_tipo_filiacion_t")
-    private String idTipoFiliacionT;
-    @Column(name = "filiacion_otro")
-    private String filiacionOtro;    
-    @Column(name = "digito_verificador_dni")
-    private String digitoVerificadorDni;    
-    @Column(name = "whatsapp_cliente")
-    private String whatsappCliente;
-    @Column(name = "id_tipo_cliente_empadronado_t")
-    private String idTipoClienteEmpadronadoT;
-    @Column(name = "id_orgien_registro_cliente_t")    
-    private String idOrgienRegistroClienteT;    
-    @Column(name = "flag_actualizado_por_ov")
-    private Boolean flagActualizadoPorOv;
+  private static final long serialVersionUID = 1L;
+  @EmbeddedId
+  protected TbClientePK tbClientePK;
+  @Column(name = "apellido_paterno")
+  private String apellidoPaterno;
+  @Column(name = "apellido_materno")
+  private String apellidoMaterno;
+  @Column(name = "nombre_cliente")
+  private String nombreCliente;
+  @Column(name = "email_cliente")
+  private String emailCliente;
+  @Column(name = "telefono_cliente")
+  private String telefonoCliente;
+  @Column(name = "celular_cliente")
+  private String celularCliente;
+  @Basic(optional = false)
+  @Column(name = "flag_descuento_planilla")
+  private boolean flagDescuentoPlanilla;
+  @Basic(optional = false)
+  @Column(name = "recibir_en_correo")
+  private boolean recibirEnCorreo;
+  @Column(name = "observacion")
+  private String observacion;
+  @OneToMany(cascade = CascadeType.ALL, mappedBy = "tbCliente")
+  private Collection<TbSuministroTitular> tbSuministroTitularCollection;
+  @JoinColumns({@JoinColumn(name = "id_cta", referencedColumnName = "id_cta"),
+      @JoinColumn(name = "id_banco", referencedColumnName = "id_banco")})
+  @ManyToOne(fetch = FetchType.LAZY)
+  private TbCuentaBancaria tbCuentaBancaria;
+  @JoinColumn(name = "id_direccion_cliente", referencedColumnName = "id_direccion_cliente")
+  @ManyToOne(optional = false)
+  private TbClienteDireccion tbClienteDireccion;
+  @OneToMany(cascade = CascadeType.ALL, mappedBy = "tbCliente")
+  private Collection<TbClienteRucEstablecimiento> tbClienteRucEstablecimientoCollection;
+  @OneToMany(cascade = CascadeType.ALL, mappedBy = "tbCliente")
+  private Collection<TbUnidadUsoCliente> tbUnidadUsoClienteCollection;
+  @Column(name = "fecha_registro")
+  @Temporal(TemporalType.TIMESTAMP)
+  private Date fechaRegistro;
+  @Column(name = "id_usuario_registro")
+  private String idUsuarioRegistro;
+  @Column(name = "nombre_usuario_registro")
+  private String nombreUsuarioRegistro;
+  @Column(name = "id_corr_cliente")
+  //@GeneratedValue(strategy = GenerationType.SEQUENCE, generator = "myGeneradorTbClienteIdCorrCliente")
+  //@SequenceGenerator(name = "myGeneradorTbClienteIdCorrCliente", sequenceName = "tb_cliente_id_corr_cliente_seq", allocationSize = 1)
+  private Long idCorrCliente;
+  @Column(name = "fecha_actualizacion")
+  @Temporal(TemporalType.TIMESTAMP)
+  private Date fechaActualizacion;
+  @Column(name = "id_tipo_filiacion_t")
+  private String idTipoFiliacionT;
+  @Column(name = "filiacion_otro")
+  private String filiacionOtro;
+  @Column(name = "digito_verificador_dni")
+  private String digitoVerificadorDni;
+  @Column(name = "whatsapp_cliente")
+  private String whatsappCliente;
+  @Column(name = "id_tipo_cliente_empadronado_t")
+  private String idTipoClienteEmpadronadoT;
+  @Column(name = "id_orgien_registro_cliente_t")
+  private String idOrgienRegistroClienteT;
+  @Column(name = "flag_actualizado_por_ov")
+  private Boolean flagActualizadoPorOv;
 
-    
-    public TbCliente() {
-    }
 
-    public TbCliente(TbClientePK tbClientePK) {
-        this.tbClientePK = tbClientePK;
-    }
+  public TbCliente() {
+  }
 
-    public TbCliente(TbClientePK tbClientePK, boolean flagDescuentoPlanilla, boolean recibirEnCorreo) {
-        this.tbClientePK = tbClientePK;
-        this.flagDescuentoPlanilla = flagDescuentoPlanilla;
-        this.recibirEnCorreo = recibirEnCorreo;
-    }
+  public TbCliente(TbClientePK tbClientePK) {
+    this.tbClientePK = tbClientePK;
+  }
 
-    public TbCliente(String idTipoDocumentoT, String idCliente) {
-        this.tbClientePK = new TbClientePK(idTipoDocumentoT, idCliente);
-    }
+  public TbCliente(TbClientePK tbClientePK, boolean flagDescuentoPlanilla,
+      boolean recibirEnCorreo) {
+    this.tbClientePK = tbClientePK;
+    this.flagDescuentoPlanilla = flagDescuentoPlanilla;
+    this.recibirEnCorreo = recibirEnCorreo;
+  }
 
-    public TbClientePK getTbClientePK() {
-        return tbClientePK;
-    }
+  public TbCliente(String idTipoDocumentoT, String idCliente) {
+    this.tbClientePK = new TbClientePK(idTipoDocumentoT, idCliente);
+  }
 
-    public void setTbClientePK(TbClientePK tbClientePK) {
-        this.tbClientePK = tbClientePK;
-    }
+  public TbClientePK getTbClientePK() {
+    return tbClientePK;
+  }
 
-    public String getApellidoPaterno() {
-        return apellidoPaterno;
-    }
+  public void setTbClientePK(TbClientePK tbClientePK) {
+    this.tbClientePK = tbClientePK;
+  }
 
-    public void setApellidoPaterno(String apellidoPaterno) {
-        this.apellidoPaterno = apellidoPaterno;
-    }
+  public String getApellidoPaterno() {
+    return apellidoPaterno;
+  }
 
-    public String getApellidoMaterno() {
-        return apellidoMaterno;
-    }
+  public void setApellidoPaterno(String apellidoPaterno) {
+    this.apellidoPaterno = apellidoPaterno;
+  }
 
-    public void setApellidoMaterno(String apellidoMaterno) {
-        this.apellidoMaterno = apellidoMaterno;
-    }
+  public String getApellidoMaterno() {
+    return apellidoMaterno;
+  }
 
-    public String getNombreCliente() {
-        return nombreCliente;
-    }
+  public void setApellidoMaterno(String apellidoMaterno) {
+    this.apellidoMaterno = apellidoMaterno;
+  }
 
-    public void setNombreCliente(String nombreCliente) {
-        this.nombreCliente = nombreCliente;
-    }
+  public String getNombreCliente() {
+    return nombreCliente;
+  }
 
-    public String getEmailCliente() {
-        return emailCliente;
-    }
+  public void setNombreCliente(String nombreCliente) {
+    this.nombreCliente = nombreCliente;
+  }
 
-    public void setEmailCliente(String emailCliente) {
-        this.emailCliente = emailCliente;
-    }
+  public String getEmailCliente() {
+    return emailCliente;
+  }
 
-    public String getTelefonoCliente() {
-        return telefonoCliente;
-    }
+  public void setEmailCliente(String emailCliente) {
+    this.emailCliente = emailCliente;
+  }
 
-    public void setTelefonoCliente(String telefonoCliente) {
-        this.telefonoCliente = telefonoCliente;
-    }
+  public String getTelefonoCliente() {
+    return telefonoCliente;
+  }
 
-    public String getCelularCliente() {
-        return celularCliente;
-    }
+  public void setTelefonoCliente(String telefonoCliente) {
+    this.telefonoCliente = telefonoCliente;
+  }
 
-    public void setCelularCliente(String celularCliente) {
-        this.celularCliente = celularCliente;
-    }
+  public String getCelularCliente() {
+    return celularCliente;
+  }
 
-    public boolean getFlagDescuentoPlanilla() {
-        return flagDescuentoPlanilla;
-    }
+  public void setCelularCliente(String celularCliente) {
+    this.celularCliente = celularCliente;
+  }
 
-    public void setFlagDescuentoPlanilla(boolean flagDescuentoPlanilla) {
-        this.flagDescuentoPlanilla = flagDescuentoPlanilla;
-    }
+  public boolean getFlagDescuentoPlanilla() {
+    return flagDescuentoPlanilla;
+  }
 
-    public boolean getRecibirEnCorreo() {
-        return recibirEnCorreo;
-    }
+  public void setFlagDescuentoPlanilla(boolean flagDescuentoPlanilla) {
+    this.flagDescuentoPlanilla = flagDescuentoPlanilla;
+  }
 
-    public void setRecibirEnCorreo(boolean recibirEnCorreo) {
-        this.recibirEnCorreo = recibirEnCorreo;
-    }
+  public boolean getRecibirEnCorreo() {
+    return recibirEnCorreo;
+  }
 
-    public String getObservacion() {
-        return observacion;
-    }
+  public void setRecibirEnCorreo(boolean recibirEnCorreo) {
+    this.recibirEnCorreo = recibirEnCorreo;
+  }
 
-    public void setObservacion(String observacion) {
-        this.observacion = observacion;
-    }
-    
-    @XmlTransient
-    public Collection<TbSuministroTitular> getTbSuministroTitularCollection() {
-        return tbSuministroTitularCollection;
-    }
+  public String getObservacion() {
+    return observacion;
+  }
 
-    public void setTbSuministroTitularCollection(Collection<TbSuministroTitular> tbSuministroTitularCollection) {
-        this.tbSuministroTitularCollection = tbSuministroTitularCollection;
-    }
+  public void setObservacion(String observacion) {
+    this.observacion = observacion;
+  }
 
-    public TbCuentaBancaria getTbCuentaBancaria() {
-        return tbCuentaBancaria;
-    }
+  @XmlTransient
+  public Collection<TbSuministroTitular> getTbSuministroTitularCollection() {
+    return tbSuministroTitularCollection;
+  }
 
-    public void setTbCuentaBancaria(TbCuentaBancaria tbCuentaBancaria) {
-        this.tbCuentaBancaria = tbCuentaBancaria;
-    }
+  public void setTbSuministroTitularCollection(
+      Collection<TbSuministroTitular> tbSuministroTitularCollection) {
+    this.tbSuministroTitularCollection = tbSuministroTitularCollection;
+  }
 
-    public TbClienteDireccion getTbClienteDireccion() {
-        return tbClienteDireccion;
-    }
+  public TbCuentaBancaria getTbCuentaBancaria() {
+    return tbCuentaBancaria;
+  }
 
-    public void setTbClienteDireccion(TbClienteDireccion tbClienteDireccion) {
-        this.tbClienteDireccion = tbClienteDireccion;
-    }
+  public void setTbCuentaBancaria(TbCuentaBancaria tbCuentaBancaria) {
+    this.tbCuentaBancaria = tbCuentaBancaria;
+  }
 
-    @XmlTransient
-    public Collection<TbUnidadUsoCliente> getTbUnidadUsoClienteCollection() {
-        return tbUnidadUsoClienteCollection;
-    }
+  public TbClienteDireccion getTbClienteDireccion() {
+    return tbClienteDireccion;
+  }
 
-    public void setTbUnidadUsoClienteCollection(Collection<TbUnidadUsoCliente> tbUnidadUsoClienteCollection) {
-        this.tbUnidadUsoClienteCollection = tbUnidadUsoClienteCollection;
-    }
-    
-    @XmlTransient
-    public Collection<TbClienteRucEstablecimiento> getTbClienteRucEstablecimientoCollection() {
-        return tbClienteRucEstablecimientoCollection;
-    }
+  public void setTbClienteDireccion(TbClienteDireccion tbClienteDireccion) {
+    this.tbClienteDireccion = tbClienteDireccion;
+  }
 
-    public void setTbClienteRucEstablecimientoCollection(Collection<TbClienteRucEstablecimiento> tbClienteRucEstablecimientoCollection) {
-        this.tbClienteRucEstablecimientoCollection = tbClienteRucEstablecimientoCollection;
-    }    
+  @XmlTransient
+  public Collection<TbUnidadUsoCliente> getTbUnidadUsoClienteCollection() {
+    return tbUnidadUsoClienteCollection;
+  }
 
-    @Override
-    public int hashCode() {
-        int hash = 0;
-        hash += (tbClientePK != null ? tbClientePK.hashCode() : 0);
-        return hash;
-    }
+  public void setTbUnidadUsoClienteCollection(
+      Collection<TbUnidadUsoCliente> tbUnidadUsoClienteCollection) {
+    this.tbUnidadUsoClienteCollection = tbUnidadUsoClienteCollection;
+  }
 
-    @Override
-    public boolean equals(Object object) {
-        // TODO: Warning - this method won't work in the case the id fields are not set
-        if (!(object instanceof TbCliente)) {
-            return false;
-        }
-        TbCliente other = (TbCliente) object;
-        if ((this.tbClientePK == null && other.tbClientePK != null) || (this.tbClientePK != null && !this.tbClientePK.equals(other.tbClientePK))) {
-            return false;
-        }
-        return true;
-    }
+  @XmlTransient
+  public Collection<TbClienteRucEstablecimiento> getTbClienteRucEstablecimientoCollection() {
+    return tbClienteRucEstablecimientoCollection;
+  }
 
-    @Override
-    public String toString() {
-        return "comercial.entity.TbCliente[ tbClientePK=" + tbClientePK + " ]";
-    }
+  public void setTbClienteRucEstablecimientoCollection(
+      Collection<TbClienteRucEstablecimiento> tbClienteRucEstablecimientoCollection) {
+    this.tbClienteRucEstablecimientoCollection = tbClienteRucEstablecimientoCollection;
+  }
 
-    public String getNombreCompleto() {
-        return Funciones.getNombreCompleto(nombreCliente, apellidoPaterno, apellidoMaterno);
-    }
+  @Override
+  public int hashCode() {
+    int hash = 0;
+    hash += (tbClientePK != null ? tbClientePK.hashCode() : 0);
+    return hash;
+  }
 
-    public Date getFechaRegistro() {
-        return fechaRegistro;
+  @Override
+  public boolean equals(Object object) {
+    // TODO: Warning - this method won't work in the case the id fields are not set
+    if (!(object instanceof TbCliente)) {
+      return false;
     }
+    TbCliente other = (TbCliente) object;
+    if ((this.tbClientePK == null && other.tbClientePK != null) || (this.tbClientePK != null
+        && !this.tbClientePK.equals(other.tbClientePK))) {
+      return false;
+    }
+    return true;
+  }
 
-    public void setFechaRegistro(Date fechaRegistro) {
-        this.fechaRegistro = fechaRegistro;
-    }
+  @Override
+  public String toString() {
+    return "comercial.entity.TbCliente[ tbClientePK=" + tbClientePK + " ]";
+  }
 
-    public String getIdUsuarioRegistro() {
-        return idUsuarioRegistro;
-    }
+  public String getNombreCompleto() {
+    return Funciones.getNombreCompleto(nombreCliente, apellidoPaterno, apellidoMaterno);
+  }
 
-    public void setIdUsuarioRegistro(String idUsuarioRegistro) {
-        this.idUsuarioRegistro = idUsuarioRegistro;
-    }
+  public Date getFechaRegistro() {
+    return fechaRegistro;
+  }
 
-    public String getNombreUsuarioRegistro() {
-        return nombreUsuarioRegistro;
-    }
+  public void setFechaRegistro(Date fechaRegistro) {
+    this.fechaRegistro = fechaRegistro;
+  }
 
-    public void setNombreUsuarioRegistro(String nombreUsuarioRegistro) {
-        this.nombreUsuarioRegistro = nombreUsuarioRegistro;
-    }
+  public String getIdUsuarioRegistro() {
+    return idUsuarioRegistro;
+  }
 
-    public Long getIdCorrCliente() {
-        return idCorrCliente;
-    }
+  public void setIdUsuarioRegistro(String idUsuarioRegistro) {
+    this.idUsuarioRegistro = idUsuarioRegistro;
+  }
 
-    public void setIdCorrCliente(Long idCorrCliente) {
-        this.idCorrCliente = idCorrCliente;
-    }
+  public String getNombreUsuarioRegistro() {
+    return nombreUsuarioRegistro;
+  }
 
-    public Date getFechaActualizacion() {
-        return fechaActualizacion;
-    }
+  public void setNombreUsuarioRegistro(String nombreUsuarioRegistro) {
+    this.nombreUsuarioRegistro = nombreUsuarioRegistro;
+  }
 
-    public void setFechaActualizacion(Date fechaActualizacion) {
-        this.fechaActualizacion = fechaActualizacion;
-    }
+  public Long getIdCorrCliente() {
+    return idCorrCliente;
+  }
 
-    public String getIdTipoFiliacionT() {
-        return idTipoFiliacionT;
-    }
+  public void setIdCorrCliente(Long idCorrCliente) {
+    this.idCorrCliente = idCorrCliente;
+  }
 
-    public void setIdTipoFiliacionT(String idTipoFiliacionT) {
-        this.idTipoFiliacionT = idTipoFiliacionT;
-    }
+  public Date getFechaActualizacion() {
+    return fechaActualizacion;
+  }
 
-    public String getFiliacionOtro() {
-        return filiacionOtro;
-    }
+  public void setFechaActualizacion(Date fechaActualizacion) {
+    this.fechaActualizacion = fechaActualizacion;
+  }
 
-    public void setFiliacionOtro(String filiacionOtro) {
-        this.filiacionOtro = filiacionOtro;
-    }
+  public String getIdTipoFiliacionT() {
+    return idTipoFiliacionT;
+  }
 
-    public String getDigitoVerificadorDni() {
-        return digitoVerificadorDni;
-    }
+  public void setIdTipoFiliacionT(String idTipoFiliacionT) {
+    this.idTipoFiliacionT = idTipoFiliacionT;
+  }
 
-    public void setDigitoVerificadorDni(String digitoVerificadorDni) {
-        this.digitoVerificadorDni = digitoVerificadorDni;
-    }
+  public String getFiliacionOtro() {
+    return filiacionOtro;
+  }
 
-    public String getWhatsappCliente() {
-        return whatsappCliente;
-    }
+  public void setFiliacionOtro(String filiacionOtro) {
+    this.filiacionOtro = filiacionOtro;
+  }
 
-    public void setWhatsappCliente(String whatsappCliente) {
-        this.whatsappCliente = whatsappCliente;
-    }
+  public String getDigitoVerificadorDni() {
+    return digitoVerificadorDni;
+  }
 
-    public String getIdTipoClienteEmpadronadoT() {
-        return idTipoClienteEmpadronadoT;
-    }
+  public void setDigitoVerificadorDni(String digitoVerificadorDni) {
+    this.digitoVerificadorDni = digitoVerificadorDni;
+  }
 
-    public void setIdTipoClienteEmpadronadoT(String idTipoClienteEmpadronadoT) {
-        this.idTipoClienteEmpadronadoT = idTipoClienteEmpadronadoT;
-    }
+  public String getWhatsappCliente() {
+    return whatsappCliente;
+  }
 
-    public String getIdOrgienRegistroClienteT() {
-        return idOrgienRegistroClienteT;
-    }
+  public void setWhatsappCliente(String whatsappCliente) {
+    this.whatsappCliente = whatsappCliente;
+  }
 
-    public void setIdOrgienRegistroClienteT(String idOrgienRegistroClienteT) {
-        this.idOrgienRegistroClienteT = idOrgienRegistroClienteT;
-    }
+  public String getIdTipoClienteEmpadronadoT() {
+    return idTipoClienteEmpadronadoT;
+  }
 
-    public Boolean getFlagActualizadoPorOv() {
-        return flagActualizadoPorOv;
-    }
+  public void setIdTipoClienteEmpadronadoT(String idTipoClienteEmpadronadoT) {
+    this.idTipoClienteEmpadronadoT = idTipoClienteEmpadronadoT;
+  }
 
-    public void setFlagActualizadoPorOv(Boolean flagActualizadoPorOv) {
-        this.flagActualizadoPorOv = flagActualizadoPorOv;
-    }
-    
-    }
+  public String getIdOrgienRegistroClienteT() {
+    return idOrgienRegistroClienteT;
+  }
+
+  public void setIdOrgienRegistroClienteT(String idOrgienRegistroClienteT) {
+    this.idOrgienRegistroClienteT = idOrgienRegistroClienteT;
+  }
+
+  public Boolean getFlagActualizadoPorOv() {
+    return flagActualizadoPorOv;
+  }
+
+  public void setFlagActualizadoPorOv(Boolean flagActualizadoPorOv) {
+    this.flagActualizadoPorOv = flagActualizadoPorOv;
+  }
+
+}

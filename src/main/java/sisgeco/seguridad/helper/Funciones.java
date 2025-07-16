@@ -1,11 +1,5 @@
-/*
- * To change this template, choose Tools | Templates
- * and open the template in the editor.
- */
 package sisgeco.seguridad.helper;
-// no copiarr estas funciones... copiar las de SISTEMA COMERCIAL.. se comentaron unas lineas para que corra sin copiar el resto de clases
 
-//import comercial.helper.Parametro;
 import java.lang.reflect.Field;
 import java.math.BigDecimal;
 import java.math.BigInteger;
@@ -23,10 +17,6 @@ import java.util.StringTokenizer;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-/**
- *
- * @author pablojesus
- */
 public class Funciones {
 
     private static String cadenaBase_minus = "abcdefghijklmnopqrstuvwxyz";
