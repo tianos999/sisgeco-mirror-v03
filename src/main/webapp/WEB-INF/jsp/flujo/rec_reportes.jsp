@@ -279,154 +279,154 @@
     var listaRecaudadores = ${listaRecaudadores};
     $(document).ready(function () {
     var mydataReportesRecaudacion = [
-    <security:authorize access="hasRole('PERFIL_REC_REPORTE_01')">
+    <security:authorize access="hasAuthority('PERFIL_REC_REPORTE_01')">
     {
     id: "1",
             invdate: "Resumen de recaudaci&oacute;n parcial por cajero",
             name: "<input  type=radio id=b1REP_REC name=bREP_REC value='1' onclick='habilitar_REC()' />"
     },
     </security:authorize>
-    <security:authorize access="hasRole('PERFIL_REC_REPORTE_02')">
+    <security:authorize access="hasAuthority('PERFIL_REC_REPORTE_02')">
     {
     id: "2",
             invdate: "Resumen de recaudaci&oacute;n parcial por oficina",
             name: "<input  type=radio id=b2REP_REC name=bREP_REC value='2' onclick='habilitar_REC()' />"
     },
     </security:authorize>
-    <security:authorize access="hasRole('PERFIL_REC_REPORTE_03')">
+    <security:authorize access="hasAuthority('PERFIL_REC_REPORTE_03')">
     {
     id: "3",
             invdate: "Resumen de recaudaci&oacute;n por Entidades Financieras",
             name: "<input  type=radio id=b3REP_REC name=bREP_REC value='3' onclick='habilitar_REC()' />"
     },
     </security:authorize>
-    <security:authorize access="hasRole('PERFIL_REC_REPORTE_04')">
+    <security:authorize access="hasAuthority('PERFIL_REC_REPORTE_04')">
     {
     id: "4",
             invdate: "Tickets recaudados por CAR",
             name: "<input  type=radio id=b4REP_REC name=bREP_REC value='4' onclick='habilitar_REC()' />"
     },
     </security:authorize>
-    <security:authorize access="hasRole('PERFIL_REC_REPORTE_05')">
+    <security:authorize access="hasAuthority('PERFIL_REC_REPORTE_05')">
     {
     id: "5",
             invdate: "Vouchers Bancarios de Dep\xF3sitos Comerciales Por Estado",
             name: "<input type=radio id=b5REP_REC name=bREP_REC value='5' onclick='habilitar_REC()' />"
     },
     </security:authorize>
-    <security:authorize access="hasRole('PERFIL_REC_REPORTE_06')">
+    <security:authorize access="hasAuthority('PERFIL_REC_REPORTE_06')">
     {
     id: "6",
             invdate: "Resumen de Cobranza y Dep\xF3sitos Comerciales Por Oficina",
             name: "<input type=radio id=b6REP_REC name=bREP_REC value='6' onclick='habilitar_REC()' />"
     },
     </security:authorize>
-    <security:authorize access="hasRole('PERFIL_REC_REPORTE_07')">
+    <security:authorize access="hasAuthority('PERFIL_REC_REPORTE_07')">
     {
     id: "7",
             invdate: "Planilla de Pagos reportada por Bancos",
             name: "<input type=radio id=b7REP_REC name=bREP_REC value='7' onclick='habilitar_REC()' />"
     },
     </security:authorize>
-    <security:authorize access="hasRole('PERFIL_REC_REPORTE_08')">
+    <security:authorize access="hasAuthority('PERFIL_REC_REPORTE_08')">
     {
     id: "8",
             invdate: "CONTROL DE PLANILLAS DE BANCOS POR MES",
             name: "<input type=radio id=b8REP_REC name=bREP_REC value='8' onclick='habilitar_REC()' />"
     },
     </security:authorize>
-    <security:authorize access="hasRole('PERFIL_REC_REPORTE_09')">
+    <security:authorize access="hasAuthority('PERFIL_REC_REPORTE_09')">
     {
     id: "9",
             invdate: "REPORTE DE CIERRE DE CAJEROS POR FECHA",
             name: "<input type=radio id=b9REP_REC name=bREP_REC value='9' onclick='habilitar_REC()' />"
     },
     </security:authorize>
-    <security:authorize access="hasRole('PERFIL_REC_REPORTE_10')">
+    <security:authorize access="hasAuthority('PERFIL_REC_REPORTE_10')">
     {
     id: "10",
             invdate: "REPORTE DE PAGOS POR CHEQUE/TRANSFERENCIA",
             name: "<input type=radio id=b10REP_REC name=bREP_REC value='10' onclick='habilitar_REC()' />"
     },
     </security:authorize>
-    <security:authorize access="hasRole('PERFIL_REC_REPORTE_11')">
+    <security:authorize access="hasAuthority('PERFIL_REC_REPORTE_11')">
     {
     id: "11",
             invdate: "CHEQUES/TRANSFERENCIAS POR FECHA DE REGISTRO",
             name: "<input type=radio id=b11REP_REC name=bREP_REC value='11' onclick='habilitar_REC()' />"
     },
     </security:authorize>
-    <security:authorize access="hasRole('PERFIL_REC_REPORTE_12')">
+    <security:authorize access="hasAuthority('PERFIL_REC_REPORTE_12')">
     {
     id: "12",
             invdate: "PAGOS/FACTURACIONES DE SUMINISTRO",
             name: "<input type=radio id=b12REP_REC name=bREP_REC value='12' onclick='habilitar_REC()' />"
     },
     </security:authorize>
-    <security:authorize access="hasRole('PERFIL_REC_REPORTE_13')">
+    <security:authorize access="hasAuthority('PERFIL_REC_REPORTE_13')">
     {
     id: "13",
             invdate: "PLANILLA DE PAGOS REPORTADA POR BANCOS RANGO DE FECHAS",
             name: "<input type=radio id=b13REP_REC name=bREP_REC value='13' onclick='habilitar_REC()' />"
     },
     </security:authorize>
-    <security:authorize access="hasRole('PERFIL_REC_REPORTE_14')">
+    <security:authorize access="hasAuthority('PERFIL_REC_REPORTE_14')">
     {
     id: "14",
             invdate: "REPORTE DE PAGOS POR TICKET DE DEP\xD3SITO",
             name: "<input type=radio id=b14REP_REC name=bREP_REC value='14' onclick='habilitar_REC()' />"
     },
     </security:authorize>
-    <security:authorize access="hasRole('PERFIL_REC_REPORTE_15')">
+    <security:authorize access="hasAuthority('PERFIL_REC_REPORTE_15')">
     {
     id: "15",
             invdate: "USUARIOS PAGO PROGRAMADO VISANET(D\xC9BITO AUTOM\xC1TICO)",
             name: "<input type=radio id=b15REP_REC name=bREP_REC value='15' onclick='habilitar_REC()' />"
     },
     </security:authorize>
-    <security:authorize access="hasRole('PERFIL_REC_REPORTE_16')">
+    <security:authorize access="hasAuthority('PERFIL_REC_REPORTE_16')">
     {
     id: "16",
             invdate: "TICKETS DE PAGO POR RECAUDADOR",
             name: "<input type=radio id=b16REP_REC name=bREP_REC value='16' onclick='habilitar_REC()' />"
     },
     </security:authorize>
-    <security:authorize access="hasRole('PERFIL_REC_REPORTE_17')">
+    <security:authorize access="hasAuthority('PERFIL_REC_REPORTE_17')">
     {
     id: "17",
             invdate: "FACTURACI\xD3N/RECAUDACI\xD3N DE DOCUMENTOS CON CONCEPTO VMA",
             name: "<input type=radio id=b17REP_REC name=bREP_REC value='17' onclick='habilitar_REC()' />"
     },
     </security:authorize>
-    <security:authorize access="hasRole('PERFIL_REC_REPORTE_18')">
+    <security:authorize access="hasAuthority('PERFIL_REC_REPORTE_18')">
     {
     id: "18",
             invdate: "NOTAS DE COBRANZA POR ANTICIPOS",
             name: "<input type=radio id=b18REP_REC name=bREP_REC value='18' onclick='habilitar_REC()' />"
     },
     </security:authorize>
-    <security:authorize access="hasRole('PERFIL_REC_REPORTE_19')">
+    <security:authorize access="hasAuthority('PERFIL_REC_REPORTE_19')">
     {
     id: "19",
             invdate: "DIFERENCIAS, TRANSFERENCIAS NO USADAS COMPLETAMENTE",
             name: "<input type=radio id=b19REP_REC name=bREP_REC value='19' onclick='habilitar_REC()' />"
     },
     </security:authorize>
-    <security:authorize access="hasRole('PERFIL_REC_REPORTE_20')">
+    <security:authorize access="hasAuthority('PERFIL_REC_REPORTE_20')">
     {
     id: "20",
             invdate: "PAGOS DE SUMINISTROS ESPECIALES POR PERIODO",
             name: "<input type=radio id=b20REP_REC name=bREP_REC value='20' onclick='habilitar_REC()' />"
     },
     </security:authorize>
-    <security:authorize access="hasRole('PERFIL_REC_REPORTE_21')">
+    <security:authorize access="hasAuthority('PERFIL_REC_REPORTE_21')">
     {
     id: "21",
             invdate: "CIERRE DE OFICINAS DE RECAUDACIÓN",
             name: "<input type=radio id=b21REP_REC name=bREP_REC value='21' onclick='habilitar_REC()' />"
     },
     </security:authorize>
-    <security:authorize access="hasRole('PERFIL_REC_REPORTE_22')">
+    <security:authorize access="hasAuthority('PERFIL_REC_REPORTE_22')">
     {
     id: "22",
             invdate: "COBRANZA DE RECAUDADORES ELECTRONICOS",

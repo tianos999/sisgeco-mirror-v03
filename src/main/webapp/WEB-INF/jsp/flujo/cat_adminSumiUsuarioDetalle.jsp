@@ -77,7 +77,7 @@
 
                 <br/>
                 <div align="center">
-                    <security:authorize access="hasRole('PERFIL_CAT_REGRESSUM')">
+                    <security:authorize access="hasAuthority('PERFIL_CAT_REGRESSUM')">
                         <button  type="button" id="btnActuSumiUsuario" name="btnActuSumiUsuario">GUARDAR</button> &nbsp;&nbsp;
                         <button  type="button" id="btnDeshabiSumiUsu" name="btnDeshabiSumiUsu">DAR BAJA</button> &nbsp;&nbsp;
                     </security:authorize>

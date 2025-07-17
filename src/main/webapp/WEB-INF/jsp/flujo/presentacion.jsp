@@ -29,7 +29,7 @@
         </div>
     </div>
 </div>
-<security:authorize access="hasRole('PERFIL_MENSAJERO')">
+<security:authorize access="hasAuthority('PERFIL_MENSAJERO')">
     <c:set var="perfilMensajero" value="true" />
 </security:authorize>
 <script>

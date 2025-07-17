@@ -147,7 +147,7 @@
     var fechaActualRepGIS = '${fechaActual.getFecha()}';
     $(document).ready(function () {
         var mydataReportesGIS = [
-    <security:authorize access="hasRole('PERFIL_GIS_REPORTE_01')">
+    <security:authorize access="hasAuthority('PERFIL_GIS_REPORTE_01')">
         {
         num: "1",
                 id: "1",
@@ -155,7 +155,7 @@
                 name: "<input type=radio id=b1REP_GIS name=bREP_GIS value='1'  onclick='habilitar_GIS()'/>"
         },
     </security:authorize>
-    <security:authorize access="hasRole('PERFIL_GIS_REPORTE_01')">
+    <security:authorize access="hasAuthority('PERFIL_GIS_REPORTE_01')">
         {
         num: "2",
                 id: "2",

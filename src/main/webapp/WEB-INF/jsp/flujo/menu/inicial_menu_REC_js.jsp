@@ -7,7 +7,7 @@
 <%@page contentType="text/html" pageEncoding="windows-1252"%>
 <%@taglib prefix="security" uri="http://www.springframework.org/security/tags" %>
 <!DOCTYPE html>
-<security:authorize access="hasRole('PERFIL_REC')">
+<security:authorize access="hasAuthority('PERFIL_REC')">
     <security:authorize access="hasAnyRole('PERFIL_REC_CONSULTA_CIERRE_CAJAS')">
         <script src="js/jsp/rec_cierres_Realizados.js?1.0.9" type="text/javascript"></script>
     </security:authorize>
@@ -20,7 +20,7 @@
     <security:authorize access="hasAnyRole('PERFIL_REC_SANEA','PERFIL_REC_SANEAPAGO')">
         <script src="js/jsp/rec_PagarReciboSaneamiento.js?1.0.9" type="text/javascript"></script>
     </security:authorize>
-    <security:authorize access="hasRole('PERFIL_REC_PROC_ARCHI_REC_BANC')">
+    <security:authorize access="hasAuthority('PERFIL_REC_PROC_ARCHI_REC_BANC')">
         <script src="js/jsp/fac_cargarArchivoFacturacionBancos.js?1.0.9" type="text/javascript"></script>
     </security:authorize>
     <security:authorize access="hasAnyRole('PERFIL_REC_RECCOLPAG','PERFIL_REC_RECCOL')">
@@ -41,114 +41,114 @@
     <security:authorize access="hasAnyRole('PERFIL_REC_PAGACTA','PERFIL_REC_PAGACTAPAG')">
         <script src="js/jsp/rec_pagoACuenta.js?1.0.9" type="text/javascript"></script>
     </security:authorize>
-    <security:authorize access="hasRole('PERFIL_REC_PAGAR_COMPROB_ELECTR')">
+    <security:authorize access="hasAuthority('PERFIL_REC_PAGAR_COMPROB_ELECTR')">
         <script src="js/jsp/rec_pagarComprobanteElectronico.js?1.0.9" type="text/javascript"></script>
     </security:authorize>
-    <security:authorize access="hasRole('PERFIL_REC_APLICACION_SALDO_FAVOR_MASIVO')">
+    <security:authorize access="hasAuthority('PERFIL_REC_APLICACION_SALDO_FAVOR_MASIVO')">
         <script src="js/jsp/rec_aplicacionSaldoFavorMasivo.js?1.0.9" type="text/javascript"></script>
     </security:authorize>
-    <security:authorize access="hasRole('PERFIL_REC_AUTORIZAR_ANULACION_PAGOS')">
+    <security:authorize access="hasAuthority('PERFIL_REC_AUTORIZAR_ANULACION_PAGOS')">
         <script src="js/jsp/rec_autorizarAnulacionTicketPago.js?1.0.9" type="text/javascript"></script>
     </security:authorize>
-    <security:authorize access="hasRole('PERFIL_REC_ANULAR_PAGOS')">
+    <security:authorize access="hasAuthority('PERFIL_REC_ANULAR_PAGOS')">
         <script src="js/jsp/rec_anularTicketPago.js?1.0.9" type="text/javascript"></script>
     </security:authorize>
     <security:authorize access="hasAnyRole('PERFIL_REC_LIQDIA','PERFIL_REC_LIQDIAEJE')">
         <script src="js/jsp/rec_liquidicacion_diaria.js?1.0.9" type="text/javascript"></script>
     </security:authorize>
-    <security:authorize access="hasRole('PERFIL_REC_REP')">
+    <security:authorize access="hasAuthority('PERFIL_REC_REP')">
         <script src="js/jsp/rec_reportes.js?1.0.9" type="text/javascript"></script>
     </security:authorize>
     <security:authorize access="hasAnyRole('PERFIL_REC_ADMCIE')">
-        <security:authorize access="hasRole('PERFIL_REC_CIEDIACAJ')">
+        <security:authorize access="hasAuthority('PERFIL_REC_CIEDIACAJ')">
             <script src="js/jsp/rec_cierreCajaDiariaPorCajero.js?1.0.9" type="text/javascript"></script>                
         </security:authorize>
-        <security:authorize access="hasRole('PERFIL_REC_CIEDIAOFI')">
+        <security:authorize access="hasAuthority('PERFIL_REC_CIEDIAOFI')">
             <script src="js/jsp/rec_cierreCajaDiariaPorOficina.js?1.0.9" type="text/javascript"></script>
         </security:authorize>
-        <security:authorize access="hasRole('PERFIL_REC_CIECAJAUT')">
+        <security:authorize access="hasAuthority('PERFIL_REC_CIECAJAUT')">
             <script src="js/jsp/rec_cierreCajaRecaudadorAutorizado.js?1.0.9" type="text/javascript"></script>
         </security:authorize>
-        <security:authorize access="hasRole('PERFIL_REC_CIESUPAUT')">
+        <security:authorize access="hasAuthority('PERFIL_REC_CIESUPAUT')">
             <script src="js/jsp/rec_cierreCajaSupervisorAutorizado.js?1.0.9" type="text/javascript"></script>
         </security:authorize>
     </security:authorize>
-    <security:authorize access="hasRole('PERFIL_REC_MANTAB')">
-        <security:authorize access="hasRole('PERFIL_REC_MANOFIREC')">
+    <security:authorize access="hasAuthority('PERFIL_REC_MANTAB')">
+        <security:authorize access="hasAuthority('PERFIL_REC_MANOFIREC')">
             <script src="js/jsp/rec_mantenimiento_oficinas_recaudadoras_detalle.js?1.0.9" type="text/javascript"></script>
             <script src="js/jsp/rec_mantenimiento_oficinas_recaudadoras.js?1.0.9" type="text/javascript"></script>  
         </security:authorize>
-        <security:authorize access="hasRole('PERFIL_REC_MANCARS')">
+        <security:authorize access="hasAuthority('PERFIL_REC_MANCARS')">
             <script src="js/jsp/rec_mantenimientoCars.js?1.0.9" type="text/javascript"></script>  
             <script src="js/jsp/rec_mantenimientoCarsDetalle.js?1.0.9" type="text/javascript"></script>  
         </security:authorize>
-        <security:authorize access="hasRole('PERFIL_REC_MANREC')">
+        <security:authorize access="hasAuthority('PERFIL_REC_MANREC')">
             <script src="js/jsp/rec_mantenimientoRecaudadores.js?1.0.9" type="text/javascript"></script>
             <script src="js/jsp/rec_mantenimientoRecaudadoresDetalle.js?1.0.9" type="text/javascript"></script> 
         </security:authorize>
-        <security:authorize access="hasRole('PERFIL_REC_MANSUP')">
+        <security:authorize access="hasAuthority('PERFIL_REC_MANSUP')">
             <script src="js/jsp/rec_mantenimientoSupervisores.js?1.0.9" type="text/javascript"></script>
             <script src="js/jsp/rec_mantenimientoSupervisoresDetalle.js?1.0.9" type="text/javascript"></script> 
         </security:authorize>        
     </security:authorize>
-    <security:authorize access="hasRole('PERFIL_REC_AUTORIZAR_PAGO_ESPECIAL_RECIBOS')">
+    <security:authorize access="hasAuthority('PERFIL_REC_AUTORIZAR_PAGO_ESPECIAL_RECIBOS')">
             <script src="js/jsp/rec_autorizarPagoEspecialRecibos.js?1.0.9" type="text/javascript"></script>        
     </security:authorize>
-    <security:authorize access="hasRole('PERFIL_REC_GENARCBCO')">
+    <security:authorize access="hasAuthority('PERFIL_REC_GENARCBCO')">
             <script src="js/jsp/rec_generarArchivoBanco.js?1.0.9" type="text/javascript"></script>        
     </security:authorize>
-    <security:authorize access="hasRole('PERFIL_REC_IMPRIMIR_DUPLICADOS')">
+    <security:authorize access="hasAuthority('PERFIL_REC_IMPRIMIR_DUPLICADOS')">
             <script src="js/jsp/rec_duplicados.js?1.0.9" type="text/javascript"></script>        
     </security:authorize>
-    <security:authorize access="hasRole('PERFIL_REC_DEPOSITOS')">
-        <security:authorize access="hasRole('PERFIL_REC_GENCODDEP')">
+    <security:authorize access="hasAuthority('PERFIL_REC_DEPOSITOS')">
+        <security:authorize access="hasAuthority('PERFIL_REC_GENCODDEP')">
             <script src="js/jsp/rec_consultarDepositosPendientes.js?1.0.9" type="text/javascript"></script>
             <script src="js/jsp/rec_generarCodigoDeposito.js?1.0.9" type="text/javascript"></script>                    
         </security:authorize>            
-        <security:authorize access="hasRole('PERFIL_REC_MARASIRECDEP')">
+        <security:authorize access="hasAuthority('PERFIL_REC_MARASIRECDEP')">
             <script src="js/jsp/rec_marcarAsignarRecaudacionDep.js?1.0.9" type="text/javascript"></script>        
         </security:authorize>            
-        <security:authorize access="hasRole('PERFIL_REC_GENREMDEP')">
+        <security:authorize access="hasAuthority('PERFIL_REC_GENREMDEP')">
             <script src="js/jsp/rec_generarRemitoDeposito.js?1.0.9" type="text/javascript"></script>        
         </security:authorize>            
-        <security:authorize access="hasRole('PERFIL_REC_REGVOU')">
+        <security:authorize access="hasAuthority('PERFIL_REC_REGVOU')">
             <script src="js/jsp/rec_registrarVoucherInicial.js?1.0.9" type="text/javascript"></script>        
             <script src="js/jsp/rec_registrarVouchers.js?1.0.9" type="text/javascript"></script>        
         </security:authorize>            
         <security:authorize access="hasAnyRole('PERFIL_REC_CONVOUDEP', 'PERFIL_REC_CORVOUDEP')">
             <script src="js/jsp/rec_confirmarVoucher.js?1.0.9" type="text/javascript"></script>        
         </security:authorize>            
-        <security:authorize access="hasRole('PERFIL_REC_CONTICDEPREC')">
+        <security:authorize access="hasAuthority('PERFIL_REC_CONTICDEPREC')">
             <script src="js/jsp/rec_consTicketDepositoRec.js?1.0.9" type="text/javascript"></script>        
         </security:authorize>
     </security:authorize>
-    <security:authorize access="hasRole('PERFIL_REC_TICPAG')">
-        <security:authorize access="hasRole('PERFIL_REC_CORTIPPAG')">
+    <security:authorize access="hasAuthority('PERFIL_REC_TICPAG')">
+        <security:authorize access="hasAuthority('PERFIL_REC_CORTIPPAG')">
             <script src="js/jsp/rec_corregirTipoPago.js?1.0.9" type="text/javascript"></script>        
         </security:authorize>            
-        <security:authorize access="hasRole('PERFIL_REC_VERTICKETPAGO')">
+        <security:authorize access="hasAuthority('PERFIL_REC_VERTICKETPAGO')">
             <script src="js/jsp/rec_verTicketPago.js?1.0.9" type="text/javascript"></script>        
         </security:authorize>
-        <security:authorize access="hasRole('PERFIL_REC_CAMBIARRECAUDADORTICKETPAGO')">
+        <security:authorize access="hasAuthority('PERFIL_REC_CAMBIARRECAUDADORTICKETPAGO')">
             <script src="js/jsp/rec_cambiarRecaudadorTicketPago.js?1.0.9" type="text/javascript"></script>        
         </security:authorize>    
     </security:authorize>
-    <security:authorize access="hasRole('PERFIL_REC_PAG_DIG')">
-        <security:authorize access="hasRole('PERFIL_REC_MOD_AFILIACION_DEBITO_AUTOMATICO')">
+    <security:authorize access="hasAuthority('PERFIL_REC_PAG_DIG')">
+        <security:authorize access="hasAuthority('PERFIL_REC_MOD_AFILIACION_DEBITO_AUTOMATICO')">
             <script src="js/jsp/rec_modificarAfiliacionDebitoAutomatico.js?1.0.9" type="text/javascript"></script>        
         </security:authorize>            
-        <security:authorize access="hasRole('PERFIL_REC_VER_PEDIDO_PAGO_WEB')">
+        <security:authorize access="hasAuthority('PERFIL_REC_VER_PEDIDO_PAGO_WEB')">
             <script src="js/jsp/rec_verPedidoPagoWeb.js?1.0.9" type="text/javascript"></script>        
         </security:authorize>
-        <security:authorize access="hasRole('PERFIL_REC_VER_PEDIDO_PAGO_QR')">
+        <security:authorize access="hasAuthority('PERFIL_REC_VER_PEDIDO_PAGO_QR')">
             <script src="js/jsp/rec_verPedidoPagoQR.js?1.0.9" type="text/javascript"></script>        
         </security:authorize>
     </security:authorize>
     <security:authorize access="hasAnyRole('PERFIL_REC_ADMREAPCAJA')">
-        <security:authorize access="hasRole('PERFIL_REC_REAPCAJARECAUDADOR')">
+        <security:authorize access="hasAuthority('PERFIL_REC_REAPCAJARECAUDADOR')">
             <script src="js/jsp/rec_reaperturaCajaDeCajero.js?1.0.9" type="text/javascript"></script>
         </security:authorize>
-        <security:authorize access="hasRole('PERFIL_REC_REAPCAJAAUT')">
+        <security:authorize access="hasAuthority('PERFIL_REC_REAPCAJAAUT')">
             <script src="js/jsp/rec_reaperturaCajaRecaudadorAutorizado.js?1.0.9" type="text/javascript"></script>
         </security:authorize>
     </security:authorize>

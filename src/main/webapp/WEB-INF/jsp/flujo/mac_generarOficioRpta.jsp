@@ -215,7 +215,7 @@
                 <p></p>
                 <button type="button" id="btnNuevoOficioGOR_Mac" name="btnNuevoOficioGOR_Mac">NUEVO</button>
                 <button type="button" id="btnGuardarOficioGOR_Mac" name="btnGuardarOficioGOR_Mac">GUARDAR</button>
-                <security:authorize access="hasRole('PERFIL_MAC_ATESOL')">
+                <security:authorize access="hasAuthority('PERFIL_MAC_ATESOL')">
                     <button type="button" id="btnAtenderSolicitudGOR_Cat" name="btnAtenderSolicitudGOR_Cat" >DERIVAR SOLICITUD</button>
                 </security:authorize>
                 <button type="button" id="btnImprimirOficioGOR_Mac" name="btnImprimirOficioGOR_Mac">IMPRIMIR OFICIO</button>

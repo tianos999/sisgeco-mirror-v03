@@ -88,7 +88,7 @@
                     <input type="hidden" name="txtHTipoDocumentoEFF_Cat" id="txtHTipoDocumentoRSR_Cat"/>
                     
                     <button type="button" id="btnImprimirFormatoFactibilidadEFF_Cat" name="btnImprimirFormatoFactibilidadEFF_Cat">IMPRIMIR</button>&nbsp;&nbsp;&nbsp;&nbsp;
-                    <security:authorize access="hasRole('PERFIL_CAT_ATESOL')">
+                    <security:authorize access="hasAuthority('PERFIL_CAT_ATESOL')">
                         <button type="button" id="btnAtenderSolicitudEFF_Cat" name="btnAtenderSolicitudEFF_Cat">DERIVAR SOLICITUD</button>
                     </security:authorize>
                     <p></p>

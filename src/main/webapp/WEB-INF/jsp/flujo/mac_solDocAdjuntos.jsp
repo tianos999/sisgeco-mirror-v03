@@ -69,12 +69,12 @@
                 </table>
                 <div id="ptablaSDA_Mac"></div>
             </div>
-            <security:authorize access="hasRole('PERFIL_MAC_SOLMODDOCAJU')">
+            <security:authorize access="hasAuthority('PERFIL_MAC_SOLMODDOCAJU')">
                 <br/>
                 <div>
                     <button class="displayNone" id="btnNuevoSDA_Mac" name="btnNuevoSDA_Mac" title="NUEVA CONSULTA" >NUEVA CONSULTA</button>
                     <button id="btnAceptarSDA_Mac" name="btnAceptarSDA_Mac" title="ACEPTAR" >GUARDAR</button>
-                    <security:authorize access="hasRole('PERFIL_MAC_CONSOLSER')">
+                    <security:authorize access="hasAuthority('PERFIL_MAC_CONSOLSER')">
                         <button id="btnConfirmarSolSDA_Mac" name="btnConfirmarSolSDA_Mac" title="CONFIRMAR" >CONFIRMAR</button>
                     </security:authorize>                    
                     <button id="btnCancelarSDA_Mac" name="btnCancelarSDA_Mac" title="CERRAR" >CERRAR</button>

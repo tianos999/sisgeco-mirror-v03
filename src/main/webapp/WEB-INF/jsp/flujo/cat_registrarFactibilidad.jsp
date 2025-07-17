@@ -1154,7 +1154,7 @@
                     <input type="hidden" id="txtIdFlujoRF_Cat" name="txtIdFlujoRF_Cat" value="${flowExecutionUrl}"/>
                     <button type="button" id="btnNuevaFactibilidadRF_Cat" name="btnNuevaFactibilidadRF_Cat">NUEVO</button>
                     <button type="button" id="btnGuardarFactibilidadRF_Cat" name="btnGuardarFactibilidadRF_Cat" >GUARDAR FACTIBILIDAD</button>
-                    <security:authorize access="hasRole('PERFIL_OPE_ATESOL')">
+                    <security:authorize access="hasAuthority('PERFIL_OPE_ATESOL')">
                         <button type="button" id="btnAtenderSolicitudRF_Cat" name="btnAtenderSolicitudRF_Cat">DERIVAR SOLICITUD</button>
                     </security:authorize>                    
                     <button type="button" id="btnImprimirRF_Cat" name="btnImprimirRF_Cat">IMPRIMIR FACTIBILIDAD</button>

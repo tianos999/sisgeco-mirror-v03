@@ -182,7 +182,7 @@
                             </tr>
                             <tr>
                                 <td colspan="3" class="tdIzq" id="tdRegistrarCisternaVA_Mac">
-                                    <security:authorize access="hasRole('PERFIL_MAC_MANTCISTE')">
+                                    <security:authorize access="hasAuthority('PERFIL_MAC_MANTCISTE')">
                                         <input type="checkbox" id="chkRegistrarCisternaVA_Mac" name="chkRegistrarCisternaVA_Mac"/>
                                         <label for="chkRegistrarCisternaVA_Mac" class="lbinfo">Registrar datos de la cisterna no encontrada (Ingrese los datos para continuar)</label>
                                     </security:authorize>                                    
@@ -250,7 +250,7 @@
                             </tr>
                             <tr>
                                 <td colspan="5" class="tdIzq" id="tdRegistrarChoferVA_Mac">
-                                    <security:authorize access="hasRole('PERFIL_MAC_MANTCHOF')">
+                                    <security:authorize access="hasAuthority('PERFIL_MAC_MANTCHOF')">
                                         <input type="checkbox" id="chkRegistrarChoferVA_Mac" name="chkRegistrarChoferVA_Mac"/>
                                         <label for="chkRegistrarChoferVA_Mac" class="lbinfo">Registrar datos del chofer no encontrado (Ingrese los datos para continuar)</label>
                                     </security:authorize>                                    

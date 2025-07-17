@@ -7,7 +7,7 @@
 <%@page contentType="text/html" pageEncoding="windows-1252"%>
 <%@taglib prefix="security" uri="http://www.springframework.org/security/tags" %>
 <!DOCTYPE html>
-<security:authorize access="hasRole('PERFIL_SISGECO')">    
+<security:authorize access="hasAuthority('PERFIL_SISGECO')">    
     <security:authorize access="hasAnyRole('PERFIL_CM_AC_CON','PERFIL_MAC')">
         <!-- JQPLOT -->
         <link rel="stylesheet" type="text/css" href="css/jqchart/jquery.jqplot.min.css?1.0.9" />
@@ -21,64 +21,64 @@
         <script language="javascript" type="text/javascript" src="js/jqchart/jqplot.canvasAxisLabelRenderer.min.js?1.0.9" type="text/javascript"></script>                    
     </security:authorize >
     <!-- MODULOS -->
-    <security:authorize access="hasRole('PERFIL_MAC')">        
+    <security:authorize access="hasAuthority('PERFIL_MAC')">        
         <%@include file="inicial_menu_MAC_js.jsp" %>
     </security:authorize>
-    <security:authorize access="hasRole('PERFIL_FACTURACION_ELECTRONICA')">        
+    <security:authorize access="hasAuthority('PERFIL_FACTURACION_ELECTRONICA')">        
         <%@include file="inicial_menu_FACT_ELECTRONICA_js.jsp" %>
     </security:authorize>
-    <security:authorize access="hasRole('PERFIL_VMA')">        
+    <security:authorize access="hasAuthority('PERFIL_VMA')">        
         <%@include file="inicial_menu_VMA_js.jsp" %>
     </security:authorize>
-    <security:authorize access="hasRole('PERFIL_CAT')">        
+    <security:authorize access="hasAuthority('PERFIL_CAT')">        
         <%@include file="inicial_menu_CAT_js.jsp" %>
     </security:authorize>
-    <security:authorize access="hasRole('PERFIL_CM')">
+    <security:authorize access="hasAuthority('PERFIL_CM')">
         <%@include file="inicial_menu_CM_js.jsp" %>
     </security:authorize>
-    <security:authorize access="hasRole('PERFIL_MED')">
+    <security:authorize access="hasAuthority('PERFIL_MED')">
         <%@include file="inicial_menu_MED_js.jsp" %>
     </security:authorize>
-    <security:authorize access="hasRole('PERFIL_FAC')">
+    <security:authorize access="hasAuthority('PERFIL_FAC')">
         <%@include file="inicial_menu_FAC_js.jsp" %>
     </security:authorize>
-    <security:authorize access="hasRole('PERFIL_COB')">
+    <security:authorize access="hasAuthority('PERFIL_COB')">
         <%@include file="inicial_menu_COB_js.jsp" %>
     </security:authorize>
-    <security:authorize access="hasRole('PERFIL_CAS')">
+    <security:authorize access="hasAuthority('PERFIL_CAS')">
         <%@include file="inicial_menu_CAS_js.jsp" %>
     </security:authorize>
-    <security:authorize access="hasRole('PERFIL_REC')">
+    <security:authorize access="hasAuthority('PERFIL_REC')">
         <%@include file="inicial_menu_REC_js.jsp" %>
     </security:authorize>
-    <security:authorize access="hasRole('PERFIL_GER')">
+    <security:authorize access="hasAuthority('PERFIL_GER')">
         <%@include file="inicial_menu_GER_js.jsp" %>
     </security:authorize>
-    <security:authorize access="hasRole('PERFIL_ADMUSU')">
+    <security:authorize access="hasAuthority('PERFIL_ADMUSU')">
         <%@include file="inicial_menu_ADMUSU_js.jsp" %>
     </security:authorize>
-    <security:authorize access="hasRole('PERFIL_OPERACIONES')">
+    <security:authorize access="hasAuthority('PERFIL_OPERACIONES')">
         <%@include file="inicial_menu_OPERACIONES_js.jsp" %>
     </security:authorize>
-    <security:authorize access="hasRole('PERFIL_TESORERIA')">
+    <security:authorize access="hasAuthority('PERFIL_TESORERIA')">
         <%@include file="inicial_menu_TESORERIA_js.jsp" %>
     </security:authorize>
-    <security:authorize access="hasRole('PERFIL_CONTABILIDAD')">
+    <security:authorize access="hasAuthority('PERFIL_CONTABILIDAD')">
         <%@include file="inicial_menu_CONTABILIDAD_js.jsp" %>
     </security:authorize>
-     <security:authorize access="hasRole('PERFIL_SISGECO')">
+     <security:authorize access="hasAuthority('PERFIL_SISGECO')">
         <%@include file="inicial_menu_CALIDAD_js.jsp" %>
     </security:authorize>
-    <security:authorize access="hasRole('PERFIL_COORDINACION_OPERACIONES')">
+    <security:authorize access="hasAuthority('PERFIL_COORDINACION_OPERACIONES')">
         <%@include file="inicial_menu_COORDINACION_OPERACIONES_js.jsp" %>
     </security:authorize>
-    <security:authorize access="hasRole('PERFIL_OTASS')">
+    <security:authorize access="hasAuthority('PERFIL_OTASS')">
         <%@include file="inicial_menu_OTASS_js.jsp" %>
     </security:authorize>
-    <security:authorize access="hasRole('PERFIL_ECOEFICIENCIA')">
+    <security:authorize access="hasAuthority('PERFIL_ECOEFICIENCIA')">
         <%@include file="inicial_menu_ECOEFICIENCIA_js.jsp" %>
     </security:authorize>
-    <security:authorize access="hasRole('PERFIL_GIS')">
+    <security:authorize access="hasAuthority('PERFIL_GIS')">
         <%@include file="inicial_menu_GIS_js.jsp" %>
     </security:authorize>
     <security:authorize access="hasAnyRole('PERFIL_MAC_DUP','PERFIL_MAC_INGSOLACCSER','PERFIL_MAC_INGSOLSERVFACT','PERFIL_MAC_INGSOLSERVCOLA','PERFIL_MAC_INGSOLSINCOSTO','PERFIL_MAC_INGSOLCONCOSTO','PERFIL_MAC_INGSOLCAMTIT','PERFIL_CONSULTAS_SISGECO')">
@@ -105,17 +105,17 @@
         <script src="js/jsp/cob_consultarHistoricoCortesReaperturas.js?1.0.9" type="text/javascript"></script>
         <script src="js/jsp/mac_consultarCargosSuministro.js?1.0.9" type="text/javascript"></script>
         <script src="js/jsp/fac_consultarReciboFacturacion.js?1.0.9" type="text/javascript"></script>
-        <security:authorize access="hasRole('PERFIL_CONSULTAS_SISGECO_PERIODO_TAM')">
+        <security:authorize access="hasAuthority('PERFIL_CONSULTAS_SISGECO_PERIODO_TAM')">
             <script src="js/jsp/ger_consultarPeriodoTAM.js?1.0.9" type="text/javascript"></script>
         </security:authorize>
-        <security:authorize access="hasRole('PERFIL_CONSULTAS_SISGECO_VMA_DESAGUE_INDUSTRIAL')">
+        <security:authorize access="hasAuthority('PERFIL_CONSULTAS_SISGECO_VMA_DESAGUE_INDUSTRIAL')">
            <script src="js/jsp/vma_ConsultarVMADesagueIndustrialSuministro.js?1.0.9" type="text/javascript"></script>
            <script src="js/jsp/vma_ConsultarVMADesagueIndustrialSuministro_detalle.js?1.0.9" type="text/javascript"></script>
         </security:authorize>
-        <security:authorize access="hasRole('PERFIL_CONSULTAS_SISGECO_SIMULADOR_CALCULO_IMPORTES')">
+        <security:authorize access="hasAuthority('PERFIL_CONSULTAS_SISGECO_SIMULADOR_CALCULO_IMPORTES')">
             <script src="js/jsp/sis_simulador_calculo_importe_servicios_saneamiento.js?1.0.9" type="text/javascript"></script>
         </security:authorize>
-        <security:authorize access="hasRole('PERFIL_CONSULTAS_SISGECO_CRONOGRAMA_FACTURACION')">
+        <security:authorize access="hasAuthority('PERFIL_CONSULTAS_SISGECO_CRONOGRAMA_FACTURACION')">
             <script src="js/jsp/fac_consultarCronogramaFacturacion.js?1.0.9" type="text/javascript"></script>
         </security:authorize>
     </security:authorize>
@@ -125,7 +125,7 @@
         <script src="js/jsp/cob_seguimientoProgramaCortes.js?1.0.9" type="text/javascript"></script>
     </security:authorize>
 
-    <security:authorize access="hasRole('PERFIL_REP_ESTADISTICOS')">
+    <security:authorize access="hasAuthority('PERFIL_REP_ESTADISTICOS')">
         <script src="js/jsp/sis_estadisticos.js?1.0.9" type="text/javascript"></script>
     </security:authorize>
 
@@ -217,26 +217,26 @@
             <script src="js/jsp/mac_recorridoReclamoRecursoRA.js?1.0.9" type="text/javascript"></script>
         </security:authorize>
     </security:authorize>
-    <security:authorize access="hasRole('PERFIL_SIS_CTA_CTE')">
+    <security:authorize access="hasAuthority('PERFIL_SIS_CTA_CTE')">
         <script src="js/jsp/mac_cuentaCorriente.js?1.0.9" type="text/javascript"></script>
     </security:authorize>
     <!-- QUEJA -->  
-    <security:authorize access="hasRole('PERFIL_MAC_SEGQUEJA')">
+    <security:authorize access="hasAuthority('PERFIL_MAC_SEGQUEJA')">
         <script src="js/jsp/mac_seguimientoQuejas.js?1.0.9" type="text/javascript"></script>
     </security:authorize>
     <security:authorize access="hasAnyRole('PERFIL_MAC_DERIVARQUEJA')">
             <script src="js/jsp/mac_derivarQuejas.js?1.0.9" type="text/javascript"></script>
     </security:authorize>
-    <security:authorize access="hasRole('PERFIL_SIS_CONSULTA_PAGAR_RECIBO_FACTURACION')">
+    <security:authorize access="hasAuthority('PERFIL_SIS_CONSULTA_PAGAR_RECIBO_FACTURACION')">
         <script src="js/jsp/rec_ConsultarPagarRecibosFacturacionSuministro.js?1.0.9" type="text/javascript"></script>
     </security:authorize>
-    <security:authorize access="hasRole('PERFIL_MAC_ANULAR_FRACCIONAMIENTO')">
+    <security:authorize access="hasAuthority('PERFIL_MAC_ANULAR_FRACCIONAMIENTO')">
                <script src="js/jsp/mac_anularFraccionamiento.js?1.0.9" type="text/javascript"></script>    
     </security:authorize>
-    <security:authorize access="hasRole('PERFIL_MAC_AGREGAR_RECIBOS_NOTAS_FRACCIONAMIENTO')">
+    <security:authorize access="hasAuthority('PERFIL_MAC_AGREGAR_RECIBOS_NOTAS_FRACCIONAMIENTO')">
                <script src="js/jsp/mac_agregarRecibosNotasFraccionamiento.js?1.0.9" type="text/javascript"></script>    
     </security:authorize>
-    <security:authorize access="hasRole('PERFIL_MENSAJERO')">
+    <security:authorize access="hasAuthority('PERFIL_MENSAJERO')">
         <script src="js/jsp/ale_enviarMensajeUsuario.js?1.0.9" type="text/javascript"></script>    
     </security:authorize>  
     <script src="js/funcionesAlertas.js?1.0.9" type="text/javascript"></script>

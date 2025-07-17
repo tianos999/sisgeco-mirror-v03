@@ -208,7 +208,7 @@
                 </div>
                 <br/>
                 <div align="center"> 
-                    <security:authorize access="hasRole('PERFIL_CAT_REGUNI')">
+                    <security:authorize access="hasAuthority('PERFIL_CAT_REGUNI')">
                         <br/><button type="button" id="btn_Guardar_AUUD_Cat" name="btn_Guardar_AUUD_Cat" >GUARDAR</button>
                         <c:if test="${not esNuevo and unidadUso.listaUnidadesUsoSuministro.size() > 1}">
                             <button type="button" id="btn_DarBaja_AUUD_Cat" name="btn_DarBaja_AUUD_Cat"  >DAR DE BAJA</button>

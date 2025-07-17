@@ -30,7 +30,7 @@
             <table style="padding:10px;margin-top: 80px;border-radius:15px;background-color: #FFF;" align="center" border="0"  cellspacing="5" cellpadding="3"  width="380">
                 <tr><td colspan="2" align="center"> <label class="lbinfo" style="font-size: 16px;color:rgb(46, 110, 158);"> SISGECO v 1.0</label></td></tr>
                 <tr><td align="center" colspan="2"><b>CAMBIO DE CONTRASE&Ntilde;A</b></td></tr>
-                <tr><td colspan="3" align="center"><img src="imagenes/alert.jpg"  width='25' style="vertical-align: middle" /><b><label class="lbinfo2">Por seguridad actualice su contrase&ntilde;a</label></b></td></tr>
+                <tr><td colspan="3" align="center"><img src="resources/imagenes/alert.jpg"  width='25' style="vertical-align: middle" /><b><label class="lbinfo2">Por seguridad actualice su contrase&ntilde;a</label></b></td></tr>
                 <tr><td align="center"  colspan="2"><div class="lbFracaso" id="mensaje" style="font-size: 15px;">${mensaje}</div></td>
                 <tr><td align="center"  colspan="2"><div id="mensaje1" ></div></td></tr>
                 <tr><td align="left"  width="50%" style="font-size: 14px;">Contrase&ntilde;a</td><td ><input type='password' autocomplete="off" id="contrasena_actual" size="40"  onkeydown="return permiteOnkeyDown(event, 'num_car')" maxlength="40" /></td></tr>

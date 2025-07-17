@@ -186,7 +186,7 @@
             <table>
                 <tr>
                     <td colspan="2">
-                        <security:authorize access="hasRole('PERFIL_OPER_PRO_MAN_OBR_EDITAR')">
+                        <security:authorize access="hasAuthority('PERFIL_OPER_PRO_MAN_OBR_EDITAR')">
                         <button id="btnNuevoPrograma_MPMYOD_MAC" name="btnNuevoPrograma_MPMYOD_MAC" type="button">NUEVO PROGRAMA</button>
                         <button id="btnGuardarPrograma_MPMYOD_MAC" name="btnGuardarPrograma_MPMYOD_MAC" type="button">GUARDAR PROGRAMA</button>
                         </security:authorize>                         

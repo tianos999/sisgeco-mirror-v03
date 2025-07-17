@@ -7,13 +7,13 @@
 <%@page contentType="text/html" pageEncoding="windows-1252"%>
 <%@taglib prefix="security" uri="http://www.springframework.org/security/tags" %>
 <!DOCTYPE html>
-<security:authorize access="hasRole('PERFIL_CAS')">
+<security:authorize access="hasAuthority('PERFIL_CAS')">
     <script src="js/funcionesAjaxCAS.js?1.0.9" type="text/javascript"></script>
-    <security:authorize access="hasRole('PERFIL_CAS_OCUACC')">
-        <security:authorize access="hasRole('PERFIL_CAS_REGOCURRENCIA')">
+    <security:authorize access="hasAuthority('PERFIL_CAS_OCUACC')">
+        <security:authorize access="hasAuthority('PERFIL_CAS_REGOCURRENCIA')">
             <script src="js/jsp/cas_registrarOcurrencia.js?1.0.9" type="text/javascript"></script>
         </security:authorize>
-        <security:authorize access="hasRole('PERFIL_CAS_ANUACCION')">
+        <security:authorize access="hasAuthority('PERFIL_CAS_ANUACCION')">
             <script src="js/jsp/cas_anularAcciones.js?1.0.9" type="text/javascript"></script>
         </security:authorize>
     </security:authorize>
@@ -43,29 +43,29 @@
             <script src="js/jsp/cas_registrarIncidenciasOpe.js?1.0.9" type="text/javascript"></script>
         </security:authorize>
     </security:authorize>        
-    <security:authorize access="hasRole('PERFIL_CAS_REP')">
+    <security:authorize access="hasAuthority('PERFIL_CAS_REP')">
         <script src="js/jsp/cas_reportes.js?1.0.9" type="text/javascript"></script>
     </security:authorize>
-    <security:authorize access="hasRole('PERFIL_CAS_MUESTREO')">
-        <security:authorize access="hasRole('PERFIL_CAS_GENMUESTREO')">
+    <security:authorize access="hasAuthority('PERFIL_CAS_MUESTREO')">
+        <security:authorize access="hasAuthority('PERFIL_CAS_GENMUESTREO')">
             <script src="js/jsp/cas_generarMuestreo.js?1.0.9" type="text/javascript"></script>
         </security:authorize>
-        <security:authorize access="hasRole('PERFIL_CAS_CARGAVANCMUESTREO')">
+        <security:authorize access="hasAuthority('PERFIL_CAS_CARGAVANCMUESTREO')">
             <script src="js/jsp/cas_cargaAvanceMuestreo.js?1.0.9" type="text/javascript"></script>
         </security:authorize>
     </security:authorize>
-    <security:authorize access="hasRole('PERFIL_CAS_RESULTADOS')">
-        <security:authorize access="hasRole('PERFIL_CAS_REGISRESULTADOS')">
+    <security:authorize access="hasAuthority('PERFIL_CAS_RESULTADOS')">
+        <security:authorize access="hasAuthority('PERFIL_CAS_REGISRESULTADOS')">
             <script src="js/jsp/cas_registrarResultados.js?1.0.9" type="text/javascript"></script>
         </security:authorize>
     </security:authorize>
-    <security:authorize access="hasRole('PERFIL_CAS_UPDOWNIMAGENIMPEDIMENTOS')">
-        <security:authorize access="hasRole('PERFIL_CAS_UPLOADIMAGENIMPEDIMENTOS')">
+    <security:authorize access="hasAuthority('PERFIL_CAS_UPDOWNIMAGENIMPEDIMENTOS')">
+        <security:authorize access="hasAuthority('PERFIL_CAS_UPLOADIMAGENIMPEDIMENTOS')">
             <script src="js/jsp/cas_adjuntarImagenesImpedimentosCAS.js?1.0.9" type="text/javascript"></script>
         </security:authorize>
     </security:authorize>
-    <security:authorize access="hasRole('PERFIL_CAS_MANTAB')">
-        <security:authorize access="hasRole('PERFIL_COB_MANTABTIPOACCION')">
+    <security:authorize access="hasAuthority('PERFIL_CAS_MANTAB')">
+        <security:authorize access="hasAuthority('PERFIL_COB_MANTABTIPOACCION')">
             <script src="js/jsp/cas_mantenimientoTipoAccion.js?1.0.9" type="text/javascript"></script>
         </security:authorize>
     </security:authorize>

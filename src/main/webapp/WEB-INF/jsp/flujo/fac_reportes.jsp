@@ -199,126 +199,126 @@
     var usuarioDistrito = ${usuarioDistrito};
     $(document).ready(function() {
         var mydataReportesFacturacion = [
-            <security:authorize access="hasRole('PERFIL_FAC_REPORTE_01')">
+            <security:authorize access="hasAuthority('PERFIL_FAC_REPORTE_01')">
             {
                 id:"1",
                 invdate:"HIST&Oacute;RICO DE CONSUMOS POR UNIDAD DE USO DEL SUMINISTRO ",
                 name:"<input  type=radio id=b1REP_FAC name=bREP_FAC value='1' onclick='habilitarREP_FAC()' />"
             },            
             </security:authorize>
-            <security:authorize access="hasRole('PERFIL_FAC_REPORTE_02')">
+            <security:authorize access="hasAuthority('PERFIL_FAC_REPORTE_02')">
             {
                 id:"2",
                 invdate:"Suministro por Ruta de Reparto",
                 name:"<input type=radio id=b2REP_FAC name=bREP_FAC value='2'  onclick='habilitarREP_FAC()'/>"
             },
             </security:authorize>
-            <security:authorize access="hasRole('PERFIL_FAC_REPORTE_03')">
+            <security:authorize access="hasAuthority('PERFIL_FAC_REPORTE_03')">
             {
                 id:"3",
                 invdate:"Secuencia de Reparto por Ruta de Reparto",
                 name:"<input type=radio id=b3REP_FAC name=bREP_FAC value='3'  onclick='habilitarREP_FAC()'/>"
             },
             </security:authorize>
-            <security:authorize access="hasRole('PERFIL_FAC_REPORTE_04')">
+            <security:authorize access="hasAuthority('PERFIL_FAC_REPORTE_04')">
             {
                 id:"4",
                 invdate:"Suministros que no se les gener&Oacute; hist&Oacute;rico de facturaci&Oacute;n (Ocurrencias de Facturaci&Oacute;n)",
                 name:"<input type=radio id=b4REP_FAC name=bREP_FAC value='4'  onclick='habilitarREP_FAC()'/>"
             },
             </security:authorize>
-            <security:authorize access="hasRole('PERFIL_FAC_REPORTE_05')">
+            <security:authorize access="hasAuthority('PERFIL_FAC_REPORTE_05')">
             {
                 id:"5",
                 invdate:"Recibos de Facturaci&Oacute;n Generados Ruta Reparto",
                 name:"<input type=radio id=b5REP_FAC name=bREP_FAC value='5'  onclick='habilitarREP_FAC()'/>"
             },
             </security:authorize>
-            <security:authorize access="hasRole('PERFIL_FAC_REPORTE_06')">
+            <security:authorize access="hasAuthority('PERFIL_FAC_REPORTE_06')">
             {
                 id:"6",
                 invdate:"Recibos de Facturaci&Oacute;n Generados Cargo Service",
                 name:"<input type=radio id=b6REP_FAC name=bREP_FAC value='6'  onclick='habilitarREP_FAC()'/>"
             },
             </security:authorize>
-            <security:authorize access="hasRole('PERFIL_FAC_REPORTE_07')">
+            <security:authorize access="hasAuthority('PERFIL_FAC_REPORTE_07')">
             {
                 id:"7",
                 invdate:"Resumen Suministros por Tipo Facturaci&oacute;n",
                 name:"<input type=radio id=b7REP_FAC name=bREP_FAC value='7'  onclick='habilitarREP_FAC()'/>"
             },
             </security:authorize>
-            <security:authorize access="hasRole('PERFIL_FAC_REPORTE_08')">
+            <security:authorize access="hasAuthority('PERFIL_FAC_REPORTE_08')">
             {
                 id:"8",
                 invdate:"Detalle Suministros por Tipo Facturaci&oacute;n",
                 name:"<input type=radio id=b8REP_FAC name=bREP_FAC value='8'  onclick='habilitarREP_FAC()'/>"
             },
             </security:authorize>
-            <security:authorize access="hasRole('PERFIL_FAC_REPORTE_09')">
+            <security:authorize access="hasAuthority('PERFIL_FAC_REPORTE_09')">
             {
                 id:"9",
                 invdate:"Resumen Asientos Contables por Facturaci&oacute;n",
                 name:"<input type=radio id=b9REP_FAC name=bREP_FAC value='9'  onclick='habilitarREP_FAC()'/>"
             },
             </security:authorize>
-            <security:authorize access="hasRole('PERFIL_FAC_REPORTE_10')">
+            <security:authorize access="hasAuthority('PERFIL_FAC_REPORTE_10')">
             {
                 id:"10",
                 invdate:"REPORTE DE REFACTURACIONES",
                 name:"<input type=radio id=b10REP_FAC name=bREP_FAC value='10'  onclick='habilitarREP_FAC()'/>"
             },
             </security:authorize>
-            <security:authorize access="hasRole('PERFIL_FAC_REPORTE_11')">
+            <security:authorize access="hasAuthority('PERFIL_FAC_REPORTE_11')">
             {
                 id:"11",
                 invdate:"REPORTE COMPARATIVO DE USUARIOS FACTURADOS",
                 name:"<input type=radio id=b11REP_FAC name=bREP_FAC value='11'  onclick='habilitarREP_FAC()'/>"
             },
             </security:authorize>
-            <security:authorize access="hasRole('PERFIL_FAC_REPORTE_12')">
+            <security:authorize access="hasAuthority('PERFIL_FAC_REPORTE_12')">
             {
                 id:"12",
                 invdate:"REPORTE DETALLE DE RECIBOS POR CICLO",
                 name:"<input type=radio id=b12REP_FAC name=bREP_FAC value='12'  onclick='habilitarREP_FAC()'/>"
             },
             </security:authorize>
-            <security:authorize access="hasRole('PERFIL_FAC_REPORTE_13')">
+            <security:authorize access="hasAuthority('PERFIL_FAC_REPORTE_13')">
             {
                 id:"13",
                 invdate:"COMPARATIVO REFACTURACIONES PER\xCDODO SELECCIONADO VS A\xD1O ANTERIOR",
                 name:"<input type=radio id=b13REP_FAC name=bREP_FAC value='13'  onclick='habilitarREP_FAC()'/>"
             },
             </security:authorize>
-            <security:authorize access="hasRole('PERFIL_FAC_REPORTE_14')">
+            <security:authorize access="hasAuthority('PERFIL_FAC_REPORTE_14')">
             {
                 id:"14",
                 invdate:"USUARIOS CON PROMEDIO HISTORICO DEL MES",
                 name:"<input type=radio id=b14REP_FAC name=bREP_FAC value='14'  onclick='habilitarREP_FAC()'/>"
             },
             </security:authorize>
-            <security:authorize access="hasRole('PERFIL_FAC_REPORTE_15')">
+            <security:authorize access="hasAuthority('PERFIL_FAC_REPORTE_15')">
             {
                 id:"15",
                 invdate:"INTERES MORATORIO DE SUMINISTRO",
                 name:"<input type=radio id=b15REP_FAC name=bREP_FAC value='15'  onclick='habilitarREP_FAC()'/>"
             },
             </security:authorize>
-            <security:authorize access="hasRole('PERFIL_FAC_REPORTE_16')">
+            <security:authorize access="hasAuthority('PERFIL_FAC_REPORTE_16')">
             {
                 id:"16",
                 invdate:"DESCUENTOS POR DESABASTECIMIENTO DEL SERVICIO DE AGUA",
                 name:"<input type=radio id=b16REP_FAC name=bREP_FAC value='16'  onclick='habilitarREP_FAC()'/>"
             },
             </security:authorize>
-            <security:authorize access="hasRole('PERFIL_FAC_REPORTE_17')">
+            <security:authorize access="hasAuthority('PERFIL_FAC_REPORTE_17')">
             {
                 id:"17",
                 invdate:"DESCUENTOS POR DESABASTECIMIENTO DEL SERVICIO DE AGUA(FORMATO GERENCIA COMERCIAL)",
                 name:"<input type=radio id=b17REP_FAC name=bREP_FAC value='17'  onclick='habilitarREP_FAC()'/>"
             },
             </security:authorize>
-            <security:authorize access="hasRole('PERFIL_FAC_REPORTE_18')">
+            <security:authorize access="hasAuthority('PERFIL_FAC_REPORTE_18')">
             {
                 id:"18",
                 invdate:"SUMINISTROS AFILIADOS AL RECIBO DIGITAL",

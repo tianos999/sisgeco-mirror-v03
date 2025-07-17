@@ -380,7 +380,7 @@
             </div>
             <br/>
             <div class="center">
-                <security:authorize access="hasRole('PERFIL_CAT_MODPRE')">
+                <security:authorize access="hasAuthority('PERFIL_CAT_MODPRE')">
                     <button type="button" id="btnGuardarAPD_Cat" name="btnGuardarAPD_Cat">GUARDAR</button>                                
                 </security:authorize>
                 <button type="button" id="btnCancelarAPD_Cat" name="btnCancelarAPD_Cat" >REGRESAR</button>                    

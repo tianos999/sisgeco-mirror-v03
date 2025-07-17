@@ -19,7 +19,7 @@
             <br/>            
             <div class="w95 inLineBlock floatleft">
                 <button id="btnGenerarCDP_Rec" type="button" name="btnGenerarCDP_Rec">GENERAR C&Oacute;DIGO</button>                
-                <security:authorize access="hasRole('PERFIL_REC_ANUCODDEP')">
+                <security:authorize access="hasAuthority('PERFIL_REC_ANUCODDEP')">
                     <div class="w20 floatright inLineBlock tdDer">
                         <button id="btnAnularCDP_Rec" type="button" name="btnAnularCDP_Rec">ANULAR</button>
                     </div>

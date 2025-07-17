@@ -14,56 +14,56 @@
             -->
             <div id="tabsREP_Mac" class="h380px w95" >
                 <ul>
-                    <security:authorize access="hasRole('PERFIL_MAC_REPORTES_COMERCIALIZACION')">
+                    <security:authorize access="hasAuthority('PERFIL_MAC_REPORTES_COMERCIALIZACION')">
                         <li><a id="tMacREP_Mac" href="#tabsMacREP_Mac">COMERCIALIZACI&Oacute;N</a></li>
                         </security:authorize>
-                        <security:authorize access="hasRole('PERFIL_MAC_REPORTE_CONVENIOS')">
+                        <security:authorize access="hasAuthority('PERFIL_MAC_REPORTE_CONVENIOS')">
                         <li><a id="tConvenioREP_Mac" href="#tabsConvenioREP_Mac">CONVENIOS</a></li>
                         </security:authorize>
-                        <security:authorize access="hasRole('PERFIL_MAC_REPORTES_PROBLEMAS')">
+                        <security:authorize access="hasAuthority('PERFIL_MAC_REPORTES_PROBLEMAS')">
                         <li><a id="tProblemaREP_Mac" href="#tabsProblemaREP_Mac">PROBLEMAS</a></li>
                         </security:authorize>
-                        <security:authorize access="hasRole('PERFIL_MAC_REPORTES_RECLAMOS')">
+                        <security:authorize access="hasAuthority('PERFIL_MAC_REPORTES_RECLAMOS')">
                         <li><a id="tReclamosREP_Mac" href="#tabsReclamosREP_Mac">RECLAMOS</a></li>
                         </security:authorize>
-                        <security:authorize access="hasRole('PERFIL_MAC_REPORTES_DESPAGUA')">
+                        <security:authorize access="hasAuthority('PERFIL_MAC_REPORTES_DESPAGUA')">
                         <li><a id="tDespachoAguaREP_Mac" href="#tabsDespachoAguaREP_Mac">DESPACHO AGUA</a></li>
                         </security:authorize>
-                        <security:authorize access="hasRole('PERFIL_MAC_REPORTES_OTROS')">
+                        <security:authorize access="hasAuthority('PERFIL_MAC_REPORTES_OTROS')">
                         <li><a id="tOtrosREP_Mac" href="#tabsOtrosREP_Mac">OTROS</a></li>
                         </security:authorize>
                 </ul>
-                <security:authorize access="hasRole('PERFIL_MAC_REPORTES_COMERCIALIZACION')">
+                <security:authorize access="hasAuthority('PERFIL_MAC_REPORTES_COMERCIALIZACION')">
                     <div id="tabsMacREP_Mac" align="center">
                         <table id="listMacREP_MAC" ></table>
                         <div id="plistMacREP_MAC"></div>
                     </div>    
                 </security:authorize>
-                <security:authorize access="hasRole('PERFIL_MAC_REPORTE_CONVENIOS')">
+                <security:authorize access="hasAuthority('PERFIL_MAC_REPORTE_CONVENIOS')">
                     <div id="tabsConvenioREP_Mac">
                         <table id="listConvREP_MAC"></table>
                         <div id="plistConvREP_MAC"></div>
                     </div>
                 </security:authorize>
-                <security:authorize access="hasRole('PERFIL_MAC_REPORTES_PROBLEMAS')">
+                <security:authorize access="hasAuthority('PERFIL_MAC_REPORTES_PROBLEMAS')">
                     <div id="tabsProblemaREP_Mac">
                         <table id="listProbREP_MAC"></table>
                         <div id="plistProbREP_MAC"></div>
                     </div>
                 </security:authorize>
-                <security:authorize access="hasRole('PERFIL_MAC_REPORTES_RECLAMOS')">
+                <security:authorize access="hasAuthority('PERFIL_MAC_REPORTES_RECLAMOS')">
                     <div id="tabsReclamosREP_Mac">
                         <table id="listReclamoREP_MAC"></table>
                         <div id="plistReclamoREP_MAC"></div>
                     </div>
                 </security:authorize>
-                <security:authorize access="hasRole('PERFIL_MAC_REPORTES_DESPAGUA')">
+                <security:authorize access="hasAuthority('PERFIL_MAC_REPORTES_DESPAGUA')">
                     <div id="tabsDespachoAguaREP_Mac">
                         <table id="listDespachoAguaREP_MAC"></table>
                         <div id="plistDespachoAguaREP_MAC"></div>
                     </div>
                 </security:authorize>
-                <security:authorize access="hasRole('PERFIL_MAC_REPORTES_OTROS')">
+                <security:authorize access="hasAuthority('PERFIL_MAC_REPORTES_OTROS')">
                     <div id="tabsOtrosREP_Mac">
                         <table id="listOtrosREP_MAC"></table>
                         <div id="plistOtrosREP_MAC"></div>
@@ -409,7 +409,7 @@
 
                 <table class="w90" align="center">
                     <tr>
-                        <security:authorize access="hasRole('PERFIL_MAC_REPORTE_COMERCIALIZACION_12_SUPERVISOR')">
+                        <security:authorize access="hasAuthority('PERFIL_MAC_REPORTE_COMERCIALIZACION_12_SUPERVISOR')">
                             <td class="w55">
                                 (*)USUARIO&nbsp;&nbsp; 
                                 <input id="txtIdUsuarioRep_Mac" name="txtIdUsuarioRep_Mac" class="textUpper tdCent" size="8">
@@ -463,11 +463,11 @@
     var usuarioLogueagoRepMac = ": <strong>" + $("#spnUsuarioLogueadoSisgeco").html() + "</strong>";
     var fechaActualRepMac = '${fechaActual.getFecha()}';
     $(document).ready(function () {
-    <security:authorize access="hasRole('PERFIL_MAC_REPORTE_COMERCIALIZACION_12_SUPERVISOR')">
+    <security:authorize access="hasAuthority('PERFIL_MAC_REPORTE_COMERCIALIZACION_12_SUPERVISOR')">
     usuarioLogueagoRepMac = "";
     </security:authorize>
     var myDataTablaMacREP_Mac = [
-    <security:authorize access="hasRole('PERFIL_MAC_REPORTE_COMERCIALIZACION_01')">
+    <security:authorize access="hasAuthority('PERFIL_MAC_REPORTE_COMERCIALIZACION_01')">
     {
     id: "1",
             num: "1",
@@ -475,7 +475,7 @@
             name: "<input  type=radio id=b1REP_MAC name=bMacREP_MAC value='1' onclick='habilitarREP_Mac()' />"
     },
     </security:authorize>
-    <security:authorize access="hasRole('PERFIL_MAC_REPORTE_COMERCIALIZACION_02')">
+    <security:authorize access="hasAuthority('PERFIL_MAC_REPORTE_COMERCIALIZACION_02')">
     {
     id: "2",
             num: "2",
@@ -483,7 +483,7 @@
             name: "<input  type=radio id=b2REP_MAC name=bMacREP_MAC value='2' onclick='habilitarREP_Mac()' />"
     },
     </security:authorize>
-    <security:authorize access="hasRole('PERFIL_MAC_REPORTE_COMERCIALIZACION_03')">
+    <security:authorize access="hasAuthority('PERFIL_MAC_REPORTE_COMERCIALIZACION_03')">
     {
     id: "3",
             num: "3",
@@ -491,7 +491,7 @@
             name: "<input  type=radio id=b3REP_MAC name=bMacREP_MAC value='3' onclick='habilitarREP_Mac()' />"
     },
     </security:authorize>
-    <security:authorize access="hasRole('PERFIL_MAC_REPORTE_COMERCIALIZACION_04')">
+    <security:authorize access="hasAuthority('PERFIL_MAC_REPORTE_COMERCIALIZACION_04')">
     {
     id: "4",
             num: "4",
@@ -499,7 +499,7 @@
             name: "<input  type=radio id=b4REP_MAC name=bMacREP_MAC value='4' onclick='habilitarREP_Mac()' />"
     },
     </security:authorize>
-    <security:authorize access="hasRole('PERFIL_MAC_REPORTE_COMERCIALIZACION_05')">
+    <security:authorize access="hasAuthority('PERFIL_MAC_REPORTE_COMERCIALIZACION_05')">
     {
     id: "5",
             num: "5",
@@ -507,7 +507,7 @@
             name: "<input  type=radio id=b5REP_MAC name=bMacREP_MAC value='5' onclick='habilitarREP_Mac()' />"
     },
     </security:authorize>
-    <security:authorize access="hasRole('PERFIL_MAC_REPORTE_COMERCIALIZACION_06')">
+    <security:authorize access="hasAuthority('PERFIL_MAC_REPORTE_COMERCIALIZACION_06')">
     {
     id: "6",
             num: "6",
@@ -515,7 +515,7 @@
             name: "<input  type=radio id=b6REP_MAC name=bMacREP_MAC value='6' onclick='habilitarREP_Mac()' />"
     },
     </security:authorize>
-    <security:authorize access="hasRole('PERFIL_MAC_REPORTE_COMERCIALIZACION_07')">
+    <security:authorize access="hasAuthority('PERFIL_MAC_REPORTE_COMERCIALIZACION_07')">
     {
     id: "7",
             num: "7",
@@ -523,7 +523,7 @@
             name: "<input  type=radio id=b7REP_MAC name=bMacREP_MAC value='7' onclick='habilitarREP_Mac()' />"
     },
     </security:authorize>
-    <security:authorize access="hasRole('PERFIL_MAC_REPORTE_COMERCIALIZACION_08')">
+    <security:authorize access="hasAuthority('PERFIL_MAC_REPORTE_COMERCIALIZACION_08')">
     {
     id: "8",
             num: "8",
@@ -531,7 +531,7 @@
             name: "<input  type=radio id=b8REP_MAC name=bMacREP_MAC value='8' onclick='habilitarREP_Mac()' />"
     },
     </security:authorize>
-    <security:authorize access="hasRole('PERFIL_MAC_REPORTE_COMERCIALIZACION_09')">
+    <security:authorize access="hasAuthority('PERFIL_MAC_REPORTE_COMERCIALIZACION_09')">
     {
     id: "9",
             num: "9",
@@ -539,7 +539,7 @@
             name: "<input  type=radio id=b9REP_MAC name=bMacREP_MAC value='9' onclick='habilitarREP_Mac()' />"
     },
     </security:authorize>
-    <security:authorize access="hasRole('PERFIL_MAC_REPORTE_COMERCIALIZACION_10')">
+    <security:authorize access="hasAuthority('PERFIL_MAC_REPORTE_COMERCIALIZACION_10')">
     {
     id: "10",
             num: "10",
@@ -547,7 +547,7 @@
             name: "<input type=radio id=b10REP_MAC name=bMacREP_MAC value='10' onclick='habilitarREP_Mac()' />"
     },
     </security:authorize>
-    <security:authorize access="hasRole('PERFIL_MAC_REPORTE_COMERCIALIZACION_11')">
+    <security:authorize access="hasAuthority('PERFIL_MAC_REPORTE_COMERCIALIZACION_11')">
     {
     id: "11",
             num: "11",
@@ -555,7 +555,7 @@
             name: "<input type=radio id=b11REP_MAC name=bMacREP_MAC value='11' onclick='habilitarREP_Mac()' />"
     },
     </security:authorize>
-    <security:authorize access="hasRole('PERFIL_MAC_REPORTE_COMERCIALIZACION_12')">
+    <security:authorize access="hasAuthority('PERFIL_MAC_REPORTE_COMERCIALIZACION_12')">
     {
     id: "12",
             num: "12",
@@ -565,7 +565,7 @@
     </security:authorize>
     ];
     var myDataTablaConvREP_Mac = [
-    <security:authorize access="hasRole('PERFIL_MAC_REPORTE_CONVENIOS_01')">
+    <security:authorize access="hasAuthority('PERFIL_MAC_REPORTE_CONVENIOS_01')">
     {
     id: "101",
             num: "1",
@@ -573,7 +573,7 @@
             name: "<input  type=radio id=b101REP_MAC name=bMacREP_MAC value='101' onclick='habilitarREP_Mac()' />"
     },
     </security:authorize>
-    <security:authorize access="hasRole('PERFIL_MAC_REPORTE_CONVENIOS_02')">
+    <security:authorize access="hasAuthority('PERFIL_MAC_REPORTE_CONVENIOS_02')">
     {
     id: "102",
             num: "2",
@@ -583,7 +583,7 @@
     </security:authorize>
     ];
     var myDataTablaProbREP_Mac = [
-    <security:authorize access="hasRole('PERFIL_MAC_REPORTE_PROBLEMAS_01')">
+    <security:authorize access="hasAuthority('PERFIL_MAC_REPORTE_PROBLEMAS_01')">
     {
     id: "201",
             num: "1",
@@ -591,7 +591,7 @@
             name: "<input  type=radio id=b201REP_MAC name=bMacREP_MAC value='201' onclick='habilitarREP_Mac()' />"
     },
     </security:authorize>
-    <security:authorize access="hasRole('PERFIL_MAC_REPORTE_PROBLEMAS_02')">
+    <security:authorize access="hasAuthority('PERFIL_MAC_REPORTE_PROBLEMAS_02')">
     {
     id: "202",
             num: "2",
@@ -601,7 +601,7 @@
     </security:authorize>
     ];
     var myDataTablaReclamoREP_Mac = [
-    <security:authorize access="hasRole('PERFIL_MAC_REPORTE_RECLAMOS_01')">
+    <security:authorize access="hasAuthority('PERFIL_MAC_REPORTE_RECLAMOS_01')">
     {
     id: "301",
             num: "1",
@@ -609,7 +609,7 @@
             name: "<input  type=radio id=b301REP_MAC name=bMacREP_MAC value='301' onclick='habilitarREP_Mac()' />"
     },
     </security:authorize>
-    <security:authorize access="hasRole('PERFIL_MAC_REPORTE_RECLAMOS_02')">
+    <security:authorize access="hasAuthority('PERFIL_MAC_REPORTE_RECLAMOS_02')">
     {
     id: "302",
             num: "2",
@@ -617,7 +617,7 @@
             name: "<input type=radio id=b302REP_MAC name=bMacREP_MAC value='302' onclick='habilitarREP_Mac()'/>"
     },
     </security:authorize>
-    <security:authorize access="hasRole('PERFIL_MAC_REPORTE_RECLAMOS_03')">
+    <security:authorize access="hasAuthority('PERFIL_MAC_REPORTE_RECLAMOS_03')">
     {
     id: "303",
             num: "3",
@@ -625,7 +625,7 @@
             name: "<input type=radio id=b303REP_MAC name=bMacREP_MAC value='303' onclick='habilitarREP_Mac()'/>"
     },
     </security:authorize>
-    <security:authorize access="hasRole('PERFIL_MAC_REPORTE_RECLAMOS_04')">
+    <security:authorize access="hasAuthority('PERFIL_MAC_REPORTE_RECLAMOS_04')">
     {
     id: "304",
             num: "4",
@@ -633,7 +633,7 @@
             name: "<input type=radio id=b304REP_MAC name=bMacREP_MAC value='304' onclick='habilitarREP_Mac()'/>"
     },
     </security:authorize>
-    <security:authorize access="hasRole('PERFIL_MAC_REPORTE_RECLAMOS_05')">
+    <security:authorize access="hasAuthority('PERFIL_MAC_REPORTE_RECLAMOS_05')">
     {
     id: "305",
             num: "5",
@@ -641,7 +641,7 @@
             name: "<input type=radio id=b305REP_MAC name=bMacREP_MAC value='305' onclick='habilitarREP_Mac()'/>"
     },
     </security:authorize>
-    <security:authorize access="hasRole('PERFIL_MAC_REPORTE_RECLAMOS_06')">
+    <security:authorize access="hasAuthority('PERFIL_MAC_REPORTE_RECLAMOS_06')">
     {
     id: "306",
             num: "6",
@@ -649,14 +649,14 @@
             name: "<input type=radio id=b306REP_MAC name=bMacREP_MAC value='306' onclick='habilitarREP_Mac()'/>"
     },
     </security:authorize>
-    <security:authorize access="hasRole('PERFIL_MAC_REPORTE_RECLAMOS_07')">
+    <security:authorize access="hasAuthority('PERFIL_MAC_REPORTE_RECLAMOS_07')">
     {
     id: "307",
             num: "7",
             invdate: "HISTORICO DE RECLAMOS",
             name: "<input type=radio id=b307REP_MAC name=bMacREP_MAC value='307' onclick='habilitarREP_Mac()'/>"
     },</security:authorize>
-    <security:authorize access="hasRole('PERFIL_MAC_REPORTE_RECLAMOS_08')">
+    <security:authorize access="hasAuthority('PERFIL_MAC_REPORTE_RECLAMOS_08')">
     {
     id: "308",
             num: "8",
@@ -664,7 +664,7 @@
             name: "<input type=radio id=b308REP_MAC name=bMacREP_MAC value='308' onclick='habilitarREP_Mac()'/>"
     },
     </security:authorize>
-    <security:authorize access="hasRole('PERFIL_MAC_REPORTE_RECLAMOS_09')">
+    <security:authorize access="hasAuthority('PERFIL_MAC_REPORTE_RECLAMOS_09')">
     {
     id: "309",
             num: "9",
@@ -672,7 +672,7 @@
             name: "<input type=radio id=b309REP_MAC name=bMacREP_MAC value='309' onclick='habilitarREP_Mac()'/>"
     },
     </security:authorize>
-    <security:authorize access="hasRole('PERFIL_MAC_REPORTE_RECLAMOS_10')">
+    <security:authorize access="hasAuthority('PERFIL_MAC_REPORTE_RECLAMOS_10')">
     {
     id: "310",
             num: "10",
@@ -680,7 +680,7 @@
             name: "<input  type=radio id=b310REP_MAC name=bMacREP_MAC value='310' onclick='habilitarREP_Mac()' />"
     },
     </security:authorize>    
-    <security:authorize access="hasRole('PERFIL_MAC_REPORTE_RECLAMOS_11')">
+    <security:authorize access="hasAuthority('PERFIL_MAC_REPORTE_RECLAMOS_11')">
     {
     id: "311",
             num: "11",
@@ -688,7 +688,7 @@
             name: "<input  type=radio id=b311REP_MAC name=bMacREP_MAC value='311' onclick='habilitarREP_Mac()' />"
     },
     </security:authorize>    
-    <security:authorize access="hasRole('PERFIL_MAC_REPORTE_RECLAMOS_12')">
+    <security:authorize access="hasAuthority('PERFIL_MAC_REPORTE_RECLAMOS_12')">
     {
     id: "312",
             num: "12",
@@ -698,7 +698,7 @@
     </security:authorize>    
     ];
     var myDataTablaDespachoAguaREP_Mac = [
-    <security:authorize access="hasRole('PERFIL_MAC_REPORTE_DESPAGUA_01')">
+    <security:authorize access="hasAuthority('PERFIL_MAC_REPORTE_DESPAGUA_01')">
     {
     id: "401",
             num: "1",
@@ -706,7 +706,7 @@
             name: "<input  type=radio id=b401REP_MAC name=bMacREP_MAC value='401' onclick='habilitarREP_Mac()' />"
     },
     </security:authorize>
-    <security:authorize access="hasRole('PERFIL_MAC_REPORTE_DESPAGUA_03')">
+    <security:authorize access="hasAuthority('PERFIL_MAC_REPORTE_DESPAGUA_03')">
     {
     id: "402",
             num: "2",
@@ -714,7 +714,7 @@
             name: "<input  type=radio id=b402REP_MAC name=bMacREP_MAC value='402' onclick='habilitarREP_Mac()' />"
     },
     </security:authorize>
-    <security:authorize access="hasRole('PERFIL_MAC_REPORTE_DESPAGUA_03')">
+    <security:authorize access="hasAuthority('PERFIL_MAC_REPORTE_DESPAGUA_03')">
     {
     id: "403",
             num: "3",
@@ -722,7 +722,7 @@
             name: "<input  type=radio id=b403REP_MAC name=bMacREP_MAC value='403' onclick='habilitarREP_Mac()' />"
     },
     </security:authorize>
-    <security:authorize access="hasRole('PERFIL_MAC_REPORTE_DESPAGUA_04')">
+    <security:authorize access="hasAuthority('PERFIL_MAC_REPORTE_DESPAGUA_04')">
     {
     id: "404",
             num: "4",
@@ -730,7 +730,7 @@
             name: "<input  type=radio id=b404REP_MAC name=bMacREP_MAC value='404' onclick='habilitarREP_Mac()' />"
     },
     </security:authorize>
-    <security:authorize access="hasRole('PERFIL_MAC_REPORTE_DESPAGUA_05')">
+    <security:authorize access="hasAuthority('PERFIL_MAC_REPORTE_DESPAGUA_05')">
     {
     id: "405",
             num: "5",
@@ -740,7 +740,7 @@
     </security:authorize>
     ];    
     var myDataTablaOtrosREP_Mac = [
-    <security:authorize access="hasRole('PERFIL_MAC_REPORTE_OTROS_01')">
+    <security:authorize access="hasAuthority('PERFIL_MAC_REPORTE_OTROS_01')">
     {
     id: "501",
             num: "1",
@@ -748,7 +748,7 @@
             name: "<input  type=radio id=b501REP_MAC name=bMacREP_MAC value='501' onclick='habilitarREP_Mac()' />"
     },
     </security:authorize> 
-    <security:authorize access="hasRole('PERFIL_MAC_REPORTE_OTROS_02')">
+    <security:authorize access="hasAuthority('PERFIL_MAC_REPORTE_OTROS_02')">
     {
     id: "502",                
             num: "2",

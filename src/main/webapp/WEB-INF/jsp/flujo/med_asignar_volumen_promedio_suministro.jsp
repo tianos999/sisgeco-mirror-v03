@@ -104,7 +104,7 @@
             </div>
             <br />
             <div >
-                <security:authorize access="hasRole('PERFIL_MED_REG_ASIG_VOLUMEN_SUMINISTRO')">
+                <security:authorize access="hasAuthority('PERFIL_MED_REG_ASIG_VOLUMEN_SUMINISTRO')">
                     <button type="button" id="btnAceptarAVPS_Med" name="btnAceptarAVPS_Med" title="GUARDAR VOLUMEN ASIGNAR">GUARDAR</button>
                 </security:authorize>
                 <input type="hidden" id="txtIdFlujoAVPS_Med" name="txtIdFlujoAVPS_Med" value="${flowExecutionUrl}"/>

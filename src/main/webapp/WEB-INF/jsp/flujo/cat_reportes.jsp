@@ -405,7 +405,7 @@
     listaSoloProvincias.splice(0, listaSoloProvincias[0].descripcion == "EMPRESA" ? 1 : 0);
     $(document).ready(function () {
     var mydataReportesCatastro = [
-    <security:authorize access="hasRole('PERFIL_CAT_REPORTE_01')">
+    <security:authorize access="hasAuthority('PERFIL_CAT_REPORTE_01')">
     {
     num: "1",
             id: "1",
@@ -413,7 +413,7 @@
             name: "<input  type=radio id=b1REP_CAT name=bREP_CAT value='1' onclick='habilitar_CAT()' />"
     },
     </security:authorize>
-    <security:authorize access="hasRole('PERFIL_CAT_REPORTE_02')">
+    <security:authorize access="hasAuthority('PERFIL_CAT_REPORTE_02')">
     {
     num: "2",
             id: "2",
@@ -421,7 +421,7 @@
             name: "<input type=radio id=b2REP_CAT name=bREP_CAT value='2'  onclick='habilitar_CAT()'/>"
     },
     </security:authorize>
-    <security:authorize access="hasRole('PERFIL_CAT_REPORTE_03')">
+    <security:authorize access="hasAuthority('PERFIL_CAT_REPORTE_03')">
     {
     num: "3",
             id: "3",
@@ -429,7 +429,7 @@
             name: "<input  type=radio id=b3REP_CAT name=bREP_CAT value='3' onclick='habilitar_CAT()' />"
     },
     </security:authorize>
-    <security:authorize access="hasRole('PERFIL_CAT_REPORTE_04')">
+    <security:authorize access="hasAuthority('PERFIL_CAT_REPORTE_04')">
     {
     num: "4",
             id: "4",
@@ -437,7 +437,7 @@
             name: "<input   type=radio id=b4REP_CAT name=bREP_CAT value='4' onclick='habilitar_CAT()' />"
     },
     </security:authorize>
-    <security:authorize access="hasRole('PERFIL_CAT_REPORTE_05')">
+    <security:authorize access="hasAuthority('PERFIL_CAT_REPORTE_05')">
     {
     num: "5",
             id: "5",
@@ -445,7 +445,7 @@
             name: "<input  type=radio id=b5REP_CAT name=bREP_CAT value='5' onclick='habilitar_CAT()' />"
     },
     </security:authorize>
-    <security:authorize access="hasRole('PERFIL_CAT_REPORTE_06')">
+    <security:authorize access="hasAuthority('PERFIL_CAT_REPORTE_06')">
     {
     num: "6",
             id: "6",
@@ -453,7 +453,7 @@
             name: "<input type=radio id=b6REP_CAT name=bREP_CAT value='6' onclick='habilitar_CAT()'/>"
     },
     </security:authorize>
-    <security:authorize access="hasRole('PERFIL_CAT_REPORTE_07')">
+    <security:authorize access="hasAuthority('PERFIL_CAT_REPORTE_07')">
     {
     num: "7",
             id: "7",
@@ -461,7 +461,7 @@
             name: "<input type=radio id=b7REP_CAT name=bREP_CAT value='7'  onclick='habilitar_CAT()'/>"
     },
     </security:authorize>
-    <security:authorize access="hasRole('PERFIL_CAT_REPORTE_08')">
+    <security:authorize access="hasAuthority('PERFIL_CAT_REPORTE_08')">
     {
     num: "8",
             id: "8",
@@ -469,7 +469,7 @@
             name: "<input type=radio id=b8REP_CAT name=bREP_CAT value='8'  onclick='habilitar_CAT()'/>"
     },
     </security:authorize>
-    <security:authorize access="hasRole('PERFIL_CAT_REPORTE_09')">
+    <security:authorize access="hasAuthority('PERFIL_CAT_REPORTE_09')">
     {
     num: "9",
             id: "9",
@@ -477,7 +477,7 @@
             name: "<input type=radio id=b9REP_CAT name=bREP_CAT value='9'  onclick='habilitar_CAT()'/>"
     },
     </security:authorize>
-    <security:authorize access="hasRole('PERFIL_CAT_REPORTE_10')">
+    <security:authorize access="hasAuthority('PERFIL_CAT_REPORTE_10')">
     {
     num: "10",
             id: "10",
@@ -485,7 +485,7 @@
             name: "<input type=radio id=b10REP_CAT name=bREP_CAT value='10'  onclick='habilitar_CAT()'/>"
     },
     </security:authorize>
-    <security:authorize access="hasRole('PERFIL_CAT_REPORTE_11')">
+    <security:authorize access="hasAuthority('PERFIL_CAT_REPORTE_11')">
     {
     num: "11",
             id: "11",
@@ -493,7 +493,7 @@
             name: "<input type=radio id=b11REP_CAT name=bREP_CAT value='11'  onclick='habilitar_CAT()'/>"
     },
     </security:authorize>
-    <security:authorize access="hasRole('PERFIL_CAT_REPORTE_12')">
+    <security:authorize access="hasAuthority('PERFIL_CAT_REPORTE_12')">
     {
     num: "12",
             id: "12",
@@ -501,7 +501,7 @@
             name: "<input type=radio id=b12REP_CAT name=bREP_CAT value='12'  onclick='habilitar_CAT()'/>"
     },
     </security:authorize>
-    <security:authorize access="hasRole('PERFIL_CAT_REPORTE_13')">
+    <security:authorize access="hasAuthority('PERFIL_CAT_REPORTE_13')">
     {
     num: "13",
             id: "13",
@@ -509,7 +509,7 @@
             name: "<input type=radio id=b13REP_CAT name=bREP_CAT value='13'  onclick='habilitar_CAT()'/>"
     },
     </security:authorize>
-    <security:authorize access="hasRole('PERFIL_CAT_REPORTE_14')">
+    <security:authorize access="hasAuthority('PERFIL_CAT_REPORTE_14')">
     {
     num: "14",
             id: "14",
@@ -517,7 +517,7 @@
             name: "<input type=radio id=b14REP_CAT name=bREP_CAT value='14'  onclick='habilitar_CAT()'/>"
     },
     </security:authorize>
-    <security:authorize access="hasRole('PERFIL_CAT_REPORTE_15')">
+    <security:authorize access="hasAuthority('PERFIL_CAT_REPORTE_15')">
     {
     num: "15",
             id: "15",
@@ -525,7 +525,7 @@
             name: "<input type=radio id=b15REP_CAT name=bREP_CAT value='15'  onclick='habilitar_CAT()'/>"
     },
     </security:authorize>
-    <security:authorize access="hasRole('PERFIL_CAT_REPORTE_16')">
+    <security:authorize access="hasAuthority('PERFIL_CAT_REPORTE_16')">
     {
     num: "16",
             id: "16",
@@ -533,7 +533,7 @@
             name: "<input type=radio id=b16REP_CAT name=bREP_CAT value='16'  onclick='habilitar_CAT()'/>"
     },
     </security:authorize>
-    <security:authorize access="hasRole('PERFIL_CAT_REPORTE_17')">
+    <security:authorize access="hasAuthority('PERFIL_CAT_REPORTE_17')">
     {
     num: "17",
             id: "17",
@@ -541,7 +541,7 @@
             name: "<input type=radio id=b17REP_CAT name=bREP_CAT value='17'  onclick='habilitar_CAT()'/>"
     },
     </security:authorize>
-    <security:authorize access="hasRole('PERFIL_CAT_REPORTE_18')">
+    <security:authorize access="hasAuthority('PERFIL_CAT_REPORTE_18')">
     {
     num: "18",
             id: "18",
@@ -549,7 +549,7 @@
             name: "<input type=radio id=b18REP_CAT name=bREP_CAT value='18'  onclick='habilitar_CAT()'/>"
     },
     </security:authorize>
-    <security:authorize access="hasRole('PERFIL_CAT_REPORTE_19')">
+    <security:authorize access="hasAuthority('PERFIL_CAT_REPORTE_19')">
     {
     num: "19",
             id: "19",
@@ -557,7 +557,7 @@
             name: "<input type=radio id=b19REP_CAT name=bREP_CAT value='19'  onclick='habilitar_CAT()'/>"
     },
     </security:authorize>
-    <security:authorize access="hasRole('PERFIL_CAT_REPORTE_20')">
+    <security:authorize access="hasAuthority('PERFIL_CAT_REPORTE_20')">
     {
     num: "20",
             id: "20",
@@ -565,7 +565,7 @@
             name: "<input type=radio id=b20REP_CAT name=bREP_CAT value='20'  onclick='habilitar_CAT()'/>"
     },
     </security:authorize>
-    <security:authorize access="hasRole('PERFIL_CAT_REPORTE_21')">
+    <security:authorize access="hasAuthority('PERFIL_CAT_REPORTE_21')">
     {
     num: "21",
             id: "21",
@@ -573,7 +573,7 @@
             name: "<input type=radio id=b21REP_CAT name=bREP_CAT value='21'  onclick='habilitar_CAT()'/>"
     },
     </security:authorize>
-    <security:authorize access="hasRole('PERFIL_CAT_REPORTE_22')">
+    <security:authorize access="hasAuthority('PERFIL_CAT_REPORTE_22')">
     {
     num: "22",
             id: "22",
@@ -581,7 +581,7 @@
             name: "<input type=radio id=b22REP_CAT name=bREP_CAT value='22'  onclick='habilitar_CAT()'/>"
     },
     </security:authorize>
-    <security:authorize access="hasRole('PERFIL_CAT_REPORTE_23')">
+    <security:authorize access="hasAuthority('PERFIL_CAT_REPORTE_23')">
     {
     num: "23",
             id: "23",
@@ -589,7 +589,7 @@
             name: "<input type=radio id=b23REP_CAT name=bREP_CAT value='23'  onclick='habilitar_CAT()'/>"
     },
     </security:authorize>
-    <security:authorize access="hasRole('PERFIL_CAT_REPORTE_24')">
+    <security:authorize access="hasAuthority('PERFIL_CAT_REPORTE_24')">
     {
     num: "24",
             id: "24",
@@ -597,7 +597,7 @@
             name: "<input type=radio id=b24REP_CAT name=bREP_CAT value='24'  onclick='habilitar_CAT()'/>"
     },
     </security:authorize>
-    <security:authorize access="hasRole('PERFIL_CAT_REPORTE_25')">
+    <security:authorize access="hasAuthority('PERFIL_CAT_REPORTE_25')">
     {
     num: "25",
             id: "25",
@@ -605,7 +605,7 @@
             name: "<input type=radio id=b25REP_CAT name=bREP_CAT value='25'  onclick='habilitar_CAT()'/>"
     },
     </security:authorize>
-    <security:authorize access="hasRole('PERFIL_CAT_REPORTE_26')">
+    <security:authorize access="hasAuthority('PERFIL_CAT_REPORTE_26')">
     {
     num: "26",
             id: "26",
@@ -613,7 +613,7 @@
             name: "<input type=radio id=b26REP_CAT name=bREP_CAT value='26'  onclick='habilitar_CAT()'/>"
     },
     </security:authorize>
-    <security:authorize access="hasRole('PERFIL_CAT_REPORTE_27')">
+    <security:authorize access="hasAuthority('PERFIL_CAT_REPORTE_27')">
     {
     num: "27",
             id: "27",
@@ -621,7 +621,7 @@
             name: "<input type=radio id=b27REP_CAT name=bREP_CAT value='27'  onclick='habilitar_CAT()'/>"
     },
     </security:authorize>
-    <security:authorize access="hasRole('PERFIL_CAT_REPORTE_28')">
+    <security:authorize access="hasAuthority('PERFIL_CAT_REPORTE_28')">
     {
     num: "28",
             id: "28",
@@ -629,7 +629,7 @@
             name: "<input type=radio id=b28REP_CAT name=bREP_CAT value='28'  onclick='habilitar_CAT()'/>"
     },
     </security:authorize>
-    <security:authorize access="hasRole('PERFIL_CAT_REPORTE_29')">
+    <security:authorize access="hasAuthority('PERFIL_CAT_REPORTE_29')">
     {
     num: "29",
             id: "29",
@@ -637,7 +637,7 @@
             name: "<input type=radio id=b29REP_CAT name=bREP_CAT value='29'  onclick='habilitar_CAT()'/>"
     },
     </security:authorize>
-    <security:authorize access="hasRole('PERFIL_CAT_REPORTE_30')">
+    <security:authorize access="hasAuthority('PERFIL_CAT_REPORTE_30')">
     {
     num: "30",
             id: "30",
@@ -645,7 +645,7 @@
             name: "<input type=radio id=b30REP_CAT name=bREP_CAT value='30'  onclick='habilitar_CAT()'/>"
     },
     </security:authorize>
-    <security:authorize access="hasRole('PERFIL_CAT_REPORTE_31')">
+    <security:authorize access="hasAuthority('PERFIL_CAT_REPORTE_31')">
     {
     num: "31",
             id: "31",
@@ -653,7 +653,7 @@
             name: "<input type=radio id=b31REP_CAT name=bREP_CAT value='31'  onclick='habilitar_CAT()'/>"
     },
     </security:authorize>
-    <security:authorize access="hasRole('PERFIL_CAT_REPORTE_32')">
+    <security:authorize access="hasAuthority('PERFIL_CAT_REPORTE_32')">
     {
     num: "32",
             id: "32",
@@ -661,7 +661,7 @@
             name: "<input type=radio id=b32REP_CAT name=bREP_CAT value='32'  onclick='habilitar_CAT()'/>"
     },
     </security:authorize>
-    <security:authorize access="hasRole('PERFIL_CAT_REPORTE_33')">
+    <security:authorize access="hasAuthority('PERFIL_CAT_REPORTE_33')">
     {
     num: "33",
             id: "33",
@@ -669,7 +669,7 @@
             name: "<input type=radio id=b33REP_CAT name=bREP_CAT value='33'  onclick='habilitar_CAT()'/>"
     },
     </security:authorize>
-    <security:authorize access="hasRole('PERFIL_CAT_REPORTE_34')">
+    <security:authorize access="hasAuthority('PERFIL_CAT_REPORTE_34')">
     {
     num: "34",
             id: "34",
@@ -677,7 +677,7 @@
             name: "<input type=radio id=b34REP_CAT name=bREP_CAT value='34'  onclick='habilitar_CAT()'/>"
     },
     </security:authorize>
-    <security:authorize access="hasRole('PERFIL_CAT_REPORTE_35')">
+    <security:authorize access="hasAuthority('PERFIL_CAT_REPORTE_35')">
     {
     num: "35",
             id: "35",
@@ -685,7 +685,7 @@
             name: "<input type=radio id=b35REP_CAT name=bREP_CAT value='35'  onclick='habilitar_CAT()'/>"
     },
     </security:authorize>
-    <security:authorize access="hasRole('PERFIL_CAT_REPORTE_36')">
+    <security:authorize access="hasAuthority('PERFIL_CAT_REPORTE_36')">
     {
     num: "36",
             id: "36",
@@ -693,7 +693,7 @@
             name: "<input type=radio id=b36REP_CAT name=bREP_CAT value='36'  onclick='habilitar_CAT()'/>"
     },
     </security:authorize>
-    <security:authorize access="hasRole('PERFIL_CAT_REPORTE_37')">
+    <security:authorize access="hasAuthority('PERFIL_CAT_REPORTE_37')">
     {
     num: "37",
             id: "37",

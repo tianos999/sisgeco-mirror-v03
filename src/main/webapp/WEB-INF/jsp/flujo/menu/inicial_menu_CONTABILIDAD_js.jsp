@@ -7,17 +7,17 @@
 <%@page contentType="text/html" pageEncoding="windows-1252"%>
 <%@taglib prefix="security" uri="http://www.springframework.org/security/tags" %>
 <!DOCTYPE html>
-<security:authorize access="hasRole('PERFIL_CONTABILIDAD')">
-    <security:authorize access="hasRole('PERFIL_CONTABILIDAD_REP')">
+<security:authorize access="hasAuthority('PERFIL_CONTABILIDAD')">
+    <security:authorize access="hasAuthority('PERFIL_CONTABILIDAD_REP')">
         <script src="js/jsp/conta_reportes.js?1.0.9" type="text/javascript"></script>
     </security:authorize>            
-    <security:authorize access="hasRole('PERFIL_CONTABILIDAD_TARJETAS')">
+    <security:authorize access="hasAuthority('PERFIL_CONTABILIDAD_TARJETAS')">
         <script src="js/jsp/cob_asignarMontoTarjetas.js?1.0.9" type="text/javascript"></script>
     </security:authorize>
-    <security:authorize access="hasRole('PERFIL_CONTABILIDAD_REDDIGITAL')">
+    <security:authorize access="hasAuthority('PERFIL_CONTABILIDAD_REDDIGITAL')">
         <script src="js/jsp/cob_asignarMontoRedDigital.js?1.0.9" type="text/javascript"></script>
     </security:authorize>
-    <security:authorize access="hasRole('PERFIL_CONTABILIDAD_SCOTIABANK')">
+    <security:authorize access="hasAuthority('PERFIL_CONTABILIDAD_SCOTIABANK')">
         <script src="js/jsp/cob_asignarMontoScotiabank.js?1.0.9" type="text/javascript"></script>
     </security:authorize>
 </security:authorize>

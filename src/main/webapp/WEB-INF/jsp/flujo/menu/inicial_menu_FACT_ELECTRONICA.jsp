@@ -7,10 +7,10 @@
 <%@page contentType="text/html" pageEncoding="windows-1252"%>
 <%@taglib prefix="security" uri="http://www.springframework.org/security/tags" %>
 <!DOCTYPE html>
-<security:authorize access="hasRole('PERFIL_FACTURACION_ELECTRONICA')">
+<security:authorize access="hasAuthority('PERFIL_FACTURACION_ELECTRONICA')">
     <li class="clMn">
         <a id="menuOperaciones">
-            <img class="image_tab" src="imagenes/fact_elec_16x16.png">FACT. ELECTR&Oacute;NICA
+            <img class="image_tab" src="resources/imagenes/fact_elec_16x16.png">FACT. ELECTR&Oacute;NICA
         </a>
         <ul>
             <security:authorize access="hasAnyRole('PERFIL_FACT_ELEC_COMPROBANTES_PAGO')">
@@ -51,17 +51,17 @@
                     </ul>
                 </li>
             </security:authorize>
-            <security:authorize access="hasRole('PERFIL_FACT_ELEC_ADMSOL')">
+            <security:authorize access="hasAuthority('PERFIL_FACT_ELEC_ADMSOL')">
                 <li class="clSMn">
                     <a>SOLICITUDES</a>
                     <ul>
-                        <security:authorize access="hasRole('PERFIL_FACT_ELEC_SOLPEN')">
+                        <security:authorize access="hasAuthority('PERFIL_FACT_ELEC_SOLPEN')">
                             <li class="clIMn">
                                 <a><input type='button' class='btnLink txtLabel' onclick="crearTabNuevo('accionMonitorearAvanceSolicitudes', this.value, AREA.FACTURACION_E);
                                                                         return false;" value='MONITOREAR AVANCE DE SOLICITUDES'></a>
                             </li>
                         </security:authorize>
-                        <security:authorize access="hasRole('PERFIL_FACT_ELEC_ATESOL')">
+                        <security:authorize access="hasAuthority('PERFIL_FACT_ELEC_ATESOL')">
                             <li class="clIMn">
                                 <a><input type='button' class='btnLink txtLabel' onclick="crearTabNuevo('accionDerivarSolicitudes', this.value, AREA.FACTURACION_E);
                                                                         return false;" value='DERIVAR SOLICITUDES'></a>

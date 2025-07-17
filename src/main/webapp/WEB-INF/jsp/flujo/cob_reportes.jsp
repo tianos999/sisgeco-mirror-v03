@@ -215,7 +215,7 @@
     var listaImpedimentosTemporales_Rep_Cob = ${listaImpedimentosTemporales};//1 Cortes - 2 Reaperturas
     $(document).ready(function () {
         var mydataReportesCobranza = [
-            <security:authorize access="hasRole('PERFIL_COB_REPORTE_01')">
+            <security:authorize access="hasAuthority('PERFIL_COB_REPORTE_01')">
             {
                 id: "1",
                 num: "1",
@@ -223,7 +223,7 @@
                 name: "<input  type=radio id=b1REP_COB name=bREP_COB value='1' onclick='habilitar_COB()'/>"
             },
             </security:authorize>
-            <security:authorize access="hasRole('PERFIL_COB_REPORTE_02')">
+            <security:authorize access="hasAuthority('PERFIL_COB_REPORTE_02')">
             {
                 id: "2",
                 num: "2",
@@ -231,7 +231,7 @@
                 name: "<input  type=radio id=b2REP_COB name=bREP_COB value='2' onclick='habilitar_COB()'/>"
             },
             </security:authorize>
-            <security:authorize access="hasRole('PERFIL_COB_REPORTE_03')">
+            <security:authorize access="hasAuthority('PERFIL_COB_REPORTE_03')">
             {
                 id: "3",
                 num: "3",
@@ -239,7 +239,7 @@
                 name: "<input  type=radio id=b3REP_COB name=bREP_COB value='3' onclick='habilitar_COB()'/>"
             },
             </security:authorize>
-            <security:authorize access="hasRole('PERFIL_COB_REPORTE_04')">
+            <security:authorize access="hasAuthority('PERFIL_COB_REPORTE_04')">
             {
                 id: "4",
                 num: "4",
@@ -247,7 +247,7 @@
                 name: "<input  type=radio id=b4REP_COB name=bREP_COB value='4' onclick='habilitar_COB()'/>"
             },
             </security:authorize>
-            <security:authorize access="hasRole('PERFIL_COB_REPORTE_05')">
+            <security:authorize access="hasAuthority('PERFIL_COB_REPORTE_05')">
             {
                 id: "5",
                 num: "5",
@@ -255,7 +255,7 @@
                 name: "<input  type=radio id=b5REP_COB name=bREP_COB value='5' onclick='habilitar_COB()'/>"
             },
             </security:authorize>
-            <security:authorize access="hasRole('PERFIL_COB_REPORTE_06')">
+            <security:authorize access="hasAuthority('PERFIL_COB_REPORTE_06')">
             {
                 id: "6",
                 num: "6",
@@ -263,7 +263,7 @@
                 name: "<input  type=radio id=b6REP_COB name=bREP_COB value='6' onclick='habilitar_COB()'/>"
             },
             </security:authorize>
-            <security:authorize access="hasRole('PERFIL_COB_REPORTE_07')">
+            <security:authorize access="hasAuthority('PERFIL_COB_REPORTE_07')">
             {
                 id: "7",
                 num: "7",
@@ -271,7 +271,7 @@
                 name: "<input  type=radio id=b7REP_COB name=bREP_COB value='7' onclick='habilitar_COB()'/>"
             },
             </security:authorize>
-            <security:authorize access="hasRole('PERFIL_COB_REPORTE_08')">
+            <security:authorize access="hasAuthority('PERFIL_COB_REPORTE_08')">
             {
                 id: "8",
                 num: "8",
@@ -279,7 +279,7 @@
                 name: "<input  type=radio id=b8REP_COB name=bREP_COB value='8' onclick='habilitar_COB()'/>"
             },
             </security:authorize>
-            <security:authorize access="hasRole('PERFIL_COB_REPORTE_09')">
+            <security:authorize access="hasAuthority('PERFIL_COB_REPORTE_09')">
             {
                 id: "9",
                 num: "9",
@@ -287,7 +287,7 @@
                 name: "<input  type=radio id=b9REP_COB name=bREP_COB value='9' onclick='habilitar_COB()'/>"
             },
             </security:authorize>
-            <security:authorize access="hasRole('PERFIL_COB_REPORTE_10')">
+            <security:authorize access="hasAuthority('PERFIL_COB_REPORTE_10')">
             {
                 id: "10",
                 num: "10",
@@ -295,7 +295,7 @@
                 name: "<input  type=radio id=b10REP_COB name=bREP_COB value='10' onclick='habilitar_COB()'/>"
             },
             </security:authorize>
-            <security:authorize access="hasRole('PERFIL_COB_REPORTE_11')">
+            <security:authorize access="hasAuthority('PERFIL_COB_REPORTE_11')">
             {
                 id: "11",
                 num: "11",
@@ -303,7 +303,7 @@
                 name: "<input  type=radio id=b11REP_COB name=bREP_COB value='11' onclick='habilitar_COB()'/>"
             },
             </security:authorize>
-            <security:authorize access="hasRole('PERFIL_COB_REPORTE_12')">
+            <security:authorize access="hasAuthority('PERFIL_COB_REPORTE_12')">
             {
                 id: "12",
                 num: "12",
@@ -311,7 +311,7 @@
                 name: "<input  type=radio id=b12REP_COB name=bREP_COB value='12' onclick='habilitar_COB()'/>"        
             },
             </security:authorize>
-            <security:authorize access="hasRole('PERFIL_COB_REPORTE_13')">
+            <security:authorize access="hasAuthority('PERFIL_COB_REPORTE_13')">
             {
                 id: "13",
                 num: "13",
@@ -319,7 +319,7 @@
                 name: "<input  type=radio id=b13REP_COB name=bREP_COB value='13' onclick='habilitar_COB()'/>"        
             },
             </security:authorize>
-            <security:authorize access="hasRole('PERFIL_COB_REPORTE_14')">
+            <security:authorize access="hasAuthority('PERFIL_COB_REPORTE_14')">
             {
                 id: "14",
                 num: "14",
@@ -327,7 +327,7 @@
                 name: "<input  type=radio id=b14REP_COB name=bREP_COB value='14' onclick='habilitar_COB()'/>"        
             },
             </security:authorize>
-            <security:authorize access="hasRole('PERFIL_COB_REPORTE_15')">
+            <security:authorize access="hasAuthority('PERFIL_COB_REPORTE_15')">
             {
                 id: "15",
                 num: "15",
@@ -335,7 +335,7 @@
                 name: "<input  type=radio id=b15REP_COB name=bREP_COB value='15' onclick='habilitar_COB()'/>"        
             },
             </security:authorize>
-            <security:authorize access="hasRole('PERFIL_COB_REPORTE_16')">
+            <security:authorize access="hasAuthority('PERFIL_COB_REPORTE_16')">
             {
                 id: "16",
                 num: "16",
@@ -343,7 +343,7 @@
                 name: "<input  type=radio id=b16REP_COB name=bREP_COB value='16' onclick='habilitar_COB()'/>"        
             },
             </security:authorize>
-            <security:authorize access="hasRole('PERFIL_COB_REPORTE_17')">
+            <security:authorize access="hasAuthority('PERFIL_COB_REPORTE_17')">
             {
                 id: "17",
                 num: "17",
@@ -351,7 +351,7 @@
                 name: "<input  type=radio id=b17REP_COB name=bREP_COB value='17' onclick='habilitar_COB()'/>"        
             },
             </security:authorize>    
-            <security:authorize access="hasRole('PERFIL_COB_REPORTE_18')">
+            <security:authorize access="hasAuthority('PERFIL_COB_REPORTE_18')">
             {
                 id: "18",
                 num: "18",
@@ -359,7 +359,7 @@
                 name: "<input  type=radio id=b18REP_COB name=bREP_COB value='18' onclick='habilitar_COB()'/>"        
             },
             </security:authorize>    
-            <security:authorize access="hasRole('PERFIL_COB_REPORTE_19')">
+            <security:authorize access="hasAuthority('PERFIL_COB_REPORTE_19')">
             {
                 id: "19",
                 num: "19",
@@ -367,7 +367,7 @@
                 name: "<input  type=radio id=b19REP_COB name=bREP_COB value='19' onclick='habilitar_COB()'/>"        
             },
             </security:authorize>
-            <security:authorize access="hasRole('PERFIL_COB_REPORTE_20')">
+            <security:authorize access="hasAuthority('PERFIL_COB_REPORTE_20')">
             {
                 id: "20",
                 num: "20",

@@ -147,7 +147,7 @@
     var fechaActualRepVma = '${fechaActual.getFecha()}';
     $(document).ready(function () {
     var mydataReportesVMA = [
-    <security:authorize access="hasRole('PERFIL_VMA_REPORTE_01')">
+    <security:authorize access="hasAuthority('PERFIL_VMA_REPORTE_01')">
     {
     num: "1",
             id: "1",
@@ -155,7 +155,7 @@
             name: "<input type=radio id=b1REP_VMA name=bREP_VMA value='1'  onclick='habilitar_VMA()'/>"
     },
     </security:authorize>
-    <security:authorize access="hasRole('PERFIL_VMA_REPORTE_02')">
+    <security:authorize access="hasAuthority('PERFIL_VMA_REPORTE_02')">
     {
     num: "2",
             id: "2",
@@ -163,7 +163,7 @@
             name: "<input type=radio id=b2REP_VMA name=bREP_VMA value='2'  onclick='habilitar_VMA()'/>"
     },
     </security:authorize>
-    <security:authorize access="hasRole('PERFIL_VMA_REPORTE_03')">
+    <security:authorize access="hasAuthority('PERFIL_VMA_REPORTE_03')">
     {
     num: "3",
             id: "3",
@@ -171,7 +171,7 @@
             name: "<input type=radio id=b3REP_VMA name=bREP_VMA value='3'  onclick='habilitar_VMA()'/>"
     },
     </security:authorize>
-    <security:authorize access="hasRole('PERFIL_VMA_REPORTE_04')">
+    <security:authorize access="hasAuthority('PERFIL_VMA_REPORTE_04')">
     {
     num: "4",
             id: "4",
@@ -179,7 +179,7 @@
             name: "<input type=radio id=b4REP_VMA name=bREP_VMA value='4'  onclick='habilitar_VMA()'/>"
     },
     </security:authorize>
-    <security:authorize access="hasRole('PERFIL_VMA_REPORTE_05')">
+    <security:authorize access="hasAuthority('PERFIL_VMA_REPORTE_05')">
     {
     num: "5",
             id: "5",
@@ -187,7 +187,7 @@
             name: "<input type=radio id=b5REP_VMA name=bREP_VMA value='5'  onclick='habilitar_VMA()'/>"
     },
     </security:authorize>
-    <security:authorize access="hasRole('PERFIL_VMA_REPORTE_06')">
+    <security:authorize access="hasAuthority('PERFIL_VMA_REPORTE_06')">
     {
     num: "6",
             id: "6",
@@ -195,7 +195,7 @@
             name: "<input type=radio id=b6REP_VMA name=bREP_VMA value='6'  onclick='habilitar_VMA()'/>"
     },
     </security:authorize>
-    <security:authorize access="hasRole('PERFIL_VMA_REPORTE_07')">
+    <security:authorize access="hasAuthority('PERFIL_VMA_REPORTE_07')">
     {
     num: "7",
             id: "7",
@@ -203,7 +203,7 @@
             name: "<input type=radio id=b7REP_VMA name=bREP_VMA value='7'  onclick='habilitar_VMA()'/>"
     },
     </security:authorize>
-    <security:authorize access="hasRole('PERFIL_VMA_REPORTE_08')">
+    <security:authorize access="hasAuthority('PERFIL_VMA_REPORTE_08')">
     {
     num: "8",
             id: "8",

@@ -42,7 +42,7 @@
             <div id='ptablaConceptosLD_Rec'></div>            
             <br>
             <div align="right" class="w95">
-                <security:authorize access="hasRole('PERFIL_REC_LIQDIAEJE')">
+                <security:authorize access="hasAuthority('PERFIL_REC_LIQDIAEJE')">
                     <button type="button" id="btn_LiquiddarLD_Rec" name="btn_LiquiddarLD_Rec" >LIQUIDAR</button>
                 </security:authorize>
                 <button type="button" id="btn_ReporteLiquiddarLD_Rec" name="btn_ReporteLiquiddarLD_Rec" >Imprimir</button>

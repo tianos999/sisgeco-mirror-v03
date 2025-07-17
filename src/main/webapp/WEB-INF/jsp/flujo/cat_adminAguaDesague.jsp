@@ -357,7 +357,7 @@
                     <tr><td colspan="3" class="lbinfo">(*) Datos obligatorios.</td></tr>
                 </tbody>
             </table>
-            <security:authorize access="hasRole('PERFIL_CAT_MODCONFISSUM')">
+            <security:authorize access="hasAuthority('PERFIL_CAT_MODCONFISSUM')">
                 <br />
                 <div >
                     <button type="button" id="btnNuevoAAD_Cat" name="btnNuevoAAD_Cat" title="NUEVO">NUEVO</button>

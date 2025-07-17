@@ -7,14 +7,14 @@
 <%@page contentType="text/html" pageEncoding="windows-1252"%>
 <%@taglib prefix="security" uri="http://www.springframework.org/security/tags" %>
 <!DOCTYPE html>
-<security:authorize access="hasRole('PERFIL_GIS')">
-    <security:authorize access="hasRole('PERFIL_GIS_CALCULO_PURGAS')">
+<security:authorize access="hasAuthority('PERFIL_GIS')">
+    <security:authorize access="hasAuthority('PERFIL_GIS_CALCULO_PURGAS')">
         <script src="js/jsp/gis_registrarCalculoPurga.js?1.0.9" type="text/javascript"></script>
     </security:authorize>
-    <security:authorize access="hasRole('PERFIL_GIS_DESPACHO_CISTERNAS_NO_MONETARIAS')">
+    <security:authorize access="hasAuthority('PERFIL_GIS_DESPACHO_CISTERNAS_NO_MONETARIAS')">
         <script src="js/jsp/gis_registrarDespachoCisternasNoMonetarias.js?1.0.9" type="text/javascript"></script>
     </security:authorize>
-    <security:authorize access="hasRole('PERFIL_GIS_REPORTES')">
+    <security:authorize access="hasAuthority('PERFIL_GIS_REPORTES')">
         <script src="js/jsp/gis_reportes.js?1.0.9" type="text/javascript"></script>
     </security:authorize>
 

@@ -175,85 +175,85 @@
             btn: '#btnGenerarREP'
         });
         var mydataReportesControlMedidores = [
-    <security:authorize access="hasRole('PERFIL_CM_REPCONMED01')">
+    <security:authorize access="hasAuthority('PERFIL_CM_REPCONMED01')">
         {id:"1", invdate:"Resumen de medidores por provincia y localidades", name:"<input  type=radio id=b1REP name=bREP value='1' onclick='habilitar_CMED()' />"},
     </security:authorize>
-    <security:authorize access="hasRole('PERFIL_CM_REPCONMED02')">
+    <security:authorize access="hasAuthority('PERFIL_CM_REPCONMED02')">
         {id:"2", invdate:"Medidores Instalados", name:"<input  type=radio id=b2REP name=bREP value='2' onclick='habilitar_CMED()' />"},
     </security:authorize>
-    <security:authorize access="hasRole('PERFIL_CM_REPCONMED03')">
+    <security:authorize access="hasAuthority('PERFIL_CM_REPCONMED03')">
         {id:"3", invdate:"Medidores en Planes de Mantenimiento", name:"<input   type=radio id=b3REP name=bREP value='3' onclick='habilitar_CMED()' />"},
     </security:authorize>
-    <security:authorize access="hasRole('PERFIL_CM_REPCONMED04')">
+    <security:authorize access="hasAuthority('PERFIL_CM_REPCONMED04')">
         {id:"4", invdate:"Medidores por Diámetro-Resumen por Distrito", name:"<input type=radio id=b4REP name=bREP value='4' onclick='habilitar_CMED()'/>"},
     </security:authorize>
-    <security:authorize access="hasRole('PERFIL_CM_REPCONMED05')">
+    <security:authorize access="hasAuthority('PERFIL_CM_REPCONMED05')">
         {id:"5", invdate:"Conexiones activas cortadas", name:"<input type=radio id=b5REP name=bREP value='5'  onclick='habilitar_CMED()'/>"},
     </security:authorize>
-    <security:authorize access="hasRole('PERFIL_CM_REPCONMED06')">
+    <security:authorize access="hasAuthority('PERFIL_CM_REPCONMED06')">
         {id:"6", invdate:"Pruebas de Contrastaci&Oacute;n", name:"<input type=radio id=b6REP name=bREP value='6' onclick='habilitar_CMED()' />"},
     </security:authorize>
-    <security:authorize access="hasRole('PERFIL_CM_REPCONMED07')">
+    <security:authorize access="hasAuthority('PERFIL_CM_REPCONMED07')">
         {id:"7", invdate:"Medidores Descartados", name:"<input type=radio id=b7REP name=bREP value='7' onclick='habilitar_CMED()' />"},
     </security:authorize>
-    <security:authorize access="hasRole('PERFIL_CM_REPCONMED08')">
+    <security:authorize access="hasAuthority('PERFIL_CM_REPCONMED08')">
         {id:"8", invdate:"Medidores Por Años de Antigüedad", name:"<input type=radio id=b8REP name=bREP value='8' onclick='habilitar_CMED()' />"},
     </security:authorize>
-    <security:authorize access="hasRole('PERFIL_CM_REPCONMED09')">
+    <security:authorize access="hasAuthority('PERFIL_CM_REPCONMED09')">
         {id:"9", invdate:"Planes de Mantenimientos", name:"<input type=radio id=b9REP name=bREP value='9' onclick='habilitar_CMED()' />"},
     </security:authorize>
-    <security:authorize access="hasRole('PERFIL_CM_REPCONMED10')">
+    <security:authorize access="hasAuthority('PERFIL_CM_REPCONMED10')">
 //        {id:"10", invdate:"Pruebas de Contrastaci&Oacute;n del Mes", name:"<input type=radio id=b10REP name=bREP value='10' onclick='habilitar_CMED()' />"},
     </security:authorize>
-    <security:authorize access="hasRole('PERFIL_CM_REPCONMED11')">
+    <security:authorize access="hasAuthority('PERFIL_CM_REPCONMED11')">
         {id:"11", invdate:"Pruebas de Contrastaci&Oacute;n Por Reclamo(para SUNASS)", name:"<input type=radio id=b11REP name=bREP value='11' onclick='habilitar_CMED()' />"},
     </security:authorize>
-    <security:authorize access="hasRole('PERFIL_CM_REPCONMED12')">
+    <security:authorize access="hasAuthority('PERFIL_CM_REPCONMED12')">
         {id:"12", invdate:"Estad&iacute;stica Mensual de Contrastaci&Oacute;n de Medidores ", name:"<input type=radio id=b12REP name=bREP value='12' onclick='habilitar_CMED()' />"},
     </security:authorize>
-    <security:authorize access="hasRole('PERFIL_CM_REPCONMED13')">
+    <security:authorize access="hasAuthority('PERFIL_CM_REPCONMED13')">
         {id:"13", invdate:"Pruebas de Contrastaci&Oacute;n Total-Asignaci&Oacute;n Actual(Nuevo)", name:"<input type=radio id=b13REP name=bREP value='13' onclick='habilitar_CMED()' />"},
     </security:authorize>
-    <security:authorize access="hasRole('PERFIL_CM_REPCONMED14')">
+    <security:authorize access="hasAuthority('PERFIL_CM_REPCONMED14')">
         {id:"14", invdate:"Medidores Usados Sin Asignar", name:"<input type=radio id=b14REP name=bREP value='14' onclick='habilitar_CMED()' />"},
     </security:authorize>
-    <security:authorize access="hasRole('PERFIL_CM_REPCONMED15')">
+    <security:authorize access="hasAuthority('PERFIL_CM_REPCONMED15')">
         {id:"15", invdate:"Reporte de Medidores Con Cambio de Kit", name:"<input type=radio id=b15REP name=bREP value='15' onclick='habilitar_CMED()' />"},
     </security:authorize>
-    <security:authorize access="hasRole('PERFIL_CM_REPCONMED16')">
+    <security:authorize access="hasAuthority('PERFIL_CM_REPCONMED16')">
         {id:"16", invdate:"Medidores Descartados por Fecha", name:"<input type=radio id=b16REP name=bREP value='16' onclick='habilitar_CMED()' />"},
     </security:authorize>
-    <security:authorize access="hasRole('PERFIL_CM_REPCONMED17')">
+    <security:authorize access="hasAuthority('PERFIL_CM_REPCONMED17')">
         {id:"17", invdate:"Reporte de Medidores Con Cambio de Kit por Fecha", name:"<input type=radio id=b17REP name=bREP value='17' onclick='habilitar_CMED()' />"},
     </security:authorize>
-    <security:authorize access="hasRole('PERFIL_CM_REPCONMED18')">
+    <security:authorize access="hasAuthority('PERFIL_CM_REPCONMED18')">
         {id:"18", invdate:"Reporte de Medidores enviados al laboratorio por Fecha", name:"<input type=radio id=b18REP name=bREP value='18' onclick='habilitar_CMED()' />"},
     </security:authorize>
-    <security:authorize access="hasRole('PERFIL_CM_REPCONMED19')">
+    <security:authorize access="hasAuthority('PERFIL_CM_REPCONMED19')">
         {id:"19", invdate:"Reporte Hist\xD3rico de Medidores por Suministro", name:"<input type=radio id=b19REP name=bREP value='19' onclick='habilitar_CMED()' />"},
     </security:authorize>
-    <security:authorize access="hasRole('PERFIL_CM_REPCONMED20')">
+    <security:authorize access="hasAuthority('PERFIL_CM_REPCONMED20')">
         {id:"20", invdate:"Listado de Medidores Robados por Periodo", name:"<input type=radio id=b20REP name=bREP value='20' onclick='habilitar_CMED()' />"},
     </security:authorize>
-    <security:authorize access="hasRole('PERFIL_CM_REPCONMED21')">
+    <security:authorize access="hasAuthority('PERFIL_CM_REPCONMED21')">
         {id:"21", invdate:"Detalle de Medidores no Asignados por Diámetro", name:"<input type=radio id=b21REP name=bREP value='21' onclick='habilitar_CMED()' />"},
     </security:authorize>
-    <security:authorize access="hasRole('PERFIL_CM_REPCONMED22')">
+    <security:authorize access="hasAuthority('PERFIL_CM_REPCONMED22')">
         {id:"22", invdate:"MEDIDORES MANIPULADOS SEGÚN PRUEBA DE AFERICIÓN", name:"<input type=radio id=b22REP name=bREP value='22' onclick='habilitar_CMED()' />"},
     </security:authorize>
-    <security:authorize access="hasRole('PERFIL_CM_REPCONMED23')">
+    <security:authorize access="hasAuthority('PERFIL_CM_REPCONMED23')">
         {id:"23", invdate:"SITUACI\xD3N DE MEDIDORES EN \xDALTIMO PERIODO FACTURADO", name:"<input type=radio id=b23REP name=bREP value='23' onclick='habilitar_CMED()' />"},
     </security:authorize>
-    <security:authorize access="hasRole('PERFIL_CM_REPCONMED24')">
+    <security:authorize access="hasAuthority('PERFIL_CM_REPCONMED24')">
         {id:"24", invdate:"ESTADO SITUACIONAL DE MEDIDORES EN PROCESO DE CONTRASTACI\xD3N", name:"<input type=radio id=b24REP name=bREP value='24' onclick='habilitar_CMED()' />"},
     </security:authorize>
-    <security:authorize access="hasRole('PERFIL_CM_REPCONMED25')">
+    <security:authorize access="hasAuthority('PERFIL_CM_REPCONMED25')">
         {id:"25", invdate:"PRUEBAS DE CONTRASTACI\xD3N POR MANTENIMIENTO(PARA SUNASS)", name:"<input type=radio id=b25REP name=bREP value='25' onclick='habilitar_CMED()' />"},
     </security:authorize>
-    <security:authorize access="hasRole('PERFIL_CM_REPCONMED26')">
+    <security:authorize access="hasAuthority('PERFIL_CM_REPCONMED26')">
         {id:"26", invdate:"PARQUE DE MEDIDORES (EXCEL) [COMPRIMIDO] ", name:"<input type=radio id=b26REP name=bREP value='26' onclick='habilitar_CMED()' />"},
     </security:authorize>
-    <security:authorize access="hasRole('PERFIL_CM_REPCONMED27')">
+    <security:authorize access="hasAuthority('PERFIL_CM_REPCONMED27')">
         {id:"27", invdate:"REGISTRO DE VERIFICACI\xD3N DE MEDIDORES ", name:"<input type=radio id=b27REP name=bREP value='27' onclick='habilitar_CMED()' />"}
     </security:authorize>    
         ];

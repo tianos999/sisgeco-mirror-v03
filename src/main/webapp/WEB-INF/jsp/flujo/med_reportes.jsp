@@ -257,287 +257,287 @@
     var usuarioDistrito = ${usuarioDistrito};
     $(document).ready(function() {
     var mydataReportesMedicion = [
-    <security:authorize access="hasRole('PERFIL_MED_REPORTE_01')">
+    <security:authorize access="hasAuthority('PERFIL_MED_REPORTE_01')">
     {
     id: "1",
             invdate: "Hist&Oacute;rico de Lecturas por suministro",
             name: "<input  type=radio id=b1REP_MED name=bREP_MED value='1' onclick='habilitarREP_MED()' />"
     },
     </security:authorize>
-    <security:authorize access="hasRole('PERFIL_MED_REPORTE_02')">
+    <security:authorize access="hasAuthority('PERFIL_MED_REPORTE_02')">
     {
     id: "2",
             invdate: "P&Eacute;rdida de Masa de Agua por Aplicaci&Oacute;n de Gradualidad",
             name: "<input  type=radio id=b2REP_MED name=bREP_MED value='2' onclick='habilitarREP_MED()' />"
     },
     </security:authorize>
-    <security:authorize access="hasRole('PERFIL_MED_REPORTE_03')">
+    <security:authorize access="hasAuthority('PERFIL_MED_REPORTE_03')">
     {
     id: "3",
             invdate: "HIST&Oacute;RICO DE CONSUMOS POR UNIDAD DE USO DEL SUMINISTRO",
             name: "<input  type=radio id=b3REP_MED name=bREP_MED value='3' onclick='habilitarREP_MED()' />"
     },
     </security:authorize>
-    <security:authorize access="hasRole('PERFIL_MED_REPORTE_04')">
+    <security:authorize access="hasAuthority('PERFIL_MED_REPORTE_04')">
     {
     id: "4",
             invdate: "ocurrencia de lecturas",
             name: "<input  type=radio id=b4REP_MED name=bREP_MED value='4' onclick='habilitarREP_MED()' />"
     },
     </security:authorize>
-    <security:authorize access="hasRole('PERFIL_MED_REPORTE_05')">
+    <security:authorize access="hasAuthority('PERFIL_MED_REPORTE_05')">
     {
     id: "5",
             invdate: "Detalle Suministro por Cod.Lectura",
             name: "<input  type=radio id=b5REP_MED name=bREP_MED value='5' onclick='habilitarREP_MED()' />"
     },
     </security:authorize>
-    <security:authorize access="hasRole('PERFIL_MED_REPORTE_06')">
+    <security:authorize access="hasAuthority('PERFIL_MED_REPORTE_06')">
     {
     id: "6",
             invdate: "Estad&iacute;stico de Registro de Suministros e Instalaci&Oacute;n de Medidores",
             name: "<input  type=radio id=b6REP_MED name=bREP_MED value='6' onclick='habilitarREP_MED()' />"
     },
     </security:authorize>
-    <security:authorize access="hasRole('PERFIL_MED_REPORTE_07')">
+    <security:authorize access="hasAuthority('PERFIL_MED_REPORTE_07')">
     {
     id: "7",
             invdate: "Estad&iacute;stico de Consumos por Categor&iacute;a",
             name: "<input  type=radio id=b7REP_MED name=bREP_MED value='7' onclick='habilitarREP_MED()' />"
     },
     </security:authorize>
-    <security:authorize access="hasRole('PERFIL_MED_REPORTE_08')">
+    <security:authorize access="hasAuthority('PERFIL_MED_REPORTE_08')">
     {
     id: "8",
             invdate: "Listado de medidores por rutas",
             name: "<input  type=radio id=b8REP_MED name=bREP_MED value='8' onclick='habilitarREP_MED()' />"
     },
     </security:authorize>
-    <security:authorize access="hasRole('PERFIL_MED_REPORTE_09')">
+    <security:authorize access="hasAuthority('PERFIL_MED_REPORTE_09')">
     {
     id: "9",
             invdate: "Listado de conexiones por grupo",
             name: "<input  type=radio id=b9REP_MED name=bREP_MED value='9' onclick='habilitarREP_MED()' />"
     },
     </security:authorize>
-    <security:authorize access="hasRole('PERFIL_MED_REPORTE_10')">
+    <security:authorize access="hasAuthority('PERFIL_MED_REPORTE_10')">
     {
     id: "10",
             invdate: "Suministro por Ruta de Lecturas",
             name: "<input type=radio id=b10REP_MED name=bREP_MED value='10'  onclick='habilitarREP_MED()'/>"
     },
     </security:authorize>
-    <security:authorize access="hasRole('PERFIL_MED_REPORTE_11')">
+    <security:authorize access="hasAuthority('PERFIL_MED_REPORTE_11')">
     {
     id: "11",
             invdate: "Secuencia de Lecturas por Ruta de Lectura",
             name: "<input type=radio id=b11REP_MED name=bREP_MED value='11'  onclick='habilitarREP_MED()'/>"
     },
     </security:authorize>
-    <security:authorize access="hasRole('PERFIL_MED_REPORTE_12')">
+    <security:authorize access="hasAuthority('PERFIL_MED_REPORTE_12')">
     {
     id: "12",
             invdate: "AVANCE DE LAS RUTAS DE MEDICION",
             name: "<input type=radio id=b12REP_MED name=bREP_MED value='12'  onclick='habilitarREP_MED()'/>"
     },
     </security:authorize>
-    <security:authorize access="hasRole('PERFIL_MED_REPORTE_13')">
+    <security:authorize access="hasAuthority('PERFIL_MED_REPORTE_13')">
     {
     id: "13",
             invdate: "Suministros con periodo mayor a 8 meses con volumen por promedio historico ",
             name: "<input type=radio id=b13REP_MED name=bREP_MED value='13'  onclick='habilitarREP_MED()'/>"
     },
     </security:authorize>
-    <security:authorize access="hasRole('PERFIL_MED_REPORTE_14')">
+    <security:authorize access="hasAuthority('PERFIL_MED_REPORTE_14')">
     {
     id: "14",
             invdate: "EFICIENCIA DE LECTURAS REALIZADAS ",
             name: "<input type=radio id=b14REP_MED name=bREP_MED value='14'  onclick='habilitarREP_MED()'/>"
     },
     </security:authorize>
-    <security:authorize access="hasRole('PERFIL_MED_REPORTE_15')">
+    <security:authorize access="hasAuthority('PERFIL_MED_REPORTE_15')">
     {
     id: "15",
             invdate: "SUMINISTROS CLASE NO RESIDENCIAL SIN MEDIDOR ",
             name: "<input type=radio id=b15REP_MED name=bREP_MED value='15'  onclick='habilitarREP_MED()'/>"
     },
     </security:authorize>
-    <security:authorize access="hasRole('PERFIL_MED_REPORTE_16')">
+    <security:authorize access="hasAuthority('PERFIL_MED_REPORTE_16')">
     {
     id: "16",
             invdate: "REPORTE DE CONSUMOS GENERADOS POR CATEGORIA Y VOLUMEN",
             name: "<input type=radio id=b16REP_MED name=bREP_MED value='16'  onclick='habilitarREP_MED()'/>"
     },
     </security:authorize>
-    <security:authorize access="hasRole('PERFIL_MED_REPORTE_17')">
+    <security:authorize access="hasAuthority('PERFIL_MED_REPORTE_17')">
     {
     id: "17",
             invdate: "CONSUMOS GENERADOS POR LOCALIDAD PERIODO FORMATO EXCEL",
             name: "<input type=radio id=b17REP_MED name=bREP_MED value='17'  onclick='habilitarREP_MED()'/>"
     },
     </security:authorize>
-    <security:authorize access="hasRole('PERFIL_MED_REPORTE_18')">
+    <security:authorize access="hasAuthority('PERFIL_MED_REPORTE_18')">
     {
     id: "18",
             invdate: "CONSUMOS REFACTURADOS POR LOCALIDAD PERIODO FORMATO EXCEL",
             name: "<input type=radio id=b18REP_MED name=bREP_MED value='18'  onclick='habilitarREP_MED()'/>"
     },
     </security:authorize>
-    <security:authorize access="hasRole('PERFIL_MED_REPORTE_19')">
+    <security:authorize access="hasAuthority('PERFIL_MED_REPORTE_19')">
     {
     id: "19",
             invdate: "REPORTE DE SUMINISTROS QUE NO HAN SUBIDO LECTURAS",
             name: "<input type=radio id=b19REP_MED name=bREP_MED value='19'  onclick='habilitarREP_MED()'/>"
     },
     </security:authorize>
-    <security:authorize access="hasRole('PERFIL_MED_REPORTE_20')">
+    <security:authorize access="hasAuthority('PERFIL_MED_REPORTE_20')">
     {
     id: "20",
             invdate: "REPORTE IMPEDIMENTO DE LECTURA",
             name: "<input type=radio id=b20REP_MED name=bREP_MED value='20'  onclick='habilitarREP_MED()'/>"
     },
     </security:authorize>
-    <security:authorize access="hasRole('PERFIL_MED_REPORTE_21')">
+    <security:authorize access="hasAuthority('PERFIL_MED_REPORTE_21')">
     {
     id: "21",
             invdate: "PRECONSUMOS GENERADOS POR LOCALIDAD PERIODO FORMATO EXCEL",
             name: "<input type=radio id=b21REP_MED name=bREP_MED value='21'  onclick='habilitarREP_MED()'/>"
     },
     </security:authorize>
-    <security:authorize access="hasRole('PERFIL_MED_REPORTE_22')">
+    <security:authorize access="hasAuthority('PERFIL_MED_REPORTE_22')">
     {
     id: "22",
             invdate: "REPORTE SUMINISTROS CON CONSUMO ASIGNADO MAS DE 10 MESES",
             name: "<input type=radio id=b22REP_MED name=bREP_MED value='22'  onclick='habilitarREP_MED()'/>"
     },
     </security:authorize>
-    <security:authorize access="hasRole('PERFIL_MED_REPORTE_23')">
+    <security:authorize access="hasAuthority('PERFIL_MED_REPORTE_23')">
     {
     id: "23",
             invdate: "LECTURAS CON IMPEDIMENTO - FORMATO EXCEL",
             name: "<input type=radio id=b23REP_MED name=bREP_MED value='23'  onclick='habilitarREP_MED()'/>"
     },
     </security:authorize>
-    <security:authorize access="hasRole('PERFIL_MED_REPORTE_24')">
+    <security:authorize access="hasAuthority('PERFIL_MED_REPORTE_24')">
     {
     id: "24",
             invdate: "SUMINISTROS CON TOMA DE LECTURA CORTADA HASTA LA ACTUALIDAD",
             name: "<input type=radio id=b24REP_MED name=bREP_MED value='24'  onclick='habilitarREP_MED()'/>"
     },
     </security:authorize>
-    <security:authorize access="hasRole('PERFIL_MED_REPORTE_25')">
+    <security:authorize access="hasAuthority('PERFIL_MED_REPORTE_25')">
     {
     id: "25",
             invdate: "CONSUMOS DE CLIENTES ESPECIALES",
             name: "<input type=radio id=b25REP_MED name=bREP_MED value='25'  onclick='habilitarREP_MED()'/>"
     },
     </security:authorize>
-    <security:authorize access="hasRole('PERFIL_MED_REPORTE_26')">
+    <security:authorize access="hasAuthority('PERFIL_MED_REPORTE_26')">
     {
     id: "26",
             invdate: "ESTAD\xCDSTICA POR RANGOS DE USUARIOS FACTURADOS",
             name: "<input type=radio id=b26REP_MED name=bREP_MED value='26'  onclick='habilitarREP_MED()'/>"
     },
     </security:authorize>
-    <security:authorize access="hasRole('PERFIL_MED_REPORTE_27')">
+    <security:authorize access="hasAuthority('PERFIL_MED_REPORTE_27')">
     {
     id: "27",
             invdate: "INDICADOR DE LECTURAS AT&Iacute;PICAS",
             name: "<input type=radio id=b27REP_MED name=bREP_MED value='27' onclick='habilitarREP_MED()'/>"
     },
     </security:authorize>
-    <security:authorize access="hasRole('PERFIL_MED_REPORTE_28')">
+    <security:authorize access="hasAuthority('PERFIL_MED_REPORTE_28')">
     {
     id: "28",
             invdate: "DETALLE DE LECTURAS AT&Iacute;PICAS",
             name: "<input type=radio id=b28REP_MED name=bREP_MED value='28' onclick='habilitarREP_MED()'/>"
     },
     </security:authorize>
-    <security:authorize access="hasRole('PERFIL_MED_REPORTE_29')">
+    <security:authorize access="hasAuthority('PERFIL_MED_REPORTE_29')">
     {
     id: "29",
             invdate: "PROMEDIO DE SUMINISTRO",
             name: "<input type=radio id=b29REP_MED name=bREP_MED value='29' onclick='habilitarREP_MED()'/>"
     },
     </security:authorize>
-    <security:authorize access="hasRole('PERFIL_MED_REPORTE_30')">
+    <security:authorize access="hasAuthority('PERFIL_MED_REPORTE_30')">
     {
     id: "30",
             invdate: "INFORME OPERACIONAL DE CONSUMO AT\xCDPICO",
             name: "<input type=radio id=b30REP_MED name=bREP_MED value='30' onclick='habilitarREP_MED()'/>"
     },
     </security:authorize>
-    <security:authorize access="hasRole('PERFIL_MED_REPORTE_31')">
+    <security:authorize access="hasAuthority('PERFIL_MED_REPORTE_31')">
     {
     id: "31",
             invdate: "LECTURAS AT\xCDPICAS VERIFICADAS LUEGO DE LEVANTAMIENTO DE CR\xCDTICAS",
             name: "<input type=radio id=b31REP_MED name=bREP_MED value='31' onclick='habilitarREP_MED()'/>"
     },
     </security:authorize>
-    <security:authorize access="hasRole('PERFIL_MED_REPORTE_32')">
+    <security:authorize access="hasAuthority('PERFIL_MED_REPORTE_32')">
     {
     id: "32",
             invdate: "INFORME DE SUSTENTACION DEL REGIMEN DE FACTURACION POR USUARIO",
             name: "<input type=radio id=b32REP_MED name=bREP_MED value='32' onclick='habilitarREP_MED()'/>"
     },
     </security:authorize>
-    <security:authorize access="hasRole('PERFIL_MED_REPORTE_33')">
+    <security:authorize access="hasAuthority('PERFIL_MED_REPORTE_33')">
     {
     id: "33",
             invdate: "SUMINISTROS QUE SU PROMEDIO ASIGNADO VA A VENCER",
             name: "<input type=radio id=b33REP_MED name=bREP_MED value='33' onclick='habilitarREP_MED()'/>"
     },
     </security:authorize>
-    <security:authorize access="hasRole('PERFIL_MED_REPORTE_34')">
+    <security:authorize access="hasAuthority('PERFIL_MED_REPORTE_34')">
     {
     id: "34",
             invdate: "LECTURAS ACTUALIZADAS",
             name: "<input type=radio id=b34REP_MED name=bREP_MED value='34' onclick='habilitarREP_MED()'/>"
     },
     </security:authorize>
-    <security:authorize access="hasRole('PERFIL_MED_REPORTE_35')">
+    <security:authorize access="hasAuthority('PERFIL_MED_REPORTE_35')">
     {
     id: "35",
             invdate: "PRESION Y CONTINUIDAD",
             name: "<input type=radio id=b35REP_MED name=bREP_MED value='35' onclick='habilitarREP_MED()'/>"
     },
     </security:authorize>
-    <security:authorize access="hasRole('PERFIL_MED_REPORTE_36')">
+    <security:authorize access="hasAuthority('PERFIL_MED_REPORTE_36')">
     {
     id: "36",
             invdate: "INFORME DE SUSTENTACION DE APLICACION DE PRORRATEO DE CONSUMOS",
             name: "<input type=radio id=b36REP_MED name=bREP_MED value='36' onclick='habilitarREP_MED()'/>"
     },
     </security:authorize>
-    <security:authorize access="hasRole('PERFIL_MED_REPORTE_37')">
+    <security:authorize access="hasAuthority('PERFIL_MED_REPORTE_37')">
     {
     id: "37",
             invdate: "NOTIFICACION DETALLE DEUDA",
             name: "<input type=radio id=b37REP_MED name=bREP_MED value='37' onclick='habilitarREP_MED()'/>"
     },
     </security:authorize>
-    <security:authorize access="hasRole('PERFIL_MED_REPORTE_38')">
+    <security:authorize access="hasAuthority('PERFIL_MED_REPORTE_38')">
     {
     id: "38",
             invdate: "CONSUMOS NEGATIVOS QUE SE LES FACTURÓ PROMEDIO O ASIGNADO",
             name: "<input type=radio id=b38REP_MED name=bREP_MED value='38' onclick='habilitarREP_MED()'/>"
     },
     </security:authorize>
-    <security:authorize access="hasRole('PERFIL_MED_REPORTE_39')">
+    <security:authorize access="hasAuthority('PERFIL_MED_REPORTE_39')">
     {
     id: "39",
             invdate: "DIFERENCIA DE LECTURAS NEGATIVAS",
             name: "<input type=radio id=b39REP_MED name=bREP_MED value='39' onclick='habilitarREP_MED()'/>"
     },
     </security:authorize>
-    <security:authorize access="hasRole('PERFIL_MED_REPORTE_40')">
+    <security:authorize access="hasAuthority('PERFIL_MED_REPORTE_40')">
     {
     id: "40",
             invdate: "TOMA DE LECTURAS",
             name: "<input type=radio id=b40REP_MED name=bREP_MED value='40' onclick='habilitarREP_MED()'/>"
     },
     </security:authorize>
-    <security:authorize access="hasRole('PERFIL_MED_REPORTE_41')">
+    <security:authorize access="hasAuthority('PERFIL_MED_REPORTE_41')">
     {
     id: "41",
             invdate: "ULTIMO PROMEDIO HISTORICO DE CONSUMOS",

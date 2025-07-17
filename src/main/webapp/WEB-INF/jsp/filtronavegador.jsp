@@ -45,7 +45,7 @@
                 </tr>
                 <tr>
                     <td align="center" rowspan="5" style="padding-right: 15px">
-                        <img alt="" width="120px" src="imagenes/logo.png">
+                        <img alt="" width="120px" src="resources/imagenes/logo.png">
                     </td>
                 </tr>
                 <tr>
@@ -54,7 +54,7 @@
                 <tr>
                     <td>Recomendado 
                         <a href="http://www.mozilla.com/es-ES/firefox/">Mozilla Firefox 8+</a>
-                        <img src="imagenes/firefox_permitido.png" width="30" height="30">
+                        <img src="resources/imagenes/firefox_permitido.png" width="30" height="30">
                     </td>
                 </tr>
                 <tr>

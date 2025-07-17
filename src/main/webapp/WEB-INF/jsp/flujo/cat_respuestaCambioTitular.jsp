@@ -94,7 +94,7 @@
                 <button type="button" id="btnNuevoRCT_Cat" name="btnNuevoRCT_Cat">NUEVO</button>&nbsp;&nbsp;&nbsp;
                 <button type="button" id="btnAceptarRCT_Cat" name="btnAceptarRCT_Cat">RESPONDER </button>
                 <button type="button" id="btnCambiarRCT_Cat" name="btnCambiarRCT_Cat">CAMBIAR TITULAR </button>&nbsp;&nbsp;&nbsp;
-                <security:authorize access="hasRole('PERFIL_CAT_ATESOL')">
+                <security:authorize access="hasAuthority('PERFIL_CAT_ATESOL')">
                     <button type="button" id="btnAtenderSolicitudRCT_Cat" name="btnAtenderSolicitudRCT_Cat">DERIVAR SOLICITUD</button>&nbsp;&nbsp;&nbsp;
                 </security:authorize> 
                 <button type="button" id="btnSalirRCT_Cat" name="btnSalirRCT_Cat" >SALIR</button>

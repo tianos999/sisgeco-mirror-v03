@@ -7,7 +7,7 @@
 <%@page contentType="text/html" pageEncoding="windows-1252"%>
 <%@taglib prefix="security" uri="http://www.springframework.org/security/tags" %>
 <!DOCTYPE html>
-<security:authorize access="hasRole('PERFIL_ADMUSU')">
+<security:authorize access="hasAuthority('PERFIL_ADMUSU')">
     <script src="js/jsp/seg_administrarSistemas.js?1.0.9" type="text/javascript"></script>
     <script src="js/jsp/seg_administrarUsuarios.js?1.0.9" type="text/javascript"></script>
     <script src="js/jsp/seg_nuevoUsuario.js?1.0.9" type="text/javascript"></script>

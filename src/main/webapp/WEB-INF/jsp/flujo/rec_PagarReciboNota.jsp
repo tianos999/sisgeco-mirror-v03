@@ -85,7 +85,7 @@
                         <label for="lblVueltoCalculado_PRN">VUELTO CALCULADO</label></td>
                     <td class="tdCent w10 txtLabel fontVueltoRecibo" id="lblVueltoCalculado_PRN">&nbsp;</td> 
                 </tr>
-                <security:authorize access="hasRole('PERFIL_REC_NOTPAG')">
+                <security:authorize access="hasAuthority('PERFIL_REC_NOTPAG')">
                     <tr>
                         <td class="tdDer"  colspan="3">
                             <button id="btn_cancelarrecibo_CANNOT" type="button" >PAGAR</button>

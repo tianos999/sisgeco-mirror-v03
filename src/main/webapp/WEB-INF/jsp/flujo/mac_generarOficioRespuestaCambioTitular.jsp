@@ -111,7 +111,7 @@
             <div class="tdCent w100">                 
                 <button type="button" id="btnNuevoGORCT_Mac" name="btnNuevoGORCT_Mac">NUEVO</button>&nbsp;&nbsp;&nbsp;
                 <button type="button" id="btnAceptarGORCT_Mac" name="btnAceptarGORCT_Mac"> GENERAR </button>&nbsp;&nbsp;&nbsp;
-                <security:authorize access="hasRole('PERFIL_MAC_ATESOL')">
+                <security:authorize access="hasAuthority('PERFIL_MAC_ATESOL')">
                     <button type="button" id="btnAtenderSolicitudGORCT_Mac" name="btnAtenderSolicitudGORCT_Mac">DERIVAR SOLICITUD</button>&nbsp;&nbsp;&nbsp;
                 </security:authorize> 
                 <button type="button" id="btnImprimirGORCT_Mac" name="btnImprimirGORCT_Mac" >IMPRIMIR OFICIO</button>&nbsp;&nbsp;&nbsp;
