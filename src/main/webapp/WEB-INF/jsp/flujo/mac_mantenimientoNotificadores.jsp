@@ -48,7 +48,7 @@
                 <div id="plistMantNot_Mac"></div>
                 <br/>
                 <div class="tdCent">
-                    <security:authorize access="hasRole('PERFIL_MAC_MANTNOTIFICADOR_AGREGAR_EDITAR')">
+                    <security:authorize access="hasAuthority('PERFIL_MAC_MANTNOTIFICADOR_AGREGAR_EDITAR')">
                          <button id="btnNuevoMantNot_Mac" >NUEVO NOTIFICADOR</button>
                     </security:authorize>
                 </div>

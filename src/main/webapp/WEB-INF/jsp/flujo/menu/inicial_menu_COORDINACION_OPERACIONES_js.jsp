@@ -7,9 +7,9 @@
 <%@page contentType="text/html" pageEncoding="windows-1252"%>
 <%@taglib prefix="security" uri="http://www.springframework.org/security/tags" %>
 <!DOCTYPE html>
-<security:authorize access="hasRole('PERFIL_COORDINACION_OPERACIONES')">
+<security:authorize access="hasAuthority('PERFIL_COORDINACION_OPERACIONES')">
     <%--
-    <security:authorize access="hasRole('PERFIL_VMA_REPORTES')">
+    <security:authorize access="hasAuthority('PERFIL_VMA_REPORTES')">
         <script src="js/jsp/vma_reportes.js?1.0.9" type="text/javascript"></script>
     </security:authorize>
     --%>

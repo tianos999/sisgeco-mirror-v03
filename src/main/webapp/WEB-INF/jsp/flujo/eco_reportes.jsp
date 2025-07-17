@@ -57,7 +57,7 @@
     var fechaActualRepVma = '${fechaActual.getFecha()}';
     $(document).ready(function () {
         var mydataReportesECO = [
-    <security:authorize access="hasRole('PERFIL_ECO_REPORTE_01')">
+    <security:authorize access="hasAuthority('PERFIL_ECO_REPORTE_01')">
         {
         num: "1",
                 id: "1",
@@ -65,7 +65,7 @@
                 name: "<input type=radio id=b1REP_ECO name=bREP_ECO value='1'  onclick='habilitar_ECO()'/>"
         },
     </security:authorize>
-    <security:authorize access="hasRole('PERFIL_ECO_REPORTE_02')">
+    <security:authorize access="hasAuthority('PERFIL_ECO_REPORTE_02')">
         {
         num: "2",
                 id: "2",

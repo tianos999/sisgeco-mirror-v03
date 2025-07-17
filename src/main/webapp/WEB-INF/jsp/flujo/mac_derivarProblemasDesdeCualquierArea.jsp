@@ -94,10 +94,10 @@
 <div id="dialog-NuevoProblemaDPDCA_Mac" title="MENSAJE DE CONFIRMACI&Oacute;N"></div>   
 </div>
 <script type="text/javascript">
-    <%--<security:authorize access="hasRole('PERFIL_MAC_DERPRODESCLI')">--%> 
+    <%--<security:authorize access="hasAuthority('PERFIL_MAC_DERPRODESCLI')">--%> 
         $("#derivarDesdeClienteDPDCA_Mac").val("false");
     <%--</security:authorize>--%>
-    <security:authorize access="hasRole('PERFIL_MAC_DERPRODESOTRARE')"> 
+    <security:authorize access="hasAuthority('PERFIL_MAC_DERPRODESOTRARE')"> 
         $("#derivarDesdeOtrasAreasDPDCA_Mac").val("true");
     </security:authorize>
     $(document).ready(function(){

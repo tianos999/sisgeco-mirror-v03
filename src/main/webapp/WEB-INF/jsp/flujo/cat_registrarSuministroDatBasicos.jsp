@@ -67,7 +67,7 @@
             <td>DIRECCI&Oacute;N SUMINISTRO</td>
             <td colspan="5"><input type="text" id="txtDirSuministroRS_Cat" name="txtDirSuministroRS_Cat" disabled style="width: 100%" value="<c:out value="${datosSuministro.to_predioDireccion.direccionCompleta}"></c:out>" /></td>
             <td align="center"> 
-                <button type="button" id="btnDetallePredioDirRS_Cat" name="btnDetallePredioDirRS_Cat" title="Ver Detalle Direccion" style="vertical-align: middle"  ><img alt=""  src="imagenes/icon_details.png" /></button>
+                <button type="button" id="btnDetallePredioDirRS_Cat" name="btnDetallePredioDirRS_Cat" title="Ver Detalle Direccion" style="vertical-align: middle"  ><img alt=""  src="resources/imagenes/icon_details.png" /></button>
             </td>
         </tr>
         <tr>

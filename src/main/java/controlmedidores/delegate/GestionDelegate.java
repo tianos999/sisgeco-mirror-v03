@@ -57,6 +57,7 @@ import net.sf.json.JSONArray;
 import net.sf.json.JSONObject;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 import org.springframework.stereotype.Service;
 
@@ -93,8 +94,12 @@ import to.TO_VerificacionMedidor;
 @Service
 public class GestionDelegate implements Serializable {
 
-    /*********************************************/
     private static Logger verlog = LoggerFactory.getLogger(GestionDelegate.class);
+    
+    @Autowired
+    private GestionFacadeMedidoresRemote gestionFacadeRemote;
+    @Autowired
+    private GestionAnalisisConsumoFacadeRemote gestionAnalisisConsumoFacadeRemote;
 
     public List<TbModeloMarca> buscarModeloMarcaAll() throws Exception {
         return gestionFacadeRemote.buscarModeloMarcaAll();
@@ -910,8 +915,6 @@ public class GestionDelegate implements Serializable {
     public int is_Medidor_en_PlanPreventivo_SinEjecutar(String cod_medidor) throws Exception {
         return gestionFacadeRemote.is_Medidor_en_PlanPreventivo_SinEjecutar(cod_medidor);
     }
-    private GestionFacadeMedidoresRemote gestionFacadeRemote;
-    private GestionAnalisisConsumoFacadeRemote gestionAnalisisConsumoFacadeRemote;
 
     public List<TO_ObjetoTipo> buscarListaTipoHistTipoMovFiltrada(Long numInscripcion, String idMedidor) throws Exception {
         return gestionFacadeRemote.buscarListaTipoHistTipoMovFiltrada(numInscripcion, idMedidor);

@@ -432,61 +432,61 @@
             </div>
             <br/>
             <fieldset class="fstGrupoBotones">
-                <security:authorize access="hasRole('PERFIL_SIS_CTA_CTE_DETALLE')">
+                <security:authorize access="hasAuthority('PERFIL_SIS_CTA_CTE_DETALLE')">
                     <button type="button" id="btnVerDetalleCC_Mac" style="margin-bottom: 0.8em">DETALLE</button>
                 </security:authorize>
-                <security:authorize access="hasRole('PERFIL_SIS_CTA_CTE_CUENTA_CORRIENTE')">    
+                <security:authorize access="hasAuthority('PERFIL_SIS_CTA_CTE_CUENTA_CORRIENTE')">    
                     <button type="button" id="btnVerCtaCteCC_Mac" style="margin-bottom: 0.8em">CTA. CORRIENTE</button>
                 </security:authorize>
-                <security:authorize access="hasRole('PERFIL_SIS_CTA_CTE_CUENTA_CORRIENTE_EXCEL')">    
+                <security:authorize access="hasAuthority('PERFIL_SIS_CTA_CTE_CUENTA_CORRIENTE_EXCEL')">    
                     <button type="button" id="btnVerCtaCteCCExcel_Mac" style="margin-bottom: 0.8em">CTA. CTE. EXCEL</button>
                 </security:authorize>
-                <security:authorize access="hasRole('PERFIL_SIS_CTA_CTE_CRONOGRAMA_PAGOS')">
+                <security:authorize access="hasAuthority('PERFIL_SIS_CTA_CTE_CRONOGRAMA_PAGOS')">
                     <button type="button" id="btnVerCroPagConvCC_Mac" style="margin-bottom: 0.8em">CRON. PAGOS</button>
                 </security:authorize>
-                <security:authorize access="hasRole('PERFIL_MAC_FACTCARGSUMCCTE')">
+                <security:authorize access="hasAuthority('PERFIL_MAC_FACTCARGSUMCCTE')">
                     <button type="button" id="btnFacturarCargosCC_Mac" style="margin-bottom: 0.8em">FACT. CARGOS</button>
                 </security:authorize>
-                <security:authorize access="hasRole('PERFIL_SIS_CTA_CTE_COMPORTAMIENTO_COMERCIAL')">
+                <security:authorize access="hasAuthority('PERFIL_SIS_CTA_CTE_COMPORTAMIENTO_COMERCIAL')">
                     <button type="button" id="btnVerCompComerCC_Mac" style="margin-bottom: 0.8em">COMP. COMERC.</button>
                 </security:authorize>
-                <security:authorize access="hasRole('PERFIL_SIS_CTA_CTE_FICHA_CATASTRAL')">
+                <security:authorize access="hasAuthority('PERFIL_SIS_CTA_CTE_FICHA_CATASTRAL')">
                     <button type="button" id="btnVerFichaCatCC_Mac" style="margin-bottom: 0.8em">FIC. CATASTRAL</button>
                 </security:authorize>
-                <security:authorize access="hasRole('PERFIL_SIS_CTA_CTE_CONTRATO')">
+                <security:authorize access="hasAuthority('PERFIL_SIS_CTA_CTE_CONTRATO')">
                     <button type="button" id="btnVerContratoCC_Mac" style="margin-bottom: 0.8em">CONTRATO</button>
                 </security:authorize>
-                <security:authorize access="hasRole('PERFIL_SIS_CTA_CTE_HIST_LECT')">
+                <security:authorize access="hasAuthority('PERFIL_SIS_CTA_CTE_HIST_LECT')">
                     <button type="button" id="btnVerHistLectCC_Mac" style="margin-bottom: 0.8em">HIST. LECT.</button>
                 </security:authorize>
-                <security:authorize access="hasRole('PERFIL_SIS_CTA_CTE_HIST_CONSU')">
+                <security:authorize access="hasAuthority('PERFIL_SIS_CTA_CTE_HIST_CONSU')">
                     <button type="button" id="btnVerHistFactCC_Mac" style="margin-bottom: 0.8em">HIST. CONS.</button>
                 </security:authorize>
-                <security:authorize access="hasRole('PERFIL_SIS_CTA_CTE_HIST_REFACT')">
+                <security:authorize access="hasAuthority('PERFIL_SIS_CTA_CTE_HIST_REFACT')">
                     <button type="button" id="btnVerHistReFactCC_Mac" style="margin-bottom: 0.8em">HIST. REFACT.</button>
                 </security:authorize>
-                <security:authorize access="hasRole('PERFIL_SIS_CTA_CTE_HIST_CORT_REAPERTU')">
+                <security:authorize access="hasAuthority('PERFIL_SIS_CTA_CTE_HIST_CORT_REAPERTU')">
                     <button type="button" id="btnVerHistCortesReaperturasCC_Mac" style="margin-bottom: 0.8em">HIST. CORTES/REAP.</button>
                 </security:authorize>
-                <security:authorize access="hasRole('PERFIL_SIS_CTA_CTE_HIST_MEDIDORES')">
+                <security:authorize access="hasAuthority('PERFIL_SIS_CTA_CTE_HIST_MEDIDORES')">
                     <button type="button" id="btnVerHistMedidoresCC_Mac" style="margin-bottom: 0.8em">HIST. MEDIDORES.</button>
                 </security:authorize>
-                <security:authorize access="hasRole('PERFIL_SIS_CTA_CTE_HIST_OCUR_FACTU')">
+                <security:authorize access="hasAuthority('PERFIL_SIS_CTA_CTE_HIST_OCUR_FACTU')">
                     <button type="button" id="btnVerHistOcurrenciasFacturacionCC_Mac" style="margin-bottom: 0.8em">HIST. OCUR. FACT.</button>
                 </security:authorize>
-                <security:authorize access="hasRole('PERFIL_SIS_CTA_CTE_HIST_RECLAMOS')">
+                <security:authorize access="hasAuthority('PERFIL_SIS_CTA_CTE_HIST_RECLAMOS')">
                     <button type="button" id="btnVerHistRecCC_Mac" style="margin-bottom: 0.8em">HIST. RECL.</button>
                 </security:authorize>
-                <security:authorize access="hasRole('PERFIL_MAC_IMPTICCTACTE')">
+                <security:authorize access="hasAuthority('PERFIL_MAC_IMPTICCTACTE')">
                     <button type="button" id="btnImprimirTicketCC_Mac" style="margin-bottom: 0.8em">TICKET</button>
                 </security:authorize>
-                <security:authorize access="hasRole('PERFIL_SIS_CTA_CTE_HIST_ACCIONES')">
+                <security:authorize access="hasAuthority('PERFIL_SIS_CTA_CTE_HIST_ACCIONES')">
                     <button type="button" id="btnVerHistAccionesCC_Mac" style="margin-bottom: 0.8em" title="HIST&Oacute;RICO DE ACCIONES DEL CAS">HIST. ACCIONES</button>
                 </security:authorize>  
-                <security:authorize access="hasRole('PERFIL_SIS_CTA_CTE_HIST_PROG_CORTE')">
+                <security:authorize access="hasAuthority('PERFIL_SIS_CTA_CTE_HIST_PROG_CORTE')">
                     <button type="button" id="btnVerHistProgCortesCC_Mac" style="margin-bottom: 0.8em" title="HIST&Oacute;RICO DE PROGRAMAS DE CORTE">HIST. PROG. CORTE</button>
                 </security:authorize>
-                <security:authorize access="hasRole('PERFIL_MAC_IMP_FORMATO2')">
+                <security:authorize access="hasAuthority('PERFIL_MAC_IMP_FORMATO2')">
                     <button type="button" id="btnImprimirFormato2CC_Mac" style="margin-bottom: 0.8em" title="FORM&Aacute;ATO 2">FORMATO 2</button>
                 </security:authorize>  
                 <button type="button" id="btnCerrarCC_Mac" style="margin-bottom: 0.8em">CERRAR</button>    

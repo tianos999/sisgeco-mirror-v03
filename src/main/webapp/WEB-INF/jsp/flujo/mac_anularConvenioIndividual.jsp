@@ -66,7 +66,7 @@
             <button id="btnCerrarACI_Mac" >CERRAR</button>
             <input type="hidden" id="idFlujoACI_Mac" value="${flowExecutionUrl}">
             <br>             
-                <security:authorize access="hasRole('PERFIL_MAC_ANUCONIND')">
+                <security:authorize access="hasAuthority('PERFIL_MAC_ANUCONIND')">
                     <div align="left" style=" margin-left:50px" >
                         <button id="btnAnularACI_Mac" >ANULAR</button>         
                     </div>                                        

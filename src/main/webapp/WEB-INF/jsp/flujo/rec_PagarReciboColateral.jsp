@@ -82,7 +82,7 @@
                     <td class="tdDer" >VUELTO CALCULADO</td>
                     <td class="tdCent w10 txtLabel fontVueltoRecibo" id="lblVueltoCalculado_CANREC"></td> 
                 </tr>
-                <security:authorize access="hasRole('PERFIL_REC_RECCOLPAG')">
+                <security:authorize access="hasAuthority('PERFIL_REC_RECCOLPAG')">
                     <tr>
                         <td class="tdDer"  colspan="3">
                             <button id="btn_cancelarrecibo_CANREC" type="button" >PAGAR</button>

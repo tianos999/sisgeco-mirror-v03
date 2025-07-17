@@ -275,13 +275,13 @@
                     </tr>
                 </table>
                 <br/>
-                <security:authorize access="hasRole('PERFIL_FAC_NUEVO_MANTASIEN')">
+                <security:authorize access="hasAuthority('PERFIL_FAC_NUEVO_MANTASIEN')">
                     <button type="button" id="btnNuevoMA_Fac" name="btnNuevoMA_Fac">NUEVO</button>
                 </security:authorize>
-                <security:authorize access="hasRole('PERFIL_FAC_GUARDAR_MANTASIEN')">
+                <security:authorize access="hasAuthority('PERFIL_FAC_GUARDAR_MANTASIEN')">
                     <button type="button" id="btnRegistrarMA_Fac" name="btnRegistrarMA_Fac">REGISTRAR</button>
                 </security:authorize>
-                <security:authorize access="hasRole('PERFIL_FAC_EDITAR_MANTASIEN')">
+                <security:authorize access="hasAuthority('PERFIL_FAC_EDITAR_MANTASIEN')">
                     <button type="button" id="btnEditarMA_Fac" name="btnEditarMA_Fac">EDITAR</button>
                 </security:authorize>
                 <button type="button" id="btnLimpiarMA_Fac" name="btnLimpiarMA_Fac"  class="tdCent">LIMPIAR</button>

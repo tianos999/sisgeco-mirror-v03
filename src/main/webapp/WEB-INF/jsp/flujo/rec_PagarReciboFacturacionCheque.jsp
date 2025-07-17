@@ -96,7 +96,7 @@
                         <label for="lblVueltoCalculado_PRFC">VUELTO CALCULADO</label></td>
                     <td class="tdCent w10 txtLabel fontVueltoRecibo" id="lblVueltoCalculado_PRFC">&nbsp;</td> 
                 </tr>-->
-                <security:authorize access="hasRole('PERFIL_REC_RECFACCHEPAG')">
+                <security:authorize access="hasAuthority('PERFIL_REC_RECFACCHEPAG')">
                     <tr>
                         <td class="tdDer"  colspan="3">
                             <button id="btn_cancelarrecibo_PRFC" type="button" >PAGAR</button>

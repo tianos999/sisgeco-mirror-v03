@@ -22,7 +22,7 @@
     </head>
     <body>
         <div  id="dialog-redirect" align="center">
-            <img alt=""  src="imagenes/warning.jpg" width="50px" />
+            <img alt=""  src="resources/imagenes/warning.jpg" width="50px" />
             <p></p>
             <b><label id="msjErr" style="text-transform: uppercase;font-size: 9px;"></label></b>
         </div>

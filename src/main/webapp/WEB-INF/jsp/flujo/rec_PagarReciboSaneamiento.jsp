@@ -63,7 +63,7 @@
                     <td class="tdDer" >VUELTO CALCULADO</td>
                     <td class="tdCent w10 txtLabel fontVueltoRecibo" id="lblVueltoCalculado_PRS"></td> 
                 </tr>
-                <security:authorize access="hasRole('PERFIL_REC_SANEAPAGO')">
+                <security:authorize access="hasAuthority('PERFIL_REC_SANEAPAGO')">
                 <tr>
                     <td class="tdDer"  colspan="3">
                         <button id="btnPagarRecibo_PRS" type="button" >PAGAR</button>

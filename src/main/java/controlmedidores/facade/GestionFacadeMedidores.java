@@ -84,6 +84,25 @@ import to.TO_VerificacionMedidor;
 @Service
 public class GestionFacadeMedidores implements GestionFacadeMedidoresRemote {
 
+	PlanMantenimientoBusinessLocal planMantenimientoBusinessLocal;
+    AdministrarMedidorBusinessLocal administrarMedidorBusinessLocal;
+    BeanBindingBusinessLocal beanBindingBusinessLocal;
+    MantenimientoParametrosBusinessLocal mantenimientoParametrosBusinessLocal;
+    MantenimientoTablasTipoBusinessLocal mantenimientoTablasTipoBusinessLocal;
+    
+    @Autowired
+    ConsultaTipoBusinessLocal consultaTipoBusinessLocal;
+    ReporteBusinessLocal reporteBusinessLocal;
+    GenerarEstadisticaConsumoBusinessLocal generarEstadisticaConsumoBusinessLocal;
+    GenerarArchivosBusinessLocal generarArchivosBusinessLocal;
+    ModeloMarcaBusinessLocal modeloMarcaBusinessLocal;
+    AdministrarAlertasDAO administrarAlertasDAO;
+    @Autowired
+    private ServicioUsuario servicioUsuario;
+    @Autowired
+    private ServicioListas servicioListas;
+	
+	
     // Add business logic below. (Right-click in editor and choose
     // "Insert Code > Add Business Method")
     private static Logger verlog = LoggerFactory.getLogger(GestionFacadeMedidores.class);
@@ -892,21 +911,6 @@ public class GestionFacadeMedidores implements GestionFacadeMedidoresRemote {
     public void setReporteBusinessLocal(ReporteBusinessLocal reporteBusinessLocal) {
         this.reporteBusinessLocal = reporteBusinessLocal;
     }
-    PlanMantenimientoBusinessLocal planMantenimientoBusinessLocal;
-    AdministrarMedidorBusinessLocal administrarMedidorBusinessLocal;
-    BeanBindingBusinessLocal beanBindingBusinessLocal;
-    MantenimientoParametrosBusinessLocal mantenimientoParametrosBusinessLocal;
-    MantenimientoTablasTipoBusinessLocal mantenimientoTablasTipoBusinessLocal;
-    ConsultaTipoBusinessLocal consultaTipoBusinessLocal;
-    ReporteBusinessLocal reporteBusinessLocal;
-    GenerarEstadisticaConsumoBusinessLocal generarEstadisticaConsumoBusinessLocal;
-    GenerarArchivosBusinessLocal generarArchivosBusinessLocal;
-    ModeloMarcaBusinessLocal modeloMarcaBusinessLocal;
-    AdministrarAlertasDAO administrarAlertasDAO;
-    @Autowired
-    private ServicioUsuario servicioUsuario;
-    @Autowired
-    private ServicioListas servicioListas;
 
     @Override
     public void declararMedidorInoperativo(TbMedidor tbMedidor, TbMedidoresInoperativos tbMedidoresInoperativos) throws Exception{

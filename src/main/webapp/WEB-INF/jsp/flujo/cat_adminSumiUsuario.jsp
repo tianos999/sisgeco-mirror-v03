@@ -34,7 +34,7 @@
             <form id="formSumiUsuario" method="post" action="#">
                 <div  id="tabla_SumiUsuarioASU_Cat" align="center">
                 </div>
-                <security:authorize access="hasRole('PERFIL_CAT_REGRESSUM')">
+                <security:authorize access="hasAuthority('PERFIL_CAT_REGRESSUM')">
                     <br/>
                     <div align="right" class="w95">
                         <button type="button" id="btnNuevoSumiUsuario" name="btnNuevoSumiUsuario">NUEVO</button>

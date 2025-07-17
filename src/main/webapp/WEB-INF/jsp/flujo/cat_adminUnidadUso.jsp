@@ -37,7 +37,7 @@
             <p class="titulo1 ui-widget-header ui-corner-all">UNIDADES DE USO</p>
             <div  id="tablaUnidadUsoAUU_Cat" align="center">
             </div>
-            <security:authorize access="hasRole('PERFIL_CAT_REGUNI')">
+            <security:authorize access="hasAuthority('PERFIL_CAT_REGUNI')">
                 <br>
                 <div align="right" class="w95">
                     <button type="button" id="btnNuevoAUU_Cat" name="btnNuevoAUU_Cat" onclick="registrarAUU_Cat();return false;">Nuevo</button>

@@ -7,10 +7,10 @@
 <%@page contentType="text/html" pageEncoding="windows-1252"%>
 <%@taglib prefix="security" uri="http://www.springframework.org/security/tags" %>
 <!DOCTYPE html>
-<security:authorize access="hasRole('PERFIL_CAT')">
+<security:authorize access="hasAuthority('PERFIL_CAT')">
     <script src="js/funcionesAjaxCatastro.js?1.0.9" type="text/javascript"></script>
     <security:authorize access="hasAnyRole('PERFIL_CAT_ADMSUM')">
-        <security:authorize access="hasRole('PERFIL_CAT_REGSUM')">
+        <security:authorize access="hasAuthority('PERFIL_CAT_REGSUM')">
             <script src="js/jsp/cat_registrarSuministroInicial.js?1.0.9" type="text/javascript"></script>
             <script src="js/jsp/cat_registrarSuministro.js?1.0.9" type="text/javascript"></script>
             <script src="js/jsp/cat_registrarSuministroPredio.js?1.0.9" type="text/javascript"></script>
@@ -19,7 +19,7 @@
         <security:authorize access="hasAnyRole('PERFIL_CAT_ADMCON','PERFIL_CAT_MODCONFISSUM')">
             <script src="js/jsp/cat_adminAguaDesague.js?1.0.9" type="text/javascript"></script> 
         </security:authorize>
-        <security:authorize access="hasRole('PERFIL_CAT_ADMUNIUSO')">
+        <security:authorize access="hasAuthority('PERFIL_CAT_ADMUNIUSO')">
             <script src="js/jsp/cat_adminUnidadUso.js?1.0.9" type="text/javascript"></script>
             <script src="js/jsp/cat_adminUnidadUsoDetalle.js?1.0.9" type="text/javascript"></script>
         </security:authorize>
@@ -27,48 +27,48 @@
             <script src="js/jsp/cat_adminSumiUsuario.js?1.0.9" type="text/javascript"></script>
             <script src="js/jsp/cat_adminSumiUsuarioDetalle.js?1.0.9" type="text/javascript"></script>
         </security:authorize>
-        <security:authorize access="hasRole('PERFIL_CAT_ADMCICSUM')">
+        <security:authorize access="hasAuthority('PERFIL_CAT_ADMCICSUM')">
             <script src="js/jsp/cat_cambiarCicloSuministro.js?1.0.9" type="text/javascript"></script>
         </security:authorize>
-        <security:authorize access="hasRole('PERFIL_CAT_SECSUM')">
+        <security:authorize access="hasAuthority('PERFIL_CAT_SECSUM')">
             <script src="js/jsp/cat_rutaRepartoSuministros.js?1.0.9" type="text/javascript"></script>
         </security:authorize>
-        <security:authorize access="hasRole('PERFIL_CAT_ASIGRUIND')">
+        <security:authorize access="hasAuthority('PERFIL_CAT_ASIGRUIND')">
             <script src="js/jsp/cat_asignaGrupoIndividual.js?1.0.9" type="text/javascript"></script>
         </security:authorize>
-        <security:authorize access="hasRole('PERFIL_CAT_ASIGRUMAS')">
+        <security:authorize access="hasAuthority('PERFIL_CAT_ASIGRUMAS')">
             <script src="js/jsp/cat_asignaGrupoMasivo.js?1.0.9" type="text/javascript"></script>                    
         </security:authorize>
-        <security:authorize access="hasRole('PERFIL_CAT_ADMSERSUM')">
+        <security:authorize access="hasAuthority('PERFIL_CAT_ADMSERSUM')">
             <script src="js/jsp/cat_adminServSuministro.js?1.0.9" type="text/javascript"></script>
             <script src="js/jsp/cat_adminServAgua.js?1.0.9" type="text/javascript"></script>
             <script src="js/jsp/cat_adminServDesague.js?1.0.9" type="text/javascript"></script>
         </security:authorize>
-        <security:authorize access="hasRole('PERFIL_CAT_ANUSUM')">
+        <security:authorize access="hasAuthority('PERFIL_CAT_ANUSUM')">
             <script src="js/jsp/cat_anularSuministro.js?1.0.9" type="text/javascript"></script>
         </security:authorize>
-        <security:authorize access="hasRole('PERFIL_CAT_ACTSUMANU')">
+        <security:authorize access="hasAuthority('PERFIL_CAT_ACTSUMANU')">
             <script src="js/jsp/cat_activarSuministro.js?1.0.9" type="text/javascript"></script>
         </security:authorize>
-        <security:authorize access="hasRole('PERFIL_CAT_SUMISINSECUENCIAREPARTO')">
+        <security:authorize access="hasAuthority('PERFIL_CAT_SUMISINSECUENCIAREPARTO')">
             <script src="js/jsp/cat_sumistrosSinSecuenciaReparto.js?1.0.9" type="text/javascript"></script>
         </security:authorize>
-        <security:authorize access="hasRole('PERFIL_CAT_EMINSVMA')">
+        <security:authorize access="hasAuthority('PERFIL_CAT_EMINSVMA')">
             <script src="js/jsp/cat_emitirInspeccionVMA.js?1.0.9" type="text/javascript"></script>
         </security:authorize>
-        <security:authorize access="hasRole('PERFIL_CAT_REGVMADESIND')">
+        <security:authorize access="hasAuthority('PERFIL_CAT_REGVMADESIND')">
             <script src="js/jsp/cat_adminDesagueIndustrialSuministro.js?1.0.9" type="text/javascript"></script>
             <script src="js/jsp/cat_adminDesagueIndustrialSuministro_detalle.js?1.0.9" type="text/javascript"></script>
         </security:authorize>
-        <security:authorize access="hasRole('PERFIL_CAT_RECDESINDNOFAC')">
+        <security:authorize access="hasAuthority('PERFIL_CAT_RECDESINDNOFAC')">
             <script src="js/jsp/cat_recuperoDesIndNoFacturado.js?1.0.9" type="text/javascript"></script>
         </security:authorize>
-        <security:authorize access="hasRole('PERFIL_CAT_ADMINISTRAR_ESTABLECIMIENTO_SUMINISTRO')">
+        <security:authorize access="hasAuthority('PERFIL_CAT_ADMINISTRAR_ESTABLECIMIENTO_SUMINISTRO')">
             <script src="js/jsp/cat_administrarClienteRucEstablecimiento.js?1.0.9" type="text/javascript"></script>
         </security:authorize>
-        <security:authorize access="hasRole('PERFIL_CAT_ADM_FIC_CAT')">
+        <security:authorize access="hasAuthority('PERFIL_CAT_ADM_FIC_CAT')">
             <script src="js/jsp/cat_fichaCatastralInicio.js?1.0.9" type="text/javascript"></script>
-            <security:authorize access="hasRole('PERFIL_CAT_REG_FIC_CAT')">
+            <security:authorize access="hasAuthority('PERFIL_CAT_REG_FIC_CAT')">
                 <script src="js/jsp/cat_registrarFichaCatastral.js?1.0.9" type="text/javascript"></script>
                 <link rel="stylesheet" type="text/css" href="css/croquis/jquery.ui.resizable.css" />
                 <link rel="stylesheet" type="text/css" href="css/croquis/croquis.css"/>
@@ -77,13 +77,13 @@
                 <script type="text/javascript" src="js/croquis/croquis.js"></script>
             </security:authorize>
         </security:authorize>  
-        <security:authorize access="hasRole('PERFIL_CAT_ACT_DIR_REP')">
+        <security:authorize access="hasAuthority('PERFIL_CAT_ACT_DIR_REP')">
             <script src="js/jsp/cat_actualizarDireccionReparto.js?1.0.9" type="text/javascript"></script>
         </security:authorize>
-        <security:authorize access="hasRole('PERFIL_CAT_ACT_TITULAR_SUMINISTRO')">
+        <security:authorize access="hasAuthority('PERFIL_CAT_ACT_TITULAR_SUMINISTRO')">
             <script src="js/jsp/cat_cambiarTitularSuministro.js?1.0.9" type="text/javascript"></script>
         </security:authorize>
-        <security:authorize access="hasRole('PERFIL_CAT_MAN_SUMINISTRO_SUBSIDIADO')">
+        <security:authorize access="hasAuthority('PERFIL_CAT_MAN_SUMINISTRO_SUBSIDIADO')">
             <script src="js/jsp/cat_mantenimientoSuministroSubsidiado.js?1.0.9" type="text/javascript"></script>
             <script src="js/jsp/cat_mantenimientoSuministroSubsidiadoDetalle.js?1.0.9" type="text/javascript"></script>
         </security:authorize>  
@@ -91,7 +91,7 @@
             <script src="js/jsp/cat_anularSuministroSubsidiado.js?1.0.9" type="text/javascript"></script>
         </security:authorize>       
     </security:authorize>
-    <security:authorize access="hasRole('PERFIL_CAT_RESCAMTIT')">
+    <security:authorize access="hasAuthority('PERFIL_CAT_RESCAMTIT')">
         <script src="js/jsp/cat_respuestaCambioTitular.js?1.0.9" type="text/javascript"></script>
     </security:authorize>
     <security:authorize access="hasAnyRole('PERFIL_CAT_REGFACPRE')">
@@ -106,94 +106,94 @@
     <security:authorize access="hasAnyRole('PERFIL_CAT_EMITFORFAC')">
         <script src="js/jsp/cat_emitirFormatoFactibilidad.js?1.0.9" type="text/javascript"></script>
     </security:authorize>
-    <security:authorize access="hasRole('PERFIL_CAT_ADMDOC')">
+    <security:authorize access="hasAuthority('PERFIL_CAT_ADMDOC')">
         <script src="js/jsp/cat_adjuntardocumentos.js?1.0.9" type="text/javascript"></script>
     </security:authorize>
-    <security:authorize access="hasRole('PERFIL_CAT_ACTPRE')">
+    <security:authorize access="hasAuthority('PERFIL_CAT_ACTPRE')">
         <script src="js/jsp/cat_administrarPredio.js?1.0.9" type="text/javascript"></script>
         <script src="js/jsp/cat_administrarPredio_detalle.js?1.0.9" type="text/javascript"></script>
     </security:authorize>
 
 
-    <security:authorize access="hasRole('PERFIL_CAT_MANTAB')">
-        <security:authorize access="hasRole('PERFIL_CAT_MANTSECAGUA')"> 
+    <security:authorize access="hasAuthority('PERFIL_CAT_MANTAB')">
+        <security:authorize access="hasAuthority('PERFIL_CAT_MANTSECAGUA')"> 
             <script src="js/jsp/cat_mantenimientoSectorAgua.js?1.0.9" type="text/javascript"></script>
         </security:authorize>
-        <security:authorize access="hasRole('PERFIL_CAT_MANTSECCALAGUA')"> 
+        <security:authorize access="hasAuthority('PERFIL_CAT_MANTSECCALAGUA')"> 
             <script src="js/jsp/cat_mantenimientoSectorCalidadAgua.js?1.0.9" type="text/javascript"></script>
         </security:authorize>
-        <security:authorize access="hasRole('PERFIL_CAT_MANTSECDESA')"> 
+        <security:authorize access="hasAuthority('PERFIL_CAT_MANTSECDESA')"> 
             <script src="js/jsp/cat_mantenimientoSectorDesague.js?1.0.9" type="text/javascript"></script>
         </security:authorize>
-        <security:authorize access="hasRole('PERFIL_CAT_MANTCLIENTE')">
+        <security:authorize access="hasAuthority('PERFIL_CAT_MANTCLIENTE')">
             <script src="js/jsp/cat_mantenimientoCliente.js?1.0.9" type="text/javascript"></script>
             <script src="js/jsp/cat_mantenimientoClienteDetalle.js?1.0.9" type="text/javascript"></script>
         </security:authorize>
-        <security:authorize access="hasRole('PERFIL_CAT_MANTCICLO')">
+        <security:authorize access="hasAuthority('PERFIL_CAT_MANTCICLO')">
             <script src="js/jsp/cat_mantenimiento_ciclos.js?1.0.9" type="text/javascript"></script>
             <script src="js/jsp/cat_mantenimientoCicloDetalle.js?1.0.9" type="text/javascript"></script>
         </security:authorize>
-        <security:authorize access="hasRole('PERFIL_CAT_MANTGRUPO')">
+        <security:authorize access="hasAuthority('PERFIL_CAT_MANTGRUPO')">
             <script src="js/jsp/cat_mantenimiento_grupos.js?1.0.9" type="text/javascript"></script>
             <script src="js/jsp/cat_mantenimiento_grupo.js?1.0.9" type="text/javascript"></script>
         </security:authorize>
-        <security:authorize access="hasRole('PERFIL_CAT_MANTSECCOMER')">
+        <security:authorize access="hasAuthority('PERFIL_CAT_MANTSECCOMER')">
             <script src="js/jsp/cat_mantenimientoSectorComercial.js?1.0.9" type="text/javascript"></script>
             <script src="js/jsp/cat_mantenimientoSectorComercialDetalle.js?1.0.9" type="text/javascript"></script>
         </security:authorize>
-        <security:authorize access="hasRole('PERFIL_CAT_MANTMANZ')">
+        <security:authorize access="hasAuthority('PERFIL_CAT_MANTMANZ')">
             <script src="js/jsp/cat_mantenimientoManzanas.js?1.0.9" type="text/javascript"></script>
             <script src="js/jsp/cat_mantenimientoManzanasDetalle.js?1.0.9" type="text/javascript"></script> 
         </security:authorize>
-        <security:authorize access="hasRole('PERFIL_CAT_MANTZONA')"> 
+        <security:authorize access="hasAuthority('PERFIL_CAT_MANTZONA')"> 
             <script src="js/jsp/cat_mantenimientoZonas.js?1.0.9" type="text/javascript"></script>
             <script src="js/jsp/cat_mantenimientoZonasCatastroDetalle.js?1.0.9" type="text/javascript"></script>
         </security:authorize>
-        <security:authorize access="hasRole('PERFIL_CAT_MANTVIA')"> 
+        <security:authorize access="hasAuthority('PERFIL_CAT_MANTVIA')"> 
             <script src="js/jsp/cat_mantenimientoVias.js?1.0.9" type="text/javascript"></script>
             <script src="js/jsp/cat_mantenimientoViasCatastroDetalle.js?1.0.9" type="text/javascript"></script>
         </security:authorize>
-        <security:authorize access="hasRole('PERFIL_CAT_MANTRUTAREP')">
+        <security:authorize access="hasAuthority('PERFIL_CAT_MANTRUTAREP')">
             <script src="js/jsp/cat_mantenimientoRutaReparto.js?1.0.9" type="text/javascript"></script>
             <script src="js/jsp/cat_mantenimientoRutaRepartoDetalle.js?1.0.9" type="text/javascript"></script>
         </security:authorize>
-        <security:authorize access="hasRole('PERFIL_CAT_MANPROCON')">
+        <security:authorize access="hasAuthority('PERFIL_CAT_MANPROCON')">
             <script src="js/jsp/cat_mantenimientoProyectoConexiones.js?1.0.9" type="text/javascript"></script>
             <script src="js/jsp/cat_mantenimientoProyectoConexionDetalle.js?1.0.9" type="text/javascript"></script>
         </security:authorize>
     </security:authorize>
-    <security:authorize access="hasRole('PERFIL_CAT_CONSUMOS_EPS')">
+    <security:authorize access="hasAuthority('PERFIL_CAT_CONSUMOS_EPS')">
         <script src="js/jsp/cat_consumosEps.js?1.0.9" type="text/javascript"></script>
     </security:authorize>           
-    <security:authorize access="hasRole('PERFIL_CAT_REGPRE')">
+    <security:authorize access="hasAuthority('PERFIL_CAT_REGPRE')">
         <script src="js/jsp/cat_registrarPredioInicial.js?1.0.9" type="text/javascript"></script>
         <script src="js/jsp/cat_registrarPredio.js?1.0.9" type="text/javascript"></script>
     </security:authorize>
 
 
-    <security:authorize access="hasRole('PERFIL_CAT_VER_CON_AGUA')">
+    <security:authorize access="hasAuthority('PERFIL_CAT_VER_CON_AGUA')">
         <script src="js/jsp/cat_conexionesAgua.js?1.0.9" type="text/javascript"></script>
     </security:authorize>
-    <security:authorize access="hasRole('PERFIL_CAT_REP')">
+    <security:authorize access="hasAuthority('PERFIL_CAT_REP')">
         <script src="js/jsp/cat_reportes.js?1.0.9" type="text/javascript"></script>
     </security:authorize>
-    <security:authorize access="hasRole('PERFIL_CAT_REGSUM')">
+    <security:authorize access="hasAuthority('PERFIL_CAT_REGSUM')">
         <script src="js/jsp/cat_registrarSuministroFinal.js?1.0.9" type="text/javascript"></script>
         <script src="js/jsp/cat_registrarSuministroDatComp.js?1.0.9" type="text/javascript"></script>
     </security:authorize>
-    <security:authorize access="hasRole('PERFIL_CAT_ACTCODCAT')">
+    <security:authorize access="hasAuthority('PERFIL_CAT_ACTCODCAT')">
         <script src="js/jsp/cat_cambiarCodigoCatastral.js?1.0.9" type="text/javascript"></script>
     </security:authorize>
-    <security:authorize access="hasRole('PERFIL_CAT_DESDOC')">
+    <security:authorize access="hasAuthority('PERFIL_CAT_DESDOC')">
         <script src="js/jsp/cat_descargarDocumentos.js?1.0.9" type="text/javascript"></script>
     </security:authorize>
-    <security:authorize access="hasRole('PERFIL_CAT_ADMDESCPLANILLA')">
-        <security:authorize access="hasRole('PERFIL_CAT_ACTDESA_DESCPLANILLA')">
+    <security:authorize access="hasAuthority('PERFIL_CAT_ADMDESCPLANILLA')">
+        <security:authorize access="hasAuthority('PERFIL_CAT_ACTDESA_DESCPLANILLA')">
             <script src="js/jsp/cat_activar_desactivar_descuento_planilla.js?1.0.9" type="text/javascript"></script>
         </security:authorize>
     </security:authorize>
-    <security:authorize access="hasRole('PERFIL_CAT_RECUPUSUARIOS')">
-        <security:authorize access="hasRole('PERFIL_CAT_REGNOTIFRECUPUSUARIOS')">
+    <security:authorize access="hasAuthority('PERFIL_CAT_RECUPUSUARIOS')">
+        <security:authorize access="hasAuthority('PERFIL_CAT_REGNOTIFRECUPUSUARIOS')">
             <script src="js/jsp/cat_registrar_notificacion_recupero_usuario.js?1.0.9" type="text/javascript"></script>
         </security:authorize>
     </security:authorize>

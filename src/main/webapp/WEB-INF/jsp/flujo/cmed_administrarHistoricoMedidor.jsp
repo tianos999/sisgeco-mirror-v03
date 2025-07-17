@@ -135,11 +135,11 @@
                         </tr>                        
                         <tr>
                             <td align="center" colspan="4">
-                                <security:authorize access="hasRole('PERFIL_CM_REGHISCLIMED')">
+                                <security:authorize access="hasAuthority('PERFIL_CM_REGHISCLIMED')">
                                     <button type="button" id="btnGuardarAHM" name="btnGuardarAHM" title="GUARDAR MOVIMIENTO">GUARDAR</button>
                                 </security:authorize>
                                 <!--    
-                                <security:authorize access="hasRole('PERFIL_CM_ACTHISCLIMED')">
+                                <security:authorize access="hasAuthority('PERFIL_CM_ACTHISCLIMED')">
                                     <button type="button" id="btnEliminarAHM" name="btnEliminarAHM" title =" ELIMINAR MOVIMIENTO">ELIMINAR</button>
                                 </security:authorize>
                                 -->

@@ -292,70 +292,70 @@
     //var listaParametrosCC =${listaParametrosCC};
     $(document).ready(function () {
         var mydataReportesCalidad = [
-            <security:authorize access="hasRole('PERFIL_CALIDAD_REPORTE_01')">
+            <security:authorize access="hasAuthority('PERFIL_CALIDAD_REPORTE_01')">
             {
                 id: "1",
                 invdate: "FICHA DE PROGRAMACI&Oacute;N DE INSPECCI&Oacute;N DE PUNTOS FIJOS",
                 name: "<input  type=radio id=b1REP_CAL name=bREP_CAL value='1' onclick='habilitarREP_CAL()' />"
             },
             </security:authorize>
-            <security:authorize access="hasRole('PERFIL_CALIDAD_REPORTE_02')">
+            <security:authorize access="hasAuthority('PERFIL_CALIDAD_REPORTE_02')">
             {
                 id: "2",
                 invdate: "REPORTE DE INSPECCIONES REALIZADAS EN PUNTOS FIJOS",
                 name: "<input  type=radio id=b2REP_CAL name=bREP_CAL value='2' onclick='habilitarREP_CAL()' />"
             },
             </security:authorize>
-            <security:authorize access="hasRole('PERFIL_CALIDAD_REPORTE_03')">
+            <security:authorize access="hasAuthority('PERFIL_CALIDAD_REPORTE_03')">
             {
                 id: "3",
                 invdate: "INSPECCIONES DE PUNTOS FIJOS POR MES",
                 name: "<input  type=radio id=b3REP_CAL name=bREP_CAL value='3' onclick='habilitarREP_CAL()' />"
             },
             </security:authorize>
-            <security:authorize access="hasRole('PERFIL_CALIDAD_REPORTE_04')">
+            <security:authorize access="hasAuthority('PERFIL_CALIDAD_REPORTE_04')">
             {
                 id: "4",
                 invdate: "REPORTE DE INSPECCIONES REALIZADAS EN PUNTO FIJO POR FECHA",
                 name: "<input  type=radio id=b4REP_CAL name=bREP_CAL value='4' onclick='habilitarREP_CAL()' />"
             },
             </security:authorize>
-            <security:authorize access="hasRole('PERFIL_CALIDAD_REPORTE_05')">
+            <security:authorize access="hasAuthority('PERFIL_CALIDAD_REPORTE_05')">
             {
                 id: "5",
                 invdate: "FICHA INSPECCIONES PROGRAMA EN REDES DE DISTRIBUCI&Oacute;N",
                 name: "<input  type=radio id=b5REP_CAL name=bREP_CAL value='5' onclick='habilitarREP_CAL()' />"
             },
             </security:authorize>
-            <security:authorize access="hasRole('PERFIL_CALIDAD_REPORTE_06')">
+            <security:authorize access="hasAuthority('PERFIL_CALIDAD_REPORTE_06')">
             {
                 id: "6",
                 invdate: "REPORTE DE INSPECCIONES PROGRAMA EN REDES DE DISTRIBUCI&Oacute;N",
                 name: "<input  type=radio id=b6REP_CAL name=bREP_CAL value='6' onclick='habilitarREP_CAL()' />"
             },
             </security:authorize>
-            <security:authorize access="hasRole('PERFIL_CALIDAD_REPORTE_07')">
+            <security:authorize access="hasAuthority('PERFIL_CALIDAD_REPORTE_07')">
             {
                 id: "7",
                 invdate: "REPORTE DE CUMPLIMIENTO DE PROGRAMA",
                 name: "<input  type=radio id=b7REP_CAL name=bREP_CAL value='7' onclick='habilitarREP_CAL()' />"
             },
             </security:authorize>
-            <security:authorize access="hasRole('PERFIL_CALIDAD_REPORTE_08')">
+            <security:authorize access="hasAuthority('PERFIL_CALIDAD_REPORTE_08')">
             {
                 id: "8",
                 invdate: "REPORTE DE MUESTRAS POR PUNTO",
                 name: "<input  type=radio id=b8REP_CAL name=bREP_CAL value='8' onclick='habilitarREP_CAL()' />"
             },
             </security:authorize>
-            <security:authorize access="hasRole('PERFIL_CALIDAD_REPORTE_09')">
+            <security:authorize access="hasAuthority('PERFIL_CALIDAD_REPORTE_09')">
             {
                 id: "9",
                 invdate: "GR&Aacute;FICA DE VALORES DE PAR&Aacute;METRO OBTENIDOS EN INSPECCI&Oacute;N DE PUNTO",
                 name: "<input  type=radio id=b9REP_CAL name=bREP_CAL value='9' onclick='habilitarREP_CAL()' />"
             },
             </security:authorize>
-            <security:authorize access="hasRole('PERFIL_CALIDAD_REPORTE_10')">
+            <security:authorize access="hasAuthority('PERFIL_CALIDAD_REPORTE_10')">
             {
                 id: "10",
                 invdate: "AN&Aacute;LISIS DE RESULTADOS",

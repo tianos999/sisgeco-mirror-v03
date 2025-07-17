@@ -278,63 +278,63 @@
     var usuarioDistrito = ${usuarioDistrito};
     $(document).ready(function() {
         var mydataReportesCONTA = [
-            <security:authorize access="hasRole('PERFIL_CONTABILIDAD_REPORTE_01')">
+            <security:authorize access="hasAuthority('PERFIL_CONTABILIDAD_REPORTE_01')">
             {
                 id:"1",
                 invdate:"Resumen Asientos Contables por Periodo - Momento",
                 name:"<input type=radio id=b1REP_CONTA name=bREP_CONTA value='1'  onclick='habilitarREP_CONTA()'/>"
             },
             </security:authorize>
-            <security:authorize access="hasRole('PERFIL_CONTABILIDAD_REPORTE_02')">
+            <security:authorize access="hasAuthority('PERFIL_CONTABILIDAD_REPORTE_02')">
             {
                 id:"2",
                 invdate:"Asiento Contable por Tipo Documento",
                 name:"<input type=radio id=b2REP_CONTA name=bREP_CONTA value='2'  onclick='habilitarREP_CONTA()'/>"
             },
             </security:authorize>
-            <security:authorize access="hasRole('PERFIL_CONTABILIDAD_REPORTE_03')">
+            <security:authorize access="hasAuthority('PERFIL_CONTABILIDAD_REPORTE_03')">
             {
                 id:"3",
                 invdate:"Resumen de Facturaci\xF3n Pensiones Empresa por periodo",
                 name:"<input type=radio id=b3REP_CONTA name=bREP_CONTA value='3'  onclick='habilitarREP_CONTA()'/>"
             },
             </security:authorize>
-            <security:authorize access="hasRole('PERFIL_CONTABILIDAD_REPORTE_04')">
+            <security:authorize access="hasAuthority('PERFIL_CONTABILIDAD_REPORTE_04')">
             {
                 id:"4",
                 invdate:"TICKETS DE DEP&Oacute;SITO QUE TIENEN M&Aacute;S DE UN VOUCHER",
                 name:"<input type=radio id=b4REP_CONTA name=bREP_CONTA value='4'  onclick='habilitarREP_CONTA()'/>"
             },
             </security:authorize>
-            <security:authorize access="hasRole('PERFIL_CONTABILIDAD_REPORTE_05')">
+            <security:authorize access="hasAuthority('PERFIL_CONTABILIDAD_REPORTE_05')">
             {
                 id:"5",
                 invdate:"RECAUDACI&Oacute;N DIARIA EN FORMATO CSV (COMPRIMIDO)",
                 name:"<input type=radio id=b5REP_CONTA name=bREP_CONTA value='5'  onclick='habilitarREP_CONTA()'/>"
             },
             </security:authorize>
-            <security:authorize access="hasRole('PERFIL_CONTABILIDAD_REPORTE_06')">
+            <security:authorize access="hasAuthority('PERFIL_CONTABILIDAD_REPORTE_06')">
             {
                 id:"6",
                 invdate:"TRANSFERENCIAS DETRACCIONES Y/O RETENCIONES",
                 name:"<input type=radio id=b6REP_CONTA name=bREP_CONTA value='6'  onclick='habilitarREP_CONTA()'/>"
             },
             </security:authorize>
-            <security:authorize access="hasRole('PERFIL_CONTABILIDAD_REPORTE_07')">
+            <security:authorize access="hasAuthority('PERFIL_CONTABILIDAD_REPORTE_07')">
             {
                 id:"7",
                 invdate:"COMPROBANTES DE PAGO ELECTR&Oacute;NICOS POR PAGAR",
                 name:"<input type=radio id=b7REP_CONTA name=bREP_CONTA value='7'  onclick='habilitarREP_CONTA()'/>"
             },
             </security:authorize>
-            <security:authorize access="hasRole('PERFIL_CONTABILIDAD_REPORTE_08')">
+            <security:authorize access="hasAuthority('PERFIL_CONTABILIDAD_REPORTE_08')">
             {
                 id:"8",
                 invdate:"DEP\xD3SITOS COMERCIALES VOUCHERS TARJETAS (VISA/MASTERCARD/OTROS)",
                 name:"<input type=radio id=b8REP_CONTA name=bREP_CONTA value='8'  onclick='habilitarREP_CONTA()'/>"
             },
             </security:authorize>
-            <security:authorize access="hasRole('PERFIL_CONTABILIDAD_REPORTE_08')">
+            <security:authorize access="hasAuthority('PERFIL_CONTABILIDAD_REPORTE_08')">
             {
                 id:"9",
                 invdate:"MOVIMIENTOS DE CONCEPTOS DEL MES",

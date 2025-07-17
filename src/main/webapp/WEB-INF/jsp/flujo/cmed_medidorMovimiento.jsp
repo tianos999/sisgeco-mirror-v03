@@ -107,7 +107,7 @@
                         <tr><td><p></p></td></tr>
                         <tr>
                             <td colspan="2" align="center">
-                                <security:authorize access="hasRole('PERFIL_CM_MODMED')">
+                                <security:authorize access="hasAuthority('PERFIL_CM_MODMED')">
                                 <button type="button" id="btnGuardarMeMov" name="btnGuardar" title="GUARDAR MOVIMIENTO"  <c:if test="${estMed =='02'}">disabled</c:if>  ><c:choose><c:when test="${idMedMov =='-1'}"><c:out value="Guardar" escapeXml="false"/></c:when><c:when test="${idMedMov !='null' && idMedMov !='-1' }"><c:out value="Actualizar" escapeXml="false"  /></c:when></c:choose></button>
                                 <div id="divBtnE">
                                     <c:if test="${idMedMov !='null' && idMedMov !='-1' }" >
@@ -118,7 +118,7 @@
                             </td>
                             <td></td>
                             <td colspan="2" class="tdCent">
-                                <security:authorize access="hasRole('PERFIL_CM_DECINO')">
+                                <security:authorize access="hasAuthority('PERFIL_CM_DECINO')">
                                     <div id="divBtnDI">
                                         <c:if test="${idMedMov !='null' && idMedMov !='-1' }">
                                             <c:choose>

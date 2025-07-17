@@ -52,7 +52,7 @@
                 </div>
                 <br/>
                 <div align="center">
-                    <security:authorize access="hasRole('PERFIL_OPER_PRO_MAN_OBR_EDITAR')">
+                    <security:authorize access="hasAuthority('PERFIL_OPER_PRO_MAN_OBR_EDITAR')">
                         <button type="button" id="btnNuevoPMYO_OPE" name="btnNuevoPMYO_OPE" >NUEVO PROGRAMA</button>
                     </security:authorize>                    
                 </div>

@@ -41,7 +41,7 @@
             <table border="0" width="60%" align="center">
                 <tr>
                     <td align="center">
-                        <security:authorize access="hasRole('PERFIL_CM_MODMED')">
+                        <security:authorize access="hasAuthority('PERFIL_CM_MODMED')">
                             <button type="button" id="btnGuardar_MP" name="btnGuardar_MP" title="GUARDAR PRECINTO">GUARDAR</button>
                             <button type="button" id="btnEliminar_MP" name="btnEliminar_MP"  title="ELIMINAR PRECINTO">ELIMINAR</button>                    
                         </security:authorize>

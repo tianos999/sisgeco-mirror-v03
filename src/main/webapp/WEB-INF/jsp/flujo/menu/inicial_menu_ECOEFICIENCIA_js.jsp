@@ -7,25 +7,25 @@
 <%@page contentType="text/html" pageEncoding="windows-1252"%>
 <%@taglib prefix="security" uri="http://www.springframework.org/security/tags" %>
 <!DOCTYPE html>
-<security:authorize access="hasRole('PERFIL_ECOEFICIENCIA')">
-    <security:authorize access="hasRole('PERFIL_ECOEFICIENCIA_CONSUMOS_EPS')">
+<security:authorize access="hasAuthority('PERFIL_ECOEFICIENCIA')">
+    <security:authorize access="hasAuthority('PERFIL_ECOEFICIENCIA_CONSUMOS_EPS')">
         <script src="js/jsp/cat_consumosEps.js?1.0.9" type="text/javascript"></script>
     </security:authorize>    
-    <security:authorize access="hasRole('PERFIL_ECO_INDICADORES')">
-        <security:authorize access="hasRole('PERFIL_ECO_REGISTRAR_FICHA_INDICADORES')"> 
+    <security:authorize access="hasAuthority('PERFIL_ECO_INDICADORES')">
+        <security:authorize access="hasAuthority('PERFIL_ECO_REGISTRAR_FICHA_INDICADORES')"> 
             <script src="js/jsp/eco_registrarFichaEcoeficiencia.js?1.0.9" type="text/javascript"></script>
         </security:authorize>
     </security:authorize>   
-    <security:authorize access="hasRole('PERFIL_ECO_DUPLICADOS')">
+    <security:authorize access="hasAuthority('PERFIL_ECO_DUPLICADOS')">
         <script src="js/jsp/eco_duplicados.js?1.0.9" type="text/javascript"></script>
     </security:authorize>  
-    <security:authorize access="hasRole('PERFIL_ECO_EDICION_FICHA_ECOEFICIENCIA')">
+    <security:authorize access="hasAuthority('PERFIL_ECO_EDICION_FICHA_ECOEFICIENCIA')">
         <script src="js/jsp/eco_autorizarEdicionFichaEcoeficiencia.js?1.0.9" type="text/javascript"></script>
     </security:authorize>  
-    <security:authorize access="hasRole('PERFIL_ECO_CERRAR_PERIODO_ECOEFICIENCIA')">
+    <security:authorize access="hasAuthority('PERFIL_ECO_CERRAR_PERIODO_ECOEFICIENCIA')">
         <script src="js/jsp/eco_cierrePeriodoEcoeficiencia.js?1.0.9" type="text/javascript"></script>
     </security:authorize>     
-    <security:authorize access="hasRole('PERFIL_ECO_REPORTES')">
+    <security:authorize access="hasAuthority('PERFIL_ECO_REPORTES')">
         <script src="js/jsp/eco_reportes.js?1.0.9" type="text/javascript"></script>
     </security:authorize>   
 </security:authorize>

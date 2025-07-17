@@ -7,10 +7,10 @@
 <%@page contentType="text/html" pageEncoding="windows-1252"%>
 <%@taglib prefix="security" uri="http://www.springframework.org/security/tags" %>
 <!DOCTYPE html>
-<security:authorize access="hasRole('PERFIL_TESORERIA')">
+<security:authorize access="hasAuthority('PERFIL_TESORERIA')">
     <li class="clMn">
         <a id="menuTesoreria">
-            <img class="image_tab" src="imagenes/monedas_16x16.png">TESORER&Iacute;A
+            <img class="image_tab" src="resources/imagenes/monedas_16x16.png">TESORER&Iacute;A
         </a>
         <ul>
             <security:authorize access="hasAnyRole('PERFIL_TES_CHEQUE_PARA DEVOLUCION')">

@@ -19,22 +19,22 @@
         </security:authorize>
     </security:authorize>
 
-    <security:authorize access="hasRole('PERFIL_OPE_ADMSOLATEPRO')">
-        <security:authorize access="hasRole('PERFIL_OPE_REGRESORDTRAB')">
+    <security:authorize access="hasAuthority('PERFIL_OPE_ADMSOLATEPRO')">
+        <security:authorize access="hasAuthority('PERFIL_OPE_REGRESORDTRAB')">
             <script src="js/jsp/ope_registroResultadoOrdenTrabajo.js?1.0.9" type="text/javascript"></script>
         </security:authorize>
-        <security:authorize access="hasRole('PERFIL_OPE_INSPECCION_CAMPO')">
+        <security:authorize access="hasAuthority('PERFIL_OPE_INSPECCION_CAMPO')">
             <script src="js/jsp/ope_inspeccionDeCampo.js?1.0.9" type="text/javascript"></script>
         </security:authorize>
     </security:authorize>
-    <security:authorize access="hasRole('PERFIL_OPE_PRO_MAN_OBR')">
+    <security:authorize access="hasAuthority('PERFIL_OPE_PRO_MAN_OBR')">
             <script src="js/jsp/ope_programaMantenimientoObras.js?1.0.9" type="text/javascript"></script>
             <script src="js/jsp/ope_programaMantenimientoObrasDetalle.js?1.0.9" type="text/javascript"></script>
     </security:authorize>
-    <security:authorize access="hasRole('PERFIL_OPE_INF_TEC_OPE')">
+    <security:authorize access="hasAuthority('PERFIL_OPE_INF_TEC_OPE')">
             <script src="js/jsp/ope_informe_tecnico_operacional.js?1.0.9" type="text/javascript"></script>
     </security:authorize>
-    <security:authorize access="hasRole('PERFIL_OPE_EDICION_INF_TEC_OPE')">
+    <security:authorize access="hasAuthority('PERFIL_OPE_EDICION_INF_TEC_OPE')">
             <script src="js/jsp/ope_autorizarEdicionInformeTecnicoOperacional.js?1.0.9" type="text/javascript"></script>
     </security:authorize>    
 </security:authorize>

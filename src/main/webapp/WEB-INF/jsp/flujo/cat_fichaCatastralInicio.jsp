@@ -40,11 +40,11 @@
                 <table id="tblFichasCatastralesFCI_Cat"></table>
                 <div id="pTblFichasCatastralesFCI_Cat"></div>
             </div>
-            <security:authorize access="hasRole('PERFIL_CAT_ANU_FIC_CAT')">
+            <security:authorize access="hasAuthority('PERFIL_CAT_ANU_FIC_CAT')">
                 <input type="hidden" id="hddAnularFicha_FCI_Cat" value="true" />
                 <input type="hidden" id="hddIdCorrAnularFicha_FCI_Cat" />
             </security:authorize>
-            <security:authorize access="hasRole('PERFIL_CAT_REG_FIC_CAT')">
+            <security:authorize access="hasAuthority('PERFIL_CAT_REG_FIC_CAT')">
                 <br>
                 <div align="left" class="w45 inLineBlock">
                     <button type="button" id="btnNuevoSinSuministroFCI_Cat" name="btnNuevoSinSuministroFCI_Cat" title="REGISTRAR NUEVA FICHA CATASTRAL SIN SUMINISTRO">AGREGAR FICHA SIN SUMINISTRO</button>

@@ -67,28 +67,28 @@
 <script type="text/javascript">    
      $(document).ready(function() {
         var mydataReportesFACELEC = [
-            <security:authorize access="hasRole('PERFIL_FACELEC_REPORTE_01')">
+            <security:authorize access="hasAuthority('PERFIL_FACELEC_REPORTE_01')">
             {
                 id:"1",
                 invdate:"COMPROBANTES ELECTR&Oacute;NICOS EMITIDOS POR PERIODO",
                 name:"<input  type=radio id=b1_FACELEC name=bREP_FACELEC value='1' onclick='habilitar_FACELEC()' />"
             },            
             </security:authorize>
-            <security:authorize access="hasRole('PERFIL_FACELEC_REPORTE_02')">
+            <security:authorize access="hasAuthority('PERFIL_FACELEC_REPORTE_02')">
             {
                 id:"2",
                 invdate:"COMPROBANTES ELECTR&Oacute;NICOS EMITIDOS POR RANGO DE FECHAS",
                 name:"<input type=radio id=b2_FACELEC name=bREP_FACELEC value='2'  onclick='habilitar_FACELEC()'/>"
             },
             </security:authorize>
-            <security:authorize access="hasRole('PERFIL_FACELEC_REPORTE_03')">
+            <security:authorize access="hasAuthority('PERFIL_FACELEC_REPORTE_03')">
             {
                 id:"3",
                 invdate:"COMPROBANTES ELECTR&Oacute;NICOS PENDIENTES",
                 name:"<input type=radio id=b3_FACELEC name=bREP_FACELEC value='3'  onclick='habilitar_FACELEC()'/>"
             },
             </security:authorize>
-            <security:authorize access="hasRole('PERFIL_FACELEC_REPORTE_04')">
+            <security:authorize access="hasAuthority('PERFIL_FACELEC_REPORTE_04')">
             {
                 id:"4",
                 invdate:"COMPROBANTE DE PAGO ELECTRONICO",

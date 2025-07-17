@@ -8,34 +8,34 @@
 <%@taglib prefix="security" uri="http://www.springframework.org/security/tags" %>
 <!DOCTYPE html>
 <security:authorize access="hasAnyRole('PERFIL_GER')">
-    <security:authorize access="hasRole('PERFIL_GER_MANTAB')">
-        <security:authorize access="hasRole('PERFIL_GER_MANT_JEFE_ZONAL')">
+    <security:authorize access="hasAuthority('PERFIL_GER_MANTAB')">
+        <security:authorize access="hasAuthority('PERFIL_GER_MANT_JEFE_ZONAL')">
             <script src="js/jsp/ger_mantenimientoJefeZonal.js?1.0.9" type="text/javascript"></script>
             <script src="js/jsp/ger_mantenimientoJefeZonalDetalle.js?1.0.9" type="text/javascript"></script>
         </security:authorize>
-        <security:authorize access="hasRole('PERFIL_GER_MANT_COORDINADOR_COMERCIAL_ZONAL')">
+        <security:authorize access="hasAuthority('PERFIL_GER_MANT_COORDINADOR_COMERCIAL_ZONAL')">
             <script src="js/jsp/ger_mantenimientoCoordinadorComercialZonal.js?1.0.9" type="text/javascript"></script>
             <script src="js/jsp/ger_mantenimientoCoordinadorComercialZonalDetalle.js?1.0.9" type="text/javascript"></script>
         </security:authorize>
-        <security:authorize access="hasRole('PERFIL_GER_MANT_ZONAL')">
+        <security:authorize access="hasAuthority('PERFIL_GER_MANT_ZONAL')">
             <script src="js/jsp/ger_mantenimientoZonal.js?1.0.9" type="text/javascript"></script>
             <script src="js/jsp/ger_mantenimientoZonalDetalle.js?1.0.9" type="text/javascript"></script>
         </security:authorize>
-        <security:authorize access="hasRole('PERFIL_GER_MANT_PERIODO')">
+        <security:authorize access="hasAuthority('PERFIL_GER_MANT_PERIODO')">
             <script src="js/jsp/ger_mantenimientoPeriodo.js?1.0.9" type="text/javascript"></script>
             <script src="js/jsp/ger_mantenimientoPeriodoDetalle.js?1.0.9" type="text/javascript"></script>
         </security:authorize>
-        <security:authorize access="hasRole('PERFIL_GER_MANT_METZON')">
+        <security:authorize access="hasAuthority('PERFIL_GER_MANT_METZON')">
             <script src="js/jsp/ger_mantenimientoMetasZonales.js?1.0.9" type="text/javascript"></script>
         </security:authorize>
-        <security:authorize access="hasRole('PERFIL_GER_MANT_CONSUMOSEXTRAS')">
+        <security:authorize access="hasAuthority('PERFIL_GER_MANT_CONSUMOSEXTRAS')">
             <script src="js/jsp/ger_mantenimientoConsumosExtras.js?1.0.9" type="text/javascript"></script>
         </security:authorize>
     </security:authorize>
-    <security:authorize access="hasRole('PERFIL_GER_CONSULTAR_COBRANZA_ACTUAL')">
+    <security:authorize access="hasAuthority('PERFIL_GER_CONSULTAR_COBRANZA_ACTUAL')">
         <script src="js/jsp/ger_consultarCobranzaActual.js?1.0.9" type="text/javascript"></script>
     </security:authorize>
-    <security:authorize access="hasRole('PERFIL_GER_REPORTES_GERENCIAL')">
+    <security:authorize access="hasAuthority('PERFIL_GER_REPORTES_GERENCIAL')">
         <script src="js/jsp/ger_reportes.js?1.0.9" type="text/javascript"></script>
     </security:authorize>
 </security:authorize>

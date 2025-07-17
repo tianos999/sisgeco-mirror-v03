@@ -60,7 +60,7 @@
                 <div id="pTbChequesTransfMChT_Cob"></div>
             </div>
             <br/>
-            <security:authorize access="hasRole('PERFIL_COB_REGISTRO_CHEQUES_TRANSFERENCIAS')">
+            <security:authorize access="hasAuthority('PERFIL_COB_REGISTRO_CHEQUES_TRANSFERENCIAS')">
                 <div>
                     <button type="button" id="btnNuevoMChT_Cob" name="btnNuevoMChT_Cob">NUEVO</button>
                 </div>

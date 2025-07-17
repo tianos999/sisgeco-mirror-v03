@@ -153,7 +153,7 @@
     inicializar_cas_registrarOcurrencia(${listaSistemasCAS},'${fechaActual.getFecha()}','${listaAccionesOcurrenciasCAS}',${listaTipoServiceCAS});
     $(document).ready(function() {
         $("#chkConCargo_CAS").attr("disabled",true);
-        <security:authorize access="hasRole('PERFIL_CAS_NO_GENERAR_CARGO_POR_CORTE')">
+        <security:authorize access="hasAuthority('PERFIL_CAS_NO_GENERAR_CARGO_POR_CORTE')">
             $("#chkConCargo_CAS").attr("disabled",false);
         </security:authorize>
         after_ready_cas_registrarOcurrencia('${fechaActual.getFecha()}');

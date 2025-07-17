@@ -100,10 +100,10 @@
 <div id="dialog-DerivarSolicitudDesdeCliente" title="MENSAJE DE CONFIRMACI&Oacute;N"></div>
 <div id="dialog-NuevoSolicitudDesdeCliente" title="MENSAJE DE CONFIRMACI&Oacute;N"></div>
 <script type="text/javascript">
-    <security:authorize access="hasRole('PERFIL_MAC_DERSOLDESCLI')"> 
+    <security:authorize access="hasAuthority('PERFIL_MAC_DERSOLDESCLI')"> 
         $("#derivarDesdeClienteDSDCA_Mac").val("true");
     </security:authorize>
-    <security:authorize access="hasRole('PERFIL_MAC_DERSOLDESOTRARE')"> 
+    <security:authorize access="hasAuthority('PERFIL_MAC_DERSOLDESOTRARE')"> 
         $("#derivarDesdeOtrasAreasDSDCA_Mac").val("true");
     </security:authorize>
     $(document).ready(function(){

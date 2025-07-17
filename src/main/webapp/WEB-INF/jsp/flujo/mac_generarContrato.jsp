@@ -127,7 +127,7 @@
                         <div class="tdCent w100">                
                             <button type="button" id="btnNuevoContratoGC_Mac" name="btnNuevoContratoGC_Mac" >NUEVO</button>&nbsp;&nbsp;&nbsp;
                             <button type="button" id="btnGuardarContratoGC_Mac" name="btnGuardarContratoGC_Mac" >GUARDAR</button>&nbsp;&nbsp;&nbsp;
-                            <security:authorize access="hasRole('PERFIL_MAC_ATESOL')">
+                            <security:authorize access="hasAuthority('PERFIL_MAC_ATESOL')">
                                 <button type="button" id="btnAtenderSolicitudGC_Mac" name="btnAtenderSolicitudGC_Mac">DERIVAR SOLICITUD</button>&nbsp;&nbsp;&nbsp;
                             </security:authorize>                                
                             <input type="hidden" id="hddNumSolicitudGC_Mac" name="hddNumSolicitudGC_Mac" />

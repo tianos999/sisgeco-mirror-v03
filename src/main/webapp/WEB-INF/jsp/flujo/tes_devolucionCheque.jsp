@@ -63,7 +63,7 @@
                 <div id="pTbChequesTransfChDev_Tes"></div>
             </div>
             <br/>
-            <security:authorize access="hasRole('PERFIL_TES_REGISTRAR_CHEQUE_PARA DEVOLUCION')">
+            <security:authorize access="hasAuthority('PERFIL_TES_REGISTRAR_CHEQUE_PARA DEVOLUCION')">
                 <div>
                     <button type="button" id="btnNuevoChDev_Tes" name="btnNuevoChDev_Tes">NUEVO</button>
                 </div>

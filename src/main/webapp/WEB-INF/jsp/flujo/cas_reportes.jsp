@@ -191,35 +191,35 @@
     var listaAccionesREP_CAS ='${listaAccionesOcurrenciasCAS}';
     $(document).ready(function() {
         var mydataReportesCAS = [
-            <security:authorize access="hasRole('PERFIL_CAS_REPORTE_01')">
+            <security:authorize access="hasAuthority('PERFIL_CAS_REPORTE_01')">
             {
                 id:"1",
                 invdate:"RESUMEN DE RESULTADOS POR TIPO ACCI&Oacute;N",
                 name:"<input  type=radio id=b1REP_CAS name=bREP_CAS value='1' onclick='habilitarRep_CAS()' />"
             },
             </security:authorize>
-            <security:authorize access="hasRole('PERFIL_CAS_REPORTE_02')">
+            <security:authorize access="hasAuthority('PERFIL_CAS_REPORTE_02')">
             {
                 id:"2",
                 invdate:"HISTORIAL DE ACCIONES GENERADAS POR SUMINISTRO",
                 name:"<input  type=radio id=b2REP_CAS name=bREP_CAS value='2' onclick='habilitarRep_CAS()' />"
             },
             </security:authorize>
-            <security:authorize access="hasRole('PERFIL_CAS_REPORTE_03')">
+            <security:authorize access="hasAuthority('PERFIL_CAS_REPORTE_03')">
             {
                 id:"3",
                 invdate:"CLIENTES CON IMPEDIMENTO PERMANENTE",
                 name:"<input  type=radio id=b3REP_CAS name=bREP_CAS value='3' onclick='habilitarRep_CAS()' />"
             },
             </security:authorize>
-            <security:authorize access="hasRole('PERFIL_CAS_REPORTE_04')">
+            <security:authorize access="hasAuthority('PERFIL_CAS_REPORTE_04')">
             {
                 id:"4",
                 invdate:"DETALLE DE RESULTADOS POR TIPO ACCI&Oacute;N",
                 name:"<input  type=radio id=b4REP_CAS name=bREP_CAS value='4' onclick='habilitarRep_CAS()' />"
             },
             </security:authorize>
-                 <security:authorize access="hasRole('PERFIL_CAS_REPORTE_05')">
+                 <security:authorize access="hasAuthority('PERFIL_CAS_REPORTE_05')">
             {
                 id:"5",
                 invdate:"INCIDENCIAS OPERACIONALES",

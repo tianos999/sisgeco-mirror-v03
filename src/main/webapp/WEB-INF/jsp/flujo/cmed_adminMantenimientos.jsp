@@ -75,7 +75,7 @@
             </table>
             <br>
             <div align="center">
-                <security:authorize access="hasRole('PERFIL_CM_MODMED')">
+                <security:authorize access="hasAuthority('PERFIL_CM_MODMED')">
                     <button type="button" id="btnGuardarMante" name="btnGuardarMante"  title="GUARDAR">GUARDAR</button>
                     <button type="button" id="btnEliminarMante" name="btnEliminarMante"  title="ELIMINAR">ELIMINAR</button>
                 </security:authorize>

@@ -127,7 +127,7 @@
                 <tr>
                     <td colspan="4">
                         <button type="button" id="btnRecargarBCHTR_Cob">RECARGAR</button>
-                        <security:authorize access="hasRole('PERFIL_COB_EDITAR_CHEQUES_TRANSFERENCIAS')">
+                        <security:authorize access="hasAuthority('PERFIL_COB_EDITAR_CHEQUES_TRANSFERENCIAS')">
                              <button type="button" id="btnEditarBCHTR_Cob" name="btnEditarBCHTR_Cob">EDITAR</button>
                              <button type="button" id="btnCancelarBCHTR_Cob" name="btnCancelarBCHTR_Cob">CANCELAR</button>
                              <button type="button" id="btnGuardarBCHTR_Cob" name="btnGuardarBCHTR_Cob">GUARDAR</button>

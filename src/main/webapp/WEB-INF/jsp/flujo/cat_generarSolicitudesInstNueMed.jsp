@@ -160,10 +160,10 @@
                                 <tbody>
                                     <tr>
                                         <td align="right">
-                                            <button id="btnSiguienteGSINM_Cat" name="btnSiguienteGSINM_Cat" type="button" ><img alt=""  src="imagenes/siguiente.png" ALIGN='middle'>Siguiente</button>
+                                            <button id="btnSiguienteGSINM_Cat" name="btnSiguienteGSINM_Cat" type="button" ><img alt=""  src="resources/imagenes/siguiente.png" ALIGN='middle'>Siguiente</button>
                                         </td>
                                         <td align="left">
-                                            <button id="btnCancelarGSINM_Cat" name="btnCancelarGSINM_Cat" type="button" ><img alt=""  src="imagenes/cancelar.png" ALIGN='middle'>CERRAR</button>
+                                            <button id="btnCancelarGSINM_Cat" name="btnCancelarGSINM_Cat" type="button" ><img alt=""  src="resources/imagenes/cancelar.png" ALIGN='middle'>CERRAR</button>
                                         </td>
                                     </tr>
                                 </tbody>

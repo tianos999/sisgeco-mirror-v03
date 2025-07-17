@@ -61,7 +61,7 @@
     </div>
     <div style="position:absolute;top: -1000px;" id="croquismdFCC">
         <ul>
-            <li id="eliminar"><img src="imagenes/croquis/delete16x16.png" alt="Eliminar" />Eliminar</li>
+            <li id="eliminar"><img src="resources/imagenes/croquis/delete16x16.png" alt="Eliminar" />Eliminar</li>
         </ul>
     </div>
     <!--<button id="btn_confirmar_croquisFCC" class="" hidden="">limpiar</button>-->

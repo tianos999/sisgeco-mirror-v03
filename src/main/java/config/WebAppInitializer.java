@@ -92,8 +92,6 @@ public class WebAppInitializer implements WebApplicationInitializer {
         new DispatcherServlet(dispatcherContext));
     dispatcher.setLoadOnStartup(2);
     dispatcher.addMapping("/");
-    //dispatcher.addMapping("/", "*.htm");
-    //dispatcher.addMapping("*.htm");
     
 
     /*

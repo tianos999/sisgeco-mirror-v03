@@ -35,7 +35,7 @@
             </div>
             <br>
             <div align="right">
-                <security:authorize access="hasRole('PERFIL_CM_REGHISCLIMED')">
+                <security:authorize access="hasAuthority('PERFIL_CM_REGHISCLIMED')">
                     <button type="button" id="btn_NuevoHM" name="btn_NuevoHM"  onclick='cargaAdminNuevoHistMedidor()' >NUEVO</button>
                 </security:authorize>
             </div>

@@ -5,7 +5,7 @@
         <div id="effect" class="ui-widget-content ui-corner-all">
             <p class="titulo1 ui-widget-header ui-corner-all">SISTEMA DE RECAUDACI&Oacute;N - PAGO DE RECIBO FACTURACI&Oacute;N</p>
             <table align="center">
-                <security:authorize access="hasRole('PERFIL_REC_RECFACPAG_REGULARIZAR')">
+                <security:authorize access="hasAuthority('PERFIL_REC_RECFACPAG_REGULARIZAR')">
                     <tr>
                         <td class="tdCent" colspan="3">
                             <input type="checkbox" id="chkRegularizarPago_PRFS" class="tdMid"/><label for="chkRegularizarPago_PRFS" class="tdMid">REGULARIZAR PAGO ELECTR&Oacute;NICO</label>
@@ -162,7 +162,7 @@
                 <tr>
                     <td><br/></td>
                 </tr>
-                <security:authorize access="hasRole('PERFIL_REC_RECFACPAG')">
+                <security:authorize access="hasAuthority('PERFIL_REC_RECFACPAG')">
                 <tr>
                     <td class="tdDer"  colspan="3">
                         <button id="btnPagarRecibo_PRFS" type="button" >PAGAR</button>

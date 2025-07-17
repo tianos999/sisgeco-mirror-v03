@@ -7,10 +7,10 @@
 <%@page contentType="text/html" pageEncoding="windows-1252"%>
 <%@taglib prefix="security" uri="http://www.springframework.org/security/tags" %>
 <!DOCTYPE html>
-<security:authorize access="hasRole('PERFIL_ADMUSU')">
+<security:authorize access="hasAuthority('PERFIL_ADMUSU')">
     <li class="clMn">
         <a id="menuSeguridad">
-            <img class="image_tab" src="imagenes/seguridad_16x16.png">SEGURIDAD
+            <img class="image_tab" src="resources/imagenes/seguridad_16x16.png">SEGURIDAD
         </a>
         <ul>
             <li class="clSMn">

@@ -61,7 +61,7 @@
                             <td><input type="text" id="txtIdOficinaMSD_Rec" class="w100" maxlength="5" onkeydown="permiteOnkeyDown(event, 'num_car')" value="${supervisor.oficinaRecaudacion.idOficinaRecaudacion}"></td>
                             <td><input type="text" id="txtDescOficinaMSD_Rec" class="w100" readonly maxlength="5" onkeydown="permiteOnkeyDown(event, 'num_car')"></td>
                         </tr>
-                        <security:authorize access="hasRole('PERFIL_REC_MANSUPAUT')">
+                        <security:authorize access="hasAuthority('PERFIL_REC_MANSUPAUT')">
                             <tr>
                                 <td>
                                     <label for="chkAdminMSD_Rec">ADMINISTRADOR</label>
@@ -99,7 +99,7 @@
 <script type="text/javascript">
     $(document).ready(function(){
         var admAdm = false;
-    <security:authorize access="hasRole('PERFIL_REC_MANSUPAUT')">admAdm= true;</security:authorize>
+    <security:authorize access="hasAuthority('PERFIL_REC_MANSUPAUT')">admAdm= true;</security:authorize>
         var listas = {
             oficinasRecaudacion : JSON.parse('${listaOficinasRecaudacion}')
         };

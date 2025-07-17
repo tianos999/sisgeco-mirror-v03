@@ -77,7 +77,7 @@
             </div>
             <br/>
             <div>
-                <security:authorize access="hasRole('PERFIL_MAC_MANTNOTIFICADOR_AGREGAR_EDITAR')">
+                <security:authorize access="hasAuthority('PERFIL_MAC_MANTNOTIFICADOR_AGREGAR_EDITAR')">
                     <button type="button" id="btnGuardarMantNotD_Mac">GUARDAR</button>  
                 </security:authorize>            
                 <button type="button" id="btnRegresarMantNotD_Mac">REGRESAR</button>
@@ -98,6 +98,6 @@
         autoSeleccionaProvinciaDistritoMantNotD_Mac(${listaProvincias}, ${usuarioProvincia}, ${usuarioDistrito}, "btnGuardarMantNotD_Mac");
     });
 </script>
-<security:authorize access="hasRole('PERFIL_MAC_MANTNOTIFICADOR_AGREGAR_EDITAR')">
+<security:authorize access="hasAuthority('PERFIL_MAC_MANTNOTIFICADOR_AGREGAR_EDITAR')">
     <input type="hidden" id="hddTienePermisoAgregarEditarMantNotD_Mac" value="true"/>
 </security:authorize> 

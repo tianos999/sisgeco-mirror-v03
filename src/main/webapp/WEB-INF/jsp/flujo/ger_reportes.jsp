@@ -156,133 +156,133 @@
     var fechaActualGerReportes = '${fechaActual.getFecha()}';
     $(document).ready(function() {
     var mydataReportesGerencial = [
-    <security:authorize access="hasRole('PERFIL_GER_REPORTE_01')">
+    <security:authorize access="hasAuthority('PERFIL_GER_REPORTE_01')">
     {
     id:"1",
             invdate:"INGRESOS DIARIOS A NIVEL DE LOCALIDADES",
             name:"<input  type=radio id=b1GERREPORTES name=bGERREPORTES value='1' onclick='habilitarGerReportes()' />"
     },
     </security:authorize>
-    <security:authorize access="hasRole('PERFIL_GER_REPORTE_02')">
+    <security:authorize access="hasAuthority('PERFIL_GER_REPORTE_02')">
     {
     id:"2",
             invdate:"INGRESOS DIARIOS A NIVEL EN LOCALIDADES",
             name:"<input  type=radio id=b2GERREPORTES name=bGERREPORTES value='2' onclick='habilitarGerReportes()' />"
     },
     </security:authorize>
-    <security:authorize access="hasRole('PERFIL_GER_REPORTE_03')">
+    <security:authorize access="hasAuthority('PERFIL_GER_REPORTE_03')">
     {
     id:"3",
             invdate:"DETALLE VENTAS DE COLATERALES",
             name:"<input  type=radio id=b3GERREPORTES name=bGERREPORTES value='3' onclick='habilitarGerReportes()' />"
     },
     </security:authorize>
-    <security:authorize access="hasRole('PERFIL_GER_REPORTE_04')">
+    <security:authorize access="hasAuthority('PERFIL_GER_REPORTE_04')">
     {
     id:"4",
             invdate:"TICKETS DE RECAUDACI\xd3N DE LOS CARS",
             name:"<input  type=radio id=b4GERREPORTES name=bGERREPORTES value='4' onclick='habilitarGerReportes()' />"
     },
     </security:authorize>
-    <security:authorize access="hasRole('PERFIL_GER_REPORTE_05')">
+    <security:authorize access="hasAuthority('PERFIL_GER_REPORTE_05')">
     {
     id:"5",
             invdate:"INGRESO DIARIOS POR ZONALES - METAS COMERCIALES",
             name:"<input  type=radio id=b5GERREPORTES name=bGERREPORTES value='5' onclick='habilitarGerReportes()' />"
     },
     </security:authorize>
-    <security:authorize access="hasRole('PERFIL_GER_REPORTE_06')">
+    <security:authorize access="hasAuthority('PERFIL_GER_REPORTE_06')">
     {
     id:"6",
             invdate:"DETALLE COBRANZA DIARIA POR ZONALES",
             name:"<input  type=radio id=b6GERREPORTES name=bGERREPORTES value='6' onclick='habilitarGerReportes()' />"
     },
     </security:authorize>
-    <security:authorize access="hasRole('PERFIL_GER_REPORTE_07')">
+    <security:authorize access="hasAuthority('PERFIL_GER_REPORTE_07')">
     {
     id:"7",
             invdate:"AN\xc1LISIS DE RECAUDACI\xd3N SOBRE FACTURACI\xd3N",
             name:"<input  type=radio id=b7GERREPORTES name=bGERREPORTES value='7' onclick='habilitarGerReportes()' />"
     },
     </security:authorize>
-    <security:authorize access="hasRole('PERFIL_GER_REPORTE_09')">
+    <security:authorize access="hasAuthority('PERFIL_GER_REPORTE_09')">
     {
     id:"9",
             invdate:"REPORTE PARA CONSISTENCIA DE SALDOS",
             name:"<input  type=radio id=b9GERREPORTES name=bGERREPORTES value='9' onclick='habilitarGerReportes()' />"
     },
     </security:authorize>
-    <security:authorize access="hasRole('PERFIL_GER_REPORTE_10')">
+    <security:authorize access="hasAuthority('PERFIL_GER_REPORTE_10')">
     {
     id:"10",
             invdate:"FACTURACI\xD3N / COBRANZA POR CONCEPTOS DE FONAVI",
             name:"<input type=radio id=b10GERREPORTES name=bGERREPORTES value='10' onclick='habilitarGerReportes()' />"
     },
     </security:authorize>
-    <security:authorize access="hasRole('PERFIL_GER_REPORTE_11')">
+    <security:authorize access="hasAuthority('PERFIL_GER_REPORTE_11')">
     {
     id:"11",
             invdate:"CONSUMOS EXTRAS POR PERIODO",
             name:"<input type=radio id=b11GERREPORTES name=bGERREPORTES value='11' onclick='habilitarGerReportes()' />"
     },
     </security:authorize>
-    <security:authorize access="hasRole('PERFIL_GER_REPORTE_12')">
+    <security:authorize access="hasAuthority('PERFIL_GER_REPORTE_12')">
     {
     id:"12",
             invdate:"CONSULTAR CONEXIONES AGUA/DESAG\xDCE",
             name:"<input type=radio id=b12GERREPORTES name=bGERREPORTES value='12' onclick='habilitarGerReportes()' />"
     },
     </security:authorize>
-    <security:authorize access="hasRole('PERFIL_GER_REPORTE_13')">
+    <security:authorize access="hasAuthority('PERFIL_GER_REPORTE_13')">
     {
     id:"13",
             invdate:"COMPARATIVO CONEXIONES AGUA ENTRE ESTAD\xCDSTICO Y PER\xCDODO ACTUAL",
             name:"<input type=radio id=b13GERREPORTES name=bGERREPORTES value='13' onclick='habilitarGerReportes()' />"
     },
     </security:authorize>
-    <security:authorize access="hasRole('PERFIL_GER_REPORTE_14')">
+    <security:authorize access="hasAuthority('PERFIL_GER_REPORTE_14')">
     {
     id:"14",
             invdate:"COMPARATIVO RECAUDACI\xD3N DIARIA POR MESES",
             name:"<input type=radio id=b14GERREPORTES name=bGERREPORTES value='14' onclick='habilitarGerReportes()' />"
     },
     </security:authorize>
-    <security:authorize access="hasRole('PERFIL_GER_REPORTE_15')">
+    <security:authorize access="hasAuthority('PERFIL_GER_REPORTE_15')">
     {
     id:"15",
             invdate:"PROMEDIO DE CONSUMO Y FACTURACI\xD3N",
             name:"<input type=radio id=b15GERREPORTES name=bGERREPORTES value='15' onclick='habilitarGerReportes()' />"
     },
     </security:authorize>    
-    <security:authorize access="hasRole('PERFIL_GER_REPORTE_16')">
+    <security:authorize access="hasAuthority('PERFIL_GER_REPORTE_16')">
     {
     id:"16",
             invdate:"RECAUDACI\xD3N AGRUPADA POR PROVINCIA/DISTRITO DE CLIENTE Y RECAUDADOR/CAR/BANCO/OFICINA",
             name:"<input type=radio id=b16GERREPORTES name=bGERREPORTES value='16' onclick='habilitarGerReportes()' />"
     },
     </security:authorize>    
-    <security:authorize access="hasRole('PERFIL_GER_REPORTE_17')">
+    <security:authorize access="hasAuthority('PERFIL_GER_REPORTE_17')">
     {
     id:"17",
             invdate:"RECAUDACI\xD3N AGRUPADA USANDO ESTRUCTURA DE FLUJO DE CAJA",
             name:"<input type=radio id=b17GERREPORTES name=bGERREPORTES value='17' onclick='habilitarGerReportes()' />"
     },
     </security:authorize>    
-    <security:authorize access="hasRole('PERFIL_GER_REPORTE_18')">
+    <security:authorize access="hasAuthority('PERFIL_GER_REPORTE_18')">
     {
     id:"18",
             invdate:"CORTES DE AGUA POR PERIODO",
             name:"<input type=radio id=b18GERREPORTES name=bGERREPORTES value='18' onclick='habilitarGerReportes()' />"
     },
     </security:authorize>
-    <security:authorize access="hasRole('PERFIL_GER_REPORTE_19')">
+    <security:authorize access="hasAuthority('PERFIL_GER_REPORTE_19')">
     {
     id:"19",
             invdate:"FLUJO DE CAJA DETALLADO",
             name:"<input type=radio id=b19GERREPORTES name=bGERREPORTES value='19' onclick='habilitarGerReportes()' />"
     },
     </security:authorize>  
-    <security:authorize access="hasRole('PERFIL_GER_REPORTE_19')">
+    <security:authorize access="hasAuthority('PERFIL_GER_REPORTE_19')">
     {
     id:"20",
             invdate:"NOTAS EXTORNADAS",
