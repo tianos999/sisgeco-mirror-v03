@@ -22,7 +22,8 @@ import org.springframework.stereotype.Service;
  */
 @Service
 public class ServicioParametros {
-
+	
+	@Autowired
     private GestionDelegate gd;    
     private String serie_recibo_colateral = "";
     private String serie_recibo_facturacion = "";

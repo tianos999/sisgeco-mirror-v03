@@ -138,6 +138,8 @@ public class ControladorControlMedidores {
     private ServicioListas servicioListas1;
     private ServicioFiltroListas filtroListas;
     private GestionDelegate gestionDelegate;
+    
+    @Autowired
     private ServicioParametros servicioParametros;
     private servicioListasFiltrarZonal servicioListasFiltrarZonal;
     private ServicioDescObjetoTipo servicioDescObjetoTipo;

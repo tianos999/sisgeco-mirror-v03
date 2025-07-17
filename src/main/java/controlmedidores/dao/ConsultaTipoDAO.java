@@ -39,6 +39,16 @@ public class ConsultaTipoDAO implements ConsultaTipoDAOLocal {
 
     @Autowired
     private ServicioUsuario servicioUsuario;
+    @Autowired
+    TbMovimientoMedidorFacadeLocal tbMovimientoMedidorFacadeLocal;
+    @Autowired
+    TbClienteFacadeLocal tbClienteFacadeLocal;
+    @Autowired
+    TbSuministroFacadeLocal tbSuministroFacadeLocal;
+    @Autowired
+    TbPlanMantenimientoFacadeLocal tbPlanMantenimientoFacadeLocal;
+    @Autowired
+    TbParametrosFacadeLocal tbParametrosFacadeLocal;
 
     @Override
     public List<TbObjetoTipo> buscarAllObjetoTipo(Session session) throws Exception {
@@ -278,9 +288,4 @@ public class ConsultaTipoDAO implements ConsultaTipoDAOLocal {
     public void setTbParametrosFacadeLocal(TbParametrosFacadeLocal tbParametrosFacadeLocal) {
         this.tbParametrosFacadeLocal = tbParametrosFacadeLocal;
     }
-    TbMovimientoMedidorFacadeLocal tbMovimientoMedidorFacadeLocal;
-    TbClienteFacadeLocal tbClienteFacadeLocal;
-    TbSuministroFacadeLocal tbSuministroFacadeLocal;
-    TbPlanMantenimientoFacadeLocal tbPlanMantenimientoFacadeLocal;
-    TbParametrosFacadeLocal tbParametrosFacadeLocal;
 }

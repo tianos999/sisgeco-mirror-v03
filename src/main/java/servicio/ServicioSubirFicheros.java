@@ -129,7 +129,9 @@ public class ServicioSubirFicheros {
     private DelegateCatastro myDelegateCatastro;
     private DelegateMedicion myDelegateMedicion;
     private DelegateFacturacion myDelegateFacturacion;
-    private DelegateMAC myDelegateMac;
+    
+    @Autowired
+    public DelegateMAC myDelegateMac;
     private DelegateCAS myDelegateCAS;
     private DelegateCobranza myDelegateCobranza;
     private String directorioDestino;
