@@ -14,39 +14,37 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
-import org.springframework.context.annotation.Lazy;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.stereotype.Service;
 import pojo.Usuario;
-import sisgeco.seguridad.delegate.SeguridadDelegate;
+import servicio.ServicioListas;
 import sisgeco.seguridad.entity.TbUsuario;
 import sisgeco.seguridad.entity.TbUsuarioZonal;
 
 @Service
 public class ServicioUsuario {
-	@Autowired
-	private SeguridadDelegate miGestionDelegateSeguridad;
-	@Autowired
-	private servicio.ServicioListas servicioListas;
+
+  public DelegateUsuarioBrigde getDelegate() {
+    return delegate;
+  }
+
+  private final DelegateUsuarioBrigde delegate;
+
+  private final ServicioListas servicioListas;
 
   @Value("${entorno}")
   private String entorno;
 
   private static final Logger verlog = LoggerFactory.getLogger(ServicioUsuario.class);
-  
-  
-  // JAFETH
-  // BUCLE
-  /*
+
   @Autowired
-  public ServicioUsuario(SeguridadDelegate miGestionDelegateSeguridad, @Lazy servicio.ServicioListas servicioListas) {
-    this.miGestionDelegateSeguridad = miGestionDelegateSeguridad;
+  public ServicioUsuario(DelegateUsuarioBrigde delegate, ServicioListas servicioListas) {
+    this.delegate = delegate;
     this.servicioListas = servicioListas;
   }
-  */
 
   public String getUsuarioLogueado() {
     return this.getUsuario().getNombreCalculado();
@@ -71,7 +69,7 @@ public class ServicioUsuario {
         .getPrincipal()).getUsername();
     TbUsuario user = null;
     try {
-      user = miGestionDelegateSeguridad.buscarTbUsuario(idUser);
+      user = delegate.buscarTbUsuario(idUser);
     } catch (Exception ex) {
       verlog.warn("getUsuario() --> Usuario No Encontrado", ex);
     }
@@ -84,7 +82,7 @@ public class ServicioUsuario {
     TbUsuario user;
     String email = "";
     try {
-      user = miGestionDelegateSeguridad.buscarTbUsuario(idUser);
+      user = delegate.buscarTbUsuario(idUser);
       email = user == null ? "" : user.getEmail();
     } catch (Exception ex) {
       verlog.warn("getEmailUsuario() --> Usuario No Encontrado", ex);
@@ -96,7 +94,7 @@ public class ServicioUsuario {
     String idUser = getIdUsuarioLogueadoTipoPlataforma();
     TbUsuario user = null;
     try {
-      user = miGestionDelegateSeguridad.buscarTbUsuario(idUser);
+      user = delegate.buscarTbUsuario(idUser);
     } catch (Exception ex) {
       verlog.warn("getUsuario() --> Usuario No Encontrado", ex);
     }
@@ -116,7 +114,7 @@ public class ServicioUsuario {
     String rpta = "SIN ZONAL";
     try {
       String idUser = getIdUsuarioLogueadoTipoPlataforma();
-      TbUsuarioZonal zonal = miGestionDelegateSeguridad.buscarZonalUsuario(idUser);
+      TbUsuarioZonal zonal = delegate.buscarZonalUsuario(idUser);
       List<TbDistrito> listadoDistritos = servicioListas.getListadoDistritos();
       for (TbDistrito tbDistrito : listadoDistritos) {
         if (tbDistrito.getTbDistritoPK().getIdProvincia() == zonal.getIdProvincia()
@@ -365,7 +363,7 @@ public class ServicioUsuario {
         if (st) {
           TbUsuario usuario;
           try {
-            usuario = miGestionDelegateSeguridad.buscarTbUsuario(authentication.getName().trim());
+            usuario = delegate.buscarTbUsuario(authentication.getName().trim());
           } catch (Exception ex) {
             usuario = null;
           }
@@ -395,10 +393,6 @@ public class ServicioUsuario {
     return pageTargetUrl;
   }
 
-  public SeguridadDelegate getMiGestionDelegateSeguridad() {
-    return miGestionDelegateSeguridad;
-  }
-
   public void setEntorno(String entorno) {
     this.entorno = entorno;
   }
@@ -410,7 +404,7 @@ public class ServicioUsuario {
   public TbUsuario getUsuario(String idUsuario) {
     TbUsuario user = null;
     try {
-      user = miGestionDelegateSeguridad.buscarTbUsuario(idUsuario);
+      user = delegate.buscarTbUsuario(idUsuario);
     } catch (Exception ex) {
       verlog.warn("getUsuario() --> Usuario No Encontrado", ex);
     }
@@ -422,8 +416,8 @@ public class ServicioUsuario {
 
     List<Usuario> listaUsuariosNotificar = null;
     try {
-      listaUsuariosNotificar = miGestionDelegateSeguridad.getListaUsuarioNotificar(
-          idTipoNotificacionT, idProvincia, idDistrito);
+      listaUsuariosNotificar = delegate.getListaUsuarioNotificar(idTipoNotificacionT, idProvincia,
+          idDistrito);
     } catch (Exception ex) {
       verlog.warn("getListaUsuarioNotificar() --> Lista de Usuario No Encontrado", ex);
     }
@@ -580,7 +574,7 @@ public class ServicioUsuario {
   public TbUsuario getUsuarioPorID(String idUser) {
     TbUsuario user = null;
     try {
-      user = miGestionDelegateSeguridad.buscarTbUsuario(idUser);
+      user = delegate.buscarTbUsuario(idUser);
     } catch (Exception ex) {
       verlog.warn("getUsuario() --> Usuario No Encontrado", ex);
     }
@@ -590,7 +584,7 @@ public class ServicioUsuario {
   public TbUsuarioZonal obtenerTbUsuarioZonal(String idUsuario) {
     TbUsuarioZonal tbUsuarioZonal = null;
     try {
-      tbUsuarioZonal = miGestionDelegateSeguridad.buscarZonalUsuario(idUsuario);
+      tbUsuarioZonal = delegate.buscarZonalUsuario(idUsuario);
     } catch (Exception e) {
       verlog.warn("obtenerTbUsuarioZonal() --> TbUsuarioZonal No Encontrado", e);
     }

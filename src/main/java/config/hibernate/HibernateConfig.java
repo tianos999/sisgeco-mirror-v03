@@ -1,81 +1,71 @@
 package config.hibernate;
 
 import java.util.Properties;
-import javax.naming.NamingException;
 import javax.sql.DataSource;
 import org.hibernate.SessionFactory;
 import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.context.annotation.Primary;
-import org.springframework.jndi.JndiObjectFactoryBean;
 import org.springframework.orm.hibernate5.HibernateTransactionManager;
 import org.springframework.orm.hibernate5.LocalSessionFactoryBean;
-import org.springframework.security.core.userdetails.UserDetailsService;
-import org.springframework.security.provisioning.InMemoryUserDetailsManager;
 import org.springframework.transaction.annotation.EnableTransactionManagement;
-import org.springframework.security.core.context.SecurityContextHolder;
-import org.springframework.security.core.userdetails.UserDetails;
-import org.thymeleaf.spring6.SpringTemplateEngine;
-import org.thymeleaf.templateresolver.ClassLoaderTemplateResolver;
 
 @Configuration
 @EnableTransactionManagement
 public class HibernateConfig {
 
+  @Primary
+  @Bean(name = "defaultSessionFactory")
+  public LocalSessionFactoryBean sfComercial(@Qualifier("comercialDs") DataSource ds) {
+    return buildFactory(ds, "comercial.entity", "comercial.pojo");
+  }
+
+  @Bean(name = "SessionFactoryProcesosComerciales")
+  public LocalSessionFactoryBean sfProcesos(@Qualifier("procesosDs") DataSource ds) {
+    return buildFactory(ds, "procesos.entity");
+  }
+
+  @Bean(name = "SessionFactoryReportes")
+  public LocalSessionFactoryBean sfReportes(@Qualifier("reportesDs") DataSource ds) {
+    return buildFactory(ds, "reportes.entity");
+  }
+
+  @Bean(name = "defaultSessionConsultasFactory")
+  public LocalSessionFactoryBean sfConsultas(@Qualifier("consultasDs") DataSource ds) {
+    return buildFactory(ds, "consultas.entity");
+  }
+
+  @Bean(name = "defaultSessionService")
+  public LocalSessionFactoryBean sfService(@Qualifier("serviceDs") DataSource ds) {
+    return buildFactory(ds, "service.entity");
+  }
+
+  @Bean(name = "SessionFactorySisgecoSeguridad")
+  public LocalSessionFactoryBean sfSeguridad(@Qualifier("seguridadDs") DataSource ds) {
+    return buildFactory(ds, "sisgeco.seguridad.entity", "sisgeco.seguridad.pojo");
+  }
+
   @Bean
-  public DataSource seguridadComercialDataSource() throws NamingException {
-    JndiObjectFactoryBean bean = new JndiObjectFactoryBean();
-    bean.setJndiName("java:comp/env/jdbc/seguridad_comercial");
-    bean.setProxyInterface(DataSource.class);
-    bean.setLookupOnStartup(false);
-    bean.afterPropertiesSet();
-    return (DataSource) bean.getObject();
-  }
-
-  @Bean(name = "defaultSessionFactorySeguridad")
-  public LocalSessionFactoryBean sessionFactorySeguridad(@Qualifier("seguridadDataSource") DataSource seguridadComercialDataSource) {
-    LocalSessionFactoryBean sessionFactory = new LocalSessionFactoryBean();
-    sessionFactory.setDataSource(seguridadComercialDataSource);
-    sessionFactory.setPackagesToScan("seguridad.entity", "seguridad.pojo");
-
-    Properties hibernateProperties = new Properties();
-    hibernateProperties.put("hibernate.dialect", "org.hibernate.dialect.PostgreSQLDialect");
-
-    sessionFactory.setHibernateProperties(hibernateProperties);
-    return sessionFactory;
+  public HibernateTransactionManager txComercial(
+      @Qualifier("defaultSessionFactory") SessionFactory sf) {
+    return new HibernateTransactionManager(sf);
   }
 
   @Bean
-  public HibernateTransactionManager transactionManagerSeguridad(
-		  @Qualifier("defaultSessionFactorySeguridad") SessionFactory defaultSessionFactorySeguridad) {
-    return new HibernateTransactionManager(defaultSessionFactorySeguridad);
-  }
-  
-  
-  /////////////// JAFETH
-  @Bean
-  public UserDetailsService userDetailsService() {
-      return null;
+  public HibernateTransactionManager txSeguridad(
+      @Qualifier("SessionFactorySisgecoSeguridad") SessionFactory sf) {
+    return new HibernateTransactionManager(sf);
   }
 
-	
-	@Bean
-	public ClassLoaderTemplateResolver templateResolver() {
-	    ClassLoaderTemplateResolver resolver = new ClassLoaderTemplateResolver();
-	    resolver.setPrefix("templates/");
-	    resolver.setSuffix(".html");
-	    resolver.setTemplateMode("HTML5");
-	    resolver.setCharacterEncoding("UTF-8");
-	    return resolver;
-	}
-	
-	@Bean
-	public SpringTemplateEngine templateEngine(ClassLoaderTemplateResolver templateResolver) {
-	    SpringTemplateEngine engine = new SpringTemplateEngine();
-	    engine.setTemplateResolver(templateResolver);
-	    return engine;
-	}
-	  /////////////// JAFETH
-  
+  private LocalSessionFactoryBean buildFactory(DataSource ds, String... packages) {
+    LocalSessionFactoryBean sf = new LocalSessionFactoryBean();
+    sf.setDataSource(ds);
+    sf.setPackagesToScan(packages);
+    Properties props = new Properties();
+    props.put("hibernate.dialect", "org.hibernate.dialect.PostgreSQLDialect");
+    props.put("hibernate.format_sql", "false");
+    sf.setHibernateProperties(props);
+    return sf;
+  }
 }

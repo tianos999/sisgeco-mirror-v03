@@ -277,7 +277,7 @@ function funcion_cargar_acPeriodos_procesados(){
                 height: 'auto',
                 rowNum: 10,
                 rowList: [10,20,30],
-                colNames:['PROVINCIA','DISTRITO', 'AÑO','MES','CATEGOR&Iacute;A','TOTAL'],
+                colNames:['PROVINCIA','DISTRITO', 'Aï¿½O','MES','CATEGOR&Iacute;A','TOTAL'],
                 colModel:[
                 {
                     name:'descripcion_provincia',
@@ -447,7 +447,7 @@ function prepararGrafico(){
 }
 
 function crearGrafico(row){
-    var ajaxloadin="<div class='divCargaChart'><p class='lblinfo2'>Construyendo Grafico...</p><p align='center' style='margin-top:150px;width=100%'><img src='imagenes/loading_ajax.gif'></p></div>";
+    var ajaxloadin="<div class='divCargaChart'><p class='lblinfo2'>Construyendo Grafico...</p><p align='center' style='margin-top:150px;width=100%'><img src='resources/imagenes/loading_ajax.gif'></p></div>";
 
     $.ajax({
         type: 'POST',

@@ -21,10 +21,10 @@ public class WebFlowConfig extends AbstractFlowConfiguration {
   @Bean
   public FlowDefinitionRegistry flowRegistry() {
     return getFlowDefinitionRegistryBuilder()
-        .setBasePath("/WEB-INF/jsp/flujo")
-        .addFlowLocation("/WEB-INF/jsp/flujo/mapa.xml", "sistemaComercial")
-        .addFlowLocation("/WEB-INF/jsp/flujo/sf_mant_tablas.xml", "sf_mant_tablas")
-        .addFlowLocation("/WEB-INF/jsp/flujo/sf_ingreso_servicios.xml", "sf_ingreso_servicios")
+        .setBasePath("/WEB-INF/jsp/flujo/")
+        .addFlowLocation("mapa.xml", "sistemaComercial")
+        .addFlowLocation("sf_mant_tablas.xml", "sf_mant_tablas")
+        .addFlowLocation("sf_ingreso_servicios.xml", "sf_ingreso_servicios")
         .build();
   }
 

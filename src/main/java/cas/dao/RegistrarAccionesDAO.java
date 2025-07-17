@@ -24,42 +24,20 @@ import pojo.TablaTemporal;
 import seguridad.servicios.ServicioUsuario;
 import sisgeco.seguridad.entity.TbSistema;
 
-
-/**
- *
- * @author JACOSTA
- */
 @Repository
 public class RegistrarAccionesDAO implements RegistrarAccionesDAOLocal {
 
-  private TbAccionFacadeLocal tbAccionFacadeLocal;
-  private ConsultaCASDAOLocal consultaCASDAOLocal;
-  private SessionFactory sesionFactorySeguridad;
+  private final TbAccionFacadeLocal tbAccionFacadeLocal;
+  private final SessionFactory sesionFactorySeguridad;
+  private final ServicioUsuario servicioUsuario;
+
   @Autowired
-  private ServicioUsuario servicioUsuario;
-
-  public TbAccionFacadeLocal getTbAccionFacadeLocal() {
-    return tbAccionFacadeLocal;
-  }
-
-  public void setTbAccionFacadeLocal(TbAccionFacadeLocal tbAccionFacadeLocal) {
+  public RegistrarAccionesDAO(TbAccionFacadeLocal tbAccionFacadeLocal,
+      SessionFactory sesionFactorySeguridad,
+      ServicioUsuario servicioUsuario) {
     this.tbAccionFacadeLocal = tbAccionFacadeLocal;
-  }
-
-  public ConsultaCASDAOLocal getConsultaCASDAOLocal() {
-    return consultaCASDAOLocal;
-  }
-
-  public void setConsultaCASDAOLocal(ConsultaCASDAOLocal consultaCASDAOLocal) {
-    this.consultaCASDAOLocal = consultaCASDAOLocal;
-  }
-
-  public SessionFactory getSesionFactorySeguridad() {
-    return sesionFactorySeguridad;
-  }
-
-  public void setSesionFactorySeguridad(SessionFactory sesionFactorySeguridad) {
     this.sesionFactorySeguridad = sesionFactorySeguridad;
+    this.servicioUsuario = servicioUsuario;
   }
 
   @Override
@@ -69,7 +47,7 @@ public class RegistrarAccionesDAO implements RegistrarAccionesDAOLocal {
   }
 
   @Override
-  public TbAccion findAccion(Session s, Object id) throws Exception {
+  public TbAccion findAccion(Session s, Object id) {
     return this.tbAccionFacadeLocal.find(s, id);
   }
 

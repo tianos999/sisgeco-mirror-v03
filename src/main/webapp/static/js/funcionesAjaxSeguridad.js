@@ -1,5 +1,5 @@
 //administracion Usuarios
-var ajaxloading = "<p class='lblinfo2' style='margin-top:100px;width=100%'>Cargando...</p><p align='center' ><img src='../imagenes/loading_ajax.gif'></p>";
+var ajaxloading = "<p class='lblinfo2' style='margin-top:100px;width=100%'>Cargando...</p><p align='center' ><img src='../resources/imagenes/loading_ajax.gif'></p>";
 var ajaxloading2 = "<p class='lblinfo2' style='margin-top:100px;width=100%;'>Cargando...</p><p align='center' ><img src='../imagenes/loading_process.gif'></p>";
 function funcion_ajax_cambiarContrasena(contrasena, numCambioContrasena)
 {

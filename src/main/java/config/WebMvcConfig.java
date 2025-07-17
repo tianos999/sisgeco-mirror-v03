@@ -6,12 +6,14 @@ import org.springframework.context.annotation.ComponentScan;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.scheduling.annotation.EnableAsync;
 import org.springframework.web.servlet.config.annotation.EnableWebMvc;
+import org.springframework.web.servlet.config.annotation.ResourceHandlerRegistry;
+import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
 import org.springframework.web.servlet.view.InternalResourceViewResolver;
 import org.springframework.web.servlet.view.JstlView;
+import org.thymeleaf.spring6.SpringTemplateEngine;
+import org.thymeleaf.templateresolver.ClassLoaderTemplateResolver;
 
-@Configuration
-@EnableWebMvc
-@EnableAsync
+
 @ComponentScan(basePackages = {
     "alertas",
     "analisisconsumos",
@@ -55,7 +57,10 @@ import org.springframework.web.servlet.view.JstlView;
     "to",
     "vma"
 })
-public class WebMvcConfig {
+@Configuration
+@EnableWebMvc
+@EnableAsync
+public class WebMvcConfig implements WebMvcConfigurer {
 
   @Bean
   public ContextoAplicacionAware miContextoAplicacionAware() {
@@ -70,5 +75,27 @@ public class WebMvcConfig {
     resolver.setSuffix(".jsp");
     resolver.setOrder(20);
     return resolver;
+  }
+
+  @Override
+  public void addResourceHandlers(ResourceHandlerRegistry registry) {
+    registry.addResourceHandler("/resources/**").addResourceLocations("/static/", "/public/");
+  }
+
+  @Bean
+  public ClassLoaderTemplateResolver templateResolver() {
+    ClassLoaderTemplateResolver resolver = new ClassLoaderTemplateResolver();
+    resolver.setPrefix("templates/");
+    resolver.setSuffix(".html");
+    resolver.setTemplateMode("HTML5");
+    resolver.setCharacterEncoding("UTF-8");
+    return resolver;
+  }
+
+  @Bean
+  public SpringTemplateEngine templateEngine(ClassLoaderTemplateResolver templateResolver) {
+    SpringTemplateEngine engine = new SpringTemplateEngine();
+    engine.setTemplateResolver(templateResolver);
+    return engine;
   }
 }

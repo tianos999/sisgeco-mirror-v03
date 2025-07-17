@@ -7,9 +7,39 @@
 <%@page contentType="text/html" pageEncoding="windows-1252"%>
 <%@taglib prefix="security" uri="http://www.springframework.org/security/tags" %>
 <!DOCTYPE html>
+
+
+
+<%-- JAFETH --%>
+<%-- JAFETH --%>
+    <a id="menuModulos" class="fg-button fg-button-icon-right ui-widget ui-state-default ui-corner-all" >
+        <img class="image_tab_menu" src="resources/imagenes/logo_16x16.png"><span class="ui-icon ui-icon-triangle-1-s">
+        </span>M&Oacute;DULOS
+    </a>
+    <div class="fgoculto">
+        <ul>
+          <li class="clSMn">
+              <a>MANTENIMIENTO DE TABLAS</a>
+              <ul>
+                 <li class="clIMn">
+                     <a>
+                     <input type='button' class='btnLink txtLabel' 
+                     	onclick="crearTabNuevo('accionMantenimientoBasesVenta', this.value);
+                             return false;" value='MANT. DE BASES VENTA'>
+                     </a>
+                 </li>
+              </ul>
+          </li>
+		</ul>
+    </div>
+<%-- JAFETH --%>
+<%-- JAFETH --%>
+
+
+
 <security:authorize access="hasRole('PERFIL_SISGECO')">
     <a id="menuModulos" class="fg-button fg-button-icon-right ui-widget ui-state-default ui-corner-all" >
-        <img class="image_tab_menu" src="imagenes/logo_16x16.png"><span class="ui-icon ui-icon-triangle-1-s">
+        <img class="image_tab_menu" src="resources/imagenes/logo_16x16.png"><span class="ui-icon ui-icon-triangle-1-s">
         </span>M&Oacute;DULOS</a>
     <div class="fgoculto">
         <ul>

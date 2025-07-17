@@ -28,23 +28,68 @@ public class WebAppInitializer implements WebApplicationInitializer {
   @Override
   public void onStartup(ServletContext servletContext) {
 
-    AnnotationConfigWebApplicationContext rootContext = new AnnotationConfigWebApplicationContext();
-    rootContext.register(
-        DataSourceConfig.class,
-        HibernateConfig.class,
-        SecurityConfig.class,
-        WebFlowConfig.class,
-        WebConfig.class
-    );
+	AnnotationConfigWebApplicationContext rootContext = new AnnotationConfigWebApplicationContext();
+	rootContext.register(
+		DataSourceConfig.class,
+		HibernateConfig.class, 
+		SecurityConfig.class,
+		WebFlowConfig.class
+		);
+
+	rootContext.scan(
+		"alertas",
+		"analisisconsumos",
+		"calidad",
+		"cas",
+		"catastro",
+		"cobranza",
+		"com",
+		"comercial",
+		"config",
+		"contabilidad",
+		"controlador",
+		"controlmedidores",
+		"ecoeficiencia",
+		"exceptions",
+		"facturacion",
+		"facturacionelectronica",
+		"filtros",
+		"gerencial",
+		"gisteco",
+		"helper",
+		"helperWeb", 
+		"herramientasdesarrollo", 
+		"incidencias", 
+		"mac", 
+		"medicion",
+		"micomet", 
+		"otass", 
+		"pojo", 
+		"recaudacion", 
+		"reclamos", 
+		"reportes", 
+		"resources", 
+		"seguridad",
+		"service", 
+		"servicio", 
+		"sisgeco", 
+		"sisgeco.seguridad.delegate", 
+		"tareasprogramada",
+		"tesoreria", 
+		"to", 
+		"vma"
+	);
 
     servletContext.addListener(new ContextLoaderListener(rootContext));
     servletContext.addListener(new MySessionListener());
     servletContext.addListener(new MyServletContextListener());
-    servletContext.addListener(new org.springframework.security.web.session.HttpSessionEventPublisher());
+    servletContext.addListener(
+        new org.springframework.security.web.session.HttpSessionEventPublisher());
 
     AnnotationConfigWebApplicationContext dispatcherContext = new AnnotationConfigWebApplicationContext();
     dispatcherContext.register(WebMvcConfig.class);
-    ServletRegistration.Dynamic dispatcher = servletContext.addServlet("dispatcher", new DispatcherServlet(dispatcherContext));
+    ServletRegistration.Dynamic dispatcher = servletContext.addServlet("dispatcher",
+        new DispatcherServlet(dispatcherContext));
     dispatcher.setLoadOnStartup(2);
     dispatcher.addMapping("/");
     //dispatcher.addMapping("/", "*.htm");
@@ -69,14 +114,16 @@ public class WebAppInitializer implements WebApplicationInitializer {
     sisgeco.addMapping("/sisgecosoa/SISGECOREMOTING");
     */
 
-    FilterRegistration.Dynamic securityFilter = servletContext.addFilter("springSecurityFilterChain", new DelegatingFilterProxy());
+    FilterRegistration.Dynamic securityFilter = servletContext.addFilter(
+        "springSecurityFilterChain", new DelegatingFilterProxy());
     securityFilter.addMappingForUrlPatterns(EnumSet.of(DispatcherType.REQUEST), false, "/*");
 
     CharacterEncodingFilter encodingFilter = new CharacterEncodingFilter("UTF8", true);
     servletContext.addFilter("SetCharacterEncodingFilter", encodingFilter)
         .addMappingForUrlPatterns(EnumSet.of(DispatcherType.REQUEST), false, "/*");
 
-    FilterRegistration.Dynamic navegadorFilter = servletContext.addFilter("filtroNavegador", new FiltroNavegador());
+    FilterRegistration.Dynamic navegadorFilter = servletContext.addFilter("filtroNavegador",
+        new FiltroNavegador());
     navegadorFilter.addMappingForUrlPatterns(EnumSet.of(DispatcherType.REQUEST), false, "/*");
 
     servletContext.setSessionTimeout(35);
@@ -85,6 +132,6 @@ public class WebAppInitializer implements WebApplicationInitializer {
 
     servletContext.setInitParameter("welcomeFile", "redirect.jsp");
   }
-  
+
 
 }
