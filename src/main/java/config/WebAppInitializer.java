@@ -28,17 +28,57 @@ public class WebAppInitializer implements WebApplicationInitializer {
   @Override
   public void onStartup(ServletContext servletContext) {
 
-    AnnotationConfigWebApplicationContext rootContext = new AnnotationConfigWebApplicationContext();
-    rootContext.register(DataSourceConfig.class, HibernateConfig.class, SecurityConfig.class,
-        WebFlowConfig.class);
+	AnnotationConfigWebApplicationContext rootContext = new AnnotationConfigWebApplicationContext();
+	rootContext.register(
+		DataSourceConfig.class,
+		HibernateConfig.class, 
+		SecurityConfig.class,
+		WebFlowConfig.class
+		);
 
-    rootContext.scan("alertas", "analisisconsumos", "calidad", "cas", "catastro", "cobranza", "com",
-        "comercial", "config", "contabilidad", "controlador", "controlmedidores", "ecoeficiencia",
-        "exceptions", "facturacion", "facturacionelectronica", "filtros", "gerencial", "gisteco",
-        "helper", "helperWeb", "herramientasdesarrollo", "incidencias", "mac", "medicion",
-        "micomet", "otass", "pojo", "recaudacion", "reclamos", "reportes", "resources", "seguridad",
-        "service", "servicio", "sisgeco", "sisgeco.seguridad.delegate", "tareasprogramada",
-        "tesoreria", "to", "vma");
+	rootContext.scan(
+		"alertas",
+		"analisisconsumos",
+		"calidad",
+		"cas",
+		"catastro",
+		"cobranza",
+		"com",
+		"comercial",
+		"config",
+		"contabilidad",
+		"controlador",
+		"controlmedidores",
+		"ecoeficiencia",
+		"exceptions",
+		"facturacion",
+		"facturacionelectronica",
+		"filtros",
+		"gerencial",
+		"gisteco",
+		"helper",
+		"helperWeb", 
+		"herramientasdesarrollo", 
+		"incidencias", 
+		"mac", 
+		"medicion",
+		"micomet", 
+		"otass", 
+		"pojo", 
+		"recaudacion", 
+		"reclamos", 
+		"reportes", 
+		"resources", 
+		"seguridad",
+		"service", 
+		"servicio", 
+		"sisgeco", 
+		"sisgeco.seguridad.delegate", 
+		"tareasprogramada",
+		"tesoreria", 
+		"to", 
+		"vma"
+	);
 
     servletContext.addListener(new ContextLoaderListener(rootContext));
     servletContext.addListener(new MySessionListener());

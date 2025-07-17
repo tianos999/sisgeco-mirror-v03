@@ -13,6 +13,50 @@ import org.springframework.web.servlet.view.JstlView;
 import org.thymeleaf.spring6.SpringTemplateEngine;
 import org.thymeleaf.templateresolver.ClassLoaderTemplateResolver;
 
+
+@ComponentScan(basePackages = {
+    "alertas",
+    "analisisconsumos",
+    "calidad",
+    "cas",
+    "catastro",
+    "cobranza",
+    "com",
+    "comercial",
+    "config",
+    "contabilidad",
+    "controlador",
+    "controlmedidores",
+    "ecoeficiencia",
+    "exceptions",
+    "facturacion",
+    "facturacionelectronica",
+    "filtros",
+    "gerencial",
+    "gisteco",
+    "helper",
+    "helperWeb",
+    "herramientasdesarrollo",
+    "incidencias",
+    "mac",
+    "medicion",
+    "micomet",
+    "otass",
+    "pojo",
+    "recaudacion",
+    "reclamos",
+    "reportes",
+    "resources",
+    "seguridad",
+    "service",
+    "servicio",
+    "sisgeco",
+    "sisgeco.seguridad.delegate",
+    "tareasprogramada",
+    "tesoreria",
+    "to",
+    "vma"
+})
 @Configuration
 @EnableWebMvc
 @EnableAsync

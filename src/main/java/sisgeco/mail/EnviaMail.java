@@ -63,17 +63,13 @@ public class EnviaMail {
 
     public boolean conectarServidorMail() {
         try {
-            //if (session != null && (session.getStore() != null && session.getStore().isConnected())) return true;            
             this.session = Session.getInstance(props, new Authenticator() {
                 @Override
                 protected PasswordAuthentication getPasswordAuthentication() {
                     //return new PasswordAuthentication(usuario, password); // JAFETH
                 	return null;
                 }  
-            });           
-            //verlog.info("correo autenticacion: " + usuario);
-        /*}catch (NoSuchProviderException e) {
-            verlog.warn("conectarServidorMail:****PROVEEDOR NO ENCONTRADO: ", e.toString());*/
+            });
         } catch (Exception e) {
             verlog.warn("conectarServidorMail:****EXCEPTION GENERAL: ", e);
         }

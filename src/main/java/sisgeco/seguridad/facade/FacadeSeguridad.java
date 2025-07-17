@@ -7,6 +7,7 @@ package sisgeco.seguridad.facade;
 import java.util.ArrayList;
 import java.util.List;
 
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.core.GrantedAuthority;
 import org.springframework.stereotype.Service;
 
@@ -35,6 +36,9 @@ import to.TO_UserSistema;
 @Service
 public class FacadeSeguridad implements FacadeSeguridadLocal {
 
+	@Autowired
+	public BussinessSeguridadLocal bussinessStmasLocal;
+	
   @Override
   public TbSistema buscarTbSistema(int codigo) throws Exception {
     return bussinessStmasLocal.buscarTbSistema(codigo);
@@ -109,9 +113,7 @@ public class FacadeSeguridad implements FacadeSeguridadLocal {
   public boolean actualizaUsuario(TbUsuario tbUsuario) throws Exception {
     return bussinessStmasLocal.actualizaUsuario(tbUsuario);
   }
-
-  public BussinessSeguridadLocal bussinessStmasLocal;
-
+  
   public BussinessSeguridadLocal getBussinessStmasLocal() {
     return bussinessStmasLocal;
   }

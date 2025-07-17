@@ -23,11 +23,6 @@
                                         return false;" value='SOLICITUD DE SERVICIO DE FACTIBILIDAD'></a>
                             </li>
                         </security:authorize>
-                        <%--<security:authorize access="hasRole('PERFIL_MAC_INGSOLACCSER')">
-                                                                                        <li class="clIMn">
-                                                                                            <a><input type='button' id='INI_btn_IngSolSer' class='btnLink txtLabel' onclick="crearTabNuevo('accionIngresarSolicitudServicios',this.value);return false;" value='SOLICITUD DE SERVICIO COLATERAL'></a>
-                                                                                        </li>
-                        </security:authorize>--%>
                         <security:authorize access="hasRole('PERFIL_MAC_INGSOLSERVCOLA')">
                             <li class="clIMn">
                                 <a><input type='button' class='btnLink txtLabel' onclick="crearTabNuevo('accionIngresarSolicitudColateral', this.value);

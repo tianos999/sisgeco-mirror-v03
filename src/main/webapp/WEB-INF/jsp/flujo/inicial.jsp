@@ -9,52 +9,52 @@
     <head>
         <title>.::Sistema Comercial EPS-GRAU::.</title>
         <%@include file="param.jsp" %>
-        <script src="js/jquery-1.5.min.js?1.0.9" type="text/javascript"></script>
-        <script src="js/jquery-ui-1.8.20.min.js?1.0.9" type="text/javascript" ></script>
-        <script src="js/autocomplete/selectFirst.js?1.0.9" type="text/javascript" ></script>
-        <script src="js/jqgrid/grid.locale-es.js?1.0.9" type="text/javascript"></script>
-        <script src="js/jqgrid/jquery.jqGrid.min.js?1.0.9" type="text/javascript"></script>
-        <!--<script src="js/jqgrid/jquery.jqGrid.min4.4.3.js?1.0.9" type="text/javascript"></script>-->
-        <!--<script src="js/jqgrid/jquery.jqGrid.min4.6.0.js?1.0.9" type="text/javascript"></script>-->
+        <script src="resources/js/jquery-1.5.min.js?1.0.9" type="text/javascript"></script>
+        <script src="resources/js/jquery-ui-1.8.20.min.js?1.0.9" type="text/javascript" ></script>
+        <script src="resources/js/autocomplete/selectFirst.js?1.0.9" type="text/javascript" ></script>
+        <script src="resources/js/jqgrid/grid.locale-es.js?1.0.9" type="text/javascript"></script>
+        <script src="resources/js/jqgrid/jquery.jqGrid.min.js?1.0.9" type="text/javascript"></script>
+        <!--<script src="resources/js/jqgrid/jquery.jqGrid.min4.4.3.js?1.0.9" type="text/javascript"></script>-->
+        <!--<script src="resources/js/jqgrid/jquery.jqGrid.min4.6.0.js?1.0.9" type="text/javascript"></script>-->
         
-        <script src="js/jquery.filestyle.js?1.0.9" type="text/javascript"></script>
-        <script src="js/menu/fg.menu.js?1.0.9" type="text/javascript"></script>
-        <script src="js/jprintarea.js?1.0.9" type="text/javascript"></script>
-        <script src="js/json2.js?1.0.9" type="text/javascript"></script>
-        <script src="js/file/jquery-custom-file-input.js?1.0.9" type="text/javascript"></script>
-        <script src="js/download_ajax.js?1.0.9" type="text/javascript"></script>
-        <script src="js/jquery.blockUI.js?1.0.9" type="text/javascript"></script>
-        <script src="js/jalert/jquery.alerts.js?1.0.9" type="text/javascript"></script>
-        <script src="js/jquery.client.js?1.0.9" type="text/javascript"></script>
-        <script src="js/funcionesGenerales.js?1.0.9" type="text/javascript"></script>
-        <script src="js/funcionesSisgeco.js?1.0.9" type="text/javascript"></script>
-        <script src="js/funcionesAjaxListas.js?1.0.9" type="text/javascript"></script>
-        <!--<script src="js/funcionesRefacturarRecibosNegociacion.js?1.0.9" type="text/javascript"></script>-->
-        <script src="js/jquery.maskedinput-1.2.2.min.js?1.0.9" type="text/javascript"></script>
-        <script src="js/jvalidate/jquery.delegate.js?1.0.9" type="text/javascript"></script>
-        <script src="js/jvalidate/jquery.validate.pack.js?1.0.9" type="text/javascript"></script>
-        <script src="js/jvalidate/additional-methods.js?1.0.9" type="text/javascript"></script>
-        <script src="js/jquery.addslashes.js?1.0.9" type="text/javascript"></script>
-        <script src="js/ui.tabs.closable.min.js?1.0.9" type="text/javascript"></script>
-        <script src="js/jquery.ui.datepicker-es.js?1.0.9" type="text/javascript"></script>
-        <script src="js/upload_ajax.js?1.0.9" type="text/javascript"></script>
-        <script src="js/printJQGrid.js?1.0.9" type="text/javascript"></script>
-        <script src="js/jquery.clockpick.1.2.9.min.js?1.0.9" type="text/javascript"></script>
-        <script type='text/javascript' src='dwr/engine.js?1.0.9'></script>
-        <script type='text/javascript' src='dwr/interface/metodosJava.js?1.0.9'></script>
-        <script src="js/unicasesioncontrol.js?1.0.9" type="text/javascript"></script>
-        <script src="js/jsmodal.js?1.0.9" type="text/javascript"></script>
-        <script src="js/jquery.contextmenu.r2.min.js?1.0.9" type="text/javascript"></script>
+        <script src="resources/js/jquery.filestyle.js?1.0.9" type="text/javascript"></script>
+        <script src="resources/js/menu/fg.menu.js?1.0.9" type="text/javascript"></script>
+        <script src="resources/js/jprintarea.js?1.0.9" type="text/javascript"></script>
+        <script src="resources/js/json2.js?1.0.9" type="text/javascript"></script>
+        <script src="resources/js/file/jquery-custom-file-input.js?1.0.9" type="text/javascript"></script>
+        <script src="resources/js/download_ajax.js?1.0.9" type="text/javascript"></script>
+        <script src="resources/js/jquery.blockUI.js?1.0.9" type="text/javascript"></script>
+        <script src="resources/js/jalert/jquery.alerts.js?1.0.9" type="text/javascript"></script>
+        <script src="resources/js/jquery.client.js?1.0.9" type="text/javascript"></script>
+        <script src="resources/js/funcionesGenerales.js?1.0.9" type="text/javascript"></script>
+        <script src="resources/js/funcionesSisgeco.js?1.0.9" type="text/javascript"></script>
+        <script src="resources/js/funcionesAjaxListas.js?1.0.9" type="text/javascript"></script>
+        <!--<script src="resources/js/funcionesRefacturarRecibosNegociacion.js?1.0.9" type="text/javascript"></script>-->
+        <script src="resources/js/jquery.maskedinput-1.2.2.min.js?1.0.9" type="text/javascript"></script>
+        <script src="resources/js/jvalidate/jquery.delegate.js?1.0.9" type="text/javascript"></script>
+        <script src="resources/js/jvalidate/jquery.validate.pack.js?1.0.9" type="text/javascript"></script>
+        <script src="resources/js/jvalidate/additional-methods.js?1.0.9" type="text/javascript"></script>
+        <script src="resources/js/jquery.addslashes.js?1.0.9" type="text/javascript"></script>
+        <script src="resources/js/ui.tabs.closable.min.js?1.0.9" type="text/javascript"></script>
+        <script src="resources/js/jquery.ui.datepicker-es.js?1.0.9" type="text/javascript"></script>
+        <script src="resources/js/upload_ajax.js?1.0.9" type="text/javascript"></script>
+        <script src="resources/js/printJQGrid.js?1.0.9" type="text/javascript"></script>
+        <script src="resources/js/jquery.clockpick.1.2.9.min.js?1.0.9" type="text/javascript"></script>
+        <script type='text/javascript' src='resources/dwr/engine.js?1.0.9'></script>
+        <script type='text/javascript' src='resources/dwr/interface/metodosJava.js?1.0.9'></script>
+        <script src="resources/js/unicasesioncontrol.js?1.0.9" type="text/javascript"></script>
+        <script src="resources/js/jsmodal.js?1.0.9" type="text/javascript"></script>
+        <script src="resources/js/jquery.contextmenu.r2.min.js?1.0.9" type="text/javascript"></script>
         <script src="https://cdn.sheetjs.com/xlsx-0.20.0/package/dist/xlsx.full.min.js"></script>
 
-        <link href='imagenes/logo.ico' rel='shortcut icon' type='image/x-icon'/>
-        <link rel="stylesheet" type="text/css" media="screen" href="css/redmond/jquery-ui-1.8.10.custom.css?1.0.9" />
-        <link rel="stylesheet" type="text/css" media="screen" href="css/ui.jqgrid.css?1.0.9" />
-        <link rel="stylesheet" href="css/menu/fg.menu.css?1.0.9"/>
-        <link rel="stylesheet" href="css/sisgeco.css?1.0.9"/>
-        <link rel="stylesheet" href="css/jalert/jquery.alerts.css?1.0.9"/>
-        <link rel="stylesheet" href="css/clockpick.css?1.0.9" type="text/css">
-        <link rel="stylesheet" href="css/jsmodal.css?1.0.9" type="text/css">
+        <link href='resources/imagenes/logo.ico' rel='shortcut icon' type='image/x-icon'/>
+        <link rel="stylesheet" type="text/css" media="screen" href="resources/css/redmond/jquery-ui-1.8.10.custom.css?1.0.9" />
+        <link rel="stylesheet" type="text/css" media="screen" href="resources/css/ui.jqgrid.css?1.0.9" />
+        <link rel="stylesheet" href="resources/css/menu/fg.menu.css?1.0.9"/>
+        <link rel="stylesheet" href="resources/css/sisgeco.css?1.0.9"/>
+        <link rel="stylesheet" href="resources/css/jalert/jquery.alerts.css?1.0.9"/>
+        <link rel="stylesheet" href="resources/css/clockpick.css?1.0.9" type="text/css">
+        <link rel="stylesheet" href="resources/css/jsmodal.css?1.0.9" type="text/css">
 
         <security:authorize access="hasRole('PERFIL_SISGECO')">
             <%@include file="menu/inicial_menu_SISGECO_js.jsp" %>
@@ -83,6 +83,13 @@
                     <security:authorize access="hasRole('PERFIL_SISGECO')">
                         <%@include file="menu/inicial_menu_SISGECO.jsp" %>
                     </security:authorize>
+                    
+                    <%-- JAFETH --%>
+					<%-- JAFETH --%>
+                    <%@include file="menu/inicial_menu_SISGECO.jsp" %>
+                    <%-- JAFETH --%>
+                    <%-- JAFETH --%>
+                    
                 </td>
             </tr>
         </table>

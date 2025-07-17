@@ -35,10 +35,12 @@ public class MyAuthenticationProvider extends AbstractUserDetailsAuthenticationP
   private static final Logger verlog = LoggerFactory.getLogger(MyAuthenticationProvider.class);
 
   @Autowired
-  public MyAuthenticationProvider(MyUserDetailsService userDetailsService,
+  public MyAuthenticationProvider(
       BusinessPagosLocal businessPagos, PasswordEncoder passwordEncoder,
-      SeguridadDelegate gestionDelegate) {
-    this.myUserDetailsService = userDetailsService;
+      SeguridadDelegate gestionDelegate,
+      MyUserDetailsService myUserDetailsService) {
+	  
+    this.myUserDetailsService = myUserDetailsService;
     this.gestionDelegate = gestionDelegate;
     this.businessPagos = businessPagos;
     this.passwordEncoder = passwordEncoder;

@@ -26,7 +26,7 @@ public class MyUserDetailsService implements UserDetailsService {
     this.gestionDelegate = gestionDelegate;
   }
 
-  @Transactional(readOnly = true)
+  //@Transactional(readOnly = true)
   @Override
   public UserDetails loadUserByUsername(String username)
       throws UsernameNotFoundException, DataAccessException {

@@ -25,7 +25,7 @@ public class MyAuthenticationSuccessHandler extends SimpleUrlAuthenticationSucce
   public void onAuthenticationSuccess(HttpServletRequest request, HttpServletResponse response,
       Authentication authentication) throws IOException {
     String pageTargetUrl = "";
-    pageTargetUrl = servicioUsuario.pageTargetUrl(authentication, request);
+    pageTargetUrl = "sistemaComercial.htm"; // servicioUsuario.pageTargetUrl(authentication, request); // JAFETH
     response.sendRedirect(request.getContextPath() + "/" + pageTargetUrl);
   }
 }

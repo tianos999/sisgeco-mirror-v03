@@ -41,16 +41,28 @@
                     <div>
                         <div id="div_login_logo" style=""></div>
                         <div id="div_login">
-                            <form action="seguridad" method="POST" name="formLogin" id="formLogin" >
+                            <form action="/SistemaComercialEPS/do-login" method="POST" name="formLogin" id="formLogin" >
                                 <table align="center" cellspacing="2"  cellpading="1">
                                     <tr><td align="center"  colspan="2" height="20px"><div id="mensaje_login" class="lbinfo">INGRESE SU NOMBRE DE USUARIO Y CONTRASE&Ntilde;A</div><td></tr>
-                                    <tr><td><table cellspacing="5"   cellpading="5" align="center">
-                                                <tr><td align="left">USUARIO</td><td><input autofocus placeholder="INGRESE SU USUARIO" type='text' id="txtUsuario_Login" name='j_username' size="25" onkeypress="return permite(event, 'num_car')" maxlength="8" value='<c:if test="${not empty param.badCredentials}"><c:out value="${SPRING_SECURITY_LAST_USERNAME}"/></c:if>'/></td></tr>
-                                                    <tr><td align="left">PASSWORD</td><td><input placeholder="INGRESE SU CONTRASE&Ntilde;A" type='password' id="txtPassword_Login" name='j_password' size="25" maxlength="20" onkeypress="return permite(event, 'num_car');" /></td></tr>
-                                                </table>
+                                    <tr><td>
+                                    <table cellspacing="5"   cellpading="5" align="center">
+                                            <tr><td align="left">USUARIO</td><td>
+                                            <input autofocus placeholder="INGRESE SU USUARIO" 
+                                            	type='text' id="txtUsuario_Login" name='username' 
+                                            	size="25" onkeypress="return permite(event, 'num_car')" 
+                                            	maxlength="8" value='<c:if test="${not empty param.badCredentials}">
+                                            	<c:out value="${SPRING_SECURITY_LAST_USERNAME}"/></c:if>'/>
+                                            	</td></tr>
+                                            	
+                                            <tr><td align="left">PASSWORD</td><td>
+                                            	<input placeholder="INGRESE SU CONTRASE&Ntilde;A" type='password' 
+                                            	id="txtPassword_Login" name='password' size="25" maxlength="20" 
+                                            	onkeypress="return permite(event, 'num_car');" />
+                                          	</td></tr>
+                                            </table>
                                             </td></tr>
                                         <tr><td  align="center" colspan="2">
-                                                <button type="button" id="btnIngresar_Login" name="btnIngresar_Login"  >INGRESAR</button>
+                                                <button type="submit" id="btnIngresar_Login" name="btnIngresar_Login"  >INGRESAR</button>
                                                 <!-- input type="reset"  id="btnReset_Login" name="btnReset_Login"  value="Limpiar"/ -->
                                                 <button type="button" id="btnOlvidoContrasena_Login" name="btnOlvidoContrasena_Login"  >&iquest;Olvid&oacute; Contrase&ntilde;a?</button>
                                             </td></tr>

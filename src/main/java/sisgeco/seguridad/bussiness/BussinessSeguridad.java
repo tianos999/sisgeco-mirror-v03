@@ -16,6 +16,7 @@ import org.hibernate.Session;
 import org.hibernate.Transaction;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.core.GrantedAuthority;
 import org.springframework.stereotype.Service;
 import pojo.Usuario;
@@ -47,6 +48,9 @@ import to.TO_UserSistema;
 @Service
 public class BussinessSeguridad implements BussinessSeguridadLocal {
 
+	@Autowired
+	public DaoSeguridadLocal daoStmasLocal;
+	
   @Override
   public TbSistema buscarTbSistema(Integer codigo) {
     Session s = null;
@@ -790,8 +794,6 @@ public class BussinessSeguridad implements BussinessSeguridadLocal {
     }
     return rpta;
   }
-
-  public DaoSeguridadLocal daoStmasLocal;
 
   public DaoSeguridadLocal getDaoStmasLocal() {
     return daoStmasLocal;

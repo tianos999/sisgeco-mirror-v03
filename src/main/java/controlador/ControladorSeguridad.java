@@ -51,13 +51,9 @@ public class ControladorSeguridad {
     @Autowired
     private EnviaMail mensajero;
     
-       
-    @RequestMapping(value = "/login.htm")
+    @RequestMapping(value = "/login.htm", method = RequestMethod.GET)
     public String PageLogin(ModelMap model, HttpServletRequest request) throws Exception {
-        String pagina = "/login";
-        //   SecurityContext contexto =(SecurityContext)request.getSession().getAttribute("SPRING_SECURITY_CONTEXT");
-//        Authentication a = SecurityContextHolder.getContext().getAuthentication();
-        return pagina;
+    	return "/login";
     }
 
     @RequestMapping(value = "/redirectSession.htm")

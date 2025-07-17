@@ -1,6 +1,6 @@
 var mensajeCargando='CARGANDO DATOS ...';
 var mensaBAmin='La cantidad m\xEDnima de d\xEDgitos del c\xF3digo del Medidor es 6';
-var ajaxloading="<p class='lblinfo2' style='margin-top:100px;width:100%;'>Cargando...</p><p align='center' ><img src='imagenes/loading_ajax.gif'></p>";
+var ajaxloading="<p class='lblinfo2' style='margin-top:100px;width:100%;'>Cargando...</p><p align='center' ><img src='resources/imagenes/loading_ajax.gif'></p>";
 var ajaxloadingProceso="<p class='lblinfo2' style='margin-top:100px;width:100%;'>Procesando...</p><p align='center'><img src='imagenes/loading_process.gif'></p>";
 var ajaxloadingTabla = "<p align='center' style='margin-top:50px;'><img src='imagenes/loading_grid.gif'></p>";  
 var mensajeNoEncontrado ="<p></p><b>ERROR : ENLACE NO ENCONTRADO</b><br/><img src='imagenes/warning.jpg' width='250'>";
@@ -334,7 +334,7 @@ function mdch(componente,op){
  *@description Funcion que deshabilita los tabs 
  *@augments
  *@param tab idTab 
- *@param tabsDeshabilitar indices de tabs deshabilitar, si arrray es vacío entonces se habilitan todos
+ *@param tabsDeshabilitar indices de tabs deshabilitar, si arrray es vacï¿½o entonces se habilitan todos
  */
 function dhTabs(tab, tabsDeshabilitar){
     $(tab).tabs({
@@ -914,7 +914,7 @@ function checkChangeAutoIncluyentes(check1 , check2, visceversa, soloHabilitados
         }else{
             $(check2).attr("checked",false);
         }
-        if(soloHabilitados === true){ //aunque se haga check true antes, aquí se revierte eso si el componente no esta habilitado
+        if(soloHabilitados === true){ //aunque se haga check true antes, aquï¿½ se revierte eso si el componente no esta habilitado
             if($(check1).is(':disabled')) $(check1).attr("checked",false);
             if($(check2).is(':disabled')) $(check2).attr("checked",false);
         }
@@ -1018,7 +1018,7 @@ function creaArrayGroupHeader(objeto){
  * @param numDecimal: numero de decimales
  * @example 
  * var x = toNum("5.7",2);
- * x --> tendrá el valor de "5.70" 
+ * x --> tendrï¿½ el valor de "5.70" 
  */
 function toNum(val, numDecimal){
     var n = Number(val.toString());

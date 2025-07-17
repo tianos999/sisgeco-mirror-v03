@@ -3,6 +3,7 @@ package config.security;
 import java.util.Collections;
 import java.util.Map;
 import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.ComponentScan;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.ProviderManager;
@@ -20,36 +21,106 @@ import seguridad.servicios.MyAuthenticationFailureHandler;
 import seguridad.servicios.MyAuthenticationProvider;
 import seguridad.servicios.MyAuthenticationSuccessHandler;
 
+
+@ComponentScan(basePackages = {
+    "alertas",
+    "analisisconsumos",
+    "calidad",
+    "cas",
+    "catastro",
+    "cobranza",
+    "com",
+    "comercial",
+    "config",
+    "contabilidad",
+    "controlador",
+    "controlmedidores",
+    "ecoeficiencia",
+    "exceptions",
+    "facturacion",
+    "facturacionelectronica",
+    "filtros",
+    "gerencial",
+    "gisteco",
+    "helper",
+    "helperWeb",
+    "herramientasdesarrollo",
+    "incidencias",
+    "mac",
+    "medicion",
+    "micomet",
+    "otass",
+    "pojo",
+    "recaudacion",
+    "reclamos",
+    "reportes",
+    "resources",
+    "seguridad",
+    "service",
+    "servicio",
+    "sisgeco",
+    "sisgeco.seguridad.delegate",
+    "tareasprogramada",
+    "tesoreria",
+    "to",
+    "vma"
+})
 @Configuration
 @EnableWebSecurity
 @EnableMethodSecurity(securedEnabled = true)
 public class SecurityConfig {
 
-  @Bean
-  public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
-    http.authorizeHttpRequests(auth -> auth.requestMatchers("/seguridad/**").hasRole("ADMUSU")
-            .requestMatchers("/seguridadComercial/**").hasRole("SISGECO")
-            .requestMatchers("/reportes/**").hasRole("SISGECO").requestMatchers("/login.htm")
-            .permitAll().requestMatchers("/cambiarContrasena.htm").hasAnyRole("SISGECO", "ANONYMOUS")
-            .requestMatchers("/libre/**").hasAnyRole("ANONYMOUS")
-            .requestMatchers("/cambiarContrasena_.htm").hasAnyRole("ANONYMOUS")
-            .requestMatchers("/flujo/**").hasRole("SISGECO").requestMatchers("/sistemaComercial.htm")
-            .hasRole("SISGECO").requestMatchers("/redirectSession.htm").hasAnyRole("ANONYMOUS")
-            .requestMatchers("/cometajax").hasAnyRole("ANONYMOUS").requestMatchers("/sisgecosoa/**")
-            .access(new WebExpressionAuthorizationManager(
-                "hasRole('ROLE_ANONYMOUS') and hasIpAddress('127.0.0.1')")).anyRequest()
-            .authenticated()).formLogin(form -> form.loginPage("/redirectSession.htm")
-            .successHandler(authenticationSuccessHandler())
-            .failureHandler(authenticationFailureHandler()))
-        .logout(logout -> logout.logoutUrl("/salirsistema.htm").logoutSuccessUrl("/login.htm"))
-        .exceptionHandling(ex -> ex.accessDeniedPage("/error.htm?sinacceso=true"))
-        .sessionManagement(session -> session.maximumSessions(1).expiredUrl("/login.htm"));
-    return http.getOrBuild();
-  }
+	@Bean
+	public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
+		http
+			.csrf().disable()
+			.authorizeHttpRequests(auth -> auth
+
+			.anyRequest().permitAll()
+			
+				/*
+			.requestMatchers("/seguridad/**").hasRole("ADMUSU")
+			.requestMatchers("/seguridadComercial/**").hasRole("SISGECO")
+			.requestMatchers("/reportes/**").hasRole("SISGECO")
+			.requestMatchers("/login.htm").permitAll()
+			.requestMatchers("/cambiarContrasena.htm").hasAnyRole("SISGECO", "ANONYMOUS")
+			.requestMatchers("/libre/**").hasAnyRole("ANONYMOUS")
+			.requestMatchers("/cambiarContrasena_.htm").hasAnyRole("ANONYMOUS")
+			.requestMatchers("/flujo/**").hasRole("SISGECO")
+			.requestMatchers("/sistemaComercial.htm").hasRole("SISGECO")
+			.requestMatchers("/redirectSession.htm").hasAnyRole("ANONYMOUS")
+			.requestMatchers("/cometajax").hasAnyRole("ANONYMOUS")
+			.requestMatchers("/sisgecosoa/**").access(new WebExpressionAuthorizationManager(
+				"hasRole('ROLE_ANONYMOUS') and hasIpAddress('127.0.0.1')")
+			).anyRequest()
+			.authenticated()
+			*/
+		)
+		.formLogin(form -> form
+			.loginPage("/redirectSession.htm")
+			.loginProcessingUrl("/do-login")
+			.defaultSuccessUrl("/sistemaComercial.htm", true)
+			.successHandler(authenticationSuccessHandler())
+			.failureHandler(authenticationFailureHandler())
+			.permitAll()
+		)
+		.logout(logout -> logout
+			.logoutUrl("/salirsistema.htm")
+			.logoutSuccessUrl("/login.htm")
+		)
+		.exceptionHandling(ex -> ex
+			.accessDeniedPage("/error.htm?sinacceso=true")
+		)
+		.sessionManagement(session -> session
+			.maximumSessions(1)
+			.expiredUrl("/login.htm")
+		);
+		
+		return http.getOrBuild();
+	}
 
   @Bean
-  public AuthenticationManager authenticationManager(
-      MyAuthenticationProvider authenticationProvider) {
+  public AuthenticationManager authenticationManager(MyAuthenticationProvider authenticationProvider) {
     return new ProviderManager(Collections.singletonList(authenticationProvider));
   }
 
