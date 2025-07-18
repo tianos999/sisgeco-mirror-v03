@@ -296,7 +296,9 @@ public class AdministrarSolicitudesDAO implements AdministrarSolicitudesDAOLocal
 		boolean validacion = false;
 		try {
 			validacion = s.createNativeQuery("select f_tiene_asiento_servicio(?) ", Boolean.class)
-					.setParameter(1, numServicio).uniqueResultOptional().orElse(false);
+				.setParameter(1, numServicio)
+				.uniqueResultOptional()
+				.orElse(false);
 		} catch (RuntimeException e) {
 			verlog.warn("AdministrarSolicitudesDAO-------->" + e.getMessage());
 			throw e;

@@ -42,11 +42,13 @@ public class ControladorSeguridad {
 
     @Autowired
     private SeguridadDelegate gestionDelegate;
+    @Autowired
     private servicioListas servicioListas;
+    @Autowired
     private servicio.ServicioListas myServicioListas;
-//    private List<TbDistrito> listadoDistritos;
     @Autowired
     private ServicioUsuario servicioUsuario;
+    @Autowired
     private ServicioMail mail;
     @Autowired
     private EnviaMail mensajero;

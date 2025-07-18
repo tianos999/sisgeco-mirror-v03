@@ -4929,7 +4929,6 @@ http://www.springframework.org/schema/webflow/spring-webflow-2.0.xsd">
             <set name="viewScope.fechaInicial" value="requestParameters.fechaInicial"/>
             <set name="viewScope.fechaFinal" value="requestParameters.fechaFinal"/>
             <evaluate expression="myServicioListas.buscarOTArea(viewScope.idArea)" result="viewScope.area" />
-            <!--<evaluate expression="myDelegateMAC.alertarSolicitudesPendientes(viewScope.idArea)" result="viewScope.solicitudesPendientes" />-->
             <evaluate expression="myJSON.toJSON(myUtiles_Convert_Entidad_TO.convierteProvinciasATO(myServicioFiltrarListas.obtenerTodosProvincias(flowScope.usuarioProvincia))).toString()" result="viewScope.listaProvincias"/>
         </on-entry>
         <transition on="accioncargasolicitudrecorrido" to="recorridoSolicitud"/>

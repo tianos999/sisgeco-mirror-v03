@@ -50,7 +50,7 @@ import org.springframework.stereotype.Service;
 import pojo.ConvenioEncargatura;
 import pojo.DesagueIndustrial;
 
-@Service
+@Service("myServicioListas")
 public class ServicioListas {
 
     private GestionDelegate gd;

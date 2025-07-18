@@ -127,8 +127,10 @@ import to.TO_TbSeguimientoSolicitud;
  */
 @Service
 public class BussinessSolicitudes implements BussinessSolicitudesLocal {
-
+	
+	@Autowired
 	private AdministrarSolicitudesDAOLocal administrarSolicitudesDAOLocal;
+	@Autowired
 	private AdministrarFactibilidadDAOLocal administrarFactibilidadDAOLocal;
 	@Autowired
 	private ServicioParametros servicioParametros;
