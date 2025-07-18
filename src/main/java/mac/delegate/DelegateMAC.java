@@ -12,6 +12,7 @@ import java.util.List;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
+import org.springframework.webflow.core.collection.LocalAttributeMap;
 
 import comercial.entity.TbCartera;
 import comercial.entity.TbCarteraDetalle;
@@ -1459,20 +1460,22 @@ public class DelegateMAC {
 			String numeroDocumento) throws Exception {
 		return this.gestionFacadeMACRemote.buscarSuministroBasico_Tipo_Documento(tipoDocumento, numeroDocumento);
 	}
-
+	
 	public String enviarNotificacionSunassCorreo(String idUsuario, String correoElectronicoDestinatario,
 			String asuntoEmail, String mensajeMail, String rutaArchivoEnviarAdjunto) throws Exception {
 		return this.notificacionesSunassFacadeLocal.enviarNotificacionSunassCorreo(idUsuario,
 				correoElectronicoDestinatario, asuntoEmail, mensajeMail, rutaArchivoEnviarAdjunto);
 	}
-
+	
 	public void registrarNotificacionRespuestaSunass(Long numInscripcion,
 			String idTipoAsuntoNotificacionRespuestaSunassT, Long numApelacion,
 			String numDocumentoNotificacionRespuestaSunass, String idUsuarioRegistro, String nombreUsuarioRegistro,
 			MultipartFile archivoDocumentoSunass) throws Exception {
-		gestionFacadeMACRemote.registrarNotificacionRespuestaSunass(numInscripcion,
-				idTipoAsuntoNotificacionRespuestaSunassT, numApelacion, numDocumentoNotificacionRespuestaSunass,
-				idUsuarioRegistro, nombreUsuarioRegistro, archivoDocumentoSunass);
+		gestionFacadeMACRemote.registrarNotificacionRespuestaSunass(
+			numInscripcion, idTipoAsuntoNotificacionRespuestaSunassT, 
+			numApelacion, numDocumentoNotificacionRespuestaSunass,
+			idUsuarioRegistro, nombreUsuarioRegistro, archivoDocumentoSunass
+		);
 	}
 
 	public TbInformeTecnicoOperacional buscarInformeOperacionalByNumReclamo(long numReclamo) throws Exception {
@@ -1483,14 +1486,39 @@ public class DelegateMAC {
 		this.facadeSolicitudesLocal.validandoCierreOficinaDeRecaudacion(idProvincia, idDistrito);
 	}
 
-	public DataSuministroClienteOficinaVirtual validarSuministroParaRegistroClienteOficinaVirtual(long numInscripcion,
-			String titularSuministro, int idTipoPlataforma) throws Exception {
-		return this.gestionFacadeMACRemote.validarSuministroParaRegistroClienteOficinaVirtual(numInscripcion,
-				titularSuministro, idTipoPlataforma);
+	public DataSuministroClienteOficinaVirtual validarSuministroParaRegistroClienteOficinaVirtual(
+		long numInscripcion, String titularSuministro, int idTipoPlataforma) throws Exception {
+		return this.gestionFacadeMACRemote.validarSuministroParaRegistroClienteOficinaVirtual(
+			numInscripcion, titularSuministro, idTipoPlataforma
+		);
 	}
-
+	
 	public DataSuministroClienteOficinaVirtual confirmarRegistroClienteOficinaVirtual(String tokenConfirmacion)
 			throws ExceptionAdministrarSolicitudes, Exception {
 		return gestionFacadeMACRemote.confirmarRegistroClienteOficinaVirtual(tokenConfirmacion);
 	}
+	
+	public String getIdClaseActividadT(LocalAttributeMap flowScope) throws Exception {
+		
+		String out = "";
+		
+		if (flowScope == null) {
+			return out;
+		}
+		
+		TbServicio tbServicio = (TbServicio) flowScope.get("tbServicio");
+		
+		if (tbServicio == null) {
+			return out;
+		}
+		
+		Integer idClaseActividadT = tbServicio.getIdClaseActividadT();
+		
+		if (idClaseActividadT != null) {
+			out = idClaseActividadT.toString();
+		}
+		
+		return out;
+	}
+	
 }
