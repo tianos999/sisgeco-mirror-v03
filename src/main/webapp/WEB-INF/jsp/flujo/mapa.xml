@@ -3,8 +3,6 @@
 xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
 xsi:schemaLocation="http://www.springframework.org/schema/webflow
 http://www.springframework.org/schema/webflow/spring-webflow-2.0.xsd">
-   
-<!--    <var name="subirFichero" class="helper.SubirFichero" /> -->
 
     <on-start>
         <set name="flowScope.myInt" value="0" type="integer"/>
@@ -111,7 +109,6 @@ http://www.springframework.org/schema/webflow/spring-webflow-2.0.xsd">
         <transition on="accionAdministrarProyectoConexiones" to="administrarProyectoConexiones"/>
         <transition on="accionActivaDesactivaDescuentoPlanilla" to="activaDesactivaDescuentoPlanilla"/>
         <transition on="accionRegistrarNotificacionRecuperoUsuario" to="registrarNotificacionRecuperoUsuario"/>
-<!--        <transition on="accionConsultarSuministroPorCodCat" to="consultarSuministroPorCodCat"/>-->
         <transition on="accionConsultarCodLect" to="consultarCodLect"/>
         <transition on="accionConsultarCodCritica" to="consultarCodCritica"/>
         <transition on="accionConsultarCodResultados" to="consultarCodResultados"/>
@@ -165,10 +162,8 @@ http://www.springframework.org/schema/webflow/spring-webflow-2.0.xsd">
         <transition on="accionAgregarRecibosNotasFraccionamiento" to="agregarRecibosNotasFraccionamiento"/>    
         <transition on="accionAdministrarSuministroSubsidiadoDetalle" to="administrarSuministroSubsidiadoDetalle"/>
         <transition on="accionAnularSuministroSubsidiado" to="anularSuministroSubsidiado"/>
-        <!--     <transition on="accionRegistrarSuministroADSI_Cat3" to="monitorearAvanceSolicitudes"/>-->
         
-        <!--MEDICION-->       
-        
+        <!--MEDICION-->
         <transition on="accionCargarAvanceLecturas" to="cargarAvanceLecturas"/>
         <transition on="accionConsultarPromedio" to="consultarPromedio"/>
         <transition on="accionAsignarParametrosCritica" to="asignarParametrosCritica"/>
@@ -186,7 +181,6 @@ http://www.springframework.org/schema/webflow/spring-webflow-2.0.xsd">
         <transition on="accionDeterminarConsumosAtipico" to="determinarConsumosAtipico"/>
         <transition on="accionRegistrarInspeccionConsumoAtipico" to="registrarInspeccionConsumoAtipico"/>
         <transition on="accionRegistrarDecisionConsumoAtipico" to="registrarDecisionConsumoAtipico"/>
-        <!-- <transition on="accionGenerarCargaMedicion" to="generarCargaMedicionInicial"/> -->
         <transition on="accionCerrarRutasLectura" to="cerrarRutaLecturas"/>
         <transition on="accionCerrarCicloMedicion" to="cerrarCicloMedicion"/>
         <transition on="accionLevantarCriticas" to="levantarCriticas"/>
@@ -336,8 +330,6 @@ http://www.springframework.org/schema/webflow/spring-webflow-2.0.xsd">
         <transition on="accionMantenimientoInspeccionInternaExterna" to="mantenimientoInspeccionInternaExterna" />
         <transition on="accionMantenimientoDiasNegociacion" to="mantenimientoDiasNegociacion"/>
         <transition on="accionMantenimientoLocalidadParametros" to="mantenimientoLocalidadParametros"/>
-<!--        <transition on="accionIngresarSolicitudServicios" to="ingresarSolicitudServicioFactInicialMac"/>-->
-<!--        <transition on="accionIngresarSolicitudServiciosFact" to="ingresarSolicitudServiciosInicialMACFact"/>-->
         <transition on="accionIngresarSolicitudFact" to="ingresarSolicitudServicioFactInicialMac"/>
         <transition on="accionIngresarSolicitudColateral" to="ingresarSolicitudServicioColateralInicialMac"/>
         <transition on="accionIngresarSolicitudSinCosto" to="ingresarSolicitudServicioSinCostoInicialMac"/>
@@ -404,7 +396,6 @@ http://www.springframework.org/schema/webflow/spring-webflow-2.0.xsd">
         <transition on="accionPagoComprobanteElectronico" to="pagarComprobanteElectronico"/>
         <transition on="accionAutorizarAnulacionPago" to="autorizarAnulacionPago"/>
         <transition on="accionAnularPago" to="anularPago"/>
-<!--    <transition on="accionConsultarRecibosSuministros" to="consultarRecibosSuministros"/>-->
         <transition on="accionConsultarCierresCajas" to="consultarCierresCajas"/>
         <transition on="accionMantenimientoOficinaRecaudacion" to="mantenimientoOficinaRecaudacion"/>
         <transition on="accionMantenimientoCars" to="mantenimientoCars"/>
@@ -419,7 +410,6 @@ http://www.springframework.org/schema/webflow/spring-webflow-2.0.xsd">
         <transition on="accionConsultarSuministroImpedimentoPermanente" to="consultarSuministroImpedimentoPermanente"/>
         <transition on="accionConsultarHistoricoCortesReaperturas" to="consultarHistoricoCortesReaperturas"/>
         <transition on="accionCargosPorSuministro" to="consultarCargosPorSuministro"/>
-        <!--<transition on="accionRedactarCartaUsuario" to="redactarCartaUsuario"/>-->
         <transition on="accionIngresarRedactarCartaUsuario" to="ingresarRedactarCartaUsuario"/>
         <!--BUSQUEDA AVANZADA-->
         <transition on="accionBusquedaBasesEnVenta" to="busquedaBasesEnVenta"/>
@@ -769,7 +759,6 @@ http://www.springframework.org/schema/webflow/spring-webflow-2.0.xsd">
     
     <view-state id="despachoVales" view="mac_emisionValesDespacho.jsp">
         <on-entry>
-<!--            <evaluate expression="myJSON.toJSON(myServicioListas.getListaMedidor()).toString()" result="viewScope.listaMedidor"/>-->
             <evaluate expression="myJSON.toJSON(myUtiles_Convert_Entidad_TO.convierteListaPozosATO(listas.obtenerPozosAguaNoLiquidadosPorDespachador())).toString()" result="viewScope.listaPozos"/>
         </on-entry>
         <transition on="recargar" to="despachoVales"/>
@@ -804,7 +793,7 @@ http://www.springframework.org/schema/webflow/spring-webflow-2.0.xsd">
             <evaluate expression="requestParameters.provincia" result="viewScope.provincia"/>
             <evaluate expression="requestParameters.distrito" result="viewScope.distrito"/>
             <evaluate expression="myServicioParametros.getIgv().toString()" result="viewScope.igv"/>
-            <evaluate expression="myJSON.toJSON(myUtiles_Convert_Entidad_TO.convierteProvinciasATO(myServicioFiltrarListas.filtrarListadoProvincias(0))).toString()" result="viewScope.listaProvinciaSF"/>
+            <evaluate expression="servicioListasFiltrarZonal.filtrarListadoProvinciasString()" result="viewScope.listaProvinciaSF"/>
             <evaluate expression="myJSON.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(myServicioListas.getListaConceptoVentaAgua())).toString()" result="viewScope.listaConceptoVentaAgua"/>
             <evaluate expression="myJSON.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(myServicioListas.getListaMotivoVentaAgua())).toString()" result="viewScope.listaMotivoVentaAgua"/>
             <evaluate expression="myJSON.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(myServicioListas.getListaTipoPagoVentaAgua())).toString()" result="viewScope.listaTipoPagoVentaAgua"/>
@@ -825,7 +814,6 @@ http://www.springframework.org/schema/webflow/spring-webflow-2.0.xsd">
     </view-state>
     <view-state id="mantenimientoCisternaPlacas" view="mac_mantenimientoCisternaPlacas.jsp">
         <on-entry>
-            <!--<evaluate expression="listas.obtenerCisternasEPS_TO()" result="viewScope.listaCisternasEPS"/>-->
             <evaluate expression="myJSON.toJSON(myDelegateMAC.obtenerTodasCisternas()).toString()" result="viewScope.listaCisternasEPS"/>
         </on-entry>
         <transition on="accionNuevaCisternaPlaca" to="nuevoCisternaPlacaDetalle"/>
@@ -872,9 +860,6 @@ http://www.springframework.org/schema/webflow/spring-webflow-2.0.xsd">
             <evaluate expression="myJSON.toJSON(myUtiles_Convert_Entidad_TO.listaTipoPrograma()).toString()" result="viewScope.listaTipoPrograma"/>
             <evaluate expression="myServicioFiltrarListas.filtrarListadoProvincias(flowScope.usuarioProvincia)" result="viewScope.listaProvincias"/>
             <evaluate expression="myJSON.toJSON(myUtiles_Convert_Entidad_TO.convierteProvinciasATO(viewScope.listaProvincias)).toString()" result="viewScope.listaProvincias"/>
-<!--            <evaluate expression="myJSON.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(myServicioListas.getListaOrigenConexionFisica())).toString()" result="viewScope.listaOrigenConexionFisica"/>
-            <evaluate expression="myJSON.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(myServicioListas.getListaTipoServicio())).toString()" result="viewScope.listaTipoServicio"/>
-            <evaluate expression="myJSON.toJSON(myUtiles_Convert_Entidad_TO.convierteTbProyectoConexionesATO(myDelegateCatastro.obtenerProyectoConexionesById(myLong.parseLong(requestParameters.idProyectoConexion)))).toString()" result="viewScope.toProyectoConexiones"/>-->
         </on-entry>
         <transition on="accionAtrasProgramaMantenimientoObras" to="programaMantenimientoObras"/>
         <transition on="accionRecargarProgramaMantenimientoObras" to="accionProgramaMantenimientoObrasDetalle"/>
@@ -941,10 +926,6 @@ http://www.springframework.org/schema/webflow/spring-webflow-2.0.xsd">
     </view-state>
     <view-state id="registrarReclamo" view="mac_registrarReclamo.jsp">
         <on-entry>
-            <!-- Clasificacion antigua problemas y reclamos
-            <evaluate expression="myJSON.toJSON(myUtiles_Convert_Entidad_TO.convierteTipoReclamoProblemaATO(reclamosBusiness.getListaTipoReclamoComercialRelativoFacturacion())).toString()" result="viewScope.listaTipoReclamoComercialRelativoFacturacion"/>            
-            <evaluate expression="myJSON.toJSON(myUtiles_Convert_Entidad_TO.convierteTipoReclamoProblemaATO(reclamosBusiness.getListaTipoReclamoComercialParticularNoRelativoFacturacion())).toString()" result="viewScope.listaTipoReclamoComercialNoRelativoFacturacion"/>
-            <evaluate expression="myJSON.toJSON(myUtiles_Convert_Entidad_TO.convierteTipoReclamoProblemaATO(reclamosBusiness.getListaTipoReclamoRelativoVMA())).toString()" result="viewScope.listaTipoReclamoRelativoVMA"/>-->
             <!-- Clasificacion nueva-->
             <evaluate expression="myJSON.toJSON(myUtiles_Convert_Entidad_TO.convierteTipoReclamoProblemaATO(reclamosBusiness.getListaReclamoProblemaPorTipo_ReclamoParticularComercialNRF())).toString()" result="viewScope.listaTipoReclamoParticularComercialNRF"/>
             <evaluate expression="myJSON.toJSON(myUtiles_Convert_Entidad_TO.convierteTipoReclamoProblemaATO(reclamosBusiness.getListaReclamoProblemaPorTipo_ReclamoParticularComercialRF())).toString()" result="viewScope.listaTipoReclamoParticularComercialRF"/>            
@@ -963,11 +944,6 @@ http://www.springframework.org/schema/webflow/spring-webflow-2.0.xsd">
             <evaluate expression="myServicioFiltrarListas.filtrarListadoProvincias(flowScope.usuarioProvincia)" result="viewScope.listaProvincias"/>
             <evaluate expression="myJSON.toJSON(myUtiles_Convert_Entidad_TO.convierteProvinciasATO(viewScope.listaProvincias)).toString()" result="viewScope.listaProvinciasGenCarg"/>
             <evaluate expression="myJSON.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(myServicioListas.getListaTipoDocumento())).toString()" result="viewScope.listaTipoDocSolicitante"/>
-            <!--CLASIFICACION
-            <evaluate expression="myJSON.toJSON(myUtiles_Convert_Entidad_TO.convierteTipoReclamoProblemaATO(reclamosBusiness.getListaTipoReclamoComercialRelativoFacturacion())).toString()" result="viewScope.listaTipoReclamoComercialRelativoFacturacion"/>
-            <evaluate expression="myJSON.toJSON(myUtiles_Convert_Entidad_TO.convierteTipoReclamoProblemaATO(reclamosBusiness.getListaTipoReclamoComercialParticularNoRelativoFacturacion())).toString()" result="viewScope.listaTipoReclamoComercialNoRelativoFacturacion"/>
-            <evaluate expression="myJSON.toJSON(myUtiles_Convert_Entidad_TO.convierteTipoReclamoProblemaATO(reclamosBusiness.getListaTipoReclamoRelativoVMA())).toString()" result="viewScope.listaTipoReclamoRelativoVMA"/>
-            -->
             <!--CLASIFICACION NUEVA-->
             <evaluate expression="myJSON.toJSON(myUtiles_Convert_Entidad_TO.convierteTipoReclamoProblemaATO(reclamosBusiness.getListaReclamoProblemaPorTipo_ReclamoParticularComercialRF())).toString()" result="viewScope.listaTipoReclamoParticularComercialRF"/>
             <evaluate expression="myJSON.toJSON(myUtiles_Convert_Entidad_TO.convierteTipoReclamoProblemaATO(reclamosBusiness.getListaReclamoProblemaPorTipo_ReclamoParticularComercialNRF())).toString()" result="viewScope.listaTipoReclamoParticularComercialNRF"/>
@@ -990,13 +966,6 @@ http://www.springframework.org/schema/webflow/spring-webflow-2.0.xsd">
         </on-entry>
         <transition on="*" to="cerrarSesion"/>
     </view-state>
-<!--    <view-state id="finalizarProcesoReclamo" view="mac_finalizarProcesoReclamo.jsp">
-        <on-entry>
-            <evaluate expression="myJSON.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(myServicioListas.getListaTipoDocumento())).toString()" result="viewScope.listaTipoDocSolicitante"/>
-            <evaluate expression="myServicioParametros.getParamDesistimiento().toString()" result="viewScope.paramDesistimiento"/>
-        </on-entry>
-        <transition on="recargar" to="finalizarProcesoReclamo"/>
-    </view-state>-->
     <view-state id="autorizarRevertirFinalizarProcesoReclamo" view="mac_autorizarRevertirFinalizarProcesoReclamo.jsp">
         <on-entry>
             <evaluate expression="myJSON.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(myServicioListas.getListaTipoDocumento())).toString()" result="viewScope.listaTipoDocSolicitante"/>
@@ -1022,11 +991,7 @@ http://www.springframework.org/schema/webflow/spring-webflow-2.0.xsd">
         </on-entry>
         <transition on="recargar" to="eliminarReclamo"/>
     </view-state>
-    
-    
-    
     <view-state id="registrarRecursoApelacionResolucionSunass" view="mac_registrarRecursoApelacionResolucionSunass.jsp">
-        <!--<transition on="accionFormRegistrarSolicitudApelacion" to="formRegistrarSolicitudApelacion"/>-->
         <on-entry>
             <evaluate expression="myJSON.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(myServicioListas.getListaTipoSalaSunass())).toString()" result="viewScope.listaSalasSunass"/>
         </on-entry>
@@ -1070,8 +1035,6 @@ http://www.springframework.org/schema/webflow/spring-webflow-2.0.xsd">
         <on-entry>
             <evaluate expression="myServicioFiltrarListas.filtrarListadoProvincias(flowScope.usuarioProvincia)" result="viewScope.listaProvincias"/>
             <evaluate expression="myJSON.toJSON(myUtiles_Convert_Entidad_TO.convierteProvinciasATO(viewScope.listaProvincias)).toString()" result="viewScope.listaProvinciasGenCarg"/>
-<!--            <evaluate expression="myJSON.toJSON(myUtiles_Convert_Entidad_TO.convierteTipoReclamoProblemaATO(reclamosBusiness.getListaTipoReclamoComercialRelativoFacturacion())).toString()" result="viewScope.listaTipoReclamoComercialRelativoFacturacion"/>-->
-<!--            <evaluate expression="myJSON.toJSON(myUtiles_Convert_Entidad_TO.convierteTipoReclamoProblemaATO(reclamosBusiness.getListaTipoReclamoComercialParticularNoRelativoFacturacion())).toString()" result="viewScope.listaTipoReclamoComercialNoRelativoFacturacion"/>-->
             <evaluate expression="myJSON.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(myServicioListas.getListaTipoDocumento())).toString()" result="viewScope.listaTipoDocSolicitante"/>
         </on-entry>
         <transition on="recargar" to="registrarNegociacion"/>
@@ -1104,8 +1067,6 @@ http://www.springframework.org/schema/webflow/spring-webflow-2.0.xsd">
         </on-entry>
         <transition on="recargar" to="registroProyectoConvenio"/>
     </view-state>
-    
-        
     <view-state id="iniciocargarCuotasConvenioEncargado" view="mac_cargarCuotasConvenioEncargado.jsp" model="subirFicheroCuotasConvenioEncargado">
         <on-entry>
             <evaluate expression="myJSON.toJSON(myUtiles_Convert_Entidad_TO.convierteConvenioEncargadoATO(myServicioListas.getListaConvenioEncargatura())).toString()" result="viewScope.listaConvenioEncargatura"/>
@@ -1122,13 +1083,9 @@ http://www.springframework.org/schema/webflow/spring-webflow-2.0.xsd">
         <transition on="uploading" to="subirCargarCuotasConvenios"/>
         
     </view-state>
-
-    
     <view-state id="anularSolicitudServicios" view="mac_anularSolicitudServicios.jsp">
         <transition on="recargar" to="anularSolicitudServicios"/>
     </view-state>
-    
-    
     <view-state id="cargarCuotasConvenioEncargado" view="mac_cargarCuotasConvenioEncargado.jsp" model="subirFicheroCuotasConvenioEncargado">
         <on-entry>
             <evaluate expression="myJSON.toJSON(myUtiles_Convert_Entidad_TO.convierteConvenioEncargadoATO(myServicioListas.getListaConvenioEncargatura())).toString()" result="viewScope.listaConvenioEncargatura"/>
@@ -1136,12 +1093,10 @@ http://www.springframework.org/schema/webflow/spring-webflow-2.0.xsd">
             <set name="viewScope.isProcesoExitoso" value="subirFicheroCuotasConvenioEncargado.isProcesoExitoso()"/>
             <set name="viewScope.fichero" value="subirFicheroCuotasConvenioEncargado"/>
             <set name="viewScope.mensajeGuardado" value="subirFicheroCuotasConvenioEncargado.getMensaje()"/>
-           
             <set name="viewScope.isNuevo" value="0"/>
             <evaluate expression="subirFicheroCuotasConvenioEncargado.reinicializa()" />
         </on-entry>
         <transition on="uploading" to="subirCargarCuotasConvenios"/>
-        
     </view-state>
     <action-state id="subirCargarCuotasConvenios">
         <evaluate expression="myServicioSubida.guardaryReadFicheroCuotasConvenioEncargado(subirFicheroCuotasConvenioEncargado)"/>
@@ -1354,8 +1309,6 @@ http://www.springframework.org/schema/webflow/spring-webflow-2.0.xsd">
     
     <view-state id="generarConvenios" view="mac_generarConvenio.jsp">
         <on-entry>
-            <!--<set name="viewScope.numInscripcion" value="requestParameters.numInscripcion"/>
-            <set name="viewScope.tipoSolicitante" value="requestParameters.tipoSolicitante"/>-->
             <evaluate expression="requestParameters.numInscripcion" result="viewScope.numInscripcion"/>
             <evaluate expression="requestParameters.tipoSolicitante" result="viewScope.tipoSolicitante"/>
             <evaluate expression="myJSON.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(myServicioListas.getListaTipoConvenio())).toString()" result="viewScope.listaTipoConvenio"/>
@@ -1459,13 +1412,7 @@ http://www.springframework.org/schema/webflow/spring-webflow-2.0.xsd">
         <transition on="nuevaAtencion" to="derivarRecursoReconsideracion"/>
     </view-state>
     <view-state id="registrarReclamoDesdeProblema" view="mac_registrarReclamoDesdeProblema.jsp">
-        <on-entry>            
-            <!--CLASIFICACION ANTIGUA
-            <evaluate expression="myJSON.toJSON(myUtiles_Convert_Entidad_TO.convierteTipoReclamoProblemaATO(reclamosBusiness.getListaTipoReclamoComercialRelativoFacturacion())).toString()" result="viewScope.listaTipoReclamoComercialRelativoFacturacion"/>
-            <evaluate expression="myJSON.toJSON(myUtiles_Convert_Entidad_TO.convierteTipoReclamoProblemaATO(reclamosBusiness.getListaTipoReclamoComercialParticularNoRelativoFacturacion())).toString()" result="viewScope.listaTipoReclamoComercialNoRelativoFacturacion"/>
-            -->
-<!--            <evaluate expression="myJSON.toJSON(myUtiles_Convert_Entidad_TO.convierteTipoReclamoProblemaATO(reclamosBusiness.getListaTipoReclamoOperacional())).toString()" result="viewScope.listaTipoReclamoOperacional"/>-->
-            <!--<evaluate expression="myJSON.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(myServicioListas.getListaTipoSolicitanteConvenio())).toString()" result="viewScope.listaTipoSolicitanteReclamo"/>-->
+        <on-entry>
             <evaluate expression="myJSON.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(myServicioListas.getListaTipoSolicitanteReclamo())).toString()" result="viewScope.listaTipoSolicitanteReclamo"/>
             <evaluate expression="myJSON.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(myServicioListas.getListaTipoDocumento())).toString()" result="viewScope.listaTipoDocSolicitante"/>
             <evaluate expression="myJSON.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(myServicioListas.getListaTipoModalidadProblemaReclamo())).toString()" result="viewScope.listaTipoModalidadProblemaReclamo"/>
@@ -1529,7 +1476,7 @@ http://www.springframework.org/schema/webflow/spring-webflow-2.0.xsd">
     </view-state>
     <view-state id="reportesPK" view="mac_reportesPK.jsp">
         <on-entry>
-            <evaluate expression="myJSON.toJSON(myUtiles_Convert_Entidad_TO.convierteProvinciasATO(myServicioFiltrarListas.filtrarListadoProvincias(0))).toString()" result="viewScope.listaProvincias"/>
+            <evaluate expression="servicioListasFiltrarZonal.filtrarListadoProvinciasString()" result="viewScope.listaProvincias"/>
         </on-entry>
         <transition on="recargar" to="reportesPK"/>
         <transition on="accionReportes2" to="reportesPK2"/>
@@ -1662,13 +1609,6 @@ http://www.springframework.org/schema/webflow/spring-webflow-2.0.xsd">
         </on-entry>
         <transition on="*" to="cerrarSesion"/>
     </view-state>
-      
-<!--    <view-state id="consultarSuministroPorCodCat" view="cat_consultarSuministroPorCodCat.jsp">
-        <on-entry>
-            <evaluate expression="myJSON.toJSON(myUtiles_Convert_Entidad_TO.convierteProvinciasATO(myServicioFiltrarListas.filtrarListadoProvincias(flowScope.usuarioProvincia))).toString()" result="viewScope.listaProvincias"/>
-        </on-entry>
-        <transition on="*" to="cerrarSesion"/>
-    </view-state>-->
    
     <view-state id="gestionarPadronSuministrosTomaLectura" view="med_gestionarPadronSuministrosTomaLectura.jsp">
         <on-entry>             
@@ -1685,7 +1625,6 @@ http://www.springframework.org/schema/webflow/spring-webflow-2.0.xsd">
         <transition on="reload" to="administrarServSuministro"/>
         <transition on="agua" to="agregarAguaSuministro"/>
         <transition on="desague" to="agregarDesagueSuministro"/>
-        <!--<transition on="agua y desague" to="agregarAguaDesagueSuministro"/>-->
         <transition on="*" to="cerrarSesion"/>
     </view-state>
     <view-state id="agregarAguaSuministro" view="cat_adminServAgua.jsp">
@@ -1732,50 +1671,6 @@ http://www.springframework.org/schema/webflow/spring-webflow-2.0.xsd">
         </on-entry>
         <transition on="*" to="cerrarSesion"/> 
     </view-state>
-    <!--
-    <view-state id="agregarAguaDesagueSuministro" view="cat_adminServAguaDesague.jsp">
-        <on-entry>
-            
-            <evaluate expression="myFiltro.getSectorAgua(myInt.parseInt(requestParameters.idProvincia),myInt.parseInt(requestParameters.idDistrito))" result ="viewScope.listaSectorAgua"/>
-            <evaluate expression="myInt.parseInt(requestParameters.idProvincia)" result="viewScope.idProvincia"/>
-            <evaluate expression="myInt.parseInt(requestParameters.idDistrito)" result="viewScope.idDistrito"/>
-            <evaluate expression="myJSON.toJSON(requestParameters.factibilidad).toString()" result="viewScope.factibilidad"/>
-            <evaluate expression="myJSON.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(myServicioListas.getListaSituacionAgua())).toString()" result="viewScope.listaSituacionAguaDatComp"/>
-            <evaluate expression="myJSON.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(myServicioListas.getListaTipoAbasteAgua())).toString()" result="viewScope.listaTipoAbasteAguaDatComp"/>
-            <evaluate expression="myJSON.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(myServicioListas.getListaCaracteConexAgua())).toString()" result="viewScope.listaCaracConexAguaDatComp"/>
-            <evaluate expression="myJSON.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(myServicioListas.getListaTipoDesecho())).toString()" result="viewScope.listaTipoDesagueDatComp"/>
-            <evaluate expression="myJSON.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(myServicioListas.getListaDiametroConagua())).toString()" result="viewScope.listaDiametroConAguaDatComp"/>
-            <evaluate expression="myJSON.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(myServicioListas.getListaDiametrosRedConagua())).toString()" result="viewScope.listaDiametroRedConAguaDatComp"/>
-            <evaluate expression="myJSON.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(myServicioListas.getListaMaterialCajaAgua())).toString()" result="viewScope.listaMaterialCajaAguaDatComp"/>
-            <evaluate expression="myJSON.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(myServicioListas.getListaUbicacionCajaAgua())).toString()" result="viewScope.listaUbicacionCajaAguaDatComp"/>
-            <evaluate expression="myJSON.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(myServicioListas.getListaMaterialConagua())).toString()" result="viewScope.listaMaterialConaguaDatComp"/>
-            <evaluate expression="myJSON.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(myServicioListas.getListaMarcoTapa())).toString()" result="viewScope.listaMarcoTapaAguaDatComp"/>
-            <evaluate expression="myJSON.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(myServicioListas.getListaEntidadesEjecutoras())).toString()" result="viewScope.listaEntidadesEjecutorasDatComp"/>
-            <evaluate expression="myJSON.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(myServicioListas.getListaOrigenConexionFisica())).toString()" result="viewScope.listaOrigenConexionFisicaDatComp"/><attribute name="">
-                
-            
-            <evaluate expression="myFiltro.getSectorDesague(myInt.parseInt(requestParameters.idProvincia),myInt.parseInt(requestParameters.idDistrito))" result ="viewScope.listaSectorDesague"/>
-            <evaluate expression="myInt.parseInt(requestParameters.idProvincia)" result="viewScope.idProvincia"/>
-            <evaluate expression="myInt.parseInt(requestParameters.idDistrito)" result="viewScope.idDistrito"/>
-            <evaluate expression="myJSON.toJSON(requestParameters.factibilidad).toString()" result="viewScope.factibilidad"/>
-            <evaluate expression="myJSON.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(myServicioListas.getListaSituacionAgua())).toString()" result="viewScope.listaSituacionAguaDatComp"/>
-            <evaluate expression="myJSON.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(myServicioListas.getListaTipoAbasteDesague())).toString()" result="viewScope.listaTipoAbasteDesagueDatComp"/>
-            <evaluate expression="myJSON.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(myServicioListas.getListaCaracteConexDesague())).toString()" result="viewScope.listaCaracConexDesagueDatComp"/>
-            <evaluate expression="myJSON.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(myServicioListas.getListaTipoDesecho())).toString()" result="viewScope.listaTipoDesagueDatComp"/>
-            <evaluate expression="myJSON.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(myServicioListas.getListaDiametroCodesa())).toString()" result="viewScope.listaDiametroConDesaDatComp"/>
-            <evaluate expression="myJSON.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(myServicioListas.getListaDiametrosRedCondesa())).toString()" result="viewScope.listaDiametroRedConDesaDatComp"/>
-            <evaluate expression="myJSON.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(myServicioListas.getListaMaterialCajaDesague())).toString()" result="viewScope.listaMaterialCajaDesagueDatComp"/>
-            <evaluate expression="myJSON.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(myServicioListas.getListaUbicacionCajaDesague())).toString()" result="viewScope.listaUbicacionCajaDesagueDatComp"/>
-            <evaluate expression="myJSON.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(myServicioListas.getListaMaterialDesague())).toString()" result="viewScope.listaMaterialDesagueDatComp"/>            
-            <evaluate expression="myJSON.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(myServicioListas.getListaEntidadesEjecutoras())).toString()" result="viewScope.listaEntidadesEjecutorasDatComp"/>
-            <evaluate expression="myJSON.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(myServicioListas.getListaOrigenConexionFisica())).toString()" result="viewScope.listaOrigenConexionFisicaDatComp"/>
-            <evaluate expression="myJSON.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(myServicioListas.getListaMarcoTapa())).toString()" result="viewScope.listaMarcoTapaDesagueDatComp"/>
-            <evaluate expression="myJSON.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(myServicioListas.getListaEstadoCajaDesague())).toString()" result="viewScope.listaEstadoDesagueDatComp"/>
-            <evaluate expression="myJSON.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(myServicioListas.getListaTipoCaja())).toString()" result="viewScope.listaTipoCajaDesagueDatComp"/>
-                
-        </on-entry>
-    </view-state>
-   -->
     <view-state id="anularFraccionamiento" view="mac_anularFraccionamiento.jsp">
     </view-state>
     <view-state id="agregarRecibosNotasFraccionamiento" view="mac_agregarRecibosNotasFraccionamiento.jsp">
@@ -1818,7 +1713,6 @@ http://www.springframework.org/schema/webflow/spring-webflow-2.0.xsd">
             <evaluate expression="myJSON.toJSON(myUtiles_Convert_Entidad_TO.convierteProvinciasATO(viewScope.listaProvincias)).toString()" result="viewScope.listaProvinciasUsuario"/>
             <evaluate expression="myJSON.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(myServicioListas.getListaAnio())).toString()" result="viewScope.listaAnio"/>
             <evaluate expression="myJSON.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(myServicioListas.getListaMes())).toString()" result="viewScope.listaMes"/>
-<!--            <evaluate expression="listas.obtenerListaAvanceCicloConsumoImportes_TO()" result="viewScope.avanceCiclo"/>-->
         </on-entry>
         <transition on="*" to="cerrarSesion"/>
     </view-state> 
@@ -1833,7 +1727,6 @@ http://www.springframework.org/schema/webflow/spring-webflow-2.0.xsd">
         <on-entry>
             <evaluate expression="myJSON.toJSON(myUtiles_Convert_Entidad_TO.convierteProvinciasATO(myServicioFiltrarListas.filtrarListadoProvincias(flowScope.usuarioProvincia))).toString()" result="viewScope.listaProvincias"/>
             <evaluate expression="myDelegateMedicion.obtenerPeriodoActual()" result="viewScope.periodoActual"/>
-            <!-- <evaluate expression="myJSON.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(myServicioListas.getListaColorRecibo())).toString()" result="viewScope.listaColorRecibo"/> -->
             <evaluate expression="myJSON.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(myServicioListas.getListaAnio())).toString()" result="viewScope.listaAnio"/>
             <evaluate expression="myJSON.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(myServicioListas.getListaMes())).toString()" result="viewScope.listaMes"/>
         </on-entry>
@@ -1843,7 +1736,6 @@ http://www.springframework.org/schema/webflow/spring-webflow-2.0.xsd">
         <on-entry>
             <evaluate expression="myJSON.toJSON(myUtiles_Convert_Entidad_TO.convierteProvinciasATO(myServicioFiltrarListas.filtrarListadoProvincias(flowScope.usuarioProvincia))).toString()" result="viewScope.listaProvincias"/>
             <evaluate expression="myDelegateMedicion.obtenerPeriodoActual()" result="viewScope.periodoActual"/>
-            <!-- <evaluate expression="myJSON.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(myServicioListas.getListaColorRecibo())).toString()" result="viewScope.listaColorRecibo"/> -->
             <evaluate expression="myJSON.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(myServicioListas.getListaAnio())).toString()" result="viewScope.listaAnio"/>
             <evaluate expression="myJSON.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(myServicioListas.getListaMes())).toString()" result="viewScope.listaMes"/>
         </on-entry>
@@ -2048,7 +1940,7 @@ http://www.springframework.org/schema/webflow/spring-webflow-2.0.xsd">
     <view-state id="registrarCliente" view="cat_mantenimientoClienteDetalle.jsp">
         <on-entry>
             <set name="viewScope.isNuevo" value="true"/>
-            <evaluate expression="myJSON.toJSON(myUtiles_Convert_Entidad_TO.convierteProvinciasATO(myServicioFiltrarListas.filtrarListadoProvincias(0))).toString()" result="viewScope.listaProvincias"/>
+            <evaluate expression="servicioListasFiltrarZonal.filtrarListadoProvinciasString()" result="viewScope.listaProvincias"/>
             <evaluate expression="myJSON.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(myServicioListas.getListaTipoDocumento())).toString()" result="viewScope.listaTipoDocumentoCliente"/>
             <evaluate expression="myJSON.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(myServicioListas.getListaManzanaMunicipal())).toString()" result="viewScope.listaManzanaMunicipal"/>
         </on-entry>
@@ -2060,7 +1952,7 @@ http://www.springframework.org/schema/webflow/spring-webflow-2.0.xsd">
             <evaluate expression="requestParameters.idCliente" result="viewScope.idCliente"/>
             <evaluate expression="requestParameters.tipoDoc" result="viewScope.tipoDoc"/>
             <set name="viewScope.isNuevo" value="false"/>
-            <evaluate expression="myJSON.toJSON(myUtiles_Convert_Entidad_TO.convierteProvinciasATO(myServicioFiltrarListas.filtrarListadoProvincias(0))).toString()" result="viewScope.listaProvincias"/>
+            <evaluate expression="servicioListasFiltrarZonal.filtrarListadoProvinciasString()" result="viewScope.listaProvincias"/>
             <evaluate expression="myJSON.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(myServicioListas.getListaTipoDocumento())).toString()" result="viewScope.listaTipoDocumentoCliente"/>
             <evaluate expression="myJSON.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(myServicioListas.getListaManzanaMunicipal())).toString()" result="viewScope.listaManzanaMunicipal"/>
         </on-entry>
@@ -2069,7 +1961,6 @@ http://www.springframework.org/schema/webflow/spring-webflow-2.0.xsd">
     
     <view-state id="mantenimientoCategoria" view="fac_mantenimientoCategoria.jsp">
         <on-entry>
-<!--            <evaluate expression="miDelegateFacturacion.obtenerTodasCategoriaTO()" result="viewScope.listaCategorias"/>  -->
             <evaluate  expression="listas.obtenerListaCategorias_E_TO()" result="viewScope.listaCategorias" />
         </on-entry>
         <transition on="accionNuevaCategoria" to="nuevaCategoria"/>
@@ -2157,7 +2048,6 @@ http://www.springframework.org/schema/webflow/spring-webflow-2.0.xsd">
     <view-state id="generarOficioRespuestaFactibilidad" view="mac_generarOficioRpta.jsp">
         <on-entry>
             <evaluate expression="myJSON.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(myServicioListas.getListaTipoServicio())).toString()" result="viewScope.listaTipoServicio"/>
-<!--            <evaluate expression="myServicioParametros.getIgv()" result="viewScope.igvPresupuesto" />-->
             <evaluate expression="myFiltro.getServicios()" result="viewScope.listaServicios"/>
         </on-entry> 
         <transition on="nuevoOficioRespuesta" to="generarOficioRespuestaFactibilidad"/>
@@ -2215,7 +2105,6 @@ http://www.springframework.org/schema/webflow/spring-webflow-2.0.xsd">
             <evaluate expression="myJSON.toJSON(myUtiles_Convert_Entidad_TO.convierteProvinciasATO(myServicioFiltrarListas.obtenerTodosProvincias(flowScope.usuarioProvincia))).toString()" result="viewScope.listaProvincias"/>
             <evaluate expression="myJSON.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(myServicioListas.getListaTipoAreaSolicitud())).toString()" result="viewScope.listaTipoAreaSolicitud"/>
             <evaluate expression="myJSON.toJSON(myUtiles_Convert_Entidad_TO.convierteUsuarioATO(miGestionDelegateSisgecoSeguridad.obtenerUsuariosPorRol(7140))).toString()" result="viewScope.listaUsuarios"/>
-            <!--            <evaluate expression="myJSON.toJSON(myUtiles_Convert_Entidad_TO.convierteUsuarioATO(adminRolesDAOBean.obtenerUsuariosPorRol(myParametro.RolUsuario_PERFIL_MAC.getInt()))).toString()" result="viewScope.listaUsuarios"/>-->
             <evaluate expression="myJSON.toJSON(myUtiles_Convert_Entidad_TO.convierteListaPozosTOATO(listas.obtenerPozosAgua())).toString()" result="viewScope.listaPozosAgua"/>
             <evaluate expression="myJSON.toJSON(myUtiles_Convert_Entidad_TO.listaTipoBusquedaTipoDocumentoATO()).toString()" result="viewScope.listaTipoBusquedaTipoDocumento"/>
             <evaluate expression="myJSON.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(myServicioListas.getListaEstadoPago())).toString()" result="viewScope.listaEstadoPagoSolicitud"/>
@@ -2283,12 +2172,12 @@ http://www.springframework.org/schema/webflow/spring-webflow-2.0.xsd">
     </view-state> 
     <view-state id="historialResultadosUND" view="vma_historialResultadosUND.jsp">   
           <on-entry>
-            <evaluate expression="myJSON.toJSON(myUtiles_Convert_Entidad_TO.convierteProvinciasATO(myServicioFiltrarListas.filtrarListadoProvincias(0))).toString()" result="viewScope.listaProvinciasGenCarg"/>
+            <evaluate expression="servicioListasFiltrarZonal.filtrarListadoProvinciasString()" result="viewScope.listaProvinciasGenCarg"/>
         </on-entry>  
     </view-state>
     <view-state id="historicoInspeccionUND" view="vma_historicoInspeccionesUND.jsp">   
           <on-entry>
-            <evaluate expression="myJSON.toJSON(myUtiles_Convert_Entidad_TO.convierteProvinciasATO(myServicioFiltrarListas.filtrarListadoProvincias(0))).toString()" result="viewScope.listaProvinciasGenCarg"/>
+            <evaluate expression="servicioListasFiltrarZonal.filtrarListadoProvinciasString()" result="viewScope.listaProvinciasGenCarg"/>
         </on-entry>  
     </view-state>
     <view-state id="asignacionPlazosUND" view="vma_asignacionPlazosUND.jsp">   
@@ -2326,14 +2215,13 @@ http://www.springframework.org/schema/webflow/spring-webflow-2.0.xsd">
             <evaluate expression="myJSON.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(myServicioListas.getListaTipoDesecho())).toString()" result="viewScope.listaTipoDesagueDatComp"/>
             
         </on-entry>
-        <!--<transition on="registrarFactibilidadFinal" to="registrarFactibilidadFinalCAT"/>   -->
         <transition on="nuevaFactibilidad" to="registrarFactibilidadCAT"/>
     </view-state>
     
     <view-state id="ingresarSolicitudServiciosCambioTitular" view="mac_ingresoSolicitudServicioCambioTitular.jsp">
         <on-entry>
             <evaluate expression="myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(myServicioListas.getListaDocumentosAdjuntosFactibilidad())" result="viewScope.listaDocumentosAdjuntos"/>
-            <evaluate expression="myJSON.toJSON(myUtiles_Convert_Entidad_TO.convierteProvinciasATO(myServicioFiltrarListas.filtrarListadoProvincias(0))).toString()" result="viewScope.listaProvinciaSF"/>
+            <evaluate expression="servicioListasFiltrarZonal.filtrarListadoProvinciasString()" result="viewScope.listaProvinciaSF"/>
             <evaluate expression="myJSON.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(myServicioListas.getListaTipoDocumento())).toString()" result="viewScope.listaTipoDocSolicitante"/>
             <evaluate expression="myJSON.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(myServicioListas.getListaTipoAreaSolicitud())).toString()" result="viewScope.listaAreaInicial"/>
             <evaluate expression="myJSON.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(myServicioListas.getListaManzanaMunicipal())).toString()" result="viewScope.listaManzanaMunicipal"/>
@@ -2384,7 +2272,6 @@ http://www.springframework.org/schema/webflow/spring-webflow-2.0.xsd">
     
     <view-state id="mantenimientoLocalidadParametros" view="mac_mantenimientoLocalidadParametros.jsp">
         <on-entry>
-<!--            <evaluate expression="myJSON.toJSON(myUtiles_Convert_Entidad_TO.convierteLocalidadParametrosATO(reclamosBusiness.getListaLocalidadParametros())).toString()" result="viewScope.listaLocalidadParametros" />-->
             <evaluate expression="reclamosBusiness.getListaLocalidadParametros()" result="viewScope.listaLocalidadParametros" /><!--Directo a tabla-->            
         </on-entry>
         <transition on="accionNuevoLocalidadParametros" to="nuevoLocalidadParametrosDetalle"/>
@@ -2418,18 +2305,13 @@ http://www.springframework.org/schema/webflow/spring-webflow-2.0.xsd">
     <view-state id="registrarProblema" view="mac_registrarProblema.jsp">
         <on-entry> 
             <evaluate expression="myJSON.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(myServicioListas.getListaTipoModalidadProblemaReclamo())).toString()" result="viewScope.listaTipoModalidadProblemaReclamo"/>
-            <!--
-            <evaluate expression="myJSON.toJSON(myUtiles_Convert_Entidad_TO.convierteTipoReclamoProblemaATO(reclamosBusiness.getListaTipoReclamoProblemaOperacionalGeneral())).toString()" result="viewScope.listaTipoReclamoProblemaOperacionalGeneral"/>
-            <evaluate expression="myJSON.toJSON(myUtiles_Convert_Entidad_TO.convierteTipoReclamoProblemaATO(reclamosBusiness.getListaTipoReclamoProblemaParticularOperacional())).toString()" result="viewScope.listaTipoReclamoProblemaParticularOperacional"/>
-            <evaluate expression="myJSON.toJSON(myUtiles_Convert_Entidad_TO.convierteTipoReclamoProblemaATO(reclamosBusiness.getListaTipoReclamoProblemaParticularComercialNRF())).toString()"   result="viewScope.listaTipoReclamoProblemaParticularComercialNRF"/>
-            <evaluate expression="myJSON.toJSON(myUtiles_Convert_Entidad_TO.convierteTipoReclamoProblemaATO(reclamosBusiness.getListaTipoReclamoProblemaGeneralComercialNRF())).toString()"   result="viewScope.listaTipoReclamoProblemaGeneralComercialNRF"/>-->
             <evaluate expression="myJSON.toJSON(myUtiles_Convert_Entidad_TO.convierteProvinciasATO(myServicioFiltrarListas.filtrarListadoProvincias(flowScope.usuarioProvincia))).toString()" result="viewScope.listaProvincias"/>
             <evaluate expression="myJSON.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(myServicioListas.getListaTipoPrioridadProblema())).toString()" result="viewScope.listaTipoPrioridadAtencionProblema"/>
             <evaluate expression="myJSON.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(myServicioListas.getListaTipoProblema())).toString()" result="viewScope.listaTipoProblema"/>
             <evaluate expression="myJSON.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(myServicioListas.getListaTipoConocimientoProblema())).toString()" result="viewScope.listaTipoConocimientoProblema"/>
             <evaluate expression="myJSON.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(myServicioListas.getListaTipoDocumento())).toString()" result="viewScope.listaTipoDocSolicitante"/>
             <evaluate expression="myJSON.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(myServicioListas.getListaTipoSolicitanteReclamo())).toString()" result="viewScope.listaTipoSolicitanteProblema"/>
-            <evaluate expression="myJSON.toJSON(myUtiles_Convert_Entidad_TO.convierteProvinciasATO(myServicioFiltrarListas.filtrarListadoProvincias(0))).toString()" result="viewScope.listaProvinciaSF"/>
+            <evaluate expression="servicioListasFiltrarZonal.filtrarListadoProvinciasString()" result="viewScope.listaProvinciaSF"/>
             <evaluate expression="myJSON.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(myServicioListas.getListaManzanaMunicipal())).toString()" result="viewScope.listaManzanaMunicipal"/>
             <evaluate expression="myJSON.toJSON(myUtiles_Convert_Entidad_TO.convierteTipoReclamoProblemaATO(reclamosBusiness.getListaProblema())).toString()" result="viewScope.listaProblema"/>
         </on-entry>
@@ -2490,28 +2372,21 @@ http://www.springframework.org/schema/webflow/spring-webflow-2.0.xsd">
         </on-entry>        
         <transition on="accionIngresarSolicitudServicioFact" to="ingresarSolicitudServicioFact"/>                
     </view-state>
-    
-<!--    <view-state id="ingresarSolicitudServicioFactInicialMac" view="mac_ingresoSolicitudServicioFactInicial.jsp">
-        <on-entry>
-            <evaluate expression="myJSON.toJSON(myUtiles_Convert_Entidad_TO.convierteProvinciasATO(myServicioFiltrarListas.filtrarListadoProvincias(0))).toString()" result="viewScope.listaProvinciasGenCarg"/>
-        </on-entry>
-        <transition on="accionIngresarSolicitudServicioFact" to="ingresarSolicitudServicioFact"/>
-    </view-state> -->
     <view-state id="ingresarSolicitudServicioColateralInicialMac" view="mac_ingresoSolicitudServicioColateralInicial.jsp">
         <on-entry>
-            <evaluate expression="myJSON.toJSON(myUtiles_Convert_Entidad_TO.convierteProvinciasATO(myServicioFiltrarListas.filtrarListadoProvincias(0))).toString()" result="viewScope.listaProvinciasGenCarg"/>
+            <evaluate expression="servicioListasFiltrarZonal.filtrarListadoProvinciasString()" result="viewScope.listaProvinciasGenCarg"/>
         </on-entry>
         <transition on="accionIngresarSolicitudServicioColateral" to="ingresarSolicitudServicioColateral"/>
     </view-state>    
     <view-state id="ingresarSolicitudServicioSinCostoInicialMac" view="mac_ingresoSolicitudServicioSinCostoInicial.jsp">
         <on-entry>
-            <evaluate expression="myJSON.toJSON(myUtiles_Convert_Entidad_TO.convierteProvinciasATO(myServicioFiltrarListas.filtrarListadoProvincias(0))).toString()" result="viewScope.listaProvinciasGenCarg"/>
+            <evaluate expression="servicioListasFiltrarZonal.filtrarListadoProvinciasString()" result="viewScope.listaProvinciasGenCarg"/>
         </on-entry>
         <transition on="accionIngresarSolicitudServicioSinCosto" to="ingresarSolicitudServicioSinCosto"/>
     </view-state> 
     <view-state id="ingresarSolicitudServicioConCostoInicialMac" view="mac_ingresoSolicitudServicioConCostoInicial.jsp">
         <on-entry>
-            <evaluate expression="myJSON.toJSON(myUtiles_Convert_Entidad_TO.convierteProvinciasATO(myServicioFiltrarListas.filtrarListadoProvincias(0))).toString()" result="viewScope.listaProvinciasGenCarg"/>
+            <evaluate expression="servicioListasFiltrarZonal.filtrarListadoProvinciasString()" result="viewScope.listaProvinciasGenCarg"/>
         </on-entry>
         <transition on="accionIngresarSolicitudServicioConCosto" to="ingresarSolicitudServicioConCosto"/>
     </view-state>
@@ -2523,21 +2398,20 @@ http://www.springframework.org/schema/webflow/spring-webflow-2.0.xsd">
             <evaluate expression="requestParameters.provincia" result="viewScope.provincia"/>
             <evaluate expression="requestParameters.distrito" result="viewScope.distrito"/>
             <evaluate expression="myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(myServicioListas.getListaDocumentosAdjuntosFactibilidad())" result="viewScope.listaDocumentosAdjuntos"/>
-            <evaluate expression="myJSON.toJSON(myUtiles_Convert_Entidad_TO.convierteProvinciasATO(myServicioFiltrarListas.filtrarListadoProvincias(0))).toString()" result="viewScope.listaProvinciaSF"/>
+            <evaluate expression="servicioListasFiltrarZonal.filtrarListadoProvinciasString()" result="viewScope.listaProvinciaSF"/>
             <evaluate expression="myJSON.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(myServicioListas.getListaTipoDocumento())).toString()" result="viewScope.listaTipoDocSolicitante"/>
             <evaluate expression="myJSON.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(myServicioListas.getListaTipoAreaSolicitud())).toString()" result="viewScope.listaAreaInicial"/>
             <evaluate expression="myJSON.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(myServicioListas.getListaManzanaMunicipal())).toString()" result="viewScope.listaManzanaMunicipal"/>
-             <!--<evaluate expression="myJSON.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(myServicioListas.getListaTipoUso())).toString()" result="viewScope.listaTipoUso"/> -->
             <evaluate expression="myJSON.toJSON(myUtiles_Convert_Entidad_TO.convierteCategoriaATO(myServicioListas.getListaCategoria())).toString()" result="viewScope.listaTipoUso"/>	
             <evaluate expression="myJSON.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(myServicioListas.getListaTipoEdificacion())).toString()" result="viewScope.listaTipoEdificacion"/>
-            <evaluate expression="myJSON.toJSON(myUtiles_Convert_Entidad_TO.convierteProvinciasATO(myServicioFiltrarListas.filtrarListadoProvincias(0))).toString()" result="viewScope.listaProvinciaSF"/>
+            <evaluate expression="servicioListasFiltrarZonal.filtrarListadoProvinciasString()" result="viewScope.listaProvinciaSF"/>
             <evaluate expression="myJSON.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(myServicioListas.getListaDiametroConagua())).toString()" result="viewScope.listaDiametroConAgua"/>
             <evaluate expression="myJSON.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(myServicioListas.getListaDiametroCodesa())).toString()" result="viewScope.listaDiametroConDesa"/>
             <evaluate expression="myJSON.toJSON(myUtiles_Convert_Entidad_TO.convierteZonalATO(listas.obtenerListaZonales())).toString()" result="viewScope.listaZonales"/>
-            <evaluate expression="myJSON.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(myServicioListas.getListaDocumentosAdjuntosFactibilidad())).toString()" result="viewScope.listaDocumentosAdjuntosOriginal"/>           
+            <evaluate expression="myJSON.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(myServicioListas.getListaDocumentosAdjuntosFactibilidad())).toString()" result="viewScope.listaDocumentosAdjuntosOriginal"/>
             <evaluate expression="myJSON.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(myServicioListas.getListaConexionEspecial())).toString()" result="viewScope.listaConexionEspecial"/>
             <evaluate expression="myJSON.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(myServicioListas.getListaSituacionPredioMac())).toString()" result="viewScope.listaSituacionPredioMac"/>
-            <evaluate expression="myJSON.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(myServicioListas.getListaServicioSolPred())).toString()" result="viewScope.listaServicioSolPred"/>			            
+            <evaluate expression="myJSON.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(myServicioListas.getListaServicioSolPred())).toString()" result="viewScope.listaServicioSolPred"/>
             <evaluate expression="myServicioParametros.getIgv().toString()" result="viewScope.igv"/>
         </on-entry>
         <transition on="atras" to="ingresarSolicitudServicioFactInicialMac"/>
@@ -2548,7 +2422,7 @@ http://www.springframework.org/schema/webflow/spring-webflow-2.0.xsd">
             <evaluate expression="requestParameters.id_distrito" result="viewScope.idDistrito"/>
             <evaluate expression="requestParameters.provincia" result="viewScope.provincia"/>
             <evaluate expression="requestParameters.distrito" result="viewScope.distrito"/>
-            <evaluate expression="myJSON.toJSON(myUtiles_Convert_Entidad_TO.convierteProvinciasATO(myServicioFiltrarListas.filtrarListadoProvincias(0))).toString()" result="viewScope.listaProvinciaSF"/>
+            <evaluate expression="servicioListasFiltrarZonal.filtrarListadoProvinciasString()" result="viewScope.listaProvinciaSF"/>
             <evaluate expression="myJSON.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(myServicioListas.getListaTipoDocumento())).toString()" result="viewScope.listaTipoDocSolicitante"/>
             <evaluate expression="myJSON.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(myServicioListas.getListaTipoAreaSolicitud())).toString()" result="viewScope.listaAreaInicial"/>
             <evaluate expression="myJSON.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(myServicioListas.getListaManzanaMunicipal())).toString()" result="viewScope.listaManzanaMunicipal"/>
@@ -2562,7 +2436,7 @@ http://www.springframework.org/schema/webflow/spring-webflow-2.0.xsd">
             <evaluate expression="requestParameters.id_distrito" result="viewScope.idDistrito"/>
             <evaluate expression="requestParameters.provincia" result="viewScope.provincia"/>
             <evaluate expression="requestParameters.distrito" result="viewScope.distrito"/>
-            <evaluate expression="myJSON.toJSON(myUtiles_Convert_Entidad_TO.convierteProvinciasATO(myServicioFiltrarListas.filtrarListadoProvincias(0))).toString()" result="viewScope.listaProvinciaSF"/>
+            <evaluate expression="servicioListasFiltrarZonal.filtrarListadoProvinciasString()" result="viewScope.listaProvinciaSF"/>
             <evaluate expression="myJSON.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(myServicioListas.getListaTipoDocumento())).toString()" result="viewScope.listaTipoDocSolicitante"/>
             <evaluate expression="myJSON.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(myServicioListas.getListaTipoAreaSolicitud())).toString()" result="viewScope.listaAreaInicial"/>
             <evaluate expression="myJSON.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(myServicioListas.getListaManzanaMunicipal())).toString()" result="viewScope.listaManzanaMunicipal"/>
@@ -2576,7 +2450,7 @@ http://www.springframework.org/schema/webflow/spring-webflow-2.0.xsd">
             <evaluate expression="requestParameters.id_distrito" result="viewScope.idDistrito"/>
             <evaluate expression="requestParameters.provincia" result="viewScope.provincia"/>
             <evaluate expression="requestParameters.distrito" result="viewScope.distrito"/>
-            <evaluate expression="myJSON.toJSON(myUtiles_Convert_Entidad_TO.convierteProvinciasATO(myServicioFiltrarListas.filtrarListadoProvincias(0))).toString()" result="viewScope.listaProvinciaSF"/>
+            <evaluate expression="servicioListasFiltrarZonal.filtrarListadoProvinciasString()" result="viewScope.listaProvinciaSF"/>
             <evaluate expression="myJSON.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(myServicioListas.getListaTipoDocumento())).toString()" result="viewScope.listaTipoDocSolicitante"/>
             <evaluate expression="myJSON.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(myServicioListas.getListaTipoAreaSolicitud())).toString()" result="viewScope.listaAreaInicial"/>
             <evaluate expression="myJSON.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(myServicioListas.getListaManzanaMunicipal())).toString()" result="viewScope.listaManzanaMunicipal"/>
@@ -2608,55 +2482,16 @@ http://www.springframework.org/schema/webflow/spring-webflow-2.0.xsd">
             <evaluate expression="myJSON.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(myServicioListas.getListaTipoAreaSolicitud())).toString()" result="viewScope.listaAreaInicial"/>
             <evaluate expression="myJSON.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(myServicioListas.getListaTipoCliente())).toString()" result="viewScope.listaTipoCliente"/>
             <evaluate expression="myJSON.toJSON(myUtiles_Convert_Entidad_TO.convierteProvinciasATO(myServicioFiltrarListas.filtrarListadoProvincias(flowScope.usuarioProvincia))).toString()" result="viewScope.listaProvincias"/>
-            <evaluate expression="myJSON.toJSON(myUtiles_Convert_Entidad_TO.convierteProvinciasATO(myServicioFiltrarListas.filtrarListadoProvincias(0))).toString()" result="viewScope.listaProvinciaSF"/>
+            <evaluate expression="servicioListasFiltrarZonal.filtrarListadoProvinciasString()" result="viewScope.listaProvinciaSF"/>
             <evaluate expression="myJSON.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(myServicioListas.getListaTipoUso())).toString()" result="viewScope.listaTipoUso"/>
             <evaluate expression="myJSON.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(myServicioListas.getListaTipoEdificacion())).toString()" result="viewScope.listaTipoEdificacion"/>
             <evaluate expression="myJSON.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(myServicioListas.getListaManzanaMunicipal())).toString()" result="viewScope.listaManzanaMunicipal"/>
-<!--            <evaluate expression="myFiltro.getVias(myServicioListas.getListaVia(),myInt.parseInt(requestParameters.id_provincia),myInt.parseInt(requestParameters.id_distrito))" result ="viewScope.listaVias"/>
-            <evaluate expression="myFiltro.getZonas(myServicioListas.getListaZona(),myInt.parseInt(requestParameters.id_provincia),myInt.parseInt(requestParameters.id_distrito))" result ="viewScope.listaZonas"/>-->
             <evaluate expression="myServicioParametros.getIgv().toString()" result="viewScope.igv"/>
             <evaluate expression="myJSON.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(myServicioListas.getListaTipoServicio())).toString()" result="viewScope.listaTipoServicio"/>
             <evaluate expression="myJSON.toJSON(myUtiles_Convert_Entidad_TO.convierteZonalATO(listas.obtenerListaZonales())).toString()" result="viewScope.listaZonales"/>
-<!--            <evaluate expression="myFiltro.getServicios()" result="viewScope.listaServicios"/>-->
         </on-entry>
         <transition on="atras" to="ingresarSolicitudServiciosInicialMAC"/>
     </view-state>
-    
-<!--    <view-state id="ingresarSolicitudServiciosMACFact" view="mac_ingresoSolicitudServicioFact.jsp"> 
-        <on-entry>
-            <set name="viewScope.sufijo" value="'ISSIF_Mac'" type="java.lang.String"></set>            
-            
-            <evaluate expression="requestParameters.id_provincia" result="viewScope.idProvincia"/>
-            <evaluate expression="requestParameters.id_distrito" result="viewScope.idDistrito"/>
-            <evaluate expression="requestParameters.provincia" result="viewScope.provincia"/>
-            <evaluate expression="requestParameters.distrito" result="viewScope.distrito"/>
-            
-            <evaluate expression="myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(myServicioListas.getListaDocumentosAdjuntosFactibilidad())" result="viewScope.listaDocumentosAdjuntos"/>
-            <evaluate expression="myJSON.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(myServicioListas.getListaDiametroConagua())).toString()" result="viewScope.listaDiametroConAgua"/>
-            <evaluate expression="myJSON.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(myServicioListas.getListaDiametroCodesa())).toString()" result="viewScope.listaDiametroConDesa"/>
-            <evaluate expression="myJSON.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(myServicioListas.getListaTipoSolicitante())).toString()" result="viewScope.listaTipoSolicitante"/>
-            <evaluate expression="myJSON.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(myServicioListas.getListaEstadoPago())).toString()" result="viewScope.listaEstadoPago"/>
-            <evaluate expression="myJSON.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(myServicioListas.getListaEstadoAtencion())).toString()" result="viewScope.listaEstadoAtencion"/>
-            <evaluate expression="myJSON.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(myServicioListas.getListaEstadoPredio())).toString()" result="viewScope.listaEstadoPredio"/>
-            <evaluate expression="myJSON.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(myServicioListas.getListaTipoDocumento())).toString()" result="viewScope.listaTipoDocSolicitante"/>
-            <evaluate expression="myJSON.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(myServicioListas.getListaEntidadesEjecutoras())).toString()" result="viewScope.listaEntidadEjecutora"/>
-            <evaluate expression="myJSON.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(myServicioListas.getListaTipoAreaSolicitud())).toString()" result="viewScope.listaAreaInicial"/>
-            <evaluate expression="myJSON.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(myServicioListas.getListaTipoCliente())).toString()" result="viewScope.listaTipoCliente"/>
-            <evaluate expression="myJSON.toJSON(myUtiles_Convert_Entidad_TO.convierteProvinciasATO(myServicioFiltrarListas.filtrarListadoProvincias(flowScope.usuarioProvincia))).toString()" result="viewScope.listaProvincias"/>
-            <evaluate expression="myJSON.toJSON(myUtiles_Convert_Entidad_TO.convierteProvinciasATO(myServicioFiltrarListas.filtrarListadoProvincias(0))).toString()" result="viewScope.listaProvinciaSF"/>
-            <evaluate expression="myJSON.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(myServicioListas.getListaTipoUso())).toString()" result="viewScope.listaTipoUso"/>
-            <evaluate expression="myJSON.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(myServicioListas.getListaTipoEdificacion())).toString()" result="viewScope.listaTipoEdificacion"/>
-            <evaluate expression="myJSON.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(myServicioListas.getListaManzanaMunicipal())).toString()" result="viewScope.listaManzanaMunicipal"/>
-            <evaluate expression="myFiltro.getVias(myServicioListas.getListaVia(),myInt.parseInt(requestParameters.id_provincia),myInt.parseInt(requestParameters.id_distrito))" result ="viewScope.listaVias"/>
-            <evaluate expression="myFiltro.getZonas(myServicioListas.getListaZona(),myInt.parseInt(requestParameters.id_provincia),myInt.parseInt(requestParameters.id_distrito))" result ="viewScope.listaZonas"/>
-            <evaluate expression="myServicioParametros.getIgv().toString()" result="viewScope.igv"/>
-            <evaluate expression="myJSON.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(myServicioListas.getListaTipoServicio())).toString()" result="viewScope.listaTipoServicio"/>
-            <evaluate expression="myJSON.toJSON(myUtiles_Convert_Entidad_TO.convierteZonalATO(listas.obtenerListaZonales())).toString()" result="viewScope.listaZonales"/>
-            <evaluate expression="myFiltro.getServicios()" result="viewScope.listaServicios"/>
-        </on-entry>
-        <transition on="atras" to="ingresarSolicitudServiciosInicialMACFact" />
-    </view-state>-->
-    
     <view-state id="recorridoSolicitudMAC" view="mac_monitorear_avance_solicitudes.jsp">
         <transition on="*" to="cerrarSesion"/>
     </view-state>
@@ -3099,7 +2934,6 @@ http://www.springframework.org/schema/webflow/spring-webflow-2.0.xsd">
         <on-entry>
             <set name="viewScope.isSave" value="subirFicheroCriticas.isSubidaExitosa()"/>
             <set name="viewScope.isProcesoExitoso" value="subirFicheroCriticas.isProcesoExitoso()"/>
-            <!--            <set name="viewScope.fichero" value="subirFicheroCriticas"/>-->
             <set name="viewScope.mensajeGuardado" value="subirFicheroCriticas.getMensaje()"/>
             <evaluate expression="myJSON.toJSON(myUtiles_Convert_Entidad_TO.convierteFicheroCriticaATO(subirFicheroCriticas)).toString()" result="viewScope.ficheroCriticas"/>
             <evaluate expression="subirFicheroCriticas.reinicializa()" />
@@ -3173,25 +3007,6 @@ http://www.springframework.org/schema/webflow/spring-webflow-2.0.xsd">
             <evaluate expression="myJSON.toJSON(myUtiles_Convert_Entidad_TO.convierteProvinciasATO(viewScope.listaProvincias)).toString()" result="viewScope.listaProvincias_ACM"/>
         </on-entry>      
     </view-state>
-    <!--
-    <view-state id="generarCargaMedicionInicial" view="med_generarCargaInicial.jsp">
-        <on-entry>
-            <evaluate expression="myServicioFiltrarListas.filtrarListadoProvincias(flowScope.usuarioProvincia)" result="viewScope.listaProvincias"/>
-            <evaluate expression="myJSON.toJSON(myUtiles_Convert_Entidad_TO.convierteProvinciasATO(viewScope.listaProvincias)).toString()" result="viewScope.listaProvinciasGenCarg"/>
-        </on-entry>
-        <transition on="accionCargaMedicion" to="generarCargaMedicion"/>      
-    </view-state>        
-    <view-state id="generarCargaMedicion" view="med_generarCarga.jsp">
-        <on-entry>            
-            <evaluate expression="myFiltro.getGrupos(myInt.parseInt(requestParameters.id_provincia),myInt.parseInt(requestParameters.id_distrito))" result ="viewScope.listaGruposGenCarg"/>            
-            <evaluate expression="requestParameters.id_provincia" result="viewScope.idProvincia"/>
-            <evaluate expression="requestParameters.id_distrito" result="viewScope.idDistrito"/>
-            <evaluate expression="requestParameters.provincia" result="viewScope.provincia"/>
-            <evaluate expression="requestParameters.distrito" result="viewScope.distrito"/>            
-        </on-entry>
-        <transition on="accionAtrasCargaMedicion" to="generarCargaMedicionInicial"/>        
-    </view-state>
-    -->
     <view-state id="reportesMedicion" view="med_reportes.jsp">
         <on-entry>
             <evaluate expression="myJSON.toJSON(myUtiles_Convert_Entidad_TO.convierteProvinciasATO(myServicioFiltrarListas.obtenerTodosProvincias(flowScope.usuarioProvincia))).toString()" result="viewScope.listaProvincias"/>
@@ -3393,12 +3208,6 @@ http://www.springframework.org/schema/webflow/spring-webflow-2.0.xsd">
             <evaluate expression="requestParameters.tipoConsumoT" result="viewScope.tipoConsumoT"/>
             <set name="viewScope.numUnidad" value="null" />
             <evaluate expression="bussinessSuministro.buscarAdmUnidUsoSuministro(myLong.parseLong(requestParameters.numInscripcion),viewScope.numUnidad)" result="viewScope.unidadUso"/>
-            <!--      
-            <evaluate expression="requestParameters.isManual" result="viewScope.isManual"/>
-            <evaluate expression="requestParameters.cantidadUnidadUso" result="viewScope.cantidadUnidadUso"/>
-            <evaluate expression="requestParameters.numInscripcion" result="viewScope.numInscripcion"/>
-            <evaluate expression="requestParameters.idProvincia" result="viewScope.idProvincia"/>
-            <evaluate expression="requestParameters.idDistrito" result="viewScope.idDistrito"/>-->
             <evaluate expression="myJSON.toJSON(myUtiles_Convert_Entidad_TO.convierteCategoriaATO(myServicioListas.getListaCategoria())).toString()" result="viewScope.listaCategorias"/>
             <evaluate expression="myJSON.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(myServicioListas.getListaTipoConsumo())).toString()" result="viewScope.listaTipoConsumo"/>
             <evaluate expression="myFiltro.getListaConsumoUU(myServicioListas.getListaTipoConsumo())" result="viewScope.listaTipoConsumoUU"/>
@@ -3724,9 +3533,6 @@ http://www.springframework.org/schema/webflow/spring-webflow-2.0.xsd">
     <view-state id="cambiarCodigoCatastral" view="cat_cambiarCodigoCatastral.jsp">
         <on-entry>
             <evaluate expression="myJSON.toJSON(myUtiles_Convert_Entidad_TO.convierteProvinciasATO(myServicioFiltrarListas.filtrarListadoProvincias(flowScope.usuarioProvincia))).toString()" result="viewScope.listaProvinciasPredio"/>
-            <!--  <evaluate expression="myFiltro.getSector(myServicioListas.getListaSector(),myInt.parseInt(requestParameters.id_provincia),myInt.parseInt(requestParameters.id_distrito))" result ="viewScope.listaSectorPredio"/>
-                 <evaluate expression="myFiltro.getTipoZonas(myServicioListas.getListaTipoZonas()).toString()" result="viewScope.listaTipoZona"/>
-            -->
         </on-entry>
         <transition on="nuevoCodigoCatastral" to="cambiarCodigoCatastral"/>
     </view-state>
@@ -3771,13 +3577,11 @@ http://www.springframework.org/schema/webflow/spring-webflow-2.0.xsd">
             <evaluate expression="myJSON.toJSON(myUtiles_Convert_Entidad_TO.convierteProvinciasATO(myServicioFiltrarListas.filtrarListadoProvincias(flowScope.usuarioProvincia))).toString()" result="viewScope.listaProvinciasPredio_CSIP_Cas"/>
             <evaluate expression="myJSON.toJSON(myUtiles_Convert_Entidad_TO.convierteListaImpedimentosATO(myServicioListas.getListaImpedimentosPermanentes())).toString()" result="viewScope.listaImpedimentosPermanentes"/>
         </on-entry>
-        <!--<transition on="accionActualizarPredio" to="actualizarPredio"/>-->
     </view-state>
     <view-state id="consultarHistoricoCortesReaperturas" view="cob_consultarHistoricoCortesReaperturas.jsp">
         <on-entry>
             <evaluate expression="myJSON.toJSON(myUtiles_Convert_Entidad_TO.convierteProvinciasATO(myServicioFiltrarListas.filtrarListadoProvincias(flowScope.usuarioProvincia))).toString()" result="viewScope.listaProvinciasPredio_CHCR_Cob"/>
         </on-entry>
-        <!--<transition on="accionActualizarPredio" to="actualizarPredio"/>-->
     </view-state>
     <view-state id="consultarCargosPorSuministro" view="mac_consultarCargosSuministro.jsp">
         <on-entry>
@@ -3827,7 +3631,7 @@ http://www.springframework.org/schema/webflow/spring-webflow-2.0.xsd">
             <evaluate expression="myDelegateCatastro.getTableBeanBinding_PredioTitular(requestParameters.numPredio)" result ="viewScope.predioTitular"/>
             <evaluate expression="myJSON.toJSON(viewScope.predioTitular).toString()" result ="viewScope.miPredioTitularJson"/>
             <evaluate expression="myJSON.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(myServicioListas.getListaTipoDocumento())).toString()" result="viewScope.listaTipoDocSolicitante"/>
-            <evaluate expression="myJSON.toJSON(myUtiles_Convert_Entidad_TO.convierteProvinciasATO(myServicioFiltrarListas.filtrarListadoProvincias(0))).toString()" result="viewScope.listaProvinciaSF"/>
+            <evaluate expression="servicioListasFiltrarZonal.filtrarListadoProvinciasString()" result="viewScope.listaProvinciaSF"/>
             <evaluate expression="myJSON.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(myServicioListas.getListaManzanaMunicipal())).toString()" result="viewScope.listaManzanaMunicipal"/>
             <evaluate expression="myJSON.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(myServicioListas.getListaTipoServicio())).toString()" result="viewScope.listaTipoServicio"/>
             <evaluate expression="myJSON.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(myServicioListas.getListaOrigenConexionFisica())).toString()" result="viewScope.listaOrigenConexionFisica"/>
@@ -3910,12 +3714,9 @@ http://www.springframework.org/schema/webflow/spring-webflow-2.0.xsd">
     
     <view-state id="registrarSuministroDatSum" view="cat_registrarSuministros.jsp">
         <on-entry>
-            <!--            <evaluate expression="requestParameters.dataCamposPredio" result="viewScope.dataCamposPredio" result-type="java.lang.String" />
-            <evaluate expression="requestParameters.dataCamposSuministro" result="viewScope.dataCamposSuministro" result-type="java.lang.String" />-->
             <evaluate expression="flowScope.toRespuesta"  result="viewScope.datosSuministro" />
             <evaluate expression="myJSON.toJSON(viewScope.datosSuministro).toString()" result ="viewScope.objDatosSuministro"/>
             <set name="flowScope.toRespuesta" value="null" />
-            <!--<evaluate expression="datosSuministro.setTipoSuministro(myInt.parseInt(requestParameters.tipoSuministro))"/>-->
             <evaluate expression="myJSON.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(myServicioListas.getListaTipoConsumo())).toString()" result="viewScope.listaTipoConsumoDatSum"/>
             <evaluate expression="myFiltro.getListaConsumoUU(myServicioListas.getListaTipoConsumo())" result="viewScope.listaTipoConsumoUU"/>
             <evaluate expression="myJSON.toJSON(myUtiles_Convert_Entidad_TO.convierteCategoriaATO(myServicioListas.getListaCategoria())).toString()" result="viewScope.listaCategoriasDatSum"/>
@@ -3991,14 +3792,8 @@ http://www.springframework.org/schema/webflow/spring-webflow-2.0.xsd">
             <evaluate expression="requestParameters.direccionP" result="viewScope.direccionP"/>
             <evaluate expression="requestParameters.numPredioP" result="viewScope.numPredioP"/>
             <evaluate expression="requestParameters.codCatastralP" result="viewScope.codCatastralP"/>
-            <!--<evaluate expression="myServicioFiltrarListas.filtrarListadoProvincias(flowScope.usuarioProvincia)" result="viewScope.listaProvincias"/>-->
-            
-            <!--   <evaluate expression="myFiltro.getVias(myServicioListas.getListaVia(),myInt.parseInt(requestParameters.provincia),myInt.parseInt(requestParameters.distrito))" result ="viewScope.listaVias"/>
-              <evaluate expression="myFiltro.getZonas(myServicioListas.getListaZona(),myInt.parseInt(requestParameters.provincia),myInt.parseInt(requestParameters.distrito))" result ="viewScope.listaZonas"/>
-            -->  
             <evaluate expression="myFiltro.getSectorAgua(myInt.parseInt(requestParameters.provincia),myInt.parseInt(requestParameters.distrito))" result ="viewScope.listaSectorAgua"/>
             <evaluate expression="myFiltro.getSectorDesague(myInt.parseInt(requestParameters.provincia),myInt.parseInt(requestParameters.distrito))" result ="viewScope.listaSectorDesague"/>
-            <!--<evaluate expression="myJSON.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(myServicioListas.getListaEstadoPredio())).toString()" result="viewScope.listaEstadoPredioDatSum"/>-->
             <evaluate expression="myJSON.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(myServicioListas.getListaTipoServicio())).toString()" result="viewScope.listaTipoServicioDatSum"/>
             <evaluate expression="myJSON.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(myServicioListas.getListaTipoOrigen())).toString()" result="viewScope.listaTipoOrigenDatSum"/>
             <evaluate expression="myJSON.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(myServicioListas.getListaTipoResponsable())).toString()" result="viewScope.listaTipoResponsableDatSum"/>
@@ -4233,7 +4028,6 @@ http://www.springframework.org/schema/webflow/spring-webflow-2.0.xsd">
     <view-state id="mantenimientoTasasMunicipalesDetalle" view="mac_mantenimientoTasasMunicipalesDetalle.jsp">
         <on-entry>
             <set name="viewScope.idCorrTasaMunicipal" value="requestParameters.idCorrTasaMunicipal"/>
-            <!--            <set name="viewScope.idCorrTasaMunicipalNeo" value="requestParameters.idCorrTasaMunicipalNeo"/>-->
             <set name="viewScope.idProvincia" value="requestParameters.idProvincia"/>
             <set name="viewScope.descProvincia" value="requestParameters.descProvincia"/>
             <set name="viewScope.idDistrito" value="requestParameters.idDistrito"/>
@@ -4440,8 +4234,6 @@ http://www.springframework.org/schema/webflow/spring-webflow-2.0.xsd">
     <view-state id="verificacionInicial" view="cmed_verificacionInicial.jsp" >
         <on-entry>
             <evaluate expression="myJSON.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(myServicioListas.getListaTipoCertificadoAprobacion())).toString()" result="viewScope.listaTipoCertificadoMedidor"/>
-            <!--<evaluate expression="myJSON.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(myServicioListas.getListaMarca())).toString()" result="viewScope.listaMarca"/>-->
-            <!--<evaluate expression="myJSON.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(myServicioListas.getListaModelos())).toString()" result="viewScope.listaModelo"/>-->
             <evaluate expression="myJSON.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(myServicioListas.getListaTipoFabricanteMedidor())).toString()" result="viewScope.listaTipoFabricanteMedidor"/>
             <evaluate expression="myJSON.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(myServicioListas.getListaLugar())).toString()" result="viewScope.listaProcedencia"/>
             <evaluate expression="myJSON.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(myServicioListas.getListaAnio())).toString()" result="viewScope.listaAnio"/>
@@ -4455,8 +4247,6 @@ http://www.springframework.org/schema/webflow/spring-webflow-2.0.xsd">
     <view-state id="verificacionPosterior" view="cmed_verificacionPosterior.jsp" >
         <on-entry>
             <evaluate expression="myJSON.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(myServicioListas.getListaTipoCertificadoAprobacion())).toString()" result="viewScope.listaTipoCertificadoMedidor"/>
-            <!--<evaluate expression="myJSON.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(myServicioListas.getListaMarca())).toString()" result="viewScope.listaMarca"/>-->
-            <!--<evaluate expression="myJSON.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(myServicioListas.getListaModelos())).toString()" result="viewScope.listaModelo"/>-->
             <evaluate expression="myJSON.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(myServicioListas.getListaTipoFabricanteMedidor())).toString()" result="viewScope.listaTipoFabricanteMedidor"/>
             <evaluate expression="myJSON.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(myServicioListas.getListaLugar())).toString()" result="viewScope.listaProcedencia"/>
             <evaluate expression="myJSON.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(myServicioListas.getListaAnio())).toString()" result="viewScope.listaAnio"/>
@@ -4670,7 +4460,6 @@ http://www.springframework.org/schema/webflow/spring-webflow-2.0.xsd">
     <view-state id="planesMantenimiento" view="cmed_planesMantenimiento.jsp">
         <on-entry>
             <evaluate expression="myJSON.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(myServicioListas.getListaTipoMantenimiento())).toString()" result="viewScope.listaTipoMantenimiento"/>
-            <!--            <evaluate expression="myJSON.toJSON(myUtiles_Convert_Entidad_TO.convierteProvinciasATO(myServicioFiltrarListas.filtrarListadoProvincias(flowScope.usuarioProvincia))).toString()" result="viewScope.listaProvincias"/>-->
             <evaluate expression="myJSON.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(myServicioListas.getListaAnio())).toString()" result="viewScope.listaAnio"/>
             <evaluate expression="myJSON.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(myServicioListas.getListaMes())).toString()" result="viewScope.listaMes"/>
         </on-entry>
@@ -4699,7 +4488,6 @@ http://www.springframework.org/schema/webflow/spring-webflow-2.0.xsd">
         <on-entry>
             <evaluate expression="myJSON.toJSON(myUtiles_Convert_Entidad_TO.convierteCategoriaATO(myServicioListas.getListaCategoria())).toString()" result="viewScope.listaCategorias"/>
             <evaluate expression="myJSON.toJSON(myUtiles_Convert_Entidad_TO.convierteProvinciasATO(myServicioFiltrarListas.filtrarListadoProvincias(flowScope.usuarioProvincia))).toString()" result="viewScope.listaProvincias"/>
-            <!--            <evaluate expression="myJSON.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(myServicioListas.getListaTipoAnalisis())).toString()" result="viewScope.listaTipoAnalisis"/>-->
         </on-entry>
         <transition on="regresarplanesMantenimiento" to="planesMantenimiento"/>
     </view-state>
@@ -4774,7 +4562,6 @@ http://www.springframework.org/schema/webflow/spring-webflow-2.0.xsd">
             <evaluate expression="myJSON.toJSON(listas.obtenerCartera_TO()).toString()" result="viewScope.listaCartera"/>
             <evaluate expression="myJSON.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(myServicioListas.getListaClaseUnidadUso())).toString()" result="viewScope.listaClaseUU"/>
             <evaluate expression="myJSON.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(myServicioListas.getListaTipoCartera())).toString()" result="viewScope.listaTipoCartera"/>
-            <!--            <evaluate expression="myJSON.toJSON(myUtiles_Convert_Entidad_TO.convierteCategoriaATO(myServicioListas.getListaCategoria())).toString()" result="viewScope.listaCategorias"/>-->
             <evaluate  expression="myJSON.toJSON(listas.obtenerListaCategorias_E_TO())" result="viewScope.listaCategorias" />
         </on-entry>
         <!--        <transition on="cargarAdminCartera"  to="AdminTablaCartera"/>-->
@@ -4797,9 +4584,6 @@ http://www.springframework.org/schema/webflow/spring-webflow-2.0.xsd">
             <evaluate expression="listas.obtenerGrupos_TO(flowScope.usuarioProvincia,flowScope.usuarioDistrito)" result="viewScope.listadoGrupo"/>
         </on-entry>
         <transition on="cargarAdminGrupo"  to="adminTablaGrupo"/>
-        <!--        <on-exit>
-            <evaluate expression="myServicioListas.getListaCiclo()" result="flowScope.listaCiclo"/>
-        </on-exit>-->
     </view-state>
     <view-state id="adminTablaGrupo" view="cat_mantenimiento_grupo.jsp">
         <on-entry>
@@ -4881,19 +4665,6 @@ http://www.springframework.org/schema/webflow/spring-webflow-2.0.xsd">
         <transition on="accionAtrasMantParametros" to="mantenimientoTablaParametros"/>
         <transition on="accionNuevoMantParametros" to="AdminTablaParametros"/>
     </view-state>
-    
-    <!--    <view-state id="AdminTablaCartera" view="cob_mantenimientoCarteraDetalle.jsp">
-        <on-entry>            
-            <set name="viewScope.idParametro" value="requestParameters.idParametro" />
-            <set name="viewScope.descri" value="requestParameters.descri" />
-            <set name="viewScope.valor" value="requestParameters.valor" />
-            <set name="viewScope.vigente" value="requestParameters.vigente" />
-            <set name="viewScope.idArea" value="requestParameters.idArea"/>
-        </on-entry>
-        <transition on="accionAtrasMantCartera" to="mantenimientoTablaCartera"/>
-        <transition on="accionNuevoMantCartera" to="AdminTablaCartera"/>
-    </view-state>-->
-    
     <view-state id="analisisConsumos" view="analisisConsumos.jsp">
         <transition on="*" to="cerrarSesion"/>
     </view-state> 
@@ -5281,10 +5052,7 @@ http://www.springframework.org/schema/webflow/spring-webflow-2.0.xsd">
             <evaluate expression="myJSON.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(myServicioListas.getListaAnio())).toString()" result="viewScope.listaAnio"/>
             <evaluate expression="myJSON.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(myServicioListas.getListaMes())).toString()" result="viewScope.listaMes"/>
             <evaluate expression="myJSON.toJSON(myUtiles_Convert_Entidad_TO.convierteProvinciasATO(myServicioFiltrarListas.obtenerTodosProvincias(flowScope.usuarioProvincia))).toString()" result="viewScope.listaProvincias"/>
-            <!--<evaluate expression="myJSON.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(myServicioListas.getListaClaseCategoria())).toString()" result="viewScope.listaClaseCategoria"/>-->
-            <!--<evaluate expression="myJSON.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(myServicioListas.getListaModoConvenio())).toString()" result="viewScope.listaModoConvenio"/>-->
             <evaluate expression="myJSON.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(myServicioListas.getListaSituacionAgua())).toString()" result="viewScope.listaSituacionAgua"/>
-            <!--<evaluate expression="myJSON.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(myServicioListas.getListaEstadoPredio())).toString()" result="viewScope.listaEstadoPredio"/>-->
             <evaluate expression="myJSON.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(myServicioListas.getListaFaseFacturacion())).toString()" result="viewScope.listaFaseFacturacion"/>
             <evaluate expression="myJSON.toJSON(myUtiles_Convert_Entidad_TO.convierteCategoriaATO(myServicioListas.getListaCategoria())).toString()" result="viewScope.listaCategoria"/>
             <evaluate expression="subirFicheroSuministroGestionCobranza.reinicializa()" />
@@ -5409,7 +5177,6 @@ http://www.springframework.org/schema/webflow/spring-webflow-2.0.xsd">
     </view-state>
     <view-state id="reportesREC" view="rec_reportes.jsp">
         <on-entry>
-            <!--            <set name="flowScope.usuarioLogueadoDNI" value="servicioUsuario.getDniUsuario()"/>-->
             <evaluate expression="myJSON.toJSON(myUtiles_Convert_Entidad_TO.convierteProvinciasATO(myServicioFiltrarListas.obtenerTodosProvincias(flowScope.usuarioProvincia))).toString()" result="viewScope.listaProvincias"/>
             <evaluate expression="myJSON.toJSON(myUtiles_Convert_Entidad_TO.convierteListTbOficinaRecaudacionAListObjetoTipo(myDelegateRecaudacion.buscarTodasOficinasRecaudacionHabilitadas())).toString()" result="viewScope.listaOficinasRecaudacion"/>
             <evaluate expression="myJSON.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(myServicioListas.getListaAnio())).toString()" result="viewScope.listaAnio"/>
@@ -5425,7 +5192,6 @@ http://www.springframework.org/schema/webflow/spring-webflow-2.0.xsd">
         <on-entry>
             <evaluate expression="myServicioFiltrarListas.filtrarListadoProvincias(flowScope.usuarioProvincia)" result="viewScope.listaProvincias"/>
             <evaluate expression="myDelegateMedicion.obtenerPeriodoActual()" result="viewScope.periodoActual"/>
-    
             <evaluate expression="myJSON.toJSON(myUtiles_Convert_Entidad_TO.convierteProvinciasATO(viewScope.listaProvincias)).toString()" result="viewScope.listaProvinciasUsuario"/>
             <evaluate expression="myJSON.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(myServicioListas.getListaAnio())).toString()" result="viewScope.listaAnio"/>
             <evaluate expression="myJSON.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(myServicioListas.getListaMes())).toString()" result="viewScope.listaMes"/>
@@ -5558,7 +5324,6 @@ http://www.springframework.org/schema/webflow/spring-webflow-2.0.xsd">
         <on-entry>
             <evaluate expression="miGestionDelegateSisgecoSeguridad.obtenerListaNotificacionesSisgeco()" result="viewScope.notificacionesSisgeco"/>
         </on-entry>
-        <!--<transition on="accionAdministrarParametroControlCalidad"  to="administrarParametroControlCalidad"/>-->
         <transition on="accionAdministrarNotificacionSisgeco"  to="administrarNotificacionSisgeco"/>
     </view-state>
     <view-state id="administrarNotificacionSisgeco" view="seg_mantenimientoNotificacionesSisgecoDetalle.jsp">
@@ -5570,7 +5335,6 @@ http://www.springframework.org/schema/webflow/spring-webflow-2.0.xsd">
             <set name="viewScope.fechaFin" value="requestParameters.fechaFin" />
             <set name="viewScope.sistemas" value="requestParameters.sistemas"/>
             <set name="viewScope.observacion" value="requestParameters.observacion"/>
-            <!--<evaluate expression="miGestionDelegateSisgecoSeguridad.buscarRoles()" result="viewScope.listaRoles"/>-->
             <evaluate expression="miGestionDelegateSisgecoSeguridad.obtenerListaStmas()" result="viewScope.listaSistemas"/>
             <evaluate expression="myJSON.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(myServicioListas.getListaTipoAnalisisSisCal())).toString()" result="viewScope.listaTipoAnalisis"/>
         </on-entry>
@@ -5688,7 +5452,7 @@ http://www.springframework.org/schema/webflow/spring-webflow-2.0.xsd">
     <view-state id="busquedaSeleccionSuministro" view="sis_busquedaSeleccionSuministro.jsp">
         <on-entry>
             <evaluate expression="myJSON.toJSON(myUtiles_Convert_Entidad_TO.convierteProvinciasATO(myServicioFiltrarListas.filtrarListadoProvincias(flowScope.usuarioProvincia))).toString()" result="viewScope.listaProvincias"/>
-            <evaluate expression="myJSON.toJSON(myUtiles_Convert_Entidad_TO.convierteProvinciasATO(myServicioFiltrarListas.filtrarListadoProvincias(0))).toString()" result="viewScope.listaProvinciasEmpresa"/>
+            <evaluate expression="servicioListasFiltrarZonal.filtrarListadoProvinciasString()" result="viewScope.listaProvinciasEmpresa"/>
             <evaluate expression="myJSON.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(myServicioListas.getListaTipoDocumento())).toString()" result="viewScope.listaTipoDocumentoCliente"/>
             <evaluate  expression="myDelegateCatastro.getListaGrupo_STO()" result="viewScope.listaGrupos" />
         </on-entry>
@@ -5701,9 +5465,7 @@ http://www.springframework.org/schema/webflow/spring-webflow-2.0.xsd">
 
     <view-state id="busquedaSeleccionDocumento" view="sis_busquedaSeleccionDocumento.jsp">
         <on-entry>
-            <!--            <evaluate expression="myJSON.toJSON(myUtiles_Convert_Entidad_TO.convierteProvinciasATO(myServicioFiltrarListas.filtrarListadoProvincias(flowScope.usuarioProvincia))).toString()" result="viewScope.listaProvincias"/>-->
             <evaluate expression="myJSON.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(myServicioListas.getListaTipoDocumento())).toString()" result="viewScope.listaTipoDocumentoCliente"/>
-            <!--            <evaluate  expression="myDelegateCatastro.getListaGrupo_STO()" result="viewScope.listaGrupos" />-->
         </on-entry>
         <transition on="recargar" to="busquedaSeleccionSuministro"/>
     </view-state>
@@ -5766,9 +5528,7 @@ http://www.springframework.org/schema/webflow/spring-webflow-2.0.xsd">
     
     <view-state id="busquedaSeleccionGestionCobranza" view="sis_busquedaSeleccionGestionCobranza.jsp">
         <on-entry>
-            <!--<evaluate expression="myJSON.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(myServicioListas.getListaTipoDocumento())).toString()" result="viewScope.listaTipoDocumentoCliente"/>-->
             <evaluate expression="myJSON.toJSON(myUtiles_Convert_Entidad_TO.convierteProvinciasATO(myServicioFiltrarListas.obtenerTodosProvincias(flowScope.usuarioProvincia))).toString()" result="viewScope.listaProvincias"/>
-
         </on-entry>
         <transition on="recargar" to="busquedaSeleccionGestionCobranza"/>
     </view-state>
@@ -5802,7 +5562,6 @@ http://www.springframework.org/schema/webflow/spring-webflow-2.0.xsd">
     <view-state id="marcarAsignarRecDep" view="rec_marcarAsignarRecaudacionDep.jsp">
         <on-entry>
             <evaluate expression="myDelegateRecaudacion.isUsuarioEsRecaudador(flowScope.usuarioLogueadoDNI)" result="viewScope.isUsuarioEsRecaudador" />
-            <!--<evaluate expression="myJSON.toJSON(myDelegateRecaudacion.buscarRecaudacionPendienteDeposito(flowScope.usuarioLogueadoDNI)).toString()" result="viewScope.lRecPendiente" />-->
         </on-entry>      
     </view-state>
     <view-state id="generarRemitoDeposito" view="rec_generarRemitoDeposito.jsp">
@@ -5905,7 +5664,6 @@ http://www.springframework.org/schema/webflow/spring-webflow-2.0.xsd">
     <!--CALIDAD -->
     <view-state id="cal_generarMuestreoCloroResidualRedesDistribucion" view="cal_generarMuestreoCloroResidualRedesDistribucion.jsp" >
         <on-entry>
-            <!--<evaluate expression="myJSON.toJSON(myUtiles_Convert_Entidad_TO.convierteZonalATO(listas.obtenerListaZonales())).toString()" result="viewScope.listaZonales"/>-->
             <evaluate expression="myServicioFiltrarListas.filtrarListadoProvincias(flowScope.usuarioProvincia)" result="viewScope.listadoProvincias"/>
             <evaluate expression="myJSON.toJSON(myUtiles_Convert_Entidad_TO.convierteProvinciasATO(viewScope.listadoProvincias)).toString()" result="viewScope.listaProvincias"/>
         </on-entry>
@@ -5915,7 +5673,6 @@ http://www.springframework.org/schema/webflow/spring-webflow-2.0.xsd">
     </view-state>
     <view-state id="cal_registrarMuestreoCloroResidualRedesDistribucion" view="cal_registrarMuestreoCloroResidualRedesDistribucion.jsp" >
         <on-entry>
-            <!--<evaluate expression="myJSON.toJSON(myUtiles_Convert_Entidad_TO.convierteZonalATO(listas.obtenerListaZonales())).toString()" result="viewScope.listaZonales"/>-->
             <evaluate expression="myServicioFiltrarListas.filtrarListadoProvincias(flowScope.usuarioProvincia)" result="viewScope.listadoProvincias"/>
             <evaluate expression="myJSON.toJSON(myUtiles_Convert_Entidad_TO.convierteProvinciasATO(viewScope.listadoProvincias)).toString()" result="viewScope.listaProvincias"/>
         </on-entry>
@@ -6013,7 +5770,7 @@ http://www.springframework.org/schema/webflow/spring-webflow-2.0.xsd">
     <!-- FACTURACION ELECTRONICA -->
     <view-state id="registroComprobantePagoFacElectInicial" view="facelec_registrarComprobantePagoInicial.jsp">
         <on-entry>
-            <evaluate expression="myJSON.toJSON(myUtiles_Convert_Entidad_TO.convierteProvinciasATO(myServicioFiltrarListas.filtrarListadoProvincias(0))).toString()" result="viewScope.listaProvinciasGenCarg"/>
+            <evaluate expression="servicioListasFiltrarZonal.filtrarListadoProvinciasString()" result="viewScope.listaProvinciasGenCarg"/>
         </on-entry>
         <transition on="accionRegistrarComprobantePagoElect" to="registroComprobantePagoElect"/>
         <transition on="accionRegistrarComprobantePagoElectDesdeSolicitud" to="registroComprobantePagoElectDesdeSolicitud"/>
@@ -6058,12 +5815,12 @@ http://www.springframework.org/schema/webflow/spring-webflow-2.0.xsd">
     </view-state>
     <view-state id="generarArchivosSunat" view="facelec_generarAchivosSunat.jsp">
         <on-entry>
-            <evaluate expression="myJSON.toJSON(myUtiles_Convert_Entidad_TO.convierteProvinciasATO(myServicioFiltrarListas.filtrarListadoProvincias(0))).toString()" result="viewScope.listaProvinciasGenCarg"/>
+            <evaluate expression="servicioListasFiltrarZonal.filtrarListadoProvinciasString()" result="viewScope.listaProvinciasGenCarg"/>
         </on-entry>
     </view-state>
     <view-state id="validarArchivosSunat" view="facelec_validarAchivosSunat.jsp">
         <on-entry>
-            <evaluate expression="myJSON.toJSON(myUtiles_Convert_Entidad_TO.convierteProvinciasATO(myServicioFiltrarListas.filtrarListadoProvincias(0))).toString()" result="viewScope.listaProvinciasGenCarg"/>
+            <evaluate expression="servicioListasFiltrarZonal.filtrarListadoProvinciasString()" result="viewScope.listaProvinciasGenCarg"/>
         </on-entry>
     </view-state>
     <view-state id="duplicadosFactElectronica" view="facelec_duplicadosFacturacionElectronica.jsp">
@@ -6084,7 +5841,7 @@ http://www.springframework.org/schema/webflow/spring-webflow-2.0.xsd">
     </view-state>
     <view-state id="generarArchivosRecibosServicioPublicoSunat" view="facelec_generarAchivosRecibosServicioPublicoSunat.jsp">
         <on-entry>
-            <evaluate expression="myJSON.toJSON(myUtiles_Convert_Entidad_TO.convierteProvinciasATO(myServicioFiltrarListas.filtrarListadoProvincias(0))).toString()" result="viewScope.listaProvinciasGenCarg"/>
+            <evaluate expression="servicioListasFiltrarZonal.filtrarListadoProvinciasString()" result="viewScope.listaProvinciasGenCarg"/>
             <evaluate expression="myJSON.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(myServicioListas.getListaAnio())).toString()" result="viewScope.listaAnio"/>
             <evaluate expression="myJSON.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(myServicioListas.getListaMes())).toString()" result="viewScope.listaMes"/>
         </on-entry>
@@ -6106,8 +5863,7 @@ http://www.springframework.org/schema/webflow/spring-webflow-2.0.xsd">
     </view-state>         
     <!-- SOLICITUDES EXTERNAS-->
     <view-state id="solicitudReclamo" view="mac_solicitudReclamo.jsp">
-        <on-entry>            
-            <!--<set name="flowScope.emailUsuario" value="servicioUsuario.getEmailUsuario()"/>-->            
+        <on-entry>
             <set name="viewScope.idArea" value="requestParameters.idArea"/>    
             <set name="flowScope.emailZonal" value="servicioUsuario.getEmailZonal(flowScope.usuarioProvincia)"/>
             <set name="flowScope.contrasenaEmailZonal" value="servicioUsuario.getContrasenaEmailZonal(flowScope.usuarioProvincia)"/>            
@@ -6117,11 +5873,9 @@ http://www.springframework.org/schema/webflow/spring-webflow-2.0.xsd">
             <evaluate expression="myJSON.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(myServicioListas.getListaEstadoAtencion())).toString()" result="viewScope.listaEstadoAtencionSolicitud"/>
             <evaluate expression="myJSON.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(myServicioListas.getListaTipoAreaSolicitud())).toString()" result="viewScope.listaTipoAreaSolicitud"/>
         </on-entry>
-        <!--<transition on="recargar" to="accionSolicitudReclamo"/>-->
     </view-state>  
     <view-state id="solicitudImpugnacion" view="mac_solicitudImpugnacion.jsp">
         <on-entry>
-            <!--<set name="flowScope.emailUsuario" value="servicioUsuario.getEmailUsuario()"/>-->            
             <set name="viewScope.idArea" value="requestParameters.idArea"/>
             <set name="flowScope.emailZonal" value="servicioUsuario.getEmailZonal(flowScope.usuarioProvincia)"/>
             <set name="flowScope.contrasenaEmailZonal" value="servicioUsuario.getContrasenaEmailZonal(flowScope.usuarioProvincia)"/>            
@@ -6131,7 +5885,6 @@ http://www.springframework.org/schema/webflow/spring-webflow-2.0.xsd">
             <evaluate expression="myJSON.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(myServicioListas.getListaEstadoAtencion())).toString()" result="viewScope.listaEstadoAtencionSolicitud"/>
             <evaluate expression="myJSON.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(myServicioListas.getListaTipoAreaSolicitud())).toString()" result="viewScope.listaTipoAreaSolicitud"/>
         </on-entry>
-        <!--<transition on="recargar" to="accionSolicitudReclamo"/>-->
     </view-state>    
     <!-- INDICENCIAS -->
     <view-state id="registrarIncidencia" view="mac_registrarIncidencia.jsp">
@@ -6163,7 +5916,6 @@ http://www.springframework.org/schema/webflow/spring-webflow-2.0.xsd">
     </view-state>
     <view-state id="administrarIncidencia" view="mac_administrarIncidencia.jsp">
         <on-entry>
-            <!--<set name="flowScope.emailUsuario" value="servicioUsuario.getEmailUsuario()"/>-->            
             <set name="flowScope.emailZonal" value="servicioUsuario.getEmailZonal(flowScope.usuarioProvincia)"/>
             <set name="flowScope.contrasenaEmailZonal" value="servicioUsuario.getContrasenaEmailZonal(flowScope.usuarioProvincia)"/>
             <set name="viewScope.idArea" value="requestParameters.idArea"/>
@@ -6172,7 +5924,6 @@ http://www.springframework.org/schema/webflow/spring-webflow-2.0.xsd">
             <evaluate expression="myJSON.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(myServicioListas.getListaObjetoTipo('9108'))).toString()" result="viewScope.listaEstadoIncidencia"/>
             <evaluate expression="myJSON.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(myServicioListas.getListaTipoAreaSolicitud())).toString()" result="viewScope.listaTipoAreaSolicitud"/>
         </on-entry>
-        <!--<transition on="recargar" to="accionSolicitudReclamo"/>-->
     </view-state>    
     
     <!--  ECOEFICIENCIA   -->
@@ -6207,13 +5958,11 @@ http://www.springframework.org/schema/webflow/spring-webflow-2.0.xsd">
     
     <view-state id="mantenimientoProyectoOtass" view="ota_mantenimientoProyectoOtass.jsp">
         <on-entry>
-            <!--<evaluate expression="listas.obtenerProyectosOtass()" result="viewScope.proyectosOtass"/>-->
             <evaluate expression="otassBusiness.obtenerListaTbProyectoOtass()" result="viewScope.proyectosOtass"/>
         </on-entry>
     </view-state>
     <view-state id="mantenimientoProyectoOtassZonal" view="ota_mantenimientoProyectoOtassZonal.jsp">
         <on-entry>
-            <!--<evaluate expression="listas.obtenerProyectosOtassZonal()" result="viewScope.proyectosOtassZonal"/>-->
             <evaluate expression="otassBusiness.obtenerListaTbProyectoOtassZonal()" result="viewScope.proyectosOtassZonal"/>
             <evaluate expression="myServicioFiltrarListas.filtrarListadoProvincias(flowScope.usuarioProvincia)" result="viewScope.listaProvincias"/>
             <evaluate expression="myJSON.toJSON(myUtiles_Convert_Entidad_TO.convierteProvinciasATO(viewScope.listaProvincias)).toString()" result="viewScope.listaProvincias"/>
@@ -6222,50 +5971,30 @@ http://www.springframework.org/schema/webflow/spring-webflow-2.0.xsd">
     </view-state>
     <view-state id="mantenimientoProyectoOtassPersonal" view="ota_mantenimientoProyectoOtassPersonal.jsp">
         <on-entry>
-            <!--<evaluate expression="listas.obtenerProyectosOtassPersonal()" result="viewScope.personalOtass"/>-->
             <evaluate expression="otassBusiness.obtenerListaTbProyectoOtassPersonal()" result="viewScope.personalOtass"/>
             <evaluate expression="myJSON.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(myServicioListas.getListaTipoPersonal())).toString()" result="viewScope.listaTipoPersonal"/>
-            <!--<evaluate expression="listas.obtenerProyectosOtassZonal()" result="viewScope.proyectosOtassZonal"/>-->
             <evaluate expression="myJSON.toJSON(myUtiles_Convert_Entidad_TO.convierteTbProyectoOtassZonalATO(otassBusiness.obtenerListaTbProyectoOtassZonal())).toString()" result="viewScope.listaProyectoOtassZonal"/>
             <evaluate expression="myJSON.toJSON(myUtiles_Convert_Entidad_TO.convierteTbProyectoOtassPersonalATO(otassBusiness.obtenerListaTbProyectoOtassPersonal())).toString()" result="viewScope.listaProyectoOtassPersonal"/>
         </on-entry>
     </view-state>
     <view-state id="monitoreoProyectosOtass" view="ota_monitoreoProyectosOtass.jsp"> 
-        <on-entry>            
-            <!--            <set name="viewScope.idArea" value="requestParameters.idArea"/>
-            <set name="flowScope.emailZonal" value="servicioUsuario.getEmailZonal(flowScope.usuarioProvincia)"/>
-            <set name="flowScope.contrasenaEmailZonal" value="servicioUsuario.getContrasenaEmailZonal(flowScope.usuarioProvincia)"/>            -->
-            <!--<evaluate expression="myJSON.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(myServicioListas.getListaEstadoAtencion())).toString()" result="viewScope.listaEstadoAtencionSolicitud"/>-->
-            <!--            <evaluate expression="myServicioFiltrarListas.filtrarListadoProvincias(flowScope.usuarioProvincia)" result="viewScope.listaProvincias"/>
-            <evaluate expression="myJSON.toJSON(myUtiles_Convert_Entidad_TO.convierteProvinciasATO(viewScope.listaProvincias)).toString()" result="viewScope.listaProvincias"/>            -->
-            <evaluate expression="myJSON.toJSON(myUtiles_Convert_Entidad_TO.convierteProvinciasATO(myServicioFiltrarListas.obtenerTodosProvincias(flowScope.usuarioProvincia))).toString()" result="viewScope.listaProvincias"/>            
+        <on-entry>
+            <evaluate expression="myJSON.toJSON(myUtiles_Convert_Entidad_TO.convierteProvinciasATO(myServicioFiltrarListas.obtenerTodosProvincias(flowScope.usuarioProvincia))).toString()" result="viewScope.listaProvincias"/>
             <evaluate expression="myJSON.toJSON(myUtiles_Convert_Entidad_TO.convierteTbProyectoOtassATO(otassBusiness.obtenerListaTbProyectoOtass())).toString()" result="viewScope.listaProyectoOtass"/>
-            <!--<evaluate expression="myJSON.toJSON(myUtiles_Convert_Entidad_TO.convierteTbProyectoOtassPersonalATO(otassBusiness.obtenerListaTbProyectoOtassPersonal())).toString()" result="viewScope.listaProyectoOtassPersonal"/>-->
             <evaluate expression="myJSON.toJSON(myUtiles_Convert_Entidad_TO.convierteProyectoOtassPersonalHabilitadoATO(otassBusiness.consultarListaTbProyectoOtassPersonalHabilitadoDTO(true))).toString()" result="viewScope.listaProyectoOtassPersonal"/>
         </on-entry> 
     </view-state> 
     <view-state id="mantenimientoProyectosOtassPersonalMetas" view="ota_mantenimientoProyectoOtassPersonalMetas.jsp">
         <on-entry> 
-            <!--<evaluate expression="listas.obtenerProyectosOtassPersonalMeta()" result="viewScope.proyectosOtassPersonalMetas"/>-->                       
-            <!-- PARA QUE YA NO CARGUE AL INICIAR LA PAGINA
-            <evaluate expression="otassBusiness.obtenerListaTbProyectoOtassPersonalMeta()" result="viewScope.proyectosOtassPersonalMetas"/> 
-            <evaluate expression="otassBusiness.buscarMetasTotal(0,0,0)" result="viewScope.proyectosOtassPersonalMetasTotal"/> 
-            -->
-            <!-- LAS DOS LINEAS SON PARA OBTENER TODAS LAS PROVINCIAS PERO SIN EL TIPO 0 DE TODA LA PRONVINCIA, LA OTRA OPCION TRAE TODAS LAS PROVINCIAS            
-            <evaluate expression="myServicioFiltrarListas.filtrarListadoProvincias(flowScope.usuarioProvincia)" result="viewScope.listaProvincias"/>
-            <evaluate expression="myJSON.toJSON(myUtiles_Convert_Entidad_TO.convierteProvinciasATO(viewScope.listaProvincias)).toString()" result="viewScope.listaProvincias"/>            -->
             <evaluate expression="myJSON.toJSON(myUtiles_Convert_Entidad_TO.convierteProvinciasATO(myServicioFiltrarListas.obtenerTodosProvincias(flowScope.usuarioProvincia))).toString()" result="viewScope.listaProvincias"/>
             <evaluate expression="myJSON.toJSON(myUtiles_Convert_Entidad_TO.convierteTbProyectoOtassATO(otassBusiness.obtenerListaTbProyectoOtass())).toString()" result="viewScope.listaProyectoOtass"/>                      
         </on-entry> 
     </view-state> 
     <view-state id="mantenimientoProyectoOtassPadrones" view="ota_mantenimientoProyectoOtassPadrones.jsp">
         <on-entry> 
-            <!--            <evaluate expression="myServicioFiltrarListas.filtrarListadoProvincias(flowScope.usuarioProvincia)" result="viewScope.listaProvincias"/>
-            <evaluate expression="myJSON.toJSON(myUtiles_Convert_Entidad_TO.convierteProvinciasATO(viewScope.listaProvincias)).toString()" result="viewScope.listaProvincias"/>            -->
             <evaluate expression="myJSON.toJSON(myUtiles_Convert_Entidad_TO.convierteProvinciasATO(myServicioFiltrarListas.obtenerTodosProvincias(flowScope.usuarioProvincia))).toString()" result="viewScope.listaProvincias"/>
             <evaluate expression="myJSON.toJSON(myUtiles_Convert_Entidad_TO.convierteTbProyectoOtassATO(otassBusiness.obtenerListaTbProyectoOtass())).toString()" result="viewScope.listaProyectoOtass"/>
             <evaluate expression="myJSON.toJSON(myUtiles_Convert_Entidad_TO.convierteTbProyectoOtassZonalATO(otassBusiness.obtenerListaTbProyectoOtassZonal())).toString()" result="viewScope.listaProyectoOtassZonal"/>
-            <!--<evaluate expression="myJSON.toJSON(myUtiles_Convert_Entidad_TO.convierteTbProyectoOtassPersonalATO(otassBusiness.obtenerListaTbProyectoOtassPersonal())).toString()" result="viewScope.listaProyectoOtassPersonal"/>-->
             <evaluate expression="myJSON.toJSON(myUtiles_Convert_Entidad_TO.convierteProyectoOtassPersonalHabilitadoATO(otassBusiness.consultarListaTbProyectoOtassPersonalHabilitadoDTO(true))).toString()" result="viewScope.listaProyectoOtassPersonal"/>
         </on-entry>        
     </view-state>         
@@ -6302,8 +6031,6 @@ http://www.springframework.org/schema/webflow/spring-webflow-2.0.xsd">
     <view-state id="mantenimientoProyectoOtassSaldo" view="ota_mantenimientoProyectoOtassSaldo.jsp">
         <on-entry>
             <evaluate expression="otassBusiness.obtenerListaTbProyectoOtassSaldo()" result="viewScope.saldos"/>
-            <!--            <evaluate expression="myServicioFiltrarListas.filtrarListadoProvincias(flowScope.usuarioProvincia)" result="viewScope.listaProvincias"/>
-            <evaluate expression="myJSON.toJSON(myUtiles_Convert_Entidad_TO.convierteProvinciasATO(viewScope.listaProvincias)).toString()" result="viewScope.listaProvincias"/>-->
             <evaluate expression="myJSON.toJSON(myUtiles_Convert_Entidad_TO.convierteProvinciasATO(myServicioFiltrarListas.obtenerTodosProvincias(flowScope.usuarioProvincia))).toString()" result="viewScope.listaProvincias"/>
             <evaluate expression="myJSON.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(myServicioListas.getListaTipoSaldo())).toString()" result="viewScope.listaTipoSaldo"/>
             <evaluate expression="myJSON.toJSON(myUtiles_Convert_Entidad_TO.convierteTbProyectoOtassZonalATO(otassBusiness.obtenerListaTbProyectoOtassZonal())).toString()" result="viewScope.listaProyectoOtassZonal"/>
@@ -6314,7 +6041,6 @@ http://www.springframework.org/schema/webflow/spring-webflow-2.0.xsd">
     </view-state> 
     <!-- ================= -->
     
-    
     <!-- ======= GIS ======= -->
     <view-state id="registrarCalculoPurga" view="gis_registrarCalculoPurga.jsp">
         <on-entry>
@@ -6322,7 +6048,7 @@ http://www.springframework.org/schema/webflow/spring-webflow-2.0.xsd">
             <evaluate expression="myServicioFiltrarListas.filtrarListadoProvincias(flowScope.usuarioProvincia)" result="viewScope.listaProvincias"/>
             <evaluate expression="myJSON.toJSON(myUtiles_Convert_Entidad_TO.convierteProvinciasATO(viewScope.listaProvincias)).toString()" result="viewScope.listaProvincias"/>
             <evaluate expression="myJSON.toJSON(myUtiles_Convert_Entidad_TO.convierteCategoriaATO(myServicioListas.getListaCategoria())).toString()" result="viewScope.listaCategorias"/>
-            <evaluate expression="myJSON.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(myServicioListas.getListaTipoTrabajo())).toString()" result="viewScope.listaTipoTrabajo"/>            
+            <evaluate expression="myJSON.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(myServicioListas.getListaTipoTrabajo())).toString()" result="viewScope.listaTipoTrabajo"/>
         </on-entry> 
         <transition on="recargar" to="cierrePeriodoEcoeficiencia"/>
     </view-state>
@@ -6332,7 +6058,7 @@ http://www.springframework.org/schema/webflow/spring-webflow-2.0.xsd">
             <evaluate expression="myJSON.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(myServicioListas.getListaAnio())).toString()" result="viewScope.listaAnio"/>
             <evaluate expression="myServicioFiltrarListas.filtrarListadoProvincias(flowScope.usuarioProvincia)" result="viewScope.listaProvincias"/>
             <evaluate expression="myJSON.toJSON(myUtiles_Convert_Entidad_TO.convierteProvinciasATO(viewScope.listaProvincias)).toString()" result="viewScope.listaProvincias"/>
-            <evaluate expression="myJSON.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(myServicioListas.getListaTipoVehiculo())).toString()" result="viewScope.listaTipoVehiculo"/>            
+            <evaluate expression="myJSON.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(myServicioListas.getListaTipoVehiculo())).toString()" result="viewScope.listaTipoVehiculo"/>
         </on-entry> 
         <transition on="recargar" to="cierrePeriodoEcoeficiencia"/>
     </view-state>
@@ -6351,7 +6077,5 @@ http://www.springframework.org/schema/webflow/spring-webflow-2.0.xsd">
     <global-transitions>
         <transition on="ayudaMedidores" to="tutorialMedidores"/>
         <transition on="salirSistema" to="cerrarSesion"/>
-        <!--  <transition on-exception="java.lang.Exception" to="atrapa_excepcion" />-->
     </global-transitions>
-    <!--<view-state id="atrapa_excepcion" view="excepciones.jsp"></view-state>-->        
 </flow>

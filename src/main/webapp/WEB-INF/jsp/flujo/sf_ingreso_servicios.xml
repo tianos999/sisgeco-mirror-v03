@@ -3,71 +3,74 @@
 xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
 xsi:schemaLocation="http://www.springframework.org/schema/webflow
 http://www.springframework.org/schema/webflow/spring-webflow-2.0.xsd">
-    <input name="numServicio"/>
-    <input name="soloSuministro"/>
-    <input name="sufijo"/>
-    
-    <on-start>
-        <set name="flowScope.numServicio" value="numServicio"/>
-        <set name="flowScope.sufijo" value="sufijo"/>
-        <set name="flowScope.soloSuministro" value="soloSuministro"/>
-        <evaluate expression="myDelegateMAC.buscarServicio(flowScope.numServicio)" result="flowScope.tbServicio"/>
-    </on-start>
-    
-    <decision-state id="redirigeSubFlujoIngresoServicios">
-        <if test="T(comercial.helper.Parametro).IdClaseActividadServ_COLATERAL.compare(flowScope.tbServicio.idClaseActividadT.toString())" then="accionIngresoSolicitudServicioUnicoInicial" else="validarAsientoDeServicio"/>
-    </decision-state>
-    
-    <decision-state id="validarAsientoDeServicio">
-        <if test="myDelegateMAC.validarAsientoDeServicio(flowScope.numServicio)" then="accionIngresoSolicitudServicioUnicoInicial" else="accionIngresoSolicitudServicioUnicoInicialFail"/>
-    </decision-state>
-
-    <view-state id="accionIngresoSolicitudServicioUnicoInicial" view="sis_ingresoSolicitudServicioUnicoInicial.jsp">
-        <on-entry>            
-            <set name="viewScope.tieneAsiento" value="true"/>            
-            <evaluate expression="myServicioListas.buscarOTArea(flowScope.tbServicio.idAreaReponsableT)" result="flowScope.area" />
-            <evaluate expression="myJSON.toJSON(myUtiles_Convert_Entidad_TO.convierteProvinciasATO(myServicioFiltrarListas.filtrarListadoProvincias(0))).toString()" result="viewScope.listaProvinciasGenCarg"/>
-        </on-entry>
-        <transition on="accionIngresoSolicitudServicioUnico" to="redirigeEvaluaColateral"/>
-    </view-state>
-    <view-state id="accionIngresoSolicitudServicioUnicoInicialFail" view="sis_ingresoSolicitudServicioUnicoInicial.jsp">
-        <on-entry>                        
-            <set name="viewScope.tieneAsiento" value="false"/>
-            <evaluate expression="myDelegateMAC.buscarServicio(flowScope.numServicio)" result="flowScope.tbServicio"/>
-        </on-entry>       
-        <transition on="*" to="cerrarSesion"/>
-    </view-state>    
-    <decision-state id="redirigeEvaluaColateral">
-        <if test="T(comercial.helper.Parametro).IdClaseActividadServ_COLATERAL.compare(flowScope.tbServicio.idClaseActividadT.toString())" then="ingresoSolicitudServicioColateral" else="ingresoSolicitudServicioUnico"/>
-    </decision-state>    
-    
-    <view-state id="ingresoSolicitudServicioColateral" view="sis_ingresoSolicitudServicioUnico.jsp">
-        <on-entry>          
-            <evaluate expression="requestParameters.id_provincia" result="viewScope.idProvincia"/>
-            <evaluate expression="requestParameters.id_distrito" result="viewScope.idDistrito"/>
-            <evaluate expression="requestParameters.provincia" result="viewScope.provincia"/>
-            <evaluate expression="requestParameters.distrito" result="viewScope.distrito"/>            
-            <evaluate expression="myDelegateMAC.buscarActividadesPorServicio(flowScope.numServicio)" result="viewScope.listaActividades"/>            
-            <evaluate expression="myJSON.toJSON(myUtiles_Convert_Entidad_TO.convierteProvinciasATO(myServicioFiltrarListas.filtrarListadoProvincias(0))).toString()" result="viewScope.listaProvinciaSF"/>
-            <evaluate expression="myJSON.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(myServicioListas.getListaTipoDocumento())).toString()" result="viewScope.listaTipoDocSolicitante"/>
-            <evaluate expression="myJSON.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(myServicioListas.getListaManzanaMunicipal())).toString()" result="viewScope.listaManzanaMunicipal"/>
-            <evaluate expression="myServicioParametros.getIgv().toString()" result="viewScope.igv"/>
-        </on-entry>
-        <transition on="atras" to="accionIngresoSolicitudServicioUnicoInicial"/>
-    </view-state>
-    <view-state id="ingresoSolicitudServicioUnico" view="sis_ingresoSolicitudServicioUnico.jsp">
-        <on-entry>          
-            <evaluate expression="requestParameters.id_provincia" result="viewScope.idProvincia"/>
-            <evaluate expression="requestParameters.id_distrito" result="viewScope.idDistrito"/>
-            <evaluate expression="requestParameters.provincia" result="viewScope.provincia"/>
-            <evaluate expression="requestParameters.distrito" result="viewScope.distrito"/>
-            <evaluate expression="myJSON.toJSON(myUtiles_Convert_Entidad_TO.convierteCategoriaATO(myServicioListas.getListaCategoria())).toString()" result="viewScope.listaCategorias"/>
-            <evaluate expression="myJSON.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(myServicioListas.getListaMotivoRecupero())).toString()" result="viewScope.listaMotivoRecupero"/>            
-            <evaluate expression="myJSON.toJSON(myUtiles_Convert_Entidad_TO.convierteProvinciasATO(myServicioFiltrarListas.filtrarListadoProvincias(0))).toString()" result="viewScope.listaProvinciaSF"/>
-            <evaluate expression="myJSON.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(myServicioListas.getListaTipoDocumento())).toString()" result="viewScope.listaTipoDocSolicitante"/>
-            <evaluate expression="myJSON.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(myServicioListas.getListaManzanaMunicipal())).toString()" result="viewScope.listaManzanaMunicipal"/>
-            <evaluate expression="myServicioParametros.getIgv().toString()" result="viewScope.igv"/>
-        </on-entry>
-        <transition on="atras" to="accionIngresoSolicitudServicioUnicoInicial"/>
-    </view-state>
+	<input name="numServicio"/>
+	<input name="soloSuministro"/>
+	<input name="sufijo"/>
+	
+	<on-start>
+		<set name="flowScope.numServicio" value="numServicio"/>
+		<set name="flowScope.sufijo" value="sufijo"/>
+		<set name="flowScope.soloSuministro" value="soloSuministro"/>
+		<evaluate expression="myDelegateMAC.buscarServicio(flowScope.numServicio)" result="flowScope.tbServicio"/>
+	</on-start>
+	
+	<decision-state id="redirigeSubFlujoIngresoServicios">
+		<if test="T(comercial.helper.Parametro).IdClaseActividadServ_COLATERAL.compare(myDelegateMAC.getIdClaseActividadT(flowScope))" then="accionIngresoSolicitudServicioUnicoInicial" else="validarAsientoDeServicio"/>
+	</decision-state>
+	
+	<decision-state id="validarAsientoDeServicio">
+		<if test="myDelegateMAC.validarAsientoDeServicio(flowScope.numServicio)" then="accionIngresoSolicitudServicioUnicoInicial" else="accionIngresoSolicitudServicioUnicoInicialFail"/>
+	</decision-state>
+	
+	<view-state id="accionIngresoSolicitudServicioUnicoInicial" view="sis_ingresoSolicitudServicioUnicoInicial.jsp">
+		<on-entry>
+			<set name="viewScope.tieneAsiento" value="true"/>
+			<evaluate expression="myServicioListas.buscarOTArea(flowScope.tbServicio.idAreaReponsableT)" result="flowScope.area" />
+			<evaluate expression="servicioListasFiltrarZonal.filtrarListadoProvinciasString()" result="viewScope.listaProvinciasGenCarg"/>
+		</on-entry>
+		<transition on="accionIngresoSolicitudServicioUnico" to="redirigeEvaluaColateral"/>
+	</view-state>
+	
+	<view-state id="accionIngresoSolicitudServicioUnicoInicialFail" view="sis_ingresoSolicitudServicioUnicoInicial.jsp">
+		<on-entry>
+			<set name="viewScope.tieneAsiento" value="false"/>
+			<evaluate expression="myDelegateMAC.buscarServicio(flowScope.numServicio)" result="flowScope.tbServicio"/>
+		</on-entry>
+		<transition on="*" to="cerrarSesion"/>
+	</view-state>
+	
+	<decision-state id="redirigeEvaluaColateral">
+		<if test="T(comercial.helper.Parametro).IdClaseActividadServ_COLATERAL.compare(flowScope.tbServicio.idClaseActividadT.toString())" then="ingresoSolicitudServicioColateral" else="ingresoSolicitudServicioUnico"/>
+	</decision-state>
+	
+	<view-state id="ingresoSolicitudServicioColateral" view="sis_ingresoSolicitudServicioUnico.jsp">
+		<on-entry>
+			<evaluate expression="requestParameters.id_provincia" result="viewScope.idProvincia"/>
+			<evaluate expression="requestParameters.id_distrito" result="viewScope.idDistrito"/>
+			<evaluate expression="requestParameters.provincia" result="viewScope.provincia"/>
+			<evaluate expression="requestParameters.distrito" result="viewScope.distrito"/>
+			<evaluate expression="myDelegateMAC.buscarActividadesPorServicio(flowScope.numServicio)" result="viewScope.listaActividades"/>
+			<evaluate expression="servicioListasFiltrarZonal.filtrarListadoProvinciasString()" result="viewScope.listaProvinciaSF"/>
+			<evaluate expression="myJSON.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(myServicioListas.getListaTipoDocumento())).toString()" result="viewScope.listaTipoDocSolicitante"/>
+			<evaluate expression="myJSON.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(myServicioListas.getListaManzanaMunicipal())).toString()" result="viewScope.listaManzanaMunicipal"/>
+			<evaluate expression="myServicioParametros.getIgv().toString()" result="viewScope.igv"/>
+		</on-entry>
+		<transition on="atras" to="accionIngresoSolicitudServicioUnicoInicial"/>
+	</view-state>
+	
+	<view-state id="ingresoSolicitudServicioUnico" view="sis_ingresoSolicitudServicioUnico.jsp">
+		<on-entry>
+			<evaluate expression="requestParameters.id_provincia" result="viewScope.idProvincia"/>
+			<evaluate expression="requestParameters.id_distrito" result="viewScope.idDistrito"/>
+			<evaluate expression="requestParameters.provincia" result="viewScope.provincia"/>
+			<evaluate expression="requestParameters.distrito" result="viewScope.distrito"/>
+			<evaluate expression="myJSON.toJSON(myUtiles_Convert_Entidad_TO.convierteCategoriaATO(myServicioListas.getListaCategoria())).toString()" result="viewScope.listaCategorias"/>
+			<evaluate expression="myJSON.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(myServicioListas.getListaMotivoRecupero())).toString()" result="viewScope.listaMotivoRecupero"/>
+			<evaluate expression="servicioListasFiltrarZonal.filtrarListadoProvinciasString()" result="viewScope.listaProvinciaSF"/>
+			<evaluate expression="myJSON.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(myServicioListas.getListaTipoDocumento())).toString()" result="viewScope.listaTipoDocSolicitante"/>
+			<evaluate expression="myJSON.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(myServicioListas.getListaManzanaMunicipal())).toString()" result="viewScope.listaManzanaMunicipal"/>
+			<evaluate expression="myServicioParametros.getIgv().toString()" result="viewScope.igv"/>
+		</on-entry>
+	<transition on="atras" to="accionIngresoSolicitudServicioUnicoInicial"/>
+	</view-state>
 </flow>

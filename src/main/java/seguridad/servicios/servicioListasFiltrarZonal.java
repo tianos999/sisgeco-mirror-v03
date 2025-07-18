@@ -2,18 +2,22 @@ package seguridad.servicios;
 
 import comercial.entity.TbDistrito;
 import comercial.entity.TbProvincia;
+import helper.Utiles_Convert_Entidad_TO;
+
 import java.util.ArrayList;
 import java.util.List;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import servicio.ServicioListas;
+import to.TO_Provincia;
+import net.sf.json.JSONSerializer;
 
 @Service
 public class servicioListasFiltrarZonal {
 
     @Autowired
     private ServicioUsuario servicioUsuario;
-
+    @Autowired
     private ServicioListas sl;
 
     public servicioListasFiltrarZonal() {
@@ -95,4 +99,24 @@ public class servicioListasFiltrarZonal {
         }
         return tempProvincia;
     }
+    
+	public String filtrarListadoProvinciasString() throws Exception {
+		
+		String out = "";
+		
+		List<TbProvincia> provinciasLst = this.filtrarListadoProvincias(0);
+		
+		if (provinciasLst == null || provinciasLst.isEmpty()) {
+			return out;
+		}
+		
+		ArrayList<TbProvincia> provincias = new ArrayList<TbProvincia>(provinciasLst);
+		List<TO_Provincia> provinciasATO = Utiles_Convert_Entidad_TO.convierteProvinciasATO(provincias);
+		
+		if (provinciasATO != null && !provinciasATO.isEmpty()) {
+			out = JSONSerializer.toJSON(provinciasATO).toString();
+		}
+		
+		return out;
+	}
 }
