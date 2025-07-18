@@ -6,6 +6,7 @@ package mac.facade;
 
 import java.util.List;
 
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import comercial.entity.TbInformeTecnicoOperacional;
@@ -34,7 +35,8 @@ import to.TO_SuministroHeader;
 
 @Service
 public class FacadeSolicitudes implements FacadeSolicitudesLocal {
-
+	
+	@Autowired
 	private BussinessSolicitudesLocal bussinessSolicitudesLocal;
 
 	public void setBussinessSolicitudesLocal(BussinessSolicitudesLocal bussinessSolicitudesLocal) {

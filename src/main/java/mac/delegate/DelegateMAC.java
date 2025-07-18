@@ -155,17 +155,22 @@ import to.TbCuentaCorrienteDetalleAvanzado;
  * @author pablojesus
  */
 
-@Service
+@Service("myDelegateMAC")
 public class DelegateMAC {
-
+	
+	@Autowired
 	private GestionFacadeMACRemote gestionFacadeMACRemote;
+	@Autowired
 	private FacadeSolicitudesLocal facadeSolicitudesLocal;
+	@Autowired
 	private FacadeAdministrarTablasLocal facadeAdministrarTablasLocal;
 	@Autowired
 	private FacadeConveniosLocal facadeConveniosLocal;
 	@Autowired
 	private VentaAguaFacadeLocal ventaAguaFacadeLocal;
+	@Autowired
 	private FacadeClienteLocal facadeClienteLocal;
+	@Autowired
 	private NotificacionesSunassFacadeLocal notificacionesSunassFacadeLocal;
 
 	public List<TbCuentaCorrienteDetalleAvanzado> buscarDetalleCuentaCorriente(Long correlativo) {
