@@ -67,13 +67,13 @@
                                 <a><input type='button' class='btnTr2 fg-myMenu-indicator' onclick="crearTabNuevo('accionMantenimientoControlCalidadParametros', this.value);
                                         return false;" value='MANT. PAR&Aacute;METROS CONTROL CALIDAD'></a>
                             </li>
-                        </security:authorize>                    
+                        </security:authorize>
                         <security:authorize access="hasAuthority('PERFIL_CALIDAD_MANTABLAS_PUNTOSFIJOS')">
                             <li class="clIMn">
                                 <a><input type='button' class='btnTr2 fg-myMenu-indicator' onclick="crearTabNuevo('accionMantenimientoControlCalidadPuntos', this.value);
                                         return false;" value='MANT. PUNTOS FIJOS CONTROL CALIDAD'></a>
                             </li>
-                        </security:authorize>                    
+                        </security:authorize>
                     </ul>
 
                 </li>

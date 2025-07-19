@@ -3,18 +3,18 @@
 <!DOCTYPE html>
 <!-- 
 <link rel="stylesheet" href="js/jqwidgets/jqx.base.css" type="text/css" />
-<script type="text/javascript" src="js/jqwidgets/jqx-all.js"></script>  -->
+<script type="text/javascript" src="resources/js/jqwidgets/jqx-all.js"></script>  -->
 
-<!--<script type="text/javascript" src="js/jqwidgets/jquery-1.10.2.min.js"></script>            
-<script type="text/javascript" src="js/jqwidgets/jqxcore.js"></script>
-<script type="text/javascript" src="js/jqwidgets/jqxdata.js"></script>
-<script type="text/javascript" src="js/jqwidgets/jqxbuttons.js"></script>
-<script type="text/javascript" src="js/jqwidgets/jqxscrollbar.js"></script>
-<script type="text/javascript" src="js/jqwidgets/jqxdatatable.js"></script>
-<script type="text/javascript" src="js/jqwidgets/jqxcheckbox.js"></script>
-<script type="text/javascript" src="js/jqwidgets/jqxlistbox.js"></script>
-<script type="text/javascript" src="js/jqwidgets/jqxtreegrid.js"></script>
-<script type="text/javascript" src="js/jqwidgets/jqxdropdownlist.js"></script>-->
+<!--<script type="text/javascript" src="resources/js/jqwidgets/jquery-1.10.2.min.js"></script>            
+<script type="text/javascript" src="resources/js/jqwidgets/jqxcore.js"></script>
+<script type="text/javascript" src="resources/js/jqwidgets/jqxdata.js"></script>
+<script type="text/javascript" src="resources/js/jqwidgets/jqxbuttons.js"></script>
+<script type="text/javascript" src="resources/js/jqwidgets/jqxscrollbar.js"></script>
+<script type="text/javascript" src="resources/js/jqwidgets/jqxdatatable.js"></script>
+<script type="text/javascript" src="resources/js/jqwidgets/jqxcheckbox.js"></script>
+<script type="text/javascript" src="resources/js/jqwidgets/jqxlistbox.js"></script>
+<script type="text/javascript" src="resources/js/jqwidgets/jqxtreegrid.js"></script>
+<script type="text/javascript" src="resources/js/jqwidgets/jqxdropdownlist.js"></script>-->
 <!--    <script type="text/javascript" src="../../scripts/demos.js"></script>-->        
 <div class="toggler">
     <div id="effect" class="ui-widget-content ui-corner-all">

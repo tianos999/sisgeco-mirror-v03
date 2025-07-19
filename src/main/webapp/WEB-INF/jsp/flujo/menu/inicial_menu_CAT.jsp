@@ -20,7 +20,7 @@
                             <li class="clIMn">
                                 <a><input type='button' class='btnLink txtLabel' onclick="crearTabNuevo('accionEmitirFormatoFactibilidad', this.value, AREA.CATASTRO); return false;" value='EMITIR FORMATO FACTIBILIDAD'></a>
                             </li>
-                        </security:authorize>                                            
+                        </security:authorize>
                         <security:authorize access="hasAnyRole('PERFIL_CAT_REGFACPRE')">
                             <li class="clIMn">
                                 <a><input type='button' class='btnLink txtLabel' onclick="crearTabNuevo('accionAsignarFactibilidadAPredio', this.value, AREA.CATASTRO); return false;" value='ASIGNAR FACTIBILIDAD A PREDIO'></a>

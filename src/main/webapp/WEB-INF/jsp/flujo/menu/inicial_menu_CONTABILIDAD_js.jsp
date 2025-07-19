@@ -9,15 +9,15 @@
 <!DOCTYPE html>
 <security:authorize access="hasAuthority('PERFIL_CONTABILIDAD')">
     <security:authorize access="hasAuthority('PERFIL_CONTABILIDAD_REP')">
-        <script src="js/jsp/conta_reportes.js?1.0.9" type="text/javascript"></script>
+        <script src="resources/js/jsp/conta_reportes.js?1.0.9" type="text/javascript"></script>
     </security:authorize>            
     <security:authorize access="hasAuthority('PERFIL_CONTABILIDAD_TARJETAS')">
-        <script src="js/jsp/cob_asignarMontoTarjetas.js?1.0.9" type="text/javascript"></script>
+        <script src="resources/js/jsp/cob_asignarMontoTarjetas.js?1.0.9" type="text/javascript"></script>
     </security:authorize>
     <security:authorize access="hasAuthority('PERFIL_CONTABILIDAD_REDDIGITAL')">
-        <script src="js/jsp/cob_asignarMontoRedDigital.js?1.0.9" type="text/javascript"></script>
+        <script src="resources/js/jsp/cob_asignarMontoRedDigital.js?1.0.9" type="text/javascript"></script>
     </security:authorize>
     <security:authorize access="hasAuthority('PERFIL_CONTABILIDAD_SCOTIABANK')">
-        <script src="js/jsp/cob_asignarMontoScotiabank.js?1.0.9" type="text/javascript"></script>
+        <script src="resources/js/jsp/cob_asignarMontoScotiabank.js?1.0.9" type="text/javascript"></script>
     </security:authorize>
 </security:authorize>

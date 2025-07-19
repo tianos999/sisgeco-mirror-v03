@@ -6,8 +6,8 @@
 <%@taglib prefix = "fmt" uri = "http://java.sun.com/jsp/jstl/fmt" %>
 
 <!--CON LA VERSION 4.6.0 SI SE CERGA AUTOMATICAMENTE LOSJGRID--> 
-<script src="js/jqgrid/jquery.jqGrid.min4.6.0.js?1.0.9" type="text/javascript"></script>
-<!--<script src="js/jqgrid/jquery.jqGrid.min4.4.3.js?1.0.9" type="text/javascript"></script>-->
+<script src="resources/js/jqgrid/jquery.jqGrid.min4.6.0.js?1.0.9" type="text/javascript"></script>
+<!--<script src="resources/js/jqgrid/jquery.jqGrid.min4.4.3.js?1.0.9" type="text/javascript"></script>-->
 <script src="https://cdn.sheetjs.com/xlsx-0.20.0/package/dist/xlsx.full.min.js"></script>
 
 

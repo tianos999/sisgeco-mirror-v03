@@ -9,35 +9,35 @@
 <!DOCTYPE html>
 <security:authorize access="hasAnyRole('PERFIL_OTASS')">
     <security:authorize access="hasAuthority('PERFIL_OTASS_GENERAR_CARTAS_NOTIFICACION')">
-            <script src="js/jsp/ota_generarCartasNotificacion.js?1.0.9" type="text/javascript"></script>
+            <script src="resources/js/jsp/ota_generarCartasNotificacion.js?1.0.9" type="text/javascript"></script>
         </security:authorize>
     <security:authorize access="hasAuthority('PERFIL_OTASS_MONITOREO_PROYECTOS')">
-        <script src="js/jsp/ota_monitoreoProyectosOtass.js?1.0.9" type="text/javascript"></script>
+        <script src="resources/js/jsp/ota_monitoreoProyectosOtass.js?1.0.9" type="text/javascript"></script>
     </security:authorize>
     <security:authorize access="hasAuthority('PERFIL_OTASS_MANTENIMIENTO_TABLAS')">
         <security:authorize access="hasAuthority('PERFIL_OTASS_MANTENIMIENTO_TABLAS_PROYECTO')">
-            <script src="js/jsp/ota_mantenimientoProyectoOtass.js?1.0.9" type="text/javascript"></script>        
+            <script src="resources/js/jsp/ota_mantenimientoProyectoOtass.js?1.0.9" type="text/javascript"></script>        
         </security:authorize>        
         <security:authorize access="hasAuthority('PERFIL_OTASS_MANTENIMIENTO_TABLAS_PROYECTO_ZONAL')">
-            <script src="js/jsp/ota_mantenimientoProyectoOtassZonal.js?1.0.9" type="text/javascript"></script>        
+            <script src="resources/js/jsp/ota_mantenimientoProyectoOtassZonal.js?1.0.9" type="text/javascript"></script>        
         </security:authorize>        
             <security:authorize access="hasAuthority('PERFIL_OTASS_MANTENIMIENTO_TABLAS_PERSONAL')">
-            <script src="js/jsp/ota_mantenimientoProyectoOtassPersonal.js?1.0.9" type="text/javascript"></script>        
+            <script src="resources/js/jsp/ota_mantenimientoProyectoOtassPersonal.js?1.0.9" type="text/javascript"></script>        
         </security:authorize>
         <security:authorize access="hasAuthority('PERFIL_OTASS_MANTENIMIENTO_TABLAS_METAS')">
-            <script src="js/jsp/ota_mantenimientoProyectoOtassPersonalMetas.js?1.0.9" type="text/javascript"></script>        
+            <script src="resources/js/jsp/ota_mantenimientoProyectoOtassPersonalMetas.js?1.0.9" type="text/javascript"></script>        
         </security:authorize>
         <security:authorize access="hasAuthority('PERFIL_OTASS_MANTENIMIENTO_TABLAS_PADRONES')">
-            <script src="js/jsp/ota_mantenimientoProyectoOtassPadrones.js?1.0.9" type="text/javascript"></script>
+            <script src="resources/js/jsp/ota_mantenimientoProyectoOtassPadrones.js?1.0.9" type="text/javascript"></script>
         </security:authorize>
         <security:authorize access="hasAuthority('PERFIL_OTASS_MANTENIMIENTO_DOCUMENTO_SUSTENTO')">
-            <script src="js/jsp/ota_mantenimientoProyectoOtassDocumentoSustento.js?1.0.9" type="text/javascript"></script>
+            <script src="resources/js/jsp/ota_mantenimientoProyectoOtassDocumentoSustento.js?1.0.9" type="text/javascript"></script>
         </security:authorize>
         <security:authorize access="hasAuthority('PERFIL_OTASS_MANTENIMIENTO_BIENES_SERVICIOS')">
-            <script src="js/jsp/ota_mantenimientoProyectoOtassBienesServicios.js?1.0.9" type="text/javascript"></script>
+            <script src="resources/js/jsp/ota_mantenimientoProyectoOtassBienesServicios.js?1.0.9" type="text/javascript"></script>
         </security:authorize>
         <security:authorize access="hasAuthority('PERFIL_OTASS_MANTENIMIENTO_SALDO')">
-            <script src="js/jsp/ota_mantenimientoProyectoOtassSaldo.js?1.0.9" type="text/javascript"></script>
+            <script src="resources/js/jsp/ota_mantenimientoProyectoOtassSaldo.js?1.0.9" type="text/javascript"></script>
         </security:authorize>
     </security:authorize>                    
 </security:authorize>

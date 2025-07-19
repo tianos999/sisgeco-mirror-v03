@@ -6,12 +6,12 @@
 <html>
     <head>
         <link href='imagenes/logo.ico' rel='shortcut icon' type='image/x-icon'/>
-        <script type="text/javascript" src="js/jquery-1.5.min.js?1.0.4"></script>
-        <script type="text/javascript" src="js/funcionesGenerales.js?1.0.4"></script>
-        <script type="text/javascript" src="js/jquery-ui-1.8.20.min.js?1.0.4"></script>
-        <link rel="stylesheet" type="text/css" media="screen" href="css/redmond/jquery-ui-1.8.10.custom.css?1.0.4" />
-        <link rel="stylesheet" href="css/AdminUsuarios.css?1.0.4"/>
-        <script src="js/jquery.client.js?1.0.4" type="text/javascript"></script>
+        <script type="text/javascript" src="resources/js/jquery-1.5.min.js?1.0.4"></script>
+        <script type="text/javascript" src="resources/js/funcionesGenerales.js?1.0.4"></script>
+        <script type="text/javascript" src="resources/js/jquery-ui-1.8.20.min.js?1.0.4"></script>
+        <link rel="stylesheet" type="text/css" media="screen" href="resources/css/redmond/jquery-ui-1.8.10.custom.css?1.0.4" />
+        <link rel="stylesheet" href="resources/css/AdminUsuarios.css?1.0.4"/>
+        <script src="resources/js/jquery.client.js?1.0.4" type="text/javascript"></script>
         <script type="text/javascript">
             if ($.client.os == "Windows") {
                 document.write('<style type="text/css">html,body,*{font-family: Helvetica;letter-spacing:0px}</style>');

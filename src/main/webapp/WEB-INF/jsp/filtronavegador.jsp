@@ -4,8 +4,8 @@
     <head>
         <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
         <link href='imagenes/logo.ico' rel='shortcut icon' type='image/x-icon'/>
-        <script src="js/jquery-1.5.min.js?1.0.4" type="text/javascript"></script>
-        <script src="js/jquery.client.js?1.0.4" type="text/javascript"></script>
+        <script src="resources/js/jquery-1.5.min.js?1.0.4" type="text/javascript"></script>
+        <script src="resources/js/jquery.client.js?1.0.4" type="text/javascript"></script>
         <title>NAVEGADOR NO SOPORTADO</title>
         <style type="text/css">
             body{

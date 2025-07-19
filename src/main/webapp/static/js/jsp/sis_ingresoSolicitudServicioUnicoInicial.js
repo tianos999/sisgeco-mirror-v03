@@ -30,5 +30,5 @@ function inicializar_mac_ingresoSolicitudServicioUnicoInicial(listaProvinciasGen
                     obtenerDistritos(idProvincia, 0, "#txtIdDistrito" + sufijo, "#txtDescDistrito" + sufijo, "#btnSiguiente" + sufijo, null);
                 }, 1, null, null);
 
-        $("#txtIdProvincia" + sufijo).focus();        
+        $("#txtIdProvincia" + sufijo).focus();
     }

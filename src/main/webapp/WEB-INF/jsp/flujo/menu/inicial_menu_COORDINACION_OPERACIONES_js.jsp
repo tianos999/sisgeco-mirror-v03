@@ -10,7 +10,7 @@
 <security:authorize access="hasAuthority('PERFIL_COORDINACION_OPERACIONES')">
     <%--
     <security:authorize access="hasAuthority('PERFIL_VMA_REPORTES')">
-        <script src="js/jsp/vma_reportes.js?1.0.9" type="text/javascript"></script>
+        <script src="resources/js/jsp/vma_reportes.js?1.0.9" type="text/javascript"></script>
     </security:authorize>
     --%>
 </security:authorize>

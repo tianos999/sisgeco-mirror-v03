@@ -5,13 +5,9 @@
 package servicio;
 
 import comercial.entity.TbParametros;
-import comercial.entity.TbPeriodo;
-import controlmedidores.business.ConsultaTipoBusiness;
 import controlmedidores.business.ConsultaTipoBusinessLocal;
-import controlmedidores.dao.ConsultaTipoDAOLocal;
 import controlmedidores.delegate.GestionDelegate;
 import helperWeb.NombreCampo;
-import java.sql.Date;
 import java.util.Calendar;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -20,7 +16,7 @@ import org.springframework.stereotype.Service;
  *
  * @author pablojesus
  */
-@Service
+@Service("myServicioParametros")
 public class ServicioParametros {
 	
 	@Autowired
@@ -61,7 +57,6 @@ public class ServicioParametros {
     private String direccionSunass;
     private int plazoDocFalSol;
     private int anio;
-    private Date date;
     private Double factorCamaApoyoRelleno;
     private Double factorEliminacionDesmonte;
     private int maxConveniosPorReciboNota;
@@ -70,14 +65,16 @@ public class ServicioParametros {
     private int paramNegociacionRecibo;
     private Integer paramDesistimiento;
     private int anioInferiorReciboConvenioDU;
-     private int anioSuperiorReciboConvenioDU;
+    private int anioSuperiorReciboConvenioDU;
     private int rangoInferiorMesReciboConvenioDU;
     private int rangoSuperiorMesReciboConvenioDU;
     private int rangoMaxConsumoConvenioDU;
     private int maxNumCuotasClaseResidencialConvenioDU;
     private int maxNumCuotasClaseNOResidencialConvenioDU;
+    
     @Autowired
     private ConsultaTipoBusinessLocal consultaTipoBusinessLocal;
+    
     public ServicioParametros() {
     }
 
