@@ -33,18 +33,19 @@ import seguridad.servicios.ServicioUsuario;
  */
 @Service
 public class AdministrarCronogramaFacturacionBusiness implements AdministrarCronogramaFacturacionBusinessLocal {
-
-    private ProgramaFacturacionDAOLocal programaFacturacionDAOLocal;
-    @Autowired
-    private AdministrarTablasDAOLocal administrarTablasDAOLocal;
-    @Autowired
-    private TbPeriodoEstadoDistritoFacadeLocal tbPeriodoEstadoDistritoFacadeLocal;
-    @Autowired
-    private TbPeriodoFacadeLocal tbPeriodoFacadeLocal;
-    @Autowired
-    ServicioUsuario servicioUsuario;
-    
-    private static Logger verlog = LoggerFactory.getLogger(AdministrarCronogramaFacturacionBusiness.class);
+	
+	private static Logger verlog = LoggerFactory.getLogger(AdministrarCronogramaFacturacionBusiness.class);
+	
+	@Autowired
+	private ProgramaFacturacionDAOLocal programaFacturacionDAOLocal;
+	@Autowired
+	private AdministrarTablasDAOLocal administrarTablasDAOLocal;
+	@Autowired
+	private TbPeriodoEstadoDistritoFacadeLocal tbPeriodoEstadoDistritoFacadeLocal;
+	@Autowired
+	private TbPeriodoFacadeLocal tbPeriodoFacadeLocal;
+	@Autowired
+	ServicioUsuario servicioUsuario;
 
     public ProgramaFacturacionDAOLocal getProgramaFacturacionDAOLocal() {
         return programaFacturacionDAOLocal;
@@ -424,8 +425,7 @@ public class AdministrarCronogramaFacturacionBusiness implements AdministrarCron
         }
         TbCronogramaFacturacionPK tbCronogramaFacturacionPK = new TbCronogramaFacturacionPK(anio, mes, provincia, distrito, ciclo);
         tbCronogramaFacturacionAnterior = obtenerCronograma(tbCronogramaFacturacionPK);
-
-
+        
         return tbCronogramaFacturacionAnterior;
     }
 }

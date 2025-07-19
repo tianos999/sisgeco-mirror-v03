@@ -1,13 +1,14 @@
-package comercial.dao.entity;
+package servicio;
 
 import org.apache.commons.lang3.StringUtils;
 import org.springframework.stereotype.Service;
 import org.springframework.webflow.core.collection.LocalAttributeMap;
 
 import comercial.entity.TbServicio;
+import net.sf.json.JSONSerializer;
 
 @Service
-public class TbServicioResource {
+public class CommonResource {
 
 	public String getIdClaseActividadT(LocalAttributeMap<?> flowScope) {
 		
@@ -50,6 +51,16 @@ public class TbServicioResource {
 		
 		if (StringUtils.isNotBlank(idAreaReponsableT)) {
 			out = idAreaReponsableT;
+		}
+		
+		return out;
+	}
+	
+	public String toJSON(Object objeto) {
+		String out = "";
+		
+		if (objeto != null) {
+			out = JSONSerializer.toJSON(objeto).toString();
 		}
 		
 		return out;

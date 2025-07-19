@@ -158,11 +158,11 @@
 	    </security:authorize>
 	</security:authorize>
 	
-	<!-- BORRAR JAFETH -->
-	<!-- BORRAR JAFETH -->
+	<!-- DELETE JAFETH -->
+	<!-- DELETE JAFETH -->
 	<script src="resources/js/jsp/sis_ingresoSolicitudServicioUnicoInicial.js?1.0.9" type="text/javascript"></script>
-	<!-- BORRAR JAFETH -->
-	<!-- BORRAR JAFETH -->
+	<!-- DELETE JAFETH -->
+	<!-- DELETE JAFETH -->
 	
 	<security:authorize access="hasAnyRole('PERFIL_CAT_CONSOL','PERFIL_CAT_ATESOL','PERFIL_REC_SOLPEN','PERFIL_COB_SOLPEN','PERFIL_MED_SOLPEN','PERFIL_FAC_SOLPEN','PERFIL_OPE_SOLPEN','PERFIL_CAS_SOLPEN','PERFIL_FACT_ELEC_SOLPEN','PERFIL_VMA_SOLPEN','PERFIL_COORDINACION_OPERACIONES_SOLPEN')">
 	    <!-- CONSULTAR SOLICITUDES -->

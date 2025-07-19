@@ -46,26 +46,31 @@ import to.TO_TipoAccion;
 
 @Service
 public class GestionFacadeCAS implements GestionFacadeCASRemote {
-
-  private final RegistrarAccionesBusinessLocal registrarAccionesBusinessLocal;
-  private final ConsultaCASBusinessLocal consultaCASBusinessLocal;
-  private final BeanBindingCASBusinessLocal beanBindingCASBusinessLocal;
-  private final MuestreoCASBusinessLocal muestreoCASBusinessLocal;
-  private final ResultadoAccionesBusinessLocal resultadoAccionesBusinessLocal;
-
-  @Autowired
-  public GestionFacadeCAS(RegistrarAccionesBusinessLocal registrarAccionesBusinessLocal,
-      ConsultaCASBusinessLocal consultaCASBusinessLocal,
-      BeanBindingCASBusinessLocal beanBindingCASBusinessLocal,
-      MuestreoCASBusinessLocal muestreoCASBusinessLocal,
-      ResultadoAccionesBusinessLocal resultadoAccionesBusinessLocal) {
-    this.registrarAccionesBusinessLocal = registrarAccionesBusinessLocal;
-    this.consultaCASBusinessLocal = consultaCASBusinessLocal;
-    this.beanBindingCASBusinessLocal = beanBindingCASBusinessLocal;
-    this.muestreoCASBusinessLocal = muestreoCASBusinessLocal;
-    this.resultadoAccionesBusinessLocal = resultadoAccionesBusinessLocal;
-  }
-
+	
+	@Autowired
+	private final RegistrarAccionesBusinessLocal registrarAccionesBusinessLocal;
+	@Autowired
+	private final ConsultaCASBusinessLocal consultaCASBusinessLocal;
+	@Autowired
+	private final BeanBindingCASBusinessLocal beanBindingCASBusinessLocal;
+	@Autowired
+	private final MuestreoCASBusinessLocal muestreoCASBusinessLocal;
+	@Autowired
+	private final ResultadoAccionesBusinessLocal resultadoAccionesBusinessLocal;
+	
+	@Autowired
+	public GestionFacadeCAS(RegistrarAccionesBusinessLocal registrarAccionesBusinessLocal,
+		ConsultaCASBusinessLocal consultaCASBusinessLocal,
+		BeanBindingCASBusinessLocal beanBindingCASBusinessLocal,
+		MuestreoCASBusinessLocal muestreoCASBusinessLocal,
+		ResultadoAccionesBusinessLocal resultadoAccionesBusinessLocal) {
+		this.registrarAccionesBusinessLocal = registrarAccionesBusinessLocal;
+		this.consultaCASBusinessLocal = consultaCASBusinessLocal;
+		this.beanBindingCASBusinessLocal = beanBindingCASBusinessLocal;
+		this.muestreoCASBusinessLocal = muestreoCASBusinessLocal;
+		this.resultadoAccionesBusinessLocal = resultadoAccionesBusinessLocal;
+	}
+	
   @Override
   public List<ObjetoAccionNoRegistrada> registrarAccionByLote(
       List<ObjetoRegistrarAccion> objetoRegistrarSuministros)

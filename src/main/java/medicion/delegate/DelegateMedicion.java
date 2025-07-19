@@ -13,7 +13,7 @@ import java.util.Map;
 import org.hibernate.HibernateException;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import org.springframework.stereotype.Repository;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import comercial.entity.TbCicloMedicion;
@@ -78,13 +78,15 @@ import to.TO_ObjetoTipo;
  *
  * @author pablojesus
  */
-@Service
+@Service("myDelegateMedicion")
 public class DelegateMedicion {
-
-//    public TO_CriticasLecturasMasivo procesarCriticasLecturasMasivo() throws Exception {
-//        return gestionFacadeMedicionRemote.procesarCriticasLecturasMasivo();
-//    }
+	
 	private static Logger verlog = LoggerFactory.getLogger(DelegateMedicion.class);
+	
+	@Autowired
+	private FacadeOrdenServiciosLocal facadeOrdenServiciosLocal;
+	@Autowired
+	private GestionFacadeMedicionRemote gestionFacadeMedicionRemote;
 
 	public boolean registrarLecturaIndividual(TbHistoricoLecturas tbHistoricoLecturasT) throws Exception {
 		return this.gestionFacadeMedicionRemote.registrarLecturaIndividual(tbHistoricoLecturasT);
@@ -114,8 +116,7 @@ public class DelegateMedicion {
 
 	public List<me_TableBeanBinding_PrevioRutasPadronLecturas> generarPrevioRutasPadronLecturas(int id_provincia,
 			int id_distrito, int id_ciclo, int id_sector) throws HibernateException {
-		return gestionFacadeMedicionRemote.generarPrevioRutasPadronLecturas(id_provincia, id_distrito, id_ciclo,
-				id_sector);
+		return gestionFacadeMedicionRemote.generarPrevioRutasPadronLecturas(id_provincia, id_distrito, id_ciclo, id_sector);
 	}
 
 	public List<me_TableBeanBinding_EmitirRutasPadronLecturas> obtenerRutas_EmisionPadronLecturas(int periodoAnio,
@@ -231,11 +232,7 @@ public class DelegateMedicion {
 	public List<TbRutaLectura> listaRutasLecturas(int idProvincia, int idDistrito) throws Exception {
 		return facadeOrdenServiciosLocal.listaRutasLecturas(idProvincia, idDistrito);
 	}
-
-	// ----------------------------------
-	private FacadeOrdenServiciosLocal facadeOrdenServiciosLocal;
-	private GestionFacadeMedicionRemote gestionFacadeMedicionRemote;
-
+	
 	public FacadeOrdenServiciosLocal getFacadeOrdenServiciosLocal() {
 		return facadeOrdenServiciosLocal;
 	}

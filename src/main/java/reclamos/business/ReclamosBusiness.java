@@ -23,10 +23,8 @@ import org.hibernate.Transaction;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.stereotype.Repository;
 import org.springframework.stereotype.Service;
 
-import alertas.dao.AdministrarAlertasDAO;
 import cas.dao.ConsultaCASDAOLocal;
 import cas.dao.RegistrarAccionesDAOLocal;
 import catastro.business.BussinessSuministro;
@@ -34,13 +32,11 @@ import catastro.dao.AdministrarSuministroDAOLocal;
 import comercial.dao.entity.TbDistritoFacadeLocal;
 import comercial.dao.entity.TbLocalidadFacadeLocal;
 import comercial.dao.entity.TbLocalidadParametrosFacadeLocal;
-import comercial.dao.entity.TbProblemaFacadeLocal;
 import comercial.dao.entity.TbQuejaFacadeLocal;
 import comercial.dao.entity.TbReciboFacturacionFacadeLocal;
 import comercial.dao.entity.TbReclamoFacadeLocal;
 import comercial.dao.entity.TbRecursoApelacionFacadeLocal;
 import comercial.dao.entity.TbRecursoReconsideracionFacadeLocal;
-import comercial.dao.entity.TbSolicitudAplicacionFacadeLocal;
 import comercial.dao.entity.TbTipoReclamoProblemaFacadeLocal;
 import comercial.entity.TbAccion;
 import comercial.entity.TbAccionCliente;
@@ -117,7 +113,6 @@ import helper.Utiles_Convert_Entidad_TO;
 import jakarta.persistence.criteria.CriteriaBuilder;
 import jakarta.persistence.criteria.CriteriaQuery;
 import jakarta.persistence.criteria.Root;
-import mac.business.BussinessSolicitudes;
 import mac.dao.ConsultaMACDAOLocal;
 import medicion.dao.AdministrarPadronLecturasDAOLocal;
 import net.sf.json.JSONArray;
@@ -145,7 +140,6 @@ import pojo.ReclamoParaActaExtrajudicial;
 import pojo.ReclamoParaApelacion;
 import pojo.TableBeanBinding_BuscarPredioPorNumInscripcion;
 import pojo.TableBeanBinding_Reclamo;
-//import pojo.TableBeanBinding_Reclamo;
 import pojo.TableBeanBinding_Recurso_Apelacion;
 import pojo.ca_TableBeanBinding_BuscarDatosDerivarQueja;
 import pojo.ca_TableBeanBinding_BuscarDatosQuejaSunass;
@@ -159,7 +153,6 @@ import seguridad.servicios.ServicioUsuario;
 import servicio.Listas;
 import servicio.ServicioListas;
 import servicio.ServicioParametros;
-import sisgeco.seguridad.delegate.SeguridadDelegate;
 import sisgeco.seguridad.entity.TbUsuario;
 import to.TO_CartaUsuarioParametros;
 import to.TO_Cliente;
@@ -178,18 +171,17 @@ import to.TO_TbReclamoInspeccionInterna;
 import to.TO_TbReclamoInspeccionInternaInstalaciones;
 import to.TO_TbSolicitudAplicacion;
 
-
 /**
  *
  * @author pablojesus
  */
 @Service
 public class ReclamosBusiness implements ReclamosBusinessLocal {
-
+	
+	private static Logger verlog = LoggerFactory.getLogger(ReclamosBusiness.class);
+	
 	@Autowired
 	private TbReclamoFacadeLocal tbReclamoFacadeLocal;
-	@Autowired
-	private TbProblemaFacadeLocal tbProblemaFacadeLocal;
 	@Autowired
 	private TbTipoReclamoProblemaFacadeLocal tbTipoReclamoProblemaFacadeLocal;
 	@Autowired
@@ -207,11 +199,7 @@ public class ReclamosBusiness implements ReclamosBusinessLocal {
 	@Autowired
 	private TbLocalidadParametrosFacadeLocal tbLocalidadParametrosFacadeLocal;
 	@Autowired
-	private BussinessSolicitudes bussinessSolicitudes;
-	@Autowired
 	private BussinessSuministro bussinessSuministro;
-	@Autowired
-	private TbSolicitudAplicacionFacadeLocal tbSolicitudAplicacionFacadeLocal;
 	@Autowired
 	private AdministrarSuministroDAOLocal administrarSuministroDAOLocal;
 	@Autowired
@@ -220,10 +208,6 @@ public class ReclamosBusiness implements ReclamosBusinessLocal {
 	private TbLocalidadFacadeLocal tbLocalidadFacadeLocal;
 	@Autowired
 	private ReconsideracionBusinessLocal reconsideracionBusinessLocal;
-	@Autowired
-	private SeguridadDelegate seguridadDelegate;
-	@Autowired
-	private AdministrarAlertasDAO administrarAlertasDAO;
 	@Autowired
 	private ConsultaMACDAOLocal consultaMACDAOLocal;
 	@Autowired
@@ -240,13 +224,9 @@ public class ReclamosBusiness implements ReclamosBusinessLocal {
 	private TbReciboFacturacionFacadeLocal tbReciboFacturacionFacadeLocal;
 	@Autowired
 	private TbQuejaFacadeLocal tbQuejaFacadeLocal;
-//    @Autowired
-//    private ReclamosBusinessLocal reclamosBusinessLocal;
-	private static Logger verlog = LoggerFactory.getLogger(ReclamosBusiness.class);
-
+	
 	@Override
-	public DataSolicitudImpugnacion buscarDataSolicitudImpugnacion(long numReclamo)
-			throws ExceptionComercial, Exception {
+	public DataSolicitudImpugnacion buscarDataSolicitudImpugnacion(long numReclamo) throws ExceptionComercial, Exception {
 		Session s = null;
 		DataSolicitudImpugnacion dataSolicitudImpugnacion = null;
 		try {
@@ -1954,8 +1934,8 @@ public class ReclamosBusiness implements ReclamosBusinessLocal {
 			TbProblema tbProblema = s.createNamedQuery("TbProblema.findByIdCorrTbProblemas", TbProblema.class)
 					.setParameter("idCorrTbProblemas", numProblema)
 					.uniqueResultOptional()
-					.orElse(null);// tbProblemaFacadeLocal.find(s,
-																				// numProblema);
+					.orElse(null);
+			
 			if (tbProblema == null) {
 				throw new ExceptionComercial("PROBLEMA " + numProblema + " NO EXISTE");
 			}
@@ -4956,8 +4936,7 @@ public class ReclamosBusiness implements ReclamosBusinessLocal {
 			tbReclamoReversionFinalizacionAutorizada.setMotivoReversionFinalizacion(motivo);
 			tbReclamoReversionFinalizacionAutorizada.setFechaRegistro(fechaRegistro);
 			tbReclamoReversionFinalizacionAutorizada.setDniUsuarioAutorizacion(this.servicioUsuario.getDniUsuario());
-			tbReclamoReversionFinalizacionAutorizada
-					.setNombreUsuarioAutorizacion(this.servicioUsuario.getNombreCompleto());
+			tbReclamoReversionFinalizacionAutorizada.setNombreUsuarioAutorizacion(this.servicioUsuario.getNombreCompleto());
 			tbReclamoReversionFinalizacionAutorizada.setFlagAutorizacionUsada(Boolean.FALSE);
 			s.save(tbReclamoReversionFinalizacionAutorizada);
 			s.flush();

@@ -15,7 +15,7 @@ http://www.springframework.org/schema/webflow/spring-webflow-2.0.xsd">
 	</on-start>
 	
 	<decision-state id="redirigeSubFlujoIngresoServicios">
-		<if test="T(comercial.helper.Parametro).IdClaseActividadServ_COLATERAL.compare(tbServicioResource.getIdClaseActividadT(flowScope))" then="accionIngresoSolicitudServicioUnicoInicial" else="validarAsientoDeServicio"/>
+		<if test="T(comercial.helper.Parametro).IdClaseActividadServ_COLATERAL.compare(commonResource.getIdClaseActividadT(flowScope))" then="accionIngresoSolicitudServicioUnicoInicial" else="validarAsientoDeServicio"/>
 	</decision-state>
 	
 	<decision-state id="validarAsientoDeServicio">
@@ -25,8 +25,8 @@ http://www.springframework.org/schema/webflow/spring-webflow-2.0.xsd">
 	<view-state id="accionIngresoSolicitudServicioUnicoInicial" view="sis_ingresoSolicitudServicioUnicoInicial.jsp">
 		<on-entry>
 			<set name="viewScope.tieneAsiento" value="true"/>
-			<evaluate expression="myServicioListas.buscarOTArea(tbServicioResource.getIdAreaReponsableT(flowScope))" result="flowScope.area" />
-			<evaluate expression="servicioListasFiltrarZonal.filtrarListadoProvinciasJson()" result="viewScope.listaProvinciasGenCarg"/>
+			<evaluate expression="myServicioListas.buscarOTArea(commonResource.getIdAreaReponsableT(flowScope))" result="flowScope.area" />
+			<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteProvinciasATO(myServicioFiltrarListas.filtrarListadoProvincias(0)))" result="viewScope.listaProvinciasGenCarg"/>
 		</on-entry>
 		<transition on="accionIngresoSolicitudServicioUnico" to="redirigeEvaluaColateral"/>
 	</view-state>
@@ -40,7 +40,7 @@ http://www.springframework.org/schema/webflow/spring-webflow-2.0.xsd">
 	</view-state>
 	
 	<decision-state id="redirigeEvaluaColateral">
-		<if test="T(comercial.helper.Parametro).IdClaseActividadServ_COLATERAL.compare(tbServicioResource.getIdClaseActividadT(flowScope))" then="ingresoSolicitudServicioColateral" else="ingresoSolicitudServicioUnico"/>
+		<if test="T(comercial.helper.Parametro).IdClaseActividadServ_COLATERAL.compare(commonResource.getIdClaseActividadT(flowScope))" then="ingresoSolicitudServicioColateral" else="ingresoSolicitudServicioUnico"/>
 	</decision-state>
 	
 	<view-state id="ingresoSolicitudServicioColateral" view="sis_ingresoSolicitudServicioUnico.jsp">
@@ -50,9 +50,9 @@ http://www.springframework.org/schema/webflow/spring-webflow-2.0.xsd">
 			<evaluate expression="requestParameters.provincia" result="viewScope.provincia"/>
 			<evaluate expression="requestParameters.distrito" result="viewScope.distrito"/>
 			<evaluate expression="myDelegateMAC.buscarActividadesPorServicio(flowScope.numServicio)" result="viewScope.listaActividades"/>
-			<evaluate expression="servicioListasFiltrarZonal.filtrarListadoProvinciasJson()" result="viewScope.listaProvinciaSF"/>
-			<evaluate expression="myServicioListas.getListaTipoDocumentoJson()" result="viewScope.listaTipoDocSolicitante"/>
-			<evaluate expression="myServicioListas.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(myServicioListas.getListaManzanaMunicipal())).toString()" result="viewScope.listaManzanaMunicipal"/>
+			<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteProvinciasATO(myServicioFiltrarListas.filtrarListadoProvincias(0)))" result="viewScope.listaProvinciaSF"/>
+			<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(myServicioListas.getListaTipoDocumento()))" result="viewScope.listaTipoDocSolicitante"/>
+			<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(myServicioListas.getListaManzanaMunicipal())).toString()" result="viewScope.listaManzanaMunicipal"/>
 			<evaluate expression="myServicioParametros.getIgv().toString()" result="viewScope.igv"/>
 		</on-entry>
 		<transition on="atras" to="accionIngresoSolicitudServicioUnicoInicial"/>
@@ -64,11 +64,11 @@ http://www.springframework.org/schema/webflow/spring-webflow-2.0.xsd">
 			<evaluate expression="requestParameters.id_distrito" result="viewScope.idDistrito"/>
 			<evaluate expression="requestParameters.provincia" result="viewScope.provincia"/>
 			<evaluate expression="requestParameters.distrito" result="viewScope.distrito"/>
-			<evaluate expression="myServicioListas.getListaCategoriaJson()" result="viewScope.listaCategorias"/>
-			<evaluate expression="myServicioListas.getListaMotivoRecuperoJson()" result="viewScope.listaMotivoRecupero"/>
-			<evaluate expression="servicioListasFiltrarZonal.filtrarListadoProvinciasJson()" result="viewScope.listaProvinciaSF"/>
-			<evaluate expression="myServicioListas.getListaTipoDocumentoJson()" result="viewScope.listaTipoDocSolicitante"/>
-			<evaluate expression="myServicioListas.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(myServicioListas.getListaManzanaMunicipal())).toString()" result="viewScope.listaManzanaMunicipal"/>
+			<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteCategoriaATO(myServicioListas.getListaCategoria()))" result="viewScope.listaCategorias"/>
+			<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(myServicioListas.getListaMotivoRecupero()))" result="viewScope.listaMotivoRecupero"/>
+			<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteProvinciasATO(myServicioFiltrarListas.filtrarListadoProvincias(0)))" result="viewScope.listaProvinciaSF"/>
+			<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(myServicioListas.getListaTipoDocumento()))" result="viewScope.listaTipoDocSolicitante"/>
+			<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(myServicioListas.getListaManzanaMunicipal())).toString()" result="viewScope.listaManzanaMunicipal"/>
 			<evaluate expression="myServicioParametros.getIgv().toString()" result="viewScope.igv"/>
 		</on-entry>
 	<transition on="atras" to="accionIngresoSolicitudServicioUnicoInicial"/>

@@ -94,10 +94,13 @@ import to.TO_UsuarioPotencialUnd;
 
 @Service
 public class FacadeSuministro implements FacadeSuministroLocal {
-
-  private final BussinessSuministroLocal bussinessSuministroLocal;
-  private final MantenimientoTablasTipoDAOLocal mantenimientoTablasTipoLocal;
-  private final AdministrarTablasDAOLocal administrarTablasDAOLocal;
+	
+	@Autowired
+	private final BussinessSuministroLocal bussinessSuministroLocal;
+	@Autowired
+	private final MantenimientoTablasTipoDAOLocal mantenimientoTablasTipoLocal;
+	@Autowired
+	private final AdministrarTablasDAOLocal administrarTablasDAOLocal;
 
   @Autowired
   public FacadeSuministro(BussinessSuministroLocal bussinessSuministroLocal,

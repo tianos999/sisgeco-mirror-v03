@@ -12,7 +12,6 @@ import org.hibernate.Transaction;
 import org.hibernate.query.Query;
 import org.springframework.beans.factory.annotation.Autowired;
 
-import org.springframework.stereotype.Repository;
 import org.springframework.stereotype.Service;
 
 import comercial.dao.entity.TbBasesEnVentaFacadeLocal;
@@ -56,7 +55,6 @@ import to.TO_BasesEnVenta;
 import to.TO_ChoferCisterna;
 import to.TO_CisternaPlacas;
 
-
 /**
  *
  * @author pablojesus
@@ -64,7 +62,8 @@ import to.TO_CisternaPlacas;
 
 @Service("businessAdministrarTablasMac")
 public class BusinessAdministrarTablas implements BusinessAdministrarTablasLocal {
-
+	
+	@Autowired
 	private AdministrarTablasDAOLocal administrarTablasDAOLocal;
 	@Autowired
 	private ServicioUsuario servicioUsuario;

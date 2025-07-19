@@ -40,7 +40,6 @@ import helper.Utiles_Convert_Entidad_TO;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
-import medicion.business.AdministrarPadronLecturasBusinessLocal;
 import org.hibernate.Session;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -59,12 +58,11 @@ import to.TO_SectorServicio;
 @Service("businessAdministrarTablasCatastro")
 public class BusinessAdministrarTablas implements BusinessAdministrarTablasLocal {
 
-  @Autowired
-  private AdministrarPadronLecturasBusinessLocal administrarPadronLecturasBusinessLocal;
-  @Autowired
-  private ServicioUsuario servicioUsuario;
-  private AdministrarTablasDAOLocal administrarTablasDAOLocal;
-
+	@Autowired
+	private ServicioUsuario servicioUsuario;
+	@Autowired
+	private AdministrarTablasDAOLocal administrarTablasDAOLocal;
+	
   @Override
   public Boolean registrarCliente(TbCliente tbCliente, TbClienteDireccion tbClienteDireccion,
       TbSuministro tbSuministro) throws exceptions.ExceptionAdministrarCliente, Exception {
