@@ -12,7 +12,6 @@ import java.util.List;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
-import org.springframework.webflow.core.collection.LocalAttributeMap;
 
 import comercial.entity.TbCartera;
 import comercial.entity.TbCarteraDetalle;
@@ -1496,29 +1495,6 @@ public class DelegateMAC {
 	public DataSuministroClienteOficinaVirtual confirmarRegistroClienteOficinaVirtual(String tokenConfirmacion)
 			throws ExceptionAdministrarSolicitudes, Exception {
 		return gestionFacadeMACRemote.confirmarRegistroClienteOficinaVirtual(tokenConfirmacion);
-	}
-	
-	public String getIdClaseActividadT(LocalAttributeMap flowScope) throws Exception {
-		
-		String out = "";
-		
-		if (flowScope == null) {
-			return out;
-		}
-		
-		TbServicio tbServicio = (TbServicio) flowScope.get("tbServicio");
-		
-		if (tbServicio == null) {
-			return out;
-		}
-		
-		Integer idClaseActividadT = tbServicio.getIdClaseActividadT();
-		
-		if (idClaseActividadT != null) {
-			out = idClaseActividadT.toString();
-		}
-		
-		return out;
 	}
 	
 }

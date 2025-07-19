@@ -32,6 +32,7 @@ import comercial.entity.TbZonal;
 import comercial.helper.Parametro;
 import controlmedidores.delegate.GestionDelegate;
 import ecoeficiencia.delegate.DelegateEcoeficiencia;
+import helper.Utiles_Convert_Entidad_TO;
 import helperWeb.NombreTabla;
 import java.text.Collator;
 import java.util.ArrayList;
@@ -43,12 +44,14 @@ import java.util.Map;
 import java.util.Map.Entry;
 import java.util.Set;
 import mac.delegate.DelegateMAC;
+import net.sf.json.JSONSerializer;
+
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import org.springframework.context.annotation.Lazy;
 import org.springframework.stereotype.Service;
 import pojo.ConvenioEncargatura;
 import pojo.DesagueIndustrial;
+import to.TO_ObjetoTipo;
 
 @Service("myServicioListas")
 public class ServicioListas {
@@ -150,7 +153,6 @@ public class ServicioListas {
     private ListaOT listaTipoReservorio;
     private ListaOT listaTipoColectorDesague;
     private ListaOT listaTipoOrigen;
-//    private ListaOT listaTipoUbicacionMedidor;
     private ListaOT listaCaracteConexAgua;
     private ListaOT listaCaracteConexDesague;
     private ListaOT listaTipoAbasteDesague;
@@ -167,7 +169,6 @@ public class ServicioListas {
     private ListaOT listaColorRecibo;
     private ListaOT listaTipoConsumo;
     private ListaOT listaMantOperacion;
-//    private ListaOT listaEstadoCaja;
     private ListaOT listaDocumentosAdjuntos;
     private ListaOT listaOperador;
     private ListaOT listaTipoAreaSolicitud;
@@ -343,7 +344,6 @@ public class ServicioListas {
             }
         };
 
-        //<editor-fold defaultstate="collapsed" desc="listas ot sin ordenar">
         listaCategoriaAccion = registrarListaOT(NombreTabla.tipo_categoria_accion, null);
         listaAreaComercialCAS = registrarListaOT(NombreTabla.tipo_area_comercial_cas, null);
         listaTipoServiceCAS = registrarListaOT(NombreTabla.tipo_service_cas, null);
@@ -353,9 +353,6 @@ public class ServicioListas {
         listaTipoVia = registrarListaOT(NombreTabla.tipo_via, comparadorIntIdOT);
         listaTipoSuministro = registrarListaOT(NombreTabla.tipo_suministro, null);
         listaTipoMotivoCargaTrabajo = registrarListaOT(NombreTabla.tipo_motivo_carga_trabajo, null);
-        //</editor-fold>
-
-        //<editor-fold defaultstate="collapsed" desc="listas ot ordenadas integer">
         listaTipoMaterialConexion = registrarListaOT(NombreTabla.tipo_material, comparadorIntIdOT);
         listaTipoTerreno = registrarListaOT(NombreTabla.tipo_terreno, comparadorIntIdOT);
         listaTipoEstadoConexionFact = registrarListaOT(NombreTabla.tipo_estado_fact, comparadorIntIdOT);
@@ -414,8 +411,6 @@ public class ServicioListas {
         listaServicioSolPred = registrarListaOT(NombreTabla.servicio_sol_predio, comparadorIntIdOT);
         listaEstadoSituacional = registrarListaOT(NombreTabla.estado_situacional, comparadorIntIdOT);//papu
         listaTipoAccionUND = registrarListaOT(NombreTabla.idTipoAccionVMA, comparadorIntIdOT);//papu
-
-        //
         listaMaterialConagua = registrarListaOT(NombreTabla.material_conagua, comparadorIntIdOT);
         listaMarcoTapa = registrarListaOT(NombreTabla.marco_tapa, comparadorIntIdOT);
         listaEstadoCajaDesague = registrarListaOT(NombreTabla.estado_caja_desague, comparadorIntIdOT);
@@ -429,7 +424,6 @@ public class ServicioListas {
         listaTipoReservorio = registrarListaOT(NombreTabla.tipo_reservorio, comparadorIntIdOT);
         listaTipoColectorDesague = registrarListaOT(NombreTabla.tipo_colector_desague, comparadorIntIdOT);
         listaTipoOrigen = registrarListaOT(NombreTabla.tipo_origen, comparadorIntIdOT);
-//        listaTipoUbicacionMedidor = registrarListaOT(NombreTabla.ubicacion_caja_conagua, comparadorIntIdOT);
         listaCaracteConexAgua = registrarListaOT(NombreTabla.caracteristica_conexion_agua, comparadorIntIdOT);
         listaCaracteConexDesague = registrarListaOT(NombreTabla.caracteristica_conexion_desague, comparadorIntIdOT);
         listaTipoAbasteDesague = registrarListaOT(NombreTabla.tipo_abastecimiento_desague, comparadorIntIdOT);
@@ -453,7 +447,7 @@ public class ServicioListas {
         listaColorRecibo = registrarListaOT(NombreTabla.tipo_color_recibo, comparadorIntIdOT);
         listaTipoConsumo = registrarListaOT(NombreTabla.tipo_consumo_facturacion, comparadorIntIdOT);
         listaMantOperacion = registrarListaOT(NombreTabla.tipo_operacion_mant, comparadorIntIdOT);
-//        listaEstadoCaja = registrarListaOT(NombreTabla.material_marco_tapa, comparadorIntIdOT);
+        
         listaDocumentosAdjuntos = registrarListaOT(NombreTabla.tipo_documento_adjunto, comparadorIntIdOT);
         listaEstadoPago = registrarListaOT(NombreTabla.estado_pago, comparadorIntIdOT);
         listaEstadoAtencion = registrarListaOT(NombreTabla.estado_atencion, comparadorIntIdOT);
@@ -550,10 +544,8 @@ public class ServicioListas {
         listaEstadoUsuariosPotencialesUND = registrarListaOT(NombreTabla.idEstadoUsuaPotencial, comparadorIntIdOT);
         listaEstadoPuntoMuestraVma = registrarListaOT(NombreTabla.idEstadoPuntoMuestraVMA, comparadorIntIdOT);
         listaTipoConductoAlcantarillado = registrarListaOT(NombreTabla.tipoConductoAlcantarillado, comparadorIntIdOT);
-//        listaTipoAreaSolicitud = registrarListaOT(NombreTabla.tipo_area_solicitud, comparadorIntIdOT);
         listaTipoPersonal = registrarListaOT(NombreTabla.tipoPersonal, comparadorIntIdOT);
         listaTipoLog = registrarListaOT(NombreTabla.tipoLog, comparadorIntIdOT);
-
         listaTipoDocumentoSustento = registrarListaOT(NombreTabla.tipoDocumentoSustento, comparadorIntIdOT);
         listaTipoDocumentoOrigen = registrarListaOT(NombreTabla.tipoDocumentoOrigen, comparadorIntIdOT);
         listaEstadoVisita = registrarListaOT(NombreTabla.estadoVisita, comparadorIntIdOT);
@@ -568,8 +560,6 @@ public class ServicioListas {
         listaTipoDocumentoReciboDigital = registrarListaOT(NombreTabla.tipoDocumentoReciboDigital, comparadorIntIdOT);
         listaTipoVerificacionMedidor = registrarListaOT(NombreTabla.tipoVerificacionMedidor, comparadorIntIdOT);
         listaTipoSolicitanteVerificacionMedidor = registrarListaOT(NombreTabla.tipoSolicitanteVerificacionMedidor, comparadorIntIdOT);
-        //</editor-fold>
-        //<editor-fold defaultstate="collapsed" desc="listas ot ordenadas string">
         listaTipoHistTipoMov = registrarListaOT(NombreTabla.hist_tipo_mov, comparadorStringIdOT);
         listaCapacidad = registrarListaOT(NombreTabla.capacidad, comparadorStringIdOT);
         listaTipoZonas = registrarListaOT(NombreTabla.tipo_zona, comparadorIntIdOT);
@@ -582,7 +572,6 @@ public class ServicioListas {
         listaOrigenCosumoFacturacion = registrarListaOT(NombreTabla.tipo_origen_consumo_facturacion, comparadorIntIdOT);
         listaTipoTrabajo = registrarListaOT(NombreTabla.tipoTrabajo, comparadorIntIdOT);
         listaTipoVehiculo = registrarListaOT(NombreTabla.tipoVehiculo, comparadorIntIdOT);
-        //</editor-fold>
     }
 
     private ListaOT registrarListaOT(NombreTabla idTabla, Comparator<TbObjetoTipo> comparator) {
@@ -761,13 +750,7 @@ public class ServicioListas {
             this.listaZonal.addAll(gd.buscarZonalesAllSessionConsulta());
         }
     }
-
-    /*public void cargaListaValeGuiaRemision() throws Exception {
-     synchronized (this.listaValeGuiaRemision) {
-     this.listaValeGuiaRemision.clear();
-     this.listaValeGuiaRemision.addAll(dc.buscaSituacionConexion("id_motivo_traslado_agua_t"));            
-     }
-     }*/
+    
     public void cargaListaLocalidad() throws Exception {
         synchronized (this.listaLocalidad) {
             this.listaLocalidad.clear();
@@ -2084,7 +2067,7 @@ public class ServicioListas {
     public List<TbObjetoTipo> getListaTipoSolicitanteVerificacionMedidor() {
         return listaTipoSolicitanteVerificacionMedidor.getLista();
     }
-    //</editor-fold>
+    
     public void destruirListas() {
         listaMarca.clear();
         listaTablasTipo.clear();
@@ -2202,7 +2185,6 @@ public class ServicioListas {
     }
 
     public List<TbObjetoTipo> getListaTipoDocumentoSustento() throws Exception {
-        System.out.println("========== getListaTipoDocumentoSustento ");
         listaTipoDocumentoSustento.cargarListaSC();
         return listaTipoDocumentoSustento.getLista();
     }
@@ -2260,6 +2242,70 @@ public class ServicioListas {
 
     public List<TbObjetoTipo> getListaTipoDocumentoReciboDigital() {
         return listaTipoDocumentoReciboDigital.getLista();
+    }
+    
+    public String getListaCategoriaJson() {
+    	String out = "";
+    	
+    	List<TbCategoria> categoriaLst = this.getListaCategoria();
+    	
+    	if (categoriaLst == null || categoriaLst.isEmpty()) {
+    		return out;
+    	}
+    	
+    	List<TO_ObjetoTipo> categoriaATO = Utiles_Convert_Entidad_TO.convierteCategoriaATO(categoriaLst);
+    	
+    	if (categoriaATO != null && !categoriaATO.isEmpty()) {
+    		out = JSONSerializer.toJSON(categoriaATO).toString();
+    	}
+    	
+    	return out;
+    }
+    
+    public String getListaMotivoRecuperoJson() {
+    	String out = "";
+    	
+    	List<TbObjetoTipo> motivoLst = this.getListaMotivoRecupero();
+    	
+    	if (motivoLst == null || motivoLst.isEmpty()) {
+    		return out;
+    	}
+    	
+    	List<TO_ObjetoTipo> motivoATO = Utiles_Convert_Entidad_TO.convierteObjetoTipoATO(motivoLst);
+    	
+    	if (motivoATO != null && !motivoATO.isEmpty()) {
+    		out = JSONSerializer.toJSON(motivoATO).toString();
+    	}
+    	
+    	return out;
+    }
+    
+    public String getListaTipoDocumentoJson() {
+    	String out = "";
+    	
+    	List<TbObjetoTipo> documentoLst = this.getListaTipoDocumento();
+    	
+    	if (documentoLst == null || documentoLst.isEmpty()) {
+    		return out;
+    	}
+    	
+    	List<TO_ObjetoTipo> documentoATO = Utiles_Convert_Entidad_TO.convierteObjetoTipoATO(documentoLst);
+    	
+    	if (documentoATO != null && !documentoATO.isEmpty()) {
+    		out = JSONSerializer.toJSON(documentoATO).toString();
+    	}
+    	
+    	return out;
+    }
+    
+    public String toJSON(Object objeto) {
+    	String out = "";
+    	
+    	if (objeto != null) {
+    		out = JSONSerializer.toJSON(objeto).toString();
+    	}
+    	
+    	return out;
     }
 
     private class ListaOT {

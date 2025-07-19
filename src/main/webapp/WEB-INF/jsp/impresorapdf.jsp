@@ -6,14 +6,14 @@
         <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
         <meta name="google" content="notranslate">
         <title>Sisgeco PDF</title>
-        <link rel="stylesheet" href="css/visorpdf/viewer.css"/>
-        <script type="text/javascript" src="js/visorpdf/compatibility.js"></script>
+        <link rel="stylesheet" href="resources/css/visorpdf/viewer.css"/>
+        <script type="text/javascript" src="resources/js/visorpdf/compatibility.js"></script>
         <!-- This snippet is used in production, see Makefile -->
         <link rel="resource" type="application/l10n" href="js/visorpdf/locale/locale.properties"/>
-        <script type="text/javascript" src="js/visorpdf/l10n.js"></script>
-        <script type="text/javascript" src="js/visorpdf/pdf.js"></script>
-        <script type="text/javascript" src="js/visorpdf/debugger.js"></script>
-        <script type="text/javascript" src="js/visorpdf/viewer.js"></script>
+        <script type="text/javascript" src="resources/js/visorpdf/l10n.js"></script>
+        <script type="text/javascript" src="resources/js/visorpdf/pdf.js"></script>
+        <script type="text/javascript" src="resources/js/visorpdf/debugger.js"></script>
+        <script type="text/javascript" src="resources/js/visorpdf/viewer.js"></script>
     </head>
     <body tabindex="1">
         <div id="outerContainer" class="loadingInProgress">

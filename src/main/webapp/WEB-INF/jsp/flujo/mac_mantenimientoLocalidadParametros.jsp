@@ -8,7 +8,7 @@
 <%@taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
 <%@ taglib prefix="fmt" uri="http://java.sun.com/jsp/jstl/fmt" %>
 <scrpt  src="js/jquery.clockpick.1.2.9.min.js" type="text/javascript"></script>
-<link rel="stylesheet" href="css/clockpick.css" type="text/css">
+<link rel="stylesheet" href="resources/css/clockpick.css" type="text/css">
 
 <div id="divPadreMLP_Mac">
     <div class="toggler">

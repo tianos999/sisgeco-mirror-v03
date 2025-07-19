@@ -49,13 +49,6 @@ function inicializar_mac_ingresoSolicitudServicioFactInicial(listaProvinciasGenC
         }
     });
     verificarCambiosAC("#txtIdProvinciaISSF_Mac", ["#txtDescProvinciaISSF_Mac","#txtIdDistritoISSF_Mac", "#txtDescDistritoISSF_Mac"]);
-    
-    //    cargaDataAutoComp(listaProvinciasGenCarg, "#txtIdProvinciaISSF_Mac", "#txtDescProvinciaISSF_Mac", "#txtIdDistritoISSF_Mac", 
-    //        function(idProvincia){
-    //            obtenerDistritos(idProvincia, 0, "#txtIdDistritoISSF_Mac","#txtDescDistritoISSF_Mac", "#btnSiguienteISSF_Mac", null);
-    //        }, 1, null, null);
-    //    
-    //    $("#txtIdProvinciaISSF_Mac").focus();
 
     var dataAutoSeleccionaProvinciaDistrito = {
         listaProvincias : listaProvinciasGenCarg,

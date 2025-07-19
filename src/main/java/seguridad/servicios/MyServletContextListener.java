@@ -20,106 +20,122 @@ import servicio.ServicioListas;
 
 @Repository
 public class MyServletContextListener implements ServletContextListener {
+	
+	@Override
+	public void contextInitialized(ServletContextEvent contextEvent) {
+		System.out.println("SE FINALIZAA RECLAMO");
+		System.out.println("SE FINALIZAA PROBLEMA");
+	}
+	
+	public void finalizarProcesoReclamoAutomatico() {
+		try {
+			Session s = Sesion.getSesionComercial();
+			TbTest tbTest = s.createQuery("from TbTest o where o.valor = :valor order by o.numero desc",
+			TbTest.class).setParameter("valor", "MyServletContextListenerFinalizarProcesoReclamo")
+				.setMaxResults(1).uniqueResult();
+			
+			Sesion.cerrarSession(s);
+			String fechaUltimoTestFormateada = tbTest == null ? null
+			: Fecha.cambiarFormatoInmediato(tbTest.getFecha(), Fecha.DATE_FORMAT_DEFAULT);
+			String fechaActualFormateada = Fecha.cambiarFormatoInmediato(
+				Calendar.getInstance().getTime(),
+				Fecha.DATE_FORMAT_DEFAULT
+			);
+			
+			if (fechaUltimoTestFormateada == null || !fechaUltimoTestFormateada.equals(fechaActualFormateada)) {
+				registrarEjecucionServletContext("MyServletContextListenerFinalizarProcesoReclamo");
+				
+				if (!verificarEjecuacionTareaProgramada(Parametro.idTipoTareaProgramadaSistemaT_FINALIZAR_RECLAMO.getInt())) {
+					ServicioListas servicioListas = (ServicioListas) ContextoAplicacion.getApplicationContext().getBean("myServicioListas");
+					servicioListas.cargaListasGlobales();
+					ReclamosBusiness reclamosBusiness = (ReclamosBusiness) ContextoAplicacion.getApplicationContext().getBean("reclamosBusiness");
+					String resultado = reclamosBusiness.finalizarProcesoReclamoAutomatico();
+					registrarTareaProgramada(
+						Parametro.idTipoTareaProgramadaSistemaT_FINALIZAR_RECLAMO.getInt(), resultado
+					);
+				}
+			}
+		} catch (Exception ex) {
+			System.out.println("ERROR: finalizarProcesoReclamoAutomatico() " + ex);
+			LoggerFactory.getLogger(MyServletContextListener.class)
+				.error("MyServletContextListenerFinalizarProcesoReclamoAutomatico", ex);
+		}
+	}
+	
+	public void registrarEjecucionServletContext(String valor) {
+		Session s = Sesion.getSesionComercial();
+		TbTest tbTest = new TbTest();
+		tbTest.setValor(valor);
+		tbTest.setFecha(Calendar.getInstance().getTime());
+		s.persist(tbTest);
+		Sesion.cerrarSession(s);
+	}
+	
+	public boolean verificarEjecuacionTareaProgramada(Integer idTipoTareaProgramadaSistemaT) {
+		Session s = Sesion.getSesionComercial();
+		Date date = Calendar.getInstance().getTime();
+		String fechaFormateada = Fecha.cambiarFormatoInmediato(date, Fecha.DATE_FORMAT_DEFAULT);
+		
+		TbTareaProgramadaSistema tbTareaProgramadaSistema = s.createNamedQuery(
+			"TbTareaProgramadaSistema.findByIdTipoTareaProgramadaSistemaTYFecha", TbTareaProgramadaSistema.class)
+			.setParameter("idTipoTareaProgramadaSistemaT", idTipoTareaProgramadaSistemaT)
+			.setParameter("fecha", fechaFormateada)
+			.setMaxResults(1)
+			.uniqueResult();
+		
+		Sesion.cerrarSession(s);
+		
+		return tbTareaProgramadaSistema != null;
+	}
+	
+	public void registrarTareaProgramada(Integer idTipoTareaProgramadaSistemaT, String observacion) {
+		Session s = Sesion.getSesionComercial();
+		TbTareaProgramadaSistema tbTareaProgramadaSistema = new TbTareaProgramadaSistema();
+		tbTareaProgramadaSistema.setIdTipoTareaProgramadaSistemaT(idTipoTareaProgramadaSistemaT);
+		tbTareaProgramadaSistema.setFecha(Calendar.getInstance().getTime());
+		tbTareaProgramadaSistema.setObservacion(observacion);
+		s.persist(tbTareaProgramadaSistema);
+		Sesion.cerrarSession(s);
+		System.out.println("REGISTRO TAREA PROGRAMADA");
+	}
+	
+	public void finalizarProcesoProblemaAutomatico() {
+		try {
+			Session s = Sesion.getSesionComercial();
+			
+			TbTest tbTest = s.createQuery(
+				"from TbTest o where o.valor = :valor order by o.numero desc", 
+				TbTest.class
+			)
+			.setParameter("valor", "MyServletContextListenerFinalizarProcesoReclamo")
+			.setMaxResults(1)
+			.uniqueResult();
+			
+			Sesion.cerrarSession(s);//TEST SERÁ NULO LA PRIMERA VEZ
+			String fechaUltimoTestFormateada = tbTest == null ? null : Fecha.cambiarFormatoInmediato(tbTest.getFecha(), Fecha.DATE_FORMAT_DEFAULT);
+			String fechaActualFormateada = Fecha.cambiarFormatoInmediato(
+				Calendar.getInstance().getTime(),
+				Fecha.DATE_FORMAT_DEFAULT
+			);
+			
+			if (fechaUltimoTestFormateada == null || !fechaUltimoTestFormateada.equals(fechaActualFormateada)) {
+				registrarEjecucionServletContext("MyServletContextListenerFinalizarProcesoProblema");
+				
+				if (!verificarEjecuacionTareaProgramada(Parametro.idTipoTareaProgramadaSistemaT_FINALIZAR_PROBLEMA.getInt())) {
+					ProblemasBusiness problemasBusiness = (ProblemasBusiness) ContextoAplicacion.getApplicationContext()
+						.getBean("problemasBusiness");
+					String resultado = problemasBusiness.finalizarProcesoProblemaAutomatico();
+					registrarTareaProgramada(
+						Parametro.idTipoTareaProgramadaSistemaT_FINALIZAR_PROBLEMA.getInt(), 
+						resultado
+					);
+				}
+			}
+		} catch (Exception ex) {
+			System.out.println("Exception: finalizarProcesoProblemaAutomatico() " + ex);
+			LoggerFactory.getLogger(MyServletContextListener.class)
+				.error("MyServletContextListenerFinalizarProcesoProblemaAutomatico", ex);
+		}
+	}
 
-  @Override
-  public void contextInitialized(ServletContextEvent contextEvent) {
-    System.out.println("SE FINALIZAA RECLAMO");
-    System.out.println("SE FINALIZAA PROBLEMA");
-  }
-
-  public void finalizarProcesoReclamoAutomatico() {
-    try {
-      Session s = Sesion.getSesionComercial();
-      TbTest tbTest = s.createQuery("from TbTest o where o.valor = :valor order by o.numero desc",
-              TbTest.class).setParameter("valor", "MyServletContextListenerFinalizarProcesoReclamo")
-          .setMaxResults(1).uniqueResult();
-      Sesion.cerrarSession(s);
-      String fechaUltimoTestFormateada = tbTest == null ? null
-          : Fecha.cambiarFormatoInmediato(tbTest.getFecha(), Fecha.DATE_FORMAT_DEFAULT);
-      String fechaActualFormateada = Fecha.cambiarFormatoInmediato(Calendar.getInstance().getTime(),
-          Fecha.DATE_FORMAT_DEFAULT);
-      if (fechaUltimoTestFormateada == null || !fechaUltimoTestFormateada.equals(
-          fechaActualFormateada)) {
-        registrarEjecucionServletContext("MyServletContextListenerFinalizarProcesoReclamo");
-        if (!verificarEjecuacionTareaProgramada(
-            Parametro.idTipoTareaProgramadaSistemaT_FINALIZAR_RECLAMO.getInt())) {
-          ServicioListas servicioListas = (ServicioListas) ContextoAplicacion.getApplicationContext()
-              .getBean("myServicioListas");
-          servicioListas.cargaListasGlobales();
-          ReclamosBusiness reclamosBusiness = (ReclamosBusiness) ContextoAplicacion.getApplicationContext()
-              .getBean("reclamosBusiness");
-          String resultado = reclamosBusiness.finalizarProcesoReclamoAutomatico();
-          registrarTareaProgramada(
-              Parametro.idTipoTareaProgramadaSistemaT_FINALIZAR_RECLAMO.getInt(), resultado);
-        }
-      }
-    } catch (Exception ex) {
-      System.out.println("ERROR: finalizarProcesoReclamoAutomatico() " + ex);
-      LoggerFactory.getLogger(MyServletContextListener.class)
-          .error("MyServletContextListenerFinalizarProcesoReclamoAutomatico", ex);
-    }
-  }
-
-  public void registrarEjecucionServletContext(String valor) {
-    Session s = Sesion.getSesionComercial();
-    TbTest tbTest = new TbTest();
-    tbTest.setValor(valor);
-    tbTest.setFecha(Calendar.getInstance().getTime());
-    s.persist(tbTest);
-    Sesion.cerrarSession(s);
-  }
-
-  public boolean verificarEjecuacionTareaProgramada(Integer idTipoTareaProgramadaSistemaT) {
-    Session s = Sesion.getSesionComercial();
-    Date date = Calendar.getInstance().getTime();
-    String fechaFormateada = Fecha.cambiarFormatoInmediato(date, Fecha.DATE_FORMAT_DEFAULT);
-    TbTareaProgramadaSistema tbTareaProgramadaSistema = s.createNamedQuery(
-            "TbTareaProgramadaSistema.findByIdTipoTareaProgramadaSistemaTYFecha",
-            TbTareaProgramadaSistema.class)
-        .setParameter("idTipoTareaProgramadaSistemaT", idTipoTareaProgramadaSistemaT)
-        .setParameter("fecha", fechaFormateada).setMaxResults(1).uniqueResult();
-    Sesion.cerrarSession(s);
-    return tbTareaProgramadaSistema != null;
-  }
-
-  public void registrarTareaProgramada(Integer idTipoTareaProgramadaSistemaT, String observacion) {
-    Session s = Sesion.getSesionComercial();
-    TbTareaProgramadaSistema tbTareaProgramadaSistema = new TbTareaProgramadaSistema();
-    tbTareaProgramadaSistema.setIdTipoTareaProgramadaSistemaT(idTipoTareaProgramadaSistemaT);
-    tbTareaProgramadaSistema.setFecha(Calendar.getInstance().getTime());
-    tbTareaProgramadaSistema.setObservacion(observacion);
-    s.persist(tbTareaProgramadaSistema);
-    Sesion.cerrarSession(s);
-    System.out.println("REGISTRO TAREA PROGRAMADA");
-  }
-
-  public void finalizarProcesoProblemaAutomatico() {
-    try {
-      Session s = Sesion.getSesionComercial();
-      TbTest tbTest = s.createQuery("from TbTest o where o.valor = :valor order by o.numero desc",
-              TbTest.class).setParameter("valor", "MyServletContextListenerFinalizarProcesoReclamo")
-          .setMaxResults(1).uniqueResult();
-      Sesion.cerrarSession(s);//TEST SERÁ NULO LA PRIMERA VEZ
-      String fechaUltimoTestFormateada = tbTest == null ? null
-          : Fecha.cambiarFormatoInmediato(tbTest.getFecha(), Fecha.DATE_FORMAT_DEFAULT);
-      String fechaActualFormateada = Fecha.cambiarFormatoInmediato(Calendar.getInstance().getTime(),
-          Fecha.DATE_FORMAT_DEFAULT);
-      if (fechaUltimoTestFormateada == null || !fechaUltimoTestFormateada.equals(
-          fechaActualFormateada)) {
-        registrarEjecucionServletContext("MyServletContextListenerFinalizarProcesoProblema");
-        if (!verificarEjecuacionTareaProgramada(
-            Parametro.idTipoTareaProgramadaSistemaT_FINALIZAR_PROBLEMA.getInt())) {
-          ProblemasBusiness problemasBusiness = (ProblemasBusiness) ContextoAplicacion.getApplicationContext()
-              .getBean("problemasBusiness");
-          String resultado = problemasBusiness.finalizarProcesoProblemaAutomatico();
-          registrarTareaProgramada(
-              Parametro.idTipoTareaProgramadaSistemaT_FINALIZAR_PROBLEMA.getInt(), resultado);
-        }
-      }
-    } catch (Exception ex) {
-      System.out.println("Exception: finalizarProcesoProblemaAutomatico() " + ex);
-      LoggerFactory.getLogger(MyServletContextListener.class)
-          .error("MyServletContextListenerFinalizarProcesoProblemaAutomatico", ex);
-    }
-  }
 }

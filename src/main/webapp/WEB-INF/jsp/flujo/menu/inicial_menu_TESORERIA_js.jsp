@@ -9,6 +9,6 @@
 <!DOCTYPE html>
 <security:authorize access="hasAuthority('PERFIL_TESORERIA')">
     <security:authorize access="hasAuthority('PERFIL_TES_CHEQUE_PARA DEVOLUCION')">
-        <script src="js/jsp/tes_devolucionCheque.js?1.0.9" type="text/javascript"></script>            
+        <script src="resources/js/jsp/tes_devolucionCheque.js?1.0.9" type="text/javascript"></script>            
     </security:authorize>
 </security:authorize>

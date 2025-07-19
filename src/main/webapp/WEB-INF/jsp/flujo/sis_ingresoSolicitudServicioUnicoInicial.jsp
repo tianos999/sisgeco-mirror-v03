@@ -12,13 +12,13 @@
             </c:if>
             <c:if test="${tieneAsiento}">
                 <div id="msjError${sufijo}" class="h15px"></div>  
-                <table border="0" width="35%" cellspacing="5"  align="center">                 
+                <table border="0" width="35%" cellspacing="5"  align="center">
                     <thead>
                         <tr>
                             <th width="7%"></th><th width="20%"></th><th width="15%"></th><th width="50%"></th><th width="7%"></th>
                         </tr>
                     </thead>
-                    <tbody>                       
+                    <tbody>
                         <tr ><td></td>
                             <td><label for="txtIdProvincia${sufijo}">PROVINCIA</label></td>                        
                             <td><input type="text" id="txtIdProvincia${sufijo}" name="txtIdProvincia${sufijo}" maxlength="4"  class="textUpper w100 tdCent" tabindex="1"/></td>    
@@ -35,14 +35,14 @@
                         <tr> <td colspan="5"> &nbsp;</td> </tr>    
                         <tr>
                             <td colspan="5" align="center"> <button type="button" id="btnSiguiente${sufijo}" name="btnSiguiente${sufijo}" tabindex="3">SIGUIENTE</button></td>
-                        </tr>          
+                        </tr>
                     </tbody>
                 </table>
                 <div>
                     <input type="hidden" id="txtHFlujo${sufijo}" name="txtHFlujo${sufijo}" value="${flowExecutionUrl}"/>
                 </div>
                 <script type="text/javascript">
-                    inicializar_mac_ingresoSolicitudServicioUnicoInicial(${listaProvinciasGenCarg}, '${sufijo}');
+                	inicializar_mac_ingresoSolicitudServicioUnicoInicial('${listaProvinciasGenCarg}', '${sufijo}');
                 </script>
             </c:if>
         </div>

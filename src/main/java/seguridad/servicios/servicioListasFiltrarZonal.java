@@ -100,7 +100,7 @@ public class servicioListasFiltrarZonal {
         return tempProvincia;
     }
     
-	public String filtrarListadoProvinciasString() throws Exception {
+	public String filtrarListadoProvinciasJson() throws Exception {
 		
 		String out = "";
 		

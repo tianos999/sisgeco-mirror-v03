@@ -9,13 +9,13 @@
 <!DOCTYPE html>
 <security:authorize access="hasAuthority('PERFIL_GIS')">
     <security:authorize access="hasAuthority('PERFIL_GIS_CALCULO_PURGAS')">
-        <script src="js/jsp/gis_registrarCalculoPurga.js?1.0.9" type="text/javascript"></script>
+        <script src="resources/js/jsp/gis_registrarCalculoPurga.js?1.0.9" type="text/javascript"></script>
     </security:authorize>
     <security:authorize access="hasAuthority('PERFIL_GIS_DESPACHO_CISTERNAS_NO_MONETARIAS')">
-        <script src="js/jsp/gis_registrarDespachoCisternasNoMonetarias.js?1.0.9" type="text/javascript"></script>
+        <script src="resources/js/jsp/gis_registrarDespachoCisternasNoMonetarias.js?1.0.9" type="text/javascript"></script>
     </security:authorize>
     <security:authorize access="hasAuthority('PERFIL_GIS_REPORTES')">
-        <script src="js/jsp/gis_reportes.js?1.0.9" type="text/javascript"></script>
+        <script src="resources/js/jsp/gis_reportes.js?1.0.9" type="text/javascript"></script>
     </security:authorize>
 
 </security:authorize>

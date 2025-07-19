@@ -180,6 +180,8 @@ import to.TO_Usuario;
 import to.TO_Zonal;
 import to.TableBeanBindingFileExcelCriticas;
 import java.util.Calendar;
+
+import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
 import otass.entity.TbProyectoOtass;
 import otass.entity.TbProyectoOtassActividad;
@@ -199,12 +201,14 @@ import to.TO_Voucher;
  *
  * @author Martin
  */
+@Service("myUtiles_Convert_Entidad_TO")
 public class Utiles_Convert_Entidad_TO {
-
+	
+	private static Logger verlog = LoggerFactory.getLogger(Utiles_Convert_Entidad_TO.class);
+	
     private GestionDelegate delegateControlMedidores;
     private static DelegateCatastro delegateCatastro;
     private static ServicioDescObjetoTipo servicioDescObjetoTipo;
-    private static Logger verlog = LoggerFactory.getLogger(Utiles_Convert_Entidad_TO.class);
     private static ServicioListas servicioListas;
     private static AdministrarSuministroDAOLocal administrarSuministroDAOLocal;
 
@@ -797,13 +801,7 @@ public class Utiles_Convert_Entidad_TO {
         }
         return lCars;
     }
-
-//    public static List<TO_ObjetoTipo> convierteCategoriaATO(List<TbCategoria> lista) {
-//        return convierteCategoria(lista);
-//    }
-//    public static List<TO_ObjetoTipo> convierteCategoriaATO(ArrayList lista) {
-//        return convierteCategoria(lista);
-//    }
+    
     public static List<TO_ObjetoTipo> convierteCategoriaATO(List<TbCategoria> lista) {
         List<TO_ObjetoTipo> tol = new ArrayList(1);
         for (TbCategoria temp : lista) {
@@ -928,12 +926,6 @@ public class Utiles_Convert_Entidad_TO {
             TO_TableBeanBinding_UnidadUso toUnidadUso;
             String idCiiu = tempUni.getIdCiiuT() != null ? tempUni.getIdCiiuT() : "";
             String idTipoConsumo = tempUni.getIdTipoConsumoT() != null ? tempUni.getIdTipoConsumoT() : "";
-//            int idAmbito = tempUni.getTbSubcategoria().getTbCategoria().getTbCategoriaPK().getIdAmbitoT();
-//            toUnidadUso = new TO_TableBeanBinding_UnidadUso(tempUni.getNumUnidadUso(), tempUni.getTbSuministro().getNumInscripcion(), idAmbito, tempUni.getTbSubcategoria().getTbCategoria().getTbCategoriaPK().getIdCategoriaT(), tempUni.getTbSubcategoria().getIdSubcategoria(), tempUni.getAforo(), tempUni.getProrrateo(), idTipoConsumo, idCiiu, tempUni.getIdProvincia(), tempUni.getIdDistrito(), tempUni.getTbSubcategoria() != null ? tempUni.getTbSubcategoria().getTbCategoria().getDescripcionCategoria() : "", tempUni.getTbSubcategoria() != null ? tempUni.getTbSubcategoria().getDescripcionSubcategoria() : "", tempUni.getVigente(), tempUni.getTbSuministro() != null ? tempUni.getTbSuministro().getNombreTitularSuministro() : "");//tempUni.getVigente()!=null?tempUni.getVigente():false
-//            toUnidadUso.setDescCIIU(sdot.getDescObjeto(NombreTabla.ciiu_facturacion, idCiiu));
-//            toUnidadUso.setDescAmbito(sdot.getDescObjeto(NombreTabla.ambito_facturacion, String.valueOf(idAmbito)));
-//            toUnidadUso.setDescTipoConsumo(sdot.getDescObjeto(NombreTabla.tipo_consumo_facturacion, idTipoConsumo));
-//            totemp.add(toUnidadUso);
         }
         suministroTO.setListaUnidadUsos(totemp);
         //--------------------------------------------------
@@ -1003,14 +995,6 @@ public class Utiles_Convert_Entidad_TO {
 
     public static TO_TableBeanBinding_UnidadUso convierteUnidadUsoATO(TbUnidadUso uniUso, ServicioDescObjetoTipo sdot) {
         TO_TableBeanBinding_UnidadUso tol = null;
-//        TbUnidadUso tempUni = uniUso;
-//        String idCiiu = tempUni.getIdCiiuT() != null ? tempUni.getIdCiiuT() : "";
-//        String idTipoConsumo = tempUni.getIdTipoConsumoT() != null ? tempUni.getIdTipoConsumoT() : "";
-//        int idAmbito = tempUni.getTbSubcategoria().getTbCategoria().getTbCategoriaPK().getIdAmbitoT();
-//        tol = new TO_TableBeanBinding_UnidadUso(tempUni.getNumUnidadUso(), tempUni.getTbSuministro().getNumInscripcion(), idAmbito, tempUni.getTbSubcategoria().getTbCategoria().getTbCategoriaPK().getIdCategoriaT(), tempUni.getTbSubcategoria().getIdSubcategoria(), tempUni.getAforo(), tempUni.getProrrateo(), idTipoConsumo, idCiiu, tempUni.getIdProvincia(), tempUni.getIdDistrito(), tempUni.getTbSubcategoria() != null ? tempUni.getTbSubcategoria().getTbCategoria().getDescripcionCategoria() : "", tempUni.getTbSubcategoria() != null ? tempUni.getTbSubcategoria().getDescripcionSubcategoria() : "",/* tempUni.getVigente() != null ? */ tempUni.getVigente() /*: false*/, tempUni.getTbSuministro() != null ? tempUni.getTbSuministro().getNombreTitularSuministro() : "");
-//        tol.setDescCIIU(sdot.getDescObjeto(NombreTabla.ciiu_facturacion, idCiiu));
-//        tol.setDescAmbito(sdot.getDescObjeto(NombreTabla.ambito_facturacion, String.valueOf(idAmbito)));
-//        tol.setDescTipoConsumo(sdot.getDescObjeto(NombreTabla.tipo_consumo_facturacion, idTipoConsumo));
         return tol;
     }
 
@@ -1167,15 +1151,7 @@ public class Utiles_Convert_Entidad_TO {
     public static List<TO_TableBeanBinding_UnidadUso> convierteListaUnidadesUsoATO(List<TbUnidadUso> tbUnidadUso, ServicioDescObjetoTipo sdot) {
         List<TO_TableBeanBinding_UnidadUso> tol = new ArrayList(1);
         for (TbUnidadUso tempUni : tbUnidadUso) {
-//            TO_TableBeanBinding_UnidadUso toUnidadUso;
-//            String idCiiu = tempUni.getIdCiiuT() != null ? tempUni.getIdCiiuT() : "";
-//            String idTipoConsumo = tempUni.getIdTipoConsumoT() != null ? tempUni.getIdTipoConsumoT() : "";
-//            int idAmbito = tempUni.getTbSubcategoria().getTbCategoria().getTbCategoriaPK().getIdAmbitoT();
-//            toUnidadUso = new TO_TableBeanBinding_UnidadUso(tempUni.getNumUnidadUso(), tempUni.getTbSuministro().getNumInscripcion(), idAmbito, tempUni.getTbSubcategoria().getTbCategoria().getTbCategoriaPK().getIdCategoriaT(), tempUni.getTbSubcategoria().getIdSubcategoria(), tempUni.getAforo(), tempUni.getProrrateo(), idTipoConsumo, idCiiu, tempUni.getIdProvincia(), tempUni.getIdDistrito(), tempUni.getTbSubcategoria() != null ? tempUni.getTbSubcategoria().getTbCategoria().getDescripcionCategoria() : "", tempUni.getTbSubcategoria() != null ? tempUni.getTbSubcategoria().getDescripcionSubcategoria() : "", tempUni.getVigente(), tempUni.getTbSuministro() != null ? tempUni.getTbSuministro().getNombreTitularSuministro() : "");//tempUni.getVigente()!=null?tempUni.getVigente():false,   mmm Todo lo comentado era tod lo anterior antes de ser migrado a remodelado
-//            toUnidadUso.setDescCIIU(sdot.getDescObjeto(NombreTabla.ciiu_facturacion, idCiiu));
-//            toUnidadUso.setDescAmbito(sdot.getDescObjeto(NombreTabla.ambito_facturacion, String.valueOf(idAmbito)));
-//            toUnidadUso.setDescTipoConsumo(sdot.getDescObjeto(NombreTabla.tipo_consumo_facturacion, idTipoConsumo));
-//            tol.add(toUnidadUso);
+        	
         }
         return tol;
     }
@@ -1184,30 +1160,8 @@ public class Utiles_Convert_Entidad_TO {
         List<TO_TableBeanBinding_Cliente_UnidadUso> tol = new ArrayList(1);
         try {
             for (TbUnidadUsoCliente temppr : tbUnidadUsoCliente) {
-//                TO_TableBeanBinding_Cliente_UnidadUso toClienteUnidadUso;
-//                String idAmbito = temppr.getTbUnidadUso() != null ? String.valueOf(temppr.getTbUnidadUso().getTbSubcategoria().getTbCategoria().getTbCategoriaPK().getIdAmbitoT()) : "";
-//                String idTipoDocumento = temppr.getTbCliente() != null ? temppr.getTbCliente().getTbClientePK().getIdTipoDocumentoT() : "";
-//                toClienteUnidadUso = new TO_TableBeanBinding_Cliente_UnidadUso();
-//                toClienteUnidadUso.setNumAuto(temppr.getIdCorrUnidadUsoUsuario());
-//                toClienteUnidadUso.setNumUnidadUso(temppr.getTbUnidadUso().getNumUnidadUso());
-//                toClienteUnidadUso.setNumInscripcion(temppr.getTbUnidadUso().getTbSuministro().getNumInscripcion());
-//                toClienteUnidadUso.setIdCategoria(temppr.getTbUnidadUso().getTbSubcategoria().getTbCategoria().getTbCategoriaPK().getIdCategoriaT());
-//                toClienteUnidadUso.setIdSubCategoria(temppr.getTbUnidadUso().getTbSubcategoria().getIdSubcategoria());
-//                toClienteUnidadUso.setIdCliente(temppr.getTbCliente().getTbClientePK().getIdCliente());
-//                toClienteUnidadUso.setIdAmbito(Integer.parseInt(idAmbito));
-//                toClienteUnidadUso.setIdTipoDocumento(idTipoDocumento);
-//                toClienteUnidadUso.setFechaAlta(new Fecha(temppr.getFechaAlta()).getFecha());
-//                toClienteUnidadUso.setFechaBaja(temppr.getFechaBaja() != null ? new Fecha(temppr.getFechaBaja()).getFecha() : "");
-//                toClienteUnidadUso.setHabilitado(temppr.getHabilitado());
-//                toClienteUnidadUso.setNombreUsuario(temppr.getTbCliente().getNombreCliente());
-//                toClienteUnidadUso.setDireUsuario(HelperCadenas.convierteComillasQuotHtml(temppr.getTbCliente().getTbClienteDireccion().getDireccion()));
-//                toClienteUnidadUso.setDescCategoria(temppr.getTbUnidadUso().getTbSubcategoria().getTbCategoria().getDescripcionCategoria());
-//                toClienteUnidadUso.setDescSubCate(temppr.getTbUnidadUso().getTbSubcategoria().getDescripcionSubcategoria());
-//                toClienteUnidadUso.setDescTipoDocumento(sdot.getDescObjeto(NombreTabla.tipo_documento, idTipoDocumento));
-//                toClienteUnidadUso.setDescAmbito(sdot.getDescObjeto(NombreTabla.ambito_facturacion, idAmbito));
-//                tol.add(toClienteUnidadUso);
+            	
             }
-
         } catch (Exception e) {
         }
         return tol;
@@ -1230,10 +1184,10 @@ public class Utiles_Convert_Entidad_TO {
         if (tbSuministro.getNumInscripcionPadre() != null) {
             thm.setNumInscripcionPadre(tbSuministro.getNumInscripcionPadre());
         }
-        //thm.setNombDistrito(tbSuministro.getTbGrupo() != null ? tbSuministro.getTbGrupo().getTbDistrito().getDescripcionDistrito() : "");
+        
         thm.setNombDistrito(tbSuministro.getTbCiclo() != null ? tbSuministro.getTbCiclo().getTbDistrito().getDescripcionDistrito() : "");
         thm.setNombProvincia(tbSuministro.getTbCiclo() != null ? tbSuministro.getTbCiclo().getTbDistrito().getTbProvincia().getDescripcionProvincia() : "");
-        //thm.setNombProvincia(tbSuministro.getTbGrupo() != null ? tbSuministro.getTbGrupo().getTbDistrito().getTbProvincia().getDescripcionProvincia() : "");
+        
         thm.setHabilitado(tbSuministro.getHabilitado());
         thm.setIdTipoSumi(tbSuministro.getIdTipoSuministroT().trim());
         thm.setListaSumiSon(listaSumiSon);
@@ -1510,7 +1464,6 @@ public class Utiles_Convert_Entidad_TO {
             case IdEstadoPagoRF_PAGO_DEBITO:
             case IdEstadoPagoRF_EN_NOTA_CREDITO:
             case IdEstadoPagoRF_EN_NOTA_DEBITO:
-//                montoPendienteActual = tbReciboFacturacion.getTotalPendiente();
                 montoPendienteActual = isRefinanciamientoFraccionamiento ? getTotalPendienteReciboSinCuotaConvenio(tbReciboFacturacion.getTbReciboFacturacionCargosCollection()) : getTotalPendienteReciboSinCuotaConvenioFraccionamiento(tbReciboFacturacion.getTbReciboFacturacionCargosCollection());
                 break;
             case IdEstadoPagoRF_PENDIENTE_CONVENIO:/*Caso imposible de suceder al momento de negociar convenio*/
@@ -1519,8 +1472,6 @@ public class Utiles_Convert_Entidad_TO {
                 break;
             case IdEstadoPagoRF_CANCELADO:
             case IdEstadoPagoRF_PAGO_TOTAL_CONVENIO:
-//            case IdEstadoPagoRF_PAGO_CREDITO:
-//            case IdEstadoPagoRF_PAGO_DEBITO:
                 montoPendienteActual = BigDecimal.ZERO;
                 break;
             case IdEstadoPagoRF_PAGO_PARCIAL_CONVENIO:
@@ -1596,7 +1547,6 @@ public class Utiles_Convert_Entidad_TO {
         BigDecimal montoPendienteOriginal = new BigDecimal(0);
         for (TbNotaDetalleCargos cargo : listaCargos) {
             if (!cargo.getTbConceptos().getIdConcepto().toString().equals(Parametro.IdConcepto_CuotaConvenio.getVal())) {
-//                montoPendienteOriginal = montoPendienteOriginal.add(cargo.getMontoCargado());
                 montoPendienteOriginal = montoPendienteOriginal.add(cargo.getMontoNota());
             }
         }
@@ -1607,7 +1557,6 @@ public class Utiles_Convert_Entidad_TO {
         BigDecimal montoPendienteOriginal = new BigDecimal(0);
         for (TbNotaDetalleCargos cargo : listaCargos) {
             if (!cargo.getTbConceptos().getIdConcepto().toString().equals(Parametro.IdConcepto_CuotaConvenio.getVal()) && !cargo.getTbConceptos().getIdConcepto().toString().equals(Parametro.IdConcepto_CuotaFraccionamientoDU.getVal())) {
-//                montoPendienteOriginal = montoPendienteOriginal.add(cargo.getMontoCargado());
                 montoPendienteOriginal = montoPendienteOriginal.add(cargo.getMontoNota());
             }
         }
@@ -1620,7 +1569,6 @@ public class Utiles_Convert_Entidad_TO {
         Parametro estadoRecibo = Parametro.getEstadoPagoN(idEstadoReciboT);
         switch (estadoRecibo) {
             case IdEstadoPagoN_PENDIENTE:
-//                montoPendienteActual = tbNota.getTotalPagoUsuario();
                 montoPendienteActual = isRefinanciamientoFraccionamiento ? getTotalPendienteNotaSinCuotaConvenio(tbNota.getTbNotaDetalleCargosCollection()) : getTotalPendienteNotaSinCuotaConvenioFraccionamiento(tbNota.getTbNotaDetalleCargosCollection());
                 break;
             case IdEstadoPagoN_PENDIENTE_CONVENIO:
@@ -1674,31 +1622,6 @@ public class Utiles_Convert_Entidad_TO {
             return null;
         }
         rf = new TO_ReciboFacturacion();
-        /*if (tbReciboColateral.getFlagAfectadoNota()) {
-            TbNota tbNotaColateral = (TbNota) tbReciboColateral.getTbNotaCollection();
-            short idEstadoNotaT = tbNotaColateral.getIdEstadoNotaT();
-            Parametro estadoPagoN = Parametro.getEstadoPagoN(idEstadoNotaT);
-            BigDecimal montoPendienteActual = getMontoPendienteActual(tbNotaColateral);
-            rf.setIdEstadoReciboT(estadoPagoN.getVal());
-            rf.setDescEstadoReciboT(estadoPagoN.getDescripcion());
-            rf.setIdCorrRecFac(tbReciboColateral.getIdCorrReccol());
-            rf.setIdCorrNota(tbNotaColateral.getIdCorrTbNota());
-            rf.setCodigoNota(Funciones.generarCodigoRecibo(tbNotaColateral.getNotaSerie(), tbNotaColateral.getNotaCodigo(), tbNotaColateral.getNotaVerificacion()));
-            rf.setCodigoRecibo(Funciones.generarCodigoRecibo(tbReciboColateral.getReccolSerie(), tbReciboColateral.getReccolCodigo(), tbReciboColateral.getReccolVerificacion()));
-            rf.setMontoPendienteNota(montoPendienteActual);
-            rf.setMontoTotalNota(tbNotaColateral.getTotalPagoUsuario());
-            rf.setFechaEmision(new Fecha(tbNotaColateral.getFechaEmision()).getFecha());
-            rf.setFechaVencimiento(new Fecha(tbNotaColateral.getFechaVencimiento()).getFecha());
-            if (tbNotaColateral.getFechaCancelado() != null) {
-                rf.setFechaCancelacion(new Fecha(tbNotaColateral.getFechaCancelado()).getFecha());
-            }
-            rf.setNumSerieNota(tbNotaColateral.getNotaSerie());
-            rf.setNumCodigoNota(tbNotaColateral.getNotaCodigo());
-            rf.setNumVerificacionNota(tbNotaColateral.getNotaVerificacion());
-            rf.setReciboPreferencia(Parametro.IdTipoDocumentoPago_NOTA.getInt());
-            rf.setDescTipoDocumentoSustentoT(Parametro.IdTipoDocumentoSustento_NC.getAbreviatura());
-        } else {*/
-
         short idEstadoReciboT = (short) tbReciboColateral.getIdEstadoReciboT();
         Parametro estadoPagoRC = Parametro.getEstadoPagoRC(idEstadoReciboT);
         BigDecimal montoPendienteActual = getMontoPendienteActual(tbReciboColateral);
@@ -2978,9 +2901,6 @@ public class Utiles_Convert_Entidad_TO {
         }
         return to;
     }
-    
-    // ===================================================
-    
     
     public static List<TO_ObjetoTipo> convierteUsuariosEcoeficienciaATO(ArrayList lista) {
         List<TO_ObjetoTipo> tol = new ArrayList<TO_ObjetoTipo>(1);
