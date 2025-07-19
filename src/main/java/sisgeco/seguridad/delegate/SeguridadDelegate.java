@@ -29,7 +29,7 @@ import sisgeco.seguridad.pojo.UsuarioPojo;
 import sisgeco.seguridad.pojo.UsuarioRol;
 import to.TO_UserSistema;
 
-@Service
+@Service("miGestionDelegateSisgecoSeguridad")
 public class SeguridadDelegate {
 
   private final PasswordEncoder encoder;
