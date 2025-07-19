@@ -3,9 +3,11 @@
 <%@taglib prefix="security" uri="http://www.springframework.org/security/tags" %>
 <c:set var="SERV_RECCONAGUA" value="<%=comercial.helper.Parametro.SERVICIO_RecuperoConsumoIndebidoAgua.getInt()%>" scope="request"/>
 <c:set var="SERV_CONSAGUANOFACT" value="<%=comercial.helper.Parametro.SERVICIO_CosumoAguaNoFacturado.getInt()%>" scope="request"/>
+
 <%
-    String idClaseActividad = String.valueOf(((comercial.entity.TbServicio) request.getAttribute("tbServicio")).getIdClaseActividadT());
+	String idClaseActividad = String.valueOf(((comercial.entity.TbServicio) request.getAttribute("tbServicio")).getIdClaseActividadT());
 %>
+
 <c:set var="isColateral" value="<%=comercial.helper.Parametro.IdClaseActividadServ_COLATERAL.compare(idClaseActividad)%>" scope="request"/>
 <c:set var="isSinCosto" value="<%=comercial.helper.Parametro.IdClaseActividadServ_SIN_COSTO.compare(idClaseActividad)%>" scope="request"/>
 <div id="divIngSolServCC_Mac">
@@ -91,8 +93,8 @@
                                         <button type="button" id="btnNuevo${sufijo}" name="btnNuevo${sufijo}">NUEVO</button>&nbsp;&nbsp;&nbsp;
                                         <button type="button" id="btnAceptar${sufijo}" name="btnAceptar${sufijo}"> GUARDAR </button>&nbsp;&nbsp;&nbsp;
                                         <button type="button" id="btnImpSol${sufijo}" name="btnImpSol${sufijo}" >IMPRIMIR SOLICITUD </button>&nbsp;&nbsp;&nbsp;
-                                        <button type="button" id="btnImpRcb${sufijo}" name="btnImpRcb${sufijo}" >IMPRIMIR RECIBO </button>&nbsp;&nbsp;&nbsp;                                        
-                                        <button type="button" id="btnSalir${sufijo}" name="btnSalir${sufijo}" >REGRESAR</button>                                        
+                                        <button type="button" id="btnImpRcb${sufijo}" name="btnImpRcb${sufijo}" >IMPRIMIR RECIBO </button>&nbsp;&nbsp;&nbsp;
+                                        <button type="button" id="btnSalir${sufijo}" name="btnSalir${sufijo}" >REGRESAR</button>
                                     </div>
                                 </td> 
                             </tr>
@@ -120,35 +122,35 @@
             </div>   
         </div>
     </div>
-    <div id="dialog-BuscarSuministro${sufijo}"></div>        
+    <div id="dialog-BuscarSuministro${sufijo}"></div>
     <div id="dialog-Nuevo${sufijo}"></div>
     <div id="dialog-Cancelar${sufijo}"></div>
-    <div id="dialog-Guardar${sufijo}"></div>     
-    <datalist id="datalistManzanasMuni${sufijo}">        
+    <div id="dialog-Guardar${sufijo}"></div>
+    <datalist id="datalistManzanasMuni${sufijo}">
     </datalist>
     <div id="dialog-ListaProyectoConexiones${sufijo}" class="tdCent">
         <br/><div id="mensajeDialogPC${sufijo}"></div><br/>
-        <table id="listProyectoConexiones${sufijo}" class="centro">            
+        <table id="listProyectoConexiones${sufijo}" class="centro">
         </table>
         <div id="pListProyectoConexiones${sufijo}"></div>
     </div>
 </div>
 <script>
-                                            function getProvinciasISSU_Sis() {
-                                                return ${listaProvinciaSF};
-                                            }
-                                            function getListaTipoDocISSG_Sis() {
-                                                return ${listaTipoDocSolicitante};
-                                            }
-                                            function getListaManzanasMunicipalesISSU_Sis() {
-                                                return ${listaManzanaMunicipal};
-                                            }
-                                            $(document).ready(function() {
-    <c:if test="${isColateral}">
-                                                inicia_sis_ingresoSolicitudServicioColateral('${sufijo}');
-    </c:if>
-    <c:if test="${!isColateral}">
-            inicia_sis_ingresoSolicitudServicioUnico('${sufijo}');
-    </c:if>
-        });
+function getProvinciasISSU_Sis() {
+	return ${listaProvinciaSF};
+}
+function getListaTipoDocISSG_Sis() {
+	return ${listaTipoDocSolicitante};
+}
+function getListaManzanasMunicipalesISSU_Sis() {
+	return ${listaManzanaMunicipal};
+}
+$(document).ready(function() {
+	<c:if test="${isColateral}">
+	inicia_sis_ingresoSolicitudServicioColateral('${sufijo}');
+	</c:if>
+	<c:if test="${!isColateral}">
+	inicia_sis_ingresoSolicitudServicioUnico('${sufijo}');
+	</c:if>
+});
 </script>

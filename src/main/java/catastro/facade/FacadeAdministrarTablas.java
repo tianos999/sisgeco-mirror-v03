@@ -41,13 +41,13 @@ import to.TO_SectorServicio;
 @Service("facadeAdministrarTablasCatastro")
 public class FacadeAdministrarTablas implements FacadeAdministrarTablasLocal {
 
+	@Autowired
+	private final BusinessAdministrarTablasLocal businessAdministrarTablasLocal;
 
-  private final BusinessAdministrarTablasLocal businessAdministrarTablasLocal;
-
-  @Autowired
-  public FacadeAdministrarTablas(BusinessAdministrarTablasLocal businessAdministrarTablasLocal) {
-    this.businessAdministrarTablasLocal = businessAdministrarTablasLocal;
-  }
+	@Autowired
+	public FacadeAdministrarTablas(BusinessAdministrarTablasLocal businessAdministrarTablasLocal) {
+		this.businessAdministrarTablasLocal = businessAdministrarTablasLocal;
+	}
 
   @Override
   public Boolean registrarCliente(TbCliente tbCliente, TbClienteDireccion tbClienteDireccion,
@@ -225,7 +225,6 @@ public class FacadeAdministrarTablas implements FacadeAdministrarTablasLocal {
   public List<ca_TableBeanBinding_ObjetoTipo> buscaSituacionConexion(String nombreColumna)
       throws Exception {
     return this.businessAdministrarTablasLocal.buscaSituacionConexion(nombreColumna);
-
   }
 
   @Override

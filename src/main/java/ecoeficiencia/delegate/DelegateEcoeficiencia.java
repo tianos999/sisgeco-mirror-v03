@@ -12,6 +12,7 @@ import java.io.IOException;
 import java.util.List;
 import java.util.Map;
 
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import mac.facade.FacadeAdministrarTablasLocal;
@@ -26,8 +27,10 @@ import to.TO_FichaEcoeficiencia;
  */
 @Service
 public class DelegateEcoeficiencia {
-
+	
+	@Autowired
     private FacadeEcoeficienciaLocal facadeEcoeficienciaLocal;
+	@Autowired
     private FacadeAdministrarTablasLocal facadeAdministrarTablasLocal;
 
     public FacadeEcoeficienciaLocal getFacadeEcoeficienciaLocal() {

@@ -31,7 +31,6 @@ import org.hibernate.Session;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.stereotype.Repository;
 import org.springframework.stereotype.Service;
 
 import com.eps.servicios.RUCServiceInvoker;
@@ -78,7 +77,6 @@ import comercial.helper.Sesion;
 import controlmedidores.dao.AdministrarMedidorDAOLocal;
 import exceptions.ExceptionAdministrarSolicitudes;
 import exceptions.ExceptionComercial;
-import facturacion.dao.AdministrarTablasDAOLocal;
 import facturacionelectronica.business.FacturacionElectronicaBusiness;
 import facturacionelectronica.dao.FacturacionElectronicaDAO;
 import helper.Fecha;
@@ -116,7 +114,12 @@ import to.TO_SuministroHeader;
 
 @Service
 public class RegistroSolicitudes implements RegistroSolicitudesLocal {
-
+	
+	private static Logger verlog = LoggerFactory.getLogger(RegistroSolicitudes.class);
+	
+	private String ruta_OSE;
+	private String token_OSE;
+	
 	@Autowired
 	private AdministrarSolicitudesDAOLocal administrarSolicitudesDAOLocal;
 	@Autowired
@@ -132,16 +135,11 @@ public class RegistroSolicitudes implements RegistroSolicitudesLocal {
 	@Autowired
 	private ServicioUsuario servicioUsuario;
 	@Autowired
-	private AdministrarTablasDAOLocal administrarTablasDAOLocal;
-	@Autowired
 	private ServicioListas servicioListas;
 	@Autowired
 	private FacturacionElectronicaDAO facturacionElectronicaDAO;
 	@Autowired
 	private FacturacionElectronicaBusiness facturacionElectronicaBusiness;
-	private String ruta_OSE;
-	private String token_OSE;
-	private static Logger verlog = LoggerFactory.getLogger(RegistroSolicitudes.class);
 	@Autowired
 	private PlantillaServicio plantillaServicio;
 	@Autowired
@@ -1330,11 +1328,8 @@ public class RegistroSolicitudes implements RegistroSolicitudesLocal {
 			Date fechaRegistro = tbSolicitudServicioConvenio.getFechaRegistro();
 			Date fechaConfirmación = Calendar.getInstance().getTime();
 			Long diferenciaMinutos = Fecha.getDiff(fechaConfirmación, fechaRegistro, Fecha.CHAR_MINUTE);
-			// TbParametros parametro = administrarTablasDAOLocal.obtenerParametro(s,
-			// "MAX_MINUTOS_CONFIRMAR_SOLICITUD_CONVENIO");
 			String parametro = servicioParametros.getParametro("MAX_MINUTOS_CONFIRMAR_SOLICITUD_CONVENIO");
-			// if(diferenciaMinutos > Integer.valueOf(parametro.getValor())) throw new
-			// ExceptionComercial(Constantes.MENSAJE_EXPIRACION_TIEMPO_CONFIRMACION);
+			
 			if (diferenciaMinutos > Integer.valueOf(parametro))
 				throw new ExceptionComercial(Constantes.MENSAJE_EXPIRACION_TIEMPO_CONFIRMACION);
 

@@ -26,7 +26,6 @@ import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.core.userdetails.UserDetails;
-import org.springframework.stereotype.Repository;
 import org.springframework.stereotype.Service;
 import org.springframework.util.StringUtils;
 
@@ -128,6 +127,8 @@ import to.TO_TbSeguimientoSolicitud;
 @Service
 public class BussinessSolicitudes implements BussinessSolicitudesLocal {
 	
+	private static Logger verlog = LoggerFactory.getLogger(BussinessSolicitudes.class);
+	
 	@Autowired
 	private AdministrarSolicitudesDAOLocal administrarSolicitudesDAOLocal;
 	@Autowired
@@ -164,8 +165,7 @@ public class BussinessSolicitudes implements BussinessSolicitudesLocal {
 	private RegistrarAccionesDAOLocal registrarAccionesDAOLocal;
 	@Autowired
 	private AdministrarPagosLocal administrarPagosLocal;
-	private static Logger verlog = LoggerFactory.getLogger(BussinessSolicitudes.class);
-
+	
 	public AdministrarSolicitudesDAOLocal getAdministrarSolicitudesDAOLocal() {
 		return administrarSolicitudesDAOLocal;
 	}

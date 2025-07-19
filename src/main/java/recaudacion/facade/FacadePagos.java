@@ -64,7 +64,8 @@ import to.TO_SuministroHeader;
 
 @Service
 public class FacadePagos implements FacadePagosLocal {
-
+	
+	@Autowired
 	private BusinessPagosLocal businessPagosLocal;
 	@Autowired
 	private AdministrarReciboBusinessLocal administrarReciboBusinessLocal;

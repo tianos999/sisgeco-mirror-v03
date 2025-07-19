@@ -38,18 +38,19 @@ import pojo.TableBeanBinding_SuministroMensajesReciboFacturacion;
  */
 @Repository
 public class BeanBindingRecaudacionDAO implements BeanBindingRecaudacionDAOLocal {
-
+	
+	private static Logger verlog = LoggerFactory.getLogger(BeanBindingRecaudacionDAO.class);
+	
 	private DataSource dsComercial;
 	private DataSourceTransactionManager traComercial;
-	private static Logger verlog = LoggerFactory.getLogger(BeanBindingRecaudacionDAO.class);
+	
 	@Autowired
 	private AdministrarTablasDAOLocal administrarTablasDAOLocal;
-
-	// *****************************************************************************************
+	
 	public DataSource getDsComercial() {
 		return dsComercial;
 	}
-
+	
 	public void setDsComercial(DataSource dsComercial) {
 		this.dsComercial = dsComercial;
 	}
@@ -63,7 +64,6 @@ public class BeanBindingRecaudacionDAO implements BeanBindingRecaudacionDAOLocal
 		dsComercial = traComercial.getDataSource();
 	}
 
-	// *****************************************************************************************
 	@Override
 	public List<TableBeanBinding_SuministroMensajesReciboFacturacion> buscarMensajesReciboFacturacionByCodCatasral(
 			Session sesion, int id_provincia, int id_distrito, int id_sector, int id_manzana, int lote, int sublote,

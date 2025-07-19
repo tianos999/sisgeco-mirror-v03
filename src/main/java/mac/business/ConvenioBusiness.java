@@ -150,7 +150,6 @@ public class ConvenioBusiness implements ConvenioBusinessLocal {
 
 	@Autowired
 	private TbServicioFacadeLocal tbServicioFacadeLocal;
-	// *****************************************************************************************
 	@Autowired
 	private TbConvenioFacadeLocal tbConvenioFacadeLocal;
 	@Autowired

@@ -284,7 +284,8 @@ public class BussinessSuministro implements BussinessSuministroLocal {
   private AdministrarPadronLecturasDAOLocal administrarPadronLecturasDAOLocal;
   @Autowired
   private Listas listas;
-  @Autowired
+  
+  //@Autowired // CIRCULAR REFERENCE -- JAFETH
   private AdministrarTablasDAOLocal administrarTablasDAOLocal;
   @Autowired
   private AdministrarAlertasDAO administrarAlertasDAO;
@@ -2358,10 +2359,6 @@ public class BussinessSuministro implements BussinessSuministroLocal {
         }
         listaSectorAguas = administrarTablasDAOLocal.buscarTodosSectorAgua(s,
             tbSuministro.getIdProvincia(), tbSuministro.getIdDistrito());
-                /*for (TbSectorAgua tbSectorAgua : listaSectorAguas) {
-                 tbSectorAgua.setTbConexionAguaCollection(null);
-                 tbSectorAgua.setTbDistrito(null);
-                 }*/
       }
       if (Parametro.IdTipoServicioT_AGUA_Y_DESAGUE.compare(tipoServicio)
           || Parametro.IdTipoServicioT_DESAGUE.compare(tipoServicio)) {

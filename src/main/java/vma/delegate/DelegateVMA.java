@@ -1,8 +1,3 @@
-/*
- * To change this license header, choose License Headers in Project Properties.
- * To change this template file, choose Tools | Templates
- * and open the template in the editor.
- */
 package vma.delegate;
 
 import cas.recurso.ObjetoRegistrarAccion;
@@ -13,6 +8,7 @@ import java.util.Date;
 import java.util.List;
 import java.util.Map;
 
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import pojo.TableBeanBinding_UndCorteReaperturaVMA;
@@ -25,7 +21,6 @@ import to.TO_TransferDesagueIndustrial;
 import to.TO_UsuarioPotencialVMA;
 import to.TO_UsuarioPotencialVerificacionVMA;
 import to.TO_Usuario_Potencial_Asignacion_Plazos;
-import to.To_UsuarioPotencialCorteReapertura;
 import vma.facade.FacadeUsuariosPotencialesVMALocal;
 
 /**
@@ -34,7 +29,8 @@ import vma.facade.FacadeUsuariosPotencialesVMALocal;
  */
 @Service
 public class DelegateVMA {
-
+	
+	@Autowired
     private FacadeUsuariosPotencialesVMALocal facadeUsuariosPotencialesVMALocal;
 
     public FacadeUsuariosPotencialesVMALocal getFacadeUsuariosPotencialesVMALocal() {

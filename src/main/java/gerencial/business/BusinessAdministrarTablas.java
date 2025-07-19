@@ -26,6 +26,7 @@ import org.hibernate.Transaction;
 import org.hibernate.transform.Transformers;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import pojo.TableBeanBinding_IngresosDiariosPorZonal;
@@ -42,16 +43,19 @@ import to.TO_MetasZonales;
  */
 @Service("businessAdministrarTablasGerencial")
 public class BusinessAdministrarTablas implements BusinessAdministrarTablasLocal{
-    
-    private static Logger verlog = LoggerFactory.getLogger(BusinessAdministrarTablas.class);
 	
-    AdministrarTablasDAOLocal administrarTablasDAOLocal;
-    private TbPeriodoFacadeLocal tbPeriodoFacadeLocal;
-    private ServicioUsuario servicioUsuario;
+	private static Logger verlog = LoggerFactory.getLogger(BusinessAdministrarTablas.class);
+	
+	@Autowired
+	AdministrarTablasDAOLocal administrarTablasDAOLocal;
+	@Autowired
+	private TbPeriodoFacadeLocal tbPeriodoFacadeLocal;
+	@Autowired
+	private ServicioUsuario servicioUsuario;
 
-    public AdministrarTablasDAOLocal getAdministrarTablasDAOLocal() {
-        return administrarTablasDAOLocal;
-    }
+	public AdministrarTablasDAOLocal getAdministrarTablasDAOLocal() {
+	    return administrarTablasDAOLocal;
+	}
 
     public void setAdministrarTablasDAOLocal(AdministrarTablasDAOLocal administrarTablasDAOLocal) {
         this.administrarTablasDAOLocal = administrarTablasDAOLocal;

@@ -96,9 +96,10 @@ import to.TO_Voucher;
  *
  * @author cmop
  */
-@Service
+@Service("myDelegateRecaudacion")
 public class DelegateRecaudacion {
-
+	
+	@Autowired
 	private FacadePagosLocal facadePagosLocal;
 	@Autowired
 	private FacadeBeanBindingRecaudacionLocal facadeBeanBindingRecaudacionLocal;
@@ -115,14 +116,7 @@ public class DelegateRecaudacion {
 			throws Exception {
 		return facadePagosLocal.pagarReciboColateral(tbReciboColateral, pagoRecibo);
 	}
-
-//    public boolean pagarReciboNota(TbNota tbNota) throws Exception {
-//        return facadePagosLocal.pagarReciboNota(tbNota);
-//    }
-
-//    public boolean pagarReciboFacturacionCheque(String num_cheque,int id_banco, float monto) throws Exception {
-//        return facadePagosLocal.pagarReciboFacturacionCheque(num_cheque, id_banco,  monto);
-//    }
+	
 	public TO_ReciboPagado pagarReciboFacturacionCheque(TbCheque tbCheque, List listaRecibos) throws Exception {
 		return facadePagosLocal.pagarReciboFacturacionCheque(tbCheque, listaRecibos);
 	}

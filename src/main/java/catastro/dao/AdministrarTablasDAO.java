@@ -60,7 +60,6 @@ import java.util.concurrent.ScheduledExecutorService;
 import java.util.concurrent.TimeUnit;
 import javax.sql.DataSource;
 import mac.business.BussinessSolicitudesLocal;
-import org.hibernate.FetchMode;
 import org.hibernate.Session;
 import org.hibernate.Transaction;
 import org.hibernate.query.Query;
@@ -78,88 +77,88 @@ import to.TO_Consulta;
 
 @Repository("administrarTablasDAOCatastro")
 public class AdministrarTablasDAO implements AdministrarTablasDAOLocal {
-
-  private Transaction transaccion;
-
-  private DataSourceTransactionManager traComercial;
-
-  private DataSource dsComercial;
-
-  private final TbSectorAguaFacadeLocal tbSectorAguaFacadeLocal;
-
-  private final TbSectorCalidadAguaFacadeLocal tbSectorCalidadAguaFacadeLocal;
-
-  private final TbSectorDesagueFacadeLocal tbSectorDesagueFacadeLocal;
-
-  private final TbObjetoFacadeLocal tbObjetoFacadeLocal;
-
-  private final ServicioUsuario servicioUsuario;
-
-  private final TbClienteDireccionFacadeLocal tbClienteDireccionFacadeLocal;
-
-  private final TbCicloFacadeLocal tbCicloFacadeLocal;
-
-  private final TbCicloMedicionFacadeLocal tbCicloMedicionFacadeLocal;
-
-  private final TbSectorComercialFacadeLocal tbSectorComercialFacadeLocal;
-
-  private final TbSectorOperacionalFacadeLocal tbSectorOperacionalFacadeLocal;
-
-  private final TbGrupoFacadeLocal tbGrupoFacadeLocal;
-
-  private final TbServicioFacadeLocal tbServicioFacadeLocal;
-
-  private final TbManzanaFacadeLocal tbManzanaFacadeLocal;
-
-  private final TbViaFacadeLocal tbViaFacadeLocal;
-
-  private final TbZonaFacadeLocal tbZonaFacadeLocal;
-
-  private final TbCiiuFacadeLocal tbCiiuFacadeLocal;
-
-  private final TbRutaRepartoFacadeLocal tbRutaRepartoFacadeLocal;
-
-  private final ServicioParametros servicioParametros;
-
-  private final BussinessSolicitudesLocal bussinessSolicitudesLocal;
-
-  private static final Logger verlog = LoggerFactory.getLogger(AdministrarTablasDAO.class);
-
-  @Autowired
-  public AdministrarTablasDAO(TbSectorAguaFacadeLocal tbSectorAguaFacadeLocal,
-      TbSectorCalidadAguaFacadeLocal tbSectorCalidadAguaFacadeLocal,
-      TbSectorDesagueFacadeLocal tbSectorDesagueFacadeLocal,
-      TbObjetoFacadeLocal tbObjetoFacadeLocal, ServicioUsuario servicioUsuario,
-      TbClienteDireccionFacadeLocal tbClienteDireccionFacadeLocal,
-      TbCicloFacadeLocal tbCicloFacadeLocal, TbCicloMedicionFacadeLocal tbCicloMedicionFacadeLocal,
-      TbSectorComercialFacadeLocal tbSectorComercialFacadeLocal,
-      TbSectorOperacionalFacadeLocal tbSectorOperacionalFacadeLocal,
-      TbGrupoFacadeLocal tbGrupoFacadeLocal, TbServicioFacadeLocal tbServicioFacadeLocal,
-      TbManzanaFacadeLocal tbManzanaFacadeLocal, TbViaFacadeLocal tbViaFacadeLocal,
-      TbZonaFacadeLocal tbZonaFacadeLocal, TbCiiuFacadeLocal tbCiiuFacadeLocal,
-      TbRutaRepartoFacadeLocal tbRutaRepartoFacadeLocal, ServicioParametros servicioParametros,
-      BussinessSolicitudesLocal bussinessSolicitudesLocal) {
-    this.tbSectorAguaFacadeLocal = tbSectorAguaFacadeLocal;
-    this.tbSectorCalidadAguaFacadeLocal = tbSectorCalidadAguaFacadeLocal;
-    this.tbSectorDesagueFacadeLocal = tbSectorDesagueFacadeLocal;
-    this.tbObjetoFacadeLocal = tbObjetoFacadeLocal;
-    this.servicioUsuario = servicioUsuario;
-    this.tbClienteDireccionFacadeLocal = tbClienteDireccionFacadeLocal;
-    this.tbCicloFacadeLocal = tbCicloFacadeLocal;
-    this.tbCicloMedicionFacadeLocal = tbCicloMedicionFacadeLocal;
-    this.tbSectorComercialFacadeLocal = tbSectorComercialFacadeLocal;
-    this.tbSectorOperacionalFacadeLocal = tbSectorOperacionalFacadeLocal;
-    this.tbGrupoFacadeLocal = tbGrupoFacadeLocal;
-    this.tbServicioFacadeLocal = tbServicioFacadeLocal;
-    this.tbManzanaFacadeLocal = tbManzanaFacadeLocal;
-    this.tbViaFacadeLocal = tbViaFacadeLocal;
-    this.tbZonaFacadeLocal = tbZonaFacadeLocal;
-    this.tbCiiuFacadeLocal = tbCiiuFacadeLocal;
-    this.tbRutaRepartoFacadeLocal = tbRutaRepartoFacadeLocal;
-    this.servicioParametros = servicioParametros;
-    this.bussinessSolicitudesLocal = bussinessSolicitudesLocal;
-  }
-
+	
+	private Transaction transaccion;
+	
+	private DataSourceTransactionManager traComercial;
+	
+	private DataSource dsComercial;
+	
+	private final TbSectorAguaFacadeLocal tbSectorAguaFacadeLocal;
+	
+	private final TbSectorCalidadAguaFacadeLocal tbSectorCalidadAguaFacadeLocal;
+	
+	private final TbSectorDesagueFacadeLocal tbSectorDesagueFacadeLocal;
+	
+	private final TbObjetoFacadeLocal tbObjetoFacadeLocal;
+	
+	private final ServicioUsuario servicioUsuario;
+	
+	private final TbClienteDireccionFacadeLocal tbClienteDireccionFacadeLocal;
+	
+	private final TbCicloFacadeLocal tbCicloFacadeLocal;
+	
+	private final TbCicloMedicionFacadeLocal tbCicloMedicionFacadeLocal;
+	
+	private final TbSectorComercialFacadeLocal tbSectorComercialFacadeLocal;
+	
+	private final TbSectorOperacionalFacadeLocal tbSectorOperacionalFacadeLocal;
+	
+	private final TbGrupoFacadeLocal tbGrupoFacadeLocal;
+	
+	private final TbServicioFacadeLocal tbServicioFacadeLocal;
+	
+	private final TbManzanaFacadeLocal tbManzanaFacadeLocal;
+	
+	private final TbViaFacadeLocal tbViaFacadeLocal;
+	
+	private final TbZonaFacadeLocal tbZonaFacadeLocal;
+	
+	private final TbCiiuFacadeLocal tbCiiuFacadeLocal;
+	
+	private final TbRutaRepartoFacadeLocal tbRutaRepartoFacadeLocal;
+	
+	private final ServicioParametros servicioParametros;
+	
+	private final BussinessSolicitudesLocal bussinessSolicitudesLocal;
+	
+	private static final Logger verlog = LoggerFactory.getLogger(AdministrarTablasDAO.class);
+	
+	@Autowired
+	public AdministrarTablasDAO(TbSectorAguaFacadeLocal tbSectorAguaFacadeLocal,
+		TbSectorCalidadAguaFacadeLocal tbSectorCalidadAguaFacadeLocal,
+		TbSectorDesagueFacadeLocal tbSectorDesagueFacadeLocal,
+		TbObjetoFacadeLocal tbObjetoFacadeLocal, ServicioUsuario servicioUsuario,
+		TbClienteDireccionFacadeLocal tbClienteDireccionFacadeLocal,
+		TbCicloFacadeLocal tbCicloFacadeLocal, TbCicloMedicionFacadeLocal tbCicloMedicionFacadeLocal,
+		TbSectorComercialFacadeLocal tbSectorComercialFacadeLocal,
+		TbSectorOperacionalFacadeLocal tbSectorOperacionalFacadeLocal,
+		TbGrupoFacadeLocal tbGrupoFacadeLocal, TbServicioFacadeLocal tbServicioFacadeLocal,
+		TbManzanaFacadeLocal tbManzanaFacadeLocal, TbViaFacadeLocal tbViaFacadeLocal,
+		TbZonaFacadeLocal tbZonaFacadeLocal, TbCiiuFacadeLocal tbCiiuFacadeLocal,
+		TbRutaRepartoFacadeLocal tbRutaRepartoFacadeLocal, ServicioParametros servicioParametros,
+		BussinessSolicitudesLocal bussinessSolicitudesLocal) {
+		this.tbSectorAguaFacadeLocal = tbSectorAguaFacadeLocal;
+		this.tbSectorCalidadAguaFacadeLocal = tbSectorCalidadAguaFacadeLocal;
+		this.tbSectorDesagueFacadeLocal = tbSectorDesagueFacadeLocal;
+		this.tbObjetoFacadeLocal = tbObjetoFacadeLocal;
+		this.servicioUsuario = servicioUsuario;
+		this.tbClienteDireccionFacadeLocal = tbClienteDireccionFacadeLocal;
+		this.tbCicloFacadeLocal = tbCicloFacadeLocal;
+		this.tbCicloMedicionFacadeLocal = tbCicloMedicionFacadeLocal;
+		this.tbSectorComercialFacadeLocal = tbSectorComercialFacadeLocal;
+		this.tbSectorOperacionalFacadeLocal = tbSectorOperacionalFacadeLocal;
+		this.tbGrupoFacadeLocal = tbGrupoFacadeLocal;
+		this.tbServicioFacadeLocal = tbServicioFacadeLocal;
+		this.tbManzanaFacadeLocal = tbManzanaFacadeLocal;
+		this.tbViaFacadeLocal = tbViaFacadeLocal;
+		this.tbZonaFacadeLocal = tbZonaFacadeLocal;
+		this.tbCiiuFacadeLocal = tbCiiuFacadeLocal;
+		this.tbRutaRepartoFacadeLocal = tbRutaRepartoFacadeLocal;
+		this.servicioParametros = servicioParametros;
+		this.bussinessSolicitudesLocal = bussinessSolicitudesLocal;
+	}
+	
   @Override
   public String guardarCliente(Session sesion, TbCliente tbCliente,
       TbClienteDireccion tbClienteDireccion, TbSuministro tbSuministro) throws Exception {

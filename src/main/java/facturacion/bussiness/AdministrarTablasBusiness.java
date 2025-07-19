@@ -1,8 +1,6 @@
 package facturacion.bussiness;
 
-import catastro.business.BussinessSuministroLocal;
 import catastro.dao.AdministrarSuministroDAOLocal;
-import comercial.dao.entity.TbServicioFacadeLocal;
 import comercial.entity.TbAmbitoTarifario;
 import comercial.entity.TbAmbitoTarifarioCategoria;
 import comercial.entity.TbAmbitoTarifarioCategoriaVolumenMinimo;
@@ -52,7 +50,6 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 
-import mac.business.RegistroSolicitudesLocal;
 import mac.dao.AdministrarSolicitudesDAOLocal;
 import net.sf.json.JSONArray;
 import net.sf.json.JSONObject;
@@ -75,7 +72,6 @@ import pojo.ImporteGeneradosConsumoCategoria;
 import pojo.ImporteGeneradosSuministro;
 import pojo.InfoSuministroReciboDigital;
 import seguridad.servicios.ServicioUsuario;
-import servicio.ServicioFiltroListas;
 import servicio.ServicioListas;
 import to.ResponseAfiliaciacionVisanet;
 import to.TO_AmbitoTarifario;
@@ -89,16 +85,21 @@ import to.TO_Respuesta;
 import to.TO_SuministroCargos;
 import to.TO_SuministroHeader;
 
-@Service
+@Service("administrarTablasBusinessFacturacion")
 public class AdministrarTablasBusiness implements AdministrarTablasBusinessLocal {
-
-  private static final Logger verlog = LoggerFactory.getLogger(AdministrarTablasBusiness.class);
-
-  private final AdministrarSolicitudesDAOLocal administrarSolicitudesDAOLocal;
-  private final ServicioListas servicioListas;
-  private final AdministrarTablasDAOLocal administrarTablasDAOLocal;
-  private final AdministrarSuministroDAOLocal administrarSuministroDAOLocal;
-  private final ServicioUsuario servicioUsuario;
+	
+	private static final Logger verlog = LoggerFactory.getLogger(AdministrarTablasBusiness.class);
+	
+	@Autowired
+	private final AdministrarSolicitudesDAOLocal administrarSolicitudesDAOLocal;
+	@Autowired
+	private final ServicioListas servicioListas;
+	@Autowired
+	private final AdministrarTablasDAOLocal administrarTablasDAOLocal;
+	@Autowired
+	private final AdministrarSuministroDAOLocal administrarSuministroDAOLocal;
+	@Autowired
+	private final ServicioUsuario servicioUsuario;
 
   @Autowired
   public AdministrarTablasBusiness(AdministrarSolicitudesDAOLocal administrarSolicitudesDAOLocal,
@@ -2453,7 +2454,6 @@ public class AdministrarTablasBusiness implements AdministrarTablasBusinessLocal
     try {
       s = Sesion.getSesionComercial();
       transaction = s.beginTransaction();
-//            verificarExistenciaDesabastecimientosPorPeriodoProvincia(s, idPeriodoMes, idPeriodoAnio, idProvincia);
       TbDescuentosDesabastecimientoPadron tbDescuentosDesabastecimientoPadron = (TbDescuentosDesabastecimientoPadron) s.getNamedQuery(
               "TbDescuentosDesabastecimientoPadron.findByMesAnioProvinciaEstado")
           .setParameter("idPeriodoMes", idPeriodoMes).setParameter("idPeriodoAnio", idPeriodoAnio)
