@@ -40,7 +40,16 @@ import pojo.TotfacBean;
  */
 @Service
 public class GestionAnalisisConsumoFacade implements GestionAnalisisConsumoFacadeRemote {
-
+	
+	IntegrarConsumosLocal integrarConsumosLocal;
+	CopiaArchivosLocal copiaArchivosLocal;
+	ConsumoDiarioLocal consumoDiarioLocal;
+	ConsumosBeanBindingLocal consumosBeanBindingLocal;
+	ConsumosConsultaTipoLocal consumosConsultaTipoLocal;
+	GenerarEstadisticaConsumoLocal estadisticaConsumoLocal;
+	PaginacionHisConsLocal paginacionHisConsLocal;
+	ConsultarLocal consultarLocal;
+	
 	@Override
 	public void procesarDatosConsumoAnio(String anio) {
 		estadisticaConsumoLocal.procesarDatosConsumoAnio(anio);
@@ -86,22 +95,10 @@ public class GestionAnalisisConsumoFacade implements GestionAnalisisConsumoFacad
 
 	/********************** ConsumoDiario *****************************/
 
-//    public void insertarHistConsumoDiario(TbHistoricoConsumoDiario tbHistoricoConsumoDiario,TbDurPeriodo tbPeriodo) throws Exception {
-//        consumoDiarioLocal.insertarHistConsumoDiario(tbHistoricoConsumoDiario,tbPeriodo);
-//    }
-//
-//    public void actualizarTbHistoricoConsumoDiario(TbHistoricoConsumoDiario tbHistoricoConsumoDiario) {
-//        consumoDiarioLocal.actualizarTbHistoricoConsumoDiario(tbHistoricoConsumoDiario);
-//    }
-
 	@Override
 	public TbPeriodo buscarPeriodo(String periodo) throws Exception {
 		return consumosConsultaTipoLocal.buscarPeriodo(periodo);
 	}
-
-//    public Double obtenerConsumoMensual(TbHistoricoConsumoDiario tbHistoricoConsumoDiario, TbDurPeriodo tbperiodo)   {
-//        return consumoDiarioLocal.obtenerConsumoMensual(tbHistoricoConsumoDiario,tbperiodo);
-//    }
 
 	@Override
 	public List<TableBeanBinding_HistoricoConsumoDiario> getListaHistoricoLecturasDiarias(String numInscrip,
@@ -113,10 +110,6 @@ public class GestionAnalisisConsumoFacade implements GestionAnalisisConsumoFacad
 	public List getDatosCD(int pag_actual, int pag_tamanio, String periodo, int region, int zona, int categoria) {
 		return paginacionHisConsLocal.getDatosCD(pag_actual, pag_tamanio, periodo, region, zona, categoria);
 	}
-
-//    public TbHistoricoConsumoDiario buscaTbHistoricoConsumoDiario( Object id ) {
-//        return consultarLocal.buscaTbHistoricoConsumoDiario(id);
-//    }
 
 	@Override
 	public String getIdMedidorCliente(String num_inscrip) {
@@ -319,21 +312,5 @@ public class GestionAnalisisConsumoFacade implements GestionAnalisisConsumoFacad
 	public TbPeriodo buscarPeriodoActual() throws Exception {
 		return consumosConsultaTipoLocal.buscarPeriodoActual();
 	}
-
-	IntegrarConsumosLocal integrarConsumosLocal;
-
-	CopiaArchivosLocal copiaArchivosLocal;
-
-	ConsumoDiarioLocal consumoDiarioLocal;
-
-	ConsumosBeanBindingLocal consumosBeanBindingLocal;
-
-	ConsumosConsultaTipoLocal consumosConsultaTipoLocal;
-
-	GenerarEstadisticaConsumoLocal estadisticaConsumoLocal;
-
-	PaginacionHisConsLocal paginacionHisConsLocal;
-
-	ConsultarLocal consultarLocal;
 
 }

@@ -27,13 +27,11 @@ import comercial.entity.TbPrecinto;
 import comercial.entity.TbProvincia;
 import comercial.entity.TbPruebaContrastacion;
 import comercial.entity.TbSectorAgua;
-import comercial.entity.TbSectorCalidadAgua;
 import comercial.entity.TbSectorComercial;
 import comercial.entity.TbSectorDesague;
 import comercial.entity.TbSuministro;
 import comercial.entity.TbTablaTipo;
 import comercial.entity.TbUnidadVerificacionMetrologica;
-import comercial.entity.TbVerificacionInicial;
 import comercial.entity.TbVia;
 import comercial.entity.TbZona;
 import comercial.entity.TbZonal;
@@ -58,7 +56,6 @@ import net.sf.json.JSONObject;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.stereotype.Component;
 import org.springframework.stereotype.Service;
 
 import pojo.BeanGestionMedidores;
@@ -263,11 +260,7 @@ public class GestionDelegate implements Serializable {
     public List<TableBeanBinding_PruebaCMedidor> buscarListaPruebasContMedidor(TbMedidor TbMedidor) throws Exception {
         return gestionFacadeRemote.buscarListaPruebasContMedidor(TbMedidor);
     }
-
-//    public void registraMovimiento_Pruebas( List<TbPruebaContrastacion> pruebas,
-//            TbMovimientoMedidor tbMovimientoMedidor)throws Exception{
-//        gestionFacadeRemote.registraMovimiento_Pruebas(pruebas, tbMovimientoMedidor );
-//    }
+    
     //Prueba de Contrastacion del Medidor
     public void registrarTbPruebaContrastacion(TbPruebaContrastacion tbPruebaContrastacion,boolean medidorParaDescartar) throws Exception {
         gestionFacadeRemote.registrarTbPruebaContrastacion(tbPruebaContrastacion, medidorParaDescartar);
@@ -580,9 +573,6 @@ public class GestionDelegate implements Serializable {
     }
 
     /****************************Analisis de Consumo***************************/
-//    public TbParametro getParametro( String idParametro )throws Exception{
-//        return gestionFacadeRemote.getParametro(idParametro);
-//    }
     public GestionFacadeMedidoresRemote getGestionFacadeRemote() {
         return gestionFacadeRemote;
     }
@@ -629,20 +619,10 @@ public class GestionDelegate implements Serializable {
     }
 
     /**********************ConsumoDiario*****************************/
-//    public void insertarHistConsumoDiario(TbHistoricoConsumoDiario tbHistoricoConsumoDiario,TbDurPeriodo tbPeriodo) throws Exception {
-//        consumoDiarioLocal.insertarHistConsumoDiario(tbHistoricoConsumoDiario,tbPeriodo);
-//    }
-//
-//    public void actualizarTbHistoricoConsumoDiario(TbHistoricoConsumoDiario tbHistoricoConsumoDiario) {
-//        consumoDiarioLocal.actualizarTbHistoricoConsumoDiario(tbHistoricoConsumoDiario);
-//    }
     public TbPeriodo buscarPeriodo(String periodo) throws Exception {
         return gestionAnalisisConsumoFacadeRemote.buscarPeriodo(periodo);
     }
-
-//    public Double obtenerConsumoMensual(TbHistoricoConsumoDiario tbHistoricoConsumoDiario, TbDurPeriodo tbperiodo)   {
-//        return consumoDiarioLocal.obtenerConsumoMensual(tbHistoricoConsumoDiario,tbperiodo);
-//    }
+    
     public List<TableBeanBinding_HistoricoConsumoDiario> getListaHistoricoLecturasDiarias(String numInscrip, String periodo) {
         return gestionAnalisisConsumoFacadeRemote.getListaHistoricoLecturasDiarias(numInscrip, periodo);
     }
@@ -650,10 +630,7 @@ public class GestionDelegate implements Serializable {
     public List getDatosCD(int pag_actual, int pag_tamanio, String periodo, int region, int zona, int categoria) {
         return gestionAnalisisConsumoFacadeRemote.getDatosCD(pag_actual, pag_tamanio, periodo, region, zona, categoria);
     }
-
-//    public TbHistoricoConsumoDiario buscaTbHistoricoConsumoDiario( Object id ) {
-//        return consultarLocal.buscaTbHistoricoConsumoDiario(id);
-//    }
+    
     public String getIdMedidorCliente(String num_inscrip) {
         return gestionAnalisisConsumoFacadeRemote.getIdMedidorCliente(num_inscrip);
     }
@@ -901,7 +878,6 @@ public class GestionDelegate implements Serializable {
         List<TbSectorDesague> lista;
         lista = gestionFacadeRemote.buscarTodosSectorDesague_ProvDis(id_provincia, id_distrito);
         return lista;
-
     }
 
     public comercial.entity.TbParametros buscarParametro(java.lang.String idParametro) throws Exception {

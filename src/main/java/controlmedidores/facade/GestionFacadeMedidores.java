@@ -74,16 +74,13 @@ import pojo.TableBeanBinding_Precinto;
 import pojo.TableBeanBinding_PruebaCMedidor;
 import pojo.TableBeanBinding_TablaTipo;
 import pojo.me_TableBeanBinding_PruebasContrastacionXReclamo;
-import seguridad.servicios.ServicioUsuario;
-import servicio.ServicioListas;
 import to.TO_Cliente_Nombre_Direccion;
-import to.TO_Informacion_Suministro;
 import to.TO_ObjetoTipo;
 import to.TO_VerificacionMedidor;
 
 @Service
 public class GestionFacadeMedidores implements GestionFacadeMedidoresRemote {
-
+	
 	PlanMantenimientoBusinessLocal planMantenimientoBusinessLocal;
     AdministrarMedidorBusinessLocal administrarMedidorBusinessLocal;
     BeanBindingBusinessLocal beanBindingBusinessLocal;
@@ -97,11 +94,6 @@ public class GestionFacadeMedidores implements GestionFacadeMedidoresRemote {
     GenerarArchivosBusinessLocal generarArchivosBusinessLocal;
     ModeloMarcaBusinessLocal modeloMarcaBusinessLocal;
     AdministrarAlertasDAO administrarAlertasDAO;
-    @Autowired
-    private ServicioUsuario servicioUsuario;
-    @Autowired
-    private ServicioListas servicioListas;
-	
 	
     // Add business logic below. (Right-click in editor and choose
     // "Insert Code > Add Business Method")

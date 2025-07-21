@@ -14,6 +14,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.context.annotation.Lazy;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.context.SecurityContextHolder;
@@ -27,43 +28,50 @@ import sisgeco.seguridad.entity.TbUsuarioZonal;
 @Service
 public class ServicioUsuario {
 
-  public DelegateUsuarioBrigde getDelegate() {
-    return delegate;
-  }
-
-  private final DelegateUsuarioBrigde delegate;
-
-  private final ServicioListas servicioListas;
-
-  @Value("${entorno}")
-  private String entorno;
-
-  private static final Logger verlog = LoggerFactory.getLogger(ServicioUsuario.class);
-
-  @Autowired
-  public ServicioUsuario(DelegateUsuarioBrigde delegate, ServicioListas servicioListas) {
-    this.delegate = delegate;
-    this.servicioListas = servicioListas;
-  }
-
-  public String getUsuarioLogueado() {
-    return this.getUsuario().getNombreCalculado();
-  }
-
-  public String getNombreCompleto() {
-    return this.getUsuario().getNombreCompleto();
-  }
-
-  public String getUsuarioLogueadoPlataforma() {
-    return this.getUsuarioPlataforma().getNombreCalculado();
-  }
-
-  public String getUsuarioFecha() throws Exception {
-    Fecha fecha = new Fecha(this.getUsuario().getFechaCreacion(),
-        "E, dd 'de' MMM 'del' yyyy HH:mm");
-    return fecha.getFecha().toUpperCase();
-  }
-
+	private static final Logger verlog = LoggerFactory.getLogger(ServicioUsuario.class);
+	
+	private final DelegateUsuarioBrigde delegate;
+	private ServicioListas servicioListas;
+	
+	@Value("${entorno}")
+	private String entorno;
+	
+	@Autowired
+	public ServicioUsuario(DelegateUsuarioBrigde delegate) {
+		this.delegate = delegate;
+	}
+	
+	public ServicioListas getServicioListas() {
+		return servicioListas;
+	}
+	
+	@Autowired
+	public void setServicioListas(@Lazy ServicioListas servicioListas) {
+		this.servicioListas = servicioListas;
+	}
+	
+	public DelegateUsuarioBrigde getDelegate() {
+		return delegate;
+	}
+	
+	public String getUsuarioLogueado() {
+		return this.getUsuario().getNombreCalculado();
+	}
+	
+	public String getNombreCompleto() {
+		return this.getUsuario().getNombreCompleto();
+	}
+	
+	public String getUsuarioLogueadoPlataforma() {
+		return this.getUsuarioPlataforma().getNombreCalculado();
+	}
+	
+	public String getUsuarioFecha() throws Exception {
+		Fecha fecha = new Fecha(this.getUsuario().getFechaCreacion(),
+		"E, dd 'de' MMM 'del' yyyy HH:mm");
+		return fecha.getFecha().toUpperCase();
+	}
+	
   public TbUsuario getUsuario() {
     String idUser = ((UserDetails) SecurityContextHolder.getContext().getAuthentication()
         .getPrincipal()).getUsername();

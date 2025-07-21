@@ -61,7 +61,18 @@ public class ConsultaTipoDAO implements ConsultaTipoDAOLocal {
     @Override
     public List<TbObjetoTipo> buscarObjetoTipo(Session session, String idTabla) throws Exception {
         List<TbObjetoTipo> lista = null;
-        Query consulta = session.createQuery("from TbObjetoTipo where tbObjetoTipoPK.idTablaTipo=? order By tbObjetoTipoPK.idObjetoTipo  ")
+        
+        String hql = """
+    		from TbObjetoTipo where tbObjetoTipoPK.idTablaTipo=? order By tbObjetoTipoPK.idObjetoTipo
+		""";
+        
+        Query consulta = session.createQuery(hql, TbObjetoTipo.class)
+			/*
+			.setFetchMode("tbObjetoTipoPK", FetchMode.JOIN)
+			.setFetchMode("tbTablaTipo", FetchMode.JOIN)
+			.setFetchMode("tbTablaTipo.tbTablaTipoPK", FetchMode.JOIN)
+			.setFetchMode("tbTablaTipo.tbTablaTipoPK.idTablaTipo", FetchMode.JOIN)
+			*/
     		.setParameter(0, idTabla);
         
         lista = consulta.list();

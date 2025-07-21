@@ -32,7 +32,6 @@ import comercial.entity.TbZonal;
 import comercial.helper.Parametro;
 import controlmedidores.delegate.GestionDelegate;
 import ecoeficiencia.delegate.DelegateEcoeficiencia;
-import helper.Utiles_Convert_Entidad_TO;
 import helperWeb.NombreTabla;
 import java.text.Collator;
 import java.util.ArrayList;
@@ -44,23 +43,29 @@ import java.util.Map;
 import java.util.Map.Entry;
 import java.util.Set;
 import mac.delegate.DelegateMAC;
-import net.sf.json.JSONSerializer;
-
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import pojo.ConvenioEncargatura;
 import pojo.DesagueIndustrial;
-import to.TO_ObjetoTipo;
 
 @Service("myServicioListas")
 public class ServicioListas {
-
-    private GestionDelegate gd;
+	
+	private static Logger verlog = LoggerFactory.getLogger(ServicioListas.class);
+	
+	@Autowired
+    private GestionDelegate gd; // CIRCULAR REFERENCE -- JAFETH -- buscarObjetoTipoSC
+	//@Autowired
     private DelegateCatastro dc;
+	//@Autowired
     private DelegateMAC dm;
+	//@Autowired
     private DelegateCAS dCas;
+	//@Autowired
     private DelegateEcoeficiencia de;
+    
     private final List<TbMarca> listaMarca = new ArrayList(1);
     private final List<TbProvincia> listadoProvincias = new ArrayList(1);
     private final List<TbDistrito> listadoDistritos = new ArrayList(1);
@@ -315,7 +320,7 @@ public class ServicioListas {
     private ListaOT listaTipoVerificacionMedidor;
     private ListaOT listaTipoSolicitanteVerificacionMedidor;
     private Map<String, ListaOT> listasOT;
-    private static Logger verlog = LoggerFactory.getLogger(ServicioListas.class);
+    
     private Comparator<TbObjetoTipo> comparadorIntIdOT;
     private Comparator<TbObjetoTipo> comparadorStringIdOT;
     private Comparator<TbObjetoTipo> comparadorStringDescOT;

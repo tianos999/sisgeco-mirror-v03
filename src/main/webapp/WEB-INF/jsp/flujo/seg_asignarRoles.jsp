@@ -6,6 +6,7 @@
 
 <%@page contentType="text/html" pageEncoding="UTF-8"%>
 <%@taglib prefix="json" uri="http://www.atg.com/taglibs/json" %>
+
 <!DOCTYPE html>
 <div id ="divPadreAR_SEG" style="display: none" style="text-transform: uppercase">
     <div class="toggler">
@@ -20,10 +21,7 @@
                         </td>
                         <td class="w50">
                             INCLUIR ROLES PREDETERMINADOS
-                        </td>                        
-<!--                                    <td>
-                            <button type="button" id="btnBusUsuarioAR_Seg" name="btnBusUsuarioAR_Seg" >BUSCAR</button>
-                        </td>-->
+                        </td>
                     </tr>
                     <tr>
                         <td class="w50">
