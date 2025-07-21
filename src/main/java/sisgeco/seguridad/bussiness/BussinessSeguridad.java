@@ -1031,9 +1031,16 @@ public class BussinessSeguridad implements BussinessSeguridadLocal {
     List<TbNotificacionSisgeco> lista = null;
     Session s = null;
     try {
-      String hql = "select distinct n from TbNotificacionSisgeco n " +
-          "order by c.fechaFin desc";
-      lista = s.createQuery(hql, TbNotificacionSisgeco.class).getResultList();
+      String hql = """ 
+  		select distinct n from TbNotificacionSisgeco n 
+		where n.fechaFin >= current_date
+		order by n.fechaFin desc
+  		""";
+      
+      s = Sesion.getSesionComercial();
+      lista = s.createQuery(hql, TbNotificacionSisgeco.class)
+		  .setMaxResults(50)
+		  .list();
     } finally {
       Sesion.cerrarSession(s);
     }

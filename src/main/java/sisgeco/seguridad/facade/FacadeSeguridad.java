@@ -33,7 +33,7 @@ import to.TO_UserSistema;
  *
  * @author cristina
  */
-@Service
+@Service("miFacadeStmasLocal")
 public class FacadeSeguridad implements FacadeSeguridadLocal {
 
 	@Autowired
