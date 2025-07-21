@@ -24,6 +24,7 @@ import java.util.Collections;
 import java.util.List;
 import org.hibernate.Session;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.context.annotation.Lazy;
 import org.springframework.stereotype.Repository;
 import pojo.ca_TableBeanBinding_ManzanasBySectorComercial;
 import pojo.ca_TableBeanBinding_ViasByProvinciaDistrito;
@@ -35,32 +36,36 @@ import to.TO_ProyectoConexiones;
 
 @Repository
 public class ConsultaTipoCatastroDAO implements ConsultaTipoCatastroDAOLocal {
+	
+	private final TbManzanaFacadeLocal tbManzanaFacadeLocal;
+	
+	private final TbZonaFacadeLocal tbZonaFacadeLocal;
+	
+	private final TbViaFacadeLocal tbViaFacadeLocal;
+	
+	private final TbProvinciaFacadeLocal tbProvinciaFacadeLocal;
+	
+	private final TbDistritoFacadeLocal tbDistritoFacadeLocal;
+	
+	private ServicioListas servicioListas;
+	
+	@Autowired
+	public ConsultaTipoCatastroDAO(TbManzanaFacadeLocal tbManzanaFacadeLocal,
+		TbZonaFacadeLocal tbZonaFacadeLocal, TbViaFacadeLocal tbViaFacadeLocal,
+		TbProvinciaFacadeLocal tbProvinciaFacadeLocal, TbDistritoFacadeLocal tbDistritoFacadeLocal) {
+		this.tbManzanaFacadeLocal = tbManzanaFacadeLocal;
+		this.tbZonaFacadeLocal = tbZonaFacadeLocal;
+		this.tbViaFacadeLocal = tbViaFacadeLocal;
+		this.tbProvinciaFacadeLocal = tbProvinciaFacadeLocal;
+		this.tbDistritoFacadeLocal = tbDistritoFacadeLocal;
+	}
+	
+	@Autowired
+	public void setServicioListas(@Lazy ServicioListas servicioListas) {
+		this.servicioListas = servicioListas;
+	}
 
-  private final TbManzanaFacadeLocal tbManzanaFacadeLocal;
-
-  private final TbZonaFacadeLocal tbZonaFacadeLocal;
-
-  private final TbViaFacadeLocal tbViaFacadeLocal;
-
-  private final TbProvinciaFacadeLocal tbProvinciaFacadeLocal;
-
-  private final TbDistritoFacadeLocal tbDistritoFacadeLocal;
-
-  private final ServicioListas servicioListas;
-
-  @Autowired
-  public ConsultaTipoCatastroDAO(TbManzanaFacadeLocal tbManzanaFacadeLocal,
-      TbZonaFacadeLocal tbZonaFacadeLocal, TbViaFacadeLocal tbViaFacadeLocal,
-      TbProvinciaFacadeLocal tbProvinciaFacadeLocal, TbDistritoFacadeLocal tbDistritoFacadeLocal,
-      ServicioListas servicioListas) {
-    this.tbManzanaFacadeLocal = tbManzanaFacadeLocal;
-    this.tbZonaFacadeLocal = tbZonaFacadeLocal;
-    this.tbViaFacadeLocal = tbViaFacadeLocal;
-    this.tbProvinciaFacadeLocal = tbProvinciaFacadeLocal;
-    this.tbDistritoFacadeLocal = tbDistritoFacadeLocal;
-    this.servicioListas = servicioListas;
-  }
-
+  
   @Override
   public List<TbManzana> buscarManzanas(Session s) {
     List<TbManzana> lista;

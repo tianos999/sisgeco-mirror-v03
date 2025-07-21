@@ -162,78 +162,7 @@ public class ControladorServicioWeb {
     @Autowired
     private HuaweiClienteServicio huaweiClienteServicio;
         
-    private static Logger verlog = LoggerFactory.getLogger(ControladorServicioWeb.class);
-    
-    //http://localhost:8080/SistemaComercialEPS/servicioWeb/responderAtencionProblema/48/19.htm
-    //https://sisgeco.epsgrau.pe/SISGECO/servicioWeb/responderAtencionProblema/48/19.htm
-    // VERSION PRIMERA FUNCIONAL
-    /*@RequestMapping(value = "responderAtencionProblema/{token}/{conformeInconforme}.htm", method = RequestMethod.GET)    
-    public ResponseEntity<String> respuestaClienteNotificacionAtencionProblema(
-        ModelMap modelo, HttpServletRequest request, 
-        HttpServletResponse response, 
-        @PathVariable(value = "token") String token,
-        @PathVariable(value = "conformeInconforme") 
-        String conformeInconforme) 
-    {    
-        TO_Respuesta respuesta = new TO_Respuesta();
-        Map<String, Object> parametrosPlantilla = new HashMap<String, Object>();
-        try {
-            System.out.println("token: " + token);
-            System.out.println("conformeInconforme: " + conformeInconforme);
-            Boolean flagConformeInconforme = conformeInconforme.equals("1") ? Boolean.TRUE : (conformeInconforme.equals("2") ? Boolean.FALSE : null);            
-            delegateReclamos.respuestaClienteNotificacionAtencionProblema(token, flagConformeInconforme);
-            parametrosPlantilla.put("mensaje", "Se registró correctamente su respuesta, gracias." + token + "/" + conformeInconforme);
-        } catch (ExceptionComercial ec) {
-            respuesta.setId(TO_Respuesta.FRACASO);
-            respuesta.setMensaje(ec.toString());
-            verlog.warn("confirmarSolicitudConvenio.htm --------- " + ec.getMessage(), ec);
-            parametrosPlantilla.put("mensaje", ec.getMessage());
-        } catch (Exception ex) {
-            respuesta.setId(TO_Respuesta.ERROR_EXCEPCION);
-            respuesta.setMensaje(ex.toString());
-            verlog.warn(ex.toString(), ex);
-            parametrosPlantilla.put("mensaje", "Ocurrio un error inesperado, por favor intente más tarde." + ex.toString());
-        }
-        return new ResponseEntity<String>(plantillaServicio.procesarPlantilla(Constantes.PLANTILLA_MENSAJE, parametrosPlantilla), HttpStatus.OK);        
-    }*/        
-    //VERSION SEGUNDA FUNCIONAL (FORMULARIO DENTRO DEL CORREO)
-   /*@RequestMapping(value = "/responderAtencionProblema.htm")
-    public ResponseEntity<String> respuestaClienteNotificacionAtencionProblema(
-        ModelMap modelo, 
-            @RequestParam String x_obsCon, 
-            @RequestParam String x_obsInc, 
-            @RequestParam String x_tokCon, 
-            @RequestParam String x_tokInc, 
-            @RequestParam(value = "x_btnCon", required = false) Integer x_btnCon, // "(value = "x_btnCon", required = false)" se debe poner cuando los datos vienen del email
-            @RequestParam(value = "x_btnInc", required = false) Integer x_btnInc)            
-//            @RequestParam Integer x_btnCon, // Sin (value = "x_btnCon", required = false) para cuando los datos se envian directamente del html
-//            @RequestParam Integer x_btnInc)            
-    {    
-        TO_Respuesta respuesta = new TO_Respuesta();  
-        Map<String, Object> parametrosPlantilla = new HashMap<String, Object>();
-        try { 
-            System.out.println("***********responderAtencionProblema 3**********");                        
-            String token = x_btnCon != null ? x_tokCon : (x_btnInc != null ? x_tokInc : null);
-            Boolean flagConformeInconforme = x_btnCon != null ? Boolean.TRUE : (x_btnInc != null ? Boolean.FALSE : null);
-            String observacion = x_btnCon != null ? x_obsCon : (x_btnInc != null ? x_obsInc : null);
-            System.out.println("Token / flagConformeInconforme / observacion : " + (token + " / " + flagConformeInconforme + " / " + observacion));
-            delegateReclamos.respuestaClienteNotificacionAtencionProblema(token, flagConformeInconforme, observacion);
-            //parametrosPlantilla.put("mensaje", "Se registró correctamente su respuesta, gracias.");
-            parametrosPlantilla.put("mensaje", "Se ha registrado correctamente su respuesta, gracias.");
-        } catch (ExceptionComercial ec) {
-            respuesta.setId(TO_Respuesta.FRACASO);
-            respuesta.setMensaje(ec.toString());
-            verlog.warn("confirmarSolicitudConvenio.htm --------- " + ec.getMessage(), ec);
-            parametrosPlantilla.put("mensaje", ec.getMessage());
-        } catch (Exception ex) {
-            respuesta.setId(TO_Respuesta.ERROR_EXCEPCION);
-            respuesta.setMensaje(ex.toString());
-            verlog.warn(ex.toString(), ex);
-            //parametrosPlantilla.put("mensaje", "Ocurrió un error inesperado, por favor intente más tarde." + ex.toString());
-            parametrosPlantilla.put("mensaje", "Ha ocurrido un error inesperado, por favor intente luego." + ex.toString());
-        }
-        return new ResponseEntity<String>(plantillaServicio.procesarPlantilla(Constantes.PLANTILLA_MENSAJE, parametrosPlantilla), HttpStatus.OK);        
-    }*/     
+    private static Logger verlog = LoggerFactory.getLogger(ControladorServicioWeb.class); 
     
     //http://localhost:8080/SistemaComercialEPS/servicioWeb/responderAtencionProblema/48/19.htm
     //https://sisgeco.epsgrau.pe/SISGECO/servicioWeb/responderAtencionProblema/48/19.htm

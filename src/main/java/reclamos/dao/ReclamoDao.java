@@ -1,7 +1,3 @@
-/*
- * To change this template, choose Tools | Templates
- * and open the template in the editor.
- */
 package reclamos.dao;
 
 import java.io.IOException;
@@ -27,8 +23,6 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
-
-import alertas.dao.AdministrarAlertasDAO;
 import comercial.dao.entity.TbReclamoFacadeLocal;
 import comercial.entity.TbClienteOficinaVirtual;
 import comercial.entity.TbComportamientoComercial;
@@ -82,13 +76,11 @@ import pojo.TableBeanBinding_Recurso_Apelacion;
 import pojo.ca_TableBeanBinding_ReclamosPendientes;
 import seguridad.pojo.se_TableBeanBinding_UsuariosPorSistema;
 import seguridad.servicios.ServicioUsuario;
-import servicio.AmazonClienteServicio;
 import servicio.HuaweiClienteServicio;
 import servicio.PlantillaServicio;
 import servicio.ServicioListas;
 import sisgeco.mail.EnviaMail;
 import sisgeco.seguridad.delegate.SeguridadDelegate;
-
 
 /**
  *
@@ -103,8 +95,6 @@ public class ReclamoDao implements ReclamoDaoLocal {
 	@Autowired
 	private SeguridadDelegate seguridadDelegate;
 	@Autowired
-	private AdministrarAlertasDAO administrarAlertasDAO;
-	@Autowired
 	private TbReclamoFacadeLocal tbReclamoFacadeLocal;
 	@Autowired
 	private PlantillaServicio plantillaServicio;
@@ -114,8 +104,6 @@ public class ReclamoDao implements ReclamoDaoLocal {
 	private EnviaMail mensajero;
 	@Autowired
 	private ServicioListas servicioListas;
-	@Autowired
-	private AmazonClienteServicio amazonClienteServicio;
 	@Autowired
 	private HuaweiClienteServicio huaweiClienteServicio;
 

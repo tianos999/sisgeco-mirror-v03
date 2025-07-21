@@ -1,7 +1,3 @@
-/*
- * To change this template, choose Tools | Templates
- * and open the template in the editor.
- */
 package servicio;
 
 import comercial.dao.entity.TbCisternaPlacasFacadeLocal;
@@ -128,18 +124,6 @@ public class Listas {
                 to_Categoria.setIdClaseUnidUso(tbCategoria.getIdClaseUnidadUsoT());
                 TbObjetoTipo obtenerOT = obtenerOT(servicioListas.getListaClaseUnidadUso(), tbCategoria.getIdClaseUnidadUsoT());
                 to_Categoria.setDescClaseUnidUso(obtenerOT.getDescripcion());
-//                TbAmbitoTarifarioCategoriaVolumenMinimo tbAmbitoTarifarioCategoriaVolumenMinimo = tbCategoria.getTbCategoriaVolumenMinimo();
-//                if (tbAmbitoTarifarioCategoriaVolumenMinimo != null) {
-//                    to_Categoria.setVolumenMinimo(tbAmbitoTarifarioCategoriaVolumenMinimo.getVolumenMinimo());
-//                }
-//                List<TbCategoriaVolumenesAsignados> listTbCategoriaVolumenesAsignados = (List<TbCategoriaVolumenesAsignados>) tbCategoria.getTbCategoriaVolumenesAsignadosCollection();
-//                if (listTbCategoriaVolumenesAsignados != null) {
-//                    String volumenesAsignados = "";
-//                    for (TbCategoriaVolumenesAsignados TbCategoriaVolumenesAsignados : listTbCategoriaVolumenesAsignados) {
-//                        volumenesAsignados = String.valueOf(TbCategoriaVolumenesAsignados.getVolumenAsignado()).concat(!volumenesAsignados.isEmpty() ? " , " + volumenesAsignados : "");
-//                    }
-//                    to_Categoria.setVolumenesAsignados(volumenesAsignados);
-//                }
                 lista.add(to_Categoria);
             }
         } catch (Exception e) {
@@ -463,21 +447,6 @@ public class Listas {
         return tbPeriodo;
     }
 
-    /*public TbValeGuiaRemision obtenerValeGuiaRemision(){
-     TbValeGuiaRemision tbValeGuiaRemision= null;
-     Session s  = null;
-     try {
-     s = Sesion.getSesionComercial();
-     tbPeriodo = consultasDAOLocal.
-     } catch (Exception he) {
-     verlog.warn("obtenerPeriodoActual --- ", he);
-     } finally {
-     if (s != null && s.isOpen()) {
-     s.close();
-     }
-     }
-     return tbPeriodo;
-     }*/
     public TbProvincia obtenerProvincia(int idProvincia) {
         TbProvincia tbProvincia = new TbProvincia(idProvincia);
         List<TbProvincia> listadoProvincias = servicioListas.getListadoProvincias();

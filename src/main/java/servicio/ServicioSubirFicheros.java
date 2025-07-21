@@ -1,7 +1,3 @@
-/*
- * To change this template, choose Tools | Templates
- * and open the template in the editor.
- */
 package servicio;
 
 import alertas.dao.AdministrarAlertasDAO;
@@ -411,7 +407,6 @@ public class ServicioSubirFicheros {
             myDelegateMedicion.cargarAvanceLecturaPorPadron(lecturasCorrectas, tbFileExcelPadronLecturas);
             List<se_TableBeanBinding_UsuariosPorSistema> lista = seguridadDelegate.listaUsuariosPorSistema(Parametro.IdArea_MEDICION.getInt());
             subirFicheroAvanceLecturas.setArchivoProcesado(true);
-            //subirFicheroAvanceLecturas.setMensajeArchivoProcesado("PADRON DE LECTURAS Nro " + tbFileExcelPadronLecturas.getIdArchivo() + " PROCESADO SATISFACTORIAMENTE");
             TbDistrito tbDistrito = servicioListas.buscarDistrito(tbFileExcelPadronLecturas.getIdProvincia(), tbFileExcelPadronLecturas.getIdDistrito());
 
             subirFicheroAvanceLecturas.setMensajeArchivoProcesado("PADR&Oacute;N DE LECTURAS DE " + tbDistrito.getTbProvincia().getDescripcionProvincia() + "-" + tbDistrito.getDescripcionDistrito() + ",CICLO " + tbFileExcelPadronLecturas.getIdCiclo() + ", SECTOR " + tbFileExcelPadronLecturas.getIdSector() + "; SE HA CARGADO CORRECTAMENTE, LISTA PARA CRITICAR");

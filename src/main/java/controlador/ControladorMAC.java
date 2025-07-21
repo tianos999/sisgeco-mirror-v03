@@ -52,7 +52,6 @@ import comercial.entity.TbPeriodo;
 import comercial.entity.TbPozo;
 import comercial.entity.TbPredio;
 import comercial.entity.TbPredioDireccion;
-import comercial.entity.TbPresionContinuidad;
 import comercial.entity.TbProblema;
 import comercial.entity.TbProblemaSolicitante;
 import comercial.entity.TbProblemaDocumentosAdjuntos;
@@ -106,7 +105,6 @@ import comercial.entity.TbTipoReclamoProblema;
 import comercial.entity.TbZonalCartas;
 import comercial.helper.Constantes;
 import comercial.helper.Parametro;
-import static comercial.helper.Parametro.idTipoUsuarioSISGECO_PERSONAL_EPS;
 import comercial.helper.ParametroErrores;
 import comercial.helper.Sesion;
 import controlador.remoting.ControladorSOA;
@@ -330,11 +328,9 @@ import comercial.entity.TbVia;
 import comercial.entity.TbZona;
 import controlador.remoting.HttpServletRequestSisgecoRemoto;
 import facturacionelectronica.business.FacturacionElectronicaBusiness;
-import helper.QrCodeGenerator;
 import helperWeb.HelperCadenas;
 import helperWeb.Utiles_Reporte;
 import java.text.SimpleDateFormat;
-import net.sf.json.JSONNull;
 import pojo.DataReclamoEmailConfirmacion;
 import pojo.DatosQuejaSolicitante;
 import pojo.ObjetoRegistrarQueja;
@@ -363,7 +359,6 @@ import pojo.mac_TableBeanBinding_Presion_Continuidad;
 import pojo.mac_TableBeanBinding_Solicitud_Impugnacion;
 import pojo.mac_TableBeanBinding_Solicitudes_Reclamos;
 import pojo.mac_TableBeanBinding_TasasMunicipales;
-import sisgeco.impresor.gui.main.InicioRemoto;
 import to.TO_ComprobantePago;
 import to.TO_Cuota;
 import to.TO_RecibosConvenio;
@@ -371,7 +366,6 @@ import to.TO_SeguimientoIncidencia;
 import to.TO_SimuladorConvenio;
 import to.TO_SolicitudServicioComprobante;
 import to.TO_ValeGuiaRemision;
-import to.TO_presion_continuidad;
 
 /**
  *
@@ -416,12 +410,6 @@ public class ControladorMAC {
     private TbConvenioRecibosCargosFacadeLocal tbConvenioRecibosCargosFacadeLocal;
     @Autowired
     private Utiles_Reporte utiles_Reporte;
-    /*
-    @Autowired
-    private PlantillaServicio plantillaServicio;
-    @Autowired
-    private EnviaMail mensajero;
-     */
     private static Logger verlog = LoggerFactory.getLogger(ControladorMAC.class);
 
     @PostConstruct

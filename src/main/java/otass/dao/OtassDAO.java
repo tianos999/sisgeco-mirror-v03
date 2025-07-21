@@ -1,8 +1,3 @@
-/*
- * To change this license header, choose License Headers in Project Properties.
- * To change this template file, choose Tools | Templates
- * and open the template in the editor.
- */
 package otass.dao;
 
 import java.io.IOException;
@@ -75,7 +70,6 @@ import otass.pojo.TO_FichaCatastral_Otass;
 import otass.pojo.TO_PersonaOtass;
 import pojo.mac_TableBeanBinding_Consulta_Cuenta_Corriente_Detalle;
 import seguridad.servicios.ServicioUsuario;
-import servicio.AmazonClienteServicio;
 import servicio.HuaweiClienteServicio;
 import servicio.Listas;
 import servicio.ServicioListas;
@@ -101,11 +95,7 @@ public class OtassDAO implements OtassDAOLocal {
 	@Autowired
 	private ServicioListas servicioListas;
 	@Autowired
-	private TbProyectoOtassPersonalMetaDetalleFacadeLocal tbProyectoOtassPersonalMetaDetalleFacadeLocal;
-	@Autowired
 	private ServicioParametros servicioParametros;
-	@Autowired
-	private AmazonClienteServicio amazonClienteServicio;
 	@Autowired
 	private HuaweiClienteServicio huaweiClienteServicio;
 	@Autowired
@@ -155,10 +145,6 @@ public class OtassDAO implements OtassDAOLocal {
 										.setParameter("idPersona", id).setParameter("idProyectoOtass", idProyectoOtass)
 										.uniqueResultOptional().orElse(null);
 								if (tbProyectoOtassPersonal != null) {
-									// if(tbProyectoOtassPersonal.getFlagHabiliatdo()){
-									// List<TbProyectoOtassActividad> listaTbProyectoOtassActividad =
-									// s.getNamedQuery("TbProyectoOtassActividad.findByIdProyectoOtass").setLong("idProyectoOtass",
-									// tbProyectoOtassPersonal.getTbProyectoOtass().getIdProyectoOtass()).list();
 									List<TO_ObjetoTipo> listaActividades = buscarActividadesOtassParaAutoCom(s,
 											tbProyectoOtassPersonal.getTbProyectoOtass().getIdProyectoOtass());
 									if (!listaActividades.isEmpty()) {
@@ -452,7 +438,6 @@ public class OtassDAO implements OtassDAOLocal {
 					.setParameter(1, numInscripcion).uniqueResultOptional().orElse(null);
 			String desEstadoVisitaT = ServicioListas.descripcionIdObjetoTipo(servicioListas.getListaEstadoVisita(),
 					idEstadoVisitaT);
-//            tbProyectoOtassPadronDetalleVisita.setIdPadronDetalleVisita(idPadronDetalleVisita);
 			tbProyectoOtassPadronDetalleVisita.setNumInscripcion(numInscripcion);
 			tbProyectoOtassPadronDetalleVisita.setIdProvincia(tbSuministro.getIdProvincia());
 			tbProyectoOtassPadronDetalleVisita.setIdDistrito(tbSuministro.getIdDistrito());
@@ -507,7 +492,6 @@ public class OtassDAO implements OtassDAOLocal {
 						String url = huaweiClienteServicio.uploadFileTos3bucketOtassIntervencionesIntervencion3(foto,
 								numInscripcion + "_" + idPersona + "_" + foto.getOriginalFilename());
 						urls = urls + url + ",";
-						// System.out.println("URL: " + url);
 						TbProyectoOtassPadronDetalleVisitaDocumentosAdjuntos tbProyectoOtassPadronDetalleVisitaDocumentosAdjuntos = new TbProyectoOtassPadronDetalleVisitaDocumentosAdjuntos();
 						Long idDocumentoAdjunto = Funciones.getSiguienteCorrelativoTabla(s,
 								"TbProyectoOtassPadronDetalleVisitaDocumentosAdjuntos", "idDocumentoAdjunto");
@@ -1115,10 +1099,6 @@ public class OtassDAO implements OtassDAOLocal {
 						Ota_TableBeanBinding_Metas.class)
 				.setParameter(1, idProvincia).setParameter(2, idDistrito).setParameter(3, idProyectoOtass)
 				.getResultList();
-		// registrarOtassLog(s, Parametro.idTipoLog_CONSULTAR.getInteger(),
-		// "MANTENIMIENTO DE METAS", "tb_proyecto_otass_personal_meta", null,
-		// "sp_ota_metas_parametros(" + idProvincia + ", " + idDistrito + ", " +
-		// idProyectoOtass +")", null, null, null, null, null, null);
 		return listaMetas;
 	}
 
@@ -1688,10 +1668,6 @@ public class OtassDAO implements OtassDAOLocal {
 				"Ota_TableBeanBinding_Documento_Sustento.sp_ota_documento_sustento_datos_ultimo_documento_origen",
 				Ota_TableBeanBinding_Documento_Sustento.class).setParameter(1, idMetaDetalle, StandardBasicTypes.LONG)
 				.setParameter(2, idBienServicioDetalle, StandardBasicTypes.LONG).uniqueResultOptional().orElse(null);
-		// registrarOtassLog(s, Parametro.idTipoLog_CONSULTAR.getInteger(),
-		// "MANTENIMIENTO DE DOCUMENTO SUSTENTO", null, null,
-		// "sp_ota_documento_sustento("+ idDocumentoSustento +")", null, null, null,
-		// null, null, null);
 		return ota_TableBeanBinding_Documento_Sustento;
 	}
 
@@ -1997,9 +1973,6 @@ public class OtassDAO implements OtassDAOLocal {
 	public List<Ota_TableBeanBinding_Saldo> buscarSaldos(Session s) throws Exception {
 		List<Ota_TableBeanBinding_Saldo> lista_ota_TableBeanBinding_Saldo = s
 				.getNamedQuery("Ota_TableBeanBinding_Saldo.sp_ota_saldos").list();
-		// registrarOtassLog(s, Parametro.idTipoLog_CONSULTAR.getInteger(),
-		// "MANTENIMIENTO DE SALDO", null, null, "sp_ota_saldos()", null, null, null,
-		// null, null, null);
 		return lista_ota_TableBeanBinding_Saldo;
 	}
 
@@ -2046,132 +2019,6 @@ public class OtassDAO implements OtassDAOLocal {
 				: proyecto2;
 		TbProyectoOtassPadronDetalleVisita tbProyectoOtassPadronDetalleVisitaAnterior = (TbProyectoOtassPadronDetalleVisita) SerializationUtils
 				.clone(tbProyectoOtassPadronDetalleVisita);
-		/*
-		 * if(idTipoOperacionFormularioT.equals("1")){ // REGISTRAR
-		 * System.out.println("REGISTRAR"); TbSuministro tbSuministro = (TbSuministro)
-		 * s.get(TbSuministro.class, toFichaCatastralOtass.getNumInscripcion());
-		 * TbProyectoOtassActividad tbProyectoOtassActividad =
-		 * (TbProyectoOtassActividad) s.get(TbProyectoOtassActividad.class,
-		 * toFichaCatastralOtass.getIdActividad()); String desEstadoVisitaT =
-		 * ServicioListas.descripcionIdObjetoTipo(servicioListas.getListaEstadoVisita(),
-		 * toFichaCatastralOtass.getIdEstadoVisitaT());
-		 * tbProyectoOtassPadronDetalleVisita.setNumInscripcion(toFichaCatastralOtass.
-		 * getNumInscripcion());
-		 * tbProyectoOtassPadronDetalleVisita.setIdProvincia(tbSuministro.getIdProvincia
-		 * ());
-		 * tbProyectoOtassPadronDetalleVisita.setIdDistrito(tbSuministro.getIdDistrito()
-		 * ); tbProyectoOtassPadronDetalleVisita.setTbProyectoOtassActividad(
-		 * tbProyectoOtassActividad);
-		 * tbProyectoOtassPadronDetalleVisita.setDesActividad(tbProyectoOtassActividad.
-		 * getDescripcion());
-		 * tbProyectoOtassPadronDetalleVisita.setIdEstadoVisitaT(toFichaCatastralOtass.
-		 * getIdEstadoVisitaT());
-		 * tbProyectoOtassPadronDetalleVisita.setDesEstadoVisitaT(desEstadoVisitaT); //
-		 * tbProyectoOtassPadronDetalleVisita.setIdAccionSugeridaRealizarT(
-		 * fichaCatastralOtass.getIdAccionSugeridaRealizarT()); //
-		 * tbProyectoOtassPadronDetalleVisita.setDesAccionSugeridaRealizarT(
-		 * ServicioListas.descripcionIdObjetoTipo(servicioListas.
-		 * getlistaAccionSugeridaRealizar(), idAccionSugeridaRealizarT)); //
-		 * tbProyectoOtassPadronDetalleVisita.setIdPersonaGasfitero(idPersonaGasfitero);
-		 * // tbProyectoOtassPadronDetalleVisita.setIdRespuestaSuministroTieneAguaT(
-		 * idRespuestaSuministroTieneAguaT); //
-		 * tbProyectoOtassPadronDetalleVisita.setDesRespuestaSuministroTieneAguaT(
-		 * ServicioListas.descripcionIdObjetoTipo(servicioListas.
-		 * getlistaRespuestaSuministroTieneAgua(), idRespuestaSuministroTieneAguaT)); //
-		 * tbProyectoOtassPadronDetalleVisita.setObservacion(observacion);
-		 * tbProyectoOtassPadronDetalleVisita.setFechaVisita(Calendar.getInstance().
-		 * getTime());
-		 * tbProyectoOtassPadronDetalleVisita.setFechaRegistro(Calendar.getInstance().
-		 * getTime());
-		 * tbProyectoOtassPadronDetalleVisita.setIdPersona(toFichaCatastralOtass.
-		 * getIdPersona());
-		 * tbProyectoOtassPadronDetalleVisita.setNombreCompleto(toFichaCatastralOtass.
-		 * getNombreCompleto());
-		 * tbProyectoOtassPadronDetalleVisita.setLongitud(toFichaCatastralOtass.
-		 * getLongitud());
-		 * tbProyectoOtassPadronDetalleVisita.setLatitud(toFichaCatastralOtass.
-		 * getLatitud());
-		 * tbProyectoOtassPadronDetalleVisita.setLectura(toFichaCatastralOtass.
-		 * getLectura()); //
-		 * tbProyectoOtassPadronDetalleVisita.setNumNotificacion(fichaCatastralOtass.
-		 * getNumNotificacion()); //
-		 * tbProyectoOtassPadronDetalleVisita.setNumCompromisoPago(fichaCatastralOtass.
-		 * getNumCompromisoPago()); //
-		 * tbProyectoOtassPadronDetalleVisita.setNumPapeleta(numPapeleta);
-		 * tbProyectoOtassPadronDetalleVisita.setIdTipoDocumentoResponsablePredioT(
-		 * idTipoDocumentoResponsablePredioT);
-		 * tbProyectoOtassPadronDetalleVisita.setNumDocumentoResponsablePredio(
-		 * numDocumentoResponsablePredio);
-		 * tbProyectoOtassPadronDetalleVisita.setNombreCompletoResponsablePredio(
-		 * nombreCompletoResponsablePredio);
-		 * tbProyectoOtassPadronDetalleVisita.setNumCelularResponsablePredio(
-		 * numCelulaResponsablePredio);
-		 * tbProyectoOtassPadronDetalleVisita.setEmailResponsablePredio(
-		 * emailResponsablePredio);
-		 * tbProyectoOtassPadronDetalleVisita.setFlagUsoQr(flagUsoQr);
-		 * tbProyectoOtassPadronDetalleVisita.setObservacion(observacion);
-		 * tbProyectoOtassPadronDetalleVisita.setIdSituacionConaguaTMomentoVisita(
-		 * idSituacionConaguaTMomentoVisita);
-		 * tbProyectoOtassPadronDetalleVisita.setDesSituacionConaguaTMomentoVisita(
-		 * desSituacionConaguaTMomentoVisita);
-		 * tbProyectoOtassPadronDetalleVisita.setNumMesesDeudaMomentoVisita(
-		 * numMesesDeudaMomentoVisita);
-		 * tbProyectoOtassPadronDetalleVisita.setMontoDeudaMomentoVisita(
-		 * montoDeudaMomentoVisita);
-		 * tbProyectoOtassPadronDetalleVisita.setSaldoCtaCteMomentoVisita(
-		 * saldoCtaCteMomentoVisita);
-		 * tbProyectoOtassPadronDetalleVisita.setFlagAnulado(Boolean.FALSE);
-		 * tbProyectoOtassPadronDetalleVisita.setNumEdiciones(0);
-		 * tbProyectoOtassPadronDetalleVisita.setTbProyectoOtass(new
-		 * TbProyectoOtass(idProyectoOtass));
-		 * tbProyectoOtassPadronDetalleVisita.setTbProyectoOtassZonal(new
-		 * TbProyectoOtassZonal(idProyectoOtassZonal));
-		 * s.save(tbProyectoOtassPadronDetalleVisita);
-		 * 
-		 * String urls = ""; System.out.println("listaFotos.size(): " +
-		 * listaFotos.size()); Integer cantidadFotos = 0; if(listaFotos.size() > 0){ for
-		 * (MultipartFile foto : listaFotos) {
-		 * if(foto.getOriginalFilename().trim().length()>0){
-		 * System.out.println("(foto != null)"); String url =
-		 * huaweiClienteServicio.uploadFileTos3bucketOtassIntervencionesIntervencion3(
-		 * foto, numInscripcion + "_"+ idPersona + "_" + foto.getOriginalFilename());
-		 * urls = urls + url + ","; //System.out.println("URL: " + url);
-		 * TbProyectoOtassPadronDetalleVisitaDocumentosAdjuntos
-		 * tbProyectoOtassPadronDetalleVisitaDocumentosAdjuntos = new
-		 * TbProyectoOtassPadronDetalleVisitaDocumentosAdjuntos(); Long
-		 * idDocumentoAdjunto = Funciones.getSiguienteCorrelativoTabla(s,
-		 * "TbProyectoOtassPadronDetalleVisitaDocumentosAdjuntos",
-		 * "idDocumentoAdjunto"); System.out.println("idDocumentoAdjunto: " +
-		 * idDocumentoAdjunto);
-		 * tbProyectoOtassPadronDetalleVisitaDocumentosAdjuntos.setIdDocumentoAdjunto(
-		 * idDocumentoAdjunto); tbProyectoOtassPadronDetalleVisitaDocumentosAdjuntos.
-		 * setTbProyectoOtassPadronDetalleVisita(tbProyectoOtassPadronDetalleVisita);
-		 * tbProyectoOtassPadronDetalleVisitaDocumentosAdjuntos.
-		 * setIdTipoDocumentoAdjuntoT("1");
-		 * tbProyectoOtassPadronDetalleVisitaDocumentosAdjuntos.
-		 * setDesTipoDocumentoAdjuntoT("FOTOGRAFIA");
-		 * tbProyectoOtassPadronDetalleVisitaDocumentosAdjuntos.setUrl(url);
-		 * tbProyectoOtassPadronDetalleVisitaDocumentosAdjuntos.setContentType(foto.
-		 * getContentType());
-		 * tbProyectoOtassPadronDetalleVisitaDocumentosAdjuntos.setExtension(foto.
-		 * getOriginalFilename().split("\\.")[(foto.getOriginalFilename().split("\\.").
-		 * length - 1)]);
-		 * tbProyectoOtassPadronDetalleVisitaDocumentosAdjuntos.setNombreArchivo(foto.
-		 * getOriginalFilename());
-		 * tbProyectoOtassPadronDetalleVisitaDocumentosAdjuntos.setNumInscripcion(
-		 * numInscripcion);
-		 * s.save(tbProyectoOtassPadronDetalleVisitaDocumentosAdjuntos);
-		 * cantidadFotos++; } } } //System.out.println("urls. " + urls);
-		 * tbProyectoOtassPadronDetalleVisita.setUrls(urls.length() > 0 ?
-		 * urls.substring(0, urls.length() - 1) : urls);
-		 * tbProyectoOtassPadronDetalleVisita.setNumDocumentosAdjuntos(cantidadFotos);
-		 * s.flush(); System.out.println("SE_REGISTRO_VISITA: " + numInscripcion);
-		 * registrarOtassLog(s, Parametro.idTipoLog_REGISTRAR.getInteger(), "APP",
-		 * "tb_proyecto_otass_padron_detalle_visita",
-		 * tbProyectoOtassPadronDetalleVisita.getIdPadronDetalleVisita(), null, null,
-		 * tbProyectoOtassPadronDetalleVisita.toString(), null, null, idPersona,
-		 * nombreCompleto); }
-		 */
 	}
 
 	@Override

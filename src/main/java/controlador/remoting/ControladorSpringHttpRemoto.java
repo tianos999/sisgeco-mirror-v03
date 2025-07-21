@@ -32,7 +32,6 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.logging.Level;
-import mac.delegate.DelegateMAC;
 import medicion.delegate.DelegateMedicion;
 import net.sf.json.JSONArray;
 import net.sf.json.JSONObject;

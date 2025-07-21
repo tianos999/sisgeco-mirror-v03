@@ -1,7 +1,3 @@
-/*
- * To change this template, choose Tools | Templates
- * and open the template in the editor.
- */
 package mac.business;
 
 import java.io.BufferedReader;
@@ -2172,22 +2168,6 @@ public class RegistroSolicitudes implements RegistroSolicitudesLocal {
 			toCliente = new TO_Cliente(tbClienteOficinaVirtual);
 			toCliente.setDesTipoDocumentoT(
 					Parametro.getTipoDocumento(tbClienteOficinaVirtual.getIdTipoDocumentoT()).getDescripcion());
-//            listaDocumentosAdjuntos = new ArrayList<DatosDocumentosAdjuntos>();
-//            Collection<TbSolicitudServicioReclamoDocumentosAdjuntos> tbSolicitudServicioReclamoDocumentosAdjuntos = tbSolicitudServicioReclamo.getTbSolicitudServicioReclamoDocumentosAdjuntosCollection();                        
-//            StringBuilder documentosAdjuntosParaEmail = new StringBuilder();
-//            documentosAdjuntosParaEmail.append("\n\nDocumentos adjuntos cargados: ");
-//            for (TbSolicitudServicioReclamoDocumentosAdjuntos tbSolicitudServicioReclamoDocumentosAdjunto : tbSolicitudServicioReclamoDocumentosAdjuntos) {                
-//                 DatosDocumentosAdjuntos dda = new DatosDocumentosAdjuntos();
-//                 dda.setIdTipoDocumentoAdjuntoT(tbSolicitudServicioReclamoDocumentosAdjunto.getIdTipoDocumentoAdjuntoT());
-//                 dda.setUrl(tbSolicitudServicioReclamoDocumentosAdjunto.getUrl());
-//                 dda.setNombreArchivo(tbSolicitudServicioReclamoDocumentosAdjunto.getNombreArchivo());                 
-//                 documentosAdjuntosParaEmail.append("\n\n");
-//                 documentosAdjuntosParaEmail.append(tbSolicitudServicioReclamoDocumentosAdjunto.getIdTipoDocumentoAdjuntoT());
-//                 documentosAdjuntosParaEmail.append(". ");
-//                 documentosAdjuntosParaEmail.append(ServicioListas.descripcionIdObjetoTipo(servicioListas.getListaTipoDocumentosAdjuntos(), tbSolicitudServicioReclamoDocumentosAdjunto.getIdTipoDocumentoAdjuntoT()));
-//                 documentosAdjuntosParaEmail.append(", ");
-//                 listaDocumentosAdjuntos.add(dda);
-//            }
 			respuestaData = new DataSuministroClienteOficinaVirtual();
 			String contrasena = Funciones.generarClave(tbClienteOficinaVirtual.getApellidoPaterno(),
 					tbClienteOficinaVirtual.getApellidoMaterno(), tbClienteOficinaVirtual.getNombreCliente());
@@ -2195,9 +2175,7 @@ public class RegistroSolicitudes implements RegistroSolicitudesLocal {
 			respuestaData.setCliente(toCliente);
 			respuestaData.setContrasena(contrasena);
 			respuestaData.setEmailEPS(
-					servicioUsuario.getEmailZonal(tbSuministro.getIdProvincia(), tbSuministro.getIdDistrito()));
-//            respuestaData.setDocumentosAdjuntosParaEmail(documentosAdjuntosParaEmail.substring(0,documentosAdjuntosParaEmail.length()-2) + ".");
-//            respuestaData.setListaDocumentosAdjuntos(listaDocumentosAdjuntos);                                                
+					servicioUsuario.getEmailZonal(tbSuministro.getIdProvincia(), tbSuministro.getIdDistrito()));                                               
 			respuestaData.setUrlImagenDocumentoIdentidad(tbClienteOficinaVirtual.getUrlImagenDocumentoIdentidad());
 			tbClienteOficinaVirtual.setContrasena(contrasena);
 			tbClienteOficinaVirtual.setFlagConfirmado(Boolean.TRUE);

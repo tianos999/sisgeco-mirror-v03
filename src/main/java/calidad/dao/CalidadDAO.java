@@ -29,6 +29,7 @@ import org.hibernate.Session;
 import org.hibernate.Transaction;
 import org.hibernate.query.NativeQuery;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.context.annotation.Lazy;
 import org.springframework.stereotype.Repository;
 import seguridad.servicios.ServicioUsuario;
 import servicio.ServicioListas;
@@ -38,34 +39,38 @@ import to.TO_SuministroInspeccionCloroResidual;
 
 @Repository
 public class CalidadDAO {
-
-  private final TbControlCalidadParametrosFacadeLocal tbControlCalidadParametrosFacadeLocal;
-  private final TbControlCalidadProgramaFacadeLocal tbControlCalidadProgramaFacadeLocal;
-  private final TbControlCalidadProgramaPuntosFacadeLocal tbControlCalidadProgramaPuntosFacadeLocal;
-  private final TbControlCalidadProgramaPuntosPruebaFacadeLocal tbControlCalidadProgramaPuntosPruebaFacadeLocal;
-  private final TbControlCalidadProgramacionAnualFacadeLocal tbControlCalidadProgramacionAnualFacadeLocal;
-  private final TbControlCalidadPuntosFacadeLocal tbControlCalidadPuntosFacadeLocal;
-  private final ServicioListas servicioListas;
-  private final ServicioUsuario servicioUsuario;
-
-  @Autowired
-  public CalidadDAO(TbControlCalidadParametrosFacadeLocal tbControlCalidadParametrosFacadeLocal,
-      TbControlCalidadProgramaFacadeLocal tbControlCalidadProgramaFacadeLocal,
-      TbControlCalidadProgramaPuntosFacadeLocal tbControlCalidadProgramaPuntosFacadeLocal,
-      TbControlCalidadProgramaPuntosPruebaFacadeLocal tbControlCalidadProgramaPuntosPruebaFacadeLocal,
-      TbControlCalidadProgramacionAnualFacadeLocal tbControlCalidadProgramacionAnualFacadeLocal,
-      TbControlCalidadPuntosFacadeLocal tbControlCalidadPuntosFacadeLocal,
-      ServicioListas servicioListas, ServicioUsuario servicioUsuario) {
-    this.tbControlCalidadParametrosFacadeLocal = tbControlCalidadParametrosFacadeLocal;
-    this.tbControlCalidadProgramaFacadeLocal = tbControlCalidadProgramaFacadeLocal;
-    this.tbControlCalidadProgramaPuntosFacadeLocal = tbControlCalidadProgramaPuntosFacadeLocal;
-    this.tbControlCalidadProgramaPuntosPruebaFacadeLocal = tbControlCalidadProgramaPuntosPruebaFacadeLocal;
-    this.tbControlCalidadProgramacionAnualFacadeLocal = tbControlCalidadProgramacionAnualFacadeLocal;
-    this.tbControlCalidadPuntosFacadeLocal = tbControlCalidadPuntosFacadeLocal;
-    this.servicioListas = servicioListas;
-    this.servicioUsuario = servicioUsuario;
-  }
-
+	
+	private final TbControlCalidadParametrosFacadeLocal tbControlCalidadParametrosFacadeLocal;
+	private final TbControlCalidadProgramaFacadeLocal tbControlCalidadProgramaFacadeLocal;
+	private final TbControlCalidadProgramaPuntosFacadeLocal tbControlCalidadProgramaPuntosFacadeLocal;
+	private final TbControlCalidadProgramaPuntosPruebaFacadeLocal tbControlCalidadProgramaPuntosPruebaFacadeLocal;
+	private final TbControlCalidadProgramacionAnualFacadeLocal tbControlCalidadProgramacionAnualFacadeLocal;
+	private final TbControlCalidadPuntosFacadeLocal tbControlCalidadPuntosFacadeLocal;
+	private ServicioListas servicioListas;
+	private final ServicioUsuario servicioUsuario;
+	
+	@Autowired
+	public CalidadDAO(TbControlCalidadParametrosFacadeLocal tbControlCalidadParametrosFacadeLocal,
+		TbControlCalidadProgramaFacadeLocal tbControlCalidadProgramaFacadeLocal,
+		TbControlCalidadProgramaPuntosFacadeLocal tbControlCalidadProgramaPuntosFacadeLocal,
+		TbControlCalidadProgramaPuntosPruebaFacadeLocal tbControlCalidadProgramaPuntosPruebaFacadeLocal,
+		TbControlCalidadProgramacionAnualFacadeLocal tbControlCalidadProgramacionAnualFacadeLocal,
+		TbControlCalidadPuntosFacadeLocal tbControlCalidadPuntosFacadeLocal,
+		ServicioUsuario servicioUsuario) {
+		this.tbControlCalidadParametrosFacadeLocal = tbControlCalidadParametrosFacadeLocal;
+		this.tbControlCalidadProgramaFacadeLocal = tbControlCalidadProgramaFacadeLocal;
+		this.tbControlCalidadProgramaPuntosFacadeLocal = tbControlCalidadProgramaPuntosFacadeLocal;
+		this.tbControlCalidadProgramaPuntosPruebaFacadeLocal = tbControlCalidadProgramaPuntosPruebaFacadeLocal;
+		this.tbControlCalidadProgramacionAnualFacadeLocal = tbControlCalidadProgramacionAnualFacadeLocal;
+		this.tbControlCalidadPuntosFacadeLocal = tbControlCalidadPuntosFacadeLocal;
+		this.servicioUsuario = servicioUsuario;
+	}
+	
+	@Autowired
+	public void setServicioListas(@Lazy ServicioListas servicioListas) {
+		this.servicioListas = servicioListas;
+	}
+	
   public void crearControlCalidadParametros(TbControlCalidadParametros tbControlCalidadParametros)
       throws Exception {
     Session sesion = null;

@@ -1,8 +1,3 @@
-/*
- * To change this license header, choose License Headers in Project Properties.
- * To change this template file, choose Tools | Templates
- * and open the template in the editor.
- */
 package mac.dao;
 
 import java.text.SimpleDateFormat;
@@ -64,7 +59,6 @@ public class AdministrarProblemaAlcanceGeneralBusiness {
 				jsono.put("numInscripcion", tbProblema.getTbSuministro().getNumInscripcion());
 				jsono.put("fechaProblema", new SimpleDateFormat("dd/MM/yyyy").format(tbProblema.getFecha()) + "   "
 						+ new SimpleDateFormat("hh:mm aa").format(tbProblema.getHora()));
-//                jsono.put("horaProblemas", tbProblema.getHora().toString());
 				jsono.put("solicitante",
 						tbProblema.getTbProblemaSolicitante().getDocumentoIdentidad() + " - "
 								+ tbProblema.getTbProblemaSolicitante().getApPaterno() + " "

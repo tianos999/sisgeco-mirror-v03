@@ -1,7 +1,3 @@
-/*
- * To change this template, choose Tools | Templates
- * and open the template in the editor.
- */
 package reclamos.business;
 
 import java.text.ParseException;
@@ -16,7 +12,6 @@ import org.hibernate.Transaction;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.stereotype.Repository;
 import org.springframework.stereotype.Service;
 
 import alertas.dao.AdministrarAlertasDAO;
@@ -79,26 +74,19 @@ import to.TO_RecorridoReclamo;
 import to.TO_SeguimientoReclamo;
 import to.TO_SuministroHeader;
 
-
 /**
  *
  * @author pablojesus
  */
 @Service
 public class ProblemasBusiness implements ProblemasBusinessLocal {
-
-	@Autowired
-	private TbProblemaConformidadFacadeLocal tbProblemaConformidadFacadeLocal;
-	@Autowired
-	private TbProblemaConformidadRealizadaFacadeLocal tbProblemaConformidadRealizadaFacadeLocal;
+	
 	@Autowired
 	private TbProblemaFacadeLocal tbProblemaFacadeLocal;
 	@Autowired
 	private TbOrdenTrabajoFacadeLocal tbOrdenTrabajoFacadeLocal;
 	@Autowired
 	private TbSeguimientoProblemaFacadeLocal tbSeguimientoProblemaFacadeLocal;
-	@Autowired
-	private TbProblemaSolicitanteFacadeLocal tbProblemaSolicitanteFacadeLocal;
 	@Autowired
 	private ProblemaDaoLocal problemaDaoLocal;
 	@Autowired
@@ -112,16 +100,12 @@ public class ProblemasBusiness implements ProblemasBusinessLocal {
 	@Autowired
 	private ServicioUsuario servicioUsuario;
 	@Autowired
-	private AdministrarAlertasDAO administrarAlertasDAO;
-	@Autowired
 	private SeguridadDelegate seguridadDelegate;
 	@Autowired
 	private EnviaMail mensajero;
 
 	private static Logger verlog = LoggerFactory.getLogger(ProblemasBusiness.class);
-	// private Object tbReclamo;
-
-//    @Override
+	
 	public void evaluarProblema(TbProblema tbProblema) {
 		if (tbProblema == null)
 			throw new ExceptionComercial("PROBLEMA NO ENCONTRADO");

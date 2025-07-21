@@ -1,7 +1,3 @@
-/*
- * To change this template, choose Tools | Templates
- * and open the template in the editor.
- */
 package mac.dao;
 
 import java.math.BigDecimal;
@@ -169,7 +165,6 @@ public class AdministrarSolicitudesDAO implements AdministrarSolicitudesDAOLocal
 	public void derivarSolicitudSinTx(Session s, TbSeguimientoSolicitudServicio tbSeguimientoSolicitudServicio)
 			throws HibernateException {
 		try {
-//            TablaTemporal tablaTemporal = (TablaTemporal) s.getNamedQuery("TablaTemporal.CreaTablaTemp").setString(0, SecurityContextHolder.getContext().getAuthentication() != null ? ((UserDetails) SecurityContextHolder.getContext().getAuthentication().getPrincipal()).getUsername() : "TestPrueba").setString(1, PropiedadesSistema.getIp()).setString(2, PropiedadesSistema.getHost()).uniqueResult();
 			s.persist(tbSeguimientoSolicitudServicio);
 			TbSolicitudServicio tbSolicitudServicio = tbSeguimientoSolicitudServicio.getTbSolicitudServicio();
 			tbSolicitudServicio.setNumSeguimientoUlt(tbSeguimientoSolicitudServicio.getNumSeguimiento());
@@ -1713,29 +1708,8 @@ public class AdministrarSolicitudesDAO implements AdministrarSolicitudesDAOLocal
 			TbPeriodo tbPeriodo = this.tbPeriodoFacadeLocal.buscarPeriodoActual(s);
 			TbTipoClasificacionAccionArea tbTipoClasificacionAccionArea = this.consultaCASDAOLocal
 					.getTipoAccionBySistemaIndividuales(s, Parametro.IdAreaCas_Cobranza.getInt(), idTipoAccion);
-//            Parametro parametro = Parametro.getTipoAccionCorteReaperturaLevantamiento(String.valueOf(idTipoAccion));
 			String idTipoServiceT = null;
-			/*
-			 * if(parametro != null){ TbAccion tbAccionCorteAnteriorReapertura = null;
-			 * switch(parametro){ case IdTipoAccion_ReaperturaSimpleActivos:
-			 * tbAccionCorteAnteriorReapertura = (TbAccion)s.
-			 * createQuery("FROM TbAccion t WHERE t.tbAccionCliente.tbSuministro.numInscripcion=? "
-			 * +
-			 * "and t.tbTipoClasificacionAccionArea.tbTipoClasificacionAccionAreaPK.codTipoAccion=? order by t.idAccion desc"
-			 * ) .setLong(0, tbSuministro.getNumInscripcion()) .setInteger(1,
-			 * Parametro.IdTipoAccion_CierreSimpleActivos.getInt()) .setMaxResults(1)
-			 * .uniqueResult(); break; case IdTipoAccion_ReaperturaMedioMetroTuberia:
-			 * tbAccionCorteAnteriorReapertura = (TbAccion)s.
-			 * createQuery("FROM TbAccion t WHERE t.tbAccionCliente.tbSuministro.numInscripcion=? "
-			 * +
-			 * "and t.tbTipoClasificacionAccionArea.tbTipoClasificacionAccionAreaPK.codTipoAccion=? order by t.idAccion desc"
-			 * ) .setLong(0, tbSuministro.getNumInscripcion()) .setInteger(1,
-			 * Parametro.IdTipoAccion_CierreMedioMetroTuberia.getInt()) .setMaxResults(1)
-			 * .uniqueResult();
-			 * 
-			 * break; } if(tbAccionCorteAnteriorReapertura != null){ idTipoServiceT =
-			 * tbAccionCorteAnteriorReapertura.getIdTipoServiceT(); } }
-			 */
+			
 			if (idTipoServiceT == null) {
 				idTipoServiceT = Parametro.IdTipoServiceT_CONTRATISTA.getVal();
 			}

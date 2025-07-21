@@ -290,7 +290,6 @@ public class BussinessSolicitudes implements BussinessSolicitudesLocal {
 								tbSeguimientoSolicitudServicio.getTareaAreaSiguiente(),
 								new Fecha(tbSeguimientoSolicitudServicio.getFechaSeguimiento()).getFecha(), idUsuario,
 								(desUsuario)));
-//                        verlog.info("seguimientoSolicituds: " + seguimientoSolicituds.toString());
 					}
 					List<TbObjetoTipo> objetoTipos = servicioListas.getListaTipoAreaSolicitud();
 					for (TO_TbSeguimientoSolicitud tbbsp : seguimientoSolicituds) {
@@ -340,8 +339,6 @@ public class BussinessSolicitudes implements BussinessSolicitudesLocal {
 		List<ca_TableBeanBinding_SolicitudesPendientes> listaPendienteses = null;
 		try {
 			s = Sesion.getSesionComercial();
-//            int idProvincia = Integer.parseInt(servicioUsuario.getUsuarioLogueadoProvincia());
-//            int idDistrito = Integer.parseInt(servicioUsuario.getUsuarioLogueadoDistrito());
 			idProvincia = (idProvincia == 0) ? -1 : idProvincia;
 			idDistrito = (idDistrito == 0) ? -1 : idDistrito;
 			List<TbObjetoTipo> ltd = servicioListas.getListaTipoAreaSolicitud();

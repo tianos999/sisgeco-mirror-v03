@@ -1,7 +1,6 @@
 package calidad.business;
 
 import calidad.dao.CalidadDAO;
-import comercial.dao.entity.calidad.TbControlCalidadPuntosFacadeLocal;
 import comercial.entity.TbControlCalidadParametros;
 import comercial.entity.TbControlCalidadPrograma;
 import comercial.entity.TbControlCalidadProgramaPuntos;
@@ -32,6 +31,7 @@ import org.hibernate.query.Query;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.context.annotation.Lazy;
 import org.springframework.stereotype.Service;
 import seguridad.servicios.ServicioUsuario;
 import servicio.ServicioListas;
@@ -40,20 +40,23 @@ import to.TO_Respuesta;
 @Service
 public class CalidadBusiness {
 
-  private static final Logger verlog = LoggerFactory.getLogger(CalidadBusiness.class);
-
-  private final ServicioUsuario servicioUsuario;
-  private final CalidadDAO calidadDAO;
-  private final ServicioListas servicioListas;
-
-  @Autowired
-  public CalidadBusiness(ServicioUsuario servicioUsuario, CalidadDAO calidadDAO,
-      ServicioListas servicioListas) {
-    this.servicioUsuario = servicioUsuario;
-    this.calidadDAO = calidadDAO;
-    this.servicioListas = servicioListas;
-  }
-
+	private static final Logger verlog = LoggerFactory.getLogger(CalidadBusiness.class);
+	
+	private final ServicioUsuario servicioUsuario;
+	private final CalidadDAO calidadDAO;
+	private ServicioListas servicioListas;
+	
+	@Autowired
+	public CalidadBusiness(ServicioUsuario servicioUsuario, CalidadDAO calidadDAO) {
+		this.servicioUsuario = servicioUsuario;
+		this.calidadDAO = calidadDAO;
+	}
+	
+	@Autowired
+	public void setServicioListas(@Lazy ServicioListas servicioListas) {
+		this.servicioListas = servicioListas;
+	}
+	
   public TO_Respuesta guardarSuministroEnMuestreo(TbSuministro tbSuministro, Date fecha)
       throws Exception {
     TO_Respuesta rpta = new TO_Respuesta();

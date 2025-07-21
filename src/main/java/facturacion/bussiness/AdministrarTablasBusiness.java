@@ -63,6 +63,7 @@ import org.hibernate.Transaction;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.context.annotation.Lazy;
 import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
 import pojo.AmbitoTarifarioCategoriaVolumenesAsignados_TO;
@@ -90,10 +91,9 @@ public class AdministrarTablasBusiness implements AdministrarTablasBusinessLocal
 	
 	private static final Logger verlog = LoggerFactory.getLogger(AdministrarTablasBusiness.class);
 	
+	private ServicioListas servicioListas;
 	@Autowired
 	private final AdministrarSolicitudesDAOLocal administrarSolicitudesDAOLocal;
-	@Autowired
-	private final ServicioListas servicioListas;
 	@Autowired
 	private final AdministrarTablasDAOLocal administrarTablasDAOLocal;
 	@Autowired
@@ -101,18 +101,21 @@ public class AdministrarTablasBusiness implements AdministrarTablasBusinessLocal
 	@Autowired
 	private final ServicioUsuario servicioUsuario;
 
-  @Autowired
-  public AdministrarTablasBusiness(AdministrarSolicitudesDAOLocal administrarSolicitudesDAOLocal,
-      AdministrarTablasDAOLocal administrarTablasDAOLocal,
-      AdministrarSuministroDAOLocal administrarSuministroDAOLocal, ServicioUsuario servicioUsuario,
-      ServicioListas servicioListas) {
-    this.administrarSolicitudesDAOLocal = administrarSolicitudesDAOLocal;
-    this.servicioListas = servicioListas;
-    this.administrarTablasDAOLocal = administrarTablasDAOLocal;
-    this.administrarSuministroDAOLocal = administrarSuministroDAOLocal;
-    this.servicioUsuario = servicioUsuario;
-  }
+	@Autowired
+	public AdministrarTablasBusiness(AdministrarSolicitudesDAOLocal administrarSolicitudesDAOLocal,
+		AdministrarTablasDAOLocal administrarTablasDAOLocal,
+		AdministrarSuministroDAOLocal administrarSuministroDAOLocal, ServicioUsuario servicioUsuario) {
+		this.administrarSolicitudesDAOLocal = administrarSolicitudesDAOLocal;
+		this.administrarTablasDAOLocal = administrarTablasDAOLocal;
+		this.administrarSuministroDAOLocal = administrarSuministroDAOLocal;
+		this.servicioUsuario = servicioUsuario;
+	}
 
+	@Autowired
+	public void setServicioListas(@Lazy ServicioListas servicioListas) {
+		this.servicioListas = servicioListas;
+	}
+	
   public AdministrarTablasDAOLocal getAdministrarTablasDAOLocal() {
     return administrarTablasDAOLocal;
   }
