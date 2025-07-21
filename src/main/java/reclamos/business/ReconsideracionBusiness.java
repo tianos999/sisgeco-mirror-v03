@@ -1,7 +1,3 @@
-/*
- * To change this template, choose Tools | Templates
- * and open the template in the editor.
- */
 package reclamos.business;
 
 import java.math.BigInteger;
@@ -19,7 +15,6 @@ import org.hibernate.Session;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.stereotype.Repository;
 import org.springframework.stereotype.Service;
 
 import catastro.dao.AdministrarSuministroDAOLocal;
@@ -408,7 +403,6 @@ public class ReconsideracionBusiness implements ReconsideracionBusinessLocal {
 
 				String idUsuario = tbSeguimientoRecursoRecosideracion.getIdUsuario();
 				TbUsuario tbUsuario = servicioUsuario.getUsuario(idUsuario);
-//                        verlog.info("IdUsuario: " + idUsuario + " - TbUsuario: " + tbUsuario);
 				String desUsuario = "";
 				if (tbUsuario == null) {
 					if (idUsuario.equals(Parametro.idUsuarioSistema_USUARIO_SISTEMA_1.getVal())

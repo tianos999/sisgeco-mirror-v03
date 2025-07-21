@@ -278,14 +278,7 @@ public class ControladorSeguridad {
             }
         }
     }
-
-//    public void setMygestionDelegate(sisgeco.seguridad.delegate.SeguridadDelegate mygestionDelegate) {
-//        this.mygestionDelegate = mygestionDelegate;
-//    }
-//
-//    public SeguridadDelegate getMygestionDelegate() {
-//        return mygestionDelegate;
-//    }
+    
     public EnviaMail getMensajero() {
         return mensajero;
     }

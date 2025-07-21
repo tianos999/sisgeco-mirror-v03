@@ -51,22 +51,20 @@ import sisgeco.seguridad.entity.TbUsuario;
  */
 @Repository
 public class TbReclamoFacade extends AbstractFacade<TbReclamo> implements TbReclamoFacadeLocal {
-
-    @Autowired
-    private ServicioListas servicioListas;    
-    @Autowired
-    private ServicioUsuario servicioUsuario;    
-    @Autowired
-    private TbQuejaFacadeLocal tbQuejaFacadeLocal;
-    @Autowired
-    private PlantillaServicio plantillaServicio;
-    @Autowired    
-    private EnviaMail mensajero;    
-
-    public TbReclamoFacade() {
-        super(TbReclamo.class);
-    }
-    
+	
+	@Autowired
+	private ServicioUsuario servicioUsuario;
+	@Autowired
+	private TbQuejaFacadeLocal tbQuejaFacadeLocal;
+	@Autowired
+	private PlantillaServicio plantillaServicio;
+	@Autowired    
+	private EnviaMail mensajero;
+	
+	public TbReclamoFacade() {
+	    super(TbReclamo.class);
+	}
+	    
     @Override
     public TableBeanBinding_Reclamo buscarReclamo(Session s, Long numReclamo)throws Exception{
         TableBeanBinding_Reclamo tableBeanBinding_Reclamo = null;
@@ -659,28 +657,6 @@ public class TbReclamoFacade extends AbstractFacade<TbReclamo> implements TbRecl
         if (tbReclamo == null) throw new ExceptionComercial("RECLAMO NO EXISTE.");
         if (Boolean.TRUE.equals(tbReclamo.getFlagTieneQueja()) && !Boolean.TRUE.equals(tbReclamo.getFlagQuejaAtendida())) throw new ExceptionComercial("RECLAMO " + tbReclamo.getIdCorrReclamo() + " TIENE LA QUEJA NÓ " + tbReclamo.getIdCorrQueja() + " EN CURSO");
     }
-    
-//    @Override
-//    public void finalizarProcesoQueja(Session s, TbQueja tbQueja, Parametro tipoFinalizacionQueja) {
-//        TbSeguimientoQuejas tbSeguimientoQuejas = new TbSeguimientoQuejas();
-//        tbSeguimientoQuejas.setTbQueja(tbQueja);
-//        tbSeguimientoQuejas.setFechaTareaRealizada(new Date());
-//        tbSeguimientoQuejas.setIdAreaActualT(Parametro.IdArea_FACTURACION.getVal());
-//        tbSeguimientoQuejas.setTareaAreaActual(tipoFinalizacionQueja.getDescripcion());
-//        tbSeguimientoQuejas.setIdAreaSiguienteT(Parametro.IdArea_CLIENTE.getVal());
-//        tbSeguimientoQuejas.setTareaAreaSiguiente("ARCHIVAR");
-//        tbSeguimientoQuejas.setFechaSeguimiento(new Date());
-//        tbSeguimientoQuejas.setIdUsuario(servicioUsuario.getDniUsuario());
-//        s.save(tbSeguimientoQuejas);
-//        tbQueja.setNumSeguimientoUlt(tbSeguimientoQuejas.getIdCorrSeguimientoQuejas().intValue());
-//        tbQueja.setFechaSeguimientoUlt(tbSeguimientoQuejas.getFechaSeguimiento());
-//        tbQueja.setIdEstadoQuejaT(Parametro.IdEstadoQueja_ATENDIDO.getVal());
-//        tbQueja.setFechaFinalizacionQueja(new Date());
-//        tbQueja.setTipoFinalizacionQueja(tipoFinalizacionQueja.getVal());
-//        tbQueja.setIdUsuarioFinalizacionQueja(servicioUsuario.getDniUsuario());
-//        s.merge(tbQueja);
-//        s.flush();
-//    }
     
     public void notificarPorCorreoFinalizacionReclamo(Session s, TbReclamo tbReclamo, Parametro tipoFinalizacionReclamo, Integer diasTrancurridosDesdeUltimaNotificacionResolucion, Date fecha, Boolean finalizacionAutomatica) throws Exception{
         if(Parametro.IdTipoFinalizacionReclamoT_PLAZO_IMPUGNACION_RESOLUCION_VENCIDO.equals(tipoFinalizacionReclamo)){

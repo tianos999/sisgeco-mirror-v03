@@ -76,7 +76,6 @@ import pojo.mac_TableBeanBinding_Recibos_x_Suministro;
 import pojo.mac_TableBeanBinding_buscarConvenio;
 import pojo.mac_TableBeanBinding_buscarSuministro_Avanzada;
 import seguridad.servicios.ServicioUsuario;
-import servicio.AmazonClienteServicio;
 import servicio.HuaweiClienteServicio;
 import servicio.ServicioListas;
 import sisgeco.mail.EnviaMail;
@@ -106,8 +105,6 @@ public class ConsultaMACDAO implements ConsultaMACDAOLocal {
   @Autowired
   private TbReclamoFacadeLocal tbReclamoFacadeLocal;
   @Autowired
-  private AmazonClienteServicio amazonClienteServicio;
-  @Autowired
   private HuaweiClienteServicio huaweiClienteServicio;
   @Autowired
   private EnviaMail mensajero;
@@ -117,7 +114,6 @@ public class ConsultaMACDAO implements ConsultaMACDAOLocal {
   private ServicioListas servicioListas;
   private static Logger verlog = LoggerFactory.getLogger(ConsultaMACDAO.class);
 
-  // **************************************************************************
   public void setTbServicioFacadeLocal(TbServicioFacadeLocal tbServicioFacadeLocal) {
     this.tbServicioFacadeLocal = tbServicioFacadeLocal;
   }

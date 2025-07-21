@@ -1,7 +1,3 @@
-/*
- * To change this template, choose Tools | Templates
- * and open the template in the editor.
- */
 package reclamos.business;
 
 import java.math.BigDecimal;
@@ -23,13 +19,11 @@ import org.hibernate.Transaction;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.stereotype.Repository;
 import org.springframework.stereotype.Service;
 
 import catastro.business.BussinessSuministro;
 import comercial.dao.entity.TbDiasNegociacionFacadeLocal;
 import comercial.dao.entity.TbLocalidadFacadeLocal;
-import comercial.dao.entity.TbParametrosFacadeLocal;
 import comercial.dao.entity.TbReciboFacturacionFacadeLocal;
 import comercial.dao.entity.TbReclamoFacadeLocal;
 import comercial.dao.entity.TbRecursoReconsideracionFacadeLocal;
@@ -99,7 +93,6 @@ import pojo.ObjetoNegociacion;
 import pojo.RecibosRefacturadosPorReclamo;
 import pojo.ReclamoParaNegociacion;
 import pojo.ResolucionParaNegociacion;
-import reclamos.dao.ReclamoDaoLocal;
 import seguridad.servicios.ServicioUsuario;
 import servicio.PlantillaServicio;
 import servicio.ServicioListas;
@@ -135,11 +128,7 @@ public class NegociacionBusiness implements NegociacionBusinessLocal {
 	@Autowired
 	private TbReciboFacturacionFacadeLocal tbReciboFacturacionFacadeLocal;
 	@Autowired
-	private ReclamoDaoLocal reclamoDaoLocal;
-	@Autowired
 	private AdministrarMedidorDAOLocal administrarMedidorDAOLocal;
-	@Autowired
-	private TbParametrosFacadeLocal tbParametrosFacadeLocal;
 	@Autowired
 	private EnviaMail mensajero;
 	@Autowired
@@ -3384,9 +3373,6 @@ public class NegociacionBusiness implements NegociacionBusinessLocal {
 			    cq.select(root).where(predicates.toArray(new Predicate[0]));
 
 			    listaTbNotificacion = s.createQuery(cq).getResultList();
-				
-				
-				
 				break;
 			}
 			transaccion.commit();

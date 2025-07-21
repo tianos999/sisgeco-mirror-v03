@@ -32,9 +32,6 @@ import comercial.entity.TbSuministro;
 import comercial.entity.TbSuministroTitular;
 import comercial.entity.TbSuministrosReciboDigital;
 import comercial.helper.Parametro;
-import static comercial.helper.Parametro.IdTipoServicioT_AGUA;
-import static comercial.helper.Parametro.IdTipoServicioT_AGUA_Y_DESAGUE;
-import static comercial.helper.Parametro.IdTipoServicioT_DESAGUE;
 import comercial.helper.ParametroErrores;
 import controlador.remoting.ControladorSOA;
 import controlmedidores.delegate.GestionDelegate;
@@ -62,7 +59,6 @@ import java.util.List;
 import java.util.Map;
 import java.util.StringTokenizer;
 import jakarta.annotation.PostConstruct;
-import jakarta.servlet.ServletOutputStream;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import mac.delegate.DelegateMAC;
@@ -80,11 +76,6 @@ import net.sf.json.JSONSerializer;
 import net.sf.json.JsonConfig;
 import net.sf.json.processors.DefaultDefaultValueProcessor;
 import net.sf.json.processors.JsonValueProcessor;
-import org.apache.poi.ss.usermodel.Cell;
-import org.apache.poi.ss.usermodel.Row;
-import org.apache.poi.ss.usermodel.Sheet;
-import org.apache.poi.ss.usermodel.Workbook;
-import org.apache.poi.xssf.usermodel.XSSFWorkbook;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -94,7 +85,6 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.ResponseBody;
 import org.springframework.web.multipart.MultipartFile;
-import otass.pojo.Ota_TableBeanBinding_Excel;
 import pojo.AmbitoTarifarioCategoriaVolumenesAsignados_TO;
 import pojo.CronogramaFacturacion;
 import pojo.DatosSuministroReciboDigital;
@@ -136,21 +126,6 @@ import to.TO_ReciboFacturacion;
 import to.TO_Respuesta;
 import to.TO_SuministroCargos;
 import to.TO_SuministroHeader;
-
-import org.apache.pdfbox.pdmodel.PDDocument;
-import org.apache.pdfbox.pdmodel.PDPage;
-
-import jakarta.servlet.ServletException;
-import jakarta.servlet.annotation.WebServlet;
-import jakarta.servlet.http.HttpServlet;
-import jakarta.servlet.http.HttpServletRequest;
-import jakarta.servlet.http.HttpServletResponse;
-import java.io.File;
-import java.io.FileInputStream;
-import java.io.IOException;
-import java.math.BigInteger;
-import java.util.ArrayList;
-import java.util.List;
 import org.apache.pdfbox.util.PDFMergerUtility;
 import pojo.InfoSuministroReciboDigital;
 import pojo.TableBeanBinding_Reclamo;
@@ -747,18 +722,6 @@ public class ControladorFacturacion {
                     to_Categoria.setDescripcion(tbCategoria.getDescripcionCategoria());
                     to_Categoria.setIdClaseUnidUso(tbCategoria.getIdClaseUnidadUsoT());
                     to_Categoria.setDescClaseUnidUso(JSONObject.fromObject(servicioFiltroListas.getClaseUnidUso(servicioListas.getListaClaseUnidadUso(), tbCategoria.getIdClaseUnidadUsoT())).getString("descripcion"));
-//                    TbCategoriaVolumenMinimo tbCategoriaVolumenMinimo = tbCategoria.getTbCategoriaVolumenMinimo();
-//                    if (tbCategoriaVolumenMinimo != null) {
-//                        to_Categoria.setVolumenMinimo(tbCategoriaVolumenMinimo.getVolumenMinimo());
-//                    }
-//                    List<TbCategoriaVolumenesAsignados> listTbCategoriaVolumenesAsignados = delegateFacturacion.buscarCategoriaVolAsigPorCat(tbCategoria.getIdCorrCategoria());
-//                    if (listTbCategoriaVolumenesAsignados != null) {
-//                        String volumenesAsignados = "";
-//                        for (TbCategoriaVolumenesAsignados TbCategoriaVolumenesAsignados : listTbCategoriaVolumenesAsignados) {
-//                            volumenesAsignados = String.valueOf(TbCategoriaVolumenesAsignados.getVolumenAsignado()).concat(!volumenesAsignados.isEmpty() ? " , " + volumenesAsignados : "");
-//                        }
-//                        to_Categoria.setVolumenesAsignados(volumenesAsignados);
-//                    }
                     ListTO_Categoria.add(to_Categoria);
                 }
                 respuesta.setId(TO_Respuesta.EXITO);
@@ -5032,7 +4995,6 @@ public class ControladorFacturacion {
                 respuesta.setMensaje("NO CUENTA CON SERVICIOS SOLICITADOS");
                 respuesta.setData("");
             } else if (lista.get(0).getTbServicio().getNumServicio() == Parametro.SERVICIO_DevolucionDePagoCheque.getInt()) {
-                //Boolean esSolicitudDevolucion = lista.get(0).getTbServicio().getNumServicio() == Parametro.SERVICIO_DevolucionDePagoCheque.getInt() || lista.get(0).getTbServicio().getNumServicio() == Parametro.SERVICIO_DevolucionDePagoCompensacion.getInt();
                 respuesta.setId(TO_Respuesta.EXITO);
                 respuesta.setMensaje("SE ENCONTRÓ SOLICITUD DE DEVOLUCION");
                 objeto.put("numInscripcion", tbSolicitudServicio.getTbSuministro() == null ? null : tbSolicitudServicio.getTbSuministro().getNumInscripcion());
@@ -5161,67 +5123,6 @@ public class ControladorFacturacion {
             int idPeriodoAnio = Util_Request.getInt(request, "idPeriodoAnio"); 
             int idProvincia = Util_Request.getInt(request, "idProvincia"); 
             Date horaInicio = Calendar.getInstance().getTime();
-
-            // 1  
-//            List<Desabastecimientos> listaSuministrosObservados = delegateFacturacion.verificarSuministrosParaDesabastecimientos(idPeriodoMes, idPeriodoAnio, idProvincia, archivo);
-//            if(!listaSuministrosObservados.isEmpty()){
-//                System.out.println("listaSuministrosObservados NO isEmpty");
-//                rpta.setId(TO_Respuesta.FRACASO); 
-//                rpta.setData(JSONSerializer.toJSON(listaSuministrosObservados).toString());
-//                rpta.setMensaje("SE ENCONTRO " + listaSuministrosObservados.size() + " SUMINISTRO(S) OBSERVADO(S)");                                        
-//            }else{                
-//                System.out.println("listaSuministrosObservados isEmpty");
-//                List<Desabastecimientos> listaDesabastecimientos = delegateFacturacion.cargarDesabastecimientos(idPeriodoMes, idPeriodoAnio, idProvincia, archivo);
-//                rpta.setId(TO_Respuesta.EXITO); 
-//                rpta.setData(JSONSerializer.toJSON(listaDesabastecimientos).toString());
-//                rpta.setMensaje("SE CARGARON CORRECTAMENTE " + listaDesabastecimientos.size() + " DESABASTECIMIENTOS");       
-//            }
-              
-            // 2
-//            Object[] listaConCodigo = delegateFacturacion.cargarDesabastecimientos2(idPeriodoMes, idPeriodoAnio, idProvincia, archivo);
-//            Integer codigo = (Integer) listaConCodigo[0];
-//            List<Desabastecimientos> lista = (List<Desabastecimientos>) listaConCodigo[1];
-//            if(codigo == 1){ // HAY SUMINISTROS OBSEVADOS 
-//                System.out.println("hay SuministrosObservados");  
-//                rpta.setId(TO_Respuesta.FRACASO); 
-//                rpta.setData(JSONSerializer.toJSON(lista).toString());
-//                rpta.setMensaje("SE ENCONTRO " + lista.size() + " SUMINISTRO(S) OBSERVADO(S)");                                        
-//            }else{                
-//                System.out.println("no hay SuministrosObservados");                 
-//                rpta.setId(TO_Respuesta.EXITO); 
-//                rpta.setData(JSONSerializer.toJSON(lista).toString());
-//                rpta.setMensaje("SE CARGARON CORRECTAMENTE " + lista.size() + " DESABASTECIMIENTOS");                       
-//            }
-
-            // 3 
-//            List<Desabastecimientos> listaSuministrosObservados = delegateFacturacion.verificarSuministrosParaDesabastecimientos(idPeriodoMes, idPeriodoAnio, idProvincia, archivo);
-//            if(!listaSuministrosObservados.isEmpty()){
-//                System.out.println("listaSuministrosObservados NO es vacio");
-//                rpta.setId(TO_Respuesta.FRACASO); 
-//                rpta.setData(JSONSerializer.toJSON(listaSuministrosObservados).toString());
-//                rpta.setMensaje("SE ENCONTRO " + listaSuministrosObservados.size() + " SUMINISTRO(S) OBSERVADO(S)");                                        
-//            }else{                
-//                System.out.println("listaSuministrosObservados es vacio");
-//                List<Desabastecimientos> listaDesabastecimientos = delegateFacturacion.cargarDesabastecimientos3(idPeriodoMes, idPeriodoAnio, idProvincia, archivo);                
-//                rpta.setId(TO_Respuesta.EXITO); 
-//                rpta.setData(JSONSerializer.toJSON(listaDesabastecimientos).toString());
-//                rpta.setMensaje("SE CARGARON CORRECTAMENTE " + listaDesabastecimientos.size() + " DESABASTECIMIENTOS");       
-//            }
-            
-            //4  
-//            List<Desabastecimientos> listaSuministrosObservados = delegateFacturacion.verificarSuministrosParaDesabastecimientos2(idPeriodoMes, idPeriodoAnio, idProvincia, archivo);  
-//            if(listaSuministrosObservados != null && !listaSuministrosObservados.isEmpty()){
-//                System.out.println("listaSuministrosObservados NO es vacio");
-//                rpta.setId(TO_Respuesta.FRACASO); 
-//                rpta.setData(JSONSerializer.toJSON(listaSuministrosObservados).toString());
-//                rpta.setMensaje("SE ENCONTRO " + listaSuministrosObservados.size() + " SUMINISTRO(S) OBSERVADO(S)");                                        
-//            }else{                
-//                System.out.println("listaSuministrosObservados es vacio");
-//                List<Desabastecimientos> listaDesabastecimientos = delegateFacturacion.cargarDesabastecimientos3(idPeriodoMes, idPeriodoAnio, idProvincia, archivo);                
-//                rpta.setId(TO_Respuesta.EXITO); 
-//                rpta.setData(JSONSerializer.toJSON(listaDesabastecimientos).toString());
-//                rpta.setMensaje("SE CARGARON CORRECTAMENTE " + listaDesabastecimientos.size() + " DESABASTECIMIENTOS");       
-//            }
             
             // 5
             Object[] listaConCodigo = delegateFacturacion.cargarDesabastecimientos4(idPeriodoMes, idPeriodoAnio, idProvincia, archivo);

@@ -316,20 +316,6 @@ public class BussinessFactibilidad implements BussinessFactibilidadLocal {
         return lista;
     }
 
-//    @Override
-//    public TbSolicitudServicioTipoUso buscarTbSolicitudServicioTipoUso(TbSolicitudServicioTipoUsoPK tbSolicitudServicioTipoUsoPK) throws Exception {
-//        TbSolicitudServicioTipoUso lista = null;
-//        Session s = null;
-//        try {
-//            s = Sesion.getSesionComercial();
-//            lista = this.administrarFactibilidadDAOLocal.buscarTbSolicitudServicioTipoUso(s, tbSolicitudServicioTipoUsoPK);
-//        } finally {
-//            Sesion.cerrarSession(s);
-//        }
-//        return lista;
-//    }
-
-
     @Override
     public List<TbMaterialConexion> getTodosMateriales() throws Exception {
         List<TbMaterialConexion> lista = new ArrayList<TbMaterialConexion>();

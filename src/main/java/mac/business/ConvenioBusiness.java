@@ -91,7 +91,6 @@ import comercial.helper.Sesion;
 import exceptions.ExceptionComercial;
 import exceptions.ExceptionConvenio;
 import facturacion.dao.AdministrarReciboDAOLocal;
-import facturacion.dao.AdministrarTablasDAOLocal;
 import helper.Fecha;
 import helper.Funciones;
 import helper.ImporteDetalle;
@@ -186,8 +185,6 @@ public class ConvenioBusiness implements ConvenioBusinessLocal {
 	private TbReclamoFacadeLocal tbReclamoFacadeLocal;
 	@Autowired
 	private TbSuministroFacadeLocal tbSuministroFacadeLocal;
-	@Autowired
-	private AdministrarTablasDAOLocal administrarTablasDAOLocal;
 	@Autowired
 	private BeanBindingCatastroDAOLocal beanBindingCatastroDAOLocal;
 	@Autowired
@@ -4172,10 +4169,7 @@ public class ConvenioBusiness implements ConvenioBusinessLocal {
 			respuestaData.setSaldoSuministro(tbSuministroFacadeLocal.getSaldoSuministroCtaCte(session, numInscripcion));
 			respuestaData.setDiferenciaSaldoDeuda(
 					(respuestaData.getTotalDeuda().subtract(respuestaData.getSaldoSuministro())).abs());
-			// TbParametros parametro = administrarTablasDAOLocal.obtenerParametro(session,
-			// "MAXIMO_TAMANO_ARCHIVO_SUBIR_MB");
 			String tamMaxMb = servicioParametros.getParametro("MAXIMO_TAMANO_ARCHIVO_SUBIR_MB");
-			// verlog.info("tamMaxMb: " + tamMaxMb);
 			respuestaData.setMaximoTamanoArchivoSubirMB(Integer.parseInt(tamMaxMb));
 			if (respuestaData.getListaReciboFacturacion().isEmpty()
 					&& respuestaData.getListaConveniosActivos().isEmpty())

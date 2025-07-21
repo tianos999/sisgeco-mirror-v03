@@ -1,7 +1,3 @@
-/*
- * To change this template, choose Tools | Templates
- * and open the template in the editor.
- */
 package controlador;
 
 /**
@@ -32,7 +28,6 @@ import comercial.entity.TbReciboFacturacion;
 import comercial.entity.TbReclamo;
 import comercial.entity.TbSuministro;
 import comercial.helper.Parametro;
-import static comercial.helper.Parametro.IdTipoServicioCortar_AGUA;
 import controlmedidores.delegate.GestionDelegate;
 import exceptions.ExceptionAdministrarPagos;
 import exceptions.ExceptionAdministrarSuministro;
@@ -135,8 +130,6 @@ public class ControladorCobranza {
     private DelegateCatastro delegateCatastro;
     @Autowired
     private ServicioUsuario serviUsuario;
-    @Autowired
-    private ServicioListas servicioListas;
     @Autowired
     private DelegateMedicion delegateMedicion;
     private DelegateCAS delegateCAS;

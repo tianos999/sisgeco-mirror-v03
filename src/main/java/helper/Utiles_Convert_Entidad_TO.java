@@ -214,6 +214,14 @@ public class Utiles_Convert_Entidad_TO {
 
     public Utiles_Convert_Entidad_TO() {
     }
+    
+    public void setServicioListas(ServicioListas servicioListas) {
+        Utiles_Convert_Entidad_TO.servicioListas = servicioListas;
+    }
+
+    public ServicioListas getServicioListas() {
+        return servicioListas;
+    }
 
     public GestionDelegate getDelegateControlMedidores() {
         return delegateControlMedidores;
@@ -237,14 +245,6 @@ public class Utiles_Convert_Entidad_TO {
 
     public void setServicioDescObjetoTipo(ServicioDescObjetoTipo servicioDescObjetoTipo) {
         Utiles_Convert_Entidad_TO.servicioDescObjetoTipo = servicioDescObjetoTipo;
-    }
-
-    public void setServicioListas(ServicioListas servicioListas) {
-        Utiles_Convert_Entidad_TO.servicioListas = servicioListas;
-    }
-
-    public ServicioListas getServicioListas() {
-        return servicioListas;
     }
 
     public void setAdministrarSuministroDAOLocal(AdministrarSuministroDAOLocal administrarSuministroDAOLocal) {
@@ -1826,8 +1826,6 @@ public class Utiles_Convert_Entidad_TO {
                     totrp.setIdTipoDiasTReclamo(tbTipoReclamoProblema.getIdTipoDiasT2() == null || tbTipoReclamoProblema.getIdTipoDiasT2().isEmpty() ? "-1" : tbTipoReclamoProblema.getIdTipoDiasT2());
                     totrp.setDescTipoDiasTReclamo(tbTipoReclamoProblema.getIdTipoDiasT2() == null || tbTipoReclamoProblema.getIdTipoDiasT2().isEmpty() ? "TIPO PLAZO NO DEFINIDO" : Parametro.getTipoDias(tbTipoReclamoProblema.getIdTipoDiasT2()).getDescripcion());
                     totrp.setIdTipoReclamoT(tbTipoReclamoProblema.getIdTipoReclamoT());
-                    //totrp.setIdTipoProblemaT(tbTipoReclamoProblema.getIdTipoProblemaT());
-                    //totrp.setDescTipoProblemaT(ServicioListas.descripcionIdObjetoTipo(servicioListas.getListaObjetoTipo(Parametro.idTablaTipo_TIPO_PROBLEMA.getVal()), tbTipoReclamoProblema.getIdTipoProblemaT()));                                        
                     tol.add(totrp);
                 }
             }

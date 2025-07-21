@@ -392,7 +392,7 @@ public class IncidenciasBusiness implements IncidenciasBusinessLocal {
             if(emailZonal.length()> 0) if (!mensajero.sendEmailDesdeNuevoCorreo(emailZonal, passwordZonal, Constantes.CORREO_TEST_PK, tituloEmailAMac, mensaje, null, null, null, null)) throw new ExceptionComercial("OCURRIÓ UN PROBLEMA AL ENVIAR CORREO");            
 
         } catch (Exception ex) {
-            System.out.println("Exception_enviarIncidenciaPorEmail: " + ex.toString());            
+            System.out.println("Exception_enviarIncidenciaPorEmail: " + ex.toString());
             throw ex;        
         }                
     }
