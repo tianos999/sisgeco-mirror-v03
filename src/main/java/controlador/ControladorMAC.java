@@ -376,8 +376,9 @@ import to.TO_ValeGuiaRemision;
 @RequestMapping("/seguridadComercial")
 public class ControladorMAC {
 
+  /*
     @Resource(name = "archivos")
-    private Properties propArchivos;
+    private Properties propArchivos;*/
 
     private DelegateRecaudacion delegateRecaudacion;
 
@@ -547,7 +548,7 @@ public class ControladorMAC {
         switch (numArchivo) {
             case 9001: {
                 nombrePropiedad = "formato.convenio_encargatura";
-                nombreArchivo = propArchivos.getProperty(nombrePropiedad);
+                //nombreArchivo = propArchivos.getProperty(nombrePropiedad);
                 break;
             }
             default:
