@@ -17,7 +17,7 @@ RUN curl -O https://downloads.apache.org/tomcat/tomcat-10/v10.1.24/bin/apache-to
 RUN rm -rf $CATALINA_HOME/webapps/*
 
 # Copia el WAR generado por Maven al directorio webapps de Tomcat
-COPY target/SistemaComercialEPS.war $CATALINA_HOME/webapps/ROOT.war
+COPY SISGECOPRODUCCION/SistemaComercialEPS.war $CATALINA_HOME/webapps/ROOT.war
 
 # Puerto pero se puede cambiar
 EXPOSE 8080
