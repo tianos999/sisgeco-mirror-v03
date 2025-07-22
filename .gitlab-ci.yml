@@ -19,6 +19,7 @@ UPD_Desarrollo:
     - sudo git pull origin dev
   only:
     - dev
+  when: manual
 
 Construyendo_Jar:
   stage: desarrollo_jar
@@ -33,6 +34,7 @@ Construyendo_Jar:
     #- sudo python3 sonar.py
   only:
     - dev
+  when: manual
 
 Docker_Run:
   stage: desarrollo_docker
@@ -50,7 +52,7 @@ Docker_Run:
     - docker run --name dev-migracion -d -p 8080:8080 dev-migracion:latest
   only:
     - dev
-
+  when: manual
 
 #ENTORNO DE QA
 UPD_QA:
@@ -64,6 +66,7 @@ UPD_QA:
     - sudo git pull origin qa
   only:
     - qa
+  when: manual
 
 Construyendo_Jar_QA:
   stage: qa_jar
@@ -76,6 +79,7 @@ Construyendo_Jar_QA:
     - sudo mvn clean package
   only:
     - qa
+  when: manual
 
 Docker_Run_QA:
   stage: qa_docker
@@ -93,6 +97,7 @@ Docker_Run_QA:
     - docker run --name qa-migracion -d -p 8085:8085 qa-migracion:latest
   only:
     - qa
+  when: manual
 
 #ENTORNO DE UAT
 UPD_UAT:
