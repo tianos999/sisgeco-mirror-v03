@@ -120,7 +120,7 @@ public class ProblemaDao implements ProblemaDaoLocal {
 			s.flush();
 			if (tbProblemaDocumentosAdjuntos != null && tbProblemaDocumentosAdjuntos.getUrl() != null) {
 				tbProblemaDocumentosAdjuntos.setTbProblema(tbProblema); // tbProblemaDocumentosAdjuntos.setIdCorrTbProblemas(tbProblema.getIdCorrTbProblemas());
-				s.save(tbProblemaDocumentosAdjuntos);
+				s.persist(tbProblemaDocumentosAdjuntos);
 				s.flush();
 			}
 			derivarProblemaDespuesDeRegistrar(s, tbProblema, tbProblemaSolicitante.getEmail());

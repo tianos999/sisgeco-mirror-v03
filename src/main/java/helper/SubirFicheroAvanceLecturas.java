@@ -1,11 +1,8 @@
-/*
- * To change this template, choose Tools | Templates
- * and open the template in the editor.
- */
 package helper;
 
 import java.io.Serializable;
 import org.apache.commons.fileupload.FileItem;
+import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
 import pojo.LevantaLecturaRechazo;
 
@@ -13,9 +10,11 @@ import pojo.LevantaLecturaRechazo;
  *
  * @author kelly
  */
+@Service
 public class SubirFicheroAvanceLecturas implements Serializable {
-
-    private MultipartFile archivoSubirFicheroAvanceLecturas;
+	
+	private static final long serialVersionUID = 1L;
+	private MultipartFile archivoSubirFicheroAvanceLecturas;
     private boolean subidaExitosa;
     private FileItem fileItem;
     private String nombreNeoFile;

@@ -70,29 +70,29 @@ import to.TO_Ubigeo;
  */
 @Service
 public class Listas {
-
-    @Autowired
-    private ConsultasListasDAOLocal consultasDAOLocal;
-    @Autowired
-    private ServicioListas servicioListas;
-    @Autowired
-    private ServicioUsuario servicioUsuario;
-    @Autowired
-    private TbCisternaPlacasFacadeLocal tbCisternaPlacasFacadeLocal;
-    @Autowired
-    private TbUbigeoFacadeLocal tbUbigeoFacadeLocal;
-    @Autowired
-    private TbMotivoNotaFacadeLocal tbMotivoNotaFacadeLocal;
-    @Autowired
-    private TbProyectoOtassFacadeLocal tbProyectoOtassFacadeLocal;
-    @Autowired
-    private TbProyectoOtassZonalFacadeLocal tbProyectoOtassZonalFacadeLocal;
-    @Autowired
-    private TbProyectoOtassPersonalFacadeLocal tbProyectoOtassPersonalFacadeLocal;
-    @Autowired
-    private TbProyectoOtassPersonalMetaFacadeLocal tbProyectoOtassPersonalMetaFacadeLocal;
-    
-    private static Logger verlog = LoggerFactory.getLogger(Listas.class);
+	
+	private static Logger verlog = LoggerFactory.getLogger(Listas.class);
+	
+	@Autowired
+	private ConsultasListasDAOLocal consultasDAOLocal;
+	@Autowired
+	private ServicioListas servicioListas;
+	@Autowired
+	private ServicioUsuario servicioUsuario;
+	@Autowired
+	private TbCisternaPlacasFacadeLocal tbCisternaPlacasFacadeLocal;
+	@Autowired
+	private TbUbigeoFacadeLocal tbUbigeoFacadeLocal;
+	@Autowired
+	private TbMotivoNotaFacadeLocal tbMotivoNotaFacadeLocal;
+	@Autowired
+	private TbProyectoOtassFacadeLocal tbProyectoOtassFacadeLocal;
+	@Autowired
+	private TbProyectoOtassZonalFacadeLocal tbProyectoOtassZonalFacadeLocal;
+	@Autowired
+	private TbProyectoOtassPersonalFacadeLocal tbProyectoOtassPersonalFacadeLocal;
+	@Autowired
+	private TbProyectoOtassPersonalMetaFacadeLocal tbProyectoOtassPersonalMetaFacadeLocal;
 
     public List<TbCategoria> obtenerListaCategorias_E() {
         List<TbCategoria> lista = null;

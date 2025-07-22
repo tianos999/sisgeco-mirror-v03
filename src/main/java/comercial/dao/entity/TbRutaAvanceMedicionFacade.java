@@ -33,7 +33,7 @@ public class TbRutaAvanceMedicionFacade extends AbstractFacade<TbRutaAvanceMedic
 				and tbRutaAvanceMedicionPK.idPeriodoAnio = :idPeriodoAnio 
 				and tbRutaAvanceMedicionPK.idPeriodoMes = :idPeriodoMes""";
             
-            Query criteria = s.createQuery(hql, TbRutaAvanceMedicion.class)
+            Query<TbRutaAvanceMedicion> criteria = s.createQuery(hql, TbRutaAvanceMedicion.class)
         		.setParameter("tbRutaAvanceMedicionPK.idProvinciaCiclo", tbRutaAvanceMedicionPK.getIdProvinciaCiclo())
         		.setParameter("tbRutaAvanceMedicionPK.idDistritoCiclo", tbRutaAvanceMedicionPK.getIdDistritoCiclo())
         		.setParameter("tbRutaAvanceMedicionPK.idCiclo", tbRutaAvanceMedicionPK.getIdCiclo())
@@ -41,7 +41,7 @@ public class TbRutaAvanceMedicionFacade extends AbstractFacade<TbRutaAvanceMedic
         		.setParameter("tbRutaAvanceMedicionPK.idPeriodoAnio", tbRutaAvanceMedicionPK.getIdPeriodoAnio())
         		.setParameter("tbRutaAvanceMedicionPK.idPeriodoMes", tbRutaAvanceMedicionPK.getIdPeriodoMes());
             
-            tbRutaAvanceMedicion = (TbRutaAvanceMedicion) criteria.uniqueResult();
+            tbRutaAvanceMedicion = criteria.uniqueResult();
             
         } catch (RuntimeException re) {
             throw re;
@@ -56,19 +56,19 @@ public class TbRutaAvanceMedicionFacade extends AbstractFacade<TbRutaAvanceMedic
         String hql = """
 			from TbRutaAvanceMedicion 
 			where tbRutaAvanceMedicionPK.idCiclo = :tbRutaAvanceMedicionPK.idCiclo 
-			and tbRutaAvanceMedicionPK.idProvinciaCiclo = :tbRutaAvanceMedicionPK.idProvinciaCiclo 
-			and tbRutaAvanceMedicionPK.idDistritoCiclo = :tbRutaAvanceMedicionPK.idDistritoCiclo 
-			and tbRutaAvanceMedicionPK.idPeriodoAnio = :tbRutaAvanceMedicionPK.idPeriodoAnio 
-			and tbRutaAvanceMedicionPK.idPeriodoMes = :tbRutaAvanceMedicionPK.idPeriodoMes
+			and tbRutaAvanceMedicionPK.idProvinciaCiclo = :idProvinciaCiclo 
+			and tbRutaAvanceMedicionPK.idDistritoCiclo = :idDistritoCiclo 
+			and tbRutaAvanceMedicionPK.idPeriodoAnio = :idPeriodoAnio 
+			and tbRutaAvanceMedicionPK.idPeriodoMes = :idPeriodoMes
 			order by idSector, tbRutaAvanceMedicionPK.numCorrRutaLectura
     		""";
         
-        Query criteria = s.createQuery(hql, TbRutaAvanceMedicion.class)
-    		.setParameter("tbRutaAvanceMedicionPK.idCiclo", tbRutaAvanceMedicionPK.getIdCiclo())
-    		.setParameter("tbRutaAvanceMedicionPK.idProvinciaCiclo", tbRutaAvanceMedicionPK.getIdProvinciaCiclo())
-    		.setParameter("tbRutaAvanceMedicionPK.idDistritoCiclo", tbRutaAvanceMedicionPK.getIdDistritoCiclo())
-    		.setParameter("tbRutaAvanceMedicionPK.idPeriodoAnio", tbRutaAvanceMedicionPK.getIdPeriodoAnio())
-    		.setParameter("tbRutaAvanceMedicionPK.idPeriodoMes", tbRutaAvanceMedicionPK.getIdPeriodoMes());
+        Query<TbRutaAvanceMedicion> criteria = s.createQuery(hql, TbRutaAvanceMedicion.class)
+    		.setParameter("idCiclo", tbRutaAvanceMedicionPK.getIdCiclo())
+    		.setParameter("idProvinciaCiclo", tbRutaAvanceMedicionPK.getIdProvinciaCiclo())
+    		.setParameter("idDistritoCiclo", tbRutaAvanceMedicionPK.getIdDistritoCiclo())
+    		.setParameter("idPeriodoAnio", tbRutaAvanceMedicionPK.getIdPeriodoAnio())
+    		.setParameter("idPeriodoMes", tbRutaAvanceMedicionPK.getIdPeriodoMes());
         
         listaRutas = criteria.list();
         return listaRutas;

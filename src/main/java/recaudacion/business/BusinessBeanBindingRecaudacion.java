@@ -1,7 +1,3 @@
-/*
- * To change this template, choose Tools | Templates
- * and open the template in the editor.
- */
 package recaudacion.business;
 
 import java.io.BufferedWriter;
@@ -32,7 +28,6 @@ import org.hibernate.type.StandardBasicTypes;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.stereotype.Repository;
 import org.springframework.stereotype.Service;
 
 import alertas.dao.AdministrarAlertasDAO;
@@ -1884,7 +1879,7 @@ public class BusinessBeanBindingRecaudacion implements BusinessBeanBindingRecaud
 			}
 			if (flagAnular && !tbReciboColateral.getFlagArchivoGenerado()) {
 				tbReciboColateral.setIdEstadoReciboT(Parametro.IdEstadoPagoRF_ANULADO.getInt());
-				s.update(tbReciboColateral);
+				s.merge(tbReciboColateral);
 				TbSolicitudServicio solicitudServicio = tbReciboColateral.getTbSolicitudServicio();
 				if (solicitudServicio != null) {
 					solicitudServicio.setIdEstadoAtencionT(Parametro.IdEstadoAtencionSolicitudT_ANULADO.getVal());
@@ -1894,7 +1889,7 @@ public class BusinessBeanBindingRecaudacion implements BusinessBeanBindingRecaud
 					solicitudServicio.setMotivoAnulacion(
 							"CIERRE DE OFICINA Nro " + tbOficinaRecaudacion.getIdCorrOficinaRecaudacion() + " DEL DÍA "
 									+ new Fecha(fechaAutorizadaCierre).getFecha());
-					s.update(solicitudServicio);
+					s.merge(solicitudServicio);
 					anularReaperturaCorte(s, solicitudServicio);
 					anularCorteAPeticion(s, solicitudServicio);
 					pasandoContratoAPrecontrato(s, solicitudServicio);
@@ -1919,7 +1914,7 @@ public class BusinessBeanBindingRecaudacion implements BusinessBeanBindingRecaud
 						.obtenerUltimoProgramaCorteSuministro(s, tbSuministro);
 				if (tbProgramaCorteDetalle != null && tbProgramaCorteDetalle.getFechaEjecucion() != null) {
 					tbProgramaCorteDetalle.setFlagRegularizar(Boolean.FALSE);
-					s.update(tbProgramaCorteDetalle);
+					s.merge(tbProgramaCorteDetalle);
 				}
 			}
 
@@ -1937,7 +1932,7 @@ public class BusinessBeanBindingRecaudacion implements BusinessBeanBindingRecaud
 				tbCorteServicioPeticion.setFechaAnulacion(new Date());
 				tbCorteServicioPeticion.setUsuarioAnulacion(servicioUsuario.getDniUsuario());
 				tbCorteServicioPeticion.setMotivoAnulacion("ANULACION DE CORTE PENDIENTE");
-				s.update(tbCorteServicioPeticion);
+				s.merge(tbCorteServicioPeticion);
 			}
 		}
 	}
@@ -1949,7 +1944,7 @@ public class BusinessBeanBindingRecaudacion implements BusinessBeanBindingRecaud
 //        tbSolicitudServicioConvenio.setFechaAnulacion(new Date());
 //        tbSolicitudServicioConvenio.setUsuarioAnulacion(servicioUsuario.getDniUsuario());
 //        tbSolicitudServicioConvenio.setMotivoAnulacion(motivoAnulacion);
-		s.update(tbSolicitudServicioConvenio);
+		s.merge(tbSolicitudServicioConvenio);
 	}
 
 	private boolean contieneCorteAguaPeticion(Collection<TbSolicitudServiciosSolicitados> collection) {
@@ -2023,7 +2018,7 @@ public class BusinessBeanBindingRecaudacion implements BusinessBeanBindingRecaud
 		 * Parametro.IdEstadoPagoN_ANULADO.getInt()); TbReciboColateral tbColateral =
 		 * tbNota.getTbReciboColateral();
 		 * tbColateral.setIdEstadoReciboT(Parametro.IdEstadoPagoRC_PENDIENTE.getInt());
-		 * s.update(tbNota); s.update(tbColateral); if (tbColateral.getNumInscripcion()
+		 * s.merge(tbNota); s.merge(tbColateral); if (tbColateral.getNumInscripcion()
 		 * != null) {
 		 * bussinessSolicitudesLocal.registrarAnulacionRecibo_CuentaCorriente(s,
 		 * tbColateral); }
@@ -2049,7 +2044,7 @@ public class BusinessBeanBindingRecaudacion implements BusinessBeanBindingRecaud
 				+ now.getFecha() + ".");
 		tbConvenio.setIdUsuarioAnulado(operador.getIdUsuario());
 		tbConvenio.setNombreUsuarioAnulado(operador.getNombreCalculado());
-		s.update(tbConvenio);
+		s.merge(tbConvenio);
 		/* INICIO REVERTIR RECIBOS DEL CONVENIO A SU ESTADO ORIGINAL */
 		List<TbConvenioRecibos> listaConvenioRecibos = new ArrayList<TbConvenioRecibos>(
 				tbConvenio.getTbConvenioRecibosCollection());
@@ -2083,7 +2078,7 @@ public class BusinessBeanBindingRecaudacion implements BusinessBeanBindingRecaud
 					convAnul.setNombreUsuarioAnulado(null);
 					convAnul.setIdMotivoAnulacionConvenioT(null);
 					convAnul.setObservacionesAnulacionConvenio(null);
-					s.update(convAnul);
+					s.merge(convAnul);
 					revertirEstadoRecibosDeConvenioAnulado(s,
 							new ArrayList<TbConvenioRecibos>(convAnul.getTbConvenioRecibosCollection()));
 					registrarReversionConvenioAnuladoCtaCte(s, convAnul);
@@ -2123,27 +2118,27 @@ public class BusinessBeanBindingRecaudacion implements BusinessBeanBindingRecaud
 							compareMontos > 0 ? Parametro.IdEstadoPagoRF_PAGO_PARCIAL_CONVENIO.getShort()
 									: Parametro.IdEstadoPagoRF_PENDIENTE_CONVENIO.getShort());
 					recfac.setFlagEnConvenio(true);
-					s.update(recfac);
+					s.merge(recfac);
 				}
 				if (reccol != null) {
 					reccol.setIdEstadoReciboT(
 							compareMontos > 0 ? Parametro.IdEstadoPagoRC_PAGO_PARCIAL_CONVENIO.getLong()
 									: Parametro.IdEstadoPagoRC_PENDIENTE_CONVENIO.getLong());
 					reccol.setFlagEnConvenio(true);
-					s.update(reccol);
+					s.merge(reccol);
 				}
 				if (nota != null) {
 					nota.setIdEstadoNotaT(compareMontos > 0 ? Parametro.IdEstadoPagoN_PAGO_PARCIAL_CONVENIO.getShort()
 							: Parametro.IdEstadoPagoN_PENDIENTE_CONVENIO.getShort());
 					nota.setFlagEnConvenio(true);
-					s.update(nota);
+					s.merge(nota);
 				}
 				if (notcob != null) {
 					notcob.setIdEstadoReciboT(
 							compareMontos > 0 ? Parametro.IdEstadoNotaCobranza_PAGO_PARCIAL_CONVENIO.getShort()
 									: Parametro.IdEstadoNotaCobranza_PENDIENTE_CONVENIO.getShort());
 					notcob.setFlagEnConvenio(true);
-					s.update(notcob);
+					s.merge(notcob);
 				}
 			}
 		}
@@ -2185,7 +2180,7 @@ public class BusinessBeanBindingRecaudacion implements BusinessBeanBindingRecaud
 			corrienteDetalle_anulacion.setMontoAbono(montoAbono);
 			corrienteDetalle_anulacion.setMontoSaldo(montoSaldoCtaCte.subtract(montoAbono));
 			corrienteDetalle_anulacion.setTbConvenio(tbConvenio);
-			s.save(corrienteDetalle_anulacion);
+			s.persist(corrienteDetalle_anulacion);
 		}
 	}
 
@@ -2260,7 +2255,7 @@ public class BusinessBeanBindingRecaudacion implements BusinessBeanBindingRecaud
 		Session s = null;
 		try {
 			s = Sesion.getSesionComercial();
-			s.save(supervisor);
+			s.persist(supervisor);
 			s.flush();
 
 		} finally {
@@ -2274,7 +2269,7 @@ public class BusinessBeanBindingRecaudacion implements BusinessBeanBindingRecaud
 		Session s = null;
 		try {
 			s = Sesion.getSesionComercial();
-			s.update(supervisor);
+			s.merge(supervisor);
 			s.flush();
 		} finally {
 			Sesion.cerrarSession(s);
@@ -2499,7 +2494,7 @@ public class BusinessBeanBindingRecaudacion implements BusinessBeanBindingRecaud
 						tx = s.beginTransaction();
 						tx.begin();
 						for (TbDepositosComerciales deposito : listaDepositos) {
-							s.save(deposito);
+							s.persist(deposito);
 						}
 						tx.commit();
 					} else {
@@ -2782,7 +2777,7 @@ public class BusinessBeanBindingRecaudacion implements BusinessBeanBindingRecaud
 						tdcrd.setTbDepositosComerciales(deposito);
 						tdcrd.setTieneVoucher(false);
 						tdcrd.setFechaAsignacionMarcacionRecaudador(new Fecha().getDate());
-						s.save(tdcrd);
+						s.persist(tdcrd);
 					}
 				}
 			}
@@ -3092,7 +3087,7 @@ public class BusinessBeanBindingRecaudacion implements BusinessBeanBindingRecaud
 						banco = tbBancoEmpresaFacadeLocal.find(s, voucher.getIdCorrBanco());
 						validarBancoRegistroVoucher(banco, voucher.getIdCorrBanco());
 						tbVoucher = generarVoucherDeposito(voucher, depositoComercial, banco, tbCheque, idUsuario);
-						s.save(tbVoucher);
+						s.persist(tbVoucher);
 					}
 					actualizarDetallesRemitoTieneVoucher(s, listRemito, esCheque, tbCheque);
 					actualizarDepositoComercialEnRegistroVouchers(s, depositoComercial, idUsuario, listRemito);
@@ -3125,7 +3120,7 @@ public class BusinessBeanBindingRecaudacion implements BusinessBeanBindingRecaud
 		depositoComercial.setIdEstadoDepositoComercialT(Parametro.idEstadoDepositoComercialT_REMITIDO.getLong());
 		depositoComercial.setIdUsuarioRemito(idUsuario);
 		depositoComercial.setFechaRemito(new Fecha().getDate());
-		s.update(depositoComercial);
+		s.merge(depositoComercial);
 	}
 
 	private void validarTicketDepositoARemitir(TbDepositosComerciales deposito, Long idCorrTicket) {
@@ -3155,7 +3150,7 @@ public class BusinessBeanBindingRecaudacion implements BusinessBeanBindingRecaud
 					.setIdEstadoDepositoComercialT(Parametro.idEstadoDepositoComercialT_VOUCHERSREGISTRADOS.getLong());
 			depositoComercial.setIdUsuarioRegistroVouchers(idUsuario);
 			depositoComercial.setFechaRegistroVouchers(new Fecha().getDate());
-			s.update(depositoComercial);
+			s.merge(depositoComercial);
 		}
 	}
 
@@ -3187,7 +3182,7 @@ public class BusinessBeanBindingRecaudacion implements BusinessBeanBindingRecaud
 			cheque = dcr.getTbCheque();
 			if ((esCheque && cheque != null && tbCheque.equals(cheque)) || (!esCheque && cheque == null)) {
 				dcr.setTieneVoucher(true);
-				s.update(dcr);
+				s.merge(dcr);
 			}
 		}
 	}
@@ -4137,7 +4132,7 @@ public class BusinessBeanBindingRecaudacion implements BusinessBeanBindingRecaud
 		deposito.setIdUsuarioAnulacion(servicioUsuario.getDniUsuario());
 		deposito.setFechaAnulacion(new Fecha().getDate());
 		deposito.setIdEstadoDepositoComercialT(Parametro.idEstadoDepositoComercialT_ANULADO.getInt());
-		s.update(deposito);
+		s.merge(deposito);
 	}
 
 	@Override
@@ -4247,7 +4242,7 @@ public class BusinessBeanBindingRecaudacion implements BusinessBeanBindingRecaud
 		voucher.setIdEstadoVoucherT(Parametro.idEstadoVoucherT_CONFIRMADO.getVal());
 		voucher.setIdUsuarioConfirmacion(servicioUsuario.getDniUsuario());
 		voucher.setFechaConfirmacion(new Fecha().getDate());
-		s.update(voucher);
+		s.merge(voucher);
 	}
 
 	@Override
@@ -4291,7 +4286,7 @@ public class BusinessBeanBindingRecaudacion implements BusinessBeanBindingRecaud
 		voucher.setImporteDeposito(tVoucher.getMontoDeposito());
 		voucher.setDiferencialDeposito(tVoucher.getDiferencialDeposito());
 		voucher.setObservaciones(tVoucher.getObservaciones());
-		s.update(voucher);
+		s.merge(voucher);
 	}
 
 	@Override
@@ -4424,7 +4419,7 @@ public class BusinessBeanBindingRecaudacion implements BusinessBeanBindingRecaud
 				long fechaActualLongMasTresMinutos = fechaActualLong + tresMinutosEnMilisegundos;
 				if (fechaFinalizacionSesionLong <= fechaActualLongMasTresMinutos) {
 					tbSesionPagoVisa.setFlagSesionPagoFinalizada(Boolean.TRUE);
-					s.update(tbSesionPagoVisa);
+					s.merge(tbSesionPagoVisa);
 					s.flush();
 					throw new ExceptionComercial("SESIÓN DE PAGO A EXPIRADO");
 				}
@@ -4456,7 +4451,7 @@ public class BusinessBeanBindingRecaudacion implements BusinessBeanBindingRecaud
 				throw new ExceptionComercial("SESIÓN DE PAGO YA TIENE FECHA DE FINALIZACIÓN");
 			}
 			tbSesionPagoVisa.setFechaFinalizacionSesion(fechaFinalizacionSesion);
-			s.update(tbSesionPagoVisa);
+			s.merge(tbSesionPagoVisa);
 			s.flush();
 		} finally {
 			Sesion.cerrarSession(s);
@@ -4548,7 +4543,7 @@ public class BusinessBeanBindingRecaudacion implements BusinessBeanBindingRecaud
 						validarBancoRegistroVoucher(banco, voucher.getIdCorrBanco());
 						tbVoucher = generarVoucherDeposito(voucher, depositoComercial, banco, tbCheque, idUsuario);
 						tbVoucher.setObservaciones("SE AGREGÓ EN OPCIÓN CORREGIR VOUCHER DE DEPÓSITO");
-						s.save(tbVoucher);
+						s.persist(tbVoucher);
 					}
 					tx.commit();
 				} else {
@@ -5288,11 +5283,11 @@ public class BusinessBeanBindingRecaudacion implements BusinessBeanBindingRecaud
 				tbContratoSuministroPendiente.setIdCategoria(tbContratoSuministro.getIdCategoria());
 				tbContratoSuministroPendiente.setTbOficioRpta(tbOficioRpta);
 				tbContratoSuministroPendiente.setOficioNumLocal(tbOficioRpta.getOficioNumLocal());
-				s.save(tbContratoSuministroPendiente);
+				s.persist(tbContratoSuministroPendiente);
 				tbOficioRpta
 						.setIdCorrNumContratoPendiente(tbContratoSuministroPendiente.getIdCorrNumContratoPendiente());
 				tbOficioRpta.setTbContratoSuministro(null);
-				s.update(tbOficioRpta);
+				s.merge(tbOficioRpta);
 				s.delete(tbContratoSuministro);
 			}
 		}

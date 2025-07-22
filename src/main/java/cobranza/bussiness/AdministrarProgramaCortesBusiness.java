@@ -353,8 +353,8 @@ public class AdministrarProgramaCortesBusiness implements AdministrarProgramaCor
     Session s = null;
     try {
       s = Sesion.getSesionComercial();
-      s.update(procesoJudicial);
-      s.save(seguimiento);
+      s.merge(procesoJudicial);
+      s.persist(seguimiento);
       if (seguimiento.getIdEstadoProcesoJudicialT()
           .equals(Parametro.IdEstadoProcesoJudicial_BAJA.getVal())) {
         List<TbProcesoJudicialRecibos> lista = s.createQuery(
@@ -366,14 +366,14 @@ public class AdministrarProgramaCortesBusiness implements AdministrarProgramaCor
               .setParameter(0, recibo.getReccolSerie()).setParameter(1, recibo.getReccolCodigo())
               .setParameter(2, recibo.getReccolVerificacion()).uniqueResult();
           reciboFacturacion.setFlagJudicial(false);
-          s.update(reciboFacturacion);
+          s.merge(reciboFacturacion);
           if (reciboFacturacion.getFlagAfectadoNota() == true) {
             TbNota nota = (TbNota) s.createQuery(
                     "from TbNota as n where n.notaSerie=? and n.notaCodigo=? and n.notaVerificacion=?")
                 .setParameter(0, recibo.getNotaSerie()).setParameter(1, recibo.getNotaCodigo())
                 .setParameter(2, recibo.getNotaVerificacion()).uniqueResult();
             nota.setFlagJudicial(false);
-            s.update(nota);
+            s.merge(nota);
           }
         }
       }
@@ -395,8 +395,8 @@ public class AdministrarProgramaCortesBusiness implements AdministrarProgramaCor
     try {
       s = Sesion.getSesionComercial();
       procesoJudicial.setMonto(BigDecimal.ZERO);
-      s.save(procesoJudicial);
-      s.save(seguimiento);
+      s.persist(procesoJudicial);
+      s.persist(seguimiento);
       BigDecimal monto_total = new BigDecimal(BigInteger.ZERO);
 
       for (TbReciboFacturacion reciboFacturacion : lista_recibos) {
@@ -424,10 +424,10 @@ public class AdministrarProgramaCortesBusiness implements AdministrarProgramaCor
                   : nota.getTotalPagoUsuario()));
         }
         judicialRecibos.setTbProcesoJudicial(procesoJudicial);
-        s.save(judicialRecibos);
+        s.persist(judicialRecibos);
       }
       procesoJudicial.setMonto(monto_total);
-      s.update(procesoJudicial);
+      s.merge(procesoJudicial);
       s.flush();
 
     } catch (Exception e) {
@@ -546,7 +546,7 @@ public class AdministrarProgramaCortesBusiness implements AdministrarProgramaCor
       tx = s.beginTransaction();
       tx.begin();
       tbSuministro.setFlagFacturacion(!flagFacturacionActual);
-      s.update(tbSuministro);
+      s.merge(tbSuministro);
       s.flush();
       activarDesactivarFacturacion = true;
       registrarComportamientoComercialActivarCortarFacturacion(s, tbSuministro,
@@ -577,7 +577,7 @@ public class AdministrarProgramaCortesBusiness implements AdministrarProgramaCor
       verificarSuministro(suministroPadre);
       if (flagFacturacion && !suministroPadre.getFlagFacturacion()) {
         suministroPadre.setFlagFacturacion(flagFacturacion);
-        s.update(suministroPadre);
+        s.merge(suministroPadre);
         observaciones =
             " POR ACTIVAR FACTURACIÓN A SUMINISTRO HIJO " + tbSuministro.getNumInscripcion();
         registrarComportamientoComercialActivarCortarFacturacion(s, suministroPadre,
@@ -599,7 +599,7 @@ public class AdministrarProgramaCortesBusiness implements AdministrarProgramaCor
         }
         if (hijosCortados) {
           suministroPadre.setFlagFacturacion(flagFacturacion);
-          s.update(suministroPadre);
+          s.merge(suministroPadre);
           observaciones = " POR TENER TODOS SUS SUMINISTROS SECUNDARIOS CON FACTURACIÓN CORTADA";
           registrarComportamientoComercialActivarCortarFacturacion(s, suministroPadre,
               flagFacturacion, observaciones);
@@ -623,7 +623,7 @@ public class AdministrarProgramaCortesBusiness implements AdministrarProgramaCor
     comportamientoComercial.setIdTipoAnexo(idTipoAnexo);
     comportamientoComercial.setNumAnexo("" + servicioUsuario.getDniUsuario());
     comportamientoComercial.setTbSuministro(tbSuministro);
-    s.save(comportamientoComercial);
+    s.persist(comportamientoComercial);
     s.flush();
   }
 
@@ -676,7 +676,7 @@ public class AdministrarProgramaCortesBusiness implements AdministrarProgramaCor
     comportamientoComercial.setIdTipoAnexo(idTipoAnexo);
     comportamientoComercial.setNumAnexo("" + servicioUsuario.getDniUsuario());
     comportamientoComercial.setTbSuministro(tbSuministro);
-    s.save(comportamientoComercial);
+    s.persist(comportamientoComercial);
     s.flush();
   }
 

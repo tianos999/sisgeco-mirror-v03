@@ -127,7 +127,7 @@ public class TbSuministroUsuarioFacade extends AbstractFacade<TbSuministroTitula
 			where t.tbSuministro.numInscripcion = :tbSuministro.numInscripcion
 		""";
         
-        Query criteria = s.createNamedQuery(hql, TbSuministroTitular.class);
+        Query<TbSuministroTitular> criteria = s.createNamedQuery(hql, TbSuministroTitular.class);
         criteria.setParameter("tbSuministro.numInscripcion", numInscripcion);
         
         List<TbSuministroTitular> tbSuministroTitularList = criteria.list();

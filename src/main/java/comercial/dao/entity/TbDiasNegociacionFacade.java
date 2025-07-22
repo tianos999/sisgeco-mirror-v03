@@ -46,7 +46,7 @@ public class TbDiasNegociacionFacade extends AbstractFacade<TbDiasNegociacion> i
         Transaction transaction = s.beginTransaction();
         try {
 //            this.tbDiasNegociacionFacadeLocal.create(s, tbDiasNegociacion);
-            s.save(tbDiasNegociacion);
+            s.persist(tbDiasNegociacion);
             s.flush();
             transaction.commit();
             rpta = true;

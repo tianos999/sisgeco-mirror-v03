@@ -1955,7 +1955,7 @@ public class ConvenioBusiness implements ConvenioBusinessLocal {
 			TbConvenio tbConvNuevo) {
 		for (TbConvenio tbConvenio : listConvenios) {
 			tbConvenio.setIdCorrConveniosAnula(tbConvNuevo.getIdCorrConvenios());
-			s.update(tbConvenio);
+			s.merge(tbConvenio);
 		}
 	}
 
@@ -2340,7 +2340,7 @@ public class ConvenioBusiness implements ConvenioBusinessLocal {
 					}
 					tbReciboColateral.setIdEstadoReciboT((long) idEstadoReciboCuota.getInt());
 					tbReciboColateral.setFlagEnConvenio(Boolean.FALSE);
-					s.update(tbReciboColateral);
+					s.merge(tbReciboColateral);
 				} else if ((tbReciboFacturacion = tbConvenioRecibos.getTbReciboFacturacion()) != null) {
 					idEstadoReciboCuota = Parametro.IdEstadoPagoRF_PAGO_PARCIAL_CONVENIO;
 					if (compareTo > 0) {
@@ -2607,7 +2607,7 @@ public class ConvenioBusiness implements ConvenioBusinessLocal {
 			tbRecursoApelacionResolucionSunass.setAnalisis(r.getAnalisis());
 			tbRecursoApelacionResolucionSunass.setResolucionSunass(r.getResolucionSunass());
 			tbRecursoApelacionResolucionSunass.setFechaHoraInicioAtencion(r.getFechaHoraInicioAtencion());
-			s.save(tbRecursoApelacionResolucionSunass);
+			s.persist(tbRecursoApelacionResolucionSunass);
 			s.flush();
 			idCorrTbRecursoApelacionResolucionSunassTmp = tbRecursoApelacionResolucionSunass
 					.getIdCorrTbRecursoApelacionResolucionSunass();
@@ -2713,7 +2713,7 @@ public class ConvenioBusiness implements ConvenioBusinessLocal {
 		Session s = null;
 		try {
 			s = Sesion.getSesionComercial();
-			s.update(tbCarteraDetalle);
+			s.merge(tbCarteraDetalle);
 			s.flush();
 			b = true;
 		} catch (Exception e) {
@@ -2731,7 +2731,7 @@ public class ConvenioBusiness implements ConvenioBusinessLocal {
 		Session s = null;
 		try {
 			s = Sesion.getSesionComercial();
-			s.save(tbCarteraDetalle);
+			s.persist(tbCarteraDetalle);
 			s.flush();
 			b = true;
 		} catch (Exception e) {
@@ -3438,25 +3438,25 @@ public class ConvenioBusiness implements ConvenioBusinessLocal {
 					sumaCuotas = BigDecimal.ZERO;
 					contadorCuotasEnNota = 0;
 					tbNota = getTbNotaCuotaConvenio(s, cuotaGuia, mensajeConcepto);
-					s.save(tbNota);
+					s.persist(tbNota);
 					verlog.debug("NOTA CREADA: " + tbNota);
 					notas.add(
 							tbNota.getNotaSerie() + "-" + tbNota.getNotaCodigo() + "-" + tbNota.getNotaVerificacion());
 				}
 				sumaCuotas = sumaCuotas.add(BigDecimal.valueOf(to_nota.getMonto()));
 				asignarMontoTbNotaCuotaConvenio(tbNota, sumaCuotas);
-				s.update(tbNota);
+				s.merge(tbNota);
 				verlog.debug("NOTA ACTUALIZADA: " + tbNota);
 				verlog.debug("**** " + to_nota.getNum_cuota());
 				TbNotaDetalleCargos notaDetalleCargos = getNotaDetalleCargosCuotaConvenio(tbNota,
 						to_nota.getNum_cuota(), cuotaGuia.getCant_cuotas(), to_nota.getMonto(), tbConvenio,
 						mensajeConcepto, idConcepto);
-				s.save(notaDetalleCargos);
+				s.persist(notaDetalleCargos);
 				verlog.debug("CARGO AGREGADO: " + notaDetalleCargos + " NOTA " + notaDetalleCargos.getTbNota());
 				if (indiceCuota == (cantidadTotalCuotas - 1)
 						|| contadorCuotasEnNota == (cantidadMaxCuotasPorNota - 1)) {
 					TbNotaDetalleCargos notaDetalleCargosRedondeo = getNotaDetalleCargosRedondeoCuotaConvenio(tbNota);
-					s.save(notaDetalleCargosRedondeo);
+					s.persist(notaDetalleCargosRedondeo);
 					verlog.debug("REDONDEO AGREGADO: " + notaDetalleCargosRedondeo);
 				}
 				contadorCuotasEnNota++;
@@ -3783,7 +3783,7 @@ public class ConvenioBusiness implements ConvenioBusinessLocal {
 					"" + String.format("%1$04d", Integer.valueOf(tbRecursoApelacionResolucionSunass.getRsNumero()))
 							+ '-' + tbRecursoApelacionResolucionSunass.getRsAnio());
 			comportamientoComercial.setTbSuministro(tbRecursoApelacion.getTbReclamo().getTbSuministro());
-			s.save(comportamientoComercial);
+			s.persist(comportamientoComercial);
 		}
 	}
 
@@ -3811,12 +3811,12 @@ public class ConvenioBusiness implements ConvenioBusinessLocal {
 		tbSeguimientoRecursoApelacion.setTareaAreaSiguiente(tareaSiguiente + ". (DERIVACIÓN AUTOMÁTICA)");
 		tbSeguimientoRecursoApelacion.setFechaSeguimiento(fecha);
 		tbSeguimientoRecursoApelacion.setIdUsuario(Parametro.idUsuarioSistema_USUARIO_SISTEMA_1.getVal());
-		s.save(tbSeguimientoRecursoApelacion);
+		s.persist(tbSeguimientoRecursoApelacion);
 		s.flush();
 		tbRecursoApelacion
 				.setNumSeguimientoUlt(tbSeguimientoRecursoApelacion.getIdCorrSeguimientoRecursoApelacion().intValue());
 		tbRecursoApelacion.setFechaSeguimientoUlt(fecha);
-		s.update(tbRecursoApelacion);
+		s.merge(tbRecursoApelacion);
 		s.flush();
 		// }
 	}

@@ -1,7 +1,3 @@
-/*
- * To change this template, choose Tools | Templates
- * and open the template in the editor.
- */
 package medicion.business;
 
 import java.util.Date;
@@ -72,7 +68,6 @@ public interface AdministrarPadronLecturasBusinessLocal {
 	public TO_CriticasLecturasMasivo procesarCriticasLecturasMasivo(List<TableBeanBindingFileExcelCriticas> lecturas)
 			throws RuntimeException;
 
-//    public List<TbTipoObservacion> buscarObservaciones() throws Exception;
 	public boolean registrarLecturaIndividual(TbHistoricoLecturas tbHistoricoLecturasT) throws Exception;
 
 	public List<me_TableBeanBinding_PadronLecturas> generarPrevioPadronLecturas(int id_provincia, int id_distrito,

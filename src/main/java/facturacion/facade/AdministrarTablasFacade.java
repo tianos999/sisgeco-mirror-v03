@@ -1,7 +1,3 @@
-/*
- * To change this template, choose Tools | Templates
- * and open the template in the editor.
- */
 package facturacion.facade;
 
 import comercial.entity.TbAmbitoTarifario;
@@ -21,6 +17,7 @@ import exceptions.ExceptionComercial;
 import facturacion.bussiness.AdministrarTablasBusinessLocal;
 import java.util.List;
 
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
 import pojo.AmbitoTarifarioCategoriaVolumenesAsignados_TO;
@@ -47,7 +44,8 @@ import to.TO_SuministroHeader;
  */
 @Service
 public class AdministrarTablasFacade implements AdministrarTablasFacadeLocal {
-
+	
+	@Autowired
     AdministrarTablasBusinessLocal administrarTablasBusinessLocal;
 
     public AdministrarTablasBusinessLocal getAdministrarTablasBusinessLocal() {

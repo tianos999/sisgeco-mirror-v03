@@ -212,7 +212,7 @@ public class ActualizarDatosCatastralesDAO implements ActualizarDatosCatastrales
             if (id_subLote > 0) {
                 tbp.setSublote(id_subLote);
             }
-            s.update(tbp);
+            s.merge(tbp);
             String nue_cod_cat = tbp.getTbManzana().getTbManzanaPK().getIdProvincia() + "."
                     + tbp.getTbManzana().getTbManzanaPK().getIdDistrito() + "."
                     + tbp.getTbManzana().getTbManzanaPK().getIdSectorComercial() + "."
@@ -231,7 +231,7 @@ public class ActualizarDatosCatastralesDAO implements ActualizarDatosCatastrales
 
             }
             suministro.setTbSuministroTitularCollection(listaTitular);
-            s.update(suministro);
+            s.merge(suministro);
 
             tbSustentoCambio.setSubSistema(3);
             tbSustentoCambio.setFecha(new Fecha().getDate());

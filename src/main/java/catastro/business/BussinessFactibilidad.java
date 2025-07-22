@@ -268,7 +268,7 @@ public class BussinessFactibilidad implements BussinessFactibilidadLocal {
                 comportamientoComercial.setIdTipoAnexo(Parametro.IdAnexo_FACTIBILIDAD.getVal());
                 comportamientoComercial.setNumAnexo("" + tbFactibilidad.getNumFactibilidad());
                 comportamientoComercial.setTbSuministro(tbSolicitudServicio.getTbSuministro());
-                s.save(comportamientoComercial);
+                s.persist(comportamientoComercial);
                 s.flush();
             }
 

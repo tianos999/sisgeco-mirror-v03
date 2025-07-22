@@ -47,7 +47,7 @@ public class TbMotivoNotaFacade extends AbstractFacade<TbMotivoNota> implements 
                 .add(Projections.property("descripcionMotivo"), "descripcion"));
 		*/
         
-        filtro.setResultTransformer(new AliasToBeanResultTransformer(TO_MotivoNota.class));
+        filtro.setResultTransformer(new AliasToBeanResultTransformer(TO_MotivoNota.class));// TODO JAFETH
         return filtro.list();
     }
 

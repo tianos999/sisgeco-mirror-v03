@@ -75,7 +75,9 @@ public class BeanBindingDAO  implements BeanBindingDAOLocal {
     @Override
     public List<TableBeanBinding_ArchivoSiciHistoricoClienteMedidor> buscarListaDatosArchivoSICIHistoricoClienteMedidor(Session session, Long numInscripcion, String idMedidor) throws RuntimeException {
         List<TableBeanBinding_ArchivoSiciHistoricoClienteMedidor> lista = null;
-        Query consulta = session.getNamedQuery("TableBeanBinding_ArchivoSiciHistoricoClienteMedidor.getArchiSiciClienteMedidor").setParameter(0, numInscripcion.intValue()).setParameter(1, idMedidor.trim());
+        Query consulta = session.getNamedQuery("TableBeanBinding_ArchivoSiciHistoricoClienteMedidor.getArchiSiciClienteMedidor")
+    		.setParameter(0, numInscripcion.intValue())
+    		.setParameter(1, idMedidor.trim());
         lista = consulta.list();
         return lista;
     }
@@ -93,7 +95,12 @@ public class BeanBindingDAO  implements BeanBindingDAOLocal {
     public List<TableBeanBinding_DetalleMedidorZonaSICI> buscarListaDatosArchivoSICIHistoricoClienteMedidorPorFechaInstalacion(Session session,
             int region, int zona, String fechaIni, String fechaFin) throws RuntimeException {
         List<TableBeanBinding_DetalleMedidorZonaSICI> lista = null;
-        Query consulta = session.getNamedQuery("TableBeanBinding_DetalleMedidorZonaSICI.getActualizacionSici3").setParameter(0, region).setParameter(1, zona).setParameter(2, fechaIni.trim()).setParameter(3, fechaFin.trim());
+        Query consulta = session.getNamedQuery("TableBeanBinding_DetalleMedidorZonaSICI.getActualizacionSici3")
+    		.setParameter(0, region)
+    		.setParameter(1, zona)
+    		.setParameter(2, fechaIni.trim())
+    		.setParameter(3, fechaFin.trim());
+        
         lista = consulta.list();
         return lista;
     }

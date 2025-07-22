@@ -696,7 +696,7 @@ public class NegociacionBusiness implements NegociacionBusinessLocal {
 				TbNegociacion tbNegociacion = obtenerTbNegociacion(orn.getToNegociacion());
 				validarAsignarNegociador(s, tbNegociacion);
 				validarAsignarReclamoReconsideracionATbNegociacion(s, orn, tbNegociacion);
-				s.save(tbNegociacion);
+				s.persist(tbNegociacion);
 				registrarComportamientoComercialNegociacionResolucion(s, tbNegociacion, false, fecha); // FALSE porque
 																										// se registrara
 																										// comportamiento
@@ -3000,7 +3000,7 @@ public class NegociacionBusiness implements NegociacionBusinessLocal {
 				tbReclamosResolucionesNotificacion
 						.setObservacionNotificacion(objNotificacion.getString("observacion_notificacion"));
 				tbReclamosResoluciones.setTbReclamosResolucionesNotificacion(tbReclamosResolucionesNotificacion);
-				// s.update(tbReclamosResolucionesNotificacion);
+				// s.merge(tbReclamosResolucionesNotificacion);
 				s.persist(tbReclamosResolucionesNotificacion);
 			}
 			s.flush();
@@ -3203,7 +3203,7 @@ public class NegociacionBusiness implements NegociacionBusinessLocal {
 					tbConsumosAtipicosPeriodo.setIdCorrNotificacionReparacion(ultimaIdCorrNotificacion);
 					break;
 				}
-				s.update(tbConsumosAtipicosPeriodo);
+				s.merge(tbConsumosAtipicosPeriodo);
 				s.flush();
 			}
 
@@ -3250,7 +3250,7 @@ public class NegociacionBusiness implements NegociacionBusinessLocal {
 		comportamientoComercial.setNumAnexo(
 				tbReclamosResoluciones.getIdCorrReclamoResolucion() + "-" + tbReclamosResoluciones.getAnio());
 		comportamientoComercial.setTbSuministro(tbSuministro);
-		s.save(comportamientoComercial);
+		s.persist(comportamientoComercial);
 	}
 
 	private void registrarComportamientoComercialRegistroNotificacion(Session s, Parametro parametro,
@@ -3297,7 +3297,7 @@ public class NegociacionBusiness implements NegociacionBusinessLocal {
 			comportamientoComercial.setNumAnexo(numDocumentoNotificar.toString());
 			comportamientoComercial.setIdUsuarioRegistro(servicioUsuario.getDniUsuario());
 			comportamientoComercial.setTbSuministro(tbSuministro);
-			s.save(comportamientoComercial);
+			s.persist(comportamientoComercial);
 		}
 	}
 

@@ -495,7 +495,7 @@ public class AdministrarPagos implements AdministrarPagosLocal {
 		/*
 		 * tbReciboColateral.setIdProvinciaCancelado(oficina.getIdProvincia());
 		 * tbReciboColateral.setIdDistritoCancelado(oficina.getIdDistrito());
-		 * s.update(tbReciboColateral); s.flush();
+		 * s.merge(tbReciboColateral); s.flush();
 		 */
 		return recaudacionDiaria;
 	}
@@ -838,7 +838,7 @@ public class AdministrarPagos implements AdministrarPagosLocal {
 							new TbConvenioCuotasPK(detalle.getTbConvenio().getIdCorrConvenios(),
 									detalle.getNumCuota()));
 					convenioCuotas.setIdEstadoCuotaT(Parametro.IdEstadoCuotaConvenioT_CANCELADA.getVal());
-					s.update(convenioCuotas);
+					s.merge(convenioCuotas);
 				}
 
 			}
@@ -2162,7 +2162,7 @@ public class AdministrarPagos implements AdministrarPagosLocal {
 		ccd.setIdCorrTicket(idCorrTicket);
 		verlog.debug("PAGO DE RECIBO COLATERAL " + tbReciboColateral.toString() + " EN CTA CTE DE SUMINISTRO "
 				+ tbReciboColateral.getNumInscripcion());
-		s.save(ccd);
+		s.persist(ccd);
 		s.flush();
 	}
 
@@ -2453,8 +2453,8 @@ public class AdministrarPagos implements AdministrarPagosLocal {
 		ccd.setMontoCargo(nota.getTotalPendiente());
 		ccd.setMontoAbono(BigDecimal.ZERO);
 		ccd.setMontoSaldo(montoSaldoCtaCte.add(ccd.getMontoCargo()));
-		s.save(ccd);
-		s.save(recaudacionDiaria);
+		s.persist(ccd);
+		s.persist(recaudacionDiaria);
 		verlog.debug("APLICACION DE NOTA CREDITO " + nota.toString() + " EN CTA CTE DE SUMINISTRO "
 				+ nota.getNumInscripcion());
 	}
@@ -2496,7 +2496,7 @@ public class AdministrarPagos implements AdministrarPagosLocal {
 		ccd.setMontoSaldo(montoSaldoCtaCte.subtract(montoAbono));
 		verlog.debug("PAGO DE RECIBO FACTURACION " + tbReciboFacturacion.toString() + " EN CTA CTE DE SUMINISTRO "
 				+ tbReciboFacturacion.getTbSuministro().getNumInscripcion());
-		s.save(ccd);
+		s.persist(ccd);
 		s.flush();
 		if (listTbReciboFacturacionCargos_Convenios != null && !listTbReciboFacturacionCargos_Convenios.isEmpty()) {
 			BigDecimal saldo = ccd.getMontoSaldo();
@@ -2529,7 +2529,7 @@ public class AdministrarPagos implements AdministrarPagosLocal {
 						+ cargos_CuotaConvenio.getNumCuota() + " EN RECIBO FACTURACION "
 						+ tbReciboFacturacion.toString() + " EN CTA CTE DE SUMINISTRO "
 						+ tbReciboFacturacion.getTbSuministro().getNumInscripcion());
-				s.save(ccd_convenio);
+				s.persist(ccd_convenio);
 				s.flush();
 			}
 		}
@@ -2562,7 +2562,7 @@ public class AdministrarPagos implements AdministrarPagosLocal {
 		ccd.setIdCorrTicket(recaudacionDiaria.getIdCorrTicket());
 		verlog.debug("RECIBO COLATERAL" + tbReciboColateral.toString() + " EN CTA CTE DE SUMINISTRO "
 				+ tbReciboColateral.getNumInscripcion());
-		s.save(ccd);
+		s.persist(ccd);
 		s.flush();
 		verlog.debug("salio");
 	}
@@ -2623,7 +2623,7 @@ public class AdministrarPagos implements AdministrarPagosLocal {
 		ccd.setIdCorrTicket(recaudacionDiaria.getIdCorrTicket());
 		verlog.debug("PAGO DE NOTA DE COBRANZA " + tbNotaCobranza.toString() + " EN CTA CTE DE SUMINISTRO "
 				+ tbNotaCobranza.getNumInscripcion());
-		s.save(ccd);
+		s.persist(ccd);
 		s.flush();
 		verlog.debug("salio");
 	}
@@ -2644,7 +2644,7 @@ public class AdministrarPagos implements AdministrarPagosLocal {
 //            corrienteDetalle_pagoPension.setTbCuentaCorriente(new TbCuentaCorriente(numInscripcion));
 //            corrienteDetalle_pagoPension.setIdCorrConceptoCuentaCorriente(Parametro.IdConceptoCTACTE_PAGO_RECIBOS_PENSIONES.getInt());
 //            verlog.debug("pago pension " + corrienteDetalle_pagoPension.getTbReciboFacturacion().toString());
-//            s.save(corrienteDetalle_pagoPension);
+//            s.persist(corrienteDetalle_pagoPension);
 //        }
 //
 //        if (facturacion != null) {
@@ -2660,7 +2660,7 @@ public class AdministrarPagos implements AdministrarPagosLocal {
 //            corrienteDetalle_pagoPension.setTbCuentaCorriente(new TbCuentaCorriente(numInscripcion));
 //            corrienteDetalle_pagoPension.setIdCorrConceptoCuentaCorriente(Parametro.IdConceptoCTACTE_PAGO_RECIBOS_PENSIONES.getInt());
 //            verlog.debug("pago pension " + corrienteDetalle_pagoPension.getTbReciboFacturacion().toString());
-//            s.save(corrienteDetalle_pagoPension);
+//            s.persist(corrienteDetalle_pagoPension);
 //        }
 //        verlog.debug("salio");
 //    }
@@ -2672,7 +2672,7 @@ public class AdministrarPagos implements AdministrarPagosLocal {
 		try {
 //            tx = s.beginTransaction();
 //            tx.begin();
-			s.update(tbConvenioCuotas);
+			s.merge(tbConvenioCuotas);
 //            tx.commit();
 //            s.flush();
 			rpta = true;
@@ -2732,7 +2732,7 @@ public class AdministrarPagos implements AdministrarPagosLocal {
 				}
 			}
 		}
-		s.update(tbConvenioRecibos);
+		s.merge(tbConvenioRecibos);
 	}
 
 	public void pagarConvenioReciboCargo(Session s, TbConvenioRecibosCargos tbConvenioRecibosCargos,
@@ -2744,7 +2744,7 @@ public class AdministrarPagos implements AdministrarPagosLocal {
 		} else {
 			tbConvenioRecibosCargos.setMontoPendienteActual(dif);
 		}
-		s.update(tbConvenioRecibosCargos);
+		s.merge(tbConvenioRecibosCargos);
 	}
 
 	@Override
@@ -3085,7 +3085,7 @@ public class AdministrarPagos implements AdministrarPagosLocal {
 	@Override
 	public void registrarAccionRecaudacionDiaria(Session s, TbRecaudacionDiaria recaudacionDiaria)
 			throws RuntimeException {
-		s.save(recaudacionDiaria);
+		s.persist(recaudacionDiaria);
 	}
 
 	public List<TbConvenioRecibosCargos> buscarTbConvenioRecibosCargosXIdCorrConvDoc(Session s,
@@ -3329,7 +3329,7 @@ public class AdministrarPagos implements AdministrarPagosLocal {
 					}
 					rds.setTbRecaudacionDiaria(new TbRecaudacionDiaria(idCorrTicket));
 					totalPagoMixto = totalPagoMixto.add(rds.getMontoUtilizado());
-					s.save(rds);
+					s.persist(rds);
 				}
 				if (pagoRecibo.getTotalAPagar().compareTo(totalPagoMixto) != 0) {
 					throw new ExceptionRecaudacion(
@@ -3467,9 +3467,9 @@ public class AdministrarPagos implements AdministrarPagosLocal {
 	public void pagarComprobanteElectronico(Session s, TbComprobantePago tbComprobante, Parametro tipoComprobante,
 			TbComprobantePago tbComprobanteAfecto, TbRecaudacionDiaria tbRecaudacionDiaria, Long numeroAsiento,
 			Fecha now) throws RuntimeException, Exception {
-		s.update(tbComprobante);
+		s.merge(tbComprobante);
 		verlog.debug("UPDATE COMPR ELECTR : " + tbComprobante);
-		s.save(tbRecaudacionDiaria);
+		s.persist(tbRecaudacionDiaria);
 		verlog.debug("SAVE RECAUDACION DIARIA: " + tbRecaudacionDiaria);
 		registrarPagoComprobanteCuentaCorriente(s, tbComprobante, tipoComprobante, tbComprobanteAfecto,
 				tbRecaudacionDiaria, now);
@@ -3481,9 +3481,9 @@ public class AdministrarPagos implements AdministrarPagosLocal {
 	public void aplicarComprobanteElectronico(Session s, TbComprobantePago tbComprobante, Parametro tipoComprobante,
 			TbComprobantePago tbComprobanteAfecto, TbRecaudacionDiaria tbRecaudacionDiaria, Long numeroAsiento,
 			Fecha now) throws RuntimeException, Exception {
-		s.update(tbComprobante);
+		s.merge(tbComprobante);
 		verlog.debug("UPDATE COMPR ELECTR : " + tbComprobante);
-		s.save(tbRecaudacionDiaria);
+		s.persist(tbRecaudacionDiaria);
 		verlog.debug("SAVE RECAUDACION DIARIA: " + tbRecaudacionDiaria);
 		registrarPagoComprobanteCuentaCorriente(s, tbComprobante, tipoComprobante, tbComprobanteAfecto,
 				tbRecaudacionDiaria, now);
@@ -3542,7 +3542,7 @@ public class AdministrarPagos implements AdministrarPagosLocal {
 			ccd.setMontoAbono(montoAbono);
 			ccd.setMontoSaldo(montoSaldoCtaCte.subtract(montoAbono).add(montoCargo));
 			ccd.setIdCorrTicket(recaudacionDiaria.getIdCorrTicket());
-			s.save(ccd);
+			s.persist(ccd);
 			s.flush();
 		}
 	}
@@ -4010,7 +4010,7 @@ public class AdministrarPagos implements AdministrarPagosLocal {
 													.getNombreCompleto());
 									tbMoraDescontar.setIdCorrTicket(tbRecaudacionDiaria.getIdCorrTicket());
 									tbMoraDescontar.setDescontadoEnRecibo(Boolean.FALSE);
-									s.save(tbMoraDescontar);
+									s.persist(tbMoraDescontar);
 									cantidadRegistrosSatisfactorios++;
 								}
 							}
@@ -4058,7 +4058,7 @@ public class AdministrarPagos implements AdministrarPagosLocal {
 								.getUsuarioPorID(tbRecaudacionDiaria.getDniRecaudador()).getNombreCompleto());
 						tbMoraDescontar.setIdCorrTicket(tbRecaudacionDiaria.getIdCorrTicket());
 						tbMoraDescontar.setDescontadoEnRecibo(Boolean.FALSE);
-						s.save(tbMoraDescontar);
+						s.persist(tbMoraDescontar);
 						cantidadRegistrosSatisfactorios++;
 					}
 				}

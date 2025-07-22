@@ -1,7 +1,3 @@
-/*
- * To change this template, choose Tools | Templates
- * and open the template in the editor.
- */
 package medicion.dao;
 
 import java.math.BigDecimal;
@@ -25,6 +21,7 @@ import org.hibernate.query.Query;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.jdbc.datasource.DataSourceTransactionManager;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.core.userdetails.UserDetails;
@@ -115,20 +112,32 @@ import to.TO_CategoriasACriticar;
 
 @Repository
 public class AdministrarPadronLecturasDAO implements AdministrarPadronLecturasDAOLocal {
-
+	
+	private static Logger verlog = LoggerFactory.getLogger(AdministrarPadronLecturasDAO.class);
+	
+	@Autowired
 	private TbSecuenciaLecturaFacadeLocal tbSecuenciaLecturaFacadeLocal;
+	@Autowired
 	private TbRutaLecturaFacadeLocal tbRutaLecturaFacadeLocal;
+	@Autowired
 	private TbRutaRepartoFacadeLocal tbRutaRepartoFacadeLocal;
+	@Autowired
+	@Qualifier("comercialDs")
 	private DataSource dsComercial;
 	private DataSourceTransactionManager traComercial;
+	@Autowired
 	private TbHistoricoLecturasTFacadeLocal tbHistoricoLecturasTFacadeLocal;
+	@Autowired
 	private TbPeriodoFacadeLocal periodoFacadeLocal;
+	@Autowired
 	private TbTipoObservacionFacadeLocal tbTipoObservacionFacadeLocal;
-	private static Logger verlog = LoggerFactory.getLogger(AdministrarPadronLecturasDAO.class);
+	@Autowired
 	private TbRutaAvanceMedicionFacadeLocal tbRutaAvanceMedicionFacadeLocal;
+	@Autowired
 	private TbFileExcelPadronLecturasFacadeLocal tbFileExcelPadronLecturasFacadeLocal;
 	@Autowired
 	private TbCicloMedicionFacadeLocal tbCicloMedicionFacadeLocal;
+	@Autowired
 	private AdministrarAlertasDAO administrarAlertasDAO;
 	@Autowired
 	private ServicioUsuario servicioUsuario;
@@ -136,8 +145,7 @@ public class AdministrarPadronLecturasDAO implements AdministrarPadronLecturasDA
 	private TbParametrosCriticasDefaultFacadeLocal tbParametrosCriticasDefaultFacadeLocal;
 	@Autowired
 	private SeguridadDelegate seguridadDelegate;
-	private static Logger verLog = LoggerFactory.getLogger(AdministrarPadronLecturasDAO.class);
-
+	
 	public AdministrarAlertasDAO getAdministrarAlertasDAO() {
 		return administrarAlertasDAO;
 	}
@@ -517,10 +525,10 @@ public class AdministrarPadronLecturasDAO implements AdministrarPadronLecturasDA
 		try {
 			transaccion = s.beginTransaction();
 			transaccion.begin();
-			s.update(tbRutaAvanceMedicion);
+			s.merge(tbRutaAvanceMedicion);
 			s.flush();
 
-			s.save(tbHistoricoLecturasT);
+			s.persist(tbHistoricoLecturasT);
 			s.flush();
 			if (listaUrls != null && !listaUrls.isEmpty()) {
 				Long numHistoricoLectura = tbHistoricoLecturasT.getNumHistoricoLectura();
@@ -554,7 +562,7 @@ public class AdministrarPadronLecturasDAO implements AdministrarPadronLecturasDA
 		try {
 			transaccion = s.beginTransaction();
 			transaccion.begin();
-			s.update(tbHistoricoLecturasT);
+			s.merge(tbHistoricoLecturasT);
 			s.flush();
 
 			transaccion.commit();
@@ -682,7 +690,7 @@ public class AdministrarPadronLecturasDAO implements AdministrarPadronLecturasDA
 			cantidadAprobadas = cc.getCantidadAprobadas();
 			tbHistoricoLecturas = cc.getTbHistoricoLecturas();
 			tbHistoricoLecturas.setEstadoLectura(Parametro.idEstadoLecturaT_EVALUADA.getInt());
-			s.update(tbHistoricoLecturas);
+			s.merge(tbHistoricoLecturas);
 			s.flush();
 			if (!tbHistoricoLecturas.getIdLecturaTipoCriticaT()
 					.equals(Parametro.IdTipoLecturaCriticaT_APROBADA.getVal())) {
@@ -734,40 +742,7 @@ public class AdministrarPadronLecturasDAO implements AdministrarPadronLecturasDA
 
 		return listaCriticados;
 	}
-
-//    @Override
-//    public TbHistoricoLecturas generarCriticaIndividual(Session s, long num_inscripcion, int anio, int mes) throws Exception {
-//        TbHistoricoLecturas tbHistoricoLecturas = null;
-//        Transaction tx = s.beginTransaction();
-//        tx.begin();
-//        try {
-//            boolean consumoCero = false;
-//            boolean consumo_negativo = false;
-//            Query q = s.getNamedQuery("me_TableBeanBinding_lecturas_para_criticar_por_ruta.get_Lecturas_paraCriticarIndividual").setLong(0, num_inscripcion).setInteger(1, anio).setInteger(2, mes);
-//            me_TableBeanBinding_lecturas_para_criticar_por_ruta tbb = (me_TableBeanBinding_lecturas_para_criticar_por_ruta) q.uniqueResult();
-//            if(tbb != null){
-//                
-//                
-//            }
-////            if (q.list() != null) {
-////                List<me_TableBeanBinding_lecturas_para_criticar_por_ruta> lista = q.list();
-////                TbRutaAvanceMedicionPK tbRutaAvanceMedicionPK = new TbRutaAvanceMedicionPK(numRuta, anio, mes, idProvincia, idDistrito, idCiclo);
-////                TbRutaAvanceMedicion rutaAvanceMedicion = (TbRutaAvanceMedicion) s.get(TbRutaAvanceMedicion.class, tbRutaAvanceMedicionPK);
-////                criticarRuta(s, lista, rutaAvanceMedicion, listaCriticados, lista_Observaciones, lista_categorias_criticar, consumo_cero, consumo_negativo);
-////                s.update(rutaAvanceMedicion);
-////                tx.commit();
-////            }
-//        } catch (Exception e) {
-//            verlog.warn("EXCEPCI&Oacute;N=>", e);
-//            if (tx != null) {
-//                tx.rollback();
-//            }
-//            verlog.warn("EXCEPCI&Oacute;N=>", e);
-//            throw e;
-//        } finally {
-//        }
-//        return tbHistoricoLecturas;
-//    }
+	
 	@Override
 	public List<TbHistoricoLecturas> buscarLecturaSuministroPeriodo(Session s, Long numInscripcion,
 			TbPeriodoPK tbPeriodoPK) throws HibernateException {
@@ -844,7 +819,7 @@ public class AdministrarPadronLecturasDAO implements AdministrarPadronLecturasDA
 							periodo.getTbPeriodoPK().getIdPeriodoMes(), id_provincia, id_distrito, id_ciclo));
 			estadoDistrito.setIdEstadoConsumos(Parametro.idEstadoConsumos_GENERANDO_CONSUMOS.getInt()); // 2);
 			estadoDistrito.setPorcentajeAvanceProceso(1);
-			s.update(estadoDistrito);
+			s.merge(estadoDistrito);
 			s.flush();
 			tx.commit();
 			tx.begin();
@@ -1394,7 +1369,7 @@ public class AdministrarPadronLecturasDAO implements AdministrarPadronLecturasDA
 								tbConsumo.setConsumoDesague(tbConsumo.getConsumoAguaReal());
 							}
 						}
-						s.update(suministro);
+						s.merge(suministro);
 						tbConsumo.setIdOrigenConsumoT(Parametro.IdOrigenConsumo_Dif_Lect_Dev.getVal());
 						tbConsumo.setIdPuntoQuiebre(23);
 
@@ -1432,7 +1407,7 @@ public class AdministrarPadronLecturasDAO implements AdministrarPadronLecturasDA
 						tbConsumo.setIdOrigenConsumoT(Parametro.IdOrigenConsumo_SIN_CONSUMO.getVal()); // "-1");
 					}
 					tbConsumo.setFechaGeneracion(fechaGeneracionConsumos);
-					s.save(tbConsumo);
+					s.persist(tbConsumo);
 
 				}
 				/*
@@ -1468,7 +1443,7 @@ public class AdministrarPadronLecturasDAO implements AdministrarPadronLecturasDA
 				 * tbConsumo.getConsumoAguaReal()); if (lectura.getId_servicio_generado() ==
 				 * Parametro.IdTipoServicioT_AGUA_Y_DESAGUE.getInt()) {
 				 * tbConsumo.setConsumoDesague(tbConsumo.getConsumoAguaReal()); } }
-				 * s.update(suministro);
+				 * s.merge(suministro);
 				 * tbConsumo.setIdOrigenConsumoT(Parametro.IdOrigenConsumo_Dif_Lect_Dev.getVal()
 				 * ); tbConsumo.setIdPuntoQuiebre(24);
 				 * 
@@ -1521,7 +1496,7 @@ public class AdministrarPadronLecturasDAO implements AdministrarPadronLecturasDA
 				 * tbConsumo_hijo.setUnidadUsoSubcategoria("" + hijo.getId_categoria());
 				 * tbConsumo_hijo.setTbSuministro(new TbSuministro(hijo.getNum_inscrip()));
 				 * tbConsumo_hijo.setTbUnidadUso(new TbUnidadUso(hijo.getNum_unidad()));
-				 * s.save(tbConsumo_hijo);
+				 * s.persist(tbConsumo_hijo);
 				 * 
 				 * 
 				 * }
@@ -1540,7 +1515,7 @@ public class AdministrarPadronLecturasDAO implements AdministrarPadronLecturasDA
 
 					int porc = (cantidad_avance_registros * 100) / cantidad_total_registros;
 					estadoDistrito.setPorcentajeAvanceProceso(porc);
-					s.update(estadoDistrito);
+					s.merge(estadoDistrito);
 					verlog.info("Porc:" + porc);
 					s.flush();
 					s.clear();
@@ -1601,7 +1576,7 @@ public class AdministrarPadronLecturasDAO implements AdministrarPadronLecturasDA
 			estadoDistrito.setPorcentajeAvanceProceso(100);
 			estadoDistrito.setIdEstadoConsumos(Parametro.idEstadoConsumos_CONSUMOS_GENERADOS.getInt()); // 3);
 			estadoDistrito.setFechaGeneracionConsumos(fechaGeneracionConsumos);
-			s.update(estadoDistrito);
+			s.merge(estadoDistrito);
 			TbDistrito distrito = (TbDistrito) s.get(TbDistrito.class, new TbDistritoPK(id_provincia, id_distrito));
 			Nombre_Distrito = distrito.getDescripcionDistrito();
 			Nombre_Provincia = distrito.getTbProvincia().getDescripcionProvincia();
@@ -1629,7 +1604,7 @@ public class AdministrarPadronLecturasDAO implements AdministrarPadronLecturasDA
 			s = Sesion.getSesionComercial();
 			estadoDistrito.setIdEstadoConsumos(Parametro.idEstadoConsumos_SIN_GENERAR_CONSUMOS.getInt()); // 1);
 			estadoDistrito.setPorcentajeAvanceProceso(-1);
-			s.update(estadoDistrito);
+			s.merge(estadoDistrito);
 			s.flush();
 			s.close();
 			notificarUsuariosSistema(id_provincia, id_distrito, Parametro.IdArea_MEDICION.getInt(), usuario_responsable,
@@ -1890,7 +1865,6 @@ public class AdministrarPadronLecturasDAO implements AdministrarPadronLecturasDA
 			}
 			throw re;
 		}
-
 	}
 
 	@Override
@@ -1960,7 +1934,6 @@ public class AdministrarPadronLecturasDAO implements AdministrarPadronLecturasDA
 		this.tbRutaRepartoFacadeLocal = tbRutaRepartoFacadeLocal;
 	}
 
-	// <editor-fold defaultstate="collapsed" desc="set&get">
 	public void setTbSecuenciaLecturaFacadeLocal(TbSecuenciaLecturaFacadeLocal tbSecuenciaLecturaFacadeLocal) {
 		this.tbSecuenciaLecturaFacadeLocal = tbSecuenciaLecturaFacadeLocal;
 	}
@@ -2034,8 +2007,7 @@ public class AdministrarPadronLecturasDAO implements AdministrarPadronLecturasDA
 			TbFileExcelPadronLecturasFacadeLocal tbFileExcelPadronLecturasFacadeLocal) {
 		this.tbFileExcelPadronLecturasFacadeLocal = tbFileExcelPadronLecturasFacadeLocal;
 	}
-
-	// </editor-fold>
+	
 	@Override
 	public TbRutaAvanceMedicion buscarTbRutaAvanceMedicion(Session s, TbRutaAvanceMedicionPK tbRutaAvanceMedicionPK)
 			throws RuntimeException {
@@ -2084,7 +2056,6 @@ public class AdministrarPadronLecturasDAO implements AdministrarPadronLecturasDA
 			}
 			throw re;
 		}
-
 	}
 
 	@Override
@@ -2159,7 +2130,7 @@ public class AdministrarPadronLecturasDAO implements AdministrarPadronLecturasDA
 			throws Exception {
 		String usuario = servicioUsuario.getDniUsuario();
 		notificacionInspeccion.setIdUsuario(usuario);
-		s.save(notificacionInspeccion);
+		s.persist(notificacionInspeccion);
 		s.flush();
 	}
 
@@ -2172,7 +2143,7 @@ public class AdministrarPadronLecturasDAO implements AdministrarPadronLecturasDA
 	@Override
 	public void actualizarTbNotificacionInspeccion(Session s, TbNotificacionInspeccion notificacionInspeccion)
 			throws Exception {
-		s.update(notificacionInspeccion);
+		s.merge(notificacionInspeccion);
 		s.flush();
 	}
 
@@ -2190,7 +2161,7 @@ public class AdministrarPadronLecturasDAO implements AdministrarPadronLecturasDA
 		tx.begin();
 		try {
 			for (TbHistoricoLecturas tbHistoricoLecturas : historicos) {
-				s.update(tbHistoricoLecturas);
+				s.merge(tbHistoricoLecturas);
 
 				TbAccion tbAccion = new TbAccion();
 				tbAccion.setFechaRegistro(tbHistoricoLecturas.getFechaLectura());
@@ -2295,7 +2266,7 @@ public class AdministrarPadronLecturasDAO implements AdministrarPadronLecturasDA
 		Transaction tx = s.beginTransaction();
 		tx.begin();
 		try {
-			s.update(rutaAvanceMedicion);
+			s.merge(rutaAvanceMedicion);
 			tx.commit();
 		} catch (RuntimeException e) {
 			if (tx != null) {
@@ -2515,7 +2486,7 @@ public class AdministrarPadronLecturasDAO implements AdministrarPadronLecturasDA
 					new TbPeriodoEstadoDistritoPK(periodo.getTbPeriodoPK().getIdPeriodoAnio(),
 							periodo.getTbPeriodoPK().getIdPeriodoMes(), id_provincia, id_distrito, id_ciclo));
 			estadoDistrito.setPorcentajeAvanceProceso(1);
-			s.update(estadoDistrito);
+			s.merge(estadoDistrito);
 			s.flush();
 			tx.commit();
 			tx.begin();
@@ -3053,7 +3024,7 @@ public class AdministrarPadronLecturasDAO implements AdministrarPadronLecturasDA
 								tbPreConsumo.setConsumoDesague(tbPreConsumo.getConsumoAguaReal());
 							}
 						}
-//                        s.update(suministro);
+//                        s.merge(suministro);
 						tbPreConsumo.setIdOrigenConsumoT(Parametro.IdOrigenConsumo_Dif_Lect_Dev.getVal());
 						tbPreConsumo.setIdPuntoQuiebre(23);
 
@@ -3093,14 +3064,14 @@ public class AdministrarPadronLecturasDAO implements AdministrarPadronLecturasDA
 					tbPreConsumo.setFechaGeneracion(fechaGeneracionPreconsumos);
 					tbPreConsumo.setDiasLectura(lectura.getDias());
 					tbPreConsumo.setSuministroConMedicion(Boolean.TRUE);
-					s.save(tbPreConsumo);
+					s.persist(tbPreConsumo);
 				}
 
 				bloques++;
 				if (bloques > 800) {
 					int porc = (cantidad_avance_registros * 100) / cantidad_total_registros;
 					estadoDistrito.setPorcentajeAvanceProceso(porc);
-					s.update(estadoDistrito);
+					s.merge(estadoDistrito);
 					verlog.info("Porc:" + porc);
 					s.flush();
 					s.clear();
@@ -3153,7 +3124,7 @@ public class AdministrarPadronLecturasDAO implements AdministrarPadronLecturasDA
 
 			estadoDistrito.setPorcentajeAvanceProceso(100);
 			estadoDistrito.setFechaGeneracionPreconsumos(fechaGeneracionPreconsumos);
-			s.update(estadoDistrito);
+			s.merge(estadoDistrito);
 			TbDistrito distrito = (TbDistrito) s.get(TbDistrito.class, new TbDistritoPK(id_provincia, id_distrito));
 			Nombre_Distrito = distrito.getDescripcionDistrito();
 			Nombre_Provincia = distrito.getTbProvincia().getDescripcionProvincia();
@@ -3171,7 +3142,7 @@ public class AdministrarPadronLecturasDAO implements AdministrarPadronLecturasDA
 			s.close();
 			s = Sesion.getSesionComercial();
 			estadoDistrito.setPorcentajeAvanceProceso(-1);
-			s.update(estadoDistrito);
+			s.merge(estadoDistrito);
 			s.flush();
 			s.close();
 			throw e;

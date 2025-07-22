@@ -1,16 +1,9 @@
-/*
- * To change this template, choose Tools | Templates
- * and open the template in the editor.
- */
 package facturacion.facade;
 
 import comercial.entity.TbNota;
 import exceptions.ExceptionComercial;
 import java.math.BigDecimal;
 import java.util.List;
-
-import org.springframework.stereotype.Service;
-
 import pojo.DetalleServConc;
 import pojo.NotaCobranza;
 import pojo.ReciboFacCol;

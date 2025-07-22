@@ -1480,7 +1480,7 @@ public class ServicioSubirFicheros {
                     if(archivoInterpretado != null && !archivoInterpretado.isEmpty()){
                         tx = s.beginTransaction();
                         tx.begin();
-                        s.save(planillaBanco);
+                        s.persist(planillaBanco);
                         tx.commit();
                     }
                 } else {

@@ -1012,7 +1012,7 @@ public class ReclamosBusiness implements ReclamosBusinessLocal {
 		Session s = null;
 		try {
 			s = Sesion.getSesionComercial();
-			s.update(reclamoProblema);
+			s.merge(reclamoProblema);
 			s.flush();
 		} catch (Exception e) {
 			throw e;
@@ -1437,7 +1437,7 @@ public class ReclamosBusiness implements ReclamosBusinessLocal {
 			System.out.println("diaInspeccionActualizar : " + diaInspeccionActualizar.getDia());
 			System.out.println(
 					"horaInspeccionActualizar : " + diaInspeccionActualizar.getUltimaHoraInspeccionUtilizada());
-			s.update(diaInspeccionActualizar);
+			s.merge(diaInspeccionActualizar);
 			s.flush();
 			if (tbReclamo != null) {
 				tbReclamo.setFechaInspeccion(diaInspeccionActualizar.getDia());
@@ -1766,7 +1766,7 @@ public class ReclamosBusiness implements ReclamosBusinessLocal {
 		Session s = null;
 		try {
 			s = Sesion.getSesionComercial();
-			s.save(tbReclamoInspeccionInterna);
+			s.persist(tbReclamoInspeccionInterna);
 			s.flush();
 		} catch (Exception e) {
 			throw e;
@@ -1781,7 +1781,7 @@ public class ReclamosBusiness implements ReclamosBusinessLocal {
 		Session s = null;
 		try {
 			s = Sesion.getSesionComercial();
-			s.save(tbReclamoInspeccionPersona);
+			s.persist(tbReclamoInspeccionPersona);
 			s.flush();
 		} catch (Exception e) {
 			throw e;
@@ -3695,7 +3695,7 @@ public class ReclamosBusiness implements ReclamosBusinessLocal {
 //                        tbReciboFacturacion.setIdEstadoReciboT((short) Parametro.IdEstadoPagoRF_QUEJA.getInt());
 //                        tbReciboFacturacion.setIdEstadoReciboReclamoT(Parametro.IdEstadoReciboReclamoT_EN_QUEJA_DE_RECLAMO.getInt());
 						tbReciboFacturacion.setFlagEnQueja(Boolean.TRUE);
-						s.update(tbReciboFacturacion);
+						s.merge(tbReciboFacturacion);
 						s.flush();
 					}
 				}
@@ -3717,7 +3717,7 @@ public class ReclamosBusiness implements ReclamosBusinessLocal {
 					}
 				}
 //                if (listaMeses.isEmpty()) verlog.debug("no tiene meses reclamados");
-//                else for (TbQuejaMesesReclamados temp : listaMeses) s.save(temp);                    
+//                else for (TbQuejaMesesReclamados temp : listaMeses) s.persist(temp);                    
 			}
 			transaccion.commit();
 		} catch (Exception e) {
@@ -4934,7 +4934,7 @@ public class ReclamosBusiness implements ReclamosBusinessLocal {
 			tbReclamoReversionFinalizacionAutorizada.setDniUsuarioAutorizacion(this.servicioUsuario.getDniUsuario());
 			tbReclamoReversionFinalizacionAutorizada.setNombreUsuarioAutorizacion(this.servicioUsuario.getNombreCompleto());
 			tbReclamoReversionFinalizacionAutorizada.setFlagAutorizacionUsada(Boolean.FALSE);
-			s.save(tbReclamoReversionFinalizacionAutorizada);
+			s.persist(tbReclamoReversionFinalizacionAutorizada);
 			s.flush();
 		} catch (Exception e) {
 			throw e;

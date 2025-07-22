@@ -516,31 +516,7 @@ public class AdministrarSolicitudesDAO implements AdministrarSolicitudesDAOLocal
 		}
 		return idArea;
 	}
-
-//    @Override
-//    public TO_DocumentoAdjuntosSolicitud buscarServicios_Solicitud(Session s, long num_solicitud) throws HibernateException {
-//        String servicios = null;
-//        try {
-//            Query consulta = s.createSQLQuery("select textcat_all(descripcion||', ') as servicio from tb_servicio where num_servicio in"
-//                    + "    (select num_servicio from tb_solicitud_servicios_solicitados where num_solicitud=?)").setLong(0, num_solicitud);
-//
-//            if (consulta.uniqueResult() != null) {
-//                servicios = consulta.uniqueResult().toString();
-//                if (servicios.trim().endsWith(",")) {
-//                    servicios = servicios.substring(0, servicios.lastIndexOf(","));
-//                } else {
-//                    servicios = null;
-//                }
-//            } else {
-//                servicios = null;
-//            }
-//
-//        } catch (HibernateException e) {
-//            verlog.warn("AdministrarSolicitudesDAO-------->" + e.getMessage());
-//            throw e;
-//        }
-//        return servicios.toString();
-//    }
+	
 	@Override
 	public String buscarServicios_SolicitudSep(Session s, long num_solicitud) throws HibernateException {
 		JSONArray jSONArray = new JSONArray();
@@ -781,7 +757,7 @@ public class AdministrarSolicitudesDAO implements AdministrarSolicitudesDAOLocal
 					.obtenerUltimoProgramaCorteSuministro(s, tbSuministro);
 			if (tbProgramaCorteDetalle != null && tbProgramaCorteDetalle.getFechaEjecucion() != null) {
 				tbProgramaCorteDetalle.setFlagRegularizar(Boolean.TRUE);
-				s.update(tbProgramaCorteDetalle);
+				s.merge(tbProgramaCorteDetalle);
 				s.flush();
 			}
 		}
@@ -790,7 +766,7 @@ public class AdministrarSolicitudesDAO implements AdministrarSolicitudesDAOLocal
 	private void registrarSolicitudServicios_SS(Session s,
 			ObjetoRegistrarSolicitudServicio objetoRegistrarSolicitudServicio) {
 		TbSolicitudServicio tbSolicitudServicio = objetoRegistrarSolicitudServicio.getTbSolicitudServicio();
-		s.save(tbSolicitudServicio);
+		s.persist(tbSolicitudServicio);
 		s.flush();
 		// objetoRegistrarSolicitudServicio.getTbSolicitudServicio().setNumSolicitud(tbSolicitudServicio.getnum);
 	}
@@ -813,7 +789,7 @@ public class AdministrarSolicitudesDAO implements AdministrarSolicitudesDAOLocal
 					TbSolicitudClienteRucEstablecimiento tscre = tbOficioRpta.getTbSolicitudServicio()
 							.getTbSolicitudClienteRucEstablecimiento();
 					tbSolicitudServicio.setTbSolicitudClienteRucEstablecimiento(tscre);
-					s.update(tbSolicitudServicio);
+					s.merge(tbSolicitudServicio);
 					s.flush();
 				} else {
 					TbSolicitudClienteRucEstablecimiento tscre = new TbSolicitudClienteRucEstablecimiento();
@@ -823,7 +799,7 @@ public class AdministrarSolicitudesDAO implements AdministrarSolicitudesDAOLocal
 					s.persist(tscre);
 					s.flush();
 					tbSolicitudServicio.setTbSolicitudClienteRucEstablecimiento(tscre);
-					s.update(tbSolicitudServicio);
+					s.merge(tbSolicitudServicio);
 					s.flush();
 				}
 			}
@@ -992,7 +968,7 @@ public class AdministrarSolicitudesDAO implements AdministrarSolicitudesDAOLocal
 		SolicitudRecuperoConsumoIndebido solicitudRecupero = objetoRegistrarSolicitudServicio.getSolicitudRecupero();
 		String adicional = getObservacionSolicitudRecuperoConsumoIndebido(solicitudRecupero);
 		tbSolicitudServicio.setObservacion(observacion + " --- " + adicional);
-		s.update(tbSolicitudServicio);
+		s.merge(tbSolicitudServicio);
 		s.flush();
 	}
 
@@ -1026,7 +1002,7 @@ public class AdministrarSolicitudesDAO implements AdministrarSolicitudesDAOLocal
 		SolicitudConvenio solicitudConvenio = objetoRegistrarSolicitudServicio.getSolicitudConvenio();
 		String adicional = "En el lapso de 24 horas hábiles le informaremos a su dirección electrónica si su solicitud ha sido aceptada o denegada."; // getObservacionSolicitudConvenio(solicitudConvenio);
 		tbSolicitudServicio.setObservacion(observacion + "\n\n" + adicional);
-		s.update(tbSolicitudServicio);
+		s.merge(tbSolicitudServicio);
 		s.flush();
 	}
 
@@ -1470,7 +1446,7 @@ public class AdministrarSolicitudesDAO implements AdministrarSolicitudesDAOLocal
 					.obtenerUltimoProgramaCorteSuministro(s, suministro);
 			if (tbProgramaCorteDetalle != null && tbProgramaCorteDetalle.getFechaEjecucion() != null) {
 				tbProgramaCorteDetalle.setFlagRegularizar(Boolean.TRUE);
-				s.update(tbProgramaCorteDetalle);
+				s.merge(tbProgramaCorteDetalle);
 				s.flush();
 			}
 		}
@@ -1787,7 +1763,7 @@ public class AdministrarSolicitudesDAO implements AdministrarSolicitudesDAOLocal
 
 			tbContratoSuministroPendiente.setNumSolicitud(tbSolicitudServicio.getNumSolicitud());
 			tbContratoSuministroPendiente.setIdTipoServicioT(tbSolicitudServicio.getIdTipoServicioT());
-			s.update(tbContratoSuministroPendiente);
+			s.merge(tbContratoSuministroPendiente);
 			s.flush();
 		}
 	}
@@ -1966,14 +1942,14 @@ public class AdministrarSolicitudesDAO implements AdministrarSolicitudesDAOLocal
 			if (tbReciboColateral != null) {
 				List<TbSolicitudServiciosSolicitados> servSolicitados = new ArrayList<TbSolicitudServiciosSolicitados>(
 						tbSolicitudServicio.getTbSolicitudServiciosSolicitadosCollection());
-				s.save(tbReciboColateral);
+				s.persist(tbReciboColateral);
 				registrarAsientoContableColateral(s, tbReciboColateral, servSolicitados, tbSolicitudServicio);
 				if (tbReciboColateral.getNumInscripcion() != null) {
 					registrarEmisionRecibo_CuentaCorriente(s, tbReciboColateral);
 					s.flush();
 				}
 			}
-			s.update(tbSolicitudServicio);
+			s.merge(tbSolicitudServicio);
 			tx.commit();
 		} catch (Exception he) {
 			if (tx != null) {
@@ -2006,7 +1982,7 @@ public class AdministrarSolicitudesDAO implements AdministrarSolicitudesDAOLocal
 								&& Parametro.IdEstadoCargoSuministro_POR_FACTURAR.compare(cargo.getIdEstadoCargoT())) {
 							cargo.setIdEstadoCargoT(Parametro.IdEstadoCargoSuministro_EMITIDO_REC.getVal());
 							cargo.setTbReciboColateral(tbReciboColateral);
-							s.update(cargo);
+							s.merge(cargo);
 						}
 					}
 				}
@@ -2290,7 +2266,7 @@ public class AdministrarSolicitudesDAO implements AdministrarSolicitudesDAOLocal
 		TbSolicitudServicio tbSolicitudServicio = orss.getTbSolicitudServicio();
 		if (tbComprobantePago != null) {
 			tbComprobantePago.setNumSolicitud(tbSolicitudServicio.getNumSolicitud());
-			s.save(tbComprobantePago);
+			s.persist(tbComprobantePago);
 			s.flush();
 		}
 	}
@@ -2497,7 +2473,7 @@ public class AdministrarSolicitudesDAO implements AdministrarSolicitudesDAOLocal
 			tbSeguimientoSolicitudServicio.setTareaAreaSiguiente("INFORMAR A CLIENTE. (DERIVACION AUTOMÁTICA)");
 			tbSeguimientoSolicitudServicio.setFechaSeguimiento(fecha);
 			tbSeguimientoSolicitudServicio.setIdUsuario(idUsuario);
-			s.save(tbSeguimientoSolicitudServicio);
+			s.persist(tbSeguimientoSolicitudServicio);
 //            s.flush();
 			tbSeguimientoSolicitudServicioUltimo = tbSeguimientoSolicitudServicio;
 		}
@@ -2515,14 +2491,14 @@ public class AdministrarSolicitudesDAO implements AdministrarSolicitudesDAOLocal
 				: tareaAreaSiguiente);
 		tbSeguimientoSolicitudServicio.setFechaSeguimiento(fecha);
 		tbSeguimientoSolicitudServicio.setIdUsuario(idUsuario);
-		s.save(tbSeguimientoSolicitudServicio);
+		s.persist(tbSeguimientoSolicitudServicio);
 		// ACTUALIZA ESTADO DE SOLICITUDfechaSistema
 		tbSolicitudServicio.setIdEstadoAtencionT(Parametro.IdArea_CLIENTE.getVal().equals(idAreaSiguienteT)
 				? Parametro.IdEstadoAtencionSolicitudT_ATENDIDO.getVal()
 				: tbSolicitudServicio.getIdEstadoAtencionT());
 		tbSolicitudServicio.setNumSeguimientoUlt(tbSeguimientoSolicitudServicio.getNumSeguimiento());
 		tbSolicitudServicio.setFechaSeguimientoUlt(fecha);
-		s.update(tbSolicitudServicio);
+		s.merge(tbSolicitudServicio);
 
 	}
 
@@ -2539,7 +2515,7 @@ public class AdministrarSolicitudesDAO implements AdministrarSolicitudesDAOLocal
 			comportamientoComercial.setNumAnexo(String.valueOf(numAnexo));
 			comportamientoComercial.setTbSuministro(tbSuministro);
 			comportamientoComercial.setIdUsuarioRegistro(idUsuario);
-			s.save(comportamientoComercial);
+			s.persist(comportamientoComercial);
 		}
 	}
 

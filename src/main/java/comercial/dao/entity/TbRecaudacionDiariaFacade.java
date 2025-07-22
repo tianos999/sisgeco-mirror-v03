@@ -41,7 +41,7 @@ public class TbRecaudacionDiariaFacade extends AbstractFacade<TbRecaudacionDiari
     		where o.dniRecaudador = :dniRecaudador 
     		and o.fecha between :fechaInicio and :fechaFin and o.idCorrOficinaRecaudacion = :idCorrOficinaRecaudacion""";
         
-        Query criteria = s.createQuery(hql, TbRecaudacionDiaria.class);
+        Query<TbRecaudacionDiaria> criteria = s.createQuery(hql, TbRecaudacionDiaria.class);
         criteria.setParameter("dniRecaudador", dniRecaudador);
         criteria.setParameter("fechaInicio", fi.getTime());
         criteria.setParameter("fechaFin", ff.getTime());
@@ -67,7 +67,7 @@ public class TbRecaudacionDiariaFacade extends AbstractFacade<TbRecaudacionDiari
 			order by o.fecha, o.dniRecaudador
     		""";
         
-        Query criteria = s.createQuery(hql, TbRecaudacionDiaria.class);
+        Query<TbRecaudacionDiaria> criteria = s.createQuery(hql, TbRecaudacionDiaria.class);
         criteria.setParameter("idCorrOficinaRecaudacion", idCorrOficinaRecaudacion);
         criteria.setParameter("fechaInicio", fi.getTime());
         criteria.setParameter("fechaFin", ff.getTime());
@@ -113,7 +113,7 @@ public class TbRecaudacionDiariaFacade extends AbstractFacade<TbRecaudacionDiari
     		order by fecha desc
     		""";
         
-        Query createQuery = s.createQuery(hql, TbRecaudacionDiaria.class)
+        Query<TbRecaudacionDiaria> createQuery = s.createQuery(hql, TbRecaudacionDiaria.class)
     		.setParameter("dni", dniRecaudador)
     		.setParameter("fecha", dia)
     		.setMaxResults(1);
@@ -141,14 +141,15 @@ public class TbRecaudacionDiariaFacade extends AbstractFacade<TbRecaudacionDiari
     		order by fecha desc
     		""";
         
-        Query createQuery = s.createQuery("")
+        Query<TbRecaudacionDiaria> createQuery = s.createQuery(hql, TbRecaudacionDiaria.class)
     		.setParameter("idOficina", idOficina)
     		.setParameter("fecha", dia)
     		.setMaxResults(1);
        
-        Object uniqueResult = createQuery.uniqueResult();
-        if(uniqueResult!= null){
-            tbRecaudacionDiaria = (TbRecaudacionDiaria) uniqueResult;
+        TbRecaudacionDiaria uniqueResult = createQuery.uniqueResult();
+        
+        if (uniqueResult != null) {
+            tbRecaudacionDiaria = uniqueResult;
         }
         return tbRecaudacionDiaria;
     }
@@ -307,7 +308,7 @@ public class TbRecaudacionDiariaFacade extends AbstractFacade<TbRecaudacionDiari
 			order by o.fecha, o.dniRecaudador
 			""";
         
-        Query criteria = s.createQuery(hql, TbRecaudacionDiaria.class);
+        Query<TbRecaudacionDiaria> criteria = s.createQuery(hql, TbRecaudacionDiaria.class);
         criteria.setParameter("idCorrOficinaRecaudacion", idCorrOficinaRecaudacion);
         criteria.setParameter("fechaInicio", fi.getTime());
         criteria.setParameter("fechaFin", ff.getTime());
@@ -404,7 +405,10 @@ public class TbRecaudacionDiariaFacade extends AbstractFacade<TbRecaudacionDiari
         Boolean cerroCaja = Boolean.FALSE;
         TbCierreCajero ultimoCierreCajero;
         ultimoCierreCajero = (TbCierreCajero) s.createQuery("from TbCierreCajero as o where o.dniRecaudador=? order by o.idCorrCierreOperador desc ")
-                .setParameter(0, dniCajero).setMaxResults(1).uniqueResult();
+            .setParameter(0, dniCajero)
+            .setMaxResults(1)
+            .uniqueResult();
+        
         if (ultimoCierreCajero != null) {
             String fechaCierre = new Fecha(diaACerrar).getFecha();
             String fechaUltimoCierreCajero = new Fecha(ultimoCierreCajero.getFecha()).getFecha();

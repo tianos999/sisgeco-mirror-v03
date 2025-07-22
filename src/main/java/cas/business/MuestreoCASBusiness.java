@@ -65,7 +65,7 @@ public class MuestreoCASBusiness implements MuestreoCASBusinessLocal {
       tbMuestreo.setIdTipoMuestreoT(tipoMuestreo);
       tbMuestreo.setTamanioMuestra(numeroMuestra);
       tbMuestreo.setFechaGeneracion(Calendar.getInstance().getTime());
-      s.save(tbMuestreo);
+      s.persist(tbMuestreo);
       for (Entry<Long, String> suministros : entrySet) {
         Long numInscripcion = suministros.getKey();
         String medidor = suministros.getValue();
@@ -77,7 +77,7 @@ public class MuestreoCASBusiness implements MuestreoCASBusinessLocal {
         tbMuestreoDetalle.setIdMuestreoResultadoMuestraT(
             Parametro.idMuestreoResultadoMuestraT_SIN_PROCESAR.getVal());
         tbMuestreoDetalle.setTbMuestreo(tbMuestreo);
-        s.save(tbMuestreoDetalle);
+        s.persist(tbMuestreoDetalle);
       }
       tx.commit();
       numMuestreoGenerado = tbMuestreo.getIdMuestreo();
@@ -386,7 +386,7 @@ public class MuestreoCASBusiness implements MuestreoCASBusinessLocal {
             }
             tbMuestreoDetalle.setIdMuestreoResultadoMuestraT(
                 muestreo.getIdMuestreoResultadoMuestraT());
-            s.update(tbMuestreoDetalle);
+            s.merge(tbMuestreoDetalle);
             cantidadProcesados++;
           }
         }
@@ -394,12 +394,12 @@ public class MuestreoCASBusiness implements MuestreoCASBusinessLocal {
         double porcentajeDesaprobados = cantidadDesaprobados * 100 / (double) tamanioMuestra;
         if (cantidadProcesados == tamanioMuestra) {
           tbFileExcelPadronMuestreo.setFlagProcesado(Boolean.TRUE);
-          s.update(tbFileExcelPadronMuestreo);
+          s.merge(tbFileExcelPadronMuestreo);
         }
 
         tbMuestreo.setPorcAprobados(Double.parseDouble(df.format(porcentajeAprobados)));
         tbMuestreo.setPorcDesaprobados(Double.parseDouble(df.format(porcentajeDesaprobados)));
-        s.update(tbMuestreo);
+        s.merge(tbMuestreo);
         tx.commit();
       }
 

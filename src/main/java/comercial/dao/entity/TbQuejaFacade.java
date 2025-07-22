@@ -45,11 +45,11 @@ public class TbQuejaFacade extends AbstractFacade<TbQueja> implements TbQuejaFac
 			WHERE t.tbQueja.idCorrQueja = :tbQueja.idCorrQueja
 			ORDER BY t.idCorrSeguimientoQuejas DESC""";
         
-        Query criteria = s.createQuery(hql, TbSeguimientoQuejas.class)
+        Query<TbSeguimientoQuejas> criteria = s.createQuery(hql, TbSeguimientoQuejas.class)
     		.setParameter("tbQueja.idCorrQueja", numQueja)
 			.setMaxResults(1);
     		
-        tbSeguimientoQuejas = (TbSeguimientoQuejas) criteria.uniqueResult();
+        tbSeguimientoQuejas = criteria.uniqueResult();
         return tbSeguimientoQuejas;
     }
     
@@ -57,7 +57,6 @@ public class TbQuejaFacade extends AbstractFacade<TbQueja> implements TbQuejaFac
     public void finalizarProcesoQueja(Session s, TbQueja tbQueja, Parametro tipoFinalizacionQueja, String recibosRefacturados, String numDocumentoFinalizacion, Integer diasTrancurridosDesdeUltimaNotificacionResolucion, Boolean finalizacionAutomatica) throws Exception {        
         Date fecha = Calendar.getInstance().getTime();                              
         revertirFlagRecibosEnQueja(s, tbQueja);
-        //if(true) throw new Exception("PK");
         derivarQuejaFinalizada(s, tbQueja, tipoFinalizacionQueja, recibosRefacturados, numDocumentoFinalizacion, diasTrancurridosDesdeUltimaNotificacionResolucion, fecha, finalizacionAutomatica);        
         registrarComportamientoComercialFinalizacionQueja(s, tbQueja, tipoFinalizacionQueja, numDocumentoFinalizacion, diasTrancurridosDesdeUltimaNotificacionResolucion, fecha, finalizacionAutomatica);                
     }
@@ -94,7 +93,7 @@ public class TbQuejaFacade extends AbstractFacade<TbQueja> implements TbQuejaFac
                 tbSeguimientoQuejas.setTareaAreaSiguiente("INFORMAR A CLIENTE. (DERIVACIÓN AUTOMÁTICA)");
                 tbSeguimientoQuejas.setFechaSeguimiento(fecha);
                 tbSeguimientoQuejas.setIdUsuario(Parametro.idUsuarioSistema_USUARIO_SISTEMA_1.getVal());
-                s.save(tbSeguimientoQuejas);
+                s.persist(tbSeguimientoQuejas);
                 s.flush();
             }
             //DERIVAMOS A CLIENTE
@@ -110,7 +109,7 @@ public class TbQuejaFacade extends AbstractFacade<TbQueja> implements TbQuejaFac
             tbSeguimientoQuejas.setTareaAreaSiguiente("ARCHIVAR QUEJA. (DERIVACIÓN AUTOMÁTICA)");
             tbSeguimientoQuejas.setFechaSeguimiento(fecha);
             tbSeguimientoQuejas.setIdUsuario(Parametro.idUsuarioSistema_USUARIO_SISTEMA_1.getVal());
-            s.save(tbSeguimientoQuejas);
+            s.persist(tbSeguimientoQuejas);
             s.flush();
 
             //Actualizar queja            
@@ -151,7 +150,7 @@ public class TbQuejaFacade extends AbstractFacade<TbQueja> implements TbQuejaFac
             comportamientoComercial.setIdTipoAnexo(Parametro.IdAnexo_FINALIZACION_QUEJA.getVal());
             comportamientoComercial.setNumAnexo(numDocumentoFinalizacion);
             comportamientoComercial.setTbSuministro(tbQueja.getTbSuministro());
-            s.save(comportamientoComercial);
+            s.persist(comportamientoComercial);
             s.flush();
         }
     }

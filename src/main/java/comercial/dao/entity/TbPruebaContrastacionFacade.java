@@ -21,11 +21,11 @@ public class TbPruebaContrastacionFacade extends AbstractFacade<TbPruebaContrast
 				FROM TbPruebaContrastacion as pc 
 				WHERE pc.numPrueba = :numPrueba""";
 			
-             Query criteria = s.createQuery(hql, TbPruebaContrastacion.class)
+             Query<TbPruebaContrastacion> criteria = s.createQuery(hql, TbPruebaContrastacion.class)
         		//.setFetchMode("tbMovimientoMedidor", FetchMode.JOIN) // TODO JAFETH
         		.setParameter("numPrueba", numPrueba);
              
-            pruebaContrastacion = (TbPruebaContrastacion) criteria.uniqueResult();
+            pruebaContrastacion = criteria.uniqueResult();
         }catch(Exception e){
             throw e;
         }

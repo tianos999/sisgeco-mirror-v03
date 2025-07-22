@@ -26,7 +26,9 @@ public class TbSeguimientoIncidenciaFacade extends AbstractFacade<TbSeguimientoI
     public List<TbSeguimientoIncidencia> getAccionesPorIncidencia(Session s, Long numIncidencia) throws Exception {
         List<TbSeguimientoIncidencia> lista = null;
         try {
-            Query consulta = s.createQuery("FROM TbSeguimientoIncidencia as si where si.tbIncidencia.idCorrTbIncidencia=? order by si.fechaAccionRealizada DESC").setParameter(0, numIncidencia);
+            Query<TbSeguimientoIncidencia> consulta = s.createQuery("FROM TbSeguimientoIncidencia as si where si.tbIncidencia.idCorrTbIncidencia=? order by si.fechaAccionRealizada DESC", TbSeguimientoIncidencia.class)
+        		.setParameter(0, numIncidencia);
+            
             if (consulta.list() != null) {
                 lista = consulta.list();
             }
@@ -39,7 +41,6 @@ public class TbSeguimientoIncidenciaFacade extends AbstractFacade<TbSeguimientoI
 
 	@Override
 	public List<TbSeguimientoIncidencia> findRange(int[] range) {
-		// TODO Auto-generated method stub
 		return null;
 	}
 

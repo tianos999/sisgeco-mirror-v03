@@ -42,24 +42,24 @@ public class TbRecursoApelacionFacade extends AbstractFacade<TbRecursoApelacion>
         try {
             s.saveOrUpdate(tbReclamo);
             s.flush();
-            s.save(tbRecursoApelacion);
+            s.persist(tbRecursoApelacion);
             s.flush();
             TbRecursoApelacionSolicitante.setIdCorrRecursoApelacion(tbRecursoApelacion.getIdCorrRecursoApelacion());
             TbRecursoApelacionSolicitante.setTbRecursoApelacion(tbRecursoApelacion);
-            s.save(TbRecursoApelacionSolicitante);
+            s.persist(TbRecursoApelacionSolicitante);
             s.flush();
             for (TbRecursoApelacionPruebas TbRecursoApelacionPruebas : listaTbRecursoApelacionPruebas) {
                 TbRecursoApelacionPruebas.setTbRecursoApelacion(tbRecursoApelacion);
-                s.save(TbRecursoApelacionPruebas);
+                s.persist(TbRecursoApelacionPruebas);
                 s.flush();
             }            
             if(tbRecursoApelacion.getFlagEsExtemporaneo()){//Si es null -> esExtemporanea
                 tbReclamosResolucionesExtemporaneas.setIdCorrTbReclamosResolucionesExtemporaneas(tbRecursoApelacion.getIdCorrRecursoApelacion());
                 tbReclamosResolucionesExtemporaneas.setTbRecursoApelacion(tbRecursoApelacion);
-                s.save(tbReclamosResolucionesExtemporaneas);
+                s.persist(tbReclamosResolucionesExtemporaneas);
                 s.flush();
             }
-            s.save(tbOficioRemisionExpedienteASunass);
+            s.persist(tbOficioRemisionExpedienteASunass);
             derivarApelacionDespuesDeRegistrar(s, tbRecursoApelacion);            
             registrarComportamientoComercialApelacion(s, tbRecursoApelacion);
         } catch (RuntimeException e) {
@@ -77,7 +77,7 @@ public class TbRecursoApelacionFacade extends AbstractFacade<TbRecursoApelacion>
             comportamientoComercial.setIdTipoAnexo(Parametro.IdAnexo_RECURSO_APELACION.getVal());
             comportamientoComercial.setNumAnexo("" + tbRecursoApelacion.getIdCorrRecursoApelacion());
             comportamientoComercial.setTbSuministro(tbRecursoApelacion.getTbReclamo().getTbSuministro());            
-            s.save(comportamientoComercial);
+            s.persist(comportamientoComercial);
         }
     }
     
@@ -91,7 +91,7 @@ public class TbRecursoApelacionFacade extends AbstractFacade<TbRecursoApelacion>
         tbSeguimientoRecursoApelacion.setTareaAreaSiguiente("EVALUAR RECURSO DE APELACION");
         tbSeguimientoRecursoApelacion.setFechaSeguimiento(tbRecursoApelacion.getFechaRecursoApelacion());
         tbSeguimientoRecursoApelacion.setIdUsuario(tbRecursoApelacion.getDniUsuario());
-        s.save(tbSeguimientoRecursoApelacion);
+        s.persist(tbSeguimientoRecursoApelacion);
         s.flush();
 
         tbRecursoApelacion.setNumSeguimientoUlt(tbSeguimientoRecursoApelacion.getIdCorrSeguimientoRecursoApelacion().intValue());
@@ -105,7 +105,7 @@ public class TbRecursoApelacionFacade extends AbstractFacade<TbRecursoApelacion>
         Transaction tx = s.beginTransaction();
         tx.begin();
         try {
-            s.save(tbSeguimientoRecursoApelacion);
+            s.persist(tbSeguimientoRecursoApelacion);
             TbRecursoApelacion tbRecursoApelacion = tbSeguimientoRecursoApelacion.getTbRecursoApelacion();
             tbRecursoApelacion.setNumSeguimientoUlt(tbSeguimientoRecursoApelacion.getIdCorrSeguimientoRecursoApelacion().intValue());
             tbRecursoApelacion.setFechaSeguimientoUlt(tbSeguimientoRecursoApelacion.getFechaSeguimiento());

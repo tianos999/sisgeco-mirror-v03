@@ -1,7 +1,3 @@
-/*
- * To change this template, choose Tools | Templates
- * and open the template in the editor.
- */
 package servicio;
 
 import comercial.entity.TbAmbitoTarifario;
@@ -21,8 +17,6 @@ import comercial.entity.TbZonalJefe;
 import comercial.helper.Parametro;
 import java.util.ArrayList;
 import java.util.List;
-import org.hibernate.FetchMode;
-import org.hibernate.QueryException;
 import org.hibernate.Session;
 import org.hibernate.query.Query;
 import org.slf4j.Logger;

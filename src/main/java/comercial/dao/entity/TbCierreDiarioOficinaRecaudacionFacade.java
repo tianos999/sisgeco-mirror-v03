@@ -38,10 +38,10 @@ public class TbCierreDiarioOficinaRecaudacionFacade extends AbstractFacade<TbCie
 			WHERE tcofr.tbOficinaRecaudacion.idCorrOficinaRecaudacion = :tbOficinaRecaudacion.idCorrOficinaRecaudacion 
 			AND tcofr.fecha BETWEEN :fechaInicio AND :fechaFin""";
         
-        Query criteria = s.createQuery(hql, TbCierreDiarioOficinaRecaudacion.class);
+        Query<TbCierreDiarioOficinaRecaudacion> criteria = s.createQuery(hql, TbCierreDiarioOficinaRecaudacion.class);
         criteria.setParameter("tbOficinaRecaudacion.idCorrOficinaRecaudacion", idCorrOficinaRecaudacion);
-        criteria.setParameter("fechaInicio", fi.getTime(), String.class);
-        criteria.setParameter("fechaFin", ff.getTime(), String.class);
+        criteria.setParameter("fechaInicio", fi.getTime().toString(), String.class);
+        criteria.setParameter("fechaFin", ff.getTime().toString(), String.class);
         lista = criteria.list();
         
         return lista;
@@ -59,11 +59,11 @@ public class TbCierreDiarioOficinaRecaudacionFacade extends AbstractFacade<TbCie
     		AND tcofr.fecha = :fecha
     		""";
         
-        Query criteria = s.createQuery(hql, TbCierreDiarioOficinaRecaudacion.class);
+        Query<TbCierreDiarioOficinaRecaudacion> criteria = s.createQuery(hql, TbCierreDiarioOficinaRecaudacion.class);
         criteria.setParameter("tbOficinaRecaudacion.idCorrOficinaRecaudacion", idCorrOficinaRecaudacion);
         criteria.setParameter("fecha", fi.getTime());
       
-        tb = (TbCierreDiarioOficinaRecaudacion) criteria.uniqueResult();
+        tb = criteria.uniqueResult();
         return tb;
     }
 
@@ -77,16 +77,17 @@ public class TbCierreDiarioOficinaRecaudacionFacade extends AbstractFacade<TbCie
 			ORDER BY tcofr.fecha DESC
 			""";
         
-        Query criteria = s.createQuery(hql, TbCierreDiarioOficinaRecaudacion.class);
+        Query<TbCierreDiarioOficinaRecaudacion> criteria = s.createQuery(hql, TbCierreDiarioOficinaRecaudacion.class);
         criteria.setParameter("tbOficinaRecaudacion.idCorrOficinaRecaudacion", idCorrOficinaRecaudacion);
         criteria.setMaxResults(1);
         Object uniqueResult = criteria.uniqueResult();
         
-        if(uniqueResult!= null){
+        if (uniqueResult!= null) {
             TbCierreDiarioOficinaRecaudacion tbCierreDiarioOficinaRecaudacion = (TbCierreDiarioOficinaRecaudacion) uniqueResult;
             verlog.debug("tbCierreDiarioOficinaRecaudacion: "+ tbCierreDiarioOficinaRecaudacion.toString());
             existe = tbCierreDiarioOficinaRecaudacion.getFecha().after(dia);
         }
+        
         return existe;
     }
 

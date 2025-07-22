@@ -1,19 +1,17 @@
-/*
- * To change this license header, choose License Headers in Project Properties.
- * To change this template file, choose Tools | Templates
- * and open the template in the editor.
- */
 package helper;
 
 import java.io.Serializable;
 import org.apache.commons.fileupload.FileItem;
+import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
 import pojo.SuministrosAceptados;
 import pojo.SuministrosRechazados;
 
+@Service
 public class SubirFicheroSuministroGestionCobranza implements Serializable{
     
-    private MultipartFile ficheroSuministroGestionCobranza;
+	private static final long serialVersionUID = 747867460276497374L;
+	private MultipartFile ficheroSuministroGestionCobranza;
     private FileItem fileItem;
     private String nombreNeoFile;
     private String nombreArchivo;
@@ -132,7 +130,7 @@ public class SubirFicheroSuministroGestionCobranza implements Serializable{
         this.nombreArchivo = nombreArchivo;
     }
         
-    public void reinicializa() {        
+    public void reinicializa() {
         this.nombreNeoFile = "";
         this.mensajeArchivoSubido = "";
         this.mensajeArchivoProcesado = "";

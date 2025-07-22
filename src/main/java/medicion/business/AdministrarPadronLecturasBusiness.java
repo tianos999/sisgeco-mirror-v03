@@ -135,19 +135,26 @@ import to.TableBeanBindingFileExcelCriticas;
  */
 @Service
 public class AdministrarPadronLecturasBusiness implements AdministrarPadronLecturasBusinessLocal {
-
+	
+	private static Logger verlog = LoggerFactory.getLogger(AdministrarPadronLecturasBusiness.class);
+	
+	@Autowired
 	private AdministrarPadronLecturasDAOLocal administrarPadronLecturasDAOLocal;
+	@Autowired
 	private AdministrarSuministroDAOLocal administrarSuministroDAOLocal;
+	@Autowired
 	private AdministrarAlertasDAO administrarAlertasDAO;
+	@Autowired
 	private AdministrarPredioDAOLocal administrarPredioDAOLocal;
+	@Autowired
 	private ProgramaFacturacionDAOLocal programaFacturacionDAOLocal;
 	@Autowired
 	private ServicioUsuario servicioUsuario;
 	@Autowired
 	private ServicioListas servicioListas;
-	private static Logger verlog = LoggerFactory.getLogger(AdministrarPadronLecturasBusiness.class);
 	@Autowired
 	private SeguridadDelegate seguridadDelegate;
+	
 	private String miUrl;
 
 	public String getMiUrl() {
@@ -2142,7 +2149,7 @@ public class AdministrarPadronLecturasBusiness implements AdministrarPadronLectu
 		Session s = null;
 		try {
 			s = Sesion.getSesionComercial();
-			s.update(cicloMedicion);
+			s.merge(cicloMedicion);
 			s.flush();
 		} finally {
 			Sesion.cerrarSession(s);
@@ -2803,7 +2810,7 @@ public class AdministrarPadronLecturasBusiness implements AdministrarPadronLectu
 		comportamientoComercial.setIdTipoAnexo(Parametro.IdAnexo_VOLUMEN_PROMEDIO_ASIGNADO.getVal());
 		comportamientoComercial.setNumAnexo(servicioUsuario.getDniUsuario());
 		comportamientoComercial.setTbSuministro(tbSuministro);
-		s.save(comportamientoComercial);
+		s.persist(comportamientoComercial);
 	}
 
 	@Override
@@ -3415,7 +3422,7 @@ public class AdministrarPadronLecturasBusiness implements AdministrarPadronLectu
 			tbIdentificacionConsumoAtipico.setTbIdentificacionConsumoAtipicoHistoricoConsumosList(
 					listaTbIdentificacionConsumoAtipicoHistoricoConsumos);
 
-			s.save(tbIdentificacionConsumoAtipico);
+			s.persist(tbIdentificacionConsumoAtipico);
 			s.flush();
 			tbConsumosAtipicosPeriodo
 					.setIdCorrIdentificacion(tbIdentificacionConsumoAtipico.getIdCorrIdentificacionConsumoAtipico());
@@ -3424,7 +3431,7 @@ public class AdministrarPadronLecturasBusiness implements AdministrarPadronLectu
 			tbConsumosAtipicosPeriodo
 					.setFlagCambioConsumoAtipico(!tbIdentificacionConsumoAtipico.getFlagConsumoAtipicoFinal()
 							.equals(tbIdentificacionConsumoAtipico.getFlagConsumoAtipicoInicial()));
-			s.update(tbConsumosAtipicosPeriodo);
+			s.merge(tbConsumosAtipicosPeriodo);
 			dataInformeConsumoAtipico.setIdCorrIdentificacionConsumoAtipico(
 					BigInteger.valueOf(tbIdentificacionConsumoAtipico.getIdCorrIdentificacionConsumoAtipico()));
 			s.flush();
@@ -3592,7 +3599,7 @@ public class AdministrarPadronLecturasBusiness implements AdministrarPadronLectu
 			tbConsumoAtipicoInspeccionInterna.setObservaciones(inspeccionInterna.getObservaciones());
 			tbConsumoAtipicoInspeccionInterna.setIdUsuarioRegistro(servicioUsuario.getDniUsuario());
 			tbConsumoAtipicoInspeccionInterna.setFechaRegistro(now);
-			s.save(tbConsumoAtipicoInspeccionInterna);
+			s.persist(tbConsumoAtipicoInspeccionInterna);
 			s.flush();
 
 			inspeccionExterna = dataInspeccionConsumoAtipico.getDataInspeccionExternaConsumoAtipico();
@@ -3628,7 +3635,7 @@ public class AdministrarPadronLecturasBusiness implements AdministrarPadronLectu
 			tbConsumoAtipicoInspeccionExterna.setObservaciones(inspeccionExterna.getObservaciones());
 			tbConsumoAtipicoInspeccionExterna.setIdUsuarioRegistro(servicioUsuario.getDniUsuario());
 			tbConsumoAtipicoInspeccionExterna.setFechaRegistro(now);
-			s.save(tbConsumoAtipicoInspeccionExterna);
+			s.persist(tbConsumoAtipicoInspeccionExterna);
 			s.flush();
 
 			if (Parametro.idTipoInspeccionConsumoAtipico_INSPECCION_INTERNA_EXTERNA.equals(Parametro
@@ -3933,7 +3940,7 @@ public class AdministrarPadronLecturasBusiness implements AdministrarPadronLectu
 			/*
 			 * if (listaHistoricoConsumosPromedio.size() > 0) {
 			 * tbConsumosAtipicosPeriodo.setFlagMesesGuardados(Boolean.TRUE);
-			 * s.update(tbConsumosAtipicosPeriodo); s.flush(); }
+			 * s.merge(tbConsumosAtipicosPeriodo); s.flush(); }
 			 */
 		} finally {
 			Sesion.cerrarSession(s);

@@ -11,6 +11,7 @@ import java.util.List;
 import java.util.Map;
 
 import org.hibernate.HibernateException;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.stereotype.Service;
 
@@ -74,9 +75,12 @@ import to.TO_ObjetoTipo;
  */
 @Service
 public class GestionFacadeMedicion implements GestionFacadeMedicionRemote {
-
+	
+	@Autowired
 	AdministrarLecturasBusinessLocal administrarLecturasBusinessLocal;
+	@Autowired
 	private AdministrarPadronLecturasBusinessLocal administrarPadronLecturasBusinessLocal;
+	@Autowired
 	AdministrarConsumosAguaBusinessLocal administrarConsumosAguaBusinessLocal;
 
 	public AdministrarLecturasBusinessLocal getAdministrarLecturasBusinessLocal() {

@@ -10,7 +10,6 @@ import java.util.List;
 import medicion.dao.AdministrarPadronLecturasDAOLocal;
 import org.hibernate.Session;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.stereotype.Repository;
 import org.springframework.stereotype.Service;
 
 import seguridad.servicios.ServicioUsuario;

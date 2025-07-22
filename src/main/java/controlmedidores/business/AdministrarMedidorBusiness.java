@@ -867,7 +867,9 @@ public class AdministrarMedidorBusiness implements AdministrarMedidorBusinessLoc
         String idTipoLectura = null;
         ban = administrarMedidorDAOLocal.registrarTbDetalleClienteMedidor_sp(session, tbDetalleClienteMedidor);
         if (ban.equalsIgnoreCase("bien")) {
-            Query q = session.createQuery("FROM TbConexionAgua where numInscripcion=? ").setParameter(0, tbDetalleClienteMedidor.getNumInscripcion());
+            Query q = session.createQuery("FROM TbConexionAgua where numInscripcion=? ")
+        		.setParameter(0, tbDetalleClienteMedidor.getNumInscripcion());
+            
             TbConexionAgua tbConexionAgua = (TbConexionAgua) q.uniqueResult();
             if (tbConexionAgua != null) {
                 if(tbDetalleClienteMedidor.getIdUbicacionMedidorT()!= null && tbDetalleClienteMedidor.getIdUbicacionMedidorT().length()>0){
@@ -941,7 +943,9 @@ public class AdministrarMedidorBusiness implements AdministrarMedidorBusinessLoc
             tx.begin();
             ban = administrarMedidorDAOLocal.registrarTbDetalleClienteMedidor_sp(session, tbDetalleClienteMedidor);
             if (ban.equalsIgnoreCase("bien")) {
-                Query q = session.createQuery("FROM TbConexionAgua where numInscripcion=? ").setParameter(0, tbDetalleClienteMedidor.getNumInscripcion());
+                Query q = session.createQuery("FROM TbConexionAgua where numInscripcion=? ")
+            		.setParameter(0, tbDetalleClienteMedidor.getNumInscripcion());
+                
                 TbConexionAgua tbConexionAgua = (TbConexionAgua) q.uniqueResult();
                 if (tbConexionAgua != null) {
                     tbConexionAgua.setIdUbicacionCajaAguaT(tbDetalleClienteMedidor.getIdUbicacionMedidorT());
@@ -1090,7 +1094,7 @@ public class AdministrarMedidorBusiness implements AdministrarMedidorBusinessLoc
         comportamientoComercial.setIdTipoAnexo(idTipoAnexo);
         comportamientoComercial.setNumAnexo("" + servicioUsuario.getDniUsuario());
         comportamientoComercial.setTbSuministro(tbSuministro);            
-        s.save(comportamientoComercial);
+        s.persist(comportamientoComercial);
         s.flush();
     }
     @Override
@@ -1456,7 +1460,7 @@ public class AdministrarMedidorBusiness implements AdministrarMedidorBusinessLoc
         comportamientoComercial.setIdTipoAnexo(Parametro.IdAnexo_ELIMINACION_DETALLE_CLIENTE_MEDIDOR.getVal());
         comportamientoComercial.setNumAnexo(tbDetalleClienteMedidor.getNumDetalle().toString());
         comportamientoComercial.setTbSuministro(tbSuministro);
-        s.save(comportamientoComercial);
+        s.persist(comportamientoComercial);
     }
     
     @Override

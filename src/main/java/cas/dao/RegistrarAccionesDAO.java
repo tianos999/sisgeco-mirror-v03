@@ -226,7 +226,7 @@ public class RegistrarAccionesDAO implements RegistrarAccionesDAOLocal {
     comportamientoComercial.setIdTipoAnexo(Parametro.IdAnexo_REGISTRAR_OCURRENCIA.getVal());
     comportamientoComercial.setNumAnexo(tbAccionCliente.getIdAccion().toString());
     comportamientoComercial.setTbSuministro(tbAccionCliente.getTbSuministro());
-    s.save(comportamientoComercial);
+    s.persist(comportamientoComercial);
   }
 
   @Override

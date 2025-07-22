@@ -20,7 +20,7 @@ public class TbRutaLecturaFacade extends AbstractFacade<TbRutaLectura> implement
     @Override
     public List<TbRutaLectura> buscaRutasLectura(Session s, int idProvincia, int idDistrito) throws RuntimeException {
         List<TbRutaLectura> lista = null;
-        Query criteria = null;
+        Query<TbRutaLectura> criteria = null;
         
         if (idProvincia != 0) {
         	
@@ -46,7 +46,6 @@ public class TbRutaLecturaFacade extends AbstractFacade<TbRutaLectura> implement
 
         lista = criteria.list();
         return lista;
-
     }
 
     @Override
@@ -55,16 +54,16 @@ public class TbRutaLecturaFacade extends AbstractFacade<TbRutaLectura> implement
 
     	String hql = """
 			from TbRutaLectura 
-			where tbDistrito.tbDistritoPK.idProvincia = :tbDistrito.tbDistritoPK.idProvincia
-			and tbDistrito.tbDistritoPK.idDistrito = :tbDistrito.tbDistritoPK.idDistrito
+			where tbDistrito.tbDistritoPK.idProvincia = :idProvincia
+			and tbDistrito.tbDistritoPK.idDistrito = :idDistrito
 			and flagHabilitado = :flagHabilitado
 			and (idSectorComercial = :idSectorComercial or :idSectorComercial = -1)
 			order by numCorrRutaLectura
 		""";
 		
-        Query cq = s.createQuery(hql, TbRutaLectura.class);
-        cq = cq.setParameter("tbDistrito.tbDistritoPK.idProvincia", idProvincia);
-        cq = cq.setParameter("tbDistrito.tbDistritoPK.idDistrito", idDistrito);
+        Query<TbRutaLectura> cq = s.createQuery(hql, TbRutaLectura.class);
+        cq = cq.setParameter("idProvincia", idProvincia);
+        cq = cq.setParameter("idDistrito", idDistrito);
         cq = cq.setParameter("flagHabilitado", true);
         
         if (idSectorComercial != -1) {
@@ -82,37 +81,36 @@ public class TbRutaLecturaFacade extends AbstractFacade<TbRutaLectura> implement
         
         String hql = """
 			from TbRutaLectura 
-			where tbDistrito.tbDistritoPK.idProvincia = :tbDistrito.tbDistritoPK.idProvincia
-			and tbDistrito.tbDistritoPK.idDistrito = :tbDistrito.tbDistritoPK.idDistrito
+			where tbDistrito.tbDistritoPK.idProvincia = :idProvincia
+			and tbDistrito.tbDistritoPK.idDistrito = :idDistrito
 			and numCorrRutaLectura between :numCorrRutaLecturaIni and :numCorrRutaLecturaFin
 			order by numCorrRutaLectura
 		""";
         
-        Query criteria = s.createQuery(hql, TbRutaLectura.class)
-            .setParameter("tbDistrito.tbDistritoPK.idProvincia", idProvincia)
-            .setParameter("tbDistrito.tbDistritoPK.idDistrito", idDistrito)
+        Query<TbRutaLectura> criteria = s.createQuery(hql, TbRutaLectura.class)
+            .setParameter("idProvincia", idProvincia)
+            .setParameter("idDistrito", idDistrito)
             .setParameter("numCorrRutaLecturaIni", idCorrRutaIni)
             .setParameter("numCorrRutaLecturaFin", idCorrRutaFin);
                 
         lista = criteria.list();
         return lista;
-
     }
-
+    
     @Override
     public List<TbRutaLectura> buscaRutasLecturaHabilitadas(Session s, int idProvincia, int idDistrito) throws RuntimeException {
         List<TbRutaLectura> lista = null;
         
         String hql = """
 			from TbRutaLectura
-			where tbDistrito.tbDistritoPK.idProvincia = :tbDistrito.tbDistritoPK.idProvincia
-			and tbDistrito.tbDistritoPK.idDistrito = :tbDistrito.tbDistritoPK.idDistrito
+			where tbDistrito.tbDistritoPK.idProvincia = :idProvincia
+			and tbDistrito.tbDistritoPK.idDistrito = :idDistrito
 			and flagHabilitado = :flagHabilitado
 		""";
         
-        Query criteria = s.createQuery(hql, TbRutaLectura.class)
-			.setParameter("tbDistrito.tbDistritoPK.idProvincia", idProvincia)
-			.setParameter("tbDistrito.tbDistritoPK.idDistrito", idDistrito)
+        Query<TbRutaLectura> criteria = s.createQuery(hql, TbRutaLectura.class)
+			.setParameter("idProvincia", idProvincia)
+			.setParameter("idDistrito", idDistrito)
 			.setParameter("flagHabilitado", true);
                 
         lista = criteria.list();

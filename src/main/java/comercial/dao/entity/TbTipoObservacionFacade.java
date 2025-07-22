@@ -26,7 +26,8 @@ public class TbTipoObservacionFacade extends AbstractFacade<TbTipoObservacion> i
     public List<TbTipoObservacion> buscarObservaciones(Session s, boolean flagImpedimento) throws HibernateException {
         List<TbTipoObservacion> lista = null;
         try {
-            Query q = s.createQuery("from TbTipoObservacion as o where o.flagImpedimento=? ").setParameter(0, flagImpedimento);
+            Query<TbTipoObservacion> q = s.createQuery("from TbTipoObservacion as o where o.flagImpedimento=? ", TbTipoObservacion.class)
+        		.setParameter(0, flagImpedimento);
             lista = q.list();
         } catch (HibernateException he) {
             throw he;

@@ -85,7 +85,7 @@ public class TbProblemaFacade extends AbstractFacade<TbProblema> implements TbPr
                 tbSeguimientoProblema.setTareaAreaSiguiente("INFORMAR A CLIENTE. (DERIVACIÓN AUTOMÁTICA)");
                 tbSeguimientoProblema.setFechaSeguimiento(fecha);
                 tbSeguimientoProblema.setIdUsuario(Parametro.idUsuarioSistema_USUARIO_SISTEMA_1.getVal());
-                s.save(tbSeguimientoProblema);
+                s.persist(tbSeguimientoProblema);
                 s.flush();
             }
             //DERIVAMOS A CLIENTE            
@@ -98,7 +98,7 @@ public class TbProblemaFacade extends AbstractFacade<TbProblema> implements TbPr
             tbSeguimientoProblema.setTareaAreaSiguiente("ARCHIVAR PROBLEMA. (DERIVACIÓN AUTOMÁTICA)");
             tbSeguimientoProblema.setFechaSeguimiento(fecha);
             tbSeguimientoProblema.setIdUsuario(Parametro.idUsuarioSistema_USUARIO_SISTEMA_1.getVal());
-            s.save(tbSeguimientoProblema);
+            s.persist(tbSeguimientoProblema);
             s.flush();
             tbProblema.setNumSeguimientoUlt(Integer.parseInt(tbSeguimientoProblema.getIdCorrSeguimientoProblemas().toString()));
             tbProblema.setFechaSeguimientoUlt(fecha);
@@ -116,7 +116,7 @@ public class TbProblemaFacade extends AbstractFacade<TbProblema> implements TbPr
 			ORDER BY t.idCorrSeguimientoProblemas DESC
 			""";
     	
-        Query criteria = s.createQuery(hql, TbSeguimientoProblema.class)
+        Query<TbSeguimientoProblema> criteria = s.createQuery(hql, TbSeguimientoProblema.class)
     		.setParameter("tbProblema.idCorrTbProblemas", numProblema)
 			.setMaxResults(1);
     		
@@ -132,7 +132,7 @@ public class TbProblemaFacade extends AbstractFacade<TbProblema> implements TbPr
             comportamientoComercial.setIdTipoAnexo(Parametro.IdAnexo_FINALIZACION_PROBLEMA.getVal());
             comportamientoComercial.setNumAnexo(tbProblema.getIdCorrTbProblemas().toString());
             comportamientoComercial.setTbSuministro(tbProblema.getTbSuministro());
-            s.save(comportamientoComercial);
+            s.persist(comportamientoComercial);
             s.flush();
         }
     }

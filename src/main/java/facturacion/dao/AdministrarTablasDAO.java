@@ -74,7 +74,6 @@ import pojo.AmbitoTarifarioCategoriaVolumenesAsignados_TO;
 import pojo.ImporteGeneradosConsumoCategoria;
 import pojo.ImporteGeneradosSuministro;
 import pojo.QrReciboFacturacion;
-import recaudacion.business.BusinessBeanBindingRecaudacionLocal;
 import seguridad.servicios.ServicioUsuario;
 import to.ResponseAfiliaciacionVisanet;
 import to.ResponseQRVisa;
@@ -93,12 +92,17 @@ public class AdministrarTablasDAO implements AdministrarTablasDAOLocal {
     private Transaction transaccion;
     private DataSourceTransactionManager traComercial;
     private DataSource dsComercial;
-    private TbDistritoAmbitoTarifarioFacadeLocal tbDistritoAmbitoTarifarioFacadeLocal;
-    private TbParametrosFacadeLocal tbParametrosFacadeLocal;
-    private TbConceptosFacadeLocal tbConceptosFacadeLocal;
-    private TbAmbitoTarifarioCategoriaVolumenMinimoFacadeLocal tbAmbitoTarifarioCategoriaVolumenMinimoFacadeLocal;
-    private TbCategoriaFacadeLocal tbCategoriaFacadeLocal;
     
+    @Autowired
+    private TbDistritoAmbitoTarifarioFacadeLocal tbDistritoAmbitoTarifarioFacadeLocal;
+    @Autowired
+    private TbParametrosFacadeLocal tbParametrosFacadeLocal;
+    @Autowired
+    private TbConceptosFacadeLocal tbConceptosFacadeLocal;
+    @Autowired
+    private TbAmbitoTarifarioCategoriaVolumenMinimoFacadeLocal tbAmbitoTarifarioCategoriaVolumenMinimoFacadeLocal;
+    @Autowired
+    private TbCategoriaFacadeLocal tbCategoriaFacadeLocal;
     @Autowired
     private TbAmbitoTarifarioFacadeLocal tbAmbitoTarifarioFacadeLocal;
     @Autowired
@@ -651,9 +655,10 @@ public class AdministrarTablasDAO implements AdministrarTablasDAOLocal {
 
     public boolean exiteCatEnAmbitoTarifario(Session s, long idAmbitoTarifario, long idCategoria) throws RuntimeException {
         boolean existe = false;
-        Query query = s.createQuery("from TbAmbitoTarifarioCategoria where tbAmbitoTarifario.idAmbitoTarifario=? and tbCategoria.idCorrCategoria =?")
-        	.setParameter(0, idAmbitoTarifario)
-        	.setParameter(1, idCategoria);
+        Query query = s.createQuery("from TbAmbitoTarifarioCategoria where tbAmbitoTarifario.idAmbitoTarifario=:idAmbitoTarifario and tbCategoria.idCorrCategoria =:idCategoria")
+        	.setParameter("idAmbitoTarifario", idAmbitoTarifario)
+        	.setParameter("idCategoria", idCategoria);
+        
         if (query != null) {
             if (!query.list().isEmpty()) {
                 existe = true;

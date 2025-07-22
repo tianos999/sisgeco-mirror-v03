@@ -28,10 +28,10 @@ public class TbParametrosFacade extends AbstractFacade<TbParametros> implements 
         			FROM TbParametros p 
         			WHERE p.idParametro = :idParametro""";
             
-            Query add = s.createQuery(hql, TbParametros.class)
+            Query<TbParametros> add = s.createQuery(hql, TbParametros.class)
             		.setParameter("idParametro", id);
             
-            obj = (TbParametros) add.uniqueResult();
+            obj = add.uniqueResult();
         } catch (Exception e) {
             throw e;
         }

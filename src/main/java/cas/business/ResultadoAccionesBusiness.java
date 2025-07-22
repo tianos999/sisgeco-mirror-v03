@@ -82,35 +82,35 @@ import seguridad.servicios.ServicioUsuario;
  */
 @Service
 public class ResultadoAccionesBusiness implements ResultadoAccionesBusinessLocal {
-
-  private final ServicioUsuario servicioUsuario;
-
-  private final AdministrarReciboDAOLocal administrarReciboDAOLocal;
-
-  private final AdministrarPadronLecturasDAOLocal administrarPadronLecturasDAOLocal;
-
-  private final TbProgramaCorteDetalleFacadeLocal tbProgramaCorteDetalleFacadeLocal;
-
-  private final TbProgramaLevantamientoDetalleFacadeLocal tbProgramaLevantamientoDetalleFacadeLocal;
-
-  private final AdministrarSolicitudesDAOLocal administrarSolicitudesDAOLocal;
-
-  private static final Logger LOGGER = LoggerFactory.getLogger(ResultadoAccionesBusiness.class);
-
-  @Autowired
-  public ResultadoAccionesBusiness(ServicioUsuario servicioUsuario,
-      AdministrarReciboDAOLocal administrarReciboDAOLocal,
-      AdministrarPadronLecturasDAOLocal administrarPadronLecturasDAOLocal,
-      TbProgramaCorteDetalleFacadeLocal tbProgramaCorteDetalleFacadeLocal,
-      TbProgramaLevantamientoDetalleFacadeLocal tbProgramaLevantamientoDetalleFacadeLocal,
-      AdministrarSolicitudesDAOLocal administrarSolicitudesDAOLocal) {
-    this.servicioUsuario = servicioUsuario;
-    this.administrarReciboDAOLocal = administrarReciboDAOLocal;
-    this.administrarPadronLecturasDAOLocal = administrarPadronLecturasDAOLocal;
-    this.tbProgramaCorteDetalleFacadeLocal = tbProgramaCorteDetalleFacadeLocal;
-    this.tbProgramaLevantamientoDetalleFacadeLocal = tbProgramaLevantamientoDetalleFacadeLocal;
-    this.administrarSolicitudesDAOLocal = administrarSolicitudesDAOLocal;
-  }
+	
+	private static final Logger LOGGER = LoggerFactory.getLogger(ResultadoAccionesBusiness.class);
+	
+	private final ServicioUsuario servicioUsuario;
+	
+	private final AdministrarReciboDAOLocal administrarReciboDAOLocal;
+	
+	private final AdministrarPadronLecturasDAOLocal administrarPadronLecturasDAOLocal;
+	
+	private final TbProgramaCorteDetalleFacadeLocal tbProgramaCorteDetalleFacadeLocal;
+	
+	private final TbProgramaLevantamientoDetalleFacadeLocal tbProgramaLevantamientoDetalleFacadeLocal;
+	
+	private final AdministrarSolicitudesDAOLocal administrarSolicitudesDAOLocal;
+	
+	@Autowired
+	public ResultadoAccionesBusiness(ServicioUsuario servicioUsuario,
+		AdministrarReciboDAOLocal administrarReciboDAOLocal,
+		AdministrarPadronLecturasDAOLocal administrarPadronLecturasDAOLocal,
+		TbProgramaCorteDetalleFacadeLocal tbProgramaCorteDetalleFacadeLocal,
+		TbProgramaLevantamientoDetalleFacadeLocal tbProgramaLevantamientoDetalleFacadeLocal,
+		AdministrarSolicitudesDAOLocal administrarSolicitudesDAOLocal) {
+		this.servicioUsuario = servicioUsuario;
+		this.administrarReciboDAOLocal = administrarReciboDAOLocal;
+		this.administrarPadronLecturasDAOLocal = administrarPadronLecturasDAOLocal;
+		this.tbProgramaCorteDetalleFacadeLocal = tbProgramaCorteDetalleFacadeLocal;
+		this.tbProgramaLevantamientoDetalleFacadeLocal = tbProgramaLevantamientoDetalleFacadeLocal;
+		this.administrarSolicitudesDAOLocal = administrarSolicitudesDAOLocal;
+	}
 
   @Override
   public LevantaResultadoAccionesRechazo obtenerAvanceResultadoAccionesRechazadas(
@@ -740,7 +740,6 @@ public class ResultadoAccionesBusiness implements ResultadoAccionesBusinessLocal
         .getCodTipoAccion();
 //        System.out.println("***************ANTES DE OBTENER SUMINISTRO ATRAVES DE tbAccion.getTbAccionCliente()");
     TbSuministro tbSuministro = tbAccion.getTbAccionCliente().getTbSuministro();
-//        System.out.println("*****tbSuministro.getNumInscripcion(): "+tbSuministro.getNumInscripcion());
     Long numSolicitud = tbAccion.getTbAccionCliente().getNumSolicitud();
     Parametro tipoAccionCorteReaperturaLevantamiento = Parametro.getTipoAccionCorteReaperturaLevantamiento(
         String.valueOf(codTipoAccion));
@@ -772,11 +771,11 @@ public class ResultadoAccionesBusiness implements ResultadoAccionesBusinessLocal
         if (tbPeriodoActual == null) {
           throw new ExceptionComercial("NO HAY PERIODO ABIERTO");
         }
-//                System.out.println("************************OBTENIENDO facturacionGenerada");
+        
         facturacionGenerada = this.administrarReciboDAOLocal.verificarFacturacionGeneradaSuministro(
             s, tbPeriodoActual.getTbPeriodoPK().getIdPeriodoAnio(),
             tbPeriodoActual.getTbPeriodoPK().getIdPeriodoMes(), tbSuministro.getNumInscripcion());
-//                System.out.println("************************facturacionGenerada: "+facturacionGenerada);
+
         if (!facturacionGenerada) {
           idPeriodoAnioAsignar = tbPeriodoActual.getTbPeriodoPK().getIdPeriodoAnio();
           idPeriodoMesAsignar = tbPeriodoActual.getTbPeriodoPK().getIdPeriodoMes();
