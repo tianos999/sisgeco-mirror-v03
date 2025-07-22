@@ -16,9 +16,9 @@ UPD_Desarrollo:
   script:
     - echo "Obteniendo cambios"
     - cd $RUTA_DK_SPRING_DES
-    - sudo git pull origin desarrollo
+    - sudo git pull origin dev
   only:
-    - desarrollo
+    - dev
 
 Construyendo_Jar:
   stage: desarrollo_jar
@@ -30,9 +30,9 @@ Construyendo_Jar:
     - sudo mvn clean install
     - sudo mvn clean package
     #Ejecucion de sonarqube
-    - sudo python3 sonar.py
+    #- sudo python3 sonar.py
   only:
-    - desarrollo
+    - dev
 
 Docker_Run:
   stage: desarrollo_docker
@@ -42,15 +42,14 @@ Docker_Run:
     # Ejecutar docker run o docker exec según lo que necesites
     - cd $RUTA_DK_SPRING_DES
     - echo "Deteniendo y eliminando contenedor existente"
-    - docker stop otass-back
-    - docker rm otass-back
+    - docker stop dev-migracion
+    - docker rm dev-migracion
     - echo "Construyendo imagen del contenedor"
-    - docker build -t otass-back .
-    - docker images
+    - docker build -t dev-migracion .
     - echo "Iniciando contenedor"
-    - docker run --name otass-back -d -p 8090:8090 otass-back:latest
+    - docker run --name dev-migracion -d -p 8080:8080 dev-migracion:latest
   only:
-    - desarrollo
+    - dev
 
 
 #ENTORNO DE QA
@@ -86,13 +85,12 @@ Docker_Run_QA:
     # Ejecutar docker run o docker exec según lo que necesites
     - cd $RUTA_DK_SPRING_QA
     - echo "Deteniendo y eliminando contenedor existente"
-    - docker stop otass-back-qa
-    - docker rm otass-back-qa
+    - docker stop qa-migracion
+    - docker rm qa-migracion
     - echo "Construyendo imagen del contenedor"
-    - docker build -t otass-back-qa .
-    - docker images
+    - docker build -t qa-migracion .
     - echo "Iniciando contenedor"
-    - docker run --name otass-back-qa -d -p 8091:8091 otass-back-qa:latest
+    - docker run --name qa-migracion -d -p 8085:8085 qa-migracion:latest
   only:
     - qa
 
