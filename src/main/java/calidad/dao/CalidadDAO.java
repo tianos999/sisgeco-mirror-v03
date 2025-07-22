@@ -39,69 +39,69 @@ import to.TO_SuministroInspeccionCloroResidual;
 
 @Repository
 public class CalidadDAO {
-
-  private TbControlCalidadParametrosFacadeLocal tbControlCalidadParametrosFacadeLocal;
-
-  private TbControlCalidadProgramaFacadeLocal tbControlCalidadProgramaFacadeLocal;
-
-  private TbControlCalidadProgramaPuntosFacadeLocal tbControlCalidadProgramaPuntosFacadeLocal;
-
-  private TbControlCalidadProgramaPuntosPruebaFacadeLocal tbControlCalidadProgramaPuntosPruebaFacadeLocal;
-
-  private TbControlCalidadProgramacionAnualFacadeLocal tbControlCalidadProgramacionAnualFacadeLocal;
-
-  private TbControlCalidadPuntosFacadeLocal tbControlCalidadPuntosFacadeLocal;
-
-  private ServicioListas servicioListas;
-
-  private ServicioUsuario servicioUsuario;
-
-  @Autowired
-  public void setTbControlCalidadParametrosFacadeLocal(@Lazy
-      TbControlCalidadParametrosFacadeLocal tbControlCalidadParametrosFacadeLocal) {
-    this.tbControlCalidadParametrosFacadeLocal = tbControlCalidadParametrosFacadeLocal;
-  }
-
-  @Autowired
-  public void setTbControlCalidadProgramaFacadeLocal(@Lazy
-      TbControlCalidadProgramaFacadeLocal tbControlCalidadProgramaFacadeLocal) {
-    this.tbControlCalidadProgramaFacadeLocal = tbControlCalidadProgramaFacadeLocal;
-  }
-
-  @Autowired
-  public void setTbControlCalidadProgramaPuntosFacadeLocal(@Lazy
-      TbControlCalidadProgramaPuntosFacadeLocal tbControlCalidadProgramaPuntosFacadeLocal) {
-    this.tbControlCalidadProgramaPuntosFacadeLocal = tbControlCalidadProgramaPuntosFacadeLocal;
-  }
-
-  @Autowired
-  public void setTbControlCalidadProgramaPuntosPruebaFacadeLocal(@Lazy
-      TbControlCalidadProgramaPuntosPruebaFacadeLocal tbControlCalidadProgramaPuntosPruebaFacadeLocal) {
-    this.tbControlCalidadProgramaPuntosPruebaFacadeLocal = tbControlCalidadProgramaPuntosPruebaFacadeLocal;
-  }
-
-  @Autowired
-  public void setTbControlCalidadProgramacionAnualFacadeLocal(@Lazy
-      TbControlCalidadProgramacionAnualFacadeLocal tbControlCalidadProgramacionAnualFacadeLocal) {
-    this.tbControlCalidadProgramacionAnualFacadeLocal = tbControlCalidadProgramacionAnualFacadeLocal;
-  }
-
-  @Autowired
-  public void setTbControlCalidadPuntosFacadeLocal(
-      @Lazy TbControlCalidadPuntosFacadeLocal tbControlCalidadPuntosFacadeLocal) {
-    this.tbControlCalidadPuntosFacadeLocal = tbControlCalidadPuntosFacadeLocal;
-  }
-
-  @Autowired
-  public void setServicioListas(@Lazy ServicioListas servicioListas) {
-    this.servicioListas = servicioListas;
-  }
-
-  @Autowired
-  public void setServicioUsuario(@Lazy ServicioUsuario servicioUsuario) {
-    this.servicioUsuario = servicioUsuario;
-  }
-
+	
+	private TbControlCalidadParametrosFacadeLocal tbControlCalidadParametrosFacadeLocal;
+	
+	private TbControlCalidadProgramaFacadeLocal tbControlCalidadProgramaFacadeLocal;
+	
+	private TbControlCalidadProgramaPuntosFacadeLocal tbControlCalidadProgramaPuntosFacadeLocal;
+	
+	private TbControlCalidadProgramaPuntosPruebaFacadeLocal tbControlCalidadProgramaPuntosPruebaFacadeLocal;
+	
+	private TbControlCalidadProgramacionAnualFacadeLocal tbControlCalidadProgramacionAnualFacadeLocal;
+	
+	private TbControlCalidadPuntosFacadeLocal tbControlCalidadPuntosFacadeLocal;
+	
+	private ServicioListas servicioListas;
+	
+	private ServicioUsuario servicioUsuario;
+	
+	@Autowired
+	public void setTbControlCalidadParametrosFacadeLocal(@Lazy
+	TbControlCalidadParametrosFacadeLocal tbControlCalidadParametrosFacadeLocal) {
+		this.tbControlCalidadParametrosFacadeLocal = tbControlCalidadParametrosFacadeLocal;
+	}
+	
+	@Autowired
+	public void setTbControlCalidadProgramaFacadeLocal(@Lazy
+	TbControlCalidadProgramaFacadeLocal tbControlCalidadProgramaFacadeLocal) {
+		this.tbControlCalidadProgramaFacadeLocal = tbControlCalidadProgramaFacadeLocal;
+	}
+	
+	@Autowired
+	public void setTbControlCalidadProgramaPuntosFacadeLocal(@Lazy
+	TbControlCalidadProgramaPuntosFacadeLocal tbControlCalidadProgramaPuntosFacadeLocal) {
+		this.tbControlCalidadProgramaPuntosFacadeLocal = tbControlCalidadProgramaPuntosFacadeLocal;
+	}
+	
+	@Autowired
+	public void setTbControlCalidadProgramaPuntosPruebaFacadeLocal(@Lazy
+	TbControlCalidadProgramaPuntosPruebaFacadeLocal tbControlCalidadProgramaPuntosPruebaFacadeLocal) {
+		this.tbControlCalidadProgramaPuntosPruebaFacadeLocal = tbControlCalidadProgramaPuntosPruebaFacadeLocal;
+	}
+	
+	@Autowired
+	public void setTbControlCalidadProgramacionAnualFacadeLocal(@Lazy
+	TbControlCalidadProgramacionAnualFacadeLocal tbControlCalidadProgramacionAnualFacadeLocal) {
+		this.tbControlCalidadProgramacionAnualFacadeLocal = tbControlCalidadProgramacionAnualFacadeLocal;
+	}
+	
+	@Autowired
+	public void setTbControlCalidadPuntosFacadeLocal(
+	@Lazy TbControlCalidadPuntosFacadeLocal tbControlCalidadPuntosFacadeLocal) {
+		this.tbControlCalidadPuntosFacadeLocal = tbControlCalidadPuntosFacadeLocal;
+	}
+	
+	@Autowired
+	public void setServicioListas(@Lazy ServicioListas servicioListas) {
+		this.servicioListas = servicioListas;
+	}
+	
+	@Autowired
+	public void setServicioUsuario(@Lazy ServicioUsuario servicioUsuario) {
+		this.servicioUsuario = servicioUsuario;
+	}
+	
   public void crearControlCalidadParametros(TbControlCalidadParametros tbControlCalidadParametros)
       throws Exception {
     Session sesion = null;
@@ -152,7 +152,6 @@ public class CalidadDAO {
     } finally {
       Sesion.cerrarSession(sesion);
     }
-
   }
 
   public List<TbControlCalidadParametros> obtenerListaParametrosControlCalidad() throws Exception {
@@ -170,7 +169,6 @@ public class CalidadDAO {
     } finally {
       Sesion.cerrarSession(sesion);
     }
-
   }
 
   public List<TbControlCalidadParametros> obtenerListaParametrosControlCalidadOrderDescripcion()
