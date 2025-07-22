@@ -114,7 +114,7 @@ import pojo.TableBeanBinding_Precinto;
 import pojo.TableBeanBinding_PruebaCMedidor;
 import pojo.me_TableBeanBinding_PruebasContrastacionXReclamo;
 import seguridad.servicios.ServicioUsuario;
-import seguridad.servicios.servicioListasFiltrarZonal;
+import seguridad.servicios.ServicioListasFiltrarZonal;
 import servicio.ServicioDescObjetoTipo;
 import servicio.ServicioFiltroListas;
 import servicio.ServicioListas;
@@ -141,7 +141,7 @@ public class ControladorControlMedidores {
     
     @Autowired
     private ServicioParametros servicioParametros;
-    private servicioListasFiltrarZonal servicioListasFiltrarZonal;
+    private ServicioListasFiltrarZonal servicioListasFiltrarZonal;
     private ServicioDescObjetoTipo servicioDescObjetoTipo;
     private DelegateMedicion delegateMedicion;
     private DelegateCatastro delegateCatastro;
@@ -203,11 +203,11 @@ public class ControladorControlMedidores {
         return servicioParametros;
     }
 
-    public servicioListasFiltrarZonal getServicioListasFiltrarZonal() {
+    public ServicioListasFiltrarZonal getServicioListasFiltrarZonal() {
         return servicioListasFiltrarZonal;
     }
 
-    public void setServicioListasFiltrarZonal(servicioListasFiltrarZonal servicioListasFiltrarZonal) {
+    public void setServicioListasFiltrarZonal(ServicioListasFiltrarZonal servicioListasFiltrarZonal) {
         this.servicioListasFiltrarZonal = servicioListasFiltrarZonal;
     }
 

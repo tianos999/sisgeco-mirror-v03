@@ -98,6 +98,7 @@ import net.sf.jasperreports.engine.JasperPrint;
 import net.sf.json.JSONArray;
 import org.hibernate.HibernateException;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Component;
 import org.springframework.stereotype.Service;
 import otass.pojo.TO_FichaCatastralListas_Otass;
 import pojo.BeanSectoresComerciales;
@@ -161,83 +162,75 @@ import to.TO_TableBeanBinding_FactibilidadOficioRpta;
 import to.TO_TableBeanBinding_SumiUsuario;
 import to.TO_UsuarioPotencialUnd;
 
-@Service("myDelegateCatastro")
+@Service
 public class DelegateCatastro {
-	
-	@Autowired
-	private final FacadePredioLocal facadePredioLocal;
-	@Autowired
-	private final FacadeSuministroLocal facadeSuministroLocal;
-	@Autowired
-	private final FacadeDocumentosLocal facadeDocumentosLocal;
-	@Autowired
-	private final FacadeFactibilidadLocal facadeFactibilidadLocal;
-	@Autowired
-	private final GestionFacadeMedidores gestionFacadeRemote;
-	@Autowired
-	private final FacadeAdministrarTablasLocal facadeAdministrarTablasLocal;
-	@Autowired
-	private final FacadeDiametroEjecucionLocal facadeDiametroEjecucionLocal;
-	@Autowired
-	private final FacadeAministrarDescuentoPlanillaLocal facadeAministrarDescuentoPlanilla;
-	@Autowired
-	private final FacadeActualizarSecuenciasLocal facadeActualizarSecuenciasLocal;
-	
-	@Autowired
-	public DelegateCatastro(FacadePredioLocal facadePredioLocal,
-		FacadeSuministroLocal facadeSuministroLocal, FacadeDocumentosLocal facadeDocumentosLocal,
-		FacadeFactibilidadLocal facadeFactibilidadLocal, GestionFacadeMedidores gestionFacadeRemote,
-		FacadeAdministrarTablasLocal facadeAdministrarTablasLocal,
-		FacadeDiametroEjecucionLocal facadeDiametroEjecucionLocal,
-		FacadeAministrarDescuentoPlanillaLocal facadeAministrarDescuentoPlanilla,
-		FacadeActualizarSecuenciasLocal facadeActualizarSecuenciasLocal) {
-		this.facadePredioLocal = facadePredioLocal;
-		this.facadeSuministroLocal = facadeSuministroLocal;
-		this.facadeDocumentosLocal = facadeDocumentosLocal;
-		this.facadeFactibilidadLocal = facadeFactibilidadLocal;
-		this.gestionFacadeRemote = gestionFacadeRemote;
-		this.facadeAdministrarTablasLocal = facadeAdministrarTablasLocal;
-		this.facadeDiametroEjecucionLocal = facadeDiametroEjecucionLocal;
-		this.facadeAministrarDescuentoPlanilla = facadeAministrarDescuentoPlanilla;
-		this.facadeActualizarSecuenciasLocal = facadeActualizarSecuenciasLocal;
-	}
-	
-	public Boolean registrarCliente(TbCliente tbCliente, TbClienteDireccion tbClienteDireccion, TbSuministro tbSuministro) throws exceptions.ExceptionAdministrarCliente, Exception {
-		return facadeAdministrarTablasLocal.registrarCliente(tbCliente, tbClienteDireccion, tbSuministro);
-	}
-	
-	public TbCliente buscarCliente(TbClientePK tbClientePK) throws Exception {
-		return facadeAdministrarTablasLocal.buscarCliente(tbClientePK);
-	}
-	
-	public Boolean actualizarCliente(TbCliente tbCliente, TbClienteDireccion tbClienteDireccion,
-	TbSuministro tbSuministro) throws exceptions.ExceptionAdministrarCliente, Exception {
-		return facadeAdministrarTablasLocal.actualizarCliente(tbCliente, tbClienteDireccion, tbSuministro);
-	}
-	
-	public TbClienteDireccion actualizarClienteDireccion(TbClienteDireccion tbClienteDireccion)
-	throws exceptions.ExceptionAdministrarCliente {
-		return facadeAdministrarTablasLocal.actualizarClienteDireccion(tbClienteDireccion);
-	}
-	
-	public TbClienteDireccion registrarClienteDireccion(TbClienteDireccion tbClienteDireccion)
-	throws Exception {
-		return facadeAdministrarTablasLocal.registrarClienteDireccion(tbClienteDireccion);
-	}
-	
-	public TbClienteDireccion buscarClienteDireccion(Long idDireccionCliente) {
-		return facadeAdministrarTablasLocal.buscarClienteDireccion(idDireccionCliente);
-	}
-	
-	public boolean registrarPredio(ObjetoRegistrarPredio objetoRegistrarPredio)
-	throws ExceptionAdministrarPredio, Exception {
-		return facadePredioLocal.registrarPredio(objetoRegistrarPredio);
-	}
-	
-	public List<ObjetoRegistrarPredio> registrarPredioMasivo(
-	List<ObjetoRegistrarPredio> objetoRegistrarPredios) throws NullPointerException, Exception {
-		return facadePredioLocal.registrarPredioMasivo(objetoRegistrarPredios);
-	}
+
+  @Autowired
+  private FacadePredioLocal facadePredioLocal;
+
+  @Autowired
+  private FacadeSuministroLocal facadeSuministroLocal;
+
+  @Autowired
+  private FacadeDocumentosLocal facadeDocumentosLocal;
+
+  @Autowired
+  private FacadeFactibilidadLocal facadeFactibilidadLocal;
+
+  @Autowired
+  private GestionFacadeMedidores gestionFacadeRemote;
+
+  @Autowired
+  private FacadeAdministrarTablasLocal facadeAdministrarTablasLocal;
+
+  @Autowired
+  private FacadeDiametroEjecucionLocal facadeDiametroEjecucionLocal;
+
+  @Autowired
+  private FacadeAministrarDescuentoPlanillaLocal facadeAministrarDescuentoPlanilla;
+
+  @Autowired
+  private FacadeActualizarSecuenciasLocal facadeActualizarSecuenciasLocal;
+
+  public Boolean registrarCliente(TbCliente tbCliente, TbClienteDireccion tbClienteDireccion,
+      TbSuministro tbSuministro) throws exceptions.ExceptionAdministrarCliente, Exception {
+    return facadeAdministrarTablasLocal.registrarCliente(tbCliente, tbClienteDireccion,
+        tbSuministro);
+  }
+
+  public TbCliente buscarCliente(TbClientePK tbClientePK) throws Exception {
+    return facadeAdministrarTablasLocal.buscarCliente(tbClientePK);
+  }
+
+  public Boolean actualizarCliente(TbCliente tbCliente, TbClienteDireccion tbClienteDireccion,
+      TbSuministro tbSuministro) throws exceptions.ExceptionAdministrarCliente, Exception {
+    return facadeAdministrarTablasLocal.actualizarCliente(tbCliente, tbClienteDireccion,
+        tbSuministro);
+  }
+
+  public TbClienteDireccion actualizarClienteDireccion(TbClienteDireccion tbClienteDireccion)
+      throws exceptions.ExceptionAdministrarCliente {
+    return facadeAdministrarTablasLocal.actualizarClienteDireccion(tbClienteDireccion);
+  }
+
+  public TbClienteDireccion registrarClienteDireccion(TbClienteDireccion tbClienteDireccion)
+      throws Exception {
+    return facadeAdministrarTablasLocal.registrarClienteDireccion(tbClienteDireccion);
+  }
+
+  public TbClienteDireccion buscarClienteDireccion(Long idDireccionCliente) {
+    return facadeAdministrarTablasLocal.buscarClienteDireccion(idDireccionCliente);
+  }
+
+  public boolean registrarPredio(ObjetoRegistrarPredio objetoRegistrarPredio)
+      throws ExceptionAdministrarPredio, Exception {
+    return facadePredioLocal.registrarPredio(objetoRegistrarPredio);
+  }
+
+  public List<ObjetoRegistrarPredio> registrarPredioMasivo(
+      List<ObjetoRegistrarPredio> objetoRegistrarPredios) throws NullPointerException, Exception {
+    return facadePredioLocal.registrarPredioMasivo(objetoRegistrarPredios);
+  }
 
   public boolean actualizarPredio(TbPredio tbPredio) throws Exception {
     return facadePredioLocal.actualizarPredio(tbPredio);

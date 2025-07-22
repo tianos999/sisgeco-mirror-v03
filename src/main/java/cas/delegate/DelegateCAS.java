@@ -37,16 +37,11 @@ import to.TO_ImpedimentosSuministro;
 import to.TO_SeguimientoCargaTrabajo;
 import to.TO_TipoAccion;
 
-@Service("myDelegateCAS")
+@Service
 public class DelegateCAS {
-	
-	@Autowired
-	private final GestionFacadeCASRemote gestionFacadeCASRemote;
 
   @Autowired
-  public DelegateCAS(GestionFacadeCASRemote gestionFacadeCASRemote) {
-    this.gestionFacadeCASRemote = gestionFacadeCASRemote;
-  }
+  private GestionFacadeCASRemote gestionFacadeCASRemote;
 
   public List<ObjetoAccionNoRegistrada> registrarAccionByLote(
       List<ObjetoRegistrarAccion> objetoRegistrarSuministros)

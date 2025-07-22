@@ -1,5 +1,7 @@
 package config.hibernate;
 
+import static helper.Constantes.PAQUETES_ENTIDADES_SISGECO;
+
 import java.util.Properties;
 import javax.sql.DataSource;
 import org.hibernate.SessionFactory;
@@ -33,7 +35,7 @@ public class HibernateConfig {
 
   @Bean(name = "defaultSessionConsultasFactory")
   public LocalSessionFactoryBean sfConsultas(@Qualifier("consultasDs") DataSource ds) {
-    return buildFactory(ds, "consultas.entity");
+    return buildFactory(ds, "consultas.entity", "comercial.entity", "comercial.pojo");
   }
 
   @Bean(name = "defaultSessionService")

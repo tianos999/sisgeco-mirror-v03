@@ -4,42 +4,36 @@
  */
 package mac.dao;
 
-import java.util.List;
-
-import org.hibernate.Session;
-
 import comercial.entity.TbContratoSuministro;
 import comercial.entity.TbConveniosSuministro;
 import comercial.entity.TbOficioRpta;
-import jakarta.ejb.Local;
+import java.util.List;
+import org.hibernate.Session;
 
-/**
- *
- * @author luico
- */
-@Local
 public interface AdministrarContratoDAOLocal {
 
-	public boolean registrarContrato(Session s, comercial.entity.TbContratoSuministroPendiente contrato,
-			TbOficioRpta tbOficioRpta) throws Exception;
+  boolean registrarContrato(Session s,
+      comercial.entity.TbContratoSuministroPendiente contrato,
+      TbOficioRpta tbOficioRpta) throws Exception;
 
-	public List<TbContratoSuministro> buscarByNumSolicitud(Session s, Long numSolicitud) throws Exception;
+  List<TbContratoSuministro> buscarByNumSolicitud(Session s, Long numSolicitud)
+      throws Exception;
 
-	public Long buscarInscripcionContrato(Session s, Long numSolicitud) throws Exception;
+  Long buscarInscripcionContrato(Session s, Long numSolicitud) throws Exception;
 
-	public TbContratoSuministro buscarContrato(Session s, Integer numContrato) throws RuntimeException;
+  TbContratoSuministro buscarContrato(Session s, Integer numContrato)
+      throws RuntimeException;
 
-	public TbContratoSuministro buscarContratoPorIdConvenio(Session s, Long idCorrConvenio) throws Exception;
+  TbContratoSuministro buscarContratoPorIdConvenio(Session s, Long idCorrConvenio)
+      throws Exception;
 
-	public TbContratoSuministro buscarContratoPorNumInscrip(Session s, Long numSuministro) throws Exception;
+  TbContratoSuministro buscarContratoPorNumInscrip(Session s, Long numSuministro)
+      throws Exception;
 
-	public boolean actualizarContrato(Session s, TbContratoSuministro tbContratoSuministro) throws Exception;
+  boolean actualizarContrato(Session s, TbContratoSuministro tbContratoSuministro)
+      throws Exception;
 
-	public comercial.dao.entity.TbContratoSuministroFacadeLocal getTbContratoSuministroFacadeLocal();
-
-	public void setTbContratoSuministroFacadeLocal(
-			comercial.dao.entity.TbContratoSuministroFacadeLocal tbContratoSuministroFacadeLocal);
-
-	public List<TbConveniosSuministro> buscarConvenioFactibilidad_NumInscripcion(Session s, Long numSuministro)
-			throws RuntimeException;
+  List<TbConveniosSuministro> buscarConvenioFactibilidad_NumInscripcion(Session s,
+      Long numSuministro)
+      throws RuntimeException;
 }

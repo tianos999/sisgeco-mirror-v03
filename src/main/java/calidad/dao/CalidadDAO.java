@@ -39,38 +39,69 @@ import to.TO_SuministroInspeccionCloroResidual;
 
 @Repository
 public class CalidadDAO {
-	
-	private final TbControlCalidadParametrosFacadeLocal tbControlCalidadParametrosFacadeLocal;
-	private final TbControlCalidadProgramaFacadeLocal tbControlCalidadProgramaFacadeLocal;
-	private final TbControlCalidadProgramaPuntosFacadeLocal tbControlCalidadProgramaPuntosFacadeLocal;
-	private final TbControlCalidadProgramaPuntosPruebaFacadeLocal tbControlCalidadProgramaPuntosPruebaFacadeLocal;
-	private final TbControlCalidadProgramacionAnualFacadeLocal tbControlCalidadProgramacionAnualFacadeLocal;
-	private final TbControlCalidadPuntosFacadeLocal tbControlCalidadPuntosFacadeLocal;
-	private ServicioListas servicioListas;
-	private final ServicioUsuario servicioUsuario;
-	
-	@Autowired
-	public CalidadDAO(TbControlCalidadParametrosFacadeLocal tbControlCalidadParametrosFacadeLocal,
-		TbControlCalidadProgramaFacadeLocal tbControlCalidadProgramaFacadeLocal,
-		TbControlCalidadProgramaPuntosFacadeLocal tbControlCalidadProgramaPuntosFacadeLocal,
-		TbControlCalidadProgramaPuntosPruebaFacadeLocal tbControlCalidadProgramaPuntosPruebaFacadeLocal,
-		TbControlCalidadProgramacionAnualFacadeLocal tbControlCalidadProgramacionAnualFacadeLocal,
-		TbControlCalidadPuntosFacadeLocal tbControlCalidadPuntosFacadeLocal,
-		ServicioUsuario servicioUsuario) {
-		this.tbControlCalidadParametrosFacadeLocal = tbControlCalidadParametrosFacadeLocal;
-		this.tbControlCalidadProgramaFacadeLocal = tbControlCalidadProgramaFacadeLocal;
-		this.tbControlCalidadProgramaPuntosFacadeLocal = tbControlCalidadProgramaPuntosFacadeLocal;
-		this.tbControlCalidadProgramaPuntosPruebaFacadeLocal = tbControlCalidadProgramaPuntosPruebaFacadeLocal;
-		this.tbControlCalidadProgramacionAnualFacadeLocal = tbControlCalidadProgramacionAnualFacadeLocal;
-		this.tbControlCalidadPuntosFacadeLocal = tbControlCalidadPuntosFacadeLocal;
-		this.servicioUsuario = servicioUsuario;
-	}
-	
-	@Autowired
-	public void setServicioListas(@Lazy ServicioListas servicioListas) {
-		this.servicioListas = servicioListas;
-	}
-	
+
+  private TbControlCalidadParametrosFacadeLocal tbControlCalidadParametrosFacadeLocal;
+
+  private TbControlCalidadProgramaFacadeLocal tbControlCalidadProgramaFacadeLocal;
+
+  private TbControlCalidadProgramaPuntosFacadeLocal tbControlCalidadProgramaPuntosFacadeLocal;
+
+  private TbControlCalidadProgramaPuntosPruebaFacadeLocal tbControlCalidadProgramaPuntosPruebaFacadeLocal;
+
+  private TbControlCalidadProgramacionAnualFacadeLocal tbControlCalidadProgramacionAnualFacadeLocal;
+
+  private TbControlCalidadPuntosFacadeLocal tbControlCalidadPuntosFacadeLocal;
+
+  private ServicioListas servicioListas;
+
+  private ServicioUsuario servicioUsuario;
+
+  @Autowired
+  public void setTbControlCalidadParametrosFacadeLocal(@Lazy
+      TbControlCalidadParametrosFacadeLocal tbControlCalidadParametrosFacadeLocal) {
+    this.tbControlCalidadParametrosFacadeLocal = tbControlCalidadParametrosFacadeLocal;
+  }
+
+  @Autowired
+  public void setTbControlCalidadProgramaFacadeLocal(@Lazy
+      TbControlCalidadProgramaFacadeLocal tbControlCalidadProgramaFacadeLocal) {
+    this.tbControlCalidadProgramaFacadeLocal = tbControlCalidadProgramaFacadeLocal;
+  }
+
+  @Autowired
+  public void setTbControlCalidadProgramaPuntosFacadeLocal(@Lazy
+      TbControlCalidadProgramaPuntosFacadeLocal tbControlCalidadProgramaPuntosFacadeLocal) {
+    this.tbControlCalidadProgramaPuntosFacadeLocal = tbControlCalidadProgramaPuntosFacadeLocal;
+  }
+
+  @Autowired
+  public void setTbControlCalidadProgramaPuntosPruebaFacadeLocal(@Lazy
+      TbControlCalidadProgramaPuntosPruebaFacadeLocal tbControlCalidadProgramaPuntosPruebaFacadeLocal) {
+    this.tbControlCalidadProgramaPuntosPruebaFacadeLocal = tbControlCalidadProgramaPuntosPruebaFacadeLocal;
+  }
+
+  @Autowired
+  public void setTbControlCalidadProgramacionAnualFacadeLocal(@Lazy
+      TbControlCalidadProgramacionAnualFacadeLocal tbControlCalidadProgramacionAnualFacadeLocal) {
+    this.tbControlCalidadProgramacionAnualFacadeLocal = tbControlCalidadProgramacionAnualFacadeLocal;
+  }
+
+  @Autowired
+  public void setTbControlCalidadPuntosFacadeLocal(
+      @Lazy TbControlCalidadPuntosFacadeLocal tbControlCalidadPuntosFacadeLocal) {
+    this.tbControlCalidadPuntosFacadeLocal = tbControlCalidadPuntosFacadeLocal;
+  }
+
+  @Autowired
+  public void setServicioListas(@Lazy ServicioListas servicioListas) {
+    this.servicioListas = servicioListas;
+  }
+
+  @Autowired
+  public void setServicioUsuario(@Lazy ServicioUsuario servicioUsuario) {
+    this.servicioUsuario = servicioUsuario;
+  }
+
   public void crearControlCalidadParametros(TbControlCalidadParametros tbControlCalidadParametros)
       throws Exception {
     Session sesion = null;
@@ -793,7 +824,7 @@ public class CalidadDAO {
       tbControlCalidadPrograma.setNombreUsuarioRegistro(servicioUsuario.getUsuarioLogueado());
       tbControlCalidadPrograma.setIdTipoIngresoProgramaT(
           Parametro.idTipoIngresoPrograma_INGRESO_AUTOMATICO.getVal());
-      s.persist(tbControlCalidadPrograma);
+      s.save(tbControlCalidadPrograma);
       s.flush();
       Long id_generado = tbControlCalidadPrograma.getNumeroPrograma();
       TbControlCalidadProgramaPuntos tbControlCalidadProgramaPuntos = null;
@@ -804,7 +835,7 @@ public class CalidadDAO {
         TbControlCalidadPuntos tbControlCalidadPuntos = null;
         tbControlCalidadPuntos = tbControlCalidadPuntosFacadeLocal.find(s, idPunto);
         tbControlCalidadProgramaPuntos.setIdCodigoPunto(tbControlCalidadPuntos);
-        s.persist(tbControlCalidadProgramaPuntos);
+        s.save(tbControlCalidadProgramaPuntos);
         s.flush();
         Long id_numero_programa_detalle = tbControlCalidadProgramaPuntos.getNumeroProgramaDetalle();
         if (id_numero_programa_detalle != null) {
@@ -836,7 +867,7 @@ public class CalidadDAO {
                   tbControlCalidadProgramaPuntosPrueba.setNumeroProgramaDetalle(
                       tbControlCalidadProgramaPuntos);
                   tbControlCalidadProgramaPuntosPrueba.setFechaProgramada(date_temp);
-                  s.persist(tbControlCalidadProgramaPuntosPrueba);
+                  s.save(tbControlCalidadProgramaPuntosPrueba);
                   s.flush();
                   fecha_temp = new Fecha(fecha_temp.sumarDiasFecha(date_temp, 1));
                   date_temp = fecha_temp.getDate();
@@ -851,7 +882,7 @@ public class CalidadDAO {
                   tbControlCalidadProgramaPuntosPrueba.setNumeroProgramaDetalle(
                       tbControlCalidadProgramaPuntos);
                   tbControlCalidadProgramaPuntosPrueba.setFechaProgramada(date_temp);
-                  s.persist(tbControlCalidadProgramaPuntosPrueba);
+                  s.save(tbControlCalidadProgramaPuntosPrueba);
                   s.flush();
                   fecha_temp = new Fecha(fecha_temp.sumarDiasFecha(date_temp, 7));
                   date_temp = fecha_temp.getDate();
@@ -866,7 +897,7 @@ public class CalidadDAO {
                   tbControlCalidadProgramaPuntosPrueba.setNumeroProgramaDetalle(
                       tbControlCalidadProgramaPuntos);
                   tbControlCalidadProgramaPuntosPrueba.setFechaProgramada(date_temp);
-                  s.persist(tbControlCalidadProgramaPuntosPrueba);
+                  s.save(tbControlCalidadProgramaPuntosPrueba);
                   s.flush();
                   fecha_temp = new Fecha(fecha_temp.sumarDiasFecha(date_temp, 15));
                   date_temp = fecha_temp.getDate();
@@ -881,7 +912,7 @@ public class CalidadDAO {
                   tbControlCalidadProgramaPuntosPrueba.setNumeroProgramaDetalle(
                       tbControlCalidadProgramaPuntos);
                   tbControlCalidadProgramaPuntosPrueba.setFechaProgramada(date_temp);
-                  s.persist(tbControlCalidadProgramaPuntosPrueba);
+                  s.save(tbControlCalidadProgramaPuntosPrueba);
                   s.flush();
                   fecha_temp = new Fecha(fecha_temp.sumarMesesFecha(date_temp, 1));
                   date_temp = fecha_temp.getDate();
@@ -896,7 +927,7 @@ public class CalidadDAO {
                   tbControlCalidadProgramaPuntosPrueba.setNumeroProgramaDetalle(
                       tbControlCalidadProgramaPuntos);
                   tbControlCalidadProgramaPuntosPrueba.setFechaProgramada(date_temp);
-                  s.persist(tbControlCalidadProgramaPuntosPrueba);
+                  s.save(tbControlCalidadProgramaPuntosPrueba);
                   s.flush();
                   fecha_temp = new Fecha(fecha_temp.sumarMesesFecha(date_temp, 2));
                   date_temp = fecha_temp.getDate();
@@ -911,7 +942,7 @@ public class CalidadDAO {
                   tbControlCalidadProgramaPuntosPrueba.setNumeroProgramaDetalle(
                       tbControlCalidadProgramaPuntos);
                   tbControlCalidadProgramaPuntosPrueba.setFechaProgramada(date_temp);
-                  s.persist(tbControlCalidadProgramaPuntosPrueba);
+                  s.save(tbControlCalidadProgramaPuntosPrueba);
                   s.flush();
                   fecha_temp = new Fecha(fecha_temp.sumarMesesFecha(date_temp, 3));
                   date_temp = fecha_temp.getDate();
@@ -926,7 +957,7 @@ public class CalidadDAO {
                   tbControlCalidadProgramaPuntosPrueba.setNumeroProgramaDetalle(
                       tbControlCalidadProgramaPuntos);
                   tbControlCalidadProgramaPuntosPrueba.setFechaProgramada(date_temp);
-                  s.persist(tbControlCalidadProgramaPuntosPrueba);
+                  s.save(tbControlCalidadProgramaPuntosPrueba);
                   s.flush();
                   fecha_temp = new Fecha(fecha_temp.sumarMesesFecha(date_temp, 6));
                   date_temp = fecha_temp.getDate();
@@ -941,7 +972,7 @@ public class CalidadDAO {
                   tbControlCalidadProgramaPuntosPrueba.setNumeroProgramaDetalle(
                       tbControlCalidadProgramaPuntos);
                   tbControlCalidadProgramaPuntosPrueba.setFechaProgramada(date_temp);
-                  s.persist(tbControlCalidadProgramaPuntosPrueba);
+                  s.save(tbControlCalidadProgramaPuntosPrueba);
                   s.flush();
                   fecha_temp = new Fecha(fecha_temp.sumarMesesFecha(date_temp, 12));
                   date_temp = fecha_temp.getDate();
@@ -956,7 +987,7 @@ public class CalidadDAO {
           tbControlCalidadProgramacionAnual.setAnio(anio_actual);
           tbControlCalidadProgramacionAnual.setFechaGeneracion(fecha_actual.getDate());
           tbControlCalidadProgramacionAnual.setIdCodigoPunto(tbControlCalidadPuntos);
-          s.persist(tbControlCalidadProgramacionAnual);
+          s.save(tbControlCalidadProgramacionAnual);
           s.flush();
         }
       }
