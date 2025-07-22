@@ -1,8 +1,3 @@
-/*
- * To change this template, choose Tools | Templates
- * and open the template in the editor.
- */
-
 package analisisconsumos.dao;
 
 import java.sql.CallableStatement;
@@ -21,6 +16,9 @@ import org.springframework.stereotype.Repository;
 @Repository
 public class IntegrarConsumosDAO implements IntegrarConsumosDAOLocal {
 
+	DataSource dsComercial;
+	DataSourceTransactionManager traComercial;
+	
 	@Override
 	public String ejecutaIntegracionTotfac() throws SQLException {
 		String ban = "";
@@ -66,9 +64,6 @@ public class IntegrarConsumosDAO implements IntegrarConsumosDAOLocal {
 		}
 		return ban;
 	}
-
-	DataSource dsComercial;
-	DataSourceTransactionManager traComercial;
 
 	public DataSource getDsComercial() {
 		return dsComercial;

@@ -25,7 +25,9 @@ public class TbTipoIncidenciaFacade extends AbstractFacade<TbTipoIncidencia> imp
     public List<TbTipoIncidencia> getListaIncidenciasPorTipo(Session s, String idTipoIncidenciaT) throws Exception {
         List<TbTipoIncidencia> lista = null;
         try {
-            Query consulta = s.createQuery("FROM TbTipoIncidencia as ti where ti.idTipoIncidenciaT=? order by ti.idCorrTipoIncidencia").setParameter(0, idTipoIncidenciaT);
+            Query<TbTipoIncidencia> consulta = s.createQuery("FROM TbTipoIncidencia as ti where ti.idTipoIncidenciaT=? order by ti.idCorrTipoIncidencia", TbTipoIncidencia.class)
+        		.setParameter(0, idTipoIncidenciaT);
+            
             if (consulta.list() != null) {
                 lista = consulta.list();
             }

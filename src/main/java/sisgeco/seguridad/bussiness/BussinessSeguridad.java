@@ -858,7 +858,7 @@ public class BussinessSeguridad implements BussinessSeguridadLocal {
       s = Sesion.getSesionSisgecoSeguridad();
       tx = s.beginTransaction();
       s.persist(tbSolicitudesCambioContrasena);
-//            s.update(idUsuario);
+//            s.merge(idUsuario);
       tx.commit();
       rpta = true;
     } catch (Exception e) {

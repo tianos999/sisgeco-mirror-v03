@@ -793,7 +793,7 @@ public class CalidadDAO {
       tbControlCalidadPrograma.setNombreUsuarioRegistro(servicioUsuario.getUsuarioLogueado());
       tbControlCalidadPrograma.setIdTipoIngresoProgramaT(
           Parametro.idTipoIngresoPrograma_INGRESO_AUTOMATICO.getVal());
-      s.save(tbControlCalidadPrograma);
+      s.persist(tbControlCalidadPrograma);
       s.flush();
       Long id_generado = tbControlCalidadPrograma.getNumeroPrograma();
       TbControlCalidadProgramaPuntos tbControlCalidadProgramaPuntos = null;
@@ -804,7 +804,7 @@ public class CalidadDAO {
         TbControlCalidadPuntos tbControlCalidadPuntos = null;
         tbControlCalidadPuntos = tbControlCalidadPuntosFacadeLocal.find(s, idPunto);
         tbControlCalidadProgramaPuntos.setIdCodigoPunto(tbControlCalidadPuntos);
-        s.save(tbControlCalidadProgramaPuntos);
+        s.persist(tbControlCalidadProgramaPuntos);
         s.flush();
         Long id_numero_programa_detalle = tbControlCalidadProgramaPuntos.getNumeroProgramaDetalle();
         if (id_numero_programa_detalle != null) {
@@ -836,7 +836,7 @@ public class CalidadDAO {
                   tbControlCalidadProgramaPuntosPrueba.setNumeroProgramaDetalle(
                       tbControlCalidadProgramaPuntos);
                   tbControlCalidadProgramaPuntosPrueba.setFechaProgramada(date_temp);
-                  s.save(tbControlCalidadProgramaPuntosPrueba);
+                  s.persist(tbControlCalidadProgramaPuntosPrueba);
                   s.flush();
                   fecha_temp = new Fecha(fecha_temp.sumarDiasFecha(date_temp, 1));
                   date_temp = fecha_temp.getDate();
@@ -851,7 +851,7 @@ public class CalidadDAO {
                   tbControlCalidadProgramaPuntosPrueba.setNumeroProgramaDetalle(
                       tbControlCalidadProgramaPuntos);
                   tbControlCalidadProgramaPuntosPrueba.setFechaProgramada(date_temp);
-                  s.save(tbControlCalidadProgramaPuntosPrueba);
+                  s.persist(tbControlCalidadProgramaPuntosPrueba);
                   s.flush();
                   fecha_temp = new Fecha(fecha_temp.sumarDiasFecha(date_temp, 7));
                   date_temp = fecha_temp.getDate();
@@ -866,7 +866,7 @@ public class CalidadDAO {
                   tbControlCalidadProgramaPuntosPrueba.setNumeroProgramaDetalle(
                       tbControlCalidadProgramaPuntos);
                   tbControlCalidadProgramaPuntosPrueba.setFechaProgramada(date_temp);
-                  s.save(tbControlCalidadProgramaPuntosPrueba);
+                  s.persist(tbControlCalidadProgramaPuntosPrueba);
                   s.flush();
                   fecha_temp = new Fecha(fecha_temp.sumarDiasFecha(date_temp, 15));
                   date_temp = fecha_temp.getDate();
@@ -881,7 +881,7 @@ public class CalidadDAO {
                   tbControlCalidadProgramaPuntosPrueba.setNumeroProgramaDetalle(
                       tbControlCalidadProgramaPuntos);
                   tbControlCalidadProgramaPuntosPrueba.setFechaProgramada(date_temp);
-                  s.save(tbControlCalidadProgramaPuntosPrueba);
+                  s.persist(tbControlCalidadProgramaPuntosPrueba);
                   s.flush();
                   fecha_temp = new Fecha(fecha_temp.sumarMesesFecha(date_temp, 1));
                   date_temp = fecha_temp.getDate();
@@ -896,7 +896,7 @@ public class CalidadDAO {
                   tbControlCalidadProgramaPuntosPrueba.setNumeroProgramaDetalle(
                       tbControlCalidadProgramaPuntos);
                   tbControlCalidadProgramaPuntosPrueba.setFechaProgramada(date_temp);
-                  s.save(tbControlCalidadProgramaPuntosPrueba);
+                  s.persist(tbControlCalidadProgramaPuntosPrueba);
                   s.flush();
                   fecha_temp = new Fecha(fecha_temp.sumarMesesFecha(date_temp, 2));
                   date_temp = fecha_temp.getDate();
@@ -911,7 +911,7 @@ public class CalidadDAO {
                   tbControlCalidadProgramaPuntosPrueba.setNumeroProgramaDetalle(
                       tbControlCalidadProgramaPuntos);
                   tbControlCalidadProgramaPuntosPrueba.setFechaProgramada(date_temp);
-                  s.save(tbControlCalidadProgramaPuntosPrueba);
+                  s.persist(tbControlCalidadProgramaPuntosPrueba);
                   s.flush();
                   fecha_temp = new Fecha(fecha_temp.sumarMesesFecha(date_temp, 3));
                   date_temp = fecha_temp.getDate();
@@ -926,7 +926,7 @@ public class CalidadDAO {
                   tbControlCalidadProgramaPuntosPrueba.setNumeroProgramaDetalle(
                       tbControlCalidadProgramaPuntos);
                   tbControlCalidadProgramaPuntosPrueba.setFechaProgramada(date_temp);
-                  s.save(tbControlCalidadProgramaPuntosPrueba);
+                  s.persist(tbControlCalidadProgramaPuntosPrueba);
                   s.flush();
                   fecha_temp = new Fecha(fecha_temp.sumarMesesFecha(date_temp, 6));
                   date_temp = fecha_temp.getDate();
@@ -941,7 +941,7 @@ public class CalidadDAO {
                   tbControlCalidadProgramaPuntosPrueba.setNumeroProgramaDetalle(
                       tbControlCalidadProgramaPuntos);
                   tbControlCalidadProgramaPuntosPrueba.setFechaProgramada(date_temp);
-                  s.save(tbControlCalidadProgramaPuntosPrueba);
+                  s.persist(tbControlCalidadProgramaPuntosPrueba);
                   s.flush();
                   fecha_temp = new Fecha(fecha_temp.sumarMesesFecha(date_temp, 12));
                   date_temp = fecha_temp.getDate();
@@ -956,7 +956,7 @@ public class CalidadDAO {
           tbControlCalidadProgramacionAnual.setAnio(anio_actual);
           tbControlCalidadProgramacionAnual.setFechaGeneracion(fecha_actual.getDate());
           tbControlCalidadProgramacionAnual.setIdCodigoPunto(tbControlCalidadPuntos);
-          s.save(tbControlCalidadProgramacionAnual);
+          s.persist(tbControlCalidadProgramacionAnual);
           s.flush();
         }
       }

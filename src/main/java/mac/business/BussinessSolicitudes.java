@@ -1086,7 +1086,7 @@ public class BussinessSolicitudes implements BussinessSolicitudesLocal {
 //        comportamientoComercial.setIdTipoAnexo(Parametro.IdAnexo_SOLICITUD_GENERAL.getVal());
 //        comportamientoComercial.setNumAnexo("" + objetoRegistrarSolicitudServicio.getTbSolicitudServicio().getNumSolicitud());
 //        comportamientoComercial.setTbSuministro(objetoRegistrarSolicitudServicio.getTbSolicitudServicio().getTbSuministro());
-//        s.save(comportamientoComercial);
+//        s.persist(comportamientoComercial);
 //        s.flush();
 //    }
 //    private boolean derivarSolicitudInicial(Session s, ObjetoRegistrarSolicitudServicio orss) throws ExceptionAdministrarSolicitudes, RuntimeException {
@@ -2361,7 +2361,7 @@ public class BussinessSolicitudes implements BussinessSolicitudesLocal {
 				tbSolicitudServicioImpugnacion.setIdUsuarioAnulacion(tbSolicitudServicio.getDniUsuarioAnulacion());
 				tbSolicitudServicioImpugnacion
 						.setMotivoAnulacion(Constantes.SOLICITANTE_NO_CONFIRMO_POR_CORREO_SOLICITUD);
-				s.update(tbSolicitudServicioImpugnacion);
+				s.merge(tbSolicitudServicioImpugnacion);
 				s.flush();
 			} else
 				System.out.println("no_se_anulo_sol_imp");
@@ -2416,14 +2416,14 @@ public class BussinessSolicitudes implements BussinessSolicitudesLocal {
 			tbSolicitudServicio.setIdEstadoAtencionT(Parametro.IdEstadoAtencionSolicitudT_ANULADO.getVal());
 			tx = s.beginTransaction();
 			tx.begin();
-			// s.update(tbSolicitudServicio);
+			// s.merge(tbSolicitudServicio);
 			Collection<TbReciboColateral> tbReciboColateralCollection = tbSolicitudServicio
 					.getTbReciboColateralCollection();
 
 			if (tbReciboColateralCollection != null && !tbReciboColateralCollection.isEmpty()) {
 				for (TbReciboColateral tbReciboColateral : tbReciboColateralCollection) {
 					tbReciboColateral.setIdEstadoReciboT(Parametro.IdEstadoPagoRC_ANULADO.getInt());
-					s.update(tbReciboColateral);
+					s.merge(tbReciboColateral);
 					anularFacturacionCargosDeReciboColateral(s, tbReciboColateral);
 					if (tbReciboColateral.getNumInscripcion() != null)
 						registrarAnulacionRecibo_CuentaCorriente(s, tbReciboColateral);
@@ -2447,7 +2447,7 @@ public class BussinessSolicitudes implements BussinessSolicitudesLocal {
 				tbSeguimientoSolicitudServicio.setTareaAreaActual("ANULADA POR MOTIVO: " + motivo);
 				tbSeguimientoSolicitudServicio.setTareaAreaSiguiente("ARCHIVAR");
 				tbSeguimientoSolicitudServicio.setTbSolicitudServicio(tbSolicitudServicio);
-				s.save(tbSeguimientoSolicitudServicio);
+				s.persist(tbSeguimientoSolicitudServicio);
 				s.flush();
 			}
 
@@ -2474,11 +2474,11 @@ public class BussinessSolicitudes implements BussinessSolicitudesLocal {
 				if (tbSolicitudServicioReclamo != null) {
 					tbSolicitudServicioReclamo
 							.setIdEstadoAtencionT(Parametro.IdEstadoAtencionSolicitudT_ANULADO.getVal());
-					s.update(tbSolicitudServicioReclamo);
+					s.merge(tbSolicitudServicioReclamo);
 					s.flush();
 				}
 			}
-			s.update(tbSolicitudServicio);
+			s.merge(tbSolicitudServicio);
 			s.flush();
 			registrarComportamientoComercialAnularSolicitud(s, tbSolicitudServicio);
 			tx.commit();
@@ -2500,7 +2500,7 @@ public class BussinessSolicitudes implements BussinessSolicitudesLocal {
 		for (TbCargosSuministro tbCargosSuministro : collectionCargos) {
 			tbCargosSuministro.setIdEstadoCargoT(Parametro.IdEstadoCargoSuministro_POR_FACTURAR.getVal());
 			tbCargosSuministro.setTbReciboColateral(null);
-			s.update(tbCargosSuministro);
+			s.merge(tbCargosSuministro);
 		}
 	}
 
@@ -2528,7 +2528,7 @@ public class BussinessSolicitudes implements BussinessSolicitudesLocal {
 					corrienteDetalle_actual.getMontoSaldo().add(ccd.getMontoCargo()).subtract(ccd.getMontoAbono()));
 			verlog.debug("ANULACION DE RECIBO " + tbReciboColateral.toString() + " EN CTA CTE DE SUMINISTRO "
 					+ tbReciboColateral.getNumInscripcion());
-			s.save(ccd);
+			s.persist(ccd);
 			s.flush();
 			verlog.debug("salio");
 		}
@@ -2633,7 +2633,7 @@ public class BussinessSolicitudes implements BussinessSolicitudesLocal {
 							}
 						}
 						if (up) {
-							s.update(tbdaUp);
+							s.merge(tbdaUp);
 							s.flush();
 						}
 						continue forda;
@@ -2657,7 +2657,7 @@ public class BussinessSolicitudes implements BussinessSolicitudesLocal {
 					tbdaNew.setLugar(da.getLugar());
 				}
 				tbdaNew.setFlagRecibido(da.getFlagRecibido());
-				s.save(tbdaNew);
+				s.persist(tbdaNew);
 				s.flush();
 			}
 			tx.commit();
@@ -3300,7 +3300,7 @@ public class BussinessSolicitudes implements BussinessSolicitudesLocal {
 			comportamientoComercial.setIdTipoAnexo(Parametro.IdAnexo_ANULACION_SOLICITUD_SERVICIO.getVal());
 			comportamientoComercial.setNumAnexo(solicitud.getNumSolicitud().toString());
 			comportamientoComercial.setTbSuministro(suministro);
-			s.save(comportamientoComercial);
+			s.persist(comportamientoComercial);
 		}
 	}
 
@@ -3316,7 +3316,7 @@ public class BussinessSolicitudes implements BussinessSolicitudesLocal {
 		comportamientoComercial.setNumAnexo(tbSolicitudServicioCambioTitular.getNumSolicitud().toString());
 		comportamientoComercial.setIdUsuarioRegistro(servicioUsuario.getDniUsuario());
 		comportamientoComercial.setTbSuministro(tbSuministro);
-		s.save(comportamientoComercial);
+		s.persist(comportamientoComercial);
 		s.flush();
 	}
 
@@ -3495,7 +3495,7 @@ public class BussinessSolicitudes implements BussinessSolicitudesLocal {
 				tbSolicitudServicioWeb.setFechaAnulacion(tbSolicitudServicio.getFechaAnulacion());
 				tbSolicitudServicioWeb.setIdUsuarioAnulacion(tbSolicitudServicio.getDniUsuarioAnulacion());
 				tbSolicitudServicioWeb.setMotivoAnulacion(Constantes.SOLICITANTE_NO_CONFIRMO_POR_CORREO_SOLICITUD);
-				s.update(tbSolicitudServicioWeb);
+				s.merge(tbSolicitudServicioWeb);
 				s.flush();
 			} else
 				System.out.println("no_se_anulo_sol_web");

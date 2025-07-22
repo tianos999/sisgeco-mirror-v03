@@ -1,7 +1,3 @@
-/*
- * To change this template, choose Tools | Templates
- * and open the template in the editor.
- */
 package helper;
 
 import exceptions.ParseExcelException;
@@ -10,6 +6,7 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import org.apache.commons.fileupload.FileItem;
+import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
 import to.TO_CriticasLecturasMasivo;
 import to.TableBeanBindingFileExcelCriticas;
@@ -18,9 +15,11 @@ import to.TableBeanBindingFileExcelCriticas;
  *
  * @author jacosta
  */
+@Service
 public class SubirFicheroCriticas implements Serializable {
-
-    private MultipartFile archivoSubirFicheroCriticas;
+	
+	private static final long serialVersionUID = -1829407244610760170L;
+	private MultipartFile archivoSubirFicheroCriticas;
     private boolean subidaExitosa;
     private boolean procesoExitoso;
     private FileItem fileItem;

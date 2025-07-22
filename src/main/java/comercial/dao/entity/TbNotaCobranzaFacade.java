@@ -64,7 +64,7 @@ public class TbNotaCobranzaFacade extends AbstractFacade<TbNotaCobranza> impleme
         tbNotaCobranza.setFechaRegistroPago(null);
         tbNotaCobranza.setIdUsuarioPago(null);
         tbNotaCobranza.setFlagResponsabilidadPago(Boolean.FALSE);
-        s.save(tbNotaCobranza);
+        s.persist(tbNotaCobranza);
         hm.put("tbNotaCobranza", tbNotaCobranza);
         s.flush();
         verlog.debug("tbNotaCobranza6: " + tbNotaCobranza.toString());
@@ -88,7 +88,7 @@ public class TbNotaCobranzaFacade extends AbstractFacade<TbNotaCobranza> impleme
         tccd.setMontoAbono(cuentaCorrienteDetalle.getMontoAbono());
         //tccd.setMontoSaldo(cuentaCorrienteDetalle.getMontoSaldo());
         tccd.setMontoSaldo(corrienteDetalleActual.getMontoSaldo().subtract(tccd.getMontoAbono()));
-        s.save(tccd);
+        s.persist(tccd);
         verlog.debug("TbCuentaCorrienteDetalle2: " + tccd.toString());
         hm.put("tbCuentaCorrienteDetalle", tccd);
         s.flush();

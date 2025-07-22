@@ -80,10 +80,18 @@ public class AdministrarConsumosAguaDAO  implements AdministrarConsumosAguaDAOLo
 
         List<TbAvanceCicloConsumoImporte> ListTbAvanceCicloConsumoImporte = null;
         try {
-        	Query query = s.createQuery("from TbAvanceCicloConsumoImporte where tbAvanceCicloConsumoImportePK.periodoAnio=? and tbAvanceCicloConsumoImportePK.periodoMes=? and tbAvanceCicloConsumoImportePK.idProvincia=?")
-        		.setParameter(0, anio)
-        		.setParameter(1, mes)
-        		.setParameter(2, provincia);
+        	
+        	String hql = """
+    			from TbAvanceCicloConsumoImporte 
+    			where tbAvanceCicloConsumoImportePK.periodoAnio=:anio 
+    			and tbAvanceCicloConsumoImportePK.periodoMes=:mes 
+    			and tbAvanceCicloConsumoImportePK.idProvincia=:provincia
+			""";
+        	
+        	Query query = s.createQuery(hql)
+        		.setParameter("anio", anio)
+        		.setParameter("mes", mes)
+        		.setParameter("provincia", provincia);
             
             if (query != null) {
                 ListTbAvanceCicloConsumoImporte = query.list();

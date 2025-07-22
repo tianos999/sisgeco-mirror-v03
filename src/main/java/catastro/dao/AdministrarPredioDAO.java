@@ -1,7 +1,3 @@
-/*
- * To change this template, choose Tools | Templates
- * and open the template in the editor.
- */
 package catastro.dao;
 
 import comercial.dao.entity.TbDireccionFacadeLocal;
@@ -60,16 +56,31 @@ import to.TO_Provincia;
  */
 @Repository
 public class AdministrarPredioDAO implements AdministrarPredioDAOLocal {
-
+	
+	private static Logger verlog = LoggerFactory.getLogger(AdministrarPredioDAO.class);
+	
+	@Autowired
+	private AdministrarSuministroDAOLocal administrarSuministroDAOLocal;
+	@Autowired
+	private ConsultaTipoCatastroDAOLocal consultaTipoCatastroDAOLocal;
+	@Autowired
+	private ServicioUsuario servicioUsuario;
+    
     @Override
     public boolean registrarPredio(Session s, TbPredio tbPredio, TbPredioComplementario tbPredioComplementario, TbPredioDireccion tbDireccion, TbPredioTitular tbPredioTitular) throws Exception {
         Transaction tx = null;
         try {
+        	
+        	String var01 = SecurityContextHolder.getContext().getAuthentication() != null ? ((UserDetails) SecurityContextHolder.getContext().getAuthentication().getPrincipal()).getUsername() : "TestPrueba";
+        	
             tx = s.beginTransaction();
             tx.begin();
-            TablaTemporal tablaTemporal = s.createNamedQuery(
-                    "TablaTemporal.CreaTablaTemp", TablaTemporal.class)
-                .setParameter(0, SecurityContextHolder.getContext().getAuthentication() != null ? ((UserDetails) SecurityContextHolder.getContext().getAuthentication().getPrincipal()).getUsername() : "TestPrueba").setParameter(1, PropiedadesSistema.getIp()).setParameter(2, PropiedadesSistema.getHost()).uniqueResult();
+            TablaTemporal tablaTemporal = s.createNamedQuery("TablaTemporal.CreaTablaTemp", TablaTemporal.class)
+                .setParameter(0, var01)
+                .setParameter(1, PropiedadesSistema.getIp())
+                .setParameter(2, PropiedadesSistema.getHost())
+                .uniqueResult();
+            
             s.persist(tbPredio);
             s.flush();//para obtener la secuencia
 
@@ -114,9 +125,11 @@ public class AdministrarPredioDAO implements AdministrarPredioDAOLocal {
         tx.begin();
         Long numPredio = null;
         try {
-            TablaTemporal tablaTemporal = s.createNamedQuery(
-                    "TablaTemporal.CreaTablaTemp", TablaTemporal.class)
-                .setParameter(0, SecurityContextHolder.getContext().getAuthentication() != null ? ((UserDetails) SecurityContextHolder.getContext().getAuthentication().getPrincipal()).getUsername() : "TestPrueba").setParameter(1, PropiedadesSistema.getIp()).setParameter(2, PropiedadesSistema.getHost()).uniqueResult();
+            TablaTemporal tablaTemporal = s.createNamedQuery("TablaTemporal.CreaTablaTemp", TablaTemporal.class)
+                .setParameter(0, SecurityContextHolder.getContext().getAuthentication() != null ? ((UserDetails) SecurityContextHolder.getContext().getAuthentication().getPrincipal()).getUsername() : "TestPrueba")
+                .setParameter(1, PropiedadesSistema.getIp())
+                .setParameter(2, PropiedadesSistema.getHost())
+                .uniqueResult();
 
             s.persist(tbPredio);
             s.flush();//para obtener la secuencia
@@ -152,7 +165,12 @@ public class AdministrarPredioDAO implements AdministrarPredioDAOLocal {
         tx.begin();
         Long numPredio = null;
         try {
-            TablaTemporal tablaTemporal = (TablaTemporal) s.getNamedQuery("TablaTemporal.CreaTablaTemp").setParameter(0, SecurityContextHolder.getContext().getAuthentication() != null ? ((UserDetails) SecurityContextHolder.getContext().getAuthentication().getPrincipal()).getUsername() : "TestPrueba").setParameter(1, PropiedadesSistema.getIp()).setParameter(2, PropiedadesSistema.getHost()).uniqueResult();
+            TablaTemporal tablaTemporal = (TablaTemporal) s.getNamedQuery("TablaTemporal.CreaTablaTemp")
+        		.setParameter(0, SecurityContextHolder.getContext().getAuthentication() != null ? ((UserDetails) SecurityContextHolder.getContext().getAuthentication().getPrincipal()).getUsername() : "TestPrueba")
+        		.setParameter(1, PropiedadesSistema.getIp())
+        		.setParameter(2, PropiedadesSistema.getHost())
+        		.uniqueResult();
+            
             s.merge(tbPredio);
             s.flush();//para obtener la secuencia
             s.clear();
@@ -646,7 +664,9 @@ public class AdministrarPredioDAO implements AdministrarPredioDAOLocal {
         try {
             TbPredio tbPredio = (TbPredio) s.get(TbPredio.class, (Serializable) predio.getNumPredio());
             if (!predio.getIdEstadoPredioT().trim().equals(Parametro.IdEstadoPredioT_REAL.toString())) {
-                Query q = s.createNativeQuery("select count(*) from tb_suministro  where num_predio=? and habilitado=true").setParameter(0, predio.getNumPredio());
+                Query q = s.createNativeQuery("select count(*) from tb_suministro  where num_predio=? and habilitado=true")
+            		.setParameter(0, predio.getNumPredio());
+                
                 if (q != null) {
                     String cant = q.uniqueResult().toString();
                     if (!cant.equals("0")) {
@@ -678,7 +698,7 @@ public class AdministrarPredioDAO implements AdministrarPredioDAOLocal {
                             suministro.setNumVia(predioDireccion.getTbVia().getNumVia());
                             suministro.setNumZona(predioDireccion.getTbZona().getNumZona());
                             suministro.setDireccionPredio(predio.getDireccionPredioConjunta());
-                            s.save(suministro);
+                            s.persist(suministro);
                             registrarComportamientoComercialCambioDireccion(s, suministro, tbPredio.getNumPredio(), cambios);
                         }                        
                     }
@@ -822,7 +842,7 @@ public class AdministrarPredioDAO implements AdministrarPredioDAOLocal {
         comportamientoComercial.setIdTipoAnexo(Parametro.IdAnexo_CAMBIO_DIRECCION_PREDIO.getVal());
         comportamientoComercial.setNumAnexo(numPredio.toString());
         comportamientoComercial.setTbSuministro(tbSuministro);
-        s.save(comportamientoComercial);
+        s.persist(comportamientoComercial);
     }
     //------------------------------------------------------------------
 
@@ -867,7 +887,15 @@ public class AdministrarPredioDAO implements AdministrarPredioDAOLocal {
         List<ca_TableBeanBinding_PredioPorSuministro> tbpps = null;
 
         try {
-            Query query = s.getNamedQuery("TableBeanBinding_PredioPorSuministro.getPredioPorSuministro").setParameter(0, idProvincia).setParameter(1, idDistrito).setParameter(2, numZona).setParameter(3, numVia).setParameter(4, manzana).setParameter(5, lote).setParameter(6, numero);
+            Query query = s.getNamedQuery("TableBeanBinding_PredioPorSuministro.getPredioPorSuministro")
+        		.setParameter(0, idProvincia)
+        		.setParameter(1, idDistrito)
+        		.setParameter(2, numZona)
+        		.setParameter(3, numVia)
+        		.setParameter(4, manzana)
+        		.setParameter(5, lote)
+        		.setParameter(6, numero);
+            
             if (query.list() != null) {
                 tbpps = query.list();
             }
@@ -876,14 +904,5 @@ public class AdministrarPredioDAO implements AdministrarPredioDAOLocal {
             throw e;
         }
         return tbpps;
-        //return tbDireccionFacadeLocal.buscarDireccionbyDireccion(idProvincia, idDistrito, numZona, numVia, manzana, lote, numero);
     }
-    private static Logger verlog = LoggerFactory.getLogger(AdministrarPredioDAO.class);
-
-    @Autowired
-    private AdministrarSuministroDAOLocal administrarSuministroDAOLocal;
-    @Autowired
-    private ConsultaTipoCatastroDAOLocal consultaTipoCatastroDAOLocal;
-    @Autowired
-    private ServicioUsuario servicioUsuario;
 }

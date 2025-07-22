@@ -348,7 +348,7 @@ public class OtassDAO implements OtassDAOLocal {
 		tbProyectoOtassPadronDetalleVisita.setObservacion(observacion);
 		tbProyectoOtassPadronDetalleVisita.setTbProyectoOtass(new TbProyectoOtass(idProyectoOtass));
 		tbProyectoOtassPadronDetalleVisita.setTbProyectoOtassZonal(new TbProyectoOtassZonal(idProyectoOtassZonal));
-		s.save(tbProyectoOtassPadronDetalleVisita);
+		s.persist(tbProyectoOtassPadronDetalleVisita);
 
 		String urls = "";
 		System.out.println("listaFotos.size(): " + listaFotos.size());
@@ -480,7 +480,7 @@ public class OtassDAO implements OtassDAOLocal {
 			tbProyectoOtassPadronDetalleVisita.setNumEdiciones(0);
 			tbProyectoOtassPadronDetalleVisita.setTbProyectoOtass(new TbProyectoOtass(idProyectoOtass));
 			tbProyectoOtassPadronDetalleVisita.setTbProyectoOtassZonal(new TbProyectoOtassZonal(idProyectoOtassZonal));
-			s.save(tbProyectoOtassPadronDetalleVisita);
+			s.persist(tbProyectoOtassPadronDetalleVisita);
 
 			String urls = "";
 			System.out.println("listaFotos.size(): " + listaFotos.size());
@@ -677,7 +677,7 @@ public class OtassDAO implements OtassDAOLocal {
 		tbProyectoOtassPadronDetalleVisita.setFlagAnulado(Boolean.FALSE);
 		tbProyectoOtassPadronDetalleVisita.setFechaAnulacion(null);
 		tbProyectoOtassPadronDetalleVisita.setIdPersonaAnulacion(null);
-		s.update(tbProyectoOtassPadronDetalleVisita);
+		s.merge(tbProyectoOtassPadronDetalleVisita);
 		s.flush();
 		registrarOtassLog(s, Parametro.idTipoLog_RESTAURAR.getInteger(), "APP",
 				"tb_proyecto_otass_padron_detalle_visita",
@@ -886,7 +886,7 @@ public class OtassDAO implements OtassDAOLocal {
 		tbProyectoOtassPersonal.setIdUsuarioRegistro(servicioUsuario.getDniUsuario());
 		tbProyectoOtassPersonal.setTbProyectoOtassZonal(tbProyectoOtassZonal);
 		tbProyectoOtassPersonal.setTbProyectoOtass(tbProyectoOtass);
-		s.save(tbProyectoOtassPersonal); // save: guarda y actualiza
+		s.persist(tbProyectoOtassPersonal); // save: guarda y actualiza
 		s.flush();
 		registrarOtassLog(s,
 				(registrarActualizar.equals("1")) ? Parametro.idTipoLog_REGISTRAR.getInteger()
@@ -1298,7 +1298,7 @@ public class OtassDAO implements OtassDAOLocal {
 		tbProyectoOtassPersonalMeta.setTbProyectoOtass(tbProyectoOtassPersonal.getTbProyectoOtass());
 		tbProyectoOtassPersonalMeta
 				.setNombreProyectoOtass(tbProyectoOtassPersonal.getTbProyectoOtass().getNombreProyectoOtass());
-		s.save(tbProyectoOtassPersonalMeta);
+		s.persist(tbProyectoOtassPersonalMeta);
 		s.flush();
 		registrarOtassLog(s,
 				(registrarActualizar.equals("1")) ? Parametro.idTipoLog_REGISTRAR.getInteger()
@@ -1370,7 +1370,7 @@ public class OtassDAO implements OtassDAOLocal {
 			tbProyectoOtassPadronDetalle.setSaldoCtaCte(new BigDecimal(jsonSuministro.getDouble("saldoCtaCte")));
 			tbProyectoOtassPadronDetalle.setIdSituacionConaguaT(jsonSuministro.getString("idSituacionConaguaT"));
 			tbProyectoOtassPadronDetalle.setDesSituacionConaguaT(jsonSuministro.getString("desSituacionConaguaT"));
-			s.save(tbProyectoOtassPadronDetalle);
+			s.persist(tbProyectoOtassPadronDetalle);
 			s.flush();
 			cont++;
 		}
@@ -1496,7 +1496,7 @@ public class OtassDAO implements OtassDAOLocal {
 		tbProyectoOtassAppInOut.setVersionSo(versionSo);
 		tbProyectoOtassAppInOut.setObservacion(observacion);
 		tbProyectoOtassAppInOut.setFechaRegistro(Calendar.getInstance().getTime());
-		s.save(tbProyectoOtassAppInOut);
+		s.persist(tbProyectoOtassAppInOut);
 		s.flush();
 		registrarOtassLog(s, Parametro.idTipoLog_REGISTRAR.getInteger(), "APP", "tb_proyecto_otass_app_in_out",
 				tbProyectoOtassAppInOut.getIdAppInOut(), null, null, tbProyectoOtassAppInOut.toString(), null,
@@ -1627,7 +1627,7 @@ public class OtassDAO implements OtassDAOLocal {
 		tbProyectoOtassDocumentoSustento.setIdBienServicioDetalle(idBienServicioDetalle);
 		tbProyectoOtassDocumentoSustento.setIdUsuarioRegistro(servicioUsuario.getDniUsuario());
 		tbProyectoOtassDocumentoSustento.setFechaRegistro(Calendar.getInstance().getTime());
-		s.save(tbProyectoOtassDocumentoSustento); // save: guarda y actualiza
+		s.persist(tbProyectoOtassDocumentoSustento); // save: guarda y actualiza
 		s.flush();
 		registrarOtassLog(s,
 				(registrarActualizar.equals("1")) ? Parametro.idTipoLog_REGISTRAR.getInteger()
@@ -1734,7 +1734,7 @@ public class OtassDAO implements OtassDAOLocal {
 		tbProyectoOtassBienesServicios.setFechaRegistro(Calendar.getInstance().getTime());
 		tbProyectoOtassBienesServicios.setTbProyectoOtassZonal(tbProyectoOtassZonal);
 		tbProyectoOtassBienesServicios.setTbProyectoOtass(tbProyectoOtass);
-		s.save(tbProyectoOtassBienesServicios); // save: guarda y actualiza
+		s.persist(tbProyectoOtassBienesServicios); // save: guarda y actualiza
 		s.flush();
 		registrarOtassLog(s,
 				(registrarActualizar.equals("1")) ? Parametro.idTipoLog_REGISTRAR.getInteger()
@@ -1825,11 +1825,11 @@ public class OtassDAO implements OtassDAOLocal {
 		tbProyectoOtassBienesServiciosDetalle.setTbProyectoOtass(tbProyectoOtassBienesServicios.getTbProyectoOtass());
 		tbProyectoOtassBienesServiciosDetalle
 				.setNombreProyectoOtass(tbProyectoOtassBienesServicios.getTbProyectoOtass().getNombreProyectoOtass());
-		s.save(tbProyectoOtassBienesServiciosDetalle); // save: guarda y actualiza
+		s.persist(tbProyectoOtassBienesServiciosDetalle); // save: guarda y actualiza
 		s.flush();
 
 		tbProyectoOtassBienesServicios.setTotalEntregable(totalEntregable);
-		s.save(tbProyectoOtassBienesServiciosDetalle);
+		s.persist(tbProyectoOtassBienesServiciosDetalle);
 		s.flush();
 		registrarOtassLog(s,
 				(registrarActualizar.equals("1")) ? Parametro.idTipoLog_REGISTRAR.getInteger()
@@ -1897,7 +1897,7 @@ public class OtassDAO implements OtassDAOLocal {
 			tbProyectoOtassLog.setNombreCompleto(servicioUsuario.getNombreCompleto());
 		}
 		tbProyectoOtassLog.setFechaRegistro(Calendar.getInstance().getTime());
-		s.save(tbProyectoOtassLog); // save: guarda y actualiza
+		s.persist(tbProyectoOtassLog); // save: guarda y actualiza
 		s.flush();
 	}
 
@@ -1958,7 +1958,7 @@ public class OtassDAO implements OtassDAOLocal {
 		tbProyectoOtassSaldo.setFechaRegistro(Calendar.getInstance().getTime());
 		tbProyectoOtassSaldo.setTbProyectoOtassZonal(tbProyectoOtassZonal);
 		tbProyectoOtassSaldo.setTbProyectoOtass(tbProyectoOtass);
-		s.save(tbProyectoOtassSaldo); // save: guarda y actualiza
+		s.persist(tbProyectoOtassSaldo); // save: guarda y actualiza
 		s.flush();
 		registrarOtassLog(s,
 				(registrarActualizar.equals("1")) ? Parametro.idTipoLog_REGISTRAR.getInteger()

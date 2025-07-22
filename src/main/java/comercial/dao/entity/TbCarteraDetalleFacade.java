@@ -32,6 +32,7 @@ public class TbCarteraDetalleFacade extends AbstractFacade<TbCarteraDetalle> imp
         cq.setParameter(0, idCorrCartera);
         cq.setParameter(1, idCorrCategoria);
         cq.setMaxResults(1);
+        
         TbCarteraDetalle tbCarteraDetalle = (TbCarteraDetalle) cq.uniqueResult();
         if (tbCarteraDetalle == null) {
             throw new ExceptionComercial("ERROR EN CARTERA DETALLE (CARTERA " + idCorrCartera + ", CATEGORIA " + idCorrCategoria + "). NO EXISTEN DETALLES");

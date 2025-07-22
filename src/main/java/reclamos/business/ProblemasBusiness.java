@@ -1048,7 +1048,7 @@ public class ProblemasBusiness implements ProblemasBusinessLocal {
 					tbProblemaConformidad.setNumOrdenServicio(numOrdenServicio);
 					tbProblemaConformidad.setCausaIncumplimentoPlazo(causaIncumplimentoPlazo);
 					tbProblemaConformidad.setJustificacionIncumplimentoPlazo(justificacionIncumplimentoPlazo);
-					// s.save(tbProblemaConformidad);
+					// s.persist(tbProblemaConformidad);
 					if (tieneConformidad)
 						s.merge(tbProblemaConformidad);
 					else

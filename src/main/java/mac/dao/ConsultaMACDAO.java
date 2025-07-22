@@ -301,11 +301,6 @@ public class ConsultaMACDAO implements ConsultaMACDAOLocal {
         case idOrigenConexionFisica_VEGETATIVA_SERVICIO_DE_TERCEROS:
           // agregar el servicio de apertura de conexion de agua solo si es de TERCEROS
           listaServiciosAgua = new ArrayList<TbServicio>(1);
-//                    tbServicio = tbServicioFacadeLocal.find(s, Parametro.SERVICIO_AperturaDeNuevaConexionDeAguaPotable.getInt());
-//                    listaServiciosAgua.add(tbServicio);
-//                    tbServicio = tbServicioFacadeLocal.find(s, Parametro.SERVICIO_AperturaDeServicioDeAgua.getInt());
-//                    listaServiciosAgua.add(tbServicio);
-//                    agregarSeriviciosAccesoriosFaltantes(s, listaServiciosAgua, Parametro.IdTipoServicioT_AGUA);
           TbServicio tbServicioRecuperoAgua2 = tbServicioFacadeLocal.find(s,
               Parametro.SERVICIO_RecuperoConsumoIndebidoAgua.getInt());
           listaServiciosAgua.add(tbServicioRecuperoAgua2);
@@ -314,13 +309,8 @@ public class ConsultaMACDAO implements ConsultaMACDAOLocal {
           validarOrigenParaConexionMasiva(tbSolicitudServicio, origenConexionFisica);
           listaServiciosAgua = new ArrayList<TbServicio>(1);
           agregarSeriviciosParaRecuperoDirecto(s, listaServiciosAgua, servSolic);
-//                    tbServicio = tbServicioFacadeLocal.find(s, Parametro.SERVICIO_AperturaDelServicioDeAguaDeConexionesMasivas.getInt());
-//                    listaServiciosAgua.add(tbServicio);
-//                    agregarSeriviciosAccesoriosFaltantes(s, listaServiciosAgua, Parametro.IdTipoServicioT_AGUA);
-          tbServicio = tbServicioFacadeLocal.find(s,
-              Parametro.SERVICIO_RecuperoConsumoIndebidoAgua.getInt());
+          tbServicio = tbServicioFacadeLocal.find(s, Parametro.SERVICIO_RecuperoConsumoIndebidoAgua.getInt());
           listaServiciosAgua.add(tbServicio);
-//                    agregarSeriviciosCierresYReaperturas(s, listaServiciosAgua, Parametro.SERVICIO_CierreyReaperturasServicios, Parametro.IdTipoServicioT_AGUA);//Debe dejar de usarse 24/01/2022
           agregarSeriviciosCierresYReaperturas(s, listaServiciosAgua,
               Parametro.SERVICIO_CierreSimpleConexionDeAgua,
               Parametro.IdTipoServicioT_AGUA);// Cambio
@@ -395,24 +385,14 @@ public class ConsultaMACDAO implements ConsultaMACDAOLocal {
           serviciosExcluidosDesa.addAll(serviciosExcluidosPorTipoPavimento);
           listaServiciosDesague = getServiciosParaFactibilidad(s, Parametro.IdTipoServicioT_DESAGUE,
               serviciosExcluidosDesa, diametroConexionDesa, diametroConexionDesaRed);
-//                    agregarSeriviciosExtrasVegetativaDeUsuario(s, listaServiciosDesague, Parametro.IdTipoServicioT_DESAGUE);
-//                    TbServicio tbServicioRecuperoDesague = tbServicioFacadeLocal.find(s, Parametro.SERVICIO_RecuperoConsumoEnPresupuestoDesague.getInt());
-//                    listaServiciosDesague.add(tbServicioRecuperoDesague);
           break;
         case idOrigenConexionFisica_VEGETATIVA_SERVICIO_DE_TERCEROS:
           // agregar el servicio de apertura de conexion de desague solo si es de TERCEROS
           listaServiciosDesague = new ArrayList<TbServicio>(1);
-//                    tbServicio = tbServicioFacadeLocal.find(s, Parametro.SERVICIO_AperturaDeNuevaConexionDeAlcantarillado.getInt());
-//                    listaServiciosDesague.add(tbServicio);
-//                    agregarSeriviciosAccesoriosFaltantes(s, listaServiciosDesague, Parametro.IdTipoServicioT_DESAGUE);
           break;
         case idOrigenConexionFisica_VEGETATIVA_PROYECTO:
           validarOrigenParaConexionMasiva(tbSolicitudServicio, origenConexionFisica);
           listaServiciosDesague = new ArrayList<TbServicio>(1);
-//                    tbServicio = tbServicioFacadeLocal.find(s, Parametro.SERVICIO_AperturaDelServicioDeAlcantarilladoDeConexionesMasivas.getInt());
-//                    listaServiciosDesague.add(tbServicio);
-//                    agregarSeriviciosAccesoriosFaltantes(s, listaServiciosDesague, Parametro.IdTipoServicioT_DESAGUE);
-//                    agregarSeriviciosCierresYReaperturas(s, listaServiciosDesague, Parametro.SERVICIO_CierreYReaperturasConexionesDesague, Parametro.IdTipoServicioT_DESAGUE);//Debe dejar de usarse 24/01/2022
           agregarSeriviciosCierresYReaperturas(s, listaServiciosDesague,
               Parametro.SERVICIO_CierreConexionAlcantarillado,
               Parametro.IdTipoServicioT_DESAGUE);// Cambio
@@ -466,10 +446,6 @@ public class ConsultaMACDAO implements ConsultaMACDAOLocal {
 
     Predicate claseActividad = cb.equal(root.get("idClaseActividadT"), idClaseActividad);
     Predicate generaPpto = cb.isTrue(root.get("generaPpto"));
-
-    // ( t.idTipoServicioT = :idTipoServicioT AND ((diametroConexion =
-    // :diametroConexion AND diametroConexionRed = :diametroConexionRed) OR
-    // (diametroConexion = 0 AND diametroConexionRed = 0)) )
     Predicate tipoServicio1 = cb.equal(root.get("idTipoServicioT"), idTipoServicioT.getVal());
     Predicate diametrosIguales = cb.and(cb.equal(root.get("diametroConexion"), diametroConexion),
         cb.equal(root.get("diametroConexionRed"), diametroConexionRed));
@@ -477,8 +453,6 @@ public class ConsultaMACDAO implements ConsultaMACDAOLocal {
         cb.equal(root.get("diametroConexionRed"), BigDecimal.ZERO));
     Predicate diametros = cb.or(diametrosIguales, diametrosCero);
     Predicate bloque1 = cb.and(tipoServicio1, diametros);
-
-    // (t.idTipoServicioT = :idTipoServicioT2)
     Predicate bloque2 = cb.equal(root.get("idTipoServicioT"), idTipoServicioT2);
 
     Predicate tipoServicio = cb.or(bloque1, bloque2);
@@ -892,8 +866,7 @@ public class ConsultaMACDAO implements ConsultaMACDAOLocal {
     Predicate tipoComp = cb.equal(
         root.get("tbSolicitudDatosComplementariosPK").get("idTipoComplementoSolicitudT"),
         Parametro.IdTipoComplementoSolicitudT_SOLICITANTE.getVal());
-    Predicate fechaBetween = cb.between(sol.get("fecha"), new Timestamp(fi.getTime()),
-        new Timestamp(ff.getTime()));
+    Predicate fechaBetween = cb.between(sol.get("fecha"), new Timestamp(fi.getTime()), new Timestamp(ff.getTime()));
     cq.select(root).where(cb.and(tipoComp, fechaBetween));
     List<TbSolicitudDatosComplementarios> list = s.createQuery(cq).getResultList();
     return list;
@@ -1417,7 +1390,6 @@ public class ConsultaMACDAO implements ConsultaMACDAOLocal {
       Long numInscripcion) throws RuntimeException {
     TbConvenioDeudaParametrosAutorizados tcdpa = null;
     try {
-//            Query q = s.createQuery("FROM TbConvenioDeudaParametrosAutorizados t WHERE t.numInscripcion = ? AND t.dniUsuarioAutoriza=? AND date(t.fechaRegistro)=? AND t.flagConvenioGenerado=false ORDER BY t.fechaRegistro desc").setLong(0, numInscripcion).setString(1, dniUsuario).setDate(2, fecha);
       // Devuelve el ultimo registro ligado al suministro siempre y cuando aún no se
       // haya registrado el convenio
       List<TbConvenioDeudaParametrosAutorizados> lista = s.createNativeQuery(
@@ -1453,7 +1425,7 @@ public class ConsultaMACDAO implements ConsultaMACDAOLocal {
             tbZonal.setCorrNumCarta(corrNumDocumento);
           }
           tbZonal.setCorrNumOficio(corrNumDocumento);
-          s.update(tbZonal);
+          s.merge(tbZonal);
           break;
         case opcCorrNumCarta_ZONAL:
           if (tbZonal.getCorrAnioOficio().equals(anio)) {
@@ -1464,7 +1436,7 @@ public class ConsultaMACDAO implements ConsultaMACDAOLocal {
             tbZonal.setCorrNumOficio(corrNumDocumento);
           }
           tbZonal.setCorrNumCarta(corrNumDocumento);
-          s.update(tbZonal);
+          s.merge(tbZonal);
           break;
       }
     } catch (RuntimeException e) {
@@ -1869,7 +1841,6 @@ public class ConsultaMACDAO implements ConsultaMACDAOLocal {
       String hipervinculoCorreo =
           "<a style=\"color:blue\" href=\"" + urlDocumentoNotificacionRespuestaSunass
               + "\"target=_blank\">" + urlDocumentoNotificacionRespuestaSunass + "</a>";
-//            String emailZonal = "denyls@hotmail.com";
       String emailMACZonal = servicioUsuario.getEmailZonal(tbSuministro.getIdProvincia());
       String mensaje = "Se le informa que OAJ registró la notificación del documento: "
           + numDocumentoNotificacionRespuestaSunass + ", con asunto: "

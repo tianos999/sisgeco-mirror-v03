@@ -166,9 +166,9 @@ public class BusinessUsuariosPotencialesVMA implements BusinessUsuariosPotencial
             tbUsuarioPotencialNotificado.setFechaNotificacion(new Fecha(tO_UsuarioPotencialVMA.getFechaNotificacion()).getDate());
             tbUsuarioPotencialNotificado.setFechaRegistro(new Fecha().getDate());
             tbUsuarioPotencialNotificado.setIdUsuarioRegistro(servicioUsuario.getDniUsuario());
-            s.save(tbUsuarioPotencialNotificado);
+            s.persist(tbUsuarioPotencialNotificado);
             tbUsuarioPotencialUnd.setIdEstadoUsuaPotencialT(Parametro.idEstadoUsuaPotencialT_NOTIFICADO.getInt());
-            s.update(tbUsuarioPotencialUnd);
+            s.merge(tbUsuarioPotencialUnd);
             s.flush();
             tx.commit();
         } catch (Exception re) {
@@ -299,10 +299,10 @@ public class BusinessUsuariosPotencialesVMA implements BusinessUsuariosPotencial
             tbUsuarioPotencialInspeccionado.setFlagSinNotificar(tO_UsuarioPotencialVMA.getFlagSinNotificar());
             tbUsuarioPotencialInspeccionado.setFechaRegistro(new Fecha().getDate());
             tbUsuarioPotencialInspeccionado.setIdUsuarioRegistro(servicioUsuario.getDniUsuario());
-            s.save(tbUsuarioPotencialInspeccionado);
+            s.persist(tbUsuarioPotencialInspeccionado);
             if (!tO_UsuarioPotencialVMA.getFlagSinNotificar()) {
                 tbUsuarioPotencialUnd.setIdEstadoUsuaPotencialT(Parametro.idEstadoUsuaPotencialT_INSPECCIONADO.getInt());
-                s.update(tbUsuarioPotencialUnd);
+                s.merge(tbUsuarioPotencialUnd);
             }
             s.flush();
             tx.commit();
@@ -381,9 +381,9 @@ public class BusinessUsuariosPotencialesVMA implements BusinessUsuariosPotencial
                     tbUsuarioPotencialRegistrado.setDescripcionCiiu(tO_UsuarioPotencialVMA.getDescripcionCiiu());
                     tbUsuarioPotencialRegistrado.setFechaRegistro(new Fecha().getDate());
                     tbUsuarioPotencialRegistrado.setIdUsuarioRegistro(servicioUsuario.getDniUsuario());
-                    s.save(tbUsuarioPotencialRegistrado);
+                    s.persist(tbUsuarioPotencialRegistrado);
                     tbUsuarioPotencialUnd.setIdEstadoUsuaPotencialT(Parametro.idEstadoUsuaPotencialT_UND_REGISTRADO.getInt());
-                    s.update(tbUsuarioPotencialUnd);
+                    s.merge(tbUsuarioPotencialUnd);
                     s.flush();
                     cantidadRegistrados++;
                 }
@@ -879,7 +879,7 @@ public class BusinessUsuariosPotencialesVMA implements BusinessUsuariosPotencial
             tbUsuarioPotencialAmpliacionPlazos.setIdEstadoSituacionalT(ap.getIdEstadoSituacional());
             tbUsuarioPotencialAmpliacionPlazos.setFechaRegistro(new Fecha().getDate());
             tbUsuarioPotencialAmpliacionPlazos.setIdUsuarioRegistro(servicioUsuario.getDniUsuario());
-            s.save(tbUsuarioPotencialAmpliacionPlazos);
+            s.persist(tbUsuarioPotencialAmpliacionPlazos);
             s.flush();
             tx.commit();
             numAsignacion = tbUsuarioPotencialAmpliacionPlazos.getIdCorrUsuarioPotencialAsignacionPlazos();
@@ -1045,7 +1045,7 @@ public class BusinessUsuariosPotencialesVMA implements BusinessUsuariosPotencial
             tbupap.setObservacionAmpliacion(observacion_autorizacion);
             tbupap.setFechaRegistroAmpliacion(new Fecha().getDate());
             tbupap.setIdUsuarioRegistroAmpliacion(servicioUsuario.getDniUsuario());
-            s.update(tbupap);
+            s.merge(tbupap);
             s.flush();
             tx.commit();
             mensaje = "SE AMPLIÁ CORRECTAMENTE LA FECHA DE LA ASIGNACIÓN DE PLAZOS Nro" + numAsignacionPlazo;

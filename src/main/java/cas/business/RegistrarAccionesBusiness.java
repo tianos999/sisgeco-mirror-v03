@@ -362,7 +362,7 @@ public class RegistrarAccionesBusiness implements RegistrarAccionesBusinessLocal
                         tbAccion.setIdTipoServiceT(idTipoService);
                         tbAccion.setTbTipoClasificacionAccionArea(tbTipoClasificacionAccionArea);
                         tbAccion.setCantidad(1);
-                        s.save(tbAccion);
+                        s.persist(tbAccion);
                         s.flush();
                         TbAccionCliente tbAccionCliente = new TbAccionCliente();
                         tbAccionCliente.setTbSuministro(tbSuministro);
@@ -726,7 +726,7 @@ public class RegistrarAccionesBusiness implements RegistrarAccionesBusinessLocal
         tbCargosSuministro.setTbSuministro(tbSuministro);
         tbCargosSuministro.setIdEstadoCargoT(Parametro.IdEstadoCargoSuministro_POR_FACTURAR.getVal());
         tbCargosSuministro.setNumServicio(tbServicio.getNumServicio());
-        s.save(tbCargosSuministro);
+        s.persist(tbCargosSuministro);
         s.flush();
     }
 
@@ -742,7 +742,7 @@ public class RegistrarAccionesBusiness implements RegistrarAccionesBusinessLocal
                 tbIncidenciaOperacional.setNombreUsuario(servicioUsuario.getUsuario().getNombreCalculado());
                 System.out.println("------------" + servicioUsuario.getUsuario().getNombreCalculado());
                 tbIncidenciaOperacional.setFechaRegistro(new Date());
-                s.save(tbIncidenciaOperacional);
+                s.persist(tbIncidenciaOperacional);
                 s.flush();
             }
             System.out.println("------------cantidad de usuarios = " + tbIncidenciaOperacional.getIdCorrIncidenciaOperacional());

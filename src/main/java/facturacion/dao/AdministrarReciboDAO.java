@@ -363,7 +363,9 @@ public class AdministrarReciboDAO implements AdministrarReciboDAOLocal {
     public String getSiguienteCodNotaPago(Session s) throws HibernateException {
         String siguiente = "1";
         try {
-            Query query = s.createNativeQuery("select nextval('nota_pago_correlativo') as correlativo").setMaxResults(1);
+            Query query = s.createNativeQuery("select nextval('nota_pago_correlativo') as correlativo")
+        		.setMaxResults(1);
+            
             Object rptaSQL = query.uniqueResult();
             if (rptaSQL != null) {
                 Long tbNota = Long.parseLong(rptaSQL.toString());

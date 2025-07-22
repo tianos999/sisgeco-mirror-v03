@@ -1,7 +1,3 @@
-/*
- * To change this template, choose Tools | Templates
- * and open the template in the editor.
- */
 package comercial.dao.entity;
 
 import comercial.entity.TbPeriodo;
@@ -11,7 +7,6 @@ import java.util.List;
 
 import org.hibernate.Session;
 import org.springframework.stereotype.Repository;
-import org.springframework.stereotype.Service;
 
 /**
  *
@@ -30,13 +25,13 @@ public class TbPeriodoFacade extends AbstractFacade<TbPeriodo> implements TbPeri
         
         String hql = """
     		from TbPeriodo as o 
-    		where o.flagCerrado=? 
+    		where o.flagCerrado=:flagCerrado 
     		order by o.tbPeriodoPK.idPeriodoAnio asc ,o.tbPeriodoPK.idPeriodoMes asc 
     		limit 1
     		""";
 
-        Query query = s.createQuery(hql, TbPeriodo.class)
-    		.setParameter(0, Boolean.FALSE)
+        Query<TbPeriodo> query = s.createQuery(hql, TbPeriodo.class)
+    		.setParameter("flagCerrado", Boolean.FALSE)
     		.setMaxResults(1);
         
         if (query.list().size() > 0) {
@@ -46,7 +41,6 @@ public class TbPeriodoFacade extends AbstractFacade<TbPeriodo> implements TbPeri
         }
 
         return tbPeriodo;
-
     }
 
     @Override
@@ -62,20 +56,18 @@ public class TbPeriodoFacade extends AbstractFacade<TbPeriodo> implements TbPeri
     		limit 1
     		""";
 
-        Query query = s.createQuery(hql, TbPeriodo.class)
+        Query<TbPeriodo> query = s.createQuery(hql, TbPeriodo.class)
     		.setParameter(0, anio)
     		.setParameter(1, mes)
     		.setParameter(2, false)
     		.setMaxResults(1);
         
-        tbPeriodo = (TbPeriodo) query.uniqueResult();
+        tbPeriodo = query.uniqueResult();
         return tbPeriodo;
-
     }
 
 	@Override
 	public List<TbPeriodo> findRange(int[] range) {
-		// TODO Auto-generated method stub
 		return null;
 	}
 }

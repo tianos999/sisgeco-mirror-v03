@@ -235,7 +235,7 @@ public class BeanBindingCobranzaBusiness implements BeanBindingCobranzaBusinessL
         tbCheque.setTbBancoEmpresa(tbBancoEmpresa);
         tbCheque.setObservaciones(datosRegistroChequeTransferencia.getObservaciones());
         tbCheque.setIdEstadoChequeT(Parametro.IdEstadoCheque_ACTIVO.getShort());
-        s.save(tbCheque);
+        s.persist(tbCheque);
         s.flush();
         tx.commit();
       }

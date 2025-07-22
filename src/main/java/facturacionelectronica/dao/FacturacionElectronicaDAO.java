@@ -44,7 +44,7 @@ public class FacturacionElectronicaDAO {
         			order by reccolCodigo desc
     			""";
             	
-            	Query filtro = s.createQuery(hql, TbComprobantePago.class);
+            	Query<TbComprobantePago> filtro = s.createQuery(hql, TbComprobantePago.class);
                 filtro.setParameter("reccolSerie", serie);
                 
                 // TO DO JAFETH

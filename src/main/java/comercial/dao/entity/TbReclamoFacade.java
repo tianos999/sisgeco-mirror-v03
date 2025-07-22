@@ -208,7 +208,7 @@ public class TbReclamoFacade extends AbstractFacade<TbReclamo> implements TbRecl
                 tbSeguimientoReclamos.setTareaAreaSiguiente("INFORMAR A CLIENTE. (DERIVACIÓN AUTOMÁTICA)");
                 tbSeguimientoReclamos.setFechaSeguimiento(fecha);
                 tbSeguimientoReclamos.setIdUsuario(Parametro.idUsuarioSistema_USUARIO_SISTEMA_1.getVal());
-                s.save(tbSeguimientoReclamos);
+                s.persist(tbSeguimientoReclamos);
                 s.flush();
             }
             //DERIVAMOS A CLIENTE
@@ -223,7 +223,7 @@ public class TbReclamoFacade extends AbstractFacade<TbReclamo> implements TbRecl
             tbSeguimientoReclamos.setTareaAreaSiguiente("ARCHIVAR RECLAMO. (DERIVACIÓN AUTOMÁTICA)");
             tbSeguimientoReclamos.setFechaSeguimiento(fecha);
             tbSeguimientoReclamos.setIdUsuario(Parametro.idUsuarioSistema_USUARIO_SISTEMA_1.getVal());
-            s.save(tbSeguimientoReclamos);
+            s.persist(tbSeguimientoReclamos);
             s.flush();
 
             //Actualizar reclamo            
@@ -263,7 +263,7 @@ public class TbReclamoFacade extends AbstractFacade<TbReclamo> implements TbRecl
                 tbSeguimientoRecursoReconsideracion.setTareaAreaSiguiente("INFORMAR A CLIENTE. (DERIVACIÓN AUTOMÁTICA)");
                 tbSeguimientoRecursoReconsideracion.setFechaSeguimiento(fecha);
                 tbSeguimientoRecursoReconsideracion.setIdUsuario(Parametro.idUsuarioSistema_USUARIO_SISTEMA_1.getVal());
-                s.save(tbSeguimientoRecursoReconsideracion);
+                s.persist(tbSeguimientoRecursoReconsideracion);
                 s.flush();
             }
             //DERIVAMOS A CLIENTE
@@ -278,7 +278,7 @@ public class TbReclamoFacade extends AbstractFacade<TbReclamo> implements TbRecl
             tbSeguimientoRecursoReconsideracion.setTareaAreaSiguiente("ARCHIVAR RECONSIDERACIÓN. (DERIVACIÓN AUTOMÁTICA)");
             tbSeguimientoRecursoReconsideracion.setFechaSeguimiento(fecha);
             tbSeguimientoRecursoReconsideracion.setIdUsuario(Parametro.idUsuarioSistema_USUARIO_SISTEMA_1.getVal());
-            s.save(tbSeguimientoRecursoReconsideracion);
+            s.persist(tbSeguimientoRecursoReconsideracion);
             s.flush();
 
             //Actualizar reclamo           
@@ -311,7 +311,7 @@ public class TbReclamoFacade extends AbstractFacade<TbReclamo> implements TbRecl
                 tbSeguimientoRecursoApelacion.setTareaAreaSiguiente("INFORMAR A CLIENTE. (DERIVACIÓN AUTOMÁTICA)");
                 tbSeguimientoRecursoApelacion.setFechaSeguimiento(fecha);
                 tbSeguimientoRecursoApelacion.setIdUsuario(Parametro.idUsuarioSistema_USUARIO_SISTEMA_1.getVal());
-                s.save(tbSeguimientoRecursoApelacion);
+                s.persist(tbSeguimientoRecursoApelacion);
                 s.flush();
             }
             //DERIVAMOS A CLIENTE
@@ -326,7 +326,7 @@ public class TbReclamoFacade extends AbstractFacade<TbReclamo> implements TbRecl
             tbSeguimientoRecursoApelacion.setTareaAreaSiguiente("ARCHIVAR APELACIÓN. (DERIVACION AUTOMÁTICA)");
             tbSeguimientoRecursoApelacion.setFechaSeguimiento(fecha);
             tbSeguimientoRecursoApelacion.setIdUsuario(Parametro.idUsuarioSistema_USUARIO_SISTEMA_1.getVal());
-            s.save(tbSeguimientoRecursoApelacion);
+            s.persist(tbSeguimientoRecursoApelacion);
             s.flush();
 
             //Actualizar reclamo            
@@ -345,12 +345,12 @@ public class TbReclamoFacade extends AbstractFacade<TbReclamo> implements TbRecl
         
         String hql = """
 			FROM TbSeguimientoReclamos t
-			WHERE t.tbReclamo.idCorrReclamo = :tbReclamo.idCorrReclamo
+			WHERE t.tbReclamo.idCorrReclamo = :idCorrReclamo
 			ORDER BY t.idCorrSeguimientoReclamos DESC
 		""";
         
-        Query criteria = s.createQuery(hql, TbSeguimientoReclamos.class)
-    		.setParameter("tbReclamo.idCorrReclamo", numReclamo)
+        Query<TbSeguimientoReclamos> criteria = s.createQuery(hql, TbSeguimientoReclamos.class)
+    		.setParameter("idCorrReclamo", numReclamo)
 			.setMaxResults(1);
     		
         tbSeguimientoReclamos = (TbSeguimientoReclamos) criteria.uniqueResult();
@@ -364,12 +364,12 @@ public class TbReclamoFacade extends AbstractFacade<TbReclamo> implements TbRecl
         
         String hql = """
         	FROM TbSeguimientoRecursoReconsideracion t
-			WHERE t.tbRecursoReconsideracion.idCorrRecursoReconsideracion = :tbRecursoReconsideracion.idCorrRecursoReconsideracion
+			WHERE t.tbRecursoReconsideracion.idCorrRecursoReconsideracion = :idCorrRecursoReconsideracion
 			ORDER BY t.idCorrSeguimientoRecursoReconsideracion DESC
 			""";
         
-        Query criteria = s.createQuery(hql, TbSeguimientoRecursoReconsideracion.class)
-    		.setParameter("tbRecursoReconsideracion.idCorrRecursoReconsideracion", numRecursoReconsideracion)
+        Query<TbSeguimientoRecursoReconsideracion> criteria = s.createQuery(hql, TbSeguimientoRecursoReconsideracion.class)
+    		.setParameter("idCorrRecursoReconsideracion", numRecursoReconsideracion)
 			.setMaxResults(1);
     		
         tbSeguimientoRecursoReconsideracion = (TbSeguimientoRecursoReconsideracion) criteria.uniqueResult();
@@ -383,12 +383,12 @@ public class TbReclamoFacade extends AbstractFacade<TbReclamo> implements TbRecl
         
         String hql = """
         	FROM TbSeguimientoRecursoApelacion t
-			WHERE t.tbRecursoApelacion.idCorrRecursoApelacion = :tbRecursoApelacion.idCorrRecursoApelacion
+			WHERE t.tbRecursoApelacion.idCorrRecursoApelacion = :idCorrRecursoApelacion
 			ORDER BY t.idCorrSeguimientoRecursoApelacion DESC
 			""";
         
-        Query criteria = s.createQuery(hql, TbSeguimientoRecursoApelacion.class)
-    		.setParameter("tbRecursoApelacion.idCorrRecursoApelacion", numRecursoApelacion)
+        Query<TbSeguimientoRecursoApelacion> criteria = s.createQuery(hql, TbSeguimientoRecursoApelacion.class)
+    		.setParameter("idCorrRecursoApelacion", numRecursoApelacion)
 			.setMaxResults(1);
     		
         tbSeguimientoRecursoApelacion = (TbSeguimientoRecursoApelacion) criteria.uniqueResult();
@@ -442,7 +442,7 @@ public class TbReclamoFacade extends AbstractFacade<TbReclamo> implements TbRecl
         tbReclamoOperaciones.setIdUsuario(Parametro.idUsuarioSistema_USUARIO_SISTEMA_1.getVal());
         tbReclamoOperaciones.setNombreUsuario(Parametro.idUsuarioSistema_USUARIO_SISTEMA_1.getDescripcion());
         tbReclamoOperaciones.setObservaciones(tbReclamo.getObservacionFin());
-        s.save(tbReclamoOperaciones);
+        s.persist(tbReclamoOperaciones);
         s.flush();
     }
     
@@ -456,7 +456,7 @@ public class TbReclamoFacade extends AbstractFacade<TbReclamo> implements TbRecl
             comportamientoComercial.setIdTipoAnexo(Parametro.IdAnexo_FINALIZACION_RECLAMO.getVal());
             comportamientoComercial.setNumAnexo(numDocumentoFinalizacion);
             comportamientoComercial.setTbSuministro(tbReclamo.getTbSuministro());
-            s.save(comportamientoComercial);
+            s.persist(comportamientoComercial);
             s.flush();
         }
     }
@@ -573,7 +573,7 @@ public class TbReclamoFacade extends AbstractFacade<TbReclamo> implements TbRecl
             tbSeguimientoReclamos.setTareaAreaSiguiente(tareaAreaSiguiente);
             tbSeguimientoReclamos.setIdUsuario(servicioUsuario.getDniUsuario());
             tbSeguimientoReclamos.setTbReclamo(tbReclamo);
-            s.save(tbSeguimientoReclamos);
+            s.persist(tbSeguimientoReclamos);
                         
             tbReclamo.setNumSeguimientoUlt(tbSeguimientoReclamos.getIdCorrSeguimientoReclamos().intValue());
             tbReclamo.setFechaSeguimientoUlt(fecha);
@@ -598,7 +598,7 @@ public class TbReclamoFacade extends AbstractFacade<TbReclamo> implements TbRecl
                 tbSeguimientoRecursoReconsideracion.setTareaAreaSiguiente(tareaAreaSiguiente);
                 tbSeguimientoRecursoReconsideracion.setIdUsuario(servicioUsuario.getDniUsuario());
                 tbSeguimientoRecursoReconsideracion.setTbRecursoReconsideracion(tbRecursoReconsideracion);
-                s.save(tbSeguimientoRecursoReconsideracion);
+                s.persist(tbSeguimientoRecursoReconsideracion);
                 
                 //TbRecursoReconsideracion tbRecursoReconsideracion = tbRecursoReconsideracionFacadeLocal.find(s, tbRecursoReconsideracionAux.getIdCorrRecursoReconsideracion());
                 tbRecursoReconsideracion.setNumSeguimientoUlt(tbSeguimientoRecursoReconsideracion.getIdCorrSeguimientoRecursoReconsideracion().intValue());
@@ -623,7 +623,7 @@ public class TbReclamoFacade extends AbstractFacade<TbReclamo> implements TbRecl
                 tbSeguimientoRecursoApelacion.setTareaAreaSiguiente(tareaAreaSiguiente);
                 tbSeguimientoRecursoApelacion.setIdUsuario(servicioUsuario.getDniUsuario());
                 tbSeguimientoRecursoApelacion.setTbRecursoApelacion(tbRecursoApelacion);
-                s.save(tbSeguimientoRecursoApelacion);
+                s.persist(tbSeguimientoRecursoApelacion);
                 
                 //TbRecursoApelacion tbRecursoApelacion = tbRecursoApelacionFacadeLocal.find(s, tbRecursoApelacion.getIdCorrRecursoApelacion());
                 tbRecursoApelacion.setNumSeguimientoUlt(tbSeguimientoRecursoApelacion.getIdCorrSeguimientoRecursoApelacion().intValue());
@@ -677,7 +677,7 @@ public class TbReclamoFacade extends AbstractFacade<TbReclamo> implements TbRecl
                 tbSeguimientoReclamos.setTareaAreaSiguiente("SEGUIR CON PROCESO.");
                 tbSeguimientoReclamos.setIdUsuario(Parametro.idUsuarioSistema_USUARIO_SISTEMA_1.getVal());
                 tbSeguimientoReclamos.setTbReclamo(tbReclamo);
-                s.save(tbSeguimientoReclamos);            
+                s.persist(tbSeguimientoReclamos);            
                 tbReclamo.setNumSeguimientoUlt(tbSeguimientoReclamos.getIdCorrSeguimientoReclamos().intValue());
                 tbReclamo.setFechaSeguimientoUlt(fecha);
                 s.merge(tbReclamo);                
@@ -693,7 +693,7 @@ public class TbReclamoFacade extends AbstractFacade<TbReclamo> implements TbRecl
                     comportamientoComercial.setIdTipoAnexo(Parametro.IdAnexo_ENVIO_EMAIL_SOLICITANTE_NOTIFICACION_FINALIZACION_PROCESO_RECLAMO.getVal());
                     comportamientoComercial.setNumAnexo(tbReclamo.getIdCorrReclamo().toString());
                     comportamientoComercial.setTbSuministro(tbReclamo.getTbSuministro());
-                    s.save(comportamientoComercial);
+                    s.persist(comportamientoComercial);
                     s.flush();
                 }
 

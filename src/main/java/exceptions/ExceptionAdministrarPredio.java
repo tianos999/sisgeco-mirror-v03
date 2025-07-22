@@ -1,7 +1,3 @@
-/*
- * To change this template, choose Tools | Templates
- * and open the template in the editor.
- */
 package exceptions;
 
 /**
@@ -11,6 +7,11 @@ package exceptions;
 public class ExceptionAdministrarPredio extends ExceptionComercial {
 
     /**
+	 * 
+	 */
+	private static final long serialVersionUID = -7349713867745843405L;
+
+	/**
      * Creates a new instance of <code>ExceptionRegistrarSolicitud</code> without detail message.
      */
     public ExceptionAdministrarPredio() {

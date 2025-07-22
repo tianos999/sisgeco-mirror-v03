@@ -58,7 +58,7 @@ public class TbCompraValesFacade extends AbstractFacade<TbCompraVales> implement
 			AND cv.flagRecuperoRecuperado = :flagRecuperoRecuperado 
 			ORDER BY cv.fechaCreacion DESC""";
         
-        Query criteria = s.createQuery(hql, TbCompraVales.class);
+        Query<TbCompraVales> criteria = s.createQuery(hql, TbCompraVales.class);
         //criteria.setFetchMode("tbSolicitudServicio", FetchMode.JOIN); // TODO JAFETH
         criteria.setParameter("numInscripcion", BigInteger.valueOf(numInscripcion));
         criteria.setParameter("flagRecupero", flagRecupero);
@@ -78,7 +78,6 @@ public class TbCompraValesFacade extends AbstractFacade<TbCompraVales> implement
 
 	@Override
 	public List<TbCompraVales> findRange(int[] range) {
-		// TODO Auto-generated method stub
 		return null;
 	}
 }

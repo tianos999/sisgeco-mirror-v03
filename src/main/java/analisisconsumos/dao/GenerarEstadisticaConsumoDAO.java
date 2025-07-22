@@ -1,7 +1,3 @@
-/*
- * To change this template, choose Tools | Templates
- * and open the template in the editor.
- */
 package analisisconsumos.dao;
 
 import java.sql.CallableStatement;
@@ -29,7 +25,12 @@ import helper.PropiedadesSistema;
  */
 @Repository("GenerarEstadisticaConsumoDAOAnalisisConsumos")
 public class GenerarEstadisticaConsumoDAO implements GenerarEstadisticaConsumoDAOLocal {
-
+	
+	private static Logger verlog = LoggerFactory.getLogger(GenerarEstadisticaConsumoDAO.class);
+	
+	DataSource dsComercial;
+	DataSourceTransactionManager traComercial;
+	
 	@Override
 	public void procesarDatosConsumoAnio(String anio) {
 		Connection cn = null;
@@ -52,9 +53,8 @@ public class GenerarEstadisticaConsumoDAO implements GenerarEstadisticaConsumoDA
 			Runtime.getRuntime().exec("rundll32 url.dll,FileProtocolHandler " + path + Comando.TRASPONER);
 		} catch (SQLException ex) {
 			verlog.warn(ex.toString(), ex);
-			//
 		} catch (Exception ex) {
-			//
+			
 		} finally {
 			try {
 				res.close();
@@ -136,7 +136,6 @@ public class GenerarEstadisticaConsumoDAO implements GenerarEstadisticaConsumoDA
 		CallableStatement cs = null;
 		Connection cnRes = null;
 		int num = 0;
-		// String query = "{call sp_ac_verificarexisteanalisisestadistico(?,?,?,?,?)}";
 		String query = "{call sp_ac_verificarexisteanalisisestadistico(?,?,?,?,?)}";
 
 		try {
@@ -160,11 +159,7 @@ public class GenerarEstadisticaConsumoDAO implements GenerarEstadisticaConsumoDA
 
 		return num;
 	}
-
-	DataSource dsComercial;
-	DataSourceTransactionManager traComercial;
-	private static Logger verlog = LoggerFactory.getLogger(GenerarEstadisticaConsumoDAO.class);
-
+	
 	public DataSource getDsComercial() {
 		return dsComercial;
 	}

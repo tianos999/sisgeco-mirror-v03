@@ -1,7 +1,3 @@
-/*
- * To change this template, choose Tools | Templates
- * and open the template in the editor.
- */
 package comercial.dao.entity;
 
 import comercial.entity.TbCategoria;
@@ -25,7 +21,9 @@ public class TbCategoriaFacade extends AbstractFacade<TbCategoria> implements Tb
     public List<TbCategoria> buscarCategoriaPorAmbito(Session s, int idAmbito) throws RuntimeException {
 
         List l1 = null;
-        Query q = s.createQuery("FROM TbCategoria o WHERE o.tbCategoriaPK.idAmbitoT = ?").setParameter(0, idAmbito);
+        Query q = s.createQuery("FROM TbCategoria o WHERE o.tbCategoriaPK.idAmbitoT = ?")
+    		.setParameter(0, idAmbito);
+        
         l1 = q.list();
         return l1;
     }
@@ -33,7 +31,10 @@ public class TbCategoriaFacade extends AbstractFacade<TbCategoria> implements Tb
     @Override
     public List<TbCategoria> buscarPorCategoriaYAmbito(Session s, int idCategoria, int idAmbito) throws RuntimeException {
         List l1 = null;
-        Query q = s.createQuery("FROM TbCategoria o WHERE o.tbCategoriaPK.idCategoriaT= ? and o.tbCategoriaPK.idAmbitoT = ? ").setParameter(0, idCategoria).setParameter(1, idAmbito);
+        Query q = s.createQuery("FROM TbCategoria o WHERE o.tbCategoriaPK.idCategoriaT= ? and o.tbCategoriaPK.idAmbitoT = ? ")
+    		.setParameter(0, idCategoria)
+    		.setParameter(1, idAmbito);
+        
         l1 = q.list();
         return l1;
     }
@@ -51,7 +52,6 @@ public class TbCategoriaFacade extends AbstractFacade<TbCategoria> implements Tb
 
 	@Override
 	public List<TbCategoria> findRange(int[] range) {
-		// TODO Auto-generated method stub
 		return null;
 	}
 }

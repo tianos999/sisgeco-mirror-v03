@@ -1,7 +1,3 @@
-/*
- * To change this template, choose Tools | Templates
- * and open the template in the editor.
- */
 package controlmedidores.dao;
 
 import comercial.dao.entity.TbClienteFacadeLocal;
@@ -23,7 +19,6 @@ import comercial.entity.TbSuministro;
 import exceptions.ExceptionComercial;
 import java.util.ArrayList;
 import java.util.List;
-import org.hibernate.FetchMode;
 import org.hibernate.query.Query;
 import org.hibernate.Session;
 import org.hibernate.transform.Transformers;

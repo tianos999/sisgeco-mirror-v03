@@ -59,10 +59,10 @@ public class TbCierreCajeroFacade extends AbstractFacade<TbCierreCajero> impleme
 			AND tcc.tbCierreCajeroPK.fechaProceso BETWEEN :fechaInicio AND :fechaFin 
 			AND tcc.tbCierreCajeroPK.idCorrOficinaRecaudacion = :idCorrOficinaRecaudacion""";
         
-        Query criteriaCierreCajero = s.createQuery(hql02, TbCierreCajero.class);
+        Query<TbCierreCajero> criteriaCierreCajero = s.createQuery(hql02, TbCierreCajero.class);
         criteriaCierreCajero.setParameter("dniRecaudador", dniRecaudador, String.class);
-        criteriaCierreCajero.setParameter("fechaInicio", fi.getTime(), String.class);
-        criteriaCierreCajero.setParameter("fechaFin", ff.getTime(), String.class);
+        criteriaCierreCajero.setParameter("fechaInicio", fi.getTime().toString(), String.class);
+        criteriaCierreCajero.setParameter("fechaFin", ff.getTime().toString(), String.class);
         criteriaCierreCajero.setParameter("idCorrOficinaRecaudacion", idCorrOficinaRecaudacion);
         
         List<TbCierreCajero> lista = criteriaCierreCajero.list();
@@ -122,9 +122,9 @@ public class TbCierreCajeroFacade extends AbstractFacade<TbCierreCajero> impleme
         	FROM TbCierreCajero tcc 
 			WHERE tcc.tbCierreCajeroPK.fechaProceso BETWEEN :fechaInicio AND :fechaFin""";
         
-        Query criteria = s.createQuery(hql, TbCierreCajero.class);
-        criteria.setParameter("fechaInicio", fi.getTime(), String.class);
-        criteria.setParameter("fechaFin", ff.getTime(), String.class);
+        Query<TbCierreCajero> criteria = s.createQuery(hql, TbCierreCajero.class);
+        criteria.setParameter("fechaInicio", fi.getTime().toString(), String.class);
+        criteria.setParameter("fechaFin", ff.getTime().toString(), String.class);
         lista = criteria.list();
         return lista;
     }
@@ -143,10 +143,10 @@ public class TbCierreCajeroFacade extends AbstractFacade<TbCierreCajero> impleme
 			WHERE tcc.tbCierreCajeroPK.idCorrOficinaRecaudacion = :idCorrOficinaRecaudacion
     		AND tcc.tbCierreCajeroPK.fechaProceso BETWEEN :fechaInicio AND :fechaFin""";
         
-        Query criteria = s.createQuery(hql, TbCierreCajero.class);
+        Query<TbCierreCajero> criteria = s.createQuery(hql, TbCierreCajero.class);
         criteria.setParameter("idCorrOficinaRecaudacion", idCorrOficinaRecaudacion);
-        criteria.setParameter("fechaInicio", fi.getTime(), String.class);
-        criteria.setParameter("fechaFin", ff.getTime(), String.class);
+        criteria.setParameter("fechaInicio", fi.getTime().toString(), String.class);
+        criteria.setParameter("fechaFin", ff.getTime().toString(), String.class);
         lista = criteria.list();
         return lista;
     }

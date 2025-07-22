@@ -37,7 +37,7 @@ public class TbConvenioRecibosCargosFacade extends AbstractFacade<TbConvenioReci
 				ORDER BY tbConvenioRecibosCargos.tbConvenioRecibosCargosPK.idConcepto
         			""";
         	
-            Query createCriteria = s.createQuery(hql, TbConvenioRecibosCargos.class)
+            Query<TbConvenioRecibosCargos> createCriteria = s.createQuery(hql, TbConvenioRecibosCargos.class)
         		.setParameter("tbConvenioRecibosCargosPK.idCorrConvenioDocumentos", idCorrConveniosDocumentos);
             
             tbConvenioRecibosCargos = createCriteria.list();
@@ -64,7 +64,9 @@ public class TbConvenioRecibosCargosFacade extends AbstractFacade<TbConvenioReci
                 if (faltantes > 0) {
                     throw new Exception("FALTA DEFINIR PRIORIDAD DE " + faltantes + " CONCEPTO(S) DEL RECIBO DE CONVENIO " + tbConvenioRecibos.getIdCorrConvenioDocumentos());
                 } else {
-                    Query query = s.createNativeQuery("select * from sp_rec_buscartbconvenioreciboscargosxprioridad(?)").setParameter(0, tbConvenioRecibos.getIdCorrConvenioDocumentos());
+                    Query query = s.createNativeQuery("select * from sp_rec_buscartbconvenioreciboscargosxprioridad(?)")
+                		.setParameter(0, tbConvenioRecibos.getIdCorrConvenioDocumentos());
+                    
                     if (query != null) {
                         List<TableBeanBinding_TbConvenioRecibosCargos> listAux = query.setResultTransformer(Transformers.aliasToBean(TableBeanBinding_TbConvenioRecibosCargos.class)).list();
                         if (listAux != null) {
@@ -103,7 +105,9 @@ public class TbConvenioRecibosCargosFacade extends AbstractFacade<TbConvenioReci
         List<TbConvenioRecibosCargos> tbConvenioRecibosCargos = null;
         try {
 
-            Query query = s.createNativeQuery("select * from sp_rec_buscartbconvenioreciboscargosparafraccionamiento(?)").setParameter(0, idCorrConvenioDocumentos);
+            Query query = s.createNativeQuery("select * from sp_rec_buscartbconvenioreciboscargosparafraccionamiento(?)")
+        		.setParameter(0, idCorrConvenioDocumentos);
+            
                     if (query != null) {
                         List<TableBeanBinding_TbConvenioRecibosCargosFraccionamiento> listAux = query.setResultTransformer(Transformers.aliasToBean(TableBeanBinding_TbConvenioRecibosCargosFraccionamiento.class)).list();
                         if (listAux != null) {

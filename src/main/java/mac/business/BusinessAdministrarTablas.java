@@ -176,7 +176,7 @@ public class BusinessAdministrarTablas implements BusinessAdministrarTablasLocal
 			s = Sesion.getSesionComercial();
 			tx = s.beginTransaction();
 			tx.begin();
-			s.save(reclamoProblema);
+			s.persist(reclamoProblema);
 			s.flush();
 			guardarMediosProbatorios(s, reclamoProblema, arrayMedioProbatorio);
 			// s.flush();
@@ -226,7 +226,7 @@ public class BusinessAdministrarTablas implements BusinessAdministrarTablasLocal
 			s = Sesion.getSesionComercial();
 			tx = s.beginTransaction();
 			tx.begin();
-			s.update(reclamoProblema);
+			s.merge(reclamoProblema);
 			guardarMediosProbatorios(s, reclamoProblema, arrayMedioProbatorio);
 			tx.commit();
 		} catch (Exception e) {

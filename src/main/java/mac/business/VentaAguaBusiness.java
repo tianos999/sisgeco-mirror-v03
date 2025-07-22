@@ -1160,7 +1160,7 @@ public class VentaAguaBusiness implements VentaAguaBusinessLocal {
 				 * setTareaAreaSiguiente("INFORMAR A CLIENTE. (DERIVACION AUTOMÁTICA)");
 				 * tbSeguimientoSolicitudServicio.setFechaSeguimiento(fechaSistema);
 				 * tbSeguimientoSolicitudServicio.setIdUsuario(servicioUsuario.getDniUsuario());
-				 * s.save(tbSeguimientoSolicitudServicio); // s.flush();
+				 * s.persist(tbSeguimientoSolicitudServicio); // s.flush();
 				 * tbSeguimientoSolicitudServicioUltimo = tbSeguimientoSolicitudServicio; }
 				 * 
 				 * TbSeguimientoSolicitudServicio tbSeguimientoSolicitudServicio = new
@@ -1176,13 +1176,13 @@ public class VentaAguaBusiness implements VentaAguaBusinessLocal {
 				 * setTareaAreaSiguiente("ARCHIVAR SOLICITUD. (DERIVACIÓN AUTOMÁTICA)");
 				 * tbSeguimientoSolicitudServicio.setFechaSeguimiento(fechaSistema);
 				 * tbSeguimientoSolicitudServicio.setIdUsuario(servicioUsuario.getDniUsuario());
-				 * s.save(tbSeguimientoSolicitudServicio); //ACTUALIZA ESTADO DE
+				 * s.persist(tbSeguimientoSolicitudServicio); //ACTUALIZA ESTADO DE
 				 * SOLICITUDfechaSistema tbSolicitudServicio.setIdEstadoAtencionT(Parametro.
 				 * IdEstadoAtencionSolicitudT_ATENDIDO.getVal());
 				 * tbSolicitudServicio.setNumSeguimientoUlt(tbSeguimientoSolicitudServicio.
 				 * getNumSeguimiento());
 				 * tbSolicitudServicio.setFechaSeguimientoUlt(fechaSistema);
-				 * s.update(tbSolicitudServicio);
+				 * s.merge(tbSolicitudServicio);
 				 */
 				// COMPORTAMIENTO COMERCIAL
 				/*
@@ -1199,7 +1199,7 @@ public class VentaAguaBusiness implements VentaAguaBusinessLocal {
 				 * comportamientoComercial.setTbSuministro(tbSolicitudServicio.getTbSuministro()
 				 * );
 				 * comportamientoComercial.setIdUsuarioRegistro(servicioUsuario.getDniUsuario())
-				 * ; s.save(comportamientoComercial); }
+				 * ; s.persist(comportamientoComercial); }
 				 */
 
 				Long numSolicitud = tbValeFacadeLocal.obtenerNumeroSolicitudDesdeVale(s, tbVale.getIdCorrVale());
@@ -1745,7 +1745,7 @@ public class VentaAguaBusiness implements VentaAguaBusinessLocal {
 			// liquidando vales
 			for (TbVale objVale : listVales) {
 				objVale.setFlagLiquidado(Boolean.TRUE);
-				s.update(objVale);
+				s.merge(objVale);
 			}
 			TbUsuario tbUsuario = servicioUsuario.getUsuario();
 			toDespachoAgua = new TO_DatosDespachoAgua();

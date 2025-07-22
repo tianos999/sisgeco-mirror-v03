@@ -1759,7 +1759,7 @@ public class ConsultaMACBusiness implements ConsultaMACBusinessLocal {
 				tbSuministro.setObservacionesVentaAguaCredito(oavac.getObservaciones());
 				tx = s.beginTransaction();
 				tx.begin();
-				s.save(tbSuministro);
+				s.persist(tbSuministro);
 				tx.commit();
 			} catch (RuntimeException he) {
 				if (tx != null) {
@@ -1953,7 +1953,7 @@ public class ConsultaMACBusiness implements ConsultaMACBusinessLocal {
 								.setIdTipoAnexo(Parametro.IdAnexo_RESPUESTA_MUNICIPALIDAD_ROTURA_PAVIMENTO.getVal());
 						tbComportamientoComercial.setNumAnexo(tbOficioRpta.getDocumentoMunicipalidadRoturaPavimento());
 						tbComportamientoComercial.setIdUsuarioRegistro(servicioUsuario.getDniUsuario());
-						s.save(tbComportamientoComercial);
+						s.persist(tbComportamientoComercial);
 					}
 					tx.commit();
 				} catch (RuntimeException he) {
@@ -2896,11 +2896,11 @@ public class ConsultaMACBusiness implements ConsultaMACBusinessLocal {
 			tbSeguimientoSolicitud.setIdAreaSiguienteT(tbSeguimientoSolicitudServicioUltimo.getIdAreaSiguienteT());
 			tbSeguimientoSolicitud.setIdUsuario(servicioUsuario.getDniUsuario());
 			tbSeguimientoSolicitud.setTbSolicitudServicio(tbSolicitudServicio);
-			s.save(tbSeguimientoSolicitud);
+			s.persist(tbSeguimientoSolicitud);
 			s.flush();
 			tbSolicitudServicio.setNumSeguimientoUlt(tbSeguimientoSolicitud.getNumSeguimiento());
 			tbSolicitudServicio.setFechaSeguimientoUlt(fechaActual);
-			s.update(tbSeguimientoSolicitud);
+			s.merge(tbSeguimientoSolicitud);
 			s.flush();
 
 			if (flagDenegarSolicitud) {
@@ -2918,7 +2918,7 @@ public class ConsultaMACBusiness implements ConsultaMACBusinessLocal {
 					tbSeguimientoSolicitudServicio.setTareaAreaSiguiente("INFORMAR A CLIENTE. (DERIVACION AUTOMÁTICA)");
 					tbSeguimientoSolicitudServicio.setFechaSeguimiento(fechaActual);
 					tbSeguimientoSolicitudServicio.setIdUsuario(servicioUsuario.getDniUsuario());
-					s.save(tbSeguimientoSolicitudServicio);
+					s.persist(tbSeguimientoSolicitudServicio);
 					s.flush();
 					tbSeguimientoSolicitudServicioUltimo = tbSeguimientoSolicitudServicio;
 				}
@@ -2933,7 +2933,7 @@ public class ConsultaMACBusiness implements ConsultaMACBusinessLocal {
 				tbSeguimientoSolicitudServicio.setTareaAreaSiguiente("ARCHIVAR SOLICITUD. (DERIVACIÓN AUTOMÁTICA)");
 				tbSeguimientoSolicitudServicio.setFechaSeguimiento(fechaActual);
 				tbSeguimientoSolicitudServicio.setIdUsuario(servicioUsuario.getDniUsuario());
-				s.save(tbSeguimientoSolicitudServicio);
+				s.persist(tbSeguimientoSolicitudServicio);
 
 				// ACTUALIZA ESTADO DE SOLICITUD
 				tbSolicitudServicio.setIdEstadoAtencionT(Parametro.IdEstadoAtencionSolicitudT_ATENDIDO.getVal());
@@ -2941,7 +2941,7 @@ public class ConsultaMACBusiness implements ConsultaMACBusinessLocal {
 				tbSolicitudServicio.setFechaSeguimientoUlt(fechaActual);
 				tbSolicitudServicio.getTbSolicitudServicioReclamo()
 						.setIdEstadoAtencionT(Parametro.IdEstadoAtencionSolicitudT_ATENDIDO.getVal());
-				s.update(tbSolicitudServicio);
+				s.merge(tbSolicitudServicio);
 
 			}
 
@@ -2958,7 +2958,7 @@ public class ConsultaMACBusiness implements ConsultaMACBusinessLocal {
 						: Parametro.IdAnexo_ENVIO_EMAIL_SOLICITANTE_SOLICITUD_RECLAMO.getVal());
 				tbComportamientoComercial.setNumAnexo(tbSolicitudServicio.getNumSolicitud().toString());
 				tbComportamientoComercial.setIdUsuarioRegistro(servicioUsuario.getDniUsuario());
-				s.save(tbComportamientoComercial);
+				s.persist(tbComportamientoComercial);
 				s.flush();
 			}
 

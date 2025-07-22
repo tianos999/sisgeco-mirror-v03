@@ -1076,7 +1076,7 @@ public class RegistroSolicitudes implements RegistroSolicitudesLocal {
 				.setNumAnexo("" + objetoRegistrarSolicitudServicio.getTbSolicitudServicio().getNumSolicitud());
 		comportamientoComercial
 				.setTbSuministro(objetoRegistrarSolicitudServicio.getTbSolicitudServicio().getTbSuministro());
-		s.save(comportamientoComercial);
+		s.persist(comportamientoComercial);
 		s.flush();
 	}
 
@@ -1387,10 +1387,10 @@ public class RegistroSolicitudes implements RegistroSolicitudesLocal {
 			tbSolicitudServicioConvenio
 					.setIdEstadoAtencionT(Parametro.IdEstadoAtencionSolicitudT_RECEPCIONADO.getVal());
 
-			s.update(tbSolicitudServicioConvenio);
+			s.merge(tbSolicitudServicioConvenio);
 			s.flush();
 			tbSolicitudServicio.setIdEstadoAtencionT(Parametro.IdEstadoAtencionSolicitudT_RECEPCIONADO.getVal());
-			s.update(tbSolicitudServicio);
+			s.merge(tbSolicitudServicio);
 			s.flush();
 
 		} finally {
@@ -1695,10 +1695,10 @@ public class RegistroSolicitudes implements RegistroSolicitudesLocal {
 			tbSolicitudServicioFactibilidad
 					.setIdEstadoAtencionT(Parametro.IdEstadoAtencionSolicitudT_RECEPCIONADO.getVal());
 
-			s.update(tbSolicitudServicioFactibilidad);
+			s.merge(tbSolicitudServicioFactibilidad);
 			s.flush();
 			tbSolicitudServicio.setIdEstadoAtencionT(Parametro.IdEstadoAtencionSolicitudT_RECEPCIONADO.getVal());
-			s.update(tbSolicitudServicio);
+			s.merge(tbSolicitudServicio);
 			s.flush();
 
 		} finally {
@@ -1800,10 +1800,10 @@ public class RegistroSolicitudes implements RegistroSolicitudesLocal {
 			tbSolicitudServicioImpugnacion
 					.setIdEstadoAtencionT(Parametro.IdEstadoAtencionSolicitudT_RECEPCIONADO.getVal());
 
-			s.update(tbSolicitudServicioImpugnacion);
+			s.merge(tbSolicitudServicioImpugnacion);
 			s.flush();
 			tbSolicitudServicio.setIdEstadoAtencionT(Parametro.IdEstadoAtencionSolicitudT_RECEPCIONADO.getVal());
-			s.update(tbSolicitudServicio);
+			s.merge(tbSolicitudServicio);
 			s.flush();
 
 		} finally {
@@ -2110,10 +2110,10 @@ public class RegistroSolicitudes implements RegistroSolicitudesLocal {
 			tbSolicitudServicioWeb.setFechaConfirmacion(fechaConfirmación);
 			tbSolicitudServicioWeb.setIdEstadoAtencionT(Parametro.IdEstadoAtencionSolicitudT_RECEPCIONADO.getVal());
 
-			s.update(tbSolicitudServicioWeb);
+			s.merge(tbSolicitudServicioWeb);
 			s.flush();
 			tbSolicitudServicio.setIdEstadoAtencionT(Parametro.IdEstadoAtencionSolicitudT_RECEPCIONADO.getVal());
-			s.update(tbSolicitudServicio);
+			s.merge(tbSolicitudServicio);
 			s.flush();
 
 		} finally {
@@ -2182,7 +2182,7 @@ public class RegistroSolicitudes implements RegistroSolicitudesLocal {
 			tbClienteOficinaVirtual.setFlagHabilitado(Boolean.TRUE);
 			tbClienteOficinaVirtual.setFechaConfirmacionRegistro(fechaConfirmación);
 
-			s.update(tbClienteOficinaVirtual);
+			s.merge(tbClienteOficinaVirtual);
 			s.flush();
 
 		} finally {

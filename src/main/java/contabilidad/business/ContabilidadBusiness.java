@@ -185,7 +185,7 @@ public class ContabilidadBusiness {
             tbDepositosComercialesVouchersTarjetas.setIdUsuarioRegistro(servicioUsuario.getUsuario().getIdUsuario());
             tbDepositosComercialesVouchersTarjetas.setNombresUsuarioRegistro(servicioUsuario.getUsuario().getNombreCalculado());
 
-            s.save(tbDepositosComercialesVouchersTarjetas);
+            s.persist(tbDepositosComercialesVouchersTarjetas);
             s.flush();
             Boolean existe = (Boolean) s.createNativeQuery("SELECT * FROM f_existe_depositotarjeta(?,?,?,?)")
                     .setParameter(0, tbDepositosComercialesVouchersTarjetas.getFecha())

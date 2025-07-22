@@ -945,7 +945,7 @@ public class AdministrarTablasDAO implements AdministrarTablasDAOLocal {
         : Parametro.IdAnexo_CAMBIO_DATOS_TITULAR_SUMINISTRO_OCURRENCIA.getVal());
     comportamientoComercial.setNumAnexo(dniUsuario);
     comportamientoComercial.setTbSuministro(tbSuministroTitular.getTbSuministro());
-    s.save(comportamientoComercial);
+    s.persist(comportamientoComercial);
   }
 
   @Override
@@ -956,7 +956,7 @@ public class AdministrarTablasDAO implements AdministrarTablasDAOLocal {
       Long idCorrClienteOficinaVirtual = Funciones.getSiguienteCorrelativoTabla(s,
           "TbClienteOficinaVirtual", "idCorrClienteOficinaVirtual");
       tbClienteOficinaVirtual.setIdCorrClienteOficinaVirtual(idCorrClienteOficinaVirtual);
-      s.save(tbClienteOficinaVirtual);
+      s.persist(tbClienteOficinaVirtual);
       s.flush();
       long tiempoEsperaConfirmar = Long.parseLong(servicioParametros.getParametro(
           "MAX_MINUTOS_CONFIRMAR_REGISTRO_CLIENTE_OFICINA_VIRTUAL"));
