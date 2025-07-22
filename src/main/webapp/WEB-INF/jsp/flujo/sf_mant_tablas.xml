@@ -8,11 +8,11 @@ http://www.springframework.org/schema/webflow/spring-webflow-2.0.xsd">
         <set name="flowScope.idArea" value="idArea"/>
         <set name="flowScope.idTabla" value="null"/>    
         <set name="flowScope.descTabla" value="null"/>
-        <set name="flowScope.area" value="myServicioListas.getSistemaOT(idArea)"/>
+        <set name="flowScope.area" value="servicioListas.getSistemaOT(idArea)"/>
     </on-start>
     <view-state id="mantenimientoTablas" view="sis_mantenimientoTablas.jsp">
         <on-entry>        
-            <evaluate expression="myServicioListas.getListaTablasTipo(idArea)" result="viewScope.listadoTablasMantenimiento"/>
+            <evaluate expression="servicioListas.getListaTablasTipo(idArea)" result="viewScope.listadoTablasMantenimiento"/>
             <set name="flowScope.idTabla" value="null"/>
             <set name="flowScope.descTabla" value="null"/>
         </on-entry>        

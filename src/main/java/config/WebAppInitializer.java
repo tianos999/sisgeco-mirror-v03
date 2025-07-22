@@ -130,5 +130,4 @@ public class WebAppInitializer implements WebApplicationInitializer {
 		
 		servletContext.setInitParameter("welcomeFile", "redirect.jsp");
 	}
-
 }

@@ -1,7 +1,3 @@
-/*
- * To change this template, choose Tools | Templates
- * and open the template in the editor.
- */
 package controlador;
 
 import controlador.remoting.ControladorSOA;
@@ -24,7 +20,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.ResponseBody;
 import seguridad.servicios.ServicioUsuario;
-import seguridad.servicios.servicioListas;
+import servicio.ServicioListas;
 import servicio.ServicioMail;
 import sisgeco.mail.EnviaMail;
 import sisgeco.seguridad.delegate.SeguridadDelegate;
@@ -33,23 +29,21 @@ import sisgeco.seguridad.entity.TbUsuario;
 import sisgeco.seguridad.helper.Funciones;
 import to.TO_UserSistema;
 
-/**
- *
- * @author Propietario
- */
 @Controller("controladorSeguridadControlador")
 public class ControladorSeguridad {
 
     @Autowired
     private SeguridadDelegate gestionDelegate;
+
     @Autowired
-    private servicioListas servicioListas;
-    @Autowired
-    private servicio.ServicioListas myServicioListas;
+    private ServicioListas servicioListas;
+
     @Autowired
     private ServicioUsuario servicioUsuario;
+
     @Autowired
     private ServicioMail mail;
+
     @Autowired
     private EnviaMail mensajero;
     
@@ -217,38 +211,6 @@ public class ControladorSeguridad {
             verlog.warn("logeoUsuario_AplicacionDiferenteSISGECO.htm --------- " + ex.getMessage(), ex);
         }
         return JSONSerializer.toJSON(tO_UserSistema).toString();
-    }
-
-    public ServicioMail getMail() {
-        return mail;
-    }
-
-    public void setMail(ServicioMail mail) {
-        this.mail = mail;
-    }
-
-    public servicio.ServicioListas getMyServicioListas() {
-        return myServicioListas;
-    }
-
-    public void setMyServicioListas(servicio.ServicioListas myServicioListas) {
-        this.myServicioListas = myServicioListas;
-    }
-
-    public SeguridadDelegate getGestionDelegate() {
-        return gestionDelegate;
-    }
-
-    public void setGestionDelegate(SeguridadDelegate gestionDelegate) {
-        this.gestionDelegate = gestionDelegate;
-    }
-
-    public servicioListas getServicioListas() {
-        return servicioListas;
-    }
-
-    public void setServicioListas(servicioListas servicioListas) {
-        this.servicioListas = servicioListas;
     }
 
     @Value("${entorno}")

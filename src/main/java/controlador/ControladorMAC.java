@@ -184,6 +184,7 @@ import org.hibernate.exception.ConstraintViolationException;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.context.annotation.Lazy;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.stereotype.Controller;
@@ -374,21 +375,26 @@ import to.TO_ValeGuiaRemision;
 @Controller
 @RequestMapping("/seguridadComercial")
 public class ControladorMAC {
-	
-	/*
+
     @Resource(name = "archivos")
     private Properties propArchivos;
-    */
-	// JAFETH
-    
+
     private DelegateRecaudacion delegateRecaudacion;
+
     private DelegateMAC delegateMAC;
+
     private GestionDelegate delegateCM;
+
     private ServicioListas servicioListas;
-    private ServicioParametros servicioParametros; 
+
+    private ServicioParametros servicioParametros;
+
     private DelegateCatastro delegateCatastro;
+
     private DelegateMedicion delegateMedicion;
-    //@Autowired
+
+
+    @Autowired
     private ServicioFiltroListas servicioFiltroListas;
     @Autowired
     private ServicioUsuario serviUsuario;
@@ -421,11 +427,13 @@ public class ControladorMAC {
         return delegateCM;
     }
 
-    public void setDelegateCM(GestionDelegate delegateCM) {
+    @Autowired
+    public void setDelegateCM(@Lazy GestionDelegate delegateCM) {
         this.delegateCM = delegateCM;
     }
 
-    public void setDelegateMAC(DelegateMAC delegateMAC) {
+    @Autowired
+    public void setDelegateMAC(@Lazy DelegateMAC delegateMAC) {
         this.delegateMAC = delegateMAC;
     }
 
@@ -433,7 +441,8 @@ public class ControladorMAC {
         return delegateMAC;
     }
 
-    public void setServicioListas(ServicioListas servicioListas) {
+    @Autowired
+    public void setServicioListas(@Lazy ServicioListas servicioListas) {
         this.servicioListas = servicioListas;
     }
 
@@ -453,7 +462,8 @@ public class ControladorMAC {
         return servicioParametros;
     }
 
-    public void setServicioParametros(ServicioParametros servicioParametros) {
+    @Autowired
+    public void setServicioParametros(@Lazy ServicioParametros servicioParametros) {
         this.servicioParametros = servicioParametros;
     }
 
@@ -461,11 +471,13 @@ public class ControladorMAC {
         return delegateCatastro;
     }
 
-    public void setDelegateCatastro(DelegateCatastro delegateCatastro) {
+    @Autowired
+    public void setDelegateCatastro(@Lazy DelegateCatastro delegateCatastro) {
         this.delegateCatastro = delegateCatastro;
     }
 
-    public void setDelegateRecaudacion(DelegateRecaudacion delegateRecaudacion) {
+    @Autowired
+    public void setDelegateRecaudacion(@Lazy DelegateRecaudacion delegateRecaudacion) {
         this.delegateRecaudacion = delegateRecaudacion;
     }
 
@@ -477,7 +489,8 @@ public class ControladorMAC {
         return delegateMedicion;
     }
 
-    public void setDelegateMedicion(DelegateMedicion delegateMedicion) {
+    @Autowired
+    public void setDelegateMedicion(@Lazy DelegateMedicion delegateMedicion) {
         this.delegateMedicion = delegateMedicion;
     }
 
@@ -534,7 +547,7 @@ public class ControladorMAC {
         switch (numArchivo) {
             case 9001: {
                 nombrePropiedad = "formato.convenio_encargatura";
-                //nombreArchivo = propArchivos.getProperty(nombrePropiedad); // JAFETH
+                nombreArchivo = propArchivos.getProperty(nombrePropiedad);
                 break;
             }
             default:
@@ -3234,11 +3247,11 @@ public class ControladorMAC {
                             break;
                         case IdAnexo_RECURSO_APELACION:
                             //recibe numero de apelacion
-                            resolucion = apelacionBusinessLocal.buscarResolucionSunassByApelacion(new Long(numDuplicado));
+                            resolucion = apelacionBusinessLocal.buscarResolucionSunassByApelacion(Long.valueOf(numDuplicado));
                             break;
                         case IdAnexo_RECLAMO:
                             //recibe numero de reclamo
-                            resolucion = apelacionBusinessLocal.buscarResolucionSunassByReclamo(new Long(numDuplicado));
+                            resolucion = apelacionBusinessLocal.buscarResolucionSunassByReclamo(Long.valueOf(numDuplicado));
                             break;
                     }
                     if (resolucion == null) {
@@ -10096,7 +10109,7 @@ public class ControladorMAC {
         TbProblema tbProblema = new TbProblema();
         tbProblema.setDescripcionProblema("PROBLEMA DE PRUEBA");
         tbProblema.setPlazoAtencion(48);
-        tbProblema.setIdCorrTbProblemas(new Long(85438));
+        tbProblema.setIdCorrTbProblemas(Long.valueOf(85438));
         tbProblema.setTbTipoReclamoProblema(tbTipoReclamoProblema);
         tbProblema.setFecha(new Date());
         tbProblema.setHora(new Date());

@@ -31,7 +31,6 @@ import org.hibernate.query.Query;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.context.annotation.Lazy;
 import org.springframework.stereotype.Service;
 import seguridad.servicios.ServicioUsuario;
 import servicio.ServicioListas;
@@ -40,23 +39,17 @@ import to.TO_Respuesta;
 @Service
 public class CalidadBusiness {
 
-	private static final Logger verlog = LoggerFactory.getLogger(CalidadBusiness.class);
-	
-	private final ServicioUsuario servicioUsuario;
-	private final CalidadDAO calidadDAO;
-	private ServicioListas servicioListas;
-	
-	@Autowired
-	public CalidadBusiness(ServicioUsuario servicioUsuario, CalidadDAO calidadDAO) {
-		this.servicioUsuario = servicioUsuario;
-		this.calidadDAO = calidadDAO;
-	}
-	
-	@Autowired
-	public void setServicioListas(@Lazy ServicioListas servicioListas) {
-		this.servicioListas = servicioListas;
-	}
-	
+  private static final Logger verlog = LoggerFactory.getLogger(CalidadBusiness.class);
+
+  @Autowired
+  private ServicioUsuario servicioUsuario;
+
+  @Autowired
+  private CalidadDAO calidadDAO;
+
+  @Autowired
+  private ServicioListas servicioListas;
+
   public TO_Respuesta guardarSuministroEnMuestreo(TbSuministro tbSuministro, Date fecha)
       throws Exception {
     TO_Respuesta rpta = new TO_Respuesta();
@@ -91,8 +84,7 @@ public class CalidadBusiness {
       s.flush();
       String hql = "FROM TbControlCalidadPuntos WHERE idCodigoPunto = :codigoPunto";
       tbControlCalidadPunto = s.createQuery(hql, TbControlCalidadPuntos.class)
-          .setParameter("codigoPunto", "RDN" + tbSuministro.getNumInscripcion())
-          .uniqueResult();
+          .setParameter("codigoPunto", "RDN" + tbSuministro.getNumInscripcion()).uniqueResult();
       if (tbControlCalidadPunto == null) {
         tbControlCalidadPunto = new TbControlCalidadPuntos();
         tbControlCalidadPunto.setIdCodigoPunto("RDN" + tbSuministro.getNumInscripcion());
@@ -103,8 +95,7 @@ public class CalidadBusiness {
         tbControlCalidadPunto.setIdDistrito(tbSuministro.getIdDistrito());
         String hqlTbZona = "FROM TbZona WHERE numZona = :numZona";
         TbZona tbZona = s.createQuery(hqlTbZona, TbZona.class)
-            .setParameter("numZona", tbSuministro.getNumZona())
-            .uniqueResult();
+            .setParameter("numZona", tbSuministro.getNumZona()).uniqueResult();
         if (tbZona.getNumSectorAgua() == null) {
           throw new ExceptionComercial(
               "EL SUMINISTRO " + tbSuministro.getNumInscripcion() + " PERTENECE A ZONA ["
@@ -112,14 +103,10 @@ public class CalidadBusiness {
                   + ", QUE NO TIENE ASOCIADO UN SECTOR DE AGUA");
         }
         String hqlTbSectorAgua = "FROM TbSectorAgua WHERE tbSectorAguaPK = :pk";
-        TbSectorAguaPK pk = new TbSectorAguaPK(
-            tbZona.getNumSectorAgua(),
-            tbSuministro.getIdProvincia(),
-            tbSuministro.getIdDistrito()
-        );
+        TbSectorAguaPK pk = new TbSectorAguaPK(tbZona.getNumSectorAgua(),
+            tbSuministro.getIdProvincia(), tbSuministro.getIdDistrito());
         TbSectorAgua tbSectorAgua = s.createQuery(hqlTbSectorAgua, TbSectorAgua.class)
-            .setParameter("pk", pk)
-            .uniqueResult();
+            .setParameter("pk", pk).uniqueResult();
         if (tbSectorAgua == null) {
           throw new ExceptionComercial(
               "NO SE ENCONTRÓ SECTOR DE AGUA PARA NUM ZONA = " + tbZona.getNumZona()
@@ -232,8 +219,7 @@ public class CalidadBusiness {
           List<String> lista = s.createNativeQuery(sql, String.class)
               .setParameter("cantidad", cantidadMuestras)
               .setParameter("provincia", idProvincia.intValue())
-              .setParameter("distrito", idDistrito.intValue())
-              .getResultList();
+              .setParameter("distrito", idDistrito.intValue()).getResultList();
           if (lista.size() <= 1 && lista.get(0) == null) {
             rpta.setId(TO_Respuesta.FRACASO);
             rpta.setMensaje("NO SE ENCONTRARON SUMINISTROS EN SECTORES DE AGUA DE PROVINCIA "
@@ -274,10 +260,9 @@ public class CalidadBusiness {
               //buscamos punto
               if (tipo_generado == 2) {
                 String sql = "SELECT * FROM control_calidad.tb_control_calidad_puntos WHERE id_codigo_punto = :codigoPunto";
-                TbControlCalidadPuntos tbControlCalidadPuntos = s
-                    .createNativeQuery(sql, TbControlCalidadPuntos.class)
-                    .setParameter("codigoPunto", "RDN" + valores[0].trim())
-                    .getSingleResult();
+                TbControlCalidadPuntos tbControlCalidadPuntos = s.createNativeQuery(sql,
+                        TbControlCalidadPuntos.class)
+                    .setParameter("codigoPunto", "RDN" + valores[0].trim()).getSingleResult();
                 //Integer num_sector_agua = -1; // se considero que ya no se usa el sector operacional 06/09/2016 4:08 pm
                 if (tbControlCalidadPuntos != null) {
                   //System.out.println("punto = " + tbControlCalidadPuntos.getDescripcion());
@@ -305,15 +290,13 @@ public class CalidadBusiness {
 
                   Integer agregadoPunto = s.createNativeQuery(sql, Integer.class)
                       .setParameter("codigoPunto", "RDN" + valores[0].trim())
-                      .setParameter("idZonal", idZonal)
-                      .setParameter("idLocalidad", idLocalidad)
+                      .setParameter("idZonal", idZonal).setParameter("idLocalidad", idLocalidad)
                       .setParameter("idProvincia", idProvincia.intValue())
                       .setParameter("idDistrito", idDistrito.intValue())
                       .setParameter("valor5", Integer.parseInt(valores[5].trim()))
                       .setParameter("valor3", Integer.parseInt(valores[3].trim()))
                       .setParameter("valor0", Integer.parseInt(valores[0].trim()))
-                      .setParameter("valor1", valores[1])
-                      .setParameter("valor2", valores[2])
+                      .setParameter("valor1", valores[1]).setParameter("valor2", valores[2])
                       .setParameter("fecha", fecha_actual.getDate())
                       .setParameter("dniUsuario", servicioUsuario.getDniUsuario())
                       .setParameter("usuarioLogueado", servicioUsuario.getUsuarioLogueado())
@@ -324,28 +307,26 @@ public class CalidadBusiness {
                 //hasta aqui ya se existe el punto
                 //agregamos programa punto
                 String sqlAgregado_programa_punto =
-                    "INSERT INTO control_calidad.tb_control_calidad_programa_puntos " +
-                        "(numero_programa, id_codigo_punto) " +
-                        "VALUES (:numeroPrograma, :idCodigoPunto) RETURNING numero_programa_detalle";
+                    "INSERT INTO control_calidad.tb_control_calidad_programa_puntos "
+                        + "(numero_programa, id_codigo_punto) "
+                        + "VALUES (:numeroPrograma, :idCodigoPunto) RETURNING numero_programa_detalle";
 
                 Long agregado_programa_punto = s.createNativeQuery(sqlAgregado_programa_punto,
                         Long.class)
                     .setParameter("numeroPrograma", tbControlCalidadPrograma.getNumeroPrograma())
-                    .setParameter("idCodigoPunto", "RDN" + valores[0].trim())
-                    .getSingleResult();
+                    .setParameter("idCodigoPunto", "RDN" + valores[0].trim()).getSingleResult();
 
                 //agregamos programa punto prueba para los parametros cloro residual, turbiedad, ph
                 for (int i = 1; i <= 3; i++) {
                   String hql = """
-                              INSERT INTO control_calidad.tb_control_calidad_programa_puntos_prueba 
-                              (numero_programa_detalle, codigo_parametro, fecha_programada)
-                              VALUES (:numeroProgramaDetalle, :codigoParametro, :fechaProgramada)
-                          """;
+                          INSERT INTO control_calidad.tb_control_calidad_programa_puntos_prueba 
+                          (numero_programa_detalle, codigo_parametro, fecha_programada)
+                          VALUES (:numeroProgramaDetalle, :codigoParametro, :fechaProgramada)
+                      """;
 
-                  s.createNativeQuery(hql,  Object.class)
+                  s.createNativeQuery(hql, Object.class)
                       .setParameter("numeroProgramaDetalle", agregado_programa_punto)
-                      .setParameter("codigoParametro", i)
-                      .setParameter("fechaProgramada", inicio)
+                      .setParameter("codigoParametro", i).setParameter("fechaProgramada", inicio)
                       .executeUpdate();
                 }
               }
@@ -419,7 +400,8 @@ public class CalidadBusiness {
         hql.append(" and ").append(key).append(" = :").append(key);
       }
 
-      Query<TbControlCalidadPuntos> query = s.createQuery(hql.toString(), TbControlCalidadPuntos.class);
+      Query<TbControlCalidadPuntos> query = s.createQuery(hql.toString(),
+          TbControlCalidadPuntos.class);
 
       for (Map.Entry<String, Object> entry : condiciones.entrySet()) {
         query.setParameter(entry.getKey(), entry.getValue());
@@ -456,9 +438,8 @@ public class CalidadBusiness {
     try {
       s = Sesion.getSesionComercial();
       List<TbControlCalidadParametros> listaBD = s.createQuery(
-          "from TbControlCalidadParametros order by idAnalisis",
-          TbControlCalidadParametros.class
-      ).getResultList();
+              "from TbControlCalidadParametros order by idAnalisis", TbControlCalidadParametros.class)
+          .getResultList();
       JSONArray array = new JSONArray();
 
       for (TbControlCalidadParametros o : listaBD) {

@@ -10,14 +10,14 @@ import org.springframework.stereotype.Service;
 import servicio.ServicioListas;
 
 @Service("myServicioFiltrarListas")
-public class servicioListasFiltrarZonal {
+public class ServicioListasFiltrarZonal {
 	
 	@Autowired
 	private ServicioUsuario servicioUsuario;
 	@Autowired
 	private ServicioListas sl;
 	
-	public servicioListasFiltrarZonal() {
+	public ServicioListasFiltrarZonal() {
 	}
 	
 	public void setSl(ServicioListas sl) {

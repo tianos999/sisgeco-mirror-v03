@@ -207,7 +207,7 @@ import recaudacion.dao.AdministrarPagosLocal;
 import recaudacion.dao.BeanBindingRecaudacionDAOLocal;
 import seguridad.pojo.se_TableBeanBinding_UsuariosPorSistema;
 import seguridad.servicios.ServicioUsuario;
-import seguridad.servicios.servicioListasFiltrarZonal;
+import seguridad.servicios.ServicioListasFiltrarZonal;
 import servicio.Listas;
 import servicio.ServicioDescObjetoTipo;
 import servicio.ServicioListas;
@@ -314,7 +314,7 @@ public class BussinessSuministro implements BussinessSuministroLocal {
   @Autowired
   private ServicioParametros servicioParametros;
   @Autowired
-  private servicioListasFiltrarZonal servicioListasFiltrarZonal;
+  private ServicioListasFiltrarZonal servicioListasFiltrarZonal;
 
   private static Logger verlog = LoggerFactory.getLogger(BussinessSuministro.class);
 

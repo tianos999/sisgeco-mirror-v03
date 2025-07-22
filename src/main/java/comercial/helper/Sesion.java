@@ -9,7 +9,7 @@ import org.springframework.stereotype.Component;
 
 @Component
 public class Sesion implements ApplicationContextAware {
-
+	
 	private static SessionFactory sesionComercial;
 	private static SessionFactory sesionReportes;
 	private static SessionFactory sesionProcesosComerciales;
@@ -23,7 +23,8 @@ public class Sesion implements ApplicationContextAware {
 		sesionReportes = ctx.getBean("SessionFactoryReportes", SessionFactory.class);
 		sesionProcesosComerciales = ctx.getBean("SessionFactoryProcesosComerciales", SessionFactory.class);
 		sesionConsultasComercial = ctx.getBean("defaultSessionConsultasFactory", SessionFactory.class);
-		sessionFactorySisgecoSeguridad = ctx.getBean("SessionFactorySisgecoSeguridad", SessionFactory.class);
+		sessionFactorySisgecoSeguridad = ctx.getBean("SessionFactorySisgecoSeguridad",
+		SessionFactory.class);
 		sesionComercialService = ctx.getBean("defaultSessionService", SessionFactory.class);
 	}
 	

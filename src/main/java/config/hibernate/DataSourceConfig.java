@@ -8,43 +8,43 @@ import org.springframework.jndi.JndiObjectFactoryBean;
 
 @Configuration
 public class DataSourceConfig {
-
-  @Bean("comercialDs")
-  public DataSource comercialDs() throws NamingException {
-    return lookup("java:comp/env/jdbc/sistemaComercial");
-  }
-
-  @Bean("procesosDs")
-  public DataSource procesosDs() throws NamingException {
-    return lookup("java:comp/env/jdbc/sistemaComercialProcesos");
-  }
-
-  @Bean("reportesDs")
-  public DataSource reportesDs() throws NamingException {
-    return lookup("java:comp/env/jdbc/sistemaComercialReportes");
-  }
-
-  @Bean("consultasDs")
-  public DataSource consultasDs() throws NamingException {
-    return lookup("java:comp/env/jdbc/sistemaComercialConsultas");
-  }
-
-  @Bean("serviceDs")
-  public DataSource serviceDs() throws NamingException {
-    return lookup("java:comp/env/jdbc/sistemaComercialService");
-  }
-
-  @Bean("seguridadDs")
-  public DataSource seguridadDs() throws NamingException {
-    return lookup("java:comp/env/jdbc/seguridad_comercial");
-  }
-
-  private DataSource lookup(String jndi) throws NamingException {
-    JndiObjectFactoryBean bean = new JndiObjectFactoryBean();
-    bean.setJndiName(jndi);
-    bean.setProxyInterface(DataSource.class);
-    bean.setLookupOnStartup(false);
-    bean.afterPropertiesSet();
-    return (DataSource) bean.getObject();
-  }
+	
+	@Bean("comercialDs")
+	public DataSource comercialDs() throws NamingException {
+		return lookup("java:comp/env/jdbc/sistemaComercial");
+	}
+	
+	@Bean("procesosDs")
+	public DataSource procesosDs() throws NamingException {
+		return lookup("java:comp/env/jdbc/sistemaComercialProcesos");
+	}
+	
+	@Bean("reportesDs")
+	public DataSource reportesDs() throws NamingException {
+		return lookup("java:comp/env/jdbc/sistemaComercialReportes");
+	}
+	
+	@Bean("consultasDs")
+	public DataSource consultasDs() throws NamingException {
+		return lookup("java:comp/env/jdbc/sistemaComercialConsultas");
+	}
+	
+	@Bean("serviceDs")
+	public DataSource serviceDs() throws NamingException {
+		return lookup("java:comp/env/jdbc/sistemaComercialService");
+	}
+	
+	@Bean("seguridadDs")
+	public DataSource seguridadDs() throws NamingException {
+		return lookup("java:comp/env/jdbc/seguridad_comercial");
+	}
+	
+	private DataSource lookup(String jndi) throws NamingException {
+		JndiObjectFactoryBean bean = new JndiObjectFactoryBean();
+		bean.setJndiName(jndi);
+		bean.setProxyInterface(DataSource.class);
+		bean.setLookupOnStartup(false);
+		bean.afterPropertiesSet();
+		return (DataSource) bean.getObject();
+	}
 }
