@@ -1,26 +1,26 @@
-#Chicos este dickerfile es una propuesta
-
-# JDK 21
 FROM eclipse-temurin:21-jdk
 
-# variable de entorno para Tomcat
-ENV CATALINA_HOME /opt/tomcat
-ENV PATH $CATALINA_HOME/bin:$PATH
+ENV CATALINA_HOME=/opt/tomcat
+ENV PATH=$CATALINA_HOME/bin:$PATH
 
-# Equipo esto descarga y descomprime el tomcat 10.1.24 pero si deseamos cambiar la version no hay problema se hace
-RUN curl -O https://downloads.apache.org/tomcat/tomcat-10/v10.1.24/bin/apache-tomcat-10.1.24.tar.gz && \
+RUN curl -fSL http://downloads.apache.org/tomcat/tomcat-11/v11.0.9/bin/apache-tomcat-11.0.9.tar.gz  -o tomcat.tar.gz && \
     mkdir -p $CATALINA_HOME && \
-    tar -xzf apache-tomcat-10.1.24.tar.gz -C $CATALINA_HOME --strip-components=1 && \
-    rm apache-tomcat-10.1.24.tar.gz
+    tar -xzf tomcat.tar.gz -C $CATALINA_HOME --strip-components=1 && \
+    rm tomcat.tar.gz
 
-# Elimina aplicaciones por defecto (opcional pero recomendable)
 RUN rm -rf $CATALINA_HOME/webapps/*
 
-# Copia el WAR generado por Maven al directorio webapps de Tomcat
 COPY SISGECOPRODUCCION/SistemaComercialEPS.war $CATALINA_HOME/webapps/ROOT.war
 
-# Puerto pero se puede cambiar
+# Agrega las credenciales al catalina.properties
+RUN echo "sisgeco.entorno=desarrollo" >> $CATALINA_HOME/conf/catalina.properties && \
+    echo "sisgeco.comercial.servidor=38.43.139.233" >> $CATALINA_HOME/conf/catalina.properties && \
+    echo "sisgeco.comercial.puerto=5432" >> $CATALINA_HOME/conf/catalina.properties && \
+    echo "sisgeco.comercial.usuario=sesuser" >> $CATALINA_HOME/conf/catalina.properties && \
+    echo "sisgeco.comercial.candado=8*Fik0xB\$u5w_Bv+" >> $CATALINA_HOME/conf/catalina.properties && \
+    echo "sisgeco.comercial.bd=sisgeco_comercial_dev" >> $CATALINA_HOME/conf/catalina.properties && \
+    echo "sisgeco.seguridad.bd=sisgeco_seguridad_nuevo_dev" >> $CATALINA_HOME/conf/catalina.properties
+
 EXPOSE 8080
 
-# Comando de inicio
-CMD ["catalina.sh", "run"]
+CMD ["sh", "/opt/tomcat/bin/catalina.sh", "run"]
