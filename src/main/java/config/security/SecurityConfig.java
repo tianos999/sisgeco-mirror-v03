@@ -96,7 +96,7 @@ public class SecurityConfig {
 		)
 		.formLogin(form -> form
 			.loginPage("/redirectSession.htm")
-			.loginProcessingUrl("/do-login")
+			.loginProcessingUrl("/login-submit-sisgeco")
 			.defaultSuccessUrl("/sistemaComercial.htm", true)
 			.successHandler(authenticationSuccessHandler())
 			.failureHandler(authenticationFailureHandler())
