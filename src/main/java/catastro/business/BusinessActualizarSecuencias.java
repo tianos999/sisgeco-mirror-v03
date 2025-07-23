@@ -1,9 +1,3 @@
-/*
- * To change this license header, choose License Headers in Project Properties.
- * To change this template file, choose Tools | Templates
- * and open the template in the editor.
- */
-
 package catastro.business;
 
 import comercial.helper.Sesion;
@@ -74,42 +68,13 @@ public class BusinessActualizarSecuencias implements BusinessActualizarSecuencia
             s.createNamedQuery("select setval('se_contrato_suministro',"+numMaxContrato+",false)",  Object.class).uniqueResult();
         }
     }
-    /*
-    private void actualizandoSecuenciaProblemaReclamo(Session s) throws Exception{ // PROBLEMA Y RECLAMO AHORA TENDRAN DIFERENTES SECUENCIAS
-        Long numMaxIdCorrProblema = null;
-        Long numMaxIdCorrReclamo = null;
-        Object resultadoNumMaxIdCorrProblema = s.createNamedQuery("select max(id_corr_tb_problemas) from tb_problema").uniqueResult();
-        Object resultadoNumMaxIdCorrReclamo = s.createNamedQuery("select max(id_corr_reclamo) from tb_reclamo").uniqueResult();
-        System.out.println("resultadoNumMaxIdCorrProblema: "+resultadoNumMaxIdCorrProblema);
-        System.out.println("resultadoNumMaxIdCorrReclamo: "+resultadoNumMaxIdCorrReclamo);
-        if(resultadoNumMaxIdCorrProblema != null){
-            numMaxIdCorrProblema = Long.parseLong(resultadoNumMaxIdCorrProblema.toString());
-            if(resultadoNumMaxIdCorrReclamo != null){
-                numMaxIdCorrReclamo = Long.parseLong(resultadoNumMaxIdCorrReclamo.toString());
-                if(numMaxIdCorrProblema.compareTo(numMaxIdCorrReclamo)>0){
-                    numMaxIdCorrProblema++;
-                    s.createNamedQuery("select setval('tb_reclamo_id_corr_reclamo_seq',"+numMaxIdCorrProblema+",false)").uniqueResult();
-                }else{
-                    numMaxIdCorrReclamo++;
-                    s.createNamedQuery("select setval('tb_reclamo_id_corr_reclamo_seq',"+numMaxIdCorrReclamo+",false)").uniqueResult();
-                }
-            }else{
-                numMaxIdCorrProblema++;
-                s.createNamedQuery("select setval('tb_reclamo_id_corr_reclamo_seq',"+numMaxIdCorrProblema+",false)").uniqueResult();
-            }
-        }else if(resultadoNumMaxIdCorrReclamo != null){
-            numMaxIdCorrReclamo = Long.parseLong(resultadoNumMaxIdCorrReclamo.toString());
-            numMaxIdCorrReclamo++;
-            s.createNamedQuery("select setval('tb_reclamo_id_corr_reclamo_seq',"+numMaxIdCorrReclamo+",false)").uniqueResult();
-        }
-    }*/
+    
     private void actualizandoSecuenciaEstablecimiento(Session s) throws Exception{
         Long numMaxIdCorrnumMaxIdCorrClienteRucEstablecimiento = null;
         Long numMaxIdCorrSolicitudClienteRucEstablecimiento = null;
         Object resultadoNumMaxIdCorrClienteRucEstablecimiento = s.createNativeQuery("select max(id_corr_cliente_ruc_establecimiento) from tb_cliente_ruc_establecimiento",  Object.class).uniqueResult();
         Object resultadoNumMaxIdCorrSolicitudClienteRucEstablecimiento = s.createNativeQuery("select max(id_corr_solicitud_cliente_ruc_establecimiento) from tb_solicitud_cliente_ruc_establecimiento",  Object.class).uniqueResult();
-        //System.out.println("resultadoNumMaxIdCorrClienteRucEstablecimiento: "+resultadoNumMaxIdCorrClienteRucEstablecimiento);
-        //System.out.println("resultadoNumMaxIdCorrSolicitudClienteRucEstablecimiento: "+resultadoNumMaxIdCorrSolicitudClienteRucEstablecimiento);
+        
         if(resultadoNumMaxIdCorrClienteRucEstablecimiento != null){
             numMaxIdCorrnumMaxIdCorrClienteRucEstablecimiento = Long.parseLong(resultadoNumMaxIdCorrClienteRucEstablecimiento.toString());
             if(resultadoNumMaxIdCorrSolicitudClienteRucEstablecimiento != null){
@@ -136,8 +101,7 @@ public class BusinessActualizarSecuencias implements BusinessActualizarSecuencia
         Long numMaxSuministroContrato = null;
         Object resultadoNumMaxSuministroContratoPendiente = s.createNativeQuery("select max(num_inscripcion) from tb_contrato_suministro_pendiente",  Object.class).uniqueResult();
         Object resultadoNumMaxSuministroContrato = s.createNativeQuery("select max(num_inscripcion) from tb_contrato_suministro",  Object.class).uniqueResult();
-        //System.out.println("resultadoNumMaxSuministroContratoPendiente: "+resultadoNumMaxSuministroContratoPendiente);
-        //System.out.println("resultadoNumMaxSuministroContrato: "+resultadoNumMaxSuministroContrato);
+        
         if(resultadoNumMaxSuministroContratoPendiente != null){
             numMaxSuministroContratoPendiente = Long.parseLong(resultadoNumMaxSuministroContratoPendiente.toString());
             if(resultadoNumMaxSuministroContrato != null){
@@ -164,8 +128,7 @@ public class BusinessActualizarSecuencias implements BusinessActualizarSecuencia
         Long numMaxIdCorrAsientoContableRv = null;
         Object resultadoNumMaxIdCorrAsiento = s.createNativeQuery("select max(id_corr_asientos) from contabilidad.tb_asientos_contables",  Object.class).uniqueResult();
         Object resultadoNumMaxIdCorrAsientoContableRv = s.createNativeQuery("select max(id_corr_tb_asientos_contables_rv) from contabilidad.tb_asientos_contables_rv",  Object.class).uniqueResult();
-        //System.out.println("resultadoNumMaxIdCorrAsiento: "+resultadoNumMaxIdCorrAsiento);
-        //System.out.println("resultadoNumMaxIdCorrAsientoContableRv: "+resultadoNumMaxIdCorrAsientoContableRv);
+        
         if(resultadoNumMaxIdCorrAsiento != null){
             numMaxIdCorrAsiento = Long.parseLong(resultadoNumMaxIdCorrAsiento.toString());
             numMaxIdCorrAsiento++;

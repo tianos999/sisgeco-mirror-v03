@@ -181,6 +181,8 @@ import to.TO_Zonal;
 import to.TableBeanBindingFileExcelCriticas;
 import java.util.Calendar;
 
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.context.annotation.Lazy;
 import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
 import otass.entity.TbProyectoOtass;
@@ -206,54 +208,61 @@ public class Utiles_Convert_Entidad_TO {
 	
 	private static Logger verlog = LoggerFactory.getLogger(Utiles_Convert_Entidad_TO.class);
 	
-    private GestionDelegate delegateControlMedidores;
-    private static DelegateCatastro delegateCatastro;
-    private static ServicioDescObjetoTipo servicioDescObjetoTipo;
-    private static ServicioListas servicioListas;
-    private static AdministrarSuministroDAOLocal administrarSuministroDAOLocal;
-
-    public Utiles_Convert_Entidad_TO() {
-    }
-    
-    public void setServicioListas(ServicioListas servicioListas) {
-        Utiles_Convert_Entidad_TO.servicioListas = servicioListas;
-    }
-
-    public ServicioListas getServicioListas() {
-        return servicioListas;
-    }
-
-    public GestionDelegate getDelegateControlMedidores() {
-        return delegateControlMedidores;
-    }
-
-    public void setDelegateControlMedidores(GestionDelegate delegateControlMedidores) {
-        this.delegateControlMedidores = delegateControlMedidores;
-    }
-
-    public DelegateCatastro getDelegateCatastro() {
-        return delegateCatastro;
-    }
-
-    public void setDelegateCatastro(DelegateCatastro delegateCatastro) {
-        Utiles_Convert_Entidad_TO.delegateCatastro = delegateCatastro;
-    }
-
-    public ServicioDescObjetoTipo getServicioDescObjetoTipo() {
-        return servicioDescObjetoTipo;
-    }
-
-    public void setServicioDescObjetoTipo(ServicioDescObjetoTipo servicioDescObjetoTipo) {
-        Utiles_Convert_Entidad_TO.servicioDescObjetoTipo = servicioDescObjetoTipo;
-    }
-
-    public void setAdministrarSuministroDAOLocal(AdministrarSuministroDAOLocal administrarSuministroDAOLocal) {
-        Utiles_Convert_Entidad_TO.administrarSuministroDAOLocal = administrarSuministroDAOLocal;
-    }
-
-    public AdministrarSuministroDAOLocal getAdministrarSuministroDAOLocal() {
-        return administrarSuministroDAOLocal;
-    }
+	@Autowired
+	private GestionDelegate delegateControlMedidores;
+	@Autowired
+	private static DelegateCatastro delegateCatastro;
+	@Autowired
+	private static ServicioDescObjetoTipo servicioDescObjetoTipo;
+	
+	private static ServicioListas servicioListas;
+	@Autowired
+	private static AdministrarSuministroDAOLocal administrarSuministroDAOLocal;
+	
+	public Utiles_Convert_Entidad_TO() {
+		
+	}
+	
+	@Autowired
+	public void setServicioListas(@Lazy ServicioListas servicioListas) {
+		Utiles_Convert_Entidad_TO.servicioListas = servicioListas;
+	}
+	
+	public ServicioListas getServicioListas() {
+	    return servicioListas;
+	}
+	
+	public GestionDelegate getDelegateControlMedidores() {
+	    return delegateControlMedidores;
+	}
+	
+	public void setDelegateControlMedidores(GestionDelegate delegateControlMedidores) {
+	    this.delegateControlMedidores = delegateControlMedidores;
+	}
+	
+	public DelegateCatastro getDelegateCatastro() {
+	    return delegateCatastro;
+	}
+	
+	public void setDelegateCatastro(DelegateCatastro delegateCatastro) {
+	    Utiles_Convert_Entidad_TO.delegateCatastro = delegateCatastro;
+	}
+	
+	public ServicioDescObjetoTipo getServicioDescObjetoTipo() {
+	    return servicioDescObjetoTipo;
+	}
+	
+	public void setServicioDescObjetoTipo(ServicioDescObjetoTipo servicioDescObjetoTipo) {
+	    Utiles_Convert_Entidad_TO.servicioDescObjetoTipo = servicioDescObjetoTipo;
+	}
+	
+	public void setAdministrarSuministroDAOLocal(AdministrarSuministroDAOLocal administrarSuministroDAOLocal) {
+	    Utiles_Convert_Entidad_TO.administrarSuministroDAOLocal = administrarSuministroDAOLocal;
+	}
+	
+	public AdministrarSuministroDAOLocal getAdministrarSuministroDAOLocal() {
+	    return administrarSuministroDAOLocal;
+	}
 
     public static List<TO_ObjetoTipo> convierteListaPozosATO(List<TbPozo> listaTbPozos) {
         List<TO_ObjetoTipo> lista = null;
@@ -279,7 +288,6 @@ public class Utiles_Convert_Entidad_TO {
                 toServicio.setId(tbServicio.getNumServicio());
                 lista.add(toServicio);
             }
-//            OrdenaListas.ordenarTO_ObjetoTipoPorId(lista, true);
         }
         return lista;
     }
@@ -287,7 +295,6 @@ public class Utiles_Convert_Entidad_TO {
     public static List<TO_ObjetoTipo> convierteListaPozosATO(ArrayList listaTbPozos) {
         List<TO_ObjetoTipo> lista = new ArrayList<TO_ObjetoTipo>(1);
         if (listaTbPozos != null) {
-//            lista = new ArrayList<TO_ObjetoTipo>(listaTbPozos.size());
             for (TbPozo tbPozo : (List<TbPozo>) listaTbPozos) {
                 lista.add(new TO_ObjetoTipo(String.valueOf(tbPozo.getIdCorrPozo()), tbPozo.getDescripcion()));
             }
@@ -299,7 +306,6 @@ public class Utiles_Convert_Entidad_TO {
     public static List<TO_ObjetoTipo> convierteListaPozosTOATO(ArrayList listaTOPozos) {
         List<TO_ObjetoTipo> lista = new ArrayList<TO_ObjetoTipo>(1);
         if (listaTOPozos != null) {
-//            lista = new ArrayList<TO_ObjetoTipo>(listaTbPozos.size());
             for (TO_Pozo toPozo : (List<TO_Pozo>) listaTOPozos) {
                 lista.add(new TO_ObjetoTipo(String.valueOf(toPozo.getIdCorrPozo()), toPozo.getDescripcion()));
             }
@@ -765,6 +771,11 @@ public class Utiles_Convert_Entidad_TO {
             int idDistrito = tbOficinaRecaudacion.getIdDistrito();
             int idProvincia = tbOficinaRecaudacion.getIdProvincia();
             TbDistrito tbDistrito = servicioListas.buscarDistrito(idProvincia, idDistrito);
+            
+            if (tbDistrito == null) {
+            	return oficinaRecaudacion;
+            }
+            
             oficinaRecaudacion = new OficinaRecaudacion();
             oficinaRecaudacion.setDescDistrito(tbDistrito.getDescripcionDistrito());
             oficinaRecaudacion.setDescProvincia(tbDistrito.getTbProvincia().getDescripcionProvincia());
@@ -1413,6 +1424,11 @@ public class Utiles_Convert_Entidad_TO {
     }
 
     public static List<TO_TipoPagoRecibo> convierteTipoPagoReciboATO(ArrayList lista) {
+    	
+    	if (lista == null || lista.isEmpty()) {
+			return new ArrayList<>();
+    	}
+    	
         List<TO_TipoPagoRecibo> tol = new ArrayList(1);
         for (TbTipoPagoRecibo tbTipoPagoRecibo : (List<TbTipoPagoRecibo>) lista) {
             tol.add(new TO_TipoPagoRecibo(tbTipoPagoRecibo.getIdCorrTipoPagoRecibo(), tbTipoPagoRecibo.getDescripcion()));

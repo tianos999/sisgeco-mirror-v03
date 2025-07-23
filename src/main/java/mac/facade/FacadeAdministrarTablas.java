@@ -39,12 +39,13 @@ import to.TO_ProblemaResponsable;
 
 @Service("facadeAdministrarTablasMac")
 public class FacadeAdministrarTablas implements FacadeAdministrarTablasLocal {
-
+	
+	private static Logger verlog = LoggerFactory.getLogger(FacadeAdministrarTablas.class);
+	
 	@Autowired
 	private ServicioListas servicioListas;
-
+	@Autowired
 	BusinessAdministrarTablasLocal businessAdministrarTablasLocal;
-	private static Logger verlog = LoggerFactory.getLogger(FacadeAdministrarTablas.class);
 
 	public BusinessAdministrarTablasLocal getBusinessAdministrarTablasLocal() {
 		return businessAdministrarTablasLocal;

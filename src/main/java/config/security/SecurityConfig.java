@@ -54,6 +54,7 @@ import seguridad.servicios.MyAuthenticationSuccessHandler;
 	"resources",
 	"seguridad",
 	"service",
+	"service.business",
 	"servicio",
 	"sisgeco",
 	"sisgeco.seguridad.delegate",

@@ -846,7 +846,7 @@ public class RegistrarAccionesBusiness implements RegistrarAccionesBusinessLocal
         comportamientoComercial.setIdTipoAnexo(Parametro.IdAnexo_REGISTRAR_OCURRENCIA.getVal());
         comportamientoComercial.setNumAnexo(tbAccionCliente.getIdAccion().toString());
         comportamientoComercial.setTbSuministro(tbAccionCliente.getTbSuministro());
-        sesion.save(comportamientoComercial);
+        sesion.persist(comportamientoComercial);
         sesion.flush();
     }
     //**************************************************************************

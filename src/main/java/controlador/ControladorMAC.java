@@ -375,133 +375,132 @@ import to.TO_ValeGuiaRemision;
 @Controller
 @RequestMapping("/seguridadComercial")
 public class ControladorMAC {
-
-  /*
-    @Resource(name = "archivos")
-    private Properties propArchivos;*/
-
-    private DelegateRecaudacion delegateRecaudacion;
-
-    private DelegateMAC delegateMAC;
-
-    private GestionDelegate delegateCM;
-
-    private ServicioListas servicioListas;
-
-    private ServicioParametros servicioParametros;
-
-    private DelegateCatastro delegateCatastro;
-
-    private DelegateMedicion delegateMedicion;
-
-
-    @Autowired
-    private ServicioFiltroListas servicioFiltroListas;
-    @Autowired
-    private ServicioUsuario serviUsuario;
-    @Autowired
-    private DelegateReclamos delegateReclamos;
-    @Autowired
-    private DelegateFacturacion delegateFacturacion;
-    @Autowired
-    private SeguridadDelegate gesDelegateSeguridad;
-    @Autowired
-    private ServicioUsuario servicioUsuario;
-    @Autowired
-    private ApelacionBusinessLocal apelacionBusinessLocal;
-    @Autowired
-    private DelegateIncidencias delegateIncidencias;
-    @Autowired
-    private FacturacionElectronicaBusiness facturacionElectronicaBusiness;
-    @Autowired
-    private TbConvenioRecibosCargosFacadeLocal tbConvenioRecibosCargosFacadeLocal;
-    @Autowired
-    private Utiles_Reporte utiles_Reporte;
-    private static Logger verlog = LoggerFactory.getLogger(ControladorMAC.class);
-
-    @PostConstruct
-    public void localizarControladorMAC() {
-        ControladorSOA.setMiControladorMAC(this);
-    }
-
-    public GestionDelegate getDelegateCM() {
-        return delegateCM;
-    }
-
-    @Autowired
-    public void setDelegateCM(@Lazy GestionDelegate delegateCM) {
-        this.delegateCM = delegateCM;
-    }
-
-    @Autowired
-    public void setDelegateMAC(@Lazy DelegateMAC delegateMAC) {
-        this.delegateMAC = delegateMAC;
-    }
-
-    public DelegateMAC getDelegateMAC() {
-        return delegateMAC;
-    }
-
-    @Autowired
-    public void setServicioListas(@Lazy ServicioListas servicioListas) {
-        this.servicioListas = servicioListas;
-    }
-
-    public ServicioListas getServicioListas() {
-        return servicioListas;
-    }
-
-    public ServicioFiltroListas getServicioFiltroListas() {
-        return servicioFiltroListas;
-    }
-
-    public void setServicioFiltroListas(ServicioFiltroListas servicioFiltroListas) {
-        this.servicioFiltroListas = servicioFiltroListas;
-    }
-
-    public ServicioParametros getServicioParametros() {
-        return servicioParametros;
-    }
-
-    @Autowired
-    public void setServicioParametros(@Lazy ServicioParametros servicioParametros) {
-        this.servicioParametros = servicioParametros;
-    }
-
-    public DelegateCatastro getDelegateCatastro() {
-        return delegateCatastro;
-    }
-
-    @Autowired
-    public void setDelegateCatastro(@Lazy DelegateCatastro delegateCatastro) {
-        this.delegateCatastro = delegateCatastro;
-    }
-
-    @Autowired
-    public void setDelegateRecaudacion(@Lazy DelegateRecaudacion delegateRecaudacion) {
-        this.delegateRecaudacion = delegateRecaudacion;
-    }
-
-    public DelegateRecaudacion getDelegateRecaudacion() {
-        return delegateRecaudacion;
-    }
-
-    public DelegateMedicion getDelegateMedicion() {
-        return delegateMedicion;
-    }
-
-    @Autowired
-    public void setDelegateMedicion(@Lazy DelegateMedicion delegateMedicion) {
-        this.delegateMedicion = delegateMedicion;
-    }
-
-    public DelegateReclamos getDelegateReclamos() {
-        return delegateReclamos;
-    }
-
-    public void setDelegateReclamos(DelegateReclamos delegateReclamos) {
-        this.delegateReclamos = delegateReclamos;
-    }
+	
+	//@Resource(name = "archivos")
+	//private Properties propArchivos;
+	// TODO JAFETH
+	
+	private DelegateRecaudacion delegateRecaudacion;
+	
+	private DelegateMAC delegateMAC;
+	
+	private GestionDelegate delegateCM;
+	
+	private ServicioListas servicioListas;
+	
+	private ServicioParametros servicioParametros;
+	
+	private DelegateCatastro delegateCatastro;
+	
+	private DelegateMedicion delegateMedicion;
+	
+	@Autowired
+	private ServicioFiltroListas servicioFiltroListas;
+	@Autowired
+	private ServicioUsuario serviUsuario;
+	@Autowired
+	private DelegateReclamos delegateReclamos;
+	@Autowired
+	private DelegateFacturacion delegateFacturacion;
+	@Autowired
+	private SeguridadDelegate gesDelegateSeguridad;
+	@Autowired
+	private ServicioUsuario servicioUsuario;
+	@Autowired
+	private ApelacionBusinessLocal apelacionBusinessLocal;
+	@Autowired
+	private DelegateIncidencias delegateIncidencias;
+	@Autowired
+	private FacturacionElectronicaBusiness facturacionElectronicaBusiness;
+	@Autowired
+	private TbConvenioRecibosCargosFacadeLocal tbConvenioRecibosCargosFacadeLocal;
+	@Autowired
+	private Utiles_Reporte utiles_Reporte;
+	private static Logger verlog = LoggerFactory.getLogger(ControladorMAC.class);
+	
+	@PostConstruct
+	public void localizarControladorMAC() {
+		ControladorSOA.setMiControladorMAC(this);
+	}
+	
+	public GestionDelegate getDelegateCM() {
+		return delegateCM;
+	}
+	
+	@Autowired
+	public void setDelegateCM(@Lazy GestionDelegate delegateCM) {
+		this.delegateCM = delegateCM;
+	}
+	
+	@Autowired
+	public void setDelegateMAC(@Lazy DelegateMAC delegateMAC) {
+		this.delegateMAC = delegateMAC;
+	}
+	
+	public DelegateMAC getDelegateMAC() {
+		return delegateMAC;
+	}
+	
+	@Autowired
+	public void setServicioListas(@Lazy ServicioListas servicioListas) {
+	    this.servicioListas = servicioListas;
+	}
+	
+	public ServicioListas getServicioListas() {
+		return servicioListas;
+	}
+	
+	public ServicioFiltroListas getServicioFiltroListas() {
+		return servicioFiltroListas;
+	}
+	
+	public void setServicioFiltroListas(ServicioFiltroListas servicioFiltroListas) {
+		this.servicioFiltroListas = servicioFiltroListas;
+	}
+	
+	public ServicioParametros getServicioParametros() {
+		return servicioParametros;
+	}
+	
+	@Autowired
+	public void setServicioParametros(@Lazy ServicioParametros servicioParametros) {
+		this.servicioParametros = servicioParametros;
+	}
+	
+	public DelegateCatastro getDelegateCatastro() {
+		return delegateCatastro;
+	}
+	
+	@Autowired
+	public void setDelegateCatastro(@Lazy DelegateCatastro delegateCatastro) {
+		this.delegateCatastro = delegateCatastro;
+	}
+	
+	@Autowired
+	public void setDelegateRecaudacion(@Lazy DelegateRecaudacion delegateRecaudacion) {
+		this.delegateRecaudacion = delegateRecaudacion;
+	}
+	
+	public DelegateRecaudacion getDelegateRecaudacion() {
+		return delegateRecaudacion;
+	}
+	
+	public DelegateMedicion getDelegateMedicion() {
+		return delegateMedicion;
+	}
+	
+	@Autowired
+	public void setDelegateMedicion(@Lazy DelegateMedicion delegateMedicion) {
+		this.delegateMedicion = delegateMedicion;
+	}
+	
+	public DelegateReclamos getDelegateReclamos() {
+		return delegateReclamos;
+	}
+	
+	public void setDelegateReclamos(DelegateReclamos delegateReclamos) {
+		this.delegateReclamos = delegateReclamos;
+	}
 
     @RequestMapping(value = "registrarSolicitudConfirmacionCambioTitular.htm")
     public @ResponseBody
@@ -548,7 +547,7 @@ public class ControladorMAC {
         switch (numArchivo) {
             case 9001: {
                 nombrePropiedad = "formato.convenio_encargatura";
-                //nombreArchivo = propArchivos.getProperty(nombrePropiedad);
+                //nombreArchivo = propArchivos.getProperty(nombrePropiedad); // TODO JAFETH
                 break;
             }
             default:

@@ -130,7 +130,7 @@ public class AdministrarConexionDAO implements AdministrarConexionDAOLocal {
             comportamientoComercial.setIdTipoAnexo(Parametro.IdAnexo_NUEVA_CONEXION_AGUA.getVal());
             comportamientoComercial.setNumAnexo("");
             comportamientoComercial.setTbSuministro(tbConexionAgua.getTbSuministro());
-            sesion.save(comportamientoComercial);
+            sesion.persist(comportamientoComercial);
             sesion.flush();
             transaccion.commit();
         } catch (HibernateException e) {

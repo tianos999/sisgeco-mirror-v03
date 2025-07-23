@@ -18,7 +18,7 @@ public class HibernateConfig {
 	@Primary
 	@Bean(name = "defaultSessionFactory")
 	public LocalSessionFactoryBean sfComercial(@Qualifier("comercialDs") DataSource ds) {
-		return buildFactory(ds, "comercial.entity", "comercial.pojo");
+		return buildFactory(ds, "comercial.entity", "comercial.pojo", "otass.entity", "otass.pojo");
 	}
 	
 	@Bean(name = "SessionFactoryProcesosComerciales")
