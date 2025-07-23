@@ -1,4 +1,3 @@
-
 package cas.dao;
 
 import comercial.dao.entity.TbAccionFacadeLocal;

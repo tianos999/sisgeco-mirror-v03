@@ -223,7 +223,6 @@ public class OtassDAO implements OtassDAOLocal {
 		tO_UsuarioLogueadoOtass.setIdDistritoProyectoOtassZonal(tbProyectoOtassPersonal.getIdDistrito());
 		tO_UsuarioLogueadoOtass.setDesDistritoProyectoOtassZonal(tbProyectoOtassPersonal.getDesDistrito());
 		tO_UsuarioLogueadoOtass.setNombreProyectoOtass(tbProyectoOtassPersonal.getNombreProyectoOtass());
-//        tO_UsuarioLogueadoOtass.setListaTbProyectoOtassActividad(listaTbProyectoOtassActividad);
 		tO_UsuarioLogueadoOtass.setListaActividades(listaActividades);
 		tO_UsuarioLogueadoOtass.setListaEstadoVisita(listaEstadoVisita);
 		tO_UsuarioLogueadoOtass.setListaAccionSugeridaRealizar(listaAccionSugeridaRealizar);
@@ -1897,7 +1896,7 @@ public class OtassDAO implements OtassDAOLocal {
 			tbProyectoOtassLog.setNombreCompleto(servicioUsuario.getNombreCompleto());
 		}
 		tbProyectoOtassLog.setFechaRegistro(Calendar.getInstance().getTime());
-		s.persist(tbProyectoOtassLog); // save: guarda y actualiza
+		s.saveOrUpdate(tbProyectoOtassLog); // save: guarda y actualiza
 		s.flush();
 	}
 
@@ -2026,8 +2025,6 @@ public class OtassDAO implements OtassDAOLocal {
 		throw new UnsupportedOperationException("Not supported yet."); // To change body of generated methods, choose
 																		// Tools | Templates.
 	}
-
-	// =====================================
 
 	public Ota_TableBeanBinding_Documento_Sustento pruebaSubirArchivoObs(@RequestParam("archivo") MultipartFile archivo)
 			throws IOException {

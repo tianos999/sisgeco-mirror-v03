@@ -1,8 +1,3 @@
-/*
- * To change this license header, choose License Headers in Project Properties.
- * To change this template file, choose Tools | Templates
- * and open the template in the editor.
- */
 package otass.entity;
 
 import java.io.Serializable;
@@ -28,17 +23,20 @@ import jakarta.xml.bind.annotation.XmlRootElement;
 @Entity
 @Table(name = "tb_proyecto_otass_log")
 @XmlRootElement
-@NamedQueries({ @NamedQuery(name = "TbProyectoOtassLog.findAll", query = "SELECT t FROM TbProyectoOtassLog t"),
-		@NamedQuery(name = "TbProyectoOtassLog.findByIdLog", query = "SELECT t FROM TbProyectoOtassLog t WHERE t.idLog = :idLog"),
-		@NamedQuery(name = "TbProyectoOtassLog.findByIdTipoLogT", query = "SELECT t FROM TbProyectoOtassLog t WHERE t.idTipoLogT = :idTipoLogT"),
-		@NamedQuery(name = "TbProyectoOtassLog.findByDesTipoLogT", query = "SELECT t FROM TbProyectoOtassLog t WHERE t.desTipoLogT = :desTipoLogT"),
-		@NamedQuery(name = "TbProyectoOtassLog.findByValorAnterior", query = "SELECT t FROM TbProyectoOtassLog t WHERE t.valorAnterior = :valorAnterior"),
-		@NamedQuery(name = "TbProyectoOtassLog.findByIdUsuario", query = "SELECT t FROM TbProyectoOtassLog t WHERE t.idUsuario = :idUsuario"),
-		@NamedQuery(name = "TbProyectoOtassLog.findByNombreCompleto", query = "SELECT t FROM TbProyectoOtassLog t WHERE t.nombreCompleto = :nombreCompleto"),
-		@NamedQuery(name = "TbProyectoOtassLog.findByFechaRegistro", query = "SELECT t FROM TbProyectoOtassLog t WHERE t.fechaRegistro = :fechaRegistro") })
+@NamedQueries({
+	@NamedQuery(name = "TbProyectoOtassLog.findAll", query = "SELECT t FROM TbProyectoOtassLog t"),
+	@NamedQuery(name = "TbProyectoOtassLog.findByIdLog", query = "SELECT t FROM TbProyectoOtassLog t WHERE t.idLog = :idLog"),
+	@NamedQuery(name = "TbProyectoOtassLog.findByIdTipoLogT", query = "SELECT t FROM TbProyectoOtassLog t WHERE t.idTipoLogT = :idTipoLogT"),
+	@NamedQuery(name = "TbProyectoOtassLog.findByDesTipoLogT", query = "SELECT t FROM TbProyectoOtassLog t WHERE t.desTipoLogT = :desTipoLogT"),
+	@NamedQuery(name = "TbProyectoOtassLog.findByValorAnterior", query = "SELECT t FROM TbProyectoOtassLog t WHERE t.valorAnterior = :valorAnterior"),
+	@NamedQuery(name = "TbProyectoOtassLog.findByIdUsuario", query = "SELECT t FROM TbProyectoOtassLog t WHERE t.idUsuario = :idUsuario"),
+	@NamedQuery(name = "TbProyectoOtassLog.findByNombreCompleto", query = "SELECT t FROM TbProyectoOtassLog t WHERE t.nombreCompleto = :nombreCompleto"),
+	@NamedQuery(name = "TbProyectoOtassLog.findByFechaRegistro", query = "SELECT t FROM TbProyectoOtassLog t WHERE t.fechaRegistro = :fechaRegistro")
+})
 public class TbProyectoOtassLog implements Serializable {
 
 	private static final long serialVersionUID = 1L;
+	
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	@Basic(optional = false)

@@ -50,6 +50,7 @@ import org.thymeleaf.templateresolver.ClassLoaderTemplateResolver;
 	"resources",
 	"seguridad",
 	"service",
+	"service.business",
 	"servicio",
 	"sisgeco",
 	"sisgeco.seguridad.delegate",

@@ -1,7 +1,3 @@
-/*
- * To change this template, choose Tools | Templates
- * and open the template in the editor.
- */
 package facturacion.bussiness;
 
 import comercial.entity.TbClientePK;
@@ -53,21 +49,20 @@ import servicio.ServicioParametros;
  */
 @Service("administrarNotaBusiness")
 public class AdministrarNotaBusiness implements AdministrarNotaBusinessLocal {
-	private static final long serialVersionUID = 1L;
+	
+	private static final Logger verlog = LoggerFactory.getLogger(AdministrarNotaBusiness.class);
 	
 	@Autowired
-    private ServicioUsuario servicioUsuario;
+	private ServicioUsuario servicioUsuario;
 	@Autowired
-    private AdministrarReciboDAOLocal administrarReciboDAOLocal;
+	private AdministrarReciboDAOLocal administrarReciboDAOLocal;
 	@Autowired
-    private AdministrarPagosLocal administrarPagosLocal;
+	private AdministrarPagosLocal administrarPagosLocal;
 	@Autowired
-    private ConsultaMACDAOLocal consultaMACDAOLocal;
+	private ConsultaMACDAOLocal consultaMACDAOLocal;
 	@Autowired
-    private ServicioParametros servicioParametros;
-    
-    private static Logger verlog = LoggerFactory.getLogger(AdministrarNotaBusiness.class);
-
+	private ServicioParametros servicioParametros;
+	
     private ReciboFacCol getReciboFacCol_ReciboFacturacion_Nota(Session s, TbReciboFacturacion tbReciboFacturacion) {
         ReciboFacCol reciboFacCol = new ReciboFacCol();
         TbClientePK tbClientePK = new TbClientePK(tbReciboFacturacion.getIdTipoDocumentoT(), tbReciboFacturacion.getIdCliente());
@@ -117,7 +112,6 @@ public class AdministrarNotaBusiness implements AdministrarNotaBusinessLocal {
 
         return reciboFacCol;
     }
-
 
     @Override
     public ReciboFacCol buscarReciboFacturacionDetalle_Nota(String serie, String codigo, String verificacion, Long numSolicitud) throws ExceptionComercial, RuntimeException {
@@ -609,7 +603,7 @@ public class AdministrarNotaBusiness implements AdministrarNotaBusinessLocal {
     @Override
     public TbNota emitirNotaColateral(String serie, String codigo, String verificacion, List<DetalleServConc> listaDetalleServConcs, Long numSolicitud, BigDecimal montoOriginal, BigDecimal montoNuevo) throws ExceptionComercial, Exception {
         Session sesion = null;
-        TbReciboColateral tbReciboColateral;        
+        TbReciboColateral tbReciboColateral;
         TbNota tbNota = null;
         try {
 
@@ -619,7 +613,7 @@ public class AdministrarNotaBusiness implements AdministrarNotaBusinessLocal {
             tbNota = crearTbNotaColateral(sesion, tbReciboColateral, numSolicitud, montoOriginal, montoNuevo);            
             crearCargosNotaReciboColateral(sesion, tbReciboColateral, tbNota, listaDetalleServConcs);
             Collection<TbNotaDetalleCargos> tbNotaDetalleCargosCollection = tbNota.getTbNotaDetalleCargosCollection();
-            administrarReciboDAOLocal.registrarNota_ReciboColateral(sesion, tbReciboColateral, tbNota, tbNotaDetalleCargosCollection);            
+            administrarReciboDAOLocal.registrarNota_ReciboColateral(sesion, tbReciboColateral, tbNota, tbNotaDetalleCargosCollection);
         } finally {
             Sesion.cerrarSession(sesion);
         }
@@ -984,7 +978,7 @@ public class AdministrarNotaBusiness implements AdministrarNotaBusinessLocal {
         Session s = null;
         try {
             s = Sesion.getSesionComercial();
-            TbNotaCobranza tbNotaCobranza = administrarPagosLocal.buscarNotaCobranza(s, serie, codigo, verificacion);            
+            TbNotaCobranza tbNotaCobranza = administrarPagosLocal.buscarNotaCobranza(s, serie, codigo, verificacion);
             evaluarNotaCobranzaParaDevolucion(s, tbNotaCobranza, numSolicitud);
             notaCobranza = getNotaCobranza(s, tbNotaCobranza);
             notaCobranza.setMensaje("NOTA DE COBRANZA ENCONTRADA");

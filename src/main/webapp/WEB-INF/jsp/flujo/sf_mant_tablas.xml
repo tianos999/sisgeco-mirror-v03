@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <flow xmlns="http://www.springframework.org/schema/webflow"
-xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-xsi:schemaLocation="http://www.springframework.org/schema/webflow
-http://www.springframework.org/schema/webflow/spring-webflow-2.0.xsd">
-    <input name="idArea"/>    
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="http://www.springframework.org/schema/webflow
+	http://www.springframework.org/schema/webflow/spring-webflow.xsd">
+    <input name="idArea"/>
     <on-start>
         <set name="flowScope.idArea" value="idArea"/>
         <set name="flowScope.idTabla" value="null"/>    
@@ -19,7 +19,7 @@ http://www.springframework.org/schema/webflow/spring-webflow-2.0.xsd">
         <transition on="cargarDetalleTablaTipo"  to="detalleTablaMantenimiento"/> 
         <on-exit>
             <set name="flowScope.idTabla" value="requestParameters.idTabla"/>    
-            <set name="flowScope.descTabla" value="requestParameters.descTabla"/>       
+            <set name="flowScope.descTabla" value="requestParameters.descTabla"/>
         </on-exit>
     </view-state>
         

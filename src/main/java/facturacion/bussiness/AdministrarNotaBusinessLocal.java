@@ -1,7 +1,3 @@
-/*
- * To change this template, choose Tools | Templates
- * and open the template in the editor.
- */
 package facturacion.bussiness;
 
 import comercial.entity.TbNota;
@@ -18,15 +14,15 @@ import pojo.ReciboFacCol;
  */
 public interface AdministrarNotaBusinessLocal {
 
-    public TbNota emitirNotaFacturacion(String serie, String codigo, String verificacion, List<DetalleServConc> listaDetalleServConcs, Long numSolicitud, BigDecimal montoOriginal, BigDecimal montoNuevo) throws ExceptionComercial, Exception;
-
-    public TbNota emitirNotaColateral(String serie, String codigo, String verificacion, List<DetalleServConc> detalleServConcs, Long numSolicitud, BigDecimal montoOriginal, BigDecimal montoNuevo) throws ExceptionComercial, Exception;
-
-    public ReciboFacCol buscarReciboColateralDetalle_Nota(String serie, String codigo, String verificacion, Long numSolicitud) throws ExceptionComercial, RuntimeException;
-
-    public ReciboFacCol buscarReciboFacturacionDetalle_Nota(String serie, String codigo, String verificacion, Long numSolicitud) throws ExceptionComercial, RuntimeException;
-
-    public ReciboFacCol buscarReciboFacturacionDetalle_Negociacion(long idCorrRecFac) throws ExceptionComercial, RuntimeException;
-    
-    public NotaCobranza buscarNotaCobranzaParaDevolucion(String serie, String codigo, String verificacion, Long numSolicitud) throws ExceptionComercial, RuntimeException;
+	public TbNota emitirNotaFacturacion(String serie, String codigo, String verificacion, List<DetalleServConc> listaDetalleServConcs, Long numSolicitud, BigDecimal montoOriginal, BigDecimal montoNuevo) throws ExceptionComercial, Exception;
+	
+	public TbNota emitirNotaColateral(String serie, String codigo, String verificacion, List<DetalleServConc> detalleServConcs, Long numSolicitud, BigDecimal montoOriginal, BigDecimal montoNuevo) throws ExceptionComercial, Exception;
+	
+	public ReciboFacCol buscarReciboColateralDetalle_Nota(String serie, String codigo, String verificacion, Long numSolicitud) throws ExceptionComercial, RuntimeException;
+	
+	public ReciboFacCol buscarReciboFacturacionDetalle_Nota(String serie, String codigo, String verificacion, Long numSolicitud) throws ExceptionComercial, RuntimeException;
+	
+	public ReciboFacCol buscarReciboFacturacionDetalle_Negociacion(long idCorrRecFac) throws ExceptionComercial, RuntimeException;
+	
+	public NotaCobranza buscarNotaCobranzaParaDevolucion(String serie, String codigo, String verificacion, Long numSolicitud) throws ExceptionComercial, RuntimeException;
 }

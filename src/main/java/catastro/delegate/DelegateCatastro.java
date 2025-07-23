@@ -98,7 +98,6 @@ import net.sf.jasperreports.engine.JasperPrint;
 import net.sf.json.JSONArray;
 import org.hibernate.HibernateException;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.stereotype.Component;
 import org.springframework.stereotype.Service;
 import otass.pojo.TO_FichaCatastralListas_Otass;
 import pojo.BeanSectoresComerciales;
@@ -162,35 +161,35 @@ import to.TO_TableBeanBinding_FactibilidadOficioRpta;
 import to.TO_TableBeanBinding_SumiUsuario;
 import to.TO_UsuarioPotencialUnd;
 
-@Service
+@Service("myDelegateCatastro")
 public class DelegateCatastro {
-
-  @Autowired
-  private FacadePredioLocal facadePredioLocal;
-
-  @Autowired
-  private FacadeSuministroLocal facadeSuministroLocal;
-
-  @Autowired
-  private FacadeDocumentosLocal facadeDocumentosLocal;
-
-  @Autowired
-  private FacadeFactibilidadLocal facadeFactibilidadLocal;
-
-  @Autowired
-  private GestionFacadeMedidores gestionFacadeRemote;
-
-  @Autowired
-  private FacadeAdministrarTablasLocal facadeAdministrarTablasLocal;
-
-  @Autowired
-  private FacadeDiametroEjecucionLocal facadeDiametroEjecucionLocal;
-
-  @Autowired
-  private FacadeAministrarDescuentoPlanillaLocal facadeAministrarDescuentoPlanilla;
-
-  @Autowired
-  private FacadeActualizarSecuenciasLocal facadeActualizarSecuenciasLocal;
+	
+	@Autowired
+	private FacadePredioLocal facadePredioLocal;
+	
+	@Autowired
+	private FacadeSuministroLocal facadeSuministroLocal;
+	
+	@Autowired
+	private FacadeDocumentosLocal facadeDocumentosLocal;
+	
+	@Autowired
+	private FacadeFactibilidadLocal facadeFactibilidadLocal;
+	
+	@Autowired
+	private GestionFacadeMedidores gestionFacadeRemote;
+	
+	@Autowired
+	private FacadeAdministrarTablasLocal facadeAdministrarTablasLocal;
+	
+	@Autowired
+	private FacadeDiametroEjecucionLocal facadeDiametroEjecucionLocal;
+	
+	@Autowired
+	private FacadeAministrarDescuentoPlanillaLocal facadeAministrarDescuentoPlanilla;
+	
+	@Autowired
+	private FacadeActualizarSecuenciasLocal facadeActualizarSecuenciasLocal;
 
   public Boolean registrarCliente(TbCliente tbCliente, TbClienteDireccion tbClienteDireccion,
       TbSuministro tbSuministro) throws exceptions.ExceptionAdministrarCliente, Exception {

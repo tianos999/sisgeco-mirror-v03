@@ -1,8 +1,3 @@
-/*
- * To change this license header, choose License Headers in Project Properties.
- * To change this template file, choose Tools | Templates
- * and open the template in the editor.
- */
 package otass.entity;
 
 import java.io.Serializable;
@@ -28,12 +23,13 @@ import jakarta.xml.bind.annotation.XmlRootElement;
 @Table(name = "tb_proyecto_otass")
 @XmlRootElement
 @NamedQueries({ @NamedQuery(name = "TbProyectoOtass.findAll", query = "SELECT t FROM TbProyectoOtass t"),
-		@NamedQuery(name = "TbProyectoOtass.findByIdProyectoOtass", query = "SELECT t FROM TbProyectoOtass t WHERE t.idProyectoOtass = :idProyectoOtass"),
-		@NamedQuery(name = "TbProyectoOtass.findByNombreProyectoOtass", query = "SELECT t FROM TbProyectoOtass t WHERE t.nombreProyectoOtass = :nombreProyectoOtass"),
-		@NamedQuery(name = "TbProyectoOtass.findByFechaInicio", query = "SELECT t FROM TbProyectoOtass t WHERE t.fechaInicio = :fechaInicio"),
-		@NamedQuery(name = "TbProyectoOtass.findByFechaFin", query = "SELECT t FROM TbProyectoOtass t WHERE t.fechaFin = :fechaFin"),
-		@NamedQuery(name = "TbProyectoOtass.findByIdUsuarioRegistro", query = "SELECT t FROM TbProyectoOtass t WHERE t.idUsuarioRegistro = :idUsuarioRegistro"),
-		@NamedQuery(name = "TbProyectoOtass.findByFechaRegistro", query = "SELECT t FROM TbProyectoOtass t WHERE t.fechaRegistro = :fechaRegistro") })
+	@NamedQuery(name = "TbProyectoOtass.findByIdProyectoOtass", query = "SELECT t FROM TbProyectoOtass t WHERE t.idProyectoOtass = :idProyectoOtass"),
+	@NamedQuery(name = "TbProyectoOtass.findByNombreProyectoOtass", query = "SELECT t FROM TbProyectoOtass t WHERE t.nombreProyectoOtass = :nombreProyectoOtass"),
+	@NamedQuery(name = "TbProyectoOtass.findByFechaInicio", query = "SELECT t FROM TbProyectoOtass t WHERE t.fechaInicio = :fechaInicio"),
+	@NamedQuery(name = "TbProyectoOtass.findByFechaFin", query = "SELECT t FROM TbProyectoOtass t WHERE t.fechaFin = :fechaFin"),
+	@NamedQuery(name = "TbProyectoOtass.findByIdUsuarioRegistro", query = "SELECT t FROM TbProyectoOtass t WHERE t.idUsuarioRegistro = :idUsuarioRegistro"),
+	@NamedQuery(name = "TbProyectoOtass.findByFechaRegistro", query = "SELECT t FROM TbProyectoOtass t WHERE t.fechaRegistro = :fechaRegistro")
+})
 public class TbProyectoOtass implements Serializable {
 
 	private static final long serialVersionUID = 1L;
@@ -76,22 +72,9 @@ public class TbProyectoOtass implements Serializable {
 	@Basic(optional = false)
 	@Column(name = "id_usuario_registro")
 	private String idUsuarioRegistro;
-//    @OneToMany(cascade = CascadeType.ALL, mappedBy = "tbProyectoOtass")
-//    private Collection<TbProyectoOtassPadronDetalle> tbProyectoOtassPadronDetalleCollection;
-//    @OneToMany(cascade = CascadeType.ALL, mappedBy = "tbProyectoOtass")
-//    private Collection<TbProyectoOtassZonal> tbProyectoOtassZonalCollection;
-//    @OneToMany(cascade = CascadeType.ALL, mappedBy = "tbProyectoOtass")
-//    private Collection<TbProyectoOtassPersonal> tbProyectoOtassPersonalCollection;
-//    @OneToMany(cascade = CascadeType.ALL, mappedBy = "tbProyectoOtass")
-//    private Collection<TbProyectoOtassPadron> tbProyectoOtassPadronCollection;
-//    @OneToMany(cascade = CascadeType.ALL, mappedBy = "tbProyectoOtass")
-//    private Collection<TbProyectoOtassPadronBase> tbProyectoOtassPadronBaseCollection;
-//    @OneToMany(cascade = CascadeType.ALL, mappedBy = "tbProyectoOtass")
-//    private Collection<TbProyectoOtassActividad> tbProyectoOtassActividadCollection;      
-//    @OneToMany(cascade = CascadeType.ALL, mappedBy = "tbProyectoOtass")
-//    private Collection<TbProyectoOtassPadronDetalleVisita> tbProyectoOtassPadronDetalleVisitaCollection;
-
+	
 	public TbProyectoOtass() {
+		
 	}
 
 	public TbProyectoOtass(Long idProyectoOtass) {
@@ -193,69 +176,7 @@ public class TbProyectoOtass implements Serializable {
 	public void setTotalFinancieroTransferido(BigDecimal totalFinancieroTransferido) {
 		this.totalFinancieroTransferido = totalFinancieroTransferido;
 	}
-
-//    
-//    @XmlTransient
-//    public Collection<TbProyectoOtassPadronDetalle> getTbProyectoOtassPadronDetalleCollection() {
-//        return tbProyectoOtassPadronDetalleCollection;
-//    }
-//
-//    public void setTbProyectoOtassPadronDetalleCollection(Collection<TbProyectoOtassPadronDetalle> tbProyectoOtassPadronDetalleCollection) {
-//        this.tbProyectoOtassPadronDetalleCollection = tbProyectoOtassPadronDetalleCollection;
-//    }
-//    @XmlTransient
-//    public Collection<TbProyectoOtassZonal> getTbProyectoOtassZonalCollection() {
-//        return tbProyectoOtassZonalCollection;
-//    }
-//
-//    public void setTbProyectoOtassZonalCollection(Collection<TbProyectoOtassZonal> tbProyectoOtassZonalCollection) {
-//        this.tbProyectoOtassZonalCollection = tbProyectoOtassZonalCollection;
-//    }
-//
-//    @XmlTransient
-//    public Collection<TbProyectoOtassPersonal> getTbProyectoOtassPersonalCollection() {
-//        return tbProyectoOtassPersonalCollection;
-//    }
-//
-//    public void setTbProyectoOtassPersonalCollection(Collection<TbProyectoOtassPersonal> tbProyectoOtassPersonalCollection) {
-//        this.tbProyectoOtassPersonalCollection = tbProyectoOtassPersonalCollection;
-//    }
-//
-//    @XmlTransient
-//    public Collection<TbProyectoOtassPadron> getTbProyectoOtassPadronCollection() {
-//        return tbProyectoOtassPadronCollection;
-//    }
-//
-//    public void setTbProyectoOtassPadronCollection(Collection<TbProyectoOtassPadron> tbProyectoOtassPadronCollection) {
-//        this.tbProyectoOtassPadronCollection = tbProyectoOtassPadronCollection;
-//    }
-//    
-//    @XmlTransient
-//    public Collection<TbProyectoOtassPadronBase> getTbProyectoOtassPadronBaseCollection() {
-//        return tbProyectoOtassPadronBaseCollection;
-//    }
-//
-//    public void setTbProyectoOtassPadronBaseCollection(Collection<TbProyectoOtassPadronBase> tbProyectoOtassPadronBaseCollection) {
-//        this.tbProyectoOtassPadronBaseCollection = tbProyectoOtassPadronBaseCollection;
-//    }
-//    
-//    @XmlTransient
-//    public Collection<TbProyectoOtassActividad> getTbProyectoOtassActividadCollection() {
-//        return tbProyectoOtassActividadCollection;
-//    }
-//
-//    public void setTbProyectoOtassActividad(Collection<TbProyectoOtassActividad> tbProyectoOtassActividadCollection) {
-//        this.tbProyectoOtassActividadCollection = tbProyectoOtassActividadCollection;
-//    }
-//    @XmlTransient
-//    public Collection<TbProyectoOtassPadronDetalleVisita> getTbProyectoOtassPadronDetalleVisitaCollection() {
-//        return tbProyectoOtassPadronDetalleVisitaCollection;
-//    }
-//
-//    public void setTbProyectoOtassPadronDetalleVisitaCollection(Collection<TbProyectoOtassPadronDetalleVisita> tbProyectoOtassPadronDetalleVisitaCollection) {
-//        this.tbProyectoOtassPadronDetalleVisitaCollection = tbProyectoOtassPadronDetalleVisitaCollection;
-//    }
-
+	
 	@Override
 	public int hashCode() {
 		int hash = 0;

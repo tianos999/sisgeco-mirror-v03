@@ -1037,7 +1037,7 @@ public class BussinessSuministro implements BussinessSuministroLocal {
             sesion, tbContratoSuministro.getNumSolicitud());
         if (tbSolicitudServicioSegunda != null) {//Actualizamos el Suministro en Segunda Solicitud
           tbSolicitudServicioSegunda.setTbSuministro(tbSuministro);
-          sesion.update(tbSolicitudServicioSegunda);
+          sesion.merge(tbSolicitudServicioSegunda);
           sesion.flush();
         }
       }
@@ -5323,7 +5323,7 @@ public class BussinessSuministro implements BussinessSuministroLocal {
       comportamientoComercial.setIdTipoAnexo(Parametro.IdAnexo_CAMBIO_CICLO.getVal());
       comportamientoComercial.setNumAnexo("" + idCiclo);
       comportamientoComercial.setTbSuministro(new TbSuministro(numInscripcion));
-      sesion.save(comportamientoComercial);
+      sesion.persist(comportamientoComercial);
       sesion.flush();
     }
   }
