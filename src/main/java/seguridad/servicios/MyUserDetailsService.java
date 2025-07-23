@@ -10,43 +10,39 @@ import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.stereotype.Service;
-import org.springframework.transaction.annotation.Transactional;
 import sisgeco.seguridad.delegate.SeguridadDelegate;
 import sisgeco.seguridad.entity.TbUsuario;
 
 @Service
 public class MyUserDetailsService implements UserDetailsService {
-
-  private final SeguridadDelegate gestionDelegate;
-
-  private static final Logger verlog = LoggerFactory.getLogger(MyUserDetailsService.class);
-
-  @Autowired
-  public MyUserDetailsService(SeguridadDelegate gestionDelegate) {
-    this.gestionDelegate = gestionDelegate;
-  }
-
-  //@Transactional(readOnly = true)
-  @Override
-  public UserDetails loadUserByUsername(String username)
-      throws UsernameNotFoundException, DataAccessException {
-    try {
-
-      TbUsuario usuario = gestionDelegate.buscarUsuarioPorCodigo(username);
-
-      if (usuario == null) {
-        throw new UsernameNotFoundException("Usuario no existe.");
-      }
-
-      List<? extends GrantedAuthority> roles = gestionDelegate.buscarTbDetalleUsuarioRoles(username);
-      usuario.setPerfiles(roles);
-
-      verlog.debug("MyUserDetailsService.loadUserByUsername --> finalizado");
-      return usuario;
-
-    } catch (Exception ex) {
-      verlog.warn("MyUserDetailsService.loadUserByUsername", ex);
-      throw new UsernameNotFoundException("Error de Autenticacion");
-    }
-  }
+	
+	private final SeguridadDelegate gestionDelegate;
+	
+	private static final Logger verlog = LoggerFactory.getLogger(MyUserDetailsService.class);
+	
+	@Autowired
+	public MyUserDetailsService(SeguridadDelegate gestionDelegate) {
+	this.gestionDelegate = gestionDelegate;
+	}
+	
+	//@Transactional(readOnly = true)
+	@Override
+	public UserDetails loadUserByUsername(String username) throws UsernameNotFoundException, DataAccessException {
+		try {
+			TbUsuario usuario = gestionDelegate.buscarUsuarioPorCodigo(username);
+			
+			if (usuario == null) {
+				throw new UsernameNotFoundException("Usuario no existe.");
+			}
+			
+			List<? extends GrantedAuthority> roles = gestionDelegate.buscarTbDetalleUsuarioRoles(username);
+			usuario.setPerfiles(roles);
+			
+			verlog.debug("MyUserDetailsService.loadUserByUsername --> finalizado");
+			return usuario;
+		} catch (Exception ex) {
+			verlog.warn("MyUserDetailsService.loadUserByUsername", ex);
+			throw new UsernameNotFoundException("Error de Autenticacion");
+		}
+	}
 }

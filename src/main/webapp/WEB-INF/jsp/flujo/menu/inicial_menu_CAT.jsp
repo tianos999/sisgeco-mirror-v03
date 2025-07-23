@@ -13,25 +13,25 @@
             <img class="image_tab" src="resources/imagenes/casa_16x16.png">CATASTRO
         </a>
         <ul>
-            <security:authorize access="hasAnyRole('PERFIL_CAT_ADMFAC')">
+            <security:authorize access="hasAnyAuthority('PERFIL_CAT_ADMFAC')">
                 <li class="clSMn">
                     <a>ADMINISTRAR FACTIBILIDAD</a>
-                    <ul><security:authorize access="hasAnyRole('PERFIL_CAT_EMITFORFAC')">
+                    <ul><security:authorize access="hasAnyAuthority('PERFIL_CAT_EMITFORFAC')">
                             <li class="clIMn">
                                 <a><input type='button' class='btnLink txtLabel' onclick="crearTabNuevo('accionEmitirFormatoFactibilidad', this.value, AREA.CATASTRO); return false;" value='EMITIR FORMATO FACTIBILIDAD'></a>
                             </li>
                         </security:authorize>
-                        <security:authorize access="hasAnyRole('PERFIL_CAT_REGFACPRE')">
+                        <security:authorize access="hasAnyAuthority('PERFIL_CAT_REGFACPRE')">
                             <li class="clIMn">
                                 <a><input type='button' class='btnLink txtLabel' onclick="crearTabNuevo('accionAsignarFactibilidadAPredio', this.value, AREA.CATASTRO); return false;" value='ASIGNAR FACTIBILIDAD A PREDIO'></a>
                             </li>
                         </security:authorize>
-                        <security:authorize access="hasAnyRole('PERFIL_CAT_AUTORIZAR_ANULACION_FACTIBILIDAD')">
+                        <security:authorize access="hasAnyAuthority('PERFIL_CAT_AUTORIZAR_ANULACION_FACTIBILIDAD')">
                             <li class="clIMn">
                                 <a><input type='button' class='btnLink txtLabel' onclick="crearTabNuevo('accionAutorizarAnulacionFactibilidad', this.value, AREA.CATASTRO); return false;" value='AUTORIZAR ANULACI&Oacute;N DE FACTIBILIDAD'></a>
                             </li>
                         </security:authorize>
-                        <security:authorize access="hasAnyRole('PERFIL_CAT_ANULAR_FACTIBILIDAD')">
+                        <security:authorize access="hasAnyAuthority('PERFIL_CAT_ANULAR_FACTIBILIDAD')">
                             <li class="clIMn">
                                 <a><input type='button' class='btnLink txtLabel' onclick="crearTabNuevo('accionAnularFactibilidad', this.value, AREA.CATASTRO); return false;" value='ANULAR FACTIBILIDAD'></a>
                             </li>
@@ -61,7 +61,7 @@
                     </ul>
                 </li>
             </security:authorize>
-            <security:authorize access="hasAnyRole('PERFIL_CAT_ADMSUM')">
+            <security:authorize access="hasAnyAuthority('PERFIL_CAT_ADMSUM')">
                 <li class="clSMn">
                     <a>ADMINISTRAR SUMINISTROS</a>
                     <ul>
@@ -75,7 +75,7 @@
                                 <a><input type='button' class='btnLink txtLabel' onclick="crearTabNuevo('accionRegistrarSuministroReclamo', this.value); return false;" value='REGISTRAR NUEVO SUMINISTRO POR RECLAMO'></a>
                             </li>
                         </security:authorize>
-                        <security:authorize access="hasAnyRole('PERFIL_CAT_ADMCON','PERFIL_CAT_MODCONFISSUM')">
+                        <security:authorize access="hasAnyAuthority('PERFIL_CAT_ADMCON','PERFIL_CAT_MODCONFISSUM')">
                             <li class="clIMn">
                                 <a><input type='button' class='btnLink txtLabel' onclick="crearTabNuevo('accionAdministrarAguaDesague', this.value); return false;" value='ADMINISTRAR CONEXIONES FISICAS'></a>
                             </li>
@@ -85,7 +85,7 @@
                                 <a><input type='button' class='btnLink txtLabel' onclick="crearTabNuevo('accionAdministrarUnidadUso', this.value); return false;" value='ADMINISTRAR UNIDADES DE USO'></a>
                             </li>
                         </security:authorize>
-                        <security:authorize access="hasAnyRole('PERFIL_CAT_ADMUSUSUM','PERFIL_CAT_REGRESSUM')">
+                        <security:authorize access="hasAnyAuthority('PERFIL_CAT_ADMUSUSUM','PERFIL_CAT_REGRESSUM')">
                             <li class="clIMn">
                                 <a><input type='button' class='btnLink txtLabel' onclick="crearTabNuevo('accionAdministrarSumiUsuario', this.value); return false;" value='ADMINISTRAR RESPONSABLES'></a>
                             </li>
@@ -250,19 +250,19 @@
                 <li class="clSMn">
                     <a>SOLICITUDES</a>
                     <ul>
-                        <security:authorize access="hasAnyRole('PERFIL_CAT_CONSOL','PERFIL_CAT_ATESOL')">
+                        <security:authorize access="hasAnyAuthority('PERFIL_CAT_CONSOL','PERFIL_CAT_ATESOL')">
                             <li class="clIMn">
                                 <a><input type='button' class='btnLink txtLabel' onclick="crearTabNuevo('accionMonitorearAvanceSolicitudes', this.value, AREA.CATASTRO);
                                         return false;" value='MONITOREAR AVANCE DE SOLICITUDES'/></a>
                             </li>
                         </security:authorize>
-                        <security:authorize access="hasAnyRole('PERFIL_CAT_ATESOL')">
+                        <security:authorize access="hasAnyAuthority('PERFIL_CAT_ATESOL')">
                             <li class="clIMn">
                                 <a><input type='button' class='btnLink txtLabel' onclick="crearTabNuevo('accionDerivarSolicitudes', this.value, AREA.CATASTRO);
                                         return false;" value='DERIVAR SOLICITUDES'></a>
                             </li>
                         </security:authorize>
-                        <security:authorize access="hasAnyRole('PERFIL_CAT_RESCAMTIT')">
+                        <security:authorize access="hasAnyAuthority('PERFIL_CAT_RESCAMTIT')">
                             <li class="clIMn">
                                 <a><input type='button' class='btnLink txtLabel' onclick="crearTabNuevo('accionRespuestaCambioTitular', this.value, AREA.CATASTRO);
                                         return false;" value='RESPUESTA CAMBIO TITULAR'></a>

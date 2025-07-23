@@ -9,21 +9,21 @@
 <!DOCTYPE html>
 <security:authorize access="hasAuthority('PERFIL_CAT')">
     <script src="resources/js/funcionesAjaxCatastro.js?1.0.9" type="text/javascript"></script>
-    <security:authorize access="hasAnyRole('PERFIL_CAT_ADMSUM')">
+    <security:authorize access="hasAnyAuthority('PERFIL_CAT_ADMSUM')">
         <security:authorize access="hasAuthority('PERFIL_CAT_REGSUM')">
             <script src="resources/js/jsp/cat_registrarSuministroInicial.js?1.0.9" type="text/javascript"></script>
             <script src="resources/js/jsp/cat_registrarSuministro.js?1.0.9" type="text/javascript"></script>
             <script src="resources/js/jsp/cat_registrarSuministroPredio.js?1.0.9" type="text/javascript"></script>
             <script src="resources/js/jsp/cat_registrarSuministroReclamo.js?1.0.9" type="text/javascript"></script>
         </security:authorize>
-        <security:authorize access="hasAnyRole('PERFIL_CAT_ADMCON','PERFIL_CAT_MODCONFISSUM')">
+        <security:authorize access="hasAnyAuthority('PERFIL_CAT_ADMCON','PERFIL_CAT_MODCONFISSUM')">
             <script src="resources/js/jsp/cat_adminAguaDesague.js?1.0.9" type="text/javascript"></script> 
         </security:authorize>
         <security:authorize access="hasAuthority('PERFIL_CAT_ADMUNIUSO')">
             <script src="resources/js/jsp/cat_adminUnidadUso.js?1.0.9" type="text/javascript"></script>
             <script src="resources/js/jsp/cat_adminUnidadUsoDetalle.js?1.0.9" type="text/javascript"></script>
         </security:authorize>
-        <security:authorize access="hasAnyRole('PERFIL_CAT_ADMUSUSUM','PERFIL_CAT_REGRESSUM')">
+        <security:authorize access="hasAnyAuthority('PERFIL_CAT_ADMUSUSUM','PERFIL_CAT_REGRESSUM')">
             <script src="resources/js/jsp/cat_adminSumiUsuario.js?1.0.9" type="text/javascript"></script>
             <script src="resources/js/jsp/cat_adminSumiUsuarioDetalle.js?1.0.9" type="text/javascript"></script>
         </security:authorize>
@@ -87,23 +87,23 @@
             <script src="resources/js/jsp/cat_mantenimientoSuministroSubsidiado.js?1.0.9" type="text/javascript"></script>
             <script src="resources/js/jsp/cat_mantenimientoSuministroSubsidiadoDetalle.js?1.0.9" type="text/javascript"></script>
         </security:authorize>  
-        <security:authorize access="hasAnyRole('PERFIL_CAT_ANULAR_SUMINISTRO_SUBSIDIADO')">
+        <security:authorize access="hasAnyAuthority('PERFIL_CAT_ANULAR_SUMINISTRO_SUBSIDIADO')">
             <script src="resources/js/jsp/cat_anularSuministroSubsidiado.js?1.0.9" type="text/javascript"></script>
         </security:authorize>       
     </security:authorize>
     <security:authorize access="hasAuthority('PERFIL_CAT_RESCAMTIT')">
         <script src="resources/js/jsp/cat_respuestaCambioTitular.js?1.0.9" type="text/javascript"></script>
     </security:authorize>
-    <security:authorize access="hasAnyRole('PERFIL_CAT_REGFACPRE')">
+    <security:authorize access="hasAnyAuthority('PERFIL_CAT_REGFACPRE')">
         <script src="resources/js/jsp/cat_asignarFactibilidadAPredio.js?1.0.9" type="text/javascript"></script>
     </security:authorize>            
-    <security:authorize access="hasAnyRole('PERFIL_CAT_AUTORIZAR_ANULACION_FACTIBILIDAD')">
+    <security:authorize access="hasAnyAuthority('PERFIL_CAT_AUTORIZAR_ANULACION_FACTIBILIDAD')">
         <script src="resources/js/jsp/cat_autorizarAnulacionFactibilidad.js?1.0.9" type="text/javascript"></script>
     </security:authorize>            
-    <security:authorize access="hasAnyRole('PERFIL_CAT_ANULAR_FACTIBILIDAD')">
+    <security:authorize access="hasAnyAuthority('PERFIL_CAT_ANULAR_FACTIBILIDAD')">
         <script src="resources/js/jsp/cat_anularFactibilidad.js?1.0.9" type="text/javascript"></script>
     </security:authorize>            
-    <security:authorize access="hasAnyRole('PERFIL_CAT_EMITFORFAC')">
+    <security:authorize access="hasAnyAuthority('PERFIL_CAT_EMITFORFAC')">
         <script src="resources/js/jsp/cat_emitirFormatoFactibilidad.js?1.0.9" type="text/javascript"></script>
     </security:authorize>
     <security:authorize access="hasAuthority('PERFIL_CAT_ADMDOC')">

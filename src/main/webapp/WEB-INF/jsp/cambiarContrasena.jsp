@@ -36,7 +36,7 @@
                 <tr><td align="left"  width="50%" style="font-size: 14px;">Contrase&ntilde;a</td><td ><input type='password' autocomplete="off" id="contrasena_actual" size="40"  onkeydown="return permiteOnkeyDown(event, 'num_car')" maxlength="40" /></td></tr>
                 <tr><td align="left" style="font-size: 14px;">Confirmar Contrase&ntilde;a</td><td ><input type='password' autocomplete="off" id="contrasena_nueva" size="40" maxlength="40" onkeydown="return permiteOnkeyDown(event, 'num_car')" /></td></tr>
                 <tr><td colspan="2" align="center">
-                        <security:authorize access="hasAnyRole('PERFIL_SISGECO','PERFIL_ADMUSU') ">
+                        <security:authorize access="hasAnyAuthority('PERFIL_SISGECO','PERFIL_ADMUSU') ">
                             <input name="btnContinuar" id="btnContinuar" type="button" value="Iniciar Sesion"/> 
                         </security:authorize>
                         <input type="button" id="btnCambiar" name="btnCambiar"   value="Cambiar Contrasena"/>

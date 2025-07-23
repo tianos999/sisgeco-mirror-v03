@@ -7,7 +7,7 @@
 <%@page contentType="text/html" pageEncoding="windows-1252"%>
 <%@taglib prefix="security" uri="http://www.springframework.org/security/tags" %>
 <!DOCTYPE html>
-<security:authorize access="hasAnyRole('PERFIL_OTASS')">
+<security:authorize access="hasAnyAuthority('PERFIL_OTASS')">
     <security:authorize access="hasAuthority('PERFIL_OTASS_GENERAR_CARTAS_NOTIFICACION')">
             <script src="resources/js/jsp/ota_generarCartasNotificacion.js?1.0.9" type="text/javascript"></script>
         </security:authorize>

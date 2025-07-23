@@ -12,9 +12,11 @@ import org.apache.commons.codec.binary.Base64;
 import org.apache.commons.lang.SerializationUtils;
 import org.apache.commons.lang.StringUtils;
 import org.hibernate.Session;
+import org.hibernate.Transaction;
 import org.hibernate.type.StandardBasicTypes;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
+import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.multipart.MultipartFile;
 
@@ -23,6 +25,7 @@ import comercial.entity.TbProvincia;
 import comercial.entity.TbSuministro;
 import comercial.helper.BASE64DecodedMultipartFile;
 import comercial.helper.Parametro;
+import comercial.helper.Sesion;
 import exceptions.ExceptionComercial;
 import helper.Fecha;
 import helper.Funciones;
@@ -102,7 +105,6 @@ public class OtassDAO implements OtassDAOLocal {
 	private EnviaMail mensajero;
 
 	// ================ APP ===========================
-
 	@Override
 	public void appOtassTest(Session s, Long numInscripcion, String longitud, String latitud, String idPersona,
 			String nombreCompleto, String observacion) throws Exception {
@@ -1479,7 +1481,6 @@ public class OtassDAO implements OtassDAOLocal {
 	}
 
 	// ======================= TbProyectoOtassAppInOut =======================
-
 	@Override
 	public void registrarAppInOut(Session s, String idPersona, String nombreCompleto, String idTipoMovimientoT,
 			String idCelular, String ipCelular, String modeloCelular, String versionSo, String observacion)
@@ -1503,7 +1504,6 @@ public class OtassDAO implements OtassDAOLocal {
 	}
 
 	// ======== TbProyectoOtassDocumentoSustento =======
-
 	@Override
 	public Ota_TableBeanBinding_Documento_Sustento registrarActualizarDocumentoSustento(Session s,
 			String registrarActualizar, Long idDocumentoSustento, Integer idTipoDocumentoSustentoT,
@@ -1872,14 +1872,18 @@ public class OtassDAO implements OtassDAOLocal {
 	// ================= TbProyectoOtassLog ============================
 
 	@Override
-	public void registrarOtassLog(Session s, Integer idTipoLogT, String nombreOpcion, String nombreTabla, Long idTabla,
-			String nombreFuncion, String valorAnterior, String valorActual, String url, String observacion,
-			String idPersona, String nombreCompleto) throws Exception {
+	public void registrarOtassLog(
+		Session s, Integer idTipoLogT, String nombreOpcion, String nombreTabla, Long idTabla,
+		String nombreFuncion, String valorAnterior, String valorActual, String url, String observacion,
+		String idPersona, String nombreCompleto) throws Exception {
+		
 		TbProyectoOtassLog tbProyectoOtassLog = new TbProyectoOtassLog(
-				Funciones.getSiguienteCorrelativoTabla(s, "TbProyectoOtassLog", "idLog"));
+			Funciones.getSiguienteCorrelativoTabla(s, "TbProyectoOtassLog", "idLog")
+		);
 		tbProyectoOtassLog.setIdTipoLogT(idTipoLogT);
-		tbProyectoOtassLog
-				.setDesTipoLogT(ServicioListas.descripcionIdObjetoTipo(servicioListas.getListaTipoLog(), idTipoLogT));
+		tbProyectoOtassLog.setDesTipoLogT(
+			ServicioListas.descripcionIdObjetoTipo(servicioListas.getListaTipoLog(), idTipoLogT)
+		);
 		tbProyectoOtassLog.setNombreOpcion(nombreOpcion);
 		tbProyectoOtassLog.setNombreTabla(nombreTabla);
 		tbProyectoOtassLog.setIdTtabla(idTabla);
@@ -1888,6 +1892,7 @@ public class OtassDAO implements OtassDAOLocal {
 		tbProyectoOtassLog.setValorActual(valorActual);
 		tbProyectoOtassLog.setUrl(url);
 		tbProyectoOtassLog.setObservacion(observacion);
+		
 		if (nombreOpcion.equals("APP")) {
 			tbProyectoOtassLog.setIdUsuario(idPersona);
 			tbProyectoOtassLog.setNombreCompleto(nombreCompleto);
@@ -1895,11 +1900,14 @@ public class OtassDAO implements OtassDAOLocal {
 			tbProyectoOtassLog.setIdUsuario(servicioUsuario.getDniUsuario());
 			tbProyectoOtassLog.setNombreCompleto(servicioUsuario.getNombreCompleto());
 		}
+		
 		tbProyectoOtassLog.setFechaRegistro(Calendar.getInstance().getTime());
 		s.saveOrUpdate(tbProyectoOtassLog); // save: guarda y actualiza
-		s.flush();
+		//s.flush();// TODO JAFETH -- Descomentar si se requiere que se guarde inmediatamente
+		// FLUSH tira el error: TransactionRequiredException: no transaction is in progress 
+		// VALIDAR, si es guardado en DataBase
 	}
-
+	
 	@Override
 	public String exportarArchivo(Session s, String idPersona, String nombreCompleto, Long idProyectoOtass,
 			String nombreArchivo, MultipartFile archivo) throws Exception {
@@ -1914,7 +1922,6 @@ public class OtassDAO implements OtassDAOLocal {
 	}
 
 	// ======== TbProyectoOtassSaldo =======
-
 	@Override
 	public Ota_TableBeanBinding_Saldo registrarActualizarSaldo(Session s, String registrarActualizar, Long idSaldo,
 			Integer idTipoSaldoT, Integer idTipoPersonalT, Integer idTipoBienServicioT, Long idProyectoOtassZonal,

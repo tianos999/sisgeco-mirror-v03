@@ -145,7 +145,7 @@
                                     <div id='plistPrbContrt' align="center"></div>
                                 </div>
                                 <p></p>
-                                <security:authorize access="hasAnyRole('PERFIL_CM_REGPRUCON')">
+                                <security:authorize access="hasAnyAuthority('PERFIL_CM_REGPRUCON')">
                                     <c:if test="${idMedMov !='null' && idMedMov !='-1' }">                                        
                                         <c:choose>
                                             <c:when test="${estMed =='01'}">
@@ -173,7 +173,7 @@
                                     <div id='plistMantenimiento' align="center"></div>
                                 </div>
                                 <p></p>
-                                <security:authorize access="hasAnyRole('PERFIL_CM_MODMED')">
+                                <security:authorize access="hasAnyAuthority('PERFIL_CM_MODMED')">
                                     <c:if test="${idMedMov !='null' && idMedMov !='-1' }">
                                         <c:choose>
                                             <c:when test="${estMed =='01'}">

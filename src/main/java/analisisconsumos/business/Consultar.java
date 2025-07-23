@@ -1,13 +1,8 @@
-/*
- * To change this template, choose Tools | Templates
- * and open the template in the editor.
- */
 package analisisconsumos.business;
 
 import java.util.List;
 
 import org.hibernate.Session;
-import org.springframework.stereotype.Repository;
 import org.springframework.stereotype.Service;
 
 import analisisconsumos.dao.ConsultarDAOLocal;
@@ -16,24 +11,26 @@ import pojo.RegistroConsumoBean;
 
 @Service
 public class Consultar implements ConsultarLocal {
-
+	
+	ConsultarDAOLocal consultarDAOLocal;
+	
 	@Override
-	public List<RegistroConsumoBean> getHisConsPor(String per_ini, String per_fin, String nro_inscrip, int region,
-			int zona) {
+	public List<RegistroConsumoBean> getHisConsPor(
+		String per_ini, String per_fin, String nro_inscrip, int region, int zona) {
+		
 		Session s = null;
 		List<RegistroConsumoBean> lista = null;
+		
 		try {
 			s = Sesion.getSesionComercial();
 			lista = consultarDAOLocal.getHisConsPor(s, per_ini, per_fin, nro_inscrip, region, zona);
 		} finally {
 			Sesion.cerrarSession(s);
 		}
+		
 		return lista;
 	}
-
-//    public TbHistoricoConsumoDiario buscaTbHistoricoConsumoDiario( Object id ) {
-//        return consultarDAOLocal.buscaTbHistoricoConsumoDiario(id);
-//    }
+	
 	@Override
 	public String getIdMedidorCliente(String num_inscrip) {
 		Session s = null;
@@ -46,14 +43,13 @@ public class Consultar implements ConsultarLocal {
 		}
 		return cad;
 	}
-
+	
 	public ConsultarDAOLocal getConsultarDAOLocal() {
 		return consultarDAOLocal;
 	}
-
+	
 	public void setConsultarDAOLocal(ConsultarDAOLocal consultarDAOLocal) {
 		this.consultarDAOLocal = consultarDAOLocal;
 	}
-
-	ConsultarDAOLocal consultarDAOLocal;
+	
 }

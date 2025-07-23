@@ -13,23 +13,23 @@
             <img class="image_tab" src="resources/imagenes/recaudacion_16x16.png">RECAUDACI&Oacute;N
         </a>
         <ul>
-            <security:authorize access="hasAnyRole('PERFIL_REC_PAG','PERFIL_REC_RECFAC','PERFIL_REC_RECFACPAG','PERFIL_REC_RECFACCHE','PERFIL_REC_RECCOLPAG','PERFIL_REC_RECCOL','PERFIL_REC_NOT','PERFIL_REC_NOTPAG','PERFIL_REC_PROC_ARCHI_REC_BANC','PERFIL_REC_SANEAPAGO')">
+            <security:authorize access="hasAnyAuthority('PERFIL_REC_PAG','PERFIL_REC_RECFAC','PERFIL_REC_RECFACPAG','PERFIL_REC_RECFACCHE','PERFIL_REC_RECCOLPAG','PERFIL_REC_RECCOL','PERFIL_REC_NOT','PERFIL_REC_NOTPAG','PERFIL_REC_PROC_ARCHI_REC_BANC','PERFIL_REC_SANEAPAGO')">
                 <li class="clSMn">
                     <a>PAGOS</a>
                     <ul>
-                        <security:authorize access="hasAnyRole('PERFIL_REC_RECFAC_DEPRECATED','PERFIL_REC_RECFAC_DEPRECATED')">
+                        <security:authorize access="hasAnyAuthority('PERFIL_REC_RECFAC_DEPRECATED','PERFIL_REC_RECFAC_DEPRECATED')">
                             <li class="clIMn">
                                 <a><input type='button' class='btnLink txtLabel' onclick="crearTabNuevo('accionPagarFacturacion', this.value, '10');
                                                                         return false;" value='PAGAR RECIBO FACTURACI&Oacute;N'></a>
                             </li>
                         </security:authorize>
-                        <security:authorize access="hasAnyRole('PERFIL_REC_RECFAC','PERFIL_REC_RECFACPAG')">
+                        <security:authorize access="hasAnyAuthority('PERFIL_REC_RECFAC','PERFIL_REC_RECFACPAG')">
                             <li class="clIMn">
                                 <a><input type='button' class='btnLink txtLabel' onclick="crearTabNuevo('accionPagarRecibosFacturacionSuministro', this.value, '10');
                                                                         return false;" value='PAGAR RECIBOS FACTURACI&Oacute;N SUMINISTRO'></a>
                             </li>
                         </security:authorize>
-                        <security:authorize access="hasAnyRole('PERFIL_REC_RECFACCHE_DEPRECATED','PERFIL_REC_RECFACCHEPAG_DEPRECATED')">
+                        <security:authorize access="hasAnyAuthority('PERFIL_REC_RECFACCHE_DEPRECATED','PERFIL_REC_RECFACCHEPAG_DEPRECATED')">
                             <!--
                             <li class="clIMn">
                                 <a><input type='button' class='btnLink txtLabel' onclick="crearTabNuevo('accionPagarFacturacionCheque', this.value, '10');
@@ -37,19 +37,19 @@
                             </li>
                             -->
                         </security:authorize>
-                        <security:authorize access="hasAnyRole('PERFIL_REC_RECCOL','PERFIL_REC_RECCOLPAG')">
+                        <security:authorize access="hasAnyAuthority('PERFIL_REC_RECCOL','PERFIL_REC_RECCOLPAG')">
                             <li class="clIMn">
                                 <a><input type='button' class='btnLink txtLabel' onclick="crearTabNuevo('accionPagarRecibo', this.value, '10');
                                                                         return false;" value='PAGAR RECIBO COLATERAL'></a>
                             </li>
                         </security:authorize>
-                        <security:authorize access="hasAnyRole('PERFIL_REC_NOT','PERFIL_REC_NOTPAG')">
+                        <security:authorize access="hasAnyAuthority('PERFIL_REC_NOT','PERFIL_REC_NOTPAG')">
                             <li class="clIMn">
                                 <a><input type='button' class='btnLink txtLabel' onclick="crearTabNuevo('accionPagarNota', this.value, '10');
                                                                         return false;" value='PAGAR NOTA'></a>
                             </li>
                         </security:authorize>
-                        <security:authorize access="hasAnyRole('PERFIL_REC_SANEA','PERFIL_REC_SANEAPAGO')">
+                        <security:authorize access="hasAnyAuthority('PERFIL_REC_SANEA','PERFIL_REC_SANEAPAGO')">
                             <li class="clIMn">
                                 <a><input type='button' class='btnLink txtLabel' onclick="crearTabNuevo('accionPagarSaneamiento', this.value, '10');
                                                                         return false;" value='PAGAR RECIBO EN SANEAMIENTO'></a>
@@ -106,23 +106,23 @@
                     </ul>
                 </li>
             </security:authorize>
-            <security:authorize access="hasAnyRole('PERFIL_REC_PAG_DIG')">
+            <security:authorize access="hasAnyAuthority('PERFIL_REC_PAG_DIG')">
                 <li class="clSMn">
                     <a>PAGOS DIGITALES</a>
                     <ul>
-                        <security:authorize access="hasAnyRole('PERFIL_REC_MOD_AFILIACION_DEBITO_AUTOMATICO')">
+                        <security:authorize access="hasAnyAuthority('PERFIL_REC_MOD_AFILIACION_DEBITO_AUTOMATICO')">
                             <li class="clIMn">
                                 <a><input type='button' class='btnLink txtLabel' onclick="crearTabNuevo('accionModificarAfiliacionDebitoAutomatico', this.value, '10');
                                                                         return false;" value='MODIFICAR AFILIACI&Oacute;N D&Eacute;BITO AUTOM&Aacute;TICO'></a>
                             </li>
                         </security:authorize>
-                        <security:authorize access="hasAnyRole('PERFIL_REC_VER_PEDIDO_PAGO_WEB')">
+                        <security:authorize access="hasAnyAuthority('PERFIL_REC_VER_PEDIDO_PAGO_WEB')">
                             <li class="clIMn">
                                 <a><input type='button' class='btnLink txtLabel' onclick="crearTabNuevo('accionVerPedidoPagoWeb', this.value, '10');
                                                                         return false;" value='VER PEDIDO PAGO WEB'></a>
                             </li>
                         </security:authorize>
-                        <security:authorize access="hasAnyRole('PERFIL_REC_VER_PEDIDO_PAGO_QR')">
+                        <security:authorize access="hasAnyAuthority('PERFIL_REC_VER_PEDIDO_PAGO_QR')">
                             <li class="clIMn">
                                 <a><input type='button' class='btnLink txtLabel' onclick="crearTabNuevo('accionVerPedidoPagoQR', this.value, '10');
                                                                         return false;" value='VER PEDIDO PAGO QR'></a>
@@ -217,7 +217,7 @@
                     </ul>
                 </li>
             </security:authorize>
-            <security:authorize access="hasAnyRole('PERFIL_REC_ADMCIE')">
+            <security:authorize access="hasAnyAuthority('PERFIL_REC_ADMCIE')">
                 <li class="clSMn">
                     <a>CIERRE DIARIO DE CAJA</a>
                     <ul>
@@ -249,7 +249,7 @@
                     </ul>
                 </li>
             </security:authorize>
-            <security:authorize access="hasAnyRole('PERFIL_REC_ADMREAPCAJA')">
+            <security:authorize access="hasAnyAuthority('PERFIL_REC_ADMREAPCAJA')">
                 <li class="clSMn">
                     <a>REAPERTURA DE CAJA</a>
                     <ul>
@@ -268,7 +268,7 @@
                     </ul>
                 </li>
             </security:authorize>
-            <security:authorize access="hasAnyRole('PERFIL_REC_TICPAG')">
+            <security:authorize access="hasAnyAuthority('PERFIL_REC_TICPAG')">
                 <li class="clSMn">
                     <a>TICKETS DE PAGO</a>
                     <ul>
@@ -293,7 +293,7 @@
                     </ul>
                 </li>
             </security:authorize>
-            <security:authorize access="hasAnyRole('PERFIL_REC_DEPOSITOS')">
+            <security:authorize access="hasAnyAuthority('PERFIL_REC_DEPOSITOS')">
                 <li class="clSMn">
                     <a>DEP&Oacute;SITOS</a>
                     <ul>
@@ -397,19 +397,19 @@
                                                                         return false;" value='GENERAR ARCHIVO BANCO'></a>
                 </li>
             </security:authorize>
-            <security:authorize access="hasAnyRole('PERFIL_REC_IMPRIMIR_DUPLICADOS')">
+            <security:authorize access="hasAnyAuthority('PERFIL_REC_IMPRIMIR_DUPLICADOS')">
                 <li class="clIMn">
                     <a><input type='button' class='btnTr2 fg-myMenu-indicator' onclick="crearTabNuevo('accionDuplicadosRec', this.value, '10');
                                                                         return false;" value='DUPLICADOS RECAUDACION'></a>
                 </li>
             </security:authorize>
-            <security:authorize access="hasAnyRole('PERFIL_REC_CONSULTA_CIERRE_CAJAS')">
+            <security:authorize access="hasAnyAuthority('PERFIL_REC_CONSULTA_CIERRE_CAJAS')">
                 <li class="clIMn">
                     <a><input type='button' class='btnTr2 fg-myMenu-indicator' onclick="crearTabNuevo('accionConsultarCierresCajas', this.value, '10');
                                                                         return false;" value='CIERRE DE CAJAS'></a>
                 </li>
             </security:authorize>
-            <security:authorize access="hasAnyRole('PERFIL_REC_LIQDIA','PERFIL_REC_LIQDIAEJE')">
+            <security:authorize access="hasAnyAuthority('PERFIL_REC_LIQDIA','PERFIL_REC_LIQDIAEJE')">
                 <li class="clIMn">
                     <a><input type='button' class='btnTr2 fg-myMenu-indicator' onclick="crearTabNuevo('accionLiquidacionCaja', this.value, '10');
                                                                         return false;" value='LIQUIDACI&Oacute;N DIARIA'></a>

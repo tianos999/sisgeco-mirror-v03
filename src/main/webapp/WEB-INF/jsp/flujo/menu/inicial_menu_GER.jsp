@@ -7,7 +7,7 @@
 <%@page contentType="text/html" pageEncoding="windows-1252"%>
 <%@taglib prefix="security" uri="http://www.springframework.org/security/tags" %>
 <!DOCTYPE html>
-<security:authorize access="hasAnyRole('PERFIL_GER')">
+<security:authorize access="hasAnyAuthority('PERFIL_GER')">
     <li class="clMn">
         <a id="menuOI">
             <img class="image_tab" src="resources/imagenes/estadisticos_16x16.png">GERENCIAL

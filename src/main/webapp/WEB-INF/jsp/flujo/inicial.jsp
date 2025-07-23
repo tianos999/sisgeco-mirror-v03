@@ -61,9 +61,9 @@
 			$.jgrid.no_legacy_api = true;
 			$.jgrid.useJSON = true;
 			if ($.client.os === "Windows") {
-			    document.write('<style type="text/css">html,body,*{font-family: Helvetica;letter-spacing:0px}</style>');
+				document.write('<style type="text/css">html,body,*{font-family: Helvetica;letter-spacing:0px}</style>');
 			} else {
-			    document.write('<style type="text/css">html,body,*{font-family: Verdana, Arial, sans-serif;font-size:9px}</style>');
+				document.write('<style type="text/css">html,body,*{font-family: Verdana, Arial, sans-serif;font-size:9px}</style>');
 			}
 		</script>
 	</head>
@@ -82,177 +82,182 @@
 				</tr>
 			</table>
 		</header>
-	
-	<table id="tb_Contenido" align="center">
-        <tr><td colspan="3"><hr style="margin-top:1px;margin-bottom:1px;"></td></tr>
-        <tr>
-            <td class="tdIzq"><span style="color:#E6F2F6">
-            USUARIO : </span><strong><span style="color:#E6F2F6;" id="spnUsuarioLogueadoSisgeco">${usuarioLogueado}</span></strong>
-                <span style="color:#E6F2F6"> || PROVINCIA - DISTRITO: </span><strong><span style="color:#E6F2F6;">${usuarioDescProvincia} - ${usuarioZonal}</span></strong>
-                <span style="color:#E6F2F6"> || FECHA: </span><strong><span style="color:#E6F2F6;">${fechaActual.getFecha()} <span id="relojInicialSisgeco"></span></span></strong>
-                <input type="hidden" id="Dni_Usuario" name="Dni_Usuario" value="${usuarioLogueadoDNI}">
-                <input type="hidden" id="horaServAplicacion" value="${fechaActual.getHora()}"/>
-                <input type="hidden" id="minutosServAplicacion" value="${fechaActual.getMinuto()}"/>
-                <input type="hidden" id="segundosServAplicacion" value="${fechaActual.getSegundo()}"/>
-            </td>
-            <td class="tdDer"><a id="hrefcerrarsesion" href="salirsistema.htm">CERRAR SESI&Oacute;N</a></td>
-        </tr>
-        <tr></tr>
-        <tr><td colspan="3"><hr style="margin-top:1px;margin-bottom:1px;"></td></tr>
-        <tr>
-            <td id="td_Contenido" colspan="3" style="vertical-align:top">
-                <div id="tabs_procesos">
-                    <ul>
-                        <li><a id="tab_prin" href="#tab_prin_cont" >Contenido Principal</a></li>
-                    </ul>
-                    <div id="tab_prin_cont">
-                        <div id="contenidodinamico" align="center" style="height:750px">
-                            <table id="tb_saludo_logo">
-                                <tr>
-                                    <td colspan="3">
-                                        <p class="tdCent lbinfo4 lbsaludo">SISTEMA DE GESTI&Oacute;N COMERCIAL - SISGECO v1.1</p>
-                                        <p class="tdCent lbinfo4 lbsaludo">BIENVENIDO</p>
-                                    </td>
-                                </tr>
-                            </table>
-                            <security:authorize access="hasAnyRole('PERFIL_MAC_ADMIN_ALERTAS','PERFIL_CAT_ADMIN_ALERTAS','PERFIL_CM_ADMIN_ALERTAS','PERFIL_MED_ADMIN_ALERTAS','PERFIL_FAC_ADMIN_ALERTAS','PERFIL_COB_ADMIN_ALERTAS','PERFIL_CAS_ADMIN_ALERTAS','PERFIL_REC_ADMIN_ALERTAS')">
-                                <jsp:include page="presentacion.jsp" />
-                            </security:authorize>
-                        </div>
-                    </div>
-                </div>
-            </td>
-        </tr>
-    </table>
-    <footer>
-        <div align="center">
-            <b>SISTEMA COMERCIAL - &copy;Todos los derechos reservados EPS GRAU S.A.<br>PIURA - PER&Uacute;.<br> ${fechaActual.getAnio()}</b>
-        </div>
-    </footer>
-    <input id='idFlujo_Inicial' type="hidden" value="${flowExecutionUrl}">
-    <div id="vacio"></div>
-    <div id="refresco_cerrartab_cerrarventana_au" style="display: none">0</div>
-    <div id="dialogo-seleccionSuministro"></div>
-    <div id="dialogo-seleccionBaseEnVenta"></div>
-    <div id="dialogo-seleccionDocumento"></div>
-    <div id="dialogo-seleccionContrato"></div>
-    <div id="dialogo-seleccionCliente"></div>
-    <div id="dialogo-seleccionOficioRespuesta"></div>
-    <div id="dialogo-seleccionConvenio"></div>
-    <div id="dialogo-seleccionReciboFacturacion"></div>
-    <div id="dialogo-seleccionReciboColateral"></div>
-    <div id="dialogo-seleccionNotaPago"></div>
-    <div id="dialogo-seleccionAccionConImpedimetoSuministro"></div>
-    <div id="dialogo-seleccionTicket"></div>
-    <div id="dialogo-visorReciboFacturacion"></div>
-    <div id="dialogo-visorNota"></div>
-    <div id="dialogo-visorNotaCobranza"></div>
-    <div id="dialogo-visorConvenio"></div>
-    <div id="dialogo-informadoInfocorp"></div>
-    <div id="dialogo-seleccionGestionCobranza"></div>
-    <div id="div-notificaciones"></div>
-    <div id="dialogo-seleccionComprobantePago"></div>
-    <input id="hurlpadretodo" type="hidden">
-    <div id="dialog-redirect-sesion-terminada" style="display: none" title="LA SESSI&Oacute;N HA TERMINADO!"> <p align="center"><label id="msjCierre"></label></p> <p align="center"><strong>LA SESION HA TERMINADO</strong></p> </div>
-    <div id="dialog-sisgeco-ticketera" style="display: none" title="Sisgeco Ticketera"><label id="dialog-sisgeco-ticketera-mensaje"></label></div>
-        <security:authorize access="hasAnyRole('PERFIL_REC_PAG','PERFIL_REC_RECFAC','PERFIL_REC_RECFACPAG','PERFIL_REC_RECFACCHE','PERFIL_REC_RECCOLPAG','PERFIL_REC_RECCOL','PERFIL_REC_NOT','PERFIL_REC_NOTPAG','PERFIL_REC_PROC_ARCHI_REC_BANC','PERFIL_REC_SANEAPAGO','PERFIL_MAC_IMPTICCTACTE','PERFIL_REC_IMPRIMIR_DUPLICADOS')">
-        <div style="position: absolute;margin-top: -9999999px;margin-left: -99999px;">
-            <object name="imprenta" id="imprenta" type="application/x-java-applet" height="100" width="600">
-                <param name="code" value="Impresor.class" />
-                <param name="archive" value="imp/impa.jar" />
-                No se ha podido cargar el Applet de Impresi&oacute;n
-            </object>
-        </div>
-    </security:authorize>
-    <div id="div_cierre_sesion"></div>
-    <script type="text/javascript">
-        function disableF5(e) {
-            if ((e.which || e.keyCode) == 116) {
-                e.preventDefault();
-            }
-        }
-        $(document).on("keydown", disableF5);
-        arrancaInicial();
-        $("#hurlpadretodo").val(document.location.origin + "<%=request.getContextPath()%>");
-
-        $("#hrefcerrarsesion").click(function () {
-            $("#div_cierre_sesion").html("salir_enlace");
-        });
-
-        $(document).ready(function () {
-            iniciaRelojUsuario();
-            //SisgecoWs.initialize();
-        });
-        $(window).resize(function () {
-            //principalResponsive();
-        });
-        function principalResponsive() {
-            var ancho = $(window).width();
-            var alto = $(window).height();
-            var anchoLogin = 800;
-            var scala = (ancho - anchoLogin) / anchoLogin;
-            if (scala > 1.28) {
-                scala = 1.28;
-            } else if (scala < 1) {
-                scala = 1;
-            }
-            if ((anchoLogin * scala) <= 1024) {
-                $('body').css("transform", "scale(" + scala.toFixed(2) + ")");
-                $('body').css("margin-top", (((alto * scala) - alto) / 2).toFixed(0) + "px");
-            } else {
-                $('body').css("transform", "scale(1)");
-                $('body').css("margin-top", "0px");
-            }
-        }
-        //principalResponsive();
-        if (typeof window.event === 'undefined') {
-            document.onkeypress = function (e) {
-                var test_var = e.target.nodeName.toUpperCase();
-                if (e.target.type)
-                    var test_type = e.target.type.toUpperCase();
-                //var test_class = event.srcElement.class.toUpperCase();
-                if ((test_var === 'INPUT' && (test_type === 'TEXT' || test_type === 'NUMBER' || test_type === 'PASSWORD')) || test_var === 'TEXTAREA' /*|| test_class === 'CAMPOEDITABLE'*/) {
-                    return e.keyCode;
-                } else if (e.keyCode === 8) {
-                    e.preventDefault();
-                }
-            };
-        } else {
-            document.onkeydown = function () {
-                var test_var = event.srcElement.tagName.toUpperCase();
-                if (event.srcElement.type)
-                    var test_type = event.srcElement.type.toUpperCase();
-                //var test_class = event.srcElement.class.toUpperCase();
-                if ((test_var === 'INPUT' && test_type === 'TEXT' || test_type === 'NUMBER' || test_type === 'PASSWORD') || test_var === 'TEXTAREA' /*|| test_class === 'CAMPOEDITABLE'*/) {
-                    return event.keyCode;
-                } else if (event.keyCode === 8) {
-                    event.returnValue = false;
-                }
-            };
-        }
-        gotoHead();
-        $(window).ready(function () {
-            var uri = function () {
-                var query_string = {};
-                var query = window.location.search.substring(1);
-                var vars = query.split("&");
-                for (var i = 0; i < vars.length; i++) {
-                    var pair = vars[i].split("=");
-                    if (typeof query_string[pair[0]] === "undefined") {
-                        query_string[pair[0]] = pair[1];
-                    } else if (typeof query_string[pair[0]] === "string") {
-                        var arr = [query_string[pair[0]], pair[1]];
-                        query_string[pair[0]] = arr;
-                    } else {
-                        query_string[pair[0]].push(pair[1]);
-                    }
-                }
-                return query_string;
-            }();
-            if (uri.accion) {
-                $("input[onclick*='" + uri.accion + "']").click();
-            }
-        });
-    </script>
-</body>
+		
+		<table id="tb_Contenido" align="center">
+			<tr>
+				<td colspan="3"><hr style="margin-top:1px;margin-bottom:1px;"></td>
+			</tr>
+			<tr>
+				<td class="tdIzq"><span style="color:#E6F2F6">
+					USUARIO : </span><strong><span style="color:#E6F2F6;" id="spnUsuarioLogueadoSisgeco">${usuarioLogueado}</span></strong>
+					<span style="color:#E6F2F6"> || PROVINCIA - DISTRITO: </span><strong><span style="color:#E6F2F6;">${usuarioDescProvincia} - ${usuarioZonal}</span></strong>
+					<span style="color:#E6F2F6"> || FECHA: </span><strong><span style="color:#E6F2F6;">${fechaActual.getFecha()} <span id="relojInicialSisgeco"></span></span></strong>
+					<input type="hidden" id="Dni_Usuario" name="Dni_Usuario" value="${usuarioLogueadoDNI}">
+					<input type="hidden" id="horaServAplicacion" value="${fechaActual.getHora()}"/>
+					<input type="hidden" id="minutosServAplicacion" value="${fechaActual.getMinuto()}"/>
+					<input type="hidden" id="segundosServAplicacion" value="${fechaActual.getSegundo()}"/>
+				</td>
+				<td class="tdDer"><a id="hrefcerrarsesion" href="salirsistema.htm">CERRAR SESI&Oacute;N</a></td>
+			</tr>
+			<tr></tr>
+			<tr>
+				<td colspan="3"><hr style="margin-top:1px;margin-bottom:1px;"></td>
+			</tr>
+			<tr>
+				<td id="td_Contenido" colspan="3" style="vertical-align:top">
+					<div id="tabs_procesos">
+						<ul>
+							<li><a id="tab_prin" href="#tab_prin_cont" >Contenido Principal</a></li>
+						</ul>
+						<div id="tab_prin_cont">
+							<div id="contenidodinamico" align="center" style="height:750px">
+								<table id="tb_saludo_logo">
+									<tr>
+										<td colspan="3">
+										<p class="tdCent lbinfo4 lbsaludo">SISTEMA DE GESTI&Oacute;N COMERCIAL - SISGECO v1.1</p>
+										<p class="tdCent lbinfo4 lbsaludo">BIENVENIDO</p>
+									</td>
+									</tr>
+								</table>
+								<security:authorize access="hasAnyAuthority('PERFIL_MAC_ADMIN_ALERTAS','PERFIL_CAT_ADMIN_ALERTAS','PERFIL_CM_ADMIN_ALERTAS','PERFIL_MED_ADMIN_ALERTAS','PERFIL_FAC_ADMIN_ALERTAS','PERFIL_COB_ADMIN_ALERTAS','PERFIL_CAS_ADMIN_ALERTAS','PERFIL_REC_ADMIN_ALERTAS')">
+									<jsp:include page="presentacion.jsp" />
+								</security:authorize>
+							</div>
+						</div>
+					</div>
+				</td>
+			</tr>
+		</table>
+		
+		<footer>
+			<div align="center">
+				<b>SISTEMA COMERCIAL - &copy;Todos los derechos reservados EPS GRAU S.A.<br>PIURA - PER&Uacute;.<br> ${fechaActual.getAnio()}</b>
+			</div>
+		</footer>
+		<input id='idFlujo_Inicial' type="hidden" value="${flowExecutionUrl}">
+		<div id="vacio"></div>
+		<div id="refresco_cerrartab_cerrarventana_au" style="display: none">0</div>
+		<div id="dialogo-seleccionSuministro"></div>
+		<div id="dialogo-seleccionBaseEnVenta"></div>
+		<div id="dialogo-seleccionDocumento"></div>
+		<div id="dialogo-seleccionContrato"></div>
+		<div id="dialogo-seleccionCliente"></div>
+		<div id="dialogo-seleccionOficioRespuesta"></div>
+		<div id="dialogo-seleccionConvenio"></div>
+		<div id="dialogo-seleccionReciboFacturacion"></div>
+		<div id="dialogo-seleccionReciboColateral"></div>
+		<div id="dialogo-seleccionNotaPago"></div>
+		<div id="dialogo-seleccionAccionConImpedimetoSuministro"></div>
+		<div id="dialogo-seleccionTicket"></div>
+		<div id="dialogo-visorReciboFacturacion"></div>
+		<div id="dialogo-visorNota"></div>
+		<div id="dialogo-visorNotaCobranza"></div>
+		<div id="dialogo-visorConvenio"></div>
+		<div id="dialogo-informadoInfocorp"></div>
+		<div id="dialogo-seleccionGestionCobranza"></div>
+		<div id="div-notificaciones"></div>
+		<div id="dialogo-seleccionComprobantePago"></div>
+		<input id="hurlpadretodo" type="hidden">
+		<div id="dialog-redirect-sesion-terminada" style="display: none" title="LA SESSI&Oacute;N HA TERMINADO!"> <p align="center"><label id="msjCierre"></label></p> <p align="center"><strong>LA SESION HA TERMINADO</strong></p> </div>
+		<div id="dialog-sisgeco-ticketera" style="display: none" title="Sisgeco Ticketera"><label id="dialog-sisgeco-ticketera-mensaje"></label></div>
+		    <security:authorize access="hasAnyAuthority('PERFIL_REC_PAG','PERFIL_REC_RECFAC','PERFIL_REC_RECFACPAG','PERFIL_REC_RECFACCHE','PERFIL_REC_RECCOLPAG','PERFIL_REC_RECCOL','PERFIL_REC_NOT','PERFIL_REC_NOTPAG','PERFIL_REC_PROC_ARCHI_REC_BANC','PERFIL_REC_SANEAPAGO','PERFIL_MAC_IMPTICCTACTE','PERFIL_REC_IMPRIMIR_DUPLICADOS')">
+		    <div style="position: absolute;margin-top: -9999999px;margin-left: -99999px;">
+		        <object name="imprenta" id="imprenta" type="application/x-java-applet" height="100" width="600">
+		            <param name="code" value="Impresor.class" />
+		            <param name="archive" value="imp/impa.jar" />
+		            No se ha podido cargar el Applet de Impresi&oacute;n
+		        </object>
+		    </div>
+		</security:authorize>
+		<div id="div_cierre_sesion"></div>
+		<script type="text/javascript">
+		    function disableF5(e) {
+		        if ((e.which || e.keyCode) == 116) {
+		            e.preventDefault();
+		        }
+		    }
+		    $(document).on("keydown", disableF5);
+		    arrancaInicial();
+		    $("#hurlpadretodo").val(document.location.origin + "<%=request.getContextPath()%>");
+		
+		    $("#hrefcerrarsesion").click(function () {
+		        $("#div_cierre_sesion").html("salir_enlace");
+		    });
+		
+		    $(document).ready(function () {
+		        iniciaRelojUsuario();
+		        //SisgecoWs.initialize();
+		    });
+		    $(window).resize(function () {
+		        //principalResponsive();
+		    });
+		    function principalResponsive() {
+		        var ancho = $(window).width();
+		        var alto = $(window).height();
+		        var anchoLogin = 800;
+		        var scala = (ancho - anchoLogin) / anchoLogin;
+		        if (scala > 1.28) {
+		            scala = 1.28;
+		        } else if (scala < 1) {
+		            scala = 1;
+		        }
+		        if ((anchoLogin * scala) <= 1024) {
+		            $('body').css("transform", "scale(" + scala.toFixed(2) + ")");
+		            $('body').css("margin-top", (((alto * scala) - alto) / 2).toFixed(0) + "px");
+		        } else {
+		            $('body').css("transform", "scale(1)");
+		            $('body').css("margin-top", "0px");
+		        }
+		    }
+		    //principalResponsive();
+		    if (typeof window.event === 'undefined') {
+		        document.onkeypress = function (e) {
+		            var test_var = e.target.nodeName.toUpperCase();
+		            if (e.target.type)
+		                var test_type = e.target.type.toUpperCase();
+		            //var test_class = event.srcElement.class.toUpperCase();
+		            if ((test_var === 'INPUT' && (test_type === 'TEXT' || test_type === 'NUMBER' || test_type === 'PASSWORD')) || test_var === 'TEXTAREA' /*|| test_class === 'CAMPOEDITABLE'*/) {
+		                return e.keyCode;
+		            } else if (e.keyCode === 8) {
+		                e.preventDefault();
+		            }
+		        };
+		    } else {
+		        document.onkeydown = function () {
+		            var test_var = event.srcElement.tagName.toUpperCase();
+		            if (event.srcElement.type)
+		                var test_type = event.srcElement.type.toUpperCase();
+		            //var test_class = event.srcElement.class.toUpperCase();
+		            if ((test_var === 'INPUT' && test_type === 'TEXT' || test_type === 'NUMBER' || test_type === 'PASSWORD') || test_var === 'TEXTAREA' /*|| test_class === 'CAMPOEDITABLE'*/) {
+		                return event.keyCode;
+		            } else if (event.keyCode === 8) {
+		                event.returnValue = false;
+		            }
+		        };
+		    }
+		    gotoHead();
+		    $(window).ready(function () {
+		        var uri = function () {
+		            var query_string = {};
+		            var query = window.location.search.substring(1);
+		            var vars = query.split("&");
+		            for (var i = 0; i < vars.length; i++) {
+		                var pair = vars[i].split("=");
+		                if (typeof query_string[pair[0]] === "undefined") {
+		                    query_string[pair[0]] = pair[1];
+		                } else if (typeof query_string[pair[0]] === "string") {
+		                    var arr = [query_string[pair[0]], pair[1]];
+		                    query_string[pair[0]] = arr;
+		                } else {
+		                    query_string[pair[0]].push(pair[1]);
+		                }
+		            }
+		            return query_string;
+		        }();
+		        if (uri.accion) {
+		            $("input[onclick*='" + uri.accion + "']").click();
+		        }
+		    });
+		</script>
+	</body>
 </html>

@@ -29,25 +29,25 @@
                                         return false;" value='ADMINISTRAR MEDIDOR'></a>
                             </li>
                         </security:authorize>
-                        <security:authorize access="hasAnyRole('PERFIL_CM_VERIFINICIAL')">
+                        <security:authorize access="hasAnyAuthority('PERFIL_CM_VERIFINICIAL')">
                             <li class="clIMn">
                                 <a><input type='button' class='btnLink txtLabel' onclick="crearTabNuevo('accionVerificacionInicial', this.value);
                                     return false;" value='VERIFICACI&Oacute;N INICIAL'></a>
                             </li>
                         </security:authorize>
-                        <security:authorize access="hasAnyRole('PERFIL_CM_VERIFPOSTERIOR')">
+                        <security:authorize access="hasAnyAuthority('PERFIL_CM_VERIFPOSTERIOR')">
                             <li class="clIMn">
                                 <a><input type='button' class='btnLink txtLabel' onclick="crearTabNuevo('accionVerificacionPosterior', this.value);
                                     return false;" value='VERIFICACI&Oacute;N POSTERIOR'></a>
                             </li>
                         </security:authorize>
-                        <security:authorize access="hasAnyRole('PERFIL_CM_REGPRUCONMAS')">
+                        <security:authorize access="hasAnyAuthority('PERFIL_CM_REGPRUCONMAS')">
                             <li class="clIMn">
                                 <a><input type='button' class='btnLink txtLabel' onclick="crearTabNuevo('accionPruebaContrastacionMasivo', this.value);
                                         return false;" value='PRUEBAS CONTRASTACI&Oacute;N MASIVO'></a>
                             </li>
                         </security:authorize>
-                        <security:authorize access="hasAnyRole('PERFIL_CM_ENVMEDLAB')">
+                        <security:authorize access="hasAnyAuthority('PERFIL_CM_ENVMEDLAB')">
                             <li class="clIMn">
                                 <a><input type='button' class='btnLink txtLabel' onclick="crearTabNuevo('accionEnviarMedidorLaboratorio', this.value);
                                         return false;" value='ENVIAR MEDIDOR A LABORATORIO'></a>
@@ -177,13 +177,13 @@
                 <li class="clSMn">
                     <a>SOLICITUDES</a>
                     <ul>
-                        <security:authorize access="hasAnyRole('PERFIL_CM_DERIVARSOL')">
+                        <security:authorize access="hasAnyAuthority('PERFIL_CM_DERIVARSOL')">
                             <li class="clIMn">
                                 <a><input type='button' class='btnLink txtLabel' onclick="crearTabNuevo('accionDerivarSolicitudes', this.value, AREA.MEDIDORES);
                                         return false;" value='DERIVAR SOLICITUDES'></a>
                             </li>
                         </security:authorize>
-                        <security:authorize access="hasAnyRole('PERFIL_CM_CONSOL')">
+                        <security:authorize access="hasAnyAuthority('PERFIL_CM_CONSOL')">
                             <li class="clIMn">
                                 <a><input type='button' class='btnLink txtLabel' onclick="crearTabNuevo('accionMonitorearAvanceSolicitudes', this.value, AREA.MEDIDORES);
                                         return false;" value='MONITOREAR AVANCE DE SOLICITUDES'/></a>
@@ -192,7 +192,7 @@
                     </ul>
                 </li>
             </security:authorize>    
-            <security:authorize access="hasAnyRole('PERFIL_CM_MANTAB')">
+            <security:authorize access="hasAnyAuthority('PERFIL_CM_MANTAB')">
                 <li class="clSMn">
                     <a>MANTENIMIENTO DE TABLAS</a>
                     <ul>

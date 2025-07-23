@@ -17,37 +17,37 @@
                 <li class="clSMn">
                     <a>PROGRAMA CORTES</a>
                     <ul>
-                        <security:authorize access="hasAnyRole('PERFIL_COB_PROCORGENSIMPLE')">
+                        <security:authorize access="hasAnyAuthority('PERFIL_COB_PROCORGENSIMPLE')">
                             <li class="clIMn">
                                 <a><input type='button' class='btnLink txtLabel' onclick="crearTabNuevo('accionGenerarProgramaCortesSimple', this.value, AREA.COBRANZA);
                                         return false;" value='GENERAR PROGRAMA CORTES SIMPLE DE AGUA'></a>
                             </li>
                         </security:authorize>
-                        <security:authorize access="hasAnyRole('PERFIL_COB_PROCORGENDRASTICO')">
+                        <security:authorize access="hasAnyAuthority('PERFIL_COB_PROCORGENDRASTICO')">
 <!--                            <li class="clIMn">
                                 <a><input type='button' class='btnLink txtLabel' onclick="crearTabNuevo('accionGenerarProgramaCortesDrastico', this.value, AREA.COBRANZA);
                                     return false;" value='GENERAR PROGRAMA CORTES DR&Aacute;STICO DE AGUA'></a>
                             </li>-->
                         </security:authorize>
-                        <security:authorize access="hasAnyRole('PERFIL_COB_PROCORGENDESAGUE')">
+                        <security:authorize access="hasAnyAuthority('PERFIL_COB_PROCORGENDESAGUE')">
                             <li class="clIMn">
                                 <a><input type='button' class='btnLink txtLabel' onclick="crearTabNuevo('accionGenerarProgramaCortesDesague', this.value, AREA.COBRANZA);
                                     return false;" value='GENERAR PROGRAMA CORTES DE DESAG&Uuml;E'></a>
                             </li>
                         </security:authorize>
-                        <security:authorize access="hasAnyRole('PERFIL_COB_PROCORGENMANUAL')">
+                        <security:authorize access="hasAnyAuthority('PERFIL_COB_PROCORGENMANUAL')">
                             <li class="clIMn">
                                 <a><input type='button' class='btnLink txtLabel' onclick="crearTabNuevo('accionGenerarProgramaCortesManual', this.value, AREA.COBRANZA);
                                         return false;" value='GENERAR PROGRAMA CORTES MANUAL'></a>
                             </li>
                         </security:authorize>
-                        <security:authorize access="hasAnyRole('PERFIL_COB_PROCORGENMANUALPORARCHIVO')">
+                        <security:authorize access="hasAnyAuthority('PERFIL_COB_PROCORGENMANUALPORARCHIVO')">
                             <li class="clIMn">
                                 <a><input type='button' class='btnLink txtLabel' onclick="crearTabNuevo('accionGenerarProgramaCortesManualPorArchivo', this.value, AREA.COBRANZA);
                                         return false;" value='GENERAR PROGRAMA CORTES POR ARCHIVO'></a>
                             </li>
                         </security:authorize>
-                        <security:authorize access="hasAnyRole('PERFIL_COB_PROCORSEG')">
+                        <security:authorize access="hasAnyAuthority('PERFIL_COB_PROCORSEG')">
                             <li class="clIMn">
                                 <a><input type='button' class='btnLink txtLabel' onclick="crearTabNuevo('accionSeguimientoProgramaCortes', this.value, AREA.COBRANZA);
                                         return false;" value='SEGUIMIENTO PROGRAMA CORTES'></a>
@@ -60,19 +60,19 @@
                 <li class="clSMn">
                     <a>PROGRAMA LEVANTAMIENTOS</a>
                     <ul>
-                        <security:authorize access="hasAnyRole('PERFIL_COB_PROLEVANTAMIENTOAGUA')">
+                        <security:authorize access="hasAnyAuthority('PERFIL_COB_PROLEVANTAMIENTOAGUA')">
                             <li class="clIMn">
                                 <a><input type='button' class='btnLink txtLabel' onclick="crearTabNuevo('accionGenerarProgramaLevantamientoAgua', this.value, AREA.COBRANZA);
                                         return false;" value='GENERAR PROGRAMA LEVANTAMIENTOS DE AGUA'></a>
                             </li>
                         </security:authorize>
-                        <security:authorize access="hasAnyRole('PERFIL_COB_PROLEVANTAMIENTODESAGUE')">
+                        <security:authorize access="hasAnyAuthority('PERFIL_COB_PROLEVANTAMIENTODESAGUE')">
                             <li class="clIMn">
                                 <a><input type='button' class='btnLink txtLabel' onclick="crearTabNuevo('accionGenerarProgramaLevantamientoAlcantarillado', this.value, AREA.COBRANZA);
                                     return false;" value='GENERAR PROGRAMA LEVANTAMIENTOS DE ALCANTARILLADO'></a>
                             </li>
                         </security:authorize>
-                        <security:authorize access="hasAnyRole('PERFIL_COB_PROLEVANTAMIENTOMANUAL')">
+                        <security:authorize access="hasAnyAuthority('PERFIL_COB_PROLEVANTAMIENTOMANUAL')">
                             <li class="clIMn">
                                 <a><input type='button' class='btnLink txtLabel' onclick="crearTabNuevo('accionGenerarProgramaLevantamientoManual', this.value, AREA.COBRANZA);
                                     return false;" value='GENERAR PROGRAMA LEVANTAMIENTOS MANUAL'></a>
@@ -273,7 +273,7 @@
                     </ul>
                 </li>
             </security:authorize>
-            <security:authorize access="hasAnyRole('PERFIL_COB_ADMPROJUD','PERFIL_COB_PROJUD','PERFIL_COB_REPPROJUD')">
+            <security:authorize access="hasAnyAuthority('PERFIL_COB_ADMPROJUD','PERFIL_COB_PROJUD','PERFIL_COB_REPPROJUD')">
                 <li class="clSMn">
                     <a>JUDICIALES</a>
                     <ul>

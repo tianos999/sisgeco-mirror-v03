@@ -13,11 +13,11 @@
             <img class="image_tab" src="resources/imagenes/operaciones_16x16.png">COORDINACI&Oacute;N DE REDES
         </a>
         <ul>
-            <security:authorize access="hasAnyRole('PERFIL_OPE_ADMFAC')">
+            <security:authorize access="hasAnyAuthority('PERFIL_OPE_ADMFAC')">
                 <li class="clSMn">
                     <a>ADMINISTRAR FACTIBILIDAD</a>
                     <ul>
-                        <security:authorize access="hasAnyRole('PERFIL_OPE_REGFAC')">
+                        <security:authorize access="hasAnyAuthority('PERFIL_OPE_REGFAC')">
                             <li class="clIMn">
                                 <a><input type='button' class='btnLink txtLabel' onclick="crearTabNuevo('accionRegistrarFactibilidad', this.value, AREA.COORDINACION_REDES);
                                         return false;" value='REGISTRAR FACTIBILIDAD'></a>
