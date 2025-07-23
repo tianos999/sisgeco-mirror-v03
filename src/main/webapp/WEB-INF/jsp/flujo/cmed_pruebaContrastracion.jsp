@@ -218,7 +218,7 @@
                             <tbody>
                                 <tr >
                                     <td class="tdCent">
-                                    <security:authorize access="hasAnyRole('PERFIL_CM_REGPRUCON')">
+                                    <security:authorize access="hasAnyAuthority('PERFIL_CM_REGPRUCON')">
                                         <button type="button" id="btnGuardarPC" name="btnGuardarPC" title="Guardar Prueba de Contrastación" >GUARDAR</button>
                                         <button type="button" id="btnEliminarPC" name="btnEliminarPC"  title="Eliminar Prueba de Contrastación" >ELIMINAR</button>
                                     </security:authorize>

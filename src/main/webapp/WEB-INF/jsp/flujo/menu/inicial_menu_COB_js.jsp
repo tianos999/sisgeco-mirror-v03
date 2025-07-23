@@ -94,11 +94,11 @@
         <script src="resources/js/jsp/cob_asignarTasasCategoriaConvenio.js?1.0.9" type="text/javascript"></script>
     </security:authorize>
 
-    <security:authorize access="hasAnyRole('PERFIL_COB_MANCART')">
+    <security:authorize access="hasAnyAuthority('PERFIL_COB_MANCART')">
         <script src="resources/js/jsp/cob_mantenimientoCartera.js?1.0.9" ></script>
     </security:authorize>
 
-    <security:authorize access="hasAnyRole('PERFIL_COB_ADMPROJUD','PERFIL_COB_PROJUD','PERFIL_COB_REPPROJUD')">
+    <security:authorize access="hasAnyAuthority('PERFIL_COB_ADMPROJUD','PERFIL_COB_PROJUD','PERFIL_COB_REPPROJUD')">
         <security:authorize access="hasAuthority('PERFIL_COB_PROJUD')">
             <script src="resources/js/jsp/cob_administracionProcesosJudiciales.js?1.0.9" ></script>
         </security:authorize>

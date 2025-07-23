@@ -11,7 +11,7 @@ Author     : USUARIO
 <security:authorize access="hasAuthority('PERFIL_MAC')">
 	
 	<security:authorize access="hasAuthority('PERFIL_MAC_INGSOL')">
-		<security:authorize access="hasAnyRole('PERFIL_MAC_INGSOLACCSER','PERFIL_MAC_INGSOLSERVFACT')"></security:authorize>
+		<security:authorize access="hasAnyAuthority('PERFIL_MAC_INGSOLACCSER','PERFIL_MAC_INGSOLSERVFACT')"></security:authorize>
 		<security:authorize access="hasAuthority('PERFIL_MAC_INGSOLSERVFACT')">
 			<script src="resources/js/jsp/mac_ingresoSolicitudServicioFactInicial.js?1.0.9" type="text/javascript"></script>
 			<script src="resources/js/jsp/mac_ingresoSolicitudServicioFact.js?1.0.9" type="text/javascript"></script>
@@ -43,7 +43,7 @@ Author     : USUARIO
 		<security:authorize access="hasAuthority('PERFIL_MAC_CONSOLSER')">
 			<script src="resources/js/jsp/mac_confirmarSolicitudServicio.js?1.0.9" type="text/javascript"></script>
 		</security:authorize>
-		<security:authorize access="hasAnyRole('PERFIL_MAC_SOLDOCADJ','PERFIL_MAC_SOLMODDOCAJU')">
+		<security:authorize access="hasAnyAuthority('PERFIL_MAC_SOLDOCADJ','PERFIL_MAC_SOLMODDOCAJU')">
 			<script src="resources/js/jsp/mac_solDocAdjuntos.js?1.0.9" type="text/javascript"></script>
 		</security:authorize>
 	</security:authorize>
@@ -64,10 +64,10 @@ Author     : USUARIO
 		<security:authorize access="hasAuthority('PERFIL_MAC_ANULAR_OFICIORPTA')">
 			<script src="resources/js/jsp/mac_anularOficioRpta.js?1.0.9" type="text/javascript"></script>
 		</security:authorize>
-		<security:authorize access="hasAnyRole('PERFIL_MAC_SIMULADOR_PRESUPUESTO_CONEXION')">
+		<security:authorize access="hasAnyAuthority('PERFIL_MAC_SIMULADOR_PRESUPUESTO_CONEXION')">
 			<script src="resources/js/jsp/mac_simuladorPresupuestoConexion.js?1.0.9" type="text/javascript"></script>
 		</security:authorize> 
-		<security:authorize access="hasAnyRole('PERFIL_MAC_SIMULADORPRESUPUESTO_FACT')"></security:authorize>
+		<security:authorize access="hasAnyAuthority('PERFIL_MAC_SIMULADORPRESUPUESTO_FACT')"></security:authorize>
 	</security:authorize>
 	
 	<security:authorize access="hasAuthority('PERFIL_MAC_ADMSOL')">

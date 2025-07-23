@@ -57,7 +57,7 @@
                                 <a><input type='button' class='btnLink txtLabel' onclick="crearTabNuevo('accionSolicitudImpugnacion', this.value, AREA.MAC); return false;" value='SOLICITUD DE IMPUGNACION'></a>
                             </li>
                         </security:authorize>                                
-                        <security:authorize access="hasAnyRole('PERFIL_MAC_SOLDOCADJ','PERFIL_MAC_SOLMODDOCAJU')">
+                        <security:authorize access="hasAnyAuthority('PERFIL_MAC_SOLDOCADJ','PERFIL_MAC_SOLMODDOCAJU')">
                             <li class="clIMn">
                                 <a><input type='button' class='btnLink txtLabel' onclick="crearTabNuevo('accionDocumentosAdjuntosSolicitud', this.value, AREA.MAC);return false;" value='DOCUMENTOS ADJUNTOS'></a>
                             </li>
@@ -104,13 +104,13 @@
                                         return false;" value='ANULAR OFICIO DE RESPUESTA'></a>
                             </li>
                         </security:authorize>
-                        <security:authorize access="hasAnyRole('PERFIL_MAC_SIMULADOR_PRESUPUESTO_CONEXION')">
+                        <security:authorize access="hasAnyAuthority('PERFIL_MAC_SIMULADOR_PRESUPUESTO_CONEXION')">
                             <li class="clIMn">
                                 <a><input type='button' class='btnLink txtLabel' onclick="crearTabNuevo('accionSimuladorPresupuestoConexion', this.value);
                                         return false;" value='SIMULADOR PRESUPUESTO CONEXION'></a>
                             </li>
                         </security:authorize>
-                        <security:authorize access="hasAnyRole('PERFIL_MAC_SIMULADORPRESUPUESTO_FACT')">
+                        <security:authorize access="hasAnyAuthority('PERFIL_MAC_SIMULADORPRESUPUESTO_FACT')">
                             <!--                            <li class="clIMn">
                                                             <a><input type='button' class='btnLink txtLabel' onclick="crearTabNuevo('accionSimularPresupuestoFactibilidad', this.value);
                                                                 return false;" value='SIMULADOR PRESUPUESTO FACTIBILIDAD'></a>

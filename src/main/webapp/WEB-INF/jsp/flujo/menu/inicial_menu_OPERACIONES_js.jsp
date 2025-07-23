@@ -7,9 +7,9 @@
 <%@page contentType="text/html" pageEncoding="windows-1252"%>
 <%@taglib prefix="security" uri="http://www.springframework.org/security/tags" %>
 <!DOCTYPE html>
-<security:authorize access="hasAnyRole('PERFIL_OPERACIONES')">
-    <security:authorize access="hasAnyRole('PERFIL_OPE_ADMFAC')">
-        <security:authorize access="hasAnyRole('PERFIL_OPE_REGFAC')">
+<security:authorize access="hasAnyAuthority('PERFIL_OPERACIONES')">
+    <security:authorize access="hasAnyAuthority('PERFIL_OPE_ADMFAC')">
+        <security:authorize access="hasAnyAuthority('PERFIL_OPE_REGFAC')">
             <script src="resources/js/jsp/cat_registrarFactibilidad.js?1.0.9" type="text/javascript"></script>
             <link rel="stylesheet" type="text/css" href="resources/css/croquis/jquery.ui.resizable.css" />
             <link rel="stylesheet" type="text/css" href="resources/css/croquis/croquis.css"/>

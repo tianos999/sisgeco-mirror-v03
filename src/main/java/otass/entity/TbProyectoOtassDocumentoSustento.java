@@ -1,8 +1,3 @@
-/*
- * To change this license header, choose License Headers in Project Properties.
- * To change this template file, choose Tools | Templates
- * and open the template in the editor.
- */
 package otass.entity;
 
 import java.io.Serializable;
@@ -31,17 +26,18 @@ import jakarta.xml.bind.annotation.XmlRootElement;
 @Table(name = "tb_proyecto_otass_documento_sustento")
 @XmlRootElement
 @NamedQueries({
-		@NamedQuery(name = "TbProyectoOtassDocumentoSustento.findAll", query = "SELECT t FROM TbProyectoOtassDocumentoSustento t"),
-		@NamedQuery(name = "TbProyectoOtassDocumentoSustento.findByIdDocumentoSustento", query = "SELECT t FROM TbProyectoOtassDocumentoSustento t WHERE t.idDocumentoSustento = :idDocumentoSustento"),
-		@NamedQuery(name = "TbProyectoOtassDocumentoSustento.findByIdMetaDetalle", query = "SELECT t FROM TbProyectoOtassDocumentoSustento t WHERE t.idMetaDetalle = :idMetaDetalle"),
-		@NamedQuery(name = "TbProyectoOtassDocumentoSustento.findByMonto", query = "SELECT t FROM TbProyectoOtassDocumentoSustento t WHERE t.monto = :monto"),
-		@NamedQuery(name = "TbProyectoOtassDocumentoSustento.findByDescripcion", query = "SELECT t FROM TbProyectoOtassDocumentoSustento t WHERE t.descripcion = :descripcion"),
-		@NamedQuery(name = "TbProyectoOtassDocumentoSustento.findByUrl", query = "SELECT t FROM TbProyectoOtassDocumentoSustento t WHERE t.url = :url"),
-		@NamedQuery(name = "TbProyectoOtassDocumentoSustento.findByNombreArchivo", query = "SELECT t FROM TbProyectoOtassDocumentoSustento t WHERE t.nombreArchivo = :nombreArchivo"),
-		@NamedQuery(name = "TbProyectoOtassDocumentoSustento.findByContentType", query = "SELECT t FROM TbProyectoOtassDocumentoSustento t WHERE t.contentType = :contentType"),
-		@NamedQuery(name = "TbProyectoOtassDocumentoSustento.findByExtension", query = "SELECT t FROM TbProyectoOtassDocumentoSustento t WHERE t.extension = :extension"),
-		@NamedQuery(name = "TbProyectoOtassDocumentoSustento.findByFechaRegistro", query = "SELECT t FROM TbProyectoOtassDocumentoSustento t WHERE t.fechaRegistro = :fechaRegistro"),
-		@NamedQuery(name = "TbProyectoOtassDocumentoSustento.findByIdUsuarioRegistro", query = "SELECT t FROM TbProyectoOtassDocumentoSustento t WHERE t.idUsuarioRegistro = :idUsuarioRegistro") })
+	@NamedQuery(name = "TbProyectoOtassDocumentoSustento.findAll", query = "SELECT t FROM TbProyectoOtassDocumentoSustento t"),
+	@NamedQuery(name = "TbProyectoOtassDocumentoSustento.findByIdDocumentoSustento", query = "SELECT t FROM TbProyectoOtassDocumentoSustento t WHERE t.idDocumentoSustento = :idDocumentoSustento"),
+	@NamedQuery(name = "TbProyectoOtassDocumentoSustento.findByIdMetaDetalle", query = "SELECT t FROM TbProyectoOtassDocumentoSustento t WHERE t.idMetaDetalle = :idMetaDetalle"),
+	@NamedQuery(name = "TbProyectoOtassDocumentoSustento.findByMonto", query = "SELECT t FROM TbProyectoOtassDocumentoSustento t WHERE t.monto = :monto"),
+	@NamedQuery(name = "TbProyectoOtassDocumentoSustento.findByDescripcion", query = "SELECT t FROM TbProyectoOtassDocumentoSustento t WHERE t.descripcion = :descripcion"),
+	@NamedQuery(name = "TbProyectoOtassDocumentoSustento.findByUrl", query = "SELECT t FROM TbProyectoOtassDocumentoSustento t WHERE t.url = :url"),
+	@NamedQuery(name = "TbProyectoOtassDocumentoSustento.findByNombreArchivo", query = "SELECT t FROM TbProyectoOtassDocumentoSustento t WHERE t.nombreArchivo = :nombreArchivo"),
+	@NamedQuery(name = "TbProyectoOtassDocumentoSustento.findByContentType", query = "SELECT t FROM TbProyectoOtassDocumentoSustento t WHERE t.contentType = :contentType"),
+	@NamedQuery(name = "TbProyectoOtassDocumentoSustento.findByExtension", query = "SELECT t FROM TbProyectoOtassDocumentoSustento t WHERE t.extension = :extension"),
+	@NamedQuery(name = "TbProyectoOtassDocumentoSustento.findByFechaRegistro", query = "SELECT t FROM TbProyectoOtassDocumentoSustento t WHERE t.fechaRegistro = :fechaRegistro"),
+	@NamedQuery(name = "TbProyectoOtassDocumentoSustento.findByIdUsuarioRegistro", query = "SELECT t FROM TbProyectoOtassDocumentoSustento t WHERE t.idUsuarioRegistro = :idUsuarioRegistro")
+})
 public class TbProyectoOtassDocumentoSustento implements Serializable {
 
 	private static final long serialVersionUID = 1L;
@@ -90,17 +86,12 @@ public class TbProyectoOtassDocumentoSustento implements Serializable {
 	private String numDocumentoIdentidad;
 	@Column(name = "nombre_razon_social")
 	private String nombreRazonSocial;
-	// @Max(value=?) @Min(value=?)//if you know range of your decimal fields
-	// consider using these annotations to enforce field validation
 	@Column(name = "monto")
 	private BigDecimal monto;
 	@Column(name = "descripcion")
 	private String descripcion;
 	@Column(name = "url")
 	private String url;
-//    @Lob
-//    @Column(name = "archivo")
-//    private byte[] archivo;
 	@Column(name = "nombre_archivo")
 	private String nombreArchivo;
 	@Column(name = "content_type")
@@ -122,9 +113,7 @@ public class TbProyectoOtassDocumentoSustento implements Serializable {
 	private TbProyectoOtass tbProyectoOtass;
 	@OneToOne(mappedBy = "tbProyectoOtassDocumentoSustento")
 	private TbProyectoOtassPersonalMetaDetalle tbProyectoOtassPersonalMetaDetalle;
-//    @OneToMany(mappedBy = "idDocumentoSustento")
-//    private Collection<TbProyectoOtassBienesServiciosDetalle> tbProyectoOtassBienesServiciosDetalleCollection;    
-
+	
 	public TbProyectoOtassDocumentoSustento() {
 	}
 

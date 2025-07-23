@@ -405,7 +405,7 @@
                             <tr>                                                           
                                 <td colspan="6" align="center" rowspan="2"> 
                                     <br></br>
-                                    <security:authorize access="hasAnyRole('PERFIL_CM_MODMED')">
+                                    <security:authorize access="hasAnyAuthority('PERFIL_CM_MODMED')">
                                         <button type="button" id="btnActualizarM_Ad" name="btnActualizarM_Ad" title="ACTUALIZAR MEDIDOR" onclick="actualizarMedidor();">ACTUALIZAR</button>&nbsp;&nbsp;&nbsp;&nbsp;
                                         <button type="button" id="btnEliminarM_Ad" name="btnEliminarM_Ad" title="ELIMINAR MEDIDOR" onclick="$('#dialog-ConfirmElim').dialog('open');" >ELIMINAR</button>
                                     </security:authorize>
@@ -420,7 +420,7 @@
                     <div>
                     </div><br>
                     <div id="idbtnNuevoMov_Adi">
-                        <security:authorize access="hasAnyRole('PERFIL_CM_REGMOV')">
+                        <security:authorize access="hasAnyAuthority('PERFIL_CM_REGMOV')">
                             <button type='button' id='btnNuevoMov_Ad' name='btnNuevoMov_Ad' title="REGISTRAR UN MOVIMIENTO DEL MEDIDOR" >NUEVO</button>
                         </security:authorize>
                     </div>
@@ -436,7 +436,7 @@
                 </div>
                 <div id="tabs-5">
                     <div id="tabs-5_1"></div>
-                    <security:authorize access="hasAnyRole('PERFIL_CM_MODMED')">
+                    <security:authorize access="hasAnyAuthority('PERFIL_CM_MODMED')">
                         <div id="idBtnPrecinto">
                             <p></p>
                             <button type='button' id='btnNuevoPre_Ad' name='btnNuevoPre_Ad'  title="REGISTRAR UN NUEVO PRECINTO DEL MEDIDOR">NUEVO</button>

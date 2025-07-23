@@ -13,7 +13,7 @@
 			<img class="image_tab" src="resources/imagenes/monedas_16x16.png">TESORER&Iacute;A
 		</a>
 		<ul>
-		<security:authorize access="hasAnyRole('PERFIL_TES_CHEQUE_PARA DEVOLUCION')">
+		<security:authorize access="hasAnyAuthority('PERFIL_TES_CHEQUE_PARA DEVOLUCION')">
 			<li class="clIMn">
 				<a>
 					<input type='button' class='btnTr2 fg-myMenu-indicator' onclick="crearTabNuevo('accionChequeDevolucion', this.value, AREA.TESORERIA); return false;" value='DEVOLUCI&Oacute;N POR CHEQUE'>

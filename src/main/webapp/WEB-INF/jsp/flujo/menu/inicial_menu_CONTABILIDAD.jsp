@@ -64,7 +64,7 @@
                 </li>
             </security:authorize>
                 
-            <security:authorize access="hasAnyRole('PERFIL_CONTABILIDAD')">
+            <security:authorize access="hasAnyAuthority('PERFIL_CONTABILIDAD')">
                 <security:authorize access="hasAuthority('PERFIL_CONTABILIDAD_REP')">
                 <li class="clIMn">
                     <a><input type='button' class='btnTr2 fg-myMenu-indicator' onclick="crearTabNuevo('accionReportesContabilidad', this.value);

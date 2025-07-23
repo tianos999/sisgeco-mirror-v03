@@ -48,13 +48,10 @@ public class TbProyectoOtass implements Serializable {
 	@Basic(optional = false)
 	@Column(name = "descripcion_corta")
 	private String descripcionCorta;
-//    @Basic(optional = false)
 	@Column(name = "meta")
 	private String meta;
-//    @Basic(optional = false)
 	@Column(name = "total_financiero_programado")
 	private BigDecimal totalFinancieroProgramado;
-//    @Basic(optional = false)
 	@Column(name = "total_financiero_transferido")
 	private BigDecimal totalFinancieroTransferido;
 	@Basic(optional = true)

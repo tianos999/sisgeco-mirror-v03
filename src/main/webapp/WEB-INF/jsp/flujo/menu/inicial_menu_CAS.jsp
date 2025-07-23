@@ -239,7 +239,7 @@
                     </ul>
                 </li>
             </security:authorize>   
-            <security:authorize access="hasAnyRole('PERFIL_CAS_PROCORSEG')">
+            <security:authorize access="hasAnyAuthority('PERFIL_CAS_PROCORSEG')">
                 <li class="clIMn">
                     <a><input type='button' class='btnTr2 fg-myMenu-indicator' onclick="crearTabNuevo('accionSeguimientoProgramaCortes', this.value, AREA.COBRANZA);
                                     return false;" value='SEGUIMIENTO PROGRAMA CORTES'></a>

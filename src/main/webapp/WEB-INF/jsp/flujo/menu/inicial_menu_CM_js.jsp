@@ -9,7 +9,7 @@
 <!DOCTYPE html>
 <security:authorize access="hasAuthority('PERFIL_CM')">
     <script src="resources/js/funcionesAjaxControlMedidores.js?1.0.9" type="text/javascript" charset="utf-8"></script>
-    <security:authorize access="hasAnyRole('PERFIL_CM_ADMMED')">
+    <security:authorize access="hasAnyAuthority('PERFIL_CM_ADMMED')">
         <security:authorize access="hasAuthority('PERFIL_CM_REGMED')">
             <script src="resources/js/jsp/cmed_nuevoMedidor.js?1.0.9" type="text/javascript"></script>
         </security:authorize>
@@ -34,7 +34,7 @@
             <script src="resources/js/jsp/cmed_envioMedidorLaboratorio.js?1.0.9" type="text/javascript"></script>
         </security:authorize>
     </security:authorize>            
-    <security:authorize access="hasAnyRole('PERFIL_CM_CONHIS')">
+    <security:authorize access="hasAnyAuthority('PERFIL_CM_CONHIS')">
         <security:authorize access="hasAuthority('PERFIL_CM_ADMHISCLIMED')">
             <script src="resources/js/jsp/cmed_historicoMedidorCliente.js?1.0.9" type="text/javascript"></script>
             <script src="resources/js/jsp/cmed_administrarHistoricoMedidor.js?1.0.9" type="text/javascript"></script>
@@ -50,23 +50,23 @@
             <script src="resources/js/jsp/cmed_medidorClienteSici.js?1.0.9" type="text/javascript"></script>
         </security:authorize>
     </security:authorize>
-    <security:authorize access="hasAnyRole('PERFIL_CM_ANACON')">
+    <security:authorize access="hasAnyAuthority('PERFIL_CM_ANACON')">
         <security:authorize access="hasAuthority('PERFIL_CM_AC_PRO')">
         </security:authorize >                
         <script src="resources/js/funcionesAjaxAnalisisConsumos.js?1.0.9" type="text/javascript"></script>
     </security:authorize>        
-    <security:authorize access="hasAnyRole('PERFIL_CM_GESTMEDIDOR')">
+    <security:authorize access="hasAnyAuthority('PERFIL_CM_GESTMEDIDOR')">
         <script src="resources/js/jsp/cmed_gestionMedidores.js?1.0.9" type="text/javascript"></script>
         <script src="resources/js/jsp/cmed_gestionMedidoresDetalle.js?1.0.9" type="text/javascript"></script>
     </security:authorize >
-    <security:authorize access="hasAnyRole('PERFIL_CM_GENPLAMAN')">
+    <security:authorize access="hasAnyAuthority('PERFIL_CM_GENPLAMAN')">
         <script src="resources/js/jsp/cmed_planesMantenimiento.js?1.0.9" type="text/javascript"></script>
         <script src="resources/js/jsp/cmed_planMantenimientoDetalle.js?1.0.9" type="text/javascript"></script>
     </security:authorize >
     <security:authorize access="hasAuthority('PERFIL_CM_REPCONMED')">
         <!-- REPORTES-MEDIDORES -->
     </security:authorize >
-    <security:authorize access="hasAnyRole('PERFIL_CM_MANTAB','PERFIL_CM_MANTABTIP','PERFIL_CM_MANTABPARA')">
+    <security:authorize access="hasAnyAuthority('PERFIL_CM_MANTAB','PERFIL_CM_MANTABTIP','PERFIL_CM_MANTABPARA')">
         <script src="resources/js/jsp/cmed_mantenimientoAdminMarca.js?1.0.9" type="text/javascript"></script>
         <script src="resources/js/jsp/cmed_mantenimientoMarca.js?1.0.9" type="text/javascript"></script>
         <script src="resources/js/jsp/cmed_mantenimientoModelo.js?1.0.9" type="text/javascript"></script>

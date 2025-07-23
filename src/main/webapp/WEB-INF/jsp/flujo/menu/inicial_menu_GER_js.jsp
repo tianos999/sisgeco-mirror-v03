@@ -7,7 +7,7 @@
 <%@page contentType="text/html" pageEncoding="windows-1252"%>
 <%@taglib prefix="security" uri="http://www.springframework.org/security/tags" %>
 <!DOCTYPE html>
-<security:authorize access="hasAnyRole('PERFIL_GER')">
+<security:authorize access="hasAnyAuthority('PERFIL_GER')">
     <security:authorize access="hasAuthority('PERFIL_GER_MANTAB')">
         <security:authorize access="hasAuthority('PERFIL_GER_MANT_JEFE_ZONAL')">
             <script src="resources/js/jsp/ger_mantenimientoJefeZonal.js?1.0.9" type="text/javascript"></script>
