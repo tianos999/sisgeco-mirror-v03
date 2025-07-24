@@ -46,7 +46,6 @@ import mac.delegate.DelegateMAC;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.context.annotation.Lazy;
 import org.springframework.stereotype.Service;
 import pojo.ConvenioEncargatura;
 import pojo.DesagueIndustrial;
@@ -54,20 +53,20 @@ import pojo.DesagueIndustrial;
 @Service
 public class ServicioListas {
 
-  @Autowired
-  private GestionDelegate gd;
+	@Autowired
+	private GestionDelegate gd;
 
-  @Autowired
-  private DelegateCatastro dc;
+	@Autowired
+	private DelegateCatastro dc;
 
-  @Autowired
-  private DelegateMAC dm;
+	@Autowired
+	private DelegateMAC dm;
 
-  @Autowired
-  private DelegateCAS dCas;
+	@Autowired
+	private DelegateCAS dCas;
 
-  @Autowired
-  private DelegateEcoeficiencia de;
+	@Autowired
+	private DelegateEcoeficiencia de;
 
   private final List<TbMarca> listaMarca = new ArrayList(1);
   private final List<TbProvincia> listadoProvincias = new ArrayList(1);
@@ -1200,10 +1199,10 @@ public class ServicioListas {
     return listaSector;
   }
 
-  public List<TbDistrito> getListadoDistritos() {
-//        cargaListadoDistritosSC();
-    return listadoDistritos;
-  }
+	public List<TbDistrito> getListadoDistritos() {
+		cargaListadoDistritosSC();
+		return listadoDistritos;
+	}
 
   public List<TbProvincia> getListadoProvincias() {
     return listadoProvincias;
