@@ -1,8 +1,3 @@
-/*
- * To change this template, choose Tools | Templates
- * and open the template in the editor.
- */
-
 package analisisconsumos.dao;
 
 import java.util.ArrayList;
@@ -31,7 +26,16 @@ import pojo.CategoriaBean;
 
 @Repository
 public class ConsumosConsultaTipoDAO implements ConsumosConsultaTipoDAOLocal {
-
+	
+	TbPeriodoFacadeLocal tbPeriodoFacadeLocal;
+	TbZonaFacadeLocal tbZonaFacadeLocal;
+	TbViaFacadeLocal tbViaFacadeLocal;
+	TbSectorFacadeLocal tbSectorComercialFacadeLocal;
+	TbGrupoFacadeLocal tbGrupoFacadeLocal;
+	TbObjetoFacadeLocal tbObjetoTipoFacadeLocal;
+	TbDistritoFacadeLocal tbDistritoFacadeLocal;
+	TbProvinciaFacadeLocal tbProvinciaFacadeLocal;
+	
 	@Override
 	public List<TbDistrito> getDistritos(Session s, int regcod) throws Exception {
 		List<TbDistrito> lista = tbDistritoFacadeLocal.findAllByRegCod(s, regcod);
@@ -155,13 +159,4 @@ public class ConsumosConsultaTipoDAO implements ConsumosConsultaTipoDAOLocal {
 	public void setTbZonaFacadeLocal(TbZonaFacadeLocal tbZonaFacadeLocal) {
 		this.tbZonaFacadeLocal = tbZonaFacadeLocal;
 	}
-
-	TbPeriodoFacadeLocal tbPeriodoFacadeLocal;
-	TbZonaFacadeLocal tbZonaFacadeLocal;
-	TbViaFacadeLocal tbViaFacadeLocal;
-	TbSectorFacadeLocal tbSectorComercialFacadeLocal;
-	TbGrupoFacadeLocal tbGrupoFacadeLocal;
-	TbObjetoFacadeLocal tbObjetoTipoFacadeLocal;
-	TbDistritoFacadeLocal tbDistritoFacadeLocal;
-	TbProvinciaFacadeLocal tbProvinciaFacadeLocal;
 }
