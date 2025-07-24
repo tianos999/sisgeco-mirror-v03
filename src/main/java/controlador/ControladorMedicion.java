@@ -105,6 +105,7 @@ import org.apache.poi.xssf.usermodel.XSSFWorkbook;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.context.annotation.Lazy;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.stereotype.Controller;
@@ -181,11 +182,13 @@ public class ControladorMedicion {
         return procesosComerciales;
     }
 
-    public void setProcesosComerciales(ProcesosComerciales procesosComerciales) {
+    @Autowired
+    public void setProcesosComerciales(@Lazy ProcesosComerciales procesosComerciales) {
         this.procesosComerciales = procesosComerciales;
     }
 
-    public void setDelegateFacturacion(DelegateFacturacion delegateFacturacion) {
+    @Autowired
+    public void setDelegateFacturacion(@Lazy DelegateFacturacion delegateFacturacion) {
         this.delegateFacturacion = delegateFacturacion;
     }
 
@@ -193,7 +196,8 @@ public class ControladorMedicion {
         return delegateMedicion;
     }
 
-    public void setDelegateMedicion(DelegateMedicion delegateMedicion) {
+    @Autowired
+    public void setDelegateMedicion(@Lazy DelegateMedicion delegateMedicion) {
         this.delegateMedicion = delegateMedicion;
     }
 
@@ -202,7 +206,8 @@ public class ControladorMedicion {
         return delegateCM;
     }
 
-    public void setDelegateCM(GestionDelegate delegateCM) {
+    @Autowired
+    public void setDelegateCM(@Lazy GestionDelegate delegateCM) {
         this.delegateCM = delegateCM;
     }
 
@@ -210,7 +215,8 @@ public class ControladorMedicion {
         return delegateCatastro;
     }
 
-    public void setDelegateCatastro(DelegateCatastro delegateCatastro) {
+    @Autowired
+    public void setDelegateCatastro(@Lazy DelegateCatastro delegateCatastro) {
         this.delegateCatastro = delegateCatastro;
     }
 
@@ -218,7 +224,8 @@ public class ControladorMedicion {
         return servicioListas;
     }
 
-    public void setServicioListas(ServicioListas servicioListas) {
+    @Autowired
+    public void setServicioListas(@Lazy ServicioListas servicioListas) {
         this.servicioListas = servicioListas;
     }
 

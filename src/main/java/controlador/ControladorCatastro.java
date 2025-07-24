@@ -18,7 +18,6 @@ import comercial.entity.TbCicloPK;
 import comercial.entity.TbCiiu;
 import comercial.entity.TbCliente;
 import comercial.entity.TbClienteDireccion;
-import comercial.entity.TbClienteOficinaVirtual;
 import comercial.entity.TbClientePK;
 import comercial.entity.TbClienteRucEstablecimiento;
 import comercial.entity.TbConceptos;
@@ -28,8 +27,6 @@ import comercial.entity.TbConsumoEps;
 import comercial.entity.TbContratoSuministro;
 import comercial.entity.TbContratoSuministroPendiente;
 import comercial.entity.TbConveniosSuministro;
-import comercial.entity.TbDesagueIndustrialInspeccion;
-import comercial.entity.TbDesagueIndustrialInspeccionAnexo02;
 import comercial.entity.TbDescuentoPlanilla;
 import comercial.entity.TbDistrito;
 import comercial.entity.TbDistritoPK;
@@ -101,7 +98,11 @@ import helper.Utiles_Convert_Entidad_TO;
 import helper.Utiles_Varios;
 import helperWeb.HelperCadenas;
 import helperWeb.NombreTabla;
-import static helpers.Parametros.mes;
+import jakarta.annotation.PostConstruct;
+import jakarta.persistence.NoResultException;
+import jakarta.servlet.ServletOutputStream;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
 import java.io.File;
 import java.io.FileInputStream;
 import java.math.BigDecimal;
@@ -114,13 +115,6 @@ import java.util.Date;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-import java.util.Map.Entry;
-import java.util.Set;
-import jakarta.annotation.PostConstruct;
-import jakarta.persistence.NoResultException;
-import jakarta.servlet.ServletOutputStream;
-import jakarta.servlet.http.HttpServletRequest;
-import jakarta.servlet.http.HttpServletResponse;
 import mac.delegate.DelegateMAC;
 import medicion.delegate.DelegateMedicion;
 import net.sf.jasperreports.engine.JRExporter;
@@ -144,6 +138,7 @@ import org.hibernate.exception.ConstraintViolationException;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.context.annotation.Lazy;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.ModelMap;
 import org.springframework.web.bind.ServletRequestBindingException;
@@ -153,14 +148,13 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.ResponseBody;
 import pojo.BeanSectoresComerciales;
 import pojo.ConexionesAgua;
-import pojo.DataSuministroEmpadronamientoCliente;
+import pojo.DataSuministroFactibilidad;
 import pojo.DataUsuariosEmpresa;
+import pojo.DatosEmpadronamientoCliente;
 import pojo.DatosReclamoRegistrarSuministro;
 import pojo.DatosSuministroRegistrarSuministro;
 import pojo.ObjetoRegistrarFactibilidad;
-import pojo.SolicitudAtencion;
 import pojo.SolicitudSuministro;
-import pojo.Suministro;
 import pojo.SuministroConexiones;
 import pojo.SuministroPadreConHIjos;
 import pojo.SuministroSecuenciaRutasLecturas;
@@ -212,9 +206,6 @@ import to.TO_RecorridoSolicitud;
 import to.TO_Respuesta;
 import to.TO_SectorComercial;
 import to.TO_SecuenciarSuministro_x_Grupo;
-import pojo.DataSuministroFactibilidad;
-import pojo.DatosEmpadronamientoCliente;
-import pojo.DatosClienteOficinaVirtual;
 import to.TO_SuministroCiclos;
 import to.TO_SuministroFichaCatastral;
 import to.TO_SuministroGrupo;
@@ -257,7 +248,8 @@ public class ControladorCatastro {
         return servicioParametros;
     }
 
-    public void setServicioParametros(ServicioParametros servicioParametros) {
+    @Autowired
+    public void setServicioParametros(@Lazy ServicioParametros servicioParametros) {
         this.servicioParametros = servicioParametros;
     }
 
@@ -265,11 +257,13 @@ public class ControladorCatastro {
         return delegateMedicion;
     }
 
-    public void setDelegateMedicion(DelegateMedicion delegateMedicion) {
+    @Autowired
+    public void setDelegateMedicion(@Lazy DelegateMedicion delegateMedicion) {
         this.delegateMedicion = delegateMedicion;
     }
 
-    public void setServicioFiltroListas(ServicioFiltroListas servicioFiltroListas) {
+    @Autowired
+    public void setServicioFiltroListas(@Lazy ServicioFiltroListas servicioFiltroListas) {
         this.servicioFiltroListas = servicioFiltroListas;
     }
 
@@ -281,11 +275,13 @@ public class ControladorCatastro {
         return servicioDescObjetoTipo;
     }
 
-    public void setServicioDescObjetoTipo(ServicioDescObjetoTipo servicioDescObjetoTipo) {
+    @Autowired
+    public void setServicioDescObjetoTipo(@Lazy ServicioDescObjetoTipo servicioDescObjetoTipo) {
         this.servicioDescObjetoTipo = servicioDescObjetoTipo;
     }
 
-    public void setDelegateCatastro(DelegateCatastro delegateCatastro) {
+    @Autowired
+    public void setDelegateCatastro(@Lazy DelegateCatastro delegateCatastro) {
         this.delegateCatastro = delegateCatastro;
     }
 
@@ -297,7 +293,8 @@ public class ControladorCatastro {
         return servicioListas1;
     }
 
-    public void setServicioListas1(ServicioListas servicioListas1) {
+    @Autowired
+    public void setServicioListas1(@Lazy ServicioListas servicioListas1) {
         this.servicioListas1 = servicioListas1;
     }
 
@@ -305,7 +302,8 @@ public class ControladorCatastro {
         return delegateCM;
     }
 
-    public void setDelegateCM(GestionDelegate delegateCM) {
+    @Autowired
+    public void setDelegateCM(@Lazy GestionDelegate delegateCM) {
         this.delegateCM = delegateCM;
     }
 
@@ -321,7 +319,8 @@ public class ControladorCatastro {
         return delegateMAC;
     }
 
-    public void setDelegateMAC(DelegateMAC delegateMAC) {
+    @Autowired
+    public void setDelegateMAC(@Lazy DelegateMAC delegateMAC) {
         this.delegateMAC = delegateMAC;
     }
 
@@ -329,7 +328,8 @@ public class ControladorCatastro {
         return delegateRecaudacion;
     }
 
-    public void setDelegateRecaudacion(DelegateRecaudacion delegateRecaudacion) {
+    @Autowired
+    public void setDelegateRecaudacion(@Lazy DelegateRecaudacion delegateRecaudacion) {
         this.delegateRecaudacion = delegateRecaudacion;
     }
 
@@ -3621,7 +3621,7 @@ public class ControladorCatastro {
             Long numSuministroElectrico = Util_Request.getLong(request, "numSuministroElectrico");
             //DIRECCION DEL PREDIO
             String departamento = request.getParameter("nDep").trim().length() != 0 ? request.getParameter("nDep").trim().toUpperCase() : null;
-            Integer piso = request.getParameter("piso").trim().length() != 0 ? new Integer(request.getParameter("piso").trim()) : null;
+            Integer piso = request.getParameter("piso").trim().length() != 0 ? Integer.valueOf(request.getParameter("piso").trim()) : null;
             String referencia = request.getParameter("ref").trim().length() != 0 ? request.getParameter("ref").trim().toUpperCase() : null;
             //COMPLEMENTARIO
             String tipoPropiedad = request.getParameter("tProp").trim().length() != 0 ? request.getParameter("tProp").trim() : null;
@@ -3643,10 +3643,10 @@ public class ControladorCatastro {
                 TbSolicitudDatosComplementariosPK tbSolicitudDatosComplementariosPK = new TbSolicitudDatosComplementariosPK(numSolicitud, Parametro.IdTipoComplementoSolicitudT_SOLICITANTE.getVal());
                 TbSolicitudDatosComplementarios tbSolicitudDatosComplementariosSolicitante = delegateCatastro.buscarTbSolicitudDatosComplementarios(tbSolicitudDatosComplementariosPK);
 
-                Integer numeroPisos = request.getParameter("nPisos").trim().length() != 0 ? new Integer(request.getParameter("nPisos").trim()) : null;
-                Double areaLote = request.getParameter("aLote").trim().length() != 0 ? new Double(request.getParameter("aLote").trim()) : null;
-                Double frentera = request.getParameter("frente").trim().length() != 0 ? new Double(request.getParameter("frente").trim()) : null;
-                Double areaConstruida = request.getParameter("aConst").trim().length() != 0 ? new Double(request.getParameter("aConst").trim()) : null;
+                Integer numeroPisos = request.getParameter("nPisos").trim().length() != 0 ? Integer.valueOf(request.getParameter("nPisos").trim()) : null;
+                Double areaLote = request.getParameter("aLote").trim().length() != 0 ? Double.valueOf(request.getParameter("aLote").trim()) : null;
+                Double frentera = request.getParameter("frente").trim().length() != 0 ? Double.valueOf(request.getParameter("frente").trim()) : null;
+                Double areaConstruida = request.getParameter("aConst").trim().length() != 0 ? Double.valueOf(request.getParameter("aConst").trim()) : null;
                 TbPredio tbPredio = new TbPredio();
                 tbPredio.setDireccionPredioConjunta(direccionPredio);
                 tbPredio.setFechaRegistro(Calendar.getInstance().getTime());
@@ -4679,7 +4679,7 @@ public class ControladorCatastro {
             int num_contrato = Util_Request.getInt(request, "numContrato");
             //DIRECCION DEL PREDIO
             String departamento = request.getParameter("nDep").trim().length() != 0 ? request.getParameter("nDep").trim().toUpperCase() : null;
-            Integer piso = request.getParameter("piso").trim().length() != 0 ? new Integer(request.getParameter("piso").trim()) : null;
+            Integer piso = request.getParameter("piso").trim().length() != 0 ? Integer.valueOf(request.getParameter("piso").trim()) : null;
             String referencia = request.getParameter("ref").trim().length() != 0 ? request.getParameter("ref").trim().toUpperCase() : null;
 
             String tipoDoc = request.getParameter("tDoc").trim();
