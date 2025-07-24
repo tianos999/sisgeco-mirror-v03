@@ -164,6 +164,7 @@ import org.hibernate.Transaction;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.context.annotation.Lazy;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.stereotype.Service;
@@ -322,8 +323,9 @@ public class BussinessSuministro implements BussinessSuministroLocal {
     return administrarSolicitudesDAOLocal;
   }
 
+  @Autowired
   public void setAdministrarSolicitudesDAOLocal(
-      AdministrarSolicitudesDAOLocal administrarSolicitudesDAOLocal) {
+     @Lazy AdministrarSolicitudesDAOLocal administrarSolicitudesDAOLocal) {
     this.administrarSolicitudesDAOLocal = administrarSolicitudesDAOLocal;
   }
 
@@ -331,8 +333,9 @@ public class BussinessSuministro implements BussinessSuministroLocal {
     return administrarFactibilidadDAOLocal;
   }
 
+  @Autowired
   public void setAdministrarFactibilidadDAOLocal(
-      AdministrarFactibilidadDAOLocal administrarFactibilidadDAOLocal) {
+    @Lazy  AdministrarFactibilidadDAOLocal administrarFactibilidadDAOLocal) {
     this.administrarFactibilidadDAOLocal = administrarFactibilidadDAOLocal;
   }
 
@@ -340,8 +343,9 @@ public class BussinessSuministro implements BussinessSuministroLocal {
     return administrarContratoDAOLocal;
   }
 
+  @Autowired
   public void setAdministrarContratoDAOLocal(
-      AdministrarContratoDAOLocal administrarContratoDAOLocal) {
+     @Lazy AdministrarContratoDAOLocal administrarContratoDAOLocal) {
     this.administrarContratoDAOLocal = administrarContratoDAOLocal;
   }
 
@@ -349,8 +353,9 @@ public class BussinessSuministro implements BussinessSuministroLocal {
     return administrarConexionDAOLocal;
   }
 
+  @Autowired
   public void setAdministrarConexionDAOLocal(
-      AdministrarConexionDAOLocal administrarConexionDAOLocal) {
+     @Lazy AdministrarConexionDAOLocal administrarConexionDAOLocal) {
     this.administrarConexionDAOLocal = administrarConexionDAOLocal;
   }
 
@@ -358,7 +363,8 @@ public class BussinessSuministro implements BussinessSuministroLocal {
     return administrarPredioDAOLocal;
   }
 
-  public void setAdministrarPredioDAOLocal(AdministrarPredioDAOLocal administrarPredioDAOLocal) {
+  @Autowired
+  public void setAdministrarPredioDAOLocal(@Lazy AdministrarPredioDAOLocal administrarPredioDAOLocal) {
     this.administrarPredioDAOLocal = administrarPredioDAOLocal;
   }
 
@@ -366,8 +372,9 @@ public class BussinessSuministro implements BussinessSuministroLocal {
     return administrarSuministroDAOLocal;
   }
 
+  @Autowired
   public void setAdministrarSuministroDAOLocal(
-      AdministrarSuministroDAOLocal administrarSuministroDAOLocal) {
+     @Lazy AdministrarSuministroDAOLocal administrarSuministroDAOLocal) {
     this.administrarSuministroDAOLocal = administrarSuministroDAOLocal;
   }
 
@@ -375,8 +382,9 @@ public class BussinessSuministro implements BussinessSuministroLocal {
     return beanBindingCatastroDAOLocal;
   }
 
+  @Autowired
   public void setBeanBindingCatastroDAOLocal(
-      BeanBindingCatastroDAOLocal beanBindingCatastroDAOLocal) {
+     @Lazy BeanBindingCatastroDAOLocal beanBindingCatastroDAOLocal) {
     this.beanBindingCatastroDAOLocal = beanBindingCatastroDAOLocal;
   }
 
@@ -384,8 +392,9 @@ public class BussinessSuministro implements BussinessSuministroLocal {
     return actualizarDatosCatastralesDAOLocal;
   }
 
+  @Autowired
   public void setActualizarDatosCatastralesDAOLocal(
-      ActualizarDatosCatastralesDAOLocal actualizarDatosCatastralesDAOLocal) {
+     @Lazy ActualizarDatosCatastralesDAOLocal actualizarDatosCatastralesDAOLocal) {
     this.actualizarDatosCatastralesDAOLocal = actualizarDatosCatastralesDAOLocal;
   }
 
@@ -393,7 +402,8 @@ public class BussinessSuministro implements BussinessSuministroLocal {
     return consultaTipoCatastroDAOLocal;
   }
 
-  public void setAdministrarClienteDAOLocal(AdministrarTablasDAOLocal administrarClienteDAOLocal) {
+  @Autowired
+  public void setAdministrarClienteDAOLocal(@Lazy AdministrarTablasDAOLocal administrarClienteDAOLocal) {
     this.administrarClienteDAOLocal = administrarClienteDAOLocal;
   }
 
@@ -401,8 +411,9 @@ public class BussinessSuministro implements BussinessSuministroLocal {
     return administrarClienteDAOLocal;
   }
 
+  @Autowired
   public void setConsultaTipoCatastroDAOLocal(
-      ConsultaTipoCatastroDAOLocal consultaTipoCatastroDAOLocal) {
+     @Lazy ConsultaTipoCatastroDAOLocal consultaTipoCatastroDAOLocal) {
     this.consultaTipoCatastroDAOLocal = consultaTipoCatastroDAOLocal;
   }
 
@@ -410,7 +421,8 @@ public class BussinessSuministro implements BussinessSuministroLocal {
     return consultaMACDAOLocal;
   }
 
-  public void setConsultaMACDAOLocal(ConsultaMACDAOLocal consultaMACDAOLocal) {
+  @Autowired
+  public void setConsultaMACDAOLocal(@Lazy ConsultaMACDAOLocal consultaMACDAOLocal) {
     this.consultaMACDAOLocal = consultaMACDAOLocal;
   }
 
