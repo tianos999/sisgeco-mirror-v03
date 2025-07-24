@@ -42,16 +42,14 @@ public class TbCierreCajeroFacade extends AbstractFacade<TbCierreCajero> impleme
         ff.add(Calendar.DATE, 1);
         
         String hql01 = """
-			SELECT r.tbRecaudadorPK.idCorrOficinaRecaudacion 
-			FROM TbRecaudador r 
-			WHERE r.tbRecaudadorPK.dniRecaudador = ?0""";
+        SELECT r.tbRecaudadorPK.idCorrOficinaRecaudacion
+        FROM TbRecaudador r
+        WHERE r.tbRecaudadorPK.dniRecaudador = :dni""";
         
         //PARA CONTEMPLAR CASO EN QUE RECAUDADOR PUEDE COBRAR EN MAS DE UNA OFICINA POR DIA
-        Long idCorrOficinaRecaudacion = (Long) (
-    		s.createQuery(hql01)
-    		.setParameter(0, dniRecaudador)
-    		.uniqueResult()
-		);
+        Long idCorrOficinaRecaudacion = s.createQuery(hql01, Long.class)
+    		.setParameter("dni", dniRecaudador)
+    		.uniqueResult();
         
         String hql02 = """
 			FROM TbCierreCajero tcc 
