@@ -94,7 +94,7 @@ Docker_Run_QA:
     - echo "Construyendo imagen del contenedor"
     - docker build -t qa-migracion .
     - echo "Iniciando contenedor"
-    - docker run --name qa-migracion -d -p 8085:8085 qa-migracion:latest
+    - docker run --name qa-migracion -d -p 8085:8080 qa-migracion:latest
   only:
     - qa
   when: manual
