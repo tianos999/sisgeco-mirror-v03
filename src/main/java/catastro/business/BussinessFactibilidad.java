@@ -1,7 +1,3 @@
-/*
- * To change this template, choose Tools | Templates
- * and open the template in the editor.
- */
 package catastro.business;
 
 import catastro.dao.AdministrarFactibilidadDAOLocal;
@@ -68,23 +64,25 @@ import to.TO_TableBeanBinding_FactibilidadOficioRpta;
  */
 @Service
 public class BussinessFactibilidad implements BussinessFactibilidadLocal {
-
-    private AdministrarFactibilidadDAOLocal administrarFactibilidadDAOLocal;
-    private AdministrarSolicitudesDAOLocal administrarSolicitudesDAOLocal;
-    @Autowired
-    private ServicioUsuario servicioUsuario;
-    @Autowired
-    private ServicioDescObjetoTipo servicioDescObjetoTipo;
-    @Autowired
-    private ServicioListas servicioListas;
-    @Autowired
-    private AdministrarPredioDAOLocal administrarPredioDAOLocal;
-    @Autowired
-    private AdministrarSuministroDAOLocal administrarSuministroDAOLocal;
-
-    public AdministrarFactibilidadDAOLocal getAdministrarFactibilidadDAOLocal() {
-        return administrarFactibilidadDAOLocal;
-    }
+	
+	@Autowired
+	private AdministrarFactibilidadDAOLocal administrarFactibilidadDAOLocal;
+	@Autowired
+	private AdministrarSolicitudesDAOLocal administrarSolicitudesDAOLocal;
+	@Autowired
+	private ServicioUsuario servicioUsuario;
+	@Autowired
+	private ServicioDescObjetoTipo servicioDescObjetoTipo;
+	@Autowired
+	private ServicioListas servicioListas;
+	@Autowired
+	private AdministrarPredioDAOLocal administrarPredioDAOLocal;
+	@Autowired
+	private AdministrarSuministroDAOLocal administrarSuministroDAOLocal;
+	
+	public AdministrarFactibilidadDAOLocal getAdministrarFactibilidadDAOLocal() {
+		return administrarFactibilidadDAOLocal;
+	}
 
     public void setAdministrarFactibilidadDAOLocal(AdministrarFactibilidadDAOLocal administrarFactibilidadDAOLocal) {
         this.administrarFactibilidadDAOLocal = administrarFactibilidadDAOLocal;
@@ -97,10 +95,7 @@ public class BussinessFactibilidad implements BussinessFactibilidadLocal {
     public void setAdministrarSolicitudesDAOLocal(AdministrarSolicitudesDAOLocal administrarSolicitudesDAOLocal) {
         this.administrarSolicitudesDAOLocal = administrarSolicitudesDAOLocal;
     }
-
-    /**
-     * ***************************************************************
-     */
+    
     public void evaluarDatosFactibilidad(Boolean resFactAgua, Boolean resFactDesague, TbFactibilidad factibilidad, List<TbFactibilidadMat> factibilidadMat, List<TbFactibilidadUu> list) {
         if (resFactAgua != null) {
             if (resFactAgua.booleanValue()) {
@@ -1985,8 +1980,9 @@ public class BussinessFactibilidad implements BussinessFactibilidadLocal {
         return topfc;
     }
     
+    //tipoServicio 2 agua, 3 desague -- tipoPH 1 = Padre , 2 = Hijo
     @Override
-    public Parametro parametroServicioSolicitadoFactibilidad(Session s, Long numSolicitud, Integer tipoServicio, Integer tipoPH) throws Exception {//tipoServicio 2 agua, 3 desague -- tipoPH 1 = Padre , 2 = Hijo
+    public Parametro parametroServicioSolicitadoFactibilidad(Session s, Long numSolicitud, Integer tipoServicio, Integer tipoPH) throws Exception {
         Boolean continuar = true;
         Parametro parametro = null;
         TbSolicitudServiciosSolicitados tbSolicitudServiciosSolicitados = (TbSolicitudServiciosSolicitados) s.getNamedQuery("TbSolicitudServiciosSolicitados.findByNumSolicitudAndNumServicio").setParameter("numSolicitud", numSolicitud).setParameter("numServicio", Parametro.SERVICIO_ReaperturaConexionesNuevosClientes.getInt()).uniqueResult();
@@ -2019,5 +2015,4 @@ public class BussinessFactibilidad implements BussinessFactibilidadLocal {
         }
         return parametro;
     }
-    
 }

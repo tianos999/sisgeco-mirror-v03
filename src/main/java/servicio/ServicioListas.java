@@ -67,267 +67,266 @@ public class ServicioListas {
 
 	@Autowired
 	private DelegateEcoeficiencia de;
-
-  private final List<TbMarca> listaMarca = new ArrayList(1);
-  private final List<TbProvincia> listadoProvincias = new ArrayList(1);
-  private final List<TbDistrito> listadoDistritos = new ArrayList(1);
-  private final List<TbModeloMarca> listaModelos = new ArrayList(1);
-  private final List<TbZona> listaZona = new ArrayList(1);
-  private final List<TbVia> listaVia = new ArrayList(1);
-  private final List<TbSectorComercial> listaSector = new ArrayList(1);
-  private final List<TbGrupo> listaGrupo = new ArrayList(1);
-  private final List<TbTablaTipo> listaTablasTipo = new ArrayList(1);
-  private final List<TbMaterialConexion> listaMaterialConexion = new ArrayList(1);
-  private final List<TbCiclo> listaCiclo = new ArrayList(1);
-  private final List<TbCicloMedicion> listaCicloMedicion = new ArrayList(1);
-  private final List<TbCategoria> listaCategoria = new ArrayList(1);
-  private final List<TbCartera> listaCartera = new ArrayList(1);
-  private final List<TbModelosCartasUsuario> listaModelosCartasUsuario = new ArrayList(1);
-  private final List<ConvenioEncargatura> listaConvenioEncargatura = new ArrayList(1);
-  private final List<DesagueIndustrial> listaDesagueIndustrial = new ArrayList(1);
-  private final List<TbZonal> listaZonal = new ArrayList(1);
-  private final List<TbValeGuiaRemision> listaValeGuiaRemision = new ArrayList(1);
-  private final List<TbTipoObservacion> listaImpedimentosPermanentes = new ArrayList(1);
-  private final List<TbTipoObservacion> listaImpedimentosTemporales = new ArrayList(1);
-  private final List<TbLocalidad> listaLocalidad = new ArrayList(1);
-  private final List<TbReclamoMedioProbatorio> listaReclamoMedioProbatorio = new ArrayList(1);
-  private final List<TbNotificador> listaNotificador = new ArrayList(1);
-  private final List<TbEncuestador> listaEncuestador = new ArrayList(1);
-  private final List<TbSupervisorEncuesta> listaSupervisorEncuesta = new ArrayList(1);
-  private final List<TbUnidadVerificacionMetrologica> listaUVM = new ArrayList(1);
-  private final List<TbUsuarioEcoeficiencia> listaUsuariosEcoeficiencia = new ArrayList(1);
-  private ListaOT listaClaseUnidadUso;
-  private ListaOT listaCondicion;
-  private ListaOT listaTipoMedidor;
-  private ListaOT listaLugar;
-  private ListaOT listaSubTipoMedidor;
-  private ListaOT listaClase;
-  private ListaOT listaProcedencia;
-  private ListaOT listaCapacidad;
-  private ListaOT listaDiametro;
-  private ListaOT listaNormaCaudalContrastacion;
-  private ListaOT listaTransmision;
-  private ListaOT listaExtremos;
-  private ListaOT listaEsfera;
-  private ListaOT listaColor;
-  private ListaOT listaSentido;
-  private ListaOT listaTipoMaterialMedidor;
-  private ListaOT listaTipoLectura;
-  private ListaOT listaTipMovi;
-  private ListaOT listaMotivo;
-  private ListaOT listaMotivoHM;
-  private ListaOT listaMotivoEnvioMedidorToLaboratorioHM;
-  private ListaOT listaResultado;
-  private ListaOT listaMapre;
-  private ListaOT listaMacro;
-  private ListaOT listaTipoAnalisis;
-  private ListaOT listaTipoMantenimiento;
-  private ListaOT listaMotivoDescarte;
-  private ListaOT listaTipoZonas;
-  private ListaOT listaEstadoPredio;
-  private ListaOT listaSituacionAgua;
-  private ListaOT listaTipoVia;
-  private ListaOT listaTipoSuministro;
-  private ListaOT listaTipoServicio;
-  private ListaOT listaTipoDocumento;
-  private ListaOT listaTipoDocumentoAdquiriente;
-  private ListaOT listaTipoNegocio;
-  private ListaOT listaTipoComprobante;
-  private ListaOT listaTipoComprobanteServiciosPublicos;
-  private ListaOT listaTipoOperacion;
-  private ListaOT listaTipoPropiedad;
-  private ListaOT listaSituacionPredio;
-  private ListaOT listaTipoHuertoJardin;
-  private ListaOT listaPosicionMedidor;
-  private ListaOT listaTipoLocalizacion;
-  private ListaOT listaRespuestaBasica;
-  private ListaOT listaSituacionCajaAgua;
-  private ListaOT listaEstadoCajaAgua;
-  private ListaOT listaTipoMaterialConstruccion;
-  private ListaOT listaTipoResponsable;
-  private ListaOT listaMaterialConagua;
-  private ListaOT listaMarcoTapa;
-  private ListaOT listaEstadoCajaDesague;
-  private ListaOT listaTipoMaterialPista;
-  private ListaOT listaTipoCaja;
-  private ListaOT listaTipoAbasteAgua;
-  private ListaOT listaDiametroCodesa;
-  private ListaOT listaMaterialDesague;
-  private ListaOT listaTipoZonaPresionContinuidad;
-  private ListaOT listaDiametroConagua;
-  private ListaOT listaTipoConstruccion;
-  private ListaOT listaTipoPiscina;
-  private ListaOT listaTipoReservorio;
-  private ListaOT listaTipoColectorDesague;
-  private ListaOT listaTipoOrigen;
-  //    private ListaOT listaTipoUbicacionMedidor;
-  private ListaOT listaCaracteConexAgua;
-  private ListaOT listaCaracteConexDesague;
-  private ListaOT listaTipoAbasteDesague;
-  private ListaOT listaMaterialCajaDesague;
-  private ListaOT listaMaterialCajaAgua;
-  private ListaOT listaUbicacionCajaAgua;
-  private ListaOT listaUbicacionCajaDesague;
-  private ListaOT listaEntidadesEjecutoras;
-  private ListaOT listaOrigenConexionFisica;
-  private ListaOT listaDiametrosRedConagua;
-  private ListaOT listaDiametrosRedCondesa;
-  private ListaOT listaTipoDesecho;
-  private ListaOT listaAmbito;
-  private ListaOT listaColorRecibo;
-  private ListaOT listaTipoConsumo;
-  private ListaOT listaMantOperacion;
-  //    private ListaOT listaEstadoCaja;
-  private ListaOT listaDocumentosAdjuntos;
-  private ListaOT listaOperador;
-  private ListaOT listaTipoAreaSolicitud;
-  private ListaOT listaClasificacionAccion;
-  private ListaOT listaCategoriaAccion;
-  private ListaOT listaGrupoAccion;
-  private ListaOT listaAreaComercialCAS;
-  private ListaOT listaTipoServiceCAS;
-  private ListaOT listaTipoMaterialConexion;
-  private ListaOT listaTipoTerreno;
-  private ListaOT listaTipoEstadoConexionFact;
-  private ListaOT listaTipoSolicitante;
-  private ListaOT listaEstadoPago;
-  private ListaOT listaEstadoAtencion;
-  private ListaOT listaTipoCliente;
-  private ListaOT listaIGV;
-  private ListaOT listaTipoComprobanteRegistral;
-  private ListaOT listaTipoComplementoServicio;
-  private ListaOT listaTipoHistTipoMov;
-  private ListaOT listaAnio;
-  private ListaOT listaMes;
-  private ListaOT listaDiaSemana;
-  private ListaOT listaTipoMedicionMedidor;
-  private ListaOT listaTipoRecibo;
-  private ListaOT listaUnidadMedida;
-  private ListaOT listaLugarContrastacion;
-  private ListaOT listaTipoContrastacion;
-  private ListaOT listaDuracionContrato;
-  private ListaOT listaFormaPago;
-  private ListaOT listaTipoConvenio;
-  private ListaOT listaTipoSolicitanteConvenio;
-  private ListaOT listaTipoSolicitanteReclamo;
-  private ListaOT listaClaseReclamo;
-  private ListaOT listaTipoReclamo;
-  private ListaOT listaClaseProblema;
-  private ListaOT listaTipoProblema;
-  private ListaOT listaTipoDias;
-  private ListaOT listaSubTipoFacturacion;
-  private ListaOT listaTipoModalidadProblemaReclamo;
-  private ListaOT listaTipoPrioridadProblema;
-  private ListaOT listaTipoCartera;
-  private ListaOT listaTipoFiliacion;
-  private ListaOT listaTipoCalidadSolicitante;
-  private ListaOT listaTipoEstadoInspeccionDesagueIndustrial;
-  private ListaOT listaConceptoVentaAgua;
-  private ListaOT listaMotivoVentaAgua;
-  private ListaOT listaTipoPagoVentaAgua;
-  private ListaOT listaTipoMedioDespacho;
-  private ListaOT listaProcesoJudicial;
-  private ListaOT listaTipoFugaCajaMedidor;
-  private ListaOT listaEstadoSuministroInspeccion;
-  private ListaOT listaTipoAbastecimientoInspeccion;
-  private ListaOT listaTipoPersonaPresente;
-  private ListaOT listaTipoEstadoInstalacion;
-  private ListaOT listaInstalacionInterna;
-  private ListaOT listaDocumentosAdjuntosFactibilidad;
-  private ListaOT listaTipoVolumenPromedio;
-  private ListaOT listaTipoUso;
-  private ListaOT listaMotivoTraslado;
-  private ListaOT listaTipoEdificacion;
-  private ListaOT listaManzanaMunicipal;
-  private ListaOT listaEstadoConservacion;
-  private ListaOT listaOrigenCosumoFacturacion;
-  private ListaOT listaTipoFrecuenciaServicio;
-  private ListaOT listaTipoContinuidadServicio;
-  private ListaOT listaEstadoReciboColaterales;
-  private ListaOT listaEntidadesFinancieras;
-  private ListaOT listaMotivoRecupero;
-  private ListaOT listaTipoFuente;
-  private ListaOT listaTipoAnalisisSisCal;
-  private ListaOT listaEstadoCargoSuministro;
-  private ListaOT listaEstadoVouchers;
-  private ListaOT listaTipoNotificaciones;
-  private ListaOT listaTipoConocimientoProblema;
-  private ListaOT listaTipoSalaSunass;
-  private ListaOT listaTipoEntregaNotificacion;
-  private ListaOT listaClaseCategoria;
-  private ListaOT listaModoConvenio;
-  //nuevo vma
-  private ListaOT listaConexionEspecial;//apu
-  private ListaOT listaSituacionPredioMac;
-  private ListaOT listaServicioSolPred;
-  private ListaOT listaEstadoSituacional;
-  private ListaOT listaTipoAccionUND;
-  //
-  private ListaOT listaTipoMotivoImpresionDuplicado;
-  private ListaOT listaTipoSolicitudFactibilidad;
-  private ListaOT listaMotivoConsumo;
-  private ListaOT listaFaseFacturacion;
-  private ListaOT listaDocumentoNotificar;
-  private ListaOT listaLLavesPasoMedidor;
-  private ListaOT listaSeguridadMedidor;
-  private ListaOT listaPrescintoSeguridadMedidor;
-  private ListaOT listaMaterialesMarcoTapa;
-  private ListaOT listaEstadoMarcoTapa;
-  private ListaOT listaExistenFugas;
-  private ListaOT listaNivelPresion;
-  private ListaOT listaMaterialTapaDesague;
-  private ListaOT listaEstadoTapaDesague;
-  private ListaOT listaGrupoRecaudador;
-  private ListaOT listaOperacionFinanciera;
-  private ListaOT listaTipoRecaudadorElectronico;
-  private ListaOT listaTipoCritica;
-  private ListaOT listaTipoTomaMuestra;
-  private ListaOT listaTipoMotivoExclusion;
-  private ListaOT listaTipoObservacionFichaCatastral;
-  private ListaOT listaTipoConclusionConsumoAtipico;
-  private ListaOT listaTipoInformeConsumoAtipico;
-  private ListaOT listaTipoPrioridadIncidencia;
-  private ListaOT listaTipoIncidencia;
-  private ListaOT listaTipoUVM;
-  private ListaOT listaTipoCertificadoAprobacion;
-  private ListaOT listaTipoServicioSunass;
-  private ListaOT listaTipoInspeccionConsumoAtipico;
-  private ListaOT listaTipoFabricanteMedidor;
-  private ListaOT listaTipoAlcanceMedidor;
-  private ListaOT listaTipoSensibilidadMedidor;
-  private ListaOT listaTipoMotivoCargaTrabajo;
-  private ListaOT listaEstadoAfiliacionVisanet;
-  private ListaOT listaTipoComprobantePagarWEB;
-  private ListaOT listaTipoEstadoAfiliacion;
-  private ListaOT listaTipoDocumentosAdjuntos;
-  private ListaOT listaTipoEstadoArticuloSunass;
-  private ListaOT listaObjetoTipo;
-  private ListaOT listaEstadoUsuariosPotencialesUND;
-  private ListaOT listaTipoConductoAlcantarillado;
-  private ListaOT listaEstadoPuntoMuestraVma;
-  private ListaOT listaTipoPersonal;
-  private ListaOT listaTipoLog;
-  private ListaOT listaTipoDocumentoSustento;
-  private ListaOT listaTipoDocumentoOrigen;
-  private ListaOT listaEstadoVisita;
-  private ListaOT listaTipoBienServicio;
-  private ListaOT listaTipoUnidadMedidaMetaFisica;
-  private ListaOT listaTipoSaldo;
-  private ListaOT listaTipoActividadNoDomestica;
-  private ListaOT listaTipoAsuntoNotificacionRespuestaSunass;
-  private ListaOT listaAccionSugeridaRealizar;
-  private ListaOT listaRespuestaSuministroTieneAgua;
-  private ListaOT listaTipoSolicitanteReciboDigital;
-  private ListaOT listaTipoDocumentoReciboDigital;
-  private ListaOT listaTipoTrabajo;
-  private ListaOT listaTipoVehiculo;
-  private ListaOT listaTipoVerificacionMedidor;
-  private ListaOT listaTipoSolicitanteVerificacionMedidor;
-  private Map<String, ListaOT> listasOT;
-  private static Logger verlog = LoggerFactory.getLogger(ServicioListas.class);
-  private Comparator<TbObjetoTipo> comparadorIntIdOT;
-  private Comparator<TbObjetoTipo> comparadorStringIdOT;
-  private Comparator<TbObjetoTipo> comparadorStringDescOT;
+	
+	private final List<TbMarca> listaMarca = new ArrayList(1);
+	private final List<TbProvincia> listadoProvincias = new ArrayList(1);
+	private final List<TbDistrito> listadoDistritos = new ArrayList(1);
+	private final List<TbModeloMarca> listaModelos = new ArrayList(1);
+	private final List<TbZona> listaZona = new ArrayList(1);
+	private final List<TbVia> listaVia = new ArrayList(1);
+	private final List<TbSectorComercial> listaSector = new ArrayList(1);
+	private final List<TbGrupo> listaGrupo = new ArrayList(1);
+	private final List<TbTablaTipo> listaTablasTipo = new ArrayList(1);
+	private final List<TbMaterialConexion> listaMaterialConexion = new ArrayList(1);
+	private final List<TbCiclo> listaCiclo = new ArrayList(1);
+	private final List<TbCicloMedicion> listaCicloMedicion = new ArrayList(1);
+	private final List<TbCategoria> listaCategoria = new ArrayList(1);
+	private final List<TbCartera> listaCartera = new ArrayList(1);
+	private final List<TbModelosCartasUsuario> listaModelosCartasUsuario = new ArrayList(1);
+	private final List<ConvenioEncargatura> listaConvenioEncargatura = new ArrayList(1);
+	private final List<DesagueIndustrial> listaDesagueIndustrial = new ArrayList(1);
+	private final List<TbZonal> listaZonal = new ArrayList(1);
+	private final List<TbValeGuiaRemision> listaValeGuiaRemision = new ArrayList(1);
+	private final List<TbTipoObservacion> listaImpedimentosPermanentes = new ArrayList(1);
+	private final List<TbTipoObservacion> listaImpedimentosTemporales = new ArrayList(1);
+	private final List<TbLocalidad> listaLocalidad = new ArrayList(1);
+	private final List<TbReclamoMedioProbatorio> listaReclamoMedioProbatorio = new ArrayList(1);
+	private final List<TbNotificador> listaNotificador = new ArrayList(1);
+	private final List<TbEncuestador> listaEncuestador = new ArrayList(1);
+	private final List<TbSupervisorEncuesta> listaSupervisorEncuesta = new ArrayList(1);
+	private final List<TbUnidadVerificacionMetrologica> listaUVM = new ArrayList(1);
+	private final List<TbUsuarioEcoeficiencia> listaUsuariosEcoeficiencia = new ArrayList(1);
+	private ListaOT listaClaseUnidadUso;
+	private ListaOT listaCondicion;
+	private ListaOT listaTipoMedidor;
+	private ListaOT listaLugar;
+	private ListaOT listaSubTipoMedidor;
+	private ListaOT listaClase;
+	private ListaOT listaProcedencia;
+	private ListaOT listaCapacidad;
+	private ListaOT listaDiametro;
+	private ListaOT listaNormaCaudalContrastacion;
+	private ListaOT listaTransmision;
+	private ListaOT listaExtremos;
+	private ListaOT listaEsfera;
+	private ListaOT listaColor;
+	private ListaOT listaSentido;
+	private ListaOT listaTipoMaterialMedidor;
+	private ListaOT listaTipoLectura;
+	private ListaOT listaTipMovi;
+	private ListaOT listaMotivo;
+	private ListaOT listaMotivoHM;
+	private ListaOT listaMotivoEnvioMedidorToLaboratorioHM;
+	private ListaOT listaResultado;
+	private ListaOT listaMapre;
+	private ListaOT listaMacro;
+	private ListaOT listaTipoAnalisis;
+	private ListaOT listaTipoMantenimiento;
+	private ListaOT listaMotivoDescarte;
+	private ListaOT listaTipoZonas;
+	private ListaOT listaEstadoPredio;
+	private ListaOT listaSituacionAgua;
+	private ListaOT listaTipoVia;
+	private ListaOT listaTipoSuministro;
+	private ListaOT listaTipoServicio;
+	private ListaOT listaTipoDocumento;
+	private ListaOT listaTipoDocumentoAdquiriente;
+	private ListaOT listaTipoNegocio;
+	private ListaOT listaTipoComprobante;
+	private ListaOT listaTipoComprobanteServiciosPublicos;
+	private ListaOT listaTipoOperacion;
+	private ListaOT listaTipoPropiedad;
+	private ListaOT listaSituacionPredio;
+	private ListaOT listaTipoHuertoJardin;
+	private ListaOT listaPosicionMedidor;
+	private ListaOT listaTipoLocalizacion;
+	private ListaOT listaRespuestaBasica;
+	private ListaOT listaSituacionCajaAgua;
+	private ListaOT listaEstadoCajaAgua;
+	private ListaOT listaTipoMaterialConstruccion;
+	private ListaOT listaTipoResponsable;
+	private ListaOT listaMaterialConagua;
+	private ListaOT listaMarcoTapa;
+	private ListaOT listaEstadoCajaDesague;
+	private ListaOT listaTipoMaterialPista;
+	private ListaOT listaTipoCaja;
+	private ListaOT listaTipoAbasteAgua;
+	private ListaOT listaDiametroCodesa;
+	private ListaOT listaMaterialDesague;
+	private ListaOT listaTipoZonaPresionContinuidad;
+	private ListaOT listaDiametroConagua;
+	private ListaOT listaTipoConstruccion;
+	private ListaOT listaTipoPiscina;
+	private ListaOT listaTipoReservorio;
+	private ListaOT listaTipoColectorDesague;
+	private ListaOT listaTipoOrigen;
+	//    private ListaOT listaTipoUbicacionMedidor;
+	private ListaOT listaCaracteConexAgua;
+	private ListaOT listaCaracteConexDesague;
+	private ListaOT listaTipoAbasteDesague;
+	private ListaOT listaMaterialCajaDesague;
+	private ListaOT listaMaterialCajaAgua;
+	private ListaOT listaUbicacionCajaAgua;
+	private ListaOT listaUbicacionCajaDesague;
+	private ListaOT listaEntidadesEjecutoras;
+	private ListaOT listaOrigenConexionFisica;
+	private ListaOT listaDiametrosRedConagua;
+	private ListaOT listaDiametrosRedCondesa;
+	private ListaOT listaTipoDesecho;
+	private ListaOT listaAmbito;
+	private ListaOT listaColorRecibo;
+	private ListaOT listaTipoConsumo;
+	private ListaOT listaMantOperacion;
+	//    private ListaOT listaEstadoCaja;
+	private ListaOT listaDocumentosAdjuntos;
+	private ListaOT listaOperador;
+	private ListaOT listaTipoAreaSolicitud;
+	private ListaOT listaClasificacionAccion;
+	private ListaOT listaCategoriaAccion;
+	private ListaOT listaGrupoAccion;
+	private ListaOT listaAreaComercialCAS;
+	private ListaOT listaTipoServiceCAS;
+	private ListaOT listaTipoMaterialConexion;
+	private ListaOT listaTipoTerreno;
+	private ListaOT listaTipoEstadoConexionFact;
+	private ListaOT listaTipoSolicitante;
+	private ListaOT listaEstadoPago;
+	private ListaOT listaEstadoAtencion;
+	private ListaOT listaTipoCliente;
+	private ListaOT listaIGV;
+	private ListaOT listaTipoComprobanteRegistral;
+	private ListaOT listaTipoComplementoServicio;
+	private ListaOT listaTipoHistTipoMov;
+	private ListaOT listaAnio;
+	private ListaOT listaMes;
+	private ListaOT listaDiaSemana;
+	private ListaOT listaTipoMedicionMedidor;
+	private ListaOT listaTipoRecibo;
+	private ListaOT listaUnidadMedida;
+	private ListaOT listaLugarContrastacion;
+	private ListaOT listaTipoContrastacion;
+	private ListaOT listaDuracionContrato;
+	private ListaOT listaFormaPago;
+	private ListaOT listaTipoConvenio;
+	private ListaOT listaTipoSolicitanteConvenio;
+	private ListaOT listaTipoSolicitanteReclamo;
+	private ListaOT listaClaseReclamo;
+	private ListaOT listaTipoReclamo;
+	private ListaOT listaClaseProblema;
+	private ListaOT listaTipoProblema;
+	private ListaOT listaTipoDias;
+	private ListaOT listaSubTipoFacturacion;
+	private ListaOT listaTipoModalidadProblemaReclamo;
+	private ListaOT listaTipoPrioridadProblema;
+	private ListaOT listaTipoCartera;
+	private ListaOT listaTipoFiliacion;
+	private ListaOT listaTipoCalidadSolicitante;
+	private ListaOT listaTipoEstadoInspeccionDesagueIndustrial;
+	private ListaOT listaConceptoVentaAgua;
+	private ListaOT listaMotivoVentaAgua;
+	private ListaOT listaTipoPagoVentaAgua;
+	private ListaOT listaTipoMedioDespacho;
+	private ListaOT listaProcesoJudicial;
+	private ListaOT listaTipoFugaCajaMedidor;
+	private ListaOT listaEstadoSuministroInspeccion;
+	private ListaOT listaTipoAbastecimientoInspeccion;
+	private ListaOT listaTipoPersonaPresente;
+	private ListaOT listaTipoEstadoInstalacion;
+	private ListaOT listaInstalacionInterna;
+	private ListaOT listaDocumentosAdjuntosFactibilidad;
+	private ListaOT listaTipoVolumenPromedio;
+	private ListaOT listaTipoUso;
+	private ListaOT listaMotivoTraslado;
+	private ListaOT listaTipoEdificacion;
+	private ListaOT listaManzanaMunicipal;
+	private ListaOT listaEstadoConservacion;
+	private ListaOT listaOrigenCosumoFacturacion;
+	private ListaOT listaTipoFrecuenciaServicio;
+	private ListaOT listaTipoContinuidadServicio;
+	private ListaOT listaEstadoReciboColaterales;
+	private ListaOT listaEntidadesFinancieras;
+	private ListaOT listaMotivoRecupero;
+	private ListaOT listaTipoFuente;
+	private ListaOT listaTipoAnalisisSisCal;
+	private ListaOT listaEstadoCargoSuministro;
+	private ListaOT listaEstadoVouchers;
+	private ListaOT listaTipoNotificaciones;
+	private ListaOT listaTipoConocimientoProblema;
+	private ListaOT listaTipoSalaSunass;
+	private ListaOT listaTipoEntregaNotificacion;
+	private ListaOT listaClaseCategoria;
+	private ListaOT listaModoConvenio;
+	//nuevo vma
+	private ListaOT listaConexionEspecial;//apu
+	private ListaOT listaSituacionPredioMac;
+	private ListaOT listaServicioSolPred;
+	private ListaOT listaEstadoSituacional;
+	private ListaOT listaTipoAccionUND;
+	private ListaOT listaTipoMotivoImpresionDuplicado;
+	private ListaOT listaTipoSolicitudFactibilidad;
+	private ListaOT listaMotivoConsumo;
+	private ListaOT listaFaseFacturacion;
+	private ListaOT listaDocumentoNotificar;
+	private ListaOT listaLLavesPasoMedidor;
+	private ListaOT listaSeguridadMedidor;
+	private ListaOT listaPrescintoSeguridadMedidor;
+	private ListaOT listaMaterialesMarcoTapa;
+	private ListaOT listaEstadoMarcoTapa;
+	private ListaOT listaExistenFugas;
+	private ListaOT listaNivelPresion;
+	private ListaOT listaMaterialTapaDesague;
+	private ListaOT listaEstadoTapaDesague;
+	private ListaOT listaGrupoRecaudador;
+	private ListaOT listaOperacionFinanciera;
+	private ListaOT listaTipoRecaudadorElectronico;
+	private ListaOT listaTipoCritica;
+	private ListaOT listaTipoTomaMuestra;
+	private ListaOT listaTipoMotivoExclusion;
+	private ListaOT listaTipoObservacionFichaCatastral;
+	private ListaOT listaTipoConclusionConsumoAtipico;
+	private ListaOT listaTipoInformeConsumoAtipico;
+	private ListaOT listaTipoPrioridadIncidencia;
+	private ListaOT listaTipoIncidencia;
+	private ListaOT listaTipoUVM;
+	private ListaOT listaTipoCertificadoAprobacion;
+	private ListaOT listaTipoServicioSunass;
+	private ListaOT listaTipoInspeccionConsumoAtipico;
+	private ListaOT listaTipoFabricanteMedidor;
+	private ListaOT listaTipoAlcanceMedidor;
+	private ListaOT listaTipoSensibilidadMedidor;
+	private ListaOT listaTipoMotivoCargaTrabajo;
+	private ListaOT listaEstadoAfiliacionVisanet;
+	private ListaOT listaTipoComprobantePagarWEB;
+	private ListaOT listaTipoEstadoAfiliacion;
+	private ListaOT listaTipoDocumentosAdjuntos;
+	private ListaOT listaTipoEstadoArticuloSunass;
+	private ListaOT listaObjetoTipo;
+	private ListaOT listaEstadoUsuariosPotencialesUND;
+	private ListaOT listaTipoConductoAlcantarillado;
+	private ListaOT listaEstadoPuntoMuestraVma;
+	private ListaOT listaTipoPersonal;
+	private ListaOT listaTipoLog;
+	private ListaOT listaTipoDocumentoSustento;
+	private ListaOT listaTipoDocumentoOrigen;
+	private ListaOT listaEstadoVisita;
+	private ListaOT listaTipoBienServicio;
+	private ListaOT listaTipoUnidadMedidaMetaFisica;
+	private ListaOT listaTipoSaldo;
+	private ListaOT listaTipoActividadNoDomestica;
+	private ListaOT listaTipoAsuntoNotificacionRespuestaSunass;
+	private ListaOT listaAccionSugeridaRealizar;
+	private ListaOT listaRespuestaSuministroTieneAgua;
+	private ListaOT listaTipoSolicitanteReciboDigital;
+	private ListaOT listaTipoDocumentoReciboDigital;
+	private ListaOT listaTipoTrabajo;
+	private ListaOT listaTipoVehiculo;
+	private ListaOT listaTipoVerificacionMedidor;
+	private ListaOT listaTipoSolicitanteVerificacionMedidor;
+	private Map<String, ListaOT> listasOT;
+	private static Logger verlog = LoggerFactory.getLogger(ServicioListas.class);
+	private Comparator<TbObjetoTipo> comparadorIntIdOT;
+	private Comparator<TbObjetoTipo> comparadorStringIdOT;
+	private Comparator<TbObjetoTipo> comparadorStringDescOT;
 
   public ServicioListas() {
     listasOT = new HashMap<String, ListaOT>();
@@ -653,8 +652,6 @@ public class ServicioListas {
         comparadorIntIdOT);
     listaTipoSolicitanteVerificacionMedidor = registrarListaOT(
         NombreTabla.tipoSolicitanteVerificacionMedidor, comparadorIntIdOT);
-    //</editor-fold>
-    //<editor-fold defaultstate="collapsed" desc="listas ot ordenadas string">
     listaTipoHistTipoMov = registrarListaOT(NombreTabla.hist_tipo_mov, comparadorStringIdOT);
     listaCapacidad = registrarListaOT(NombreTabla.capacidad, comparadorStringIdOT);
     listaTipoZonas = registrarListaOT(NombreTabla.tipo_zona, comparadorIntIdOT);
@@ -670,7 +667,6 @@ public class ServicioListas {
         comparadorIntIdOT);
     listaTipoTrabajo = registrarListaOT(NombreTabla.tipoTrabajo, comparadorIntIdOT);
     listaTipoVehiculo = registrarListaOT(NombreTabla.tipoVehiculo, comparadorIntIdOT);
-    //</editor-fold>
   }
 
   private ListaOT registrarListaOT(NombreTabla idTabla, Comparator<TbObjetoTipo> comparator) {
@@ -747,41 +743,6 @@ public class ServicioListas {
 
   public void setDe(DelegateEcoeficiencia de) {
     this.de = de;
-  }
-
-  public void cargaListasGlobales() throws Exception {
-    cargaListaMarca();
-    cargaListaTablasTipo();
-    cargaListadoProvincias();
-    cargaListadoDistritos();
-    cargaListaModelos();
-    cargaListaCategoria();
-    cargaListaZona();
-    cargaListaVia();
-    cargaListaGrupo();
-    cargaListaSectComercial();
-    cargaListaCiclo();
-    cargaListaCicloMedicion();
-    cargaListaMaterialConexion();
-    cargaListaCartera();
-    cargaListaModelosCartasUsuario();
-    cargaListaConvenioEncargatura();
-    cargaListaDesagueIndustrial();
-    cargaListaZonal();
-    cargaListaImpedimentosPermanentes();
-    cargaListaImpedimentosTemporales();
-    cargaListaLocalidad();
-    cargaListaReclamoMedioProbatorio();
-    cargaListaNotificador();
-    cargaListaEncuestador();
-    cargaListaTiposUVM();
-    //cargaListaValeGuiaRemision();
-    Set<Entry<String, ListaOT>> entrySet = listasOT.entrySet();
-    for (Entry<String, ListaOT> entry : entrySet) {
-      //System.out.println("CARGANDO " + entry.getKey());
-      ListaOT lista = entry.getValue();
-      lista.cargarLista();
-    }
   }
 
   public void cargaListaGrupo() throws Exception {
@@ -1199,14 +1160,23 @@ public class ServicioListas {
     return listaSector;
   }
 
+  	//TODO - JAFETH
 	public List<TbDistrito> getListadoDistritos() {
-		cargaListadoDistritosSC();
+		
+		try {
+			cargaListasGlobales2(); // TODO JAFETH -- AGREGADO
+		} catch (Exception e) {
+			e.printStackTrace();
+		}
+		
+		//cargaListadoDistritosSC();
 		return listadoDistritos;
 	}
 
-  public List<TbProvincia> getListadoProvincias() {
-    return listadoProvincias;
-  }
+	public List<TbProvincia> getListadoProvincias() {
+		//cargaListadoProvincias(); // TODO - JAFETH - no carga la lista de provincias luego del LOGIN
+		return listadoProvincias;
+	}
 
   public List<TbModeloMarca> getListaModelos() {
     return listaModelos;
@@ -2189,38 +2159,6 @@ public class ServicioListas {
     return listaTipoSolicitanteVerificacionMedidor.getLista();
   }
 
-  //</editor-fold>
-  public void destruirListas() {
-    listaMarca.clear();
-    listaTablasTipo.clear();
-    listadoProvincias.clear();
-    listadoDistritos.clear();
-    listaModelos.clear();
-    listaZona.clear();
-    listaVia.clear();
-    listaSector.clear();
-    listaGrupo.clear();
-    listaCiclo.clear();
-    listaCicloMedicion.clear();
-    listaCategoria.clear();
-    listaConvenioEncargatura.clear();
-    listaDesagueIndustrial.clear();
-    listaZonal.clear();
-    listaImpedimentosPermanentes.clear();
-    listaImpedimentosTemporales.clear();
-    listaLocalidad.clear();
-    listaReclamoMedioProbatorio.clear();
-    listaNotificador.clear();
-    listaEncuestador.clear();
-    listaSupervisorEncuesta.clear();
-
-    Set<Entry<String, ListaOT>> entrySet = listasOT.entrySet();
-    for (Entry<String, ListaOT> entry : entrySet) {
-      ListaOT lista = entry.getValue();
-      lista.destruirLista();
-    }
-  }
-
   public static TbObjetoTipo obtenerTbObjetoTipo(List<TbObjetoTipo> lista, Object idObjetoTipo) {
     TbObjetoTipo tbObjetoTipo = null;
 
@@ -2315,7 +2253,6 @@ public class ServicioListas {
   }
 
   public List<TbObjetoTipo> getListaTipoDocumentoSustento() throws Exception {
-    System.out.println("========== getListaTipoDocumentoSustento ");
     listaTipoDocumentoSustento.cargarListaSC();
     return listaTipoDocumentoSustento.getLista();
   }
@@ -2374,6 +2311,80 @@ public class ServicioListas {
   public List<TbObjetoTipo> getListaTipoDocumentoReciboDigital() {
     return listaTipoDocumentoReciboDigital.getLista();
   }
+  
+	public void destruirListas() {
+		listaMarca.clear();
+		listaTablasTipo.clear();
+		listadoProvincias.clear();
+		listadoDistritos.clear();
+		listaModelos.clear();
+		listaZona.clear();
+		listaVia.clear();
+		listaSector.clear();
+		listaGrupo.clear();
+		listaCiclo.clear();
+		listaCicloMedicion.clear();
+		listaCategoria.clear();
+		listaConvenioEncargatura.clear();
+		listaDesagueIndustrial.clear();
+		listaZonal.clear();
+		listaImpedimentosPermanentes.clear();
+		listaImpedimentosTemporales.clear();
+		listaLocalidad.clear();
+		listaReclamoMedioProbatorio.clear();
+		listaNotificador.clear();
+		listaEncuestador.clear();
+		listaSupervisorEncuesta.clear();
+		
+		Set<Entry<String, ListaOT>> entrySet = listasOT.entrySet();
+		for (Entry<String, ListaOT> entry : entrySet) {
+			ListaOT lista = entry.getValue();
+			lista.destruirLista();
+		}
+	}
+	
+	// TODO JAFETH -- LINEA AGREGADO por jafeth
+	public void cargaListasGlobales2() throws Exception {
+		cargaListadoDistritosSC();
+		cargaListadoProvincias();
+		cargaListadoDistritos();
+		
+	}
+	
+	public void cargaListasGlobales() throws Exception {
+		cargaListaMarca();
+		cargaListaTablasTipo();
+		cargaListadoProvincias();
+		cargaListadoDistritos();
+		cargaListaModelos();
+		cargaListaCategoria();
+		cargaListaZona();
+		cargaListaVia();
+		cargaListaGrupo();
+		cargaListaSectComercial();
+		cargaListaCiclo();
+		cargaListaCicloMedicion();
+		cargaListaMaterialConexion();
+		cargaListaCartera();
+		cargaListaModelosCartasUsuario(); // HACE BUCLE CON metodo cargaListaCartera();
+		cargaListaConvenioEncargatura();
+		cargaListaDesagueIndustrial();
+		cargaListaZonal();
+		cargaListaImpedimentosPermanentes();
+		cargaListaImpedimentosTemporales();
+		cargaListaLocalidad();
+		cargaListaReclamoMedioProbatorio();
+		cargaListaNotificador();
+		cargaListaEncuestador();
+		cargaListaTiposUVM();
+		//cargaListaValeGuiaRemision();
+		Set<Entry<String, ListaOT>> entrySet = listasOT.entrySet();
+		for (Entry<String, ListaOT> entry : entrySet) {
+			System.out.println("CARGANDO " + entry.getKey());
+			ListaOT lista = entry.getValue();
+			lista.cargarLista();
+		}
+	}
 
   private class ListaOT {
 

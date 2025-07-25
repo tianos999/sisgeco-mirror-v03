@@ -66,7 +66,7 @@
                             <li class="clIMn">
                                 <a><input type='button' class='btnLink txtLabel' onclick="crearTabNuevo('accionConfirmacionSolicitudServicio', this.value);return false;" value='CONFIRMACI&Oacute;N SOLICITUD SERVICIO'></a>
                             </li>
-                        </security:authorize>                                            
+                        </security:authorize>
                     </ul>
                 </li>
             </security:authorize>
@@ -752,7 +752,7 @@
                     <a><input type='button' class='btnTr2 fg-myMenu-indicator' onclick="crearTabNuevo('accionReportesMac', this.value);
                             return false;" value='REPORTES-MAC'></a>
                 </li>
-            </security:authorize>           
+            </security:authorize>
             <security:authorize access="hasAuthority('PERFIL_SIS_CTA_CTE')">    
                 <li class="clIMn">
                     <a><input type='button' class='btnTr2 fg-myMenu-indicator' onclick="crearTabNuevo('accionCuentaCorriente', this.value);
