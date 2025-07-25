@@ -5,6 +5,8 @@
 package comercial.dao.entity;
 
 import comercial.entity.TbCheque;
+import java.math.BigDecimal;
+import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
 import org.hibernate.Session;
@@ -43,26 +45,45 @@ public class TbChequeFacade extends AbstractFacade<TbCheque> implements TbCheque
     public List<TO_ChequeTransferencia> buscarChequesTransferencias(Session s, String idTipoChtT, Long idBanco, Date fecRegistro, String dniRecaudador) {
     	
     	String hql = """
-			SELECT 
-			codigo_generado codigoGenerado, 
-			desc_banco descBanco, 
-			codigo_cheque codigoCheque, "
-			+"num_operacion numOperacion, 
-			num_cta_cte numCuentaBancoCtaCte, 
-			fecha_emision fechaEmision, 
-			monto monto, 
-			id_usuario_registro dniUsuarioRegistro, 
-			usuario_registro datosUsuarioRegistro, 
-			id_estado_cheque idEstadoChequeT, 
-			desc_estado_cheque descEstadoChequeT 
-			FROM sp_cob_obtenerchequestransferencias(?0, ?1, ?2, ?3)""";
-    	
-        return s.createQuery(hql, TO_ChequeTransferencia.class)
-    		.setParameter(0, idTipoChtT)
-    		.setParameter(1, idBanco, StandardBasicTypes.LONG)
-            .setParameter(2, fecRegistro)
-            .setParameter(3, dniRecaudador, StandardBasicTypes.STRING)
-            .setResultTransformer(Transformers.aliasToBean(TO_ChequeTransferencia.class))
-            .list();
+			SELECT
+			codigo_generado as codigoGenerado,
+			desc_banco as descBanco,
+			codigo_cheque as codigoCheque,
+			num_operacion as numOperacion,
+			num_cta_cte as numCuentaBancoCtaCte,
+			fecha_emision as fechaEmision,
+			monto as monto,
+			id_usuario_registro as dniUsuarioRegistro,
+			usuario_registro as datosUsuarioRegistro,
+			id_estado_cheque as idEstadoChequeT,
+			desc_estado_cheque as descEstadoChequeT
+			FROM sp_cob_obtenerchequestransferencias(:tipo, :banco, :fecha, :dni)
+			""";
+
+      List<Object[]> rows = s.createNativeQuery(hql, Object[].class)
+          .setParameter("tipo", idTipoChtT)
+          .setParameter("banco", idBanco)
+          .setParameter("fecha", fecRegistro)
+          .setParameter("dni", dniRecaudador)
+          .getResultList();
+
+      List<TO_ChequeTransferencia> resultado = new ArrayList<>();
+      for (Object[] row : rows) {
+        TO_ChequeTransferencia dto = new TO_ChequeTransferencia();
+        dto.setCodigoGenerado((String) row[0]);
+        dto.setDescBanco((String) row[1]);
+        dto.setCodigoCheque((String) row[2]);
+        dto.setNumOperacion((String) row[3]);
+        dto.setNumCuentaBancoCtaCte((String) row[4]);
+        dto.setFechaEmision((String) row[5]);
+        dto.setMonto((BigDecimal) row[6]);
+        dto.setDniUsuarioRegistro((String) row[7]);
+        dto.setDatosUsuarioRegistro((String) row[8]);
+        dto.setIdEstadoChequeT(row[9] != null ? ((Number) row[9]).shortValue() : null);
+        dto.setDescEstadoChequeT((String) row[10]);
+        resultado.add(dto);
+      }
+
+      return resultado;
     }
 }
