@@ -15,6 +15,7 @@ import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Lazy;
+import org.springframework.security.authentication.AnonymousAuthenticationToken;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.context.SecurityContextHolder;
@@ -55,11 +56,23 @@ public class ServicioUsuario {
 	}
 	
 	public String getUsuarioLogueado() {
-		return this.getUsuario().getNombreCalculado();
+		TbUsuario user = this.getUsuario();
+		
+		if (user == null) {
+			return null;
+		}
+		
+		return user.getNombreCalculado();
 	}
 	
 	public String getNombreCompleto() {
-		return this.getUsuario().getNombreCompleto();
+		TbUsuario user = this.getUsuario();
+		
+		if (user == null) {
+			return null;
+		}
+		
+		return user.getNombreCompleto();
 	}
 	
 	public String getUsuarioLogueadoPlataforma() {
@@ -67,36 +80,56 @@ public class ServicioUsuario {
 	}
 	
 	public String getUsuarioFecha() throws Exception {
-		Fecha fecha = new Fecha(this.getUsuario().getFechaCreacion(),
-		"E, dd 'de' MMM 'del' yyyy HH:mm");
+		
+		TbUsuario user = this.getUsuario();
+		
+		if (user == null) {
+			return null;
+		}
+		
+		Fecha fecha = new Fecha(user.getFechaCreacion(),
+			"E, dd 'de' MMM 'del' yyyy HH:mm");
+		
 		return fecha.getFecha().toUpperCase();
 	}
 	
-  public TbUsuario getUsuario() {
-    String idUser = ((UserDetails) SecurityContextHolder.getContext().getAuthentication()
-        .getPrincipal()).getUsername();
-    TbUsuario user = null;
-    try {
-      user = delegate.buscarTbUsuario(idUser);
-    } catch (Exception ex) {
-      verlog.warn("getUsuario() --> Usuario No Encontrado", ex);
-    }
-    return user;
-  }
-
-  public String getEmailUsuario() {
-    String idUser = ((UserDetails) SecurityContextHolder.getContext().getAuthentication()
-        .getPrincipal()).getUsername();
-    TbUsuario user;
-    String email = "";
-    try {
-      user = delegate.buscarTbUsuario(idUser);
-      email = user == null ? "" : user.getEmail();
-    } catch (Exception ex) {
-      verlog.warn("getEmailUsuario() --> Usuario No Encontrado", ex);
-    }
-    return email;
-  }
+	public TbUsuario getUsuario() {
+		TbUsuario user = null;
+		String idUser = getCurrentUserId();
+		
+		if (idUser == null) {
+			return user;
+		}
+		
+		try {
+			user = delegate.buscarTbUsuario(idUser);
+		} catch (Exception ex) {
+			verlog.warn("getUsuario() --> Usuario No Encontrado", ex);
+		}
+		
+		return user;
+	}
+	
+	public String getEmailUsuario() {
+		
+		String email = "";
+		String idUser = getCurrentUserId();
+		
+		if (idUser == null) {
+			return email;
+		}
+		
+		TbUsuario user;
+		
+		try {
+			user = delegate.buscarTbUsuario(idUser);
+			email = user == null ? "" : user.getEmail();
+		} catch (Exception ex) {
+			verlog.warn("getEmailUsuario() --> Usuario No Encontrado", ex);
+		}
+		
+		return email;
+	}
 
   public TbUsuario getUsuarioPlataforma() {
     String idUser = getIdUsuarioLogueadoTipoPlataforma();
@@ -109,10 +142,9 @@ public class ServicioUsuario {
     return user;
   }
 
-  public String getDniUsuario() {
-    return ((UserDetails) SecurityContextHolder.getContext().getAuthentication()
-        .getPrincipal()).getUsername();
-  }
+	public String getDniUsuario() {
+		return getCurrentUserId();
+	}
 
   public String getDniUsuarioPlataforma() {
     return getIdUsuarioLogueadoTipoPlataforma();
@@ -514,8 +546,8 @@ public class ServicioUsuario {
   public String getEmailZonal(int idProvincia) throws Exception {
     if (idProvincia == 0) {
       return "";
-    } else {
-      String rpta = "";
+} else {
+  String rpta = "";
       List<TbZonal> listadoZonal = servicioListas.getListaZonalesSessionConsulta();
       Long idZonal = getIdZonal(idProvincia);
       for (TbZonal tbZonal : listadoZonal) {
@@ -531,8 +563,8 @@ public class ServicioUsuario {
   public String getEmailCobranzaZonal(int idProvincia) throws Exception {
     if (idProvincia == 0) {
       return "";
-    } else {
-      String rpta = "";
+} else {
+  String rpta = "";
       List<TbZonal> listadoZonal = servicioListas.getListaZonalesSessionConsulta();
       Long idZonal = getIdZonal(idProvincia);
       for (TbZonal tbZonal : listadoZonal) {
@@ -548,8 +580,8 @@ public class ServicioUsuario {
   public String getPasswordEmailZonal(int idProvincia) throws Exception {
     if (idProvincia == 0) {
       return "";
-    } else {
-      String rpta = "";
+} else {
+  String rpta = "";
       List<TbZonal> listadoZonal = servicioListas.getListaZonalesSessionConsulta();
       Long idZonal = getIdZonal(idProvincia);
       for (TbZonal tbZonal : listadoZonal) {
@@ -565,8 +597,8 @@ public class ServicioUsuario {
   public String getContrasenaEmailZonal(int idProvincia) throws Exception {
     if (idProvincia == 0) {
       return "";
-    } else {
-      String rpta = "";
+} else {
+  String rpta = "";
       List<TbZonal> listadoZonal = servicioListas.getListaZonales();
       Long idZonal = getIdZonal(idProvincia);
       for (TbZonal tbZonal : listadoZonal) {
@@ -589,26 +621,51 @@ public class ServicioUsuario {
     return user;
   }
 
-  public TbUsuarioZonal obtenerTbUsuarioZonal(String idUsuario) {
-    TbUsuarioZonal tbUsuarioZonal = null;
-    try {
-      tbUsuarioZonal = delegate.buscarZonalUsuario(idUsuario);
-    } catch (Exception e) {
-      verlog.warn("obtenerTbUsuarioZonal() --> TbUsuarioZonal No Encontrado", e);
-    }
-    return tbUsuarioZonal;
-  }
-
-  public String getIdUsuarioLogueadoTipoPlataforma() {
-    return (SecurityContextHolder.getContext().getAuthentication() == null
-        || SecurityContextHolder.getContext().getAuthentication().getName().equals("anonymousUser"))
-        ? Parametro.idUsuarioSistema_USUARIO_WEB.getVal()
-        : ((UserDetails) SecurityContextHolder.getContext().getAuthentication()
-            .getPrincipal()).getUsername();
-  }
-
-  public static Boolean isUsuarioSisgeco() {
-    return !SecurityContextHolder.getContext().getAuthentication().getName()
-        .equals("anonymousUser");
-  }
+	public TbUsuarioZonal obtenerTbUsuarioZonal(String idUsuario) {
+		TbUsuarioZonal tbUsuarioZonal = null;
+		try {
+			tbUsuarioZonal = delegate.buscarZonalUsuario(idUsuario);
+		} catch (Exception e) {
+			verlog.warn("obtenerTbUsuarioZonal() --> TbUsuarioZonal No Encontrado", e);
+		}
+		return tbUsuarioZonal;
+	}
+	
+	public String getIdUsuarioLogueadoTipoPlataforma() {
+		
+		Authentication auth = SecurityContextHolder.getContext().getAuthentication();
+		
+		if (auth == null) {
+			return null;
+		}
+		
+		boolean anonymousUser = auth.getName().equals("anonymousUser");
+		
+		if (anonymousUser) {
+			return Parametro.idUsuarioSistema_USUARIO_WEB.getVal();
+		}
+		
+		return ((UserDetails) SecurityContextHolder.getContext().getAuthentication().getPrincipal()).getUsername();
+	}
+	
+	public static Boolean isUsuarioSisgeco() {
+		return !SecurityContextHolder.getContext().getAuthentication().getName().equals("anonymousUser");
+	}
+	
+	public String getCurrentUserId() {
+		Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
+		boolean isCurrentUserAnonymous = authentication instanceof AnonymousAuthenticationToken;
+		
+		if (isCurrentUserAnonymous) {
+			return null;
+		}
+		
+		UserDetails user = (UserDetails) SecurityContextHolder.getContext().getAuthentication().getPrincipal();
+		
+		if (user == null) {
+			return null;
+		}
+		
+		return user.getUsername();
+	}
 }
