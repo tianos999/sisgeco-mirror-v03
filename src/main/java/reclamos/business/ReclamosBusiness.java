@@ -137,7 +137,7 @@ import pojo.ReclamoParaApelacion;
 import pojo.TableBeanBinding_BuscarPredioPorNumInscripcion;
 import pojo.TableBeanBinding_Reclamo;
 import pojo.TableBeanBinding_Recurso_Apelacion;
-import pojo.ca_TableBeanBinding_BuscarDatosDerivarQueja;
+import pojo.entity.ca_TableBeanBinding_BuscarDatosDerivarQueja;
 import pojo.ca_TableBeanBinding_BuscarDatosQuejaSunass;
 import pojo.ca_TableBeanBinding_BuscarInformeTecnicoOperacional_ope;
 import pojo.ca_TableBeanBinding_BuscarProblemaReclamo;
@@ -3517,18 +3517,18 @@ public class ReclamosBusiness implements ReclamosBusinessLocal {
 			listaReciboFacturacion = s.createNativeQuery("SELECT DISTINCT rf.* FROM tb_recibo_facturacion rf"
 					+ " INNER JOIN " + tablaCabecera + "  r ON rf.num_inscripcion = r.num_inscripcion" + " LEFT JOIN "
 					+ tablaMeses + " rmr ON r." + pkTabla + " = rmr." + pkTabla + " WHERE r." + pkTabla
-					+ " = ? AND (rf.id_estado_recibo_t IN (?,?,?) OR (rf.id_corr_recfac = rmr.numero_documento AND rf.fecha_cancelado ISNULL))"
+					+ " = :numReclamo AND (rf.id_estado_recibo_t IN (:estadoPendiente,:estadoND,:estadoNC) OR (rf.id_corr_recfac = rmr.numero_documento AND rf.fecha_cancelado ISNULL))"
 					+ " AND rf.flag_judicial = FALSE and rf.flag_responsabilidad_pago = FALSE AND rf.flag_saneado = FALSE"
 					+ " order by rf.anio_facturacion desc, rf.mes_facturacion desc;", TbReciboFacturacion.class)
 					.addEntity(TbReciboFacturacion.class)
-					.setParameter(1, numReclamo)
-					.setParameter(2, (short) Parametro.IdEstadoPagoRF_PENDIENTE.getInt())
-					.setParameter(3, (short) Parametro.IdEstadoPagoRF_EN_NOTA_DEBITO.getInt())
-					.setParameter(4, (short) Parametro.IdEstadoPagoRF_EN_NOTA_CREDITO.getInt())
+					.setParameter("numReclamo", numReclamo)
+					.setParameter("estadoPendiente", (short) Parametro.IdEstadoPagoRF_PENDIENTE.getInt())
+					.setParameter("estadoND", (short) Parametro.IdEstadoPagoRF_EN_NOTA_DEBITO.getInt())
+					.setParameter("estadoNC", (short) Parametro.IdEstadoPagoRF_EN_NOTA_CREDITO.getInt())
 					.getResultList();
 			listaToReciboFacturacion = obtenerListaTORecibosFacturacion(listaReciboFacturacion);
 		} catch (Exception e) {
-			verlog.info("buscarRecibosFacturacionConsumoAtribuible : " + e.getMessage(), e);
+      verlog.info("buscarRecibosFacturacionConsumoAtribuible : {}", e.getMessage(), e);
 			throw e;
 		} finally {
 			Sesion.cerrarSession(s);
@@ -3993,13 +3993,13 @@ public class ReclamosBusiness implements ReclamosBusinessLocal {
 
 	@Override
 	public ca_TableBeanBinding_BuscarDatosDerivarQueja buscarDatosQuejaParaDerivar(Long numQueja) {
-		ca_TableBeanBinding_BuscarDatosDerivarQueja datosQueja = new ca_TableBeanBinding_BuscarDatosDerivarQueja();
+		ca_TableBeanBinding_BuscarDatosDerivarQueja datosQueja;
 		Session s = null;
 		try {
 			s = Sesion.getSesionComercial();
 			datosQueja = s
 					.createNamedQuery("ca_TableBeanBinding_BuscarDatosDerivarQueja.getDatosDerivarQueja", ca_TableBeanBinding_BuscarDatosDerivarQueja.class)
-					.setParameter(1, numQueja)
+					.setParameter("numqueja", numQueja)
 					.setMaxResults(1)
 					.uniqueResultOptional()
 					.orElse(null);

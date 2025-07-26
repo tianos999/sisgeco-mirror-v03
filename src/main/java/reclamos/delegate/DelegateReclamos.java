@@ -74,7 +74,7 @@ import pojo.ReclamoParaReconsideracion;
 import pojo.RespuestaData;
 import pojo.TableBeanBinding_Reclamo;
 import pojo.TableBeanBinding_Recurso_Apelacion;
-import pojo.ca_TableBeanBinding_BuscarDatosDerivarQueja;
+import pojo.entity.ca_TableBeanBinding_BuscarDatosDerivarQueja;
 import pojo.ca_TableBeanBinding_BuscarDatosQuejaSunass;
 import pojo.ca_TableBeanBinding_BuscarInformeTecnicoOperacional_ope;
 import pojo.ca_TableBeanBinding_BuscarProblemaReclamo;
