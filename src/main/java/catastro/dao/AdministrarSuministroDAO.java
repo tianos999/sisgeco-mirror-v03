@@ -76,9 +76,12 @@ import helper.Fecha;
 import helper.Funciones;
 import helper.PropiedadesSistema;
 import java.math.BigDecimal;
+import java.math.BigInteger;
 import java.sql.CallableStatement;
 import java.sql.Connection;
+import java.sql.Timestamp;
 import java.util.ArrayList;
+import java.util.Date;
 import java.util.List;
 import javax.sql.DataSource;
 import net.sf.json.JSONObject;
@@ -1487,18 +1490,60 @@ public class AdministrarSuministroDAO implements AdministrarSuministroDAOLocal {
 
     @Override
     public Suministro buscarSuministroL(Session sesion, Long numInscripcion) throws RuntimeException {
-        Suministro suministro = null;
+        Suministro suministro;
         try {
-            String sql = "SELECT * FROM sp_cat_obtener_suministro(?)";
-            Query query = sesion.createNativeQuery(sql).setParameter(0, numInscripcion)
-        		.setResultTransformer(Transformers.aliasToBean(Suministro.class));
-            
-            suministro = (Suministro) query.uniqueResult();
+
+          String sql = "SELECT * FROM sp_cat_obtener_suministro(:numInscripcion)";
+
+          Object[] row = sesion.createNativeQuery(sql, Object[].class)
+              .setParameter("numInscripcion", numInscripcion)
+              .getSingleResult();
+          if (row == null) return null;
+          suministro = new Suministro();
+          int i = 0;
+
+          suministro.setNumInscripcion(BigInteger.valueOf((Long) row[i++]));
+          suministro.setDireccionPredio((String) row[i++]);
+          suministro.setDireccionRepartoRecibo((String) row[i++]);
+          suministro.setDireccionTitularSuministro((String) row[i++]);
+          suministro.setFechaCorte((Date) row[i++]);
+          suministro.setFechaRegistro((Date) row[i++]);
+          suministro.setFlagEspecial((Boolean) row[i++]);
+          suministro.setFlagFacturacion((Boolean) row[i++]);
+          suministro.setFlagReclamo((Boolean) row[i++]);
+          suministro.setHabilitado((Boolean) row[i++]);
+          suministro.setIdDistrito((Integer) row[i++]);
+          suministro.setIdManzana((Integer) row[i++]);
+          suministro.setIdOrigenT((String) row[i++]);
+          suministro.setIdProvincia((Integer) row[i++]);
+          suministro.setIdSector((Integer) row[i++]);
+          suministro.setIdTipoFacturacionT((String) row[i++]);
+          suministro.setIdTipoServicioT((String) row[i++]);
+          suministro.setIdTipoSuministroT((String) row[i++]);
+          suministro.setLote((Integer) row[i++]);
+          suministro.setNombreTitularSuministro((String) row[i++]);
+          suministro.setNroMesAnterior((Integer) row[i++]);
+          suministro.setNroMesesActual((Integer) row[i++]);
+          suministro.setNumConexionesSecundarias((Integer) row[i++]);
+          suministro.setNumInscripcionPadre(row[i] != null ? BigInteger.valueOf((Long) row[i]) : null);
+          i++;
+          suministro.setNumUnidades((Integer) row[i++]);
+          suministro.setNumVia((Integer) row[i++]);
+          suministro.setNumZona((Integer) row[i++]);
+          suministro.setProgramaCorte((Integer) row[i++]);
+          suministro.setSaldoAnterior((Double) row[i++]);
+          suministro.setSaldoCreditos((Double) row[i++]);
+          suministro.setSaldoFacturadoPendiente((Double) row[i++]);
+          suministro.setSublote((Integer) row[i++]);
+          suministro.setVolumenPromUlt((Double) row[i++]);
+          suministro.setNumGrupo((Integer) row[i++]);
+
+          return suministro;
+
         } catch (RuntimeException e) {
-            verlog.warn("AdministrarSuministroDAO-------->" + e.getMessage());
+          verlog.warn("AdministrarSuministroDAO, buscarSuministroL-------->{}", e.getMessage());
             throw e;
         }
-        return suministro;
     }
 
     @Override
