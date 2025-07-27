@@ -2510,9 +2510,17 @@ public class BussinessSolicitudes implements BussinessSolicitudesLocal {
 		Date now = new Fecha().getDate();
 		long numInscripcion = tbReciboColateral.getNumInscripcion();
 
-		TbCuentaCorrienteDetalle corrienteDetalle_actual = s.createNativeQuery(
-				"from TbCuentaCorrienteDetalle as o where o.tbCuentaCorriente.numInscripcion=? order by o.idCorrTbCuentaCorrienteDetalle desc limit 1",
-				TbCuentaCorrienteDetalle.class).setParameter(0, numInscripcion).setMaxResults(1).uniqueResult();
+		String hql = """
+			from TbCuentaCorrienteDetalle as o 
+			where o.tbCuentaCorriente.numInscripcion = :numInscripcion 
+			order by o.idCorrTbCuentaCorrienteDetalle desc 
+			limit 1
+			""";
+		
+		TbCuentaCorrienteDetalle corrienteDetalle_actual = s.createNativeQuery(hql, TbCuentaCorrienteDetalle.class)
+				.setParameter("numInscripcion", numInscripcion)
+				.setMaxResults(1)
+				.uniqueResult();
 
 		if (corrienteDetalle_actual != null) {// Si corrienteDetalle_actual es nulo quiere decir que suministro aún no
 												// existe

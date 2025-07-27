@@ -771,19 +771,32 @@ public class CalidadDAO {
 
     try {
       s = Sesion.getSesionComercial();
-      retorno = s.createNativeQuery(
-              "SELECT * FROM control_calidad.sp_cal_guardar_parametro_de_inspeccion_en_punto_fijo(?,?,?,?,?,?,?,?,?,?)",
-              Integer.class)
-          .setParameter(0, new Fecha(fechaProgramada).getDate())
-          .setParameter(1, idCodigoPunto)//String(1, idCodigoPunto)
-          .setParameter(2, codigoParametro)
-          .setParameter(3, fecha)
-          .setParameter(4, valor)
-          .setParameter(5, hora.toUpperCase())
-          .setParameter(6, new Fecha().getDate())
-          .setParameter(7, servicioUsuario.getDniUsuario())
-          .setParameter(8, servicioUsuario.getUsuarioLogueado())
-          .setParameter(9, observacion)
+      
+      String sql = """
+  		SELECT * FROM control_calidad.sp_cal_guardar_parametro_de_inspeccion_en_punto_fijo(
+      		:fechaProgramada,
+      		:idCodigoPunto,
+      		:codigoParametro,
+      		:fecha01,
+      		:valor,
+      		:hora,
+      		:fecha02,
+      		:dniUsuario,
+      		:usuarioLogueado,
+      		:observacion
+      		)""";
+      
+      retorno = s.createNativeQuery(sql, Integer.class)
+          .setParameter("fechaProgramada", new Fecha(fechaProgramada).getDate())
+          .setParameter("idCodigoPunto", idCodigoPunto)//String(1, idCodigoPunto)
+          .setParameter("codigoParametro", codigoParametro)
+          .setParameter("fecha01", fecha)
+          .setParameter("valor", valor)
+          .setParameter("hora", hora.toUpperCase())
+          .setParameter("fecha02", new Fecha().getDate())
+          .setParameter("dniUsuario", servicioUsuario.getDniUsuario())
+          .setParameter("usuarioLogueado", servicioUsuario.getUsuarioLogueado())
+          .setParameter("observacion", observacion)
           .uniqueResult();
     } catch (Exception e) {
       e.printStackTrace();

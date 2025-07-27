@@ -21,8 +21,8 @@ import jakarta.persistence.SqlResultSetMapping;
  */
 @Entity
 @NamedNativeQueries({
-		@NamedNativeQuery(name = "ca_TableBeanBinding_Suministros_x_CodCastastral.getSuministros_CodCat", query = "select * from sp_CA_buscarSuministros_CodCast( ?,?,?,?,?,?);", resultSetMapping = "mappingCatastro1"),
-		@NamedNativeQuery(name = "ca_TableBeanBinding_Suministros_x_CodCastastral.getSuministro", query = "select * from sp_ca_buscarsuministros_nro_inscripcion( ?);", resultSetMapping = "mappingCatastro1"),
+		@NamedNativeQuery(name = "ca_TableBeanBinding_Suministros_x_CodCastastral.getSuministros_CodCat", query = "select * from sp_CA_buscarSuministros_CodCast(?,?,?,?,?,?);", resultSetMapping = "mappingCatastro1"),
+		@NamedNativeQuery(name = "ca_TableBeanBinding_Suministros_x_CodCastastral.getSuministro", query = "select * from sp_ca_buscarsuministros_nro_inscripcion(?);", resultSetMapping = "mappingCatastro1"),
 		@NamedNativeQuery(name = "ca_TableBeanBinding_Suministros_x_CodCastastral.getSuministros_CodCatTODOS", query = "select * from sp_ca_buscarsuministroscodcatfiltro( ?,?,?,?,?,?,?,?,?,?,?);", resultSetMapping = "mappingCatastro1") })
 @SqlResultSetMapping(name = "mappingCatastro1", entities = {
 		@EntityResult(entityClass = ca_TableBeanBinding_Suministros_x_CodCastastral.class, fields = {

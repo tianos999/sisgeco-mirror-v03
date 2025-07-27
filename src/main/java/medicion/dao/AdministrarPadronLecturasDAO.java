@@ -1064,12 +1064,22 @@ public class AdministrarPadronLecturasDAO implements AdministrarPadronLecturasDA
 												.setScale(0, BigDecimal.ROUND_HALF_UP).intValue());
 										tbConsumo.setIdPuntoQuiebre(29);
 									} else {
+										
+										String sql = """
+											select f_med_gen_consumos_decision_por_dias_no_validos(
+												:numInscrip,
+												:dias,
+												:idMedidorAct,
+												:idMedidorAnt
+												);
+											""";
+										
 										Integer decision = s.createNativeQuery(
-												"select f_med_gen_consumos_decision_por_dias_no_validos(?,?,?,?);",
-												Integer.class).setParameter(0, lectura.getNum_inscrip())
-												.setParameter(1, lectura.getDias())
-												.setParameter(2, lectura.getId_medidor_act())
-												.setParameter(3, lectura.getId_medidor_ant()).uniqueResultOptional()
+												"", Integer.class)
+												.setParameter("numInscrip", lectura.getNum_inscrip())
+												.setParameter("dias", lectura.getDias())
+												.setParameter("idMedidorAct", lectura.getId_medidor_act())
+												.setParameter("idMedidorAnt", lectura.getId_medidor_ant()).uniqueResultOptional()
 												.orElse(null);
 
 										switch (decision) {
@@ -3285,9 +3295,10 @@ public class AdministrarPadronLecturasDAO implements AdministrarPadronLecturasDA
 		System.out.println("cargarArchivoExcelParaGenerarPadronSuministrosTomaLectura");
 		Integer codigo = 0; // 1: lista con onbservaciones, 2: lista sin observaciones
 		String resultado = s
-				.createNativeQuery("SELECT * FROM sp_cargar_datos_suministros_persona_asignada_desde_excel(?)",
-						String.class)
-				.setParameter(1, csvData.substring(0, csvData.length() - 1)).uniqueResultOptional().orElse(null);
+				.createNativeQuery("SELECT * FROM sp_cargar_datos_suministros_persona_asignada_desde_excel(?)", String.class)
+				.setParameter(1, csvData.substring(0, csvData.length() - 1))
+				.uniqueResultOptional()
+				.orElse(null);
 		List<TableBeanBinding_Excel_Suministros> lista = new ArrayList<TableBeanBinding_Excel_Suministros>();
 		if (resultado.length() > 0) {
 			String[] arrayListaConCodigo = resultado.split("\\|\\|");

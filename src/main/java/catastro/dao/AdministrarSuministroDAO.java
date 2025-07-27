@@ -188,7 +188,18 @@ public class AdministrarSuministroDAO implements AdministrarSuministroDAOLocal {
             transaccion = sesion.beginTransaction();
             transaccion.begin();
             if (tbSuministroUsuario != null) {
-                Query<Integer> qx = sesion.createNativeQuery("select  count(*)  from tb_cliente as o where o.id_tipo_documento_t=? and o.id_cliente=?", Integer.class).setParameter(0, tbSuministroUsuario.getTbCliente().getTbClientePK().getIdTipoDocumentoT()).setParameter(1, tbSuministroUsuario.getTbCliente().getTbClientePK().getIdCliente());
+                
+            	String sql = """
+        			select  count(*) 
+        			from tb_cliente as o 
+        			where o.id_tipo_documento_t= :idTipoDocumentoT 
+        			and o.id_cliente= :idCliente
+				""";
+            	
+            	Query<Integer> qx = sesion.createNativeQuery(sql, Integer.class)
+            		.setParameter("idTipoDocumentoT", tbSuministroUsuario.getTbCliente().getTbClientePK().getIdTipoDocumentoT())
+            		.setParameter("idCliente", tbSuministroUsuario.getTbCliente().getTbClientePK().getIdCliente());
+                
                 int num_clien = qx.uniqueResult();
                 if (num_clien < 1) {
                     sesion.persist(tbSuministroUsuario.getTbCliente().getTbClienteDireccion());

@@ -1150,7 +1150,9 @@ public class BusinessAdministrarTablas implements BusinessAdministrarTablasLocal
         List<ConexionesAgua> lista;
         try {
             s = Sesion.getSesionComercial();
-            lista = s.createNamedQuery("ConexionesAgua.getDatosConexionesAgua", ConexionesAgua.class).setParameter(0, 2).getResultList();
+            lista = s.createNamedQuery("ConexionesAgua.getDatosConexionesAgua", ConexionesAgua.class)
+        		.setParameter(0, 2)
+        		.getResultList();
         } catch (Exception e) {
             System.out.println("EXCEPTION :::: " + e);
             throw e;
@@ -1167,8 +1169,11 @@ public class BusinessAdministrarTablas implements BusinessAdministrarTablasLocal
         try {
             s = Sesion.getSesionComercial();
             listaBeanSectoresComerciales = s.createNamedQuery(
-                    "BeanSectoresComerciales.getSectoresComercialesProvinciaDistritoCiclo", BeanSectoresComerciales.class)
-                    .setParameter(0, idProvincia).setParameter(1, idDistrito).setParameter(2, idCiclo).getResultList();
+				"BeanSectoresComerciales.getSectoresComercialesProvinciaDistritoCiclo", BeanSectoresComerciales.class)
+				.setParameter(0, idProvincia)
+				.setParameter(1, idDistrito)
+				.setParameter(2, idCiclo)
+				.getResultList();
         } finally {
             Sesion.cerrarSession(s);
         }

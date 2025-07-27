@@ -64,31 +64,27 @@ public class ResultadosCASDAO   implements ResultadosCASDAOLocal{
         }
         
         try {
+        	
+        	String username = SecurityContextHolder.getContext().getAuthentication() != null 
+    			? ((UserDetails) SecurityContextHolder.getContext().getAuthentication().getPrincipal()).getUsername()
+				: "TestPrueba"
             
             tx = s.beginTransaction();
-            TablaTemporal tablaTemporal = s.createNamedQuery("TablaTemporal.CreaTablaTemp",
-                    TablaTemporal.class)
-                    .setParameter(0, SecurityContextHolder.getContext().getAuthentication()!=null?((UserDetails) SecurityContextHolder.getContext().getAuthentication().getPrincipal()).getUsername():"TestPrueba").setParameter(1, PropiedadesSistema.getIp()).setParameter(2, PropiedadesSistema.getHost()).uniqueResult();
+            TablaTemporal tablaTemporal = s.createNamedQuery("TablaTemporal.CreaTablaTemp", TablaTemporal.class)
+				.setParameter(0, username)
+				.setParameter(1, PropiedadesSistema.getIp())
+				.setParameter(2, PropiedadesSistema.getHost())
+				.uniqueResult();
+            
             Integer codigo = null;
             TbAccion accionBus = null;
             for (TbResultadoS obj : resultados) {
                 
                 //Actualizar Accion
-//                if (accionBus != null) {
-//                    //accionBus.setFecha(obj.getFechaEjecucion());
-//                    tbAccionFacadeLocal.edit(accionBus);
-//                }
-               //Verificar si el resultado tiene datos de ejecucion                        
-               if(obj.getFechaEjecucion()!= null && obj.getFlagEjecutada() != null)
-                {
-                        /*error = new TbResultadoErrores(obj.getIdAccion().intValue(),
-                            accionBus.getTbClienteAccion().getTbClienteAccionPK().getNumInscripcion(),
-                            accionBus.getFechaRegistro(),
-                            accionBus.getTbTipoClasificacionAccionArea().getTbTipoClasificacionAccionAreaPK().getIdClasificacionAccionT(),
-                            ""+accionBus.getTbTipoClasificacionAccionArea().getTbTipoClasificacionAccionAreaPK().getCodTipoAccion(),
-                            "La accion no tiene datos de ejecucion", id_usuario);*/
+               //Verificar si el resultado tiene datos de ejecucion
+               if(obj.getFechaEjecucion()!= null && obj.getFlagEjecutada() != null) {
                 }else{
-                    if(obj.getIdAccion() != null && obj.getIdAccion()!= 0){                        
+                    if(obj.getIdAccion() != null && obj.getIdAccion()!= 0) {
                         //Id Accion no vacia
                         accionBus = tbAccionFacadeLocal.find(s, obj.getIdAccion());
                         //El codigo de la accion no es nula 
@@ -96,16 +92,11 @@ public class ResultadosCASDAO   implements ResultadosCASDAOLocal{
                         if (accionBus != null) {
                             //Accion generada en la empresa
                             //Verificar si no existe resultado para la accion
-                            if(tbResultadoFacadeLocal.findAllByAccion(s,accionBus.getIdAccion()).size()>0){
-                            /*   error = new TbResultadoErrores(obj.getIdAccion().intValue(),
-                                    accionBus.getTbClienteAccion().getTbClienteAccionPK().getNumInscripcion(),
-                                    accionBus.getFechaRegistro(),
-                                    accionBus.getTbTipoClasificacionAccionArea().getTbTipoClasificacionAccionAreaPK().getIdClasificacionAccionT(),
-                                    ""+accionBus.getTbTipoClasificacionAccionArea().getTbTipoClasificacionAccionAreaPK().getCodTipoAccion(),
-                                    "Accion ya tienen resultado registrado", id_usuario);*/
+                            if(tbResultadoFacadeLocal.findAllByAccion(s,accionBus.getIdAccion()).size()>0) {
+                            	
                             }else{
                                 //La accion no tiene resultado
-				//Verificamos si existen impedimentos
+                        		//Verificamos si existen impedimentos
                                 if( obj.getIdTipoObservacion()!= null && obj.getIdTipoObservacion().equals("")){
                                     //Hay impedimentos
                                     //Verificar si el codigo de la observacion es invalida
@@ -121,17 +112,8 @@ public class ResultadosCASDAO   implements ResultadosCASDAOLocal{
                                 }else{
                                     //No existen impedimentos
                                    registrarResultado(s, obj);
-                                }                                
-                            }                            
-                        }else{
-                            //Codigo de la Accion invalida
-                          /*   error = new TbResultadoErrores(obj.getIdAccion().intValue(),
-                                        accionBus.getTbClienteAccion().getTbClienteAccionPK().getNumInscripcion(),
-                                        accionBus.getFechaRegistro(),
-                                        accionBus.getTbTipoClasificacionAccionArea().getTbTipoClasificacionAccionAreaPK().getIdClasificacionAccionT(),
-                                        ""+accionBus.getTbTipoClasificacionAccionArea().getTbTipoClasificacionAccionAreaPK().getCodTipoAccion(),
-                                        "Codigo de la Accion invalida", id_usuario);
-*/
+                                }
+                            }
                         }
                     }else{
                             //Accion generada por la service
@@ -164,9 +146,7 @@ public class ResultadosCASDAO   implements ResultadosCASDAOLocal{
             tbResultadoFacadeLocal.create(s, tbResultado);
         } catch (Exception e) {
             
-        }
-        
-        
+        } 
     }
 
     @Override

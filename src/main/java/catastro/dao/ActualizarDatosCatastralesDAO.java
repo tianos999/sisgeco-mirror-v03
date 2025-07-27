@@ -74,9 +74,9 @@ public class ActualizarDatosCatastralesDAO implements ActualizarDatosCatastrales
         try {
            lista = s.createNamedQuery(
                     "ca_TableBeanBinding_Suministros_x_CodCastastral.getSuministro", ca_TableBeanBinding_Suministros_x_CodCastastral.class)
-                .setParameter(0, num_inscripcion).getResultList();
+                .setParameter(0, num_inscripcion)
+                .getResultList();
         } catch (Exception e) {
-//            verlog.warn("ActualizarDatosCatastrales-------->" + e.getMessage());
             throw e;
         }
         return lista;
@@ -90,7 +90,14 @@ public class ActualizarDatosCatastralesDAO implements ActualizarDatosCatastrales
         try {
           lista = s.createNamedQuery(
                     "ca_TableBeanBinding_Suministros_x_CodCastastral.getSuministros_CodCat", ca_TableBeanBinding_Suministros_x_CodCastastral.class)
-                .setParameter(0, id_provincia).setParameter(1, id_distrito).setParameter(2, id_sector).setParameter(3, id_manzana).setParameter(4, id_lote).setParameter(5, id_subLote).getResultList();
+                .setParameter(0, id_provincia)
+                .setParameter(1, id_distrito)
+                .setParameter(2, id_sector)
+                .setParameter(3, id_manzana)
+                .setParameter(4, id_lote)
+                .setParameter(5, id_subLote)
+                .getResultList();
+          
             verlog.debug("PARAMETROS:" + id_provincia + "/" + id_distrito + "/" + id_sector + "/" + id_manzana + "/" + id_lote + "/" + id_subLote);
             verlog.debug("REGISTROS DE BUSQUEDA 1");
             for (int k = 0; k < lista.size(); k++) {
@@ -252,32 +259,37 @@ public class ActualizarDatosCatastralesDAO implements ActualizarDatosCatastrales
             comportamientoComercial.setNumAnexo("" +tbSustentoCambio.getNroDocumento());
             comportamientoComercial.setTbSuministro(new TbSuministro(num_inscripcion));
             s.persist(comportamientoComercial);
-            
             s.flush();
+            
             //Aqui actualizamos en GIS
-            Integer resultado = s.createNativeQuery("SELECT * FROM sp_gis_actualizar_codigo_catastral(?,?,?,?,?,?,?)", Integer.class)
-                    .setParameter(0, num_inscripcion)
-                    .setParameter(1, tbp.getTbManzana().getTbManzanaPK().getIdProvincia())
-                    .setParameter(2, tbp.getTbManzana().getTbManzanaPK().getIdDistrito())
-                    .setParameter(3, tbp.getTbManzana().getTbManzanaPK().getIdSectorComercial())
-                    .setParameter(4, tbp.getTbManzana().getTbManzanaPK().getIdManzana())
-                    .setParameter(5, tbp.getLote())
-                    .setParameter(6, tbp.getSublote())
-                    .uniqueResult();
-//            System.out.println("ACTUALIZADO EN GIS : " + (resultado != null ? "SI" : "NO"));
-            tx1.commit();
-
-
-            //sc.se
-
+            String sql = """
+        		SELECT * FROM sp_gis_actualizar_codigo_catastral(
+            		:numInscripcion,
+            		:param01,
+            		:param02,
+            		:param03,
+            		:param04,
+            		:param05,
+            		:param06
+            	)
+    		""";
+            
+            Integer resultado = s.createNativeQuery(sql, Integer.class)
+				.setParameter("numInscripcion", num_inscripcion)
+				.setParameter("param01", tbp.getTbManzana().getTbManzanaPK().getIdProvincia())
+				.setParameter("param02", tbp.getTbManzana().getTbManzanaPK().getIdDistrito())
+				.setParameter("param03", tbp.getTbManzana().getTbManzanaPK().getIdSectorComercial())
+				.setParameter("param04", tbp.getTbManzana().getTbManzanaPK().getIdManzana())
+				.setParameter("param05", tbp.getLote())
+				.setParameter("param06", tbp.getSublote())
+				.uniqueResult();
+            	tx1.commit();
         } catch (Exception e) {
             verlog.warn("Exception", e);
             if (tx1 != null) {
                 tx1.rollback();
             }
             msg = "No fue actualizado c&oacute;digo catastral del suministro " + e.getMessage();
-
-            //Logger.getLogger(ActualizarDatosCatastralesDAO.class.getName()).log(Level.SEVERE, null, ex);
             throw new Exception("ERROR" + e.getMessage(), e);
         }
         return msg;
@@ -288,9 +300,10 @@ public class ActualizarDatosCatastralesDAO implements ActualizarDatosCatastrales
         List<ca_TableBeanBinding_CambioCodCat> lista = null;
         try {
            lista= s.createNamedQuery("ca_TableBeanBinding_CambioCodCat.getCambCodCat",
-               ca_TableBeanBinding_CambioCodCat.class).setParameter(0, nro_documento).getResultList();
+               ca_TableBeanBinding_CambioCodCat.class)
+        		   .setParameter(0, nro_documento)
+        		   .getResultList();
         } catch (Exception e) {
-//            verlog.warn("ActualizarDatosCatastrales-------->" + e.getMessage());
             throw e;
         }
         return lista;

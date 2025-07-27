@@ -61,9 +61,17 @@ public class AdministrarDescuentoPlanillaDAO implements AdministrarDescuentoPlan
     public TbComportamientoComercial buscarComportamientoComercial(Session s, TbComportamientoComercial tbComportamientoComercial) throws ExceptionAdministrarDescuentoPlanilla {
         TbComportamientoComercial comportamientoComercial = null;
         try {
-            comportamientoComercial = s.createQuery("FROM TbComportamientoComercial as t WHERE t.tbSuministro.numInscripcion=? AND t.numAnexo like ?", TbComportamientoComercial.class)
-                .setParameter(0, tbComportamientoComercial.getTbSuministro().getNumInscripcion())
-                .setParameter(1, tbComportamientoComercial.getNumAnexo()).uniqueResult();
+            
+        	String hql = """
+        		FROM TbComportamientoComercial as t 
+        		WHERE t.tbSuministro.numInscripcion = :numInscripcion 
+        		AND t.numAnexo like :numAnexo
+    			""";
+        	
+        	comportamientoComercial = s.createQuery("", TbComportamientoComercial.class)
+                .setParameter("numInscripcion", tbComportamientoComercial.getTbSuministro().getNumInscripcion())
+                .setParameter("numAnexo", tbComportamientoComercial.getNumAnexo())
+                .uniqueResult();
         } catch (ExceptionAdministrarDescuentoPlanilla ex) {
             throw ex;
         }
@@ -86,7 +94,8 @@ public class AdministrarDescuentoPlanillaDAO implements AdministrarDescuentoPlan
     public boolean eliminarDescuentoPlanilla(Session s, TbDescuentoPlanilla tbDescuentoPlanilla) throws ExceptionAdministrarDescuentoPlanilla {
         boolean eliminar = false;
         try {
-            MutationQuery mutation = s.createMutationQuery("DELETE TbDescuentoPlanilla as o WHERE o.numInscripcion=?").setParameter(0, tbDescuentoPlanilla.getNumInscripcion());
+            MutationQuery mutation = s.createMutationQuery("DELETE TbDescuentoPlanilla as o WHERE o.numInscripcion = :numInscripcion")
+        		.setParameter("numInscripcion", tbDescuentoPlanilla.getNumInscripcion());
             mutation.executeUpdate();
             eliminar = true;
         } catch (ExceptionAdministrarDescuentoPlanilla ex) {
@@ -122,8 +131,9 @@ public class AdministrarDescuentoPlanillaDAO implements AdministrarDescuentoPlan
     public  List<TbDescuentoPlanilla> buscarDescuentoPlanillaPorNombreTrabajador(Session s, String nombreTrabajador) throws ExceptionAdministrarDescuentoPlanilla {
         List<TbDescuentoPlanilla> listaTbDescuentoPlanilla = null;
         try {
-            listaTbDescuentoPlanilla = s.createQuery("FROM TbDescuentoPlanilla as t WHERE t.nombres like ?",  TbDescuentoPlanilla.class)
-                .setParameter(0, "%"+nombreTrabajador+"%").getResultList();
+            listaTbDescuentoPlanilla = s.createQuery("FROM TbDescuentoPlanilla as t WHERE t.nombres like :nombreTrabajador",  TbDescuentoPlanilla.class)
+                .setParameter("nombreTrabajador", "%"+nombreTrabajador+"%")
+                .getResultList();
         } catch (ExceptionAdministrarDescuentoPlanilla ex) {
             throw ex;
         }

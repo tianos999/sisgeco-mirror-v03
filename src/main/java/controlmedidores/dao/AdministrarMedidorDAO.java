@@ -607,8 +607,8 @@ public class AdministrarMedidorDAO implements AdministrarMedidorDAOLocal {
     public String obtenerMedidorAsignadoSuministro(Session s, Long numInscripcion)throws Exception{
         Object objectMedidorAsignado = null;
         String numMedidorAsignado = null;
-        objectMedidorAsignado = s.createNamedQuery("select*from sp_cmed_buscarmedidorasignado_num_inscripcion(?)")
-    		.setParameter(0, numInscripcion)
+        objectMedidorAsignado = s.createNamedQuery("select * from sp_cmed_buscarmedidorasignado_num_inscripcion(:numInscripcion)")
+    		.setParameter("numInscripcion", numInscripcion)
     		.uniqueResult();
         
         if(objectMedidorAsignado!=null) numMedidorAsignado = objectMedidorAsignado.toString();
@@ -627,8 +627,15 @@ public class AdministrarMedidorDAO implements AdministrarMedidorDAOLocal {
     
     @Override
     public TbClienteMedidorHistorico obtenerUltimoDetalleClienteMedidor(Session s, Long numInscripcion) throws Exception {
-        return (TbClienteMedidorHistorico)s.createQuery("FROM TbClienteMedidorHistorico where tbSuministro.numInscripcion=? order by numDetalle desc")
-    		.setParameter(0, numInscripcion)
+        
+    	String hql = """
+			FROM TbClienteMedidorHistorico 
+			where tbSuministro.numInscripcion = :numInscripcion 
+			order by numDetalle desc
+			""";
+    	
+    	return (TbClienteMedidorHistorico)s.createQuery(hql)
+    		.setParameter("numInscripcion", numInscripcion)
     		.setMaxResults(1)
     		.uniqueResult();
     }
@@ -901,8 +908,8 @@ public class AdministrarMedidorDAO implements AdministrarMedidorDAOLocal {
     public Long obtenerSuministroAsignadoMedidor(Session s, String idMedidor)throws Exception{
         Object objectSuministroAsignado = null;
         Long numSuministroAsignado = null;
-        objectSuministroAsignado = s.createNamedQuery("select*from sp_cmed_buscarsuministroasignado_medidor(?)")
-            .setParameter(0, idMedidor)
+        objectSuministroAsignado = s.createNamedQuery("select * from sp_cmed_buscarsuministroasignado_medidor(:idMedidor)")
+            .setParameter("idMedidor", idMedidor)
             .uniqueResult();
         
         if(objectSuministroAsignado!=null) {
@@ -915,13 +922,24 @@ public class AdministrarMedidorDAO implements AdministrarMedidorDAOLocal {
     public String pasarMedidorANuevoSuministro(Session s, Long numSuministroAnterior, String idMedidorPasar, Long numSuministroNeo, String dniOperadorSistema)throws Exception {
         Object objectMedidorAsignado = null;
         String mensajeAsignacionMedidor = null;
-        objectMedidorAsignado = s.createNamedQuery("select * from f_pasar_medidor_detalle_cliente_a_neo_suministro(?,?,?,?)")
-            .setParameter(0, numSuministroAnterior)
-            .setParameter(1, idMedidorPasar)
-            .setParameter(2, numSuministroNeo)
-            .setParameter(3, dniOperadorSistema)
+        
+        String sql = """
+			select * 
+			from f_pasar_medidor_detalle_cliente_a_neo_suministro(
+			:numSuministroAnterior,
+			:idMedidorPasar,
+			:numSuministroNeo,
+			:dniOperadorSistema
+			)
+		""";
+        
+        objectMedidorAsignado = s.createNamedQuery(sql)
+            .setParameter("numSuministroAnterior", numSuministroAnterior)
+            .setParameter("idMedidorPasar", idMedidorPasar)
+            .setParameter("numSuministroNeo", numSuministroNeo)
+            .setParameter("dniOperadorSistema", dniOperadorSistema)
             .uniqueResult();
-        //System.out.println("objectMedidorAsignado = " + objectMedidorAsignado);
+        
         if(objectMedidorAsignado!=null) mensajeAsignacionMedidor = objectMedidorAsignado.toString();
         return mensajeAsignacionMedidor;
     }
