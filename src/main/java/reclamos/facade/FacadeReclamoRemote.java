@@ -8,8 +8,6 @@ import java.math.BigInteger;
 import java.text.ParseException;
 import java.util.List;
 
-import org.springframework.stereotype.Service;
-
 import comercial.entity.TbInformeTecnicoOperacional;
 import comercial.entity.TbInformeTecnicoOperacionalEdicionAutorizada;
 import comercial.entity.TbQueja;
@@ -26,7 +24,7 @@ import pojo.ObjetoRegistrarReclamo;
 import pojo.PojoReclamo;
 import pojo.QuejaResolucionSunass;
 import pojo.TableBeanBinding_Reclamo;
-import pojo.ca_TableBeanBinding_BuscarDatosDerivarQueja;
+import pojo.entity.ca_TableBeanBinding_BuscarDatosDerivarQueja;
 import pojo.ca_TableBeanBinding_BuscarDatosQuejaSunass;
 import pojo.ca_TableBeanBinding_BuscarInformeTecnicoOperacional_ope;
 import pojo.ca_TableBeanBinding_ReclamosPendientes;
