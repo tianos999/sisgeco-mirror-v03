@@ -101,7 +101,8 @@ public class ConsultaCASDAO implements ConsultaCASDAOLocal{
         List<TableBeanBinding_ImpedimentosPermanentesSuministro> lista = null;
         lista = s.createNamedQuery(
                 "TableBeanBinding_ImpedimentosPermanentesSuministro.getImpedimentosPermanentesSuministro", TableBeanBinding_ImpedimentosPermanentesSuministro.class)
-            .setParameter(0, numInscripcion).getResultList();
+            .setParameter(0, numInscripcion)
+            .getResultList();
         return lista;
     }
     //**************************************************************************
@@ -135,12 +136,23 @@ public class ConsultaCASDAO implements ConsultaCASDAOLocal{
     public Boolean verificarExisteProgramaCortesMesCurso(Session session, Long numInscripcion, Integer mes, Integer anio, Boolean corteDrastico, String tipoServicio) throws Exception {
         Boolean existePrograma = Boolean.FALSE;
         try {
-            existePrograma = session.createNativeQuery("select * from f_suministro_esta_programa_mes_curso(?,?,?,?,?)", Boolean.class)
-                    .setParameter(0, numInscripcion)
-                    .setParameter(1, mes)
-                    .setParameter(2, anio)
-                    .setParameter(3, corteDrastico)
-                    .setParameter(4, tipoServicio).uniqueResult();
+        	
+        	String sql = """
+    			select * from f_suministro_esta_programa_mes_curso(
+    			:numInscripcion,
+    			:mes,
+    			:anio,
+    			:corteDrastico,
+    			:tipoServicio
+    			)
+			""";
+        	
+            existePrograma = session.createNativeQuery(sql, Boolean.class)
+				.setParameter("numInscripcion", numInscripcion)
+				.setParameter("mes", mes)
+				.setParameter("anio", anio)
+				.setParameter("corteDrastico", corteDrastico)
+				.setParameter("tipoServicio", tipoServicio).uniqueResult();
         } catch (Exception ex) {
             throw ex;
         }

@@ -87,9 +87,16 @@ public class AdministrarConexionDAO implements AdministrarConexionDAOLocal {
     public List<TbDesagueIndustrialInspeccion> obtenerTbDesagueIndustrialXNumInscripcion(Session s, Long numInscripcion) throws HibernateException {
         List<TbDesagueIndustrialInspeccion> lista = null;
         try {
-            lista = s.createQuery("from TbDesagueIndustrialInspeccion as o where o.numInscripcion=? order by o.idCorrDesagueIndustrialInspeccion desc ", TbDesagueIndustrialInspeccion.class)
-                    .setParameter(0, numInscripcion)
-                    .list();
+            
+        	String hql = """
+    			from TbDesagueIndustrialInspeccion as o 
+    			where o.numInscripcion= :numInscripcion 
+    			order by o.idCorrDesagueIndustrialInspeccion desc"
+			""";
+        	
+        	lista = s.createQuery(hql, TbDesagueIndustrialInspeccion.class)
+				.setParameter("numInscripcion", numInscripcion)
+				.list();
         } catch (HibernateException e) {
             verlog.warn("obtenerTbDesagueIndInsp-------->" + e.getMessage());
             throw e;
@@ -198,10 +205,17 @@ public class AdministrarConexionDAO implements AdministrarConexionDAOLocal {
     public TbDesagueIndustrialInspeccion obtenerUltimoTbDesagueIndustrialInspeccionDeSuministro(Session s, Long numInscripcion) throws Exception {
         TbDesagueIndustrialInspeccion tbDesagueIndustrialInspeccion = null;
         try {
-            tbDesagueIndustrialInspeccion = (TbDesagueIndustrialInspeccion)s.createQuery("FROM TbDesagueIndustrialInspeccion as o WHERE o.numInscripcion=? ORDER BY o.idCorrDesagueIndustrialInspeccion DESC")
-                    .setParameter(0, numInscripcion)
-                    .setMaxResults(1)
-                    .uniqueResult();
+        	
+        	String hql = """
+    			FROM TbDesagueIndustrialInspeccion as o 
+    			WHERE o.numInscripcion = :numInscripcion 
+    			ORDER BY o.idCorrDesagueIndustrialInspeccion DESC
+			""";
+        	
+            tbDesagueIndustrialInspeccion = (TbDesagueIndustrialInspeccion)s.createQuery("")
+	        .setParameter("numInscripcion", numInscripcion)
+	        .setMaxResults(1)
+	        .uniqueResult();
         } catch (Exception e) {
             verlog.warn("obtenerUltimoTbDesagueIndustrialInspeccionDeSuministro-------->" + e.getMessage());
             throw e;

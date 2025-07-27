@@ -206,14 +206,15 @@ public class MuestreoCASBusiness implements MuestreoCASBusinessLocal {
 
       }
       lista = s.createNamedQuery(
-              "me_TableBeanBinding_Previo_Muestreo.getPrevioMuestraPadronLecturasMuestreo",
-              me_TableBeanBinding_Previo_Muestreo.class)
-          .setParameter(0, anio)
-          .setParameter(1, mes)
-          .setParameter(2, id_provincia)
-          .setParameter(3, id_distrito)
-          .setParameter(4, id_ciclo)
-          .setParameter(5, poblacion).getResultList();
+    		"me_TableBeanBinding_Previo_Muestreo.getPrevioMuestraPadronLecturasMuestreo",
+            me_TableBeanBinding_Previo_Muestreo.class)
+		  .setParameter(0, anio)
+		  .setParameter(1, mes)
+		  .setParameter(2, id_provincia)
+		  .setParameter(3, id_distrito)
+		  .setParameter(4, id_ciclo)
+		  .setParameter(5, poblacion)
+		  .getResultList();
     } finally {
       Sesion.cerrarSession(s);
     }

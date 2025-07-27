@@ -307,14 +307,22 @@ public class RegistrarAccionesBusiness implements RegistrarAccionesBusinessLocal
                     //***************BUSCANDO QUE TIPO DE CORTE SE LE HIZO.
                     Integer codTipoAccionReaperturaGenerar = null;
                     TbServicio tbServicio = null;
-                    TbAccion tbAccionCorteAnteriorReapertura = s.createQuery("FROM TbAccion t WHERE t.tbAccionCliente.tbSuministro.numInscripcion=? "
-                            + "and t.tbTipoClasificacionAccionArea.tbTipoClasificacionAccionAreaPK.codTipoAccion in(?,?,?) order by t.idAccion desc", TbAccion.class)
-                            .setParameter(0, tbSuministro.getNumInscripcion())
-                            .setParameter(1, Parametro.IdTipoAccion_CierreSimpleActivos.getInt())
-                            .setParameter(2, Parametro.IdTipoAccion_CierreMedioMetroTuberia.getInt())
-                            .setParameter(3, Parametro.IdTipoAccion_CierreAguaPotableConElementoDeObturacion.getInt())
+                    
+                    String hql = """
+                		FROM TbAccion t 
+                		WHERE t.tbAccionCliente.tbSuministro.numInscripcion = :numInscripcion
+                		and t.tbTipoClasificacionAccionArea.tbTipoClasificacionAccionAreaPK.codTipoAccion in(:param01, :param02, :param03) 
+                		order by t.idAccion desc
+                		""";
+                    
+                    TbAccion tbAccionCorteAnteriorReapertura = s.createQuery(hql, TbAccion.class)
+                            .setParameter("numInscripcion", tbSuministro.getNumInscripcion())
+                            .setParameter("param01", Parametro.IdTipoAccion_CierreSimpleActivos.getInt())
+                            .setParameter("param02", Parametro.IdTipoAccion_CierreMedioMetroTuberia.getInt())
+                            .setParameter("param03", Parametro.IdTipoAccion_CierreAguaPotableConElementoDeObturacion.getInt())
                             .setMaxResults(1)
                             .uniqueResult();
+                    
                     if (tbAccionCorteAnteriorReapertura != null) {
                         String codTipoAccionCorte = String.valueOf(tbAccionCorteAnteriorReapertura.getTbTipoClasificacionAccionArea().getTbTipoClasificacionAccionAreaPK().getCodTipoAccion());
                         Parametro miParametroCorte = Parametro.getTipoAccionCorte(codTipoAccionCorte);
@@ -582,12 +590,24 @@ public class RegistrarAccionesBusiness implements RegistrarAccionesBusinessLocal
                 }
                 if (situacionActiva) {
                     if (accionConCargo != null && accionConCargo && !esAccionPorVMA) {//SOLO CORTES CON CARGO SE LES HACE ESTAS VALIDACIONES
-                        Long numMesesAtrasado = Long.parseLong(s.createNativeQuery("select * from f_meses_deuda_suministro_para_corte(?)", Long.class).setParameter(0, numSuministro).uniqueResult().toString());
+                        Long numMesesAtrasado = Long.parseLong(
+                    		s.createNativeQuery("select * from f_meses_deuda_suministro_para_corte(:numSuministro)", Long.class)
+                    		.setParameter("numSuministro", numSuministro)
+                    		.uniqueResult()
+                    		.toString()
+                    		);
+                        
                         if (numMesesAtrasado == 0) {
                             throw new ExceptionRegistrarAccion("EL SUMINISTRO NO PUEDE SER CONSIDERADO PARA CORTE PORQUE NO TIENE RECIBOS DEUDORES");
                         }
                         if (numMesesAtrasado == 1) {
-                            Boolean suministroTieneConvenioActivo = Boolean.parseBoolean(s.createNativeQuery("select * from f_suministro_tiene_convenio_activo_ignorar_encargatura(?);", Boolean.class).setParameter(0, numSuministro).uniqueResult().toString());
+                            Boolean suministroTieneConvenioActivo = Boolean.parseBoolean(
+                        		s.createNativeQuery("select * from f_suministro_tiene_convenio_activo_ignorar_encargatura(:numSuministro);", Boolean.class)
+                        			.setParameter("numSuministro", numSuministro)
+                        			.uniqueResult()
+                        			.toString()
+                    			);
+                            
                             if (!suministroTieneConvenioActivo) {
                                 throw new ExceptionRegistrarAccion("EL SUMINISTRO NO PUEDE SER CONSIDERADO PARA CORTE PORQUE SÓLO TIENE UN RECIBO DEUDOR");
                             }
@@ -617,9 +637,11 @@ public class RegistrarAccionesBusiness implements RegistrarAccionesBusinessLocal
                 switch (parametroTipoAccion) {
                     case IdTipoAccion_InstalacionMedidorParaAfericion:
                         //OLTIMO MOVIMIENTO DEL MEDIDOR(EL MEDIDOR NO DEBE ESTAR ASIGNADO A OTRO SUMINISTRO).
-                      tbDetalleClienteMedidorHistorico = s.createQuery("FROM TbDetalleClienteMedidorHistorico where idMedidor=? order by numDetalle desc", TbDetalleClienteMedidorHistorico.class)
-                                .setParameter(0, codMedidor)
-                                .setMaxResults(1).uniqueResult();
+                      tbDetalleClienteMedidorHistorico = s.createQuery("FROM TbDetalleClienteMedidorHistorico where idMedidor = :codMedidor order by numDetalle desc", TbDetalleClienteMedidorHistorico.class)
+                                .setParameter("codMedidor", codMedidor)
+                                .setMaxResults(1)
+                                .uniqueResult();
+                      
                         if (tbDetalleClienteMedidorHistorico != null) {
                             ultimoIdTipoMovimientEncontradoEnTbDetalleClienteMedidorHistorico = tbDetalleClienteMedidorHistorico.getIdTipoMovT();
                             suministroEncontradoEnTbDetalleClienteMedidorHistorico = tbDetalleClienteMedidorHistorico.getNumInscripcion();
@@ -637,9 +659,11 @@ public class RegistrarAccionesBusiness implements RegistrarAccionesBusinessLocal
                             }
                         }
                         //ULTIMO MOVIMIENTO DEL SUMINISTRO(EL SUMINISTRO NO DEBE ESTAR MEDIDOR ASIGNADO).
-                      tbDetalleClienteMedidorHistorico = s.createQuery("FROM TbDetalleClienteMedidorHistorico where numInscripcion=? order by numDetalle desc", TbDetalleClienteMedidorHistorico.class)
-                                .setParameter(0, numSuministro)
-                                .setMaxResults(1).uniqueResult();
+                      tbDetalleClienteMedidorHistorico = s.createQuery("FROM TbDetalleClienteMedidorHistorico where numInscripcion = :numSuministro order by numDetalle desc", TbDetalleClienteMedidorHistorico.class)
+                                .setParameter("numSuministro", numSuministro)
+                                .setMaxResults(1)
+                                .uniqueResult();
+                      
                         if (tbDetalleClienteMedidorHistorico != null) {
                             ultimoIdTipoMovimientEncontradoEnTbDetalleClienteMedidorHistorico = tbDetalleClienteMedidorHistorico.getIdTipoMovT();
                             medidorEncontradoEnTbDetalleClienteMedidorHistorico = tbDetalleClienteMedidorHistorico.getIdMedidor();
@@ -659,9 +683,11 @@ public class RegistrarAccionesBusiness implements RegistrarAccionesBusinessLocal
                         break;
                     case IdTipoAccion_RetiroMedidorParaAfericion:
                         //ULTIMO MOVIMIENTO DEL MEDIDOR(EL MEDIDOR DEBE ESTAR ASIGNADO AL SUMINISTRO QUE SE LE VA A RETIRAR).
-                      tbDetalleClienteMedidorHistorico = s.createQuery("FROM TbDetalleClienteMedidorHistorico where idMedidor=? order by numDetalle desc", TbDetalleClienteMedidorHistorico.class)
-                                .setParameter(0, codMedidor)
-                                .setMaxResults(1).uniqueResult();
+                      tbDetalleClienteMedidorHistorico = s.createQuery("FROM TbDetalleClienteMedidorHistorico where idMedidor = :codMedidor order by numDetalle desc", TbDetalleClienteMedidorHistorico.class)
+                                .setParameter("codMedidor", codMedidor)
+                                .setMaxResults(1)
+                                .uniqueResult();
+                      
                         if (tbDetalleClienteMedidorHistorico == null) {
                             throw new ExceptionRegistrarAccion("MEDIDOR NO ESTÁ ASIGNADO A NINGÚN SUMINISTRO.");
                         } else {
@@ -684,9 +710,11 @@ public class RegistrarAccionesBusiness implements RegistrarAccionesBusinessLocal
                             }
                         }
                         //ULTIMO MOVIMIENTO DEL SUMINISTRO(EL SUMINISTRO DEBE TENER EL MEDIDOR A RETIRAR).
-                      tbDetalleClienteMedidorHistorico = s.createQuery("FROM TbDetalleClienteMedidorHistorico where numInscripcion=? order by numDetalle desc", TbDetalleClienteMedidorHistorico.class)
-                                .setParameter(0, numSuministro)
-                                .setMaxResults(1).uniqueResult();
+                      tbDetalleClienteMedidorHistorico = s.createQuery("FROM TbDetalleClienteMedidorHistorico where numInscripcion = :numSuministro order by numDetalle desc", TbDetalleClienteMedidorHistorico.class)
+                                .setParameter("numSuministro", numSuministro)
+                                .setMaxResults(1)
+                                .uniqueResult();
+                      
                         if (tbDetalleClienteMedidorHistorico == null) {
                             throw new ExceptionRegistrarAccion("SUMINISTRO NO TIENE ASIGNADO NINGÚN MEDIDOR");
                         } else {

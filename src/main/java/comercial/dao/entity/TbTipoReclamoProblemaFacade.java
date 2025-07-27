@@ -1,13 +1,7 @@
-/*
- * To change this template, choose Tools | Templates
- * and open the template in the editor.
- */
 package comercial.dao.entity;
 
 import comercial.entity.TbTipoReclamoProblema;
 import comercial.helper.Parametro;
-import exceptions.ExceptionComercial;
-import java.util.ArrayList;
 import java.util.List;
 import org.hibernate.query.Query;
 import org.springframework.stereotype.Repository;
@@ -210,10 +204,17 @@ public class TbTipoReclamoProblemaFacade extends AbstractFacade<TbTipoReclamoPro
             flagEsReclamoProblema = (reclamoProblema==Parametro.ReclamoProblema_RECLAMO.getInt() || reclamoProblema==Parametro.ReclamoProblema_RECLAMO_TODOS.getInt())? "tpr.flagEsReclamo = true and tpr.flagHabilitado = true": ((reclamoProblema==Parametro.ReclamoProblema_PROBLEMA.getInt() || reclamoProblema==Parametro.ReclamoProblema_PROBLEMA_TODOS.getInt())?"tpr.flagEsProblema = true and tpr.flagHabilitado = true":"");            
             idTipoReclamoProblemaT = (reclamoProblema==Parametro.ReclamoProblema_RECLAMO.getInt())? "tpr.idTipoReclamoT": ((reclamoProblema==Parametro.ReclamoProblema_PROBLEMA.getInt())?"tpr.idTipoProblemaT":"");            
             if(reclamoProblema==Parametro.ReclamoProblema_RECLAMO_TODOS.getInt() || reclamoProblema==Parametro.ReclamoProblema_PROBLEMA_TODOS.getInt())
-                consulta = s.createQuery("FROM TbTipoReclamoProblema as tpr where " + flagEsReclamoProblema +" order by tpr.idCorrTipoReclamoProblema");            
+                consulta = s.createQuery("FROM TbTipoReclamoProblema as tpr where " + flagEsReclamoProblema +" order by tpr.idCorrTipoReclamoProblema");
             else{
                 idTipoReclamoProblemaAdicional = idTipoReclamoProblemaAdicional == null ? idTipoReclamoProblema : idTipoReclamoProblemaAdicional;
-                consulta = s.createQuery("FROM TbTipoReclamoProblema as tpr where " + flagEsReclamoProblema +" and "+ idTipoReclamoProblemaT+" in (?, ?) order by tpr.idCorrTipoReclamoProblema").setParameter(0, idTipoReclamoProblema).setParameter(1, idTipoReclamoProblemaAdicional);
+                
+                String hql = "FROM TbTipoReclamoProblema as tpr where " 
+            		+ flagEsReclamoProblema +" and "
+            		+ idTipoReclamoProblemaT+" in (:idTipoReclamoProblema, :idTipoReclamoProblemaAdicional) order by tpr.idCorrTipoReclamoProblema";
+                
+                consulta = s.createQuery(hql)
+            		.setParameter("idTipoReclamoProblema", idTipoReclamoProblema)
+            		.setParameter("idTipoReclamoProblemaAdicional", idTipoReclamoProblemaAdicional);
             }
             
             if (consulta.list() != null) {

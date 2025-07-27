@@ -1194,7 +1194,9 @@ public class AdministrarReciboBusiness implements AdministrarReciboBusinessLocal
             s.merge(tbSuministro);
             //Registrando movimiento en cuenta corriente
             TbCuentaCorrienteDetalle corrienteDetalle_actual = (TbCuentaCorrienteDetalle) s.createNamedQuery("from TbCuentaCorrienteDetalle as o where o.tbCuentaCorriente.numInscripcion=? order by o.idCorrTbCuentaCorrienteDetalle desc limit 1")
-        		.setParameter(0, tbPagoDoble.getNumInscripcion()).setMaxResults(1).uniqueResult();
+        		.setParameter(0, tbPagoDoble.getNumInscripcion())
+        		.setMaxResults(1)
+        		.uniqueResult();
             
             TbCuentaCorrienteDetalle tccd = new TbCuentaCorrienteDetalle();
             tccd.setFecha(now);
@@ -3264,7 +3266,10 @@ public class AdministrarReciboBusiness implements AdministrarReciboBusinessLocal
     public TbCuentaCorrienteDetalle getCuentaCorrienteDetallePorNotaCobranza(Session s, TbNotaCobranza tbNotaCobranza, Parametro idConceptoCtaCteNotCob, Long idCorrTicket) {
         TbCuentaCorrienteDetalle ccd = new TbCuentaCorrienteDetalle();
         TbCuentaCorrienteDetalle corrienteDetalleActual = (TbCuentaCorrienteDetalle) s.createQuery("from TbCuentaCorrienteDetalle as o where o.tbCuentaCorriente.numInscripcion=? order by o.idCorrTbCuentaCorrienteDetalle desc limit 1")
-                .setParameter(0, tbNotaCobranza.getNumInscripcion()).setMaxResults(1).uniqueResult();
+                .setParameter(0, tbNotaCobranza.getNumInscripcion())
+                .setMaxResults(1)
+                .uniqueResult();
+        
         BigDecimal abono = BigDecimal.ZERO, cargo = BigDecimal.ZERO, saldo;
         Fecha now = new Fecha();
         if (idConceptoCtaCteNotCob.getInt() == Parametro.IdConceptoCTACTE_NOTA_COBRANZA_POR_SALDO_PENDIENTE.getInt()) {

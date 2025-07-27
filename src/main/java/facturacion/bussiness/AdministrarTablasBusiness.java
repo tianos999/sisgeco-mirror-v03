@@ -1129,7 +1129,8 @@ public class AdministrarTablasBusiness implements AdministrarTablasBusinessLocal
       }
       tbAmbitoTarifarioCategoria = (TbAmbitoTarifarioCategoria) s.createQuery(
               "from TbAmbitoTarifarioCategoria t WHERE t.tbAmbitoTarifario.idAmbitoTarifario=? and t.tbCategoria.idCorrCategoria=?")
-          .setParameter(0, tbAmbitoTarifario.getIdAmbitoTarifario()).setParameter(1, idCategoria)
+          .setParameter(0, tbAmbitoTarifario.getIdAmbitoTarifario())
+          .setParameter(1, idCategoria)
           .uniqueResult();
       if (tbAmbitoTarifarioCategoria == null) {
         throw new ExceptionComercial("NO EXISTE ÁMBITO TARIFARIO CATEGORÍA");
@@ -1278,7 +1279,9 @@ public class AdministrarTablasBusiness implements AdministrarTablasBusinessLocal
       s = Sesion.getSesionComercial();
       TbConceptos concepto = (TbConceptos) s.createNativeQuery(
               "SELECT c.* from tb_conceptos c INNER JOIN tb_servicio s ON s.id_concepto=c.id_concepto WHERE s.num_servicio=? ;")
-          .addEntity(TbConceptos.class).setParameter(0, numServicio).uniqueResult();
+          .addEntity(TbConceptos.class).setParameter(0, numServicio)
+          .uniqueResult();
+      
       if (concepto != null) {
         cargo.setIdConcepto(concepto.getIdConcepto());
         cargo.setConcepto(concepto.getDescripcion());
@@ -2159,8 +2162,12 @@ public class AdministrarTablasBusiness implements AdministrarTablasBusinessLocal
       System.out.println("csvData: " + csvData);
       String resultado = (String) s.createNativeQuery(
               "SELECT * FROM sp_verificar_suministros_para_desabastecimientos(?,?,?,?)")
-          .setParameter(0, idPeriodoMes).setParameter(1, idPeriodoAnio).setParameter(2, idProvincia)
-          .setParameter(3, csvData.substring(0, csvData.length() - 1)).uniqueResult();
+          .setParameter(0, idPeriodoMes)
+          .setParameter(1, idPeriodoAnio)
+          .setParameter(2, idProvincia)
+          .setParameter(3, csvData.substring(0, csvData.length() - 1))
+          .uniqueResult();
+      
       System.out.println("resultado: " + resultado);
 
       listaSuministrosObservados = new ArrayList<Desabastecimientos>();
@@ -2230,9 +2237,13 @@ public class AdministrarTablasBusiness implements AdministrarTablasBusinessLocal
       String idUsuarioRegistro = servicioUsuario.getDniUsuario();
       String resultado = (String) s.createNativeQuery(
               "SELECT * FROM sp_verificar_suministros_para_desabastecimientos_2(?,?,?,?,?)")
-          .setParameter(0, idPeriodoMes).setParameter(1, idPeriodoAnio).setParameter(2, idProvincia)
+          .setParameter(0, idPeriodoMes)
+          .setParameter(1, idPeriodoAnio)
+          .setParameter(2, idProvincia)
           .setParameter(3, csvData.substring(0, csvData.length() - 1))
-          .setParameter(4, idUsuarioRegistro).uniqueResult();
+          .setParameter(4, idUsuarioRegistro)
+          .uniqueResult();
+      
       lista = new ArrayList<Desabastecimientos>();
       if (resultado.length() > 0) {
         String[] arrayListaConCodigo = resultado.split("\\|");

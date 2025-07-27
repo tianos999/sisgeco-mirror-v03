@@ -111,9 +111,14 @@ public class ConsultasListasDAO implements ConsultasListasDAOLocal {
             if (idProvincia != 0) {
 
                 if (idDistrito != 0) {
-                    lista = s.createQuery("from TbPozo as o where o.idProvincia=? and idDistrito=? ").setParameter(0, idProvincia).setParameter(1, idDistrito).list();
+                    lista = s.createQuery("from TbPozo as o where o.idProvincia = :idProvincia and idDistrito = :idDistrito")
+                		.setParameter("idProvincia", idProvincia)
+                		.setParameter("idDistrito", idDistrito)
+                		.list();
                 } else {
-                    lista = s.createQuery("from TbPozo as o where o.idProvincia=?  ").setParameter(0, idProvincia).list();
+                    lista = s.createQuery("from TbPozo as o where o.idProvincia = :idProvincia")
+                		.setParameter("idProvincia", idProvincia)
+                		.list();
                 }
             } else {
                 lista = s.createQuery("from TbPozo as o ").list();

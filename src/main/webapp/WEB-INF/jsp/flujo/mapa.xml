@@ -1531,281 +1531,304 @@
 	</view-state>
 	
 	<view-state id="reportesPK" view="mac_reportesPK.jsp">
-	<on-entry>
-	<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteProvinciasATO(myServicioFiltrarListas.filtrarListadoProvincias(0)))" result="viewScope.listaProvincias"/>
-	</on-entry>
-	<transition on="recargar" to="reportesPK"/>
-	<transition on="accionReportes2" to="reportesPK2"/>
+		<on-entry>
+			<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteProvinciasATO(myServicioFiltrarListas.filtrarListadoProvincias(0)))" result="viewScope.listaProvincias"/>
+		</on-entry>
+		<transition on="recargar" to="reportesPK"/>
+		<transition on="accionReportes2" to="reportesPK2"/>
 	</view-state>
 	
 	<view-state id="reportesPK2" view="mac_reportesPK2.jsp">
-	<on-entry>
-	<evaluate expression="requestParameters.idProvincia" result="viewScope.idProvincia"/>
-	<evaluate expression="requestParameters.descProvincia" result="viewScope.provincia"/>
-	</on-entry>
-	<transition on="*" to="cerrarSesion"/>
+		<on-entry>
+			<evaluate expression="requestParameters.idProvincia" result="viewScope.idProvincia"/>
+			<evaluate expression="requestParameters.descProvincia" result="viewScope.provincia"/>
+		</on-entry>
+		<transition on="*" to="cerrarSesion"/>
 	</view-state>
 	
 	<view-state id="asignarFactibilidadAPredio" view="cat_asignarFactibilidadAPredio.jsp">
-	<on-entry>
-	<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteProvinciasATO(myServicioFiltrarListas.filtrarListadoProvincias(flowScope.usuarioProvincia)))" result="viewScope.listaProvincias"/>
-	</on-entry>
-	<transition on="*" to="cerrarSesion"/>
+		<on-entry>
+			<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteProvinciasATO(myServicioFiltrarListas.filtrarListadoProvincias(flowScope.usuarioProvincia)))" result="viewScope.listaProvincias"/>
+		</on-entry>
+		<transition on="*" to="cerrarSesion"/>
 	</view-state>
+	
 	<view-state id="autorizarAnulacionFactibilidad" view="cat_autorizarAnulacionFactibilidad.jsp">
-	<transition on="recargar" to="autorizarAnulacionFactibilidad"/>       
+		<transition on="recargar" to="autorizarAnulacionFactibilidad"/>
 	</view-state>
+	
 	<view-state id="anularFactibilidad" view="cat_anularFactibilidad.jsp">
-	<transition on="recargar" to="anularFactibilidad"/>       
+		<transition on="recargar" to="anularFactibilidad"/>
 	</view-state>
+	
 	<view-state id="mantenimientoSectorAgua" view="cat_mantenimientoSectorAgua.jsp">
-	<on-entry>
-	<evaluate expression="myDelegateCatastro.buscarSectorAgua()" result="viewScope.listaSectorAgua"/>
-	</on-entry>
-	<transition on="accionRegistrarSector" to="registrarSectorAgua"/>
-	<transition on="accionActualizarSector" to="actualizarSectorAgua"/>
+		<on-entry>
+			<evaluate expression="myDelegateCatastro.buscarSectorAgua()" result="viewScope.listaSectorAgua"/>
+		</on-entry>
+		<transition on="accionRegistrarSector" to="registrarSectorAgua"/>
+		<transition on="accionActualizarSector" to="actualizarSectorAgua"/>
 	</view-state>
+	
 	<view-state id="registrarSectorAgua" view="cat_mantenimientoSectorAguaDetalle.jsp">
-	<on-entry>
-	<set name="viewScope.sector" value="null"/>
-	<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteProvinciasATO(myServicioFiltrarListas.filtrarListadoProvincias(flowScope.usuarioProvincia)))" result="viewScope.listaProvincias"/>
-	</on-entry>
-	<transition on="regresar" to="mantenimientoSectorAgua"/>
+		<on-entry>
+			<set name="viewScope.sector" value="null"/>
+			<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteProvinciasATO(myServicioFiltrarListas.filtrarListadoProvincias(flowScope.usuarioProvincia)))" result="viewScope.listaProvincias"/>
+		</on-entry>
+		<transition on="regresar" to="mantenimientoSectorAgua"/>
 	</view-state>
+	
 	<view-state id="actualizarSectorAgua" view="cat_mantenimientoSectorAguaDetalle.jsp">
-	<on-entry>
-	<evaluate expression="requestParameters.idProvincia" result="viewScope.idProvincia"/>
-	<evaluate expression="requestParameters.idDistrito" result="viewScope.idDistrito"/>
-	<evaluate expression="requestParameters.numSector" result="viewScope.numSector"/>
-	<set name="viewScope.listaProvincias" value="'null'"/>
-	<evaluate expression="myDelegateCatastro.buscarSectorAgua(myInt.parseInt(viewScope.idProvincia),myInt.parseInt(viewScope.idDistrito),myInt.parseInt(viewScope.numSector))" result="viewScope.sector" />
-	</on-entry>
-	<transition on="regresar" to="mantenimientoSectorAgua"/>
+		<on-entry>
+			<evaluate expression="requestParameters.idProvincia" result="viewScope.idProvincia"/>
+			<evaluate expression="requestParameters.idDistrito" result="viewScope.idDistrito"/>
+			<evaluate expression="requestParameters.numSector" result="viewScope.numSector"/>
+			<set name="viewScope.listaProvincias" value="'null'"/>
+			<evaluate expression="myDelegateCatastro.buscarSectorAgua(myInt.parseInt(viewScope.idProvincia),myInt.parseInt(viewScope.idDistrito),myInt.parseInt(viewScope.numSector))" result="viewScope.sector" />
+		</on-entry>
+		<transition on="regresar" to="mantenimientoSectorAgua"/>
 	</view-state>
+	
 	<view-state id="mantenimientoSectorCalidadAgua" view="cat_mantenimientoSectorCalidadAgua.jsp">
-	<on-entry>
-	<evaluate expression="myDelegateCatastro.buscarTodosSectorCalidadAgua()" result="viewScope.listaSectorCalidadAgua"/>
-	</on-entry>
-	<transition on="accionRegistrarSector" to="registrarSectorCalidadAgua"/>
-	<transition on="accionActualizarSector" to="actualizarSectorCalidadAgua"/>
+		<on-entry>
+			<evaluate expression="myDelegateCatastro.buscarTodosSectorCalidadAgua()" result="viewScope.listaSectorCalidadAgua"/>
+		</on-entry>
+		<transition on="accionRegistrarSector" to="registrarSectorCalidadAgua"/>
+		<transition on="accionActualizarSector" to="actualizarSectorCalidadAgua"/>
 	</view-state>
+	
 	<view-state id="registrarSectorCalidadAgua" view="cat_mantenimientoSectorCalidadAguaDetalle.jsp">
-	<on-entry>
-	<set name="viewScope.sector" value="null"/>
-	<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteProvinciasATO(myServicioFiltrarListas.filtrarListadoProvincias(flowScope.usuarioProvincia)))" result="viewScope.listaProvincias"/>
-	</on-entry>
-	<transition on="regresar" to="mantenimientoSectorCalidadAgua"/>
+		<on-entry>
+			<set name="viewScope.sector" value="null"/>
+			<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteProvinciasATO(myServicioFiltrarListas.filtrarListadoProvincias(flowScope.usuarioProvincia)))" result="viewScope.listaProvincias"/>
+		</on-entry>
+		<transition on="regresar" to="mantenimientoSectorCalidadAgua"/>
 	</view-state>
+	
 	<view-state id="actualizarSectorCalidadAgua" view="cat_mantenimientoSectorCalidadAguaDetalle.jsp">
-	<on-entry>
-	<evaluate expression="requestParameters.idProvincia" result="viewScope.idProvincia"/>
-	<evaluate expression="requestParameters.idDistrito" result="viewScope.idDistrito"/>
-	<evaluate expression="requestParameters.numSector" result="viewScope.numSector"/>
-	<set name="viewScope.listaProvincias" value="'null'"/>
-	<evaluate expression="myDelegateCatastro.buscarSectorCalidadAguaByNumSector(myInt.parseInt(viewScope.numSector))" result="viewScope.sector" />
-	</on-entry>
-	<transition on="regresar" to="mantenimientoSectorCalidadAgua"/>
+		<on-entry>
+			<evaluate expression="requestParameters.idProvincia" result="viewScope.idProvincia"/>
+			<evaluate expression="requestParameters.idDistrito" result="viewScope.idDistrito"/>
+			<evaluate expression="requestParameters.numSector" result="viewScope.numSector"/>
+			<set name="viewScope.listaProvincias" value="'null'"/>
+			<evaluate expression="myDelegateCatastro.buscarSectorCalidadAguaByNumSector(myInt.parseInt(viewScope.numSector))" result="viewScope.sector" />
+		</on-entry>
+		<transition on="regresar" to="mantenimientoSectorCalidadAgua"/>
 	</view-state>
+	
 	<view-state id="mantenimientoSectorDesague" view="cat_mantenimientoSectorDesague.jsp">
-	<on-entry>
-	<evaluate expression="myDelegateCatastro.buscarSectorDesague()" result="viewScope.listaSectorDesague"/>
-	</on-entry>
-	<transition on="accionRegistrarSector" to="registrarSectorDesague"/>
-	<transition on="accionActualizarSector" to="actualizarSectorDesague"/>
+		<on-entry>
+			<evaluate expression="myDelegateCatastro.buscarSectorDesague()" result="viewScope.listaSectorDesague"/>
+		</on-entry>
+		<transition on="accionRegistrarSector" to="registrarSectorDesague"/>
+		<transition on="accionActualizarSector" to="actualizarSectorDesague"/>
 	</view-state>
+	
 	<view-state id="registrarSectorDesague" view="cat_mantenimientoSectorDesagueDetalle.jsp">
-	<on-entry>
-	<set name="viewScope.sector" value="null"/>
-	<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteProvinciasATO(myServicioFiltrarListas.filtrarListadoProvincias(flowScope.usuarioProvincia)))" result="viewScope.listaProvincias"/>
-	</on-entry>
-	<transition on="regresar" to="mantenimientoSectorDesague"/>
+		<on-entry>
+			<set name="viewScope.sector" value="null"/>
+		<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteProvinciasATO(myServicioFiltrarListas.filtrarListadoProvincias(flowScope.usuarioProvincia)))" result="viewScope.listaProvincias"/>
+		</on-entry>
+		<transition on="regresar" to="mantenimientoSectorDesague"/>
 	</view-state>
+	
 	<view-state id="actualizarSectorDesague" view="cat_mantenimientoSectorDesagueDetalle.jsp">
-	<on-entry>
-	<evaluate expression="requestParameters.idProvincia" result="viewScope.idProvincia"/>
-	<evaluate expression="requestParameters.idDistrito" result="viewScope.idDistrito"/>
-	<evaluate expression="requestParameters.numSector" result="viewScope.numSector"/>
-	<set name="viewScope.listaProvincias" value="'null'"/>
-	<evaluate expression="myDelegateCatastro.buscarSectorDesague(myInt.parseInt(viewScope.idProvincia),myInt.parseInt(viewScope.idDistrito),myInt.parseInt(viewScope.numSector))" result="viewScope.sector" />
-	</on-entry>
-	<transition on="regresar" to="mantenimientoSectorDesague"/>
+		<on-entry>
+			<evaluate expression="requestParameters.idProvincia" result="viewScope.idProvincia"/>
+			<evaluate expression="requestParameters.idDistrito" result="viewScope.idDistrito"/>
+			<evaluate expression="requestParameters.numSector" result="viewScope.numSector"/>
+			<set name="viewScope.listaProvincias" value="'null'"/>
+			<evaluate expression="myDelegateCatastro.buscarSectorDesague(myInt.parseInt(viewScope.idProvincia),myInt.parseInt(viewScope.idDistrito),myInt.parseInt(viewScope.numSector))" result="viewScope.sector" />
+		</on-entry>
+		<transition on="regresar" to="mantenimientoSectorDesague"/>
 	</view-state>
+	
 	<view-state id="emitirNota" view="fac_emitirNota.jsp">
-	<transition on="*" to="cerrarSesion"/>
+		<transition on="*" to="cerrarSesion"/>
 	</view-state>
+	
 	<view-state id="mantenimientoConceptos" view="fac_mantenimientoTbConceptos.jsp">
-	<on-entry>
-	<evaluate expression="administrarTablasBusinessFacturacion.buscarTodosTbConceptos()" result="viewScope.listaConceptos"/>
-	</on-entry>
-	<transition on="accionEditarConcepto" to="editarConcepto"/>
-	<transition on="accionRegistrarConcepto" to="registrarConcepto"/>
+		<on-entry>
+			<evaluate expression="administrarTablasBusinessFacturacion.buscarTodosTbConceptos()" result="viewScope.listaConceptos"/>
+		</on-entry>
+		<transition on="accionEditarConcepto" to="editarConcepto"/>
+		<transition on="accionRegistrarConcepto" to="registrarConcepto"/>
 	</view-state>
+	
 	<view-state id="editarConcepto" view="fac_mantenimientoTbConceptosDetalle.jsp">
-	<on-entry>
-	<evaluate expression="administrarTablasBusinessFacturacion.buscarTbConceptos(myLong.parseLong(requestParameters.idConcepto))" result="viewScope.concepto"/>
-	</on-entry>
-	<transition on="accionRegresar" to="mantenimientoConceptos"/>
-	</view-state>    
+		<on-entry>
+			<evaluate expression="administrarTablasBusinessFacturacion.buscarTbConceptos(myLong.parseLong(requestParameters.idConcepto))" result="viewScope.concepto"/>
+		</on-entry>
+		<transition on="accionRegresar" to="mantenimientoConceptos"/>
+	</view-state>
+	
 	<view-state id="registrarConcepto" view="fac_mantenimientoTbConceptosDetalle.jsp">
-	<on-entry>
-	<evaluate expression="null" result="viewScope.concepto"/>
-	</on-entry>
-	<transition on="accionRegresar" to="mantenimientoConceptos"/>
+		<on-entry>
+			<evaluate expression="null" result="viewScope.concepto"/>
+		</on-entry>
+		<transition on="accionRegresar" to="mantenimientoConceptos"/>
 	</view-state>
+	
 	<view-state id="mantenimientoAsientos" view="fac_mantenimientoAsientos.jsp">
-	<on-entry>
-	<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteConceptosATO(administrarTablasBusinessFacturacion.buscarTodosTbConceptos()))" result="viewScope.listaConceptos"/>
-	</on-entry>
+		<on-entry>
+			<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteConceptosATO(administrarTablasBusinessFacturacion.buscarTodosTbConceptos()))" result="viewScope.listaConceptos"/>
+		</on-entry>
 	</view-state>
+	
 	<view-state id="consultarSuministroPorCodLect" view="med_consultarSuministroPorCodLect.jsp">
-	<on-entry>
-	<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteProvinciasATO(myServicioFiltrarListas.filtrarListadoProvincias(flowScope.usuarioProvincia)))" result="viewScope.listaProvincias"/>
-	<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(servicioListas.getListaAnio()))" result="viewScope.listaAnio"/>
-	<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(servicioListas.getListaMes()))" result="viewScope.listaMes"/>
-	</on-entry>
-	<transition on="*" to="cerrarSesion"/>
+		<on-entry>
+			<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteProvinciasATO(myServicioFiltrarListas.filtrarListadoProvincias(flowScope.usuarioProvincia)))" result="viewScope.listaProvincias"/>
+			<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(servicioListas.getListaAnio()))" result="viewScope.listaAnio"/>
+			<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(servicioListas.getListaMes()))" result="viewScope.listaMes"/>
+		</on-entry>
+		<transition on="*" to="cerrarSesion"/>
 	</view-state>
 	
 	<view-state id="gestionarPadronSuministrosTomaLectura" view="med_gestionarPadronSuministrosTomaLectura.jsp">
-	<on-entry>             
-	<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteProvinciasATO(myServicioFiltrarListas.obtenerTodosProvincias(flowScope.usuarioProvincia)))" result="viewScope.listaProvinciasTodos"/>
-	<evaluate expression="myServicioFiltrarListas.filtrarListadoProvincias(flowScope.usuarioProvincia)" result="viewScope.listaProvincias"/>
-	<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteProvinciasATO(viewScope.listaProvincias))" result="viewScope.listaProvincias"/>
-	<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteProyectoOtassPersonalHabilitadoATO(otassBusiness.consultarListaTbProyectoOtassPersonalHabilitadoDTO(true)))" result="viewScope.listaProyectoOtassPersonal"/>
-	<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteListaUsuariosATO(miFacadeStmasLocal.obtenerListaUsuarios()))" result="viewScope.listaUsuarios"/>
-	</on-entry>        
+		<on-entry>
+			<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteProvinciasATO(myServicioFiltrarListas.obtenerTodosProvincias(flowScope.usuarioProvincia)))" result="viewScope.listaProvinciasTodos"/>
+			<evaluate expression="myServicioFiltrarListas.filtrarListadoProvincias(flowScope.usuarioProvincia)" result="viewScope.listaProvincias"/>
+			<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteProvinciasATO(viewScope.listaProvincias))" result="viewScope.listaProvincias"/>
+			<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteProyectoOtassPersonalHabilitadoATO(otassBusiness.consultarListaTbProyectoOtassPersonalHabilitadoDTO(true)))" result="viewScope.listaProyectoOtassPersonal"/>
+			<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteListaUsuariosATO(miFacadeStmasLocal.obtenerListaUsuarios()))" result="viewScope.listaUsuarios"/>
+		</on-entry>
 	</view-state>
-	
 	
 	<view-state id="administrarServSuministro" view="cat_adminServSuministro.jsp">
-	<transition on="reload" to="administrarServSuministro"/>
-	<transition on="agua" to="agregarAguaSuministro"/>
-	<transition on="desague" to="agregarDesagueSuministro"/>
-	<transition on="*" to="cerrarSesion"/>
+		<transition on="reload" to="administrarServSuministro"/>
+		<transition on="agua" to="agregarAguaSuministro"/>
+		<transition on="desague" to="agregarDesagueSuministro"/>
+		<transition on="*" to="cerrarSesion"/>
 	</view-state>
+	
 	<view-state id="agregarAguaSuministro" view="cat_adminServAgua.jsp">
-	<on-entry>
-	<evaluate expression="myFiltro.getSectorAgua(myInt.parseInt(requestParameters.idProvincia),myInt.parseInt(requestParameters.idDistrito))" result ="viewScope.listaSectorAgua"/>
-	<evaluate expression="myInt.parseInt(requestParameters.idProvincia)" result="viewScope.idProvincia"/>
-	<evaluate expression="myInt.parseInt(requestParameters.idDistrito)" result="viewScope.idDistrito"/>
-	<evaluate expression="commonResource.toJSON(requestParameters.factibilidad)" result="viewScope.factibilidad"/>
-	<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(servicioListas.getListaSituacionAgua()))" result="viewScope.listaSituacionAguaDatComp"/>
-	<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(servicioListas.getListaTipoAbasteAgua()))" result="viewScope.listaTipoAbasteAguaDatComp"/>
-	<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(servicioListas.getListaCaracteConexAgua()))" result="viewScope.listaCaracConexAguaDatComp"/>
-	<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(servicioListas.getListaTipoDesecho()))" result="viewScope.listaTipoDesagueDatComp"/>
-	<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(servicioListas.getListaDiametroConagua()))" result="viewScope.listaDiametroConAguaDatComp"/>
-	<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(servicioListas.getListaDiametrosRedConagua()))" result="viewScope.listaDiametroRedConAguaDatComp"/>
-	<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(servicioListas.getListaMaterialCajaAgua()))" result="viewScope.listaMaterialCajaAguaDatComp"/>
-	<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(servicioListas.getListaUbicacionCajaAgua()))" result="viewScope.listaUbicacionCajaAguaDatComp"/>
-	<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(servicioListas.getListaMaterialConagua()))" result="viewScope.listaMaterialConaguaDatComp"/>
-	<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(servicioListas.getListaMarcoTapa()))" result="viewScope.listaMarcoTapaAguaDatComp"/>
-	<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(servicioListas.getListaEntidadesEjecutoras()))" result="viewScope.listaEntidadesEjecutorasDatComp"/>
-	<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(servicioListas.getListaOrigenConexionFisica()))" result="viewScope.listaOrigenConexionFisicaDatComp"/>
-	</on-entry>
-	<transition on="*" to="cerrarSesion"/>
+		<on-entry>
+			<evaluate expression="myFiltro.getSectorAgua(myInt.parseInt(requestParameters.idProvincia),myInt.parseInt(requestParameters.idDistrito))" result ="viewScope.listaSectorAgua"/>
+			<evaluate expression="myInt.parseInt(requestParameters.idProvincia)" result="viewScope.idProvincia"/>
+			<evaluate expression="myInt.parseInt(requestParameters.idDistrito)" result="viewScope.idDistrito"/>
+			<evaluate expression="commonResource.toJSON(requestParameters.factibilidad)" result="viewScope.factibilidad"/>
+			<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(servicioListas.getListaSituacionAgua()))" result="viewScope.listaSituacionAguaDatComp"/>
+			<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(servicioListas.getListaTipoAbasteAgua()))" result="viewScope.listaTipoAbasteAguaDatComp"/>
+			<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(servicioListas.getListaCaracteConexAgua()))" result="viewScope.listaCaracConexAguaDatComp"/>
+			<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(servicioListas.getListaTipoDesecho()))" result="viewScope.listaTipoDesagueDatComp"/>
+			<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(servicioListas.getListaDiametroConagua()))" result="viewScope.listaDiametroConAguaDatComp"/>
+			<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(servicioListas.getListaDiametrosRedConagua()))" result="viewScope.listaDiametroRedConAguaDatComp"/>
+			<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(servicioListas.getListaMaterialCajaAgua()))" result="viewScope.listaMaterialCajaAguaDatComp"/>
+			<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(servicioListas.getListaUbicacionCajaAgua()))" result="viewScope.listaUbicacionCajaAguaDatComp"/>
+			<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(servicioListas.getListaMaterialConagua()))" result="viewScope.listaMaterialConaguaDatComp"/>
+			<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(servicioListas.getListaMarcoTapa()))" result="viewScope.listaMarcoTapaAguaDatComp"/>
+			<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(servicioListas.getListaEntidadesEjecutoras()))" result="viewScope.listaEntidadesEjecutorasDatComp"/>
+			<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(servicioListas.getListaOrigenConexionFisica()))" result="viewScope.listaOrigenConexionFisicaDatComp"/>
+		</on-entry>
+		<transition on="*" to="cerrarSesion"/>
 	</view-state>
+	
 	<view-state id="agregarDesagueSuministro" view="cat_adminServDesague.jsp">
-	<on-entry>
-	<evaluate expression="myFiltro.getSectorDesague(myInt.parseInt(requestParameters.idProvincia),myInt.parseInt(requestParameters.idDistrito))" result ="viewScope.listaSectorDesague"/>
-	<evaluate expression="myInt.parseInt(requestParameters.idProvincia)" result="viewScope.idProvincia"/>
-	<evaluate expression="myInt.parseInt(requestParameters.idDistrito)" result="viewScope.idDistrito"/>
-	<evaluate expression="commonResource.toJSON(requestParameters.factibilidad)" result="viewScope.factibilidad"/>
-	<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(servicioListas.getListaSituacionAgua()))" result="viewScope.listaSituacionAguaDatComp"/>
-	<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(servicioListas.getListaTipoAbasteDesague()))" result="viewScope.listaTipoAbasteDesagueDatComp"/>
-	<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(servicioListas.getListaCaracteConexDesague()))" result="viewScope.listaCaracConexDesagueDatComp"/>
-	<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(servicioListas.getListaTipoDesecho()))" result="viewScope.listaTipoDesagueDatComp"/>
-	<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(servicioListas.getListaDiametroCodesa()))" result="viewScope.listaDiametroConDesaDatComp"/>
-	<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(servicioListas.getListaDiametrosRedCondesa()))" result="viewScope.listaDiametroRedConDesaDatComp"/>
-	<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(servicioListas.getListaMaterialCajaDesague()))" result="viewScope.listaMaterialCajaDesagueDatComp"/>
-	<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(servicioListas.getListaUbicacionCajaDesague()))" result="viewScope.listaUbicacionCajaDesagueDatComp"/>
-	<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(servicioListas.getListaMaterialDesague()))" result="viewScope.listaMaterialDesagueDatComp"/>
-	<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(servicioListas.getListaEntidadesEjecutoras()))" result="viewScope.listaEntidadesEjecutorasDatComp"/>
-	<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(servicioListas.getListaOrigenConexionFisica()))" result="viewScope.listaOrigenConexionFisicaDatComp"/>
-	<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(servicioListas.getListaMarcoTapa()))" result="viewScope.listaMarcoTapaDesagueDatComp"/>
-	<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(servicioListas.getListaEstadoCajaDesague()))" result="viewScope.listaEstadoDesagueDatComp"/>
-	<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(servicioListas.getListaTipoCaja()))" result="viewScope.listaTipoCajaDesagueDatComp"/>
-	</on-entry>
-	<transition on="*" to="cerrarSesion"/> 
+		<on-entry>
+			<evaluate expression="myFiltro.getSectorDesague(myInt.parseInt(requestParameters.idProvincia),myInt.parseInt(requestParameters.idDistrito))" result ="viewScope.listaSectorDesague"/>
+			<evaluate expression="myInt.parseInt(requestParameters.idProvincia)" result="viewScope.idProvincia"/>
+			<evaluate expression="myInt.parseInt(requestParameters.idDistrito)" result="viewScope.idDistrito"/>
+			<evaluate expression="commonResource.toJSON(requestParameters.factibilidad)" result="viewScope.factibilidad"/>
+			<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(servicioListas.getListaSituacionAgua()))" result="viewScope.listaSituacionAguaDatComp"/>
+			<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(servicioListas.getListaTipoAbasteDesague()))" result="viewScope.listaTipoAbasteDesagueDatComp"/>
+			<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(servicioListas.getListaCaracteConexDesague()))" result="viewScope.listaCaracConexDesagueDatComp"/>
+			<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(servicioListas.getListaTipoDesecho()))" result="viewScope.listaTipoDesagueDatComp"/>
+			<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(servicioListas.getListaDiametroCodesa()))" result="viewScope.listaDiametroConDesaDatComp"/>
+			<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(servicioListas.getListaDiametrosRedCondesa()))" result="viewScope.listaDiametroRedConDesaDatComp"/>
+			<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(servicioListas.getListaMaterialCajaDesague()))" result="viewScope.listaMaterialCajaDesagueDatComp"/>
+			<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(servicioListas.getListaUbicacionCajaDesague()))" result="viewScope.listaUbicacionCajaDesagueDatComp"/>
+			<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(servicioListas.getListaMaterialDesague()))" result="viewScope.listaMaterialDesagueDatComp"/>
+			<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(servicioListas.getListaEntidadesEjecutoras()))" result="viewScope.listaEntidadesEjecutorasDatComp"/>
+			<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(servicioListas.getListaOrigenConexionFisica()))" result="viewScope.listaOrigenConexionFisicaDatComp"/>
+			<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(servicioListas.getListaMarcoTapa()))" result="viewScope.listaMarcoTapaDesagueDatComp"/>
+			<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(servicioListas.getListaEstadoCajaDesague()))" result="viewScope.listaEstadoDesagueDatComp"/>
+			<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(servicioListas.getListaTipoCaja()))" result="viewScope.listaTipoCajaDesagueDatComp"/>
+		</on-entry>
+		<transition on="*" to="cerrarSesion"/>
 	</view-state>
-	<view-state id="anularFraccionamiento" view="mac_anularFraccionamiento.jsp">
-	</view-state>
+	
+	<view-state id="anularFraccionamiento" view="mac_anularFraccionamiento.jsp"></view-state>
+	
 	<view-state id="agregarRecibosNotasFraccionamiento" view="mac_agregarRecibosNotasFraccionamiento.jsp">
-	<on-entry>
-	<evaluate expression="requestParameters.numInscripcion" result="viewScope.numInscripcion"/>
-	<evaluate expression="requestParameters.tipoSolicitante" result="viewScope.tipoSolicitante"/>
-	<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(servicioListas.getListaTipoConvenio()))" result="viewScope.listaTipoConvenio"/>
-	<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(servicioListas.getListaTipoSolicitanteConvenio()))" result="viewScope.listaTipoSolicitanteConvenio"/>
-	<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(servicioListas.getListaTipoFiliacion()))" result="viewScope.listaTipoFiliacion"/>
-	<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(servicioListas.getListaTipoDocumento()))" result="viewScope.listaTipoDocSolicitante"/>
-	<evaluate expression="myServicioParametros.getIgv()" result="viewScope.IGV"/>
-	<evaluate expression="myServicioParametros.getTam()" result="viewScope.TAM" />
-	</on-entry>
-	<transition on="recargar" to="refinanciarConvenio"/>
+		<on-entry>
+			<evaluate expression="requestParameters.numInscripcion" result="viewScope.numInscripcion"/>
+			<evaluate expression="requestParameters.tipoSolicitante" result="viewScope.tipoSolicitante"/>
+			<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(servicioListas.getListaTipoConvenio()))" result="viewScope.listaTipoConvenio"/>
+			<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(servicioListas.getListaTipoSolicitanteConvenio()))" result="viewScope.listaTipoSolicitanteConvenio"/>
+			<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(servicioListas.getListaTipoFiliacion()))" result="viewScope.listaTipoFiliacion"/>
+			<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(servicioListas.getListaTipoDocumento()))" result="viewScope.listaTipoDocSolicitante"/>
+			<evaluate expression="myServicioParametros.getIgv()" result="viewScope.IGV"/>
+			<evaluate expression="myServicioParametros.getTam()" result="viewScope.TAM" />
+		</on-entry>
+		<transition on="recargar" to="refinanciarConvenio"/>
 	</view-state>
+	
 	<view-state id="busquedaSolicitudes" view="mac_filtroSolicitudes.jsp">
-	<on-entry>
-	<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(servicioListas.getListaTipoDocumento()))" result="viewScope.listaTipoDocSolicitante"/>
-	</on-entry>
-	<transition on="recargar" to="consultarAvanceConsumoImporte"/>
+		<on-entry>
+			<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(servicioListas.getListaTipoDocumento()))" result="viewScope.listaTipoDocSolicitante"/>
+		</on-entry>
+		<transition on="recargar" to="consultarAvanceConsumoImporte"/>
 	</view-state>
 	
 	<view-state id="buscarDeudaCliente" view="mac_buscarDeudaCliente.jsp">
-	<on-entry>
-	<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(servicioListas.getListaTipoDocumento()))" result="viewScope.listaTipoDocSolicitante"/>
-	</on-entry>
+		<on-entry>
+			<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(servicioListas.getListaTipoDocumento()))" result="viewScope.listaTipoDocSolicitante"/>
+		</on-entry>
 	</view-state>
 	
 	<view-state id="documentosDuplicados" view="mac_duplicados.jsp">
-	<on-entry>
-	<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteZonalATO(listas.obtenerListaZonales()))" result="viewScope.listaZonales"/>
-	<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(servicioListas.getListaDocumentoNotificar()))" result="viewScope.listaDocumentoNotificar"/>
-	</on-entry>
-	<transition on="recargar" to="consultarAvanceConsumoImporte"/>
+		<on-entry>
+			<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteZonalATO(listas.obtenerListaZonales()))" result="viewScope.listaZonales"/>
+			<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(servicioListas.getListaDocumentoNotificar()))" result="viewScope.listaDocumentoNotificar"/>
+		</on-entry>
+		<transition on="recargar" to="consultarAvanceConsumoImporte"/>
 	</view-state>
+	
 	<view-state id="consultarAvanceConsumoImporte" view="fac_consultarAvanceConsumoImporte.jsp">
-	<on-entry>
-	<evaluate expression="myDelegateMedicion.obtenerPeriodoActual()" result="viewScope.periodoActual"/>
-	<evaluate expression="myServicioFiltrarListas.filtrarListadoProvincias(flowScope.usuarioProvincia)" result="viewScope.listaProvincias"/>
-	<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteProvinciasATO(viewScope.listaProvincias))" result="viewScope.listaProvinciasUsuario"/>
-	<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(servicioListas.getListaAnio()))" result="viewScope.listaAnio"/>
-	<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(servicioListas.getListaMes()))" result="viewScope.listaMes"/>
-	</on-entry>
-	<transition on="*" to="cerrarSesion"/>
+		<on-entry>
+			<evaluate expression="myDelegateMedicion.obtenerPeriodoActual()" result="viewScope.periodoActual"/>
+			<evaluate expression="myServicioFiltrarListas.filtrarListadoProvincias(flowScope.usuarioProvincia)" result="viewScope.listaProvincias"/>
+			<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteProvinciasATO(viewScope.listaProvincias))" result="viewScope.listaProvinciasUsuario"/>
+			<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(servicioListas.getListaAnio()))" result="viewScope.listaAnio"/>
+			<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(servicioListas.getListaMes()))" result="viewScope.listaMes"/>
+		</on-entry>
+		<transition on="*" to="cerrarSesion"/>
 	</view-state> 
 	
 	<view-state id="suministrosSinSecuenciaReparto" view="cat_sumistrosSinSecuenciaReparto.jsp">
-	<on-entry>
-	<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteProvinciasATO(myServicioFiltrarListas.filtrarListadoProvincias(flowScope.usuarioProvincia)))" result="viewScope.listaProvincias"/>
-	</on-entry>
-	<transition on="nuevoProgFact" to="registrarCronogramaFacturacion"/>
+		<on-entry>
+			<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteProvinciasATO(myServicioFiltrarListas.filtrarListadoProvincias(flowScope.usuarioProvincia)))" result="viewScope.listaProvincias"/>
+		</on-entry>
+		<transition on="nuevoProgFact" to="registrarCronogramaFacturacion"/>
 	</view-state>
+	
 	<view-state id="emitirRecibos" view="fac_emitirRecibos.jsp">
-	<on-entry>
-	<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteProvinciasATO(myServicioFiltrarListas.filtrarListadoProvincias(flowScope.usuarioProvincia)))" result="viewScope.listaProvincias"/>
-	<evaluate expression="myDelegateMedicion.obtenerPeriodoActual()" result="viewScope.periodoActual"/>
-	<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(servicioListas.getListaAnio()))" result="viewScope.listaAnio"/>
-	<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(servicioListas.getListaMes()))" result="viewScope.listaMes"/>
-	</on-entry>
-	<transition on="nuevoProgFact" to="registrarCronogramaFacturacion"/>
+		<on-entry>
+			<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteProvinciasATO(myServicioFiltrarListas.filtrarListadoProvincias(flowScope.usuarioProvincia)))" result="viewScope.listaProvincias"/>
+			<evaluate expression="myDelegateMedicion.obtenerPeriodoActual()" result="viewScope.periodoActual"/>
+			<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(servicioListas.getListaAnio()))" result="viewScope.listaAnio"/>
+			<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(servicioListas.getListaMes()))" result="viewScope.listaMes"/>
+		</on-entry>
+		<transition on="nuevoProgFact" to="registrarCronogramaFacturacion"/>
 	</view-state>
+	
 	<view-state id="emitirRecibosParaBancos" view="fac_emitirRecibosParaBancos.jsp">
-	<on-entry>
-	<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteProvinciasATO(myServicioFiltrarListas.filtrarListadoProvincias(flowScope.usuarioProvincia)))" result="viewScope.listaProvincias"/>
-	<evaluate expression="myDelegateMedicion.obtenerPeriodoActual()" result="viewScope.periodoActual"/>
-	<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(servicioListas.getListaAnio()))" result="viewScope.listaAnio"/>
-	<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(servicioListas.getListaMes()))" result="viewScope.listaMes"/>
-	</on-entry>
-	<transition on="nuevoProgFact" to="registrarCronogramaFacturacion"/>
+		<on-entry>
+			<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteProvinciasATO(myServicioFiltrarListas.filtrarListadoProvincias(flowScope.usuarioProvincia)))" result="viewScope.listaProvincias"/>
+			<evaluate expression="myDelegateMedicion.obtenerPeriodoActual()" result="viewScope.periodoActual"/>
+			<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(servicioListas.getListaAnio()))" result="viewScope.listaAnio"/>
+			<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(servicioListas.getListaMes()))" result="viewScope.listaMes"/>
+		</on-entry>
+		<transition on="nuevoProgFact" to="registrarCronogramaFacturacion"/>
 	</view-state>
 	
 	<view-state id="editarMensajesDeRecibo" view="fac_editarMensajesDeRecibo.jsp">
-	<on-entry>
-	<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteProvinciasATO(myServicioFiltrarListas.filtrarListadoProvincias(flowScope.usuarioProvincia)))" result="viewScope.listaProvincias"/>
-	<evaluate expression="myDelegateMedicion.obtenerPeriodoActual()" result="viewScope.periodoActual"/>
-	<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(servicioListas.getListaAnio()))" result="viewScope.listaAnio"/>
-	<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(servicioListas.getListaMes()))" result="viewScope.listaMes"/>
-	</on-entry>
-	<transition on="*" to="cerrarSesion"/>
+		<on-entry>
+			<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteProvinciasATO(myServicioFiltrarListas.filtrarListadoProvincias(flowScope.usuarioProvincia)))" result="viewScope.listaProvincias"/>
+			<evaluate expression="myDelegateMedicion.obtenerPeriodoActual()" result="viewScope.periodoActual"/>
+			<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(servicioListas.getListaAnio()))" result="viewScope.listaAnio"/>
+			<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(servicioListas.getListaMes()))" result="viewScope.listaMes"/>
+		</on-entry>
+		<transition on="*" to="cerrarSesion"/>
 	</view-state>
 	
 	<view-state id="devolucionNotaCobranza" view="fac_devolucionNotaCobranza.jsp"></view-state>
@@ -1843,363 +1866,388 @@
 	</view-state>
 	
 	<view-state id="generarQR" view="med_generarQR.jsp">
-	<on-entry>
-	<evaluate expression="myServicioFiltrarListas.filtrarListadoProvincias(flowScope.usuarioProvincia)" result="viewScope.listaProvincias"/>
-	<evaluate expression="myDelegateMedicion.obtenerPeriodoActual()" result="viewScope.periodoActual"/>
-	<evaluate expression="myDelegateMedicion.isAbiertoPeriodoActual()" result="viewScope.isAbiertoPeriodoActual"/>
-	
-	<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteProvinciasATO(viewScope.listaProvincias))" result="viewScope.listaProvinciasUsuario"/>
-	<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(servicioListas.getListaAnio()))" result="viewScope.listaAnio"/>
-	<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(servicioListas.getListaMes()))" result="viewScope.listaMes"/>
-	</on-entry>
+		<on-entry>
+			<evaluate expression="myServicioFiltrarListas.filtrarListadoProvincias(flowScope.usuarioProvincia)" result="viewScope.listaProvincias"/>
+			<evaluate expression="myDelegateMedicion.obtenerPeriodoActual()" result="viewScope.periodoActual"/>
+			<evaluate expression="myDelegateMedicion.isAbiertoPeriodoActual()" result="viewScope.isAbiertoPeriodoActual"/>
+			<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteProvinciasATO(viewScope.listaProvincias))" result="viewScope.listaProvinciasUsuario"/>
+			<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(servicioListas.getListaAnio()))" result="viewScope.listaAnio"/>
+			<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(servicioListas.getListaMes()))" result="viewScope.listaMes"/>
+		</on-entry>
 	</view-state>
+	
 	<view-state id="administrarAfiliacionesPagoProgramado" view="fac_actualizarAfiliacionesVisanet.jsp">
-	<on-entry>
-	<evaluate expression="myServicioFiltrarListas.filtrarListadoProvincias(flowScope.usuarioProvincia)" result="viewScope.listaProvincias"/>
-	<evaluate expression="myDelegateMedicion.obtenerPeriodoActual()" result="viewScope.periodoActual"/>
-	<evaluate expression="myDelegateMedicion.isAbiertoPeriodoActual()" result="viewScope.isAbiertoPeriodoActual"/>
-	<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteProvinciasATO(viewScope.listaProvincias))" result="viewScope.listaProvinciasUsuario"/>
-	<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(servicioListas.getListaAnio()))" result="viewScope.listaAnio"/>
-	<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(servicioListas.getListaMes()))" result="viewScope.listaMes"/>
-	<evaluate expression="miDelegateFacturacion.obtenerLibreriaJSVisa()" result="viewScope.libreriaJS"/>    
-	</on-entry>
+		<on-entry>
+			<evaluate expression="myServicioFiltrarListas.filtrarListadoProvincias(flowScope.usuarioProvincia)" result="viewScope.listaProvincias"/>
+			<evaluate expression="myDelegateMedicion.obtenerPeriodoActual()" result="viewScope.periodoActual"/>
+			<evaluate expression="myDelegateMedicion.isAbiertoPeriodoActual()" result="viewScope.isAbiertoPeriodoActual"/>
+			<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteProvinciasATO(viewScope.listaProvincias))" result="viewScope.listaProvinciasUsuario"/>
+			<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(servicioListas.getListaAnio()))" result="viewScope.listaAnio"/>
+			<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(servicioListas.getListaMes()))" result="viewScope.listaMes"/>
+			<evaluate expression="miDelegateFacturacion.obtenerLibreriaJSVisa()" result="viewScope.libreriaJS"/>    
+		</on-entry>
 	</view-state>
+	
 	<view-state id="cargarDesabastecimientos" view="fac_cargarDesabastecimientos.jsp">
-	<on-entry>
-	<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteProvinciasATO(myServicioFiltrarListas.filtrarListadoProvincias(flowScope.usuarioProvincia)))" result="viewScope.listaProvincias"/>
-	<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(servicioListas.getListaAnio()))" result="viewScope.listaAnio"/>
-	<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(servicioListas.getListaMes()))" result="viewScope.listaMes"/>
-	<evaluate expression="myDelegateMedicion.obtenerPeriodoActual()" result="viewScope.periodoActual"/>
-	<evaluate expression="myDelegateMedicion.isAbiertoPeriodoActual()" result="viewScope.isAbiertoPeriodoActual"/>
-	</on-entry>
-	</view-state> 
+		<on-entry>
+			<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteProvinciasATO(myServicioFiltrarListas.filtrarListadoProvincias(flowScope.usuarioProvincia)))" result="viewScope.listaProvincias"/>
+			<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(servicioListas.getListaAnio()))" result="viewScope.listaAnio"/>
+			<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(servicioListas.getListaMes()))" result="viewScope.listaMes"/>
+			<evaluate expression="myDelegateMedicion.obtenerPeriodoActual()" result="viewScope.periodoActual"/>
+			<evaluate expression="myDelegateMedicion.isAbiertoPeriodoActual()" result="viewScope.isAbiertoPeriodoActual"/>
+		</on-entry>
+	</view-state>
+	
 	<view-state id="preFacturar" view="fac_prefacturacion.jsp">
-	<on-entry>
-	<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteProvinciasATO(myServicioFiltrarListas.filtrarListadoProvincias(flowScope.usuarioProvincia)))" result="viewScope.listaProvincias"/>
-	<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(servicioListas.getListaAnio()))" result="viewScope.listaAnio"/>
-	<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(servicioListas.getListaMes()))" result="viewScope.listaMes"/>
-	<evaluate expression="myDelegateMedicion.obtenerPeriodoActual()" result="viewScope.periodoActual"/>
-	<evaluate expression="myDelegateMedicion.isAbiertoPeriodoActual()" result="viewScope.isAbiertoPeriodoActual"/>
-	</on-entry>
+		<on-entry>
+			<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteProvinciasATO(myServicioFiltrarListas.filtrarListadoProvincias(flowScope.usuarioProvincia)))" result="viewScope.listaProvincias"/>
+			<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(servicioListas.getListaAnio()))" result="viewScope.listaAnio"/>
+			<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(servicioListas.getListaMes()))" result="viewScope.listaMes"/>
+			<evaluate expression="myDelegateMedicion.obtenerPeriodoActual()" result="viewScope.periodoActual"/>
+			<evaluate expression="myDelegateMedicion.isAbiertoPeriodoActual()" result="viewScope.isAbiertoPeriodoActual"/>
+		</on-entry>
 	</view-state>
+	
 	<view-state id="Facturar" view="fac_facturacion.jsp">
-	<on-entry>
-	<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteProvinciasATO(myServicioFiltrarListas.filtrarListadoProvincias(flowScope.usuarioProvincia)))" result="viewScope.listaProvincias"/>
-	<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(servicioListas.getListaAnio()))" result="viewScope.listaAnio"/>
-	<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(servicioListas.getListaMes()))" result="viewScope.listaMes"/>
-	<evaluate expression="myDelegateMedicion.obtenerPeriodoActual()" result="viewScope.periodoActual"/>
-	<evaluate expression="myDelegateMedicion.isAbiertoPeriodoActual()" result="viewScope.isAbiertoPeriodoActual"/>
-	</on-entry>
-	</view-state> 
+		<on-entry>
+			<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteProvinciasATO(myServicioFiltrarListas.filtrarListadoProvincias(flowScope.usuarioProvincia)))" result="viewScope.listaProvincias"/>
+			<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(servicioListas.getListaAnio()))" result="viewScope.listaAnio"/>
+			<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(servicioListas.getListaMes()))" result="viewScope.listaMes"/>
+			<evaluate expression="myDelegateMedicion.obtenerPeriodoActual()" result="viewScope.periodoActual"/>
+			<evaluate expression="myDelegateMedicion.isAbiertoPeriodoActual()" result="viewScope.isAbiertoPeriodoActual"/>
+		</on-entry>
+	</view-state>
+	
 	<view-state id="reFacturarImportes" view="fac_refacturar_importes.jsp">
-	<on-entry>
-	<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteProvinciasATO(myServicioFiltrarListas.filtrarListadoProvincias(flowScope.usuarioProvincia)))" result="viewScope.listaProvincias"/>
-	<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(servicioListas.getListaAnio()))" result="viewScope.listaAnio"/>
-	<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(servicioListas.getListaMes()))" result="viewScope.listaMes"/>
-	<evaluate expression="myDelegateMedicion.obtenerPeriodoActual()" result="viewScope.periodoActual"/>
-	
-	</on-entry>
+		<on-entry>
+			<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteProvinciasATO(myServicioFiltrarListas.filtrarListadoProvincias(flowScope.usuarioProvincia)))" result="viewScope.listaProvincias"/>
+			<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(servicioListas.getListaAnio()))" result="viewScope.listaAnio"/>
+			<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(servicioListas.getListaMes()))" result="viewScope.listaMes"/>
+			<evaluate expression="myDelegateMedicion.obtenerPeriodoActual()" result="viewScope.periodoActual"/>
+		</on-entry>
 	</view-state>
+	
 	<view-state id="emitirNotaVolumen" view="fac_emitirNotaVolumen.jsp">
-	<on-entry>
-	<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteProvinciasATO(myServicioFiltrarListas.filtrarListadoProvincias(flowScope.usuarioProvincia)))" result="viewScope.listaProvincias"/>
-	<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(servicioListas.getListaAnio()))" result="viewScope.listaAnio"/>
-	<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(servicioListas.getListaMes()))" result="viewScope.listaMes"/>
-	<evaluate expression="myDelegateMedicion.obtenerPeriodoActual()" result="viewScope.periodoActual"/>
-	
-	</on-entry>
+		<on-entry>
+			<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteProvinciasATO(myServicioFiltrarListas.filtrarListadoProvincias(flowScope.usuarioProvincia)))" result="viewScope.listaProvincias"/>
+			<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(servicioListas.getListaAnio()))" result="viewScope.listaAnio"/>
+			<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(servicioListas.getListaMes()))" result="viewScope.listaMes"/>
+			<evaluate expression="myDelegateMedicion.obtenerPeriodoActual()" result="viewScope.periodoActual"/>
+		</on-entry>
 	</view-state>
+	
 	<view-state id="emitirNotaCreditoPorNotaDebitoProrrateo" view="fac_emitirNotaPorNotaDebitoProrrateo.jsp">
-	<on-entry>
-	<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteProvinciasATO(myServicioFiltrarListas.filtrarListadoProvincias(flowScope.usuarioProvincia)))" result="viewScope.listaProvincias"/>
-	<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(servicioListas.getListaAnio()))" result="viewScope.listaAnio"/>
-	<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(servicioListas.getListaMes()))" result="viewScope.listaMes"/>
-	<evaluate expression="myDelegateMedicion.obtenerPeriodoActual()" result="viewScope.periodoActual"/>
-	
-	</on-entry>
+		<on-entry>
+			<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteProvinciasATO(myServicioFiltrarListas.filtrarListadoProvincias(flowScope.usuarioProvincia)))" result="viewScope.listaProvincias"/>
+			<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(servicioListas.getListaAnio()))" result="viewScope.listaAnio"/>
+			<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(servicioListas.getListaMes()))" result="viewScope.listaMes"/>
+			<evaluate expression="myDelegateMedicion.obtenerPeriodoActual()" result="viewScope.periodoActual"/>
+		</on-entry>
 	</view-state>
+	
 	<view-state id="consultarImportesPreFacturacion" view="fac_consultarImportesPreFacturacion.jsp">
-	<on-entry>
-	<evaluate expression="myDelegateMedicion.obtenerPeriodoActual()" result="viewScope.periodoActual"/>
-	<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(servicioListas.getListaAnio()))" result="viewScope.listaAnio"/>
-	<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(servicioListas.getListaMes()))" result="viewScope.listaMes"/>
-	<evaluate expression="myDelegateMedicion.isAbiertoPeriodoActual()" result="viewScope.isAbiertoPeriodoActual"/>
-	</on-entry>
+		<on-entry>
+			<evaluate expression="myDelegateMedicion.obtenerPeriodoActual()" result="viewScope.periodoActual"/>
+			<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(servicioListas.getListaAnio()))" result="viewScope.listaAnio"/>
+			<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(servicioListas.getListaMes()))" result="viewScope.listaMes"/>
+			<evaluate expression="myDelegateMedicion.isAbiertoPeriodoActual()" result="viewScope.isAbiertoPeriodoActual"/>
+		</on-entry>
 	</view-state>
 	
 	<view-state id="cargarConceptoProximaFacturacion" view="fac_cargarConceptoProximaFacturacion.jsp">
-	<on-entry>
-	<evaluate expression="commonResource.toJSON(miDelegateFacturacion.obtenerListaServicios())" result="viewScope.listaServicios"/>
-	</on-entry>
+		<on-entry>
+			<evaluate expression="commonResource.toJSON(miDelegateFacturacion.obtenerListaServicios())" result="viewScope.listaServicios"/>
+		</on-entry>
 	</view-state>
-	<view-state id="anularCargos" view="fac_anularCargos.jsp">
 	
-	</view-state>
+	<view-state id="anularCargos" view="fac_anularCargos.jsp"></view-state>
+	
 	<view-state id="asignarGrupoIndividual" view="cat_asignaGrupoIndividual.jsp">
-	<on-entry>
-	<evaluate  expression="myDelegateCatastro.getListaGrupo_STO()" result="viewScope.listaGrupos" />
-	</on-entry>
-	<transition on="*" to="cerrarSesion"/>
+		<on-entry>
+			<evaluate  expression="myDelegateCatastro.getListaGrupo_STO()" result="viewScope.listaGrupos" />
+		</on-entry>
+		<transition on="*" to="cerrarSesion"/>
 	</view-state>
 	
 	<view-state id="cerrarRutaLecturas" view="med_cerrar_rutas_lectura.jsp">
-	<on-entry>
-	<evaluate expression="myDelegateMedicion.obtenerPeriodoActual()" result="viewScope.periodoActual"/>
-	<evaluate expression="myDelegateMedicion.isAbiertoPeriodoActual()" result="viewScope.isAbiertoPeriodoActual"/>
-	<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(servicioListas.getListaAnio()))" result="viewScope.listaAnio"/>
-	<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(servicioListas.getListaMes()))" result="viewScope.listaMes"/>
-	<evaluate expression="myServicioFiltrarListas.filtrarListadoProvincias(flowScope.usuarioProvincia)" result="viewScope.listaProvincias"/>
-	<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteProvinciasATO(viewScope.listaProvincias))" result="viewScope.listaProvinciasUsuario"/>
-	</on-entry>
-	<transition on="*" to="cerrarSesion" />
+		<on-entry>
+			<evaluate expression="myDelegateMedicion.obtenerPeriodoActual()" result="viewScope.periodoActual"/>
+			<evaluate expression="myDelegateMedicion.isAbiertoPeriodoActual()" result="viewScope.isAbiertoPeriodoActual"/>
+			<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(servicioListas.getListaAnio()))" result="viewScope.listaAnio"/>
+			<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(servicioListas.getListaMes()))" result="viewScope.listaMes"/>
+			<evaluate expression="myServicioFiltrarListas.filtrarListadoProvincias(flowScope.usuarioProvincia)" result="viewScope.listaProvincias"/>
+			<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteProvinciasATO(viewScope.listaProvincias))" result="viewScope.listaProvinciasUsuario"/>
+		</on-entry>
+		<transition on="*" to="cerrarSesion" />
 	</view-state>
+	
 	<view-state id="cerrarCicloMedicion" view="med_cerrar_ciclo_medicion.jsp">
-	<on-entry>
-	<evaluate expression="myDelegateMedicion.obtenerPeriodoActual()" result="viewScope.periodoActual"/>
-	<evaluate expression="myDelegateMedicion.isAbiertoPeriodoActual()" result="viewScope.isAbiertoPeriodoActual"/>
-	<evaluate expression="myServicioFiltrarListas.filtrarListadoProvincias(flowScope.usuarioProvincia)" result="viewScope.listaProvincias"/>
-	<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteProvinciasATO(viewScope.listaProvincias))" result="viewScope.listaProvinciasUsuario"/>
-	<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(servicioListas.getListaAnio()))" result="viewScope.listaAnio"/>
-	<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(servicioListas.getListaMes()))" result="viewScope.listaMes"/>
-	</on-entry>
-	<transition on="*" to="cerrarSesion" />
+		<on-entry>
+			<evaluate expression="myDelegateMedicion.obtenerPeriodoActual()" result="viewScope.periodoActual"/>
+			<evaluate expression="myDelegateMedicion.isAbiertoPeriodoActual()" result="viewScope.isAbiertoPeriodoActual"/>
+			<evaluate expression="myServicioFiltrarListas.filtrarListadoProvincias(flowScope.usuarioProvincia)" result="viewScope.listaProvincias"/>
+			<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteProvinciasATO(viewScope.listaProvincias))" result="viewScope.listaProvinciasUsuario"/>
+			<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(servicioListas.getListaAnio()))" result="viewScope.listaAnio"/>
+			<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(servicioListas.getListaMes()))" result="viewScope.listaMes"/>
+		</on-entry>
+		<transition on="*" to="cerrarSesion" />
 	</view-state>
+	
 	<view-state id="RegPresionContinuidadMedicion" view="med_registrarPresionContinuidad.jsp">
-	<on-entry>
-	<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(servicioListas.getListaAnio()))" result="viewScope.listaAnio"/>
-	<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(servicioListas.getListaMes()))" result="viewScope.listaMes"/>
-	<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(servicioListas.getListaTipoZonaPresionContinuidad()))" result="viewScope.listaTipoZonaPresionContinuidad"/>
-	<evaluate expression="myServicioFiltrarListas.filtrarListadoProvincias(flowScope.usuarioProvincia)" result="viewScope.listaProvincias"/>
-	<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteProvinciasATO(viewScope.listaProvincias))" result="viewScope.listaProvinciasGenCarg"/>
-	</on-entry>
-	<transition on="*" to="cerrarSesion" />    
+		<on-entry>
+			<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(servicioListas.getListaAnio()))" result="viewScope.listaAnio"/>
+			<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(servicioListas.getListaMes()))" result="viewScope.listaMes"/>
+			<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(servicioListas.getListaTipoZonaPresionContinuidad()))" result="viewScope.listaTipoZonaPresionContinuidad"/>
+			<evaluate expression="myServicioFiltrarListas.filtrarListadoProvincias(flowScope.usuarioProvincia)" result="viewScope.listaProvincias"/>
+			<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteProvinciasATO(viewScope.listaProvincias))" result="viewScope.listaProvinciasGenCarg"/>
+		</on-entry>
+		<transition on="*" to="cerrarSesion" />
 	</view-state>
+	
 	<view-state id="asignarGrupoMasivo" view="cat_asignaGrupoMasivo.jsp">
-	<on-entry>            
-	<evaluate  expression="myDelegateCatastro.getListaGrupo_STO()" result="viewScope.listaGrupos" />
-	</on-entry>
-	<transition on="*" to="cerrarSesion"/>
+		<on-entry>
+			<evaluate expression="myDelegateCatastro.getListaGrupo_STO()" result="viewScope.listaGrupos" />
+		</on-entry>
+		<transition on="*" to="cerrarSesion"/>
 	</view-state>
+	
 	<view-state id="solicitudesPendientesMAC" view="mac_solicitudesPendientes.jsp">
-	<on-entry>
-	<set name="viewScope.idArea" value="1"/>
-	</on-entry>
-	<transition on="*" to="cerrarSesion"/>
+		<on-entry>
+			<set name="viewScope.idArea" value="1"/>
+		</on-entry>
+		<transition on="*" to="cerrarSesion"/>
 	</view-state>
 	
 	<view-state id="buscarSuministro_Avanzado" view="mac_buscarSuministro_Avanzado.jsp">
-	<transition on="*" to="cerrarSesion"/>
+		<transition on="*" to="cerrarSesion"/>
 	</view-state>
 	
 	<view-state id="mantenimientoCliente" view="cat_mantenimientoCliente.jsp">
-	<on-entry>
-	<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(servicioListas.getListaTipoDocumento()))" result="viewScope.listaTipoDocumentoCliente"/>
-	</on-entry>
-	<transition on="accionRegistrarCliente" to="registrarCliente"/>
-	<transition on="accionEditarCliente" to="editarCliente"/>
+		<on-entry>
+			<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(servicioListas.getListaTipoDocumento()))" result="viewScope.listaTipoDocumentoCliente"/>
+		</on-entry>
+		<transition on="accionRegistrarCliente" to="registrarCliente"/>
+		<transition on="accionEditarCliente" to="editarCliente"/>
 	</view-state>
 	
 	<view-state id="registrarCliente" view="cat_mantenimientoClienteDetalle.jsp">
-	<on-entry>
-	<set name="viewScope.isNuevo" value="true"/>
-	<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteProvinciasATO(myServicioFiltrarListas.filtrarListadoProvincias(0)))" result="viewScope.listaProvincias"/>
-	<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(servicioListas.getListaTipoDocumento()))" result="viewScope.listaTipoDocumentoCliente"/>
-	<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(servicioListas.getListaManzanaMunicipal()))" result="viewScope.listaManzanaMunicipal"/>
-	</on-entry>
-	<transition on="accionMantenimientoCliente" to="mantenimientoCliente"/>
+		<on-entry>
+			<set name="viewScope.isNuevo" value="true"/>
+			<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteProvinciasATO(myServicioFiltrarListas.filtrarListadoProvincias(0)))" result="viewScope.listaProvincias"/>
+			<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(servicioListas.getListaTipoDocumento()))" result="viewScope.listaTipoDocumentoCliente"/>
+			<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(servicioListas.getListaManzanaMunicipal()))" result="viewScope.listaManzanaMunicipal"/>
+		</on-entry>
+		<transition on="accionMantenimientoCliente" to="mantenimientoCliente"/>
 	</view-state>
 	
 	<view-state id="editarCliente" view="cat_mantenimientoClienteDetalle.jsp">
-	<on-entry>
-	<evaluate expression="requestParameters.idCliente" result="viewScope.idCliente"/>
-	<evaluate expression="requestParameters.tipoDoc" result="viewScope.tipoDoc"/>
-	<set name="viewScope.isNuevo" value="false"/>
-	<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteProvinciasATO(myServicioFiltrarListas.filtrarListadoProvincias(0)))" result="viewScope.listaProvincias"/>
-	<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(servicioListas.getListaTipoDocumento()))" result="viewScope.listaTipoDocumentoCliente"/>
-	<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(servicioListas.getListaManzanaMunicipal()))" result="viewScope.listaManzanaMunicipal"/>
-	</on-entry>
-	<transition on="accionMantenimientoCliente" to="mantenimientoCliente"/>
+		<on-entry>
+			<evaluate expression="requestParameters.idCliente" result="viewScope.idCliente"/>
+			<evaluate expression="requestParameters.tipoDoc" result="viewScope.tipoDoc"/>
+			<set name="viewScope.isNuevo" value="false"/>
+			<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteProvinciasATO(myServicioFiltrarListas.filtrarListadoProvincias(0)))" result="viewScope.listaProvincias"/>
+			<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(servicioListas.getListaTipoDocumento()))" result="viewScope.listaTipoDocumentoCliente"/>
+			<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(servicioListas.getListaManzanaMunicipal()))" result="viewScope.listaManzanaMunicipal"/>
+		</on-entry>
+		<transition on="accionMantenimientoCliente" to="mantenimientoCliente"/>
 	</view-state>
 	
 	<view-state id="mantenimientoCategoria" view="fac_mantenimientoCategoria.jsp">
-	<on-entry>
-	<evaluate  expression="listas.obtenerListaCategorias_E_TO()" result="viewScope.listaCategorias" />
-	</on-entry>
-	<transition on="accionNuevaCategoria" to="nuevaCategoria"/>
-	<transition on="accionEditarCategoria" to="editarCategoria"/>
-	<transition on="*" to="cerrarSesion"/>
+		<on-entry>
+			<evaluate  expression="listas.obtenerListaCategorias_E_TO()" result="viewScope.listaCategorias" />
+		</on-entry>
+		<transition on="accionNuevaCategoria" to="nuevaCategoria"/>
+		<transition on="accionEditarCategoria" to="editarCategoria"/>
+		<transition on="*" to="cerrarSesion"/>
 	</view-state>
+	
 	<view-state id="nuevaCategoria" view="fac_mantenimientoCategoriaDetalle.jsp">
-	<on-entry>
-	<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(servicioListas.getListaClaseUnidadUso()))" result="viewScope.listaClaseUU"/>
-	<evaluate expression="null" result="viewScope.idCategoria"/>
-	</on-entry>
-	<transition on="accionCancelarCategoria" to="mantenimientoCategoria"/>
-	<transition on="accionEditarCategoria" to="editarCategoria"/>
-	<transition on="*" to="cerrarSesion"/>
-	</view-state>    
+		<on-entry>
+			<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(servicioListas.getListaClaseUnidadUso()))" result="viewScope.listaClaseUU"/>
+			<evaluate expression="null" result="viewScope.idCategoria"/>
+		</on-entry>
+		<transition on="accionCancelarCategoria" to="mantenimientoCategoria"/>
+		<transition on="accionEditarCategoria" to="editarCategoria"/>
+		<transition on="*" to="cerrarSesion"/>
+	</view-state>
+	
 	<view-state id="editarCategoria" view="fac_mantenimientoCategoriaDetalle.jsp">
-	<on-entry>
-	<evaluate expression="requestParameters.idCategoria" result="viewScope.idCategoria"/>
-	<evaluate expression="miDelegateFacturacion.buscarCategoriaTO(myLong.parseLong(viewScope.idCategoria))" result="viewScope.categoria"/>
-	<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(servicioListas.getListaClaseUnidadUso()))" result="viewScope.listaClaseUU"/>
-	</on-entry>
-	<transition on="accionCancelarCategoria" to="mantenimientoCategoria"/>
-	<transition on="*" to="cerrarSesion"/>
+		<on-entry>
+			<evaluate expression="requestParameters.idCategoria" result="viewScope.idCategoria"/>
+			<evaluate expression="miDelegateFacturacion.buscarCategoriaTO(myLong.parseLong(viewScope.idCategoria))" result="viewScope.categoria"/>
+			<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(servicioListas.getListaClaseUnidadUso()))" result="viewScope.listaClaseUU"/>
+		</on-entry>
+		<transition on="accionCancelarCategoria" to="mantenimientoCategoria"/>
+		<transition on="*" to="cerrarSesion"/>
 	</view-state>
+	
 	<view-state id="mantenimientoAmbitoTarifario" view="fac_mantenimientoAmbitoTarifario.jsp">
-	<on-entry>
-	<evaluate expression="listas.obtenerAmbitosTarifarios()" result="viewScope.ambitosTarifarios"/>
-	</on-entry>
-	<transition on="accionNuevoAmbitoTarifario" to="nuevoAmbitoTarifario"/>
-	<transition on="accionEditarAmbitoTarifario" to="editarAmbitoTarifario"/>
-	<transition on="*" to="cerrarSesion"/>
+		<on-entry>
+			<evaluate expression="listas.obtenerAmbitosTarifarios()" result="viewScope.ambitosTarifarios"/>
+		</on-entry>
+		<transition on="accionNuevoAmbitoTarifario" to="nuevoAmbitoTarifario"/>
+		<transition on="accionEditarAmbitoTarifario" to="editarAmbitoTarifario"/>
+		<transition on="*" to="cerrarSesion"/>
 	</view-state>
+	
 	<view-state id="nuevoAmbitoTarifario" view="fac_mantenimientoAmbitoTarifarioDetalle.jsp">
-	<transition on="accionNuevoMantenimientoAmbitoTarifaRango" to="nuevoMantenimientoAmbitoTarifaRango"/>
-	<transition on="accionActualizarAmbitoTarifaRango" to="editarAmbitoTarifaRango"/>
-	<transition on="accionMantenimientoAmbitoTarifario" to="mantenimientoAmbitoTarifario"/>
-	<transition on="*" to="cerrarSesion" />
+		<transition on="accionNuevoMantenimientoAmbitoTarifaRango" to="nuevoMantenimientoAmbitoTarifaRango"/>
+		<transition on="accionActualizarAmbitoTarifaRango" to="editarAmbitoTarifaRango"/>
+		<transition on="accionMantenimientoAmbitoTarifario" to="mantenimientoAmbitoTarifario"/>
+		<transition on="*" to="cerrarSesion" />
 	</view-state>
+	
 	<view-state id="editarAmbitoTarifario" view="fac_mantenimientoAmbitoTarifarioDetalle.jsp">
-	<on-entry>
-	<evaluate expression="requestParameters.idAmbitoTarifario" result="viewScope.idAmbitoTarifario"/>
-	<evaluate expression="miDelegateFacturacion.buscarAmbitoTarifario(myLong.parseLong(viewScope.idAmbitoTarifario))" result="viewScope.ambitoTarifario"/>
-	</on-entry>
-	<transition on="accionNuevoMantenimientoAmbitoTarifaRango" to="nuevoMantenimientoAmbitoTarifaRango"/>
-	<transition on="accionActualizarAmbitoTarifaRango" to="editarAmbitoTarifaRango"/>
-	<transition on="accionMantenimientoAmbitoTarifario" to="mantenimientoAmbitoTarifario"/>
+		<on-entry>
+			<evaluate expression="requestParameters.idAmbitoTarifario" result="viewScope.idAmbitoTarifario"/>
+			<evaluate expression="miDelegateFacturacion.buscarAmbitoTarifario(myLong.parseLong(viewScope.idAmbitoTarifario))" result="viewScope.ambitoTarifario"/>
+		</on-entry>
+		<transition on="accionNuevoMantenimientoAmbitoTarifaRango" to="nuevoMantenimientoAmbitoTarifaRango"/>
+		<transition on="accionActualizarAmbitoTarifaRango" to="editarAmbitoTarifaRango"/>
+		<transition on="accionMantenimientoAmbitoTarifario" to="mantenimientoAmbitoTarifario"/>
 	</view-state>
+	
 	<view-state id="nuevoMantenimientoAmbitoTarifaRango" view="fac_mantenimientoAmbitoTarifarioRango.jsp">
-	<on-entry>
-	<evaluate expression="requestParameters.idAmbitoTarifario" result="viewScope.idAmbitoTarifario"/>
-	<evaluate expression="requestParameters.descAmbitoTarifario" result="viewScope.descAmbitoTarifario"/>
-	<set value="null" name="viewScope.idAmbitoTarifarioCategoria"/>
-	<set value="null" name="viewScope.ambitoTarifarioCategoria"/>
-	<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(servicioListas.getListaTipoServicioFact()))" result="viewScope.listaTipoServicio"/>
-	<evaluate expression="myFiltro.getCategoriasDisponiblesParaTarifas(myLong.parseLong(viewScope.idAmbitoTarifario))" result="viewScope.listaCategorias"/>
-	</on-entry>
-	<transition on="accionAtras" to="editarAmbitoTarifario"/>
-	<transition on="*" to="cerrarSesion" />
+		<on-entry>
+			<evaluate expression="requestParameters.idAmbitoTarifario" result="viewScope.idAmbitoTarifario"/>
+			<evaluate expression="requestParameters.descAmbitoTarifario" result="viewScope.descAmbitoTarifario"/>
+			<set value="null" name="viewScope.idAmbitoTarifarioCategoria"/>
+			<set value="null" name="viewScope.ambitoTarifarioCategoria"/>
+			<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(servicioListas.getListaTipoServicioFact()))" result="viewScope.listaTipoServicio"/>
+			<evaluate expression="myFiltro.getCategoriasDisponiblesParaTarifas(myLong.parseLong(viewScope.idAmbitoTarifario))" result="viewScope.listaCategorias"/>
+		</on-entry>
+		<transition on="accionAtras" to="editarAmbitoTarifario"/>
+		<transition on="*" to="cerrarSesion" />
 	</view-state>
+	
 	<view-state id="editarAmbitoTarifaRango" view="fac_mantenimientoAmbitoTarifarioRango.jsp">
-	<on-entry>
-	<evaluate expression="requestParameters.idAmbitoTarifarioCategoria" result="viewScope.idAmbitoTarifarioCategoria"/>
-	<evaluate expression="miDelegateFacturacion.buscarAmbitoTarifarioCategoria(myLong.parseLong(viewScope.idAmbitoTarifarioCategoria))" result="viewScope.ambitoTarifarioCategoria"/>
-	<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(servicioListas.getListaTipoServicioFact()))" result="viewScope.listaTipoServicio"/>
-	</on-entry>
-	<transition on="accionAtras" to="editarAmbitoTarifario"/>
-	<transition on="*" to="cerrarSesion" />
+		<on-entry>
+			<evaluate expression="requestParameters.idAmbitoTarifarioCategoria" result="viewScope.idAmbitoTarifarioCategoria"/>
+			<evaluate expression="miDelegateFacturacion.buscarAmbitoTarifarioCategoria(myLong.parseLong(viewScope.idAmbitoTarifarioCategoria))" result="viewScope.ambitoTarifarioCategoria"/>
+			<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(servicioListas.getListaTipoServicioFact()))" result="viewScope.listaTipoServicio"/>
+		</on-entry>
+		<transition on="accionAtras" to="editarAmbitoTarifario"/>
+		<transition on="*" to="cerrarSesion" />
 	</view-state>
+	
 	<view-state id="mantenimientoDistritoAmbitoTarifario" view="fac_mantenimientoDistritoAmbitoTarifario.jsp">
-	<on-entry>
-	<evaluate expression="myServicioFiltrarListas.filtrarListadoProvincias(flowScope.usuarioProvincia)" result="viewScope.listaProvincias"/>
-	<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteProvinciasATO(viewScope.listaProvincias))" result="viewScope.listaProvinciasGenCarg"/>
-	</on-entry>
-	<transition on="accionNuevoDistritoAmbitoTarifario" to="nuevoDistritoAmbitoTarifario"/>
-	<transition on="*" to="cerrarSesion" />
+		<on-entry>
+			<evaluate expression="myServicioFiltrarListas.filtrarListadoProvincias(flowScope.usuarioProvincia)" result="viewScope.listaProvincias"/>
+			<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteProvinciasATO(viewScope.listaProvincias))" result="viewScope.listaProvinciasGenCarg"/>
+		</on-entry>
+		<transition on="accionNuevoDistritoAmbitoTarifario" to="nuevoDistritoAmbitoTarifario"/>
+		<transition on="*" to="cerrarSesion" />
 	</view-state>
 	
 	<view-state id="buscarSuministroPorPredio" view="cat_buscarSuministroPorPredio.jsp">
-	<on-entry>
-	<evaluate expression="myServicioFiltrarListas.filtrarListadoProvincias(flowScope.usuarioProvincia)" result="viewScope.listaProvincias"/>
-	<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteProvinciasATO(viewScope.listaProvincias))" result="viewScope.listaProvincias"/>
-	</on-entry>
-	<transition on="*" to="cerrarSesion"/>
+		<on-entry>
+			<evaluate expression="myServicioFiltrarListas.filtrarListadoProvincias(flowScope.usuarioProvincia)" result="viewScope.listaProvincias"/>
+			<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteProvinciasATO(viewScope.listaProvincias))" result="viewScope.listaProvincias"/>
+		</on-entry>
+		<transition on="*" to="cerrarSesion"/>
 	</view-state>
-	<view-state id="generarOficioRespuestaFactibilidad" view="mac_generarOficioRpta.jsp">
-	<on-entry>
-	<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(servicioListas.getListaTipoServicio()))" result="viewScope.listaTipoServicio"/>
-	<evaluate expression="myFiltro.getServicios()" result="viewScope.listaServicios"/>
-	</on-entry> 
-	<transition on="nuevoOficioRespuesta" to="generarOficioRespuestaFactibilidad"/>
-	<transition on="ingresarSolicitudServicios" to="ingresarSolicitudServiciosMAC"/>
-	</view-state>
-	<view-state id="registrarRespuestaRoturaPavimento" view="mac_registrarRespuestaRoturaPavimento.jsp">
-	<on-entry>
-	<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteZonalATO(listas.obtenerListaZonales()))" result="viewScope.listaZonales"/>
-	</on-entry>
-	</view-state>
-	<view-state id="autorizarAnulacionOficioRpta" view="mac_autorizarAnulacionOficioRpta.jsp">
-	<transition on="recargar" to="autorizarAnulacionOficioRpta"/>       
-	</view-state>
-	<view-state id="anularOficioRpta" view="mac_anularOficioRpta.jsp">
-	<transition on="recargar" to="anularOficioRpta"/>       
-	</view-state>
-	<view-state id="simuladorPresupuestoConexion" view="mac_simuladorPresupuestoConexion.jsp">
-	<on-entry>
-	<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(servicioListas.getListaTipoServicio()))" result="viewScope.listaTipoServicio"/>
-	<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(servicioListas.getListaOrigenConexionFisica()))" result="viewScope.listaOrigenConexionFisica"/>
-	<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(servicioListas.getListaDiametroConagua()))" result="viewScope.listaDiametroConagua"/>
-	<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(servicioListas.getListaDiametroCodesa()))" result="viewScope.listaDiametroCondesa"/>
-	<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(servicioListas.getListaDiametrosRedConagua()))" result="viewScope.listaDiametroRedConagua"/>
-	<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(servicioListas.getListaDiametrosRedCondesa()))" result="viewScope.listaDiametroRedCondesa"/>
-	<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(servicioListas.getListaTipoTerreno()))" result="viewScope.listaTipoTerreno"/>
-	</on-entry>
-	<transition on="recargar" to="simuladorPresupuestoConexion"/>       
-	</view-state>
-	<view-state id="simularPresupuestoFactibilidad" view="mac_simularPresupuestoFactibilidad.jsp">
-	<transition on="recargar" to="simularPresupuestoFactibilidad"/>       
-	</view-state>
-	<view-state id="definirDiametroEjecutor" view="cat_administrarDiametroEjecucion.jsp">
 	
+	<view-state id="generarOficioRespuestaFactibilidad" view="mac_generarOficioRpta.jsp">
+		<on-entry>
+			<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(servicioListas.getListaTipoServicio()))" result="viewScope.listaTipoServicio"/>
+			<evaluate expression="myFiltro.getServicios()" result="viewScope.listaServicios"/>
+		</on-entry> 
+		<transition on="nuevoOficioRespuesta" to="generarOficioRespuestaFactibilidad"/>
+		<transition on="ingresarSolicitudServicios" to="ingresarSolicitudServiciosMAC"/>
 	</view-state>
+	
+	<view-state id="registrarRespuestaRoturaPavimento" view="mac_registrarRespuestaRoturaPavimento.jsp">
+		<on-entry>
+			<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteZonalATO(listas.obtenerListaZonales()))" result="viewScope.listaZonales"/>
+		</on-entry>
+	</view-state>
+	
+	<view-state id="autorizarAnulacionOficioRpta" view="mac_autorizarAnulacionOficioRpta.jsp">
+		<transition on="recargar" to="autorizarAnulacionOficioRpta"/>
+	</view-state>
+	
+	<view-state id="anularOficioRpta" view="mac_anularOficioRpta.jsp">
+		<transition on="recargar" to="anularOficioRpta"/>
+	</view-state>
+	
+	<view-state id="simuladorPresupuestoConexion" view="mac_simuladorPresupuestoConexion.jsp">
+		<on-entry>
+			<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(servicioListas.getListaTipoServicio()))" result="viewScope.listaTipoServicio"/>
+			<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(servicioListas.getListaOrigenConexionFisica()))" result="viewScope.listaOrigenConexionFisica"/>
+			<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(servicioListas.getListaDiametroConagua()))" result="viewScope.listaDiametroConagua"/>
+			<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(servicioListas.getListaDiametroCodesa()))" result="viewScope.listaDiametroCondesa"/>
+			<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(servicioListas.getListaDiametrosRedConagua()))" result="viewScope.listaDiametroRedConagua"/>
+			<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(servicioListas.getListaDiametrosRedCondesa()))" result="viewScope.listaDiametroRedCondesa"/>
+			<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(servicioListas.getListaTipoTerreno()))" result="viewScope.listaTipoTerreno"/>
+		</on-entry>
+		<transition on="recargar" to="simuladorPresupuestoConexion"/>
+	</view-state>
+	
+	<view-state id="simularPresupuestoFactibilidad" view="mac_simularPresupuestoFactibilidad.jsp">
+		<transition on="recargar" to="simularPresupuestoFactibilidad"/>
+	</view-state>
+	
+	<view-state id="definirDiametroEjecutor" view="cat_administrarDiametroEjecucion.jsp"></view-state>
+	
 	<view-state id="registrarContratoMAC" view="mac_generarContrato.jsp">
-	<on-entry>
-	<evaluate expression="requestParameters.numSolicitud" result="viewScope.numSolicitud" />
-	<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(servicioListas.getListaTipoServicio()))" result="viewScope.listaTipoServicio"/>
-	<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(servicioListas.getListaDuracionContrato()))" result="viewScope.listaDuracionContrato"/>
-	<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(servicioListas.getListaFormaPago()))" result="viewScope.listaFormaPago"/>
-	<evaluate expression="myServicioParametros.getIgv()" result="viewScope.igvPresupuesto"/>
-	<evaluate expression="myServicioParametros.getMaxCuotasConvenioFactibilidad()" result="viewScope.maxCuotasConvenioFactibilidad" />
-	<evaluate expression="myServicioParametros.getMinCuotaIniConvenioFactibilidadResidencial()" result="viewScope.minCuotaIniConvenioFactibilidadResidencial" />
-	<evaluate expression="myServicioParametros.getMinCuotaIniConvenioFactibilidadNoResidencial()" result="viewScope.minCuotaIniConvenioFactibilidadNoResidencial" />
-	<evaluate expression="myServicioParametros.getMontoMinimoCuotaIniConvenioFactibilidad()" result="viewScope.montoMinimoCuotaIniConvenioFactibilidad" />
-	<evaluate expression="myServicioParametros.getTam()" result="viewScope.TAM" />
-	</on-entry> 
-	<transition on="nuevoContratoSuministro" to="registrarContratoMAC"/>
+		<on-entry>
+			<evaluate expression="requestParameters.numSolicitud" result="viewScope.numSolicitud" />
+			<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(servicioListas.getListaTipoServicio()))" result="viewScope.listaTipoServicio"/>
+			<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(servicioListas.getListaDuracionContrato()))" result="viewScope.listaDuracionContrato"/>
+			<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(servicioListas.getListaFormaPago()))" result="viewScope.listaFormaPago"/>
+			<evaluate expression="myServicioParametros.getIgv()" result="viewScope.igvPresupuesto"/>
+			<evaluate expression="myServicioParametros.getMaxCuotasConvenioFactibilidad()" result="viewScope.maxCuotasConvenioFactibilidad" />
+			<evaluate expression="myServicioParametros.getMinCuotaIniConvenioFactibilidadResidencial()" result="viewScope.minCuotaIniConvenioFactibilidadResidencial" />
+			<evaluate expression="myServicioParametros.getMinCuotaIniConvenioFactibilidadNoResidencial()" result="viewScope.minCuotaIniConvenioFactibilidadNoResidencial" />
+			<evaluate expression="myServicioParametros.getMontoMinimoCuotaIniConvenioFactibilidad()" result="viewScope.montoMinimoCuotaIniConvenioFactibilidad" />
+			<evaluate expression="myServicioParametros.getTam()" result="viewScope.TAM" />
+		</on-entry>
+		<transition on="nuevoContratoSuministro" to="registrarContratoMAC"/>
 	</view-state>
+	
 	<view-state id="reportesMAC" view="mac_reportes.jsp">
-	<on-entry>
-	<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(servicioListas.getListaTipoModalidadProblemaReclamo()))" result="viewScope.listaTipoModalidadProblemaReclamo"/>
-	<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(servicioListas.getListaAnio()))" result="viewScope.listaAnio"/>
-	<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(servicioListas.getListaMes()))" result="viewScope.listaMes"/>
-	<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteProvinciasATO(myServicioFiltrarListas.obtenerTodosProvincias(flowScope.usuarioProvincia)))" result="viewScope.listaProvincias"/>
-	<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(servicioListas.getListaTipoAreaSolicitud()))" result="viewScope.listaTipoAreaSolicitud"/>
-	<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteUsuarioATO(miGestionDelegateSisgecoSeguridad.obtenerUsuariosPorRol(7140)))" result="viewScope.listaUsuarios"/>
-	<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteListaPozosTOATO(listas.obtenerPozosAgua()))" result="viewScope.listaPozosAgua"/>
-	<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.listaTipoBusquedaTipoDocumentoATO())" result="viewScope.listaTipoBusquedaTipoDocumento"/>
-	<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(servicioListas.getListaEstadoPago()))" result="viewScope.listaEstadoPagoSolicitud"/>
-	<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(servicioListas.getListaEstadoAtencion()))" result="viewScope.listaEstadoAtencionSolicitud"/>
-	<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteListTbTipoReclamoProblemaATO(delegateReclamos.buscarTodos_TipoReclamoProblema()))" result="viewScope.listaProblemas"/>
-	<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(servicioListas.getListaTipoProblema()))" result="viewScope.listaTipoProblema"/>
-	<evaluate expression="myFiltro.getServicios()" result="viewScope.listaServicios"/>
-	<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.listaDocumentosMAC_ReporteATO())" result="viewScope.listaDocumentos"/>
-	<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteZonalATO(listas.obtenerListaZonales()))" result="viewScope.listaZonales"/>
-	</on-entry>
-	<transition on="*" to="cerrarSesion"/>
+		<on-entry>
+			<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(servicioListas.getListaTipoModalidadProblemaReclamo()))" result="viewScope.listaTipoModalidadProblemaReclamo"/>
+			<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(servicioListas.getListaAnio()))" result="viewScope.listaAnio"/>
+			<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(servicioListas.getListaMes()))" result="viewScope.listaMes"/>
+			<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteProvinciasATO(myServicioFiltrarListas.obtenerTodosProvincias(flowScope.usuarioProvincia)))" result="viewScope.listaProvincias"/>
+			<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(servicioListas.getListaTipoAreaSolicitud()))" result="viewScope.listaTipoAreaSolicitud"/>
+			<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteUsuarioATO(miGestionDelegateSisgecoSeguridad.obtenerUsuariosPorRol(7140)))" result="viewScope.listaUsuarios"/>
+			<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteListaPozosTOATO(listas.obtenerPozosAgua()))" result="viewScope.listaPozosAgua"/>
+			<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.listaTipoBusquedaTipoDocumentoATO())" result="viewScope.listaTipoBusquedaTipoDocumento"/>
+			<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(servicioListas.getListaEstadoPago()))" result="viewScope.listaEstadoPagoSolicitud"/>
+			<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(servicioListas.getListaEstadoAtencion()))" result="viewScope.listaEstadoAtencionSolicitud"/>
+			<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteListTbTipoReclamoProblemaATO(delegateReclamos.buscarTodos_TipoReclamoProblema()))" result="viewScope.listaProblemas"/>
+			<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(servicioListas.getListaTipoProblema()))" result="viewScope.listaTipoProblema"/>
+			<evaluate expression="myFiltro.getServicios()" result="viewScope.listaServicios"/>
+			<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.listaDocumentosMAC_ReporteATO())" result="viewScope.listaDocumentos"/>
+			<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteZonalATO(listas.obtenerListaZonales()))" result="viewScope.listaZonales"/>
+		</on-entry>
+		<transition on="*" to="cerrarSesion"/>
 	</view-state>
+	
 	<view-state id="RecibosxSuministro" view="mac_consultaRecibosxSuministro.jsp">
-	<transition on="*" to="cerrarSesion"/>
+		<transition on="*" to="cerrarSesion"/>
 	</view-state>
-	<view-state id="presentacion" view="presentacion.jsp">
-	</view-state>
+	
+	<view-state id="presentacion" view="presentacion.jsp"></view-state>
+	
 	<view-state id="emitirFormatoFactibilidad" view="cat_emitirFormatoFactibilidad.jsp">
-	<on-entry>
-	<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(servicioListas.getListaTipoServicio()))" result="viewScope.listaTipoServicio"/>
-	</on-entry>
+		<on-entry>
+			<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(servicioListas.getListaTipoServicio()))" result="viewScope.listaTipoServicio"/>
+		</on-entry>
 	</view-state>
-	<view-state id="emitirInspeccionVMA" view="cat_emitirInspeccionVMA.jsp">
-	</view-state>
+	
+	<view-state id="emitirInspeccionVMA" view="cat_emitirInspeccionVMA.jsp"></view-state>
 	
 	<view-state id="seleccionPotencialesUND" view="vma_seleccionPotencialesUND.jsp">
-	<on-entry>
-	<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteCategoriaATO(servicioListas.getListaCategoria()))" result="viewScope.listaCategorias"/>
-	<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteCiiuToObjetoTipoATO(myDelegateCatastro.listarTbCiius()))" result="viewScope.listaCIIU"/>
-	<evaluate expression="myServicioFiltrarListas.filtrarListadoProvincias(flowScope.usuarioProvincia)" result="viewScope.listaProvincias"/>  
-	<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteProvinciasATO(viewScope.listaProvincias))" result="viewScope.listaProvinciasUsuario"/>
-	<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(servicioListas.getListaSituacionAgua()))" result="viewScope.listaSituacionDesague"/>
-	</on-entry>
+		<on-entry>
+			<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteCategoriaATO(servicioListas.getListaCategoria()))" result="viewScope.listaCategorias"/>
+			<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteCiiuToObjetoTipoATO(myDelegateCatastro.listarTbCiius()))" result="viewScope.listaCIIU"/>
+			<evaluate expression="myServicioFiltrarListas.filtrarListadoProvincias(flowScope.usuarioProvincia)" result="viewScope.listaProvincias"/>  
+			<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteProvinciasATO(viewScope.listaProvincias))" result="viewScope.listaProvinciasUsuario"/>
+			<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(servicioListas.getListaSituacionAgua()))" result="viewScope.listaSituacionDesague"/>
+		</on-entry>
 	</view-state>
 	
 	<view-state id="notificarPotencialesUND" view="vma_notificarPotencialesUND.jsp">
@@ -2454,56 +2502,58 @@
 	</view-state>
 	
 	<view-state id="ingresarSolicitudServicioSinCostoInicialMac" view="mac_ingresoSolicitudServicioSinCostoInicial.jsp">
-	<on-entry>
-	<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteProvinciasATO(myServicioFiltrarListas.filtrarListadoProvincias(0)))" result="viewScope.listaProvinciasGenCarg"/>
-	</on-entry>
-	<transition on="accionIngresarSolicitudServicioSinCosto" to="ingresarSolicitudServicioSinCosto"/>
-	</view-state> 
+		<on-entry>
+			<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteProvinciasATO(myServicioFiltrarListas.filtrarListadoProvincias(0)))" result="viewScope.listaProvinciasGenCarg"/>
+		</on-entry>
+		<transition on="accionIngresarSolicitudServicioSinCosto" to="ingresarSolicitudServicioSinCosto"/>
+	</view-state>
+	
 	<view-state id="ingresarSolicitudServicioConCostoInicialMac" view="mac_ingresoSolicitudServicioConCostoInicial.jsp">
-	<on-entry>
-	<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteProvinciasATO(myServicioFiltrarListas.filtrarListadoProvincias(0)))" result="viewScope.listaProvinciasGenCarg"/>
-	</on-entry>
-	<transition on="accionIngresarSolicitudServicioConCosto" to="ingresarSolicitudServicioConCosto"/>
+		<on-entry>
+			<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteProvinciasATO(myServicioFiltrarListas.filtrarListadoProvincias(0)))" result="viewScope.listaProvinciasGenCarg"/>
+		</on-entry>
+		<transition on="accionIngresarSolicitudServicioConCosto" to="ingresarSolicitudServicioConCosto"/>
 	</view-state>
 	
 	<view-state id="ingresarSolicitudServicioFact" view="mac_ingresoSolicitudServicioFact.jsp">
-	<on-entry>          
-	<evaluate expression="requestParameters.id_provincia" result="viewScope.idProvincia"/>
-	<evaluate expression="requestParameters.id_distrito" result="viewScope.idDistrito"/>
-	<evaluate expression="requestParameters.provincia" result="viewScope.provincia"/>
-	<evaluate expression="requestParameters.distrito" result="viewScope.distrito"/>
-	<evaluate expression="myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(servicioListas.getListaDocumentosAdjuntosFactibilidad())" result="viewScope.listaDocumentosAdjuntos"/>
-	<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteProvinciasATO(myServicioFiltrarListas.filtrarListadoProvincias(0)))" result="viewScope.listaProvinciaSF"/>
-	<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(servicioListas.getListaTipoDocumento()))" result="viewScope.listaTipoDocSolicitante"/>
-	<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(servicioListas.getListaTipoAreaSolicitud()))" result="viewScope.listaAreaInicial"/>
-	<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(servicioListas.getListaManzanaMunicipal()))" result="viewScope.listaManzanaMunicipal"/>
-	<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteCategoriaATO(servicioListas.getListaCategoria()))" result="viewScope.listaTipoUso"/>
-	<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(servicioListas.getListaTipoEdificacion()))" result="viewScope.listaTipoEdificacion"/>
-	<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteProvinciasATO(myServicioFiltrarListas.filtrarListadoProvincias(0)))" result="viewScope.listaProvinciaSF"/>
-	<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(servicioListas.getListaDiametroConagua()))" result="viewScope.listaDiametroConAgua"/>
-	<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(servicioListas.getListaDiametroCodesa()))" result="viewScope.listaDiametroConDesa"/>
-	<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteZonalATO(listas.obtenerListaZonales()))" result="viewScope.listaZonales"/>
-	<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(servicioListas.getListaDocumentosAdjuntosFactibilidad()))" result="viewScope.listaDocumentosAdjuntosOriginal"/>
-	<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(servicioListas.getListaConexionEspecial()))" result="viewScope.listaConexionEspecial"/>
-	<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(servicioListas.getListaSituacionPredioMac()))" result="viewScope.listaSituacionPredioMac"/>
-	<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(servicioListas.getListaServicioSolPred()))" result="viewScope.listaServicioSolPred"/>
-	<evaluate expression="myServicioParametros.getIgv().toString()" result="viewScope.igv"/>
-	</on-entry>
-	<transition on="atras" to="ingresarSolicitudServicioFactInicialMac"/>
+		<on-entry>
+			<evaluate expression="requestParameters.id_provincia" result="viewScope.idProvincia"/>
+			<evaluate expression="requestParameters.id_distrito" result="viewScope.idDistrito"/>
+			<evaluate expression="requestParameters.provincia" result="viewScope.provincia"/>
+			<evaluate expression="requestParameters.distrito" result="viewScope.distrito"/>
+			<evaluate expression="myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(servicioListas.getListaDocumentosAdjuntosFactibilidad())" result="viewScope.listaDocumentosAdjuntos"/>
+			<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteProvinciasATO(myServicioFiltrarListas.filtrarListadoProvincias(0)))" result="viewScope.listaProvinciaSF"/>
+			<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(servicioListas.getListaTipoDocumento()))" result="viewScope.listaTipoDocSolicitante"/>
+			<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(servicioListas.getListaTipoAreaSolicitud()))" result="viewScope.listaAreaInicial"/>
+			<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(servicioListas.getListaManzanaMunicipal()))" result="viewScope.listaManzanaMunicipal"/>
+			<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteCategoriaATO(servicioListas.getListaCategoria()))" result="viewScope.listaTipoUso"/>
+			<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(servicioListas.getListaTipoEdificacion()))" result="viewScope.listaTipoEdificacion"/>
+			<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteProvinciasATO(myServicioFiltrarListas.filtrarListadoProvincias(0)))" result="viewScope.listaProvinciaSF"/>
+			<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(servicioListas.getListaDiametroConagua()))" result="viewScope.listaDiametroConAgua"/>
+			<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(servicioListas.getListaDiametroCodesa()))" result="viewScope.listaDiametroConDesa"/>
+			<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteZonalATO(listas.obtenerListaZonales()))" result="viewScope.listaZonales"/>
+			<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(servicioListas.getListaDocumentosAdjuntosFactibilidad()))" result="viewScope.listaDocumentosAdjuntosOriginal"/>
+			<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(servicioListas.getListaConexionEspecial()))" result="viewScope.listaConexionEspecial"/>
+			<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(servicioListas.getListaSituacionPredioMac()))" result="viewScope.listaSituacionPredioMac"/>
+			<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(servicioListas.getListaServicioSolPred()))" result="viewScope.listaServicioSolPred"/>
+			<evaluate expression="myServicioParametros.getIgv().toString()" result="viewScope.igv"/>
+		</on-entry>
+		<transition on="atras" to="ingresarSolicitudServicioFactInicialMac"/>
 	</view-state>
+	
 	<view-state id="ingresarSolicitudServicioColateral" view="mac_ingresoSolicitudServicioColateral.jsp">
-	<on-entry>          
-	<evaluate expression="requestParameters.id_provincia" result="viewScope.idProvincia"/>
-	<evaluate expression="requestParameters.id_distrito" result="viewScope.idDistrito"/>
-	<evaluate expression="requestParameters.provincia" result="viewScope.provincia"/>
-	<evaluate expression="requestParameters.distrito" result="viewScope.distrito"/>
-	<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteProvinciasATO(myServicioFiltrarListas.filtrarListadoProvincias(0)))" result="viewScope.listaProvinciaSF"/>
-	<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(servicioListas.getListaTipoDocumento()))" result="viewScope.listaTipoDocSolicitante"/>
-	<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(servicioListas.getListaTipoAreaSolicitud()))" result="viewScope.listaAreaInicial"/>
-	<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(servicioListas.getListaManzanaMunicipal()))" result="viewScope.listaManzanaMunicipal"/>
-	<evaluate expression="myServicioParametros.getIgv().toString()" result="viewScope.igv"/>
-	</on-entry>
-	<transition on="atras" to="ingresarSolicitudServicioColateralInicialMac"/>
+		<on-entry>
+			<evaluate expression="requestParameters.id_provincia" result="viewScope.idProvincia"/>
+			<evaluate expression="requestParameters.id_distrito" result="viewScope.idDistrito"/>
+			<evaluate expression="requestParameters.provincia" result="viewScope.provincia"/>
+			<evaluate expression="requestParameters.distrito" result="viewScope.distrito"/>
+			<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteProvinciasATO(myServicioFiltrarListas.filtrarListadoProvincias(0)))" result="viewScope.listaProvinciaSF"/>
+			<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(servicioListas.getListaTipoDocumento()))" result="viewScope.listaTipoDocSolicitante"/>
+			<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(servicioListas.getListaTipoAreaSolicitud()))" result="viewScope.listaAreaInicial"/>
+			<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(servicioListas.getListaManzanaMunicipal()))" result="viewScope.listaManzanaMunicipal"/>
+			<evaluate expression="myServicioParametros.getIgv().toString()" result="viewScope.igv"/>
+		</on-entry>
+		<transition on="atras" to="ingresarSolicitudServicioColateralInicialMac"/>
 	</view-state>
 	
 	<view-state id="ingresarSolicitudServicioSinCosto" view="mac_ingresoSolicitudServicioSinCosto.jsp">
@@ -2667,48 +2717,51 @@
 	</view-state>
 	
 	<action-state id="docSumRegNot">
-	<evaluate expression="myServicioSubida.subirFicheroMasivoSumNotificaciones(subirFicheroSum)"/>
-	<transition to="registrarNotificacionesCAS"/>
+		<evaluate expression="myServicioSubida.subirFicheroMasivoSumNotificaciones(subirFicheroSum)"/>
+		<transition to="registrarNotificacionesCAS"/>
 	</action-state>
+	
 	<view-state id="generarArchivoCargaTrabajoCAS" view="cas_generarArchivoCargaTrabajo.jsp">
-	<on-entry>
-	<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(servicioListas.getListaAreaComercialCAS()))" result="viewScope.listaSistemasCAS"/>
-	<evaluate expression="myDelegateMedicion.obtenerPeriodoActual()" result="viewScope.periodoActual"/>
-	<evaluate expression="myServicioFiltrarListas.filtrarListadoProvincias(flowScope.usuarioProvincia)" result="viewScope.listaProvincias"/>
-	<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteProvinciasATO(viewScope.listaProvincias))" result="viewScope.listaProvinciasUsuario"/>
-	<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(servicioListas.getListaAnio()))" result="viewScope.listaAnio"/>
-	<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(servicioListas.getListaMes()))" result="viewScope.listaMes"/>
-	<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(servicioListas.getListaTipoServiceCAS()))" result="viewScope.listaTipoServiceCAS"/>
-	<evaluate expression="myFiltro.getListaAccionesOcurrenciaCAS(-1)" result ="viewScope.listaAccionesOcurrenciasCAS"/>            
-	</on-entry>
-	<transition on="accionReiniciarPrevioCargaTRabajo" to="generarArchivoCargaTrabajoCAS"/>
+		<on-entry>
+			<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(servicioListas.getListaAreaComercialCAS()))" result="viewScope.listaSistemasCAS"/>
+			<evaluate expression="myDelegateMedicion.obtenerPeriodoActual()" result="viewScope.periodoActual"/>
+			<evaluate expression="myServicioFiltrarListas.filtrarListadoProvincias(flowScope.usuarioProvincia)" result="viewScope.listaProvincias"/>
+			<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteProvinciasATO(viewScope.listaProvincias))" result="viewScope.listaProvinciasUsuario"/>
+			<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(servicioListas.getListaAnio()))" result="viewScope.listaAnio"/>
+			<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(servicioListas.getListaMes()))" result="viewScope.listaMes"/>
+			<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(servicioListas.getListaTipoServiceCAS()))" result="viewScope.listaTipoServiceCAS"/>
+			<evaluate expression="myFiltro.getListaAccionesOcurrenciaCAS(-1)" result ="viewScope.listaAccionesOcurrenciasCAS"/>
+		</on-entry>
+		<transition on="accionReiniciarPrevioCargaTRabajo" to="generarArchivoCargaTrabajoCAS"/>
 	</view-state>
+	
 	<view-state id="consultarCargaTrabajoCAS" view="cas_consultarCargaTrabajo.jsp">
-	<on-entry>
-	<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(servicioListas.getListaAreaComercialCAS()))" result="viewScope.listaSistemasCAS"/>
-	<evaluate expression="myDelegateMedicion.obtenerPeriodoActual()" result="viewScope.periodoActual"/>
-	<evaluate expression="myServicioFiltrarListas.filtrarListadoProvincias(flowScope.usuarioProvincia)" result="viewScope.listaProvincias"/>
-	<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteProvinciasATO(viewScope.listaProvincias))" result="viewScope.listaProvinciasUsuario"/>
-	<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(servicioListas.getListaAnio()))" result="viewScope.listaAnio"/>
-	<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(servicioListas.getListaMes()))" result="viewScope.listaMes"/>
-	<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(servicioListas.getListaTipoServiceCAS()))" result="viewScope.listaTipoServiceCAS"/>
-	<evaluate expression="myFiltro.getListaAccionesOcurrenciaCAS(-1)" result ="viewScope.listaAccionesOcurrenciasCAS"/>
-	</on-entry>
-	<transition on="accionReiniciarPrevioCargaTRabajo" to="generarArchivoCargaTrabajoCAS"/>
+		<on-entry>
+			<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(servicioListas.getListaAreaComercialCAS()))" result="viewScope.listaSistemasCAS"/>
+			<evaluate expression="myDelegateMedicion.obtenerPeriodoActual()" result="viewScope.periodoActual"/>
+			<evaluate expression="myServicioFiltrarListas.filtrarListadoProvincias(flowScope.usuarioProvincia)" result="viewScope.listaProvincias"/>
+			<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteProvinciasATO(viewScope.listaProvincias))" result="viewScope.listaProvinciasUsuario"/>
+			<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(servicioListas.getListaAnio()))" result="viewScope.listaAnio"/>
+			<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(servicioListas.getListaMes()))" result="viewScope.listaMes"/>
+			<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(servicioListas.getListaTipoServiceCAS()))" result="viewScope.listaTipoServiceCAS"/>
+			<evaluate expression="myFiltro.getListaAccionesOcurrenciaCAS(-1)" result ="viewScope.listaAccionesOcurrenciasCAS"/>
+		</on-entry>
+		<transition on="accionReiniciarPrevioCargaTRabajo" to="generarArchivoCargaTrabajoCAS"/>
 	</view-state>
+	
 	<view-state id="seguimientoCargaTrabajoCAS" view="cas_seguimientoCargaTrabajo.jsp">
-	<on-entry>
-	<evaluate expression="myServicioFiltrarListas.filtrarListadoProvincias(flowScope.usuarioProvincia)" result="viewScope.listaProvincias"/>
-	<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteProvinciasATO(viewScope.listaProvincias))" result="viewScope.listaProvinciasUsuario"/>
-	<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(servicioListas.getListaAreaComercialCAS()))" result="viewScope.listaSistemasCAS"/>
-	<evaluate expression="myFiltro.getListaAccionesOcurrenciaCAS(-1)" result ="viewScope.listaAccionesOcurrenciasCAS"/>
-	<set name="viewScope.idProvinciaBusq" value="requestParameters.idProvinciaBusq"/>
-	<set name="viewScope.idDistritoBusq" value="requestParameters.idDistritoBusq"/>
-	<set name="viewScope.idArea" value="requestParameters.idArea"/>
-	<set name="viewScope.idAccion" value="requestParameters.idAccion"/>
-	<set name="viewScope.fecha" value="requestParameters.fecha"/>
-	</on-entry>
-	<transition on="detallar" to="detallarSegCargaTrabajo"/>
+		<on-entry>
+			<evaluate expression="myServicioFiltrarListas.filtrarListadoProvincias(flowScope.usuarioProvincia)" result="viewScope.listaProvincias"/>
+			<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteProvinciasATO(viewScope.listaProvincias))" result="viewScope.listaProvinciasUsuario"/>
+			<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(servicioListas.getListaAreaComercialCAS()))" result="viewScope.listaSistemasCAS"/>
+			<evaluate expression="myFiltro.getListaAccionesOcurrenciaCAS(-1)" result ="viewScope.listaAccionesOcurrenciasCAS"/>
+			<set name="viewScope.idProvinciaBusq" value="requestParameters.idProvinciaBusq"/>
+			<set name="viewScope.idDistritoBusq" value="requestParameters.idDistritoBusq"/>
+			<set name="viewScope.idArea" value="requestParameters.idArea"/>
+			<set name="viewScope.idAccion" value="requestParameters.idAccion"/>
+			<set name="viewScope.fecha" value="requestParameters.fecha"/>
+		</on-entry>
+		<transition on="detallar" to="detallarSegCargaTrabajo"/>
 	</view-state>
 	
 	<view-state id="detallarSegCargaTrabajo" view="cas_detalleSegCargaTrabajo.jsp">
@@ -2817,42 +2870,45 @@
 	</view-state>
 	
 	<view-state id="consultarCriticasLecturasRutasLectura" view="med_consultarSeguimientoCriticasSector.jsp">
-	<on-entry>
-	<evaluate expression="myServicioFiltrarListas.filtrarListadoProvincias(flowScope.usuarioProvincia)" result="viewScope.listaProvincias"/>
-	<evaluate expression="myDelegateMedicion.obtenerPeriodoActual()" result="viewScope.periodoActual"/>
-	<evaluate expression="myDelegateMedicion.isAbiertoPeriodoActual()" result="viewScope.isAbiertoPeriodoActual"/>
+		<on-entry>
+			<evaluate expression="myServicioFiltrarListas.filtrarListadoProvincias(flowScope.usuarioProvincia)" result="viewScope.listaProvincias"/>
+			<evaluate expression="myDelegateMedicion.obtenerPeriodoActual()" result="viewScope.periodoActual"/>
+			<evaluate expression="myDelegateMedicion.isAbiertoPeriodoActual()" result="viewScope.isAbiertoPeriodoActual"/>
+			<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteProvinciasATO(viewScope.listaProvincias))" result="viewScope.listaProvinciasUsuario"/>
+			<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(servicioListas.getListaAnio()))" result="viewScope.listaAnio"/>
+			<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(servicioListas.getListaMes()))" result="viewScope.listaMes"/>
+		</on-entry>
+		<transition on="*" to="cerrarSesion"/>
+	</view-state>
 	
-	<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteProvinciasATO(viewScope.listaProvincias))" result="viewScope.listaProvinciasUsuario"/>
-	<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(servicioListas.getListaAnio()))" result="viewScope.listaAnio"/>
-	<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(servicioListas.getListaMes()))" result="viewScope.listaMes"/>
-	</on-entry>
-	<transition on="*" to="cerrarSesion"/>
-	</view-state>
 	<view-state id="consultarSeguimientoCriticasLecturasSuministro" view="med_seguimientoCriticasSuministro.jsp">
-	<on-entry>
-	<evaluate expression="myDelegateMedicion.obtenerPeriodoActual()" result="viewScope.periodoActual"/>
-	<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(servicioListas.getListaAnio()))" result="viewScope.listaAnio"/>
-	<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(servicioListas.getListaMes()))" result="viewScope.listaMes"/>
-	<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteProvinciasATO(myServicioFiltrarListas.filtrarListadoProvincias(flowScope.usuarioProvincia)))" result="viewScope.listaProvinciasPredio_SCS_Med"/>
-	</on-entry>
-	<transition on="*" to="cerrarSesion"/>
+		<on-entry>
+			<evaluate expression="myDelegateMedicion.obtenerPeriodoActual()" result="viewScope.periodoActual"/>
+			<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(servicioListas.getListaAnio()))" result="viewScope.listaAnio"/>
+			<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(servicioListas.getListaMes()))" result="viewScope.listaMes"/>
+			<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteProvinciasATO(myServicioFiltrarListas.filtrarListadoProvincias(flowScope.usuarioProvincia)))" result="viewScope.listaProvinciasPredio_SCS_Med"/>
+		</on-entry>
+		<transition on="*" to="cerrarSesion"/>
 	</view-state>
+	
 	<view-state id="secuenciarSuministros" view="cat_secuenciarSuministros.jsp">
-	<transition on="*" to="cerrarSesion"/>
+		<transition on="*" to="cerrarSesion"/>
 	</view-state>
+	
 	<view-state id="rutaRepartoSuministro" view="cat_rutaRepartoSuministros.jsp">
-	<transition on="*" to="cerrarSesion"/>
+		<transition on="*" to="cerrarSesion"/>
 	</view-state>
+	
 	<view-state id="consultarConsumos" view="med_Consulta_Consumos.jsp">
-	<on-entry>
-	<evaluate expression="myDelegateMedicion.isAbiertoPeriodoActual()" result="viewScope.isAbiertoPeriodoActual"/>
-	<evaluate expression="myServicioFiltrarListas.filtrarListadoProvincias(flowScope.usuarioProvincia)" result="viewScope.listaProvincias"/>
-	<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteProvinciasATO(viewScope.listaProvincias))" result="viewScope.listaProvinciasUsuario"/>
-	<evaluate expression="myDelegateMedicion.obtenerPeriodoActual()" result="viewScope.periodoActual"/>
-	<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(servicioListas.getListaAnio()))" result="viewScope.listaAnio"/>
-	<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(servicioListas.getListaMes()))" result="viewScope.listaMes"/>
-	</on-entry>
-	<transition on="*" to="cerrarSesion"/>
+		<on-entry>
+			<evaluate expression="myDelegateMedicion.isAbiertoPeriodoActual()" result="viewScope.isAbiertoPeriodoActual"/>
+			<evaluate expression="myServicioFiltrarListas.filtrarListadoProvincias(flowScope.usuarioProvincia)" result="viewScope.listaProvincias"/>
+			<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteProvinciasATO(viewScope.listaProvincias))" result="viewScope.listaProvinciasUsuario"/>
+			<evaluate expression="myDelegateMedicion.obtenerPeriodoActual()" result="viewScope.periodoActual"/>
+			<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(servicioListas.getListaAnio()))" result="viewScope.listaAnio"/>
+			<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(servicioListas.getListaMes()))" result="viewScope.listaMes"/>
+		</on-entry>
+		<transition on="*" to="cerrarSesion"/>
 	</view-state>
 	
 	<view-state id="consultarConsumosElevados" view="med_Consulta_Aviso_Consumos_Elevados.jsp">
@@ -4109,61 +4165,67 @@
 	</view-state>
 	
 	<view-state id="nuevoServicioDetalle" view="mac_mantenimientoServicioDetalle.jsp">
-	<on-entry>
-	<set name="viewScope.numServicio" value="null"/>
-	<evaluate expression="null" result="viewScope.servicio"/>
-	<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(servicioListas.getListaTipoAreaSolicitud()))" result="viewScope.listaTipoAreaSolicitud"/>
-	<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(servicioListas.getListaTipoCliente()))" result="viewScope.listaTipoCliente"/>
-	<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(servicioListas.getListaTipoServicio()))" result="viewScope.listaTipoServicio"/>
-	<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(servicioListas.getListaUnidadMedida()))" result="viewScope.listaTipoUnidadMedida"/>
-	<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteConceptosATO(administrarTablasBusinessFacturacion.buscarTodosTbConceptos()))" result="viewScope.listaConceptos"/>
-	<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.listaTipoClaseActividadServATO())" result="viewScope.listaTipoClaseActividadServicio"/>
-	</on-entry>    
-	<transition on="accionAdministrarServicioAtras" to="administrarServicio"/>
+		<on-entry>
+			<set name="viewScope.numServicio" value="null"/>
+			<evaluate expression="null" result="viewScope.servicio"/>
+			<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(servicioListas.getListaTipoAreaSolicitud()))" result="viewScope.listaTipoAreaSolicitud"/>
+			<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(servicioListas.getListaTipoCliente()))" result="viewScope.listaTipoCliente"/>
+			<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(servicioListas.getListaTipoServicio()))" result="viewScope.listaTipoServicio"/>
+			<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(servicioListas.getListaUnidadMedida()))" result="viewScope.listaTipoUnidadMedida"/>
+			<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteConceptosATO(administrarTablasBusinessFacturacion.buscarTodosTbConceptos()))" result="viewScope.listaConceptos"/>
+			<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.listaTipoClaseActividadServATO())" result="viewScope.listaTipoClaseActividadServicio"/>
+		</on-entry>
+		<transition on="accionAdministrarServicioAtras" to="administrarServicio"/>
 	</view-state>
+	
 	<view-state id="administrarMedioProbatorio" view="mac_mantenimientoMediosProbatorios.jsp" >
-	<on-entry>
-	<evaluate expression="listas.obtenerListaMediosProbatorios()" result="viewScope.listaMediosProbatorios"/>
-	</on-entry>   
-	<transition on="accionAdministrarMedioProbatorioDetalle"  to="administrarMedioProbatorioDetalle"/>
+		<on-entry>
+			<evaluate expression="listas.obtenerListaMediosProbatorios()" result="viewScope.listaMediosProbatorios"/>
+		</on-entry>
+		<transition on="accionAdministrarMedioProbatorioDetalle"  to="administrarMedioProbatorioDetalle"/>
 	</view-state>
+	
 	<view-state id="administrarMedioProbatorioDetalle" view="mac_mantenimientoMedioProbatorioDetalle.jsp">
-	<on-entry>
-	<set name="viewScope.idMedioProbatorio" value="requestParameters.idMedioProbatorio" />
-	<set name="viewScope.descripcionMedio" value="requestParameters.descripcionMedio" />
-	<set name="viewScope.responsableMedio" value="requestParameters.responsableMedio"/>
-	</on-entry>
-	<transition on="atras" to="administrarMedioProbatorio"/>
-	<transition on="accionNuevoMantMedioProbatorio" to="administrarMedioProbatorioDetalle"/>
+		<on-entry>
+			<set name="viewScope.idMedioProbatorio" value="requestParameters.idMedioProbatorio" />
+			<set name="viewScope.descripcionMedio" value="requestParameters.descripcionMedio" />
+			<set name="viewScope.responsableMedio" value="requestParameters.responsableMedio"/>
+		</on-entry>
+		<transition on="atras" to="administrarMedioProbatorio"/>
+		<transition on="accionNuevoMantMedioProbatorio" to="administrarMedioProbatorioDetalle"/>
 	</view-state>
+	
 	<view-state id="administrarNotificadores" view="mac_mantenimientoNotificadores.jsp">
-	<on-entry>
-	<evaluate expression="myDelegateMAC.buscarTodosNotificadores_TO()" result="viewScope.listaNotificadores" />
-	</on-entry>
-	<transition on="accionMostrarNotificadorDetalle" to="mostrarNotificadorDetalle"/>
-	</view-state>     
+		<on-entry>
+			<evaluate expression="myDelegateMAC.buscarTodosNotificadores_TO()" result="viewScope.listaNotificadores" />
+		</on-entry>
+		<transition on="accionMostrarNotificadorDetalle" to="mostrarNotificadorDetalle"/>
+	</view-state>
+	
 	<view-state id="mostrarNotificadorDetalle" view="mac_mantenimientoNotificadoresDetalle.jsp">
-	<on-entry>
-	<evaluate expression="myDelegateMAC.buscarNotificador_TO(requestParameters.idTipoDocumentoT, requestParameters.idNotificador)" result="viewScope.notificador" />
-	<evaluate expression="myServicioFiltrarListas.filtrarListadoProvincias(flowScope.usuarioProvincia)" result="viewScope.listadoProvincias"/>
-	<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteProvinciasATO(viewScope.listadoProvincias))" result="viewScope.listaProvincias"/>
-	</on-entry>
-	<transition on="regresar" to="administrarNotificadores"/>
-	</view-state> 
+		<on-entry>
+			<evaluate expression="myDelegateMAC.buscarNotificador_TO(requestParameters.idTipoDocumentoT, requestParameters.idNotificador)" result="viewScope.notificador" />
+			<evaluate expression="myServicioFiltrarListas.filtrarListadoProvincias(flowScope.usuarioProvincia)" result="viewScope.listadoProvincias"/>
+			<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteProvinciasATO(viewScope.listadoProvincias))" result="viewScope.listaProvincias"/>
+		</on-entry>
+		<transition on="regresar" to="administrarNotificadores"/>
+	</view-state>
+	
 	<view-state id="mantenimientoProblemaResponsable" view="mac_mantenimientoProblemaResponsable.jsp">
-	<on-entry>
-	<evaluate expression="myDelegateMAC.buscarProblemasResponsablesTodos_TO()" result="viewScope.listaProblemaResponsable"/>
-	</on-entry> 
-	<transition on="accionMostrarProblemaResponsableDetalle" to="mostrarProblemaResponsableDetalle"/> 
-	</view-state>  
+		<on-entry>
+			<evaluate expression="myDelegateMAC.buscarProblemasResponsablesTodos_TO()" result="viewScope.listaProblemaResponsable"/>
+		</on-entry>
+		<transition on="accionMostrarProblemaResponsableDetalle" to="mostrarProblemaResponsableDetalle"/>
+	</view-state>
+	
 	<view-state id="mostrarProblemaResponsableDetalle" view="mac_mantenimientoProblemaResponsableDetalle.jsp">
-	<on-entry>
-	<evaluate expression="myDelegateMAC.buscarProblemaResponsable_TO(requestParameters.idCorrResponsable)" result="viewScope.responsable" />
-	<evaluate expression="myServicioFiltrarListas.filtrarListadoProvincias(flowScope.usuarioProvincia)" result="viewScope.listadoProvincias"/>
-	<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteProvinciasATO(viewScope.listadoProvincias))" result="viewScope.listaProvincias"/>
-	<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteTipoReclamoProblemaATO(reclamosBusiness.getListaProblema()))" result="viewScope.listaProblema"/>
-	</on-entry>
-	<transition on="regresar" to="mantenimientoProblemaResponsable"/>
+		<on-entry>
+			<evaluate expression="myDelegateMAC.buscarProblemaResponsable_TO(requestParameters.idCorrResponsable)" result="viewScope.responsable" />
+			<evaluate expression="myServicioFiltrarListas.filtrarListadoProvincias(flowScope.usuarioProvincia)" result="viewScope.listadoProvincias"/>
+			<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteProvinciasATO(viewScope.listadoProvincias))" result="viewScope.listaProvincias"/>
+			<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteTipoReclamoProblemaATO(reclamosBusiness.getListaProblema()))" result="viewScope.listaProblema"/>
+		</on-entry>
+		<transition on="regresar" to="mantenimientoProblemaResponsable"/>
 	</view-state>
 	
 	<view-state id="mantenimientoTasasMunicipales" view="mac_mantenimientoTasasMunicipales.jsp">
@@ -4375,16 +4437,18 @@
 	</view-state>
 	
 	<decision-state id="NuevoyCargaMovMe">
-	<if test="requestParameters.numMoviMeMov=='null' " then="esNuevoMovMe" />
-	<if test="requestParameters.numMoviMeMov!='-1' " then="esCargaMovMe" else="esNuevoMovMe"/>
+		<if test="requestParameters.numMoviMeMov=='null' " then="esNuevoMovMe" />
+		<if test="requestParameters.numMoviMeMov!='-1' " then="esCargaMovMe" else="esNuevoMovMe"/>
 	</decision-state>
+	
 	<action-state id="esCargaMovMe">
-	<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteMovimientoATO(miGestionDelegate.buscarMovimientoMedidor(myInt.parseInt(requestParameters.numMoviMeMov))))" result="flowScope.MiMovimiento" />
-	<transition to="movimientoMedidor" />
+		<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteMovimientoATO(miGestionDelegate.buscarMovimientoMedidor(myInt.parseInt(requestParameters.numMoviMeMov))))" result="flowScope.MiMovimiento" />
+		<transition to="movimientoMedidor" />
 	</action-state>
+	
 	<action-state id="esNuevoMovMe">
-	<set name="flowScope.MiMovimiento" value="''" />
-	<transition to="movimientoMedidor" />
+		<set name="flowScope.MiMovimiento" value="''" />
+		<transition to="movimientoMedidor" />
 	</action-state>
 	
 	<view-state id="pruebaContrastacionMasivo" view="cmed_pruebaContrastacionMasivo.jsp" >
@@ -4525,149 +4589,158 @@
 	</view-state>
 	
 	<view-state id="historicoMedidorCliente" view="cmed_historicoMedidorCliente.jsp">
-	<on-entry>
-	<evaluate expression="servicioListas.getListaMotivoHM()" result="viewScope.listaMotivoHM"/>
-	
-	<evaluate expression="servicioListas.getListaMantOperacion()" result="viewScope.listaMantOperacion"/>
-	<evaluate expression="servicioListas.getListaMaterialCajaAgua()" result="viewScope.listaTipoCaja"/>
-	<set name="viewScope.numInscripcionPreBuscar" value="requestParameters.numInscri"/>
-	</on-entry>
-	<transition on="adminHistMedidores" to="verificarAdminHist"/>
+		<on-entry>
+			<evaluate expression="servicioListas.getListaMotivoHM()" result="viewScope.listaMotivoHM"/>
+			<evaluate expression="servicioListas.getListaMantOperacion()" result="viewScope.listaMantOperacion"/>
+			<evaluate expression="servicioListas.getListaMaterialCajaAgua()" result="viewScope.listaTipoCaja"/>
+			<set name="viewScope.numInscripcionPreBuscar" value="requestParameters.numInscri"/>
+		</on-entry>
+		<transition on="adminHistMedidores" to="verificarAdminHist"/>
 	</view-state>
-	<decision-state id="verificarAdminHist" >
-	<if test="requestParameters.numDetalle=='null'" then="verificarAdminHist2" else="ventAdminActualizarHist" />
-	</decision-state>
-	<decision-state id="verificarAdminHist2" >
-	<if test="requestParameters.id=='null'" then="ventAdminNuevoHist" else="ventAdminNuevoHist2" />
-	</decision-state>
-	<view-state id="ventAdminNuevoHist" view="cmed_administrarHistoricoMedidor.jsp">
-	<on-entry>
-	<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(servicioListas.getListaMotivoHM()))" result="viewScope.listaMotivoHM"/>
-	<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(servicioListas.getListaTipoHistTipoMov()))" result="viewScope.listaTipoMovHM"/>
 	
-	<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(servicioListas.getListaMantOperacion()))" result="viewScope.listaMantOperacion"/>
-	<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(servicioListas.getListaMaterialCajaAgua()))" result="viewScope.listaTipoCaja"/>
-	<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(servicioListas.getListaUbicacionCajaAgua()))" result="viewScope.listaTipoUbicacionMedidor"/>
-	<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(servicioListas.getListaMarcoTapa()))" result="viewScope.listaEstadoCaja"/>
-	<set name="viewScope.numInscr" value="requestParameters.numInscri" />
-	<set name="viewScope.detalleHistMedidor" value="'null'" />
-	<set name="viewScope.numMedidor" value="requestParameters.id"/>
-	<set name="viewScope.nombreHC" value="requestParameters.nombreHC" />
-	<set name="viewScope.dirHC" value="requestParameters.direccionHC" />
-	<set name="viewScope.miTarea" value="requestParameters.miTarea" />
-	<set name="viewScope.ultimoTipoMov" value="requestParameters.ultimoTipoMov" />
-	</on-entry>
-	<transition on="regreHistMedidores" to="historicoMedidorCliente"/>
+	<decision-state id="verificarAdminHist" >
+		<if test="requestParameters.numDetalle=='null'" then="verificarAdminHist2" else="ventAdminActualizarHist" />
+	</decision-state>
+	
+	<decision-state id="verificarAdminHist2" >
+		<if test="requestParameters.id=='null'" then="ventAdminNuevoHist" else="ventAdminNuevoHist2" />
+	</decision-state>
+	
+	<view-state id="ventAdminNuevoHist" view="cmed_administrarHistoricoMedidor.jsp">
+		<on-entry>
+			<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(servicioListas.getListaMotivoHM()))" result="viewScope.listaMotivoHM"/>
+			<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(servicioListas.getListaTipoHistTipoMov()))" result="viewScope.listaTipoMovHM"/>
+			<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(servicioListas.getListaMantOperacion()))" result="viewScope.listaMantOperacion"/>
+			<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(servicioListas.getListaMaterialCajaAgua()))" result="viewScope.listaTipoCaja"/>
+			<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(servicioListas.getListaUbicacionCajaAgua()))" result="viewScope.listaTipoUbicacionMedidor"/>
+			<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(servicioListas.getListaMarcoTapa()))" result="viewScope.listaEstadoCaja"/>
+			<set name="viewScope.numInscr" value="requestParameters.numInscri" />
+			<set name="viewScope.detalleHistMedidor" value="'null'" />
+			<set name="viewScope.numMedidor" value="requestParameters.id"/>
+			<set name="viewScope.nombreHC" value="requestParameters.nombreHC" />
+			<set name="viewScope.dirHC" value="requestParameters.direccionHC" />
+			<set name="viewScope.miTarea" value="requestParameters.miTarea" />
+			<set name="viewScope.ultimoTipoMov" value="requestParameters.ultimoTipoMov" />
+		</on-entry>
+		<transition on="regreHistMedidores" to="historicoMedidorCliente"/>
 	</view-state>
 	
 	<view-state id="ventAdminNuevoHist2" view="cmed_administrarHistoricoMedidor.jsp">
-	<on-entry>
-	<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(servicioListas.getListaMotivoHM()))" result="viewScope.listaMotivoHM"/>
-	<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(servicioListas.getListaTipoHistTipoMov()))" result="viewScope.listaTipoMovHM"/>
-	<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(servicioListas.getListaMantOperacion()))" result="viewScope.listaMantOperacion"/>
-	<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(servicioListas.getListaMaterialCajaAgua()))" result="viewScope.listaTipoCaja"/>
-	<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(servicioListas.getListaUbicacionCajaAgua()))" result="viewScope.listaTipoUbicacionMedidor"/>
-	<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(servicioListas.getListaMarcoTapa()))" result="viewScope.listaEstadoCaja"/>
-	<set name="viewScope.numMedidor" value="requestParameters.id" />
-	<set name="viewScope.detalleHistMedidor" value="'null'" />
-	<set name="viewScope.numInscr" value="requestParameters.numInscri" />
-	<set name="viewScope.nombreHC" value="requestParameters.nombreHC" />
-	<set name="viewScope.dirHC" value="requestParameters.direccionHC" />
-	<set name="viewScope.miTarea" value="requestParameters.miTarea" />
-	<set name="viewScope.ultimoTipoMov" value="requestParameters.ultimoTipoMov" />
-	</on-entry>
-	<transition on="regreHistMedidores" to="historicoMedidorCliente"/>
+		<on-entry>
+			<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(servicioListas.getListaMotivoHM()))" result="viewScope.listaMotivoHM"/>
+			<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(servicioListas.getListaTipoHistTipoMov()))" result="viewScope.listaTipoMovHM"/>
+			<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(servicioListas.getListaMantOperacion()))" result="viewScope.listaMantOperacion"/>
+			<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(servicioListas.getListaMaterialCajaAgua()))" result="viewScope.listaTipoCaja"/>
+			<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(servicioListas.getListaUbicacionCajaAgua()))" result="viewScope.listaTipoUbicacionMedidor"/>
+			<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(servicioListas.getListaMarcoTapa()))" result="viewScope.listaEstadoCaja"/>
+			<set name="viewScope.numMedidor" value="requestParameters.id" />
+			<set name="viewScope.detalleHistMedidor" value="'null'" />
+			<set name="viewScope.numInscr" value="requestParameters.numInscri" />
+			<set name="viewScope.nombreHC" value="requestParameters.nombreHC" />
+			<set name="viewScope.dirHC" value="requestParameters.direccionHC" />
+			<set name="viewScope.miTarea" value="requestParameters.miTarea" />
+			<set name="viewScope.ultimoTipoMov" value="requestParameters.ultimoTipoMov" />
+		</on-entry>
+		<transition on="regreHistMedidores" to="historicoMedidorCliente"/>
 	</view-state>
 	
 	<view-state id="ventAdminActualizarHist" view="cmed_administrarHistoricoMedidor.jsp">
-	<on-entry>
-	<evaluate expression="servicioListas.getListaCondicion()" result="viewScope.listCondicion"/>
-	<evaluate expression="servicioListas.getListaCapacidad()" result="viewScope.listCapacidad"/>
-	<evaluate expression="servicioListas.getListaDiametro()" result="viewScope.listDiametro"/>
-	<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(servicioListas.getListaMotivoHM()))" result="viewScope.listaMotivoHM"/>
-	<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(servicioListas.getListaTipoHistTipoMov()))" result="viewScope.listaTipoMovHM"/>
-	<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(servicioListas.getListaMantOperacion()))" result="viewScope.listaMantOperacion"/>
-	<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(servicioListas.getListaMaterialCajaAgua()))" result="viewScope.listaTipoCaja"/>
-	<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(servicioListas.getListaUbicacionCajaAgua()))" result="viewScope.listaTipoUbicacionMedidor"/>
-	<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(servicioListas.getListaMarcoTapa()))" result="viewScope.listaEstadoCaja"/>
-	<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(viewScope.listCondicion))" result="viewScope.listaCondicion"/>
-	<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(viewScope.listCapacidad))" result="viewScope.listaCapacidad"/>
-	<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(viewScope.listDiametro))" result="viewScope.listaDiametro"/>
-	<set name="viewScope.numInscr" value="requestParameters.numInscri" />
-	<set name="viewScope.numDetalle" value="requestParameters.numDetalle" />
-	<set name="viewScope.nombreHC" value="requestParameters.nombreHC" />
-	<set name="viewScope.numMedidor" value="requestParameters.id"/>
-	<set name="viewScope.dirHC" value="requestParameters.direccionHC" />
-	<set name="viewScope.miTarea" value="requestParameters.miTarea" />
-	<set name="viewScope.ultimoTipoMov" value="requestParameters.ultimoTipoMov" />
-	<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteAdministrarHistoricoMedidor(miGestionDelegate.buscarTbDetalleClienteMedidor(myInt.parseInt(requestParameters.numDetalle)),viewScope.listCapacidad,viewScope.listDiametro,viewScope.listCondicion))" result="viewScope.detalleHistMedidor" />
-	</on-entry>
-	<transition on="regreHistMedidores" to="historicoMedidorCliente"/>
+		<on-entry>
+			<evaluate expression="servicioListas.getListaCondicion()" result="viewScope.listCondicion"/>
+			<evaluate expression="servicioListas.getListaCapacidad()" result="viewScope.listCapacidad"/>
+			<evaluate expression="servicioListas.getListaDiametro()" result="viewScope.listDiametro"/>
+			<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(servicioListas.getListaMotivoHM()))" result="viewScope.listaMotivoHM"/>
+			<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(servicioListas.getListaTipoHistTipoMov()))" result="viewScope.listaTipoMovHM"/>
+			<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(servicioListas.getListaMantOperacion()))" result="viewScope.listaMantOperacion"/>
+			<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(servicioListas.getListaMaterialCajaAgua()))" result="viewScope.listaTipoCaja"/>
+			<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(servicioListas.getListaUbicacionCajaAgua()))" result="viewScope.listaTipoUbicacionMedidor"/>
+			<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(servicioListas.getListaMarcoTapa()))" result="viewScope.listaEstadoCaja"/>
+			<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(viewScope.listCondicion))" result="viewScope.listaCondicion"/>
+			<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(viewScope.listCapacidad))" result="viewScope.listaCapacidad"/>
+			<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(viewScope.listDiametro))" result="viewScope.listaDiametro"/>
+			<set name="viewScope.numInscr" value="requestParameters.numInscri" />
+			<set name="viewScope.numDetalle" value="requestParameters.numDetalle" />
+			<set name="viewScope.nombreHC" value="requestParameters.nombreHC" />
+			<set name="viewScope.numMedidor" value="requestParameters.id"/>
+			<set name="viewScope.dirHC" value="requestParameters.direccionHC" />
+			<set name="viewScope.miTarea" value="requestParameters.miTarea" />
+			<set name="viewScope.ultimoTipoMov" value="requestParameters.ultimoTipoMov" />
+			<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteAdministrarHistoricoMedidor(miGestionDelegate.buscarTbDetalleClienteMedidor(myInt.parseInt(requestParameters.numDetalle)),viewScope.listCapacidad,viewScope.listDiametro,viewScope.listCondicion))" result="viewScope.detalleHistMedidor" />
+		</on-entry>
+		<transition on="regreHistMedidores" to="historicoMedidorCliente"/>
 	</view-state>
+	
 	<view-state id="medidorClienteSici" view="cmed_medidorClienteSici.jsp">
-	<on-entry>
-	<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteProvinciasATO(myServicioFiltrarListas.filtrarListadoProvincias(flowScope.usuarioProvincia)))" result="viewScope.listaProvincias"/>
-	</on-entry>
-	<transition on="*" to="cerrarSesion"/>
+		<on-entry>
+			<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteProvinciasATO(myServicioFiltrarListas.filtrarListadoProvincias(flowScope.usuarioProvincia)))" result="viewScope.listaProvincias"/>
+		</on-entry>
+		<transition on="*" to="cerrarSesion"/>
 	</view-state>
+	
 	<view-state id="gestionMedidores" view="cmed_gestionMedidores.jsp">
-	<on-entry>
-	<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteProvinciasATO(myServicioFiltrarListas.obtenerTodosProvincias(flowScope.usuarioProvincia)))" result="viewScope.listaProvincias"/>
-	<evaluate expression="myDelegateMedicion.obtenerPeriodoActual()" result="viewScope.periodoActual"/>
-	<set name="viewScope.idProvinciaBusq" value="requestParameters.idProvinciaBusq"/>
-	<set name="viewScope.idDistritoBusq" value="requestParameters.idDistritoBusq"/>
-	<set name="viewScope.idSectorBusq" value="requestParameters.idSectorBusq"/>
-	</on-entry>
-	<transition on="detallar" to="detallarGestionMedidores"/>
+		<on-entry>
+			<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteProvinciasATO(myServicioFiltrarListas.obtenerTodosProvincias(flowScope.usuarioProvincia)))" result="viewScope.listaProvincias"/>
+			<evaluate expression="myDelegateMedicion.obtenerPeriodoActual()" result="viewScope.periodoActual"/>
+			<set name="viewScope.idProvinciaBusq" value="requestParameters.idProvinciaBusq"/>
+			<set name="viewScope.idDistritoBusq" value="requestParameters.idDistritoBusq"/>
+			<set name="viewScope.idSectorBusq" value="requestParameters.idSectorBusq"/>
+		</on-entry>
+		<transition on="detallar" to="detallarGestionMedidores"/>
 	</view-state>
+	
 	<view-state id="detallarGestionMedidores" view="cmed_gestionMedidoresDetalle.jsp">
-	<on-entry>
-	<set name="viewScope.title" value="requestParameters.title"/>            
-	<set name="viewScope.descProvincia" value="requestParameters.descProvincia"/>
-	<set name="viewScope.descDistrito" value="requestParameters.descDistrito"/>
-	<set name="viewScope.descSector" value="requestParameters.descSector"/>
-	<set name="viewScope.descCategoria" value="requestParameters.descCategoria"/>
-	<set name="viewScope.nroConexiones" value="requestParameters.nroConexiones"/>
-	<set name="viewScope.idProvinciaBusq" value="requestParameters.idProvinciaBusq"/>
-	<set name="viewScope.idDistritoBusq" value="requestParameters.idDistritoBusq"/>
-	<set name="viewScope.idSectorBusq" value="requestParameters.idSectorBusq"/>
-	<evaluate expression="commonResource.toJSON(miGestionDelegate.obtenerDetalleGestionMedidores(requestParameters.idFiltro, viewScope.idProvinciaBusq,viewScope.idDistritoBusq,requestParameters.idSector,requestParameters.idCategoria))" result="viewScope.listaDetalles"/>
-	</on-entry>
-	<transition on="regresar" to="gestionMedidores"/>
+		<on-entry>
+			<set name="viewScope.title" value="requestParameters.title"/>            
+			<set name="viewScope.descProvincia" value="requestParameters.descProvincia"/>
+			<set name="viewScope.descDistrito" value="requestParameters.descDistrito"/>
+			<set name="viewScope.descSector" value="requestParameters.descSector"/>
+			<set name="viewScope.descCategoria" value="requestParameters.descCategoria"/>
+			<set name="viewScope.nroConexiones" value="requestParameters.nroConexiones"/>
+			<set name="viewScope.idProvinciaBusq" value="requestParameters.idProvinciaBusq"/>
+			<set name="viewScope.idDistritoBusq" value="requestParameters.idDistritoBusq"/>
+			<set name="viewScope.idSectorBusq" value="requestParameters.idSectorBusq"/>
+			<evaluate expression="commonResource.toJSON(miGestionDelegate.obtenerDetalleGestionMedidores(requestParameters.idFiltro, viewScope.idProvinciaBusq,viewScope.idDistritoBusq,requestParameters.idSector,requestParameters.idCategoria))" result="viewScope.listaDetalles"/>
+		</on-entry>
+		<transition on="regresar" to="gestionMedidores"/>
 	</view-state>
+	
 	<view-state id="planesMantenimiento" view="cmed_planesMantenimiento.jsp">
-	<on-entry>
-	<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(servicioListas.getListaTipoMantenimiento()))" result="viewScope.listaTipoMantenimiento"/>
-	<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(servicioListas.getListaAnio()))" result="viewScope.listaAnio"/>
-	<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(servicioListas.getListaMes()))" result="viewScope.listaMes"/>
-	</on-entry>
-	<transition on="generarPlanMantenimiento" to="verificaPlan"  />
-	<transition on="detallePlanMantenimiento" to="detallePlan"  />
+		<on-entry>
+			<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(servicioListas.getListaTipoMantenimiento()))" result="viewScope.listaTipoMantenimiento"/>
+			<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(servicioListas.getListaAnio()))" result="viewScope.listaAnio"/>
+			<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(servicioListas.getListaMes()))" result="viewScope.listaMes"/>
+		</on-entry>
+		<transition on="generarPlanMantenimiento" to="verificaPlan" />
+		<transition on="detallePlanMantenimiento" to="detallePlan" />
 	</view-state>
+	
 	<view-state id="detallePlan" view="cmed_planMantenimientoDetalle.jsp">
-	<on-entry>
-	<set name="viewScope.Num_Plan" value="requestParameters.numPlan" />
-	</on-entry>
-	<transition on="regresarPlanMantenimiento" to="planesMantenimiento"/>
+		<on-entry>
+			<set name="viewScope.Num_Plan" value="requestParameters.numPlan" />
+		</on-entry>
+		<transition on="regresarPlanMantenimiento" to="planesMantenimiento"/>
 	</view-state>
+	
 	<decision-state id="verificaPlan" >
-	<if test="requestParameters.tipoPlan=='01'" then="generarPlanMantenimientoPreventivo" else="generarPlanMantenimientoCorrectivo" />
+		<if test="requestParameters.tipoPlan=='01'" then="generarPlanMantenimientoPreventivo" else="generarPlanMantenimientoCorrectivo" />
 	</decision-state>
+	
 	<view-state id="generarPlanMantenimientoPreventivo" view="cmed_agenerarPlanManttoPrev.jsp">
-	<on-entry>
-	<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteProvinciasATO(myServicioFiltrarListas.filtrarListadoProvincias(flowScope.usuarioProvincia)))" result="viewScope.listaProvincias"/>
-	<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteCategoriaATO(servicioListas.getListaCategoria()))" result="viewScope.listaCategorias"/>
-	<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteMarcaATO(servicioListas.getListaMarca()))" result="flowScope.listaMarca"/>
-	<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(servicioListas.getListaDiametro()))" result="viewScope.listaDiametro"/>
-	</on-entry>
-	<transition on="regresarplanesMantenimiento" to="planesMantenimiento"/>
+		<on-entry>
+			<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteProvinciasATO(myServicioFiltrarListas.filtrarListadoProvincias(flowScope.usuarioProvincia)))" result="viewScope.listaProvincias"/>
+			<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteCategoriaATO(servicioListas.getListaCategoria()))" result="viewScope.listaCategorias"/>
+			<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteMarcaATO(servicioListas.getListaMarca()))" result="flowScope.listaMarca"/>
+			<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(servicioListas.getListaDiametro()))" result="viewScope.listaDiametro"/>
+		</on-entry>
+		<transition on="regresarplanesMantenimiento" to="planesMantenimiento"/>
 	</view-state>
+	
 	<view-state id="generarPlanMantenimientoCorrectivo" view="cmed_agenerarPlanManttoCorr.jsp">
-	<on-entry>
-	<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteCategoriaATO(servicioListas.getListaCategoria()))" result="viewScope.listaCategorias"/>
-	<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteProvinciasATO(myServicioFiltrarListas.filtrarListadoProvincias(flowScope.usuarioProvincia)))" result="viewScope.listaProvincias"/>
-	</on-entry>
-	<transition on="regresarplanesMantenimiento" to="planesMantenimiento"/>
+		<on-entry>
+			<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteCategoriaATO(servicioListas.getListaCategoria()))" result="viewScope.listaCategorias"/>
+			<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteProvinciasATO(myServicioFiltrarListas.filtrarListadoProvincias(flowScope.usuarioProvincia)))" result="viewScope.listaProvincias"/>
+		</on-entry>
+		<transition on="regresarplanesMantenimiento" to="planesMantenimiento"/>
 	</view-state>
 	
 	<view-state id="reportes" view="cmed_reportes.jsp">
@@ -4735,39 +4808,40 @@
 	</view-state>
 	
 	<view-state id="mantenimientoTablaParametros" view="ofin_mantenimiento_parametros.jsp">
-	<on-entry>
-	<set name="viewScope.idArea" value="requestParameters.idArea"/>
-	<evaluate expression="miDelegateFacturacion.buscarListaParametrosSistema(requestParameters.idArea)" result="viewScope.listadoParametros"/>
-	</on-entry>
-	<transition on="cargarAdminParametros"  to="AdminTablaParametros"/>
+		<on-entry>
+			<set name="viewScope.idArea" value="requestParameters.idArea"/>
+			<evaluate expression="miDelegateFacturacion.buscarListaParametrosSistema(requestParameters.idArea)" result="viewScope.listadoParametros"/>
+		</on-entry>
+		<transition on="cargarAdminParametros"  to="AdminTablaParametros"/>
 	</view-state>
-	<view-state id="mantenimientoTablaCartera" view="cob_mantenimientoCartera.jsp">
-	<on-entry>
-	<evaluate expression="commonResource.toJSON(listas.obtenerCartera_TO())" result="viewScope.listaCartera"/>
-	<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(servicioListas.getListaClaseUnidadUso()))" result="viewScope.listaClaseUU"/>
-	<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(servicioListas.getListaTipoCartera()))" result="viewScope.listaTipoCartera"/>
-	<evaluate  expression="commonResource.toJSON(listas.obtenerListaCategorias_E_TO())" result="viewScope.listaCategorias" />
-	</on-entry>
-	<!--        <transition on="cargarAdminCartera"  to="AdminTablaCartera"/>-->
-	</view-state>
-	<view-state id="administrarProcesosJudicial" view="cob_administracionProcesosJudiciales.jsp">
-	<on-entry>
-	<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(servicioListas.getListaTipoDocumento()))" result="viewScope.listaTipoDocumento"/>
-	</on-entry>
 	
+	<view-state id="mantenimientoTablaCartera" view="cob_mantenimientoCartera.jsp">
+		<on-entry>
+			<evaluate expression="commonResource.toJSON(listas.obtenerCartera_TO())" result="viewScope.listaCartera"/>
+			<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(servicioListas.getListaClaseUnidadUso()))" result="viewScope.listaClaseUU"/>
+			<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(servicioListas.getListaTipoCartera()))" result="viewScope.listaTipoCartera"/>
+			<evaluate  expression="commonResource.toJSON(listas.obtenerListaCategorias_E_TO())" result="viewScope.listaCategorias" />
+		</on-entry>
+	</view-state>
+	
+	<view-state id="administrarProcesosJudicial" view="cob_administracionProcesosJudiciales.jsp">
+		<on-entry>
+			<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(servicioListas.getListaTipoDocumento()))" result="viewScope.listaTipoDocumento"/>
+		</on-entry>
 	</view-state>
 	
 	<view-state id="asignarTasasCategoriasConvenios" view="cob_asignarTasasCategoriaConvenio.jsp">
-	<on-entry>
-	<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteCategoriaATO(servicioListas.getListaCategoria()))" result="viewScope.listaCategorias"/>
-	<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(servicioListas.getListaTipoConvenio()))" result="viewScope.listaTipoConvenio"/>
-	</on-entry>
+		<on-entry>
+			<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteCategoriaATO(servicioListas.getListaCategoria()))" result="viewScope.listaCategorias"/>
+			<evaluate expression="commonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteObjetoTipoATO(servicioListas.getListaTipoConvenio()))" result="viewScope.listaTipoConvenio"/>
+		</on-entry>
 	</view-state>
+	
 	<view-state id="mantenimientoTablaGrupo" view="cat_mantenimiento_grupos.jsp">
-	<on-entry>
-	<evaluate expression="listas.obtenerGrupos_TO(flowScope.usuarioProvincia,flowScope.usuarioDistrito)" result="viewScope.listadoGrupo"/>
-	</on-entry>
-	<transition on="cargarAdminGrupo"  to="adminTablaGrupo"/>
+		<on-entry>
+			<evaluate expression="listas.obtenerGrupos_TO(flowScope.usuarioProvincia,flowScope.usuarioDistrito)" result="viewScope.listadoGrupo"/>
+		</on-entry>
+		<transition on="cargarAdminGrupo"  to="adminTablaGrupo"/>
 	</view-state>
 	
 	<view-state id="adminTablaGrupo" view="cat_mantenimiento_grupo.jsp">

@@ -1084,11 +1084,18 @@ public class BussinessSuministro implements BussinessSuministroLocal {
     int idCorrRutaReparto = to_datosGuardarSuministro.getIdCorrRutaReparto();
     int numSecuenciaReparto = to_datosGuardarSuministro.getNumSecuenciaReparto();
     String observacionRutaReparto = to_datosGuardarSuministro.getObservacionRutaReparto();
-    String sql = "select * from f_secuenciar_reparto(?, ?, ?, ?)";
-    boolean valor = s.createNamedQuery(sql, Boolean.class).setParameter(0, idCorrRutaReparto)
-        .setParameter(1, numInscripcion).setParameter(2, numSecuenciaReparto)
-        .setParameter(3, (observacionRutaReparto == null ? "" : observacionRutaReparto))
-        .uniqueResult();
+    
+    String sql = """
+		select * from f_secuenciar_reparto(:idCorrRutaReparto, :numInscripcion, :numSecuenciaReparto, :observacionRutaReparto)
+		""";
+    
+    boolean valor = s.createNamedQuery(sql, Boolean.class)
+		.setParameter("idCorrRutaReparto", idCorrRutaReparto)
+		.setParameter("numInscripcion", numInscripcion)
+		.setParameter("numSecuenciaReparto", numSecuenciaReparto)
+		.setParameter("observacionRutaReparto", (observacionRutaReparto == null ? "" : observacionRutaReparto))
+		.uniqueResult();
+    
     ///boolean exito = this.administrarSuministroDAOLocal.guardaSecuenciaReparto(idCorrRutaReparto, numInscripcion, numSecuenciaReparto, observacionRutaReparto, idProvincia, idDistrito);
     TbRutaReparto tbRutaReparto = s.createQuery("from TbRutaReparto where idCorrRutaReparto = :id",
         TbRutaReparto.class).setParameter("id", idCorrRutaReparto).uniqueResult();
@@ -1113,10 +1120,18 @@ public class BussinessSuministro implements BussinessSuministroLocal {
     int idCorrRutaLectura = to_datosGuardarSuministro.getIdCorrRutaLectura();
     int numSecuenciaLectura = to_datosGuardarSuministro.getNumSecuenciaLectura();
     String observacionLectura = to_datosGuardarSuministro.getObservacionRutaLectura();
-    String sql = "select * from f_secuenciar_lecturas(?, ?, ?, ?)";
-    boolean valor = s.createNamedQuery(sql, Boolean.class).setParameter(0, idCorrRutaLectura)
-        .setParameter(1, numInscripcion).setParameter(2, numSecuenciaLectura)
-        .setParameter(3, (observacionLectura == null ? "" : observacionLectura)).uniqueResult();
+    
+	String sql = """
+		select * from f_secuenciar_lecturas(:idCorrRutaLectura, :numInscripcion, :numSecuenciaLectura, :observacionLectura)
+	""";
+	
+	boolean valor = s.createNamedQuery(sql, Boolean.class)
+	.setParameter("idCorrRutaLectura", idCorrRutaLectura)
+	.setParameter("numInscripcion", numInscripcion)
+	.setParameter("numSecuenciaLectura", numSecuenciaLectura)
+	.setParameter("observacionLectura", (observacionLectura == null ? "" : observacionLectura))
+	.uniqueResult();
+    
     //boolean exito = administrarPadronLecturasDAOLocal.guardaSecuenciaLectura(idCorrRutaLectura, numInscripcion, numSecuenciaLectura, observacionLectura);
     TbRutaLectura tbRutaLectura = s.createQuery("from TbRutaLectura where numCorrRutaLectura = :id",
         TbRutaLectura.class).setParameter("id", idCorrRutaLectura).uniqueResult();
@@ -1139,11 +1154,16 @@ public class BussinessSuministro implements BussinessSuministroLocal {
     Long numInscripcion = tbSuministro.getNumInscripcion();
     int idCorrRutaReparto = to_datosGuardarSuministro.getIdCorrRutaReparto();
     String observacionRutaReparto = to_datosGuardarSuministro.getObservacionRutaReparto();
-    String sql = "select * from sp_cat_secuenciar_reparto_automatico(?, ?, ?)";
+    
+    String sql = """
+    	select * from sp_cat_secuenciar_reparto_automatico(:idCorrRutaReparto, :numInscripcion, :observacionRutaReparto)""";
+    
     Integer numSecuenciaAsignada = s.createNamedQuery(sql, Integer.class)
-        .setParameter(0, idCorrRutaReparto).setParameter(1, numInscripcion)
-        .setParameter(2, (observacionRutaReparto == null ? "" : observacionRutaReparto))
-        .uniqueResult();
+		.setParameter("idCorrRutaReparto", idCorrRutaReparto)
+		.setParameter("numInscripcion", numInscripcion)
+		.setParameter("observacionRutaReparto", (observacionRutaReparto == null ? "" : observacionRutaReparto))
+		.uniqueResult();
+    
     ///boolean exito = this.administrarSuministroDAOLocal.guardaSecuenciaReparto(idCorrRutaReparto, numInscripcion, numSecuenciaReparto, observacionRutaReparto, idProvincia, idDistrito);
     TbRutaReparto tbRutaReparto = s.createQuery("from TbRutaReparto where idCorrRutaReparto = :id",
         TbRutaReparto.class).setParameter("id", idCorrRutaReparto).uniqueResult();
@@ -1167,10 +1187,16 @@ public class BussinessSuministro implements BussinessSuministroLocal {
     Long numInscripcion = tbSuministro.getNumInscripcion();
     int idCorrRutaLectura = to_datosGuardarSuministro.getIdCorrRutaLectura();
     String observacionLectura = to_datosGuardarSuministro.getObservacionRutaLectura();
-    String sql = "select * from sp_cat_secuenciar_lectura_automatico(?, ?, ?)";
+    
+    String sql = """
+		select * from sp_cat_secuenciar_lectura_automatico(:idCorrRutaLectura, :numInscripcion, :observacionLectura)""";
+    
     Integer numSecuenciaAsignada = s.createNamedQuery(sql, Integer.class)
-        .setParameter(0, idCorrRutaLectura).setParameter(1, numInscripcion)
-        .setParameter(2, (observacionLectura == null ? "" : observacionLectura)).uniqueResult();
+		.setParameter("idCorrRutaLectura", idCorrRutaLectura)
+		.setParameter("numInscripcion", numInscripcion)
+		.setParameter("observacionLectura", (observacionLectura == null ? "" : observacionLectura))
+		.uniqueResult();
+    
     //boolean exito = administrarPadronLecturasDAOLocal.guardaSecuenciaLectura(idCorrRutaLectura, numInscripcion, numSecuenciaLectura, observacionLectura);
     TbRutaLectura tbRutaLectura = s.createQuery("from TbRutaLectura where numCorrRutaLectura = :id",
         TbRutaLectura.class).setParameter("id", idCorrRutaLectura).uniqueResult();
@@ -1952,9 +1978,11 @@ public class BussinessSuministro implements BussinessSuministroLocal {
         //merge
         s.merge(tbConexionAgua);
         TbDetalleClienteMedidorHistorico tbDetalleClienteMedidorHistorico = s.createQuery(
-                "FROM TbDetalleClienteMedidorHistorico where numInscripcion = ? order by numDetalle desc",
-                TbDetalleClienteMedidorHistorico.class)
-            .setParameter(0, tbConexionAgua.getNumInscripcion()).uniqueResult();
+			"FROM TbDetalleClienteMedidorHistorico where numInscripcion = :numInscripcion order by numDetalle desc",
+			TbDetalleClienteMedidorHistorico.class)
+			.setParameter("numInscripcion", tbConexionAgua.getNumInscripcion())
+			.uniqueResult();
+        
         if (tbDetalleClienteMedidorHistorico != null) {
           TbClienteMedidorHistorico tbClienteMedidorHistorico = tbDetalleClienteMedidorHistorico.getTbClienteMedidorHistorico();
           if (tbClienteMedidorHistorico.getVigente()) {
@@ -5670,9 +5698,18 @@ public class BussinessSuministro implements BussinessSuministroLocal {
   public void verificarSaldoCuentaCorrienteSuministro(Session s, TbSuministro tbSuministro)
       throws ExceptionAdministrarSuministro {
 
-    TbCuentaCorrienteDetalle tbCuentaCorrienteDetalle = (TbCuentaCorrienteDetalle) s.createQuery(
-            "from TbCuentaCorrienteDetalle as o where o.tbCuentaCorriente.numInscripcion=? order by o.idCorrTbCuentaCorrienteDetalle desc limit 1")
-        .setParameter(0, tbSuministro.getNumInscripcion()).setMaxResults(1).uniqueResult();
+	  String hql = """
+	  		from TbCuentaCorrienteDetalle as o 
+	  		where o.tbCuentaCorriente.numInscripcion= :numInscripcion 
+	  		order by o.idCorrTbCuentaCorrienteDetalle 
+	  		desc limit 1
+  		""";
+	  
+    TbCuentaCorrienteDetalle tbCuentaCorrienteDetalle = (TbCuentaCorrienteDetalle) s.createQuery(hql)
+        .setParameter("numInscripcion", tbSuministro.getNumInscripcion())
+        .setMaxResults(1)
+        .uniqueResult();
+    
     if (tbCuentaCorrienteDetalle == null) {
       throw new ExceptionAdministrarSuministro(
           "NO EXISTE DETALLE DE CUENTA CORRIENTE DE SUMINISTRO Nro "
@@ -6503,9 +6540,11 @@ public class BussinessSuministro implements BussinessSuministroLocal {
     try {
       s = Sesion.getSesionComercial();
       desagueIndustrialInspeccion = s.createQuery(
-              "from TbDesagueIndustrialInspeccion as o where o.numInscripcion=? order by o.fechaRegistro desc limit 1",
-              TbDesagueIndustrialInspeccion.class).setParameter(0, num_inscripcion).setMaxResults(1)
-          .uniqueResult();
+			"from TbDesagueIndustrialInspeccion as o where o.numInscripcion= :numInscripcion order by o.fechaRegistro desc limit 1",
+			TbDesagueIndustrialInspeccion.class)
+			.setParameter("numInscripcion", num_inscripcion)
+			.setMaxResults(1)
+			.uniqueResult();
     } catch (Exception e) {
       throw e;
     } finally {
@@ -6875,8 +6914,9 @@ public class BussinessSuministro implements BussinessSuministroLocal {
     try {
       s = Sesion.getSesionComercial();
       dataUsuariosEmpresa = (DataUsuariosEmpresa) s.getNamedQuery(
-              "DataUsuariosEmpresa.getDataUsuariosEmpresabySuministro").setParameter(0, numSuministro)
-          .uniqueResult();
+		"DataUsuariosEmpresa.getDataUsuariosEmpresabySuministro")
+		.setParameter(0, numSuministro)
+		.uniqueResult();
     } finally {
       Sesion.cerrarSession(s);
     }
@@ -6891,9 +6931,14 @@ public class BussinessSuministro implements BussinessSuministroLocal {
     try {
       s = Sesion.getSesionComercial();
       listaDataUsuariosEmpresa = s.getNamedQuery(
-              "DataUsuariosEmpresa.getDataUsuariosEmpresabyCodCatastral").setParameter(0, idProvincia)
-          .setParameter(1, idDistrito).setParameter(2, idSector).setParameter(3, idManzana)
-          .setParameter(4, lote).setParameter(5, sublote).list();
+			"DataUsuariosEmpresa.getDataUsuariosEmpresabyCodCatastral")
+			.setParameter(0, idProvincia)
+			.setParameter(1, idDistrito)
+			.setParameter(2, idSector)
+			.setParameter(3, idManzana)
+			.setParameter(4, lote)
+			.setParameter(5, sublote)
+			.list();
     } finally {
       Sesion.cerrarSession(s);
     }
@@ -7064,8 +7109,9 @@ public class BussinessSuministro implements BussinessSuministroLocal {
             }
             if (numMesesAtrasado == 1) {
               Boolean suministroTieneConvenioActivo = s.createNativeQuery(
-                      "select * from f_suministro_tiene_convenio_activo_ignorar_encargatura(?);", Boolean.class)
-                  .setParameter(0, suministro.getNumInscripcion()).getSingleResult();
+                  "select * from f_suministro_tiene_convenio_activo_ignorar_encargatura(:numInscripcion);", Boolean.class)
+                  .setParameter("numInscripcion", suministro.getNumInscripcion())
+                  .getSingleResult();
               if (!suministroTieneConvenioActivo) {
                 throw new ExceptionAdministrarSuministro(
                     "EL SUMINISTRO NO PUEDE SER CONSIDERADO PARA CORTE PORQUE SÓLO TIENE UN RECIBO DEUDOR");
@@ -8524,9 +8570,11 @@ public class BussinessSuministro implements BussinessSuministroLocal {
   private void actualizarCamposFichaEnSisgeco(Session s, TbSuministro tbSuministro,
       TbFichaCatastral tbFicha, TbUsuario tbUsuario, Fecha now) {
     TbComportamientoComercial comportamientoComercial = new TbComportamientoComercial();
-    String sql = "select * from sp_actualizar_campos_ficha_en_sisgeco(?)";
-    String respuesta = (String) s.createNamedQuery(sql).setParameter(0, tbFicha.getIdCorrFicha())
-        .uniqueResult();
+    String sql = "select * from sp_actualizar_campos_ficha_en_sisgeco(:idCorrFicha)";
+    String respuesta = (String) s.createNamedQuery(sql)
+		.setParameter("idCorrFicha", tbFicha.getIdCorrFicha())
+		.uniqueResult();
+    
     comportamientoComercial.setDescripcion(
         "SE ACTUALIZARON DATOS EN SISGECO DESDE FICHA CATASTRAL Nro: " + tbFicha.getIdCorrFicha()
             + ", POR USUARIO " + tbUsuario.getIdUsuario() + " - " + tbUsuario.getNombreCalculado());
@@ -8590,8 +8638,14 @@ public class BussinessSuministro implements BussinessSuministroLocal {
   @Override
   public Boolean verificarSuministroEstaGeorreferenciado(Long numSuministro, Session s)
       throws Exception {
-    Boolean suministroEstaGeorreferenciado = s.createNativeQuery("select * from sp_cat_suministro_esta_georreferenciado(?);",
-            Boolean.class).setParameter(0, numSuministro).uniqueResult();
+    
+	  String sql = """
+	  		select * from sp_cat_suministro_esta_georreferenciado(:numSuministro);
+  		""";
+	  
+	  Boolean suministroEstaGeorreferenciado = s.createNativeQuery(sql, Boolean.class)
+    		.setParameter("numSuministro", numSuministro)
+    		.uniqueResult();
     return suministroEstaGeorreferenciado;
   }
 
@@ -9023,21 +9077,41 @@ public class BussinessSuministro implements BussinessSuministroLocal {
       consumoMin = ((consumoMin != null) ? consumoMin : -1);
       consumoMax = ((consumoMax != null) ? consumoMax : -1);
       numInscripcion = ((numInscripcion != null) ? numInscripcion : -1);
+      
       System.out.println(
           "...............-----idProvincia=" + idProvincia + "   idDistrito=" + idDistrito
               + "   codCiiu=" + codCiiu + "     idEstadoDesague=" + idEstadoDesague
               + "    consumoMi=" + consumoMin + "     consumoMax=" + consumoMax
               + "       numInscripcion=" + numInscripcion);
-      listaUsuarioPotencialesUnd = s.createNativeQuery(
-              "SELECT * FROM sp_vma_suministros_seleccion_potenciales_und(?,?,?,?,?,?,?,?,?,?)",
-              TO_UsuarioPotencialUnd.class).setParameter(0, tipoBusqueda)
-          .setParameter(1, numInscripcion).setParameter(2, idProvincia).setParameter(3, idDistrito)
-          .setParameter(4, idCategoria).setParameter(5, codCiiu).setParameter(6, consumoMin)
-          .setParameter(7, consumoMax).setParameter(8, idEstadoDesague).setParameter(9, direccion)
-          .getResultList();
-//            for (int i = 0; i < listaUsuarioPotencialesUnd.size(); i++) {
-//                listaUsuarioPotencialesUnd.get(i).setSeleccionar("NO");
-//            }
+      
+      String sql = """
+		SELECT * FROM sp_vma_suministros_seleccion_potenciales_und(
+			:tipoBusqueda,
+			:numInscripcion,
+			:idProvincia,
+			:idDistrito,
+			:idCategoria,
+			:codCiiu,
+			:consumoMin,
+			:consumoMax,
+			:idEstadoDesague,
+			:direccion
+		)
+		""";
+
+      listaUsuarioPotencialesUnd = s.createNativeQuery(sql, TO_UsuarioPotencialUnd.class)
+			.setParameter("tipoBusqueda", tipoBusqueda)
+			.setParameter("numInscripcion", numInscripcion)
+			.setParameter("idProvincia", idProvincia)
+			.setParameter("idDistrito", idDistrito)
+			.setParameter("idCategoria", idCategoria)
+			.setParameter("codCiiu", codCiiu)
+			.setParameter("consumoMin", consumoMin)
+			.setParameter("consumoMax", consumoMax)
+			.setParameter("idEstadoDesague", idEstadoDesague)
+			.setParameter("direccion", direccion)
+			.getResultList();
+      
       System.out.println("cantidad de usuarios = " + listaUsuarioPotencialesUnd.size());
     } catch (Exception e) {
       throw e;
@@ -9096,10 +9170,13 @@ public class BussinessSuministro implements BussinessSuministroLocal {
     try {
       s = Sesion.getSesionComercial();
       List<Object[]> resultados = s.createNativeQuery(
-              "SELECT * FROM f_obtener_sector_operacional_gis(?, ?)", Object[].class)
-          .setParameter(0, idProvincia)
-          .setParameter(1, idDistrito).getResultList();
-      lista = resultados.stream().map(fila -> new TO_Consulta((String) fila[0], (String) fila[1]))
+		  "SELECT * FROM f_obtener_sector_operacional_gis(:idProvincia, :idDistrito)", Object[].class)
+		  .setParameter("idProvincia", idProvincia)
+		  .setParameter("idDistrito", idDistrito)
+		  .getResultList();
+      lista = resultados
+		  .stream()
+		  .map(fila -> new TO_Consulta((String) fila[0], (String) fila[1]))
           .toList();
     } catch (Exception e) {
       System.out.println("EXCEPTION :::: " + e);

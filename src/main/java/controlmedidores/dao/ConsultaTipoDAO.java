@@ -79,7 +79,10 @@ public class ConsultaTipoDAO implements ConsultaTipoDAOLocal {
     @Override
     public TbObjetoTipo buscarObjetoTipo(Session session, String idTabla, String idObjeto) throws Exception {
         TbObjetoTipo tbObjetoTipo = null;
-        tbObjetoTipo = (TbObjetoTipo) session.createQuery("from TbObjetoTipo where tbObjetoTipoPK.idTablaTipo=? and tbObjetoTipoPK.idObjetoTipo=?").setParameter(0, idTabla).setParameter(1, idObjeto).uniqueResult();
+        tbObjetoTipo = (TbObjetoTipo) session.createQuery("from TbObjetoTipo where tbObjetoTipoPK.idTablaTipo=? and tbObjetoTipoPK.idObjetoTipo=?")
+    		.setParameter(0, idTabla)
+    		.setParameter(1, idObjeto)
+    		.uniqueResult();
         return tbObjetoTipo;
     }
 
@@ -95,7 +98,8 @@ public class ConsultaTipoDAO implements ConsultaTipoDAOLocal {
     @Override
     public List<TbModeloMarca> buscarListaTbModeloMarca(Session session, TbMarca tbMarca) throws Exception {
         List<TbModeloMarca> lista = null;
-        Query consulta = session.createQuery("from TbModeloMarca where tbModeloMarcaPK.idMarca=?").setParameter(0, tbMarca.getIdMarca().trim());
+        Query consulta = session.createQuery("from TbModeloMarca where tbModeloMarcaPK.idMarca=?")
+    		.setParameter(0, tbMarca.getIdMarca().trim());
         lista = consulta.list();
         return lista;
     }
@@ -121,7 +125,10 @@ public class ConsultaTipoDAO implements ConsultaTipoDAOLocal {
             idMedidor = tbMedidor.getIdMedidor();
             region = tbMedidor.getIdProvincia() == null ? 0 : tbMedidor.getIdProvincia();
         }
-        Query consulta = session.getNamedQuery("TableBeanBinding_Suministro.sp_cmed_getclientemedidor").setParameter(0, idMedidor.trim()).setParameter(1, region);
+        Query consulta = session.getNamedQuery("TableBeanBinding_Suministro.sp_cmed_getclientemedidor")
+    		.setParameter(0, idMedidor.trim())
+    		.setParameter(1, region);
+        
         TableBeanBinding_Suministro tbdetalle = (TableBeanBinding_Suministro) consulta.uniqueResult();
         if (tbdetalle != null) {
 
@@ -194,9 +201,15 @@ public class ConsultaTipoDAO implements ConsultaTipoDAOLocal {
     @Override
     public void actualizarSecuenciaLecturaHabilitada(Session s, long numInscripcion, boolean habilitada) throws ExceptionComercial, Exception {
         try {
-            Query query = s.createNativeQuery("update tb_secuencia_lectura set habilitada = ? where num_inscripcion = ?")
-        		.setParameter(0, habilitada)
-        		.setParameter(1, numInscripcion);
+            
+        	String sql = """
+    			update tb_secuencia_lectura set habilitada = :habilitada 
+    			where num_inscripcion = :numInscripcion
+    			""";
+        	
+        	Query query = s.createNativeQuery(sql)
+        		.setParameter("habilitada", habilitada)
+        		.setParameter("numInscripcion", numInscripcion);
             
             int executeUpdate = query.executeUpdate();
         } catch (Exception ec) {
@@ -213,7 +226,17 @@ public class ConsultaTipoDAO implements ConsultaTipoDAOLocal {
     @Override
     public List<TbMedidoresInoperativos> buscarMedidoresInoperativos(Session session, String idMedidor) throws Exception {
         List<TbMedidoresInoperativos> lista = null;
-        lista = session.createQuery("from TbMedidoresInoperativos a where a.tbMedidor.idMedidor=? order by a.idCorrMedidorInoperativo desc").setParameter(0, idMedidor).list();
+        
+        String hql = """
+        		from TbMedidoresInoperativos a 
+        		where a.tbMedidor.idMedidor= :idMedidor 
+        		order by a.idCorrMedidorInoperativo desc
+        		""";
+        
+        lista = session.createQuery(hql)
+    		.setParameter("idMedidor", idMedidor)
+    		.list();
+        
         return lista;
     }
     
@@ -221,13 +244,14 @@ public class ConsultaTipoDAO implements ConsultaTipoDAOLocal {
     public List<TO_Cliente_Nombre_Direccion> buscarClienteByNombreDireccion(Session session, int tipoBusqueda, String nombreCliente, String direccion) throws Exception {
         List<TO_Cliente_Nombre_Direccion> lista = new ArrayList<TO_Cliente_Nombre_Direccion>();
         try {
-            String sql;
-            sql = "select * from sp_getcliente(?,?,?)";
+            String sql = """
+        		select * from sp_getcliente(:tipoBusqueda, :nombreCliente, :direccion)
+        		""";
             
             Query q = session.createNativeQuery(sql)
-        		.setParameter(0, tipoBusqueda)
-        		.setParameter(1, nombreCliente)
-        		.setParameter(2, direccion)
+        		.setParameter("tipoBusqueda", tipoBusqueda)
+        		.setParameter("nombreCliente", nombreCliente)
+        		.setParameter("direccion", direccion)
         		.setResultTransformer(Transformers.aliasToBean(TO_Cliente_Nombre_Direccion.class));
             if (q.list() != null) {
                 lista = q.list();

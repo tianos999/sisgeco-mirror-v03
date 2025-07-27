@@ -691,8 +691,15 @@ public class BusinessUsuariosPotencialesVMA implements BusinessUsuariosPotencial
         TO_Desague_Industrial_Inspeccion tO_Desague_Industrial_Inspeccion = null;
         try {
             s = Sesion.getSesionComercial();
-            tbDesagueIndustrialInspeccion = (TbDesagueIndustrialInspeccion) s.createQuery("FROM TbDesagueIndustrialInspeccion as o WHERE o.numInscripcion=? ORDER BY o.idCorrDesagueIndustrialInspeccion DESC ")
-                    .setParameter(0, num_inscripcion)
+            
+            String hql = """
+            		FROM TbDesagueIndustrialInspeccion as o 
+            		WHERE o.numInscripcion = :numInscripcion 
+            		ORDER BY o.idCorrDesagueIndustrialInspeccion DESC
+            		""";
+            
+            tbDesagueIndustrialInspeccion = (TbDesagueIndustrialInspeccion) s.createQuery(" ")
+                    .setParameter("numInscripcion", num_inscripcion)
                     .setMaxResults(1)
                     .uniqueResult();
             tO_Desague_Industrial_Inspeccion = this.convierteTODesagueIndustrialInspeccion(tbDesagueIndustrialInspeccion);
@@ -710,8 +717,14 @@ public class BusinessUsuariosPotencialesVMA implements BusinessUsuariosPotencial
         TbDesagueIndustrialInspeccion tbDesagueIndustrialInspeccion = null;
         try {
             s = Sesion.getSesionComercial();
-            tbDesagueIndustrialInspeccion = (TbDesagueIndustrialInspeccion) s.createQuery("FROM TbDesagueIndustrialInspeccion t WHERE t.idCorrDesagueIndustrialInspeccion =?")
-                    .setParameter(0, idCorrInspeccionDesagueIndustrial)
+            
+            String hql = """
+            		FROM TbDesagueIndustrialInspeccion t 
+            		WHERE t.idCorrDesagueIndustrialInspeccion = :idCorrInspeccionDesagueIndustrial
+            		""";
+            
+            tbDesagueIndustrialInspeccion = (TbDesagueIndustrialInspeccion) s.createQuery(hql)
+                    .setParameter("idCorrInspeccionDesagueIndustrial", idCorrInspeccionDesagueIndustrial)
                     .setMaxResults(1)
                     .uniqueResult();
             if (tbDesagueIndustrialInspeccion == null) {
@@ -805,8 +818,9 @@ public class BusinessUsuariosPotencialesVMA implements BusinessUsuariosPotencial
             if (tbSuministro == null) {
                 throw new ExceptionComercial("SUMINISTRO NO ENCONTRADO");
             }
-            tbUsuarioPotencialInspeccionado = s.createQuery("FROM TbUsuarioPotencialInspeccionado t WHERE t.tbSuministro =? ")
-                    .setParameter(0, num_inscripcion).list();
+            tbUsuarioPotencialInspeccionado = s.createQuery("FROM TbUsuarioPotencialInspeccionado t WHERE t.tbSuministro = :numInscripcion")
+                    .setParameter("numInscripcion", num_inscripcion)
+                    .list();
             if (tbUsuarioPotencialInspeccionado == null) {
                 throw new ExceptionComercial("TOMA DE MUESTRA UND NO ENCONTRADO");
             }
@@ -904,7 +918,9 @@ public class BusinessUsuariosPotencialesVMA implements BusinessUsuariosPotencial
             tx = s.beginTransaction();
             tx.begin();
             fecha = (Date) s.createQuery("select * from acosta_obtener_fecha_solo_dias_habiles(?,?)")
-                    .setParameter(0, fechaInicio).setParameter(1, cantidadDias).uniqueResult();
+                    .setParameter("fechaInicio", fechaInicio)
+                    .setParameter(1, cantidadDias)
+                    .uniqueResult();
             if (fecha == null) {
                 throw new ExceptionComercial("ERROR LA FECHA NO SE ENCUENTRA REGISTRADA EN NUESTRO CALENDARIO");
             }
@@ -1077,7 +1093,10 @@ public class BusinessUsuariosPotencialesVMA implements BusinessUsuariosPotencial
                 throw new ExceptionComercial("SUMINISTRO NO ENCONTRADO");
             }
             // parametrizado para luego poder traer listas
-            tableBeanBinding_datosUserUND = (TableBeanBinding_datosUsuarioSuministroUND) s.getNamedQuery("TableBeanBinding_UsuarioUND.buscar_cliente_vma").setParameter(0, numInscripcion).uniqueResult();
+            tableBeanBinding_datosUserUND = (TableBeanBinding_datosUsuarioSuministroUND) s.getNamedQuery("TableBeanBinding_UsuarioUND.buscar_cliente_vma")
+        		.setParameter(0, numInscripcion)
+        		.uniqueResult();
+            
             if (tableBeanBinding_datosUserUND == null) {
                 throw new ExceptionComercial("SUMINISTRO NO ES UN USUARIO POTENCIAL");
             }
@@ -1148,7 +1167,8 @@ public class BusinessUsuariosPotencialesVMA implements BusinessUsuariosPotencial
             }
             //validando si ya ya se le ha registrado el corte
             tbupap = (TableBeanBinding_UndCorteReaperturaVMA) s.getNamedQuery("TableBeanBinding_UndCorteReaperturaVMA.spObtenerUsuarioCorteReapertura")
-                    .setParameter(0, idCorrUsuarioPotencial).uniqueResult();
+                    .setParameter(0, idCorrUsuarioPotencial)
+                    .uniqueResult();
             if (tbupap == null) {
                 throw new ExceptionComercial("EL UND NO CUMPLE LOS REQUERISITOS");
             }

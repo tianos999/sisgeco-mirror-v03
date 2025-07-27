@@ -119,7 +119,8 @@ public class AdministrarFactibilidadDAO implements AdministrarFactibilidadDAOLoc
     List<ca_TableBeanBinding_BuscarSolicitud_Fact> lista = null;
     try {
       lista = s.createNamedQuery("ca_TableBeanBinding_BuscarSolicitud_Fact.getdatosSolic_Fact",
-              ca_TableBeanBinding_BuscarSolicitud_Fact.class).setParameter(0, num_solicitud)
+              ca_TableBeanBinding_BuscarSolicitud_Fact.class)
+    		  .setParameter(0, num_solicitud)
           .getResultList();
     } catch (Exception e) {
       verlog.warn("AdministrarFactibilidadDAO-------->" + e.getMessage());
@@ -183,10 +184,10 @@ public class AdministrarFactibilidadDAO implements AdministrarFactibilidadDAOLoc
     List<ca_TableBeanBinding_materiales_Fact> lista = null;
     try {
       lista = s.createNamedQuery(
-              "ca_TableBeanBinding_materiales_Fact.getdatosMateriales_Fact",
-              ca_TableBeanBinding_materiales_Fact.class)
-          .setParameter(0, numSolicitud)
-          .getResultList();
+		  "ca_TableBeanBinding_materiales_Fact.getdatosMateriales_Fact",
+		  ca_TableBeanBinding_materiales_Fact.class)
+		  .setParameter(0, numSolicitud)
+		  .getResultList();
     } catch (Exception e) {
       verlog.warn("AdministrarFactibilidadDAO-------->" + e.getMessage());
       throw e;
@@ -203,8 +204,9 @@ public class AdministrarFactibilidadDAO implements AdministrarFactibilidadDAOLoc
     List<TbFactibilidadUu> lista = null;
     try {
       lista = s.createQuery(
-              "from TbFactibilidadUu as o where o.tbFactibilidad.numFactibilidad=? ", TbFactibilidadUu.class)
-          .setParameter(0, num_factibilidad).getResultList();
+          "from TbFactibilidadUu as o where o.tbFactibilidad.numFactibilidad = :num_factibilidad ", TbFactibilidadUu.class)
+          .setParameter("num_factibilidad", num_factibilidad)
+          .getResultList();
     } catch (Exception e) {
       verlog.warn("AdministrarFactibilidadDAO-------->" + e.getMessage());
       throw e;
@@ -250,13 +252,16 @@ public class AdministrarFactibilidadDAO implements AdministrarFactibilidadDAOLoc
     try {
       transaccion = s.beginTransaction();
       transaccion.begin();
+      
+      String username = SecurityContextHolder.getContext().getAuthentication() != null
+              ? ((UserDetails) SecurityContextHolder.getContext().getAuthentication()
+              .getPrincipal()).getUsername() : "TestPrueba";
 
       TablaTemporal tablaTemporal = s.createNamedQuery(
-              "TablaTemporal.CreaTablaTemp", TablaTemporal.class)
-          .setParameter(0, SecurityContextHolder.getContext().getAuthentication() != null
-              ? ((UserDetails) SecurityContextHolder.getContext().getAuthentication()
-              .getPrincipal()).getUsername() : "TestPrueba")
-          .setParameter(1, PropiedadesSistema.getIp()).setParameter(2, PropiedadesSistema.getHost())
+          "TablaTemporal.CreaTablaTemp", TablaTemporal.class)
+          .setParameter(0, username)
+          .setParameter(1, PropiedadesSistema.getIp())
+          .setParameter(2, PropiedadesSistema.getHost())
           .uniqueResult();
 
       s.persist(tbOficioRpta);
@@ -313,7 +318,7 @@ public class AdministrarFactibilidadDAO implements AdministrarFactibilidadDAOLoc
       lista = s.createNamedQuery(hql, TbOficioRptaDetalleServicios.class)
           .setParameter("numOficio", num_oficio)
           .setParameter("anio", anio)
-          .getResultList();//s.createNamedQuery("from TbOficioRptaDetalleServicios as o  where o.tbOficioRpta.tbOficioRptaPK.oficioNumero=? and o.tbOficioRpta.tbOficioRptaPK.oficioAnio=?").setParameter(0, num_oficio).setInteger(1, anio);
+          .getResultList();
     } catch (Exception e) {
       verlog.warn("AdministrarFactibilidadDAO-------->" + e.getMessage());
     }
@@ -395,18 +400,6 @@ public class AdministrarFactibilidadDAO implements AdministrarFactibilidadDAOLoc
         .getResultList();
   }
 
-//    @Override
-//    public TbSolicitudServicioTipoUso buscarTbSolicitudServicioTipoUso(Session s, TbSolicitudServicioTipoUsoPK tbSolicitudServicioTipoUsoPK) throws Exception {
-//        TbSolicitudServicioTipoUso tbSolicitudServicioTipoUso = null;
-//        try {
-//            tbSolicitudServicioTipoUso = (TbSolicitudServicioTipoUso) s.createNamedQuery("FROM TbSolicitudServicioTipoUso as o where o.tbSolicitudServicioTipoUsoPK.numSolicitud=?").setParameter(0, tbSolicitudServicioTipoUsoPK.getNumSolicitud()).uniqueResult();
-//        } catch (Exception e) {
-
-  /// /            verlog.warn("AdministrarFactibilidadDAO-------->" + e.getMessage());
-//            throw e;
-//        }
-//        return tbSolicitudServicioTipoUso;
-//    }
   @Override
   public List<TbSolicitudServicioTipoUso> buscarTbSolicitudServicioTipoUso(Session s,
       Long numSolicitud) {

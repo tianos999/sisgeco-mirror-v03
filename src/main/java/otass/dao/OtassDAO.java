@@ -1458,7 +1458,8 @@ public class OtassDAO implements OtassDAOLocal {
 		String suministosString = StringUtils.join(listaSuministros, ',');
 		List<Ota_TableBeanBinding_Excel> lista = s
 				.getNamedQuery("Ota_TableBeanBinding_Excel.sp_ota_cargar_datos_suministros_desde_excel")
-				.setParameter(0, suministosString).list();
+				.setParameter(0, suministosString)
+				.list();
 		registrarOtassLog(s, Parametro.idTipoLog_CARGAR.getInteger(), "MANTENIMIENTO DE PADRONES",
 				"tb_proyecto_otass_padron", null, "sp_ota_obtener_datos_suministros_desde_excel(suministros)", null,
 				null, null, suministosString, null, null);

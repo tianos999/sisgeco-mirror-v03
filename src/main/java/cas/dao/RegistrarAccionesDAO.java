@@ -66,13 +66,16 @@ public class RegistrarAccionesDAO implements RegistrarAccionesDAOLocal {
       tbAccion.setFlagAnulada(Boolean.FALSE);
       tbAccion.setCantidad(1);
       accionConCargo = tbAccion.getFlagConCargo();
-
+      
+      String username = SecurityContextHolder.getContext().getAuthentication() != null
+              ? ((UserDetails) SecurityContextHolder.getContext().getAuthentication()
+              .getPrincipal()).getUsername() : "TestPrueba";
+      
       TablaTemporal tablaTemporal = s.createNamedQuery("TablaTemporal.CreaTablaTemp",
               TablaTemporal.class)
-          .setParameter(0, SecurityContextHolder.getContext().getAuthentication() != null
-              ? ((UserDetails) SecurityContextHolder.getContext().getAuthentication()
-              .getPrincipal()).getUsername() : "TestPrueba")
-          .setParameter(1, PropiedadesSistema.getIp()).setParameter(2, PropiedadesSistema.getHost())
+          .setParameter(0, username)
+          .setParameter(1, PropiedadesSistema.getIp())
+          .setParameter(2, PropiedadesSistema.getHost())
           .uniqueResult();
       s.persist(tbAccion);
       s.flush();
@@ -105,13 +108,18 @@ public class RegistrarAccionesDAO implements RegistrarAccionesDAOLocal {
     try {
       transaccion = s.beginTransaction();
       transaccion.begin();
-      TablaTemporal tablaTemporal = (TablaTemporal) s.createNamedQuery(
-              "TablaTemporal.CreaTablaTemp")
-          .setParameter(0, SecurityContextHolder.getContext().getAuthentication() != null
+      
+      String username = SecurityContextHolder.getContext().getAuthentication() != null
               ? ((UserDetails) SecurityContextHolder.getContext().getAuthentication()
-              .getPrincipal()).getUsername() : "TestPrueba")
-          .setParameter(1, PropiedadesSistema.getIp()).setParameter(2, PropiedadesSistema.getHost())
-          .uniqueResult();
+              .getPrincipal()).getUsername() : "TestPrueba";
+      
+      TablaTemporal tablaTemporal = (TablaTemporal) s.createNamedQuery(
+		  "TablaTemporal.CreaTablaTemp")
+		  .setParameter(0, username)
+		  .setParameter(1, PropiedadesSistema.getIp())
+		  .setParameter(2, PropiedadesSistema.getHost())
+		  .uniqueResult();
+      
       if (tbTipoClasificacionAccionArea.getTbTipoClasificacionAccionAreaPK()
           .getIdClasificacionAccionT().compareTo("GR") == 0) {
         //Date dfecha  = Calendar.getInstance().getTime();
@@ -199,8 +207,10 @@ public class RegistrarAccionesDAO implements RegistrarAccionesDAOLocal {
     TbObjetoTipo tbObjetoTipo = null;
     try {
       tbObjetoTipo = (TbObjetoTipo) s.createQuery(
-              "from TbObjetoTipo where tbObjetoTipoPK.idTablaTipo=? and tbObjetoTipoPK.idObjetoTipo=?")
-          .setParameter(0, idTabla).setParameter(1, idObjeto).uniqueResult();
+			  "from TbObjetoTipo where tbObjetoTipoPK.idTablaTipo = :idTabla and tbObjetoTipoPK.idObjetoTipo = :idObjeto")
+			  .setParameter("idTabla", idTabla)
+			  .setParameter("idObjeto", idObjeto)
+			  .uniqueResult();
     } catch (Exception e) {
 
     }

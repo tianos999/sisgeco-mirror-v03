@@ -232,33 +232,34 @@ public class ConsultaCASBusiness implements ConsultaCASBusinessLocal {
     }
     
     @Override
-    public Object[] levantarImpedimentosMasivo(int idProvincia, MultipartFile archivo) throws Exception{                
+    public Object[] levantarImpedimentosMasivo(int idProvincia, MultipartFile archivo) throws Exception {
         Integer codigo = 0; // 1: lista con onbservaciones, 2: lista sin observaciones
         List<LevantarImpedimentos> lista = null;
         Transaction transaction = null;  
         Session s = null;
         try {
             s = Sesion.getSesionComercial();
-            transaction = s.beginTransaction();                        
-                                   
+            transaction = s.beginTransaction();
+            
             StringBuilder csvData = new StringBuilder();
             InputStream inputStream = archivo.getInputStream();
-            Workbook workbook = new XSSFWorkbook(inputStream);            
+            Workbook workbook = new XSSFWorkbook(inputStream);
             
             Sheet sheet = workbook.getSheetAt(0);
             System.out.println("sheet.getPhysicalNumberOfRows(): " + sheet.getPhysicalNumberOfRows());
-            for (int j = 1; j < sheet.getPhysicalNumberOfRows(); j++) {                                        
-                Row row = sheet.getRow(j);                
+            
+            for (int j = 1; j < sheet.getPhysicalNumberOfRows(); j++) {
+                Row row = sheet.getRow(j);
                 Long numInscripcion = 0L; String fechaSubsanacion = "", observacion = "";
                 System.out.println("row.getPhysicalNumberOfCells(): " + row.getPhysicalNumberOfCells());
                 for (int k = 0; k < row.getPhysicalNumberOfCells(); k++) {
                     System.out.println("k: " + k);
-                    Cell cell = row.getCell(k);                        
+                    Cell cell = row.getCell(k);
                     switch (k) {
                         case 0: 
                             numInscripcion = (long)((int) Math.round(cell.getNumericCellValue())); 
                             break; 
-                        case 1:                             
+                        case 1:
                             fechaSubsanacion = getCellValueAsString(cell);
                             break;
                         case 2: 
@@ -270,21 +271,23 @@ public class ConsultaCASBusiness implements ConsultaCASBusinessLocal {
                 csvData.append(numInscripcion.toString()).append(",").append(fechaSubsanacion).append(",").append(observacion).append(";");
             }
             String idUsuarioRegistro = servicioUsuario.getDniUsuario();
-            System.out.println("csvData: " + csvData); 
-            String resultado = s.createNativeQuery("SELECT * FROM sp_levantar_impedimentos_masivo(?,?,?)", String.class)
-                    .setParameter(0, idProvincia)
-                    .setParameter(1, csvData.substring(0, csvData.length() - 1))
-                    .setParameter(2,idUsuarioRegistro)
+            System.out.println("csvData: " + csvData);
+            
+            String resultado = s.createNativeQuery("SELECT * FROM sp_levantar_impedimentos_masivo(:idProvincia,:param01,:idUsuarioRegistro)", String.class)
+                    .setParameter("idProvincia", idProvincia)
+                    .setParameter("param01", csvData.substring(0, csvData.length() - 1))
+                    .setParameter("idUsuarioRegistro",idUsuarioRegistro)
                     .uniqueResult();
+            
             lista = new ArrayList<>();
             if (!resultado.isEmpty()){
-                String [] arrayListaConCodigo = resultado.split("\\|");                
-                codigo = Integer.parseInt(arrayListaConCodigo[0]);                                
+                String [] arrayListaConCodigo = resultado.split("\\|");
+                codigo = Integer.parseInt(arrayListaConCodigo[0]);
                 
                 if(codigo == 1){
                     System.out.println("LISTA_SUMINISTROS_OBSERVADOS");
                     System.out.println("arrayListaConCodigo: " + arrayListaConCodigo);
-                    String [] arraySuministrosObservados = arrayListaConCodigo[1].split(";");                    
+                    String [] arraySuministrosObservados = arrayListaConCodigo[1].split(";");
                     for (String arraySuministroObservado : arraySuministrosObservados) {
                         String [] suministrosObservado = arraySuministroObservado.split(",");
                         lista.add(new LevantarImpedimentos(Long.parseLong(suministrosObservado[0]), suministrosObservado[1], suministrosObservado[2], suministrosObservado[3])); 

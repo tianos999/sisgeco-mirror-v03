@@ -1,61 +1,66 @@
-function inicializar_mac_ingresoSolicitudServicioFactInicial(d, a, c) {
+function inicializar_mac_ingresoSolicitudServicioFactInicial(listaProvinciasGenCarg,usuarioProvincia,usuarioDistrito){
     $("#btnSiguienteISSF_Mac").button();
     estilizaBoton("#btnSiguienteISSF_Mac", BTN.SIGUIENTE);
     setMensaje("#msjErrorISSF_Mac", "INGRESE PROVINCIA Y DISTRITO DONDE SER&Aacute; ATENDIDA LA SOLICITUD", MSG.INFO);
-    $("#btnSiguienteISSF_Mac").click(function() {
-        var f = [{
-            id: "#txtIdProvinciaISSF_Mac",
-            descripcion: "PROVINCIA"
-        }, {
-            id: "#txtIdDistritoISSF_Mac",
-            descripcion: "DISTRITO"
-        }];
-        var e = evaluarCamposVacios(f);
-        if ($.trim(e).length != 0) {
-            setMensaje("#msjErrorISSF_Mac", "CAMPOS FALTANTES: " + e, MSG.FRACASO)
+    
+    $("#btnSiguienteISSF_Mac").click(function(){
+        var prueba = [{
+            id:"#txtIdProvinciaISSF_Mac",
+            descripcion:"PROVINCIA"
+        },{
+            id:"#txtIdDistritoISSF_Mac",
+            descripcion:"DISTRITO"
+        }];        
+        var mensaje = evaluarCamposVacios(prueba);
+        if($.trim(mensaje).length!=0){
+            setMensaje("#msjErrorISSF_Mac", "CAMPOS FALTANTES: "+mensaje, MSG.FRACASO);
         } else {
             ajaxGeneral("validandoCierreOficinaDeRecaudacion.htm", {
                 idProvincia: $("#txtIdProvinciaISSF_Mac").val(),
                 idDistrito: $("#txtIdDistritoISSF_Mac").val()
             }, function() {
                 $("#msjErrorISSF_Mac").html("<span class='lbinfo'>VALIDANDO...</span>");
-                $("#btnSiguienteISSF_Mac").button("option", "disabled", true)
-            }, function(g) {
-                ejecutarSuccessDefault(g, function(h, i) {
-                    exito = true;
+                $("#btnSiguienteISSF_Mac").button("option", "disabled", true);
+            }, function(datar) {
+                ejecutarSuccessDefault(datar,
+                    function(mensaje, data) {
+                        exito = true;
+                        $("#btnSiguienteISSF_Mac").button("option", "disabled", false);
+                        $("#msjErrorISSF_Mac").html(mensaje);
+                        var data = new Object();
+                        data.id_provincia= $("#txtIdProvinciaISSF_Mac").val();
+                        data.id_distrito= $("#txtIdDistritoISSF_Mac").val();
+                        data.provincia= $("#txtDescProvinciaISSF_Mac").val();
+                        data.distrito= $("#txtDescDistritoISSF_Mac").val();
+                        cargaDinamicoComercial($("#txtHFlujoISSSCI_Mac").val(), "accionIngresarSolicitudServicioFact", "#ingresarSolicitudServicioFactPadre",data);
+                    }, function(mensaje) {
+                    $("#msjErrorISSF_Mac").html(mensaje);
                     $("#btnSiguienteISSF_Mac").button("option", "disabled", false);
-                    $("#msjErrorISSF_Mac").html(h);
-                    var i = new Object();
-                    i.id_provincia = $("#txtIdProvinciaISSF_Mac").val();
-                    i.id_distrito = $("#txtIdDistritoISSF_Mac").val();
-                    i.provincia = $("#txtDescProvinciaISSF_Mac").val();
-                    i.distrito = $("#txtDescDistritoISSF_Mac").val();
-                    cargaDinamicoComercial($("#txtHFlujoISSSCI_Mac").val(), "accionIngresarSolicitudServicioFact", "#ingresarSolicitudServicioFactPadre", i)
-                }, function(h) {
-                    $("#msjErrorISSF_Mac").html(h);
+                    $("#btnSiguienteISSF_Mac").focus();
+                }, function(mensaje) {
+                    $("#msjErrorISSF_Mac").html(mensaje);
                     $("#btnSiguienteISSF_Mac").button("option", "disabled", false);
-                    $("#btnSiguienteISSF_Mac").focus()
-                }, function(h) {
-                    $("#msjErrorISSF_Mac").html(h);
-                    $("#btnSiguienteISSF_Mac").button("option", "disabled", false);
-                    $("#btnSiguienteISSF_Mac").focus()
-                })
-            }, function(i, g, h) {
-                $("#msjErrorISSF_Mac").html(h)
-            })
+                    $("#btnSiguienteISSF_Mac").focus();
+                });
+            },
+            function(a, b, errorThrow) {
+                $("#msjErrorISSF_Mac").html(errorThrow);
+            });
         }
     });
-    verificarCambiosAC("#txtIdProvinciaISSF_Mac", ["#txtDescProvinciaISSF_Mac", "#txtIdDistritoISSF_Mac", "#txtDescDistritoISSF_Mac"]);
-    var b = {
-        listaProvincias: d,
-        usuarioProvincia: a,
-        usuarioDistrito: c,
-        idCompProvincia: "#txtIdProvinciaISSF_Mac",
-        descCompProvincia: "#txtDescProvinciaISSF_Mac",
-        idCompDistrito: "#txtIdDistritoISSF_Mac",
-        descCompDistrito: "#txtDescDistritoISSF_Mac",
-        idCompSiguiente: "#btnSiguienteISSF_Mac",
-        clickIguales: true
+    verificarCambiosAC("#txtIdProvinciaISSF_Mac", ["#txtDescProvinciaISSF_Mac","#txtIdDistritoISSF_Mac", "#txtDescDistritoISSF_Mac"]);
+
+    var dataAutoSeleccionaProvinciaDistrito = {
+        listaProvincias : listaProvinciasGenCarg,
+        usuarioProvincia:usuarioProvincia,
+        usuarioDistrito: usuarioDistrito,
+        idCompProvincia : "#txtIdProvinciaISSF_Mac",
+        descCompProvincia : "#txtDescProvinciaISSF_Mac",
+        idCompDistrito : "#txtIdDistritoISSF_Mac",
+        descCompDistrito : "#txtDescDistritoISSF_Mac",
+        idCompSiguiente : "#btnSiguienteISSF_Mac",
+        clickIguales : true
     };
-    autoSeleccionaProvinciaDistrito(b)
-};
+    autoSeleccionaProvinciaDistrito(dataAutoSeleccionaProvinciaDistrito);
+
+}

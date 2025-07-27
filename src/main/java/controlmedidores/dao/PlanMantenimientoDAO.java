@@ -120,7 +120,22 @@ public class PlanMantenimientoDAO implements PlanMantenimientoDAOLocal {
     @Override
     public int obtenerNumMedidorPlanMantenimientoActual(Session session, Integer idProvincia, Integer idDistrito, Integer cod_sector, Integer cod_cate, Integer cod_urba, Integer cod_calle, Integer meses, Integer anio, String id_marca, Integer id_diametro, Integer volumen, Integer id_grupo, Integer cantidad) throws RuntimeException {
         int ban = 0;
-        Query q = session.createNamedQuery("select count(*) from sp_cmed_previo_plan_mantenimiento(?,?,?,?,?,?,?,?,?,?,?,?,?,?)").setParameter(0, 1).setParameter(1, idProvincia).setParameter(2, idDistrito).setParameter(3, cod_sector).setParameter(4, cod_cate).setParameter(5, cod_urba).setParameter(6, cod_calle).setParameter(7, meses).setParameter(8, anio).setParameter(9, id_marca).setParameter(10, id_diametro).setParameter(11, volumen).setParameter(12, id_grupo).setParameter(13, cantidad);
+        Query q = session.createNamedQuery("select count(*) from sp_cmed_previo_plan_mantenimiento(?,?,?,?,?,?,?,?,?,?,?,?,?,?)")
+    		.setParameter(0, 1)
+    		.setParameter(1, idProvincia)
+    		.setParameter(2, idDistrito)
+    		.setParameter(3, cod_sector)
+    		.setParameter(4, cod_cate)
+    		.setParameter(5, cod_urba)
+    		.setParameter(6, cod_calle)
+    		.setParameter(7, meses)
+    		.setParameter(8, anio)
+    		.setParameter(9, id_marca)
+    		.setParameter(10, id_diametro)
+    		.setParameter(11, volumen)
+    		.setParameter(12, id_grupo)
+    		.setParameter(13, cantidad);
+        
         if (q.uniqueResult() != null) {
             ban = Integer.parseInt(q.uniqueResult().toString());
         }

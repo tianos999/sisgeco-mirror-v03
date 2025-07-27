@@ -613,6 +613,7 @@ public class AdministrarReciboDAO implements AdministrarReciboDAOLocal {
     		.setParameter(0, momento.getInt())
     		.setParameter(1, Integer.parseInt(tbConceptos.getIdConcepto().toString()))
     		.uniqueResult();
+        
         if (Boolean.FALSE.equals(conceptoTieneAsiento)) throw new ExceptionComercial("CONCEPTO " + tbConceptos.getDescripcion() + " (" + tbConceptos.getIdConcepto() + ")" + " NO TIENE ASIENTO CONTABLE EN EL MOMENTO DE " + momento.getDescripcion() + " (" + momento.getVal() + ")");
     }
 
@@ -1653,7 +1654,9 @@ public class AdministrarReciboDAO implements AdministrarReciboDAOLocal {
         Object rpta = s.createNativeQuery("select count(*) from a_cmop_baja_recibos_periodo_suministros_datos3(?,?,?)").
                 setParameter(0, anio).
                 setParameter(1, mes).
-                setParameter(2, suministros).uniqueResult();
+                setParameter(2, suministros)
+                .uniqueResult();
+        
         if (rpta != null) {
             cantidad = Long.parseLong(rpta.toString());
         }

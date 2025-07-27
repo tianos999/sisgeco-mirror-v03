@@ -943,8 +943,8 @@ public class AdministrarMedidorBusiness implements AdministrarMedidorBusinessLoc
             tx.begin();
             ban = administrarMedidorDAOLocal.registrarTbDetalleClienteMedidor_sp(session, tbDetalleClienteMedidor);
             if (ban.equalsIgnoreCase("bien")) {
-                Query q = session.createQuery("FROM TbConexionAgua where numInscripcion=? ")
-            		.setParameter(0, tbDetalleClienteMedidor.getNumInscripcion());
+                Query q = session.createQuery("FROM TbConexionAgua where numInscripcion = :numInscripcion")
+            		.setParameter("numInscripcion", tbDetalleClienteMedidor.getNumInscripcion());
                 
                 TbConexionAgua tbConexionAgua = (TbConexionAgua) q.uniqueResult();
                 if (tbConexionAgua != null) {
@@ -957,8 +957,11 @@ public class AdministrarMedidorBusiness implements AdministrarMedidorBusinessLoc
                 String mensaje = "UD. SERÁ REDIRIGIDO A  LA PANTALLA ACTUALIZACI&Oacute;N HIST&Oacute;RICA DE MEDIDORES.";
                 Integer id_origen = 0;
                 Fecha f = new Fecha(tbDetalleClienteMedidor.getFechaInstalacion());
-                q = session.createQuery("FROM TbSuministro where numInscripcion=? ").setParameter(0, tbDetalleClienteMedidor.getNumInscripcion());
+                q = session.createQuery("FROM TbSuministro where numInscripcion = :numInscripcion")
+            		.setParameter("numInscripcion", tbDetalleClienteMedidor.getNumInscripcion());
+                
                 TbSuministro tbSuministro = (TbSuministro)q.uniqueResult();
+                
                 if (tbDetalleClienteMedidor.getIdTipoMovT().equalsIgnoreCase(Parametro.IdTipoMovimientoT_INSTALACION.getVal())) {
                     movimiento = Parametro.IdTipoMovimientoT_INSTALACION.getDescripcion();
                     id_origen = Parametro.IdOrigenLectura_LECTURAPORINSTALACION.getInt(); //20
@@ -1106,7 +1109,9 @@ public class AdministrarMedidorBusiness implements AdministrarMedidorBusinessLoc
             tx = session.beginTransaction();
             tx.begin();
             session.merge(tbDetalleClienteMedidor);
-            Query q = session.createQuery("FROM TbConexionAgua where numInscripcion=? ").setParameter(0, tbDetalleClienteMedidor.getNumInscripcion());
+            Query q = session.createQuery("FROM TbConexionAgua where numInscripcion=? ")
+        		.setParameter(0, tbDetalleClienteMedidor.getNumInscripcion());
+            
             TbConexionAgua tbConexionAgua = (TbConexionAgua) q.uniqueResult();
             if (tbConexionAgua != null) {
                 tbConexionAgua.setIdUbicacionCajaAguaT(tbDetalleClienteMedidor.getIdUbicacionMedidorT());
@@ -1266,8 +1271,17 @@ public class AdministrarMedidorBusiness implements AdministrarMedidorBusinessLoc
                 session.persist(comportamientoComercial);
             }
             administrarMedidorDAOLocal.actualizarUltimaFechaContrastacion(session, tbPruebaContrastacion);
-            List<TbReclamoMedidorPc> lista_medidorPc = session.createQuery("from TbReclamoMedidorPc as o where o.idMedidor=? order by o.idCorrReclamoMedidorPc desc ").setParameter(0, tbPruebaContrastacion.getIdMedidor()).list();
-            //TbReclamoMedidorPc medidorPc = lista_medidorPc.get(0);
+            
+            String hql = """
+        		from TbReclamoMedidorPc as o 
+        		where o.idMedidor= :idMedidor 
+        		order by o.idCorrReclamoMedidorPc desc
+        		""";
+            
+            List<TbReclamoMedidorPc> lista_medidorPc = session.createQuery(hql, TbReclamoMedidorPc.class)
+        		.setParameter("idMedidor", tbPruebaContrastacion.getIdMedidor())
+        		.list();
+            
             if (lista_medidorPc != null && lista_medidorPc.size() > 0) {
                 TbReclamoMedidorPc medidorPc = lista_medidorPc.get(0);
                 if (medidorPc.getIdResultadoT() == null) {
@@ -1519,8 +1533,10 @@ public class AdministrarMedidorBusiness implements AdministrarMedidorBusinessLoc
             s = Sesion.getSesionComercial();
             verlog.info("filtro "+idFiltro + idProvincia + idDistrito + idSector + idCategoria);
             lista = s.getNamedQuery("BeanGestionMedidoresDetalle.getDetalleGestionMedidores")
-	    		.setParameter(0, idFiltro).setParameter(1, idProvincia)
-	            .setParameter(2, idDistrito).setParameter(3, idSector)
+	    		.setParameter(0, idFiltro)
+	    		.setParameter(1, idProvincia)
+	            .setParameter(2, idDistrito)
+	            .setParameter(3, idSector)
 	            .setParameter(4, idCategoria)
 	            .list();
         } finally {
