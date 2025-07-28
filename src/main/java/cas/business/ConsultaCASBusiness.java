@@ -1,7 +1,3 @@
-/*
- * To change this template, choose Tools | Templates
- * and open the template in the editor.
- */
 package cas.business;
 
 import cas.dao.ConsultaCASDAOLocal;
@@ -21,7 +17,7 @@ import org.hibernate.Transaction;
 import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
 import pojo.LevantarImpedimentos;
-import pojo.TableBeanBinding_ImpedimentosPermanentesSuministro;
+import pojo.entity.TableBeanBinding_ImpedimentosPermanentesSuministro;
 import to.TO_ImpedimentosSuministro;
 import org.apache.poi.ss.usermodel.Cell;
 import org.apache.poi.ss.usermodel.Row;

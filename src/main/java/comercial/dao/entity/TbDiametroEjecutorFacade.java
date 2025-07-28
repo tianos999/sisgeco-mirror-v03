@@ -10,7 +10,7 @@ import jakarta.ejb.Stateless;
 import org.hibernate.query.Query;
 import org.springframework.stereotype.Repository;
 import org.hibernate.Session;
-import pojo.ca_TableBeanBinding_DiametroEjecucion;
+import pojo.entity.ca_TableBeanBinding_DiametroEjecucion;
 
 /**
  *

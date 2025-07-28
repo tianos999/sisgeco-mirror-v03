@@ -6,7 +6,7 @@ package catastro.dao;
 
 import java.util.List;
 import org.hibernate.Session;
-import pojo.ca_TableBeanBinding_Documento_Esc;
+import pojo.entity.ca_TableBeanBinding_Documento_Esc;
 
 /**
  *

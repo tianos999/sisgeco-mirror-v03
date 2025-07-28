@@ -1,7 +1,3 @@
-/*
- * To change this template, choose Tools | Templates
- * and open the template in the editor.
- */
 package catastro.business;
 
 import catastro.dao.AdministrarTablasDAOLocal;
@@ -45,7 +41,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import pojo.BeanSectoresComerciales;
 import pojo.ConexionesAgua;
-import pojo.ca_TableBeanBinding_ObjetoTipo;
+import pojo.entity.ca_TableBeanBinding_ObjetoTipo;
 import seguridad.servicios.ServicioUsuario;
 import to.TO_Ciclos;
 import to.TO_Consulta;

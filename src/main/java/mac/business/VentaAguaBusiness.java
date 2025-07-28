@@ -81,8 +81,8 @@ import mac.recurso.ObjetoRegistrarSolicitudServicio;
 import mac.recurso.ObjetoRegistrarSolicitudVentaAgua;
 import pojo.RecuperoMasivoVentaAgua;
 import pojo.RecuperoVentaAgua;
-import pojo.TableBeanBinding_ClienteDireccion;
-import pojo.TableBeanBinding_RecuperosPendientes;
+import pojo.entity.TableBeanBinding_ClienteDireccion;
+import pojo.entity.TableBeanBinding_RecuperosPendientes;
 import seguridad.servicios.ServicioUsuario;
 import servicio.ServicioFiltroListas;
 import servicio.ServicioListas;
@@ -1777,17 +1777,16 @@ public class VentaAguaBusiness implements VentaAguaBusinessLocal {
 			s = Sesion.getSesionComercial();
 			verlog.debug("buscarListaRecuperosPendientes PROVINCIA " + idProvincia);
 			verlog.debug("buscarListaRecuperosPendientes DISTRITO " + idDistrito);
-
+			
 			Query<TableBeanBinding_RecuperosPendientes> q = null;
-			q = s.createNamedQuery("TableBeanBinding_RecuperosPendientes.getRecuperosPendientes",
-					TableBeanBinding_RecuperosPendientes.class);
+			q = s.createNamedQuery("TableBeanBinding_RecuperosPendientes.getRecuperosPendientes", TableBeanBinding_RecuperosPendientes.class);
 			q.setParameter(1, idProvincia);
 			q.setParameter(2, idDistrito);
 			lista = q.list();
 		} finally {
 			Sesion.cerrarSession(s);
 		}
-
+		
 		return lista;
 	}
 

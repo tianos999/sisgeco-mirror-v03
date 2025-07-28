@@ -26,7 +26,7 @@ import pojo.DesagueIndustrial;
 import pojo.ObjetoRegistrarConvenio;
 import pojo.RecursoApelacionResolucionSunass;
 import pojo.RespuestaData;
-import pojo.TableBeanBinding_ConveniosAnular;
+import pojo.entity.TableBeanBinding_ConveniosAnular;
 import pojo.mac_TableBeanBinding_Consulta_Cuotas_Convenio;
 import pojo.mac_TableBeanBinding_buscarConvenio;
 import to.TO_Convenio;

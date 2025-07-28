@@ -1,7 +1,3 @@
-/*
- * To change this template, choose Tools | Templates
- * and open the template in the editor.
- */
 package cas.business;
 
 import cas.dao.ConsultaCASDAOLocal;
@@ -35,7 +31,7 @@ import org.hibernate.Session;
 import org.hibernate.Transaction;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
-import pojo.TableBeanBinding_ImpedimentosPermanentesSuministro;
+import pojo.entity.TableBeanBinding_ImpedimentosPermanentesSuministro;
 import seguridad.servicios.ServicioUsuario;
 import sisgeco.seguridad.entity.TbSistema;
 import to.TO_Accion;

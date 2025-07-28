@@ -1,7 +1,3 @@
-/*
- * To change this template, choose Tools | Templates
- * and open the template in the editor.
- */
 package recaudacion.dao;
 
 import java.math.BigDecimal;
@@ -40,8 +36,8 @@ import pojo.PagoRecibo;
 import pojo.RegistroBanco;
 import pojo.SolicitudSeguimiento;
 import pojo.SuministroSaldoFavor;
-import pojo.TableBeanBinding_Relacion_Comprobantes_Anulacion_Recaudacion;
-import pojo.TableBeanBinding_SuministroReciboFacturacion;
+import pojo.entity.TableBeanBinding_Relacion_Comprobantes_Anulacion_Recaudacion;
+import pojo.entity.TableBeanBinding_SuministroReciboFacturacion;
 import pojo.rec_TableBeanBinding_DetalleLiquidacion;
 import pojo.rec_TableBeanBinding_DetalleReciboColat;
 import pojo.rec_TableBeanBinding_DetalleReciboNota;

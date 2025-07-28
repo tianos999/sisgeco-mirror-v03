@@ -1,12 +1,9 @@
-/*
- * To change this template, choose Tools | Templates
- * and open the template in the editor.
- */
 package controlmedidores.business;
 
 import java.util.List;
 import java.util.Map;
 import net.sf.jasperreports.engine.JasperPrint;
+import pojo.entity.TableBeanBinding_DetalleMedidorZonaSICI;
 
 /**
  *
@@ -20,5 +17,5 @@ public interface ReporteBusinessLocal {
 
     public JasperPrint generarReporteSinConexion(String reporte, Map parametros, List lista) throws RuntimeException;
 
-    public java.util.List<pojo.TableBeanBinding_DetalleMedidorZonaSICI> getListaDatosArchivoSICIHistoricoClienteMedidor(int region, int zona, java.lang.String fechaIni, java.lang.String fechaFin) throws RuntimeException;
+    public java.util.List<TableBeanBinding_DetalleMedidorZonaSICI> getListaDatosArchivoSICIHistoricoClienteMedidor(int region, int zona, java.lang.String fechaIni, java.lang.String fechaFin) throws RuntimeException;
 }

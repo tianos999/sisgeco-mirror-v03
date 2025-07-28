@@ -8,7 +8,7 @@ import java.util.Date;
 import java.util.List;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
-import pojo.TableBeanBinding_HistoricoCortesReaperturasSuministro;
+import pojo.entity.TableBeanBinding_HistoricoCortesReaperturasSuministro;
 import pojo.me_TableBeanBinding_Previo_Suministros_Reapertura;
 import to.DatosRegistroChequeTransferencia;
 import to.TO_ChequeTransferencia;

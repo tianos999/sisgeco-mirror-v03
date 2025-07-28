@@ -8,7 +8,7 @@ import comercial.entity.TbDiametroEjecutor;
 import java.util.List;
 import jakarta.ejb.Local;
 import org.hibernate.Session;
-import pojo.ca_TableBeanBinding_DiametroEjecucion;
+import pojo.entity.ca_TableBeanBinding_DiametroEjecucion;
 
 /**
  *

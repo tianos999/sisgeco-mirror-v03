@@ -106,8 +106,8 @@ import pojo.Recaudador;
 import pojo.SuministroRecibosPendientes;
 import pojo.SuministroSaldoFavor;
 import pojo.Supervisor;
-import pojo.TableBeanBinding_Relacion_Comprobantes_Anulacion_Recaudacion;
-import pojo.TableBeanBinding_SuministroReciboFacturacion;
+import pojo.entity.TableBeanBinding_Relacion_Comprobantes_Anulacion_Recaudacion;
+import pojo.entity.TableBeanBinding_SuministroReciboFacturacion;
 import pojo.mac_TableBeanBinding_Consulta_Cuenta_Corriente_Cabecera;
 import pojo.rec_TablaBeanBinding_Cajeros_con_o_sin_Cierre;
 import pojo.rec_TableBeanBinding_DetalleLiquidacion;
@@ -149,9 +149,9 @@ import to.TO_TipoPagoRecibo;
 import to.TO_Voucher;
 import java.net.URLEncoder;
 import org.springframework.web.bind.annotation.RequestMethod;
-import pojo.TableBeanBinding_App_Gotita_Cliente;
-import pojo.TableBeanBinding_App_Gotita_Pagos;
-import pojo.TableBeanBinding_App_Gotita_Recibos;
+import pojo.entity.TableBeanBinding_App_Gotita_Cliente;
+import pojo.entity.TableBeanBinding_App_Gotita_Pagos;
+import pojo.entity.TableBeanBinding_App_Gotita_Recibos;
 
 @Controller
 @RequestMapping("/seguridadComercial")

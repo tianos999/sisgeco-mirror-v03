@@ -33,8 +33,8 @@ import org.springframework.stereotype.Repository;
 import pojo.FactibilidadNuevoServicio;
 import pojo.ObjetoRegistrarFactibilidad;
 import pojo.TablaTemporal;
-import pojo.ca_TableBeanBinding_BuscarSolicitud_Fact;
-import pojo.ca_TableBeanBinding_materiales_Fact;
+import pojo.entity.ca_TableBeanBinding_BuscarSolicitud_Fact;
+import pojo.entity.ca_TableBeanBinding_materiales_Fact;
 import to.TO_FactibilidadUnidUso;
 
 /**

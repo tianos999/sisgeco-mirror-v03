@@ -1,8 +1,3 @@
-/*
- * To change this license header, choose License Headers in Project Properties.
- * To change this template file, choose Tools | Templates
- * and open the template in the editor.
- */
 package pojo.entity;
 
 import jakarta.persistence.Entity;
@@ -22,17 +17,18 @@ import java.io.Serializable;
     query = "select * from sp_mac_obtener_datos_derivar_queja(:numqueja) ",
     resultSetMapping = "mappingDatosDerivarQueja")
 @SqlResultSetMapping(name = "mappingDatosDerivarQueja", entities = {
-    @EntityResult(entityClass = ca_TableBeanBinding_BuscarDatosDerivarQueja.class, fields = {
-        @FieldResult(name = "numQueja", column = "num_queja"),
-        @FieldResult(name = "idEstadoQueja", column = "estado_queja"),
-        @FieldResult(name = "tipoDocumentoQueja", column = "tipo_documento_queja_t"),
-        @FieldResult(name = "numReclamoProblema", column = "num_reclamo_problema"),
-        @FieldResult(name = "numInscripcion", column = "num_suministro"),
-        @FieldResult(name = "descripcionRecPro", column = "descripcion_rec_pro"),
-        @FieldResult(name = "fundamentoQueja", column = "fundamento_queja"),
-        @FieldResult(name = "cliente", column = "cliente"),
-        @FieldResult(name = "direccionCliente", column = "direccion_cliente")})})
-
+	@EntityResult(entityClass = ca_TableBeanBinding_BuscarDatosDerivarQueja.class, fields = {
+		@FieldResult(name = "numQueja", column = "num_queja"),
+		@FieldResult(name = "idEstadoQueja", column = "estado_queja"),
+		@FieldResult(name = "tipoDocumentoQueja", column = "tipo_documento_queja_t"),
+		@FieldResult(name = "numReclamoProblema", column = "num_reclamo_problema"),
+		@FieldResult(name = "numInscripcion", column = "num_suministro"),
+		@FieldResult(name = "descripcionRecPro", column = "descripcion_rec_pro"),
+		@FieldResult(name = "fundamentoQueja", column = "fundamento_queja"),
+		@FieldResult(name = "cliente", column = "cliente"),
+		@FieldResult(name = "direccionCliente", column = "direccion_cliente")
+	})
+})
 public class ca_TableBeanBinding_BuscarDatosDerivarQueja implements Serializable {
 
   @Id

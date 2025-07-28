@@ -7,7 +7,7 @@ package catastro.dao;
 import java.util.List;
 import org.hibernate.Session;
 import org.springframework.stereotype.Repository;
-import pojo.ca_TableBeanBinding_Documento_Esc;
+import pojo.entity.ca_TableBeanBinding_Documento_Esc;
 
 /**
  *

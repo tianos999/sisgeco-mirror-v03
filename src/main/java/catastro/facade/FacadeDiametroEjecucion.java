@@ -5,7 +5,7 @@ import comercial.entity.TbDiametroEjecutor;
 import java.util.List;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
-import pojo.ca_TableBeanBinding_DiametroEjecucion;
+import pojo.entity.ca_TableBeanBinding_DiametroEjecucion;
 
 @Service
 public class FacadeDiametroEjecucion implements FacadeDiametroEjecucionLocal {

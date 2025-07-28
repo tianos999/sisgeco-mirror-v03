@@ -1,14 +1,10 @@
-/*
- * To change this template, choose Tools | Templates
- * and open the template in the editor.
- */
-
 package analisisconsumos.dao;
 
 import org.hibernate.Session;
 
 import pojo.TableBeanBinding_HistoricoConsumoDiario;
 import pojo.TableBeanBinding_PeriodosProcesados;
+
 
 /**
  *

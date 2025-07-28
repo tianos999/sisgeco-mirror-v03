@@ -31,8 +31,8 @@ import comercial.entity.TbSeguimientoReclamos;
 import comercial.entity.TbSolicitudAplicacion;
 import comercial.entity.TbSolicitudAplicacionMesesRefacturar;
 import comercial.helper.Parametro;
-import pojo.TableBeanBinding_Recurso_Apelacion;
-import pojo.ca_TableBeanBinding_ReclamosPendientes;
+import pojo.entity.TableBeanBinding_Recurso_Apelacion;
+import pojo.entity.ca_TableBeanBinding_ReclamosPendientes;
 
 /**
  *

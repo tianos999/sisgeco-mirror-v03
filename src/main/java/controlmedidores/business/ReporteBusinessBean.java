@@ -13,7 +13,7 @@ import org.hibernate.Session;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
-import pojo.TableBeanBinding_DetalleMedidorZonaSICI;
+import pojo.entity.TableBeanBinding_DetalleMedidorZonaSICI;
 
 @Service("reporteBusinessBean")
 public class ReporteBusinessBean implements ReporteBusinessLocal {

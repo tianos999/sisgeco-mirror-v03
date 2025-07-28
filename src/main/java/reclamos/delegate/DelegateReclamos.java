@@ -1,7 +1,3 @@
-/*
- * To change this template, choose Tools | Templates
- * and open the template in the editor.
- */
 package reclamos.delegate;
 
 import java.math.BigInteger;
@@ -72,13 +68,13 @@ import pojo.ReclamoParaApelacion;
 import pojo.ReclamoParaNegociacion;
 import pojo.ReclamoParaReconsideracion;
 import pojo.RespuestaData;
-import pojo.TableBeanBinding_Reclamo;
-import pojo.TableBeanBinding_Recurso_Apelacion;
+import pojo.entity.TableBeanBinding_Reclamo;
+import pojo.entity.TableBeanBinding_Recurso_Apelacion;
 import pojo.entity.ca_TableBeanBinding_BuscarDatosDerivarQueja;
-import pojo.ca_TableBeanBinding_BuscarDatosQuejaSunass;
-import pojo.ca_TableBeanBinding_BuscarInformeTecnicoOperacional_ope;
-import pojo.ca_TableBeanBinding_BuscarProblemaReclamo;
-import pojo.ca_TableBeanBinding_ReclamosPendientes;
+import pojo.entity.ca_TableBeanBinding_BuscarDatosQuejaSunass;
+import pojo.entity.ca_TableBeanBinding_BuscarInformeTecnicoOperacional_ope;
+import pojo.entity.ca_TableBeanBinding_BuscarProblemaReclamo;
+import pojo.entity.ca_TableBeanBinding_ReclamosPendientes;
 import pojo.mac_TableBeanBinding_Incidencia;
 import reclamos.facade.FacadeReclamoRemote;
 import reclamos.facade.NegociacionFacadeLocal;

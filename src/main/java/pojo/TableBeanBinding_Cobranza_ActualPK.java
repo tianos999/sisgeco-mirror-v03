@@ -1,7 +1,3 @@
-/*
- * To change this template, choose Tools | Templates
- * and open the template in the editor.
- */
 package pojo;
 
 import java.io.Serializable;
@@ -15,6 +11,7 @@ import jakarta.persistence.Embeddable;
 @Embeddable
 
 public class TableBeanBinding_Cobranza_ActualPK implements Serializable {
+	
 	private Long nivel;
 	private Long posicion;
 

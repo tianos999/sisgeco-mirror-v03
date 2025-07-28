@@ -1,7 +1,3 @@
-/*
- * To change this template, choose Tools | Templates
- * and open the template in the editor.
- */
 package pojo;
 
 import java.io.Serializable;
@@ -23,31 +19,33 @@ import jakarta.persistence.Temporal;
 @Entity
 @NamedNativeQuery(name = "fa_TableBeanBinding_Importes_PreFacturacion.getImportesPrefacturar", query = "select * from sp_fac_buscar_importes_pre_Facturacion(?,?,?)", resultSetMapping = "mappingfa_importes_prefacturacion")
 @SqlResultSetMapping(name = "mappingfa_importes_prefacturacion", entities = {
-		@EntityResult(entityClass = fa_TableBeanBinding_Importes_PreFacturacion.class, fields = {
-				@FieldResult(name = "id", column = "id"), @FieldResult(name = "num_inscrip", column = "num_inscrip"),
-				@FieldResult(name = "nombre_titular", column = "nombre_titular"),
-				@FieldResult(name = "id_servicio_consumo_generado", column = "id_servicio_consumo_generado"),
-				@FieldResult(name = "lectura", column = "lectura"),
-				@FieldResult(name = "lectura_ant", column = "lectura_ant"),
-				@FieldResult(name = "id_tipo_lectura", column = "id_tipo_lectura"),
-				@FieldResult(name = "tipo_lectura", column = "tipo_lectura"),
-				@FieldResult(name = "id_tipo_impedimento", column = "id_tipo_impedimento"),
-				@FieldResult(name = "tipo_impedimento", column = "tipo_impedimento"),
-				@FieldResult(name = "fecha_lectura", column = "fecha_lectura"),
-				@FieldResult(name = "origen_consumo", column = "origen_consumo"),
-				@FieldResult(name = "consumo", column = "consumo"),
-				@FieldResult(name = "consumo_area", column = "consumo_area"),
-				@FieldResult(name = "consumo_desague", column = "consumo_desague"),
-				@FieldResult(name = "cant_unidad_uso", column = "cant_unidad_uso"),
-				@FieldResult(name = "cod_cargo", column = "cod_cargo"),
-				@FieldResult(name = "concepto", column = "concepto"),
-				@FieldResult(name = "no_imponible", column = "no_imponible"),
-				@FieldResult(name = "monto_imponible", column = "monto_imponible"),
-				@FieldResult(name = "flag_impo", column = "flag_impo"),
-				@FieldResult(name = "num_cuot", column = "num_cuot"),
-				@FieldResult(name = "totalcuotas", column = "totalcuotas"),
-				@FieldResult(name = "convenio", column = "convenio"),
-				@FieldResult(name = "fecha_lectura_ant", column = "fecha_lectura_ant") }) })
+	@EntityResult(entityClass = fa_TableBeanBinding_Importes_PreFacturacion.class, fields = {
+		@FieldResult(name = "id", column = "id"), @FieldResult(name = "num_inscrip", column = "num_inscrip"),
+		@FieldResult(name = "nombre_titular", column = "nombre_titular"),
+		@FieldResult(name = "id_servicio_consumo_generado", column = "id_servicio_consumo_generado"),
+		@FieldResult(name = "lectura", column = "lectura"),
+		@FieldResult(name = "lectura_ant", column = "lectura_ant"),
+		@FieldResult(name = "id_tipo_lectura", column = "id_tipo_lectura"),
+		@FieldResult(name = "tipo_lectura", column = "tipo_lectura"),
+		@FieldResult(name = "id_tipo_impedimento", column = "id_tipo_impedimento"),
+		@FieldResult(name = "tipo_impedimento", column = "tipo_impedimento"),
+		@FieldResult(name = "fecha_lectura", column = "fecha_lectura"),
+		@FieldResult(name = "origen_consumo", column = "origen_consumo"),
+		@FieldResult(name = "consumo", column = "consumo"),
+		@FieldResult(name = "consumo_area", column = "consumo_area"),
+		@FieldResult(name = "consumo_desague", column = "consumo_desague"),
+		@FieldResult(name = "cant_unidad_uso", column = "cant_unidad_uso"),
+		@FieldResult(name = "cod_cargo", column = "cod_cargo"),
+		@FieldResult(name = "concepto", column = "concepto"),
+		@FieldResult(name = "no_imponible", column = "no_imponible"),
+		@FieldResult(name = "monto_imponible", column = "monto_imponible"),
+		@FieldResult(name = "flag_impo", column = "flag_impo"),
+		@FieldResult(name = "num_cuot", column = "num_cuot"),
+		@FieldResult(name = "totalcuotas", column = "totalcuotas"),
+		@FieldResult(name = "convenio", column = "convenio"),
+		@FieldResult(name = "fecha_lectura_ant", column = "fecha_lectura_ant")
+	})
+})
 public class fa_TableBeanBinding_Importes_PreFacturacion implements Serializable {
 
 	@Id

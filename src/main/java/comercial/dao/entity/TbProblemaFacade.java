@@ -14,7 +14,7 @@ import org.hibernate.Session;
 import org.hibernate.query.Query;
 import org.springframework.stereotype.Repository;
 
-import pojo.TableBeanBinding_Problemas_Para_Finalizar;
+import pojo.entity.TableBeanBinding_Problemas_Para_Finalizar;
 
 /**
  *

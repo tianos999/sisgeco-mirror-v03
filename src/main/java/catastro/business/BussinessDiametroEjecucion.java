@@ -1,7 +1,3 @@
-/*
- * To change this template, choose Tools | Templates
- * and open the template in the editor.
- */
 package catastro.business;
 
 import catastro.dao.AdministrarDiametroEjecucionDAOLocal;
@@ -13,7 +9,7 @@ import java.util.Calendar;
 import java.util.List;
 import org.hibernate.Session;
 import org.springframework.stereotype.Service;
-import pojo.ca_TableBeanBinding_DiametroEjecucion;
+import pojo.entity.ca_TableBeanBinding_DiametroEjecucion;
 
 /**
  *

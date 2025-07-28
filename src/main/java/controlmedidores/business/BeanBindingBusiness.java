@@ -18,20 +18,20 @@ import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
-import pojo.TableBeanBinding_ArchivoSiciHistoricoClienteMedidor;
-import pojo.TableBeanBinding_BuscarMedidor;
-import pojo.TableBeanBinding_CabPlanMantenimiento;
-import pojo.TableBeanBinding_DetalleClienteMedidor;
-import pojo.TableBeanBinding_DetalleMedidorCliente;
-import pojo.TableBeanBinding_DetalleMedidorZonaSICI;
-import pojo.TableBeanBinding_LugarContrastacion;
-import pojo.TableBeanBinding_MantenimientoMedidor;
-import pojo.TableBeanBinding_MovimientoMedidor;
-import pojo.TableBeanBinding_PlanMantenimiento;
-import pojo.TableBeanBinding_PlanMantenimientoMedidor;
-import pojo.TableBeanBinding_Precinto;
-import pojo.TableBeanBinding_PruebaCMedidor;
-import pojo.TableBeanBinding_TablaTipo;
+import pojo.entity.TableBeanBinding_ArchivoSiciHistoricoClienteMedidor;
+import pojo.entity.TableBeanBinding_BuscarMedidor;
+import pojo.entity.TableBeanBinding_CabPlanMantenimiento;
+import pojo.entity.TableBeanBinding_DetalleClienteMedidor;
+import pojo.entity.TableBeanBinding_DetalleMedidorCliente;
+import pojo.entity.TableBeanBinding_DetalleMedidorZonaSICI;
+import pojo.entity.TableBeanBinding_LugarContrastacion;
+import pojo.entity.TableBeanBinding_MantenimientoMedidor;
+import pojo.entity.TableBeanBinding_MovimientoMedidor;
+import pojo.entity.TableBeanBinding_PlanMantenimiento;
+import pojo.entity.TableBeanBinding_PlanMantenimientoMedidor;
+import pojo.entity.TableBeanBinding_Precinto;
+import pojo.entity.TableBeanBinding_PruebaCMedidor;
+import pojo.entity.TableBeanBinding_TablaTipo;
 import pojo.me_TableBeanBinding_PruebasContrastacionXReclamo;
 
 @Service

@@ -1,9 +1,3 @@
-/*
- * To change this license header, choose License Headers in Project Properties.
- * To change this template file, choose Tools | Templates
- * and open the template in the editor.
- */
-
 package cobranza.bussiness;
 
 import comercial.helper.Parametro;
@@ -11,13 +5,12 @@ import java.math.BigDecimal;
 import java.math.BigInteger;
 import java.util.Date;
 import java.util.List;
-import pojo.TableBeanBinding_HistoricoCortesReaperturasSuministro;
+import pojo.entity.TableBeanBinding_HistoricoCortesReaperturasSuministro;
 import pojo.me_TableBeanBinding_Previo_Suministros_Reapertura;
 import to.DatosRegistroChequeTransferencia;
 import to.TO_ChequeTransferencia;
 import to.TO_GestionCobranza;
 import to.TO_GestionCobranzaDetalle;
-import to.TO_GestionCobranzaMonitoreo;
 import to.TO_GestionCobranzaSeguimiento;
 import to.TO_GestionCobranzaTotales;
 

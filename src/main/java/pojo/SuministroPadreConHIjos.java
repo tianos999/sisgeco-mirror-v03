@@ -1,13 +1,10 @@
-/*
- * To change this template, choose Tools | Templates
- * and open the template in the editor.
- */
 package pojo;
 
 import java.io.Serializable;
 import java.util.List;
 
 import comercial.entity.TbSuministro;
+import pojo.entity.ca_TableBeanBinding_Suministros_Hijos;
 
 /**
  *

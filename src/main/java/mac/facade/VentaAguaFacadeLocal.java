@@ -1,7 +1,3 @@
-/*
- * To change this template, choose Tools | Templates
- * and open the template in the editor.
- */
 package mac.facade;
 
 import java.math.BigDecimal;
@@ -17,7 +13,7 @@ import mac.recurso.ObjetoRegistrarEmisionVales;
 import mac.recurso.ObjetoRegistrarSolicitudVentaAgua;
 import pojo.RecuperoMasivoVentaAgua;
 import pojo.RecuperoVentaAgua;
-import pojo.TableBeanBinding_RecuperosPendientes;
+import pojo.entity.TableBeanBinding_RecuperosPendientes;
 import to.TO_DatosDespachoAgua;
 import to.TO_ObjetoTipo;
 

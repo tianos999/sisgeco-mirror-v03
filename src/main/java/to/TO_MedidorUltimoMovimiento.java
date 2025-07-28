@@ -4,7 +4,7 @@
  */
 package to;
 
-import pojo.TableBeanBinding_MovimientoMedidor;
+import pojo.entity.TableBeanBinding_MovimientoMedidor;
 
 /**
  *

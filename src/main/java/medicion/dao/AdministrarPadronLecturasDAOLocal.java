@@ -1,7 +1,3 @@
-/*
- * To change this template, choose Tools | Templates
- * and open the template in the editor.
- */
 package medicion.dao;
 
 import java.util.List;
@@ -27,9 +23,9 @@ import comercial.entity.TbSecuenciaLectura;
 import comercial.entity.TbSecuenciaLecturaPK;
 import net.sf.json.JSONArray;
 import pojo.DataInformeConsumoAtipico;
-import pojo.TableBeanBinding_Padron_Detalle_Asignado_Suministros_Toma_Lectura;
-import pojo.TableBeanBinding_Padron_Detalle_Suministros_Toma_Lectura;
-import pojo.TableBeanBinding_Padron_Suministros_Toma_Lectura;
+import pojo.entity.TableBeanBinding_Padron_Detalle_Asignado_Suministros_Toma_Lectura;
+import pojo.entity.TableBeanBinding_Padron_Detalle_Suministros_Toma_Lectura;
+import pojo.entity.TableBeanBinding_Padron_Suministros_Toma_Lectura;
 import pojo.me_TableBeanBinding_ConsultarConsumos;
 import pojo.me_TableBeanBinding_DataLecturaAnteriorParaCriticar;
 import pojo.me_TableBeanBinding_DataPadronLecturas;

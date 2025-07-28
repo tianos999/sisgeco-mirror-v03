@@ -61,7 +61,7 @@ import mac.dao.AdministrarContratoDAOLocal;
 import mac.dao.AdministrarSolicitudesDAOLocal;
 import mac.dao.ConsultaMACDAOLocal;
 import pojo.ConvenioCuota;
-import pojo.ca_TableBeanBinding_BuscarSolicitud_Fact;
+import pojo.entity.ca_TableBeanBinding_BuscarSolicitud_Fact;
 import seguridad.servicios.ServicioUsuario;
 import servicio.ServicioDescObjetoTipo;
 import servicio.ServicioParametros;

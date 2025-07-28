@@ -33,7 +33,7 @@ import exceptions.ExceptionAdministrarTablas;
 import java.util.List;
 import org.hibernate.Session;
 import pojo.Grupo;
-import pojo.ca_TableBeanBinding_ObjetoTipo;
+import pojo.entity.ca_TableBeanBinding_ObjetoTipo;
 import to.TO_Ciclos;
 import to.TO_Consulta;
 

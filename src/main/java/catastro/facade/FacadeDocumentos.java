@@ -9,7 +9,7 @@ import exceptions.ExceptionComercial;
 import java.util.List;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
-import pojo.ca_TableBeanBinding_Documento_Esc;
+import pojo.entity.ca_TableBeanBinding_Documento_Esc;
 
 @Service
 public class FacadeDocumentos implements FacadeDocumentosLocal {

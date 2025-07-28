@@ -1,10 +1,7 @@
-/*
- * To change this template, choose Tools | Templates
- * and open the template in the editor.
- */
 package catastro.facade;
 
 import jakarta.ejb.Local;
+import pojo.entity.ca_TableBeanBinding_DiametroEjecucion;
 
 /**
  *
@@ -25,8 +22,8 @@ public interface FacadeDiametroEjecucionLocal {
 
     public comercial.entity.TbDiametroEjecutor buscarDiametroEjecutor(long idDiametroEjecutor);
 
-    public java.util.List<pojo.ca_TableBeanBinding_DiametroEjecucion> getListaTodosDiametroEjecutor(int id_provincia, int id_distrito, long id_diamEjec) throws java.lang.Exception;
+    public java.util.List<ca_TableBeanBinding_DiametroEjecucion> getListaTodosDiametroEjecutor(int id_provincia, int id_distrito, long id_diamEjec) throws java.lang.Exception;
 
-    public java.util.List<pojo.ca_TableBeanBinding_DiametroEjecucion> getListaTodosDiametroEjecutor() throws java.lang.Exception;
+    public java.util.List<ca_TableBeanBinding_DiametroEjecucion> getListaTodosDiametroEjecutor() throws java.lang.Exception;
     
 }

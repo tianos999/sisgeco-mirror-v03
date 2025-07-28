@@ -1,12 +1,10 @@
-/*
- * To change this template, choose Tools | Templates
- * and open the template in the editor.
- */
 package pojo;
 
 import java.io.Serializable;
 import java.util.List;
 
+import pojo.entity.TableBeanBinding_ConexionAgua;
+import pojo.entity.TableBeanBinding_ConexionDesague;
 import to.TO_SectorAgua;
 import to.TO_SectorDesague;
 import to.TO_SuministroHeader;

@@ -22,7 +22,7 @@ import org.hibernate.transform.Transformers;
 import org.hibernate.type.StandardBasicTypes;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
-import pojo.TableBeanBinding_HistoricoCortesReaperturasSuministro;
+import pojo.entity.TableBeanBinding_HistoricoCortesReaperturasSuministro;
 import pojo.me_TableBeanBinding_Previo_Suministros_Reapertura;
 import recaudacion.dao.AdministrarPagosLocal;
 import seguridad.servicios.ServicioUsuario;

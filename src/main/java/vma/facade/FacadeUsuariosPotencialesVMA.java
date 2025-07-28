@@ -15,9 +15,9 @@ import java.util.Map;
 
 import org.springframework.stereotype.Service;
 
-import pojo.TableBeanBinding_UndCorteReaperturaVMA;
-import pojo.TableBeanBinding_UsuariosPotencialesVMA;
-import pojo.TableBeanBinding_UsuariosPotencialesVMAInspeccionadosParaRegistroUnd;
+import pojo.entity.TableBeanBinding_UndCorteReaperturaVMA;
+import pojo.entity.TableBeanBinding_UsuariosPotencialesVMA;
+import pojo.entity.TableBeanBinding_UsuariosPotencialesVMAInspeccionadosParaRegistroUnd;
 import to.TO_Anexos_VMA;
 import to.TO_Desague_Industrial_Inspeccion;
 import to.TO_HistoricoInspeccionesUnd;

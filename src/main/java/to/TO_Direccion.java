@@ -1,43 +1,39 @@
-/*
- * To change this template, choose Tools | Templates
- * and open the template in the editor.
- */
 package to;
 
 import comercial.entity.TbClienteDireccion;
 import java.io.Serializable;
-import pojo.TableBeanBinding_ClienteDireccion;
-import pojo.TableBeanBinding_SuministroDireccion;
+import pojo.entity.TableBeanBinding_ClienteDireccion;
+import pojo.entity.TableBeanBinding_SuministroDireccion;
 
 /**
  *
  * @author Propietario
  */
 public class TO_Direccion implements Serializable {
-
-    private Long numPredio;
-    private Integer idProvincia;
-    private Integer idDistrito;
-    private Integer numZona;
-    private Integer numVia;
-    private Integer idZona;
-    private Integer idVia;
-    private String numero;
-    private String lote;
-    private Integer piso;
-    private String manzana;
-    private String referencia;
-    private String tipoVia;
-    private String descVia;
-    private String tipoZona;
-    private String descZona;
-    private String descProvincia;
-    private String descDistrito;
-    private String direccionCompleta;
-    private String departamento;
-
-    public TO_Direccion() {
-    }
+	
+	private Long numPredio;
+	private Integer idProvincia;
+	private Integer idDistrito;
+	private Integer numZona;
+	private Integer numVia;
+	private Integer idZona;
+	private Integer idVia;
+	private String numero;
+	private String lote;
+	private Integer piso;
+	private String manzana;
+	private String referencia;
+	private String tipoVia;
+	private String descVia;
+	private String tipoZona;
+	private String descZona;
+	private String descProvincia;
+	private String descDistrito;
+	private String direccionCompleta;
+	private String departamento;
+	
+	public TO_Direccion() {
+	}
 
     public TO_Direccion(TableBeanBinding_ClienteDireccion tbbcd) {
         this.idProvincia = tbbcd.getIdProvincia();

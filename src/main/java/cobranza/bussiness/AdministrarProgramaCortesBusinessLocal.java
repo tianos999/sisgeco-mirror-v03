@@ -1,7 +1,3 @@
-/*
- * To change this template, choose Tools | Templates
- * and open the template in the editor.
- */
 package cobranza.bussiness;
 
 import comercial.entity.TbCargaTrabajo;
@@ -22,7 +18,7 @@ import pojo.SuministrosAptosCargaTrabajoOperadorArchivo;
 import pojo.SuministrosAptosProgramaCortesArchivo;
 import pojo.SuministrosCargaTrabajoOperadorRechazo;
 import pojo.SuministrosProgramaCortesRechazo;
-import pojo.TableBeanBinding_PrevioProgramaCortes;
+import pojo.entity.TableBeanBinding_PrevioProgramaCortes;
 import pojo.cob_TableBeanBinding_ConsultarProcesoJudicial;
 import pojo.cob_TableBeanBinding_ConsultarRecibosDelProcesoJudicial;
 import pojo.cob_TableBeanBinding_ConsultarRecibosProcesoJudicial;

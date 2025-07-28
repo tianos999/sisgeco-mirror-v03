@@ -1,7 +1,3 @@
-/*
- * To change this template, choose Tools | Templates
- * and open the template in the editor.
- */
 package catastro.business;
 
 import catastro.recurso.ObjetoRSMP;
@@ -61,16 +57,16 @@ import pojo.SuministroConexiones;
 import pojo.SuministroPadreConHIjos;
 import pojo.SuministroSecuenciaRutasLecturas;
 import pojo.SuministroUnidadesUso;
-import pojo.TableBeanBinding_BuscarPredioPorNumInscripcion;
-import pojo.TableBeanBinding_Cliente;
-import pojo.TableBeanBinding_ClienteDireccion;
-import pojo.TableBeanBinding_SecuenciaReparto;
-import pojo.ca_Suministros_Secuenciar_x_Grupo;
-import pojo.ca_TableBeanBinding_CambioCodCat;
-import pojo.ca_TableBeanBinding_Suministros_Hijos;
-import pojo.ca_TableBeanBinding_Suministros_x_CodCastastral;
-import pojo.ca_TableBeanBinding_UnidadUso_Suministro;
-import pojo.ca_TableBinding_SuministroPorPredio;
+import pojo.entity.TableBeanBinding_BuscarPredioPorNumInscripcion;
+import pojo.entity.TableBeanBinding_Cliente;
+import pojo.entity.TableBeanBinding_ClienteDireccion;
+import pojo.entity.TableBeanBinding_SecuenciaReparto;
+import pojo.entity.ca_Suministros_Secuenciar_x_Grupo;
+import pojo.entity.ca_TableBeanBinding_CambioCodCat;
+import pojo.entity.ca_TableBeanBinding_Suministros_Hijos;
+import pojo.entity.ca_TableBeanBinding_Suministros_x_CodCastastral;
+import pojo.entity.ca_TableBeanBinding_UnidadUso_Suministro;
+import pojo.entity.ca_TableBinding_SuministroPorPredio;
 import pojo.med_TableBeanBinding_HistoricoConsumoPeriodo;
 import to.TO_AdmUnidUsoSuministro;
 import to.TO_AdministrarSuministro;
@@ -83,9 +79,7 @@ import to.TO_FichaCatastral;
 import to.TO_PromedioSuministro;
 import to.TO_SecuenciarSuministro_x_Grupo;
 import pojo.DataSuministroFactibilidad;
-import pojo.ParametrosFormularioOficinaVirtual;
 import to.TO_Consulta;
-import to.TO_FichaCatastral_Listas;
 import to.TO_SuministroCiclos;
 import to.TO_SuministroCorte;
 import to.TO_SuministroFichaCatastral;

@@ -17,9 +17,9 @@ import comercial.helper.Parametro;
 import java.util.Date;
 import java.util.List;
 import org.hibernate.Session;
-import pojo.TableBeanBinding_Reclamo;
-import pojo.TableBeanBinding_Reclamos_Para_Finalizar;
-import pojo.ca_TableBeanBinding_BuscarInformeTecnicoOperacional_ope;
+import pojo.entity.TableBeanBinding_Reclamo;
+import pojo.entity.TableBeanBinding_Reclamos_Para_Finalizar;
+import pojo.entity.ca_TableBeanBinding_BuscarInformeTecnicoOperacional_ope;
 
 /**
  *

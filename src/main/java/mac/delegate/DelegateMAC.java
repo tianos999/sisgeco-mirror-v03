@@ -1,7 +1,3 @@
-/*
- * To change this template, choose Tools | Templates
- * and open the template in the editor.
- */
 package mac.delegate;
 
 import java.math.BigDecimal;
@@ -99,9 +95,9 @@ import pojo.SolicitudAtencion;
 import pojo.SolicitudServicio;
 import pojo.SolicitudServicioConfirmacionRespuesta;
 import pojo.SuministroParametroConvenioPorDeuda;
-import pojo.TableBeanBinding_ConveniosAnular;
-import pojo.TableBeanBinding_RecuperosPendientes;
-import pojo.ca_TableBeanBinding_SolicitudesPendientes;
+import pojo.entity.TableBeanBinding_ConveniosAnular;
+import pojo.entity.TableBeanBinding_RecuperosPendientes;
+import pojo.entity.ca_TableBeanBinding_SolicitudesPendientes;
 import pojo.mac_TableBeanBinding_Consulta_Cuenta_Corriente_Cabecera;
 import pojo.mac_TableBeanBinding_Consulta_Cuenta_Corriente_Detalle;
 import pojo.mac_TableBeanBinding_Consulta_Cuotas_Convenio;

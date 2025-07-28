@@ -57,7 +57,7 @@ import pojo.Problema;
 import pojo.ProblemaDatos;
 import pojo.ReclamoAtencion;
 import pojo.RespuestaData;
-import pojo.TableBeanBinding_BuscarPredioPorNumInscripcion;
+import pojo.entity.TableBeanBinding_BuscarPredioPorNumInscripcion;
 import pojo.Usuario;
 import recaudacion.business.BusinessBeanBindingRecaudacionLocal;
 import reclamos.dao.ProblemaDaoLocal;

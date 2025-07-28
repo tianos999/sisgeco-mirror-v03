@@ -18,7 +18,7 @@ import exceptions.ExceptionComercial;
 import java.util.List;
 import org.hibernate.Session;
 import pojo.ObjetoRegistrarFactibilidad;
-import pojo.ca_TableBeanBinding_materiales_Fact;
+import pojo.entity.ca_TableBeanBinding_materiales_Fact;
 import to.TO_FactibilidadPredio;
 import to.TO_FactibilidadUnidUso;
 import to.TO_SuministroHeader;

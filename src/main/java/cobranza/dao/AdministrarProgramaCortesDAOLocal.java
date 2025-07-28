@@ -1,7 +1,3 @@
-/*
- * To change this template, choose Tools | Templates
- * and open the template in the editor.
- */
 package cobranza.dao;
 
 import comercial.entity.TbProgramaCorte;
@@ -9,7 +5,7 @@ import comercial.entity.TbProgramaLevantamiento;
 import java.util.List;
 import org.hibernate.Session;
 import pojo.ProgramaCorteDetalle;
-import pojo.TableBeanBinding_PrevioProgramaCortes;
+import pojo.entity.TableBeanBinding_PrevioProgramaCortes;
 
 /**
  *

@@ -5,7 +5,7 @@
 package to;
 
 import java.util.List;
-import pojo.ca_TableBeanBinding_Suministros_Hijos;
+import pojo.entity.ca_TableBeanBinding_Suministros_Hijos;
 
 /**
  *

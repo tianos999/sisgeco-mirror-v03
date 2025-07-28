@@ -1,7 +1,3 @@
-/*
- * To change this template, choose Tools | Templates
- * and open the template in the editor.
- */
 package mac.business;
 
 import java.math.BigDecimal;
@@ -100,7 +96,7 @@ import pojo.DataSuministroEmpadronamientoCliente;
 import pojo.MontosSuministro;
 import pojo.ServicioSolicitado;
 import pojo.SolicitudAtencion;
-import pojo.ca_TableBeanBinding_SolicitudesPendientes;
+import pojo.entity.ca_TableBeanBinding_SolicitudesPendientes;
 import pojo.mac_TableBeanBinding_Consulta_Cuenta_Corriente_Cabecera;
 import recaudacion.business.BusinessBeanBindingRecaudacionLocal;
 import recaudacion.dao.AdministrarPagosLocal;

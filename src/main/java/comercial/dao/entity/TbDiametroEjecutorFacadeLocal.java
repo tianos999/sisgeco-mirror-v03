@@ -1,12 +1,10 @@
-/*
- * To change this template, choose Tools | Templates
- * and open the template in the editor.
- */
 package comercial.dao.entity;
 
 import comercial.entity.TbDiametroEjecutor;
 import java.util.List;
 import jakarta.ejb.Local;
+import pojo.entity.ca_TableBeanBinding_DiametroEjecucion;
+
 import org.hibernate.Session;
 
 /**
@@ -32,5 +30,5 @@ public interface TbDiametroEjecutorFacadeLocal {
 
     public java.util.List<comercial.entity.TbDiametroEjecutor> getListaDiametroEjecutor_ProvDist(Session s,int id_provincia, int id_distrito) throws java.lang.Exception;
 
-    public java.util.List<pojo.ca_TableBeanBinding_DiametroEjecucion> getListaTodosDiametroEjecutor(Session s,int id_provincia, int id_distrito, long id_diamEjec) throws java.lang.Exception;
+    public java.util.List<ca_TableBeanBinding_DiametroEjecucion> getListaTodosDiametroEjecutor(Session s,int id_provincia, int id_distrito, long id_diamEjec) throws java.lang.Exception;
 }

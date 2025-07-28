@@ -1,7 +1,3 @@
-/*
- * To change this template, choose Tools | Templates
- * and open the template in the editor.
- */
 package cas.business;
 
 import cas.dao.BeanBindingCASDAOLocal;
@@ -19,8 +15,8 @@ import org.springframework.stereotype.Service;
 import pojo.CAS_TableBeanBinding_AccionesBySistemaFechaRegistro;
 import pojo.CAS_TableBeanBinding_CargaTrabajoGenerada;
 import pojo.DetalleSeguimientoCargaTrabajo;
-import pojo.TableBeanBinding_AccionesByCodTipoAccionSistemaFechaRegistroNumInscripcion;
-import pojo.TableBeanBinding_SuministroImpedimento;
+import pojo.entity.TableBeanBinding_AccionesByCodTipoAccionSistemaFechaRegistroNumInscripcion;
+import pojo.entity.TableBeanBinding_SuministroImpedimento;
 import pojo.cas_TableBeanBinding_BuscarAccionesConImpedimento;
 import to.TO_CargaTrabajo;
 import to.TO_DetalleResumenCargaTrabajo;
