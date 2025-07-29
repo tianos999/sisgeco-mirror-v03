@@ -240,7 +240,7 @@ function archivoProcesadoGCTOPE_ARCHIVO_Cob(haySuministrosAptosCorte){
 function crearTablaSuministrosAptosCargaTrabajoGCTOPE_ARCHIVO_Cob(){
     var tabla = "#tablaGCTOPE_ARCHIVO_Cob";
     var pie = "#ptablaGCTOPE_ARCHIVO_Cob";
-    var c = ['ID','Suministro','Cliente','<img src=\u0027imagenes/delete_icon.png\u0027/>'];
+    var c = ['ID','Suministro','Cliente','<img src=\u0027resources/imagenes/delete_icon.png\u0027/>'];
     var cm = [
         {
             name:'id',

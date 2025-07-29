@@ -4637,7 +4637,7 @@ function agregarTipoPagoPM(tipoPago, elemento) {
     nuevoTipo.label = label;
     nuevoTipo.monto = 0;
     lista.push(nuevoTipo);
-    nuevoTipo.opcion = '<button class="btnPagoMixto" onclick="eliminarTipoPagoPM(\'' + nuevoTipo.id + '\', this);" title="Clic para eliminar" ><img src=\u0027imagenes/delete_icon.png\u0027/ width=\u002714px\u0027 height=\u002714px\u0027 ></button>';
+    nuevoTipo.opcion = '<button class="btnPagoMixto" onclick="eliminarTipoPagoPM(\'' + nuevoTipo.id + '\', this);" title="Clic para eliminar" ><img src=\u0027resources/imagenes/delete_icon.png\u0027/ width=\u002714px\u0027 height=\u002714px\u0027 ></button>';
     $("#" + idTabla).setDataJQrid(lista);
     $("#" + idTabla).trigger('reloadGrid');
     $(".btnPagoMixto").button();
@@ -5097,7 +5097,7 @@ function lpad(n, width, z) {
 function crearTablaSuministrosAceptados(tabla, pie) {
 //    var tabla = "#tablaGPCMARCHIVO_Cob";
 //    var pie = "#ptablaGPCMARCHIVO_Cob";
-  var c = ['ID', 'Suministro', 'Cod. Catastral', 'Cliente', 'Direcci\xF3n', '<img src=\u0027imagenes/delete_icon.png\u0027/>'];
+  var c = ['ID', 'Suministro', 'Cod. Catastral', 'Cliente', 'Direcci\xF3n', '<img src=\u0027resources/imagenes/delete_icon.png\u0027/>'];
   var cm = [
     {
       name: 'id',

@@ -87,7 +87,7 @@
                                 <td>${roldePreRol.numRol}</td>
                                 <td>${roldePreRol.descripcionRol}</td>
                                 <td>
-                                    <button type="button" id="btnDel${roldePreRol.numRol}NRP_SEG" onclick="eliminarFilaNRPSEG(${roldePreRol.numRol})" ><img src="resources/imagenes/delete_icon.png" width="16px" height="16px" /></button>                         
+                                    <button type="button" id="btnDel${roldePreRol.numRol}NRP_SEG" onclick="eliminarFilaNRPSEG(${roldePreRol.numRol})" ><img src="resources/resources/imagenes/delete_icon.png" width="16px" height="16px" /></button>                         
                                 </td>
                             </tr>
                         </c:forEach>

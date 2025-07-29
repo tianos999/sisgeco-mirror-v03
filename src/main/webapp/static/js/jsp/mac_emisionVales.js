@@ -532,7 +532,7 @@ function crearTablaValesDesigualesEV_Mac(){
         rowNum: 5,
         rowList: [5,10],
         rownumbers: true,
-        colNames:['Cantidad (m3)','Cantidad Total','Compra Vale','numInscripcion','valesIguales','Id Pozo','Pozo','id M. Despacho','M. Despacho','P. Cisterna','Num Zona','Zona','Num Via','Via', 'Referencia','Importe Total', 'numDiasFechaVencimiento', '<img src=\u0027imagenes/delete_icon.png\u0027/>', 'toValeGuiaRemision'],
+        colNames:['Cantidad (m3)','Cantidad Total','Compra Vale','numInscripcion','valesIguales','Id Pozo','Pozo','id M. Despacho','M. Despacho','P. Cisterna','Num Zona','Zona','Num Via','Via', 'Referencia','Importe Total', 'numDiasFechaVencimiento', '<img src=\u0027resources/imagenes/delete_icon.png\u0027/>', 'toValeGuiaRemision'],
         colModel:[
         {
             name:'cantidadM3',
@@ -660,7 +660,7 @@ function addValeEV_Mac(){
             return;
         }
         tbVale.cantidadTotal=cantTotal;
-        tbVale.btnEliminar="<button class=\u0027btnatend\u0027 type=\u0027button\u0027 class='btnTr' onclick='eliminarRegistroValesDesigualesEV_Mac(\u0022"+tbVale.cantidadTotal+"\u0022)' ><img src=\u0027imagenes/delete_icon.png\u0027/></button>";
+        tbVale.btnEliminar="<button class=\u0027btnatend\u0027 type=\u0027button\u0027 class='btnTr' onclick='eliminarRegistroValesDesigualesEV_Mac(\u0022"+tbVale.cantidadTotal+"\u0022)' ><img src=\u0027resources/imagenes/delete_icon.png\u0027/></button>";
         $("#listValesDesigualesEV_Mac").addRowData(tbVale.cantTotal, tbVale,"last");
         $("#listValesDesigualesEV_Mac").showCol("btnEliminar").trigger('reloadGrid');            
     

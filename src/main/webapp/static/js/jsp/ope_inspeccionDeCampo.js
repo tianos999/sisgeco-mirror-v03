@@ -495,7 +495,7 @@ function agregarNuevaActividadEnTabla_IDC_MAC(data) {
         /*if (data[i].fecha_fin == undefined) {
          data[i].fecha_fin = "";
          }*/
-        data[i].eliminar = '<button onclick="eliminarActividadEstimada_IDC_MAC(' + i + ');" class="btnEliminarActividadIDC_MAC"><img src=\u0027imagenes/delete_icon.png\u0027 width=\u002716px\u0027 height=\u002716px\u0027 /></button>';
+        data[i].eliminar = '<button onclick="eliminarActividadEstimada_IDC_MAC(' + i + ');" class="btnEliminarActividadIDC_MAC"><img src=\u0027resources/imagenes/delete_icon.png\u0027 width=\u002716px\u0027 height=\u002716px\u0027 /></button>';
     }
     $("#tbActividadesEstimadasIDC_MAC").jqGrid('setGridParam', {
         data: data
@@ -511,7 +511,7 @@ function eliminarActividadEstimada_IDC_MAC(indice) {
     $("#tbActividadesEstimadasIDC_MAC").clearGridData();
     //actualizar indice de eliminar actividades
     for (var i = 0; i < actividadesEstimadasIDC_MAC.length; i++) {
-        actividadesEstimadasIDC_MAC[i].eliminar = '<button onclick="eliminarActividadEstimada_IDC_MAC(' + i + ');" class="btnEliminarActividadIDC_MAC"><img src=\u0027imagenes/delete_icon.png\u0027 width=\u002716px\u0027 height=\u002716px\u0027 /></button>';
+        actividadesEstimadasIDC_MAC[i].eliminar = '<button onclick="eliminarActividadEstimada_IDC_MAC(' + i + ');" class="btnEliminarActividadIDC_MAC"><img src=\u0027resources/imagenes/delete_icon.png\u0027 width=\u002716px\u0027 height=\u002716px\u0027 /></button>';
     }
     $("#tbActividadesEstimadasIDC_MAC").setDataJQrid(actividadesEstimadasIDC_MAC);
     $("#tbActividadesEstimadasIDC_MAC").trigger('reloadGrid');
@@ -1021,7 +1021,7 @@ function saltosSiguientes_IDC_MAC() {
  
  var data = $(tablaPruebasIDC_MAC).getGridParam('data');
  var nextIndex = 1 + data.length;
- var btnEliminar = "<button class=\u0027btnatend\u0027 type=\u0027button\u0027 onclick='delPruebaIDC_MAC(" + nextIndex + ")' ><img src=\u0027imagenes/delete_icon.png\u0027 width=\u002716px\u0027 height=\u002716px\u0027 /></button>";
+ var btnEliminar = "<button class=\u0027btnatend\u0027 type=\u0027button\u0027 onclick='delPruebaIDC_MAC(" + nextIndex + ")' ><img src=\u0027resources/imagenes/delete_icon.png\u0027 width=\u002716px\u0027 height=\u002716px\u0027 /></button>";
  var obj = {
  id: nextIndex,
  descripcion: prueba.toUpperCase(),
@@ -1319,7 +1319,7 @@ function saltosSiguientes_IDC_MAC() {
  
  var data = $(tablaPruebasRRPD_Mac).getGridParam('data');
  var nextIndex = 1 + data.length;
- var btnEliminar = "<button class=\u0027btnatend\u0027 type=\u0027button\u0027 onclick='delPruebaRRPD_Mac(" + nextIndex + ")' ><img src=\u0027imagenes/delete_icon.png\u0027 width=\u002716px\u0027 height=\u002716px\u0027 /></button>";
+ var btnEliminar = "<button class=\u0027btnatend\u0027 type=\u0027button\u0027 onclick='delPruebaRRPD_Mac(" + nextIndex + ")' ><img src=\u0027resources/imagenes/delete_icon.png\u0027 width=\u002716px\u0027 height=\u002716px\u0027 /></button>";
  var obj = {
  id: nextIndex,
  descripcion: prueba.toUpperCase(),

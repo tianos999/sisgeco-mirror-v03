@@ -33,7 +33,7 @@ function crearTablaRecibosCAR_Fac() {
         heigth: 125,
         rowNum: 10,
         rowList: [5, 10],
-        colNames: ['idCorrRecfac', 'RECIBO', 'SUMINISTRO', 'PERIODO', 'ESTADO', '<img src=\u0027imagenes/delete_icon.png\u0027/>'],
+        colNames: ['idCorrRecfac', 'RECIBO', 'SUMINISTRO', 'PERIODO', 'ESTADO', '<img src=\u0027resources/imagenes/delete_icon.png\u0027/>'],
         colModel: [
             {
                 name: 'idCorrRecfac',
@@ -283,7 +283,7 @@ function existeReciboEnTablaCAR_Fac(idCorrRecFac) {
 }
 function agregarReciboEnTablaCAR_Fac(recibo) {
     recibo.recibo = lpad(recibo.serie, 3) + "-" + lpad(recibo.codigo, 8) + "-" + lpad(recibo.verificacion, 2);
-    recibo.btnEliminar = "<button class=\u0027btnatend\u0027 type=\u0027button\u0027 id='btnDelCAR_Mac" + recibo.idCorrRecfac + "' onclick='eliminarReciboEnTablaCAR_Fac(" + recibo.idCorrRecfac + ")' ><img src=\u0027imagenes/delete_icon.png\u0027 width=\u002716px\u0027 height=\u002716px\u0027 /></button>";
+    recibo.btnEliminar = "<button class=\u0027btnatend\u0027 type=\u0027button\u0027 id='btnDelCAR_Mac" + recibo.idCorrRecfac + "' onclick='eliminarReciboEnTablaCAR_Fac(" + recibo.idCorrRecfac + ")' ><img src=\u0027resources/imagenes/delete_icon.png\u0027 width=\u002716px\u0027 height=\u002716px\u0027 /></button>";
     $("#listCAR_Fac").addRowData(0, recibo, "first");
     $("#listCAR_Fac").trigger('reloadGrid');
 }

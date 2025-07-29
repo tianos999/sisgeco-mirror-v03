@@ -36,7 +36,7 @@
                     <td></td>
                     <td></td>
                     <td></td>
-                    <td><button onclick="quitarUnidadUsoRFCUU_Cat(${uu.numUnidadUso});return false;" class="btnEliminarUU_RFCUU_Cat"><img src="resources/imagenes/delete_icon.png" width="16px" height="16px" /></button></td>
+                    <td><button onclick="quitarUnidadUsoRFCUU_Cat(${uu.numUnidadUso});return false;" class="btnEliminarUU_RFCUU_Cat"><img src="resources/resources/imagenes/delete_icon.png" width="16px" height="16px" /></button></td>
                     <td>false</td>
                 </tr>
             </c:forEach>            

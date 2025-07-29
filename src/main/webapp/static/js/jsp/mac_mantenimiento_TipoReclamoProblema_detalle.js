@@ -445,7 +445,7 @@ function agregarMedioProbatorio() {
     var data = $("#tbMedioProbatorioMTRP_Mac").getGridParam('data');    
     if(verificarNumeroMedioProbatorio(data, $("#idMedioProbatorioMTRP_Mac").val())){$("#mensajeMTRPD_Mac").html("<span class='lbFracaso'>YA EST\xC1 EN LISTA MEDIO PROBATORIO N\xB0 " + $("#idMedioProbatorioMTRP_Mac").val() + "</span>"); $("#idMedioProbatorioMTRP_Mac").focus();return;}        
     var nextIndex = 1+data.length;
-    var btnEliminar="<button class=\u0027btnatend\u0027 type=\u0027button\u0027 onclick='eliminarMedioProbatorio("+nextIndex+")' ><img src=\u0027imagenes/delete_icon.png\u0027 width=\u002716px\u0027 height=\u002716px\u0027 /></button>";
+    var btnEliminar="<button class=\u0027btnatend\u0027 type=\u0027button\u0027 onclick='eliminarMedioProbatorio("+nextIndex+")' ><img src=\u0027resources/imagenes/delete_icon.png\u0027 width=\u002716px\u0027 height=\u002716px\u0027 /></button>";
     var obj = {
         id:nextIndex,
         id_medio_probatorio:esn($.trim($("#idMedioProbatorioMTRP_Mac").val())),
@@ -470,7 +470,7 @@ function cargarListaReclamoMedioProbatorioPorTipoReclamoProblema(listaReclamoMed
    if(listaReclamoMedioProbatorioPorTipoReclamoProblema.length > 0){
        for(var i = 0 ; i < listaReclamoMedioProbatorioPorTipoReclamoProblema.length; i++){
             var nextIndex = 1+i;
-            var btnEliminar="<button class=\u0027btnatend\u0027 type=\u0027button\u0027 onclick='eliminarMedioProbatorio("+nextIndex+")' ><img src=\u0027imagenes/delete_icon.png\u0027 width=\u002716px\u0027 height=\u002716px\u0027 /></button>";        
+            var btnEliminar="<button class=\u0027btnatend\u0027 type=\u0027button\u0027 onclick='eliminarMedioProbatorio("+nextIndex+")' ><img src=\u0027resources/imagenes/delete_icon.png\u0027 width=\u002716px\u0027 height=\u002716px\u0027 /></button>";        
             var obj = {
                 id:nextIndex,
                 id_medio_probatorio:esn(listaReclamoMedioProbatorioPorTipoReclamoProblema[i].id),

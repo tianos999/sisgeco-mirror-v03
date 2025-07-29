@@ -1252,7 +1252,7 @@ function verificarDatosFactibilidadRF_Cat(){
         //        }
                 
         //        validar datos tecnicos
-        //Validamos los diametros válidos
+        //Validamos los diametros vï¿½lidos
         mensaje='';
         if (($("#chkResFactibilidadAgua").is(":checked")) || ($("#chkResFactibilidadDesague").is(":checked"))) {
             if ($("#chkResFactibilidadAgua").is(":checked")) {
@@ -1403,7 +1403,7 @@ function verificarDatosFactibilidadRF_Cat(){
             if(($("#chkResFactibilidadAgua").is(":checked")||$("#chkResFactibilidadDesague").is(":checked")) && !esConexionMasiva){
                 //validar que tipo de pavimento de agua y/o desague sea autoexcluyente
 //                 
-//                SE QUITÓ ESTA VALIDACIÓN PORQUE SI DEBE PERMITIR INGRESAR MAS DE UN TIPO DE PAVIMENTO
+//                SE QUITï¿½ ESTA VALIDACIï¿½N PORQUE SI DEBE PERMITIR INGRESAR MAS DE UN TIPO DE PAVIMENTO
 //                var contAgua=0,contDesague=0;
 //                $('#tablaTipoPavimentoRF_Cat tbody tr').each(function(index){
 //                    var textoAgua=$(this).find('td').eq(1).find('input').val();
@@ -1981,7 +1981,7 @@ function agregarUnidUsoRF_Cat(){
             arrayUnidUso.temporal="<input type='checkbox' "+ (checado?"checked='checked'":"") +" onClick='this.checked= !this.checked'>";
             arrayUnidUso.flagTemporal=(checado?true:false);
             arrayUnidUso.duracion=(checado? $("#txtDurTemUniUsoR_Cat").val():"--");
-            arrayUnidUso.btnEliminar="<button class=\u0027btnatend\u0027 type=\u0027button\u0027 id='btn_tbm_'"+arrayUnidUso.id+" class='btnTr'onclick='eliminarRegistroTablaRF_Cat(\u0022"+arrayUnidUso.id+"\u0022,\u0022listUnidUsoRF_Cat\u0022)' ><img src=\u0027imagenes/delete_icon.png\u0027/></button>";
+            arrayUnidUso.btnEliminar="<button class=\u0027btnatend\u0027 type=\u0027button\u0027 id='btn_tbm_'"+arrayUnidUso.id+" class='btnTr'onclick='eliminarRegistroTablaRF_Cat(\u0022"+arrayUnidUso.id+"\u0022,\u0022listUnidUsoRF_Cat\u0022)' ><img src=\u0027resources/imagenes/delete_icon.png\u0027/></button>";
             $("#listUnidUsoRF_Cat").addRowData( arrayUnidUso.id,arrayUnidUso,"last");        
             $("#listUnidUsoRF_Cat").trigger('reloadGrid');
             flagTemp=(checado)?true:false;
@@ -2041,7 +2041,7 @@ function agregarMaterialRF_Cat(){
         arrayMateriales.idTipoMaterial= $("#txttipo_materialRF_Cat").val();
         arrayMateriales.descTipoMaterial= $("#txttipo_materialRF_Cat2").val();
         arrayMateriales.id= select;
-        arrayMateriales.btnEliminar="<button class=\u0027btnatend\u0027 type=\u0027button\u0027 id='btn_tbm_'"+arrayMateriales.id+" class='btnTr'onclick='eliminarRegistroTablaRF_Cat(\u0022"+arrayMateriales.id+"\u0022,\u0022listMaterialesRF_Cat\u0022)' ><img src=\u0027imagenes/delete_icon.png\u0027/></button>";
+        arrayMateriales.btnEliminar="<button class=\u0027btnatend\u0027 type=\u0027button\u0027 id='btn_tbm_'"+arrayMateriales.id+" class='btnTr'onclick='eliminarRegistroTablaRF_Cat(\u0022"+arrayMateriales.id+"\u0022,\u0022listMaterialesRF_Cat\u0022)' ><img src=\u0027resources/imagenes/delete_icon.png\u0027/></button>";
         $("#listMaterialesRF_Cat").addRowData( arrayMateriales.id,arrayMateriales);
         $("#listMaterialesRF_Cat").trigger('reloadGrid');
         $(".rstMaterialesRF_Cat").not(".rstTipoConexRF_Cat").each(function (){
@@ -2369,7 +2369,7 @@ function carga_tabla_MaterialesRF_Cat(){
         rownumbers : true, 
         width: 650, 
         rowList: [5,10],
-        colNames:['id','IdMaterial','Cant.','Unid','Descripcion Material','idTipoMaterial','Tipo Material','idDiametro','Di&aacute;metro','idTipoServ','Servicio',"<img src=\u0027imagenes/delete_icon.png\u0027/>"],
+        colNames:['id','IdMaterial','Cant.','Unid','Descripcion Material','idTipoMaterial','Tipo Material','idDiametro','Di&aacute;metro','idTipoServ','Servicio',"<img src=\u0027resources/imagenes/delete_icon.png\u0027/>"],
         colModel:[
         {
             name:'id', 
@@ -2478,7 +2478,7 @@ function carga_tabla_UnidUsoRF_Cat(){
         width: 700,
         rownumbers : true, 
         rowList: [5,10],
-        colNames:['Id','IdCategoria','Categor\xcda','Descripci\xf3n Unid.Uso','IdCIIU','Descripci\xf3n CIIU','Temporal','flagTemporal','Duracion','<img src=\u0027imagenes/delete_icon.png\u0027/>'],
+        colNames:['Id','IdCategoria','Categor\xcda','Descripci\xf3n Unid.Uso','IdCIIU','Descripci\xf3n CIIU','Temporal','flagTemporal','Duracion','<img src=\u0027resources/imagenes/delete_icon.png\u0027/>'],
         colModel:[
         {
             name:'id',

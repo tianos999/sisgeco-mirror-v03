@@ -487,7 +487,7 @@ function addServicioISSC_Mac(selected) {
     if (tbServicio !== null) {
         tbServicio.cantidad = 1;
         tbServicio.precio = tbServicio.precio;
-        tbServicio.btnEliminar = "<button class=\u0027btnatend\u0027 type=\u0027button\u0027  id=\u0027btnDelISSC_Mac\u0027" + selected + " onclick=\u0027eliminarFilaISSC_Mac(" + selected + ")\u0027 ><img src=\u0027imagenes/delete_icon.png\u0027 width=\u002716px\u0027 height=\u002716px\u0027 /></button>";
+        tbServicio.btnEliminar = "<button class=\u0027btnatend\u0027 type=\u0027button\u0027  id=\u0027btnDelISSC_Mac\u0027" + selected + " onclick=\u0027eliminarFilaISSC_Mac(" + selected + ")\u0027 ><img src=\u0027resources/imagenes/delete_icon.png\u0027 width=\u002716px\u0027 height=\u002716px\u0027 /></button>";
         $("#listServiciosISSC_Mac").addRowData($("#listServiciosISSC_Mac").getGridParam('records'), tbServicio, "last");
         $("#listServiciosISSC_Mac").trigger('reloadGrid');
         asignarValorAC("#txtIdAreaResISSC_Mac", "#txtDescAreaResISSC_Mac", tbServicio.area);
@@ -1391,7 +1391,7 @@ function crearTablaISSC_Mac() {
         width: 650,
         rowNum: 3,
         rowList: [3, 5],
-        colNames: ['N&deg;', 'Servicio', 'Cant.', 'Cliente', 'Tiempo', '<img src=\u0027imagenes/delete_icon.png\u0027/>', 'Costo'],
+        colNames: ['N&deg;', 'Servicio', 'Cant.', 'Cliente', 'Tiempo', '<img src=\u0027resources/imagenes/delete_icon.png\u0027/>', 'Costo'],
         colModel: [
             {
                 name: 'id',

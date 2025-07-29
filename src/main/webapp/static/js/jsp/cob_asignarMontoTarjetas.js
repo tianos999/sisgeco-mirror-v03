@@ -74,7 +74,7 @@ var tablaRecibosVisanetNoche_AMT_Con = [];
 //Para otra
 var tablaOtraAMT_Con = [];
 
-//funcion que se ejecutar al dar clic en cada pestaña
+//funcion que se ejecutar al dar clic en cada pestaï¿½a
 function cargarSeleccionPestanaAMT_Con(idPestana) {
     $("#formularioEdicionMontosAMT_Con").hide();
     $("#btnGuardarMontoAmericanExpressAMT_Con").hide();
@@ -255,7 +255,7 @@ function cargarMontosTablasAMT_Con(datos) {
         switch (datos[i].idTipoPago) {
             case 13:// VISA
                 objeto.indice = indiceVisa++;
-                objeto.editar = (objeto.agregado ? '<button onclick="cargarEliminarMontoTarjetaAMT_Con(' + objeto.indice + ',' + objeto.idTipoPago + ');" class="btnEliminarMontoTarjetaAMT_Con" title="Eliminar datos guardados"><img src=\u0027imagenes/delete_icon.png\u0027 width=\u002716px\u0027 height=\u002716px\u0027 /> </button><button onclick="imprimirMontoTarjetaAMT_Con(\'' + objeto.fecha + '\',' + objeto.idLocalidad + ',' + objeto.idTipoPago + ',' + objeto.idGrupo + ');" class="btnImprimirMontoTarjetaAMT_Con" title="Ver datos guardados" ><img src=\u0027imagenes/print_icon.png\u0027 width=\u002716px\u0027 height=\u002716px\u0027 /></button>' : '<button onclick="editarMontoTarjetaAMT_Con(' + objeto.indice + ',' + objeto.idTipoPago + ');" class="btnEditarMontoTarjetaAMT_Con" title="Clic para ingresar datos" ><img src=\u0027imagenes/agregar.png\u0027 width=\u002716px\u0027 height=\u002716px\u0027 /></button>');
+                objeto.editar = (objeto.agregado ? '<button onclick="cargarEliminarMontoTarjetaAMT_Con(' + objeto.indice + ',' + objeto.idTipoPago + ');" class="btnEliminarMontoTarjetaAMT_Con" title="Eliminar datos guardados"><img src=\u0027resources/imagenes/delete_icon.png\u0027 width=\u002716px\u0027 height=\u002716px\u0027 /> </button><button onclick="imprimirMontoTarjetaAMT_Con(\'' + objeto.fecha + '\',' + objeto.idLocalidad + ',' + objeto.idTipoPago + ',' + objeto.idGrupo + ');" class="btnImprimirMontoTarjetaAMT_Con" title="Ver datos guardados" ><img src=\u0027imagenes/print_icon.png\u0027 width=\u002716px\u0027 height=\u002716px\u0027 /></button>' : '<button onclick="editarMontoTarjetaAMT_Con(' + objeto.indice + ',' + objeto.idTipoPago + ');" class="btnEditarMontoTarjetaAMT_Con" title="Clic para ingresar datos" ><img src=\u0027imagenes/agregar.png\u0027 width=\u002716px\u0027 height=\u002716px\u0027 /></button>');
                 tablaVisaAMT_Con.push(objeto);
                 if (idGrupoRecaudador_VISANET === objeto.idGrupo) {//Para Visanet
                     var objetoVisanet = clonarObjeto(objeto);
@@ -266,7 +266,7 @@ function cargarMontosTablasAMT_Con(datos) {
                 break;
             case 14://MASTERCARD
                 objeto.indice = indiceMastercard++;
-                objeto.editar = (objeto.agregado ? '<button onclick="cargarEliminarMontoTarjetaAMT_Con(' + objeto.indice + ',' + objeto.idTipoPago + ');" class="btnEliminarMontoTarjetaAMT_Con" title="Eliminar datos guardados"><img src=\u0027imagenes/delete_icon.png\u0027 width=\u002716px\u0027 height=\u002716px\u0027 /> </button><button onclick="imprimirMontoTarjetaAMT_Con(\'' + objeto.fecha + '\',' + objeto.idLocalidad + ',' + objeto.idTipoPago + ',' + objeto.idGrupo + ');" class="btnImprimirMontoTarjetaAMT_Con" title="Ver datos guardados" ><img src=\u0027imagenes/print_icon.png\u0027 width=\u002716px\u0027 height=\u002716px\u0027 /></button>' : '<button onclick="editarMontoTarjetaAMT_Con(' + objeto.indice + ',' + objeto.idTipoPago + ');" class="btnEditarMontoTarjetaAMT_Con" title="Clic para ingresar datos" ><img src=\u0027imagenes/agregar.png\u0027 width=\u002716px\u0027 height=\u002716px\u0027 /></button>');
+                objeto.editar = (objeto.agregado ? '<button onclick="cargarEliminarMontoTarjetaAMT_Con(' + objeto.indice + ',' + objeto.idTipoPago + ');" class="btnEliminarMontoTarjetaAMT_Con" title="Eliminar datos guardados"><img src=\u0027resources/imagenes/delete_icon.png\u0027 width=\u002716px\u0027 height=\u002716px\u0027 /> </button><button onclick="imprimirMontoTarjetaAMT_Con(\'' + objeto.fecha + '\',' + objeto.idLocalidad + ',' + objeto.idTipoPago + ',' + objeto.idGrupo + ');" class="btnImprimirMontoTarjetaAMT_Con" title="Ver datos guardados" ><img src=\u0027imagenes/print_icon.png\u0027 width=\u002716px\u0027 height=\u002716px\u0027 /></button>' : '<button onclick="editarMontoTarjetaAMT_Con(' + objeto.indice + ',' + objeto.idTipoPago + ');" class="btnEditarMontoTarjetaAMT_Con" title="Clic para ingresar datos" ><img src=\u0027imagenes/agregar.png\u0027 width=\u002716px\u0027 height=\u002716px\u0027 /></button>');
                 tablaMastercardAMT_Con.push(objeto);
 
                 var objetoDC = clonarObjeto(objeto);
@@ -622,7 +622,7 @@ function crearTablaMontosParaTarjetaAdicionalAMT_Con(idTabla) {
     //$(idTabla).trigger('reloadGrid');
 }
 
-// Para mostrar lista de recibos que se desean agregar como tarjeta adicional (Diners Club/American Express/Otras MC Perú) (Primera tabla)
+// Para mostrar lista de recibos que se desean agregar como tarjeta adicional (Diners Club/American Express/Otras MC Perï¿½) (Primera tabla)
 function crearTablaTarjetaAdicionalAMT_Con(idTabla) {
     $("#" + idTabla).jqGrid({
         datatype: 'local',

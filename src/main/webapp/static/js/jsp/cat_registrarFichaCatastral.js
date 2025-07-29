@@ -335,7 +335,7 @@ function agregarNuevaCategoriaUU_RFC_Cat() {
         newElement.puntosAgua = "";
         newElement.complemento = "";
         newElement.opcion = "<button onclick=\"quitarUnidadUsoRFCUU_Cat(" + newElement.numUnidadUso + ");return false;\" class=\"btnEliminarUU_RFCUU_Cat ui-button ui-widget ui-state-default ui-corner-all ui-button-text-only\" role=\"button\" aria-disabled=\"false\"><span class=\"ui-button-text\"><img src=\"imagenes/delete_icon.png\" width=\"16px\" height=\"16px\"></span></button";
-//        newElement.opcion = '<button onclick="quitarUnidadUsoRFCUU_Cat(' + newElement.numUnidadUso + ');return false;" class="btnEliminarUU_RFCUU_Cat"><img src=\u0027imagenes/delete_icon.png\u0027 width=\u002716px\u0027 height=\u002716px\u0027 /></button>';
+//        newElement.opcion = '<button onclick="quitarUnidadUsoRFCUU_Cat(' + newElement.numUnidadUso + ');return false;" class="btnEliminarUU_RFCUU_Cat"><img src=\u0027resources/imagenes/delete_icon.png\u0027 width=\u002716px\u0027 height=\u002716px\u0027 /></button>';
         newElement.nueva = "true";
         numUnidadusoNuevaRFC_Cat++;
         newData.push(newElement);
@@ -1055,7 +1055,7 @@ function habilitarComponentesTieneMedidorRFC_Cat(modo) {
 function hayCamposObligatoriosVaciosRFC_Cat() {
     setMensaje("#mensajeRFC_Cat", "", MSG.INFO2);
     var tabSel = $("#tabsFichaCatastralRFC_Cat").tabs("option", "selected");
-    /*Datos Identificación*/
+    /*Datos Identificaciï¿½n*/
     $("#tabsFichaCatastralRFC_Cat").tabs("select", 0);
     if (!fichaConSuministroRFC_Cat) {
         var componentes = [
@@ -1111,7 +1111,7 @@ function hayCamposObligatoriosVaciosRFC_Cat() {
         setMensaje("#mensajeRFC_Cat", "CAMPOS FALTANTES EN DATOS CLIENTE: " + mensaje, MSG.FRACASO);
         return true;
     }
-    /*Datos Dirección Predio*/
+    /*Datos Direcciï¿½n Predio*/
     $("#tabsFichaCatastralRFC_Cat").tabs("select", 2);
     componentes = [
         {
@@ -1245,7 +1245,7 @@ function hayCamposObligatoriosVaciosRFC_Cat() {
         }
     }
 
-    /*Datos Conexión Agua*/
+    /*Datos Conexiï¿½n Agua*/
     $("#tabsFichaCatastralRFC_Cat").tabs("select", 7);
     componentes = [
         {
@@ -1295,7 +1295,7 @@ function hayCamposObligatoriosVaciosRFC_Cat() {
         setMensaje("#mensajeRFC_Cat", "CAMPOS FALTANTES EN CONEXI\xD3N DE AGUA: " + mensaje, MSG.FRACASO);
         return true;
     }
-    /*Datos Conexión Desagüe*/
+    /*Datos Conexiï¿½n Desagï¿½e*/
     $("#tabsFichaCatastralRFC_Cat").tabs("select", 8);
     componentes = [
         {

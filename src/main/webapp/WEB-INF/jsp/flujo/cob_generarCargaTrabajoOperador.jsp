@@ -109,7 +109,7 @@
                                                     <td>${suministroApto.numInscripcion}</td>
                                                     <td>${suministroApto.numInscripcion}</td>
                                                     <td>${suministroApto.nombre}</td>
-                                                    <td><button class='btnatend' type='button' id='btnDelGCTOPE_ARCHIVO_Cob_${suministroApto.numInscripcion}' onclick='delSuministroGCTOPE_ARCHIVO_Cob(${suministroApto.numInscripcion});'><img src='imagenes/delete_icon.png' width='16px' height='16px' /></button></td>
+                                                    <td><button class='btnatend' type='button' id='btnDelGCTOPE_ARCHIVO_Cob_${suministroApto.numInscripcion}' onclick='delSuministroGCTOPE_ARCHIVO_Cob(${suministroApto.numInscripcion});'><img src='resources/imagenes/delete_icon.png' width='16px' height='16px' /></button></td>
                                                 </tr>
                                             </c:forEach>
                                         </tbody>

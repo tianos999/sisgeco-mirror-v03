@@ -38,7 +38,7 @@ function inicializaNvoRolPredeterminado(){
 }
 
 function creaTableRoldRolPre(tabla,pie){
-    var c = ['Nro Rol','Descripcion','<img src=\u0027imagenes/delete_icon.png\u0027/>'];
+    var c = ['Nro Rol','Descripcion','<img src=\u0027resources/imagenes/delete_icon.png\u0027/>'];
     var cn = [   
        
     {    
@@ -127,7 +127,7 @@ function agregaRolesdRolPredet(){
     var tbRoles ={
         id:$("#txtIdRolNRP_SEG").val(), 
         descripcionRol:$("#txtNomRolNRP_SEG").val(),
-        btnEliminar:"<button class=\u0027btnRol\u0027 type=\u0027button\u0027 id='btnDelNRP_SEG'"+$("#txtIdRolNRP_SEG").val()+" onclick='eliminarFilaNRPSEG("+$("#txtIdRolNRP_SEG").val()+")' ><img src=\u0027imagenes/delete_icon.png\u0027 width=\u002716px\u0027 height=\u002716px\u0027 /></button>"
+        btnEliminar:"<button class=\u0027btnRol\u0027 type=\u0027button\u0027 id='btnDelNRP_SEG'"+$("#txtIdRolNRP_SEG").val()+" onclick='eliminarFilaNRPSEG("+$("#txtIdRolNRP_SEG").val()+")' ><img src=\u0027resources/imagenes/delete_icon.png\u0027 width=\u002716px\u0027 height=\u002716px\u0027 /></button>"
         
     };
     $("#tab_rolesNRP_SEG").addRowData($("#tab_rolesNRP_SEG").getGridParam('records'),tbRoles,"last");

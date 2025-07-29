@@ -1062,7 +1062,7 @@ function agregarPruebaRR_Mac() {
 
     var data = $(tablaPruebasRR_Mac).getGridParam('data');
     var nextIndex = 1 + data.length;
-    var btnEliminar = "<button class=\u0027btnatend\u0027 type=\u0027button\u0027 onclick='delPruebaRR_Mac(" + nextIndex + ")' ><img src=\u0027imagenes/delete_icon.png\u0027 width=\u002716px\u0027 height=\u002716px\u0027 /></button>";
+    var btnEliminar = "<button class=\u0027btnatend\u0027 type=\u0027button\u0027 onclick='delPruebaRR_Mac(" + nextIndex + ")' ><img src=\u0027resources/imagenes/delete_icon.png\u0027 width=\u002716px\u0027 height=\u002716px\u0027 /></button>";
     var obj = {
         id: nextIndex,
         descripcion: prueba.toUpperCase(),

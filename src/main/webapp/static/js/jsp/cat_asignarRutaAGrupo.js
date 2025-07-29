@@ -286,7 +286,7 @@ function asignarARG_Cat(){
 }
 
 function addSuministroARG_Cat(suministro){
-    suministro.btnEliminar="<button class=\u0027btnatend\u0027 type=\u0027button\u0027 id='btnDelAGM_Mac'"+suministro.id+" onclick='delSuministroARG_Cat("+suministro.id+")' ><img src=\u0027imagenes/delete_icon.png\u0027 width=\u002716px\u0027 height=\u002716px\u0027 /></button>";
+    suministro.btnEliminar="<button class=\u0027btnatend\u0027 type=\u0027button\u0027 id='btnDelAGM_Mac'"+suministro.id+" onclick='delSuministroARG_Cat("+suministro.id+")' ><img src=\u0027resources/imagenes/delete_icon.png\u0027 width=\u002716px\u0027 height=\u002716px\u0027 /></button>";
     $("#listARG_Cat").addRowData(0,suministro,"first");
     $("#listARG_Cat").trigger('reloadGrid');
     $("#btnAsignarARG_Cat").button("option","disabled",false);                     

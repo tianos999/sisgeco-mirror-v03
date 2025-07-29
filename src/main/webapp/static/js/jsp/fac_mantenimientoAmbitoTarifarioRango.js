@@ -247,7 +247,7 @@ function agregarRangoMATR_Fac(){
         tarifa.rmax = Number($("#txtRangoMaxMATR_Fac").val());
         tarifa.rmin = Number($("#txtRangoMinMATR_Fac").val());
         tarifa.tarifa = Number($("#txtRangoTarifaMATR_Fac").val());
-        tarifa.del= "<button onclick=\u0027delTarifaMATR_Fac("+aleatorio+")\u0027 id=\u0027btnDelTarifaMATR_Fac_"+aleatorio+"\u0027 class=\u0027ui-button\u0027 type=\u0027button\u0027><img src=\u0027imagenes/delete_icon.png\u0027/></button>";
+        tarifa.del= "<button onclick=\u0027delTarifaMATR_Fac("+aleatorio+")\u0027 id=\u0027btnDelTarifaMATR_Fac_"+aleatorio+"\u0027 class=\u0027ui-button\u0027 type=\u0027button\u0027><img src=\u0027resources/imagenes/delete_icon.png\u0027/></button>";
         tmpString = "000000"+tarifa.rmin;
         tarifa.sort=tarifa.idServ+"-"+tmpString.substr(tmpString.length-5,tmpString.length);
         $("#listRangosMATR_Fac").addRowData($("#listRangosMATR_Fac").getGridParam('records'),tarifa,"last");
@@ -472,7 +472,7 @@ function darBajaAmbitoCategoriaMATR_Fac(){
 }
 
 function crearTablaVolAsigMATR_Fac(tabla, pie){
-    var c = ['ID','ID','ID','VOL','PMO','PMO','VSORT','<img src=\u0027imagenes/delete_icon.png\u0027/>'];
+    var c = ['ID','ID','ID','VOL','PMO','PMO','VSORT','<img src=\u0027resources/imagenes/delete_icon.png\u0027/>'];
     var cm = [
         {
             name:'id',
@@ -556,7 +556,7 @@ function clickRdoMATR_Fac(id){
 }
 
 function crearTablaMATR_Fac(tabla, pie){
-    var c = ['ID','ID','SORT','IDSERV','SERVICIO','RANGO MINIMO','RANGO MAXIMO','TARIFA','<img src=\u0027imagenes/delete_icon.png\u0027/>'];
+    var c = ['ID','ID','SORT','IDSERV','SERVICIO','RANGO MINIMO','RANGO MAXIMO','TARIFA','<img src=\u0027resources/imagenes/delete_icon.png\u0027/>'];
     var cm = [
         {
             name:'idBtn',
@@ -792,7 +792,7 @@ function guardar_actualizarVolAsigMATR_Fac(){
         vol.espmo = false;
         vol.id=aleatorio;
         vol.volumen = volumenAsignado;                        
-        vol.del= "<button onclick=\u0027eliminarVolAsigMATR_Fac("+aleatorio+","+vol.volumen+")\u0027 id=\u0027btnDelVolAsigMATR_Fac_"+aleatorio+"\u0027 class=\u0027ui-button\u0027 type=\u0027button\u0027><img src=\u0027imagenes/delete_icon.png\u0027/></button>";
+        vol.del= "<button onclick=\u0027eliminarVolAsigMATR_Fac("+aleatorio+","+vol.volumen+")\u0027 id=\u0027btnDelVolAsigMATR_Fac_"+aleatorio+"\u0027 class=\u0027ui-button\u0027 type=\u0027button\u0027><img src=\u0027resources/imagenes/delete_icon.png\u0027/></button>";
         $("#listVolAsigMATR_Fac").addRowData($("#listVolAsigMATR_Fac").getGridParam('records'),vol,"last");
         jQuery("#listVolAsigMATR_Fac").trigger("reloadGrid");
         $("#btnNuevoVolAsigMATR_Fac").click();
@@ -828,7 +828,7 @@ function getVolAsigMATR_Fac(volumen){
     var check = (volumen.pmo === true?'checked':'');
     volumen.espmo= volumen.pmo;    
     volumen.pmo = "<input type=\u0027radio\u0027 id=\u0027rdo_Edit_MATR_Fac_"+volumen.idCorrCategoriaVolumenAsignado+"\u0027 name=\u0027rdo_Edit_MATR_Fac\u0027  onclick=\u0027clickRdoMATR_Fac("+volumen.idCorrCategoriaVolumenAsignado+");\u0027   "+check+">";
-    volumen.del= "<button onclick=\u0027eliminarVolAsigMATR_Fac("+(volumen.idCorrCategoriaVolumenAsignado)+","+volumen.volumen+")\u0027 id=\u0027btnDelVolAsigMATR_Fac_"+volumen.idCorrCategoriaVolumenAsignado+"\u0027 class=\u0027ui-button\u0027 type=\u0027button\u0027><img src=\u0027imagenes/delete_icon.png\u0027/></button>";
+    volumen.del= "<button onclick=\u0027eliminarVolAsigMATR_Fac("+(volumen.idCorrCategoriaVolumenAsignado)+","+volumen.volumen+")\u0027 id=\u0027btnDelVolAsigMATR_Fac_"+volumen.idCorrCategoriaVolumenAsignado+"\u0027 class=\u0027ui-button\u0027 type=\u0027button\u0027><img src=\u0027resources/imagenes/delete_icon.png\u0027/></button>";
     var tmpString = "000000"+volumen.volumen;
     volumen.vsort=tmpString.substr(tmpString.length-5,tmpString.length);
     return volumen;
@@ -971,7 +971,7 @@ function getTarifaMATR_Fac(tarifa){
     tarifa.tarifa = tarifa.tarifa;
     var tmpString = "000000"+tarifa.rmin;
     tarifa.sort=tarifa.idServ+"-"+tmpString.substr(tmpString.length-5,tmpString.length);
-    tarifa.del= "<button onclick=\u0027delTarifaMATR_Fac("+(tarifa.idAmbitoTarifarioTarifa)+")\u0027 id=\u0027btnDelTarifaMATR_Fac_"+tarifa.idAmbitoTarifarioTarifa+"\u0027 class=\u0027ui-button\u0027 type=\u0027button\u0027><img src=\u0027imagenes/delete_icon.png\u0027/></button>";
+    tarifa.del= "<button onclick=\u0027delTarifaMATR_Fac("+(tarifa.idAmbitoTarifarioTarifa)+")\u0027 id=\u0027btnDelTarifaMATR_Fac_"+tarifa.idAmbitoTarifarioTarifa+"\u0027 class=\u0027ui-button\u0027 type=\u0027button\u0027><img src=\u0027resources/imagenes/delete_icon.png\u0027/></button>";
     return tarifa;
 }
 

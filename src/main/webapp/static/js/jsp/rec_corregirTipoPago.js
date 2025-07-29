@@ -232,7 +232,7 @@ function llenarDetallePagoMixtoEnTablaCTP_Rec(pago, idTabla) {
         nuevoTipo.monto = pago.monto;
         nuevoTipo.detalle = pago.detalle;
         lista.push(nuevoTipo);
-        nuevoTipo.opcion = '<button class="btnPagoMixto" onclick="eliminarTipoPagoPM(\'' + nuevoTipo.id + '\', this);" title="Clic para eliminar" ><img src=\u0027imagenes/delete_icon.png\u0027/ width=\u002714px\u0027 height=\u002714px\u0027 ></button>';
+        nuevoTipo.opcion = '<button class="btnPagoMixto" onclick="eliminarTipoPagoPM(\'' + nuevoTipo.id + '\', this);" title="Clic para eliminar" ><img src=\u0027resources/imagenes/delete_icon.png\u0027/ width=\u002714px\u0027 height=\u002714px\u0027 ></button>';
         $("#" + idTabla).setDataJQrid(lista);
         $("#" + idTabla).trigger('reloadGrid');
     } else {
