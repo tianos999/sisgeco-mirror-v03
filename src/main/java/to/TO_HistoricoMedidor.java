@@ -5,7 +5,7 @@
 package to;
 
 import java.util.List;
-import pojo.TableBeanBinding_DetalleClienteMedidor;
+import pojo.entity.TableBeanBinding_DetalleClienteMedidor;
 
 /**
  *

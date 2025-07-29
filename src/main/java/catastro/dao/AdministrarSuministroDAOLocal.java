@@ -1,7 +1,3 @@
-/*
- * To change this template, choose Tools | Templates
- * and open the template in the editor.
- */
 package catastro.dao;
 
 import catastro.recurso.RespuestaRegistrarSuministro;
@@ -44,20 +40,20 @@ import java.math.BigDecimal;
 import java.util.List;
 import org.hibernate.Session;
 import pojo.Suministro;
-import pojo.TableBeanBinding_BuscarPredioPorNumInscripcion;
-import pojo.TableBeanBinding_Cliente;
-import pojo.TableBeanBinding_ClienteDireccion;
-import pojo.TableBeanBinding_ConexionAgua;
-import pojo.TableBeanBinding_ConexionDesague;
-import pojo.TableBeanBinding_SecuenciaReparto;
-import pojo.TableBeanBinding_SuministroDireccion;
-import pojo.TableBeanBinding_SuministroTitular;
-import pojo.ca_Suministros_Secuenciar_x_Grupo;
-import pojo.ca_TableBeanBinding_Suministros_Hijos;
-import pojo.ca_TableBeanBinding_Suministros_x_CodCastastral;
-import pojo.ca_TableBeanBinding_UnidadUso_Suministro;
-import pojo.ca_TableBinding_SuministroPorPredio;
-import pojo.med_TableBeanBinding_HistoricoConsumoPeriodo;
+import pojo.entity.TableBeanBinding_BuscarPredioPorNumInscripcion;
+import pojo.entity.TableBeanBinding_Cliente;
+import pojo.entity.TableBeanBinding_ClienteDireccion;
+import pojo.entity.TableBeanBinding_ConexionAgua;
+import pojo.entity.TableBeanBinding_ConexionDesague;
+import pojo.entity.TableBeanBinding_SecuenciaReparto;
+import pojo.entity.TableBeanBinding_SuministroDireccion;
+import pojo.entity.TableBeanBinding_SuministroTitular;
+import pojo.entity.ca_Suministros_Secuenciar_x_Grupo;
+import pojo.entity.ca_TableBeanBinding_Suministros_Hijos;
+import pojo.entity.ca_TableBeanBinding_Suministros_x_CodCastastral;
+import pojo.entity.ca_TableBeanBinding_UnidadUso_Suministro;
+import pojo.entity.ca_TableBinding_SuministroPorPredio;
+import pojo.entity.med_TableBeanBinding_HistoricoConsumoPeriodo;
 import to.TO_SecuenciarSuministro_x_Grupo;
 import to.TO_SuministroGrupo;
 import to.TO_TableBeanBinding_Cliente_UnidadUso;

@@ -1,0 +1,28 @@
+package pojo.entity;
+
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+
+/**
+ *
+ * @author martin
+ */
+
+import jakarta.persistence.Entity;
+import jakarta.persistence.EntityResult;
+import jakarta.persistence.FieldResult;
+import jakarta.persistence.NamedNativeQuery;
+import jakarta.persistence.SqlResultSetMapping;
+
+@Entity
+@NamedNativeQuery(name = "fac_TableBeanBinding_Baja_Recibo_ContadorDatos1.ContarDatos", query = "select count(*) as contador from (select * from a_cmop_baja_recibos_datos1(?,?,?,?,?)) f ", resultSetMapping = "mapping_ReciboFacturacionDatos1")
+@SqlResultSetMapping(name = "mapping_ReciboFacturacionDatos1", entities = {
+@EntityResult(entityClass = fac_TableBeanBinding_Baja_Recibo_ContadorDatos1.class, fields = {
+@FieldResult(name = "contador", column = "contador") }) })
+public class fac_TableBeanBinding_Baja_Recibo_ContadorDatos1 extends fac_TableBeanBinding_Baja_Recibo_Contadores {
+
+	private static Logger verlog = LoggerFactory.getLogger(fac_TableBeanBinding_Baja_Recibo_ContadorCargos.class);
+
+	public fac_TableBeanBinding_Baja_Recibo_ContadorDatos1() {
+	}
+}

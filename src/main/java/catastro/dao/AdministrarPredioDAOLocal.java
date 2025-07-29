@@ -1,7 +1,3 @@
-/*
- * To change this template, choose Tools | Templates
- * and open the template in the editor.
- */
 package catastro.dao;
 
 import comercial.entity.TbManzana;
@@ -14,14 +10,14 @@ import comercial.entity.TbZona;
 import java.util.List;
 import org.hibernate.HibernateException;
 import org.hibernate.Session;
-import pojo.TableBeanBinding_Predio;
-import pojo.TableBeanBinding_PredioComplementario;
-import pojo.TableBeanBinding_PredioDireccion;
-import pojo.TableBeanBinding_PredioTitular;
-import pojo.ca_FactibilidadToPredio;
-import pojo.ca_TableBeanBinding_PredioPorSuministro;
-import pojo.ca_TableBeanBinding_Predio_lote;
-import pojo.ca_TableBeanBinding_Predios_x_ViaZona;
+import pojo.entity.TableBeanBinding_Predio;
+import pojo.entity.TableBeanBinding_PredioComplementario;
+import pojo.entity.TableBeanBinding_PredioDireccion;
+import pojo.entity.TableBeanBinding_PredioTitular;
+import pojo.entity.ca_FactibilidadToPredio;
+import pojo.entity.ca_TableBeanBinding_PredioPorSuministro;
+import pojo.entity.ca_TableBeanBinding_Predio_lote;
+import pojo.entity.ca_TableBeanBinding_Predios_x_ViaZona;
 import to.TO_Distrito;
 import to.TO_Provincia;
 

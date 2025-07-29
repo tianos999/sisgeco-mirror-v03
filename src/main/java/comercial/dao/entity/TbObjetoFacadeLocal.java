@@ -7,7 +7,7 @@ package comercial.dao.entity;
 import comercial.entity.TbObjetoTipo;
 import java.util.List;
 import org.hibernate.Session;
-import pojo.ca_TableBeanBinding_ObjetoTipo;
+import pojo.entity.ca_TableBeanBinding_ObjetoTipo;
 
 public interface TbObjetoFacadeLocal {
 

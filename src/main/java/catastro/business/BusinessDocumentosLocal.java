@@ -6,7 +6,7 @@ package catastro.business;
 
 import exceptions.ExceptionComercial;
 import java.util.List;
-import pojo.ca_TableBeanBinding_Documento_Esc;
+import pojo.entity.ca_TableBeanBinding_Documento_Esc;
 
 /**
  *

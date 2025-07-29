@@ -1,7 +1,3 @@
-/*
- * To change this template, choose Tools | Templates
- * and open the template in the editor.
- */
 package mac.delegate;
 
 import java.math.BigDecimal;
@@ -99,22 +95,22 @@ import pojo.SolicitudAtencion;
 import pojo.SolicitudServicio;
 import pojo.SolicitudServicioConfirmacionRespuesta;
 import pojo.SuministroParametroConvenioPorDeuda;
-import pojo.TableBeanBinding_ConveniosAnular;
-import pojo.TableBeanBinding_RecuperosPendientes;
-import pojo.ca_TableBeanBinding_SolicitudesPendientes;
-import pojo.mac_TableBeanBinding_Consulta_Cuenta_Corriente_Cabecera;
-import pojo.mac_TableBeanBinding_Consulta_Cuenta_Corriente_Detalle;
-import pojo.mac_TableBeanBinding_Consulta_Cuotas_Convenio;
-import pojo.mac_TableBeanBinding_Detalle_Recibos_x_Suministro;
-import pojo.mac_TableBeanBinding_Deudas_Cliente;
-import pojo.mac_TableBeanBinding_Documento;
-import pojo.mac_TableBeanBinding_Presion_Continuidad;
-import pojo.mac_TableBeanBinding_Recibos_x_Suministro;
-import pojo.mac_TableBeanBinding_Solicitud_Impugnacion;
-import pojo.mac_TableBeanBinding_Solicitudes_Reclamos;
+import pojo.entity.TableBeanBinding_ConveniosAnular;
+import pojo.entity.TableBeanBinding_RecuperosPendientes;
+import pojo.entity.ca_TableBeanBinding_SolicitudesPendientes;
+import pojo.entity.mac_TableBeanBinding_Consulta_Cuenta_Corriente_Cabecera;
+import pojo.entity.mac_TableBeanBinding_Consulta_Cuenta_Corriente_Detalle;
+import pojo.entity.mac_TableBeanBinding_Consulta_Cuotas_Convenio;
+import pojo.entity.mac_TableBeanBinding_Detalle_Recibos_x_Suministro;
+import pojo.entity.mac_TableBeanBinding_Deudas_Cliente;
+import pojo.entity.mac_TableBeanBinding_Documento;
+import pojo.entity.mac_TableBeanBinding_Presion_Continuidad;
+import pojo.entity.mac_TableBeanBinding_Recibos_x_Suministro;
+import pojo.entity.mac_TableBeanBinding_Solicitud_Impugnacion;
+import pojo.entity.mac_TableBeanBinding_Solicitudes_Reclamos;
 import pojo.mac_TableBeanBinding_TasasMunicipales;
-import pojo.mac_TableBeanBinding_buscarConvenio;
-import pojo.mac_TableBeanBinding_buscarSuministro_Avanzada;
+import pojo.entity.mac_TableBeanBinding_buscarConvenio;
+import pojo.entity.mac_TableBeanBinding_buscarSuministro_Avanzada;
 import to.TO_BasesEnVenta;
 import to.TO_CartaRoturaPavimento;
 import to.TO_ChoferCisterna;

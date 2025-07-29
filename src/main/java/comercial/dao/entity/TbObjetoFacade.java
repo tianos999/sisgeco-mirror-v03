@@ -5,7 +5,7 @@ import java.util.List;
 import org.hibernate.Session;
 import org.hibernate.query.Query;
 import org.springframework.stereotype.Repository;
-import pojo.ca_TableBeanBinding_ObjetoTipo;
+import pojo.entity.ca_TableBeanBinding_ObjetoTipo;
 
 @Repository
 public class TbObjetoFacade extends AbstractFacade<TbObjetoTipo> implements TbObjetoFacadeLocal {

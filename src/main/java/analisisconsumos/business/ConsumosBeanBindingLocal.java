@@ -1,9 +1,6 @@
-/*
- * To change this template, choose Tools | Templates
- * and open the template in the editor.
- */
-
 package analisisconsumos.business;
+
+import java.util.List;
 
 import pojo.TableBeanBinding_HistoricoConsumoDiario;
 import pojo.TableBeanBinding_PeriodosProcesados;
@@ -15,10 +12,10 @@ import pojo.TableBeanBinding_PeriodosProcesados;
 
 public interface ConsumosBeanBindingLocal {
 
-	public java.util.List<TableBeanBinding_HistoricoConsumoDiario> getListaHistoricoLecturasDiarias(
+	public List<TableBeanBinding_HistoricoConsumoDiario> getListaHistoricoLecturasDiarias(
 			java.lang.String numInscrip, java.lang.String periodo);
 
-	public java.util.List<TableBeanBinding_PeriodosProcesados> getTableBeanBinding_PeriodosProcesados(
+	public List<TableBeanBinding_PeriodosProcesados> getTableBeanBinding_PeriodosProcesados(
 			java.lang.String periodo);
 
 }

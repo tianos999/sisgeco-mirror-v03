@@ -2,16 +2,12 @@ package comercial.dao.entity;
 
 import comercial.entity.TbConvenioRecibos;
 import comercial.entity.TbConvenioRecibosCargos;
-import comercial.helper.Parametro;
-import java.math.BigInteger;
 import java.util.ArrayList;
 import java.util.List;
 import org.hibernate.query.Query;
 import org.hibernate.Session;
-import org.hibernate.annotations.Parameter;
 import org.hibernate.transform.Transformers;
 import org.springframework.stereotype.Repository;
-
 import pojo.TableBeanBinding_TbConvenioRecibosCargos;
 import pojo.TableBeanBinding_TbConvenioRecibosCargosFraccionamiento;
 

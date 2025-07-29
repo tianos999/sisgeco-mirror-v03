@@ -1,13 +1,10 @@
-/*
- * To change this template, choose Tools | Templates
- * and open the template in the editor.
- */
 package pojo;
 
 import java.util.List;
 
 import comercial.entity.TbHistoricoLecturas;
 import comercial.helper.Parametro;
+import pojo.entity.me_TableBeanBinding_lecturas_para_criticar_por_ruta;
 
 /**
  *

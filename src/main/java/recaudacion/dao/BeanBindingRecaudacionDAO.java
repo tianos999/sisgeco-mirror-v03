@@ -29,8 +29,8 @@ import comercial.entity.TbSuministroAutorizacionPagoEspecial;
 import comercial.helper.Parametro;
 import facturacion.dao.AdministrarTablasDAOLocal;
 import pojo.RecaudacionDeposito;
-import pojo.TableBeanBinding_Cobranza_Actual;
-import pojo.TableBeanBinding_SuministroMensajesReciboFacturacion;
+import pojo.entity.TableBeanBinding_Cobranza_Actual;
+import pojo.entity.TableBeanBinding_SuministroMensajesReciboFacturacion;
 
 /**
  *

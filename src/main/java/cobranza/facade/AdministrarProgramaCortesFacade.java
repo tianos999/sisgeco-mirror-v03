@@ -19,11 +19,11 @@ import pojo.SuministrosAptosCargaTrabajoOperadorArchivo;
 import pojo.SuministrosAptosProgramaCortesArchivo;
 import pojo.SuministrosCargaTrabajoOperadorRechazo;
 import pojo.SuministrosProgramaCortesRechazo;
-import pojo.TableBeanBinding_PrevioProgramaCortes;
+import pojo.entity.TableBeanBinding_PrevioProgramaCortes;
 import pojo.cob_TableBeanBinding_ConsultarProcesoJudicial;
 import pojo.cob_TableBeanBinding_ConsultarRecibosDelProcesoJudicial;
 import pojo.cob_TableBeanBinding_ConsultarRecibosProcesoJudicial;
-import pojo.me_TableBeanBinding_Previo_Reaperturas;
+import pojo.entity.me_TableBeanBinding_Previo_Reaperturas;
 import to.TO_SuministroActivarDesactivarFacturacion;
 import to.TO_SuministroCortarActivarTomaLectura;
 

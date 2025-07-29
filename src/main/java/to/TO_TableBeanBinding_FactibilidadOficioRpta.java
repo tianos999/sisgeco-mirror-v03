@@ -6,8 +6,8 @@ package to;
 
 import java.io.Serializable;
 import java.util.List;
-import pojo.ca_TableBeanBinding_BuscarSolicitud_Fact;
-import pojo.ca_TableBeanBinding_materiales_Fact;
+import pojo.entity.ca_TableBeanBinding_BuscarSolicitud_Fact;
+import pojo.entity.ca_TableBeanBinding_materiales_Fact;
 
 /**
  *

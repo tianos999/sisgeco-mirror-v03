@@ -1,7 +1,3 @@
-/*
- * To change this template, choose Tools | Templates
- * and open the template in the editor.
- */
 package cas.dao;
 
 import comercial.dao.entity.TbTipoClasificacionAccionAreaFacadeLocal;
@@ -16,7 +12,7 @@ import org.hibernate.Session;
 import org.hibernate.jdbc.Work;
 import org.springframework.jdbc.datasource.DataSourceTransactionManager;
 import org.springframework.stereotype.Repository;
-import pojo.TableBeanBinding_ImpedimentosPermanentesSuministro;
+import pojo.entity.TableBeanBinding_ImpedimentosPermanentesSuministro;
 
 
 /**

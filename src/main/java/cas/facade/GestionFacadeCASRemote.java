@@ -1,7 +1,3 @@
-/*
- * To change this template, choose Tools | Templates
- * and open the template in the editor.
- */
 package cas.facade;
 
 import cas.recurso.ObjetoAccionNoRegistrada;
@@ -20,18 +16,18 @@ import java.util.HashMap;
 import java.util.List;
 import org.springframework.web.multipart.MultipartFile;
 import pojo.CAS_TableBeanBindingFileExcelResultadoAcciones;
-import pojo.CAS_TableBeanBinding_AccionesBySistemaFechaRegistro;
-import pojo.CAS_TableBeanBinding_CargaTrabajoGenerada;
+import pojo.entity.CAS_TableBeanBinding_AccionesBySistemaFechaRegistro;
+import pojo.entity.CAS_TableBeanBinding_CargaTrabajoGenerada;
 import pojo.DetalleSeguimientoCargaTrabajo;
 import pojo.LevantaMuestreoRechazo;
 import pojo.LevantaResultadoAccionesRechazo;
-import pojo.TableBeanBinding_AccionesByCodTipoAccionSistemaFechaRegistroNumInscripcion;
-import pojo.TableBeanBinding_ImpedimentosPermanentesSuministro;
-import pojo.TableBeanBinding_SuministroImpedimento;
-import pojo.cas_TableBeanBinding_BuscarAccionesConImpedimento;
+import pojo.entity.TableBeanBinding_AccionesByCodTipoAccionSistemaFechaRegistroNumInscripcion;
+import pojo.entity.TableBeanBinding_ImpedimentosPermanentesSuministro;
+import pojo.entity.TableBeanBinding_SuministroImpedimento;
+import pojo.entity.cas_TableBeanBinding_BuscarAccionesConImpedimento;
 import pojo.me_TableBeanBindingFileExcelAvanceMuestreos;
-import pojo.me_TableBeanBinding_EmitirMuestreo;
-import pojo.me_TableBeanBinding_Previo_Muestreo;
+import pojo.entity.me_TableBeanBinding_EmitirMuestreo;
+import pojo.entity.me_TableBeanBinding_Previo_Muestreo;
 import sisgeco.seguridad.entity.TbSistema;
 import to.TO_CargaTrabajo;
 import to.TO_ImpedimentosSuministro;

@@ -28,8 +28,8 @@ import org.springframework.stereotype.Service;
 import pojo.LevantaMuestreoRechazo;
 import pojo.MuestreoSuministroError;
 import pojo.me_TableBeanBindingFileExcelAvanceMuestreos;
-import pojo.me_TableBeanBinding_EmitirMuestreo;
-import pojo.me_TableBeanBinding_Previo_Muestreo;
+import pojo.entity.me_TableBeanBinding_EmitirMuestreo;
+import pojo.entity.me_TableBeanBinding_Previo_Muestreo;
 
 /**
  *

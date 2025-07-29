@@ -19,7 +19,7 @@ import comercial.entity.TbModelosCartasUsuario;
 import comercial.helper.Sesion;
 import exceptions.ExceptionComercial;
 import mac.dao.ClienteDAOLocal;
-import pojo.mac_TableBeanBinding_Deudas_Cliente;
+import pojo.entity.mac_TableBeanBinding_Deudas_Cliente;
 
 /**
  *

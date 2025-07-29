@@ -1,8 +1,3 @@
-/*
- * To change this license header, choose License Headers in Project Properties.
- * To change this template file, choose Tools | Templates
- * and open the template in the editor.
- */
 package pojo;
 
 import java.io.Serializable;
@@ -21,14 +16,16 @@ import jakarta.persistence.SqlResultSetMapping;
 @Entity
 @NamedNativeQuery(name = "BeanGestionMedidoresDetalle.getDetalleGestionMedidores", query = "select * from sp_cmed_gestion_medidores_detalle(?,?,?,?,?)", resultSetMapping = "mappingBeanGestionMedidoresDetalle")
 @SqlResultSetMapping(name = "mappingBeanGestionMedidoresDetalle", entities = {
-		@EntityResult(entityClass = BeanGestionMedidoresDetalle.class, fields = {
-				@FieldResult(name = "numInscripcion", column = "num_inscripcion"),
-				@FieldResult(name = "nombreCliente", column = "nombre_cliente"),
-				@FieldResult(name = "direccion", column = "direccion"),
-				@FieldResult(name = "numMedidor", column = "num_medidor"),
-				@FieldResult(name = "fechaInstalacion", column = "fecha_instalacion"),
-				@FieldResult(name = "diametroMedidor", column = "diametro_medidor"),
-				@FieldResult(name = "estadoTomaLectura", column = "estado_toma_lectura") }) })
+	@EntityResult(entityClass = BeanGestionMedidoresDetalle.class, fields = {
+		@FieldResult(name = "numInscripcion", column = "num_inscripcion"),
+		@FieldResult(name = "nombreCliente", column = "nombre_cliente"),
+		@FieldResult(name = "direccion", column = "direccion"),
+		@FieldResult(name = "numMedidor", column = "num_medidor"),
+		@FieldResult(name = "fechaInstalacion", column = "fecha_instalacion"),
+		@FieldResult(name = "diametroMedidor", column = "diametro_medidor"),
+		@FieldResult(name = "estadoTomaLectura", column = "estado_toma_lectura") 
+	}) 
+})
 public class BeanGestionMedidoresDetalle implements Serializable {
 
 	@Id

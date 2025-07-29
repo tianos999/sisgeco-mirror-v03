@@ -7,7 +7,7 @@ package mac.business;
 import java.util.List;
 
 import comercial.entity.TbModelosCartasUsuario;
-import pojo.mac_TableBeanBinding_Deudas_Cliente;
+import pojo.entity.mac_TableBeanBinding_Deudas_Cliente;
 
 /**
  *

@@ -14,7 +14,7 @@ import pojo.DatosDerivarReclamo;
 import pojo.Incidencia;
 import pojo.ReclamoAtencion;
 import to.TO_SeguimientoReclamo;
-import pojo.mac_TableBeanBinding_Incidencia;
+import pojo.entity.mac_TableBeanBinding_Incidencia;
 
 /**
  *

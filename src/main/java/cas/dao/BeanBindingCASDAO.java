@@ -1,16 +1,12 @@
-/*
- * To change this template, choose Tools | Templates
- * and open the template in the editor.
- */
 package cas.dao;
 
 import jakarta.data.repository.Repository;
 import java.util.List;
 import org.hibernate.Session;
-import pojo.CAS_TableBeanBinding_AccionesBySistemaFechaRegistro;
-import pojo.CAS_TableBeanBinding_CargaTrabajoGenerada;
-import pojo.TableBeanBinding_AccionesByCodTipoAccionSistemaFechaRegistroNumInscripcion;
-import pojo.TableBeanBinding_SuministroImpedimento;
+import pojo.entity.CAS_TableBeanBinding_AccionesBySistemaFechaRegistro;
+import pojo.entity.CAS_TableBeanBinding_CargaTrabajoGenerada;
+import pojo.entity.TableBeanBinding_AccionesByCodTipoAccionSistemaFechaRegistroNumInscripcion;
+import pojo.entity.TableBeanBinding_SuministroImpedimento;
 
 /**
  *

@@ -10,8 +10,8 @@ import org.hibernate.Session;
 
 import comercial.entity.TbHistoricoLecturas;
 import pojo.EstadoLectura;
-import pojo.TableBeanBinding_SecuenciaLectura;
-import pojo.TableBeanBinding_SuministroNoHanSubidoLectura;
+import pojo.entity.TableBeanBinding_SecuenciaLectura;
+import pojo.entity.TableBeanBinding_SuministroNoHanSubidoLectura;
 import to.TO_HistoricoLecturasSuministro;
 
 /**

@@ -7,7 +7,7 @@ package comercial.dao.entity;
 import comercial.entity.TbSuministroTitular;
 import java.util.List;
 import org.hibernate.Session;
-import pojo.ca_TableBeanBinding_Suministros_x_CodCastastral;
+import pojo.entity.ca_TableBeanBinding_Suministros_x_CodCastastral;
 import to.TO_TableBeanBinding_SumiUsuario;
 
 public interface TbSuministroUsuarioFacadeLocal {

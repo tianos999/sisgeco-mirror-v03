@@ -10,7 +10,7 @@ import org.springframework.stereotype.Service;
 
 import comercial.entity.TbModelosCartasUsuario;
 import mac.business.BusinessClienteLocal;
-import pojo.mac_TableBeanBinding_Deudas_Cliente;
+import pojo.entity.mac_TableBeanBinding_Deudas_Cliente;
 
 /**
  *

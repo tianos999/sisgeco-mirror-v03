@@ -40,10 +40,10 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.stereotype.Service;
 
-import pojo.TableBeanBinding_UndCorteReaperturaVMA;
-import pojo.TableBeanBinding_UsuariosPotencialesVMA;
-import pojo.TableBeanBinding_UsuariosPotencialesVMAInspeccionadosParaRegistroUnd;
-import pojo.TableBeanBinding_datosUsuarioSuministroUND;
+import pojo.entity.TableBeanBinding_UndCorteReaperturaVMA;
+import pojo.entity.TableBeanBinding_UsuariosPotencialesVMA;
+import pojo.entity.TableBeanBinding_UsuariosPotencialesVMAInspeccionadosParaRegistroUnd;
+import pojo.entity.TableBeanBinding_datosUsuarioSuministroUND;
 import seguridad.servicios.ServicioUsuario;
 import servicio.AmazonClienteServicio;
 import servicio.HuaweiClienteServicio;

@@ -27,7 +27,7 @@ import pojo.DataSolicitudServicioWeb;
 import pojo.DataSuministroClienteOficinaVirtual;
 import pojo.DataSuministroEmpadronamientoCliente;
 import pojo.SolicitudAtencion;
-import pojo.ca_TableBeanBinding_SolicitudesPendientes;
+import pojo.entity.ca_TableBeanBinding_SolicitudesPendientes;
 import to.TO_DocumentoAdjuntosSolicitud;
 import to.TO_RecorridoSolicitud;
 import to.TO_SolicitudServicioComprobante;

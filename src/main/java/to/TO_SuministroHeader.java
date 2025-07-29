@@ -7,7 +7,7 @@ package to;
 import java.io.Serializable;
 import java.math.BigDecimal;
 import java.util.List;
-import pojo.me_TableBeanBinding_DataLecturaAnteriorParaCriticar;
+import pojo.entity.me_TableBeanBinding_DataLecturaAnteriorParaCriticar;
 
 /**
  *

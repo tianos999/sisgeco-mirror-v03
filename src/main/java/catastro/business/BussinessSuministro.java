@@ -1,7 +1,3 @@
-/*
- * To change this template, choose Tools | Templates
- * and open the template in the editor.
- */
 package catastro.business;
 
 import static helper.HibernateUtil.persistOrMerge;
@@ -181,29 +177,29 @@ import pojo.SuministroConexiones;
 import pojo.SuministroPadreConHIjos;
 import pojo.SuministroSecuenciaRutasLecturas;
 import pojo.SuministroUnidadesUso;
-import pojo.TableBeanBinding_BuscarPredioPorNumInscripcion;
-import pojo.TableBeanBinding_Cliente;
-import pojo.TableBeanBinding_ClienteDireccion;
-import pojo.TableBeanBinding_ConexionAgua;
-import pojo.TableBeanBinding_ConexionDesague;
-import pojo.TableBeanBinding_DetalleClienteMedidor;
-import pojo.TableBeanBinding_ImpedimentosPermanentesSuministro;
-import pojo.TableBeanBinding_Predio;
-import pojo.TableBeanBinding_PredioComplementario;
-import pojo.TableBeanBinding_PredioDireccion;
-import pojo.TableBeanBinding_PredioTitular;
-import pojo.TableBeanBinding_SecuenciaReparto;
-import pojo.TableBeanBinding_SuministroDireccion;
-import pojo.TableBeanBinding_SuministroTitular;
-import pojo.ca_Suministros_Secuenciar_x_Grupo;
-import pojo.ca_TableBeanBinding_BuscarSolicitud_Fact;
-import pojo.ca_TableBeanBinding_CambioCodCat;
-import pojo.ca_TableBeanBinding_Suministros_Hijos;
-import pojo.ca_TableBeanBinding_Suministros_x_CodCastastral;
-import pojo.ca_TableBeanBinding_UnidadUso_Suministro;
-import pojo.ca_TableBinding_SuministroPorPredio;
-import pojo.mac_TableBeanBinding_Consulta_Cuenta_Corriente_Cabecera;
-import pojo.med_TableBeanBinding_HistoricoConsumoPeriodo;
+import pojo.entity.TableBeanBinding_BuscarPredioPorNumInscripcion;
+import pojo.entity.TableBeanBinding_Cliente;
+import pojo.entity.TableBeanBinding_ClienteDireccion;
+import pojo.entity.TableBeanBinding_ConexionAgua;
+import pojo.entity.TableBeanBinding_ConexionDesague;
+import pojo.entity.TableBeanBinding_DetalleClienteMedidor;
+import pojo.entity.TableBeanBinding_ImpedimentosPermanentesSuministro;
+import pojo.entity.TableBeanBinding_Predio;
+import pojo.entity.TableBeanBinding_PredioComplementario;
+import pojo.entity.TableBeanBinding_PredioDireccion;
+import pojo.entity.TableBeanBinding_PredioTitular;
+import pojo.entity.TableBeanBinding_SecuenciaReparto;
+import pojo.entity.TableBeanBinding_SuministroDireccion;
+import pojo.entity.TableBeanBinding_SuministroTitular;
+import pojo.entity.ca_Suministros_Secuenciar_x_Grupo;
+import pojo.entity.ca_TableBeanBinding_BuscarSolicitud_Fact;
+import pojo.entity.ca_TableBeanBinding_CambioCodCat;
+import pojo.entity.ca_TableBeanBinding_Suministros_Hijos;
+import pojo.entity.ca_TableBeanBinding_Suministros_x_CodCastastral;
+import pojo.entity.ca_TableBeanBinding_UnidadUso_Suministro;
+import pojo.entity.ca_TableBinding_SuministroPorPredio;
+import pojo.entity.mac_TableBeanBinding_Consulta_Cuenta_Corriente_Cabecera;
+import pojo.entity.med_TableBeanBinding_HistoricoConsumoPeriodo;
 import recaudacion.dao.AdministrarPagosLocal;
 import recaudacion.dao.BeanBindingRecaudacionDAOLocal;
 import seguridad.pojo.se_TableBeanBinding_UsuariosPorSistema;

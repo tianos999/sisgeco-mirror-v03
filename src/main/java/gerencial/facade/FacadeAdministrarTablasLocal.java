@@ -10,7 +10,7 @@ import comercial.entity.TbZonal;
 import comercial.entity.TbZonalCoordinadorComercial;
 import comercial.entity.TbZonalJefe;
 import java.util.List;
-import pojo.TableBeanBinding_IngresosDiariosPorZonal;
+import pojo.entity.TableBeanBinding_IngresosDiariosPorZonal;
 import to.TO_ConsumosExtras;
 import to.TO_IngresosDiariosMetasPorZonales;
 import to.TO_MetasZonales;

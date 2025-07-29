@@ -1,10 +1,9 @@
-
 package cas.dao;
 
 import comercial.entity.TbTipoClasificacionAccionArea;
 import java.util.List;
 import org.hibernate.Session;
-import pojo.TableBeanBinding_ImpedimentosPermanentesSuministro;
+import pojo.entity.TableBeanBinding_ImpedimentosPermanentesSuministro;
 
 
 public interface ConsultaCASDAOLocal {

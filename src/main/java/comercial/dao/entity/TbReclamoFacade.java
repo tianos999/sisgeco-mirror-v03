@@ -36,9 +36,9 @@ import org.hibernate.query.Query;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 
-import pojo.TableBeanBinding_Reclamo;
-import pojo.TableBeanBinding_Reclamos_Para_Finalizar;
-import pojo.ca_TableBeanBinding_BuscarInformeTecnicoOperacional_ope;
+import pojo.entity.TableBeanBinding_Reclamo;
+import pojo.entity.TableBeanBinding_Reclamos_Para_Finalizar;
+import pojo.entity.ca_TableBeanBinding_BuscarInformeTecnicoOperacional_ope;
 import seguridad.servicios.ServicioUsuario;
 import servicio.PlantillaServicio;
 import servicio.ServicioListas;

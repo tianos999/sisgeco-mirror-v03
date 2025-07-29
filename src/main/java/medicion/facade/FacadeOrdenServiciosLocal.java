@@ -10,9 +10,9 @@ import comercial.entity.TbGrupo;
 import comercial.entity.TbMedicionCodigos;
 import comercial.entity.TbRutaLectura;
 import comercial.entity.TbSecuenciaLectura;
-import pojo.TableBeanBinding_SuministrosSinMedidoresCateNoDomestica;
-import pojo.me_TableBeanBinding_CicloMedicionAbiertos;
-import pojo.me_TableBeanBinding_notificaciones_consumos_altos;
+import pojo.entity.TableBeanBinding_SuministrosSinMedidoresCateNoDomestica;
+import pojo.entity.me_TableBeanBinding_CicloMedicionAbiertos;
+import pojo.entity.me_TableBeanBinding_notificaciones_consumos_altos;
 import to.TO_Grupo;
 
 /**

@@ -1,7 +1,3 @@
-/*
- * To change this template, choose Tools | Templates
- * and open the template in the editor.
- */
 package medicion.dao;
 
 import java.util.List;
@@ -27,23 +23,23 @@ import comercial.entity.TbSecuenciaLectura;
 import comercial.entity.TbSecuenciaLecturaPK;
 import net.sf.json.JSONArray;
 import pojo.DataInformeConsumoAtipico;
-import pojo.TableBeanBinding_Padron_Detalle_Asignado_Suministros_Toma_Lectura;
-import pojo.TableBeanBinding_Padron_Detalle_Suministros_Toma_Lectura;
-import pojo.TableBeanBinding_Padron_Suministros_Toma_Lectura;
-import pojo.me_TableBeanBinding_ConsultarConsumos;
-import pojo.me_TableBeanBinding_DataLecturaAnteriorParaCriticar;
-import pojo.me_TableBeanBinding_DataPadronLecturas;
-import pojo.me_TableBeanBinding_DataPadronLecturasWS;
-import pojo.me_TableBeanBinding_EmitirCriticasPadronLecturas;
-import pojo.me_TableBeanBinding_EmitirPadronLecturas;
-import pojo.me_TableBeanBinding_EmitirRutasPadronLecturas;
-import pojo.me_TableBeanBinding_PadronLecturas;
-import pojo.me_TableBeanBinding_PrevioRutasPadronLecturas;
+import pojo.entity.TableBeanBinding_Padron_Detalle_Asignado_Suministros_Toma_Lectura;
+import pojo.entity.TableBeanBinding_Padron_Detalle_Suministros_Toma_Lectura;
+import pojo.entity.TableBeanBinding_Padron_Suministros_Toma_Lectura;
+import pojo.entity.me_TableBeanBinding_ConsultarConsumos;
+import pojo.entity.me_TableBeanBinding_DataLecturaAnteriorParaCriticar;
+import pojo.entity.me_TableBeanBinding_DataPadronLecturas;
+import pojo.entity.me_TableBeanBinding_DataPadronLecturasWS;
+import pojo.entity.me_TableBeanBinding_EmitirCriticasPadronLecturas;
+import pojo.entity.me_TableBeanBinding_EmitirPadronLecturas;
+import pojo.entity.me_TableBeanBinding_EmitirRutasPadronLecturas;
+import pojo.entity.me_TableBeanBinding_PadronLecturas;
+import pojo.entity.me_TableBeanBinding_PrevioRutasPadronLecturas;
 import pojo.me_TableBeanBinding_Rutas_Lectura;
-import pojo.me_TableBeanBinding_Rutas_para_Criticar;
-import pojo.me_TableBeanBinding_SuministrosConsumos_Ruta;
-import pojo.me_TableBeanBinding_SuministrosSinSecuenciaLect;
-import pojo.me_TableBeanBinding_SuministrosSinSecuenciaReparto;
+import pojo.entity.me_TableBeanBinding_Rutas_para_Criticar;
+import pojo.entity.me_TableBeanBinding_SuministrosConsumos_Ruta;
+import pojo.entity.me_TableBeanBinding_SuministrosSinSecuenciaLect;
+import pojo.entity.me_TableBeanBinding_SuministrosSinSecuenciaReparto;
 import to.TO_CategoriasACriticar;
 
 public interface AdministrarPadronLecturasDAOLocal {

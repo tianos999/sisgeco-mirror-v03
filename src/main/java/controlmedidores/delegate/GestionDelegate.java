@@ -1,7 +1,3 @@
-/*
- * To change this template, choose Tools | Templates
- * and open the template in the editor.
- */
 package controlmedidores.delegate;
 
 import analisisconsumos.facade.GestionAnalisisConsumoFacadeRemote;
@@ -63,31 +59,27 @@ import pojo.BeanGestionMedidoresDetalle;
 import pojo.DatosEnvioMedidorLaboratorio;
 import pojo.LugaresContrastacionBean;
 import pojo.RegistroConsumoBean;
-import pojo.TableBeanBinding_BuscarMedidor;
-import pojo.TableBeanBinding_CabPlanMantenimiento;
-import pojo.TableBeanBinding_DetalleClienteMedidor;
-import pojo.TableBeanBinding_DetalleMedidorCliente;
-import pojo.TableBeanBinding_DetalleMedidorZonaSICI;
+import pojo.entity.TableBeanBinding_BuscarMedidor;
+import pojo.entity.TableBeanBinding_CabPlanMantenimiento;
+import pojo.entity.TableBeanBinding_DetalleClienteMedidor;
+import pojo.entity.TableBeanBinding_DetalleMedidorCliente;
+import pojo.entity.TableBeanBinding_DetalleMedidorZonaSICI;
 import pojo.TableBeanBinding_EstadisticosConsumos;
 import pojo.TableBeanBinding_HistoricoConsumoDiario;
-import pojo.TableBeanBinding_MantenimientoMedidor;
-import pojo.TableBeanBinding_MovimientoMedidor;
+import pojo.entity.TableBeanBinding_MantenimientoMedidor;
+import pojo.entity.TableBeanBinding_MovimientoMedidor;
 import pojo.TableBeanBinding_PeriodosProcesados;
-import pojo.TableBeanBinding_PlanMantenimiento;
-import pojo.TableBeanBinding_PlanMantenimientoMedidor;
-import pojo.TableBeanBinding_Precinto;
-import pojo.TableBeanBinding_PruebaCMedidor;
-import pojo.TableBeanBinding_TablaTipo;
+import pojo.entity.TableBeanBinding_PlanMantenimiento;
+import pojo.entity.TableBeanBinding_PlanMantenimientoMedidor;
+import pojo.entity.TableBeanBinding_Precinto;
+import pojo.entity.TableBeanBinding_PruebaCMedidor;
+import pojo.entity.TableBeanBinding_TablaTipo;
 import pojo.TotfacBean;
-import pojo.me_TableBeanBinding_PruebasContrastacionXReclamo;
+import pojo.entity.me_TableBeanBinding_PruebasContrastacionXReclamo;
 import to.TO_Cliente_Nombre_Direccion;
 import to.TO_ObjetoTipo;
 import to.TO_VerificacionMedidor;
 
-/**
- *
- *
- */
 @Service
 public class GestionDelegate implements Serializable {
 

@@ -7,7 +7,7 @@
 package to;
 
 import java.util.List;
-import pojo.TableBeanBinding_HistoricoCortesReaperturasSuministro;
+import pojo.entity.TableBeanBinding_HistoricoCortesReaperturasSuministro;
 
 /**
  *

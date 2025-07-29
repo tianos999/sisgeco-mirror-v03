@@ -7,8 +7,8 @@ package catastro.dao;
 import comercial.entity.TbSustentoCambio;
 import java.util.List;
 import org.hibernate.Session;
-import pojo.ca_TableBeanBinding_CambioCodCat;
-import pojo.ca_TableBeanBinding_Suministros_x_CodCastastral;
+import pojo.entity.ca_TableBeanBinding_CambioCodCat;
+import pojo.entity.ca_TableBeanBinding_Suministros_x_CodCastastral;
 
 /**
  *

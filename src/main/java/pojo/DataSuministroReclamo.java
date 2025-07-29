@@ -1,11 +1,8 @@
-/*
- * To change this template, choose Tools | Templates
- * and open the template in the editor.
- */
 package pojo;
 
 import java.util.List;
 
+import pojo.entity.TableBeanBinding_BuscarPredioPorNumInscripcion;
 import to.TO_Cliente;
 import to.TO_ObjetoTipo;
 import to.TO_ReciboFacturacion;

@@ -1,7 +1,3 @@
-/*
- * To change this template, choose Tools | Templates
- * and open the template in the editor.
- */
 package facturacion.dao;
 
 import comercial.dao.entity.TbPeriodoFacadeLocal;
@@ -52,22 +48,22 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.jdbc.datasource.DataSourceTransactionManager;
 import org.springframework.stereotype.Repository;
 
-import pojo.fa_TableBeanBinding_Importes_PreFacturacion;
-import pojo.fa_TableBeanBinding_Recibo_Facturacion_Flag;
-import pojo.fac_TableBeanBinding_Baja_Caritas_Suministro;
-import pojo.fac_TableBeanBinding_Baja_Desague_Industrial_Facturado;
-import pojo.fac_TableBeanBinding_Baja_QR_Visa_Suministro;
-import pojo.fac_TableBeanBinding_Baja_Recibo_ContadorCargos;
-import pojo.fac_TableBeanBinding_Baja_Recibo_Facturacion;
-import pojo.fac_TableBeanBinding_Baja_Recibo_Facturacion_Cargos;
-import pojo.fac_TableBeanBinding_Baja_Recibos_Datos1;
-import pojo.fac_TableBeanBinding_Baja_Recibos_Datos2;
-import pojo.fac_TableBeanBinding_Baja_Recibos_Datos3;
-import pojo.fac_TableBeanBinding_Baja_Recibos_Datos4;
-import pojo.fac_TableBeanBinding_Baja_Recibos_Grupos;
-import pojo.fac_TableBeanBinding_Baja_Recibos_RutasReparto;
-import pojo.fac_TableBeanBinding_Baja_Recibos_SectoresComerciales;
-import pojo.me_TableBeanBinding_Suministros_para_Consumos;
+import pojo.entity.fa_TableBeanBinding_Importes_PreFacturacion;
+import pojo.entity.fa_TableBeanBinding_Recibo_Facturacion_Flag;
+import pojo.entity.fac_TableBeanBinding_Baja_Caritas_Suministro;
+import pojo.entity.fac_TableBeanBinding_Baja_Desague_Industrial_Facturado;
+import pojo.entity.fac_TableBeanBinding_Baja_QR_Visa_Suministro;
+import pojo.entity.fac_TableBeanBinding_Baja_Recibo_ContadorCargos;
+import pojo.entity.fac_TableBeanBinding_Baja_Recibo_Facturacion;
+import pojo.entity.fac_TableBeanBinding_Baja_Recibo_Facturacion_Cargos;
+import pojo.entity.fac_TableBeanBinding_Baja_Recibos_Datos1;
+import pojo.entity.fac_TableBeanBinding_Baja_Recibos_Datos2;
+import pojo.entity.fac_TableBeanBinding_Baja_Recibos_Datos3;
+import pojo.entity.fac_TableBeanBinding_Baja_Recibos_Datos4;
+import pojo.entity.fac_TableBeanBinding_Baja_Recibos_Grupos;
+import pojo.entity.fac_TableBeanBinding_Baja_Recibos_RutasReparto;
+import pojo.entity.fac_TableBeanBinding_Baja_Recibos_SectoresComerciales;
+import pojo.entity.me_TableBeanBinding_Suministros_para_Consumos;
 import seguridad.servicios.ServicioUsuario;
 import servicio.ServicioParametros;
 import to.TO_RecibosSaldoAFavor;
@@ -1446,7 +1442,7 @@ public class AdministrarReciboDAO implements AdministrarReciboDAOLocal {
     }
 
     @Override
-    public List<pojo.fac_TableBeanBinding_Baja_Recibos_Datos2> BajarReciboDatos2(Session s, int anio, int mes, int id_provincia, int id_distrito, int id_ciclo, int idSector, long offset, int limit) {
+    public List<fac_TableBeanBinding_Baja_Recibos_Datos2> BajarReciboDatos2(Session s, int anio, int mes, int id_provincia, int id_distrito, int id_ciclo, int idSector, long offset, int limit) {
         List<fac_TableBeanBinding_Baja_Recibos_Datos2> lista = null;
         lista = s.createNamedQuery("fac_TableBeanBinding_Baja_Recibos_Datos2.bajarDatos").
                 setParameter(0, anio).
@@ -1462,7 +1458,7 @@ public class AdministrarReciboDAO implements AdministrarReciboDAOLocal {
     }
 
     @Override
-    public List<pojo.fac_TableBeanBinding_Baja_Recibos_Datos2> BajarReciboDatos2Directo(Session s, int anio, int mes, int id_provincia, int id_distrito, int id_ciclo, int idSector) {
+    public List<fac_TableBeanBinding_Baja_Recibos_Datos2> BajarReciboDatos2Directo(Session s, int anio, int mes, int id_provincia, int id_distrito, int id_ciclo, int idSector) {
         List<fac_TableBeanBinding_Baja_Recibos_Datos2> lista = null;
         lista = s.createNamedQuery("fac_TableBeanBinding_Baja_Recibos_Datos2.bajarDatosDirecto").
                 setParameter(0, anio).
@@ -1476,7 +1472,7 @@ public class AdministrarReciboDAO implements AdministrarReciboDAOLocal {
     }
 
     @Override
-    public List<pojo.fac_TableBeanBinding_Baja_Recibos_Datos2> BajarReciboPeriodoSuministrosDatos2(Session s, int anio, int mes, String suministros, long offset, int limit) {
+    public List<fac_TableBeanBinding_Baja_Recibos_Datos2> BajarReciboPeriodoSuministrosDatos2(Session s, int anio, int mes, String suministros, long offset, int limit) {
         List<fac_TableBeanBinding_Baja_Recibos_Datos2> lista = null;
         lista = s.createNamedQuery("fac_TableBeanBinding_Baja_Recibos_Datos2.bajarDatosPeriodoSuministro").
                 setParameter(0, anio).
@@ -1489,7 +1485,7 @@ public class AdministrarReciboDAO implements AdministrarReciboDAOLocal {
     }
 
     @Override
-    public List<pojo.fac_TableBeanBinding_Baja_Recibos_Datos3> BajarReciboDatos3(Session s, int anio, int mes, int id_provincia, int id_distrito, int id_ciclo, int idSector, long offset, int limit) {
+    public List<fac_TableBeanBinding_Baja_Recibos_Datos3> BajarReciboDatos3(Session s, int anio, int mes, int id_provincia, int id_distrito, int id_ciclo, int idSector, long offset, int limit) {
         List<fac_TableBeanBinding_Baja_Recibos_Datos3> lista = null;
         lista = s.createNamedQuery("fac_TableBeanBinding_Baja_Recibos_Datos3.bajarDatos").
                 setParameter(0, anio).
@@ -1505,7 +1501,7 @@ public class AdministrarReciboDAO implements AdministrarReciboDAOLocal {
     }
 
     @Override
-    public List<pojo.fac_TableBeanBinding_Baja_Recibos_Datos3> BajarReciboDatos3Directo(Session s, int anio, int mes, int id_provincia, int id_distrito, int id_ciclo, int idSector) {
+    public List<fac_TableBeanBinding_Baja_Recibos_Datos3> BajarReciboDatos3Directo(Session s, int anio, int mes, int id_provincia, int id_distrito, int id_ciclo, int idSector) {
         List<fac_TableBeanBinding_Baja_Recibos_Datos3> lista = null;
         lista = s.createNamedQuery("fac_TableBeanBinding_Baja_Recibos_Datos3.bajarDatosDirecto").
                 setParameter(0, anio).
@@ -1519,7 +1515,7 @@ public class AdministrarReciboDAO implements AdministrarReciboDAOLocal {
     }
 
     @Override
-    public List<pojo.fac_TableBeanBinding_Baja_Recibos_Datos3> BajarReciboPeriodoSuministrosDatos3(Session s, int anio, int mes, String suministros, long offset, int limit) {
+    public List<fac_TableBeanBinding_Baja_Recibos_Datos3> BajarReciboPeriodoSuministrosDatos3(Session s, int anio, int mes, String suministros, long offset, int limit) {
         List<fac_TableBeanBinding_Baja_Recibos_Datos3> lista = null;
         lista = s.createNamedQuery("fac_TableBeanBinding_Baja_Recibos_Datos3.bajarDatosPeriodoSuministro").
                 setParameter(0, anio).
@@ -1532,7 +1528,7 @@ public class AdministrarReciboDAO implements AdministrarReciboDAOLocal {
     }
 
     @Override
-    public List<pojo.fac_TableBeanBinding_Baja_Recibos_Datos4> BajarReciboDatos4(Session s, int anio, int mes, int id_provincia, int id_distrito, int id_ciclo, int idSector, long offset, int limit) {
+    public List<fac_TableBeanBinding_Baja_Recibos_Datos4> BajarReciboDatos4(Session s, int anio, int mes, int id_provincia, int id_distrito, int id_ciclo, int idSector, long offset, int limit) {
         List<fac_TableBeanBinding_Baja_Recibos_Datos4> lista = null;
         lista = s.createNamedQuery("fac_TableBeanBinding_Baja_Recibos_Datos4.bajarDatos").
                 setParameter(0, anio).
@@ -1548,7 +1544,7 @@ public class AdministrarReciboDAO implements AdministrarReciboDAOLocal {
     }
 
     @Override
-    public List<pojo.fac_TableBeanBinding_Baja_Recibos_Datos4> BajarReciboDatos4Directo(Session s, int anio, int mes, int id_provincia, int id_distrito, int id_ciclo, int idSector) {
+    public List<fac_TableBeanBinding_Baja_Recibos_Datos4> BajarReciboDatos4Directo(Session s, int anio, int mes, int id_provincia, int id_distrito, int id_ciclo, int idSector) {
         List<fac_TableBeanBinding_Baja_Recibos_Datos4> lista = null;
         lista = s.createNamedQuery("fac_TableBeanBinding_Baja_Recibos_Datos4.bajarDatosDirecto").
                 setParameter(0, anio).
@@ -1562,7 +1558,7 @@ public class AdministrarReciboDAO implements AdministrarReciboDAOLocal {
     }
 
     @Override
-    public List<pojo.fac_TableBeanBinding_Baja_Recibos_Datos4> BajarReciboPeriodoSuministrosDatos4(Session s, int anio, int mes, String suministros, long offset, int limit) {
+    public List<fac_TableBeanBinding_Baja_Recibos_Datos4> BajarReciboPeriodoSuministrosDatos4(Session s, int anio, int mes, String suministros, long offset, int limit) {
         List<fac_TableBeanBinding_Baja_Recibos_Datos4> lista = null;
         lista = s.createNamedQuery("fac_TableBeanBinding_Baja_Recibos_Datos4.bajarDatosPeriodoSuministro").
                 setParameter(0, anio).
@@ -1695,7 +1691,7 @@ public class AdministrarReciboDAO implements AdministrarReciboDAOLocal {
     }
 
     @Override
-    public List<pojo.fac_TableBeanBinding_Baja_Recibos_Grupos> BajarReciboGrupos(Session s, int id_provincia, int id_distrito) {
+    public List<fac_TableBeanBinding_Baja_Recibos_Grupos> BajarReciboGrupos(Session s, int id_provincia, int id_distrito) {
         List<fac_TableBeanBinding_Baja_Recibos_Grupos> lista = null;
         lista = s.createNamedQuery("fac_TableBeanBinding_Baja_Recibos_Grupos.bajarGrupos").
                 list();
@@ -1703,7 +1699,7 @@ public class AdministrarReciboDAO implements AdministrarReciboDAOLocal {
     }
 
     @Override
-    public List<pojo.fac_TableBeanBinding_Baja_Recibos_Grupos> BajarReciboGrupos(Session s) {
+    public List<fac_TableBeanBinding_Baja_Recibos_Grupos> BajarReciboGrupos(Session s) {
         List<fac_TableBeanBinding_Baja_Recibos_Grupos> lista = null;
         lista = s.createNamedQuery("fac_TableBeanBinding_Baja_Recibos_Grupos.bajarGrupos").
                 list();
@@ -1711,7 +1707,7 @@ public class AdministrarReciboDAO implements AdministrarReciboDAOLocal {
     }
 
     @Override
-    public List<pojo.fac_TableBeanBinding_Baja_Recibos_SectoresComerciales> BajarReciboSectoresComerciales(Session s, int id_provincia, int id_distrito, int idSector) {
+    public List<fac_TableBeanBinding_Baja_Recibos_SectoresComerciales> BajarReciboSectoresComerciales(Session s, int id_provincia, int id_distrito, int idSector) {
         List<fac_TableBeanBinding_Baja_Recibos_SectoresComerciales> lista = null;
         lista = s.createNamedQuery("fac_TableBeanBinding_Baja_Recibos_SectoresComerciales.bajarSectoresComerciales").
                 setParameter(0, id_provincia).
@@ -1722,14 +1718,14 @@ public class AdministrarReciboDAO implements AdministrarReciboDAOLocal {
     }
 
     @Override
-    public List<pojo.fac_TableBeanBinding_Baja_Recibos_SectoresComerciales> BajarReciboSectoresComerciales(Session s) {
+    public List<fac_TableBeanBinding_Baja_Recibos_SectoresComerciales> BajarReciboSectoresComerciales(Session s) {
         List<fac_TableBeanBinding_Baja_Recibos_SectoresComerciales> lista = null;
         lista = s.createNamedQuery("fac_TableBeanBinding_Baja_Recibos_SectoresComerciales.bajarSectoresComercialesTodos").list();
         return lista;
     }
 
     @Override
-    public List<pojo.fac_TableBeanBinding_Baja_Recibos_RutasReparto> BajarReciboRutasReparto(Session s, int id_provincia, int id_distrito, int idSector) {
+    public List<fac_TableBeanBinding_Baja_Recibos_RutasReparto> BajarReciboRutasReparto(Session s, int id_provincia, int id_distrito, int idSector) {
         List<fac_TableBeanBinding_Baja_Recibos_RutasReparto> lista = null;
         lista = s.createNamedQuery("fac_TableBeanBinding_Baja_Recibos_RutasReparto.bajarRutasReparto").
                 setParameter(0, id_provincia).
@@ -1740,7 +1736,7 @@ public class AdministrarReciboDAO implements AdministrarReciboDAOLocal {
     }
 
     @Override
-    public List<pojo.fac_TableBeanBinding_Baja_Recibos_RutasReparto> BajarReciboRutasReparto(Session s) {
+    public List<fac_TableBeanBinding_Baja_Recibos_RutasReparto> BajarReciboRutasReparto(Session s) {
         List<fac_TableBeanBinding_Baja_Recibos_RutasReparto> lista = null;
         lista = s.createNamedQuery("fac_TableBeanBinding_Baja_Recibos_RutasReparto.bajarRutasRepartoTodas").list();
         return lista;
@@ -2487,7 +2483,7 @@ public class AdministrarReciboDAO implements AdministrarReciboDAOLocal {
     }
     
     @Override
-    public List<pojo.fac_TableBeanBinding_Baja_Recibos_Datos2> BajarReciboEspecialPeriodoSuministrosDatos2(Session s, int anio, int mes, String suministros, long offset, int limit) {
+    public List<fac_TableBeanBinding_Baja_Recibos_Datos2> BajarReciboEspecialPeriodoSuministrosDatos2(Session s, int anio, int mes, String suministros, long offset, int limit) {
         List<fac_TableBeanBinding_Baja_Recibos_Datos2> lista = null;
         lista = s.createNamedQuery("fac_TableBeanBinding_Baja_Recibos_Datos2.bajarDatosPeriodoSuministroEspecial").
                 setParameter(0, anio).
@@ -2500,7 +2496,7 @@ public class AdministrarReciboDAO implements AdministrarReciboDAOLocal {
     }
     
     @Override
-    public List<pojo.fac_TableBeanBinding_Baja_Recibos_Datos3> BajarReciboEspecialPeriodoSuministrosDatos3(Session s, int anio, int mes, String suministros, long offset, int limit) {
+    public List<fac_TableBeanBinding_Baja_Recibos_Datos3> BajarReciboEspecialPeriodoSuministrosDatos3(Session s, int anio, int mes, String suministros, long offset, int limit) {
         List<fac_TableBeanBinding_Baja_Recibos_Datos3> lista = null;
         lista = s.createNamedQuery("fac_TableBeanBinding_Baja_Recibos_Datos3.bajarDatosPeriodoSuministroEspecial").
                 setParameter(0, anio).
@@ -2513,7 +2509,7 @@ public class AdministrarReciboDAO implements AdministrarReciboDAOLocal {
     }
     
     @Override
-    public List<pojo.fac_TableBeanBinding_Baja_Recibos_Datos4> BajarReciboEspecialPeriodoSuministrosDatos4(Session s, int anio, int mes, String suministros, long offset, int limit) {
+    public List<fac_TableBeanBinding_Baja_Recibos_Datos4> BajarReciboEspecialPeriodoSuministrosDatos4(Session s, int anio, int mes, String suministros, long offset, int limit) {
         List<fac_TableBeanBinding_Baja_Recibos_Datos4> lista = null;
         lista = s.createNamedQuery("fac_TableBeanBinding_Baja_Recibos_Datos4.bajarDatosPeriodoSuministroEspecial").
                 setParameter(0, anio).

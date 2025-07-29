@@ -12,10 +12,10 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import pojo.SuministroParaEnvioReciboPorSMS;
-import pojo.TablaBeanBinding_Conceptos;
-import pojo.Table_Lecturas_Telemetria_Suministro;
-import pojo.fa_TableBeanBinding_Importes_PreFacturacion;
-import pojo.fa_TableBeanBinding_Recibo_Facturacion_Flag;
+import pojo.entity.TablaBeanBinding_Conceptos;
+import pojo.entity.Table_Lecturas_Telemetria_Suministro;
+import pojo.entity.fa_TableBeanBinding_Importes_PreFacturacion;
+import pojo.entity.fa_TableBeanBinding_Recibo_Facturacion_Flag;
 import to.TO_InfoImprimirReciboFacturacion;
 import to.TO_Informacion_Suministro;
 import to.TO_ReciboFacturacion;

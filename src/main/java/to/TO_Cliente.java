@@ -1,7 +1,3 @@
-/*
- * To change this template, choose Tools | Templates
- * and open the template in the editor.
- */
 package to;
 
 import comercial.entity.TbCliente;
@@ -10,9 +6,9 @@ import comercial.entity.TbClienteOficinaVirtual;
 import comercial.entity.TbClientePK;
 import helper.Funciones;
 import java.io.Serializable;
-import pojo.TableBeanBinding_BuscarPredioPorNumInscripcion;
-import pojo.TableBeanBinding_Cliente;
-import pojo.TableBeanBinding_ClienteDireccion;
+import pojo.entity.TableBeanBinding_BuscarPredioPorNumInscripcion;
+import pojo.entity.TableBeanBinding_Cliente;
+import pojo.entity.TableBeanBinding_ClienteDireccion;
 
 /**
  *

@@ -113,8 +113,6 @@ public class ControladorCalidad {
                     respuesta.setId(TO_Respuesta.EXITO);
                 }
             } else {
-                //tbControlCalidadParametros = calidadDAO.buscarControlCalidadParametrosByCodigoParametro(codigoParametro);
-//                if (tbControlCalidadParametros == null) {
                 tbControlCalidadParametros = new TbControlCalidadParametros();
                 tbControlCalidadParametros.setDescripcion(descripcion);
                 tbControlCalidadParametros.setUnidad(unidad);
@@ -126,12 +124,6 @@ public class ControladorCalidad {
                 msg = "SE GUARD&Oacute; SATISFACTORIAMENTE";
                 respuesta.setMensaje(msg);
                 respuesta.setId(TO_Respuesta.EXITO);
-//                } else {
-//                    msg = "EL PARA;METRO " + codigoParametro + " YA SE ENCUENTRA REGISTRADO";
-//                    respuesta.setMensaje(msg);
-//                    respuesta.setId(TO_Respuesta.FRACASO);
-//                }
-
             }
         } catch (Exception ex) {
             respuesta.setMensaje("EXCEPCI&Oacute;N: " + ex.toString());
@@ -151,8 +143,7 @@ public class ControladorCalidad {
             String idCategoriaPuntoT = Util_Request.getString(request, "idCategoriaPuntoT");
             Integer idZonal;
             Integer idLocalidad;
-//            Integer idZonal = Util_Request.getInt(request, "idZonal");
-//            Integer idLocalidad = Util_Request.getInt(request, "idLocalidad");
+            
             Integer idProvincia = Util_Request.getInt(request, "idProvincia");
             Integer idDistrito = Util_Request.getInt(request, "idDistrito");
             Long numSectorComercial = Util_Request.getLong(request, "numSectorComercial");
@@ -286,14 +277,6 @@ public class ControladorCalidad {
                 }
             }
             if (!error) {
-                //aqui debemos guardar fecha de registro de datos
-//                Integer flag_modifico_fecha = calidadDAO.guardarFechaDeProgramaByPuntoFechaProgramada(fechaProgramacion, idPunto);
-//                if (flag_modifico_fecha == 0) {
-//                    msg = "ERROR MODIFICANDO FECHA DE PROGRAMA";
-//                    respuesta.setMensaje(msg);
-//                    respuesta.setId(TO_Respuesta.FRACASO);
-//                    
-//                } else {
                 msg = "SE GUARDARON SATISFACTORIAMENTE LOS DATOS DE INSPECCI&Oacute;N";
                 respuesta.setMensaje(msg);
                 respuesta.setId(TO_Respuesta.EXITO);
@@ -340,14 +323,6 @@ public class ControladorCalidad {
                 }
             }
             if (!error) {
-                //aqui debemos guardar fecha de registro de datos
-//                Integer flag_modifico_fecha = calidadDAO.guardarFechaDeProgramaByPuntoFechaProgramada(fechaProgramacion, idPunto);
-//                if (flag_modifico_fecha == 0) {
-//                    msg = "ERROR MODIFICANDO FECHA DE PROGRAMA";
-//                    respuesta.setMensaje(msg);
-//                    respuesta.setId(TO_Respuesta.FRACASO);
-//                    
-//                } else {
                 msg = "SE GUARDARON SATISFACTORIAMENTE LOS DATOS DE INSPECCI&Oacute;N";
                 respuesta.setMensaje(msg);
                 respuesta.setId(TO_Respuesta.EXITO);

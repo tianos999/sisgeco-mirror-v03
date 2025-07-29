@@ -38,7 +38,7 @@ import otass.pojo.Ota_TableBeanBinding_Proyecto_Otass_Zonal;
 import otass.pojo.Ota_TableBeanBinding_Saldo;
 import otass.pojo.TO_FichaCatastral_Otass;
 import otass.pojo.TO_PersonaOtass;
-import pojo.mac_TableBeanBinding_Consulta_Cuenta_Corriente_Detalle;
+import pojo.entity.mac_TableBeanBinding_Consulta_Cuenta_Corriente_Detalle;
 import to.TO_ObjetoTipo;
 import to.TO_SuministroDatos;
 import to.TO_UserSistema;

@@ -14,7 +14,7 @@ import java.util.List;
 
 import org.springframework.stereotype.Service;
 
-import pojo.TableBeanBinding_IngresosDiariosPorZonal;
+import pojo.entity.TableBeanBinding_IngresosDiariosPorZonal;
 import to.TO_ConsumosExtras;
 import to.TO_IngresosDiariosMetasPorZonales;
 import to.TO_MetasZonales;

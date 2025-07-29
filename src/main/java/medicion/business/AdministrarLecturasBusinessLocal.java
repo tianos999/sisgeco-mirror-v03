@@ -11,10 +11,10 @@ import java.util.Map;
 
 import comercial.entity.TbPeriodoPK;
 import exceptions.ExceptionComercial;
-import pojo.TableBeanBinding_SecuenciaLectura;
-import pojo.TableBeanBinding_SuministroNoHanSubidoLectura;
-import pojo.me_TableBeanBinding_DataLecturaAnteriorParaCriticar;
-import pojo.me_TableBeanBinding_DataPadronLecturasWS;
+import pojo.entity.TableBeanBinding_SecuenciaLectura;
+import pojo.entity.TableBeanBinding_SuministroNoHanSubidoLectura;
+import pojo.entity.me_TableBeanBinding_DataLecturaAnteriorParaCriticar;
+import pojo.entity.me_TableBeanBinding_DataPadronLecturasWS;
 import to.TO_HistoricoLecturasSuministro;
 
 /**

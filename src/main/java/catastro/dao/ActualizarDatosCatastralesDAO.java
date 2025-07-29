@@ -25,8 +25,8 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
-import pojo.ca_TableBeanBinding_CambioCodCat;
-import pojo.ca_TableBeanBinding_Suministros_x_CodCastastral;
+import pojo.entity.ca_TableBeanBinding_CambioCodCat;
+import pojo.entity.ca_TableBeanBinding_Suministros_x_CodCastastral;
 import seguridad.servicios.ServicioUsuario;
 
 /**

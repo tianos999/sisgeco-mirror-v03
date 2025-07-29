@@ -11,8 +11,8 @@ import java.util.HashMap;
 import java.util.List;
 import pojo.LevantaMuestreoRechazo;
 import pojo.me_TableBeanBindingFileExcelAvanceMuestreos;
-import pojo.me_TableBeanBinding_EmitirMuestreo;
-import pojo.me_TableBeanBinding_Previo_Muestreo;
+import pojo.entity.me_TableBeanBinding_EmitirMuestreo;
+import pojo.entity.me_TableBeanBinding_Previo_Muestreo;
 
 /**
  *

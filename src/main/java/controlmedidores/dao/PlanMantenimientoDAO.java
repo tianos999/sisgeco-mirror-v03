@@ -39,7 +39,7 @@ import org.springframework.core.io.Resource;
 import org.springframework.jdbc.datasource.DataSourceTransactionManager;
 import org.springframework.stereotype.Repository;
 
-import pojo.TableBeanBinding_Detalle_PlanMantenimientoPreventivo;
+import pojo.entity.TableBeanBinding_Detalle_PlanMantenimientoPreventivo;
 
 @Repository
 public class PlanMantenimientoDAO implements PlanMantenimientoDAOLocal {

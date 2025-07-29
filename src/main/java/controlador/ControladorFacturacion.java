@@ -96,11 +96,11 @@ import pojo.NotaCobranza;
 import pojo.ReciboFacCol;
 import pojo.RecibosRefacturadosPorReclamo;
 import pojo.SuministroParaEnvioReciboPorSMS;
-import pojo.TablaBeanBinding_Conceptos;
-import pojo.TableBeanBinding_SuministroMensajesReciboFacturacion;
-import pojo.Table_Lecturas_Telemetria_Suministro;
-import pojo.fa_TableBeanBinding_Importes_PreFacturacion;
-import pojo.fa_TableBeanBinding_Recibo_Facturacion_Flag;
+import pojo.entity.TablaBeanBinding_Conceptos;
+import pojo.entity.TableBeanBinding_SuministroMensajesReciboFacturacion;
+import pojo.entity.Table_Lecturas_Telemetria_Suministro;
+import pojo.entity.fa_TableBeanBinding_Importes_PreFacturacion;
+import pojo.entity.fa_TableBeanBinding_Recibo_Facturacion_Flag;
 import recaudacion.delegate.DelegateRecaudacion;
 import reclamos.delegate.DelegateReclamos;
 import seguridad.servicios.ServicioUsuario;
@@ -128,7 +128,7 @@ import to.TO_SuministroCargos;
 import to.TO_SuministroHeader;
 import org.apache.pdfbox.util.PDFMergerUtility;
 import pojo.InfoSuministroReciboDigital;
-import pojo.TableBeanBinding_Reclamo;
+import pojo.entity.TableBeanBinding_Reclamo;
 
 @Controller
 @RequestMapping("/seguridadComercial")

@@ -9,8 +9,8 @@ import java.io.Serializable;
 import java.util.List;
 import pojo.Table_ConsumoSuministro;
 import pojo.Table_FacturacionSuministro;
-import pojo.Table_FichaCatastralSISGECO;
-import pojo.Table_LecturasSuministro;
+import pojo.entity.Table_FichaCatastralSISGECO;
+import pojo.entity.Table_LecturasSuministro;
 
 /**
  *

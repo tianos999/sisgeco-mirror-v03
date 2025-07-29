@@ -7,7 +7,7 @@ package comercial.dao.entity;
 import comercial.entity.TbProblema;
 import java.util.List;
 import org.hibernate.Session;
-import pojo.TableBeanBinding_Problemas_Para_Finalizar;
+import pojo.entity.TableBeanBinding_Problemas_Para_Finalizar;
 
 
 /**

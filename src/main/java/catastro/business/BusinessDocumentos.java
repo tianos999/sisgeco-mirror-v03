@@ -14,7 +14,7 @@ import java.util.List;
 import mac.dao.AdministrarSolicitudesDAOLocal;
 import org.hibernate.Session;
 import org.springframework.stereotype.Service;
-import pojo.ca_TableBeanBinding_Documento_Esc;
+import pojo.entity.ca_TableBeanBinding_Documento_Esc;
 
 /**
  *

@@ -1,7 +1,3 @@
-/*
- * To change this template, choose Tools | Templates
- * and open the template in the editor.
- */
 package catastro.facade;
 
 import catastro.recurso.ObjetoRegistrarPredio;
@@ -14,12 +10,12 @@ import comercial.entity.TbProyectoConexiones;
 import exceptions.ExceptionAdministrarPredio;
 import java.util.List;
 import org.hibernate.HibernateException;
-import pojo.TableBeanBinding_PredioTitular;
-import pojo.ca_FactibilidadToPredio;
+import pojo.entity.TableBeanBinding_PredioTitular;
+import pojo.entity.ca_FactibilidadToPredio;
 import pojo.ca_TableBeanBinding_ManzanasBySectorComercial;
-import pojo.ca_TableBeanBinding_PredioPorSuministro;
-import pojo.ca_TableBeanBinding_Predio_lote;
-import pojo.ca_TableBeanBinding_Predios_x_ViaZona;
+import pojo.entity.ca_TableBeanBinding_PredioPorSuministro;
+import pojo.entity.ca_TableBeanBinding_Predio_lote;
+import pojo.entity.ca_TableBeanBinding_Predios_x_ViaZona;
 import pojo.ca_TableBeanBinding_ViasByProvinciaDistrito;
 import pojo.ca_TableBeanBinding_ZonasByProvinciaDistrito;
 import to.TO_BeneficiarioProyectoConexiones;

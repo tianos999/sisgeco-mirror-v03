@@ -1,8 +1,3 @@
-/*
- * To change this license header, choose License Headers in Project Properties.
- * To change this template file, choose Tools | Templates
- * and open the template in the editor.
- */
 package contabilidad.business;
 
 import comercial.entity.TbDepositosComercialesVouchersTarjetas;
@@ -32,12 +27,15 @@ import to.TO_Respuesta;
  */
 @Repository
 public class ContabilidadBusiness {
-
-    @Autowired
-    private ServicioUsuario servicioUsuario;
-
-    public ContabilidadBusiness() {
-    }
+	
+	private static Logger verlog = LoggerFactory.getLogger(ContabilidadBusiness.class);
+	
+	@Autowired
+	private ServicioUsuario servicioUsuario;
+	
+	public ContabilidadBusiness() {
+		
+	}
 
     //calcula la suma de la recaudacion_diaria y recaudaciondiaria_sustento en una fecha especifica, ordenando por localidad
     public TO_Respuesta buscarMontoTarjetas(String fecha) {
@@ -576,6 +574,7 @@ public class ContabilidadBusiness {
     public TO_Respuesta buscarRecibosRedDigital(String fecha, Integer idLocalidad) {
         Session s = null;
         TO_Respuesta rpta = new TO_Respuesta();
+        
         try {
             s = Sesion.getSesionComercial();
             
@@ -583,24 +582,23 @@ public class ContabilidadBusiness {
 				SELECT * FROM sp_con_recibos_reddigital(:fechaSes, :idLocalidad)
 				""";
             
-            List<TO_RecibosMastercardDepositosComerciales> listaBD = s.createNativeQuery(")
+            List<TO_RecibosMastercardDepositosComerciales> listaBD = s.createNativeQuery(sql)
                     .setParameter("fechaSes", new Fecha(fecha).getDate())
                     .setParameter("idLocalidad", idLocalidad)
-                    .setResultTransformer(Transformers.aliasToBean(TO_RecibosMastercardDepositosComerciales.class))//Usamos la misma clase de recibos en mastercard
+                    .setResultTransformer(Transformers.aliasToBean(TO_RecibosMastercardDepositosComerciales.class)) //Usamos la misma clase de recibos en mastercard
                     .list();
                     
             JSONArray array = new JSONArray();
+            
             if (!listaBD.isEmpty()) {
                 for (TO_RecibosMastercardDepositosComerciales o : listaBD) {
                     JSONObject jsono = new JSONObject();
-
                     jsono.put("idRD", o.getId_recaudacion_diaria());
                     jsono.put("suministro", o.getSuministro());
                     jsono.put("recibo", o.getRecibo());
                     jsono.put("monto", o.getMonto());
                     jsono.put("hora", o.getHora());
                     jsono.put("id_tarjeta_adicional", o.getId_tarjeta_adicional());
-
                     array.add(jsono);
                 }
                 rpta.setData(array.toString());
@@ -629,23 +627,22 @@ public class ContabilidadBusiness {
         		SELECT * FROM sp_con_recibos_scotiabank(:fechaSes, :idLocalidad)
         		""";
             
-            List<TO_RecibosMastercardDepositosComerciales> listaBD = s.createNativeQuery(")
+            List<TO_RecibosMastercardDepositosComerciales> listaBD = s.createNativeQuery(sql)
                     .setParameter("fechaSes", new Fecha(fecha).getDate())
                     .setParameter("idLocalidad", idLocalidad)
                     .setResultTransformer(Transformers.aliasToBean(TO_RecibosMastercardDepositosComerciales.class))//Usamos la misma clase de recibos en mastercard
                     .list();
+            
             JSONArray array = new JSONArray();
             if (!listaBD.isEmpty()) {
                 for (TO_RecibosMastercardDepositosComerciales o : listaBD) {
                     JSONObject jsono = new JSONObject();
-
                     jsono.put("idRD", o.getId_recaudacion_diaria());
                     jsono.put("suministro", o.getSuministro());
                     jsono.put("recibo", o.getRecibo());
                     jsono.put("monto", o.getMonto());
                     jsono.put("hora", o.getHora());
                     jsono.put("id_tarjeta_adicional", o.getId_tarjeta_adicional());
-
                     array.add(jsono);
                 }
                 rpta.setData(array.toString());
@@ -663,6 +660,4 @@ public class ContabilidadBusiness {
         }
         return rpta;
     }
-    
-    private static Logger verlog = LoggerFactory.getLogger(ContabilidadBusiness.class);
 }

@@ -1,7 +1,3 @@
-/*
- * To change this template, choose Tools | Templates
- * and open the template in the editor.
- */
 package cas.business;
 
 import comercial.entity.TbResultados;
@@ -10,7 +6,7 @@ import comercial.entity.TbTipoClasificacionAccionArea;
 import java.util.Date;
 import java.util.List;
 import org.springframework.web.multipart.MultipartFile;
-import pojo.TableBeanBinding_ImpedimentosPermanentesSuministro;
+import pojo.entity.TableBeanBinding_ImpedimentosPermanentesSuministro;
 import to.TO_ImpedimentosSuministro;
 
 /**

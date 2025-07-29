@@ -20,9 +20,9 @@ import comercial.entity.TbSecuenciaLectura;
 import comercial.helper.Parametro;
 import comercial.helper.Sesion;
 import medicion.dao.BeanBindingMedicionDAOLocal;
-import pojo.TableBeanBinding_SuministrosSinMedidoresCateNoDomestica;
-import pojo.me_TableBeanBinding_CicloMedicionAbiertos;
-import pojo.me_TableBeanBinding_notificaciones_consumos_altos;
+import pojo.entity.TableBeanBinding_SuministrosSinMedidoresCateNoDomestica;
+import pojo.entity.me_TableBeanBinding_CicloMedicionAbiertos;
+import pojo.entity.me_TableBeanBinding_notificaciones_consumos_altos;
 import to.TO_Grupo;
 
 /**

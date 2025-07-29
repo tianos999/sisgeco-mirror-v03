@@ -1,14 +1,9 @@
-/*
- * To change this template, choose Tools | Templates
- * and open the template in the editor.
- */
 package recaudacion.dao;
 
 import java.text.ParseException;
 import java.util.List;
 
 import org.hibernate.Session;
-import org.springframework.stereotype.Repository;
 
 import comercial.entity.TbComprobantePago;
 import comercial.entity.TbNota;
@@ -17,8 +12,8 @@ import comercial.entity.TbReciboColateral;
 import comercial.entity.TbReciboFacturacion;
 import comercial.entity.TbSuministroAutorizacionPagoEspecial;
 import pojo.RecaudacionDeposito;
-import pojo.TableBeanBinding_Cobranza_Actual;
-import pojo.TableBeanBinding_SuministroMensajesReciboFacturacion;
+import pojo.entity.TableBeanBinding_Cobranza_Actual;
+import pojo.entity.TableBeanBinding_SuministroMensajesReciboFacturacion;
 
 /**
  *

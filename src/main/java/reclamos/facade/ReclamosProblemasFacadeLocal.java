@@ -1,7 +1,3 @@
-/*
- * To change this template, choose Tools | Templates
- * and open the template in the editor.
- */
 package reclamos.facade;
 
 import java.text.ParseException;
@@ -35,9 +31,9 @@ import pojo.ReclamoAtencion;
 import pojo.ReclamoParaActaExtrajudicial;
 import pojo.ReclamoParaApelacion;
 import pojo.RespuestaData;
-import pojo.TableBeanBinding_Recurso_Apelacion;
-import pojo.ca_TableBeanBinding_BuscarProblemaReclamo;
-import pojo.mac_TableBeanBinding_Incidencia;
+import pojo.entity.TableBeanBinding_Recurso_Apelacion;
+import pojo.entity.ca_TableBeanBinding_BuscarProblemaReclamo;
+import pojo.entity.mac_TableBeanBinding_Incidencia;
 import to.TO_CartaUsuarioParametros;
 import to.TO_SeguimientoQueja;
 import to.TO_SeguimientoReclamo;

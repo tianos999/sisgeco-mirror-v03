@@ -118,43 +118,51 @@ import to.TableBeanBindingFileExcelCriticas;
  */
 @Service
 public class ServicioSubirFicheros {
-
-    private DelegateCatastro myDelegateCatastro;
-    private DelegateMedicion myDelegateMedicion;
-    private DelegateFacturacion myDelegateFacturacion;
-    
-    @Autowired
-    public DelegateMAC myDelegateMac;
-    private DelegateCAS myDelegateCAS;
-    private DelegateCobranza myDelegateCobranza;
-    private String directorioDestino;
-    private String directorioImagenesImpedimentosCas;
-    private String directorioFileSqlite;
-    private String directorioFileBancos;
-    private AdministrarAlertasDAO administrarAlertasDAO;
-    @Autowired
-    private ServicioUsuario servicioUsuario;
-    @Autowired
-    private ServicioListas servicioListas;
-    @Autowired
-    private AdministrarPadronLecturasBusinessLocal administrarPadronLecturasBusinessLocal;
-    @Autowired
-    SeguridadDelegate seguridadDelegate;
-    @Autowired
-    private BusinessPagosLocal businessPagosLocal;
-    private MetodosImportacion<RegistroInterpretadoBcp> metodosImportacionBCP;
-    private MetodosImportacion<RegistroInterpretadoCajaPiura> metodosImportacionCajaPiura;
-    private MetodosImportacion<RegistroInterpretadoCajaSullana> metodosImportacionCajaSullana;
-    private MetodosImportacion<RegistroInterpretadoContinental> metodosImportacionContinental;
-    private MetodosImportacion<RegistroInterpretadoSagaFalabella> metodosImportacionSagaFalabella;
-    private MetodosImportacion<RegistroInterpretadoTelefonica> metodosImportacionTelefonica;
-    @Autowired
-    private MetodosImportacion<RegistroInterpretadoCajaPaita> metodosImportacionCajaPaita;
-    @Autowired
-    private MetodosImportacion<RegistroInterpretadoCrediBcp> metodosImportacionCrediBcp;
-    @Autowired
-    private MetodosImportacion<RegistroInterpretadoBanBif> metodosImportacionBanBif;
-    private static Logger verlog = LoggerFactory.getLogger(ServicioSubirFicheros.class);
+	
+	private static Logger verlog = LoggerFactory.getLogger(ServicioSubirFicheros.class);
+	
+	private String directorioDestino;
+	private String directorioImagenesImpedimentosCas;
+	private String directorioFileSqlite;
+	private String directorioFileBancos;
+	
+	private MetodosImportacion<RegistroInterpretadoBcp> metodosImportacionBCP;
+	private MetodosImportacion<RegistroInterpretadoCajaPiura> metodosImportacionCajaPiura;
+	private MetodosImportacion<RegistroInterpretadoCajaSullana> metodosImportacionCajaSullana;
+	private MetodosImportacion<RegistroInterpretadoContinental> metodosImportacionContinental;
+	private MetodosImportacion<RegistroInterpretadoSagaFalabella> metodosImportacionSagaFalabella;
+	private MetodosImportacion<RegistroInterpretadoTelefonica> metodosImportacionTelefonica;
+	
+	@Autowired
+	private DelegateCatastro myDelegateCatastro;
+	@Autowired
+	private DelegateMedicion myDelegateMedicion;
+	@Autowired
+	private DelegateFacturacion myDelegateFacturacion;
+	@Autowired
+	public DelegateMAC myDelegateMac;
+	@Autowired
+	private DelegateCAS myDelegateCAS;
+	@Autowired
+	private DelegateCobranza myDelegateCobranza;
+	@Autowired
+	private AdministrarAlertasDAO administrarAlertasDAO;
+	@Autowired
+	private ServicioUsuario servicioUsuario;
+	@Autowired
+	private ServicioListas servicioListas;
+	@Autowired
+	private AdministrarPadronLecturasBusinessLocal administrarPadronLecturasBusinessLocal;
+	@Autowired
+	SeguridadDelegate seguridadDelegate;
+	@Autowired
+	private BusinessPagosLocal businessPagosLocal;
+	@Autowired
+	private MetodosImportacion<RegistroInterpretadoCajaPaita> metodosImportacionCajaPaita;
+	@Autowired
+	private MetodosImportacion<RegistroInterpretadoCrediBcp> metodosImportacionCrediBcp;
+	@Autowired
+	private MetodosImportacion<RegistroInterpretadoBanBif> metodosImportacionBanBif;
 
     public String guardarFicheroCatastro(SubirFichero subirFichero) throws ExceptionUpDownFile {
         String rpta = "";
