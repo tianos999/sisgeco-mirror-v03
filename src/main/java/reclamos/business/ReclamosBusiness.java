@@ -142,7 +142,7 @@ import pojo.entity.ca_TableBeanBinding_BuscarDatosQuejaSunass;
 import pojo.entity.ca_TableBeanBinding_BuscarInformeTecnicoOperacional_ope;
 import pojo.entity.ca_TableBeanBinding_BuscarProblemaReclamo;
 import pojo.entity.ca_TableBeanBinding_ReclamosPendientes;
-import pojo.mac_TableBeanBinding_Consulta_Cuenta_Corriente_Cabecera;
+import pojo.entity.mac_TableBeanBinding_Consulta_Cuenta_Corriente_Cabecera;
 import recaudacion.business.BusinessBeanBindingRecaudacionLocal;
 import reclamos.dao.ReclamoDaoLocal;
 import seguridad.servicios.ServicioUsuario;

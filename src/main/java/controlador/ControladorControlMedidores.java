@@ -112,7 +112,7 @@ import pojo.entity.TableBeanBinding_PlanMantenimiento;
 import pojo.entity.TableBeanBinding_PlanMantenimientoMedidor;
 import pojo.entity.TableBeanBinding_Precinto;
 import pojo.entity.TableBeanBinding_PruebaCMedidor;
-import pojo.me_TableBeanBinding_PruebasContrastacionXReclamo;
+import pojo.entity.me_TableBeanBinding_PruebasContrastacionXReclamo;
 import seguridad.servicios.ServicioUsuario;
 import seguridad.servicios.ServicioListasFiltrarZonal;
 import servicio.ServicioDescObjetoTipo;

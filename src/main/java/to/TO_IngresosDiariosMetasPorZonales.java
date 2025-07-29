@@ -7,8 +7,8 @@ package to;
 
 import java.io.Serializable;
 import java.util.List;
-import pojo.mac_TableBeanBinding_IngresosDiariosPorZonales;
-import pojo.mac_TableBeanBinding_MetasIngresosDiariosPorZonales;
+import pojo.entity.mac_TableBeanBinding_IngresosDiariosPorZonales;
+import pojo.entity.mac_TableBeanBinding_MetasIngresosDiariosPorZonales;
 
 /**
  *

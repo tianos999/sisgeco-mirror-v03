@@ -8,7 +8,7 @@ import java.util.List;
 
 import org.hibernate.Session;
 
-import pojo.mac_TableBeanBinding_ApelacionesParaSunass;
+import pojo.entity.mac_TableBeanBinding_ApelacionesParaSunass;
 
 /**
  *

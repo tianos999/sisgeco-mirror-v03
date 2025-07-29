@@ -26,8 +26,8 @@ import comercial.entity.TbSuministro;
 import exceptions.ExceptionComercial;
 import mac.recurso.ObjetoRegistrarSolicitudServicio;
 import pojo.entity.ca_TableBeanBinding_SolicitudesPendientes;
-import pojo.mac_TableBeanBinding_Solicitud_Impugnacion;
-import pojo.mac_TableBeanBinding_Solicitudes_Reclamos;
+import pojo.entity.mac_TableBeanBinding_Solicitud_Impugnacion;
+import pojo.entity.mac_TableBeanBinding_Solicitudes_Reclamos;
 
 /**
  *

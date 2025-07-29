@@ -3,12 +3,12 @@ package cas.business;
 import comercial.entity.TbTipoObservacion;
 import java.util.Date;
 import java.util.List;
-import pojo.CAS_TableBeanBinding_AccionesBySistemaFechaRegistro;
-import pojo.CAS_TableBeanBinding_CargaTrabajoGenerada;
+import pojo.entity.CAS_TableBeanBinding_AccionesBySistemaFechaRegistro;
+import pojo.entity.CAS_TableBeanBinding_CargaTrabajoGenerada;
 import pojo.DetalleSeguimientoCargaTrabajo;
 import pojo.entity.TableBeanBinding_AccionesByCodTipoAccionSistemaFechaRegistroNumInscripcion;
 import pojo.entity.TableBeanBinding_SuministroImpedimento;
-import pojo.cas_TableBeanBinding_BuscarAccionesConImpedimento;
+import pojo.entity.cas_TableBeanBinding_BuscarAccionesConImpedimento;
 import to.TO_CargaTrabajo;
 import to.TO_SeguimientoCargaTrabajo;
 

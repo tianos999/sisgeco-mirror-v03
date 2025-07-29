@@ -37,7 +37,7 @@ import pojo.AccionIncidencia;
 import pojo.DatosDerivarReclamo;
 import pojo.Incidencia;
 import pojo.ReclamoAtencion;
-import pojo.mac_TableBeanBinding_Incidencia;
+import pojo.entity.mac_TableBeanBinding_Incidencia;
 import seguridad.servicios.ServicioUsuario;
 import servicio.Listas;
 import servicio.PlantillaServicio;

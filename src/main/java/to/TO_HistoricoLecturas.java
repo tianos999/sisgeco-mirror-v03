@@ -5,7 +5,7 @@
 package to;
 
 import java.io.Serializable;
-import pojo.me_TableBeanBinding_DataLecturaAnteriorParaCriticar;
+import pojo.entity.me_TableBeanBinding_DataLecturaAnteriorParaCriticar;
 
 /**
  *

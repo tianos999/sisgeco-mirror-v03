@@ -11,7 +11,7 @@ import java.util.Date;
 import java.util.List;
 import org.hibernate.Session;
 import pojo.Incidencia;
-import pojo.mac_TableBeanBinding_Incidencia;
+import pojo.entity.mac_TableBeanBinding_Incidencia;
 
 /**
  *

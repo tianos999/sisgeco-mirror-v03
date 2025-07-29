@@ -6,7 +6,7 @@ import java.math.BigInteger;
 import java.util.Date;
 import java.util.List;
 import pojo.entity.TableBeanBinding_HistoricoCortesReaperturasSuministro;
-import pojo.me_TableBeanBinding_Previo_Suministros_Reapertura;
+import pojo.entity.me_TableBeanBinding_Previo_Suministros_Reapertura;
 import to.DatosRegistroChequeTransferencia;
 import to.TO_ChequeTransferencia;
 import to.TO_GestionCobranza;

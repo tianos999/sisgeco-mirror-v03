@@ -41,7 +41,7 @@ import pojo.ReclamoParaApelacion;
 import pojo.RespuestaData;
 import pojo.entity.TableBeanBinding_Recurso_Apelacion;
 import pojo.entity.ca_TableBeanBinding_BuscarProblemaReclamo;
-import pojo.mac_TableBeanBinding_Incidencia;
+import pojo.entity.mac_TableBeanBinding_Incidencia;
 import reclamos.business.ProblemasBusinessLocal;
 import reclamos.business.ReclamosBusinessLocal;
 import to.TO_CartaUsuarioParametros;

@@ -21,10 +21,10 @@ import jakarta.persistence.criteria.CriteriaBuilder;
 import jakarta.persistence.criteria.CriteriaQuery;
 import jakarta.persistence.criteria.Predicate;
 import jakarta.persistence.criteria.Root;
-import pojo.TablaBeanBinding_SeisUltimosConsumos;
+import pojo.entity.TablaBeanBinding_SeisUltimosConsumos;
 import pojo.entity.TableBeanBinding_SuministrosSinMedidoresCateNoDomestica;
-import pojo.me_TableBeanBinding_CicloMedicionAbiertos;
-import pojo.me_TableBeanBinding_notificaciones_consumos_altos;
+import pojo.entity.me_TableBeanBinding_CicloMedicionAbiertos;
+import pojo.entity.me_TableBeanBinding_notificaciones_consumos_altos;
 import to.TO_Grupo;
 
 /**

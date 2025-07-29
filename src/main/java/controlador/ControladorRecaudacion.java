@@ -108,7 +108,7 @@ import pojo.SuministroSaldoFavor;
 import pojo.Supervisor;
 import pojo.entity.TableBeanBinding_Relacion_Comprobantes_Anulacion_Recaudacion;
 import pojo.entity.TableBeanBinding_SuministroReciboFacturacion;
-import pojo.mac_TableBeanBinding_Consulta_Cuenta_Corriente_Cabecera;
+import pojo.entity.mac_TableBeanBinding_Consulta_Cuenta_Corriente_Cabecera;
 import pojo.rec_TablaBeanBinding_Cajeros_con_o_sin_Cierre;
 import pojo.rec_TableBeanBinding_DetalleLiquidacion;
 import pojo.rec_TableBeanBinding_DetalleReciboColat;

@@ -53,7 +53,7 @@ import pojo.entity.ca_TableBeanBinding_Suministros_Hijos;
 import pojo.cob_TableBeanBinding_ConsultarProcesoJudicial;
 import pojo.cob_TableBeanBinding_ConsultarRecibosDelProcesoJudicial;
 import pojo.cob_TableBeanBinding_ConsultarRecibosProcesoJudicial;
-import pojo.me_TableBeanBinding_Previo_Reaperturas;
+import pojo.entity.me_TableBeanBinding_Previo_Reaperturas;
 import seguridad.servicios.ServicioUsuario;
 import to.TO_SuministroActivarDesactivarFacturacion;
 import to.TO_SuministroCortarActivarTomaLectura;

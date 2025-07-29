@@ -19,7 +19,7 @@ import java.util.List;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import pojo.RecibosFacturacionCobradosPorBancos;
-import pojo.fac_TableBeanBinding_Baja_Recibo_Facturacion_Para_Bancos;
+import pojo.entity.fac_TableBeanBinding_Baja_Recibo_Facturacion_Para_Bancos;
 
 /**
  *

@@ -68,7 +68,7 @@ import pojo.entity.ca_TableBeanBinding_Suministros_Hijos;
 import pojo.entity.ca_TableBeanBinding_Suministros_x_CodCastastral;
 import pojo.entity.ca_TableBeanBinding_UnidadUso_Suministro;
 import pojo.entity.ca_TableBinding_SuministroPorPredio;
-import pojo.med_TableBeanBinding_HistoricoConsumoPeriodo;
+import pojo.entity.med_TableBeanBinding_HistoricoConsumoPeriodo;
 import to.TO_AdministrarSuministro;
 import to.TO_Cliente;
 import to.TO_Cliente_Problema_Web;

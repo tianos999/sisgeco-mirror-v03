@@ -15,30 +15,33 @@ import jakarta.persistence.SqlResultSetMapping;
  */
 @Entity
 @NamedNativeQueries({
-		@NamedNativeQuery(name = "TableBeanBinding_AccionesByCodTipoAccionSistemaFechaRegistroNumInscripcion.getAccionesByCodTipoAccionSistemaFechaRegistroNumInscripcionPaginado", query = "select * from sp_cas_getaccionesbycodtipoaccionsistemafecharegistronuminscri( ?,?,?,?,?,?);", resultSetMapping = "miMappingAccionByCodTipoAccionSistemaFechaRegistroNumInscripcion"),
-		@NamedNativeQuery(name = "TableBeanBinding_AccionesByCodTipoAccionSistemaFechaRegistroNumInscripcion.getAccionesByCodTipoAccionSistemaFechaRegistroNumInscripcion", query = "select * from sp_cas_getaccionesbycodtipoaccionsistemafecharegistronuminscri (?,?,?,?);", resultSetMapping = "miMappingAccionByCodTipoAccionSistemaFechaRegistroNumInscripcion"),
-		@NamedNativeQuery(name = "TableBeanBinding_AccionesByCodTipoAccionSistemaFechaRegistroNumInscripcion.getAccionesForAnular", query = "select * from sp_cas_getAccionesByCodTipoAccionSistemaFechaRegistroForAnular (?,?,?,?);", resultSetMapping = "miMappingAccionByCodTipoAccionSistemaFechaRegistroNumInscripcion"),
-		@NamedNativeQuery(name = "TableBeanBinding_AccionesByCodTipoAccionSistemaFechaRegistroNumInscripcion.getAccionesForAprobar", query = "select * from sp_cas_getAccionesByCodTipoAccionForAprobar (?,?);", resultSetMapping = "miMappingAccionByCodTipoAccionSistemaFechaRegistroNumInscripcion") })
+	@NamedNativeQuery(name = "TableBeanBinding_AccionesByCodTipoAccionSistemaFechaRegistroNumInscripcion.getAccionesByCodTipoAccionSistemaFechaRegistroNumInscripcionPaginado", query = "select * from sp_cas_getaccionesbycodtipoaccionsistemafecharegistronuminscri( ?,?,?,?,?,?);", resultSetMapping = "miMappingAccionByCodTipoAccionSistemaFechaRegistroNumInscripcion"),
+	@NamedNativeQuery(name = "TableBeanBinding_AccionesByCodTipoAccionSistemaFechaRegistroNumInscripcion.getAccionesByCodTipoAccionSistemaFechaRegistroNumInscripcion", query = "select * from sp_cas_getaccionesbycodtipoaccionsistemafecharegistronuminscri (?,?,?,?);", resultSetMapping = "miMappingAccionByCodTipoAccionSistemaFechaRegistroNumInscripcion"),
+	@NamedNativeQuery(name = "TableBeanBinding_AccionesByCodTipoAccionSistemaFechaRegistroNumInscripcion.getAccionesForAnular", query = "select * from sp_cas_getAccionesByCodTipoAccionSistemaFechaRegistroForAnular (?,?,?,?);", resultSetMapping = "miMappingAccionByCodTipoAccionSistemaFechaRegistroNumInscripcion"),
+	@NamedNativeQuery(name = "TableBeanBinding_AccionesByCodTipoAccionSistemaFechaRegistroNumInscripcion.getAccionesForAprobar", query = "select * from sp_cas_getAccionesByCodTipoAccionForAprobar (?,?);", resultSetMapping = "miMappingAccionByCodTipoAccionSistemaFechaRegistroNumInscripcion")
+})
 @SqlResultSetMapping(name = "miMappingAccionByCodTipoAccionSistemaFechaRegistroNumInscripcion", entities = {
-		@EntityResult(entityClass = TableBeanBinding_AccionesByCodTipoAccionSistemaFechaRegistroNumInscripcion.class, fields = {
-				@FieldResult(name = "idAccion", column = "idaccion"),
-				@FieldResult(name = "numInscripcion", column = "numinscripcion"),
-				@FieldResult(name = "nombreCliente", column = "nombrecliente"),
-				@FieldResult(name = "direccionCliente", column = "direccioncliente"),
-				@FieldResult(name = "codTipoAccion", column = "codtipoaccion"),
-				@FieldResult(name = "descTipoAccion", column = "desctipoaccion"),
-				@FieldResult(name = "fechaRegistro", column = "fecharegistro"),
-				@FieldResult(name = "fechaEnvio", column = "fechaenvio"),
-				@FieldResult(name = "cantidad", column = "canti"),
-				@FieldResult(name = "observacion", column = "observa"),
-				@FieldResult(name = "aprobada", column = "flagaprobada"),
-				@FieldResult(name = "iniciativaService", column = "flaginiservice"),
-				@FieldResult(name = "pagada", column = "flagpagada"),
-				@FieldResult(name = "logUser", column = "logusuario"),
-				@FieldResult(name = "numProgCorte", column = "numprogcorte"),
-				@FieldResult(name = "anulada", column = "flaganulada"),
-				@FieldResult(name = "descSistema", column = "descsistema"),
-				@FieldResult(name = "requiereSuministro", column = "req_suministro") }) })
+	@EntityResult(entityClass = TableBeanBinding_AccionesByCodTipoAccionSistemaFechaRegistroNumInscripcion.class, fields = {
+		@FieldResult(name = "idAccion", column = "idaccion"),
+		@FieldResult(name = "numInscripcion", column = "numinscripcion"),
+		@FieldResult(name = "nombreCliente", column = "nombrecliente"),
+		@FieldResult(name = "direccionCliente", column = "direccioncliente"),
+		@FieldResult(name = "codTipoAccion", column = "codtipoaccion"),
+		@FieldResult(name = "descTipoAccion", column = "desctipoaccion"),
+		@FieldResult(name = "fechaRegistro", column = "fecharegistro"),
+		@FieldResult(name = "fechaEnvio", column = "fechaenvio"),
+		@FieldResult(name = "cantidad", column = "canti"),
+		@FieldResult(name = "observacion", column = "observa"),
+		@FieldResult(name = "aprobada", column = "flagaprobada"),
+		@FieldResult(name = "iniciativaService", column = "flaginiservice"),
+		@FieldResult(name = "pagada", column = "flagpagada"),
+		@FieldResult(name = "logUser", column = "logusuario"),
+		@FieldResult(name = "numProgCorte", column = "numprogcorte"),
+		@FieldResult(name = "anulada", column = "flaganulada"),
+		@FieldResult(name = "descSistema", column = "descsistema"),
+		@FieldResult(name = "requiereSuministro", column = "req_suministro")
+	})
+})
 public class TableBeanBinding_AccionesByCodTipoAccionSistemaFechaRegistroNumInscripcion {
 
 	@Id

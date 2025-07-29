@@ -14,7 +14,7 @@ import comercial.entity.TbConvenioSuspendido;
 import comercial.entity.TbConveniosSuministro;
 import exceptions.ExceptionComercial;
 import mac.business.ConvenioBusinessLocal;
-import pojo.mac_TableBeanBinding_buscarConvenio;
+import pojo.entity.mac_TableBeanBinding_buscarConvenio;
 import to.TO_Convenio;
 import to.TO_ConveniosPorSuministro;
 import to.TO_ConveniosPorSuministroCliente;

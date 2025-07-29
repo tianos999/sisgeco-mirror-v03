@@ -97,7 +97,7 @@ import pojo.MontosSuministro;
 import pojo.ServicioSolicitado;
 import pojo.SolicitudAtencion;
 import pojo.entity.ca_TableBeanBinding_SolicitudesPendientes;
-import pojo.mac_TableBeanBinding_Consulta_Cuenta_Corriente_Cabecera;
+import pojo.entity.mac_TableBeanBinding_Consulta_Cuenta_Corriente_Cabecera;
 import recaudacion.business.BusinessBeanBindingRecaudacionLocal;
 import recaudacion.dao.AdministrarPagosLocal;
 import reportes.beans.DatosAdjuntosSolicitud;

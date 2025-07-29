@@ -7,7 +7,7 @@ package to;
 
 import java.io.Serializable;
 import java.util.List;
-import pojo.CAS_TableBeanBinding_AccionesBySistemaFechaRegistro;
+import pojo.entity.CAS_TableBeanBinding_AccionesBySistemaFechaRegistro;
 
 /**
  *

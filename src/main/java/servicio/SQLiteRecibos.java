@@ -19,20 +19,20 @@ import java.util.Map;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import pojo.Tb_Global;
-import pojo.fac_TableBeanBinding_Baja_Caritas_Suministro;
+import pojo.entity.fac_TableBeanBinding_Baja_Caritas_Suministro;
 import pojo.fac_TableBeanBinding_Baja_Caritas_SuministroPK;
-import pojo.fac_TableBeanBinding_Baja_Desague_Industrial_Facturado;
-import pojo.fac_TableBeanBinding_Baja_QR_Visa_Suministro;
+import pojo.entity.fac_TableBeanBinding_Baja_Desague_Industrial_Facturado;
+import pojo.entity.fac_TableBeanBinding_Baja_QR_Visa_Suministro;
 import pojo.fac_TableBeanBinding_Baja_QR_Visa_SuministroPK;
-import pojo.fac_TableBeanBinding_Baja_Recibo_Facturacion;
-import pojo.fac_TableBeanBinding_Baja_Recibo_Facturacion_Cargos;
-import pojo.fac_TableBeanBinding_Baja_Recibos_Datos1;
-import pojo.fac_TableBeanBinding_Baja_Recibos_Datos2;
-import pojo.fac_TableBeanBinding_Baja_Recibos_Datos3;
-import pojo.fac_TableBeanBinding_Baja_Recibos_Datos4;
-import pojo.fac_TableBeanBinding_Baja_Recibos_Grupos;
-import pojo.fac_TableBeanBinding_Baja_Recibos_RutasReparto;
-import pojo.fac_TableBeanBinding_Baja_Recibos_SectoresComerciales;
+import pojo.entity.fac_TableBeanBinding_Baja_Recibo_Facturacion;
+import pojo.entity.fac_TableBeanBinding_Baja_Recibo_Facturacion_Cargos;
+import pojo.entity.fac_TableBeanBinding_Baja_Recibos_Datos1;
+import pojo.entity.fac_TableBeanBinding_Baja_Recibos_Datos2;
+import pojo.entity.fac_TableBeanBinding_Baja_Recibos_Datos3;
+import pojo.entity.fac_TableBeanBinding_Baja_Recibos_Datos4;
+import pojo.entity.fac_TableBeanBinding_Baja_Recibos_Grupos;
+import pojo.entity.fac_TableBeanBinding_Baja_Recibos_RutasReparto;
+import pojo.entity.fac_TableBeanBinding_Baja_Recibos_SectoresComerciales;
 
 /**
  *

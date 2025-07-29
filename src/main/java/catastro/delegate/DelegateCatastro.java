@@ -132,7 +132,7 @@ import pojo.entity.ca_TableBeanBinding_UnidadUso_Suministro;
 import pojo.ca_TableBeanBinding_ViasByProvinciaDistrito;
 import pojo.ca_TableBeanBinding_ZonasByProvinciaDistrito;
 import pojo.entity.ca_TableBinding_SuministroPorPredio;
-import pojo.med_TableBeanBinding_HistoricoConsumoPeriodo;
+import pojo.entity.med_TableBeanBinding_HistoricoConsumoPeriodo;
 import to.TO_AdministrarSuministro;
 import to.TO_BeneficiarioProyectoConexiones;
 import to.TO_CicloMedicion;

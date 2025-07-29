@@ -16,7 +16,7 @@ import org.hibernate.transform.AliasToBeanResultTransformer;
 import org.hibernate.type.Type;
 import org.springframework.stereotype.Repository;
 import pojo.Incidencia;
-import pojo.mac_TableBeanBinding_Incidencia;
+import pojo.entity.mac_TableBeanBinding_Incidencia;
 
 /**
  *

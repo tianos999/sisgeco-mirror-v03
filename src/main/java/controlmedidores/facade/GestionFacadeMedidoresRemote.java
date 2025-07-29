@@ -36,7 +36,7 @@ import pojo.entity.TableBeanBinding_PlanMantenimientoMedidor;
 import pojo.entity.TableBeanBinding_Precinto;
 import pojo.entity.TableBeanBinding_PruebaCMedidor;
 import pojo.entity.TableBeanBinding_TablaTipo;
-import pojo.me_TableBeanBinding_PruebasContrastacionXReclamo;
+import pojo.entity.me_TableBeanBinding_PruebasContrastacionXReclamo;
 import to.TO_Cliente_Nombre_Direccion;
 import to.TO_ObjetoTipo;
 import to.TO_VerificacionMedidor;

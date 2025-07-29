@@ -10,7 +10,7 @@ import org.hibernate.HibernateException;
 import org.hibernate.Session;
 import org.springframework.stereotype.Repository;
 
-import pojo.mac_TableBeanBinding_Deudas_Cliente;
+import pojo.entity.mac_TableBeanBinding_Deudas_Cliente;
 
 /**
  *

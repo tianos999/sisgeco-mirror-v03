@@ -1,7 +1,3 @@
-/*
- * To change this template, choose Tools | Templates
- * and open the template in the editor.
- */
 package facturacion.dao;
 
 import comercial.entity.TbNota;
@@ -17,16 +13,20 @@ import java.util.Date;
 import java.util.List;
 import javax.sql.DataSource;
 import org.hibernate.Session;
-import pojo.fa_TableBeanBinding_Importes_PreFacturacion;
-import pojo.fa_TableBeanBinding_Recibo_Facturacion_Flag;
-import pojo.fac_TableBeanBinding_Baja_Caritas_Suministro;
-import pojo.fac_TableBeanBinding_Baja_Desague_Industrial_Facturado;
-import pojo.fac_TableBeanBinding_Baja_QR_Visa_Suministro;
-import pojo.fac_TableBeanBinding_Baja_Recibo_Facturacion;
-import pojo.fac_TableBeanBinding_Baja_Recibo_Facturacion_Cargos;
-import pojo.fac_TableBeanBinding_Baja_Recibos_Datos1;
-import pojo.fac_TableBeanBinding_Baja_Recibos_Datos2;
-import pojo.fac_TableBeanBinding_Baja_Recibos_Datos3;
+import pojo.entity.fa_TableBeanBinding_Importes_PreFacturacion;
+import pojo.entity.fa_TableBeanBinding_Recibo_Facturacion_Flag;
+import pojo.entity.fac_TableBeanBinding_Baja_Caritas_Suministro;
+import pojo.entity.fac_TableBeanBinding_Baja_Desague_Industrial_Facturado;
+import pojo.entity.fac_TableBeanBinding_Baja_QR_Visa_Suministro;
+import pojo.entity.fac_TableBeanBinding_Baja_Recibo_Facturacion;
+import pojo.entity.fac_TableBeanBinding_Baja_Recibo_Facturacion_Cargos;
+import pojo.entity.fac_TableBeanBinding_Baja_Recibos_Datos1;
+import pojo.entity.fac_TableBeanBinding_Baja_Recibos_Datos2;
+import pojo.entity.fac_TableBeanBinding_Baja_Recibos_Datos3;
+import pojo.entity.fac_TableBeanBinding_Baja_Recibos_Datos4;
+import pojo.entity.fac_TableBeanBinding_Baja_Recibos_Grupos;
+import pojo.entity.fac_TableBeanBinding_Baja_Recibos_RutasReparto;
+import pojo.entity.fac_TableBeanBinding_Baja_Recibos_SectoresComerciales;
 import to.TO_RecibosSaldoAFavor;
 
 /**
@@ -93,15 +93,15 @@ public interface AdministrarReciboDAOLocal {
 
     public List<fac_TableBeanBinding_Baja_Recibos_Datos2> BajarReciboDatos2(Session s, int anio, int mes, int id_provincia, int id_distrito, int id_ciclo, int idSector, long offset, int limit);
     
-    public List<pojo.fac_TableBeanBinding_Baja_Recibos_Datos2> BajarReciboDatos2Directo(Session s, int anio, int mes, int id_provincia, int id_distrito, int id_ciclo, int idSector);
+    public List<fac_TableBeanBinding_Baja_Recibos_Datos2> BajarReciboDatos2Directo(Session s, int anio, int mes, int id_provincia, int id_distrito, int id_ciclo, int idSector);
 
     public List<fac_TableBeanBinding_Baja_Recibos_Datos3> BajarReciboDatos3(Session s, int anio, int mes, int id_provincia, int id_distrito, int id_ciclo, int idSector,long offset, int limit);
     
-    public List<pojo.fac_TableBeanBinding_Baja_Recibos_Datos3> BajarReciboDatos3Directo(Session s, int anio, int mes, int id_provincia, int id_distrito, int id_ciclo, int idSector);
+    public List<fac_TableBeanBinding_Baja_Recibos_Datos3> BajarReciboDatos3Directo(Session s, int anio, int mes, int id_provincia, int id_distrito, int id_ciclo, int idSector);
 
-    public List<pojo.fac_TableBeanBinding_Baja_Recibos_Datos4> BajarReciboDatos4(Session s, int anio, int mes, int id_provincia, int id_distrito, int id_ciclo, int idSector,long offset, int limit);
+    public List<fac_TableBeanBinding_Baja_Recibos_Datos4> BajarReciboDatos4(Session s, int anio, int mes, int id_provincia, int id_distrito, int id_ciclo, int idSector,long offset, int limit);
     
-    public List<pojo.fac_TableBeanBinding_Baja_Recibos_Datos4> BajarReciboDatos4Directo(Session s, int anio, int mes, int id_provincia, int id_distrito, int id_ciclo, int idSector);
+    public List<fac_TableBeanBinding_Baja_Recibos_Datos4> BajarReciboDatos4Directo(Session s, int anio, int mes, int id_provincia, int id_distrito, int id_ciclo, int idSector);
 
     public Long BajarReciboDatos1Count(Session s, int anio, int mes, int id_provincia, int id_distrito, int id_ciclo, int idSector);
 
@@ -113,11 +113,11 @@ public interface AdministrarReciboDAOLocal {
 
     public String generarFacturacion(DataSource ds, int anio, int mes, int id_provincia, int id_distrito, int id_ciclo, boolean dismimuirDuracionVolPromedioAsignadoSuministros,String usuario_responsable) throws Exception;
 
-    public List<pojo.fac_TableBeanBinding_Baja_Recibos_Grupos> BajarReciboGrupos(Session s, int id_provincia, int id_distrito);
+    public List<fac_TableBeanBinding_Baja_Recibos_Grupos> BajarReciboGrupos(Session s, int id_provincia, int id_distrito);
 
-    public List<pojo.fac_TableBeanBinding_Baja_Recibos_SectoresComerciales> BajarReciboSectoresComerciales(Session s, int id_provincia, int id_distrito, int idSector);
+    public List<fac_TableBeanBinding_Baja_Recibos_SectoresComerciales> BajarReciboSectoresComerciales(Session s, int id_provincia, int id_distrito, int idSector);
 
-    public List<pojo.fac_TableBeanBinding_Baja_Recibos_RutasReparto> BajarReciboRutasReparto(Session s, int id_provincia, int id_distrito, int idSector);
+    public List<fac_TableBeanBinding_Baja_Recibos_RutasReparto> BajarReciboRutasReparto(Session s, int id_provincia, int id_distrito, int idSector);
 
     public String generarFacturacion_Directa(DataSource ds, int anio, int mes, int id_provincia, int id_distrito, int id_ciclo, boolean dismimuirDuracionVolPromedioAsignadoSuministros, String usuario_responsable) throws Exception;
 
@@ -153,19 +153,19 @@ public interface AdministrarReciboDAOLocal {
     
     public Long BajarReciboPeriodoSuministrosDatos4Count(Session s, int anio, int mes, String suministros);
     
-    public List<pojo.fac_TableBeanBinding_Baja_Recibos_Grupos> BajarReciboGrupos(Session s);
+    public List<fac_TableBeanBinding_Baja_Recibos_Grupos> BajarReciboGrupos(Session s);
     
-    public List<pojo.fac_TableBeanBinding_Baja_Recibos_SectoresComerciales> BajarReciboSectoresComerciales(Session s);
+    public List<fac_TableBeanBinding_Baja_Recibos_SectoresComerciales> BajarReciboSectoresComerciales(Session s);
     
-    public List<pojo.fac_TableBeanBinding_Baja_Recibos_RutasReparto> BajarReciboRutasReparto(Session s);
+    public List<fac_TableBeanBinding_Baja_Recibos_RutasReparto> BajarReciboRutasReparto(Session s);
     
     public List<fac_TableBeanBinding_Baja_Recibos_Datos1> BajarReciboPeriodoSuministrosDatos1(Session s, int anio, int mes, String suministros, long offset, int limit);
     
-    public List<pojo.fac_TableBeanBinding_Baja_Recibos_Datos2> BajarReciboPeriodoSuministrosDatos2(Session s, int anio, int mes, String suministros, long offset, int limit);
+    public List<fac_TableBeanBinding_Baja_Recibos_Datos2> BajarReciboPeriodoSuministrosDatos2(Session s, int anio, int mes, String suministros, long offset, int limit);
     
-    public List<pojo.fac_TableBeanBinding_Baja_Recibos_Datos3> BajarReciboPeriodoSuministrosDatos3(Session s, int anio, int mes, String suministros, long offset, int limit);
+    public List<fac_TableBeanBinding_Baja_Recibos_Datos3> BajarReciboPeriodoSuministrosDatos3(Session s, int anio, int mes, String suministros, long offset, int limit);
     
-    public List<pojo.fac_TableBeanBinding_Baja_Recibos_Datos4> BajarReciboPeriodoSuministrosDatos4(Session s, int anio, int mes, String suministros, long offset, int limit);
+    public List<fac_TableBeanBinding_Baja_Recibos_Datos4> BajarReciboPeriodoSuministrosDatos4(Session s, int anio, int mes, String suministros, long offset, int limit);
     
     public boolean verificarFacturacionGenerada(Session s,int idProvincia,int idDistrito,int idCiclo,int idPeriodoAnio,int idPeriodoMes) throws Exception;
     
@@ -191,11 +191,11 @@ public interface AdministrarReciboDAOLocal {
     
     public List<fac_TableBeanBinding_Baja_Recibos_Datos1> BajarReciboEspecialPeriodoSuministrosDatos1(Session s, int anio, int mes, String suministros, long offset, int limit);
     
-    public List<pojo.fac_TableBeanBinding_Baja_Recibos_Datos2> BajarReciboEspecialPeriodoSuministrosDatos2(Session s, int anio, int mes, String suministros, long offset, int limit);
+    public List<fac_TableBeanBinding_Baja_Recibos_Datos2> BajarReciboEspecialPeriodoSuministrosDatos2(Session s, int anio, int mes, String suministros, long offset, int limit);
     
-    public List<pojo.fac_TableBeanBinding_Baja_Recibos_Datos3> BajarReciboEspecialPeriodoSuministrosDatos3(Session s, int anio, int mes, String suministros, long offset, int limit);
+    public List<fac_TableBeanBinding_Baja_Recibos_Datos3> BajarReciboEspecialPeriodoSuministrosDatos3(Session s, int anio, int mes, String suministros, long offset, int limit);
     
-    public List<pojo.fac_TableBeanBinding_Baja_Recibos_Datos4> BajarReciboEspecialPeriodoSuministrosDatos4(Session s, int anio, int mes, String suministros, long offset, int limit);
+    public List<fac_TableBeanBinding_Baja_Recibos_Datos4> BajarReciboEspecialPeriodoSuministrosDatos4(Session s, int anio, int mes, String suministros, long offset, int limit);
     
     public List<fac_TableBeanBinding_Baja_QR_Visa_Suministro> BajarReciboQRVisaSuministro(Session s, int anio, int mes, int id_provincia, int id_distrito, int id_ciclo, int idSector, long offset, int limit);
     

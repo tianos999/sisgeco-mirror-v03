@@ -116,7 +116,7 @@ import pojo.entity.TableBeanBinding_PlanMantenimientoMedidor;
 import pojo.entity.TableBeanBinding_Precinto;
 import pojo.entity.TableBeanBinding_PruebaCMedidor;
 import pojo.entity.ca_TableBeanBinding_Suministros_Hijos;
-import pojo.mac_TableBeanBinding_Consulta_Cuenta_Corriente_Cabecera;
+import pojo.entity.mac_TableBeanBinding_Consulta_Cuenta_Corriente_Cabecera;
 import reportes.beans.DatosAdjuntosSolicitud;
 import service.entity.TbService;
 import servicio.ServicioDescObjetoTipo;

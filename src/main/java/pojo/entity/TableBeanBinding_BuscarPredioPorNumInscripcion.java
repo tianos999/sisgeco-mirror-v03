@@ -20,7 +20,7 @@ import jakarta.persistence.SqlResultSetMapping;
 		@FieldResult(name = "idSectorComercial", column = "id_sector_comercial"),
 		@FieldResult(name = "idManzana", column = "id_manzana"), 
 		@FieldResult(name = "lote", column = "lote"),
-		@FieldResult(name = "subLote", column = "sublote"), 
+		@FieldResult(name = "subLote", column = "subLote"), 
 		@FieldResult(name = "numZona", column = "num_zona"),
 		@FieldResult(name = "idZona", column = "id_zona"),
 		@FieldResult(name = "idTipoZonaT", column = "id_tipo_zona_t"),
@@ -46,7 +46,6 @@ public class TableBeanBinding_BuscarPredioPorNumInscripcion implements Serializa
 	private Integer idDistrito;
 	private Integer idSectorComercial;
 	private Integer idManzana;
-	private Integer lote;
 	private Integer numZona;
 	private Integer idZona;
 	private String idTipoZonaT;
@@ -57,12 +56,15 @@ public class TableBeanBinding_BuscarPredioPorNumInscripcion implements Serializa
 	private String descripcionVia;
 	private String numeroMunicipal;
 	private String manzana;
+	private Integer lote;
 	private String loteD;
+	private String subLote;
 	private String direccion;
 	private String descripcionProvincia;
 	private String descripcionDistrito;
 
 	public TableBeanBinding_BuscarPredioPorNumInscripcion() {
+		
 	}
 
 	public TableBeanBinding_BuscarPredioPorNumInscripcion(Long numPredio, Long numFactibilidad, Integer idProvincia,
@@ -257,6 +259,14 @@ public class TableBeanBinding_BuscarPredioPorNumInscripcion implements Serializa
 
 	public void setDescripcionProvincia(String descripcionProvincia) {
 		this.descripcionProvincia = descripcionProvincia;
+	}
+
+	public String getSubLote() {
+		return subLote;
+	}
+
+	public void setSubLote(String subLote) {
+		this.subLote = subLote;
 	}
 
 }

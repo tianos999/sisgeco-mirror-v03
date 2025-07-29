@@ -30,8 +30,8 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import pojo.entity.TableBeanBinding_IngresosDiariosPorZonal;
-import pojo.mac_TableBeanBinding_IngresosDiariosPorZonales;
-import pojo.mac_TableBeanBinding_MetasIngresosDiariosPorZonales;
+import pojo.entity.mac_TableBeanBinding_IngresosDiariosPorZonales;
+import pojo.entity.mac_TableBeanBinding_MetasIngresosDiariosPorZonales;
 import seguridad.servicios.ServicioUsuario;
 import to.TO_ConsumosExtras;
 import to.TO_IngresosDiariosMetasPorZonales;

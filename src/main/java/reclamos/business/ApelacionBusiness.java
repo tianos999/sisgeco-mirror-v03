@@ -44,7 +44,7 @@ import helper.OrdenaListas;
 import mac.dao.ConsultaMACDAOLocal;
 import pojo.DatosDerivarReclamo;
 import pojo.ReclamoAtencion;
-import pojo.mac_TableBeanBinding_ApelacionesParaSunass;
+import pojo.entity.mac_TableBeanBinding_ApelacionesParaSunass;
 import reclamos.dao.ApelacionDaoLocal;
 import seguridad.pojo.se_TableBeanBinding_UsuariosPorSistema;
 import seguridad.servicios.ServicioUsuario;
