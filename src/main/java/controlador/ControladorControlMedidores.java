@@ -1,7 +1,3 @@
-/*
- * To change this template, choose Tools | Templates
- * and open the template in the editor.
- */
 package controlador;
 
 import catastro.delegate.DelegateCatastro;
@@ -91,6 +87,7 @@ import net.sf.json.JsonConfig;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.context.annotation.Lazy;
 import org.springframework.core.io.Resource;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.ModelMap;
@@ -134,112 +131,125 @@ import to.TO_VerificacionMedidor;
 @Controller
 @RequestMapping("/seguridadComercial")
 public class ControladorControlMedidores {
-
-    private ServicioListas servicioListas1;
-    private ServicioFiltroListas filtroListas;
-    private GestionDelegate gestionDelegate;
+	
+	private static Logger verlog = LoggerFactory.getLogger(ControladorControlMedidores.class);
+	
+	private String directorio_tmp;
+	
+	private ServicioListas servicioListas1;
+	@Autowired
+	private ServicioFiltroListas filtroListas;
+	@Autowired
+	private GestionDelegate gestionDelegate;
+	@Autowired
+	private ServicioParametros servicioParametros;
+	@Autowired
+	private ServicioListasFiltrarZonal servicioListasFiltrarZonal;
+	@Autowired
+	private ServicioDescObjetoTipo servicioDescObjetoTipo;
+	@Autowired
+	private DelegateMedicion delegateMedicion;
+	@Autowired
+	private DelegateCatastro delegateCatastro;
+	@Autowired
+	private ServiciosGenerales serviciosGenerales;
+	@Autowired
+	private ServicioUsuario servicioUsuario;
+	
+	@Autowired
+	public void setServicioListas(@Lazy ServicioListas servicioListas) {
+		this.servicioListas1 = servicioListas;
+	}
+	
+	public DelegateMedicion getDelegateMedicion() {
+	    return delegateMedicion;
+	}
+	
+	public DelegateCatastro getDelegateCatastro() {
+	    return delegateCatastro;
+	}
+	
+	public ServicioFiltroListas getFiltroListas() {
+	    return filtroListas;
+	}
+	
+	public void setFiltroListas(ServicioFiltroListas filtroListas) {
+	    this.filtroListas = filtroListas;
+	}
+	
+	public void setDelegateCatastro(DelegateCatastro delegateCatastro) {
+	    this.delegateCatastro = delegateCatastro;
+	}
+	
+	public void setDelegateMedicion(DelegateMedicion delegateMedicion) {
+	    this.delegateMedicion = delegateMedicion;
+	}
+	
+	public GestionDelegate getGestionDelegate() {
+	    return gestionDelegate;
+	}
+	
+	public void setGestionDelegate(GestionDelegate gestionDelegate) {
+	    this.gestionDelegate = gestionDelegate;
+	}
+	
+	public ServicioListas getServicioListas1() {
+	    return servicioListas1;
+	}
+	
+	public ServiciosGenerales getServiciosGenerales() {
+	    return serviciosGenerales;
+	}
+	
+	public void setServiciosGenerales(ServiciosGenerales serviciosGenerales) {
+	    this.serviciosGenerales = serviciosGenerales;
+	}
+	
+	public void setServicioParametros(ServicioParametros servicioParametros) {
+	    this.servicioParametros = servicioParametros;
+	}
+	
+	public ServicioParametros getServicioParametros() {
+	    return servicioParametros;
+	}
+	
+	public ServicioListasFiltrarZonal getServicioListasFiltrarZonal() {
+	    return servicioListasFiltrarZonal;
+	}
+	
+	public void setServicioListasFiltrarZonal(ServicioListasFiltrarZonal servicioListasFiltrarZonal) {
+	    this.servicioListasFiltrarZonal = servicioListasFiltrarZonal;
+	}
+	
+	public ServicioDescObjetoTipo getServicioDescObjetoTipo() {
+	    return servicioDescObjetoTipo;
+	}
+	
+	public void setServicioDescObjetoTipo(ServicioDescObjetoTipo servicioDescObjetoTipo) {
+	    this.servicioDescObjetoTipo = servicioDescObjetoTipo;
+	}
+	
+	public void setDirectorio_tmp(String directorio_tmp) {
+	    this.directorio_tmp = directorio_tmp;
+	}
+	
+	@PostConstruct
+	public void callMetodosPostConstruct() {
+	    try {            
+	        servicioParametros.cargaParametrosGlobales();
+	        SysStreamsLogger.bindSystemStreams();
+	        verlog.debug("Redirigido System.out System.err a SLF4j");
+	        servicioDescObjetoTipo.cargaListaObjetoTipo();
+	        verlog.debug("Listas Objeto Tipo Cargadas Correctamente");
+	        servicioListas1.cargaListasGlobales();
+	        verlog.debug("Listas Cargadas Correctamente");
+	        serviciosGenerales.servicioActualizarSecuenciasDependientes();
+	        verlog.debug("Secuencias Actualizadas Correctamente");
+	    } catch (Exception e) {
+	        verlog.warn(e.toString(), e);
+	    }
+	}
     
-    @Autowired
-    private ServicioParametros servicioParametros;
-    private ServicioListasFiltrarZonal servicioListasFiltrarZonal;
-    private ServicioDescObjetoTipo servicioDescObjetoTipo;
-    private DelegateMedicion delegateMedicion;
-    private DelegateCatastro delegateCatastro;
-    private ServiciosGenerales serviciosGenerales;
-    private String directorio_tmp;
-    private static Logger verlog = LoggerFactory.getLogger(ControladorControlMedidores.class);
-    @Autowired
-    private ServicioUsuario servicioUsuario;
-
-    public DelegateMedicion getDelegateMedicion() {
-        return delegateMedicion;
-    }
-
-    public DelegateCatastro getDelegateCatastro() {
-        return delegateCatastro;
-    }
-
-    public ServicioFiltroListas getFiltroListas() {
-        return filtroListas;
-    }
-
-    public void setFiltroListas(ServicioFiltroListas filtroListas) {
-        this.filtroListas = filtroListas;
-    }
-
-    public void setDelegateCatastro(DelegateCatastro delegateCatastro) {
-        this.delegateCatastro = delegateCatastro;
-    }
-
-    public void setDelegateMedicion(DelegateMedicion delegateMedicion) {
-        this.delegateMedicion = delegateMedicion;
-    }
-
-    public GestionDelegate getGestionDelegate() {
-        return gestionDelegate;
-    }
-
-    public void setGestionDelegate(GestionDelegate gestionDelegate) {
-        this.gestionDelegate = gestionDelegate;
-    }
-
-    public ServicioListas getServicioListas1() {
-        return servicioListas1;
-    }
-
-    public ServiciosGenerales getServiciosGenerales() {
-        return serviciosGenerales;
-    }
-
-    public void setServiciosGenerales(ServiciosGenerales serviciosGenerales) {
-        this.serviciosGenerales = serviciosGenerales;
-    }
-
-    public void setServicioParametros(ServicioParametros servicioParametros) {
-        this.servicioParametros = servicioParametros;
-    }
-
-    public ServicioParametros getServicioParametros() {
-        return servicioParametros;
-    }
-
-    public ServicioListasFiltrarZonal getServicioListasFiltrarZonal() {
-        return servicioListasFiltrarZonal;
-    }
-
-    public void setServicioListasFiltrarZonal(ServicioListasFiltrarZonal servicioListasFiltrarZonal) {
-        this.servicioListasFiltrarZonal = servicioListasFiltrarZonal;
-    }
-
-    public ServicioDescObjetoTipo getServicioDescObjetoTipo() {
-        return servicioDescObjetoTipo;
-    }
-
-    public void setServicioDescObjetoTipo(ServicioDescObjetoTipo servicioDescObjetoTipo) {
-        this.servicioDescObjetoTipo = servicioDescObjetoTipo;
-    }
-
-    public void setDirectorio_tmp(String directorio_tmp) {
-        this.directorio_tmp = directorio_tmp;
-    }
-
-    @PostConstruct
-    public void callMetodosPostConstruct() {
-        try {            
-            servicioParametros.cargaParametrosGlobales();
-            SysStreamsLogger.bindSystemStreams();
-            verlog.debug("Redirigido System.out System.err a SLF4j");
-            servicioDescObjetoTipo.cargaListaObjetoTipo();
-            verlog.debug("Listas Objeto Tipo Cargadas Correctamente");
-            servicioListas1.cargaListasGlobales();
-            verlog.debug("Listas Cargadas Correctamente");
-            serviciosGenerales.servicioActualizarSecuenciasDependientes();
-            verlog.debug("Secuencias Actualizadas Correctamente");
-        } catch (Exception e) {
-            verlog.warn(e.toString(), e);
-        }
-
-    }
 //    public void cargaParametrosGlobales() throws Exception {
 //        servicioParametros.cargaParametrosGlobales();
 //    }
@@ -428,32 +438,33 @@ public class ControladorControlMedidores {
         }
         return JSONSerializer.toJSON(respuesta).toString();
     }
-
-    @RequestMapping(value = "obtenerDistritos.htm")
-    public @ResponseBody
-    String obtenerDistritos(ModelMap modelo, HttpServletRequest request) {
-        int provincia = Integer.parseInt(request.getParameter("idProvincia").toString());
-        int distritoUser = Integer.parseInt(request.getParameter("idDistrito").toString());
-        boolean todos = Util_Request.getBoolean(request, "todos");
-        List<TbDistrito> tbds;
-        JSONArray jsona = new JSONArray();
-        try {
-//            tbds = (todos) ? ((distritoUser != 0) ? servicioListasFiltrarZonal.filtrarListadoDistritos(provincia, distritoUser) : servicioListas1.getListadoDistritos()) : servicioListasFiltrarZonal.filtrarListadoDistritos(provincia, distritoUser);
-            //Se comento la linea anterior porque antes si todos era true Devolvia todos los distritos sin importar la provincia .
-            tbds = servicioListasFiltrarZonal.filtrarListadoDistritos(provincia, distritoUser, todos);
-            for (TbDistrito tbd : tbds) {
-//                if (tbd.getTbDistritoPK().getIdProvincia() == provincia && tbd.getTbDistritoPK().getIdDistrito() != -1) {
-                JSONObject ob = new JSONObject();
-                ob.put("id", tbd.getTbDistritoPK().getIdDistrito());
-                ob.put("descripcion", tbd.getDescripcionDistrito());
-                jsona.add(ob);
-//                }
-            }
-        } catch (Exception ex) {
-            verlog.warn(ex.toString());
-        }
-        return JSONSerializer.toJSON(jsona).toString();
-    }
+	
+	@RequestMapping(value = "obtenerDistritos.htm")
+	public @ResponseBody
+	String obtenerDistritos(ModelMap modelo, HttpServletRequest request) {
+		int provincia = Integer.parseInt(request.getParameter("idProvincia").toString());
+		int distritoUser = Integer.parseInt(request.getParameter("idDistrito").toString());
+		boolean todos = Util_Request.getBoolean(request, "todos");
+		List<TbDistrito> tbds;
+		JSONArray jsona = new JSONArray();
+		
+		try {
+			// tbds = (todos) ? ((distritoUser != 0) ? servicioListasFiltrarZonal.filtrarListadoDistritos(provincia, distritoUser) : servicioListas1.getListadoDistritos()) : servicioListasFiltrarZonal.filtrarListadoDistritos(provincia, distritoUser);
+			// Se comento la linea anterior porque antes si todos era true Devolvia todos los distritos sin importar la provincia .
+			tbds = servicioListasFiltrarZonal.filtrarListadoDistritos(provincia, distritoUser, todos);
+			for (TbDistrito tbd : tbds) {
+				// if (tbd.getTbDistritoPK().getIdProvincia() == provincia && tbd.getTbDistritoPK().getIdDistrito() != -1) {
+				JSONObject ob = new JSONObject();
+				ob.put("id", tbd.getTbDistritoPK().getIdDistrito());
+				ob.put("descripcion", tbd.getDescripcionDistrito());
+				jsona.add(ob);
+			}
+		} catch (Exception ex) {
+			verlog.warn(ex.toString());
+		}
+		
+		return JSONSerializer.toJSON(jsona).toString();
+	}
 
     @RequestMapping(value = "obtenerDistritosUsuario.htm")
     public @ResponseBody

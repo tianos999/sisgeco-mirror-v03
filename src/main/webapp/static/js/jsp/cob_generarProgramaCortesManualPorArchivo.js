@@ -288,7 +288,7 @@ function archivoProcesadoGPCMARCHIVO_Cob(haySuministrosAptosCorte){
 function crearTablaSuministrosAptosCorteGPCMARCHIVO_Cob(){
     var tabla = "#tablaGPCMARCHIVO_Cob";
     var pie = "#ptablaGPCMARCHIVO_Cob";
-    var c = ['ID','Suministro','Cliente','<img src=\u0027imagenes/delete_icon.png\u0027/>'];
+    var c = ['ID','Suministro','Cliente','<img src=\u0027resources/imagenes/delete_icon.png\u0027/>'];
     var cm = [
         {
             name:'id',

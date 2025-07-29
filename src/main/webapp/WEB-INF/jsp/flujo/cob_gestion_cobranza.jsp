@@ -185,7 +185,7 @@
                                         <td>${suministroAceptado.codigoCatastral}</td>
                                         <td>${suministroAceptado.nombreCliente}</td>
                                         <td>${suministroAceptado.direccionPredio}</td>                                        
-                                        <td><button class='btnatend' type='button' id='btnDelGC_Cob_${suministroAceptado.numInscripcion}' onclick='delSuministroGC_Cob(${suministroAceptado.numInscripcion});'><img src='imagenes/delete_icon.png' width='16px' height='16px' /></button></td>
+                                        <td><button class='btnatend' type='button' id='btnDelGC_Cob_${suministroAceptado.numInscripcion}' onclick='delSuministroGC_Cob(${suministroAceptado.numInscripcion});'><img src='resources/imagenes/delete_icon.png' width='16px' height='16px' /></button></td>
                                     </tr>
                                 </c:forEach>
                             </tbody>

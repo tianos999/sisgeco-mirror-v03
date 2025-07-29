@@ -250,7 +250,7 @@
                                         <td>${suministroAceptado.codigoCatastral}</td>
                                         <td>${suministroAceptado.nombreCliente}</td>
                                         <td>${suministroAceptado.direccionPredio}</td>                                        
-                                        <td><button class='btnatend' type='button' id='btnDelGM_Med_${suministroAceptado.numInscripcion}' onclick='delSuministroGM_Med(${suministroAceptado.numInscripcion});'><img src='imagenes/delete_icon.png' width='16px' height='16px' /></button></td>
+                                        <td><button class='btnatend' type='button' id='btnDelGM_Med_${suministroAceptado.numInscripcion}' onclick='delSuministroGM_Med(${suministroAceptado.numInscripcion});'><img src='resources/imagenes/delete_icon.png' width='16px' height='16px' /></button></td>
                                     </tr>
                                 </c:forEach>
                             </tbody>

@@ -364,7 +364,7 @@ function agregarFilaTablaMDNeg_Mac(){
     var numFila = jQuery("#listDeshabilitarDiasMesAnioMDNeg_Mac").jqGrid('getGridParam', 'records') + 1;
     listFechas.id = numFila;
     listFechas.fecha = $("#txtDeshabilitarDiasMesAnioDiasMDNeg_Mac").val();
-    listFechas.btnEliminar="<button class=\u0027btnatend\u0027 type=\u0027button\u0027  id='btnDelISS_Mac' onclick='eliminarFilaMDNeg_Mac("+numFila+")' ><img src=\u0027imagenes/delete_icon.png\u0027 width=\u002716px\u0027 height=\u002716px\u0027 /></button>";
+    listFechas.btnEliminar="<button class=\u0027btnatend\u0027 type=\u0027button\u0027  id='btnDelISS_Mac' onclick='eliminarFilaMDNeg_Mac("+numFila+")' ><img src=\u0027resources/imagenes/delete_icon.png\u0027 width=\u002716px\u0027 height=\u002716px\u0027 /></button>";
     $("#listDeshabilitarDiasMesAnioMDNeg_Mac").addRowData($("#listDeshabilitarDiasMesAnioMDNeg_Mac").getGridParam('records'),listFechas,"last");
     $("#listDeshabilitarDiasMesAnioMDNeg_Mac").trigger('reloadGrid');   
 }
@@ -400,7 +400,7 @@ function crearTablaMDNeg_Mac(){
         width:230,                
         rowNum: 3,
         rowList: [5],
-        colNames:['id','Fecha', '<img src=\u0027imagenes/delete_icon.png\u0027/>'],
+        colNames:['id','Fecha', '<img src=\u0027resources/imagenes/delete_icon.png\u0027/>'],
         colModel:[
         {
             name:'id',

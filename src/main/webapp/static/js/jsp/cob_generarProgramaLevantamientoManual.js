@@ -166,7 +166,7 @@ function generarProgramaLevantamientoManualGPLM_Cob(){
 }
 
 function addSuministroGPLM_Cob(suministro){
-    suministro.btnEliminar="<button class=\u0027btnatend\u0027 type=\u0027button\u0027 id='btnDelAGM_Mac'"+suministro.id+" onclick='delSuministroGPLM_Cob("+suministro.id+")' ><img src=\u0027imagenes/delete_icon.png\u0027 width=\u002716px\u0027 height=\u002716px\u0027 /></button>";
+    suministro.btnEliminar="<button class=\u0027btnatend\u0027 type=\u0027button\u0027 id='btnDelAGM_Mac'"+suministro.id+" onclick='delSuministroGPLM_Cob("+suministro.id+")' ><img src=\u0027resources/imagenes/delete_icon.png\u0027 width=\u002716px\u0027 height=\u002716px\u0027 /></button>";
     $("#listGPLM_Cob").addRowData(0,suministro,"first");
     $("#listGPLM_Cob").trigger('reloadGrid');
     $("#btnGenerarGPLM_Cob").button("option","disabled",false);                     
@@ -196,7 +196,7 @@ function crearComponentesGPLM_Cob(){
         heigth:125,
         rowNum: 10,
         rowList: [5,10],
-        colNames:['N&deg; Inscripci&oacute;n','Cliente','Id. Service','Service','Id. Levantamiento','Levantamiento','<img src=\u0027imagenes/delete_icon.png\u0027/>'],
+        colNames:['N&deg; Inscripci&oacute;n','Cliente','Id. Service','Service','Id. Levantamiento','Levantamiento','<img src=\u0027resources/imagenes/delete_icon.png\u0027/>'],
         colModel:[
         {
             name:'id',

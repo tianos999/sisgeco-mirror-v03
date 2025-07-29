@@ -158,7 +158,7 @@ function crearTablaZonaGPCSIMPLE_Cob(){
         heigth:125,
         rowNum: 10,
         rowList: [5,10],
-        colNames:['N&deg;','Tipo','Descripcion Zona','<img src=\u0027imagenes/delete_icon.png\u0027/>'],
+        colNames:['N&deg;','Tipo','Descripcion Zona','<img src=\u0027resources/imagenes/delete_icon.png\u0027/>'],
         colModel:[
         {
             name:'id',
@@ -412,7 +412,7 @@ function llenarZonasGPCSIMPLE_Cob(idZona){
     arrayZona.id=$("#txtNumZonaGPCSIMPLE_Cob").val();
     arrayZona.tipoZona= $("#txtTipoZonaGPCSIMPLE_Cob").val();
     arrayZona.descZona=$("#txtDescZonaGPCSIMPLE_Cob").val();    
-    arrayZona.btnEliminar="<button class=\u0027btnatend\u0027 type=\u0027button\u0027 id='btn_tbm_'"+arrayZona.id+" class='btnTr'onclick='eliminarRegistroTablaGPCSIMPLE_Cob(\u0022"+arrayZona.id+"\u0022,\u0022listZonasGPCSIMPLE_Cob\u0022)' ><img src=\u0027imagenes/delete_icon.png\u0027/></button>";
+    arrayZona.btnEliminar="<button class=\u0027btnatend\u0027 type=\u0027button\u0027 id='btn_tbm_'"+arrayZona.id+" class='btnTr'onclick='eliminarRegistroTablaGPCSIMPLE_Cob(\u0022"+arrayZona.id+"\u0022,\u0022listZonasGPCSIMPLE_Cob\u0022)' ><img src=\u0027resources/imagenes/delete_icon.png\u0027/></button>";
     $("#listZonasGPCSIMPLE_Cob").addRowData( arrayZona.id,arrayZona,"last");
     //$("#listZonasGPCSIMPLE_Cob").addRowData($("#listServiciosISS_Mac").getGridParam('records'),tbServicio,"last");
     $("#listZonasGPCSIMPLE_Cob").trigger('reloadGrid');

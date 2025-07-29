@@ -20,49 +20,49 @@ var TAB_ISSF_Mac = {
     COMPLEMENTARIOS: 4,
     DOCUMENTOS_ADJUNTOS: 5
 };
-//CONSIDERAR QUE LOS DOCUMENTOS ADJUNTOS AQUÍ SON LOS QUE SE VEN LA OFICINA VIRUAL, SI AGREGA O QUITA ALGUNO DEBEN MODIFICAR EL DE LA OFICINA VIRTUAL
+//CONSIDERAR QUE LOS DOCUMENTOS ADJUNTOS AQUï¿½ SON LOS QUE SE VEN LA OFICINA VIRUAL, SI AGREGA O QUITA ALGUNO DEBEN MODIFICAR EL DE LA OFICINA VIRTUAL
 var lista_documentos_adjuntos={
-    documento_id_1:1,//Copia simple de la partida registral de inscripción de la propiedad del inmueble en la que figure como propietario actual el solicitante
-    documento_id_2:2,//Certificado de búsqueda catastral emitido por la oficina de registros públicos de su jurisdicción y que certifique que el predio no se encuentre inscrito
-    documento_id_3:3,//Copia simple de la escritura pública del contrato de compra-venta del inmueble en la que figure como propietario actual el solicitante
-    documento_id_4:4,//Copia simple del certificado o constancia de posesión emitida por la municipalidad
+    documento_id_1:1,//Copia simple de la partida registral de inscripciï¿½n de la propiedad del inmueble en la que figure como propietario actual el solicitante
+    documento_id_2:2,//Certificado de bï¿½squeda catastral emitido por la oficina de registros pï¿½blicos de su jurisdicciï¿½n y que certifique que el predio no se encuentre inscrito
+    documento_id_3:3,//Copia simple de la escritura pï¿½blica del contrato de compra-venta del inmueble en la que figure como propietario actual el solicitante
+    documento_id_4:4,//Copia simple del certificado o constancia de posesiï¿½n emitida por la municipalidad
     documento_id_5:5,//Copia simple del Documento Nacional de Identidad
-    documento_id_7:7,//Certificado de vigencia de poder expedido por la oficina de Registros Públicos
-    documento_id_9:9,//Acta de eleccion del representante suscrita por más del 50% de los propietarios
-    documento_id_10:10,//Plano de ubicación o croquis
-    documento_id_19:19,//Plano o esquema que muestre por donde pasarían las tuberías de agua potable y alcantarillado sanitario 
-    documento_id_22:22,//Resumen de sistema de tratamiento y evacuación de las aguas residuales
-    documento_id_23:23,//Plano o esquema que señale el área para:</br>-Ubicación del medidor general</br>-Ubicación del medidor individual</br>-Ubicación de la cistema general, cistemas individuales, equipos de bombeo y linea de descarga respectiva</br>-Ubicación del medidir totalizador: Que mide el consumo total de cada edificio del conjunto habitacional
-    documento_id_24:24,//Esquema que muestre el diseño de las salidas del alcantarillado
-    documento_id_25:25,//Descripción de la servidumbre pactada o legal, inscrita debidamente en Registros Públicos
-    documento_id_26:26,//Acuerdo del porcentaje del prorrateo  por los consumos de los servicios comunes que asumirá cada unidad de uso individual
+    documento_id_7:7,//Certificado de vigencia de poder expedido por la oficina de Registros Pï¿½blicos
+    documento_id_9:9,//Acta de eleccion del representante suscrita por mï¿½s del 50% de los propietarios
+    documento_id_10:10,//Plano de ubicaciï¿½n o croquis
+    documento_id_19:19,//Plano o esquema que muestre por donde pasarï¿½an las tuberï¿½as de agua potable y alcantarillado sanitario 
+    documento_id_22:22,//Resumen de sistema de tratamiento y evacuaciï¿½n de las aguas residuales
+    documento_id_23:23,//Plano o esquema que seï¿½ale el ï¿½rea para:</br>-Ubicaciï¿½n del medidor general</br>-Ubicaciï¿½n del medidor individual</br>-Ubicaciï¿½n de la cistema general, cistemas individuales, equipos de bombeo y linea de descarga respectiva</br>-Ubicaciï¿½n del medidir totalizador: Que mide el consumo total de cada edificio del conjunto habitacional
+    documento_id_24:24,//Esquema que muestre el diseï¿½o de las salidas del alcantarillado
+    documento_id_25:25,//Descripciï¿½n de la servidumbre pactada o legal, inscrita debidamente en Registros Pï¿½blicos
+    documento_id_26:26,//Acuerdo del porcentaje del prorrateo  por los consumos de los servicios comunes que asumirï¿½ cada unidad de uso individual
     documento_id_27:27,//Constancia expedita por la Junta de Propietarios o por representante del 100% de propietarios, que el solicitante no tiene deuda
-    documento_id_28:28,//En caso de no exigir Junta de Propietarios, constancia con la determinación del porcentaje del prorrateo de consumos, la cual podrá ser firmada por el representante elegido por el 100% de los propietarios
-    documento_id_29:29,//El propietario o poseedor de la parte del predio por donde ingresa la conexión de agua potable o alcantarillado sanitario, será el Titular de la Conexión existente
-    documento_id_30:30,//El propietario o poseedor de la otra parte del predio deberá presentar un solicitud de acceso y factibilidad
+    documento_id_28:28,//En caso de no exigir Junta de Propietarios, constancia con la determinaciï¿½n del porcentaje del prorrateo de consumos, la cual podrï¿½ ser firmada por el representante elegido por el 100% de los propietarios
+    documento_id_29:29,//El propietario o poseedor de la parte del predio por donde ingresa la conexiï¿½n de agua potable o alcantarillado sanitario, serï¿½ el Titular de la Conexiï¿½n existente
+    documento_id_30:30,//El propietario o poseedor de la otra parte del predio deberï¿½ presentar un solicitud de acceso y factibilidad
     documento_id_31:31,//Constancia de un ingeniero sanitario en la que certifique la viabilidad de la solicitud
     documento_id_32:32,//Solicitud de factibilidad para el retiro de conexiones existentes
-    documento_id_33:33,//Copia simple de la partida registral de inscripción de la acumulación, si usuario solicia ampliación de diámetro de la conexión
-    documento_id_34:34,//Solicita de ampliación de diámetro de la conexión existente
-    documento_id_35:35,//La EPS GRAU S.A determinará la amplicación del diámetro de la conexión domiciliaria, asumiendo el titular de la conexión domiciliaria, los costos respectivos
+    documento_id_33:33,//Copia simple de la partida registral de inscripciï¿½n de la acumulaciï¿½n, si usuario solicia ampliaciï¿½n de diï¿½metro de la conexiï¿½n
+    documento_id_34:34,//Solicita de ampliaciï¿½n de diï¿½metro de la conexiï¿½n existente
+    documento_id_35:35,//La EPS GRAU S.A determinarï¿½ la amplicaciï¿½n del diï¿½metro de la conexiï¿½n domiciliaria, asumiendo el titular de la conexiï¿½n domiciliaria, los costos respectivos
     documento_id_36:36,//Solicitud de reubicacion de conexiones existentes
-    documento_id_37:37,//Croquis donde se señale la ubicacion actual y el espacio hacia donde se movera la conexión
-    documento_id_38:38,//Copia de acta de acuerdo para solicitar pileta pública y padrón de socios con nombre, dirección, DNI y firma respectiva
-    documento_id_39:39,//Plano de ubicación y lotización
-    documento_id_40:40,//Acta de compromiso de pago por parte del responsable de la conexión
+    documento_id_37:37,//Croquis donde se seï¿½ale la ubicacion actual y el espacio hacia donde se movera la conexiï¿½n
+    documento_id_38:38,//Copia de acta de acuerdo para solicitar pileta pï¿½blica y padrï¿½n de socios con nombre, direcciï¿½n, DNI y firma respectiva
+    documento_id_39:39,//Plano de ubicaciï¿½n y lotizaciï¿½n
+    documento_id_40:40,//Acta de compromiso de pago por parte del responsable de la conexiï¿½n
     documento_id_41:41,//Requerir al usuario la entrega de una garantia
     documento_id_42:42,//Copia del DNI del representante
     documento_id_43:43,//Copia del ticket de pago del servicio colateral correspondiente
     documento_id_44:44,//El presidente presenta copia simple de la partida registral donde conste su nombramiento
     documento_id_45:45,//Memoria descriptiva de instalacion sanitarias internas de agua y desague firmada por ingeniero sanitario colegiado y habilitado
-    documento_id_46:46,//Plano de instalaciones sanitarias internas de agua y desagüe, firmada por ingeniero sanitario colegiado y habilitado
-    documento_id_47:47,//Resolución de la Autoridad Nacional del Agua que otorga la licencia de uso de agua
-    documento_id_48:48,//Memoria descriptiva de los sistemas de agua y desague, firmada por ingeniero sanitario colegiado y habilitado, precisando los volúmenes considerados para el diseño
-    documento_id_49:49,//Plano de instalaciones sanitarias internas (Desagüe), firmado por ingeniero sanitario colegiado y habilitado
+    documento_id_46:46,//Plano de instalaciones sanitarias internas de agua y desagï¿½e, firmada por ingeniero sanitario colegiado y habilitado
+    documento_id_47:47,//Resoluciï¿½n de la Autoridad Nacional del Agua que otorga la licencia de uso de agua
+    documento_id_48:48,//Memoria descriptiva de los sistemas de agua y desague, firmada por ingeniero sanitario colegiado y habilitado, precisando los volï¿½menes considerados para el diseï¿½o
+    documento_id_49:49,//Plano de instalaciones sanitarias internas (Desagï¿½e), firmado por ingeniero sanitario colegiado y habilitado
     documento_id_50:50,//otros documentos
-    documento_id_51:51, //Carta poder simple, donde se deberá establecer expresadamente las facultades que le son conferidas al representante
+    documento_id_51:51, //Carta poder simple, donde se deberï¿½ establecer expresadamente las facultades que le son conferidas al representante
     documento_id_52:52,//La memoria descriptiva del proyecto de habilitacion urbana
-    documento_id_53:53 //Certificado de vigencia de poder emitido por la SUNARP, dode deberá indicarse las facultades que éste tiene que celebrar contratos a nombre de su representada
+    documento_id_53:53 //Certificado de vigencia de poder emitido por la SUNARP, dode deberï¿½ indicarse las facultades que ï¿½ste tiene que celebrar contratos a nombre de su representada
 };
 var clienteEncontrado = false;
 function after_ready_mac_ingresSoliciudServicioFact(fecha, listaDocAdj){ 
@@ -663,22 +663,22 @@ function getDocAdjObligatoriosFactISSF_Mac() {
         if (unidadInmobiliaria) {
             if (juntaPropietariosSi) {
               //  docadjTabla.push(lista_documentos_adjuntos.documento_id_30);  //solicitud de acceso y factibilidad
-                docadjTabla.push(lista_documentos_adjuntos.documento_id_1);  //Copia simple de la partida registral de inscripción de la propiedad del inmueble en la que figure como propietario actual el solicitante
+                docadjTabla.push(lista_documentos_adjuntos.documento_id_1);  //Copia simple de la partida registral de inscripciï¿½n de la propiedad del inmueble en la que figure como propietario actual el solicitante
               //  docadjTabla.push(lista_documentos_adjuntos.documento_id_2);
                 docadjTabla.push(lista_documentos_adjuntos.documento_id_3);
                 docadjTabla.push(lista_documentos_adjuntos.documento_id_4);
-                docadjTabla.push(lista_documentos_adjuntos.documento_id_10); //Plano de ubicación o croquis
+                docadjTabla.push(lista_documentos_adjuntos.documento_id_10); //Plano de ubicaciï¿½n o croquis
                 docadjTabla.push(lista_documentos_adjuntos.documento_id_50); //otros
                 docadjTabla.push(lista_documentos_adjuntos.documento_id_43); //Copia del ticket de pago del servicio colateral correspondiente
                 docadjTabla.push(lista_documentos_adjuntos.documento_id_44); //presidente copia simple partida
             }
             if (juntaPropietariosNo) {
               //  docadjTabla.push(lista_documentos_adjuntos.documento_id_30);  //solicitud de acceso y factibilidad
-                docadjTabla.push(lista_documentos_adjuntos.documento_id_1);  //Copia simple de la partida registral de inscripción de la propiedad del inmueble en la que figure como propietario actual el solicitante
+                docadjTabla.push(lista_documentos_adjuntos.documento_id_1);  //Copia simple de la partida registral de inscripciï¿½n de la propiedad del inmueble en la que figure como propietario actual el solicitante
               //  docadjTabla.push(lista_documentos_adjuntos.documento_id_2);
                 docadjTabla.push(lista_documentos_adjuntos.documento_id_3);
                 docadjTabla.push(lista_documentos_adjuntos.documento_id_4);
-                docadjTabla.push(lista_documentos_adjuntos.documento_id_10); //Plano de ubicación o croquis
+                docadjTabla.push(lista_documentos_adjuntos.documento_id_10); //Plano de ubicaciï¿½n o croquis
                 docadjTabla.push(lista_documentos_adjuntos.documento_id_50); //otros
                 docadjTabla.push(lista_documentos_adjuntos.documento_id_43); //Copia del ticket de pago del servicio colateral correspondiente
                 docadjTabla.push(lista_documentos_adjuntos.documento_id_9);   //50% d elos propietarios
@@ -778,26 +778,26 @@ function agregarDocumentosPorPorTipoDocumentoSolicitante(tipoDocSol){
             case TIPO_DOCUMENTO.CARNET_EXTRANJERIA:
             case TIPO_DOCUMENTO.DNI:
             {  //para persona natural
-               // docadjTabla.push(lista_documentos_adjuntos.documento_id_30);  //El propietario o poseedor de la otra parte del predio deberá presentar un solicitud de acceso y factibilidad
-                docadjTabla.push(lista_documentos_adjuntos.documento_id_5);  //Copia simple de la partida registral de inscripción de la propiedad del inmueble en la que figure como propietario actual el solicitante
-                docadjTabla.push(lista_documentos_adjuntos.documento_id_1);  //Copia simple de la partida registral de inscripción de la propiedad del inmueble en la que figure como propietario actual el solicitante
+               // docadjTabla.push(lista_documentos_adjuntos.documento_id_30);  //El propietario o poseedor de la otra parte del predio deberï¿½ presentar un solicitud de acceso y factibilidad
+                docadjTabla.push(lista_documentos_adjuntos.documento_id_5);  //Copia simple de la partida registral de inscripciï¿½n de la propiedad del inmueble en la que figure como propietario actual el solicitante
+                docadjTabla.push(lista_documentos_adjuntos.documento_id_1);  //Copia simple de la partida registral de inscripciï¿½n de la propiedad del inmueble en la que figure como propietario actual el solicitante
                // docadjTabla.push(lista_documentos_adjuntos.documento_id_2);
                 docadjTabla.push(lista_documentos_adjuntos.documento_id_3);
                 docadjTabla.push(lista_documentos_adjuntos.documento_id_4);
-                docadjTabla.push(lista_documentos_adjuntos.documento_id_10); //Plano de ubicación o croquis
+                docadjTabla.push(lista_documentos_adjuntos.documento_id_10); //Plano de ubicaciï¿½n o croquis
                 docadjTabla.push(lista_documentos_adjuntos.documento_id_50); //otros
                 docadjTabla.push(lista_documentos_adjuntos.documento_id_43); //Copia del ticket de pago del servicio colateral correspondiente
                 break;
             }
             case TIPO_DOCUMENTO.RUC:
             { 
-               // docadjTabla.push(lista_documentos_adjuntos.documento_id_30);  //El propietario o poseedor de la otra parte del predio deberá presentar un solicitud de acceso y factibilidad
+               // docadjTabla.push(lista_documentos_adjuntos.documento_id_30);  //El propietario o poseedor de la otra parte del predio deberï¿½ presentar un solicitud de acceso y factibilidad
                 docadjTabla.push(lista_documentos_adjuntos.documento_id_1);  // documento de propiedad o posesion del predio 1,2,3,4,50
              //   docadjTabla.push(lista_documentos_adjuntos.documento_id_2);
                 docadjTabla.push(lista_documentos_adjuntos.documento_id_3);
                 docadjTabla.push(lista_documentos_adjuntos.documento_id_4);
                 docadjTabla.push(lista_documentos_adjuntos.documento_id_50); //otros
-                docadjTabla.push(lista_documentos_adjuntos.documento_id_10); //Plano de ubicación o croquis
+                docadjTabla.push(lista_documentos_adjuntos.documento_id_10); //Plano de ubicaciï¿½n o croquis
                 docadjTabla.push(lista_documentos_adjuntos.documento_id_43); //Copia del ticket de pago del servicio colateral correspondiente
                 break;
             }
@@ -1195,7 +1195,7 @@ function procesarDataOficioISSF_Mac(respuesta) {
 function getBotonEliminarISSF_Mac(id, disabled) {
     var des = "disabled='true'";
     if (disabled === undefined || disabled == null || disabled == false) des = "";    
-    return "<button class=\u0027btnatend\u0027 type=\u0027button\u0027 " + des + " id='btnDelISSF_Mac'" + id + " onclick='eliminarFilaISSF_Mac(" + id + ")' ><img src=\u0027imagenes/delete_icon.png\u0027 width=\u002716px\u0027 height=\u002716px\u0027 /></button>";
+    return "<button class=\u0027btnatend\u0027 type=\u0027button\u0027 " + des + " id='btnDelISSF_Mac'" + id + " onclick='eliminarFilaISSF_Mac(" + id + ")' ><img src=\u0027resources/imagenes/delete_icon.png\u0027 width=\u002716px\u0027 height=\u002716px\u0027 /></button>";
 }
 
 function setDatosCompOficioISSF_Mac(solServ, datComp) {
@@ -2533,7 +2533,7 @@ function crearTablaISSF_Mac() {
         width: 650,
         rowNum: 5,
         rowList: [5, 7],
-        colNames: ['N&deg;', 'Servicio', 'Cant.', 'Cliente', 'Tiempo', '<img src=\u0027imagenes/delete_icon.png\u0027/>', 'Costo'],
+        colNames: ['N&deg;', 'Servicio', 'Cant.', 'Cliente', 'Tiempo', '<img src=\u0027resources/imagenes/delete_icon.png\u0027/>', 'Costo'],
         colModel: [
 		{ name: 'id', index: 'id', width: 2, align: 'left', key: true, sortable: false },
 		{ name: 'descripcion', index: 'descripcion', width: 18, align: 'left', sortable: false },
@@ -2561,7 +2561,7 @@ function crearTablaActividadesISSF_Mac() {
         width: 450,
         //        rowNum: 3,
         //        rowList: [3,5],
-        colNames: ['N&deg;', 'Actividad', 'Costo', 'Cantidad','<img src=\u0027imagenes/delete_icon.png\u0027/>'],
+        colNames: ['N&deg;', 'Actividad', 'Costo', 'Cantidad','<img src=\u0027resources/imagenes/delete_icon.png\u0027/>'],
         colModel: [
                 { name: 'id', index: 'id', width: 2, align: 'left', key: true, sortable: false },
 		{ name: 'descripcion', index: 'descripcion', width: 18, align: 'left', sortable: false },

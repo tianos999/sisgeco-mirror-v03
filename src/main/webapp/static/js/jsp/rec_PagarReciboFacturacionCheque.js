@@ -82,7 +82,7 @@ function inicia_rec_PagarReciboFacturacionCheque(isCajeroCerrado,isUsuarioEsReca
         width:'680',
         rowNum: 10,
         rowList: [10],
-        colNames:['N&deg; RECIBO', 'N&deg; INSCRIPCI&Oacute;N','ID CORRELATIVO RECIBO','CLIENTE', 'MONTO', '<img src=\u0027imagenes/delete_icon.png\u0027/>'],
+        colNames:['N&deg; RECIBO', 'N&deg; INSCRIPCI&Oacute;N','ID CORRELATIVO RECIBO','CLIENTE', 'MONTO', '<img src=\u0027resources/imagenes/delete_icon.png\u0027/>'],
         colModel:[
         {
             name:'id',
@@ -342,7 +342,7 @@ function cargaTablaReciboFacturacion(miData,selected,disabled){
         modo = disabled? "disabled":"";
     }
     miData.importeTotalRecibo=(miData.importeTotalRecibo).toFixed(2);
-    miData.btnEliminar="<button class=\u0027btnatend\u0027 type=\u0027button\u0027 "+modo+" id='btnDelISS_Mac'"+selected+" onclick='eliminarFila_PRFC(\""+selected+"\")' ><img src=\u0027imagenes/delete_icon.png\u0027 width=\u002716px\u0027 height=\u002716px\u0027 /></button>";    
+    miData.btnEliminar="<button class=\u0027btnatend\u0027 type=\u0027button\u0027 "+modo+" id='btnDelISS_Mac'"+selected+" onclick='eliminarFila_PRFC(\""+selected+"\")' ><img src=\u0027resources/imagenes/delete_icon.png\u0027 width=\u002716px\u0027 height=\u002716px\u0027 /></button>";    
     //  Number(redondea(importe/(1+igv), 2));
     //$("#tbRecFac_PRFC").clearGridData();    
     $("#tbRecFac_PRFC").addRowData($("#tbRecFac_PRFC").getGridParam('records'),miData,'last');

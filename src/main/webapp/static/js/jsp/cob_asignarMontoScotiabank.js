@@ -43,7 +43,7 @@ var tablaScotiabankOtraRDSB_Con = [];
 var tablaRecibosScotiabankOtraDia_RDSB_Con = [];
 var tablaRecibosScotiabankOtraNoche_RDSB_Con = [];
 
-//funcion que se ejecutar al dar clic en cada pestaña
+//funcion que se ejecutar al dar clic en cada pestaï¿½a
 function cargarSeleccionPestanaRDSB_Con(idPestana) {
     $("#formularioEdicionMontosRDSB_Con").hide();
     $("#btnGuardarMontoScotiabankRDSB_Con").hide();
@@ -191,7 +191,7 @@ function cargarMontosTablasRDSB_Con(datos) {//Ok
         switch (datos[i].idTipoPago) {
             case 18://SCOTIABANK
                 objeto.indice = indiceScotiabank++;
-                objeto.editar = (objeto.agregado ? '<button onclick="cargarEliminarMontoTarjetaRDSB_Con(' + objeto.indice + ',' + objeto.idTipoPago + ');" class="btnEliminarMontoTarjetaRDSB_Con" title="Eliminar datos guardados"><img src=\u0027imagenes/delete_icon.png\u0027 width=\u002716px\u0027 height=\u002716px\u0027 /> </button><button onclick="imprimirMontoTarjetaRDSB_Con(\'' + objeto.fecha + '\',' + objeto.idLocalidad + ',' + objeto.idTipoPago + ',' + objeto.idGrupo + ');" class="btnImprimirMontoTarjetaRDSB_Con" title="Ver datos guardados" ><img src=\u0027imagenes/print_icon.png\u0027 width=\u002716px\u0027 height=\u002716px\u0027 /></button>' : '<button onclick="editarMontoTarjetaRDSB_Con(' + objeto.indice + ',' + objeto.idTipoPago + ');" class="btnEditarMontoTarjetaRDSB_Con" title="Clic para ingresar datos" ><img src=\u0027imagenes/agregar.png\u0027 width=\u002716px\u0027 height=\u002716px\u0027 /></button>');
+                objeto.editar = (objeto.agregado ? '<button onclick="cargarEliminarMontoTarjetaRDSB_Con(' + objeto.indice + ',' + objeto.idTipoPago + ');" class="btnEliminarMontoTarjetaRDSB_Con" title="Eliminar datos guardados"><img src=\u0027resources/imagenes/delete_icon.png\u0027 width=\u002716px\u0027 height=\u002716px\u0027 /> </button><button onclick="imprimirMontoTarjetaRDSB_Con(\'' + objeto.fecha + '\',' + objeto.idLocalidad + ',' + objeto.idTipoPago + ',' + objeto.idGrupo + ');" class="btnImprimirMontoTarjetaRDSB_Con" title="Ver datos guardados" ><img src=\u0027imagenes/print_icon.png\u0027 width=\u002716px\u0027 height=\u002716px\u0027 /></button>' : '<button onclick="editarMontoTarjetaRDSB_Con(' + objeto.indice + ',' + objeto.idTipoPago + ');" class="btnEditarMontoTarjetaRDSB_Con" title="Clic para ingresar datos" ><img src=\u0027imagenes/agregar.png\u0027 width=\u002716px\u0027 height=\u002716px\u0027 /></button>');
                 tablaScotiabankRDSB_Con.push(objeto);
                 var objetoRDOtra = clonarObjeto(objeto);
                 //Para SCOTIABANK OTRO
@@ -238,7 +238,7 @@ function limpiarCamposMontosRDSB_Con() {
     $("#txtDescGrupoRecaudadorRDSB_Con").val("");
 }
 
-//Para tabla primera pestaña
+//Para tabla primera pestaï¿½a
 function crearTablaScotiabankRDSB_Con(idTabla) {
     $("#" + idTabla).jqGrid({
         datatype: 'local',
@@ -330,7 +330,7 @@ function crearTablaScotiabankRDSB_Con(idTabla) {
     });
 }
 
-// Para primera tabla segunda pestaña
+// Para primera tabla segunda pestaï¿½a
 function crearTablaScotiabankOtraRDSB_Con(idTabla) {
     $("#" + idTabla).jqGrid({
         datatype: 'local',
@@ -415,7 +415,7 @@ function crearTablaScotiabankOtraRDSB_Con(idTabla) {
     });
 }
 
-//Para segunda tabla segunda pestaña
+//Para segunda tabla segunda pestaï¿½a
 function crearTablaScotiabankOtra_DiaRDSB_Con(idTabla) {
     $("#" + idTabla).jqGrid({
         datatype: 'local',
@@ -497,7 +497,7 @@ function crearTablaScotiabankOtra_DiaRDSB_Con(idTabla) {
     $.addFuncBuscar("#" + idTabla);
 }
 
-// Para tercera tabla segunda pestaña
+// Para tercera tabla segunda pestaï¿½a
 function crearTablaScotiabankOtra_NocheRDSB_Con(idTabla) {
     $("#" + idTabla).jqGrid({
         datatype: 'local',

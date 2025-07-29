@@ -116,7 +116,7 @@
                                                                 <td><input type='radio' id='rdo_Edit_MATR_Fac_${volasig.idCorrCategoriaVolumenAsignado}' name='rdo_Edit_MATR_Fac' onclick="clickRdoMATR_Fac(${volasig.idCorrCategoriaVolumenAsignado});" <c:if test="${volasig.pmo}">checked</c:if>></td>
                                                                 <td>${volasig.pmo}</td>
                                                                 <td>${order}</td>
-                                                                <td><button onclick='eliminarVolAsigMATR_Fac(${volasig.idCorrCategoriaVolumenAsignado},${volasig.volumenAsignado})' id='btnDelVolAsigMATR_Fac_${volasig.idCorrCategoriaVolumenAsignado}' class='ui-button' type='button'><img src='imagenes/delete_icon.png'/></button></td>
+                                                                <td><button onclick='eliminarVolAsigMATR_Fac(${volasig.idCorrCategoriaVolumenAsignado},${volasig.volumenAsignado})' id='btnDelVolAsigMATR_Fac_${volasig.idCorrCategoriaVolumenAsignado}' class='ui-button' type='button'><img src='resources/imagenes/delete_icon.png'/></button></td>
                                                             </tr>
                                                             </c:if>
                                                         </c:forEach>
@@ -228,7 +228,7 @@
                                                 <td>${tarifa.rangoMax}</td>
                                                 <%--<td><fmt:formatNumber value="${tarifa.tarifa}"  minFractionDigits="2" maxFractionDigits="2"/></td>--%><!--Separador coma-->
                                                 <td>${tarifa.tarifa}</td><!--Separador punto-->
-                                                <td><button onclick='delTarifaMATR_Fac(${tarifa.idCorrAmbitoTarifarioTarifa})' id='btnDelTarifaMATR_Fac_${tarifa.idCorrAmbitoTarifarioTarifa}' class='ui-button' type='button'><img src='imagenes/delete_icon.png'/></button></td>
+                                                <td><button onclick='delTarifaMATR_Fac(${tarifa.idCorrAmbitoTarifarioTarifa})' id='btnDelTarifaMATR_Fac_${tarifa.idCorrAmbitoTarifarioTarifa}' class='ui-button' type='button'><img src='resources/imagenes/delete_icon.png'/></button></td>
                                             </tr>
                                         </c:forEach>
                                     </tbody>

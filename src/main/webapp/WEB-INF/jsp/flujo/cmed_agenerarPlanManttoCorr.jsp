@@ -366,7 +366,7 @@
         rowNum: 3,
         rowList: [3,5],
         rownumbers:true,
-        colNames:['id','idProvincia','Provincia','idDistrito','Distrito', '<img src=\u0027imagenes/delete_icon.png\u0027/>'],
+        colNames:['id','idProvincia','Provincia','idDistrito','Distrito', '<img src=\u0027resources/imagenes/delete_icon.png\u0027/>'],
         colModel:[
         {
             name:'id',
@@ -437,7 +437,7 @@ function addDistritoGPMC(idProvincia,descProvincia,idDistrito,descDistrito){
             tbProvinciaDistrito.provincia=descProvincia;
             tbProvinciaDistrito.idDistrito=idDistrito;
             tbProvinciaDistrito.distrito= descDistrito;
-            tbProvinciaDistrito.btnEliminar="<button class=\u0027btnatend\u0027 type=\u0027button\u0027 id='btn_tbm_'"+tbProvinciaDistrito.id+" class='btnTr' onclick='eliminarRegistroTablaPD_GPMC(\u0022"+tbProvinciaDistrito.id+"\u0022,\u0022listProvinciaDistritoGPMC\u0022)' ><img src=\u0027imagenes/delete_icon.png\u0027/></button>";
+            tbProvinciaDistrito.btnEliminar="<button class=\u0027btnatend\u0027 type=\u0027button\u0027 id='btn_tbm_'"+tbProvinciaDistrito.id+" class='btnTr' onclick='eliminarRegistroTablaPD_GPMC(\u0022"+tbProvinciaDistrito.id+"\u0022,\u0022listProvinciaDistritoGPMC\u0022)' ><img src=\u0027resources/imagenes/delete_icon.png\u0027/></button>";
     $("#listProvinciaDistritoGPMC").addRowData( tbProvinciaDistrito.id,tbProvinciaDistrito,"last");   
     $("#listProvinciaDistritoGPMC").trigger('reloadGrid');            
 }

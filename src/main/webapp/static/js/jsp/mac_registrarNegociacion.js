@@ -48,7 +48,7 @@ function agregarTabla(){
     
     var data = $("#tablaResolucionNegociacion").getGridParam('data');
     var nextIndex = 1+data.length;
-    var btnEliminar="<button class=\u0027btnatend\u0027 type=\u0027button\u0027 onclick='delDescripcionRN_Mac("+nextIndex+")' ><img src=\u0027imagenes/delete_icon.png\u0027 width=\u002716px\u0027 height=\u002716px\u0027 /></button>";
+    var btnEliminar="<button class=\u0027btnatend\u0027 type=\u0027button\u0027 onclick='delDescripcionRN_Mac("+nextIndex+")' ><img src=\u0027resources/imagenes/delete_icon.png\u0027 width=\u002716px\u0027 height=\u002716px\u0027 /></button>";
     var obj = {
         id: nextIndex,
         articulo:articulo,
@@ -386,7 +386,7 @@ function seleccionaCheckNeg_Mac(){
     checkChangeAutoIncluyentes("#chkClienteDesacuerdoNego_Mac","#chkSubsisteReclamoNego_Mac");        
     checkChangeAutoIncluyentes("#chkClienteNoPresenteNego_Mac","#chkSubsisteReclamoNego_Mac");    
 }
-//REEMPLAZAR EN ANALISIS EL RESULTADO DE NEGOCIACIÓN: NO PRESENTE, DESACUERDO TOTAL-PARCIAL
+//REEMPLAZAR EN ANALISIS EL RESULTADO DE NEGOCIACIï¿½N: NO PRESENTE, DESACUERDO TOTAL-PARCIAL
 function replaceEstadoClienteYActivaCheckNego_Mac(input,texto1,texto2,texto3,texto4,accion ){
     var cad1=$("#txtAnalisisNegRes_Mac").val();
     var cad3=$("#txtResuelveNegRes_Mac").val();
@@ -522,7 +522,7 @@ function eventoAlSeleccionarCheckNeg_Mac(checkbox,accion){
         $("#chkClienteDesacuerdoNego_Mac").attr("disabled", false);
              
         f_desactivarCheckLiberarRecibos();
-        f_hayResolucion();//NO HAY HASTA QUE SE DETERMINE SI ESTÁ DE ACUERDO O NO
+        f_hayResolucion();//NO HAY HASTA QUE SE DETERMINE SI ESTï¿½ DE ACUERDO O NO
     };
     var f_clienteDesacuerdoTotal= function() {//Check autoincluyente con check infundado
         f_activarCheckLiberarRecibos();
@@ -540,7 +540,7 @@ function eventoAlSeleccionarCheckNeg_Mac(checkbox,accion){
         f_desactivarCheckLiberarRecibos();
         f_hayResolucion();
     };
-    var f_reclamoInfundado= function() {//SIMPRE HABRA RESOLUCIÓN PUES CLIENTE ESTÁ NO PRESENTE
+    var f_reclamoInfundado= function() {//SIMPRE HABRA RESOLUCIï¿½N PUES CLIENTE ESTï¿½ NO PRESENTE
         f_activarCheckLiberarRecibos();        
         f_noHayRefacturacionRecibos();
     };
@@ -642,7 +642,7 @@ function agregarPruebaNego_Mac(){
     
     var data = $("#listaPruebasNego_Mac").getGridParam('data');
     var nextIndex = 1+data.length;
-    var btnEliminar="<button class=\u0027btnatend\u0027 type=\u0027button\u0027 onclick='delPruebaNego_Mac("+nextIndex+")' ><img src=\u0027imagenes/delete_icon.png\u0027 width=\u002716px\u0027 height=\u002716px\u0027 /></button>";
+    var btnEliminar="<button class=\u0027btnatend\u0027 type=\u0027button\u0027 onclick='delPruebaNego_Mac("+nextIndex+")' ><img src=\u0027resources/imagenes/delete_icon.png\u0027 width=\u002716px\u0027 height=\u002716px\u0027 /></button>";
     var obj = {
         id:nextIndex,
         descripcion:prueba.toUpperCase(),
@@ -665,7 +665,7 @@ function activarComponentesNego_Mac(reclamoParaNegociacion, reclamoNegociacion){
     tipoDocumento = reclamoNegociacion;
     if(idTipoOperacionNegociacion == TIPO_OPERACION_NEGOCIACION.REGISTRO){
         $("#tabsNego_Mac").tabs('select',0);
-        //QUE HAYA SIEMPRE RESOLUCIÓN EN RECONSIDERACIÓN
+        //QUE HAYA SIEMPRE RESOLUCIï¿½N EN RECONSIDERACIï¿½N
         if(reclamoNegociacion === tipoDocumentoReclamo){
             $('#tabsNego_Mac').tabs({ disabled: [3] });
             hayResolucion=true;
@@ -958,7 +958,7 @@ function verificarDatosNego_Mac(){
             id:"#txtPropuestaEPSNego_Mac",
             descripcion:"PROPUESTA_EPS"
         });    
-        //VALIDACIÓN DE CAMPOS Y CHECK     
+        //VALIDACIï¿½N DE CAMPOS Y CHECK     
         if($("#chkClienteNoPresenteNego_Mac").is(":checked")){  
             //CLIENTE NO PRESENTE 
             var mensajeAux="";
@@ -1579,7 +1579,7 @@ function llenarTablaNego_Mac(recibos){
         recibos[i].nuevoMontob = "<button id=\"btnImportesNego_Mac"+recibos[i].idCorrRecFac+"\" disabled type=\"button\" onclick=\"abrirDialogReciboNego_Mac('"+recibos[i].idCorrRecFac+"','"+recibos[i].recibo+"');\" class=\"btnTr\">Importes</button>"
         recibos[i].nuevoVolumen = "<input id=\"txtNVNego_Mac"+recibos[i].idCorrRecFac+"\" value=\"\" name=\"txtNVNego_Mac"+recibos[i].idCorrRecFac+"\" disabled onclick=\"return entrarTxtNVNego_Mac("+recibos[i].idCorrRecFac+");\" class=\"tdDer\" size=\"6\" maxlength=\"6\" type=\"text\" onkeydown=\"return permiteOnkeyDown(event, \'num\') && enterTxtNVNego_Mac("+recibos[i].idCorrRecFac+",event)\" onblur=\"return salirTxtNVNego_Mac("+recibos[i].idCorrRecFac+");\" />";                
         recibos[i].estadoOriginal = (recibos[i].descEstadoOriginalReciboT.split(" "))[0];
-        //VolumenFacturado se agrega automáticamente por tener mismo nombre atributo y columna
+        //VolumenFacturado se agrega automï¿½ticamente por tener mismo nombre atributo y columna
     }            
     var cant = recibos.length-1;
     $(tablaNego_Mac).setDataJQrid(recibos);
@@ -2133,7 +2133,7 @@ function analisisClienteDeAcuerdo() {
     return analisisClienteDeAcuerdo;
 }
 function resuelveClienteDeAcuerdo() {
-    var resuelveClienteDeAcuerdo = "ARTÍCULO ÚNICO<br/>";
+    var resuelveClienteDeAcuerdo = "ARTï¿½CULO ï¿½NICO<br/>";
     resuelveClienteDeAcuerdo = resuelveClienteDeAcuerdo + $("#txtPuntosDeAcuerdoNego_Mac").val();
     resuelveClienteDeAcuerdo = resuelveClienteDeAcuerdo + "<br/>";
     return resuelveClienteDeAcuerdo;

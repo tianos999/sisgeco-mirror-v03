@@ -268,7 +268,7 @@ function crearGridDetalleRCPD_FACELECT() {
         width: 500,
         rowNum: 10,
         rowList: [5, 10, 15],
-        colNames: ['ID', 'IMPONIBLE', 'CANT.', 'DESCRIPCION', 'OBSERVACI&Oacute;N', 'PRECIO UNIT.', 'VALOR TOTAL', '<img src=\u0027imagenes/delete_icon.png\u0027/>'],
+        colNames: ['ID', 'IMPONIBLE', 'CANT.', 'DESCRIPCION', 'OBSERVACI&Oacute;N', 'PRECIO UNIT.', 'VALOR TOTAL', '<img src=\u0027resources/imagenes/delete_icon.png\u0027/>'],
         colModel: [
             {
                 name: 'idServicio',
@@ -377,7 +377,7 @@ function crearGridDetalleCuotaRCPD_FACELECT() {
         width: 500,
         rowNum: 100,
         rowList: [100, 150, 200],
-        colNames: ['NUMERO', 'FECHA', 'MONTO', '<img src=\u0027imagenes/delete_icon.png\u0027/>'],
+        colNames: ['NUMERO', 'FECHA', 'MONTO', '<img src=\u0027resources/imagenes/delete_icon.png\u0027/>'],
         colModel: [
             {
                 name: 'numero',
@@ -452,12 +452,12 @@ function agregarCuotaGridDetalleCuotaRCPD_FACELECT(cuota) {
 
 
 function getBtnEliminarRCP_FACELECT(n) {
-    return '<button class=\u0027btnatend\u0027 type=\u0027button\u0027 onclick="eliminarItemGridDetalleRCP_FACELECT(' + n + ');" class="btnRCP_FACELECT120g">\n\<img src=\u0027imagenes/delete_icon.png\u0027 width=\u002716px\u0027 height=\u002716px\u0027 /></button>';
+    return '<button class=\u0027btnatend\u0027 type=\u0027button\u0027 onclick="eliminarItemGridDetalleRCP_FACELECT(' + n + ');" class="btnRCP_FACELECT120g">\n\<img src=\u0027resources/imagenes/delete_icon.png\u0027 width=\u002716px\u0027 height=\u002716px\u0027 /></button>';
 }
 
 
 function getBtnEliminarCuotaRCP_FACELECT(n) {
-    return '<button class=\u0027btnatend\u0027 type=\u0027button\u0027 onclick="eliminarCuotaGridDetalleCuotaRCP_FACELECT(' + n + ');" class="btnCuotaRCP_FACELECT120g">\n\<img src=\u0027imagenes/delete_icon.png\u0027 width=\u002716px\u0027 height=\u002716px\u0027 /></button>';
+    return '<button class=\u0027btnatend\u0027 type=\u0027button\u0027 onclick="eliminarCuotaGridDetalleCuotaRCP_FACELECT(' + n + ');" class="btnCuotaRCP_FACELECT120g">\n\<img src=\u0027resources/imagenes/delete_icon.png\u0027 width=\u002716px\u0027 height=\u002716px\u0027 /></button>';
 }
 
 

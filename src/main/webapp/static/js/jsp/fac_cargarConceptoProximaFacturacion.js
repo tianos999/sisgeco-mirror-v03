@@ -41,7 +41,7 @@ function agregarCargosTablaCCPF_Fac() {
     servicioSeleccionadoCCPF_Fac.observacion = $("#txtObservacionCCPF_Fac").val().toUpperCase();
     servicioSeleccionadoCCPF_Fac.monto = $("#txtMontoServicioCCPF_Fac").val();
     //verificar .length 
-    servicioSeleccionadoCCPF_Fac.eliminar = '<button onclick="eliminarCargoCCPF_Fac(' + serviciosSeleccionadosCCPF_Fac.length + ');" class="btnEliminarCargoCCPF_Fac"><img src=\u0027imagenes/delete_icon.png\u0027 width=\u002716px\u0027 height=\u002716px\u0027 /></button>';
+    servicioSeleccionadoCCPF_Fac.eliminar = '<button onclick="eliminarCargoCCPF_Fac(' + serviciosSeleccionadosCCPF_Fac.length + ');" class="btnEliminarCargoCCPF_Fac"><img src=\u0027resources/imagenes/delete_icon.png\u0027 width=\u002716px\u0027 height=\u002716px\u0027 /></button>';
     serviciosSeleccionadosCCPF_Fac.push(servicioSeleccionadoCCPF_Fac);
     $("#listaCargosNuevosCCPF_Fac").clearGridData();
     $("#listaCargosNuevosCCPF_Fac").jqGrid('setGridParam', {
@@ -422,7 +422,7 @@ function eliminarCargoCCPF_Fac(indice) {
     $("#listaCargosNuevosCCPF_Fac").clearGridData();
     //actualizar indice de eliminar actividades
     for (var i = 0; i < serviciosSeleccionadosCCPF_Fac.length; i++) {
-        serviciosSeleccionadosCCPF_Fac[i].eliminar = ('<button onclick="eliminarCargoCCPF_Fac(' + i + ');" class="btnEliminarCargoCCPF_Fac"><img src=\u0027imagenes/delete_icon.png\u0027 width=\u002716px\u0027 height=\u002716px\u0027 /></button>');
+        serviciosSeleccionadosCCPF_Fac[i].eliminar = ('<button onclick="eliminarCargoCCPF_Fac(' + i + ');" class="btnEliminarCargoCCPF_Fac"><img src=\u0027resources/imagenes/delete_icon.png\u0027 width=\u002716px\u0027 height=\u002716px\u0027 /></button>');
     }
     $("#listaCargosNuevosCCPF_Fac").setDataJQrid(serviciosSeleccionadosCCPF_Fac);
     $("#listaCargosNuevosCCPF_Fac").trigger('reloadGrid');

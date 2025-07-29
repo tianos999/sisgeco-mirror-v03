@@ -9,7 +9,7 @@ function crearTablaMSCDD_Fac(){
         width:350,                
         rowNum: 5,
         rowList: [5,10],
-        colNames:['Diametro','Valor Asignado','<img src=\u0027imagenes/edit.gif\u0027/>','<img src=\u0027imagenes/delete_icon.png\u0027/>'],
+        colNames:['Diametro','Valor Asignado','<img src=\u0027imagenes/edit.gif\u0027/>','<img src=\u0027resources/imagenes/delete_icon.png\u0027/>'],
         colModel:[            
         {
             name:'diametro',

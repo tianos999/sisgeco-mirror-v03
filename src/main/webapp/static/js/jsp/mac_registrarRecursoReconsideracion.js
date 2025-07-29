@@ -279,7 +279,7 @@ function agregarPruebaRRR_Mac() {
 
     var data = $(listaPruebasRRR_Mac).getGridParam('data');
     var nextIndex = 1 + data.length;
-    var btnEliminar = "<button class=\u0027btnatend\u0027 type=\u0027button\u0027 onclick='delPruebaRRR_Mac(" + nextIndex + ")' ><img src=\u0027imagenes/delete_icon.png\u0027 width=\u002716px\u0027 height=\u002716px\u0027 /></button>";
+    var btnEliminar = "<button class=\u0027btnatend\u0027 type=\u0027button\u0027 onclick='delPruebaRRR_Mac(" + nextIndex + ")' ><img src=\u0027resources/imagenes/delete_icon.png\u0027 width=\u002716px\u0027 height=\u002716px\u0027 /></button>";
     var obj = {
         id: nextIndex,
         descripcion: prueba.toUpperCase(),
@@ -715,7 +715,7 @@ function llenarTablaRRR_Mac(recibos) {
         recibos[i].estado = recibos[i].descEstadoReciboT;
         recibos[i].periodoFact = recibos[i].anioFacturacion + "-" + (recibos[i].mesFacturacion < 10 ? "0" + recibos[i].mesFacturacion : recibos[i].mesFacturacion);
         recibos[i].estadoOriginal = recibos[i].descEstadoOriginalReciboT;
-        //VolumenFacturado se agrega automáticamente por tener mismo nombre atributo y columna
+        //VolumenFacturado se agrega automï¿½ticamente por tener mismo nombre atributo y columna
     }
     var cant = recibos.length - 1;
     $(tablaRecibosRRR_Mac).setDataJQrid(recibos);

@@ -158,7 +158,7 @@ function crearTablaZonaGPLAgua_Cob(){
         heigth:125,
         rowNum: 10,
         rowList: [5,10],
-        colNames:['N&deg;','Tipo','Descripcion Zona','<img src=\u0027imagenes/delete_icon.png\u0027/>'],
+        colNames:['N&deg;','Tipo','Descripcion Zona','<img src=\u0027resources/imagenes/delete_icon.png\u0027/>'],
         colModel:[
         {
             name:'id',
@@ -370,7 +370,7 @@ function llenarZonasGPLAgua_Cob(idZona){
     arrayZona.id=$("#txtNumZonaGPLAgua_Cob").val();
     arrayZona.tipoZona= $("#txtTipoZonaGPLAgua_Cob").val();
     arrayZona.descZona=$("#txtDescZonaGPLAgua_Cob").val();    
-    arrayZona.btnEliminar="<button class=\u0027btnatend\u0027 type=\u0027button\u0027 id='btn_tbm_'"+arrayZona.id+" class='btnTr'onclick='eliminarRegistroTablaGPLAgua_Cob(\u0022"+arrayZona.id+"\u0022,\u0022listZonasGPLAgua_Cob\u0022)' ><img src=\u0027imagenes/delete_icon.png\u0027/></button>";
+    arrayZona.btnEliminar="<button class=\u0027btnatend\u0027 type=\u0027button\u0027 id='btn_tbm_'"+arrayZona.id+" class='btnTr'onclick='eliminarRegistroTablaGPLAgua_Cob(\u0022"+arrayZona.id+"\u0022,\u0022listZonasGPLAgua_Cob\u0022)' ><img src=\u0027resources/imagenes/delete_icon.png\u0027/></button>";
     $("#listZonasGPLAgua_Cob").addRowData( arrayZona.id,arrayZona,"last");
     //$("#listZonasGPLAgua_Cob").addRowData($("#listServiciosISS_Mac").getGridParam('records'),tbServicio,"last");
     $("#listZonasGPLAgua_Cob").trigger('reloadGrid');

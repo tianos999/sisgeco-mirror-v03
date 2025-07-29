@@ -154,7 +154,7 @@ function asignarAGM_Cat(){
 }
 
 function addSuministroAGM_Cat(suministro){
-    suministro.btnEliminar="<button class=\u0027btnatend\u0027 type=\u0027button\u0027 id='btnDelAGM_Mac'"+suministro.id+" onclick='delSuministroAGM_Cat("+suministro.id+")' ><img src=\u0027imagenes/delete_icon.png\u0027 width=\u002716px\u0027 height=\u002716px\u0027 /></button>";
+    suministro.btnEliminar="<button class=\u0027btnatend\u0027 type=\u0027button\u0027 id='btnDelAGM_Mac'"+suministro.id+" onclick='delSuministroAGM_Cat("+suministro.id+")' ><img src=\u0027resources/imagenes/delete_icon.png\u0027 width=\u002716px\u0027 height=\u002716px\u0027 /></button>";
     $("#listAGM_Cat").addRowData(0,suministro,"first");
     $("#listAGM_Cat").trigger('reloadGrid');
     $("#btnAsignarAGM_Cat").button("option","disabled",false);                     
@@ -184,7 +184,7 @@ function crearComponentesAGM_Cat(){
         heigth:125,
         rowNum: 10,
         rowList: [5,10],
-        colNames:['N&deg; Inscripci&oacute;n','Cliente','N&deg;Grupo','Grupo','<img src=\u0027imagenes/delete_icon.png\u0027/>'],
+        colNames:['N&deg; Inscripci&oacute;n','Cliente','N&deg;Grupo','Grupo','<img src=\u0027resources/imagenes/delete_icon.png\u0027/>'],
         colModel:[
         {
             name:'id',

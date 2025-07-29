@@ -956,7 +956,6 @@ public class ServicioListas {
     }
   }
 
-  //<editor-fold defaultstate="collapsed" desc="busqueda ot area prov dist">
   public TbObjetoTipo buscarOTArea(String idArea) {
     TbObjetoTipo area = new TbObjetoTipo();
     List<TbObjetoTipo> lista = listaTipoAreaSolicitud.getLista();
@@ -1005,7 +1004,6 @@ public class ServicioListas {
     }
     return tbProvincia;
   }
-  //</editor-fold>
 
   public TbObjetoTipo getSistemaOT(String idSistema) {
     TbObjetoTipo tbObjetoTipo = null;
@@ -1016,7 +1014,6 @@ public class ServicioListas {
     return tbObjetoTipo;
   }
 
-  //<editor-fold defaultstate="collapsed" desc="get lista no objetos">
   public List<TbCategoria> getListaCategoria() {
     return listaCategoria;
   }

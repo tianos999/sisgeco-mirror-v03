@@ -203,7 +203,7 @@ function buscarFactibilidadGOR_Mac() {
                              //                        });
                              }
                              else */if (generaPresupuesto == '1') {
-                                //habilitar las pestañas respectivas para los presupuestos
+                                //habilitar las pestaï¿½as respectivas para los presupuestos
                                 if (datar.motivoNoGeneraPresupuestoAgua.length === 0) {
                                     habilitarComponentesTabAgua(true);
                                     $("#hddSiGeneraPresupuestoAguaGOR_Mac").val("1");//1 Si genera presupuesto
@@ -454,7 +454,7 @@ function cargaTablaServiciosGOR_Mac(divTabla, nombreTabla, tipoServicio) {
         width: 630,
         rowNum: 5,
         rowList: [5, 10, 15],
-        colNames: ['ID SERV', 'SERVICIO', 'PAGO', 'CANTIDAD', 'UNIDAD', 'PRECIO', 'MONTO SIN. IGV', 'TIPO SERV.', 'ID TIPO SERV.', "<img src=\u0027imagenes/delete_icon.png\u0027/>", "TIPO CONEX."],
+        colNames: ['ID SERV', 'SERVICIO', 'PAGO', 'CANTIDAD', 'UNIDAD', 'PRECIO', 'MONTO SIN. IGV', 'TIPO SERV.', 'ID TIPO SERV.', "<img src=\u0027resources/imagenes/delete_icon.png\u0027/>", "TIPO CONEX."],
         colModel: [
             {
                 name: 'id',
@@ -629,7 +629,7 @@ function agregarServicioGOR_Mac(tipoServicio, listaServicios, listaTipoServicio)
             tbServicio.precio = (esServicioConexionEndogena || isServConCosto) ? $(txtPrecioUnit).val() : tbServicio.precio;
             var precioSinIgv = redondea(tbServicio.precio * parseFloat($(txtCantidad).val()), 2);
             tbServicio.precioSinIgv = precioSinIgv;
-            tbServicio.btnEliminar = "<button class=\u0027btnatend\u0027 type=\u0027button\u0027 id='btn_tbm_'" + tbServicio.id + " class='btnTr'onclick='eliminarRegistroTablaGOR_Mac(\u0022" + tbServicio.id + "\u0022,\u0022" + idTabla + "\u0022,\u0022" + txtTotal + "\u0022)' ><img src=\u0027imagenes/delete_icon.png\u0027/></button>";
+            tbServicio.btnEliminar = "<button class=\u0027btnatend\u0027 type=\u0027button\u0027 id='btn_tbm_'" + tbServicio.id + " class='btnTr'onclick='eliminarRegistroTablaGOR_Mac(\u0022" + tbServicio.id + "\u0022,\u0022" + idTabla + "\u0022,\u0022" + txtTotal + "\u0022)' ><img src=\u0027resources/imagenes/delete_icon.png\u0027/></button>";
             tbServicio.tConexion = tipoServicio;
             $(idTabla).addRowData($(idTabla).getGridParam('records'), tbServicio, "last");
             $(idTabla).setGridParam({
@@ -685,7 +685,7 @@ function conviertePresupuestoTablaGOR_Mac(tipoServicio, listaTipoServicio, itemP
     var precioSinIgv = redondea(itemPresupuesto.precioTotal, 2);
     tbServicio.precioSinIgv = precioSinIgv;
     if (itemPresupuesto.permiteEliminar) {
-        tbServicio.btnEliminar = "<button class=\u0027btnatend\u0027 type=\u0027button\u0027 id='btn_tbm_'" + tbServicio.id + " class='btnTr'onclick='eliminarRegistroTablaGOR_Mac(\u0022" + tbServicio.id + "\u0022,\u0022" + idTabla + "\u0022,\u0022" + txtTotal + "\u0022)' ><img src=\u0027imagenes/delete_icon.png\u0027/></button>";
+        tbServicio.btnEliminar = "<button class=\u0027btnatend\u0027 type=\u0027button\u0027 id='btn_tbm_'" + tbServicio.id + " class='btnTr'onclick='eliminarRegistroTablaGOR_Mac(\u0022" + tbServicio.id + "\u0022,\u0022" + idTabla + "\u0022,\u0022" + txtTotal + "\u0022)' ><img src=\u0027resources/imagenes/delete_icon.png\u0027/></button>";
     } else {
         tbServicio.btnEliminar = "";
     }

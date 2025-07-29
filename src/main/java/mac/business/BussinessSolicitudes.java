@@ -3657,7 +3657,9 @@ public class BussinessSolicitudes implements BussinessSolicitudesLocal {
 	@Override
 	public void validandoCierreOficinaDeRecaudacion(Session s, int idProvincia, int idDistrito) throws Exception {
 		TbDistrito tbDistrito = s.createNamedQuery("TbDistrito.findByIdProvinciaIdDistrito", TbDistrito.class)
-				.setParameter("idProvincia", idProvincia).setParameter("idDistrito", idDistrito).getSingleResult();
+			.setParameter("idProvincia", idProvincia)
+			.setParameter("idDistrito", idDistrito)
+			.getSingleResult();
 
 		if (tbDistrito == null) {
 			throw new ExceptionComercial("DISTRITO NO ENCONTRADO");

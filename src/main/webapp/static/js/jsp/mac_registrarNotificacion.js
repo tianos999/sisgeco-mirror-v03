@@ -401,7 +401,7 @@ function buscarDatosDocumentoNotificar() {
     ajaxGeneral("buscarDatosDocumentoNotificar.htm", {
         idTipoDocumentoNotificarT: $("#txtIdTipoDocumentoNotificarTRN_Mac").val(), //$("#rdReclamoRN_Mac").is(":checked")?1:2,
         numDocumento: $("#txtNumDocumentoRN_Mac").val(),
-        caso: 2 // caso 1: autorizar edición, caso 2: registrar notificacion
+        caso: 2 // caso 1: autorizar ediciï¿½n, caso 2: registrar notificacion
     }, function () {
         limpiarDatosRN_Mac();
         setMensaje("#mensajeRN_Mac", "BUSCANDO...", 1);
@@ -512,7 +512,7 @@ function registrarNotificacionRN_Mac(){
         ejecutarSuccessDefault(datar, function(mensaje,datare){            
             exito = true;
             adcoui("#btnImprimirCedulaNotificacionRN_Mac", true);
-            //if($("#txtHFlagNotificacionEnSedeRN_Mac").val() === "true") adcoui("#btnImprimirCedulaNotificacionRN_Mac", true); No solo las noitifaciones en sede se podrán imprimir
+            //if($("#txtHFlagNotificacionEnSedeRN_Mac").val() === "true") adcoui("#btnImprimirCedulaNotificacionRN_Mac", true); No solo las noitifaciones en sede se podrï¿½n imprimir
             $("#mensajeRN_Mac").html(mensaje);
         },function(mensaje){
             $("#mensajeRN_Mac").html(mensaje);
@@ -540,7 +540,7 @@ function crearTablaNotificaciones() {
         rowNum: 10,
         rowList: [10, 20, 30],
         caption: "LISTA DE NOTIFICACIONES",
-        colNames: ['Id', 'N\xBA', 'Sede', 'Predio desocupado', 'Predio equivocado', 'Predio inexistente', 'Fecha', 'Hora', 'Id Usu Not.', 'Nom. Usu. Not.', 'Id Tipo Not.', 'Tipo Not.', 'Id Tipo Filiacion', 'Tipo Filiacion', 'Id Tipo documento', 'Id Cli. Rec.', 'Nom. Cli. Rec.', 'Num. Ced. Not.', 'Car. Fachada', 'N° suministro energia electrica', 'Obs.', 'Fecha Prog.', 'Hora Prog.', 'Eli.'],
+        colNames: ['Id', 'N\xBA', 'Sede', 'Predio desocupado', 'Predio equivocado', 'Predio inexistente', 'Fecha', 'Hora', 'Id Usu Not.', 'Nom. Usu. Not.', 'Id Tipo Not.', 'Tipo Not.', 'Id Tipo Filiacion', 'Tipo Filiacion', 'Id Tipo documento', 'Id Cli. Rec.', 'Nom. Cli. Rec.', 'Num. Ced. Not.', 'Car. Fachada', 'Nï¿½ suministro energia electrica', 'Obs.', 'Fecha Prog.', 'Hora Prog.', 'Eli.'],
         colModel: [
             {
                 name: 'id',
@@ -844,7 +844,7 @@ function agregarNotificacionResolucion() {
     
     var data = $("#tablaNotificacionesRN_Mac").getGridParam('data');        
     var nextIndex = 1+data.length;
-    var btnEliminar="<button id='btnEliminarNotificacion"+nextIndex+"RN_Mac' class=\u0027btnatend\u0027 type=\u0027button\u0027 onclick='eliminarNotificacionResolucionRN_Mac("+nextIndex+")' ><img src=\u0027imagenes/delete_icon.png\u0027 width=\u002716px\u0027 height=\u002716px\u0027 /></button>";
+    var btnEliminar="<button id='btnEliminarNotificacion"+nextIndex+"RN_Mac' class=\u0027btnatend\u0027 type=\u0027button\u0027 onclick='eliminarNotificacionResolucionRN_Mac("+nextIndex+")' ><img src=\u0027resources/imagenes/delete_icon.png\u0027 width=\u002716px\u0027 height=\u002716px\u0027 /></button>";
     var flagNotificacionSede="<input id='chkFlagNotificadoSede"+nextIndex+"RN_Mac' type='checkbox' "+ ($("#chkFlagNotificacionEnSedeRN_Mac").is(":checked")?"checked='checked'":"") +" disabled='true'>";
     var flagPredioDesocupado="<input id='chkFlagPredioDesocupado"+nextIndex+"RN_Mac' type='checkbox' "+ ($("#chkFlagPredioDesocupadoRN_Mac").is(":checked")?"checked='checked'":"") +" disabled='true'>";
     var flagPredioEquivocado="<input id='chkFlagPredioEquivocado"+nextIndex+"RN_Mac' type='checkbox' "+ ($("#chkFlagPredioEquivocadoRN_Mac").is(":checked")?"checked='checked'":"") +" disabled='true'>";
@@ -889,7 +889,7 @@ function eliminarNotificacionResolucionRN_Mac(id){
     var notificaciones = $("#tablaNotificacionesRN_Mac").getGridParam('data');
     for(var i in notificaciones){
         notificaciones[i].numero_visita= 1 + parseInt(i);
-        notificaciones[i].eliminar = "<button id='btnEliminarNotificacion"+ (1 + parseInt(i))+"RN_Mac' class=\u0027btnatend\u0027 type=\u0027button\u0027 onclick='eliminarNotificacionResolucionRN_Mac("+(1 + parseInt(i))+")' ><img src=\u0027imagenes/delete_icon.png\u0027 width=\u002716px\u0027 height=\u002716px\u0027 /></button>";
+        notificaciones[i].eliminar = "<button id='btnEliminarNotificacion"+ (1 + parseInt(i))+"RN_Mac' class=\u0027btnatend\u0027 type=\u0027button\u0027 onclick='eliminarNotificacionResolucionRN_Mac("+(1 + parseInt(i))+")' ><img src=\u0027resources/imagenes/delete_icon.png\u0027 width=\u002716px\u0027 height=\u002716px\u0027 /></button>";
     }
     $("#tablaNotificacionesRN_Mac").jqGrid('setGridParam', { data: notificaciones });
     $("#tablaNotificacionesRN_Mac").trigger('reloadGrid');
@@ -1035,7 +1035,7 @@ function llenarTablaNotificacionesRN_Mac(notificaciones){
         }
         notificaciones[i].des_tipo_entrega_notificacion_resolucion_t = asignarDescripcionAutocompletablePorId("#txtIdTipoEntregaNotificacionRN_Mac", notificaciones[i].id_tipo_entrega_notificacion_t);
         notificaciones[i].flag_notificacion_sede = "<input type='checkbox' " + (notificaciones[i].flag_notificacion_sede ? "checked='checked'" : "") + " disabled='true'>";
-        notificaciones[i].eliminar = "<button class=\u0027btnatend\u0027 type=\u0027button\u0027 disabled= 'true' onclick='eliminarNotificacionResolucionRN_Mac(" + (notificaciones[i].id) + ")' ><img src=\u0027imagenes/delete_icon.png\u0027 width=\u002716px\u0027 height=\u002716px\u0027 /></button>";
+        notificaciones[i].eliminar = "<button class=\u0027btnatend\u0027 type=\u0027button\u0027 disabled= 'true' onclick='eliminarNotificacionResolucionRN_Mac(" + (notificaciones[i].id) + ")' ><img src=\u0027resources/imagenes/delete_icon.png\u0027 width=\u002716px\u0027 height=\u002716px\u0027 /></button>";
         if (notificaciones[i].flag_notificacion_sede)
             $("#txtHFlagEnSedeRN_Mac").val(true);
     }
@@ -1189,9 +1189,9 @@ function cargarListaTipoEntregaNotificacionRN_Mac(posicionInicialArreglo, posici
 }
 
 function imprimirCedulaRN_Mac(){    
-    $.download('imprimirCedulaNotificacion.htm','filename=reporte&format=pdf&idTipoDocumentoNotificarT='+$("#txtHIdTipoDocumentoNotificarTRN_Mac").val()+"&idCorrDocumentoNotificarT=" + $("#txtHIdCorrDocumentoNotificarTRN_Mac").val() + "&duplicado=false","btnImprimirCedulaNotificacionRN_Mac","mensajeRN_Mac","IMPRIMIENDO CÉDULA DE NOTIFICACIÓN...","FORMATO IMPRESO CORRECTAMENTE", "OCURRIO UN ERROR");    
+    $.download('imprimirCedulaNotificacion.htm','filename=reporte&format=pdf&idTipoDocumentoNotificarT='+$("#txtHIdTipoDocumentoNotificarTRN_Mac").val()+"&idCorrDocumentoNotificarT=" + $("#txtHIdCorrDocumentoNotificarTRN_Mac").val() + "&duplicado=false","btnImprimirCedulaNotificacionRN_Mac","mensajeRN_Mac","IMPRIMIENDO Cï¿½DULA DE NOTIFICACIï¿½N...","FORMATO IMPRESO CORRECTAMENTE", "OCURRIO UN ERROR");    
 }
 
 function imprimirDocumentoNotificacoRN_Mac(){    
-    $.download('imprimirDocumentoNotificado.htm','filename=reporte&format=pdf&idTipoDocumentoNotificarT='+$("#txtHIdTipoDocumentoNotificarTRN_Mac").val()+"&idCorrDocumentoNotificarT=" + $("#txtHIdCorrDocumentoNotificarTRN_Mac").val(),"btnImprimirCedulaNotificacionRN_Mac","mensajeRN_Mac","IMPRIMIENDO CÉDULA DE NOTIFICACIÓN...","FORMATO IMPRESO CORRECTAMENTE", "OCURRIO UN ERROR");    
+    $.download('imprimirDocumentoNotificado.htm','filename=reporte&format=pdf&idTipoDocumentoNotificarT='+$("#txtHIdTipoDocumentoNotificarTRN_Mac").val()+"&idCorrDocumentoNotificarT=" + $("#txtHIdCorrDocumentoNotificarTRN_Mac").val(),"btnImprimirCedulaNotificacionRN_Mac","mensajeRN_Mac","IMPRIMIENDO Cï¿½DULA DE NOTIFICACIï¿½N...","FORMATO IMPRESO CORRECTAMENTE", "OCURRIO UN ERROR");    
 }

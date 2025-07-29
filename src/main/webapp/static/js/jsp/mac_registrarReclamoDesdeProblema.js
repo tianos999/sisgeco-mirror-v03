@@ -524,7 +524,7 @@ function agregarPruebaRRDP_Mac(){
     
     var data = $(tablaPruebasRRDP_Mac).getGridParam('data');    
     var nextIndex = 1+data.length;
-    var btnEliminar="<button class=\u0027btnatend\u0027 type=\u0027button\u0027 onclick='delPruebaRRDP_Mac("+nextIndex+")' ><img src=\u0027imagenes/delete_icon.png\u0027 width=\u002716px\u0027 height=\u002716px\u0027 /></button>";
+    var btnEliminar="<button class=\u0027btnatend\u0027 type=\u0027button\u0027 onclick='delPruebaRRDP_Mac("+nextIndex+")' ><img src=\u0027resources/imagenes/delete_icon.png\u0027 width=\u002716px\u0027 height=\u002716px\u0027 /></button>";
     var obj = {
         id:nextIndex,
         descripcion:prueba.toUpperCase(),
@@ -639,7 +639,7 @@ function verificarDatosRRDP_Mac(){
         return;
     }
     //if($("#rdoRelativoFactu_RRI").is(":checked")){
-    //SE COMENTA PORQUE SE ASUME QUE NO HABRÁN RECIBOS.
+    //SE COMENTA PORQUE SE ASUME QUE NO HABRï¿½N RECIBOS.
 //    if($("#txtIdTipoProblema_RRDPI_Mac").val() === TIPO_PROBLEMA_RECLAMO.COMERCIAL_RF){
 //        var tieneSeleccionados = tieneElementosSeleccRRDP_Mac();
 //        if(tieneSeleccionados == false){
@@ -846,7 +846,7 @@ function agregarPruebaRRPD_Mac(){
     
     var data = $(tablaPruebasRRPD_Mac).getGridParam('data');    
     var nextIndex = 1+data.length;
-    var btnEliminar="<button class=\u0027btnatend\u0027 type=\u0027button\u0027 onclick='delPruebaRRPD_Mac("+nextIndex+")' ><img src=\u0027imagenes/delete_icon.png\u0027 width=\u002716px\u0027 height=\u002716px\u0027 /></button>";
+    var btnEliminar="<button class=\u0027btnatend\u0027 type=\u0027button\u0027 onclick='delPruebaRRPD_Mac("+nextIndex+")' ><img src=\u0027resources/imagenes/delete_icon.png\u0027 width=\u002716px\u0027 height=\u002716px\u0027 /></button>";
     var obj = {
         id:nextIndex,
         descripcion:prueba.toUpperCase(),

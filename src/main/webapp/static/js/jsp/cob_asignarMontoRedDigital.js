@@ -43,7 +43,7 @@ var tablaRedDigitalOtraRDRD_Con = [];
 var tablaRecibosRedDigitalOtraDia_RDRD_Con = [];
 var tablaRecibosRedDigitalOtraNoche_RDRD_Con = [];
 
-//funcion que se ejecutar al dar clic en cada pestaña
+//funcion que se ejecutar al dar clic en cada pestaï¿½a
 function cargarSeleccionPestanaRDRD_Con(idPestana) {
     $("#formularioEdicionMontosRDRD_Con").hide();
     $("#btnGuardarMontoRedDigitalRDRD_Con").hide();
@@ -191,7 +191,7 @@ function cargarMontosTablasRDRD_Con(datos) {//Ok
         switch (datos[i].idTipoPago) {
             case 17://RED DIGITAL
                 objeto.indice = indiceRedDigital++;
-                objeto.editar = (objeto.agregado ? '<button onclick="cargarEliminarMontoTarjetaRDRD_Con(' + objeto.indice + ',' + objeto.idTipoPago + ');" class="btnEliminarMontoTarjetaRDRD_Con" title="Eliminar datos guardados"><img src=\u0027imagenes/delete_icon.png\u0027 width=\u002716px\u0027 height=\u002716px\u0027 /> </button><button onclick="imprimirMontoTarjetaRDRD_Con(\'' + objeto.fecha + '\',' + objeto.idLocalidad + ',' + objeto.idTipoPago + ',' + objeto.idGrupo + ');" class="btnImprimirMontoTarjetaRDRD_Con" title="Ver datos guardados" ><img src=\u0027imagenes/print_icon.png\u0027 width=\u002716px\u0027 height=\u002716px\u0027 /></button>' : '<button onclick="editarMontoTarjetaRDRD_Con(' + objeto.indice + ',' + objeto.idTipoPago + ');" class="btnEditarMontoTarjetaRDRD_Con" title="Clic para ingresar datos" ><img src=\u0027imagenes/agregar.png\u0027 width=\u002716px\u0027 height=\u002716px\u0027 /></button>');
+                objeto.editar = (objeto.agregado ? '<button onclick="cargarEliminarMontoTarjetaRDRD_Con(' + objeto.indice + ',' + objeto.idTipoPago + ');" class="btnEliminarMontoTarjetaRDRD_Con" title="Eliminar datos guardados"><img src=\u0027resources/imagenes/delete_icon.png\u0027 width=\u002716px\u0027 height=\u002716px\u0027 /> </button><button onclick="imprimirMontoTarjetaRDRD_Con(\'' + objeto.fecha + '\',' + objeto.idLocalidad + ',' + objeto.idTipoPago + ',' + objeto.idGrupo + ');" class="btnImprimirMontoTarjetaRDRD_Con" title="Ver datos guardados" ><img src=\u0027imagenes/print_icon.png\u0027 width=\u002716px\u0027 height=\u002716px\u0027 /></button>' : '<button onclick="editarMontoTarjetaRDRD_Con(' + objeto.indice + ',' + objeto.idTipoPago + ');" class="btnEditarMontoTarjetaRDRD_Con" title="Clic para ingresar datos" ><img src=\u0027imagenes/agregar.png\u0027 width=\u002716px\u0027 height=\u002716px\u0027 /></button>');
                 tablaRedDigitalRDRD_Con.push(objeto);
                 var objetoRDOtra = clonarObjeto(objeto);
                 //Para RED DIGITAL OTRO
@@ -238,7 +238,7 @@ function limpiarCamposMontosRDRD_Con() {
     $("#txtDescGrupoRecaudadorRDRD_Con").val("");
 }
 
-//Para tabla primera pestaña
+//Para tabla primera pestaï¿½a
 function crearTablaRedDigitalRDRD_Con(idTabla) {
     $("#" + idTabla).jqGrid({
         datatype: 'local',
@@ -330,7 +330,7 @@ function crearTablaRedDigitalRDRD_Con(idTabla) {
     });
 }
 
-// Para primera tabla segunda pestaña
+// Para primera tabla segunda pestaï¿½a
 function crearTablaRedDigitalOtraRDRD_Con(idTabla) {
     $("#" + idTabla).jqGrid({
         datatype: 'local',
@@ -415,7 +415,7 @@ function crearTablaRedDigitalOtraRDRD_Con(idTabla) {
     });
 }
 
-//Para segunda tabla segunda pestaña
+//Para segunda tabla segunda pestaï¿½a
 function crearTablaRedDigitalOtra_DiaRDRD_Con(idTabla) {
     $("#" + idTabla).jqGrid({
         datatype: 'local',
@@ -497,7 +497,7 @@ function crearTablaRedDigitalOtra_DiaRDRD_Con(idTabla) {
     $.addFuncBuscar("#" + idTabla);
 }
 
-// Para tercera tabla segunda pestaña
+// Para tercera tabla segunda pestaï¿½a
 function crearTablaRedDigitalOtra_NocheRDRD_Con(idTabla) {
     $("#" + idTabla).jqGrid({
         datatype: 'local',

@@ -227,7 +227,7 @@ function llenarTablaNotificacionesAsignadas_NPCU_Seg(data) {
             data[i].observacion = "";
         }
         data[i].descripcion = buscarDescripcionDeListaById(listaTipoNotificaciones, data[i].idTipoNotificacion);
-        data[i].opcion = '<button onclick="quitarTipoNotificacionNPCU_Seg(' + data[i].idTipoNotificacion + ');" class="btnEliminarNPCU_Seg"><img src=\u0027imagenes/delete_icon.png\u0027 width=\u002716px\u0027 height=\u002716px\u0027 /></button>';
+        data[i].opcion = '<button onclick="quitarTipoNotificacionNPCU_Seg(' + data[i].idTipoNotificacion + ');" class="btnEliminarNPCU_Seg"><img src=\u0027resources/imagenes/delete_icon.png\u0027 width=\u002716px\u0027 height=\u002716px\u0027 /></button>';
     }
     arrayTipoNotificacionesNPCU_Seg = data.slice(0);
     $("#tablaNPCU_Seg").jqGrid('setGridParam', {
