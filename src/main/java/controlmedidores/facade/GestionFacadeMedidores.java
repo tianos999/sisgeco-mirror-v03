@@ -81,33 +81,42 @@ import to.TO_VerificacionMedidor;
 
 @Service
 public class GestionFacadeMedidores implements GestionFacadeMedidoresRemote {
-
-  private PlanMantenimientoBusinessLocal planMantenimientoBusinessLocal;
-  private AdministrarMedidorBusinessLocal administrarMedidorBusinessLocal;
-  private BeanBindingBusinessLocal beanBindingBusinessLocal;
-  private MantenimientoParametrosBusinessLocal mantenimientoParametrosBusinessLocal;
-  private MantenimientoTablasTipoBusinessLocal mantenimientoTablasTipoBusinessLocal;
-  private ConsultaTipoBusinessLocal consultaTipoBusinessLocal;
-  private ReporteBusinessLocal reporteBusinessLocal;
-  private GenerarEstadisticaConsumoBusinessLocal generarEstadisticaConsumoBusinessLocal;
-  private GenerarArchivosBusinessLocal generarArchivosBusinessLocal;
-  private ModeloMarcaBusinessLocal modeloMarcaBusinessLocal;
-  private AdministrarAlertasDAO administrarAlertasDAO;
-
-  // Add business logic below. (Right-click in editor and choose
-  // "Insert Code > Add Business Method")
-  private static Logger verlog = LoggerFactory.getLogger(GestionFacadeMedidores.class);
-
-  @Override
-  public List<TbModeloMarca> buscarModeloMarcaAll() throws Exception {
-    return modeloMarcaBusinessLocal.buscarModeloMarcaAll();
-  }
-
-  @Override
-  public List<TableBeanBinding_MantenimientoMedidor> buscarListaMantenimientoMedidor(
-      TbMedidor tbMedidor, TbMovimientoMedidor tbMovimientoMedidor) throws Exception {
-    return beanBindingBusinessLocal.buscarListaMantenimientoMedidor(tbMedidor, tbMovimientoMedidor);
-  }
+	
+	private static Logger verlog = LoggerFactory.getLogger(GestionFacadeMedidores.class);
+	
+	@Autowired
+	private PlanMantenimientoBusinessLocal planMantenimientoBusinessLocal;
+	@Autowired
+	private AdministrarMedidorBusinessLocal administrarMedidorBusinessLocal;
+	@Autowired
+	private BeanBindingBusinessLocal beanBindingBusinessLocal;
+	@Autowired
+	private MantenimientoParametrosBusinessLocal mantenimientoParametrosBusinessLocal;
+	@Autowired
+	private MantenimientoTablasTipoBusinessLocal mantenimientoTablasTipoBusinessLocal;
+	@Autowired
+	private ConsultaTipoBusinessLocal consultaTipoBusinessLocal;
+	@Autowired
+	private ReporteBusinessLocal reporteBusinessLocal;
+	@Autowired
+	private GenerarEstadisticaConsumoBusinessLocal generarEstadisticaConsumoBusinessLocal;
+	@Autowired
+	private GenerarArchivosBusinessLocal generarArchivosBusinessLocal;
+	@Autowired
+	private ModeloMarcaBusinessLocal modeloMarcaBusinessLocal;
+	@Autowired
+	private AdministrarAlertasDAO administrarAlertasDAO;
+	
+	@Override
+	public List<TbModeloMarca> buscarModeloMarcaAll() throws Exception {
+		return modeloMarcaBusinessLocal.buscarModeloMarcaAll();
+	}
+	
+	@Override
+	public List<TableBeanBinding_MantenimientoMedidor> buscarListaMantenimientoMedidor(
+		TbMedidor tbMedidor, TbMovimientoMedidor tbMovimientoMedidor) throws Exception {
+		return beanBindingBusinessLocal.buscarListaMantenimientoMedidor(tbMedidor, tbMovimientoMedidor);
+	}
 
   @Override
   public List<TableBeanBinding_CabPlanMantenimiento> buscarListaPlanMantenimiento(
@@ -1051,10 +1060,8 @@ public class GestionFacadeMedidores implements GestionFacadeMedidoresRemote {
   }
 
   @Override
-  public List<BeanGestionMedidores> obtenerResumenGestionMedidores(Integer idProvincia,
-      Integer idDistrito, Integer idSector) throws Exception {
-    return administrarMedidorBusinessLocal.obtenerResumenGestionMedidores(idProvincia, idDistrito,
-        idSector);
+  public List<BeanGestionMedidores> obtenerResumenGestionMedidores(Integer idProvincia, Integer idDistrito, Integer idSector) throws Exception {
+    return administrarMedidorBusinessLocal.obtenerResumenGestionMedidores(idProvincia, idDistrito, idSector);
   }
 
   @Override

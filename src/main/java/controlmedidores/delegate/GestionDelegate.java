@@ -96,13 +96,7 @@ public class GestionDelegate implements Serializable {
 	}
 	
 	public void conectarControlMedidores() throws NamingException, ServletException {
-	    try {
-	        if (gestionFacadeRemote == null) {
-	        } else {
-	        }
-	    } catch (Exception e) {
-	        throw new ServletException(e);
-	    }
+		
 	}
 
     /******************REGISTRO BUSINESS***************************/

@@ -1,47 +1,47 @@
-function iniciarGestionMedidores(){
-    crearComponentesGM_CMed();
-    asignarEventosGM_CMed();
-    iniciarGM_CMed();
+function iniciarGestionMedidores() {
+	crearComponentesGM_CMed();
+	asignarEventosGM_CMed();
+	iniciarGM_CMed();
 }
 
-function afterReadyGestionMedidores(){
+function afterReadyGestionMedidores() {
     
 }
 
-function crearComponentesGM_CMed(){
-    $("#btnBuscarGM_CMed").button();
-    estilizaBoton("#btnBuscarGM_CMed", BTN.BUSCAR);        
-    var dataPD = {
-        listaProvincias : datosGM_CMed.listaProvincias,
-        usuarioProvincia: datosGM_CMed.usuarioProvincia,
-        usuarioDistrito:  datosGM_CMed.usuarioDistrito,
-        idCompProvincia : "#txtIdProvinciaGM_CMed",
-        descCompProvincia : "#txtDescProvinciaGM_CMed",
-        idCompDistrito : "#txtIdDistritoGM_CMed",
-        descCompDistrito : "#txtDescDistritoGM_CMed",
-        idCompSiguiente : "#txtIdSectorGM_CMed",
-        booTodos: false,
-        funcionDistrito: funcionAutoComDistritosGM_CMed
-    };    
-    autoSeleccionaProvinciaDistrito(dataPD);
-    crearTablaGestionMedidoresGM_CMed();
+function crearComponentesGM_CMed() {
+	$("#btnBuscarGM_CMed").button();
+	estilizaBoton("#btnBuscarGM_CMed", BTN.BUSCAR);
+	var dataPD = {
+		listaProvincias : datosGM_CMed.listaProvincias,
+		usuarioProvincia: datosGM_CMed.usuarioProvincia,
+		usuarioDistrito:  datosGM_CMed.usuarioDistrito,
+		idCompProvincia : "#txtIdProvinciaGM_CMed",
+		descCompProvincia : "#txtDescProvinciaGM_CMed",
+		idCompDistrito : "#txtIdDistritoGM_CMed",
+		descCompDistrito : "#txtDescDistritoGM_CMed",
+		idCompSiguiente : "#txtIdSectorGM_CMed",
+		booTodos: false,
+		funcionDistrito: funcionAutoComDistritosGM_CMed
+	};
+	autoSeleccionaProvinciaDistrito(dataPD);
+	crearTablaGestionMedidoresGM_CMed();
 }
 
 function asignarEventosGM_CMed(){
-    $("#btnBuscarGM_CMed").click(function(){
-        if(!hayCamposVaciosBusqGM_CMed()){
-            obtenerResumenGestionMedidoresGM_CMed();
-        }
-    });
+	$("#btnBuscarGM_CMed").click(function(){
+		if(!hayCamposVaciosBusqGM_CMed()){
+			obtenerResumenGestionMedidoresGM_CMed();
+		}
+	});
 }
 
 function funcionAutoComDistritosGM_CMed(idProvincia) {
-    return function (idDistrito) {
-        obtenerSectorComercial(idProvincia, idDistrito, "#txtIdSectorGM_CMed", "#txtDescSectorGM_CMed", "#btnBuscarGM_CMed",null,true);
-    };
+	return function (idDistrito) {
+		obtenerSectorComercial(idProvincia, idDistrito, "#txtIdSectorGM_CMed", "#txtDescSectorGM_CMed", "#btnBuscarGM_CMed", null, true);
+	};
 }
 
-function crearTablaGestionMedidoresGM_CMed(){
+function crearTablaGestionMedidoresGM_CMed() {
     $("#tbGestionMedidoresGM_CMed").jqGrid({
         datatype: "local",
         height: 'auto',
@@ -84,114 +84,119 @@ function crearTablaGestionMedidoresGM_CMed(){
     $.addBtnImprimir("#tbGestionMedidoresGM_CMed");
 }
 
-function obtenerResumenGestionMedidoresGM_CMed(){
-    var idProvincia = $("#txtIdProvinciaGM_CMed").val();
-    var idDistrito = $("#txtIdDistritoGM_CMed").val();
-    var idSector = $("#txtIdSectorGM_CMed").val();
-    ajaxGeneral("obtenerResumenGestionMedidores.htm", {
-        idProvincia: idProvincia,
-        idDistrito: idDistrito,
-        idSector: idSector
-    },
-    function() {
-        setMensaje("#mensajeGM_CMed", "BUSCANDO INFORMACI\xD3N. ESPERE POR FAVOR ...", MSG.INFO);
-        $("#tbGestionMedidoresGM_CMed").clearGridData();
-        adcoui("#btnBuscarGM_CMed",false);
-        setCajasOcultasGM_CMed();
-    }, function(datar) {
-        ejecutarSuccessDefault(datar,
-                function(mensaje, data) {
-                    setMensaje("#mensajeGM_CMed", mensaje, MSG.INFO2);                    
-                    llenarTablaGestionMedidoresGM_CMed(JSON.parse(data));
-                }, function(mensaje) {
-                    setMensaje("#mensajeGM_CMed", mensaje, MSG.FRACASO);
-                }, function(mensaje) {
-                    setMensaje("#mensajeGM_CMed", mensaje, MSG.EXCEPTION);                        
-        });
-    }, function() {
-    }, function() {
-        adcoui("#btnBuscarGM_CMed", true);
-    });    
+function obtenerResumenGestionMedidoresGM_CMed() {
+	var idProvincia = $("#txtIdProvinciaGM_CMed").val();
+	var idDistrito = $("#txtIdDistritoGM_CMed").val();
+	var idSector = $("#txtIdSectorGM_CMed").val();
+	
+	ajaxGeneral("obtenerResumenGestionMedidores.htm", {
+		idProvincia: idProvincia,
+		idDistrito: idDistrito,
+		idSector: idSector
+	},
+	function() {
+		setMensaje("#mensajeGM_CMed", "BUSCANDO INFORMACI\xD3N. ESPERE POR FAVOR ...", MSG.INFO);
+		$("#tbGestionMedidoresGM_CMed").clearGridData();
+		adcoui("#btnBuscarGM_CMed",false);
+		setCajasOcultasGM_CMed();
+	}, function(datar) {
+		ejecutarSuccessDefault(datar,
+			function(mensaje, data) {
+				setMensaje("#mensajeGM_CMed", mensaje, MSG.INFO2);
+				llenarTablaGestionMedidoresGM_CMed(JSON.parse(data));
+			}, function(mensaje) {
+				setMensaje("#mensajeGM_CMed", mensaje, MSG.FRACASO);
+			}, function(mensaje) {
+				setMensaje("#mensajeGM_CMed", mensaje, MSG.EXCEPTION);
+			}
+		);
+	}, function() {
+	}, function() {
+		adcoui("#btnBuscarGM_CMed", true);
+	});
 }
 
 function llenarTablaGestionMedidoresGM_CMed(data){
-    $("#tbGestionMedidoresGM_CMed").jqGrid('setGridParam',{
-        data: data
-    });
-    $("#tbGestionMedidoresGM_CMed").trigger('reloadGrid');
+	$("#tbGestionMedidoresGM_CMed").jqGrid('setGridParam', {
+		data: data
+	});
+	$("#tbGestionMedidoresGM_CMed").trigger('reloadGrid');
 }
 
-function hayCamposVaciosBusqGM_CMed(){    
-    var componentes = [{
-        id:"#txtIdProvinciaGM_CMed",
-        descripcion:"PROVINCIA"
-    },{
-        id:"#txtIdDistritoGM_CMed",
-        descripcion:"DISTRITO"
-    },{
-        id:"#txtIdSectorGM_CMed",
-        descripcion:"SECTOR_COMERCIAL"
-    }];
-    var mensaje = evaluarCamposVacios(componentes);
-    if(isNotVacio(mensaje)){
-        setMensaje("#mensajeGM_CMed","CAMPOS FALTANTES: "+mensaje,MSG.FRACASO);
-        return true;
-    }
-    return false;
+function hayCamposVaciosBusqGM_CMed() {
+	var componentes = [{
+	    id:"#txtIdProvinciaGM_CMed",
+	    descripcion:"PROVINCIA"
+	},{
+	    id:"#txtIdDistritoGM_CMed",
+	    descripcion:"DISTRITO"
+	},{
+	    id:"#txtIdSectorGM_CMed",
+	    descripcion:"SECTOR_COMERCIAL"
+	}];
+	
+	var mensaje = evaluarCamposVacios(componentes);
+	
+	if (isNotVacio(mensaje)) {
+		setMensaje("#mensajeGM_CMed","CAMPOS FALTANTES: "+mensaje,MSG.FRACASO);
+		return true;
+	}
+	return false;
 }
 
 function cargarDetalleGestionMedidoresGM_CMed(rowid, iCol, content){
-    if(iCol>1 && content>0){
-        var detalle = $("#tbGestionMedidoresGM_CMed").getRowData(rowid);
-        var title = "";
-        switch (iCol){
-            case 2:
-                title = "CONEXIONES ACTIVAS CON MEDIDOR OPERATIVO HASTA 5 A\xD1OS";
-                break;
-            case 3:
-                title = "CONEXIONES ACTIVAS CON MEDIDOR OPERATIVO M\xC1S DE 5 A\xD1OS";
-                break;
-            case 4:
-                title = "CONEXIONES ACTIVAS CON MEDIDOR AVERIADO HASTA 1 A\xD1O";
-                break;
-            case 5:
-                title = "CONEXIONES ACTIVAS CON MEDIDOR AVERIADO M\xC1S DE 1 A\xD1O";
-                break;
-            case 6:
-                title = "CONEXIONES ACTIVAS SIN MEDIDOR";
-                break;
-            case 7:
-                title = "CONEXIONES CORTADAS CON MEDIDOR OPERATIVO HASTA 5 A\xD1OS";
-                break;
-            case 8:
-                title = "CONEXIONES CORTADAS CON MEDIDOR OPERATIVO M\xC1S DE 5 A\xD1OS";
-                break;
-            case 9:
-                title = "CONEXIONES CORTADAS CON MEDIDOR AVERIADO HASTA 1 A\xD1O";
-                break;
-            case 10:
-                title = "CONEXIONES CORTADAS CON MEDIDOR AVERIADO M\xC1S DE 1 A\xD1O";
-                break;
-            case 11:
-                title = "CONEXIONES CORTADAS SIN MEDIDOR";
-                break;
-        }
-        cargaDinamicoComercial($("#idFlujoGM_CMed").val(),"detallar", "#divGestionMedidoresGM_CMed", {
-            title: title,
-            idProvinciaBusq: $("#txtHIdProvinciaBusqGM_CMed").val(),
-            idDistritoBusq: $("#txtHIdDistritoBusqGM_CMed").val(),
-            idSectorBusq: $("#txtHIdSectorBusqGM_CMed").val(),
-            descProvincia: detalle.descProvincia,
-            descDistrito: detalle.descDistrito,
-            idSector: detalle.idSector,
-            descSector: detalle.descSector,
-            idCategoria: detalle.idCategoria,
-            descCategoria: detalle.idCategoria === '-1' ? 'TODAS CATEGOR\xEDAS' : detalle.descCategoria,
-            idFiltro: iCol
-        });
-    }else{
-        if(content === '0')setMensaje("#mensajeGM_CMed", "NO EXISTEN DETALLES PARA MOSTRAR", MSG.FRACASO);
-    }    
+	if (iCol>1 && content>0) {
+	    var detalle = $("#tbGestionMedidoresGM_CMed").getRowData(rowid);
+	    var title = "";
+		
+	    switch (iCol) {
+	        case 2:
+	            title = "CONEXIONES ACTIVAS CON MEDIDOR OPERATIVO HASTA 5 A\xD1OS";
+	            break;
+	        case 3:
+	            title = "CONEXIONES ACTIVAS CON MEDIDOR OPERATIVO M\xC1S DE 5 A\xD1OS";
+	            break;
+	        case 4:
+	            title = "CONEXIONES ACTIVAS CON MEDIDOR AVERIADO HASTA 1 A\xD1O";
+	            break;
+	        case 5:
+	            title = "CONEXIONES ACTIVAS CON MEDIDOR AVERIADO M\xC1S DE 1 A\xD1O";
+	            break;
+	        case 6:
+	            title = "CONEXIONES ACTIVAS SIN MEDIDOR";
+	            break;
+	        case 7:
+	            title = "CONEXIONES CORTADAS CON MEDIDOR OPERATIVO HASTA 5 A\xD1OS";
+	            break;
+	        case 8:
+	            title = "CONEXIONES CORTADAS CON MEDIDOR OPERATIVO M\xC1S DE 5 A\xD1OS";
+	            break;
+	        case 9:
+	            title = "CONEXIONES CORTADAS CON MEDIDOR AVERIADO HASTA 1 A\xD1O";
+	            break;
+	        case 10:
+	            title = "CONEXIONES CORTADAS CON MEDIDOR AVERIADO M\xC1S DE 1 A\xD1O";
+	            break;
+	        case 11:
+	            title = "CONEXIONES CORTADAS SIN MEDIDOR";
+	            break;
+	    }
+	    cargaDinamicoComercial($("#idFlujoGM_CMed").val(),"detallar", "#divGestionMedidoresGM_CMed", {
+	        title: title,
+	        idProvinciaBusq: $("#txtHIdProvinciaBusqGM_CMed").val(),
+	        idDistritoBusq: $("#txtHIdDistritoBusqGM_CMed").val(),
+	        idSectorBusq: $("#txtHIdSectorBusqGM_CMed").val(),
+	        descProvincia: detalle.descProvincia,
+	        descDistrito: detalle.descDistrito,
+	        idSector: detalle.idSector,
+	        descSector: detalle.descSector,
+	        idCategoria: detalle.idCategoria,
+	        descCategoria: detalle.idCategoria === '-1' ? 'TODAS CATEGOR\xEDAS' : detalle.descCategoria,
+	        idFiltro: iCol
+	    });
+	} else {
+	    if(content === '0')setMensaje("#mensajeGM_CMed", "NO EXISTEN DETALLES PARA MOSTRAR", MSG.FRACASO);
+	}
 }
 
 function setCajasOcultasGM_CMed(){
@@ -200,7 +205,7 @@ function setCajasOcultasGM_CMed(){
     $("#txtHIdSectorBusqGM_CMed").val($("#txtIdSectorGM_CMed").val());
 }
 
-function buscarAutoGestionMedidoresGM_CMed(){
+function buscarAutoGestionMedidoresGM_CMed() {
     var idSectorBusq = $("#txtHIdSectorBusqGM_CMed").val();
     if(idSectorBusq!==null && idSectorBusq!==undefined && idSectorBusq!==''){
         if(datosGM_CMed.usuarioProvincia!==null && datosGM_CMed.usuarioProvincia!==undefined && datosGM_CMed.usuarioProvincia==='0'){
@@ -212,14 +217,14 @@ function buscarAutoGestionMedidoresGM_CMed(){
                                 asignarValorAC("#txtIdSectorGM_CMed", "#txtDescSectorGM_CMed", $("#txtHIdSectorBusqGM_CMed").val());
                                 $("#btnBuscarGM_CMed").click();
                             }); 
-                        });                                               
-                    }                    
+                        });
+                    }
                 });
             });
-        }        
-    }    
+        }
+    }
 }
 
-function iniciarGM_CMed(){
-    buscarAutoGestionMedidoresGM_CMed();
+function iniciarGM_CMed() {
+	buscarAutoGestionMedidoresGM_CMed();
 }

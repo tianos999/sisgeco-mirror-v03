@@ -1,7 +1,3 @@
-/*
- * To change this template, choose Tools | Templates
- * and open the template in the editor.
- */
 package controlador;
 
 import catastro.delegate.DelegateCatastro;
@@ -222,31 +218,40 @@ import to.TO_UnidadUso;
 @Controller
 @RequestMapping("/seguridadComercial")
 public class ControladorCatastro {
-
-    private ServicioListas servicioListas1;
-    private DelegateCatastro delegateCatastro;
-    private GestionDelegate delegateCM;
-    private String origenDocAdjuntos;
-    private ServicioDescObjetoTipo servicioDescObjetoTipo;
-    private DelegateMAC delegateMAC;
-    private DelegateMedicion delegateMedicion;
-    private ServicioFiltroListas servicioFiltroListas;
-    @Autowired
-    private ServicioUsuario servicioUsuario;
-    private DelegateRecaudacion delegateRecaudacion;
-    private ServicioParametros servicioParametros;
-    @Autowired
-    private ControladorLibre controladorLibre;
-    private static Logger verlog = LoggerFactory.getLogger(ControladorCatastro.class);
-
-    public ControladorCatastro() {
-        String s = "";
-
-    }
-
-    public ServicioParametros getServicioParametros() {
-        return servicioParametros;
-    }
+	
+	private static Logger verlog = LoggerFactory.getLogger(ControladorCatastro.class);
+	
+	private String origenDocAdjuntos;
+	private ServicioListas servicioListas1;
+	
+	@Autowired
+	private DelegateCatastro delegateCatastro;
+	@Autowired
+	private GestionDelegate delegateCM;
+	@Autowired
+	private ServicioDescObjetoTipo servicioDescObjetoTipo;
+	@Autowired
+	private DelegateMAC delegateMAC;
+	@Autowired
+	private DelegateMedicion delegateMedicion;
+	@Autowired
+	private ServicioFiltroListas servicioFiltroListas;
+	@Autowired
+	private ServicioUsuario servicioUsuario;
+	@Autowired
+	private DelegateRecaudacion delegateRecaudacion;
+	@Autowired
+	private ServicioParametros servicioParametros;
+	@Autowired
+	private ControladorLibre controladorLibre;
+	
+	public ControladorCatastro() {
+		
+	}
+	
+	public ServicioParametros getServicioParametros() {
+	    return servicioParametros;
+	}
 
     @Autowired
     public void setServicioParametros(@Lazy ServicioParametros servicioParametros) {

@@ -1,7 +1,3 @@
-/*
- * To change this template, choose Tools | Templates
- * and open the template in the editor.
- */
 package comercial.dao.entity;
 
 import comercial.entity.TbCheque;
@@ -33,17 +29,15 @@ public class TbChequeFacade extends AbstractFacade<TbCheque> implements TbCheque
         WHERE c.codigoGenerado = :codigoGenerado
         AND c.idTipoChtT = :idTipoChtT""";
 
-    return s.createQuery(hql, TbCheque.class)
-        .setParameter("codigoGenerado", codChequeGenerado)
-        .setParameter("idTipoChtT", idTipoChtT)
-        .uniqueResult();
+    return s.createQuery(hql, TbCheque.class).setParameter("codigoGenerado", codChequeGenerado)
+        .setParameter("idTipoChtT", idTipoChtT).uniqueResult();
   }
 
   @Override
   public List<TO_ChequeTransferencia> buscarChequesTransferencias(Session s, String idTipoChtT,
       Long idBanco, Date fecRegistro, String dniRecaudador) {
 
-    String hql = """
+    String sql = """
         SELECT
         codigo_generado as codigoGenerado,
         desc_banco as descBanco,
@@ -59,7 +53,7 @@ public class TbChequeFacade extends AbstractFacade<TbCheque> implements TbCheque
         FROM sp_cob_obtenerchequestransferencias(:tipo, :banco, :fecha, :dni)
         """;
 
-    List<Object[]> rows = s.createNativeQuery(hql, Object[].class)
+    List<Object[]> rows = s.createNativeQuery(sql, Object[].class)
         .setParameter("tipo", idTipoChtT)
         .setParameter("banco", idBanco)
         .setParameter("fecha", fecRegistro)

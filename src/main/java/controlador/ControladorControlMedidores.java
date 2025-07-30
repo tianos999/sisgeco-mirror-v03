@@ -3736,32 +3736,34 @@ public class ControladorControlMedidores {
 
     }
     
-    @RequestMapping(value = "obtenerResumenGestionMedidores.htm")
-    public @ResponseBody
-    String obtenerResumenGestionMedidores(
-            @RequestParam(required = false, defaultValue = "") Integer idProvincia,
-            @RequestParam(required = false, defaultValue = "") Integer idDistrito,
-            @RequestParam(required = false, defaultValue = "") Integer idSector) {
-        TO_Respuesta rpta = new TO_Respuesta();
-        try {
-            if (idProvincia != null && idDistrito != null && idSector != null) {
-                List<BeanGestionMedidores> lista = gestionDelegate.obtenerResumenGestionMedidores(idProvincia, idDistrito, idSector);
-                rpta.setId(TO_Respuesta.EXITO);
-                rpta.setMensaje("INFORMACI&Oacute;N OBTENIDA SATISFACTORIAMENTE. PROCEDA A REVISAR");
-                rpta.setData(JSONSerializer.toJSON(lista).toString());
-            } else{
-                rpta.setId(TO_Respuesta.FRACASO);
-                rpta.setMensaje("NO SE HA RECONOCIDO LOS PAR&Aacute;METROS DE B&Uacute;SQUEDA");
-            }
-        } catch (ExceptionComercial ec) {
-            rpta.setId(TO_Respuesta.FRACASO);
-            rpta.setMensaje(ec.getMessage());     
-        } catch (Exception ex) {
-            rpta.setId(TO_Respuesta.ERROR_EXCEPCION);
-            rpta.setMensaje(ex.getMessage());
-        }
-        return JSONSerializer.toJSON(rpta).toString();
-    }
+	@RequestMapping(value = "obtenerResumenGestionMedidores.htm")
+	public @ResponseBody String obtenerResumenGestionMedidores(HttpServletRequest request) {
+		
+		Integer idProvincia = Util_Request.getInt(request, "idProvincia");
+		Integer idDistrito = Util_Request.getInt(request, "idDistrito");
+		Integer idSector = Util_Request.getInt(request, "idSector");
+		TO_Respuesta rpta = new TO_Respuesta();
+		
+		try {
+			if (idProvincia != null && idDistrito != null && idSector != null) {
+				List<BeanGestionMedidores> lista = gestionDelegate.obtenerResumenGestionMedidores(idProvincia, idDistrito, idSector);
+				rpta.setId(TO_Respuesta.EXITO);
+				rpta.setMensaje("INFORMACI&Oacute;N OBTENIDA SATISFACTORIAMENTE. PROCEDA A REVISAR");
+				rpta.setData(JSONSerializer.toJSON(lista).toString());
+			} else{
+				rpta.setId(TO_Respuesta.FRACASO);
+				rpta.setMensaje("NO SE HA RECONOCIDO LOS PAR&Aacute;METROS DE B&Uacute;SQUEDA");
+			}
+		} catch (ExceptionComercial ec) {
+			rpta.setId(TO_Respuesta.FRACASO);
+			rpta.setMensaje(ec.getMessage());
+		} catch (Exception ex) {
+			rpta.setId(TO_Respuesta.ERROR_EXCEPCION);
+			rpta.setMensaje(ex.getMessage());
+		}
+		
+		return JSONSerializer.toJSON(rpta).toString();
+	}
     
     @RequestMapping(value = "obtenerDataVerificacionInicial.htm")
     public @ResponseBody

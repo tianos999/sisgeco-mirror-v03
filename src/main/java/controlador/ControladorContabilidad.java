@@ -1,8 +1,3 @@
-/*
- * To change this license header, choose License Headers in Project Properties.
- * To change this template file, choose Tools | Templates
- * and open the template in the editor.
- */
 package controlador;
 
 import comercial.entity.TbDepositosComercialesVouchersTarjetas;
@@ -53,25 +48,27 @@ import to.TO_Respuesta;
 @Controller
 @RequestMapping("/seguridadComercial")
 public class ControladorContabilidad {
-
-    private GestionDelegate delegateCM;
-
-    @Autowired
-    private ContabilidadBusiness contabilidadBusiness;
-    @Autowired
-    private ContabilidadDAO contabilidadDAO;
-    private String directorio_tmp;
-    public GestionDelegate getDelegateCM() {
-        return delegateCM;
-    }
-
-    public void setDelegateCM(GestionDelegate delegateCM) {
-        this.delegateCM = delegateCM;
-    }
-    
-    public void setDirectorio_tmp(String directorio_tmp) {
-        this.directorio_tmp = directorio_tmp;
-    }
+	
+	private String directorio_tmp;
+	
+	@Autowired
+	private GestionDelegate delegateCM;
+	@Autowired
+	private ContabilidadBusiness contabilidadBusiness;
+	@Autowired
+	private ContabilidadDAO contabilidadDAO;
+	
+	public GestionDelegate getDelegateCM() {
+	    return delegateCM;
+	}
+	
+	public void setDelegateCM(GestionDelegate delegateCM) {
+	    this.delegateCM = delegateCM;
+	}
+	
+	public void setDirectorio_tmp(String directorio_tmp) {
+	    this.directorio_tmp = directorio_tmp;
+	}
 
     @RequestMapping(value = "GenerarReporteContabilidad.htm")
     public @ResponseBody
