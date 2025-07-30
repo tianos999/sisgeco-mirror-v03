@@ -32,7 +32,7 @@ import comercial.entity.TbZona;
 import exceptions.ExceptionAdministrarTablas;
 import java.util.List;
 import pojo.BeanSectoresComerciales;
-import pojo.ConexionesAgua;
+import pojo.entity.ConexionesAgua;
 import pojo.entity.ca_TableBeanBinding_ObjetoTipo;
 import to.TO_Ciclos;
 import to.TO_Consulta;

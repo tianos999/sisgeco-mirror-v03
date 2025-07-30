@@ -1,8 +1,4 @@
-/*
- * To change this template, choose Tools | Templates
- * and open the template in the editor.
- */
-package pojo;
+package pojo.entity;
 
 import java.io.Serializable;
 import java.math.BigDecimal;
@@ -21,22 +17,24 @@ import jakarta.persistence.SqlResultSetMapping;
 @Entity
 @NamedNativeQuery(name = "MontosSuministro.getMontosCtaCte", query = "select * from sp_mac_getmontosctacte(?);", resultSetMapping = "mappingMontosSuministro")
 @SqlResultSetMapping(name = "mappingMontosSuministro", entities = {
-		@EntityResult(entityClass = MontosSuministro.class, fields = {
-				@FieldResult(name = "recibosFacturacion", column = "recibos_facturacion"),
-				@FieldResult(name = "recibosNota", column = "recibos_nota"),
-				@FieldResult(name = "recibosJudicial", column = "recibos_judicial"),
-				@FieldResult(name = "recibosReclamo", column = "recibos_reclamo"),
-				@FieldResult(name = "recibosSaneamiento", column = "recibos_saneamiento"),
-				@FieldResult(name = "cargosPorFacturar", column = "cargos_por_facturar"),
-				@FieldResult(name = "cuotasFacturadas", column = "cuotas_facturadas"),
-				@FieldResult(name = "cuotasPendientesConvConexion", column = "cuotas_pendientes_conv_conexion"),
-				@FieldResult(name = "cuotasPendientesConvDeuda", column = "cuotas_pendientes_conv_deuda"),
-				@FieldResult(name = "cuotasPendientesConvDecreto", column = "cuotas_pendientes_conv_decreto"),
-				@FieldResult(name = "notasCobranza", column = "notas_cobranza"),
-				@FieldResult(name = "total", column = "total"),
-				@FieldResult(name = "recibosResponsabilidadPago", column = "recibos_responsabilidad_pago"),
-				@FieldResult(name = "facturasBoletasElectronicas", column = "facturas_boletas_electronicas"),
-				@FieldResult(name = "notasElectronicas", column = "notas_electronicas") }) })
+	@EntityResult(entityClass = MontosSuministro.class, fields = {
+		@FieldResult(name = "recibosFacturacion", column = "recibos_facturacion"),
+		@FieldResult(name = "recibosNota", column = "recibos_nota"),
+		@FieldResult(name = "recibosJudicial", column = "recibos_judicial"),
+		@FieldResult(name = "recibosReclamo", column = "recibos_reclamo"),
+		@FieldResult(name = "recibosSaneamiento", column = "recibos_saneamiento"),
+		@FieldResult(name = "cargosPorFacturar", column = "cargos_por_facturar"),
+		@FieldResult(name = "cuotasFacturadas", column = "cuotas_facturadas"),
+		@FieldResult(name = "cuotasPendientesConvConexion", column = "cuotas_pendientes_conv_conexion"),
+		@FieldResult(name = "cuotasPendientesConvDeuda", column = "cuotas_pendientes_conv_deuda"),
+		@FieldResult(name = "cuotasPendientesConvDecreto", column = "cuotas_pendientes_conv_decreto"),
+		@FieldResult(name = "notasCobranza", column = "notas_cobranza"),
+		@FieldResult(name = "total", column = "total"),
+		@FieldResult(name = "recibosResponsabilidadPago", column = "recibos_responsabilidad_pago"),
+		@FieldResult(name = "facturasBoletasElectronicas", column = "facturas_boletas_electronicas"),
+		@FieldResult(name = "notasElectronicas", column = "notas_electronicas")
+	})
+})
 public class MontosSuministro implements Serializable {
 
 	@Id

@@ -1,7 +1,3 @@
-/*
- * To change this template, choose Tools | Templates
- * and open the template in the editor.
- */
 package mac.dao;
 
 import java.util.Date;
@@ -33,7 +29,7 @@ import comercial.entity.TbZona;
 import pojo.CargosSuministro;
 import pojo.DatosBasicosSuministro;
 import pojo.DetalleServConc;
-import pojo.MontosSuministro;
+import pojo.entity.MontosSuministro;
 import pojo.entity.mac_TableBeanBinding_Consulta_Cuenta_Corriente_Cabecera;
 import pojo.entity.mac_TableBeanBinding_Detalle_Recibos_x_Suministro;
 import pojo.entity.mac_TableBeanBinding_Documento;

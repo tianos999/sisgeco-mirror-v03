@@ -1,7 +1,3 @@
-/*
- * To change this template, choose Tools | Templates
- * and open the template in the editor.
- */
 package comercial.entity;
 
 import java.io.Serializable;
@@ -31,60 +27,63 @@ import javax.xml.bind.annotation.XmlTransient;
 @Table(name = "tb_conceptos")
 @XmlRootElement
 @NamedQueries({
-    @NamedQuery(name = "TbConceptos.findAll", query = "SELECT t FROM TbConceptos t"),
-    @NamedQuery(name = "TbConceptos.findByIdConcepto", query = "SELECT t FROM TbConceptos t WHERE t.idConcepto = :idConcepto"),
-    @NamedQuery(name = "TbConceptos.findByDescripcion", query = "SELECT t FROM TbConceptos t WHERE t.descripcion = :descripcion"),
-    @NamedQuery(name = "TbConceptos.findByMonto", query = "SELECT t FROM TbConceptos t WHERE t.monto = :monto"),
-    @NamedQuery(name = "TbConceptos.findByImponible", query = "SELECT t FROM TbConceptos t WHERE t.imponible = :imponible"),
-    @NamedQuery(name = "TbConceptos.findByMontoDependeFacturacion", query = "SELECT t FROM TbConceptos t WHERE t.montoDependeFacturacion = :montoDependeFacturacion"),
-    @NamedQuery(name = "TbConceptos.findByLiquidable", query = "SELECT t FROM TbConceptos t WHERE t.liquidable = :liquidable")})
+	@NamedQuery(name = "TbConceptos.findAll", query = "SELECT t FROM TbConceptos t"),
+	@NamedQuery(name = "TbConceptos.findByIdConcepto", query = "SELECT t FROM TbConceptos t WHERE t.idConcepto = :idConcepto"),
+	@NamedQuery(name = "TbConceptos.findByDescripcion", query = "SELECT t FROM TbConceptos t WHERE t.descripcion = :descripcion"),
+	@NamedQuery(name = "TbConceptos.findByMonto", query = "SELECT t FROM TbConceptos t WHERE t.monto = :monto"),
+	@NamedQuery(name = "TbConceptos.findByImponible", query = "SELECT t FROM TbConceptos t WHERE t.imponible = :imponible"),
+	@NamedQuery(name = "TbConceptos.findByMontoDependeFacturacion", query = "SELECT t FROM TbConceptos t WHERE t.montoDependeFacturacion = :montoDependeFacturacion"),
+	@NamedQuery(name = "TbConceptos.findByLiquidable", query = "SELECT t FROM TbConceptos t WHERE t.liquidable = :liquidable")
+})
 public class TbConceptos implements Serializable {
-
-    private static final long serialVersionUID = 1L;
-    @Id    
-    @Basic(optional = false)
-    @NotNull
-    @Column(name = "id_concepto")
-    @GeneratedValue(strategy = GenerationType.SEQUENCE,generator="myGeneradorTbConceptos")
-    @SequenceGenerator(name="myGeneradorTbConceptos", sequenceName="se_corr_conceptos",allocationSize=1)
-    private Long idConcepto;
-    @Basic(optional = false)
-    @NotNull
-    @Size(min = 1, max = 100)
-    @Column(name = "descripcion")
-    private String descripcion;
-    // @Max(value=?)  @Min(value=?)//if you know range of your decimal fields consider using these annotations to enforce field validation
-    @Basic(optional = false)
-    @NotNull
-    @Column(name = "monto")
-    private BigDecimal monto;
-    @Basic(optional = false)
-    @NotNull
-    @Column(name = "imponible")
-    private boolean imponible;
-    @Basic(optional = false)
-    @NotNull
-    @Column(name = "flag_habilitado")
-    private boolean flagHabilitado;
-    @Basic(optional = false)
-    @NotNull
-    @Column(name = "monto_depende_facturacion")
-    private boolean montoDependeFacturacion;
-    @Basic(optional = false)
-    @NotNull
-    @Column(name = "liquidable")
-    private boolean liquidable;
-    @OneToMany(mappedBy = "tbConceptos", fetch = FetchType.LAZY)
-    private Collection<TbCargosSuministro> tbCargosSuministroCollection;
-    @OneToMany(mappedBy = "tbConceptos", fetch = FetchType.LAZY)
-    private Collection<TbLiquidacionDiariaDetalle> tbLiquidacionDiariaDetalleCollection;
-    @OneToMany(mappedBy = "tbConceptos", fetch = FetchType.LAZY)
-    private Collection<TbServicio> tbServicioCollection;
-    @OneToMany(mappedBy = "tbConceptos", fetch = FetchType.LAZY)
-    private Collection<TbAsientosInterface> tbAsientosInterfaceCollection;
-
-    public TbConceptos() {
-    }
+	
+	private static final long serialVersionUID = 1L;
+	
+	@Id    
+	@Basic(optional = false)
+	@NotNull
+	@Column(name = "id_concepto")
+	@GeneratedValue(strategy = GenerationType.SEQUENCE,generator="myGeneradorTbConceptos")
+	@SequenceGenerator(name="myGeneradorTbConceptos", sequenceName="se_corr_conceptos",allocationSize=1)
+	private Long idConcepto;
+	@Basic(optional = false)
+	@NotNull
+	@Size(min = 1, max = 100)
+	@Column(name = "descripcion")
+	private String descripcion;
+	// @Max(value=?)  @Min(value=?)//if you know range of your decimal fields consider using these annotations to enforce field validation
+	@Basic(optional = false)
+	@NotNull
+	@Column(name = "monto")
+	private BigDecimal monto;
+	@Basic(optional = false)
+	@NotNull
+	@Column(name = "imponible")
+	private boolean imponible;
+	@Basic(optional = false)
+	@NotNull
+	@Column(name = "flag_habilitado")
+	private boolean flagHabilitado;
+	@Basic(optional = false)
+	@NotNull
+	@Column(name = "monto_depende_facturacion")
+	private boolean montoDependeFacturacion;
+	@Basic(optional = false)
+	@NotNull
+	@Column(name = "liquidable")
+	private boolean liquidable;
+	@OneToMany(mappedBy = "tbConceptos", fetch = FetchType.LAZY)
+	private Collection<TbCargosSuministro> tbCargosSuministroCollection;
+	@OneToMany(mappedBy = "tbConceptos", fetch = FetchType.LAZY)
+	private Collection<TbLiquidacionDiariaDetalle> tbLiquidacionDiariaDetalleCollection;
+	@OneToMany(mappedBy = "tbConceptos", fetch = FetchType.LAZY)
+	private Collection<TbServicio> tbServicioCollection;
+	@OneToMany(mappedBy = "tbConceptos", fetch = FetchType.LAZY)
+	private Collection<TbAsientosInterface> tbAsientosInterfaceCollection;
+	
+	public TbConceptos() {
+		
+	}
 
     public TbConceptos(Long idConcepto) {
         this.idConcepto = idConcepto;

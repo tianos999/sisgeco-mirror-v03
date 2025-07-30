@@ -35,8 +35,8 @@ public class TbRecursoReconsideracionPruebas implements Serializable {
     @Id
     @Basic(optional = false)
     @Column(name = "id_corr_recurso_reconsideracion_pruebas")
-    @GeneratedValue(strategy = GenerationType.SEQUENCE, generator = "myGeneradorTbRecursoReconsideracionPruebas")
-    @SequenceGenerator(name = "myGeneradorTbRecursoReconsideracionPruebas", sequenceName = "tb_recurso_reconsideracion_pr_id_corr_recurso_reconsideraci_seq", allocationSize = 1)
+    @GeneratedValue(strategy = GenerationType.SEQUENCE, generator = "myGeneradorTbRecursoReconsideracionPruebas2")
+    @SequenceGenerator(name = "myGeneradorTbRecursoReconsideracionPruebas2", sequenceName = "tb_recurso_reconsideracion_pr_id_corr_recurso_reconsideraci_seq", allocationSize = 1)
     private Long idCorrRecursoReconsideracionPruebas;
     @Basic(optional = false)
     @Column(name = "descripcion_prueba")

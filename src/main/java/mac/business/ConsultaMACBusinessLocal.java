@@ -1,7 +1,3 @@
-/*
- * To change this template, choose Tools | Templates
- * and open the template in the editor.
- */
 package mac.business;
 
 import java.util.Date;
@@ -29,7 +25,7 @@ import pojo.CargosSuministro;
 import pojo.ContratoParametroConvenio;
 import pojo.DatosBasicosSuministro;
 import pojo.DatosDocumentoNotificar;
-import pojo.MontosSuministro;
+import pojo.entity.MontosSuministro;
 import pojo.ObjetoAutorizaVentaAguaCredito;
 import pojo.ParametrosFormularioOficinaVirtual;
 import pojo.Solicitud;

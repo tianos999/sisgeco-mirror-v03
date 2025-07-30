@@ -80,30 +80,30 @@ import to.TO_Cliente_Nombre_Direccion;
 import to.TO_ObjetoTipo;
 import to.TO_VerificacionMedidor;
 
-@Service
+@Service("miGestionDelegate")
 public class GestionDelegate implements Serializable {
 
-    private static Logger verlog = LoggerFactory.getLogger(GestionDelegate.class);
-    
-    @Autowired
-    private GestionFacadeMedidoresRemote gestionFacadeRemote;
-    @Autowired
-    private GestionAnalisisConsumoFacadeRemote gestionAnalisisConsumoFacadeRemote;
-
-    public List<TbModeloMarca> buscarModeloMarcaAll() throws Exception {
-        return gestionFacadeRemote.buscarModeloMarcaAll();
-
-    }
-
-    public void conectarControlMedidores() throws NamingException, ServletException {
-        try {
-            if (gestionFacadeRemote == null) {
-            } else {
-            }
-        } catch (Exception e) {
-            throw new ServletException(e);
-        }
-    }
+	private static Logger verlog = LoggerFactory.getLogger(GestionDelegate.class);
+	
+	@Autowired
+	private GestionFacadeMedidoresRemote gestionFacadeRemote;
+	@Autowired
+	private GestionAnalisisConsumoFacadeRemote gestionAnalisisConsumoFacadeRemote;
+	
+	public List<TbModeloMarca> buscarModeloMarcaAll() throws Exception {
+	    return gestionFacadeRemote.buscarModeloMarcaAll();
+	
+	}
+	
+	public void conectarControlMedidores() throws NamingException, ServletException {
+	    try {
+	        if (gestionFacadeRemote == null) {
+	        } else {
+	        }
+	    } catch (Exception e) {
+	        throw new ServletException(e);
+	    }
+	}
 
     /******************REGISTRO BUSINESS***************************/
     public List<TbMarca> buscarListaTbMarca() throws Exception {

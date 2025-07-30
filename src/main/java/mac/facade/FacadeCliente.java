@@ -1,11 +1,8 @@
-/*
- * To change this template, choose Tools | Templates
- * and open the template in the editor.
- */
 package mac.facade;
 
 import java.util.List;
 
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import comercial.entity.TbModelosCartasUsuario;
@@ -18,7 +15,8 @@ import pojo.entity.mac_TableBeanBinding_Deudas_Cliente;
  */
 @Service
 public class FacadeCliente implements FacadeClienteLocal {
-
+	
+	@Autowired
 	BusinessClienteLocal businessClienteLocal;
 
 	public BusinessClienteLocal getBusinessClienteLocal() {

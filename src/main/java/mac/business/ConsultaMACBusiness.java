@@ -1,7 +1,3 @@
-/*
- * To change this template, choose Tools | Templates
- * and open the template in the editor.
- */
 package mac.business;
 
 import java.math.BigDecimal;
@@ -22,13 +18,11 @@ import org.hibernate.query.Query;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.stereotype.Repository;
 import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
 
 import catastro.business.BussinessFactibilidadLocal;
 import catastro.dao.AdministrarSuministroDAOLocal;
-import comercial.dao.entity.TbPeriodoFacadeLocal;
 import comercial.dao.entity.TbReclamoFacadeLocal;
 import comercial.dao.entity.TbRecursoReconsideracionFacadeLocal;
 import comercial.entity.TbComportamientoComercial;
@@ -92,7 +86,7 @@ import pojo.CargosSuministro;
 import pojo.ContratoParametroConvenio;
 import pojo.DatosBasicosSuministro;
 import pojo.DatosDocumentoNotificar;
-import pojo.MontosSuministro;
+import pojo.entity.MontosSuministro;
 import pojo.ObjetoAutorizaVentaAguaCredito;
 import pojo.ObjetoNegociacion;
 import pojo.ParametrosFormularioOficinaVirtual;
@@ -148,11 +142,13 @@ import to.TbCuentaCorrienteDetalleAvanzado;
  */
 @Service
 public class ConsultaMACBusiness implements ConsultaMACBusinessLocal {
-
+	
+	private static Logger verlog = LoggerFactory.getLogger(ConsultaMACBusiness.class);
+	
+	@Autowired
+	private EnviaMail mensajero;
 	@Autowired
 	private ServicioParametros servicioParametros;
-	@Autowired
-	private TbPeriodoFacadeLocal tbPeriodoFacadeLocal;
 	@Autowired
 	private AdministrarSuministroDAOLocal administrarSuministroDAOLocal;
 	@Autowired
@@ -166,15 +162,17 @@ public class ConsultaMACBusiness implements ConsultaMACBusinessLocal {
 	@Autowired
 	private PlantillaServicio plantillaServicio;
 	@Autowired
-	private EnviaMail mensajero;
 	private ConsultaMACDAOLocal consultaMACDAOLocal;
+	@Autowired
 	private ContratoBusinessLocal contratoBusinessLocal;
+	@Autowired
 	private BussinessFactibilidadLocal bussinessFactibilidadLocal;
+	@Autowired
 	private AdministrarSolicitudesDAOLocal administrarSolicitudesDAOLocal;
+	@Autowired
 	private AdministrarPagosLocal administrarPagosLocal;
 	@Autowired
 	private ServicioUsuario servicioUsuario;
-	private static Logger verlog = LoggerFactory.getLogger(ConsultaMACBusiness.class);
 
 	public void setConsultaMACDAOLocal(ConsultaMACDAOLocal consultaMACDAOLocal) {
 		this.consultaMACDAOLocal = consultaMACDAOLocal;
@@ -2000,17 +1998,13 @@ public class ConsultaMACBusiness implements ConsultaMACBusinessLocal {
 	private List<TbServicio> buscarServiciosFactibilidad(Session s) {
 		List<TbServicio> lista = null;
 		List<TbServicio> listaServiciosHabilitados = null;
-		lista = consultaMACDAOLocal.buscarServicios(s, /* Parametro.SERVICIO_FactibilidadServicios.getInt(), */
+		lista = consultaMACDAOLocal.buscarServicios(s,
 				Parametro.SERVICIO_FactibilidadServicios1a3UnidadesUso.getInt(),
 				Parametro.SERVICIO_FactibilidadServicios4a100UnidadesUso.getInt(),
 				Parametro.SERVICIO_FactibilidadServicios101a500UnidadesUso.getInt(),
 				Parametro.SERVICIO_FactibilidadServicios500amasUnidadesUso.getInt()
-
-		/*
-		 * , //Parametro.SERVICIO_FactibilidadNuevasHabUrbRed.getInt(),
-		 * //Parametro.SERVICIO_DerechoInscripcionConexionesMasivas.getInt(),
-		 * Parametro.SERVICIO_ReaperturaConexionesNuevosClientes.getInt()
-		 */);
+			);
+		
 		if (lista != null && !lista.isEmpty()) {
 			listaServiciosHabilitados = new ArrayList<TbServicio>();
 			for (TbServicio tbServicio : lista) {
