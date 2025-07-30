@@ -2507,13 +2507,12 @@ public class BussinessSolicitudes implements BussinessSolicitudesLocal {
 		long numInscripcion = tbReciboColateral.getNumInscripcion();
 
 		String hql = """
-			from TbCuentaCorrienteDetalle as o 
-			where o.tbCuentaCorriente.numInscripcion = :numInscripcion 
-			order by o.idCorrTbCuentaCorrienteDetalle desc 
-			limit 1
-			""";
+		from TbCuentaCorrienteDetalle o
+		where o.tbCuentaCorriente.numInscripcion = :numInscripcion
+		order by o.idCorrTbCuentaCorrienteDetalle desc
+		""";
 		
-		TbCuentaCorrienteDetalle corrienteDetalle_actual = s.createNativeQuery(hql, TbCuentaCorrienteDetalle.class)
+		TbCuentaCorrienteDetalle corrienteDetalle_actual = s.createQuery(hql, TbCuentaCorrienteDetalle.class)
 				.setParameter("numInscripcion", numInscripcion)
 				.setMaxResults(1)
 				.uniqueResult();
