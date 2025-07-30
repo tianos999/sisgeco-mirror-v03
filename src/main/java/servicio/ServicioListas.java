@@ -1172,10 +1172,20 @@ public class ServicioListas {
   }
 
   public List<TbVia> getListaVia() {
+		try {
+			cargaListaVia(); // TODO - JAFETH - no carga la lista de TbVia luego del LOGIN
+		} catch (Exception e) {
+			e.printStackTrace();
+		}
     return listaVia;
   }
 
   public List<TbZona> getListaZona() {
+	try {
+		cargaListaZona(); // TODO - JAFETH - no carga la lista de zonas luego del LOGIN
+	} catch (Exception e) {
+		e.printStackTrace();
+	}
     return listaZona;
   }
 
@@ -1197,8 +1207,6 @@ public class ServicioListas {
     return listaUVM;
   }
 
-  //</editor-fold>
-  //<editor-fold defaultstate="collapsed" desc="get listas tbobjeto">
   public List<TbObjetoTipo> getSituacionConexion() {
     List<TbObjetoTipo> lista = new ArrayList<TbObjetoTipo>(1);
     TbObjetoTipo temTipoAcivo = new TbObjetoTipo(Parametro.IdSituacionConexion_ACTIVA.getVal(),
