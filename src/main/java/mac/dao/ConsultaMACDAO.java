@@ -92,46 +92,46 @@ import to.TO_ServiciosFactibilidad;
 
 @Repository
 public class ConsultaMACDAO implements ConsultaMACDAOLocal {
-	
-	private static Logger verlog = LoggerFactory.getLogger(ConsultaMACDAO.class);
-	
-	@Autowired
-	private TbOficioRptaFacadeLocal tbOficioRptaFacadeLocal;
-	@Autowired
-	private TbFactibilidadDatosTecnicosFacadeLocal tbFactibilidadDatosTecnicosFacadeLocal;
-	@Autowired
-	private TbServicioFacadeLocal tbServicioFacadeLocal;
-	@Autowired
-	private TbSolicitudServicioFacadeLocal tbSolicitudServicioFacadeLocal;
-	@Autowired
-	private TbSolicitudDatosComplementariosFacadeLocal tbSolicitudDatosComplementariosFacadeLocal;
-	@Autowired
-	private TbZonalFacadeLocal tbZonalFacadeLocal;
-	@Autowired
-	private AdministrarPredioDAOLocal administrarPredioDAOLocal;
-	@Autowired
-	private TbReclamoFacadeLocal tbReclamoFacadeLocal;
-	@Autowired
-	private HuaweiClienteServicio huaweiClienteServicio;
-	@Autowired
-	private EnviaMail mensajero;
-	@Autowired
-	private ServicioUsuario servicioUsuario;
-	@Autowired
-	private ServicioListas servicioListas;
-	
-	public void setTbServicioFacadeLocal(TbServicioFacadeLocal tbServicioFacadeLocal) {
-	this.tbServicioFacadeLocal = tbServicioFacadeLocal;
-	}
 
-	public TbServicioFacadeLocal getTbServicioFacadeLocal() {
-	return tbServicioFacadeLocal;
-	}
+  private static Logger verlog = LoggerFactory.getLogger(ConsultaMACDAO.class);
 
-	public void setTbSolicitudDatosComplementariosFacadeLocal(
-	TbSolicitudDatosComplementariosFacadeLocal tbSolicitudDatosComplementariosFacadeLocal) {
-	this.tbSolicitudDatosComplementariosFacadeLocal = tbSolicitudDatosComplementariosFacadeLocal;
-	}
+  @Autowired
+  private TbOficioRptaFacadeLocal tbOficioRptaFacadeLocal;
+  @Autowired
+  private TbFactibilidadDatosTecnicosFacadeLocal tbFactibilidadDatosTecnicosFacadeLocal;
+  @Autowired
+  private TbServicioFacadeLocal tbServicioFacadeLocal;
+  @Autowired
+  private TbSolicitudServicioFacadeLocal tbSolicitudServicioFacadeLocal;
+  @Autowired
+  private TbSolicitudDatosComplementariosFacadeLocal tbSolicitudDatosComplementariosFacadeLocal;
+  @Autowired
+  private TbZonalFacadeLocal tbZonalFacadeLocal;
+  @Autowired
+  private AdministrarPredioDAOLocal administrarPredioDAOLocal;
+  @Autowired
+  private TbReclamoFacadeLocal tbReclamoFacadeLocal;
+  @Autowired
+  private HuaweiClienteServicio huaweiClienteServicio;
+  @Autowired
+  private EnviaMail mensajero;
+  @Autowired
+  private ServicioUsuario servicioUsuario;
+  @Autowired
+  private ServicioListas servicioListas;
+
+  public void setTbServicioFacadeLocal(TbServicioFacadeLocal tbServicioFacadeLocal) {
+    this.tbServicioFacadeLocal = tbServicioFacadeLocal;
+  }
+
+  public TbServicioFacadeLocal getTbServicioFacadeLocal() {
+    return tbServicioFacadeLocal;
+  }
+
+  public void setTbSolicitudDatosComplementariosFacadeLocal(
+      TbSolicitudDatosComplementariosFacadeLocal tbSolicitudDatosComplementariosFacadeLocal) {
+    this.tbSolicitudDatosComplementariosFacadeLocal = tbSolicitudDatosComplementariosFacadeLocal;
+  }
 
   public void setTbSolicitudServicioFacadeLocal(
       TbSolicitudServicioFacadeLocal tbSolicitudServicioFacadeLocal) {
@@ -223,8 +223,8 @@ public class ConsultaMACDAO implements ConsultaMACDAOLocal {
       lista_todos.removeAll(lista_a_eliminar_tipo_terreno);
       lista_todos.removeAll(lista_a_eliminar_tipo_diametro);
     } else {
-      List<TbServicio> lista_a_eliminar_sin_agua = s
-          .createQuery("from  TbServicio as o where o.idActividadT in(2,3) ").list();
+      List<TbServicio> lista_a_eliminar_sin_agua =
+          s.createQuery("from  TbServicio as o where o.idActividadT in(2,3) ").list();
       lista_todos.removeAll(lista_a_eliminar_sin_agua);
     }
     return lista_todos;
@@ -232,8 +232,7 @@ public class ConsultaMACDAO implements ConsultaMACDAOLocal {
 
   @Override
   public TO_ServiciosFactibilidad buscarServiciosFactibilidad(Session s,
-      TbFactibilidad tbFactibilidad)
-      throws Exception {
+      TbFactibilidad tbFactibilidad) throws Exception {
     TO_ServiciosFactibilidad to = new TO_ServiciosFactibilidad();
     List<TbServicio> listaServiciosAgua = Collections.emptyList();
     List<TbServicio> listaServiciosDesague = Collections.emptyList();
@@ -254,8 +253,8 @@ public class ConsultaMACDAO implements ConsultaMACDAOLocal {
 
     Parametro origenConexionFisica;
     if (tbFactibilidad.getCoaguaResultadoFactibilidad()) {
-      origenConexionFisica = Parametro.getOrigenConexionFisica(
-          tbFactibilidad.getIdOrigenConexionAguaT());
+      origenConexionFisica =
+          Parametro.getOrigenConexionFisica(tbFactibilidad.getIdOrigenConexionAguaT());
       TbServicio tbServicio;
       switch (origenConexionFisica) {
         case idOrigenConexionFisica_VEGETATIVA_SOLICITUD_DE_USUARIO:
@@ -268,22 +267,22 @@ public class ConsultaMACDAO implements ConsultaMACDAOLocal {
           String idDiametroRedT = tbFactibilidad.getIdDiametroRedConaguaT();
           Parametro tipoDiametro = Parametro.getTipoDiametroCoagua(idDiametroT);
           Parametro tipoDiametroRed = Parametro.getTipoDiametroRedAgua(idDiametroRedT);
-          Parametro tipoTerreno = Parametro.getTipoTerreno(
-              tbFactibilidad.getIdCoaguaTipoTerrenoT());
-          List<Parametro> listTipoPavimento = tbFactibilidadDatosTecnicosFacadeLocal.obtenerTipoPavimentoAgua(
-              s,
-              tbFactibilidad.getNumFactibilidad());
+          Parametro tipoTerreno =
+              Parametro.getTipoTerreno(tbFactibilidad.getIdCoaguaTipoTerrenoT());
+          List<Parametro> listTipoPavimento = tbFactibilidadDatosTecnicosFacadeLocal
+              .obtenerTipoPavimentoAgua(s, tbFactibilidad.getNumFactibilidad());
           diametroConexionAgua = new BigDecimal(tipoDiametro.getDescripcion());
           diametroConexionAguaRed = new BigDecimal(tipoDiametroRed.getDescripcion());
-          serviciosExcluidosPorTipoTerreno = Parametro.getServiciosExcluidosPorTipoTerreno(
-              tipoTerreno);
-          serviciosExcluidosPorTipoPavimento = Parametro.getServiciosExcluidosPorTipoPavimento(
-              listTipoPavimento);
+          serviciosExcluidosPorTipoTerreno =
+              Parametro.getServiciosExcluidosPorTipoTerreno(tipoTerreno);
+          serviciosExcluidosPorTipoPavimento =
+              Parametro.getServiciosExcluidosPorTipoPavimento(listTipoPavimento);
           serviciosExcluidosAgua.addAll(serviciosExcluidosPorTipoTerreno);
           serviciosExcluidosAgua.addAll(serviciosExcluidosPorTipoPavimento);
           listaServiciosAgua = getServiciosParaFactibilidad(s, Parametro.IdTipoServicioT_AGUA,
               serviciosExcluidosAgua, diametroConexionAgua, diametroConexionAguaRed);
-//                    agregarSeriviciosExtrasVegetativaDeUsuario(s, listaServiciosAgua, Parametro.IdTipoServicioT_AGUA);
+          // agregarSeriviciosExtrasVegetativaDeUsuario(s, listaServiciosAgua,
+          // Parametro.IdTipoServicioT_AGUA);
           TbServicio tbServicioRecuperoAgua1 = tbServicioFacadeLocal.find(s,
               Parametro.SERVICIO_RecuperoConsumoIndebidoAgua.getInt());
           listaServiciosAgua.add(tbServicioRecuperoAgua1);
@@ -299,37 +298,34 @@ public class ConsultaMACDAO implements ConsultaMACDAOLocal {
           validarOrigenParaConexionMasiva(tbSolicitudServicio, origenConexionFisica);
           listaServiciosAgua = new ArrayList<TbServicio>(1);
           agregarSeriviciosParaRecuperoDirecto(s, listaServiciosAgua, servSolic);
-          tbServicio = tbServicioFacadeLocal.find(s, Parametro.SERVICIO_RecuperoConsumoIndebidoAgua.getInt());
+          tbServicio = tbServicioFacadeLocal.find(s,
+              Parametro.SERVICIO_RecuperoConsumoIndebidoAgua.getInt());
           listaServiciosAgua.add(tbServicio);
           agregarSeriviciosCierresYReaperturas(s, listaServiciosAgua,
-              Parametro.SERVICIO_CierreSimpleConexionDeAgua,
-              Parametro.IdTipoServicioT_AGUA);// Cambio
+              Parametro.SERVICIO_CierreSimpleConexionDeAgua, Parametro.IdTipoServicioT_AGUA);// Cambio
           // 24/01/2022
           agregarSeriviciosCierresYReaperturas(s, listaServiciosAgua,
-              Parametro.SERVICIO_CierreDrasticoConexionAgua,
-              Parametro.IdTipoServicioT_AGUA);// Cambio
+              Parametro.SERVICIO_CierreDrasticoConexionAgua, Parametro.IdTipoServicioT_AGUA);// Cambio
           // 24/01/2022
           agregarSeriviciosCierresYReaperturas(s, listaServiciosAgua,
-              Parametro.SERVICIO_ReaperturaSimpleConexionAgua,
-              Parametro.IdTipoServicioT_AGUA);// Cambio
+              Parametro.SERVICIO_ReaperturaSimpleConexionAgua, Parametro.IdTipoServicioT_AGUA);// Cambio
           // 24/01/2022
           agregarSeriviciosCierresYReaperturas(s, listaServiciosAgua,
-              Parametro.SERVICIO_ReaperturaDrasticaConexionAgua,
-              Parametro.IdTipoServicioT_AGUA);// Cambio
+              Parametro.SERVICIO_ReaperturaDrasticaConexionAgua, Parametro.IdTipoServicioT_AGUA);// Cambio
           // 24/01/2022
           break;
         case idOrigenConexionFisica_ENDOGENA:
           validarOrigenParaConexionMasiva(tbSolicitudServicio, origenConexionFisica);
           listaServiciosAgua = new ArrayList<TbServicio>(1);
           agregarSeriviciosParaRecuperoDirecto(s, listaServiciosAgua, servSolic);
-          tbServicio = tbServicioFacadeLocal.find(s,
-              Parametro.SERVICIO_ConexionEndogenaAgua.getInt());
-          TbPredio tbPredio = administrarPredioDAOLocal.buscarPredio_E(s,
-              tbSolicitudServicio.getNumPredio());
+          tbServicio =
+              tbServicioFacadeLocal.find(s, Parametro.SERVICIO_ConexionEndogenaAgua.getInt());
+          TbPredio tbPredio =
+              administrarPredioDAOLocal.buscarPredio_E(s, tbSolicitudServicio.getNumPredio());
           TbProyectoConexiones proyectoAgua;
           /*
-           * SI ES ENDOGENA EL PRECIO DEL SERVICIO ES INDICADO POR LA GOI AL MOMENTO DE
-           * REGISTRAR EL PROYECTO
+           * SI ES ENDOGENA EL PRECIO DEL SERVICIO ES INDICADO POR LA GOI AL MOMENTO DE REGISTRAR EL
+           * PROYECTO
            */
           if (tbPredio != null && (proyectoAgua = tbPredio.getTbProyectoConexionesAgua()) != null) {
             tbServicio.setPrecio(proyectoAgua.getCostoConexionAgua());
@@ -347,8 +343,8 @@ public class ConsultaMACDAO implements ConsultaMACDAOLocal {
     }
 
     if (tbFactibilidad.getCodesaResultadoFactibilidad()) {
-      origenConexionFisica = Parametro.getOrigenConexionFisica(
-          tbFactibilidad.getIdOrigenConexionDesaT());
+      origenConexionFisica =
+          Parametro.getOrigenConexionFisica(tbFactibilidad.getIdOrigenConexionDesaT());
       TbServicio tbServicio;
       switch (origenConexionFisica) {
         case idOrigenConexionFisica_VEGETATIVA_SOLICITUD_DE_USUARIO:
@@ -361,16 +357,16 @@ public class ConsultaMACDAO implements ConsultaMACDAOLocal {
           String idDiametroRedT = tbFactibilidad.getIdDiametroRedCondesaT();
           Parametro tipoDiametro = Parametro.getTipoDiametroCodesa(idDiametroT);
           Parametro tipoDiametroRed = Parametro.getTipoDiametroRedDesague(idDiametroRedT);
-          Parametro tipoTerreno = Parametro.getTipoTerreno(
-              tbFactibilidad.getIdCodesaTipoTerrenoT());
+          Parametro tipoTerreno =
+              Parametro.getTipoTerreno(tbFactibilidad.getIdCodesaTipoTerrenoT());
           List<Parametro> listTipoPavimento = tbFactibilidadDatosTecnicosFacadeLocal
               .obtenerTipoPavimentoDesague(s, tbFactibilidad.getNumFactibilidad());
           diametroConexionDesa = new BigDecimal(tipoDiametro.getDescripcion());
           diametroConexionDesaRed = new BigDecimal(tipoDiametroRed.getDescripcion());
-          serviciosExcluidosPorTipoTerreno = Parametro.getServiciosExcluidosPorTipoTerreno(
-              tipoTerreno);
-          serviciosExcluidosPorTipoPavimento = Parametro.getServiciosExcluidosPorTipoPavimento(
-              listTipoPavimento);
+          serviciosExcluidosPorTipoTerreno =
+              Parametro.getServiciosExcluidosPorTipoTerreno(tipoTerreno);
+          serviciosExcluidosPorTipoPavimento =
+              Parametro.getServiciosExcluidosPorTipoPavimento(listTipoPavimento);
           serviciosExcluidosDesa.addAll(serviciosExcluidosPorTipoTerreno);
           serviciosExcluidosDesa.addAll(serviciosExcluidosPorTipoPavimento);
           listaServiciosDesague = getServiciosParaFactibilidad(s, Parametro.IdTipoServicioT_DESAGUE,
@@ -384,8 +380,7 @@ public class ConsultaMACDAO implements ConsultaMACDAOLocal {
           validarOrigenParaConexionMasiva(tbSolicitudServicio, origenConexionFisica);
           listaServiciosDesague = new ArrayList<TbServicio>(1);
           agregarSeriviciosCierresYReaperturas(s, listaServiciosDesague,
-              Parametro.SERVICIO_CierreConexionAlcantarillado,
-              Parametro.IdTipoServicioT_DESAGUE);// Cambio
+              Parametro.SERVICIO_CierreConexionAlcantarillado, Parametro.IdTipoServicioT_DESAGUE);// Cambio
           // 24/01/2022
           agregarSeriviciosCierresYReaperturas(s, listaServiciosDesague,
               Parametro.SERVICIO_ReaperturaConexionAlcantarillado,
@@ -395,14 +390,14 @@ public class ConsultaMACDAO implements ConsultaMACDAOLocal {
         case idOrigenConexionFisica_ENDOGENA:
           validarOrigenParaConexionMasiva(tbSolicitudServicio, origenConexionFisica);
           listaServiciosDesague = new ArrayList<TbServicio>(1);
-          tbServicio = tbServicioFacadeLocal.find(s,
-              Parametro.SERVICIO_ConexionEndogenaDesague.getInt());
-          TbPredio tbPredio = administrarPredioDAOLocal.buscarPredio_E(s,
-              tbSolicitudServicio.getNumPredio());
+          tbServicio =
+              tbServicioFacadeLocal.find(s, Parametro.SERVICIO_ConexionEndogenaDesague.getInt());
+          TbPredio tbPredio =
+              administrarPredioDAOLocal.buscarPredio_E(s, tbSolicitudServicio.getNumPredio());
           TbProyectoConexiones proyectoDesague;
           /*
-           * SI ES ENDOGENA EL PRECIO DEL SERVICIO ES INDICADO POR LA GOI AL MOMENTO DE
-           * REGISTRAR EL PROYECTO
+           * SI ES ENDOGENA EL PRECIO DEL SERVICIO ES INDICADO POR LA GOI AL MOMENTO DE REGISTRAR EL
+           * PROYECTO
            */
           if (tbPredio != null
               && (proyectoDesague = tbPredio.getTbProyectoConexionesDesague()) != null) {
@@ -464,18 +459,17 @@ public class ConsultaMACDAO implements ConsultaMACDAOLocal {
   private void validarOrigenParaConexionMasiva(TbSolicitudServicio tbSolicitudServicio,
       Parametro origenConexionFisica) {
     if (tbSolicitudServicio.getNumPredio() == null) {
-      throw new ExceptionComercial(
-          "PARA QUE LA CONEXI&Oacute;N SEA " + origenConexionFisica.getVal() + "-"
-              + origenConexionFisica.getDescripcion()
-              + " LA SOLICITUD DEBE PROVENIR POR CONEXI&Oacute;N MASIVA");
+      throw new ExceptionComercial("PARA QUE LA CONEXI&Oacute;N SEA "
+          + origenConexionFisica.getVal() + "-" + origenConexionFisica.getDescripcion()
+          + " LA SOLICITUD DEBE PROVENIR POR CONEXI&Oacute;N MASIVA");
     }
   }
 
   private void agregarSeriviciosAccesoriosFaltantes(Session s, List<TbServicio> listaServicios,
       Parametro tipoServicioT) {
-    List<TbServicio> accesoriosFaltantes = tbServicioFacadeLocal.buscarActividadesPorServicioYTipoServicio(
-        s,
-        Parametro.SERVICIO_AccesoriosConexionesMasivas.getInt(), tipoServicioT.getVal());
+    List<TbServicio> accesoriosFaltantes =
+        tbServicioFacadeLocal.buscarActividadesPorServicioYTipoServicio(s,
+            Parametro.SERVICIO_AccesoriosConexionesMasivas.getInt(), tipoServicioT.getVal());
     if (accesoriosFaltantes != null && !accesoriosFaltantes.isEmpty()) {
       listaServicios.addAll(accesoriosFaltantes);
     }
@@ -483,8 +477,8 @@ public class ConsultaMACDAO implements ConsultaMACDAOLocal {
 
   private void agregarSeriviciosParaRecuperoDirecto(Session s, List<TbServicio> listaServicios,
       List<TbSolicitudServiciosSolicitados> servSolicitados) {
-    TbServicio tbServicio = servSolicitados.get(0)
-        .getTbServicio();/* Para solicitudes de recupero directo */
+    TbServicio tbServicio =
+        servSolicitados.get(0).getTbServicio();/* Para solicitudes de recupero directo */
 
     if (tbServicio.getNumServicio() == Parametro.SERVICIO_RecuperoUsuariosNotificados.getInt()) {
       // tbServicio = tbServicioFacadeLocal.find(s,
@@ -496,13 +490,12 @@ public class ConsultaMACDAO implements ConsultaMACDAOLocal {
   }
 
   private void agregarSeriviciosExtrasVegetativaDeUsuario(Session s,
-      List<TbServicio> listaServicios,
-      Parametro tipoServicioT) {
+      List<TbServicio> listaServicios, Parametro tipoServicioT) {
     TbServicio tbServicio;
     switch (tipoServicioT) {
       case IdTipoServicioT_AGUA:
-        tbServicio = tbServicioFacadeLocal.find(s,
-            Parametro.SERVICIO_AperturaDeServicioDeAgua.getInt());
+        tbServicio =
+            tbServicioFacadeLocal.find(s, Parametro.SERVICIO_AperturaDeServicioDeAgua.getInt());
         listaServicios.add(tbServicio);
         break;
       case IdTipoServicioT_DESAGUE:
@@ -533,7 +526,8 @@ public class ConsultaMACDAO implements ConsultaMACDAOLocal {
       throws RuntimeException {
     List<DetalleServConc> lista;
 
-    lista = s.createNativeQuery("select * from sp_rec_detalle_servicios(:numSolicitud)",
+    lista = s
+        .createNativeQuery("select * from sp_rec_detalle_servicios(:numSolicitud)",
             DetalleServConc.class)
         .setParameter("numSolicitud", numSolicitud)
         .setResultTransformer(Transformers.aliasToBean(DetalleServConc.class)).list();
@@ -559,8 +553,8 @@ public class ConsultaMACDAO implements ConsultaMACDAOLocal {
   @Override
   public Long buscarSolicitudConOficioRespuesta(Session s, Long numOficioRespuesta, int anio) {
     Long uniqueResult = s.createQuery(
-            "SELECT o.numSolicitud FROM TbSolicitudServicio AS o WHERE o.tbOficioRpta.tbOficioRptaPK.oficioNumero=? and o.tbOficioRpta.tbOficioRptaPK.oficioAnio=? and o.idEstadoAtencionT<>?",
-            Long.class).setParameter(1, numOficioRespuesta).setParameter(2, anio)
+        "SELECT o.numSolicitud FROM TbSolicitudServicio AS o WHERE o.tbOficioRpta.tbOficioRptaPK.oficioNumero=? and o.tbOficioRpta.tbOficioRptaPK.oficioAnio=? and o.idEstadoAtencionT<>?",
+        Long.class).setParameter(1, numOficioRespuesta).setParameter(2, anio)
         .setParameter(3, Parametro.IdEstadoAtencionSolicitudT_ANULADO.getVal()).setMaxResults(1)
         .uniqueResultOptional().orElse(null);
 
@@ -593,20 +587,18 @@ public class ConsultaMACDAO implements ConsultaMACDAOLocal {
   @Override
   public List<TbFactibilidadUu> buscarListaUnidadesUsoFactibilidad(Session s, int numFactibilidad)
       throws Exception {
-    List<TbFactibilidadUu> lista = s
-        .createQuery("from TbFactibilidadUu as o  where o.tbFactibilidad.numFactibilidad=?",
-            TbFactibilidadUu.class)
-        .setParameter(1, numFactibilidad).list();
+    List<TbFactibilidadUu> lista =
+        s.createQuery("from TbFactibilidadUu as o  where o.tbFactibilidad.numFactibilidad=?",
+            TbFactibilidadUu.class).setParameter(1, numFactibilidad).list();
     return lista;
   }
 
   @Override
   public List<TbFactibilidadMat> buscarListaMaterialesFactibilidad(Session s, int numFactibilidad)
       throws Exception {
-    List<TbFactibilidadMat> lista = s
-        .createQuery("from TbFactibilidadMat as o  where o.tbFactibilidad.numFactibilidad=?",
-            TbFactibilidadMat.class)
-        .setParameter(1, numFactibilidad).list();
+    List<TbFactibilidadMat> lista =
+        s.createQuery("from TbFactibilidadMat as o  where o.tbFactibilidad.numFactibilidad=?",
+            TbFactibilidadMat.class).setParameter(1, numFactibilidad).list();
     return lista;
   }
 
@@ -644,40 +636,36 @@ public class ConsultaMACDAO implements ConsultaMACDAOLocal {
 
   @Override
   public List<TbSolicitudDatosComplementarios> buscarTbSolicitudDatosComplementarioses(Session s,
-      Long numSolicitud)
-      throws Exception {
+      Long numSolicitud) throws Exception {
 
     CriteriaBuilder cb = s.getCriteriaBuilder();
-    CriteriaQuery<TbSolicitudDatosComplementarios> cq = cb.createQuery(
-        TbSolicitudDatosComplementarios.class);
+    CriteriaQuery<TbSolicitudDatosComplementarios> cq =
+        cb.createQuery(TbSolicitudDatosComplementarios.class);
     Root<TbSolicitudDatosComplementarios> root = cq.from(TbSolicitudDatosComplementarios.class);
 
-    cq.select(root)
-        .where(cb.equal(root.get("tbSolicitudDatosComplementariosPK").get("numSolicitud"),
-            numSolicitud));
+    cq.select(root).where(
+        cb.equal(root.get("tbSolicitudDatosComplementariosPK").get("numSolicitud"), numSolicitud));
 
-    List<TbSolicitudDatosComplementarios> tbSolicitudDatosComplementarioses = s.createQuery(cq)
-        .getResultList();
+    List<TbSolicitudDatosComplementarios> tbSolicitudDatosComplementarioses =
+        s.createQuery(cq).getResultList();
 
     return tbSolicitudDatosComplementarioses;
   }
 
   @Override
   public List<TbSolicitudServiciosSolicitados> buscarTbSolicitudServiciosSolicitadoses(Session s,
-      Long numSolicitud)
-      throws Exception {
+      Long numSolicitud) throws Exception {
 
     CriteriaBuilder cb = s.getCriteriaBuilder();
-    CriteriaQuery<TbSolicitudServiciosSolicitados> cq = cb.createQuery(
-        TbSolicitudServiciosSolicitados.class);
+    CriteriaQuery<TbSolicitudServiciosSolicitados> cq =
+        cb.createQuery(TbSolicitudServiciosSolicitados.class);
     Root<TbSolicitudServiciosSolicitados> root = cq.from(TbSolicitudServiciosSolicitados.class);
 
-    cq.select(root)
-        .where(cb.equal(root.get("tbSolicitudServiciosSolicitadosPK").get("numSolicitud"),
-            numSolicitud));
+    cq.select(root).where(
+        cb.equal(root.get("tbSolicitudServiciosSolicitadosPK").get("numSolicitud"), numSolicitud));
 
-    List<TbSolicitudServiciosSolicitados> tbSolicitudServiciosSolicitadoses = s.createQuery(cq)
-        .getResultList();
+    List<TbSolicitudServiciosSolicitados> tbSolicitudServiciosSolicitadoses =
+        s.createQuery(cq).getResultList();
 
     return tbSolicitudServiciosSolicitadoses;
   }
@@ -692,8 +680,8 @@ public class ConsultaMACDAO implements ConsultaMACDAOLocal {
     TbSolicitudServicio tbSolicitudServicio = new TbSolicitudServicio(numSolicitud);
     Predicate pred = cb.equal(root.get("tbSolicitudServicio"), tbSolicitudServicio);
     cq.select(root).where(pred);
-    List<TbSolicitudServicioTipoUso> tbSolicitudServiciosTipoUso = s.createQuery(cq)
-        .getResultList();
+    List<TbSolicitudServicioTipoUso> tbSolicitudServiciosTipoUso =
+        s.createQuery(cq).getResultList();
 
     return tbSolicitudServiciosTipoUso;
   }
@@ -750,8 +738,7 @@ public class ConsultaMACDAO implements ConsultaMACDAOLocal {
 
   @Override
   public TbOficioRpta buscarTbOficioRptaJoinSolicitud(Session s, Long oficioNumero, int anio,
-      Long idCorrZonal)
-      throws Exception {
+      Long idCorrZonal) throws Exception {
 
     CriteriaBuilder cb = s.getCriteriaBuilder();
     CriteriaQuery<TbOficioRpta> cq = cb.createQuery(TbOficioRpta.class);
@@ -795,12 +782,11 @@ public class ConsultaMACDAO implements ConsultaMACDAOLocal {
 
   @Override
   public List<TbOficioRptaDetalleServicios> buscarTbOficioRptaDetalleServicios(Session s,
-      Long oficioNumero, int anio)
-      throws Exception {
+      Long oficioNumero, int anio) throws Exception {
 
     CriteriaBuilder cb = s.getCriteriaBuilder();
-    CriteriaQuery<TbOficioRptaDetalleServicios> cq = cb.createQuery(
-        TbOficioRptaDetalleServicios.class);
+    CriteriaQuery<TbOficioRptaDetalleServicios> cq =
+        cb.createQuery(TbOficioRptaDetalleServicios.class);
     Root<TbOficioRptaDetalleServicios> root = cq.from(TbOficioRptaDetalleServicios.class);
 
     // Fetch join para tbServicio
@@ -815,8 +801,8 @@ public class ConsultaMACDAO implements ConsultaMACDAOLocal {
 
     cq.select(root).where(cb.and(p1, p2));
 
-    List<TbOficioRptaDetalleServicios> listTbOficioRptaDetalleServicios = s.createQuery(cq)
-        .getResultList();
+    List<TbOficioRptaDetalleServicios> listTbOficioRptaDetalleServicios =
+        s.createQuery(cq).getResultList();
 
     return listTbOficioRptaDetalleServicios;
   }
@@ -825,9 +811,10 @@ public class ConsultaMACDAO implements ConsultaMACDAOLocal {
   public TbReciboColateral buscarReciboColateral(Session s, Long numSolicitud) throws Exception {
     List<TbReciboColateral> lista = null;
     TbReciboColateral colateral = null;
-    lista = s.createNativeQuery(
-        "from TbReciboColateral as o where o.tbSolicitudServicio.numSolicitud=?",
-        TbReciboColateral.class).setParameter(1, numSolicitud).list();// puede ver mas de un recibo
+    lista = s
+        .createNativeQuery("from TbReciboColateral as o where o.tbSolicitudServicio.numSolicitud=?",
+            TbReciboColateral.class)
+        .setParameter(1, numSolicitud).list();// puede ver mas de un recibo
 
     if (lista != null && !lista.isEmpty()) {
       colateral = lista.get(0);
@@ -837,26 +824,26 @@ public class ConsultaMACDAO implements ConsultaMACDAOLocal {
 
   @Override
   public List<TbSolicitudDatosComplementarios> buscarSolicitudesPorFecha(Session s,
-      Date fechaInicio, Date fechaFin)
-      throws RuntimeException {
+      Date fechaInicio, Date fechaFin) throws RuntimeException {
     // Ajusta el rango de fechas como en el método original
     Fecha fi = new Fecha(fechaInicio);
     Fecha ff = new Fecha(fechaFin);
     ff.getCalendar().add(Calendar.DATE, 1);
     ff.getCalendar().add(Calendar.MILLISECOND, -1);
     CriteriaBuilder cb = s.getCriteriaBuilder();
-    CriteriaQuery<TbSolicitudDatosComplementarios> cq = cb.createQuery(
-        TbSolicitudDatosComplementarios.class);
+    CriteriaQuery<TbSolicitudDatosComplementarios> cq =
+        cb.createQuery(TbSolicitudDatosComplementarios.class);
     Root<TbSolicitudDatosComplementarios> root = cq.from(TbSolicitudDatosComplementarios.class);
     // Fetch JOIN para tbSolicitudServicio
     root.fetch("tbSolicitudServicio", jakarta.persistence.criteria.JoinType.LEFT);
     // Alias/join para tbSolicitudServicio
     Join<?, ?> sol = root.join("tbSolicitudServicio");
     // Restricciones
-    Predicate tipoComp = cb.equal(
-        root.get("tbSolicitudDatosComplementariosPK").get("idTipoComplementoSolicitudT"),
-        Parametro.IdTipoComplementoSolicitudT_SOLICITANTE.getVal());
-    Predicate fechaBetween = cb.between(sol.get("fecha"), new Timestamp(fi.getTime()), new Timestamp(ff.getTime()));
+    Predicate tipoComp =
+        cb.equal(root.get("tbSolicitudDatosComplementariosPK").get("idTipoComplementoSolicitudT"),
+            Parametro.IdTipoComplementoSolicitudT_SOLICITANTE.getVal());
+    Predicate fechaBetween =
+        cb.between(sol.get("fecha"), new Timestamp(fi.getTime()), new Timestamp(ff.getTime()));
     cq.select(root).where(cb.and(tipoComp, fechaBetween));
     List<TbSolicitudDatosComplementarios> list = s.createQuery(cq).getResultList();
     return list;
@@ -864,8 +851,7 @@ public class ConsultaMACDAO implements ConsultaMACDAOLocal {
 
   @Override
   public TO_RecursoApelacion buscarRecursoApelacionPorReclamoParaRegistrarResolucionSunass(
-      Session s, Long numReclamo)
-      throws Exception {
+      Session s, Long numReclamo) throws Exception {
     TO_RecursoApelacion objRecursoApelacion = null;
     TbReclamo tbReclamo;
     TbRecursoApelacion tbRecursoApelacion = null;
@@ -890,7 +876,8 @@ public class ConsultaMACDAO implements ConsultaMACDAOLocal {
         throw new ExceptionComercial(
             "RECLAMO N° " + numReclamo + " NO PRESENTA RECURSO DE APELACIÓN.");
       }
-      tbRecursoApelacionResolucionSunass = tbRecursoApelacion.getTbRecursoApelacionResolucionSunass();
+      tbRecursoApelacionResolucionSunass =
+          tbRecursoApelacion.getTbRecursoApelacionResolucionSunass();
       if (tbRecursoApelacionResolucionSunass != null) {
         throw new ExceptionComercial(
             "RECLAMO N° " + numReclamo + " YA CUENTA CON RESOLUCIÓN DE SUNASS N° "
@@ -905,14 +892,12 @@ public class ConsultaMACDAO implements ConsultaMACDAOLocal {
 
       // Consulta nativa al procedimiento almacenado
       NativeQuery<?> query = s.createNativeQuery(
-          "select * from sp_mac_buscarrecursoapelacionporreclamo(?)",
-          TO_RecursoApelacion.class);
+          "select * from sp_mac_buscarrecursoapelacionporreclamo(?)", TO_RecursoApelacion.class);
       query.setParameter(1, tbReclamo.getIdCorrReclamo());
       objRecursoApelacion = (TO_RecursoApelacion) query.getSingleResult();
 
-      objRecursoApelacion.setFechaHoraInicioAtencion(
-          Fecha.cambiarFormatoInmediato(Calendar.getInstance().getTime(),
-              Fecha.DATE_FORMAT_NOW_MSEC));
+      objRecursoApelacion.setFechaHoraInicioAtencion(Fecha
+          .cambiarFormatoInmediato(Calendar.getInstance().getTime(), Fecha.DATE_FORMAT_NOW_MSEC));
     } catch (Exception e) {
       throw e;
     }
@@ -929,33 +914,32 @@ public class ConsultaMACDAO implements ConsultaMACDAOLocal {
 
   @Override
   public Long getNumServicioByNumSolicitud(Session s, Long numSolicitud) {
-    Long uniqueResult = s.createNativeQuery("select * from f_get_numservicio_by_numsolicitud(?)",
-            Long.class)
-        .setParameter(1, numSolicitud).setMaxResults(1).uniqueResultOptional().orElse(null);
+    Long uniqueResult =
+        s.createNativeQuery("select * from f_get_numservicio_by_numsolicitud(?)", Long.class)
+            .setParameter(1, numSolicitud).setMaxResults(1).uniqueResultOptional().orElse(null);
     return uniqueResult;
   }
 
   @Override
   public Long getIdCorrRecursoApelacion(Session s, long recursoApelacion) throws RuntimeException {
-    Long uniqueResult = s.createNativeQuery("select * from f_getidcorrrecursoapelacion(?)",
-            Long.class)
-        .setParameter(1, recursoApelacion).setMaxResults(1).uniqueResultOptional().orElse(null);
+    Long uniqueResult =
+        s.createNativeQuery("select * from f_getidcorrrecursoapelacion(?)", Long.class)
+            .setParameter(1, recursoApelacion).setMaxResults(1).uniqueResultOptional().orElse(null);
     return uniqueResult;
   }
 
   @Override
   public List<TbSolicitudDatosComplementarios> buscarSolicitudesPorDocumento(Session s,
-      String idTipoDoc, String doc)
-      throws RuntimeException {
+      String idTipoDoc, String doc) throws RuntimeException {
     CriteriaBuilder cb = s.getCriteriaBuilder();
-    CriteriaQuery<TbSolicitudDatosComplementarios> cq = cb.createQuery(
-        TbSolicitudDatosComplementarios.class);
+    CriteriaQuery<TbSolicitudDatosComplementarios> cq =
+        cb.createQuery(TbSolicitudDatosComplementarios.class);
     Root<TbSolicitudDatosComplementarios> root = cq.from(TbSolicitudDatosComplementarios.class);
     root.fetch("tbSolicitudServicio", jakarta.persistence.criteria.JoinType.LEFT);
     Join<?, ?> sol = root.join("tbSolicitudServicio");
-    Predicate tipoComp = cb.equal(
-        root.get("tbSolicitudDatosComplementariosPK").get("idTipoComplementoSolicitudT"),
-        Parametro.IdTipoComplementoSolicitudT_SOLICITANTE.getVal());
+    Predicate tipoComp =
+        cb.equal(root.get("tbSolicitudDatosComplementariosPK").get("idTipoComplementoSolicitudT"),
+            Parametro.IdTipoComplementoSolicitudT_SOLICITANTE.getVal());
     Predicate tipoDoc = cb.equal(root.get("idTipoDocumentoT"), idTipoDoc);
     Predicate codigo = cb.equal(root.get("codigoCliente"), doc);
     cq.select(root).where(cb.and(tipoComp, tipoDoc, codigo));
@@ -967,8 +951,7 @@ public class ConsultaMACDAO implements ConsultaMACDAOLocal {
   public List<TO_EstadoArticulo> listAllEstadoArticulo(Session s) throws RuntimeException {
     List<TO_EstadoArticulo> lista = null;
     NativeQuery<TO_EstadoArticulo> q = s.createNativeQuery(
-        "select * from f_copy_getdescobjetos_desccampo(?)",
-        TO_EstadoArticulo.class);
+        "select * from f_copy_getdescobjetos_desccampo(?)", TO_EstadoArticulo.class);
     q.setParameter(1, "id_tipo_estado_articulo_sunass_t");
     q.setResultTransformer(Transformers.aliasToBean(TO_EstadoArticulo.class));
     lista = q.list();
@@ -979,12 +962,12 @@ public class ConsultaMACDAO implements ConsultaMACDAOLocal {
   public List<TbSolicitudDatosComplementarios> buscarSolicitudesPorNombreSolicitante(Session s,
       String nombreSolicitante) throws RuntimeException {
     CriteriaBuilder cb = s.getCriteriaBuilder();
-    CriteriaQuery<TbSolicitudDatosComplementarios> cq = cb.createQuery(
-        TbSolicitudDatosComplementarios.class);
+    CriteriaQuery<TbSolicitudDatosComplementarios> cq =
+        cb.createQuery(TbSolicitudDatosComplementarios.class);
     Root<TbSolicitudDatosComplementarios> root = cq.from(TbSolicitudDatosComplementarios.class);
-    Predicate tipoComp = cb.equal(
-        root.get("tbSolicitudDatosComplementariosPK").get("idTipoComplementoSolicitudT"),
-        Parametro.IdTipoComplementoSolicitudT_SOLICITANTE.getVal());
+    Predicate tipoComp =
+        cb.equal(root.get("tbSolicitudDatosComplementariosPK").get("idTipoComplementoSolicitudT"),
+            Parametro.IdTipoComplementoSolicitudT_SOLICITANTE.getVal());
     String pattern = "%" + nombreSolicitante.toLowerCase() + "%";
     List<Predicate> likePredicates = new ArrayList<>();
     likePredicates.add(cb.like(cb.lower(root.get("apellidoPaterno")), pattern));
@@ -997,21 +980,20 @@ public class ConsultaMACDAO implements ConsultaMACDAOLocal {
 
   @Override
   public List<TbSolicitudDatosComplementarios> buscarSolicitudes(Session s, String idTipoDoc,
-      String doc,
-      Date fechaInicio, Date fechaFin) throws RuntimeException {
+      String doc, Date fechaInicio, Date fechaFin) throws RuntimeException {
     Fecha fi = new Fecha(fechaInicio);
     Fecha ff = new Fecha(fechaFin);
     fi.getCalendar().add(java.util.Calendar.DATE, -1);
     ff.getCalendar().add(java.util.Calendar.DATE, 1);
     CriteriaBuilder cb = s.getCriteriaBuilder();
-    CriteriaQuery<TbSolicitudDatosComplementarios> cq = cb.createQuery(
-        TbSolicitudDatosComplementarios.class);
+    CriteriaQuery<TbSolicitudDatosComplementarios> cq =
+        cb.createQuery(TbSolicitudDatosComplementarios.class);
     Root<TbSolicitudDatosComplementarios> root = cq.from(TbSolicitudDatosComplementarios.class);
     root.fetch("tbSolicitudServicio", jakarta.persistence.criteria.JoinType.LEFT);
     Join<?, ?> sol = root.join("tbSolicitudServicio");
-    Predicate tipoComp = cb.equal(
-        root.get("tbSolicitudDatosComplementariosPK").get("idTipoComplementoSolicitudT"),
-        Parametro.IdTipoComplementoSolicitudT_SOLICITANTE.getVal());
+    Predicate tipoComp =
+        cb.equal(root.get("tbSolicitudDatosComplementariosPK").get("idTipoComplementoSolicitudT"),
+            Parametro.IdTipoComplementoSolicitudT_SOLICITANTE.getVal());
     Predicate tipoDoc = cb.equal(root.get("idTipoDocumentoT"), idTipoDoc);
     Predicate codigo = cb.equal(root.get("codigoCliente"), doc);
     Predicate fechaBetween = cb.between(sol.get("fecha"), fi.getDate(), ff.getDate());
@@ -1033,10 +1015,9 @@ public class ConsultaMACDAO implements ConsultaMACDAOLocal {
   public TbReciboFacturacion buscarReciboFacturacion(Session s, Long id_corr_recfac)
       throws RuntimeException {
     TbReciboFacturacion reciboFacturacion = null;
-    List<TbReciboFacturacion> lista = s
-        .createNativeQuery("from TbReciboFacturacion as o where o.idCorrRecfac=?",
-            TbReciboFacturacion.class)
-        .setParameter(1, id_corr_recfac).list();
+    List<TbReciboFacturacion> lista =
+        s.createNativeQuery("from TbReciboFacturacion as o where o.idCorrRecfac=?",
+            TbReciboFacturacion.class).setParameter(1, id_corr_recfac).list();
 
     if (lista != null) {
       reciboFacturacion = lista.get(0);
@@ -1046,8 +1027,7 @@ public class ConsultaMACDAO implements ConsultaMACDAOLocal {
 
   @Override
   public List<TbReciboFacturacionCargos> buscarDetalleReciboFacturacion(Session s,
-      Long id_corr_recfac)
-      throws RuntimeException {
+      Long id_corr_recfac) throws RuntimeException {
     List<TbReciboFacturacionCargos> lista = null;
     lista = s.createNativeQuery(
         "from TbReciboFacturacionCargos as o where o.tbReciboFacturacion.idCorrRecfac=? order by o.codigoCargo ",
@@ -1058,8 +1038,7 @@ public class ConsultaMACDAO implements ConsultaMACDAOLocal {
 
   @Override
   public List<mac_TableBeanBinding_Detalle_Recibos_x_Suministro> buscarDetalleReciboFacturacion_Pojo(
-      Session s,
-      Long id_corr_recfac) throws RuntimeException {
+      Session s, Long id_corr_recfac) throws RuntimeException {
     List<mac_TableBeanBinding_Detalle_Recibos_x_Suministro> lista = s
         .createNamedQuery(
             "mac_TableBeanBinding_Detalle_Recibos_x_Suministro.getDetalleRecibosSumin",
@@ -1070,21 +1049,19 @@ public class ConsultaMACDAO implements ConsultaMACDAOLocal {
 
   @Override
   public List<mac_TableBeanBinding_Detalle_Recibos_x_Suministro> buscarDetalleNota_Pojo(Session s,
-      Long id_corrTbNota)
-      throws RuntimeException {
+      Long id_corrTbNota) throws RuntimeException {
     List<mac_TableBeanBinding_Detalle_Recibos_x_Suministro> lista = null;
-    lista = s.createNamedQuery(
-            "mac_TableBeanBinding_Detalle_Recibos_x_Suministro.getDetalleNotaSumin",
-            mac_TableBeanBinding_Detalle_Recibos_x_Suministro.class).setParameter(1, id_corrTbNota)
-        .list();
+    lista = s
+        .createNamedQuery("mac_TableBeanBinding_Detalle_Recibos_x_Suministro.getDetalleNotaSumin",
+            mac_TableBeanBinding_Detalle_Recibos_x_Suministro.class)
+        .setParameter(1, id_corrTbNota).list();
     return lista;
   }
   // BUSQUEDA AVANZADA
 
   @Override
   public List<mac_TableBeanBinding_buscarSuministro_Avanzada> buscarSuministro_Avanzada(Session s,
-      String nombre,
-      String via, String zona, String direccion, int idProvincia, int idDistrito)
+      String nombre, String via, String zona, String direccion, int idProvincia, int idDistrito)
       throws RuntimeException {
     List<mac_TableBeanBinding_buscarSuministro_Avanzada> lista = null;
     lista = s
@@ -1092,15 +1069,13 @@ public class ConsultaMACDAO implements ConsultaMACDAOLocal {
             "mac_TableBeanBinding_buscarSuministro_Avanzada.getSuministrosEncontrados",
             mac_TableBeanBinding_buscarSuministro_Avanzada.class)
         .setParameter(1, nombre).setParameter(2, via).setParameter(3, zona)
-        .setParameter(4, direccion)
-        .setParameter(5, idProvincia).setParameter(6, idDistrito).list();
+        .setParameter(4, direccion).setParameter(5, idProvincia).setParameter(6, idDistrito).list();
     return lista;
   }
 
   @Override
   public List<mac_TableBeanBinding_buscarSuministro_Avanzada> buscarSuministro_Tipo_Documento(
-      Session s,
-      String tipoDocumento, String numeroDocumento) throws RuntimeException {
+      Session s, String tipoDocumento, String numeroDocumento) throws RuntimeException {
     List<mac_TableBeanBinding_buscarSuministro_Avanzada> lista = null;
     lista = s
         .createNamedQuery(
@@ -1115,10 +1090,8 @@ public class ConsultaMACDAO implements ConsultaMACDAOLocal {
 
   @Override
   public List<mac_TableBeanBinding_Documento> buscarDocumentosApelacion(Session s, int tipoBusqueda,
-      String nombre,
-      String tipoDocumento, String numeroDocumento, Date fechaMenor, Date fechaMayor,
-      Integer limite,
-      Boolean anulados) throws RuntimeException {
+      String nombre, String tipoDocumento, String numeroDocumento, Date fechaMenor, Date fechaMayor,
+      Integer limite, Boolean anulados) throws RuntimeException {
     List<mac_TableBeanBinding_Documento> lista = s
         .createNamedQuery("mac_TableBeanBinding_Documento.getDocumentosApelacion",
             mac_TableBeanBinding_Documento.class)
@@ -1130,10 +1103,8 @@ public class ConsultaMACDAO implements ConsultaMACDAOLocal {
 
   @Override
   public List<mac_TableBeanBinding_Documento> buscarDocumentosAplicacion(Session s,
-      int tipoBusqueda, String nombre,
-      String tipoDocumento, String numeroDocumento, Date fechaMenor, Date fechaMayor,
-      Integer limite,
-      Boolean anulados) throws RuntimeException {
+      int tipoBusqueda, String nombre, String tipoDocumento, String numeroDocumento,
+      Date fechaMenor, Date fechaMayor, Integer limite, Boolean anulados) throws RuntimeException {
     List<mac_TableBeanBinding_Documento> lista = null;
     lista = s
         .createNamedQuery("mac_TableBeanBinding_Documento.getDocumentosAplicacion",
@@ -1146,9 +1117,8 @@ public class ConsultaMACDAO implements ConsultaMACDAOLocal {
 
   @Override
   public List<mac_TableBeanBinding_Documento> buscarDocumentosReconsideracion(Session s,
-      int tipoBusqueda,
-      String nombre, String tipoDocumento, String numeroDocumento, Date fechaMenor, Date fechaMayor,
-      Integer limite, Boolean anulados) throws RuntimeException {
+      int tipoBusqueda, String nombre, String tipoDocumento, String numeroDocumento,
+      Date fechaMenor, Date fechaMayor, Integer limite, Boolean anulados) throws RuntimeException {
     List<mac_TableBeanBinding_Documento> lista = null;
     lista = s
         .createNamedQuery("mac_TableBeanBinding_Documento.getDocumentosReconsideracion",
@@ -1161,10 +1131,8 @@ public class ConsultaMACDAO implements ConsultaMACDAOLocal {
 
   @Override
   public List<mac_TableBeanBinding_Documento> buscarDocumentosReclamo(Session s, int tipoBusqueda,
-      String nombre,
-      String tipoDocumento, String numeroDocumento, Date fechaMenor, Date fechaMayor,
-      Integer limite,
-      Boolean anulados) throws RuntimeException {
+      String nombre, String tipoDocumento, String numeroDocumento, Date fechaMenor, Date fechaMayor,
+      Integer limite, Boolean anulados) throws RuntimeException {
     List<mac_TableBeanBinding_Documento> lista = null;
     lista = s
         .createNamedQuery("mac_TableBeanBinding_Documento.getDocumentosReclamo",
@@ -1177,10 +1145,8 @@ public class ConsultaMACDAO implements ConsultaMACDAOLocal {
 
   @Override
   public List<mac_TableBeanBinding_Documento> buscarDocumentosProblema(Session s, int tipoBusqueda,
-      String nombre,
-      String tipoDocumento, String numeroDocumento, Date fechaMenor, Date fechaMayor,
-      Integer limite,
-      Boolean anulados) throws RuntimeException {
+      String nombre, String tipoDocumento, String numeroDocumento, Date fechaMenor, Date fechaMayor,
+      Integer limite, Boolean anulados) throws RuntimeException {
     List<mac_TableBeanBinding_Documento> lista = null;
     lista = s
         .createNamedQuery("mac_TableBeanBinding_Documento.getDocumentosProblema",
@@ -1193,10 +1159,8 @@ public class ConsultaMACDAO implements ConsultaMACDAOLocal {
 
   @Override
   public List<mac_TableBeanBinding_Documento> buscarDocumentosSolicitud(Session s, int tipoBusqueda,
-      String nombre,
-      String tipoDocumento, String numeroDocumento, Date fechaMenor, Date fechaMayor,
-      Integer limite,
-      Boolean anulados) throws RuntimeException {
+      String nombre, String tipoDocumento, String numeroDocumento, Date fechaMenor, Date fechaMayor,
+      Integer limite, Boolean anulados) throws RuntimeException {
     List<mac_TableBeanBinding_Documento> lista = null;
 
     lista = s
@@ -1210,10 +1174,8 @@ public class ConsultaMACDAO implements ConsultaMACDAOLocal {
 
   @Override
   public List<mac_TableBeanBinding_Documento> buscarDocumentosNegociacion(Session s,
-      int tipoBusqueda, String nombre,
-      String tipoDocumento, String numeroDocumento, Date fechaMenor, Date fechaMayor,
-      Integer limite,
-      Boolean anulados) {
+      int tipoBusqueda, String nombre, String tipoDocumento, String numeroDocumento,
+      Date fechaMenor, Date fechaMayor, Integer limite, Boolean anulados) {
     List<mac_TableBeanBinding_Documento> lista = null;
     lista = s
         .createNamedQuery("mac_TableBeanBinding_Documento.getDocumentosNegociacion",
@@ -1240,18 +1202,16 @@ public class ConsultaMACDAO implements ConsultaMACDAOLocal {
   public TbOficioRptaPK buscarOficioRpta(Session s, Integer idCorrNumContratoPendiente)
       throws RuntimeException {
     TbOficioRptaPK oficioRptaPK = null;
-    oficioRptaPK = s
-        .createNativeQuery(
-            "from TbOficioRpta as o where o.idCorrNumContratoPendiente=? and o.flagAnulado = false ",
-            TbOficioRptaPK.class)
-        .setParameter(1, idCorrNumContratoPendiente).uniqueResultOptional().orElse(null);
+    oficioRptaPK = s.createNativeQuery(
+        "from TbOficioRpta as o where o.idCorrNumContratoPendiente=? and o.flagAnulado = false ",
+        TbOficioRptaPK.class).setParameter(1, idCorrNumContratoPendiente).uniqueResultOptional()
+        .orElse(null);
     return oficioRptaPK;
   }
 
   @Override
   public TbContratoSuministroPendiente buscarContratoPendienteNumeroSolicitud(Session s,
-      Long numSolicitud)
-      throws RuntimeException {
+      Long numSolicitud) throws RuntimeException {
     TbContratoSuministroPendiente tbContratoSuministroPendiente = null;
     tbContratoSuministroPendiente = s
         .createNativeQuery("from TbContratoSuministroPendiente as o where o.numSolicitud=? ",
@@ -1262,12 +1222,12 @@ public class ConsultaMACDAO implements ConsultaMACDAOLocal {
 
   @Override
   public List<TO_Consulta_Contrato> buscarContratoPendienteDniSolicitante(Session s,
-      int tipoBusqueda,
-      String idTipoDocumentoT, String numDocumento, String nombreSolicitante, int limite) {
+      int tipoBusqueda, String idTipoDocumentoT, String numDocumento, String nombreSolicitante,
+      int limite) {
     List<TO_Consulta_Contrato> lista = null;
     lista = s.createNativeQuery(
-            "select numero_contrato as numeroContrato, nombre_solicitante as nombreSolicitante, desc_tipo_documento_t as descTipoDocumentoT, num_documento as numDocumento from sp_mac_buscar_contratos_pendientes_busqavanz(?,?,?,?,?)",
-            TO_Consulta_Contrato.class).setParameter(1, tipoBusqueda).setParameter(2, idTipoDocumentoT)
+        "select numero_contrato as numeroContrato, nombre_solicitante as nombreSolicitante, desc_tipo_documento_t as descTipoDocumentoT, num_documento as numDocumento from sp_mac_buscar_contratos_pendientes_busqavanz(?,?,?,?,?)",
+        TO_Consulta_Contrato.class).setParameter(1, tipoBusqueda).setParameter(2, idTipoDocumentoT)
         .setParameter(3, numDocumento).setParameter(4, nombreSolicitante).setParameter(5, limite)
         .getResultList();
 
@@ -1276,8 +1236,7 @@ public class ConsultaMACDAO implements ConsultaMACDAOLocal {
 
   @Override
   public List<TO_Consulta_By_DNI_Nombre_Solicitud> buscarOficioRespuesta(Session s,
-      int tipoBusqueda,
-      String idTipoDoc, String numDoc, String solicitante, int limite) {
+      int tipoBusqueda, String idTipoDoc, String numDoc, String solicitante, int limite) {
     List<TO_Consulta_By_DNI_Nombre_Solicitud> lista = null;
     lista = s
         .createNativeQuery("select * from sp_mac_buscar_oficiorpta_by_dni_nombre_sol(?,?,?,?,?)",
@@ -1289,8 +1248,8 @@ public class ConsultaMACDAO implements ConsultaMACDAOLocal {
 
   @Override
   public List<mac_TableBeanBinding_buscarConvenio> buscarConvenioNombreDireccionPaginado(Session s,
-      String nombre,
-      String direccion, int numRegistrosDevolver, int inicioPaginaActual) throws Exception {
+      String nombre, String direccion, int numRegistrosDevolver, int inicioPaginaActual)
+      throws Exception {
     List<mac_TableBeanBinding_buscarConvenio> lista = null;
     lista = s
         .createNamedQuery("mac_TableBeanBinding_buscarConvenio.getConvenioNombreDireccion",
@@ -1302,8 +1261,7 @@ public class ConsultaMACDAO implements ConsultaMACDAOLocal {
 
   @Override
   public List<mac_TableBeanBinding_buscarConvenio> buscarConvenioNumIncripcionPaginado(Session s,
-      long numInscripcion,
-      int numRegistroDevolver, int inicioPaginaActual) throws Exception {
+      long numInscripcion, int numRegistroDevolver, int inicioPaginaActual) throws Exception {
     List<mac_TableBeanBinding_buscarConvenio> lista = null;
     lista = s
         .createNamedQuery("mac_TableBeanBinding_buscarConvenio.getConvenioNumInscripcion",
@@ -1316,9 +1274,8 @@ public class ConsultaMACDAO implements ConsultaMACDAOLocal {
 
   @Override
   public List<mac_TableBeanBinding_buscarConvenio> buscarConvenioNumeroDocumentoTitularSuministroPaginado(
-      Session s,
-      String idTipoDocumento, String numDocumento, int numRegistroDevolver, int inicioPaginaActual)
-      throws Exception {
+      Session s, String idTipoDocumento, String numDocumento, int numRegistroDevolver,
+      int inicioPaginaActual) throws Exception {
     List<mac_TableBeanBinding_buscarConvenio> lista = null;
 
     lista = s
@@ -1326,17 +1283,14 @@ public class ConsultaMACDAO implements ConsultaMACDAOLocal {
             "mac_TableBeanBinding_buscarConvenio.getConvenioNumeroDocumentoTitularSuministro",
             mac_TableBeanBinding_buscarConvenio.class)
         .setParameter(1, idTipoDocumento).setParameter(2, numDocumento)
-        .setParameter(3, numRegistroDevolver)
-        .setParameter(4, inicioPaginaActual).getResultList();
+        .setParameter(3, numRegistroDevolver).setParameter(4, inicioPaginaActual).getResultList();
     return lista;
   }
 
   @Override
   public List<TO_ReciboColateral> buscarColateralCRC__MAC(Session s, Integer opcBusqueda,
-      String recColSerie,
-      String recColCodigo, String recColVerificacion, Long numSolicitud, String idTipoDoc,
-      String numDoc)
-      throws Exception {
+      String recColSerie, String recColCodigo, String recColVerificacion, Long numSolicitud,
+      String idTipoDoc, String numDoc) throws Exception {
     List<TO_ReciboColateral> lista = null;
 
     lista = s
@@ -1344,8 +1298,7 @@ public class ConsultaMACDAO implements ConsultaMACDAOLocal {
             TO_ReciboColateral.class)
         .setParameter(1, opcBusqueda).setParameter(2, recColSerie).setParameter(3, recColCodigo)
         .setParameter(4, recColVerificacion).setParameter(5, numSolicitud)
-        .setParameter(6, idTipoDoc)
-        .setParameter(7, numDoc).getResultList();
+        .setParameter(6, idTipoDoc).setParameter(7, numDoc).getResultList();
 
     return lista;
   }
@@ -1354,37 +1307,36 @@ public class ConsultaMACDAO implements ConsultaMACDAOLocal {
   public TO_DesagueIndustrialInspeccion detalleVMAImporteFacturado(Session s, Long suministro)
       throws Exception {
     TO_DesagueIndustrialInspeccion obj = null;
-    obj = s.createNativeQuery("select * from sp_mac_detalleVMAImporteFacturado(?)",
-            TO_DesagueIndustrialInspeccion.class).setParameter(1, suministro).uniqueResultOptional()
-        .orElse(null);
+    obj = s
+        .createNativeQuery("select * from sp_mac_detalleVMAImporteFacturado(?)",
+            TO_DesagueIndustrialInspeccion.class)
+        .setParameter(1, suministro).uniqueResultOptional().orElse(null);
     return obj;
   }
 
   @Override
   public List<TO_Nota> buscarNotaCNP__MAC(Session s, Integer opcBusqueda, String notaSerie,
-      String notaCodigo,
-      String notaVerificacion, Long numSolicitud, String idTipoDoc, String numDoc)
-      throws Exception {
+      String notaCodigo, String notaVerificacion, Long numSolicitud, String idTipoDoc,
+      String numDoc) throws Exception {
     List<TO_Nota> lista = null;
-    lista = s.createNativeQuery("select * from sp_mac_rep_buscar_nota(?,?,?,?,?,?,?)",
-            TO_Nota.class)
-        .setParameter(1, opcBusqueda).setParameter(2, notaSerie).setParameter(3, notaCodigo)
-        .setParameter(4, notaVerificacion).setParameter(5, numSolicitud).setParameter(6, idTipoDoc)
-        .setParameter(7, numDoc).getResultList();
+    lista =
+        s.createNativeQuery("select * from sp_mac_rep_buscar_nota(?,?,?,?,?,?,?)", TO_Nota.class)
+            .setParameter(1, opcBusqueda).setParameter(2, notaSerie).setParameter(3, notaCodigo)
+            .setParameter(4, notaVerificacion).setParameter(5, numSolicitud)
+            .setParameter(6, idTipoDoc).setParameter(7, numDoc).getResultList();
     return lista;
   }
 
   @Override
   public TbConvenioDeudaParametrosAutorizados buscarConvenioDeudaParametrosAutorizadosXSuministro(
-      Session s,
-      Long numInscripcion) throws RuntimeException {
+      Session s, Long numInscripcion) throws RuntimeException {
     TbConvenioDeudaParametrosAutorizados tcdpa = null;
     try {
       // Devuelve el ultimo registro ligado al suministro siempre y cuando aún no se
       // haya registrado el convenio
       List<TbConvenioDeudaParametrosAutorizados> lista = s.createNativeQuery(
-              "FROM TbConvenioDeudaParametrosAutorizados t WHERE t.numInscripcion = ? AND t.flagConvenioGenerado=false ORDER BY t.fechaRegistro desc",
-              TbConvenioDeudaParametrosAutorizados.class).setParameter(1, numInscripcion)
+          "FROM TbConvenioDeudaParametrosAutorizados t WHERE t.numInscripcion = ? AND t.flagConvenioGenerado=false ORDER BY t.fechaRegistro desc",
+          TbConvenioDeudaParametrosAutorizados.class).setParameter(1, numInscripcion)
           .getResultList();
 
       if (lista != null && !lista.isEmpty()) {
@@ -1398,8 +1350,7 @@ public class ConsultaMACDAO implements ConsultaMACDAOLocal {
 
   @Override
   public Long obtenerCorrelativoDocumento(Session s, String opcionCorr, Long idCorrZonal,
-      Integer anio)
-      throws RuntimeException {
+      Integer anio) throws RuntimeException {
     Long corrNumDocumento = null;
     TbZonal tbZonal = null;
     try {
@@ -1440,8 +1391,8 @@ public class ConsultaMACDAO implements ConsultaMACDAOLocal {
 
   @Override
   public TO_CartaRoturaPavimento buscarCartaRoturaPavimento(Session s,
-      Long corrCartaMunicipalidadRoturaPavimento,
-      int cartaAnio, Long idCorrZonal) throws Exception {
+      Long corrCartaMunicipalidadRoturaPavimento, int cartaAnio, Long idCorrZonal)
+      throws Exception {
     TO_CartaRoturaPavimento toCartaRoturaPavimento = null;
     try {
       TbOficioRpta tbOficioRpta = s
@@ -1450,28 +1401,27 @@ public class ConsultaMACDAO implements ConsultaMACDAOLocal {
                   + "t.tbOficioRptaPK.oficioAnio = :anio AND t.idCorrZonal = :zonal",
               TbOficioRpta.class)
           .setParameter("corr", corrCartaMunicipalidadRoturaPavimento)
-          .setParameter("anio", cartaAnio)
-          .setParameter("zonal", idCorrZonal).uniqueResult();
+          .setParameter("anio", cartaAnio).setParameter("zonal", idCorrZonal).uniqueResult();
 
       if (tbOficioRpta != null) {
         if (Boolean.TRUE == tbOficioRpta.getFlagAnulado()) {
-          throw new ExceptionComercial(
-              "EL OFICIO DE RESPUESTA N° " + String.format("%04d", tbOficioRpta.getOficioNumLocal())
-                  + "-"
-                  + tbOficioRpta.getTbOficioRptaPK().getOficioAnio() + " SE ENCUENTRA ANULADO ");
+          throw new ExceptionComercial("EL OFICIO DE RESPUESTA N° "
+              + String.format("%04d", tbOficioRpta.getOficioNumLocal()) + "-"
+              + tbOficioRpta.getTbOficioRptaPK().getOficioAnio() + " SE ENCUENTRA ANULADO ");
         }
         if (tbOficioRpta.getCorrCartaMunicipalidadRoturaPavimento() != null) {
           TbSolicitudServicio tbSolicitudServicio = tbOficioRpta.getTbSolicitudServicio();
-          Collection<TbSolicitudDatosComplementarios> listSolDatosComplementarios = tbSolicitudServicio
-              .getTbSolicitudDatosComplementariosCollection();
+          Collection<TbSolicitudDatosComplementarios> listSolDatosComplementarios =
+              tbSolicitudServicio.getTbSolicitudDatosComplementariosCollection();
           String nombreSolicitante = "";
           String direccionSolicitante = "";
           String direccionPredio = "";
           for (TbSolicitudDatosComplementarios dc : listSolDatosComplementarios) {
             if (dc.getTbSolicitudDatosComplementariosPK().getIdTipoComplementoSolicitudT()
                 .equals(Parametro.IdTipoComplementoSolicitudT_SOLICITANTE.getVal())) {
-              nombreSolicitante = dc.getCodigoCliente() + " - " + Funciones.getNombreCompleto(
-                  dc.getNombre(), dc.getApellidoPaterno(), dc.getApellidoMaterno());
+              nombreSolicitante =
+                  dc.getCodigoCliente() + " - " + Funciones.getNombreCompleto(dc.getNombre(),
+                      dc.getApellidoPaterno(), dc.getApellidoMaterno());
               direccionSolicitante = dc.getDireccion();
             }
             if (dc.getTbSolicitudDatosComplementariosPK().getIdTipoComplementoSolicitudT()
@@ -1483,30 +1433,27 @@ public class ConsultaMACDAO implements ConsultaMACDAOLocal {
           toCartaRoturaPavimento = new TO_CartaRoturaPavimento();
           toCartaRoturaPavimento.setCorrCartaMunicipalidadRoturaPavimento(
               tbOficioRpta.getCorrCartaMunicipalidadRoturaPavimento());
+          toCartaRoturaPavimento.setNumCarta(
+              String.format("%04d", tbOficioRpta.getCorrCartaMunicipalidadRoturaPavimento()) + "-"
+                  + tbOficioRpta.getTbOficioRptaPK().getOficioAnio());
           toCartaRoturaPavimento
-              .setNumCarta(
-                  String.format("%04d", tbOficioRpta.getCorrCartaMunicipalidadRoturaPavimento())
-                      + "-" + tbOficioRpta.getTbOficioRptaPK().getOficioAnio());
-          toCartaRoturaPavimento.setNumOficio(
-              String.format("%04d", tbOficioRpta.getOficioNumLocal()) + "-"
+              .setNumOficio(String.format("%04d", tbOficioRpta.getOficioNumLocal()) + "-"
                   + tbOficioRpta.getTbOficioRptaPK().getOficioAnio() + "-"
                   + tbZonal.getAbreviatura());
           toCartaRoturaPavimento.setIdTipoServicioT(tbSolicitudServicio.getIdTipoServicioT());
           toCartaRoturaPavimento.setDescTipoServicio(
               Parametro.getTipoServicio(tbSolicitudServicio.getIdTipoServicioT()).getDescripcion());
           toCartaRoturaPavimento.setSolicitante(nombreSolicitante);
-          toCartaRoturaPavimento
-              .setDireccionPredio(
-                  direccionPredio.equals("") ? direccionSolicitante : direccionPredio);
+          toCartaRoturaPavimento.setDireccionPredio(
+              direccionPredio.equals("") ? direccionSolicitante : direccionPredio);
           toCartaRoturaPavimento.setOficioAnio(tbOficioRpta.getTbOficioRptaPK().getOficioAnio());
-          toCartaRoturaPavimento.setOficioNumero(
-              tbOficioRpta.getTbOficioRptaPK().getOficioNumero());
+          toCartaRoturaPavimento
+              .setOficioNumero(tbOficioRpta.getTbOficioRptaPK().getOficioNumero());
           toCartaRoturaPavimento.setNumSolicitud(tbSolicitudServicio.getNumSolicitud());
           toCartaRoturaPavimento
               .setFlagAutorizaRoturaPavimento(tbOficioRpta.getFlagAutorizaRoturaPavimento());
-          toCartaRoturaPavimento
-              .setFlagTieneServicioRoturaPavimento(
-                  tbOficioRpta.getFlagTieneServicioRoturaPavimento());
+          toCartaRoturaPavimento.setFlagTieneServicioRoturaPavimento(
+              tbOficioRpta.getFlagTieneServicioRoturaPavimento());
           toCartaRoturaPavimento.setDocumentoMunicipalidadRoturaPavimento(
               tbOficioRpta.getDocumentoMunicipalidadRoturaPavimento());
           toCartaRoturaPavimento
@@ -1533,16 +1480,15 @@ public class ConsultaMACDAO implements ConsultaMACDAOLocal {
 
   @Override
   public MontosSuministro obtenerMontosSuministroCtaCte(Session s, Long numInscripcion) {
-    MontosSuministro monto = s.createNamedQuery("MontosSuministro.getMontosCtaCte",
-            MontosSuministro.class)
-        .setParameter(1, numInscripcion).uniqueResultOptional().orElse(null);
+    MontosSuministro monto =
+        s.createNamedQuery("MontosSuministro.getMontosCtaCte", MontosSuministro.class)
+            .setParameter(1, numInscripcion).uniqueResultOptional().orElse(null);
     return monto;
   }
 
   @Override
   public List<mac_TableBeanBinding_Consulta_Cuenta_Corriente_Cabecera> buscarConsultaCuentaCorrienteDatos(
-      Session s,
-      Long num_inscripcion) throws RuntimeException {
+      Session s, Long num_inscripcion) throws RuntimeException {
     List<mac_TableBeanBinding_Consulta_Cuenta_Corriente_Cabecera> lista;
     try {
       lista = s
@@ -1559,8 +1505,7 @@ public class ConsultaMACDAO implements ConsultaMACDAOLocal {
 
   @Override
   public mac_TableBeanBinding_Consulta_Cuenta_Corriente_Cabecera buscarConsultaCuentaCorrienteDatosPojo(
-      Session s,
-      Long num_inscripcion) throws RuntimeException {
+      Session s, Long num_inscripcion) throws RuntimeException {
     mac_TableBeanBinding_Consulta_Cuenta_Corriente_Cabecera datosSuministro;
     try {
       datosSuministro = s
@@ -1578,31 +1523,29 @@ public class ConsultaMACDAO implements ConsultaMACDAOLocal {
 
   @Override
   public List<CargosSuministro> buscarCargosPorSuministro(Session s, Long numInscripcion,
-      String idEstCargoT,
-      Long idConcepto, Boolean flagAnulados) throws Exception {
-    List<CargosSuministro> retorno = s
-        .createNamedQuery("CargosSuministro.getCargosSuministro", CargosSuministro.class)
-        .setParameter(1, numInscripcion)
-        .setParameter(2,
-            flagAnulados && idEstCargoT.isEmpty() ? "0" : idEstCargoT)// 0:Solo Anulados
-        .setParameter(3, idConcepto == null ? -1L : idConcepto).setParameter(4, flagAnulados)
-        .getResultList();
+      String idEstCargoT, Long idConcepto, Boolean flagAnulados) throws Exception {
+    List<CargosSuministro> retorno =
+        s.createNamedQuery("CargosSuministro.getCargosSuministro", CargosSuministro.class)
+            .setParameter(1, numInscripcion)
+            .setParameter(2, flagAnulados && idEstCargoT.isEmpty() ? "0" : idEstCargoT)// 0:Solo
+                                                                                       // Anulados
+            .setParameter(3, idConcepto == null ? -1L : idConcepto).setParameter(4, flagAnulados)
+            .getResultList();
     return retorno;
   }
 
   @Override
   public CargosSuministro buscarCargoDeProgramaCorte(Session s, Long idCorrCargosSuministro)
       throws Exception {
-    CargosSuministro cargoSuministro = s
-        .createNamedQuery("CargosSuministro.getCargoSuministroById", CargosSuministro.class)
-        .setParameter(1, idCorrCargosSuministro).uniqueResultOptional().orElse(null);
+    CargosSuministro cargoSuministro =
+        s.createNamedQuery("CargosSuministro.getCargoSuministroById", CargosSuministro.class)
+            .setParameter(1, idCorrCargosSuministro).uniqueResultOptional().orElse(null);
     return cargoSuministro;
   }
 
   @Override
   public List<DatosBasicosSuministro> buscarSuministroBasico_Tipo_Documento(Session s,
-      String tipoDocumento,
-      String numeroDocumento) throws Exception {
+      String tipoDocumento, String numeroDocumento) throws Exception {
     List<DatosBasicosSuministro> lista = null;
     lista = s
         .createNamedQuery("DatosBasicosSuministro.getSuministroPorNumeroDocumento",
@@ -1616,8 +1559,7 @@ public class ConsultaMACDAO implements ConsultaMACDAOLocal {
   public void registrarNotificacionRespuestaSunass(Session s, Long numInscripcion,
       String idTipoAsuntoNotificacionRespuestaSunassT, Long numApelacion,
       String numDocumentoNotificacionRespuestaSunass, String idUsuarioRegistro,
-      String nombreUsuarioRegistro,
-      MultipartFile archivoDocumentoSunass) throws Exception {
+      String nombreUsuarioRegistro, MultipartFile archivoDocumentoSunass) throws Exception {
     TbSuministro tbSuministro;
     TbReclamo tbReclamo;
     TbRecursoApelacion tbRecursoApelacion;
@@ -1629,8 +1571,8 @@ public class ConsultaMACDAO implements ConsultaMACDAOLocal {
     String numAnexo = "";
     String mensajeReclamoFinalizado = "";
     String mensajeExisteResolucionYaRegistrada = "";
-    numDocumentoNotificacionRespuestaSunass = numDocumentoNotificacionRespuestaSunass.replace("/",
-        "-");
+    numDocumentoNotificacionRespuestaSunass =
+        numDocumentoNotificacionRespuestaSunass.replace("/", "-");
     try {
       Date fecha = Calendar.getInstance().getTime();
       String descripcionTipoAsuntoNotificacionRespuestaSunassT = Parametro
@@ -1652,31 +1594,39 @@ public class ConsultaMACDAO implements ConsultaMACDAOLocal {
         Long numInscripcionAux = tbRecursoApelacion.getNumInscripcion();
         if (!numInscripcion.equals(numInscripcionAux)) {
           throw new ExceptionComercial(
-              "APELACION N° " + numApelacion + " NO PERTENECE A SUMINISTRO N° "
-                  + numInscripcion + " SINO AL SUMINISTRO N° " + numInscripcionAux);
+              "APELACION N° " + numApelacion + " NO PERTENECE A SUMINISTRO N° " + numInscripcion
+                  + " SINO AL SUMINISTRO N° " + numInscripcionAux);
         }
         tbReclamo = tbRecursoApelacion.getTbReclamo();
-//                if (Boolean.TRUE == tbReclamo.getFlagReclamoFinalizado()) throw new ExceptionComercial(tbReclamo.getObservacionFin());
-        tbRecursoApelacionResolucionSunass = tbRecursoApelacion.getTbRecursoApelacionResolucionSunass();
-//                if (tbRecursoApelacionResolucionSunass != null) throw new ExceptionComercial("APELACION N° " + numApelacion + " YA CUENTA CON RESOLUCIÓN DE SUNASS N° " + tbRecursoApelacionResolucionSunass.getRsNumero() + "-" + tbRecursoApelacionResolucionSunass.getRsAnio() + ".");            
+        // if (Boolean.TRUE == tbReclamo.getFlagReclamoFinalizado()) throw new
+        // ExceptionComercial(tbReclamo.getObservacionFin());
+        tbRecursoApelacionResolucionSunass =
+            tbRecursoApelacion.getTbRecursoApelacionResolucionSunass();
+        // if (tbRecursoApelacionResolucionSunass != null) throw new ExceptionComercial("APELACION
+        // N° " + numApelacion + " YA CUENTA CON RESOLUCIÓN DE SUNASS N° " +
+        // tbRecursoApelacionResolucionSunass.getRsNumero() + "-" +
+        // tbRecursoApelacionResolucionSunass.getRsAnio() + ".");
         if (tbRecursoApelacion.getIdUsuarioEnvioExpedienteSunass() == null) {
           throw new ExceptionComercial(
               "APELACION N° " + numApelacion + " NO HA SIDO ENVIADO A SUNASS");
         }
-//                if (!Parametro.IdEstadoApelacion_REMITIDO_A_SUNASS.getVal().equals(tbRecursoApelacion.getIdEstadoApelacionT())) 
-//                    throw new ExceptionComercial("APELACION N° " + numApelacion + " ESTÁ EN ESTADO '" + Parametro.getEstadoApelacion(tbRecursoApelacion.getIdEstadoApelacionT()).getDescripcion() + "', DEBE ESTAR EN ESTADO '" + Parametro.IdEstadoApelacion_REMITIDO_A_SUNASS.getDescripcion() + "'");           
+        // if
+        // (!Parametro.IdEstadoApelacion_REMITIDO_A_SUNASS.getVal().equals(tbRecursoApelacion.getIdEstadoApelacionT()))
+        // throw new ExceptionComercial("APELACION N° " + numApelacion + " ESTÁ EN ESTADO '" +
+        // Parametro.getEstadoApelacion(tbRecursoApelacion.getIdEstadoApelacionT()).getDescripcion()
+        // + "', DEBE ESTAR EN ESTADO '" +
+        // Parametro.IdEstadoApelacion_REMITIDO_A_SUNASS.getDescripcion() + "'");
         // tbReclamoFacadeLocal.verificarTieneQueja(tbReclamo);// APEDIDO DEL SEÑOR
         // PATIÑO POR CORREO DEL 22/05/2024
         // SUBIR ARCHIVO
-        String nombreArchivoResolucionTrass =
-            numInscripcion + "_" + tbReclamo.getIdCorrReclamo() + "_"
-                + numApelacion + "_" + numDocumentoNotificacionRespuestaSunass + "." + extension;
+        String nombreArchivoResolucionTrass = numInscripcion + "_" + tbReclamo.getIdCorrReclamo()
+            + "_" + numApelacion + "_" + numDocumentoNotificacionRespuestaSunass + "." + extension;
         urlDocumentoNotificacionRespuestaSunass = huaweiClienteServicio
             .uploadFileTos3bucketNameSisgecoProcesoReclamoNotificacionRespuestaSunassDocumentos(
                 archivoDocumentoSunass, nombreArchivoResolucionTrass);
-        String hipervinculoDocumentoSunass = "<a style=\"color:blue\" href=\""
-            + urlDocumentoNotificacionRespuestaSunass + "\"target=_blank\">"
-            + numDocumentoNotificacionRespuestaSunass + "</a>";
+        String hipervinculoDocumentoSunass =
+            "<a style=\"color:blue\" href=\"" + urlDocumentoNotificacionRespuestaSunass
+                + "\"target=_blank\">" + numDocumentoNotificacionRespuestaSunass + "</a>";
         // ACTUALIZACION APELACION
 
         // SE AGREGA SEGUNDA CONDICIÓN PARA QUE PERMITA INGRESO EN OAJ DE RESOLUCIONES
@@ -1690,25 +1640,25 @@ public class ConsultaMACDAO implements ConsultaMACDAOLocal {
               "select cast((count(*) +1) as int4) from tb_recurso_apelacion_notificacion_respuesta_sunass where id_corr_recurso_apelacion = ?",
               Integer.class).setParameter(1, numApelacion).uniqueResultOptional().orElse(null);
 
-          TbRecursoApelacionNotificacionRespuestaSunass tbRecursoApelacionNotificacionRespuestaSunass = new TbRecursoApelacionNotificacionRespuestaSunass();
-          tbRecursoApelacionNotificacionRespuestaSunass.setIdCorrNotificacionRespuestaSunass(
-              Funciones.getSiguienteCorrelativoTabla(s,
+          TbRecursoApelacionNotificacionRespuestaSunass tbRecursoApelacionNotificacionRespuestaSunass =
+              new TbRecursoApelacionNotificacionRespuestaSunass();
+          tbRecursoApelacionNotificacionRespuestaSunass
+              .setIdCorrNotificacionRespuestaSunass(Funciones.getSiguienteCorrelativoTabla(s,
                   "TbRecursoApelacionNotificacionRespuestaSunass",
                   "idCorrNotificacionRespuestaSunass"));
           tbRecursoApelacionNotificacionRespuestaSunass.setTbRecursoApelacion(tbRecursoApelacion);
           tbRecursoApelacionNotificacionRespuestaSunass
               .setNumNotificacionRespuestaSunass(numNotificacionRespuestaSunassInteger);
-          tbRecursoApelacionNotificacionRespuestaSunass
-              .setIdTipoAsuntoNotificacionRespuestaSunassT(
-                  idTipoAsuntoNotificacionRespuestaSunassT);
+          tbRecursoApelacionNotificacionRespuestaSunass.setIdTipoAsuntoNotificacionRespuestaSunassT(
+              idTipoAsuntoNotificacionRespuestaSunassT);
           tbRecursoApelacionNotificacionRespuestaSunass
               .setDesTipoAsuntoNotificacionRespuestaSunassT(ServicioListas.descripcionIdObjetoTipo(
                   servicioListas.getListaTipoAsuntooNotificacionRespuestaSunass(),
                   idTipoAsuntoNotificacionRespuestaSunassT));
           tbRecursoApelacionNotificacionRespuestaSunass
               .setNumDocumentoNotificacionRespuestaSunass(numDocumentoNotificacionRespuestaSunass);
-          tbRecursoApelacionNotificacionRespuestaSunass.setFechaRegistroNotificacionRespuestaSunass(
-              fecha);
+          tbRecursoApelacionNotificacionRespuestaSunass
+              .setFechaRegistroNotificacionRespuestaSunass(fecha);
           tbRecursoApelacionNotificacionRespuestaSunass
               .setIdUsuarioRegistroNotificacionRespuestaSunass(idUsuarioRegistro);
           tbRecursoApelacionNotificacionRespuestaSunass
@@ -1722,9 +1672,8 @@ public class ConsultaMACDAO implements ConsultaMACDAOLocal {
               Parametro.IdEstadoApelacion_NOTIFICACION_RESPUESTA_SUNASS_RESOLUCION.getVal());
           tbRecursoApelacion.setTbRecursoApelacionNotificacionRespuestaSunass(
               tbRecursoApelacionNotificacionRespuestaSunass);
-          tbRecursoApelacion
-              .setIdTipoAsuntoNotificacionRespuestaSunassT(
-                  idTipoAsuntoNotificacionRespuestaSunassT);
+          tbRecursoApelacion.setIdTipoAsuntoNotificacionRespuestaSunassT(
+              idTipoAsuntoNotificacionRespuestaSunassT);
           tbRecursoApelacion
               .setNumDocumentoNotificacionRespuestaSunass(numDocumentoNotificacionRespuestaSunass);
           tbRecursoApelacion.setFechaRegistroNotificacionRespuestaSunass(fecha);
@@ -1734,9 +1683,10 @@ public class ConsultaMACDAO implements ConsultaMACDAOLocal {
           s.merge(tbRecursoApelacion);
 
           // DERIVACION
-          TbSeguimientoRecursoApelacion tbSeguimientoRecursoApelacion = new TbSeguimientoRecursoApelacion();
-          TbSeguimientoRecursoApelacion tbSeguimientoRecursoApelacionUltimo = tbReclamoFacadeLocal
-              .buscarUltimoSeguimientoRecursoApelacion(s,
+          TbSeguimientoRecursoApelacion tbSeguimientoRecursoApelacion =
+              new TbSeguimientoRecursoApelacion();
+          TbSeguimientoRecursoApelacion tbSeguimientoRecursoApelacionUltimo =
+              tbReclamoFacadeLocal.buscarUltimoSeguimientoRecursoApelacion(s,
                   tbRecursoApelacion.getIdCorrRecursoApelacion());
           tbSeguimientoRecursoApelacion.setTbRecursoApelacion(tbRecursoApelacion);
           tbSeguimientoRecursoApelacion.setFechaTareaRealizada(fecha);
@@ -1745,13 +1695,13 @@ public class ConsultaMACDAO implements ConsultaMACDAOLocal {
           tbSeguimientoRecursoApelacion.setTareaAreaActual(
               "SE REGISTRÓ NOTIFICACION DE RESOLUCIÓN DE SUNASS N° " + hipervinculoDocumentoSunass
                   + " EN OAJ POR USUARIO: " + idUsuarioRegistro + " - " + nombreUsuarioRegistro);
-          tbSeguimientoRecursoApelacion.setIdAreaSiguienteT(
-              Parametro.IdArea_COMERCIALIZACION.getVal());
+          tbSeguimientoRecursoApelacion
+              .setIdAreaSiguienteT(Parametro.IdArea_COMERCIALIZACION.getVal());
           tbSeguimientoRecursoApelacion
               .setTareaAreaSiguiente("REGISTRAR RESOLUCIÓN SUNASS. (DERIVACIÓN AUTOMÁTICA)");
           tbSeguimientoRecursoApelacion.setFechaSeguimiento(fecha);
-          tbSeguimientoRecursoApelacion.setIdUsuario(
-              Parametro.idUsuarioSistema_USUARIO_SISTEMA_1.getVal());
+          tbSeguimientoRecursoApelacion
+              .setIdUsuario(Parametro.idUsuarioSistema_USUARIO_SISTEMA_1.getVal());
           s.persist(tbSeguimientoRecursoApelacion);
           s.flush();
           tbRecursoApelacion.setNumSeguimientoUlt(
@@ -1762,59 +1712,52 @@ public class ConsultaMACDAO implements ConsultaMACDAOLocal {
 
         } else {
           if (tbRecursoApelacionResolucionSunass != null) {
-            mensajeExisteResolucionYaRegistrada = "APELACION N° " + numApelacion
-                + " YA CUENTA CON RESOLUCIÓN DE SUNASS N° "
-                + tbRecursoApelacionResolucionSunass.getRsNumero() + "-"
-                + tbRecursoApelacionResolucionSunass.getRsAnio() + ". ";
+            mensajeExisteResolucionYaRegistrada =
+                "APELACION N° " + numApelacion + " YA CUENTA CON RESOLUCIÓN DE SUNASS N° "
+                    + tbRecursoApelacionResolucionSunass.getRsNumero() + "-"
+                    + tbRecursoApelacionResolucionSunass.getRsAnio() + ". ";
           }
           if (Boolean.TRUE == tbReclamo.getFlagReclamoFinalizado()) {
-            mensajeReclamoFinalizado = "(PROCESO DE RECLAMO " + tbReclamo.getIdCorrReclamo()
-                + " FINALIZADO). ";
+            mensajeReclamoFinalizado =
+                "(PROCESO DE RECLAMO " + tbReclamo.getIdCorrReclamo() + " FINALIZADO). ";
           }
         }
 
-        descripcionComportamientoComercial =
-            "REGISTRO DE NOTIFICACION DE " + hipervinculoDocumentoSunass + " ("
-                + descripcionTipoAsuntoNotificacionRespuestaSunassT + ")" + " DE SUMINISTRO "
-                + numInscripcion
-                + " DE RECLAMO N° " + tbReclamo.getIdCorrReclamo() + " DE APELACION N° "
-                + numApelacion
-                + " EN OAJ POR USUARIO: " + idUsuarioRegistro + " - " + nombreUsuarioRegistro + ". "
-                + mensajeExisteResolucionYaRegistrada + mensajeReclamoFinalizado;
-        asuntoCorreo =
-            "REGISTRO DE NOTIFICACION DE " + numDocumentoNotificacionRespuestaSunass + " DE TIPO "
-                + descripcionTipoAsuntoNotificacionRespuestaSunassT + " DE SUMINISTRO "
-                + numInscripcion
-                + " DE RECLAMO N° " + tbReclamo.getIdCorrReclamo() + " DE APELACION N° "
-                + numApelacion + ". "
-                + mensajeExisteResolucionYaRegistrada + mensajeReclamoFinalizado;
+        descripcionComportamientoComercial = "REGISTRO DE NOTIFICACION DE "
+            + hipervinculoDocumentoSunass + " (" + descripcionTipoAsuntoNotificacionRespuestaSunassT
+            + ")" + " DE SUMINISTRO " + numInscripcion + " DE RECLAMO N° "
+            + tbReclamo.getIdCorrReclamo() + " DE APELACION N° " + numApelacion
+            + " EN OAJ POR USUARIO: " + idUsuarioRegistro + " - " + nombreUsuarioRegistro + ". "
+            + mensajeExisteResolucionYaRegistrada + mensajeReclamoFinalizado;
+        asuntoCorreo = "REGISTRO DE NOTIFICACION DE " + numDocumentoNotificacionRespuestaSunass
+            + " DE TIPO " + descripcionTipoAsuntoNotificacionRespuestaSunassT + " DE SUMINISTRO "
+            + numInscripcion + " DE RECLAMO N° " + tbReclamo.getIdCorrReclamo()
+            + " DE APELACION N° " + numApelacion + ". " + mensajeExisteResolucionYaRegistrada
+            + mensajeReclamoFinalizado;
         idTipoAnexo = Parametro.IdAnexo_REGISTRO_NOTIFICACION_RESPUESTA_SUNASS_RESOLUCION.getVal();
         numAnexo = numApelacion.toString();
       } else {
         String nombreArchivoResolucionTrass =
-            numInscripcion + "_" + numDocumentoNotificacionRespuestaSunass
-                + "_" + descripcionTipoAsuntoNotificacionRespuestaSunassT + "." + extension;
+            numInscripcion + "_" + numDocumentoNotificacionRespuestaSunass + "_"
+                + descripcionTipoAsuntoNotificacionRespuestaSunassT + "." + extension;
         urlDocumentoNotificacionRespuestaSunass = huaweiClienteServicio
             .uploadFileTos3bucketNameSisgecoProcesoReclamoNotificacionRespuestaSunassDocumentos(
                 archivoDocumentoSunass, nombreArchivoResolucionTrass);
-        String hipervinculoDocumentoSunass = "<a style=\"color:blue\" href=\""
-            + urlDocumentoNotificacionRespuestaSunass + "\"target=_blank\">"
-            + numDocumentoNotificacionRespuestaSunass + "</a>";
+        String hipervinculoDocumentoSunass =
+            "<a style=\"color:blue\" href=\"" + urlDocumentoNotificacionRespuestaSunass
+                + "\"target=_blank\">" + numDocumentoNotificacionRespuestaSunass + "</a>";
 
-        descripcionComportamientoComercial =
-            "REGISTRO DE NOTIFICACION DE " + hipervinculoDocumentoSunass + " ("
-                + descripcionTipoAsuntoNotificacionRespuestaSunassT + ")" + " DE SUMINISTRO "
-                + numInscripcion
-                + " EN OAJ POR USUARIO: " + idUsuarioRegistro + " - " + nombreUsuarioRegistro;
-        asuntoCorreo =
-            "REGISTRO DE NOTIFICACION DE " + numDocumentoNotificacionRespuestaSunass + " DE TIPO "
-                + descripcionTipoAsuntoNotificacionRespuestaSunassT + " DE SUMINISTRO "
-                + numInscripcion;
-        idTipoAnexo =
-            Parametro.idTipoAsuntoNotificacionRespuestaSunassT_AMPLIACION_PLAZO.getInteger()
-                .equals(idTipoAsuntoNotificacionRespuestaSunassT)
+        descripcionComportamientoComercial = "REGISTRO DE NOTIFICACION DE "
+            + hipervinculoDocumentoSunass + " (" + descripcionTipoAsuntoNotificacionRespuestaSunassT
+            + ")" + " DE SUMINISTRO " + numInscripcion + " EN OAJ POR USUARIO: " + idUsuarioRegistro
+            + " - " + nombreUsuarioRegistro;
+        asuntoCorreo = "REGISTRO DE NOTIFICACION DE " + numDocumentoNotificacionRespuestaSunass
+            + " DE TIPO " + descripcionTipoAsuntoNotificacionRespuestaSunassT + " DE SUMINISTRO "
+            + numInscripcion;
+        idTipoAnexo = Parametro.idTipoAsuntoNotificacionRespuestaSunassT_AMPLIACION_PLAZO
+            .getInteger().equals(idTipoAsuntoNotificacionRespuestaSunassT)
                 ? Parametro.IdAnexo_REGISTRO_NOTIFICACION_RESPUESTA_SUNASS_OFICIO_AMPLIACION_PLAZO
-                .getVal()
+                    .getVal()
                 : Parametro.IdAnexo_REGISTRO_NOTIFICACION_RESPUESTA_SUNASS_OFCIIO_REQUERIMIENTO_INFORMACION
                     .getVal();
         numAnexo = numInscripcion.toString();
