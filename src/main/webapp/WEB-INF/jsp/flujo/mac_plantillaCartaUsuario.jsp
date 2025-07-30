@@ -17,7 +17,7 @@
     <tbody>
         <tr>
             <td class="logo" align="center">
-                <img src="<%= request.getContextPath()%>/imagenes/logoeps.png" width="64" height="48"/><br/>
+                <img src="<%= request.getContextPath()%>/resources/imagenes/logoeps.png" width="64" height="48"/><br/>
                 RUC: 20102762925
             </td>
             <td colspan="2" class="marg5"><label id="lblCabeceraCartaRemiPCU_Mac" class="lblBold" style="text-decoration: underline"></label></td>

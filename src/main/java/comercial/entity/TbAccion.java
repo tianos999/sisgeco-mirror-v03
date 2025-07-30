@@ -1,7 +1,3 @@
-/*
- * To change this template, choose Tools | Templates
- * and open the template in the editor.
- */
 package comercial.entity;
 
 import java.io.Serializable;
@@ -36,121 +32,125 @@ import javax.xml.bind.annotation.XmlTransient;
 @Table(name = "tb_accion")
 @XmlRootElement
 @NamedQueries({
-    @NamedQuery(name = "TbAccion.findAll", query = "SELECT t FROM TbAccion t"),
-    @NamedQuery(name = "TbAccion.findByIdAccion", query = "SELECT t FROM TbAccion t WHERE t.idAccion = :idAccion"),
-    @NamedQuery(name = "TbAccion.findByFechaRegistro", query = "SELECT t FROM TbAccion t WHERE t.fechaRegistro = :fechaRegistro"),
-    @NamedQuery(name = "TbAccion.findByIdProvincia", query = "SELECT t FROM TbAccion t WHERE t.idProvincia = :idProvincia"),
-    @NamedQuery(name = "TbAccion.findByIdDistrito", query = "SELECT t FROM TbAccion t WHERE t.idDistrito = :idDistrito"),
-    @NamedQuery(name = "TbAccion.findByFechaEnvio", query = "SELECT t FROM TbAccion t WHERE t.fechaEnvio = :fechaEnvio"),
-    @NamedQuery(name = "TbAccion.findByObservacion", query = "SELECT t FROM TbAccion t WHERE t.observacion = :observacion"),
-    @NamedQuery(name = "TbAccion.findByFlagAnulada", query = "SELECT t FROM TbAccion t WHERE t.flagAnulada = :flagAnulada"),
-    @NamedQuery(name = "TbAccion.findByFlagIniciativaService", query = "SELECT t FROM TbAccion t WHERE t.flagIniciativaService = :flagIniciativaService"),
-    @NamedQuery(name = "TbAccion.findByFlagAprobada", query = "SELECT t FROM TbAccion t WHERE t.flagAprobada = :flagAprobada"),
-    @NamedQuery(name = "TbAccion.findByFlagPagada", query = "SELECT t FROM TbAccion t WHERE t.flagPagada = :flagPagada"),
-    @NamedQuery(name = "TbAccion.findByIdUsuario", query = "SELECT t FROM TbAccion t WHERE t.idUsuario = :idUsuario"),
-    @NamedQuery(name = "TbAccion.findByIdUsuarioAnulacion", query = "SELECT t FROM TbAccion t WHERE t.idUsuarioAnulacion = :idUsuarioAnulacion"),
-    @NamedQuery(name = "TbAccion.findByMotivoAnulacion", query = "SELECT t FROM TbAccion t WHERE t.motivoAnulacion = :motivoAnulacion"),
-    @NamedQuery(name = "TbAccion.findByCantidad", query = "SELECT t FROM TbAccion t WHERE t.cantidad = :cantidad"),
-    @NamedQuery(name = "TbAccion.findByNroProgCorte", query = "SELECT t FROM TbAccion t WHERE t.nroProgCorte = :nroProgCorte"),
-    @NamedQuery(name = "TbAccion.findByIdGrupoAccionT", query = "SELECT t FROM TbAccion t WHERE t.idGrupoAccionT = :idGrupoAccionT"),
-    @NamedQuery(name = "TbAccion.findByIdCiclo", query = "SELECT t FROM TbAccion t WHERE t.idCiclo = :idCiclo"),
-    @NamedQuery(name = "TbAccion.findByIdPeriodoAnio", query = "SELECT t FROM TbAccion t WHERE t.idPeriodoAnio = :idPeriodoAnio"),
-    @NamedQuery(name = "TbAccion.findByIdPeriodoMes", query = "SELECT t FROM TbAccion t WHERE t.idPeriodoMes = :idPeriodoMes"),
-    @NamedQuery(name = "TbAccion.findByIdUsuarioEnvio", query = "SELECT t FROM TbAccion t WHERE t.idUsuarioEnvio = :idUsuarioEnvio"),
-    @NamedQuery(name = "TbAccion.findByFlagPorOcurrencia", query = "SELECT t FROM TbAccion t WHERE t.flagPorOcurrencia = :flagPorOcurrencia"),
-    @NamedQuery(name = "TbAccion.findByUndTipoControl", query = "SELECT t FROM TbAccion t WHERE t.tbUsuarioPotencialUnd = :tbUsuarioPotencialUnd and t.tipoControl= :tipoControl")
+	@NamedQuery(name = "TbAccion.findAll", query = "SELECT t FROM TbAccion t"),
+	@NamedQuery(name = "TbAccion.findByIdAccion", query = "SELECT t FROM TbAccion t WHERE t.idAccion = :idAccion"),
+	@NamedQuery(name = "TbAccion.findByFechaRegistro", query = "SELECT t FROM TbAccion t WHERE t.fechaRegistro = :fechaRegistro"),
+	@NamedQuery(name = "TbAccion.findByIdProvincia", query = "SELECT t FROM TbAccion t WHERE t.idProvincia = :idProvincia"),
+	@NamedQuery(name = "TbAccion.findByIdDistrito", query = "SELECT t FROM TbAccion t WHERE t.idDistrito = :idDistrito"),
+	@NamedQuery(name = "TbAccion.findByFechaEnvio", query = "SELECT t FROM TbAccion t WHERE t.fechaEnvio = :fechaEnvio"),
+	@NamedQuery(name = "TbAccion.findByObservacion", query = "SELECT t FROM TbAccion t WHERE t.observacion = :observacion"),
+	@NamedQuery(name = "TbAccion.findByFlagAnulada", query = "SELECT t FROM TbAccion t WHERE t.flagAnulada = :flagAnulada"),
+	@NamedQuery(name = "TbAccion.findByFlagIniciativaService", query = "SELECT t FROM TbAccion t WHERE t.flagIniciativaService = :flagIniciativaService"),
+	@NamedQuery(name = "TbAccion.findByFlagAprobada", query = "SELECT t FROM TbAccion t WHERE t.flagAprobada = :flagAprobada"),
+	@NamedQuery(name = "TbAccion.findByFlagPagada", query = "SELECT t FROM TbAccion t WHERE t.flagPagada = :flagPagada"),
+	@NamedQuery(name = "TbAccion.findByIdUsuario", query = "SELECT t FROM TbAccion t WHERE t.idUsuario = :idUsuario"),
+	@NamedQuery(name = "TbAccion.findByIdUsuarioAnulacion", query = "SELECT t FROM TbAccion t WHERE t.idUsuarioAnulacion = :idUsuarioAnulacion"),
+	@NamedQuery(name = "TbAccion.findByMotivoAnulacion", query = "SELECT t FROM TbAccion t WHERE t.motivoAnulacion = :motivoAnulacion"),
+	@NamedQuery(name = "TbAccion.findByCantidad", query = "SELECT t FROM TbAccion t WHERE t.cantidad = :cantidad"),
+	@NamedQuery(name = "TbAccion.findByNroProgCorte", query = "SELECT t FROM TbAccion t WHERE t.nroProgCorte = :nroProgCorte"),
+	@NamedQuery(name = "TbAccion.findByIdGrupoAccionT", query = "SELECT t FROM TbAccion t WHERE t.idGrupoAccionT = :idGrupoAccionT"),
+	@NamedQuery(name = "TbAccion.findByIdCiclo", query = "SELECT t FROM TbAccion t WHERE t.idCiclo = :idCiclo"),
+	@NamedQuery(name = "TbAccion.findByIdPeriodoAnio", query = "SELECT t FROM TbAccion t WHERE t.idPeriodoAnio = :idPeriodoAnio"),
+	@NamedQuery(name = "TbAccion.findByIdPeriodoMes", query = "SELECT t FROM TbAccion t WHERE t.idPeriodoMes = :idPeriodoMes"),
+	@NamedQuery(name = "TbAccion.findByIdUsuarioEnvio", query = "SELECT t FROM TbAccion t WHERE t.idUsuarioEnvio = :idUsuarioEnvio"),
+	@NamedQuery(name = "TbAccion.findByFlagPorOcurrencia", query = "SELECT t FROM TbAccion t WHERE t.flagPorOcurrencia = :flagPorOcurrencia"),
+	@NamedQuery(name = "TbAccion.findByUndTipoControl", query = "SELECT t FROM TbAccion t WHERE t.tbUsuarioPotencialUnd = :tbUsuarioPotencialUnd and t.tipoControl= :tipoControl")
 })
 public class TbAccion implements Serializable {
-    private static final long serialVersionUID = 1L;
-    @Id
-    @Basic(optional = false)
-    @Column(name = "id_accion")
-    @GeneratedValue(strategy = GenerationType.SEQUENCE,generator="myGeneradorTbAccion")
-    @SequenceGenerator(name="myGeneradorTbAccion", sequenceName="tb_accion_id_accion_seq",allocationSize=1)
-    private Long idAccion;
-    @Basic(optional = false)
-    @Column(name = "fecha_registro")
-    @Temporal(TemporalType.TIMESTAMP)
-    private Date fechaRegistro;
-    @Basic(optional = false)
-    @Column(name = "id_provincia")
-    private int idProvincia;
-    @Basic(optional = false)
-    @Column(name = "id_distrito")
-    private int idDistrito;
-    @Column(name = "fecha_envio")
-    @Temporal(TemporalType.TIMESTAMP)
-    private Date fechaEnvio;
-    @Column(name = "observacion")
-    private String observacion;
-    @Basic(optional = false)
-    @Column(name = "flag_anulada")
-    private boolean flagAnulada;
-    @Basic(optional = false)
-    @Column(name = "flag_iniciativa_service")
-    private boolean flagIniciativaService;    
-    @Column(name = "flag_aprobada")
-    private Boolean flagAprobada;
-    @Basic(optional = false)
-    @Column(name = "flag_pagada")
-    private boolean flagPagada;
-    @Basic(optional = false)
-    @Column(name = "id_usuario")
-    private String idUsuario;    
-    @Column(name = "id_usuario_anulacion")
-    private String idUsuarioAnulacion;
-    @Column(name = "motivo_anulacion")
-    private String motivoAnulacion;
-    @Basic(optional = false)
-    @Column(name = "cantidad")
-    private int cantidad;
-    @Column(name = "nro_prog_corte")
-    private Long nroProgCorte;
-    @Column(name = "id_grupo_accion_t")
-    private String idGrupoAccionT;
-    @Column(name = "id_ciclo")
-    private Integer idCiclo;
-    @Column(name = "id_periodo_anio")
-    private Integer idPeriodoAnio;
-    @Column(name = "id_periodo_mes")
-    private Integer idPeriodoMes;
-    @Column(name = "id_usuario_envio")
-    private String idUsuarioEnvio;
-    @Column(name = "flag_por_ocurrencia")
-    private Boolean flagPorOcurrencia;
-    @Column(name = "id_tipo_service_t")
-    private String idTipoServiceT;
-    @Column(name = "flag_con_cargo")
-    private Boolean flagConCargo;
-    @Column(name = "nro_prog_levantamiento")
-    private Long nroProgLevantamiento;
-    @Column(name = "id_caso_aplicacion_cierre_t")
-    private String idCasoAplicacionCierreT;
-    @Column(name = "id_caso_aplicacion_levantamiento_t")
-    private String idCasoAplicacionLevantamientoT;
-    @Column(name = "otro_caso_cierre_simple")
-    private String otroCasoCierreSimple;
-    @Column(name = "id_tipo_control_t")
-    private String tipoControl;
-    @JoinColumn(name = "id_corr_usuario_potencial_und", referencedColumnName = "id_corr_usuario_potencial_und")
-    @ManyToOne
-    private TbUsuarioPotencialUnd tbUsuarioPotencialUnd;
-    @OneToOne(cascade = CascadeType.ALL, mappedBy = "tbAccion")
-    private TbAccionCliente tbAccionCliente;
-    @JoinColumns({
-        @JoinColumn(name = "cod_tipo_accion", referencedColumnName = "cod_tipo_accion"),
-        @JoinColumn(name = "id_clasificacion_accion_t", referencedColumnName = "id_clasificacion_accion_t"),
-        @JoinColumn(name = "id_area_t", referencedColumnName = "id_area_t"),
-        @JoinColumn(name = "cod_sistema", referencedColumnName = "cod_sistema")})
-    @ManyToOne(optional = false)
-    private TbTipoClasificacionAccionArea tbTipoClasificacionAccionArea;
-    @OneToOne(cascade = CascadeType.ALL, mappedBy = "tbAccion")
-    private TbResultados tbResultados;
-    @OneToMany(cascade = CascadeType.ALL, mappedBy = "tbAccion")
-    private Collection<TbValorizacion> tbValorizacionCollection;
-
-    public TbAccion() {
-    }
+	
+	private static final long serialVersionUID = 1L;
+	
+	@Id
+	@Basic(optional = false)
+	@Column(name = "id_accion")
+	@GeneratedValue(strategy = GenerationType.SEQUENCE,generator="myGeneradorTbAccion")
+	@SequenceGenerator(name="myGeneradorTbAccion", sequenceName="tb_accion_id_accion_seq",allocationSize=1)
+	private Long idAccion;
+	@Basic(optional = false)
+	@Column(name = "fecha_registro")
+	@Temporal(TemporalType.TIMESTAMP)
+	private Date fechaRegistro;
+	@Basic(optional = false)
+	@Column(name = "id_provincia")
+	private int idProvincia;
+	@Basic(optional = false)
+	@Column(name = "id_distrito")
+	private int idDistrito;
+	@Column(name = "fecha_envio")
+	@Temporal(TemporalType.TIMESTAMP)
+	private Date fechaEnvio;
+	@Column(name = "observacion")
+	private String observacion;
+	@Basic(optional = false)
+	@Column(name = "flag_anulada")
+	private boolean flagAnulada;
+	@Basic(optional = false)
+	@Column(name = "flag_iniciativa_service")
+	private boolean flagIniciativaService;    
+	@Column(name = "flag_aprobada")
+	private Boolean flagAprobada;
+	@Basic(optional = false)
+	@Column(name = "flag_pagada")
+	private boolean flagPagada;
+	@Basic(optional = false)
+	@Column(name = "id_usuario")
+	private String idUsuario;    
+	@Column(name = "id_usuario_anulacion")
+	private String idUsuarioAnulacion;
+	@Column(name = "motivo_anulacion")
+	private String motivoAnulacion;
+	@Basic(optional = false)
+	@Column(name = "cantidad")
+	private int cantidad;
+	@Column(name = "nro_prog_corte")
+	private Long nroProgCorte;
+	@Column(name = "id_grupo_accion_t")
+	private String idGrupoAccionT;
+	@Column(name = "id_ciclo")
+	private Integer idCiclo;
+	@Column(name = "id_periodo_anio")
+	private Integer idPeriodoAnio;
+	@Column(name = "id_periodo_mes")
+	private Integer idPeriodoMes;
+	@Column(name = "id_usuario_envio")
+	private String idUsuarioEnvio;
+	@Column(name = "flag_por_ocurrencia")
+	private Boolean flagPorOcurrencia;
+	@Column(name = "id_tipo_service_t")
+	private String idTipoServiceT;
+	@Column(name = "flag_con_cargo")
+	private Boolean flagConCargo;
+	@Column(name = "nro_prog_levantamiento")
+	private Long nroProgLevantamiento;
+	@Column(name = "id_caso_aplicacion_cierre_t")
+	private String idCasoAplicacionCierreT;
+	@Column(name = "id_caso_aplicacion_levantamiento_t")
+	private String idCasoAplicacionLevantamientoT;
+	@Column(name = "otro_caso_cierre_simple")
+	private String otroCasoCierreSimple;
+	@Column(name = "id_tipo_control_t")
+	private String tipoControl;
+	@JoinColumn(name = "id_corr_usuario_potencial_und", referencedColumnName = "id_corr_usuario_potencial_und")
+	@ManyToOne
+	private TbUsuarioPotencialUnd tbUsuarioPotencialUnd;
+	@OneToOne(cascade = CascadeType.ALL, mappedBy = "tbAccion")
+	private TbAccionCliente tbAccionCliente;
+	@JoinColumns({
+		@JoinColumn(name = "cod_tipo_accion", referencedColumnName = "cod_tipo_accion"),
+		@JoinColumn(name = "id_clasificacion_accion_t", referencedColumnName = "id_clasificacion_accion_t"),
+		@JoinColumn(name = "id_area_t", referencedColumnName = "id_area_t"),
+		@JoinColumn(name = "cod_sistema", referencedColumnName = "cod_sistema")
+	})
+	@ManyToOne(optional = false)
+	private TbTipoClasificacionAccionArea tbTipoClasificacionAccionArea;
+	@OneToOne(cascade = CascadeType.ALL, mappedBy = "tbAccion")
+	private TbResultados tbResultados;
+	@OneToMany(cascade = CascadeType.ALL, mappedBy = "tbAccion")
+	private Collection<TbValorizacion> tbValorizacionCollection;
+	
+	public TbAccion() {
+		
+	}
 
     public TbAccion(Long idAccion) {
         this.idAccion = idAccion;

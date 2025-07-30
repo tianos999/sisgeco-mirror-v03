@@ -1,43 +1,40 @@
-/*
- * To change this template, choose Tools | Templates
- * and open the template in the editor.
- */
 package helper;
 
 import java.io.Serializable;
 import org.apache.commons.fileupload.FileItem;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
 
 /**
  *
  * @author cesar
  */
+@Service
 public class SubirFichero implements Serializable {
-
-       
-    private String opcionSubirFicheroCastro;
-    private String numInscripcionSubirFicheroCastro;
-    private String tipoDocSubirFicheroCastro;
-    private String numSolicitudSubirFicheroCastro;
-    private MultipartFile archivoSubirFicheroCastro;
-    
-    //propiedades para uso del servicio
-    private String dniUsuario;
-    private boolean subidaExitosa;
-    private String nombreSubida;
-    private String directorioDestino;
-    private String mensajeGuardado;
-    private FileItem fileItem;
-
-    public SubirFichero() {
-        this.numInscripcionSubirFicheroCastro = "";
-        this.numSolicitudSubirFicheroCastro = "";
-        this.opcionSubirFicheroCastro = "";
-        this.tipoDocSubirFicheroCastro = "";
-        this.mensajeGuardado = "";
-    }
+	
+	private String opcionSubirFicheroCastro;
+	private String numInscripcionSubirFicheroCastro;
+	private String tipoDocSubirFicheroCastro;
+	private String numSolicitudSubirFicheroCastro;
+	private MultipartFile archivoSubirFicheroCastro;
+	
+	//propiedades para uso del servicio
+	private String dniUsuario;
+	private boolean subidaExitosa;
+	private String nombreSubida;
+	private String directorioDestino;
+	private String mensajeGuardado;
+	private FileItem fileItem;
+	
+	public SubirFichero() {
+		this.numInscripcionSubirFicheroCastro = "";
+		this.numSolicitudSubirFicheroCastro = "";
+		this.opcionSubirFicheroCastro = "";
+		this.tipoDocSubirFicheroCastro = "";
+		this.mensajeGuardado = "";
+	}
 
     public String getNumInscripcionSubirFicheroCastro() {
         return numInscripcionSubirFicheroCastro;

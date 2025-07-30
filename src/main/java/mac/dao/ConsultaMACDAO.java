@@ -68,7 +68,7 @@ import org.springframework.web.multipart.MultipartFile;
 import pojo.CargosSuministro;
 import pojo.DatosBasicosSuministro;
 import pojo.DetalleServConc;
-import pojo.MontosSuministro;
+import pojo.entity.MontosSuministro;
 import pojo.entity.mac_TableBeanBinding_Consulta_Cuenta_Corriente_Cabecera;
 import pojo.entity.mac_TableBeanBinding_Detalle_Recibos_x_Suministro;
 import pojo.entity.mac_TableBeanBinding_Documento;
@@ -92,40 +92,46 @@ import to.TO_ServiciosFactibilidad;
 
 @Repository
 public class ConsultaMACDAO implements ConsultaMACDAOLocal {
+	
+	private static Logger verlog = LoggerFactory.getLogger(ConsultaMACDAO.class);
+	
+	@Autowired
+	private TbOficioRptaFacadeLocal tbOficioRptaFacadeLocal;
+	@Autowired
+	private TbFactibilidadDatosTecnicosFacadeLocal tbFactibilidadDatosTecnicosFacadeLocal;
+	@Autowired
+	private TbServicioFacadeLocal tbServicioFacadeLocal;
+	@Autowired
+	private TbSolicitudServicioFacadeLocal tbSolicitudServicioFacadeLocal;
+	@Autowired
+	private TbSolicitudDatosComplementariosFacadeLocal tbSolicitudDatosComplementariosFacadeLocal;
+	@Autowired
+	private TbZonalFacadeLocal tbZonalFacadeLocal;
+	@Autowired
+	private AdministrarPredioDAOLocal administrarPredioDAOLocal;
+	@Autowired
+	private TbReclamoFacadeLocal tbReclamoFacadeLocal;
+	@Autowired
+	private HuaweiClienteServicio huaweiClienteServicio;
+	@Autowired
+	private EnviaMail mensajero;
+	@Autowired
+	private ServicioUsuario servicioUsuario;
+	@Autowired
+	private ServicioListas servicioListas;
+	
+	public void setTbServicioFacadeLocal(TbServicioFacadeLocal tbServicioFacadeLocal) {
+	this.tbServicioFacadeLocal = tbServicioFacadeLocal;
+	}
 
-  private TbOficioRptaFacadeLocal tbOficioRptaFacadeLocal;
-  @Autowired
-  private TbFactibilidadDatosTecnicosFacadeLocal tbFactibilidadDatosTecnicosFacadeLocal;
-  private TbServicioFacadeLocal tbServicioFacadeLocal;
-  private TbSolicitudServicioFacadeLocal tbSolicitudServicioFacadeLocal;
-  private TbSolicitudDatosComplementariosFacadeLocal tbSolicitudDatosComplementariosFacadeLocal;
-  private TbZonalFacadeLocal tbZonalFacadeLocal;
-  @Autowired
-  private AdministrarPredioDAOLocal administrarPredioDAOLocal;
-  @Autowired
-  private TbReclamoFacadeLocal tbReclamoFacadeLocal;
-  @Autowired
-  private HuaweiClienteServicio huaweiClienteServicio;
-  @Autowired
-  private EnviaMail mensajero;
-  @Autowired
-  private ServicioUsuario servicioUsuario;
-  @Autowired
-  private ServicioListas servicioListas;
-  private static Logger verlog = LoggerFactory.getLogger(ConsultaMACDAO.class);
+	public TbServicioFacadeLocal getTbServicioFacadeLocal() {
+	return tbServicioFacadeLocal;
+	}
 
-  public void setTbServicioFacadeLocal(TbServicioFacadeLocal tbServicioFacadeLocal) {
-    this.tbServicioFacadeLocal = tbServicioFacadeLocal;
-  }
-
-  public TbServicioFacadeLocal getTbServicioFacadeLocal() {
-    return tbServicioFacadeLocal;
-  }
-
-  public void setTbSolicitudDatosComplementariosFacadeLocal(
-      TbSolicitudDatosComplementariosFacadeLocal tbSolicitudDatosComplementariosFacadeLocal) {
-    this.tbSolicitudDatosComplementariosFacadeLocal = tbSolicitudDatosComplementariosFacadeLocal;
-  }
+	public void setTbSolicitudDatosComplementariosFacadeLocal(
+	TbSolicitudDatosComplementariosFacadeLocal tbSolicitudDatosComplementariosFacadeLocal) {
+	this.tbSolicitudDatosComplementariosFacadeLocal = tbSolicitudDatosComplementariosFacadeLocal;
+	}
 
   public void setTbSolicitudServicioFacadeLocal(
       TbSolicitudServicioFacadeLocal tbSolicitudServicioFacadeLocal) {
@@ -160,59 +166,43 @@ public class ConsultaMACDAO implements ConsultaMACDAOLocal {
 
   @Override
   public List<TbServicio> buscarServicios(Session s) throws HibernateException {
-    List<TbServicio> servicios = null;
-    servicios = tbServicioFacadeLocal.findAll(s);
-    return servicios;
+    return tbServicioFacadeLocal.findAll(s);
   }
 
   @Override
   public List<TbServicio> buscarServiciosSolicitudSimple(Session s) throws HibernateException {
-    List<TbServicio> servicios = null;
-    servicios = tbServicioFacadeLocal.buscarServiciosSolicitudSimple(s);
-    return servicios;
+    return tbServicioFacadeLocal.buscarServiciosSolicitudSimple(s);
   }
 
   @Override
   public List<TbServicio> buscarServiciosClaseSinCosto(Session s) throws HibernateException {
-    List<TbServicio> servicios = null;
-    servicios = tbServicioFacadeLocal.buscarServiciosClaseSinCosto(s);
-    return servicios;
+    return tbServicioFacadeLocal.buscarServiciosClaseSinCosto(s);
   }
 
   @Override
   public List<TbServicio> buscarServiciosClaseConCosto(Session s) throws HibernateException {
-    List<TbServicio> servicios = null;
-    servicios = tbServicioFacadeLocal.buscarServiciosClaseConCosto(s);
-    return servicios;
+    return tbServicioFacadeLocal.buscarServiciosClaseConCosto(s);
   }
 
   @Override
   public List<TbServicio> buscarServiciosClaseColateral(Session s) throws HibernateException {
-    List<TbServicio> servicios = null;
-    servicios = tbServicioFacadeLocal.buscarServiciosClaseColateral(s);
-    return servicios;
+    return tbServicioFacadeLocal.buscarServiciosClaseColateral(s);
   }
 
   @Override
   public List<TbServicio> buscarServiciosClaseActividad(Session s) throws HibernateException {
-    List<TbServicio> servicios = null;
-    servicios = tbServicioFacadeLocal.buscarServiciosClaseActividad(s);
-    return servicios;
+    return tbServicioFacadeLocal.buscarServiciosClaseActividad(s);
   }
 
   @Override
   public List<TbServicio> buscarActividadesPorServicio(Session s, int numServicio)
       throws HibernateException {
-    List<TbServicio> servicios = null;
-    servicios = tbServicioFacadeLocal.buscarActividadesPorServicio(s, numServicio);
-    return servicios;
+    return tbServicioFacadeLocal.buscarActividadesPorServicio(s, numServicio);
   }
 
   @Override
   public List<TbServicio> buscarServicios(Session s, Integer... numServicios) {
-    List<TbServicio> servicios = null;
-    servicios = tbServicioFacadeLocal.buscarServicios(s, numServicios);
-    return servicios;
+    return tbServicioFacadeLocal.buscarServicios(s, numServicios);
   }
 
   @Override

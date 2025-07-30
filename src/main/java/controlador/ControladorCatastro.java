@@ -147,7 +147,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.ResponseBody;
 import pojo.BeanSectoresComerciales;
-import pojo.ConexionesAgua;
+import pojo.entity.ConexionesAgua;
 import pojo.DataSuministroFactibilidad;
 import pojo.DataUsuariosEmpresa;
 import pojo.DatosEmpadronamientoCliente;

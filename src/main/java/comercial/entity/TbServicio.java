@@ -1,7 +1,3 @@
-/*
- * To change this template, choose Tools | Templates
- * and open the template in the editor.
- */
 package comercial.entity;
 
 import java.io.Serializable;
@@ -56,10 +52,12 @@ import javax.xml.bind.annotation.XmlTransient;
     @NamedQuery(name = "TbServicio.findByIdServicioPadreAndTipoServicio", query = "SELECT t FROM TbServicio t WHERE t.idServicioPadre = :idServicioPadre AND t.idTipoServicioT = :idTipoServicioT ORDER BY t.descripcion ASC"),
     @NamedQuery(name = "TbServicio.findByDiametroConexion", query = "SELECT t FROM TbServicio t WHERE t.diametroConexion = :diametroConexion"),
     @NamedQuery(name = "TbServicio.findByDiametroConexionRed", query = "SELECT t FROM TbServicio t WHERE t.diametroConexionRed = :diametroConexionRed"),
-    @NamedQuery(name = "TbServicio.findByDiametroConexionyConexionRed", query = "SELECT t FROM TbServicio t WHERE t.diametroConexion = :diametroConexion  and t.diametroConexionRed = :diametroConexionRed")})
+    @NamedQuery(name = "TbServicio.findByDiametroConexionyConexionRed", query = "SELECT t FROM TbServicio t WHERE t.diametroConexion = :diametroConexion  and t.diametroConexionRed = :diametroConexionRed")
+})
 public class TbServicio implements Serializable {
 
     private static final long serialVersionUID = 1L;
+    
     @Id
     @GeneratedValue(strategy = GenerationType.SEQUENCE, generator = "myGeneradorTbServicio")
     @SequenceGenerator(name = "myGeneradorTbServicio", sequenceName = "se_servicios", allocationSize = 1)

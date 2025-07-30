@@ -1,7 +1,3 @@
-/*
- * To change this template, choose Tools | Templates
- * and open the template in the editor.
- */
 package mac.facade;
 
 import java.math.BigDecimal;
@@ -59,7 +55,7 @@ import pojo.DataSuministroReclamo;
 import pojo.DatosBasicosSuministro;
 import pojo.DatosDocumentoNotificar;
 import pojo.DesagueIndustrial;
-import pojo.MontosSuministro;
+import pojo.entity.MontosSuministro;
 import pojo.ObjetoAutorizaVentaAguaCredito;
 import pojo.ObjetoRegistrarConvenio;
 import pojo.ParametrosFormularioOficinaVirtual;
@@ -106,15 +102,18 @@ import to.TbCuentaCorrienteDetalleAvanzado;
  */
 @Service
 public class GestionFacadeMAC implements GestionFacadeMACRemote {
-
+	
+	@Autowired
 	private BussinessSolicitudesLocal bussinessSolicitudesLocal;
+	@Autowired
 	private ConsultaMACBusinessLocal consultaMACBusinessLocal;
+	@Autowired
 	private ContratoBusinessLocal contratoBusinessLocal;
 	@Autowired
 	private ConvenioBusinessLocal convenioBusinessLocal;
 	@Autowired
 	private RegistroSolicitudesLocal registroSolicitudesLocal;
-
+	
 	@Override
 	public void registrarSolicitudServicioFact(ObjetoRegistrarSolicitudServicio objetoRegistrarSolicitudServicio)
 			throws ExceptionAdministrarSolicitudes, Exception {

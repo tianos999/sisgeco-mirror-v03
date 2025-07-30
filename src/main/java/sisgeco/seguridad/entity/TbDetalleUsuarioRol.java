@@ -1,7 +1,3 @@
-/*
- * To change this template, choose Tools | Templates
- * and open the template in the editor.
- */
 package sisgeco.seguridad.entity;
 
 import java.io.Serializable;
@@ -32,40 +28,43 @@ import jakarta.validation.constraints.NotNull;
 @Entity
 @Table(name = "tb_detalle_usuario_rol")
 @NamedQueries({
-    @NamedQuery(name = "TbDetalleUsuarioRol.findAll", query = "SELECT t FROM TbDetalleUsuarioRol t"),
-    @NamedQuery(name = "TbDetalleUsuarioRol.findByNumDetalleUsuarioRol", query = "SELECT t FROM TbDetalleUsuarioRol t WHERE t.numDetalleUsuarioRol = :numDetalleUsuarioRol"),
-    @NamedQuery(name = "TbDetalleUsuarioRol.findByIdUsuario", query = "SELECT t FROM TbDetalleUsuarioRol t WHERE t.idUsuario.idUsuario = :idUsuario"),
-    @NamedQuery(name = "TbDetalleUsuarioRol.findByFechaAsignacion", query = "SELECT t FROM TbDetalleUsuarioRol t WHERE t.fechaAsignacion = :fechaAsignacion")})
+	@NamedQuery(name = "TbDetalleUsuarioRol.findAll", query = "SELECT t FROM TbDetalleUsuarioRol t"),
+	@NamedQuery(name = "TbDetalleUsuarioRol.findByNumDetalleUsuarioRol", query = "SELECT t FROM TbDetalleUsuarioRol t WHERE t.numDetalleUsuarioRol = :numDetalleUsuarioRol"),
+	@NamedQuery(name = "TbDetalleUsuarioRol.findByIdUsuario", query = "SELECT t FROM TbDetalleUsuarioRol t WHERE t.idUsuario.idUsuario = :idUsuario"),
+	@NamedQuery(name = "TbDetalleUsuarioRol.findByFechaAsignacion", query = "SELECT t FROM TbDetalleUsuarioRol t WHERE t.fechaAsignacion = :fechaAsignacion")
+})
 public class TbDetalleUsuarioRol implements Serializable, GrantedAuthority {
-
-    private static final long serialVersionUID = 1L;
-    @Id
-    @Basic(optional = false)
-    @NotNull    
-    @Column(name = "num_detalle_usuario_rol")
-    @GeneratedValue(strategy = GenerationType.SEQUENCE,generator="myGeneradorTbDetalleUsuarioRol")
-    @SequenceGenerator(name="myGeneradorTbDetalleUsuarioRol", sequenceName="tb_detalle_usuario_rol_num_detalle_usuario_rol_seq",allocationSize=1)
-    private Long numDetalleUsuarioRol;
-    @JoinColumn(name = "id_usuario", referencedColumnName = "id_usuario")
-    @ManyToOne(optional = false)
-    private TbUsuario idUsuario;
-    @Basic(optional = false)
-    @NotNull
-    @Column(name = "fecha_asignacion")
-    @Temporal(TemporalType.TIMESTAMP)
-    private Date fechaAsignacion;
-    @Column(name = "id_usuario_grant_access")
-    private String idUsuarioGrantAccess;
-    @JoinColumn(name = "num_rol", referencedColumnName = "num_rol")
-    @ManyToOne(optional = false)
-    private TbRoles tbRoles;
-
-    public TbDetalleUsuarioRol() {
-    }
-
-    public TbDetalleUsuarioRol(Long numDetalleUsuarioRol) {
-        this.numDetalleUsuarioRol = numDetalleUsuarioRol;
-    }
+	
+	private static final long serialVersionUID = 1L;
+	
+	@Id
+	@Basic(optional = false)
+	@NotNull    
+	@Column(name = "num_detalle_usuario_rol")
+	@GeneratedValue(strategy = GenerationType.SEQUENCE,generator="myGeneradorTbDetalleUsuarioRol")
+	@SequenceGenerator(name="myGeneradorTbDetalleUsuarioRol", sequenceName="tb_detalle_usuario_rol_num_detalle_usuario_rol_seq",allocationSize=1)
+	private Long numDetalleUsuarioRol;
+	@JoinColumn(name = "id_usuario", referencedColumnName = "id_usuario")
+	@ManyToOne(optional = false)
+	private TbUsuario idUsuario;
+	@Basic(optional = false)
+	@NotNull
+	@Column(name = "fecha_asignacion")
+	@Temporal(TemporalType.TIMESTAMP)
+	private Date fechaAsignacion;
+	@Column(name = "id_usuario_grant_access")
+	private String idUsuarioGrantAccess;
+	@JoinColumn(name = "num_rol", referencedColumnName = "num_rol")
+	@ManyToOne(optional = false)
+	private TbRoles tbRoles;
+	
+	public TbDetalleUsuarioRol() {
+		
+	}
+	
+	public TbDetalleUsuarioRol(Long numDetalleUsuarioRol) {
+	    this.numDetalleUsuarioRol = numDetalleUsuarioRol;
+	}
 
     public TbDetalleUsuarioRol(Long numDetalleUsuarioRol, Date fechaAsignacion) {
         this.numDetalleUsuarioRol = numDetalleUsuarioRol;

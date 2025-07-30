@@ -73,20 +73,17 @@ public class TbServicioFacade extends AbstractFacade<TbServicio> implements TbSe
 
   @Override
   public List<TbServicio> buscarActividadesPorServicio(Session s, int numServicio) {
-    List<TbServicio> servicios;
-    servicios = s.createNamedQuery("TbServicio.findByIdServicioPadre", TbServicio.class)
+    return s.createNamedQuery("TbServicio.findByIdServicioPadre", TbServicio.class)
         .setParameter("idServicioPadre", numServicio).getResultList();
-    return servicios;
   }
 
   @Override
   public List<TbServicio> buscarActividadesPorServicioYTipoServicio(Session s, int numServicio,
       String idTipoServicioT) {
-    List<TbServicio> servicios;
-    servicios = s.createNamedQuery("TbServicio.findByIdServicioPadreAndTipoServicio",
+    return s.createNamedQuery("TbServicio.findByIdServicioPadreAndTipoServicio",
             TbServicio.class).setParameter("idServicioPadre", numServicio)
-        .setParameter("idTipoServicioT", idTipoServicioT).list();
-    return servicios;
+        .setParameter("idTipoServicioT", idTipoServicioT)
+        .list();
   }
 
   @Override
@@ -102,14 +99,17 @@ public class TbServicioFacade extends AbstractFacade<TbServicio> implements TbSe
             WHERE s.tbConceptos.idConcepto = :idConcepto
             AND s.idClaseActividadT IN (:idClaseActividadT)
         """;
+    
     return s.createQuery(hql, TbServicio.class).setParameter("idConcepto", idConcepto)
-        .setParameterList("idClaseActividadT", clasesActividadServ).uniqueResult();
+        .setParameterList("idClaseActividadT", clasesActividadServ)
+        .uniqueResult();
   }
 
   @Override
   public List<TbServicio> buscarServicios(Session s, Integer... numServicios) {
     return s.createNamedQuery("TbServicio.findByNumServicios", TbServicio.class)
-        .setParameterList("numServicios", numServicios).getResultList();
+        .setParameterList("numServicios", numServicios)
+        .getResultList();
   }
 
   @Override

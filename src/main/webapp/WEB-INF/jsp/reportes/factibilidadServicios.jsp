@@ -37,7 +37,7 @@ Author     : test
                     <tbody>
                         <tr>                            
                             <td class="logo">
-                                <img src="<%= request.getContextPath()%>/imagenes/logoeps.png" width="64" height="48"/><br/>
+                                <img src="<%= request.getContextPath()%>/resources/imagenes/logoeps.png" width="64" height="48"/><br/>
                                 Jr. Zelaya La Arena S/N Urb. Santa Ana - Piura<br/>
                                 RUC: 20102762925
                             </td>

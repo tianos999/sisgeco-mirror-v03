@@ -40,7 +40,7 @@ import org.hibernate.Session;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import pojo.BeanSectoresComerciales;
-import pojo.ConexionesAgua;
+import pojo.entity.ConexionesAgua;
 import pojo.entity.ca_TableBeanBinding_ObjetoTipo;
 import seguridad.servicios.ServicioUsuario;
 import to.TO_Ciclos;
@@ -1147,10 +1147,10 @@ public class BusinessAdministrarTablas implements BusinessAdministrarTablasLocal
         try {
             s = Sesion.getSesionComercial();
             lista = s.createNamedQuery("ConexionesAgua.getDatosConexionesAgua", ConexionesAgua.class)
-        		.setParameter(0, 2)
+        		.setParameter("param01", 2)
         		.getResultList();
         } catch (Exception e) {
-            System.out.println("EXCEPTION :::: " + e);
+            System.out.println("EXCEPTION: " + e);
             throw e;
         } finally {
             Sesion.cerrarSession(s);

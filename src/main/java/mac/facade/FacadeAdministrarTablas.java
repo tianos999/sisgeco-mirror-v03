@@ -340,6 +340,7 @@ public class FacadeAdministrarTablas implements FacadeAdministrarTablasLocal {
 	public List<TO_ProblemaResponsable> buscarProblemasResponsablesTodos_TO() throws Exception {
 		List<TbProblemaResponsable> lista = businessAdministrarTablasLocal.buscarTodosProblemasResponsables();
 		List<TO_ProblemaResponsable> lista2 = new ArrayList<TO_ProblemaResponsable>();
+		
 		for (TbProblemaResponsable obj : lista) {
 			TO_ProblemaResponsable responsable = new TO_ProblemaResponsable();
 			responsable.setIdCorrProblemaResponsable(obj.getIdCorrProblemaResponsable());
@@ -353,6 +354,11 @@ public class FacadeAdministrarTablas implements FacadeAdministrarTablasLocal {
 			responsable.setNombreResponsable(obj.getNombreResponsable());
 			responsable.setTelefonoResponsable(obj.getTelefonoResponsable());
 			TbDistrito distrito = servicioListas.buscarDistrito(obj.getIdProvincia(), obj.getIdDistrito());
+			
+			if (distrito == null) {
+				continue;
+			}
+			
 			responsable.setDescDistrito(distrito.getDescripcionDistrito());
 			TbProvincia provincia = servicioListas.buscarProvincia(obj.getIdProvincia());
 			responsable.setDescProvincia(provincia.getDescripcionProvincia());

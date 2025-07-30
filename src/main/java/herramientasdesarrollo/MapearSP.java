@@ -1,7 +1,3 @@
-/*
- * To change this template, choose Tools | Templates
- * and open the template in the editor.
- */
 package herramientasdesarrollo;
 
 /**
@@ -63,7 +59,7 @@ import java.util.Calendar;
 import java.util.Iterator;
 import java.util.StringTokenizer;
 import org.postgresql.core.BaseConnection;
-import org.postgresql.jdbc2.TypeInfoCache;
+import org.postgresql.jdbc.TypeInfoCache;
 
 public class MapearSP {
 

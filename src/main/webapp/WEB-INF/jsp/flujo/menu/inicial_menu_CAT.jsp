@@ -301,7 +301,7 @@
                         </security:authorize>
                         <security:authorize access="hasAuthority('PERFIL_CAT_CONSEGAPE')">
                             <li class="clIMn">
-                                <a><input type='button' class='btnLink txtLabel' onclick="crearTabNuevo('accionSeguimientoRecursoApelacionn', this.value);
+                                <a><input type='button' class='btnLink txtLabel' onclick="crearTabNuevo('accionSeguimientoRecursoApelacion', this.value);
                                         return false;" value='SEGUIMIENTO DE APELACION'></a>
                             </li>
                         </security:authorize>

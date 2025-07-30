@@ -1,9 +1,4 @@
-/*
- * To change this license header, choose License Headers in Project Properties.
- * To change this template file, choose Tools | Templates
- * and open the template in the editor.
- */
-package pojo;
+package pojo.entity;
 
 import java.io.Serializable;
 import java.math.BigDecimal;
@@ -20,17 +15,21 @@ import jakarta.persistence.SqlResultSetMapping;
  * @author Luis Gabriel
  */
 @Entity
-@NamedNativeQuery(name = "ConexionesAgua.getDatosConexionesAgua", query = "select * from sp_cat_conexiones_agua_desague(?);", resultSetMapping = "mappingConexionesAgua")
+@NamedNativeQuery(name = "ConexionesAgua.getDatosConexionesAgua", query = "select * from sp_cat_conexiones_agua_desague(:param01);", resultSetMapping = "mappingConexionesAgua")
 @SqlResultSetMapping(name = "mappingConexionesAgua", entities = {
-		@EntityResult(entityClass = ConexionesAgua.class, fields = { @FieldResult(name = "id", column = "id"),
-				@FieldResult(name = "idProvincia", column = "id_provincia"),
-				@FieldResult(name = "idDistrito", column = "id_distrito"),
-				@FieldResult(name = "descProvincia", column = "provincia"),
-				@FieldResult(name = "descDistrito", column = "distrito"),
-				@FieldResult(name = "activas", column = "activas"),
-				@FieldResult(name = "inactivas", column = "inactivas"), @FieldResult(name = "total", column = "total"),
-				@FieldResult(name = "porcActivas", column = "porc_activas"),
-				@FieldResult(name = "porcInactivas", column = "porc_inactivas") }) })
+	@EntityResult(entityClass = ConexionesAgua.class, fields = {
+		@FieldResult(name = "id", column = "id"),
+		@FieldResult(name = "idProvincia", column = "id_provincia"),
+		@FieldResult(name = "idDistrito", column = "id_distrito"),
+		@FieldResult(name = "descProvincia", column = "provincia"),
+		@FieldResult(name = "descDistrito", column = "distrito"),
+		@FieldResult(name = "activas", column = "activas"),
+		@FieldResult(name = "inactivas", column = "inactivas"), 
+		@FieldResult(name = "total", column = "total"),
+		@FieldResult(name = "porcActivas", column = "porc_activas"),
+		@FieldResult(name = "porcInactivas", column = "porc_inactivas")
+	})
+})
 public class ConexionesAgua implements Serializable {
 
 	@Id

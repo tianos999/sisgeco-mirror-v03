@@ -123,7 +123,7 @@ import pojo.DatosDocumentosAdjuntos;
 import pojo.DatosQuejaSolicitante;
 import pojo.DatosQuejaSunass;
 import pojo.DetalleServConc;
-import pojo.MontosSuministro;
+import pojo.entity.MontosSuministro;
 import pojo.ObjetoRegistrarQueja;
 import pojo.ObjetoRegistrarReclamo;
 import pojo.PojoQueja;

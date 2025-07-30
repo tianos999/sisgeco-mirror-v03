@@ -1,7 +1,3 @@
-/*
- * To change this template, choose Tools | Templates
- * and open the template in the editor.
- */
 package controlador;
 
 import catastro.delegate.DelegateCatastro;
@@ -210,7 +206,7 @@ import pojo.DatosSolicitudFactibilidad;
 import pojo.DatosSolicitudRecepcion;
 import pojo.DetalleServConc;
 import pojo.Incidencia;
-import pojo.MontosSuministro;
+import pojo.entity.MontosSuministro;
 import pojo.NegociacionEdicionAutorizada;
 import pojo.ObjetoAutorizaVentaAguaCredito;
 import pojo.ObjetoRegistrarConvenio;

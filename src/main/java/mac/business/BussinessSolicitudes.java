@@ -93,7 +93,7 @@ import mac.recurso.ObjetoRegistrarSolicitudServicio;
 import pojo.DataSolicitudServicioWeb;
 import pojo.DataSuministroClienteOficinaVirtual;
 import pojo.DataSuministroEmpadronamientoCliente;
-import pojo.MontosSuministro;
+import pojo.entity.MontosSuministro;
 import pojo.ServicioSolicitado;
 import pojo.SolicitudAtencion;
 import pojo.entity.ca_TableBeanBinding_SolicitudesPendientes;
@@ -3660,20 +3660,26 @@ public class BussinessSolicitudes implements BussinessSolicitudesLocal {
 			.setParameter("idProvincia", idProvincia)
 			.setParameter("idDistrito", idDistrito)
 			.getSingleResult();
-
+		
 		if (tbDistrito == null) {
 			throw new ExceptionComercial("DISTRITO NO ENCONTRADO");
 		}
+		
 		TbOficinaRecaudacion tbOficinaRecaudacionProvinciaDistrito = tbDistrito.getTbOficinaRecaudacion();
 		if (tbOficinaRecaudacionProvinciaDistrito == null) {
 			throw new ExceptionComercial("DISTRITO NO TIENE ASIGNADA UNA OFICINA DE RECAUDACIÓN");
 		}
+		
 		if (!tbOficinaRecaudacionProvinciaDistrito.getFlagHabilitado()) {
 			throw new ExceptionComercial("OFICINA DE RECAUDACIÓN NO HABILITADA");
 		}
+		
 		Fecha fechaActual = new Fecha();
 		boolean isOficinaCerrada = this.administrarPagosLocal.isOficinaCerrada(s,
-				tbOficinaRecaudacionProvinciaDistrito.getIdCorrOficinaRecaudacion().intValue(), fechaActual.getDate());
+			tbOficinaRecaudacionProvinciaDistrito.getIdCorrOficinaRecaudacion().intValue(), 
+			fechaActual.getDate()
+		);
+		
 		if (isOficinaCerrada) {
 			throw new ExceptionComercial("OFICINA DE RECAUDACIÓN YA HA CERRADO EL DÍA " + fechaActual.getFecha());
 		}
@@ -3738,8 +3744,7 @@ public class BussinessSolicitudes implements BussinessSolicitudesLocal {
 		return data;
 	}
 
-	private void evaluarSuministroClienteOficinaVirtual(Session s, TbSuministro tbSuministro,
-			String titularSuministro) {
+	private void evaluarSuministroClienteOficinaVirtual(Session s, TbSuministro tbSuministro, String titularSuministro) {
 
 		System.out.println("tbSuministro.getNumInscripcion: " + tbSuministro.getNumInscripcion());
 		System.out.println("titularSuministro: " + titularSuministro);

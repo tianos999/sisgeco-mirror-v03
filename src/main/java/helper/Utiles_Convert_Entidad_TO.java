@@ -102,7 +102,7 @@ import pojo.CronogramaFacturacion;
 import pojo.DesagueIndustrial;
 import pojo.LecturaSuministroError;
 import pojo.LevantaLecturaRechazo;
-import pojo.MontosSuministro;
+import pojo.entity.MontosSuministro;
 import pojo.OficinaRecaudacion;
 import pojo.Recaudador;
 import pojo.RecibosFacturacionCobradosPorEntidadesFinancierasObservados;

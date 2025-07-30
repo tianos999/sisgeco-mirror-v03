@@ -82,7 +82,7 @@ import pojo.DataSuministroReclamo;
 import pojo.DatosBasicosSuministro;
 import pojo.DatosDocumentoNotificar;
 import pojo.DesagueIndustrial;
-import pojo.MontosSuministro;
+import pojo.entity.MontosSuministro;
 import pojo.ObjetoAutorizaVentaAguaCredito;
 import pojo.ObjetoRegistrarConvenio;
 import pojo.ParametrosFormularioOficinaVirtual;

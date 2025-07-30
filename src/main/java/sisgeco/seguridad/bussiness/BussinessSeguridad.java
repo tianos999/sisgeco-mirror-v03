@@ -1,7 +1,3 @@
-/*
- * To change this template, choose Tools | Templates
- * and open the template in the editor.
- */
 package sisgeco.seguridad.bussiness;
 
 import comercial.entity.TbNotificacionSisgeco;
@@ -160,9 +156,11 @@ public class BussinessSeguridad implements BussinessSeguridadLocal {
       TbRoles tbRolPadre = daoStmasLocal.buscarCodRol(s, tbRoles.getRolPadre());
       codRolPadre = (tbRolPadre == null) ? -1L : tbRolPadre.getNumRol();
       tbRoles.setRolPadre(codRolPadre);
+      
       if (!tbRoles.getIdSpringSecurity().toUpperCase().startsWith("PERFIL_")) {
         tbRoles.setIdSpringSecurity("PERFIL_" + tbRoles.getIdSpringSecurity().toUpperCase().trim());
       }
+      
       daoStmasLocal.registrarRol(s, tbRoles);
     } catch (Exception e) {
       verlog.warn("error bussiness registrarRol" + e.getMessage(), e);
@@ -430,6 +428,7 @@ public class BussinessSeguridad implements BussinessSeguridadLocal {
             break;
           }
         }
+        
         if (!existe) {
           TbDetalleUsuarioRol tbDetalleUsuarioRol = new TbDetalleUsuarioRol();
           tbDetalleUsuarioRol.setIdUsuario(usuario);
@@ -656,64 +655,6 @@ public class BussinessSeguridad implements BussinessSeguridadLocal {
     return listatbDetalleUsuarioRol;
   }
 
-  //    @Override
-//    public ArrayList<ArbolStmas_TO> listaArbolStmas(List<TbSistema> listaStmas, List<TbRoles> listaRoles) throws Exception {
-//        ArrayList<ArbolStmas_TO> lista = new ArrayList<ArbolStmas_TO>();
-//        int contador = 1;
-//
-//        Session s;
-//        s = getSession();
-//        try {
-//
-//            for (TbSistema tbs : listaStmas) {
-//                ArbolStmas_TO elemento = new ArbolStmas_TO();
-//                elemento.setId(contador);
-//                elemento.setNombre(tbs.getNombreSistema());
-//                elemento.setIdTabla(tbs.getNumSistema());
-//                elemento.setIdPadre(tbs.getNumSistemaPadre());
-//                elemento.setTipo("S");
-//
-//                lista.add(elemento);
-//                contador++;
-//            }
-//
-//            for (TbRoles tbr : listaRoles) {
-//                ArbolStmas_TO elemento = new ArbolStmas_TO();
-//                elemento.setId(contador);
-//                elemento.setNombre(tbr.getDescripcion());
-//                elemento.setIdTabla(tbr.getNumRol());
-//                elemento.setIdPadre(tbr.getRolPadre());
-//                elemento.setTipo("R");
-//
-//                lista.add(elemento);
-//                contador++;
-//            }
-//            for (int i = 0; i < lista.size(); i++) {
-//                lista.get(i).setPadre(buscaPadreArbol(lista, lista.get(i).getIdPadre(), lista.get(i).getTipo()));    
-//            }
-//        } catch (Exception e) {
-//            e.printStackTrace();
-//        } finally {
-//            if (s != null && s.isOpen()) {
-//                s.close();
-//            }
-//        }
-//        return lista;
-//    }
-//    public int buscaPadreArbol(ArrayList<ArbolStmas_TO> lista, long idPadre, String tipo) {
-//        int padre = 0;
-//        String tipoP;
-//        for (int i = 0; i < lista.size(); i++) {
-//            tipoP = lista.get(i).getTipo();
-//            
-//            if (lista.get(i).getIdPadre() == idPadre && tipoP.equals(tipo)) {
-//                System.out.println("padre lista" + lista.get(i).getIdPadre());
-//                padre = lista.get(i).getId();
-//                break;
-//            }
-//        }
-//        return padre;
-//    }
   @Override
   public void actualizaRolPredeterminado(ObjetoRolPredeterminado objetoRolPredeterminado)
       throws Exception {
@@ -809,10 +750,16 @@ public class BussinessSeguridad implements BussinessSeguridadLocal {
     ArrayList<TbUsuario> listaUsuario = null;
     try {
       s = Sesion.getSesionSisgecoSeguridad();
-      List<TbDetalleUsuarioRol> listaDetalle = s.createQuery(
-              "from TbDetalleUsuarioRol as o where o.tbRoles.numRol =? ", TbDetalleUsuarioRol.class)
-          .setParameter(1, numRol)
+      
+      String hql = """
+  		from TbDetalleUsuarioRol as o 
+  		where o.tbRoles.numRol = :numRol
+  		""";
+      
+      List<TbDetalleUsuarioRol> listaDetalle = s.createQuery(hql, TbDetalleUsuarioRol.class)
+          .setParameter("numRol", numRol)
           .getResultList();
+      
       HashSet<TbUsuario> hsUsuario = new HashSet<TbUsuario>(listaDetalle.size());
       for (TbDetalleUsuarioRol tbDetalleUsuarioRol : listaDetalle) {
         TbUsuario tbUsuario = tbDetalleUsuarioRol.getIdUsuario();
@@ -885,9 +832,9 @@ public class BussinessSeguridad implements BussinessSeguridadLocal {
     TbSolicitudesCambioContrasena rpta1 = null;
     try {
       s = Sesion.getSesionSisgecoSeguridad();
-      rpta1 = s.createQuery("from TbSolicitudesCambioContrasena as o where o.token =? ",
+      rpta1 = s.createQuery("from TbSolicitudesCambioContrasena as o where o.token = :token",
               TbSolicitudesCambioContrasena.class)
-          .setParameter(1, token)
+          .setParameter("token", token)
           .uniqueResultOptional().orElse(null);
       if (rpta1 != null) {
         Object o1 = s.get(TbUsuario.class, rpta1.getIdUsuario());
@@ -987,7 +934,6 @@ public class BussinessSeguridad implements BussinessSeguridadLocal {
     List<TbNotificacionSisgeco> lista = null;
     Session s = null;
     try {
-
       String hql = "select distinct n from TbNotificacionSisgeco n ";
       lista = s.createQuery(hql, TbNotificacionSisgeco.class).getResultList();
     } finally {
@@ -1002,10 +948,10 @@ public class BussinessSeguridad implements BussinessSeguridadLocal {
     Session s = null;
     try {
       s = Sesion.getSesionSisgecoSeguridad();
-      tienePermiso = s.createQuery("SELECT * FROM f_verificar_permisos_usuario_sistemas(?,?);",
+      tienePermiso = s.createQuery("SELECT * FROM f_verificar_permisos_usuario_sistemas(:dni, :sistemas);",
               Boolean.class)
-          .setParameter(1, dni)
-          .setParameter(2, sistemas)
+          .setParameter("dni", dni)
+          .setParameter("sistemas", sistemas)
           .uniqueResultOptional().orElse(Boolean.FALSE);
     } finally {
       Sesion.cerrarSession(s);

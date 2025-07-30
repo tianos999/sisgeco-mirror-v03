@@ -101,7 +101,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import otass.pojo.TO_FichaCatastralListas_Otass;
 import pojo.BeanSectoresComerciales;
-import pojo.ConexionesAgua;
+import pojo.entity.ConexionesAgua;
 import pojo.DataSuministroFactibilidad;
 import pojo.DataUsuariosEmpresa;
 import pojo.DatosReclamoRegistrarSuministro;
