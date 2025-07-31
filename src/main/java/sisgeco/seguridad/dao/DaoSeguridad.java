@@ -1,5 +1,6 @@
 package sisgeco.seguridad.dao;
 
+import config.aop.LogSisgeco;
 import java.util.List;
 import org.hibernate.Session;
 import org.hibernate.Transaction;

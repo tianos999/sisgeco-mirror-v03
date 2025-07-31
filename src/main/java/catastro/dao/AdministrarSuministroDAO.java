@@ -127,7 +127,6 @@ import to.TO_TableBeanBinding_UnidadUso;
  * @author Propietario
  */
 @Repository
-@LogSisgeco
 public class AdministrarSuministroDAO implements AdministrarSuministroDAOLocal {
 
   private static Logger verlog = LoggerFactory.getLogger(AdministrarSuministroDAO.class);

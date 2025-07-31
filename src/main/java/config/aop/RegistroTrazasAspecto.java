@@ -46,9 +46,17 @@ public class RegistroTrazasAspecto {
     final Method metodo = firma.getMethod();
     final String nombreClase = firma.getDeclaringTypeName();
     final String nombreMetodo = metodo.getName();
-    final String[] nombresParametros = firma.getParameterNames();
     final Object[] valoresParametros = punto.getArgs();
+
+    String[] nombresParametros = firma.getParameterNames();
+
+    if (nombresParametros == null || nombresParametros.length != valoresParametros.length
+        || sonNombresGenericos(nombresParametros)) {
+      nombresParametros = generarNombresGenericos(valoresParametros.length);
+    }
+
     final String parametrosFormateados = formatearParametros(nombresParametros, valoresParametros);
+
     final String invocador = obtenerInvocador();
 
     // Log de inicio
@@ -71,6 +79,23 @@ public class RegistroTrazasAspecto {
 
       throw excepcion;
     }
+  }
+
+  private String[] generarNombresGenericos(int cantidad) {
+    String[] genericos = new String[cantidad];
+    for (int i = 0; i < cantidad; i++) {
+      genericos[i] = "arg" + i;
+    }
+    return genericos;
+  }
+
+  private boolean sonNombresGenericos(String[] nombres) {
+    for (String nombre : nombres) {
+      if (nombre == null || nombre.matches("arg\\d+")) {
+        return true;
+      }
+    }
+    return false;
   }
 
   /**

@@ -12,6 +12,7 @@ import org.springframework.security.authentication.UsernamePasswordAuthenticatio
 import org.springframework.security.authentication.dao.AbstractUserDetailsAuthenticationProvider;
 import org.springframework.security.core.AuthenticationException;
 import org.springframework.security.core.userdetails.UserDetails;
+import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.web.context.ContextLoader;
@@ -24,7 +25,7 @@ import sisgeco.seguridad.helper.Fecha;
 @Service
 public class MyAuthenticationProvider extends AbstractUserDetailsAuthenticationProvider {
 
-  private final MyUserDetailsService myUserDetailsService;
+  private final UserDetailsService myUserDetailsService;
 
   private final SeguridadDelegate gestionDelegate;
 
@@ -38,7 +39,7 @@ public class MyAuthenticationProvider extends AbstractUserDetailsAuthenticationP
   public MyAuthenticationProvider(
       BusinessPagosLocal businessPagos, PasswordEncoder passwordEncoder,
       SeguridadDelegate gestionDelegate,
-      MyUserDetailsService myUserDetailsService) {
+      UserDetailsService myUserDetailsService) {
 	  
     this.myUserDetailsService = myUserDetailsService;
     this.gestionDelegate = gestionDelegate;
