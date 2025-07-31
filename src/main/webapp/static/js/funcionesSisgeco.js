@@ -1192,33 +1192,30 @@ function getCategoriasWithCantUnidUsoFromListTO(listaTO_ObjetoTipo, cantUnidadUs
 }
 
 function ajaxGeneral(url, dataPost, funcionAntes, funcionSuccess, funcionError, funcionComplete, async, noghexception) {
-	var mensaje = "";
-	$.ajax({
-		type: 'POST',
-		url: "seguridadComercial/" + url,
-		async: (async !== undefined && async !== null && async !== '') ? async : true,
-		data: dataPost,
-		beforeSend: function () {
-			funcionAntes();
-		},
-		success: function (datare) {
-			funcionSuccess(datare);
-		},
-		error: function (jqXHR, textStatus, errorThrown) {
-			if (jqXHR.status == 404) errorThrown = "RECURSO " + errorThrown;
-			if (jqXHR.status == 500) errorThrown = "RECURSO " + errorThrown;
-			var mensaje = "<span class='lbExcpErr'>" + errorThrown + "</span>";
-			funcionError(jqXHR, textStatus, mensaje);
-			
-			if (noghexception !== undefined && noghexception === true)
-				return;
-			
-			gotoHead();
-		},
-		complete: function () {
-			funcionComplete();
-		}
-	});
+    var mensaje = "";
+    $.ajax({
+        type: 'POST',
+        url: "seguridadComercial/" + url,
+        async: (async !== undefined && async !== null && async !== '') ? async : true,
+        data: dataPost,
+        beforeSend: function () {
+            funcionAntes();
+        },
+        success: function (datare) {
+            funcionSuccess(datare);
+        },
+        error: function (jqXHR, textStatus, errorThrown) {
+            if (jqXHR.status == 404) errorThrown = "RECURSO " + errorThrown;            
+            if (jqXHR.status == 500) errorThrown = "RECURSO " + errorThrown;            
+            var mensaje = "<span class='lbExcpErr'>" + errorThrown + "</span>";
+            funcionError(jqXHR, textStatus, mensaje);
+            if (noghexception !== undefined && noghexception === true)return;            
+            gotoHead();
+        },
+        complete: function () {
+            funcionComplete();
+        }
+    });
 }
 
 function ajaxGeneralMejorado(arrMje, clsBtn, tablaParaLlenar, url, dataPost, funcionAntes, funcionSuccess, funcionError, funcionComplete, async, noghexception) {
