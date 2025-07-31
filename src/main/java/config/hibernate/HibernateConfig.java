@@ -70,9 +70,9 @@ public class HibernateConfig {
 		sf.setDataSource(ds);
 		sf.setPackagesToScan(packages);
 		Properties props = new Properties();
-		props.put("hibernate.dialect", "org.hibernate.dialect.PostgreSQL95Dialect");
+    props.put("hibernate.dialect", "org.hibernate.dialect.PostgreSQLDialect");
 		props.put("hibernate.format_sql", "true");
-    props.put("hibernate.show_sql", "true");
+    props.put("hibernate.show_sql", "false");
     props.put("hibernate.use_sql_comments", "true");
 		sf.setHibernateProperties(props);
 		return sf;

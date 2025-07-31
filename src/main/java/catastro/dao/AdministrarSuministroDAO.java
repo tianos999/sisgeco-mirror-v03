@@ -70,6 +70,7 @@ import comercial.entity.TbUnidadUsoCliente;
 import comercial.entity.TbUnidadUsoNombreComercial;
 import comercial.helper.Parametro;
 import comercial.helper.Sesion;
+import config.aop.LogSisgeco;
 import exceptions.ExceptionAdministrarSuministro;
 import exceptions.ExceptionComercial;
 import helper.Fecha;
@@ -126,6 +127,7 @@ import to.TO_TableBeanBinding_UnidadUso;
  * @author Propietario
  */
 @Repository
+@LogSisgeco
 public class AdministrarSuministroDAO implements AdministrarSuministroDAOLocal {
 
   private static Logger verlog = LoggerFactory.getLogger(AdministrarSuministroDAO.class);
