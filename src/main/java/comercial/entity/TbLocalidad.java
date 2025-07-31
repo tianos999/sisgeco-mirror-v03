@@ -36,7 +36,7 @@ public class TbLocalidad implements Serializable {
     private static final long serialVersionUID = 1L;
     @Id
     @GeneratedValue(strategy = GenerationType.SEQUENCE, generator="myGeneratorTbLocalidad")
-    @SequenceGenerator(name="myGeneratorTbLocalidad", sequenceName="tb_localidad_id_corr_localidad_seq")
+    @SequenceGenerator(name="myGeneratorTbLocalidad", sequenceName="tb_localidad_id_corr_localidad_seq", allocationSize = 1)
     @Basic(optional = false)
     @Column(name = "id_corr_localidad", nullable = false)
     private Long idCorrLocalidad;
