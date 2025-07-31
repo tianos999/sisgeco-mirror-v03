@@ -113,7 +113,7 @@ import pojo.CierreCajaDiario;
 import pojo.MontosVoucherBancario;
 import pojo.ReaperturaCajaRecaudador;
 import pojo.RecaudacionChequeDeposito;
-import pojo.RecaudacionDeposito;
+import pojo.entity.RecaudacionDeposito;
 import pojo.RecaudacionTarjetaDeposito;
 import pojo.Recaudador;
 import pojo.RegistroBanco;

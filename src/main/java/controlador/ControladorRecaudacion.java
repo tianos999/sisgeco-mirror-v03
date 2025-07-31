@@ -104,7 +104,7 @@ import pojo.RecaudacionDiariaSustento;
 import pojo.RecaudacionTarjetaDeposito;
 import pojo.Recaudador;
 import pojo.SuministroRecibosPendientes;
-import pojo.SuministroSaldoFavor;
+import pojo.entity.SuministroSaldoFavor;
 import pojo.Supervisor;
 import pojo.entity.TableBeanBinding_Relacion_Comprobantes_Anulacion_Recaudacion;
 import pojo.entity.TableBeanBinding_SuministroReciboFacturacion;

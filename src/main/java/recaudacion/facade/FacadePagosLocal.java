@@ -37,7 +37,7 @@ import pojo.PagoComprobanteElectronico;
 import pojo.PagoRecibo;
 import pojo.ReciboFacturacionSanearCliente;
 import pojo.SuministroRecibosPendientes;
-import pojo.SuministroSaldoFavor;
+import pojo.entity.SuministroSaldoFavor;
 import pojo.entity.TableBeanBinding_Relacion_Comprobantes_Anulacion_Recaudacion;
 import pojo.entity.TableBeanBinding_SuministroReciboFacturacion;
 import pojo.rec_TablaBeanBinding_Cajeros_con_o_sin_Cierre;
