@@ -158,7 +158,7 @@ public class AdministrarSuministroDAO implements AdministrarSuministroDAOLocal {
   @Autowired
   @Qualifier("comercialDs")
   private DataSource dsComercial;
-  
+
   private DataSourceTransactionManager traComercial;
 
   public void setTbRutaRepartoFacadeLocal(TbRutaRepartoFacadeLocal tbRutaRepartoFacadeLocal) {
@@ -1029,25 +1029,38 @@ public class AdministrarSuministroDAO implements AdministrarSuministroDAOLocal {
     String tipo_doc;
     String id_cliente;
     try {
-      String clientePk = sesion.createNativeQuery(
-          "select id_tipo_documento_t||'_'||id_cliente as clientepk from tb_suministro_titular where num_inscripcion="
-              + num_inscripcion + " and trim(id_tipo_responsable_t)='1' and habilitado=true",
-          String.class).uniqueResult();
+
+      String sql = """
+          select
+          id_tipo_documento_t || '_' || id_cliente as clientepk
+          from tb_suministro_titular
+          where num_inscripcion = :num_inscripcion
+          and trim(id_tipo_responsable_t) = '1'
+          and habilitado = true
+          """;
+
+      String clientePk = sesion.createNativeQuery(sql, String.class)
+          .setParameter("num_inscripcion", num_inscripcion).uniqueResult();
+
       if (clientePk != null) {
         tipo_doc = clientePk.substring(0, clientePk.indexOf("_"));
         id_cliente = clientePk.substring(clientePk.indexOf("_") + 1);
-        cliente = sesion.createQuery("""
-                FROM TbCliente c
-                JOIN FETCH c.tbClienteDireccion
-                WHERE c.tbClientePK.idTipoDocumentoT = :tipoDoc
-                  AND c.tbClientePK.idCliente = :idCliente
-            """, TbCliente.class).setParameter("tipoDoc", tipo_doc)
+
+        String hql = """
+              FROM TbCliente c
+              JOIN FETCH c.tbClienteDireccion
+              WHERE c.tbClientePK.idTipoDocumentoT = :tipoDoc
+              AND c.tbClientePK.idCliente = :idCliente
+            """;
+
+        cliente = sesion.createQuery(hql, TbCliente.class).setParameter("tipoDoc", tipo_doc)
             .setParameter("idCliente", id_cliente).uniqueResult();
       }
     } catch (RuntimeException e) {
       verlog.warn("AdministrarSuministroDAO-------->" + e.getMessage());
       throw e;
     }
+    
     return cliente;
   }
 

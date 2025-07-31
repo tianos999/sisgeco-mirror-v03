@@ -131,6 +131,11 @@ public class RegistroTrazasAspecto {
    */
   private String formatearParametros(String[] nombres, Object[] valores) {
     var joiner = new StringJoiner(", ");
+    
+    if (nombres == null || valores == null || nombres.length != valores.length) {
+      return null;
+    }
+    
     for (int i = 0; i < nombres.length; i++) {
       var nombre = nombres[i];
       var valor = valores[i];
