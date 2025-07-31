@@ -47,7 +47,7 @@ public class TbLocalidadParametros implements Serializable {
     private static final long serialVersionUID = 1L;
     @Id
     @GeneratedValue(strategy = GenerationType.SEQUENCE, generator="myGeneratorTbLocalidadParametros")
-    @SequenceGenerator(name="myGeneratorTbLocalidadParametros",sequenceName="tb_localidad_parametros_id_corr_localidad_parametro_seq")
+    @SequenceGenerator(name="myGeneratorTbLocalidadParametros",sequenceName="tb_localidad_parametros_id_corr_localidad_parametro_seq", allocationSize = 1)
     @Basic(optional = false)
     @Column(name = "id_corr_localidad_parametro" )
     private Long idCorrLocalidadParametro;
