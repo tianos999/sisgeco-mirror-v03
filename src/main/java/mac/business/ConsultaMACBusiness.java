@@ -2300,20 +2300,20 @@ public class ConsultaMACBusiness implements ConsultaMACBusinessLocal {
       }
 
       datosOficio = new TO_SolicitudFactibilidadOficioRpta();
-      datosOficio.setNum_solicitud(Ses.rowBigInt(row, 0));
+      datosOficio.setNum_solicitud(Ses.rowLongToBigInt(row, 0));
       datosOficio.setServicios(Ses.rowStr(row, 1));
       datosOficio.setFecha_solicitud(Ses.rowStr(row, 2));
       datosOficio.setId_estado_solicitud(Ses.rowInt(row, 3));
       datosOficio.setDesc_estado_solicitud(Ses.rowStr(row, 4));
-      datosOficio.setNum_factibilidad(Ses.rowBigInt(row, 5));
+      datosOficio.setNum_factibilidad(Ses.rowLongToBigInt(row, 5));
       datosOficio.setFecha_factibilidad(Ses.rowStr(row, 6));
-      datosOficio.setOficio_numero(Ses.rowBigInt(row, 7));
+      datosOficio.setOficio_numero(Ses.rowLongToBigInt(row, 7));
       datosOficio.setOficio(Ses.rowStr(row, 8));
-      datosOficio.setContrato(Ses.rowBigInt(row, 9));
+      datosOficio.setContrato(Ses.rowLongToBigInt(row, 9));
       datosOficio.setContrato_pendiente(Ses.rowBigInt(row, 10));
       datosOficio.setFecha_oficio(Ses.rowStr(row, 11));
       datosOficio.setSolicitante(Ses.rowStr(row, 12));
-      datosOficio.setNum_inscripcion(Ses.rowBigInt(row, 13));
+      datosOficio.setNum_inscripcion(Ses.rowLongToBigInt(row, 13));
       datosOficio.setId_provincia(Ses.rowInt(row, 14));
       datosOficio.setId_distrito(Ses.rowInt(row, 15));
       datosOficio.setId_area_actual_solicitud(Ses.rowInt(row, 16));

@@ -43,4 +43,14 @@ public class Ses {
     }
     return false;
   }
+  
+  public static BigInteger rowLongToBigInt(Object row, int index) {
+    if (row instanceof Object[]) {
+      Object[] rowArray = (Object[]) row;
+      if (index >= 0 && index < rowArray.length && rowArray[index] instanceof Long) {
+        return BigInteger.valueOf((Long) rowArray[index]);
+      }
+    }
+    return BigInteger.ZERO;
+  }
 }
