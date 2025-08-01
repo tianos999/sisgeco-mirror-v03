@@ -330,10 +330,12 @@ public class BussinessSolicitudes implements BussinessSolicitudesLocal {
             recorridoSolicitud.setNumInscripcion(tbSuministro.getNumInscripcion());
         }
       }
-
     } catch (RuntimeException re) {
       verlog.warn(re.getMessage(), re);
       throw re;
+    } catch (Exception e) {
+      verlog.warn(e.getMessage(), e);
+      throw e;
     } finally {
       Sesion.cerrarSession(s);
     }

@@ -374,6 +374,8 @@ public class ControladorMAC {
   // private Properties propArchivos;
   // TODO JAFETH
 
+  private static Logger verlog = LoggerFactory.getLogger(ControladorMAC.class);
+
   private DelegateRecaudacion delegateRecaudacion;
 
   private DelegateMAC delegateMAC;
@@ -410,7 +412,6 @@ public class ControladorMAC {
   private TbConvenioRecibosCargosFacadeLocal tbConvenioRecibosCargosFacadeLocal;
   @Autowired
   private Utiles_Reporte utiles_Reporte;
-  private static Logger verlog = LoggerFactory.getLogger(ControladorMAC.class);
 
   @PostConstruct
   public void localizarControladorMAC() {
@@ -777,8 +778,7 @@ public class ControladorMAC {
                 getJsonConfigObjetoRegistrarEmisionVales());
         listOrev.add(objetoRegistrarEmisionVales);
       }
-      // verlog.info("cantidad de vales --> " + listOrev.size());
-      // verlog.info(" listOrev.get(0) >>>>>>>>>>> " + listOrev.get(0));
+
       delegateMAC.registrarEmisionVales(listOrev);
       respuesta.setData(listOrev.get(0).getIdCorrValesGenerados());
       respuesta.setId(TO_Respuesta.EXITO);
@@ -831,6 +831,7 @@ public class ControladorMAC {
       String nombreDespachador = Util_Request.getString(request, "nombreDespachador");
       Integer lecturaInicial = Util_Request.getInt(request, "lecturaInicial");
       Integer lecturaFinal = Util_Request.getInt(request, "lecturaFinal");
+
       Map parametros = new HashMap();
       parametros.put("SUBREPORT_DIR", helper.Utiles_Recursos.getSUBREPORT_DIR());
       parametros.put("v_idCorrPozo", idCorrPozo);
@@ -839,6 +840,7 @@ public class ControladorMAC {
       parametros.put("v_nombreDespachador", nombreDespachador);
       parametros.put("v_lecturaInicial", lecturaInicial);
       parametros.put("v_lecturaFinal", lecturaFinal);
+
       visualizarReporteWeb("pdf", parametros, "Rep_Mac_LiquidacionDespachoAgua", request, response,
           "LIQUIDACION DESPACHO DE AGUA DEL POZO " + descPozo);
       TO_DatosDespachoAgua toDespachoAgua = delegateMAC.liquidarDespachosDeAgua(idCorrPozo);
@@ -946,47 +948,6 @@ public class ControladorMAC {
     }
   }
 
-  // private HashMap<ServicioSolicitado, List<ServicioSolicitado>>
-  // obtenerMapSolicitudServiciosSolicitados(DatosSolicitudRecepcion datosSolicitud) {
-  //
-  // HashMap<ServicioSolicitado, List<ServicioSolicitado>> mapa = new HashMap<ServicioSolicitado,
-  // List<ServicioSolicitado>>();
-  // ArrayList<ServicioSolicitado> listaServicios = datosSolicitud.getListaServicios();
-  // for (ServicioSolicitado servicioSolicitado : listaServicios) {
-  // verlog.debug(Arrays.toString(servicioSolicitado.getListaActividades().toArray()));
-  // mapa.put(servicioSolicitado, servicioSolicitado.getListaActividades());
-  // }
-  //
-  // verlog.debug(Arrays.toString(mapa.keySet().toArray()));
-  //// for (ServicioSolicitado serviciosSolicitados : listaServicios) {
-  //// BigDecimal precioOrg = serviciosSolicitados.getCosto();
-  //// BigDecimal precioNuevo = serviciosSolicitados.getCosto();
-  //// int cantidad = serviciosSolicitados.getCantidad();
-  //// TbSolicitudServiciosSolicitados tbSolicitudServiciosSolicitados = new
-  // TbSolicitudServiciosSolicitados();
-  //// if (datosSolicitud.getOficioNumero() != null && datosSolicitud.getOficioNumero() > 0) {
-  //// precioNuevo = precioOrg;
-  //// } else {
-  //// precioNuevo = precioOrg.multiply(new BigDecimal(cantidad));
-  //// }
-  //// tbSolicitudServiciosSolicitados.setPrecio(precioNuevo.setScale(2, RoundingMode.HALF_EVEN));
-  //// TbSolicitudServiciosSolicitadosPK tbSolicitudServiciosSolicitadosPK = new
-  // TbSolicitudServiciosSolicitadosPK();
-  //// tbSolicitudServiciosSolicitadosPK.setNumServicio(serviciosSolicitados.getNumServicio());
-  //// tbSolicitudServiciosSolicitados.setTbSolicitudServiciosSolicitadosPK(tbSolicitudServiciosSolicitadosPK);
-  //// tbSolicitudServiciosSolicitados.setCantidad(serviciosSolicitados.getCantidad());
-  //// tbSolicitudServiciosSolicitados.setTbServicio(new
-  // TbServicio(serviciosSolicitados.getNumServicio()));
-  //// listSolicitudServiciosSolicitados.add(tbSolicitudServiciosSolicitados);
-  //// if (serviciosSolicitados.getListaActividades() != null &&
-  // !serviciosSolicitados.getListaActividades().isEmpty()) {
-  //// llenarListaSolicitudServiciosSolicitados(listSolicitudServiciosSolicitados,
-  // serviciosSolicitados.getListaActividades(), datosSolicitud);
-  //// }
-  //// }
-  //
-  // return mapa;
-  // }
   private TbSolicitudDatosComplementarios getTbSolicitudDatosComplementariosFromDatosComplementario(
       DatosComplementarios dc) {
     TbSolicitudDatosComplementarios tbSolicitudDatosComplementarios =
@@ -1262,7 +1223,7 @@ public class ControladorMAC {
       objetoRegistrarSolicitudServicio.setListaServicioTipoUso(datosSolicitud.getListaTiposUso());
 
       delegateMAC.registrarSolicitudServicioFact(objetoRegistrarSolicitudServicio);
-      // if (b) {
+
       boolean requirioPago = Parametro.IdEstadoPagoSolicitudT_EMITIDA
           .getInt() == objetoRegistrarSolicitudServicio.getTbSolicitudServicio().getIdEstadoPagoT();
       respuesta.setId(TO_Respuesta.EXITO);
@@ -1274,7 +1235,6 @@ public class ControladorMAC {
           + tbSolicitudServicio.getNumSolicitud() + ". "
           + ((objetoRegistrarSolicitudServicio.getMensaje() == null) ? ""
               : objetoRegistrarSolicitudServicio.getMensaje()));
-      // }
     } catch (ExceptionComercial e) {
       respuesta.setId(TO_Respuesta.FRACASO);
       respuesta.setMensaje("" + e.toString());
@@ -1800,10 +1760,7 @@ public class ControladorMAC {
         String resumenTitulo =
             Boolean.parseBoolean(parametros.get("detallado").toString()) ? "" : "RESUMEN";
         verlog.debug(parametros.toString());
-        // Set keySet = parametros.keySet();
-        // for (Object object : keySet) {
-        // verlog.debug(object.toString() + " -- " + parametros.get(object));
-        // }
+
         switch (nro_rep) {
           case 202:// antes era 303
             visualizarReporteWeb(format, parametros, "Rep_Mac_Reporte_Problema" + resumen, req, res,
@@ -2205,7 +2162,6 @@ public class ControladorMAC {
         parametros.put("p_cargos_facturar",
             montos.getCargosPorFacturar() != null ? montos.getCargosPorFacturar()
                 : BigDecimal.ZERO);
-        /**/
       } else {
         throw new RuntimeException("SUMINISTRO NO ENCONTRADO");
       }
@@ -2322,8 +2278,6 @@ public class ControladorMAC {
       // HISTORICO DE CORTES se envia solo suministro
       // HISTORICO DE MEDIDORES //MISMOS PARAMETROS ANTERIORES)
       // HISTORCO DE ACCIONES
-      // parametros.put("v_cod_tipo_accion",parametros.get("v_cod_tipo_accion").toString().equals("-1")
-      // ?null:parametros.get("v_cod_tipo_accion"));
 
       visualizarReporteWeb("PDF", parametros, "Rep_Mac_fomato_02_horizontal", req, res,
           "FORMATO 2 " + numInscripcion);
@@ -2481,10 +2435,9 @@ public class ControladorMAC {
       tbOficioRpta.setFlagTieneServicioRoturaPavimento(tieneServicioRoturaPavimento);
       tbOficioRpta
           .setFlagServidumbre(Boolean.parseBoolean(request.getParameter("flagServidumbre")));
-      // tbOficioRpta.setFlagAmpliacionInfraestructura(Boolean.parseBoolean(request.getParameter("flagAmpliacionInfraestructura")));
       tbOficioRpta.setFlagSupervisionObra(
           Boolean.parseBoolean(request.getParameter("flagSupervisionObra")));
-      // tbOficioRpta.setFlagRevisionProyecto(Boolean.parseBoolean(request.getParameter("flagRevisionProyecto")));
+
       boolean est = delegateMAC.registrarOficioRespuestaFactibilidad(tbOficioRpta,
           listaOficioRptaDetalleServicios);
       JSONArray jsonArray = new JSONArray();
@@ -2499,8 +2452,7 @@ public class ControladorMAC {
       jsonRpta.put("flagTieneServicioRoturaPavimento",
           tbOficioRpta.getFlagTieneServicioRoturaPavimento());
       jsonArray.add(jsonRpta);
-      if (est) {// registrarPresupuestoFactibilidadAndOficioRespuesta(tbOficioRpta,
-                // listaOficioRptaDetalleServicios)) {
+      if (est) {
         respuesta.setId(TO_Respuesta.EXITO);
         respuesta.setData(JSONSerializer.toJSON(jsonArray).toString());
         respuesta.setMensaje(
@@ -2563,7 +2515,6 @@ public class ControladorMAC {
       BigDecimal fondo_garantia = new BigDecimal(Util_Request.getString(request, "fondo_garantia"));
       String id_forma_pago_t = Util_Request.getString(request, "id_forma_pago_t");
       String id_duracion_contrato_t = Util_Request.getString(request, "id_duracion_contrato_t");
-      // String id_tipo_servicio_t = Util_Request.getString(request, "id_tipo_servicio_t");
       BigDecimal interes = new BigDecimal(Util_Request.getString(request, "interes"));
       BigDecimal monto = new BigDecimal(Util_Request.getString(request, "monto"));
       int num_coutas = Util_Request.getInt(request, "num_coutas");
@@ -2625,7 +2576,6 @@ public class ControladorMAC {
       BigDecimal fondo_garantia = new BigDecimal(Util_Request.getString(request, "fondo_garantia"));
       String id_forma_pago_t = Util_Request.getString(request, "id_forma_pago_t");
       String id_duracion_contrato_t = Util_Request.getString(request, "id_duracion_contrato_t");
-      // String id_tipo_servicio_t = Util_Request.getString(request, "id_tipo_servicio_t");
       BigDecimal interes = new BigDecimal(Util_Request.getString(request, "interes"));
       BigDecimal monto = new BigDecimal(Util_Request.getString(request, "monto"));
       BigDecimal inicialCuota =
@@ -3039,7 +2989,6 @@ public class ControladorMAC {
       parametros.put("vales_separados_comas", idCorrValesSeparadosComa);
       parametros.put("SUBREPORT_DIR", helper.Utiles_Recursos.getSUBREPORT_DIR());
 
-      // verlog.debug(">>" + idCorrValesSeparadosComa);
       Map par2 = new HashMap();
       par2.put("SUBREPORT_DIR", helper.Utiles_Recursos.getSUBREPORT_DIR());
       par2.put("vales_separados_comas", idCorrValesSeparadosComa);
@@ -3109,7 +3058,6 @@ public class ControladorMAC {
 
       if ("application/pdf".equals(tipo)) {
         exporter = new JRPdfExporter();
-        // exporter.setParameter(JRExporterParameter.JASPER_PRINT, jasperPrint);
         exporter.setParameter(exporterParameter, obj);
         exporter.setParameter(JRExporterParameter.OUTPUT_STREAM, response.getOutputStream());
 
@@ -3438,15 +3386,8 @@ public class ControladorMAC {
         case 10: {
           TbConvenio convenio = delegateMAC.buscarConvenio(Long.parseLong(numDuplicado));
           if (convenio != null) {
-
-            // if (delegateMAC.is_existeDeclaracionJuradaConvenio(convenio.getIdCorrConvenios())) {
             respuesta.setId(TO_Respuesta.EXITO);
             respuesta.setMensaje("NUM. DE CONVENIO ENCONTRADO.");
-            // } else {
-            // respuesta.setId(TO_Respuesta.FRACASO);
-            // respuesta.setMensaje("CONVENIO NO PRESENTA DECLARACION JURADA");
-            // }
-
           } else {
             respuesta.setId(TO_Respuesta.FRACASO);
             respuesta.setMensaje("NUM. DE CONVENIO NO EXISTE");
@@ -3480,12 +3421,6 @@ public class ControladorMAC {
           if (pReclamo != null) {
             JSONObject json_object = new JSONObject();
             // Clasificacion antigua.
-            // json_object.put("flagReclamoRelativoFacturacion",
-            // pReclamo.getIdTipoReclamo().equals(Parametro.IdTipoProblemaReclamo_COMERCIAL_RF.getVal()));
-            // SI ES RELATIVO A LA FACTURACION SE VERIFICA CUANDO SE IMPRIME DUPLICADO
-            // son_object.put("flagRequiereInspeccion", pReclamo.getRequiereInspeccion());
-            // json_object.put("flagReclamoRelativoFacturacion",
-            // pReclamo.getIdTipoReclamo().equals(Parametro.IdTipoReclamo_PARTICULAR_COMERCIAL_RF.getVal()));
             respuesta.setId(TO_Respuesta.EXITO);
             respuesta.setData(JSONSerializer.toJSON(json_object).toString());
             respuesta.setMensaje("NUM. DE RECLAMO ENCONTRADO.");
@@ -14757,12 +14692,10 @@ public class ControladorMAC {
     TO_Respuesta respuesta = new TO_Respuesta();
     try {
       Long numSolicitud = Util_Request.getLong(request, "numSolicitud");
-      // Date hora1 = Calendar.getInstance().getTime(); System.out.println("TIEMPO_1: " + hora1);
+
       TbSolicitudServicioReclamo tbSolicitudServicioReclamo =
           delegateMAC.buscarSolicitudServicioReclamo(numSolicitud);
-      // Date hora2 = Calendar.getInstance().getTime(); System.out.println("TIEMPO_2: " + hora2);
-      // long diferencia1 = Fecha.getDiff(hora2, hora1, Fecha.CHAR_SECOND);
-      // System.out.println("DIFERECIA_1=====> " + diferencia1);
+
       TbTipoReclamoProblema tbTipoReclamoProblema =
           tbSolicitudServicioReclamo.getIdCorrTipoReclamoProblema() == null ? null
               : delegateReclamos.buscarTipoReclamoProblema(
@@ -14799,7 +14732,7 @@ public class ControladorMAC {
       solicitudServicioReclamo.setRequiereInspeccionFinal(
           tbSolicitudServicioReclamo.getIdCorrReclamoGenerado() == null ? ""
               : (tbSolicitudServicioReclamo.getFlagSolicitaInspeccionFinal() ? "SI" : "NO"));
-      // Date hora4 = Calendar.getInstance().getTime(); System.out.println("TIEMPO_4: " + hora4);
+
       List<SolicitudServicioRecibos> listaRecibos = new ArrayList<SolicitudServicioRecibos>();
       List<TbSolicitudServicioReclamoRecibos> listaTbSolicitudServicioReclamoRecibos =
           delegateMAC.buscarSolicitudServicioReclamoRecibos(
@@ -14824,9 +14757,7 @@ public class ControladorMAC {
           listaRecibos.add(solicitudServicioRecibos);
         }
       }
-      // Date hora5 = Calendar.getInstance().getTime(); System.out.println("TIEMPO_5: " + hora5);
-      // long diferencia2 = Fecha.getDiff(hora5, hora4, Fecha.CHAR_SECOND);
-      // System.out.println("DIFERECIA_2=====> " + diferencia2);
+
       List<SolicitudServicioDocumentosAdjuntos> listaDocumentosAdjuntos =
           new ArrayList<SolicitudServicioDocumentosAdjuntos>();
       List<TbSolicitudServicioReclamoDocumentosAdjuntos> listaTbSolicitudServicioReclamoDocumentosAdjuntos =
@@ -14846,13 +14777,9 @@ public class ControladorMAC {
           listaDocumentosAdjuntos.add(solicitudServicioDocumentosAdjuntos);
         }
       }
-      // Date hora6 = Calendar.getInstance().getTime(); System.out.println("TIEMPO_6: " + hora6);
-      // long diferencia3 = Fecha.getDiff(hora6, hora5, Fecha.CHAR_SECOND);
-      // System.out.println("DIFERECIA_3=====> " + diferencia3);
+
       TO_RecorridoSolicitud recorridoSolicitud = delegateMAC.buscarRecorridoSolicitud(numSolicitud);
-      // Date hora7 = Calendar.getInstance().getTime(); System.out.println("TIEMPO_7: " + hora7);
-      // long diferencia4 = Fecha.getDiff(hora7, hora6, Fecha.CHAR_SECOND);
-      // System.out.println("DIFERECIA_4=====> " + diferencia4);
+
       List<TO_TbSeguimientoSolicitud> listaSeguimientoSolicitud =
           recorridoSolicitud.getListSeguimientoSolicitud();
 
@@ -14861,7 +14788,6 @@ public class ControladorMAC {
       jsonObject.put("listaRecibos", listaRecibos);
       jsonObject.put("listaDocumentosAdjuntos", listaDocumentosAdjuntos);
       jsonObject.put("listaSeguimientoSolicitud", listaSeguimientoSolicitud);
-      // jsonObject.put("listaSeguimientoSolicitud", "");
 
       respuesta.setMensaje("SE ENCONTRO DETALLE DE LA SOLICITUD Nro " + numSolicitud);
       respuesta.setId(TO_Respuesta.EXITO);
@@ -14948,9 +14874,7 @@ public class ControladorMAC {
     String observacionAdicionalAux = observacionAdicional.trim().length() > 0
         ? ". OBSERVACIÓN ADICIONAL: " + observacionAdicional + "."
         : observacionAdicional;
-    // String idTipoReclamo =
-    // idTipoReclamoProblema;//String.valueOf(tbSolicitudServicioReclamo.getIdCorrTipoReclamoProblema());
-    // // idTipoReclamo ahora es idCorrTipoReclamoProblema
+
     Long numInscripcion = tbSolicitudServicioReclamo.getTbSuministro().getNumInscripcion();
     Boolean flagSolicitaContrastacion = solicitaVerificacionPosterior;// tbSolicitudServicioReclamo.getFlagUsuarioSolicitaContrastacion();
     Boolean flagEntregaCartilla = Boolean.TRUE;// tbSolicitudServicioReclamo.getFlagEpsEntregaCartilla();
@@ -14963,13 +14887,7 @@ public class ControladorMAC {
     String idTipoFrecuenciaServicio = tbSolicitudServicioReclamo.getIdTipoFrecuenciaServicioT();
     String idTipoContinuidadServicio = tbSolicitudServicioReclamo.getIdTipoContinuidadServicioT();
     Boolean flagAceptaNotificadoEmail = Boolean.TRUE;
-    // SE MANDAN LISTAS POR PARAMETROS
-    // JSONArray recibosSeleccionados =
-    // JSONArray.fromObject(tbSolicitudServicioReclamo.getTbSolicitudServicioReclamoRecibosCollection());
-    // JSONArray listaPruebas =
-    // JSONArray.fromObject(tbSolicitudServicioReclamo.getTbSolicitudServicioReclamoDocumentosAdjuntosCollection());
-    // jsonSolicitante ES UN JSON QUE RECIBE LOS DATOS DE LA LLAMADA AJAX DEL FRONT, DEBEMOS ARMARLO
-    // JSONObject jsonSolicitante = JSONObject.fromObject(request.getParameter("objSolicitante"));
+
     DatoSolicitanteReclamo datoSolicitanteReclamo = new DatoSolicitanteReclamo();
     if (!Parametro.IdTipoSolicitanteReclamo_REPRESENTANTE_LEGAL.getVal()
         .equals(tbSolicitudServicioReclamo.getIdTipoSolicitanteReclamoT())) {
@@ -15138,11 +15056,7 @@ public class ControladorMAC {
         .setNumSolicitud(tbSolicitudServicioReclamo.getTbSolicitudServicio().getNumSolicitud());
     pojoReclamo.setObservacionAdicional(observacionAdicional);
     List<String> relacionPruebasPresentadas = new ArrayList<String>(1);
-    /*
-     * for (int i = 0; i < listaPruebas.size(); i++) { JSONObject miPruebaJSON =
-     * listaPruebas.getJSONObject(i);
-     * relacionPruebasPresentadas.add(miPruebaJSON.getString("descripcion")); }
-     */
+
     for (TbSolicitudServicioReclamoDocumentosAdjuntos tbSolicitudServicioReclamoDocumentosAdjuntos : listaTbSolicitudServicioReclamoDocumentosAdjuntos) {
       relacionPruebasPresentadas
           .add(tbSolicitudServicioReclamoDocumentosAdjuntos.getDesTipoDocumentoAdjuntoT() + ": "
@@ -15157,15 +15071,12 @@ public class ControladorMAC {
     TbReclamoInspeccionExterna tbReclamoInspeccionExterna = null;
     TbReclamoInspeccionPersona tbReclamoInspeccionPersona = null;
     TbReclamoInspeccionInterna tbReclamoInspeccionInterna = null;
-    // if (tbTipoReclamoProblema.isFlagRequiereInspeccion()) {
+
     if (flagSolicitaInspeccion) { // Se supone que para problemas que pasan a reclamo no deberían
                                   // nunca solicitar inspepccion
       tbReclamoInspeccionExterna = new TbReclamoInspeccionExterna();
-      // tbReclamoInspeccionExterna.setTbReclamo(tbReclamo);antes save TbReclamo luego save
-      // tbReclamoInspeccionExterna --> transaction
       tbReclamoInspeccionExterna.setNumInscripcion(pojoReclamo.getNumInscripcion());
-      // tbReclamoInspeccionExterna.setFecha(Calendar.getInstance().getTime());
-      // delegateReclamos.registrarTbReclamoInspeccionExterna(tbReclamoInspeccionExterna);//en
+
       // reclamoDao
       TbPredio tbPredio = (tbSuministro == null) ? null
           : delegateCatastro.buscarPredio(tbSuministro.getTbPredio().getNumPredio());
@@ -15237,8 +15148,7 @@ public class ControladorMAC {
     try {
       Long numInscripcion = Util_Request.getLong(request, "numInscripcion");
       String titularSuministro = Util_Request.getString(request, "titularSuministro");
-      // delegateMAC.verificarSiEsTitularDelSuministro(numInscripcion, titularSuministro);
-      // delegateMAC.verificarSiTieneSolicitudFactibilidadPendiente(numInscripcion);
+
       DataSuministroFactibilidad tosfs =
           delegateCatastro.buscarServiciosSuministro(numInscripcion, null);
       if (tosfs.getFaltante() != null) {
@@ -15482,13 +15392,6 @@ public class ControladorMAC {
         }
       }
       TbCliente tbCliente = tbSuministroTitular.getTbCliente();
-      // System.out.println("1: " + tbCliente.getTbClientePK().getIdTipoDocumentoT() + " / "+
-      // tbCliente.getTbClientePK().getIdCliente());
-      // System.out.println("2: " + tbCliente.getNombreCliente() + " / " +
-      // tbCliente.getApellidoPaterno().trim().toUpperCase() + " / " +
-      // tbCliente.getApellidoMaterno().trim().toUpperCase());
-      // System.out.println("3: " + tbCliente.getEmailCliente() + " / " +
-      // tbCliente.getCelularCliente() + " / " + tbCliente.getCelularCliente());
       datosComplementariosSolicitante.setTipoDoc(tbCliente.getTbClientePK().getIdTipoDocumentoT());
       datosComplementariosSolicitante.setCodigo(tbCliente.getTbClientePK().getIdCliente());
       datosComplementariosSolicitante.setNombre(tbCliente.getNombreCliente());
@@ -15914,12 +15817,11 @@ public class ControladorMAC {
       pojoQueja.setFlagAceptaNotificadoEmail(flagAceptaNotificadoEmail);
       // llenando datos pruebas
       objq.setPojoQueja(pojoQueja);
-      // List<String> relacionPruebasPresentadas = new ArrayList<String>(1);
+
       List<DatosDocumentosAdjuntos> listaDocumentosAdjuntos =
           new ArrayList<DatosDocumentosAdjuntos>(1);
       for (int i = 0; i < listaPruebas.size(); i++) {
         JSONObject miPruebaJSON = listaPruebas.getJSONObject(i);
-        // relacionPruebasPresentadas.add(miPruebaJSON.getString("descripcion"));
         DatosDocumentosAdjuntos datosDocumentosAdjuntos = new DatosDocumentosAdjuntos();
         datosDocumentosAdjuntos.setIdTipoDocumentoAdjuntoT(
             Util_Request.getStringFromJSONObject(miPruebaJSON, "idTipoDocumentoAdjuntoT"));
@@ -16397,15 +16299,13 @@ public class ControladorMAC {
       DatosSolicitudImpugnacion datosSolicitudImpugnacion) throws Exception {
 
     DatosSolicitudRecepcion datosSolicitudRecepcion = new DatosSolicitudRecepcion();
-    // String tipologia = datosSolicitudImpugnacion.getIdCorrTipoReclamoProblema() == null ? "NO
-    // INDICADA" : datosSolicitudImpugnacion.getIdCorrTipoReclamoProblema().toString() + " "+
-    // datosSolicitudImpugnacion.getDesTipoReclamoProblema();
     String observacionSolicitudImpugnacion = "SE SOLICITA IMPUGNACION, SOLICITANTE "
         + datosSolicitudImpugnacion.getMensajeResolucionUltima() + ". FUNDAMENTO: "
         + datosSolicitudImpugnacion.getFundamentoImpugnacion() + ". VERIFICACIÓN POSTERIOR: "
         + (datosSolicitudImpugnacion.getFlagUsuarioSolicitaContrastacion() ? "SÍ" : "NO");
     String observacionAdicional = Constantes.OBSERVACION_SOLICITUD_IMPUGNACION;
     String observacion = observacionSolicitudImpugnacion + ". " + observacionAdicional;
+
     // DATOS PARA LLENAR TbSolicitudServicio
     datosSolicitudRecepcion.setIdProvincia(tbSuministro.getIdProvincia());
     datosSolicitudRecepcion.setIdDistrito(tbSuministro.getIdDistrito());
@@ -16472,9 +16372,7 @@ public class ControladorMAC {
           : tbCliente.getApellidoPaterno().trim().toUpperCase());
       datosComplementariosSolicitante.setApeMat(tbCliente.getApellidoMaterno() == null ? ""
           : tbCliente.getApellidoMaterno().trim().toUpperCase());
-      // datosComplementariosSolicitante.setEmail(tbCliente.getEmailCliente() == null ?
-      // datosComplementariosSolicitanteRepresentante.getEmail() :
-      // tbCliente.getEmailCliente().trim());
+
       datosComplementariosSolicitante.setEmail(tbCliente.getEmailCliente() == null ? ""
           : datosComplementariosSolicitanteRepresentante.getEmail().trim());
       datosComplementariosSolicitante.setTelcel(
@@ -16643,10 +16541,7 @@ public class ControladorMAC {
         .setFlagSolicitaInspeccion(datosSolicitudImpugnacion.getFlagSolicitaInspeccion());
     tbSolicitudServicioImpugnacion.setFlagUsuarioSolicitaContrastacion(
         datosSolicitudImpugnacion.getFlagUsuarioSolicitaContrastacion());
-    // tbSolicitudServicioImpugnacion.setFlagEpsEntregaCartilla(Boolean.FALSE);
-    // tbSolicitudServicioImpugnacion.setFlagPredioFactibleDeuda(null);
-    // tbSolicitudServicioImpugnacion.setIdTipoFrecuenciaServicioT(null);
-    // tbSolicitudServicioImpugnacion.setIdTipoContinuidadServicioT(null);
+
     // tb_reclamo_solicitante
     tbSolicitudServicioImpugnacion.setProvincia(tbPredioDireccion.getIdProvincia());
     tbSolicitudServicioImpugnacion.setDistrito(tbPredioDireccion.getIdDistrito());
@@ -16668,8 +16563,7 @@ public class ControladorMAC {
             .getDescripcion() + " " + datosSolicitudImpugnacion.getIdTitular() + " "
             + datosSolicitudImpugnacion.getNombreCompletoTitular());
     // tb_reclamo_medidor_pc
-    tbSolicitudServicioImpugnacion.setIdMedidor(null); // datosSolicitudImpugnacion.getIdMedidor()
-    // ==================
+    tbSolicitudServicioImpugnacion.setIdMedidor(null);
     tbSolicitudServicioImpugnacion.setNumRecibos(datosSolicitudImpugnacion.getNumRecibos());
     tbSolicitudServicioImpugnacion
         .setMontoTotalRecibos(datosSolicitudImpugnacion.getMontoTotalRecibos());
@@ -16755,16 +16649,9 @@ public class ControladorMAC {
         tbSolicitudServicioImpugnacionRecibos
             .setTbSolicitudServicioImpugnacion(tbSolicitudServicioImpugnacion);
         tbSolicitudServicioImpugnacionRecibosCollection.add(tbSolicitudServicioImpugnacionRecibos);
-        // breveDescripcionImpugnacion+= "Recibo: " + codigoRecibo + " del Periodo " +
-        // (tbReciboFacturacion.getAnioFacturacion()+"/"+ String.format("%02d",
-        // tbReciboFacturacion.getMesFacturacion())) + " con Monto: " +
-        // tbReciboFacturacion.getTotalPendiente() + " y Volumen Facturado: " +
-        // tbReciboFacturacion.getVolumenAgua() + " m3; ";
       }
       datosSolicitudRecepcion.setTbSolicitudServicioImpugnacionRecibosCollection(
           (ArrayList<TbSolicitudServicioImpugnacionRecibos>) tbSolicitudServicioImpugnacionRecibosCollection);
-      // tbSolicitudServicioImpugnacion.setBreveDescripcionImpugnacion(breveDescripcionImpugnacion.substring(0,
-      // breveDescripcionImpugnacion.length()-2));
     }
     datosSolicitudRecepcion.setTbSolicitudServicioImpugnacion(tbSolicitudServicioImpugnacion);
 
@@ -17035,9 +16922,7 @@ public class ControladorMAC {
           listaRecibos.add(solicitudServicioRecibos);
         }
       }
-      // Date hora5 = Calendar.getInstance().getTime(); System.out.println("TIEMPO_5: " + hora5);
-      // long diferencia2 = Fecha.getDiff(hora5, hora4, Fecha.CHAR_SECOND);
-      // System.out.println("DIFERECIA_2=====> " + diferencia2);
+
       List<SolicitudServicioDocumentosAdjuntos> listaDocumentosAdjuntos =
           new ArrayList<SolicitudServicioDocumentosAdjuntos>();
       List<TbSolicitudServicioReclamoDocumentosAdjuntos> listaTbSolicitudServicioReclamoDocumentosAdjuntos =
@@ -17057,13 +16942,8 @@ public class ControladorMAC {
           listaDocumentosAdjuntos.add(solicitudServicioDocumentosAdjuntos);
         }
       }
-      // Date hora6 = Calendar.getInstance().getTime(); System.out.println("TIEMPO_6: " + hora6);
-      // long diferencia3 = Fecha.getDiff(hora6, hora5, Fecha.CHAR_SECOND);
-      // System.out.println("DIFERECIA_3=====> " + diferencia3);
+
       TO_RecorridoSolicitud recorridoSolicitud = delegateMAC.buscarRecorridoSolicitud(numSolicitud);
-      // Date hora7 = Calendar.getInstance().getTime(); System.out.println("TIEMPO_7: " + hora7);
-      // long diferencia4 = Fecha.getDiff(hora7, hora6, Fecha.CHAR_SECOND);
-      // System.out.println("DIFERECIA_4=====> " + diferencia4);
       List<TO_TbSeguimientoSolicitud> listaSeguimientoSolicitud =
           recorridoSolicitud.getListSeguimientoSolicitud();
 
@@ -17072,7 +16952,6 @@ public class ControladorMAC {
       jsonObject.put("listaRecibos", listaRecibos);
       jsonObject.put("listaDocumentosAdjuntos", listaDocumentosAdjuntos);
       jsonObject.put("listaSeguimientoSolicitud", listaSeguimientoSolicitud);
-      // jsonObject.put("listaSeguimientoSolicitud", "");
 
       respuesta.setMensaje("SE ENCONTRO DETALLE DE LA SOLICITUD Nro " + numSolicitud);
       respuesta.setId(TO_Respuesta.EXITO);
@@ -17209,12 +17088,6 @@ public class ControladorMAC {
         List<TbConvenioRecibosCargos> listaTbConvenioRecibosCargos =
             tbConvenioRecibosCargosFacadeLocal.buscarTbConvenioRecibosCargosXIdCorrConvDocumento(s,
                 tO_RecibosConvenio.getId_corr_convenio_documento().longValue());
-        // for (TbConvenioRecibosCargos tbConvenioRecibosCargos:listaTbConvenioRecibosCargos) {
-        // if(tbConvenioRecibosCargos.getIdConvenio()!=null){
-        // throw new ExceptionComercial("FRACCIONAMIENTO Nro "+numConvenio+" NO SE PUEDE ANULAR
-        // PORQUE POSEE CUOTAS DE CONVENIO Nro "+tbConvenioRecibosCargos.getIdConvenio());
-        // }
-        // }
       }
       JsonConfig x = new JsonConfig();
       JSON_Util.registrarValorPorDefecto(x, Long.class, null); // los valores null no pasen como
@@ -17283,7 +17156,6 @@ public class ControladorMAC {
       String referencia = Util_Request.getStringUpper(req, "referencia");
 
       // para app
-      // String idOpcion = Util_Request.getString(req, "idOpcion");
       Double latitud = Util_Request.getDouble(req, "latitud");
       Double longitud = Util_Request.getDouble(req, "longitud");
       String direccionFormateada = Util_Request.getString(req, "direccionFormateada");
@@ -17293,13 +17165,14 @@ public class ControladorMAC {
       String url = Util_Request.getString(req, "url");
       String contentType = Util_Request.getString(req, "contentType");
       String extension = Util_Request.getString(req, "extension");
+
       if (servicioUsuario.getIdProvinciaUsuario(areaAdministrativaNivel2) == null) {
         throw new ExceptionComercial("No se pudo registrar incidencia porque la localidad de "
             + areaAdministrativaNivel2 + " no es  administrada por EPS GRAU.");
       }
+
       TbTipoIncidencia tbTipoIncidencia =
           delegateIncidencias.buscarTbTipoIncidencia(idCorrTipoIncidencia);
-      // L System.out.println("tbTipoIncidencia: " + tbTipoIncidencia.getDescripcion());
       TbIncidencia tbIncidencia = new TbIncidencia();
       tbIncidencia.setFlagIncidenciaRegistradaPorAppGIZ(flagIncidenciaRegistradaPorAppGIZ);
       tbIncidencia.setTbTipoIncidencia(tbTipoIncidencia);
@@ -17309,8 +17182,6 @@ public class ControladorMAC {
           new Fecha(Calendar.getInstance().getTime(), Fecha.DATE_FORMAT_BD_2).getDate());
       tbIncidencia.setFechaRegistroIncidencia(
           new Fecha(Calendar.getInstance().getTime(), Fecha.DATE_FORMAT_BD_2).getDate());
-      // tbIncidencia.setHora(new Fecha(Calendar.getInstance().getTime(),
-      // Fecha.DATE_FORMAT_HOUR).getDate());
       tbIncidencia.setIdUsuarioRegistro(serviUsuario.getIdUsuarioLogueadoTipoPlataforma());
       tbIncidencia
           .setNombreCompletoUsuarioRegistro(serviUsuario.getIdUsuarioLogueadoTipoPlataforma());
@@ -17321,7 +17192,6 @@ public class ControladorMAC {
       tbIncidencia
           .setIdTipoSoSmartphoneT(Parametro.idTipoSistemaOperativoSmartPhoneT_ANDROID.getVal());
       tbIncidencia.setIdIncidenciaPrioridadT(idIncidenciaPrioridadT);
-      // tbIncidencia.setDiasEstimadoSolucion(diasEstimadoSolucion);
       tbIncidencia.setFlagPendiente(true);
       tbIncidencia.setLongitud(longitud);
       tbIncidencia.setLatitud(latitud);
@@ -17331,10 +17201,6 @@ public class ControladorMAC {
       tbIncidencia.setIdDistrito(Boolean.TRUE.equals(flagIncidenciaRegistradaPorAppGIZ)
           ? servicioUsuario.getIdDistritoUsuario(areaAdministrativaNivel2)
           : idDistrito);
-      // tbIncidencia.setNumZona(barrio);
-      // tbIncidencia.setZona(zona);
-      // tbIncidencia.setNumVia(calle);
-      // tbIncidencia.setVia(via);
       tbIncidencia.setManzana(manzana);
       tbIncidencia.setNumero(numero);
       tbIncidencia.setLote(lote);
@@ -17347,8 +17213,6 @@ public class ControladorMAC {
       tbIncidencia.setExtension(extension);
       delegateReclamos.registrarIncidencia(tbIncidencia);
       respuesta.setId(TO_Respuesta.EXITO);
-      // respuesta.setMensaje("SE REGISTR&Oacute; INCIDENCIA N&deg; " +
-      // tbIncidencia.getIdCorrIncidencia());
       respuesta.setMensaje("SE REGISTRÓ LA INCIDENCIA Nro " + tbIncidencia.getIdCorrIncidencia());
 
       JSONObject obj = new JSONObject();
@@ -18542,8 +18406,6 @@ public class ControladorMAC {
       remoto.put("apellidoPaterno", datosRegistroRecursoApelacion.getApellidoPaternoSol());
       remoto.put("apellidoMaterno", datosRegistroRecursoApelacion.getApellidoMaternoSol());
       remoto.put("razSocial", datosRegistroRecursoApelacion.getRazSocialSol());
-      // remoto.put("telefono", datosRegistroRecursoApelacion.getTelefono());
-      // remoto.put("email", datosRegistroRecursoApelacion.getEmail());
       remoto.put("fundamento", datosRegistroRecursoApelacion.getFundamento());
       remoto.put("resImpug", String.valueOf(datosRegistroRecursoApelacion.getResImpug()));
       remoto.put("flagSolicituDePuroDerecho",

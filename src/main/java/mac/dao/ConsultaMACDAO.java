@@ -210,21 +210,31 @@ public class ConsultaMACDAO implements ConsultaMACDAOLocal {
       throws Exception {
     List<TbServicio> lista_todos = s.createQuery("from  TbServicio as o ").list();
     if (factibilidad.getCoaguaResultadoFactibilidad()) {
-      List<TbServicio> lista_a_eliminar_tipo_terreno = s
-          .createQuery("from  TbServicio as o where o.idActividadT=2 and  o.idClaseActividadT!=? ",
-              TbServicio.class)
-          .setParameter(1, Integer.parseInt(factibilidad.getIdCoaguaTipoTerrenoT())).list();
 
-      List<TbServicio> lista_a_eliminar_tipo_diametro = s
-          .createQuery("from  TbServicio as o where o.idActividadT=3 and  o.idClaseActividadT!=? ",
-              TbServicio.class)
-          .setParameter(1, Integer.parseInt(factibilidad.getIdCoaguaDiametroT())).list();
+      String hql01 = """
+          from TbServicio as o
+          where o.idActividadT = 2
+          and o.idClaseActividadT != :idCoaguaTipoTerreno""";
+
+      List<TbServicio> lista_a_eliminar_tipo_terreno =
+          s.createQuery(hql01, TbServicio.class).setParameter("idCoaguaTipoTerreno",
+              Integer.parseInt(factibilidad.getIdCoaguaTipoTerrenoT())).list();
+
+      String hql02 = """
+          from TbServicio as o
+          where o.idActividadT = 3
+          and o.idClaseActividadT != :idCoaguaDiametro""";
+
+      List<TbServicio> lista_a_eliminar_tipo_diametro = s.createQuery(hql02, TbServicio.class)
+          .setParameter("idCoaguaDiametro", Integer.parseInt(factibilidad.getIdCoaguaDiametroT()))
+          .list();
 
       lista_todos.removeAll(lista_a_eliminar_tipo_terreno);
       lista_todos.removeAll(lista_a_eliminar_tipo_diametro);
     } else {
       List<TbServicio> lista_a_eliminar_sin_agua =
           s.createQuery("from  TbServicio as o where o.idActividadT in(2,3) ").list();
+
       lista_todos.removeAll(lista_a_eliminar_sin_agua);
     }
     return lista_todos;
@@ -281,8 +291,6 @@ public class ConsultaMACDAO implements ConsultaMACDAOLocal {
           serviciosExcluidosAgua.addAll(serviciosExcluidosPorTipoPavimento);
           listaServiciosAgua = getServiciosParaFactibilidad(s, Parametro.IdTipoServicioT_AGUA,
               serviciosExcluidosAgua, diametroConexionAgua, diametroConexionAguaRed);
-          // agregarSeriviciosExtrasVegetativaDeUsuario(s, listaServiciosAgua,
-          // Parametro.IdTipoServicioT_AGUA);
           TbServicio tbServicioRecuperoAgua1 = tbServicioFacadeLocal.find(s,
               Parametro.SERVICIO_RecuperoConsumoIndebidoAgua.getInt());
           listaServiciosAgua.add(tbServicioRecuperoAgua1);
@@ -481,8 +489,6 @@ public class ConsultaMACDAO implements ConsultaMACDAOLocal {
         servSolicitados.get(0).getTbServicio();/* Para solicitudes de recupero directo */
 
     if (tbServicio.getNumServicio() == Parametro.SERVICIO_RecuperoUsuariosNotificados.getInt()) {
-      // tbServicio = tbServicioFacadeLocal.find(s,
-      // Parametro.SERVICIO_DerechoInscripcion.getInt());
       tbServicio = tbServicioFacadeLocal.find(s,
           Parametro.SERVICIO_ReaperturaCierreSimpleAguaNuevosClientes.getInt());
       listaServicios.add(tbServicio);
@@ -552,11 +558,19 @@ public class ConsultaMACDAO implements ConsultaMACDAOLocal {
 
   @Override
   public Long buscarSolicitudConOficioRespuesta(Session s, Long numOficioRespuesta, int anio) {
-    Long uniqueResult = s.createQuery(
-        "SELECT o.numSolicitud FROM TbSolicitudServicio AS o WHERE o.tbOficioRpta.tbOficioRptaPK.oficioNumero=? and o.tbOficioRpta.tbOficioRptaPK.oficioAnio=? and o.idEstadoAtencionT<>?",
-        Long.class).setParameter(1, numOficioRespuesta).setParameter(2, anio)
-        .setParameter(3, Parametro.IdEstadoAtencionSolicitudT_ANULADO.getVal()).setMaxResults(1)
-        .uniqueResultOptional().orElse(null);
+
+    String sql = """
+        SELECT o.numSolicitud
+        FROM TbSolicitudServicio AS o
+        WHERE o.tbOficioRpta.tbOficioRptaPK.oficioNumero = :numOficioRespuesta
+        and o.tbOficioRpta.tbOficioRptaPK.oficioAnio = :anio
+        and o.idEstadoAtencionT <> :idEstadoAtencionSolicitud""";
+
+    Long uniqueResult = s.createQuery(sql, Long.class)
+        .setParameter("numOficioRespuesta", numOficioRespuesta).setParameter("anio", anio)
+        .setParameter("idEstadoAtencionSolicitud",
+            Parametro.IdEstadoAtencionSolicitudT_ANULADO.getVal())
+        .setMaxResults(1).uniqueResultOptional().orElse(null);
 
     return uniqueResult;
   }
@@ -587,18 +601,18 @@ public class ConsultaMACDAO implements ConsultaMACDAOLocal {
   @Override
   public List<TbFactibilidadUu> buscarListaUnidadesUsoFactibilidad(Session s, int numFactibilidad)
       throws Exception {
-    List<TbFactibilidadUu> lista =
-        s.createQuery("from TbFactibilidadUu as o  where o.tbFactibilidad.numFactibilidad=?",
-            TbFactibilidadUu.class).setParameter(1, numFactibilidad).list();
+    List<TbFactibilidadUu> lista = s.createQuery(
+        "from TbFactibilidadUu as o  where o.tbFactibilidad.numFactibilidad = :numFactibilidad",
+        TbFactibilidadUu.class).setParameter("numFactibilidad", numFactibilidad).list();
     return lista;
   }
 
   @Override
   public List<TbFactibilidadMat> buscarListaMaterialesFactibilidad(Session s, int numFactibilidad)
       throws Exception {
-    List<TbFactibilidadMat> lista =
-        s.createQuery("from TbFactibilidadMat as o  where o.tbFactibilidad.numFactibilidad=?",
-            TbFactibilidadMat.class).setParameter(1, numFactibilidad).list();
+    List<TbFactibilidadMat> lista = s.createQuery(
+        "from TbFactibilidadMat as o where o.tbFactibilidad.numFactibilidad = :numFactibilidad",
+        TbFactibilidadMat.class).setParameter("numFactibilidad", numFactibilidad).list();
     return lista;
   }
 
@@ -811,10 +825,10 @@ public class ConsultaMACDAO implements ConsultaMACDAOLocal {
   public TbReciboColateral buscarReciboColateral(Session s, Long numSolicitud) throws Exception {
     List<TbReciboColateral> lista = null;
     TbReciboColateral colateral = null;
-    lista = s
-        .createNativeQuery("from TbReciboColateral as o where o.tbSolicitudServicio.numSolicitud=?",
-            TbReciboColateral.class)
-        .setParameter(1, numSolicitud).list();// puede ver mas de un recibo
+    lista = s.createNativeQuery(
+        "from TbReciboColateral as o where o.tbSolicitudServicio.numSolicitud = :numSolicitud",
+        TbReciboColateral.class).setParameter("numSolicitud", numSolicitud).list();// puede ver mas
+                                                                                   // de un recibo
 
     if (lista != null && !lista.isEmpty()) {
       colateral = lista.get(0);
@@ -892,8 +906,9 @@ public class ConsultaMACDAO implements ConsultaMACDAOLocal {
 
       // Consulta nativa al procedimiento almacenado
       NativeQuery<?> query = s.createNativeQuery(
-          "select * from sp_mac_buscarrecursoapelacionporreclamo(?)", TO_RecursoApelacion.class);
-      query.setParameter(1, tbReclamo.getIdCorrReclamo());
+          "select * from sp_mac_buscarrecursoapelacionporreclamo(:idCorrReclamo)",
+          TO_RecursoApelacion.class);
+      query.setParameter("idCorrReclamo", tbReclamo.getIdCorrReclamo());
       objRecursoApelacion = (TO_RecursoApelacion) query.getSingleResult();
 
       objRecursoApelacion.setFechaHoraInicioAtencion(Fecha
@@ -906,25 +921,35 @@ public class ConsultaMACDAO implements ConsultaMACDAOLocal {
 
   @Override
   public Long getReclamoByRecursoApelacion(Session s, Long id_corr_reclamo_resolucion) {
-    Long uniqueResult = s.createNativeQuery("select * from f_getidcorrreclamo(?)", Long.class)
-        .setParameter(1, id_corr_reclamo_resolucion).setMaxResults(1).uniqueResultOptional()
-        .orElse(null);
+    Long uniqueResult = s
+        .createNativeQuery("select * from f_getidcorrreclamo(:id_corr_reclamo_resolucion)",
+            Long.class)
+        .setParameter("id_corr_reclamo_resolucion", id_corr_reclamo_resolucion).setMaxResults(1)
+        .uniqueResultOptional().orElse(null);
     return uniqueResult;
   }
 
   @Override
   public Long getNumServicioByNumSolicitud(Session s, Long numSolicitud) {
-    Long uniqueResult =
-        s.createNativeQuery("select * from f_get_numservicio_by_numsolicitud(?)", Long.class)
-            .setParameter(1, numSolicitud).setMaxResults(1).uniqueResultOptional().orElse(null);
+    Long uniqueResult = s
+        .createNativeQuery("select * from f_get_numservicio_by_numsolicitud(:numSolicitud)",
+            Long.class)
+        .setParameter("numSolicitud", numSolicitud).setMaxResults(1).uniqueResultOptional()
+        .orElse(null);
     return uniqueResult;
   }
 
   @Override
   public Long getIdCorrRecursoApelacion(Session s, long recursoApelacion) throws RuntimeException {
+
+    String sql = """
+        select * from f_getidcorrrecursoapelacion(:recursoApelacion)
+        """;
+
     Long uniqueResult =
-        s.createNativeQuery("select * from f_getidcorrrecursoapelacion(?)", Long.class)
-            .setParameter(1, recursoApelacion).setMaxResults(1).uniqueResultOptional().orElse(null);
+        s.createNativeQuery(sql, Long.class).setParameter("recursoApelacion", recursoApelacion)
+            .setMaxResults(1).uniqueResultOptional().orElse(null);
+
     return uniqueResult;
   }
 
@@ -950,9 +975,12 @@ public class ConsultaMACDAO implements ConsultaMACDAOLocal {
   @Override
   public List<TO_EstadoArticulo> listAllEstadoArticulo(Session s) throws RuntimeException {
     List<TO_EstadoArticulo> lista = null;
-    NativeQuery<TO_EstadoArticulo> q = s.createNativeQuery(
-        "select * from f_copy_getdescobjetos_desccampo(?)", TO_EstadoArticulo.class);
-    q.setParameter(1, "id_tipo_estado_articulo_sunass_t");
+
+    String sql = """
+        select * from f_copy_getdescobjetos_desccampo(:id_tipo_estado_articulo_sunass_t)""";
+
+    NativeQuery<TO_EstadoArticulo> q = s.createNativeQuery(sql, TO_EstadoArticulo.class);
+    q.setParameter("id_tipo_estado_articulo_sunass_t", "id_tipo_estado_articulo_sunass_t");
     q.setResultTransformer(Transformers.aliasToBean(TO_EstadoArticulo.class));
     lista = q.list();
     return lista;
@@ -988,12 +1016,15 @@ public class ConsultaMACDAO implements ConsultaMACDAOLocal {
     CriteriaBuilder cb = s.getCriteriaBuilder();
     CriteriaQuery<TbSolicitudDatosComplementarios> cq =
         cb.createQuery(TbSolicitudDatosComplementarios.class);
+
     Root<TbSolicitudDatosComplementarios> root = cq.from(TbSolicitudDatosComplementarios.class);
     root.fetch("tbSolicitudServicio", jakarta.persistence.criteria.JoinType.LEFT);
     Join<?, ?> sol = root.join("tbSolicitudServicio");
+
     Predicate tipoComp =
         cb.equal(root.get("tbSolicitudDatosComplementariosPK").get("idTipoComplementoSolicitudT"),
             Parametro.IdTipoComplementoSolicitudT_SOLICITANTE.getVal());
+
     Predicate tipoDoc = cb.equal(root.get("idTipoDocumentoT"), idTipoDoc);
     Predicate codigo = cb.equal(root.get("codigoCliente"), doc);
     Predicate fechaBetween = cb.between(sol.get("fecha"), fi.getDate(), ff.getDate());
@@ -1015,9 +1046,48 @@ public class ConsultaMACDAO implements ConsultaMACDAOLocal {
   public TbReciboFacturacion buscarReciboFacturacion(Session s, Long id_corr_recfac)
       throws RuntimeException {
     TbReciboFacturacion reciboFacturacion = null;
-    List<TbReciboFacturacion> lista =
-        s.createNativeQuery("from TbReciboFacturacion as o where o.idCorrRecfac=?",
-            TbReciboFacturacion.class).setParameter(1, id_corr_recfac).list();
+
+    String hql = """
+        select new comercial.entity.TbReciboFacturacion(
+          t1.idCorrRecfac,
+          t1.reccolSerie,
+          t1.reccolCodigo,
+          t1.reccolVerificacion,
+          t1.idEstadoReciboT,
+          t1.fechaEmision,
+          t1.fechaVencimiento,
+          t1.montoPendiente,
+          t1.montoPendienteNoImponible,
+          t1.igvCalculado,
+          t1.igvUtilizado,
+          t1.totalPendiente,
+          t1.redondeo,
+          t1.mensajeBasico,
+          t1.mensajeAviso,
+          t1.mensajeEspecial,
+          t1.mensajeDirigido,
+          t1.idTipoDocumentoT,
+          t1.idCliente,
+          t1.nombreCompletoCliente,
+          t1.flagAfectadoNota,
+          t1.flagEnConvenio,
+          t1.anioFacturacion,
+          t1.mesFacturacion,
+          t1.idUsuarioFacturacion,
+          t1.volumenAgua,
+          t1.volumenDesague,
+          t1.idProvincia,
+          t1.idDistrito,
+          t1.direccionCompleta,
+          t1.flagJudicial,
+          t1.flagSaneado) 
+        from TbReciboFacturacion t1
+        where t1.idCorrRecfac = :id_corr_recfac
+        ORDER BY t1.idCorrRecfac DESC
+        LIMIT 100""";
+
+    List<TbReciboFacturacion> lista = s.createQuery(hql, TbReciboFacturacion.class)
+        .setParameter("id_corr_recfac", id_corr_recfac).list();
 
     if (lista != null) {
       reciboFacturacion = lista.get(0);
@@ -1029,9 +1099,15 @@ public class ConsultaMACDAO implements ConsultaMACDAOLocal {
   public List<TbReciboFacturacionCargos> buscarDetalleReciboFacturacion(Session s,
       Long id_corr_recfac) throws RuntimeException {
     List<TbReciboFacturacionCargos> lista = null;
-    lista = s.createNativeQuery(
-        "from TbReciboFacturacionCargos as o where o.tbReciboFacturacion.idCorrRecfac=? order by o.codigoCargo ",
-        TbReciboFacturacionCargos.class).setParameter(1, id_corr_recfac).list();
+
+    String hql = """
+        from TbReciboFacturacionCargos as o
+        where o.tbReciboFacturacion.idCorrRecfac = :id_corr_recfac
+        order by o.codigoCargo""";
+
+    lista = s.createNativeQuery(hql, TbReciboFacturacionCargos.class)
+        .setParameter("id_corr_recfac", id_corr_recfac)
+        .list();
 
     return lista;
   }
@@ -1085,8 +1161,6 @@ public class ConsultaMACDAO implements ConsultaMACDAOLocal {
 
     return lista;
   }
-
-  /// /////////////////////////////////
 
   @Override
   public List<mac_TableBeanBinding_Documento> buscarDocumentosApelacion(Session s, int tipoBusqueda,
@@ -1190,11 +1264,15 @@ public class ConsultaMACDAO implements ConsultaMACDAOLocal {
   public TbContratoSuministroPendiente buscarContratoPendiente(Session s, Integer numContrato)
       throws RuntimeException {
     TbContratoSuministroPendiente tbContratoSuministroPendiente = null;
-    tbContratoSuministroPendiente = s
-        .createNativeQuery(
-            "from TbContratoSuministroPendiente as o where o.idCorrNumContratoPendiente=? ",
-            TbContratoSuministroPendiente.class)
-        .setParameter(1, numContrato).uniqueResultOptional().orElse(null);
+
+    String hql = """
+        from TbContratoSuministroPendiente as o
+        where o.idCorrNumContratoPendiente = :numContrato
+        """;
+
+    tbContratoSuministroPendiente = s.createNativeQuery(hql, TbContratoSuministroPendiente.class)
+        .setParameter("numContrato", numContrato).uniqueResultOptional().orElse(null);
+
     return tbContratoSuministroPendiente;
   }
 
@@ -1202,10 +1280,16 @@ public class ConsultaMACDAO implements ConsultaMACDAOLocal {
   public TbOficioRptaPK buscarOficioRpta(Session s, Integer idCorrNumContratoPendiente)
       throws RuntimeException {
     TbOficioRptaPK oficioRptaPK = null;
-    oficioRptaPK = s.createNativeQuery(
-        "from TbOficioRpta as o where o.idCorrNumContratoPendiente=? and o.flagAnulado = false ",
-        TbOficioRptaPK.class).setParameter(1, idCorrNumContratoPendiente).uniqueResultOptional()
-        .orElse(null);
+
+    String hql = """
+        from TbOficioRpta as o
+        where o.idCorrNumContratoPendiente = :idCorrNumContratoPendiente
+        and o.flagAnulado = false""";
+
+    oficioRptaPK = s.createNativeQuery(hql, TbOficioRptaPK.class)
+        .setParameter("idCorrNumContratoPendiente", idCorrNumContratoPendiente)
+        .uniqueResultOptional().orElse(null);
+
     return oficioRptaPK;
   }
 
@@ -1213,10 +1297,14 @@ public class ConsultaMACDAO implements ConsultaMACDAOLocal {
   public TbContratoSuministroPendiente buscarContratoPendienteNumeroSolicitud(Session s,
       Long numSolicitud) throws RuntimeException {
     TbContratoSuministroPendiente tbContratoSuministroPendiente = null;
-    tbContratoSuministroPendiente = s
-        .createNativeQuery("from TbContratoSuministroPendiente as o where o.numSolicitud=? ",
-            TbContratoSuministroPendiente.class)
-        .setParameter(1, numSolicitud).uniqueResultOptional().orElse(null);
+
+    String hql = """
+              from TbContratoSuministroPendiente as o
+              where o.numSolicitud = :numSolicitud
+        """;
+
+    tbContratoSuministroPendiente = s.createNativeQuery(hql, TbContratoSuministroPendiente.class)
+        .setParameter("numSolicitud", numSolicitud).uniqueResultOptional().orElse(null);
     return tbContratoSuministroPendiente;
   }
 
@@ -1225,10 +1313,26 @@ public class ConsultaMACDAO implements ConsultaMACDAOLocal {
       int tipoBusqueda, String idTipoDocumentoT, String numDocumento, String nombreSolicitante,
       int limite) {
     List<TO_Consulta_Contrato> lista = null;
-    lista = s.createNativeQuery(
-        "select numero_contrato as numeroContrato, nombre_solicitante as nombreSolicitante, desc_tipo_documento_t as descTipoDocumentoT, num_documento as numDocumento from sp_mac_buscar_contratos_pendientes_busqavanz(?,?,?,?,?)",
-        TO_Consulta_Contrato.class).setParameter(1, tipoBusqueda).setParameter(2, idTipoDocumentoT)
-        .setParameter(3, numDocumento).setParameter(4, nombreSolicitante).setParameter(5, limite)
+
+    String sql = """
+        select
+        numero_contrato as numeroContrato,
+        nombre_solicitante as nombreSolicitante,
+        desc_tipo_documento_t as descTipoDocumentoT,
+        num_documento as numDocumento
+        from sp_mac_buscar_contratos_pendientes_busqavanz(
+        :tipoBusqueda,
+        :idTipoDocumentoT,
+        :numDocumento,
+        :nombreSolicitante,
+        :limite
+        )""";
+
+    lista = s.createNativeQuery(sql, TO_Consulta_Contrato.class)
+        .setParameter("tipoBusqueda", tipoBusqueda)
+        .setParameter("idTipoDocumentoT", idTipoDocumentoT)
+        .setParameter("numDocumento", numDocumento)
+        .setParameter("nombreSolicitante", nombreSolicitante).setParameter("limite", limite)
         .getResultList();
 
     return lista;
@@ -1238,11 +1342,18 @@ public class ConsultaMACDAO implements ConsultaMACDAOLocal {
   public List<TO_Consulta_By_DNI_Nombre_Solicitud> buscarOficioRespuesta(Session s,
       int tipoBusqueda, String idTipoDoc, String numDoc, String solicitante, int limite) {
     List<TO_Consulta_By_DNI_Nombre_Solicitud> lista = null;
-    lista = s
-        .createNativeQuery("select * from sp_mac_buscar_oficiorpta_by_dni_nombre_sol(?,?,?,?,?)",
-            TO_Consulta_By_DNI_Nombre_Solicitud.class)
-        .setParameter(1, tipoBusqueda).setParameter(2, idTipoDoc).setParameter(3, numDoc)
-        .setParameter(4, solicitante).setParameter(5, limite).getResultList();
+
+    String sql = """
+           select *
+           from sp_mac_buscar_oficiorpta_by_dni_nombre_sol(
+           :tipoBusqueda, :idTipoDoc, :numDoc, :solicitante, :limite
+           )
+        """;
+
+    lista = s.createNativeQuery(sql, TO_Consulta_By_DNI_Nombre_Solicitud.class)
+        .setParameter("tipoBusqueda", tipoBusqueda).setParameter("idTipoDoc", idTipoDoc)
+        .setParameter("numDoc", numDoc).setParameter("solicitante", solicitante)
+        .setParameter("limite", limite).getResultList();
     return lista;
   }
 
