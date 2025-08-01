@@ -693,7 +693,7 @@ public class AdministrarPredioDAO implements AdministrarPredioDAOLocal {
     try {
       if (numPredio != null) {
         Query q =
-            s.createQuery("from TbPredio as o where o.numPredio=?").setParameter(0, numPredio);
+            s.createQuery("from TbPredio as o where o.numPredio = :numPredio").setParameter("numPredio", numPredio);
         if (q.list() != null) {
           lista = q.list();
         }

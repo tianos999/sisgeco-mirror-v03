@@ -1,6 +1,3 @@
-/*
- * To change this template, choose Tools | Templates and open the template in the editor.
- */
 package comercial.dao.entity;
 
 import comercial.entity.TbPredio;
@@ -31,10 +28,22 @@ public class TbPredioFacade extends AbstractFacade<TbPredio> implements TbPredio
   public boolean verificarPredio_Disponible(Session s, int id_provincia, int id_distrito,
       int id_sector, int id_manzana, int id_lote, int id_subLote) {
 
-    Query q = s.createNativeQuery(
-        "select count(*) from tb_predio where id_provincia=? and id_distrito=? and id_sector_comercial=? and id_manzana=? and lote=? and subLote=?")
-        .setParameter(0, id_provincia).setParameter(1, id_distrito).setParameter(2, id_sector)
-        .setParameter(3, id_manzana).setParameter(4, id_lote).setParameter(5, id_subLote);
+    String sql = """
+        select count(*)
+        from tb_predio
+        where id_provincia=?
+        and id_distrito=?
+        and id_sector_comercial=?
+        and id_manzana=?
+        and lote=?
+        and subLote=?
+        """;
+
+    Query<Long> q = s.createNativeQuery(sql, Long.class).setParameter("id_provincia", id_provincia)
+        .setParameter("id_distrito", id_distrito).setParameter("id_sector", id_sector)
+        .setParameter("id_manzana", id_manzana).setParameter("id_lote", id_lote)
+        .setParameter("id_lote", id_subLote);
+
     int num = Integer.parseInt(q.uniqueResult().toString());
 
     return (num == 0);// significa ke no se reipte el sublote
@@ -61,6 +70,7 @@ public class TbPredioFacade extends AbstractFacade<TbPredio> implements TbPredio
         .setParameter("id_provincia", id_provincia).setParameter("id_distrito", id_distrito)
         .setParameter("id_sector", id_sector).setParameter("id_manzana", id_manzana)
         .setParameter("id_lote", id_lote).setParameter("id_subLote", id_subLote);
+
     l1 = q.list();
 
     if (l1.size() > 0) {
@@ -75,8 +85,14 @@ public class TbPredioFacade extends AbstractFacade<TbPredio> implements TbPredio
       int id_sector, int id_manzana, int id_lote, int id_subLote) {
     List<TbPredio> l1 = null;
     TbPredio obj = null;
-    String cadenaSql =
-        " from TbPredio as o  where  o.tbManzana.tbManzanaPK.idProvincia=? and o.tbManzana.tbManzanaPK.idDistrito=? and o.tbManzana.tbManzanaPK.idSectorComercial=? and o.tbManzana.tbManzanaPK.idManzana=? ";
+
+    String cadenaSql = """
+        from TbPredio as o
+        where  o.tbManzana.tbManzanaPK.idProvincia = :id_provincia
+        and o.tbManzana.tbManzanaPK.idDistrito = :id_distrito
+        and o.tbManzana.tbManzanaPK.idSectorComercial = :id_sector
+        and o.tbManzana.tbManzanaPK.idManzana = :id_manzana""";
+
     try {
       if (id_lote > 0) {
         cadenaSql = cadenaSql + " and o.lote=" + id_lote;
@@ -84,8 +100,10 @@ public class TbPredioFacade extends AbstractFacade<TbPredio> implements TbPredio
       if (id_subLote > 0) {
         cadenaSql = cadenaSql + " and o.sublote=" + id_subLote;
       }
-      Query q = s.createQuery(cadenaSql).setParameter(0, id_provincia).setParameter(1, id_distrito)
-          .setParameter(2, id_sector).setParameter(3, id_manzana);
+
+      Query q = s.createQuery(cadenaSql).setParameter("id_provincia", id_provincia)
+          .setParameter("id_distrito", id_distrito).setParameter("id_sector", id_sector)
+          .setParameter("id_manzana", id_manzana);
       l1 = q.list();
 
     } catch (Exception e) {
@@ -97,11 +115,8 @@ public class TbPredioFacade extends AbstractFacade<TbPredio> implements TbPredio
   public List<TbPredio> buscarPrediobyDireccion(Session s, String direccion) {
     List<TbPredio> l1 = null;
     try {
-      // DetachedCriteria criteria = DetachedCriteria.forClass(TbPredio.class);
-      // criteria.add(Restrictions.ilike("direccionPredioConjunta", "%"+direccion.trim()+"%"));
-      // l1=super.getHibernateTemplate().findByCriteria(criteria);
-      l1 = s.createQuery("from TbPredio as o where o.direccionPredioConjunta ilike %?% ")
-          .setParameter(0, direccion).list();
+      l1 = s.createQuery("from TbPredio as o where o.direccionPredioConjunta ilike :direccion")
+          .setParameter("direccion", "%" + direccion + "%").list();
     } catch (Exception e) {
     }
     return l1;
@@ -110,33 +125,56 @@ public class TbPredioFacade extends AbstractFacade<TbPredio> implements TbPredio
   @Override
   public void actualizarPredioConFactilidad(Session s, long numPredio, long numFactibilidad)
       throws HibernateException {
-    Query query =
-        s.createNativeQuery("update tb_predio set num_factibilidad = ? where num_predio = ?")
-            .setParameter(0, numFactibilidad).setParameter(1, numPredio);
+
+    String sql = """
+        update tb_predio set num_factibilidad = :numFactibilidad
+        where num_predio = :numPredio""";
+
+    Query query = s.createNativeQuery(sql).setParameter("numFactibilidad", numFactibilidad)
+        .setParameter("numPredio", numPredio);
+
     int executeUpdate = query.executeUpdate();
   }
 
   @Override
   public List<TbPredio> buscarPrediobyDireccion_ProvDist(Session s, String direccion,
       int idProvincia, int idDistrito) throws Exception {
+
     List<TbPredio> l1 = new ArrayList<TbPredio>();
+
     try {
-      // DetachedCriteria criteria = DetachedCriteria.forClass(TbPredio.class);
       if (idProvincia > 0) {
         if (idDistrito > 0) {
-          l1 = s.createQuery(
-              "from TbPredio as o where o.tbManzana.tbManzanaPK.idProvincia=? and o.tbManzana.tbManzanaPK.idDistrito=? and o.direccionPredioConjunta like upper(?)")
-              .setParameter(0, idProvincia).setParameter(1, idDistrito)
-              .setParameter(2, "%" + direccion + "%").list();
-          // criteria.setParameter("tbManzana.tbManzanaPK.idDistrito", idDistrito));
+
+          String hql01 = """
+              from TbPredio as o
+              where o.tbManzana.tbManzanaPK.idProvincia = :idProvincia
+              and o.tbManzana.tbManzanaPK.idDistrito = :idDistrito
+              and o.direccionPredioConjunta like upper(:direccion)""";
+
+          l1 = s.createQuery(hql01, TbPredio.class).setParameter("idProvincia", idProvincia)
+              .setParameter("idDistrito", idDistrito)
+              .setParameter("direccion", "%" + direccion + "%").list();
         } else {
-          l1 = s.createQuery(
-              "from TbPredio as o where o.tbManzana.tbManzanaPK.idProvincia=?  and o.direccionPredioConjunta like upper(?)")
-              .setParameter(0, idProvincia).setParameter(1, "%" + direccion + "%").list();
+
+          String hql02 = """
+              from TbPredio as o
+              where o.tbManzana.tbManzanaPK.idProvincia = :idProvincia
+              and o.direccionPredioConjunta like upper(:direccion)
+              """;
+
+          l1 = s.createQuery(hql02, TbPredio.class).setParameter("idProvincia", idProvincia)
+              .setParameter("direccion", "%" + direccion + "%").list();
         }
       } else {
-        l1 = s.createQuery("from TbPredio as o where  o.direccionPredioConjunta like upper(?)")
-            .setParameter(0, "%" + direccion + "%").list();
+
+        String hql03 = """
+            from TbPredio as o
+            where o.direccionPredioConjunta like upper(:direccion)
+              """;
+
+        l1 = s.createQuery(hql03, TbPredio.class).setParameter("direccion", "%" + direccion + "%")
+            .list();
       }
 
     } catch (Exception e) {
@@ -149,11 +187,14 @@ public class TbPredioFacade extends AbstractFacade<TbPredio> implements TbPredio
   @Override
   public boolean verificarPrediosConNumFactibilidad(Session s, Long numFactibilidad) {
 
-    Query q = s
-        .createNativeQuery("select count(num_factibilidad) from tb_predio where num_factibilidad=?")
-        .setParameter(0, numFactibilidad);
-    long num = Long.parseLong(q.uniqueResult().toString());
+    String sql = """
+        select count(num_factibilidad)
+        from tb_predio where num_factibilidad = :numFactibilidad""";
 
+    Query<Long> q =
+        s.createNativeQuery(sql, Long.class).setParameter("numFactibilidad", numFactibilidad);
+
+    long num = Long.parseLong(q.uniqueResult().toString());
 
     return (num == 0);// significa ke no se reipte el sublote
   }

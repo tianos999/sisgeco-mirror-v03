@@ -24,7 +24,7 @@
                         <td>${seguimiento.tareaAreaActual}</td>
                         <td>${seguimiento.fechaTareaRealizada}</td>
                         <td>${seguimiento.idAreaSiguienteTDesc}</td>
-                        <td>${seguimiento.tareaAreaSiguiente}</td>                        
+                        <td>${seguimiento.tareaAreaSiguiente}</td>
                     </tr>
                 </c:forEach>
             </tbody>
@@ -49,5 +49,5 @@
     inicializar_cat_recorridoSolicitud(${idArea});
     $(document).ready(function(){
         after_ready_cat_recorridoSolicitud();
-    });               
+    });
 </script>

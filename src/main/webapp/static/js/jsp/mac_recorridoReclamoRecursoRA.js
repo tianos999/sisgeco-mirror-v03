@@ -82,5 +82,3 @@ function crearTablaRRRRA_Mac(tabla, pie) {
     });
     $(tabla).trigger('reloadGrid');
 }
-
-

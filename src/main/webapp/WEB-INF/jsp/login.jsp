@@ -35,7 +35,7 @@
 				<div id="div_PLI_con">
 					<div id="div_PLI_tit">
 						<p><label class="lbinfo4 f12pt">SISTEMA DE GESTI&Oacute;N COMERCIAL - SISGECO 1.1</label></p>
-						<p><label class="lbinfo4 f11pt">INICIO DE SESI&Oacute;N - (01_AGOS_2025_10:00AM)</label></p>
+						<p><label class="lbinfo4 f11pt">INICIO DE SESI&Oacute;N</label></p>
 					</div>
 					<div>
 						<div id="div_login_logo" style=""></div>
