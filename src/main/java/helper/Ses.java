@@ -1,6 +1,18 @@
 package helper;
 
+import java.math.BigInteger;
+
 public class Ses {
+
+  public static BigInteger rowBigInt(Object row, int index) {
+    if (row instanceof Object[]) {
+      Object[] rowArray = (Object[]) row;
+      if (index >= 0 && index < rowArray.length && rowArray[index] instanceof BigInteger) {
+        return (BigInteger) rowArray[index];
+      }
+    }
+    return BigInteger.ZERO;
+  }
 
   public static int rowInt(Object row, int index) {
     if (row instanceof Object[]) {
@@ -9,7 +21,7 @@ public class Ses {
         return ((Number) rowArray[index]).intValue();
       }
     }
-    return 0;
+    return Integer.MIN_VALUE;
   }
 
   public static String rowStr(Object row, int index) {
@@ -20,5 +32,15 @@ public class Ses {
       }
     }
     return null;
+  }
+  
+  public static Boolean rowBool(Object row, int index) {
+    if (row instanceof Object[]) {
+      Object[] rowArray = (Object[]) row;
+      if (index >= 0 && index < rowArray.length && rowArray[index] instanceof Boolean) {
+        return (Boolean) rowArray[index];
+      }
+    }
+    return false;
   }
 }

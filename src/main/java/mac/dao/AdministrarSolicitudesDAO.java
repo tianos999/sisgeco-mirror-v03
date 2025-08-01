@@ -814,7 +814,6 @@ public class AdministrarSolicitudesDAO implements AdministrarSolicitudesDAOLocal
         objetoRegistrarSolicitudServicio.getTbSolicitudServicio();
     s.persist(tbSolicitudServicio);
     s.flush();
-    // objetoRegistrarSolicitudServicio.getTbSolicitudServicio().setNumSolicitud(tbSolicitudServicio.getnum);
   }
 
   private void registrarSolicitudClienteRucEstablecimiento_SS(Session s,
@@ -2395,17 +2394,7 @@ public class AdministrarSolicitudesDAO implements AdministrarSolicitudesDAOLocal
 
     List<TbSolicitudServicioReclamo> listTbSolicitudServicioReclamo =
         s.createQuery(cq).getResultList();
-
-    // List<TbSolicitudServicioReclamo> listTbSolicitudServicioReclamo =
-    // s.createQuery("FROM TbSolicitudServicioReclamo o WHERE o.idProvincia=? and
-    // o.idDistrito=? ORDER BY o.numSolicitudServicioReclamo ASC").setInteger(0,
-    // idProvincia).setInteger(1, idDistrito).list();
-    // NO APLICA PORQUE
-    // List<TbSolicitudServicioReclamo> listTbSolicitudServicioReclamo =
-    // s.createSQLQuery("SELECT*FROM tb_solicitud_servicio_reclamo o WHERE
-    // o.id_provincia=" + idProvincia + " and o.id_distrito=" + idDistrito +" ORDER
-    // BY o.num_solicitud_servicio_reclamo
-    // ASC").setResultTransformer(Transformers.aliasToBean(TbSolicitudServicioReclamo.class)).list();
+    
     return listTbSolicitudServicioReclamo;
   }
 
@@ -2415,7 +2404,9 @@ public class AdministrarSolicitudesDAO implements AdministrarSolicitudesDAOLocal
     List<mac_TableBeanBinding_Solicitudes_Reclamos> listTbSolicitudServicioReclamo = s
         .createNamedQuery("mac_TableBeanBinding_Solicitudes_Reclamos.getSolicitudesReclamos",
             mac_TableBeanBinding_Solicitudes_Reclamos.class)
-        .setParameter(1, idProvincia).setParameter(2, idDistrito).setParameter(3, idEstadoAtencion)
+        .setParameter("idProvincia", idProvincia)
+        .setParameter("idDistrito", idDistrito)
+        .setParameter("idEstadoAtencion", idEstadoAtencion)
         .list();
 
     return listTbSolicitudServicioReclamo;
@@ -2427,7 +2418,9 @@ public class AdministrarSolicitudesDAO implements AdministrarSolicitudesDAOLocal
     List<mac_TableBeanBinding_Solicitud_Impugnacion> listTbSolicitudServicioImpugnacion = s
         .createNamedQuery("mac_TableBeanBinding_Solicitud_Impugnacion.getSolicitudImpugnacion",
             mac_TableBeanBinding_Solicitud_Impugnacion.class)
-        .setParameter(1, idProvincia).setParameter(2, idDistrito).setParameter(3, idEstadoAtencion)
+        .setParameter("idProvincia", idProvincia)
+        .setParameter("idDistrito", idDistrito)
+        .setParameter("idEstadoAtencion", idEstadoAtencion)
         .list();
 
     return listTbSolicitudServicioImpugnacion;

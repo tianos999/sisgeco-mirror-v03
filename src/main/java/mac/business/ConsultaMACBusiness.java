@@ -76,12 +76,14 @@ import helper.Fecha;
 import helper.Funciones;
 import helper.ImporteDetalle;
 import helper.ImporteIGVMontoTotal;
+import helper.Ses;
 import helper.Utiles_Convert_Entidad_TO;
 import jakarta.persistence.criteria.CriteriaBuilder;
 import jakarta.persistence.criteria.CriteriaQuery;
 import jakarta.persistence.criteria.Root;
 import mac.dao.AdministrarSolicitudesDAOLocal;
 import mac.dao.ConsultaMACDAOLocal;
+import pojo.BeanGestionMedidores;
 import pojo.CargosSuministro;
 import pojo.ContratoParametroConvenio;
 import pojo.DatosBasicosSuministro;
@@ -485,13 +487,7 @@ public class ConsultaMACBusiness implements ConsultaMACBusinessLocal {
       // Fecha hoyFecha = new Fecha("2019-06-13");
       List<TbSolicitudServicioTipoUso> tbSolicitudServicioTiposUso =
           consultaMACDAOLocal.buscarTbSolicitudTiposUso(s, nroSolicitud);
-      // if(tbSolicitudServicioTiposUso==null||tbSolicitudServicioTiposUso.isEmpty()){
-      // if(){
-      // throw new exceptions.ExcepcionSolicitudByContrato("SOLICITUD NO POSEE
-      // UNIDADES DE USO");
-      // throw new exceptions.ExcepcionSolicitudByContrato("LUCHO FECHA ACEPTADA ES
-      // DESPUES DEL 13");
-      // }
+
       TO_OficioRpta oficioRpta = new TO_OficioRpta(tbOficioRpta);
       oficioRpta.setNumSolicitud(tbSolicitudServicio.getNumSolicitud());
       TO_SolicitudServicio solicitudServicio = new TO_SolicitudServicio(tbSolicitudServicio);
@@ -841,10 +837,6 @@ public class ConsultaMACBusiness implements ConsultaMACBusinessLocal {
         }
       }
     }
-    // else {
-    // //throw new ExceptionAdministrarSolicitudes("SOLICITUD DE SERVICIO NO PROVIENE DE OFICIO DE
-    // RESPUESTA");
-    // }
 
     servicioUsuario.verificarUsuarioProvDist(tbSolicitudServicioAnterior.getIdProvincia(),
         tbSolicitudServicioAnterior.getIdDistrito());
@@ -1611,9 +1603,6 @@ public class ConsultaMACBusiness implements ConsultaMACBusinessLocal {
     try {
       s = Sesion.getSesionComercial();
       lista = consultaMACDAOLocal.buscarConsultaCuentaCorrienteDatos(s, num_inscripcion);
-      // lista =
-      // s.getNamedQuery("mac_TableBeanBinding_Consulta_Cuenta_Corriente_Cabecera.getCabezaCuentaCorriente").setLong(0,
-      // num_inscripcion).list();
     } finally {
       Sesion.cerrarSession(s);
     }
@@ -2169,13 +2158,22 @@ public class ConsultaMACBusiness implements ConsultaMACBusinessLocal {
         verificacion = cp.getReccolVerificacion();
         tipo = Parametro.IdTipoDocumentoPago_COMPROBANTE_ELECTRONICO.getInt();
       }
+
+      String sql01 = """
+          select *
+          from sp_mac_obtener_ct_cte_detalle_avanzado(
+          :serie,
+          :codigo,
+          :verificacion,
+          :tipo
+          )""";
+
       Query<TbCuentaCorrienteDetalleAvanzado> sql =
-          s.createNativeQuery("select * from sp_mac_obtener_ct_cte_detalle_avanzado(?,?,?,?)",
-              TbCuentaCorrienteDetalleAvanzado.class);
-      sql.setParameter(1, serie);
-      sql.setParameter(2, codigo);
-      sql.setParameter(3, verificacion);
-      sql.setParameter(4, tipo);
+          s.createNativeQuery(sql01, TbCuentaCorrienteDetalleAvanzado.class);
+      sql.setParameter("serie", serie);
+      sql.setParameter("codigo", codigo);
+      sql.setParameter("verificacion", verificacion);
+      sql.setParameter("tipo", tipo);
       list = sql.list();
     } finally {
       Sesion.cerrarSession(s);
@@ -2211,8 +2209,8 @@ public class ConsultaMACBusiness implements ConsultaMACBusinessLocal {
       s = Sesion.getSesionComercial();
 
       tieneActividadColateral =
-          s.createNativeQuery("select * from f_solicitud_tiene_actividad_colateral(?)",
-              Boolean.class).setParameter(1, numSolicitud).getSingleResult();
+          s.createNativeQuery("select * from f_solicitud_tiene_actividad_colateral(:numSolicitud)",
+              Boolean.class).setParameter("numSolicitud", numSolicitud).getSingleResult();
     } catch (Exception e) {
       throw e;
     } finally {
@@ -2229,12 +2227,10 @@ public class ConsultaMACBusiness implements ConsultaMACBusinessLocal {
     try {
       s = Sesion.getSesionComercial();
 
-      tbReclamoMedioProbatorio = s
-          .createNativeQuery(
-              "SELECT * FROM tb_reclamo_medio_probatorio WHERE id_medio_probatorio = ?",
-              TbReclamoMedioProbatorio.class)
-          .addEntity(TbReclamoMedioProbatorio.class).setParameter(1, idMedioProbatorio.intValue())
-          .getSingleResult();
+      tbReclamoMedioProbatorio = s.createNativeQuery(
+          "SELECT * FROM tb_reclamo_medio_probatorio WHERE id_medio_probatorio = :idMedioProbatorio",
+          TbReclamoMedioProbatorio.class).addEntity(TbReclamoMedioProbatorio.class)
+          .setParameter("idMedioProbatorio", idMedioProbatorio.intValue()).getSingleResult();
 
     } catch (Exception e) {
       throw e;
@@ -2284,20 +2280,57 @@ public class ConsultaMACBusiness implements ConsultaMACBusinessLocal {
     try {
       s = Sesion.getSesionComercial();
 
-      datosOficio = s
-          .createNativeQuery("select * from sp_datos_solicitud_factibilidad_oficiorpta(?)",
-              TO_SolicitudFactibilidadOficioRpta.class)
-          .setParameter(1, numSolicitud).getSingleResult();
+      String sql = """
+          select * from sp_datos_solicitud_factibilidad_oficiorpta(:numSolicitud)
+          """;
 
-      if (datosOficio == null) {
+      List<Object[]> rows = s.createNativeQuery(sql, Object[].class)
+          .setParameter("numSolicitud", numSolicitud).getResultList();
+
+      if (rows == null || rows.isEmpty()) {
         throw new ExceptionComercial(
             "NO SE ENCONTRÓ OFICIO DE RESPUESTA PARA SOLICITUD " + numSolicitud);
       }
+
+      Object row = rows.get(0);
+
+      if (row == null) {
+        throw new ExceptionComercial(
+            "NO SE ENCONTRÓ OFICIO DE RESPUESTA PARA SOLICITUD " + numSolicitud);
+      }
+
+      datosOficio = new TO_SolicitudFactibilidadOficioRpta();
+      datosOficio.setNum_solicitud(Ses.rowBigInt(row, 0));
+      datosOficio.setServicios(Ses.rowStr(row, 1));
+      datosOficio.setFecha_solicitud(Ses.rowStr(row, 2));
+      datosOficio.setId_estado_solicitud(Ses.rowInt(row, 3));
+      datosOficio.setDesc_estado_solicitud(Ses.rowStr(row, 4));
+      datosOficio.setNum_factibilidad(Ses.rowBigInt(row, 5));
+      datosOficio.setFecha_factibilidad(Ses.rowStr(row, 6));
+      datosOficio.setOficio_numero(Ses.rowBigInt(row, 7));
+      datosOficio.setOficio(Ses.rowStr(row, 8));
+      datosOficio.setContrato(Ses.rowBigInt(row, 9));
+      datosOficio.setContrato_pendiente(Ses.rowBigInt(row, 10));
+      datosOficio.setFecha_oficio(Ses.rowStr(row, 11));
+      datosOficio.setSolicitante(Ses.rowStr(row, 12));
+      datosOficio.setNum_inscripcion(Ses.rowBigInt(row, 13));
+      datosOficio.setId_provincia(Ses.rowInt(row, 14));
+      datosOficio.setId_distrito(Ses.rowInt(row, 15));
+      datosOficio.setId_area_actual_solicitud(Ses.rowInt(row, 16));
+      datosOficio.setDesc_area_actual_solicitud(Ses.rowStr(row, 17));
+      datosOficio.setNum_solicitud_precontrato(Ses.rowBigInt(row, 18));
+      datosOficio.setFlag_factibilidad_anulada(Ses.rowBool(row, 19));
+      datosOficio.setFlag_oficio_rpta_anulado(Ses.rowBool(row, 20));
+      datosOficio.setId_estado_solicitud_confirmacion(Ses.rowStr(row, 21));
+      datosOficio.setFlag_solicitud_cambio_titular(Ses.rowBool(row, 22));
+      datosOficio.setId_tipo_oficio_respuesta_t(Ses.rowStr(row, 23));
+
     } catch (Exception e) {
       throw e;
     } finally {
       Sesion.cerrarSession(s);
     }
+
     return datosOficio;
   }
 
@@ -2310,9 +2343,9 @@ public class ConsultaMACBusiness implements ConsultaMACBusinessLocal {
       s = Sesion.getSesionComercial();
 
       datosFactibilidad = s
-          .createNativeQuery("select * from sp_datos_solicitud_factibilidad(?)",
+          .createNativeQuery("select * from sp_datos_solicitud_factibilidad(:numSolicitud)",
               TO_SolicitudFactibilidadOficioRpta.class)
-          .setParameter(1, numSolicitud).getSingleResult();
+          .setParameter("numSolicitud", numSolicitud).getSingleResult();
 
       if (datosFactibilidad == null) {
         throw new ExceptionComercial("NO SE ENCONTRÓ FACTIBILIDAD PARA SOLICITUD " + numSolicitud);
@@ -2365,11 +2398,7 @@ public class ConsultaMACBusiness implements ConsultaMACBusinessLocal {
           factibilidadCambioNombre = "SOLICITUD DE CAMBIO DE TITULAR N° "
               + tbOficioRpta.getTbSolicitudServicio().getNumSolicitud();
         }
-        // comportamientoComercial.setDescripcion("AUTORIZACIÓN DE ANULACIÓN DE OFICIO
-        // DE RESPUESTA DE LA FACTIBLIDAD N° " +
-        // tbOficioRpta.getTbFactibilidad().getNumFactibilidad() + ", POR USUARIO " +
-        // servicioUsuario.getDniUsuario() + " - " +
-        // servicioUsuario.getUsuarioLogueado());
+
         comportamientoComercial
             .setDescripcion("AUTORIZACIÓN DE ANULACIÓN DE OFICIO DE RESPUESTA DE "
                 + factibilidadCambioNombre + ", POR USUARIO " + servicioUsuario.getDniUsuario()
@@ -2453,10 +2482,6 @@ public class ConsultaMACBusiness implements ConsultaMACBusinessLocal {
           .orderBy(cb.desc(root.get("idCorrFactibilidadAnulacionAutorizada")));
 
       tbFactibilidadAnulacionAutorizada = s.createQuery(cq).setMaxResults(1).uniqueResult();
-      // tbFactibilidadAnulacionAutorizada = (TbFactibilidadAnulacionAutorizada)
-      // s.createCriteria(TbFactibilidadAnulacionAutorizada.class).add(Restrictions.eq("numSolicitud",
-      // numSolicitud)).add(Restrictions.eq("flagAutorizacionUsada",
-      // false)).addOrder(Order.desc("idCorrFactibilidadAnulacionAutorizada")).setMaxResults(1).uniqueResult();
     } catch (Exception e) {
       throw e;
     } finally {
@@ -2482,10 +2507,6 @@ public class ConsultaMACBusiness implements ConsultaMACBusinessLocal {
           .orderBy(cb.desc(root.get("idCorrOficioRptaAnulacionAutorizada")));
 
       tbOficioRptaAnulacionAutorizada = s.createQuery(cq).setMaxResults(1).uniqueResult();
-      // tbOficioRptaAnulacionAutorizada = (TbOficioRptaAnulacionAutorizada)
-      // s.createCriteria(TbOficioRptaAnulacionAutorizada.class).add(Restrictions.eq("numSolicitud",
-      // numSolicitud)).add(Restrictions.eq("flagAutorizacionUsada",
-      // false)).addOrder(Order.desc("idCorrOficioRptaAnulacionAutorizada")).setMaxResults(1).uniqueResult();
     } catch (Exception e) {
       throw e;
     } finally {
@@ -2793,7 +2814,6 @@ public class ConsultaMACBusiness implements ConsultaMACBusinessLocal {
         usuario.setFechaRegistro(new Date());
         s.persist(usuario);
         s.flush();
-
       }
 
     } catch (Exception e) {
@@ -2900,20 +2920,10 @@ public class ConsultaMACBusiness implements ConsultaMACBusinessLocal {
     List<SolicitudServicio> listSolicitudesReclamos = new ArrayList<SolicitudServicio>();
     try {
       s = Sesion.getSesionComercial();
-      // Date hora1 =
-      // Fecha.cambiarFormatoInmediatoReturnDate(Calendar.getInstance().getTime(),
-      // Fecha.DATE_FORMAT_NOW_MSEC); //Date hora1 = Calendar.getInstance().getTime();
-      // System.out.println("TIEMPO_1: " + hora1);
       List<TbSolicitudServicioReclamo> listTbSolicitudServicioReclamo =
           administrarSolicitudesDAOLocal.buscarSolicitudesReclamos(s, idProvincia, idDistrito);
-      // Date hora2 = Calendar.getInstance().getTime(); System.out.println("TIEMPO_2: " + hora2);
-      // long diferencia1 = Fecha.getDiff(hora2, hora1, Fecha.CHAR_SECOND);
-      // System.out.println("DIFERECIA_TIEMPO_1==========>: " + diferencia1);
       listSolicitudesReclamos =
           convertirListaTbSolicitudServicioReclamoASolicitud(s, listTbSolicitudServicioReclamo);
-      // Date hora3 = Calendar.getInstance().getTime(); System.out.println("TIEMPO_3: " + hora3);
-      // long diferencia2 = Fecha.getDiff(hora3, hora2, Fecha.CHAR_SECOND);
-      // System.out.println("DIFERECIA_TIEMPO_2==========>: " + diferencia2);
     } finally {
       Sesion.cerrarSession(s);
     }
@@ -2928,14 +2938,8 @@ public class ConsultaMACBusiness implements ConsultaMACBusinessLocal {
         new ArrayList<mac_TableBeanBinding_Solicitudes_Reclamos>();
     try {
       s = Sesion.getSesionComercial();
-      // Date hora1 = Calendar.getInstance().getTime(); System.out.println("TIEMPO_1:
-      // " + hora1);
       listaSolicitudReclamo = administrarSolicitudesDAOLocal.buscarSolicitudesReclamos(s,
           idProvincia, idDistrito, idEstadoAtencion);
-      // Date hora2 = Calendar.getInstance().getTime(); System.out.println("TIEMPO_2:
-      // " + hora2); long diferencia2 = Fecha.getDiff(hora2, hora1,
-      // Fecha.CHAR_SECOND); System.out.println("DIFERECIA_TIEMPO_1==========>: " +
-      // diferencia2);
     } finally {
       Sesion.cerrarSession(s);
     }
@@ -2966,8 +2970,7 @@ public class ConsultaMACBusiness implements ConsultaMACBusinessLocal {
         telefonoCelular = tbSolicitudServicioReclamo.getTelefonoCelularRepresentante();
         email = tbSolicitudServicioReclamo.getEmailRepresentante();
       }
-      // solicitud.setIdTipoDocumentoT(tbSolicitudServicioReclamo.getIdTipoDocumentoSolicitanteT());
-      // solicitud.setCodigoCliente(tbSolicitudServicioReclamo.getIdSolicitante());
+
       solicitud.setNombreCompleto(nombreCompleto);
       solicitud.setNumSolicitud(tbSolicitudServicio.getNumSolicitud());
       solicitud.setIdProvincia(tbSolicitudServicioReclamo.getIdProvincia());
@@ -2984,11 +2987,6 @@ public class ConsultaMACBusiness implements ConsultaMACBusinessLocal {
       solicitud
           .setIdCorrTipoReclamoProblema(tbSolicitudServicioReclamo.getIdCorrTipoReclamoProblema());
       listSolicitudes.add(solicitud);
-      /*
-       * listSolicitudes.add(solicitud); listSolicitudes.add(solicitud);
-       * listSolicitudes.add(solicitud); listSolicitudes.add(solicitud);
-       * listSolicitudes.add(solicitud);;
-       */
     }
     return listSolicitudes;
   }
@@ -3179,14 +3177,8 @@ public class ConsultaMACBusiness implements ConsultaMACBusinessLocal {
         new ArrayList<mac_TableBeanBinding_Solicitud_Impugnacion>();
     try {
       s = Sesion.getSesionComercial();
-      // Date hora1 = Calendar.getInstance().getTime(); System.out.println("TIEMPO_1:
-      // " + hora1);
       listaSolicitudImpugnacion = administrarSolicitudesDAOLocal.buscarSolicitudImpugnacion(s,
           idProvincia, idDistrito, idEstadoAtencion);
-      // Date hora2 = Calendar.getInstance().getTime(); System.out.println("TIEMPO_2:
-      // " + hora2); long diferencia2 = Fecha.getDiff(hora2, hora1,
-      // Fecha.CHAR_SECOND); System.out.println("DIFERECIA_TIEMPO_1==========>: " +
-      // diferencia2);
     } finally {
       Sesion.cerrarSession(s);
     }
@@ -3201,10 +3193,19 @@ public class ConsultaMACBusiness implements ConsultaMACBusinessLocal {
     try {
       s = Sesion.getSesionComercial();
 
-      mensaje = s.createNativeQuery("select * from f_anular_fraccionamiento(?,?,?,?)", Object.class)
-          .setParameter(1, numConvenio).setParameter(2, dniUsuarioAnulacion)
-          .setParameter(3, nombreUsuarioAnulacion).setParameter(4, motivoAnulacion)
-          .getSingleResult();
+      String sql = """
+          select * from f_anular_fraccionamiento(
+          :numConvenio,
+          :dniUsuarioAnulacion,
+          :nombreUsuarioAnulacion,
+          :motivoAnulacion
+          )
+          """;
+
+      mensaje = s.createNativeQuery(sql, Object.class).setParameter("numConvenio", numConvenio)
+          .setParameter("dniUsuarioAnulacion", dniUsuarioAnulacion)
+          .setParameter("nombreUsuarioAnulacion", nombreUsuarioAnulacion)
+          .setParameter("motivoAnulacion", motivoAnulacion).getSingleResult();
 
       return mensaje.toString();
     } catch (Exception e) {

@@ -11557,9 +11557,11 @@ public class ControladorMAC {
   }
 
   @RequestMapping(value = "buscarOficioRptaBySolicitudParaAutorizarAnulacion.htm")
-  public @ResponseBody String buscarOficioRptaBySolicitud(
-      @RequestParam(required = true, defaultValue = "") Long numSolicitud) {
+  public @ResponseBody String buscarOficioRptaBySolicitud(HttpServletRequest request) {
+    
+    long numSolicitud = Util_Request.getLong(request, "numSolicitud");
     TO_Respuesta respuesta = new TO_Respuesta();
+    
     try {
       TO_SolicitudFactibilidadOficioRpta datosOficio;
       datosOficio = delegateMAC.buscarOficioBySolicitud(numSolicitud);
