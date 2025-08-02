@@ -389,7 +389,7 @@ function confirmaGenerarPadronLecturas(){
     ajaxGeneral("generarPadronLecturas.htm", data, function(){
         $("#btnGenerarPrevioGPL_Med").button("option","disabled",true);
         $("#mensa1GPL_Med").html("<span class='lbinfo'>ESPERE POR FAVOR. GENERANDO PADR&Oacute;N...</span>");
-        $("#mensaGPL_Med").html("<p align='center'><img src='imagenes/loading_process.gif'></p>");
+        $("#mensaGPL_Med").html("<p align='center'><img src='resources/imagenes/loading_process.gif'></p>");
     }, function(datar){
         ejecutarSuccessDefault(datar, function(msg,data){
             $("#mensa1GPL_Med").html(msg);

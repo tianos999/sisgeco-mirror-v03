@@ -1,6 +1,6 @@
 //administracion Usuarios
 var ajaxloading = "<p class='lblinfo2' style='margin-top:100px;width=100%'>Cargando...</p><p align='center' ><img src='../resources/imagenes/loading_ajax.gif'></p>";
-var ajaxloading2 = "<p class='lblinfo2' style='margin-top:100px;width=100%;'>Cargando...</p><p align='center' ><img src='../imagenes/loading_process.gif'></p>";
+var ajaxloading2 = "<p class='lblinfo2' style='margin-top:100px;width=100%;'>Cargando...</p><p align='center' ><img src='../resources/imagenes/loading_process.gif'></p>";
 function funcion_ajax_cambiarContrasena(contrasena, numCambioContrasena)
 {
     $.ajax({
@@ -19,7 +19,7 @@ function funcion_ajax_cambiarContrasena(contrasena, numCambioContrasena)
                 $("#btnCambiar").button("option", "disabled", 'true');
                 $("#resete").button("option", "disabled", 'true');
                 $("#btnCancelar").button("option", "disabled", 'true');
-                $("#mensaje1").html("<p align='center'><img src='imagenes/loading_process.gif'></p>");
+                $("#mensaje1").html("<p align='center'><img src='resources/imagenes/loading_process.gif'></p>");
                 setTimeout(function() {
                     window.location = 'login.htm';
                 }, T_NORMAL);

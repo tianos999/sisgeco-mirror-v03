@@ -10,263 +10,263 @@ import jakarta.persistence.NamedNativeQuery;
 import jakarta.persistence.SqlResultSetMapping;
 
 @Entity
-@NamedNativeQuery(name = "TableBeanBinding_BuscarPredioPorNumInscripcion.getdatosfromsuministro", query = "select * from sp_ca_getinfoprediofromsuministro(?) ", resultSetMapping = "mappingDatosPredioFromSuministro")
-@SqlResultSetMapping(name = "mappingDatosPredioFromSuministro", entities = {
-	@EntityResult(entityClass = TableBeanBinding_BuscarPredioPorNumInscripcion.class, fields = {
-		@FieldResult(name = "numPredio", column = "num_predio"),
-		@FieldResult(name = "numFactibilidad", column = "num_factibilidad"),
-		@FieldResult(name = "idProvincia", column = "id_provincia"),
-		@FieldResult(name = "idDistrito", column = "id_distrito"),
-		@FieldResult(name = "idSectorComercial", column = "id_sector_comercial"),
-		@FieldResult(name = "idManzana", column = "id_manzana"), 
-		@FieldResult(name = "lote", column = "lote"),
-		@FieldResult(name = "subLote", column = "subLote"), 
-		@FieldResult(name = "numZona", column = "num_zona"),
-		@FieldResult(name = "idZona", column = "id_zona"),
-		@FieldResult(name = "idTipoZonaT", column = "id_tipo_zona_t"),
-		@FieldResult(name = "descripcionZona", column = "descripcion_zona"),
-		@FieldResult(name = "numVia", column = "num_via"), 
-		@FieldResult(name = "idVia", column = "id_via"),
-		@FieldResult(name = "idTipoViaT", column = "id_tipo_via_t"),
-		@FieldResult(name = "descripcionVia", column = "descripcion_via"),
-		@FieldResult(name = "numeroMunicipal", column = "numero"),
-		@FieldResult(name = "manzana", column = "manzana"), 
-		@FieldResult(name = "loteD", column = "loted"),
-		@FieldResult(name = "direccion", column = "direccion"),
-		@FieldResult(name = "descripcionProvincia", column = "desc_provincia"),
-		@FieldResult(name = "descripcionDistrito", column = "desc_distrito")
-	}) 
-})
+@NamedNativeQuery(name = "TableBeanBinding_BuscarPredioPorNumInscripcion.getdatosfromsuministro",
+    query = "select * from sp_ca_getinfoprediofromsuministro(:numInscripcion)",
+    resultSetMapping = "mappingDatosPredioFromSuministro")
+@SqlResultSetMapping(name = "mappingDatosPredioFromSuministro",
+    entities = {@EntityResult(entityClass = TableBeanBinding_BuscarPredioPorNumInscripcion.class,
+        fields = {@FieldResult(name = "numPredio", column = "num_predio"),
+            @FieldResult(name = "numFactibilidad", column = "num_factibilidad"),
+            @FieldResult(name = "idProvincia", column = "id_provincia"),
+            @FieldResult(name = "idDistrito", column = "id_distrito"),
+            @FieldResult(name = "idSectorComercial", column = "id_sector_comercial"),
+            @FieldResult(name = "idManzana", column = "id_manzana"),
+            @FieldResult(name = "lote", column = "lote"),
+            @FieldResult(name = "subLote", column = "subLote"),
+            @FieldResult(name = "numZona", column = "num_zona"),
+            @FieldResult(name = "idZona", column = "id_zona"),
+            @FieldResult(name = "idTipoZonaT", column = "id_tipo_zona_t"),
+            @FieldResult(name = "descripcionZona", column = "descripcion_zona"),
+            @FieldResult(name = "numVia", column = "num_via"),
+            @FieldResult(name = "idVia", column = "id_via"),
+            @FieldResult(name = "idTipoViaT", column = "id_tipo_via_t"),
+            @FieldResult(name = "descripcionVia", column = "descripcion_via"),
+            @FieldResult(name = "numeroMunicipal", column = "numero"),
+            @FieldResult(name = "manzana", column = "manzana"),
+            @FieldResult(name = "loteD", column = "loted"),
+            @FieldResult(name = "direccion", column = "direccion"),
+            @FieldResult(name = "descripcionProvincia", column = "desc_provincia"),
+            @FieldResult(name = "descripcionDistrito", column = "desc_distrito")})})
 public class TableBeanBinding_BuscarPredioPorNumInscripcion implements Serializable {
 
-	@Id
-	private Long numPredio;
-	private Long numFactibilidad;
-	private Integer idProvincia;
-	private Integer idDistrito;
-	private Integer idSectorComercial;
-	private Integer idManzana;
-	private Integer numZona;
-	private Integer idZona;
-	private String idTipoZonaT;
-	private String descripcionZona;
-	private Integer numVia;
-	private Integer idVia;
-	private String idTipoViaT;
-	private String descripcionVia;
-	private String numeroMunicipal;
-	private String manzana;
-	private Integer lote;
-	private String loteD;
-	private String subLote;
-	private String direccion;
-	private String descripcionProvincia;
-	private String descripcionDistrito;
+  @Id
+  private Long numPredio;
+  private Long numFactibilidad;
+  private Integer idProvincia;
+  private Integer idDistrito;
+  private Integer idSectorComercial;
+  private Integer idManzana;
+  private Integer numZona;
+  private Integer idZona;
+  private String idTipoZonaT;
+  private String descripcionZona;
+  private Integer numVia;
+  private Integer idVia;
+  private String idTipoViaT;
+  private String descripcionVia;
+  private String numeroMunicipal;
+  private String manzana;
+  private Integer lote;
+  private String loteD;
+  private String subLote;
+  private String direccion;
+  private String descripcionProvincia;
+  private String descripcionDistrito;
 
-	public TableBeanBinding_BuscarPredioPorNumInscripcion() {
-		
-	}
+  public TableBeanBinding_BuscarPredioPorNumInscripcion() {
 
-	public TableBeanBinding_BuscarPredioPorNumInscripcion(Long numPredio, Long numFactibilidad, Integer idProvincia,
-			Integer idDistrito, Integer idSectorComercial, Integer idManzana, Integer lote, Integer numZona,
-			Integer idZona, String idTipoZonaT, String descripcionZona, Integer numVia, Integer idVia,
-			String idTipoViaT, String descripcionVia, String numeroMunicipal, String manzana, String loteD,
-			String direccion) {
-		this.numPredio = numPredio;
-		this.numFactibilidad = numFactibilidad;
-		this.idProvincia = idProvincia;
-		this.idDistrito = idDistrito;
-		this.idSectorComercial = idSectorComercial;
-		this.idManzana = idManzana;
-		this.lote = lote;
-		this.numZona = numZona;
-		this.idZona = idZona;
-		this.idTipoZonaT = idTipoZonaT;
-		this.descripcionZona = descripcionZona;
-		this.numVia = numVia;
-		this.idVia = idVia;
-		this.idTipoViaT = idTipoViaT;
-		this.descripcionVia = descripcionVia;
-		this.numeroMunicipal = numeroMunicipal;
-		this.manzana = manzana;
-		this.loteD = loteD;
-		this.direccion = direccion;
-	}
+  }
 
-	public Long getNumFactibilidad() {
-		return numFactibilidad;
-	}
+  public TableBeanBinding_BuscarPredioPorNumInscripcion(Long numPredio, Long numFactibilidad,
+      Integer idProvincia, Integer idDistrito, Integer idSectorComercial, Integer idManzana,
+      Integer lote, Integer numZona, Integer idZona, String idTipoZonaT, String descripcionZona,
+      Integer numVia, Integer idVia, String idTipoViaT, String descripcionVia,
+      String numeroMunicipal, String manzana, String loteD, String direccion) {
+    this.numPredio = numPredio;
+    this.numFactibilidad = numFactibilidad;
+    this.idProvincia = idProvincia;
+    this.idDistrito = idDistrito;
+    this.idSectorComercial = idSectorComercial;
+    this.idManzana = idManzana;
+    this.lote = lote;
+    this.numZona = numZona;
+    this.idZona = idZona;
+    this.idTipoZonaT = idTipoZonaT;
+    this.descripcionZona = descripcionZona;
+    this.numVia = numVia;
+    this.idVia = idVia;
+    this.idTipoViaT = idTipoViaT;
+    this.descripcionVia = descripcionVia;
+    this.numeroMunicipal = numeroMunicipal;
+    this.manzana = manzana;
+    this.loteD = loteD;
+    this.direccion = direccion;
+  }
 
-	public void setNumFactibilidad(Long numFactibilidad) {
-		this.numFactibilidad = numFactibilidad;
-	}
+  public Long getNumFactibilidad() {
+    return numFactibilidad;
+  }
 
-	public String getDescripcionVia() {
-		return descripcionVia;
-	}
+  public void setNumFactibilidad(Long numFactibilidad) {
+    this.numFactibilidad = numFactibilidad;
+  }
 
-	public void setDescripcionVia(String descripcionVia) {
-		this.descripcionVia = descripcionVia;
-	}
+  public String getDescripcionVia() {
+    return descripcionVia;
+  }
 
-	public String getDescripcionZona() {
-		return descripcionZona;
-	}
+  public void setDescripcionVia(String descripcionVia) {
+    this.descripcionVia = descripcionVia;
+  }
 
-	public void setDescripcionZona(String descripcionZona) {
-		this.descripcionZona = descripcionZona;
-	}
+  public String getDescripcionZona() {
+    return descripcionZona;
+  }
 
-	public String getDireccion() {
-		return direccion;
-	}
+  public void setDescripcionZona(String descripcionZona) {
+    this.descripcionZona = descripcionZona;
+  }
 
-	public void setDireccion(String direccion) {
-		this.direccion = direccion;
-	}
+  public String getDireccion() {
+    return direccion;
+  }
 
-	public Integer getIdDistrito() {
-		return idDistrito;
-	}
+  public void setDireccion(String direccion) {
+    this.direccion = direccion;
+  }
 
-	public void setIdDistrito(Integer idDistrito) {
-		this.idDistrito = idDistrito;
-	}
+  public Integer getIdDistrito() {
+    return idDistrito;
+  }
 
-	public Integer getIdManzana() {
-		return idManzana;
-	}
+  public void setIdDistrito(Integer idDistrito) {
+    this.idDistrito = idDistrito;
+  }
 
-	public void setIdManzana(Integer idManzana) {
-		this.idManzana = idManzana;
-	}
+  public Integer getIdManzana() {
+    return idManzana;
+  }
 
-	public Integer getIdProvincia() {
-		return idProvincia;
-	}
+  public void setIdManzana(Integer idManzana) {
+    this.idManzana = idManzana;
+  }
 
-	public void setIdProvincia(Integer idProvincia) {
-		this.idProvincia = idProvincia;
-	}
+  public Integer getIdProvincia() {
+    return idProvincia;
+  }
 
-	public Integer getIdSectorComercial() {
-		return idSectorComercial;
-	}
+  public void setIdProvincia(Integer idProvincia) {
+    this.idProvincia = idProvincia;
+  }
 
-	public void setIdSectorComercial(Integer idSectorComercial) {
-		this.idSectorComercial = idSectorComercial;
-	}
+  public Integer getIdSectorComercial() {
+    return idSectorComercial;
+  }
 
-	public String getIdTipoViaT() {
-		return idTipoViaT;
-	}
+  public void setIdSectorComercial(Integer idSectorComercial) {
+    this.idSectorComercial = idSectorComercial;
+  }
 
-	public void setIdTipoViaT(String idTipoViaT) {
-		this.idTipoViaT = idTipoViaT;
-	}
+  public String getIdTipoViaT() {
+    return idTipoViaT;
+  }
 
-	public String getIdTipoZonaT() {
-		return idTipoZonaT;
-	}
+  public void setIdTipoViaT(String idTipoViaT) {
+    this.idTipoViaT = idTipoViaT;
+  }
 
-	public void setIdTipoZonaT(String idTipoZonaT) {
-		this.idTipoZonaT = idTipoZonaT;
-	}
+  public String getIdTipoZonaT() {
+    return idTipoZonaT;
+  }
 
-	public Integer getIdVia() {
-		return idVia;
-	}
+  public void setIdTipoZonaT(String idTipoZonaT) {
+    this.idTipoZonaT = idTipoZonaT;
+  }
 
-	public void setIdVia(Integer idVia) {
-		this.idVia = idVia;
-	}
+  public Integer getIdVia() {
+    return idVia;
+  }
 
-	public Integer getIdZona() {
-		return idZona;
-	}
+  public void setIdVia(Integer idVia) {
+    this.idVia = idVia;
+  }
 
-	public void setIdZona(Integer idZona) {
-		this.idZona = idZona;
-	}
+  public Integer getIdZona() {
+    return idZona;
+  }
 
-	public Integer getLote() {
-		return lote;
-	}
+  public void setIdZona(Integer idZona) {
+    this.idZona = idZona;
+  }
 
-	public void setLote(Integer lote) {
-		this.lote = lote;
-	}
+  public Integer getLote() {
+    return lote;
+  }
 
-	public String getLoteD() {
-		return loteD;
-	}
+  public void setLote(Integer lote) {
+    this.lote = lote;
+  }
 
-	public void setLoteD(String loteD) {
-		this.loteD = loteD;
-	}
+  public String getLoteD() {
+    return loteD;
+  }
 
-	public String getManzana() {
-		return manzana;
-	}
+  public void setLoteD(String loteD) {
+    this.loteD = loteD;
+  }
 
-	public void setManzana(String manzana) {
-		this.manzana = manzana;
-	}
+  public String getManzana() {
+    return manzana;
+  }
 
-	public Long getNumPredio() {
-		return numPredio;
-	}
+  public void setManzana(String manzana) {
+    this.manzana = manzana;
+  }
 
-	public void setNumPredio(Long numPredio) {
-		this.numPredio = numPredio;
-	}
+  public Long getNumPredio() {
+    return numPredio;
+  }
 
-	public Integer getNumVia() {
-		return numVia;
-	}
+  public void setNumPredio(Long numPredio) {
+    this.numPredio = numPredio;
+  }
 
-	public void setNumVia(Integer numVia) {
-		this.numVia = numVia;
-	}
+  public Integer getNumVia() {
+    return numVia;
+  }
 
-	public Integer getNumZona() {
-		return numZona;
-	}
+  public void setNumVia(Integer numVia) {
+    this.numVia = numVia;
+  }
 
-	public void setNumZona(Integer numZona) {
-		this.numZona = numZona;
-	}
+  public Integer getNumZona() {
+    return numZona;
+  }
 
-	public String getNumeroMunicipal() {
-		return numeroMunicipal;
-	}
+  public void setNumZona(Integer numZona) {
+    this.numZona = numZona;
+  }
 
-	public void setNumeroMunicipal(String numeroMunicipal) {
-		this.numeroMunicipal = numeroMunicipal;
-	}
+  public String getNumeroMunicipal() {
+    return numeroMunicipal;
+  }
 
-	public String getDescripcionDistrito() {
-		return descripcionDistrito;
-	}
+  public void setNumeroMunicipal(String numeroMunicipal) {
+    this.numeroMunicipal = numeroMunicipal;
+  }
 
-	public void setDescripcionDistrito(String descripcionDistrito) {
-		this.descripcionDistrito = descripcionDistrito;
-	}
+  public String getDescripcionDistrito() {
+    return descripcionDistrito;
+  }
 
-	public String getDescripcionProvincia() {
-		return descripcionProvincia;
-	}
+  public void setDescripcionDistrito(String descripcionDistrito) {
+    this.descripcionDistrito = descripcionDistrito;
+  }
 
-	public void setDescripcionProvincia(String descripcionProvincia) {
-		this.descripcionProvincia = descripcionProvincia;
-	}
+  public String getDescripcionProvincia() {
+    return descripcionProvincia;
+  }
 
-	public String getSubLote() {
-		return subLote;
-	}
+  public void setDescripcionProvincia(String descripcionProvincia) {
+    this.descripcionProvincia = descripcionProvincia;
+  }
 
-	public void setSubLote(String subLote) {
-		this.subLote = subLote;
-	}
+  public String getSubLote() {
+    return subLote;
+  }
+
+  public void setSubLote(String subLote) {
+    this.subLote = subLote;
+  }
 
 }

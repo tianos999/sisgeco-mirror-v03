@@ -20,8 +20,6 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.ResponseBody;
 import seguridad.servicios.ServicioUsuario;
-import servicio.ServicioListas;
-import servicio.ServicioMail;
 import sisgeco.mail.EnviaMail;
 import sisgeco.seguridad.delegate.SeguridadDelegate;
 import sisgeco.seguridad.entity.TbSolicitudesCambioContrasena;
@@ -36,13 +34,7 @@ public class ControladorSeguridad {
     private SeguridadDelegate gestionDelegate;
 
     @Autowired
-    private ServicioListas servicioListas;
-
-    @Autowired
     private ServicioUsuario servicioUsuario;
-
-    @Autowired
-    private ServicioMail mail;
 
     @Autowired
     private EnviaMail mensajero;

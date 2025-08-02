@@ -47,7 +47,7 @@ function inicializaLogin() {
         cargaDinamicoComercial("recuperarContrasena.htm", null, "#div_login", null);
     });
 }
-//****** Funciones de recuperar contraseña********//
+//****** Funciones de recuperar contraseï¿½a********//
 function inicia_recupero_contrasenia() {
     $("#btnEnviarCorreo").button();
     $("#btnCancelar").button();
@@ -73,7 +73,7 @@ function enviarCorreo()
 {
     $("#btnEnviarCorreo").button("option", "disabled", true);
     $("#btnCancelar").button("option", "disabled", true);
-    $("#mensaje_login").html("<img src='imagenes/loading_process.gif' align='absmiddle'> Enviando ...");
+    $("#mensaje_login").html("<img src='resources/imagenes/loading_process.gif' align='absmiddle'> Enviando ...");
     $.ajax({
         type: 'POST',
         url: "enviaMail.htm",
@@ -86,7 +86,7 @@ function enviarCorreo()
             if (datar.exito !== undefined)
             {
                 $("#mensaje_login").html(datar.exito + "<br>" +
-                        "<img src='imagenes/loading_process.gif' align='absmiddle'>Redirigiendo...");
+                        "<img src='resources/imagenes/loading_process.gif' align='absmiddle'>Redirigiendo...");
                 $("#btnEnviarCorreo").hide();
                 setTimeout(function() {
                     window.location.href = 'login.htm';

@@ -25,7 +25,7 @@ public class TbChequeFacade extends AbstractFacade<TbCheque> implements TbCheque
       String idTipoChtT) {
 
     String hql = """
-         		FROM TbCheque c
+   		FROM TbCheque c
         WHERE c.codigoGenerado = :codigoGenerado
         AND c.idTipoChtT = :idTipoChtT""";
 
@@ -59,8 +59,13 @@ public class TbChequeFacade extends AbstractFacade<TbCheque> implements TbCheque
         .setParameter("fecha", fecRegistro)
         .setParameter("dni", dniRecaudador)
         .getResultList();
+    
+    if (rows == null || rows.isEmpty()) {
+      return null;
+    }
 
     List<TO_ChequeTransferencia> resultado = new ArrayList<>();
+    
     for (Object[] row : rows) {
       TO_ChequeTransferencia dto = new TO_ChequeTransferencia();
       dto.setCodigoGenerado((String) row[0]);

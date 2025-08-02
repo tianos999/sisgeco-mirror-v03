@@ -77,88 +77,88 @@ import to.TO_Consulta;
 
 @Repository("administrarTablasDAOCatastro")
 public class AdministrarTablasDAO implements AdministrarTablasDAOLocal {
-	
-	private Transaction transaccion;
-	
-	private DataSourceTransactionManager traComercial;
-	
-	private DataSource dsComercial;
-	
-	private final TbSectorAguaFacadeLocal tbSectorAguaFacadeLocal;
-	
-	private final TbSectorCalidadAguaFacadeLocal tbSectorCalidadAguaFacadeLocal;
-	
-	private final TbSectorDesagueFacadeLocal tbSectorDesagueFacadeLocal;
-	
-	private final TbObjetoFacadeLocal tbObjetoFacadeLocal;
-	
-	private final ServicioUsuario servicioUsuario;
-	
-	private final TbClienteDireccionFacadeLocal tbClienteDireccionFacadeLocal;
-	
-	private final TbCicloFacadeLocal tbCicloFacadeLocal;
-	
-	private final TbCicloMedicionFacadeLocal tbCicloMedicionFacadeLocal;
-	
-	private final TbSectorComercialFacadeLocal tbSectorComercialFacadeLocal;
-	
-	private final TbSectorOperacionalFacadeLocal tbSectorOperacionalFacadeLocal;
-	
-	private final TbGrupoFacadeLocal tbGrupoFacadeLocal;
-	
-	private final TbServicioFacadeLocal tbServicioFacadeLocal;
-	
-	private final TbManzanaFacadeLocal tbManzanaFacadeLocal;
-	
-	private final TbViaFacadeLocal tbViaFacadeLocal;
-	
-	private final TbZonaFacadeLocal tbZonaFacadeLocal;
-	
-	private final TbCiiuFacadeLocal tbCiiuFacadeLocal;
-	
-	private final TbRutaRepartoFacadeLocal tbRutaRepartoFacadeLocal;
-	
-	private final ServicioParametros servicioParametros;
-	
-	private final BussinessSolicitudesLocal bussinessSolicitudesLocal;
-	
-	private static final Logger verlog = LoggerFactory.getLogger(AdministrarTablasDAO.class);
-	
-	@Autowired
-	public AdministrarTablasDAO(TbSectorAguaFacadeLocal tbSectorAguaFacadeLocal,
-		TbSectorCalidadAguaFacadeLocal tbSectorCalidadAguaFacadeLocal,
-		TbSectorDesagueFacadeLocal tbSectorDesagueFacadeLocal,
-		TbObjetoFacadeLocal tbObjetoFacadeLocal, ServicioUsuario servicioUsuario,
-		TbClienteDireccionFacadeLocal tbClienteDireccionFacadeLocal,
-		TbCicloFacadeLocal tbCicloFacadeLocal, TbCicloMedicionFacadeLocal tbCicloMedicionFacadeLocal,
-		TbSectorComercialFacadeLocal tbSectorComercialFacadeLocal,
-		TbSectorOperacionalFacadeLocal tbSectorOperacionalFacadeLocal,
-		TbGrupoFacadeLocal tbGrupoFacadeLocal, TbServicioFacadeLocal tbServicioFacadeLocal,
-		TbManzanaFacadeLocal tbManzanaFacadeLocal, TbViaFacadeLocal tbViaFacadeLocal,
-		TbZonaFacadeLocal tbZonaFacadeLocal, TbCiiuFacadeLocal tbCiiuFacadeLocal,
-		TbRutaRepartoFacadeLocal tbRutaRepartoFacadeLocal, ServicioParametros servicioParametros,
-		BussinessSolicitudesLocal bussinessSolicitudesLocal) {
-		this.tbSectorAguaFacadeLocal = tbSectorAguaFacadeLocal;
-		this.tbSectorCalidadAguaFacadeLocal = tbSectorCalidadAguaFacadeLocal;
-		this.tbSectorDesagueFacadeLocal = tbSectorDesagueFacadeLocal;
-		this.tbObjetoFacadeLocal = tbObjetoFacadeLocal;
-		this.servicioUsuario = servicioUsuario;
-		this.tbClienteDireccionFacadeLocal = tbClienteDireccionFacadeLocal;
-		this.tbCicloFacadeLocal = tbCicloFacadeLocal;
-		this.tbCicloMedicionFacadeLocal = tbCicloMedicionFacadeLocal;
-		this.tbSectorComercialFacadeLocal = tbSectorComercialFacadeLocal;
-		this.tbSectorOperacionalFacadeLocal = tbSectorOperacionalFacadeLocal;
-		this.tbGrupoFacadeLocal = tbGrupoFacadeLocal;
-		this.tbServicioFacadeLocal = tbServicioFacadeLocal;
-		this.tbManzanaFacadeLocal = tbManzanaFacadeLocal;
-		this.tbViaFacadeLocal = tbViaFacadeLocal;
-		this.tbZonaFacadeLocal = tbZonaFacadeLocal;
-		this.tbCiiuFacadeLocal = tbCiiuFacadeLocal;
-		this.tbRutaRepartoFacadeLocal = tbRutaRepartoFacadeLocal;
-		this.servicioParametros = servicioParametros;
-		this.bussinessSolicitudesLocal = bussinessSolicitudesLocal;
-	}
-	
+
+  private static final Logger verlog = LoggerFactory.getLogger(AdministrarTablasDAO.class);
+
+  private Transaction transaccion;
+
+  private DataSourceTransactionManager traComercial;
+
+  private DataSource dsComercial;
+
+  private final TbSectorAguaFacadeLocal tbSectorAguaFacadeLocal;
+
+  private final TbSectorCalidadAguaFacadeLocal tbSectorCalidadAguaFacadeLocal;
+
+  private final TbSectorDesagueFacadeLocal tbSectorDesagueFacadeLocal;
+
+  private final TbObjetoFacadeLocal tbObjetoFacadeLocal;
+
+  private final ServicioUsuario servicioUsuario;
+
+  private final TbClienteDireccionFacadeLocal tbClienteDireccionFacadeLocal;
+
+  private final TbCicloFacadeLocal tbCicloFacadeLocal;
+
+  private final TbCicloMedicionFacadeLocal tbCicloMedicionFacadeLocal;
+
+  private final TbSectorComercialFacadeLocal tbSectorComercialFacadeLocal;
+
+  private final TbSectorOperacionalFacadeLocal tbSectorOperacionalFacadeLocal;
+
+  private final TbGrupoFacadeLocal tbGrupoFacadeLocal;
+
+  private final TbServicioFacadeLocal tbServicioFacadeLocal;
+
+  private final TbManzanaFacadeLocal tbManzanaFacadeLocal;
+
+  private final TbViaFacadeLocal tbViaFacadeLocal;
+
+  private final TbZonaFacadeLocal tbZonaFacadeLocal;
+
+  private final TbCiiuFacadeLocal tbCiiuFacadeLocal;
+
+  private final TbRutaRepartoFacadeLocal tbRutaRepartoFacadeLocal;
+
+  private final ServicioParametros servicioParametros;
+
+  private final BussinessSolicitudesLocal bussinessSolicitudesLocal;
+
+  @Autowired
+  public AdministrarTablasDAO(TbSectorAguaFacadeLocal tbSectorAguaFacadeLocal,
+      TbSectorCalidadAguaFacadeLocal tbSectorCalidadAguaFacadeLocal,
+      TbSectorDesagueFacadeLocal tbSectorDesagueFacadeLocal,
+      TbObjetoFacadeLocal tbObjetoFacadeLocal, ServicioUsuario servicioUsuario,
+      TbClienteDireccionFacadeLocal tbClienteDireccionFacadeLocal,
+      TbCicloFacadeLocal tbCicloFacadeLocal, TbCicloMedicionFacadeLocal tbCicloMedicionFacadeLocal,
+      TbSectorComercialFacadeLocal tbSectorComercialFacadeLocal,
+      TbSectorOperacionalFacadeLocal tbSectorOperacionalFacadeLocal,
+      TbGrupoFacadeLocal tbGrupoFacadeLocal, TbServicioFacadeLocal tbServicioFacadeLocal,
+      TbManzanaFacadeLocal tbManzanaFacadeLocal, TbViaFacadeLocal tbViaFacadeLocal,
+      TbZonaFacadeLocal tbZonaFacadeLocal, TbCiiuFacadeLocal tbCiiuFacadeLocal,
+      TbRutaRepartoFacadeLocal tbRutaRepartoFacadeLocal, ServicioParametros servicioParametros,
+      BussinessSolicitudesLocal bussinessSolicitudesLocal) {
+    this.tbSectorAguaFacadeLocal = tbSectorAguaFacadeLocal;
+    this.tbSectorCalidadAguaFacadeLocal = tbSectorCalidadAguaFacadeLocal;
+    this.tbSectorDesagueFacadeLocal = tbSectorDesagueFacadeLocal;
+    this.tbObjetoFacadeLocal = tbObjetoFacadeLocal;
+    this.servicioUsuario = servicioUsuario;
+    this.tbClienteDireccionFacadeLocal = tbClienteDireccionFacadeLocal;
+    this.tbCicloFacadeLocal = tbCicloFacadeLocal;
+    this.tbCicloMedicionFacadeLocal = tbCicloMedicionFacadeLocal;
+    this.tbSectorComercialFacadeLocal = tbSectorComercialFacadeLocal;
+    this.tbSectorOperacionalFacadeLocal = tbSectorOperacionalFacadeLocal;
+    this.tbGrupoFacadeLocal = tbGrupoFacadeLocal;
+    this.tbServicioFacadeLocal = tbServicioFacadeLocal;
+    this.tbManzanaFacadeLocal = tbManzanaFacadeLocal;
+    this.tbViaFacadeLocal = tbViaFacadeLocal;
+    this.tbZonaFacadeLocal = tbZonaFacadeLocal;
+    this.tbCiiuFacadeLocal = tbCiiuFacadeLocal;
+    this.tbRutaRepartoFacadeLocal = tbRutaRepartoFacadeLocal;
+    this.servicioParametros = servicioParametros;
+    this.bussinessSolicitudesLocal = bussinessSolicitudesLocal;
+  }
+
   @Override
   public String guardarCliente(Session sesion, TbCliente tbCliente,
       TbClienteDireccion tbClienteDireccion, TbSuministro tbSuministro) throws Exception {
@@ -171,14 +171,15 @@ public class AdministrarTablasDAO implements AdministrarTablasDAOLocal {
 
       }
       if (tbCliente != null) {
-        Long idCorrCliente = sesion.createNativeQuery(
-            "SELECT nextval('tb_cliente_id_corr_cliente_seq')", Long.class).getSingleResult();
+        Long idCorrCliente =
+            sesion.createNativeQuery("SELECT nextval('tb_cliente_id_corr_cliente_seq')", Long.class)
+                .getSingleResult();
 
         tbCliente.setIdCorrCliente(idCorrCliente);
         tbCliente.setFechaRegistro(new Fecha().getDate());
         tbCliente.setIdUsuarioRegistro(servicioUsuario.getIdUsuarioLogueadoTipoPlataforma());
-        tbCliente.setNombreUsuarioRegistro(
-            servicioUsuario.getUsuarioPlataforma().getNombreCalculado());
+        tbCliente
+            .setNombreUsuarioRegistro(servicioUsuario.getUsuarioPlataforma().getNombreCalculado());
         tbCliente.setTbClienteDireccion(tbClienteDireccion);
 
         sesion.persist(tbCliente);
@@ -214,13 +215,14 @@ public class AdministrarTablasDAO implements AdministrarTablasDAOLocal {
 
       }
       if (tbCliente != null) {
-        Long idCorrCliente = tbCliente.getIdCorrCliente() == null ? sesion.createQuery(
-            "SELECT nextval('tb_cliente_id_corr_cliente_seq')", Long.class).uniqueResult()
+        Long idCorrCliente = tbCliente.getIdCorrCliente() == null
+            ? sesion.createQuery("SELECT nextval('tb_cliente_id_corr_cliente_seq')", Long.class)
+                .uniqueResult()
             : tbCliente.getIdCorrCliente();
         tbCliente.setIdCorrCliente(idCorrCliente);
         tbCliente.setTbClienteDireccion(tbClienteDireccion);
         tbCliente.setFechaActualizacion(Calendar.getInstance().getTime());
-        /*Actualizar el nombre del cliente en tbsuministro*/
+        /* Actualizar el nombre del cliente en tbsuministro */
         Collection<TbSuministroTitular> listSumTit = tbCliente.getTbSuministroTitularCollection();
         if (listSumTit != null && !listSumTit.isEmpty()) {
           for (TbSuministroTitular st : listSumTit) {
@@ -229,13 +231,30 @@ public class AdministrarTablasDAO implements AdministrarTablasDAOLocal {
               TbSuministro tbSuministro2 = st.getTbSuministro();
               tbSuministro2.setNombreTitularSuministro(tbCliente.getNombreCompleto());
               registrarComportamientoComercial(sesion, st, tbCliente);
-              if (tbSuministro != null && tbSuministro2.getNumInscripcion().equals(
-                  tbSuministro.getNumInscripcion())) { // para evitar el: a different object with the same identifier value was already associated with the session: [comercial.entity.TbSuministro#10002898]
+              if (tbSuministro != null
+                  && tbSuministro2.getNumInscripcion().equals(tbSuministro.getNumInscripcion())) { // para
+                                                                                                   // evitar
+                                                                                                   // el:
+                                                                                                   // a
+                                                                                                   // different
+                                                                                                   // object
+                                                                                                   // with
+                                                                                                   // the
+                                                                                                   // same
+                                                                                                   // identifier
+                                                                                                   // value
+                                                                                                   // was
+                                                                                                   // already
+                                                                                                   // associated
+                                                                                                   // with
+                                                                                                   // the
+                                                                                                   // session:
+                                                                                                   // [comercial.entity.TbSuministro#10002898]
                 System.out.println("AA");
-                tbSuministro2.setIdTipoActividadNoDomesticaT(
-                    tbSuministro.getIdTipoActividadNoDomesticaT());
-                tbSuministro2.setNombreActividadNoDomestica(
-                    tbSuministro.getNombreActividadNoDomestica());
+                tbSuministro2
+                    .setIdTipoActividadNoDomesticaT(tbSuministro.getIdTipoActividadNoDomesticaT());
+                tbSuministro2
+                    .setNombreActividadNoDomestica(tbSuministro.getNombreActividadNoDomestica());
                 tbSuministro = tbSuministro2;
               }
             }
@@ -266,8 +285,7 @@ public class AdministrarTablasDAO implements AdministrarTablasDAOLocal {
   public TbCliente buscarCliente(Session sesion, TbClientePK tbClientePK) throws RuntimeException {
     try {
       String hql = "FROM TbCliente c JOIN FETCH c.tbClienteDireccion WHERE c.tbClientePK = :pk";
-      return sesion.createQuery(hql, TbCliente.class)
-          .setParameter("pk", tbClientePK)
+      return sesion.createQuery(hql, TbCliente.class).setParameter("pk", tbClientePK)
           .uniqueResult();
     } catch (RuntimeException e) {
       verlog.warn("AdministrarTablasDAO-------->" + e.getMessage(), e);
@@ -305,8 +323,8 @@ public class AdministrarTablasDAO implements AdministrarTablasDAOLocal {
             TbCliente.class).setParameter(0, "%" + nombre_cliente.trim() + "%").getResultList();
       } else {
         lista = sesion.createQuery(
-                "FROM TbCliente as o join fetch o.tbClienteDireccion as d where o.tbClientePK.idCliente like ? and o.tbClientePK.idTipoDocumentoT = ?",
-                TbCliente.class).setParameter(0, id_cliente).setParameter(1, id_tipo_documento_t)
+            "FROM TbCliente as o join fetch o.tbClienteDireccion as d where o.tbClientePK.idCliente like ? and o.tbClientePK.idTipoDocumentoT = ?",
+            TbCliente.class).setParameter(0, id_cliente).setParameter(1, id_tipo_documento_t)
             .getResultList();
       }
     } catch (Exception e) {
@@ -348,10 +366,9 @@ public class AdministrarTablasDAO implements AdministrarTablasDAOLocal {
         WHERE c.tbCicloPK.idProvinciaCiclo = :provincia
         AND c.tbCicloPK.idDistritoCiclo = :distrito
         """;
-    Integer maxId = s.createQuery(hql, Integer.class)
-        .setParameter("provincia", tbCicloPK.getIdProvinciaCiclo())
-        .setParameter("distrito", tbCicloPK.getIdDistritoCiclo())
-        .uniqueResult();
+    Integer maxId =
+        s.createQuery(hql, Integer.class).setParameter("provincia", tbCicloPK.getIdProvinciaCiclo())
+            .setParameter("distrito", tbCicloPK.getIdDistritoCiclo()).uniqueResult();
     return (maxId != null ? maxId + 1 : 1);
   }
 
@@ -855,7 +872,7 @@ public class AdministrarTablasDAO implements AdministrarTablasDAOLocal {
     Integer cant = 0;
     try {
       cant = s.createNativeQuery(
-              "select count(*) from tb_secuencia_reparto where id_corr_ruta_reparto=?", Integer.class)
+          "select count(*) from tb_secuencia_reparto where id_corr_ruta_reparto=?", Integer.class)
           .setParameter(0, numCorreRutaReparto).getSingleResult();
     } catch (Exception e) {
       verlog.warn("EXCEPTION", e);
@@ -869,11 +886,11 @@ public class AdministrarTablasDAO implements AdministrarTablasDAOLocal {
       int id_sector_comercial) {
     int num = 0;
     num = s.createNativeQuery(
-            "select count(*) from tb_sector_comercial where id_provincia=? and id_distrito=? and id_sector_comercial=?", Integer.class)
-        .setParameter(0, id_provincia).setParameter(1, id_distrito)
+        "select count(*) from tb_sector_comercial where id_provincia=? and id_distrito=? and id_sector_comercial=?",
+        Integer.class).setParameter(0, id_provincia).setParameter(1, id_distrito)
         .setParameter(2, id_sector_comercial).getSingleResult();
     verlog.debug("sec encontrados{}", num);
-    return (num > 0);//significa que no existe combinacion provincia,distrito,sector,mzn
+    return (num > 0);// significa que no existe combinacion provincia,distrito,sector,mzn
   }
 
   @Override
@@ -881,9 +898,9 @@ public class AdministrarTablasDAO implements AdministrarTablasDAOLocal {
       int id_sector_comercial, int id_manzana) {
     int num = 0;
     num = s.createNativeQuery(
-            "select count(*) from tb_manzana where id_provincia=? and id_distrito=? and id_sector_comercial=? and id_manzana=?", Integer.class)
-        .setParameter(0, id_provincia).setParameter(1, id_distrito).setParameter(2, id_sector_comercial)
-        .setParameter(3, id_manzana).getSingleResult();
+        "select count(*) from tb_manzana where id_provincia=? and id_distrito=? and id_sector_comercial=? and id_manzana=?",
+        Integer.class).setParameter(0, id_provincia).setParameter(1, id_distrito)
+        .setParameter(2, id_sector_comercial).setParameter(3, id_manzana).getSingleResult();
     verlog.debug("mzn encontrados{}", num);
     return (num > 0);
   }
@@ -922,18 +939,18 @@ public class AdministrarTablasDAO implements AdministrarTablasDAOLocal {
 
   private void registrarComportamientoComercial(Session s, TbSuministroTitular tbSuministroTitular,
       TbCliente tbCliente) {
-    Parametro parametro = Parametro.getTipoDocumento(
-        tbCliente.getTbClientePK().getIdTipoDocumentoT());
-    boolean clienteIngresadoPorOficinaVirtual = Boolean.TRUE.equals(
-        tbCliente.getFlagActualizadoPorOv());
+    Parametro parametro =
+        Parametro.getTipoDocumento(tbCliente.getTbClientePK().getIdTipoDocumentoT());
+    boolean clienteIngresadoPorOficinaVirtual =
+        Boolean.TRUE.equals(tbCliente.getFlagActualizadoPorOv());
     System.out.println("clienteIngresadoPorOficinaVirtual: " + clienteIngresadoPorOficinaVirtual);
     String dniUsuario = servicioUsuario.getDniUsuarioPlataforma();
-    String descripcion =
-        clienteIngresadoPorOficinaVirtual ? "SE ACTUALIZÓ DATOS DEL " + parametro.getDescripcion()
-            + " Nro " + tbCliente.getTbClientePK().getIdCliente() + ", MEDIANTE LA OFICINA VIRTUAL"
-            : "SE ACTUALIZÓ DATOS DEL " + parametro.getDescripcion() + " Nro "
-                + tbCliente.getTbClientePK().getIdCliente() + ", POR USUARIO " + dniUsuario + " - "
-                + servicioUsuario.getUsuarioLogueadoPlataforma();
+    String descripcion = clienteIngresadoPorOficinaVirtual
+        ? "SE ACTUALIZÓ DATOS DEL " + parametro.getDescripcion() + " Nro "
+            + tbCliente.getTbClientePK().getIdCliente() + ", MEDIANTE LA OFICINA VIRTUAL"
+        : "SE ACTUALIZÓ DATOS DEL " + parametro.getDescripcion() + " Nro "
+            + tbCliente.getTbClientePK().getIdCliente() + ", POR USUARIO " + dniUsuario + " - "
+            + servicioUsuario.getUsuarioLogueadoPlataforma();
     if (parametro == null) {
       throw new ExceptionComercial("TIPO DE DOCUMENTO NO ENCONTRADO");
     }
@@ -941,7 +958,8 @@ public class AdministrarTablasDAO implements AdministrarTablasDAOLocal {
     comportamientoComercial.setDescripcion(descripcion);
     comportamientoComercial.setFechaProceso(Calendar.getInstance().getTime());
     comportamientoComercial.setIdTipoAnexo(clienteIngresadoPorOficinaVirtual
-        ? Parametro.IdAnexo_CAMBIO_DATOS_TITULAR_SUMINISTRO_POR_ACTUALIZACION_OFICINA_VIRTUAL.getVal()
+        ? Parametro.IdAnexo_CAMBIO_DATOS_TITULAR_SUMINISTRO_POR_ACTUALIZACION_OFICINA_VIRTUAL
+            .getVal()
         : Parametro.IdAnexo_CAMBIO_DATOS_TITULAR_SUMINISTRO_OCURRENCIA.getVal());
     comportamientoComercial.setNumAnexo(dniUsuario);
     comportamientoComercial.setTbSuministro(tbSuministroTitular.getTbSuministro());
@@ -958,8 +976,8 @@ public class AdministrarTablasDAO implements AdministrarTablasDAOLocal {
       tbClienteOficinaVirtual.setIdCorrClienteOficinaVirtual(idCorrClienteOficinaVirtual);
       s.persist(tbClienteOficinaVirtual);
       s.flush();
-      long tiempoEsperaConfirmar = Long.parseLong(servicioParametros.getParametro(
-          "MAX_MINUTOS_CONFIRMAR_REGISTRO_CLIENTE_OFICINA_VIRTUAL"));
+      long tiempoEsperaConfirmar = Long.parseLong(servicioParametros
+          .getParametro("MAX_MINUTOS_CONFIRMAR_REGISTRO_CLIENTE_OFICINA_VIRTUAL"));
       System.out.println("===========================");
       System.out.println("tiempoEsperaConfirmar: " + tiempoEsperaConfirmar);
       anularRegistroClienteOficinaVirtualNoSeConfirmo(idCorrClienteOficinaVirtual,
@@ -981,11 +999,10 @@ public class AdministrarTablasDAO implements AdministrarTablasDAOLocal {
     ses.schedule(new Runnable() {
       @Override
       public void run() {
-        System.out.println(
-            "fecha_programada_anulacion_regisro_cliente_oficina_virtual: " + new Date()
-                + " / id_registro_cliente_a_anular: " + idCorrClienteOficinaVirtual);
-        bussinessSolicitudesLocal.anularRegistroClienteOficinaVirtualNoConfirmado(
-            idCorrClienteOficinaVirtual);
+        System.out.println("fecha_programada_anulacion_regisro_cliente_oficina_virtual: "
+            + new Date() + " / id_registro_cliente_a_anular: " + idCorrClienteOficinaVirtual);
+        bussinessSolicitudesLocal
+            .anularRegistroClienteOficinaVirtualNoConfirmado(idCorrClienteOficinaVirtual);
       }
     }, (tiempo), TimeUnit.MINUTES);
     ses.shutdown();

@@ -1,7 +1,3 @@
-/*
- * To change this template, choose Tools | Templates
- * and open the template in the editor.
- */
 package pojo;
 
 import java.io.Serializable;
@@ -19,23 +15,24 @@ import jakarta.persistence.SqlResultSetMapping;
  * @author JACOSTA
  */
 @Entity
-@NamedNativeQuery(name = "TablaTemporal.CreaTablaTemp", query = "select * from creaTabla( ?,?,?);", resultSetMapping = "mappingCreaTabla")
-@SqlResultSetMapping(name = "mappingCreaTabla", entities = { @EntityResult(entityClass = TablaTemporal.class, fields = {
-		@FieldResult(name = "confirma", column = "confirma") }) })
+@NamedNativeQuery(name = "TablaTemporal.CreaTablaTemp", query = "select * from creaTabla(:username, :ip, :getHost);",
+    resultSetMapping = "mappingCreaTabla")
+@SqlResultSetMapping(name = "mappingCreaTabla",
+    entities = {@EntityResult(entityClass = TablaTemporal.class,
+        fields = {@FieldResult(name = "confirma", column = "confirma")})})
 public class TablaTemporal implements Serializable {
 
-	public TablaTemporal() {
-	}
+  public TablaTemporal() {}
 
-	public Integer getConfirma() {
-		return confirma;
-	}
+  public Integer getConfirma() {
+    return confirma;
+  }
 
-	public void setConfirma(Integer confirma) {
-		this.confirma = confirma;
-	}
+  public void setConfirma(Integer confirma) {
+    this.confirma = confirma;
+  }
 
-	@Id
-	@GeneratedValue
-	private Integer confirma;
+  @Id
+  @GeneratedValue
+  private Integer confirma;
 }
