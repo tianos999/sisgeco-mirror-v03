@@ -97,7 +97,7 @@ public class ConsultaCASDAO implements ConsultaCASDAOLocal{
         List<TableBeanBinding_ImpedimentosPermanentesSuministro> lista = null;
         lista = s.createNamedQuery(
                 "TableBeanBinding_ImpedimentosPermanentesSuministro.getImpedimentosPermanentesSuministro", TableBeanBinding_ImpedimentosPermanentesSuministro.class)
-            .setParameter(0, numInscripcion)
+            .setParameter("numInscripcion", numInscripcion)
             .getResultList();
         return lista;
     }

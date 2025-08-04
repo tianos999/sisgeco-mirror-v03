@@ -87,8 +87,9 @@ public class AdministrarPredioDAO implements AdministrarPredioDAOLocal {
       tx.begin();
       TablaTemporal tablaTemporal =
           s.createNamedQuery("TablaTemporal.CreaTablaTemp", TablaTemporal.class)
-              .setParameter(0, var01).setParameter(1, PropiedadesSistema.getIp())
-              .setParameter(2, PropiedadesSistema.getHost()).uniqueResult();
+              .setParameter("username", var01)
+              .setParameter("ip", PropiedadesSistema.getIp())
+              .setParameter("host", PropiedadesSistema.getHost()).uniqueResult();
 
       s.persist(tbPredio);
       s.flush();// para obtener la secuencia
@@ -135,15 +136,17 @@ public class AdministrarPredioDAO implements AdministrarPredioDAOLocal {
     tx.begin();
     Long numPredio = null;
     try {
+      
+      String username = SecurityContextHolder.getContext().getAuthentication() != null
+          ? ((UserDetails) SecurityContextHolder.getContext().getAuthentication()
+              .getPrincipal()).getUsername()
+          : "TestPrueba";
+      
       TablaTemporal tablaTemporal =
           s.createNamedQuery("TablaTemporal.CreaTablaTemp", TablaTemporal.class)
-              .setParameter(0,
-                  SecurityContextHolder.getContext().getAuthentication() != null
-                      ? ((UserDetails) SecurityContextHolder.getContext().getAuthentication()
-                          .getPrincipal()).getUsername()
-                      : "TestPrueba")
-              .setParameter(1, PropiedadesSistema.getIp())
-              .setParameter(2, PropiedadesSistema.getHost()).uniqueResult();
+              .setParameter("username", username)
+              .setParameter("ip", PropiedadesSistema.getIp())
+              .setParameter("host", PropiedadesSistema.getHost()).uniqueResult();
 
       s.persist(tbPredio);
       s.flush();// para obtener la secuencia
@@ -251,9 +254,13 @@ public class AdministrarPredioDAO implements AdministrarPredioDAOLocal {
       Query<ca_TableBeanBinding_Predios_x_ViaZona> consulta = s
           .createNamedQuery("ca_TableBeanBinding_Predios_x_ViaZona.getPredios_x_ViaZona",
               ca_TableBeanBinding_Predios_x_ViaZona.class)
-          .setParameter(0, id_provincia).setParameter(1, id_distrito).setParameter(2, num_via)
-          .setParameter(3, num_zona).setParameter(4, id_manzana).setParameter(5, id_lote)
-          .setParameter(6, id_subLote);
+          .setParameter("id_provincia", id_provincia)
+          .setParameter("id_distrito", id_distrito)
+          .setParameter("num_via", num_via)
+          .setParameter("num_zona", num_zona)
+          .setParameter("id_manzana", id_manzana)
+          .setParameter("id_lote", id_lote)
+          .setParameter("id_subLote", id_subLote);
 
       if (consulta.list() != null) {
         lista = consulta.list();
@@ -274,9 +281,13 @@ public class AdministrarPredioDAO implements AdministrarPredioDAOLocal {
       Query<ca_TableBeanBinding_Predios_x_ViaZona> consulta = s
           .createNamedQuery("ca_TableBeanBinding_Predios_x_ViaZona.getTodosPredios_Direccion",
               ca_TableBeanBinding_Predios_x_ViaZona.class)
-          .setParameter(0, id_provincia).setParameter(1, id_distrito).setParameter(2, num_via)
-          .setParameter(3, num_zona).setParameter(4, id_manzana).setParameter(5, id_lote)
-          .setParameter(6, id_subLote);
+          .setParameter("id_provincia", id_provincia)
+          .setParameter("id_distrito", id_distrito)
+          .setParameter("num_via", num_via)
+          .setParameter("num_zona", num_zona)
+          .setParameter("id_manzana", id_manzana)
+          .setParameter("id_lote", id_lote)
+          .setParameter("id_subLote", id_subLote);
 
       if (consulta.list() != null) {
         lista = consulta.list();
@@ -296,8 +307,11 @@ public class AdministrarPredioDAO implements AdministrarPredioDAOLocal {
       Query<ca_TableBeanBinding_Predio_lote> consulta = s
           .createNamedQuery("ca_TableBeanBinding_Predio_lote.getPredios_lote",
               ca_TableBeanBinding_Predio_lote.class)
-          .setParameter(0, id_provincia).setParameter(1, id_distrito).setParameter(2, id_sector)
-          .setParameter(3, id_manzana).setParameter(4, id_lote);
+          .setParameter("id_provincia", id_provincia)
+          .setParameter("id_distrito", id_distrito)
+          .setParameter("id_sector", id_sector)
+          .setParameter("id_manzana", id_manzana)
+          .setParameter("id_lote", id_lote);
 
       if (consulta.list() != null) {
         lista = consulta.list();
@@ -435,15 +449,17 @@ public class AdministrarPredioDAO implements AdministrarPredioDAOLocal {
     try {
       tx = s.beginTransaction();
       tx.begin();
+      
+      String username = SecurityContextHolder.getContext().getAuthentication() != null
+          ? ((UserDetails) SecurityContextHolder.getContext().getAuthentication()
+              .getPrincipal()).getUsername()
+          : "TestPrueba";
+      
       TablaTemporal tablaTemporal =
           s.createNamedQuery("TablaTemporal.CreaTablaTemp", TablaTemporal.class)
-              .setParameter(0,
-                  SecurityContextHolder.getContext().getAuthentication() != null
-                      ? ((UserDetails) SecurityContextHolder.getContext().getAuthentication()
-                          .getPrincipal()).getUsername()
-                      : "TestPrueba")
-              .setParameter(1, PropiedadesSistema.getIp())
-              .setParameter(2, PropiedadesSistema.getHost()).uniqueResult();
+              .setParameter("username", username)
+              .setParameter("ip", PropiedadesSistema.getIp())
+              .setParameter("host", PropiedadesSistema.getHost()).uniqueResult();
 
       s.merge(tbPredio);
       s.flush();
@@ -473,7 +489,7 @@ public class AdministrarPredioDAO implements AdministrarPredioDAOLocal {
     try {
       Query<ca_FactibilidadToPredio> consulta =
           s.createNamedQuery("ca_FactibilidadToPredio.getdatosFactToPredio",
-              ca_FactibilidadToPredio.class).setParameter(0, numFactibilidad);
+              ca_FactibilidadToPredio.class).setParameter("numFactibilidad", numFactibilidad);
 
       if (consulta.list() != null) {
         lista = consulta.uniqueResult();
@@ -517,7 +533,7 @@ public class AdministrarPredioDAO implements AdministrarPredioDAOLocal {
     try {
       Query<TableBeanBinding_Predio> query =
           s.createNamedQuery("TableBeanBinding_Predio.getPredio", TableBeanBinding_Predio.class)
-              .setParameter(0, numPredio);
+              .setParameter("numPredio", numPredio);
 
       tbbp = query.uniqueResult() == null ? null : query.uniqueResult();
     } catch (Exception ex) {
@@ -534,7 +550,7 @@ public class AdministrarPredioDAO implements AdministrarPredioDAOLocal {
     try {
       Query<TableBeanBinding_PredioTitular> query =
           s.createNamedQuery("TableBeanBinding_PredioTitular.getPredioTitular",
-              TableBeanBinding_PredioTitular.class).setParameter(0, numPredio);
+              TableBeanBinding_PredioTitular.class).setParameter("numPredio", numPredio);
 
       tbbp = query == null ? null : query.uniqueResult();
     } catch (Exception e) {

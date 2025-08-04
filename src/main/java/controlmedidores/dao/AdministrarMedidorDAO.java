@@ -169,7 +169,7 @@ public class AdministrarMedidorDAO implements AdministrarMedidorDAOLocal {
         """;
 
     listMantenimiento = session.createNamedQuery(hql, TbMantenimiento.class)
-        .setParameter("tbMovimientoMedidor.numMovimiento", numMovimiento).list();
+        .setParameter("numMovimiento", numMovimiento).list();
 
     return listMantenimiento;
   }
@@ -182,11 +182,11 @@ public class AdministrarMedidorDAO implements AdministrarMedidorDAOLocal {
 
       String hql = """
           	FROM TbPruebaContrastacion
-          	WHERE tbMovimientoMedidor.numMovimiento = :tbMovimientoMedidor.numMovimiento
+          	WHERE tbMovimientoMedidor.numMovimiento = :numMovimiento
           """;
 
       listaPruebaContrastacions = session.createNamedQuery(hql, TbPruebaContrastacion.class)
-          .setParameter("tbMovimientoMedidor.numMovimiento", numMovimiento).list();
+          .setParameter("numMovimiento", numMovimiento).list();
 
     } catch (Exception r) {
       throw r;
@@ -621,12 +621,12 @@ public class AdministrarMedidorDAO implements AdministrarMedidorDAOLocal {
 
     String hql = """
         	FROM TbMedidoresInoperativos
-        	WHERE tbMedidor.idMedidor = :tbMedidor.idMedidor
+        	WHERE tbMedidor.idMedidor = :idMedidor
         """;
 
     tbMedidoresIno =
         (TbMedidoresInoperativos) session.createNamedQuery(hql, TbMedidoresInoperativos.class)
-            .setParameter("tbMedidor.idMedidor", idMedidor).uniqueResult();
+            .setParameter("idMedidor", idMedidor).uniqueResult();
 
     return tbMedidoresIno;
   }
@@ -881,7 +881,6 @@ public class AdministrarMedidorDAO implements AdministrarMedidorDAOLocal {
             .setParameter("idMedidor", idMedidor).uniqueResult();
 
     if (tbVerificacionMedidor != null) {
-      System.out.println("|||||||||||||||||||ssssssss||||||||||||||||");
       toVerificacionMedidor = new TO_VerificacionMedidor();
       toVerificacionMedidor
           .setIdCorrVerificacionInicial(tbVerificacionMedidor.getIdCorrVerificacionInicial());
@@ -1123,7 +1122,8 @@ public class AdministrarMedidorDAO implements AdministrarMedidorDAOLocal {
         """;
 
     objectMedidorAsignado =
-        s.createNamedQuery(sql).setParameter("numSuministroAnterior", numSuministroAnterior)
+        s.createNamedQuery(sql)
+            .setParameter("numSuministroAnterior", numSuministroAnterior)
             .setParameter("idMedidorPasar", idMedidorPasar)
             .setParameter("numSuministroNeo", numSuministroNeo)
             .setParameter("dniOperadorSistema", dniOperadorSistema).uniqueResult();

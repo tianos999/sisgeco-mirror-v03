@@ -26,7 +26,7 @@ public class TbObjetoFacade extends AbstractFacade<TbObjetoTipo> implements TbOb
     try {
       Query<ca_TableBeanBinding_ObjetoTipo> q = s.createNamedQuery(
           "ca_TableBeanBinding_ObjetoTipo.getSituacionConexion",
-          ca_TableBeanBinding_ObjetoTipo.class).setParameter(0, nombreColumna);
+          ca_TableBeanBinding_ObjetoTipo.class).setParameter("nombreColumna", nombreColumna);
       return q.list();
     } catch (Exception e) {
       throw new Exception("ERROR****: AL CARGAR EJECUCIONES POR DIAMETRO: " + e.getMessage(), e);

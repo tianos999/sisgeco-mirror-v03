@@ -331,16 +331,16 @@ public class BeanBindingCASBusiness implements BeanBindingCASBusinessLocal{
         try {
             s = Sesion.getSesionComercial();
             lista = s.createNamedQuery("DetalleSeguimientoCargaTrabajo.getDetallesSegCargaTrabajo", DetalleSeguimientoCargaTrabajo.class)
-                    .setParameter(0, idProvincia)
-                    .setParameter(1, idDistrito)
-                    .setParameter(2, idCiclo)
-                    .setParameter(3, idAreaT)
-                    .setParameter(4, idTipoAccion, StandardBasicTypes.INTEGER)
-                    .setParameter(5, fecha)
-                    .setParameter(6, flagEjecutadas, StandardBasicTypes.BOOLEAN)
-                    .setParameter(7, flagReportadas, StandardBasicTypes.BOOLEAN)
-                    .setParameter(8, flagEnviadas, StandardBasicTypes.BOOLEAN)
-                    .setParameter(9, flagAnuladas, StandardBasicTypes.BOOLEAN)
+                    .setParameter("idProvincia", idProvincia)
+                    .setParameter("idDistrito", idDistrito)
+                    .setParameter("idCiclo", idCiclo)
+                    .setParameter("idAreaT", idAreaT)
+                    .setParameter("idTipoAccion", idTipoAccion, StandardBasicTypes.INTEGER)
+                    .setParameter("fechaSes", fecha)
+                    .setParameter("flagEjecutadas", flagEjecutadas, StandardBasicTypes.BOOLEAN)
+                    .setParameter("flagReportadas", flagReportadas, StandardBasicTypes.BOOLEAN)
+                    .setParameter("flagEnviadas", flagEnviadas, StandardBasicTypes.BOOLEAN)
+                    .setParameter("flagAnuladas", flagAnuladas, StandardBasicTypes.BOOLEAN)
                     .list();
         } finally{
             Sesion.cerrarSession(s);

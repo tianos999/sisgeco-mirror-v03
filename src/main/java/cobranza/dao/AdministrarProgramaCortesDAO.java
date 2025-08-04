@@ -142,22 +142,22 @@ public class AdministrarProgramaCortesDAO implements AdministrarProgramaCortesDA
       lista = s.createNamedQuery(
               "TableBeanBinding_PrevioProgramaCortes.consultarPrevioProgramaCortesSimple",
               TableBeanBinding_PrevioProgramaCortes.class)
-          .setParameter(0, anio)
-          .setParameter(1, mes)
-          .setParameter(2, id_provincia)
-          .setParameter(3, id_distrito)
-          .setParameter(4, id_ciclo)
-          .setParameter(5, id_sector)
-          .setParameter(6, cadenaIdZonas)
-          .setParameter(7, cadenaIdCategorias)
-          .setParameter(8, new Fecha().getDate())
-          .setParameter(9, flagPorRangoDeuda)
-          .setParameter(10, rgInferior)
-          .setParameter(11, rgSuperior)
-          .setParameter(12, opcionNumMeses)
-          .setParameter(13, numMeses)
-          .setParameter(14, cantidadCortes)
-          .setParameter(15, soloSuministrosConConvenio)
+          .setParameter("anio", anio)
+          .setParameter("mes", mes)
+          .setParameter("id_provincia", id_provincia)
+          .setParameter("id_distrito", id_distrito)
+          .setParameter("id_ciclo", id_ciclo)
+          .setParameter("id_sector", id_sector)
+          .setParameter("cadenaIdZonas", cadenaIdZonas)
+          .setParameter("cadenaIdCategorias", cadenaIdCategorias)
+          .setParameter("fechaSes", new Fecha().getDate())
+          .setParameter("flagPorRangoDeuda", flagPorRangoDeuda)
+          .setParameter("rgInferior", rgInferior)
+          .setParameter("rgSuperior", rgSuperior)
+          .setParameter("opcionNumMeses", opcionNumMeses)
+          .setParameter("numMeses", numMeses)
+          .setParameter("cantidadCortes", cantidadCortes)
+          .setParameter("soloSuministrosConConvenio", soloSuministrosConConvenio)
           .getResultList();
     } finally {
       Sesion.cerrarSession(s);
@@ -184,7 +184,7 @@ public class AdministrarProgramaCortesDAO implements AdministrarProgramaCortesDA
   public List<ProgramaCorteDetalle> buscarProgramaCorteDetalleVigenteXSuministro(Session s,
       long numSuministro) {
     return s.createNamedQuery("ProgramaCorteDetalle.spBuscarDetalleProgramaCorte", ProgramaCorteDetalle.class)
-        .setParameter(0, numSuministro).getResultList();
+        .setParameter("numSuministro", numSuministro).getResultList();
   }
 
   @Override
@@ -201,21 +201,21 @@ public class AdministrarProgramaCortesDAO implements AdministrarProgramaCortesDA
           (rangoSuperior == null) ? BigDecimal.ZERO : new BigDecimal(rangoSuperior.toString());
       lista = s.createNamedQuery(
               "TableBeanBinding_PrevioProgramaCortes.consultarPrevioProgramaCortesDrastico", TableBeanBinding_PrevioProgramaCortes.class)
-          .setParameter(0, anio)
-          .setParameter(1, mes)
-          .setParameter(2, id_provincia)
-          .setParameter(3, id_distrito)
-          .setParameter(4, id_ciclo)
-          .setParameter(5, id_sector)
-          .setParameter(6, cadenaIdZonas)
-          .setParameter(7, cadenaIdCategorias)
-          .setParameter(8, new Fecha().getDate())
-          .setParameter(9, flagPorRangoDeuda)
-          .setParameter(10, rgInferior)
-          .setParameter(11, rgSuperior)
-          .setParameter(12, opcionNumMeses)
-          .setParameter(13, numMeses)
-          .setParameter(14, cantidadCortes)
+          .setParameter("anio", anio)
+          .setParameter("mes", mes)
+          .setParameter("id_provincia", id_provincia)
+          .setParameter("id_distrito", id_distrito)
+          .setParameter("id_ciclo", id_ciclo)
+          .setParameter("id_sector", id_sector)
+          .setParameter("cadenaIdZonas", cadenaIdZonas)
+          .setParameter("cadenaIdCategorias", cadenaIdCategorias)
+          .setParameter("fechaSes", new Fecha().getDate())
+          .setParameter("flagPorRangoDeuda", flagPorRangoDeuda)
+          .setParameter("rgInferior", rgInferior)
+          .setParameter("rgSuperior", rgSuperior)
+          .setParameter("opcionNumMeses", opcionNumMeses)
+          .setParameter("numMeses", numMeses)
+          .setParameter("cantidadCortes", cantidadCortes)
           .getResultList();
     } finally {
       Sesion.cerrarSession(s);
@@ -273,21 +273,21 @@ public class AdministrarProgramaCortesDAO implements AdministrarProgramaCortesDA
           (rangoSuperior == null) ? BigDecimal.ZERO : new BigDecimal(rangoSuperior.toString());
       lista = s.createNamedQuery(
               "TableBeanBinding_PrevioProgramaCortes.consultarPrevioProgramaCortesDesague", TableBeanBinding_PrevioProgramaCortes.class)
-          .setParameter(0, anio)
-          .setParameter(1, mes)
-          .setParameter(2, id_provincia)
-          .setParameter(3, id_distrito)
-          .setParameter(4, id_ciclo)
-          .setParameter(5, id_sector)
-          .setParameter(6, cadenaIdZonas)
-          .setParameter(7, cadenaIdCategorias)
-          .setParameter(8, new Fecha().getDate())
-          .setParameter(9, flagPorRangoDeuda)
-          .setParameter(10, rgInferior)
-          .setParameter(11, rgSuperior)
-          .setParameter(12, opcionNumMeses)
-          .setParameter(13, numMeses)
-          .setParameter(14, cantidadCortes)
+          .setParameter("anio", anio)
+          .setParameter("mes", mes)
+          .setParameter("id_provincia", id_provincia)
+          .setParameter("id_distrito", id_distrito)
+          .setParameter("id_ciclo", id_ciclo)
+          .setParameter("id_sector", id_sector)
+          .setParameter("cadenaIdZonas", cadenaIdZonas)
+          .setParameter("cadenaIdCategorias", cadenaIdCategorias)
+          .setParameter("fechaSes", new Fecha().getDate())
+          .setParameter("flagPorRangoDeuda", flagPorRangoDeuda)
+          .setParameter("rgInferior", rgInferior)
+          .setParameter("rgSuperior", rgSuperior)
+          .setParameter("rgSuperior", opcionNumMeses)
+          .setParameter("numMeses", numMeses)
+          .setParameter("cantidadCortes", cantidadCortes)
           .getResultList();
     } finally {
       Sesion.cerrarSession(s);
@@ -343,21 +343,17 @@ public class AdministrarProgramaCortesDAO implements AdministrarProgramaCortesDA
 
       lista = s.createNamedQuery(
               "TableBeanBinding_PrevioProgramaCortes.consultarPrevioProgramaLevantamientoAgua", TableBeanBinding_PrevioProgramaCortes.class)
-          .setParameter(0, anio)
-          .setParameter(1, mes)
-          .setParameter(2, id_provincia)
-          .setParameter(3, id_distrito)
-          .setParameter(4, id_ciclo)
-          .setParameter(5, id_sector)
-          .setParameter(6, cadenaIdZonas)
-          .setParameter(7, cadenaIdCategorias)
-          .setParameter(8, new Fecha().getDate())
-//                    .setBoolean(9, flagPorRangoDeuda)
-//                    .setBigDecimal(10, rgInferior)
-//                    .setBigDecimal(11, rgSuperior)
-          .setParameter(9, opcionCasoLevantamiento)
-//                    .setInteger(13, numMeses)
-          .setParameter(10, cantidadLevantamientos)
+          .setParameter("anio", anio)
+          .setParameter("mes", mes)
+          .setParameter("id_provincia", id_provincia)
+          .setParameter("id_distrito", id_distrito)
+          .setParameter("id_ciclo", id_ciclo)
+          .setParameter("id_sector", id_sector)
+          .setParameter("cadenaIdZonas", cadenaIdZonas)
+          .setParameter("cadenaIdCategorias", cadenaIdCategorias)
+          .setParameter("fechaSes", new Fecha().getDate())
+          .setParameter("opcionCasoLevantamiento", opcionCasoLevantamiento)
+          .setParameter("cantidadLevantamientos", cantidadLevantamientos)
           .getResultList();
     } finally {
       Sesion.cerrarSession(s);

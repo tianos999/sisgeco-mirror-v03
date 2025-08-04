@@ -73,9 +73,9 @@ public class RegistrarAccionesDAO implements RegistrarAccionesDAOLocal {
       
       TablaTemporal tablaTemporal = s.createNamedQuery("TablaTemporal.CreaTablaTemp",
               TablaTemporal.class)
-          .setParameter(0, username)
-          .setParameter(1, PropiedadesSistema.getIp())
-          .setParameter(2, PropiedadesSistema.getHost())
+          .setParameter("username", username)
+          .setParameter("ip", PropiedadesSistema.getIp())
+          .setParameter("host", PropiedadesSistema.getHost())
           .uniqueResult();
       s.persist(tbAccion);
       s.flush();
@@ -115,9 +115,9 @@ public class RegistrarAccionesDAO implements RegistrarAccionesDAOLocal {
       
       TablaTemporal tablaTemporal = (TablaTemporal) s.createNamedQuery(
 		  "TablaTemporal.CreaTablaTemp")
-		  .setParameter(0, username)
-		  .setParameter(1, PropiedadesSistema.getIp())
-		  .setParameter(2, PropiedadesSistema.getHost())
+		  .setParameter("username", username)
+		  .setParameter("ip", PropiedadesSistema.getIp())
+		  .setParameter("host", PropiedadesSistema.getHost())
 		  .uniqueResult();
       
       if (tbTipoClasificacionAccionArea.getTbTipoClasificacionAccionAreaPK()

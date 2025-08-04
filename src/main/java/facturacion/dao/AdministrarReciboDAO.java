@@ -1146,7 +1146,7 @@ public class AdministrarReciboDAO implements AdministrarReciboDAOLocal {
     @Override
     public List<fa_TableBeanBinding_Importes_PreFacturacion> buscarImportesPreFacturacion(Session s, int anio, int mes, Long num_inscripcion) {
         List<fa_TableBeanBinding_Importes_PreFacturacion> lista = null;
-        lista = s.createNamedQuery("fa_TableBeanBinding_Importes_PreFacturacion.getImportesPrefacturar")
+        lista = s.createNamedQuery("fa_TableBeanBinding_Importes_PreFacturacion.getImportesPrefacturar", fa_TableBeanBinding_Importes_PreFacturacion.class)
         		.setParameter(0, anio)
                 .setParameter(1, mes)
                 .setParameter(2, num_inscripcion)

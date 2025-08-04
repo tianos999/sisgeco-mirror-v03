@@ -22,8 +22,8 @@ public class AdministrarDocumentosDAO implements AdministrarDocumentosDAOLocal {
         try {
           lista = session.createNamedQuery(
 			"ca_TableBeanBinding_Documento_Esc.getDocumentoEsc", ca_TableBeanBinding_Documento_Esc.class)
-			.setParameter(1, num_inscripcion)
-			.setParameter(0, num_solicitud)
+			.setParameter("num_inscripcion", num_inscripcion)
+			.setParameter("num_solicitud", num_solicitud)
 			.getResultList();
         } catch (Exception ignored) {
         }

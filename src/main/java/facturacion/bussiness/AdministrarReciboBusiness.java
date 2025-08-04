@@ -3207,7 +3207,8 @@ public class AdministrarReciboBusiness implements AdministrarReciboBusinessLocal
         Session s = null;
         try {
             s = Sesion.getSesionComercial();
-            lista = s.createNamedQuery("TablaBeanBinding_Conceptos.getConceptosNoTienenAsientoInterfaceByMomento").setParameter(0, idMomento).list();
+            lista = s.createNamedQuery("TablaBeanBinding_Conceptos.getConceptosNoTienenAsientoInterfaceByMomento", TablaBeanBinding_Conceptos.class)
+                .setParameter("idMomento", idMomento).list();
         } finally {
             Sesion.cerrarSession(s);
         }
@@ -3849,12 +3850,12 @@ public class AdministrarReciboBusiness implements AdministrarReciboBusinessLocal
             if (tbSuministro == null) {
                 throw new ExceptionComercial("SUMINISTRO NO ENCONTRADO");
             }
-            tableLecturasTelemetriaSuministro = (Table_Lecturas_Telemetria_Suministro) s.createNamedQuery("Table_Lecturas_Telemetria_Suministro.getLecturasTelemetriaSuministro")
-                    .setParameter(0, numSuministro)
-                    .setParameter(1, fecha_inicio)
-                    .setParameter(2, fecha_final)
-                    .setParameter(3, variable)
-                    .setParameter(4, unidad_medida)
+            tableLecturasTelemetriaSuministro = (Table_Lecturas_Telemetria_Suministro) s.createNamedQuery("Table_Lecturas_Telemetria_Suministro.getLecturasTelemetriaSuministro", Table_Lecturas_Telemetria_Suministro.class)
+                    .setParameter("numSuministro", numSuministro)
+                    .setParameter("fecha_inicio", fecha_inicio)
+                    .setParameter("fecha_final", fecha_final)
+                    .setParameter("variable", variable)
+                    .setParameter("unidad_medida", unidad_medida)
                     .uniqueResult();
         } catch (Exception e) {
             throw e;
@@ -4083,9 +4084,9 @@ public class AdministrarReciboBusiness implements AdministrarReciboBusinessLocal
             TbPeriodo tbPeriodo = this.tbPeriodoFacadeLocal.buscarPeriodoActual(s);
             int periodoAnioActual = tbPeriodo.getTbPeriodoPK().getIdPeriodoAnio();
             int periodoMesActual = tbPeriodo.getTbPeriodoPK().getIdPeriodoMes();
-            listaSuministroParaEnvioReciboDigital = s.createNamedQuery(namedQuery)
-                    .setParameter(0, periodoAnioActual)
-                    .setParameter(1, periodoMesActual)
+            listaSuministroParaEnvioReciboDigital = s.createNamedQuery(namedQuery, SuministroParaEnvioReciboDigital.class)
+                    .setParameter("periodoAnioActual", periodoAnioActual)
+                    .setParameter("periodoMesActual", periodoMesActual)
                     .list();
 
             if (listaSuministroParaEnvioReciboDigital == null) {
@@ -4315,9 +4316,9 @@ public class AdministrarReciboBusiness implements AdministrarReciboBusinessLocal
             TbPeriodo tbPeriodo = this.tbPeriodoFacadeLocal.buscarPeriodoActual(s);
             int periodoAnioActual = tbPeriodo.getTbPeriodoPK().getIdPeriodoAnio();
             int periodoMesActual = tbPeriodo.getTbPeriodoPK().getIdPeriodoMes();
-            listaSuministroParaEnvioReciboPorSMS = s.createNamedQuery("SuministroParaEnvioReciboPorSMS.getSuministroParaEnvioReciboPorSMS")
-                    .setParameter(0, periodoAnioActual)
-                    .setParameter(1, periodoMesActual)
+            listaSuministroParaEnvioReciboPorSMS = s.createNamedQuery("SuministroParaEnvioReciboPorSMS.getSuministroParaEnvioReciboPorSMS", SuministroParaEnvioReciboPorSMS.class)
+                    .setParameter("periodoAnioActual", periodoAnioActual)
+                    .setParameter("periodoMesActual", periodoMesActual)
                     .list();
             if (listaSuministroParaEnvioReciboPorSMS == null) {
                 throw new ExceptionComercial("NO SE ENCONTRARON RECIBOS DE FACTURACIÓN PENDIENTES PARA ENVIAR");
@@ -4367,10 +4368,10 @@ public class AdministrarReciboBusiness implements AdministrarReciboBusinessLocal
             TbPeriodo tbPeriodo = this.tbPeriodoFacadeLocal.buscarPeriodoActual(s);
             int periodoAnioActual = tbPeriodo.getTbPeriodoPK().getIdPeriodoAnio();
             int periodoMesActual = tbPeriodo.getTbPeriodoPK().getIdPeriodoMes();
-            listaSuministroParaEnvioReciboPorSMS = s.createNamedQuery("SuministroParaEnvioReciboPorSMS.getSuministroParaEnvioReciboPorSMS_Individual")
-                    .setParameter(0, numSuministro)
-                    .setParameter(1, periodoAnioActual)
-                    .setParameter(2, periodoMesActual)
+            listaSuministroParaEnvioReciboPorSMS = s.createNamedQuery("SuministroParaEnvioReciboPorSMS.getSuministroParaEnvioReciboPorSMS_Individual", SuministroParaEnvioReciboPorSMS.class)
+                    .setParameter("numSuministro", numSuministro)
+                    .setParameter("periodoAnioActual", periodoAnioActual)
+                    .setParameter("periodoMesActual", periodoMesActual)
                     .list();
             if (listaSuministroParaEnvioReciboPorSMS == null || listaSuministroParaEnvioReciboPorSMS.isEmpty()) {
                 throw new ExceptionComercial("NO SE ENCONTRÓ RECIBO DE FACTURACIÓN DE ESTE PERIODO PARA ENVIAR");

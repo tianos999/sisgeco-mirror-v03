@@ -120,21 +120,41 @@ public class PlanMantenimientoDAO implements PlanMantenimientoDAOLocal {
     @Override
     public int obtenerNumMedidorPlanMantenimientoActual(Session session, Integer idProvincia, Integer idDistrito, Integer cod_sector, Integer cod_cate, Integer cod_urba, Integer cod_calle, Integer meses, Integer anio, String id_marca, Integer id_diametro, Integer volumen, Integer id_grupo, Integer cantidad) throws RuntimeException {
         int ban = 0;
-        Query q = session.createNamedQuery("select count(*) from sp_cmed_previo_plan_mantenimiento(?,?,?,?,?,?,?,?,?,?,?,?,?,?)")
-    		.setParameter(0, 1)
-    		.setParameter(1, idProvincia)
-    		.setParameter(2, idDistrito)
-    		.setParameter(3, cod_sector)
-    		.setParameter(4, cod_cate)
-    		.setParameter(5, cod_urba)
-    		.setParameter(6, cod_calle)
-    		.setParameter(7, meses)
-    		.setParameter(8, anio)
-    		.setParameter(9, id_marca)
-    		.setParameter(10, id_diametro)
-    		.setParameter(11, volumen)
-    		.setParameter(12, id_grupo)
-    		.setParameter(13, cantidad);
+        
+        String sql = """
+            select count(*) 
+            from sp_cmed_previo_plan_mantenimiento(
+                :param01,
+                :idProvincia,
+                :idDistrito,
+                :cod_sector,
+                :cod_cate,
+                :cod_urba,
+                .cod_calle,
+                :meses,
+                :anio,
+                :id_marca,
+                :id_diametro,
+                :volumen,
+                :id_grupo,
+                :cantidad
+                )""";
+        
+        Query q = session.createNamedQuery(sql)
+    		.setParameter("param01", 1)
+    		.setParameter("idProvincia", idProvincia)
+    		.setParameter("idDistrito", idDistrito)
+    		.setParameter("cod_sector", cod_sector)
+    		.setParameter("cod_cate", cod_cate)
+    		.setParameter("cod_urba", cod_urba)
+    		.setParameter("cod_calle", cod_calle)
+    		.setParameter("meses", meses)
+    		.setParameter("anio", anio)
+    		.setParameter("id_marca", id_marca)
+    		.setParameter("id_diametro", id_diametro)
+    		.setParameter("volumen", volumen)
+    		.setParameter("id_grupo", id_grupo)
+    		.setParameter("cantidad", cantidad);
         
         if (q.uniqueResult() != null) {
             ban = Integer.parseInt(q.uniqueResult().toString());
@@ -146,12 +166,23 @@ public class PlanMantenimientoDAO implements PlanMantenimientoDAOLocal {
     public int obtenerNumMedidorPlanMantenimientoCorrectivoActual(Session session, Integer idProvincia, Integer idDistrito,
             Integer cod_cate,Integer num_anios, Boolean reclamo) throws Exception {
         int ban = 0;
-        Query q = session.createNamedQuery("select count(*) from sp_cmed_previo_plan_mantenimiento_correctivo(?,?,?,?,?)")
-    		.setParameter(0, idProvincia)
-    		.setParameter(1, idDistrito)
-    		.setParameter(2, cod_cate)
-    		.setParameter(3, num_anios)
-    		.setParameter(4, reclamo);
+        
+        String sql = """
+        select count(*) from sp_cmed_previo_plan_mantenimiento_correctivo(
+            :idProvincia,
+            :idDistrito,
+            :cod_cate,
+            :num_anios,
+            :reclamo
+            )
+        """;
+        
+        Query q = session.createNamedQuery(sql)
+    		.setParameter("idProvincia", idProvincia)
+    		.setParameter("idDistrito", idDistrito)
+    		.setParameter("cod_cate", cod_cate)
+    		.setParameter("num_anios", num_anios)
+    		.setParameter("reclamo", reclamo);
         
         if (q.uniqueResult() != null) {
             ban = Integer.parseInt(q.uniqueResult().toString());
@@ -243,9 +274,9 @@ public class PlanMantenimientoDAO implements PlanMantenimientoDAOLocal {
     @Override
     public List<TbDetallePlanMantenimiento> buscarDetallePlanMantenimiento(Session session, TbPlanMantenimiento tbPlanMantenimiento) throws RuntimeException {
         List<TbDetallePlanMantenimiento> lista = null;
-        String sql = "select * from tb_detalle_plan_mantenimiento where tb_detalle_plan_mantenimiento.num_plan_mantenimiento=? ";
+        String sql = "select * from tb_detalle_plan_mantenimiento where tb_detalle_plan_mantenimiento.num_plan_mantenimiento = :numPlanMantenimiento";
         Query consulta = session.createNamedQuery(sql)
-    		.setParameter(0, tbPlanMantenimiento.getNumPlanMantenimiento());
+    		.setParameter("numPlanMantenimiento", tbPlanMantenimiento.getNumPlanMantenimiento());
         
         lista = consulta.list();
         return lista;

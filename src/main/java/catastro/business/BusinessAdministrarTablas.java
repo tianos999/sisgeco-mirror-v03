@@ -1166,9 +1166,9 @@ public class BusinessAdministrarTablas implements BusinessAdministrarTablasLocal
             s = Sesion.getSesionComercial();
             listaBeanSectoresComerciales = s.createNamedQuery(
 				"BeanSectoresComerciales.getSectoresComercialesProvinciaDistritoCiclo", BeanSectoresComerciales.class)
-				.setParameter(0, idProvincia)
-				.setParameter(1, idDistrito)
-				.setParameter(2, idCiclo)
+				.setParameter("idProvincia", idProvincia)
+				.setParameter("idDistrito", idDistrito)
+				.setParameter("idCiclo", idCiclo)
 				.getResultList();
         } finally {
             Sesion.cerrarSession(s);

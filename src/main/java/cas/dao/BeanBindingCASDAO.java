@@ -22,15 +22,12 @@ public class BeanBindingCASDAO implements BeanBindingCASDAOLocal {
     List<TableBeanBinding_AccionesByCodTipoAccionSistemaFechaRegistroNumInscripcion> lista = null;
     try {
       lista = s.createNamedQuery(
-              "TableBeanBinding_AccionesByCodTipoAccionSistemaFechaRegistroNumInscripcion.getAccionesByCodTipoAccionSistemaFechaRegistroNumInscripcionPaginado",
-              TableBeanBinding_AccionesByCodTipoAccionSistemaFechaRegistroNumInscripcion.class)
-          .setParameter(0, numInscripcion)
-          .setParameter(1, codTipoAccion)
-          .setParameter(2, codSistema)
-          .setParameter(3, fechaRegistro)
-          .setParameter(4, pagTamanno)
-          .setParameter(5, (pagActual * pagTamanno))
-          .getResultList();
+          "TableBeanBinding_AccionesByCodTipoAccionSistemaFechaRegistroNumInscripcion.getAccionesByCodTipoAccionSistemaFechaRegistroNumInscripcionPaginado",
+          TableBeanBinding_AccionesByCodTipoAccionSistemaFechaRegistroNumInscripcion.class)
+          .setParameter("numInscripcion", numInscripcion)
+          .setParameter("codTipoAccion", codTipoAccion).setParameter("codSistema", codSistema)
+          .setParameter("fechaRegistro", fechaRegistro).setParameter("pagTamanno", pagTamanno)
+          .setParameter("pagActual", (pagActual * pagTamanno)).getResultList();
     } catch (Exception e) {
       throw e;
     }
@@ -43,13 +40,11 @@ public class BeanBindingCASDAO implements BeanBindingCASDAOLocal {
     List<TableBeanBinding_AccionesByCodTipoAccionSistemaFechaRegistroNumInscripcion> lista = null;
     try {
       lista = s.createNamedQuery(
-              "TableBeanBinding_AccionesByCodTipoAccionSistemaFechaRegistroNumInscripcion.getAccionesByCodTipoAccionSistemaFechaRegistroNumInscripcion",
-              TableBeanBinding_AccionesByCodTipoAccionSistemaFechaRegistroNumInscripcion.class)
-          .setParameter(0, numInscripcion)
-          .setParameter(1, codTipoAccion)
-          .setParameter(2, codSistema)
-          .setParameter(3, fechaRegistro)
-          .getResultList();
+          "TableBeanBinding_AccionesByCodTipoAccionSistemaFechaRegistroNumInscripcion.getAccionesByCodTipoAccionSistemaFechaRegistroNumInscripcion",
+          TableBeanBinding_AccionesByCodTipoAccionSistemaFechaRegistroNumInscripcion.class)
+          .setParameter("numInscripcion", numInscripcion)
+          .setParameter("codTipoAccion", codTipoAccion).setParameter("codSistema", codSistema)
+          .setParameter("fechaRegistro", fechaRegistro).getResultList();
     } catch (Exception e) {
       throw e;
     }
@@ -62,13 +57,11 @@ public class BeanBindingCASDAO implements BeanBindingCASDAOLocal {
     List<TableBeanBinding_AccionesByCodTipoAccionSistemaFechaRegistroNumInscripcion> lista = null;
     try {
       lista = s.createNamedQuery(
-              "TableBeanBinding_AccionesByCodTipoAccionSistemaFechaRegistroNumInscripcion.getAccionesForAnular",
-              TableBeanBinding_AccionesByCodTipoAccionSistemaFechaRegistroNumInscripcion.class)
-          .setParameter(0, numInscripcion)
-          .setParameter(1, codTipoAccion)
-          .setParameter(2, codSistema)
-          .setParameter(3, fechaRegistro)
-          .getResultList();
+          "TableBeanBinding_AccionesByCodTipoAccionSistemaFechaRegistroNumInscripcion.getAccionesForAnular",
+          TableBeanBinding_AccionesByCodTipoAccionSistemaFechaRegistroNumInscripcion.class)
+          .setParameter("numInscripcion", numInscripcion)
+          .setParameter("codTipoAccion", codTipoAccion).setParameter("codSistema", codSistema)
+          .setParameter("fechaRegistro", fechaRegistro).getResultList();
     } catch (Exception e) {
       throw e;
     }
@@ -81,10 +74,9 @@ public class BeanBindingCASDAO implements BeanBindingCASDAOLocal {
     List<TableBeanBinding_AccionesByCodTipoAccionSistemaFechaRegistroNumInscripcion> lista = null;
     try {
       lista = s.createNamedQuery(
-              "TableBeanBinding_AccionesByCodTipoAccionSistemaFechaRegistroNumInscripcion.getAccionesForAprobar",
-              TableBeanBinding_AccionesByCodTipoAccionSistemaFechaRegistroNumInscripcion.class)
-          .setParameter(0, fechaInicio)
-          .setParameter(1, fechaFin)
+          "TableBeanBinding_AccionesByCodTipoAccionSistemaFechaRegistroNumInscripcion.getAccionesForAprobar",
+          TableBeanBinding_AccionesByCodTipoAccionSistemaFechaRegistroNumInscripcion.class)
+          .setParameter("fechaInicio", fechaInicio).setParameter("fechaFin", fechaFin)
           .getResultList();
 
     } catch (Exception e) {
@@ -100,14 +92,11 @@ public class BeanBindingCASDAO implements BeanBindingCASDAOLocal {
     List<CAS_TableBeanBinding_AccionesBySistemaFechaRegistro> lista = null;
     try {
       lista = s.createNamedQuery(
-              "CAS_TableBeanBinding_AccionesBySistemaFechaRegistro.getAccionesBySistemaFechaRegistro",
-              CAS_TableBeanBinding_AccionesBySistemaFechaRegistro.class)
-    		  .setParameter(0, sistema)
-          .setParameter(1, fechaRegistro)
-          .setParameter(2, idProvincia)
-          .setParameter(3, idDistrito)
-          .setParameter(4, idCiclo)
-          .setParameter(5, idTipoService)
+          "CAS_TableBeanBinding_AccionesBySistemaFechaRegistro.getAccionesBySistemaFechaRegistro",
+          CAS_TableBeanBinding_AccionesBySistemaFechaRegistro.class)
+          .setParameter("sistema", sistema).setParameter("fechaRegistro", fechaRegistro)
+          .setParameter("idProvincia", idProvincia).setParameter("idDistrito", idDistrito)
+          .setParameter("idCiclo", idCiclo).setParameter("idTipoService", idTipoService)
           .getResultList();
     } catch (Exception e) {
       throw e;
@@ -121,13 +110,11 @@ public class BeanBindingCASDAO implements BeanBindingCASDAOLocal {
     List<CAS_TableBeanBinding_AccionesBySistemaFechaRegistro> lista = null;
     try {
       lista = s.createNamedQuery(
-              "CAS_TableBeanBinding_AccionesBySistemaFechaRegistro.getAccionesBySistemaFechaRegistroPaginado",
-              CAS_TableBeanBinding_AccionesBySistemaFechaRegistro.class)
-    		  .setParameter(0, sistema)
-          .setParameter(1, fechaRegistro)
-          .setParameter(2, pagTamanno)
-          .setParameter(3, (pagActual * pagTamanno))
-          .getResultList();
+          "CAS_TableBeanBinding_AccionesBySistemaFechaRegistro.getAccionesBySistemaFechaRegistroPaginado",
+          CAS_TableBeanBinding_AccionesBySistemaFechaRegistro.class)
+          .setParameter("sistema", sistema).setParameter("fechaRegistro", fechaRegistro)
+          .setParameter("pagTamanno", pagTamanno)
+          .setParameter("pagActual", (pagActual * pagTamanno)).getResultList();
     } catch (Exception e) {
       throw e;
     }
@@ -139,10 +126,10 @@ public class BeanBindingCASDAO implements BeanBindingCASDAOLocal {
       String fechaRegistro) {
     List<CAS_TableBeanBinding_CargaTrabajoGenerada> lista = null;
     try {
-      lista = s.createNamedQuery("CAS_TableBeanBinding_CargaTrabajoGenerada.getCargaTrabajo",
+      lista = s
+          .createNamedQuery("CAS_TableBeanBinding_CargaTrabajoGenerada.getCargaTrabajo",
               CAS_TableBeanBinding_CargaTrabajoGenerada.class)
-		  .setParameter(0, sistema)
-          .setParameter(1, fechaRegistro)
+          .setParameter("sistema", sistema).setParameter("fechaRegistro", fechaRegistro)
           .getResultList();
 
     } catch (Exception e) {
@@ -158,16 +145,12 @@ public class BeanBindingCASDAO implements BeanBindingCASDAOLocal {
     List<CAS_TableBeanBinding_AccionesBySistemaFechaRegistro> lista = null;
     try {
       lista = s.createNamedQuery(
-              "CAS_TableBeanBinding_AccionesBySistemaFechaRegistro.getAccionesBySistemaFechaRegistroAccion",
-              CAS_TableBeanBinding_AccionesBySistemaFechaRegistro.class)
-		  .setParameter(0, sistema)
-          .setParameter(1, fechaRegistro)
-          .setParameter(2, codTipoAccion)
-          .setParameter(3, idProvincia)
-          .setParameter(4, idDistrito)
-          .setParameter(5, idCiclo)
-          .setParameter(6, idTipoService)
-          .getResultList();
+          "CAS_TableBeanBinding_AccionesBySistemaFechaRegistro.getAccionesBySistemaFechaRegistroAccion",
+          CAS_TableBeanBinding_AccionesBySistemaFechaRegistro.class)
+          .setParameter("sistema", sistema).setParameter("fechaRegistro", fechaRegistro)
+          .setParameter("codTipoAccion", codTipoAccion).setParameter("idProvincia", idProvincia)
+          .setParameter("idDistrito", idDistrito).setParameter("idCiclo", idCiclo)
+          .setParameter("idTipoService", idTipoService).getResultList();
     } catch (Exception e) {
       throw e;
     }
@@ -181,14 +164,11 @@ public class BeanBindingCASDAO implements BeanBindingCASDAOLocal {
     List<CAS_TableBeanBinding_AccionesBySistemaFechaRegistro> lista = null;
     try {
       lista = s.createNamedQuery(
-              "CAS_TableBeanBinding_AccionesBySistemaFechaRegistro.getAccionesBySistemaFechaRegistroAccionPaginado",
-              CAS_TableBeanBinding_AccionesBySistemaFechaRegistro.class)
-    		  .setParameter(0, sistema)
-          .setParameter(1, fechaRegistro)
-          .setParameter(2, codTipoAccion)
-          .setParameter(3, pagTamanno)
-          .setParameter(4, (pagActual * pagTamanno))
-          .getResultList();
+          "CAS_TableBeanBinding_AccionesBySistemaFechaRegistro.getAccionesBySistemaFechaRegistroAccionPaginado",
+          CAS_TableBeanBinding_AccionesBySistemaFechaRegistro.class)
+          .setParameter("sistema", sistema).setParameter("fechaRegistro", fechaRegistro)
+          .setParameter("codTipoAccion", codTipoAccion).setParameter("pagTamanno", pagTamanno)
+          .setParameter("pagActual", (pagActual * pagTamanno)).getResultList();
     } catch (Exception e) {
       throw e;
     }
@@ -200,12 +180,10 @@ public class BeanBindingCASDAO implements BeanBindingCASDAOLocal {
       int sistema, String fechaRegistro, int codTipoAccion) {
     List<CAS_TableBeanBinding_CargaTrabajoGenerada> lista = null;
     try {
-      lista = s.createNamedQuery(
-              "CAS_TableBeanBinding_CargaTrabajoGenerada.getCargaTrabajoByAccion",
+      lista = s
+          .createNamedQuery("CAS_TableBeanBinding_CargaTrabajoGenerada.getCargaTrabajoByAccion",
               CAS_TableBeanBinding_CargaTrabajoGenerada.class)
-    		  .setParameter(0, sistema)
-          .setParameter(1, fechaRegistro)
-          .setParameter(2, codTipoAccion)
+          .setParameter("sistema", sistema).setParameter("fechaRegistro", fechaRegistro).setParameter("codTipoAccion", codTipoAccion)
           .getResultList();
     } catch (Exception e) {
       throw e;
@@ -217,11 +195,11 @@ public class BeanBindingCASDAO implements BeanBindingCASDAOLocal {
   public List<TableBeanBinding_SuministroImpedimento> getListaSuministrosConImpedimentosByNumSuministro(
       Session s, Long numInscripcion) {
     List<TableBeanBinding_SuministroImpedimento> lista = null;
-    lista = s.createNamedQuery(
+    lista = s
+        .createNamedQuery(
             "TableBeanBinding_SuministroImpedimento.sp_cas_getimpedimentosbysuministro",
             TableBeanBinding_SuministroImpedimento.class)
-    		.setParameter(0, numInscripcion)
-        .getResultList();
+        .setParameter("numInscripcion", numInscripcion).getResultList();
     return lista;
   }
 
@@ -229,14 +207,12 @@ public class BeanBindingCASDAO implements BeanBindingCASDAOLocal {
   public List<TableBeanBinding_SuministroImpedimento> getListaSuministrosConImpedimentosByProvinciaDistritoCiclo(
       Session s, int idProvincia, int idDistrito, int idCiclo, String codImpedimento) {
     List<TableBeanBinding_SuministroImpedimento> lista = null;
-    lista = s.createNamedQuery(
+    lista = s
+        .createNamedQuery(
             "TableBeanBinding_SuministroImpedimento.sp_cas_getimpedimentosbyprovinciadistritociclo",
             TableBeanBinding_SuministroImpedimento.class)
-    		.setParameter(0, idProvincia)
-        .setParameter(1, idDistrito)
-        .setParameter(2, idCiclo)
-        .setParameter(3, codImpedimento)
-        .getResultList();
+        .setParameter("idProvincia", idProvincia).setParameter("idDistrito", idDistrito).setParameter("idCiclo", idCiclo)
+        .setParameter("codImpedimento", codImpedimento).getResultList();
     return lista;
   }
 
@@ -247,15 +223,15 @@ public class BeanBindingCASDAO implements BeanBindingCASDAOLocal {
     List<CAS_TableBeanBinding_AccionesBySistemaFechaRegistro> lista = null;
     try {
       lista = s.createNamedQuery(
-              "CAS_TableBeanBinding_AccionesBySistemaFechaRegistro.getAccionesBySistemaFechaRegistroAccionNoEnviadas",
-              CAS_TableBeanBinding_AccionesBySistemaFechaRegistro.class)
-    		  .setParameter(0, sistema)
-          .setParameter(1, fechaRegistro)
-          .setParameter(2, codTipoAccion)
-          .setParameter(3, idProvincia)
-          .setParameter(4, idDistrito)
-          .setParameter(5, idCiclo)
-          .setParameter(6, idTipoService)
+          "CAS_TableBeanBinding_AccionesBySistemaFechaRegistro.getAccionesBySistemaFechaRegistroAccionNoEnviadas",
+          CAS_TableBeanBinding_AccionesBySistemaFechaRegistro.class)
+          .setParameter("sistema", sistema)
+          .setParameter("fechaRegistro", fechaRegistro)
+          .setParameter("codTipoAccion", codTipoAccion)
+          .setParameter("idProvincia", idProvincia)
+          .setParameter("idDistrito", idDistrito)
+          .setParameter("idCiclo", idCiclo)
+          .setParameter("idTipoService", idTipoService)
           .getResultList();
     } catch (Exception e) {
       throw e;
@@ -270,14 +246,14 @@ public class BeanBindingCASDAO implements BeanBindingCASDAOLocal {
     List<CAS_TableBeanBinding_AccionesBySistemaFechaRegistro> lista = null;
     try {
       lista = s.createNamedQuery(
-              "CAS_TableBeanBinding_AccionesBySistemaFechaRegistro.getAccionesBySistemaFechaRegistroNoEnviadas",
-              CAS_TableBeanBinding_AccionesBySistemaFechaRegistro.class)
-    		  .setParameter(0, sistema)
-          .setParameter(1, fechaRegistro)
-          .setParameter(2, idProvincia)
-          .setParameter(3, idDistrito)
-          .setParameter(4, idCiclo)
-          .setParameter(5, idTipoService)
+          "CAS_TableBeanBinding_AccionesBySistemaFechaRegistro.getAccionesBySistemaFechaRegistroNoEnviadas",
+          CAS_TableBeanBinding_AccionesBySistemaFechaRegistro.class)
+          .setParameter("sistema", sistema)
+          .setParameter("fechaRegistro", fechaRegistro)
+          .setParameter("idProvincia", idProvincia)
+          .setParameter("idDistrito", idDistrito)
+          .setParameter("idCiclo", idCiclo)
+          .setParameter("idTipoService", idTipoService)
           .getResultList();
     } catch (Exception e) {
       throw e;
@@ -290,11 +266,11 @@ public class BeanBindingCASDAO implements BeanBindingCASDAOLocal {
       Session s, String idAccionesEnviar) {
     List<CAS_TableBeanBinding_AccionesBySistemaFechaRegistro> lista = null;
     try {
-      lista = s.createNamedQuery(
-			"CAS_TableBeanBinding_AccionesBySistemaFechaRegistro.getDetalleAccionesEnviar",
-			CAS_TableBeanBinding_AccionesBySistemaFechaRegistro.class)
-			.setParameter(0, idAccionesEnviar)
-			.getResultList();
+      lista = s
+          .createNamedQuery(
+              "CAS_TableBeanBinding_AccionesBySistemaFechaRegistro.getDetalleAccionesEnviar",
+              CAS_TableBeanBinding_AccionesBySistemaFechaRegistro.class)
+          .setParameter("idAccionesEnviar", idAccionesEnviar).getResultList();
     } catch (Exception e) {
       throw e;
     }

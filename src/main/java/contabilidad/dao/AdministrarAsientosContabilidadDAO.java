@@ -59,7 +59,7 @@ public class AdministrarAsientosContabilidadDAO {
         """;
     	
     	List<TbAsientosInterface> listaAsientosInterface = s.createNamedQuery(hql01, TbAsientosInterface.class)
-			.setParameter("tbConceptos.idConcepto", idConcepto)
+			.setParameter("idConcepto", idConcepto)
 			.list();
         
         String hql02 = """
@@ -69,8 +69,8 @@ public class AdministrarAsientosContabilidadDAO {
         """;
         
         TbDistrito distrito = (TbDistrito) s.createNamedQuery(hql02, TbDistrito.class)
-    		.setParameter("tbDistritoPK.idProvincia", idProvincia)
-    		.setParameter("tbDistritoPK.idDistrito", idDistrito)
+    		.setParameter("idProvincia", idProvincia)
+    		.setParameter("idDistrito", idDistrito)
     		.uniqueResult();
         
         int idMomentoAsientoContableUtilizarFinal = idMomentoAsientoContable;
@@ -140,11 +140,11 @@ public class AdministrarAsientosContabilidadDAO {
         
         String hql = """
     		FROM TbAsientosInterface t
-    		WHERE t.tbConceptos.idConcepto = :tbConceptos.idConcepto
+    		WHERE t.tbConceptos.idConcepto = :idConcepto
         """;
     	
     	List<TbAsientosInterface> listaAsientosInterface = s.createNamedQuery(hql, TbAsientosInterface.class)
-			.setParameter("tbConceptos.idConcepto", idConcepto)
+			.setParameter("idConcepto", idConcepto)
 			.list();
         
         if (listaAsientosInterface != null && listaAsientosInterface.size() > 0) {
@@ -195,11 +195,11 @@ public class AdministrarAsientosContabilidadDAO {
         
     	String hql = """
 			FROM TbAsientosInterface t
-			WHERE t.tbConceptos.idConcepto = :tbConceptos.idConcepto
+			WHERE t.tbConceptos.idConcepto = :idConcepto
 		""";
     	
     	List<TbAsientosInterface> listaAsientosInterface = s.createNamedQuery(hql, TbAsientosInterface.class)
-			.setParameter("tbConceptos.idConcepto", idConcepto)
+			.setParameter("idConcepto", idConcepto)
 			.list();
         
         if (listaAsientosInterface != null && listaAsientosInterface.size() > 0) {
@@ -262,11 +262,11 @@ public class AdministrarAsientosContabilidadDAO {
         
     	String hql = """
 			FROM TbAsientosInterface t
-			WHERE t.tbConceptos.idConcepto = :tbConceptos.idConcepto
+			WHERE t.tbConceptos.idConcepto = :idConcepto
 		""";
     	
     	List<TbAsientosInterface> listaAsientosInterface = s.createNamedQuery(hql, TbAsientosInterface.class)
-			.setParameter("tbConceptos.idConcepto", idConcepto)
+			.setParameter("idConcepto", idConcepto)
 			.list();
     	
         if (listaAsientosInterface != null && listaAsientosInterface.size() > 0) {

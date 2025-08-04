@@ -92,9 +92,9 @@ public class ResultadosCASDAO implements ResultadosCASDAOLocal {
 			
 			tx = s.beginTransaction();
 			TablaTemporal tablaTemporal = s.createNamedQuery("TablaTemporal.CreaTablaTemp", TablaTemporal.class)
-				.setParameter(0, username)
-				.setParameter(1, PropiedadesSistema.getIp())
-				.setParameter(2, PropiedadesSistema.getHost())
+				.setParameter("username", username)
+				.setParameter("ip", PropiedadesSistema.getIp())
+				.setParameter("host", PropiedadesSistema.getHost())
 				.uniqueResult();
 			
 			Integer codigo = null;

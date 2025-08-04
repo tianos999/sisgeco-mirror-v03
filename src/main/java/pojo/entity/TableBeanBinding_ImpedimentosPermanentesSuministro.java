@@ -15,66 +15,67 @@ import jakarta.persistence.SqlResultSetMapping;
  */
 
 @Entity
-@NamedNativeQuery(name = "TableBeanBinding_ImpedimentosPermanentesSuministro.getImpedimentosPermanentesSuministro", query = "select * from sp_cas_obtener_impedimentos_permanentes_suministro(?);", resultSetMapping = "mappingImpedimentosPermanentesSuministro")
-@SqlResultSetMapping(name = "mappingImpedimentosPermanentesSuministro", entities = {
-@EntityResult(entityClass = TableBeanBinding_ImpedimentosPermanentesSuministro.class, fields = {
-	@FieldResult(name = "idCorrClienteImpedimento", column = "v_id_corr_cliente_impedimento"),
-	@FieldResult(name = "idPeriodoAnio", column = "v_id_periodo_anio"),
-	@FieldResult(name = "idPeriodoMes", column = "v_id_periodo_mes"),
-	@FieldResult(name = "fechaImpedimento", column = "v_fecha_impedimento"),
-	@FieldResult(name = "impedimento", column = "v_impedimento")
-	})
-})
+@NamedNativeQuery(
+    name = "TableBeanBinding_ImpedimentosPermanentesSuministro.getImpedimentosPermanentesSuministro",
+    query = "select * from sp_cas_obtener_impedimentos_permanentes_suministro(:numInscripcion);",
+    resultSetMapping = "mappingImpedimentosPermanentesSuministro")
+@SqlResultSetMapping(name = "mappingImpedimentosPermanentesSuministro", entities = {@EntityResult(
+    entityClass = TableBeanBinding_ImpedimentosPermanentesSuministro.class,
+    fields = {
+        @FieldResult(name = "idCorrClienteImpedimento", column = "v_id_corr_cliente_impedimento"),
+        @FieldResult(name = "idPeriodoAnio", column = "v_id_periodo_anio"),
+        @FieldResult(name = "idPeriodoMes", column = "v_id_periodo_mes"),
+        @FieldResult(name = "fechaImpedimento", column = "v_fecha_impedimento"),
+        @FieldResult(name = "impedimento", column = "v_impedimento")})})
 public class TableBeanBinding_ImpedimentosPermanentesSuministro implements Serializable {
-	
-	@Id
-	private long idCorrClienteImpedimento;
-	private int idPeriodoAnio;
-	private int idPeriodoMes;
-	private String fechaImpedimento;
-	private String impedimento;
 
-	public TableBeanBinding_ImpedimentosPermanentesSuministro() {
-	}
+  @Id
+  private long idCorrClienteImpedimento;
+  private int idPeriodoAnio;
+  private int idPeriodoMes;
+  private String fechaImpedimento;
+  private String impedimento;
 
-	public long getIdCorrClienteImpedimento() {
-		return idCorrClienteImpedimento;
-	}
+  public TableBeanBinding_ImpedimentosPermanentesSuministro() {}
 
-	public void setIdCorrClienteImpedimento(long idCorrClienteImpedimento) {
-		this.idCorrClienteImpedimento = idCorrClienteImpedimento;
-	}
+  public long getIdCorrClienteImpedimento() {
+    return idCorrClienteImpedimento;
+  }
 
-	public int getIdPeriodoAnio() {
-		return idPeriodoAnio;
-	}
+  public void setIdCorrClienteImpedimento(long idCorrClienteImpedimento) {
+    this.idCorrClienteImpedimento = idCorrClienteImpedimento;
+  }
 
-	public void setIdPeriodoAnio(int idPeriodoAnio) {
-		this.idPeriodoAnio = idPeriodoAnio;
-	}
+  public int getIdPeriodoAnio() {
+    return idPeriodoAnio;
+  }
 
-	public int getIdPeriodoMes() {
-		return idPeriodoMes;
-	}
+  public void setIdPeriodoAnio(int idPeriodoAnio) {
+    this.idPeriodoAnio = idPeriodoAnio;
+  }
 
-	public void setIdPeriodoMes(int idPeriodoMes) {
-		this.idPeriodoMes = idPeriodoMes;
-	}
+  public int getIdPeriodoMes() {
+    return idPeriodoMes;
+  }
 
-	public String getFechaImpedimento() {
-		return fechaImpedimento;
-	}
+  public void setIdPeriodoMes(int idPeriodoMes) {
+    this.idPeriodoMes = idPeriodoMes;
+  }
 
-	public void setFechaImpedimento(String fechaImpedimento) {
-		this.fechaImpedimento = fechaImpedimento;
-	}
+  public String getFechaImpedimento() {
+    return fechaImpedimento;
+  }
 
-	public String getImpedimento() {
-		return impedimento;
-	}
+  public void setFechaImpedimento(String fechaImpedimento) {
+    this.fechaImpedimento = fechaImpedimento;
+  }
 
-	public void setImpedimento(String impedimento) {
-		this.impedimento = impedimento;
-	}
+  public String getImpedimento() {
+    return impedimento;
+  }
+
+  public void setImpedimento(String impedimento) {
+    this.impedimento = impedimento;
+  }
 
 }

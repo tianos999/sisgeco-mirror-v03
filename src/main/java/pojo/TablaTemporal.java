@@ -15,7 +15,8 @@ import jakarta.persistence.SqlResultSetMapping;
  * @author JACOSTA
  */
 @Entity
-@NamedNativeQuery(name = "TablaTemporal.CreaTablaTemp", query = "select * from creaTabla(:username, :ip, :getHost);",
+@NamedNativeQuery(name = "TablaTemporal.CreaTablaTemp",
+    query = "select * from creaTabla(:username, :ip, :host);",
     resultSetMapping = "mappingCreaTabla")
 @SqlResultSetMapping(name = "mappingCreaTabla",
     entities = {@EntityResult(entityClass = TablaTemporal.class,

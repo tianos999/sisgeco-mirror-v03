@@ -14,7 +14,9 @@ import jakarta.persistence.SqlResultSetMapping;
  * @author jacostap
  */
 @Entity
-@NamedNativeQuery(name = "TablaBeanBinding_Conceptos.getConceptosNoTienenAsientoInterfaceByMomento", query = "select * from sp_fa_conceptos_no_tienen_asiento_interface_by_momento(?) ", resultSetMapping = "mappingTablaBeanBinding_Conceptos")
+@NamedNativeQuery(name = "TablaBeanBinding_Conceptos.getConceptosNoTienenAsientoInterfaceByMomento", 
+query = "select * from sp_fa_conceptos_no_tienen_asiento_interface_by_momento(:idMomento)", 
+resultSetMapping = "mappingTablaBeanBinding_Conceptos")
 @SqlResultSetMapping(name = "mappingTablaBeanBinding_Conceptos", entities = {
 @EntityResult(entityClass = TablaBeanBinding_Conceptos.class, fields = {
 	@FieldResult(name = "idConcepto", column = "v_id_concepto"),

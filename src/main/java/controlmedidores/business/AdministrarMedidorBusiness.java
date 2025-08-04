@@ -1006,16 +1006,16 @@ public class AdministrarMedidorBusiness implements AdministrarMedidorBusinessLoc
                 
                 String hql = """
 	        		FROM TbCicloMedicion cm
-					WHERE cm.tbCicloMedicionPK.idProvinciaCiclo = :tbCicloMedicionPK.idProvinciaCiclo
-					AND cm.tbCicloMedicionPK.idDistritoCiclo = :tbCicloMedicionPK.idDistritoCiclo
-					AND cm.tbCicloMedicionPK.idCiclo = :tbCicloMedicionPK.idCiclo
+					WHERE cm.tbCicloMedicionPK.idProvinciaCiclo = :idProvinciaCiclo
+					AND cm.tbCicloMedicionPK.idDistritoCiclo = :idDistritoCiclo
+					AND cm.tbCicloMedicionPK.idCiclo = :idCiclo
 					ORDER BY cm.tbCicloMedicionPK.idPeriodoAnio DESC, cm.tbCicloMedicionPK.idPeriodoMes DESC
         		""";
                 
                 TbCicloMedicion tbCicloMedicion = (TbCicloMedicion) session.createNamedQuery(hql, TbCicloMedicion.class)
-                    .setParameter("tbCicloMedicionPK.idProvinciaCiclo", tbSuministro.getIdProvincia())
-                    .setParameter("tbCicloMedicionPK.idDistritoCiclo", tbSuministro.getIdDistrito())
-                    .setParameter("tbCicloMedicionPK.idCiclo", tbSuministro.getTbCiclo().getTbCicloPK().getIdCiclo())
+                    .setParameter("idProvinciaCiclo", tbSuministro.getIdProvincia())
+                    .setParameter("idDistritoCiclo", tbSuministro.getIdDistrito())
+                    .setParameter("idCiclo", tbSuministro.getTbCiclo().getTbCicloPK().getIdCiclo())
                     .setMaxResults(1)
                     .uniqueResult();
                 

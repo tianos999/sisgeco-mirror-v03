@@ -57,12 +57,21 @@ public class ActualizarDatosCatastralesDAO implements ActualizarDatosCatastrales
         List<ca_TableBeanBinding_Suministros_x_CodCastastral> lista = null;
         try {
            lista = s.createNamedQuery(
-                   "ca_TableBeanBinding_Suministros_x_CodCastastral.getSuministros_CodCatTODOS",
-                   ca_TableBeanBinding_Suministros_x_CodCastastral.class).
-                    setParameter(0, id_provincia).setParameter(1, id_distrito).setParameter(2, id_sector).setParameter(3, id_manzana).setParameter(4, id_lote).setParameter(5, id_subLote).setParameter(6, -1).
-                    setParameter(7, "-1").setParameter(8, -1).setParameter(9, "-1").setParameter(10, "-1").getResultList();
+              "ca_TableBeanBinding_Suministros_x_CodCastastral.getSuministros_CodCatTODOS",
+              ca_TableBeanBinding_Suministros_x_CodCastastral.class).
+              setParameter("id_provincia", id_provincia)
+              .setParameter("id_distrito", id_distrito)
+              .setParameter("id_sector", id_sector)
+              .setParameter("id_manzana", id_manzana)
+              .setParameter("id_lote", id_lote)
+              .setParameter("id_subLote", id_subLote)
+              .setParameter("param01", -1)
+              .setParameter("param02", "-1")
+              .setParameter("param03", -1)
+              .setParameter("param04", "-1")
+              .setParameter("param05", "-1")
+              .getResultList();
         } catch (Exception e) {
-//            verlog.warn("ActualizarDatosCatastrales-------->" + e.getMessage());
             throw e;
         }
         return lista;
@@ -74,7 +83,7 @@ public class ActualizarDatosCatastralesDAO implements ActualizarDatosCatastrales
         try {
            lista = s.createNamedQuery(
                     "ca_TableBeanBinding_Suministros_x_CodCastastral.getSuministro", ca_TableBeanBinding_Suministros_x_CodCastastral.class)
-                .setParameter(0, num_inscripcion)
+                .setParameter("num_inscripcion", num_inscripcion)
                 .getResultList();
         } catch (Exception e) {
             throw e;
@@ -89,14 +98,14 @@ public class ActualizarDatosCatastralesDAO implements ActualizarDatosCatastrales
         List<ca_TableBeanBinding_Suministros_x_CodCastastral> lista = null;
         try {
           lista = s.createNamedQuery(
-                    "ca_TableBeanBinding_Suministros_x_CodCastastral.getSuministros_CodCat", ca_TableBeanBinding_Suministros_x_CodCastastral.class)
-                .setParameter(0, id_provincia)
-                .setParameter(1, id_distrito)
-                .setParameter(2, id_sector)
-                .setParameter(3, id_manzana)
-                .setParameter(4, id_lote)
-                .setParameter(5, id_subLote)
-                .getResultList();
+"ca_TableBeanBinding_Suministros_x_CodCastastral.getSuministros_CodCat", ca_TableBeanBinding_Suministros_x_CodCastastral.class)
+.setParameter("id_provincia", id_provincia)
+.setParameter("id_distrito", id_distrito)
+.setParameter("id_sector", id_sector)
+.setParameter("id_manzana", id_manzana)
+.setParameter("id_lote", id_lote)
+.setParameter("id_subLote", id_subLote)
+.getResultList();
           
             verlog.debug("PARAMETROS:" + id_provincia + "/" + id_distrito + "/" + id_sector + "/" + id_manzana + "/" + id_lote + "/" + id_subLote);
             verlog.debug("REGISTROS DE BUSQUEDA 1");
@@ -301,7 +310,7 @@ public class ActualizarDatosCatastralesDAO implements ActualizarDatosCatastrales
         try {
            lista= s.createNamedQuery("ca_TableBeanBinding_CambioCodCat.getCambCodCat",
                ca_TableBeanBinding_CambioCodCat.class)
-        		   .setParameter(0, nro_documento)
+        		   .setParameter("nro_documento", nro_documento)
         		   .getResultList();
         } catch (Exception e) {
             throw e;

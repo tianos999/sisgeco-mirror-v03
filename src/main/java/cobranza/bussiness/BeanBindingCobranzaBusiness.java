@@ -64,7 +64,7 @@ public class BeanBindingCobranzaBusiness implements BeanBindingCobranzaBusinessL
       s = Sesion.getSesionComercial();
       lista = s.createNamedQuery(
               "TableBeanBinding_HistoricoCortesReaperturasSuministro.sp_cas_getHistoricoCortesReaperturas", TableBeanBinding_HistoricoCortesReaperturasSuministro.class)
-          .setParameter(0, numInscripcion).list();
+          .setParameter("numInscripcion", numInscripcion).list();
     } finally {
       Sesion.cerrarSession(s);
     }

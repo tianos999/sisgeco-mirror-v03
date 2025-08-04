@@ -279,7 +279,7 @@ public class AdministrarProgramaCortesBusiness implements AdministrarProgramaCor
       lista = s.createNamedQuery(
               "cob_TableBeanBinding_ConsultarProcesoJudicial.getConsultaProcesosJudiciales",
               cob_TableBeanBinding_ConsultarProcesoJudicial.class)
-          .setParameter(0, num_inscripcion).list();
+          .setParameter("num_inscripcion", num_inscripcion).list();
 
     } catch (Exception e) {
       throw e;
@@ -297,9 +297,10 @@ public class AdministrarProgramaCortesBusiness implements AdministrarProgramaCor
     List<cob_TableBeanBinding_ConsultarRecibosProcesoJudicial> lista = null;
     try {
       s = Sesion.getSesionComercial();
-      lista = s.createNamedQuery(
+      lista = s
+          .createNamedQuery(
               "cob_TableBeanBinding_ConsultarRecibosProcesoJudicial.getConsultaProcesosJudiciales", cob_TableBeanBinding_ConsultarRecibosProcesoJudicial.class)
-          .setParameter(0, num_inscripcion).list();
+          .setParameter("num_inscripcion", num_inscripcion).list();
 
     } catch (Exception e) {
       throw e;
@@ -748,11 +749,13 @@ public class AdministrarProgramaCortesBusiness implements AdministrarProgramaCor
     try {
       s = Sesion.getSesionComercial();
       lista = s.createNamedQuery("me_TableBeanBinding_Previo_Reaperturas.getPrevioReaperturas", me_TableBeanBinding_Previo_Reaperturas.class)
-          .setParameter(0, idProvincia)
-          .setParameter(1, idDistrito)
-          .setParameter(2, idCiclo)
-          .setParameter(3, flag_inserta_accion)
-          .setParameter(4, dniUsuario).getResultList();
+          .setParameter("idProvincia", idProvincia)
+          .setParameter("idDistrito", idDistrito)
+          .setParameter("idCiclo", idCiclo)
+          .setParameter("flag_inserta_accion", flag_inserta_accion)
+          .setParameter("dniUsuario", dniUsuario)
+          .getResultList();
+      
       if (lista == null || lista.isEmpty()) {
         throw new ExceptionComercial("NO HAY REAPERTURAS PENDIENTES");
       }

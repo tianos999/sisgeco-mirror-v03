@@ -185,7 +185,7 @@ public class AdministrarFactibilidadDAO implements AdministrarFactibilidadDAOLoc
       lista = s
           .createNamedQuery("ca_TableBeanBinding_materiales_Fact.getdatosMateriales_Fact",
               ca_TableBeanBinding_materiales_Fact.class)
-          .setParameter(0, numSolicitud).getResultList();
+          .setParameter("numSolicitud", numSolicitud).getResultList();
     } catch (Exception e) {
       verlog.warn("AdministrarFactibilidadDAO-------->" + e.getMessage());
       throw e;
@@ -257,8 +257,9 @@ public class AdministrarFactibilidadDAO implements AdministrarFactibilidadDAOLoc
 
       TablaTemporal tablaTemporal =
           s.createNamedQuery("TablaTemporal.CreaTablaTemp", TablaTemporal.class)
-              .setParameter(0, username).setParameter(1, PropiedadesSistema.getIp())
-              .setParameter(2, PropiedadesSistema.getHost()).uniqueResult();
+              .setParameter("username", username)
+              .setParameter("ip", PropiedadesSistema.getIp())
+              .setParameter("host", PropiedadesSistema.getHost()).uniqueResult();
 
       s.persist(tbOficioRpta);
       s.flush();
