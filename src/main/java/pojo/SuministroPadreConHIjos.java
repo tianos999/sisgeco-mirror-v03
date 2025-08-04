@@ -12,30 +12,30 @@ import pojo.entity.ca_TableBeanBinding_Suministros_Hijos;
  */
 public class SuministroPadreConHIjos implements Serializable {
 
-	private TbSuministro tbSuministro;
-	private List<ca_TableBeanBinding_Suministros_Hijos> listaHijos;
+  private TbSuministro tbSuministro;
+  private List<ca_TableBeanBinding_Suministros_Hijos> listaHijos;
 
-	public SuministroPadreConHIjos() {
-	}
+  public SuministroPadreConHIjos() {}
 
-	public SuministroPadreConHIjos(TbSuministro tbSuministro, List<ca_TableBeanBinding_Suministros_Hijos> listaHijos) {
-		this.tbSuministro = tbSuministro;
-		this.listaHijos = listaHijos;
-	}
+  public SuministroPadreConHIjos(TbSuministro tbSuministro,
+      List<ca_TableBeanBinding_Suministros_Hijos> listaHijos) {
+    this.tbSuministro = tbSuministro;
+    this.listaHijos = listaHijos;
+  }
 
-	public List<ca_TableBeanBinding_Suministros_Hijos> getListaHijos() {
-		return listaHijos;
-	}
+  public List<ca_TableBeanBinding_Suministros_Hijos> getListaHijos() {
+    return listaHijos;
+  }
 
-	public TbSuministro getTbSuministro() {
-		return tbSuministro;
-	}
+  public TbSuministro getTbSuministro() {
+    return tbSuministro;
+  }
 
-	public void setListaHijos(List<ca_TableBeanBinding_Suministros_Hijos> listaHijos) {
-		this.listaHijos = listaHijos;
-	}
+  public void setListaHijos(List<ca_TableBeanBinding_Suministros_Hijos> listaHijos) {
+    this.listaHijos = listaHijos;
+  }
 
-	public void setTbSuministro(TbSuministro tbSuministro) {
-		this.tbSuministro = tbSuministro;
-	}
+  public void setTbSuministro(TbSuministro tbSuministro) {
+    this.tbSuministro = tbSuministro;
+  }
 }

@@ -79,7 +79,7 @@ import mac.recurso.InfoValeDespacho;
 import mac.recurso.ObjetoRegistrarEmisionVales;
 import mac.recurso.ObjetoRegistrarSolicitudServicio;
 import mac.recurso.ObjetoRegistrarSolicitudVentaAgua;
-import pojo.RecuperoMasivoVentaAgua;
+import pojo.entity.RecuperoMasivoVentaAgua;
 import pojo.RecuperoVentaAgua;
 import pojo.entity.TableBeanBinding_ClienteDireccion;
 import pojo.entity.TableBeanBinding_RecuperosPendientes;

@@ -13,7 +13,7 @@ import org.springframework.stereotype.Service;
 
 import helper.Fecha;
 import helper.Utiles_Cadena;
-import pojo.RegistroBanco;
+import pojo.entity.RegistroBanco;
 import recaudacion.bancos.util.ParametrosBanco;
 
 /**

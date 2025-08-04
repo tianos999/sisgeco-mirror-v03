@@ -4,7 +4,7 @@ import comercial.entity.TbProgramaCorte;
 import comercial.entity.TbProgramaLevantamiento;
 import java.util.List;
 import org.hibernate.Session;
-import pojo.ProgramaCorteDetalle;
+import pojo.entity.ProgramaCorteDetalle;
 import pojo.entity.TableBeanBinding_PrevioProgramaCortes;
 
 /**

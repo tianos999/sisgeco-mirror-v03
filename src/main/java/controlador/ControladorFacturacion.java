@@ -95,7 +95,7 @@ import pojo.ImporteGeneradosSuministro;
 import pojo.NotaCobranza;
 import pojo.ReciboFacCol;
 import pojo.RecibosRefacturadosPorReclamo;
-import pojo.SuministroParaEnvioReciboPorSMS;
+import pojo.entity.SuministroParaEnvioReciboPorSMS;
 import pojo.entity.TablaBeanBinding_Conceptos;
 import pojo.entity.TableBeanBinding_SuministroMensajesReciboFacturacion;
 import pojo.entity.Table_Lecturas_Telemetria_Suministro;

@@ -1,14 +1,9 @@
-/*
- * To change this license header, choose License Headers in Project Properties.
- * To change this template file, choose Tools | Templates
- * and open the template in the editor.
- */
 package to;
 
 import java.io.Serializable;
 import java.util.List;
-import pojo.Table_ConsumoSuministro;
-import pojo.Table_FacturacionSuministro;
+import pojo.entity.Table_ConsumoSuministro;
+import pojo.entity.Table_FacturacionSuministro;
 import pojo.entity.Table_FichaCatastralSISGECO;
 import pojo.entity.Table_LecturasSuministro;
 

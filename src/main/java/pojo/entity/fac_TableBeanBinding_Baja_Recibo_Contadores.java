@@ -14,17 +14,17 @@ import jakarta.persistence.Id;
 @Entity
 public class fac_TableBeanBinding_Baja_Recibo_Contadores implements Serializable {
 
-	protected static final long serialVersionUID = 1L;
-	@Id
-	@GeneratedValue
-	protected BigInteger contador;
+  protected static final long serialVersionUID = 1L;
+  @Id
+  @GeneratedValue
+  protected BigInteger contador;
 
-	public void setContador(BigInteger contador) {
-		this.contador = contador;
-	}
+  public void setContador(BigInteger contador) {
+    this.contador = contador;
+  }
 
-	public BigInteger getContador() {
-		return contador;
-	}
+  public BigInteger getContador() {
+    return contador;
+  }
 
 }

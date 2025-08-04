@@ -17,7 +17,7 @@ import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.jdbc.datasource.DataSourceTransactionManager;
 import org.springframework.stereotype.Repository;
-import pojo.ProgramaCorteDetalle;
+import pojo.entity.ProgramaCorteDetalle;
 import pojo.entity.TableBeanBinding_PrevioProgramaCortes;
 
 @Repository

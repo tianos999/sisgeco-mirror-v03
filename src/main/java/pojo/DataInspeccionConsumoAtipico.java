@@ -1,7 +1,6 @@
 /*
- * To change this license header, choose License Headers in Project Properties.
- * To change this template file, choose Tools | Templates
- * and open the template in the editor.
+ * To change this license header, choose License Headers in Project Properties. To change this
+ * template file, choose Tools | Templates and open the template in the editor.
  */
 package pojo;
 
@@ -11,55 +10,54 @@ package pojo;
  */
 public class DataInspeccionConsumoAtipico {
 
-	private Long numInscripcion;
-	private Integer idPeriodoAnio;
-	private Integer idPeriodoMes;
-	private DataInspeccionInternaConsumoAtipico dataInspeccionInternaConsumoAtipico;
-	private DataInspeccionExternaConsumoAtipico dataInspeccionExternaConsumoAtipico;
+  private Long numInscripcion;
+  private Integer idPeriodoAnio;
+  private Integer idPeriodoMes;
+  private DataInspeccionInternaConsumoAtipico dataInspeccionInternaConsumoAtipico;
+  private DataInspeccionExternaConsumoAtipico dataInspeccionExternaConsumoAtipico;
 
-	public DataInspeccionConsumoAtipico() {
-	}
+  public DataInspeccionConsumoAtipico() {}
 
-	public Long getNumInscripcion() {
-		return numInscripcion;
-	}
+  public Long getNumInscripcion() {
+    return numInscripcion;
+  }
 
-	public void setNumInscripcion(Long numInscripcion) {
-		this.numInscripcion = numInscripcion;
-	}
+  public void setNumInscripcion(Long numInscripcion) {
+    this.numInscripcion = numInscripcion;
+  }
 
-	public Integer getIdPeriodoAnio() {
-		return idPeriodoAnio;
-	}
+  public Integer getIdPeriodoAnio() {
+    return idPeriodoAnio;
+  }
 
-	public void setIdPeriodoAnio(Integer idPeriodoAnio) {
-		this.idPeriodoAnio = idPeriodoAnio;
-	}
+  public void setIdPeriodoAnio(Integer idPeriodoAnio) {
+    this.idPeriodoAnio = idPeriodoAnio;
+  }
 
-	public Integer getIdPeriodoMes() {
-		return idPeriodoMes;
-	}
+  public Integer getIdPeriodoMes() {
+    return idPeriodoMes;
+  }
 
-	public void setIdPeriodoMes(Integer idPeriodoMes) {
-		this.idPeriodoMes = idPeriodoMes;
-	}
+  public void setIdPeriodoMes(Integer idPeriodoMes) {
+    this.idPeriodoMes = idPeriodoMes;
+  }
 
-	public DataInspeccionInternaConsumoAtipico getDataInspeccionInternaConsumoAtipico() {
-		return dataInspeccionInternaConsumoAtipico;
-	}
+  public DataInspeccionInternaConsumoAtipico getDataInspeccionInternaConsumoAtipico() {
+    return dataInspeccionInternaConsumoAtipico;
+  }
 
-	public void setDataInspeccionInternaConsumoAtipico(
-			DataInspeccionInternaConsumoAtipico dataInspeccionInternaConsumoAtipico) {
-		this.dataInspeccionInternaConsumoAtipico = dataInspeccionInternaConsumoAtipico;
-	}
+  public void setDataInspeccionInternaConsumoAtipico(
+      DataInspeccionInternaConsumoAtipico dataInspeccionInternaConsumoAtipico) {
+    this.dataInspeccionInternaConsumoAtipico = dataInspeccionInternaConsumoAtipico;
+  }
 
-	public DataInspeccionExternaConsumoAtipico getDataInspeccionExternaConsumoAtipico() {
-		return dataInspeccionExternaConsumoAtipico;
-	}
+  public DataInspeccionExternaConsumoAtipico getDataInspeccionExternaConsumoAtipico() {
+    return dataInspeccionExternaConsumoAtipico;
+  }
 
-	public void setDataInspeccionExternaConsumoAtipico(
-			DataInspeccionExternaConsumoAtipico dataInspeccionExternaConsumoAtipico) {
-		this.dataInspeccionExternaConsumoAtipico = dataInspeccionExternaConsumoAtipico;
-	}
+  public void setDataInspeccionExternaConsumoAtipico(
+      DataInspeccionExternaConsumoAtipico dataInspeccionExternaConsumoAtipico) {
+    this.dataInspeccionExternaConsumoAtipico = dataInspeccionExternaConsumoAtipico;
+  }
 
 }

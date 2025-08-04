@@ -16,11 +16,10 @@ import jakarta.persistence.SqlResultSetMapping;
  * @author USUARIO
  */
 @Entity
-@NamedNativeQueries({
-    @NamedNativeQuery(
-        name = "ca_TableBeanBinding_Suministros_x_CodCastastral.getSuministros_CodCat",
-        query = "select * from sp_CA_buscarSuministros_CodCast(:id_provincia,:id_distrito,:id_sector,:id_manzana,:id_lote,.id_subLote);",
-        resultSetMapping = "mappingCatastro1"),
+@NamedNativeQueries({@NamedNativeQuery(
+    name = "ca_TableBeanBinding_Suministros_x_CodCastastral.getSuministros_CodCat",
+    query = "select * from sp_CA_buscarSuministros_CodCast(:id_provincia,:id_distrito,:id_sector,:id_manzana,:id_lote,.id_subLote);",
+    resultSetMapping = "mappingCatastro1"),
     @NamedNativeQuery(name = "ca_TableBeanBinding_Suministros_x_CodCastastral.getSuministro",
         query = "select * from sp_ca_buscarsuministros_nro_inscripcion(:num_inscripcion);",
         resultSetMapping = "mappingCatastro1"),

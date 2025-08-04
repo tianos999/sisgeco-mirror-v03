@@ -8,9 +8,9 @@ import java.util.List;
 
 import org.hibernate.Session;
 
-import pojo.rec_TableBeanBinding_Nota_Pago_Busqueda_Avanzada;
-import pojo.rec_TableBeanBinding_Recibo_Colateral_Busqueda_Avanzada;
-import pojo.rec_TableBeanBinding_Recibo_Facturacion_Busqueda_Avanzada;
+import pojo.entity.rec_TableBeanBinding_Nota_Pago_Busqueda_Avanzada;
+import pojo.entity.rec_TableBeanBinding_Recibo_Colateral_Busqueda_Avanzada;
+import pojo.entity.rec_TableBeanBinding_Recibo_Facturacion_Busqueda_Avanzada;
 
 /**
  *

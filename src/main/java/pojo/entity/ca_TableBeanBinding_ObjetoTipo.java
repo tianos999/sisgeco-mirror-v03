@@ -11,7 +11,8 @@ import jakarta.persistence.SqlResultSetMapping;
 
 @Entity
 @NamedNativeQuery(name = "ca_TableBeanBinding_ObjetoTipo.getSituacionConexion",
-    query = "select * from f_getdescobjetos_desccampo(:nombreColumna)", resultSetMapping = "mappingObjetoTipo")
+    query = "select * from f_getdescobjetos_desccampo(:nombreColumna)",
+    resultSetMapping = "mappingObjetoTipo")
 @SqlResultSetMapping(name = "mappingObjetoTipo",
     entities = {@EntityResult(entityClass = ca_TableBeanBinding_ObjetoTipo.class,
         fields = {@FieldResult(name = "idObjetoTipo", column = "id_objeto_tipo"),

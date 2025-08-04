@@ -11,7 +11,7 @@ import java.util.List;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
-import pojo.SuministroParaEnvioReciboPorSMS;
+import pojo.entity.SuministroParaEnvioReciboPorSMS;
 import pojo.entity.TablaBeanBinding_Conceptos;
 import pojo.entity.Table_Lecturas_Telemetria_Suministro;
 import pojo.entity.fa_TableBeanBinding_Importes_PreFacturacion;

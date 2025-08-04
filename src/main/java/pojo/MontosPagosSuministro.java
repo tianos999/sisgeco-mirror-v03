@@ -1,7 +1,6 @@
 /*
- * To change this license header, choose License Headers in Project Properties.
- * To change this template file, choose Tools | Templates
- * and open the template in the editor.
+ * To change this license header, choose License Headers in Project Properties. To change this
+ * template file, choose Tools | Templates and open the template in the editor.
  */
 package pojo;
 
@@ -13,15 +12,15 @@ import java.math.BigDecimal;
  */
 public class MontosPagosSuministro {
 
-	private BigDecimal montoRecPendAnt;
-//    private List<BigDecimal> lMontos;
+  private BigDecimal montoRecPendAnt;
+  // private List<BigDecimal> lMontos;
 
-	public BigDecimal getMontoRecPendAnt() {
-		return montoRecPendAnt;
-	}
+  public BigDecimal getMontoRecPendAnt() {
+    return montoRecPendAnt;
+  }
 
-	public void setMontoRecPendAnt(BigDecimal montoRecPendAnt) {
-		this.montoRecPendAnt = montoRecPendAnt;
-	}
+  public void setMontoRecPendAnt(BigDecimal montoRecPendAnt) {
+    this.montoRecPendAnt = montoRecPendAnt;
+  }
 
 }

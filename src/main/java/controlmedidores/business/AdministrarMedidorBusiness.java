@@ -48,7 +48,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import pojo.BeanGestionMedidores;
-import pojo.BeanGestionMedidoresDetalle;
+import pojo.entity.BeanGestionMedidoresDetalle;
 import pojo.DatosEnvioMedidorLaboratorio;
 import seguridad.pojo.se_TableBeanBinding_UsuariosPorSistema;
 import seguridad.servicios.ServicioUsuario;

@@ -31,9 +31,7 @@ import jakarta.persistence.SqlResultSetMapping;
             @FieldResult(name = "abono", column = "abono"),
             @FieldResult(name = "saldo", column = "saldo"),
             @FieldResult(name = "flagJudicial", column = "flag_judicial"),
-            @FieldResult(name = "flagResponsabilidadPago", column = "flag_responsabilidad_pago")
-        })
-    })
+            @FieldResult(name = "flagResponsabilidadPago", column = "flag_responsabilidad_pago")})})
 public class mac_TableBeanBinding_Consulta_Cuenta_Corriente_Detalle implements Serializable {
 
   @Id

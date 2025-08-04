@@ -8,7 +8,7 @@ import java.util.Set;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
-import pojo.me_TableBeanBinding_DataClie;
+import pojo.entity.me_TableBeanBinding_DataClie;
 import service.business.AdministrarServiceBusinessLocal;
 import service.entity.TbContratoService;
 import service.entity.TbService;

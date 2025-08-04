@@ -50,7 +50,7 @@ import java.util.Date;
 import java.util.List;
 import java.util.Map;
 import otass.pojo.TO_FichaCatastralListas_Otass;
-import pojo.DataUsuariosEmpresa;
+import pojo.entity.DataUsuariosEmpresa;
 import pojo.DatosReclamoRegistrarSuministro;
 import pojo.DatosSuministroRegistrarSuministro;
 import pojo.SolicitudSuministro;

@@ -48,7 +48,7 @@ import java.util.List;
 import java.util.Map;
 import org.hibernate.Session;
 import otass.pojo.TO_FichaCatastralListas_Otass;
-import pojo.DataUsuariosEmpresa;
+import pojo.entity.DataUsuariosEmpresa;
 import pojo.DatosReclamoRegistrarSuministro;
 import pojo.DatosSuministroRegistrarSuministro;
 import pojo.SolicitudSuministro;

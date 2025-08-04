@@ -16,7 +16,7 @@ import org.hibernate.Transaction;
 import org.hibernate.Session;
 import org.hibernate.query.Query;
 
-import pojo.me_TableBeanBinding_DataClie;
+import pojo.entity.me_TableBeanBinding_DataClie;
 import service.entity.TbContratoService;
 import service.entity.TbService;
 

@@ -73,7 +73,7 @@ import org.springframework.stereotype.Repository;
 import pojo.AmbitoTarifarioCategoriaVolumenesAsignados_TO;
 import pojo.ImporteGeneradosConsumoCategoria;
 import pojo.ImporteGeneradosSuministro;
-import pojo.QrReciboFacturacion;
+import pojo.entity.QrReciboFacturacion;
 import seguridad.servicios.ServicioUsuario;
 import to.ResponseAfiliaciacionVisanet;
 import to.ResponseQRVisa;

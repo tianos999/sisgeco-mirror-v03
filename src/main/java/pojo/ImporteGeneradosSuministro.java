@@ -1,6 +1,5 @@
 /*
- * To change this template, choose Tools | Templates
- * and open the template in the editor.
+ * To change this template, choose Tools | Templates and open the template in the editor.
  */
 package pojo;
 
@@ -13,61 +12,60 @@ import java.math.BigDecimal;
  */
 public class ImporteGeneradosSuministro implements Serializable {
 
-	public ImporteGeneradosSuministro() {
-	}
+  public ImporteGeneradosSuministro() {}
 
-	public String getCategoria() {
-		return categoria;
-	}
+  public String getCategoria() {
+    return categoria;
+  }
 
-	public void setCategoria(String categoria) {
-		this.categoria = categoria;
-	}
+  public void setCategoria(String categoria) {
+    this.categoria = categoria;
+  }
 
-	public Integer getConsumoProrrateado() {
-		return consumoProrrateado;
-	}
+  public Integer getConsumoProrrateado() {
+    return consumoProrrateado;
+  }
 
-	public void setConsumoProrrateado(Integer consumoProrrateado) {
-		this.consumoProrrateado = consumoProrrateado;
-	}
+  public void setConsumoProrrateado(Integer consumoProrrateado) {
+    this.consumoProrrateado = consumoProrrateado;
+  }
 
-	public BigDecimal getImporteAguaFacturado() {
-		return importeAguaFacturado;
-	}
+  public BigDecimal getImporteAguaFacturado() {
+    return importeAguaFacturado;
+  }
 
-	public void setImporteAguaFacturado(BigDecimal importeAguaFacturado) {
-		this.importeAguaFacturado = importeAguaFacturado;
-	}
+  public void setImporteAguaFacturado(BigDecimal importeAguaFacturado) {
+    this.importeAguaFacturado = importeAguaFacturado;
+  }
 
-	public BigDecimal getImporteDesagueFacturado() {
-		return importeDesagueFacturado;
-	}
+  public BigDecimal getImporteDesagueFacturado() {
+    return importeDesagueFacturado;
+  }
 
-	public void setImporteDesagueFacturado(BigDecimal importeDesagueFacturado) {
-		this.importeDesagueFacturado = importeDesagueFacturado;
-	}
+  public void setImporteDesagueFacturado(BigDecimal importeDesagueFacturado) {
+    this.importeDesagueFacturado = importeDesagueFacturado;
+  }
 
-	public Long getNumUnidadUso() {
-		return numUnidadUso;
-	}
+  public Long getNumUnidadUso() {
+    return numUnidadUso;
+  }
 
-	public void setNumUnidadUso(Long numUnidadUso) {
-		this.numUnidadUso = numUnidadUso;
-	}
+  public void setNumUnidadUso(Long numUnidadUso) {
+    this.numUnidadUso = numUnidadUso;
+  }
 
-	public BigDecimal getCargoFijo() {
-		return cargoFijo;
-	}
+  public BigDecimal getCargoFijo() {
+    return cargoFijo;
+  }
 
-	public void setCargoFijo(BigDecimal cargoFijo) {
-		this.cargoFijo = cargoFijo;
-	}
+  public void setCargoFijo(BigDecimal cargoFijo) {
+    this.cargoFijo = cargoFijo;
+  }
 
-	private Long numUnidadUso;
-	private Integer consumoProrrateado;
-	private String categoria;
-	private BigDecimal importeAguaFacturado;
-	private BigDecimal importeDesagueFacturado;
-	private BigDecimal cargoFijo;
+  private Long numUnidadUso;
+  private Integer consumoProrrateado;
+  private String categoria;
+  private BigDecimal importeAguaFacturado;
+  private BigDecimal importeDesagueFacturado;
+  private BigDecimal cargoFijo;
 }

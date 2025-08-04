@@ -13,7 +13,7 @@ import comercial.entity.TbMedidoresInoperativos;
 import comercial.entity.TbPruebaContrastacion;
 import java.util.List;
 import pojo.BeanGestionMedidores;
-import pojo.BeanGestionMedidoresDetalle;
+import pojo.entity.BeanGestionMedidoresDetalle;
 import pojo.DatosEnvioMedidorLaboratorio;
 import to.TO_VerificacionMedidor;
 

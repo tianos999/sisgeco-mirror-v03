@@ -6,7 +6,7 @@ import comercial.entity.TbReciboFacturacion;
 import java.math.BigDecimal;
 import java.util.Date;
 import java.util.List;
-import pojo.SuministroParaEnvioReciboPorSMS;
+import pojo.entity.SuministroParaEnvioReciboPorSMS;
 import pojo.entity.TablaBeanBinding_Conceptos;
 import pojo.entity.Table_Lecturas_Telemetria_Suministro;
 import pojo.entity.fa_TableBeanBinding_Importes_PreFacturacion;

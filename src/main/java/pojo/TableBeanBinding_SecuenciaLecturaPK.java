@@ -10,26 +10,25 @@ import jakarta.persistence.Embeddable;
  */
 @Embeddable
 public class TableBeanBinding_SecuenciaLecturaPK implements Serializable {
-	private Integer numSecLectura;
-	private long numInscripcion;
+  private Integer numSecLectura;
+  private long numInscripcion;
 
-	public TableBeanBinding_SecuenciaLecturaPK() {
-	}
+  public TableBeanBinding_SecuenciaLecturaPK() {}
 
-	public Integer getNumSecLectura() {
-		return numSecLectura;
-	}
+  public Integer getNumSecLectura() {
+    return numSecLectura;
+  }
 
-	public void setNumSecLectura(Integer numSecLectura) {
-		this.numSecLectura = numSecLectura;
-	}
+  public void setNumSecLectura(Integer numSecLectura) {
+    this.numSecLectura = numSecLectura;
+  }
 
-	public long getNumInscripcion() {
-		return numInscripcion;
-	}
+  public long getNumInscripcion() {
+    return numInscripcion;
+  }
 
-	public void setNumInscripcion(long numInscripcion) {
-		this.numInscripcion = numInscripcion;
-	}
+  public void setNumInscripcion(long numInscripcion) {
+    this.numInscripcion = numInscripcion;
+  }
 
 }

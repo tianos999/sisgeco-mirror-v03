@@ -14,7 +14,7 @@ import org.hibernate.type.StandardBasicTypes;
 import org.springframework.stereotype.Service;
 import pojo.entity.CAS_TableBeanBinding_AccionesBySistemaFechaRegistro;
 import pojo.entity.CAS_TableBeanBinding_CargaTrabajoGenerada;
-import pojo.DetalleSeguimientoCargaTrabajo;
+import pojo.entity.DetalleSeguimientoCargaTrabajo;
 import pojo.entity.TableBeanBinding_AccionesByCodTipoAccionSistemaFechaRegistroNumInscripcion;
 import pojo.entity.TableBeanBinding_SuministroImpedimento;
 import pojo.entity.cas_TableBeanBinding_BuscarAccionesConImpedimento;

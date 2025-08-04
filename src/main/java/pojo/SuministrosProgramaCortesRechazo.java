@@ -1,7 +1,6 @@
 /*
- * To change this license header, choose License Headers in Project Properties.
- * To change this template file, choose Tools | Templates
- * and open the template in the editor.
+ * To change this license header, choose License Headers in Project Properties. To change this
+ * template file, choose Tools | Templates and open the template in the editor.
  */
 package pojo;
 
@@ -17,43 +16,42 @@ import exceptions.ParseExcelException;
  */
 public class SuministrosProgramaCortesRechazo implements Serializable {
 
-	private ArrayList<SuministroProgramaCortesError> suministros;
-	private ArrayList<String> mapaMensajes;
-	private ArrayList<ParseExcelException> parseExcelExceptions;
-	private HashMap<String, String> mapNombreColumnas;
+  private ArrayList<SuministroProgramaCortesError> suministros;
+  private ArrayList<String> mapaMensajes;
+  private ArrayList<ParseExcelException> parseExcelExceptions;
+  private HashMap<String, String> mapNombreColumnas;
 
-	public SuministrosProgramaCortesRechazo() {
-	}
+  public SuministrosProgramaCortesRechazo() {}
 
-	public ArrayList<SuministroProgramaCortesError> getSuministros() {
-		return suministros;
-	}
+  public ArrayList<SuministroProgramaCortesError> getSuministros() {
+    return suministros;
+  }
 
-	public void setSuministros(ArrayList<SuministroProgramaCortesError> suministros) {
-		this.suministros = suministros;
-	}
+  public void setSuministros(ArrayList<SuministroProgramaCortesError> suministros) {
+    this.suministros = suministros;
+  }
 
-	public ArrayList<String> getMapaMensajes() {
-		return mapaMensajes;
-	}
+  public ArrayList<String> getMapaMensajes() {
+    return mapaMensajes;
+  }
 
-	public void setMapaMensajes(ArrayList<String> mapaMensajes) {
-		this.mapaMensajes = mapaMensajes;
-	}
+  public void setMapaMensajes(ArrayList<String> mapaMensajes) {
+    this.mapaMensajes = mapaMensajes;
+  }
 
-	public ArrayList<ParseExcelException> getParseExcelExceptions() {
-		return parseExcelExceptions;
-	}
+  public ArrayList<ParseExcelException> getParseExcelExceptions() {
+    return parseExcelExceptions;
+  }
 
-	public void setParseExcelExceptions(ArrayList<ParseExcelException> parseExcelExceptions) {
-		this.parseExcelExceptions = parseExcelExceptions;
-	}
+  public void setParseExcelExceptions(ArrayList<ParseExcelException> parseExcelExceptions) {
+    this.parseExcelExceptions = parseExcelExceptions;
+  }
 
-	public HashMap<String, String> getMapNombreColumnas() {
-		return mapNombreColumnas;
-	}
+  public HashMap<String, String> getMapNombreColumnas() {
+    return mapNombreColumnas;
+  }
 
-	public void setMapNombreColumnas(HashMap<String, String> mapNombreColumnas) {
-		this.mapNombreColumnas = mapNombreColumnas;
-	}
+  public void setMapNombreColumnas(HashMap<String, String> mapNombreColumnas) {
+    this.mapNombreColumnas = mapNombreColumnas;
+  }
 }

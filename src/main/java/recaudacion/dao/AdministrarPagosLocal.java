@@ -27,20 +27,20 @@ import comercial.helper.Parametro;
 import exceptions.ExceptionRecaudacion;
 import helper.Fecha;
 import pojo.CabeceraArchivoBanco;
-import pojo.DatosAfiliacionDebitoAutomatico;
-import pojo.DatosPedidoPagoQR;
-import pojo.DatosPedidoPagoWeb;
-import pojo.DatosTicketPago;
+import pojo.entity.DatosAfiliacionDebitoAutomatico;
+import pojo.entity.DatosPedidoPagoQR;
+import pojo.entity.DatosPedidoPagoWeb;
+import pojo.entity.DatosTicketPago;
 import pojo.PagoCuotasConvenios;
 import pojo.PagoRecibo;
-import pojo.RegistroBanco;
+import pojo.entity.RegistroBanco;
 import pojo.SolicitudSeguimiento;
 import pojo.entity.SuministroSaldoFavor;
 import pojo.entity.TableBeanBinding_Relacion_Comprobantes_Anulacion_Recaudacion;
 import pojo.entity.TableBeanBinding_SuministroReciboFacturacion;
-import pojo.rec_TableBeanBinding_DetalleLiquidacion;
-import pojo.rec_TableBeanBinding_DetalleReciboColat;
-import pojo.rec_TableBeanBinding_DetalleReciboNota;
+import pojo.entity.rec_TableBeanBinding_DetalleLiquidacion;
+import pojo.entity.rec_TableBeanBinding_DetalleReciboColat;
+import pojo.entity.rec_TableBeanBinding_DetalleReciboNota;
 import to.TO_ReciboPagado;
 
 /**

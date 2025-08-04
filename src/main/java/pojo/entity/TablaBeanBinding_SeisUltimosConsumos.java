@@ -16,53 +16,54 @@ import jakarta.persistence.SqlResultSetMapping;
 import jakarta.persistence.Transient;
 
 @Entity
-@NamedNativeQuery(name = "TablaBeanBinding_SeisUltimosConsumos.getseisultimosconsumos", query = "select * from sp_me_getseisultimosconsumos(?) ", resultSetMapping = "mappingSeisUltimosConsumos")
-@SqlResultSetMapping(name = "mappingSeisUltimosConsumos", entities = {
-@EntityResult(entityClass = TablaBeanBinding_SeisUltimosConsumos.class, fields = {
-@FieldResult(name = "mes", column = "mes"), @FieldResult(name = "nomMes", column = "nomMes"),
-@FieldResult(name = "consumo", column = "consumo")
-}) })
+@NamedNativeQuery(name = "TablaBeanBinding_SeisUltimosConsumos.getseisultimosconsumos",
+    query = "select * from sp_me_getseisultimosconsumos(?) ",
+    resultSetMapping = "mappingSeisUltimosConsumos")
+@SqlResultSetMapping(name = "mappingSeisUltimosConsumos",
+    entities = {@EntityResult(entityClass = TablaBeanBinding_SeisUltimosConsumos.class,
+        fields = {@FieldResult(name = "mes", column = "mes"),
+            @FieldResult(name = "nomMes", column = "nomMes"),
+            @FieldResult(name = "consumo", column = "consumo")})})
 public class TablaBeanBinding_SeisUltimosConsumos implements Serializable {
-	@Id
-	private Integer mes;
-	@Transient
-	private Long numInscripcion;
-	private String nomMes;
-	private BigInteger consumo;
+  @Id
+  private Integer mes;
+  @Transient
+  private Long numInscripcion;
+  private String nomMes;
+  private BigInteger consumo;
 
-	public TablaBeanBinding_SeisUltimosConsumos() {
-	}
+  public TablaBeanBinding_SeisUltimosConsumos() {}
 
-	public BigInteger getConsumo() {
-		return consumo;
-	}
+  public BigInteger getConsumo() {
+    return consumo;
+  }
 
-	public void setConsumo(BigInteger consumo) {
-		this.consumo = consumo;
-	}
+  public void setConsumo(BigInteger consumo) {
+    this.consumo = consumo;
+  }
 
-	public Integer getMes() {
-		return mes;
-	}
+  public Integer getMes() {
+    return mes;
+  }
 
-	public void setMes(Integer mes) {
-		this.mes = mes;
-	}
+  public void setMes(Integer mes) {
+    this.mes = mes;
+  }
 
-	public String getNomMes() {
-		return nomMes;
-	}
+  public String getNomMes() {
+    return nomMes;
+  }
 
-	public void setNomMes(String nomMes) {
-		this.nomMes = nomMes;
-	}
+  public void setNomMes(String nomMes) {
+    this.nomMes = nomMes;
+  }
 
-	public Long getNumInscripcion() {
-		return numInscripcion;
-	}
+  public Long getNumInscripcion() {
+    return numInscripcion;
+  }
 
-	public void setNumInscripcion(Long numInscripcion) {
-		this.numInscripcion = numInscripcion;
-	}
+  public void setNumInscripcion(Long numInscripcion) {
+    this.numInscripcion = numInscripcion;
+  }
 
 }

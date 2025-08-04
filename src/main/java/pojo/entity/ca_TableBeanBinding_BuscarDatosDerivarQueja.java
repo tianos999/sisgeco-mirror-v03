@@ -16,19 +16,17 @@ import java.io.Serializable;
 @NamedNativeQuery(name = "ca_TableBeanBinding_BuscarDatosDerivarQueja.getDatosDerivarQueja",
     query = "select * from sp_mac_obtener_datos_derivar_queja(:numqueja) ",
     resultSetMapping = "mappingDatosDerivarQueja")
-@SqlResultSetMapping(name = "mappingDatosDerivarQueja", entities = {
-	@EntityResult(entityClass = ca_TableBeanBinding_BuscarDatosDerivarQueja.class, fields = {
-		@FieldResult(name = "numQueja", column = "num_queja"),
-		@FieldResult(name = "idEstadoQueja", column = "estado_queja"),
-		@FieldResult(name = "tipoDocumentoQueja", column = "tipo_documento_queja_t"),
-		@FieldResult(name = "numReclamoProblema", column = "num_reclamo_problema"),
-		@FieldResult(name = "numInscripcion", column = "num_suministro"),
-		@FieldResult(name = "descripcionRecPro", column = "descripcion_rec_pro"),
-		@FieldResult(name = "fundamentoQueja", column = "fundamento_queja"),
-		@FieldResult(name = "cliente", column = "cliente"),
-		@FieldResult(name = "direccionCliente", column = "direccion_cliente")
-	})
-})
+@SqlResultSetMapping(name = "mappingDatosDerivarQueja",
+    entities = {@EntityResult(entityClass = ca_TableBeanBinding_BuscarDatosDerivarQueja.class,
+        fields = {@FieldResult(name = "numQueja", column = "num_queja"),
+            @FieldResult(name = "idEstadoQueja", column = "estado_queja"),
+            @FieldResult(name = "tipoDocumentoQueja", column = "tipo_documento_queja_t"),
+            @FieldResult(name = "numReclamoProblema", column = "num_reclamo_problema"),
+            @FieldResult(name = "numInscripcion", column = "num_suministro"),
+            @FieldResult(name = "descripcionRecPro", column = "descripcion_rec_pro"),
+            @FieldResult(name = "fundamentoQueja", column = "fundamento_queja"),
+            @FieldResult(name = "cliente", column = "cliente"),
+            @FieldResult(name = "direccionCliente", column = "direccion_cliente")})})
 public class ca_TableBeanBinding_BuscarDatosDerivarQueja implements Serializable {
 
   @Id
@@ -42,8 +40,7 @@ public class ca_TableBeanBinding_BuscarDatosDerivarQueja implements Serializable
   private String cliente;
   private String direccionCliente;
 
-  public ca_TableBeanBinding_BuscarDatosDerivarQueja() {
-  }
+  public ca_TableBeanBinding_BuscarDatosDerivarQueja() {}
 
   public Long getNumQueja() {
     return numQueja;

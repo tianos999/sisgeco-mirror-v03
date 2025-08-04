@@ -16,52 +16,54 @@ import jakarta.persistence.SqlResultSetMapping;
  */
 
 @Entity
-@NamedNativeQuery(name = "TableBeanBinding_IngresosDiariosPorZonal.spIngresosDiariosPorZonalDiaAnterior", query = "select * from sp_obtener_ingresos_diarios_service_sisgea();", resultSetMapping = "mappingIngresosDiariosPorZonal")
-@SqlResultSetMapping(name = "mappingIngresosDiariosPorZonal", entities = {
-		@EntityResult(entityClass = TableBeanBinding_IngresosDiariosPorZonal.class, fields = {
-				@FieldResult(name = "idZonal", column = "id_zonal"),
-				@FieldResult(name = "descZonal", column = "desc_zonal"),
-				@FieldResult(name = "montoRecaudado", column = "monto"),
-				@FieldResult(name = "fechaRecaudacion", column = "dia") }) })
+@NamedNativeQuery(
+    name = "TableBeanBinding_IngresosDiariosPorZonal.spIngresosDiariosPorZonalDiaAnterior",
+    query = "select * from sp_obtener_ingresos_diarios_service_sisgea();",
+    resultSetMapping = "mappingIngresosDiariosPorZonal")
+@SqlResultSetMapping(name = "mappingIngresosDiariosPorZonal",
+    entities = {@EntityResult(entityClass = TableBeanBinding_IngresosDiariosPorZonal.class,
+        fields = {@FieldResult(name = "idZonal", column = "id_zonal"),
+            @FieldResult(name = "descZonal", column = "desc_zonal"),
+            @FieldResult(name = "montoRecaudado", column = "monto"),
+            @FieldResult(name = "fechaRecaudacion", column = "dia")})})
 public class TableBeanBinding_IngresosDiariosPorZonal implements Serializable {
-	@Id
-	private Long idZonal;
-	private String descZonal;
-	private BigDecimal montoRecaudado;
-	private String fechaRecaudacion;
+  @Id
+  private Long idZonal;
+  private String descZonal;
+  private BigDecimal montoRecaudado;
+  private String fechaRecaudacion;
 
-	public TableBeanBinding_IngresosDiariosPorZonal() {
-	}
+  public TableBeanBinding_IngresosDiariosPorZonal() {}
 
-	public Long getIdZonal() {
-		return idZonal;
-	}
+  public Long getIdZonal() {
+    return idZonal;
+  }
 
-	public void setIdZonal(Long idZonal) {
-		this.idZonal = idZonal;
-	}
+  public void setIdZonal(Long idZonal) {
+    this.idZonal = idZonal;
+  }
 
-	public String getDescZonal() {
-		return descZonal;
-	}
+  public String getDescZonal() {
+    return descZonal;
+  }
 
-	public void setDescZonal(String descZonal) {
-		this.descZonal = descZonal;
-	}
+  public void setDescZonal(String descZonal) {
+    this.descZonal = descZonal;
+  }
 
-	public BigDecimal getMontoRecaudado() {
-		return montoRecaudado;
-	}
+  public BigDecimal getMontoRecaudado() {
+    return montoRecaudado;
+  }
 
-	public void setMontoRecaudado(BigDecimal montoRecaudado) {
-		this.montoRecaudado = montoRecaudado;
-	}
+  public void setMontoRecaudado(BigDecimal montoRecaudado) {
+    this.montoRecaudado = montoRecaudado;
+  }
 
-	public String getFechaRecaudacion() {
-		return fechaRecaudacion;
-	}
+  public String getFechaRecaudacion() {
+    return fechaRecaudacion;
+  }
 
-	public void setFechaRecaudacion(String fechaRecaudacion) {
-		this.fechaRecaudacion = fechaRecaudacion;
-	}
+  public void setFechaRecaudacion(String fechaRecaudacion) {
+    this.fechaRecaudacion = fechaRecaudacion;
+  }
 }

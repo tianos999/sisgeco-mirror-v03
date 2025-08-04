@@ -15,53 +15,52 @@ import to.TO_SuministroHeader;
  */
 public class SuministroConexiones implements Serializable {
 
-	private TO_SuministroHeader suministroHeader;
-	private TableBeanBinding_ConexionDesague conexionDesague;
-	private TableBeanBinding_ConexionAgua conexionAgua;
-	private List<TO_SectorAgua> listaSectorAguas;
-	private List<TO_SectorDesague> listaSectorDesagues;
+  private TO_SuministroHeader suministroHeader;
+  private TableBeanBinding_ConexionDesague conexionDesague;
+  private TableBeanBinding_ConexionAgua conexionAgua;
+  private List<TO_SectorAgua> listaSectorAguas;
+  private List<TO_SectorDesague> listaSectorDesagues;
 
-	public SuministroConexiones() {
-	}
+  public SuministroConexiones() {}
 
-	public TableBeanBinding_ConexionAgua getConexionAgua() {
-		return conexionAgua;
-	}
+  public TableBeanBinding_ConexionAgua getConexionAgua() {
+    return conexionAgua;
+  }
 
-	public void setConexionAgua(TableBeanBinding_ConexionAgua conexionAgua) {
-		this.conexionAgua = conexionAgua;
-	}
+  public void setConexionAgua(TableBeanBinding_ConexionAgua conexionAgua) {
+    this.conexionAgua = conexionAgua;
+  }
 
-	public TableBeanBinding_ConexionDesague getConexionDesague() {
-		return conexionDesague;
-	}
+  public TableBeanBinding_ConexionDesague getConexionDesague() {
+    return conexionDesague;
+  }
 
-	public void setConexionDesague(TableBeanBinding_ConexionDesague conexionDesague) {
-		this.conexionDesague = conexionDesague;
-	}
+  public void setConexionDesague(TableBeanBinding_ConexionDesague conexionDesague) {
+    this.conexionDesague = conexionDesague;
+  }
 
-	public TO_SuministroHeader getSuministroHeader() {
-		return suministroHeader;
-	}
+  public TO_SuministroHeader getSuministroHeader() {
+    return suministroHeader;
+  }
 
-	public void setSuministroHeader(TO_SuministroHeader suministroHeader) {
-		this.suministroHeader = suministroHeader;
-	}
+  public void setSuministroHeader(TO_SuministroHeader suministroHeader) {
+    this.suministroHeader = suministroHeader;
+  }
 
-	public void setListaSectorAguas(List<TO_SectorAgua> listaSectorAguas) {
-		this.listaSectorAguas = listaSectorAguas;
-	}
+  public void setListaSectorAguas(List<TO_SectorAgua> listaSectorAguas) {
+    this.listaSectorAguas = listaSectorAguas;
+  }
 
-	public List<TO_SectorAgua> getListaSectorAguas() {
-		return listaSectorAguas;
-	}
+  public List<TO_SectorAgua> getListaSectorAguas() {
+    return listaSectorAguas;
+  }
 
-	public void setListaSectorDesagues(List<TO_SectorDesague> listaSectorDesagues) {
-		this.listaSectorDesagues = listaSectorDesagues;
-	}
+  public void setListaSectorDesagues(List<TO_SectorDesague> listaSectorDesagues) {
+    this.listaSectorDesagues = listaSectorDesagues;
+  }
 
-	public List<TO_SectorDesague> getListaSectorDesagues() {
-		return listaSectorDesagues;
-	}
+  public List<TO_SectorDesague> getListaSectorDesagues() {
+    return listaSectorDesagues;
+  }
 
 }

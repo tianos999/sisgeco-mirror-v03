@@ -8,7 +8,7 @@ import exceptions.ExceptionComercial;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
-import pojo.me_TableBeanBinding_DataClie;
+import pojo.entity.me_TableBeanBinding_DataClie;
 import service.entity.TbContratoService;
 import service.entity.TbService;
 

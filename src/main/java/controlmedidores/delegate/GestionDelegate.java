@@ -55,7 +55,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import pojo.BeanGestionMedidores;
-import pojo.BeanGestionMedidoresDetalle;
+import pojo.entity.BeanGestionMedidoresDetalle;
 import pojo.DatosEnvioMedidorLaboratorio;
 import pojo.LugaresContrastacionBean;
 import pojo.RegistroConsumoBean;

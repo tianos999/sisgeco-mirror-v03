@@ -1,6 +1,5 @@
 /*
- * To change this template, choose Tools | Templates
- * and open the template in the editor.
+ * To change this template, choose Tools | Templates and open the template in the editor.
  */
 package pojo;
 
@@ -12,70 +11,69 @@ import java.io.Serializable;
  */
 public class OficinaRecaudacion implements Serializable {
 
-	private long idOficinaRecaudacion;
-	private int idProvincia;
-	private String descProvincia;
-	private int idDistrito;
-	private String descDistrito;
-	private String descirpcion;
-	private boolean habilitado;
+  private long idOficinaRecaudacion;
+  private int idProvincia;
+  private String descProvincia;
+  private int idDistrito;
+  private String descDistrito;
+  private String descirpcion;
+  private boolean habilitado;
 
-	public OficinaRecaudacion() {
-	}
+  public OficinaRecaudacion() {}
 
-	public String getDescDistrito() {
-		return descDistrito;
-	}
+  public String getDescDistrito() {
+    return descDistrito;
+  }
 
-	public void setDescDistrito(String descDistrito) {
-		this.descDistrito = descDistrito;
-	}
+  public void setDescDistrito(String descDistrito) {
+    this.descDistrito = descDistrito;
+  }
 
-	public String getDescProvincia() {
-		return descProvincia;
-	}
+  public String getDescProvincia() {
+    return descProvincia;
+  }
 
-	public void setDescProvincia(String descProvincia) {
-		this.descProvincia = descProvincia;
-	}
+  public void setDescProvincia(String descProvincia) {
+    this.descProvincia = descProvincia;
+  }
 
-	public String getDescirpcion() {
-		return descirpcion;
-	}
+  public String getDescirpcion() {
+    return descirpcion;
+  }
 
-	public void setDescirpcion(String descirpcion) {
-		this.descirpcion = descirpcion;
-	}
+  public void setDescirpcion(String descirpcion) {
+    this.descirpcion = descirpcion;
+  }
 
-	public int getIdDistrito() {
-		return idDistrito;
-	}
+  public int getIdDistrito() {
+    return idDistrito;
+  }
 
-	public void setIdDistrito(int idDistrito) {
-		this.idDistrito = idDistrito;
-	}
+  public void setIdDistrito(int idDistrito) {
+    this.idDistrito = idDistrito;
+  }
 
-	public long getIdOficinaRecaudacion() {
-		return idOficinaRecaudacion;
-	}
+  public long getIdOficinaRecaudacion() {
+    return idOficinaRecaudacion;
+  }
 
-	public void setIdOficinaRecaudacion(long idOficinaRecaudacion) {
-		this.idOficinaRecaudacion = idOficinaRecaudacion;
-	}
+  public void setIdOficinaRecaudacion(long idOficinaRecaudacion) {
+    this.idOficinaRecaudacion = idOficinaRecaudacion;
+  }
 
-	public int getIdProvincia() {
-		return idProvincia;
-	}
+  public int getIdProvincia() {
+    return idProvincia;
+  }
 
-	public void setIdProvincia(int idProvincia) {
-		this.idProvincia = idProvincia;
-	}
+  public void setIdProvincia(int idProvincia) {
+    this.idProvincia = idProvincia;
+  }
 
-	public void setHabilitado(boolean habilitado) {
-		this.habilitado = habilitado;
-	}
+  public void setHabilitado(boolean habilitado) {
+    this.habilitado = habilitado;
+  }
 
-	public boolean isHabilitado() {
-		return habilitado;
-	}
+  public boolean isHabilitado() {
+    return habilitado;
+  }
 }

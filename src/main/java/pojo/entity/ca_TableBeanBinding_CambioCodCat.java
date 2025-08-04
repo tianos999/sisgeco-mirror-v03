@@ -11,15 +11,15 @@ import jakarta.persistence.SqlResultSetMapping;
 
 @Entity
 @NamedNativeQuery(name = "ca_TableBeanBinding_CambioCodCat.getCambCodCat",
-    query = "select * from sp_ca_rep_cambio_cod_cat(:nro_documento)", resultSetMapping = "mappingCambioCodigCat")
+    query = "select * from sp_ca_rep_cambio_cod_cat(:nro_documento)",
+    resultSetMapping = "mappingCambioCodigCat")
 @SqlResultSetMapping(name = "mappingCambioCodigCat",
     entities = {@EntityResult(entityClass = ca_TableBeanBinding_CambioCodCat.class,
         fields = {@FieldResult(name = "ant_valor", column = "ant_valor"),
             @FieldResult(name = "nue_valor", column = "nue_valor"),
             @FieldResult(name = "num_inscripcion", column = "num_inscripcion"),
             @FieldResult(name = "direccion", column = "direccion"),
-            @FieldResult(name = "id_medidor", column = "id_medidor")
-        })})
+            @FieldResult(name = "id_medidor", column = "id_medidor")})})
 public class ca_TableBeanBinding_CambioCodCat implements Serializable {
 
   @Id

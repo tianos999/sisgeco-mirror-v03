@@ -20,7 +20,7 @@ import java.io.IOException;
 import java.util.List;
 import java.util.Map;
 import pojo.BeanGestionMedidores;
-import pojo.BeanGestionMedidoresDetalle;
+import pojo.entity.BeanGestionMedidoresDetalle;
 import pojo.DatosEnvioMedidorLaboratorio;
 import pojo.LugaresContrastacionBean;
 import pojo.entity.TableBeanBinding_BuscarMedidor;

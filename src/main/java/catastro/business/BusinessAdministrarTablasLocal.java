@@ -31,7 +31,7 @@ import comercial.entity.TbVia;
 import comercial.entity.TbZona;
 import exceptions.ExceptionAdministrarTablas;
 import java.util.List;
-import pojo.BeanSectoresComerciales;
+import pojo.entity.BeanSectoresComerciales;
 import pojo.entity.ConexionesAgua;
 import pojo.entity.ca_TableBeanBinding_ObjetoTipo;
 import to.TO_Ciclos;

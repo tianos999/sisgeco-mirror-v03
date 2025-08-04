@@ -1,6 +1,5 @@
 /*
- * To change this template, choose Tools | Templates
- * and open the template in the editor.
+ * To change this template, choose Tools | Templates and open the template in the editor.
  */
 package pojo;
 
@@ -13,18 +12,17 @@ import java.util.ArrayList;
  */
 public class RecibosFacturacionCobradosPorEntidadesFinancierasObservados implements Serializable {
 
-	private ArrayList<RecibosFacturacionCobradosPorEntidadesFinancierasRechazados> listaRecibosObservados;
+  private ArrayList<RecibosFacturacionCobradosPorEntidadesFinancierasRechazados> listaRecibosObservados;
 
-	public RecibosFacturacionCobradosPorEntidadesFinancierasObservados() {
-	}
+  public RecibosFacturacionCobradosPorEntidadesFinancierasObservados() {}
 
-	public ArrayList<RecibosFacturacionCobradosPorEntidadesFinancierasRechazados> getListaRecibosObservados() {
-		return listaRecibosObservados;
-	}
+  public ArrayList<RecibosFacturacionCobradosPorEntidadesFinancierasRechazados> getListaRecibosObservados() {
+    return listaRecibosObservados;
+  }
 
-	public void setListaRecibosObservados(
-			ArrayList<RecibosFacturacionCobradosPorEntidadesFinancierasRechazados> listaRecibosObservados) {
-		this.listaRecibosObservados = listaRecibosObservados;
-	}
+  public void setListaRecibosObservados(
+      ArrayList<RecibosFacturacionCobradosPorEntidadesFinancierasRechazados> listaRecibosObservados) {
+    this.listaRecibosObservados = listaRecibosObservados;
+  }
 
 }

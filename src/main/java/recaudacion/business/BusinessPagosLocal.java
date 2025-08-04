@@ -1,7 +1,3 @@
-/*
- * To change this template, choose Tools | Templates
- * and open the template in the editor.
- */
 package recaudacion.business;
 
 import java.math.BigDecimal;
@@ -32,24 +28,24 @@ import exceptions.ExceptionAdministrarPagos;
 import exceptions.ExceptionAdministrarSuministro;
 import exceptions.ExceptionRecaudacion;
 import exceptions.ExceptionUsuario;
-import pojo.DatosAfiliacionDebitoAutomatico;
+import pojo.entity.DatosAfiliacionDebitoAutomatico;
 import pojo.DatosParaPagoEspecialSinSesion;
-import pojo.DatosPedidoPagoQR;
-import pojo.DatosPedidoPagoWeb;
-import pojo.DatosTicketPago;
+import pojo.entity.DatosPedidoPagoQR;
+import pojo.entity.DatosPedidoPagoWeb;
+import pojo.entity.DatosTicketPago;
 import pojo.PagoComprobanteElectronico;
 import pojo.PagoRecibo;
 import pojo.ReciboFacturacionSanearCliente;
 import pojo.entity.SuministroSaldoFavor;
 import pojo.entity.TableBeanBinding_Relacion_Comprobantes_Anulacion_Recaudacion;
 import pojo.entity.TableBeanBinding_SuministroReciboFacturacion;
-import pojo.rec_TablaBeanBinding_Cajeros_con_o_sin_Cierre;
-import pojo.rec_TableBeanBinding_DetalleLiquidacion;
-import pojo.rec_TableBeanBinding_DetalleReciboColat;
-import pojo.rec_TableBeanBinding_DetalleReciboNota;
-import pojo.rec_TableBeanBinding_Nota_Pago_Busqueda_Avanzada;
-import pojo.rec_TableBeanBinding_Recibo_Colateral_Busqueda_Avanzada;
-import pojo.rec_TableBeanBinding_Recibo_Facturacion_Busqueda_Avanzada;
+import pojo.entity.rec_TablaBeanBinding_Cajeros_con_o_sin_Cierre;
+import pojo.entity.rec_TableBeanBinding_DetalleLiquidacion;
+import pojo.entity.rec_TableBeanBinding_DetalleReciboColat;
+import pojo.entity.rec_TableBeanBinding_DetalleReciboNota;
+import pojo.entity.rec_TableBeanBinding_Nota_Pago_Busqueda_Avanzada;
+import pojo.entity.rec_TableBeanBinding_Recibo_Colateral_Busqueda_Avanzada;
+import pojo.entity.rec_TableBeanBinding_Recibo_Facturacion_Busqueda_Avanzada;
 import to.TO_ComprobanteElectronico;
 import to.TO_ReciboPagado;
 import to.TO_Respuesta;

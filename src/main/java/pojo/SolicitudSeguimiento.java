@@ -1,6 +1,5 @@
 /*
- * To change this template, choose Tools | Templates
- * and open the template in the editor.
+ * To change this template, choose Tools | Templates and open the template in the editor.
  */
 package pojo;
 
@@ -13,25 +12,25 @@ import comercial.entity.TbSolicitudServicio;
  */
 public class SolicitudSeguimiento {
 
-	private TbSolicitudServicio tbSolicitudServicio;
-	private TbSeguimientoSolicitudServicio tbSeguimientoSolicitudServicio;
+  private TbSolicitudServicio tbSolicitudServicio;
+  private TbSeguimientoSolicitudServicio tbSeguimientoSolicitudServicio;
 
-	public SolicitudSeguimiento() {
-	}
+  public SolicitudSeguimiento() {}
 
-	public TbSeguimientoSolicitudServicio getTbSeguimientoSolicitudServicio() {
-		return tbSeguimientoSolicitudServicio;
-	}
+  public TbSeguimientoSolicitudServicio getTbSeguimientoSolicitudServicio() {
+    return tbSeguimientoSolicitudServicio;
+  }
 
-	public void setTbSeguimientoSolicitudServicio(TbSeguimientoSolicitudServicio tbSeguimientoSolicitudServicio) {
-		this.tbSeguimientoSolicitudServicio = tbSeguimientoSolicitudServicio;
-	}
+  public void setTbSeguimientoSolicitudServicio(
+      TbSeguimientoSolicitudServicio tbSeguimientoSolicitudServicio) {
+    this.tbSeguimientoSolicitudServicio = tbSeguimientoSolicitudServicio;
+  }
 
-	public TbSolicitudServicio getTbSolicitudServicio() {
-		return tbSolicitudServicio;
-	}
+  public TbSolicitudServicio getTbSolicitudServicio() {
+    return tbSolicitudServicio;
+  }
 
-	public void setTbSolicitudServicio(TbSolicitudServicio tbSolicitudServicio) {
-		this.tbSolicitudServicio = tbSolicitudServicio;
-	}
+  public void setTbSolicitudServicio(TbSolicitudServicio tbSolicitudServicio) {
+    this.tbSolicitudServicio = tbSolicitudServicio;
+  }
 }

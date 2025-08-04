@@ -9,31 +9,32 @@ import pojo.entity.ca_TableBeanBinding_BuscarProblemaReclamo;
  */
 public class DataQuejaProblemaReclamo {
 
-	private TableBeanBinding_BuscarPredioPorNumInscripcion predioSuministro;
-	private ca_TableBeanBinding_BuscarProblemaReclamo dataProblemaReclamo;
-	private String mensaje;
+  private TableBeanBinding_BuscarPredioPorNumInscripcion predioSuministro;
+  private ca_TableBeanBinding_BuscarProblemaReclamo dataProblemaReclamo;
+  private String mensaje;
 
-	public TableBeanBinding_BuscarPredioPorNumInscripcion getPredioSuministro() {
-		return predioSuministro;
-	}
+  public TableBeanBinding_BuscarPredioPorNumInscripcion getPredioSuministro() {
+    return predioSuministro;
+  }
 
-	public void setPredioSuministro(TableBeanBinding_BuscarPredioPorNumInscripcion predioSuministro) {
-		this.predioSuministro = predioSuministro;
-	}
+  public void setPredioSuministro(TableBeanBinding_BuscarPredioPorNumInscripcion predioSuministro) {
+    this.predioSuministro = predioSuministro;
+  }
 
-	public ca_TableBeanBinding_BuscarProblemaReclamo getDataProblemaReclamo() {
-		return dataProblemaReclamo;
-	}
+  public ca_TableBeanBinding_BuscarProblemaReclamo getDataProblemaReclamo() {
+    return dataProblemaReclamo;
+  }
 
-	public void setDataProblemaReclamo(ca_TableBeanBinding_BuscarProblemaReclamo dataProblemaReclamo) {
-		this.dataProblemaReclamo = dataProblemaReclamo;
-	}
+  public void setDataProblemaReclamo(
+      ca_TableBeanBinding_BuscarProblemaReclamo dataProblemaReclamo) {
+    this.dataProblemaReclamo = dataProblemaReclamo;
+  }
 
-	public String getMensaje() {
-		return mensaje;
-	}
+  public String getMensaje() {
+    return mensaje;
+  }
 
-	public void setMensaje(String mensaje) {
-		this.mensaje = mensaje;
-	}
+  public void setMensaje(String mensaje) {
+    this.mensaje = mensaje;
+  }
 }

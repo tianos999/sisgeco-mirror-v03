@@ -7,7 +7,7 @@ package recaudacion.bancos;
 
 import java.math.BigDecimal;
 
-import pojo.RegistroBanco;
+import pojo.entity.RegistroBanco;
 
 /**
  *

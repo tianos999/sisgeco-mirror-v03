@@ -98,7 +98,7 @@ import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.stereotype.Repository;
 import pojo.Suministro;
-import pojo.TablaTemporal;
+import pojo.entity.TablaTemporal;
 import pojo.entity.TableBeanBinding_BuscarPredioPorNumInscripcion;
 import pojo.entity.TableBeanBinding_Cliente;
 import pojo.entity.TableBeanBinding_ClienteDireccion;

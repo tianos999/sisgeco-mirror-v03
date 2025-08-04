@@ -11,9 +11,9 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Repository;
 
-import pojo.rec_TableBeanBinding_Nota_Pago_Busqueda_Avanzada;
-import pojo.rec_TableBeanBinding_Recibo_Colateral_Busqueda_Avanzada;
-import pojo.rec_TableBeanBinding_Recibo_Facturacion_Busqueda_Avanzada;
+import pojo.entity.rec_TableBeanBinding_Nota_Pago_Busqueda_Avanzada;
+import pojo.entity.rec_TableBeanBinding_Recibo_Colateral_Busqueda_Avanzada;
+import pojo.entity.rec_TableBeanBinding_Recibo_Facturacion_Busqueda_Avanzada;
 
 /**
  *

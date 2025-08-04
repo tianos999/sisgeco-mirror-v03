@@ -1,7 +1,3 @@
-/*
- * To change this template, choose Tools | Templates
- * and open the template in the editor.
- */
 package facturacion.bussiness;
 
 import comercial.entity.TbAfiliadoPagoProgramadoVisanet;
@@ -20,7 +16,7 @@ import java.util.List;
 import org.hibernate.Session;
 import pojo.NotaCobranza;
 import pojo.PagoRecibo;
-import pojo.SuministroParaEnvioReciboPorSMS;
+import pojo.entity.SuministroParaEnvioReciboPorSMS;
 import pojo.SuministroRecibosPendientes;
 import pojo.entity.TablaBeanBinding_Conceptos;
 import pojo.entity.Table_Lecturas_Telemetria_Suministro;
@@ -32,7 +28,6 @@ import to.TO_Informacion_Suministro;
 import to.TO_PagoReciboEntidadFinanciera;
 import to.TO_ReciboFacturacion;
 import to.TO_ReciboPagado;
-import to.TO_SuministroHeader;
 
 /**
  *

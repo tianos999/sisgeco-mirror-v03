@@ -46,7 +46,7 @@ import pojo.entity.me_TableBeanBinding_EmitirPadronLecturas;
 import pojo.entity.me_TableBeanBinding_EmitirRutasPadronLecturas;
 import pojo.entity.me_TableBeanBinding_PadronLecturas;
 import pojo.entity.me_TableBeanBinding_PrevioRutasPadronLecturas;
-import pojo.me_TableBeanBinding_Rutas_Lectura;
+import pojo.entity.me_TableBeanBinding_Rutas_Lectura;
 import pojo.entity.me_TableBeanBinding_Rutas_para_Criticar;
 import pojo.entity.me_TableBeanBinding_SuministrosConsumos_Ruta;
 import pojo.entity.me_TableBeanBinding_SuministrosSinSecuenciaLect;

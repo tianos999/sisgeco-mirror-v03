@@ -55,7 +55,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import otass.pojo.TO_FichaCatastralListas_Otass;
 import pojo.DataSuministroFactibilidad;
-import pojo.DataUsuariosEmpresa;
+import pojo.entity.DataUsuariosEmpresa;
 import pojo.DatosReclamoRegistrarSuministro;
 import pojo.DatosSuministroRegistrarSuministro;
 import pojo.SolicitudSuministro;

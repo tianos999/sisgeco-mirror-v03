@@ -1,6 +1,5 @@
 /*
- * To change this template, choose Tools | Templates
- * and open the template in the editor.
+ * To change this template, choose Tools | Templates and open the template in the editor.
  */
 package pojo;
 
@@ -10,88 +9,87 @@ package pojo;
  */
 public class DatosDerivarReclamo {
 
-	private Long numReclamo;
-	private Long numReconsideracion;
-	private Long numApelacion;
-	private String fechaTareaRealizada;
-	private String idAreaActual;
-	private String tareaRealizada;
-	private String idAreaSiguiente;
-	private String tareaAreaSiguiente;
-	private String idusuario;
+  private Long numReclamo;
+  private Long numReconsideracion;
+  private Long numApelacion;
+  private String fechaTareaRealizada;
+  private String idAreaActual;
+  private String tareaRealizada;
+  private String idAreaSiguiente;
+  private String tareaAreaSiguiente;
+  private String idusuario;
 
-	public DatosDerivarReclamo() {
-	}
+  public DatosDerivarReclamo() {}
 
-	public String getFechaTareaRealizada() {
-		return fechaTareaRealizada;
-	}
+  public String getFechaTareaRealizada() {
+    return fechaTareaRealizada;
+  }
 
-	public void setFechaTareaRealizada(String fechaTareaRealizada) {
-		this.fechaTareaRealizada = fechaTareaRealizada;
-	}
+  public void setFechaTareaRealizada(String fechaTareaRealizada) {
+    this.fechaTareaRealizada = fechaTareaRealizada;
+  }
 
-	public String getIdAreaActual() {
-		return idAreaActual;
-	}
+  public String getIdAreaActual() {
+    return idAreaActual;
+  }
 
-	public void setIdAreaActual(String idAreaActual) {
-		this.idAreaActual = idAreaActual;
-	}
+  public void setIdAreaActual(String idAreaActual) {
+    this.idAreaActual = idAreaActual;
+  }
 
-	public String getIdAreaSiguiente() {
-		return idAreaSiguiente;
-	}
+  public String getIdAreaSiguiente() {
+    return idAreaSiguiente;
+  }
 
-	public void setIdAreaSiguiente(String idAreaSiguiente) {
-		this.idAreaSiguiente = idAreaSiguiente;
-	}
+  public void setIdAreaSiguiente(String idAreaSiguiente) {
+    this.idAreaSiguiente = idAreaSiguiente;
+  }
 
-	public String getIdusuario() {
-		return idusuario;
-	}
+  public String getIdusuario() {
+    return idusuario;
+  }
 
-	public void setIdusuario(String idusuario) {
-		this.idusuario = idusuario;
-	}
+  public void setIdusuario(String idusuario) {
+    this.idusuario = idusuario;
+  }
 
-	public Long getNumReclamo() {
-		return numReclamo;
-	}
+  public Long getNumReclamo() {
+    return numReclamo;
+  }
 
-	public void setNumReclamo(Long numReclamo) {
-		this.numReclamo = numReclamo;
-	}
+  public void setNumReclamo(Long numReclamo) {
+    this.numReclamo = numReclamo;
+  }
 
-	public Long getNumReconsideracion() {
-		return numReconsideracion;
-	}
+  public Long getNumReconsideracion() {
+    return numReconsideracion;
+  }
 
-	public void setNumReconsideracion(Long numReconsideracion) {
-		this.numReconsideracion = numReconsideracion;
-	}
+  public void setNumReconsideracion(Long numReconsideracion) {
+    this.numReconsideracion = numReconsideracion;
+  }
 
-	public Long getNumApelacion() {
-		return numApelacion;
-	}
+  public Long getNumApelacion() {
+    return numApelacion;
+  }
 
-	public void setNumApelacion(Long numApelacion) {
-		this.numApelacion = numApelacion;
-	}
+  public void setNumApelacion(Long numApelacion) {
+    this.numApelacion = numApelacion;
+  }
 
-	public String getTareaAreaSiguiente() {
-		return tareaAreaSiguiente;
-	}
+  public String getTareaAreaSiguiente() {
+    return tareaAreaSiguiente;
+  }
 
-	public void setTareaAreaSiguiente(String tareaAreaSiguiente) {
-		this.tareaAreaSiguiente = tareaAreaSiguiente;
-	}
+  public void setTareaAreaSiguiente(String tareaAreaSiguiente) {
+    this.tareaAreaSiguiente = tareaAreaSiguiente;
+  }
 
-	public String getTareaRealizada() {
-		return tareaRealizada;
-	}
+  public String getTareaRealizada() {
+    return tareaRealizada;
+  }
 
-	public void setTareaRealizada(String tareaRealizada) {
-		this.tareaRealizada = tareaRealizada;
-	}
+  public void setTareaRealizada(String tareaRealizada) {
+    this.tareaRealizada = tareaRealizada;
+  }
 }

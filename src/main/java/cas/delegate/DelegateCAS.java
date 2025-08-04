@@ -21,7 +21,7 @@ import org.springframework.web.multipart.MultipartFile;
 import pojo.CAS_TableBeanBindingFileExcelResultadoAcciones;
 import pojo.entity.CAS_TableBeanBinding_AccionesBySistemaFechaRegistro;
 import pojo.entity.CAS_TableBeanBinding_CargaTrabajoGenerada;
-import pojo.DetalleSeguimientoCargaTrabajo;
+import pojo.entity.DetalleSeguimientoCargaTrabajo;
 import pojo.LevantaMuestreoRechazo;
 import pojo.LevantaResultadoAccionesRechazo;
 import pojo.entity.TableBeanBinding_AccionesByCodTipoAccionSistemaFechaRegistroNumInscripcion;

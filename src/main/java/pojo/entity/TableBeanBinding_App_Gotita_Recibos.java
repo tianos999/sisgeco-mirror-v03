@@ -1,6 +1,5 @@
 /*
- * To change this template, choose Tools | Templates
- * and open the template in the editor.
+ * To change this template, choose Tools | Templates and open the template in the editor.
  */
 package pojo.entity;
 
@@ -17,77 +16,78 @@ import jakarta.persistence.SqlResultSetMapping;
  * @author pablojesus
  */
 @Entity
-@NamedNativeQuery(name = "TableBeanBinding_App_Gotita_Recibos.sp_app_gotita_recibos", query = "select * from sp_app_gotita_recibos(?);", resultSetMapping = "mapping_TableBeanBinding_App_Gotita_Recibos")
-@SqlResultSetMapping(name = "mapping_TableBeanBinding_App_Gotita_Recibos", entities = {
-		@EntityResult(entityClass = TableBeanBinding_App_Gotita_Recibos.class) })
+@NamedNativeQuery(name = "TableBeanBinding_App_Gotita_Recibos.sp_app_gotita_recibos",
+    query = "select * from sp_app_gotita_recibos(?);",
+    resultSetMapping = "mapping_TableBeanBinding_App_Gotita_Recibos")
+@SqlResultSetMapping(name = "mapping_TableBeanBinding_App_Gotita_Recibos",
+    entities = {@EntityResult(entityClass = TableBeanBinding_App_Gotita_Recibos.class)})
 public class TableBeanBinding_App_Gotita_Recibos implements Serializable {
 
-	@Id
-	private String nroinscripcion;
-	private String serie;
-	private String nrodocumento;
-	private String mes;
-	private String anio;
-	private String nrofacturacion;
-	private String total;
+  @Id
+  private String nroinscripcion;
+  private String serie;
+  private String nrodocumento;
+  private String mes;
+  private String anio;
+  private String nrofacturacion;
+  private String total;
 
-	public TableBeanBinding_App_Gotita_Recibos() {
-	}
+  public TableBeanBinding_App_Gotita_Recibos() {}
 
-	public String getNroinscripcion() {
-		return nroinscripcion;
-	}
+  public String getNroinscripcion() {
+    return nroinscripcion;
+  }
 
-	public void setNroinscripcion(String nroinscripcion) {
-		this.nroinscripcion = nroinscripcion;
-	}
+  public void setNroinscripcion(String nroinscripcion) {
+    this.nroinscripcion = nroinscripcion;
+  }
 
-	public String getSerie() {
-		return serie;
-	}
+  public String getSerie() {
+    return serie;
+  }
 
-	public void setSerie(String serie) {
-		this.serie = serie;
-	}
+  public void setSerie(String serie) {
+    this.serie = serie;
+  }
 
-	public String getNrodocumento() {
-		return nrodocumento;
-	}
+  public String getNrodocumento() {
+    return nrodocumento;
+  }
 
-	public void setNrodocumento(String nrodocumento) {
-		this.nrodocumento = nrodocumento;
-	}
+  public void setNrodocumento(String nrodocumento) {
+    this.nrodocumento = nrodocumento;
+  }
 
-	public String getMes() {
-		return mes;
-	}
+  public String getMes() {
+    return mes;
+  }
 
-	public void setMes(String mes) {
-		this.mes = mes;
-	}
+  public void setMes(String mes) {
+    this.mes = mes;
+  }
 
-	public String getAnio() {
-		return anio;
-	}
+  public String getAnio() {
+    return anio;
+  }
 
-	public void setAnio(String anio) {
-		this.anio = anio;
-	}
+  public void setAnio(String anio) {
+    this.anio = anio;
+  }
 
-	public String getNrofacturacion() {
-		return nrofacturacion;
-	}
+  public String getNrofacturacion() {
+    return nrofacturacion;
+  }
 
-	public void setNrofacturacion(String nrofacturacion) {
-		this.nrofacturacion = nrofacturacion;
-	}
+  public void setNrofacturacion(String nrofacturacion) {
+    this.nrofacturacion = nrofacturacion;
+  }
 
-	public String getTotal() {
-		return total;
-	}
+  public String getTotal() {
+    return total;
+  }
 
-	public void setTotal(String total) {
-		this.total = total;
-	}
+  public void setTotal(String total) {
+    this.total = total;
+  }
 
 }

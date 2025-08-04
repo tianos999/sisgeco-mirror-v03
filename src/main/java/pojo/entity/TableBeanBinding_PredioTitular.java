@@ -18,7 +18,8 @@ import jakarta.persistence.TemporalType;
  */
 @Entity
 @NamedNativeQuery(name = "TableBeanBinding_PredioTitular.getPredioTitular",
-    query = "select * from sp_ca_getprediotitular (:numPredio);", resultSetMapping = "mappingPredioTitular")
+    query = "select * from sp_ca_getprediotitular (:numPredio);",
+    resultSetMapping = "mappingPredioTitular")
 @SqlResultSetMapping(name = "mappingPredioTitular",
     entities = {@EntityResult(entityClass = TableBeanBinding_PredioTitular.class,
         fields = {@FieldResult(name = "numPredio", column = "num_predio"),

@@ -1,6 +1,5 @@
 /*
- * To change this template, choose Tools | Templates
- * and open the template in the editor.
+ * To change this template, choose Tools | Templates and open the template in the editor.
  */
 
 package pojo;
@@ -13,36 +12,35 @@ import java.io.Serializable;
  */
 public class CategoriaBean implements Serializable {
 
-	public CategoriaBean() {
-	}
+  public CategoriaBean() {}
 
-	public CategoriaBean(int codCat, String descripcionCat) {
-		this.codCat = codCat;
-		this.descripcionCat = descripcionCat;
-	}
+  public CategoriaBean(int codCat, String descripcionCat) {
+    this.codCat = codCat;
+    this.descripcionCat = descripcionCat;
+  }
 
-	public int getCodCat() {
-		return codCat;
-	}
+  public int getCodCat() {
+    return codCat;
+  }
 
-	public void setCodCat(int codCat) {
-		this.codCat = codCat;
-	}
+  public void setCodCat(int codCat) {
+    this.codCat = codCat;
+  }
 
-	public String getDescripcionCat() {
-		return descripcionCat;
-	}
+  public String getDescripcionCat() {
+    return descripcionCat;
+  }
 
-	public void setDescripcionCat(String descripcionCat) {
-		this.descripcionCat = descripcionCat;
-	}
+  public void setDescripcionCat(String descripcionCat) {
+    this.descripcionCat = descripcionCat;
+  }
 
-	@Override
-	public String toString() {
-		return this.codCat + " - " + this.descripcionCat;
-	}
+  @Override
+  public String toString() {
+    return this.codCat + " - " + this.descripcionCat;
+  }
 
-	private int codCat;
-	private String descripcionCat;
+  private int codCat;
+  private String descripcionCat;
 
 }

@@ -1,6 +1,5 @@
 /*
- * To change this template, choose Tools | Templates
- * and open the template in the editor.
+ * To change this template, choose Tools | Templates and open the template in the editor.
  */
 package pojo;
 
@@ -16,35 +15,34 @@ import to.TO_SuministroHeader;
  */
 public class ReciboFacturacionSanearCliente implements Serializable {
 
-	private TO_SuministroHeader suministroHeader;
-	private List<TO_ReciboFacturacion> listaRecibosFacturacion;
-	private boolean recibosSaneados;
+  private TO_SuministroHeader suministroHeader;
+  private List<TO_ReciboFacturacion> listaRecibosFacturacion;
+  private boolean recibosSaneados;
 
-	public ReciboFacturacionSanearCliente() {
-	}
+  public ReciboFacturacionSanearCliente() {}
 
-	public TO_SuministroHeader getSuministroHeader() {
-		return suministroHeader;
-	}
+  public TO_SuministroHeader getSuministroHeader() {
+    return suministroHeader;
+  }
 
-	public void setSuministroHeader(TO_SuministroHeader suministroHeader) {
-		this.suministroHeader = suministroHeader;
-	}
+  public void setSuministroHeader(TO_SuministroHeader suministroHeader) {
+    this.suministroHeader = suministroHeader;
+  }
 
-	public List<TO_ReciboFacturacion> getListaRecibosFacturacion() {
-		return listaRecibosFacturacion;
-	}
+  public List<TO_ReciboFacturacion> getListaRecibosFacturacion() {
+    return listaRecibosFacturacion;
+  }
 
-	public void setListaRecibosFacturacion(List<TO_ReciboFacturacion> listaRecibosFacturacion) {
-		this.listaRecibosFacturacion = listaRecibosFacturacion;
-	}
+  public void setListaRecibosFacturacion(List<TO_ReciboFacturacion> listaRecibosFacturacion) {
+    this.listaRecibosFacturacion = listaRecibosFacturacion;
+  }
 
-	public boolean isRecibosSaneados() {
-		return recibosSaneados;
-	}
+  public boolean isRecibosSaneados() {
+    return recibosSaneados;
+  }
 
-	public void setRecibosSaneados(boolean recibosSaneados) {
-		this.recibosSaneados = recibosSaneados;
-	}
+  public void setRecibosSaneados(boolean recibosSaneados) {
+    this.recibosSaneados = recibosSaneados;
+  }
 
 }
