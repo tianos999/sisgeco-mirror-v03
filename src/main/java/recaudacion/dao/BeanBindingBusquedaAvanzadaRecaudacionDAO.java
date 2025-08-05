@@ -31,9 +31,9 @@ public class BeanBindingBusquedaAvanzadaRecaudacionDAO implements BeanBindingBus
 		try {
 			lista = s.createNamedQuery(
 					"rec_TableBeanBinding_Recibo_Facturacion_Busqueda_Avanzada.getRecibosFacturacion_x_numInscripcion", rec_TableBeanBinding_Recibo_Facturacion_Busqueda_Avanzada.class)
-					.setParameter(1, num_inscripcion)
-					.setParameter(2, anulados)
-					.setParameter(3, soloRecibosPendientes)
+					.setParameter("num_inscripcion", num_inscripcion)
+					.setParameter("anulados", anulados)
+					.setParameter("soloRecibosPendientes", soloRecibosPendientes)
 					.getResultList();
 		} catch (Exception e) {
 			verlog.warn("buscarReciboFacturacion_x_numInscripcion-------->" + e.getMessage());
@@ -50,14 +50,14 @@ public class BeanBindingBusquedaAvanzadaRecaudacionDAO implements BeanBindingBus
 		try {
 			lista = s
 					.createNamedQuery("rec_TableBeanBinding_Recibo_Colateral_Busqueda_Avanzada.getRecibosColaterales", rec_TableBeanBinding_Recibo_Colateral_Busqueda_Avanzada.class)
-					.setParameter(1, opcion)
-					.setParameter(2, numSolicitud)
-					.setParameter(3, numInscripcion)
-					.setParameter(4, idTipoDoc)
-					.setParameter(5, numDoc)
-					.setParameter(6, nombre)
-					.setParameter(7, direccion)
-					.setParameter(8, anulados)
+					.setParameter("opcion", opcion)
+					.setParameter("numSolicitud", numSolicitud)
+					.setParameter("numInscripcion", numInscripcion)
+					.setParameter("idTipoDoc", idTipoDoc)
+					.setParameter("numDoc", numDoc)
+					.setParameter("nombre", nombre)
+					.setParameter("direccion", direccion)
+					.setParameter("anulados", anulados)
 					.getResultList();
 		} catch (Exception e) {
 			verlog.warn("buscarReciboColateralBusquedaAvanzada-------->" + e.getMessage());
@@ -73,14 +73,14 @@ public class BeanBindingBusquedaAvanzadaRecaudacionDAO implements BeanBindingBus
 		List<rec_TableBeanBinding_Nota_Pago_Busqueda_Avanzada> lista = null;
 		try {
 			lista = s.createNamedQuery("rec_TableBeanBinding_Nota_Pago_Busqueda_Avanzada.getNotasPago", rec_TableBeanBinding_Nota_Pago_Busqueda_Avanzada.class)
-					.setParameter(1, opcion)
-					.setParameter(2, numSolicitud)
-					.setParameter(3, numInscripcion)
-					.setParameter(4, idTipoDoc)
-					.setParameter(5, numDoc)
-					.setParameter(6, nombre)
-					.setParameter(7, direccion)
-					.setParameter(8, anulados)
+					.setParameter("opcion", opcion)
+					.setParameter("numSolicitud", numSolicitud)
+					.setParameter("numInscripcion", numInscripcion)
+					.setParameter("idTipoDoc", idTipoDoc)
+					.setParameter("numDoc", numDoc)
+					.setParameter("nombre", nombre)
+					.setParameter("direccion", direccion)
+					.setParameter("anulados", anulados)
 					.getResultList();
 		} catch (Exception e) {
 			verlog.warn("buscarNotaPagoBusquedaAvanzada-------->" + e.getMessage());

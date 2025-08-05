@@ -16,7 +16,7 @@ import jakarta.persistence.SqlResultSetMapping;
 
 @Entity
 @NamedNativeQuery(name = "rec_TableBeanBinding_DetalleReciboColat.getdetalleReciboColat",
-    query = "select * from sp_rec_detalle_recibo(?,?,?) ",
+    query = "select * from sp_rec_detalle_recibo(:reccol_serie,:reccol_codigo,:reccol_verificacion) ",
     resultSetMapping = "mappingdatosDetalleRec")
 @SqlResultSetMapping(name = "mappingdatosDetalleRec",
     entities = {@EntityResult(entityClass = rec_TableBeanBinding_DetalleReciboColat.class,

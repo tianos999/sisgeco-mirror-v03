@@ -170,7 +170,7 @@ public class AdministrarServiceBusiness implements AdministrarServiceBusinessLoc
 	    try {
 	        s = Sesion.getSesionComercial();
 	        Query<me_TableBeanBinding_DataClie> consulta = s.createNamedQuery("me_TableBeanBinding_DataClie.getDataClieFacturacionCortada", me_TableBeanBinding_DataClie.class )
-	            .setParameter(0, idContratoService);
+	            .setParameter("idContratoService", idContratoService);
 	        lista = consulta.getResultList();
 	
 	    } finally {
@@ -186,9 +186,9 @@ public class AdministrarServiceBusiness implements AdministrarServiceBusinessLoc
 	    try {
 	        s = Sesion.getSesionComercial();
 	        Query<me_TableBeanBinding_DataClie> consulta = s.createNamedQuery("me_TableBeanBinding_DataClie.getDataClieProvinciaDistritoCiclo", me_TableBeanBinding_DataClie.class)
-	                .setParameter(0, id_provincia)
-	                .setParameter(1, id_distrito)
-	                .setParameter(2, id_ciclo);
+	                .setParameter("id_provincia", id_provincia)
+	                .setParameter("id_distrito", id_distrito)
+	                .setParameter("id_ciclo", id_ciclo);
 	        lista = consulta.getResultList();
 	    } finally {
 	        Sesion.cerrarSession(s);

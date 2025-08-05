@@ -16,9 +16,9 @@ import jakarta.persistence.SqlResultSetMapping;
 @Entity
 @NamedNativeQueries({
     @NamedNativeQuery(name = "se_TableBeanBinding_UsuariosPorSistema.getSP",
-    query = "select * from sp_get_usuario_x_sistema(?)", resultSetMapping = "rsmapping_1371763930893"),
+    query = "select * from sp_get_usuario_x_sistema(:sistema)", resultSetMapping = "rsmapping_1371763930893"),
     @NamedNativeQuery(name = "se_TableBeanBinding_UsuariosPorSistema.getPorNumSistemaAndNumRol",
-    query = "select * from sp_get_usuario_x_sistema_and_rol(?,?)", resultSetMapping = "rsmapping_1371763930893")
+    query = "select * from sp_get_usuario_x_sistema_and_rol(:sistema,:numrol)", resultSetMapping = "rsmapping_1371763930893")
 })
 @SqlResultSetMapping(name = "rsmapping_1371763930893", entities = {
     @EntityResult(entityClass = se_TableBeanBinding_UsuariosPorSistema.class, fields = {

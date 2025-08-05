@@ -22,10 +22,10 @@ import jakarta.persistence.SqlResultSetMapping;
 @Entity
 @NamedNativeQueries({
     @NamedNativeQuery(name = "me_TableBeanBinding_DataClie.getDataClieFacturacionCortada",
-        query = "select * from sp_cob_get_info_suministros_fact_cortada_service(?);",
+        query = "select * from sp_cob_get_info_suministros_fact_cortada_service(:idContratoService);",
         resultSetMapping = "miMappingGetDataClie"),
     @NamedNativeQuery(name = "me_TableBeanBinding_DataClie.getDataClieProvinciaDistritoCiclo",
-        query = "select * from sp_cob_get_info_suministros_data_clie(?,?,?);",
+        query = "select * from sp_cob_get_info_suministros_data_clie(:id_provincia,:id_distrito,:id_ciclo);",
         resultSetMapping = "miMappingGetDataClie")})
 @SqlResultSetMapping(name = "miMappingGetDataClie",
     entities = {@EntityResult(entityClass = me_TableBeanBinding_DataClie.class,

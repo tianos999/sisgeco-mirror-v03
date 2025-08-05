@@ -3599,8 +3599,8 @@ public class ReclamosBusiness implements ReclamosBusinessLocal {
 			s = Sesion.getSesionComercial();
 			informacionProblemaReclamo = s
 					.createNamedQuery("ca_TableBeanBinding_BuscarProblemaReclamo.getdatosProblemaReclamo", ca_TableBeanBinding_BuscarProblemaReclamo.class)
-					.setParameter(1, tipoReclamoProblema)
-					.setParameter(2, idCorrReclamoProblema)
+					.setParameter("tipoReclamoProblema", tipoReclamoProblema)
+					.setParameter("idCorrReclamoProblema", idCorrReclamoProblema)
 					.uniqueResultOptional()
 					.orElse(null);
 			if (informacionProblemaReclamo == null) {
@@ -3966,7 +3966,7 @@ public class ReclamosBusiness implements ReclamosBusinessLocal {
 			s = Sesion.getSesionComercial();
 			datosQueja = s
 					.createNamedQuery("ca_TableBeanBinding_BuscarDatosQuejaSunass.getdatosQuejaSunass", ca_TableBeanBinding_BuscarDatosQuejaSunass.class)
-					.setParameter(1, numQueja)
+					.setParameter("numQueja", numQueja)
 					.setMaxResults(1)
 					.uniqueResult();
 			
@@ -4155,8 +4155,8 @@ public class ReclamosBusiness implements ReclamosBusinessLocal {
 			s = Sesion.getSesionComercial();
 			informacionProblemaReclamo = s
 					.createNamedQuery("ca_TableBeanBinding_BuscarProblemaReclamo.getdatosProblemaReclamo", ca_TableBeanBinding_BuscarProblemaReclamo.class)
-					.setParameter(1, tipoReclamoProblema)
-					.setParameter(2, idCorrReclamoProblema)
+					.setParameter("tipoReclamoProblema", tipoReclamoProblema)
+					.setParameter("idCorrReclamoProblema", idCorrReclamoProblema)
 					.uniqueResultOptional()
 					.orElse(null);
 			
@@ -4727,10 +4727,10 @@ public class ReclamosBusiness implements ReclamosBusinessLocal {
 					tbReclamo.getIdCorrReclamo());
 			int idAreaActualReclamo = Integer.valueOf(tbSeguimientoReclamosUltimo.getIdAreaSiguienteT());
 
-			mensaje = s.createNativeQuery("select * from f_eliminar_reclamo(?,?,?)", String.class)
-					.setParameter(1, tbReclamoEliminado.getIdCorrReclamo())
-					.setParameter(2, tbReclamoEliminado.getDniUsuarioEliminacion())
-					.setParameter(3, tbReclamoEliminado.getMotivoEliminacion())
+			mensaje = s.createNativeQuery("select * from f_eliminar_reclamo(:idCorrReclamo,:dniUsuarioEliminacion,:motivoEliminacion)", String.class)
+					.setParameter("idCorrReclamo", tbReclamoEliminado.getIdCorrReclamo())
+					.setParameter("dniUsuarioEliminacion", tbReclamoEliminado.getDniUsuarioEliminacion())
+					.setParameter("motivoEliminacion", tbReclamoEliminado.getMotivoEliminacion())
 					.uniqueResultOptional()
 					.orElse(null);
 			
@@ -4835,10 +4835,10 @@ public class ReclamosBusiness implements ReclamosBusinessLocal {
 	public void verificarSuministroTieneReclamoPendienteRegistradoOficinaVirtual(Session s, Long numInscripcion) {
 		System.out.println("verificarSuministroTieneReclamoPendienteRegistradoOficinaVirtual");
 		int numReclamosActivosIngresadoOV = s.createNativeQuery(
-				"select count(*) from tb_reclamo where num_inscripcion = ? and id_tipo_plataforma_t = ? and flag_reclamo_finalizado = ?", Integer.class)
-				.setParameter(1, numInscripcion)
-				.setParameter(2, Parametro.idTipoPlataformaT_PAGINA_WEB.getInteger())
-				.setParameter(3, Boolean.FALSE)
+				"select count(*) from tb_reclamo where num_inscripcion = :numInscripcion and id_tipo_plataforma_t = :idTipoPlataformaT_PAGINA_WEB and flag_reclamo_finalizado = :flag", Integer.class)
+				.setParameter("numInscripcion", numInscripcion)
+				.setParameter("idTipoPlataformaT_PAGINA_WEB", Parametro.idTipoPlataformaT_PAGINA_WEB.getInteger())
+				.setParameter("flag", Boolean.FALSE)
 				.uniqueResultOptional()
 				.orElse(0);
 		
@@ -5019,8 +5019,8 @@ public class ReclamosBusiness implements ReclamosBusinessLocal {
 			int idAreaActualReclamo = Integer.valueOf(tbSeguimientoReclamosUltimo.getIdAreaSiguienteT());
 
 			mensajeReversionFinalizacionProcesoReclamo = s
-					.createNativeQuery("SELECT * FROM f_revertir_finalizacion_reclamo(?)", String.class)
-					.setParameter(1, numReclamo)
+					.createNativeQuery("SELECT * FROM f_revertir_finalizacion_reclamo(:numReclamo)", String.class)
+					.setParameter("numReclamo", numReclamo)
 					.uniqueResultOptional()
 					.orElse(null);
 			

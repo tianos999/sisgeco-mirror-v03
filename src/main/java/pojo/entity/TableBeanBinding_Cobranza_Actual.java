@@ -14,7 +14,7 @@ import pojo.TableBeanBinding_Cobranza_ActualPK;
 @Entity
 // @IdClass(TableBeanBinding_Cobranza_Actual_IdCompuesto.class)
 @NamedNativeQuery(name = "TableBeanBinding_Cobranza_Actual.consultar_cobranza_actual",
-    query = "select * from sp_ger_consultar_cobranza_actual(?)",
+    query = "select * from sp_ger_consultar_cobranza_actual(:fechaHora)",
     resultSetMapping = "mappingTablaBeanBinding_Cobranza_Actual")
 @SqlResultSetMapping(name = "mappingTablaBeanBinding_Cobranza_Actual",
     entities = {@EntityResult(entityClass = TableBeanBinding_Cobranza_Actual.class,

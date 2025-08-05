@@ -20,7 +20,7 @@ import jakarta.persistence.SqlResultSetMapping;
 @Entity
 @NamedNativeQueries({@NamedNativeQuery(
     name = "TableBeanBinding_Recurso_Apelacion.getRecursoApelacionPorNumApelacion",
-    query = "select * from sp_mac_recurso_apelacion(?)",
+    query = "select * from sp_mac_recurso_apelacion(:numApelacion)",
     resultSetMapping = "mappingRecursoApelacion")})
 @SqlResultSetMapping(name = "mappingRecursoApelacion", entities = {@EntityResult(
     entityClass = TableBeanBinding_Recurso_Apelacion.class,

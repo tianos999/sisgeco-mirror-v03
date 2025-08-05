@@ -21,7 +21,7 @@ import jakarta.persistence.SqlResultSetMapping;
 @Entity
 @NamedNativeQueries({
     @NamedNativeQuery(name = "rec_TableBeanBinding_Nota_Pago_Busqueda_Avanzada.getNotasPago",
-        query = "select * from sp_rec_notas_pago_busquedaavanzada(?,?,?,?,?,?,?,?);",
+        query = "select * from sp_rec_notas_pago_busquedaavanzada(:opcion,:numSolicitud,:numInscripcion,:idTipoDoc,:numDoc,:nombre,:direccion,:anulados);",
         resultSetMapping = "mappingNotaPagoBusquedaAvanzada")})
 @SqlResultSetMapping(name = "mappingNotaPagoBusquedaAvanzada",
     entities = {@EntityResult(entityClass = rec_TableBeanBinding_Nota_Pago_Busqueda_Avanzada.class,

@@ -20,7 +20,7 @@ import jakarta.persistence.SqlResultSetMapping;
 @Entity
 @NamedNativeQueries({
     @NamedNativeQuery(name = "rec_TablaBeanBinding_Cajeros_con_o_sin_Cierre.getCajeros_CS_Cierre",
-        query = " select * from sp_rec_cajeros_con_sin_cierre(?,?)",
+        query = " select * from sp_rec_cajeros_con_sin_cierre(:idOficina,:fechaAutorizada)",
         resultSetMapping = "mappingCajerosCierres"), // Se
                                                      // usa
                                                      // para
@@ -30,7 +30,7 @@ import jakarta.persistence.SqlResultSetMapping;
                                                      // Cierre
     @NamedNativeQuery(
         name = "rec_TablaBeanBinding_Cajeros_con_o_sin_Cierre.getCajeros_CS_CierreTodos",
-        query = " select * from sp_rec_cajeros_con_sin_cierre_todos(?,?)",
+        query = " select * from sp_rec_cajeros_con_sin_cierre_todos(:idOficina,:fechaAutorizada)",
         resultSetMapping = "mappingCajerosCierres")// Se
                                                    // usa
                                                    // para

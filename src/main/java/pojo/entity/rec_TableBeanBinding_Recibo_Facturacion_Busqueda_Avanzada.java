@@ -17,7 +17,7 @@ import jakarta.persistence.SqlResultSetMapping;
 @Entity
 @NamedNativeQueries({@NamedNativeQuery(
     name = "rec_TableBeanBinding_Recibo_Facturacion_Busqueda_Avanzada.getRecibosFacturacion_x_numInscripcion",
-    query = "select * from sp_rec_recibos_facturacion_busquedaavanzada(?,?,?);",
+    query = "select * from sp_rec_recibos_facturacion_busquedaavanzada(:num_inscripcion,:anulados,:soloRecibosPendientes);",
     resultSetMapping = "mappingReciboFacturacionBusquedaAvanzada")})
 @SqlResultSetMapping(name = "mappingReciboFacturacionBusquedaAvanzada",
     entities = {

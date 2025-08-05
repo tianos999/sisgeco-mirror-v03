@@ -21,11 +21,11 @@ import jakarta.persistence.SqlResultSetMapping;
 @Entity
 @NamedNativeQueries({@NamedNativeQuery(
     name = "TableBeanBinding_Relacion_Comprobantes_Anulacion_Recaudacion.getRelacionComprobantesAnulacionRecaudacion",
-    query = "select * from sp_rec_anular_recaudacion_por_ticket(?,?,?);",
+    query = "select * from sp_rec_anular_recaudacion_por_ticket(:nroTicket,:idUsuarioAnulacion,:motivoAnulacion);",
     resultSetMapping = "mappingAnulacionRecaudacion"),
     @NamedNativeQuery(
         name = "TableBeanBinding_Relacion_Comprobantes_Anulacion_Recaudacion.getRelacionComprobantesAnulacionRecaudacionNoTRACE",
-        query = "select * from sp_rec_anular_recaudacion_simple_desde_ticket(?,?,?);",
+        query = "select * from sp_rec_anular_recaudacion_simple_desde_ticket(:nroTicket,:idUsuarioAnulacion,:motivoAnulacion);",
         resultSetMapping = "mappingAnulacionRecaudacion")})
 @SqlResultSetMapping(name = "mappingAnulacionRecaudacion",
     entities = {@EntityResult(

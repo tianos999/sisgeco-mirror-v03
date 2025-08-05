@@ -21,18 +21,18 @@ import jakarta.persistence.SqlResultSetMapping;
 @NamedNativeQueries({
     @NamedNativeQuery(
         name = "TableBeanBinding_SuministroMensajesReciboFacturacion.getReciboNumInscripcion",
-        query = "select * from sp_fac_findrecibonuminscripcion( ?,?,?);",
+        query = "select * from sp_fac_findrecibonuminscripcion( :numInscripcion,:idPeriodoAnio,:idPeriodMes);",
         resultSetMapping = "mapping_SumiMsjReciboFacturacion"),
     @NamedNativeQuery(
         name = "TableBeanBinding_SuministroMensajesReciboFacturacion.getReciboCodCatastral",
-        query = "select * from sp_fac_findrecibocodcatastral( ?,?,?,?,?,?,?,?,?,?);",
+        query = "select * from sp_fac_findrecibocodcatastral( :id_provincia,:id_distrito,:id_sector,:id_manzana,:lote,:sublote,:islimitado,:idPeriodoAnio,:idPeriodMes,:idCiclo);",
         resultSetMapping = "mapping_SumiMsjReciboFacturacion"),
     @NamedNativeQuery(
         name = "TableBeanBinding_SuministroMensajesReciboFacturacion.getReciboRangoCodCatastral",
-        query = "select * from sp_fac_findreciborangocodcatastral( ?,?,?,?,?,?,?,?,?,?,?,?);",
+        query = "select * from sp_fac_findreciborangocodcatastral( :id_provincia_o,:id_distrito_o,:id_sector_o,:id_manzana_o,:lote_o,:sublote_o,:lote_f,:sublote_f,:islimitado,:idPeriodoAnio,:idPeriodMes,:idCiclo);",
         resultSetMapping = "mapping_SumiMsjReciboFacturacion"),
     @NamedNativeQuery(name = "TableBeanBinding_SuministroMensajesReciboFacturacion.getReciboZona",
-        query = "select * from sp_fac_findreciboZona( ?,?,?,?,?,?,?);",
+        query = "select * from sp_fac_findreciboZona( :id_provincia,:id_distrito,:numZona,:idPeriodoAnio,:idPeriodMes,:idCiclo,:islimitado);",
         resultSetMapping = "mapping_SumiMsjReciboFacturacion")})
 @SqlResultSetMapping(name = "mapping_SumiMsjReciboFacturacion",
     entities = {

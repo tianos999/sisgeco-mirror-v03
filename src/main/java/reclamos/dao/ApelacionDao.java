@@ -28,8 +28,8 @@ public class ApelacionDao implements ApelacionDaoLocal {
 		List<mac_TableBeanBinding_ApelacionesParaSunass> lista = null;
 		try {
 			lista = s.createNamedQuery("mac_TableBeanBinding_ApelacionesParaSunass.getApelaciones", mac_TableBeanBinding_ApelacionesParaSunass.class)
-					.setParameter(1, idProvincia)
-					.setParameter(2, idDistrito)
+					.setParameter("idProvincia", idProvincia)
+					.setParameter("idDistrito", idDistrito)
 					.getResultList();
 		} catch (RuntimeException ex) {
 			verlog.debug("ApelacionDao.java", ex);

@@ -3273,9 +3273,9 @@ public class BusinessPagos implements BusinessPagosLocal {
         tbOficinaRecaudacion = tbRecaudador.getTbOficinaRecaudacion();
         if (tbOficinaRecaudacion != null) {
           tbCierreDiarioOficinaRecaudacion = s.createQuery(
-              " from TbCierreDiarioOficinaRecaudacion as o where o.tbOficinaRecaudacion.idCorrOficinaRecaudacion=? order by o.idCorrCierreOficinaRecaudacion desc",
+              " from TbCierreDiarioOficinaRecaudacion as o where o.tbOficinaRecaudacion.idCorrOficinaRecaudacion=:tbOficinaRecaudacion order by o.idCorrCierreOficinaRecaudacion desc",
               TbCierreDiarioOficinaRecaudacion.class)
-              .setParameter(1, tbOficinaRecaudacion.getIdCorrOficinaRecaudacion()).setMaxResults(1)
+              .setParameter("tbOficinaRecaudacion", tbOficinaRecaudacion.getIdCorrOficinaRecaudacion()).setMaxResults(1)
               .uniqueResultOptional().orElse(null);
           if (tbCierreDiarioOficinaRecaudacion != null) {
             if (new Fecha(Calendar.getInstance().getTime()).getFecha()
@@ -3312,9 +3312,9 @@ public class BusinessPagos implements BusinessPagosLocal {
         tbOficinaRecaudacion = tbSupervisor.getTbOficinaRecaudacion();
         if (tbOficinaRecaudacion != null) {
           tbCierreDiarioOficinaRecaudacion = s.createQuery(
-              " from TbCierreDiarioOficinaRecaudacion as o where o.tbOficinaRecaudacion.idCorrOficinaRecaudacion=? order by o.idCorrCierreOficinaRecaudacion desc",
+              " from TbCierreDiarioOficinaRecaudacion as o where o.tbOficinaRecaudacion.idCorrOficinaRecaudacion=:IdCorrOficinaRecaudacion order by o.idCorrCierreOficinaRecaudacion desc",
               TbCierreDiarioOficinaRecaudacion.class)
-              .setParameter(1, tbOficinaRecaudacion.getIdCorrOficinaRecaudacion()).setMaxResults(1)
+              .setParameter("IdCorrOficinaRecaudacion", tbOficinaRecaudacion.getIdCorrOficinaRecaudacion()).setMaxResults(1)
               .uniqueResultOptional().orElse(null);
           if (tbCierreDiarioOficinaRecaudacion != null) {
             if (new Fecha(Calendar.getInstance().getTime()).getFecha()
@@ -3472,7 +3472,8 @@ public class BusinessPagos implements BusinessPagosLocal {
           .createNamedQuery(
               "rec_TablaBeanBinding_Cajeros_con_o_sin_Cierre.getCajeros_CS_CierreTodos",
               rec_TablaBeanBinding_Cajeros_con_o_sin_Cierre.class)
-          .setParameter(1, idOficina).setParameter(2, new Fecha(fec).getFecha()).getResultList();
+          .setParameter("idOficina", idOficina)
+              .setParameter("fechaAutorizada", new Fecha(fec).getFecha()).getResultList();
     } finally {
       Sesion.cerrarSession(s);
     }

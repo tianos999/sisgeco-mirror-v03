@@ -295,9 +295,9 @@ public class AdministrarPagos implements AdministrarPagosLocal {
 		List<rec_TableBeanBinding_DetalleReciboColat> lista = null;
 		try {
 			lista = s.createNamedQuery("rec_TableBeanBinding_DetalleReciboColat.getdetalleReciboColat", rec_TableBeanBinding_DetalleReciboColat.class)
-					.setParameter(1, reccol_serie)
-					.setParameter(2, reccol_codigo)
-					.setParameter(3, reccol_verificacion)
+					.setParameter("reccol_serie", reccol_serie)
+					.setParameter("reccol_codigo", reccol_codigo)
+					.setParameter("reccol_verificacion", reccol_verificacion)
 					.list();
 		} catch (Exception e) {
 			throw e;
@@ -318,7 +318,7 @@ public class AdministrarPagos implements AdministrarPagosLocal {
 		try {
 
 			lista = s.createNamedQuery("rec_TableBeanBinding_DetalleReciboNota.getdetalleReciboNota", rec_TableBeanBinding_DetalleReciboNota.class)
-					.setParameter(1, idCorrNota)
+					.setParameter("idCorrNota", idCorrNota)
 					.getResultList();
 		} catch (Exception e) {
 			throw e;
@@ -958,9 +958,9 @@ public class AdministrarPagos implements AdministrarPagosLocal {
 			int id_provincia, int id_distrito) throws Exception {
 		List<rec_TableBeanBinding_DetalleLiquidacion> lista = null;
 		lista = s.createNamedQuery("rec_TableBeanBinding_DetalleLiquidacion.getdetalleReciboColat", rec_TableBeanBinding_DetalleLiquidacion.class)
-				.setParameter(1, fecha)
-				.setParameter(2, id_provincia)
-				.setParameter(3, id_distrito)
+				.setParameter("fecha", fecha)
+				.setParameter("id_provincia", id_provincia)
+				.setParameter("id_distrito", id_distrito)
 				.getResultList();
 		return lista;
 	}
@@ -2709,8 +2709,8 @@ public class AdministrarPagos implements AdministrarPagosLocal {
 			Long inscripcionOgrupo, int tipoBusqueda) {
 		List<TableBeanBinding_SuministroReciboFacturacion> lista = null;
 		lista = sesion.createNamedQuery("TableBeanBinding_SuministroReciboFacturacion.getReciboNumInscripcion", TableBeanBinding_SuministroReciboFacturacion.class)
-				.setParameter(1, inscripcionOgrupo)
-				.setParameter(2, tipoBusqueda)
+				.setParameter("inscripcionOgrupo", inscripcionOgrupo)
+				.setParameter("tipoBusqueda", tipoBusqueda)
 				.list();
 		return lista;
 	}
@@ -2726,8 +2726,8 @@ public class AdministrarPagos implements AdministrarPagosLocal {
 		filtroPago.append(" OR t.idEstadoReciboT=").append(Parametro.IdEstadoPagoRF_PENDIENTE_CONVENIO.getInt());// 9
 		filtroPago.append(" OR t.idEstadoReciboT=").append(Parametro.IdEstadoPagoRF_RECLAMO.getInt()).append(")");// 12
 
-		Query<TbReciboFacturacion> query = s.createQuery("FROM TbReciboFacturacion t WHERE t.tbSuministro.numInscripcion = ? " + filtroPago, TbReciboFacturacion.class)
-				.setParameter(1, numInscripcion);
+		Query<TbReciboFacturacion> query = s.createQuery("FROM TbReciboFacturacion t WHERE t.tbSuministro.numInscripcion = :numInscripcion " + filtroPago, TbReciboFacturacion.class)
+				.setParameter("numInscripcion", numInscripcion);
 		if (query.list() != null) {
 			facturaciones = query.list();
 		}
@@ -2783,12 +2783,12 @@ public class AdministrarPagos implements AdministrarPagosLocal {
 		DataSource dsComercial = beanBindingRecaudacionDAO.getDsComercial();
 		try {
 			cn = dsComercial.getConnection();
-			cs = cn.prepareCall("{ call sp_rec_buscarrecibofacanterior_numins(?,?,?) }");
-			cs.setLong(1, inscripcionOgrupo);
-			cs.setLong(2, idCorrRecFac);
-			cs.registerOutParameter(3, java.sql.Types.BIGINT);
+			cs = cn.prepareCall("{ call sp_rec_buscarrecibofacanterior_numins(:numinscripcion,:idcorrrecfac,:tipo) }");
+			cs.setLong("numinscripcion", inscripcionOgrupo);
+			cs.setLong("idcorrrecfac", idCorrRecFac);
+			cs.registerOutParameter("v_estadorecibo", java.sql.Types.BIGINT);
 			cs.execute();
-			codigoRecibo = cs.getLong(3);
+			codigoRecibo = cs.getLong("v_num_recibo");
 
 			cs.close();
 		} catch (Exception e) {
@@ -3374,8 +3374,8 @@ public class AdministrarPagos implements AdministrarPagosLocal {
 	public List<RegistroBanco> obtenerRegistrosArchivoBancoPaginado(Session s, long offset, int limit)
 			throws Exception {
 		List<RegistroBanco> lista = s.createNamedQuery("RegistroBanco.getRegistrosBancoPaginado", RegistroBanco.class)
-				.setParameter(1, offset)
-				.setParameter(2, limit)
+				.setParameter("offset", offset)
+				.setParameter("limit", limit)
 				.getResultList();
 		return lista;
 	}
@@ -3456,8 +3456,8 @@ public class AdministrarPagos implements AdministrarPagosLocal {
 	public List<SuministroSaldoFavor> obtenerSuministrosSaldoAFavor(Session s, int idProv, int idDist)
 			throws Exception {
 		List<SuministroSaldoFavor> suministroSaldoFavor = s.createNamedQuery("SuministroSaldoFavor.getSuministrosSaldoAFavor", SuministroSaldoFavor.class)
-			.setParameter(1, idProv)
-			.setParameter(2, idDist)
+			.setParameter("idProv", idProv)
+			.setParameter("idDist", idDist)
 			.getResultList();
 		
 		return suministroSaldoFavor;
@@ -3467,7 +3467,7 @@ public class AdministrarPagos implements AdministrarPagosLocal {
 	public SuministroSaldoFavor obtenerSuministrosSaldoAFavorPorSuministro(Session s, Long numSuministro)
 			throws Exception {
 		SuministroSaldoFavor suministroSaldoFavor = s.createNamedQuery("SuministroSaldoFavor.getSuministrosSaldoAFavorPorSuministro", SuministroSaldoFavor.class)
-			.setParameter(1, numSuministro)
+			.setParameter("numSuministro", numSuministro)
 			.uniqueResultOptional()
 			.orElse(null);
 		
@@ -3878,9 +3878,9 @@ public class AdministrarPagos implements AdministrarPagosLocal {
 			Session sesion, Long nroTicket, String idUsuarioAnulacion, String motivoAnulacion) throws Exception {
 		List<TableBeanBinding_Relacion_Comprobantes_Anulacion_Recaudacion> listaComprobantes = sesion.createNamedQuery(
 				"TableBeanBinding_Relacion_Comprobantes_Anulacion_Recaudacion.getRelacionComprobantesAnulacionRecaudacion", TableBeanBinding_Relacion_Comprobantes_Anulacion_Recaudacion.class)
-				.setParameter(1, nroTicket)
-				.setParameter(2, idUsuarioAnulacion)
-				.setParameter(3, motivoAnulacion)
+				.setParameter("nroTicket", nroTicket)
+				.setParameter("idUsuarioAnulacion", idUsuarioAnulacion)
+				.setParameter("motivoAnulacion", motivoAnulacion)
 				.getResultList();
 		
 		if (listaComprobantes == null) {
@@ -3906,9 +3906,9 @@ public class AdministrarPagos implements AdministrarPagosLocal {
 			Session sesion, Long nroTicket, String idUsuarioAnulacion, String motivoAnulacion) throws Exception {
 		List<TableBeanBinding_Relacion_Comprobantes_Anulacion_Recaudacion> listaComprobantes = sesion.createNamedQuery(
 				"TableBeanBinding_Relacion_Comprobantes_Anulacion_Recaudacion.getRelacionComprobantesAnulacionRecaudacionNoTRACE", TableBeanBinding_Relacion_Comprobantes_Anulacion_Recaudacion.class)
-				.setParameter(1, nroTicket)
-				.setParameter(2, idUsuarioAnulacion)
-				.setParameter(3, motivoAnulacion)
+				.setParameter("nroTicket", nroTicket)
+				.setParameter("idUsuarioAnulacion", idUsuarioAnulacion)
+				.setParameter("motivoAnulacion", motivoAnulacion)
 				.getResultList();
 		
 		if (listaComprobantes == null) {

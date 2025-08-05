@@ -18,7 +18,7 @@ import jakarta.persistence.TemporalType;
  */
 @Entity
 @NamedNativeQuery(name = "mac_TableBeanBinding_ApelacionesParaSunass.getApelaciones",
-    query = "select * from sp_obtener_apelaciones_para_sunass(?,?)",
+    query = "select * from sp_obtener_apelaciones_para_sunass(:idProvincia,:idDistrito)",
     resultSetMapping = "mappingApelacionParaSunass")
 @SqlResultSetMapping(name = "mappingApelacionParaSunass",
     entities = {@EntityResult(entityClass = mac_TableBeanBinding_ApelacionesParaSunass.class,

@@ -398,7 +398,7 @@ public class BusinessBeanBindingRecaudacion implements BusinessBeanBindingRecaud
 			lista = s
 					.createNamedQuery("rec_TableBeanBinding_DetalleRecibo_Suministro.getDetalleRecibo",
 							rec_TableBeanBinding_DetalleRecibo_Suministro.class)
-					.setParameter(1, id_recibo).getResultList();
+					.setParameter("id_recibo", id_recibo).getResultList();
 		} catch (Exception e) {
 			throw e;
 		} finally {
@@ -586,8 +586,8 @@ public class BusinessBeanBindingRecaudacion implements BusinessBeanBindingRecaud
 
 	private List<TbRecaudador> buscarRecaudadoresPorOficina(Session s, long idOficina) {
 		List<TbRecaudador> lista = null;
-		lista = s.createNativeQuery("from TbRecaudador as o where o.tbRecaudadorPK.idCorrOficinaRecaudacion=?",
-				TbRecaudador.class).setParameter(1, idOficina).getResultList();
+		lista = s.createNativeQuery("from TbRecaudador as o where o.tbRecaudadorPK.idCorrOficinaRecaudacion=:idOficina",
+				TbRecaudador.class).setParameter("idOficina", idOficina).getResultList();
 		return lista;
 	}
 
@@ -772,7 +772,7 @@ public class BusinessBeanBindingRecaudacion implements BusinessBeanBindingRecaud
 		List<rec_TablaBeanBinding_Cajeros_con_o_sin_Cierre> cajerosOficina = s
 				.createNamedQuery("rec_TablaBeanBinding_Cajeros_con_o_sin_Cierre.getCajeros_CS_Cierre",
 						rec_TablaBeanBinding_Cajeros_con_o_sin_Cierre.class)
-				.setParameter(1, idOficina).setParameter(2, new Fecha(fechaAutorizada).getFecha()).getResultList();
+				.setParameter("idOficina", idOficina).setParameter("fechaAutorizada", new Fecha(fechaAutorizada).getFecha()).getResultList();
 
 		if (cajerosOficina != null) {
 			for (rec_TablaBeanBinding_Cajeros_con_o_sin_Cierre t : cajerosOficina) {
@@ -2158,8 +2158,8 @@ public class BusinessBeanBindingRecaudacion implements BusinessBeanBindingRecaud
 		long numInscripcion = tbConvenio.getNumInscripcion();
 		Date now = Calendar.getInstance().getTime();
 		TbCuentaCorrienteDetalle corrienteDetalle_actual = s.createNativeQuery(
-				"from TbCuentaCorrienteDetalle as o where o.tbCuentaCorriente.numInscripcion=? order by o.idCorrTbCuentaCorrienteDetalle desc limit 1",
-				TbCuentaCorrienteDetalle.class).setParameter(1, numInscripcion).setMaxResults(1).uniqueResultOptional()
+				"from TbCuentaCorrienteDetalle as o where o.tbCuentaCorriente.numInscripcion=:numInscripcion order by o.idCorrTbCuentaCorrienteDetalle desc limit 1",
+				TbCuentaCorrienteDetalle.class).setParameter("numInscripcion", numInscripcion).setMaxResults(1).uniqueResultOptional()
 				.orElse(null);
 		BigDecimal montoSaldoCtaCte = BigDecimal.ZERO;
 		BigDecimal montoAbono = BigDecimal.ZERO;
@@ -2830,10 +2830,11 @@ public class BusinessBeanBindingRecaudacion implements BusinessBeanBindingRecaud
 					lToDetalles = new ArrayList<TO_RecaudacionDepositoDetalle>();
 					/* DETALLES DE DEPOSITO PENDIENTE DINERO EN EFECTIVO */
 					BigDecimal totalEfectivo = (BigDecimal) s
-							.createNativeQuery("SELECT f_getmontorecaudadoxtipopago(?,?,?,?)", BigDecimal.class)
-							.setParameter(1, dniRecaudador).setParameter(2, rd.getFecha())
-							.setParameter(3, Parametro.idTipoPagoRecibo_DINERO_EN_EFECTIVO.getInt())
-							.setParameter(4, soloEfectivo).uniqueResultOptional().orElse(null);
+							.createNativeQuery("SELECT f_getmontorecaudadoxtipopago(:dniRecaudador,:rdFecha,:idTipoPagoRecibo_DINERO_EN_EFECTIVO,:soloEfectivo)", BigDecimal.class)
+							.setParameter("dniRecaudador", dniRecaudador)
+							.setParameter("rdFecha", rd.getFecha())
+							.setParameter("idTipoPagoRecibo_DINERO_EN_EFECTIVO", Parametro.idTipoPagoRecibo_DINERO_EN_EFECTIVO.getInt())
+							.setParameter("soloEfectivo", soloEfectivo).uniqueResultOptional().orElse(null);
 					if (totalEfectivo != null && totalEfectivo.compareTo(BigDecimal.ZERO) != 0) {
 						List<Parametro> lBillMon = Parametro.getListaTipoDenominacionMonedaEfectivo();
 						for (Parametro ot : lBillMon) {
@@ -2850,9 +2851,10 @@ public class BusinessBeanBindingRecaudacion implements BusinessBeanBindingRecaud
 					if (!soloEfectivo) {
 						/* DETALLES CHEQUES */
 						BigDecimal totalCheques = s
-								.createNativeQuery("SELECT f_getmontorecaudadoxtipopago(?,?,?)", BigDecimal.class)
-								.setParameter(1, dniRecaudador).setParameter(2, rd.getFecha())
-								.setParameter(3, Parametro.idTipoPagoRecibo_CHEQUE.getInt()).uniqueResult();
+								.createNativeQuery("SELECT f_getmontorecaudadoxtipopago(:dniRecaudador,:rdFecha,:idTipoPagoRecibo_CHEQUE)", BigDecimal.class)
+								.setParameter("dniRecaudador", dniRecaudador)
+								.setParameter("rdFecha", rd.getFecha())
+								.setParameter("idTipoPagoRecibo_CHEQUE", Parametro.idTipoPagoRecibo_CHEQUE.getInt()).uniqueResult();
 						if (totalCheques != null && totalCheques.compareTo(BigDecimal.ZERO) != 0) {
 							todet = new TO_RecaudacionDepositoDetalle();
 							todet.setIdTipoPago(Parametro.idTipoPagoRecibo_CHEQUE.getVal());
@@ -2864,9 +2866,10 @@ public class BusinessBeanBindingRecaudacion implements BusinessBeanBindingRecaud
 						}
 						/* DETALLES TRANSFERENCIAS */
 						BigDecimal totalTransferencias = s
-								.createNativeQuery("SELECT f_getmontorecaudadoxtipopago(?,?,?)", BigDecimal.class)
-								.setParameter(1, dniRecaudador).setParameter(2, rd.getFecha())
-								.setParameter(3, Parametro.idTipoPagoRecibo_TRANSFERENCIA_ELECTRONICA.getInt())
+								.createNativeQuery("SELECT f_getmontorecaudadoxtipopago(:dniRecaudador,:rdFecha,:idTipoPagoRecibo_TRANSFERENCIA_ELECTRONICA)", BigDecimal.class)
+								.setParameter("dniRecaudador", dniRecaudador)
+								.setParameter("rdFecha", rd.getFecha())
+								.setParameter("idTipoPagoRecibo_TRANSFERENCIA_ELECTRONICA", Parametro.idTipoPagoRecibo_TRANSFERENCIA_ELECTRONICA.getInt())
 								.uniqueResultOptional().orElse(null);
 						if (totalTransferencias != null && totalTransferencias.compareTo(BigDecimal.ZERO) != 0) {
 							todet = new TO_RecaudacionDepositoDetalle();
@@ -2879,14 +2882,16 @@ public class BusinessBeanBindingRecaudacion implements BusinessBeanBindingRecaud
 						}
 						/* TARJETAS ELECTRONICAS */
 						BigDecimal totalVisa = s
-								.createNativeQuery("SELECT f_getmontorecaudadoxtipopago(?,?,?)", BigDecimal.class)
-								.setParameter(1, dniRecaudador).setParameter(2, rd.getFecha())
-								.setParameter(3, Parametro.idTipoPagoRecibo_TARJETA_VISA.getInt())
+								.createNativeQuery("SELECT f_getmontorecaudadoxtipopago(:dniRecaudador,:rdFecha,:idTipoPagoRecibo_TARJETA_VISA)", BigDecimal.class)
+								.setParameter("dniRecaudador", dniRecaudador)
+								.setParameter("rdFecha", rd.getFecha())
+								.setParameter("idTipoPagoRecibo_TARJETA_VISA", Parametro.idTipoPagoRecibo_TARJETA_VISA.getInt())
 								.uniqueResultOptional().orElse(null);
 						BigDecimal totalMastercard = s
-								.createNativeQuery("SELECT f_getmontorecaudadoxtipopago(?,?,?)", BigDecimal.class)
-								.setParameter(1, dniRecaudador).setParameter(2, rd.getFecha())
-								.setParameter(3, Parametro.idTipoPagoRecibo_TARJETA_MASTERCARD.getInt())
+								.createNativeQuery("SELECT f_getmontorecaudadoxtipopago(:dniRecaudador,:rdFecha,:idTipoPagoRecibo_TARJETA_MASTERCARD)", BigDecimal.class)
+								.setParameter("dniRecaudador", dniRecaudador)
+								.setParameter("rdFecha", rd.getFecha())
+								.setParameter("idTipoPagoRecibo_TARJETA_MASTERCARD", Parametro.idTipoPagoRecibo_TARJETA_MASTERCARD.getInt())
 								.uniqueResultOptional().orElse(null);
 						if (totalVisa.add(totalMastercard).compareTo(BigDecimal.ZERO) != 0) {
 							todet = new TO_RecaudacionDepositoDetalle();
@@ -5236,13 +5241,13 @@ public class BusinessBeanBindingRecaudacion implements BusinessBeanBindingRecaud
 			if (!isBCP) {
 				listaDetalleReciboParaPago = s.createNamedQuery(
 						"TableBeanBinding_DetalleReciboParaPago.getDetalleRecibosParaPagoPorCantidadRecibosConsultar", TableBeanBinding_DetalleReciboParaPago.class)
-						.setParameter(1, numSuministro)
-						.setParameter(2, cantidadRecibosAConsultar)
+						.setParameter("num_suministro", numSuministro)
+						.setParameter("cantidadRecibosAConsultar", cantidadRecibosAConsultar)
 						.getResultList();
 			} else {
 				listaDetalleReciboParaPago = s.createNamedQuery(
 						"TableBeanBinding_DetalleReciboParaPago.getDetalleRecibosParaPagoPorCantidadRecibosConsultarBCP")
-						.setParameter(1, numSuministro)
+						.setParameter("num_suministro", numSuministro)
 						.getResultList();
 			}
 			if (listaDetalleReciboParaPago != null && !listaDetalleReciboParaPago.isEmpty()) {
@@ -5611,7 +5616,7 @@ public class BusinessBeanBindingRecaudacion implements BusinessBeanBindingRecaud
 			s = Sesion.getSesionComercial();
 			tableBeanBinding_App_Gotita_Cliente = s
 					.createNamedQuery("TableBeanBinding_App_Gotita_Cliente.sp_app_gotita_cliente", TableBeanBinding_App_Gotita_Cliente.class)
-					.setParameter(1, numSuministro)
+					.setParameter("num_suministro", numSuministro)
 					.uniqueResultOptional()
 					.orElse(null);
 			
@@ -5631,7 +5636,7 @@ public class BusinessBeanBindingRecaudacion implements BusinessBeanBindingRecaud
 		try {
 			s = Sesion.getSesionComercial();
 			listaRecibos = s.createNamedQuery("TableBeanBinding_App_Gotita_Recibos.sp_app_gotita_recibos", TableBeanBinding_App_Gotita_Recibos.class)
-					.setParameter(1, numSuministro).list();
+					.setParameter("num_suministro", numSuministro).list();
 		} catch (Exception ex) {
 			verlog.warn(ex.getMessage());
 			throw ex;
@@ -5648,7 +5653,7 @@ public class BusinessBeanBindingRecaudacion implements BusinessBeanBindingRecaud
 		try {
 			s = Sesion.getSesionComercial();
 			listaPagos = s.createNamedQuery("TableBeanBinding_App_Gotita_Pagos.sp_app_gotita_pagos", TableBeanBinding_App_Gotita_Pagos.class)
-					.setParameter(1, numSuministro)
+					.setParameter("num_suministro", numSuministro)
 					.getResultList();
 		} catch (Exception ex) {
 			verlog.warn(ex.getMessage());
@@ -5685,9 +5690,9 @@ public class BusinessBeanBindingRecaudacion implements BusinessBeanBindingRecaud
 		String mensaje = "";
 		try {
 			mensaje = (String) sesion
-					.createNativeQuery("SELECT * FROM liberandoCargosPorInteresMoraPendientesDeSuministro(?,?)", String.class)
-					.setParameter(1, numInscripcion)
-					.setParameter(2, idCorrConvenios)
+					.createNativeQuery("SELECT * FROM liberandoCargosPorInteresMoraPendientesDeSuministro(:numInscripcion,:idCorrConvenios)", String.class)
+					.setParameter("numInscripcion", numInscripcion)
+					.setParameter("idCorrConvenios", idCorrConvenios)
 					.uniqueResultOptional()
 					.orElse(null);
 		} catch (Exception e) {

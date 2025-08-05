@@ -865,12 +865,12 @@ public class ReclamoDao implements ReclamoDaoLocal {
 				if (numDoc == -1) {
 					q = s.createNamedQuery(
 							"ca_TableBeanBinding_ReclamosPendientes.getReclamosPendientesByProvinciaDistritoFechaiFechaf", ca_TableBeanBinding_ReclamosPendientes.class);
-					q.setParameter(1, idProvincia);
-					q.setParameter(2, idDistrito);
-					q.setParameter(3, numDoc);
-					q.setParameter(4, idArea);
-					q.setParameter(5, fechaI);// se agrego fecha inicial 15-08-2016
-					q.setParameter(6, fechaF);// se agrego fecha final 15-08-2016
+					q.setParameter("idProvincia", idProvincia);
+					q.setParameter("idDistrito", idDistrito);
+					q.setParameter("numDoc", numDoc);
+					q.setParameter("idArea", idArea);
+					q.setParameter("fechaI", fechaI);// se agrego fecha inicial 15-08-2016
+					q.setParameter("fechaF", fechaF);// se agrego fecha final 15-08-2016
 				} else {
 					TbReclamo tbReclamo = (TbReclamo) s.get(TbReclamo.class, numDoc);
 					Collection<TbSeguimientoReclamos> listSeguimientoReclamo;
@@ -912,12 +912,12 @@ public class ReclamoDao implements ReclamoDaoLocal {
 				if (numDoc == -1) {
 					q = s.createNamedQuery(
 							"ca_TableBeanBinding_ReclamosPendientes.getApelacionesPendientesByProvinciaDistritoFechaiFechaf", ca_TableBeanBinding_ReclamosPendientes.class);
-					q.setParameter(1, idProvincia);
-					q.setParameter(2, idDistrito);
-					q.setParameter(3, numDoc);
-					q.setParameter(4, idArea);
-					q.setParameter(5, fechaI);// se agrego fecha inicial 15-08-2016
-					q.setParameter(6, fechaF);// se agrego fecha final 15-08-2016
+					q.setParameter("idProvincia", idProvincia);
+					q.setParameter("idDistrito", idDistrito);
+					q.setParameter("numDoc", numDoc);
+					q.setParameter("idArea", idArea);
+					q.setParameter("fechaI", fechaI);// se agrego fecha inicial 15-08-2016
+					q.setParameter("fechaF", fechaF);// se agrego fecha final 15-08-2016
 				} else {
 					TbRecursoApelacion tbApelacion = (TbRecursoApelacion) s.get(TbRecursoApelacion.class, numDoc);
 					Collection<TbSeguimientoRecursoApelacion> listSeguimientoApelacion;
@@ -961,12 +961,12 @@ public class ReclamoDao implements ReclamoDaoLocal {
 				if (numDoc == -1) {
 					q = s.createNamedQuery(
 							"ca_TableBeanBinding_ReclamosPendientes.getReconsideracionesPendientesByProvinciaDistritoFechaiFechaf", ca_TableBeanBinding_ReclamosPendientes.class);
-					q.setParameter(1, idProvincia);
-					q.setParameter(2, idDistrito);
-					q.setParameter(3, numDoc);
-					q.setParameter(4, idArea);
-					q.setParameter(5, fechaI);// se agrego fecha inicial 15-08-2016
-					q.setParameter(6, fechaF);// se agrego fecha final 15-08-2016
+					q.setParameter("idProvincia", idProvincia);
+					q.setParameter("idDistrito", idDistrito);
+					q.setParameter("numDoc", numDoc);
+					q.setParameter("idArea", idArea);
+					q.setParameter("fechaI", fechaI);// se agrego fecha inicial 15-08-2016
+					q.setParameter("fechaF", fechaF);// se agrego fecha final 15-08-2016
 				} else {
 					TbRecursoReconsideracion tbReconsideracion = (TbRecursoReconsideracion) s
 							.get(TbRecursoReconsideracion.class, numDoc);
@@ -1013,13 +1013,13 @@ public class ReclamoDao implements ReclamoDaoLocal {
 				if (numDoc == -1) {
 					q = s.createNamedQuery(
 							"ca_TableBeanBinding_ReclamosPendientes.getProblemasPendientesByProvinciaDistritoFechaiFechaf", ca_TableBeanBinding_ReclamosPendientes.class);
-					q.setParameter(1, idProvincia);
-					q.setParameter(2, idDistrito);
-					q.setParameter(3, numDoc);
-					q.setParameter(4, idArea);
-					q.setParameter(5, fechaI);// se agrego fecha inicial 15-08-2016
-					q.setParameter(6, fechaF);// se agrego fecha final 15-08-2016
-					q.setParameter(7, estadoProblema);
+					q.setParameter("idProvincia", idProvincia);
+					q.setParameter("idDistrito", idDistrito);
+					q.setParameter("numDoc", numDoc);
+					q.setParameter("idArea", idArea);
+					q.setParameter("fechaI", fechaI);// se agrego fecha inicial 15-08-2016
+					q.setParameter("fechaF", fechaF);// se agrego fecha final 15-08-2016
+					q.setParameter("estadoProblema", estadoProblema);
 				} else {
 					TbProblema tbProblema = (TbProblema) s.get(TbProblema.class, numDoc);
 					Collection<TbSeguimientoProblema> listSeguimientoProblema;
@@ -1159,7 +1159,7 @@ public class ReclamoDao implements ReclamoDaoLocal {
 		try {
 			tableBeanBindingRecursoApelacion = s
 					.createNamedQuery("TableBeanBinding_Recurso_Apelacion.getRecursoApelacionPorNumApelacion", TableBeanBinding_Recurso_Apelacion.class)
-					.setParameter(1, numApelacion)
+					.setParameter("numApelacion", numApelacion)
 					.uniqueResultOptional()
 					.orElse(null);
 

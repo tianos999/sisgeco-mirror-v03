@@ -16,7 +16,7 @@ import jakarta.persistence.SqlResultSetMapping;
  */
 @Entity
 @NamedNativeQuery(name = "ca_TableBeanBinding_BuscarDatosQuejaSunass.getdatosQuejaSunass",
-    query = "select * from sp_mac_obtener_datos_queja_sunass(?) ",
+    query = "select * from sp_mac_obtener_datos_queja_sunass(:numQueja) ",
     resultSetMapping = "mappingdatosQuejaSunass")
 @SqlResultSetMapping(name = "mappingdatosQuejaSunass",
     entities = {@EntityResult(entityClass = ca_TableBeanBinding_BuscarDatosQuejaSunass.class,

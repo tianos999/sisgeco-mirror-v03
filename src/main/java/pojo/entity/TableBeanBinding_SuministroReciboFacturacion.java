@@ -18,7 +18,7 @@ import pojo.TableBeanBinding_SuministroReciboFacturacionPK;
 @Entity
 @NamedNativeQueries({
     @NamedNativeQuery(name = "TableBeanBinding_SuministroReciboFacturacion.getReciboNumInscripcion",
-        query = "select * from sp_rec_buscarrecibofacnumins(?,?);",
+        query = "select * from sp_rec_buscarrecibofacnumins(:inscripcionOgrupo,:tipoBusqueda);",
         resultSetMapping = "mapping_SumReciboFacturacion")})
 @SqlResultSetMapping(name = "mapping_SumReciboFacturacion", entities = {@EntityResult(
     entityClass = TableBeanBinding_SuministroReciboFacturacion.class,

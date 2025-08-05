@@ -28,7 +28,7 @@ import jakarta.persistence.Temporal;
         query = "select * from tb_registros_banco order by num_inscripcion",
         resultSetMapping = "mappingRegistroBanco"),
     @NamedNativeQuery(name = "RegistroBanco.getRegistrosBancoPaginado",
-        query = "select * from tb_registros_banco order by num_inscripcion offset ? limit ?",
+        query = "select * from tb_registros_banco order by num_inscripcion offset :offset limit :limit",
         resultSetMapping = "mappingRegistroBanco")})
 @SqlResultSetMapping(name = "mappingRegistroBanco",
     entities = {@EntityResult(entityClass = RegistroBanco.class,

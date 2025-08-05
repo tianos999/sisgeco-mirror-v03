@@ -18,10 +18,10 @@ import jakarta.persistence.SqlResultSetMapping;
 @Entity
 @NamedNativeQueries({
     @NamedNativeQuery(name = "SuministroSaldoFavor.getSuministrosSaldoAFavor",
-        query = "select * from sp_rec_obtenersuministrosaplicarsaldoafavor(?, ?);",
+        query = "select * from sp_rec_obtenersuministrosaplicarsaldoafavor(:idProv, :idDist);",
         resultSetMapping = "mappingSuministroSaldoFavor"),
     @NamedNativeQuery(name = "SuministroSaldoFavor.getSuministrosSaldoAFavorPorSuministro",
-        query = "select * from sp_rec_obtenersuministrosaplicarsaldoafavor_suministro(?);",
+        query = "select * from sp_rec_obtenersuministrosaplicarsaldoafavor_suministro(:numSuministro);",
         resultSetMapping = "mappingSuministroSaldoFavor")})
 @SqlResultSetMapping(name = "mappingSuministroSaldoFavor",
     entities = {@EntityResult(entityClass = SuministroSaldoFavor.class,

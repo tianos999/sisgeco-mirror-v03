@@ -693,7 +693,7 @@ public class BussinessSeguridad implements BussinessSeguridadLocal {
       s = Sesion.getSesionSisgecoSeguridad();
       list = s.createNamedQuery("se_TableBeanBinding_UsuariosPorSistema.getSP",
               se_TableBeanBinding_UsuariosPorSistema.class)
-          .setParameter(1, sistema)
+          .setParameter("sistema", sistema)
           .getResultList();
     } finally {
       Sesion.cerrarSession(s);
@@ -711,8 +711,8 @@ public class BussinessSeguridad implements BussinessSeguridadLocal {
       s = Sesion.getSesionSisgecoSeguridad();
       list = s.createNamedQuery("se_TableBeanBinding_UsuariosPorSistema.getPorNumSistemaAndNumRol",
               se_TableBeanBinding_UsuariosPorSistema.class)
-          .setParameter(1, sistema)
-          .setParameter(2, numrol)
+          .setParameter("sistema", sistema)
+          .setParameter("numrol", numrol)
           .list();
     } finally {
       Sesion.cerrarSession(s);

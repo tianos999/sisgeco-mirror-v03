@@ -22,11 +22,11 @@ import jakarta.persistence.SqlResultSetMapping;
 @Entity
 @NamedNativeQueries({@NamedNativeQuery(
     name = "TableBeanBinding_DetalleReciboParaPago.getDetalleRecibosParaPagoPorCantidadRecibosConsultar",
-    query = "select * from sp_cob_get_detalle_recibos_para_pago_cantidad_recibos_consultar(?,?);",
+    query = "select * from sp_cob_get_detalle_recibos_para_pago_cantidad_recibos_consultar(:num_suministro,:cantidadRecibosAConsultar);",
     resultSetMapping = "mappingTableBeanBinding_DetalleReciboParaPago"),
     @NamedNativeQuery(
         name = "TableBeanBinding_DetalleReciboParaPago.getDetalleRecibosParaPagoPorCantidadRecibosConsultarBCP",
-        query = "select * from sp_cob_get_detalle_recibos_para_pago_bcp_recibos_consultar(?);",
+        query = "select * from sp_cob_get_detalle_recibos_para_pago_bcp_recibos_consultar(:num_suministro);",
         resultSetMapping = "mappingTableBeanBinding_DetalleReciboParaPago")})
 
 @SqlResultSetMapping(name = "mappingTableBeanBinding_DetalleReciboParaPago",

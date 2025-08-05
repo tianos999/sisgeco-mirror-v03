@@ -32,7 +32,7 @@ import jakarta.persistence.Transient;
     // (a)... este se usa actualmente
     @NamedNativeQuery(
         name = "ca_TableBeanBinding_ReclamosPendientes.getReclamosPendientesByProvinciaDistritoFechaiFechaf",
-        query = "select * from sp_mac_buscar_reclamos_pendientes_by_p_d_fi_ff(?,?,?,?,?,?)",
+        query = "select * from sp_mac_buscar_reclamos_pendientes_by_p_d_fi_ff(:idProvincia,:idDistrito,:numDoc,:idArea,:fechaI,:fechaF)",
         resultSetMapping = "mappingReclamosPendientes"),
     // --deja de usarse por ...(b)
     /*
@@ -43,7 +43,7 @@ import jakarta.persistence.Transient;
     // (b)... esta esta en uso
     @NamedNativeQuery(
         name = "ca_TableBeanBinding_ReclamosPendientes.getApelacionesPendientesByProvinciaDistritoFechaiFechaf",
-        query = "select * from sp_mac_buscar_apelaciones_pendientes_by_p_d_fi_ff(?,?,?,?,?,?)",
+        query = "select * from sp_mac_buscar_apelaciones_pendientes_by_p_d_fi_ff(:idProvincia,:idDistrito,:numDoc,:idArea,:fechaI,:fechaF",
         resultSetMapping = "mappingReclamosPendientes"),
     // --deja de usarse por ...(c)
     /*
@@ -55,7 +55,7 @@ import jakarta.persistence.Transient;
     // (c).. esta en uso
     @NamedNativeQuery(
         name = "ca_TableBeanBinding_ReclamosPendientes.getReconsideracionesPendientesByProvinciaDistritoFechaiFechaf",
-        query = "select * from sp_mac_buscar_Reconsideraciones_Pendientes_by_p_d_fi_ff(?,?,?,?,?,?)",
+        query = "select * from sp_mac_buscar_Reconsideraciones_Pendientes_by_p_d_fi_ff(:idProvincia,:idDistrito,:numDoc,:idArea,:fechaI,:fechaF)",
         resultSetMapping = "mappingReclamosPendientes"),
     // --deja de usarse por ...(d)
     /*
@@ -66,7 +66,7 @@ import jakarta.persistence.Transient;
     // (d) esta en uso
     @NamedNativeQuery(
         name = "ca_TableBeanBinding_ReclamosPendientes.getProblemasPendientesByProvinciaDistritoFechaiFechaf",
-        query = "select * from sp_mac_buscar_Problemas_Pendientes_by_p_d_fi_ff(?,?,?,?,?,?,?)",
+        query = "select * from sp_mac_buscar_Problemas_Pendientes_by_p_d_fi_ff(:idProvincia,:idDistrito,:numDoc,:idArea,:fechaI,:fechaF,:estadoProblema)",
         resultSetMapping = "mappingReclamosPendientes")})
 @SqlResultSetMapping(name = "mappingReclamosPendientes",
     entities = {@EntityResult(entityClass = ca_TableBeanBinding_ReclamosPendientes.class,
