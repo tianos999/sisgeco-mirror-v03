@@ -22,17 +22,17 @@ import jakarta.persistence.TemporalType;
 @Entity
 @NamedNativeQueries({
     @NamedNativeQuery(name = "fac_TableBeanBinding_Baja_Recibos_Datos1.bajarDatos",
-        query = "select * from a_cmop_baja_recibos_datos1_sector(?,?,?,?,?,?) offset ? limit ?;",
+        query = "select * from a_cmop_baja_recibos_datos1_sector(:anio,:mes,:id_provincia,:id_distrito,:id_ciclo,:idSector) offset :offset limit :limit;",
         resultSetMapping = "mapping_ReciboDatos1"),
     @NamedNativeQuery(name = "fac_TableBeanBinding_Baja_Recibos_Datos1.bajarDatosDirecto",
-        query = "select * from a_cmop_baja_recibos_datos1_sector(?,?,?,?,?,?);",
+        query = "select * from a_cmop_baja_recibos_datos1_sector(:anio,:mes,:id_provincia,:id_distrito,:id_ciclo,:idSector);",
         resultSetMapping = "mapping_ReciboDatos1"),
     @NamedNativeQuery(name = "fac_TableBeanBinding_Baja_Recibos_Datos1.bajarDatosPeriodoSuministro",
-        query = "select * from a_cmop_baja_recibos_periodo_suministros_datos1(?,?,?) offset ? limit ?;",
+        query = "select * from a_cmop_baja_recibos_periodo_suministros_datos1(:anio,:mes,:suministros) offset :offset limit :limit;",
         resultSetMapping = "mapping_ReciboDatos1"),
     @NamedNativeQuery(
         name = "fac_TableBeanBinding_Baja_Recibos_Datos1.bajarDatosPeriodoSuministroEspecial",
-        query = "select * from a_cmop_baja_recibos_especial_suministros_datos1(?,?,?) offset ? limit ?;",
+        query = "select * from a_cmop_baja_recibos_especial_suministros_datos1(:anio,:mes,:suministros) offset :offset limit :limit;",
         resultSetMapping = "mapping_ReciboDatos1")})
 @SqlResultSetMapping(name = "mapping_ReciboDatos1",
     entities = {@EntityResult(entityClass = fac_TableBeanBinding_Baja_Recibos_Datos1.class,

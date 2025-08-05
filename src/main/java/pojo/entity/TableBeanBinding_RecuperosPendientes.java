@@ -18,7 +18,7 @@ import jakarta.persistence.SqlResultSetMapping;
 @Entity
 @NamedNativeQueries({
     @NamedNativeQuery(name = "TableBeanBinding_RecuperosPendientes.getRecuperosPendientes",
-        query = "select * from sp_mac_recuperos_pendientes(?,?)",
+        query = "select * from sp_mac_recuperos_pendientes(:idProvincia,:idDistrito)",
         resultSetMapping = "mappingRecuperosPendientes")})
 @SqlResultSetMapping(name = "mappingRecuperosPendientes",
     entities = {@EntityResult(entityClass = TableBeanBinding_RecuperosPendientes.class,

@@ -12,7 +12,7 @@ import jakarta.persistence.SqlResultSetMapping;
 
 @Entity
 @NamedNativeQuery(name = "mac_TableBeanBinding_Recibos_x_Suministro.getRecibosSumin",
-    query = "select * from sp_mac_lista_recibos_suministro(?,?,?)",
+    query = "select * from sp_mac_lista_recibos_suministro(:num_inscripcion,:fecha1,:fecha2)",
     resultSetMapping = "mappingMac_RecibosSumin")
 @SqlResultSetMapping(name = "mappingMac_RecibosSumin",
     entities = {@EntityResult(entityClass = mac_TableBeanBinding_Recibos_x_Suministro.class,

@@ -19,7 +19,7 @@ import jakarta.persistence.SqlResultSetMapping;
 @Entity
 @NamedNativeQueries({@NamedNativeQuery(
     name = "fac_TableBeanBinding_Baja_Recibo_Facturacion_Para_Bancos.bajarRecibosBancos",
-    query = "select * from sp_fa_baja_recibos_para_bancos(?,?,?,?,?);",
+    query = "select * from sp_fa_baja_recibos_para_bancos(:anio,:mes,:id_provincia,:id_distrito,:id_ciclo);",
     resultSetMapping = "mapping_BajaReciboFacturacionParaBancos")})
 @SqlResultSetMapping(name = "mapping_BajaReciboFacturacionParaBancos",
     entities = {

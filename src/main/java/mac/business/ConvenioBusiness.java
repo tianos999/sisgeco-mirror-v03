@@ -319,11 +319,8 @@ public class ConvenioBusiness implements ConvenioBusinessLocal {
 	}
 
 	private List<TableBeanBinding_ConveniosSuministro> getListaConveniosActivos(Session s, Long numSuministro) {
-		List<TableBeanBinding_ConveniosSuministro> lista;
-		lista = s.createNamedQuery("TableBeanBinding_ConveniosSuministro.getConveniosActivosSuministro",
-				TableBeanBinding_ConveniosSuministro.class).setParameter(1, numSuministro).list();
-
-		return lista;
+		return s.createNamedQuery("TableBeanBinding_ConveniosSuministro.getConveniosActivosSuministro",
+				TableBeanBinding_ConveniosSuministro.class).setParameter("numSuministro", numSuministro).list();
 	}
 
 	private void obtenerListaConvenioARefinanciarOFraccionamientoDU(
@@ -595,10 +592,13 @@ public class ConvenioBusiness implements ConvenioBusinessLocal {
 			}
 
 			Query<TableBeanBinding_ConveniosAnular> consulta = s
-					.createNamedQuery("TableBeanBinding_ConveniosAnular.getConveniosAnularAutomatico",
-							TableBeanBinding_ConveniosAnular.class)
-					.setParameter(1, idProvincia).setParameter(2, idDistrito).setParameter(3, idCiclo)
-					.setParameter(4, anioPeriodo).setParameter(5, mesPeriodo).setParameter(6, idSituacionConexion);
+					.createNamedQuery("TableBeanBinding_ConveniosAnular.getConveniosAnularAutomatico", TableBeanBinding_ConveniosAnular.class)
+					.setParameter("idProvincia", idProvincia)
+					.setParameter("idDistrito", idDistrito)
+					.setParameter("idCiclo", idCiclo)
+					.setParameter("anioPeriodo", anioPeriodo)
+					.setParameter("mesPeriodo", mesPeriodo)
+					.setParameter("idSituacionConexion", idSituacionConexion);
 
 			lista = consulta.list();
 		} finally {
@@ -3354,7 +3354,9 @@ public class ConvenioBusiness implements ConvenioBusinessLocal {
 			s = Sesion.getSesionComercial();
 
 			lista = s.createNamedQuery("mac_TableBeanBinding_Consulta_Cuotas_Convenio.getConsultarCuotasConvenio",
-					mac_TableBeanBinding_Consulta_Cuotas_Convenio.class).setParameter(1, id_convenio).list();
+					mac_TableBeanBinding_Consulta_Cuotas_Convenio.class)
+			    .setParameter("id_convenio", id_convenio)
+			    .list();
 
 		} catch (Exception e) {
 
@@ -3413,7 +3415,7 @@ public class ConvenioBusiness implements ConvenioBusinessLocal {
 			}
 
 			lista = s.createNamedQuery("mac_TableBeanBinding_Consulta_Cuotas_Convenio.getConsultarCuotasConvenio",
-					mac_TableBeanBinding_Consulta_Cuotas_Convenio.class).setParameter(1, id_convenio).list();
+					mac_TableBeanBinding_Consulta_Cuotas_Convenio.class).setParameter("id_convenio", id_convenio).list();
 
 			verlog.debug("cantidad" + lista.size());
 

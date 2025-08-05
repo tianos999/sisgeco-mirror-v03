@@ -16,7 +16,7 @@ import jakarta.persistence.Transient;
  */
 @Entity
 @NamedNativeQuery(name = "ca_TableBeanBinding_SolicitudesPendientes.getSolicitudesPendientes",
-    query = "select * from sp_ca_buscarsolicitudespendientes_by_p_d_fi_ff(?,?,?,?,?,?)",
+    query = "select * from sp_ca_buscarsolicitudespendientes_by_p_d_fi_ff(:idProvincia,:idDistrito,:numSolicitud,:idAreaSig,:fechaI,:fechaF)",
     resultSetMapping = "mappingSolicPendientes")
 @SqlResultSetMapping(name = "mappingSolicPendientes",
     entities = {@EntityResult(entityClass = ca_TableBeanBinding_SolicitudesPendientes.class,

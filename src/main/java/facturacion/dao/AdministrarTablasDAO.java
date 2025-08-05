@@ -1694,8 +1694,7 @@ public class AdministrarTablasDAO implements AdministrarTablasDAOLocal {
   private void updateEstadoImagenQR(Session s, Long idCorrCodigoQr, String idEstadoImagenQr)
       throws Exception {
     if (s != null) {
-      TbCodigoQrVisanet tbCodigoQrVisanet =
-          (TbCodigoQrVisanet) s.createNamedQuery("TbCodigoQrVisanet.findByIdCorrCodigoQr")
+      TbCodigoQrVisanet tbCodigoQrVisanet = s.createNamedQuery("TbCodigoQrVisanet.findByIdCorrCodigoQr", TbCodigoQrVisanet.class)
               .setParameter("idCorrCodigoQr", idCorrCodigoQr).uniqueResult();
       if (tbCodigoQrVisanet == null) {
         throw new ExceptionComercial("");

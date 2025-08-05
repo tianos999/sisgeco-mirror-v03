@@ -15,7 +15,7 @@ import jakarta.persistence.SqlResultSetMapping;
 
 @Entity
 @NamedNativeQuery(name = "TbMuestraServicio_Binding.getSP",
-    query = "select descripcion as servicio from tb_servicio where num_servicio in (select num_servicio from tb_solicitud_servicios_solicitados where num_solicitud=?)",
+    query = "select descripcion as servicio from tb_servicio where num_servicio in (select num_servicio from tb_solicitud_servicios_solicitados where num_solicitud = :num_solicitud)",
     resultSetMapping = "rsmapping_1365804932147")
 @SqlResultSetMapping(name = "rsmapping_1365804932147",
     entities = {@EntityResult(entityClass = TbMuestraServicio_Binding.class,

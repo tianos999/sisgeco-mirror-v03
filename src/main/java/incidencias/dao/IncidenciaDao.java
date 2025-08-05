@@ -1,19 +1,11 @@
-/*
- * To change this license header, choose License Headers in Project Properties.
- * To change this template file, choose Tools | Templates
- * and open the template in the editor.
- */
 package incidencias.dao;
 
 import comercial.entity.TbIncidencia;
 import comercial.entity.TbSeguimientoIncidencia;
-import helper.Fecha;
 import java.util.Date;
 import java.util.List;
 import org.hibernate.Session;
 import org.hibernate.Transaction;
-import org.hibernate.transform.AliasToBeanResultTransformer;
-import org.hibernate.type.Type;
 import org.springframework.stereotype.Repository;
 import pojo.Incidencia;
 import pojo.entity.mac_TableBeanBinding_Incidencia;
@@ -109,12 +101,10 @@ public class IncidenciaDao implements IncidenciaDaoLocal {
     
     @Override
     public List<mac_TableBeanBinding_Incidencia> buscarIncidencia(Session s, Integer idProvincia, Integer idDistrito, String idEstadoAtencion) {               
-        List<mac_TableBeanBinding_Incidencia> listTbIncidencia = s.createNamedQuery("mac_TableBeanBinding_Incidencia.getIncidencia")
-    		.setParameter(0, idProvincia)
-    		.setParameter(1, idDistrito)
-    		.setParameter(2, idEstadoAtencion)
+      return s.createNamedQuery("mac_TableBeanBinding_Incidencia.getIncidencia", mac_TableBeanBinding_Incidencia.class)
+    		.setParameter("idProvincia", idProvincia)
+    		.setParameter("idDistrito", idDistrito)
+    		.setParameter("idEstadoAtencion", idEstadoAtencion)
     		.list();
-        
-        return listTbIncidencia;
     }
 }

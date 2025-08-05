@@ -1,6 +1,5 @@
 /*
- * To change this template, choose Tools | Templates
- * and open the template in the editor.
+ * To change this template, choose Tools | Templates and open the template in the editor.
  */
 package comercial.entity;
 
@@ -30,125 +29,131 @@ import javax.xml.bind.annotation.XmlTransient;
 @Entity
 @Table(name = "tb_pozo")
 @XmlRootElement
-@NamedQueries({
-    @NamedQuery(name = "TbPozo.findAll", query = "SELECT t FROM TbPozo t"),
-    @NamedQuery(name = "TbPozo.findByIdProvincia", query = "SELECT t FROM TbPozo t WHERE t.idProvincia = :idProvincia"),
-    @NamedQuery(name = "TbPozo.findByIdDistrito", query = "SELECT t FROM TbPozo t WHERE t.idDistrito = :idDistrito"),
-    @NamedQuery(name = "TbPozo.findByDescripcion", query = "SELECT t FROM TbPozo t WHERE t.descripcion = :descripcion"),
-    @NamedQuery(name = "TbPozo.findByIdCorrPozo", query = "SELECT t FROM TbPozo t WHERE t.idCorrPozo = :idCorrPozo"),
-        @NamedQuery(name = "TbPozo.findByHabilitado", query = "SELECT t FROM TbPozo t WHERE t.habilitado = :habilitado")})
+@NamedQueries({@NamedQuery(name = "TbPozo.findAll", query = "SELECT t FROM TbPozo t"),
+    @NamedQuery(name = "TbPozo.findByIdProvincia",
+        query = "SELECT t FROM TbPozo t WHERE t.idProvincia = :idProvincia"),
+    @NamedQuery(name = "TbPozo.findByIdDistrito",
+        query = "SELECT t FROM TbPozo t WHERE t.idDistrito = :idDistrito"),
+    @NamedQuery(name = "TbPozo.findByDescripcion",
+        query = "SELECT t FROM TbPozo t WHERE t.descripcion = :descripcion"),
+    @NamedQuery(name = "TbPozo.findByIdCorrPozo",
+        query = "SELECT t FROM TbPozo t WHERE t.idCorrPozo = :idCorrPozo"),
+    @NamedQuery(name = "TbPozo.findByHabilitado",
+        query = "SELECT t FROM TbPozo t WHERE t.habilitado = :habilitado")})
 public class TbPozo implements Serializable {
 
-    private static final long serialVersionUID = 1L;
-    @Basic(optional = false)
-    @NotNull
-    @Column(name = "id_provincia")
-    private int idProvincia;
-    @Basic(optional = false)
-    @NotNull
-    @Column(name = "id_distrito")
-    private int idDistrito;
-    @Basic(optional = false)
-    @NotNull
-    @Size(min = 1, max = 110)
-    @Column(name = "descripcion")
-    private String descripcion;
-    @Column(name = "habilitado")
-    private boolean habilitado;
-    @Id
-    @Basic(optional = false)
-    @NotNull
-    @Column(name = "id_corr_pozo")
-    @GeneratedValue(strategy = GenerationType.SEQUENCE, generator = "myGeneradorTbPozo")
-    @SequenceGenerator(name = "myGeneradorTbPozo", sequenceName = "se_corr_pozo_seq", allocationSize = 1)
-    private Long idCorrPozo;
-    @OneToMany(cascade = CascadeType.ALL, mappedBy = "tbPozo")
-    private Collection<TbVale> tbValeCollection;
-    public TbPozo() {
-    }
+  private static final long serialVersionUID = 1L;
+  @Basic(optional = false)
+  @NotNull
+  @Column(name = "id_provincia")
+  private int idProvincia;
+  @Basic(optional = false)
+  @NotNull
+  @Column(name = "id_distrito")
+  private int idDistrito;
+  @Basic(optional = false)
+  @NotNull
+  @Size(min = 1, max = 110)
+  @Column(name = "descripcion")
+  private String descripcion;
+  @Column(name = "habilitado")
+  private boolean habilitado;
+  @Id
+  @Basic(optional = false)
+  @NotNull
+  @Column(name = "id_corr_pozo")
+  @GeneratedValue(strategy = GenerationType.SEQUENCE, generator = "myGeneradorTbPozo")
+  @SequenceGenerator(name = "myGeneradorTbPozo", sequenceName = "se_corr_pozo_seq",
+      allocationSize = 1)
+  private Long idCorrPozo;
+  @OneToMany(cascade = CascadeType.ALL, mappedBy = "tbPozo")
+  private Collection<TbVale> tbValeCollection;
 
-    public TbPozo(Long idCorrPozo) {
-        this.idCorrPozo = idCorrPozo;
-    }
+  public TbPozo() {}
 
-    public boolean isHabilitado() {
-        return habilitado;
-    }
+  public TbPozo(Long idCorrPozo) {
+    this.idCorrPozo = idCorrPozo;
+  }
 
-    public void setHabilitado(boolean habilitado) {
-        this.habilitado = habilitado;
-    }
+  public boolean isHabilitado() {
+    return habilitado;
+  }
 
-    public TbPozo(Long idCorrPozo, int idProvincia, int idDistrito, String descripcion) {
-        this.idCorrPozo = idCorrPozo;
-        this.idProvincia = idProvincia;
-        this.idDistrito = idDistrito;
-        this.descripcion = descripcion;
-    }
+  public void setHabilitado(boolean habilitado) {
+    this.habilitado = habilitado;
+  }
 
-    public int getIdProvincia() {
-        return idProvincia;
-    }
+  public TbPozo(Long idCorrPozo, int idProvincia, int idDistrito, String descripcion) {
+    this.idCorrPozo = idCorrPozo;
+    this.idProvincia = idProvincia;
+    this.idDistrito = idDistrito;
+    this.descripcion = descripcion;
+  }
 
-    public void setIdProvincia(int idProvincia) {
-        this.idProvincia = idProvincia;
-    }
+  public int getIdProvincia() {
+    return idProvincia;
+  }
 
-    public int getIdDistrito() {
-        return idDistrito;
-    }
+  public void setIdProvincia(int idProvincia) {
+    this.idProvincia = idProvincia;
+  }
 
-    public void setIdDistrito(int idDistrito) {
-        this.idDistrito = idDistrito;
-    }
+  public int getIdDistrito() {
+    return idDistrito;
+  }
 
-    public String getDescripcion() {
-        return descripcion;
-    }
+  public void setIdDistrito(int idDistrito) {
+    this.idDistrito = idDistrito;
+  }
 
-    public void setDescripcion(String descripcion) {
-        this.descripcion = descripcion;
-    }
+  public String getDescripcion() {
+    return descripcion;
+  }
 
-    public Long getIdCorrPozo() {
-        return idCorrPozo;
-    }
+  public void setDescripcion(String descripcion) {
+    this.descripcion = descripcion;
+  }
 
-    public void setIdCorrPozo(Long idCorrPozo) {
-        this.idCorrPozo = idCorrPozo;
-    }
+  public Long getIdCorrPozo() {
+    return idCorrPozo;
+  }
 
-    @Override
-    public int hashCode() {
-        int hash = 0;
-        hash += (idCorrPozo != null ? idCorrPozo.hashCode() : 0);
-        return hash;
-    }
+  public void setIdCorrPozo(Long idCorrPozo) {
+    this.idCorrPozo = idCorrPozo;
+  }
 
-    @Override
-    public boolean equals(Object object) {
-        // TODO: Warning - this method won't work in the case the id fields are not set
-        if (!(object instanceof TbPozo)) {
-            return false;
-        }
-        TbPozo other = (TbPozo) object;
-        if ((this.idCorrPozo == null && other.idCorrPozo != null) || (this.idCorrPozo != null && !this.idCorrPozo.equals(other.idCorrPozo))) {
-            return false;
-        }
-        return true;
-    }
+  @Override
+  public int hashCode() {
+    int hash = 0;
+    hash += (idCorrPozo != null ? idCorrPozo.hashCode() : 0);
+    return hash;
+  }
 
-    @Override
-    public String toString() {
-        return "sa.TbPozo[ idCorrPozo=" + idCorrPozo + " ]";
+  @Override
+  public boolean equals(Object object) {
+    // TODO: Warning - this method won't work in the case the id fields are not set
+    if (!(object instanceof TbPozo)) {
+      return false;
     }
+    TbPozo other = (TbPozo) object;
+    if ((this.idCorrPozo == null && other.idCorrPozo != null)
+        || (this.idCorrPozo != null && !this.idCorrPozo.equals(other.idCorrPozo))) {
+      return false;
+    }
+    return true;
+  }
 
-   @XmlTransient
-    public Collection<TbVale> getTbValeCollection() {
-        return tbValeCollection;
-    }
+  @Override
+  public String toString() {
+    return "sa.TbPozo[ idCorrPozo=" + idCorrPozo + " ]";
+  }
 
-    public void setTbValeCollection(Collection<TbVale> tbValeCollection) {
-        this.tbValeCollection = tbValeCollection;
-    }
+  @XmlTransient
+  public Collection<TbVale> getTbValeCollection() {
+    return tbValeCollection;
+  }
+
+  public void setTbValeCollection(Collection<TbVale> tbValeCollection) {
+    this.tbValeCollection = tbValeCollection;
+  }
 }

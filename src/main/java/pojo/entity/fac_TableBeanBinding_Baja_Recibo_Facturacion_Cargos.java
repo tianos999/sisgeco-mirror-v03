@@ -20,19 +20,19 @@ import jakarta.persistence.SqlResultSetMapping;
 @Entity
 @NamedNativeQueries({
     @NamedNativeQuery(name = "fac_TableBeanBinding_Baja_Recibo_Facturacion_Cargos.bajarCargos",
-        query = "select * from a_cmop_baja_recibos_cargos_sector(?,?,?,?,?,?) offset ? limit ?;",
+        query = "select * from a_cmop_baja_recibos_cargos_sector(:anio,:mes,:id_provincia,:id_distrito,:id_ciclo,:idSector) offset :offset limit :limit;",
         resultSetMapping = "mapping_ReciboFacturacionRecibos"),
     @NamedNativeQuery(
         name = "fac_TableBeanBinding_Baja_Recibo_Facturacion_Cargos.bajarCargosDirecto",
-        query = "select * from a_cmop_baja_recibos_cargos_sector(?,?,?,?,?,?);",
+        query = "select * from a_cmop_baja_recibos_cargos_sector(:anio,:mes,:id_provincia,:id_distrito,:id_ciclo,:idSector);",
         resultSetMapping = "mapping_ReciboFacturacionRecibos"),
     @NamedNativeQuery(
         name = "fac_TableBeanBinding_Baja_Recibo_Facturacion_Cargos.bajarCargosPeriodoSuministro",
-        query = "select * from a_cmop_baja_recibos_cargos_periodo_suministros(?,?,?) offset ? limit ?;",
+        query = "select * from a_cmop_baja_recibos_cargos_periodo_suministros(:anio,:mes,:suministros) offset :offset limit :limit;",
         resultSetMapping = "mapping_ReciboFacturacionRecibos"),
     @NamedNativeQuery(
         name = "fac_TableBeanBinding_Baja_Recibo_Facturacion_Cargos.bajarCargosPeriodoSuministroEspecial",
-        query = "select * from a_cmop_baja_recibos_cargos_especial_suministros(?,?,?) offset ? limit ?;",
+        query = "select * from a_cmop_baja_recibos_cargos_especial_suministros(:anio,:mes,:suministros) offset :offset limit :limit;",
         resultSetMapping = "mapping_ReciboFacturacionRecibos")})
 @SqlResultSetMapping(name = "mapping_ReciboFacturacionRecibos",
     entities = {

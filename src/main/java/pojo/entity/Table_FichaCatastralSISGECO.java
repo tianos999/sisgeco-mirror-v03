@@ -16,7 +16,7 @@ import jakarta.persistence.SqlResultSetMapping;
  */
 @Entity
 @NamedNativeQuery(name = "Table_FichaCatastralSISGECO.getFichaCatastralSISGECO",
-    query = "select * from sp_ofin_ws_ficha_catastral_sisgeco(?);",
+    query = "select * from sp_ofin_ws_ficha_catastral_sisgeco(:numSuministro);",
     resultSetMapping = "mappingTable_FichaCatastralSISGECO")
 @SqlResultSetMapping(name = "mappingTable_FichaCatastralSISGECO", entities = {@EntityResult(
     entityClass = Table_FichaCatastralSISGECO.class,

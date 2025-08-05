@@ -1,6 +1,5 @@
 /*
- * To change this template, choose Tools | Templates
- * and open the template in the editor.
+ * To change this template, choose Tools | Templates and open the template in the editor.
  */
 package comercial.entity;
 
@@ -36,249 +35,270 @@ import javax.xml.bind.annotation.XmlTransient;
 @Table(name = "tb_cuenta_corriente_detalle")
 @XmlRootElement
 @NamedQueries({
-    @NamedQuery(name = "TbCuentaCorrienteDetalle.findAll", query = "SELECT t FROM TbCuentaCorrienteDetalle t"),
-    @NamedQuery(name = "TbCuentaCorrienteDetalle.findByIdCorrTbCuentaCorrienteDetalle", query = "SELECT t FROM TbCuentaCorrienteDetalle t WHERE t.idCorrTbCuentaCorrienteDetalle = :idCorrTbCuentaCorrienteDetalle"),
-    @NamedQuery(name = "TbCuentaCorrienteDetalle.findByFecha", query = "SELECT t FROM TbCuentaCorrienteDetalle t WHERE t.fecha = :fecha"),
-    @NamedQuery(name = "TbCuentaCorrienteDetalle.findByHora", query = "SELECT t FROM TbCuentaCorrienteDetalle t WHERE t.hora = :hora"),
-    @NamedQuery(name = "TbCuentaCorrienteDetalle.findByIdCorrConceptoCuentaCorriente", query = "SELECT t FROM TbCuentaCorrienteDetalle t WHERE t.idCorrConceptoCuentaCorriente = :idCorrConceptoCuentaCorriente"),
-    @NamedQuery(name = "TbCuentaCorrienteDetalle.findByMontoCargo", query = "SELECT t FROM TbCuentaCorrienteDetalle t WHERE t.montoCargo = :montoCargo"),
-    @NamedQuery(name = "TbCuentaCorrienteDetalle.findByMontoAbono", query = "SELECT t FROM TbCuentaCorrienteDetalle t WHERE t.montoAbono = :montoAbono"),
-    @NamedQuery(name = "TbCuentaCorrienteDetalle.findByMontoSaldo", query = "SELECT t FROM TbCuentaCorrienteDetalle t WHERE t.montoSaldo = :montoSaldo"),
-    @NamedQuery(name = "TbCuentaCorrienteDetalle.findByNumCuota", query = "SELECT t FROM TbCuentaCorrienteDetalle t WHERE t.numCuota = :numCuota")})
+    @NamedQuery(name = "TbCuentaCorrienteDetalle.findAll",
+        query = "SELECT t FROM TbCuentaCorrienteDetalle t"),
+    @NamedQuery(name = "TbCuentaCorrienteDetalle.findByIdCorrTbCuentaCorrienteDetalle",
+        query = "SELECT t FROM TbCuentaCorrienteDetalle t WHERE t.idCorrTbCuentaCorrienteDetalle = :idCorrTbCuentaCorrienteDetalle"),
+    @NamedQuery(name = "TbCuentaCorrienteDetalle.findByFecha",
+        query = "SELECT t FROM TbCuentaCorrienteDetalle t WHERE t.fecha = :fecha"),
+    @NamedQuery(name = "TbCuentaCorrienteDetalle.findByHora",
+        query = "SELECT t FROM TbCuentaCorrienteDetalle t WHERE t.hora = :hora"),
+    @NamedQuery(name = "TbCuentaCorrienteDetalle.findByIdCorrConceptoCuentaCorriente",
+        query = "SELECT t FROM TbCuentaCorrienteDetalle t WHERE t.idCorrConceptoCuentaCorriente = :idCorrConceptoCuentaCorriente"),
+    @NamedQuery(name = "TbCuentaCorrienteDetalle.findByMontoCargo",
+        query = "SELECT t FROM TbCuentaCorrienteDetalle t WHERE t.montoCargo = :montoCargo"),
+    @NamedQuery(name = "TbCuentaCorrienteDetalle.findByMontoAbono",
+        query = "SELECT t FROM TbCuentaCorrienteDetalle t WHERE t.montoAbono = :montoAbono"),
+    @NamedQuery(name = "TbCuentaCorrienteDetalle.findByMontoSaldo",
+        query = "SELECT t FROM TbCuentaCorrienteDetalle t WHERE t.montoSaldo = :montoSaldo"),
+    @NamedQuery(name = "TbCuentaCorrienteDetalle.findByNumCuota",
+        query = "SELECT t FROM TbCuentaCorrienteDetalle t WHERE t.numCuota = :numCuota")})
 public class TbCuentaCorrienteDetalle implements Serializable {
 
-    private static final long serialVersionUID = 1L;
-    @Id
-    @Basic(optional = false)
-    @Column(name = "id_corr_tb_cuenta_corriente_detalle")
-    @GeneratedValue(strategy = GenerationType.SEQUENCE, generator = "myGeneradorTbCuentaCorrienteDetalle")
-    @SequenceGenerator(name = "myGeneradorTbCuentaCorrienteDetalle", sequenceName = "se_corr_tb_cuenta_corriente_detalle", allocationSize = 1)
-    private Long idCorrTbCuentaCorrienteDetalle;
-    @Basic(optional = false)
-    @Column(name = "fecha")
-    @Temporal(TemporalType.DATE)
-    private Date fecha;
-    @Basic(optional = false)
-    @Column(name = "hora")
-    @Temporal(TemporalType.TIME)
-    private Date hora;
-    @Basic(optional = false)
-    @Column(name = "id_corr_concepto_cuenta_corriente")
-    private long idCorrConceptoCuentaCorriente;
-    // @Max(value=?)  @Min(value=?)//if you know range of your decimal fields consider using these annotations to enforce field validation
-    @Basic(optional = false)
-    @Column(name = "monto_cargo")
-    private BigDecimal montoCargo;
-    @Basic(optional = false)
-    @Column(name = "monto_abono")
-    private BigDecimal montoAbono;
-    @Basic(optional = false)
-    @Column(name = "monto_saldo")
-    private BigDecimal montoSaldo;
-    @Column(name = "num_cuota")
-    private Integer numCuota;
-    @JoinColumn(name = "id_corr_recfac", referencedColumnName = "id_corr_recfac")
-    @ManyToOne
-    private TbReciboFacturacion tbReciboFacturacion;
-    @JoinColumn(name = "id_corr_reccol", referencedColumnName = "id_corr_reccol")
-    @ManyToOne
-    private TbReciboColateral tbReciboColateral;
-    @JoinColumn(name = "id_corr_tb_nota", referencedColumnName = "id_corr_tb_nota")
-    @ManyToOne
-    private TbNota tbNota;
-    @JoinColumn(name = "id_corr_ncob", referencedColumnName = "id_corr_ncob")
-    @ManyToOne
-    private TbNotaCobranza tbNotaCobranza;
-    @JoinColumn(name = "id_corr_comprobante", referencedColumnName = "id_corr_comprobante")
-    @ManyToOne
-    private TbComprobantePago tbComprobantePago;
-    @JoinColumn(name = "num_inscripcion", referencedColumnName = "num_inscripcion")
-    @ManyToOne
-    private TbCuentaCorriente tbCuentaCorriente;
-    @JoinColumn(name = "id_corr_convenios", referencedColumnName = "id_corr_convenios")
-    @ManyToOne
-    private TbConvenio tbConvenio;
-    @OneToMany(cascade = CascadeType.ALL, mappedBy = "tbCuentaCorrienteDetalle")
-    private Collection<TbPagoDoble> tbPagoDobleCollection;
-    @Column(name = "id_corr_ticket")
-    private Long idCorrTicket;
-    
-    public TbCuentaCorrienteDetalle() {
-    }
+  private static final long serialVersionUID = 1L;
+  @Id
+  @Basic(optional = false)
+  @Column(name = "id_corr_tb_cuenta_corriente_detalle")
+  @GeneratedValue(strategy = GenerationType.SEQUENCE,
+      generator = "myGeneradorTbCuentaCorrienteDetalle")
+  @SequenceGenerator(name = "myGeneradorTbCuentaCorrienteDetalle",
+      sequenceName = "se_corr_tb_cuenta_corriente_detalle", allocationSize = 1)
+  private Long idCorrTbCuentaCorrienteDetalle;
+  @Basic(optional = false)
+  @Column(name = "fecha")
+  @Temporal(TemporalType.DATE)
+  private Date fecha;
+  @Basic(optional = false)
+  @Column(name = "hora")
+  @Temporal(TemporalType.TIME)
+  private Date hora;
+  @Basic(optional = false)
+  @Column(name = "id_corr_concepto_cuenta_corriente")
+  private long idCorrConceptoCuentaCorriente;
+  // @Max(value=?) @Min(value=?)//if you know range of your decimal fields consider using these
+  // annotations to enforce field validation
+  @Basic(optional = false)
+  @Column(name = "monto_cargo")
+  private BigDecimal montoCargo;
+  @Basic(optional = false)
+  @Column(name = "monto_abono")
+  private BigDecimal montoAbono;
+  @Basic(optional = false)
+  @Column(name = "monto_saldo")
+  private BigDecimal montoSaldo;
+  @Column(name = "num_cuota")
+  private Integer numCuota;
+  @JoinColumn(name = "id_corr_recfac", referencedColumnName = "id_corr_recfac")
+  @ManyToOne
+  private TbReciboFacturacion tbReciboFacturacion;
+  @JoinColumn(name = "id_corr_reccol", referencedColumnName = "id_corr_reccol")
+  @ManyToOne
+  private TbReciboColateral tbReciboColateral;
+  @JoinColumn(name = "id_corr_tb_nota", referencedColumnName = "id_corr_tb_nota")
+  @ManyToOne
+  private TbNota tbNota;
+  @JoinColumn(name = "id_corr_ncob", referencedColumnName = "id_corr_ncob")
+  @ManyToOne
+  private TbNotaCobranza tbNotaCobranza;
+  @JoinColumn(name = "id_corr_comprobante", referencedColumnName = "id_corr_comprobante")
+  @ManyToOne
+  private TbComprobantePago tbComprobantePago;
+  @JoinColumn(name = "num_inscripcion", referencedColumnName = "num_inscripcion")
+  @ManyToOne
+  private TbCuentaCorriente tbCuentaCorriente;
+  @JoinColumn(name = "id_corr_convenios", referencedColumnName = "id_corr_convenios")
+  @ManyToOne
+  private TbConvenio tbConvenio;
+  @OneToMany(cascade = CascadeType.ALL, mappedBy = "tbCuentaCorrienteDetalle")
+  private Collection<TbPagoDoble> tbPagoDobleCollection;
+  @Column(name = "id_corr_ticket")
+  private Long idCorrTicket;
 
-    public TbCuentaCorrienteDetalle(Long idCorrTbCuentaCorrienteDetalle) {
-        this.idCorrTbCuentaCorrienteDetalle = idCorrTbCuentaCorrienteDetalle;
-    }
+  public TbCuentaCorrienteDetalle() {}
 
-    public TbCuentaCorrienteDetalle(Long idCorrTbCuentaCorrienteDetalle, Date fecha, Date hora, long idCorrConceptoCuentaCorriente, BigDecimal montoCargo, BigDecimal montoAbono, BigDecimal montoSaldo) {
-        this.idCorrTbCuentaCorrienteDetalle = idCorrTbCuentaCorrienteDetalle;
-        this.fecha = fecha;
-        this.hora = hora;
-        this.idCorrConceptoCuentaCorriente = idCorrConceptoCuentaCorriente;
-        this.montoCargo = montoCargo;
-        this.montoAbono = montoAbono;
-        this.montoSaldo = montoSaldo;
-    }
+  public TbCuentaCorrienteDetalle(Long idCorrTbCuentaCorrienteDetalle) {
+    this.idCorrTbCuentaCorrienteDetalle = idCorrTbCuentaCorrienteDetalle;
+  }
 
-    public Long getIdCorrTbCuentaCorrienteDetalle() {
-        return idCorrTbCuentaCorrienteDetalle;
-    }
+  public TbCuentaCorrienteDetalle(Long idCorrTbCuentaCorrienteDetalle, Date fecha, Date hora,
+      long idCorrConceptoCuentaCorriente, BigDecimal montoCargo, BigDecimal montoAbono,
+      BigDecimal montoSaldo) {
+    this.idCorrTbCuentaCorrienteDetalle = idCorrTbCuentaCorrienteDetalle;
+    this.fecha = fecha;
+    this.hora = hora;
+    this.idCorrConceptoCuentaCorriente = idCorrConceptoCuentaCorriente;
+    this.montoCargo = montoCargo;
+    this.montoAbono = montoAbono;
+    this.montoSaldo = montoSaldo;
+  }
 
-    public Long getIdCorrTicket() {
-        return idCorrTicket;
-    }
+  public Long getIdCorrTbCuentaCorrienteDetalle() {
+    return idCorrTbCuentaCorrienteDetalle;
+  }
 
-    public void setIdCorrTicket(Long idCorrTicket) {
-        this.idCorrTicket = idCorrTicket;
-    }
+  public Long getIdCorrTicket() {
+    return idCorrTicket;
+  }
 
-    public void setIdCorrTbCuentaCorrienteDetalle(Long idCorrTbCuentaCorrienteDetalle) {
-        this.idCorrTbCuentaCorrienteDetalle = idCorrTbCuentaCorrienteDetalle;
-    }
+  public void setIdCorrTicket(Long idCorrTicket) {
+    this.idCorrTicket = idCorrTicket;
+  }
 
-    public Date getFecha() {
-        return fecha;
-    }
+  public void setIdCorrTbCuentaCorrienteDetalle(Long idCorrTbCuentaCorrienteDetalle) {
+    this.idCorrTbCuentaCorrienteDetalle = idCorrTbCuentaCorrienteDetalle;
+  }
 
-    public void setFecha(Date fecha) {
-        this.fecha = fecha;
-    }
+  public Date getFecha() {
+    return fecha;
+  }
 
-    public Date getHora() {
-        return hora;
-    }
+  public void setFecha(Date fecha) {
+    this.fecha = fecha;
+  }
 
-    public void setHora(Date hora) {
-        this.hora = hora;
-    }
+  public Date getHora() {
+    return hora;
+  }
 
-    public long getIdCorrConceptoCuentaCorriente() {
-        return idCorrConceptoCuentaCorriente;
-    }
+  public void setHora(Date hora) {
+    this.hora = hora;
+  }
 
-    public void setIdCorrConceptoCuentaCorriente(long idCorrConceptoCuentaCorriente) {
-        this.idCorrConceptoCuentaCorriente = idCorrConceptoCuentaCorriente;
-    }
+  public long getIdCorrConceptoCuentaCorriente() {
+    return idCorrConceptoCuentaCorriente;
+  }
 
-    public BigDecimal getMontoCargo() {
-        return montoCargo;
-    }
+  public void setIdCorrConceptoCuentaCorriente(long idCorrConceptoCuentaCorriente) {
+    this.idCorrConceptoCuentaCorriente = idCorrConceptoCuentaCorriente;
+  }
 
-    public void setMontoCargo(BigDecimal montoCargo) {
-        this.montoCargo = montoCargo;
-    }
+  public BigDecimal getMontoCargo() {
+    return montoCargo;
+  }
 
-    public BigDecimal getMontoAbono() {
-        return montoAbono;
-    }
+  public void setMontoCargo(BigDecimal montoCargo) {
+    this.montoCargo = montoCargo;
+  }
 
-    public void setMontoAbono(BigDecimal montoAbono) {
-        this.montoAbono = montoAbono;
-    }
+  public BigDecimal getMontoAbono() {
+    return montoAbono;
+  }
 
-    public BigDecimal getMontoSaldo() {
-        return montoSaldo;
-    }
+  public void setMontoAbono(BigDecimal montoAbono) {
+    this.montoAbono = montoAbono;
+  }
 
-    public void setMontoSaldo(BigDecimal montoSaldo) {
-        this.montoSaldo = montoSaldo;
-    }
+  public BigDecimal getMontoSaldo() {
+    return montoSaldo;
+  }
 
-    public Integer getNumCuota() {
-        return numCuota;
-    }
+  public void setMontoSaldo(BigDecimal montoSaldo) {
+    this.montoSaldo = montoSaldo;
+  }
 
-    public void setNumCuota(Integer numCuota) {
-        this.numCuota = numCuota;
-    }
+  public Integer getNumCuota() {
+    return numCuota;
+  }
 
-    public TbReciboFacturacion getTbReciboFacturacion() {
-        return tbReciboFacturacion;
-    }
+  public void setNumCuota(Integer numCuota) {
+    this.numCuota = numCuota;
+  }
 
-    public void setTbReciboFacturacion(TbReciboFacturacion tbReciboFacturacion) {
-        this.tbReciboFacturacion = tbReciboFacturacion;
-    }
+  public TbReciboFacturacion getTbReciboFacturacion() {
+    return tbReciboFacturacion;
+  }
 
-    public TbReciboColateral getTbReciboColateral() {
-        return tbReciboColateral;
-    }
+  public void setTbReciboFacturacion(TbReciboFacturacion tbReciboFacturacion) {
+    this.tbReciboFacturacion = tbReciboFacturacion;
+  }
 
-    public void setTbReciboColateral(TbReciboColateral tbReciboColateral) {
-        this.tbReciboColateral = tbReciboColateral;
-    }
+  public TbReciboColateral getTbReciboColateral() {
+    return tbReciboColateral;
+  }
 
-    public TbNota getTbNota() {
-        return tbNota;
-    }
+  public void setTbReciboColateral(TbReciboColateral tbReciboColateral) {
+    this.tbReciboColateral = tbReciboColateral;
+  }
 
-    public void setTbNota(TbNota tbNota) {
-        this.tbNota = tbNota;
-    }
+  public TbNota getTbNota() {
+    return tbNota;
+  }
 
-    public TbNotaCobranza getTbNotaCobranza() {
-        return tbNotaCobranza;
-    }
+  public void setTbNota(TbNota tbNota) {
+    this.tbNota = tbNota;
+  }
 
-    public void setTbNotaCobranza(TbNotaCobranza tbNotaCobranza) {
-        this.tbNotaCobranza = tbNotaCobranza;
-    }
+  public TbNotaCobranza getTbNotaCobranza() {
+    return tbNotaCobranza;
+  }
 
-    public TbComprobantePago getTbComprobantePago() {
-        return tbComprobantePago;
-    }
+  public void setTbNotaCobranza(TbNotaCobranza tbNotaCobranza) {
+    this.tbNotaCobranza = tbNotaCobranza;
+  }
 
-    public void setTbComprobantePago(TbComprobantePago tbComprobantePago) {
-        this.tbComprobantePago = tbComprobantePago;
-    }
-    
-    public TbCuentaCorriente getTbCuentaCorriente() {
-        return tbCuentaCorriente;
-    }
+  public TbComprobantePago getTbComprobantePago() {
+    return tbComprobantePago;
+  }
 
-    public void setTbCuentaCorriente(TbCuentaCorriente tbCuentaCorriente) {
-        this.tbCuentaCorriente = tbCuentaCorriente;
-    }
+  public void setTbComprobantePago(TbComprobantePago tbComprobantePago) {
+    this.tbComprobantePago = tbComprobantePago;
+  }
 
-    public TbConvenio getTbConvenio() {
-        return tbConvenio;
-    }
+  public TbCuentaCorriente getTbCuentaCorriente() {
+    return tbCuentaCorriente;
+  }
 
-    public void setTbConvenio(TbConvenio tbConvenio) {
-        this.tbConvenio = tbConvenio;
-    }
+  public void setTbCuentaCorriente(TbCuentaCorriente tbCuentaCorriente) {
+    this.tbCuentaCorriente = tbCuentaCorriente;
+  }
 
-    @XmlTransient
-    public Collection<TbPagoDoble> getTbPagoDobleCollection() {
-        return tbPagoDobleCollection;
-    }
+  public TbConvenio getTbConvenio() {
+    return tbConvenio;
+  }
 
-    public void setTbPagoDobleCollection(Collection<TbPagoDoble> tbPagoDobleCollection) {
-        this.tbPagoDobleCollection = tbPagoDobleCollection;
-    }
+  public void setTbConvenio(TbConvenio tbConvenio) {
+    this.tbConvenio = tbConvenio;
+  }
 
-    @Override
-    public int hashCode() {
-        int hash = 0;
-        hash += (idCorrTbCuentaCorrienteDetalle != null ? idCorrTbCuentaCorrienteDetalle.hashCode() : 0);
-        return hash;
-    }
+  @XmlTransient
+  public Collection<TbPagoDoble> getTbPagoDobleCollection() {
+    return tbPagoDobleCollection;
+  }
 
-    @Override
-    public boolean equals(Object object) {
-        // TODO: Warning - this method won't work in the case the id fields are not set
-        if (!(object instanceof TbCuentaCorrienteDetalle)) {
-            return false;
-        }
-        TbCuentaCorrienteDetalle other = (TbCuentaCorrienteDetalle) object;
-        if ((this.idCorrTbCuentaCorrienteDetalle == null && other.idCorrTbCuentaCorrienteDetalle != null) || (this.idCorrTbCuentaCorrienteDetalle != null && !this.idCorrTbCuentaCorrienteDetalle.equals(other.idCorrTbCuentaCorrienteDetalle))) {
-            return false;
-        }
-        return true;
-    }
+  public void setTbPagoDobleCollection(Collection<TbPagoDoble> tbPagoDobleCollection) {
+    this.tbPagoDobleCollection = tbPagoDobleCollection;
+  }
 
-    @Override
-    public String toString() {
-        return "TbCuentaCorrienteDetalle{" + "idCorrTbCuentaCorrienteDetalle=" + idCorrTbCuentaCorrienteDetalle + ", fecha=" + fecha + ", hora=" + hora + ", idCorrConceptoCuentaCorriente=" + idCorrConceptoCuentaCorriente + ", montoCargo=" + montoCargo + ", montoAbono=" + montoAbono + ", montoSaldo=" + montoSaldo + ", numCuota=" + numCuota;
+  @Override
+  public int hashCode() {
+    int hash = 0;
+    hash +=
+        (idCorrTbCuentaCorrienteDetalle != null ? idCorrTbCuentaCorrienteDetalle.hashCode() : 0);
+    return hash;
+  }
+
+  @Override
+  public boolean equals(Object object) {
+    // TODO: Warning - this method won't work in the case the id fields are not set
+    if (!(object instanceof TbCuentaCorrienteDetalle)) {
+      return false;
     }
+    TbCuentaCorrienteDetalle other = (TbCuentaCorrienteDetalle) object;
+    if ((this.idCorrTbCuentaCorrienteDetalle == null
+        && other.idCorrTbCuentaCorrienteDetalle != null)
+        || (this.idCorrTbCuentaCorrienteDetalle != null
+            && !this.idCorrTbCuentaCorrienteDetalle.equals(other.idCorrTbCuentaCorrienteDetalle))) {
+      return false;
+    }
+    return true;
+  }
+
+  @Override
+  public String toString() {
+    return "TbCuentaCorrienteDetalle{" + "idCorrTbCuentaCorrienteDetalle="
+        + idCorrTbCuentaCorrienteDetalle + ", fecha=" + fecha + ", hora=" + hora
+        + ", idCorrConceptoCuentaCorriente=" + idCorrConceptoCuentaCorriente + ", montoCargo="
+        + montoCargo + ", montoAbono=" + montoAbono + ", montoSaldo=" + montoSaldo + ", numCuota="
+        + numCuota;
+  }
 }

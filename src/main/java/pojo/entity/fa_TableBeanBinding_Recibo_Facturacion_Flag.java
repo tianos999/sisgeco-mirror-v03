@@ -23,7 +23,7 @@ import jakarta.persistence.TemporalType;
 @Entity
 @NamedNativeQueries({
     @NamedNativeQuery(name = "fa_TableBeanBinding_Recibo_Facturacion.getReciboFacturacionFlag2",
-        query = "select * from a_cmop_baja_recibos(?,?,?,?,?);",
+        query = "select * from a_cmop_baja_recibos(:anio,:mes,:id_provincia,:id_distrito,:id_ciclo);",
         resultSetMapping = "mapping_ReciboFacturacionFlag2"),
     @NamedNativeQuery(
         name = "fa_TableBeanBinding_Recibo_Facturacion.getRecibosSuministrosSinReclamoConvenio",

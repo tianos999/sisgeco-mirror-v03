@@ -18,7 +18,7 @@ import jakarta.persistence.Temporal;
  */
 @Entity
 @NamedNativeQuery(name = "fa_TableBeanBinding_Importes_PreFacturacion.getImportesPrefacturar",
-    query = "select * from sp_fac_buscar_importes_pre_Facturacion(?,?,?)",
+    query = "select * from sp_fac_buscar_importes_pre_Facturacion(:anio,:mes,:num_inscripcion)",
     resultSetMapping = "mappingfa_importes_prefacturacion")
 @SqlResultSetMapping(name = "mappingfa_importes_prefacturacion",
     entities = {@EntityResult(entityClass = fa_TableBeanBinding_Importes_PreFacturacion.class,

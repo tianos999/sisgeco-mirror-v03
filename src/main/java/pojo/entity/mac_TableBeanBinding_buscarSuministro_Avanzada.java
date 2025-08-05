@@ -14,11 +14,11 @@ import jakarta.persistence.SqlResultSetMapping;
 @NamedNativeQueries({
     @NamedNativeQuery(
         name = "mac_TableBeanBinding_buscarSuministro_Avanzada.getSuministrosEncontrados",
-        query = "select * from sp_mac_buscar_suministros(?,?,?,?,?,?);",
+        query = "select * from sp_mac_buscar_suministros(:nombre,:via,:zona,:direccion,:idProvincia,:idDistrito);",
         resultSetMapping = "mappingMac_BuscarSuminis"),
     @NamedNativeQuery(
         name = "mac_TableBeanBinding_buscarSuministro_Avanzada.getSuministroTipoDocumento",
-        query = "select * from sp_mac_buscar_suministros_tipo_documento(?,?);",
+        query = "select * from sp_mac_buscar_suministros_tipo_documento(:tipoDocumento,:numeroDocumento);",
         resultSetMapping = "mappingMac_BuscarSuminis")})
 @SqlResultSetMapping(name = "mappingMac_BuscarSuminis",
     entities = {@EntityResult(entityClass = mac_TableBeanBinding_buscarSuministro_Avanzada.class,

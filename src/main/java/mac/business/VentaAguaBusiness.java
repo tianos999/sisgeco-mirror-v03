@@ -1775,13 +1775,11 @@ public class VentaAguaBusiness implements VentaAguaBusinessLocal {
 		List<TableBeanBinding_RecuperosPendientes> lista = null;
 		try {
 			s = Sesion.getSesionComercial();
-			verlog.debug("buscarListaRecuperosPendientes PROVINCIA " + idProvincia);
-			verlog.debug("buscarListaRecuperosPendientes DISTRITO " + idDistrito);
 			
 			Query<TableBeanBinding_RecuperosPendientes> q = null;
 			q = s.createNamedQuery("TableBeanBinding_RecuperosPendientes.getRecuperosPendientes", TableBeanBinding_RecuperosPendientes.class);
-			q.setParameter(1, idProvincia);
-			q.setParameter(2, idDistrito);
+			q.setParameter("idProvincia", idProvincia);
+			q.setParameter("idDistrito", idDistrito);
 			lista = q.list();
 		} finally {
 			Sesion.cerrarSession(s);
@@ -1800,9 +1798,9 @@ public class VentaAguaBusiness implements VentaAguaBusinessLocal {
 			Query<RecuperoMasivoVentaAgua> q = null;
 			q = s.createNamedQuery("RecuperoMasivoVentaAgua.getRecuperosPendientesMasivo",
 					RecuperoMasivoVentaAgua.class);
-			q.setParameter(1, idProvincia);
-			q.setParameter(2, idDistrito);
-			q.setParameter(3, idCiclo);
+			q.setParameter("idProvincia", idProvincia);
+			q.setParameter("idDistrito", idDistrito);
+			q.setParameter("idCiclo", idCiclo);
 
 			lista = q.list();
 		} finally {

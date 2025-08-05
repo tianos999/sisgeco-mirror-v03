@@ -1,7 +1,6 @@
 /*
- * To change this license header, choose License Headers in Project Properties.
- * To change this template file, choose Tools | Templates
- * and open the template in the editor.
+ * To change this license header, choose License Headers in Project Properties. To change this
+ * template file, choose Tools | Templates and open the template in the editor.
  */
 package comercial.entity;
 
@@ -33,81 +32,82 @@ import javax.xml.bind.annotation.XmlRootElement;
 @XmlRootElement
 @NamedQueries({
     @NamedQuery(name = "TbCuotaPagoCredito.findAll", query = "SELECT t FROM TbCuotaPagoCredito t"),
-    @NamedQuery(name = "TbCuotaPagoCredito.findByIdCorrComprobante", query = "SELECT t FROM TbCuotaPagoCredito t WHERE t.tbComprobantePago.idCorrComprobante = :idCorrComprobante")
-})
+    @NamedQuery(name = "TbCuotaPagoCredito.findByIdCorrComprobante",
+        query = "SELECT t FROM TbCuotaPagoCredito t WHERE t.tbComprobantePago.idCorrComprobante = :idCorrComprobante")})
 public class TbCuotaPagoCredito implements Serializable {
 
-    private static final long serialVersionUID = 1L;
-    @Id
-    @SequenceGenerator(name = "myGeneradorTbCuotaPagoCredito", sequenceName = "facturacion_electronica.tb_cuota_pago_credito_id_corr_cuota_pago_credito_seq", allocationSize = 1)
-    @GeneratedValue(generator = "myGeneradorTbCuotaPagoCredito", strategy = GenerationType.SEQUENCE)
-    @Basic(optional = false)
-    @Column(name = "id_corr_cuota_pago_credito")
-    private Long idCorrCuotaPagoCredito;
-    
-    @Column(name = "fecha_cuota")
-    @Temporal(TemporalType.DATE)
-    private Date fechaCuota;
-    
-    @Basic(optional = false)
-    @Column(name = "num_cuota")
-    private Integer numCuota;
-    
-    @Basic(optional = false)
-    @Column(name = "monto_cuota")
-    private BigDecimal montoCuota;
-    
-    @JoinColumn(name = "id_corr_comprobante", referencedColumnName = "id_corr_comprobante")
-    @ManyToOne(optional = false)
-    private TbComprobantePago tbComprobantePago;
+  private static final long serialVersionUID = 1L;
+  @Id
+  @SequenceGenerator(name = "myGeneradorTbCuotaPagoCredito",
+      sequenceName = "facturacion_electronica.tb_cuota_pago_credito_id_corr_cuota_pago_credito_seq",
+      allocationSize = 1)
+  @GeneratedValue(generator = "myGeneradorTbCuotaPagoCredito", strategy = GenerationType.SEQUENCE)
+  @Basic(optional = false)
+  @Column(name = "id_corr_cuota_pago_credito")
+  private Long idCorrCuotaPagoCredito;
 
-    public TbCuotaPagoCredito() {
-    }
+  @Column(name = "fecha_cuota")
+  @Temporal(TemporalType.DATE)
+  private Date fechaCuota;
 
-    public TbCuotaPagoCredito(Long idCorrCuotaPagoCredito) {
-        this.idCorrCuotaPagoCredito = idCorrCuotaPagoCredito;
-    }
+  @Basic(optional = false)
+  @Column(name = "num_cuota")
+  private Integer numCuota;
 
-    public Long getIdCorrCuotaPagoCredito() {
-        return idCorrCuotaPagoCredito;
-    }
+  @Basic(optional = false)
+  @Column(name = "monto_cuota")
+  private BigDecimal montoCuota;
 
-    public void setIdCorrCuotaPagoCredito(Long idCorrCuotaPagoCredito) {
-        this.idCorrCuotaPagoCredito = idCorrCuotaPagoCredito;
-    }
+  @JoinColumn(name = "id_corr_comprobante", referencedColumnName = "id_corr_comprobante")
+  @ManyToOne(optional = false)
+  private TbComprobantePago tbComprobantePago;
 
-    public Date getFechaCuota() {
-        return fechaCuota;
-    }
+  public TbCuotaPagoCredito() {}
 
-    public void setFechaCuota(Date fechaCuota) {
-        this.fechaCuota = fechaCuota;
-    }
+  public TbCuotaPagoCredito(Long idCorrCuotaPagoCredito) {
+    this.idCorrCuotaPagoCredito = idCorrCuotaPagoCredito;
+  }
 
-    public Integer getNumCuota() {
-        return numCuota;
-    }
+  public Long getIdCorrCuotaPagoCredito() {
+    return idCorrCuotaPagoCredito;
+  }
 
-    public void setNumCuota(Integer numCuota) {
-        this.numCuota = numCuota;
-    }
+  public void setIdCorrCuotaPagoCredito(Long idCorrCuotaPagoCredito) {
+    this.idCorrCuotaPagoCredito = idCorrCuotaPagoCredito;
+  }
 
-    public BigDecimal getMontoCuota() {
-        return montoCuota;
-    }
+  public Date getFechaCuota() {
+    return fechaCuota;
+  }
 
-    public void setMontoCuota(BigDecimal montoCuota) {
-        this.montoCuota = montoCuota;
-    }
+  public void setFechaCuota(Date fechaCuota) {
+    this.fechaCuota = fechaCuota;
+  }
 
-    public TbComprobantePago getTbComprobantePago() {
-        return tbComprobantePago;
-    }
+  public Integer getNumCuota() {
+    return numCuota;
+  }
 
-    public void setTbComprobantePago(TbComprobantePago tbComprobantePago) {
-        this.tbComprobantePago = tbComprobantePago;
-    }
+  public void setNumCuota(Integer numCuota) {
+    this.numCuota = numCuota;
+  }
 
-    
-    
+  public BigDecimal getMontoCuota() {
+    return montoCuota;
+  }
+
+  public void setMontoCuota(BigDecimal montoCuota) {
+    this.montoCuota = montoCuota;
+  }
+
+  public TbComprobantePago getTbComprobantePago() {
+    return tbComprobantePago;
+  }
+
+  public void setTbComprobantePago(TbComprobantePago tbComprobantePago) {
+    this.tbComprobantePago = tbComprobantePago;
+  }
+
+
+
 }

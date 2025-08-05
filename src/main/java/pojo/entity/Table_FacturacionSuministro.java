@@ -1,7 +1,3 @@
-/*
- * To change this license header, choose License Headers in Project Properties. To change this
- * template file, choose Tools | Templates and open the template in the editor.
- */
 package pojo.entity;
 
 import java.io.Serializable;
@@ -20,7 +16,7 @@ import jakarta.persistence.SqlResultSetMapping;
  */
 @Entity
 @NamedNativeQuery(name = "Table_FacturacionSuministro.getFacturacionSuministro",
-    query = "select * from sp_ofin_ws_listar_facturacion_suministro(?);",
+    query = "select * from sp_ofin_ws_listar_facturacion_suministro(:numSuministro);",
     resultSetMapping = "mappingTable_FacturacionSuministro")
 @SqlResultSetMapping(name = "mappingTable_FacturacionSuministro",
     entities = {@EntityResult(entityClass = Table_FacturacionSuministro.class,

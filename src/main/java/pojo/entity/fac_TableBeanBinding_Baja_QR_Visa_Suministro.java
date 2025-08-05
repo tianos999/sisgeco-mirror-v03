@@ -18,15 +18,15 @@ import pojo.fac_TableBeanBinding_Baja_QR_Visa_SuministroPK;
 @Entity
 @NamedNativeQueries({@NamedNativeQuery(
     name = "fac_TableBeanBinding_Baja_QR_Visa_Suministro.bajarQRVisaSuministroSector",
-    query = "select * from a_cmop_baja_qr_visa_suministro_sector(?,?,?,?,?,?) offset ? limit ?;",
+    query = "select * from a_cmop_baja_qr_visa_suministro_sector(:anio,:mes,:id_provincia,:id_distrito,:id_ciclo,:idSector) offset :offset limit :limit;",
     resultSetMapping = "mappingQRVisaSuministro"),
     @NamedNativeQuery(
         name = "fac_TableBeanBinding_Baja_QR_Visa_Suministro.bajarQRVisaSuministroDirecto",
-        query = "select * from a_cmop_baja_qr_visa_suministro_sector(?,?,?,?,?,?);",
+        query = "select * from a_cmop_baja_qr_visa_suministro_sector(:anio,:mes,:id_provincia,:id_distrito,:id_ciclo,:idSector);",
         resultSetMapping = "mappingQRVisaSuministro"),
     @NamedNativeQuery(
         name = "fac_TableBeanBinding_Baja_QR_Visa_Suministro.bajarQRVisaSuministroIndividual",
-        query = "select * from a_cmop_baja_qr_visa_suministro_individual(?,?,?);",
+        query = "select * from a_cmop_baja_qr_visa_suministro_individual(:anio,:mes,:suministros);",
         resultSetMapping = "mappingQRVisaSuministro")})
 @SqlResultSetMapping(name = "mappingQRVisaSuministro",
     entities = {@EntityResult(entityClass = fac_TableBeanBinding_Baja_QR_Visa_Suministro.class,

@@ -16,7 +16,7 @@ import jakarta.persistence.SqlResultSetMapping;
  */
 @Entity
 @NamedNativeQuery(name = "mac_TableBeanBinding_Presion_Continuidad.getPresionContinuidad",
-    query = "select * from gis.f_get_presion_continuidad_usuario(?)",
+    query = "select * from gis.f_get_presion_continuidad_usuario(:usuario)",
     resultSetMapping = "mac_TableBeanBinding_getPresionContinuidad")
 @SqlResultSetMapping(name = "mac_TableBeanBinding_getPresionContinuidad",
     entities = {@EntityResult(entityClass = mac_TableBeanBinding_Presion_Continuidad.class)})

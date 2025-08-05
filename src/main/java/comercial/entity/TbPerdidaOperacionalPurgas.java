@@ -1,7 +1,6 @@
 /*
- * To change this license header, choose License Headers in Project Properties.
- * To change this template file, choose Tools | Templates
- * and open the template in the editor.
+ * To change this license header, choose License Headers in Project Properties. To change this
+ * template file, choose Tools | Templates and open the template in the editor.
  */
 package comercial.entity;
 
@@ -30,262 +29,281 @@ import javax.xml.bind.annotation.XmlRootElement;
 @Table(name = "gis.tb_perdida_operacional_purgas")
 @XmlRootElement
 @NamedQueries({
-    @NamedQuery(name = "TbPerdidaOperacionalPurgas.findAll", query = "SELECT t FROM TbPerdidaOperacionalPurgas t")
-    , @NamedQuery(name = "TbPerdidaOperacionalPurgas.findByIdCorrPerOpePurga", query = "SELECT t FROM TbPerdidaOperacionalPurgas t WHERE t.idCorrPerOpePurga = :idCorrPerOpePurga")
-    , @NamedQuery(name = "TbPerdidaOperacionalPurgas.findByIdProvincia", query = "SELECT t FROM TbPerdidaOperacionalPurgas t WHERE t.idProvincia = :idProvincia")
-    , @NamedQuery(name = "TbPerdidaOperacionalPurgas.findByIdDistrito", query = "SELECT t FROM TbPerdidaOperacionalPurgas t WHERE t.idDistrito = :idDistrito")
-    , @NamedQuery(name = "TbPerdidaOperacionalPurgas.findByPeriodo", query = "SELECT t FROM TbPerdidaOperacionalPurgas t WHERE t.periodo = :periodo")
-    , @NamedQuery(name = "TbPerdidaOperacionalPurgas.findByFecha", query = "SELECT t FROM TbPerdidaOperacionalPurgas t WHERE t.fecha = :fecha")
-    , @NamedQuery(name = "TbPerdidaOperacionalPurgas.findByDireccion", query = "SELECT t FROM TbPerdidaOperacionalPurgas t WHERE t.direccion = :direccion")
-    , @NamedQuery(name = "TbPerdidaOperacionalPurgas.findByTipoTrabajoT", query = "SELECT t FROM TbPerdidaOperacionalPurgas t WHERE t.tipoTrabajoT = :tipoTrabajoT")
-    , @NamedQuery(name = "TbPerdidaOperacionalPurgas.findByLatitud", query = "SELECT t FROM TbPerdidaOperacionalPurgas t WHERE t.latitud = :latitud")
-    , @NamedQuery(name = "TbPerdidaOperacionalPurgas.findByLongitud", query = "SELECT t FROM TbPerdidaOperacionalPurgas t WHERE t.longitud = :longitud")
-    , @NamedQuery(name = "TbPerdidaOperacionalPurgas.findByDiametroOrificio", query = "SELECT t FROM TbPerdidaOperacionalPurgas t WHERE t.diametroOrificio = :diametroOrificio")
-    , @NamedQuery(name = "TbPerdidaOperacionalPurgas.findByPresion", query = "SELECT t FROM TbPerdidaOperacionalPurgas t WHERE t.presion = :presion")
-    , @NamedQuery(name = "TbPerdidaOperacionalPurgas.findByHoraInicio", query = "SELECT t FROM TbPerdidaOperacionalPurgas t WHERE t.horaInicio = :horaInicio")
-    , @NamedQuery(name = "TbPerdidaOperacionalPurgas.findByHoraFin", query = "SELECT t FROM TbPerdidaOperacionalPurgas t WHERE t.horaFin = :horaFin")
-    , @NamedQuery(name = "TbPerdidaOperacionalPurgas.findByTiempoPurga", query = "SELECT t FROM TbPerdidaOperacionalPurgas t WHERE t.tiempoPurga = :tiempoPurga")
-    , @NamedQuery(name = "TbPerdidaOperacionalPurgas.findByCaudal", query = "SELECT t FROM TbPerdidaOperacionalPurgas t WHERE t.caudal = :caudal")
-    , @NamedQuery(name = "TbPerdidaOperacionalPurgas.findByVolumen", query = "SELECT t FROM TbPerdidaOperacionalPurgas t WHERE t.volumen = :volumen")})
+    @NamedQuery(name = "TbPerdidaOperacionalPurgas.findAll",
+        query = "SELECT t FROM TbPerdidaOperacionalPurgas t"),
+    @NamedQuery(name = "TbPerdidaOperacionalPurgas.findByIdCorrPerOpePurga",
+        query = "SELECT t FROM TbPerdidaOperacionalPurgas t WHERE t.idCorrPerOpePurga = :idCorrPerOpePurga"),
+    @NamedQuery(name = "TbPerdidaOperacionalPurgas.findByIdProvincia",
+        query = "SELECT t FROM TbPerdidaOperacionalPurgas t WHERE t.idProvincia = :idProvincia"),
+    @NamedQuery(name = "TbPerdidaOperacionalPurgas.findByIdDistrito",
+        query = "SELECT t FROM TbPerdidaOperacionalPurgas t WHERE t.idDistrito = :idDistrito"),
+    @NamedQuery(name = "TbPerdidaOperacionalPurgas.findByPeriodo",
+        query = "SELECT t FROM TbPerdidaOperacionalPurgas t WHERE t.periodo = :periodo"),
+    @NamedQuery(name = "TbPerdidaOperacionalPurgas.findByFecha",
+        query = "SELECT t FROM TbPerdidaOperacionalPurgas t WHERE t.fecha = :fecha"),
+    @NamedQuery(name = "TbPerdidaOperacionalPurgas.findByDireccion",
+        query = "SELECT t FROM TbPerdidaOperacionalPurgas t WHERE t.direccion = :direccion"),
+    @NamedQuery(name = "TbPerdidaOperacionalPurgas.findByTipoTrabajoT",
+        query = "SELECT t FROM TbPerdidaOperacionalPurgas t WHERE t.tipoTrabajoT = :tipoTrabajoT"),
+    @NamedQuery(name = "TbPerdidaOperacionalPurgas.findByLatitud",
+        query = "SELECT t FROM TbPerdidaOperacionalPurgas t WHERE t.latitud = :latitud"),
+    @NamedQuery(name = "TbPerdidaOperacionalPurgas.findByLongitud",
+        query = "SELECT t FROM TbPerdidaOperacionalPurgas t WHERE t.longitud = :longitud"),
+    @NamedQuery(name = "TbPerdidaOperacionalPurgas.findByDiametroOrificio",
+        query = "SELECT t FROM TbPerdidaOperacionalPurgas t WHERE t.diametroOrificio = :diametroOrificio"),
+    @NamedQuery(name = "TbPerdidaOperacionalPurgas.findByPresion",
+        query = "SELECT t FROM TbPerdidaOperacionalPurgas t WHERE t.presion = :presion"),
+    @NamedQuery(name = "TbPerdidaOperacionalPurgas.findByHoraInicio",
+        query = "SELECT t FROM TbPerdidaOperacionalPurgas t WHERE t.horaInicio = :horaInicio"),
+    @NamedQuery(name = "TbPerdidaOperacionalPurgas.findByHoraFin",
+        query = "SELECT t FROM TbPerdidaOperacionalPurgas t WHERE t.horaFin = :horaFin"),
+    @NamedQuery(name = "TbPerdidaOperacionalPurgas.findByTiempoPurga",
+        query = "SELECT t FROM TbPerdidaOperacionalPurgas t WHERE t.tiempoPurga = :tiempoPurga"),
+    @NamedQuery(name = "TbPerdidaOperacionalPurgas.findByCaudal",
+        query = "SELECT t FROM TbPerdidaOperacionalPurgas t WHERE t.caudal = :caudal"),
+    @NamedQuery(name = "TbPerdidaOperacionalPurgas.findByVolumen",
+        query = "SELECT t FROM TbPerdidaOperacionalPurgas t WHERE t.volumen = :volumen")})
 public class TbPerdidaOperacionalPurgas implements Serializable {
 
-    private static final long serialVersionUID = 1L;
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    @Basic(optional = false)
-    @Column(name = "id_corr_per_ope_purga")
-    private Long idCorrPerOpePurga;
-    @Basic(optional = false)
-    @Column(name = "id_provincia")
-    private Integer idProvincia;
-    @Basic(optional = false)
-    @Column(name = "id_distrito")
-    private Integer idDistrito;
-    @Basic(optional = false)
-    @Column(name = "periodo")
-    private long periodo;
-    @Column(name = "fecha")
-    @Temporal(TemporalType.DATE)
-    private Date fecha;
-    @Column(name = "direccion")
-    private String direccion;
-    @Column(name = "tipo_trabajo_t")
-    private Integer tipoTrabajoT;
-    @Column(name = "latitud")
-    private BigDecimal latitud;
-    @Column(name = "longitud")
-    private BigDecimal longitud;
-    // @Max(value=?)  @Min(value=?)//if you know range of your decimal fields consider using these annotations to enforce field validation
-    @Column(name = "diametro_orificio")
-    private Double diametroOrificio;
-    @Column(name = "presion")
-    private Double presion;
-    @Column(name = "hora_inicio")
-    @Temporal(TemporalType.TIME)
-    private Date horaInicio;
-    @Column(name = "hora_fin")
-    @Temporal(TemporalType.TIME)
-    private Date horaFin;
-    @Column(name = "tiempo_purga")
-    private Double tiempoPurga;
-    @Column(name = "caudal")
-    private Double caudal;
-    @Column(name = "volumen")
-    private Double volumen;
-    @Column (name="observacion")
-    private String observacion;
-    @Column (name="id_usuario_registro")
-    private String usuarioRegistro;
-    @Temporal(TemporalType.TIMESTAMP)
-    @Column (name="fecha_registro")
-    private Date fechaRegistro;
-    
-    public TbPerdidaOperacionalPurgas() {
-    }
+  private static final long serialVersionUID = 1L;
+  @Id
+  @GeneratedValue(strategy = GenerationType.IDENTITY)
+  @Basic(optional = false)
+  @Column(name = "id_corr_per_ope_purga")
+  private Long idCorrPerOpePurga;
+  @Basic(optional = false)
+  @Column(name = "id_provincia")
+  private Integer idProvincia;
+  @Basic(optional = false)
+  @Column(name = "id_distrito")
+  private Integer idDistrito;
+  @Basic(optional = false)
+  @Column(name = "periodo")
+  private long periodo;
+  @Column(name = "fecha")
+  @Temporal(TemporalType.DATE)
+  private Date fecha;
+  @Column(name = "direccion")
+  private String direccion;
+  @Column(name = "tipo_trabajo_t")
+  private Integer tipoTrabajoT;
+  @Column(name = "latitud")
+  private BigDecimal latitud;
+  @Column(name = "longitud")
+  private BigDecimal longitud;
+  // @Max(value=?) @Min(value=?)//if you know range of your decimal fields consider using these
+  // annotations to enforce field validation
+  @Column(name = "diametro_orificio")
+  private Double diametroOrificio;
+  @Column(name = "presion")
+  private Double presion;
+  @Column(name = "hora_inicio")
+  @Temporal(TemporalType.TIME)
+  private Date horaInicio;
+  @Column(name = "hora_fin")
+  @Temporal(TemporalType.TIME)
+  private Date horaFin;
+  @Column(name = "tiempo_purga")
+  private Double tiempoPurga;
+  @Column(name = "caudal")
+  private Double caudal;
+  @Column(name = "volumen")
+  private Double volumen;
+  @Column(name = "observacion")
+  private String observacion;
+  @Column(name = "id_usuario_registro")
+  private String usuarioRegistro;
+  @Temporal(TemporalType.TIMESTAMP)
+  @Column(name = "fecha_registro")
+  private Date fechaRegistro;
 
-    public TbPerdidaOperacionalPurgas(Long idCorrPerOpePurga) {
-        this.idCorrPerOpePurga = idCorrPerOpePurga;
-    }
+  public TbPerdidaOperacionalPurgas() {}
 
-    public Long getIdCorrPerOpePurga() {
-        return idCorrPerOpePurga;
-    }
+  public TbPerdidaOperacionalPurgas(Long idCorrPerOpePurga) {
+    this.idCorrPerOpePurga = idCorrPerOpePurga;
+  }
 
-    public void setIdCorrPerOpePurga(Long idCorrPerOpePurga) {
-        this.idCorrPerOpePurga = idCorrPerOpePurga;
-    }
+  public Long getIdCorrPerOpePurga() {
+    return idCorrPerOpePurga;
+  }
 
-    public Integer getIdProvincia() {
-        return idProvincia;
-    }
+  public void setIdCorrPerOpePurga(Long idCorrPerOpePurga) {
+    this.idCorrPerOpePurga = idCorrPerOpePurga;
+  }
 
-    public void setIdProvincia(Integer idProvincia) {
-        this.idProvincia = idProvincia;
-    }
+  public Integer getIdProvincia() {
+    return idProvincia;
+  }
 
-    public Integer getIdDistrito() {
-        return idDistrito;
-    }
+  public void setIdProvincia(Integer idProvincia) {
+    this.idProvincia = idProvincia;
+  }
 
-    public void setIdDistrito(Integer idDistrito) {
-        this.idDistrito = idDistrito;
-    }
+  public Integer getIdDistrito() {
+    return idDistrito;
+  }
 
-   
+  public void setIdDistrito(Integer idDistrito) {
+    this.idDistrito = idDistrito;
+  }
 
-    public long getPeriodo() {
-        return periodo;
-    }
 
-    public void setPeriodo(long periodo) {
-        this.periodo = periodo;
-    }
 
-    public Date getFecha() {
-        return fecha;
-    }
+  public long getPeriodo() {
+    return periodo;
+  }
 
-    public void setFecha(Date fecha) {
-        this.fecha = fecha;
-    }
+  public void setPeriodo(long periodo) {
+    this.periodo = periodo;
+  }
 
-    public String getDireccion() {
-        return direccion;
-    }
+  public Date getFecha() {
+    return fecha;
+  }
 
-    public void setDireccion(String direccion) {
-        this.direccion = direccion;
-    }
+  public void setFecha(Date fecha) {
+    this.fecha = fecha;
+  }
 
-    public Integer getTipoTrabajoT() {
-        return tipoTrabajoT;
-    }
+  public String getDireccion() {
+    return direccion;
+  }
 
-    public void setTipoTrabajoT(Integer tipoTrabajoT) {
-        this.tipoTrabajoT = tipoTrabajoT;
-    }
+  public void setDireccion(String direccion) {
+    this.direccion = direccion;
+  }
 
-    public BigDecimal getLatitud() {
-        return latitud;
-    }
+  public Integer getTipoTrabajoT() {
+    return tipoTrabajoT;
+  }
 
-    public void setLatitud(BigDecimal latitud) {
-        this.latitud = latitud;
-    }
+  public void setTipoTrabajoT(Integer tipoTrabajoT) {
+    this.tipoTrabajoT = tipoTrabajoT;
+  }
 
-    public BigDecimal getLongitud() {
-        return longitud;
-    }
+  public BigDecimal getLatitud() {
+    return latitud;
+  }
 
-    public void setLongitud(BigDecimal longitud) {
-        this.longitud = longitud;
-    }
-    
-    public Double getDiametroOrificio() {
-        return diametroOrificio;
-    }
+  public void setLatitud(BigDecimal latitud) {
+    this.latitud = latitud;
+  }
 
-    public void setDiametroOrificio(Double diametroOrificio) {
-        this.diametroOrificio = diametroOrificio;
-    }
+  public BigDecimal getLongitud() {
+    return longitud;
+  }
 
-    public Double getPresion() {
-        return presion;
-    }
+  public void setLongitud(BigDecimal longitud) {
+    this.longitud = longitud;
+  }
 
-    public void setPresion(Double presion) {
-        this.presion = presion;
-    }
+  public Double getDiametroOrificio() {
+    return diametroOrificio;
+  }
 
-    public Date getHoraInicio() {
-        return horaInicio;
-    }
+  public void setDiametroOrificio(Double diametroOrificio) {
+    this.diametroOrificio = diametroOrificio;
+  }
 
-    public void setHoraInicio(Date horaInicio) {
-        this.horaInicio = horaInicio;
-    }
+  public Double getPresion() {
+    return presion;
+  }
 
-    public Date getHoraFin() {
-        return horaFin;
-    }
+  public void setPresion(Double presion) {
+    this.presion = presion;
+  }
 
-    public void setHoraFin(Date horaFin) {
-        this.horaFin = horaFin;
-    }
+  public Date getHoraInicio() {
+    return horaInicio;
+  }
 
-    public Double getTiempoPurga() {
-        return tiempoPurga;
-    }
+  public void setHoraInicio(Date horaInicio) {
+    this.horaInicio = horaInicio;
+  }
 
-    public void setTiempoPurga(Double tiempoPurga) {
-        this.tiempoPurga = tiempoPurga;
-    }
+  public Date getHoraFin() {
+    return horaFin;
+  }
 
-    public Double getCaudal() {
-        return caudal;
-    }
+  public void setHoraFin(Date horaFin) {
+    this.horaFin = horaFin;
+  }
 
-    public void setCaudal(Double caudal) {
-        this.caudal = caudal;
-    }
+  public Double getTiempoPurga() {
+    return tiempoPurga;
+  }
 
-    public Double getVolumen() {
-        return volumen;
-    }
+  public void setTiempoPurga(Double tiempoPurga) {
+    this.tiempoPurga = tiempoPurga;
+  }
 
-    public void setVolumen(Double volumen) {
-        this.volumen = volumen;
-    }
+  public Double getCaudal() {
+    return caudal;
+  }
 
-    public String getObservacion() {
-        return observacion;
-    }
+  public void setCaudal(Double caudal) {
+    this.caudal = caudal;
+  }
 
-    public void setObservacion(String observacion) {
-        this.observacion = observacion;
-    }
+  public Double getVolumen() {
+    return volumen;
+  }
 
-    public String getUsuarioRegistro() {
-        return usuarioRegistro;
-    }
+  public void setVolumen(Double volumen) {
+    this.volumen = volumen;
+  }
 
-    public void setUsuarioRegistro(String usuarioRegistro) {
-        this.usuarioRegistro = usuarioRegistro;
-    }
+  public String getObservacion() {
+    return observacion;
+  }
 
-    public Date getFechaRegistro() {
-        return fechaRegistro;
-    }
+  public void setObservacion(String observacion) {
+    this.observacion = observacion;
+  }
 
-    public void setFechaRegistro(Date fechaRegistro) {
-        this.fechaRegistro = fechaRegistro;
-    }
-    
-    
+  public String getUsuarioRegistro() {
+    return usuarioRegistro;
+  }
 
-    @Override
-    public int hashCode() {
-        int hash = 0;
-        hash += (idCorrPerOpePurga != null ? idCorrPerOpePurga.hashCode() : 0);
-        return hash;
-    }
+  public void setUsuarioRegistro(String usuarioRegistro) {
+    this.usuarioRegistro = usuarioRegistro;
+  }
 
-    @Override
-    public boolean equals(Object object) {
-        // TODO: Warning - this method won't work in the case the id fields are not set
-        if (!(object instanceof TbPerdidaOperacionalPurgas)) {
-            return false;
-        }
-        TbPerdidaOperacionalPurgas other = (TbPerdidaOperacionalPurgas) object;
-        if ((this.idCorrPerOpePurga == null && other.idCorrPerOpePurga != null) || (this.idCorrPerOpePurga != null && !this.idCorrPerOpePurga.equals(other.idCorrPerOpePurga))) {
-            return false;
-        }
-        return true;
-    }
+  public Date getFechaRegistro() {
+    return fechaRegistro;
+  }
 
-    @Override
-    public String toString() {
-        return "pruebas.TbPerdidaOperacionalPurgas[ idCorrPerOpePurga=" + idCorrPerOpePurga + " ]";
+  public void setFechaRegistro(Date fechaRegistro) {
+    this.fechaRegistro = fechaRegistro;
+  }
+
+
+
+  @Override
+  public int hashCode() {
+    int hash = 0;
+    hash += (idCorrPerOpePurga != null ? idCorrPerOpePurga.hashCode() : 0);
+    return hash;
+  }
+
+  @Override
+  public boolean equals(Object object) {
+    // TODO: Warning - this method won't work in the case the id fields are not set
+    if (!(object instanceof TbPerdidaOperacionalPurgas)) {
+      return false;
     }
-    
+    TbPerdidaOperacionalPurgas other = (TbPerdidaOperacionalPurgas) object;
+    if ((this.idCorrPerOpePurga == null && other.idCorrPerOpePurga != null)
+        || (this.idCorrPerOpePurga != null
+            && !this.idCorrPerOpePurga.equals(other.idCorrPerOpePurga))) {
+      return false;
+    }
+    return true;
+  }
+
+  @Override
+  public String toString() {
+    return "pruebas.TbPerdidaOperacionalPurgas[ idCorrPerOpePurga=" + idCorrPerOpePurga + " ]";
+  }
+
 }

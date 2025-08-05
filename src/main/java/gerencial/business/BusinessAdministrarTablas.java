@@ -410,14 +410,14 @@ public class BusinessAdministrarTablas implements BusinessAdministrarTablasLocal
         Session s = null;
         try {
             s = Sesion.getSesionComercial();
-            listaIngresosDiariosPorZonales = s.createNamedQuery("mac_TableBeanBinding_IngresosDiariosPorZonales.getIngresosDiariosPorZonales")
-        		.setParameter(0, anio)
-        		.setParameter(1, mes)
+            listaIngresosDiariosPorZonales = s.createNamedQuery("mac_TableBeanBinding_IngresosDiariosPorZonales.getIngresosDiariosPorZonales", mac_TableBeanBinding_IngresosDiariosPorZonales.class)
+        		.setParameter("anio", anio)
+        		.setParameter("mes", mes)
         		.list();
             
-            listaMetasIngresosDiariosPorZonales = s.createNamedQuery("mac_TableBeanBinding_MetasIngresosDiariosPorZonales.getMetasIngresosDiariosPorZonales")
-        		.setParameter(0, anio)
-        		.setParameter(1, mes)
+            listaMetasIngresosDiariosPorZonales = s.createNamedQuery("mac_TableBeanBinding_MetasIngresosDiariosPorZonales.getMetasIngresosDiariosPorZonales", mac_TableBeanBinding_MetasIngresosDiariosPorZonales.class)
+        		.setParameter("anio", anio)
+        		.setParameter("mes", mes)
         		.list();
             
             tO_IngresosDiariosMetasPorZonales = new TO_IngresosDiariosMetasPorZonales();
@@ -436,7 +436,7 @@ public class BusinessAdministrarTablas implements BusinessAdministrarTablasLocal
             BigDecimal bigDecimalZero = BigDecimal.ZERO;
             BigDecimal tasaInteres = tbPeriodo.getTasaInteres();
             if(tasaInteres.compareTo(bigDecimalZero)>0){
-                TbParametros tbParametros = (TbParametros) s.createNamedQuery("TbParametros.findByIdParametro")
+                TbParametros tbParametros = s.createNamedQuery("TbParametros.findByIdParametro", TbParametros.class)
                     .setParameter("idParametro", NombreCampo.TAM)
                     .uniqueResult();
                 
@@ -455,7 +455,7 @@ public class BusinessAdministrarTablas implements BusinessAdministrarTablasLocal
         List<TableBeanBinding_IngresosDiariosPorZonal> listaIngresosDiariosPorZonal;
         try {
             s = Sesion.getSesionComercial();
-            listaIngresosDiariosPorZonal = s.createNamedQuery("TableBeanBinding_IngresosDiariosPorZonal.spIngresosDiariosPorZonalDiaAnterior")
+            listaIngresosDiariosPorZonal = s.createNamedQuery("TableBeanBinding_IngresosDiariosPorZonal.spIngresosDiariosPorZonalDiaAnterior", TableBeanBinding_IngresosDiariosPorZonal.class)
         		.list();
         } finally {
             Sesion.cerrarSession(s);

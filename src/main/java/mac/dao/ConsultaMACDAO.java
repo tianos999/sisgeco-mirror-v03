@@ -1035,11 +1035,12 @@ public class ConsultaMACDAO implements ConsultaMACDAOLocal {
   @Override
   public List<mac_TableBeanBinding_Recibos_x_Suministro> buscarListaRecibos_x_Suministro(Session s,
       Long num_inscripcion, Date fecha1, Date fecha2) throws RuntimeException {
-    List<mac_TableBeanBinding_Recibos_x_Suministro> list = s
-        .createNamedQuery("mac_TableBeanBinding_Recibos_x_Suministro.getRecibosSumin",
-            mac_TableBeanBinding_Recibos_x_Suministro.class)
-        .setParameter(1, num_inscripcion).setParameter(2, fecha1).setParameter(3, fecha2).list();
-    return list;
+    return s
+        .createNamedQuery("mac_TableBeanBinding_Recibos_x_Suministro.getRecibosSumin", mac_TableBeanBinding_Recibos_x_Suministro.class)
+        .setParameter("num_inscripcion", num_inscripcion)
+        .setParameter("fecha1", fecha1)
+        .setParameter("fecha2", fecha2)
+        .list();
   }
 
   @Override
@@ -1119,7 +1120,7 @@ public class ConsultaMACDAO implements ConsultaMACDAOLocal {
         .createNamedQuery(
             "mac_TableBeanBinding_Detalle_Recibos_x_Suministro.getDetalleRecibosSumin",
             mac_TableBeanBinding_Detalle_Recibos_x_Suministro.class)
-        .setParameter(1, id_corr_recfac).list();
+        .setParameter("id_corr_recfac", id_corr_recfac).list();
     return lista;
   }
 
@@ -1130,7 +1131,7 @@ public class ConsultaMACDAO implements ConsultaMACDAOLocal {
     lista = s
         .createNamedQuery("mac_TableBeanBinding_Detalle_Recibos_x_Suministro.getDetalleNotaSumin",
             mac_TableBeanBinding_Detalle_Recibos_x_Suministro.class)
-        .setParameter(1, id_corrTbNota).list();
+        .setParameter("id_corrTbNota", id_corrTbNota).list();
     return lista;
   }
   // BUSQUEDA AVANZADA
@@ -1139,14 +1140,17 @@ public class ConsultaMACDAO implements ConsultaMACDAOLocal {
   public List<mac_TableBeanBinding_buscarSuministro_Avanzada> buscarSuministro_Avanzada(Session s,
       String nombre, String via, String zona, String direccion, int idProvincia, int idDistrito)
       throws RuntimeException {
-    List<mac_TableBeanBinding_buscarSuministro_Avanzada> lista = null;
-    lista = s
+    return s
         .createNamedQuery(
             "mac_TableBeanBinding_buscarSuministro_Avanzada.getSuministrosEncontrados",
             mac_TableBeanBinding_buscarSuministro_Avanzada.class)
-        .setParameter(1, nombre).setParameter(2, via).setParameter(3, zona)
-        .setParameter(4, direccion).setParameter(5, idProvincia).setParameter(6, idDistrito).list();
-    return lista;
+        .setParameter("nombre", nombre)
+        .setParameter("via", via)
+        .setParameter("zona", zona)
+        .setParameter("direccion", direccion)
+        .setParameter("idProvincia", idProvincia)
+        .setParameter("idDistrito", idDistrito)
+        .list();
   }
 
   @Override
@@ -1157,7 +1161,9 @@ public class ConsultaMACDAO implements ConsultaMACDAOLocal {
         .createNamedQuery(
             "mac_TableBeanBinding_buscarSuministro_Avanzada.getSuministroTipoDocumento",
             mac_TableBeanBinding_buscarSuministro_Avanzada.class)
-        .setParameter(1, tipoDocumento).setParameter(2, numeroDocumento).list();
+        .setParameter("tipoDocumento", tipoDocumento)
+        .setParameter("numeroDocumento", numeroDocumento)
+        .list();
 
     return lista;
   }

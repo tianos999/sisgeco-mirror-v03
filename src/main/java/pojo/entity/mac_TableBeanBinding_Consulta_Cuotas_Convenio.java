@@ -11,7 +11,7 @@ import jakarta.persistence.SqlResultSetMapping;
 
 @Entity
 @NamedNativeQuery(name = "mac_TableBeanBinding_Consulta_Cuotas_Convenio.getConsultarCuotasConvenio",
-    query = "select * from sp_mac_consultar_cuotas_convenio(?)",
+    query = "select * from sp_mac_consultar_cuotas_convenio(:id_convenio)",
     resultSetMapping = "mappingConsultaCuotasConvenios")
 @SqlResultSetMapping(name = "mappingConsultaCuotasConvenios",
     entities = {@EntityResult(entityClass = mac_TableBeanBinding_Consulta_Cuotas_Convenio.class,
@@ -39,7 +39,6 @@ import jakarta.persistence.SqlResultSetMapping;
             @FieldResult(name = "periodo", column = "periodo"),
             @FieldResult(name = "flag_cuota_inicial", column = "flag_cuota_inicial"),
             @FieldResult(name = "interes", column = "interes")
-        // ,@FieldResult(name = "igv_utilizar", column = "igv_utilizar")
         })})
 public class mac_TableBeanBinding_Consulta_Cuotas_Convenio implements Serializable {
 

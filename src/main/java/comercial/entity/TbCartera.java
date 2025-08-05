@@ -1,6 +1,5 @@
 /*
- * To change this template, choose Tools | Templates
- * and open the template in the editor.
+ * To change this template, choose Tools | Templates and open the template in the editor.
  */
 package comercial.entity;
 
@@ -28,121 +27,126 @@ import javax.xml.bind.annotation.XmlTransient;
 @Entity
 @Table(name = "tb_cartera")
 @XmlRootElement
-@NamedQueries({
-    @NamedQuery(name = "TbCartera.findAll", query = "SELECT t FROM TbCartera t"),
-    @NamedQuery(name = "TbCartera.findByIdCorrCartera", query = "SELECT t FROM TbCartera t WHERE t.idCorrCartera = :idCorrCartera"),
-    @NamedQuery(name = "TbCartera.findByIdClaseUnidadUsoT", query = "SELECT t FROM TbCartera t WHERE t.idClaseUnidadUsoT = :idClaseUnidadUsoT"),
-    @NamedQuery(name = "TbCartera.findByIdTipoCarteraT", query = "SELECT t FROM TbCartera t WHERE t.idTipoCarteraT = :idTipoCarteraT")})
+@NamedQueries({@NamedQuery(name = "TbCartera.findAll", query = "SELECT t FROM TbCartera t"),
+    @NamedQuery(name = "TbCartera.findByIdCorrCartera",
+        query = "SELECT t FROM TbCartera t WHERE t.idCorrCartera = :idCorrCartera"),
+    @NamedQuery(name = "TbCartera.findByIdClaseUnidadUsoT",
+        query = "SELECT t FROM TbCartera t WHERE t.idClaseUnidadUsoT = :idClaseUnidadUsoT"),
+    @NamedQuery(name = "TbCartera.findByIdTipoCarteraT",
+        query = "SELECT t FROM TbCartera t WHERE t.idTipoCarteraT = :idTipoCarteraT")})
 public class TbCartera implements Serializable {
 
-    private static final long serialVersionUID = 1L;
-    @Id
-    @GeneratedValue(strategy = GenerationType.SEQUENCE, generator = "myGeneradorTbCartera")
-    @SequenceGenerator(name = "myGeneradorTbCartera", sequenceName = "se_corr_tipo_cartera", allocationSize = 1)
-    @Basic(optional = false)
-    @Column(name = "id_corr_cartera")
-    private Long idCorrCartera;
-    @Basic(optional = false)
-    @Column(name = "id_clase_unidad_uso_t")
-    private String idClaseUnidadUsoT;
-    @Basic(optional = false)
-    @Column(name = "id_tipo_cartera_t")
-    private String idTipoCarteraT;
-    @Basic(optional = false)
-    @Column(name = "numero_meses_minimo")
-    private int numeroMesesMinimo;
-    @Basic(optional = false)
-    @Column(name = "numero_meses_maximo")
-    private int numeroMesesMaximo;
-    @OneToMany(cascade = CascadeType.ALL, mappedBy = "tbCartera")
-    private Collection<TbCarteraDetalle> tbCarteraDetalleCollection;
+  private static final long serialVersionUID = 1L;
+  @Id
+  @GeneratedValue(strategy = GenerationType.SEQUENCE, generator = "myGeneradorTbCartera")
+  @SequenceGenerator(name = "myGeneradorTbCartera", sequenceName = "se_corr_tipo_cartera",
+      allocationSize = 1)
+  @Basic(optional = false)
+  @Column(name = "id_corr_cartera")
+  private Long idCorrCartera;
+  @Basic(optional = false)
+  @Column(name = "id_clase_unidad_uso_t")
+  private String idClaseUnidadUsoT;
+  @Basic(optional = false)
+  @Column(name = "id_tipo_cartera_t")
+  private String idTipoCarteraT;
+  @Basic(optional = false)
+  @Column(name = "numero_meses_minimo")
+  private int numeroMesesMinimo;
+  @Basic(optional = false)
+  @Column(name = "numero_meses_maximo")
+  private int numeroMesesMaximo;
+  @OneToMany(cascade = CascadeType.ALL, mappedBy = "tbCartera")
+  private Collection<TbCarteraDetalle> tbCarteraDetalleCollection;
 
-    public TbCartera() {
-    }
+  public TbCartera() {}
 
-    public TbCartera(Long idCorrCartera) {
-        this.idCorrCartera = idCorrCartera;
-    }
+  public TbCartera(Long idCorrCartera) {
+    this.idCorrCartera = idCorrCartera;
+  }
 
-    public TbCartera(Long idCorrCartera, String idClaseUnidadUsoT, String idTipoCarteraT, int numeroMesesMinimo, int numeroMesesMaximo) {
-        this.idCorrCartera = idCorrCartera;
-        this.idClaseUnidadUsoT = idClaseUnidadUsoT;
-        this.idTipoCarteraT = idTipoCarteraT;
-        this.numeroMesesMinimo = numeroMesesMinimo;
-        this.numeroMesesMaximo = numeroMesesMaximo;
-    }
+  public TbCartera(Long idCorrCartera, String idClaseUnidadUsoT, String idTipoCarteraT,
+      int numeroMesesMinimo, int numeroMesesMaximo) {
+    this.idCorrCartera = idCorrCartera;
+    this.idClaseUnidadUsoT = idClaseUnidadUsoT;
+    this.idTipoCarteraT = idTipoCarteraT;
+    this.numeroMesesMinimo = numeroMesesMinimo;
+    this.numeroMesesMaximo = numeroMesesMaximo;
+  }
 
-    public Long getIdCorrCartera() {
-        return idCorrCartera;
-    }
+  public Long getIdCorrCartera() {
+    return idCorrCartera;
+  }
 
-    public void setIdCorrCartera(Long idCorrCartera) {
-        this.idCorrCartera = idCorrCartera;
-    }
+  public void setIdCorrCartera(Long idCorrCartera) {
+    this.idCorrCartera = idCorrCartera;
+  }
 
-    public String getIdClaseUnidadUsoT() {
-        return idClaseUnidadUsoT;
-    }
+  public String getIdClaseUnidadUsoT() {
+    return idClaseUnidadUsoT;
+  }
 
-    public void setIdClaseUnidadUsoT(String idClaseUnidadUsoT) {
-        this.idClaseUnidadUsoT = idClaseUnidadUsoT;
-    }
+  public void setIdClaseUnidadUsoT(String idClaseUnidadUsoT) {
+    this.idClaseUnidadUsoT = idClaseUnidadUsoT;
+  }
 
-    public String getIdTipoCarteraT() {
-        return idTipoCarteraT;
-    }
+  public String getIdTipoCarteraT() {
+    return idTipoCarteraT;
+  }
 
-    public void setIdTipoCarteraT(String idTipoCarteraT) {
-        this.idTipoCarteraT = idTipoCarteraT;
-    }
+  public void setIdTipoCarteraT(String idTipoCarteraT) {
+    this.idTipoCarteraT = idTipoCarteraT;
+  }
 
-    public int getNumeroMesesMinimo() {
-        return numeroMesesMinimo;
-    }
+  public int getNumeroMesesMinimo() {
+    return numeroMesesMinimo;
+  }
 
-    public void setNumeroMesesMinimo(int numeroMesesMinimo) {
-        this.numeroMesesMinimo = numeroMesesMinimo;
-    }
+  public void setNumeroMesesMinimo(int numeroMesesMinimo) {
+    this.numeroMesesMinimo = numeroMesesMinimo;
+  }
 
-    public int getNumeroMesesMaximo() {
-        return numeroMesesMaximo;
-    }
+  public int getNumeroMesesMaximo() {
+    return numeroMesesMaximo;
+  }
 
-    public void setNumeroMesesMaximo(int numeroMesesMaximo) {
-        this.numeroMesesMaximo = numeroMesesMaximo;
-    }
+  public void setNumeroMesesMaximo(int numeroMesesMaximo) {
+    this.numeroMesesMaximo = numeroMesesMaximo;
+  }
 
-    @XmlTransient
-    public Collection<TbCarteraDetalle> getTbCarteraDetalleCollection() {
-        return tbCarteraDetalleCollection;
-    }
+  @XmlTransient
+  public Collection<TbCarteraDetalle> getTbCarteraDetalleCollection() {
+    return tbCarteraDetalleCollection;
+  }
 
-    public void setTbCarteraDetalleCollection(Collection<TbCarteraDetalle> tbCarteraDetalleCollection) {
-        this.tbCarteraDetalleCollection = tbCarteraDetalleCollection;
-    }
+  public void setTbCarteraDetalleCollection(
+      Collection<TbCarteraDetalle> tbCarteraDetalleCollection) {
+    this.tbCarteraDetalleCollection = tbCarteraDetalleCollection;
+  }
 
-    @Override
-    public int hashCode() {
-        int hash = 0;
-        hash += (idCorrCartera != null ? idCorrCartera.hashCode() : 0);
-        return hash;
-    }
+  @Override
+  public int hashCode() {
+    int hash = 0;
+    hash += (idCorrCartera != null ? idCorrCartera.hashCode() : 0);
+    return hash;
+  }
 
-    @Override
-    public boolean equals(Object object) {
-        // TODO: Warning - this method won't work in the case the id fields are not set
-        if (!(object instanceof TbCartera)) {
-            return false;
-        }
-        TbCartera other = (TbCartera) object;
-        if ((this.idCorrCartera == null && other.idCorrCartera != null) || (this.idCorrCartera != null && !this.idCorrCartera.equals(other.idCorrCartera))) {
-            return false;
-        }
-        return true;
+  @Override
+  public boolean equals(Object object) {
+    // TODO: Warning - this method won't work in the case the id fields are not set
+    if (!(object instanceof TbCartera)) {
+      return false;
     }
+    TbCartera other = (TbCartera) object;
+    if ((this.idCorrCartera == null && other.idCorrCartera != null)
+        || (this.idCorrCartera != null && !this.idCorrCartera.equals(other.idCorrCartera))) {
+      return false;
+    }
+    return true;
+  }
 
-    @Override
-    public String toString() {
-        return "newpackage.TbCartera[ idCorrCartera=" + idCorrCartera + " ]";
-    }
+  @Override
+  public String toString() {
+    return "newpackage.TbCartera[ idCorrCartera=" + idCorrCartera + " ]";
+  }
 }

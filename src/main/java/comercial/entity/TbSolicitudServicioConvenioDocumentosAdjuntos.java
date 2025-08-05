@@ -1,7 +1,6 @@
 /*
- * To change this license header, choose License Headers in Project Properties.
- * To change this template file, choose Tools | Templates
- * and open the template in the editor.
+ * To change this license header, choose License Headers in Project Properties. To change this
+ * template file, choose Tools | Templates and open the template in the editor.
  */
 package comercial.entity;
 
@@ -34,181 +33,196 @@ import org.hibernate.annotations.Type;
 @Table(name = "tb_solicitud_servicio_convenio_documentos_adjuntos")
 @XmlRootElement
 @NamedQueries({
-    @NamedQuery(name = "TbSolicitudServicioConvenioDocumentosAdjuntos.findAll", query = "SELECT t FROM TbSolicitudServicioConvenioDocumentosAdjuntos t")
-    , @NamedQuery(name = "TbSolicitudServicioConvenioDocumentosAdjuntos.findByNumDocumentoAdjunto", query = "SELECT t FROM TbSolicitudServicioConvenioDocumentosAdjuntos t WHERE t.numDocumentoAdjunto = :numDocumentoAdjunto")
-    , @NamedQuery(name = "TbSolicitudServicioConvenioDocumentosAdjuntos.findByIdTipoDocumentoAdjuntoT", query = "SELECT t FROM TbSolicitudServicioConvenioDocumentosAdjuntos t WHERE t.idTipoDocumentoAdjuntoT = :idTipoDocumentoAdjuntoT")
-    , @NamedQuery(name = "TbSolicitudServicioConvenioDocumentosAdjuntos.findByUrl", query = "SELECT t FROM TbSolicitudServicioConvenioDocumentosAdjuntos t WHERE t.url = :url")
-    , @NamedQuery(name = "TbSolicitudServicioConvenioDocumentosAdjuntos.findByNombreArchivo", query = "SELECT t FROM TbSolicitudServicioConvenioDocumentosAdjuntos t WHERE t.nombreArchivo = :nombreArchivo")
-    , @NamedQuery(name = "TbSolicitudServicioConvenioDocumentosAdjuntos.findByContentType", query = "SELECT t FROM TbSolicitudServicioConvenioDocumentosAdjuntos t WHERE t.contentType = :contentType")
-    , @NamedQuery(name = "TbSolicitudServicioConvenioDocumentosAdjuntos.findByExtension", query = "SELECT t FROM TbSolicitudServicioConvenioDocumentosAdjuntos t WHERE t.extension = :extension")
-})
+    @NamedQuery(name = "TbSolicitudServicioConvenioDocumentosAdjuntos.findAll",
+        query = "SELECT t FROM TbSolicitudServicioConvenioDocumentosAdjuntos t"),
+    @NamedQuery(name = "TbSolicitudServicioConvenioDocumentosAdjuntos.findByNumDocumentoAdjunto",
+        query = "SELECT t FROM TbSolicitudServicioConvenioDocumentosAdjuntos t WHERE t.numDocumentoAdjunto = :numDocumentoAdjunto"),
+    @NamedQuery(
+        name = "TbSolicitudServicioConvenioDocumentosAdjuntos.findByIdTipoDocumentoAdjuntoT",
+        query = "SELECT t FROM TbSolicitudServicioConvenioDocumentosAdjuntos t WHERE t.idTipoDocumentoAdjuntoT = :idTipoDocumentoAdjuntoT"),
+    @NamedQuery(name = "TbSolicitudServicioConvenioDocumentosAdjuntos.findByUrl",
+        query = "SELECT t FROM TbSolicitudServicioConvenioDocumentosAdjuntos t WHERE t.url = :url"),
+    @NamedQuery(name = "TbSolicitudServicioConvenioDocumentosAdjuntos.findByNombreArchivo",
+        query = "SELECT t FROM TbSolicitudServicioConvenioDocumentosAdjuntos t WHERE t.nombreArchivo = :nombreArchivo"),
+    @NamedQuery(name = "TbSolicitudServicioConvenioDocumentosAdjuntos.findByContentType",
+        query = "SELECT t FROM TbSolicitudServicioConvenioDocumentosAdjuntos t WHERE t.contentType = :contentType"),
+    @NamedQuery(name = "TbSolicitudServicioConvenioDocumentosAdjuntos.findByExtension",
+        query = "SELECT t FROM TbSolicitudServicioConvenioDocumentosAdjuntos t WHERE t.extension = :extension")})
 public class TbSolicitudServicioConvenioDocumentosAdjuntos implements Serializable {
 
-    private static final long serialVersionUID = 1L;
-    
-    @Id
-    @Basic(optional = false)
-    @Column(name = "num_documento_adjunto")
-//    @GeneratedValue(strategy = GenerationType.SEQUENCE, generator = "myGeneradorTbSolicitudServicioConvenioDocumentosAdjuntos")
-//    @SequenceGenerator(name = "myGeneradorTbSolicitudServicioConvenioDocumentosAdjuntos", sequenceName = "se_solicitud_servicio_convenio_documentos_adjuntos", allocationSize = 1)        
-    private Long numDocumentoAdjunto;
-    @Column(name = "id_tipo_documento_adjunto_t")
-    private String idTipoDocumentoAdjuntoT;
-    @Column(name = "des_tipo_documento_adjunto_t")
-    private String desTipoDocumentoAdjuntoT;
-    @Column(name = "url")
-    private String url;
-    
-    
-    //@Type(type="org.hibernate.type.BinaryType") // para que pueda guardar en BD (error oid) -- // TODO JAFETH
-    @Lob
-    @JdbcTypeCode(Types.VARBINARY)
-    @Column(name = "archivo")
-    private byte[] archivo;
-    @Column(name = "nombre_archivo")
-    private String nombreArchivo;
-    @Column(name = "content_type")
-    private String contentType;
-    @Column(name = "extension")
-    private String extension;
-    @Column(name = "descripcion")
-    private String descripcion;
-    @JoinColumn(name = "num_solicitud_servicio_convenio", referencedColumnName = "num_solicitud_servicio_convenio")
-    @ManyToOne
-    private TbSolicitudServicioConvenio tbSolicitudServicioConvenio;
-    @JoinColumn(name = "num_solicitud", referencedColumnName = "num_solicitud")
-    @ManyToOne
-    private TbSolicitudServicio tbSolicitudServicio;
-    @JoinColumn(name = "num_inscripcion", referencedColumnName = "num_inscripcion")
-    @ManyToOne
-    private TbSuministro tbSuministro;
+  private static final long serialVersionUID = 1L;
 
-    public TbSolicitudServicioConvenioDocumentosAdjuntos() {
-    }
+  @Id
+  @Basic(optional = false)
+  @Column(name = "num_documento_adjunto")
+  // @GeneratedValue(strategy = GenerationType.SEQUENCE, generator =
+  // "myGeneradorTbSolicitudServicioConvenioDocumentosAdjuntos")
+  // @SequenceGenerator(name = "myGeneradorTbSolicitudServicioConvenioDocumentosAdjuntos",
+  // sequenceName = "se_solicitud_servicio_convenio_documentos_adjuntos", allocationSize = 1)
+  private Long numDocumentoAdjunto;
+  @Column(name = "id_tipo_documento_adjunto_t")
+  private String idTipoDocumentoAdjuntoT;
+  @Column(name = "des_tipo_documento_adjunto_t")
+  private String desTipoDocumentoAdjuntoT;
+  @Column(name = "url")
+  private String url;
 
-    public TbSolicitudServicioConvenioDocumentosAdjuntos(Long numDocumentoAdjunto) {
-        this.numDocumentoAdjunto = numDocumentoAdjunto;
-    }
 
-    public Long getNumDocumentoAdjunto() {
-        return numDocumentoAdjunto;
-    }
+  // @Type(type="org.hibernate.type.BinaryType") // para que pueda guardar en BD (error oid) -- //
+  // TODO JAFETH
+  @Lob
+  @JdbcTypeCode(Types.VARBINARY)
+  @Column(name = "archivo")
+  private byte[] archivo;
+  @Column(name = "nombre_archivo")
+  private String nombreArchivo;
+  @Column(name = "content_type")
+  private String contentType;
+  @Column(name = "extension")
+  private String extension;
+  @Column(name = "descripcion")
+  private String descripcion;
+  @JoinColumn(name = "num_solicitud_servicio_convenio",
+      referencedColumnName = "num_solicitud_servicio_convenio")
+  @ManyToOne
+  private TbSolicitudServicioConvenio tbSolicitudServicioConvenio;
+  @JoinColumn(name = "num_solicitud", referencedColumnName = "num_solicitud")
+  @ManyToOne
+  private TbSolicitudServicio tbSolicitudServicio;
+  @JoinColumn(name = "num_inscripcion", referencedColumnName = "num_inscripcion")
+  @ManyToOne
+  private TbSuministro tbSuministro;
 
-    public void setNumDocumentoAdjunto(Long numDocumentoAdjunto) {
-        this.numDocumentoAdjunto = numDocumentoAdjunto;
-    }
+  public TbSolicitudServicioConvenioDocumentosAdjuntos() {}
 
-    public String getIdTipoDocumentoAdjuntoT() {
-        return idTipoDocumentoAdjuntoT;
-    }
+  public TbSolicitudServicioConvenioDocumentosAdjuntos(Long numDocumentoAdjunto) {
+    this.numDocumentoAdjunto = numDocumentoAdjunto;
+  }
 
-    public void setIdTipoDocumentoAdjuntoT(String idTipoDocumentoAdjuntoT) {
-        this.idTipoDocumentoAdjuntoT = idTipoDocumentoAdjuntoT;
-    }
+  public Long getNumDocumentoAdjunto() {
+    return numDocumentoAdjunto;
+  }
 
-    public String getDesTipoDocumentoAdjuntoT() {
-        return desTipoDocumentoAdjuntoT;
-    }
+  public void setNumDocumentoAdjunto(Long numDocumentoAdjunto) {
+    this.numDocumentoAdjunto = numDocumentoAdjunto;
+  }
 
-    public void setDesTipoDocumentoAdjuntoT(String desTipoDocumentoAdjuntoT) {
-        this.desTipoDocumentoAdjuntoT = desTipoDocumentoAdjuntoT;
-    }
-    
-    public String getUrl() {
-        return url;
-    }
+  public String getIdTipoDocumentoAdjuntoT() {
+    return idTipoDocumentoAdjuntoT;
+  }
 
-    public void setUrl(String url) {
-        this.url = url;
-    }
+  public void setIdTipoDocumentoAdjuntoT(String idTipoDocumentoAdjuntoT) {
+    this.idTipoDocumentoAdjuntoT = idTipoDocumentoAdjuntoT;
+  }
 
-    public byte[] getArchivo() {
-        return archivo;
-    }
+  public String getDesTipoDocumentoAdjuntoT() {
+    return desTipoDocumentoAdjuntoT;
+  }
 
-    public void setArchivo(byte[] archivo) {
-        this.archivo = archivo;
-    }
+  public void setDesTipoDocumentoAdjuntoT(String desTipoDocumentoAdjuntoT) {
+    this.desTipoDocumentoAdjuntoT = desTipoDocumentoAdjuntoT;
+  }
 
-    public String getNombreArchivo() {
-        return nombreArchivo;
-    }
+  public String getUrl() {
+    return url;
+  }
 
-    public void setNombreArchivo(String nombreArchivo) {
-        this.nombreArchivo = nombreArchivo;
-    }
+  public void setUrl(String url) {
+    this.url = url;
+  }
 
-    public String getContentType() {
-        return contentType;
-    }
+  public byte[] getArchivo() {
+    return archivo;
+  }
 
-    public void setContentType(String contentType) {
-        this.contentType = contentType;
-    }
+  public void setArchivo(byte[] archivo) {
+    this.archivo = archivo;
+  }
 
-    public String getExtension() {
-        return extension;
-    }
+  public String getNombreArchivo() {
+    return nombreArchivo;
+  }
 
-    public void setExtension(String extension) {
-        this.extension = extension;
-    }
+  public void setNombreArchivo(String nombreArchivo) {
+    this.nombreArchivo = nombreArchivo;
+  }
 
-    public String getDescripcion() {
-        return descripcion;
-    }
+  public String getContentType() {
+    return contentType;
+  }
 
-    public void setDescripcion(String descripcion) {
-        this.descripcion = descripcion;
-    }
-    
-    public TbSolicitudServicioConvenio getTbSolicitudServicioConvenio() {
-        return tbSolicitudServicioConvenio;
-    }
+  public void setContentType(String contentType) {
+    this.contentType = contentType;
+  }
 
-    public void setTbSolicitudServicioConvenio(TbSolicitudServicioConvenio tbSolicitudServicioConvenio) {
-        this.tbSolicitudServicioConvenio = tbSolicitudServicioConvenio;
-    }
+  public String getExtension() {
+    return extension;
+  }
 
-    public TbSolicitudServicio getTbSolicitudServicio() {
-        return tbSolicitudServicio;
-    }
+  public void setExtension(String extension) {
+    this.extension = extension;
+  }
 
-    public void setTbSolicitudServicio(TbSolicitudServicio tbSolicitudServicio) {
-        this.tbSolicitudServicio = tbSolicitudServicio;
-    }
-    
-    public TbSuministro getTbSuministro() {
-        return tbSuministro;
-    }
+  public String getDescripcion() {
+    return descripcion;
+  }
 
-    public void setTbSuministro(TbSuministro tbSuministro) {
-        this.tbSuministro = tbSuministro;
-    }
+  public void setDescripcion(String descripcion) {
+    this.descripcion = descripcion;
+  }
 
-    @Override
-    public int hashCode() {
-        int hash = 0;
-        hash += (numDocumentoAdjunto != null ? numDocumentoAdjunto.hashCode() : 0);
-        return hash;
-    }
+  public TbSolicitudServicioConvenio getTbSolicitudServicioConvenio() {
+    return tbSolicitudServicioConvenio;
+  }
 
-    @Override
-    public boolean equals(Object object) {
-        // TODO: Warning - this method won't work in the case the id fields are not set
-        if (!(object instanceof TbSolicitudServicioConvenioDocumentosAdjuntos)) {
-            return false;
-        }
-        TbSolicitudServicioConvenioDocumentosAdjuntos other = (TbSolicitudServicioConvenioDocumentosAdjuntos) object;
-        if ((this.numDocumentoAdjunto == null && other.numDocumentoAdjunto != null) || (this.numDocumentoAdjunto != null && !this.numDocumentoAdjunto.equals(other.numDocumentoAdjunto))) {
-            return false;
-        }
-        return true;
-    }
+  public void setTbSolicitudServicioConvenio(
+      TbSolicitudServicioConvenio tbSolicitudServicioConvenio) {
+    this.tbSolicitudServicioConvenio = tbSolicitudServicioConvenio;
+  }
 
-    @Override
-    public String toString() {
-        return "entidades.TbSolicitudServicioConvenioDocumentosAdjuntos[ numDocumentoAdjunto=" + numDocumentoAdjunto + " ]";
+  public TbSolicitudServicio getTbSolicitudServicio() {
+    return tbSolicitudServicio;
+  }
+
+  public void setTbSolicitudServicio(TbSolicitudServicio tbSolicitudServicio) {
+    this.tbSolicitudServicio = tbSolicitudServicio;
+  }
+
+  public TbSuministro getTbSuministro() {
+    return tbSuministro;
+  }
+
+  public void setTbSuministro(TbSuministro tbSuministro) {
+    this.tbSuministro = tbSuministro;
+  }
+
+  @Override
+  public int hashCode() {
+    int hash = 0;
+    hash += (numDocumentoAdjunto != null ? numDocumentoAdjunto.hashCode() : 0);
+    return hash;
+  }
+
+  @Override
+  public boolean equals(Object object) {
+    // TODO: Warning - this method won't work in the case the id fields are not set
+    if (!(object instanceof TbSolicitudServicioConvenioDocumentosAdjuntos)) {
+      return false;
     }
-    
+    TbSolicitudServicioConvenioDocumentosAdjuntos other =
+        (TbSolicitudServicioConvenioDocumentosAdjuntos) object;
+    if ((this.numDocumentoAdjunto == null && other.numDocumentoAdjunto != null)
+        || (this.numDocumentoAdjunto != null
+            && !this.numDocumentoAdjunto.equals(other.numDocumentoAdjunto))) {
+      return false;
+    }
+    return true;
+  }
+
+  @Override
+  public String toString() {
+    return "entidades.TbSolicitudServicioConvenioDocumentosAdjuntos[ numDocumentoAdjunto="
+        + numDocumentoAdjunto + " ]";
+  }
+
 }

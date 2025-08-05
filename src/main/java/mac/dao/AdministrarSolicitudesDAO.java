@@ -231,11 +231,16 @@ public class AdministrarSolicitudesDAO implements AdministrarSolicitudesDAOLocal
       Date fechaI = ((fechaInicial.equals("")) ? (null) : (new Fecha(fechaInicial).getDate()));
       Date fechaF = ((fechaFinal.equals("")) ? (null) : (new Fecha(fechaFinal).getDate()));
       idAreaSig = ((idAreaSig.equals("")) ? (null) : (idAreaSig));
+      
       Query<ca_TableBeanBinding_SolicitudesPendientes> q = s
           .createNamedQuery("ca_TableBeanBinding_SolicitudesPendientes.getSolicitudesPendientes",
               ca_TableBeanBinding_SolicitudesPendientes.class)
-          .setParameter(1, idProvincia).setParameter(2, idDistrito).setParameter(3, numSolicitud)
-          .setParameter(4, idAreaSig).setParameter(5, fechaI).setParameter(6, fechaF);
+          .setParameter("idProvincia", idProvincia)
+          .setParameter("idDistrito", idDistrito)
+          .setParameter("numSolicitud", numSolicitud)
+          .setParameter("idAreaSig", idAreaSig)
+          .setParameter("fechaI", fechaI)
+          .setParameter("fechaF", fechaF);
 
       if (q.list() != null) {
         lista = q.list();
@@ -555,11 +560,10 @@ public class AdministrarSolicitudesDAO implements AdministrarSolicitudesDAOLocal
     try {
       List<TbMuestraServicio_Binding> consulta =
           s.createNamedQuery("TbMuestraServicio_Binding.getSP", TbMuestraServicio_Binding.class)
-              .setParameter(1, num_solicitud).list();
+              .setParameter("num_solicitud", num_solicitud).list();
 
       for (Iterator<TbMuestraServicio_Binding> it = consulta.iterator(); it.hasNext();) {
         TbMuestraServicio_Binding tbMuestraServicio_Binding = it.next();
-        // sb.append(tbMuestraServicio_Binding.getServicio());
         jSONObject.put("ds", tbMuestraServicio_Binding.getServicio());
         jSONArray.add(jSONObject);
 

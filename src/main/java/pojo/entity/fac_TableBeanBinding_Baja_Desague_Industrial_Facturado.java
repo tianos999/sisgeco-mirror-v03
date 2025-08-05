@@ -24,11 +24,11 @@ import jakarta.persistence.TemporalType;
 @Entity
 @NamedNativeQueries({@NamedNativeQuery(
     name = "fac_TableBeanBinding_Baja_Desague_Industrial_Facturado.bajarDesagueIndustrialFacturado",
-    query = "select * from a_cmop_baja_desague_industrial_facturado_sector(?,?,?,?,?,?);",
+    query = "select * from a_cmop_baja_desague_industrial_facturado_sector(:anio,:mes,:id_provincia,:id_distrito,:id_ciclo,:idSector);",
     resultSetMapping = "mappingBajaDesagueIndustrialFacturado"),
     @NamedNativeQuery(
         name = "fac_TableBeanBinding_Baja_Desague_Industrial_Facturado.bajarDesagueIndustrialFacturadoPeriodoSuministro",
-        query = "select * from a_cmop_baja_desague_industrial_facturado_suministros(?,?,?);",
+        query = "select * from a_cmop_baja_desague_industrial_facturado_suministros(:anio,:mes,:suministros);",
         resultSetMapping = "mappingBajaDesagueIndustrialFacturado")})
 @SqlResultSetMapping(name = "mappingBajaDesagueIndustrialFacturado",
     entities = {@EntityResult(
@@ -60,6 +60,7 @@ import jakarta.persistence.TemporalType;
             @FieldResult(name = "idCorrDesagueIndustrialInspeccion",
                 column = "id_corr_desague_industrial_inspeccion")})})
 public class fac_TableBeanBinding_Baja_Desague_Industrial_Facturado implements Serializable {
+  
   private static final long serialVersionUID = 1L;
 
   @Id

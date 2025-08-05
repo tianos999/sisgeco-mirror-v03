@@ -1,7 +1,6 @@
 /*
- * To change this license header, choose License Headers in Project Properties.
- * To change this template file, choose Tools | Templates
- * and open the template in the editor.
+ * To change this license header, choose License Headers in Project Properties. To change this
+ * template file, choose Tools | Templates and open the template in the editor.
  */
 package comercial.entity;
 
@@ -29,134 +28,150 @@ import javax.xml.bind.annotation.XmlRootElement;
 @Table(name = "tb_ficha_ecoeficiencia_detalle")
 @XmlRootElement
 @NamedQueries({
-    @NamedQuery(name = "TbFichaEcoeficienciaDetalle.findAll", query = "SELECT t FROM TbFichaEcoeficienciaDetalle t"),
-    @NamedQuery(name = "TbFichaEcoeficienciaDetalle.findByIdCorrFichaEcoeficienciaDetalle", query = "SELECT t FROM TbFichaEcoeficienciaDetalle t WHERE t.idCorrFichaEcoeficienciaDetalle = :idCorrFichaEcoeficienciaDetalle"),
-    @NamedQuery(name = "TbFichaEcoeficienciaDetalle.findByIdIndicador", query = "SELECT t FROM TbFichaEcoeficienciaDetalle t WHERE t.idIndicador = :idIndicador"),
-    @NamedQuery(name = "TbFichaEcoeficienciaDetalle.findByConsumoTotal", query = "SELECT t FROM TbFichaEcoeficienciaDetalle t WHERE t.consumoTotal = :consumoTotal"),
-    @NamedQuery(name = "TbFichaEcoeficienciaDetalle.findByIdFlujoEcoefienciaT", query = "SELECT t FROM TbFichaEcoeficienciaDetalle t WHERE t.idFlujoEcoefienciaT = :idFlujoEcoefienciaT"),
-    @NamedQuery(name = "TbFichaEcoeficienciaDetalle.findByCosto", query = "SELECT t FROM TbFichaEcoeficienciaDetalle t WHERE t.costo = :costo"),
-    @NamedQuery(name = "TbFichaEcoeficienciaDetalle.findByCumplimientoEcoeficiencia", query = "SELECT t FROM TbFichaEcoeficienciaDetalle t WHERE t.cumplimientoEcoeficiencia = :cumplimientoEcoeficiencia"),
-    @NamedQuery(name = "TbFichaEcoeficienciaDetalle.findByUrlArchivo", query = "SELECT t FROM TbFichaEcoeficienciaDetalle t WHERE t.urlArchivo = :urlArchivo")})
+    @NamedQuery(name = "TbFichaEcoeficienciaDetalle.findAll",
+        query = "SELECT t FROM TbFichaEcoeficienciaDetalle t"),
+    @NamedQuery(name = "TbFichaEcoeficienciaDetalle.findByIdCorrFichaEcoeficienciaDetalle",
+        query = "SELECT t FROM TbFichaEcoeficienciaDetalle t WHERE t.idCorrFichaEcoeficienciaDetalle = :idCorrFichaEcoeficienciaDetalle"),
+    @NamedQuery(name = "TbFichaEcoeficienciaDetalle.findByIdIndicador",
+        query = "SELECT t FROM TbFichaEcoeficienciaDetalle t WHERE t.idIndicador = :idIndicador"),
+    @NamedQuery(name = "TbFichaEcoeficienciaDetalle.findByConsumoTotal",
+        query = "SELECT t FROM TbFichaEcoeficienciaDetalle t WHERE t.consumoTotal = :consumoTotal"),
+    @NamedQuery(name = "TbFichaEcoeficienciaDetalle.findByIdFlujoEcoefienciaT",
+        query = "SELECT t FROM TbFichaEcoeficienciaDetalle t WHERE t.idFlujoEcoefienciaT = :idFlujoEcoefienciaT"),
+    @NamedQuery(name = "TbFichaEcoeficienciaDetalle.findByCosto",
+        query = "SELECT t FROM TbFichaEcoeficienciaDetalle t WHERE t.costo = :costo"),
+    @NamedQuery(name = "TbFichaEcoeficienciaDetalle.findByCumplimientoEcoeficiencia",
+        query = "SELECT t FROM TbFichaEcoeficienciaDetalle t WHERE t.cumplimientoEcoeficiencia = :cumplimientoEcoeficiencia"),
+    @NamedQuery(name = "TbFichaEcoeficienciaDetalle.findByUrlArchivo",
+        query = "SELECT t FROM TbFichaEcoeficienciaDetalle t WHERE t.urlArchivo = :urlArchivo")})
 public class TbFichaEcoeficienciaDetalle implements Serializable {
 
-    private static final long serialVersionUID = 1L;
-    @Id
-    @Basic(optional = false)
-    @Column(name = "id_corr_ficha_ecoeficiencia_detalle")
-    @GeneratedValue(strategy = GenerationType.SEQUENCE,generator="myGeneradorTbFichaEcoeficienciaDetalle")
-    @SequenceGenerator(name="myGeneradorTbFichaEcoeficienciaDetalle", sequenceName="tb_ficha_ecoeficiencia_detalle_id_corr_ficha_ecoeficiencia_d47",allocationSize=1)
-    private Long idCorrFichaEcoeficienciaDetalle;
-    @Column(name = "id_indicador")
-    private String idIndicador;
-    @Column(name = "consumo_total")
-    private BigDecimal consumoTotal;
-    @Column(name = "id_flujo_ecoefiencia_t")
-    private String idFlujoEcoefienciaT;
-    @Column(name = "costo")
-    private BigDecimal costo;
-    @Column(name = "cumplimiento_ecoeficiencia")
-    private Boolean cumplimientoEcoeficiencia;
-    @Column(name = "url_archivo")
-    private String urlArchivo;
-    
-    @JoinColumn(name = "id_corr_ficha_ecoeficiencia", referencedColumnName = "id_corr_ficha_ecoeficiencia")
-    @ManyToOne(optional = false)
-    private TbFichaEcoeficiencia tbFichaEcoeficiencia;
+  private static final long serialVersionUID = 1L;
+  @Id
+  @Basic(optional = false)
+  @Column(name = "id_corr_ficha_ecoeficiencia_detalle")
+  @GeneratedValue(strategy = GenerationType.SEQUENCE,
+      generator = "myGeneradorTbFichaEcoeficienciaDetalle")
+  @SequenceGenerator(name = "myGeneradorTbFichaEcoeficienciaDetalle",
+      sequenceName = "tb_ficha_ecoeficiencia_detalle_id_corr_ficha_ecoeficiencia_d47",
+      allocationSize = 1)
+  private Long idCorrFichaEcoeficienciaDetalle;
+  @Column(name = "id_indicador")
+  private String idIndicador;
+  @Column(name = "consumo_total")
+  private BigDecimal consumoTotal;
+  @Column(name = "id_flujo_ecoefiencia_t")
+  private String idFlujoEcoefienciaT;
+  @Column(name = "costo")
+  private BigDecimal costo;
+  @Column(name = "cumplimiento_ecoeficiencia")
+  private Boolean cumplimientoEcoeficiencia;
+  @Column(name = "url_archivo")
+  private String urlArchivo;
 
-    public TbFichaEcoeficienciaDetalle() {
-    }
+  @JoinColumn(name = "id_corr_ficha_ecoeficiencia",
+      referencedColumnName = "id_corr_ficha_ecoeficiencia")
+  @ManyToOne(optional = false)
+  private TbFichaEcoeficiencia tbFichaEcoeficiencia;
 
-    public TbFichaEcoeficienciaDetalle(Long idCorrFichaEcoeficienciaDetalle) {
-        this.idCorrFichaEcoeficienciaDetalle = idCorrFichaEcoeficienciaDetalle;
-    }
-    
-    public Long getIdCorrFichaEcoeficienciaDetalle() {
-        return idCorrFichaEcoeficienciaDetalle;
-    }
+  public TbFichaEcoeficienciaDetalle() {}
 
-    public void setIdCorrFichaEcoeficienciaDetalle(Long idCorrFichaEcoeficienciaDetalle) {
-        this.idCorrFichaEcoeficienciaDetalle = idCorrFichaEcoeficienciaDetalle;
-    }
+  public TbFichaEcoeficienciaDetalle(Long idCorrFichaEcoeficienciaDetalle) {
+    this.idCorrFichaEcoeficienciaDetalle = idCorrFichaEcoeficienciaDetalle;
+  }
 
-    public String getIdIndicador() {
-        return idIndicador;
-    }
+  public Long getIdCorrFichaEcoeficienciaDetalle() {
+    return idCorrFichaEcoeficienciaDetalle;
+  }
 
-    public void setIdIndicador(String idIndicador) {
-        this.idIndicador = idIndicador;
-    }
-    
-    public BigDecimal getConsumoTotal() {
-        return consumoTotal;
-    }
+  public void setIdCorrFichaEcoeficienciaDetalle(Long idCorrFichaEcoeficienciaDetalle) {
+    this.idCorrFichaEcoeficienciaDetalle = idCorrFichaEcoeficienciaDetalle;
+  }
 
-    public void setConsumoTotal(BigDecimal consumoTotal) {
-        this.consumoTotal = consumoTotal;
-    }
+  public String getIdIndicador() {
+    return idIndicador;
+  }
 
-    public String getIdFlujoEcoefienciaT() {
-        return idFlujoEcoefienciaT;
-    }
+  public void setIdIndicador(String idIndicador) {
+    this.idIndicador = idIndicador;
+  }
 
-    public void setIdFlujoEcoefienciaT(String idFlujoEcoefienciaT) {
-        this.idFlujoEcoefienciaT = idFlujoEcoefienciaT;
-    }
+  public BigDecimal getConsumoTotal() {
+    return consumoTotal;
+  }
 
-    public BigDecimal getCosto() {
-        return costo;
-    }
+  public void setConsumoTotal(BigDecimal consumoTotal) {
+    this.consumoTotal = consumoTotal;
+  }
 
-    public void setCosto(BigDecimal costo) {
-        this.costo = costo;
-    }
+  public String getIdFlujoEcoefienciaT() {
+    return idFlujoEcoefienciaT;
+  }
 
-    public Boolean getCumplimientoEcoeficiencia() {
-        return cumplimientoEcoeficiencia;
-    }
+  public void setIdFlujoEcoefienciaT(String idFlujoEcoefienciaT) {
+    this.idFlujoEcoefienciaT = idFlujoEcoefienciaT;
+  }
 
-    public void setCumplimientoEcoeficiencia(Boolean cumplimientoEcoeficiencia) {
-        this.cumplimientoEcoeficiencia = cumplimientoEcoeficiencia;
-    }
+  public BigDecimal getCosto() {
+    return costo;
+  }
 
-    public String getUrlArchivo() {
-        return urlArchivo;
-    }
+  public void setCosto(BigDecimal costo) {
+    this.costo = costo;
+  }
 
-    public void setUrlArchivo(String urlArchivo) {
-        this.urlArchivo = urlArchivo;
-    }
-    
-    public TbFichaEcoeficiencia getTbFichaEcoeficiencia() {
-        return tbFichaEcoeficiencia;
-    }
+  public Boolean getCumplimientoEcoeficiencia() {
+    return cumplimientoEcoeficiencia;
+  }
 
-    public void setTbFichaEcoeficiencia(TbFichaEcoeficiencia tbFichaEcoeficiencia) {
-        this.tbFichaEcoeficiencia = tbFichaEcoeficiencia;
-    }
+  public void setCumplimientoEcoeficiencia(Boolean cumplimientoEcoeficiencia) {
+    this.cumplimientoEcoeficiencia = cumplimientoEcoeficiencia;
+  }
 
-    @Override
-    public int hashCode() {
-        int hash = 0;
-        hash += (idCorrFichaEcoeficienciaDetalle != null ? idCorrFichaEcoeficienciaDetalle.hashCode() : 0);
-        return hash;
-    }
+  public String getUrlArchivo() {
+    return urlArchivo;
+  }
 
-    @Override
-    public boolean equals(Object object) {
-        // TODO: Warning - this method won't work in the case the id fields are not set
-        if (!(object instanceof TbFichaEcoeficienciaDetalle)) {
-            return false;
-        }
-        TbFichaEcoeficienciaDetalle other = (TbFichaEcoeficienciaDetalle) object;
-        if ((this.idCorrFichaEcoeficienciaDetalle == null && other.idCorrFichaEcoeficienciaDetalle != null) || (this.idCorrFichaEcoeficienciaDetalle != null && !this.idCorrFichaEcoeficienciaDetalle.equals(other.idCorrFichaEcoeficienciaDetalle))) {
-            return false;
-        }
-        return true;
-    }
+  public void setUrlArchivo(String urlArchivo) {
+    this.urlArchivo = urlArchivo;
+  }
 
-    @Override
-    public String toString() {
-        return "comercial.entity.TbFichaEcoeficienciaDetalle[ idCorrFichaEcoeficienciaDetalle=" + idCorrFichaEcoeficienciaDetalle + " ]";
+  public TbFichaEcoeficiencia getTbFichaEcoeficiencia() {
+    return tbFichaEcoeficiencia;
+  }
+
+  public void setTbFichaEcoeficiencia(TbFichaEcoeficiencia tbFichaEcoeficiencia) {
+    this.tbFichaEcoeficiencia = tbFichaEcoeficiencia;
+  }
+
+  @Override
+  public int hashCode() {
+    int hash = 0;
+    hash +=
+        (idCorrFichaEcoeficienciaDetalle != null ? idCorrFichaEcoeficienciaDetalle.hashCode() : 0);
+    return hash;
+  }
+
+  @Override
+  public boolean equals(Object object) {
+    // TODO: Warning - this method won't work in the case the id fields are not set
+    if (!(object instanceof TbFichaEcoeficienciaDetalle)) {
+      return false;
     }
-    
+    TbFichaEcoeficienciaDetalle other = (TbFichaEcoeficienciaDetalle) object;
+    if ((this.idCorrFichaEcoeficienciaDetalle == null
+        && other.idCorrFichaEcoeficienciaDetalle != null)
+        || (this.idCorrFichaEcoeficienciaDetalle != null && !this.idCorrFichaEcoeficienciaDetalle
+            .equals(other.idCorrFichaEcoeficienciaDetalle))) {
+      return false;
+    }
+    return true;
+  }
+
+  @Override
+  public String toString() {
+    return "comercial.entity.TbFichaEcoeficienciaDetalle[ idCorrFichaEcoeficienciaDetalle="
+        + idCorrFichaEcoeficienciaDetalle + " ]";
+  }
+
 }

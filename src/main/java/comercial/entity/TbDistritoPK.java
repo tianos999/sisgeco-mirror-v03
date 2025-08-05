@@ -1,6 +1,5 @@
 /*
- * To change this template, choose Tools | Templates
- * and open the template in the editor.
+ * To change this template, choose Tools | Templates and open the template in the editor.
  */
 package comercial.entity;
 
@@ -15,64 +14,64 @@ import jakarta.persistence.Embeddable;
  */
 @Embeddable
 public class TbDistritoPK implements Serializable {
-    @Basic(optional = false)
-    @Column(name = "id_provincia")
-    private int idProvincia;
-    @Basic(optional = false)
-    @Column(name = "id_distrito")
-    private int idDistrito;
+  @Basic(optional = false)
+  @Column(name = "id_provincia")
+  private int idProvincia;
+  @Basic(optional = false)
+  @Column(name = "id_distrito")
+  private int idDistrito;
 
-    public TbDistritoPK() {
-    }
+  public TbDistritoPK() {}
 
-    public TbDistritoPK(int idProvincia, int idDistrito) {
-        this.idProvincia = idProvincia;
-        this.idDistrito = idDistrito;
-    }
+  public TbDistritoPK(int idProvincia, int idDistrito) {
+    this.idProvincia = idProvincia;
+    this.idDistrito = idDistrito;
+  }
 
-    public int getIdProvincia() {
-        return idProvincia;
-    }
+  public int getIdProvincia() {
+    return idProvincia;
+  }
 
-    public void setIdProvincia(int idProvincia) {
-        this.idProvincia = idProvincia;
-    }
+  public void setIdProvincia(int idProvincia) {
+    this.idProvincia = idProvincia;
+  }
 
-    public int getIdDistrito() {
-        return idDistrito;
-    }
+  public int getIdDistrito() {
+    return idDistrito;
+  }
 
-    public void setIdDistrito(int idDistrito) {
-        this.idDistrito = idDistrito;
-    }
+  public void setIdDistrito(int idDistrito) {
+    this.idDistrito = idDistrito;
+  }
 
-    @Override
-    public int hashCode() {
-        int hash = 0;
-        hash += (int) idProvincia;
-        hash += (int) idDistrito;
-        return hash;
-    }
+  @Override
+  public int hashCode() {
+    int hash = 0;
+    hash += (int) idProvincia;
+    hash += (int) idDistrito;
+    return hash;
+  }
 
-    @Override
-    public boolean equals(Object object) {
-        // TODO: Warning - this method won't work in the case the id fields are not set
-        if (!(object instanceof TbDistritoPK)) {
-            return false;
-        }
-        TbDistritoPK other = (TbDistritoPK) object;
-        if (this.idProvincia != other.idProvincia) {
-            return false;
-        }
-        if (this.idDistrito != other.idDistrito) {
-            return false;
-        }
-        return true;
+  @Override
+  public boolean equals(Object object) {
+    // TODO: Warning - this method won't work in the case the id fields are not set
+    if (!(object instanceof TbDistritoPK)) {
+      return false;
     }
+    TbDistritoPK other = (TbDistritoPK) object;
+    if (this.idProvincia != other.idProvincia) {
+      return false;
+    }
+    if (this.idDistrito != other.idDistrito) {
+      return false;
+    }
+    return true;
+  }
 
-    @Override
-    public String toString() {
-        return "comercial.entity.TbDistritoPK[ idProvincia=" + idProvincia + ", idDistrito=" + idDistrito + " ]";
-    }
-    
+  @Override
+  public String toString() {
+    return "comercial.entity.TbDistritoPK[ idProvincia=" + idProvincia + ", idDistrito="
+        + idDistrito + " ]";
+  }
+
 }

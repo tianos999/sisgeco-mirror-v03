@@ -1,6 +1,5 @@
 /*
- * To change this template, choose Tools | Templates
- * and open the template in the editor.
+ * To change this template, choose Tools | Templates and open the template in the editor.
  */
 package comercial.entity;
 
@@ -28,128 +27,135 @@ import javax.xml.bind.annotation.XmlRootElement;
 @Entity
 @Table(name = "tb_supervisor")
 @XmlRootElement
-@NamedQueries({
-    @NamedQuery(name = "TbSupervisor.findAll", query = "SELECT t FROM TbSupervisor t"),
-    @NamedQuery(name = "TbSupervisor.findByIdCorrTbSupervisor", query = "SELECT t FROM TbSupervisor t WHERE t.idCorrTbSupervisor = :idCorrTbSupervisor"),
-    @NamedQuery(name = "TbSupervisor.findByDniSupervisor", query = "SELECT t FROM TbSupervisor t WHERE t.dniSupervisor = :dniSupervisor"),
-    @NamedQuery(name = "TbSupervisor.findByNombres", query = "SELECT t FROM TbSupervisor t WHERE t.nombres = :nombres"),
-    @NamedQuery(name = "TbSupervisor.findByFlagHabilitado", query = "SELECT t FROM TbSupervisor t WHERE t.flagHabilitado = :flagHabilitado")})
+@NamedQueries({@NamedQuery(name = "TbSupervisor.findAll", query = "SELECT t FROM TbSupervisor t"),
+    @NamedQuery(name = "TbSupervisor.findByIdCorrTbSupervisor",
+        query = "SELECT t FROM TbSupervisor t WHERE t.idCorrTbSupervisor = :idCorrTbSupervisor"),
+    @NamedQuery(name = "TbSupervisor.findByDniSupervisor",
+        query = "SELECT t FROM TbSupervisor t WHERE t.dniSupervisor = :dniSupervisor"),
+    @NamedQuery(name = "TbSupervisor.findByNombres",
+        query = "SELECT t FROM TbSupervisor t WHERE t.nombres = :nombres"),
+    @NamedQuery(name = "TbSupervisor.findByFlagHabilitado",
+        query = "SELECT t FROM TbSupervisor t WHERE t.flagHabilitado = :flagHabilitado")})
 public class TbSupervisor implements Serializable {
 
-    private static final long serialVersionUID = 1L;
-    @Id
-    @Basic(optional = false)
-    @NotNull
-    @Column(name = "id_corr_tb_supervisor")
-    @GeneratedValue(strategy = GenerationType.SEQUENCE, generator = "myGeneradorTbSupervisor")
-    @SequenceGenerator(name = "myGeneradorTbSupervisor", sequenceName = "se_corr_tb_supervisor", allocationSize = 1)
-    private Long idCorrTbSupervisor;
-    @Basic(optional = false)
-    @NotNull
-    @Size(min = 1, max = 8)
-    @Column(name = "dni_supervisor")
-    private String dniSupervisor;
-    @Basic(optional = false)
-    @NotNull
-    @Size(min = 1, max = 20)
-    @Column(name = "nombres")
-    private String nombres;
-    @Basic(optional = false)
-    @NotNull
-    @Column(name = "flag_habilitado")
-    private boolean flagHabilitado;
-    @Basic(optional = false)
-    @NotNull
-    @Column(name = "flag_admin")
-    private boolean flagAdmin;
-    @JoinColumn(name = "id_corr_oficina_recaudacion", referencedColumnName = "id_corr_oficina_recaudacion")
-    @ManyToOne
-    private TbOficinaRecaudacion tbOficinaRecaudacion;
+  private static final long serialVersionUID = 1L;
+  @Id
+  @Basic(optional = false)
+  @NotNull
+  @Column(name = "id_corr_tb_supervisor")
+  @GeneratedValue(strategy = GenerationType.SEQUENCE, generator = "myGeneradorTbSupervisor")
+  @SequenceGenerator(name = "myGeneradorTbSupervisor", sequenceName = "se_corr_tb_supervisor",
+      allocationSize = 1)
+  private Long idCorrTbSupervisor;
+  @Basic(optional = false)
+  @NotNull
+  @Size(min = 1, max = 8)
+  @Column(name = "dni_supervisor")
+  private String dniSupervisor;
+  @Basic(optional = false)
+  @NotNull
+  @Size(min = 1, max = 20)
+  @Column(name = "nombres")
+  private String nombres;
+  @Basic(optional = false)
+  @NotNull
+  @Column(name = "flag_habilitado")
+  private boolean flagHabilitado;
+  @Basic(optional = false)
+  @NotNull
+  @Column(name = "flag_admin")
+  private boolean flagAdmin;
+  @JoinColumn(name = "id_corr_oficina_recaudacion",
+      referencedColumnName = "id_corr_oficina_recaudacion")
+  @ManyToOne
+  private TbOficinaRecaudacion tbOficinaRecaudacion;
 
-    public TbSupervisor() {
-    }
+  public TbSupervisor() {}
 
-    public TbSupervisor(Long idCorrTbSupervisor) {
-        this.idCorrTbSupervisor = idCorrTbSupervisor;
-    }
+  public TbSupervisor(Long idCorrTbSupervisor) {
+    this.idCorrTbSupervisor = idCorrTbSupervisor;
+  }
 
-    public TbSupervisor(Long idCorrTbSupervisor, String dniSupervisor, String nombres, boolean flagHabilitado) {
-        this.idCorrTbSupervisor = idCorrTbSupervisor;
-        this.dniSupervisor = dniSupervisor;
-        this.nombres = nombres;
-        this.flagHabilitado = flagHabilitado;
-    }
+  public TbSupervisor(Long idCorrTbSupervisor, String dniSupervisor, String nombres,
+      boolean flagHabilitado) {
+    this.idCorrTbSupervisor = idCorrTbSupervisor;
+    this.dniSupervisor = dniSupervisor;
+    this.nombres = nombres;
+    this.flagHabilitado = flagHabilitado;
+  }
 
-    public Long getIdCorrTbSupervisor() {
-        return idCorrTbSupervisor;
-    }
+  public Long getIdCorrTbSupervisor() {
+    return idCorrTbSupervisor;
+  }
 
-    public void setIdCorrTbSupervisor(Long idCorrTbSupervisor) {
-        this.idCorrTbSupervisor = idCorrTbSupervisor;
-    }
+  public void setIdCorrTbSupervisor(Long idCorrTbSupervisor) {
+    this.idCorrTbSupervisor = idCorrTbSupervisor;
+  }
 
-    public String getDniSupervisor() {
-        return dniSupervisor;
-    }
+  public String getDniSupervisor() {
+    return dniSupervisor;
+  }
 
-    public void setDniSupervisor(String dniSupervisor) {
-        this.dniSupervisor = dniSupervisor;
-    }
+  public void setDniSupervisor(String dniSupervisor) {
+    this.dniSupervisor = dniSupervisor;
+  }
 
-    public String getNombres() {
-        return nombres;
-    }
+  public String getNombres() {
+    return nombres;
+  }
 
-    public void setNombres(String nombres) {
-        this.nombres = nombres;
-    }
+  public void setNombres(String nombres) {
+    this.nombres = nombres;
+  }
 
-    public boolean getFlagHabilitado() {
-        return flagHabilitado;
-    }
+  public boolean getFlagHabilitado() {
+    return flagHabilitado;
+  }
 
-    public void setFlagHabilitado(boolean flagHabilitado) {
-        this.flagHabilitado = flagHabilitado;
-    }
+  public void setFlagHabilitado(boolean flagHabilitado) {
+    this.flagHabilitado = flagHabilitado;
+  }
 
-    public boolean isFlagAdmin() {
-        return flagAdmin;
-    }
+  public boolean isFlagAdmin() {
+    return flagAdmin;
+  }
 
-    public void setFlagAdmin(boolean flagAdmin) {
-        this.flagAdmin = flagAdmin;
-    }
+  public void setFlagAdmin(boolean flagAdmin) {
+    this.flagAdmin = flagAdmin;
+  }
 
-    public TbOficinaRecaudacion getTbOficinaRecaudacion() {
-        return tbOficinaRecaudacion;
-    }
+  public TbOficinaRecaudacion getTbOficinaRecaudacion() {
+    return tbOficinaRecaudacion;
+  }
 
-    public void setTbOficinaRecaudacion(TbOficinaRecaudacion tbOficinaRecaudacion) {
-        this.tbOficinaRecaudacion = tbOficinaRecaudacion;
-    }
+  public void setTbOficinaRecaudacion(TbOficinaRecaudacion tbOficinaRecaudacion) {
+    this.tbOficinaRecaudacion = tbOficinaRecaudacion;
+  }
 
-    @Override
-    public int hashCode() {
-        int hash = 0;
-        hash += (idCorrTbSupervisor != null ? idCorrTbSupervisor.hashCode() : 0);
-        return hash;
-    }
+  @Override
+  public int hashCode() {
+    int hash = 0;
+    hash += (idCorrTbSupervisor != null ? idCorrTbSupervisor.hashCode() : 0);
+    return hash;
+  }
 
-    @Override
-    public boolean equals(Object object) {
-        // TODO: Warning - this method won't work in the case the id fields are not set
-        if (!(object instanceof TbSupervisor)) {
-            return false;
-        }
-        TbSupervisor other = (TbSupervisor) object;
-        if ((this.idCorrTbSupervisor == null && other.idCorrTbSupervisor != null) || (this.idCorrTbSupervisor != null && !this.idCorrTbSupervisor.equals(other.idCorrTbSupervisor))) {
-            return false;
-        }
-        return true;
+  @Override
+  public boolean equals(Object object) {
+    // TODO: Warning - this method won't work in the case the id fields are not set
+    if (!(object instanceof TbSupervisor)) {
+      return false;
     }
+    TbSupervisor other = (TbSupervisor) object;
+    if ((this.idCorrTbSupervisor == null && other.idCorrTbSupervisor != null)
+        || (this.idCorrTbSupervisor != null
+            && !this.idCorrTbSupervisor.equals(other.idCorrTbSupervisor))) {
+      return false;
+    }
+    return true;
+  }
 
-    @Override
-    public String toString() {
-        return "fi.TbSupervisor[ idCorrTbSupervisor=" + idCorrTbSupervisor + " ]";
-    }
+  @Override
+  public String toString() {
+    return "fi.TbSupervisor[ idCorrTbSupervisor=" + idCorrTbSupervisor + " ]";
+  }
 }

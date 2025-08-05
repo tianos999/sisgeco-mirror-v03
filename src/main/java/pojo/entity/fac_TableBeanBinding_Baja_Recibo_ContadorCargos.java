@@ -21,7 +21,7 @@ import jakarta.persistence.SqlResultSetMapping;
     resultSetMapping = "mapping_ReciboFacturacionRecibosCount"),
     @NamedNativeQuery(
         name = "fac_TableBeanBinding_Baja_Recibo_Facturacion_Cargos_Contador.ContarCargosPeriodoSuministro",
-        query = "select count(*) as contador from (select * from a_cmop_baja_recibos_cargos_periodo_suministros(?,?,?)) f;",
+        query = "select count(*) as contador from (select * from a_cmop_baja_recibos_cargos_periodo_suministros(:anio,:mes,:suministros)) f;",
         resultSetMapping = "mapping_ReciboFacturacionRecibosCount")})
 @SqlResultSetMapping(name = "mapping_ReciboFacturacionRecibosCount",
     entities = {@EntityResult(entityClass = fac_TableBeanBinding_Baja_Recibo_ContadorCargos.class,

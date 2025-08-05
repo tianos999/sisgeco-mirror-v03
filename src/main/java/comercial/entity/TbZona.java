@@ -1,6 +1,5 @@
 /*
- * To change this template, choose Tools | Templates
- * and open the template in the editor.
+ * To change this template, choose Tools | Templates and open the template in the editor.
  */
 package comercial.entity;
 
@@ -37,257 +36,262 @@ import javax.xml.bind.annotation.XmlTransient;
 @Entity
 @Table(name = "tb_zona")
 @XmlRootElement
-@NamedQueries({
-    @NamedQuery(name = "TbZona.findAll", query = "SELECT t FROM TbZona t"),
-    @NamedQuery(name = "TbZona.findByNumZona", query = "SELECT t FROM TbZona t WHERE t.numZona = :numZona"),
-    @NamedQuery(name = "TbZona.findByIdZona", query = "SELECT t FROM TbZona t WHERE t.idZona = :idZona"),
-    @NamedQuery(name = "TbZona.findByIdTipoZonaT", query = "SELECT t FROM TbZona t WHERE t.idTipoZonaT = :idTipoZonaT"),
-    @NamedQuery(name = "TbZona.findByDescripcionZona", query = "SELECT t FROM TbZona t WHERE t.descripcionZona = :descripcionZona"),
-    @NamedQuery(name = "TbZona.findByHorarioAtencion", query = "SELECT t FROM TbZona t WHERE t.horarioAtencion = :horarioAtencion")})
+@NamedQueries({@NamedQuery(name = "TbZona.findAll", query = "SELECT t FROM TbZona t"),
+    @NamedQuery(name = "TbZona.findByNumZona",
+        query = "SELECT t FROM TbZona t WHERE t.numZona = :numZona"),
+    @NamedQuery(name = "TbZona.findByIdZona",
+        query = "SELECT t FROM TbZona t WHERE t.idZona = :idZona"),
+    @NamedQuery(name = "TbZona.findByIdTipoZonaT",
+        query = "SELECT t FROM TbZona t WHERE t.idTipoZonaT = :idTipoZonaT"),
+    @NamedQuery(name = "TbZona.findByDescripcionZona",
+        query = "SELECT t FROM TbZona t WHERE t.descripcionZona = :descripcionZona"),
+    @NamedQuery(name = "TbZona.findByHorarioAtencion",
+        query = "SELECT t FROM TbZona t WHERE t.horarioAtencion = :horarioAtencion")})
 public class TbZona implements Serializable {
-    private static final long serialVersionUID = 1L;
-    @Id
-    @Basic(optional = false)
-    @Column(name = "num_zona")
-    @GeneratedValue(strategy = GenerationType.SEQUENCE,generator="myGeneradorTbZona")
-    @SequenceGenerator(name="myGeneradorTbZona", sequenceName="se_zona",allocationSize=1)
-    private Integer numZona;
-    @Basic(optional = false)
-    @Column(name = "id_zona")
-    private int idZona;
-    @Basic(optional = false)
-    @Column(name = "id_tipo_zona_t")
-    private String idTipoZonaT;
-    @Basic(optional = false)
-    @Column(name = "descripcion_zona")
-    private String descripcionZona;
-    @Basic(optional = false)
-    @Column(name = "horario_atencion")
-    private String horarioAtencion;
-    @Column(name = "gid_sector_comercial")
-    private Long gidSectorComercial;
-    @Column(name = "num_sector_agua")
-    private Integer numSectorAgua;
-    @Column(name = "id_usuario_registro")
-    private String idUsuarioRegistro;
-    @Column(name = "fecha_registro")
-    @Temporal(TemporalType.TIMESTAMP)
-    private Date fechaRegistro;
-    @Column(name = "id_usuario_actualiza")
-    private String idUsuarioActualiza;
-    @Column(name = "fecha_actualiza")
-    @Temporal(TemporalType.TIMESTAMP)
-    private Date fechaActualiza;
-    @Column(name = "id_corr_centro_poblado")
-    private Long idCorrCentroPoblado;
-    @Column(name = "horas_abastecimiento_x_dia")
-    private BigDecimal horasAbastecimientoXDia;
-    @Column(name = "dias_abastecimiento_x_semana")
-    private BigDecimal diasAbastecimientoXSemana;
-    @Column(name = "presion_promedio_mca")
-    private BigDecimal presionPromedioMca;
-    @Column(name = "horario_atencion_2")
-    private String horarioAtencion2;
-    
-    @OneToMany(cascade = CascadeType.ALL, mappedBy = "tbZona",fetch= FetchType.LAZY)
-    private Collection<TbPredioDireccion> tbPredioDireccionCollection;
-    @JoinColumns({
-        @JoinColumn(name = "id_provincia", referencedColumnName = "id_provincia"),
-        @JoinColumn(name = "id_distrito", referencedColumnName = "id_distrito")})
-    @ManyToOne(optional = false)
-    private TbDistrito tbDistrito;
-    @Transient
-    private String abreviaturaTipoZona;
-    
-    public TbZona() {
-    }
+  private static final long serialVersionUID = 1L;
+  @Id
+  @Basic(optional = false)
+  @Column(name = "num_zona")
+  @GeneratedValue(strategy = GenerationType.SEQUENCE, generator = "myGeneradorTbZona")
+  @SequenceGenerator(name = "myGeneradorTbZona", sequenceName = "se_zona", allocationSize = 1)
+  private Integer numZona;
+  @Basic(optional = false)
+  @Column(name = "id_zona")
+  private int idZona;
+  @Basic(optional = false)
+  @Column(name = "id_tipo_zona_t")
+  private String idTipoZonaT;
+  @Basic(optional = false)
+  @Column(name = "descripcion_zona")
+  private String descripcionZona;
+  @Basic(optional = false)
+  @Column(name = "horario_atencion")
+  private String horarioAtencion;
+  @Column(name = "gid_sector_comercial")
+  private Long gidSectorComercial;
+  @Column(name = "num_sector_agua")
+  private Integer numSectorAgua;
+  @Column(name = "id_usuario_registro")
+  private String idUsuarioRegistro;
+  @Column(name = "fecha_registro")
+  @Temporal(TemporalType.TIMESTAMP)
+  private Date fechaRegistro;
+  @Column(name = "id_usuario_actualiza")
+  private String idUsuarioActualiza;
+  @Column(name = "fecha_actualiza")
+  @Temporal(TemporalType.TIMESTAMP)
+  private Date fechaActualiza;
+  @Column(name = "id_corr_centro_poblado")
+  private Long idCorrCentroPoblado;
+  @Column(name = "horas_abastecimiento_x_dia")
+  private BigDecimal horasAbastecimientoXDia;
+  @Column(name = "dias_abastecimiento_x_semana")
+  private BigDecimal diasAbastecimientoXSemana;
+  @Column(name = "presion_promedio_mca")
+  private BigDecimal presionPromedioMca;
+  @Column(name = "horario_atencion_2")
+  private String horarioAtencion2;
 
-    public TbZona(Integer numZona) {
-        this.numZona = numZona;
-    }
+  @OneToMany(cascade = CascadeType.ALL, mappedBy = "tbZona", fetch = FetchType.LAZY)
+  private Collection<TbPredioDireccion> tbPredioDireccionCollection;
+  @JoinColumns({@JoinColumn(name = "id_provincia", referencedColumnName = "id_provincia"),
+      @JoinColumn(name = "id_distrito", referencedColumnName = "id_distrito")})
+  @ManyToOne(optional = false)
+  private TbDistrito tbDistrito;
+  @Transient
+  private String abreviaturaTipoZona;
 
-    public TbZona(Integer numZona, int idZona, String idTipoZonaT, String descripcionZona) {
-        this.numZona = numZona;
-        this.idZona = idZona;
-        this.idTipoZonaT = idTipoZonaT;
-        this.descripcionZona = descripcionZona;
-    }
+  public TbZona() {}
 
-    public Integer getNumZona() {
-        return numZona;
-    }
+  public TbZona(Integer numZona) {
+    this.numZona = numZona;
+  }
 
-    public void setNumZona(Integer numZona) {
-        this.numZona = numZona;
-    }
+  public TbZona(Integer numZona, int idZona, String idTipoZonaT, String descripcionZona) {
+    this.numZona = numZona;
+    this.idZona = idZona;
+    this.idTipoZonaT = idTipoZonaT;
+    this.descripcionZona = descripcionZona;
+  }
 
-    public int getIdZona() {
-        return idZona;
-    }
+  public Integer getNumZona() {
+    return numZona;
+  }
 
-    public void setIdZona(int idZona) {
-        this.idZona = idZona;
-    }
+  public void setNumZona(Integer numZona) {
+    this.numZona = numZona;
+  }
 
-    public String getIdTipoZonaT() {
-        return idTipoZonaT;
-    }
+  public int getIdZona() {
+    return idZona;
+  }
 
-    public void setIdTipoZonaT(String idTipoZonaT) {
-        this.idTipoZonaT = idTipoZonaT;
-    }
+  public void setIdZona(int idZona) {
+    this.idZona = idZona;
+  }
 
-    public String getDescripcionZona() {
-        return descripcionZona;
-    }
+  public String getIdTipoZonaT() {
+    return idTipoZonaT;
+  }
 
-    public void setDescripcionZona(String descripcionZona) {
-        this.descripcionZona = descripcionZona;
-    }
-    
-    public String getHorarioAtencion() {
-        return horarioAtencion;
-    }
+  public void setIdTipoZonaT(String idTipoZonaT) {
+    this.idTipoZonaT = idTipoZonaT;
+  }
 
-    public void setHorarioAtencion(String horarioAtencion) {
-        this.horarioAtencion = horarioAtencion;
-    }
+  public String getDescripcionZona() {
+    return descripcionZona;
+  }
 
-    public Long getGidSectorComercial() {
-        return gidSectorComercial;
-    }
+  public void setDescripcionZona(String descripcionZona) {
+    this.descripcionZona = descripcionZona;
+  }
 
-    public void setGidSectorComercial(Long gidSectorComercial) {
-        this.gidSectorComercial = gidSectorComercial;
-    }
+  public String getHorarioAtencion() {
+    return horarioAtencion;
+  }
 
-    public Integer getNumSectorAgua() {
-        return numSectorAgua;
-    }
+  public void setHorarioAtencion(String horarioAtencion) {
+    this.horarioAtencion = horarioAtencion;
+  }
 
-    public void setNumSectorAgua(Integer numSectorAgua) {
-        this.numSectorAgua = numSectorAgua;
-    }
+  public Long getGidSectorComercial() {
+    return gidSectorComercial;
+  }
 
-    public String getIdUsuarioRegistro() {
-        return idUsuarioRegistro;
-    }
+  public void setGidSectorComercial(Long gidSectorComercial) {
+    this.gidSectorComercial = gidSectorComercial;
+  }
 
-    public void setIdUsuarioRegistro(String idUsuarioRegistro) {
-        this.idUsuarioRegistro = idUsuarioRegistro;
-    }
+  public Integer getNumSectorAgua() {
+    return numSectorAgua;
+  }
 
-    public Date getFechaRegistro() {
-        return fechaRegistro;
-    }
+  public void setNumSectorAgua(Integer numSectorAgua) {
+    this.numSectorAgua = numSectorAgua;
+  }
 
-    public void setFechaRegistro(Date fechaRegistro) {
-        this.fechaRegistro = fechaRegistro;
-    }
+  public String getIdUsuarioRegistro() {
+    return idUsuarioRegistro;
+  }
 
-    public String getIdUsuarioActualiza() {
-        return idUsuarioActualiza;
-    }
+  public void setIdUsuarioRegistro(String idUsuarioRegistro) {
+    this.idUsuarioRegistro = idUsuarioRegistro;
+  }
 
-    public void setIdUsuarioActualiza(String idUsuarioActualiza) {
-        this.idUsuarioActualiza = idUsuarioActualiza;
-    }
+  public Date getFechaRegistro() {
+    return fechaRegistro;
+  }
 
-    public Date getFechaActualiza() {
-        return fechaActualiza;
-    }
+  public void setFechaRegistro(Date fechaRegistro) {
+    this.fechaRegistro = fechaRegistro;
+  }
 
-    public void setFechaActualiza(Date fechaActualiza) {
-        this.fechaActualiza = fechaActualiza;
-    }
-    public Long getIdCorrCentroPoblado() {
-        return idCorrCentroPoblado;
-    }
+  public String getIdUsuarioActualiza() {
+    return idUsuarioActualiza;
+  }
 
-    public void setIdCorrCentroPoblado(Long idCorrCentroPoblado) {
-        this.idCorrCentroPoblado = idCorrCentroPoblado;
-    }
+  public void setIdUsuarioActualiza(String idUsuarioActualiza) {
+    this.idUsuarioActualiza = idUsuarioActualiza;
+  }
 
-    public BigDecimal getHorasAbastecimientoXDia() {
-        return horasAbastecimientoXDia;
-    }
+  public Date getFechaActualiza() {
+    return fechaActualiza;
+  }
 
-    public void setHorasAbastecimientoXDia(BigDecimal horasAbastecimientoXDia) {
-        this.horasAbastecimientoXDia = horasAbastecimientoXDia;
-    }
+  public void setFechaActualiza(Date fechaActualiza) {
+    this.fechaActualiza = fechaActualiza;
+  }
 
-    public BigDecimal getDiasAbastecimientoXSemana() {
-        return diasAbastecimientoXSemana;
-    }
+  public Long getIdCorrCentroPoblado() {
+    return idCorrCentroPoblado;
+  }
 
-    public void setDiasAbastecimientoXSemana(BigDecimal diasAbastecimientoXSemana) {
-        this.diasAbastecimientoXSemana = diasAbastecimientoXSemana;
-    }
-    
-    @XmlTransient
-    public Collection<TbPredioDireccion> getTbPredioDireccionCollection() {
-        return tbPredioDireccionCollection;
-    }
+  public void setIdCorrCentroPoblado(Long idCorrCentroPoblado) {
+    this.idCorrCentroPoblado = idCorrCentroPoblado;
+  }
 
-    public void setTbPredioDireccionCollection(Collection<TbPredioDireccion> tbPredioDireccionCollection) {
-        this.tbPredioDireccionCollection = tbPredioDireccionCollection;
-    }
+  public BigDecimal getHorasAbastecimientoXDia() {
+    return horasAbastecimientoXDia;
+  }
 
-    public TbDistrito getTbDistrito() {
-        return tbDistrito;
-    }
+  public void setHorasAbastecimientoXDia(BigDecimal horasAbastecimientoXDia) {
+    this.horasAbastecimientoXDia = horasAbastecimientoXDia;
+  }
 
-    public void setTbDistrito(TbDistrito tbDistrito) {
-        this.tbDistrito = tbDistrito;
-    }
+  public BigDecimal getDiasAbastecimientoXSemana() {
+    return diasAbastecimientoXSemana;
+  }
 
-    public String getAbreviaturaTipoZona() {
-        return abreviaturaTipoZona;
-    }
+  public void setDiasAbastecimientoXSemana(BigDecimal diasAbastecimientoXSemana) {
+    this.diasAbastecimientoXSemana = diasAbastecimientoXSemana;
+  }
 
-    public void setAbreviaturaTipoZona(String abreviaturaTipoZona) {
-        this.abreviaturaTipoZona = abreviaturaTipoZona;
-    }
+  @XmlTransient
+  public Collection<TbPredioDireccion> getTbPredioDireccionCollection() {
+    return tbPredioDireccionCollection;
+  }
 
-    public BigDecimal getPresionPromedioMca() {
-        return presionPromedioMca;
-    }
+  public void setTbPredioDireccionCollection(
+      Collection<TbPredioDireccion> tbPredioDireccionCollection) {
+    this.tbPredioDireccionCollection = tbPredioDireccionCollection;
+  }
 
-    public void setPresionPromedioMca(BigDecimal presionPromedioMca) {
-        this.presionPromedioMca = presionPromedioMca;
-    }
+  public TbDistrito getTbDistrito() {
+    return tbDistrito;
+  }
 
-    public String getHorarioAtencion2() {
-        return horarioAtencion2;
-    }
+  public void setTbDistrito(TbDistrito tbDistrito) {
+    this.tbDistrito = tbDistrito;
+  }
 
-    public void setHorarioAtencion2(String horarioAtencion2) {
-        this.horarioAtencion2 = horarioAtencion2;
-    }
-    
-    @Override
-    public int hashCode() {
-        int hash = 0;
-        hash += (numZona != null ? numZona.hashCode() : 0);
-        return hash;
-    }
+  public String getAbreviaturaTipoZona() {
+    return abreviaturaTipoZona;
+  }
 
-    @Override
-    public boolean equals(Object object) {
-        // TODO: Warning - this method won't work in the case the id fields are not set
-        if (!(object instanceof TbZona)) {
-            return false;
-        }
-        TbZona other = (TbZona) object;
-        if ((this.numZona == null && other.numZona != null) || (this.numZona != null && !this.numZona.equals(other.numZona))) {
-            return false;
-        }
-        return true;
-    }
+  public void setAbreviaturaTipoZona(String abreviaturaTipoZona) {
+    this.abreviaturaTipoZona = abreviaturaTipoZona;
+  }
 
-    @Override
-    public String toString() {
-        return "comercial.entity.TbZona[ numZona=" + numZona + " ]";
+  public BigDecimal getPresionPromedioMca() {
+    return presionPromedioMca;
+  }
+
+  public void setPresionPromedioMca(BigDecimal presionPromedioMca) {
+    this.presionPromedioMca = presionPromedioMca;
+  }
+
+  public String getHorarioAtencion2() {
+    return horarioAtencion2;
+  }
+
+  public void setHorarioAtencion2(String horarioAtencion2) {
+    this.horarioAtencion2 = horarioAtencion2;
+  }
+
+  @Override
+  public int hashCode() {
+    int hash = 0;
+    hash += (numZona != null ? numZona.hashCode() : 0);
+    return hash;
+  }
+
+  @Override
+  public boolean equals(Object object) {
+    // TODO: Warning - this method won't work in the case the id fields are not set
+    if (!(object instanceof TbZona)) {
+      return false;
     }
-    
+    TbZona other = (TbZona) object;
+    if ((this.numZona == null && other.numZona != null)
+        || (this.numZona != null && !this.numZona.equals(other.numZona))) {
+      return false;
+    }
+    return true;
+  }
+
+  @Override
+  public String toString() {
+    return "comercial.entity.TbZona[ numZona=" + numZona + " ]";
+  }
+
 }

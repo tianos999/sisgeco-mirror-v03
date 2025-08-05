@@ -1638,7 +1638,7 @@ public class ConsultaMACBusiness implements ConsultaMACBusinessLocal {
           .createNamedQuery(
               "mac_TableBeanBinding_Consulta_Cuenta_Corriente_Detalle.getDetalleCuentaCorriente",
               mac_TableBeanBinding_Consulta_Cuenta_Corriente_Detalle.class)
-          .setParameter(1, num_inscripcion).list();
+          .setParameter("num_inscripcion", num_inscripcion).list();
 
     } finally {
       Sesion.cerrarSession(s);
@@ -3268,7 +3268,7 @@ public class ConsultaMACBusiness implements ConsultaMACBusinessLocal {
       s = Sesion.getSesionComercial();
 
       lista = s.createNamedQuery("mac_TableBeanBinding_Presion_Continuidad.getPresionContinuidad",
-          mac_TableBeanBinding_Presion_Continuidad.class).setParameter(1, usuario).list();
+          mac_TableBeanBinding_Presion_Continuidad.class).setParameter("usuario", usuario).list();
 
       System.out.println("lista --------- " + lista.isEmpty() + "-----" + lista.size());
     } catch (Exception he) {

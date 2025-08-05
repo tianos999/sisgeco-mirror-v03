@@ -1699,8 +1699,8 @@ public class AdministrarTablasBusiness implements AdministrarTablasBusinessLocal
     Long numInscripcion = datosSuministroReciboDigital.getNumInscripcion();
     switch (parametroTipoSolicitanteFraccionamiento) {
       case IdTipoSolicitanteConvenio_TITULAR:
-        TbSuministroTitular tbSuministroTitular = (TbSuministroTitular) session.createNamedQuery(
-                "TbSuministroTitular.findTitularSuministroHabilitadoBySuministro")
+        TbSuministroTitular tbSuministroTitular = session.createNamedQuery(
+                "TbSuministroTitular.findTitularSuministroHabilitadoBySuministro", TbSuministroTitular.class)
             .setParameter("numInscripcion", numInscripcion).setParameter("habilitado", Boolean.TRUE)
             .uniqueResult();
         if (tbSuministroTitular == null) {

@@ -1,6 +1,5 @@
 /*
- * To change this template, choose Tools | Templates
- * and open the template in the editor.
+ * To change this template, choose Tools | Templates and open the template in the editor.
  */
 package comercial.entity;
 
@@ -32,345 +31,364 @@ import javax.xml.bind.annotation.XmlRootElement;
 @XmlRootElement
 @NamedQueries({
     @NamedQuery(name = "TbConexionAgua.findAll", query = "SELECT t FROM TbConexionAgua t"),
-    @NamedQuery(name = "TbConexionAgua.findByNumInscripcion", query = "SELECT t FROM TbConexionAgua t WHERE t.numInscripcion = :numInscripcion"),
-    @NamedQuery(name = "TbConexionAgua.findByFechaConagua", query = "SELECT t FROM TbConexionAgua t WHERE t.fechaConagua = :fechaConagua"),
-    @NamedQuery(name = "TbConexionAgua.findByIdSituacionConaguaT", query = "SELECT t FROM TbConexionAgua t WHERE t.idSituacionConaguaT = :idSituacionConaguaT"),
-    @NamedQuery(name = "TbConexionAgua.findByIdCaracteristicaAguaT", query = "SELECT t FROM TbConexionAgua t WHERE t.idCaracteristicaAguaT = :idCaracteristicaAguaT"),
-    @NamedQuery(name = "TbConexionAgua.findByIdMaterialConaguaT", query = "SELECT t FROM TbConexionAgua t WHERE t.idMaterialConaguaT = :idMaterialConaguaT"),
-    @NamedQuery(name = "TbConexionAgua.findByIdDiametroRedAguaT", query = "SELECT t FROM TbConexionAgua t WHERE t.idDiametroRedAguaT = :idDiametroRedAguaT"),
-    @NamedQuery(name = "TbConexionAgua.findByLongitudConagua", query = "SELECT t FROM TbConexionAgua t WHERE t.longitudConagua = :longitudConagua"),
-    @NamedQuery(name = "TbConexionAgua.findByIdMaterialCajaAguaT", query = "SELECT t FROM TbConexionAgua t WHERE t.idMaterialCajaAguaT = :idMaterialCajaAguaT"),
-    @NamedQuery(name = "TbConexionAgua.findByIdUbicacionCajaAguaT", query = "SELECT t FROM TbConexionAgua t WHERE t.idUbicacionCajaAguaT = :idUbicacionCajaAguaT"),
-    @NamedQuery(name = "TbConexionAgua.findByIdDiametroConaguaT", query = "SELECT t FROM TbConexionAgua t WHERE t.idDiametroConaguaT = :idDiametroConaguaT"),
-    @NamedQuery(name = "TbConexionAgua.findByIdTipoAbastecimientoAguaT", query = "SELECT t FROM TbConexionAgua t WHERE t.idTipoAbastecimientoAguaT = :idTipoAbastecimientoAguaT"),
-    @NamedQuery(name = "TbConexionAgua.findByIdEntidadEjecutoraT", query = "SELECT t FROM TbConexionAgua t WHERE t.idEntidadEjecutoraT = :idEntidadEjecutoraT"),
-    @NamedQuery(name = "TbConexionAgua.findByIdMaterialMarcoTapaT", query = "SELECT t FROM TbConexionAgua t WHERE t.idMaterialMarcoTapaT = :idMaterialMarcoTapaT"),
-    @NamedQuery(name = "TbConexionAgua.findByIdOrigenConexionFisicaT", query = "SELECT t FROM TbConexionAgua t WHERE t.idOrigenConexionFisicaT = :idOrigenConexionFisicaT")})
+    @NamedQuery(name = "TbConexionAgua.findByNumInscripcion",
+        query = "SELECT t FROM TbConexionAgua t WHERE t.numInscripcion = :numInscripcion"),
+    @NamedQuery(name = "TbConexionAgua.findByFechaConagua",
+        query = "SELECT t FROM TbConexionAgua t WHERE t.fechaConagua = :fechaConagua"),
+    @NamedQuery(name = "TbConexionAgua.findByIdSituacionConaguaT",
+        query = "SELECT t FROM TbConexionAgua t WHERE t.idSituacionConaguaT = :idSituacionConaguaT"),
+    @NamedQuery(name = "TbConexionAgua.findByIdCaracteristicaAguaT",
+        query = "SELECT t FROM TbConexionAgua t WHERE t.idCaracteristicaAguaT = :idCaracteristicaAguaT"),
+    @NamedQuery(name = "TbConexionAgua.findByIdMaterialConaguaT",
+        query = "SELECT t FROM TbConexionAgua t WHERE t.idMaterialConaguaT = :idMaterialConaguaT"),
+    @NamedQuery(name = "TbConexionAgua.findByIdDiametroRedAguaT",
+        query = "SELECT t FROM TbConexionAgua t WHERE t.idDiametroRedAguaT = :idDiametroRedAguaT"),
+    @NamedQuery(name = "TbConexionAgua.findByLongitudConagua",
+        query = "SELECT t FROM TbConexionAgua t WHERE t.longitudConagua = :longitudConagua"),
+    @NamedQuery(name = "TbConexionAgua.findByIdMaterialCajaAguaT",
+        query = "SELECT t FROM TbConexionAgua t WHERE t.idMaterialCajaAguaT = :idMaterialCajaAguaT"),
+    @NamedQuery(name = "TbConexionAgua.findByIdUbicacionCajaAguaT",
+        query = "SELECT t FROM TbConexionAgua t WHERE t.idUbicacionCajaAguaT = :idUbicacionCajaAguaT"),
+    @NamedQuery(name = "TbConexionAgua.findByIdDiametroConaguaT",
+        query = "SELECT t FROM TbConexionAgua t WHERE t.idDiametroConaguaT = :idDiametroConaguaT"),
+    @NamedQuery(name = "TbConexionAgua.findByIdTipoAbastecimientoAguaT",
+        query = "SELECT t FROM TbConexionAgua t WHERE t.idTipoAbastecimientoAguaT = :idTipoAbastecimientoAguaT"),
+    @NamedQuery(name = "TbConexionAgua.findByIdEntidadEjecutoraT",
+        query = "SELECT t FROM TbConexionAgua t WHERE t.idEntidadEjecutoraT = :idEntidadEjecutoraT"),
+    @NamedQuery(name = "TbConexionAgua.findByIdMaterialMarcoTapaT",
+        query = "SELECT t FROM TbConexionAgua t WHERE t.idMaterialMarcoTapaT = :idMaterialMarcoTapaT"),
+    @NamedQuery(name = "TbConexionAgua.findByIdOrigenConexionFisicaT",
+        query = "SELECT t FROM TbConexionAgua t WHERE t.idOrigenConexionFisicaT = :idOrigenConexionFisicaT")})
 public class TbConexionAgua implements Serializable {
 
-    private static final long serialVersionUID = 1L;
-    @Id
-    @Basic(optional = false)
-    @Column(name = "num_inscripcion")
-    private Long numInscripcion;
-    @Basic(optional = false)
-    @Column(name = "fecha_conagua")
-    @Temporal(TemporalType.TIMESTAMP)
-    private Date fechaConagua;
-    @Basic(optional = false)
-    @Column(name = "id_situacion_conagua_t")
-    private String idSituacionConaguaT;
-    @Column(name = "id_caracteristica_agua_t")
-    private String idCaracteristicaAguaT;    
-    @Basic(optional = false)
-    @Column(name = "id_material_conagua_t")
-    private String idMaterialConaguaT;
-    @Basic(optional = false)
-    @Column(name = "id_diametro_red_agua_t")
-    private String idDiametroRedAguaT;
-    @Basic(optional = false)
-    @Column(name = "longitud_conagua")
-    private String longitudConagua;
-    @Column(name = "id_material_caja_agua_t")
-    private String idMaterialCajaAguaT;
-    @Basic(optional = false)
-    @Column(name = "id_ubicacion_caja_agua_t")
-    private String idUbicacionCajaAguaT;
-    @Basic(optional = false)
-    @Column(name = "id_diametro_conagua_t")
-    private String idDiametroConaguaT;
-    @Basic(optional = false)
-    @Column(name = "id_tipo_abastecimiento_agua_t")
-    private String idTipoAbastecimientoAguaT;
-    @Column(name = "id_entidad_ejecutora_t")
-    private String idEntidadEjecutoraT;
-    @Column(name = "id_material_marco_tapa_t")
-    private String idMaterialMarcoTapaT;
-    @Basic(optional = false)
-    @Column(name = "id_origen_conexion_fisica_t")
-    private String idOrigenConexionFisicaT;
-    @Column(name = "fecha_registro")
-    @Temporal(TemporalType.TIMESTAMP)
-    private Date fechaRegistro;
-    @Column(name = "distancia_caja_izquierda_derecha")
-    private BigDecimal distanciaCajaIzquierdaDerecha;
-    @Column(name = "distancia_caja_dentro_fuera")
-    private BigDecimal distanciaCajaDentroFuera;
-    @Column(name = "distancia_caja_al_predio")
-    private BigDecimal distanciaCajaAlPredio;
-    @Column(name = "id_marco_tapa_t")
-    private String idMarcoTapaT;
-    @JoinColumn(name = "num_inscripcion", referencedColumnName = "num_inscripcion", insertable = false, updatable = false)
-    @OneToOne(fetch = FetchType.LAZY, optional = false)
-    private TbSuministro tbSuministro;
-    @JoinColumns({
-        @JoinColumn(name = "num_sector_agua", referencedColumnName = "num_sector_agua"),
-        @JoinColumn(name = "id_provincia", referencedColumnName = "id_provincia"),
-        @JoinColumn(name = "id_distrito", referencedColumnName = "id_distrito")})
-    @ManyToOne(optional = false, fetch = FetchType.LAZY)
-    private TbSectorAgua tbSectorAgua;
-    @Column(name = "id_estado_caja_agua_t")
-    private String idEstadoCajaAguaT;
-    @Column(name = "id_estado_marco_tapa_t")
-    private String idEstadoMarcoTapaT;
-    @Column(name = "flag_independizacion")
-    private Boolean flagIndependizacion;
-    @Column(name = "num_papeleta_inscripcion")
-    private String numPapeletaInscripcion;
-    @Column(name = "id_situacion_caja_agua_t")
-    private String idSituacionCajaAguaT;
-    public TbConexionAgua() {
-    }
+  private static final long serialVersionUID = 1L;
+  @Id
+  @Basic(optional = false)
+  @Column(name = "num_inscripcion")
+  private Long numInscripcion;
+  @Basic(optional = false)
+  @Column(name = "fecha_conagua")
+  @Temporal(TemporalType.TIMESTAMP)
+  private Date fechaConagua;
+  @Basic(optional = false)
+  @Column(name = "id_situacion_conagua_t")
+  private String idSituacionConaguaT;
+  @Column(name = "id_caracteristica_agua_t")
+  private String idCaracteristicaAguaT;
+  @Basic(optional = false)
+  @Column(name = "id_material_conagua_t")
+  private String idMaterialConaguaT;
+  @Basic(optional = false)
+  @Column(name = "id_diametro_red_agua_t")
+  private String idDiametroRedAguaT;
+  @Basic(optional = false)
+  @Column(name = "longitud_conagua")
+  private String longitudConagua;
+  @Column(name = "id_material_caja_agua_t")
+  private String idMaterialCajaAguaT;
+  @Basic(optional = false)
+  @Column(name = "id_ubicacion_caja_agua_t")
+  private String idUbicacionCajaAguaT;
+  @Basic(optional = false)
+  @Column(name = "id_diametro_conagua_t")
+  private String idDiametroConaguaT;
+  @Basic(optional = false)
+  @Column(name = "id_tipo_abastecimiento_agua_t")
+  private String idTipoAbastecimientoAguaT;
+  @Column(name = "id_entidad_ejecutora_t")
+  private String idEntidadEjecutoraT;
+  @Column(name = "id_material_marco_tapa_t")
+  private String idMaterialMarcoTapaT;
+  @Basic(optional = false)
+  @Column(name = "id_origen_conexion_fisica_t")
+  private String idOrigenConexionFisicaT;
+  @Column(name = "fecha_registro")
+  @Temporal(TemporalType.TIMESTAMP)
+  private Date fechaRegistro;
+  @Column(name = "distancia_caja_izquierda_derecha")
+  private BigDecimal distanciaCajaIzquierdaDerecha;
+  @Column(name = "distancia_caja_dentro_fuera")
+  private BigDecimal distanciaCajaDentroFuera;
+  @Column(name = "distancia_caja_al_predio")
+  private BigDecimal distanciaCajaAlPredio;
+  @Column(name = "id_marco_tapa_t")
+  private String idMarcoTapaT;
+  @JoinColumn(name = "num_inscripcion", referencedColumnName = "num_inscripcion",
+      insertable = false, updatable = false)
+  @OneToOne(fetch = FetchType.LAZY, optional = false)
+  private TbSuministro tbSuministro;
+  @JoinColumns({@JoinColumn(name = "num_sector_agua", referencedColumnName = "num_sector_agua"),
+      @JoinColumn(name = "id_provincia", referencedColumnName = "id_provincia"),
+      @JoinColumn(name = "id_distrito", referencedColumnName = "id_distrito")})
+  @ManyToOne(optional = false, fetch = FetchType.LAZY)
+  private TbSectorAgua tbSectorAgua;
+  @Column(name = "id_estado_caja_agua_t")
+  private String idEstadoCajaAguaT;
+  @Column(name = "id_estado_marco_tapa_t")
+  private String idEstadoMarcoTapaT;
+  @Column(name = "flag_independizacion")
+  private Boolean flagIndependizacion;
+  @Column(name = "num_papeleta_inscripcion")
+  private String numPapeletaInscripcion;
+  @Column(name = "id_situacion_caja_agua_t")
+  private String idSituacionCajaAguaT;
 
-    public TbConexionAgua(Long numInscripcion) {
-        this.numInscripcion = numInscripcion;
-    }
+  public TbConexionAgua() {}
 
-    public TbConexionAgua(Long numInscripcion, Date fechaConagua, String idSituacionConaguaT, String idMaterialConaguaT, String idDiametroRedAguaT, String longitudConagua, String idMaterialCajaAguaT, String idUbicacionCajaAguaT, String idDiametroConaguaT, String idTipoAbastecimientoAguaT, String idMaterialMarcoTapaT, String idOrigenConexionFisicaT) {
-        this.numInscripcion = numInscripcion;
-        this.fechaConagua = fechaConagua;
-        this.idSituacionConaguaT = idSituacionConaguaT;
-        this.idMaterialConaguaT = idMaterialConaguaT;
-        this.idDiametroRedAguaT = idDiametroRedAguaT;
-        this.longitudConagua = longitudConagua;
-        this.idMaterialCajaAguaT = idMaterialCajaAguaT;
-        this.idUbicacionCajaAguaT = idUbicacionCajaAguaT;
-        this.idDiametroConaguaT = idDiametroConaguaT;
-        this.idTipoAbastecimientoAguaT = idTipoAbastecimientoAguaT;
-        this.idMaterialMarcoTapaT = idMaterialMarcoTapaT;
-        this.idOrigenConexionFisicaT = idOrigenConexionFisicaT;
-    }
+  public TbConexionAgua(Long numInscripcion) {
+    this.numInscripcion = numInscripcion;
+  }
 
-    public Long getNumInscripcion() {
-        return numInscripcion;
-    }
+  public TbConexionAgua(Long numInscripcion, Date fechaConagua, String idSituacionConaguaT,
+      String idMaterialConaguaT, String idDiametroRedAguaT, String longitudConagua,
+      String idMaterialCajaAguaT, String idUbicacionCajaAguaT, String idDiametroConaguaT,
+      String idTipoAbastecimientoAguaT, String idMaterialMarcoTapaT,
+      String idOrigenConexionFisicaT) {
+    this.numInscripcion = numInscripcion;
+    this.fechaConagua = fechaConagua;
+    this.idSituacionConaguaT = idSituacionConaguaT;
+    this.idMaterialConaguaT = idMaterialConaguaT;
+    this.idDiametroRedAguaT = idDiametroRedAguaT;
+    this.longitudConagua = longitudConagua;
+    this.idMaterialCajaAguaT = idMaterialCajaAguaT;
+    this.idUbicacionCajaAguaT = idUbicacionCajaAguaT;
+    this.idDiametroConaguaT = idDiametroConaguaT;
+    this.idTipoAbastecimientoAguaT = idTipoAbastecimientoAguaT;
+    this.idMaterialMarcoTapaT = idMaterialMarcoTapaT;
+    this.idOrigenConexionFisicaT = idOrigenConexionFisicaT;
+  }
 
-    public void setNumInscripcion(Long numInscripcion) {
-        this.numInscripcion = numInscripcion;
-    }
+  public Long getNumInscripcion() {
+    return numInscripcion;
+  }
 
-    public Date getFechaConagua() {
-        return fechaConagua;
-    }
+  public void setNumInscripcion(Long numInscripcion) {
+    this.numInscripcion = numInscripcion;
+  }
 
-    public void setFechaConagua(Date fechaConagua) {
-        this.fechaConagua = fechaConagua;
-    }
+  public Date getFechaConagua() {
+    return fechaConagua;
+  }
 
-    public String getIdSituacionConaguaT() {
-        return idSituacionConaguaT;
-    }
+  public void setFechaConagua(Date fechaConagua) {
+    this.fechaConagua = fechaConagua;
+  }
 
-    public void setIdSituacionConaguaT(String idSituacionConaguaT) {
-        this.idSituacionConaguaT = idSituacionConaguaT;
-    }
+  public String getIdSituacionConaguaT() {
+    return idSituacionConaguaT;
+  }
 
-    public String getIdCaracteristicaAguaT() {
-        return idCaracteristicaAguaT;
-    }
+  public void setIdSituacionConaguaT(String idSituacionConaguaT) {
+    this.idSituacionConaguaT = idSituacionConaguaT;
+  }
 
-    public void setIdCaracteristicaAguaT(String idCaracteristicaAguaT) {
-        this.idCaracteristicaAguaT = idCaracteristicaAguaT;
-    }
+  public String getIdCaracteristicaAguaT() {
+    return idCaracteristicaAguaT;
+  }
 
-    public String getIdMaterialConaguaT() {
-        return idMaterialConaguaT;
-    }
+  public void setIdCaracteristicaAguaT(String idCaracteristicaAguaT) {
+    this.idCaracteristicaAguaT = idCaracteristicaAguaT;
+  }
 
-    public void setIdMaterialConaguaT(String idMaterialConaguaT) {
-        this.idMaterialConaguaT = idMaterialConaguaT;
-    }
+  public String getIdMaterialConaguaT() {
+    return idMaterialConaguaT;
+  }
 
-    public String getIdDiametroRedAguaT() {
-        return idDiametroRedAguaT;
-    }
+  public void setIdMaterialConaguaT(String idMaterialConaguaT) {
+    this.idMaterialConaguaT = idMaterialConaguaT;
+  }
 
-    public void setIdDiametroRedAguaT(String idDiametroRedAguaT) {
-        this.idDiametroRedAguaT = idDiametroRedAguaT;
-    }
+  public String getIdDiametroRedAguaT() {
+    return idDiametroRedAguaT;
+  }
 
-    public String getLongitudConagua() {
-        return longitudConagua;
-    }
+  public void setIdDiametroRedAguaT(String idDiametroRedAguaT) {
+    this.idDiametroRedAguaT = idDiametroRedAguaT;
+  }
 
-    public void setLongitudConagua(String longitudConagua) {
-        this.longitudConagua = longitudConagua;
-    }
+  public String getLongitudConagua() {
+    return longitudConagua;
+  }
 
-    public String getIdMaterialCajaAguaT() {
-        return idMaterialCajaAguaT;
-    }
+  public void setLongitudConagua(String longitudConagua) {
+    this.longitudConagua = longitudConagua;
+  }
 
-    public void setIdMaterialCajaAguaT(String idMaterialCajaAguaT) {
-        this.idMaterialCajaAguaT = idMaterialCajaAguaT;
-    }
+  public String getIdMaterialCajaAguaT() {
+    return idMaterialCajaAguaT;
+  }
 
-    public String getIdUbicacionCajaAguaT() {
-        return idUbicacionCajaAguaT;
-    }
+  public void setIdMaterialCajaAguaT(String idMaterialCajaAguaT) {
+    this.idMaterialCajaAguaT = idMaterialCajaAguaT;
+  }
 
-    public void setIdUbicacionCajaAguaT(String idUbicacionCajaAguaT) {
-        this.idUbicacionCajaAguaT = idUbicacionCajaAguaT;
-    }
+  public String getIdUbicacionCajaAguaT() {
+    return idUbicacionCajaAguaT;
+  }
 
-    public String getIdDiametroConaguaT() {
-        return idDiametroConaguaT;
-    }
+  public void setIdUbicacionCajaAguaT(String idUbicacionCajaAguaT) {
+    this.idUbicacionCajaAguaT = idUbicacionCajaAguaT;
+  }
 
-    public void setIdDiametroConaguaT(String idDiametroConaguaT) {
-        this.idDiametroConaguaT = idDiametroConaguaT;
-    }
+  public String getIdDiametroConaguaT() {
+    return idDiametroConaguaT;
+  }
 
-    public String getIdTipoAbastecimientoAguaT() {
-        return idTipoAbastecimientoAguaT;
-    }
+  public void setIdDiametroConaguaT(String idDiametroConaguaT) {
+    this.idDiametroConaguaT = idDiametroConaguaT;
+  }
 
-    public void setIdTipoAbastecimientoAguaT(String idTipoAbastecimientoAguaT) {
-        this.idTipoAbastecimientoAguaT = idTipoAbastecimientoAguaT;
-    }
+  public String getIdTipoAbastecimientoAguaT() {
+    return idTipoAbastecimientoAguaT;
+  }
 
-    public String getIdEntidadEjecutoraT() {
-        return idEntidadEjecutoraT;
-    }
+  public void setIdTipoAbastecimientoAguaT(String idTipoAbastecimientoAguaT) {
+    this.idTipoAbastecimientoAguaT = idTipoAbastecimientoAguaT;
+  }
 
-    public void setIdEntidadEjecutoraT(String idEntidadEjecutoraT) {
-        this.idEntidadEjecutoraT = idEntidadEjecutoraT;
-    }
+  public String getIdEntidadEjecutoraT() {
+    return idEntidadEjecutoraT;
+  }
 
-    public String getIdMaterialMarcoTapaT() {
-        return idMaterialMarcoTapaT;
-    }
+  public void setIdEntidadEjecutoraT(String idEntidadEjecutoraT) {
+    this.idEntidadEjecutoraT = idEntidadEjecutoraT;
+  }
 
-    public void setIdMaterialMarcoTapaT(String idMaterialMarcoTapaT) {
-        this.idMaterialMarcoTapaT = idMaterialMarcoTapaT;
-    }
+  public String getIdMaterialMarcoTapaT() {
+    return idMaterialMarcoTapaT;
+  }
 
-    public Date getFechaRegistro() {
-        return fechaRegistro;
-    }
+  public void setIdMaterialMarcoTapaT(String idMaterialMarcoTapaT) {
+    this.idMaterialMarcoTapaT = idMaterialMarcoTapaT;
+  }
 
-    public void setFechaRegistro(Date fechaRegistro) {
-        this.fechaRegistro = fechaRegistro;
-    }
-    
-    public BigDecimal getDistanciaCajaIzquierdaDerecha() {
-        return distanciaCajaIzquierdaDerecha;
-    }
+  public Date getFechaRegistro() {
+    return fechaRegistro;
+  }
 
-    public void setDistanciaCajaIzquierdaDerecha(BigDecimal distanciaCajaIzquierdaDerecha) {
-        this.distanciaCajaIzquierdaDerecha = distanciaCajaIzquierdaDerecha;
-    }
+  public void setFechaRegistro(Date fechaRegistro) {
+    this.fechaRegistro = fechaRegistro;
+  }
 
-    public BigDecimal getDistanciaCajaDentroFuera() {
-        return distanciaCajaDentroFuera;
-    }
+  public BigDecimal getDistanciaCajaIzquierdaDerecha() {
+    return distanciaCajaIzquierdaDerecha;
+  }
 
-    public void setDistanciaCajaDentroFuera(BigDecimal distanciaCajaDentroFuera) {
-        this.distanciaCajaDentroFuera = distanciaCajaDentroFuera;
-    }
+  public void setDistanciaCajaIzquierdaDerecha(BigDecimal distanciaCajaIzquierdaDerecha) {
+    this.distanciaCajaIzquierdaDerecha = distanciaCajaIzquierdaDerecha;
+  }
 
-    public BigDecimal getDistanciaCajaAlPredio() {
-        return distanciaCajaAlPredio;
-    }
+  public BigDecimal getDistanciaCajaDentroFuera() {
+    return distanciaCajaDentroFuera;
+  }
 
-    public void setDistanciaCajaAlPredio(BigDecimal distanciaCajaAlPredio) {
-        this.distanciaCajaAlPredio = distanciaCajaAlPredio;
-    }
-    
-    public TbSuministro getTbSuministro() {
-        return tbSuministro;
-    }
+  public void setDistanciaCajaDentroFuera(BigDecimal distanciaCajaDentroFuera) {
+    this.distanciaCajaDentroFuera = distanciaCajaDentroFuera;
+  }
 
-    public void setTbSuministro(TbSuministro tbSuministro) {
-        this.tbSuministro = tbSuministro;
-    }
+  public BigDecimal getDistanciaCajaAlPredio() {
+    return distanciaCajaAlPredio;
+  }
 
-    public TbSectorAgua getTbSectorAgua() {
-        return tbSectorAgua;
-    }
+  public void setDistanciaCajaAlPredio(BigDecimal distanciaCajaAlPredio) {
+    this.distanciaCajaAlPredio = distanciaCajaAlPredio;
+  }
 
-    public void setTbSectorAgua(TbSectorAgua tbSectorAgua) {
-        this.tbSectorAgua = tbSectorAgua;
-    }
+  public TbSuministro getTbSuministro() {
+    return tbSuministro;
+  }
 
-    public String getIdOrigenConexionFisicaT() {
-        return idOrigenConexionFisicaT;
-    }
+  public void setTbSuministro(TbSuministro tbSuministro) {
+    this.tbSuministro = tbSuministro;
+  }
 
-    public void setIdOrigenConexionFisicaT(String idOrigenConexionFisicaT) {
-        this.idOrigenConexionFisicaT = idOrigenConexionFisicaT;
-    }
+  public TbSectorAgua getTbSectorAgua() {
+    return tbSectorAgua;
+  }
 
-    public String getIdMarcoTapaT() {
-        return idMarcoTapaT;
-    }
+  public void setTbSectorAgua(TbSectorAgua tbSectorAgua) {
+    this.tbSectorAgua = tbSectorAgua;
+  }
 
-    public void setIdMarcoTapaT(String idMarcoTapaT) {
-        this.idMarcoTapaT = idMarcoTapaT;
-    }
+  public String getIdOrigenConexionFisicaT() {
+    return idOrigenConexionFisicaT;
+  }
 
-    public String getIdEstadoCajaAguaT() {
-        return idEstadoCajaAguaT;
-    }
+  public void setIdOrigenConexionFisicaT(String idOrigenConexionFisicaT) {
+    this.idOrigenConexionFisicaT = idOrigenConexionFisicaT;
+  }
 
-    public void setIdEstadoCajaAguaT(String idEstadoCajaAguaT) {
-        this.idEstadoCajaAguaT = idEstadoCajaAguaT;
-    }
+  public String getIdMarcoTapaT() {
+    return idMarcoTapaT;
+  }
 
-    public String getIdEstadoMarcoTapaT() {
-        return idEstadoMarcoTapaT;
-    }
+  public void setIdMarcoTapaT(String idMarcoTapaT) {
+    this.idMarcoTapaT = idMarcoTapaT;
+  }
 
-    public void setIdEstadoMarcoTapaT(String idEstadoMarcoTapaT) {
-        this.idEstadoMarcoTapaT = idEstadoMarcoTapaT;
-    }
+  public String getIdEstadoCajaAguaT() {
+    return idEstadoCajaAguaT;
+  }
 
-    @Override
-    public int hashCode() {
-        int hash = 0;
-        hash += (numInscripcion != null ? numInscripcion.hashCode() : 0);
-        return hash;
-    }
+  public void setIdEstadoCajaAguaT(String idEstadoCajaAguaT) {
+    this.idEstadoCajaAguaT = idEstadoCajaAguaT;
+  }
 
-    @Override
-    public boolean equals(Object object) {
-        // TODO: Warning - this method won't work in the case the id fields are not set
-        if (!(object instanceof TbConexionAgua)) {
-            return false;
-        }
-        TbConexionAgua other = (TbConexionAgua) object;
-        if ((this.numInscripcion == null && other.numInscripcion != null) || (this.numInscripcion != null && !this.numInscripcion.equals(other.numInscripcion))) {
-            return false;
-        }
-        return true;
-    }
+  public String getIdEstadoMarcoTapaT() {
+    return idEstadoMarcoTapaT;
+  }
 
-    public Boolean getFlagIndependizacion() {
-        return flagIndependizacion;
-    }
+  public void setIdEstadoMarcoTapaT(String idEstadoMarcoTapaT) {
+    this.idEstadoMarcoTapaT = idEstadoMarcoTapaT;
+  }
 
-    public void setFlagIndependizacion(Boolean flagIndependizacion) {
-        this.flagIndependizacion = flagIndependizacion;
-    }
+  @Override
+  public int hashCode() {
+    int hash = 0;
+    hash += (numInscripcion != null ? numInscripcion.hashCode() : 0);
+    return hash;
+  }
 
-    public String getNumPapeletaInscripcion() {
-        return numPapeletaInscripcion;
+  @Override
+  public boolean equals(Object object) {
+    // TODO: Warning - this method won't work in the case the id fields are not set
+    if (!(object instanceof TbConexionAgua)) {
+      return false;
     }
+    TbConexionAgua other = (TbConexionAgua) object;
+    if ((this.numInscripcion == null && other.numInscripcion != null)
+        || (this.numInscripcion != null && !this.numInscripcion.equals(other.numInscripcion))) {
+      return false;
+    }
+    return true;
+  }
 
-    public void setNumPapeletaInscripcion(String numPapeletaInscripcion) {
-        this.numPapeletaInscripcion = numPapeletaInscripcion;
-    }
-    
-    public String getIdSituacionCajaAguaT() {
-        return idSituacionCajaAguaT;
-    }
+  public Boolean getFlagIndependizacion() {
+    return flagIndependizacion;
+  }
 
-    public void setIdSituacionCajaAguaT(String idSituacionCajaAguaT) {
-        this.idSituacionCajaAguaT = idSituacionCajaAguaT;
-    }
-    
-    @Override
-    public String toString() {
-        return "comercial.entity.TbConexionAgua[ numInscripcion=" + numInscripcion + " ]";
-    }
+  public void setFlagIndependizacion(Boolean flagIndependizacion) {
+    this.flagIndependizacion = flagIndependizacion;
+  }
+
+  public String getNumPapeletaInscripcion() {
+    return numPapeletaInscripcion;
+  }
+
+  public void setNumPapeletaInscripcion(String numPapeletaInscripcion) {
+    this.numPapeletaInscripcion = numPapeletaInscripcion;
+  }
+
+  public String getIdSituacionCajaAguaT() {
+    return idSituacionCajaAguaT;
+  }
+
+  public void setIdSituacionCajaAguaT(String idSituacionCajaAguaT) {
+    this.idSituacionCajaAguaT = idSituacionCajaAguaT;
+  }
+
+  @Override
+  public String toString() {
+    return "comercial.entity.TbConexionAgua[ numInscripcion=" + numInscripcion + " ]";
+  }
 }

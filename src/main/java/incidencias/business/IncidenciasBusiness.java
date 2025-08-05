@@ -215,7 +215,7 @@ public class IncidenciasBusiness implements IncidenciasBusinessLocal {
         comportamientoComercial.setIdTipoAnexo(Parametro.IdAnexo_PROBLEMA.getVal());
         comportamientoComercial.setNumAnexo("" + tbIncidencia.getIdCorrIncidencia());
         
-        TbSuministro tbSuministro = (TbSuministro) s.createNamedQuery("TbSuministro.findByNumInscripcion")
+        TbSuministro tbSuministro = s.createNamedQuery("TbSuministro.findByNumInscripcion", TbSuministro.class)
         	.setParameter("numInscripcion", tbIncidencia.getTbSuministro().getNumInscripcion())
         	.uniqueResult();
         

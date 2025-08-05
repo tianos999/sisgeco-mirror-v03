@@ -1,7 +1,6 @@
 /*
- * To change this license header, choose License Headers in Project Properties.
- * To change this template file, choose Tools | Templates
- * and open the template in the editor.
+ * To change this license header, choose License Headers in Project Properties. To change this
+ * template file, choose Tools | Templates and open the template in the editor.
  */
 
 package comercial.entity;
@@ -32,84 +31,88 @@ import javax.xml.bind.annotation.XmlTransient;
 @XmlRootElement
 @NamedQueries({
     @NamedQuery(name = "TbEmisorCheque.findAll", query = "SELECT t FROM TbEmisorCheque t"),
-    @NamedQuery(name = "TbEmisorCheque.findByIdBanco", query = "SELECT t FROM TbEmisorCheque t WHERE t.idBanco = :idBanco"),
-    @NamedQuery(name = "TbEmisorCheque.findByDescripcion", query = "SELECT t FROM TbEmisorCheque t WHERE t.descripcion = :descripcion"),
-    @NamedQuery(name = "TbEmisorCheque.findByAbreviatura", query = "SELECT t FROM TbEmisorCheque t WHERE t.abreviatura = :abreviatura")})
+    @NamedQuery(name = "TbEmisorCheque.findByIdBanco",
+        query = "SELECT t FROM TbEmisorCheque t WHERE t.idBanco = :idBanco"),
+    @NamedQuery(name = "TbEmisorCheque.findByDescripcion",
+        query = "SELECT t FROM TbEmisorCheque t WHERE t.descripcion = :descripcion"),
+    @NamedQuery(name = "TbEmisorCheque.findByAbreviatura",
+        query = "SELECT t FROM TbEmisorCheque t WHERE t.abreviatura = :abreviatura")})
 public class TbEmisorCheque implements Serializable {
-    private static final long serialVersionUID = 1L;
-    @Id
-    @Basic(optional = false)
-    @Column(name = "id_banco")
-    @GeneratedValue(strategy = GenerationType.SEQUENCE,generator="myGeneradorTbEmisorCheque")
-    @SequenceGenerator(name="myGeneradorTbEmisorCheque", sequenceName="tb_emisor_cheque_id_banco_seq",allocationSize=1)
-    private Long idBanco;
-    @Basic(optional = false)
-    @Column(name = "descripcion")
-    private String descripcion;
-    @Basic(optional = false)
-    @Column(name = "abreviatura")
-    private String abreviatura;
-    
-    public TbEmisorCheque() {
-    }
+  private static final long serialVersionUID = 1L;
+  @Id
+  @Basic(optional = false)
+  @Column(name = "id_banco")
+  @GeneratedValue(strategy = GenerationType.SEQUENCE, generator = "myGeneradorTbEmisorCheque")
+  @SequenceGenerator(name = "myGeneradorTbEmisorCheque",
+      sequenceName = "tb_emisor_cheque_id_banco_seq", allocationSize = 1)
+  private Long idBanco;
+  @Basic(optional = false)
+  @Column(name = "descripcion")
+  private String descripcion;
+  @Basic(optional = false)
+  @Column(name = "abreviatura")
+  private String abreviatura;
 
-    public TbEmisorCheque(Long idBanco) {
-        this.idBanco = idBanco;
-    }
+  public TbEmisorCheque() {}
 
-    public TbEmisorCheque(Long idBanco, String descripcion, String abreviatura) {
-        this.idBanco = idBanco;
-        this.descripcion = descripcion;
-        this.abreviatura = abreviatura;
-    }
+  public TbEmisorCheque(Long idBanco) {
+    this.idBanco = idBanco;
+  }
 
-    public Long getIdBanco() {
-        return idBanco;
-    }
+  public TbEmisorCheque(Long idBanco, String descripcion, String abreviatura) {
+    this.idBanco = idBanco;
+    this.descripcion = descripcion;
+    this.abreviatura = abreviatura;
+  }
 
-    public void setIdBanco(Long idBanco) {
-        this.idBanco = idBanco;
-    }
+  public Long getIdBanco() {
+    return idBanco;
+  }
 
-    public String getDescripcion() {
-        return descripcion;
-    }
+  public void setIdBanco(Long idBanco) {
+    this.idBanco = idBanco;
+  }
 
-    public void setDescripcion(String descripcion) {
-        this.descripcion = descripcion;
-    }
+  public String getDescripcion() {
+    return descripcion;
+  }
 
-    public String getAbreviatura() {
-        return abreviatura;
-    }
+  public void setDescripcion(String descripcion) {
+    this.descripcion = descripcion;
+  }
 
-    public void setAbreviatura(String abreviatura) {
-        this.abreviatura = abreviatura;
-    }
-    
-    @Override
-    public int hashCode() {
-        int hash = 0;
-        hash += (idBanco != null ? idBanco.hashCode() : 0);
-        return hash;
-    }
+  public String getAbreviatura() {
+    return abreviatura;
+  }
 
-    @Override
-    public boolean equals(Object object) {
-        // TODO: Warning - this method won't work in the case the id fields are not set
-        if (!(object instanceof TbEmisorCheque)) {
-            return false;
-        }
-        TbEmisorCheque other = (TbEmisorCheque) object;
-        if ((this.idBanco == null && other.idBanco != null) || (this.idBanco != null && !this.idBanco.equals(other.idBanco))) {
-            return false;
-        }
-        return true;
-    }
+  public void setAbreviatura(String abreviatura) {
+    this.abreviatura = abreviatura;
+  }
 
-    @Override
-    public String toString() {
-        return "entidades.TbEmisorCheque[ idBanco=" + idBanco + " ]";
+  @Override
+  public int hashCode() {
+    int hash = 0;
+    hash += (idBanco != null ? idBanco.hashCode() : 0);
+    return hash;
+  }
+
+  @Override
+  public boolean equals(Object object) {
+    // TODO: Warning - this method won't work in the case the id fields are not set
+    if (!(object instanceof TbEmisorCheque)) {
+      return false;
     }
-    
+    TbEmisorCheque other = (TbEmisorCheque) object;
+    if ((this.idBanco == null && other.idBanco != null)
+        || (this.idBanco != null && !this.idBanco.equals(other.idBanco))) {
+      return false;
+    }
+    return true;
+  }
+
+  @Override
+  public String toString() {
+    return "entidades.TbEmisorCheque[ idBanco=" + idBanco + " ]";
+  }
+
 }

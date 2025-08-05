@@ -1,6 +1,5 @@
 /*
- * To change this template, choose Tools | Templates
- * and open the template in the editor.
+ * To change this template, choose Tools | Templates and open the template in the editor.
  */
 package comercial.entity;
 
@@ -33,361 +32,399 @@ import javax.xml.bind.annotation.XmlRootElement;
 @Table(name = "tb_contrato_suministro_pendiente")
 @XmlRootElement
 @NamedQueries({
-    @NamedQuery(name = "TbContratoSuministroPendiente.findAll", query = "SELECT t FROM TbContratoSuministroPendiente t"),
-    @NamedQuery(name = "TbContratoSuministroPendiente.findByIdCorrNumContratoPendiente", query = "SELECT t FROM TbContratoSuministroPendiente t WHERE t.idCorrNumContratoPendiente = :idCorrNumContratoPendiente"),
-    @NamedQuery(name = "TbContratoSuministroPendiente.findByFechaInicio", query = "SELECT t FROM TbContratoSuministroPendiente t WHERE t.fechaInicio = :fechaInicio"),
-    @NamedQuery(name = "TbContratoSuministroPendiente.findByFechaFin", query = "SELECT t FROM TbContratoSuministroPendiente t WHERE t.fechaFin = :fechaFin"),
-    @NamedQuery(name = "TbContratoSuministroPendiente.findByNumSolicitud", query = "SELECT t FROM TbContratoSuministroPendiente t WHERE t.numSolicitud = :numSolicitud"),
-    @NamedQuery(name = "TbContratoSuministroPendiente.findByIdTipoServicioT", query = "SELECT t FROM TbContratoSuministroPendiente t WHERE t.idTipoServicioT = :idTipoServicioT"),
-    @NamedQuery(name = "TbContratoSuministroPendiente.findByIdDiametroConexionT", query = "SELECT t FROM TbContratoSuministroPendiente t WHERE t.idDiametroConexionT = :idDiametroConexionT"),
-    @NamedQuery(name = "TbContratoSuministroPendiente.findByIdTipoDuracionContratoT", query = "SELECT t FROM TbContratoSuministroPendiente t WHERE t.idTipoDuracionContratoT = :idTipoDuracionContratoT"),
-    @NamedQuery(name = "TbContratoSuministroPendiente.findByNumMeses", query = "SELECT t FROM TbContratoSuministroPendiente t WHERE t.numMeses = :numMeses"),
-    @NamedQuery(name = "TbContratoSuministroPendiente.findByFlagPtoAgua", query = "SELECT t FROM TbContratoSuministroPendiente t WHERE t.flagPtoAgua = :flagPtoAgua"),
-    @NamedQuery(name = "TbContratoSuministroPendiente.findByCantUnidadUso", query = "SELECT t FROM TbContratoSuministroPendiente t WHERE t.cantUnidadUso = :cantUnidadUso"),
-    @NamedQuery(name = "TbContratoSuministroPendiente.findByUnidadesUso", query = "SELECT t FROM TbContratoSuministroPendiente t WHERE t.unidadesUso = :unidadesUso"),
-    @NamedQuery(name = "TbContratoSuministroPendiente.findByIdFormaPagoT", query = "SELECT t FROM TbContratoSuministroPendiente t WHERE t.idFormaPagoT = :idFormaPagoT"),
-    @NamedQuery(name = "TbContratoSuministroPendiente.findByMonto", query = "SELECT t FROM TbContratoSuministroPendiente t WHERE t.monto = :monto"),
-    @NamedQuery(name = "TbContratoSuministroPendiente.findByPlazo", query = "SELECT t FROM TbContratoSuministroPendiente t WHERE t.plazo = :plazo"),
-    @NamedQuery(name = "TbContratoSuministroPendiente.findByCuotaMensual", query = "SELECT t FROM TbContratoSuministroPendiente t WHERE t.cuotaMensual = :cuotaMensual"),
-    @NamedQuery(name = "TbContratoSuministroPendiente.findByNumCuotas", query = "SELECT t FROM TbContratoSuministroPendiente t WHERE t.numCuotas = :numCuotas"),
-    @NamedQuery(name = "TbContratoSuministroPendiente.findByInteres", query = "SELECT t FROM TbContratoSuministroPendiente t WHERE t.interes = :interes"),
-    @NamedQuery(name = "TbContratoSuministroPendiente.findByFondoGarantia", query = "SELECT t FROM TbContratoSuministroPendiente t WHERE t.fondoGarantia = :fondoGarantia"),
-    @NamedQuery(name = "TbContratoSuministroPendiente.findByPenalidad", query = "SELECT t FROM TbContratoSuministroPendiente t WHERE t.penalidad = :penalidad"),
-    @NamedQuery(name = "TbContratoSuministroPendiente.findByIdCategoria", query = "SELECT t FROM TbContratoSuministroPendiente t WHERE t.idCategoria = :idCategoria"),
-    @NamedQuery(name = "TbContratoSuministroPendiente.findByIdDiametroDesagueT", query = "SELECT t FROM TbContratoSuministroPendiente t WHERE t.idDiametroDesagueT = :idDiametroDesagueT"),
-    @NamedQuery(name = "TbContratoSuministroPendiente.findByNumInscripcion", query = "SELECT t FROM TbContratoSuministroPendiente t WHERE t.numInscripcion= :numInscripcion")})
+    @NamedQuery(name = "TbContratoSuministroPendiente.findAll",
+        query = "SELECT t FROM TbContratoSuministroPendiente t"),
+    @NamedQuery(name = "TbContratoSuministroPendiente.findByIdCorrNumContratoPendiente",
+        query = "SELECT t FROM TbContratoSuministroPendiente t WHERE t.idCorrNumContratoPendiente = :idCorrNumContratoPendiente"),
+    @NamedQuery(name = "TbContratoSuministroPendiente.findByFechaInicio",
+        query = "SELECT t FROM TbContratoSuministroPendiente t WHERE t.fechaInicio = :fechaInicio"),
+    @NamedQuery(name = "TbContratoSuministroPendiente.findByFechaFin",
+        query = "SELECT t FROM TbContratoSuministroPendiente t WHERE t.fechaFin = :fechaFin"),
+    @NamedQuery(name = "TbContratoSuministroPendiente.findByNumSolicitud",
+        query = "SELECT t FROM TbContratoSuministroPendiente t WHERE t.numSolicitud = :numSolicitud"),
+    @NamedQuery(name = "TbContratoSuministroPendiente.findByIdTipoServicioT",
+        query = "SELECT t FROM TbContratoSuministroPendiente t WHERE t.idTipoServicioT = :idTipoServicioT"),
+    @NamedQuery(name = "TbContratoSuministroPendiente.findByIdDiametroConexionT",
+        query = "SELECT t FROM TbContratoSuministroPendiente t WHERE t.idDiametroConexionT = :idDiametroConexionT"),
+    @NamedQuery(name = "TbContratoSuministroPendiente.findByIdTipoDuracionContratoT",
+        query = "SELECT t FROM TbContratoSuministroPendiente t WHERE t.idTipoDuracionContratoT = :idTipoDuracionContratoT"),
+    @NamedQuery(name = "TbContratoSuministroPendiente.findByNumMeses",
+        query = "SELECT t FROM TbContratoSuministroPendiente t WHERE t.numMeses = :numMeses"),
+    @NamedQuery(name = "TbContratoSuministroPendiente.findByFlagPtoAgua",
+        query = "SELECT t FROM TbContratoSuministroPendiente t WHERE t.flagPtoAgua = :flagPtoAgua"),
+    @NamedQuery(name = "TbContratoSuministroPendiente.findByCantUnidadUso",
+        query = "SELECT t FROM TbContratoSuministroPendiente t WHERE t.cantUnidadUso = :cantUnidadUso"),
+    @NamedQuery(name = "TbContratoSuministroPendiente.findByUnidadesUso",
+        query = "SELECT t FROM TbContratoSuministroPendiente t WHERE t.unidadesUso = :unidadesUso"),
+    @NamedQuery(name = "TbContratoSuministroPendiente.findByIdFormaPagoT",
+        query = "SELECT t FROM TbContratoSuministroPendiente t WHERE t.idFormaPagoT = :idFormaPagoT"),
+    @NamedQuery(name = "TbContratoSuministroPendiente.findByMonto",
+        query = "SELECT t FROM TbContratoSuministroPendiente t WHERE t.monto = :monto"),
+    @NamedQuery(name = "TbContratoSuministroPendiente.findByPlazo",
+        query = "SELECT t FROM TbContratoSuministroPendiente t WHERE t.plazo = :plazo"),
+    @NamedQuery(name = "TbContratoSuministroPendiente.findByCuotaMensual",
+        query = "SELECT t FROM TbContratoSuministroPendiente t WHERE t.cuotaMensual = :cuotaMensual"),
+    @NamedQuery(name = "TbContratoSuministroPendiente.findByNumCuotas",
+        query = "SELECT t FROM TbContratoSuministroPendiente t WHERE t.numCuotas = :numCuotas"),
+    @NamedQuery(name = "TbContratoSuministroPendiente.findByInteres",
+        query = "SELECT t FROM TbContratoSuministroPendiente t WHERE t.interes = :interes"),
+    @NamedQuery(name = "TbContratoSuministroPendiente.findByFondoGarantia",
+        query = "SELECT t FROM TbContratoSuministroPendiente t WHERE t.fondoGarantia = :fondoGarantia"),
+    @NamedQuery(name = "TbContratoSuministroPendiente.findByPenalidad",
+        query = "SELECT t FROM TbContratoSuministroPendiente t WHERE t.penalidad = :penalidad"),
+    @NamedQuery(name = "TbContratoSuministroPendiente.findByIdCategoria",
+        query = "SELECT t FROM TbContratoSuministroPendiente t WHERE t.idCategoria = :idCategoria"),
+    @NamedQuery(name = "TbContratoSuministroPendiente.findByIdDiametroDesagueT",
+        query = "SELECT t FROM TbContratoSuministroPendiente t WHERE t.idDiametroDesagueT = :idDiametroDesagueT"),
+    @NamedQuery(name = "TbContratoSuministroPendiente.findByNumInscripcion",
+        query = "SELECT t FROM TbContratoSuministroPendiente t WHERE t.numInscripcion= :numInscripcion")})
 public class TbContratoSuministroPendiente implements Serializable, Cloneable {
 
-    private static final long serialVersionUID = 1L;
-    @Id
-    @Basic(optional = false)
-    @Column(name = "id_corr_num_contrato_pendiente")
-    @GeneratedValue(strategy = GenerationType.SEQUENCE, generator = "myGeneradorTbContratoSuministro2")
-    @SequenceGenerator(name = "myGeneradorTbContratoSuministro2", sequenceName = "se_contrato_suministro", allocationSize = 1)
-    private Integer idCorrNumContratoPendiente;
-    @Column(name = "fecha_inicio")
-    @Temporal(TemporalType.TIMESTAMP)
-    private Date fechaInicio;
-    @Column(name = "fecha_fin")
-    @Temporal(TemporalType.TIMESTAMP)
-    private Date fechaFin;
-    @Column(name = "num_solicitud")
-    private Long numSolicitud;
-    @Column(name = "id_tipo_servicio_t")
-    private String idTipoServicioT;
-    @Column(name = "id_diametro_conexion_t")
-    private String idDiametroConexionT;
-    @Column(name = "id_tipo_duracion_contrato_t")
-    private String idTipoDuracionContratoT;
-    @Column(name = "num_meses")
-    private Integer numMeses;
-    @Column(name = "flag_pto_agua")
-    private Boolean flagPtoAgua;
-    @Column(name = "cant_unidad_uso")
-    private Integer cantUnidadUso;
-    @Column(name = "unidades_uso")
-    private String unidadesUso;
-    @Column(name = "id_forma_pago_t")
-    private String idFormaPagoT;
-    // @Max(value=?)  @Min(value=?)//if you know range of your decimal fields consider using these annotations to enforce field validation
-    @Column(name = "monto")
-    private BigDecimal monto;
-    @Column(name = "plazo")
-    private BigDecimal plazo;
-    @Column(name = "cuota_mensual")
-    private BigDecimal cuotaMensual;
-    @Column(name = "num_cuotas")
-    private Integer numCuotas;
-    @Column(name = "interes")
-    private BigDecimal interes;
-    @Column(name = "fondo_garantia")
-    private BigDecimal fondoGarantia;
-    @Column(name = "penalidad")
-    private BigDecimal penalidad;
-    @Column(name = "id_categoria")
-    private Integer idCategoria;
-    @Column(name = "id_diametro_desague_t")
-    private String idDiametroDesagueT;
-    @Basic(optional = false)
-    @Column(name = "num_inscripcion")
-    private Long numInscripcion;
-    @Basic(optional = false)
-    @Column(name = "flag_modifica_cuotas")
-    private boolean flagModificaCuotas;
-    @Column(name = "num_inscripcion_old")
-    private Long numInscripcionOld;
-    @Column(name = "observacion")
-    private String observacion;
-    @JoinColumns({
-        @JoinColumn(name = "oficio_numero", referencedColumnName = "oficio_numero"),
-        @JoinColumn(name = "oficio_anio", referencedColumnName = "oficio_anio")})
-    @ManyToOne(fetch = FetchType.LAZY)
-    private TbOficioRpta tbOficioRpta;
-    @Column(name = "oficio_num_local")
-    private Long oficioNumLocal;
-    @Basic(optional = false)
-    @Column(name = "flag_modifica_inicial")
-    private boolean flagModificaInicial;
+  private static final long serialVersionUID = 1L;
+  @Id
+  @Basic(optional = false)
+  @Column(name = "id_corr_num_contrato_pendiente")
+  @GeneratedValue(strategy = GenerationType.SEQUENCE,
+      generator = "myGeneradorTbContratoSuministro2")
+  @SequenceGenerator(name = "myGeneradorTbContratoSuministro2",
+      sequenceName = "se_contrato_suministro", allocationSize = 1)
+  private Integer idCorrNumContratoPendiente;
+  @Column(name = "fecha_inicio")
+  @Temporal(TemporalType.TIMESTAMP)
+  private Date fechaInicio;
+  @Column(name = "fecha_fin")
+  @Temporal(TemporalType.TIMESTAMP)
+  private Date fechaFin;
+  @Column(name = "num_solicitud")
+  private Long numSolicitud;
+  @Column(name = "id_tipo_servicio_t")
+  private String idTipoServicioT;
+  @Column(name = "id_diametro_conexion_t")
+  private String idDiametroConexionT;
+  @Column(name = "id_tipo_duracion_contrato_t")
+  private String idTipoDuracionContratoT;
+  @Column(name = "num_meses")
+  private Integer numMeses;
+  @Column(name = "flag_pto_agua")
+  private Boolean flagPtoAgua;
+  @Column(name = "cant_unidad_uso")
+  private Integer cantUnidadUso;
+  @Column(name = "unidades_uso")
+  private String unidadesUso;
+  @Column(name = "id_forma_pago_t")
+  private String idFormaPagoT;
+  // @Max(value=?) @Min(value=?)//if you know range of your decimal fields consider using these
+  // annotations to enforce field validation
+  @Column(name = "monto")
+  private BigDecimal monto;
+  @Column(name = "plazo")
+  private BigDecimal plazo;
+  @Column(name = "cuota_mensual")
+  private BigDecimal cuotaMensual;
+  @Column(name = "num_cuotas")
+  private Integer numCuotas;
+  @Column(name = "interes")
+  private BigDecimal interes;
+  @Column(name = "fondo_garantia")
+  private BigDecimal fondoGarantia;
+  @Column(name = "penalidad")
+  private BigDecimal penalidad;
+  @Column(name = "id_categoria")
+  private Integer idCategoria;
+  @Column(name = "id_diametro_desague_t")
+  private String idDiametroDesagueT;
+  @Basic(optional = false)
+  @Column(name = "num_inscripcion")
+  private Long numInscripcion;
+  @Basic(optional = false)
+  @Column(name = "flag_modifica_cuotas")
+  private boolean flagModificaCuotas;
+  @Column(name = "num_inscripcion_old")
+  private Long numInscripcionOld;
+  @Column(name = "observacion")
+  private String observacion;
+  @JoinColumns({@JoinColumn(name = "oficio_numero", referencedColumnName = "oficio_numero"),
+      @JoinColumn(name = "oficio_anio", referencedColumnName = "oficio_anio")})
+  @ManyToOne(fetch = FetchType.LAZY)
+  private TbOficioRpta tbOficioRpta;
+  @Column(name = "oficio_num_local")
+  private Long oficioNumLocal;
+  @Basic(optional = false)
+  @Column(name = "flag_modifica_inicial")
+  private boolean flagModificaInicial;
 
-    public TbContratoSuministroPendiente() {
-    }
-    
-    public TbContratoSuministroPendiente(Integer idCorrNumContratoPendiente) {
-        this.idCorrNumContratoPendiente = idCorrNumContratoPendiente;
-    }
+  public TbContratoSuministroPendiente() {}
 
-    public Integer getIdCorrNumContratoPendiente() {
-        return idCorrNumContratoPendiente;
-    }
+  public TbContratoSuministroPendiente(Integer idCorrNumContratoPendiente) {
+    this.idCorrNumContratoPendiente = idCorrNumContratoPendiente;
+  }
 
-    public void setIdCorrNumContratoPendiente(Integer idCorrNumContratoPendiente) {
-        this.idCorrNumContratoPendiente = idCorrNumContratoPendiente;
-    }
+  public Integer getIdCorrNumContratoPendiente() {
+    return idCorrNumContratoPendiente;
+  }
 
-    public Date getFechaInicio() {
-        return fechaInicio;
-    }
+  public void setIdCorrNumContratoPendiente(Integer idCorrNumContratoPendiente) {
+    this.idCorrNumContratoPendiente = idCorrNumContratoPendiente;
+  }
 
-    public void setFechaInicio(Date fechaInicio) {
-        this.fechaInicio = fechaInicio;
-    }
+  public Date getFechaInicio() {
+    return fechaInicio;
+  }
 
-    public Date getFechaFin() {
-        return fechaFin;
-    }
+  public void setFechaInicio(Date fechaInicio) {
+    this.fechaInicio = fechaInicio;
+  }
 
-    public void setFechaFin(Date fechaFin) {
-        this.fechaFin = fechaFin;
-    }
+  public Date getFechaFin() {
+    return fechaFin;
+  }
 
-    public Long getNumSolicitud() {
-        return numSolicitud;
-    }
+  public void setFechaFin(Date fechaFin) {
+    this.fechaFin = fechaFin;
+  }
 
-    public void setNumSolicitud(Long numSolicitud) {
-        this.numSolicitud = numSolicitud;
-    }
+  public Long getNumSolicitud() {
+    return numSolicitud;
+  }
 
-    public String getIdTipoServicioT() {
-        return idTipoServicioT;
-    }
+  public void setNumSolicitud(Long numSolicitud) {
+    this.numSolicitud = numSolicitud;
+  }
 
-    public void setIdTipoServicioT(String idTipoServicioT) {
-        this.idTipoServicioT = idTipoServicioT;
-    }
+  public String getIdTipoServicioT() {
+    return idTipoServicioT;
+  }
 
-    public String getIdDiametroConexionT() {
-        return idDiametroConexionT;
-    }
+  public void setIdTipoServicioT(String idTipoServicioT) {
+    this.idTipoServicioT = idTipoServicioT;
+  }
 
-    public void setIdDiametroConexionT(String idDiametroConexionT) {
-        this.idDiametroConexionT = idDiametroConexionT;
-    }
+  public String getIdDiametroConexionT() {
+    return idDiametroConexionT;
+  }
 
-    public String getIdTipoDuracionContratoT() {
-        return idTipoDuracionContratoT;
-    }
+  public void setIdDiametroConexionT(String idDiametroConexionT) {
+    this.idDiametroConexionT = idDiametroConexionT;
+  }
 
-    public void setIdTipoDuracionContratoT(String idTipoDuracionContratoT) {
-        this.idTipoDuracionContratoT = idTipoDuracionContratoT;
-    }
+  public String getIdTipoDuracionContratoT() {
+    return idTipoDuracionContratoT;
+  }
 
-    public Integer getNumMeses() {
-        return numMeses;
-    }
+  public void setIdTipoDuracionContratoT(String idTipoDuracionContratoT) {
+    this.idTipoDuracionContratoT = idTipoDuracionContratoT;
+  }
 
-    public void setNumMeses(Integer numMeses) {
-        this.numMeses = numMeses;
-    }
+  public Integer getNumMeses() {
+    return numMeses;
+  }
 
-    public Boolean getFlagPtoAgua() {
-        return flagPtoAgua;
-    }
+  public void setNumMeses(Integer numMeses) {
+    this.numMeses = numMeses;
+  }
 
-    public void setFlagPtoAgua(Boolean flagPtoAgua) {
-        this.flagPtoAgua = flagPtoAgua;
-    }
+  public Boolean getFlagPtoAgua() {
+    return flagPtoAgua;
+  }
 
-    public Integer getCantUnidadUso() {
-        return cantUnidadUso;
-    }
+  public void setFlagPtoAgua(Boolean flagPtoAgua) {
+    this.flagPtoAgua = flagPtoAgua;
+  }
 
-    public void setCantUnidadUso(Integer cantUnidadUso) {
-        this.cantUnidadUso = cantUnidadUso;
-    }
+  public Integer getCantUnidadUso() {
+    return cantUnidadUso;
+  }
 
-    public String getUnidadesUso() {
-        return unidadesUso;
-    }
+  public void setCantUnidadUso(Integer cantUnidadUso) {
+    this.cantUnidadUso = cantUnidadUso;
+  }
 
-    public void setUnidadesUso(String unidadesUso) {
-        this.unidadesUso = unidadesUso;
-    }
+  public String getUnidadesUso() {
+    return unidadesUso;
+  }
 
-    public String getIdFormaPagoT() {
-        return idFormaPagoT;
-    }
+  public void setUnidadesUso(String unidadesUso) {
+    this.unidadesUso = unidadesUso;
+  }
 
-    public void setIdFormaPagoT(String idFormaPagoT) {
-        this.idFormaPagoT = idFormaPagoT;
-    }
+  public String getIdFormaPagoT() {
+    return idFormaPagoT;
+  }
 
-    public BigDecimal getMonto() {
-        return monto;
-    }
+  public void setIdFormaPagoT(String idFormaPagoT) {
+    this.idFormaPagoT = idFormaPagoT;
+  }
 
-    public void setMonto(BigDecimal monto) {
-        this.monto = monto;
-    }
+  public BigDecimal getMonto() {
+    return monto;
+  }
 
-    public BigDecimal getPlazo() {
-        return plazo;
-    }
+  public void setMonto(BigDecimal monto) {
+    this.monto = monto;
+  }
 
-    public void setPlazo(BigDecimal plazo) {
-        this.plazo = plazo;
-    }
+  public BigDecimal getPlazo() {
+    return plazo;
+  }
 
-    public BigDecimal getCuotaMensual() {
-        return cuotaMensual;
-    }
+  public void setPlazo(BigDecimal plazo) {
+    this.plazo = plazo;
+  }
 
-    public void setCuotaMensual(BigDecimal cuotaMensual) {
-        this.cuotaMensual = cuotaMensual;
-    }
+  public BigDecimal getCuotaMensual() {
+    return cuotaMensual;
+  }
 
-    public Integer getNumCuotas() {
-        return numCuotas;
-    }
+  public void setCuotaMensual(BigDecimal cuotaMensual) {
+    this.cuotaMensual = cuotaMensual;
+  }
 
-    public void setNumCuotas(Integer numCuotas) {
-        this.numCuotas = numCuotas;
-    }
+  public Integer getNumCuotas() {
+    return numCuotas;
+  }
 
-    public BigDecimal getInteres() {
-        return interes;
-    }
+  public void setNumCuotas(Integer numCuotas) {
+    this.numCuotas = numCuotas;
+  }
 
-    public void setInteres(BigDecimal interes) {
-        this.interes = interes;
-    }
+  public BigDecimal getInteres() {
+    return interes;
+  }
 
-    public BigDecimal getFondoGarantia() {
-        return fondoGarantia;
-    }
+  public void setInteres(BigDecimal interes) {
+    this.interes = interes;
+  }
 
-    public void setFondoGarantia(BigDecimal fondoGarantia) {
-        this.fondoGarantia = fondoGarantia;
-    }
+  public BigDecimal getFondoGarantia() {
+    return fondoGarantia;
+  }
 
-    public BigDecimal getPenalidad() {
-        return penalidad;
-    }
+  public void setFondoGarantia(BigDecimal fondoGarantia) {
+    this.fondoGarantia = fondoGarantia;
+  }
 
-    public void setPenalidad(BigDecimal penalidad) {
-        this.penalidad = penalidad;
-    }
+  public BigDecimal getPenalidad() {
+    return penalidad;
+  }
 
-    public Integer getIdCategoria() {
-        return idCategoria;
-    }
+  public void setPenalidad(BigDecimal penalidad) {
+    this.penalidad = penalidad;
+  }
 
-    public void setIdCategoria(Integer idCategoria) {
-        this.idCategoria = idCategoria;
-    }
+  public Integer getIdCategoria() {
+    return idCategoria;
+  }
 
-    public String getIdDiametroDesagueT() {
-        return idDiametroDesagueT;
-    }
+  public void setIdCategoria(Integer idCategoria) {
+    this.idCategoria = idCategoria;
+  }
 
-    public void setIdDiametroDesagueT(String idDiametroDesagueT) {
-        this.idDiametroDesagueT = idDiametroDesagueT;
-    }
+  public String getIdDiametroDesagueT() {
+    return idDiametroDesagueT;
+  }
 
-    public Long getNumInscripcion() {
-        return numInscripcion;
-    }
+  public void setIdDiametroDesagueT(String idDiametroDesagueT) {
+    this.idDiametroDesagueT = idDiametroDesagueT;
+  }
 
-    public void setNumInscripcion(Long numInscripcion) {
-        this.numInscripcion = numInscripcion;
-    }
+  public Long getNumInscripcion() {
+    return numInscripcion;
+  }
 
-    @Override
-    public int hashCode() {
-        int hash = 0;
-        hash += (idCorrNumContratoPendiente != null ? idCorrNumContratoPendiente.hashCode() : 0);
-        return hash;
-    }
+  public void setNumInscripcion(Long numInscripcion) {
+    this.numInscripcion = numInscripcion;
+  }
 
-    @Override
-    public boolean equals(Object object) {
-        // TODO: Warning - this method won't work in the case the id fields are not set
-        if (!(object instanceof TbContratoSuministroPendiente)) {
-            return false;
-        }
-        TbContratoSuministroPendiente other = (TbContratoSuministroPendiente) object;
-        if ((this.idCorrNumContratoPendiente == null && other.idCorrNumContratoPendiente != null) || (this.idCorrNumContratoPendiente != null && !this.idCorrNumContratoPendiente.equals(other.idCorrNumContratoPendiente))) {
-            return false;
-        }
-        return true;
-    }
+  @Override
+  public int hashCode() {
+    int hash = 0;
+    hash += (idCorrNumContratoPendiente != null ? idCorrNumContratoPendiente.hashCode() : 0);
+    return hash;
+  }
 
-    public boolean isFlagModificaCuotas() {
-        return flagModificaCuotas;
+  @Override
+  public boolean equals(Object object) {
+    // TODO: Warning - this method won't work in the case the id fields are not set
+    if (!(object instanceof TbContratoSuministroPendiente)) {
+      return false;
     }
+    TbContratoSuministroPendiente other = (TbContratoSuministroPendiente) object;
+    if ((this.idCorrNumContratoPendiente == null && other.idCorrNumContratoPendiente != null)
+        || (this.idCorrNumContratoPendiente != null
+            && !this.idCorrNumContratoPendiente.equals(other.idCorrNumContratoPendiente))) {
+      return false;
+    }
+    return true;
+  }
 
-    public void setFlagModificaCuotas(boolean flagModificaCuotas) {
-        this.flagModificaCuotas = flagModificaCuotas;
-    }
+  public boolean isFlagModificaCuotas() {
+    return flagModificaCuotas;
+  }
 
-    public boolean isFlagModificaInicial() {
-        return flagModificaInicial;
-    }
+  public void setFlagModificaCuotas(boolean flagModificaCuotas) {
+    this.flagModificaCuotas = flagModificaCuotas;
+  }
 
-    public void setFlagModificaInicial(boolean flagModificaInicial) {
-        this.flagModificaInicial = flagModificaInicial;
-    }
+  public boolean isFlagModificaInicial() {
+    return flagModificaInicial;
+  }
 
-    public TbOficioRpta getTbOficioRpta() {
-        return tbOficioRpta;
-    }
+  public void setFlagModificaInicial(boolean flagModificaInicial) {
+    this.flagModificaInicial = flagModificaInicial;
+  }
 
-    public void setTbOficioRpta(TbOficioRpta tbOficioRpta) {
-        this.tbOficioRpta = tbOficioRpta;
-    }
+  public TbOficioRpta getTbOficioRpta() {
+    return tbOficioRpta;
+  }
 
-    public Long getOficioNumLocal() {
-        return oficioNumLocal;
-    }
+  public void setTbOficioRpta(TbOficioRpta tbOficioRpta) {
+    this.tbOficioRpta = tbOficioRpta;
+  }
 
-    public void setOficioNumLocal(Long oficioNumLocal) {
-        this.oficioNumLocal = oficioNumLocal;
-    }
+  public Long getOficioNumLocal() {
+    return oficioNumLocal;
+  }
 
-    public Long getNumInscripcionOld() {
-        return numInscripcionOld;
-    }
+  public void setOficioNumLocal(Long oficioNumLocal) {
+    this.oficioNumLocal = oficioNumLocal;
+  }
 
-    public void setNumInscripcionOld(Long numInscripcionOld) {
-        this.numInscripcionOld = numInscripcionOld;
-    }
+  public Long getNumInscripcionOld() {
+    return numInscripcionOld;
+  }
 
-    public String getObservacion() {
-        return observacion;
-    }
+  public void setNumInscripcionOld(Long numInscripcionOld) {
+    this.numInscripcionOld = numInscripcionOld;
+  }
 
-    public void setObservacion(String observacion) {
-        this.observacion = observacion;
-    }
+  public String getObservacion() {
+    return observacion;
+  }
 
-    @Override
-    public String toString() {
-        return "TbContratoSuministroPendiente{" + "idCorrNumContratoPendiente=" + idCorrNumContratoPendiente + ", fechaInicio=" + fechaInicio + ", fechaFin=" + fechaFin + ", numSolicitud=" + numSolicitud + ", idTipoServicioT=" + idTipoServicioT + ", idDiametroConexionT=" + idDiametroConexionT + ", idTipoDuracionContratoT=" + idTipoDuracionContratoT + ", numMeses=" + numMeses + ", flagPtoAgua=" + flagPtoAgua + ", cantUnidadUso=" + cantUnidadUso + ", unidadesUso=" + unidadesUso + ", idFormaPagoT=" + idFormaPagoT + ", monto=" + monto + ", plazo=" + plazo + ", cuotaMensual=" + cuotaMensual + ", numCuotas=" + numCuotas + ", interes=" + interes + ", fondoGarantia=" + fondoGarantia + ", penalidad=" + penalidad + ", idCategoria=" + idCategoria + ", idDiametroDesagueT=" + idDiametroDesagueT + ", numInscripcion=" + numInscripcion + ", flagModificaCuotas=" + flagModificaCuotas + ", numInscripcionOld=" + numInscripcionOld + ", observacion=" + observacion + ", tbOficioRpta=" + tbOficioRpta + ", oficioNumLocal=" + oficioNumLocal + ", flagModificaInicial=" + flagModificaInicial + '}';
-    }
+  public void setObservacion(String observacion) {
+    this.observacion = observacion;
+  }
 
-    @Override
-    public Object clone() throws CloneNotSupportedException {
-        return super.clone(); //To change body of generated methods, choose Tools | Templates.
-    }
-    
+  @Override
+  public String toString() {
+    return "TbContratoSuministroPendiente{" + "idCorrNumContratoPendiente="
+        + idCorrNumContratoPendiente + ", fechaInicio=" + fechaInicio + ", fechaFin=" + fechaFin
+        + ", numSolicitud=" + numSolicitud + ", idTipoServicioT=" + idTipoServicioT
+        + ", idDiametroConexionT=" + idDiametroConexionT + ", idTipoDuracionContratoT="
+        + idTipoDuracionContratoT + ", numMeses=" + numMeses + ", flagPtoAgua=" + flagPtoAgua
+        + ", cantUnidadUso=" + cantUnidadUso + ", unidadesUso=" + unidadesUso + ", idFormaPagoT="
+        + idFormaPagoT + ", monto=" + monto + ", plazo=" + plazo + ", cuotaMensual=" + cuotaMensual
+        + ", numCuotas=" + numCuotas + ", interes=" + interes + ", fondoGarantia=" + fondoGarantia
+        + ", penalidad=" + penalidad + ", idCategoria=" + idCategoria + ", idDiametroDesagueT="
+        + idDiametroDesagueT + ", numInscripcion=" + numInscripcion + ", flagModificaCuotas="
+        + flagModificaCuotas + ", numInscripcionOld=" + numInscripcionOld + ", observacion="
+        + observacion + ", tbOficioRpta=" + tbOficioRpta + ", oficioNumLocal=" + oficioNumLocal
+        + ", flagModificaInicial=" + flagModificaInicial + '}';
+  }
+
+  @Override
+  public Object clone() throws CloneNotSupportedException {
+    return super.clone(); // To change body of generated methods, choose Tools | Templates.
+  }
+
 }

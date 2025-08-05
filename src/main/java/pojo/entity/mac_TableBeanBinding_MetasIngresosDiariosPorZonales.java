@@ -17,7 +17,7 @@ import jakarta.persistence.SqlResultSetMapping;
 @Entity
 @NamedNativeQuery(
     name = "mac_TableBeanBinding_MetasIngresosDiariosPorZonales.getMetasIngresosDiariosPorZonales",
-    query = "select * from sp_ofin_consultar_metas_ingresos_diarios_x_zonales(?,?)",
+    query = "select * from sp_ofin_consultar_metas_ingresos_diarios_x_zonales(:anio,:mes)",
     resultSetMapping = "mappingMac_MetasIngresosDiariosPorZonales")
 @SqlResultSetMapping(name = "mappingMac_MetasIngresosDiariosPorZonales",
     entities = {

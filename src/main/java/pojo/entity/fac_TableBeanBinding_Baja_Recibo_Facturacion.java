@@ -23,15 +23,15 @@ import jakarta.persistence.TemporalType;
 @Entity
 @NamedNativeQueries({
     @NamedNativeQuery(name = "fac_TableBeanBinding_Baja_Recibo_Facturacion.bajarRecibos",
-        query = "select * from a_cmop_baja_recibos_sector(?,?,?,?,?,?);",
+        query = "select * from a_cmop_baja_recibos_sector(:anio,:mes,:id_provincia,:id_distrito,:id_ciclo,:idSector);",
         resultSetMapping = "mapping_BajaReciboFacturacion"),
     @NamedNativeQuery(
         name = "fac_TableBeanBinding_Baja_Recibo_Facturacion.bajarRecibosPeriodoSuministro",
-        query = "select * from a_cmop_baja_recibos_periodo_suministros(?,?,?);",
+        query = "select * from a_cmop_baja_recibos_periodo_suministros(:anio,:mes,:suministros);",
         resultSetMapping = "mapping_BajaReciboFacturacion"),
     @NamedNativeQuery(
         name = "fac_TableBeanBinding_Baja_Recibo_Facturacion.bajarRecibosEspecialPeriodoSuministro",
-        query = "select * from a_cmop_baja_recibos_especial_suministros(?,?,?);",
+        query = "select * from a_cmop_baja_recibos_especial_suministros(:anio,:mes,:suministros);",
         resultSetMapping = "mapping_BajaReciboFacturacion")})
 @SqlResultSetMapping(name = "mapping_BajaReciboFacturacion", entities = {@EntityResult(
     entityClass = fac_TableBeanBinding_Baja_Recibo_Facturacion.class,

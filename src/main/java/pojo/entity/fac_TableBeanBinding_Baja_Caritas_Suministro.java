@@ -18,15 +18,15 @@ import pojo.fac_TableBeanBinding_Baja_Caritas_SuministroPK;
 @Entity
 @NamedNativeQueries({@NamedNativeQuery(
     name = "fac_TableBeanBinding_Baja_Caritas_Suministro.bajarCaritasSuministroSector",
-    query = "select * from a_cmop_baja_caritas_suministro_sector(?,?,?,?,?,?) offset ? limit ?;",
+    query = "select * from a_cmop_baja_caritas_suministro_sector(:anio,:mes,:id_provincia,:id_distrito,:id_ciclo,:idSector) offset :offset limit :limit;",
     resultSetMapping = "mappingCaritasSuministro"),
     @NamedNativeQuery(
         name = "fac_TableBeanBinding_Baja_Caritas_Suministro.bajarCaritasSuministroDirecto",
-        query = "select * from a_cmop_baja_caritas_suministro_sector(?,?,?,?,?,?);",
+        query = "select * from a_cmop_baja_caritas_suministro_sector(:anio,:mes,:id_provincia,:id_distrito,:id_ciclo,:idSector);",
         resultSetMapping = "mappingCaritasSuministro"),
     @NamedNativeQuery(
         name = "fac_TableBeanBinding_Baja_Caritas_Suministro.bajarCaritasSuministroIndividual",
-        query = "select * from a_cmop_baja_caritas_suministro_individual(?,?,?);",
+        query = "select * from a_cmop_baja_caritas_suministro_individual(:anio,:mes,:suministros);",
         resultSetMapping = "mappingCaritasSuministro")})
 @SqlResultSetMapping(name = "mappingCaritasSuministro",
     entities = {@EntityResult(entityClass = fac_TableBeanBinding_Baja_Caritas_Suministro.class,

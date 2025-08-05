@@ -16,11 +16,11 @@ import pojo.Mac_TableBeanBinding_Detalle_Recibos_x_SuministroPK;
 @NamedNativeQueries({
     @NamedNativeQuery(
         name = "mac_TableBeanBinding_Detalle_Recibos_x_Suministro.getDetalleRecibosSumin",
-        query = "select * from sp_mac_rep_recibo_detalle_facturacion(?)",
+        query = "select * from sp_mac_rep_recibo_detalle_facturacion(:id_corr_recfac)",
         resultSetMapping = "mappingMac_DetalleRecibosSumin"),
     @NamedNativeQuery(
         name = "mac_TableBeanBinding_Detalle_Recibos_x_Suministro.getDetalleNotaSumin",
-        query = "select * from sp_mac_rep_recibo_detalle_nota(?)",
+        query = "select * from sp_mac_rep_recibo_detalle_nota(:id_corrTbNota)",
         resultSetMapping = "mappingMac_DetalleRecibosSumin"),})
 @SqlResultSetMapping(name = "mappingMac_DetalleRecibosSumin", entities = {@EntityResult(
     entityClass = mac_TableBeanBinding_Detalle_Recibos_x_Suministro.class,

@@ -1,6 +1,5 @@
 /*
- * To change this template, choose Tools | Templates
- * and open the template in the editor.
+ * To change this template, choose Tools | Templates and open the template in the editor.
  */
 package comercial.entity;
 
@@ -37,17 +36,28 @@ import javax.xml.bind.annotation.XmlTransient;
 @Table(name = "tb_cliente")
 @XmlRootElement
 @NamedQueries({@NamedQuery(name = "TbCliente.findAll", query = "SELECT t FROM TbCliente t"),
-    @NamedQuery(name = "TbCliente.findByIdTipoDocumentoT", query = "SELECT t FROM TbCliente t WHERE t.tbClientePK.idTipoDocumentoT = :idTipoDocumentoT"),
-    @NamedQuery(name = "TbCliente.findByIdCliente", query = "SELECT t FROM TbCliente t WHERE t.tbClientePK.idCliente = :idCliente"),
-    @NamedQuery(name = "TbCliente.findByApellidoPaterno", query = "SELECT t FROM TbCliente t WHERE t.apellidoPaterno = :apellidoPaterno"),
-    @NamedQuery(name = "TbCliente.findByApellidoMaterno", query = "SELECT t FROM TbCliente t WHERE t.apellidoMaterno = :apellidoMaterno"),
-    @NamedQuery(name = "TbCliente.findByNombreCliente", query = "SELECT t FROM TbCliente t WHERE t.nombreCliente = :nombreCliente"),
-    @NamedQuery(name = "TbCliente.findByEmailCliente", query = "SELECT t FROM TbCliente t WHERE t.emailCliente = :emailCliente"),
-    @NamedQuery(name = "TbCliente.findByTelefonoCliente", query = "SELECT t FROM TbCliente t WHERE t.telefonoCliente = :telefonoCliente"),
-    @NamedQuery(name = "TbCliente.findByCelularCliente", query = "SELECT t FROM TbCliente t WHERE t.celularCliente = :celularCliente"),
-    @NamedQuery(name = "TbCliente.findByFlagDescuentoPlanilla", query = "SELECT t FROM TbCliente t WHERE t.flagDescuentoPlanilla = :flagDescuentoPlanilla"),
-    @NamedQuery(name = "TbCliente.findByRecibirEnCorreo", query = "SELECT t FROM TbCliente t WHERE t.recibirEnCorreo = :recibirEnCorreo"),
-    @NamedQuery(name = "TbCliente.findByObservacion", query = "SELECT t FROM TbCliente t WHERE t.recibirEnCorreo = :recibirEnCorreo")})
+    @NamedQuery(name = "TbCliente.findByIdTipoDocumentoT",
+        query = "SELECT t FROM TbCliente t WHERE t.tbClientePK.idTipoDocumentoT = :idTipoDocumentoT"),
+    @NamedQuery(name = "TbCliente.findByIdCliente",
+        query = "SELECT t FROM TbCliente t WHERE t.tbClientePK.idCliente = :idCliente"),
+    @NamedQuery(name = "TbCliente.findByApellidoPaterno",
+        query = "SELECT t FROM TbCliente t WHERE t.apellidoPaterno = :apellidoPaterno"),
+    @NamedQuery(name = "TbCliente.findByApellidoMaterno",
+        query = "SELECT t FROM TbCliente t WHERE t.apellidoMaterno = :apellidoMaterno"),
+    @NamedQuery(name = "TbCliente.findByNombreCliente",
+        query = "SELECT t FROM TbCliente t WHERE t.nombreCliente = :nombreCliente"),
+    @NamedQuery(name = "TbCliente.findByEmailCliente",
+        query = "SELECT t FROM TbCliente t WHERE t.emailCliente = :emailCliente"),
+    @NamedQuery(name = "TbCliente.findByTelefonoCliente",
+        query = "SELECT t FROM TbCliente t WHERE t.telefonoCliente = :telefonoCliente"),
+    @NamedQuery(name = "TbCliente.findByCelularCliente",
+        query = "SELECT t FROM TbCliente t WHERE t.celularCliente = :celularCliente"),
+    @NamedQuery(name = "TbCliente.findByFlagDescuentoPlanilla",
+        query = "SELECT t FROM TbCliente t WHERE t.flagDescuentoPlanilla = :flagDescuentoPlanilla"),
+    @NamedQuery(name = "TbCliente.findByRecibirEnCorreo",
+        query = "SELECT t FROM TbCliente t WHERE t.recibirEnCorreo = :recibirEnCorreo"),
+    @NamedQuery(name = "TbCliente.findByObservacion",
+        query = "SELECT t FROM TbCliente t WHERE t.recibirEnCorreo = :recibirEnCorreo")})
 public class TbCliente implements Serializable {
 
   private static final long serialVersionUID = 1L;
@@ -94,8 +104,10 @@ public class TbCliente implements Serializable {
   @Column(name = "nombre_usuario_registro")
   private String nombreUsuarioRegistro;
   @Column(name = "id_corr_cliente")
-  //@GeneratedValue(strategy = GenerationType.SEQUENCE, generator = "myGeneradorTbClienteIdCorrCliente")
-  //@SequenceGenerator(name = "myGeneradorTbClienteIdCorrCliente", sequenceName = "tb_cliente_id_corr_cliente_seq", allocationSize = 1)
+  // @GeneratedValue(strategy = GenerationType.SEQUENCE, generator =
+  // "myGeneradorTbClienteIdCorrCliente")
+  // @SequenceGenerator(name = "myGeneradorTbClienteIdCorrCliente", sequenceName =
+  // "tb_cliente_id_corr_cliente_seq", allocationSize = 1)
   private Long idCorrCliente;
   @Column(name = "fecha_actualizacion")
   @Temporal(TemporalType.TIMESTAMP)
@@ -116,8 +128,7 @@ public class TbCliente implements Serializable {
   private Boolean flagActualizadoPorOv;
 
 
-  public TbCliente() {
-  }
+  public TbCliente() {}
 
   public TbCliente(TbClientePK tbClientePK) {
     this.tbClientePK = tbClientePK;
@@ -274,8 +285,8 @@ public class TbCliente implements Serializable {
       return false;
     }
     TbCliente other = (TbCliente) object;
-    if ((this.tbClientePK == null && other.tbClientePK != null) || (this.tbClientePK != null
-        && !this.tbClientePK.equals(other.tbClientePK))) {
+    if ((this.tbClientePK == null && other.tbClientePK != null)
+        || (this.tbClientePK != null && !this.tbClientePK.equals(other.tbClientePK))) {
       return false;
     }
     return true;

@@ -1,6 +1,5 @@
 /*
- * To change this template, choose Tools | Templates
- * and open the template in the editor.
+ * To change this template, choose Tools | Templates and open the template in the editor.
  */
 package comercial.entity;
 
@@ -24,146 +23,156 @@ import javax.xml.bind.annotation.XmlRootElement;
 @Table(name = "tb_asientos_interface")
 @XmlRootElement
 @NamedQueries({
-    @NamedQuery(name = "TbAsientosInterface.findAll", query = "SELECT t FROM TbAsientosInterface t"),
-    @NamedQuery(name = "TbAsientosInterface.findByIdConcepto", query = "SELECT t FROM TbAsientosInterface t WHERE t.tbAsientosInterfacePK.idConcepto = :idConcepto"),
-    @NamedQuery(name = "TbAsientosInterface.findByIdMomento", query = "SELECT t FROM TbAsientosInterface t WHERE t.tbAsientosInterfacePK.idMomento = :idMomento"),
-    @NamedQuery(name = "TbAsientosInterface.findByNroCuentaDebe", query = "SELECT t FROM TbAsientosInterface t WHERE t.nroCuentaDebe = :nroCuentaDebe"),
-    @NamedQuery(name = "TbAsientosInterface.findByNroCuentaHaber", query = "SELECT t FROM TbAsientosInterface t WHERE t.nroCuentaHaber = :nroCuentaHaber")})
+    @NamedQuery(name = "TbAsientosInterface.findAll",
+        query = "SELECT t FROM TbAsientosInterface t"),
+    @NamedQuery(name = "TbAsientosInterface.findByIdConcepto",
+        query = "SELECT t FROM TbAsientosInterface t WHERE t.tbAsientosInterfacePK.idConcepto = :idConcepto"),
+    @NamedQuery(name = "TbAsientosInterface.findByIdMomento",
+        query = "SELECT t FROM TbAsientosInterface t WHERE t.tbAsientosInterfacePK.idMomento = :idMomento"),
+    @NamedQuery(name = "TbAsientosInterface.findByNroCuentaDebe",
+        query = "SELECT t FROM TbAsientosInterface t WHERE t.nroCuentaDebe = :nroCuentaDebe"),
+    @NamedQuery(name = "TbAsientosInterface.findByNroCuentaHaber",
+        query = "SELECT t FROM TbAsientosInterface t WHERE t.nroCuentaHaber = :nroCuentaHaber")})
 public class TbAsientosInterface implements Serializable {
-    private static final long serialVersionUID = 1L;
-    @EmbeddedId
-    protected TbAsientosInterfacePK tbAsientosInterfacePK;
-    @Basic(optional = false)
-    @Column(name = "nro_cuenta_debe")
-    private String nroCuentaDebe;
-    @Basic(optional = false)
-    @Column(name = "nro_cuenta_haber")
-    private String nroCuentaHaber;
-    @Column(name = "reclasificacion_cuenta_debe")
-    private String reclasificacionCuentaDebe;
-    @Column(name = "reclasificacion_cuenta_haber")
-    private String reclasificacionCuentaHaber;
-    @Column(name = "id_grupo_flujo_caja_t")
-    private String idGrupoFlujoCajaT;
-    @Column(name = "reclasificacion_anio_anterior")
-    private String reclasificacionAnioAnterior;
-    @Column(name = "id_usuario")
-    private String idUsuario;
-    @JoinColumn(name="id_concepto", referencedColumnName="id_concepto", insertable = false, updatable = false)
-    @ManyToOne(optional=false)
-    private TbConceptos tbConceptos;
+  private static final long serialVersionUID = 1L;
+  @EmbeddedId
+  protected TbAsientosInterfacePK tbAsientosInterfacePK;
+  @Basic(optional = false)
+  @Column(name = "nro_cuenta_debe")
+  private String nroCuentaDebe;
+  @Basic(optional = false)
+  @Column(name = "nro_cuenta_haber")
+  private String nroCuentaHaber;
+  @Column(name = "reclasificacion_cuenta_debe")
+  private String reclasificacionCuentaDebe;
+  @Column(name = "reclasificacion_cuenta_haber")
+  private String reclasificacionCuentaHaber;
+  @Column(name = "id_grupo_flujo_caja_t")
+  private String idGrupoFlujoCajaT;
+  @Column(name = "reclasificacion_anio_anterior")
+  private String reclasificacionAnioAnterior;
+  @Column(name = "id_usuario")
+  private String idUsuario;
+  @JoinColumn(name = "id_concepto", referencedColumnName = "id_concepto", insertable = false,
+      updatable = false)
+  @ManyToOne(optional = false)
+  private TbConceptos tbConceptos;
 
-    public TbAsientosInterface() {
-    }
+  public TbAsientosInterface() {}
 
-    public TbAsientosInterface(TbAsientosInterfacePK tbAsientosInterfacePK) {
-        this.tbAsientosInterfacePK = tbAsientosInterfacePK;
-    }
+  public TbAsientosInterface(TbAsientosInterfacePK tbAsientosInterfacePK) {
+    this.tbAsientosInterfacePK = tbAsientosInterfacePK;
+  }
 
-    public TbAsientosInterface(TbAsientosInterfacePK tbAsientosInterfacePK, String nroCuentaDebe, String nroCuentaHaber) {
-        this.tbAsientosInterfacePK = tbAsientosInterfacePK;
-        this.nroCuentaDebe = nroCuentaDebe;
-        this.nroCuentaHaber = nroCuentaHaber;
-    }
+  public TbAsientosInterface(TbAsientosInterfacePK tbAsientosInterfacePK, String nroCuentaDebe,
+      String nroCuentaHaber) {
+    this.tbAsientosInterfacePK = tbAsientosInterfacePK;
+    this.nroCuentaDebe = nroCuentaDebe;
+    this.nroCuentaHaber = nroCuentaHaber;
+  }
 
-    public TbAsientosInterface(long idConcepto, int idMomento) {
-        this.tbAsientosInterfacePK = new TbAsientosInterfacePK(idConcepto, idMomento);
-    }
+  public TbAsientosInterface(long idConcepto, int idMomento) {
+    this.tbAsientosInterfacePK = new TbAsientosInterfacePK(idConcepto, idMomento);
+  }
 
-    public TbAsientosInterfacePK getTbAsientosInterfacePK() {
-        return tbAsientosInterfacePK;
-    }
+  public TbAsientosInterfacePK getTbAsientosInterfacePK() {
+    return tbAsientosInterfacePK;
+  }
 
-    public void setTbAsientosInterfacePK(TbAsientosInterfacePK tbAsientosInterfacePK) {
-        this.tbAsientosInterfacePK = tbAsientosInterfacePK;
-    }
+  public void setTbAsientosInterfacePK(TbAsientosInterfacePK tbAsientosInterfacePK) {
+    this.tbAsientosInterfacePK = tbAsientosInterfacePK;
+  }
 
-    public String getNroCuentaDebe() {
-        return nroCuentaDebe;
-    }
+  public String getNroCuentaDebe() {
+    return nroCuentaDebe;
+  }
 
-    public void setNroCuentaDebe(String nroCuentaDebe) {
-        this.nroCuentaDebe = nroCuentaDebe;
-    }
+  public void setNroCuentaDebe(String nroCuentaDebe) {
+    this.nroCuentaDebe = nroCuentaDebe;
+  }
 
-    public String getNroCuentaHaber() {
-        return nroCuentaHaber;
-    }
+  public String getNroCuentaHaber() {
+    return nroCuentaHaber;
+  }
 
-    public void setNroCuentaHaber(String nroCuentaHaber) {
-        this.nroCuentaHaber = nroCuentaHaber;
-    }
-    
-    public String getReclasificacionCuentaDebe() {
-        return reclasificacionCuentaDebe;
-    }
+  public void setNroCuentaHaber(String nroCuentaHaber) {
+    this.nroCuentaHaber = nroCuentaHaber;
+  }
 
-    public void setReclasificacionCuentaDebe(String reclasificacionCuentaDebe) {
-        this.reclasificacionCuentaDebe = reclasificacionCuentaDebe;
-    }
+  public String getReclasificacionCuentaDebe() {
+    return reclasificacionCuentaDebe;
+  }
 
-    public String getReclasificacionCuentaHaber() {
-        return reclasificacionCuentaHaber;
-    }
+  public void setReclasificacionCuentaDebe(String reclasificacionCuentaDebe) {
+    this.reclasificacionCuentaDebe = reclasificacionCuentaDebe;
+  }
 
-    public void setReclasificacionCuentaHaber(String reclasificacionCuentaHaber) {
-        this.reclasificacionCuentaHaber = reclasificacionCuentaHaber;
-    }
-    public String getIdGrupoFlujoCajaT() {
-        return idGrupoFlujoCajaT;
-    }
+  public String getReclasificacionCuentaHaber() {
+    return reclasificacionCuentaHaber;
+  }
 
-    public void setIdGrupoFlujoCajaT(String idGrupoFlujoCajaT) {
-        this.idGrupoFlujoCajaT = idGrupoFlujoCajaT;
-    }
+  public void setReclasificacionCuentaHaber(String reclasificacionCuentaHaber) {
+    this.reclasificacionCuentaHaber = reclasificacionCuentaHaber;
+  }
 
-    public String getReclasificacionAnioAnterior() {
-        return reclasificacionAnioAnterior;
-    }
+  public String getIdGrupoFlujoCajaT() {
+    return idGrupoFlujoCajaT;
+  }
 
-    public void setReclasificacionAnioAnterior(String reclasificacionAnioAnterior) {
-        this.reclasificacionAnioAnterior = reclasificacionAnioAnterior;
-    }
-    
-    public String getIdUsuario() {
-        return idUsuario;
-    }
+  public void setIdGrupoFlujoCajaT(String idGrupoFlujoCajaT) {
+    this.idGrupoFlujoCajaT = idGrupoFlujoCajaT;
+  }
 
-    public void setIdUsuario(String idUsuario) {
-        this.idUsuario = idUsuario;
-    }
-    
-    public TbConceptos getTbConceptos() {
-        return tbConceptos;
-    }
+  public String getReclasificacionAnioAnterior() {
+    return reclasificacionAnioAnterior;
+  }
 
-    public void setTbConceptos(TbConceptos tbConceptos) {
-        this.tbConceptos = tbConceptos;
-    }
-    
-    @Override
-    public int hashCode() {
-        int hash = 0;
-        hash += (tbAsientosInterfacePK != null ? tbAsientosInterfacePK.hashCode() : 0);
-        return hash;
-    }
+  public void setReclasificacionAnioAnterior(String reclasificacionAnioAnterior) {
+    this.reclasificacionAnioAnterior = reclasificacionAnioAnterior;
+  }
 
-    @Override
-    public boolean equals(Object object) {
-        // TODO: Warning - this method won't work in the case the id fields are not set
-        if (!(object instanceof TbAsientosInterface)) {
-            return false;
-        }
-        TbAsientosInterface other = (TbAsientosInterface) object;
-        if ((this.tbAsientosInterfacePK == null && other.tbAsientosInterfacePK != null) || (this.tbAsientosInterfacePK != null && !this.tbAsientosInterfacePK.equals(other.tbAsientosInterfacePK))) {
-            return false;
-        }
-        return true;
-    }
+  public String getIdUsuario() {
+    return idUsuario;
+  }
 
-    @Override
-    public String toString() {
-        return "comercial.entity.TbAsientosInterface[ tbAsientosInterfacePK=" + tbAsientosInterfacePK + " ]";
+  public void setIdUsuario(String idUsuario) {
+    this.idUsuario = idUsuario;
+  }
+
+  public TbConceptos getTbConceptos() {
+    return tbConceptos;
+  }
+
+  public void setTbConceptos(TbConceptos tbConceptos) {
+    this.tbConceptos = tbConceptos;
+  }
+
+  @Override
+  public int hashCode() {
+    int hash = 0;
+    hash += (tbAsientosInterfacePK != null ? tbAsientosInterfacePK.hashCode() : 0);
+    return hash;
+  }
+
+  @Override
+  public boolean equals(Object object) {
+    // TODO: Warning - this method won't work in the case the id fields are not set
+    if (!(object instanceof TbAsientosInterface)) {
+      return false;
     }
-    
+    TbAsientosInterface other = (TbAsientosInterface) object;
+    if ((this.tbAsientosInterfacePK == null && other.tbAsientosInterfacePK != null)
+        || (this.tbAsientosInterfacePK != null
+            && !this.tbAsientosInterfacePK.equals(other.tbAsientosInterfacePK))) {
+      return false;
+    }
+    return true;
+  }
+
+  @Override
+  public String toString() {
+    return "comercial.entity.TbAsientosInterface[ tbAsientosInterfacePK=" + tbAsientosInterfacePK
+        + " ]";
+  }
+
 }

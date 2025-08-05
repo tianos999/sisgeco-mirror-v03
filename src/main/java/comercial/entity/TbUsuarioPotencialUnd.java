@@ -1,7 +1,6 @@
 /*
- * To change this license header, choose License Headers in Project Properties.
- * To change this template file, choose Tools | Templates
- * and open the template in the editor.
+ * To change this license header, choose License Headers in Project Properties. To change this
+ * template file, choose Tools | Templates and open the template in the editor.
  */
 package comercial.entity;
 
@@ -35,356 +34,389 @@ import javax.xml.bind.annotation.XmlTransient;
 @Table(name = "tb_usuario_potencial_und")
 @XmlRootElement
 @NamedQueries({
-    @NamedQuery(name = "TbUsuarioPotencialUnd.findAll", query = "SELECT t FROM TbUsuarioPotencialUnd t"),
-    @NamedQuery(name = "TbUsuarioPotencialUnd.findByIdCorrUsuarioPotencialUnd", query = "SELECT t FROM TbUsuarioPotencialUnd t WHERE t.idCorrUsuarioPotencialUnd = :idCorrUsuarioPotencialUnd"),
-    @NamedQuery(name = "TbUsuarioPotencialUnd.findByZonal", query = "SELECT t FROM TbUsuarioPotencialUnd t WHERE t.zonal = :zonal"),
-    @NamedQuery(name = "TbUsuarioPotencialUnd.findByLocalidad", query = "SELECT t FROM TbUsuarioPotencialUnd t WHERE t.localidad = :localidad"),
-    @NamedQuery(name = "TbUsuarioPotencialUnd.findByIdProvincia", query = "SELECT t FROM TbUsuarioPotencialUnd t WHERE t.idProvincia = :idProvincia"),
-    @NamedQuery(name = "TbUsuarioPotencialUnd.findByIdDistrito", query = "SELECT t FROM TbUsuarioPotencialUnd t WHERE t.idDistrito = :idDistrito"),
-    @NamedQuery(name = "TbUsuarioPotencialUnd.findByProvincia", query = "SELECT t FROM TbUsuarioPotencialUnd t WHERE t.provincia = :provincia"),
-    @NamedQuery(name = "TbUsuarioPotencialUnd.findByDistrito", query = "SELECT t FROM TbUsuarioPotencialUnd t WHERE t.distrito = :distrito"),
-    @NamedQuery(name = "TbUsuarioPotencialUnd.findByNumInscripcion", query = "SELECT t FROM TbUsuarioPotencialUnd t WHERE t.numInscripcion = :numInscripcion"),
-    @NamedQuery(name = "TbUsuarioPotencialUnd.findByNumUnidadUso", query = "SELECT t FROM TbUsuarioPotencialUnd t WHERE t.numUnidadUso = :numUnidadUso"),
-    @NamedQuery(name = "TbUsuarioPotencialUnd.findByProrrateo", query = "SELECT t FROM TbUsuarioPotencialUnd t WHERE t.prorrateo = :prorrateo"),
-    @NamedQuery(name = "TbUsuarioPotencialUnd.findByIdCategoria", query = "SELECT t FROM TbUsuarioPotencialUnd t WHERE t.idCategoria = :idCategoria"),
-    @NamedQuery(name = "TbUsuarioPotencialUnd.findByDescripcionCategoria", query = "SELECT t FROM TbUsuarioPotencialUnd t WHERE t.descripcionCategoria = :descripcionCategoria"),
-    @NamedQuery(name = "TbUsuarioPotencialUnd.findByCodCiiu", query = "SELECT t FROM TbUsuarioPotencialUnd t WHERE t.codCiiu = :codCiiu"),
-    @NamedQuery(name = "TbUsuarioPotencialUnd.findByDescripcionCiiu", query = "SELECT t FROM TbUsuarioPotencialUnd t WHERE t.descripcionCiiu = :descripcionCiiu"),
-    @NamedQuery(name = "TbUsuarioPotencialUnd.findBySituacionAgua", query = "SELECT t FROM TbUsuarioPotencialUnd t WHERE t.situacionAgua = :situacionAgua"),
-    @NamedQuery(name = "TbUsuarioPotencialUnd.findBySituacionDesague", query = "SELECT t FROM TbUsuarioPotencialUnd t WHERE t.situacionDesague = :situacionDesague"),
-    @NamedQuery(name = "TbUsuarioPotencialUnd.findByNombreComercial", query = "SELECT t FROM TbUsuarioPotencialUnd t WHERE t.nombreComercial = :nombreComercial"),
-    @NamedQuery(name = "TbUsuarioPotencialUnd.findByTipoNegocio", query = "SELECT t FROM TbUsuarioPotencialUnd t WHERE t.tipoNegocio = :tipoNegocio"),
-    @NamedQuery(name = "TbUsuarioPotencialUnd.findByVolumenPromedio", query = "SELECT t FROM TbUsuarioPotencialUnd t WHERE t.volumenPromedio = :volumenPromedio"),
-    @NamedQuery(name = "TbUsuarioPotencialUnd.findByFechaRegistro", query = "SELECT t FROM TbUsuarioPotencialUnd t WHERE t.fechaRegistro = :fechaRegistro"),
-    @NamedQuery(name = "TbUsuarioPotencialUnd.findByIdEstadoUsuaPotencialT", query = "SELECT t FROM TbUsuarioPotencialUnd t WHERE t.idEstadoUsuaPotencialT = :idEstadoUsuaPotencialT"),
-    @NamedQuery(name = "TbUsuarioPotencialUnd.findByIdUsuarioRegistro", query = "SELECT t FROM TbUsuarioPotencialUnd t WHERE t.idUsuarioRegistro = :idUsuarioRegistro")})
+    @NamedQuery(name = "TbUsuarioPotencialUnd.findAll",
+        query = "SELECT t FROM TbUsuarioPotencialUnd t"),
+    @NamedQuery(name = "TbUsuarioPotencialUnd.findByIdCorrUsuarioPotencialUnd",
+        query = "SELECT t FROM TbUsuarioPotencialUnd t WHERE t.idCorrUsuarioPotencialUnd = :idCorrUsuarioPotencialUnd"),
+    @NamedQuery(name = "TbUsuarioPotencialUnd.findByZonal",
+        query = "SELECT t FROM TbUsuarioPotencialUnd t WHERE t.zonal = :zonal"),
+    @NamedQuery(name = "TbUsuarioPotencialUnd.findByLocalidad",
+        query = "SELECT t FROM TbUsuarioPotencialUnd t WHERE t.localidad = :localidad"),
+    @NamedQuery(name = "TbUsuarioPotencialUnd.findByIdProvincia",
+        query = "SELECT t FROM TbUsuarioPotencialUnd t WHERE t.idProvincia = :idProvincia"),
+    @NamedQuery(name = "TbUsuarioPotencialUnd.findByIdDistrito",
+        query = "SELECT t FROM TbUsuarioPotencialUnd t WHERE t.idDistrito = :idDistrito"),
+    @NamedQuery(name = "TbUsuarioPotencialUnd.findByProvincia",
+        query = "SELECT t FROM TbUsuarioPotencialUnd t WHERE t.provincia = :provincia"),
+    @NamedQuery(name = "TbUsuarioPotencialUnd.findByDistrito",
+        query = "SELECT t FROM TbUsuarioPotencialUnd t WHERE t.distrito = :distrito"),
+    @NamedQuery(name = "TbUsuarioPotencialUnd.findByNumInscripcion",
+        query = "SELECT t FROM TbUsuarioPotencialUnd t WHERE t.numInscripcion = :numInscripcion"),
+    @NamedQuery(name = "TbUsuarioPotencialUnd.findByNumUnidadUso",
+        query = "SELECT t FROM TbUsuarioPotencialUnd t WHERE t.numUnidadUso = :numUnidadUso"),
+    @NamedQuery(name = "TbUsuarioPotencialUnd.findByProrrateo",
+        query = "SELECT t FROM TbUsuarioPotencialUnd t WHERE t.prorrateo = :prorrateo"),
+    @NamedQuery(name = "TbUsuarioPotencialUnd.findByIdCategoria",
+        query = "SELECT t FROM TbUsuarioPotencialUnd t WHERE t.idCategoria = :idCategoria"),
+    @NamedQuery(name = "TbUsuarioPotencialUnd.findByDescripcionCategoria",
+        query = "SELECT t FROM TbUsuarioPotencialUnd t WHERE t.descripcionCategoria = :descripcionCategoria"),
+    @NamedQuery(name = "TbUsuarioPotencialUnd.findByCodCiiu",
+        query = "SELECT t FROM TbUsuarioPotencialUnd t WHERE t.codCiiu = :codCiiu"),
+    @NamedQuery(name = "TbUsuarioPotencialUnd.findByDescripcionCiiu",
+        query = "SELECT t FROM TbUsuarioPotencialUnd t WHERE t.descripcionCiiu = :descripcionCiiu"),
+    @NamedQuery(name = "TbUsuarioPotencialUnd.findBySituacionAgua",
+        query = "SELECT t FROM TbUsuarioPotencialUnd t WHERE t.situacionAgua = :situacionAgua"),
+    @NamedQuery(name = "TbUsuarioPotencialUnd.findBySituacionDesague",
+        query = "SELECT t FROM TbUsuarioPotencialUnd t WHERE t.situacionDesague = :situacionDesague"),
+    @NamedQuery(name = "TbUsuarioPotencialUnd.findByNombreComercial",
+        query = "SELECT t FROM TbUsuarioPotencialUnd t WHERE t.nombreComercial = :nombreComercial"),
+    @NamedQuery(name = "TbUsuarioPotencialUnd.findByTipoNegocio",
+        query = "SELECT t FROM TbUsuarioPotencialUnd t WHERE t.tipoNegocio = :tipoNegocio"),
+    @NamedQuery(name = "TbUsuarioPotencialUnd.findByVolumenPromedio",
+        query = "SELECT t FROM TbUsuarioPotencialUnd t WHERE t.volumenPromedio = :volumenPromedio"),
+    @NamedQuery(name = "TbUsuarioPotencialUnd.findByFechaRegistro",
+        query = "SELECT t FROM TbUsuarioPotencialUnd t WHERE t.fechaRegistro = :fechaRegistro"),
+    @NamedQuery(name = "TbUsuarioPotencialUnd.findByIdEstadoUsuaPotencialT",
+        query = "SELECT t FROM TbUsuarioPotencialUnd t WHERE t.idEstadoUsuaPotencialT = :idEstadoUsuaPotencialT"),
+    @NamedQuery(name = "TbUsuarioPotencialUnd.findByIdUsuarioRegistro",
+        query = "SELECT t FROM TbUsuarioPotencialUnd t WHERE t.idUsuarioRegistro = :idUsuarioRegistro")})
 public class TbUsuarioPotencialUnd implements Serializable {
 
-    private static final long serialVersionUID = 1L;
-    @Id
-    @Basic(optional = false)
-    @Column(name = "id_corr_usuario_potencial_und")
-    @GeneratedValue(strategy = GenerationType.SEQUENCE,generator="myGeneradorTbUsuarioPotencialUnd")
-    @SequenceGenerator(name="myGeneradorTbUsuarioPotencialUnd", sequenceName="tb_usuario_potencial_und_id_corr_usuario_potencial_und_seq",allocationSize=1)
-    private Long idCorrUsuarioPotencialUnd;
-    @Size(max = 200)
-    @Column(name = "zonal")
-    private String zonal;
-    @Size(max = 100)
-    @Column(name = "localidad")
-    private String localidad;
-    @Column(name = "id_provincia")
-    private Integer idProvincia;
-    @Column(name = "id_distrito")
-    private Integer idDistrito;
-    @Size(max = 100)
-    @Column(name = "provincia")
-    private String provincia;
-    @Size(max = 100)
-    @Column(name = "distrito")
-    private String distrito;
-    @Column(name = "num_inscripcion")
-    private Long numInscripcion;
-    @Column(name = "num_unidad_uso")
-    private Long numUnidadUso;
-    // @Max(value=?)  @Min(value=?)//if you know range of your decimal fields consider using these annotations to enforce field validation
-    @Column(name = "prorrateo")
-    private BigDecimal prorrateo;
-    @Column(name = "id_categoria")
-    private Integer idCategoria;
-    @Size(max = 100)
-    @Column(name = "descripcion_categoria")
-    private String descripcionCategoria;
-    @Size(max = 5)
-    @Column(name = "cod_ciiu")
-    private String codCiiu;
-    @Size(max = 250)
-    @Column(name = "descripcion_ciiu")
-    private String descripcionCiiu;
-    @Size(max = 100)
-    @Column(name = "situacion_agua")
-    private String situacionAgua;
-    @Size(max = 100)
-    @Column(name = "situacion_desague")
-    private String situacionDesague;
-    @Size(max = 200)
-    @Column(name = "nombre_comercial")
-    private String nombreComercial;
-    @Size(max = 150)
-    @Column(name = "tipo_negocio")
-    private String tipoNegocio;
-    @Column(name = "volumen_promedio")
-    private Integer volumenPromedio;
-    @Column(name = "id_estado_usua_potencial_t")
-    private Integer idEstadoUsuaPotencialT;
-    @Column(name = "fecha_registro")
-    @Temporal(TemporalType.TIMESTAMP)
-    private Date fechaRegistro;
-    @Size(max = 8)
-    @Column(name = "id_usuario_registro")
-    private String idUsuarioRegistro;
-    @OneToMany(mappedBy = "tbUsuarioPotencialUnd")
-    private Collection<TbAccion> tbAccionCollection;
-    @OneToMany(cascade = CascadeType.ALL, mappedBy = "tbUsuarioPotencialUnd")
-    private Collection<TbUsuarioPotencialNotificado> tbUsuarioPotencialNotificadoCollection;
-    @OneToMany(cascade = CascadeType.ALL, mappedBy = "tbUsuarioPotencialUnd")
-    private Collection<TbUsuarioPotencialInspeccionado> tbUsuarioPotencialInspeccionadoCollection;
-    @OneToMany(cascade = CascadeType.ALL, mappedBy = "tbUsuarioPotencialUnd")
-    private Collection<TbUsuarioPotencialRegistrado> tbUsuarioPotencialRegistradoCollection;
-    @OneToMany(mappedBy = "tbUsuarioPotencialUnd")
-    private Collection<TbDesagueIndustrialInspeccion> tbDesagueIndustrialInspeccionCollection;
-    
-    public TbUsuarioPotencialUnd() {
-    }
+  private static final long serialVersionUID = 1L;
+  @Id
+  @Basic(optional = false)
+  @Column(name = "id_corr_usuario_potencial_und")
+  @GeneratedValue(strategy = GenerationType.SEQUENCE,
+      generator = "myGeneradorTbUsuarioPotencialUnd")
+  @SequenceGenerator(name = "myGeneradorTbUsuarioPotencialUnd",
+      sequenceName = "tb_usuario_potencial_und_id_corr_usuario_potencial_und_seq",
+      allocationSize = 1)
+  private Long idCorrUsuarioPotencialUnd;
+  @Size(max = 200)
+  @Column(name = "zonal")
+  private String zonal;
+  @Size(max = 100)
+  @Column(name = "localidad")
+  private String localidad;
+  @Column(name = "id_provincia")
+  private Integer idProvincia;
+  @Column(name = "id_distrito")
+  private Integer idDistrito;
+  @Size(max = 100)
+  @Column(name = "provincia")
+  private String provincia;
+  @Size(max = 100)
+  @Column(name = "distrito")
+  private String distrito;
+  @Column(name = "num_inscripcion")
+  private Long numInscripcion;
+  @Column(name = "num_unidad_uso")
+  private Long numUnidadUso;
+  // @Max(value=?) @Min(value=?)//if you know range of your decimal fields consider using these
+  // annotations to enforce field validation
+  @Column(name = "prorrateo")
+  private BigDecimal prorrateo;
+  @Column(name = "id_categoria")
+  private Integer idCategoria;
+  @Size(max = 100)
+  @Column(name = "descripcion_categoria")
+  private String descripcionCategoria;
+  @Size(max = 5)
+  @Column(name = "cod_ciiu")
+  private String codCiiu;
+  @Size(max = 250)
+  @Column(name = "descripcion_ciiu")
+  private String descripcionCiiu;
+  @Size(max = 100)
+  @Column(name = "situacion_agua")
+  private String situacionAgua;
+  @Size(max = 100)
+  @Column(name = "situacion_desague")
+  private String situacionDesague;
+  @Size(max = 200)
+  @Column(name = "nombre_comercial")
+  private String nombreComercial;
+  @Size(max = 150)
+  @Column(name = "tipo_negocio")
+  private String tipoNegocio;
+  @Column(name = "volumen_promedio")
+  private Integer volumenPromedio;
+  @Column(name = "id_estado_usua_potencial_t")
+  private Integer idEstadoUsuaPotencialT;
+  @Column(name = "fecha_registro")
+  @Temporal(TemporalType.TIMESTAMP)
+  private Date fechaRegistro;
+  @Size(max = 8)
+  @Column(name = "id_usuario_registro")
+  private String idUsuarioRegistro;
+  @OneToMany(mappedBy = "tbUsuarioPotencialUnd")
+  private Collection<TbAccion> tbAccionCollection;
+  @OneToMany(cascade = CascadeType.ALL, mappedBy = "tbUsuarioPotencialUnd")
+  private Collection<TbUsuarioPotencialNotificado> tbUsuarioPotencialNotificadoCollection;
+  @OneToMany(cascade = CascadeType.ALL, mappedBy = "tbUsuarioPotencialUnd")
+  private Collection<TbUsuarioPotencialInspeccionado> tbUsuarioPotencialInspeccionadoCollection;
+  @OneToMany(cascade = CascadeType.ALL, mappedBy = "tbUsuarioPotencialUnd")
+  private Collection<TbUsuarioPotencialRegistrado> tbUsuarioPotencialRegistradoCollection;
+  @OneToMany(mappedBy = "tbUsuarioPotencialUnd")
+  private Collection<TbDesagueIndustrialInspeccion> tbDesagueIndustrialInspeccionCollection;
 
-    public TbUsuarioPotencialUnd(Long idCorrUsuarioPotencialUnd) {
-        this.idCorrUsuarioPotencialUnd = idCorrUsuarioPotencialUnd;
-    }
+  public TbUsuarioPotencialUnd() {}
 
-    public Long getIdCorrUsuarioPotencialUnd() {
-        return idCorrUsuarioPotencialUnd;
-    }
+  public TbUsuarioPotencialUnd(Long idCorrUsuarioPotencialUnd) {
+    this.idCorrUsuarioPotencialUnd = idCorrUsuarioPotencialUnd;
+  }
 
-    public void setIdCorrUsuarioPotencialUnd(Long idCorrUsuarioPotencialUnd) {
-        this.idCorrUsuarioPotencialUnd = idCorrUsuarioPotencialUnd;
-    }
+  public Long getIdCorrUsuarioPotencialUnd() {
+    return idCorrUsuarioPotencialUnd;
+  }
 
-    public String getZonal() {
-        return zonal;
-    }
+  public void setIdCorrUsuarioPotencialUnd(Long idCorrUsuarioPotencialUnd) {
+    this.idCorrUsuarioPotencialUnd = idCorrUsuarioPotencialUnd;
+  }
 
-    public void setZonal(String zonal) {
-        this.zonal = zonal;
-    }
+  public String getZonal() {
+    return zonal;
+  }
 
-    public String getLocalidad() {
-        return localidad;
-    }
+  public void setZonal(String zonal) {
+    this.zonal = zonal;
+  }
 
-    public void setLocalidad(String localidad) {
-        this.localidad = localidad;
-    }
+  public String getLocalidad() {
+    return localidad;
+  }
 
-    public Integer getIdProvincia() {
-        return idProvincia;
-    }
+  public void setLocalidad(String localidad) {
+    this.localidad = localidad;
+  }
 
-    public void setIdProvincia(Integer idProvincia) {
-        this.idProvincia = idProvincia;
-    }
+  public Integer getIdProvincia() {
+    return idProvincia;
+  }
 
-    public Integer getIdDistrito() {
-        return idDistrito;
-    }
+  public void setIdProvincia(Integer idProvincia) {
+    this.idProvincia = idProvincia;
+  }
 
-    public void setIdDistrito(Integer idDistrito) {
-        this.idDistrito = idDistrito;
-    }
+  public Integer getIdDistrito() {
+    return idDistrito;
+  }
 
-    public String getProvincia() {
-        return provincia;
-    }
+  public void setIdDistrito(Integer idDistrito) {
+    this.idDistrito = idDistrito;
+  }
 
-    public void setProvincia(String provincia) {
-        this.provincia = provincia;
-    }
+  public String getProvincia() {
+    return provincia;
+  }
 
-    public String getDistrito() {
-        return distrito;
-    }
+  public void setProvincia(String provincia) {
+    this.provincia = provincia;
+  }
 
-    public void setDistrito(String distrito) {
-        this.distrito = distrito;
-    }
+  public String getDistrito() {
+    return distrito;
+  }
 
-    public Long getNumInscripcion() {
-        return numInscripcion;
-    }
+  public void setDistrito(String distrito) {
+    this.distrito = distrito;
+  }
 
-    public void setNumInscripcion(Long numInscripcion) {
-        this.numInscripcion = numInscripcion;
-    }
+  public Long getNumInscripcion() {
+    return numInscripcion;
+  }
 
-    public Long getNumUnidadUso() {
-        return numUnidadUso;
-    }
+  public void setNumInscripcion(Long numInscripcion) {
+    this.numInscripcion = numInscripcion;
+  }
 
-    public void setNumUnidadUso(Long numUnidadUso) {
-        this.numUnidadUso = numUnidadUso;
-    }
+  public Long getNumUnidadUso() {
+    return numUnidadUso;
+  }
 
-    public BigDecimal getProrrateo() {
-        return prorrateo;
-    }
+  public void setNumUnidadUso(Long numUnidadUso) {
+    this.numUnidadUso = numUnidadUso;
+  }
 
-    public void setProrrateo(BigDecimal prorrateo) {
-        this.prorrateo = prorrateo;
-    }
+  public BigDecimal getProrrateo() {
+    return prorrateo;
+  }
 
-    public Integer getIdCategoria() {
-        return idCategoria;
-    }
+  public void setProrrateo(BigDecimal prorrateo) {
+    this.prorrateo = prorrateo;
+  }
 
-    public void setIdCategoria(Integer idCategoria) {
-        this.idCategoria = idCategoria;
-    }
+  public Integer getIdCategoria() {
+    return idCategoria;
+  }
 
-    public String getDescripcionCategoria() {
-        return descripcionCategoria;
-    }
+  public void setIdCategoria(Integer idCategoria) {
+    this.idCategoria = idCategoria;
+  }
 
-    public void setDescripcionCategoria(String descripcionCategoria) {
-        this.descripcionCategoria = descripcionCategoria;
-    }
+  public String getDescripcionCategoria() {
+    return descripcionCategoria;
+  }
 
-    public String getCodCiiu() {
-        return codCiiu;
-    }
+  public void setDescripcionCategoria(String descripcionCategoria) {
+    this.descripcionCategoria = descripcionCategoria;
+  }
 
-    public void setCodCiiu(String codCiiu) {
-        this.codCiiu = codCiiu;
-    }
+  public String getCodCiiu() {
+    return codCiiu;
+  }
 
-    public String getDescripcionCiiu() {
-        return descripcionCiiu;
-    }
+  public void setCodCiiu(String codCiiu) {
+    this.codCiiu = codCiiu;
+  }
 
-    public void setDescripcionCiiu(String descripcionCiiu) {
-        this.descripcionCiiu = descripcionCiiu;
-    }
+  public String getDescripcionCiiu() {
+    return descripcionCiiu;
+  }
 
-    public String getSituacionAgua() {
-        return situacionAgua;
-    }
+  public void setDescripcionCiiu(String descripcionCiiu) {
+    this.descripcionCiiu = descripcionCiiu;
+  }
 
-    public void setSituacionAgua(String situacionAgua) {
-        this.situacionAgua = situacionAgua;
-    }
+  public String getSituacionAgua() {
+    return situacionAgua;
+  }
 
-    public String getSituacionDesague() {
-        return situacionDesague;
-    }
+  public void setSituacionAgua(String situacionAgua) {
+    this.situacionAgua = situacionAgua;
+  }
 
-    public void setSituacionDesague(String situacionDesague) {
-        this.situacionDesague = situacionDesague;
-    }
+  public String getSituacionDesague() {
+    return situacionDesague;
+  }
 
-    public String getNombreComercial() {
-        return nombreComercial;
-    }
+  public void setSituacionDesague(String situacionDesague) {
+    this.situacionDesague = situacionDesague;
+  }
 
-    public void setNombreComercial(String nombreComercial) {
-        this.nombreComercial = nombreComercial;
-    }
+  public String getNombreComercial() {
+    return nombreComercial;
+  }
 
-    public String getTipoNegocio() {
-        return tipoNegocio;
-    }
+  public void setNombreComercial(String nombreComercial) {
+    this.nombreComercial = nombreComercial;
+  }
 
-    public void setTipoNegocio(String tipoNegocio) {
-        this.tipoNegocio = tipoNegocio;
-    }
+  public String getTipoNegocio() {
+    return tipoNegocio;
+  }
 
-    public Integer getVolumenPromedio() {
-        return volumenPromedio;
-    }
+  public void setTipoNegocio(String tipoNegocio) {
+    this.tipoNegocio = tipoNegocio;
+  }
 
-    public void setVolumenPromedio(Integer volumenPromedio) {
-        this.volumenPromedio = volumenPromedio;
-    }
+  public Integer getVolumenPromedio() {
+    return volumenPromedio;
+  }
 
-    public Integer getIdEstadoUsuaPotencialT() {
-        return idEstadoUsuaPotencialT;
-    }
+  public void setVolumenPromedio(Integer volumenPromedio) {
+    this.volumenPromedio = volumenPromedio;
+  }
 
-    public void setIdEstadoUsuaPotencialT(Integer idEstadoUsuaPotencialT) {
-        this.idEstadoUsuaPotencialT = idEstadoUsuaPotencialT;
-    }
+  public Integer getIdEstadoUsuaPotencialT() {
+    return idEstadoUsuaPotencialT;
+  }
 
-    public Date getFechaRegistro() {
-        return fechaRegistro;
-    }
+  public void setIdEstadoUsuaPotencialT(Integer idEstadoUsuaPotencialT) {
+    this.idEstadoUsuaPotencialT = idEstadoUsuaPotencialT;
+  }
 
-    public void setFechaRegistro(Date fechaRegistro) {
-        this.fechaRegistro = fechaRegistro;
-    }
+  public Date getFechaRegistro() {
+    return fechaRegistro;
+  }
 
-    public String getIdUsuarioRegistro() {
-        return idUsuarioRegistro;
-    }
+  public void setFechaRegistro(Date fechaRegistro) {
+    this.fechaRegistro = fechaRegistro;
+  }
 
-    public void setIdUsuarioRegistro(String idUsuarioRegistro) {
-        this.idUsuarioRegistro = idUsuarioRegistro;
-    }
-    
-    @XmlTransient
-    public Collection<TbAccion> getTbAccionCollection() {
-        return tbAccionCollection;
-    }
+  public String getIdUsuarioRegistro() {
+    return idUsuarioRegistro;
+  }
 
-    public void setTbAccionCollection(Collection<TbAccion> tbAccionCollection) {
-        this.tbAccionCollection = tbAccionCollection;
-    }
-    
-    @XmlTransient
-    public Collection<TbUsuarioPotencialNotificado> getTbUsuarioPotencialNotificadoCollection() {
-        return tbUsuarioPotencialNotificadoCollection;
-    }
+  public void setIdUsuarioRegistro(String idUsuarioRegistro) {
+    this.idUsuarioRegistro = idUsuarioRegistro;
+  }
 
-    public void setTbUsuarioPotencialNotificadoCollection(Collection<TbUsuarioPotencialNotificado> tbUsuarioPotencialNotificadoCollection) {
-        this.tbUsuarioPotencialNotificadoCollection = tbUsuarioPotencialNotificadoCollection;
-    }
-    
-    @XmlTransient
-    public Collection<TbUsuarioPotencialInspeccionado> getTbUsuarioPotencialInspeccionadoCollection() {
-        return tbUsuarioPotencialInspeccionadoCollection;
-    }
+  @XmlTransient
+  public Collection<TbAccion> getTbAccionCollection() {
+    return tbAccionCollection;
+  }
 
-    public void setTbUsuarioPotencialInspeccionadoCollection(Collection<TbUsuarioPotencialInspeccionado> tbUsuarioPotencialInspeccionadoCollection) {
-        this.tbUsuarioPotencialInspeccionadoCollection = tbUsuarioPotencialInspeccionadoCollection;
-    }
-    
-    @XmlTransient
-    public Collection<TbUsuarioPotencialRegistrado> getTbUsuarioPotencialRegistradoCollection() {
-        return tbUsuarioPotencialRegistradoCollection;
-    }
+  public void setTbAccionCollection(Collection<TbAccion> tbAccionCollection) {
+    this.tbAccionCollection = tbAccionCollection;
+  }
 
-    public void setTbUsuarioPotencialRegistradoCollection(Collection<TbUsuarioPotencialRegistrado> tbUsuarioPotencialRegistradoCollection) {
-        this.tbUsuarioPotencialRegistradoCollection = tbUsuarioPotencialRegistradoCollection;
-    }
-    
-    @XmlTransient
-    public Collection<TbDesagueIndustrialInspeccion> getTbDesagueIndustrialInspeccionCollection() {
-        return tbDesagueIndustrialInspeccionCollection;
-    }
+  @XmlTransient
+  public Collection<TbUsuarioPotencialNotificado> getTbUsuarioPotencialNotificadoCollection() {
+    return tbUsuarioPotencialNotificadoCollection;
+  }
 
-    public void setTbDesagueIndustrialInspeccionCollection(Collection<TbDesagueIndustrialInspeccion> tbDesagueIndustrialInspeccionCollection) {
-        this.tbDesagueIndustrialInspeccionCollection = tbDesagueIndustrialInspeccionCollection;
-    }
-    
-    @Override
-    public int hashCode() {
-        int hash = 0;
-        hash += (idCorrUsuarioPotencialUnd != null ? idCorrUsuarioPotencialUnd.hashCode() : 0);
-        return hash;
-    }
+  public void setTbUsuarioPotencialNotificadoCollection(
+      Collection<TbUsuarioPotencialNotificado> tbUsuarioPotencialNotificadoCollection) {
+    this.tbUsuarioPotencialNotificadoCollection = tbUsuarioPotencialNotificadoCollection;
+  }
 
-    @Override
-    public boolean equals(Object object) {
-        // TODO: Warning - this method won't work in the case the id fields are not set
-        if (!(object instanceof TbUsuarioPotencialUnd)) {
-            return false;
-        }
-        TbUsuarioPotencialUnd other = (TbUsuarioPotencialUnd) object;
-        if ((this.idCorrUsuarioPotencialUnd == null && other.idCorrUsuarioPotencialUnd != null) || (this.idCorrUsuarioPotencialUnd != null && !this.idCorrUsuarioPotencialUnd.equals(other.idCorrUsuarioPotencialUnd))) {
-            return false;
-        }
-        return true;
-    }
+  @XmlTransient
+  public Collection<TbUsuarioPotencialInspeccionado> getTbUsuarioPotencialInspeccionadoCollection() {
+    return tbUsuarioPotencialInspeccionadoCollection;
+  }
 
-    @Override
-    public String toString() {
-        return "comercial.entity.TbUsuarioPotencialUnd[ idCorrUsuarioPotencialUnd=" + idCorrUsuarioPotencialUnd + " ]";
+  public void setTbUsuarioPotencialInspeccionadoCollection(
+      Collection<TbUsuarioPotencialInspeccionado> tbUsuarioPotencialInspeccionadoCollection) {
+    this.tbUsuarioPotencialInspeccionadoCollection = tbUsuarioPotencialInspeccionadoCollection;
+  }
+
+  @XmlTransient
+  public Collection<TbUsuarioPotencialRegistrado> getTbUsuarioPotencialRegistradoCollection() {
+    return tbUsuarioPotencialRegistradoCollection;
+  }
+
+  public void setTbUsuarioPotencialRegistradoCollection(
+      Collection<TbUsuarioPotencialRegistrado> tbUsuarioPotencialRegistradoCollection) {
+    this.tbUsuarioPotencialRegistradoCollection = tbUsuarioPotencialRegistradoCollection;
+  }
+
+  @XmlTransient
+  public Collection<TbDesagueIndustrialInspeccion> getTbDesagueIndustrialInspeccionCollection() {
+    return tbDesagueIndustrialInspeccionCollection;
+  }
+
+  public void setTbDesagueIndustrialInspeccionCollection(
+      Collection<TbDesagueIndustrialInspeccion> tbDesagueIndustrialInspeccionCollection) {
+    this.tbDesagueIndustrialInspeccionCollection = tbDesagueIndustrialInspeccionCollection;
+  }
+
+  @Override
+  public int hashCode() {
+    int hash = 0;
+    hash += (idCorrUsuarioPotencialUnd != null ? idCorrUsuarioPotencialUnd.hashCode() : 0);
+    return hash;
+  }
+
+  @Override
+  public boolean equals(Object object) {
+    // TODO: Warning - this method won't work in the case the id fields are not set
+    if (!(object instanceof TbUsuarioPotencialUnd)) {
+      return false;
     }
-    
+    TbUsuarioPotencialUnd other = (TbUsuarioPotencialUnd) object;
+    if ((this.idCorrUsuarioPotencialUnd == null && other.idCorrUsuarioPotencialUnd != null)
+        || (this.idCorrUsuarioPotencialUnd != null
+            && !this.idCorrUsuarioPotencialUnd.equals(other.idCorrUsuarioPotencialUnd))) {
+      return false;
+    }
+    return true;
+  }
+
+  @Override
+  public String toString() {
+    return "comercial.entity.TbUsuarioPotencialUnd[ idCorrUsuarioPotencialUnd="
+        + idCorrUsuarioPotencialUnd + " ]";
+  }
+
 }

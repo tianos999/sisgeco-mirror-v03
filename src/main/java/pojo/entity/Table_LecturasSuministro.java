@@ -15,7 +15,7 @@ import jakarta.persistence.SqlResultSetMapping;
  */
 @Entity
 @NamedNativeQuery(name = "Table_LecturasSuministro.getLecturasSuministro",
-    query = "select * from sp_ofin_ws_listar_lecturas_suministro(?);",
+    query = "select * from sp_ofin_ws_listar_lecturas_suministro(:numSuministro);",
     resultSetMapping = "mappingTable_LecturasSuministro")
 @SqlResultSetMapping(name = "mappingTable_LecturasSuministro",
     entities = {@EntityResult(entityClass = Table_LecturasSuministro.class,

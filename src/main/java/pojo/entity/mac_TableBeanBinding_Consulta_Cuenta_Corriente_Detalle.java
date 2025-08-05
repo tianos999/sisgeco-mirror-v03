@@ -12,7 +12,7 @@ import jakarta.persistence.SqlResultSetMapping;
 @Entity
 @NamedNativeQuery(
     name = "mac_TableBeanBinding_Consulta_Cuenta_Corriente_Detalle.getDetalleCuentaCorriente",
-    query = "select * from sp_mac_consulta_cuenta_corriente_detalle(?)",
+    query = "select * from sp_mac_consulta_cuenta_corriente_detalle(:num_inscripcion)",
     resultSetMapping = "mappingConsultaCuentaCorrDetalle")
 @SqlResultSetMapping(name = "mappingConsultaCuentaCorrDetalle",
     entities = {@EntityResult(

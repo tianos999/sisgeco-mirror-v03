@@ -19,7 +19,7 @@ import pojo.fac_TableBeanBinding_Baja_Recibos_RutasRepartoPK;
 @Entity
 @NamedNativeQueries({
     @NamedNativeQuery(name = "fac_TableBeanBinding_Baja_Recibos_RutasReparto.bajarRutasReparto",
-        query = "select * from a_cmop_baja_sectores_rutas_reparto_sector(?,?,?);",
+        query = "select * from a_cmop_baja_sectores_rutas_reparto_sector(:id_provincia,:id_distrito,:idSector);",
         resultSetMapping = "mapping_ReciboRutasReparto"),
     @NamedNativeQuery(
         name = "fac_TableBeanBinding_Baja_Recibos_RutasReparto.bajarRutasRepartoTodas",

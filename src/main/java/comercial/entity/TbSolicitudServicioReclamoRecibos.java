@@ -1,7 +1,6 @@
 /*
- * To change this license header, choose License Headers in Project Properties.
- * To change this template file, choose Tools | Templates
- * and open the template in the editor.
+ * To change this license header, choose License Headers in Project Properties. To change this
+ * template file, choose Tools | Templates and open the template in the editor.
  */
 package comercial.entity;
 
@@ -32,227 +31,239 @@ import javax.xml.bind.annotation.XmlRootElement;
 @Table(name = "tb_solicitud_servicio_reclamo_recibos")
 @XmlRootElement
 @NamedQueries({
-    @NamedQuery(name = "TbSolicitudServicioReclamoRecibos.findAll", query = "SELECT t FROM TbSolicitudServicioReclamoRecibos t")
-    , @NamedQuery(name = "TbSolicitudServicioReclamoRecibos.findByNumRecibo", query = "SELECT t FROM TbSolicitudServicioReclamoRecibos t WHERE t.numRecibo = :numRecibo")
-    , @NamedQuery(name = "TbSolicitudServicioReclamoRecibos.findByIdTipoReciboT", query = "SELECT t FROM TbSolicitudServicioReclamoRecibos t WHERE t.idTipoReciboT = :idTipoReciboT")
-    , @NamedQuery(name = "TbSolicitudServicioReclamoRecibos.findByIdCorrRecibo", query = "SELECT t FROM TbSolicitudServicioReclamoRecibos t WHERE t.idCorrRecibo = :idCorrRecibo")
-    , @NamedQuery(name = "TbSolicitudServicioReclamoRecibos.findByIdEstadoReciboT", query = "SELECT t FROM TbSolicitudServicioReclamoRecibos t WHERE t.idEstadoReciboT = :idEstadoReciboT")
-    , @NamedQuery(name = "TbSolicitudServicioReclamoRecibos.findByFechaEmision", query = "SELECT t FROM TbSolicitudServicioReclamoRecibos t WHERE t.fechaEmision = :fechaEmision")
-    , @NamedQuery(name = "TbSolicitudServicioReclamoRecibos.findByMonto", query = "SELECT t FROM TbSolicitudServicioReclamoRecibos t WHERE t.monto = :monto")})
+    @NamedQuery(name = "TbSolicitudServicioReclamoRecibos.findAll",
+        query = "SELECT t FROM TbSolicitudServicioReclamoRecibos t"),
+    @NamedQuery(name = "TbSolicitudServicioReclamoRecibos.findByNumRecibo",
+        query = "SELECT t FROM TbSolicitudServicioReclamoRecibos t WHERE t.numRecibo = :numRecibo"),
+    @NamedQuery(name = "TbSolicitudServicioReclamoRecibos.findByIdTipoReciboT",
+        query = "SELECT t FROM TbSolicitudServicioReclamoRecibos t WHERE t.idTipoReciboT = :idTipoReciboT"),
+    @NamedQuery(name = "TbSolicitudServicioReclamoRecibos.findByIdCorrRecibo",
+        query = "SELECT t FROM TbSolicitudServicioReclamoRecibos t WHERE t.idCorrRecibo = :idCorrRecibo"),
+    @NamedQuery(name = "TbSolicitudServicioReclamoRecibos.findByIdEstadoReciboT",
+        query = "SELECT t FROM TbSolicitudServicioReclamoRecibos t WHERE t.idEstadoReciboT = :idEstadoReciboT"),
+    @NamedQuery(name = "TbSolicitudServicioReclamoRecibos.findByFechaEmision",
+        query = "SELECT t FROM TbSolicitudServicioReclamoRecibos t WHERE t.fechaEmision = :fechaEmision"),
+    @NamedQuery(name = "TbSolicitudServicioReclamoRecibos.findByMonto",
+        query = "SELECT t FROM TbSolicitudServicioReclamoRecibos t WHERE t.monto = :monto")})
 public class TbSolicitudServicioReclamoRecibos implements Serializable {
 
-    private static final long serialVersionUID = 1L;
-    
-    @Id
-    @Basic(optional = false)
-    @Column(name = "num_recibo")
-//    @GeneratedValue(strategy = GenerationType.SEQUENCE, generator = "myGeneradorTbSolicitudServicioReclamoRecibos")
-//    @SequenceGenerator(name = "myGeneradorTbSolicitudServicioReclamoRecibos", sequenceName = "se_solicitud_servicio_reclamo_recibos", allocationSize = 1)       
-    private Long numRecibo;
-    @Basic(optional = false)
-    @Column(name = "id_tipo_recibo_t")
-    private String idTipoReciboT;
-    @Basic(optional = false)
-    @Column(name = "des_tipo_recibo_t")
-    private String desTipoReciboT;
-    @Basic(optional = false)
-    @Column(name = "id_corr_recibo")
-    private long idCorrRecibo;
-    @Basic(optional = false)
-    @Column(name = "codigo_recibo")
-    private String codigoRecibo;
-    @Basic(optional = false)
-    @Column(name = "id_estado_recibo_t")
-    private String idEstadoReciboT;
-    @Basic(optional = false)
-    @Column(name = "des_estado_recibo_t")
-    private String desEstadoReciboT;
-    @Basic(optional = false)
-    @Column(name = "fecha_emision")
-    @Temporal(TemporalType.TIMESTAMP)
-    private Date fechaEmision;
-    
-    @Column(name = "anio_facturacion")
-    private Integer anioFacturacion;       
-    @Column(name = "mes_facturacion")
-    private Integer mesFacturacion;
-    
-    // @Max(value=?)  @Min(value=?)//if you know range of your decimal fields consider using these annotations to enforce field validation
-    @Basic(optional = false)
-    @Column(name = "monto")
-    private BigDecimal monto;
-    @Column(name = "volumen")
-    private Integer volumen;
-    
-    @JoinColumn(name = "num_solicitud_servicio_reclamo", referencedColumnName = "num_solicitud_servicio_reclamo")
-    @ManyToOne(optional = false)
-    private TbSolicitudServicioReclamo tbSolicitudServicioReclamo;
-    @JoinColumn(name = "num_solicitud", referencedColumnName = "num_solicitud")
-    @ManyToOne(optional = false)
-    private TbSolicitudServicio tbSolicitudServicio;    
-    @JoinColumn(name = "num_inscripcion", referencedColumnName = "num_inscripcion")
-    @ManyToOne(optional = false)
-    private TbSuministro tbSuministro;
+  private static final long serialVersionUID = 1L;
 
-    public TbSolicitudServicioReclamoRecibos() {
-    }
+  @Id
+  @Basic(optional = false)
+  @Column(name = "num_recibo")
+  // @GeneratedValue(strategy = GenerationType.SEQUENCE, generator =
+  // "myGeneradorTbSolicitudServicioReclamoRecibos")
+  // @SequenceGenerator(name = "myGeneradorTbSolicitudServicioReclamoRecibos", sequenceName =
+  // "se_solicitud_servicio_reclamo_recibos", allocationSize = 1)
+  private Long numRecibo;
+  @Basic(optional = false)
+  @Column(name = "id_tipo_recibo_t")
+  private String idTipoReciboT;
+  @Basic(optional = false)
+  @Column(name = "des_tipo_recibo_t")
+  private String desTipoReciboT;
+  @Basic(optional = false)
+  @Column(name = "id_corr_recibo")
+  private long idCorrRecibo;
+  @Basic(optional = false)
+  @Column(name = "codigo_recibo")
+  private String codigoRecibo;
+  @Basic(optional = false)
+  @Column(name = "id_estado_recibo_t")
+  private String idEstadoReciboT;
+  @Basic(optional = false)
+  @Column(name = "des_estado_recibo_t")
+  private String desEstadoReciboT;
+  @Basic(optional = false)
+  @Column(name = "fecha_emision")
+  @Temporal(TemporalType.TIMESTAMP)
+  private Date fechaEmision;
 
-    public TbSolicitudServicioReclamoRecibos(Long numRecibo) {
-        this.numRecibo = numRecibo;
-    }
+  @Column(name = "anio_facturacion")
+  private Integer anioFacturacion;
+  @Column(name = "mes_facturacion")
+  private Integer mesFacturacion;
 
-    public TbSolicitudServicioReclamoRecibos(Long numRecibo, String idTipoReciboT, long idCorrRecibo, String idEstadoReciboT, Date fechaEmision, BigDecimal monto) {
-        this.numRecibo = numRecibo;
-        this.idTipoReciboT = idTipoReciboT;
-        this.idCorrRecibo = idCorrRecibo;
-        this.idEstadoReciboT = idEstadoReciboT;
-        this.fechaEmision = fechaEmision;
-        this.monto = monto;
-    }
+  // @Max(value=?) @Min(value=?)//if you know range of your decimal fields consider using these
+  // annotations to enforce field validation
+  @Basic(optional = false)
+  @Column(name = "monto")
+  private BigDecimal monto;
+  @Column(name = "volumen")
+  private Integer volumen;
 
-    public Long getNumRecibo() {
-        return numRecibo;
-    }
+  @JoinColumn(name = "num_solicitud_servicio_reclamo",
+      referencedColumnName = "num_solicitud_servicio_reclamo")
+  @ManyToOne(optional = false)
+  private TbSolicitudServicioReclamo tbSolicitudServicioReclamo;
+  @JoinColumn(name = "num_solicitud", referencedColumnName = "num_solicitud")
+  @ManyToOne(optional = false)
+  private TbSolicitudServicio tbSolicitudServicio;
+  @JoinColumn(name = "num_inscripcion", referencedColumnName = "num_inscripcion")
+  @ManyToOne(optional = false)
+  private TbSuministro tbSuministro;
 
-    public void setNumRecibo(Long numRecibo) {
-        this.numRecibo = numRecibo;
-    }
+  public TbSolicitudServicioReclamoRecibos() {}
 
-    public String getIdTipoReciboT() {
-        return idTipoReciboT;
-    }
+  public TbSolicitudServicioReclamoRecibos(Long numRecibo) {
+    this.numRecibo = numRecibo;
+  }
 
-    public void setIdTipoReciboT(String idTipoReciboT) {
-        this.idTipoReciboT = idTipoReciboT;
-    }
+  public TbSolicitudServicioReclamoRecibos(Long numRecibo, String idTipoReciboT, long idCorrRecibo,
+      String idEstadoReciboT, Date fechaEmision, BigDecimal monto) {
+    this.numRecibo = numRecibo;
+    this.idTipoReciboT = idTipoReciboT;
+    this.idCorrRecibo = idCorrRecibo;
+    this.idEstadoReciboT = idEstadoReciboT;
+    this.fechaEmision = fechaEmision;
+    this.monto = monto;
+  }
 
-    public String getDesTipoReciboT() {
-        return desTipoReciboT;
-    }
+  public Long getNumRecibo() {
+    return numRecibo;
+  }
 
-    public void setDesTipoReciboT(String desTipoReciboT) {
-        this.desTipoReciboT = desTipoReciboT;
-    }
-    
-    public long getIdCorrRecibo() {
-        return idCorrRecibo;
-    }
+  public void setNumRecibo(Long numRecibo) {
+    this.numRecibo = numRecibo;
+  }
 
-    public void setIdCorrRecibo(long idCorrRecibo) {
-        this.idCorrRecibo = idCorrRecibo;
-    }
+  public String getIdTipoReciboT() {
+    return idTipoReciboT;
+  }
 
-    public String getCodigoRecibo() {
-        return codigoRecibo;
-    }
+  public void setIdTipoReciboT(String idTipoReciboT) {
+    this.idTipoReciboT = idTipoReciboT;
+  }
 
-    public void setCodigoRecibo(String codigoRecibo) {
-        this.codigoRecibo = codigoRecibo;
-    }
-    
-    public String getIdEstadoReciboT() {
-        return idEstadoReciboT;
-    }
+  public String getDesTipoReciboT() {
+    return desTipoReciboT;
+  }
 
-    public void setIdEstadoReciboT(String idEstadoReciboT) {
-        this.idEstadoReciboT = idEstadoReciboT;
-    }
+  public void setDesTipoReciboT(String desTipoReciboT) {
+    this.desTipoReciboT = desTipoReciboT;
+  }
 
-    public String getDesEstadoReciboT() {
-        return desEstadoReciboT;
-    }
+  public long getIdCorrRecibo() {
+    return idCorrRecibo;
+  }
 
-    public void setDesEstadoReciboT(String desEstadoReciboT) {
-        this.desEstadoReciboT = desEstadoReciboT;
-    }
-    
-    public Date getFechaEmision() {
-        return fechaEmision;
-    }
+  public void setIdCorrRecibo(long idCorrRecibo) {
+    this.idCorrRecibo = idCorrRecibo;
+  }
 
-    public void setFechaEmision(Date fechaEmision) {
-        this.fechaEmision = fechaEmision;
-    }    
+  public String getCodigoRecibo() {
+    return codigoRecibo;
+  }
 
-    public Integer getAnioFacturacion() {
-        return anioFacturacion;
-    }
+  public void setCodigoRecibo(String codigoRecibo) {
+    this.codigoRecibo = codigoRecibo;
+  }
 
-    public void setAnioFacturacion(Integer anioFacturacion) {
-        this.anioFacturacion = anioFacturacion;
-    }
+  public String getIdEstadoReciboT() {
+    return idEstadoReciboT;
+  }
 
-    public Integer getMesFacturacion() {
-        return mesFacturacion;
-    }
-    
-    public void setMesFacturacion(Integer mesFacturacion) {
-        this.mesFacturacion = mesFacturacion;
-    }
-    
-    public BigDecimal getMonto() {
-        return monto;
-    }
+  public void setIdEstadoReciboT(String idEstadoReciboT) {
+    this.idEstadoReciboT = idEstadoReciboT;
+  }
 
-    public void setMonto(BigDecimal monto) {
-        this.monto = monto;
-    }
+  public String getDesEstadoReciboT() {
+    return desEstadoReciboT;
+  }
 
-    public Integer getVolumen() {
-        return volumen;
-    }
+  public void setDesEstadoReciboT(String desEstadoReciboT) {
+    this.desEstadoReciboT = desEstadoReciboT;
+  }
 
-    public void setVolumen(Integer volumen) {
-        this.volumen = volumen;
-    }
-    
-    public TbSolicitudServicioReclamo getTbSolicitudServicioReclamo() {
-        return tbSolicitudServicioReclamo;
-    }
+  public Date getFechaEmision() {
+    return fechaEmision;
+  }
 
-    public void setTbSolicitudServicioReclamo(TbSolicitudServicioReclamo tbSolicitudServicioReclamo) {
-        this.tbSolicitudServicioReclamo = tbSolicitudServicioReclamo;
-    }
+  public void setFechaEmision(Date fechaEmision) {
+    this.fechaEmision = fechaEmision;
+  }
 
-    public TbSolicitudServicio getTbSolicitudServicio() {
-        return tbSolicitudServicio;
-    }
+  public Integer getAnioFacturacion() {
+    return anioFacturacion;
+  }
 
-    public void setTbSolicitudServicio(TbSolicitudServicio tbSolicitudServicio) {
-        this.tbSolicitudServicio = tbSolicitudServicio;
-    }
+  public void setAnioFacturacion(Integer anioFacturacion) {
+    this.anioFacturacion = anioFacturacion;
+  }
 
-    public TbSuministro getTbSuministro() {
-        return tbSuministro;
-    }
+  public Integer getMesFacturacion() {
+    return mesFacturacion;
+  }
 
-    public void setTbSuministro(TbSuministro tbSuministro) {
-        this.tbSuministro = tbSuministro;
-    }    
+  public void setMesFacturacion(Integer mesFacturacion) {
+    this.mesFacturacion = mesFacturacion;
+  }
 
-    @Override
-    public int hashCode() {
-        int hash = 0;
-        hash += (numRecibo != null ? numRecibo.hashCode() : 0);
-        return hash;
-    }
+  public BigDecimal getMonto() {
+    return monto;
+  }
 
-    @Override
-    public boolean equals(Object object) {
-        // TODO: Warning - this method won't work in the case the id fields are not set
-        if (!(object instanceof TbSolicitudServicioReclamoRecibos)) {
-            return false;
-        }
-        TbSolicitudServicioReclamoRecibos other = (TbSolicitudServicioReclamoRecibos) object;
-        if ((this.numRecibo == null && other.numRecibo != null) || (this.numRecibo != null && !this.numRecibo.equals(other.numRecibo))) {
-            return false;
-        }
-        return true;
-    }
+  public void setMonto(BigDecimal monto) {
+    this.monto = monto;
+  }
 
-    @Override
-    public String toString() {
-        return "entidades.TbSolicitudServicioReclamoRecibos[ numRecibo=" + numRecibo + " ]";
+  public Integer getVolumen() {
+    return volumen;
+  }
+
+  public void setVolumen(Integer volumen) {
+    this.volumen = volumen;
+  }
+
+  public TbSolicitudServicioReclamo getTbSolicitudServicioReclamo() {
+    return tbSolicitudServicioReclamo;
+  }
+
+  public void setTbSolicitudServicioReclamo(TbSolicitudServicioReclamo tbSolicitudServicioReclamo) {
+    this.tbSolicitudServicioReclamo = tbSolicitudServicioReclamo;
+  }
+
+  public TbSolicitudServicio getTbSolicitudServicio() {
+    return tbSolicitudServicio;
+  }
+
+  public void setTbSolicitudServicio(TbSolicitudServicio tbSolicitudServicio) {
+    this.tbSolicitudServicio = tbSolicitudServicio;
+  }
+
+  public TbSuministro getTbSuministro() {
+    return tbSuministro;
+  }
+
+  public void setTbSuministro(TbSuministro tbSuministro) {
+    this.tbSuministro = tbSuministro;
+  }
+
+  @Override
+  public int hashCode() {
+    int hash = 0;
+    hash += (numRecibo != null ? numRecibo.hashCode() : 0);
+    return hash;
+  }
+
+  @Override
+  public boolean equals(Object object) {
+    // TODO: Warning - this method won't work in the case the id fields are not set
+    if (!(object instanceof TbSolicitudServicioReclamoRecibos)) {
+      return false;
     }
-    
+    TbSolicitudServicioReclamoRecibos other = (TbSolicitudServicioReclamoRecibos) object;
+    if ((this.numRecibo == null && other.numRecibo != null)
+        || (this.numRecibo != null && !this.numRecibo.equals(other.numRecibo))) {
+      return false;
+    }
+    return true;
+  }
+
+  @Override
+  public String toString() {
+    return "entidades.TbSolicitudServicioReclamoRecibos[ numRecibo=" + numRecibo + " ]";
+  }
+
 }

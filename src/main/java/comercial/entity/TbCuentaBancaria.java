@@ -1,6 +1,5 @@
 /*
- * To change this template, choose Tools | Templates
- * and open the template in the editor.
+ * To change this template, choose Tools | Templates and open the template in the editor.
  */
 package comercial.entity;
 
@@ -28,88 +27,93 @@ import javax.xml.bind.annotation.XmlTransient;
 @XmlRootElement
 @NamedQueries({
     @NamedQuery(name = "TbCuentaBancaria.findAll", query = "SELECT t FROM TbCuentaBancaria t"),
-    @NamedQuery(name = "TbCuentaBancaria.findByIdBanco", query = "SELECT t FROM TbCuentaBancaria t WHERE t.tbCuentaBancariaPK.idBanco = :idBanco"),
-    @NamedQuery(name = "TbCuentaBancaria.findByIdCta", query = "SELECT t FROM TbCuentaBancaria t WHERE t.tbCuentaBancariaPK.idCta = :idCta"),
-    @NamedQuery(name = "TbCuentaBancaria.findByDescripcion", query = "SELECT t FROM TbCuentaBancaria t WHERE t.descripcion = :descripcion")})
+    @NamedQuery(name = "TbCuentaBancaria.findByIdBanco",
+        query = "SELECT t FROM TbCuentaBancaria t WHERE t.tbCuentaBancariaPK.idBanco = :idBanco"),
+    @NamedQuery(name = "TbCuentaBancaria.findByIdCta",
+        query = "SELECT t FROM TbCuentaBancaria t WHERE t.tbCuentaBancariaPK.idCta = :idCta"),
+    @NamedQuery(name = "TbCuentaBancaria.findByDescripcion",
+        query = "SELECT t FROM TbCuentaBancaria t WHERE t.descripcion = :descripcion")})
 public class TbCuentaBancaria implements Serializable {
-    private static final long serialVersionUID = 1L;
-    @EmbeddedId
-    protected TbCuentaBancariaPK tbCuentaBancariaPK;
-    @Column(name = "descripcion")
-    private String descripcion;
-    @OneToMany(mappedBy = "tbCuentaBancaria")
-    private Collection<TbCliente> tbClienteCollection;
-    @JoinColumn(name = "id_banco", referencedColumnName = "id_banco", insertable = false, updatable = false)
-    @ManyToOne(fetch= FetchType.LAZY,optional = false)
-    private TbBanco tbBanco;
+  private static final long serialVersionUID = 1L;
+  @EmbeddedId
+  protected TbCuentaBancariaPK tbCuentaBancariaPK;
+  @Column(name = "descripcion")
+  private String descripcion;
+  @OneToMany(mappedBy = "tbCuentaBancaria")
+  private Collection<TbCliente> tbClienteCollection;
+  @JoinColumn(name = "id_banco", referencedColumnName = "id_banco", insertable = false,
+      updatable = false)
+  @ManyToOne(fetch = FetchType.LAZY, optional = false)
+  private TbBanco tbBanco;
 
-    public TbCuentaBancaria() {
-    }
+  public TbCuentaBancaria() {}
 
-    public TbCuentaBancaria(TbCuentaBancariaPK tbCuentaBancariaPK) {
-        this.tbCuentaBancariaPK = tbCuentaBancariaPK;
-    }
+  public TbCuentaBancaria(TbCuentaBancariaPK tbCuentaBancariaPK) {
+    this.tbCuentaBancariaPK = tbCuentaBancariaPK;
+  }
 
-    public TbCuentaBancaria(int idBanco, int idCta) {
-        this.tbCuentaBancariaPK = new TbCuentaBancariaPK(idBanco, idCta);
-    }
+  public TbCuentaBancaria(int idBanco, int idCta) {
+    this.tbCuentaBancariaPK = new TbCuentaBancariaPK(idBanco, idCta);
+  }
 
-    public TbCuentaBancariaPK getTbCuentaBancariaPK() {
-        return tbCuentaBancariaPK;
-    }
+  public TbCuentaBancariaPK getTbCuentaBancariaPK() {
+    return tbCuentaBancariaPK;
+  }
 
-    public void setTbCuentaBancariaPK(TbCuentaBancariaPK tbCuentaBancariaPK) {
-        this.tbCuentaBancariaPK = tbCuentaBancariaPK;
-    }
+  public void setTbCuentaBancariaPK(TbCuentaBancariaPK tbCuentaBancariaPK) {
+    this.tbCuentaBancariaPK = tbCuentaBancariaPK;
+  }
 
-    public String getDescripcion() {
-        return descripcion;
-    }
+  public String getDescripcion() {
+    return descripcion;
+  }
 
-    public void setDescripcion(String descripcion) {
-        this.descripcion = descripcion;
-    }
+  public void setDescripcion(String descripcion) {
+    this.descripcion = descripcion;
+  }
 
-    @XmlTransient
-    public Collection<TbCliente> getTbClienteCollection() {
-        return tbClienteCollection;
-    }
+  @XmlTransient
+  public Collection<TbCliente> getTbClienteCollection() {
+    return tbClienteCollection;
+  }
 
-    public void setTbClienteCollection(Collection<TbCliente> tbClienteCollection) {
-        this.tbClienteCollection = tbClienteCollection;
-    }
+  public void setTbClienteCollection(Collection<TbCliente> tbClienteCollection) {
+    this.tbClienteCollection = tbClienteCollection;
+  }
 
-    public TbBanco getTbBanco() {
-        return tbBanco;
-    }
+  public TbBanco getTbBanco() {
+    return tbBanco;
+  }
 
-    public void setTbBanco(TbBanco tbBanco) {
-        this.tbBanco = tbBanco;
-    }
+  public void setTbBanco(TbBanco tbBanco) {
+    this.tbBanco = tbBanco;
+  }
 
-    @Override
-    public int hashCode() {
-        int hash = 0;
-        hash += (tbCuentaBancariaPK != null ? tbCuentaBancariaPK.hashCode() : 0);
-        return hash;
-    }
+  @Override
+  public int hashCode() {
+    int hash = 0;
+    hash += (tbCuentaBancariaPK != null ? tbCuentaBancariaPK.hashCode() : 0);
+    return hash;
+  }
 
-    @Override
-    public boolean equals(Object object) {
-        // TODO: Warning - this method won't work in the case the id fields are not set
-        if (!(object instanceof TbCuentaBancaria)) {
-            return false;
-        }
-        TbCuentaBancaria other = (TbCuentaBancaria) object;
-        if ((this.tbCuentaBancariaPK == null && other.tbCuentaBancariaPK != null) || (this.tbCuentaBancariaPK != null && !this.tbCuentaBancariaPK.equals(other.tbCuentaBancariaPK))) {
-            return false;
-        }
-        return true;
+  @Override
+  public boolean equals(Object object) {
+    // TODO: Warning - this method won't work in the case the id fields are not set
+    if (!(object instanceof TbCuentaBancaria)) {
+      return false;
     }
+    TbCuentaBancaria other = (TbCuentaBancaria) object;
+    if ((this.tbCuentaBancariaPK == null && other.tbCuentaBancariaPK != null)
+        || (this.tbCuentaBancariaPK != null
+            && !this.tbCuentaBancariaPK.equals(other.tbCuentaBancariaPK))) {
+      return false;
+    }
+    return true;
+  }
 
-    @Override
-    public String toString() {
-        return "comercial.entity.TbCuentaBancaria[ tbCuentaBancariaPK=" + tbCuentaBancariaPK + " ]";
-    }
-    
+  @Override
+  public String toString() {
+    return "comercial.entity.TbCuentaBancaria[ tbCuentaBancariaPK=" + tbCuentaBancariaPK + " ]";
+  }
+
 }
