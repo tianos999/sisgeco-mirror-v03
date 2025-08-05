@@ -1134,8 +1134,7 @@ public class ConsultaMACDAO implements ConsultaMACDAOLocal {
         .setParameter("id_corrTbNota", id_corrTbNota).list();
     return lista;
   }
-  // BUSQUEDA AVANZADA
-
+  
   @Override
   public List<mac_TableBeanBinding_buscarSuministro_Avanzada> buscarSuministro_Avanzada(Session s,
       String nombre, String via, String zona, String direccion, int idProvincia, int idDistrito)
@@ -1156,114 +1155,139 @@ public class ConsultaMACDAO implements ConsultaMACDAOLocal {
   @Override
   public List<mac_TableBeanBinding_buscarSuministro_Avanzada> buscarSuministro_Tipo_Documento(
       Session s, String tipoDocumento, String numeroDocumento) throws RuntimeException {
-    List<mac_TableBeanBinding_buscarSuministro_Avanzada> lista = null;
-    lista = s
+    return s
         .createNamedQuery(
             "mac_TableBeanBinding_buscarSuministro_Avanzada.getSuministroTipoDocumento",
             mac_TableBeanBinding_buscarSuministro_Avanzada.class)
         .setParameter("tipoDocumento", tipoDocumento)
         .setParameter("numeroDocumento", numeroDocumento)
         .list();
-
-    return lista;
   }
 
   @Override
   public List<mac_TableBeanBinding_Documento> buscarDocumentosApelacion(Session s, int tipoBusqueda,
       String nombre, String tipoDocumento, String numeroDocumento, Date fechaMenor, Date fechaMayor,
       Integer limite, Boolean anulados) throws RuntimeException {
-    List<mac_TableBeanBinding_Documento> lista = s
+    return s
         .createNamedQuery("mac_TableBeanBinding_Documento.getDocumentosApelacion",
             mac_TableBeanBinding_Documento.class)
-        .setParameter(1, tipoBusqueda).setParameter(2, nombre).setParameter(3, tipoDocumento)
-        .setParameter(4, numeroDocumento).setParameter(5, fechaMenor).setParameter(6, fechaMayor)
-        .setParameter(7, limite).setParameter(8, anulados).list();
-    return lista;
+        .setParameter("tipoBusqueda", tipoBusqueda)
+        .setParameter("nombre", nombre)
+        .setParameter("tipoDocumento", tipoDocumento)
+        .setParameter("numeroDocumento", numeroDocumento)
+        .setParameter("fechaMenor", fechaMenor)
+        .setParameter("fechaMayor", fechaMayor)
+        .setParameter("limite", limite)
+        .setParameter("anulados", anulados)
+        .list();
   }
 
   @Override
   public List<mac_TableBeanBinding_Documento> buscarDocumentosAplicacion(Session s,
       int tipoBusqueda, String nombre, String tipoDocumento, String numeroDocumento,
       Date fechaMenor, Date fechaMayor, Integer limite, Boolean anulados) throws RuntimeException {
-    List<mac_TableBeanBinding_Documento> lista = null;
-    lista = s
+    return s
         .createNamedQuery("mac_TableBeanBinding_Documento.getDocumentosAplicacion",
             mac_TableBeanBinding_Documento.class)
-        .setParameter(1, tipoBusqueda).setParameter(2, nombre).setParameter(3, tipoDocumento)
-        .setParameter(4, numeroDocumento).setParameter(5, fechaMenor).setParameter(6, fechaMayor)
-        .setParameter(7, limite).setParameter(8, anulados).list();
-    return lista;
+        .setParameter("tipoBusqueda", tipoBusqueda)
+        .setParameter("nombre", nombre)
+        .setParameter("tipoDocumento", tipoDocumento)
+        .setParameter("numeroDocumento", numeroDocumento)
+        .setParameter("fechaMenor", fechaMenor)
+        .setParameter("fechaMayor", fechaMayor)
+        .setParameter("limite", limite)
+        .setParameter("anulados", anulados)
+        .list();
   }
 
   @Override
   public List<mac_TableBeanBinding_Documento> buscarDocumentosReconsideracion(Session s,
       int tipoBusqueda, String nombre, String tipoDocumento, String numeroDocumento,
       Date fechaMenor, Date fechaMayor, Integer limite, Boolean anulados) throws RuntimeException {
-    List<mac_TableBeanBinding_Documento> lista = null;
-    lista = s
+    return s
         .createNamedQuery("mac_TableBeanBinding_Documento.getDocumentosReconsideracion",
             mac_TableBeanBinding_Documento.class)
-        .setParameter(1, tipoBusqueda).setParameter(2, nombre).setParameter(3, tipoDocumento)
-        .setParameter(4, numeroDocumento).setParameter(5, fechaMenor).setParameter(6, fechaMayor)
-        .setParameter(7, limite).setParameter(8, anulados).list();
-    return lista;
+        .setParameter("tipoBusqueda", tipoBusqueda)
+        .setParameter("nombre", nombre)
+        .setParameter("tipoDocumento", tipoDocumento)
+        .setParameter("numeroDocumento", numeroDocumento)
+        .setParameter("fechaMenor", fechaMenor)
+        .setParameter("fechaMayor", fechaMayor)
+        .setParameter("limite", limite)
+        .setParameter("anulados", anulados)
+        .list();
   }
 
   @Override
   public List<mac_TableBeanBinding_Documento> buscarDocumentosReclamo(Session s, int tipoBusqueda,
       String nombre, String tipoDocumento, String numeroDocumento, Date fechaMenor, Date fechaMayor,
       Integer limite, Boolean anulados) throws RuntimeException {
-    List<mac_TableBeanBinding_Documento> lista = null;
-    lista = s
+    return s
         .createNamedQuery("mac_TableBeanBinding_Documento.getDocumentosReclamo",
             mac_TableBeanBinding_Documento.class)
-        .setParameter(1, tipoBusqueda).setParameter(1, nombre).setParameter(2, tipoDocumento)
-        .setParameter(3, numeroDocumento).setParameter(4, fechaMenor).setParameter(5, fechaMayor)
-        .setParameter(6, limite).setParameter(7, anulados).list();
-    return lista;
+        .setParameter("tipoBusqueda", tipoBusqueda)
+        .setParameter("nombre", nombre)
+        .setParameter("tipoDocumento", tipoDocumento)
+        .setParameter("numeroDocumento", numeroDocumento)
+        .setParameter("fechaMenor", fechaMenor)
+        .setParameter("fechaMayor", fechaMayor)
+        .setParameter("limite", limite)
+        .setParameter("anulados", anulados)
+        .list();
   }
 
   @Override
   public List<mac_TableBeanBinding_Documento> buscarDocumentosProblema(Session s, int tipoBusqueda,
       String nombre, String tipoDocumento, String numeroDocumento, Date fechaMenor, Date fechaMayor,
       Integer limite, Boolean anulados) throws RuntimeException {
-    List<mac_TableBeanBinding_Documento> lista = null;
-    lista = s
+    return s
         .createNamedQuery("mac_TableBeanBinding_Documento.getDocumentosProblema",
             mac_TableBeanBinding_Documento.class)
-        .setParameter(1, tipoBusqueda).setParameter(2, nombre).setParameter(3, tipoDocumento)
-        .setParameter(4, numeroDocumento).setParameter(5, fechaMenor).setParameter(6, fechaMayor)
-        .setParameter(7, limite).setParameter(8, anulados).list();
-    return lista;
+        .setParameter("tipoBusqueda", tipoBusqueda)
+        .setParameter("nombre", nombre)
+        .setParameter("tipoDocumento", tipoDocumento)
+        .setParameter("numeroDocumento", numeroDocumento)
+        .setParameter("fechaMenor", fechaMenor)
+        .setParameter("fechaMayor", fechaMayor)
+        .setParameter("limite", limite)
+        .setParameter("anulados", anulados)
+        .list();
   }
 
   @Override
   public List<mac_TableBeanBinding_Documento> buscarDocumentosSolicitud(Session s, int tipoBusqueda,
       String nombre, String tipoDocumento, String numeroDocumento, Date fechaMenor, Date fechaMayor,
       Integer limite, Boolean anulados) throws RuntimeException {
-    List<mac_TableBeanBinding_Documento> lista = null;
-
-    lista = s
+    return s
         .createNamedQuery("mac_TableBeanBinding_Documento.getDocumentosSolicitud",
             mac_TableBeanBinding_Documento.class)
-        .setParameter(1, tipoBusqueda).setParameter(2, nombre).setParameter(3, tipoDocumento)
-        .setParameter(4, numeroDocumento).setParameter(5, fechaMenor).setParameter(6, fechaMayor)
-        .setParameter(7, limite).setParameter(8, anulados).list();
-    return lista;
+        .setParameter("tipoBusqueda", tipoBusqueda)
+        .setParameter("nombre", nombre)
+        .setParameter("tipoDocumento", tipoDocumento)
+        .setParameter("numeroDocumento", numeroDocumento)
+        .setParameter("fechaMenor", fechaMenor)
+        .setParameter("fechaMayor", fechaMayor)
+        .setParameter("limite", limite)
+        .setParameter("anulados", anulados)
+        .list();
   }
 
   @Override
   public List<mac_TableBeanBinding_Documento> buscarDocumentosNegociacion(Session s,
       int tipoBusqueda, String nombre, String tipoDocumento, String numeroDocumento,
       Date fechaMenor, Date fechaMayor, Integer limite, Boolean anulados) {
-    List<mac_TableBeanBinding_Documento> lista = null;
-    lista = s
+    return s
         .createNamedQuery("mac_TableBeanBinding_Documento.getDocumentosNegociacion",
             mac_TableBeanBinding_Documento.class)
-        .setParameter(1, tipoBusqueda).setParameter(2, nombre).setParameter(3, tipoDocumento)
-        .setParameter(4, numeroDocumento).setParameter(5, fechaMenor).setParameter(6, fechaMayor)
-        .setParameter(7, limite).setParameter(8, anulados).list();
-    return lista;
+        .setParameter("tipoBusqueda", tipoBusqueda)
+        .setParameter("nombre", nombre)
+        .setParameter("tipoDocumento", tipoDocumento)
+        .setParameter("numeroDocumento", numeroDocumento)
+        .setParameter("fechaMenor", fechaMenor)
+        .setParameter("fechaMayor", fechaMayor)
+        .setParameter("limite", limite)
+        .setParameter("anulados", anulados)
+        .list();
   }
 
   @Override
@@ -1367,81 +1391,93 @@ public class ConsultaMACDAO implements ConsultaMACDAOLocal {
   public List<mac_TableBeanBinding_buscarConvenio> buscarConvenioNombreDireccionPaginado(Session s,
       String nombre, String direccion, int numRegistrosDevolver, int inicioPaginaActual)
       throws Exception {
-    List<mac_TableBeanBinding_buscarConvenio> lista = null;
-    lista = s
+    return s
         .createNamedQuery("mac_TableBeanBinding_buscarConvenio.getConvenioNombreDireccion",
             mac_TableBeanBinding_buscarConvenio.class)
-        .setParameter(1, nombre).setParameter(2, direccion).setParameter(3, numRegistrosDevolver)
-        .setParameter(4, inicioPaginaActual).getResultList();
-    return lista;
+        .setParameter("nombre", nombre)
+        .setParameter("direccion", direccion)
+        .setParameter("numRegistrosDevolver", numRegistrosDevolver)
+        .setParameter("inicioPaginaActual", inicioPaginaActual)
+        .getResultList();
   }
 
   @Override
   public List<mac_TableBeanBinding_buscarConvenio> buscarConvenioNumIncripcionPaginado(Session s,
       long numInscripcion, int numRegistroDevolver, int inicioPaginaActual) throws Exception {
-    List<mac_TableBeanBinding_buscarConvenio> lista = null;
-    lista = s
+    return s
         .createNamedQuery("mac_TableBeanBinding_buscarConvenio.getConvenioNumInscripcion",
             mac_TableBeanBinding_buscarConvenio.class)
-        .setParameter(1, numInscripcion).setParameter(2, numRegistroDevolver)
-        .setParameter(3, inicioPaginaActual).getResultList();
-
-    return lista;
+        .setParameter("numInscripcion", numInscripcion)
+        .setParameter("numRegistroDevolver", numRegistroDevolver)
+        .setParameter("inicioPaginaActual", inicioPaginaActual)
+        .getResultList();
   }
 
   @Override
   public List<mac_TableBeanBinding_buscarConvenio> buscarConvenioNumeroDocumentoTitularSuministroPaginado(
       Session s, String idTipoDocumento, String numDocumento, int numRegistroDevolver,
       int inicioPaginaActual) throws Exception {
-    List<mac_TableBeanBinding_buscarConvenio> lista = null;
-
-    lista = s
+    return s
         .createNamedQuery(
             "mac_TableBeanBinding_buscarConvenio.getConvenioNumeroDocumentoTitularSuministro",
             mac_TableBeanBinding_buscarConvenio.class)
-        .setParameter(1, idTipoDocumento).setParameter(2, numDocumento)
-        .setParameter(3, numRegistroDevolver).setParameter(4, inicioPaginaActual).getResultList();
-    return lista;
+        .setParameter("idTipoDocumento", idTipoDocumento)
+        .setParameter("numDocumento", numDocumento)
+        .setParameter("numRegistroDevolver", numRegistroDevolver)
+        .setParameter("inicioPaginaActual", inicioPaginaActual)
+        .getResultList();
   }
 
   @Override
   public List<TO_ReciboColateral> buscarColateralCRC__MAC(Session s, Integer opcBusqueda,
       String recColSerie, String recColCodigo, String recColVerificacion, Long numSolicitud,
       String idTipoDoc, String numDoc) throws Exception {
-    List<TO_ReciboColateral> lista = null;
+    
+    String sql = """
+            select * 
+            from sp_mac_rep_buscar_recibo_colateral(
+            :opcBusqueda,:recColSerie,:recColCodigo,:recColVerificacion,:numSolicitud,:idTipoDoc,:numDoc)""";
 
-    lista = s
-        .createNativeQuery("select * from sp_mac_rep_buscar_recibo_colateral(?,?,?,?,?,?,?)",
-            TO_ReciboColateral.class)
-        .setParameter(1, opcBusqueda).setParameter(2, recColSerie).setParameter(3, recColCodigo)
-        .setParameter(4, recColVerificacion).setParameter(5, numSolicitud)
-        .setParameter(6, idTipoDoc).setParameter(7, numDoc).getResultList();
-
-    return lista;
+    return s
+        .createNativeQuery(sql, TO_ReciboColateral.class)
+        .setParameter("opcBusqueda", opcBusqueda)
+        .setParameter("recColSerie", recColSerie)
+        .setParameter("recColCodigo", recColCodigo)
+        .setParameter("recColVerificacion", recColVerificacion)
+        .setParameter("numSolicitud", numSolicitud)
+        .setParameter("idTipoDoc", idTipoDoc)
+        .setParameter("numDoc", numDoc)
+        .getResultList();
   }
 
   @Override
   public TO_DesagueIndustrialInspeccion detalleVMAImporteFacturado(Session s, Long suministro)
       throws Exception {
-    TO_DesagueIndustrialInspeccion obj = null;
-    obj = s
-        .createNativeQuery("select * from sp_mac_detalleVMAImporteFacturado(?)",
+    return s
+        .createNativeQuery("select * from sp_mac_detalleVMAImporteFacturado(:suministro)",
             TO_DesagueIndustrialInspeccion.class)
-        .setParameter(1, suministro).uniqueResultOptional().orElse(null);
-    return obj;
+        .setParameter("suministro", suministro).uniqueResultOptional().orElse(null);
   }
 
   @Override
   public List<TO_Nota> buscarNotaCNP__MAC(Session s, Integer opcBusqueda, String notaSerie,
       String notaCodigo, String notaVerificacion, Long numSolicitud, String idTipoDoc,
       String numDoc) throws Exception {
-    List<TO_Nota> lista = null;
-    lista =
-        s.createNativeQuery("select * from sp_mac_rep_buscar_nota(?,?,?,?,?,?,?)", TO_Nota.class)
-            .setParameter(1, opcBusqueda).setParameter(2, notaSerie).setParameter(3, notaCodigo)
-            .setParameter(4, notaVerificacion).setParameter(5, numSolicitud)
-            .setParameter(6, idTipoDoc).setParameter(7, numDoc).getResultList();
-    return lista;
+    
+    String sql = """
+      select * from sp_mac_rep_buscar_nota(
+      :opcBusqueda,:notaSerie,:notaCodigo,:notaVerificacion,:numSolicitud,:idTipoDoc,:numDoc)""";
+    
+    return
+        s.createNativeQuery(sql, TO_Nota.class)
+            .setParameter("opcBusqueda", opcBusqueda)
+            .setParameter("notaSerie", notaSerie)
+            .setParameter("notaCodigo", notaCodigo)
+            .setParameter("notaVerificacion", notaVerificacion)
+            .setParameter("numSolicitud", numSolicitud)
+            .setParameter("idTipoDoc", idTipoDoc)
+            .setParameter("numDoc", numDoc)
+            .getResultList();
   }
 
   @Override
@@ -1451,9 +1487,16 @@ public class ConsultaMACDAO implements ConsultaMACDAOLocal {
     try {
       // Devuelve el ultimo registro ligado al suministro siempre y cuando aún no se
       // haya registrado el convenio
-      List<TbConvenioDeudaParametrosAutorizados> lista = s.createNativeQuery(
-          "FROM TbConvenioDeudaParametrosAutorizados t WHERE t.numInscripcion = ? AND t.flagConvenioGenerado=false ORDER BY t.fechaRegistro desc",
-          TbConvenioDeudaParametrosAutorizados.class).setParameter(1, numInscripcion)
+      
+      String hql = """
+        FROM TbConvenioDeudaParametrosAutorizados t 
+        WHERE t.numInscripcion = :numInscripcion 
+        AND t.flagConvenioGenerado = false 
+        ORDER BY t.fechaRegistro desc""";
+      
+      List<TbConvenioDeudaParametrosAutorizados> lista = s.createNativeQuery(hql,
+          TbConvenioDeudaParametrosAutorizados.class)
+          .setParameter("numInscripcion", numInscripcion)
           .getResultList();
 
       if (lista != null && !lista.isEmpty()) {
@@ -1512,11 +1555,15 @@ public class ConsultaMACDAO implements ConsultaMACDAOLocal {
       throws Exception {
     TO_CartaRoturaPavimento toCartaRoturaPavimento = null;
     try {
+      
+      String hql = """
+        FROM TbOficioRpta t 
+        WHERE t.corrCartaMunicipalidadRoturaPavimento = :corr 
+        AND t.tbOficioRptaPK.oficioAnio = :anio 
+        AND t.idCorrZonal = :zonal""";
+      
       TbOficioRpta tbOficioRpta = s
-          .createQuery(
-              "FROM TbOficioRpta t WHERE t.corrCartaMunicipalidadRoturaPavimento = :corr AND "
-                  + "t.tbOficioRptaPK.oficioAnio = :anio AND t.idCorrZonal = :zonal",
-              TbOficioRpta.class)
+          .createQuery(hql, TbOficioRpta.class)
           .setParameter("corr", corrCartaMunicipalidadRoturaPavimento)
           .setParameter("anio", cartaAnio).setParameter("zonal", idCorrZonal).uniqueResult();
 
@@ -1599,7 +1646,7 @@ public class ConsultaMACDAO implements ConsultaMACDAOLocal {
   public MontosSuministro obtenerMontosSuministroCtaCte(Session s, Long numInscripcion) {
     MontosSuministro monto =
         s.createNamedQuery("MontosSuministro.getMontosCtaCte", MontosSuministro.class)
-            .setParameter(1, numInscripcion).uniqueResultOptional().orElse(null);
+            .setParameter("numInscripcion", numInscripcion).uniqueResultOptional().orElse(null);
     return monto;
   }
 
@@ -1612,7 +1659,7 @@ public class ConsultaMACDAO implements ConsultaMACDAOLocal {
           .createNamedQuery(
               "mac_TableBeanBinding_Consulta_Cuenta_Corriente_Cabecera.getCabezaCuentaCorriente",
               mac_TableBeanBinding_Consulta_Cuenta_Corriente_Cabecera.class)
-          .setParameter(1, num_inscripcion).getResultList();
+          .setParameter("num_inscripcion", num_inscripcion).getResultList();
     } catch (RuntimeException e) {
       verlog.warn("AdministrarSuministroDAO-------->" + e.getMessage());
       throw e;
@@ -1629,7 +1676,7 @@ public class ConsultaMACDAO implements ConsultaMACDAOLocal {
           .createNamedQuery(
               "mac_TableBeanBinding_Consulta_Cuenta_Corriente_Cabecera.getCabezaCuentaCorriente",
               mac_TableBeanBinding_Consulta_Cuenta_Corriente_Cabecera.class)
-          .setParameter(1, num_inscripcion).uniqueResultOptional().orElse(null);
+          .setParameter("num_inscripcion", num_inscripcion).uniqueResultOptional().orElse(null);
 
     } catch (RuntimeException e) {
       verlog.warn("buscarConsultaCuentaCorrienteDatos-------->" + e.getMessage());
@@ -1643,10 +1690,11 @@ public class ConsultaMACDAO implements ConsultaMACDAOLocal {
       String idEstCargoT, Long idConcepto, Boolean flagAnulados) throws Exception {
     List<CargosSuministro> retorno =
         s.createNamedQuery("CargosSuministro.getCargosSuministro", CargosSuministro.class)
-            .setParameter(1, numInscripcion)
-            .setParameter(2, flagAnulados && idEstCargoT.isEmpty() ? "0" : idEstCargoT)// 0:Solo
+            .setParameter("numInscripcion", numInscripcion)
+            .setParameter("idEstCargo", flagAnulados && idEstCargoT.isEmpty() ? "0" : idEstCargoT)// 0:Solo
                                                                                        // Anulados
-            .setParameter(3, idConcepto == null ? -1L : idConcepto).setParameter(4, flagAnulados)
+            .setParameter("idConcepto", idConcepto == null ? -1L : idConcepto)
+            .setParameter("flagAnulados", flagAnulados)
             .getResultList();
     return retorno;
   }
@@ -1656,20 +1704,19 @@ public class ConsultaMACDAO implements ConsultaMACDAOLocal {
       throws Exception {
     CargosSuministro cargoSuministro =
         s.createNamedQuery("CargosSuministro.getCargoSuministroById", CargosSuministro.class)
-            .setParameter(1, idCorrCargosSuministro).uniqueResultOptional().orElse(null);
+            .setParameter("idCorrCargosSuministro", idCorrCargosSuministro).uniqueResultOptional().orElse(null);
     return cargoSuministro;
   }
 
   @Override
   public List<DatosBasicosSuministro> buscarSuministroBasico_Tipo_Documento(Session s,
       String tipoDocumento, String numeroDocumento) throws Exception {
-    List<DatosBasicosSuministro> lista = null;
-    lista = s
+    return s
         .createNamedQuery("DatosBasicosSuministro.getSuministroPorNumeroDocumento",
             DatosBasicosSuministro.class)
-        .setParameter(1, tipoDocumento).setParameter(2, numeroDocumento).getResultList();
-
-    return lista;
+        .setParameter("tipoDocumento", tipoDocumento)
+        .setParameter("numeroDocumento", numeroDocumento)
+        .getResultList();
   }
 
   @Override
@@ -1715,24 +1762,14 @@ public class ConsultaMACDAO implements ConsultaMACDAOLocal {
                   + " SINO AL SUMINISTRO N° " + numInscripcionAux);
         }
         tbReclamo = tbRecursoApelacion.getTbReclamo();
-        // if (Boolean.TRUE == tbReclamo.getFlagReclamoFinalizado()) throw new
-        // ExceptionComercial(tbReclamo.getObservacionFin());
         tbRecursoApelacionResolucionSunass =
             tbRecursoApelacion.getTbRecursoApelacionResolucionSunass();
-        // if (tbRecursoApelacionResolucionSunass != null) throw new ExceptionComercial("APELACION
-        // N° " + numApelacion + " YA CUENTA CON RESOLUCIÓN DE SUNASS N° " +
-        // tbRecursoApelacionResolucionSunass.getRsNumero() + "-" +
-        // tbRecursoApelacionResolucionSunass.getRsAnio() + ".");
+        
         if (tbRecursoApelacion.getIdUsuarioEnvioExpedienteSunass() == null) {
           throw new ExceptionComercial(
               "APELACION N° " + numApelacion + " NO HA SIDO ENVIADO A SUNASS");
         }
-        // if
-        // (!Parametro.IdEstadoApelacion_REMITIDO_A_SUNASS.getVal().equals(tbRecursoApelacion.getIdEstadoApelacionT()))
-        // throw new ExceptionComercial("APELACION N° " + numApelacion + " ESTÁ EN ESTADO '" +
-        // Parametro.getEstadoApelacion(tbRecursoApelacion.getIdEstadoApelacionT()).getDescripcion()
-        // + "', DEBE ESTAR EN ESTADO '" +
-        // Parametro.IdEstadoApelacion_REMITIDO_A_SUNASS.getDescripcion() + "'");
+        
         // tbReclamoFacadeLocal.verificarTieneQueja(tbReclamo);// APEDIDO DEL SEÑOR
         // PATIÑO POR CORREO DEL 22/05/2024
         // SUBIR ARCHIVO

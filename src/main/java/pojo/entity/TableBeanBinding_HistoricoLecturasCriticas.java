@@ -22,7 +22,7 @@ import jakarta.persistence.SqlResultSetMapping;
 @Entity
 @NamedNativeQueries({@NamedNativeQuery(
     name = "TableBeanBinding_HistoricoLecturasCriticas.sp_me_getseguimientocriticaslecturas",
-    query = "select * from sp_me_getseguimientocriticaslecturas(?,?,?);",
+    query = "select * from sp_me_getseguimientocriticaslecturas(:numInscripcion,:idPeriodoAnio,:idPeriodoMes);",
     resultSetMapping = "mappingTableBeanBinding_HistoricoLecturasCriticas")})
 @SqlResultSetMapping(name = "mappingTableBeanBinding_HistoricoLecturasCriticas",
     entities = {@EntityResult(entityClass = TableBeanBinding_HistoricoLecturasCriticas.class,

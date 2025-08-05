@@ -2652,7 +2652,9 @@ public class AdministrarPadronLecturasBusiness implements AdministrarPadronLectu
 			lista = s
 					.createNamedQuery("TableBeanBinding_HistoricoLecturasCriticas.sp_me_getseguimientocriticaslecturas",
 							TableBeanBinding_HistoricoLecturasCriticas.class)
-					.setParameter(1, numInscripcion).setParameter(2, idPeriodoAnio).setParameter(3, idPeriodoMes)
+					.setParameter("numInscripcion", numInscripcion)
+					.setParameter("idPeriodoAnio", idPeriodoAnio)
+					.setParameter("idPeriodoMes", idPeriodoMes)
 					.list();
 
 			if (lista == null || lista.isEmpty()) {
@@ -4007,6 +4009,7 @@ public class AdministrarPadronLecturasBusiness implements AdministrarPadronLectu
 							TbHistoricoPromedioSuministro.class)
 					.setParameter("numInscripcion", numInscripcion).setParameter("consumoPromedio", consumoPromedio)
 					.setMaxResults(1).uniqueResultOptional().orElse(null);
+			
 			if (tbHistoricoPromedioSuministro != null) {
 				Collection<TbHistoricoPromedioSuministroDetalle> coleccionHistoricoPromedioSuministroDetalle = tbHistoricoPromedioSuministro
 						.getTbHistoricoPromedioSuministroDetalleCollection();

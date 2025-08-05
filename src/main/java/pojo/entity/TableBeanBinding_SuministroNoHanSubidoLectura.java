@@ -22,11 +22,11 @@ import jakarta.persistence.SqlResultSetMapping;
 @NamedNativeQueries({
     @NamedNativeQuery(
         name = "TableBeanBinding_SuministroNoHanSubidoLectura.getSuministroNoHanSubidoLectura",
-        query = "select * from sp_me_consultar_suministros_no_le_han_subido_lectura(?,?,?,?,?);",
+        query = "select * from sp_me_consultar_suministros_no_le_han_subido_lectura(:v_periodo_anio,:v_periodo_mes,:v_provincia,:v_distrito,:v_ciclo);",
         resultSetMapping = "mappingSuministroNoHanSubidoLectura"),
     @NamedNativeQuery(
         name = "TableBeanBinding_SuministroNoHanSubidoLectura.getSuministroNoHanSubidoLecturaBySector",
-        query = "select * from sp_me_consultar_suministros_no_le_han_subido_lectura(?,?,?,?,?,?);",
+        query = "select * from sp_me_consultar_suministros_no_le_han_subido_lectura(:v_periodo_anio,:v_periodo_mes,:v_provincia,:v_distrito,:v_ciclo,:v_idSector);",
         resultSetMapping = "mappingSuministroNoHanSubidoLectura")})
 @SqlResultSetMapping(name = "mappingSuministroNoHanSubidoLectura",
     entities = {@EntityResult(entityClass = TableBeanBinding_SuministroNoHanSubidoLectura.class,

@@ -16,15 +16,10 @@ import pojo.TableBeanBinding_SecuenciaLecturaPK;
  */
 @Entity
 @NamedNativeQuery(name = "TableBeanBinding_SecuenciaLectura.getListaSecuenciaLectura",
-    query = "select * from f_getSecuenciaLecturas(?);",
+    query = "select * from f_getSecuenciaLecturas(:numCorrRuta);",
     resultSetMapping = "mappingTableBeanBinding_SecuenciaLectura")
 @SqlResultSetMapping(name = "mappingTableBeanBinding_SecuenciaLectura",
     entities = {@EntityResult(entityClass = TableBeanBinding_SecuenciaLectura.class, fields = {
-        // @FieldResult(name = "numSecLectura", column = "num_sec_lectura"),
-        // @FieldResult(name = "numInscripcion", column = "num_inscripcion"),
-        // @FieldResult(name = "secuencia", column = "descripcion"),
-        // @FieldResult(name = "descProvincia", column = "desc_provincia"),
-        // @FieldResult(name = "descDistrito", column = "desc_distrito"),
         @FieldResult(name = "codCatastral", column = "cod_catastral"),
         @FieldResult(name = "pkTableBeanBindingSecuencia_lectura.numSecLectura",
             column = "num_sec_lectura"),

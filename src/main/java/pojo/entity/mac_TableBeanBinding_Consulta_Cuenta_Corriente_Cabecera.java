@@ -14,7 +14,7 @@ import jakarta.persistence.Temporal;
 @Entity
 @NamedNativeQuery(
     name = "mac_TableBeanBinding_Consulta_Cuenta_Corriente_Cabecera.getCabezaCuentaCorriente",
-    query = "select * from sp_mac_consulta_cuenta_corriente_cabecera(?)",
+    query = "select * from sp_mac_consulta_cuenta_corriente_cabecera(:num_inscripcion)",
     resultSetMapping = "mappingConsultaCuentaCorrCabeza")
 @SqlResultSetMapping(name = "mappingConsultaCuentaCorrCabeza", entities = {@EntityResult(
     entityClass = mac_TableBeanBinding_Consulta_Cuenta_Corriente_Cabecera.class,

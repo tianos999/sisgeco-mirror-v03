@@ -204,7 +204,7 @@ public class ConsultaCASBusiness implements ConsultaCASBusinessLocal {
             tbClienteImpedimento = s.createNamedQuery(
                     "TbClienteImpedimento.findByIdCorrClienteImpedimento", TbClienteImpedimento.class)
                 .setParameter("idCorrClienteImpedimento", idCorrClienteImpedimento).uniqueResult();
-            if (tbClienteImpedimento == null) throw new ExceptionComercial("IMPEDIMENTO PERMANENTE NO ENCONTRADO");            
+            if (tbClienteImpedimento == null) throw new ExceptionComercial("IMPEDIMENTO PERMANENTE NO ENCONTRADO");
             Date now = Calendar.getInstance().getTime();
             tbClienteImpedimento.setObservacionSubsanacion(observacionLevantamiento);
             tbClienteImpedimento.setFechaSubsanacion(fechaLevantamiento);

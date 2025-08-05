@@ -17,14 +17,14 @@ import jakarta.persistence.SqlResultSetMapping;
 @Entity
 @NamedNativeQueries({
     @NamedNativeQuery(name = "mac_TableBeanBinding_buscarConvenio.getConvenioNombreDireccion",
-        query = "select * from sp_mac_getconvenios_by_nombre_direccion(?,?,?,?);",
+        query = "select * from sp_mac_getconvenios_by_nombre_direccion(:nombre,:direccion,:numRegistrosDevolver,:inicioPaginaActual);",
         resultSetMapping = "mappingMac_TableBeanBinding_buscarConvenio"),
     @NamedNativeQuery(name = "mac_TableBeanBinding_buscarConvenio.getConvenioNumInscripcion",
-        query = "select * from sp_mac_getconvenios_by_num_inscripcion(?,?,?);",
+        query = "select * from sp_mac_getconvenios_by_num_inscripcion(:numInscripcion,:numRegistroDevolver,:inicioPaginaActual);",
         resultSetMapping = "mappingMac_TableBeanBinding_buscarConvenio"),
     @NamedNativeQuery(
         name = "mac_TableBeanBinding_buscarConvenio.getConvenioNumeroDocumentoTitularSuministro",
-        query = "select * from sp_mac_getconvenios_by_tipo_documento_titular_suministro(?,?,?,?);",
+        query = "select * from sp_mac_getconvenios_by_tipo_documento_titular_suministro(:idTipoDocumento,:numDocumento,:numRegistroDevolver,:inicioPaginaActual);",
         resultSetMapping = "mappingMac_TableBeanBinding_buscarConvenio")})
 @SqlResultSetMapping(name = "mappingMac_TableBeanBinding_buscarConvenio",
     entities = {@EntityResult(entityClass = mac_TableBeanBinding_buscarConvenio.class,

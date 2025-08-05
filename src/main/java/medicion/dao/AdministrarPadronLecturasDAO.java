@@ -162,8 +162,11 @@ public class AdministrarPadronLecturasDAO implements AdministrarPadronLecturasDA
 			lista = s
 					.createNamedQuery("me_TableBeanBinding_PadronLecturas.getPrevioPadronLect",
 							me_TableBeanBinding_PadronLecturas.class)
-					.setParameter(1, id_provincia).setParameter(2, id_distrito).setParameter(3, id_ciclo)
-					.setParameter(4, id_ruta).list();
+					.setParameter("id_provincia", id_provincia)
+					.setParameter("id_distrito", id_distrito)
+					.setParameter("id_ciclo", id_ciclo)
+					.setParameter("id_ruta", id_ruta)
+					.list();
 		} catch (HibernateException e) {
 			throw e;
 		}
@@ -178,8 +181,11 @@ public class AdministrarPadronLecturasDAO implements AdministrarPadronLecturasDA
 			lista = s
 					.createNamedQuery("me_TableBeanBinding_DataPadronLecturas.getPrevioRutasPadronLect",
 							me_TableBeanBinding_PrevioRutasPadronLecturas.class)
-					.setParameter(1, id_provincia).setParameter(2, id_distrito).setParameter(3, id_ciclo)
-					.setParameter(4, id_sector).getResultList();
+					.setParameter("id_provincia", id_provincia)
+					.setParameter("id_distrito", id_distrito)
+					.setParameter("id_ciclo", id_ciclo)
+					.setParameter("id_sector", id_sector)
+					.getResultList();
 		} catch (HibernateException e) {
 			throw e;
 		}
@@ -195,7 +201,9 @@ public class AdministrarPadronLecturasDAO implements AdministrarPadronLecturasDA
 			lista = s
 					.createNamedQuery("me_TableBeanBinding_SuministrosSinSecuenciaLect.getSuminSinSecLect",
 							me_TableBeanBinding_SuministrosSinSecuenciaLect.class)
-					.setParameter(1, id_provincia).setParameter(2, id_distrito).setParameter(3, id_ciclo)
+					.setParameter("id_provincia", id_provincia)
+					.setParameter("id_distrito", id_distrito)
+					.setParameter("id_ciclo", id_ciclo)
 					.getResultList();
 		} catch (HibernateException e) {
 			throw e;
@@ -212,8 +220,12 @@ public class AdministrarPadronLecturasDAO implements AdministrarPadronLecturasDA
 			lista = s
 					.createNamedQuery("me_TableBeanBinding_EmitirRutasPadronLecturas.getPrevioRutasPadronLect",
 							me_TableBeanBinding_EmitirRutasPadronLecturas.class)
-					.setParameter(1, periodoAnio).setParameter(2, periodoMes).setParameter(3, id_provincia)
-					.setParameter(4, id_distrito).setParameter(5, id_ciclo).getResultList();
+					.setParameter("periodoAnio", periodoAnio)
+					.setParameter("periodoMes", periodoMes)
+					.setParameter("id_provincia", id_provincia)
+					.setParameter("id_distrito", id_distrito)
+					.setParameter("id_ciclo", id_ciclo)
+					.getResultList();
 		} catch (HibernateException e) {
 			throw e;
 		}
@@ -228,8 +240,13 @@ public class AdministrarPadronLecturasDAO implements AdministrarPadronLecturasDA
 			lista = s
 					.createNamedQuery("me_TableBeanBinding_EmitirPadronLecturas.getEmisionPadronLecturas",
 							me_TableBeanBinding_EmitirPadronLecturas.class)
-					.setParameter(1, id_provincia).setParameter(2, id_distrito).setParameter(3, anio)
-					.setParameter(4, mes).setParameter(5, id_sector).setParameter(6, id_ruta).setParameter(7, id_ciclo)
+					.setParameter("id_provincia", id_provincia)
+					.setParameter("id_distrito", id_distrito)
+					.setParameter("anio", anio)
+					.setParameter("mes", mes)
+					.setParameter("id_sector", id_sector)
+					.setParameter("id_ruta", id_ruta)
+					.setParameter("id_ciclo", id_ciclo)
 					.getResultList();
 		} catch (HibernateException e) {
 			throw e;

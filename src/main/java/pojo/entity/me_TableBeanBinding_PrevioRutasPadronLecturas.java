@@ -11,7 +11,7 @@ import jakarta.persistence.SqlResultSetMapping;
 
 @Entity
 @NamedNativeQuery(name = "me_TableBeanBinding_DataPadronLecturas.getPrevioRutasPadronLect",
-    query = "select * from sp_me_previo_rutas_padron_lect(?,?,?,?);",
+    query = "select * from sp_me_previo_rutas_padron_lect(:id_provincia,:id_distrito,:id_ciclo,:id_sector);",
     resultSetMapping = "mappingMedidcionPrevioRutasGenerarPadron")
 @SqlResultSetMapping(name = "mappingMedidcionPrevioRutasGenerarPadron",
     entities = {@EntityResult(entityClass = me_TableBeanBinding_PrevioRutasPadronLecturas.class,

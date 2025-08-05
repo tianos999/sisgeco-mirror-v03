@@ -82,37 +82,41 @@ public class AdministrarLecturasDAO implements AdministrarLecturasDAOLocal {
 
 	@Override
 	public List<TableBeanBinding_SecuenciaLectura> buscarTBBSecuenciasRutaLectura(Session s, int numCorrRuta) {
-		List<TableBeanBinding_SecuenciaLectura> lista = null;
-		lista = s.createNamedQuery("TableBeanBinding_SecuenciaLectura.getListaSecuenciaLectura",
-				TableBeanBinding_SecuenciaLectura.class).setParameter(1, numCorrRuta).getResultList();
-		return lista;
+		return s.createNamedQuery("TableBeanBinding_SecuenciaLectura.getListaSecuenciaLectura",
+				TableBeanBinding_SecuenciaLectura.class)
+		    .setParameter("numCorrRuta", numCorrRuta)
+		    .getResultList();
 	}
 
 	@Override
 	public List<TableBeanBinding_SuministroNoHanSubidoLectura> obtenerSuministroQueNoHanSubidoLectura(Session s,
 			int v_periodo_anio, int v_periodo_mes, int v_provincia, int v_distrito, int v_ciclo) throws Exception {
-		List<TableBeanBinding_SuministroNoHanSubidoLectura> lista = null;
-		lista = s
+	  return s
 				.createNamedQuery("TableBeanBinding_SuministroNoHanSubidoLectura.getSuministroNoHanSubidoLectura",
 						TableBeanBinding_SuministroNoHanSubidoLectura.class)
-				.setParameter(1, v_periodo_anio).setParameter(2, v_periodo_mes).setParameter(3, v_provincia)
-				.setParameter(4, v_distrito).setParameter(5, v_ciclo).getResultList();
-		return lista;
+				.setParameter("v_periodo_anio", v_periodo_anio)
+				.setParameter("v_periodo_mes", v_periodo_mes)
+				.setParameter("v_provincia", v_provincia)
+				.setParameter("v_distrito", v_distrito)
+				.setParameter("v_ciclo", v_ciclo)
+				.getResultList();
 	}
 
 	@Override
 	public List<TableBeanBinding_SuministroNoHanSubidoLectura> obtenerSuministroQueNoHanSubidoLecturaBySector(Session s,
 			int v_periodo_anio, int v_periodo_mes, int v_provincia, int v_distrito, int v_ciclo, int v_idSector)
 			throws Exception {
-		List<TableBeanBinding_SuministroNoHanSubidoLectura> lista = null;
-		lista = s
+	  return s
 				.createNamedQuery(
 						"TableBeanBinding_SuministroNoHanSubidoLectura.getSuministroNoHanSubidoLecturaBySector",
 						TableBeanBinding_SuministroNoHanSubidoLectura.class)
-				.setParameter(1, v_periodo_anio).setParameter(2, v_periodo_mes).setParameter(3, v_provincia)
-				.setParameter(4, v_distrito).setParameter(5, v_ciclo).setParameter(6, v_idSector).getResultList();
-
-		return lista;
+				.setParameter("v_periodo_anio", v_periodo_anio)
+				.setParameter("v_periodo_mes", v_periodo_mes)
+				.setParameter("v_provincia", v_provincia)
+				.setParameter("v_distrito", v_distrito)
+				.setParameter("v_ciclo", v_ciclo)
+				.setParameter("v_idSector", v_idSector)
+				.getResultList();
 	}
 
 	public Boolean verificarHayCriticasSinLevantar(Session s, int v_periodo_anio, int v_periodo_mes, int v_provincia,
