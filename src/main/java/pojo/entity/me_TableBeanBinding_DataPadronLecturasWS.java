@@ -17,15 +17,15 @@ import jakarta.persistence.SqlResultSetMapping;
 @Entity
 @NamedNativeQueries({
     @NamedNativeQuery(name = "me_TableBeanBinding_DataPadronLecturasWS.getDataPadronLecturasWS",
-        query = "select * from sp_me_getdatapadronlecturas_ws(?,?,?,?,?,?)",
+        query = "select * from sp_me_getdatapadronlecturas_ws(:idProvincia,:idDistrito,:anio,:mes,:numRuta,:idCiclo)",
         resultSetMapping = "mappingme_TableBeanBinding_DataPadronLecturasWS"),
     @NamedNativeQuery(
         name = "me_TableBeanBinding_DataPadronLecturasWS.getInfoSuministrosParaSubirLecturasWS",
-        query = "select * from sp_me_get_info_suministros_subir_lecturas_ws(?,?,?,?,?,?)",
+        query = "select * from sp_me_get_info_suministros_subir_lecturas_ws(:idProvincia,:idDistrito,:anio,:mes,:numRuta,:idCiclo)",
         resultSetMapping = "mappingme_TableBeanBinding_DataPadronLecturasWS"),
     @NamedNativeQuery(
         name = "me_TableBeanBinding_DataPadronLecturasWS.getInfoSuministroParaSubirLecturaWS",
-        query = "select * from sp_me_get_info_suministro_subir_lectura_ws(?,?,?)",
+        query = "select * from sp_me_get_info_suministro_subir_lectura_ws(:numSuministro,:anio,:mes)",
         resultSetMapping = "mappingme_TableBeanBinding_DataPadronLecturasWS")})
 @SqlResultSetMapping(name = "mappingme_TableBeanBinding_DataPadronLecturasWS", entities = {
     @EntityResult(entityClass = me_TableBeanBinding_DataPadronLecturasWS.class, fields = {

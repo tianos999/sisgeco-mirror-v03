@@ -14,7 +14,7 @@ import jakarta.persistence.Temporal;
 @Entity
 @NamedNativeQuery(
     name = "me_TableBeanBinding_notificaciones_consumos_altos.getnotificaciones_consumos",
-    query = "select * from sp_me_rep_notificaciones_inspecciones(?,?,?,?,?,?)",
+    query = "select * from sp_me_rep_notificaciones_inspecciones(:fecha,:idProvincia,:idDistrito,:idCiclo,:idSector,:idManzana)",
     resultSetMapping = "mappingMedidcionNotificaciones")
 @SqlResultSetMapping(name = "mappingMedidcionNotificaciones",
     entities = {@EntityResult(entityClass = me_TableBeanBinding_notificaciones_consumos_altos.class,

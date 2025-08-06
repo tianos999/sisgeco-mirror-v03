@@ -304,7 +304,9 @@ public class OtassDAO implements OtassDAOLocal {
 		List<Ota_TableBeanBinding_Padron_Visitas> listTbProyectoOtassPadronDetalleVisita = s
 				.createNamedQuery("Ota_TableBeanBinding_Padron_Visita.sp_ota_visitas_avance_id_persona",
 						Ota_TableBeanBinding_Padron_Visitas.class)
-				.setParameter(1, idPersona).setParameter(2, idProyectoOtass).setParameter(3, flagAnulado)
+				.setParameter("idPersona", idPersona)
+				.setParameter("idProyectoOtass", idProyectoOtass)
+				.setParameter("flagAnulado", flagAnulado)
 				.getResultList();
 
 		registrarOtassLog(s, Parametro.idTipoLog_CONSULTAR.getInteger(), "APP", null, null,
@@ -615,16 +617,20 @@ public class OtassDAO implements OtassDAOLocal {
 	public List<Ota_TableBeanBinding_Padron_Visitas> buscarVisitas(Session s, Integer idProvincia, Integer idDistrito,
 			Long idProyectoOtass, Long idActividad, String idPersona, Long numInscripcion, Date fechaInicio,
 			Date fechaFin) throws Exception {
+	  
 		List<Ota_TableBeanBinding_Padron_Visitas> listTbProyectoOtassPadronDetalleVisita = s
 				.createNamedQuery("Ota_TableBeanBinding_Padron_Visita.sp_ota_visitas",
 						Ota_TableBeanBinding_Padron_Visitas.class)
-				.setParameter(1, idProvincia, StandardBasicTypes.INTEGER)
-				.setParameter(2, idDistrito, StandardBasicTypes.INTEGER).setParameter(3, idProyectoOtass)
-				.setParameter(4, idActividad, StandardBasicTypes.LONG)
-				.setParameter(5, idPersona, StandardBasicTypes.STRING)
-				.setParameter(6, numInscripcion, StandardBasicTypes.LONG)
-				.setParameter(7, fechaInicio, StandardBasicTypes.DATE)
-				.setParameter(8, fechaFin, StandardBasicTypes.DATE).getResultList();
+				.setParameter("idProvincia", idProvincia, StandardBasicTypes.INTEGER)
+				.setParameter("idDistrito", idDistrito, StandardBasicTypes.INTEGER)
+				.setParameter("idProyectoOtass", idProyectoOtass)
+				.setParameter("idActividad", idActividad, StandardBasicTypes.LONG)
+				.setParameter("idPersona", idPersona, StandardBasicTypes.STRING)
+				.setParameter("numInscripcion", numInscripcion, StandardBasicTypes.LONG)
+				.setParameter("fechaInicio", fechaInicio, StandardBasicTypes.DATE)
+				.setParameter("fechaFin", fechaFin, StandardBasicTypes.DATE)
+				.getResultList();
+		
 		registrarOtassLog(s, Parametro.idTipoLog_CONSULTAR.getInteger(), "MONITOREO DE PROYECTOS OTASS", null, null,
 				"sp_ota_visitas(" + idProvincia + ", " + idDistrito + ", " + idProyectoOtass + ", " + idActividad + ", "
 						+ idPersona + ", " + numInscripcion + ", "
@@ -693,7 +699,9 @@ public class OtassDAO implements OtassDAOLocal {
 		lista = s
 				.createNamedQuery("mac_TableBeanBinding_Consulta_Cuenta_Corriente_Detalle.getDetalleCuentaCorriente",
 						mac_TableBeanBinding_Consulta_Cuenta_Corriente_Detalle.class)
-				.setParameter(1, num_inscripcion).getResultList();
+				.setParameter("num_inscripcion", num_inscripcion)
+				.getResultList();
+		
 		registrarOtassLog(s, Parametro.idTipoLog_CONSULTAR.getInteger(), "APP", null, null,
 				"sp_mac_consulta_cuenta_corriente_detalle(" + num_inscripcion + ")", null, null, null, null, idPersona,
 				nombreCompleto);
@@ -754,7 +762,10 @@ public class OtassDAO implements OtassDAOLocal {
 		Ota_TableBeanBinding_Proyecto_Otass ota_TableBeanBinding_Proyecto_Otass = s
 				.createNamedQuery("Ota_TableBeanBinding_Proyecto_Otass.sp_ota_proyecto",
 						Ota_TableBeanBinding_Proyecto_Otass.class)
-				.setParameter(1, idProyectoOtass).uniqueResultOptional().orElse(null);
+				.setParameter("idProyectoOtass", idProyectoOtass)
+				.uniqueResultOptional()
+				.orElse(null);
+		
 		registrarOtassLog(s, Parametro.idTipoLog_CONSULTAR.getInteger(), "MANTENIMIENTO DE PROYECTOS",
 				"tb_proyecto_otass", null, "sp_ota_proyectos()", null, null, null, null, null, null);
 		return ota_TableBeanBinding_Proyecto_Otass;
@@ -825,7 +836,10 @@ public class OtassDAO implements OtassDAOLocal {
 		Ota_TableBeanBinding_Proyecto_Otass_Zonal ota_TableBeanBinding_Proyecto_Otass_Zonal = s
 				.createNamedQuery("Ota_TableBeanBinding_Proyecto_Otass_Zonal.sp_ota_proyecto_zonal",
 						Ota_TableBeanBinding_Proyecto_Otass_Zonal.class)
-				.setParameter(1, idProyectoOtassZonal).uniqueResultOptional().orElse(null);
+				.setParameter("idProyectoOtassZonal", idProyectoOtassZonal)
+				.uniqueResultOptional()
+				.orElse(null);
+		
 		registrarOtassLog(s, Parametro.idTipoLog_CONSULTAR.getInteger(), "MANTENIMIENTO DE PROYECTOS ZONAL",
 				"tb_proyecto_otass_zonal", null, "sp_ota_proyectos_zonal(" + idProyectoOtassZonal + ")", null, null,
 				null, null, null, null);
@@ -853,9 +867,11 @@ public class OtassDAO implements OtassDAOLocal {
 			String fechaFinTrabajo, Boolean flagHabilitado) throws Exception {
 		TbProyectoOtassPersonal proyecto1 = new TbProyectoOtassPersonal(
 				Funciones.getSiguienteCorrelativoTabla(s, "TbProyectoOtassPersonal", "idProyectoOtassPersonal"));
+		
 		TbProyectoOtassPersonal proyecto2 = s
 				.createNamedQuery("TbProyectoOtassPersonal.findByIdPersona", TbProyectoOtassPersonal.class)
 				.setParameter("idPersona", idPersona).uniqueResultOptional().orElse(null);
+		
 		TbProyectoOtassPersonal tbProyectoOtassPersonal = (registrarActualizar.equals("1")) ? proyecto1 : proyecto2;
 		TbProyectoOtassPersonal tbProyectoOtassPersonalAnterior = (TbProyectoOtassPersonal) SerializationUtils
 				.clone(tbProyectoOtassPersonal);
@@ -923,10 +939,14 @@ public class OtassDAO implements OtassDAOLocal {
 	@Override
 	public List<Ota_TableBeanBinding_Personal> consultarListaTbProyectoOtassPersonalGasfiteroEnLocalidadDTO(Session s,
 			Long idProyectoOtass, String idPersona, String nombreCompleto) throws Exception {
+	  
 		List<Ota_TableBeanBinding_Personal> listaTbProyectoOtassPersonal = s
 				.createNamedQuery("Ota_TableBeanBinding_Personal.sp_ota_personal_gasfitero_localidad",
 						Ota_TableBeanBinding_Personal.class)
-				.setParameter(1, idProyectoOtass).setParameter(2, idPersona).getResultList();
+				.setParameter("idProyectoOtass", idProyectoOtass)
+				.setParameter("idPersona", idPersona)
+				.getResultList();
+		
 		registrarOtassLog(s, Parametro.idTipoLog_CONSULTAR.getInteger(), "APP", "tb_proyecto_otass_personal", null,
 				"sp_ota_personal_gasfitero_localidad(" + idProyectoOtass + ", " + idPersona + ")", null, null, null,
 				null, idPersona, nombreCompleto);
@@ -936,9 +956,13 @@ public class OtassDAO implements OtassDAOLocal {
 	@Override
 	public Ota_TableBeanBinding_Personal consultarTbProyectoOtassPersonalDTO(Session s, String idPersona)
 			throws Exception {
+	  
 		Ota_TableBeanBinding_Personal otaTableBeanBindingPersonal = s
 				.createNamedQuery("Ota_TableBeanBinding_Personal.sp_ota_persona", Ota_TableBeanBinding_Personal.class)
-				.setParameter(1, idPersona).uniqueResultOptional().orElse(null);
+				.setParameter("idPersona", idPersona)
+				.uniqueResultOptional()
+				.orElse(null);
+		
 		registrarOtassLog(s, Parametro.idTipoLog_CONSULTAR.getInteger(), "MANTENIMIENTO DE PERSONAL",
 				"tb_proyecto_otass_personal", null, "sp_ota_persona(" + idPersona + ")", null, null, null, null, null,
 				null);
@@ -950,6 +974,7 @@ public class OtassDAO implements OtassDAOLocal {
 		TbProyectoOtassPersonal tbProyectoOtassPersonal = s
 				.createNamedQuery("TbProyectoOtassPersonal.findByIdPersona", TbProyectoOtassPersonal.class)
 				.setParameter("idPersona", idPersona).uniqueResultOptional().orElse(null);
+		
 		Collection<TbProyectoOtassPersonalMeta> tbProyectoOtassPersonalMetaCollection = tbProyectoOtassPersonal
 				.getTbProyectoOtassPersonalMetaCollection();
 		System.out.println("SIZE PK: " + tbProyectoOtassPersonalMetaCollection.size());
@@ -969,6 +994,7 @@ public class OtassDAO implements OtassDAOLocal {
 		TbProyectoOtassPersonal tbProyectoOtassPersonal = s
 				.createNamedQuery("TbProyectoOtassPersonal.findByIdPersona", TbProyectoOtassPersonal.class)
 				.setParameter("idPersona", dni).uniqueResultOptional().orElse(null);
+		
 		if (tbProyectoOtassPersonal == null) {
 			TbUsuario tbUsuario = servicioUsuario.getUsuario(dni);
 			if (tbUsuario != null) {
@@ -1000,6 +1026,7 @@ public class OtassDAO implements OtassDAOLocal {
 		TbProyectoOtassPersonal tbProyectoOtassPersonal = s
 				.createNamedQuery("TbProyectoOtassPersonal.findByIdPersona", TbProyectoOtassPersonal.class)
 				.setParameter("idPersona", idPersona).uniqueResultOptional().orElse(null);
+		
 		if (tbProyectoOtassPersonal != null) {
 			TbUsuario tbUsuario = servicioUsuario.getUsuario(idPersona);
 			if (tbUsuario != null) {
@@ -1045,6 +1072,7 @@ public class OtassDAO implements OtassDAOLocal {
 		TbProyectoOtassPersonalMeta tbProyectoOtassPersonalMeta = s
 				.createNamedQuery("TbProyectoOtassPersonalMeta.findByIdPersona", TbProyectoOtassPersonalMeta.class)
 				.setParameter("idPersona", id).uniqueResultOptional().orElse(null);
+		
 		if (tbProyectoOtassPersonalMeta == null) {
 			TbUsuario tbUsuario = servicioUsuario.getUsuario(id);
 			if (tbUsuario != null) {
@@ -1080,11 +1108,16 @@ public class OtassDAO implements OtassDAOLocal {
 	@Override
 	public Ota_TableBeanBinding_Metas_Total buscarMetasTotal(Session s, Integer idProvincia, Integer idDistrito,
 			Long idProyectoOtass) throws Exception {
+	  
 		Ota_TableBeanBinding_Metas_Total ota_TableBeanBinding_Metas_Total = s
 				.createNamedQuery("Ota_TableBeanBinding_Metas_Total.sp_ota_metas_total",
 						Ota_TableBeanBinding_Metas_Total.class)
-				.setParameter(1, idProvincia).setParameter(2, idDistrito).setParameter(3, idProyectoOtass)
-				.uniqueResultOptional().orElse(null);
+				.setParameter("idProvincia", idProvincia)
+				.setParameter("idDistrito", idDistrito)
+				.setParameter("idProyectoOtass", idProyectoOtass)
+				.uniqueResultOptional()
+				.orElse(null);
+		
 		registrarOtassLog(s, Parametro.idTipoLog_CONSULTAR.getInteger(), "MANTENIMIENTO DE METAS",
 				"tb_proyecto_otass_personal_meta", null,
 				"sp_ota_metas_total(" + idProvincia + ", " + idDistrito + ", " + idProyectoOtass + ")", null, null,
@@ -1095,12 +1128,12 @@ public class OtassDAO implements OtassDAOLocal {
 	@Override
 	public List<Ota_TableBeanBinding_Metas> buscarMetas(Session s, Integer idProvincia, Integer idDistrito,
 			Long idProyectoOtass) throws Exception {
-		List<Ota_TableBeanBinding_Metas> listaMetas = s
-				.createNamedQuery("Ota_TableBeanBinding_Metas.sp_ota_metas_parametros",
+	  return s.createNamedQuery("Ota_TableBeanBinding_Metas.sp_ota_metas_parametros",
 						Ota_TableBeanBinding_Metas.class)
-				.setParameter(1, idProvincia).setParameter(2, idDistrito).setParameter(3, idProyectoOtass)
+				.setParameter("idProvincia", idProvincia)
+				.setParameter("idDistrito", idDistrito)
+				.setParameter("idProyectoOtass", idProyectoOtass)
 				.getResultList();
-		return listaMetas;
 	}
 
 	@Override
@@ -1108,7 +1141,9 @@ public class OtassDAO implements OtassDAOLocal {
 		List<Ota_TableBeanBinding_Meta_Detalle> lista_ota_TableBeanBinding_Meta_Detalle = s
 				.createNamedQuery("Ota_TableBeanBinding_Meta_Detalle.sp_ota_meta_detalles",
 						Ota_TableBeanBinding_Meta_Detalle.class)
-				.setParameter(1, idMeta).getResultList();
+				.setParameter("idMeta", idMeta)
+				.getResultList();
+		
 		registrarOtassLog(s, Parametro.idTipoLog_CONSULTAR.getInteger(), "MANTENIMIENTO DE METAS",
 				"tb_proyecto_otass_personal_meta_detalle", null, "sp_ota_meta_detalles(" + idMeta + ")", null, null,
 				null, null, null, null);
@@ -1118,17 +1153,13 @@ public class OtassDAO implements OtassDAOLocal {
 	@Override
 	public List<Ota_TableBeanBinding_Bienes_Servicios_Metas> buscarBienesServiciosMetas(Session s, Integer idProvincia,
 			Integer idDistrito, Long idProyectoOtass) throws Exception {
-		List<Ota_TableBeanBinding_Bienes_Servicios_Metas> listaMetasBienesServicios = s
-				.createNamedQuery(
-						"Ota_TableBeanBinding_Bienes_Servicios_Metas.sp_ota_bienes_servicios_metas_parametros",
-						Ota_TableBeanBinding_Bienes_Servicios_Metas.class)
-				.setParameter(1, idProvincia).setParameter(2, idDistrito).setParameter(3, idProyectoOtass)
+	  return s.createNamedQuery(
+				"Ota_TableBeanBinding_Bienes_Servicios_Metas.sp_ota_bienes_servicios_metas_parametros",
+				Ota_TableBeanBinding_Bienes_Servicios_Metas.class)
+				.setParameter("idProvincia", idProvincia)
+				.setParameter("idDistrito", idDistrito)
+				.setParameter("idProyectoOtass", idProyectoOtass)
 				.getResultList();
-		// registrarOtassLog(s, Parametro.idTipoLog_CONSULTAR.getInteger(),
-		// "MANTENIMIENTO DE METAS", "tb_proyecto_otass_bienes_servicios", null,
-		// "sp_ota_metas_bienes_servicios_parametros(" + idProvincia + ", " + idDistrito
-		// + ", " + idProyectoOtass +")", null, null, null, null, null);
-		return listaMetasBienesServicios;
 	}
 
 	@Override
@@ -1138,7 +1169,9 @@ public class OtassDAO implements OtassDAOLocal {
 				.createNamedQuery(
 						"Ota_TableBeanBinding_Bienes_Servicios_Meta_Detalle.sp_ota_bienes_servicios_meta_detalles",
 						Ota_TableBeanBinding_Bienes_Servicios_Meta_Detalle.class)
-				.setParameter(1, idBienServicio).getResultList();
+				.setParameter("idBienServicio", idBienServicio)
+				.getResultList();
+		
 		registrarOtassLog(s, Parametro.idTipoLog_CONSULTAR.getInteger(), "MANTENIMIENTO DE METAS",
 				"tb_proyecto_otass_bienes_servicios", null,
 				"sp_ota_bienes_servicios_meta_detalles(" + idBienServicio + ")", null, null, null, null, null, null);
@@ -1148,49 +1181,37 @@ public class OtassDAO implements OtassDAOLocal {
 	@Override
 	public List<Ota_TableBeanBinding_Estadisticos_Estado_Situacional_Financiero_1> estadisticosEstadoSituacionalFinanciero1(
 			Session s, Integer idProvincia, Integer idDistrito, Long idProyectoOtass) throws Exception {
-		List<Ota_TableBeanBinding_Estadisticos_Estado_Situacional_Financiero_1> lista = s.createNamedQuery(
+	  return s.createNamedQuery(
 				"Ota_TableBeanBinding_Estadisticos_Estado_Situacional_Financiero_1.sp_ota_estadisticos_estado_situacional_financiero_1",
-				Ota_TableBeanBinding_Estadisticos_Estado_Situacional_Financiero_1.class).setParameter(1, idProvincia)
-				.setParameter(2, idDistrito).setParameter(3, idProyectoOtass).list();
-		// registrarOtassLog(s, Parametro.idTipoLog_CONSULTAR.getInteger(),
-		// "MANTENIMIENTO DE METAS", "tb_proyecto_otass_personal_meta_detalle,
-		// tb_proyecto_otass_bienes_servicios_detalle", null,
-		// "sp_ota_estadisticos_estado_situacional_financiero_1(" + idProvincia + ", " +
-		// idDistrito + ", " + idProyectoOtass +")", null, null, null, "REPORTE:
-		// Estadisticos_Estado_Situacional_Financiero_1", null, null);
-		return lista;
+				Ota_TableBeanBinding_Estadisticos_Estado_Situacional_Financiero_1.class)
+	            .setParameter("idProvincia", idProvincia)
+				.setParameter("idDistrito", idDistrito)
+				.setParameter("idProyectoOtass", idProyectoOtass)
+				.list();
 	}
 
 	@Override
 	public List<Ota_TableBeanBinding_Estadisticos_Estado_Situacional_Financiero_2> estadisticosEstadoSituacionalFinanciero2(
 			Session s, Integer idProvincia, Integer idDistrito, Long idProyectoOtass) throws Exception {
-		List<Ota_TableBeanBinding_Estadisticos_Estado_Situacional_Financiero_2> lista = s.createNamedQuery(
+	  return s.createNamedQuery(
 				"Ota_TableBeanBinding_Estadisticos_Estado_Situacional_Financiero_2.sp_ota_estadisticos_estado_situacional_financiero_2",
-				Ota_TableBeanBinding_Estadisticos_Estado_Situacional_Financiero_2.class).setParameter(1, idProvincia)
-				.setParameter(2, idDistrito).setParameter(3, idProyectoOtass).getResultList();
-		// registrarOtassLog(s, Parametro.idTipoLog_CONSULTAR.getInteger(),
-		// "MANTENIMIENTO DE METAS", "tb_proyecto_otass_personal_meta_detalle,
-		// tb_proyecto_otass_bienes_servicios_detalle", null, "sp_ota_metas_total(" +
-		// sp_ota_estadisticos_estado_situacional_financiero_2 + ", " + idDistrito + ",
-		// " + idProyectoOtass +")", null, "REPORTE:
-		// Estadisticos_Estado_Situacional_Financiero_1", null, null);
-		return lista;
+				Ota_TableBeanBinding_Estadisticos_Estado_Situacional_Financiero_2.class)
+	            .setParameter("idProvincia", idProvincia)
+				.setParameter("idDistrito", idDistrito)
+				.setParameter("idProyectoOtass", idProyectoOtass)
+				.getResultList();
 	}
 
 	@Override
 	public List<Ota_TableBeanBinding_Estadisticos_Estado_Situacional_Financiero_3> estadisticosEstadoSituacionalFinanciero3(
 			Session s, Integer idProvincia, Integer idDistrito, Long idProyectoOtass) throws Exception {
-		List<Ota_TableBeanBinding_Estadisticos_Estado_Situacional_Financiero_3> lista = s.createNamedQuery(
+	  return s.createNamedQuery(
 				"Ota_TableBeanBinding_Estadisticos_Estado_Situacional_Financiero_3.sp_ota_estadisticos_estado_situacional_financiero_3",
-				Ota_TableBeanBinding_Estadisticos_Estado_Situacional_Financiero_3.class).setParameter(1, idProvincia)
-				.setParameter(2, idDistrito).setParameter(3, idProyectoOtass).getResultList();
-		// registrarOtassLog(s, Parametro.idTipoLog_CONSULTAR.getInteger(),
-		// "MANTENIMIENTO DE METAS", "tb_proyecto_otass_personal_meta_detalle,
-		// tb_proyecto_otass_bienes_servicios_detalle", null, "sp_ota_metas_total(" +
-		// sp_ota_estadisticos_estado_situacional_financiero_2 + ", " + idDistrito + ",
-		// " + idProyectoOtass +")", null, "REPORTE:
-		// Estadisticos_Estado_Situacional_Financiero_1", null, null);
-		return lista;
+				Ota_TableBeanBinding_Estadisticos_Estado_Situacional_Financiero_3.class)
+	      .setParameter("idProvincia", idProvincia)
+		.setParameter("idDistrito", idDistrito)
+		.setParameter("idProyectoOtass", idProyectoOtass)
+		.getResultList();
 	}
 
 	@Override
@@ -1255,10 +1276,14 @@ public class OtassDAO implements OtassDAOLocal {
 		Ota_TableBeanBinding_Meta_Detalle ota_TableBeanBinding_Meta_Detalle = s
 				.createNamedQuery("Ota_TableBeanBinding_Meta_Detalle.sp_ota_meta_detalle",
 						Ota_TableBeanBinding_Meta_Detalle.class)
-				.setParameter(1, idMetaDetalle).uniqueResultOptional().orElse(null);
+				.setParameter("idMetaDetalle", idMetaDetalle)
+				.uniqueResultOptional()
+				.orElse(null);
+		
 		registrarOtassLog(s, Parametro.idTipoLog_CONSULTAR.getInteger(), "MANTENIMIENTO DE METAS",
 				"tb_proyecto_otass_personal_meta_detalle", null, "sp_ota_meta_detalle(" + idMetaDetalle + ")", null,
 				null, null, null, null, null);
+		
 		return ota_TableBeanBinding_Meta_Detalle;
 	}
 
@@ -1340,9 +1365,12 @@ public class OtassDAO implements OtassDAOLocal {
 		TbProyectoOtassZonal tbProyectoOtassZonal = (TbProyectoOtassZonal) s.get(TbProyectoOtassZonal.class,
 				idProyectoOtassZonal);
 		TbProyectoOtass tbProyectoOtass = tbProyectoOtassZonal.getTbProyectoOtass();
+		
 		List<TbProyectoOtassPadron> listaTbProyectoOtassPadron = s
 				.createNamedQuery("TbProyectoOtassPadron.findByNombrePadron", TbProyectoOtassPadron.class)
-				.setParameter("nombrePadron", nombrePadron).getResultList();
+				.setParameter("nombrePadron", nombrePadron)
+				.getResultList();
+		
 		if (!listaTbProyectoOtassPadron.isEmpty())
 			throw new ExceptionComercial("NOMBRE DE PADRÓN YA EXISTE");
 		tbProyectoOtassPadron.setNombrePadron(nombrePadron);
@@ -1390,7 +1418,10 @@ public class OtassDAO implements OtassDAOLocal {
 	public Ota_TableBeanBinding_Padron buscarPadron(Session s, Long idPadron) throws Exception {
 		Ota_TableBeanBinding_Padron ota_TableBeanBinding_Proyecto_Otass = s
 				.createNamedQuery("Ota_TableBeanBinding_Padron.sp_ota_padron", Ota_TableBeanBinding_Padron.class)
-				.setParameter(1, idPadron).uniqueResultOptional().orElse(null);
+				.setParameter("idPadron", idPadron)
+				.uniqueResultOptional()
+				.orElse(null);
+		
 		registrarOtassLog(s, Parametro.idTipoLog_CONSULTAR.getInteger(), "MANTENIMIENTO DE PADRONES",
 				"tb_proyecto_otass_padron", null, "sp_ota_padron(" + idPadron + ")", null, null, null, null, null,
 				null);
@@ -1403,8 +1434,11 @@ public class OtassDAO implements OtassDAOLocal {
 		List<Ota_TableBeanBinding_Padron_Base> lista = s
 				.createNamedQuery("Ota_TableBeanBinding_Padron_Base.sp_ota_padrones_base",
 						Ota_TableBeanBinding_Padron_Base.class)
-				.setParameter(1, idProvincia).setParameter(2, idDistrito).setParameter(3, idProyectoOtass)
+				.setParameter("idProvincia", idProvincia)
+				.setParameter("idDistrito", idDistrito)
+				.setParameter("idProyectoOtass", idProyectoOtass)
 				.getResultList();
+		
 		registrarOtassLog(s, Parametro.idTipoLog_CONSULTAR.getInteger(), "MANTENIMIENTO DE PADRONES",
 				"tb_proyecto_otass_padron_base", null,
 				"sp_ota_padrones_base(" + idProvincia + ", " + idDistrito + ", " + idProyectoOtass + ")", null, null,
@@ -1418,7 +1452,9 @@ public class OtassDAO implements OtassDAOLocal {
 		List<Ota_TableBeanBinding_Padron_Base_Detalle> lista = s
 				.createNamedQuery("Ota_TableBeanBinding_Padron_Base.sp_ota_padron_base_detalles",
 						Ota_TableBeanBinding_Padron_Base_Detalle.class)
-				.setParameter(1, idPadronBase).getResultList();
+				.setParameter("idPadronBase", idPadronBase)
+				.getResultList();
+		
 		registrarOtassLog(s, Parametro.idTipoLog_CONSULTAR.getInteger(), "MANTENIMIENTO DE PADRONES",
 				"tb_proyecto_otass_padron_base", null, "sp_ota_padron_base_detalles(" + idPadronBase + ")", null, null,
 				null, null, null, null);
@@ -1430,8 +1466,11 @@ public class OtassDAO implements OtassDAOLocal {
 			Long idProyectoOtass) throws Exception {
 		List<Ota_TableBeanBinding_Padron> lista = s
 				.createNamedQuery("Ota_TableBeanBinding_Padron.sp_ota_padrones", Ota_TableBeanBinding_Padron.class)
-				.setParameter(1, idProvincia).setParameter(2, idDistrito).setParameter(3, idProyectoOtass)
+				.setParameter("idProvincia", idProvincia)
+				.setParameter("idDistrito", idDistrito)
+				.setParameter("idProyectoOtass", idProyectoOtass)
 				.getResultList();
+		
 		registrarOtassLog(s, Parametro.idTipoLog_CONSULTAR.getInteger(), "MANTENIMIENTO DE PADRONES",
 				"tb_proyecto_otass_padron", null,
 				"sp_ota_padrones(" + idProvincia + ", " + idDistrito + ", " + idProyectoOtass + ")", null, null, null,
@@ -1444,7 +1483,9 @@ public class OtassDAO implements OtassDAOLocal {
 		List<Ota_TableBeanBinding_Padron_Detalle> lista = s
 				.createNamedQuery("Ota_TableBeanBinding_Padron_Detalle.sp_ota_padron_detalles",
 						Ota_TableBeanBinding_Padron_Detalle.class)
-				.setParameter(1, idPadron).getResultList();
+				.setParameter("idPadron", idPadron)
+				.getResultList();
+		
 		registrarOtassLog(s, Parametro.idTipoLog_CONSULTAR.getInteger(), "MANTENIMIENTO DE PADRONES",
 				"tb_proyecto_otass_padron", null, "sp_ota_padron_detalles(" + idPadron + ")", null, null, null, null,
 				null, null);
@@ -1467,14 +1508,16 @@ public class OtassDAO implements OtassDAOLocal {
 	}
 
 	// ======== PADRON ASIGNADO
-
 	@Override
 	public List<Ota_TableBeanBinding_Padron_Detalle_Asignado> buscarPadronDetalleAsignado(Session s,
 			Long idProyectoOtass, String idPersona, String nombreCompleto) throws Exception {
 		List<Ota_TableBeanBinding_Padron_Detalle_Asignado> lista = s
 				.createNamedQuery("Ota_TableBeanBinding_Padron_Detalle_Asignado.sp_ota_padron_detalle_asignado",
 						Ota_TableBeanBinding_Padron_Detalle_Asignado.class)
-				.setParameter(1, idProyectoOtass).setParameter(2, idPersona).getResultList();
+				.setParameter("idProyectoOtass", idProyectoOtass)
+				.setParameter("idPersona", idPersona)
+				.getResultList();
+		
 		registrarOtassLog(s, Parametro.idTipoLog_CONSULTAR.getInteger(), "APP", "tb_proyecto_otass_padron_detalle",
 				null, "sp_ota_padron_detalle_asignado(" + idProyectoOtass + ", " + idPersona + ")", null, null, null,
 				null, idPersona, nombreCompleto);
@@ -1655,7 +1698,10 @@ public class OtassDAO implements OtassDAOLocal {
 		Ota_TableBeanBinding_Documento_Sustento ota_TableBeanBinding_Documento_Sustento = s
 				.createNamedQuery("Ota_TableBeanBinding_Documento_Sustento.sp_ota_documento_sustento",
 						Ota_TableBeanBinding_Documento_Sustento.class)
-				.setParameter(1, idDocumentoSustento).uniqueResultOptional().orElse(null);
+				.setParameter("idDocumentoSustento", idDocumentoSustento)
+				.uniqueResultOptional()
+				.orElse(null);
+		
 		registrarOtassLog(s, Parametro.idTipoLog_CONSULTAR.getInteger(), "MANTENIMIENTO DE DOCUMENTO SUSTENTO", null,
 				null, "sp_ota_documento_sustento(" + idDocumentoSustento + ")", null, null, null, null, null, null);
 		return ota_TableBeanBinding_Documento_Sustento;
@@ -1664,11 +1710,13 @@ public class OtassDAO implements OtassDAOLocal {
 	@Override
 	public Ota_TableBeanBinding_Documento_Sustento buscarUltimoDocumentoSustento(Session s, Long idMetaDetalle,
 			Long idBienServicioDetalle) throws Exception {
-		Ota_TableBeanBinding_Documento_Sustento ota_TableBeanBinding_Documento_Sustento = s.createNamedQuery(
+	  return s.createNamedQuery(
 				"Ota_TableBeanBinding_Documento_Sustento.sp_ota_documento_sustento_datos_ultimo_documento_origen",
-				Ota_TableBeanBinding_Documento_Sustento.class).setParameter(1, idMetaDetalle, StandardBasicTypes.LONG)
-				.setParameter(2, idBienServicioDetalle, StandardBasicTypes.LONG).uniqueResultOptional().orElse(null);
-		return ota_TableBeanBinding_Documento_Sustento;
+				Ota_TableBeanBinding_Documento_Sustento.class)
+	            .setParameter("idMetaDetalle", idMetaDetalle, StandardBasicTypes.LONG)
+				.setParameter("idBienServicioDetalle", idBienServicioDetalle, StandardBasicTypes.LONG)
+				.uniqueResultOptional()
+				.orElse(null);
 	}
 
 	@Override
@@ -1676,9 +1724,12 @@ public class OtassDAO implements OtassDAOLocal {
 		TbProyectoOtassDocumentoSustento tbProyectoOtassDocumentoSustento = s
 				.createNamedQuery("TbProyectoOtassDocumentoSustento.findByIdDocumentoSustento",
 						TbProyectoOtassDocumentoSustento.class)
-				.setParameter("idDocumentoSustento", idDocumentoSustento).uniqueResultOptional().orElse(null);
+				.setParameter("idDocumentoSustento", idDocumentoSustento)
+				.uniqueResultOptional().orElse(null);
+		
 		TbProyectoOtassPersonalMetaDetalle tbProyectoOtassPersonalMetaDetalle = tbProyectoOtassDocumentoSustento
 				.getTbProyectoOtassPersonalMetaDetalle();
+		
 		if (tbProyectoOtassPersonalMetaDetalle != null) {
 			tbProyectoOtassPersonalMetaDetalle.setFechaMetaFinancieraEjecutada(null);
 			tbProyectoOtassPersonalMetaDetalle.setMetaFinancieraEjecutada(null);
@@ -1761,7 +1812,10 @@ public class OtassDAO implements OtassDAOLocal {
 		Ota_TableBeanBinding_Bienes_Servicios ota_TableBeanBinding_Bienes_Servicios = s
 				.createNamedQuery("Ota_TableBeanBinding_Bienes_Servicios.sp_ota_bien_servicio",
 						Ota_TableBeanBinding_Bienes_Servicios.class)
-				.setParameter(1, idBienServicio).uniqueResultOptional().orElse(null);
+				.setParameter("idBienServicio", idBienServicio)
+				.uniqueResultOptional()
+				.orElse(null);
+		
 		registrarOtassLog(s, Parametro.idTipoLog_CONSULTAR.getInteger(), "MANTENIMIENTO DE  BIENES SERVICIOS", null,
 				null, "sp_ota_bien_servicio(" + idBienServicio + ")", null, null, null, null, null, null);
 		return ota_TableBeanBinding_Bienes_Servicios;
@@ -1848,7 +1902,10 @@ public class OtassDAO implements OtassDAOLocal {
 				.createNamedQuery(
 						"Ota_TableBeanBinding_Bienes_Servicios_Meta_Detalle.sp_ota_bienes_servicios_meta_detalle",
 						Ota_TableBeanBinding_Bienes_Servicios_Meta_Detalle.class)
-				.setParameter(1, idBienServicioDetalle).uniqueResultOptional().orElse(null);
+				.setParameter("idBienServicioDetalle", idBienServicioDetalle)
+				.uniqueResultOptional()
+				.orElse(null);
+		
 		registrarOtassLog(s, Parametro.idTipoLog_CONSULTAR.getInteger(), "MANTENIMIENTO DE METAS",
 				"tb_proyecto_otass_bienes_servicios_detalle", null,
 				"sp_ota_bienes_servicios_meta_detalle(" + idBienServicioDetalle + ")", null, null, null, null, null,
@@ -1985,9 +2042,12 @@ public class OtassDAO implements OtassDAOLocal {
 
 	@Override
 	public Ota_TableBeanBinding_Saldo buscarSaldo(Session s, Long idSaldo) throws Exception {
-		Ota_TableBeanBinding_Saldo ota_TableBeanBinding_Saldo = (Ota_TableBeanBinding_Saldo) s
+		Ota_TableBeanBinding_Saldo ota_TableBeanBinding_Saldo = s
 				.createNamedQuery("Ota_TableBeanBinding_Saldo.sp_ota_saldo", Ota_TableBeanBinding_Saldo.class)
-				.setParameter(1, idSaldo).uniqueResultOptional().orElse(null);
+				.setParameter("idSaldo", idSaldo)
+				.uniqueResultOptional()
+				.orElse(null);
+		
 		registrarOtassLog(s, Parametro.idTipoLog_CONSULTAR.getInteger(), "MANTENIMIENTO DE SALDO", null, null,
 				"sp_ota_saldo(" + idSaldo + ")", null, null, null, null, null, null);
 		return ota_TableBeanBinding_Saldo;

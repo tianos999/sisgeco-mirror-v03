@@ -13,10 +13,10 @@ import jakarta.persistence.SqlResultSetMapping;
 @Entity
 @NamedNativeQueries({
     @NamedNativeQuery(name = "me_TableBeanBinding_Rutas_para_Criticar.getRutas_para_Criticar",
-        query = "select * from sp_me_rutas_para_criticar(?,?,?,?,?,?);",
+        query = "select * from sp_me_rutas_para_criticar(:anio_per,:mes_per,:id_provincia,:id_distrito,:id_ciclo,:id_sector);",
         resultSetMapping = "mappingMedidcionRutasXCriticar"),
     @NamedNativeQuery(name = "me_TableBeanBinding_Rutas_para_Criticar.ConsultarRutasAvanceMedicion",
-        query = "select * from sp_me_consultar_rutas_avance_medicion(?,?,?,?,?,?);",
+        query = "select * from sp_me_consultar_rutas_avance_medicion(:anio_per,:mes_per,:id_provincia,:id_distrito,:id_ciclo,:id_sector);",
         resultSetMapping = "mappingMedidcionRutasXCriticar")})
 @SqlResultSetMapping(name = "mappingMedidcionRutasXCriticar",
     entities = {@EntityResult(entityClass = me_TableBeanBinding_Rutas_para_Criticar.class,

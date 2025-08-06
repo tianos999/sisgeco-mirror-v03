@@ -26,7 +26,6 @@ public class TbProyectoOtassPersonalMetaDetalleFacade extends AbstractFacade<TbP
 
 	@Override
 	public List<TbProyectoOtassPersonalMetaDetalle> findRange(int[] range) {
-		// TODO Auto-generated method stub
 		return null;
 	}
 }

@@ -16,7 +16,7 @@ import jakarta.persistence.SqlResultSetMapping;
 @Entity
 @NamedNativeQuery(
     name = "me_TableBeanBinding_DataLecturaAnteriorParaCriticar.getDataLecturaAnteriorParaCriticar",
-    query = "select * from sp_me_getdatalectura_anterior_para_criticar(?,?,?)",
+    query = "select * from sp_me_getdatalectura_anterior_para_criticar(:anio,:mes,:numInscripcion)",
     resultSetMapping = "mappingMe_TableBeanBinding_DataLecturaAnteriorParaCriticar")
 @SqlResultSetMapping(name = "mappingMe_TableBeanBinding_DataLecturaAnteriorParaCriticar",
     entities = {

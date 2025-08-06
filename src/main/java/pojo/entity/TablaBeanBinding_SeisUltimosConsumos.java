@@ -17,7 +17,7 @@ import jakarta.persistence.Transient;
 
 @Entity
 @NamedNativeQuery(name = "TablaBeanBinding_SeisUltimosConsumos.getseisultimosconsumos",
-    query = "select * from sp_me_getseisultimosconsumos(?) ",
+    query = "select * from sp_me_getseisultimosconsumos(:num_inscripcion) ",
     resultSetMapping = "mappingSeisUltimosConsumos")
 @SqlResultSetMapping(name = "mappingSeisUltimosConsumos",
     entities = {@EntityResult(entityClass = TablaBeanBinding_SeisUltimosConsumos.class,

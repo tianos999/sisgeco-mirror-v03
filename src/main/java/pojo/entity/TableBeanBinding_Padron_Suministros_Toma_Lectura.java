@@ -16,11 +16,11 @@ import jakarta.persistence.SqlResultSetMapping;
 @Entity
 @NamedNativeQueries({@NamedNativeQuery(
     name = "TableBeanBinding_Padron_Suministros_Toma_Lectura.sp_med_padrones_suministros_toma_lectura",
-    query = "select * from sp_med_padrones_suministros_toma_lectura(?,?)",
+    query = "select * from sp_med_padrones_suministros_toma_lectura(:idProvincia,:idDistrito)",
     resultSetMapping = "TableBeanBinding_Padron_Suministros_Toma_Lectura_getPadron"),
     @NamedNativeQuery(
         name = "TableBeanBinding_Padron_Suministros_Toma_Lectura.sp_med_padron_suministros_toma_lectura",
-        query = "select * from sp_med_padron_suministros_toma_lectura(?)",
+        query = "select * from sp_med_padron_suministros_toma_lectura(:idPadron)",
         resultSetMapping = "TableBeanBinding_Padron_Suministros_Toma_Lectura_getPadron")})
 @SqlResultSetMapping(name = "TableBeanBinding_Padron_Suministros_Toma_Lectura_getPadron",
     entities = {

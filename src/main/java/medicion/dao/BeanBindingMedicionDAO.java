@@ -42,8 +42,11 @@ public class BeanBindingMedicionDAO implements BeanBindingMedicionDAOLocal {
 
 			lista = s.createNamedQuery(
 					"TableBeanBinding_SuministrosSinMedidoresCateNoDomestica.getSuministroSinMedidorCateNoDomestica",
-					TableBeanBinding_SuministrosSinMedidoresCateNoDomestica.class).setParameter(1, idProvincia)
-					.setParameter(2, idDistrito).setParameter(3, id_ciclo).getResultList();
+					TableBeanBinding_SuministrosSinMedidoresCateNoDomestica.class)
+			        .setParameter("idProvincia", idProvincia)
+					.setParameter("idDistrito", idDistrito)
+					.setParameter("id_ciclo", id_ciclo)
+					.getResultList();
 		} catch (Exception e) {
 			throw e;
 		} finally {
@@ -119,8 +122,13 @@ public class BeanBindingMedicionDAO implements BeanBindingMedicionDAOLocal {
 			lista = s
 					.createNamedQuery("me_TableBeanBinding_notificaciones_consumos_altos.getnotificaciones_consumos",
 							me_TableBeanBinding_notificaciones_consumos_altos.class)
-					.setParameter(1, fecha).setParameter(2, idProvincia).setParameter(3, idDistrito)
-					.setParameter(4, idCiclo).setParameter(5, idSector).setParameter(6, idManzana).getResultList();
+					.setParameter("fecha", fecha)
+					.setParameter("idProvincia", idProvincia)
+					.setParameter("idDistrito", idDistrito)
+					.setParameter("idCiclo", idCiclo)
+					.setParameter("idSector", idSector)
+					.setParameter("idManzana", idManzana)
+					.getResultList();
 		} catch (Exception e) {
 			verlog.warn(e.toString(), e);
 			// verlog.warn("EXCEPTION",e);
@@ -226,7 +234,8 @@ public class BeanBindingMedicionDAO implements BeanBindingMedicionDAOLocal {
 			seisUltimosConsumos = s
 					.createNamedQuery("TablaBeanBinding_SeisUltimosConsumos.getseisultimosconsumos",
 							TablaBeanBinding_SeisUltimosConsumos.class)
-					.setParameter(1, num_inscripcion).getResultList();
+					.setParameter("num_inscripcion", num_inscripcion)
+					.getResultList();
 
 		} catch (Exception e) {
 			verlog.warn("EXCEPTION", e);

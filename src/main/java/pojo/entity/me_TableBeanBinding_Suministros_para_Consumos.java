@@ -15,7 +15,7 @@ import jakarta.persistence.SqlResultSetMapping;
 @NamedNativeQueries({
     @NamedNativeQuery(
         name = "me_TableBeanBinding_Suministros_para_Consumos.getDataSuministrosConsumos",
-        query = "select * from sp_me_lecturas_unidad_uso_consumo(?,?,?,?,?,?)",
+        query = "select * from sp_me_lecturas_unidad_uso_consumo(:id_provincia,:id_distrito,:id_ciclo,:anio,:mes,:id_ruta)",
         resultSetMapping = "mappingMedidcionDataSuministrosConsumos"),
     @NamedNativeQuery(
         name = "me_TableBeanBinding_Suministros_para_Consumos.getDataSuministroConMedicion",
