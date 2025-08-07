@@ -50,7 +50,7 @@ public class ReportesDaoLocal implements ReportesDao {
 		try {
 			session = Sesion.getSesionReporte();
 			solicitudAccesoServicios = session
-					.createNativeQuery("select * from sp_mac_rep_solicitud_acceso_servicio(?)", SolicitudAccesoServicios.class)
+					.createNativeQuery("select * from sp_mac_rep_solicitud_acceso_servicio(:numSolicitud)", SolicitudAccesoServicios.class)
 					.setParameter("numSolicitud", numSolicitud)
 					.uniqueResultOptional()
 					.orElse(null);
@@ -60,7 +60,7 @@ public class ReportesDaoLocal implements ReportesDao {
 				solicitudAccesoServicios.setEstado_atencion(estadoAtencion.getDescripcion());
 
 				listaDatosAdjuntosSolicitud = (List<DatosAdjuntosSolicitud>) session
-						.createNativeQuery("select * from sp_mac_rep_doc_adj_solicitud(?)", DatosAdjuntosSolicitud.class)
+						.createNativeQuery("select * from sp_mac_rep_doc_adj_solicitud(:numSolicitud)", DatosAdjuntosSolicitud.class)
 						.setParameter("numSolicitud", numSolicitud.intValue())
 						.getResultList();
 				solicitudAccesoServicios.setListaDatosAdjuntosSolicitud(listaDatosAdjuntosSolicitud);
@@ -78,7 +78,7 @@ public class ReportesDaoLocal implements ReportesDao {
 		try {
 			session = Sesion.getSesionReporte();
 			solicitudServicios = session
-					.createNativeQuery("select * from sp_mac_rep_solicitud_servicio(?)", Reporte_SolicitudServicios.class)
+					.createNativeQuery("select * from sp_mac_rep_solicitud_servicio(:numSolicitud)", Reporte_SolicitudServicios.class)
 					.setParameter("numSolicitud", numSolicitud)
 					.uniqueResultOptional()
 					.orElse(null);
@@ -106,42 +106,42 @@ public class ReportesDaoLocal implements ReportesDao {
 		try {
 			session = Sesion.getSesionReporte();
 			factibilidadServicios = session
-					.createNativeQuery("select * from sp_cat_rep_factibilidad(?)", FactibilidadServicios.class)
+					.createNativeQuery("select * from sp_cat_rep_factibilidad(:numFactibilidad)", FactibilidadServicios.class)
 					.setParameter("numFactibilidad", numFactibilidad.intValue())
 					.uniqueResultOptional()
 					.orElse(null);
 			if (factibilidadServicios != null) {
-				materialesFactibilidad = session.createNativeQuery("select * from sp_cat_rep_materiales_factibilidad(?)", MaterialesFactibilidad.class)
+				materialesFactibilidad = session.createNativeQuery("select * from sp_cat_rep_materiales_factibilidad(:numFactibilidad)", MaterialesFactibilidad.class)
 						.setParameter("numFactibilidad", numFactibilidad.intValue())
 						.getResultList();
 				factibilidadServicios.setMaterialFactibilidad(materialesFactibilidad);
-				unidadesUsoFactibilidad = session.createNativeQuery("select * from sp_cat_rep_uniduso_factibilidad(?)", UnidadesUsoFactibilidad.class)
+				unidadesUsoFactibilidad = session.createNativeQuery("select * from sp_cat_rep_uniduso_factibilidad(:numFactibilidad)", UnidadesUsoFactibilidad.class)
 						.setParameter("numFactibilidad", numFactibilidad.intValue())
 						.getResultList();
 				factibilidadServicios.setUnidadesUsoFactibilidad(unidadesUsoFactibilidad);
 				factibilidadCasosEspeciales = session
-						.createNativeQuery("select * from sp_cat_rep_factibilidad_casos_especiales(?)", FactibilidadCasosEspeciales.class)
+						.createNativeQuery("select * from sp_cat_rep_factibilidad_casos_especiales(:numFactibilidad)", FactibilidadCasosEspeciales.class)
 						.setParameter("numFactibilidad", numFactibilidad.intValue())
 						.uniqueResultOptional()
 						.orElse(null);
 				
 				factibilidadServicios.setFactibilidadCasosEspeciales(factibilidadCasosEspeciales);
 				factibilidadAguasResiduales = session
-						.createNativeQuery("select * from sp_cat_rep_factibilidad_aguas_residuales(?)", FactibilidadAguasResiduales.class)
+						.createNativeQuery("select * from sp_cat_rep_factibilidad_aguas_residuales(:numFactibilidad)", FactibilidadAguasResiduales.class)
 						.setParameter("numFactibilidad", numFactibilidad.intValue())
 						.uniqueResultOptional()
 						.orElse(null);
 				
 				factibilidadServicios.setFactibilidadAguasResiduales(factibilidadAguasResiduales);
 				factibilidadPredio = (FactibilidadPredio) session
-						.createNativeQuery("select * from sp_cat_rep_factibilidad_caracteristicas_predio(?)", FactibilidadPredio.class)
+						.createNativeQuery("select * from sp_cat_rep_factibilidad_caracteristicas_predio(:numFactibilidad)", FactibilidadPredio.class)
 						.setParameter("numFactibilidad", numFactibilidad)
 						.uniqueResultOptional()
 						.orElse(null);
 				
 				factibilidadServicios.setFactibilidadPredio(factibilidadPredio);
 				factibilidadCroquis = session
-						.createNativeQuery("select * from tb_factibilidad_croquis where num_factibilidad = ?", FactibilidadCroquis.class)
+						.createNativeQuery("select * from tb_factibilidad_croquis where num_factibilidad = :numFactibilidad", FactibilidadCroquis.class)
 						.setParameter("numFactibilidad", numFactibilidad)
 						.uniqueResultOptional()
 						.orElse(null);
@@ -183,11 +183,11 @@ public class ReportesDaoLocal implements ReportesDao {
 			// (TbRecaudacionDiaria)session.get(TbRecaudacionDiaria.class,
 			// idRecaudacionDiaria);
 			toTicket.setToTicketCabecera((TO_TicketCabecera) session
-					.createNativeQuery("select * from sp_rec_obtenerticketcabecera(?)", TO_TicketCabecera.class)
+					.createNativeQuery("select * from sp_rec_obtenerticketcabecera(:idCorrTicket)", TO_TicketCabecera.class)
 					.setParameter("idCorrTicket", idCorrTicket)
 					.uniqueResultOptional().orElse(null));
 			toTicket.setListRecibosPagados(
-					session.createNativeQuery("select * from sp_rec_obtenerticketdetalle(?)", TO_TicketDetalle.class)
+					session.createNativeQuery("select * from sp_rec_obtenerticketdetalle(:idCorrTicket)", TO_TicketDetalle.class)
 					.setParameter("idCorrTicket", idCorrTicket)
 					.getResultList());
 		} finally {
@@ -203,7 +203,7 @@ public class ReportesDaoLocal implements ReportesDao {
 		try {
 			session = Sesion.getSesionReporte();
 			to_ticketCtaCte = ((TO_TicketCtaCte) session
-					.createNativeQuery("select * from sp_rec_obtenerticket_ctacte_cabecera(?)", TO_TicketCtaCte.class)
+					.createNativeQuery("select * from sp_rec_obtenerticket_ctacte_cabecera(:num_inscripcion)", TO_TicketCtaCte.class)
 					.setParameter("num_inscripcion", num_inscripcion)
 					.uniqueResultOptional().orElse(null));
 		} finally {

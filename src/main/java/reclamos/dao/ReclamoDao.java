@@ -202,7 +202,7 @@ public class ReclamoDao implements ReclamoDaoLocal {
 		Long numSolicitud = tbReclamo.getNumSolicitud();
 //        TbSolicitudServicioReclamo tbSolicitudServicioReclamo = (TbSolicitudServicioReclamo) s.get(TbSolicitudServicioReclamo.class, numSolicitud);
 		TbSolicitudServicioReclamo tbSolicitudServicioReclamo = s
-				.createQuery("FROM TbSolicitudServicioReclamo t WHERE t.tbSolicitudServicio.numSolicitud = ?", TbSolicitudServicioReclamo.class)
+				.createQuery("FROM TbSolicitudServicioReclamo t WHERE t.tbSolicitudServicio.numSolicitud = :numSolicitud", TbSolicitudServicioReclamo.class)
 				.setParameter("numSolicitud", numSolicitud)
 				.uniqueResultOptional()
 				.orElse(null);
@@ -393,7 +393,7 @@ public class ReclamoDao implements ReclamoDaoLocal {
 			// obteniendo token para correo
 			if (tbReclamo.getNumSolicitud() != null) {
 				TbSolicitudServicioReclamo tbSolicitudServicioReclamo = s
-						.createQuery("FROM TbSolicitudServicioReclamo t WHERE t.tbSolicitudServicio.numSolicitud = ?", TbSolicitudServicioReclamo.class)
+						.createQuery("FROM TbSolicitudServicioReclamo t WHERE t.tbSolicitudServicio.numSolicitud = :tbReclamo", TbSolicitudServicioReclamo.class)
 						.setParameter("tbReclamo", tbReclamo.getNumSolicitud())
 						.uniqueResultOptional()
 						.orElse(null);
@@ -586,7 +586,7 @@ public class ReclamoDao implements ReclamoDaoLocal {
 		int idArea = 0;
 		try {
 
-			idArea = s.createNativeQuery("select * from sp_mac_idareapendiente_reclamo(?)", Integer.class)
+			idArea = s.createNativeQuery("select * from sp_mac_idareapendiente_reclamo(:numReclamo)", Integer.class)
 					.setParameter("numReclamo", numReclamo)
 					.uniqueResultOptional().orElse(0);
 		} catch (HibernateException e) {
@@ -643,12 +643,12 @@ public class ReclamoDao implements ReclamoDaoLocal {
 		Query<TbReclamoInspeccionInterna> query = null;
 		switch (tipoBusqueda) {
 		case 1:
-			query = s.createQuery("FROM TbReclamoInspeccionInterna t WHERE t.tbReclamo.idCorrReclamo = ? ", TbReclamoInspeccionInterna.class)
+			query = s.createQuery("FROM TbReclamoInspeccionInterna t WHERE t.tbReclamo.idCorrReclamo = :numReclamo ", TbReclamoInspeccionInterna.class)
 			.setParameter("numReclamo", numDocumento);
 			break;
 		case 2:
 			query = s.createQuery(
-					"FROM TbReclamoInspeccionInterna t WHERE t.tbRecursoReconsideracion.idCorrRecursoReconsideracion = ? ", TbReclamoInspeccionInterna.class)
+					"FROM TbReclamoInspeccionInterna t WHERE t.tbRecursoReconsideracion.idCorrRecursoReconsideracion = :numReclamo ", TbReclamoInspeccionInterna.class)
 					.setParameter("numReclamo", numDocumento);
 			break;
 		}
@@ -668,12 +668,12 @@ public class ReclamoDao implements ReclamoDaoLocal {
 		Query<TbReclamoInspeccionExterna> query = null;
 		switch (tipoBusqueda) {
 		case 1:
-			query = s.createQuery("FROM TbReclamoInspeccionExterna t WHERE t.tbReclamo.idCorrReclamo = ? ", TbReclamoInspeccionExterna.class)
+			query = s.createQuery("FROM TbReclamoInspeccionExterna t WHERE t.tbReclamo.idCorrReclamo = :numDocumento ", TbReclamoInspeccionExterna.class)
 			.setParameter("numDocumento", numDocumento);
 			break;
 		case 2:
 			query = s.createQuery(
-					"FROM TbReclamoInspeccionExterna t WHERE t.tbRecursoReconsideracion.idCorrRecursoReconsideracion = ? ", TbReclamoInspeccionExterna.class)
+					"FROM TbReclamoInspeccionExterna t WHERE t.tbRecursoReconsideracion.idCorrRecursoReconsideracion = :numDocumento ", TbReclamoInspeccionExterna.class)
 					.setParameter("numDocumento", numDocumento);
 			break;
 		}
@@ -689,7 +689,7 @@ public class ReclamoDao implements ReclamoDaoLocal {
 	public TbReclamoInspeccionPersona buscarTbReclamoInspeccionPersona(Session s, Long idInspeccionPersona)
 			throws Exception {
 		TbReclamoInspeccionPersona trip = null;
-		trip = s.createQuery("FROM TbReclamoInspeccionPersona t WHERE t.idCorrTbReclamoInspeccionPersona = ? ", TbReclamoInspeccionPersona.class)
+		trip = s.createQuery("FROM TbReclamoInspeccionPersona t WHERE t.idCorrTbReclamoInspeccionPersona = :idInspeccionPersona", TbReclamoInspeccionPersona.class)
 				.setParameter("idInspeccionPersona", idInspeccionPersona)
 				.uniqueResultOptional().orElse(null);
 		return trip;
@@ -701,7 +701,7 @@ public class ReclamoDao implements ReclamoDaoLocal {
 		List<TbReclamoInspeccionInternaInstalaciones> instalacioneses = new ArrayList<TbReclamoInspeccionInternaInstalaciones>();
 		Query<TbReclamoInspeccionInternaInstalaciones> query = s
 				.createQuery(" FROM TbReclamoInspeccionInternaInstalaciones t WHERE "
-						+ " t.tbReclamoInspeccionInterna.idCorrReclamoInspeccionInterna = ?", TbReclamoInspeccionInternaInstalaciones.class)
+						+ " t.tbReclamoInspeccionInterna.idCorrReclamoInspeccionInterna = :idCorrReclamoInspeccionInterna", TbReclamoInspeccionInternaInstalaciones.class)
 				.setParameter("idCorrReclamoInspeccionInterna", idCorrReclamoInspeccionInterna);
 		if (query.getResultList() != null) {
 			instalacioneses = query.getResultList();
@@ -824,7 +824,7 @@ public class ReclamoDao implements ReclamoDaoLocal {
 			instalaciones = s
 					.createQuery(" FROM TbReclamoInspeccionInternaInstalaciones t WHERE "
 							+ " t.idTipoInstalacionT= ? AND t.idTipoEstadoInstalacionT = ?"
-							+ " AND t.tbReclamoInspeccionInterna.idCorrReclamoInspeccionInterna = ?", TbReclamoInspeccionInternaInstalaciones.class)
+							+ " AND t.tbReclamoInspeccionInterna.idCorrReclamoInspeccionInterna = :triii", TbReclamoInspeccionInternaInstalaciones.class)
 					.setParameter("triii", triii.getIdTipoInstalacionT())
 					.setParameter("triii", triii.getIdTipoEstadoInstalacionT())
 					.setParameter("triii", triii.getTbReclamoInspeccionInterna().getIdCorrReclamoInspeccionInterna())
@@ -1139,7 +1139,7 @@ public class ReclamoDao implements ReclamoDaoLocal {
 		TbSolicitudAplicacion tbSolicitudAplicacion;
 		try {
 			Object object = s
-					.createQuery("FROM TbSolicitudAplicacion t WHERE t.tbRecursoApelacion.idCorrRecursoApelacion = ?", Object.class)
+					.createQuery("FROM TbSolicitudAplicacion t WHERE t.tbRecursoApelacion.idCorrRecursoApelacion = :numRecursoApelacion", Object.class)
 					.setParameter("numRecursoApelacion", numRecursoApelacion)
 					.uniqueResultOptional()
 					.orElse(null);

@@ -122,7 +122,7 @@ public class DaoSeguridad implements DaoSeguridadLocal {
   public List<TbRoles> obtenerListaRolesStma(Session s, Integer idSistema) {
     List<TbRoles> tbRoles = null;
     try {
-      tbRoles = s.createQuery("FROM TbRoles t WHERE t.numSistema.numSistema =? or t.rolPadre=-1",
+      tbRoles = s.createQuery("FROM TbRoles t WHERE t.numSistema.numSistema =:idSistema or t.rolPadre=-1",
               TbRoles.class)
           .setParameter("idSistema", idSistema)
           .list();
@@ -443,7 +443,7 @@ public class DaoSeguridad implements DaoSeguridadLocal {
       int idProvincia, int idDistrito) {
     List<Usuario> listaUsuario = null;
     try {
-      listaUsuario = s.createNativeQuery("select * from f_getlista_usuario_notificar(?,?,?)",
+      listaUsuario = s.createNativeQuery("select * from f_getlista_usuario_notificar(:idTipoNotificacionT,:idProvincia,:idDistrito)",
               Usuario.class)
           .setParameter("idTipoNotificacionT", idTipoNotificacionT)
           .setParameter("idProvincia", idProvincia)
@@ -460,9 +460,9 @@ public class DaoSeguridad implements DaoSeguridadLocal {
       Integer idDistrito) {
     List<Usuario> listaUsuarios = null;
     try {
-      listaUsuarios = s.createNativeQuery("select * from f_get_lista_usuario_provincia_distrito(?,?)",
+      listaUsuarios = s.createNativeQuery("select * from f_get_lista_usuario_provincia_distrito(:idProvincia,:idDistrito)",
               Usuario.class)
-          .setParameter("idProvincia", idProvincia)
+            .setParameter("idProvincia", idProvincia)
           .setParameter("idDistrito", idDistrito)
           .getResultList();
     } catch (Exception e) {

@@ -401,11 +401,11 @@ public class AdministrarPagos implements AdministrarPagosLocal {
 
 	private void registrarSeguimientoSolicitudReciboColateral(Session s, TbReciboColateral tbReciboColateral,
 			TbSolicitudServicio tbSolicitudServicio, Date ahora, String dniUsuario) {
-		Integer numServicio = s.createNativeQuery("select * from f_get_num_servicio_por_solicitud(?);", Integer.class)
+		Integer numServicio = s.createNativeQuery("select * from f_get_num_servicio_por_solicitud(:tbSolicitudServicio);", Integer.class)
 				.setParameter("tbSolicitudServicio", tbSolicitudServicio.getNumSolicitud()).uniqueResult();
 		TbSeguimientoSolicitudServicio tbSeguimientoSolicitud, tbSeguimientoSolicitudUltimo;
 		tbSeguimientoSolicitudUltimo = s.createQuery(
-				"from TbSeguimientoSolicitudServicio as o where o.tbSolicitudServicio.numSolicitud=?  order by o.numSeguimiento desc", TbSeguimientoSolicitudServicio.class)
+				"from TbSeguimientoSolicitudServicio as o where o.tbSolicitudServicio.numSolicitud=:tbSolicitudServicio  order by o.numSeguimiento desc", TbSeguimientoSolicitudServicio.class)
 				.setParameter("tbSolicitudServicio", tbSolicitudServicio.getNumSolicitud())
 				.list().get(0);
 		
@@ -787,7 +787,7 @@ public class AdministrarPagos implements AdministrarPagosLocal {
 		tbNota.setFechaCancelado(now);
 		tbNota.setFechaRegistroPago(now);
 		tbNota.setIdUsuarioPago(servicioUsuario.getDniUsuario());
-		TbRecaudador recaudador = s.createQuery("from TbRecaudador as o where o.tbRecaudadorPK.dniRecaudador=?", TbRecaudador.class)
+		TbRecaudador recaudador = s.createQuery("from TbRecaudador as o where o.tbRecaudadorPK.dniRecaudador=:tbNota", TbRecaudador.class)
 				.setParameter("tbNota", tbNota.getIdUsuarioPago())
 				.uniqueResultOptional()
 				.orElse(null);
@@ -1997,7 +1997,7 @@ public class AdministrarPagos implements AdministrarPagosLocal {
 			if (fechaVencimientoReciboAPagar < fechaDiaPago) {
 				TbPeriodo periodoActual = tbPeriodoFacadeLocal.buscarPeriodoActual(s);
 				TbReciboFacturacion ultimoRecibo = s.createQuery(
-						"from TbReciboFacturacion as o where o.tbSuministro.numInscripcion=? and o.idEstadoReciboT<> 3 order by o.idCorrRecfac desc ", TbReciboFacturacion.class)
+						"from TbReciboFacturacion as o where o.tbSuministro.numInscripcion=:reciboFacturacion and o.idEstadoReciboT<> 3 order by o.idCorrRecfac desc ", TbReciboFacturacion.class)
 						.setParameter("reciboFacturacion", reciboFacturacion.getTbSuministro().getNumInscripcion())
 						.setMaxResults(1)
 						.uniqueResultOptional()
@@ -2383,7 +2383,7 @@ public class AdministrarPagos implements AdministrarPagosLocal {
 		Date now = Calendar.getInstance().getTime();
 		long numInscripcion = nota.getNumInscripcion();
 		TbCuentaCorrienteDetalle corrienteDetalle_actual = s.createQuery(
-				"from TbCuentaCorrienteDetalle as o where o.tbCuentaCorriente.numInscripcion=? order by o.idCorrTbCuentaCorrienteDetalle desc limit 1", TbCuentaCorrienteDetalle.class)
+				"from TbCuentaCorrienteDetalle as o where o.tbCuentaCorriente.numInscripcion=:numInscripcion order by o.idCorrTbCuentaCorrienteDetalle desc limit 1", TbCuentaCorrienteDetalle.class)
 				.setParameter("numInscripcion", numInscripcion)
 				.setMaxResults(1)
 				.uniqueResultOptional()
@@ -2994,7 +2994,7 @@ public class AdministrarPagos implements AdministrarPagosLocal {
 	public String getSiguienteCodNota(Session s, TbNota tbNotaGenerar) throws HibernateException {
 		String siguiente = "1";
 		try {
-			Query<TbNota> query = s.createQuery("FROM TbNota o WHERE o.notaSerie = ? ORDER BY o.notaCodigo DESC", TbNota.class)
+			Query<TbNota> query = s.createQuery("FROM TbNota o WHERE o.notaSerie = :tbNotaGenerar	 ORDER BY o.notaCodigo DESC", TbNota.class)
 					.setParameter("tbNotaGenerar", tbNotaGenerar.getNotaSerie())
 					.setMaxResults(1);
 			if (query.uniqueResult() != null) {
@@ -3018,7 +3018,7 @@ public class AdministrarPagos implements AdministrarPagosLocal {
 	public boolean buscarTbPredioDeudasPendientesSanearCliente(Session sesion, Long numInscripcion)
 			throws RuntimeException {
 		boolean clienteSaneado = false;
-		Query<Object> query = sesion.createQuery("FROM TbPredioDeudasPendientes t WHERE t.numInscripcion=?", Object.class)
+		Query<Object> query = sesion.createQuery("FROM TbPredioDeudasPendientes t WHERE t.numInscripcion=:numInscripcion", Object.class)
 				.setParameter("numInscripcion", numInscripcion);
 		if (query.uniqueResultOptional() != null) {
 			clienteSaneado = true;

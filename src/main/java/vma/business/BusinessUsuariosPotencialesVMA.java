@@ -926,7 +926,7 @@ public class BusinessUsuariosPotencialesVMA implements BusinessUsuariosPotencial
             s = Sesion.getSesionComercial();
             tx = s.beginTransaction();
             tx.begin();
-            fecha = (Date) s.createQuery("select * from acosta_obtener_fecha_solo_dias_habiles(?,?)")
+            fecha = (Date) s.createQuery("select * from acosta_obtener_fecha_solo_dias_habiles(:fechaInicio,:cantidadDias)")
                     .setParameter("fechaInicio", fechaInicio)
                     .setParameter("cantidadDias", cantidadDias)
                     .uniqueResult();

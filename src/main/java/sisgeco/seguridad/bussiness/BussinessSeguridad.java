@@ -1000,7 +1000,7 @@ public class BussinessSeguridad implements BussinessSeguridadLocal {
     Session s = null;
     try {
       s = Sesion.getSesionSisgecoSeguridad();
-      tienePermiso = s.createQuery("SELECT * FROM f_verificar_permisos_usuario_rol(?,?);",
+      tienePermiso = s.createQuery("SELECT * FROM f_verificar_permisos_usuario_rol(:dni,:idSpringSecurity);",
               Boolean.class)
           .setParameter("dni", dni)
           .setParameter("idSpringSecurity", idSpringSecurity)

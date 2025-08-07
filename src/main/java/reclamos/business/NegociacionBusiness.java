@@ -1339,7 +1339,7 @@ public class NegociacionBusiness implements NegociacionBusinessLocal {
 		try {
 			s = Sesion.getSesionComercial();
 			List<TO_ReciboFacturacion> listaReciboDeReclamoQueja;
-			tbQueja = s.createQuery("FROM TbQueja t WHERE t.idCorrQueja=? order by t.idCorrQueja desc", TbQueja.class)
+			tbQueja = s.createQuery("FROM TbQueja t WHERE t.idCorrQueja=:numQueja order by t.idCorrQueja desc", TbQueja.class)
 					.setParameter("numQueja", numQueja)
 					.setMaxResults(1)
 					.uniqueResultOptional()
@@ -3316,7 +3316,7 @@ public class NegociacionBusiness implements NegociacionBusinessLocal {
 			// listTbReclamosResolucionesNotificacion = new
 			// ArrayList<TbReclamosResolucionesNotificacion>(tbReclamosResoluciones.getTbReclamosResolucionesNotificacionCollection());
 			listTbReclamosResolucionesNotificacion = s.createNativeQuery(
-					"select*from tb_reclamos_resoluciones_notificacion where id_corr_negociacion = ? and id_corr_reclamos_resoluciones_notificacion_registro in (select max(id_corr_reclamos_resoluciones_notificacion_registro) from tb_reclamos_resoluciones_notificacion where id_corr_negociacion = ?) ORDER BY numero_visita_notificacion", TbReclamosResolucionesNotificacion.class)
+					"select*from tb_reclamos_resoluciones_notificacion where id_corr_negociacion = :tbReclamosResoluciones and id_corr_reclamos_resoluciones_notificacion_registro in (select max(id_corr_reclamos_resoluciones_notificacion_registro) from tb_reclamos_resoluciones_notificacion where id_corr_negociacion = ?) ORDER BY numero_visita_notificacion", TbReclamosResolucionesNotificacion.class)
 					.addEntity(TbReclamosResolucionesNotificacion.class)
 					.setParameter("tbReclamosResoluciones", tbReclamosResoluciones.getTbNegociacion().getIdCorrNegociacion())
 					.setParameter(2, tbReclamosResoluciones.getTbNegociacion().getIdCorrNegociacion())
@@ -3349,7 +3349,7 @@ public class NegociacionBusiness implements NegociacionBusinessLocal {
 			case idTipoDocumentoNotificar_RESOLUCION_NEGOCIACION_RECLAMO:
 			case idTipoDocumentoNotificar_RESOLUCION_NEGOCIACION_RECONSIDERACION:
 				listaTbNotificacion = s.createNativeQuery(
-						"select*from tb_notificacion where id_corr_documento_notificar_t = ? and id_corr_notificacion_registro in (select max(id_corr_notificacion_registro) from tb_notificacion where id_corr_documento_notificar_t = ?) and id_tipo_documento_notificar_t = ? ORDER BY numero_visita", TbNotificacion.class)
+						"select*from tb_notificacion where id_corr_documento_notificar_t = :idCorrDocumentoNotificar and id_corr_notificacion_registro in (select max(id_corr_notificacion_registro) from tb_notificacion where id_corr_documento_notificar_t = ?) and id_tipo_documento_notificar_t = ? ORDER BY numero_visita", TbNotificacion.class)
 						.addEntity(TbNotificacion.class)
 						.setParameter("idCorrDocumentoNotificar", idCorrDocumentoNotificar)
 						.setParameter("idCorrDocumentoNotificar", idCorrDocumentoNotificar)

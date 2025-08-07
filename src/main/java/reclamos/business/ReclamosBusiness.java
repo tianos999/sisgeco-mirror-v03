@@ -745,7 +745,7 @@ public class ReclamosBusiness implements ReclamosBusinessLocal {
 			case idModeloCartaUsuario_VANDALIZACION_MEDIDOR_2DA_VEZ:
 			case idModeloCartaUsuario_SUSTRACCION_MEDIDOR_2DA_VEZ:
 				codMedidor = s
-						.createNativeQuery("select * from sp_cmed_buscarultimomedidorasignado_num_inscripcion(?)", String.class)
+						.createNativeQuery("select * from sp_cmed_buscarultimomedidorasignado_num_inscripcion(:tbSuministro)", String.class)
 						.setParameter("tbSuministro", tbSuministro.getNumInscripcion())
 						.uniqueResultOptional()
 						.orElse(null);
@@ -1642,7 +1642,7 @@ public class ReclamosBusiness implements ReclamosBusinessLocal {
 
 	@Override
 	public String obtenerVerificarMedidorParaContrastacion(Session s, long numInscripcion) {
-		String id_medidor = s.createNativeQuery("select * from sp_cmed_buscar_medidor_asignado(?)", String.class)
+		String id_medidor = s.createNativeQuery("select * from sp_cmed_buscar_medidor_asignado(:numInscripcion)", String.class)
 				.setParameter("numInscripcion", numInscripcion)
 				.uniqueResultOptional()
 				.orElse(null);
@@ -3383,7 +3383,7 @@ public class ReclamosBusiness implements ReclamosBusinessLocal {
 
 				TbInformeTecnicoOperacionalEdicionAutorizada tbInformeTecnicoOperacionalAutorizacion = (TbInformeTecnicoOperacionalEdicionAutorizada) s
 						.createQuery(
-								"FROM TbInformeTecnicoOperacionalEdicionAutorizada t WHERE t.numReclamo=? order by t.idCorrInformeTecEdicionAutorizada desc", TbInformeTecnicoOperacionalEdicionAutorizada.class)
+								"FROM TbInformeTecnicoOperacionalEdicionAutorizada t WHERE t.numReclamo=:informe order by t.idCorrInformeTecEdicionAutorizada desc", TbInformeTecnicoOperacionalEdicionAutorizada.class)
 						.setParameter("informe", informe.getNumReclamo())
 						.setMaxResults(1)
 						.uniqueResultOptional()
@@ -3856,7 +3856,7 @@ public class ReclamosBusiness implements ReclamosBusinessLocal {
 		try {
 			s = Sesion.getSesionComercial();
 			TbQueja tbQueja = s
-					.createQuery("FROM TbQueja t WHERE t.idCorrQueja=? order by t.idCorrQueja desc", TbQueja.class)
+					.createQuery("FROM TbQueja t WHERE t.idCorrQueja=:numQueja order by t.idCorrQueja desc", TbQueja.class)
 					.setParameter("numQueja", numQueja)
 					.setMaxResults(1)
 					.uniqueResultOptional()
@@ -3940,7 +3940,7 @@ public class ReclamosBusiness implements ReclamosBusinessLocal {
 		TbQueja tbQueja = null;
 		try {
 			s = Sesion.getSesionComercial();
-			tbQueja = s.createQuery("FROM TbQueja t WHERE t.idCorrQueja=? order by t.idCorrQueja desc", TbQueja.class)
+			tbQueja = s.createQuery("FROM TbQueja t WHERE t.idCorrQueja=:numQueja order by t.idCorrQueja desc", TbQueja.class)
 					.setParameter("numQueja", numQueja)
 					.setMaxResults(1)
 					.uniqueResultOptional()
@@ -4027,7 +4027,7 @@ public class ReclamosBusiness implements ReclamosBusinessLocal {
 			s = Sesion.getSesionComercial();
 			tx = s.beginTransaction();
 			tx.begin();
-			tbQueja = s.createQuery("FROM TbQueja t WHERE t.idCorrQueja=? order by t.idCorrQueja desc", TbQueja.class)
+			tbQueja = s.createQuery("FROM TbQueja t WHERE t.idCorrQueja=:ddr order by t.idCorrQueja desc", TbQueja.class)
 					.setParameter("ddr", ddr.getNumApelacion())// numero de queja se reutiizo clase
 					.setMaxResults(1).uniqueResult();
 			if (tbQueja == null) {
@@ -4102,7 +4102,7 @@ public class ReclamosBusiness implements ReclamosBusinessLocal {
 			tx = s.beginTransaction();
 			tx.begin();
 			// numero de queja se reutiizo clase
-			tbQueja = s.createQuery("FROM TbQueja t WHERE t.idCorrQueja=? order by t.idCorrQueja desc", TbQueja.class)
+			tbQueja = s.createQuery("FROM TbQueja t WHERE t.idCorrQueja=:ddr order by t.idCorrQueja desc", TbQueja.class)
 					.setParameter("ddr", ddr.getNumReclamo())
 					.setMaxResults(1)
 					.uniqueResultOptional()

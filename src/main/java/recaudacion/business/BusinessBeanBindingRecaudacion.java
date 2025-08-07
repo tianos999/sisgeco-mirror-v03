@@ -4301,7 +4301,7 @@ public class BusinessBeanBindingRecaudacion implements BusinessBeanBindingRecaud
 		try {
 			s = Sesion.getSesionComercial();
 			montos = (MontosVoucherBancario) s
-					.createNativeQuery("select * from f_obtener_montos_by_id_corr_deposito(?)", MontosVoucherBancario.class)
+					.createNativeQuery("select * from f_obtener_montos_by_id_corr_deposito(:ticketDeposito)", MontosVoucherBancario.class)
 					.setParameter("ticketDeposito", ticketDeposito)
 					.uniqueResultOptional()
 					.orElse(null);

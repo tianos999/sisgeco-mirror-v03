@@ -269,26 +269,26 @@ public class OtassDAO implements OtassDAOLocal {
 				+ tbSuministro.getSublote());
 		to_SuministroDatos.setDesCategoria(tbSuministro.getDescCategoria());
 		to_SuministroDatos.setDesCategoria(tbSuministro.getDescCategoria());
-		Object sql1 = s.createNativeQuery("SELECT * from f_valor_ultima_lectura_suministro(?);", Object.class)
+		Object sql1 = s.createNativeQuery("SELECT * from f_valor_ultima_lectura_suministro(:tbSuministro);", Object.class)
 				.setParameter("tbSuministro", tbSuministro.getNumInscripcion()).uniqueResultOptional().orElse(null);
 		Integer valorUltimaLectura = sql1 == null ? null : Integer.parseInt(sql1.toString());
-		Object sql2 = s.createNativeQuery("SELECT * from f_fecha_ultima_lectura_suministro(?);", Object.class)
+		Object sql2 = s.createNativeQuery("SELECT * from f_fecha_ultima_lectura_suministro(:tbSuministro);", Object.class)
 				.setParameter("tbSuministro", tbSuministro.getNumInscripcion()).uniqueResultOptional().orElse(null);
 		String fechaUltimaLectura = sql2 == null ? null : sql2.toString();
 		to_SuministroDatos.setValorUltimaLectura(valorUltimaLectura);
 		to_SuministroDatos.setFechaUltimaLectura(fechaUltimaLectura);
 		String desSituacionConaguaTMomentoVisita = s
-				.createNativeQuery("SELECT * FROM f_des_situacion_conexion_agua_suministro(?)", String.class)
+				.createNativeQuery("SELECT * FROM f_des_situacion_conexion_agua_suministro(:numInscripcion)", String.class)
 				.setParameter("numInscripcion", numInscripcion).uniqueResultOptional().orElse(null);
 
 		Integer numMesesDeudaMomentoVisita = s
-				.createNativeQuery("SELECT * FROM f_meses_deuda_suministro_para_corte(?)", Integer.class)
+				.createNativeQuery("SELECT * FROM f_meses_deuda_suministro_para_corte(:numInscripcion)", Integer.class)
 				.setParameter("numInscripcion", numInscripcion).uniqueResultOptional().orElse(null);
 		BigDecimal montoDeudaMomentoVisita = s
-				.createNativeQuery("SELECT * FROM f_deuda_suministro_cobranza(?)", BigDecimal.class)
+				.createNativeQuery("SELECT * FROM f_deuda_suministro_cobranza(:numInscripcion)", BigDecimal.class)
 				.setParameter("numInscripcion", numInscripcion).uniqueResultOptional().orElse(null);
 		BigDecimal saldoCtaCteMomentoVisita = s
-				.createNativeQuery("SELECT * FROM f_saldo_cta_cte_suministro(?)", BigDecimal.class)
+				.createNativeQuery("SELECT * FROM f_saldo_cta_cte_suministro(:numInscripcion)", BigDecimal.class)
 				.setParameter("numInscripcion", numInscripcion).uniqueResultOptional().orElse(null);
 		to_SuministroDatos.setDesSituacionConaguaT(desSituacionConaguaTMomentoVisita);
 		to_SuministroDatos.setNumMesesDeuda(numMesesDeudaMomentoVisita);
@@ -426,19 +426,19 @@ public class OtassDAO implements OtassDAOLocal {
 			TbProyectoOtassActividad tbProyectoOtassActividad = (TbProyectoOtassActividad) s
 					.get(TbProyectoOtassActividad.class, idActividad);
 			String idSituacionConaguaTMomentoVisita = s
-					.createNativeQuery("SELECT * FROM f_id_situacion_conexion_agua_suministro(?)", String.class)
+					.createNativeQuery("SELECT * FROM f_id_situacion_conexion_agua_suministro(:numInscripcion)", String.class)
 					.setParameter("numInscripcion", numInscripcion).uniqueResultOptional().orElse(null);
 			String desSituacionConaguaTMomentoVisita = s
-					.createNativeQuery("SELECT * FROM f_des_situacion_conexion_agua_suministro(?)", String.class)
+					.createNativeQuery("SELECT * FROM f_des_situacion_conexion_agua_suministro(:numInscripcion)", String.class)
 					.setParameter("numInscripcion", numInscripcion).uniqueResultOptional().orElse(null);
 			Integer numMesesDeudaMomentoVisita = s
-					.createNativeQuery("SELECT * FROM f_meses_deuda_suministro_para_corte(?)", Integer.class)
+					.createNativeQuery("SELECT * FROM f_meses_deuda_suministro_para_corte(:numInscripcion)", Integer.class)
 					.setParameter("numInscripcion", numInscripcion).uniqueResultOptional().orElse(null);
 			BigDecimal montoDeudaMomentoVisita = s
-					.createNativeQuery("SELECT * FROM f_deuda_suministro_cobranza(?)", BigDecimal.class)
+					.createNativeQuery("SELECT * FROM f_deuda_suministro_cobranza(:numInscripcion)", BigDecimal.class)
 					.setParameter("numInscripcion", numInscripcion).uniqueResultOptional().orElse(null);
 			BigDecimal saldoCtaCteMomentoVisita = s
-					.createNativeQuery("SELECT * FROM f_saldo_cta_cte_suministro(?)", BigDecimal.class)
+					.createNativeQuery("SELECT * FROM f_saldo_cta_cte_suministro(:numInscripcion)", BigDecimal.class)
 					.setParameter("numInscripcion", numInscripcion).uniqueResultOptional().orElse(null);
 			String desEstadoVisitaT = ServicioListas.descripcionIdObjetoTipo(servicioListas.getListaEstadoVisita(),
 					idEstadoVisitaT);
