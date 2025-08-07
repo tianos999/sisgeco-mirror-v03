@@ -18,10 +18,10 @@ import pojo.DataUsuariosEmpresaPK;
 @Entity
 @NamedNativeQueries({
     @NamedNativeQuery(name = "DataUsuariosEmpresa.getDataUsuariosEmpresabySuministro",
-        query = "select * from sp_cat_buscar_usuario_para_notifi_recupero_by_inscripcion(?);",
+        query = "select * from sp_cat_buscar_usuario_para_notifi_recupero_by_inscripcion(:numSuministro);",
         resultSetMapping = "miMappingDataUsuariosEmpresa"),
     @NamedNativeQuery(name = "DataUsuariosEmpresa.getDataUsuariosEmpresabyCodCatastral",
-        query = "select * from sp_cat_buscar_usuario_para_notifi_recupero_by_codcatrastral (?,?,?,?,?,?);",
+        query = "select * from sp_cat_buscar_usuario_para_notifi_recupero_by_codcatrastral (:idProvincia,:idDistrito,:idSector,:idManzana,:lote,:sublote);",
         resultSetMapping = "miMappingDataUsuariosEmpresa")})
 @SqlResultSetMapping(name = "miMappingDataUsuariosEmpresa", entities = {@EntityResult(
     entityClass = DataUsuariosEmpresa.class,

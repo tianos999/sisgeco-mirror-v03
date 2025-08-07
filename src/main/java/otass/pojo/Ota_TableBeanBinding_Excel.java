@@ -1,7 +1,3 @@
-/*
- * To change this license header, choose License Headers in Project Properties. To change this
- * template file, choose Tools | Templates and open the template in the editor.
- */
 package otass.pojo;
 
 import java.io.Serializable;
@@ -22,7 +18,7 @@ import jakarta.persistence.SqlResultSetMapping;
 @Entity
 @NamedNativeQueries({@NamedNativeQuery(
     name = "Ota_TableBeanBinding_Excel.sp_ota_cargar_datos_suministros_desde_excel",
-    query = "select * from sp_ota_cargar_datos_suministros_desde_excel(?)",
+    query = "select * from sp_ota_cargar_datos_suministros_desde_excel(:suministros)",
     resultSetMapping = "Ota_TableBeanBinding_Proyecto_getDatosSuministrosDesdeExcel"),})
 @SqlResultSetMapping(name = "Ota_TableBeanBinding_Proyecto_getDatosSuministrosDesdeExcel",
     entities = {@EntityResult(entityClass = Ota_TableBeanBinding_Excel.class)})

@@ -803,7 +803,7 @@ public class BusinessAdministrarTablas implements BusinessAdministrarTablasLocal
 //        List<TbProblemaResponsable> lista = null;
 //        try {
 //            s = Sesion.getSesionComercial();
-//            lista = s.getNamedQuery("TbProblemaResponsable.findAll").list();
+//            lista = s.createNamedQuery("TbProblemaResponsable.findAll").list();
 //        } finally {
 //            Sesion.cerrarSession(s);
 //        }
@@ -950,7 +950,7 @@ public class BusinessAdministrarTablas implements BusinessAdministrarTablasLocal
 		List<TbNotificador> notificadores = null;
 		try {
 			s = Sesion.getSesionComercial();
-			// notificadores = s.getNamedQuery("TbNotificador.findAll").list();
+			// notificadores = s.createNamedQuery("TbNotificador.findAll").list();
 			notificadores = s.createQuery("from TbNotificador as o", TbNotificador.class)
 					.getResultList();
 		} finally {

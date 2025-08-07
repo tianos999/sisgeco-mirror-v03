@@ -14,12 +14,9 @@ public class TbDistritoFacade extends AbstractFacade<TbDistrito> implements TbDi
 
   @Override
   public List<TbDistrito> findAllByRegCod(Session s, int regcod) throws Exception {
-    List<TbDistrito> lista;
-
-    lista = s.createQuery("from TbDistrito as o where o.tbDistritoPK.idProvincia =?",
-            TbDistrito.class)
-        .setParameter(0, regcod).list();
-    return lista;
+    return s.createQuery("from TbDistrito as o where o.tbDistritoPK.idProvincia =:regcod", TbDistrito.class)
+        .setParameter("regcod", regcod)
+        .list();
   }
 
   @Override
@@ -30,9 +27,8 @@ public class TbDistritoFacade extends AbstractFacade<TbDistrito> implements TbDi
             WHERE id_corr_localidad = (
                 SELECT id_corr_localidad
                 FROM tb_distrito
-                WHERE id_provincia = :provincia AND id_distrito = :distrito
-            )
-        """;
+                WHERE id_provincia = :provincia 
+                AND id_distrito = :distrito)""";
 
     return s
         .createNativeQuery(sql, Integer.class)

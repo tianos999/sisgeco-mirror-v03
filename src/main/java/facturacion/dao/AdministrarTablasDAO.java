@@ -1136,7 +1136,7 @@ public class AdministrarTablasDAO implements AdministrarTablasDAOLocal {
     TbCargosSuministro tbCargo = null;
     try {
       tbCargo =
-          (TbCargosSuministro) s.getNamedQuery("TbCargosSuministro.findByIdCorrCargosSuministro")
+          (TbCargosSuministro) s.createNamedQuery("TbCargosSuministro.findByIdCorrCargosSuministro")
               .setParameter("idCorrCargosSuministro", idCargo).uniqueResult();
     } catch (Exception e) {
       verlog.warn("Error en ADMINISTRARTABLASDAO buscarTbCargo" + e.getMessage(), e);
@@ -1149,7 +1149,7 @@ public class AdministrarTablasDAO implements AdministrarTablasDAOLocal {
     TbCargosSuministro tbCargoSuministro;
     try {
       tbCargoSuministro =
-          (TbCargosSuministro) s.getNamedQuery("TbCargosSuministro.findByIdCorrCargosSuministro")
+          (TbCargosSuministro) s.createNamedQuery("TbCargosSuministro.findByIdCorrCargosSuministro")
               .setParameter("idCorrCargosSuministro", idCargo).uniqueResult();
 
       if (tbCargoSuministro == null) {
@@ -1269,7 +1269,7 @@ public class AdministrarTablasDAO implements AdministrarTablasDAOLocal {
   @Override
   public TbPeriodo obtenerPeriodo(Session s, int anio, int mes) throws Exception {
     TbPeriodo tbPeriodo = null;
-    tbPeriodo = (TbPeriodo) s.getNamedQuery("TbPeriodo.findByIdPeriodoAnioMes")
+    tbPeriodo = (TbPeriodo) s.createNamedQuery("TbPeriodo.findByIdPeriodoAnioMes")
         .setParameter("idPeriodoAnio", anio).setParameter("idPeriodoMes", mes).uniqueResult();
     return tbPeriodo;
   }
@@ -1328,7 +1328,7 @@ public class AdministrarTablasDAO implements AdministrarTablasDAOLocal {
       fileQrs = new File(ruta);
       bw = new BufferedWriter(new FileWriter(fileQrs));
 
-      lista = s.getNamedQuery("QrReciboFacturacion.getQrReciboFacturacion")
+      lista = s.createNamedQuery("QrReciboFacturacion.getQrReciboFacturacion")
           .setParameter(0, (new Fecha(fechaEmision)).getDate())
           .setParameter(1, Parametro.idEstadoImagenCodigoQR_NO_GENERADA.getVal()).list();
 
@@ -1342,7 +1342,7 @@ public class AdministrarTablasDAO implements AdministrarTablasDAOLocal {
 
       if (cantidad > 0) {// Se envio cantidad
         limit = cantidad;
-        lista = s.getNamedQuery("QrReciboFacturacion.getQrReciboFacturacionPaginado")
+        lista = s.createNamedQuery("QrReciboFacturacion.getQrReciboFacturacionPaginado")
             .setParameter(0, (new Fecha(fechaEmision)).getDate())
             .setParameter(1, Parametro.idEstadoImagenCodigoQR_NO_GENERADA.getVal())
             .setParameter(2, offset).setParameter(3, limit).list();
@@ -1367,7 +1367,7 @@ public class AdministrarTablasDAO implements AdministrarTablasDAOLocal {
           limit = (int) cantRegistrosPaginado;
           while (offset < cantRegistros) {
             System.out.println("offset = " + offset);
-            lista = s.getNamedQuery("QrReciboFacturacion.getQrReciboFacturacionPaginado")
+            lista = s.createNamedQuery("QrReciboFacturacion.getQrReciboFacturacionPaginado")
                 .setParameter(0, (new Fecha(fechaEmision)).getDate())
                 .setParameter(1, Parametro.idEstadoImagenCodigoQR_NO_GENERADA.getVal())
                 .setParameter(2, offset).setParameter(3, limit).list();
@@ -1392,7 +1392,7 @@ public class AdministrarTablasDAO implements AdministrarTablasDAOLocal {
         } else {
           // System.out.println("CANTIDAD < 1200, NO PAGINADO");
           limit = (int) cantRegistros;
-          lista = s.getNamedQuery("QrReciboFacturacion.getQrReciboFacturacionPaginado")
+          lista = s.createNamedQuery("QrReciboFacturacion.getQrReciboFacturacionPaginado")
               .setParameter(0, (new Fecha(fechaEmision)).getDate())
               .setParameter(1, Parametro.idEstadoImagenCodigoQR_NO_GENERADA.getVal())
               .setParameter(2, offset).setParameter(3, limit).list();

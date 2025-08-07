@@ -11,7 +11,7 @@ import jakarta.persistence.SqlResultSetMapping;
 
 @Entity
 @NamedNativeQuery(name = "ca_TableBeanBinding_DiametroEjecucion.getDiameEjec",
-    query = "select * from sp_ca_buscar_diametro_ejecucion(?,?,?)",
+    query = "select * from sp_ca_buscar_diametro_ejecucion(:id_provincia,:id_distrito,:id_diamEjec)",
     resultSetMapping = "mappingDiametroEjec")
 @SqlResultSetMapping(name = "mappingDiametroEjec",
     entities = {@EntityResult(entityClass = ca_TableBeanBinding_DiametroEjecucion.class,

@@ -141,7 +141,7 @@ public class ConsultaCASBusiness implements ConsultaCASBusinessLocal {
         Session s = null;
         try{
             s = Sesion.getSesionComercial();
-            lista = s.getNamedQuery("TbTipoAccion.findAll").list();
+            lista = s.createNamedQuery("TbTipoAccion.findAll", TbTipoAccion.class).list();
         }finally{
             Sesion.cerrarSession(s);
         }

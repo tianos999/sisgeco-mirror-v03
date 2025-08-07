@@ -1,7 +1,3 @@
-/*
- * To change this template, choose Tools | Templates
- * and open the template in the editor.
- */
 package comercial.dao.entity;
 
 import comercial.entity.TbPredioDireccion;
@@ -24,34 +20,47 @@ public class TbDireccionFacade extends AbstractFacade<TbPredioDireccion> impleme
     @Override
     public List<TbPredioDireccion> buscarDireccionbyDireccion(Session s,int idProvincia, int idDistrito, Integer numZona, Integer numVia, String manzana, Integer lote, Integer numero) throws Exception   {
         List<TbPredioDireccion> l1 = null;
-        Query q=null;
+        Query<TbPredioDireccion> q = null;
+        
+        String hql01 = """
+          from TbPredioDireccion as o 
+          where o.idProvincia = :idProvincia 
+          and o.idDistrito = :idDistrito 
+          and o.tbZona.numZona = :numZona 
+          and o.tbVia.numVia = :numVia 
+          and manzana ilike :manzana""";
+        
+        String hql02 = """
+          from TbPredioDireccion as o 
+          where o.idProvincia = :idProvincia 
+          and o.idDistrito = :idDistrito 
+          and o.tbZona.numZona = :numZona 
+          and o.tbVia.numVia = :numVia 
+          and o.numero = :lote""";
         
         if (lote!=-1) {
-            q=s.createQuery(" from TbPredioDireccion as o where o.idProvincia=? and o.idDistrito=? and o.tbZona.numZona=? and o.tbVia.numVia=? and manzana ilike %?% ")
-                    .setParameter(0, idProvincia)
-                    .setParameter(1, idDistrito)
-                    .setParameter(2, numZona)
-                    .setParameter(3, numVia)
-                    .setParameter(4, manzana)
-                    ;
+            q = s.createQuery(hql01, TbPredioDireccion.class)
+              .setParameter("idProvincia", idProvincia)
+              .setParameter("idDistrito", idDistrito)
+              .setParameter("numZona", numZona)
+              .setParameter("numVia", numVia)
+              .setParameter("manzana", "%" + manzana + "%");
         } else {
-            q=s.createQuery(" from TbPredioDireccion as o where o.idProvincia=? and o.idDistrito=? and o.tbZona.numZona=? and o.tbVia.numVia=? and o.numero=?  ")
-                    .setParameter(0, idProvincia)
-                    .setParameter(1, idDistrito)
-                    .setParameter(2, numZona)
-                    .setParameter(3, numVia)
-                    .setParameter(4, lote)
-                    ;
-            
+            q = s.createQuery(hql02, TbPredioDireccion.class)
+              .setParameter("idProvincia", idProvincia)
+              .setParameter("idDistrito", idDistrito)
+              .setParameter("numZona", numZona)
+              .setParameter("numVia", numVia)
+              .setParameter("lote", lote);  
         }
-        l1=q.list();
+        
+        l1 = q.list();
         
         return l1;
     }
 
 	@Override
 	public List<TbPredioDireccion> findRange(int[] range) {
-		// TODO Auto-generated method stub
 		return null;
 	}
 }

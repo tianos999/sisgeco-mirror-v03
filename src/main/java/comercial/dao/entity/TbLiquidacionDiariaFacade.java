@@ -1,7 +1,3 @@
-/*
- * To change this template, choose Tools | Templates
- * and open the template in the editor.
- */
 package comercial.dao.entity;
 
 import comercial.entity.TbLiquidacionDiaria;
@@ -21,12 +17,24 @@ public class TbLiquidacionDiariaFacade extends AbstractFacade<TbLiquidacionDiari
     @Override
     public TbLiquidacionDiaria buscarLiquidacionDiariobyFecha(Session s,String fecha,int idProvincia,int idDistrito) throws Exception{
         TbLiquidacionDiaria tbLiquidacionDiaria = null;
+        
         try {
-            tbLiquidacionDiaria=(TbLiquidacionDiaria) s.createQuery("FROM TbLiquidacionDiaria as o where o.fechaLiquidacion=? and o.idProvincia=? and o.idDistrito=?")
-                    .setParameter(0, new Fecha(fecha).getDate()).setParameter(1, idProvincia).setParameter(2, idDistrito).uniqueResult();
+          
+          String hql = """
+                  FROM TbLiquidacionDiaria as o 
+                  where o.fechaLiquidacion = :fechaSes 
+                  and o.idProvincia = :idProvincia 
+                  and o.idDistrito = :idDistrito""";
+          
+            tbLiquidacionDiaria = s.createQuery(hql, TbLiquidacionDiaria.class)
+              .setParameter("fechaSes", new Fecha(fecha).getDate())
+              .setParameter("idProvincia", idProvincia)
+              .setParameter("idDistrito", idDistrito)
+              .uniqueResult();
         } catch (Exception e) {
             throw e;
-        }         
+        }
+        
         return tbLiquidacionDiaria;
     }
     

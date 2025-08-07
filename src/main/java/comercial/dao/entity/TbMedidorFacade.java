@@ -19,12 +19,17 @@ public class TbMedidorFacade extends AbstractFacade<TbMedidor> implements TbMedi
         Long num_inscripcion = null;
         try {
             
+          String hql = """
+                  FROM TbClienteMedidorHistorico 
+                  where tbMedidor.idMedidor = :id_medidor 
+                  order by numDetalle desc""";
+          
             boolean vigente = false;
-            Query q=s.createQuery("FROM TbClienteMedidorHistorico where tbMedidor.idMedidor=? order by numDetalle desc")
-        		.setParameter(0, id_medidor)
+            Query<TbClienteMedidorHistorico> q = s.createQuery(hql, TbClienteMedidorHistorico.class)
+        		.setParameter("id_medidor", id_medidor)
         		.setMaxResults(1);
             
-            TbClienteMedidorHistorico tbClienteMedidorHistorico = (TbClienteMedidorHistorico) q.uniqueResult();
+            TbClienteMedidorHistorico tbClienteMedidorHistorico = q.uniqueResult();
             
             if (tbClienteMedidorHistorico!=null) {
                  vigente = tbClienteMedidorHistorico.getVigente();
@@ -40,12 +45,19 @@ public class TbMedidorFacade extends AbstractFacade<TbMedidor> implements TbMedi
     }
       @Override
     public int is_Medidor_en_PlanPreventivo_SinEjecutar(Session s,String cod_medidor) throws Exception {
-        int ban=0;
-        Query q=s.createNativeQuery("select num_plan_mantenimiento from tb_detalle_plan_mantenimiento where id_medidor =? and ejecutado=false ")
-    		.setParameter(0, cod_medidor);
+        int ban = 0;
         
-        if(q.list().size()>0)
-            ban=Integer.parseInt(q.uniqueResult().toString());
+        String sql = """
+                select num_plan_mantenimiento 
+                from tb_detalle_plan_mantenimiento 
+                where id_medidor = :cod_medidor 
+                and ejecutado = false""";
+        
+        Query<Integer> q=s.createNativeQuery(sql, Integer.class)
+    		.setParameter("cod_medidor", cod_medidor);
+        
+        if(q.list().size() > 0)
+            ban = Integer.parseInt(q.uniqueResult().toString());
         
         return ban;
     }
@@ -73,18 +85,24 @@ public class TbMedidorFacade extends AbstractFacade<TbMedidor> implements TbMedi
         String numMedidor = null;
         try {
             boolean vigente = Boolean.FALSE;
-            Query q=s.createQuery("FROM TbClienteMedidorHistorico where tbSuministro.numInscripcion=? order by numDetalle desc")
-        		.setParameter(0, numSuministro)
+            
+            String hql = """
+                    FROM TbClienteMedidorHistorico 
+                    where tbSuministro.numInscripcion = :numSuministro 
+                    order by numDetalle desc""";
+            
+            Query q=s.createQuery(hql, TbClienteMedidorHistorico.class)
+        		.setParameter("numSuministro", numSuministro)
         		.setMaxResults(1);
             
             TbClienteMedidorHistorico tbClienteMedidorHistorico = (TbClienteMedidorHistorico)q.uniqueResult();
-            if(tbClienteMedidorHistorico!=null){                
+            if (tbClienteMedidorHistorico!=null) {
                  vigente = tbClienteMedidorHistorico.getVigente();
                 if(vigente){
                     numMedidor =tbClienteMedidorHistorico.getTbMedidor().getIdMedidor();
                 }
             }
-        } catch (Exception e) {            
+        } catch (Exception e) {
             throw e;
         }
         return numMedidor;

@@ -61,8 +61,8 @@ public class TbContratoSuministroFacade extends AbstractFacade<TbContratoSuminis
     List<TbContratoSuministro> lista = null;
     try {
 
-      lista = s.createQuery("from TbContratoSuministro as o where o.numSolicitud =?")
-          .setParameter(0, numSolicitud)
+      lista = s.createQuery("from TbContratoSuministro as o where o.numSolicitud = :numSolicitud", TbContratoSuministro.class)
+          .setParameter("numSolicitud", numSolicitud)
           .list();
     } catch (Exception e) {
 

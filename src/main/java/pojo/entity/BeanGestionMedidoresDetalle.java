@@ -15,7 +15,7 @@ import jakarta.persistence.SqlResultSetMapping;
  */
 @Entity
 @NamedNativeQuery(name = "BeanGestionMedidoresDetalle.getDetalleGestionMedidores",
-    query = "select * from sp_cmed_gestion_medidores_detalle(?,?,?,?,?)",
+    query = "select * from sp_cmed_gestion_medidores_detalle(:idFiltro,:idProvincia,:idDistrito,:idSector,:idCategoria)",
     resultSetMapping = "mappingBeanGestionMedidoresDetalle")
 @SqlResultSetMapping(name = "mappingBeanGestionMedidoresDetalle",
     entities = {@EntityResult(entityClass = BeanGestionMedidoresDetalle.class,

@@ -187,7 +187,7 @@ public class BeanBindingMedicion implements BeanBindingMedicionLocal {
 		List<TbMedicionCodigos> listaImpedimentos = new ArrayList<TbMedicionCodigos>(1);
 		try {
 			session = Sesion.getSesionReporte();
-			lista = session.getNamedQuery("TbMedicionCodigos.findAll").list();
+			lista = session.createNamedQuery("TbMedicionCodigos.findAll").list();
 			for (TbMedicionCodigos tbMedicionCodigos : lista) {
 				if (tbMedicionCodigos.getImpedimento()
 						|| tbMedicionCodigos.getId() == Parametro.idTipoLectura_MEDIDOR_INVERTIDO.getInt()) {
@@ -209,7 +209,7 @@ public class BeanBindingMedicion implements BeanBindingMedicionLocal {
 		List<TbMedicionCodigos> listaObservaciones = new ArrayList<TbMedicionCodigos>(1);
 		try {
 			session = Sesion.getSesionReporte();
-			lista = session.getNamedQuery("TbMedicionCodigos.findAll").list();
+			lista = session.createNamedQuery("TbMedicionCodigos.findAll").list();
 			for (TbMedicionCodigos tbMedicionCodigos : lista) {
 				if (tbMedicionCodigos.getObservacion()) {
 					if (tbMedicionCodigos.getFlagHabilitado()) {
@@ -230,7 +230,7 @@ public class BeanBindingMedicion implements BeanBindingMedicionLocal {
 		List<TbMedicionCodigos> listaLecturaNormal = new ArrayList<TbMedicionCodigos>(1);
 		try {
 			session = Sesion.getSesionReporte();
-			lista = session.getNamedQuery("TbMedicionCodigos.findAll").list();
+			lista = session.createNamedQuery("TbMedicionCodigos.findAll").list();
 			for (TbMedicionCodigos tbMedicionCodigos : lista) {
 				if (tbMedicionCodigos.getNormal()) {
 					if (tbMedicionCodigos.getFlagHabilitado()) {

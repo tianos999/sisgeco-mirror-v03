@@ -824,7 +824,7 @@ public class OtassDAO implements OtassDAOLocal {
 	// @Override
 	public List<Ota_TableBeanBinding_Proyecto_Otass_Zonal> buscarListaProyectoOtassZonal(Session s) throws Exception {
 		List<Ota_TableBeanBinding_Proyecto_Otass_Zonal> lista_ota_TableBeanBinding_Proyecto_Otass_zonal = s
-				.getNamedQuery("Ota_TableBeanBinding_Proyecto_Otass_Zonal.sp_ota_proyectos_zonal").list();
+				.createNamedQuery("Ota_TableBeanBinding_Proyecto_Otass_Zonal.sp_ota_proyectos_zonal").list();
 		registrarOtassLog(s, Parametro.idTipoLog_CONSULTAR.getInteger(), "MANTENIMIENTO DE PROYECTOS ZONAL",
 				"tb_proyecto_otass_zonal", null, "sp_ota_proyectos_zonal()", null, null, null, null, null, null);
 		return lista_ota_TableBeanBinding_Proyecto_Otass_zonal;
@@ -917,7 +917,7 @@ public class OtassDAO implements OtassDAOLocal {
 	@Override
 	public List<Ota_TableBeanBinding_Personal> consultarListaTbProyectoOtassPersonalDTO(Session s) throws Exception {
 		List<Ota_TableBeanBinding_Personal> listaTbProyectoOtassPersonal = s
-				.getNamedQuery("Ota_TableBeanBinding_Personal.sp_ota_personal").list();
+				.createNamedQuery("Ota_TableBeanBinding_Personal.sp_ota_personal").list();
 		registrarOtassLog(s, Parametro.idTipoLog_CONSULTAR.getInteger(), "MANTENIMIENTO DE PERSONAL",
 				"tb_proyecto_otass_personal", null, "sp_ota_personal()", null, null, null, null, null, null);
 		return listaTbProyectoOtassPersonal;
@@ -1498,8 +1498,8 @@ public class OtassDAO implements OtassDAOLocal {
 		System.out.println("cargarArchivoExcelParaGenerarPatron");
 		String suministosString = StringUtils.join(listaSuministros, ',');
 		List<Ota_TableBeanBinding_Excel> lista = s
-				.getNamedQuery("Ota_TableBeanBinding_Excel.sp_ota_cargar_datos_suministros_desde_excel")
-				.setParameter(0, suministosString)
+				.createNamedQuery("Ota_TableBeanBinding_Excel.sp_ota_cargar_datos_suministros_desde_excel", Ota_TableBeanBinding_Excel.class)
+				.setParameter("suministros", suministosString)
 				.list();
 		registrarOtassLog(s, Parametro.idTipoLog_CARGAR.getInteger(), "MANTENIMIENTO DE PADRONES",
 				"tb_proyecto_otass_padron", null, "sp_ota_obtener_datos_suministros_desde_excel(suministros)", null,
@@ -1686,7 +1686,7 @@ public class OtassDAO implements OtassDAOLocal {
 	// @Override
 	public List<Ota_TableBeanBinding_Documento_Sustento> buscarListaDocumentoSustento(Session s) throws Exception {
 		List<Ota_TableBeanBinding_Documento_Sustento> lista_ota_TableBeanBinding_Documento_Sustento = s
-				.getNamedQuery("Ota_TableBeanBinding_Documento_Sustento.sp_ota_documentos_sustento").list();
+				.createNamedQuery("Ota_TableBeanBinding_Documento_Sustento.sp_ota_documentos_sustento").list();
 		registrarOtassLog(s, Parametro.idTipoLog_CONSULTAR.getInteger(), "MANTENIMIENTO DE DOCUMENTO SUSTENTO", null,
 				null, "sp_ota_documentos_sustento", null, null, null, null, null, null);
 		return lista_ota_TableBeanBinding_Documento_Sustento;
@@ -1800,7 +1800,7 @@ public class OtassDAO implements OtassDAOLocal {
 	// @Override
 	public List<Ota_TableBeanBinding_Bienes_Servicios> buscarListaBienesServicios(Session s) throws Exception {
 		List<Ota_TableBeanBinding_Bienes_Servicios> lista_ota_TableBeanBinding_Bienes_Servicios = s
-				.getNamedQuery("Ota_TableBeanBinding_Bienes_Servicios.sp_ota_bienes_servicios").list();
+				.createNamedQuery("Ota_TableBeanBinding_Bienes_Servicios.sp_ota_bienes_servicios").list();
 		registrarOtassLog(s, Parametro.idTipoLog_CONSULTAR.getInteger(), "MANTENIMIENTO DE  BIENES SERVICIOS", null,
 				null, "sp_ota_bienes_servicios()", null, null, null, null, null, null);
 		return lista_ota_TableBeanBinding_Bienes_Servicios;
@@ -2036,7 +2036,7 @@ public class OtassDAO implements OtassDAOLocal {
 	@Override
 	public List<Ota_TableBeanBinding_Saldo> buscarSaldos(Session s) throws Exception {
 		List<Ota_TableBeanBinding_Saldo> lista_ota_TableBeanBinding_Saldo = s
-				.getNamedQuery("Ota_TableBeanBinding_Saldo.sp_ota_saldos").list();
+				.createNamedQuery("Ota_TableBeanBinding_Saldo.sp_ota_saldos").list();
 		return lista_ota_TableBeanBinding_Saldo;
 	}
 

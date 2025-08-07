@@ -749,7 +749,7 @@ public class AdministrarSuministroDAO implements AdministrarSuministroDAOLocal {
     List<ca_TableBeanBinding_Suministros_Hijos> lista =
         new ArrayList<ca_TableBeanBinding_Suministros_Hijos>();
     Query<ca_TableBeanBinding_Suministros_Hijos> consulta =
-        sesion.getNamedQuery("ca_TableBeanBinding_Suministros_Hijos.getSuministros_Hijos")
+        sesion.createNamedQuery("ca_TableBeanBinding_Suministros_Hijos.getSuministros_Hijos")
             .setParameter("num_inscrip_padre", num_inscrip_padre);
 
     if (consulta.list() != null) {
@@ -1240,7 +1240,7 @@ public class AdministrarSuministroDAO implements AdministrarSuministroDAOLocal {
     List<ca_TableBinding_SuministroPorPredio> tbspp = null;
     try {
       Query<ca_TableBinding_SuministroPorPredio> query =
-          sesion.getNamedQuery("ca_TableBeanBinding_SuministroPorPredio.getSuministroXPredio")
+          sesion.createNamedQuery("ca_TableBeanBinding_SuministroPorPredio.getSuministroXPredio")
               .setParameter("numPredio", numPredio);
 
       tbspp = query.list();
@@ -1286,7 +1286,7 @@ public class AdministrarSuministroDAO implements AdministrarSuministroDAOLocal {
     try {
 
       Query<ca_TableBeanBinding_UnidadUso_Suministro> q =
-          sesion.getNamedQuery("ca_TableBeanBinding_UnidadUso_Suministro.getUnidadUsoSuministros")
+          sesion.createNamedQuery("ca_TableBeanBinding_UnidadUso_Suministro.getUnidadUsoSuministros")
               .setParameter("num_inscripcion", num_inscripcion);
       lista = q.list();
 
@@ -1398,7 +1398,7 @@ public class AdministrarSuministroDAO implements AdministrarSuministroDAOLocal {
     TableBeanBinding_BuscarPredioPorNumInscripcion tbbbppni = null;
     try {
       Query consulta = sesion
-          .getNamedQuery("TableBeanBinding_BuscarPredioPorNumInscripcion.getdatosfromsuministro")
+          .createNamedQuery("TableBeanBinding_BuscarPredioPorNumInscripcion.getdatosfromsuministro")
           .setParameter("numInscripcion", numInscripcion);
       
       tbbbppni = (TableBeanBinding_BuscarPredioPorNumInscripcion) consulta.uniqueResult();
@@ -1665,7 +1665,7 @@ public class AdministrarSuministroDAO implements AdministrarSuministroDAOLocal {
       TbClientePK tbClientePK) throws RuntimeException {
     TableBeanBinding_Cliente tbbp = null;
     try {
-      Query<TableBeanBinding_Cliente> query = sesion.getNamedQuery("TableBeanBinding_Cliente.getCliente")
+      Query<TableBeanBinding_Cliente> query = sesion.createNamedQuery("TableBeanBinding_Cliente.getCliente")
           .setParameter("idCliente", tbClientePK.getIdCliente())
           .setParameter("idTipoDocumento", tbClientePK.getIdTipoDocumentoT());
 
@@ -1740,7 +1740,7 @@ public class AdministrarSuministroDAO implements AdministrarSuministroDAOLocal {
       Long idDireccionCliente) throws RuntimeException {
     TableBeanBinding_ClienteDireccion tbbp = null;
 
-    Query<TableBeanBinding_ClienteDireccion> query = sesion.getNamedQuery("TableBeanBinding_ClienteDireccion.getClienteDireccion")
+    Query<TableBeanBinding_ClienteDireccion> query = sesion.createNamedQuery("TableBeanBinding_ClienteDireccion.getClienteDireccion")
         .setParameter("idDireccionCliente", idDireccionCliente);
     tbbp = query.uniqueResult() == null ? null
         : (TableBeanBinding_ClienteDireccion) query.uniqueResult();
@@ -1753,7 +1753,7 @@ public class AdministrarSuministroDAO implements AdministrarSuministroDAOLocal {
     TableBeanBinding_SuministroDireccion tbbp = null;
 
     Query<TableBeanBinding_SuministroDireccion> query =
-        sesion.getNamedQuery("TableBeanBinding_SuministroDireccion.getSuministroDireccion")
+        sesion.createNamedQuery("TableBeanBinding_SuministroDireccion.getSuministroDireccion")
             .setParameter("numSuministro", numSuministro);
     
     tbbp = query.uniqueResult() == null ? null
@@ -1766,7 +1766,7 @@ public class AdministrarSuministroDAO implements AdministrarSuministroDAOLocal {
       Long numInscripcion) throws Exception {
     TableBeanBinding_SuministroTitular tbbp = null;
     try {
-      Query<TableBeanBinding_SuministroTitular> query = sesion.getNamedQuery("TableBeanBinding_SuministroTitular.getSuministroTitular")
+      Query<TableBeanBinding_SuministroTitular> query = sesion.createNamedQuery("TableBeanBinding_SuministroTitular.getSuministroTitular")
           .setParameter("numInscripcion", numInscripcion);
       
       tbbp = query.uniqueResult() == null ? null
@@ -1784,7 +1784,7 @@ public class AdministrarSuministroDAO implements AdministrarSuministroDAOLocal {
       Long numInscripcion) throws RuntimeException {
     TableBeanBinding_ConexionAgua tbbp = null;
     try {
-      Query<TableBeanBinding_ConexionAgua> query = sesion.getNamedQuery("TableBeanBinding_ConexionAgua.getConagua")
+      Query<TableBeanBinding_ConexionAgua> query = sesion.createNamedQuery("TableBeanBinding_ConexionAgua.getConagua")
           .setParameter("numInscripcion",numInscripcion);
       
       tbbp = query.uniqueResult() == null ? null
@@ -1801,7 +1801,7 @@ public class AdministrarSuministroDAO implements AdministrarSuministroDAOLocal {
       Long numInscripcion) throws RuntimeException {
     TableBeanBinding_ConexionDesague tbbp = null;
     try {
-      Query<TableBeanBinding_ConexionDesague> query = sesion.getNamedQuery("TableBeanBinding_ConexionDesague.getCondesague")
+      Query<TableBeanBinding_ConexionDesague> query = sesion.createNamedQuery("TableBeanBinding_ConexionDesague.getCondesague")
           .setParameter("numInscripcion", numInscripcion);
       tbbp = query.uniqueResult();
     } catch (RuntimeException e) {
@@ -2670,7 +2670,7 @@ public class AdministrarSuministroDAO implements AdministrarSuministroDAOLocal {
     List<TbSuministroSubsidiado> lista = null;
     try {
       s = Sesion.getSesionComercial();
-      lista = s.getNamedQuery("TbSuministroSubsidiado.findAll").list();
+      lista = s.createNamedQuery("TbSuministroSubsidiado.findAll").list();
     } finally {
       Sesion.cerrarSession(s);
     }

@@ -1,7 +1,3 @@
-/*
- * To change this template, choose Tools | Templates
- * and open the template in the editor.
- */
 package comercial.dao.entity;
 
 import comercial.entity.TbTipoClasificacionAccionArea;
@@ -23,13 +19,18 @@ public class TbTipoClasificacionAccionAreaFacade extends AbstractFacade<TbTipoCl
     public TbTipoClasificacionAccionArea getTipoAccionBySistemaIndividuales(Session s, int codSistema, int codTipoAccion )throws Exception {
         TbTipoClasificacionAccionArea tbTipoClasificacionAccionArea = null;
         try {
-                        
-            tbTipoClasificacionAccionArea=(TbTipoClasificacionAccionArea)s.createQuery("from TbTipoClasificacionAccionArea as o "
-                    + "where o.tbTipoClasificacionAccionAreaPK.idAreaT =? and o.tbTipoClasificacionAccionAreaPK.codTipoAccion =? "
-                    + "and o.tbTipoClasificacionAccionAreaPK.idClasificacionAccionT ='I' and o.tbTipoAccion.flagVigente=true")
-                    .setParameter(0, codSistema)
-                    .setParameter(1, codTipoAccion)
-                    .uniqueResult();            
+            
+          String hql = """
+            from TbTipoClasificacionAccionArea as o 
+            where o.tbTipoClasificacionAccionAreaPK.idAreaT = :codSistema 
+            and o.tbTipoClasificacionAccionAreaPK.codTipoAccion = :codTipoAccion 
+            and o.tbTipoClasificacionAccionAreaPK.idClasificacionAccionT ='I' 
+            and o.tbTipoAccion.flagVigente = true""";
+          
+            tbTipoClasificacionAccionArea = s.createQuery(hql, TbTipoClasificacionAccionArea.class)
+                    .setParameter("codSistema", codSistema)
+                    .setParameter("codTipoAccion", codTipoAccion)
+                    .uniqueResult();
         } catch (Exception e) {
             throw e;
         }
@@ -42,16 +43,20 @@ public class TbTipoClasificacionAccionAreaFacade extends AbstractFacade<TbTipoCl
         List<TbTipoClasificacionAccionArea> lista = null;
         try {
             
-            String sql ="from TbTipoClasificacionAccionArea as o where o.tbTipoClasificacionAccionAreaPK.idClasificacionAccionT ='I' and o.tbTipoAccion.flagVigente=true";
-            if(codSistema!=-1){
-                sql= sql+" and o.tbTipoClasificacionAccionAreaPK.idAreaT =? order by o.tbTipoClasificacionAccionAreaPK.codTipoAccion";
-                lista = s.createQuery(sql).setParameter(0, codSistema).list();
+            String sql ="""
+              from TbTipoClasificacionAccionArea as o 
+              where o.tbTipoClasificacionAccionAreaPK.idClasificacionAccionT = 'I' 
+              and o.tbTipoAccion.flagVigente = true""";
+            
+            if (codSistema!=-1) {
+                sql= sql + " and o.tbTipoClasificacionAccionAreaPK.idAreaT = .codSistema order by o.tbTipoClasificacionAccionAreaPK.codTipoAccion";
+                lista = s.createQuery(sql, TbTipoClasificacionAccionArea.class).setParameter("codSistema", codSistema).list();
             }else{
-                sql= sql+" order by o.tbTipoClasificacionAccionAreaPK.codTipoAccion";
-                lista = s.createQuery(sql).list();
+                sql= sql + " order by o.tbTipoClasificacionAccionAreaPK.codTipoAccion";
+                lista = s.createQuery(sql, TbTipoClasificacionAccionArea.class).list();
             }
                         
-        } catch (Exception e) {                        
+        } catch (Exception e) {
             throw e;
         }
         
@@ -62,11 +67,14 @@ public class TbTipoClasificacionAccionAreaFacade extends AbstractFacade<TbTipoCl
         List<TbTipoClasificacionAccionArea> lista = null;
         try {
             
-            String sql = "from TbTipoClasificacionAccionArea as o where o.tbTipoClasificacionAccionAreaPK.codTipoAccion in(1140,1141)";
-            if(codSistema!=-1){
-                lista = s.createQuery(" and o.tbTipoClasificacionAccionAreaPK.idAreaT =? ").setParameter(0, codSistema).list();
+            String sql = "from TbTipoClasificacionAccionArea as o where o.tbTipoClasificacionAccionAreaPK.codTipoAccion in (1140,1141)";
+            
+            if (codSistema!=-1) {
+                lista = s.createQuery(" and o.tbTipoClasificacionAccionAreaPK.idAreaT = :codSistema", TbTipoClasificacionAccionArea.class)
+                    .setParameter("codSistema", codSistema)
+                    .list();
             }else{
-                lista = s.createQuery(sql).list();
+                lista = s.createQuery(sql, TbTipoClasificacionAccionArea.class).list();
             }
                         
         } catch (Exception e) {
@@ -82,10 +90,10 @@ public class TbTipoClasificacionAccionAreaFacade extends AbstractFacade<TbTipoCl
             
             String sql ="from TbTipoClasificacionAccionArea as o ";
             if(codSistema!=-1){
-                sql= sql+" where o.tbTipoClasificacionAccionAreaPK.idAreaT =? and o.tbTipoAccion.flagVigente=true";
-                lista = s.createQuery(sql).setParameter(0, codSistema).list();
+                sql= sql + " where o.tbTipoClasificacionAccionAreaPK.idAreaT = :codSistema and o.tbTipoAccion.flagVigente = true";
+                lista = s.createQuery(sql, TbTipoClasificacionAccionArea.class).setParameter("codSistema", codSistema).list();
             }else{
-                lista = s.createQuery(sql).list();
+                lista = s.createQuery(sql, TbTipoClasificacionAccionArea.class).list();
             }
                         
         } catch (Exception e) {
@@ -99,8 +107,8 @@ public class TbTipoClasificacionAccionAreaFacade extends AbstractFacade<TbTipoCl
         List<String> lista = null;
         try {
             
-            String sql ="select id_clasificacion_accion_t from tb_tipo_clasificacion_accion_area group by id_clasificacion_accion_t ";
-            lista = s.createNativeQuery(sql).list();                        
+            String sql = "select id_clasificacion_accion_t from tb_tipo_clasificacion_accion_area group by id_clasificacion_accion_t ";
+            lista = s.createNativeQuery(sql, String.class).list();
         } catch (Exception e) {
             throw e;
         } 
@@ -109,7 +117,6 @@ public class TbTipoClasificacionAccionAreaFacade extends AbstractFacade<TbTipoCl
     }
 	@Override
 	public List<TbTipoClasificacionAccionArea> findRange(int[] range) {
-		// TODO Auto-generated method stub
 		return null;
 	}
 }

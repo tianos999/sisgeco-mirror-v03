@@ -1,6 +1,3 @@
-/*
- * To change this template, choose Tools | Templates and open the template in the editor.
- */
 package pojo.entity;
 
 import java.io.Serializable;
@@ -18,7 +15,7 @@ import jakarta.persistence.SqlResultSetMapping;
  */
 @Entity
 @NamedNativeQuery(name = "TableBeanBinding_DetalleMedidorCliente.getHistoMedidorCliente",
-    query = "select * from sp_cmed_gethistoricomedidorcliente( ?);",
+    query = "select * from sp_cmed_gethistoricomedidorcliente(:idMedidor);",
     resultSetMapping = "mappingTableBeanBinding_DetalleMedidorCliente")
 @SqlResultSetMapping(name = "mappingTableBeanBinding_DetalleMedidorCliente",
     entities = {@EntityResult(entityClass = TableBeanBinding_DetalleMedidorCliente.class,

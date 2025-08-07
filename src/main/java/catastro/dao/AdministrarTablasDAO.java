@@ -318,13 +318,28 @@ public class AdministrarTablasDAO implements AdministrarTablasDAOLocal {
     List<TbCliente> lista;
     try {
       if (!nombre_cliente.isEmpty()) {
-        lista = sesion.createQuery(
-            "FROM TbCliente  as o  join fetch o.tbClienteDireccion as d  where CONCAT(o.nombreCliente,' ', case when o.apellidoPaterno is null then '' else o.apellidoPaterno end,' ',case when o.apellidoMaterno is null then '' else o.apellidoMaterno end) like UPPER( ?)",
-            TbCliente.class).setParameter(0, "%" + nombre_cliente.trim() + "%").getResultList();
+        
+        String hql01 = """
+          FROM TbCliente as o 
+          join fetch o.tbClienteDireccion as d 
+          where 
+          CONCAT(o.nombreCliente,' ', case when o.apellidoPaterno is null then '' else o.apellidoPaterno end,' ',case when o.apellidoMaterno is null then '' else o.apellidoMaterno end) 
+          like UPPER(:nombre_cliente)""";
+        
+        lista = sesion.createQuery(hql01, TbCliente.class)
+            .setParameter("nombre_cliente", "%" + nombre_cliente.trim() + "%")
+            .getResultList();
       } else {
-        lista = sesion.createQuery(
-            "FROM TbCliente as o join fetch o.tbClienteDireccion as d where o.tbClientePK.idCliente like ? and o.tbClientePK.idTipoDocumentoT = ?",
-            TbCliente.class).setParameter(0, id_cliente).setParameter(1, id_tipo_documento_t)
+        
+        String hql02 = """
+                FROM TbCliente as o 
+                join fetch o.tbClienteDireccion as d 
+                where o.tbClientePK.idCliente like :id_cliente 
+                and o.tbClientePK.idTipoDocumentoT = :id_tipo_documento_t""";
+        
+        lista = sesion.createQuery(hql02, TbCliente.class)
+            .setParameter("id_cliente", id_cliente)
+            .setParameter("id_tipo_documento_t", id_tipo_documento_t)
             .getResultList();
       }
     } catch (Exception e) {
@@ -871,9 +886,14 @@ public class AdministrarTablasDAO implements AdministrarTablasDAOLocal {
   public Integer cantSecuencia_RutaReparto(Session s, int numCorreRutaReparto) throws Exception {
     Integer cant = 0;
     try {
-      cant = s.createNativeQuery(
-          "select count(*) from tb_secuencia_reparto where id_corr_ruta_reparto=?", Integer.class)
-          .setParameter(0, numCorreRutaReparto).getSingleResult();
+      
+      String sql = """
+              select count(*) 
+              from tb_secuencia_reparto 
+              where id_corr_ruta_reparto = :numCorreRutaReparto""";
+      
+      cant = s.createNativeQuery(sql, Integer.class)
+          .setParameter("numCorreRutaReparto", numCorreRutaReparto).getSingleResult();
     } catch (Exception e) {
       verlog.warn("EXCEPTION", e);
       throw e;
@@ -885,10 +905,20 @@ public class AdministrarTablasDAO implements AdministrarTablasDAOLocal {
   public boolean veriProvDisSec(Session s, int id_provincia, int id_distrito,
       int id_sector_comercial) {
     int num = 0;
-    num = s.createNativeQuery(
-        "select count(*) from tb_sector_comercial where id_provincia=? and id_distrito=? and id_sector_comercial=?",
-        Integer.class).setParameter(0, id_provincia).setParameter(1, id_distrito)
-        .setParameter(2, id_sector_comercial).getSingleResult();
+    
+    String sql = """
+            select count(*) 
+            from tb_sector_comercial 
+            where id_provincia = :id_provincia 
+            and id_distrito = :id_distrito 
+            and id_sector_comercial = :id_sector_comercial""";
+    
+    num = s.createNativeQuery(sql, Integer.class)
+        .setParameter("id_provincia", id_provincia)
+        .setParameter("id_distrito", id_distrito)
+        .setParameter("id_sector_comercial", id_sector_comercial)
+        .getSingleResult();
+    
     verlog.debug("sec encontrados{}", num);
     return (num > 0);// significa que no existe combinacion provincia,distrito,sector,mzn
   }
@@ -897,10 +927,22 @@ public class AdministrarTablasDAO implements AdministrarTablasDAOLocal {
   public boolean veriProvDisSecMzn(Session s, int id_provincia, int id_distrito,
       int id_sector_comercial, int id_manzana) {
     int num = 0;
-    num = s.createNativeQuery(
-        "select count(*) from tb_manzana where id_provincia=? and id_distrito=? and id_sector_comercial=? and id_manzana=?",
-        Integer.class).setParameter(0, id_provincia).setParameter(1, id_distrito)
-        .setParameter(2, id_sector_comercial).setParameter(3, id_manzana).getSingleResult();
+    
+    String sql = """
+            select count(*) 
+            from tb_manzana 
+            where id_provincia = :id_provincia 
+            and id_distrito = :id_distrito 
+            and id_sector_comercial = :id_sector_comercial 
+            and id_manzana = :id_manzana""";
+    
+    num = s.createNativeQuery(sql, Integer.class)
+        .setParameter("id_provincia", id_provincia)
+        .setParameter("id_distrito", id_distrito)
+        .setParameter("id_sector_comercial", id_sector_comercial)
+        .setParameter("id_manzana", id_manzana)
+        .getSingleResult();
+    
     verlog.debug("mzn encontrados{}", num);
     return (num > 0);
   }

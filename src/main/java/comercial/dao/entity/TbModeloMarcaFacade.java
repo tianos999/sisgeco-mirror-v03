@@ -1,8 +1,3 @@
-/*
- * To change this template, choose Tools | Templates
- * and open the template in the editor.
- */
-
 package comercial.dao.entity;
 
 import comercial.entity.TbModeloMarca;
@@ -21,13 +16,21 @@ public class TbModeloMarcaFacade extends AbstractFacade<TbModeloMarca> implement
     public TbModeloMarca buscarModeloMarca(Session s,String idMarca, String idModelo) throws Exception {
         TbModeloMarca obj = null;
         try {
+          
+          String hql = """
+            from TbModeloMarca as o
+            where o.tbModeloMarcaPK.idMarca = :idMarca 
+            and o.tbModeloMarcaPK.idModelo = :idModelo""";
             
-            List l= s.createQuery("from TbModeloMarca as o"
-                    + " where o.tbModeloMarcaPK.idMarca =? "
-                    + " and   o.tbModeloMarcaPK.idModelo=?").setParameter(0, idMarca).setParameter(1, idModelo).list();
-            if(l.size()>0)
-            obj = (TbModeloMarca)l.get(0);
-        } catch (Exception e) {            
+            List l= s.createQuery(hql, TbModeloMarca.class)
+                .setParameter("idMarca", idMarca)
+                .setParameter("idModelo", idModelo)
+                .list();
+            
+            if(l.size()>0) {
+              obj = (TbModeloMarca)l.get(0);
+            }
+        } catch (Exception e) {
             throw e;
         }
         return obj;

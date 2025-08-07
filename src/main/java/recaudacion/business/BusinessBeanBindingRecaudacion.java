@@ -2013,7 +2013,7 @@ public class BusinessBeanBindingRecaudacion implements BusinessBeanBindingRecaud
 		 * createSQLQuery("select id_corr_tb_nota from tb_nota where id_corr_reccol notnull  and id_estado_nota_t = 1 and (id_tipo_nota  =1 or   id_tipo_nota  =2 ) and fecha_vencimiento<=?"
 		 * ).setDate(0, fechaAutorizadaCierre).list(); for (BigInteger i :
 		 * idNotasColateral) { TbNota tbNota = (TbNota)
-		 * s.getNamedQuery("TbNota.findByIdCorrTbNota").setLong("idCorrTbNota",
+		 * s.createNamedQuery("TbNota.findByIdCorrTbNota").setLong("idCorrTbNota",
 		 * i.longValue()).uniqueResult(); tbNota.setIdEstadoNotaT((short)
 		 * Parametro.IdEstadoPagoN_ANULADO.getInt()); TbReciboColateral tbColateral =
 		 * tbNota.getTbReciboColateral();

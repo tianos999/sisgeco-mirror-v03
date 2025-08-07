@@ -398,7 +398,7 @@ public class FacturacionElectronicaBusiness {
         tbComprobantePago.setTbComprobantePago(datosComprobante.getIdComprobanteAfectado() == null ? null : (TbComprobantePago) s.get(TbComprobantePago.class, datosComprobante.getIdComprobanteAfectado()));
         
         if (datosComprobante.getNumSolicitud() != null) {
-            TbSolicitudServicio tbSolicitudServicio = (TbSolicitudServicio) s.getNamedQuery("TbSolicitudServicio.findByNumSolicitud")
+            TbSolicitudServicio tbSolicitudServicio = (TbSolicitudServicio) s.createNamedQuery("TbSolicitudServicio.findByNumSolicitud")
                 .setParameter("numSolicitud", datosComprobante.getNumSolicitud())
                 .uniqueResult();
             
@@ -416,7 +416,7 @@ public class FacturacionElectronicaBusiness {
                 default:
                     throw new ExceptionFactElectronica("NO SE PUEDE ASIGNAR SOLICITUD DE SERVICIO Nro " + datosComprobante.getNumSolicitud() + " A FACTURA ELECTRÓNICA. ESTADO ACTUAL DE SOLICITUD DE SERVICO ES : " + param.getDescripcion());
             }
-            TbComprobantePago tbComprobantePagoConSolicitudServicio = (TbComprobantePago) s.getNamedQuery("TbComprobantePago.findByNumSolicitud")
+            TbComprobantePago tbComprobantePagoConSolicitudServicio = (TbComprobantePago) s.createNamedQuery("TbComprobantePago.findByNumSolicitud")
                     .setParameter("numSolicitud", datosComprobante.getNumSolicitud())
                     .uniqueResult();
             if (tbComprobantePagoConSolicitudServicio != null) {
@@ -443,7 +443,7 @@ public class FacturacionElectronicaBusiness {
         tbComprobantePago.setTotalPendiente(datosComprobante.getTotal());
         tbComprobantePago.setNumInscripcion(datosComprobante.getNumInscripcion());
         if(datosComprobante.getNumInscripcion() != null) {
-            TbSuministro tbSuministro = (TbSuministro)s.getNamedQuery("TbSuministro.findByNumInscripcion")
+            TbSuministro tbSuministro = (TbSuministro)s.createNamedQuery("TbSuministro.findByNumInscripcion")
                     .setParameter("numInscripcion", datosComprobante.getNumInscripcion())
                     .uniqueResult();
             if(tbSuministro == null){
@@ -481,7 +481,7 @@ public class FacturacionElectronicaBusiness {
         BigDecimal igv = new BigDecimal(datosComprobante.getIgvUtilizado());
         
         for (ServicioSolicitado servicio : datosComprobante.getListaServicios()) {
-            TbServicio tbServicio = (TbServicio) s.getNamedQuery("TbServicio.findByNumServicio")
+            TbServicio tbServicio = (TbServicio) s.createNamedQuery("TbServicio.findByNumServicio")
         		.setParameter("numServicio", servicio.getNumServicio())
         		.uniqueResult();
             
@@ -571,7 +571,7 @@ public class FacturacionElectronicaBusiness {
                 Long idCorrComprobanteAfectado = tbComprobantePago.getTbComprobantePago().getIdCorrComprobante();
                 
                 if (idCorrComprobanteAfectado != null) {
-                    TbComprobantePago tbComprobantePagoOriginal = (TbComprobantePago) s.getNamedQuery("TbComprobantePago.findByIdCorrComprobante")
+                    TbComprobantePago tbComprobantePagoOriginal = (TbComprobantePago) s.createNamedQuery("TbComprobantePago.findByIdCorrComprobante")
                 		.setParameter("idCorrComprobante", idCorrComprobanteAfectado)
                 		.uniqueResult();
                     
@@ -595,7 +595,7 @@ public class FacturacionElectronicaBusiness {
         }
         boolean esConceptoConCuentaContableDieciSeis = Boolean.FALSE;
         for (TbComprobantePagoDetalle tbComprobantePagoDetalle : listaComprobantePagoDetalle) {
-            TbConceptos tbConcepto = (TbConceptos) s.getNamedQuery("TbConceptos.findByIdConcepto")
+            TbConceptos tbConcepto = (TbConceptos) s.createNamedQuery("TbConceptos.findByIdConcepto")
         		.setParameter("idConcepto", tbComprobantePagoDetalle.getIdConcepto())
         		.uniqueResult();
             
@@ -657,10 +657,12 @@ public class FacturacionElectronicaBusiness {
         if (numInscripcion != null) {
         	
         	String hql = """
-    			FROM TbCuentaCorrienteDetalle ccd WHERE ccd.tbCuentaCorriente.numInscripcion = ?1 ORDER BY ccd.fecha DESC, ccd.hora DESC""";
+    			FROM TbCuentaCorrienteDetalle ccd 
+    			WHERE ccd.tbCuentaCorriente.numInscripcion = :numInscripcion 
+    			ORDER BY ccd.fecha DESC, ccd.hora DESC""";
         	
-            TbCuentaCorrienteDetalle corrienteDetalle_actual = (TbCuentaCorrienteDetalle) s.createQuery(hql)
-                .setParameter(0, numInscripcion)
+            TbCuentaCorrienteDetalle corrienteDetalle_actual = s.createQuery(hql, TbCuentaCorrienteDetalle.class)
+                .setParameter("numInscripcion", numInscripcion)
                 .setMaxResults(1)
                 .uniqueResult();
             
@@ -699,7 +701,7 @@ public class FacturacionElectronicaBusiness {
 
     private void registroComportamientoComercialRegistrarComprobantePago(Session s, TbComprobantePago tbComprobantePago) {
         if (tbComprobantePago != null && tbComprobantePago.getNumInscripcion() != null) {
-            TbSuministro tbSuministro = (TbSuministro) s.getNamedQuery("TbSuministro.findByNumInscripcion")
+            TbSuministro tbSuministro = (TbSuministro) s.createNamedQuery("TbSuministro.findByNumInscripcion")
                 .setParameter("numInscripcion", tbComprobantePago.getNumInscripcion())
                 .uniqueResult();
             
@@ -733,7 +735,7 @@ public class FacturacionElectronicaBusiness {
         try {
             if (tO_RespuestaOseSunat != null) {
                 s = Sesion.getSesionComercial();
-                TbComprobantePago tbComprobantePago = (TbComprobantePago) s.getNamedQuery("TbComprobantePago.findByIdCorrComprobante")
+                TbComprobantePago tbComprobantePago = (TbComprobantePago) s.createNamedQuery("TbComprobantePago.findByIdCorrComprobante")
                     .setParameter("idCorrComprobante", tO_RespuestaOseSunat.getId_corr_comprobante())
                     .uniqueResult();
                 
@@ -798,7 +800,7 @@ public class FacturacionElectronicaBusiness {
         Boolean registroInsertado = Boolean.FALSE;
         try {
             if (tO_RespuestaOseSunat != null) {
-                TbComprobantePago tbComprobantePago = (TbComprobantePago) s.getNamedQuery("TbComprobantePago.findByIdCorrComprobante")
+                TbComprobantePago tbComprobantePago = (TbComprobantePago) s.createNamedQuery("TbComprobantePago.findByIdCorrComprobante")
                     .setParameter("idCorrComprobante", tO_RespuestaOseSunat.getId_corr_comprobante())
                     .uniqueResult();
                 
@@ -839,7 +841,7 @@ public class FacturacionElectronicaBusiness {
 
     private void registrarSeguimientoSolicitudFacturaElectronica(Session s, TbComprobantePago tbComprobante) {
         if (tbComprobante.getNumSolicitud() != null) {
-            TbSolicitudServicio tbSolicitudServicio = (TbSolicitudServicio) s.getNamedQuery("TbSolicitudServicio.findByNumSolicitud")
+            TbSolicitudServicio tbSolicitudServicio = (TbSolicitudServicio) s.createNamedQuery("TbSolicitudServicio.findByNumSolicitud")
                 .setParameter("numSolicitud", tbComprobante.getNumSolicitud())
                 .uniqueResult();
             
@@ -851,13 +853,13 @@ public class FacturacionElectronicaBusiness {
             
             String hql = """
 				FROM TbSeguimientoSolicitudServicio tss
-				WHERE tss.tbSolicitudServicio.numSolicitud = ?
+				WHERE tss.tbSolicitudServicio.numSolicitud = :numSolicitud
 				ORDER BY tss.numSeguimiento DESC""";
             
-            Query q = s.createQuery(hql)
-        		.setParameter(0, tbSolicitudServicio.getNumSolicitud());
+            Query<TbSeguimientoSolicitudServicio> q = s.createQuery(hql, TbSeguimientoSolicitudServicio.class)
+        		.setParameter("numSolicitud", tbSolicitudServicio.getNumSolicitud());
             
-            tbSeguimientoSolicitudUltimo = (TbSeguimientoSolicitudServicio) q.list().get(0);
+            tbSeguimientoSolicitudUltimo = q.list().get(0);
             tbSeguimientoSolicitud = new TbSeguimientoSolicitudServicio();
             tbSeguimientoSolicitud.setFechaSeguimiento(tbComprobante.getFechaEmision());
             tbSeguimientoSolicitud.setFechaTareaRealizada(tbComprobante.getFechaEmision());
@@ -884,7 +886,7 @@ public class FacturacionElectronicaBusiness {
                     if(tbComprobantePagoAfectado != null && tbComprobantePagoAfectado.isFlagEsPagoCredito()) {
                         tbComprobantePago.setFlagEsPagoCredito(Boolean.TRUE);
                         s.merge(tbComprobantePago);
-                        TbCuotaPagoCredito tbCuotaPagoCredito = (TbCuotaPagoCredito)s.getNamedQuery("TbCuotaPagoCredito.findByIdCorrComprobante")
+                        TbCuotaPagoCredito tbCuotaPagoCredito = (TbCuotaPagoCredito)s.createNamedQuery("TbCuotaPagoCredito.findByIdCorrComprobante")
                     		.setParameter("idCorrComprobante", tbComprobantePagoAfectado.getIdCorrComprobante())
                             .uniqueResult();
                         

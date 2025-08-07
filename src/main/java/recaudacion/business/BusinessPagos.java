@@ -3064,7 +3064,7 @@ public class BusinessPagos implements BusinessPagosLocal {
       recaudacionDiaria.setMontoRedondeo(pagoRecibo.getMontoRedondeo());
       recaudacionDiaria.setMontoVuelto(pagoRecibo.getMontoVuelto());
       // TbTipoPagoRecibo tbTipoPagoRecibo = (TbTipoPagoRecibo)
-      // s.getNamedQuery("TbTipoPagoRecibo.findByIdCorrTipoPagoRecibo")
+      // s.createNamedQuery("TbTipoPagoRecibo.findByIdCorrTipoPagoRecibo")
       // .setLong("idCorrTipoPagoRecibo", pagoRecibo.getIdTipoPagoT()).uniqueResult();
       recaudacionDiaria.setTbTipoPagoRecibo(new TbTipoPagoRecibo(pagoRecibo.getIdTipoPagoT()));
       recaudacionDiaria.setNumeroOperacionPos(pagoRecibo.getNumOperacionPos());
@@ -3302,7 +3302,7 @@ public class BusinessPagos implements BusinessPagosLocal {
     try {
       s = Sesion.getSesionComercial();
       // tbRecaudador = (TbRecaudador)
-      // s.getNamedQuery("TbRecaudador.findByDniRecaudador").setString("dniRecaudador",
+      // s.createNamedQuery("TbRecaudador.findByDniRecaudador").setString("dniRecaudador",
       // dni).uniqueResult();
       tbSupervisor = s.createNamedQuery("TbSupervisor.findByDniSupervisor", TbSupervisor.class)
           .setParameter("dniSupervisor", dni).uniqueResultOptional().orElse(null);

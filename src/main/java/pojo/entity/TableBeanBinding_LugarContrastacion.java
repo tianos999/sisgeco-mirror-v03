@@ -1,7 +1,3 @@
-/*
- * To change this template, choose Tools | Templates and open the template in the editor.
- */
-
 package pojo.entity;
 
 import java.io.Serializable;
@@ -20,7 +16,7 @@ import jakarta.persistence.SqlResultSetMapping;
  */
 @Entity
 @NamedNativeQuery(name = "TableBeanBinding_LugarContrastacion.getLugarContra",
-    query = "select * from sp_cmed_getLugarContrastacion (?);", resultSetMapping = "mapping13")
+    query = "select * from sp_cmed_getLugarContrastacion(:id_lugar_Contrastacion);", resultSetMapping = "mapping13")
 @SqlResultSetMapping(name = "mapping13",
     entities = {@EntityResult(entityClass = TableBeanBinding_LugarContrastacion.class,
         fields = {@FieldResult(name = "cod_Lugar", column = "pcodlugar"),

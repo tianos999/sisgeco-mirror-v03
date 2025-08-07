@@ -1,7 +1,3 @@
-/*
- * To change this template, choose Tools | Templates
- * and open the template in the editor.
- */
 package comercial.dao.entity;
 
 import comercial.entity.TbTipoIncidencia;
@@ -25,8 +21,14 @@ public class TbTipoIncidenciaFacade extends AbstractFacade<TbTipoIncidencia> imp
     public List<TbTipoIncidencia> getListaIncidenciasPorTipo(Session s, String idTipoIncidenciaT) throws Exception {
         List<TbTipoIncidencia> lista = null;
         try {
-            Query<TbTipoIncidencia> consulta = s.createQuery("FROM TbTipoIncidencia as ti where ti.idTipoIncidenciaT=? order by ti.idCorrTipoIncidencia", TbTipoIncidencia.class)
-        		.setParameter(0, idTipoIncidenciaT);
+          
+          String hql = """
+                  FROM TbTipoIncidencia as ti 
+                  where ti.idTipoIncidenciaT= :idTipoIncidencia 
+                  order by ti.idCorrTipoIncidencia""";
+          
+            Query<TbTipoIncidencia> consulta = s.createQuery(hql, TbTipoIncidencia.class)
+        		.setParameter("idTipoIncidencia", idTipoIncidenciaT);
             
             if (consulta.list() != null) {
                 lista = consulta.list();

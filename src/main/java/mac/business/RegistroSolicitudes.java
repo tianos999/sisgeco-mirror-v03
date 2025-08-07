@@ -1622,7 +1622,7 @@ public class RegistroSolicitudes implements RegistroSolicitudesLocal {
 			// Long numSuministro =
 			// tbSolicitudServicioFactibilidad.getTbSuministro().getNumInscripcion();
 			// TbSolicitudServicioFactibilidad tbSolicitudServicioFactibilidadConfirmado =
-			// (TbSolicitudServicioFactibilidad)s.getNamedQuery("TbSolicitudServicioFactibilidad.findBySolicitudServicioFactibilidadConfirmado").setLong("numInscripcion",
+			// (TbSolicitudServicioFactibilidad)s.createNamedQuery("TbSolicitudServicioFactibilidad.findBySolicitudServicioFactibilidadConfirmado").setLong("numInscripcion",
 			// numSuministro).setBoolean("flagConfirmado",
 			// true).setString("tokenConfirmacion",
 			// tokenConfirmacion).setMaxResults(1).uniqueResult();

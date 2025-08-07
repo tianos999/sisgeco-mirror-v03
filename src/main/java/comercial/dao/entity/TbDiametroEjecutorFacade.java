@@ -28,11 +28,17 @@ public class TbDiametroEjecutorFacade extends AbstractFacade<TbDiametroEjecutor>
     public List<TbDiametroEjecutor> getListaDiametroEjecutor_ProvDist(Session s,int id_provincia,int id_distrito)throws Exception{
         List<TbDiametroEjecutor>lista =null;
         try{
+          
+          String hql = """
+                  from TbDiametroEjecutor as o 
+                  where o.tbDistrito.tbDistritoPK.idProvincia = :id_provincia 
+                  and o.tbDistrito.tbDistritoPK.idDistrito = :id_distrito""";
          
-            Query q=s.createQuery("from TbDiametroEjecutor as o where o.tbDistrito.tbDistritoPK.idProvincia=? and o.tbDistrito.tbDistritoPK.idDistrito=?")
-                    .setParameter(0, id_provincia)
-                    .setParameter(1, id_distrito);
-            lista=q.list();
+            Query<TbDiametroEjecutor> q=s.createQuery(hql, TbDiametroEjecutor.class)
+                    .setParameter("id_provincia", id_provincia)
+                    .setParameter("id_distrito", id_distrito);
+            
+            lista = q.list();
         }catch(Exception e){
             throw new Exception("ERROR****:AL CARGAR EJECUCIONES POR DIAMETRO"+e.getMessage());
         }
@@ -45,11 +51,11 @@ public class TbDiametroEjecutorFacade extends AbstractFacade<TbDiametroEjecutor>
         List<ca_TableBeanBinding_DiametroEjecucion>lista =null;
         try{
             
-            Query q=s.getNamedQuery("ca_TableBeanBinding_DiametroEjecucion.getDiameEjec")
-                        .setParameter(0,id_provincia)
-                        .setParameter(1,id_distrito)
-                        .setParameter(2,id_diamEjec);
-            lista=q.list();
+            Query q=s.createNamedQuery("ca_TableBeanBinding_DiametroEjecucion.getDiameEjec", ca_TableBeanBinding_DiametroEjecucion.class)
+                        .setParameter("id_provincia", id_provincia)
+                        .setParameter("id_distrito", id_distrito)
+                        .setParameter("id_diamEjec", id_diamEjec);
+            lista = q.list();
         }catch(Exception e){
             throw new Exception("ERROR****:AL CARGAR EJECUCIONES POR DIAMETRO"+e.getMessage());
         }

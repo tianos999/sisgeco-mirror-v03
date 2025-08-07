@@ -1,7 +1,3 @@
-/*
- * To change this template, choose Tools | Templates
- * and open the template in the editor.
- */
 package comercial.dao.entity;
 
 import comercial.entity.TbCuentaCorrienteDetalle;
@@ -26,7 +22,9 @@ public class TbSuministroFacade extends AbstractFacade<TbSuministro> implements 
     public List<TbSuministro> findAllByRegCod(Session s, String numInscripcion) throws Exception {
         List<TbSuministro> lista = null;
         try {
-            lista = s.createQuery("from TbSuministro as o where o.numInscripcion =?").setParameter(0, Long.parseLong(numInscripcion.trim())).list();
+            lista = s.createQuery("from TbSuministro as o where o.numInscripcion = :numInscripcion", TbSuministro.class)
+                .setParameter("numInscripcion", Long.parseLong(numInscripcion.trim()))
+                .list();
         } catch (RuntimeException e) {
             throw e;
         }
@@ -38,7 +36,13 @@ public class TbSuministroFacade extends AbstractFacade<TbSuministro> implements 
 
         List<TbSuministro> lista = null;
         try {
-            lista = s.createQuery("from TbSuministro as o where o.tbPredio.numPredio = ? and o.habilitado=?").setParameter(0, 8).setParameter(1, true).list();
+          
+          String hql = """
+            from TbSuministro as o 
+            where o.tbPredio.numPredio = :param01 
+            and o.habilitado = :param02""";
+          
+            lista = s.createQuery(hql, TbSuministro.class).setParameter("param01", 8).setParameter("param02", true).list();
         } catch (RuntimeException e) {
             throw e;
         }
@@ -47,23 +51,39 @@ public class TbSuministroFacade extends AbstractFacade<TbSuministro> implements 
 
     @Override
     public String buscarMedidorAsignado(Session s, Long num_inscripcion) throws RuntimeException {
-        String id_medidor = "";
-        id_medidor = s.createNativeQuery("select * from sp_cmed_buscar_medidor_asignado(?)").setParameter(0, num_inscripcion).uniqueResult().toString();
-
-        return id_medidor;
+      
+      String sql = """
+        select * from sp_cmed_buscar_medidor_asignado(:num_inscripcion)""";
+      
+        return s.createNativeQuery(sql, String.class).setParameter("num_inscripcion", num_inscripcion).uniqueResult().toString();
     }
 
     @Override
     public String f_getdescobjeto_idTabla(Session s, String idObjeto, String idTabla) throws RuntimeException {
-        String desc = "";
-        desc = s.createNativeQuery("select * from f_getdescobjeto_idtabla(?,?)").setParameter(0, idObjeto).setParameter(1, idTabla).uniqueResult().toString();
-        return desc;
+      
+      String sql = """
+              select * from f_getdescobjeto_idtabla(:idObjeto,:idTabla)""";
+      
+      return s.createNativeQuery(sql, String.class)
+            .setParameter("idObjeto", idObjeto)
+            .setParameter("idTabla", idTabla)
+            .uniqueResult();
     }
     
     @Override
     public BigDecimal getSaldoSuministroCtaCte(Session s, Long numInscripcion) throws Exception {
         BigDecimal saldo = BigDecimal.ZERO;
-        TbCuentaCorrienteDetalle ultDetalle = (TbCuentaCorrienteDetalle) s.createQuery("from TbCuentaCorrienteDetalle as o where o.tbCuentaCorriente.numInscripcion=? order by o.idCorrTbCuentaCorrienteDetalle desc ").setParameter(0, numInscripcion).setMaxResults(1).uniqueResult();
+        
+        String hql = """
+          from TbCuentaCorrienteDetalle as o 
+          where o.tbCuentaCorriente.numInscripcion = :numInscripcion 
+          order by o.idCorrTbCuentaCorrienteDetalle desc""";
+        
+        TbCuentaCorrienteDetalle ultDetalle = s.createQuery(hql, TbCuentaCorrienteDetalle.class)
+            .setParameter("numInscripcion", numInscripcion)
+            .setMaxResults(1)
+            .uniqueResult();
+        
         if (ultDetalle != null){
             saldo = ultDetalle.getMontoSaldo();
         }

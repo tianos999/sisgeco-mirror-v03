@@ -70,12 +70,12 @@ public class TbReclamoFacade extends AbstractFacade<TbReclamo> implements TbRecl
         TableBeanBinding_Reclamo tableBeanBinding_Reclamo = null;
         try {
             // parametrizado para luego poder traer listas
-            tableBeanBinding_Reclamo = (TableBeanBinding_Reclamo) s.getNamedQuery("TableBeanBinding_Reclamo.buscar_reclamo")
-        		.setParameter(0, numReclamo)
-        		.setParameter(1, 0)
-        		.setParameter(2, 0)
-        		.setParameter(3, null)
-        		.setParameter(4, null)
+            tableBeanBinding_Reclamo = s.createNamedQuery("TableBeanBinding_Reclamo.buscar_reclamo", TableBeanBinding_Reclamo.class)
+        		.setParameter("param01", numReclamo)
+        		.setParameter("param02", 0)
+        		.setParameter("param03", 0)
+        		.setParameter("param04", null)
+        		.setParameter("param05", null)
         		.uniqueResult();
             
         } catch (Exception ex) {
@@ -110,21 +110,42 @@ public class TbReclamoFacade extends AbstractFacade<TbReclamo> implements TbRecl
                     }
                 }
             }
-            TbReclamo tbReclamo=(TbReclamo)s.getNamedQuery("TbReclamo.findByIdCorrReclamo").setParameter("idCorrReclamo", numReclamo).uniqueResult();
+            TbReclamo tbReclamo=(TbReclamo)s.createNamedQuery("TbReclamo.findByIdCorrReclamo").setParameter("idCorrReclamo", numReclamo).uniqueResult();
             if(tbReclamo == null) throw new ExceptionReclamos("RECLAMO Nro "+numReclamo+" NO ENCONTRADO");
+            
+            String hql01 = """
+                    FROM TbNegociacion t 
+                    WHERE t.tbReclamo.idCorrReclamo = :numReclamo 
+                    order by t.idCorrNegociacion desc""";
+            
             //comprobando que no haya audiencia
-            TbNegociacion tbNegociacion=(TbNegociacion)s.createQuery("FROM TbNegociacion t WHERE t.tbReclamo.idCorrReclamo=? order by t.idCorrNegociacion desc").setParameter(0, numReclamo).setMaxResults(1).uniqueResult();
+            TbNegociacion tbNegociacion = s.createQuery(hql01, TbNegociacion.class)
+                .setParameter("numReclamo", numReclamo)
+                .setMaxResults(1)
+                .uniqueResult();
+            
             if(tbNegociacion!= null) throw new ExceptionReclamos("RECLAMO Nro "+numReclamo+" YA CUENTA CON AUDIENCIA");
-            informacionReclamo = (ca_TableBeanBinding_BuscarInformeTecnicoOperacional_ope) s.getNamedQuery("ca_TableBeanBinding_BuscarInformeTecnicoOperacional_ope.getdatosInforme_Tecnico").setParameter(0, numReclamo).uniqueResult();                        
+            
+            informacionReclamo = s.createNamedQuery("ca_TableBeanBinding_BuscarInformeTecnicoOperacional_ope.getdatosInforme_Tecnico", ca_TableBeanBinding_BuscarInformeTecnicoOperacional_ope.class)
+                .setParameter("numReclamo", numReclamo)
+                .uniqueResult();
+            
+            String hql02 = """
+                    FROM TbInformeTecnicoOperacional t 
+                    WHERE t.numReclamo = :numReclamo 
+                    order by t.idCorrInformeTec desc""";
+            
             //comprobando que ya exista el informe operacional en 
-            TbInformeTecnicoOperacional tbInformeTecnicoOperacional = (TbInformeTecnicoOperacional)s.createQuery("FROM TbInformeTecnicoOperacional t WHERE t.numReclamo=? order by t.idCorrInformeTec desc")
-                                .setParameter(0, numReclamo)
-                                .setMaxResults(1)
-                                .uniqueResult();
+            TbInformeTecnicoOperacional tbInformeTecnicoOperacional = s.createQuery(hql02, TbInformeTecnicoOperacional.class)
+              .setParameter("numReclamo", numReclamo)
+              .setMaxResults(1)
+              .uniqueResult();
+            
             if(tbInformeTecnicoOperacional != null && informacionReclamo.getFechaAutorizacion()==null){
                 Fecha fechaRegistro = new Fecha(tbInformeTecnicoOperacional.getFechaRegistro(), Fecha.DATE_FORMAT_NOW);
                 throw new ExceptionReclamos("RECLAMO Nro "+numReclamo+" YA CUENTA CON INFORME TÉCNICO OPERACIONAL Nro "+tbInformeTecnicoOperacional.getIdCorrInformeTec()+" REGISTRADO EL "+fechaRegistro.getFecha());
             }
+            
             //comprobando si existe autorizacion
             if(informacionReclamo.getIdCorrInformeTecAutorizacion()!=null){
                  SimpleDateFormat formatter = new SimpleDateFormat("dd/MM/yyyy");
@@ -144,8 +165,16 @@ public class TbReclamoFacade extends AbstractFacade<TbReclamo> implements TbRecl
     public List<TableBeanBinding_Reclamos_Para_Finalizar> buscarReclamosParaFinalizar(Session s)throws Exception{
         List<TableBeanBinding_Reclamos_Para_Finalizar> listaReclamosParaFinalizar = null;
         try {
+          
             // parametrizado para luego poder traer listas
-            listaReclamosParaFinalizar = s.getNamedQuery("TableBeanBinding_Reclamos_Para_Finalizar.buscar_reclamos_para_finalizar").setParameter(0, 0).setParameter(1, 0).setParameter(2, 0).setParameter(3, null).setParameter(4, null).list();            
+            listaReclamosParaFinalizar = s.createNamedQuery("TableBeanBinding_Reclamos_Para_Finalizar.buscar_reclamos_para_finalizar", TableBeanBinding_Reclamos_Para_Finalizar.class)
+                .setParameter("param01", 0)
+                .setParameter("param02", 0)
+                .setParameter("param03", 0)
+                .setParameter("param04", null)
+                .setParameter("param05", null)
+                .list();
+            
             System.out.println("tableBeanBinding_Reclamos_Para_Finalizar: " + listaReclamosParaFinalizar.size());
         } catch (Exception ex) {
             verlog.error("Error buscarReclamosParaFinalizar: " + ex.getMessage(), ex);
@@ -640,7 +669,7 @@ public class TbReclamoFacade extends AbstractFacade<TbReclamo> implements TbRecl
     
     private void liberarConsumosSuministroPorReclamo(Session s, TbReciboFacturacion tbReciboFacturacion) {
         List<TbHistoricoConsumos> listaTbHistoricoConsumos = null;
-        listaTbHistoricoConsumos = s.getNamedQuery("TbHistoricoConsumos.findBySuministroPeriodo").setParameter("numInscripcion", tbReciboFacturacion.getTbSuministro().getNumInscripcion()).setParameter("idPeriodoAnio", tbReciboFacturacion.getAnioFacturacion()).setParameter("idPeriodoMes", tbReciboFacturacion.getMesFacturacion()).list();
+        listaTbHistoricoConsumos = s.createNamedQuery("TbHistoricoConsumos.findBySuministroPeriodo").setParameter("numInscripcion", tbReciboFacturacion.getTbSuministro().getNumInscripcion()).setParameter("idPeriodoAnio", tbReciboFacturacion.getAnioFacturacion()).setParameter("idPeriodoMes", tbReciboFacturacion.getMesFacturacion()).list();
         if (listaTbHistoricoConsumos != null && !listaTbHistoricoConsumos.isEmpty()) {
             for (TbHistoricoConsumos tbHistoricoConsumos : listaTbHistoricoConsumos) {
                 Parametro param = Parametro.getTipoOrigenConsumo(tbHistoricoConsumos.getIdOrigenConsumoT());

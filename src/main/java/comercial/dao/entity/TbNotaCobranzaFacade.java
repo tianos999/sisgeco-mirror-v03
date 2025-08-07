@@ -71,13 +71,24 @@ public class TbNotaCobranzaFacade extends AbstractFacade<TbNotaCobranza> impleme
 
         //UPD tbSuministro    
         Long numInscripcion = cuentaCorrienteDetalle.getTbCuentaCorriente().getNumInscripcion();
-        TbSuministro tbSuministro = (TbSuministro) s.getNamedQuery("TbSuministro.findByNumInscripcion").setParameter("numInscripcion", numInscripcion).uniqueResult();
+        TbSuministro tbSuministro = (TbSuministro) s.createNamedQuery("TbSuministro.findByNumInscripcion").setParameter("numInscripcion", numInscripcion).uniqueResult();
         BigDecimal saldoPendiente = new BigDecimal(tbSuministro.getSaldoPendiente()).add(tbNotaCobranza.getTotalPendiente());
         tbSuministro.setSaldoPendiente(new Double(saldoPendiente.toString()));
         s.merge(tbSuministro);
-
-        //ADD cuenta corriente            
-        TbCuentaCorrienteDetalle corrienteDetalleActual = (TbCuentaCorrienteDetalle) s.createQuery("from TbCuentaCorrienteDetalle as o where o.tbCuentaCorriente.numInscripcion=? order by o.idCorrTbCuentaCorrienteDetalle desc limit 1").setParameter(0, cuentaCorrienteDetalle.getTbCuentaCorriente().getNumInscripcion()).setMaxResults(1).uniqueResult();
+        
+        
+        String hql = """
+            from TbCuentaCorrienteDetalle as o 
+            where o.tbCuentaCorriente.numInscripcion = :numInscripcion 
+            order by o.idCorrTbCuentaCorrienteDetalle desc 
+            limit 1""";
+        
+        //ADD cuenta corriente
+        TbCuentaCorrienteDetalle corrienteDetalleActual = s.createQuery(hql, TbCuentaCorrienteDetalle.class)
+            .setParameter("numInscripcion", cuentaCorrienteDetalle.getTbCuentaCorriente().getNumInscripcion())
+            .setMaxResults(1)
+            .uniqueResult();
+        
         TbCuentaCorrienteDetalle tccd = new TbCuentaCorrienteDetalle();
         tccd.setFecha(fecha);
         tccd.setHora(fecha);
@@ -92,7 +103,7 @@ public class TbNotaCobranzaFacade extends AbstractFacade<TbNotaCobranza> impleme
         verlog.debug("TbCuentaCorrienteDetalle2: " + tccd.toString());
         hm.put("tbCuentaCorrienteDetalle", tccd);
         s.flush();
-        //tbPagoDoble.setTbCuentaCorrienteDetalle(tccd);        
+        
         return hm;
     }
 
@@ -112,27 +123,22 @@ public class TbNotaCobranzaFacade extends AbstractFacade<TbNotaCobranza> impleme
         tbNotaCobranza.setIdCorrRecfac(notaCobranza.getIdCorrRecFac());
         return tbNotaCobranza;
     }
-    /*
-     @Override    
-     public TbCuentaCorrienteDetalle getTbCuentaCorrienteDetalle(Session s, CuentaCorrienteDetalle cuentaCorrienteDetalle) {
-     TbCuentaCorrienteDetalle corrienteDetalleActual = (TbCuentaCorrienteDetalle) s.createQuery("from TbCuentaCorrienteDetalle as o where o.tbCuentaCorriente.numInscripcion=? order by o.idCorrTbCuentaCorrienteDetalle desc limit 1").setParameter(0, cuentaCorrienteDetalle.getTbCuentaCorriente().getNumInscripcion()).setMaxResults(1).uniqueResult();
-     TbCuentaCorrienteDetalle tbCuentaCorrienteDetalle;
-     try{
-     JSONObject jsonoCCD = JSONObject.fromObject(cuentaCorrienteDetalle);
-     tbCuentaCorrienteDetalle = (TbCuentaCorrienteDetalle) JSONObject.toBean(jsonoCCD, TbCuentaCorrienteDetalle.class);
-     tbCuentaCorrienteDetalle.setMontoSaldo(
-     cuentaCorrienteDetalle.getMontoCargo().compareTo(BigDecimal.ZERO)==0
-     ?corrienteDetalleActual.getMontoSaldo().subtract(tbCuentaCorrienteDetalle.getMontoAbono())
-     :corrienteDetalleActual.getMontoSaldo().add(tbCuentaCorrienteDetalle.getMontoCargo()));
-     }catch(JSONException e){
-     throw e;
-     }        
-     return tbCuentaCorrienteDetalle;
-     }*/
 
     @Override
-    public TbCuentaCorrienteDetalle getTbCuentaCorrienteDetalle(Session s, CuentaCorrienteDetalle cuentaCorrienteDetalle) {        
-        TbCuentaCorrienteDetalle corrienteDetalleActual = (TbCuentaCorrienteDetalle) s.createQuery("from TbCuentaCorrienteDetalle as o where o.tbCuentaCorriente.numInscripcion=? order by o.idCorrTbCuentaCorrienteDetalle desc limit 1").setParameter(0, cuentaCorrienteDetalle.getTbCuentaCorriente().getNumInscripcion()).setMaxResults(1).uniqueResult();
+    public TbCuentaCorrienteDetalle getTbCuentaCorrienteDetalle(Session s, CuentaCorrienteDetalle cuentaCorrienteDetalle) {
+      
+      
+      String hql = """
+              from TbCuentaCorrienteDetalle as o 
+              where o.tbCuentaCorriente.numInscripcion = :numInscripcion 
+              order by o.idCorrTbCuentaCorrienteDetalle desc 
+              limit 1""";
+      
+        TbCuentaCorrienteDetalle corrienteDetalleActual = s.createQuery(hql, TbCuentaCorrienteDetalle.class)
+            .setParameter("numInscripcion", cuentaCorrienteDetalle.getTbCuentaCorriente().getNumInscripcion())
+            .setMaxResults(1)
+            .uniqueResult();
+        
         TbCuentaCorrienteDetalle tbCuentaCorrienteDetalle = new TbCuentaCorrienteDetalle();
         tbCuentaCorrienteDetalle.setFecha(cuentaCorrienteDetalle.getTbNotaCobranza().getFechaEmision());
         tbCuentaCorrienteDetalle.setHora(cuentaCorrienteDetalle.getTbNotaCobranza().getFechaEmision());

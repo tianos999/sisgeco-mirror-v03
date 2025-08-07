@@ -125,7 +125,7 @@ public class ConsultaTipoDAO implements ConsultaTipoDAOLocal {
             idMedidor = tbMedidor.getIdMedidor();
             region = tbMedidor.getIdProvincia() == null ? 0 : tbMedidor.getIdProvincia();
         }
-        Query consulta = session.getNamedQuery("TableBeanBinding_Suministro.sp_cmed_getclientemedidor")
+        Query consulta = session.createNamedQuery("TableBeanBinding_Suministro.sp_cmed_getclientemedidor")
     		.setParameter(0, idMedidor.trim())
     		.setParameter(1, region);
         

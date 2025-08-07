@@ -1,7 +1,3 @@
-/*
- * To change this template, choose Tools | Templates
- * and open the template in the editor.
- */
 package comercial.dao.entity;
 
 import comercial.entity.TbUnidadUsoCliente;
@@ -25,8 +21,14 @@ public class TbUnidadUsoClienteFacade extends AbstractFacade<TbUnidadUsoCliente>
         List<TbUnidadUsoCliente> lista = null;
         try {
             
-            String sql = "from TbUnidadUsoCliente as o where o.tbUnidadUso.numUnidadUso=? and o.tbUnidadUso.tbSuministro.numInscripcion=?";
-            lista = s.createQuery(sql).setParameter(0, numUnidadUso).setParameter(1, numInscripcion).list();
+            String sql = """
+             from TbUnidadUsoCliente as o 
+             where o.tbUnidadUso.numUnidadUso = :numUnidadUso 
+             and o.tbUnidadUso.tbSuministro.numInscripcion = :numInscripcion""";
+            
+            lista = s.createQuery(sql, TbUnidadUsoCliente.class)
+                .setParameter("numUnidadUso", numUnidadUso)
+                .setParameter("numInscripcion", numInscripcion).list();
                         
         } catch (Exception e) {
             throw e;
@@ -37,7 +39,6 @@ public class TbUnidadUsoClienteFacade extends AbstractFacade<TbUnidadUsoCliente>
 
 	@Override
 	public List<TbUnidadUsoCliente> findRange(int[] range) {
-		// TODO Auto-generated method stub
 		return null;
 	}
 }

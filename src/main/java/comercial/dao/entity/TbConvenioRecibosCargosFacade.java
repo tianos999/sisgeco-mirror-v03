@@ -29,12 +29,11 @@ public class TbConvenioRecibosCargosFacade extends AbstractFacade<TbConvenioReci
         	
             String hql = """
 				FROM TbConvenioRecibosCargos tbConvenioRecibosCargos
-				WHERE tbConvenioRecibosCargos.tbConvenioRecibosCargosPK.idCorrConvenioDocumentos = :tbConvenioRecibosCargosPK.idCorrConvenioDocumentos
-				ORDER BY tbConvenioRecibosCargos.tbConvenioRecibosCargosPK.idConcepto
-        			""";
+				WHERE tbConvenioRecibosCargos.tbConvenioRecibosCargosPK.idCorrConvenioDocumentos = :idCorrConvenioDocumentos
+				ORDER BY tbConvenioRecibosCargos.tbConvenioRecibosCargosPK.idConcepto""";
         	
             Query<TbConvenioRecibosCargos> createCriteria = s.createQuery(hql, TbConvenioRecibosCargos.class)
-        		.setParameter("tbConvenioRecibosCargosPK.idCorrConvenioDocumentos", idCorrConveniosDocumentos);
+        		.setParameter("idCorrConvenioDocumentos", idCorrConveniosDocumentos);
             
             tbConvenioRecibosCargos = createCriteria.list();
         } catch (RuntimeException e) {
@@ -48,23 +47,34 @@ public class TbConvenioRecibosCargosFacade extends AbstractFacade<TbConvenioReci
     public List<TbConvenioRecibosCargos> buscarTbConvenioRecibosCargosXIdCorrConvDocXPrioridad(Session s, TbConvenioRecibos tbConvenioRecibos) throws Exception {
         List<TbConvenioRecibosCargos> tbConvenioRecibosCargos = null;
         try {
+          
+          String sql01 = """
+            SELECT cast(COUNT(*) as int) 
+            FROM tb_convenio_recibos_cargos crc 
+            LEFT JOIN tb_concepto_prioridad_pago_x_cuota_convenio cppcc on crc.id_concepto=cppcc.id_concepto 
+            where id_corr_convenio_documentos = :idCorrConvenioDocumentos 
+            AND cppcc.id_concepto IS NULL""";
 
-            Query query1 = s.createNativeQuery("SELECT cast(COUNT(*) as int) FROM "
-                    + "	tb_convenio_recibos_cargos crc LEFT JOIN"
-                    + "	tb_concepto_prioridad_pago_x_cuota_convenio cppcc"
-                    + "	on crc.id_concepto=cppcc.id_concepto "
-                    + "	where id_corr_convenio_documentos= "+tbConvenioRecibos.getIdCorrConvenioDocumentos()+" AND cppcc.id_concepto IS NULL");
+            Query<Integer> query1 = s.createNativeQuery(sql01, Integer.class);
             
             if (query1 != null) {
-                Integer faltantes = (Integer) query1.uniqueResult();
+                query1.setParameter("idCorrConvenioDocumentos", tbConvenioRecibos.getIdCorrConvenioDocumentos());
+                Integer faltantes = query1.uniqueResult();
+                
                 if (faltantes > 0) {
                     throw new Exception("FALTA DEFINIR PRIORIDAD DE " + faltantes + " CONCEPTO(S) DEL RECIBO DE CONVENIO " + tbConvenioRecibos.getIdCorrConvenioDocumentos());
                 } else {
-                    Query query = s.createNativeQuery("select * from sp_rec_buscartbconvenioreciboscargosxprioridad(?)")
-                		.setParameter(0, tbConvenioRecibos.getIdCorrConvenioDocumentos());
+                  
+                  String sql02 = """
+                          select * from sp_rec_buscartbconvenioreciboscargosxprioridad(:idCorrConvenioDocumentos)
+                          """;
+                  
+                    Query<TableBeanBinding_TbConvenioRecibosCargos> query = s.createNativeQuery(sql02, TableBeanBinding_TbConvenioRecibosCargos.class)
+                		.setParameter("idCorrConvenioDocumentos", tbConvenioRecibos.getIdCorrConvenioDocumentos());
                     
                     if (query != null) {
                         List<TableBeanBinding_TbConvenioRecibosCargos> listAux = query.setResultTransformer(Transformers.aliasToBean(TableBeanBinding_TbConvenioRecibosCargos.class)).list();
+                        
                         if (listAux != null) {
                             tbConvenioRecibosCargos = new ArrayList<TbConvenioRecibosCargos>();
                             for (int i = 0; i < listAux.size(); i++) {
@@ -100,12 +110,17 @@ public class TbConvenioRecibosCargosFacade extends AbstractFacade<TbConvenioReci
     public List<TbConvenioRecibosCargos> buscarTbConvenioRecibosCargosXIdCorrConvDocumento(Session s, Long idCorrConvenioDocumentos) throws Exception {
         List<TbConvenioRecibosCargos> tbConvenioRecibosCargos = null;
         try {
+          
+          String sql = """
+            select * 
+            from sp_rec_buscartbconvenioreciboscargosparafraccionamiento(:idCorrConvenioDocumentos)""";
 
-            Query query = s.createNativeQuery("select * from sp_rec_buscartbconvenioreciboscargosparafraccionamiento(?)")
-        		.setParameter(0, idCorrConvenioDocumentos);
+            Query<TableBeanBinding_TbConvenioRecibosCargosFraccionamiento> query = s.createNativeQuery(sql, TableBeanBinding_TbConvenioRecibosCargosFraccionamiento.class)
+        		.setParameter("idCorrConvenioDocumentos", idCorrConvenioDocumentos);
             
                     if (query != null) {
                         List<TableBeanBinding_TbConvenioRecibosCargosFraccionamiento> listAux = query.setResultTransformer(Transformers.aliasToBean(TableBeanBinding_TbConvenioRecibosCargosFraccionamiento.class)).list();
+                        
                         if (listAux != null) {
                             tbConvenioRecibosCargos = new ArrayList<TbConvenioRecibosCargos>();
                             for (int i = 0; i < listAux.size(); i++) {
@@ -140,7 +155,6 @@ public class TbConvenioRecibosCargosFacade extends AbstractFacade<TbConvenioReci
 
 	@Override
 	public List<TbConvenioRecibosCargos> findRange(int[] range) {
-		// TODO Auto-generated method stub
 		return null;
 	}
 }

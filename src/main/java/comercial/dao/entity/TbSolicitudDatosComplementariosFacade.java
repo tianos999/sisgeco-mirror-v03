@@ -1,7 +1,3 @@
-/*
- * To change this template, choose Tools | Templates
- * and open the template in the editor.
- */
 package comercial.dao.entity;
 
 import comercial.entity.TbSolicitudDatosComplementarios;
@@ -26,7 +22,14 @@ public class TbSolicitudDatosComplementariosFacade extends AbstractFacade<TbSoli
     public List<TbSolicitudDatosComplementarios> findByNumSolicitud(Session s,long numSolicitud){
         List<TbSolicitudDatosComplementarios> lista = null;
         try {
-             lista=s.createQuery("from TbSolicitudDatosComplementarios as o  where o.tbSolicitudDatosComplementariosPK.numSolicitud=?").setParameter(0, numSolicitud).list();
+          
+          String hql = """
+            from TbSolicitudDatosComplementarios as o 
+            where o.tbSolicitudDatosComplementariosPK.numSolicitud = :numSolicitud""";
+          
+             lista = s.createQuery(hql, TbSolicitudDatosComplementarios.class)
+                 .setParameter("numSolicitud", numSolicitud)
+                 .list();
         } catch (RuntimeException e) {
             throw e;
         }
@@ -36,7 +39,6 @@ public class TbSolicitudDatosComplementariosFacade extends AbstractFacade<TbSoli
 
 	@Override
 	public List<TbSolicitudDatosComplementarios> findRange(int[] range) {
-		// TODO Auto-generated method stub
 		return null;
 	}
 }

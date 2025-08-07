@@ -46,20 +46,20 @@ public class ProgramaFacturacionDAO implements ProgramaFacturacionDAOLocal {
     	
     	String hql = """
     		from TbCronogramaFacturacion as o 
-    		where o.tbCronogramaFacturacionPK.anio=?
-			and o.tbCronogramaFacturacionPK.mes=? 
-			and o.tbCronogramaFacturacionPK.idProvincia=?
-			and o.tbCronogramaFacturacionPK.idDistrito=? 
-			and o.tbCronogramaFacturacionPK.ciclo=?""";
+    		where o.tbCronogramaFacturacionPK.anio = :anio
+			and o.tbCronogramaFacturacionPK.mes = :mes 
+			and o.tbCronogramaFacturacionPK.idProvincia = :idProvincia
+			and o.tbCronogramaFacturacionPK.idDistrito = :idDistrito 
+			and o.tbCronogramaFacturacionPK.ciclo = :ciclo""";
     	
-        Query q = s.createQuery(hql)
-        		.setParameter(0, tbCronogramaFacturacion.getTbCronogramaFacturacionPK().getAnio())
-        		.setParameter(1, tbCronogramaFacturacion.getTbCronogramaFacturacionPK().getMes())
-        		.setParameter(2, tbCronogramaFacturacion.getTbCronogramaFacturacionPK().getIdProvincia())
-        		.setParameter(3, tbCronogramaFacturacion.getTbCronogramaFacturacionPK().getIdDistrito())
-        		.setParameter(4, tbCronogramaFacturacion.getTbCronogramaFacturacionPK().getCiclo());
+        Query<TbCronogramaFacturacion> q = s.createQuery(hql, TbCronogramaFacturacion.class)
+    		.setParameter("anio", tbCronogramaFacturacion.getTbCronogramaFacturacionPK().getAnio())
+    		.setParameter("mes", tbCronogramaFacturacion.getTbCronogramaFacturacionPK().getMes())
+    		.setParameter("idProvincia", tbCronogramaFacturacion.getTbCronogramaFacturacionPK().getIdProvincia())
+    		.setParameter("idDistrito", tbCronogramaFacturacion.getTbCronogramaFacturacionPK().getIdDistrito())
+    		.setParameter("ciclo", tbCronogramaFacturacion.getTbCronogramaFacturacionPK().getCiclo());
         
-        TbCronogramaFacturacion temp = (TbCronogramaFacturacion) q.uniqueResult();
+        TbCronogramaFacturacion temp = q.uniqueResult();
         
         if (temp != null) {
             throw new ExceptionCronogramaFacturacion("CRONOGRAMA FACTURACION YA SE ENCUENTRA REGISTRADO", ExceptionCronogramaFacturacion.Error.CRONOGRAMA_YA_EXISTE);

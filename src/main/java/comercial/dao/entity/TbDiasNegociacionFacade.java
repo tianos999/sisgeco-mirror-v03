@@ -1,7 +1,3 @@
-/*
- * To change this template, choose Tools | Templates
- * and open the template in the editor.
- */
 package comercial.dao.entity;
 
 import comercial.entity.TbDiasNegociacion;
@@ -29,7 +25,9 @@ public class TbDiasNegociacionFacade extends AbstractFacade<TbDiasNegociacion> i
     public List<TbDiasNegociacion> mostrarTodosDiasNegociacion(Session s, long corrLocalidad) throws Exception {
         List<TbDiasNegociacion> diasNegociacion = new ArrayList<TbDiasNegociacion>(1);
         try {
-            Query query = s.createQuery("FROM TbDiasNegociacion t WHERE t.tbLocalidad.idCorrLocalidad = ?").setParameter(0, corrLocalidad);
+            Query query = s.createQuery("FROM TbDiasNegociacion t WHERE t.tbLocalidad.idCorrLocalidad = :corrLocalidad", TbDiasNegociacion.class)
+                .setParameter("corrLocalidad", corrLocalidad);
+            
             if (query.list() != null) {
                 diasNegociacion = query.list();
             }
@@ -45,7 +43,6 @@ public class TbDiasNegociacionFacade extends AbstractFacade<TbDiasNegociacion> i
         boolean rpta = false;
         Transaction transaction = s.beginTransaction();
         try {
-//            this.tbDiasNegociacionFacadeLocal.create(s, tbDiasNegociacion);
             s.persist(tbDiasNegociacion);
             s.flush();
             transaction.commit();
@@ -64,7 +61,16 @@ public class TbDiasNegociacionFacade extends AbstractFacade<TbDiasNegociacion> i
     public TbDiasNegociacion buscarDiaNegociacion(Session s, long idCorrLocalidad, Date fecha) throws Exception {
         TbDiasNegociacion diasNegociacion = null;
         try {
-            Query query = s.createQuery("FROM TbDiasNegociacion t WHERE t.tbLocalidad.idCorrLocalidad = ? and t.dia = ?").setParameter(0, idCorrLocalidad).setParameter(1, fecha);
+          
+          String hql = """
+                  FROM TbDiasNegociacion t 
+                  WHERE t.tbLocalidad.idCorrLocalidad = :idCorrLocalidad 
+                  and t.dia = :fecha""";
+          
+            Query query = s.createQuery(hql, TbDiasNegociacion.class)
+                .setParameter("idCorrLocalidad", idCorrLocalidad)
+                .setParameter("fecha", fecha);
+            
             if (query.uniqueResult() != null) {
                 diasNegociacion = (TbDiasNegociacion) query.uniqueResult();
             }
@@ -83,7 +89,6 @@ public class TbDiasNegociacionFacade extends AbstractFacade<TbDiasNegociacion> i
             s.merge(tbDiasNegociacion);
             s.flush();
             transaction.commit();
-//            this.tbDiasNegociacionFacadeLocal.edit(s, tbDiasNegociacion);
             rpta = true;
         } catch (Exception e) {
             verlog.warn("TbDiasNegociacion, ingresarDiaNegociacion-------->" + e.getMessage());
@@ -99,12 +104,12 @@ public class TbDiasNegociacionFacade extends AbstractFacade<TbDiasNegociacion> i
     public boolean actualizarDiasNegociacion(Session s, List<TbDiasNegociacion> tbDiasNegociacion, int numInspectores, int numNegociadores) throws Exception {
         boolean rpta = false;
         Transaction transaction = s.beginTransaction();
-        try {            
-            for (TbDiasNegociacion tbDiasNegociacionAux : tbDiasNegociacion) {                         
+        try {
+            for (TbDiasNegociacion tbDiasNegociacionAux : tbDiasNegociacion) {
                 tbDiasNegociacionAux.setNumeroInspectores(numInspectores);
                 tbDiasNegociacionAux.setNumeroNegociadores(numNegociadores);
                 s.merge(tbDiasNegociacionAux);
-                s.flush();                
+                s.flush();
             }            
             transaction.commit();
             rpta = true;
@@ -120,22 +125,48 @@ public class TbDiasNegociacionFacade extends AbstractFacade<TbDiasNegociacion> i
     
     @Override
     public List<TbDiasNegociacion> listaDiasNegociacionDisponiblesPorMesDia(Session s, long corrLocalidad, int anio, int mes, int dia) throws Exception {
-        List<TbDiasNegociacion> diasNegociacion = new ArrayList<TbDiasNegociacion>(1);        
-        try {            
-            diasNegociacion = (dia==0)? s.createQuery("FROM TbDiasNegociacion t WHERE t.tbLocalidad.idCorrLocalidad = ? and t.flagHabilitado=true and year(t.dia) = ? and month(t.dia) = ? ").setParameter(0, corrLocalidad).setParameter(1, anio).setParameter(2, mes).list()
-                                    :s.createQuery("FROM TbDiasNegociacion t WHERE t.tbLocalidad.idCorrLocalidad = ? and t.flagHabilitado=true and year(t.dia) = ? and month(t.dia) = ? and day(t.dia) = ?").setParameter(0, corrLocalidad).setParameter(1, anio).setParameter(2, mes).setParameter(3, dia).list();            
-
-        } catch (Exception e) {
+        
+      List<TbDiasNegociacion> diasNegociacion = new ArrayList<TbDiasNegociacion>(1);
+      
+        try {
+            String hql01 = """
+                    FROM TbDiasNegociacion t 
+                    WHERE t.tbLocalidad.idCorrLocalidad = :corrLocalidad 
+                    and t.flagHabilitado = true 
+                    and year(t.dia) = :anio 
+                    and month(t.dia) = :mes""";
+            
+            String hql02 = """
+                FROM TbDiasNegociacion t 
+                WHERE t.tbLocalidad.idCorrLocalidad = :corrLocalidad 
+                and t.flagHabilitado=true 
+                and year(t.dia) = :anio 
+                and month(t.dia) = :mes 
+                and day(t.dia) = :dia""";
+            
+            if (dia == 0) {
+              diasNegociacion = s.createQuery(hql01, TbDiasNegociacion.class)
+              .setParameter("corrLocalidad", corrLocalidad)
+              .setParameter("anio", anio)
+              .setParameter("mes", mes)
+              .list();
+            } else {
+              diasNegociacion = s.createQuery(hql02, TbDiasNegociacion.class)
+              .setParameter("corrLocalidad", corrLocalidad)
+              .setParameter("anio", anio)
+              .setParameter("mes", mes)
+              .setParameter("dia", dia)
+              .list();
+            }
+          } catch (Exception e) {
             verlog.warn("TbDiasNegociacion, ingresarDiaNegociacion-------->" + e.getMessage());
             throw e;
         }
         return diasNegociacion;
     }
 
-
 	@Override
 	public List<TbDiasNegociacion> findRange(int[] range) {
-		// TODO Auto-generated method stub
 		return null;
 	}
 }

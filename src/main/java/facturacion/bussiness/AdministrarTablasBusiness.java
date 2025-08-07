@@ -1114,7 +1114,7 @@ public class AdministrarTablasBusiness implements AdministrarTablasBusinessLocal
     TbDistritoAmbitoTarifario tbDistritoAmbitoTarifario = null;
     try {
       s = Sesion.getSesionComercial();
-      tbDistritoAmbitoTarifario = (TbDistritoAmbitoTarifario) s.getNamedQuery(
+      tbDistritoAmbitoTarifario = (TbDistritoAmbitoTarifario) s.createNamedQuery(
               "TbDistritoAmbitoTarifario.findByIdProvinciaIdDistrito")
           .setParameter("idProvincia", idProvincia).setParameter("idDistrito", idDistrito)
           .uniqueResult();
@@ -1315,10 +1315,10 @@ public class AdministrarTablasBusiness implements AdministrarTablasBusinessLocal
       tx.begin();
       Date now = Calendar.getInstance().getTime();
 //            tbSuministro = new TbSuministro(suministro);
-      tbSuministro = (TbSuministro) s.getNamedQuery("TbSuministro.findByNumInscripcion")
+      tbSuministro = (TbSuministro) s.createNamedQuery("TbSuministro.findByNumInscripcion")
           .setParameter("numInscripcion", suministro).uniqueResult();
       JSONArray jsona = JSONArray.fromObject(cargos);
-      tbReciboFacturacion = (TbReciboFacturacion) s.getNamedQuery(
+      tbReciboFacturacion = (TbReciboFacturacion) s.createNamedQuery(
               "TbReciboFacturacion.getUltimoReciboIdProvinciaDistritoCiclo")
           .setParameter("idProvincia", tbSuministro.getIdProvincia())
           .setParameter("idDistrito", tbSuministro.getIdDistrito())
@@ -1573,7 +1573,7 @@ public class AdministrarTablasBusiness implements AdministrarTablasBusinessLocal
         throw new ExceptionComercial("NO HAY DATOS QUE PROCESAR");
       }
       s = Sesion.getSesionConsultasComercial();
-      TbSuministro tbSuministro = (TbSuministro) s.getNamedQuery(
+      TbSuministro tbSuministro = (TbSuministro) s.createNamedQuery(
               "TbSuministro.findByNumInscripcion")
           .setParameter("numInscripcion", datosSuministroReciboDigital.getNumInscripcion())
           .uniqueResult();
@@ -1587,7 +1587,7 @@ public class AdministrarTablasBusiness implements AdministrarTablasBusinessLocal
         throw new ExceptionComercial("SUMINISTRO SE ENCUENTRA CON LA FACTURACIÓN CORTADA");
       }
       this.validarTitularSuministroParaAfiliacion(s, datosSuministroReciboDigital);
-      TbSuministrosReciboDigital clienteAfiliadoReciboDigital = (TbSuministrosReciboDigital) s.getNamedQuery(
+      TbSuministrosReciboDigital clienteAfiliadoReciboDigital = (TbSuministrosReciboDigital) s.createNamedQuery(
               "TbSuministrosReciboDigital.findBySuministroAfiliado")
           .setParameter("numInscripcion", datosSuministroReciboDigital.getNumInscripcion())
           .setParameter("idEstadoAfiliacion", Parametro.IdTipoEstadoAfiliacion_AFILIADO.getVal())
@@ -1654,14 +1654,14 @@ public class AdministrarTablasBusiness implements AdministrarTablasBusinessLocal
     Session s = null;
     try {
       s = Sesion.getSesionConsultasComercial();
-      TbSuministrosReciboDigital tbSuministrosReciboDigital = (TbSuministrosReciboDigital) s.getNamedQuery(
+      TbSuministrosReciboDigital tbSuministrosReciboDigital = (TbSuministrosReciboDigital) s.createNamedQuery(
               "TbSuministrosReciboDigital.findByTokenParaAfiliacion")
           .setParameter("tokenParaAfiliacion", tokenParaAfiliacion).uniqueResult();
       if (tbSuministrosReciboDigital == null) {
         throw new ExceptionComercial("TOKEN DE AFILIACIÓN NO ENCONTRADO");
       }
       Long numSuministro = tbSuministrosReciboDigital.getTbSuministro().getNumInscripcion();
-      TbSuministrosReciboDigital clienteAfiliadoReciboDigital = (TbSuministrosReciboDigital) s.getNamedQuery(
+      TbSuministrosReciboDigital clienteAfiliadoReciboDigital = (TbSuministrosReciboDigital) s.createNamedQuery(
               "TbSuministrosReciboDigital.findBySuministroAfiliado")
           .setParameter("numInscripcion", numSuministro)
           .setParameter("idEstadoAfiliacion", Parametro.IdTipoEstadoAfiliacion_AFILIADO.getVal())
@@ -1736,13 +1736,13 @@ public class AdministrarTablasBusiness implements AdministrarTablasBusinessLocal
     TbSuministrosReciboDigital clienteAfiliadoReciboDigital = null;
     try {
       s = Sesion.getSesionConsultasComercial();
-      TbSuministro tbSuministro = (TbSuministro) s.getNamedQuery(
+      TbSuministro tbSuministro = (TbSuministro) s.createNamedQuery(
               "TbSuministro.findByNumInscripcion").setParameter("numInscripcion", numInscripcion)
           .uniqueResult();
       if (tbSuministro == null) {
         throw new ExceptionComercial("SUMINISTRO NO ENCONTRADO");
       }
-      clienteAfiliadoReciboDigital = (TbSuministrosReciboDigital) s.getNamedQuery(
+      clienteAfiliadoReciboDigital = (TbSuministrosReciboDigital) s.createNamedQuery(
               "TbSuministrosReciboDigital.findBySuministroAfiliado")
           .setParameter("numInscripcion", numInscripcion)
           .setParameter("idEstadoAfiliacion", Parametro.IdTipoEstadoAfiliacion_AFILIADO.getVal())
@@ -1766,7 +1766,7 @@ public class AdministrarTablasBusiness implements AdministrarTablasBusinessLocal
     Session s = null;
     try {
       s = Sesion.getSesionConsultasComercial();
-      TbSuministrosReciboDigital tbSuministrosReciboDigital = (TbSuministrosReciboDigital) s.getNamedQuery(
+      TbSuministrosReciboDigital tbSuministrosReciboDigital = (TbSuministrosReciboDigital) s.createNamedQuery(
               "TbSuministrosReciboDigital.findByTokenParaDesafiliacion")
           .setParameter("tokenParaDesafiliacion", tokenParaDesafiliacion).uniqueResult();
       if (tbSuministrosReciboDigital == null) {
@@ -2284,7 +2284,7 @@ public class AdministrarTablasBusiness implements AdministrarTablasBusinessLocal
 
   public void verificarPeriodoCerrado(Session s, int idPeriodoMes, int idPeriodoAnio)
       throws Exception {
-    TbPeriodo tbPeriodo = (TbPeriodo) s.getNamedQuery("TbPeriodo.findByMesAnioFlagCerrado")
+    TbPeriodo tbPeriodo = (TbPeriodo) s.createNamedQuery("TbPeriodo.findByMesAnioFlagCerrado")
         .setParameter("idPeriodoMes", idPeriodoMes).setParameter("idPeriodoAnio", idPeriodoAnio)
         .setParameter("flagCerrado", Boolean.TRUE).uniqueResult();
 
@@ -2295,14 +2295,14 @@ public class AdministrarTablasBusiness implements AdministrarTablasBusinessLocal
 
   public void verificarExistenciaDesabastecimientosPorPeriodoProvincia(Session s, int idPeriodoMes,
       int idPeriodoAnio, int idProvincia) throws Exception {
-    TbDescuentosDesabastecimientoPadron tbDescuentosDesabastecimientoPadron = (TbDescuentosDesabastecimientoPadron) s.getNamedQuery(
+    TbDescuentosDesabastecimientoPadron tbDescuentosDesabastecimientoPadron = (TbDescuentosDesabastecimientoPadron) s.createNamedQuery(
             "TbDescuentosDesabastecimientoPadron.findByMesAnioProvinciaEstadoNoAnulado")
         .setParameter("idPeriodoMes", idPeriodoMes).setParameter("idPeriodoAnio", idPeriodoAnio)
         .setParameter("idProvincia", idProvincia)
         .setParameter("idEstadoPadronDesabastecimientoT_CARGADO",
             Parametro.idEstadoPadronDesabastecimientoT_CARGADO.getInteger()).uniqueResult();
 
-    List<TbPeriodoEstadoDistrito> tbPeriodoEstadoDistrito = s.getNamedQuery(
+    List<TbPeriodoEstadoDistrito> tbPeriodoEstadoDistrito = s.createNamedQuery(
             "TbPeriodoEstadoDistrito.findByMesAnioProvinciaIdEstadoFacturacion")
         .setParameter("idPeriodoMes", idPeriodoMes).setParameter("idPeriodoAnio", idPeriodoAnio)
         .setParameter("idProvinciaCiclo", idProvincia).setParameter("idEstadoFacturacion",
@@ -2418,7 +2418,7 @@ public class AdministrarTablasBusiness implements AdministrarTablasBusinessLocal
 
   public boolean verificarSuministroTieneReciboParaEsePeriodo(Session s, Long numInscripcion,
       int idPeriodoMes, int idPeriodoAnio) throws Exception {
-    TbReciboFacturacion tbReciboFacturacion = (TbReciboFacturacion) s.getNamedQuery(
+    TbReciboFacturacion tbReciboFacturacion = (TbReciboFacturacion) s.createNamedQuery(
             "TbReciboFacturacion.findByNumInscripcionPeriodo")
         .setParameter("numInscripcion", numInscripcion)
         .setParameter("anioFacturacion", idPeriodoAnio).setParameter("mesFacturacion", idPeriodoMes)
@@ -2468,7 +2468,7 @@ public class AdministrarTablasBusiness implements AdministrarTablasBusinessLocal
     try {
       s = Sesion.getSesionComercial();
       transaction = s.beginTransaction();
-      TbDescuentosDesabastecimientoPadron tbDescuentosDesabastecimientoPadron = (TbDescuentosDesabastecimientoPadron) s.getNamedQuery(
+      TbDescuentosDesabastecimientoPadron tbDescuentosDesabastecimientoPadron = (TbDescuentosDesabastecimientoPadron) s.createNamedQuery(
               "TbDescuentosDesabastecimientoPadron.findByMesAnioProvinciaEstado")
           .setParameter("idPeriodoMes", idPeriodoMes).setParameter("idPeriodoAnio", idPeriodoAnio)
           .setParameter("idProvincia", idProvincia)
@@ -2503,7 +2503,7 @@ public class AdministrarTablasBusiness implements AdministrarTablasBusinessLocal
     TO_SuministroHeader suministroHeader = null;
     try {
       s = Sesion.getSesionConsultasComercial();
-      TbSuministro tbSuministro = (TbSuministro) s.getNamedQuery(
+      TbSuministro tbSuministro = (TbSuministro) s.createNamedQuery(
               "TbSuministro.findByNumInscripcion").setParameter("numInscripcion", numInscripcion)
           .uniqueResult();
       if (tbSuministro == null) {
@@ -2515,7 +2515,7 @@ public class AdministrarTablasBusiness implements AdministrarTablasBusinessLocal
       if (!tbSuministro.getFlagFacturacion()) {
         throw new ExceptionComercial("SUMINISTRO SE ENCUENTRA CON LA FACTURACIÓN CORTADA");
       }
-      TbSuministrosReciboDigital clienteAfiliadoReciboDigital = (TbSuministrosReciboDigital) s.getNamedQuery(
+      TbSuministrosReciboDigital clienteAfiliadoReciboDigital = (TbSuministrosReciboDigital) s.createNamedQuery(
               "TbSuministrosReciboDigital.findBySuministroAfiliado")
           .setParameter("numInscripcion", numInscripcion)
           .setParameter("idEstadoAfiliacion", Parametro.IdTipoEstadoAfiliacion_AFILIADO.getVal())
@@ -2539,13 +2539,13 @@ public class AdministrarTablasBusiness implements AdministrarTablasBusinessLocal
     TbSuministrosReciboDigital clienteAfiliadoReciboDigital = null;
     try {
       s = Sesion.getSesionConsultasComercial();
-      TbSuministro tbSuministro = (TbSuministro) s.getNamedQuery(
+      TbSuministro tbSuministro = (TbSuministro) s.createNamedQuery(
               "TbSuministro.findByNumInscripcion").setParameter("numInscripcion", numInscripcion)
           .uniqueResult();
       if (tbSuministro == null) {
         throw new ExceptionComercial("SUMINISTRO NO ENCONTRADO");
       }
-      clienteAfiliadoReciboDigital = (TbSuministrosReciboDigital) s.getNamedQuery(
+      clienteAfiliadoReciboDigital = (TbSuministrosReciboDigital) s.createNamedQuery(
               "TbSuministrosReciboDigital.findBySuministroAfiliado")
           .setParameter("numInscripcion", numInscripcion)
           .setParameter("idEstadoAfiliacion", Parametro.IdTipoEstadoAfiliacion_AFILIADO.getVal())
@@ -2622,7 +2622,7 @@ public class AdministrarTablasBusiness implements AdministrarTablasBusinessLocal
     Session s = null;
     try {
       s = Sesion.getSesionConsultasComercial();
-      TbSuministrosReciboDigital tbSuministrosReciboDigital = (TbSuministrosReciboDigital) s.getNamedQuery(
+      TbSuministrosReciboDigital tbSuministrosReciboDigital = (TbSuministrosReciboDigital) s.createNamedQuery(
               "TbSuministrosReciboDigital.findByIdSuministrosReciboDigital")
           .setParameter("idSuministrosReciboDigital", idSuministroReciboDigital).uniqueResult();
       if (tbSuministrosReciboDigital == null) {
@@ -2664,7 +2664,7 @@ public class AdministrarTablasBusiness implements AdministrarTablasBusinessLocal
         throw new ExceptionComercial("NO HAY DATOS QUE PROCESAR");
       }
       s = Sesion.getSesionConsultasComercial();
-      TbSuministro tbSuministro = (TbSuministro) s.getNamedQuery(
+      TbSuministro tbSuministro = (TbSuministro) s.createNamedQuery(
               "TbSuministro.findByNumInscripcion")
           .setParameter("numInscripcion", datosSuministroReciboDigital.getNumInscripcion())
           .uniqueResult();
@@ -2678,7 +2678,7 @@ public class AdministrarTablasBusiness implements AdministrarTablasBusinessLocal
         throw new ExceptionComercial("SUMINISTRO SE ENCUENTRA CON LA FACTURACIÓN CORTADA");
       }
       this.validarTitularSuministroParaAfiliacion(s, datosSuministroReciboDigital);
-      TbSuministrosReciboDigital clienteAfiliadoReciboDigital = (TbSuministrosReciboDigital) s.getNamedQuery(
+      TbSuministrosReciboDigital clienteAfiliadoReciboDigital = (TbSuministrosReciboDigital) s.createNamedQuery(
               "TbSuministrosReciboDigital.findBySuministroAfiliado")
           .setParameter("numInscripcion", datosSuministroReciboDigital.getNumInscripcion())
           .setParameter("idEstadoAfiliacion", Parametro.IdTipoEstadoAfiliacion_AFILIADO.getVal())

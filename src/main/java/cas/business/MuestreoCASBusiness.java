@@ -277,14 +277,19 @@ public class MuestreoCASBusiness implements MuestreoCASBusinessLocal {
       int id_provincia, int id_distrito, int id_ciclo) {
     int poblacion = -1;
     int numeroMuestra = -1;
-    Object resultado = s.createNativeQuery(
-            "select * from sp_cas_obtener_poblacion_reparto_recibos(?,?,?,?,?)", Object.class)
-        .setParameter(0, anio)
-        .setParameter(1, mes)
-        .setParameter(2, id_provincia)
-        .setParameter(3, id_distrito)
-        .setParameter(4, id_ciclo)
+    
+    String sql = """
+            select * from sp_cas_obtener_poblacion_reparto_recibos(
+            :anio,:mes,:id_provincia,:id_distrito,:id_ciclo)""";
+    
+    Object resultado = s.createNativeQuery(sql, Object.class)
+        .setParameter("anio", anio)
+        .setParameter("mes", mes)
+        .setParameter("id_provincia", id_provincia)
+        .setParameter("id_distrito", id_distrito)
+        .setParameter("id_ciclo", id_ciclo)
         .getSingleResult();
+    
     if (resultado != null) {
       poblacion = Integer.parseInt(resultado.toString());
       if (poblacion == 0) {
@@ -299,13 +304,19 @@ public class MuestreoCASBusiness implements MuestreoCASBusinessLocal {
       int id_provincia, int id_distrito, int id_ciclo) throws ExceptionComercial, Exception {
     int poblacion = -1;
     int numeroMuestra = -1;
-    Object resultado = s.createNativeQuery("select * from sp_cas_obtener_poblacion_padron_lecturas(?,?,?,?,?)", Object.class)
-        .setParameter(0, anio)
-        .setParameter(1, mes)
-        .setParameter(2, id_provincia)
-        .setParameter(3, id_distrito)
-        .setParameter(4, id_ciclo)
+    
+    String sql = """
+            select * from sp_cas_obtener_poblacion_padron_lecturas(
+            :anio,:mes,:id_provincia,:id_distrito,:id_ciclo)""";
+    
+    Object resultado = s.createNativeQuery(sql, Object.class)
+        .setParameter("anio", anio)
+        .setParameter("mes", mes)
+        .setParameter("id_provincia", id_provincia)
+        .setParameter("id_distrito", id_distrito)
+        .setParameter("id_ciclo", id_ciclo)
         .getSingleResult();
+    
     if (resultado != null) {
       poblacion = Integer.parseInt(resultado.toString());
       if (poblacion == 0) {

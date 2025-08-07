@@ -15,7 +15,7 @@ import jakarta.persistence.SqlResultSetMapping;
  */
 @Entity
 @NamedNativeQuery(name = "TableBeanBinding_PredioDireccion.getPredioDireccion",
-    query = "select * from sp_ca_getprediodireccion (?);",
+    query = "select * from sp_ca_getprediodireccion(:numPredio);",
     resultSetMapping = "mappingPredioDireccion")
 @SqlResultSetMapping(name = "mappingPredioDireccion", entities = {@EntityResult(
     entityClass = TableBeanBinding_PredioDireccion.class,

@@ -1,7 +1,3 @@
-/*
- * To change this license header, choose License Headers in Project Properties. To change this
- * template file, choose Tools | Templates and open the template in the editor.
- */
 package pojo.entity;
 
 import java.io.Serializable;
@@ -20,7 +16,7 @@ import jakarta.persistence.SqlResultSetMapping;
 @Entity
 @NamedNativeQuery(
     name = "TableBeanBinding_UsuariosPotencialesVMAInspeccionadosParaRegistroUnd.spUsuariosPotencialesVMAInspeccionadosParaRegistroUnd",
-    query = "select * from sp_obtener_usuarios_potenciales_inspeccionados_para_registro_und(?,?,?,?,?);",
+    query = "select * from sp_obtener_usuarios_potenciales_inspeccionados_para_registro_und(:tipoBusqueda,:idProvincia,:idDistrito,:idCiuu,:numSuministro);",
     resultSetMapping = "mappingUsuariosPotencialesVMAInspeccionadosParaRegistroUnd")
 @SqlResultSetMapping(name = "mappingUsuariosPotencialesVMAInspeccionadosParaRegistroUnd",
     entities = {@EntityResult(
@@ -40,6 +36,7 @@ import jakarta.persistence.SqlResultSetMapping;
             @FieldResult(name = "nombreComercial", column = "nombre_comercial")})})
 public class TableBeanBinding_UsuariosPotencialesVMAInspeccionadosParaRegistroUnd
     implements Serializable {
+  
   @Id
   private Long idCorrUsuarioPotencial;
   private Long idCorrUsuarioPotencialInspeccionado;

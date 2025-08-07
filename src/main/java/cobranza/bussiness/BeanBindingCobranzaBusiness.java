@@ -437,32 +437,43 @@ public class BeanBindingCobranzaBusiness implements BeanBindingCobranzaBusinessL
     BigInteger idGestionCobranza = null;
     try {
       s = Sesion.getSesionComercial();
-//            System.out.print(servicioUsuario.getDniUsuario() + " - " + servicioUsuario.getUsuarioLogueado() + " - "+ idTipoGestionCobranzaT + " - " + idProvincia + " - " + idDistrito);
-//            System.out.print(idSector + " - " + idCiclo + " - "+ numZona + " - " + idSituacionConaguaT + " - " + idClaseCategoriaT);
-//            System.out.print(idModoConvenioT + " - " + deudaMinima + " - "+ idProvinciaDet + " - " + idDistritoDet + " - " + idCategoriaDet);
-//            System.out.print(idSectorDet + " - " + numCaso + " - "+ desCaso + " - " + flagTotalizado + " - " + flagArchivo);
-//            System.out.print(nombreArchivo + " - " + cadenaSuministro);
-      idGestionCobranza = s.createNativeQuery(
-              "select*from sp_cob_gestion_cobranza_detalle_guardar(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)", BigInteger.class)
-          .setParameter(0, servicioUsuario.getDniUsuario())
-          .setParameter(1, servicioUsuario.getUsuarioLogueado()).setParameter(2, idTipoGestionCobranzaT)
-          .setParameter(3, idProvincia == null ? -1 : idProvincia)
-          .setParameter(4, idDistrito == null ? -1 : idDistrito)
-          .setParameter(5, idSector == null ? -1 : idSector)
-          .setParameter(6, idCiclo == null ? -1 : idCiclo)
-          .setParameter(7, numZona == null ? -1 : numZona).setParameter(8, idSituacionConaguaT)
-          .setParameter(9, idClaseCategoriaT).setParameter(10, idModoConvenioT)
-          .setParameter(11, deudaMinima)
-          .setParameter(12, idProvinciaDet == null ? -1 : idProvinciaDet)
-          .setParameter(13, idDistritoDet == null ? -1 : idDistritoDet)
-          .setParameter(14, idCategoriaDet == null ? -1 : idCategoriaDet)
-          .setParameter(15, idSectorDet == null ? -1 : idSectorDet)
-          .setParameter(16, numCaso == null ? -1 : numCaso).setParameter(17, desCaso)
-          .setParameter(18, flagTotalizado != null && flagTotalizado)
-          .setParameter(19, flagArchivo)
-          .setParameter(20, !nombreArchivo.isEmpty() ? nombreArchivo : null)
-          .setParameter(21, cadenaSuministro) // se envia los suministros de la tabla detalle
-          .setParameter(22, recibosVencidos).uniqueResult();
+      
+      String sql = """
+              select * 
+              from sp_cob_gestion_cobranza_detalle_guardar(
+              :dniUsuario,:usuarioLogueado,:idTipoGestionCobranza,
+              :idProvincia,:idDistrito,:idSector,:idCiclo,
+              :numZona,:idSituacionConagua,:idClaseCategoria,
+              :idModoConvenio,:deudaMinima,:idProvinciaDet,
+              :idDistritoDet,:idCategoriaDet,:idSectorDet,
+              :numCaso,:desCaso,:flagTotalizado,:flagArchivo,
+              :nombreArchivo,:cadenaSuministro,:recibosVencidos)""";
+      
+      idGestionCobranza = s.createNativeQuery(sql, BigInteger.class)
+          .setParameter("dniUsuario", servicioUsuario.getDniUsuario())
+          .setParameter("usuarioLogueado", servicioUsuario.getUsuarioLogueado())
+          .setParameter("idTipoGestionCobranza", idTipoGestionCobranzaT)
+          .setParameter("idProvincia", idProvincia == null ? -1 : idProvincia)
+          .setParameter("idDistrito", idDistrito == null ? -1 : idDistrito)
+          .setParameter("idSector", idSector == null ? -1 : idSector)
+          .setParameter("idCiclo", idCiclo == null ? -1 : idCiclo)
+          .setParameter("numZona", numZona == null ? -1 : numZona)
+          .setParameter("idSituacionConagua", idSituacionConaguaT)
+          .setParameter("idClaseCategoria", idClaseCategoriaT)
+          .setParameter("idModoConvenio", idModoConvenioT)
+          .setParameter("deudaMinima", deudaMinima)
+          .setParameter("idProvinciaDet", idProvinciaDet == null ? -1 : idProvinciaDet)
+          .setParameter("idDistritoDet", idDistritoDet == null ? -1 : idDistritoDet)
+          .setParameter("idCategoriaDet", idCategoriaDet == null ? -1 : idCategoriaDet)
+          .setParameter("idSectorDet", idSectorDet == null ? -1 : idSectorDet)
+          .setParameter("numCaso", numCaso == null ? -1 : numCaso)
+          .setParameter("desCaso", desCaso)
+          .setParameter("flagTotalizado", flagTotalizado != null && flagTotalizado)
+          .setParameter("flagArchivo", flagArchivo)
+          .setParameter("nombreArchivo", !nombreArchivo.isEmpty() ? nombreArchivo : null)
+          .setParameter("cadenaSuministro", cadenaSuministro) // se envia los suministros de la tabla detalle
+          .setParameter("recibosVencidos", recibosVencidos)
+          .uniqueResult();
 
       if (idGestionCobranza == null) {
         throw new ExceptionComercial("SIN RESULTADOS");
@@ -584,9 +595,12 @@ public class BeanBindingCobranzaBusiness implements BeanBindingCobranzaBusinessL
     Session s = null;
     try {
       s = Sesion.getSesionComercial();
-      lista = s.getNamedQuery(
-              "me_TableBeanBinding_Previo_Suministros_Reapertura.getPrevioSuministrosAlDiaParaReaperturas")
-          .setParameter(0, idProvincia).setParameter(1, idDistrito).setParameter(2, fechaPago).list();
+      lista = s.createNamedQuery(
+              "me_TableBeanBinding_Previo_Suministros_Reapertura.getPrevioSuministrosAlDiaParaReaperturas", me_TableBeanBinding_Previo_Suministros_Reapertura.class)
+          .setParameter("idProvincia", idProvincia)
+          .setParameter("idDistrito", idDistrito)
+          .setParameter("fechaPago", fechaPago)
+          .list();
     } finally {
       Sesion.cerrarSession(s);
     }

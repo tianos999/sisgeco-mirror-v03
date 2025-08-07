@@ -1,7 +1,3 @@
-/*
- * To change this license header, choose License Headers in Project Properties. To change this
- * template file, choose Tools | Templates and open the template in the editor.
- */
 package pojo.entity;
 
 import java.io.Serializable;
@@ -19,7 +15,7 @@ import jakarta.persistence.SqlResultSetMapping;
  */
 @Entity
 @NamedNativeQuery(name = "TableBeanBinding_UndCorteReaperturaVMA.spObtenerUsuarioCorteReapertura",
-    query = "select * from sp_obtener_usuario_corte_reapertura(?);",
+    query = "select * from sp_obtener_usuario_corte_reapertura(:idCorrUsuarioPotencial);",
     resultSetMapping = "mappingUndCorteReaperturaVMA")
 @SqlResultSetMapping(name = "mappingUndCorteReaperturaVMA",
     entities = {@EntityResult(entityClass = TableBeanBinding_UndCorteReaperturaVMA.class,

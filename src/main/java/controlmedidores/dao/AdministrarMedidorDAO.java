@@ -654,7 +654,7 @@ public class AdministrarMedidorDAO implements AdministrarMedidorDAOLocal {
       String id_medidor) throws Exception {
     TbMedidorEnvioLaboratorio tbMedidorEnvioLaboratorio = null;
     tbMedidorEnvioLaboratorio = (TbMedidorEnvioLaboratorio) s
-        .getNamedQuery("TbMedidorEnvioLaboratorio.findUltEnvioByTbMedidor")
+        .createNamedQuery("TbMedidorEnvioLaboratorio.findUltEnvioByTbMedidor")
         .setParameter("idMedidor", id_medidor).setMaxResults(1).uniqueResult();
 
     return tbMedidorEnvioLaboratorio;

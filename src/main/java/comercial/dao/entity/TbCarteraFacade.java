@@ -25,10 +25,17 @@ public class TbCarteraFacade extends AbstractFacade<TbCartera> implements TbCart
     @Override
     public TbCartera buscar(Session s, int cantidadRecibos, int idClase) {
         TbCartera tbCartera = null;
-        Query cq = s.createQuery("FROM TbCartera c WHERE c.numeroMesesMinimo<=? AND c.numeroMesesMaximo>=? AND c.idClaseUnidadUsoT=?");
-        cq.setParameter(0, cantidadRecibos);
-        cq.setParameter(1, cantidadRecibos);
-        cq.setParameter(2, String.valueOf(idClase));
+        
+        String hql = """
+          FROM TbCartera c 
+          WHERE c.numeroMesesMinimo <= :cantidadRecibos 
+          AND c.numeroMesesMaximo >= :cantidadRecibos 
+          AND c.idClaseUnidadUsoT = :param01""";
+        
+        Query<TbCartera> cq = s.createQuery(hql, TbCartera.class);
+        cq.setParameter("cantidadRecibos", cantidadRecibos);
+        cq.setParameter("cantidadRecibos", cantidadRecibos);
+        cq.setParameter("param01", String.valueOf(idClase));
         List list = cq.list();
 
         if (!list.isEmpty()) {

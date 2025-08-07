@@ -1,19 +1,16 @@
-/*
- * To change this license header, choose License Headers in Project Properties. To change this
- * template file, choose Tools | Templates and open the template in the editor.
- */
 package pojo;
 
 import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.HashMap;
-
+import org.springframework.stereotype.Component;
 import exceptions.ParseExcelException;
 
 /**
  *
  * @author jacostap
  */
+@Component
 public class SuministrosProgramaCortesRechazo implements Serializable {
 
   private ArrayList<SuministroProgramaCortesError> suministros;

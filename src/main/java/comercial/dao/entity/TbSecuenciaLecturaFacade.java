@@ -16,9 +16,15 @@ public class TbSecuenciaLecturaFacade extends AbstractFacade<TbSecuenciaLectura>
 	@Override
 	public void actualizarSecuenciaLecturaHabilitada(Session s, long numInscripcion, boolean habilitada)throws HibernateException {
 		try {
-			Query query = s.createNativeQuery("update  tb_secuencia_lectura set habilitada = ? where num_inscripcion = ?")
-				.setParameter(0, habilitada)
-				.setParameter(1, numInscripcion);
+		  
+		  String hql = """
+		          update tb_secuencia_lectura 
+		          set habilitada = :habilitada 
+		          where num_inscripcion = :numInscripcion""";
+		  
+			Query<Integer> query = s.createNativeQuery(hql, Integer.class)
+				.setParameter("habilitada", habilitada)
+				.setParameter("numInscripcion", numInscripcion);
 			
 			int executeUpdate = query.executeUpdate();
 		} catch( HibernateException he) {

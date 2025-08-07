@@ -1707,7 +1707,7 @@ public class ConvenioBusiness implements ConvenioBusinessLocal {
 			 * TB_CONVENIO_RECIBOS_CARGOS CUOTAS DE CONVENIO Long idCorrFraccionamientoDU =
 			 * convenioFraccionamientoDU.getNumConvenio(); List<TbConvenioRecibos>
 			 * listaTbConvenioRecibos =
-			 * s.getNamedQuery("TbConvenioRecibos.findByIdCorrConvenios")
+			 * s.createNamedQuery("TbConvenioRecibos.findByIdCorrConvenios")
 			 * .setLong("idCorrConvenios", idCorrFraccionamientoDU) .list();
 			 * if(listaTbConvenioRecibos !=null && !listaTbConvenioRecibos.isEmpty()){
 			 * for(TbConvenioRecibos tempo: listaTbConvenioRecibos){
@@ -1721,7 +1721,7 @@ public class ConvenioBusiness implements ConvenioBusinessLocal {
 			 * Parametro.IdConcepto_CuotaConvenio.getLong() &&
 			 * tbConvenioRecibosCargos.getIdConvenio() != null){ TbConvenio
 			 * tbConvenioQueCuotaEntroFraccionamiento =
-			 * (TbConvenio)s.getNamedQuery("TbConvenio.findByIdCorrConvenios")
+			 * (TbConvenio)s.createNamedQuery("TbConvenio.findByIdCorrConvenios")
 			 * .setLong("idCorrConvenios", tbConvenioRecibosCargos.getIdConvenio())
 			 * .uniqueResult(); if(tbConvenioQueCuotaEntroFraccionamiento == null) { throw
 			 * new

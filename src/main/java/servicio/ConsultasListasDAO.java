@@ -266,7 +266,14 @@ public class ConsultasListasDAO implements ConsultasListasDAOLocal {
     public List<TbRecaudador> obtenerRecaudadores(Session s) throws Exception {
         List<TbRecaudador> lista = null;
         try {
-            lista = s.createQuery("from TbRecaudador r where r.flagHabilitado = ?").setParameter(0, Boolean.TRUE).list();
+          
+          String hql = """
+             from TbRecaudador r 
+             where r.flagHabilitado = :param01""";
+          
+            lista = s.createQuery(hql, TbRecaudador.class)
+                .setParameter("param01", Boolean.TRUE)
+                .list();
         } catch (Exception he) {
             verlog.warn("obtenerRecaudadores --- ", he);
             throw he;
@@ -278,7 +285,14 @@ public class ConsultasListasDAO implements ConsultasListasDAOLocal {
     public List<TbSuministroSubsidiado> obtenerSuministrosSubsidiados(Session s) throws Exception {
         List<TbSuministroSubsidiado> lista = null;
         try {
-            lista = s.createQuery("FROM TbSuministroSubsidiado t WHERE t.subsidioVigente = ?").setParameter(0, Boolean.TRUE).list();
+          
+          String hql = """
+                  FROM TbSuministroSubsidiado t 
+                  WHERE t.subsidioVigente = :param01""";
+          
+            lista = s.createQuery(hql, TbSuministroSubsidiado.class)
+                .setParameter("param01", Boolean.TRUE)
+                .list();
         } catch (Exception he) {
             verlog.warn("obtenerSuministrosSubsidiados --- ", he);
             throw he;

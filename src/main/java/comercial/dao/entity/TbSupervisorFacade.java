@@ -1,7 +1,3 @@
-/*
- * To change this template, choose Tools | Templates
- * and open the template in the editor.
- */
 package comercial.dao.entity;
 
 import comercial.entity.TbSupervisor;
@@ -22,15 +18,11 @@ public class TbSupervisorFacade extends AbstractFacade<TbSupervisor> implements 
 
     @Override
     public TbSupervisor buscar(Session s, String dniUsuario) throws RuntimeException {
-        TbSupervisor supervisor = null;
-        supervisor = (TbSupervisor) s.createQuery("from TbSupervisor as o where o.dniSupervisor=?").setParameter(0, dniUsuario).uniqueResult();
-        return supervisor;
+        return s.createQuery("from TbSupervisor as o where o.dniSupervisor = :dniUsuario", TbSupervisor.class).setParameter("dniUsuario", dniUsuario).uniqueResult();
     }
 
     @Override
     public List<TbSupervisor> buscarPorOficina(Session s, long idOficina) {
-        List<TbSupervisor> lista = null;
-        lista = s.createQuery("from TbSupervisor as o where o.tbOficinaRecaudacion.idCorrOficinaRecaudacion=?").setParameter(0, idOficina).list();
-        return lista;
+        return s.createQuery("from TbSupervisor as o where o.tbOficinaRecaudacion.idCorrOficinaRecaudacion = :idOficina", TbSupervisor.class).setParameter("idOficina", idOficina).list();
     }
 }

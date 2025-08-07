@@ -109,7 +109,7 @@ public class AdministrarServiceBusiness implements AdministrarServiceBusinessLoc
 	    Session sesion = null;
 	    try{
 	        sesion = Sesion.getSesionComercialService();
-	        listaService = sesion.getNamedQuery("TbService.findByFlagHabilitado").setParameter("flagHabilitado", Boolean.TRUE).list();
+	        listaService = sesion.createNamedQuery("TbService.findByFlagHabilitado").setParameter("flagHabilitado", Boolean.TRUE).list();
 	    }finally{
 	        Sesion.cerrarSession(sesion);
 	    }
@@ -127,7 +127,7 @@ public class AdministrarServiceBusiness implements AdministrarServiceBusinessLoc
 	    Set<Entry<Long, Integer>> entrySet = null;
 	    try{
 	        sesion = Sesion.getSesionComercialService();            
-	        tbService = (TbService)sesion.getNamedQuery("TbService.findByIdCorrTbService")
+	        tbService = (TbService)sesion.createNamedQuery("TbService.findByIdCorrTbService")
 	        .setParameter("idCorrTbService", idService).uniqueResult();
 			if(tbService == null){
 			    throw new ExceptionComercial("SERVICE NO ENCONTRADA");

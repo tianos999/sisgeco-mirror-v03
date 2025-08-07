@@ -14,10 +14,12 @@ public class TbViaFacade extends AbstractFacade<TbVia> implements TbViaFacadeLoc
 
   @Override
   public List<TbVia> findAllByRegCod(Session s, int provcod, int distcod) throws Exception {
-    List<TbVia> lista;
-    lista = s.createQuery(
-        "FROM TbVia t WHERE t.tbDistrito.tbDistritoPK.idProvincia =? and t.tbDistrito.tbDistritoPK.idDistrito= ?",
-        TbVia.class).setParameter(0, provcod).setParameter(1, distcod).list();
-    return lista;
+    
+    String hql = """
+      FROM TbVia t 
+      WHERE t.tbDistrito.tbDistritoPK.idProvincia = :provcod 
+      and t.tbDistrito.tbDistritoPK.idDistrito = :distcod""";
+    
+    return s.createQuery(hql, TbVia.class).setParameter("provcod", provcod).setParameter("distcod", distcod).list();
   }
 }

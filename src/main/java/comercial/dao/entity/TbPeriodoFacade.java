@@ -49,17 +49,16 @@ public class TbPeriodoFacade extends AbstractFacade<TbPeriodo> implements TbPeri
         
         String hql = """
     		from TbPeriodo as o 
-    		where o.tbPeriodoPK.idPeriodoAnio=? 
-    		and o.tbPeriodoPK.idPeriodoMes=? 
-    		and o.flagCerrado=? 
+    		where o.tbPeriodoPK.idPeriodoAnio = :anio 
+    		and o.tbPeriodoPK.idPeriodoMes = :mes 
+    		and o.flagCerrado = .param01 
     		order by o.tbPeriodoPK.idPeriodoAnio desc,o.tbPeriodoPK.idPeriodoMes desc 
-    		limit 1
-    		""";
+    		limit 1""";
 
         Query<TbPeriodo> query = s.createQuery(hql, TbPeriodo.class)
-    		.setParameter(0, anio)
-    		.setParameter(1, mes)
-    		.setParameter(2, false)
+    		.setParameter("anio", anio)
+    		.setParameter("mes", mes)
+    		.setParameter("param01", false)
     		.setMaxResults(1);
         
         tbPeriodo = query.uniqueResult();

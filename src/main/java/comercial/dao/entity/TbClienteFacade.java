@@ -14,7 +14,7 @@ public class TbClienteFacade extends AbstractFacade<TbCliente> implements TbClie
 
     @Override
     public List<TbCliente> findAllByRegCod(Session s,String idCliente) throws Exception {
-        return s.createQuery("from TbCliente as o where o.tbClientePK.idCliente =?", TbCliente.class)
-            .setParameter(0, idCliente).getResultList();
+        return s.createQuery("from TbCliente as o where o.tbClientePK.idCliente = :idCliente", TbCliente.class)
+            .setParameter("idCliente", idCliente).getResultList();
     }
 }

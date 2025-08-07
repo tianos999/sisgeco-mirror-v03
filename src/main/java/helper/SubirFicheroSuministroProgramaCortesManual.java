@@ -1,12 +1,8 @@
-/*
- * To change this license header, choose License Headers in Project Properties.
- * To change this template file, choose Tools | Templates
- * and open the template in the editor.
- */
 package helper;
 
 import java.io.Serializable;
 import org.apache.commons.fileupload.FileItem;
+import org.springframework.stereotype.Component;
 import org.springframework.web.multipart.MultipartFile;
 
 import pojo.SuministrosAptosProgramaCortesArchivo;
@@ -16,6 +12,7 @@ import pojo.SuministrosProgramaCortesRechazo;
  *
  * @author jacostap
  */
+@Component
 public class SubirFicheroSuministroProgramaCortesManual implements Serializable{
 
     private MultipartFile archivoSubirFicheroProgramaCortesManual;

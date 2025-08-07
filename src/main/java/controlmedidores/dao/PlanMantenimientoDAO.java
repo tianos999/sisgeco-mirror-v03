@@ -62,7 +62,7 @@ public class PlanMantenimientoDAO implements PlanMantenimientoDAOLocal {
             TbPlanMantenimiento plan = new TbPlanMantenimiento();
             for(int i=0;i<listProvincias.length;i++){
                 if(cantidad>cantSuma){
-                    Query q = session.getNamedQuery("TableBeanBinding_Detalle_PlanMantenimientoPreventivo.getDetalle")
+                    Query q = session.createNamedQuery("TableBeanBinding_Detalle_PlanMantenimientoPreventivo.getDetalle")
                 		.setParameter(0, 1)
                 		.setParameter(1, listProvincias[i])
                 		.setParameter(2, listDistritos[i])
@@ -203,7 +203,7 @@ public class PlanMantenimientoDAO implements PlanMantenimientoDAOLocal {
             if(cantidad>0){
                 for(int i=0;i<listProvincias.length;i++){
                 	
-                    Query q = session.getNamedQuery("TableBeanBinding_Detalle_PlanMantenimientoCorrectivo.getDetalle")
+                    Query q = session.createNamedQuery("TableBeanBinding_Detalle_PlanMantenimientoCorrectivo.getDetalle")
                 		.setParameter(0, listProvincias[i])
                 		.setParameter(1, listDistritos[i])
                 		.setParameter(2, cod_cate)

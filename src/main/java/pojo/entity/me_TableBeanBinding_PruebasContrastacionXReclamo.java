@@ -12,7 +12,7 @@ import jakarta.persistence.SqlResultSetMapping;
 @Entity
 @NamedNativeQuery(
     name = "me_TableBeanBinding_PruebasContrastacionXReclamo.getPruebaContrastacionXReclamo",
-    query = "select * from sp_cmed_rep_pruebas_contrastacion_aniomes_x_reclamo(?,?,?,?);",
+    query = "select * from sp_cmed_rep_pruebas_contrastacion_aniomes_x_reclamo(:ANIO,:MES,:ANIO_FINAL,:MES_FINAL);",
     resultSetMapping = "mappingMedicionPruebasContrastacionXReclamo")
 @SqlResultSetMapping(name = "mappingMedicionPruebasContrastacionXReclamo",
     entities = {@EntityResult(entityClass = me_TableBeanBinding_PruebasContrastacionXReclamo.class,

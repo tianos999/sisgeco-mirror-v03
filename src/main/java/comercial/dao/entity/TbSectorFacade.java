@@ -1,8 +1,3 @@
-/*
- * To change this template, choose Tools | Templates
- * and open the template in the editor.
- */
-
 package comercial.dao.entity;
 
 import comercial.entity.TbSectorComercial;
@@ -20,8 +15,17 @@ public class TbSectorFacade extends AbstractFacade<TbSectorComercial> implements
     public List<TbSectorComercial> findAllByRegCod(Session s, int regcod,int zoncod ) throws Exception{
         List<TbSectorComercial> lista = null;
         try {
-            lista=s.createQuery("from TbSectorComercial as o where o.tbSectorComercialPK.idProvincia =? and o.tbSectorComercialPK.idDistrito =?").setParameter(0, regcod).setParameter(1, zoncod).list();            
-        } catch (RuntimeException e) {            
+          
+          String hql = """
+            from TbSectorComercial as o 
+            where o.tbSectorComercialPK.idProvincia = :regcod 
+            and o.tbSectorComercialPK.idDistrito = :zoncod""";
+          
+            lista = s.createQuery(hql, TbSectorComercial.class)
+                .setParameter("regcod", regcod)
+                .setParameter("zoncod", zoncod)
+                .list();
+        } catch (RuntimeException e) {
             throw e;
         }
         

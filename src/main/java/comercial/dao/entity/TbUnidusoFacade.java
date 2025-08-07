@@ -2,7 +2,6 @@ package comercial.dao.entity;
 
 import comercial.entity.TbUnidadUso;
 import java.util.List;
-import org.hibernate.FetchMode;
 import org.hibernate.Session;
 import org.hibernate.Transaction;
 import org.springframework.stereotype.Repository;
@@ -18,8 +17,8 @@ public class TbUnidusoFacade extends AbstractFacade<TbUnidadUso> implements TbUn
     public List<TbUnidadUso> findUnidUsobyNumInscri(Session s, Long numInscrip )throws Exception {
          List<TbUnidadUso> lista = null;
         try {
-            lista=s.createQuery("from TbUnidadUso as o where o.tbSuministro.numInscripcion=?")
-        		.setParameter(0, numInscrip)
+            lista=s.createQuery("from TbUnidadUso as o where o.tbSuministro.numInscripcion = :numInscrip", TbUnidadUso.class)
+        		.setParameter("numInscrip", numInscrip)
         		.list();
         } catch (Exception e) {
             throw e;
@@ -34,13 +33,13 @@ public class TbUnidusoFacade extends AbstractFacade<TbUnidadUso> implements TbUn
         	
         	String hql = """
     			from TbUnidadUso as o 
-    			where o.tbUnidadUsoPK.numInscripcion=? 
-    			and o.tbUnidadUsoPK.numUnidadUso=?
+    			where o.tbUnidadUsoPK.numInscripcion = :numInscrip 
+    			and o.tbUnidadUsoPK.numUnidadUso = :numUnidad
     			""";
         	
-            tbUnidadUso=(TbUnidadUso)s.createQuery(hql)
-        		.setParameter(0, numInscrip)
-        		.setParameter(1, numUnidad)
+            tbUnidadUso = s.createQuery(hql, TbUnidadUso.class)
+        		.setParameter("numInscrip", numInscrip)
+        		.setParameter("numUnidad", numUnidad)
         		.uniqueResult();
             
         } catch (Exception e) {

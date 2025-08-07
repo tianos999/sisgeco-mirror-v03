@@ -3366,7 +3366,7 @@ public class AdministrarPagos implements AdministrarPagosLocal {
 
 	@Override
 	public List<RegistroBanco> obtenerRegistrosArchivoBanco(Session s) throws Exception {
-		List<RegistroBanco> lista = s.getNamedQuery("RegistroBanco.getRegistrosBanco").list();
+		List<RegistroBanco> lista = s.createNamedQuery("RegistroBanco.getRegistrosBanco").list();
 		return lista;
 	}
 

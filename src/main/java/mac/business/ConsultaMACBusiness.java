@@ -631,7 +631,7 @@ public class ConsultaMACBusiness implements ConsultaMACBusinessLocal {
         servicioAgua.setIdTipoServicioT(Parametro.IdTipoServicioT_AGUA.getVal());
         TbSolicitudServiciosSolicitados tbSolicitudServiciosSolicitados =
             (TbSolicitudServiciosSolicitados) s
-                .getNamedQuery("TbSolicitudServiciosSolicitados.findByNumSolicitudAndNumServicio")
+                .createNamedQuery("TbSolicitudServiciosSolicitados.findByNumSolicitudAndNumServicio")
                 .setParameter("numSolicitud", tbSolicitudServicio.getNumSolicitud())
                 .setParameter("numServicio",
                     Parametro.SERVICIO_ReaperturaConexionesNuevosClientes.getInt())
@@ -657,7 +657,7 @@ public class ConsultaMACBusiness implements ConsultaMACBusinessLocal {
         servicioAlcantarillado.setIdTipoServicioT(Parametro.IdTipoServicioT_DESAGUE.getVal());
         TbSolicitudServiciosSolicitados tbSolicitudServiciosSolicitados =
             (TbSolicitudServiciosSolicitados) s
-                .getNamedQuery("TbSolicitudServiciosSolicitados.findByNumSolicitudAndNumServicio")
+                .createNamedQuery("TbSolicitudServiciosSolicitados.findByNumSolicitudAndNumServicio")
                 .setParameter("numSolicitud", tbSolicitudServicio.getNumSolicitud())
                 .setParameter("numServicio",
                     Parametro.SERVICIO_ReaperturaConexionesNuevosClientes.getInt())
@@ -2125,7 +2125,7 @@ public class ConsultaMACBusiness implements ConsultaMACBusinessLocal {
     try {
       s = Sesion.getSesionComercial();
       TbCuentaCorrienteDetalle rpta = (TbCuentaCorrienteDetalle) s
-          .getNamedQuery("TbCuentaCorrienteDetalle.findByIdCorrTbCuentaCorrienteDetalle")
+          .createNamedQuery("TbCuentaCorrienteDetalle.findByIdCorrTbCuentaCorrienteDetalle")
           .setParameter("idCorrTbCuentaCorrienteDetalle", correlativo).uniqueResult();
       if (rpta.getTbReciboFacturacion() != null) {
         TbReciboFacturacion rf = rpta.getTbReciboFacturacion();

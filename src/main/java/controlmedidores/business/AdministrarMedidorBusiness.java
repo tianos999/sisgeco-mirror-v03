@@ -468,10 +468,11 @@ public class AdministrarMedidorBusiness implements AdministrarMedidorBusinessLoc
             tx = session.beginTransaction();
             tx.begin();
             session.persist(tbDetalleClienteMedidor);
-            Query q = session.createQuery("FROM TbConexionAgua where numInscripcion=? ")
-        		.setParameter(0, tbDetalleClienteMedidor.getNumInscripcion());
+            Query<TbConexionAgua> q = session.createQuery("FROM TbConexionAgua where numInscripcion = :numInscripcion", TbConexionAgua.class)
+        		.setParameter("numInscripcion", tbDetalleClienteMedidor.getNumInscripcion());
             
-            TbConexionAgua tbConexionAgua = (TbConexionAgua) q.uniqueResult();
+            TbConexionAgua tbConexionAgua = q.uniqueResult();
+            
             if (tbConexionAgua != null) {
                 tbConexionAgua.setIdUbicacionCajaAguaT(tbDetalleClienteMedidor.getIdUbicacionMedidorT());
                 tbConexionAgua.setIdMaterialConaguaT(tbDetalleClienteMedidor.getIdTipoCajaT());
@@ -751,7 +752,7 @@ public class AdministrarMedidorBusiness implements AdministrarMedidorBusinessLoc
             tbMedidor.setIdEstadoMedidorT(Parametro.IdEstadoMedidorT_DESCARTADO.getVal());            
             session.merge(tbMedidor);
             session.flush();
-            TbPruebaContrastacion tbPruebaContrastacion = (TbPruebaContrastacion)session.getNamedQuery("TbPruebaContrastacion.findUltimPruebaContrastacionByTbMovimientoMedidor")
+            TbPruebaContrastacion tbPruebaContrastacion = (TbPruebaContrastacion)session.createNamedQuery("TbPruebaContrastacion.findUltimPruebaContrastacionByTbMovimientoMedidor")
 	            .setParameter("numMovimiento", tbMedidoresInoperativos.getNumMovimiento())
 	            .setMaxResults(1)
 	            .uniqueResult();
@@ -867,10 +868,12 @@ public class AdministrarMedidorBusiness implements AdministrarMedidorBusinessLoc
         String idTipoLectura = null;
         ban = administrarMedidorDAOLocal.registrarTbDetalleClienteMedidor_sp(session, tbDetalleClienteMedidor);
         if (ban.equalsIgnoreCase("bien")) {
-            Query q = session.createQuery("FROM TbConexionAgua where numInscripcion=? ")
-        		.setParameter(0, tbDetalleClienteMedidor.getNumInscripcion());
+          
+            Query<TbConexionAgua> q = session.createQuery("FROM TbConexionAgua where numInscripcion = :numInscripcion", TbConexionAgua.class)
+        		.setParameter("numInscripcion", tbDetalleClienteMedidor.getNumInscripcion());
             
-            TbConexionAgua tbConexionAgua = (TbConexionAgua) q.uniqueResult();
+            TbConexionAgua tbConexionAgua = q.uniqueResult();
+            
             if (tbConexionAgua != null) {
                 if(tbDetalleClienteMedidor.getIdUbicacionMedidorT()!= null && tbDetalleClienteMedidor.getIdUbicacionMedidorT().length()>0){
                     tbConexionAgua.setIdUbicacionCajaAguaT(tbDetalleClienteMedidor.getIdUbicacionMedidorT());
@@ -1109,10 +1112,10 @@ public class AdministrarMedidorBusiness implements AdministrarMedidorBusinessLoc
             tx = session.beginTransaction();
             tx.begin();
             session.merge(tbDetalleClienteMedidor);
-            Query q = session.createQuery("FROM TbConexionAgua where numInscripcion=? ")
-        		.setParameter(0, tbDetalleClienteMedidor.getNumInscripcion());
+            Query<TbConexionAgua> q = session.createQuery("FROM TbConexionAgua where numInscripcion = numInscripcion", TbConexionAgua.class)
+        		.setParameter("numInscripcion", tbDetalleClienteMedidor.getNumInscripcion());
             
-            TbConexionAgua tbConexionAgua = (TbConexionAgua) q.uniqueResult();
+            TbConexionAgua tbConexionAgua = q.uniqueResult();
             if (tbConexionAgua != null) {
                 tbConexionAgua.setIdUbicacionCajaAguaT(tbDetalleClienteMedidor.getIdUbicacionMedidorT());
                 tbConexionAgua.setIdMaterialCajaAguaT(tbDetalleClienteMedidor.getIdTipoCajaT());
@@ -1156,7 +1159,7 @@ public class AdministrarMedidorBusiness implements AdministrarMedidorBusinessLoc
     private void descartarRetirarDefinitivoMedidorDesdePruebaContrastacion(TbPruebaContrastacion tbPruebaContrastacion,Session session) throws Exception{
         TbMedidoresInoperativos   tbMedidoresInoperativos = null;
         TbMovimientoMedidor tbMovimientoMedidor = tbPruebaContrastacion.getTbMovimientoMedidor();
-        TbMedidor tbMedidor = (TbMedidor)session.getNamedQuery("TbMedidor.findByIdMedidor")
+        TbMedidor tbMedidor = (TbMedidor)session.createNamedQuery("TbMedidor.findByIdMedidor")
     		.setParameter("idMedidor", tbPruebaContrastacion.getIdMedidor())
     		.uniqueResult();
         
@@ -1179,14 +1182,14 @@ public class AdministrarMedidorBusiness implements AdministrarMedidorBusinessLoc
         if(tbPruebaContrastacion.getNumInscrip() != null){
             TbDetalleClienteMedidorHistorico tbDetalleClienteMedidorHistoricoUltimo = null;
             TbDetalleClienteMedidorHistorico tbDetalleClienteMedidorHistorico = null;
-            tbDetalleClienteMedidorHistoricoUltimo = (TbDetalleClienteMedidorHistorico)session.getNamedQuery("TbDetalleClienteMedidorHistorico.findUltMovimientoByIdMedidor")
+            tbDetalleClienteMedidorHistoricoUltimo = (TbDetalleClienteMedidorHistorico)session.createNamedQuery("TbDetalleClienteMedidorHistorico.findUltMovimientoByIdMedidor")
                     .setParameter("idMedidor", tbMedidor.getIdMedidor())
                     .setMaxResults(1).uniqueResult();
             if(tbDetalleClienteMedidorHistoricoUltimo != null){
                 tbDetalleClienteMedidorHistorico = new TbDetalleClienteMedidorHistorico();
                 tbDetalleClienteMedidorHistorico.setLecturaInicial(tbDetalleClienteMedidorHistoricoUltimo.getLecturaInicial());
                 tbDetalleClienteMedidorHistorico.setIdMedidor(tbMedidor.getIdMedidor());
-                TbSuministro sum_obj = (TbSuministro)session.getNamedQuery("TbSuministro.findByNumInscripcion").setParameter("numInscripcion", tbPruebaContrastacion.getNumInscrip()).uniqueResult();
+                TbSuministro sum_obj = (TbSuministro)session.createNamedQuery("TbSuministro.findByNumInscripcion").setParameter("numInscripcion", tbPruebaContrastacion.getNumInscrip()).uniqueResult();
                 tbDetalleClienteMedidorHistorico.setNumInscripcion(sum_obj.getNumInscripcion());
                 tbDetalleClienteMedidorHistorico.setIdDistrito(sum_obj.getIdDistrito());
                 tbDetalleClienteMedidorHistorico.setIdProvincia(sum_obj.getIdProvincia());
@@ -1217,14 +1220,14 @@ public class AdministrarMedidorBusiness implements AdministrarMedidorBusinessLoc
             String medidor = tbPruebaContrastacion.getIdMedidor();
             TbDetalleClienteMedidorHistorico tbDetalleClienteMedidorHistoricoUltimo = null;
             TbDetalleClienteMedidorHistorico tbDetalleClienteMedidorHistorico = null;
-            tbDetalleClienteMedidorHistoricoUltimo = (TbDetalleClienteMedidorHistorico)session.getNamedQuery("TbDetalleClienteMedidorHistorico.findUltMovimientoByIdMedidor")
+            tbDetalleClienteMedidorHistoricoUltimo = (TbDetalleClienteMedidorHistorico)session.createNamedQuery("TbDetalleClienteMedidorHistorico.findUltMovimientoByIdMedidor")
                     .setParameter("idMedidor", medidor)
                     .setMaxResults(1).uniqueResult();
             if(tbDetalleClienteMedidorHistoricoUltimo != null){
                 tbDetalleClienteMedidorHistorico = new TbDetalleClienteMedidorHistorico();
                 tbDetalleClienteMedidorHistorico.setLecturaInicial(tbDetalleClienteMedidorHistoricoUltimo.getLecturaInicial());
                 tbDetalleClienteMedidorHistorico.setIdMedidor(medidor);
-                TbSuministro sum_obj = (TbSuministro)session.getNamedQuery("TbSuministro.findByNumInscripcion").setParameter("numInscripcion", tbPruebaContrastacion.getNumInscrip()).uniqueResult();
+                TbSuministro sum_obj = (TbSuministro)session.createNamedQuery("TbSuministro.findByNumInscripcion").setParameter("numInscripcion", tbPruebaContrastacion.getNumInscrip()).uniqueResult();
                 tbDetalleClienteMedidorHistorico.setNumInscripcion(sum_obj.getNumInscripcion());
                 tbDetalleClienteMedidorHistorico.setIdDistrito(sum_obj.getIdDistrito());
                 tbDetalleClienteMedidorHistorico.setIdProvincia(sum_obj.getIdProvincia());
@@ -1306,7 +1309,7 @@ public class AdministrarMedidorBusiness implements AdministrarMedidorBusinessLoc
     private void asignarPruebaContrastacionToTbMedidorEnvioLaboratorio(TbPruebaContrastacion tbPruebaContrastacion, Session session){
         if(session != null){
             TbMedidorEnvioLaboratorio tbMedidorEnvioLaboratorio = null;
-            tbMedidorEnvioLaboratorio = (TbMedidorEnvioLaboratorio)session.getNamedQuery("TbMedidorEnvioLaboratorio.findUltEnvioByTbMedidor")
+            tbMedidorEnvioLaboratorio = (TbMedidorEnvioLaboratorio)session.createNamedQuery("TbMedidorEnvioLaboratorio.findUltEnvioByTbMedidor")
                     .setParameter("idMedidor", tbPruebaContrastacion.getIdMedidor())
                     .setMaxResults(1).uniqueResult();
             if(tbMedidorEnvioLaboratorio != null && tbMedidorEnvioLaboratorio.getTbPruebaContrastacion() == null){
@@ -1399,7 +1402,7 @@ public class AdministrarMedidorBusiness implements AdministrarMedidorBusinessLoc
         try{
             if(datosEnvioMedidorLaboratorio != null){
                 session = Sesion.getSesionComercial();
-                TbMedidor tbMedidor = (TbMedidor)session.getNamedQuery("TbMedidor.findByIdMedidor")
+                TbMedidor tbMedidor = (TbMedidor)session.createNamedQuery("TbMedidor.findByIdMedidor")
             		.setParameter("idMedidor", datosEnvioMedidorLaboratorio.getIdMedidor())
             		.uniqueResult();
                 
@@ -1457,7 +1460,7 @@ public class AdministrarMedidorBusiness implements AdministrarMedidorBusinessLoc
     private void registrarComportamientoComercialEliminacionMovimientoMedidor(Session s, TbDetalleClienteMedidorHistorico tbDetalleClienteMedidor) {
         // REGISTRANDO COMPORTAMIENTO COMERCIAL
         TbSuministro tbSuministro = null;
-        tbSuministro = (TbSuministro)s.getNamedQuery("TbSuministro.findByNumInscripcion")
+        tbSuministro = (TbSuministro)s.createNamedQuery("TbSuministro.findByNumInscripcion")
                 .setParameter("numInscripcion", tbDetalleClienteMedidor.getNumInscripcion())
                 .uniqueResult();
         if(tbSuministro==null){
@@ -1532,12 +1535,13 @@ public class AdministrarMedidorBusiness implements AdministrarMedidorBusinessLoc
         try{
             s = Sesion.getSesionComercial();
             verlog.info("filtro "+idFiltro + idProvincia + idDistrito + idSector + idCategoria);
-            lista = s.getNamedQuery("BeanGestionMedidoresDetalle.getDetalleGestionMedidores")
-	    		.setParameter(0, idFiltro)
-	    		.setParameter(1, idProvincia)
-	            .setParameter(2, idDistrito)
-	            .setParameter(3, idSector)
-	            .setParameter(4, idCategoria)
+            
+            lista = s.createNamedQuery("BeanGestionMedidoresDetalle.getDetalleGestionMedidores", BeanGestionMedidoresDetalle.class)
+	    		.setParameter("idFiltro", idFiltro)
+	    		.setParameter("idProvincia", idProvincia)
+	            .setParameter("idDistrito", idDistrito)
+	            .setParameter("idSector", idSector)
+	            .setParameter("idCategoria", idCategoria)
 	            .list();
         } finally {
             Sesion.cerrarSession(s);

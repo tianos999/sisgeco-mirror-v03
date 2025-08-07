@@ -26,8 +26,14 @@ public class TbSeguimientoIncidenciaFacade extends AbstractFacade<TbSeguimientoI
     public List<TbSeguimientoIncidencia> getAccionesPorIncidencia(Session s, Long numIncidencia) throws Exception {
         List<TbSeguimientoIncidencia> lista = null;
         try {
-            Query<TbSeguimientoIncidencia> consulta = s.createQuery("FROM TbSeguimientoIncidencia as si where si.tbIncidencia.idCorrTbIncidencia=? order by si.fechaAccionRealizada DESC", TbSeguimientoIncidencia.class)
-        		.setParameter(0, numIncidencia);
+          
+          String hql = """
+                  FROM TbSeguimientoIncidencia as si 
+                  where si.tbIncidencia.idCorrTbIncidencia = :numIncidencia 
+                  order by si.fechaAccionRealizada DESC""";
+          
+            Query<TbSeguimientoIncidencia> consulta = s.createQuery(hql, TbSeguimientoIncidencia.class)
+        		.setParameter("numIncidencia", numIncidencia);
             
             if (consulta.list() != null) {
                 lista = consulta.list();

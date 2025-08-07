@@ -27,13 +27,18 @@ public class TbCarteraDetalleFacade extends AbstractFacade<TbCarteraDetalle> imp
     @Override
     public int buscarCantidadMinimaRecibos(Session s, long idCorrCartera, long idCorrCategoria) {
         int cantidad = 0;
-        String sql = "FROM TbCarteraDetalle AS cd WHERE cd.tbCartera.idCorrCartera=? AND cd.tbCategoria.idCorrCategoria=? ORDER BY cd.nroRecibosDeuda asc";
-        Query cq = s.createQuery(sql);
-        cq.setParameter(0, idCorrCartera);
-        cq.setParameter(1, idCorrCategoria);
+        String sql = """
+            FROM TbCarteraDetalle AS cd 
+            WHERE cd.tbCartera.idCorrCartera = :idCorrCartera 
+            AND cd.tbCategoria.idCorrCategoria = :idCorrCategoria 
+            ORDER BY cd.nroRecibosDeuda asc""";
+        
+        Query<TbCarteraDetalle> cq = s.createQuery(sql, TbCarteraDetalle.class);
+        cq.setParameter("idCorrCartera", idCorrCartera);
+        cq.setParameter("idCorrCategoria", idCorrCategoria);
         cq.setMaxResults(1);
         
-        TbCarteraDetalle tbCarteraDetalle = (TbCarteraDetalle) cq.uniqueResult();
+        TbCarteraDetalle tbCarteraDetalle = cq.uniqueResult();
         if (tbCarteraDetalle == null) {
             throw new ExceptionComercial("ERROR EN CARTERA DETALLE (CARTERA " + idCorrCartera + ", CATEGORIA " + idCorrCategoria + "). NO EXISTEN DETALLES");
         }
@@ -44,13 +49,20 @@ public class TbCarteraDetalleFacade extends AbstractFacade<TbCarteraDetalle> imp
     @Override
     public TbCarteraDetalle buscar(Session s, long idCorrCartera, long idCorrCategoria, int nroRecibos) throws RuntimeException {
         TbCarteraDetalle tbCarteraDetalle = null;
-        String sql = "FROM TbCarteraDetalle AS cd WHERE cd.tbCartera.idCorrCartera=? AND cd.tbCategoria.idCorrCategoria=? AND cd.nroRecibosDeuda<=? order by cd.nroRecibosDeuda desc";
-        Query cq = s.createQuery(sql);
-        cq.setParameter(0, idCorrCartera);
-        cq.setParameter(1, idCorrCategoria);
-        cq.setParameter(2, nroRecibos);
+        
+        String sql = """
+            FROM TbCarteraDetalle AS cd 
+            WHERE cd.tbCartera.idCorrCartera = :idCorrCartera 
+            AND cd.tbCategoria.idCorrCategoria = :idCorrCategoria 
+            AND cd.nroRecibosDeuda <= :nroRecibos 
+            order by cd.nroRecibosDeuda desc""";
+        
+        Query<TbCarteraDetalle> cq = s.createQuery(sql, TbCarteraDetalle.class);
+        cq.setParameter("idCorrCartera", idCorrCartera);
+        cq.setParameter("idCorrCategoria", idCorrCategoria);
+        cq.setParameter("nroRecibos", nroRecibos);
         cq.setMaxResults(1);
-        tbCarteraDetalle = (TbCarteraDetalle) cq.uniqueResult();
+        tbCarteraDetalle = cq.uniqueResult();
         return tbCarteraDetalle;
     }
 

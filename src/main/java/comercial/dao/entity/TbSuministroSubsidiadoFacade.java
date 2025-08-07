@@ -1,8 +1,3 @@
-/*
- * To change this license header, choose License Headers in Project Properties.
- * To change this template file, choose Tools | Templates
- * and open the template in the editor.
- */
 package comercial.dao.entity;
 
 import comercial.entity.TbSuministroSubsidiado;
@@ -23,9 +18,14 @@ public class TbSuministroSubsidiadoFacade extends AbstractFacade<TbSuministroSub
     
     @Override
     public TbSuministroSubsidiado buscar(Session s,Long idCorrSuministroSubsidiado) throws RuntimeException {
-        TbSuministroSubsidiado tbSuministroSubsidiado = null;
-        tbSuministroSubsidiado = (TbSuministroSubsidiado) s.createQuery("from tb_suministro_subsidiado as ss where s.id_corr_suministro_subsidiado=?").setParameter(0, idCorrSuministroSubsidiado).uniqueResult();
-        return tbSuministroSubsidiado;
+        
+      String hql = """
+        from tb_suministro_subsidiado as ss 
+        where s.id_corr_suministro_subsidiado = :idCorrSuministroSubsidiado""";
+      
+      return s.createQuery(hql, TbSuministroSubsidiado.class)
+          .setParameter("idCorrSuministroSubsidiado", idCorrSuministroSubsidiado)
+          .uniqueResult();
     }
     
 }

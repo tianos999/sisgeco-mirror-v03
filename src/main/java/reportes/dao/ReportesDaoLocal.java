@@ -178,7 +178,7 @@ public class ReportesDaoLocal implements ReportesDao {
 		try {
 			session = Sesion.getSesionReporte();
 			toTicket = new TO_Ticket();
-			// tbRecaudacionDiariaTicket=(TableBeanBinding_Recaudacion_Diaria_Ticket)session.getNamedQuery("TableBeanBinding_Recaudacion_Diaria_Ticket.recaudacionDiariaTicket").setLong(0,idRecaudacionDiaria).uniqueResult();
+			// tbRecaudacionDiariaTicket=(TableBeanBinding_Recaudacion_Diaria_Ticket)session.createNamedQuery("TableBeanBinding_Recaudacion_Diaria_Ticket.recaudacionDiariaTicket").setLong(0,idRecaudacionDiaria).uniqueResult();
 			// tbRecaudacionDiariaTicket =
 			// (TbRecaudacionDiaria)session.get(TbRecaudacionDiaria.class,
 			// idRecaudacionDiaria);

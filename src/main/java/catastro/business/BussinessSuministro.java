@@ -1546,7 +1546,7 @@ public class BussinessSuministro implements BussinessSuministroLocal {
         if (objUnidUso.getString("volAsig") != null
             && objUnidUso.getString("volAsig").trim().length() > 0) {
           TbAmbitoTarifarioCategoriaVolumenesAsignados tbAmbitoTarifarioCategoriaVolumenesAsignados =
-              (TbAmbitoTarifarioCategoriaVolumenesAsignados) s.getNamedQuery(
+              (TbAmbitoTarifarioCategoriaVolumenesAsignados) s.createNamedQuery(
                   "TbAmbitoTarifarioCategoriaVolumenesAsignados.findByIdCorrCategoriaVolumenAsignado")
                   .setParameter("idCorrCategoriaVolumenAsignado", objUnidUso.getLong("volAsig"))
                   .uniqueResult();
@@ -3518,7 +3518,7 @@ public class BussinessSuministro implements BussinessSuministroLocal {
       }
       TbContratoSuministroPendiente tbContratoSuministroPendiente =
           (TbContratoSuministroPendiente) s
-              .getNamedQuery("TbContratoSuministroPendiente.findByNumInscripcion")
+              .createNamedQuery("TbContratoSuministroPendiente.findByNumInscripcion")
               .setParameter("numInscripcion", tbSuministro.getNumInscripcion()).uniqueResult();
       if (tbContratoSuministroPendiente != null
           && Boolean.TRUE == !tbContratoSuministroPendiente.getTbOficioRpta().getFlagAnulado()) {
@@ -5207,7 +5207,7 @@ public class BussinessSuministro implements BussinessSuministroLocal {
     TbSuministro tbSuministro = null;
     try {
       s = Sesion.getSesionComercial();
-      tbSuministro = (TbSuministro) s.getNamedQuery("TbSuministro.findByNumInscripcion")
+      tbSuministro = (TbSuministro) s.createNamedQuery("TbSuministro.findByNumInscripcion")
           .setParameter("numInscripcion", numInscripcion).uniqueResult();
       if (tbSuministro == null) {
         throw new ExceptionAdministrarSuministro("SUMINISTRO NO ENCONTRADO");
@@ -6521,7 +6521,7 @@ public class BussinessSuministro implements BussinessSuministroLocal {
     BigDecimal factorAjusteDqo = new BigDecimal("0.00");
     BigDecimal factorAjusteSst = new BigDecimal("0.00");
     BigDecimal factorAjusteAyg = new BigDecimal("0.00");
-    listaRangosDesagueIndustrial = s.getNamedQuery("TbDesagueIndustrialRangos.findAll").list();
+    listaRangosDesagueIndustrial = s.createNamedQuery("TbDesagueIndustrialRangos.findAll").list();
     TO_Factor_ajuste tO_Factor_ajuste = new TO_Factor_ajuste();
     if (listaRangosDesagueIndustrial != null && !listaRangosDesagueIndustrial.isEmpty()) {
       for (TbDesagueIndustrialRangos temp : listaRangosDesagueIndustrial) {
@@ -6962,9 +6962,9 @@ public class BussinessSuministro implements BussinessSuministroLocal {
     Session s = null;
     try {
       s = Sesion.getSesionComercial();
-      dataUsuariosEmpresa = (DataUsuariosEmpresa) s
-          .getNamedQuery("DataUsuariosEmpresa.getDataUsuariosEmpresabySuministro")
-          .setParameter(0, numSuministro).uniqueResult();
+      dataUsuariosEmpresa = s
+          .createNamedQuery("DataUsuariosEmpresa.getDataUsuariosEmpresabySuministro", DataUsuariosEmpresa.class)
+          .setParameter("numSuministro", numSuministro).uniqueResult();
     } finally {
       Sesion.cerrarSession(s);
     }
@@ -6979,9 +6979,14 @@ public class BussinessSuministro implements BussinessSuministroLocal {
     try {
       s = Sesion.getSesionComercial();
       listaDataUsuariosEmpresa =
-          s.getNamedQuery("DataUsuariosEmpresa.getDataUsuariosEmpresabyCodCatastral")
-              .setParameter(0, idProvincia).setParameter(1, idDistrito).setParameter(2, idSector)
-              .setParameter(3, idManzana).setParameter(4, lote).setParameter(5, sublote).list();
+          s.createNamedQuery("DataUsuariosEmpresa.getDataUsuariosEmpresabyCodCatastral", DataUsuariosEmpresa.class)
+              .setParameter("idProvincia", idProvincia)
+              .setParameter("idDistrito", idDistrito)
+              .setParameter("idSector", idSector)
+              .setParameter("idManzana", idManzana)
+              .setParameter("lote", lote)
+              .setParameter("sublote", sublote)
+              .list();
     } finally {
       Sesion.cerrarSession(s);
     }
@@ -7023,7 +7028,7 @@ public class BussinessSuministro implements BussinessSuministroLocal {
     try {
       s = Sesion.getSesionComercial();
       tbRecuperoDirecto =
-          (TbRecuperoDirecto) s.getNamedQuery("TbRecuperoDirecto.findByIdCorrRecuperoDirecto")
+          (TbRecuperoDirecto) s.createNamedQuery("TbRecuperoDirecto.findByIdCorrRecuperoDirecto")
               .setParameter("idCorrRecuperoDirecto", idCorrRecuperoDirecto).uniqueResult();
     } finally {
       Sesion.cerrarSession(s);
@@ -7045,7 +7050,7 @@ public class BussinessSuministro implements BussinessSuministroLocal {
             "EL MONTO A CARGAR COMO RECUPERO DEBE SER MAYOR A CERO");
       }
       TbServicio tbServicio =
-          (TbServicio) s.getNamedQuery("TbServicio.findByNumServicio")
+          (TbServicio) s.createNamedQuery("TbServicio.findByNumServicio")
               .setParameter("numServicio",
                   Parametro.SERVICIO_RecuperoExcesoConcentracionVMANoFacturado.getInt())
               .uniqueResult();
@@ -7096,7 +7101,7 @@ public class BussinessSuministro implements BussinessSuministroLocal {
       switch (paramAccion) {
         case IdTipoAccion_LevantamientoConexionAgua:
         case IdTipoAccion_LevantamientoConexionAguaVMA:
-          tbConexionAgua = (TbConexionAgua) s.getNamedQuery("TbConexionAgua.findByNumInscripcion")
+          tbConexionAgua = (TbConexionAgua) s.createNamedQuery("TbConexionAgua.findByNumInscripcion")
               .setParameter("numInscripcion", suministro.getNumInscripcion()).uniqueResult();
           if (tbConexionAgua == null) {
             throw new ExceptionAdministrarSuministro("SUMINISTRO NO TIENE CONEXIÓN DE AGUA");
@@ -7130,7 +7135,7 @@ public class BussinessSuministro implements BussinessSuministroLocal {
         case IdTipoAccion_CierreSimpleActivos:
         case IdTipoAccion_CierreMedioMetroTuberia:
         case IdTipoAccion_CierreAguaPotableConElementoDeObturacion:
-          tbConexionAgua = (TbConexionAgua) s.getNamedQuery("TbConexionAgua.findByNumInscripcion")
+          tbConexionAgua = (TbConexionAgua) s.createNamedQuery("TbConexionAgua.findByNumInscripcion")
               .setParameter("numInscripcion", suministro.getNumInscripcion()).uniqueResult();
           if (tbConexionAgua == null) {
             throw new ExceptionAdministrarSuministro("SUMINISTRO NO TIENE CONEXIÓN DE AGUA");
@@ -7191,7 +7196,7 @@ public class BussinessSuministro implements BussinessSuministroLocal {
           // Agregamos validacion de Conexion Agua Cortada
           /*
            * tbConexionAgua = (TbConexionAgua)
-           * s.getNamedQuery("TbConexionAgua.findByNumInscripcion") .setParameter("numInscripcion",
+           * s.createNamedQuery("TbConexionAgua.findByNumInscripcion") .setParameter("numInscripcion",
            * suministro.getNumInscripcion()) .uniqueResult(); if (tbConexionAgua != null) {
            * Parametro paramA =
            * Parametro.getSituacionConexion(tbConexionAgua.getIdSituacionConaguaT()); switch

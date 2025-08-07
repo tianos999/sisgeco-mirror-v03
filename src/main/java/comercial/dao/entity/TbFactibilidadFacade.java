@@ -1,7 +1,3 @@
-/*
- * To change this template, choose Tools | Templates
- * and open the template in the editor.
- */
 package comercial.dao.entity;
 
 import comercial.entity.TbFactibilidad;
@@ -24,11 +20,18 @@ public class TbFactibilidadFacade extends AbstractFacade<TbFactibilidad> impleme
     @Override
     public TbFactibilidad buscarFactiblidad(Session s, long num_solicitud) throws RuntimeException{
         TbFactibilidad factibilidad = null;
-
         List<TbFactibilidad> lista = null;
-
-        Query q = s.createQuery("from TbFactibilidad as o where o.tbSolicitudServicio.numSolicitud=? and o.flagAnulada = false").setParameter(0, num_solicitud);
+        
+        String hql = """
+                from TbFactibilidad as o 
+                where o.tbSolicitudServicio.numSolicitud = :num_solicitud 
+                and o.flagAnulada = false""";
+        
+        Query q = s.createQuery(hql, TbFactibilidad.class)
+            .setParameter("num_solicitud", num_solicitud);
+        
         lista = q.list();
+        
         if (lista.size() > 0) {
             factibilidad = lista.get(0);
         }
@@ -38,7 +41,6 @@ public class TbFactibilidadFacade extends AbstractFacade<TbFactibilidad> impleme
 
 	@Override
 	public List<TbFactibilidad> findRange(int[] range) {
-		// TODO Auto-generated method stub
 		return null;
 	}
 }

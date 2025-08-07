@@ -33,8 +33,18 @@ public class TbRecaudacionDiariaFacade extends AbstractFacade<TbRecaudacionDiari
         fi.add(Calendar.DATE, -1);
         Calendar ff = f.getCalendar();
         ff.add(Calendar.DATE, 1);
+        
         //PARA CONTEMPLAR CASO EN QUE RECAUDADOR PUEDE COBRAR EN MAS DE UNA OFICINA POR DIA
-        Long idCorrOficinaRecaudacion = (Long) (s.createQuery("select r.tbRecaudadorPK.idCorrOficinaRecaudacion from TbRecaudador r where r.tbRecaudadorPK.dniRecaudador = ?").setParameter(0, dniRecaudador).uniqueResult());
+        
+        String sql = """
+                select r.tbRecaudadorPK.idCorrOficinaRecaudacion 
+                from TbRecaudador r 
+                where r.tbRecaudadorPK.dniRecaudador = :dniRecaudador
+                """;
+        
+        Long idCorrOficinaRecaudacion = s.createQuery(sql, Long.class)
+            .setParameter("dniRecaudador", dniRecaudador)
+            .uniqueResult();
         
         String hql = """
     		from TbRecaudacionDiaria as o 
@@ -404,8 +414,14 @@ public class TbRecaudacionDiariaFacade extends AbstractFacade<TbRecaudacionDiari
     private boolean cajeroElectronicoCerroCajaSegunDiaACerrar(Session s, String dniCajero, Date diaACerrar){
         Boolean cerroCaja = Boolean.FALSE;
         TbCierreCajero ultimoCierreCajero;
-        ultimoCierreCajero = (TbCierreCajero) s.createQuery("from TbCierreCajero as o where o.dniRecaudador=? order by o.idCorrCierreOperador desc ")
-            .setParameter(0, dniCajero)
+        
+        String hql = """
+                from TbCierreCajero as o 
+                where o.dniRecaudador = :dniCajero 
+                order by o.idCorrCierreOperador desc""";
+        
+        ultimoCierreCajero = s.createQuery(hql, TbCierreCajero.class)
+            .setParameter("dniCajero", dniCajero)
             .setMaxResults(1)
             .uniqueResult();
         

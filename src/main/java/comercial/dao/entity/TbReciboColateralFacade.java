@@ -51,8 +51,8 @@ public class TbReciboColateralFacade extends AbstractFacade<TbReciboColateral> i
         List<TbReciboColateral> lista = null;
         TbReciboColateral colateral = null;
         try {
-            lista = s.createQuery("from TbReciboColateral as o where o.numSolicitud=?")
-        		.setParameter(0, numSolicitud)
+            lista = s.createQuery("from TbReciboColateral as o where o.numSolicitud = :numSolicitud", TbReciboColateral.class)
+        		.setParameter("numSolicitud", numSolicitud)
         		.list();//puede ver mas de un recibo
             
             if (lista.size() > 0) {
@@ -66,7 +66,6 @@ public class TbReciboColateralFacade extends AbstractFacade<TbReciboColateral> i
 
 	@Override
 	public List<TbReciboColateral> findRange(int[] range) {
-		// TODO Auto-generated method stub
 		return null;
 	}
 }

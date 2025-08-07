@@ -17,7 +17,7 @@ import jakarta.persistence.SqlResultSetMapping;
 @Entity
 @NamedNativeQuery(
     name = "me_TableBeanBinding_Previo_Suministros_Reapertura.getPrevioSuministrosAlDiaParaReaperturas",
-    query = "select * from sp_cob_previo_suministros_al_dia_para_reaperturas(?,?,?)",
+    query = "select * from sp_cob_previo_suministros_al_dia_para_reaperturas(:idProvincia,:idDistrito,:fechaPago)",
     resultSetMapping = "mappingMe_TableBeanBinding_Previo_Suministros_Reapertura")
 @SqlResultSetMapping(name = "mappingMe_TableBeanBinding_Previo_Suministros_Reapertura",
     entities = {@EntityResult(entityClass = me_TableBeanBinding_Previo_Suministros_Reapertura.class,

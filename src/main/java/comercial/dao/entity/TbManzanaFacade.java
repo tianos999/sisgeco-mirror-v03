@@ -20,9 +20,15 @@ public class TbManzanaFacade extends AbstractFacade<TbManzana> implements TbManz
   @Override
   public List<TbManzana> findManzanabyProviDistSector(Session s, int provincia, int distrito,
       int sector) {
-    return s.createQuery(
-            "from TbManzana as o where o.tbManzanaPK.idProvincia =? and o.tbManzanaPK.idDistrito= ? and o.tbManzanaPK.idSectorComercial= ?", TbManzana.class)
-        .setParameter(0, provincia).setParameter(1, distrito).setParameter(2, sector).getResultList();
+
+    String hql = """
+        from TbManzana as o
+        where o.tbManzanaPK.idProvincia = :provincia
+        and o.tbManzanaPK.idDistrito = :distrito
+        and o.tbManzanaPK.idSectorComercial = :sector""";
+
+    return s.createQuery(hql, TbManzana.class).setParameter("provincia", provincia)
+        .setParameter("distrito", distrito).setParameter("sector", sector).getResultList();
   }
 
 

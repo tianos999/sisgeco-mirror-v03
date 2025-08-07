@@ -216,11 +216,19 @@ public class AdministrarProgramaCortesBusiness implements AdministrarProgramaCor
     Session s = null;
     try {
       s = Sesion.getSesionComercial();
-      cantidad = s.createNativeQuery(
-              "select cast(count(*)as int) from sp_cob_obtener_reaperturas_pendientes(?,?,?,?,?)",
-              Integer.class).setParameter(0, idProvincia).setParameter(1, idDistrito)
-          .setParameter(2, idCiclo).setParameter(3, flag_inserta_accion).setParameter(4, dniUsuario)
+      
+      String sql = """
+        select cast(count(*)as int) from sp_cob_obtener_reaperturas_pendientes(
+        :idProvincia,:idDistrito,:idCiclo,:flag_inserta_accion,:dniUsuario)""";
+      
+      cantidad = s.createNativeQuery(sql, Integer.class)
+          .setParameter("idProvincia", idProvincia)
+          .setParameter("idDistrito", idDistrito)
+          .setParameter("idCiclo", idCiclo)
+          .setParameter("flag_inserta_accion", flag_inserta_accion)
+          .setParameter("dniUsuario", dniUsuario)
           .getSingleResult();
+      
       if (cantidad == 0) {
         throw new ExceptionComercial("NO HAY REAPERTURAS PENDIENTES");
       }
@@ -318,9 +326,14 @@ public class AdministrarProgramaCortesBusiness implements AdministrarProgramaCor
     List<TbProcesoJudicialSeguimiento> lista = null;
     try {
       s = Sesion.getSesionComercial();
-      lista = s.createQuery(
-              "from TbProcesoJudicialSeguimiento as o where o.tbProcesoJudicial.seCorrProcesoJudicial=? order by o.seCorrProcesoJudicialSeguimiento desc ")
-          .setParameter(0, num_proceso).list();
+      
+      String sql = """
+        from TbProcesoJudicialSeguimiento as o 
+        where o.tbProcesoJudicial.seCorrProcesoJudicial = :num_proceso 
+        order by o.seCorrProcesoJudicialSeguimiento desc""";
+      
+      lista = s.createQuery(sql, TbProcesoJudicialSeguimiento.class)
+          .setParameter("num_proceso", num_proceso).list();
 
     } catch (Exception e) {
       throw e;
@@ -358,21 +371,45 @@ public class AdministrarProgramaCortesBusiness implements AdministrarProgramaCor
       s.persist(seguimiento);
       if (seguimiento.getIdEstadoProcesoJudicialT()
           .equals(Parametro.IdEstadoProcesoJudicial_BAJA.getVal())) {
-        List<TbProcesoJudicialRecibos> lista = s.createQuery(
-                "from TbProcesoJudicialRecibos as o where o.tbProcesoJudicial.seCorrProcesoJudicial=? ")
-            .setParameter(0, procesoJudicial.getSeCorrProcesoJudicial()).list();
+        
+        String hql01 = """
+                from TbProcesoJudicialRecibos as o 
+                where o.tbProcesoJudicial.seCorrProcesoJudicial = :corrProcesoJudicial""";
+        
+        List<TbProcesoJudicialRecibos> lista = s.createQuery(hql01, TbProcesoJudicialRecibos.class)
+            .setParameter("corrProcesoJudicial", procesoJudicial.getSeCorrProcesoJudicial())
+            .list();
+        
         for (TbProcesoJudicialRecibos recibo : lista) {
-          TbReciboFacturacion reciboFacturacion = (TbReciboFacturacion) s.createQuery(
-                  "from TbReciboFacturacion as o where o.reccolSerie=? and o.reccolCodigo=? and o.reccolVerificacion=?")
-              .setParameter(0, recibo.getReccolSerie()).setParameter(1, recibo.getReccolCodigo())
-              .setParameter(2, recibo.getReccolVerificacion()).uniqueResult();
+          
+          String hql02 = """
+                  from TbReciboFacturacion as o 
+                  where o.reccolSerie = :reccolSerie 
+                  and o.reccolCodigo = :reccolCodigo 
+                  and o.reccolVerificacion = :reccolVerificacion""";
+          
+          TbReciboFacturacion reciboFacturacion = s.createQuery(hql02, TbReciboFacturacion.class)
+              .setParameter("reccolSerie", recibo.getReccolSerie())
+              .setParameter("reccolCodigo", recibo.getReccolCodigo())
+              .setParameter("reccolVerificacion", recibo.getReccolVerificacion())
+              .uniqueResult();
+          
           reciboFacturacion.setFlagJudicial(false);
           s.merge(reciboFacturacion);
           if (reciboFacturacion.getFlagAfectadoNota() == true) {
-            TbNota nota = (TbNota) s.createQuery(
-                    "from TbNota as n where n.notaSerie=? and n.notaCodigo=? and n.notaVerificacion=?")
-                .setParameter(0, recibo.getNotaSerie()).setParameter(1, recibo.getNotaCodigo())
-                .setParameter(2, recibo.getNotaVerificacion()).uniqueResult();
+            
+            String hql03 = """
+                    from TbNota as n 
+                    where n.notaSerie = :notaSerie 
+                    and n.notaCodigo = :notaCodigo 
+                    and n.notaVerificacion = :notaVerificacion""";
+            
+            TbNota nota = s.createQuery(hql03, TbNota.class)
+                .setParameter("notaSerie", recibo.getNotaSerie())
+                .setParameter("notaCodigo", recibo.getNotaCodigo())
+                .setParameter("notaVerificacion", recibo.getNotaVerificacion())
+                .uniqueResult();
+            
             nota.setFlagJudicial(false);
             s.merge(nota);
           }
@@ -446,9 +483,10 @@ public class AdministrarProgramaCortesBusiness implements AdministrarProgramaCor
     List<cob_TableBeanBinding_ConsultarRecibosDelProcesoJudicial> lista = null;
     try {
       s = Sesion.getSesionComercial();
-      lista = s.getNamedQuery(
-              "cob_TableBeanBinding_ConsultarRecibosDelProcesoJudicial.getConsultaRedibosDelProcesosJudiciales")
-          .setParameter(0, num_proceso).list();
+      lista = s.createNamedQuery(
+              "cob_TableBeanBinding_ConsultarRecibosDelProcesoJudicial.getConsultaRedibosDelProcesosJudiciales", 
+              cob_TableBeanBinding_ConsultarRecibosDelProcesoJudicial.class)
+          .setParameter("num_proceso", num_proceso).list();
 
     } catch (Exception e) {
       throw e;
@@ -718,7 +756,7 @@ public class AdministrarProgramaCortesBusiness implements AdministrarProgramaCor
       throws ExceptionAdministrarSuministro {
     TbConexionAgua tbConexionAgua = null;
     TbConexionDesague tbConexionDesague = null;
-    tbConexionAgua = (TbConexionAgua) s.getNamedQuery("TbConexionAgua.findByNumInscripcion")
+    tbConexionAgua = (TbConexionAgua) s.createNamedQuery("TbConexionAgua.findByNumInscripcion")
         .setParameter("numInscripcion", numSuministro).uniqueResult();
     if (tbConexionAgua != null) {
       String situacionConexionAgua = tbConexionAgua.getIdSituacionConaguaT();
@@ -728,7 +766,7 @@ public class AdministrarProgramaCortesBusiness implements AdministrarProgramaCor
       }
 
     }
-    tbConexionDesague = (TbConexionDesague) s.getNamedQuery(
+    tbConexionDesague = (TbConexionDesague) s.createNamedQuery(
             "TbConexionDesague.findByNumInscripcion")
         .setParameter("numInscripcion", numSuministro).uniqueResult();
     if (tbConexionDesague != null) {
@@ -1012,7 +1050,7 @@ public class AdministrarProgramaCortesBusiness implements AdministrarProgramaCor
           ErrorAvanceSuministroProgramaCortesArchivo.OPERADOR_NO_TIENE_ALCANCE_SUMINISTRO);
     }
 
-    TbConexionAgua tbConexionAgua = (TbConexionAgua) s.getNamedQuery(
+    TbConexionAgua tbConexionAgua = (TbConexionAgua) s.createNamedQuery(
             "TbConexionAgua.findByNumInscripcion")
         .setParameter("numInscripcion", suministro.getNumInscripcion())
         .uniqueResult();
@@ -1054,18 +1092,29 @@ public class AdministrarProgramaCortesBusiness implements AdministrarProgramaCor
       throw exceptionPorSituacionConexion;
     }
     if (situacionActiva) {
-      Long numMesesAtrasado = s.createNativeQuery("select * from f_meses_deuda_suministro_para_corte(?);", Long.class)
-              .setParameter(0, suministro.getNumInscripcion())
+      
+      String sql01 = """
+              select * 
+              from f_meses_deuda_suministro_para_corte(:numInscripcion);""";
+      
+      Long numMesesAtrasado = s.createNativeQuery(sql01, Long.class)
+              .setParameter("numInscripcion", suministro.getNumInscripcion())
               .uniqueResult();
+      
       if (numMesesAtrasado == 0) {
         throw new ExceptionSuministroProgramaCortesArchivo(
             ErrorAvanceSuministroProgramaCortesArchivo.SUMINISTRO_NO_TIENE_RECIBOS_DEUDORES);
       }
       if (numMesesAtrasado == 1) {
-        Boolean suministroTieneConvenioActivo = s.createNativeQuery(
-                "select * from f_suministro_tiene_convenio_activo_ignorar_encargatura(?);", Boolean.class)
-            .setParameter(0, suministro.getNumInscripcion())
+        
+        String sql02 = """
+                select * 
+                from f_suministro_tiene_convenio_activo_ignorar_encargatura(:numInscripcion);""";
+        
+        Boolean suministroTieneConvenioActivo = s.createNativeQuery(sql02, Boolean.class)
+            .setParameter("numInscripcion", suministro.getNumInscripcion())
             .uniqueResult();
+        
         if (!suministroTieneConvenioActivo) {
           throw new ExceptionSuministroProgramaCortesArchivo(
               ErrorAvanceSuministroProgramaCortesArchivo.SUMINISTRO_TIENE_UN_RECIBOS_DEUDORES);
@@ -1224,7 +1273,7 @@ public class AdministrarProgramaCortesBusiness implements AdministrarProgramaCor
     Session s = null;
     try {
       s = Sesion.getSesionComercial();
-      tbCargaTrabajo = (TbCargaTrabajo) s.getNamedQuery("TbCargaTrabajo.findByNumCargaTrabajo")
+      tbCargaTrabajo = (TbCargaTrabajo) s.createNamedQuery("TbCargaTrabajo.findByNumCargaTrabajo")
           .setParameter("numCargaTrabajo", numCargaTrabajo)
           .uniqueResult();
     } finally {

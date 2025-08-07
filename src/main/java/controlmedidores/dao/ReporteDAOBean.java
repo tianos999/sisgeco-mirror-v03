@@ -34,7 +34,7 @@ public class ReporteDAOBean  implements ReporteDAOLocal {
     public List<TableBeanBinding_DetalleMedidorZonaSICI> buscarListaDatosArchivoSICIHistoricoClienteMedidor(Session session,
             int region, int zona, String fechaIni, String fechaFin) throws RuntimeException {
         List<TableBeanBinding_DetalleMedidorZonaSICI> lista = null;
-        Query consulta = session.getNamedQuery("TableBeanBinding_DetalleMedidorZonaSICI.getActualizacionSici2")
+        Query consulta = session.createNamedQuery("TableBeanBinding_DetalleMedidorZonaSICI.getActualizacionSici2")
     		.setParameter(0, region)
     		.setParameter(1, zona)
     		.setParameter(2, fechaIni.trim())

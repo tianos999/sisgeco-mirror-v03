@@ -1,14 +1,9 @@
-/*
- * To change this template, choose Tools | Templates
- * and open the template in the editor.
- */
 package comercial.dao.entity;
 
 import comercial.entity.TbConveniosSuministro;
 import comercial.helper.Parametro;
 import exceptions.ExceptionComercial;
 import java.util.List;
-import org.hibernate.FetchMode;
 import org.hibernate.Session;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -33,15 +28,18 @@ public class TbConveniosSuministroFacade extends AbstractFacade<TbConveniosSumin
         try {
         	
         	String hql = """
-        		SELECT t from TbConveniosSuministro t INNER JOIN t.tbConvenio cc 
-                WHERE cc.idEstadoConvenioT = ? AND cc.idTipoConvenioT not in (?,?) 
-                AND t.numInscripcion =? order by t.idCorrConvenioSuministro desc""";
+        		SELECT t from TbConveniosSuministro t 
+        		INNER JOIN t.tbConvenio cc 
+                WHERE cc.idEstadoConvenioT = :param01 
+                AND cc.idTipoConvenioT not in (:param02, :param03) 
+                AND t.numInscripcion = :param04 
+                order by t.idCorrConvenioSuministro desc""";
         	
-            lista = s.createQuery(hql)
-	            .setParameter(0, Parametro.IdEstadoConvenio_ACTIVO.getVal())
-	            .setParameter(1, Parametro.IdTipoConvenio_POR_DEUDA.getVal())
-	            .setParameter(2, Parametro.IdTipoConvenio_POR_ENCARGATURA.getVal())
-	            .setParameter(3, numSuministro)
+            lista = s.createQuery(hql, TbConveniosSuministro.class)
+	            .setParameter("param01", Parametro.IdEstadoConvenio_ACTIVO.getVal())
+	            .setParameter("param02", Parametro.IdTipoConvenio_POR_DEUDA.getVal())
+	            .setParameter("param03", Parametro.IdTipoConvenio_POR_ENCARGATURA.getVal())
+	            .setParameter("param04", numSuministro)
 	            .list();
             
         } catch (RuntimeException e) {
@@ -57,7 +55,7 @@ public class TbConveniosSuministroFacade extends AbstractFacade<TbConveniosSumin
         
         String hql = """
 			SELECT t from TbConveniosSuministro t 
-			WHERE t.numInscripcion = :numInscripcionC""";
+			WHERE t.numInscripcion = :numInscripcion""";
         
         list = s.createQuery(hql, TbConveniosSuministro.class)
     		.setParameter("numInscripcion", numIncripcion)
