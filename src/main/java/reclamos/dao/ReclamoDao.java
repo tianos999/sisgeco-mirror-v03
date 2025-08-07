@@ -203,7 +203,7 @@ public class ReclamoDao implements ReclamoDaoLocal {
 //        TbSolicitudServicioReclamo tbSolicitudServicioReclamo = (TbSolicitudServicioReclamo) s.get(TbSolicitudServicioReclamo.class, numSolicitud);
 		TbSolicitudServicioReclamo tbSolicitudServicioReclamo = s
 				.createQuery("FROM TbSolicitudServicioReclamo t WHERE t.tbSolicitudServicio.numSolicitud = ?", TbSolicitudServicioReclamo.class)
-				.setParameter(1, numSolicitud)
+				.setParameter("numSolicitud", numSolicitud)
 				.uniqueResultOptional()
 				.orElse(null);
 		
@@ -394,7 +394,7 @@ public class ReclamoDao implements ReclamoDaoLocal {
 			if (tbReclamo.getNumSolicitud() != null) {
 				TbSolicitudServicioReclamo tbSolicitudServicioReclamo = s
 						.createQuery("FROM TbSolicitudServicioReclamo t WHERE t.tbSolicitudServicio.numSolicitud = ?", TbSolicitudServicioReclamo.class)
-						.setParameter(1, tbReclamo.getNumSolicitud())
+						.setParameter("tbReclamo", tbReclamo.getNumSolicitud())
 						.uniqueResultOptional()
 						.orElse(null);
 				
@@ -587,7 +587,7 @@ public class ReclamoDao implements ReclamoDaoLocal {
 		try {
 
 			idArea = s.createNativeQuery("select * from sp_mac_idareapendiente_reclamo(?)", Integer.class)
-					.setParameter(1, numReclamo)
+					.setParameter("numReclamo", numReclamo)
 					.uniqueResultOptional().orElse(0);
 		} catch (HibernateException e) {
 			verlog.warn("AdministrarTablasDAO-------->" + e.getMessage());
@@ -644,12 +644,12 @@ public class ReclamoDao implements ReclamoDaoLocal {
 		switch (tipoBusqueda) {
 		case 1:
 			query = s.createQuery("FROM TbReclamoInspeccionInterna t WHERE t.tbReclamo.idCorrReclamo = ? ", TbReclamoInspeccionInterna.class)
-			.setParameter(1, numDocumento);
+			.setParameter("numReclamo", numDocumento);
 			break;
 		case 2:
 			query = s.createQuery(
 					"FROM TbReclamoInspeccionInterna t WHERE t.tbRecursoReconsideracion.idCorrRecursoReconsideracion = ? ", TbReclamoInspeccionInterna.class)
-					.setParameter(1, numDocumento);
+					.setParameter("numReclamo", numDocumento);
 			break;
 		}
 		if (query != null) {
@@ -669,12 +669,12 @@ public class ReclamoDao implements ReclamoDaoLocal {
 		switch (tipoBusqueda) {
 		case 1:
 			query = s.createQuery("FROM TbReclamoInspeccionExterna t WHERE t.tbReclamo.idCorrReclamo = ? ", TbReclamoInspeccionExterna.class)
-			.setParameter(1, numDocumento);
+			.setParameter("numDocumento", numDocumento);
 			break;
 		case 2:
 			query = s.createQuery(
 					"FROM TbReclamoInspeccionExterna t WHERE t.tbRecursoReconsideracion.idCorrRecursoReconsideracion = ? ", TbReclamoInspeccionExterna.class)
-					.setParameter(1, numDocumento);
+					.setParameter("numDocumento", numDocumento);
 			break;
 		}
 		if (query != null) {
@@ -690,7 +690,7 @@ public class ReclamoDao implements ReclamoDaoLocal {
 			throws Exception {
 		TbReclamoInspeccionPersona trip = null;
 		trip = s.createQuery("FROM TbReclamoInspeccionPersona t WHERE t.idCorrTbReclamoInspeccionPersona = ? ", TbReclamoInspeccionPersona.class)
-				.setParameter(1, idInspeccionPersona)
+				.setParameter("idInspeccionPersona", idInspeccionPersona)
 				.uniqueResultOptional().orElse(null);
 		return trip;
 	}
@@ -702,7 +702,7 @@ public class ReclamoDao implements ReclamoDaoLocal {
 		Query<TbReclamoInspeccionInternaInstalaciones> query = s
 				.createQuery(" FROM TbReclamoInspeccionInternaInstalaciones t WHERE "
 						+ " t.tbReclamoInspeccionInterna.idCorrReclamoInspeccionInterna = ?", TbReclamoInspeccionInternaInstalaciones.class)
-				.setParameter(1, idCorrReclamoInspeccionInterna);
+				.setParameter("idCorrReclamoInspeccionInterna", idCorrReclamoInspeccionInterna);
 		if (query.getResultList() != null) {
 			instalacioneses = query.getResultList();
 		}
@@ -825,9 +825,9 @@ public class ReclamoDao implements ReclamoDaoLocal {
 					.createQuery(" FROM TbReclamoInspeccionInternaInstalaciones t WHERE "
 							+ " t.idTipoInstalacionT= ? AND t.idTipoEstadoInstalacionT = ?"
 							+ " AND t.tbReclamoInspeccionInterna.idCorrReclamoInspeccionInterna = ?", TbReclamoInspeccionInternaInstalaciones.class)
-					.setParameter(1, triii.getIdTipoInstalacionT())
-					.setParameter(2, triii.getIdTipoEstadoInstalacionT())
-					.setParameter(3, triii.getTbReclamoInspeccionInterna().getIdCorrReclamoInspeccionInterna())
+					.setParameter("triii", triii.getIdTipoInstalacionT())
+					.setParameter("triii", triii.getIdTipoEstadoInstalacionT())
+					.setParameter("triii", triii.getTbReclamoInspeccionInterna().getIdCorrReclamoInspeccionInterna())
 					.uniqueResultOptional()
 					.orElse(null);
 			
@@ -1140,7 +1140,7 @@ public class ReclamoDao implements ReclamoDaoLocal {
 		try {
 			Object object = s
 					.createQuery("FROM TbSolicitudAplicacion t WHERE t.tbRecursoApelacion.idCorrRecursoApelacion = ?", Object.class)
-					.setParameter(1, numRecursoApelacion)
+					.setParameter("numRecursoApelacion", numRecursoApelacion)
 					.uniqueResultOptional()
 					.orElse(null);
 			tbSolicitudAplicacion = object == null ? null : (TbSolicitudAplicacion) object;

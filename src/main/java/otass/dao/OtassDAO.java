@@ -246,9 +246,10 @@ public class OtassDAO implements OtassDAOLocal {
 			if (idPersonaDeshabilitarVerificacionSuministroPadronI3 != null
 					&& !idPersonaDeshabilitarVerificacionSuministroPadronI3.contains(idPersona)) {
 				Boolean suministroEstaAsignadoAPersonaEnParon = s
-						.createNativeQuery("SELECT * FROM f_verifica_sumistro_asignado_persona_i3(?, ?, ?)",
-								Boolean.class)
-						.setParameter(1, idProyectoOtass).setParameter(2, numInscripcion).setParameter(3, idPersona)
+						.createNativeQuery("SELECT * FROM f_verifica_sumistro_asignado_persona_i3(:idProyectoOtass, :numInscripcion, :idPersona)",Boolean.class)
+						.setParameter("idProyectoOtass", idProyectoOtass)
+						.setParameter("numInscripcion", numInscripcion)
+						.setParameter("idPersona", idPersona)
 						.uniqueResultOptional().orElse(false);
 				if (Boolean.FALSE == suministroEstaAsignadoAPersonaEnParon)
 					throw new ExceptionComercial("SUMINISTRO NO ESTA ASIGNADO A USTED");
@@ -269,26 +270,26 @@ public class OtassDAO implements OtassDAOLocal {
 		to_SuministroDatos.setDesCategoria(tbSuministro.getDescCategoria());
 		to_SuministroDatos.setDesCategoria(tbSuministro.getDescCategoria());
 		Object sql1 = s.createNativeQuery("SELECT * from f_valor_ultima_lectura_suministro(?);", Object.class)
-				.setParameter(1, tbSuministro.getNumInscripcion()).uniqueResultOptional().orElse(null);
+				.setParameter("tbSuministro", tbSuministro.getNumInscripcion()).uniqueResultOptional().orElse(null);
 		Integer valorUltimaLectura = sql1 == null ? null : Integer.parseInt(sql1.toString());
 		Object sql2 = s.createNativeQuery("SELECT * from f_fecha_ultima_lectura_suministro(?);", Object.class)
-				.setParameter(1, tbSuministro.getNumInscripcion()).uniqueResultOptional().orElse(null);
+				.setParameter("tbSuministro", tbSuministro.getNumInscripcion()).uniqueResultOptional().orElse(null);
 		String fechaUltimaLectura = sql2 == null ? null : sql2.toString();
 		to_SuministroDatos.setValorUltimaLectura(valorUltimaLectura);
 		to_SuministroDatos.setFechaUltimaLectura(fechaUltimaLectura);
 		String desSituacionConaguaTMomentoVisita = s
 				.createNativeQuery("SELECT * FROM f_des_situacion_conexion_agua_suministro(?)", String.class)
-				.setParameter(1, numInscripcion).uniqueResultOptional().orElse(null);
+				.setParameter("numInscripcion", numInscripcion).uniqueResultOptional().orElse(null);
 
 		Integer numMesesDeudaMomentoVisita = s
 				.createNativeQuery("SELECT * FROM f_meses_deuda_suministro_para_corte(?)", Integer.class)
-				.setParameter(1, numInscripcion).uniqueResultOptional().orElse(null);
+				.setParameter("numInscripcion", numInscripcion).uniqueResultOptional().orElse(null);
 		BigDecimal montoDeudaMomentoVisita = s
 				.createNativeQuery("SELECT * FROM f_deuda_suministro_cobranza(?)", BigDecimal.class)
-				.setParameter(1, numInscripcion).uniqueResultOptional().orElse(null);
+				.setParameter("numInscripcion", numInscripcion).uniqueResultOptional().orElse(null);
 		BigDecimal saldoCtaCteMomentoVisita = s
 				.createNativeQuery("SELECT * FROM f_saldo_cta_cte_suministro(?)", BigDecimal.class)
-				.setParameter(1, numInscripcion).uniqueResultOptional().orElse(null);
+				.setParameter("numInscripcion", numInscripcion).uniqueResultOptional().orElse(null);
 		to_SuministroDatos.setDesSituacionConaguaT(desSituacionConaguaTMomentoVisita);
 		to_SuministroDatos.setNumMesesDeuda(numMesesDeudaMomentoVisita);
 		to_SuministroDatos.setMontoDeuda(montoDeudaMomentoVisita);
@@ -426,19 +427,19 @@ public class OtassDAO implements OtassDAOLocal {
 					.get(TbProyectoOtassActividad.class, idActividad);
 			String idSituacionConaguaTMomentoVisita = s
 					.createNativeQuery("SELECT * FROM f_id_situacion_conexion_agua_suministro(?)", String.class)
-					.setParameter(1, numInscripcion).uniqueResultOptional().orElse(null);
+					.setParameter("numInscripcion", numInscripcion).uniqueResultOptional().orElse(null);
 			String desSituacionConaguaTMomentoVisita = s
 					.createNativeQuery("SELECT * FROM f_des_situacion_conexion_agua_suministro(?)", String.class)
-					.setParameter(1, numInscripcion).uniqueResultOptional().orElse(null);
+					.setParameter("numInscripcion", numInscripcion).uniqueResultOptional().orElse(null);
 			Integer numMesesDeudaMomentoVisita = s
 					.createNativeQuery("SELECT * FROM f_meses_deuda_suministro_para_corte(?)", Integer.class)
-					.setParameter(1, numInscripcion).uniqueResultOptional().orElse(null);
+					.setParameter("numInscripcion", numInscripcion).uniqueResultOptional().orElse(null);
 			BigDecimal montoDeudaMomentoVisita = s
 					.createNativeQuery("SELECT * FROM f_deuda_suministro_cobranza(?)", BigDecimal.class)
-					.setParameter(1, numInscripcion).uniqueResultOptional().orElse(null);
+					.setParameter("numInscripcion", numInscripcion).uniqueResultOptional().orElse(null);
 			BigDecimal saldoCtaCteMomentoVisita = s
 					.createNativeQuery("SELECT * FROM f_saldo_cta_cte_suministro(?)", BigDecimal.class)
-					.setParameter(1, numInscripcion).uniqueResultOptional().orElse(null);
+					.setParameter("numInscripcion", numInscripcion).uniqueResultOptional().orElse(null);
 			String desEstadoVisitaT = ServicioListas.descripcionIdObjetoTipo(servicioListas.getListaEstadoVisita(),
 					idEstadoVisitaT);
 			tbProyectoOtassPadronDetalleVisita.setNumInscripcion(numInscripcion);
@@ -929,7 +930,7 @@ public class OtassDAO implements OtassDAOLocal {
 		List<Ota_TableBeanBinding_Personal> listaTbProyectoOtassPersonal = s
 				.createNamedQuery("Ota_TableBeanBinding_Personal.sp_ota_personal_habilitado",
 						Ota_TableBeanBinding_Personal.class)
-				.setParameter(1, flagHabilitado).getResultList();
+				.setParameter("flagHabilitado", flagHabilitado).getResultList();
 		registrarOtassLog(s, Parametro.idTipoLog_CONSULTAR.getInteger(), "MANTENIMIENTO DE PERSONAL",
 				"tb_proyecto_otass_personal", null, "sp_ota_personal_habilitado(" + flagHabilitado + ")", null, null,
 				null, null, null, null);

@@ -402,11 +402,11 @@ public class AdministrarPagos implements AdministrarPagosLocal {
 	private void registrarSeguimientoSolicitudReciboColateral(Session s, TbReciboColateral tbReciboColateral,
 			TbSolicitudServicio tbSolicitudServicio, Date ahora, String dniUsuario) {
 		Integer numServicio = s.createNativeQuery("select * from f_get_num_servicio_por_solicitud(?);", Integer.class)
-				.setParameter(1, tbSolicitudServicio.getNumSolicitud()).uniqueResult();
+				.setParameter("tbSolicitudServicio", tbSolicitudServicio.getNumSolicitud()).uniqueResult();
 		TbSeguimientoSolicitudServicio tbSeguimientoSolicitud, tbSeguimientoSolicitudUltimo;
 		tbSeguimientoSolicitudUltimo = s.createQuery(
 				"from TbSeguimientoSolicitudServicio as o where o.tbSolicitudServicio.numSolicitud=?  order by o.numSeguimiento desc", TbSeguimientoSolicitudServicio.class)
-				.setParameter(1, tbSolicitudServicio.getNumSolicitud())
+				.setParameter("tbSolicitudServicio", tbSolicitudServicio.getNumSolicitud())
 				.list().get(0);
 		
 		
@@ -788,7 +788,7 @@ public class AdministrarPagos implements AdministrarPagosLocal {
 		tbNota.setFechaRegistroPago(now);
 		tbNota.setIdUsuarioPago(servicioUsuario.getDniUsuario());
 		TbRecaudador recaudador = s.createQuery("from TbRecaudador as o where o.tbRecaudadorPK.dniRecaudador=?", TbRecaudador.class)
-				.setParameter(1, tbNota.getIdUsuarioPago())
+				.setParameter("tbNota", tbNota.getIdUsuarioPago())
 				.uniqueResultOptional()
 				.orElse(null);
 		tbNota.setIdProvinciaCancelado(recaudador.getTbOficinaRecaudacion().getIdProvincia());
@@ -1998,7 +1998,7 @@ public class AdministrarPagos implements AdministrarPagosLocal {
 				TbPeriodo periodoActual = tbPeriodoFacadeLocal.buscarPeriodoActual(s);
 				TbReciboFacturacion ultimoRecibo = s.createQuery(
 						"from TbReciboFacturacion as o where o.tbSuministro.numInscripcion=? and o.idEstadoReciboT<> 3 order by o.idCorrRecfac desc ", TbReciboFacturacion.class)
-						.setParameter(1, reciboFacturacion.getTbSuministro().getNumInscripcion())
+						.setParameter("reciboFacturacion", reciboFacturacion.getTbSuministro().getNumInscripcion())
 						.setMaxResults(1)
 						.uniqueResultOptional()
 						.orElse(null);
@@ -2384,7 +2384,7 @@ public class AdministrarPagos implements AdministrarPagosLocal {
 		long numInscripcion = nota.getNumInscripcion();
 		TbCuentaCorrienteDetalle corrienteDetalle_actual = s.createQuery(
 				"from TbCuentaCorrienteDetalle as o where o.tbCuentaCorriente.numInscripcion=? order by o.idCorrTbCuentaCorrienteDetalle desc limit 1", TbCuentaCorrienteDetalle.class)
-				.setParameter(1, numInscripcion)
+				.setParameter("numInscripcion", numInscripcion)
 				.setMaxResults(1)
 				.uniqueResultOptional()
 				.orElse(null);
@@ -2995,7 +2995,7 @@ public class AdministrarPagos implements AdministrarPagosLocal {
 		String siguiente = "1";
 		try {
 			Query<TbNota> query = s.createQuery("FROM TbNota o WHERE o.notaSerie = ? ORDER BY o.notaCodigo DESC", TbNota.class)
-					.setParameter(1, tbNotaGenerar.getNotaSerie())
+					.setParameter("tbNotaGenerar", tbNotaGenerar.getNotaSerie())
 					.setMaxResults(1);
 			if (query.uniqueResult() != null) {
 				TbNota tbNota = (TbNota) query.uniqueResult();
@@ -3019,7 +3019,7 @@ public class AdministrarPagos implements AdministrarPagosLocal {
 			throws RuntimeException {
 		boolean clienteSaneado = false;
 		Query<Object> query = sesion.createQuery("FROM TbPredioDeudasPendientes t WHERE t.numInscripcion=?", Object.class)
-				.setParameter(1, numInscripcion);
+				.setParameter("numInscripcion", numInscripcion);
 		if (query.uniqueResultOptional() != null) {
 			clienteSaneado = true;
 		}

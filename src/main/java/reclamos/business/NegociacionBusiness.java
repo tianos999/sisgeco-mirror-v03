@@ -1340,7 +1340,7 @@ public class NegociacionBusiness implements NegociacionBusinessLocal {
 			s = Sesion.getSesionComercial();
 			List<TO_ReciboFacturacion> listaReciboDeReclamoQueja;
 			tbQueja = s.createQuery("FROM TbQueja t WHERE t.idCorrQueja=? order by t.idCorrQueja desc", TbQueja.class)
-					.setParameter(1, numQueja)
+					.setParameter("numQueja", numQueja)
 					.setMaxResults(1)
 					.uniqueResultOptional()
 					.orElse(null);
@@ -3318,7 +3318,7 @@ public class NegociacionBusiness implements NegociacionBusinessLocal {
 			listTbReclamosResolucionesNotificacion = s.createNativeQuery(
 					"select*from tb_reclamos_resoluciones_notificacion where id_corr_negociacion = ? and id_corr_reclamos_resoluciones_notificacion_registro in (select max(id_corr_reclamos_resoluciones_notificacion_registro) from tb_reclamos_resoluciones_notificacion where id_corr_negociacion = ?) ORDER BY numero_visita_notificacion", TbReclamosResolucionesNotificacion.class)
 					.addEntity(TbReclamosResolucionesNotificacion.class)
-					.setParameter(1, tbReclamosResoluciones.getTbNegociacion().getIdCorrNegociacion())
+					.setParameter("tbReclamosResoluciones", tbReclamosResoluciones.getTbNegociacion().getIdCorrNegociacion())
 					.setParameter(2, tbReclamosResoluciones.getTbNegociacion().getIdCorrNegociacion())
 					.getResultList();
 			transaccion.commit();
@@ -3351,9 +3351,9 @@ public class NegociacionBusiness implements NegociacionBusinessLocal {
 				listaTbNotificacion = s.createNativeQuery(
 						"select*from tb_notificacion where id_corr_documento_notificar_t = ? and id_corr_notificacion_registro in (select max(id_corr_notificacion_registro) from tb_notificacion where id_corr_documento_notificar_t = ?) and id_tipo_documento_notificar_t = ? ORDER BY numero_visita", TbNotificacion.class)
 						.addEntity(TbNotificacion.class)
-						.setParameter(1, idCorrDocumentoNotificar)
-						.setParameter(2, idCorrDocumentoNotificar)
-						.setParameter(3, idTipoDocumentoNotificarT)
+						.setParameter("idCorrDocumentoNotificar", idCorrDocumentoNotificar)
+						.setParameter("idCorrDocumentoNotificar", idCorrDocumentoNotificar)
+						.setParameter("idTipoDocumentoNotificarT", idTipoDocumentoNotificarT)
 						.getResultList();
 				break;
 			case idTipoDocumentoNotificar_INSPECCION_INTERNA_EXTERNA_CONSUMO_ATIPICO:

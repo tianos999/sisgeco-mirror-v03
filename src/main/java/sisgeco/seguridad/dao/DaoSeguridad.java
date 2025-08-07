@@ -124,7 +124,7 @@ public class DaoSeguridad implements DaoSeguridadLocal {
     try {
       tbRoles = s.createQuery("FROM TbRoles t WHERE t.numSistema.numSistema =? or t.rolPadre=-1",
               TbRoles.class)
-          .setParameter(1, idSistema)
+          .setParameter("idSistema", idSistema)
           .list();
     } catch (Exception e) {
       verlog.warn(e.getMessage(), e);
@@ -445,9 +445,9 @@ public class DaoSeguridad implements DaoSeguridadLocal {
     try {
       listaUsuario = s.createNativeQuery("select * from f_getlista_usuario_notificar(?,?,?)",
               Usuario.class)
-          .setParameter(1, idTipoNotificacionT)
-          .setParameter(2, idProvincia)
-          .setParameter(3, idDistrito)
+          .setParameter("idTipoNotificacionT", idTipoNotificacionT)
+          .setParameter("idProvincia", idProvincia)
+          .setParameter("idDistrito", idDistrito)
           .getResultList();
     } catch (Exception e) {
       verlog.warn(e.getMessage(), e);
@@ -462,8 +462,8 @@ public class DaoSeguridad implements DaoSeguridadLocal {
     try {
       listaUsuarios = s.createNativeQuery("select * from f_get_lista_usuario_provincia_distrito(?,?)",
               Usuario.class)
-          .setParameter(1, idProvincia)
-          .setParameter(2, idDistrito)
+          .setParameter("idProvincia", idProvincia)
+          .setParameter("idDistrito", idDistrito)
           .getResultList();
     } catch (Exception e) {
       verlog.warn(e.getMessage(), e);

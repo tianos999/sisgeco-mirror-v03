@@ -928,7 +928,7 @@ public class BusinessUsuariosPotencialesVMA implements BusinessUsuariosPotencial
             tx.begin();
             fecha = (Date) s.createQuery("select * from acosta_obtener_fecha_solo_dias_habiles(?,?)")
                     .setParameter("fechaInicio", fechaInicio)
-                    .setParameter(1, cantidadDias)
+                    .setParameter("cantidadDias", cantidadDias)
                     .uniqueResult();
             if (fecha == null) {
                 throw new ExceptionComercial("ERROR LA FECHA NO SE ENCUENTRA REGISTRADA EN NUESTRO CALENDARIO");
