@@ -13,7 +13,7 @@ import jakarta.persistence.SqlResultSetMapping;
 
 @Entity
 @NamedNativeQuery(name = "TableBeanBinding_Suministro.sp_cmed_getclientemedidor",
-    query = "select * from sp_cmed_getclientemedidor( ?,?);", resultSetMapping = "mapping")
+    query = "select * from sp_cmed_getclientemedidor(:idMedidor,:region);", resultSetMapping = "mapping")
 @SqlResultSetMapping(name = "mapping",
     entities = {@EntityResult(entityClass = TableBeanBinding_Suministro.class,
         fields = {@FieldResult(name = "num_inscripcion", column = "pnumIncri"),

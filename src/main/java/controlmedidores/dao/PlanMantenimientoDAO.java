@@ -55,6 +55,7 @@ public class PlanMantenimientoDAO implements PlanMantenimientoDAOLocal {
         Transaction tx=null;
         List<TableBeanBinding_Detalle_PlanMantenimientoPreventivo> lista = null;
         Integer cantTemp=cantidad,cantSuma=0;
+        
         try {
             tx = session.beginTransaction();
             tx.begin();
@@ -62,30 +63,30 @@ public class PlanMantenimientoDAO implements PlanMantenimientoDAOLocal {
             TbPlanMantenimiento plan = new TbPlanMantenimiento();
             for(int i=0;i<listProvincias.length;i++){
                 if(cantidad>cantSuma){
-                    Query q = session.createNamedQuery("TableBeanBinding_Detalle_PlanMantenimientoPreventivo.getDetalle")
-                		.setParameter(0, 1)
-                		.setParameter(1, listProvincias[i])
-                		.setParameter(2, listDistritos[i])
-                		.setParameter(3, cod_sector)
-                		.setParameter(4, cod_cate)
-                		.setParameter(5, cod_urba)
-                		.setParameter(6, cod_calle)
-                		.setParameter(7, meses)
-                		.setParameter(8, anio)
-                		.setParameter(9, id_marca)
-                		.setParameter(10, id_diametro)
-                		.setParameter(11, volumen)
-                		.setParameter(12, id_grupo)
-                		.setParameter(13, cantTemp);
+                    Query q = session.createNamedQuery("TableBeanBinding_Detalle_PlanMantenimientoPreventivo.getDetalle", TableBeanBinding_Detalle_PlanMantenimientoPreventivo.class)
+                		.setParameter("param01", 1)
+                		.setParameter("listProvincias", listProvincias[i])
+                		.setParameter("listDistritos", listDistritos[i])
+                		.setParameter("cod_sector", cod_sector)
+                		.setParameter("cod_cate", cod_cate)
+                		.setParameter("cod_urba", cod_urba)
+                		.setParameter("cod_calle", cod_calle)
+                		.setParameter("meses", meses)
+                		.setParameter("anio", anio)
+                		.setParameter("id_marca", id_marca)
+                		.setParameter("id_diametro", id_diametro)
+                		.setParameter("volumen", volumen)
+                		.setParameter("id_grupo", id_grupo)
+                		.setParameter("cantTemp", cantTemp);
                     
                     if (q.list() != null) {
                         lista = q.list();
-                        if(cantSuma==0){                            
+                        if (cantSuma==0) {
                             plan.setCantidad(cantidad);
                             plan.setFecGeneracion(now);
                             plan.setIdTipoPlanT(Parametro.IdTipoPlanMantenimiento_PREVENTIVO.getVal());
                             session.save(plan);
-                        }                        
+                        }
                         for (TableBeanBinding_Detalle_PlanMantenimientoPreventivo detalle : lista) {
                             TbDetallePlanMantenimiento obj = new TbDetallePlanMantenimiento();
                             obj.setCriteri("");
@@ -137,8 +138,7 @@ public class PlanMantenimientoDAO implements PlanMantenimientoDAOLocal {
                 :id_diametro,
                 :volumen,
                 :id_grupo,
-                :cantidad
-                )""";
+                :cantidad)""";
         
         Query q = session.createNamedQuery(sql)
     		.setParameter("param01", 1)
@@ -173,11 +173,9 @@ public class PlanMantenimientoDAO implements PlanMantenimientoDAOLocal {
             :idDistrito,
             :cod_cate,
             :num_anios,
-            :reclamo
-            )
-        """;
+            :reclamo)""";
         
-        Query q = session.createNamedQuery(sql)
+        Query<Integer> q = session.createNamedQuery(sql, Integer.class)
     		.setParameter("idProvincia", idProvincia)
     		.setParameter("idDistrito", idDistrito)
     		.setParameter("cod_cate", cod_cate)
@@ -185,9 +183,9 @@ public class PlanMantenimientoDAO implements PlanMantenimientoDAOLocal {
     		.setParameter("reclamo", reclamo);
         
         if (q.uniqueResult() != null) {
-            ban = Integer.parseInt(q.uniqueResult().toString());
+            ban = q.uniqueResult();
         }
-        return ban;        
+        return ban;
     }
 
     @Override
@@ -203,21 +201,22 @@ public class PlanMantenimientoDAO implements PlanMantenimientoDAOLocal {
             if(cantidad>0){
                 for(int i=0;i<listProvincias.length;i++){
                 	
-                    Query q = session.createNamedQuery("TableBeanBinding_Detalle_PlanMantenimientoCorrectivo.getDetalle")
-                		.setParameter(0, listProvincias[i])
-                		.setParameter(1, listDistritos[i])
-                		.setParameter(2, cod_cate)
-                		.setParameter(3, num_anios)
-                		.setParameter(4, reclamo);
+                    Query<TableBeanBinding_Detalle_PlanMantenimientoPreventivo> q = session.createNamedQuery("TableBeanBinding_Detalle_PlanMantenimientoCorrectivo.getDetalle", TableBeanBinding_Detalle_PlanMantenimientoPreventivo.class)
+                		.setParameter("listProvincias", listProvincias[i])
+                		.setParameter("listDistritos", listDistritos[i])
+                		.setParameter("cod_cate", cod_cate)
+                		.setParameter("num_anios", num_anios)
+                		.setParameter("reclamo", reclamo);
                     
                     if (q.list() != null) {
                         lista = q.list();
-                        if(cantSuma==0){                            
+                        if (cantSuma==0) {
                             plan.setCantidad(cantidad);
                             plan.setFecGeneracion(now);
                             plan.setIdTipoPlanT(Parametro.IdTipoPlanMantenimiento_CORRECTIVO.getVal());
                             session.save(plan);
-                        }                        
+                        }
+                        
                         for (TableBeanBinding_Detalle_PlanMantenimientoPreventivo detalle : lista) {
                             TbDetallePlanMantenimiento obj = new TbDetallePlanMantenimiento();
                             obj.setCriteri("");
@@ -232,7 +231,7 @@ public class PlanMantenimientoDAO implements PlanMantenimientoDAOLocal {
                             session.save(obj);
                         }
                         cantSuma+=lista.size();
-                    }                
+                    }
                 }
             }
             session.flush();

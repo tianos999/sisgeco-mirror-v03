@@ -1127,11 +1127,17 @@ public class AdministrarTablasBusiness implements AdministrarTablasBusinessLocal
       if (!tbAmbitoTarifario.getHabilitado()) {
         throw new ExceptionComercial("ÁMBITO TARIFARIO NO ESTÁ HABILITADO");
       }
-      tbAmbitoTarifarioCategoria = (TbAmbitoTarifarioCategoria) s.createQuery(
-              "from TbAmbitoTarifarioCategoria t WHERE t.tbAmbitoTarifario.idAmbitoTarifario=? and t.tbCategoria.idCorrCategoria=?")
-          .setParameter(0, tbAmbitoTarifario.getIdAmbitoTarifario())
-          .setParameter(1, idCategoria)
+      
+      String hql = """
+              from TbAmbitoTarifarioCategoria t 
+              WHERE t.tbAmbitoTarifario.idAmbitoTarifario = :idAmbitoTarifario 
+              and t.tbCategoria.idCorrCategoria = :idCategoria""";
+      
+      tbAmbitoTarifarioCategoria = s.createQuery(hql, TbAmbitoTarifarioCategoria.class)
+          .setParameter("idAmbitoTarifario", tbAmbitoTarifario.getIdAmbitoTarifario())
+          .setParameter("idCategoria", idCategoria)
           .uniqueResult();
+      
       if (tbAmbitoTarifarioCategoria == null) {
         throw new ExceptionComercial("NO EXISTE ÁMBITO TARIFARIO CATEGORÍA");
       }
@@ -1183,9 +1189,14 @@ public class AdministrarTablasBusiness implements AdministrarTablasBusinessLocal
     List<TO_Periodo> lista = null;
     List<TbPeriodo> listaPeriodos = null;
     try {
+      
+      String hql = """
+              FROM TbPeriodo as t 
+              order by t.tbPeriodoPK.idPeriodoAnio desc,t.tbPeriodoPK.idPeriodoMes desc 
+              limit 120""";
+      
       s = Sesion.getSesionComercial();
-      listaPeriodos = s.createQuery(
-              "FROM TbPeriodo as t order by t.tbPeriodoPK.idPeriodoAnio desc,t.tbPeriodoPK.idPeriodoMes desc limit 120")
+      listaPeriodos = s.createQuery(hql, TbPeriodo.class)
           .list();
       lista = Utiles_Convert_Entidad_TO.convierteListaPeriodosATO(listaPeriodos);
     } finally {
@@ -1233,10 +1244,9 @@ public class AdministrarTablasBusiness implements AdministrarTablasBusinessLocal
       s = Sesion.getSesionComercial();
 
       String hql = """
-            		FROM TbServicio as t 
-            		WHERE t.idClaseActividadT IN (:idClaseActividadT) 
-            		ORDER BY t.descripcion
-          """;
+  		FROM TbServicio as t 
+  		WHERE t.idClaseActividadT IN (:idClaseActividadT) 
+  		ORDER BY t.descripcion""";
 
       List<TbServicio> listaBD = s.createQuery(hql, TbServicio.class)
           .setParameter("idClaseActividadT", new Integer[]{2, 4}).list();
@@ -1276,10 +1286,17 @@ public class AdministrarTablasBusiness implements AdministrarTablasBusinessLocal
     TO_Cargo cargo = new TO_Cargo();
     Session s = null;
     try {
+      
+      String sql = """
+              SELECT c.* 
+              from tb_conceptos c 
+              INNER JOIN tb_servicio s ON s.id_concepto=c.id_concepto 
+              WHERE s.num_servicio = :numServicio;""";
+      
       s = Sesion.getSesionComercial();
-      TbConceptos concepto = (TbConceptos) s.createNativeQuery(
-              "SELECT c.* from tb_conceptos c INNER JOIN tb_servicio s ON s.id_concepto=c.id_concepto WHERE s.num_servicio=? ;")
-          .addEntity(TbConceptos.class).setParameter(0, numServicio)
+      TbConceptos concepto = s.createNativeQuery(sql, TbConceptos.class)
+          .addEntity(TbConceptos.class)
+          .setParameter("numServicio", numServicio)
           .uniqueResult();
       
       if (concepto != null) {
@@ -1314,9 +1331,10 @@ public class AdministrarTablasBusiness implements AdministrarTablasBusinessLocal
       tx = s.beginTransaction();
       tx.begin();
       Date now = Calendar.getInstance().getTime();
-//            tbSuministro = new TbSuministro(suministro);
-      tbSuministro = (TbSuministro) s.createNamedQuery("TbSuministro.findByNumInscripcion")
-          .setParameter("numInscripcion", suministro).uniqueResult();
+      tbSuministro = s.createNamedQuery("TbSuministro.findByNumInscripcion", TbSuministro.class)
+          .setParameter("numInscripcion", suministro)
+          .uniqueResult();
+      
       JSONArray jsona = JSONArray.fromObject(cargos);
       tbReciboFacturacion = (TbReciboFacturacion) s.createNamedQuery(
               "TbReciboFacturacion.getUltimoReciboIdProvinciaDistritoCiclo")
@@ -1353,8 +1371,6 @@ public class AdministrarTablasBusiness implements AdministrarTablasBusinessLocal
         //PROXIMA FACTURACIÓN
         tbCargosSuministro.setIdPeriodoMes(mes);
         tbCargosSuministro.setIdPeriodoAnio(anio);
-
-        //System.out.println("Proximo periodo para facturar = " + tbCargosSuministro.getIdPeriodoMes() + "/" + tbCargosSuministro.getIdPeriodoAnio());
         tbCargosSuministro.setIdUsuarioRegistro(servicioUsuario.getDniUsuario());
         tbCargosSuministro.setMonto(new BigDecimal(monto));
         tbCargosSuministro.setTbConceptos(tbConcepto);
@@ -2160,12 +2176,17 @@ public class AdministrarTablasBusiness implements AdministrarTablasBusinessLocal
             .append(";");
       }
       System.out.println("csvData: " + csvData);
-      String resultado = (String) s.createNativeQuery(
-              "SELECT * FROM sp_verificar_suministros_para_desabastecimientos(?,?,?,?)")
-          .setParameter(0, idPeriodoMes)
-          .setParameter(1, idPeriodoAnio)
-          .setParameter(2, idProvincia)
-          .setParameter(3, csvData.substring(0, csvData.length() - 1))
+      
+      String sql = """
+              SELECT * 
+              FROM sp_verificar_suministros_para_desabastecimientos(
+              :idPeriodoMes,:idPeriodoAnio,:idProvincia,:csvData)""";
+      
+      String resultado = s.createNativeQuery(sql, String.class)
+          .setParameter("idPeriodoMes", idPeriodoMes)
+          .setParameter("idPeriodoAnio", idPeriodoAnio)
+          .setParameter("idProvincia", idProvincia)
+          .setParameter("csvData", csvData.substring(0, csvData.length() - 1))
           .uniqueResult();
       
       System.out.println("resultado: " + resultado);
@@ -2234,14 +2255,19 @@ public class AdministrarTablasBusiness implements AdministrarTablasBusinessLocal
         csvData.append(numInscripcion.toString()).append(",").append(porcentajeDescuento.toString())
             .append(";");
       }
+      
+      String sql = """
+        SELECT * 
+        FROM sp_verificar_suministros_para_desabastecimientos_2(
+        :idPeriodoMes,:idPeriodoAnio,:idProvincia,:csvData,:idUsuarioRegistro)""";
+      
       String idUsuarioRegistro = servicioUsuario.getDniUsuario();
-      String resultado = (String) s.createNativeQuery(
-              "SELECT * FROM sp_verificar_suministros_para_desabastecimientos_2(?,?,?,?,?)")
-          .setParameter(0, idPeriodoMes)
-          .setParameter(1, idPeriodoAnio)
-          .setParameter(2, idProvincia)
-          .setParameter(3, csvData.substring(0, csvData.length() - 1))
-          .setParameter(4, idUsuarioRegistro)
+      String resultado = s.createNativeQuery(sql, String.class)
+          .setParameter("idPeriodoMes", idPeriodoMes)
+          .setParameter("idPeriodoAnio", idPeriodoAnio)
+          .setParameter("idProvincia", idProvincia)
+          .setParameter("csvData", csvData.substring(0, csvData.length() - 1))
+          .setParameter("idUsuarioRegistro", idUsuarioRegistro)
           .uniqueResult();
       
       lista = new ArrayList<Desabastecimientos>();
@@ -2284,7 +2310,7 @@ public class AdministrarTablasBusiness implements AdministrarTablasBusinessLocal
 
   public void verificarPeriodoCerrado(Session s, int idPeriodoMes, int idPeriodoAnio)
       throws Exception {
-    TbPeriodo tbPeriodo = (TbPeriodo) s.createNamedQuery("TbPeriodo.findByMesAnioFlagCerrado")
+    TbPeriodo tbPeriodo = s.createNamedQuery("TbPeriodo.findByMesAnioFlagCerrado", TbPeriodo.class)
         .setParameter("idPeriodoMes", idPeriodoMes).setParameter("idPeriodoAnio", idPeriodoAnio)
         .setParameter("flagCerrado", Boolean.TRUE).uniqueResult();
 
@@ -2295,15 +2321,15 @@ public class AdministrarTablasBusiness implements AdministrarTablasBusinessLocal
 
   public void verificarExistenciaDesabastecimientosPorPeriodoProvincia(Session s, int idPeriodoMes,
       int idPeriodoAnio, int idProvincia) throws Exception {
-    TbDescuentosDesabastecimientoPadron tbDescuentosDesabastecimientoPadron = (TbDescuentosDesabastecimientoPadron) s.createNamedQuery(
-            "TbDescuentosDesabastecimientoPadron.findByMesAnioProvinciaEstadoNoAnulado")
+    TbDescuentosDesabastecimientoPadron tbDescuentosDesabastecimientoPadron = s.createNamedQuery(
+            "TbDescuentosDesabastecimientoPadron.findByMesAnioProvinciaEstadoNoAnulado", TbDescuentosDesabastecimientoPadron.class)
         .setParameter("idPeriodoMes", idPeriodoMes).setParameter("idPeriodoAnio", idPeriodoAnio)
         .setParameter("idProvincia", idProvincia)
         .setParameter("idEstadoPadronDesabastecimientoT_CARGADO",
             Parametro.idEstadoPadronDesabastecimientoT_CARGADO.getInteger()).uniqueResult();
 
     List<TbPeriodoEstadoDistrito> tbPeriodoEstadoDistrito = s.createNamedQuery(
-            "TbPeriodoEstadoDistrito.findByMesAnioProvinciaIdEstadoFacturacion")
+            "TbPeriodoEstadoDistrito.findByMesAnioProvinciaIdEstadoFacturacion", TbPeriodoEstadoDistrito.class)
         .setParameter("idPeriodoMes", idPeriodoMes).setParameter("idPeriodoAnio", idPeriodoAnio)
         .setParameter("idProvinciaCiclo", idProvincia).setParameter("idEstadoFacturacion",
             Parametro.IdEstadoFacturacionPeriodoDistrito_FACTURACION_SIN_GENERAR.getInteger())
@@ -2418,8 +2444,8 @@ public class AdministrarTablasBusiness implements AdministrarTablasBusinessLocal
 
   public boolean verificarSuministroTieneReciboParaEsePeriodo(Session s, Long numInscripcion,
       int idPeriodoMes, int idPeriodoAnio) throws Exception {
-    TbReciboFacturacion tbReciboFacturacion = (TbReciboFacturacion) s.createNamedQuery(
-            "TbReciboFacturacion.findByNumInscripcionPeriodo")
+    TbReciboFacturacion tbReciboFacturacion = s.createNamedQuery(
+            "TbReciboFacturacion.findByNumInscripcionPeriodo", TbReciboFacturacion.class)
         .setParameter("numInscripcion", numInscripcion)
         .setParameter("anioFacturacion", idPeriodoAnio).setParameter("mesFacturacion", idPeriodoMes)
         .uniqueResult();
@@ -2468,12 +2494,13 @@ public class AdministrarTablasBusiness implements AdministrarTablasBusinessLocal
     try {
       s = Sesion.getSesionComercial();
       transaction = s.beginTransaction();
-      TbDescuentosDesabastecimientoPadron tbDescuentosDesabastecimientoPadron = (TbDescuentosDesabastecimientoPadron) s.createNamedQuery(
-              "TbDescuentosDesabastecimientoPadron.findByMesAnioProvinciaEstado")
+      TbDescuentosDesabastecimientoPadron tbDescuentosDesabastecimientoPadron = s.createNamedQuery(
+              "TbDescuentosDesabastecimientoPadron.findByMesAnioProvinciaEstado", TbDescuentosDesabastecimientoPadron.class)
           .setParameter("idPeriodoMes", idPeriodoMes).setParameter("idPeriodoAnio", idPeriodoAnio)
           .setParameter("idProvincia", idProvincia)
           .setParameter("idEstadoPadronDesabastecimientoT_CARGADO",
               Parametro.idEstadoPadronDesabastecimientoT_CARGADO.getInteger()).uniqueResult();
+      
       if (tbDescuentosDesabastecimientoPadron == null) {
         throw new ExceptionComercial("YA EXISTEN DESABASTECIMIENTOS PARA ANULAR");
       } else {
@@ -2503,9 +2530,11 @@ public class AdministrarTablasBusiness implements AdministrarTablasBusinessLocal
     TO_SuministroHeader suministroHeader = null;
     try {
       s = Sesion.getSesionConsultasComercial();
-      TbSuministro tbSuministro = (TbSuministro) s.createNamedQuery(
-              "TbSuministro.findByNumInscripcion").setParameter("numInscripcion", numInscripcion)
+      TbSuministro tbSuministro = s.createNamedQuery(
+              "TbSuministro.findByNumInscripcion", TbSuministro.class)
+          .setParameter("numInscripcion", numInscripcion)
           .uniqueResult();
+      
       if (tbSuministro == null) {
         throw new ExceptionComercial("SUMINISTRO NO ENCONTRADO");
       }
@@ -2539,17 +2568,20 @@ public class AdministrarTablasBusiness implements AdministrarTablasBusinessLocal
     TbSuministrosReciboDigital clienteAfiliadoReciboDigital = null;
     try {
       s = Sesion.getSesionConsultasComercial();
-      TbSuministro tbSuministro = (TbSuministro) s.createNamedQuery(
-              "TbSuministro.findByNumInscripcion").setParameter("numInscripcion", numInscripcion)
+      TbSuministro tbSuministro = s.createNamedQuery(
+              "TbSuministro.findByNumInscripcion", TbSuministro.class)
+          .setParameter("numInscripcion", numInscripcion)
           .uniqueResult();
+      
       if (tbSuministro == null) {
         throw new ExceptionComercial("SUMINISTRO NO ENCONTRADO");
       }
-      clienteAfiliadoReciboDigital = (TbSuministrosReciboDigital) s.createNamedQuery(
-              "TbSuministrosReciboDigital.findBySuministroAfiliado")
+      clienteAfiliadoReciboDigital = s.createNamedQuery(
+              "TbSuministrosReciboDigital.findBySuministroAfiliado", TbSuministrosReciboDigital.class)
           .setParameter("numInscripcion", numInscripcion)
           .setParameter("idEstadoAfiliacion", Parametro.IdTipoEstadoAfiliacion_AFILIADO.getVal())
           .setMaxResults(1).uniqueResult();
+      
       if (clienteAfiliadoReciboDigital == null) {
         throw new ExceptionComercial(
             "NO HAY CLIENTE AFILIADO AL RECIBO DIGITAL DEL SUMINISTRO Nro " + numInscripcion);
@@ -2622,9 +2654,10 @@ public class AdministrarTablasBusiness implements AdministrarTablasBusinessLocal
     Session s = null;
     try {
       s = Sesion.getSesionConsultasComercial();
-      TbSuministrosReciboDigital tbSuministrosReciboDigital = (TbSuministrosReciboDigital) s.createNamedQuery(
-              "TbSuministrosReciboDigital.findByIdSuministrosReciboDigital")
+      TbSuministrosReciboDigital tbSuministrosReciboDigital = s.createNamedQuery(
+              "TbSuministrosReciboDigital.findByIdSuministrosReciboDigital", TbSuministrosReciboDigital.class)
           .setParameter("idSuministrosReciboDigital", idSuministroReciboDigital).uniqueResult();
+      
       if (tbSuministrosReciboDigital == null) {
         throw new ExceptionComercial("CLIENTE NO AFILIADO AL RECIBO DIGITAL");
       }

@@ -1,7 +1,3 @@
-/*
- * To change this template, choose Tools | Templates and open the template in the editor.
- */
-
 package pojo.entity;
 
 import java.io.Serializable;
@@ -22,10 +18,10 @@ import jakarta.persistence.SqlResultSetMapping;
 @Entity
 @NamedNativeQueries({
     @NamedNativeQuery(name = "TableBeanBinding_Detalle_PlanMantenimientoPreventivo.getDetalle",
-        query = "select * from sp_cmed_previo_Plan_mantenimiento(?,?,?,?,?,?,?,?,?,?,?,?,?,?);",
+        query = "select * from sp_cmed_previo_Plan_mantenimiento(:param01,:listProvincias,:listDistritos,:cod_sector,:cod_cate,:cod_urba,:cod_calle,:meses,:anio,:id_marca,:id_diametro,:volumen,:id_grupo,:cantTemp);",
         resultSetMapping = "mappingDetalle_PlanPreventivo"),
     @NamedNativeQuery(name = "TableBeanBinding_Detalle_PlanMantenimientoCorrectivo.getDetalle",
-        query = "select * from sp_cmed_previo_plan_mantenimiento_correctivo(?,?,?,?,?);",
+        query = "select * from sp_cmed_previo_plan_mantenimiento_correctivo(:listProvincias,:listDistritos,:cod_cate,:num_anios,:reclamo);",
         resultSetMapping = "mappingDetalle_PlanPreventivo")})
 @SqlResultSetMapping(name = "mappingDetalle_PlanPreventivo",
     entities = {
@@ -35,6 +31,7 @@ import jakarta.persistence.SqlResultSetMapping;
                 @FieldResult(name = "id_medidor", column = "id_medidor"),
                 @FieldResult(name = "num_inscripcion", column = "num_inscripcion")})})
 public class TableBeanBinding_Detalle_PlanMantenimientoPreventivo implements Serializable {
+  
   // pregi character varying, OUT pzona character varying, OUT pdireccion character varying, OUT
   // psectorcom integer, OUT pdesloca character varying, OUT pdescalle character varying, OUT
   // pdesurba character varying, OUT pdesestado character varying, OUT pdessitu character varying,

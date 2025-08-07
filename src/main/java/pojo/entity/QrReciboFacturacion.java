@@ -1,7 +1,3 @@
-/*
- * To change this license header, choose License Headers in Project Properties. To change this
- * template file, choose Tools | Templates and open the template in the editor.
- */
 package pojo.entity;
 
 import java.io.Serializable;
@@ -21,10 +17,10 @@ import jakarta.persistence.SqlResultSetMapping;
  */
 @Entity
 @NamedNativeQueries({@NamedNativeQuery(name = "QrReciboFacturacion.getQrReciboFacturacion",
-    query = "SELECT * FROM tb_codigo_qr_visanet WHERE fecha_emision = ? AND id_estado_imagen_codigo_qr_t = ? ORDER BY id_provincia, id_distrito, id_ciclo",
+    query = "SELECT * FROM tb_codigo_qr_visanet WHERE fecha_emision = :fechaEmision AND id_estado_imagen_codigo_qr_t = :idEstadoImagenCodigoQR ORDER BY id_provincia, id_distrito, id_ciclo",
     resultSetMapping = "mappingQrRecibo"),
     @NamedNativeQuery(name = "QrReciboFacturacion.getQrReciboFacturacionPaginado",
-        query = "SELECT * FROM tb_codigo_qr_visanet WHERE fecha_emision = ? AND id_estado_imagen_codigo_qr_t = ? ORDER BY id_provincia, id_distrito, id_ciclo offset ? limit ?",
+        query = "SELECT * FROM tb_codigo_qr_visanet WHERE fecha_emision = :fechaEmision AND id_estado_imagen_codigo_qr_t = :idEstadoImagenCodigoQR ORDER BY id_provincia, id_distrito, id_ciclo offset :offset limit :limit",
         resultSetMapping = "mappingQrRecibo")})
 @SqlResultSetMapping(name = "mappingQrRecibo",
     entities = {@EntityResult(entityClass = QrReciboFacturacion.class,

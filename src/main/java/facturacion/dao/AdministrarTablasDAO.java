@@ -1299,8 +1299,7 @@ public class AdministrarTablasDAO implements AdministrarTablasDAOLocal {
 
       String hql = """
           	from TbDatosConexionQr tbDatosConexionQr
-          	where tbDatosConexionQr.flagHabilitado = :flagHabilitado
-          """;
+          	where tbDatosConexionQr.flagHabilitado = :flagHabilitado""";
 
       TbDatosConexionQr tbDatosConexionQr =
           (TbDatosConexionQr) s.createQuery(hql, TbDatosConexionQr.class)
@@ -1328,9 +1327,10 @@ public class AdministrarTablasDAO implements AdministrarTablasDAOLocal {
       fileQrs = new File(ruta);
       bw = new BufferedWriter(new FileWriter(fileQrs));
 
-      lista = s.createNamedQuery("QrReciboFacturacion.getQrReciboFacturacion")
-          .setParameter(0, (new Fecha(fechaEmision)).getDate())
-          .setParameter(1, Parametro.idEstadoImagenCodigoQR_NO_GENERADA.getVal()).list();
+      lista = s.createNamedQuery("QrReciboFacturacion.getQrReciboFacturacion", QrReciboFacturacion.class)
+          .setParameter("fechaEmision", (new Fecha(fechaEmision)).getDate())
+          .setParameter("idEstadoImagenCodigoQR", Parametro.idEstadoImagenCodigoQR_NO_GENERADA.getVal())
+          .list();
 
       long offset, cantRegistrosPaginado, cantRegistros;
       int limit, cantidadTotalRegistros;
@@ -1342,10 +1342,13 @@ public class AdministrarTablasDAO implements AdministrarTablasDAOLocal {
 
       if (cantidad > 0) {// Se envio cantidad
         limit = cantidad;
-        lista = s.createNamedQuery("QrReciboFacturacion.getQrReciboFacturacionPaginado")
-            .setParameter(0, (new Fecha(fechaEmision)).getDate())
-            .setParameter(1, Parametro.idEstadoImagenCodigoQR_NO_GENERADA.getVal())
-            .setParameter(2, offset).setParameter(3, limit).list();
+        lista = s.createNamedQuery("QrReciboFacturacion.getQrReciboFacturacionPaginado", QrReciboFacturacion.class)
+            .setParameter("fechaEmision", (new Fecha(fechaEmision)).getDate())
+            .setParameter("idEstadoImagenCodigoQR", Parametro.idEstadoImagenCodigoQR_NO_GENERADA.getVal())
+            .setParameter("offset", offset)
+            .setParameter("limit", limit)
+            .list();
+        
         cantidadTotalRegistros += lista.size();
 
         for (QrReciboFacturacion recibo : lista) {
@@ -1367,10 +1370,12 @@ public class AdministrarTablasDAO implements AdministrarTablasDAOLocal {
           limit = (int) cantRegistrosPaginado;
           while (offset < cantRegistros) {
             System.out.println("offset = " + offset);
-            lista = s.createNamedQuery("QrReciboFacturacion.getQrReciboFacturacionPaginado")
-                .setParameter(0, (new Fecha(fechaEmision)).getDate())
-                .setParameter(1, Parametro.idEstadoImagenCodigoQR_NO_GENERADA.getVal())
-                .setParameter(2, offset).setParameter(3, limit).list();
+            lista = s.createNamedQuery("QrReciboFacturacion.getQrReciboFacturacionPaginado", QrReciboFacturacion.class)
+                .setParameter("fechaEmision", (new Fecha(fechaEmision)).getDate())
+                .setParameter("idEstadoImagenCodigoQR", Parametro.idEstadoImagenCodigoQR_NO_GENERADA.getVal())
+                .setParameter("offset", offset)
+                .setParameter("limit", limit)
+                .list();
 
             System.out.println("lista.size() = " + lista.size());
             cantidadTotalRegistros += lista.size();
@@ -1390,12 +1395,13 @@ public class AdministrarTablasDAO implements AdministrarTablasDAOLocal {
             lista.clear();
           }
         } else {
-          // System.out.println("CANTIDAD < 1200, NO PAGINADO");
           limit = (int) cantRegistros;
-          lista = s.createNamedQuery("QrReciboFacturacion.getQrReciboFacturacionPaginado")
-              .setParameter(0, (new Fecha(fechaEmision)).getDate())
-              .setParameter(1, Parametro.idEstadoImagenCodigoQR_NO_GENERADA.getVal())
-              .setParameter(2, offset).setParameter(3, limit).list();
+          lista = s.createNamedQuery("QrReciboFacturacion.getQrReciboFacturacionPaginado", QrReciboFacturacion.class)
+              .setParameter("fechaEmision", (new Fecha(fechaEmision)).getDate())
+              .setParameter("idEstadoImagenCodigoQR", Parametro.idEstadoImagenCodigoQR_NO_GENERADA.getVal())
+              .setParameter("offset", offset)
+              .setParameter("limit", limit)
+              .list();
 
           System.out.println("lista.size() = " + lista.size());
           cantidadTotalRegistros += lista.size();
@@ -1485,8 +1491,7 @@ public class AdministrarTablasDAO implements AdministrarTablasDAOLocal {
 
       String hql1 = """
           	from TbDatosConexionQr tbDatosConexionQr
-          	where tbDatosConexionQr.flagHabilitado = true
-          """;
+          	where tbDatosConexionQr.flagHabilitado = true""";
 
       TbDatosConexionQr tbDatosConexionQr = (TbDatosConexionQr) s
           .createQuery(hql1, TbDatosConexionQr.class).uniqueResultOptional().orElse(null);
@@ -1505,9 +1510,8 @@ public class AdministrarTablasDAO implements AdministrarTablasDAOLocal {
       System.out.println("Status = " + responseQRVisa.getStatus());
 
       String hql2 = """
-              		from TbPeticionCodigoQr tbPeticionCodigoQr
-          where tbPeticionCodigoQr.idProcessEnvio = :idProcessEnvio
-          """;
+        from TbPeticionCodigoQr tbPeticionCodigoQr
+        where tbPeticionCodigoQr.idProcessEnvio = :idProcessEnvio""";
 
       tbPeticionCodigoQr = (TbPeticionCodigoQr) s.createQuery(hql2, TbPeticionCodigoQr.class)
           .setParameter("idProcessEnvio", idProceso).uniqueResult();

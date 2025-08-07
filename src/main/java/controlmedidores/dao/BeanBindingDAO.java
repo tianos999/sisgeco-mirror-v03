@@ -1,7 +1,3 @@
-/*
- * To change this template, choose Tools | Templates
- * and open the template in the editor.
- */
 package controlmedidores.dao;
 
 import comercial.entity.TbMedidor;
@@ -36,121 +32,89 @@ public class BeanBindingDAO  implements BeanBindingDAOLocal {
     
     @Override
     public List<TableBeanBinding_BuscarMedidor> buscarListaBuscarMedidor(Session session, String cade) throws RuntimeException {
-        List<TableBeanBinding_BuscarMedidor> lista = null;
-        Query consulta = session.createNamedQuery("TableBeanBinding_BuscarMedidor.spBuscarMedidor")
-    		.setParameter(0, cade.trim());
-        
-        lista = consulta.list();
-        return lista;
+      return session.createNamedQuery("TableBeanBinding_BuscarMedidor.spBuscarMedidor", TableBeanBinding_BuscarMedidor.class)
+    		.setParameter("cade", cade.trim()).list();
     }
 
     @Override
     public List<TableBeanBinding_MantenimientoMedidor> buscarListaMantenimientoMedidor(Session session, TbMedidor tbMedidor, TbMovimientoMedidor tbMovimientoMedidor) throws RuntimeException {
-        List<TableBeanBinding_MantenimientoMedidor> lista = null;
+      
         String idMedidor = "";
         int num_movimiento = 3;
+        
         if (tbMedidor != null) {
             idMedidor = tbMedidor.getIdMedidor();
         }
         if (tbMovimientoMedidor != null) {
             num_movimiento = tbMovimientoMedidor.getNumMovimiento();
         }
-        Query consulta = session.createNamedQuery("TableBeanBinding_MantenimientoMedidor.getManteMedidor")
-    		.setParameter(0, idMedidor.trim())
-    		.setParameter(1, num_movimiento);
         
-        lista = consulta.list();
-        return lista;
+        return session.createNamedQuery("TableBeanBinding_MantenimientoMedidor.getManteMedidor", TableBeanBinding_MantenimientoMedidor.class)
+    		.setParameter("idMedidor", idMedidor.trim())
+    		.setParameter("num_movimiento", num_movimiento).list();
     }
 
     @Override
     public List<TableBeanBinding_MantenimientoMedidor> buscarListaMantenimientoMedidor23(Session session, String idMedidor, TbMovimientoMedidor tbMovimientoMedidor) throws RuntimeException {
-        List<TableBeanBinding_MantenimientoMedidor> lista = null;
+      
         int num_movimiento = 0;
         if (tbMovimientoMedidor != null) {
             num_movimiento = tbMovimientoMedidor.getNumMovimiento();
         }
-        Query consulta = session.createNamedQuery("TableBeanBinding_MantenimientoMedidor.getManteMedidor")
-    		.setParameter(0, idMedidor.trim())
-    		.setParameter(1, num_movimiento);
         
-        lista = consulta.list();
-        return lista;
+        return session.createNamedQuery("TableBeanBinding_MantenimientoMedidor.getManteMedidor", TableBeanBinding_MantenimientoMedidor.class)
+    		.setParameter("idMedidor", idMedidor.trim())
+    		.setParameter("num_movimiento", num_movimiento).list();
     }
 
     @Override
     public List<TableBeanBinding_ArchivoSiciHistoricoClienteMedidor> buscarListaDatosArchivoSICIHistoricoClienteMedidor(Session session, Long numInscripcion, String idMedidor) throws RuntimeException {
-        List<TableBeanBinding_ArchivoSiciHistoricoClienteMedidor> lista = null;
-        Query consulta = session.createNamedQuery("TableBeanBinding_ArchivoSiciHistoricoClienteMedidor.getArchiSiciClienteMedidor")
-    		.setParameter(0, numInscripcion.intValue())
-    		.setParameter(1, idMedidor.trim());
-        
-        lista = consulta.list();
-        return lista;
+      return session.createNamedQuery("TableBeanBinding_ArchivoSiciHistoricoClienteMedidor.getArchiSiciClienteMedidor", TableBeanBinding_ArchivoSiciHistoricoClienteMedidor.class)
+    		.setParameter("numInscripcion", numInscripcion.intValue())
+    		.setParameter("idMedidor", idMedidor.trim()).list();
     }
 
     @Override
     public List<TableBeanBinding_DetalleMedidorZonaSICI> buscarListaDatosArchivoSICIHistoricoClienteMedidor(Session session, int region,
             int zona, String fecha) throws RuntimeException {
-        List<TableBeanBinding_DetalleMedidorZonaSICI> lista = null;
-        Query consulta = session.createNamedQuery("TableBeanBinding_DetalleMedidorZonaSICI.getActualizacionSici1")
-    		.setParameter(0, region)
-    		.setParameter(1, zona)
-    		.setParameter(2, fecha.trim());
-        
-        lista = consulta.list();
-        return lista;
+      return session.createNamedQuery("TableBeanBinding_DetalleMedidorZonaSICI.getActualizacionSici1", TableBeanBinding_DetalleMedidorZonaSICI.class)
+    		.setParameter("region", region)
+    		.setParameter("zona", zona)
+    		.setParameter("fechaSes", fecha.trim()).list();
     }
 
     @Override
     public List<TableBeanBinding_DetalleMedidorZonaSICI> buscarListaDatosArchivoSICIHistoricoClienteMedidorPorFechaInstalacion(Session session,
             int region, int zona, String fechaIni, String fechaFin) throws RuntimeException {
-        List<TableBeanBinding_DetalleMedidorZonaSICI> lista = null;
-        Query consulta = session.createNamedQuery("TableBeanBinding_DetalleMedidorZonaSICI.getActualizacionSici3")
-    		.setParameter(0, region)
-    		.setParameter(1, zona)
-    		.setParameter(2, fechaIni.trim())
-    		.setParameter(3, fechaFin.trim());
-        
-        lista = consulta.list();
-        return lista;
+      return session.createNamedQuery("TableBeanBinding_DetalleMedidorZonaSICI.getActualizacionSici3", TableBeanBinding_DetalleMedidorZonaSICI.class)
+    		.setParameter("region", region)
+    		.setParameter("zona", zona)
+    		.setParameter("fechaIni", fechaIni.trim())
+    		.setParameter("fechaFin", fechaFin.trim()).list();
     }
 
     @Override
     public List<TableBeanBinding_CabPlanMantenimiento> buscarListaPlanMantenimiento(Session session, String idTipoPlan, int anio, int mes) throws RuntimeException {
-        List<TableBeanBinding_CabPlanMantenimiento> lista = null;
-        Query consulta = session.createNamedQuery("TableBeanBinding_CabPlanMantenimiento.getPlanMantenimi1")
-    		.setParameter(0, idTipoPlan.trim())
-    		.setParameter(1, anio)
-    		.setParameter(2, mes);
-        
-        lista = consulta.list();
-        return lista;
+      return session.createNamedQuery("TableBeanBinding_CabPlanMantenimiento.getPlanMantenimi1", TableBeanBinding_CabPlanMantenimiento.class)
+    		.setParameter("idTipoPlan", idTipoPlan.trim())
+    		.setParameter("anio", anio)
+    		.setParameter("mes", mes).list();
     }
     
     @Override
     public TableBeanBinding_CabPlanMantenimiento buscarPlanMantenimientoSinEjecutarPorMedidor(Session session, String idMedidor) throws RuntimeException {
-        TableBeanBinding_CabPlanMantenimiento plan = null;
-        Query consulta = session.createNamedQuery("TableBeanBinding_CabPlanMantenimiento.getPlanMantenimSinEjecutarXMedidor")
-    		.setParameter(0, idMedidor.trim());
-        
-        plan = (TableBeanBinding_CabPlanMantenimiento)consulta.uniqueResult();
-        return plan;
+      return session.createNamedQuery("TableBeanBinding_CabPlanMantenimiento.getPlanMantenimSinEjecutarXMedidor", TableBeanBinding_CabPlanMantenimiento.class)
+    		.setParameter("idMedidor", idMedidor.trim()).uniqueResult();
     }
 
     @Override
     public List<TableBeanBinding_CabPlanMantenimiento> buscarListaPlanMantenimientoProvinciaDistrito(Session session, String idTipoPlan, int anio, int mes, int idProvincia, int idDistrito) throws RuntimeException {
-        List<TableBeanBinding_CabPlanMantenimiento> lista = null;
-        
-        Query<TableBeanBinding_CabPlanMantenimiento> consulta = session.createNamedQuery("TableBeanBinding_CabPlanMantenimiento.getPlanMantenimi2", TableBeanBinding_CabPlanMantenimiento.class)
-    		.setParameter(0, idTipoPlan.trim())
-    		.setParameter(1, anio)
-    		.setParameter(2, mes)
-    		.setParameter(3, idProvincia)
-    		.setParameter(4, idDistrito);
-        
-        lista = consulta.list();
-        return lista;
+      return session.createNamedQuery("TableBeanBinding_CabPlanMantenimiento.getPlanMantenimi2", TableBeanBinding_CabPlanMantenimiento.class)
+    		.setParameter("idTipoPlan", idTipoPlan.trim())
+    		.setParameter("anio", anio)
+    		.setParameter("mes", mes)
+    		.setParameter("idProvincia", idProvincia)
+    		.setParameter("idDistrito", idDistrito).list();
     }
 
     @Override
@@ -162,7 +126,7 @@ public class BeanBindingDAO  implements BeanBindingDAOLocal {
             cad = tbSuministro.getNumInscripcion();
         }
         try {
-            Query consulta = session.createNamedQuery("TableBeanBinding_DetalleClienteMedidor.getHistoClieMedidor", TableBeanBinding_DetalleClienteMedidor.class)
+            Query<TableBeanBinding_DetalleClienteMedidor> consulta = session.createNamedQuery("TableBeanBinding_DetalleClienteMedidor.getHistoClieMedidor", TableBeanBinding_DetalleClienteMedidor.class)
         		.setParameter("cad", cad);
             
             lista = consulta.list();

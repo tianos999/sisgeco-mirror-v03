@@ -1,7 +1,3 @@
-/*
- * To change this template, choose Tools | Templates
- * and open the template in the editor.
- */
 package facturacion.dao;
 
 import comercial.dao.entity.TbCronogramaFacturacionFacadeLocal;
@@ -36,9 +32,11 @@ public class ProgramaFacturacionDAO implements ProgramaFacturacionDAOLocal {
 	
 	@Autowired
     ServicioUsuario servicioUsuario;
-	
+	@Autowired
     private TbCronogramaFacturacionFacadeLocal tbCronogramaFacturacionFacadeLocal;
+	@Autowired
     private TbPeriodoEstadoDistritoFacadeLocal tbPeriodoEstadoDistritoFacadeLocal;
+	@Autowired
     private TbPeriodoFacadeLocal tbPeriodoFacadeLocal;
     
     @Override
@@ -77,22 +75,22 @@ public class ProgramaFacturacionDAO implements ProgramaFacturacionDAOLocal {
         
         String hql = """
 			from TbCronogramaFacturacion as o 
-			where o.tbCronogramaFacturacionPK.anio=?
-			and o.tbCronogramaFacturacionPK.mes=? 
-			and o.tbCronogramaFacturacionPK.idProvincia=?
-			and o.tbCronogramaFacturacionPK.idDistrito=? 
-			and o.tbCronogramaFacturacionPK.ciclo=?
-			and o.fechaInicioCiclo<?""";
+			where o.tbCronogramaFacturacionPK.anio = :anio
+			and o.tbCronogramaFacturacionPK.mes = :mes 
+			and o.tbCronogramaFacturacionPK.idProvincia = :idProvincia
+			and o.tbCronogramaFacturacionPK.idDistrito = :idDistrito 
+			and o.tbCronogramaFacturacionPK.ciclo = :ciclo
+			and o.fechaInicioCiclo < :fechaInicioCiclo""";
         
-        Query q = s.createQuery(hql)
-            .setParameter(0, cronogramaFacturacion.getAnio())
-            .setParameter(1, cronogramaFacturacion.getMes())
-            .setParameter(2, cronogramaFacturacion.getIdProvincia())
-            .setParameter(3, cronogramaFacturacion.getIdDistrito())
-            .setParameter(4, cronogramaFacturacion.getCiclo())
-            .setParameter(5, cronogramaFacturacion.getFechaInicioCiclo());
+        Query<TbCronogramaFacturacion> q = s.createQuery(hql, TbCronogramaFacturacion.class)
+            .setParameter("anio", cronogramaFacturacion.getAnio())
+            .setParameter("mes", cronogramaFacturacion.getMes())
+            .setParameter("idProvincia", cronogramaFacturacion.getIdProvincia())
+            .setParameter("idDistrito", cronogramaFacturacion.getIdDistrito())
+            .setParameter("ciclo", cronogramaFacturacion.getCiclo())
+            .setParameter("fechaInicioCiclo", cronogramaFacturacion.getFechaInicioCiclo());
         
-        TbCronogramaFacturacion temp = (TbCronogramaFacturacion) q.uniqueResult();
+        TbCronogramaFacturacion temp = q.uniqueResult();
         
         if (temp != null) {
             resultado = true;

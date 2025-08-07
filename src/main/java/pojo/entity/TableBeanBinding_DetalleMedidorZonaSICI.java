@@ -18,13 +18,13 @@ import jakarta.persistence.SqlResultSetMapping;
 @Entity
 @NamedNativeQueries({
     @NamedNativeQuery(name = "TableBeanBinding_DetalleMedidorZonaSICI.getActualizacionSici1",
-        query = "select * from sp_cmed_obteneractualizacionessici( ?,?,?);",
+        query = "select * from sp_cmed_obteneractualizacionessici(:region,:zona,:fechaSes);",
         resultSetMapping = "mapping9"),
     @NamedNativeQuery(name = "TableBeanBinding_DetalleMedidorZonaSICI.getActualizacionSici2",
-        query = "select * from sp_cmed_obteneractualizacionessici( ?,?,?,?);",
+        query = "select * from sp_cmed_obteneractualizacionessici(:region,:zona,:fechaIni,:fechaFin);",
         resultSetMapping = "mapping9"),
     @NamedNativeQuery(name = "TableBeanBinding_DetalleMedidorZonaSICI.getActualizacionSici3",
-        query = "select * from sp_cmed_obteneractualizacionessiciporfechainstalacion( ?,?,?,?);",
+        query = "select * from sp_cmed_obteneractualizacionessiciporfechainstalacion(:region,:zona,:fechaIni,:fechaFin);",
         resultSetMapping = "mapping9")})
 @SqlResultSetMapping(name = "mapping9",
     entities = {@EntityResult(entityClass = TableBeanBinding_DetalleMedidorZonaSICI.class,

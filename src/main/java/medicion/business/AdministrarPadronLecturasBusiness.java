@@ -3264,10 +3264,14 @@ public class AdministrarPadronLecturasBusiness implements AdministrarPadronLectu
 			dataInformeConsumoAtipico.setFlagTuvoMesProcedimientoValido(flagExisteMesProcesoValido);
 
 			if (Boolean.TRUE.equals(flagExisteMesProcesoValido)) {
+			  
 				String mesesProcesoValido = s
 						.createNativeQuery("select * from f_meses_proceso_valido_consumo_atipico(?,?,?);", String.class)
-						.setParameter(1, numInscripcion).setParameter(2, mes).setParameter(3, anio)
+						.setParameter(1, numInscripcion)
+						.setParameter(2, mes)
+						.setParameter(3, anio)
 						.uniqueResultOptional().orElse(null);
+				
 				dataInformeConsumoAtipico.setMesProcedimientoValido(mesesProcesoValido);
 			}
 		} finally {

@@ -1,7 +1,3 @@
-/*
- * To change this template, choose Tools | Templates and open the template in the editor.
- */
-
 package pojo.entity;
 
 import java.io.Serializable;
@@ -21,10 +17,10 @@ import jakarta.persistence.SqlResultSetMapping;
 @Entity
 @NamedNativeQueries({
     @NamedNativeQuery(name = "TableBeanBinding_CabPlanMantenimiento.getPlanMantenimi1",
-        query = "select * from sp_cmed_obtenerplanmantenimiento( ?,?,?);",
+        query = "select * from sp_cmed_obtenerplanmantenimiento(:idTipoPlan,:anio,:mes);",
         resultSetMapping = "mapping10"),
     @NamedNativeQuery(name = "TableBeanBinding_CabPlanMantenimiento.getPlanMantenimi2",
-        query = "select * from sp_cmed_obtenerplanmantenimiento_region_zona( ?,?,?,?,?);",
+        query = "select * from sp_cmed_obtenerplanmantenimiento_region_zona(:idTipoPlan,:anio,:mes,:idProvincia,:idDistrito);",
         resultSetMapping = "mapping10"),
     @NamedNativeQuery(name = "TableBeanBinding_CabPlanMantenimiento.getPlanMantenimi3",
         query = "select * from sp_cmed_getplanmantenimientopreventivo();",
@@ -34,7 +30,7 @@ import jakarta.persistence.SqlResultSetMapping;
         resultSetMapping = "mapping10"),
     @NamedNativeQuery(
         name = "TableBeanBinding_CabPlanMantenimiento.getPlanMantenimSinEjecutarXMedidor",
-        query = "select * from sp_cmed_obtenerplanmantenimientosinejecutarpormedidor(?);",
+        query = "select * from sp_cmed_obtenerplanmantenimientosinejecutarpormedidor(:idMedidor);",
         resultSetMapping = "mapping10")})
 @SqlResultSetMapping(name = "mapping10",
     entities = {@EntityResult(entityClass = TableBeanBinding_CabPlanMantenimiento.class,

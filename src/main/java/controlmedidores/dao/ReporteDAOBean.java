@@ -1,7 +1,3 @@
-/*
- * To change this template, choose Tools | Templates
- * and open the template in the editor.
- */
 package controlmedidores.dao;
 
 import java.io.IOException;
@@ -33,16 +29,11 @@ public class ReporteDAOBean  implements ReporteDAOLocal {
     @Override
     public List<TableBeanBinding_DetalleMedidorZonaSICI> buscarListaDatosArchivoSICIHistoricoClienteMedidor(Session session,
             int region, int zona, String fechaIni, String fechaFin) throws RuntimeException {
-        List<TableBeanBinding_DetalleMedidorZonaSICI> lista = null;
-        Query consulta = session.createNamedQuery("TableBeanBinding_DetalleMedidorZonaSICI.getActualizacionSici2")
-    		.setParameter(0, region)
-    		.setParameter(1, zona)
-    		.setParameter(2, fechaIni.trim())
-    		.setParameter(3, fechaFin.trim());
-        
-
-        lista = consulta.list();
-        return lista;
+        return session.createNamedQuery("TableBeanBinding_DetalleMedidorZonaSICI.getActualizacionSici2", TableBeanBinding_DetalleMedidorZonaSICI.class)
+    		.setParameter("region", region)
+    		.setParameter("zona", zona)
+    		.setParameter("fechaIni", fechaIni.trim())
+    		.setParameter("fechaFin", fechaFin.trim()).list();
     }
 
     @Override

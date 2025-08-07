@@ -581,8 +581,6 @@ public class AdministrarReciboBusiness implements AdministrarReciboBusinessLocal
     String cad = "";
     try {
       s = Sesion.getSesionComercial();
-      // cad = administrarReciboDAOLocal.generarCobroSaldoAFavor(dataSourceProceso, anio, mes,
-      // id_provincia, id_distrito, id_ciclo);
       List<TO_RecibosSaldoAFavor> listRecibosSaldoAFavor = administrarReciboDAOLocal
           .buscarRecibosCobroSaldoAFavor(s, anio, mes, id_provincia, id_distrito, id_ciclo);
       for (TO_RecibosSaldoAFavor reciboSaldoAFavor : listRecibosSaldoAFavor) {
@@ -631,9 +629,10 @@ public class AdministrarReciboBusiness implements AdministrarReciboBusinessLocal
           null, true);
       verlog.debug("Actualizando saldo pendiente suministro " + torsaf.getNumInscripcion());
 
-      TbSuministro tbSuministro =
-          (TbSuministro) s.createNamedQuery("TbSuministro.findByNumInscripcion")
-              .setParameter("numInscripcion", torsaf.getNumInscripcion()).uniqueResult();
+      TbSuministro tbSuministro = s.createNamedQuery("TbSuministro.findByNumInscripcion", TbSuministro.class)
+        .setParameter("numInscripcion", torsaf.getNumInscripcion())
+        .uniqueResult();
+      
       tbSuministro.setSaldoPendiente(saldoPendiente.doubleValue());
       s.merge(tbSuministro);
       rpta = true;
@@ -740,75 +739,17 @@ public class AdministrarReciboBusiness implements AdministrarReciboBusinessLocal
       listaReciboFacturacionFlag = administrarReciboDAOLocal.buscarReciboFacturacionFlag(s, anio,
           mes, id_provincia, id_distrito, id_ciclo);
 
-      // if (listaReciboFacturacionFlag.size() > 0) {
-      //
       List<TbGrupo> listaGrupo = null;
       List<TbRutaReparto> listaRutaReparto = null;
       List<TbSecuenciaReparto> listaSecuenciaReparto = new ArrayList<TbSecuenciaReparto>();
-      // listaGrupo = servicioListas.getListaGrupo();
-      // listaRutaReparto = administrarSuministroDAOLocal.buscaRutasReparto(s, id_provincia,
-      // id_distrito);
-      // if (listaRutaReparto.size() > 0) {
-      // for (TbRutaReparto aux : listaRutaReparto) {
-      // //verlog.debug("auxID: " + aux.getIdCorrRutaReparto());
-      // if (aux.getIdCorrRutaReparto() != null) {
-      // TbSecuenciaReparto tbSecuenciaReparto =
-      // administrarSuministroDAOLocal.buscarSecuenciaRepartoPorRutaReparto(s,
-      // aux.getIdCorrRutaReparto().intValue());
-      // if (tbSecuenciaReparto != null) {
-      // listaSecuenciaReparto.add(tbSecuenciaReparto);
-      // }
-      // }
-      // }
-      //// }
       List<TbReciboFacturacionCargos> listaReciboFacturacionCargosTodos =
           new ArrayList<TbReciboFacturacionCargos>();
       List<TablaBeanBinding_SeisUltimosConsumos> listaSeisUltimosConsumosTodos =
           new ArrayList<TablaBeanBinding_SeisUltimosConsumos>();
-      // for (fa_TableBeanBinding_Recibo_Facturacion_Flag aux : listaReciboFacturacionFlag) {
-      // //cargos
-      // List<TbReciboFacturacionCargos> listaReciboFacturacionCargos=null;
-      // listaReciboFacturacionCargos= administrarReciboDAOLocal.buscarReciboFacturacionCargos(s,
-      // aux.getIdCorrRecfac());
-      // if(listaReciboFacturacionCargos!=null && listaReciboFacturacionCargos.size()>0){
-      // for (TbReciboFacturacionCargos auxCargos : listaReciboFacturacionCargos) {
-      // //auxSeis.setNumInscripcion(aux.getNumInscripcion());
-      // listaReciboFacturacionCargosTodos.add(auxCargos);
-      // }
-      // }
-      // //consumos
-      List<TablaBeanBinding_SeisUltimosConsumos> listaSeisUltimosConsumos = null;
-      // listaSeisUltimosConsumos=beanBindingMedicionDAOLocal.getSeisUltimosConsumos(s,
-      // aux.getNumInscripcion());
-      // if(listaSeisUltimosConsumos!=null ||listaSeisUltimosConsumos.size()>0){
-      // for (TablaBeanBinding_SeisUltimosConsumos auxSeis : listaSeisUltimosConsumos) {
-      // auxSeis.setNumInscripcion(aux.getNumInscripcion());
-      // listaSeisUltimosConsumosTodos.add(auxSeis);
-      // }
-      // }
-      // //monto
-      // int parteEntera=0;
-      // String montoTotalTexto="";
-      // BigDecimal total=aux.getTotalPendiente();
-      // if(total!=null){
-      // parteEntera=total.intValue();
-      // double parteDecimal= total.doubleValue() -parteEntera;
-      // montoTotalTexto=NumerosALetrasScriptlet.convertirLetras(parteEntera)+" CON
-      // "+String.valueOf(parteDecimal).substring(2)+ "/100 SOLES";
-      // //verlog.debug("montoTexto: " + montoTotalTexto);
-      // }
-      // aux.setTotalTexto(montoTotalTexto);
-      // }
-      // SQLiteReciboFacturacionFlag.getInstance().guardar("f:/tempSQLite.sqlite",
-      // listaReciboFacturacionFlag, listaReciboFacturacionCargosTodos, listaGrupo,
-      // listaRutaReparto, listaSecuenciaReparto, listaSeisUltimosConsumosTodos);
-      // SQLiteReciboFacturacionFlag.getInstance().abrir("tempSQLite.sqlite");
-      // }
     } finally {
       Sesion.cerrarSession(s);
     }
     return new ArrayList<Object>();
-    // return listaReciboFacturacionFlag;
   }
 
   @Override
@@ -905,19 +846,21 @@ public class AdministrarReciboBusiness implements AdministrarReciboBusinessLocal
     String nombreArchivo = "";
     try {
       s = Sesion.getSesionComercial();
-      tbDistritoImpresion =
-          (TbDistrito) s.createNamedQuery("TbDistrito.findByIdProvinciaIdDistrito")
-              .setParameter("idProvincia", id_provincia).setParameter("idDistrito", id_distrito)
-              .uniqueResult();
+      tbDistritoImpresion = s.createNamedQuery("TbDistrito.findByIdProvinciaIdDistrito", TbDistrito.class)
+        .setParameter("idProvincia", id_provincia)
+        .setParameter("idDistrito", id_distrito)
+        .uniqueResult();
 
       nombreDistritoConcatenado = obtenerNombreDistritoConcatenado(tbDistritoImpresion);
       nombreCiclo = "CICLO" + String.format("%02d", id_ciclo);
       nombreMes = sisgeco.seguridad.helper.Funciones.getNombreMes(mes);
       nombreArchivo = "recibos" + nombreDistritoConcatenado + nombreCiclo;
+      
       if (idSector > 0) {
         nombreSector = "SECTOR" + String.format("%02d", idSector);
         nombreArchivo += nombreSector;
       }
+      
       nombreArchivo += nombreMes + anio;
       archivo = new StringBuilder(this.dir_recibo + nombreArchivo);
       SimpleDateFormat sdf = new SimpleDateFormat("yyyy_MM_dd_HH_mm_ss");
@@ -931,9 +874,8 @@ public class AdministrarReciboBusiness implements AdministrarReciboBusinessLocal
       double maximoPartes = 4.0;
       long cantidadRegistroSegunMaximoParte = 0;
       verlog.info("INICIO: " + sdf.format(new Date()));
+      
       if (sqlr.preparar(archivo.toString())) {
-        /////////////////////////////////////////////////////////////////
-        /////////////////////////////////////////////////////////////////
         verlog.info("*********Consulta de Recibos*********");
         List<fac_TableBeanBinding_Baja_Recibo_Facturacion> listaRecibos =
             new ArrayList<fac_TableBeanBinding_Baja_Recibo_Facturacion>(1);
@@ -944,17 +886,9 @@ public class AdministrarReciboBusiness implements AdministrarReciboBusinessLocal
         registrarAccion(s, id_provincia, id_distrito, id_ciclo, anio, mes, listaRecibos.size());
         listaRecibos.clear();
         listaRecibos = null;
-        /////////////////////////////////////////////////////////////////
-        /////////////////////////////////////////////////////////////////
         verlog.info("*********Consulta de Cargos*********");
         List<fac_TableBeanBinding_Baja_Recibo_Facturacion_Cargos> listaCargos =
             new ArrayList<fac_TableBeanBinding_Baja_Recibo_Facturacion_Cargos>(1);
-        // listaCargos = administrarReciboDAOLocal.BajarReciboFacturacionCargosDirecto(s, anio, mes,
-        // id_provincia, id_distrito, id_ciclo, idSector);
-        // verlog.debug("-->Total Cargos = " + listaCargos.size());
-        // sqlr.guardarReciboFacturacionCargos(listaCargos);
-        // listaCargos.clear();
-        // listaCargos = null;
         Long totalCargos = administrarReciboDAOLocal.BajarReciboFacturacionCargosCountPaginado(s,
             anio, mes, id_provincia, id_distrito, id_ciclo, idSector);
         verlog.info("-->Total Cargos = " + totalCargos);
@@ -979,7 +913,6 @@ public class AdministrarReciboBusiness implements AdministrarReciboBusinessLocal
           }
         }
 
-        /////////////////////////////////////////////////////////////////
         verlog.info("*********Consulta Datos1*********");
         offset = 0;
         List<fac_TableBeanBinding_Baja_Recibos_Datos1> listaDatos1 =
@@ -990,21 +923,7 @@ public class AdministrarReciboBusiness implements AdministrarReciboBusinessLocal
         sqlr.guardarReciboFacturacionDatos1(listaDatos1);
         listaDatos1.clear();
         listaDatos1 = null;
-        // Long totalDatos1 = administrarReciboDAOLocal.BajarReciboDatos1Count(s, anio, mes,
-        // id_provincia, id_distrito, id_ciclo, idSector);
-        // verlog.info("---> Total Datos1 = " + totalDatos1);
-        // while (offset < totalDatos1) {
-        // listaDatos1 = administrarReciboDAOLocal.BajarReciboDatos1(s, anio, mes, id_provincia,
-        // id_distrito, id_ciclo, idSector, offset, limit);
-        // sqlr.guardarReciboFacturacionDatos1(listaDatos1);
-        // offset += limit;
-        // listaDatos1.clear();
-        // listaDatos1 = null;
-        // verlog.debug("listaDatos1 offset = " + offset);
-        // }
-
-        /////////////////////////////////////////////////////////////////
-        /////////////////////////////////////////////////////////////////
+        
         verlog.info("*********Consulta Datos2*********");
         offset = 0;
         List<fac_TableBeanBinding_Baja_Recibos_Datos2> listaDatos2 =
@@ -1015,29 +934,10 @@ public class AdministrarReciboBusiness implements AdministrarReciboBusinessLocal
         sqlr.guardarReciboFacturacionDatos2(listaDatos2);
         listaDatos2.clear();
         listaDatos2 = null;
-        // Long totalDatos2 = administrarReciboDAOLocal.BajarReciboDatos2Count(s, anio, mes,
-        // id_provincia, id_distrito, id_ciclo, idSector);
-        // verlog.info("---> Total Datos2 = " + totalDatos2);
-        // while (offset < totalDatos2) {
-        // listaDatos2 = administrarReciboDAOLocal.BajarReciboDatos2(s, anio, mes, id_provincia,
-        // id_distrito, id_ciclo, idSector, offset, limit);
-        // sqlr.guardarReciboFacturacionDatos2(listaDatos2);
-        // offset += limit;
-        // verlog.debug("listaDatos2 offset = " + offset);
-        // listaDatos2.clear();
-        // listaDatos2 = null;
-        // }
-        /////////////////////////////////////////////////////////////////
-        /////////////////////////////////////////////////////////////////
+        
         verlog.info("*********Consulta Datos3*********");
         List<fac_TableBeanBinding_Baja_Recibos_Datos3> listaDatos3 =
             new ArrayList<fac_TableBeanBinding_Baja_Recibos_Datos3>(1);
-        // listaDatos3 = administrarReciboDAOLocal.BajarReciboDatos3Directo(s, anio, mes,
-        // id_provincia, id_distrito, id_ciclo, idSector);
-        // verlog.debug("---> Total Datos3 = " + listaDatos3.size());
-        // sqlr.guardarReciboFacturacionDatos3(listaDatos3);
-        // listaDatos3.clear();
-        // listaDatos3 = null;
         Long totalDatos3 = administrarReciboDAOLocal.BajarReciboDatos3Count(s, anio, mes,
             id_provincia, id_distrito, id_ciclo, idSector);
         verlog.info("---> Total Datos3 = " + totalDatos3);
@@ -1062,8 +962,6 @@ public class AdministrarReciboBusiness implements AdministrarReciboBusinessLocal
           }
         }
 
-        /////////////////////////////////////////////////////////////////
-        /////////////////////////////////////////////////////////////////
         verlog.info("*********Consulta Datos4*********");
         offset = 0;
         List<fac_TableBeanBinding_Baja_Recibos_Datos4> listaDatos4 =
@@ -1074,20 +972,7 @@ public class AdministrarReciboBusiness implements AdministrarReciboBusinessLocal
         sqlr.guardarReciboFacturacionDatos4(listaDatos4);
         listaDatos4.clear();
         listaDatos4 = null;
-        // Long totalDatos4 = administrarReciboDAOLocal.BajarReciboDatos4Count(s, anio, mes,
-        // id_provincia, id_distrito, id_ciclo, idSector);
-        // verlog.info("---> Total Datos4 = " + totalDatos4);
-        // while (offset < totalDatos4) {
-        // listaDatos4 = administrarReciboDAOLocal.BajarReciboDatos4(s, anio, mes, id_provincia,
-        // id_distrito, id_ciclo, idSector, offset, limit);
-        // sqlr.guardarReciboFacturacionDatos4(listaDatos4);
-        // offset += limit;
-        // verlog.debug("listaDatos4 offset = " + offset);
-        // listaDatos4.clear();
-        // listaDatos4 = null;
-        // }
-        /////////////////////////////////////////////////////////////////
-        /////////////////////////////////////////////////////////////////
+        
         TbDistrito tbDistrito = (TbDistrito) s.get(TbDistrito.class,
             (Serializable) new TbDistritoPK(id_provincia, id_distrito));
         Tb_Global global = new Tb_Global();
@@ -1100,7 +985,7 @@ public class AdministrarReciboBusiness implements AdministrarReciboBusinessLocal
         global.setDesc_distrito(tbDistrito.getDescripcionDistrito());
         global.setTotal_recibos(totalRecibos);
         sqlr.guardarGlobal(global);
-        /////////////////////////////////////////////////////////////////
+        
         List<fac_TableBeanBinding_Baja_Recibos_Grupos> BajarReciboGrupos =
             administrarReciboDAOLocal.BajarReciboGrupos(s, id_provincia, id_distrito);
         List<fac_TableBeanBinding_Baja_Recibos_SectoresComerciales> BajarReciboSectoresComerciales =
@@ -1124,12 +1009,6 @@ public class AdministrarReciboBusiness implements AdministrarReciboBusinessLocal
             .info("Total Desagúe industrial facturado = " + listaDesagueIndustrialFacturado.size());
         sqlr.guardarDesagueIndustrialFacturado(listaDesagueIndustrialFacturado);
 
-        // verlog.info("Consulta de Caritas Suministro");
-        // List<fac_TableBeanBinding_Baja_Caritas_Suministro> listaCaritasSuministro =
-        // administrarReciboDAOLocal.BajarReciboCaritasSuministroDirecto(s, anio, mes, id_provincia,
-        // id_distrito, id_ciclo, idSector);
-        // verlog.info("Total Caritas Suministro = " + listaCaritasSuministro.size());
-        // sqlr.guardarCaritasSuministro(listaCaritasSuministro);
         verlog.info("Consulta QR VISA Suministro");
         List<fac_TableBeanBinding_Baja_QR_Visa_Suministro> listaQRVisaSuministro =
             administrarReciboDAOLocal.BajarReciboQRVisaSuministroDirecto(s, anio, mes, id_provincia,
@@ -1248,8 +1127,8 @@ public class AdministrarReciboBusiness implements AdministrarReciboBusinessLocal
               tx = s.beginTransaction();
               tx.begin();
               for (TO_PagoReciboEntidadFinanciera pagoRecibo : recSum) {
-                TbReciboFacturacion tbReciboFacturacion = (TbReciboFacturacion) s
-                    .createNamedQuery("TbReciboFacturacion.findByIdCorrRecfac")
+                TbReciboFacturacion tbReciboFacturacion = s
+                    .createNamedQuery("TbReciboFacturacion.findByIdCorrRecfac", TbReciboFacturacion.class)
                     .setParameter("idCorrRecfac", pagoRecibo.getIdCorrRecFac()).uniqueResult();
 
                 if (tbReciboFacturacion != null) {
@@ -1368,35 +1247,16 @@ public class AdministrarReciboBusiness implements AdministrarReciboBusinessLocal
 
   private void pagarReciboEntidadFinanciera(Session s, TbReciboFacturacion tbReciboFacturacion,
       TbRecaudacionDiaria tbRecaudacionDiaria, PagoCuotasConvenios pcc, Long numeroAsiento) {
-    // Transaction tx = null;
+    
     try {
-      // tx = s.beginTransaction();
-      // tx.begin();
       administrarPagosLocal.pagarReciboFacturacion(s, tbReciboFacturacion, tbRecaudacionDiaria, pcc,
           numeroAsiento, true);
-      // administrarPagosLocal.registrarAsientoCajaPorPagoDocumento(s,
-      // 1,Parametro.idTipoDocumentoSustentoRF_ASIENTOS_CONTABLES.getInt(),
-      // tbReciboFacturacion.getReccolSerie(), tbReciboFacturacion.getReccolCodigo(),
-      // tbReciboFacturacion.getReccolVerificacion(), tbRecaudacionDiaria.getMontoRecaudado(),
-      // tbReciboFacturacion.getIdProvincia(), tbReciboFacturacion.getIdDistrito(),
-      // tbReciboFacturacion.getTbSuministro().getNumInscripcion(), numeroAsiento,
-      // tbReciboFacturacion.getIdProvinciaCancelado(),
-      // tbReciboFacturacion.getIdDistritoCancelado());
-      // tx.commit();
     } catch (ExceptionAdministrarPagos e) {
       verlog.warn(
           "AdministrarRecibosBusiness, pagarReciboEntidadFinanciera-------->" + e.getMessage());
-      // if (tx != null) {
-      // tx.rollback();
-      // }
-      // throw e;
     } catch (Exception e) {
       verlog.warn(
           "AdministrarRecibosBusiness, pagarReciboEntidadFinanciera-------->" + e.getMessage());
-      // if (tx != null) {
-      // tx.rollback();
-      // }
-      // throw new RuntimeException(e.getMessage());
     }
   }
 
@@ -1427,8 +1287,7 @@ public class AdministrarReciboBusiness implements AdministrarReciboBusinessLocal
           from TbCuentaCorrienteDetalle as o 
           where o.tbCuentaCorriente.numInscripcion = :numInscripcion 
           order by o.idCorrTbCuentaCorrienteDetalle desc 
-          limit 1
-      """;
+          limit 1""";
       
       // Registrando movimiento en cuenta corriente
       TbCuentaCorrienteDetalle corrienteDetalle_actual = s
@@ -1510,10 +1369,9 @@ public class AdministrarReciboBusiness implements AdministrarReciboBusinessLocal
                         from TbPagoDoble as t
                         where t.idCorrRecfac = :idCorrRecfac
                         and t.idEntidadFinanciera = :idEntidadFinanciera
-                        and t.planillaEntidadFinanciera = :planillaEntidadFinanciera;
-                        """;
+                        and t.planillaEntidadFinanciera = :planillaEntidadFinanciera;""";
 
-                    tbPagoDoble = (TbPagoDoble) s.createQuery(hql, TbPagoDoble.class)
+                    tbPagoDoble = s.createQuery(hql, TbPagoDoble.class)
                         .setParameter("idCorrRecfac", pagoRecibo.getIdCorrRecFac())
                         .setParameter("idEntidadFinanciera", Short.valueOf(idEntidadFinancieraT))
                         .setParameter("planillaEntidadFinanciera", planillaEntidadFinanciera)
@@ -2514,9 +2372,6 @@ public class AdministrarReciboBusiness implements AdministrarReciboBusinessLocal
       switchConvenio: switch (estadoConvenio) {
         case IdEstadoConvenio_ACTIVO:
           break switchConvenio;
-        // case IdEstadoConvenio_ANULADO:
-        // throw new ExceptionConvenio("NO SE PUEDE BAJAR CONVENIO " +
-        // tbConvenio.getIdCorrConvenios() + " DEBIDO A QUE SE ENCUENTRA ANULADO");
         case IdEstadoConvenio_CONCLUIDO:
           throw new ExceptionConvenio("NO SE PUEDE BAJAR CONVENIO "
               + tbConvenio.getIdCorrConvenios() + " DEBIDO A QUE HA CULMINADO");
@@ -2535,10 +2390,8 @@ public class AdministrarReciboBusiness implements AdministrarReciboBusinessLocal
             case IdEstadoCuotaConvenioT_FACTURADA:
             case IdEstadoCuotaConvenioT_REFINANCIADA: // preguntar a martin
               lista.add(tbConvenioCuotas);
-              // hsConvenioCuotases.remove(tbConvenioCuotas);
               break switchCuotaConvenio;
             case IdEstadoCuotaConvenioT_ANULADA:
-              // hsConvenioCuotases.remove(tbConvenioCuotas);
               verlog.debug("CUOTA DE CONVENIO " + tbConvenioCuotas + " ESTA ANULADA");
               break switchCuotaConvenio;
             case IdEstadoCuotaConvenioT_CANCELADA:
@@ -2559,8 +2412,6 @@ public class AdministrarReciboBusiness implements AdministrarReciboBusinessLocal
     forConvenio: for (TbConvenio tbConvenio : keySetTbConvenios) {
       if (!Parametro.getTipoConvenio(tbConvenio.getIdTipoConvenioT())
           .compare(Parametro.IdTipoConvenio_POR_ENCARGATURA.getVal())) {
-        // int countByTbConvenio = tbConvenioCuotasFacadeLocal.countByTbConvenio(s,
-        // tbConvenio.getIdCorrConvenios());
         List<TbConvenioCuotas> listaTbConvenioCuotases = mapConvenioCuotas.get(tbConvenio);
         List<TbConvenioRecibos> tbConvenioReciboses =
             (List<TbConvenioRecibos>) tbConvenio.getTbConvenioRecibosCollection();
@@ -2604,7 +2455,7 @@ public class AdministrarReciboBusiness implements AdministrarReciboBusinessLocal
             List<TbConvenioRecibosCargos> listaTbConvenioRecibosCargosPorPrioridad =
                 tbConvenioRecibosCargosFacadeLocal
                     .buscarTbConvenioRecibosCargosXIdCorrConvDocXPrioridad(s, tbConvenioRecibos);
-            // verlog.debug("\t\tCARGOS "+listaTbConvenioRecibosCargosPorPrioridad);
+            
             forConvenioReciboCargo: for (TbConvenioRecibosCargos tbConvenioRecibosCargos : listaTbConvenioRecibosCargosPorPrioridad) {
               boolean existe = listaTbConvenioRecibosCargos.contains(tbConvenioRecibosCargos);
               if (existe) {
@@ -2968,11 +2819,18 @@ public class AdministrarReciboBusiness implements AdministrarReciboBusinessLocal
     tbAccion.setCantidad(cantidad);
     tbAccion.setFlagPorOcurrencia(Boolean.FALSE);
     tbAccion.setIdTipoServiceT(Parametro.IdTipoServiceT_CONTRATISTA.getVal());
-    TbTipoClasificacionAccionArea tbTipoClasificacionAccionArea = (TbTipoClasificacionAccionArea) s
-        .createQuery(
-            "from TbTipoClasificacionAccionArea as o where o.tbTipoClasificacionAccionAreaPK.idAreaT =? and o.tbTipoClasificacionAccionAreaPK.codTipoAccion =? and o.tbTipoClasificacionAccionAreaPK.idClasificacionAccionT ='M'")
-        .setParameter(0, Parametro.IdAreaCas_Facturacion.getInt())
-        .setParameter(1, Parametro.IdTipoAccion_DistribucionRecibos.getInt()).uniqueResult();
+    
+    String hql = """
+      from TbTipoClasificacionAccionArea as o 
+      where o.tbTipoClasificacionAccionAreaPK.idAreaT = :idArea 
+      and o.tbTipoClasificacionAccionAreaPK.codTipoAccion = :codTipoAccion 
+      and o.tbTipoClasificacionAccionAreaPK.idClasificacionAccionT = 'M'""";
+    
+    TbTipoClasificacionAccionArea tbTipoClasificacionAccionArea =  s.createQuery(hql, TbTipoClasificacionAccionArea.class)
+        .setParameter("idArea", Parametro.IdAreaCas_Facturacion.getInt())
+        .setParameter("codTipoAccion", Parametro.IdTipoAccion_DistribucionRecibos.getInt())
+        .uniqueResult();
+    
     tbAccion.setTbTipoClasificacionAccionArea(tbTipoClasificacionAccionArea);
     s.persist(tbAccion);
   }
@@ -2987,8 +2845,8 @@ public class AdministrarReciboBusiness implements AdministrarReciboBusinessLocal
     Integer numCuota;
     Long idCorrConvenios;
     TbConvenioCuotas cuota = null;
+    
     if (recFac != null) {
-      // System.out.println("recFac: " + recFac.getIdCorrRecfac());
       for (TbReciboFacturacionCargos rfcargo : recFac.getTbReciboFacturacionCargosCollection()) {
         if (Parametro.IdConcepto_FONAVI.compare("" + rfcargo.getTbConceptos().getIdConcepto())) {
           numCuota = rfcargo.getNumCuota();
@@ -3083,6 +2941,7 @@ public class AdministrarReciboBusiness implements AdministrarReciboBusinessLocal
     Date now = Calendar.getInstance().getTime();
     TbNota tbNota = s.createNamedQuery("TbNota.findByIdCorrRecfac", TbNota.class)
         .setParameter("idCorrRecfac", tbReciboFacturacion.getIdCorrRecfac()).uniqueResult();
+    
     if (tbNota != null && (tbNota.getTotalPagoUsuario().compareTo(BigDecimal.ZERO) == 0)) {
       tbReciboFacturacion
           .setIdEstadoReciboT((short) Parametro.IdEstadoPagoRF_PAGO_CREDITO.getInt());
@@ -3253,9 +3112,7 @@ public class AdministrarReciboBusiness implements AdministrarReciboBusinessLocal
       s = Sesion.getSesionConsultasComercial();
       tx = s.beginTransaction();
       tbReclamo = (TbReclamo) s.get(TbReclamo.class, tbReclamo.getIdCorrReclamo());
-      // tbReclamoFacadeLocal.revertirEstadoOriginalRecibosEnReclamo(s, tbReclamo);
-      // tbReclamoFacadeLocal.derivarReclamoFinalizado(s, tbReclamo,
-      // Parametro.IdTipoFinalizacionReclamoT_REFACTURACION.getInt(), recibosRefacturados);
+      
       tbReclamoFacadeLocal.finalizarProcesoReclamo(s, tbReclamo, (numRecibos == null)
           ? Parametro.IdTipoFinalizacionReclamoT_REFACTURACION_SOLICITUD_APLICACION
           : Parametro.IdTipoFinalizacionReclamoT_CONSUMO_ATRIBUIBLE_USUARIO_ANTERIOR_SOLICITUD_APLICACION,
@@ -3318,11 +3175,9 @@ public class AdministrarReciboBusiness implements AdministrarReciboBusinessLocal
                     .uniqueResult();
             verlog.debug("monto: " + tbQuejaResolucionSunassMesesRefacturar.getMonto()
                 + " volumen: " + tbQuejaResolucionSunassMesesRefacturar.getVolumen());
+            
             if (tbReciboFacturacion.getIdEstadoReciboT() == Parametro.IdEstadoPagoRF_RECLAMO
-                .getInt() /*
-                           * || tbReciboFacturacion.getIdEstadoReciboT() ==
-                           * Parametro.IdEstadoPagoRF_QUEJA.getInt()
-                           */) {
+                .getInt()) {
               recibosRefacturados = recibosRefacturados + tbReciboFacturacion.getReccolSerie() + "-"
                   + tbReciboFacturacion.getReccolCodigo() + "-"
                   + tbReciboFacturacion.getReccolVerificacion() + (" (")
@@ -3589,9 +3444,6 @@ public class AdministrarReciboBusiness implements AdministrarReciboBusinessLocal
         tbReclamo = (TbReclamo) s.get(TbReclamo.class, tbReclamo.getIdCorrReclamo());
         if (clienteImpugna != null)
           tbRecursoReconsideracion.getTbNegociacion().setFlagClienteImpugna(clienteImpugna);
-        // tbReclamoFacadeLocal.revertirEstadoOriginalRecibosEnReclamo(s, tbReclamo);
-        // tbReclamoFacadeLocal.derivarReclamoFinalizado(s, tbReclamo,
-        // Parametro.IdTipoFinalizacionReclamoT_REFACTURACION.getInt(), recibosRefacturados);
         tbReclamoFacadeLocal.finalizarProcesoReclamo(s, tbReclamo, (numRecibos == null)
             ? Parametro.IdTipoFinalizacionReclamoT_REFACTURACION_RECONSIDERACION
             : Parametro.IdTipoFinalizacionReclamoT_CONSUMO_ATRIBUIBLE_USUARIO_ANTERIOR_RECONSIDERACION,
@@ -3635,8 +3487,8 @@ public class AdministrarReciboBusiness implements AdministrarReciboBusinessLocal
       int tipoTablaConsultar =
           Parametro.idTipoTablaConsultar_TB_RECLAMO_MESES_REFACTURAR_CONCEPTOS.getInt();
       String recibosRefacturados = " ";
+      
       if (tbReclamo != null) {
-        // System.out.println("1");
         if (tbReclamo.getTbTipoReclamoProblema()
             .getIdCorrTipoReclamoProblema() != (long) Parametro.idTipoReclamoProblema_CONSUMO_ATRIBUIBLE_USUARIO_ANTERIOR
                 .getInt()) { // No es por consumo atribuible
@@ -3744,13 +3596,10 @@ public class AdministrarReciboBusiness implements AdministrarReciboBusinessLocal
         s = Sesion.getSesionConsultasComercial();
         tx = s.beginTransaction();
         tbReclamo = (TbReclamo) s.get(TbReclamo.class, numReclamo);
+        
         if (clienteImpugna != null)
           tbReclamo.getTbNegociacion().setFlagClienteImpugna(clienteImpugna);
-        /*
-         * tbReclamoFacadeLocal.revertirEstadoOriginalRecibosEnReclamo(s, tbReclamo);
-         * tbReclamoFacadeLocal.derivarReclamoFinalizado(s, tbReclamo,
-         * Parametro.IdTipoFinalizacionReclamoT_REFACTURACION.getInt(), recibosRefacturados);
-         */
+        
         tbReclamoFacadeLocal.finalizarProcesoReclamo(s, tbReclamo,
             (numRecibos == null) ? Parametro.IdTipoFinalizacionReclamoT_REFACTURACION_RECLAMO
                 : Parametro.IdTipoFinalizacionReclamoT_CONSUMO_ATRIBUIBLE_USUARIO_ANTERIOR_RECLAMO,
@@ -3771,8 +3620,7 @@ public class AdministrarReciboBusiness implements AdministrarReciboBusinessLocal
     }
     return mensaje;
   }
-  // **************************************************************************
-
+  
   @Override
   public String bajarRecibosFacturacionPeriodoSuministrosParaImpresion(int anio, int mes,
       List<Long> suministros) throws Exception {
@@ -3799,10 +3647,10 @@ public class AdministrarReciboBusiness implements AdministrarReciboBusinessLocal
       suministrosParaImpresion = suministrosParaImpresion.substring(0, ultimaComa);
       verlog.debug("********************suministrosParaImpresion: " + suministrosParaImpresion);
       verlog.debug("inicio en " + Calendar.getInstance().getTimeInMillis());
+      
       if (sqlr.preparar(archivo.toString())) {
         s = Sesion.getSesionComercial();
-        /////////////////////////////////////////////////////////////////
-        /////////////////////////////////////////////////////////////////
+        
         verlog.debug("Consulta de Recibos");
         List<fac_TableBeanBinding_Baja_Recibo_Facturacion> listaRecibos =
             new ArrayList<fac_TableBeanBinding_Baja_Recibo_Facturacion>(1);
@@ -3812,8 +3660,7 @@ public class AdministrarReciboBusiness implements AdministrarReciboBusinessLocal
         sqlr.guardarReciboFacturacion(listaRecibos);
         listaRecibos.clear();
         listaRecibos = null;
-        /////////////////////////////////////////////////////////////////
-        /////////////////////////////////////////////////////////////////
+        
         verlog.debug("Consulta de Cargos");
         List<fac_TableBeanBinding_Baja_Recibo_Facturacion_Cargos> cargos =
             new ArrayList<fac_TableBeanBinding_Baja_Recibo_Facturacion_Cargos>(1);
@@ -3822,6 +3669,7 @@ public class AdministrarReciboBusiness implements AdministrarReciboBusinessLocal
                 anio, mes, suministrosParaImpresion);
         verlog.debug("---> Total Cargos = " + totalCargos);
         offset = 0;
+        
         while (offset < totalCargos) {
           cargos = administrarReciboDAOLocal.BajarReciboFacturacionCargosPeriodoSuministrosPaginado(
               s, anio, mes, suministrosParaImpresion, offset, limit);
@@ -3830,7 +3678,7 @@ public class AdministrarReciboBusiness implements AdministrarReciboBusinessLocal
           cargos = null;
           verlog.debug("offset = " + offset);
         }
-        /////////////////////////////////////////////////////////////////
+        
         verlog.debug("Consulta Datos1");
         offset = 0;
         List<fac_TableBeanBinding_Baja_Recibos_Datos1> datos1 =
@@ -3847,8 +3695,6 @@ public class AdministrarReciboBusiness implements AdministrarReciboBusinessLocal
           verlog.debug("offset = " + offset);
         }
 
-        /////////////////////////////////////////////////////////////////
-        /////////////////////////////////////////////////////////////////
         verlog.debug("Consulta Datos2");
         offset = 0;
         List<fac_TableBeanBinding_Baja_Recibos_Datos2> datos2 =
@@ -3864,8 +3710,7 @@ public class AdministrarReciboBusiness implements AdministrarReciboBusinessLocal
           verlog.debug("offset = " + offset);
           datos2 = null;
         }
-        /////////////////////////////////////////////////////////////////
-        /////////////////////////////////////////////////////////////////
+        
         verlog.debug("Consulta Datos3");
         offset = 0;
         List<fac_TableBeanBinding_Baja_Recibos_Datos3> datos3 =
@@ -3881,8 +3726,7 @@ public class AdministrarReciboBusiness implements AdministrarReciboBusinessLocal
           verlog.debug("offset = " + offset);
           datos3 = null;
         }
-        /////////////////////////////////////////////////////////////////
-        /////////////////////////////////////////////////////////////////
+        
         verlog.debug("Consulta Datos4");
         offset = 0;
         List<fac_TableBeanBinding_Baja_Recibos_Datos4> datos4 =
@@ -3898,11 +3742,7 @@ public class AdministrarReciboBusiness implements AdministrarReciboBusinessLocal
           verlog.debug("offset = " + offset);
           datos4 = null;
         }
-        /////////////////////////////////////////////////////////////////
-        /////////////////////////////////////////////////////////////////
-        // TbDistrito tbDistrito = (TbDistrito) s.get(TbDistrito.class, (Serializable) new
-        ///////////////////////////////////////////////////////////////// TbDistritoPK(id_provincia,
-        ///////////////////////////////////////////////////////////////// id_distrito));;
+        
         Tb_Global global = new Tb_Global();
         global.setAnio(anio);
         global.setMes(mes);
@@ -3929,7 +3769,7 @@ public class AdministrarReciboBusiness implements AdministrarReciboBusinessLocal
 
         global.setTotal_recibos(totalRecibos);
         sqlr.guardarGlobal(global);
-        /////////////////////////////////////////////////////////////////
+        
         List<fac_TableBeanBinding_Baja_Recibos_Grupos> BajarReciboGrupos =
             administrarReciboDAOLocal.BajarReciboGrupos(s);
         List<fac_TableBeanBinding_Baja_Recibos_SectoresComerciales> BajarReciboSectoresComerciales =
@@ -3954,7 +3794,7 @@ public class AdministrarReciboBusiness implements AdministrarReciboBusinessLocal
             administrarReciboDAOLocal.BajarReciboQRVisaSuministroIndividual(s, anio, mes,
                 suministrosParaImpresion);
         sqlr.guardarCodigoQRVisauministro(listaQRVIsaSuministro);
-        /////////////////////////////////////////////////////////////////
+        
         verlog.debug("finalizo en " + Calendar.getInstance().getTimeInMillis());
       }
     } catch (Exception e) {
@@ -3977,7 +3817,7 @@ public class AdministrarReciboBusiness implements AdministrarReciboBusinessLocal
     Session s = null;
     SQLiteRecibos sqlr = new SQLiteRecibos();
     StringBuilder archivo = null;
-    // String suministrosParaImpresion = "";
+    
     try {
       String nombreArchivo = "recibosPeriodoSuministros_" + suministro + "_";
       archivo = new StringBuilder(this.dir_recibo + nombreArchivo);
@@ -3990,10 +3830,10 @@ public class AdministrarReciboBusiness implements AdministrarReciboBusinessLocal
       String suministrosParaImpresion = String.valueOf(suministro);
       verlog.debug("********************suministroParaImpresion: " + suministro);
       verlog.debug("inicio en " + Calendar.getInstance().getTimeInMillis());
+      
       if (sqlr.preparar(archivo.toString())) {
         s = Sesion.getSesionComercial();
-        /////////////////////////////////////////////////////////////////
-        /////////////////////////////////////////////////////////////////
+        
         verlog.debug("Consulta de Recibos");
         List<fac_TableBeanBinding_Baja_Recibo_Facturacion> listaRecibos =
             new ArrayList<fac_TableBeanBinding_Baja_Recibo_Facturacion>(1);
@@ -4003,8 +3843,7 @@ public class AdministrarReciboBusiness implements AdministrarReciboBusinessLocal
         sqlr.guardarReciboFacturacion(listaRecibos);
         listaRecibos.clear();
         listaRecibos = null;
-        /////////////////////////////////////////////////////////////////
-        /////////////////////////////////////////////////////////////////
+        
         verlog.debug("Consulta de Cargos");
         List<fac_TableBeanBinding_Baja_Recibo_Facturacion_Cargos> cargos =
             new ArrayList<fac_TableBeanBinding_Baja_Recibo_Facturacion_Cargos>(1);
@@ -4021,25 +3860,18 @@ public class AdministrarReciboBusiness implements AdministrarReciboBusinessLocal
           cargos = null;
           verlog.debug("offset = " + offset);
         }
-        /////////////////////////////////////////////////////////////////
+        
         verlog.debug("Consulta Datos1");
         offset = 0;
         List<fac_TableBeanBinding_Baja_Recibos_Datos1> datos1 =
             new ArrayList<fac_TableBeanBinding_Baja_Recibos_Datos1>(1);
-        // Long totalDatos1 = administrarReciboDAOLocal.BajarReciboPeriodoSuministrosDatos1Count(s,
-        // anio, mes, suministrosParaImpresion);
-        // verlog.debug("---> Total Datos1 = " + totalDatos1);
-        // while (offset < totalDatos1) {
         datos1 = administrarReciboDAOLocal.BajarReciboPeriodoSuministrosDatos1(s, anio, mes,
             suministrosParaImpresion, offset, limit);
         sqlr.guardarReciboFacturacionDatos1(datos1);
         offset += limit;
         datos1 = null;
         verlog.debug("offset = " + offset);
-        // }
-
-        /////////////////////////////////////////////////////////////////
-        /////////////////////////////////////////////////////////////////
+        
         verlog.debug("Consulta Datos2");
         offset = 0;
         List<fac_TableBeanBinding_Baja_Recibos_Datos2> datos2 =
@@ -4055,8 +3887,7 @@ public class AdministrarReciboBusiness implements AdministrarReciboBusinessLocal
           verlog.debug("offset = " + offset);
           datos2 = null;
         }
-        /////////////////////////////////////////////////////////////////
-        /////////////////////////////////////////////////////////////////
+        
         verlog.debug("Consulta Datos3");
         offset = 0;
         List<fac_TableBeanBinding_Baja_Recibos_Datos3> datos3 =
@@ -4072,8 +3903,7 @@ public class AdministrarReciboBusiness implements AdministrarReciboBusinessLocal
           verlog.debug("offset = " + offset);
           datos3 = null;
         }
-        /////////////////////////////////////////////////////////////////
-        /////////////////////////////////////////////////////////////////
+        
         verlog.debug("Consulta Datos4");
         offset = 0;
         List<fac_TableBeanBinding_Baja_Recibos_Datos4> datos4 =
@@ -4089,22 +3919,18 @@ public class AdministrarReciboBusiness implements AdministrarReciboBusinessLocal
           verlog.debug("offset = " + offset);
           datos4 = null;
         }
-        /////////////////////////////////////////////////////////////////
-        /////////////////////////////////////////////////////////////////
-        // TbDistrito tbDistrito = (TbDistrito) s.get(TbDistrito.class, (Serializable) new
-        ///////////////////////////////////////////////////////////////// TbDistritoPK(id_provincia,
-        ///////////////////////////////////////////////////////////////// id_distrito));;
+        
         Tb_Global global = new Tb_Global();
         global.setAnio(anio);
         global.setMes(mes);
         global.setId_provincia(0);
         global.setId_distrito(0);
         global.setCiclo(0);
-        global.setDesc_provincia("TODAS LAS PROVINCIAS");// tbDistrito.getTbProvincia().getDescripcionProvincia());
-        global.setDesc_distrito("TODOS LOS DISTRITOS");// tbDistrito.getDescripcionDistrito());
+        global.setDesc_provincia("TODAS LAS PROVINCIAS");
+        global.setDesc_distrito("TODOS LOS DISTRITOS");
         global.setTotal_recibos(totalRecibos);
         sqlr.guardarGlobal(global);
-        /////////////////////////////////////////////////////////////////
+        
         List<fac_TableBeanBinding_Baja_Recibos_Grupos> BajarReciboGrupos =
             administrarReciboDAOLocal.BajarReciboGrupos(s);
         List<fac_TableBeanBinding_Baja_Recibos_SectoresComerciales> BajarReciboSectoresComerciales =
@@ -4117,15 +3943,12 @@ public class AdministrarReciboBusiness implements AdministrarReciboBusinessLocal
         sqlr.guardarReciboFacturacionSectoresComerciales(BajarReciboSectoresComerciales);
         verlog.debug("Total Rutas de Reparto = " + BajarReciboRutasReparto.size());
         sqlr.guardarReciboFacturacionRutasReparto(BajarReciboRutasReparto);
-        // List<fac_TableBeanBinding_Baja_Caritas_Suministro> listaCaritasSuministro =
-        // administrarReciboDAOLocal.BajarReciboCaritasSuministroIndividual(s, anio, mes,
-        // suministrosParaImpresion);
-        // sqlr.guardarCaritasSuministro(listaCaritasSuministro);
+        
         List<fac_TableBeanBinding_Baja_QR_Visa_Suministro> listaQRVIsaSuministro =
             administrarReciboDAOLocal.BajarReciboQRVisaSuministroIndividual(s, anio, mes,
                 suministrosParaImpresion);
         sqlr.guardarCodigoQRVisauministro(listaQRVIsaSuministro);
-        /////////////////////////////////////////////////////////////////
+        
         verlog.debug("finalizo en " + Calendar.getInstance().getTimeInMillis());
       }
     } catch (Exception e) {
@@ -4196,6 +4019,7 @@ public class AdministrarReciboBusiness implements AdministrarReciboBusinessLocal
     notaCobranza.setIdDistrito(tbSuministro.getIdDistrito());
     notaCobranza.setFechaRegistroPago(fechaPago != null ? fechaPago : fecha);
     notaCobranza.setIdCorrRecFac(pagoRecibo.getIdCorrRecFac());
+    
     switch (idTipoOrigenNotaCobranza) {
       case IdTipoOrigenNotaCobranza_PAGO_ANTICIPO:
         notaCobranza.setIdConcepto(Parametro.IdConcepto_NOTA_COBRANZA_POR_ANTICIPO.getInt());
@@ -4215,12 +4039,21 @@ public class AdministrarReciboBusiness implements AdministrarReciboBusinessLocal
   public TbCuentaCorrienteDetalle getCuentaCorrienteDetallePorNotaCobranza(Session s,
       TbNotaCobranza tbNotaCobranza, Parametro idConceptoCtaCteNotCob, Long idCorrTicket) {
     TbCuentaCorrienteDetalle ccd = new TbCuentaCorrienteDetalle();
-    TbCuentaCorrienteDetalle corrienteDetalleActual = (TbCuentaCorrienteDetalle) s.createQuery(
-        "from TbCuentaCorrienteDetalle as o where o.tbCuentaCorriente.numInscripcion=? order by o.idCorrTbCuentaCorrienteDetalle desc limit 1")
-        .setParameter(0, tbNotaCobranza.getNumInscripcion()).setMaxResults(1).uniqueResult();
+    
+    String hql = """
+            from TbCuentaCorrienteDetalle as o 
+            where o.tbCuentaCorriente.numInscripcion = :numInscripcion 
+            order by o.idCorrTbCuentaCorrienteDetalle desc 
+            limit 1""";
+    
+    TbCuentaCorrienteDetalle corrienteDetalleActual = s.createQuery(hql, TbCuentaCorrienteDetalle.class)
+        .setParameter("numInscripcion", tbNotaCobranza.getNumInscripcion())
+        .setMaxResults(1)
+        .uniqueResult();
 
     BigDecimal abono = BigDecimal.ZERO, cargo = BigDecimal.ZERO, saldo;
     Fecha now = new Fecha();
+    
     if (idConceptoCtaCteNotCob
         .getInt() == Parametro.IdConceptoCTACTE_NOTA_COBRANZA_POR_SALDO_PENDIENTE.getInt()) {
       cargo = tbNotaCobranza.getTotalPendiente();
@@ -4291,12 +4124,6 @@ public class AdministrarReciboBusiness implements AdministrarReciboBusinessLocal
         .getInt()) {
       idTipoOrigenNotaCobranzaT = Parametro.IdTipoOrigenNotaCobranza_PAGO_DOBLE.getVal();
     }
-    // if(idConceptoNotaCobranza.getInt()==Parametro.IdConcepto_NOTA_COBRANZA_POR_REBAJA_RECIBO_PAGADO.getInt())
-    // El tipo IdTipoOrigenNotaCobranza_REBAJA_RECIBO_PAGADO se cambio por
-    // IdTipoOrigenNotaCobranza_ANULACION_PAGO_FAVOR porque el pago de recibos cancelado nunca
-    // genero NC.
-    // idTipoOrigenNotaCobranzaT=Parametro.IdTipoOrigenNotaCobranza_REBAJA_RECIBO_PAGADO.getVal();
-    // ===================
 
     if (ojectDocumentoPagado instanceof TbReciboFacturacion) {
       TbReciboFacturacion tbReciboFacturacion = (TbReciboFacturacion) ojectDocumentoPagado;
@@ -4396,12 +4223,17 @@ public class AdministrarReciboBusiness implements AdministrarReciboBusinessLocal
     Session s = null;
     boolean tieneDesagueIndustrialFacturado = Boolean.FALSE;
     try {
+      
+      String sql = """
+              select * 
+              from sp_fa_tiene_desague_industrial_facturado_suministro(:anio,:mes,:numInscripcion);""";
+      
       s = Sesion.getSesionComercial();
-      tieneDesagueIndustrialFacturado = Boolean.parseBoolean(s
-          .createNativeQuery(
-              "select * from sp_fa_tiene_desague_industrial_facturado_suministro(?,?,?);")
-          .setParameter(0, anio).setParameter(1, mes).setParameter(2, numInscripcion).uniqueResult()
-          .toString());
+      tieneDesagueIndustrialFacturado = s.createNativeQuery(sql, Boolean.class)
+          .setParameter("anio", anio)
+          .setParameter("mes", mes)
+          .setParameter("numInscripcion", numInscripcion)
+          .uniqueResult();
     } finally {
       Sesion.cerrarSession(s);
     }
@@ -4436,17 +4268,7 @@ public class AdministrarReciboBusiness implements AdministrarReciboBusinessLocal
     s.persist(tbPagoDoble);
     return toReciboPagado;
   }
-
-  /*
-   * public TO_ReciboPagado registrarRebajaReciboCancelado(Session s, Object objectDocumentoPagado,
-   * BigDecimal montoNota, Parametro IdTipoRebajaRecibo) throws Exception { //Solo contemplado para
-   * recibos de facturacion TO_ReciboPagado toReciboPagado=null; switch (IdTipoRebajaRecibo) { case
-   * IdTipoRebajaRecibo_MONTO: toReciboPagado = registrarRebajaReciboCanceladoPorMonto(s,
-   * objectDocumentoPagado, montoNota); break; case IdTipoRebajaRecibo_VOLUMEN: toReciboPagado =
-   * registrarRebajaReciboCanceladoPorVolumen(s, objectDocumentoPagado, montoNota); break; default:
-   * throw new ExceptionComercial("TIPO DE REBAJA DE RECIBO DIFERENTE A MONTO Y VOLUMEN"); } return
-   * toReciboPagado; }
-   */
+  
   public TO_ReciboPagado registrarRebajaReciboCancelado(Session s, Object objectDocumentoPagado,
       BigDecimal montoNota) throws Exception {
     TO_ReciboPagado toReciboPagado;
@@ -4528,8 +4350,6 @@ public class AdministrarReciboBusiness implements AdministrarReciboBusinessLocal
           pendientes.add(new SuministroDocumentosNegocio(nota.getTotalNota(),
               nota.getTbReciboFacturacion().getMesFacturacion(),
               nota.getTbReciboFacturacion().getAnioFacturacion()));
-        } else {
-
         }
       }
     }
@@ -4714,6 +4534,7 @@ public class AdministrarReciboBusiness implements AdministrarReciboBusinessLocal
   private TO_ReciboFacturacionCabecera convierteTO_ReciboFacturacionCabecera(
       List<fac_TableBeanBinding_Baja_Recibo_Facturacion> listaRecibos) {
     TO_ReciboFacturacionCabecera tO_ReciboFacturacionCabecera = new TO_ReciboFacturacionCabecera();
+    
     for (fac_TableBeanBinding_Baja_Recibo_Facturacion recibo : listaRecibos) {
       tO_ReciboFacturacionCabecera.setAnioFacturacion(recibo.getAnioFacturacion());
       tO_ReciboFacturacionCabecera.setDireccionCompleta(recibo.getDireccionCompleta());
@@ -5013,8 +4834,7 @@ public class AdministrarReciboBusiness implements AdministrarReciboBusinessLocal
       String hql = """
           FROM TbAfiliadoPagoProgramadoVisanet
           WHERE numInscripcion = :numInscripcion
-          AND idEstadoAfiliacionT = :idEstadoAfiliacionT
-                 		""";
+          AND idEstadoAfiliacionT = :idEstadoAfiliacionT""";
 
       listaTbAfiliadoPagoProgramadoVisanet =
           s.createQuery(hql, TbAfiliadoPagoProgramadoVisanet.class)
@@ -5064,8 +4884,7 @@ public class AdministrarReciboBusiness implements AdministrarReciboBusinessLocal
 
       String hql = """
           FROM TbAfiliadoPagoProgramadoVisanet
-          WHERE idCorrAfiliadoPagoProgramadoVisanet = :idCorrAfiliadoPagoProgramadoVisanet
-          """;
+          WHERE idCorrAfiliadoPagoProgramadoVisanet = :idCorrAfiliadoPagoProgramadoVisanet""";
 
       tbAfiliadoPagoProgramadoVisanet = (TbAfiliadoPagoProgramadoVisanet) s
           .createQuery(hql, TbAfiliadoPagoProgramadoVisanet.class)
@@ -5177,11 +4996,16 @@ public class AdministrarReciboBusiness implements AdministrarReciboBusinessLocal
       s = Sesion.getSesionProcesosComerciales();
       Fecha fechaActual = new Fecha();
       Boolean sePuedeEnviarRecibos = Boolean.FALSE;
-      sePuedeEnviarRecibos = Boolean.parseBoolean(s
-          .createNativeQuery(
-              "select * from f_se_puede_enviar_recibos_por_correo_electronico_fecha_envio(?,?);")
-          .setParameter(0, fechaActual.getFecha()).setParameter(1, correoElectronicoEmisor)
-          .uniqueResult().toString());
+      
+      String sql = """
+              select * 
+              from f_se_puede_enviar_recibos_por_correo_electronico_fecha_envio(:fechaActual,:correoElectronicoEmisor);""";
+      
+      sePuedeEnviarRecibos = s
+          .createNativeQuery(sql, Boolean.class)
+          .setParameter("fechaActual", fechaActual.getFecha())
+          .setParameter("correoElectronicoEmisor", correoElectronicoEmisor)
+          .uniqueResult();
 
       if (!sePuedeEnviarRecibos) {
         throw new ExceptionComercial(
@@ -5194,7 +5018,8 @@ public class AdministrarReciboBusiness implements AdministrarReciboBusinessLocal
       listaSuministroParaEnvioReciboDigital =
           s.createNamedQuery(namedQuery, SuministroParaEnvioReciboDigital.class)
               .setParameter("periodoAnioActual", periodoAnioActual)
-              .setParameter("periodoMesActual", periodoMesActual).list();
+              .setParameter("periodoMesActual", periodoMesActual)
+              .list();
 
       if (listaSuministroParaEnvioReciboDigital == null) {
         throw new ExceptionComercial("NO SE ENCONTRARON RECIBOS PENDIENTES PARA ENVIAR");
@@ -5359,13 +5184,18 @@ public class AdministrarReciboBusiness implements AdministrarReciboBusinessLocal
     String mensaje = "RECIBOS LIBERADOS : ";
     try {
       s = Sesion.getSesionComercial();
+      
+      String sql = """
+        select * 
+        from sp_fa_liberarReciboProrrateo(:numInscripcion,:codigoRecibo);""";
+      
       for (int i = 0; i < listaRecibosConNota.size(); i++) {
-        se_libero_recibo = Boolean
-            .parseBoolean(s.createNativeQuery("select * from sp_fa_liberarReciboProrrateo(?,?);")
-                .setParameter(0, listaRecibosConNota.get(i).getNumInscripcion())
-                .setParameter(1, listaRecibosConNota.get(i).getCodigoRecibo()).uniqueResult()
-                .toString());
+        se_libero_recibo = s.createNativeQuery(sql, Boolean.class)
+                .setParameter("numInscripcion", listaRecibosConNota.get(i).getNumInscripcion())
+                .setParameter("codigoRecibo", listaRecibosConNota.get(i).getCodigoRecibo()).uniqueResult();
+        
         System.out.println("se_libero_recibo==>" + i + " " + se_libero_recibo);
+        
         if (se_libero_recibo) {
           mensaje = mensaje + " " + listaRecibosConNota.get(i).getCodigoRecibo();
           System.out.println(mensaje + " mensaje");
@@ -5386,13 +5216,11 @@ public class AdministrarReciboBusiness implements AdministrarReciboBusinessLocal
       s = Sesion.getSesionComercial();
 
       String hql = """
-               		FROM TbParametrosNotificacionesSms
-          	WHERE numeroCelular = :numeroCelular
-          	ORDER BY idCorrParametroNotificacionesSms DESC
-          """;
+   		FROM TbParametrosNotificacionesSms
+      	WHERE numeroCelular = :numeroCelular
+      	ORDER BY idCorrParametroNotificacionesSms DESC""";
 
-      TbParametrosNotificacionesSms tbParametrosNotificacionesSms =
-          (TbParametrosNotificacionesSms) s.createQuery(hql, TbParametrosNotificacionesSms.class)
+      TbParametrosNotificacionesSms tbParametrosNotificacionesSms = s.createQuery(hql, TbParametrosNotificacionesSms.class)
               .setParameter("numeroCelular", numeroTelefono).setMaxResults(1).uniqueResult();
 
       if (tbParametrosNotificacionesSms == null) {
@@ -5418,13 +5246,11 @@ public class AdministrarReciboBusiness implements AdministrarReciboBusinessLocal
       s = Sesion.getSesionComercial();
 
       String hql = """
-            		FROM TbParametrosNotificacionesSms
-            		WHERE numeroCelular = :numeroCelular
-            		ORDER BY idCorrParametroNotificacionesSms DESC
-          """;
+  		FROM TbParametrosNotificacionesSms
+  		WHERE numeroCelular = :numeroCelular
+  		ORDER BY idCorrParametroNotificacionesSms DESC""";
 
-      TbParametrosNotificacionesSms tbParametrosNotificacionesSms =
-          (TbParametrosNotificacionesSms) s.createQuery(hql, TbParametrosNotificacionesSms.class)
+      TbParametrosNotificacionesSms tbParametrosNotificacionesSms = s.createQuery(hql, TbParametrosNotificacionesSms.class)
               .setParameter("numeroCelular", numeroTelefono).setMaxResults(1).uniqueResult();
 
       if (tbParametrosNotificacionesSms == null || !tbParametrosNotificacionesSms.getVigente()) {
@@ -5583,8 +5409,8 @@ public class AdministrarReciboBusiness implements AdministrarReciboBusinessLocal
     String mensaje = "";
     try {
       s = Sesion.getSesionComercial();
-      mensaje = s.createNativeQuery("select * from f_generar_nota_devolucion_cheque(?);")
-          .setParameter(0, numNotaCobranza).uniqueResult().toString();
+      mensaje = s.createNativeQuery("select * from f_generar_nota_devolucion_cheque(:numNotaCobranza);", String.class)
+          .setParameter("numNotaCobranza", numNotaCobranza).uniqueResult().toString();
     } finally {
       Sesion.cerrarSession(s);
     }
@@ -5638,10 +5464,12 @@ public class AdministrarReciboBusiness implements AdministrarReciboBusinessLocal
       tbReciboFacturacionEntregado.setFechaRegistro(new Fecha().getDate());
       s.persist(tbReciboFacturacionEntregado);
       s.flush();
-      String sql = "SELECT * FROM sp_actualiza_tb_recibo_facturacion_entregado(?)";
-      String mensajeActualizacion = (String) s.createNativeQuery(sql)
-          .setParameter(0, tbReciboFacturacionEntregado.getIdCorrReciboFacturacionEntregados())
+      
+      String sql = "SELECT * FROM sp_actualiza_tb_recibo_facturacion_entregado(:idCorrReciboFacturacionEntregado)";
+      String mensajeActualizacion = s.createNativeQuery(sql, String.class)
+          .setParameter("idCorrReciboFacturacionEntregado", tbReciboFacturacionEntregado.getIdCorrReciboFacturacionEntregados())
           .uniqueResult();
+      
       tx.commit();
     } catch (Exception re) {
       if (tx != null) {
