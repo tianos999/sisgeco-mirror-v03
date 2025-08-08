@@ -323,8 +323,8 @@ public class BusinessPagos implements BusinessPagosLocal {
   public void verificarUsuarioRecaudador(Session s) throws ExceptionAdministrarPagos {
     String dniUsuario = servicioUsuario.getDniUsuario();
     TbRecaudador recaudador =
-        s.createQuery("from TbRecaudador as o where o.tbRecaudadorPK.dniRecaudador=?",
-            TbRecaudador.class).setParameter(1, dniUsuario).uniqueResultOptional().orElse(null);
+        s.createQuery("from TbRecaudador as o where o.tbRecaudadorPK.dniRecaudador = :dniUsuario",
+            TbRecaudador.class).setParameter("dniUsuario", dniUsuario).uniqueResultOptional().orElse(null);
     if (recaudador == null) {
       throw new ExceptionAdministrarPagos("UD NO ESTA REGISTRADO EN LA LISTA DE RECAUDADORES");
     } else if (!recaudador.isFlagHabilitado()) {
@@ -409,9 +409,9 @@ public class BusinessPagos implements BusinessPagosLocal {
       toReciboPagado = administrarPagosLocal.pagarReciboColateral(s, tbReciboColateral, pagoRecibo,
           tbRecaudador, usuario.getIdUsuario(), null);
       TbSolicitudServicio solicitudServicio = s
-          .createNativeQuery("from TbSolicitudServicio as o where o.numSolicitud=?",
+          .createNativeQuery("from TbSolicitudServicio as o where o.numSolicitud = :numSolicitud",
               TbSolicitudServicio.class)
-          .setParameter(1, tbReciboColateral.getTbSolicitudServicio().getNumSolicitud())
+          .setParameter("numSolicitud", tbReciboColateral.getTbSolicitudServicio().getNumSolicitud())
           .uniqueResultOptional().orElse(null);
 
       if (solicitudServicio.getTbSuministro() != null) {
@@ -527,38 +527,65 @@ public class BusinessPagos implements BusinessPagosLocal {
         TbAccion tbAccionCorteAnteriorReapertura = null;
         switch (parametro) {
           case IdTipoAccion_ReaperturaSimpleActivos:
-            tbAccionCorteAnteriorReapertura = s.createQuery(
-                "FROM TbAccion t WHERE t.tbAccionCliente.tbSuministro.numInscripcion=? "
-                    + "and t.tbTipoClasificacionAccionArea.tbTipoClasificacionAccionAreaPK.codTipoAccion=? order by t.idAccion desc",
-                TbAccion.class).setParameter(1, tbSuministro.getNumInscripcion())
-                .setParameter(2, Parametro.IdTipoAccion_CierreSimpleActivos.getInt())
-                .setMaxResults(1).uniqueResultOptional().orElse(null);
+            
+            String hql01 = """
+              FROM TbAccion t 
+              WHERE t.tbAccionCliente.tbSuministro.numInscripcion = ? 
+              and t.tbTipoClasificacionAccionArea.tbTipoClasificacionAccionAreaPK.codTipoAccion = :codTipoAccion 
+              order by t.idAccion desc""";
+            
+            tbAccionCorteAnteriorReapertura = s.createQuery(hql01,TbAccion.class)
+                .setParameter("numInscripcion", tbSuministro.getNumInscripcion())
+                .setParameter("codTipoAccion", Parametro.IdTipoAccion_CierreSimpleActivos.getInt())
+                .setMaxResults(1)
+                .uniqueResultOptional()
+                .orElse(null);
             break;
           case IdTipoAccion_ReaperturaMedioMetroTuberia:
-            tbAccionCorteAnteriorReapertura = s.createQuery(
-                "FROM TbAccion t WHERE t.tbAccionCliente.tbSuministro.numInscripcion=? "
-                    + "and t.tbTipoClasificacionAccionArea.tbTipoClasificacionAccionAreaPK.codTipoAccion=? order by t.idAccion desc",
-                TbAccion.class).setParameter(1, tbSuministro.getNumInscripcion())
-                .setParameter(2, Parametro.IdTipoAccion_CierreMedioMetroTuberia.getInt())
-                .setMaxResults(1).uniqueResultOptional().orElse(null);
+            
+            String hql02 = """
+              FROM TbAccion t 
+              WHERE t.tbAccionCliente.tbSuministro.numInscripcion = :numInscripcion 
+              and t.tbTipoClasificacionAccionArea.tbTipoClasificacionAccionAreaPK.codTipoAccion = :codTipoAccion 
+              order by t.idAccion desc""";
+            
+            tbAccionCorteAnteriorReapertura = s.createQuery(hql02, TbAccion.class)
+                .setParameter("numInscripcion", tbSuministro.getNumInscripcion())
+                .setParameter("codTipoAccion", Parametro.IdTipoAccion_CierreMedioMetroTuberia.getInt())
+                .setMaxResults(1)
+                .uniqueResultOptional()
+                .orElse(null);
             flagConCargo = Boolean.TRUE;
             break;
           case IdTipoAccion_ReaperturaDesague:
-            tbAccionCorteAnteriorReapertura = s.createNativeQuery(
-                "FROM TbAccion t WHERE t.tbAccionCliente.tbSuministro.numInscripcion=? "
-                    + "and t.tbTipoClasificacionAccionArea.tbTipoClasificacionAccionAreaPK.codTipoAccion=? order by t.idAccion desc",
-                TbAccion.class).setParameter(1, tbSuministro.getNumInscripcion())
-                .setParameter(2, Parametro.IdTipoAccion_CierreDesague.getInt()).setMaxResults(1)
-                .uniqueResultOptional().orElse(null);
+            
+            String hql03 = """
+              FROM TbAccion t 
+              WHERE t.tbAccionCliente.tbSuministro.numInscripcion = :numInscripcion 
+              and t.tbTipoClasificacionAccionArea.tbTipoClasificacionAccionAreaPK.codTipoAccion = :codTipoAccion 
+              order by t.idAccion desc""";
+            
+            tbAccionCorteAnteriorReapertura = s.createNativeQuery(hql03, TbAccion.class)
+                .setParameter("numInscripcion", tbSuministro.getNumInscripcion())
+                .setParameter("codTipoAccion", Parametro.IdTipoAccion_CierreDesague.getInt())
+                .setMaxResults(1)
+                .uniqueResultOptional()
+                .orElse(null);
             break;
           case IdTipoAccion_ReaperturaAguaPotableConElementoDeObturacion:
-            tbAccionCorteAnteriorReapertura = (TbAccion) s.createQuery(
-                "FROM TbAccion t WHERE t.tbAccionCliente.tbSuministro.numInscripcion=? "
-                    + "and t.tbTipoClasificacionAccionArea.tbTipoClasificacionAccionAreaPK.codTipoAccion=? order by t.idAccion desc",
-                TbAccion.class).setParameter(1, tbSuministro.getNumInscripcion())
-                .setParameter(2,
-                    Parametro.IdTipoAccion_CierreAguaPotableConElementoDeObturacion.getInt())
-                .setMaxResults(1).uniqueResultOptional().orElse(null);
+            
+            String hql04 = """
+             FROM TbAccion t 
+             WHERE t.tbAccionCliente.tbSuministro.numInscripcion = :numInscripcion 
+             and t.tbTipoClasificacionAccionArea.tbTipoClasificacionAccionAreaPK.codTipoAccion = :codTipoAccion 
+             order by t.idAccion desc""";
+            
+            tbAccionCorteAnteriorReapertura = s.createQuery(hql04, TbAccion.class)
+                .setParameter("numInscripcion", tbSuministro.getNumInscripcion())
+                .setParameter("codTipoAccion", Parametro.IdTipoAccion_CierreAguaPotableConElementoDeObturacion.getInt())
+                .setMaxResults(1)
+                .uniqueResultOptional()
+                .orElse(null);
             break;
           default:
             break;
@@ -1842,10 +1869,16 @@ public class BusinessPagos implements BusinessPagosLocal {
     List<TbOficinaRecaudacion> lista = null;
     try {
       s = Sesion.getSesionComercial();
-      lista = s
-          .createQuery("from TbOficinaRecaudacion as o where o.idProvincia =? and o.idDistrito=?",
-              TbOficinaRecaudacion.class)
-          .setParameter(1, idProvincia).setParameter(2, idDistrito).getResultList();
+      
+      String sql = """
+        from TbOficinaRecaudacion as o 
+        where o.idProvincia = :idProvincia 
+        and o.idDistrito = :idDistrito""";
+      
+      lista = s.createQuery(sql, TbOficinaRecaudacion.class)
+          .setParameter("idProvincia", idProvincia)
+          .setParameter("idDistrito", idDistrito)
+          .getResultList();
 
     } catch (Exception e) {
       throw e;
@@ -2497,8 +2530,8 @@ public class BusinessPagos implements BusinessPagosLocal {
 
   public boolean tieneReaperturaServicioPendiente(Session s, long numSuministro) throws Exception {
     Boolean tieneReaperturaServicioPendiente =
-        s.createNativeQuery("select * from f_tiene_reapertura_servicio_pendiente(?)", Boolean.class)
-            .setParameter(1, numSuministro).uniqueResultOptional().orElse(false);
+        s.createNativeQuery("select * from f_tiene_reapertura_servicio_pendiente(:numSuministro)", Boolean.class)
+            .setParameter("numSuministro", numSuministro).uniqueResultOptional().orElse(false);
     if (tieneReaperturaServicioPendiente == null) {
       tieneReaperturaServicioPendiente = Boolean.FALSE;
     }
@@ -4559,9 +4592,9 @@ public class BusinessPagos implements BusinessPagosLocal {
     BigDecimal total = BigDecimal.ZERO;
     total = s
         .createNativeQuery(
-            "SELECT total_pendiente FROM tb_recibo_facturacion WHERE id_corr_recfac = ?",
+            "SELECT total_pendiente FROM tb_recibo_facturacion WHERE id_corr_recfac = :id_corr_recfac",
             BigDecimal.class)
-        .setParameter(1, reciboEvaluar.getIdCorrRecFac()).uniqueResultOptional()
+        .setParameter("id_corr_recfac", reciboEvaluar.getIdCorrRecFac()).uniqueResultOptional()
         .orElse(BigDecimal.ZERO);
 
     switch (estadoReciboFacturacion) {
@@ -6437,8 +6470,8 @@ public class BusinessPagos implements BusinessPagosLocal {
     boolean cerroCajaRecaudacion = Boolean.FALSE;
     TbCierreCajero cierreCajero;
     cierreCajero = s.createNativeQuery(
-        "from TbCierreCajero as o where o.dniRecaudador=? order by o.idCorrCierreOperador desc ",
-        TbCierreCajero.class).setParameter(1, idRecaudadorElectronico).setMaxResults(1)
+        "from TbCierreCajero as o where o.dniRecaudador=:idRecaudadorElectronico order by o.idCorrCierreOperador desc ",
+        TbCierreCajero.class).setParameter("idRecaudadorElectronico", idRecaudadorElectronico).setMaxResults(1)
         .uniqueResultOptional().orElse(null);
     if (cierreCajero != null) {
       String fechaActualSistema = new Fecha(Calendar.getInstance().getTime()).getFecha();
@@ -6983,10 +7016,19 @@ public class BusinessPagos implements BusinessPagosLocal {
       Session s, TbNotaCobranza tbNotaCobranza, Parametro idConceptoCtaCteNotCob,
       Long idCorrTicket) {
     TbCuentaCorrienteDetalle ccd = new TbCuentaCorrienteDetalle();
-    TbCuentaCorrienteDetalle corrienteDetalleActual = s.createNativeQuery(
-        "from TbCuentaCorrienteDetalle as o where o.tbCuentaCorriente.numInscripcion=? order by o.idCorrTbCuentaCorrienteDetalle desc limit 1",
-        TbCuentaCorrienteDetalle.class).setParameter(1, tbNotaCobranza.getNumInscripcion())
-        .setMaxResults(1).uniqueResultOptional().orElse(null);
+    
+    String hql = """
+      from TbCuentaCorrienteDetalle as o 
+      where o.tbCuentaCorriente.numInscripcion = :numInscripcion 
+      order by o.idCorrTbCuentaCorrienteDetalle desc 
+      limit 1""";
+    
+    TbCuentaCorrienteDetalle corrienteDetalleActual = s.createNativeQuery(hql, TbCuentaCorrienteDetalle.class)
+        .setParameter("numInscripcion", tbNotaCobranza.getNumInscripcion())
+        .setMaxResults(1)
+        .uniqueResultOptional()
+        .orElse(null);
+    
     BigDecimal abono = BigDecimal.ZERO, cargo = BigDecimal.ZERO, saldo;
     Fecha now = new Fecha();
     if (idConceptoCtaCteNotCob
@@ -7448,8 +7490,8 @@ public class BusinessPagos implements BusinessPagosLocal {
                                                                   // tarjet es igual a guardado
               // Procedemos a calcular deuda actual y enviar peticion de debito
               BigDecimal deudaSuministro =
-                  s.createNativeQuery("SELECT f_get_deuda_suministro(?);", BigDecimal.class)
-                      .setParameter(1, afiliado.getNumInscripcion()).uniqueResult();
+                  s.createNativeQuery("SELECT f_get_deuda_suministro(:numInscripcion);", BigDecimal.class)
+                      .setParameter("numInscripcion", afiliado.getNumInscripcion()).uniqueResult();
 
               String tokenTarjeta = afiliado.getToken();
               String email = afiliado.getCorreoTarjetahabiente();
@@ -8455,9 +8497,9 @@ public class BusinessPagos implements BusinessPagosLocal {
           administrarPagosLocal.pagarReciboColateral(s, tbReciboColateral, pagoRecibo, tbRecaudador,
               tbRecaudador.getTbRecaudadorPK().getDniRecaudador(), idMedioPagoT);
       TbSolicitudServicio solicitudServicio = s
-          .createQuery("from TbSolicitudServicio as o where o.numSolicitud=?",
+          .createQuery("from TbSolicitudServicio as o where o.numSolicitud = :numSolicitud",
               TbSolicitudServicio.class)
-          .setParameter(1, tbReciboColateral.getTbSolicitudServicio().getNumSolicitud())
+          .setParameter("numSolicitud", tbReciboColateral.getTbSolicitudServicio().getNumSolicitud())
           .uniqueResultOptional().orElse(null);
       if (solicitudServicio.getTbSuministro() != null) {
         registrarActividadComercialReciboColateral(s, solicitudServicio, tbReciboColateral,
@@ -8699,10 +8741,16 @@ public class BusinessPagos implements BusinessPagosLocal {
         .setParameter("numSolicitud", tbSolicitudServicio.getNumSolicitud()).uniqueResultOptional().orElse(0);
 
     TbSeguimientoSolicitudServicio tbSeguimientoSolicitud, tbSeguimientoSolicitudUltimo;
-    tbSeguimientoSolicitudUltimo = s.createQuery(
-        "from TbSeguimientoSolicitudServicio as o where o.tbSolicitudServicio.numSolicitud=?  order by o.numSeguimiento desc",
-        TbSeguimientoSolicitudServicio.class).setParameter(1, tbSolicitudServicio.getNumSolicitud())
-        .list().get(0);
+    
+    String hql = """
+      from TbSeguimientoSolicitudServicio as o 
+      where o.tbSolicitudServicio.numSolicitud = :numSolicitud 
+      order by o.numSeguimiento desc""";
+    
+    tbSeguimientoSolicitudUltimo = s.createQuery(hql, TbSeguimientoSolicitudServicio.class)
+        .setParameter("numSolicitud", tbSolicitudServicio.getNumSolicitud())
+        .list()
+        .get(0);
 
 
     tbSeguimientoSolicitud = new TbSeguimientoSolicitudServicio();

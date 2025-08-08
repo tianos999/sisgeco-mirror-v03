@@ -3313,14 +3313,23 @@ public class NegociacionBusiness implements NegociacionBusinessLocal {
 			transaccion.begin();
 			TbReclamosResoluciones tbReclamosResoluciones = (TbReclamosResoluciones) s.get(TbReclamosResoluciones.class,
 					idCorrReclamoResolucion);
-			// listTbReclamosResolucionesNotificacion = new
-			// ArrayList<TbReclamosResolucionesNotificacion>(tbReclamosResoluciones.getTbReclamosResolucionesNotificacionCollection());
-			listTbReclamosResolucionesNotificacion = s.createNativeQuery(
-					"select*from tb_reclamos_resoluciones_notificacion where id_corr_negociacion = :tbReclamosResoluciones and id_corr_reclamos_resoluciones_notificacion_registro in (select max(id_corr_reclamos_resoluciones_notificacion_registro) from tb_reclamos_resoluciones_notificacion where id_corr_negociacion = :tbReclamosResoluciones) ORDER BY numero_visita_notificacion", TbReclamosResolucionesNotificacion.class)
-					.addEntity(TbReclamosResolucionesNotificacion.class)
-					.setParameter("tbReclamosResoluciones", tbReclamosResoluciones.getTbNegociacion().getIdCorrNegociacion())
-					.setParameter(2, tbReclamosResoluciones.getTbNegociacion().getIdCorrNegociacion())
-					.getResultList();
+			
+			String sql = """
+			  select * 
+			  from tb_reclamos_resoluciones_notificacion 
+			  where id_corr_negociacion = :tbReclamosResoluciones 
+			  and id_corr_reclamos_resoluciones_notificacion_registro in (
+			     select max(id_corr_reclamos_resoluciones_notificacion_registro) 
+			     from tb_reclamos_resoluciones_notificacion 
+			     where id_corr_negociacion = :tbReclamosResoluciones
+			  ) ORDER BY numero_visita_notificacion""";
+			
+			listTbReclamosResolucionesNotificacion = s.createNativeQuery(sql, TbReclamosResolucionesNotificacion.class)
+				.addEntity(TbReclamosResolucionesNotificacion.class)
+				.setParameter("tbReclamosResoluciones", tbReclamosResoluciones.getTbNegociacion().getIdCorrNegociacion())
+				//.setParameter("idCorrNegociacion", tbReclamosResoluciones.getTbNegociacion().getIdCorrNegociacion()) // TODO JAFETH
+				.getResultList();
+			
 			transaccion.commit();
 		} catch (Exception e) {
 			if (transaccion != null) {
