@@ -3041,11 +3041,12 @@ public class ConvenioBusiness implements ConvenioBusinessLocal {
 
 		dataConvenio = new TO_DataConvenio();
 		asignarMontosCuotasTO_DataConvenio(s, listaTbCuotas, dataConvenio, tbSuministro.getNumInscripcion());
-
-		NativeQuery<TO_RecibosConvenio> query = s.createNativeQuery("select * from f_get_recibos_convenio(?)",
-				TO_RecibosConvenio.class);
-
-		query.setParameter(1, tbConvenio.getIdCorrConvenios());
+		
+		String sql = """
+		  select * from f_get_recibos_convenio(:idCorrConvenios)""";
+		
+		NativeQuery<TO_RecibosConvenio> query = s.createNativeQuery(sql, TO_RecibosConvenio.class)
+		    .setParameter("idCorrConvenios", tbConvenio.getIdCorrConvenios());
 
 		// Si necesitas el transformer:
 		query.setTupleTransformer(Transformers.aliasToBean(TO_RecibosConvenio.class));
@@ -3201,13 +3202,20 @@ public class ConvenioBusiness implements ConvenioBusinessLocal {
 			// aqui se pondrá el recibo de la cuota facturado
 			if (estadoCuota.getInt() != 0) {// cuando es 0 pendiente no tiene recibo
 
-				reciboCuota = s
-						.createNativeQuery("SELECT * FROM sp_getperiodo_recibo_cuota_convenio(?,?,?)", String.class)
-						.setParameter(1, tbConvenioCuotas.getTbConvenioCuotasPK().getIdCorrConvenios())
-						.setParameter(2, tbConvenioCuotas.getTbConvenioCuotasPK().getNumCuota())
-						.setParameter(3, suministro).getSingleResult();
+			  String sql = """
+			     SELECT * 
+			     FROM sp_getperiodo_recibo_cuota_convenio(
+			     :idCorrConvenios,:numCuota,:suministro)""";
+			  
+				reciboCuota = s.createNativeQuery(sql, String.class)
+					.setParameter("idCorrConvenios", tbConvenioCuotas.getTbConvenioCuotasPK().getIdCorrConvenios())
+					.setParameter("numCuota", tbConvenioCuotas.getTbConvenioCuotasPK().getNumCuota())
+					.setParameter("suministro", suministro)
+					.getSingleResult();
 			}
+			
 			String[] valores = new String[2];
+			
 			if (reciboCuota != null && !("").equals(reciboCuota)) {
 				valores = reciboCuota.split("=");
 			}
@@ -5755,12 +5763,18 @@ public class ConvenioBusiness implements ConvenioBusinessLocal {
 			Long idCorrConvenios, String idEstadoCargoSuministro) throws Exception {
 		String mensaje = "";
 		try {
+		  
+		  String sql = """
+		    SELECT * 
+		    FROM actualizEstadoCargosPorInteresMoraPendientesDeSuministro(
+		    :numInscripcion,:idCorrConvenios,:idEstadoCargoSuministro)""";
 
-			mensaje = sesion
-					.createNativeQuery("SELECT * FROM actualizEstadoCargosPorInteresMoraPendientesDeSuministro(?,?,?)",
-							String.class)
-					.setParameter(1, numInscripcion).setParameter(2, idCorrConvenios)
-					.setParameter(3, idEstadoCargoSuministro).uniqueResultOptional().orElse(null);
+			mensaje = sesion.createNativeQuery(sql, String.class)
+				.setParameter("numInscripcion", numInscripcion)
+				.setParameter("idCorrConvenios", idCorrConvenios)
+				.setParameter("idEstadoCargoSuministro", idEstadoCargoSuministro)
+				.uniqueResultOptional()
+				.orElse(null);
 
 		} catch (Exception e) {
 			verlog.warn("montoInteresMoratorioCalculadoSuministro-------->" + e.getMessage());

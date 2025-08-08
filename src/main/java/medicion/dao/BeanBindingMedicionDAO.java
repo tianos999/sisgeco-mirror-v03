@@ -87,9 +87,16 @@ public class BeanBindingMedicionDAO implements BeanBindingMedicionDAOLocal {
 	public List<TbRutaLectura> listaRutasLecturas(Session s, int idProvincia, int idDistrito) throws Exception {
 		List<TbRutaLectura> lista = null;
 		try {
-			lista = s.createNativeQuery(
-					"from TbRutaLectura as o where o.tbDistrito.tbDistritoPK.idProvincia=? and o.tbDistrito.tbDistritoPK.idDistrito=? ",
-					TbRutaLectura.class).setParameter(1, idProvincia).setParameter(2, idDistrito).getResultList();
+		  
+		  String hql = """
+		    from TbRutaLectura as o 
+		    where o.tbDistrito.tbDistritoPK.idProvincia = :idProvincia 
+		    and o.tbDistrito.tbDistritoPK.idDistrito = :idDistrito""";
+		  
+			lista = s.createNativeQuery(hql, TbRutaLectura.class)
+			    .setParameter("idProvincia", idProvincia)
+			    .setParameter("idDistrito", idDistrito)
+			    .getResultList();
 		} catch (Exception e) {
 			verlog.warn("EXCEPTION", e);
 			throw e;
@@ -196,9 +203,16 @@ public class BeanBindingMedicionDAO implements BeanBindingMedicionDAOLocal {
 	public Integer cantSecuencia_RutaLectura(Session s, int numCorre_RutLect) throws Exception {
 		Integer cant = 0;
 		try {
-
-			cant = s.createNativeQuery("select count(*) from tb_secuencia_lectura where num_corr_ruta_lectura=?",
-					Integer.class).setParameter(1, numCorre_RutLect).uniqueResultOptional().orElse(0);
+		    
+		  String sql = """
+		    select count(*) 
+		    from tb_secuencia_lectura 
+		    where num_corr_ruta_lectura = :numCorre_RutLect""";
+		  
+			cant = s.createNativeQuery(sql, Integer.class)
+			    .setParameter("numCorre_RutLect", numCorre_RutLect)
+			    .uniqueResultOptional()
+			    .orElse(0);
 		} catch (Exception e) {
 			verlog.warn("EXCEPTION", e);
 			throw e;
@@ -211,12 +225,16 @@ public class BeanBindingMedicionDAO implements BeanBindingMedicionDAOLocal {
 	public TbSecuenciaLectura buscar_TbSecuenciaLectura(Session s, long num_inscripcion) throws Exception {
 		TbSecuenciaLectura secuenciaLectura;
 		try {
-
-			secuenciaLectura = s
-					.createNativeQuery(
-							" from TbSecuenciaLectura as o where o.tbSuministro.numInscripcion=? and o.habilitada=true",
-							TbSecuenciaLectura.class)
-					.setParameter(1, num_inscripcion).uniqueResultOptional().orElse(null);
+		    
+		  String hql = """
+		    from TbSecuenciaLectura as o 
+		    where o.tbSuministro.numInscripcion = :num_inscripcion
+		    and o.habilitada = true""";
+		  
+			secuenciaLectura = s.createNativeQuery(hql, TbSecuenciaLectura.class)
+				.setParameter("num_inscripcion", num_inscripcion)
+				.uniqueResultOptional()
+				.orElse(null);
 		} catch (Exception e) {
 			verlog.warn("EXCEPTION", e);
 			throw e;

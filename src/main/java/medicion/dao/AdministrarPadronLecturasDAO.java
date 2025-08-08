@@ -261,12 +261,16 @@ public class AdministrarPadronLecturasDAO implements AdministrarPadronLecturasDA
 
     TbHistoricoLecturas historico = null;
     try {
-
-      historico = s
-          .createNativeQuery(
-              "FROM TbHistoricoLecturas t WHERE t.numHistoricoLectura=? AND t.idMedidor=?",
-              TbHistoricoLecturas.class)
-          .setParameter(1, numHistoricoLecturas).setParameter(2, idMedidor).uniqueResultOptional()
+      
+      String hql = """
+        FROM TbHistoricoLecturas t 
+        WHERE t.numHistoricoLectura = :numHistoricoLecturas 
+        AND t.idMedidor = :idMedidor""";
+      
+      historico = s.createNativeQuery(hql, TbHistoricoLecturas.class)
+          .setParameter("numHistoricoLecturas", numHistoricoLecturas)
+          .setParameter("idMedidor", idMedidor)
+          .uniqueResultOptional()
           .orElse(null);
 
     } catch (HibernateException e) {
@@ -1235,11 +1239,17 @@ public class AdministrarPadronLecturasDAO implements AdministrarPadronLecturasDA
 								}
 
 							} else { // NO ES MEDICION INICIAL O NORMAL
-								Integer nro_meses_con_impedimento = s
-										.createNativeQuery("select f_med_gen_consumos_nro_meses_con_impedimento(?,?,?)",
-												Integer.class)
-										.setParameter(1, lectura.getNum_inscrip()).setParameter(2, anio)
-										.setParameter(3, mes).uniqueResultOptional().orElse(null);
+							  
+							  String sql = """
+							    select f_med_gen_consumos_nro_meses_con_impedimento(
+							    :num_inscrip,:anio,:mes)""";
+							  
+								Integer nro_meses_con_impedimento = s.createNativeQuery(sql, Integer.class)
+										.setParameter("num_inscrip", lectura.getNum_inscrip())
+										.setParameter("anio", anio)
+										.setParameter("mes", mes)
+										.uniqueResultOptional()
+										.orElse(null);
 
 								if (nro_meses_con_impedimento > 12) {
 									tbConsumo.setIdOrigenConsumoT(Parametro.IdOrigenConsumo_Promedio.getVal());
@@ -2925,12 +2935,18 @@ public class AdministrarPadronLecturasDAO implements AdministrarPadronLecturasDA
                   }
 
                 } else { // NO ES MEDICION INICIAL O NORMAL
+                  
+                  String sql = """
+                    select f_med_gen_consumos_nro_meses_con_impedimento(
+                    :num_inscrip,:anio,:mes)""";
+                  
                   Integer nro_meses_con_impedimento = s
-                      .createNativeQuery(
-                          "select f_med_gen_consumos_nro_meses_con_impedimento(?,?,?)",
-                          Integer.class)
-                      .setParameter(1, lectura.getNum_inscrip()).setParameter(2, anio)
-                      .setParameter(3, mes).uniqueResult();
+                      .createNativeQuery(sql, Integer.class)
+                      .setParameter("num_inscrip", lectura.getNum_inscrip())
+                      .setParameter("anio", anio)
+                      .setParameter("mes", mes)
+                      .uniqueResult();
+                  
                   if (nro_meses_con_impedimento > 12) {
                     tbPreConsumo.setIdOrigenConsumoT(Parametro.IdOrigenConsumo_Promedio.getVal());
                     tbPreConsumo.setConsumoAguaReal(

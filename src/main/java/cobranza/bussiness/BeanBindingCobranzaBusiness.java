@@ -283,7 +283,7 @@ public class BeanBindingCobranzaBusiness implements BeanBindingCobranzaBusinessL
   @Override
   public List<TO_GestionCobranzaTotales> gestionCobranzaTotales(Integer idProvincia,
       Integer idDistrito, Integer idSector, Integer idCiclo, Integer numZona,
-      String idSituacionConaguaT, String idClaseCategoriaT, String idModoConvenioT,
+      String idSituacionConagua, String idClaseCategoria, String idModoConvenio,
       BigDecimal deudaMinima, boolean recibosVencidos) throws Exception {
     Session s = null;
     List<TO_GestionCobranzaTotales> lista = new ArrayList<>();
@@ -291,20 +291,24 @@ public class BeanBindingCobranzaBusiness implements BeanBindingCobranzaBusinessL
     try {
       s = Sesion.getSesionComercial();
 
-      String sql = "SELECT * FROM sp_cob_gestion_cobranza_totales(?,?,?,?,?,?,?,?,?,?,?)";
+      String sql = """
+        SELECT * FROM sp_cob_gestion_cobranza_totales(
+        :idProvincia,:idDistrito,:idSector,
+        :idCiclo,:numZona,:idSituacionConagua,:idClaseCategoria,
+        :idModoConvenio,:deudaMinima,:dniUsuario,:recibosVencidos)""";
 
       List<Object[]> resultados = s.createNativeQuery(sql, Object[].class)
-          .setParameter(1, idProvincia)
-          .setParameter(2, idDistrito)
-          .setParameter(3, idSector)
-          .setParameter(4, idCiclo)
-          .setParameter(5, numZona)
-          .setParameter(6, idSituacionConaguaT)
-          .setParameter(7, idClaseCategoriaT)
-          .setParameter(8, idModoConvenioT)
-          .setParameter(9, deudaMinima)
-          .setParameter(10, servicioUsuario.getDniUsuario())
-          .setParameter(11, recibosVencidos)
+          .setParameter("idProvincia", idProvincia)
+          .setParameter("idDistrito", idDistrito)
+          .setParameter("idSector", idSector)
+          .setParameter("idCiclo", idCiclo)
+          .setParameter("numZona", numZona)
+          .setParameter("idSituacionConagua", idSituacionConagua)
+          .setParameter("idClaseCategoria", idClaseCategoria)
+          .setParameter("idModoConvenio", idModoConvenio)
+          .setParameter("deudaMinima", deudaMinima)
+          .setParameter("dniUsuario", servicioUsuario.getDniUsuario())
+          .setParameter("recibosVencidos", recibosVencidos)
           .getResultList();
 
       for (Object[] row : resultados) {
@@ -366,19 +370,27 @@ public class BeanBindingCobranzaBusiness implements BeanBindingCobranzaBusinessL
 
     try {
       s = Sesion.getSesionComercial();
+      
+      String sql = """
+              select * 
+              from sp_cob_gestion_cobranza_detalle(
+              :idProvincia,:idDistrito,:idCategoria,
+              :idSector,:numCaso,:flagTotalizado,
+              :flagArchivo,:cadenaSuministro,:dniUsuario,
+              :id_gestion_cobranza,:recibosVencidos)""";
 
-      List<Object[]> resultados = s.createNativeQuery("select * from sp_cob_gestion_cobranza_detalle(?,?,?,?,?,?,?,?,?,?,?)", Object[].class)
-          .setParameter(1, idProvincia == null ? -1 : idProvincia)
-          .setParameter(2, idDistrito == null ? -1 : idDistrito)
-          .setParameter(3, idCategoria == null ? -1 : idCategoria)
-          .setParameter(4, idSector == null ? -1 : idSector)
-          .setParameter(5, numCaso == null ? -1 : numCaso)
-          .setParameter(6, flagTotalizado != null && flagTotalizado)
-          .setParameter(7, flagArchivo)
-          .setParameter(8, cadenaSuministro)
-          .setParameter(9, servicioUsuario.getDniUsuario())
-          .setParameter(10, -1L) // id_gestion_cobranza
-          .setParameter(11, recibosVencidos)
+      List<Object[]> resultados = s.createNativeQuery(sql, Object[].class)
+          .setParameter("idProvincia", idProvincia == null ? -1 : idProvincia)
+          .setParameter("idDistrito", idDistrito == null ? -1 : idDistrito)
+          .setParameter("idCategoria", idCategoria == null ? -1 : idCategoria)
+          .setParameter("idSector", idSector == null ? -1 : idSector)
+          .setParameter("numCaso", numCaso == null ? -1 : numCaso)
+          .setParameter("flagTotalizado", flagTotalizado != null && flagTotalizado)
+          .setParameter("flagArchivo", flagArchivo)
+          .setParameter("cadenaSuministro", cadenaSuministro)
+          .setParameter("dniUsuario", servicioUsuario.getDniUsuario())
+          .setParameter("id_gestion_cobranza", -1L) // id_gestion_cobranza
+          .setParameter("recibosVencidos", recibosVencidos)
           .getResultList();
 
       for (Object[] row : resultados) {
@@ -492,10 +504,15 @@ public class BeanBindingCobranzaBusiness implements BeanBindingCobranzaBusinessL
 
     try {
       s = Sesion.getSesionComercial();
-
-      List<Object[]> resultados = s.createNativeQuery("select * from sp_cob_gestion_cobranza_seguimiento(?, ?)", Object[].class)
-          .setParameter(1, idGestionCobranza)
-          .setParameter(2, recibosVencidos)
+      
+      String sql = """
+        select * 
+        from sp_cob_gestion_cobranza_seguimiento(
+        :idGestionCobranza, :recibosVencidos)""";
+      
+      List<Object[]> resultados = s.createNativeQuery(sql, Object[].class)
+          .setParameter("idGestionCobranza", idGestionCobranza)
+          .setParameter("recibosVencidos", recibosVencidos)
           .getResultList();
 
       for (Object[] row : resultados) {
@@ -549,14 +566,20 @@ public class BeanBindingCobranzaBusiness implements BeanBindingCobranzaBusinessL
 
     try {
       s = Sesion.getSesionComercial();
-
-      List<Object[]> resultados = s.createNativeQuery("select * from sp_cob_gestion_cobranza_buscar(?,?,?,?,?,?)", Object[].class)
-          .setParameter(1, tipoBusqueda)
-          .setParameter(2, idProvincia == null ? -1 : idProvincia)
-          .setParameter(3, idDistrito == null ? -1 : idDistrito)
-          .setParameter(4, fechaInicio)
-          .setParameter(5, fechaFin)
-          .setParameter(6, nombreArchivo)
+      
+      String sql = """
+        select * 
+        from sp_cob_gestion_cobranza_buscar(
+        :tipoBusqueda,:idProvincia,:idDistrito,
+        :fechaInicio,:fechaFin,:nombreArchivo)""";
+      
+      List<Object[]> resultados = s.createNativeQuery(sql, Object[].class)
+          .setParameter("tipoBusqueda", tipoBusqueda)
+          .setParameter("idProvincia", idProvincia == null ? -1 : idProvincia)
+          .setParameter("idDistrito", idDistrito == null ? -1 : idDistrito)
+          .setParameter("fechaInicio", fechaInicio)
+          .setParameter("fechaFin", fechaFin)
+          .setParameter("nombreArchivo", nombreArchivo)
           .getResultList();
 
       for (Object[] row : resultados) {

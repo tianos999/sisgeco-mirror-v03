@@ -311,11 +311,18 @@ public class AdministrarReciboDAO implements AdministrarReciboDAOLocal {
   public String getSiguienteCodNota(Session s, TbNota tbNotaGenerar) throws HibernateException {
     String siguiente = "1";
     try {
-      Query query = s.createQuery("FROM TbNota o WHERE o.notaSerie = ? ORDER BY o.notaCodigo DESC")
-          .setParameter(0, tbNotaGenerar.getNotaSerie()).setMaxResults(1);
+      
+      String hql = """
+              FROM TbNota o 
+              WHERE o.notaSerie = :notaSerie 
+              ORDER BY o.notaCodigo DESC""";
+      
+      Query<TbNota> query = s.createQuery(hql, TbNota.class)
+          .setParameter("notaSerie", tbNotaGenerar.getNotaSerie())
+          .setMaxResults(1);
 
       if (query.uniqueResult() != null) {
-        TbNota tbNota = (TbNota) query.uniqueResult();
+        TbNota tbNota = query.uniqueResult();
         if (tbNota != null) {
           long reccolCodigo = Long.parseLong(tbNota.getNotaCodigo());
           System.out.println("reccolCodigo: " + reccolCodigo);
@@ -338,11 +345,18 @@ public class AdministrarReciboDAO implements AdministrarReciboDAOLocal {
   public String getSiguienteCodNotaDevolucion(Session s) throws HibernateException {
     String siguiente = "1";
     try {
-      Query query = s.createQuery("FROM TbNota n WHERE n.notaSerie = ? ORDER BY n.notaCodigo DESC")
-          .setParameter(0, servicioParametros.getSerie_nota_devolucion()).setMaxResults(1);
+      
+      String hql = """
+        FROM TbNota n 
+        WHERE n.notaSerie = :notaSerie 
+        ORDER BY n.notaCodigo DESC""";
+      
+      Query<TbNota> query = s.createQuery(hql, TbNota.class)
+          .setParameter("notaSerie", servicioParametros.getSerie_nota_devolucion())
+          .setMaxResults(1);
 
       if (query.uniqueResult() != null) {
-        TbNota tbNota = (TbNota) query.uniqueResult();
+        TbNota tbNota = query.uniqueResult();
         if (tbNota != null) {
           long reccolCodigo = Long.parseLong(tbNota.getNotaCodigo());
           System.out.println("reccolCodigo: " + reccolCodigo);
@@ -365,12 +379,13 @@ public class AdministrarReciboDAO implements AdministrarReciboDAOLocal {
   public String getSiguienteCodNotaPago(Session s) throws HibernateException {
     String siguiente = "1";
     try {
-      Query query = s.createNativeQuery("select nextval('nota_pago_correlativo') as correlativo")
+      Query<Long> query = s.createNativeQuery("select nextval('nota_pago_correlativo') as correlativo", Long.class)
           .setMaxResults(1);
 
-      Object rptaSQL = query.uniqueResult();
+      Long rptaSQL = query.uniqueResult();
+      
       if (rptaSQL != null) {
-        Long tbNota = Long.parseLong(rptaSQL.toString());
+        Long tbNota = rptaSQL;
         if (tbNota != null) {
           siguiente = String.valueOf(tbNota);
         }
@@ -389,11 +404,15 @@ public class AdministrarReciboDAO implements AdministrarReciboDAOLocal {
     Long numInscripcion = tbNota.getNumInscripcion();
     if (numInscripcion == null)
       return; // SI NO TIENE SUMINISTRO NO GENERA COMPORTAMIENTO COMERCIAL
+    
+    String hql = """
+      from TbCuentaCorrienteDetalle as o 
+      where o.tbCuentaCorriente.numInscripcion = :numInscripcion 
+      order by o.idCorrTbCuentaCorrienteDetalle desc 
+      limit 1""";
 
-    TbCuentaCorrienteDetalle corrienteDetalle_actual = (TbCuentaCorrienteDetalle) s
-        .createSelectionQuery(
-            "from TbCuentaCorrienteDetalle as o where o.tbCuentaCorriente.numInscripcion=? order by o.idCorrTbCuentaCorrienteDetalle desc limit 1")
-        .setParameter(0, numInscripcion).setMaxResults(1).uniqueResult();
+    TbCuentaCorrienteDetalle corrienteDetalle_actual = s.createSelectionQuery(hql, TbCuentaCorrienteDetalle.class)
+        .setParameter("numInscripcion", numInscripcion).setMaxResults(1).uniqueResult();
 
     BigDecimal montoSaldoCtaCte = BigDecimal.ZERO;
     if (corrienteDetalle_actual != null)
@@ -511,9 +530,6 @@ public class AdministrarReciboDAO implements AdministrarReciboDAOLocal {
       if (tbNota.getIdFormaDevolucionT() != null) {
         System.out.println("DEVOLUCION RECIBO FACTURACION");
         TbNota tbNotaDevolucion = (TbNota) tbNota.clone();
-        // Long idCorrTbNota = Long.parseLong(s.createSQLQuery("SELECT
-        // nextval('se_corr_nota_detalle')").uniqueResult().toString());
-        // tbNotaDevolucion.setIdCorrTbNota(idCorrTbNota);
         tbNotaDevolucion.setNotaSerie(servicioParametros.getSerie_nota_devolucion());
         tbNotaDevolucion.setNotaCodigo(getSiguienteCodNotaDevolucion(s));
         tbNotaDevolucion.setIdTipoNota(Parametro.idFormaDevolucionPago_CHEQUE.getInteger()
@@ -524,12 +540,11 @@ public class AdministrarReciboDAO implements AdministrarReciboDAOLocal {
                         ? Parametro.IdTipoNotaT_DEVOLUCION_COMPENSACON.getShort()
                         : null));
         tbNotaDevolucion.setTbNotaDetalleCargosCollection(null);
-        // s.persist(tbNotaDevolucion);
         s.persist(tbNotaDevolucion);
         s.flush();
         List<TbNotaDetalleCargos> tbNotaDetalleCargosNotaDevolucion =
             new ArrayList<TbNotaDetalleCargos>();
-        // Parametro idTipoNotaTDevolucion = Parametro.getTipoNota(tbNota.getIdTipoNota());
+        
         Parametro idTipoNotaTDevolucion =
             Parametro.getTipoNota(Parametro.idFormaDevolucionPago_CHEQUE.getInteger()
                 .equals(tbNota.getIdFormaDevolucionT())
@@ -556,9 +571,15 @@ public class AdministrarReciboDAO implements AdministrarReciboDAOLocal {
           s.flush();
         }
         tbNotaDevolucion.setTbNotaDetalleCargosCollection(tbNotaDetalleCargosNotaDevolucion);
-        TbConceptos tbConceptos = (TbConceptos) s.get(TbConceptos.class,
-            Long.valueOf(s.createNativeQuery("select * from f_get_num_concepto_por_solicitud(?);")
-                .setParameter(0, tbNota.getNumSolicitud()).uniqueResult().toString()));
+        
+        String sql = """
+          select * 
+          from f_get_num_concepto_por_solicitud(:numSolicitud);""";
+        
+        Long idTbConceptos = s.createNativeQuery(sql, Long.class)
+          .setParameter("numSolicitud", tbNota.getNumSolicitud()).uniqueResult();
+        
+        TbConceptos tbConceptos = s.get(TbConceptos.class, idTbConceptos);
 
         System.out.println("VERIFICA CONCEPTO RF 2");
         verificarConceptoTieneAsientoContableEnMomento(s, momentoNotaDevolucion, tbConceptos);
@@ -576,7 +597,6 @@ public class AdministrarReciboDAO implements AdministrarReciboDAOLocal {
                             ? Parametro.IdAnexo_EMITIR_NOTA_DEVOLUCION_COMPENSACION
                             : null),
             now);
-        // if(true) throw new ExceptionComercial("FINALIZACION FORZADA RF");
       }
       transaccion.commit();
       s.clear();
@@ -628,6 +648,7 @@ public class AdministrarReciboDAO implements AdministrarReciboDAOLocal {
         registrarComportamientoComercialEmitirNota(s, tbNota,
             Parametro.IdAnexo_EMITIR_NOTA_REGULARIZACION_IMPORTE, now);
       }
+      
       // NOTA DE DEVOLUCION
       if (tbNota.getIdFormaDevolucionT() != null) {
         System.out.println("DEVOLUCION RECIBO COLATERAL");
@@ -671,11 +692,20 @@ public class AdministrarReciboDAO implements AdministrarReciboDAOLocal {
           s.persist(tbNotaDevolucionDetalleCargos);
           s.flush();
         }
+        
         System.out.println("VERIFICA CONCEPTO RC 2");
         tbNotaDevolucion.setTbNotaDetalleCargosCollection(tbNotaDetalleCargosNotaDevolucion);
-        TbConceptos tbConceptos = (TbConceptos) s.get(TbConceptos.class,
-            Long.valueOf(s.createNativeQuery("select * from f_get_num_concepto_por_solicitud(?);")
-                .setParameter(0, tbNota.getNumSolicitud()).uniqueResult().toString()));
+        
+        String sql = """
+          select * 
+          from f_get_num_concepto_por_solicitud(:numSolicitud);""";
+        
+        Long idTbConceptos = s.createNativeQuery(sql, Long.class)
+            .setParameter("numSolicitud", tbNota.getNumSolicitud())
+            .uniqueResult();
+        
+        TbConceptos tbConceptos = (TbConceptos) s.get(TbConceptos.class, idTbConceptos);
+        
         verificarConceptoTieneAsientoContableEnMomento(s, momentoNotaDevolucion, tbConceptos);
         tbNota.setIdCorrTbNotaDevolucion(tbNotaDevolucion.getIdCorrTbNota());
         tbNotaDevolucion.setIdConceptoDevolucion(tbConceptos.getIdConcepto());
@@ -703,13 +733,19 @@ public class AdministrarReciboDAO implements AdministrarReciboDAOLocal {
 
   public void verificarConceptoTieneAsientoContableEnMomento(Session s, Parametro momento,
       TbConceptos tbConceptos) {
+    
     System.out.println("momento: " + momento.getInt() + " - " + momento.getDescripcion());
     System.out.println("TbConceptos: " + tbConceptos.getIdConcepto().toString());
-    Boolean conceptoTieneAsiento = (Boolean) s
-        .createNativeQuery(
-            "select * from sp_fa_verificar_conceptos_tiene_asiento_interface_by_momento(?,?);")
-        .setParameter(0, momento.getInt())
-        .setParameter(1, Integer.parseInt(tbConceptos.getIdConcepto().toString())).uniqueResult();
+    
+    String sql = """
+            select * 
+            from sp_fa_verificar_conceptos_tiene_asiento_interface_by_momento(
+            :momento,:idConcepto);""";
+    
+    Boolean conceptoTieneAsiento = s.createNativeQuery(sql, Boolean.class)
+        .setParameter("momento", momento.getInt())
+        .setParameter("idConcepto", Integer.parseInt(tbConceptos.getIdConcepto().toString()))
+        .uniqueResult();
 
     if (Boolean.FALSE.equals(conceptoTieneAsiento))
       throw new ExceptionComercial("CONCEPTO " + tbConceptos.getDescripcion() + " ("
@@ -734,6 +770,7 @@ public class AdministrarReciboDAO implements AdministrarReciboDAOLocal {
     String docuVerificacionOri = null;
     String tipoReciboOrigen = null;
     String tipoCarteraContable = null;
+    
     if (tb_nota.getTbReciboFacturacion() != null) {
       docuSerieOri = tb_nota.getTbReciboFacturacion().getReccolSerie();
       docuNumeroOri = tb_nota.getTbReciboFacturacion().getReccolCodigo();
@@ -846,6 +883,7 @@ public class AdministrarReciboDAO implements AdministrarReciboDAOLocal {
         administrarAsientosContabilidadDAO.insertarNumeroAsientoContable(s);
     Parametro parametroTipoNota = Parametro.getTipoNota(tbNota.getIdTipoNota());
     System.out.println("parametroTipoNota: " + parametroTipoNota.getDescripcion());
+    
     switch (parametroTipoNota) {
       case IdTipoNotaT_PAGO:
         idTipoDocumentoSustento = Parametro.idTipoDocumentoSustentoNP_ASIENTOS_CONTABLES.getInt();
@@ -873,14 +911,8 @@ public class AdministrarReciboDAO implements AdministrarReciboDAOLocal {
         throw new ExceptionAdministrarNota(
             "ID TIPO DE NOTA " + tbNota.getIdTipoNota() + "NO DEFINIDA");
     }
+    
     for (TbNotaDetalleCargos tbNotaDetalleCargos : listaDetalleCargosNota)
-      // (Session s, long idConcepto, double cantidadConcepto, int tipoDocumento, int anio, int mes,
-      // String serie_documento, String numero_documento, String verificacion_documento, int
-      // idMomentoAsientoContable, BigDecimal precioServicio, int idProvincia, int idDistrito, Long
-      // num_inscripcion, String serie_documentoOri, String numero_documentoOri, String
-      // verificacion_documentoOri, String tipoReciboOrigen, Long numAsientoContableGenerado,
-      // Integer idProvinciaCancelado, Integer idDistritoCancelado, Integer anioOrigen,Integer
-      // mesOrigen, Integer idMomentoAsientoContableUtilizar, String cuentaContableUsar)
       administrarAsientosContabilidadDAO.guardarAsientoContable(s,
           tbNotaDetalleCargos.getTbConceptos().getIdConcepto(), 1, idTipoDocumentoSustento,
           new Fecha(tbNota.getFechaEmision()).getAnio(),
@@ -916,16 +948,22 @@ public class AdministrarReciboDAO implements AdministrarReciboDAOLocal {
     CallableStatement cs = null;
     String salida = "";
     try {
+      
+      String sql = """
+        { call sp_fa_generar_temporal_importes_a_facturar(
+        :id_provincia,:id_distrito,:id_ciclo,
+        :anio,:mes,:param01,:param02,:param03) }""";
+      
       cn = ds.getConnection();
-      cs = cn.prepareCall("{ call sp_fa_generar_temporal_importes_a_facturar(?,?,?,?,?,?,?,?) }");
-      cs.setInt(1, id_provincia);
-      cs.setInt(2, id_distrito);
-      cs.setInt(3, id_ciclo);
-      cs.setInt(4, anio);
-      cs.setInt(5, mes);
-      cs.setBoolean(6, false);
-      cs.setBoolean(7, false);
-      cs.registerOutParameter(8, java.sql.Types.VARCHAR);
+      cs = cn.prepareCall(sql);
+      cs.setInt("id_provincia", id_provincia);
+      cs.setInt("id_distrito", id_distrito);
+      cs.setInt("id_ciclo", id_ciclo);
+      cs.setInt("anio", anio);
+      cs.setInt("mes", mes);
+      cs.setBoolean("param01", false);
+      cs.setBoolean("param02", false);
+      cs.registerOutParameter("param03", java.sql.Types.VARCHAR);
       cs.execute();
       salida = cs.getString(8);
     } catch (Exception ex) {
@@ -972,26 +1010,22 @@ public class AdministrarReciboDAO implements AdministrarReciboDAOLocal {
       }
       /**
        * SE COMENTA PORQUE LA FACTURACION A VECES NO SE HACE EL 1ERO DE CADA MES
-       * System.out.println("*********************call estadisticos.sp_genera_saldos"); cs =
-       * cn.prepareCall("{ call estadisticos.sp_genera_saldos(?,?,?,?,?,?,?) }"); cs.setInt(1,
-       * id_provincia); cs.setInt(2, id_distrito); cs.setInt(3, anioGeneraSaldos); cs.setInt(4,
-       * mesGeneraSaldos); cs.setInt(5, fecha.getDiaMes()); cs.setInt(6, id_ciclo);
-       * cs.registerOutParameter(7, java.sql.Types.VARCHAR); cs.execute(); cadenaConfirmacionSaldos
-       * = cs.getString(7); if
-       * (!cadenaConfirmacionSaldos.split(":")[0].equals(Parametro.IdGeneracionSaldoCorrectamente.getVal()))
-       * { throw new Exception("PROBLEMA AL GENERAR SALDOS: " + cadenaConfirmacionSaldos); }
        */
       if (dismimuirDuracionVolPromedioAsignadoSuministros) {
         verlog.info(
             "*********************call sp_med_actualizar_duracion_vol_promedio_asignado_suministros");
-        cs = cn.prepareCall(
-            "{ call sp_med_actualizar_duracion_vol_promedio_asignado_suministros(?,?,?,?,?,?) }");
-        cs.setInt(1, id_provincia);
-        cs.setInt(2, id_distrito);
-        cs.setInt(3, id_ciclo);
-        cs.setInt(4, anio);
-        cs.setInt(5, mes);
-        cs.registerOutParameter(6, java.sql.Types.VARCHAR);
+        
+        String sql01 = """
+          { call sp_med_actualizar_duracion_vol_promedio_asignado_suministros(
+          :id_provincia,:id_distrito,:id_ciclo,:anio,:mes,:param01) }""";
+        
+        cs = cn.prepareCall(sql01);
+        cs.setInt("id_provincia", id_provincia);
+        cs.setInt("id_distrito", id_distrito);
+        cs.setInt("id_ciclo", id_ciclo);
+        cs.setInt("anio", anio);
+        cs.setInt("mes", mes);
+        cs.registerOutParameter("param01", java.sql.Types.VARCHAR);
         cs.execute();
         cadenaGeneraVolumen = cs.getString(6);
         if (!cadenaGeneraVolumen.equalsIgnoreCase("EXITO")) {
@@ -1000,17 +1034,24 @@ public class AdministrarReciboDAO implements AdministrarReciboDAOLocal {
                   + cadenaGeneraVolumen);
         }
       }
+      
+      String sql02 = """
+        { call sp_fa_generar_recibos(
+        :id_provincia,:id_distrito,:id_ciclo,
+        :anio,:mes,:param01,:param02,
+        :param03,:param04) }""";
+      
       verlog.info("*********************call sp_fa_generar_recibos");
-      cs = cn.prepareCall("{ call sp_fa_generar_recibos(?,?,?,?,?,?,?,?,?) }");
-      cs.setInt(1, id_provincia);
-      cs.setInt(2, id_distrito);
-      cs.setInt(3, id_ciclo);
-      cs.setInt(4, anio);
-      cs.setInt(5, mes);
-      cs.setBoolean(6, false);
-      cs.setString(7, usuario_responsable);
-      cs.setBoolean(8, false);
-      cs.registerOutParameter(9, java.sql.Types.VARCHAR);
+      cs = cn.prepareCall(sql02);
+      cs.setInt("id_provincia", id_provincia);
+      cs.setInt("id_distrito", id_distrito);
+      cs.setInt("id_ciclo", id_ciclo);
+      cs.setInt("anio", anio);
+      cs.setInt("mes", mes);
+      cs.setBoolean("param01", false);
+      cs.setString("param02", usuario_responsable);
+      cs.setBoolean("param03", false);
+      cs.registerOutParameter("param04", java.sql.Types.VARCHAR);
       cs.execute();
       salida = cs.getString(9);
     } catch (Exception ex) {
@@ -1047,11 +1088,6 @@ public class AdministrarReciboDAO implements AdministrarReciboDAOLocal {
       cn = ds.getConnection();
       /**************
        * YA NO SE GENERA SALDOS ANTES DE FACTURAR // GENERANDO SALDOS cs = cn.prepareCall("{ call
-       * estadisticos.sp_genera_saldos(?,?,?,?,?) }"); cs.setInt(1, id_provincia); cs.setInt(2,
-       * id_distrito); cs.setInt(3, anio); cs.setInt(4, mes); cs.registerOutParameter(5,
-       * java.sql.Types.VARCHAR); cs.execute(); cadenaConfirmacionSaldos = cs.getString(5); if
-       * (!cadenaConfirmacionSaldos.split(":")[0].equals(Parametro.IdGeneracionSaldoCorrectamente.getVal()))
-       * { throw new Exception("PROBLEMA AL GENERAR SALDOS: " + cadenaConfirmacionSaldos); }
        */
       if (dismimuirDuracionVolPromedioAsignadoSuministros) {
         cs = cn.prepareCall(
@@ -1163,15 +1199,29 @@ public class AdministrarReciboDAO implements AdministrarReciboDAOLocal {
       int id_provincia, int id_distrito, int id_ciclo) {
     verlog.debug("Buscando recibos con Saldo Pendiente");
     List<TO_RecibosSaldoAFavor> torsafs = new ArrayList<TO_RecibosSaldoAFavor>(1);
-    Query query = s.createNativeQuery(
-        "SELECT s.num_inscripcion AS numInscripcion,rf.id_corr_recfac AS corrRecFac,"
-            + " s.saldo_pendiente AS saldoPendiente,rf.monto_pendiente AS montoRecibo"
-            + " FROM tb_suministro AS s "
-            + " INNER JOIN tb_recibo_facturacion AS rf  ON s.num_inscripcion=rf.num_inscripcion"
-            + " WHERE s.id_provincia =? AND s.id_distrito=? AND s.id_ciclo= ? "
-            + " AND s.saldo_pendiente>0 AND rf.anio_facturacion = ?  AND rf.mes_facturacion = ? AND rf.id_estado_recibo_t='1'");
-    query.setParameter(0, id_provincia).setParameter(1, id_distrito).setParameter(2, id_ciclo)
-        .setParameter(3, anio).setParameter(4, mes);
+    
+    String sql = """
+      SELECT 
+      s.num_inscripcion AS numInscripcion,
+      rf.id_corr_recfac AS corrRecFac,
+      s.saldo_pendiente AS saldoPendiente,
+      rf.monto_pendiente AS montoRecibo
+      FROM tb_suministro AS s 
+      INNER JOIN tb_recibo_facturacion AS rf ON s.num_inscripcion = rf.num_inscripcion
+      WHERE s.id_provincia = :id_provincia 
+      AND s.id_distrito = .id_distrito 
+      AND s.id_ciclo = :id_ciclo 
+      AND s.saldo_pendiente > 0 
+      AND rf.anio_facturacion = :anio 
+      AND rf.mes_facturacion = :mes 
+      AND rf.id_estado_recibo_t = '1'""";
+    
+    Query<TO_RecibosSaldoAFavor> query = s.createNativeQuery(sql, TO_RecibosSaldoAFavor.class);
+    query.setParameter("id_provincia", id_provincia)
+    .setParameter("id_distrito", id_distrito)
+    .setParameter("id_ciclo", id_ciclo)
+    .setParameter("anio", anio)
+    .setParameter("mes", mes);
     query.setResultTransformer(Transformers.aliasToBean(TO_RecibosSaldoAFavor.class));
 
     if (query.list() != null) {
@@ -1183,15 +1233,28 @@ public class AdministrarReciboDAO implements AdministrarReciboDAOLocal {
   @Override
   public int buscarCantidadSuministros_a_Facturar(Session s, int anio, int mes, int id_provincia,
       int id_distrito, int id_ciclo) throws Exception {
-    int cantidad = Integer.parseInt(s
-        .createNativeQuery("SELECT count(*) from( select s.num_inscripcion "
-            + " FROM  tb_historico_consumos as hc " + " inner join tb_suministro as s "
-            + " on hc.num_inscripcion=s.num_inscripcion"
-            + " and hc.id_periodo_anio=? and hc.id_periodo_mes=? "
-            + " and s.id_provincia=? and s.id_distrito=? and s.id_ciclo=?"
-            + " group by s.num_inscripcion ) as t")
-        .setParameter(0, anio).setParameter(1, mes).setParameter(2, id_provincia)
-        .setParameter(3, id_distrito).setParameter(4, id_ciclo).uniqueResult().toString());
+    
+    String sql = """
+      SELECT count(*) 
+      from(
+      select s.num_inscripcion 
+      FROM tb_historico_consumos as hc " 
+      inner join tb_suministro as s on hc.num_inscripcion=s.num_inscripcion 
+      and hc.id_periodo_anio = :anio 
+      and hc.id_periodo_mes = :mes 
+      and s.id_provincia = :id_provincia 
+      and s.id_distrito = :id_distrito 
+      and s.id_ciclo = :id_ciclo 
+      group by s.num_inscripcion ) as t""";
+    
+    int cantidad = s.createNativeQuery(sql, Integer.class)
+        .setParameter("anio", anio)
+        .setParameter("mes", mes)
+        .setParameter("id_provincia", id_provincia)
+        .setParameter("id_distrito", id_distrito)
+        .setParameter("id_ciclo", id_ciclo)
+        .uniqueResult();
+        
     return cantidad;
   }
 
@@ -2315,15 +2378,19 @@ public class AdministrarReciboDAO implements AdministrarReciboDAOLocal {
                          */
                         // tbConsumo.setIdOrigenConsumoT(Parametro.IdOrigenConsumo_Promedio.getVal());
                         // tbConsumo.setConsumoAguaReal(lectura.getPromedio_con().intValue());
-                        // agrege esto por ke en un caso de prueba , la instalacion inicial cumplia
-                        Integer decision = Integer.parseInt(s
-                            .createNativeQuery(
-                                "select f_med_gen_consumos_decision_por_dias_no_validos(?,?,?,?);")
-                            .setParameter(0, lectura.getNum_inscrip())
-                            .setParameter(1, lectura.getDias())
-                            .setParameter(2, lectura.getId_medidor_act())
-                            .setParameter(3, lectura.getId_medidor_ant()).uniqueResult()
-                            .toString());
+                        // agrege esto por ke en un caso de prueba , la instalacion inicial cumplia 
+                        
+                        String sql = """
+                          select f_med_gen_consumos_decision_por_dias_no_validos(
+                          :num_inscrip,:dias,:id_medidor_act,:id_medidor_ant);""";
+                        
+                        Integer decision = s.createNativeQuery(sql, Integer.class)
+                            .setParameter("num_inscrip", lectura.getNum_inscrip())
+                            .setParameter("dias", lectura.getDias())
+                            .setParameter("id_medidor_act", lectura.getId_medidor_act())
+                            .setParameter("id_medidor_ant", lectura.getId_medidor_ant())
+                            .uniqueResult();
+                            
                         switch (decision) {
                           case 1: {
                             tbConsumo.setIdOrigenConsumoT(
@@ -2489,35 +2556,24 @@ public class AdministrarReciboDAO implements AdministrarReciboDAOLocal {
                   }
 
                 } else { // NO ES MEDICION INICIAL O NORMAL
-                  Integer nro_meses_con_impedimento = Integer.parseInt(s
-                      .createNativeQuery(
-                          "select f_med_gen_consumos_nro_meses_con_impedimento(?,?,?)")
-                      .setParameter(0, lectura.getNum_inscrip()).setParameter(1, anio)
-                      .setParameter(2, mes).uniqueResult().toString());
+                  
+                  String sql = """
+                    select f_med_gen_consumos_nro_meses_con_impedimento(
+                    :num_inscrip,:anio,:mes)""";
+                  
+                  Integer nro_meses_con_impedimento = s.createNativeQuery(sql, Integer.class)
+                      .setParameter("num_inscrip", lectura.getNum_inscrip())
+                      .setParameter("anio", anio)
+                      .setParameter("mes", mes)
+                      .uniqueResult();
+                  
                   if (nro_meses_con_impedimento > 12) {
+                    // ya no se divide entre 2: setScale(0, BigDecimal.ROUND_HALF_UP).intValue()/ 2); 
+                    // el volumen promedio ya viene dividido entre 2 si fuera el caso. 
                     tbConsumo.setIdOrigenConsumoT(Parametro.IdOrigenConsumo_Promedio.getVal());
                     tbConsumo.setConsumoAguaReal(
-                        lectura.getPromedio_con().setScale(0, BigDecimal.ROUND_HALF_UP).intValue());// ya
-                                                                                                    // no
-                                                                                                    // se
-                                                                                                    // divide
-                                                                                                    // entre
-                                                                                                    // 2:
-                                                                                                    // setScale(0,
-                                                                                                    // BigDecimal.ROUND_HALF_UP).intValue()/
-                                                                                                    // 2);
-                                                                                                    // el
-                                                                                                    // volumen
-                                                                                                    // promedio
-                                                                                                    // ya
-                                                                                                    // viene
-                                                                                                    // dividido
-                                                                                                    // entre
-                                                                                                    // 2
-                                                                                                    // si
-                                                                                                    // fuera
-                                                                                                    // el
-                                                                                                    // caso.
+                        lectura.getPromedio_con().setScale(0, BigDecimal.ROUND_HALF_UP).intValue()
+                    );
                     tbConsumo.setIdPuntoQuiebre(18);
                   } else {
                     tbConsumo.setIdOrigenConsumoT(Parametro.IdOrigenConsumo_Promedio.getVal());
@@ -2564,9 +2620,11 @@ public class AdministrarReciboDAO implements AdministrarReciboDAOLocal {
 
         // ---------
         if (tbConsumo.getConsumoAguaReal() > -1) {
+          
           System.out.println("Suministro: " + lectura.getNum_inscrip()
               + "****tbConsumo.getIdOrigenConsumoT()-tbConsumo.getIdPuntoQuiebre(): "
               + tbConsumo.getIdOrigenConsumoT() + "-" + tbConsumo.getIdPuntoQuiebre());
+          
           if (tbConsumo.getIdOrigenConsumoT().equals(Parametro.IdOrigenConsumo_Promedio.getVal())) {
             tbConsumo.setIdTipoVolumenPromedioT(suministro.getIdTipoVolumenPromedioT());
           }

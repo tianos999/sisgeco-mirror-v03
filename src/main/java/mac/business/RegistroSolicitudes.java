@@ -1009,24 +1009,19 @@ public class RegistroSolicitudes implements RegistroSolicitudesLocal {
 					throw new ExceptionAdministrarSolicitudes("LA SOLICITUD NO ADMITE DUPLICIDAD DE SERVICIOS");
 				numServicio = tbSolicitudServiciosSolicitados.getTbServicio().getNumServicio();
 			}
-//            String idAreaReponsableT = objetoRegistrarSolicitudServicio.getTbSolicitudServiciosSolicitadoses().get(0).getTbServicio().getIdAreaReponsableT();
-//            if (objetoRegistrarSolicitudServicio.getOficioNumero() != null) {
-//                for (TbSolicitudServiciosSolicitados tbSolicitudServiciosSolicitados : tbSolicitudServiciosSolicitadoses) {
-//                    if (tbSolicitudServiciosSolicitados.getTbServicio().getIdAreaReponsableT().compareToIgnoreCase(idAreaReponsableT) != 0)
-//                        throw new ExceptionAdministrarSolicitudes("EN UNA SOLICITUD SOLO VAN SERVICIOS DE UNA MISMA AREA");
-//                    idAreaReponsableT = tbSolicitudServiciosSolicitados.getTbServicio().getIdAreaReponsableT();
-//                }
-//            }
 		}
-		List<TbPredioDeudasPendientes> lista_deudas = s.createQuery(
-				"from TbPredioDeudasPendientes as o where o.idTipoDocumentoT=? and o.idUsuario=? and o.flagActiva=true order by o.idCorrPredioDeudaSaneamiento desc ",
-				TbPredioDeudasPendientes.class)
-				.setParameter(1,
-						objetoRegistrarSolicitudServicio.getTbSolicitudDatosComplementarioses().get(0)
-								.getIdTipoDocumentoT())
-				.setParameter(2, objetoRegistrarSolicitudServicio.getTbSolicitudDatosComplementarioses().get(0)
-						.getCodigoCliente())
-				.list();
+		
+		String hql = """
+		  from TbPredioDeudasPendientes as o 
+		  where o.idTipoDocumentoT = :idTipoDocumento 
+		  and o.idUsuario = :codigoCliente 
+		  and o.flagActiva = true 
+		  order by o.idCorrPredioDeudaSaneamiento desc""";
+		
+		List<TbPredioDeudasPendientes> lista_deudas = s.createQuery(hql, TbPredioDeudasPendientes.class)
+			.setParameter("idTipoDocumento", objetoRegistrarSolicitudServicio.getTbSolicitudDatosComplementarioses().get(0).getIdTipoDocumentoT())
+			.setParameter("codigoCliente", objetoRegistrarSolicitudServicio.getTbSolicitudDatosComplementarioses().get(0).getCodigoCliente())
+			.list();
 
 		if (lista_deudas.size() > 0) {
 			TbPredioDeudasPendientes pendiente = lista_deudas.get(0);
@@ -1050,24 +1045,28 @@ public class RegistroSolicitudes implements RegistroSolicitudesLocal {
 		}
 		verlog.debug("---------" + tbSolicitudServicio.getIdEstadoAtencionT());
 		verlog.debug("---------" + tbSolicitudServicio.getIdEstadoPagoT());
-		orss.setGeneraReciboColateral(Parametro.IdEstadoPagoSolicitudT_EMITIDA
-				.compare(String.valueOf(tbSolicitudServicio.getIdEstadoPagoT())));
-		// orss.setGeneraReciboColateral(Parametro.IdEstadoAtencionSolicitudT_RECEPCIONADO.compare(tbSolicitudServicio.getIdEstadoAtencionT())
-		// &&
-		// Parametro.IdEstadoPagoSolicitudT_EMITIDA.compare(String.valueOf(tbSolicitudServicio.getIdEstadoPagoT())));
+		
+		orss.setGeneraReciboColateral(Parametro.IdEstadoPagoSolicitudT_EMITIDA.compare(String.valueOf(tbSolicitudServicio.getIdEstadoPagoT())));
 	}
 
 	private void registrarActividadComercial(Session s,
 			ObjetoRegistrarSolicitudServicio objetoRegistrarSolicitudServicio) {
 		TbComportamientoComercial comportamientoComercial = new TbComportamientoComercial();
+		
+		String hql = """
+		  from TbServicio as o 
+		  where o.numServicio = :numServicio""";
+		
 		String descripcion = "";
-		for (TbSolicitudServiciosSolicitados obj : objetoRegistrarSolicitudServicio
-				.getTbSolicitudServiciosSolicitadoses()) {
-			TbServicio servicio = s.createQuery("from TbServicio as o where o.numServicio=?", TbServicio.class)
-					.setParameter(1, obj.getTbServicio().getNumServicio()).uniqueResultOptional().orElse(null);
+		
+		for (TbSolicitudServiciosSolicitados obj : objetoRegistrarSolicitudServicio.getTbSolicitudServiciosSolicitadoses()) {
+			TbServicio servicio = s.createQuery(hql, TbServicio.class)
+				.setParameter("numServicio", obj.getTbServicio().getNumServicio())
+				.uniqueResultOptional()
+				.orElse(null);
 
 			descripcion = descripcion + servicio.getDescripcion() + ", ";
-		} //
+		}
 		comportamientoComercial.setDescripcion("REGISTRO DE SOLICITUD DE " + descripcion.toUpperCase() + "POR "
 				+ servicioUsuario.getDniUsuarioPlataforma() + " - " + servicioUsuario.getUsuarioLogueadoPlataforma());
 		comportamientoComercial.setFechaProceso(objetoRegistrarSolicitudServicio.getTbSolicitudServicio().getFecha());
@@ -1166,10 +1165,17 @@ public class RegistroSolicitudes implements RegistroSolicitudesLocal {
 	}
 
 	private String obtenerReciboColateralPorSolicitud(Session s, TbSolicitudServicio tbSolicitudServicio) {
-		String sql = "SELECT  reccol_serie||'-'|| reccol_codigo||'-'||reccol_verificacion "
-				+ " FROM tb_recibo_colateral where num_solicitud=? " + " ORDER BY id_corr_reccol DESC LIMIT 1";
+		String sql = """
+		  SELECT reccol_serie || '-' || reccol_codigo || '-' || reccol_verificacion 
+		  FROM tb_recibo_colateral 
+		  where num_solicitud = :numSolicitud 
+		  ORDER BY id_corr_reccol DESC 
+		  LIMIT 1""";
+		
 		Object uniqueResult = s.createNativeQuery(sql, Object.class)
-				.setParameter(1, tbSolicitudServicio.getNumSolicitud()).uniqueResultOptional().orElse(null);
+			.setParameter("numSolicitud", tbSolicitudServicio.getNumSolicitud())
+			.uniqueResultOptional()
+			.orElse(null);
 
 		String numeroRecibo = uniqueResult == null ? "" : uniqueResult.toString();
 		return numeroRecibo;

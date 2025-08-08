@@ -1789,10 +1789,16 @@ public class ConsultaMACDAO implements ConsultaMACDAOLocal {
         // SEGUIMIENTO.
         if (tbRecursoApelacionResolucionSunass == null
             && Boolean.FALSE == tbReclamo.getFlagReclamoFinalizado()) {
+          
+          String sql = """
+            select cast((count(*) +1) as int4) 
+            from tb_recurso_apelacion_notificacion_respuesta_sunass 
+            where id_corr_recurso_apelacion = :numApelacion""";
 
-          Integer numNotificacionRespuestaSunassInteger = s.createNativeQuery(
-              "select cast((count(*) +1) as int4) from tb_recurso_apelacion_notificacion_respuesta_sunass where id_corr_recurso_apelacion = ?",
-              Integer.class).setParameter(1, numApelacion).uniqueResultOptional().orElse(null);
+          Integer numNotificacionRespuestaSunassInteger = s.createNativeQuery(sql, Integer.class)
+              .setParameter("numApelacion", numApelacion)
+              .uniqueResultOptional()
+              .orElse(null);
 
           TbRecursoApelacionNotificacionRespuestaSunass tbRecursoApelacionNotificacionRespuestaSunass =
               new TbRecursoApelacionNotificacionRespuestaSunass();

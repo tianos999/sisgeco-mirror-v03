@@ -83,7 +83,6 @@ import jakarta.persistence.criteria.CriteriaQuery;
 import jakarta.persistence.criteria.Root;
 import mac.dao.AdministrarSolicitudesDAOLocal;
 import mac.dao.ConsultaMACDAOLocal;
-import pojo.BeanGestionMedidores;
 import pojo.entity.CargosSuministro;
 import pojo.ContratoParametroConvenio;
 import pojo.entity.DatosBasicosSuministro;
@@ -1654,18 +1653,26 @@ public class ConsultaMACBusiness implements ConsultaMACBusinessLocal {
     TbConvenioDeclaracionJurada02 jurada02;
     try {
       s = Sesion.getSesionComercial();
-
-      jurada01 = s.createNativeQuery(
-          "from TbConvenioDeclaracionJurada01 as o where o.tbConvenio.idCorrConvenios=? ",
-          TbConvenioDeclaracionJurada01.class).setParameter(1, num_convenio).getSingleResult();
+      
+      String hql01 = """
+        from TbConvenioDeclaracionJurada01 as o 
+        where o.tbConvenio.idCorrConvenios = :num_convenio""";
+      
+      jurada01 = s.createNativeQuery(hql01, TbConvenioDeclaracionJurada01.class)
+      .setParameter("num_convenio", num_convenio)
+      .getSingleResult();
 
       if (jurada01 != null) {
         return true;
       }
-
-      jurada02 = s.createNativeQuery(
-          "from TbConvenioDeclaracionJurada02 as o where o.tbConvenio.idCorrConvenios=?",
-          TbConvenioDeclaracionJurada02.class).setParameter(1, num_convenio).getSingleResult();
+      
+      String hql02 = """
+        from TbConvenioDeclaracionJurada02 as o 
+        where o.tbConvenio.idCorrConvenios = :num_convenio""";
+      
+      jurada02 = s.createNativeQuery(hql02, TbConvenioDeclaracionJurada02.class)
+          .setParameter("num_convenio", num_convenio)
+          .getSingleResult();
 
       if (jurada02 != null) {
         return true;
@@ -3224,14 +3231,25 @@ public class ConsultaMACBusiness implements ConsultaMACBusinessLocal {
     Date fechas = new Date(fecha);
     try {
       s = Sesion.getSesionComercial();
-
+      
+      String sql = """
+        select * 
+        from gis.sp_insert_presion_continuidad_giz(
+        :numInscripcion,:presion,:continuidad,
+        :fecha,:hora,:observacion,
+        :usuario,:ubicacionRegistro)""";
+      
       mensaje = s
-          .createNativeQuery("select * from gis.sp_insert_presion_continuidad_giz(?,?,?,?,?,?,?,?)",
-              Object.class)
-          .setParameter(1, numInscripcion).setParameter(2, Float.parseFloat(presion.toString()))
-          .setParameter(3, Float.parseFloat(continuidad.toString())).setParameter(4, fecha)
-          .setParameter(5, hora).setParameter(6, observacion).setParameter(7, usuario)
-          .setParameter(8, ubicacionRegistro).getSingleResult();
+          .createNativeQuery(sql, Object.class)
+          .setParameter("numInscripcion", numInscripcion)
+          .setParameter("presion", Float.parseFloat(presion.toString()))
+          .setParameter("continuidad", Float.parseFloat(continuidad.toString()))
+          .setParameter("fecha", fecha)
+          .setParameter("hora", hora)
+          .setParameter("observacion", observacion)
+          .setParameter("usuario", usuario)
+          .setParameter("ubicacionRegistro", ubicacionRegistro)
+          .getSingleResult();
 
       return mensaje.toString();
     } catch (Exception e) {
@@ -3245,12 +3263,19 @@ public class ConsultaMACBusiness implements ConsultaMACBusinessLocal {
   public String logeoUsuarioGis(String usuario, String contrasenia) throws Exception {
     Session s = null;
     Object mensaje = null;
+    
     try {
       s = Sesion.getSesionComercial();
+      
+      String sql01 = """
+        select * from gis.fn_autenticar_usuario_app(
+        :usuario,:contrasenia,'1')""";
 
-      mensaje =
-          s.createNativeQuery("select * from gis.fn_autenticar_usuario_app(?,?,'1')", Object.class)
-              .setParameter(1, usuario).setParameter(2, contrasenia).getSingleResult();
+      mensaje = s.createNativeQuery(sql01, Object.class)
+              .setParameter("usuario", usuario)
+              .setParameter("contrasenia", contrasenia)
+              .getSingleResult();
+      
       return mensaje.toString();
     } catch (Exception e) {
       throw e;

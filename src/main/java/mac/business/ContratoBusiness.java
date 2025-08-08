@@ -237,10 +237,15 @@ public class ContratoBusiness implements ContratoBusinessLocal {
 			}
 
 			if (tipo_busqueda == 1) {
-				TbContratoSuministroPendiente tbContratoSuministroPendiente = s
-						.createQuery("from TbContratoSuministroPendiente as o where o.numSolicitud=? ",
-								TbContratoSuministroPendiente.class)
-						.setParameter(1, numSolicitud).getSingleResult();
+			  
+			  String hql = """
+			    from TbContratoSuministroPendiente as o 
+			    where o.numSolicitud = :numSolicitud""";
+			  
+				TbContratoSuministroPendiente tbContratoSuministroPendiente = s.createQuery(hql, TbContratoSuministroPendiente.class)
+					.setParameter("numSolicitud", numSolicitud)
+					.getSingleResult();
+				
 				if (tbContratoSuministroPendiente != null) {
 					throw new ExcepcionSolicitudByContrato("ESTA SOLICITUD CUENTA CON UN CONTRATO PENDIENTE DE FIRMAR");
 				}
@@ -270,9 +275,6 @@ public class ContratoBusiness implements ContratoBusinessLocal {
 						+ ", DEBE SER DERIVADA A COMERCIALIZACION O RECAUDACION");
 			}
 
-//            for (TbOficioRptaDetalleServicios detalleServicios : administrarFactibilidadDAOLocal.buscarOficioDetalle(s, tbSolServ.getTbOficioRpta().getTbOficioRptaPK().getOficioNumero(), tbSolServ.getTbOficioRpta().getTbOficioRptaPK().getOficioAnio())) {
-//                monto = monto.add(detalleServicios.getMontoIncIgv());
-//            }
 			monto = monto.add(tbSolServ.getTotal());
 			String descEstablecimiento = "";
 			if (tbSolServ.getTbSolicitudClienteRucEstablecimiento() != null) {
@@ -469,11 +471,15 @@ public class ContratoBusiness implements ContratoBusinessLocal {
 				tbSuministro.setTbContratoSuministro(contrato_firmado);
 				s.merge(tbSuministro);
 			}
-			TbOficioRpta oficioRpta = s
-					.createQuery(
-							"from TbOficioRpta  as o where o.idCorrNumContratoPendiente=? and o.flagAnulado = false ",
-							TbOficioRpta.class)
-					.setParameter(1, contrato_firmado.getIdCorrNumContrato()).getSingleResult();
+			
+			String hql = """
+			  from TbOficioRpta as o 
+			  where o.idCorrNumContratoPendiente = :idCorrNumContrato 
+			  and o.flagAnulado = false""";
+			
+			TbOficioRpta oficioRpta = s.createQuery(hql, TbOficioRpta.class)
+				.setParameter("idCorrNumContrato", contrato_firmado.getIdCorrNumContrato())
+				.getSingleResult();
 
 			oficioRpta.setTbContratoSuministro(contrato_firmado);
 			oficioRpta.setIdCorrNumContratoPendiente(null);

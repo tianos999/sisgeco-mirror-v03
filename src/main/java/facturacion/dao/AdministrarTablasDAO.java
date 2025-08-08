@@ -185,16 +185,15 @@ public class AdministrarTablasDAO implements AdministrarTablasDAOLocal {
   public boolean existeVolAsigEnAmbitoCategoria(Session s, long idAmbitoTarifarioCategoria,
       int volumenAsignado) throws RuntimeException {
     boolean existe = false;
-    TbAmbitoTarifarioCategoriaVolumenesAsignados tbAmbitoTarifarioCategoriaVolumenesAsignados;
 
-    String hql =
-        """
-              		from TbAmbitoTarifarioCategoriaVolumenesAsignados
-              		where tbAmbitoTarifarioCategoria.idAmbitoTarifarioCategoria = :idAmbitoTarifarioCategoria and volumenAsignado = :volumenAsignado
-            """;
+    String hql = """
+      from TbAmbitoTarifarioCategoriaVolumenesAsignados
+      where tbAmbitoTarifarioCategoria.idAmbitoTarifarioCategoria = :idAmbitoTarifarioCategoria 
+      and volumenAsignado = :volumenAsignado""";
 
-    Query query = s.createQuery(hql).setParameter(0, idAmbitoTarifarioCategoria).setParameter(1,
-        volumenAsignado);
+    Query<TbAmbitoTarifarioCategoriaVolumenesAsignados> query = s.createQuery(hql, TbAmbitoTarifarioCategoriaVolumenesAsignados.class)
+        .setParameter("idAmbitoTarifarioCategoria", idAmbitoTarifarioCategoria)
+        .setParameter("volumenAsignado", volumenAsignado);
 
     if (query != null) {
       if (!query.list().isEmpty()) {
@@ -825,10 +824,15 @@ public class AdministrarTablasDAO implements AdministrarTablasDAOLocal {
       throws Exception {
     TbAmbitoTarifario tbAmbitoTarifario = null;
     try {
-
-      Query query = s.createQuery(
-          "FROM TbDistritoAmbitoTarifario t WHERE t.tbDistritoAmbitoTarifarioPK.idProvincia = ? AND t.tbDistritoAmbitoTarifarioPK.idDistrito= ?")
-          .setParameter(0, idProvincia).setParameter(1, idDistrito);
+      
+      String sql = """
+        FROM TbDistritoAmbitoTarifario t 
+        WHERE t.tbDistritoAmbitoTarifarioPK.idProvincia = :idProvincia 
+        AND t.tbDistritoAmbitoTarifarioPK.idDistrito = :idDistrito""";
+      
+      Query query = s.createQuery(sql, TbAmbitoTarifario.class)
+          .setParameter("idProvincia", idProvincia)
+          .setParameter("idDistrito", idDistrito);
 
       if (query.uniqueResult() != null) {
         TbDistritoAmbitoTarifario tbDistritoAmbitoTarifario =
@@ -978,27 +982,39 @@ public class AdministrarTablasDAO implements AdministrarTablasDAOLocal {
   @Override
   public TbPeriodoEstadoDistrito buscarPeriodoEstado(Session s, int id_provincia, int id_distrito,
       int id_ciclo, int anio, int mes) throws Exception {
-    TbPeriodoEstadoDistrito periodo = (TbPeriodoEstadoDistrito) s.createQuery(
-        "from TbPeriodoEstadoDistrito as o where o.tbPeriodoEstadoDistritoPK.idPeriodoAnio=? and o.tbPeriodoEstadoDistritoPK.idPeriodoMes=? and o.tbPeriodoEstadoDistritoPK.idProvinciaCiclo=? and o.tbPeriodoEstadoDistritoPK.idDistritoCiclo=? and o.tbPeriodoEstadoDistritoPK.idCiclo=? ")
-        .setParameter(0, anio).setParameter(1, mes).setParameter(2, id_provincia)
-        .setParameter(3, id_distrito).setParameter(4, id_ciclo).uniqueResult();
-
-    return periodo;
+    
+    String hql = """
+      from TbPeriodoEstadoDistrito as o 
+      where o.tbPeriodoEstadoDistritoPK.idPeriodoAnio = :anio 
+      and o.tbPeriodoEstadoDistritoPK.idPeriodoMes = :mes 
+      and o.tbPeriodoEstadoDistritoPK.idProvinciaCiclo = :id_provincia 
+      and o.tbPeriodoEstadoDistritoPK.idDistritoCiclo = ? 
+      and o.tbPeriodoEstadoDistritoPK.idCiclo = ?""";
+    
+    return s.createQuery(hql, TbPeriodoEstadoDistrito.class)
+        .setParameter("anio", anio)
+        .setParameter("mes", mes)
+        .setParameter("id_provincia", id_provincia)
+        .setParameter("id_distrito", id_distrito)
+        .setParameter("id_ciclo", id_ciclo)
+        .uniqueResult();
   }
 
   @Override
   public List<AmbitoTarifarioCategoriaVolumenesAsignados_TO> buscarAmbitoTarifarioCategoriaVolumenesAsignadosPorProvinciaDistritoCategoria(
       Session s, int id_provincia, int id_distrito, int id_corr_categoria) throws RuntimeException {
-    List<AmbitoTarifarioCategoriaVolumenesAsignados_TO> listaAmbitoTarifarioCategoriaVolumenesAsignados =
-        null;
-    listaAmbitoTarifarioCategoriaVolumenesAsignados =
-        s.createNativeQuery("select * from sp_fac_buscar_ambito_tarifario_cate_vol_asignado(?,?,?)")
-            .setParameter(0, id_provincia).setParameter(1, id_distrito)
-            .setParameter(2, id_corr_categoria)
-            .setResultTransformer(
-                Transformers.aliasToBean(AmbitoTarifarioCategoriaVolumenesAsignados_TO.class))
+    
+    String sql = """
+      select * 
+      from sp_fac_buscar_ambito_tarifario_cate_vol_asignado(
+      :id_provincia,:id_distrito,:id_corr_categoria)""";
+    
+    return s.createNativeQuery(sql, AmbitoTarifarioCategoriaVolumenesAsignados_TO.class)
+            .setParameter("id_provincia", id_provincia)
+            .setParameter("id_distrito", id_distrito)
+            .setParameter("id_corr_categoria", id_corr_categoria)
+            .setResultTransformer(Transformers.aliasToBean(AmbitoTarifarioCategoriaVolumenesAsignados_TO.class))
             .list();
-    return listaAmbitoTarifarioCategoriaVolumenesAsignados;
   }
 
   @Override
@@ -1059,7 +1075,8 @@ public class AdministrarTablasDAO implements AdministrarTablasDAOLocal {
     List<TbBancoEmpresa> lista = null;
 
     String hql = """
-        from TbBancoEmpresa tbBancoEmpresa order by tbBancoEmpresa.idCorrBancoEmpresa ASC""";
+        from TbBancoEmpresa tbBancoEmpresa 
+        order by tbBancoEmpresa.idCorrBancoEmpresa ASC""";
     lista = s.createQuery(hql, TbBancoEmpresa.class).list();
 
     return lista;
@@ -1071,12 +1088,10 @@ public class AdministrarTablasDAO implements AdministrarTablasDAOLocal {
     List<TbAsientosInterface> listaTbAsientosInterface = null;
     try {
 
-      String hql =
-          """
-              from TbAsientosInterface tbAsientosInterface
-              where tbAsientosInterface.tbAsientosInterfacePK.idConcepto = :tbAsientosInterfacePK.idConcepto
-              order by tbAsientosInterface.tbAsientosInterfacePK.idMomento ASC
-              """;
+      String hql = """
+        from TbAsientosInterface tbAsientosInterface
+        where tbAsientosInterface.tbAsientosInterfacePK.idConcepto = :tbAsientosInterfacePK.idConcepto
+        order by tbAsientosInterface.tbAsientosInterfacePK.idMomento ASC""";
 
       listaTbAsientosInterface = s.createQuery(hql, TbAsientosInterface.class)
           .setParameter("tbAsientosInterfacePK.idConcepto", idConcepto).list();
@@ -1110,14 +1125,12 @@ public class AdministrarTablasDAO implements AdministrarTablasDAOLocal {
     List<TbCargosSuministro> listaCargosSuministro = null;
     try {
 
-      String hql =
-          """
-              from TbCargosSuministro t1
-              where t1.idEstadoCargoT = :idEstadoCargoT
-              and t1.tbSuministro.numInscripcion = :numInscripcion
-              and t1.tbHistoricoFacturacion.idCorrHistoricoFacturacion = :idCorrHistoricoFacturacion
-              order by t1.idCorrCargosSuministro ASC
-              """;
+      String hql = """
+        from TbCargosSuministro t1
+        where t1.idEstadoCargoT = :idEstadoCargoT
+        and t1.tbSuministro.numInscripcion = :numInscripcion
+        and t1.tbHistoricoFacturacion.idCorrHistoricoFacturacion = :idCorrHistoricoFacturacion
+        order by t1.idCorrCargosSuministro ASC""";
 
       listaCargosSuministro = s.createQuery(hql, TbCargosSuministro.class)
           .setParameter("idEstadoCargoT", Parametro.IdEstadoCargoSuministro_POR_FACTURAR.getVal())
@@ -1316,9 +1329,15 @@ public class AdministrarTablasDAO implements AdministrarTablasDAOLocal {
       Map condiciones = new HashMap();
       condiciones.put("mesFacturacion", mes);
       condiciones.put("anioFacturacion", anio);
-      Integer resultado = (Integer) s
-          .createNativeQuery("SELECT * FROM sp_insertar_recibos_sin_qr(?,?,?)").setParameter(0, mes)
-          .setParameter(1, anio).setParameter(2, servicioUsuario.getDniUsuario()).uniqueResult();
+      
+      String sql = """
+        SELECT * FROM sp_insertar_recibos_sin_qr(:mes,:anio,:dniUsuario)""";
+      
+      Integer resultado = s.createNativeQuery(sql, Integer.class)
+          .setParameter("mes", mes)
+          .setParameter("anio", anio)
+          .setParameter("dniUsuario", servicioUsuario.getDniUsuario())
+          .uniqueResult();
 
       Date now = Calendar.getInstance().getTime();
       String diaHora = Fecha.getFechaVisanetDiaHora(now);

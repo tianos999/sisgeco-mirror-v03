@@ -259,10 +259,16 @@ public class AdministrarSolicitudesDAO implements AdministrarSolicitudesDAOLocal
   public Long buscarNumSolInicial_Contrato(Session s, long numContrato) throws Exception {
     Long numSolicitudInicial = null;
     try {
-      Query<Long> query = s.createNativeQuery(
-          "select oficio.num_solicitud from tb_contrato_suministro  as contr inner join tb_solicitud_servicio as sol on contr.num_solicitud = sol.num_solicitud"
-              + " inner join tb_oficio_rpta as oficio on oficio.oficio_numero= sol.oficio_numero where contr.id_corr_num_contrato = ?",
-          Long.class).setParameter(1, numContrato);
+      
+      String sql = """
+        select oficio.num_solicitud 
+        from tb_contrato_suministro as contr 
+        inner join tb_solicitud_servicio as sol on contr.num_solicitud = sol.num_solicitud 
+        inner join tb_oficio_rpta as oficio on oficio.oficio_numero = sol.oficio_numero 
+        where contr.id_corr_num_contrato = :numContrato""";
+      
+      Query<Long> query = s.createNativeQuery(sql, Long.class)
+          .setParameter("numContrato", numContrato);
 
       if (query.uniqueResult() != null)
         numSolicitudInicial = Long.parseLong(query.uniqueResult().toString());
@@ -277,9 +283,13 @@ public class AdministrarSolicitudesDAO implements AdministrarSolicitudesDAOLocal
       Long idCorrNumContratoSuministro) throws RuntimeException {
     Long idEstablecimiento = null;
     try {
-      Query<Long> query =
-          s.createNativeQuery("select * from sp_mac_obtenerEstablecimientoByIdContrato(?)",
-              Long.class).setParameter(1, idCorrNumContratoSuministro);
+      
+      String sql = """
+        select * 
+        from sp_mac_obtenerEstablecimientoByIdContrato(:idCorrNumContratoSuministro)""";
+      
+      Query<Long> query = s.createNativeQuery(sql, Long.class)
+          .setParameter("idCorrNumContratoSuministro", idCorrNumContratoSuministro);
 
       if (query.uniqueResult() != null)
         idEstablecimiento = Long.parseLong(query.uniqueResult().toString());
@@ -294,10 +304,15 @@ public class AdministrarSolicitudesDAO implements AdministrarSolicitudesDAOLocal
   public Long buscarNumSolInicial_Sol(Session s, long numSolicitud) throws Exception {
     Long numSolicitudInicial = null;
     try {
-      Query<Long> query = s.createNativeQuery(
-          "select oficio.num_solicitud from tb_solicitud_servicio as sol inner join tb_oficio_rpta"
-              + " as oficio on oficio.oficio_numero= sol.oficio_numero where sol.num_solicitud =?",
-          Long.class).setParameter(1, numSolicitud);
+      
+      String sql = """
+       select oficio.num_solicitud 
+       from tb_solicitud_servicio as sol 
+       inner join tb_oficio_rpta as oficio on oficio.oficio_numero = sol.oficio_numero 
+       where sol.num_solicitud = :numSolicitud""";
+      
+      Query<Long> query = s.createNativeQuery(sql, Long.class)
+          .setParameter("numSolicitud", numSolicitud);
 
       if (query.uniqueResult() != null)
         numSolicitudInicial = Long.parseLong(query.uniqueResult().toString());
@@ -312,8 +327,14 @@ public class AdministrarSolicitudesDAO implements AdministrarSolicitudesDAOLocal
       throws RuntimeException {
     boolean validacion = false;
     try {
-      validacion = s.createNativeQuery("select f_tiene_asiento_servicio(?) ", Boolean.class)
-          .setParameter(1, numServicio).uniqueResultOptional().orElse(false);
+      
+      String sql = """
+        select f_tiene_asiento_servicio(:numServicio)""";
+      
+      validacion = s.createNativeQuery(sql, Boolean.class)
+          .setParameter("numServicio", numServicio)
+          .uniqueResultOptional()
+          .orElse(false);
     } catch (RuntimeException e) {
       verlog.warn("AdministrarSolicitudesDAO-------->" + e.getMessage());
       throw e;
@@ -454,11 +475,16 @@ public class AdministrarSolicitudesDAO implements AdministrarSolicitudesDAOLocal
   public void solicitudHabilitadaParaConvertirseReclamo(Session s,
       long num_solicitud_servicio_reclamo, String id_estado_atencion_t) {
     try {
-      Boolean solicitudHabilitadaParaConvertirseReclamo = s
-          .createNativeQuery("select * from f_solicitud_habilitada_para_convertirse_reclamo(?, ?);",
-              Boolean.class)
-          .setParameter(1, num_solicitud_servicio_reclamo).setParameter(2, id_estado_atencion_t)
-          .uniqueResultOptional().orElse(false);
+      
+      String sql = """
+        select * from f_solicitud_habilitada_para_convertirse_reclamo(
+        :num_solicitud_servicio_reclamo, :id_estado_atencion_t);""";
+      
+      Boolean solicitudHabilitadaParaConvertirseReclamo = s.createNativeQuery(sql, Boolean.class)
+          .setParameter("num_solicitud_servicio_reclamo", num_solicitud_servicio_reclamo)
+          .setParameter("id_estado_atencion_t", id_estado_atencion_t)
+          .uniqueResultOptional()
+          .orElse(false);
 
       if (!solicitudHabilitadaParaConvertirseReclamo)
         throw new ExceptionComercial("LA SOLICITUD " + num_solicitud_servicio_reclamo
@@ -542,9 +568,10 @@ public class AdministrarSolicitudesDAO implements AdministrarSolicitudesDAOLocal
   public int buscarIdAreaActual_Solicitud(Session s, long num_solicitud) throws RuntimeException {
     int idArea = 0;
     try {
-      idArea =
-          s.createNativeQuery("select * from sp_ca_idareapendiente_solicitud(?)", Integer.class)
-              .setParameter(1, num_solicitud).uniqueResultOptional().orElse(0);
+      idArea = s.createNativeQuery("select * from sp_ca_idareapendiente_solicitud(:num_solicitud)", Integer.class)
+              .setParameter("num_solicitud", num_solicitud)
+              .uniqueResultOptional()
+              .orElse(0);
     } catch (HibernateException e) {
       verlog.warn("AdministrarSolicitudesDAO-------->" + e.getMessage());
       throw e;
@@ -738,15 +765,20 @@ public class AdministrarSolicitudesDAO implements AdministrarSolicitudesDAOLocal
     this.administrarAsientosContabilidadDAO = administrarAsientosContabilidadDAO;
   }
 
-  // **************************************************************************
   @Override
   public boolean existeSolicitud(Session s, Long numSolicitud) throws HibernateException {
     Boolean object = false;
     try {
-
-      object = s.createNativeQuery(
-          "select num_solicitud from tb_solicitud_servicio where num_solicitud = ?", Boolean.class)
-          .setParameter(1, numSolicitud).uniqueResultOptional().orElse(false);
+      
+      String sql = """
+        select num_solicitud 
+        from tb_solicitud_servicio 
+        where num_solicitud = :numSolicitud""";
+      
+      object = s.createNativeQuery(sql, Boolean.class)
+          .setParameter("numSolicitud", numSolicitud)
+          .uniqueResultOptional()
+          .orElse(false);
     } catch (HibernateException he) {
       verlog.warn("AdministrarSolicitudesDAO-------->" + he.getMessage());
       throw he;
@@ -1694,9 +1726,11 @@ public class AdministrarSolicitudesDAO implements AdministrarSolicitudesDAOLocal
       boolean isReaperturaProxMes) throws Exception {
     TbSuministro tbSuministro =
         objetoRegistrarSolicitudServicio.getTbSolicitudServicio().getTbSuministro();
+    
     if (tbSuministro != null) {
       List<TableBeanBinding_ImpedimentosPermanentesSuministro> lista = this.consultaCASDAOLocal
           .getListaImpedimentosPermanentesSuministro(s, tbSuministro.getNumInscripcion());
+      
       if (lista != null && !lista.isEmpty()) {
         String relacionImpedimento = "";
         for (TableBeanBinding_ImpedimentosPermanentesSuministro temp : lista) {
@@ -1713,48 +1747,72 @@ public class AdministrarSolicitudesDAO implements AdministrarSolicitudesDAOLocal
       Parametro parametro =
           Parametro.getTipoAccionCorteReaperturaLevantamiento(String.valueOf(idTipoAccion));
       String idTipoServiceT = null;
+      
       if (parametro != null) {
         TbAccion tbAccionCorteAnteriorReapertura = null;
         switch (parametro) {
           case IdTipoAccion_ReaperturaSimpleActivos:
-
-            tbAccionCorteAnteriorReapertura = s.createQuery(
-                "FROM TbAccion t WHERE t.tbAccionCliente.tbSuministro.numInscripcion = :numInscripcion "
-                    + "AND t.tbTipoClasificacionAccionArea.tbTipoClasificacionAccionAreaPK.codTipoAccion = :codTipoAccion "
-                    + "ORDER BY t.idAccion DESC",
-                TbAccion.class).setParameter("numInscripcion", tbSuministro.getNumInscripcion())
+            
+            String hql01 = """
+              FROM TbAccion t 
+              WHERE t.tbAccionCliente.tbSuministro.numInscripcion = :numInscripcion 
+              AND t.tbTipoClasificacionAccionArea.tbTipoClasificacionAccionAreaPK.codTipoAccion = :codTipoAccion 
+              ORDER BY t.idAccion DESC""";
+            
+            tbAccionCorteAnteriorReapertura = s.createQuery(hql01, TbAccion.class)
+                .setParameter("numInscripcion", tbSuministro.getNumInscripcion())
                 .setParameter("codTipoAccion", Parametro.IdTipoAccion_CierreSimpleActivos.getInt())
-                .setMaxResults(1).uniqueResultOptional().orElse(null);
+                .setMaxResults(1)
+                .uniqueResultOptional()
+                .orElse(null);
 
             break;
           case IdTipoAccion_ReaperturaMedioMetroTuberia:
-            tbAccionCorteAnteriorReapertura = s.createQuery(
-                "FROM TbAccion t WHERE t.tbAccionCliente.tbSuministro.numInscripcion=? "
-                    + "and t.tbTipoClasificacionAccionArea.tbTipoClasificacionAccionAreaPK.codTipoAccion=? order by t.idAccion desc",
-                TbAccion.class).setParameter(1, tbSuministro.getNumInscripcion())
-                .setParameter(2, Parametro.IdTipoAccion_CierreMedioMetroTuberia.getInt())
-                .setMaxResults(1).uniqueResultOptional().orElse(null);
+            
+            String hql02 = """
+              FROM TbAccion t 
+              WHERE t.tbAccionCliente.tbSuministro.numInscripcion = :numInscripcion 
+              and t.tbTipoClasificacionAccionArea.tbTipoClasificacionAccionAreaPK.codTipoAccion = :codTipoAccion 
+              order by t.idAccion desc""";
+            
+            tbAccionCorteAnteriorReapertura = s.createQuery(hql02, TbAccion.class)
+                .setParameter("numInscripcion", tbSuministro.getNumInscripcion())
+                .setParameter("codTipoAccion", Parametro.IdTipoAccion_CierreMedioMetroTuberia.getInt())
+                .setMaxResults(1)
+                .uniqueResultOptional()
+                .orElse(null);
 
             break;
           case IdTipoAccion_ReaperturaDesague:
 
-            tbAccionCorteAnteriorReapertura = s.createQuery(
-                "FROM TbAccion t WHERE t.tbAccionCliente.tbSuministro.numInscripcion=? "
-                    + "and t.tbTipoClasificacionAccionArea.tbTipoClasificacionAccionAreaPK.codTipoAccion=? order by t.idAccion desc",
-                TbAccion.class).setParameter(1, tbSuministro.getNumInscripcion())
-                .setParameter(2, Parametro.IdTipoAccion_CierreDesague.getInt()).setMaxResults(1)
-                .uniqueResultOptional().orElse(null);
+            String hql03 = """
+              FROM TbAccion t 
+              WHERE t.tbAccionCliente.tbSuministro.numInscripcion = :numInscripcion 
+              and t.tbTipoClasificacionAccionArea.tbTipoClasificacionAccionAreaPK.codTipoAccion = :codTipoAccion 
+              order by t.idAccion desc""";
+            
+            tbAccionCorteAnteriorReapertura = s.createQuery(hql03, TbAccion.class)
+                .setParameter("numInscripcion", tbSuministro.getNumInscripcion())
+                .setParameter("codTipoAccion", Parametro.IdTipoAccion_CierreDesague.getInt())
+                .setMaxResults(1)
+                .uniqueResultOptional()
+                .orElse(null);
 
             break;
           case IdTipoAccion_ReaperturaAguaPotableConElementoDeObturacion:
-
-            tbAccionCorteAnteriorReapertura = s.createQuery(
-                "FROM TbAccion t WHERE t.tbAccionCliente.tbSuministro.numInscripcion=? "
-                    + "and t.tbTipoClasificacionAccionArea.tbTipoClasificacionAccionAreaPK.codTipoAccion=? order by t.idAccion desc",
-                TbAccion.class).setParameter(1, tbSuministro.getNumInscripcion())
-                .setParameter(2,
-                    Parametro.IdTipoAccion_CierreAguaPotableConElementoDeObturacion.getInt())
-                .setMaxResults(1).uniqueResultOptional().orElse(null);
+            
+            String hql04 = """
+              FROM TbAccion t 
+              WHERE t.tbAccionCliente.tbSuministro.numInscripcion = :numInscripcion 
+              and t.tbTipoClasificacionAccionArea.tbTipoClasificacionAccionAreaPK.codTipoAccion = :codTipoAccion 
+              order by t.idAccion desc""";
+            
+            tbAccionCorteAnteriorReapertura = s.createQuery(hql04, TbAccion.class)
+                .setParameter("numInscripcion", tbSuministro.getNumInscripcion())
+                .setParameter("codTipoAccion", Parametro.IdTipoAccion_CierreAguaPotableConElementoDeObturacion.getInt())
+                .setMaxResults(1)
+                .uniqueResultOptional()
+                .orElse(null);
 
             break;
         }
@@ -1935,10 +1993,18 @@ public class AdministrarSolicitudesDAO implements AdministrarSolicitudesDAOLocal
       throws RuntimeException {
     Date now = tbReciboColateral.getFechaEmision();
     long numInscripcion = tbReciboColateral.getNumInscripcion();
-    TbCuentaCorrienteDetalle corrienteDetalle_actual = s.createQuery(
-        "from TbCuentaCorrienteDetalle as o where o.tbCuentaCorriente.numInscripcion=? order by o.idCorrTbCuentaCorrienteDetalle desc limit 1",
-        TbCuentaCorrienteDetalle.class).setParameter(1, numInscripcion).setMaxResults(1)
-        .uniqueResultOptional().orElse(null);
+    
+    String hql = """
+      from TbCuentaCorrienteDetalle as o 
+      where o.tbCuentaCorriente.numInscripcion = :numInscripcion 
+      order by o.idCorrTbCuentaCorrienteDetalle desc 
+      limit 1""";
+    
+    TbCuentaCorrienteDetalle corrienteDetalle_actual = s.createQuery(hql, TbCuentaCorrienteDetalle.class)
+        .setParameter("numInscripcion", numInscripcion)
+        .setMaxResults(1)
+        .uniqueResultOptional()
+        .orElse(null);
 
     if (corrienteDetalle_actual == null)
       throw new ExceptionComercial(
@@ -2037,11 +2103,18 @@ public class AdministrarSolicitudesDAO implements AdministrarSolicitudesDAOLocal
     String siguiente = "1";
     synchronized (this) {
       try {
-        TbReciboColateral tbReciboColateral = s
-            .createQuery(
-                "FROM TbReciboColateral o WHERE o.reccolSerie=? ORDER BY o.reccolCodigo DESC",
-                TbReciboColateral.class)
-            .setParameter(1, serieColateral).setMaxResults(1).uniqueResultOptional().orElse(null);
+        
+        String hql = """
+          FROM TbReciboColateral o 
+          WHERE o.reccolSerie = :serieColateral 
+          ORDER BY o.reccolCodigo DESC""";
+        
+        TbReciboColateral tbReciboColateral = s.createQuery(hql, TbReciboColateral.class)
+            .setParameter("serieColateral", serieColateral)
+            .setMaxResults(1)
+            .uniqueResultOptional()
+            .orElse(null);
+        
         if (tbReciboColateral != null) {
           long reccolCodigo = Long.parseLong(tbReciboColateral.getReccolCodigo());
           reccolCodigo = reccolCodigo + 1;
@@ -2061,11 +2134,10 @@ public class AdministrarSolicitudesDAO implements AdministrarSolicitudesDAOLocal
   @Override
   public Boolean buscarSolicitudConFactibilidadPredio(Session s, long num_solicitud)
       throws RuntimeException {
-    Boolean flag = null;
-    flag =
-        s.createNativeQuery("select * from solicitudtienefactibilidadconpredio(?)", Boolean.class)
-            .setParameter(1, num_solicitud).uniqueResultOptional().orElse(false);
-    return flag;
+    return s.createNativeQuery("select * from solicitudtienefactibilidadconpredio(:num_solicitud)", Boolean.class)
+      .setParameter("num_solicitud", num_solicitud)
+      .uniqueResultOptional()
+      .orElse(false);
   }
 
   @Override
@@ -2588,10 +2660,18 @@ public class AdministrarSolicitudesDAO implements AdministrarSolicitudesDAOLocal
       Integer idConceptoCTACTE = null;
       boolean isNotaCredito = Boolean.FALSE;
       if (numInscripcion != null) {
-        TbCuentaCorrienteDetalle corrienteDetalle_actual = s.createQuery(
-            "from TbCuentaCorrienteDetalle as o where o.tbCuentaCorriente.numInscripcion=? order by o.idCorrTbCuentaCorrienteDetalle desc limit 1",
-            TbCuentaCorrienteDetalle.class).setParameter(1, numInscripcion).setMaxResults(1)
-            .uniqueResultOptional().orElse(null);
+        
+        String hql = """
+          from TbCuentaCorrienteDetalle as o 
+          where o.tbCuentaCorriente.numInscripcion = :numInscripcion 
+          order by o.idCorrTbCuentaCorrienteDetalle desc 
+          limit 1""";
+        
+        TbCuentaCorrienteDetalle corrienteDetalle_actual = s.createQuery(hql, TbCuentaCorrienteDetalle.class)
+            .setParameter("numInscripcion", numInscripcion)
+            .setMaxResults(1)
+            .uniqueResultOptional()
+            .orElse(null);
 
         if (corrienteDetalle_actual == null)
           throw new ExceptionComercial(

@@ -80,10 +80,14 @@ public class BusinessCliente implements BusinessClienteLocal {
 		List<mac_TableBeanBinding_Deudas_Cliente> lista = null;
 		try {
 			s = Sesion.getSesionComercial();
-			Query<mac_TableBeanBinding_Deudas_Cliente> sql = s.createNativeQuery(
-					"select * from sp_mac_buscar_deudas_cliente(?,?)", mac_TableBeanBinding_Deudas_Cliente.class);
-			sql.setParameter(1, tipoDoc);
-			sql.setParameter(2, numDoc);
+			
+			String sql01 = """
+			  select * from sp_mac_buscar_deudas_cliente(
+			  :tipoDoc,:numDoc)""";
+			
+			Query<mac_TableBeanBinding_Deudas_Cliente> sql = s.createNativeQuery(sql01, mac_TableBeanBinding_Deudas_Cliente.class);
+			sql.setParameter("tipoDoc", tipoDoc);
+			sql.setParameter("numDoc", numDoc);
 			lista = sql.list();
 		} finally {
 			Sesion.cerrarSession(s);

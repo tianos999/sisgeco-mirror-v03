@@ -1252,15 +1252,22 @@ public class AdministrarPadronLecturasBusiness implements AdministrarPadronLectu
 
 	private TbHistoricoLecturas buscarHistoricoLecturaAnt(Session s, TbHistoricoLecturas tbHistoricoLecturas,
 			Long num_inscripcion) {
-		TbHistoricoLecturas lectura_ant = null;
-		lectura_ant = s.createNativeQuery(
-				"from TbHistoricoLecturas as o where o.tbSuministro.numInscripcion=? and o.numHistoricoLectura<? "
-						+ "and o.idOrigenLectura in(10,20) and o.lecturaFlagFinal=true and o.lecturaFacturable=true order by o.numHistoricoLectura desc  ",
-				TbHistoricoLecturas.class).setParameter(1, num_inscripcion)
-				.setParameter(2, tbHistoricoLecturas.getNumHistoricoLectura()).setMaxResults(1).uniqueResultOptional()
+	  
+	  String hql = """
+	    from TbHistoricoLecturas as o 
+	    where o.tbSuministro.numInscripcion = :num_inscripcion 
+	    and o.numHistoricoLectura < :numHistoricoLectura 
+        and o.idOrigenLectura in (10,20) 
+        and o.lecturaFlagFinal = true 
+        and o.lecturaFacturable = true 
+        order by o.numHistoricoLectura desc""";
+	  
+	  return s.createNativeQuery(hql, TbHistoricoLecturas.class)
+		        .setParameter("num_inscripcion", num_inscripcion)
+				.setParameter("numHistoricoLectura", tbHistoricoLecturas.getNumHistoricoLectura())
+				.setMaxResults(1)
+				.uniqueResultOptional()
 				.orElse(null);
-
-		return lectura_ant;
 	}
 
 	private void evaluarLecturasCriticasMasivo(Session session, List<TableBeanBindingFileExcelCriticas> lecturas,
@@ -2719,11 +2726,20 @@ public class AdministrarPadronLecturasBusiness implements AdministrarPadronLectu
 		boolean preConsumosGenerados = Boolean.FALSE;
 		try {
 			s = Sesion.getSesionComercial();
-			preConsumosGenerados = s
-					.createNativeQuery("select * from sp_me_segeneropreconsumos(?,?,?,?,?);", Boolean.class)
-					.setParameter(1, anio).setParameter(2, mes).setParameter(3, id_provincia)
-					.setParameter(4, id_distrito).setParameter(5, id_ciclo).uniqueResultOptional().orElse(null);
-
+			
+			String sql = """
+			  select * from sp_me_segeneropreconsumos(
+			  :anio,:mes,;id_provincia,
+			  .id_distrito,:id_ciclo);""";
+			
+			preConsumosGenerados = s.createNativeQuery(sql, Boolean.class)
+				.setParameter("anio", anio)
+				.setParameter("mes", mes)
+				.setParameter("id_provincia", id_provincia)
+				.setParameter("id_distrito", id_distrito)
+				.setParameter("id_ciclo", id_ciclo)
+				.uniqueResultOptional()
+				.orElse(null);
 		} finally {
 			Sesion.cerrarSession(s);
 		}
@@ -2822,12 +2838,18 @@ public class AdministrarPadronLecturasBusiness implements AdministrarPadronLectu
 		Session s = null;
 		try {
 			s = Sesion.getSesionComercial();
-			lista = s
-					.createNativeQuery(
-							"select * from sp_me_getemisionpadronlecturas_terminales_rf_un_registro(?,?,?,?,?);",
-							String.class)
-					.setParameter(1, anio).setParameter(2, mes).setParameter(3, idProvincia).setParameter(4, idDistrito)
-					.setParameter(5, idCiclo).getResultList();
+			
+			String sql = """
+			  select * from sp_me_getemisionpadronlecturas_terminales_rf_un_registro(
+			  :anio,:mes,:idProvincia,:idDistrito,:idCiclo);""";
+			
+			lista = s.createNativeQuery(sql, String.class)
+				.setParameter("anio", anio)
+				.setParameter("mes", mes)
+				.setParameter("idProvincia", idProvincia)
+				.setParameter("idDistrito", idDistrito)
+				.setParameter("idCiclo", idCiclo)
+				.getResultList();
 		} finally {
 			Sesion.cerrarSession(s);
 		}
@@ -3146,11 +3168,18 @@ public class AdministrarPadronLecturasBusiness implements AdministrarPadronLectu
 		tbAccionCliente.setNombreCliente(tbHistoricoLecturas.getTbSuministro().getNombreTitularSuministro());
 		tbAccionCliente.setIdMedidor(tbHistoricoLecturas.getIdMedidor());
 		tbAccionCliente.setTbAccion(tbAccion);
+		
+		String hql = """
+		  from TbTipoClasificacionAccionArea as o 
+		  where o.tbTipoClasificacionAccionAreaPK.idAreaT = :idArea 
+		  and o.tbTipoClasificacionAccionAreaPK.codTipoAccion = :codTipoAccion 
+		  and o.tbTipoClasificacionAccionAreaPK.idClasificacionAccionT = 'GR'""";
 
-		TbTipoClasificacionAccionArea tbTipoClasificacionAccionArea = s.createNativeQuery(
-				"from TbTipoClasificacionAccionArea as o where o.tbTipoClasificacionAccionAreaPK.idAreaT =? and o.tbTipoClasificacionAccionAreaPK.codTipoAccion =? and o.tbTipoClasificacionAccionAreaPK.idClasificacionAccionT ='GR'",
-				TbTipoClasificacionAccionArea.class).setParameter(1, Parametro.IdAreaCas_Medicion.getInt())
-				.setParameter(2, Parametro.IdTipoAccion_LecturaMedidor.getInt()).uniqueResultOptional().orElse(null);
+		TbTipoClasificacionAccionArea tbTipoClasificacionAccionArea = s.createNativeQuery(hql, TbTipoClasificacionAccionArea.class)
+		    .setParameter("idArea", Parametro.IdAreaCas_Medicion.getInt())
+			.setParameter("codTipoAccion", Parametro.IdTipoAccion_LecturaMedidor.getInt())
+			.uniqueResultOptional()
+			.orElse(null);
 
 		tbAccion.setTbTipoClasificacionAccionArea(tbTipoClasificacionAccionArea);
 
@@ -3256,21 +3285,32 @@ public class AdministrarPadronLecturasBusiness implements AdministrarPadronLectu
 
 			// Buscamos que no haya tenido un mes procedimiento valido (esto sigue siendo
 			// funcion SQL nativa)
-			Boolean flagExisteMesProcesoValido = s
-					.createNativeQuery("select * from f_existe_mes_proceso_valido_consumo_atipico(?,?,?);",
-							Boolean.class)
-					.setParameter(1, numInscripcion).setParameter(2, mes).setParameter(3, anio).uniqueResultOptional()
-					.orElse(null);
+			
+			String sql01 = """
+			  select * from f_existe_mes_proceso_valido_consumo_atipico(
+			  :numInscripcion,:mes,:anio);""";
+			
+			Boolean flagExisteMesProcesoValido = s.createNativeQuery(sql01, Boolean.class)
+				.setParameter("numInscripcion", numInscripcion)
+				.setParameter("mes", mes)
+				.setParameter("anio", anio)
+				.uniqueResultOptional()
+				.orElse(null);
+			
 			dataInformeConsumoAtipico.setFlagTuvoMesProcedimientoValido(flagExisteMesProcesoValido);
 
 			if (Boolean.TRUE.equals(flagExisteMesProcesoValido)) {
 			  
-				String mesesProcesoValido = s
-						.createNativeQuery("select * from f_meses_proceso_valido_consumo_atipico(?,?,?);", String.class)
-						.setParameter(1, numInscripcion)
-						.setParameter(2, mes)
-						.setParameter(3, anio)
-						.uniqueResultOptional().orElse(null);
+			  String sql02 = """
+			    select * from f_meses_proceso_valido_consumo_atipico(
+			    :numInscripcion,:mes,:anio);""";
+			  
+				String mesesProcesoValido = s.createNativeQuery(sql02, String.class)
+					.setParameter("numInscripcion", numInscripcion)
+					.setParameter("mes", mes)
+					.setParameter("anio", anio)
+					.uniqueResultOptional()
+					.orElse(null);
 				
 				dataInformeConsumoAtipico.setMesProcedimientoValido(mesesProcesoValido);
 			}
@@ -3292,13 +3332,18 @@ public class AdministrarPadronLecturasBusiness implements AdministrarPadronLectu
 			s = Sesion.getSesionComercial();
 
 			// Migrado: Buscar TbConsumosAtipicosPeriodo por JPQL
-			tbConsumosAtipicosPeriodo = s.createQuery(
-					"FROM TbConsumosAtipicosPeriodo t WHERE t.numInscripcion = :numInscripcion AND t.idPeriodoAnio = :idPeriodoAnio AND t.idPeriodoMes = :idPeriodoMes",
-					TbConsumosAtipicosPeriodo.class)
-					.setParameter("numInscripcion", dataInformeConsumoAtipico.getNumInscripcion().longValue())
-					.setParameter("idPeriodoAnio", dataInformeConsumoAtipico.getIdPeriodoAnio())
-					.setParameter("idPeriodoMes", dataInformeConsumoAtipico.getIdPeriodoMes()).uniqueResultOptional()
-					.orElse(null);
+			
+			String sql = """
+			  FROM TbConsumosAtipicosPeriodo t 
+			  WHERE t.numInscripcion = :numInscripcion 
+			  AND t.idPeriodoAnio = :idPeriodoAnio 
+			  AND t.idPeriodoMes = :idPeriodoMes""";
+			
+			tbConsumosAtipicosPeriodo = s.createQuery(sql, TbConsumosAtipicosPeriodo.class)
+				.setParameter("numInscripcion", dataInformeConsumoAtipico.getNumInscripcion().longValue())
+				.setParameter("idPeriodoAnio", dataInformeConsumoAtipico.getIdPeriodoAnio())
+				.setParameter("idPeriodoMes", dataInformeConsumoAtipico.getIdPeriodoMes()).uniqueResultOptional()
+				.orElse(null);
 
 			if (tbConsumosAtipicosPeriodo == null) {
 				throw new ExceptionComercial("NO SE ENCONTRÓ CONSUMO ATÍPICO DE SUMINISTRO Nro "
@@ -3311,15 +3356,23 @@ public class AdministrarPadronLecturasBusiness implements AdministrarPadronLectu
 			tbIdentificacionConsumoAtipico = new TbIdentificacionConsumoAtipico();
 
 			// Migrado: Buscar TbIdentificacionConsumoAtipico por JPQL
-			tbIdentificacionConsumoAtipicoOld = s.createQuery(
-					"FROM TbIdentificacionConsumoAtipico t WHERE t.numInscripcion = :numInscripcion AND t.idPeriodoAnio = :idPeriodoAnio AND t.idPeriodoMes = :idPeriodoMes AND t.idTipoInformeAtipicoT = :idTipoInformeAtipicoT AND t.idAreaResponsableT = :idAreaResponsableT",
-					TbIdentificacionConsumoAtipico.class)
+			
+			String hql = """
+			  FROM TbIdentificacionConsumoAtipico t 
+			  WHERE t.numInscripcion = :numInscripcion 
+			  AND t.idPeriodoAnio = :idPeriodoAnio 
+			  AND t.idPeriodoMes = :idPeriodoMes 
+			  AND t.idTipoInformeAtipicoT = :idTipoInformeAtipicoT 
+			  AND t.idAreaResponsableT = :idAreaResponsableT""";
+			
+			tbIdentificacionConsumoAtipicoOld = s.createQuery(hql, TbIdentificacionConsumoAtipico.class)
 					.setParameter("numInscripcion", dataInformeConsumoAtipico.getNumInscripcion().longValue())
 					.setParameter("idPeriodoAnio", dataInformeConsumoAtipico.getIdPeriodoAnio())
 					.setParameter("idPeriodoMes", dataInformeConsumoAtipico.getIdPeriodoMes())
 					.setParameter("idTipoInformeAtipicoT", dataInformeConsumoAtipico.getIdTipoInformeAtipicoT())
 					.setParameter("idAreaResponsableT", dataInformeConsumoAtipico.getIdAreaResponsableT())
-					.uniqueResultOptional().orElse(null);
+					.uniqueResultOptional()
+					.orElse(null);
 
 			if (tbIdentificacionConsumoAtipicoOld != null) {
 				throw new ExceptionComercial(
@@ -3687,11 +3740,19 @@ public class AdministrarPadronLecturasBusiness implements AdministrarPadronLectu
 				throw new ExceptionComercial("YA SE REGISTRÓ DECISIÓN DE CONSUMO ATÍPICO DE SUMINISTRO Nro "
 						+ numInscripcion + " EN EL PERIODO " + mes + " " + anio);
 			}
+			
+			String sql03 = """
+			  select * from f_obtener_promedio_valido(
+			  :numInscripcion,:mes,:anio);""";
+			
 			// Buscar Promedio Valido
-			Integer promedioValido = s
-					.createNativeQuery("select * from f_obtener_promedio_valido(?,?,?);", Integer.class)
-					.setParameter(1, numInscripcion).setParameter(2, mes).setParameter(3, anio).uniqueResultOptional()
+			Integer promedioValido = s.createNativeQuery(sql03, Integer.class)
+					.setParameter("numInscripcion", numInscripcion)
+					.setParameter("mes", mes)
+					.setParameter("anio", anio)
+					.uniqueResultOptional()
 					.orElse(null);
+			
 			// BUSCAMOS DATOS DE CONSUMO ATÍPICO
 			dataInformeConsumoAtipico = administrarPadronLecturasDAOLocal.buscarDataDeInformeConsumoAtipicoOficio(s,
 					numInscripcion, mes, anio);
@@ -3910,12 +3971,18 @@ public class AdministrarPadronLecturasBusiness implements AdministrarPadronLectu
 			tbConsumosAtipicosPeriodo.setIdCorrDecision(tbConsumoAtipicoDecision.getIdCorrConsumoAtipicoDecision());
 			s.merge(tbConsumosAtipicosPeriodo);
 			s.flush();
-
+			
+			String sql06 = """
+			  SELECT * 
+			  FROM sp_med_buscar_data_informe_consumo_atipico_hist(
+			  :numInscripcion,:mes,:anio)""";
+			
 			// Guardar Meses para promedio Valido (sigue siendo nativo)
-			listaHistoricoConsumosPromedio = s
-					.createNativeQuery("SELECT * FROM sp_med_buscar_data_informe_consumo_atipico_hist(?,?,?)",
-							DataHistoricoConsumoAtipico.class)
-					.setParameter(1, numInscripcion).setParameter(2, mes).setParameter(3, anio).getResultList();
+			listaHistoricoConsumosPromedio = s.createNativeQuery(sql06, DataHistoricoConsumoAtipico.class)
+				.setParameter("numInscripcion", numInscripcion)
+				.setParameter("mes", mes)
+				.setParameter("anio", anio)
+				.getResultList();
 
 			int orden = 1;
 			for (DataHistoricoConsumoAtipico historico : listaHistoricoConsumosPromedio) {
@@ -3988,11 +4055,17 @@ public class AdministrarPadronLecturasBusiness implements AdministrarPadronLectu
 		Session s = null;
 		try {
 			s = Sesion.getSesionComercial();
-			dataSuministrosZonaCmr = s
-					.createNativeQuery("SELECT * FROM sp_obtener_suministros_zona_cmr(?,?,?)",
-							DataSuministrosZonaCmr.class)
-					.setParameter(1, idProvincia).setParameter(2, idDistrito).setParameter(3, idTipoZonaCmr)
-					.getResultList();
+			
+			String sql = """
+			  SELECT * 
+			  FROM sp_obtener_suministros_zona_cmr(
+			  :idProvincia,:idDistrito,:idTipoZonaCmr)""";
+			
+			dataSuministrosZonaCmr = s.createNativeQuery(sql, DataSuministrosZonaCmr.class)
+				.setParameter("idProvincia", idProvincia)
+				.setParameter("idDistrito", idDistrito)
+				.setParameter("idTipoZonaCmr", idTipoZonaCmr)
+				.getResultList();
 		} finally {
 			Sesion.cerrarSession(s);
 		}

@@ -272,17 +272,22 @@ public class BeanBindingCASBusiness implements BeanBindingCASBusinessLocal{
 
     @Override
     public List<TO_SeguimientoCargaTrabajo> obtenerSeguimientoCargaTrabajo(Integer idProvincia,
-        Integer idDistrito, Integer idAreaT, Integer idTipoAccion, Date fecha) {
+        Integer idDistrito, Integer idArea, Integer idTipoAccion, Date fecha) {
         Session s = null;
         List<TO_SeguimientoCargaTrabajo> lista = null;
         try {
+          
+          String sql = """
+            SELECT * FROM sp_cas_getresultadosseguimientoacciones(
+            :idProvincia,:idDistrito,:idArea,:idTipoAccion,:fecha)""";
+          
             s = Sesion.getSesionComercial();
-            List<Object[]> respuesta = s.createNativeQuery("SELECT * FROM sp_cas_getresultadosseguimientoacciones(?,?,?,?,?)", Object[].class)
-            .setParameter(1, idProvincia)
-            .setParameter(2, idDistrito)
-            .setParameter(3, idAreaT)
-            .setParameter(4, idTipoAccion)
-            .setParameter(5, fecha)
+            List<Object[]> respuesta = s.createNativeQuery(sql, Object[].class)
+            .setParameter("idProvincia", idProvincia)
+            .setParameter("idDistrito", idDistrito)
+            .setParameter("idArea", idArea)
+            .setParameter("idTipoAccion", idTipoAccion)
+            .setParameter("fecha", fecha)
             .getResultList();
             if(respuesta.isEmpty()){
                 throw new ExceptionComercial("NO HAY ACCIONES GENERADAS CON LOS PAR&Aacute;METROS INDICADOS");

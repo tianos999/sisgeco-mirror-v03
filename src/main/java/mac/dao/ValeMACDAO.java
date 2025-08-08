@@ -24,8 +24,8 @@ public class ValeMACDAO implements ValeMACDAOLocal {
 	public String getZonal(Session s, long id_corr_vale) throws RuntimeException {
 		String zonal = "";
 		try {
-			zonal = s.createNativeQuery("select * from f_get_zonal(?)", String.class)
-					.setParameter(1, (int) id_corr_vale)
+			zonal = s.createNativeQuery("select * from f_get_zonal(:id_corr_vale)", String.class)
+					.setParameter("id_corr_vale", id_corr_vale)
 					.uniqueResultOptional()
 					.orElse("");
 			
