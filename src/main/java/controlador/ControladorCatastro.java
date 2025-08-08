@@ -1055,16 +1055,6 @@ public class ControladorCatastro {
             String nombreCliente = request.getParameter("nombreCliente");
             String direccion = request.getParameter("direccion");
             List<TO_Cliente_Nombre_Direccion> clientes = delegateCM.buscarClienteByNombreDireccion(tipoBusqueda, nombreCliente, direccion);
-
-            /*JSONArray jsona = new JSONArray();
-             for (TO_Cliente_Nombre_Direccion obj : clientes) {
-             JSONObject jsono = new JSONObject();
-             jsono.put("idcliente", obj.getIdcliente());
-             jsono.put("nombres", obj.getNombres());
-             jsono.put("apellidos", obj.getApellidos());
-             jsono.put("direccion", obj.getDireccion());
-             jsona.add(jsono);
-             }*/
             respuesta.setData(JSONSerializer.toJSON(clientes).toString());
             respuesta.setId(TO_Respuesta.EXITO);
             respuesta.setMensaje("CLIENTES ENCONTRADOS");
@@ -2614,21 +2604,10 @@ public class ControladorCatastro {
         boolean chkNuevasHabUrb = Util_Request.getBoolean(req, "chkNuevasHabUrb");
         boolean chkPiletasPublicas = Util_Request.getBoolean(req, "chkPiletasPublicas");
         boolean chkServicioTemporal = Util_Request.getBoolean(req, "chkServicioTemporal");
-        //boolean chkServTemp = Util_Request.getBoolean(req, "chkServTemp");
 
         //TbFactibilidadAguasResiduales
-        //boolean chkDomesticoCasEsp = Util_Request.getBoolean(req, "chkDomesticoCasEsp");
         boolean chkNoDomesticoCasEsp = Util_Request.getBoolean(req, "chkNoDomesticoCasEsp");
         String txtIdCiiuCasEsp = Util_Request.getString(req, "txtIdCiiuCasEsp");
-        /*Nuevo campos
-         boolean rbtSiTraPunMuestreo = Util_Request.getBoolean(req, "rbtSiTraPunMuestreo");
-         boolean rbtNoTraPunMuestreo = Util_Request.getBoolean(req, "rbtNoTraPunMuestreo");
-         boolean chkPtoMuestreoExt = Util_Request.getBoolean(req, "chkPtoMuestreoExt");
-         boolean chkPtoMuestreoInt = Util_Request.getBoolean(req, "chkPtoMuestreoInt");
-         Boolean flagPotencialUsuarioNoDomestico = (!chkNoDomesticoCasEsp) ? null : chkNoDomesticoCasEsp;//antes flagDomestico
-         Boolean flagTratamientoPuntoMuestreo = (!rbtSiTraPunMuestreo && !rbtNoTraPunMuestreo) ? null : rbtSiTraPunMuestreo;
-         Boolean flagTratamientoPuntoMuestreoInterno = (!chkPtoMuestreoExt && !chkPtoMuestreoInt) ? null : chkPtoMuestreoInt;
-         * */
         boolean rbtSiAIRNDIndARAPYD = Util_Request.getBoolean(req, "rbtSiAIRNDIndARAPYD");
         boolean rbtNoAIRNDIndARAPYD = Util_Request.getBoolean(req, "rbtNoAIRNDIndARAPYD");
         boolean rbtSiCCDIARND = Util_Request.getBoolean(req, "rbtSiCCDIARND");
@@ -2815,8 +2794,6 @@ public class ControladorCatastro {
         //Usuario potencial no domestico.
         TbFactibilidadAguasResiduales tbFactibilidadAguasResiduales = new TbFactibilidadAguasResiduales();
         tbFactibilidadAguasResiduales.setFlagPotencialUsuarioNoDomestico(flagPotencialUsuarioNoDomestico);//antes setFlagDomestico
-        //tbFactibilidadAguasResiduales.setFlagTratamientoPuntoMuestreo(flagTratamientoPuntoMuestreo);
-        //tbFactibilidadAguasResiduales.setFlagTratamientoPuntoMuestreoInterno(flagTratamientoPuntoMuestreoInterno);
         tbFactibilidadAguasResiduales.setFlagAguasintresnodomesticasIndAguasresidualesaseoydesechos(flagAguasintresnodomesticasIndAguasresidualesaseoydesechos);
         tbFactibilidadAguasResiduales.setFlagCuentacajadescargainternadeaguasresidualesAseoDesechos(flagCuentacajadescargainternadeaguasresidualesAseoDesechos);
         tbFactibilidadAguasResiduales.setFlagCuentacajadescargainternadeaguasresidualesNoDomesticas(flagCuentacajadescargainternadeaguasresidualesNoDomesticas);
@@ -2900,6 +2877,7 @@ public class ControladorCatastro {
     String buscarSolicitud_Fact(ModelMap modelo, HttpServletRequest req, HttpServletResponse res) throws NumberFormatException {
         TO_Respuesta respuesta = new TO_Respuesta();
         TO_SuministroHeader suministroHeader = null;
+        
         try {
             long numSolicitud = Util_Request.getLong(req, "numSolicitud");
             String idAreaConsulta = Util_Request.getString(req, "idAreaConsulta");
@@ -2907,6 +2885,7 @@ public class ControladorCatastro {
             JSONObject objeto = new JSONObject();
             objeto.put("suministroHeader", JSONSerializer.toJSON(suministroHeader).toString());
             objeto.put("croquisVacio", Literales.croquis_vacio);
+            
             if (suministroHeader == null) {
                 respuesta.setId(TO_Respuesta.FRACASO);
                 respuesta.setMensaje("NUM. DE SOLICTUD NO ENCONTRADO");
@@ -3079,46 +3058,6 @@ public class ControladorCatastro {
         return JSONSerializer.toJSON(rpta).toString();
     }
 
-    /*  @RequestMapping(value = "buscarPredioPorNumPredio.htm")
-     public @ResponseBody
-     String buscarPredioPorNumPredio(ModelMap modelo, HttpServletRequest request) throws Exception {
-    
-     Integer numPredio = Util_Request.getInt(request, "numPredio");
-     TbPredio tbPredio = null;
-     try {
-     tbPredio = delegateCatastro.buscarPredio(numPredio);
-     JSONObject jsono = new JSONObject();
-     jsono.put("numPredio", tbPredio.getNumPredio());
-     jsono.put("idDistrito", tbPredio.getTbPredioDireccion().getIdDistrito());
-     jsono.put("idProvincia", tbPredio.getTbPredioDireccion().getIdProvincia());
-     if (tbPredio != null) {
-     return jsono.toString();
-     } else {
-     return "EXCEPCI&Oacute;N****: NO EXISTE PREDIO";
-     }
-     } catch (Exception ex) {
-     return "EXCEPCI&Oacute;N****: " + ex.toString();
-     }
-     }
-     */
- /* @RequestMapping(value = "buscarCliente.htm")
-     public @ResponseBody
-     String buscarCliente(HttpServletRequest request) throws Exception {
-     String idCliente = request.getParameter("idCliente").trim();
-     String idTipoDocumentoT = request.getParameter("tipoDocumento").trim();
-     try {
-     TbClientePK tbClientePK = new TbClientePK(idTipoDocumentoT, idCliente);
-     TbCliente tbCliente = delegateCatastro.buscarCliente(tbClientePK);
-     if (tbCliente == null) {
-     return "EXCEPCI&Oacute;N: CLIENTE NO ENCONTRADO";
-     }
-     TO_Cliente tO_Cliente = new TO_Cliente(tbCliente);
-     JSON toJSON = JSONSerializer.toJSON(tO_Cliente);
-     return toJSON.toString();
-     } catch (Exception e) {
-     return "EXCEPCI&Oacute;N: " + e.toString();
-     }
-     } */
     @RequestMapping(value = "guardarCiclos.htm")
     public @ResponseBody
     String guardarCiclo(ModelMap model, HttpServletRequest request) {
@@ -4069,14 +4008,9 @@ public class ControladorCatastro {
         boolean todos = Util_Request.getBoolean(request, "todos");
         try {
             if (idProvincia != 0 && idDistrito != 0) {
-                //List<TbCiclo> tbds = delegateCatastro.listarCiclos(idProvincia, idDistrito);
                 List<TO_Ciclos> tbds = delegateCatastro.getCiclos(idProvincia, idDistrito);
+                
                 if (!tbds.isEmpty()) {
-                    /*if (todos) {
-                     jsono.put("id", "0");
-                     jsono.put("descripcion", "TODOS LOS CICLOS");
-                     jsona.add(0, jsono);
-                     }*/
                     for (TO_Ciclos tbd : tbds) {
                         jsono.put("id", tbd.getP_id_ciclo());
                         jsono.put("descripcion", tbd.getP_Descripcion());

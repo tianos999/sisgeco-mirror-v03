@@ -23,6 +23,7 @@ import org.hibernate.Transaction;
 import org.hibernate.query.NativeQuery;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.stereotype.Repository;
@@ -39,7 +40,12 @@ import to.TO_FactibilidadUnidUso;
  */
 @Repository
 public class AdministrarFactibilidadDAO implements AdministrarFactibilidadDAOLocal {
-
+  
+  private static Logger verlog = LoggerFactory.getLogger(AdministrarFactibilidadDAO.class);
+  
+  @Autowired
+  TbFactibilidadFacadeLocal factibilidadFacadeLocal;
+  
   @Override
   public boolean registrarFactibilidad(Session s,
       ObjetoRegistrarFactibilidad objetoRegistrarFactibilidad) throws Exception {
@@ -421,9 +427,6 @@ public class AdministrarFactibilidadDAO implements AdministrarFactibilidadDAOLoc
         .setParameter("numFactibilidad", numFactibilidad).uniqueResultOptional().orElse(null);
   }
 
-  // -----------------------------------------------------------------------------
-  TbFactibilidadFacadeLocal factibilidadFacadeLocal;
-
   public TbFactibilidadFacadeLocal getFactibilidadFacadeLocal() {
     return factibilidadFacadeLocal;
   }
@@ -432,5 +435,4 @@ public class AdministrarFactibilidadDAO implements AdministrarFactibilidadDAOLoc
     this.factibilidadFacadeLocal = factibilidadFacadeLocal;
   }
 
-  private static Logger verlog = LoggerFactory.getLogger(AdministrarFactibilidadDAO.class);
 }

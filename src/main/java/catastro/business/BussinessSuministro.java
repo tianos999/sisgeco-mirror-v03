@@ -5726,14 +5726,14 @@ public class BussinessSuministro implements BussinessSuministroLocal {
 
     String hql = """
         	from TbCuentaCorrienteDetalle as o
-        	where o.tbCuentaCorriente.numInscripcion= :numInscripcion
+        	where o.tbCuentaCorriente.numInscripcion = :numInscripcion
         	order by o.idCorrTbCuentaCorrienteDetalle
-        	desc limit 1
-        """;
+        	desc limit 1""";
 
-    TbCuentaCorrienteDetalle tbCuentaCorrienteDetalle = (TbCuentaCorrienteDetalle) s
-        .createQuery(hql).setParameter("numInscripcion", tbSuministro.getNumInscripcion())
-        .setMaxResults(1).uniqueResult();
+    TbCuentaCorrienteDetalle tbCuentaCorrienteDetalle = s.createQuery(hql, TbCuentaCorrienteDetalle.class)
+        .setParameter("numInscripcion", tbSuministro.getNumInscripcion())
+        .setMaxResults(1)
+        .uniqueResult();
 
     if (tbCuentaCorrienteDetalle == null) {
       throw new ExceptionAdministrarSuministro(

@@ -114,7 +114,7 @@
 								<table id="tb_saludo_logo">
 									<tr>
 										<td colspan="3">
-										<p class="tdCent lbinfo4 lbsaludo">SISTEMA DE GESTI&Oacute;N COMERCIAL - SISGECO v1.1</p>
+										<p class="tdCent lbinfo4 lbsaludo">SISTEMA DE GESTI&Oacute;N COMERCIAL - SISGECO v2.3</p>
 										<p class="tdCent lbinfo4 lbsaludo">BIENVENIDO</p>
 									</td>
 									</tr>
