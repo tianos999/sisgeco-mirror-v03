@@ -41,6 +41,7 @@ import exceptions.ExceptionReclamos;
 import helper.Fecha;
 import helper.Funciones;
 import helper.OrdenaListas;
+import helper.Ses;
 import mac.dao.ConsultaMACDAOLocal;
 import pojo.DatosDerivarReclamo;
 import pojo.ReclamoAtencion;
@@ -202,8 +203,8 @@ public class ApelacionBusiness implements ApelacionBusinessLocal {
 		Transaction tx = null;
 		try {
 			s = Sesion.getSesionComercial();
-			tx = s.beginTransaction();
-			tx.begin();
+			tx = Ses.beginTransaction(s);
+			
 			TbReclamo tbReclamoTmp = tbRecursoApelacion.getTbReclamo();
 			Long idCorrReclamo = tbReclamoTmp.getIdCorrReclamo();
 			if (idCorrReclamo == null)
@@ -335,8 +336,8 @@ public class ApelacionBusiness implements ApelacionBusinessLocal {
 		Transaction tx = null;
 		try {
 			s = Sesion.getSesionComercial();
-			tx = s.beginTransaction();
-			tx.begin();
+			tx = Ses.beginTransaction(s);
+			
 			TbRecursoApelacion tbRecursoApelacion = tbRecursoApelacionFacadeLocal.find(s, ddr.getNumApelacion());
 			if (tbRecursoApelacion == null)
 				throw new ExceptionComercial("RECURSO DE APELACION " + ddr.getNumApelacion() + " NO EXISTE");

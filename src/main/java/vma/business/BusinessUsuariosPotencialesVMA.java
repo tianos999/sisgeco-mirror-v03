@@ -26,6 +26,7 @@ import comercial.helper.Parametro;
 import comercial.helper.Sesion;
 import exceptions.ExceptionComercial;
 import helper.Fecha;
+import helper.Ses;
 import java.math.BigDecimal;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
@@ -158,8 +159,9 @@ public class BusinessUsuariosPotencialesVMA implements BusinessUsuariosPotencial
             if (tbUsuarioPotencialNotificadoExistente != null) {
                 throw new ExceptionComercial("USUARIO POTENCIAL VMA YA HA SIDO NOTIFICADO");
             }
-            tx = s.beginTransaction();
-            tx.begin();
+            
+            tx = Ses.beginTransaction(s);
+            
             TbUsuarioPotencialNotificado tbUsuarioPotencialNotificado = new TbUsuarioPotencialNotificado();
             tbUsuarioPotencialNotificado.setTbUsuarioPotencialUnd(tbUsuarioPotencialUnd);
             tbUsuarioPotencialNotificado.setTbSuministro(tbSuministro);
@@ -270,8 +272,9 @@ public class BusinessUsuariosPotencialesVMA implements BusinessUsuariosPotencial
             if (tbUsuarioPotencialInspeccionadoExistente != null && !tO_UsuarioPotencialVMA.getFlagSinNotificar()) {
                 throw new ExceptionComercial("USUARIO POTENCIAL VMA YA HA SIDO INSPECCIONADO");
             }
-            tx = s.beginTransaction();
-            tx.begin();
+            
+            tx = Ses.beginTransaction(s);
+            
             TbUsuarioPotencialInspeccionado tbUsuarioPotencialInspeccionado = new TbUsuarioPotencialInspeccionado();
             tbUsuarioPotencialInspeccionado.setTbUsuarioPotencialUnd(tbUsuarioPotencialUnd);
             tbUsuarioPotencialInspeccionado.setTbUsuarioPotencialNotificado(tbUsuarioPotencialNotificado);
@@ -351,8 +354,8 @@ public class BusinessUsuariosPotencialesVMA implements BusinessUsuariosPotencial
         try {
             s = Sesion.getSesionComercial();
             if (listaTO_UsuarioPotencialVMA != null && !listaTO_UsuarioPotencialVMA.isEmpty()) {
-                tx = s.beginTransaction();
-                tx.begin();
+               tx = Ses.beginTransaction(s);
+              
                 for (TO_UsuarioPotencialVMA tO_UsuarioPotencialVMA : listaTO_UsuarioPotencialVMA) {
                     TbSuministro tbSuministro = s.createNamedQuery("TbSuministro.findByNumInscripcion", TbSuministro.class)
                         .setParameter("numInscripcion", tO_UsuarioPotencialVMA.getNumInscripcion()).uniqueResult();
@@ -878,8 +881,8 @@ public class BusinessUsuariosPotencialesVMA implements BusinessUsuariosPotencial
         Long numAsignacion;
         try {
             s = Sesion.getSesionComercial();
-            tx = s.beginTransaction();
-            tx.begin();
+            tx = Ses.beginTransaction(s);
+            
             TbUsuarioPotencialAsignacionPlazos tbUsuarioPotencialAmpliacionPlazos = new TbUsuarioPotencialAsignacionPlazos();
             tbUsuarioPotencialAmpliacionPlazos.setIdTipoControlT(ap.getIdTipoControlT());
             tbUsuarioPotencialAmpliacionPlazos.setIdCorrUsuarioPotencialUnd(ap.getIdCorrUsuarioPotencialVMA());
@@ -924,8 +927,8 @@ public class BusinessUsuariosPotencialesVMA implements BusinessUsuariosPotencial
         Date fecha;
         try {
             s = Sesion.getSesionComercial();
-            tx = s.beginTransaction();
-            tx.begin();
+            tx = Ses.beginTransaction(s);
+            
             fecha = (Date) s.createQuery("select * from acosta_obtener_fecha_solo_dias_habiles(:fechaInicio,:cantidadDias)")
                     .setParameter("fechaInicio", fechaInicio)
                     .setParameter("cantidadDias", cantidadDias)
@@ -951,8 +954,8 @@ public class BusinessUsuariosPotencialesVMA implements BusinessUsuariosPotencial
         TO_UsuarioPotencialVerificacionVMA toUPV;
         try {
             s = Sesion.getSesionComercial();
-            tx = s.beginTransaction();
-            tx.begin();
+            tx = Ses.beginTransaction(s);
+            
             TbUsuarioPotencialUnd tbUsuarioPotencialUnd = (TbUsuarioPotencialUnd) s.createNamedQuery("TbUsuarioPotencialUnd.findByIdCorrUsuarioPotencialUnd").setParameter("idCorrUsuarioPotencialUnd", idCorrUsuarioPotencia).uniqueResult();
             if (tbUsuarioPotencialUnd == null) {
                 throw new ExceptionComercial("USUARIO POTENCIAL VMA NO ENCONTRADO");
@@ -1011,8 +1014,8 @@ public class BusinessUsuariosPotencialesVMA implements BusinessUsuariosPotencial
         System.out.println("........................" + numAsignacionPlazo);
         try {
             s = Sesion.getSesionComercial();
-            tx = s.beginTransaction();
-            tx.begin();
+            tx = Ses.beginTransaction(s);
+            
             tbupap = (TbUsuarioPotencialAsignacionPlazos) s.createNamedQuery("TbUsuarioPotencialAsignacionPlazos.findByIdCorrUsuarioPotencialAsignacionPlazos").setParameter("idCorrUsuarioPotencialAsignacionPlazos", numAsignacionPlazo).uniqueResult();
             if (tbupap == null) {
                 throw new ExceptionComercial("EL NUMERO DE ASIGNACION DE PLAZO UND NO EXISTE");
@@ -1055,8 +1058,8 @@ public class BusinessUsuariosPotencialesVMA implements BusinessUsuariosPotencial
         TbUsuarioPotencialAsignacionPlazos tbupap;
         try {
             s = Sesion.getSesionComercial();
-            tx = s.beginTransaction();
-            tx.begin();
+            tx = Ses.beginTransaction(s);
+            
             System.out.println(numAsignacionPlazo + "--------eeee--------" + fecha_ampliacion + "-----------" + observacion_autorizacion);
             tbupap = (TbUsuarioPotencialAsignacionPlazos) s.createNamedQuery("TbUsuarioPotencialAsignacionPlazos.findByIdCorrUsuarioPotencialAsignacionPlazos").setParameter("idCorrUsuarioPotencialAsignacionPlazos", numAsignacionPlazo).uniqueResult();
             if (tbupap == null) {
@@ -1095,8 +1098,8 @@ public class BusinessUsuariosPotencialesVMA implements BusinessUsuariosPotencial
         boolean sigue = false;
         try {
             s = Sesion.getSesionComercial();
-            tx = s.beginTransaction();
-            tx.begin();
+            tx = Ses.beginTransaction(s);
+            
             TbSuministro tbSuministro = s.createNamedQuery("TbSuministro.findByNumInscripcion", TbSuministro.class)
                 .setParameter("numInscripcion", numInscripcion)
                 .uniqueResult();
@@ -1151,8 +1154,8 @@ public class BusinessUsuariosPotencialesVMA implements BusinessUsuariosPotencial
         TbUsuarioPotencialAsignacionPlazos asignacionPlazo;
         try {
             s = Sesion.getSesionComercial();
-            tx = s.beginTransaction();
-            tx.begin();
+            tx = Ses.beginTransaction(s);
+            
             TbUsuarioPotencialUnd tbUsuarioPotencialUnd = (TbUsuarioPotencialUnd) s.createNamedQuery("TbUsuarioPotencialUnd.findByIdCorrUsuarioPotencialUnd").setParameter("idCorrUsuarioPotencialUnd", idCorrUsuarioPotencial).uniqueResult();
             if (tbUsuarioPotencialUnd == null) {
                 throw new ExceptionComercial("USUARIO POTENCIAL VMA NO ENCONTRADO");

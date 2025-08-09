@@ -76,6 +76,7 @@ import exceptions.ExceptionComercial;
 import helper.Fecha;
 import helper.Funciones;
 import helper.PropiedadesSistema;
+import helper.Ses;
 import jakarta.persistence.criteria.CriteriaBuilder;
 import jakarta.persistence.criteria.CriteriaQuery;
 import jakarta.persistence.criteria.Root;
@@ -395,7 +396,7 @@ public class AdministrarPadronLecturasDAO implements AdministrarPadronLecturasDA
     String periodo = Fecha.getPeriodoActual();
     int periodoMes = Integer.parseInt(periodo.substring(0, 2));
     int periodoAnio = Integer.parseInt(periodo.substring(2, periodo.length()));
-    Transaction tx = s.beginTransaction();
+    Transaction tx = Ses.beginTransaction(s);
     Date now = Calendar.getInstance().getTime();
 
     try {
@@ -406,8 +407,7 @@ public class AdministrarPadronLecturasDAO implements AdministrarPadronLecturasDA
           and o.tbCicloMedicionPK.idPeriodoAnio = :periodoAnio
           and o.tbCicloMedicionPK.idProvinciaCiclo = :id_provincia
           and o.tbCicloMedicionPK.idDistritoCiclo = :id_distrito
-          and o.tbCicloMedicionPK.idCiclo = :id_ciclo
-          """;
+          and o.tbCicloMedicionPK.idCiclo = :id_ciclo""";
 
       Query<Object> q = s.createQuery(hql01, Object.class).setParameter("periodoMes", periodoMes)
           .setParameter("periodoAnio", periodoAnio).setParameter("id_provincia", id_provincia)
@@ -457,8 +457,7 @@ public class AdministrarPadronLecturasDAO implements AdministrarPadronLecturasDA
               from TbTipoClasificacionAccionArea as o
               where o.tbTipoClasificacionAccionAreaPK.codSistema = 5
               and o.tbTipoClasificacionAccionAreaPK.codTipoAccion = 1280
-              and o.tbTipoClasificacionAccionAreaPK.idClasificacionAccionT ='GR'
-              """;
+              and o.tbTipoClasificacionAccionAreaPK.idClasificacionAccionT ='GR'""";
 
           TbTipoClasificacionAccionArea cla =
               s.createQuery(hql02, TbTipoClasificacionAccionArea.class).uniqueResult();
@@ -487,7 +486,6 @@ public class AdministrarPadronLecturasDAO implements AdministrarPadronLecturasDA
                   .setParameter("num_inscripcion", obj.getNum_inscripcion()).uniqueResultOptional()
                   .orElse(null);
             }
-
           }
           s.flush();
           s.clear();
@@ -542,11 +540,11 @@ public class AdministrarPadronLecturasDAO implements AdministrarPadronLecturasDA
   public boolean levantarLecturaIndividual(Session s, TbHistoricoLecturas tbHistoricoLecturasT,
       TbRutaAvanceMedicion tbRutaAvanceMedicion, List<String> listaUrls) throws HibernateException {
     boolean bandera = false;
-    Transaction transaccion = null;
+    Transaction tx = null;
 
     try {
-      transaccion = s.beginTransaction();
-      transaccion.begin();
+      tx = Ses.beginTransaction(s);
+      
       s.merge(tbRutaAvanceMedicion);
       s.flush();
 
@@ -562,11 +560,12 @@ public class AdministrarPadronLecturasDAO implements AdministrarPadronLecturasDA
           s.persist(tbEvidenciaAcciones);
         }
       }
-      transaccion.commit();
+      
+      tx.commit();
       bandera = true;
     } catch (HibernateException he) {
-      if (transaccion != null) {
-        transaccion.rollback();
+      if (tx != null) {
+        tx.rollback();
       }
       bandera = false;
       verlog.warn("levantarLecturaIndividual ---" + he.getMessage(), he);
@@ -580,18 +579,17 @@ public class AdministrarPadronLecturasDAO implements AdministrarPadronLecturasDA
   public boolean corregirLecturaIndividual(Session s, TbHistoricoLecturas tbHistoricoLecturasT)
       throws HibernateException {
     boolean bandera = false;
-    Transaction transaccion = null;
+    Transaction tx = null;
     try {
-      transaccion = s.beginTransaction();
-      transaccion.begin();
+      tx = Ses.beginTransaction(s);
       s.merge(tbHistoricoLecturasT);
       s.flush();
 
-      transaccion.commit();
+      tx.commit();
       bandera = true;
     } catch (HibernateException he) {
-      if (transaccion != null) {
-        transaccion.rollback();
+      if (tx != null) {
+        tx.rollback();
       }
       bandera = false;
       verlog.warn("corregirLecturaIndividual ---" + he.getMessage(), he);
@@ -605,7 +603,8 @@ public class AdministrarPadronLecturasDAO implements AdministrarPadronLecturasDA
   public boolean registrarLecturasMasivo(Session s,
       List<TbHistoricoLecturas> listaTbHistoricoLecturasT) throws Exception {
     boolean mensaje = false;
-    Transaction transaccion = null;
+    Transaction tx = null;
+    
     try {
 
       String username = SecurityContextHolder.getContext().getAuthentication() != null
@@ -613,8 +612,8 @@ public class AdministrarPadronLecturasDAO implements AdministrarPadronLecturasDA
               .getUsername()
           : "TestPrueba";
 
-      transaccion = s.beginTransaction();
-      transaccion.begin();
+      tx = Ses.beginTransaction(s);
+      
       TablaTemporal tablaTemporal = s
           .createNamedQuery("TablaTemporal.CreaTablaTemp", TablaTemporal.class)
           .setParameter("username", username).setParameter("ip", PropiedadesSistema.getIp())
@@ -625,12 +624,12 @@ public class AdministrarPadronLecturasDAO implements AdministrarPadronLecturasDA
           s.merge(temp);
         }
         s.flush();
-        transaccion.commit();
+        tx.commit();
         mensaje = true;
       }
     } catch (Exception e) {
-      if (transaccion != null) {
-        transaccion.rollback();
+      if (tx != null) {
+        tx.rollback();
       }
       throw e;
     }
@@ -742,8 +741,9 @@ public class AdministrarPadronLecturasDAO implements AdministrarPadronLecturasDA
       Boolean consumo_cero, Boolean consumo_negativo, Boolean considerarLecturasConImpedimento,
       Integer diferenciaConsumo) throws Exception {
     List<TbHistoricoLecturas> listaCriticados = new ArrayList<TbHistoricoLecturas>(1);
-    Transaction tx = s.beginTransaction();
-    tx.begin();
+    
+    Transaction tx = Ses.beginTransaction(s);
+    
     try {
       List<me_TableBeanBinding_lecturas_para_criticar_por_ruta> lista = s
           .createNamedQuery(
@@ -805,7 +805,7 @@ public class AdministrarPadronLecturasDAO implements AdministrarPadronLecturasDA
   public boolean darByCriticadoMasivo(Session s,
       List<TbHistoricoLecturas> listaTbHistoricoLecturasT) throws Exception {
     boolean flag = false;
-    Transaction transaccion = null;
+    Transaction tx = null;
     try {
 
       String username = SecurityContextHolder.getContext().getAuthentication() != null
@@ -813,8 +813,8 @@ public class AdministrarPadronLecturasDAO implements AdministrarPadronLecturasDA
               .getUsername()
           : "TestPrueba";
 
-      transaccion = s.beginTransaction();
-      transaccion.begin();
+      tx = Ses.beginTransaction(s);
+      
       TablaTemporal tablaTemporal = s
           .createNamedQuery("TablaTemporal.CreaTablaTemp", TablaTemporal.class)
           .setParameter("username", username).setParameter("ip", PropiedadesSistema.getIp())
@@ -825,12 +825,12 @@ public class AdministrarPadronLecturasDAO implements AdministrarPadronLecturasDA
           s.persist(temp);
         }
         s.flush();
-        transaccion.commit();
+        tx.commit();
         flag = true;
       }
     } catch (Exception e) {
-      if (transaccion != null) {
-        transaccion.rollback();
+      if (tx != null) {
+        tx.rollback();
       }
       throw e;
     }
@@ -842,9 +842,9 @@ public class AdministrarPadronLecturasDAO implements AdministrarPadronLecturasDA
 	public boolean generacionConsumos(Session s, final int id_provincia, final int id_distrito, final int id_ciclo,
 			final int anio, final int mes, int id_ruta, String usuario_responsable) throws Exception {
 		boolean exito = true;
-		Transaction tx = s.beginTransaction();
+		Transaction tx = Ses.beginTransaction(s);
 		TbPeriodo periodo = periodoFacadeLocal.buscarPeriodo(s, anio, mes, false);
-		tx.begin();
+		
 		int cantidad_avance_registros = 0;
 		int cantidad_total_registros = 0;
 		String Nombre_Distrito = "";
@@ -1591,8 +1591,8 @@ public class AdministrarPadronLecturasDAO implements AdministrarPadronLecturasDA
       int id_distrito, int id_ciclo) throws Exception {
     boolean exito = true;
 
-    Transaction tx = s.beginTransaction();
-    tx.begin();
+    Transaction tx = Ses.beginTransaction(s);
+    
     try {
       
       String hql01 = """
@@ -2208,8 +2208,8 @@ public class AdministrarPadronLecturasDAO implements AdministrarPadronLecturasDA
   @Override
   public void actualizarAvanceRutasPorPadron(Session s, List<TbHistoricoLecturas> historicos,
       TbFileExcelPadronLecturas tbFileExcelPadronLecturas) throws RuntimeException {
-    Transaction tx = s.beginTransaction();
-    tx.begin();
+    Transaction tx = Ses.beginTransaction(s);
+    
     try {
       for (TbHistoricoLecturas tbHistoricoLecturas : historicos) {
         s.merge(tbHistoricoLecturas);
@@ -2334,8 +2334,8 @@ public class AdministrarPadronLecturasDAO implements AdministrarPadronLecturasDA
   @Override
   public void actualizarRutaAvanceMedicion(Session s, TbRutaAvanceMedicion rutaAvanceMedicion)
       throws RuntimeException {
-    Transaction tx = s.beginTransaction();
-    tx.begin();
+    Transaction tx = Ses.beginTransaction(s);
+    
     try {
       s.merge(rutaAvanceMedicion);
       tx.commit();
@@ -2350,8 +2350,8 @@ public class AdministrarPadronLecturasDAO implements AdministrarPadronLecturasDA
   @Override
   public void eliminarTemporalesPadronLecturas(Session s, int id_provincia, int id_distrito,
       int id_ciclo, int id_sector, int anio, int mes) throws RuntimeException {
-    Transaction tx = s.beginTransaction();
-    tx.begin();
+    Transaction tx = Ses.beginTransaction(s);
+    
     try {
       
       String hql = """
@@ -2575,9 +2575,8 @@ public class AdministrarPadronLecturasDAO implements AdministrarPadronLecturasDA
       final int id_distrito, final int id_ciclo, final int anio, final int mes, int id_ruta,
       String usuario_responsable) throws Exception {
     boolean exito = Boolean.TRUE;
-    Transaction tx = s.beginTransaction();
+    Transaction tx = Ses.beginTransaction(s);
     TbPeriodo periodo = periodoFacadeLocal.buscarPeriodo(s, anio, mes, false);
-    tx.begin();
     int cantidad_avance_registros = 0;
     int cantidad_total_registros = 0;
     String Nombre_Distrito = "";

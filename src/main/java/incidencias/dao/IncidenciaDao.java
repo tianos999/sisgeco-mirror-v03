@@ -2,6 +2,7 @@ package incidencias.dao;
 
 import comercial.entity.TbIncidencia;
 import comercial.entity.TbSeguimientoIncidencia;
+import helper.Ses;
 import java.util.Date;
 import java.util.List;
 import org.hibernate.Session;
@@ -31,8 +32,7 @@ public class IncidenciaDao implements IncidenciaDaoLocal {
     @Override
     public void derivarIncidencia(Session s, TbSeguimientoIncidencia tbSeguimientoIncidencia) {
 
-        Transaction tx = s.beginTransaction();
-        tx.begin();
+        Transaction tx = Ses.beginTransaction(s);
         try {
             s.persist(tbSeguimientoIncidencia);
             TbIncidencia tbIncidencia = tbSeguimientoIncidencia.getTbIncidencia();
@@ -50,8 +50,7 @@ public class IncidenciaDao implements IncidenciaDaoLocal {
 
     @Override
     public void registrarAccionIncidencia(Session s, TbSeguimientoIncidencia tbSeguimientoIncidencia) {
-        Transaction tx = s.beginTransaction();
-        tx.begin();
+        Transaction tx = Ses.beginTransaction(s);
         try {
             s.persist(tbSeguimientoIncidencia);
             TbIncidencia tbIncidencia = tbSeguimientoIncidencia.getTbIncidencia();
@@ -72,8 +71,7 @@ public class IncidenciaDao implements IncidenciaDaoLocal {
 			from TbIncidencia i 
 			where i.fecha >= :fecha 
 			and i.fecha < :fecha 
-			order by i.idCorrTbIncidencia desc
-		""";
+			order by i.idCorrTbIncidencia desc""";
 		
 		// TO DO JAFETH
 		/*

@@ -12110,6 +12110,9 @@ public class ControladorMAC {
           .setNombreUsuarioAnulacion(servicioUsuario.getUsuarioLogueado());
       tbFactibilidadAnulacionAutorizada.setObservacionAnulacion(observacion);
       tbFactibilidadAnulacionAutorizada.setFlagAutorizacionUsada(true);
+      
+      String tareaActual = "SE REALIZÓ ANULACIÓN DE FACTIBILIDAD Nro " + numFactibilidad + " POR USUARIO "
+          + servicioUsuario.getDniUsuario() + " - " + servicioUsuario.getUsuarioLogueado();
 
       TbSolicitudServicio tbSolicitud = delegateMAC.buscarSolicitudServicio(numSolicitud);
       TbSeguimientoSolicitudServicio tbSeguimientoSolicitudUltimo =
@@ -12118,16 +12121,16 @@ public class ControladorMAC {
       tbSeguimientoSolicitud.setFechaSeguimiento(Calendar.getInstance().getTime());
       tbSeguimientoSolicitud.setFechaTareaRealizada(Calendar.getInstance().getTime());
       tbSeguimientoSolicitud.setIdAreaActualT(tbSeguimientoSolicitudUltimo.getIdAreaSiguienteT());
-      tbSeguimientoSolicitud.setTareaAreaActual(
-          "SE REALIZÓ ANULACIÓN DE FACTIBILIDAD Nro " + numFactibilidad + " POR USUARIO "
-              + servicioUsuario.getDniUsuario() + " - " + servicioUsuario.getUsuarioLogueado());
+      tbSeguimientoSolicitud.setTareaAreaActual(tareaActual);
       tbSeguimientoSolicitud.setTareaAreaSiguiente("CONTINUAR PROCESO (DERIVACIÓN AUTOMÁTICA)");
       tbSeguimientoSolicitud.setIdAreaSiguienteT(Parametro.IdArea_OPERACIONAL.getVal());
       tbSeguimientoSolicitud.setIdUsuario(Parametro.idUsuarioSistema_USUARIO_SISTEMA_1.getVal());
       tbSeguimientoSolicitud.setTbSolicitudServicio(tbSolicitud);
-      delegateMAC.anularFactibilidad(tbFactibilidadAnulacionAutorizada,
-          (tbSolicitud.getTbSuministro() != null ? tbSolicitud.getTbSuministro().getNumInscripcion()
-              : null));
+      
+      Long numInscripcion = tbSolicitud.getTbSuministro() != null ? tbSolicitud.getTbSuministro().getNumInscripcion() : null;
+      
+      delegateMAC.anularFactibilidad(tbFactibilidadAnulacionAutorizada, numInscripcion);
+      
       boolean est = delegateMAC.derivarSolicitud(tbSeguimientoSolicitud);
       respuesta.setId(TO_Respuesta.EXITO);
       respuesta.setMensaje("SE ANULÓ CORRECTAMENTE LA FACTIBILIDAD Nro " + numFactibilidad);

@@ -36,6 +36,7 @@ import controlmedidores.dao.ReporteDAOLocal;
 import exceptions.ExceptionComercial;
 import exceptions.ExceptionReclamos;
 import helper.Fecha;
+import helper.Ses;
 import jakarta.persistence.criteria.CriteriaBuilder;
 import jakarta.persistence.criteria.CriteriaQuery;
 import jakarta.persistence.criteria.Root;
@@ -346,8 +347,8 @@ public class ProblemaDao implements ProblemaDaoLocal {
 	@Override
 	public void derivarProblema(Session s, TbSeguimientoProblema tbSeguimientoProblema) {
 
-		Transaction tx = s.beginTransaction();
-		tx.begin();
+		Transaction tx = Ses.beginTransaction(s);
+		
 		try {
 			s.persist(tbSeguimientoProblema);
 			TbProblema tbProblema = tbSeguimientoProblema.getTbProblema();
@@ -356,7 +357,6 @@ public class ProblemaDao implements ProblemaDaoLocal {
 			s.merge(tbProblema);
 			s.flush();
 			tx.commit();
-
 		} catch (RuntimeException e) {
 			if (tx != null)
 				tx.rollback();

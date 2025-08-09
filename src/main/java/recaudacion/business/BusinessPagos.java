@@ -120,6 +120,7 @@ import facturacion.bussiness.AdministrarReciboBusinessLocal;
 import helper.Fecha;
 import helper.Funciones;
 import helper.OrdenaListas;
+import helper.Ses;
 import helper.Utiles_Convert_Entidad_TO;
 import helper.VisanetUtil;
 import mac.business.BussinessSolicitudesLocal;
@@ -404,8 +405,8 @@ public class BusinessPagos implements BusinessPagosLocal {
           getTbRecaudador_CheckOficinaCierre_Pago(s, usuario.getIdUsuario(), Boolean.FALSE);
       estaVencidoReciboColateral(tbReciboColateral, Calendar.getInstance().getTime());
       administrarPagosLocal.validarMontoPagoConCheque(s, pagoRecibo);
-      tx = s.beginTransaction();
-      tx.begin();
+      tx = Ses.beginTransaction(s);
+      
       toReciboPagado = administrarPagosLocal.pagarReciboColateral(s, tbReciboColateral, pagoRecibo,
           tbRecaudador, usuario.getIdUsuario(), null);
       TbSolicitudServicio solicitudServicio = s
@@ -862,10 +863,7 @@ public class BusinessPagos implements BusinessPagosLocal {
 
     try {
       s = Sesion.getSesionComercial();
-      tx = s.beginTransaction();
-      tx.begin();
-      // lista = administrarPagosLocal.buscarConceptos_LiquidacionDiaria(s, fecha, id_provincia,
-      // id_distrito);
+      tx = Ses.beginTransaction(s);
 
       liquidacionDiaria.setFechaLiquidacion(Fecha.getDate(fecha));
       liquidacionDiaria.setHoraLiquidacion(Calendar.getInstance().getTime());
@@ -874,19 +872,6 @@ public class BusinessPagos implements BusinessPagosLocal {
       liquidacionDiaria.setIdUsuario(ud.getUsername());
 
       s.persist(liquidacionDiaria);
-      s.flush();
-
-      // for (rec_TableBeanBinding_DetalleLiquidacion obj : lista) {
-      // TbLiquidacionDiariaDetalle detalle = new TbLiquidacionDiariaDetalle();
-      // detalle.setTbLiquidacionDiariaDetallePK(new
-      // TbLiquidacionDiariaDetallePK(liquidacionDiaria.getIdLiquidacion(),
-      // Long.parseLong(obj.getCodConcepto().trim())));
-      // detalle.setNumCuenta(obj.getNumCuenta());
-      // detalle.setMonto(obj.getImporte());
-      // detalle.setTbLiquidacionDiaria(liquidacionDiaria);
-      // detalle.setTbLiquidacionDiaria(liquidacionDiaria);
-      // s.persist(detalle);
-      // }
       s.flush();
       tx.commit();
     } catch (Exception e) {
@@ -1939,8 +1924,8 @@ public class BusinessPagos implements BusinessPagosLocal {
       TbRecaudacionDiaria tbRecaudacionDiaria =
           getTbRecaudacionDiaria_Pago(s, tbNota, tbRecaudador, pagoRecibo, null);
       SolicitudSeguimiento solicitudUltimoSeguimiento = getTbSolicitudServicio_Pago(s, tbNota);
-      tx = s.beginTransaction();
-      tx.begin();
+      tx = Ses.beginTransaction(s);
+      
       administrarPagosLocal.pagarReciboNota(s, tbNota, tbRecaudacionDiaria, pcc,
           solicitudUltimoSeguimiento);
       /* GENERAR ACCION DE REAPERTURA SI COLATERAL FUE PUESTO EN CONVENIO */
@@ -2015,8 +2000,7 @@ public class BusinessPagos implements BusinessPagosLocal {
     Transaction tx = null;
     s = Sesion.getSesionComercial();
     try {
-      tx = s.beginTransaction();
-      tx.begin();
+      tx = Ses.beginTransaction(s);
       Long numeroAsiento;
       numeroAsiento = administrarPagosLocal.generarNumeroAsientoGeneral(s);
       String dniRecaudador = servicioUsuario.getDniUsuario();
@@ -2092,8 +2076,9 @@ public class BusinessPagos implements BusinessPagosLocal {
           }
         }
       });
-      tx = s.beginTransaction();
-      tx.begin();
+      
+      tx = Ses.beginTransaction(s);
+      
       numeroAsiento = administrarPagosLocal.generarNumeroAsientoGeneral(s);
       TbSuministro suministro = null;
       String dniRecaudador = null;
@@ -4821,8 +4806,8 @@ public class BusinessPagos implements BusinessPagosLocal {
     TbRecaudacionDiaria tbRecaudacionDiaria;
     try {
       s = Sesion.getSesionComercial();
-      tx = s.beginTransaction();
-      tx.begin();
+      tx = Ses.beginTransaction(s);
+      
       recibosPagados =
           tbRecaudacionDiariaFacadeLocal.obtenerRecibosPorTicket(s, pagoRecibo.getIdCorrTicket());
       tbRecaudacionDiaria = !recibosPagados.isEmpty() ? recibosPagados.get(0) : null;
@@ -5182,8 +5167,8 @@ public class BusinessPagos implements BusinessPagosLocal {
           + ", " + recibosPagar.size() + " , " + recibosAplicar.size() + ".");
       if (montoAFavor.compareTo(BigDecimal.ZERO) <= 0 && !recibosPagar.isEmpty()
           && !recibosAplicar.isEmpty()) {
-        tx = s.beginTransaction();
-        tx.begin();
+        tx = Ses.beginTransaction(s);
+        
         String idUsuario = usuario.getIdUsuario();
         Long numAsiento = administrarPagosLocal.generarNumeroAsientoGeneral(s);
         PagoRecibo ticketPago = new PagoRecibo();
@@ -5900,8 +5885,8 @@ public class BusinessPagos implements BusinessPagosLocal {
       s = Sesion.getSesionComercial();
       administrarPagosLocal.validarMontoPagoConCheque(s, pagoRecibo);
       BigDecimal montoCaja = BigDecimal.ZERO;
-      tx = s.beginTransaction();
-      tx.begin();
+      tx = Ses.beginTransaction(s);
+      
       numeroAsiento = administrarPagosLocal.generarNumeroAsientoGeneral(s);
       TbSuministro suministro = null;
       String dniRecaudador = servicioUsuario.getDniUsuario();
@@ -6131,13 +6116,11 @@ public class BusinessPagos implements BusinessPagosLocal {
   public void autorizarPagoEspecialRecibos(
       TbSuministroAutorizacionPagoEspecial tbSuministroAutorizacionPagoEspecial) throws Exception {
     Session s = null;
-    Transaction transaccion = null;
+    Transaction tx = null;
     try {
       s = Sesion.getSesionComercial();
-      transaccion = s.beginTransaction();
-      transaccion.begin();
-      // System.out.println("tbSuministroAutorizacionPagoEspecial: " +
-      // tbSuministroAutorizacionPagoEspecial.toString());
+      tx = Ses.beginTransaction(s);
+      
       s.persist(tbSuministroAutorizacionPagoEspecial);
       s.flush();
       TbSuministro tbSuministro = (TbSuministro) s.get(TbSuministro.class,
@@ -6149,10 +6132,10 @@ public class BusinessPagos implements BusinessPagosLocal {
           tbSuministroAutorizacionPagoEspecial,
           Parametro.IdAnexo_AUTORIZACION_PAGO_ESPECIAL_RECIBOS.getInt());
       s.flush();
-      transaccion.commit();
+      tx.commit();
     } catch (Exception e) {
-      if (transaccion != null) {
-        transaccion.rollback();
+      if (tx != null) {
+        tx.rollback();
       }
       verlog.info("autorizarPagoEspecialRecibos : " + e.getMessage(), e);
       throw e;
@@ -6189,18 +6172,11 @@ public class BusinessPagos implements BusinessPagosLocal {
   @Override
   public void verificarAccesoUsuarioHost() throws Exception {
     Session s = null;
-    Transaction transaccion = null;
+    Transaction tx = null;
     try {
       s = Sesion.getSesionComercial();
-      transaccion = s.beginTransaction();
-      transaccion.begin();
-      // String dniRecaudador = servicioUsuario.getDniUsuario();
-
-      // TbRecaudadr tbRecaudador = (TbRecaudador)
-      // s.createCriteria(TbRecaudador.class).add(Restrictions.eq("tbRecaudadorPK.dniRecaudador",
-      // dniRecaudador)).uniqueResult();
-      // if(tbRecaudador == null) throw new ExceptionComercial("USUARIO NO ES
-      // RECAUDADOR");
+      tx = Ses.beginTransaction(s);
+      
       TbUsuario tbUsuario = servicioUsuario.getUsuario();
       String ipHostPermitido = tbUsuario.getIpHostPermitido();
       String nombreHostPermitido = tbUsuario.getNombreHostPermitido();
@@ -6247,10 +6223,10 @@ public class BusinessPagos implements BusinessPagosLocal {
       }
 
       s.flush();
-      transaccion.commit();
+      tx.commit();
     } catch (Exception e) {
-      if (transaccion != null) {
-        transaccion.rollback();
+      if (tx != null) {
+        tx.rollback();
       }
       throw e;
     } finally {
@@ -6517,8 +6493,8 @@ public class BusinessPagos implements BusinessPagosLocal {
           }
         }
       });
-      tx = s.beginTransaction();
-      tx.begin();
+      
+      tx = Ses.beginTransaction(s);
       numeroAsiento = administrarPagosLocal.generarNumeroAsientoGeneral(s);
       TbSuministro suministro = null;
       Fecha now = new Fecha();
@@ -6896,8 +6872,7 @@ public class BusinessPagos implements BusinessPagosLocal {
     Fecha now = new Fecha();
     Long idCorrTicket;
     try {
-      tx = s.beginTransaction();
-      tx.begin();
+      tx = Ses.beginTransaction(s);
       TbRecaudador recaudador =
           getTbRecaudador_CheckOficinaCierre_Pago(s, dniRecaudador, Boolean.TRUE);
       TbOficinaRecaudacion oficina = recaudador.getTbOficinaRecaudacion();
@@ -7221,7 +7196,7 @@ public class BusinessPagos implements BusinessPagosLocal {
     Session s = null;
     List<TableBeanBinding_Relacion_Comprobantes_Anulacion_Recaudacion> listaComprobantes = null;
     TbRecaudacionDiaria tbRecaudacionDiaria;
-    Transaction transaccion = null;
+    Transaction tx = null;
     try {
       s = Sesion.getSesionComercial();
       tbRecaudacionDiaria =
@@ -7230,8 +7205,8 @@ public class BusinessPagos implements BusinessPagosLocal {
               .orElse(null);
 
       validadRecaudacionDiariaParaAnulacionTicket(tbRecaudacionDiaria);
-      transaccion = s.beginTransaction();
-      transaccion.begin();
+      tx = Ses.beginTransaction(s);
+      
       listaComprobantes = this.administrarPagosLocal.anularPagoTicketRecaudacion(s, nroTicket,
           idUsuarioAnulacion, motivoAnulacion);
       if (tbRecaudacionDiariaAnulacionAutorizada != null) {
@@ -7253,10 +7228,10 @@ public class BusinessPagos implements BusinessPagosLocal {
         s.persist(comportamientoComercial);
         s.flush();
       }
-      transaccion.commit();
+      tx.commit();
     } catch (Exception e) {
-      if (transaccion != null) {
-        transaccion.rollback();
+      if (tx != null) {
+        tx.rollback();
       }
       throw e;
     } finally {
@@ -7270,7 +7245,7 @@ public class BusinessPagos implements BusinessPagosLocal {
       TbRecaudacionDiariaAnulacionAutorizada tbRecaudacionDiariaAnulacionAutorizada)
       throws Exception {
     Session s = null;
-    Transaction transaccion = null;
+    Transaction tx = null;
     try {
       s = Sesion.getSesionComercial();
       TbRecaudacionDiaria tbRecaudacionDiaria;
@@ -7279,8 +7254,8 @@ public class BusinessPagos implements BusinessPagosLocal {
           .setParameter("idCorrTicket", tbRecaudacionDiariaAnulacionAutorizada.getIdCorrTicket())
           .setMaxResults(1).uniqueResultOptional().orElse(null);
       validadRecaudacionDiariaParaAnulacionTicket(tbRecaudacionDiaria);
-      transaccion = s.beginTransaction();
-      transaccion.begin();
+      tx = Ses.beginTransaction(s);
+      
       tbRecaudacionDiariaAnulacionAutorizada
           .setNumInscripcion(tbRecaudacionDiaria.getNumInscripcion());
       s.persist(tbRecaudacionDiariaAnulacionAutorizada);
@@ -7304,10 +7279,10 @@ public class BusinessPagos implements BusinessPagosLocal {
           s.flush();
         }
       }
-      transaccion.commit();
+      tx.commit();
     } catch (Exception e) {
-      if (transaccion != null) {
-        transaccion.rollback();
+      if (tx != null) {
+        tx.rollback();
       }
       throw e;
     } finally {
@@ -7850,7 +7825,7 @@ public class BusinessPagos implements BusinessPagosLocal {
     Session s = null;
     List<TableBeanBinding_Relacion_Comprobantes_Anulacion_Recaudacion> listaComprobantes = null;
     TbRecaudacionDiaria tbRecaudacionDiaria;
-    Transaction transaccion = null;
+    Transaction tx = null;
     try {
       s = Sesion.getSesionComercial();
       tbRecaudacionDiaria =
@@ -7858,8 +7833,8 @@ public class BusinessPagos implements BusinessPagosLocal {
               .setParameter("idCorrTicket", nroTicket).setMaxResults(1).uniqueResultOptional()
               .orElse(null);
       validadRecaudacionDiariaParaAnulacionTicket(tbRecaudacionDiaria);
-      transaccion = s.beginTransaction();
-      transaccion.begin();
+      tx = Ses.beginTransaction(s);
+      
       listaComprobantes = this.administrarPagosLocal.anularPagoTicketRecaudacionNoTRACE(s,
           nroTicket, idUsuarioAnulacion, motivoAnulacion);
       if (tbTransaccionPagoExterna != null) {
@@ -7887,10 +7862,10 @@ public class BusinessPagos implements BusinessPagosLocal {
         s.persist(comportamientoComercial);
         s.flush();
       }
-      transaccion.commit();
+      tx.commit();
     } catch (Exception e) {
-      if (transaccion != null) {
-        transaccion.rollback();
+      if (tx != null) {
+        tx.rollback();
       }
       throw e;
     } finally {
@@ -8361,8 +8336,7 @@ public class BusinessPagos implements BusinessPagosLocal {
           getTbRecaudacionDiaria_NotaPago_WS(s, tbNota, tbRecaudador);
       SolicitudSeguimiento solicitudUltimoSeguimiento =
           getTbSolicitudServicio_RecaudacionNotaPago_WS(s, tbNota, idRecaudadorElectronico);
-      tx = s.beginTransaction();
-      tx.begin();
+      tx = Ses.beginTransaction(s);
       administrarPagosLocal.pagarReciboNota(s, tbNota, tbRecaudacionDiaria, pcc,
           solicitudUltimoSeguimiento);
       /* GENERAR ACCION DE REAPERTURA SI COLATERAL FUE PUESTO EN CONVENIO */
@@ -8491,8 +8465,8 @@ public class BusinessPagos implements BusinessPagosLocal {
       tbReciboColateral.setTbTipoPagoRecibo(new TbTipoPagoRecibo(tipoPagoRecibo));
       Integer idMedioPagoT = Parametro.idMedioPagoT_WEB.getInteger();
       pagoRecibo.setMontoEntregado(tbReciboColateral.getTotalPendiente());
-      tx = s.beginTransaction();
-      tx.begin();
+      tx = Ses.beginTransaction(s);
+      
       TO_ReciboPagado toReciboPagado =
           administrarPagosLocal.pagarReciboColateral(s, tbReciboColateral, pagoRecibo, tbRecaudador,
               tbRecaudador.getTbRecaudadorPK().getDniRecaudador(), idMedioPagoT);
@@ -8570,8 +8544,8 @@ public class BusinessPagos implements BusinessPagosLocal {
       TbRecaudador tbRecaudador =
           getTbRecaudador_CheckOficinaCierre_Pago(s, idRecaudadorElectronico, Boolean.TRUE);
       TbOficinaRecaudacion oficina = tbRecaudador.getTbOficinaRecaudacion();
-      tx = s.beginTransaction();
-      tx.begin();
+      tx = Ses.beginTransaction(s);
+      
       numSolicitud = tbComprobante.getNumSolicitud();
       numeroAsiento = administrarPagosLocal.generarNumeroAsientoGeneral(s);
       Parametro tipoComprobante =

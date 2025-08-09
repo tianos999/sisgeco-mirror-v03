@@ -32,6 +32,7 @@ import exceptions.ExceptionAdministrarResultadoAcciones;
 import exceptions.ExceptionComercial;
 import facturacion.dao.AdministrarReciboDAOLocal;
 import helper.Fecha;
+import helper.Ses;
 import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.Calendar;
@@ -392,8 +393,8 @@ public class ResultadoAccionesBusiness implements ResultadoAccionesBusinessLocal
     try {
       if (acciones != null && !acciones.isEmpty()) {
         s = Sesion.getSesionComercial();
-        tx = s.beginTransaction();
-        tx.begin();
+        tx = Ses.beginTransaction(s);
+        
         int cantidadProcesados = 0;
         boolean realizarOtraOperacion;
         int cantidadAccionesArchivo = acciones.size();

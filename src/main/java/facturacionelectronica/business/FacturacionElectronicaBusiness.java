@@ -29,6 +29,7 @@ import exceptions.ExceptionFactElectronica;
 import facturacionelectronica.dao.FacturacionElectronicaDAO;
 import helper.Fecha;
 import helper.Funciones;
+import helper.Ses;
 import java.io.File;
 import java.math.BigDecimal;
 import java.text.ParseException;
@@ -107,8 +108,8 @@ public class FacturacionElectronicaBusiness {
         boolean esTotalNotaValido;
         try {
             s = Sesion.getSesionComercial();
-            tx = s.beginTransaction();
-            tx.begin();
+            tx = Ses.beginTransaction(s);
+            
             tbComprobantePago = obtenerComprobantePago(datosComprobante, s);
             if (tbComprobantePago.esNota()) {
                 System.out.println("A");

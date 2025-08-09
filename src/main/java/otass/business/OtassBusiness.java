@@ -22,6 +22,7 @@ import org.springframework.web.multipart.MultipartFile;
 import comercial.helper.BASE64DecodedMultipartFile;
 import comercial.helper.Sesion;
 import helper.OrdenaListas;
+import helper.Ses;
 import net.sf.json.JSONArray;
 import otass.dao.OtassDAOLocal;
 import otass.dao.TbProyectoOtassBienesServiciosFacadeLocal;
@@ -115,16 +116,16 @@ public class OtassBusiness implements OtassBusinessLocal {
 
 	public void appOtassTest(Long numInscripcion, String longitud, String latitud, String idPersona,
 			String nombreCompleto, String observacion) throws Exception {
-		Transaction transaction = null;
+		Transaction tx = null;
 		Session s = null;
 		try {
 			s = Sesion.getSesionComercial();
-			transaction = s.beginTransaction();
+			tx = Ses.beginTransaction(s);
 			otassDAOLocal.appOtassTest(s, numInscripcion, longitud, latitud, idPersona, nombreCompleto, observacion);
-			transaction.commit();
+			tx.commit();
 		} catch (Exception e) {
-			if (transaction != null)
-				transaction.rollback();
+			if (tx != null)
+			  tx.rollback();
 			throw e;
 		} finally {
 			Sesion.cerrarSession(s);

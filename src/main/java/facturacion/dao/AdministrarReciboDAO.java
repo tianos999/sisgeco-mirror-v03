@@ -24,6 +24,7 @@ import contabilidad.dao.AdministrarAsientosContabilidadDAO;
 import exceptions.ExceptionAdministrarNota;
 import exceptions.ExceptionComercial;
 import helper.Fecha;
+import helper.Ses;
 import java.math.BigDecimal;
 import java.sql.CallableStatement;
 import java.sql.Connection;
@@ -484,8 +485,8 @@ public class AdministrarReciboDAO implements AdministrarReciboDAOLocal {
       Date now = Calendar.getInstance().getTime();
       String siguienteCodNota = getSiguienteCodNota(s, tbNota);
       tbNota.setNotaCodigo(siguienteCodNota);
-      transaccion = s.beginTransaction();
-      transaccion.begin();
+      transaccion = Ses.beginTransaction(s);
+      
       if (tbNota.getTotalPagoUsuario().compareTo(BigDecimal.ZERO) == 0) {
         Parametro estadoPagoReciboPago =
             Parametro.getEstadoPagoRF(tbReciboFacturacion.getIdEstadoReciboT());
@@ -616,8 +617,8 @@ public class AdministrarReciboDAO implements AdministrarReciboDAOLocal {
       Date now = Calendar.getInstance().getTime();
       String siguienteCodNota = getSiguienteCodNota(s, tbNota);
       tbNota.setNotaCodigo(siguienteCodNota);
-      transaccion = s.beginTransaction();
-      transaccion.begin();
+      transaccion = Ses.beginTransaction(s);
+      
       if (tbNota.getTotalPagoUsuario().compareTo(BigDecimal.ZERO) == 0) {
         tbReciboColateral
             .setIdEstadoReciboT((short) Parametro.IdEstadoPagoRC_PAGO_CREDITO.getInt());
@@ -2188,7 +2189,7 @@ public class AdministrarReciboDAO implements AdministrarReciboDAOLocal {
   @Override
   public String generacionFacturacionSuministro(Session s, final int anio, final int mes,
       final long num_inscripcion, final String usuario_responsable) throws Exception {
-    Transaction tx = s.beginTransaction();
+    Transaction tx = Ses.beginTransaction(s);
     TbPeriodo periodo = periodoFacadeLocal.buscarPeriodo(s, anio, mes, false);
     int consumo_redondeado = 0;
     final String[] cadenaGeneraVolumen = {null};
@@ -2200,7 +2201,6 @@ public class AdministrarReciboDAO implements AdministrarReciboDAOLocal {
     // 1.Dif Lect,2 Prom Cons,3.Cons Asignad,4.Consu Minimo,
     // --------------------------------------------------------
     try {
-      tx.begin();
       verlog.debug("CARGANDO DATOS PREVIOS DE CONSUMOS");
       Query<me_TableBeanBinding_Suministros_para_Consumos> q = s
           .createNamedQuery(

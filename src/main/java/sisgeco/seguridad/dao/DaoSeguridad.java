@@ -1,6 +1,6 @@
 package sisgeco.seguridad.dao;
 
-import config.aop.LogSisgeco;
+import helper.Ses;
 import java.util.List;
 import org.hibernate.Session;
 import org.hibernate.Transaction;
@@ -69,13 +69,11 @@ public class DaoSeguridad implements DaoSeguridadLocal {
   @Override
   public boolean registrarTbSistema(Session s, TbSistema tbSistema) {
 
-    Transaction tx;
-    tx = s.beginTransaction();
+    Transaction tx = Ses.beginTransaction(s);
     boolean graba;
     graba = false;
 
     try {
-      tx.begin();
       s.persist(tbSistema);
       s.flush();
       graba = true;
@@ -145,15 +143,12 @@ public class DaoSeguridad implements DaoSeguridadLocal {
 
   @Override
   public void registrarRol(Session s, TbRoles tbRoles) {
-    Transaction tx;
-    tx = s.beginTransaction();
+    Transaction tx = Ses.beginTransaction(s);
 
     try {
-      tx.begin();
       s.persist(tbRoles);
       s.flush();
       tx.commit();
-
     } catch (Exception e) {
       if (tx != null) {
         tx.rollback();
@@ -190,10 +185,8 @@ public class DaoSeguridad implements DaoSeguridadLocal {
   public TbRolesPredeterminados registrarRolPredeterminado(Session s,
       TbRolesPredeterminados tbRolPredeterminado) {
 
-    Transaction tx;
-    tx = s.beginTransaction();
+    Transaction tx = Ses.beginTransaction(s);
     try {
-      tx.begin();
       s.persist(tbRolPredeterminado);
       s.flush();
       tx.commit();
@@ -224,7 +217,7 @@ public class DaoSeguridad implements DaoSeguridadLocal {
     boolean graba;
     String idUsuario;
     Integer corr = 0;
-    tx = s.beginTransaction();
+    tx = Ses.beginTransaction(s);
     graba = false;
     try {
       corr = s.createQuery("select nextval('secuencia_entidades')", Integer.class)
@@ -235,7 +228,6 @@ public class DaoSeguridad implements DaoSeguridadLocal {
         idUsuario = "E" + Funciones.lpad(idUsuario, '0', 7);
         tbUsuario.setIdUsuario(idUsuario);
       }
-      tx.begin();
       s.persist(tbUsuario);
       s.flush();
       tx.commit();
@@ -340,11 +332,9 @@ public class DaoSeguridad implements DaoSeguridadLocal {
 
   @Override
   public void registrarTbMotivoBloqueo(Session s, TbMotivoBloqueo tbMotivo) {
-    Transaction tx;
-    tx = s.beginTransaction();
+    Transaction tx = Ses.beginTransaction(s);
 
     try {
-      tx.begin();
       s.persist(tbMotivo);
       s.flush();
       tx.commit();

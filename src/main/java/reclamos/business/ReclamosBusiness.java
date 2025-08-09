@@ -104,6 +104,7 @@ import helper.Fecha;
 import helper.Funciones;
 import helper.OrdenaListas;
 import helper.Plantillas;
+import helper.Ses;
 import helper.TextoProcesoReclamo;
 import helper.Utiles_Convert_Entidad_TO;
 import jakarta.persistence.criteria.CriteriaBuilder;
@@ -3408,27 +3409,25 @@ public class ReclamosBusiness implements ReclamosBusinessLocal {
 			TbInformeTecnicoOperacionalEdicionAutorizada tbInformeTecnicoOperacionalAutorizacion,
 			TbInformeTecnicoOperacional tbInformeTecnicoOperacional) throws Exception {
 		Session s = null;
-		Transaction transaccion = null;
+		Transaction tx = null;
 		try {
 			s = Sesion.getSesionComercial();
-			transaccion = s.beginTransaction();
-			transaccion.begin();
+			tx = Ses.beginTransaction(s);
 			s.persist(tbInformeTecnicoOperacionalAutorizacion);
 			s.flush();
 			tbInformeTecnicoOperacional.setIdCorrInformeTecEdicionAutorizada(tbInformeTecnicoOperacionalAutorizacion);
 			s.merge(tbInformeTecnicoOperacional);
 			s.flush();
-			transaccion.commit();
+			tx.commit();
 		} catch (Exception e) {
-			if (transaccion != null) {
-				transaccion.rollback();
+			if (tx != null) {
+			  tx.rollback();
 			}
 			verlog.info("autorizarEdicionInformeTecnico : " + e.getMessage(), e);
 			throw e;
 		} finally {
 			Sesion.cerrarSession(s);
 		}
-		// return objetoNegociacion;
 	}
 
 	// SE FINALIZA POR PLAZO VENCIDO
@@ -3436,19 +3435,19 @@ public class ReclamosBusiness implements ReclamosBusinessLocal {
 	public void finalizarProcesoReclamo(Long numReclamo, Integer diasTrancurridosDesdeUltimaNotificacionResolucion)
 			throws Exception {
 		Session s = null;
-		Transaction transaccion = null;
+		Transaction tx = null;
 		try {
 			s = Sesion.getSesionComercial();
-			transaccion = s.beginTransaction();
-			transaccion.begin();
+			tx = Ses.beginTransaction(s);
+			
 			TbReclamo tbReclamo = (TbReclamo) s.get(TbReclamo.class, numReclamo);
 			tbReclamoFacadeLocal.finalizarProcesoReclamo(s, tbReclamo,
 					Parametro.IdTipoFinalizacionReclamoT_PLAZO_IMPUGNACION_RESOLUCION_VENCIDO, null, null,
 					numReclamo.toString(), false, diasTrancurridosDesdeUltimaNotificacionResolucion, Boolean.FALSE);
-			transaccion.commit();
+			tx.commit();
 		} catch (Exception e) {
-			if (transaccion != null) {
-				transaccion.rollback();
+			if (tx != null) {
+			  tx.rollback();
 			}
 			throw e;
 		} finally {
@@ -3460,17 +3459,16 @@ public class ReclamosBusiness implements ReclamosBusinessLocal {
 	@Override
 	public String finalizarProcesoReclamoAutomatico() throws Exception {
 		Session s = null;
-		Transaction transaccion = null;
+		Transaction tx = null;
 		String resultado = null;
 		try {
 			s = Sesion.getSesionComercial();
-			transaccion = s.beginTransaction();
-			transaccion.begin();
+			tx = Ses.beginTransaction(s);
 			resultado = tbReclamoFacadeLocal.finalizarProcesoReclamoAutomatico(s);
-			transaccion.commit();
+			tx.commit();
 		} catch (Exception e) {
-			if (transaccion != null) {
-				transaccion.rollback();
+			if (tx != null) {
+			  tx.rollback();
 			}
 			throw e;
 		} finally {
@@ -3666,24 +3664,19 @@ public class ReclamosBusiness implements ReclamosBusinessLocal {
 	public TbQueja registrarQueja(ObjetoRegistrarQueja org) throws Exception {
 		Session s = null;
 		TbQueja tbQueja = null;
-		Transaction transaccion = null;
+		Transaction tx = null;
 		try {
 			s = Sesion.getSesionComercial();
-			transaccion = s.beginTransaction();
-			transaccion.begin();
+			tx = Ses.beginTransaction(s);
+			
 			tbQueja = asignarTbQueja(s, org.getPojoQueja());
 			TbQuejaSolicitante tbQuejaSolicitante = obtenerTbQuejaSolicitante(tbQueja, org.getDatoSolicitanteQueja());
-			// List<TbQuejaPruebas> listaQuejaPruebas = obtenerListaTbQuejaPruebas(tbQueja,
-			// org.getRelacionPruebasEntregadas());
 			List<TbQuejaPruebas> listaQuejaPruebas = obtenerListaTbQuejaPruebas(tbQueja,
 					org.getListaDocumentosAdjuntos());
 			Boolean seRegistro = reclamoDaoLocal.registrarQueja(s, tbQueja, tbQuejaSolicitante, listaQuejaPruebas);
 			if (seRegistro && org.getPojoQueja().getIdTipoDocumentoQuejaT().trim()
 					.equals(Parametro.IdTipoDocumentoQuejaT_RECLAMO
-							.getVal()) /*
-										 * && org.getPojoQueja().getIdEstadoProblemaReclamo().trim().equals(Parametro.
-										 * IdEstadoReclamo_ATENDIDO.getVal())
-										 */) {
+							.getVal())) {
 				TbReclamo tbReclamo = tbReclamoFacadeLocal.find(s, org.getPojoQueja().getIdCorrProblemaReclamo());
 				List<TO_ReciboFacturacion> listaRecibosDeReclamo = reconsideracionBusinessLocal
 						.obtenerListaRecibosDeReclamo(tbReclamo);
@@ -3692,8 +3685,6 @@ public class ReclamosBusiness implements ReclamosBusinessLocal {
 				if (listaTbReclamoDetalleRecibos != null) {
 					for (TbReclamoDetalleRecibos temp : listaTbReclamoDetalleRecibos) {
 						TbReciboFacturacion tbReciboFacturacion = temp.getTbReciboFacturacion();
-//                        tbReciboFacturacion.setIdEstadoReciboT((short) Parametro.IdEstadoPagoRF_QUEJA.getInt());
-//                        tbReciboFacturacion.setIdEstadoReciboReclamoT(Parametro.IdEstadoReciboReclamoT_EN_QUEJA_DE_RECLAMO.getInt());
 						tbReciboFacturacion.setFlagEnQueja(Boolean.TRUE);
 						s.merge(tbReciboFacturacion);
 						s.flush();
@@ -3716,13 +3707,11 @@ public class ReclamosBusiness implements ReclamosBusinessLocal {
 						s.flush();
 					}
 				}
-//                if (listaMeses.isEmpty()) verlog.debug("no tiene meses reclamados");
-//                else for (TbQuejaMesesReclamados temp : listaMeses) s.persist(temp);                    
 			}
-			transaccion.commit();
+			tx.commit();
 		} catch (Exception e) {
-			if (transaccion != null) {
-				transaccion.rollback();
+			if (tx != null) {
+			  tx.rollback();
 			}
 			throw e;
 		} finally {
@@ -4025,8 +4014,8 @@ public class ReclamosBusiness implements ReclamosBusinessLocal {
 		TbQueja tbQueja = null;
 		try {
 			s = Sesion.getSesionComercial();
-			tx = s.beginTransaction();
-			tx.begin();
+			tx = Ses.beginTransaction(s);
+			
 			tbQueja = s.createQuery("FROM TbQueja t WHERE t.idCorrQueja=:ddr order by t.idCorrQueja desc", TbQueja.class)
 					.setParameter("ddr", ddr.getNumApelacion())// numero de queja se reutiizo clase
 					.setMaxResults(1).uniqueResult();
@@ -4099,8 +4088,8 @@ public class ReclamosBusiness implements ReclamosBusinessLocal {
 		TbQueja tbQueja = null;
 		try {
 			s = Sesion.getSesionComercial();
-			tx = s.beginTransaction();
-			tx.begin();
+			tx = Ses.beginTransaction(s);
+			
 			// numero de queja se reutiizo clase
 			tbQueja = s.createQuery("FROM TbQueja t WHERE t.idCorrQueja=:ddr order by t.idCorrQueja desc", TbQueja.class)
 					.setParameter("ddr", ddr.getNumReclamo())
@@ -4216,11 +4205,10 @@ public class ReclamosBusiness implements ReclamosBusinessLocal {
 		Session s = null;
 		TbQuejaResolucionSunass tbQuejaResolucionSunass = null;
 		Long idCorrTbQuejaResolucionSunassTmp = null;
-		Transaction transaccion = null;
+		Transaction tx = null;
 		try {
 			s = Sesion.getSesionComercial();
-			transaccion = s.beginTransaction();
-			transaccion.begin();
+			tx = Ses.beginTransaction(s);
 			String anio = r.getAnio();
 			String numero = r.getNumero();
 			tbQuejaResolucionSunass = (TbQuejaResolucionSunass) s
@@ -4329,11 +4317,11 @@ public class ReclamosBusiness implements ReclamosBusinessLocal {
 						Parametro.IdTipoFinalizacionQuejaT_RESOLUCION_SUNASS_NO_FUNDADO, "", numDocumentoFinalizacion,
 						null, Boolean.FALSE);
 			}
-			transaccion.commit();
+			tx.commit();
 		} catch (RuntimeException ex) {
 			verlog.error("registrarQuejaResolucionSunass", ex);
-			if (transaccion != null) {
-				transaccion.rollback();
+			if (tx != null) {
+			  tx.rollback();
 			}
 			throw ex;
 		} finally {

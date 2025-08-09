@@ -23,6 +23,7 @@ import comercial.helper.Parametro;
 import comercial.helper.Sesion;
 import controlmedidores.dao.AdministrarMedidorDAOLocal;
 import exceptions.ExceptionRegistrarAccion;
+import helper.Ses;
 import java.util.ArrayList;
 import java.util.Calendar;
 import java.util.Date;
@@ -223,8 +224,9 @@ public class RegistrarAccionesBusiness implements RegistrarAccionesBusinessLocal
         Boolean flag = null;
         try {
             s = Sesion.getSesionComercial();
-            tx = s.beginTransaction();
-            tx.begin();
+            
+            tx = Ses.beginTransaction(s);
+            
             for (Long idAccion : listaIdAcciones) {
                 TbAccion tbAccion = s.createNamedQuery("TbAccion.findByIdAccion", TbAccion.class)
                     .setParameter("idAccion", idAccion).uniqueResult();
@@ -251,8 +253,8 @@ public class RegistrarAccionesBusiness implements RegistrarAccionesBusinessLocal
         Transaction tx = null;
         try {
             s = Sesion.getSesionComercial();
-            tx = s.beginTransaction();
-            tx.begin();
+            tx = Ses.beginTransaction(s);
+            
             for (Long idAccion : acciones) {
                 TbAccion tbAccion = s.createNamedQuery("TbAccion.findByIdAccion", TbAccion.class)
                     .setParameter("idAccion", idAccion).uniqueResult();
@@ -286,8 +288,8 @@ public class RegistrarAccionesBusiness implements RegistrarAccionesBusinessLocal
         try {
             if (listaSuministros != null && !listaSuministros.isEmpty()) {
                 s = Sesion.getSesionComercial();
-                tx = s.beginTransaction();
-                tx.begin();
+                tx = Ses.beginTransaction(s);
+                
                 TbPeriodo tbPeriodo = this.tbPeriodoFacadeLocal.buscarPeriodoActual(s);
                 int periodoAnioActual = tbPeriodo.getTbPeriodoPK().getIdPeriodoAnio();
                 int periodoMesActual = tbPeriodo.getTbPeriodoPK().getIdPeriodoMes();

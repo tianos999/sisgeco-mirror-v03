@@ -31,6 +31,7 @@ import facturacion.delegate.DelegateFacturacion;
 import helper.Fecha;
 import helper.Funciones;
 import helper.ParseExcel;
+import helper.Ses;
 import helper.SubirFichero;
 import helper.SubirFicheroAvanceLecturas;
 import helper.SubirFicheroAvanceMuestreo;
@@ -1486,8 +1487,7 @@ public class ServicioSubirFicheros {
                     }
                     
                     if(archivoInterpretado != null && !archivoInterpretado.isEmpty()){
-                        tx = s.beginTransaction();
-                        tx.begin();
+                        tx = Ses.beginTransaction(s);
                         s.persist(planillaBanco);
                         tx.commit();
                     }

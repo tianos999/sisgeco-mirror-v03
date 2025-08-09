@@ -47,6 +47,7 @@ import comercial.helper.Parametro;
 import contabilidad.dao.AdministrarAsientosContabilidadDAO;
 import exceptions.ExceptionComercial;
 import helper.Fecha;
+import helper.Ses;
 import jakarta.persistence.criteria.CriteriaBuilder;
 import jakarta.persistence.criteria.CriteriaQuery;
 import jakarta.persistence.criteria.Predicate;
@@ -232,14 +233,14 @@ public class ConvenioDao implements ConvenioDaoLocal {
       TbConvenioDeclaracionJurada02 tbConvenioDeclaracionJurada02,
       TbCuentaCorrienteDetalle corrienteDetalle, TbConvenioDeudaParametrosAutorizados tcdpa,
       List<TbNotaCobranza> listaTbNotaCobranza) throws Exception {
-    Transaction transaccion = null;
+    Transaction tx = null;
+    
     try {
       List<TbConvenioRecibos> listaTbConvenioRecibos =
           (List<TbConvenioRecibos>) tbConvenio.getTbConvenioRecibosCollection();
       TbConveniosSuministro tbConveniosSuministro = tbConvenio.getTbConveniosSuministro();
 
-      transaccion = s.beginTransaction();
-      transaccion.begin();
+      tx = Ses.beginTransaction(s);
       // convenio, conveniosuminstro, conveniosolicitante
       // ,
       s.persist(tbConvenio);
@@ -310,8 +311,6 @@ public class ConvenioDao implements ConvenioDaoLocal {
         }
         for (TbConvenioRecibosCargos tbConvenioRecibosCargos : tbConvenioRecibosCargoses) {
           tbConvenioRecibosCargos.setTbConvenioRecibos(tbConvenioRecibos);
-          // tbConvenioRecibosCargos.getTbConvenioRecibosCargosPK().setIdCorrConvenioDocumentos(tbConvenioRecibos.getIdCorrConvenioDocumentos());
-          // verlog.debug();
           s.persist(tbConvenioRecibosCargos);
 
           s.flush();
@@ -320,19 +319,16 @@ public class ConvenioDao implements ConvenioDaoLocal {
 
       // recibo facturacion o nota
       for (TbReciboFacturacion tbReciboFacturacion : listaTbReciboFacturacion) {
-        // TbNota tbNota1 = tbReciboFacturacion.getTbNota();
-        // if (tbNota1 != null) {
-        // s.merge(tbNota1);
-        // } else {
         s.merge(tbReciboFacturacion);
-        // }
         s.flush();
       }
+      
       /* notas */
       for (TbNota nota : listaTbNota) {
         s.merge(nota);
         s.flush();
       }
+      
       // recibos colaterales
       for (TbReciboColateral tbReciboColateral : listaTbReciboColateral) {
         /*
@@ -383,11 +379,12 @@ public class ConvenioDao implements ConvenioDaoLocal {
         tcdpa.setFlagConvenioGenerado(Boolean.TRUE);
         s.merge(tcdpa);
       }
-      transaccion.commit();
+      
+      tx.commit();
       s.clear();
     } catch (Exception ex) {
-      if (transaccion != null) {
-        transaccion.rollback();
+      if (tx != null) {
+        tx.rollback();
       }
       throw ex;
     }

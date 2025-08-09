@@ -70,6 +70,7 @@ import helper.Fecha;
 import helper.Funciones;
 import helper.ImporteDetalle;
 import helper.ImporteIGVMontoTotal;
+import helper.Ses;
 import helper.Utiles_Convert_Entidad_TO;
 import mac.dao.AdministrarSolicitudesDAOLocal;
 import mac.dao.ValeMACDAOLocal;
@@ -255,8 +256,7 @@ public class VentaAguaBusiness implements VentaAguaBusinessLocal {
 
 			Transaction tx = null;
 			try {
-				tx = s.beginTransaction();
-				tx.begin();
+			    tx = Ses.beginTransaction(s);
 				s.persist(tbCargosSuministro);
 				s.flush();
 				s.merge(tbCompraVales);
@@ -1717,8 +1717,8 @@ public class VentaAguaBusiness implements VentaAguaBusinessLocal {
 		TO_DatosDespachoAgua toDespachoAgua = null;
 		try {
 			s = Sesion.getSesionComercial();
-			tx = s.beginTransaction();
-			tx.begin();
+			tx = Ses.beginTransaction(s);
+			
 			TbPozo tbPozo = tbPozoFacadeLocal.find(s, idCorrPozo);
 			if (tbPozo == null) {
 				throw new ExceptionComercial("NO EXISTE POZO DE AGUA");
@@ -1832,8 +1832,8 @@ public class VentaAguaBusiness implements VentaAguaBusinessLocal {
 		Transaction tx = null;
 		try {
 			s = Sesion.getSesionComercial();
-			tx = s.beginTransaction();
-			tx.begin();
+			tx = Ses.beginTransaction(s);
+			
 			for (long suministro : listSuministros) {
 				List<TbCompraVales> listaTbCompraVales = null;
 				listaTbCompraVales = tbCompraValesFacadeLocal.buscarPorNumInscripcionSinRecuperar(s, suministro);

@@ -34,6 +34,7 @@ import comercial.helper.Parametro;
 import exceptions.ExceptionAdministrarTablas;
 import exceptions.ExceptionComercial;
 import helper.Fecha;
+import helper.Ses;
 import helper.VisanetUtil;
 import java.io.BufferedReader;
 import java.io.BufferedWriter;
@@ -361,8 +362,8 @@ public class AdministrarTablasDAO implements AdministrarTablasDAOLocal {
     boolean ban = false;
     try {
 
-      transaccion = s.beginTransaction();
-      transaccion.begin();
+       transaccion = Ses.beginTransaction(s);
+      
       if (!isNuevo) {
         TbAmbitoTarifario tbAmbitoTarifario = (TbAmbitoTarifario) s.get(TbAmbitoTarifario.class,
             (Serializable) to_AmbitoTarifario.getIdAmbitoTarifario());
@@ -407,8 +408,8 @@ public class AdministrarTablasDAO implements AdministrarTablasDAOLocal {
       List<TO_AmbitoTarifarioCategoriaVolumenesAsignados> listVolumenAsignados, int volumenMinimo)
       throws RuntimeException {
     try {
-      transaccion = s.beginTransaction();
-      transaccion.begin();
+      transaccion = Ses.beginTransaction(s);
+      
       s.merge(tbAmbitoTarifarioCategoria);
       TbAmbitoTarifarioCategoriaVolumenMinimo tbAmbitoTarifarioCategoriaVolumenMinimo =
           tbAmbitoTarifarioCategoria.getTbAmbitoTarifarioCategoriaVolumenMinimo();
@@ -447,8 +448,8 @@ public class AdministrarTablasDAO implements AdministrarTablasDAOLocal {
       List<TO_AmbitoTarifarioCategoriaVolumenesAsignados> listVolumenAsignados, int volumenMinimo)
       throws RuntimeException {
     try {
-      transaccion = s.beginTransaction();
-      transaccion.begin();
+      transaccion = Ses.beginTransaction(s);
+      
       TbAmbitoTarifario tbAmbitoTarifario = (TbAmbitoTarifario) s.get(TbAmbitoTarifario.class,
           (Serializable) to_AmbitoTarifarioCategoria.getIdAmbitoTarifario());
       if (tbAmbitoTarifario == null) {
@@ -737,8 +738,8 @@ public class AdministrarTablasDAO implements AdministrarTablasDAOLocal {
       throws Exception {
     boolean ban = false;
     try {
-      transaccion = s.beginTransaction();
-      transaccion.begin();
+      transaccion = Ses.beginTransaction(s);
+      
       TbAmbitoTarifarioCategoria tbAmbitoTarifarioCategoria = (TbAmbitoTarifarioCategoria) s
           .get(TbAmbitoTarifarioCategoria.class, (Serializable) idAmbitoTarifarioCategoria);
 
@@ -747,12 +748,10 @@ public class AdministrarTablasDAO implements AdministrarTablasDAOLocal {
             "CATEGOR&Iacute;A DE &Aacute;MBITO TARIFARIO NO ENCONTRADO");
       }
 
-      String hql =
-          """
-              from TbAmbitoTarifarioTarifa tbAmbitoTarifarioTarifa
-              where tbAmbitoTarifarioTarifa.tbAmbitoTarifarioCategoria.ambitoTarifarioCategoria = :tbAmbitoTarifarioCategoria.ambitoTarifarioCategoria
-              order by tbAmbitoTarifarioTarifa.idCorrAmbitoTarifarioTarifa ASC
-              """;
+      String hql = """
+        from TbAmbitoTarifarioTarifa tbAmbitoTarifarioTarifa
+        where tbAmbitoTarifarioTarifa.tbAmbitoTarifarioCategoria.ambitoTarifarioCategoria = :tbAmbitoTarifarioCategoria.ambitoTarifarioCategoria
+        order by tbAmbitoTarifarioTarifa.idCorrAmbitoTarifarioTarifa ASC""";
 
       List<TbAmbitoTarifarioTarifa> listTbAmbitoTarifarioTarifa =
           s.createQuery(hql, TbAmbitoTarifarioTarifa.class)
@@ -791,8 +790,7 @@ public class AdministrarTablasDAO implements AdministrarTablasDAOLocal {
       if (tbAmbitoTarifario == null) {
         throw new ExceptionAdministrarTablas("&Aacute;MBITO TARIFARIO NO ENCONTRADO");
       }
-      transaccion = s.beginTransaction();
-      transaccion.begin();
+      transaccion = Ses.beginTransaction(s);
       tbDistritoAmbitoTarifario.setIdAmbitoTarifario(tbAmbitoTarifario);
       tbDistritoAmbitoTarifario.setTbDistrito(
           new TbDistrito(tbDistritoAmbitoTarifario.getTbDistritoAmbitoTarifarioPK()));
@@ -856,16 +854,13 @@ public class AdministrarTablasDAO implements AdministrarTablasDAOLocal {
       long nuevoidAmbitoTarifario, long idAmbitoTarifario, String descripcion) throws Exception {
     boolean ban = false;
     try {
-      transaccion = s.beginTransaction();
-      transaccion.begin();
+      transaccion = Ses.beginTransaction(s);
 
-      String hql =
-          """
-              from TbDistritoAmbitoTarifario tbDistritoAmbitoTarifario
-              inner join fetch tbDistritoAmbitoTarifario.idAmbitoTarifario
-              where tbDistritoAmbitoTarifario.tbDistritoAmbitoTarifarioPK.idProvincia = :tbDistritoAmbitoTarifarioPK.idProvincia
-              and tbDistritoAmbitoTarifario.tbDistritoAmbitoTarifarioPK.idDistrito = :tbDistritoAmbitoTarifarioPK.idDistrito
-              """;
+      String hql = """
+        from TbDistritoAmbitoTarifario tbDistritoAmbitoTarifario
+        inner join fetch tbDistritoAmbitoTarifario.idAmbitoTarifario
+        where tbDistritoAmbitoTarifario.tbDistritoAmbitoTarifarioPK.idProvincia = :tbDistritoAmbitoTarifarioPK.idProvincia
+        and tbDistritoAmbitoTarifario.tbDistritoAmbitoTarifarioPK.idDistrito = :tbDistritoAmbitoTarifarioPK.idDistrito""";
 
       TbDistritoAmbitoTarifario tbDistritoAmbitoTarifario =
           (TbDistritoAmbitoTarifario) s.createQuery(hql, TbDistritoAmbitoTarifario.class)

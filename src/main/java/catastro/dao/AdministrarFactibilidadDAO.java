@@ -16,6 +16,7 @@ import comercial.entity.TbSolicitudDatosComplementarios;
 import comercial.entity.TbSolicitudDatosComplementariosPK;
 import comercial.entity.TbSolicitudServicioTipoUso;
 import helper.PropiedadesSistema;
+import helper.Ses;
 import java.util.List;
 import org.hibernate.HibernateException;
 import org.hibernate.Session;
@@ -63,8 +64,8 @@ public class AdministrarFactibilidadDAO implements AdministrarFactibilidadDAOLoc
         objetoRegistrarFactibilidad.getTbFactibilidadDatosTecnicos();
     TbFactibilidadCroquis tbFactibilidadCroquis =
         objetoRegistrarFactibilidad.getTbFactibilidadCroquis();
-    Transaction tx = s.beginTransaction();
-    tx.begin();
+    Transaction tx = Ses.beginTransaction(s);
+    
     try {
       s.persist(factibilidad);
       if (!factibilidadMats.isEmpty()) {
@@ -253,8 +254,7 @@ public class AdministrarFactibilidadDAO implements AdministrarFactibilidadDAOLoc
     Boolean bandera = null;
     Transaction transaccion = null;
     try {
-      transaccion = s.beginTransaction();
-      transaccion.begin();
+      transaccion = Ses.beginTransaction(s);
 
       String username = SecurityContextHolder.getContext().getAuthentication() != null
           ? ((UserDetails) SecurityContextHolder.getContext().getAuthentication().getPrincipal())

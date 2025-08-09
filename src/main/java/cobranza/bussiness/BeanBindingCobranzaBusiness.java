@@ -11,6 +11,7 @@ import comercial.helper.Sesion;
 import exceptions.ExceptionComercial;
 import helper.Fecha;
 import helper.Funciones;
+import helper.Ses;
 import java.math.BigDecimal;
 import java.math.BigInteger;
 import java.util.ArrayList;
@@ -178,8 +179,8 @@ public class BeanBindingCobranzaBusiness implements BeanBindingCobranzaBusinessL
     try {
       s = Sesion.getSesionComercial();
       if (datosRegistroChequeTransferencia != null) {
-        tx = s.beginTransaction();
-        tx.begin();
+        tx = Ses.beginTransaction(s);
+        
         tbBancoEmpresa = tbBancoEmpresaFacadeLocal.find(s,
             datosRegistroChequeTransferencia.getIdBanco());
         if (tbBancoEmpresa == null) {

@@ -11,6 +11,7 @@ import comercial.entity.TbPeriodoEstadoDistritoPK;
 import comercial.entity.TbPeriodoPK;
 import exceptions.ExceptionCronogramaFacturacion;
 import helper.OrdenaListas;
+import helper.Ses;
 import java.math.BigDecimal;
 import java.util.List;
 import org.hibernate.Session;
@@ -62,8 +63,7 @@ public class ProgramaFacturacionDAO implements ProgramaFacturacionDAOLocal {
         if (temp != null) {
             throw new ExceptionCronogramaFacturacion("CRONOGRAMA FACTURACION YA SE ENCUENTRA REGISTRADO", ExceptionCronogramaFacturacion.Error.CRONOGRAMA_YA_EXISTE);
         } else {
-            Transaction tx = s.beginTransaction();
-            tx.begin();
+            Transaction tx = Ses.beginTransaction(s);
             s.persist(tbCronogramaFacturacion);
             tx.commit();
         }

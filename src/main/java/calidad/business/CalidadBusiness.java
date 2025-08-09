@@ -15,6 +15,7 @@ import comercial.helper.Parametro;
 import comercial.helper.Sesion;
 import exceptions.ExceptionComercial;
 import helper.Fecha;
+import helper.Ses;
 import java.text.SimpleDateFormat;
 import java.util.Calendar;
 import java.util.Date;
@@ -58,8 +59,8 @@ public class CalidadBusiness {
     Transaction tx = null;
     try {
       s = Sesion.getSesionComercial();
-      tx = s.beginTransaction();
-      tx.begin();
+      tx = Ses.beginTransaction(s);
+      
       TbDistrito tbDistrito = servicioListas.buscarDistrito(tbSuministro.getIdProvincia(),
           tbSuministro.getIdDistrito());
       Integer idZonal = Integer.parseInt(tbDistrito.getIdCorrZonal().toString());
@@ -177,8 +178,8 @@ public class CalidadBusiness {
     Transaction tx = null;
     try {
       s = Sesion.getSesionComercial();
-      tx = s.beginTransaction();
-      tx.begin();
+      tx = Ses.beginTransaction(s);
+      
       //obtenemos idZonal e idLocalidad
       TbDistrito tbDistrito = servicioListas.buscarDistrito(idProvincia.intValue(),
           idDistrito.intValue());

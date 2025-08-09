@@ -88,6 +88,7 @@ import facturacion.dao.AdministrarReciboDAOLocal;
 import helper.Fecha;
 import helper.Funciones;
 import helper.OrdenaListas;
+import helper.Ses;
 import helper.Utiles_Convert_Entidad_TO;
 
 import java.io.File;
@@ -1124,8 +1125,8 @@ public class AdministrarReciboBusiness implements AdministrarReciboBusinessLocal
               montoRedondeo = BigDecimal.ZERO;
               idCorrTicket = null;
               recAux = null;
-              tx = s.beginTransaction();
-              tx.begin();
+              tx = Ses.beginTransaction(s);
+              
               for (TO_PagoReciboEntidadFinanciera pagoRecibo : recSum) {
                 TbReciboFacturacion tbReciboFacturacion = s
                     .createNamedQuery("TbReciboFacturacion.findByIdCorrRecfac", TbReciboFacturacion.class)
@@ -1357,8 +1358,8 @@ public class AdministrarReciboBusiness implements AdministrarReciboBusinessLocal
             List<TO_PagoReciboEntidadFinanciera> recSum =
                 getRecibosPagarBcoXSuministro(bcoDet.getNumInscripcion(), listRecibos);
             if (!recSum.isEmpty()) {
-              tx = s.beginTransaction();
-              tx.begin();
+              tx = Ses.beginTransaction(s);
+              
               monto = BigDecimal.ZERO;
               for (TO_PagoReciboEntidadFinanciera pagoRecibo : recSum) {
                 Parametro tipoDocumentoPago = Parametro
@@ -1488,8 +1489,8 @@ public class AdministrarReciboBusiness implements AdministrarReciboBusinessLocal
         for (TbPlanillaBancosDetalle bcoDet : detallesBco) {
           if (!bcoDet.getFlagProcesadoCompleto()
               && bcoDet.getMontoActual().compareTo(BigDecimal.ZERO) > 0) {
-            tx = s.beginTransaction();
-            tx.begin();
+            tx = Ses.beginTransaction(s);
+            
             tbSuministro = s.createNamedQuery("TbSuministro.findByNumInscripcion", TbSuministro.class)
                 .setParameter("numInscripcion", bcoDet.getNumInscripcion()).uniqueResult();
             List<TO_PagoReciboEntidadFinanciera> recSum =
@@ -1621,8 +1622,8 @@ public class AdministrarReciboBusiness implements AdministrarReciboBusinessLocal
     TO_ReciboPagado toReciboPagado = null;
     try {
       s = Sesion.getSesionComercial();
-      tx = s.beginTransaction();
-      tx.begin();
+      tx = Ses.beginTransaction(s);
+      
       codigoRecibo = Funciones.getCodigosRecibo(pagoRecibo.getCodigoRecibo());
       verificarCodigoRecibo(codigoRecibo[3]);
       TbRecaudador tbRecaudador = getTbRecaudador_VerificarDisponilidadCajayOficina(s);
@@ -2982,8 +2983,8 @@ public class AdministrarReciboBusiness implements AdministrarReciboBusinessLocal
     int cantNotasCredito = 0, cantNotasDebito = 0, cantNotasCobranza = 0;
     try {
       s = Sesion.getSesionConsultasComercial();
-      tx = s.beginTransaction();
-      tx.begin();
+      tx = Ses.beginTransaction(s);
+      
       TbSolicitudAplicacion tbSolicitudAplicacion =
           (TbSolicitudAplicacion) s.get(TbSolicitudAplicacion.class, numSolicitudAplicacion);
       if (tbSolicitudAplicacion == null)
@@ -3142,8 +3143,8 @@ public class AdministrarReciboBusiness implements AdministrarReciboBusinessLocal
     int cantNotasCredito = 0, cantNotasDebito = 0, cantNotasCobranza = 0;
     try {
       s = Sesion.getSesionConsultasComercial();
-      tx = s.beginTransaction();
-      tx.begin();
+      tx = Ses.beginTransaction(s);
+      
       TbQueja tbQueja = (TbQueja) s.get(TbQueja.class, numQueja);
       if (tbQueja == null)
         throw new ExceptionComercial("QUEJA NO EXISTE");
@@ -3302,8 +3303,8 @@ public class AdministrarReciboBusiness implements AdministrarReciboBusinessLocal
     int cantNotasCredito = 0, cantNotasDebito = 0, cantNotasCobranza = 0;
     try {
       s = Sesion.getSesionConsultasComercial();
-      tx = s.beginTransaction();
-      tx.begin();
+      tx = Ses.beginTransaction(s);
+      
       TbRecursoReconsideracion tbRecursoReconsideracion = (TbRecursoReconsideracion) s
           .get(TbRecursoReconsideracion.class, numRecursoReconsideracion);
       if (tbRecursoReconsideracion == null)
@@ -3475,8 +3476,7 @@ public class AdministrarReciboBusiness implements AdministrarReciboBusinessLocal
     int cantNotasCredito = 0, cantNotasDebito = 0, cantNotasCobranza = 0;
     try {
       s = Sesion.getSesionConsultasComercial();
-      tx = s.beginTransaction();
-      tx.begin();
+      tx = Ses.beginTransaction(s);
       TbReclamo tbReclamo = (TbReclamo) s.get(TbReclamo.class, numReclamo);
       TbSuministro suministro = tbReclamo.getTbSuministro();
       if (suministro == null)
@@ -4326,8 +4326,7 @@ public class AdministrarReciboBusiness implements AdministrarReciboBusinessLocal
       }
     }
     if (fCompletado) {
-      tx = s.beginTransaction();
-      tx.begin();
+      tx = Ses.beginTransaction(s);
       planillaBco.setFlagProcesadoCompleto(fCompletado);
       s.merge(planillaBco);
       tx.commit();
@@ -5025,8 +5024,7 @@ public class AdministrarReciboBusiness implements AdministrarReciboBusinessLocal
         throw new ExceptionComercial("NO SE ENCONTRARON RECIBOS PENDIENTES PARA ENVIAR");
       }
       for (SuministroParaEnvioReciboDigital suministroParaEnvioReciboDigital : listaSuministroParaEnvioReciboDigital) {
-        tx = s.beginTransaction();
-        tx.begin();
+        tx = Ses.beginTransaction(s);
         Long idReciboFacturacion = suministroParaEnvioReciboDigital.getIdReciboFacturacion();
         Long idSuministroReciboDigital =
             suministroParaEnvioReciboDigital.getIdSuministroReciboDigital();
@@ -5450,8 +5448,7 @@ public class AdministrarReciboBusiness implements AdministrarReciboBusinessLocal
       if (tbReciboFacturacionEntregadoExistente != null) {
         throw new ExceptionComercial("RECIBO DE FACTURACIÓN YA HA SIDO ENTREGADO");
       }
-      tx = s.beginTransaction();
-      tx.begin();
+      tx = Ses.beginTransaction(s);
       TbReciboFacturacionEntregado tbReciboFacturacionEntregado =
           new TbReciboFacturacionEntregado();
       tbReciboFacturacionEntregado.setTbReciboFacturacion(tbReciboFacturacion);

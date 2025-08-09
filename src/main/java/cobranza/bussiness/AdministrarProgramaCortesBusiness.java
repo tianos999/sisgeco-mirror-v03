@@ -29,6 +29,7 @@ import exceptions.ExceptionSuministroProgramaCortesArchivo;
 import exceptions.ExceptionSuministroProgramaCortesArchivo.ErrorAvanceSuministroProgramaCortesArchivo;
 import exceptions.ExceptionUsuario;
 import helper.Fecha;
+import helper.Ses;
 import helper.Utiles_Convert_Entidad_TO;
 import java.math.BigDecimal;
 import java.math.BigInteger;
@@ -582,8 +583,8 @@ public class AdministrarProgramaCortesBusiness implements AdministrarProgramaCor
           numInscripcion);
       verificarSuministro(tbSuministro);
       validarSuministroPrincipalActCorFact(tbSuministro);
-      tx = s.beginTransaction();
-      tx.begin();
+      tx = Ses.beginTransaction(s);
+      
       tbSuministro.setFlagFacturacion(!flagFacturacionActual);
       s.merge(tbSuministro);
       s.flush();

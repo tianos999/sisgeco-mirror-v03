@@ -13,6 +13,7 @@ import comercial.entity.TbRecursoApelacionPruebas;
 import comercial.entity.TbRecursoApelacionSolicitante;
 import comercial.entity.TbSeguimientoRecursoApelacion;
 import comercial.helper.Parametro;
+import helper.Ses;
 import java.util.List;
 import org.hibernate.HibernateException;
 import org.hibernate.Session;
@@ -102,8 +103,7 @@ public class TbRecursoApelacionFacade extends AbstractFacade<TbRecursoApelacion>
 
     @Override
     public void derivarRecursoApelacion(Session s, TbSeguimientoRecursoApelacion tbSeguimientoRecursoApelacion) {
-        Transaction tx = s.beginTransaction();
-        tx.begin();
+        Transaction tx = Ses.beginTransaction(s);
         try {
             s.persist(tbSeguimientoRecursoApelacion);
             TbRecursoApelacion tbRecursoApelacion = tbSeguimientoRecursoApelacion.getTbRecursoApelacion();

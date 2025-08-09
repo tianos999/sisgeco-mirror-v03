@@ -3,6 +3,7 @@ package sisgeco.seguridad.bussiness;
 import comercial.entity.TbNotificacionSisgeco;
 import comercial.helper.Sesion;
 import helper.Funciones;
+import helper.Ses;
 import java.util.ArrayList;
 import java.util.Calendar;
 import java.util.Date;
@@ -599,8 +600,8 @@ public class BussinessSeguridad implements BussinessSeguridadLocal {
       }
       rolesAnt = daoStmasLocal.buscarTbDetalleUsuarioRol(s, idUsuario);
 
-      tx = s.beginTransaction();
-      tx.begin();
+      tx = Ses.beginTransaction(s);
+      
       for (TbDetalleUsuarioRol rolAnt : rolesAnt) {
         daoStmasLocal.eliminarDetalleUsuarioRol(s, rolAnt);
       }
@@ -662,10 +663,9 @@ public class BussinessSeguridad implements BussinessSeguridadLocal {
     Transaction tx = null;
     try {
       s = Sesion.getSesionSisgecoSeguridad();
-      tx = s.beginTransaction();
+      tx = Ses.beginTransaction(s);
       Integer numRolPredeterminado = objetoRolPredeterminado.getTbRolPredeterminado()
           .getNumRolPredeterminado();
-      tx.begin();
       daoStmasLocal.eliminaRolesRolPredeterminado(s, numRolPredeterminado);
       daoStmasLocal.actualizaRolPredeterminado(s, objetoRolPredeterminado);
       tx.commit();
@@ -805,7 +805,6 @@ public class BussinessSeguridad implements BussinessSeguridadLocal {
       s = Sesion.getSesionSisgecoSeguridad();
       tx = s.beginTransaction();
       s.persist(tbSolicitudesCambioContrasena);
-//            s.merge(idUsuario);
       tx.commit();
       rpta = true;
     } catch (Exception e) {

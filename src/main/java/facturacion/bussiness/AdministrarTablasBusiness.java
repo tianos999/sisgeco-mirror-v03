@@ -37,6 +37,7 @@ import facturacion.dao.AdministrarTablasDAOLocal;
 import helper.Fecha;
 import helper.Funciones;
 import helper.OrdenaListas;
+import helper.Ses;
 import helper.Utiles_Convert_Entidad_TO;
 import java.io.InputStream;
 import java.math.BigDecimal;
@@ -1328,8 +1329,8 @@ public class AdministrarTablasBusiness implements AdministrarTablasBusinessLocal
     int dia = fechaEnSISGECO.getDiaMes();
     try {
       s = Sesion.getSesionComercial();
-      tx = s.beginTransaction();
-      tx.begin();
+      tx = Ses.beginTransaction(s);
+      
       Date now = Calendar.getInstance().getTime();
       tbSuministro = s.createNamedQuery("TbSuministro.findByNumInscripcion", TbSuministro.class)
           .setParameter("numInscripcion", suministro)
@@ -1894,8 +1895,8 @@ public class AdministrarTablasBusiness implements AdministrarTablasBusinessLocal
     Session s = null;
     try {
       s = Sesion.getSesionComercial();
-      transaction = s.beginTransaction();
-      transaction.begin();
+      transaction = Ses.beginTransaction(s);
+      
       verificarPeriodoCerrado(s, idPeriodoMes, idPeriodoAnio);
       verificarExistenciaDesabastecimientosPorPeriodoProvincia(s, idPeriodoMes, idPeriodoAnio,
           idProvincia);
@@ -1951,8 +1952,8 @@ public class AdministrarTablasBusiness implements AdministrarTablasBusinessLocal
     Session s = null;
     try {
       s = Sesion.getSesionComercial();
-      transaction = s.beginTransaction();
-      transaction.begin();
+      transaction = Ses.beginTransaction(s);
+      
       verificarPeriodoCerrado(s, idPeriodoMes, idPeriodoAnio);
       verificarExistenciaDesabastecimientosPorPeriodoProvincia(s, idPeriodoMes, idPeriodoAnio,
           idProvincia);
@@ -2067,8 +2068,8 @@ public class AdministrarTablasBusiness implements AdministrarTablasBusinessLocal
     Session s = null;
     try {
       s = Sesion.getSesionComercial();
-      transaction = s.beginTransaction();
-      transaction.begin();
+      transaction = Ses.beginTransaction(s);
+      
       verificarPeriodoCerrado(s, idPeriodoMes, idPeriodoAnio);
       verificarExistenciaDesabastecimientosPorPeriodoProvincia(s, idPeriodoMes, idPeriodoAnio,
           idProvincia);

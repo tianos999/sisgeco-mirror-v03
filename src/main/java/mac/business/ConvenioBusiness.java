@@ -96,6 +96,7 @@ import helper.Funciones;
 import helper.ImporteDetalle;
 import helper.ImporteIGVMontoTotal;
 import helper.OrdenaListas;
+import helper.Ses;
 import helper.Utiles_Convert_Entidad_TO;
 import helper.Utiles_Varios;
 import jakarta.persistence.criteria.CriteriaBuilder;
@@ -1462,8 +1463,8 @@ public class ConvenioBusiness implements ConvenioBusinessLocal {
 		TbConvenio tbConvenio = null;
 		try {
 			s = Sesion.getSesionComercial();
-			tx = s.beginTransaction();
-			tx.begin();
+			tx = Ses.beginTransaction(s);
+			
 			tbSuministro = administrarSuministroDAOLocal.buscarSuministro_L(s, orc.getNumInscripcion());
 			usuario = servicioUsuario.getUsuario();
 			verificarSuministroPuedeRefinanciar(s, tbSuministro);
@@ -2185,12 +2186,12 @@ public class ConvenioBusiness implements ConvenioBusinessLocal {
 								// anulacion del convenios
 		boolean todosConveniosAnulados = false;
 		Session s = null;
-		Transaction transaccion = null;
+		Transaction tx = null;
 		Boolean tienePagosConvenio;
 		try {
 			s = Sesion.getSesionComercial();
-			transaccion = s.beginTransaction();
-			transaccion.begin();
+			tx = Ses.beginTransaction(s);
+			
 			for (Long idCorrConvenio : listaConveniosAnular) {
 				TbConvenio tbConvenio = s.createNamedQuery("TbConvenio.findByIdCorrConvenios", TbConvenio.class)
 						.setParameter("idCorrConvenios", idCorrConvenio).getSingleResult();
@@ -2263,11 +2264,12 @@ public class ConvenioBusiness implements ConvenioBusinessLocal {
 				s.flush();
 
 			}
-			transaccion.commit();
+			
+			tx.commit();
 			todosConveniosAnulados = true;
 		} catch (Exception e) {
-			if (transaccion != null) {
-				transaccion.rollback();
+			if (tx != null) {
+			  tx.rollback();
 			}
 			throw e;
 		} finally {
@@ -2565,11 +2567,11 @@ public class ConvenioBusiness implements ConvenioBusinessLocal {
 		Session s = null;
 		TbRecursoApelacionResolucionSunass tbRecursoApelacionResolucionSunass = null;
 		Long idCorrTbRecursoApelacionResolucionSunassTmp = null;
-		Transaction transaccion = null;
+		Transaction tx = null;
 		try {
 			s = Sesion.getSesionComercial();
-			transaccion = s.beginTransaction();
-			transaccion.begin();
+			tx = Ses.beginTransaction(s);
+			
 			String anio = r.getAnio();
 			String numero = r.getNumero();
 			tbRecursoApelacionResolucionSunass = s
@@ -2646,12 +2648,12 @@ public class ConvenioBusiness implements ConvenioBusinessLocal {
 						Parametro.IdTipoFinalizacionReclamoT_RESOLUCION_SUNASS_NO_FUNDADO, null, "",
 						numDocumentoFinalizacion, r.getReingreso(), null, Boolean.FALSE);
 			}
-			transaccion.commit();
+			tx.commit();
 
 		} catch (Exception ex) {
 			verlog.error("registrarRecursoApelacionResolucionSunass", ex);
-			if (transaccion != null)
-				transaccion.rollback();
+			if (tx != null)
+			  tx.rollback();
 			throw ex;
 		} finally {
 			Sesion.cerrarSession(s);
@@ -2688,16 +2690,16 @@ public class ConvenioBusiness implements ConvenioBusinessLocal {
 
 	@Override
 	public boolean eliminarCarteraDetalle(TbCarteraDetalle tbCarteraDetalle) throws Exception {
-		Transaction transaccion = null;
+		Transaction tx = null;
 		boolean rpta = false;
 		Session s = null;
 		try {
 			s = Sesion.getSesionComercial();
-			transaccion = s.beginTransaction();
-			transaccion.begin();
+			tx = Ses.beginTransaction(s);
+			
 			s.delete(tbCarteraDetalle);
 			s.flush();
-			transaccion.commit();
+			tx.commit();
 			rpta = true;
 		} catch (Exception e) {
 			throw e;
@@ -4038,11 +4040,11 @@ public class ConvenioBusiness implements ConvenioBusinessLocal {
 	@Override
 	public void guardarSuspensionDeConvenio(TbConvenioSuspendido tbConvenioAplazado) throws Exception {
 		Session s = null;
-		Transaction transaccion = null;
+		Transaction tx = null;
+		
 		try {
 			s = Sesion.getSesionComercial();
-			transaccion = s.beginTransaction();
-			transaccion.begin();
+			tx = Ses.beginTransaction(s);
 
 			CriteriaBuilder cb = s.getCriteriaBuilder();
 			CriteriaQuery<TbConvenio> cq = cb.createQuery(TbConvenio.class);
@@ -4073,10 +4075,10 @@ public class ConvenioBusiness implements ConvenioBusinessLocal {
 			s.persist(comportamientoComercial);
 			s.flush();
 
-			transaccion.commit();
+			tx.commit();
 		} catch (Exception e) {
-			if (transaccion != null) {
-				transaccion.rollback();
+			if (tx != null) {
+			  tx.rollback();
 			}
 			throw e;
 		} finally {
@@ -4828,8 +4830,8 @@ public class ConvenioBusiness implements ConvenioBusinessLocal {
 			s = Sesion.getSesionComercial();
 			Integer numSistemaEPS = Parametro.codSistemaEPS_SISGECO.getInt();
 			validandoEstadoSistemaEPS(s, numSistemaEPS);
-			tx = s.beginTransaction();
-			tx.begin();
+			tx = Ses.beginTransaction(s);
+			
 			tbSuministro = administrarSuministroDAOLocal.buscarSuministro_L(s, orc.getNumInscripcion());
 			if (tbSuministro == null) {
 				throw new ExceptionComercial("SUMINISTRO NO ENCONTRADO");
@@ -5519,8 +5521,8 @@ public class ConvenioBusiness implements ConvenioBusinessLocal {
 		TbUsuario usuario;
 		try {
 			s = Sesion.getSesionComercial();
-			tx = s.beginTransaction();
-			tx.begin();
+			tx = Ses.beginTransaction(s);
+			
 			tbSuministro = administrarSuministroDAOLocal.buscarSuministro_L(s, orc.getNumInscripcion());
 			usuario = servicioUsuario.getUsuario();
 			boolean isSuministroSubsidiadoOrCategoriaSocial = Boolean.TRUE;

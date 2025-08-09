@@ -20,6 +20,7 @@ import exceptions.ExceptionAdministrarPredio;
 import exceptions.ExceptionComercial;
 import helper.Fecha;
 import helper.PropiedadesSistema;
+import helper.Ses;
 import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.Calendar;
@@ -83,8 +84,8 @@ public class AdministrarPredioDAO implements AdministrarPredioDAOLocal {
               .getUsername()
           : "TestPrueba";
 
-      tx = s.beginTransaction();
-      tx.begin();
+      tx = Ses.beginTransaction(s);
+      
       TablaTemporal tablaTemporal =
           s.createNamedQuery("TablaTemporal.CreaTablaTemp", TablaTemporal.class)
               .setParameter("username", var01)
@@ -132,8 +133,7 @@ public class AdministrarPredioDAO implements AdministrarPredioDAOLocal {
   @Override
   public Long registrarPredioSinComplementario(Session s, TbPredio tbPredio,
       TbPredioDireccion tbPredioDireccion, TbPredioTitular tbPredioTitular) throws Exception {
-    Transaction tx = s.beginTransaction();
-    tx.begin();
+    Transaction tx = Ses.beginTransaction(s);
     Long numPredio = null;
     try {
       
@@ -179,8 +179,7 @@ public class AdministrarPredioDAO implements AdministrarPredioDAOLocal {
   @Override
   public Long actualizarPredioSinComplementario(Session s, TbPredio tbPredio,
       TbPredioDireccion tbPredioDireccion, TbPredioTitular tbPredioTitular) throws Exception {
-    Transaction tx = s.beginTransaction();
-    tx.begin();
+    Transaction tx = Ses.beginTransaction(s);
     Long numPredio = null;
     try {
       
@@ -456,8 +455,7 @@ public class AdministrarPredioDAO implements AdministrarPredioDAOLocal {
       throws Exception {
     Transaction tx = null;
     try {
-      tx = s.beginTransaction();
-      tx.begin();
+      tx = Ses.beginTransaction(s);
       
       String username = SecurityContextHolder.getContext().getAuthentication() != null
           ? ((UserDetails) SecurityContextHolder.getContext().getAuthentication()
@@ -811,8 +809,7 @@ public class AdministrarPredioDAO implements AdministrarPredioDAOLocal {
       TbPredioComplementario predioComplementario, TbPredioDireccion predioDireccion,
       TbPredioTitular predioTitular) throws Exception {
 
-    Transaction tx = s.beginTransaction();
-    tx.begin();
+    Transaction tx = Ses.beginTransaction(s);
 
     try {
       TbPredio tbPredio = (TbPredio) s.get(TbPredio.class, (Serializable) predio.getNumPredio());

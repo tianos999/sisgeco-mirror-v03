@@ -109,7 +109,7 @@ public class IncidenciasBusiness implements IncidenciasBusinessLocal {
             enviarIncidenciaPorEmail(tbIncidencia);
             transaction.commit();
         } catch (Exception e) {
-            if (transaction != null) transaction.rollback();            
+            if (transaction != null) transaction.rollback();
             throw e;
         } finally {
             Sesion.cerrarSession(s);

@@ -11,6 +11,7 @@ import comercial.entity.TbRecaudador;
 import comercial.entity.TbRecaudadorPK;
 import exceptions.ExceptionComercial;
 import helper.Fecha;
+import helper.Ses;
 import java.util.Calendar;
 import java.util.Date;
 import java.util.List;
@@ -79,8 +80,7 @@ public class TbCierreCajeroFacade extends AbstractFacade<TbCierreCajero> impleme
     public void registrarCierreCajeroDiario(Session s, TbCierreCajero tbCierreCajero, List<TbRecaudacionDiaria> lista, TbCierreCajeroAutorizado tbCierreCajeroAutorizado) throws RuntimeException {
         Transaction tx = null;
         try {
-            tx = s.beginTransaction();
-            tx.begin();
+          tx = Ses.beginTransaction(s);
             s.persist(tbCierreCajero);
             s.flush();
             for (TbRecaudacionDiaria tbRecaudacionDiaria : lista) {

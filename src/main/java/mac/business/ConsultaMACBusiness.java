@@ -1765,8 +1765,7 @@ public class ConsultaMACBusiness implements ConsultaMACBusinessLocal {
       try {
         tbContratoSuministroPendiente.setFlagModificaCuotas(autorizaCuotas);
         tbContratoSuministroPendiente.setFlagModificaInicial(autorizaInicial);
-        tx = s.beginTransaction();
-        tx.begin();
+        tx = Ses.beginTransaction(s);
         s.merge(tbContratoSuministroPendiente);
         tx.commit();
       } catch (RuntimeException he) {
@@ -1801,8 +1800,7 @@ public class ConsultaMACBusiness implements ConsultaMACBusinessLocal {
         tcdpa.setFlagPermiteUnRecibo(spcpd.getFlagPermiteUnRecibo());
         tcdpa.setFlagConvenioGenerado(Boolean.FALSE);// Inicia el FALSE hasta que se generé el
                                                      // contrato
-        tx = s.beginTransaction();
-        tx.begin();
+        tx = Ses.beginTransaction(s);
         s.persist(tcdpa);
         tx.commit();
       } catch (RuntimeException he) {
@@ -1847,8 +1845,7 @@ public class ConsultaMACBusiness implements ConsultaMACBusinessLocal {
         tbSuministro.setVolumenMinimoVentaAguaCredito(oavac.getVolumenMinimo());
         tbSuministro.setVolumenMaximoVentaAguaCredito(oavac.getVolumenMaximo());
         tbSuministro.setObservacionesVentaAguaCredito(oavac.getObservaciones());
-        tx = s.beginTransaction();
-        tx.begin();
+        tx = Ses.beginTransaction(s);
         s.persist(tbSuministro);
         tx.commit();
       } catch (RuntimeException he) {
@@ -2019,8 +2016,7 @@ public class ConsultaMACBusiness implements ConsultaMACBusinessLocal {
               .setDocumentoMunicipalidadRoturaPavimento(documentoMunicipalidadRoturaPavimento);
           tbOficioRpta.setFechaDocumentoMunicipalidad(fechaDocumentoMunicipalidad);
           tbOficioRpta.setFechaRegistroRespuestaRoturaPavimento(new Fecha().getDate());
-          tx = s.beginTransaction();
-          tx.begin();
+          tx = Ses.beginTransaction(s);
           s.merge(tbOficioRpta);
 
           CriteriaBuilder cb = s.getCriteriaBuilder();
@@ -2389,11 +2385,10 @@ public class ConsultaMACBusiness implements ConsultaMACBusinessLocal {
       TbOficioRptaAnulacionAutorizada tbOficioRptaAnulacionAutorizada, Long numInscripcion)
       throws Exception {
     Session s = null;
-    Transaction transaccion = null;
+    Transaction tx = null;
     try {
       s = Sesion.getSesionComercial();
-      transaccion = s.beginTransaction();
-      transaccion.begin();
+      tx = Ses.beginTransaction(s);
       s.persist(tbOficioRptaAnulacionAutorizada);
       s.flush();
       if (numInscripcion != null) {
@@ -2440,10 +2435,10 @@ public class ConsultaMACBusiness implements ConsultaMACBusinessLocal {
         s.persist(comportamientoComercial);
         s.flush();
       }
-      transaccion.commit();
+      tx.commit();
     } catch (Exception e) {
-      if (transaccion != null) {
-        transaccion.rollback();
+      if (tx != null) {
+        tx.rollback();
       }
       throw e;
     } finally {
@@ -2456,14 +2451,10 @@ public class ConsultaMACBusiness implements ConsultaMACBusinessLocal {
       TbFactibilidadAnulacionAutorizada tbFactibilidadAnulacionAutorizada, Long numInscripcion)
       throws Exception {
     Session s = null;
-    Transaction transaccion = null;
+    Transaction tx = null;
     try {
       s = Sesion.getSesionComercial();
-      transaccion = s.beginTransaction();
-      
-      if (!transaccion.isActive()) {
-        transaccion.begin();
-      }
+      tx = Ses.beginTransaction(s);
       
       s.persist(tbFactibilidadAnulacionAutorizada);
       s.flush();
@@ -2485,10 +2476,10 @@ public class ConsultaMACBusiness implements ConsultaMACBusinessLocal {
         s.flush();
       }
       
-      transaccion.commit();
+      tx.commit();
     } catch (Exception e) {
-      if (transaccion != null) {
-        transaccion.rollback();
+      if (tx != null) {
+        tx.rollback();
       }
       throw e;
     } finally {
@@ -2556,8 +2547,8 @@ public class ConsultaMACBusiness implements ConsultaMACBusinessLocal {
 
     try {
       s = Sesion.getSesionComercial();
-      transaccion = s.beginTransaction();
-      transaccion.begin();
+      transaccion = Ses.beginTransaction(s);
+      
       s.merge(tbFactibilidadAnulacionAutorizada);
       s.flush();
       TbFactibilidad tbFactibilidad = tbFactibilidadAnulacionAutorizada.getTbFactibilidad();
@@ -2610,11 +2601,11 @@ public class ConsultaMACBusiness implements ConsultaMACBusinessLocal {
   public void anularOficioRpta(TbOficioRptaAnulacionAutorizada tbOficioRptaAnulacionAutorizada,
       Long numInscripcion) throws Exception {
     Session s = null;
-    Transaction transaccion = null;
+    Transaction tx = null;
     try {
       s = Sesion.getSesionComercial();
-      transaccion = s.beginTransaction();
-      transaccion.begin();
+      tx = Ses.beginTransaction(s);
+      
       s.merge(tbOficioRptaAnulacionAutorizada);
       s.flush();
       TbOficioRpta tbOficioRpta = tbOficioRptaAnulacionAutorizada.getTbOficioRpta();
@@ -2675,10 +2666,10 @@ public class ConsultaMACBusiness implements ConsultaMACBusinessLocal {
         s.persist(comportamientoComercial);
         s.flush();
       }
-      transaccion.commit();
+      tx.commit();
     } catch (Exception e) {
-      if (transaccion != null) {
-        transaccion.rollback();
+      if (tx != null) {
+        tx.rollback();
       }
       throw e;
     } finally {
@@ -3048,11 +3039,10 @@ public class ConsultaMACBusiness implements ConsultaMACBusinessLocal {
       String emailDestino, String asunto, String mensaje, Long numSolicitud,
       Boolean flagDenegarSolicitud) throws Exception {
     Session s = null;
-    Transaction transaction = null;
+    Transaction tx = null;
     try {
       s = Sesion.getSesionComercial();
-      transaction = s.beginTransaction();
-      transaction.begin();
+      tx = Ses.beginTransaction(s);
 
       Map<String, Object> parametrosPlantilla = new HashMap<String, Object>();
       parametrosPlantilla.put("mensaje", mensaje);
@@ -3157,10 +3147,10 @@ public class ConsultaMACBusiness implements ConsultaMACBusinessLocal {
         s.flush();
       }
 
-      transaction.commit();
+      tx.commit();
     } catch (Exception ex) {
-      if (transaction != null)
-        transaction.rollback();
+      if (tx != null)
+        tx.rollback();
       throw ex;
     } finally {
       Sesion.cerrarSession(s);
@@ -3371,19 +3361,19 @@ public class ConsultaMACBusiness implements ConsultaMACBusinessLocal {
       String numDocumentoNotificacionRespuestaSunass, String idUsuarioRegistro,
       String nombreUsuarioRegistro, MultipartFile archivoDocumentoSunass) throws Exception {
     Session s = null;
-    Transaction transaccion = null;
+    Transaction tx = null;
     try {
       s = Sesion.getSesionComercial();
-      transaccion = s.beginTransaction();
-      transaccion.begin();
+      tx = Ses.beginTransaction(s);
+      
       consultaMACDAOLocal.registrarNotificacionRespuestaSunass(s, numInscripcion,
           idTipoAsuntoNotificacionRespuestaSunassT, numApelacion,
           numDocumentoNotificacionRespuestaSunass, idUsuarioRegistro, nombreUsuarioRegistro,
           archivoDocumentoSunass);
-      transaccion.commit();
+      tx.commit();
     } catch (Exception e) {
-      if (transaccion != null) {
-        transaccion.rollback();
+      if (tx != null) {
+        tx.rollback();
       }
       verlog.warn("registrarNotificacionResolucionSunassPorOAJ-------->" + e.getMessage());
       throw e;

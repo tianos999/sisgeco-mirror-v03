@@ -18,6 +18,7 @@ import comercial.helper.Sesion;
 import exceptions.ExceptionAdministrarPredio;
 import exceptions.ExceptionComercial;
 import helper.Fecha;
+import helper.Ses;
 import java.util.ArrayList;
 import java.util.List;
 import org.hibernate.HibernateException;
@@ -796,7 +797,8 @@ public class BussinessPredio implements BussinessPredioLocal {
     TbProyectoConexiones tbProyectoConexiones;
     try {
       s = Sesion.getSesionComercial();
-      tx = s.beginTransaction();
+      tx = Ses.beginTransaction(s);
+      
       if (toProyectoConexiones.getIdCorrProyectoConexiones() > -1L) {
         tbProyectoConexiones = consultaTipoCatastroDAOLocal.obtenerProyectoConexionesById(s,
             toProyectoConexiones.getIdCorrProyectoConexiones());
@@ -820,7 +822,7 @@ public class BussinessPredio implements BussinessPredioLocal {
           .setIdOrigenConexionFisicaT(toProyectoConexiones.getIdOrigenConexionFisicaT());
       tbProyectoConexiones.setCostoConexionAgua(toProyectoConexiones.getCostoConexionAgua());
       tbProyectoConexiones.setCostoConexionDesague(toProyectoConexiones.getCostoConexionDesague());
-      tx.begin();
+      
       s.saveOrUpdate(tbProyectoConexiones);
       tx.commit();
     } catch (Exception e) {

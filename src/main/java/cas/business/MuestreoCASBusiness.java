@@ -14,6 +14,7 @@ import exceptions.ExceptionAdministrarPadronMuestreo;
 import exceptions.ExceptionAdministrarPadronMuestreo.ErrorAvanceMuestreo;
 import exceptions.ExceptionComercial;
 import helper.Funciones;
+import helper.Ses;
 import java.text.DecimalFormat;
 import java.util.ArrayList;
 import java.util.Calendar;
@@ -54,8 +55,9 @@ public class MuestreoCASBusiness implements MuestreoCASBusinessLocal {
       if (numeroMuestra == 0) {
         throw new ExceptionComercial("NO HAY MUESTRA QUE PROCESAR");
       }
-      tx = s.beginTransaction();
-      tx.begin();
+      
+      tx = Ses.beginTransaction(s);
+      
       tbMuestreo = new TbMuestreo();
       tbMuestreo.setIdPeriodoAnio(idPeriodoAnio);
       tbMuestreo.setIdPeriodoMes(idPeriodoMes);
@@ -370,9 +372,10 @@ public class MuestreoCASBusiness implements MuestreoCASBusinessLocal {
     Transaction tx = null;
     try {
       if (muestreos != null && !muestreos.isEmpty()) {
+        
         s = Sesion.getSesionComercial();
-        tx = s.beginTransaction();
-        tx.begin();
+        tx = Ses.beginTransaction(s);
+        
         DecimalFormat df = new DecimalFormat("#.##");
         int cantidadProcesados = 0;
         int cantidadAprobados = 0;

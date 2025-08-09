@@ -77,6 +77,7 @@ import exceptions.ExceptionReclamos;
 import helper.CalculoDiasMesAnio;
 import helper.Fecha;
 import helper.Funciones;
+import helper.Ses;
 import helper.TextoProcesoReclamo;
 import helper.Utiles_Convert_Entidad_TO;
 import jakarta.persistence.criteria.CriteriaBuilder;
@@ -684,12 +685,11 @@ public class NegociacionBusiness implements NegociacionBusinessLocal {
 	@Override
 	public void registrarNegociacion(ObjetoNegociacion orn) throws Exception {
 		Session s = null;
-		Transaction transaccion = null;
+		Transaction tx = null;
 
 		try {
 			s = Sesion.getSesionComercial();
-			transaccion = s.beginTransaction();
-			transaccion.begin();
+			tx = Ses.beginTransaction(s);
 			Date fecha = Calendar.getInstance().getTime();
 			validarReclamoParaRegistarNegociacion(s, orn);
 			if (orn.getIdTipoOperacionNegociacion() == Parametro.idTipoOperacionNegociacion_REGISTRO.getInt()) {
@@ -1023,10 +1023,10 @@ public class NegociacionBusiness implements NegociacionBusinessLocal {
 			}
 			verificarNegociacionInfundadaClienteAcuerdo(s, orn); // orn.getNumReclamo(),
 																	// orn.getToNegociacion().getIdCorrNegociacion());
-			transaccion.commit();
+			tx.commit();
 		} catch (Exception e) {
-			if (transaccion != null)
-				transaccion.rollback();
+			if (tx != null)
+			  tx.rollback();
 			verlog.info("registrarNegociacion : " + e.getMessage(), e);
 			throw e;
 		} finally {
@@ -3347,12 +3347,12 @@ public class NegociacionBusiness implements NegociacionBusinessLocal {
 	public List<TbNotificacion> obtenerNotificaciones(String idTipoDocumentoNotificarT, Long idCorrDocumentoNotificar,
 			Integer mes, Integer anio) throws Exception {
 		Session s = null;
-		Transaction transaccion = null;
+		Transaction tx = null;
 		List<TbNotificacion> listaTbNotificacion = null;
 		try {
 			s = Sesion.getSesionComercial();
-			transaccion = s.beginTransaction();
-			transaccion.begin();
+			tx = Ses.beginTransaction(s);
+			
 			Parametro idTipoDocumento = Parametro.getTipoDocumentoNotificar(idTipoDocumentoNotificarT);
 			switch (idTipoDocumento) {
 			case idTipoDocumentoNotificar_RESOLUCION_NEGOCIACION_RECLAMO:
@@ -3384,10 +3384,10 @@ public class NegociacionBusiness implements NegociacionBusinessLocal {
 			    listaTbNotificacion = s.createQuery(cq).getResultList();
 				break;
 			}
-			transaccion.commit();
+			tx.commit();
 		} catch (Exception e) {
-			if (transaccion != null) {
-				transaccion.rollback();
+			if (tx != null) {
+			  tx.rollback();
 			}
 			verlog.info("buscarListaRecibosRefacturadosPorReclamo : " + e.getMessage(), e);
 			throw e;

@@ -13,7 +13,7 @@ import org.hibernate.Transaction;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Component;
-
+import helper.Ses;
 import jakarta.persistence.criteria.CriteriaBuilder;
 import jakarta.persistence.criteria.CriteriaQuery;
 import jakarta.persistence.criteria.Root;
@@ -33,9 +33,7 @@ public abstract class AbstractFacade<T> {
     public void create(Session s, T entity) throws HibernateException {
         Transaction tx = null;
         try {
-            tx = s.beginTransaction();
-            tx.begin();
-            //TablaTemporal tablaTemporal = (TablaTemporal) s.createNamedQuery("TablaTemporal.CreaTablaTemp").setString(0, SecurityContextHolder.getContext().getAuthentication() != null ? ((UserDetails) SecurityContextHolder.getContext().getAuthentication().getPrincipal()).getUsername() : "TestPrueba").setString(1, PropiedadesSistema.getIp()).setString(2, PropiedadesSistema.getHost()).uniqueResult();
+            tx = Ses.beginTransaction(s);
             s.persist(entity);
             tx.commit();
         } catch (HibernateException he) {
@@ -50,9 +48,7 @@ public abstract class AbstractFacade<T> {
     public void edit(Session s, T entity) throws HibernateException {
         Transaction tx = null;
         try {
-            tx = s.beginTransaction();
-            tx.begin();
-            //TablaTemporal tablaTemporal = (TablaTemporal) s.createNamedQuery("TablaTemporal.CreaTablaTemp").setString(0, SecurityContextHolder.getContext().getAuthentication() != null ? ((UserDetails) SecurityContextHolder.getContext().getAuthentication().getPrincipal()).getUsername() : "TestPrueba").setString(1, PropiedadesSistema.getIp()).setString(2, PropiedadesSistema.getHost()).uniqueResult();
+            tx = Ses.beginTransaction(s);
             s.merge(entity);
             tx.commit();
         } catch (HibernateException he) {
@@ -67,9 +63,7 @@ public abstract class AbstractFacade<T> {
     public void remove(Session s, T entity) throws HibernateException {
         Transaction tx = null;
         try {
-            tx = s.beginTransaction();
-            tx.begin();
-            //TablaTemporal tablaTemporal = (TablaTemporal) s.createNamedQuery("TablaTemporal.CreaTablaTemp").setString(0, SecurityContextHolder.getContext().getAuthentication() != null ? ((UserDetails) SecurityContextHolder.getContext().getAuthentication().getPrincipal()).getUsername() : "TestPrueba").setString(1, PropiedadesSistema.getIp()).setString(2, PropiedadesSistema.getHost()).uniqueResult();
+            tx = Ses.beginTransaction(s);
             s.remove(entity);
             tx.commit();
         } catch (HibernateException he) {

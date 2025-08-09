@@ -85,6 +85,7 @@ import facturacion.dao.AdministrarTablasDAOLocal;
 import helper.Fecha;
 import helper.Funciones;
 import helper.Plantillas;
+import helper.Ses;
 import helper.Utiles_Convert_Entidad_TO;
 import helperWeb.NombreTabla;
 import mac.dao.AdministrarSolicitudesDAOLocal;
@@ -677,10 +678,11 @@ public class BussinessSolicitudes implements BussinessSolicitudesLocal {
     long numFactibilidad = tbOficioRpta.getTbFactibilidad().getNumFactibilidad();
     Session s = null;
     boolean ban = false;
-    Transaction transaccion = null;
+    Transaction tx = null;
     try {
       s = Sesion.getSesionComercial();
-      transaccion = s.beginTransaction();
+      tx = Ses.beginTransaction(s);
+      
       TbFactibilidad tbFactibilidad =
           administrarFactibilidadDAOLocal.buscarFactibilidad(s, numFactibilidad);
       if (tbFactibilidad == null) {
@@ -700,7 +702,6 @@ public class BussinessSolicitudes implements BussinessSolicitudesLocal {
                                                 // colateral
       tbOficioRpta.setIdTipoOficioRespuestaT(
           Parametro.idTipoOficioRpta_OFICIO_SOLICITUD_FACTIBILIDAD.getVal());
-      transaccion.begin();
 
       Long secuencia =
           ((Number) s.createNativeQuery("SELECT nextval('se_tb_oficio_rpta')", Long.class)
@@ -875,10 +876,10 @@ public class BussinessSolicitudes implements BussinessSolicitudesLocal {
         tbContratoSuministroPendiente.setOficioNumLocal(tbOficioRpta.getOficioNumLocal());
         s.merge(tbContratoSuministroPendiente);
       }
-      transaccion.commit();
+      tx.commit();
     } catch (Exception e) {
-      if (transaccion != null) {
-        transaccion.rollback();// falta capturar exception unico_oficio_rpta
+      if (tx != null) {
+        tx.rollback();// falta capturar exception unico_oficio_rpta
       }
       throw e;
     } finally {
@@ -1433,8 +1434,8 @@ public class BussinessSolicitudes implements BussinessSolicitudesLocal {
     TbOficioRpta tbOficioRpta = null;
     try {
       s = Sesion.getSesionComercial();
-      tx = s.beginTransaction();
-      tx.begin();
+      tx = Ses.beginTransaction(s);
+      
       TbSolicitudServicio tbSolicitudServicio =
           administrarSolicitudesDAOLocal.buscarSolicitudServicio(s, numSolicitud);
       if (tbSolicitudServicio == null)
@@ -2102,8 +2103,7 @@ public class BussinessSolicitudes implements BussinessSolicitudesLocal {
       tbSolicitudServicio.setMotivoAnulacion(motivo);
       tbSolicitudServicio
           .setIdEstadoAtencionT(Parametro.IdEstadoAtencionSolicitudT_ANULADO.getVal());
-      tx = s.beginTransaction();
-      tx.begin();
+      tx = Ses.beginTransaction(s);
 
       Collection<TbReciboColateral> tbReciboColateralCollection =
           tbSolicitudServicio.getTbReciboColateralCollection();
@@ -2310,8 +2310,7 @@ public class BussinessSolicitudes implements BussinessSolicitudesLocal {
             "SOLICITUD DE SERVICIO " + todas.getNumSolicitud() + " SE ENCUENTRA ANULADA");
       }
 
-      tx = s.beginTransaction();
-      tx.begin();
+      tx = Ses.beginTransaction(s);
       List<DatosAdjuntosSolicitud> listaDatosAdjuntosSolicitud =
           todas.getListaDatosAdjuntosSolicitud();
       Collection<TbSolicitudDocumentosAdjuntos> tbSolicitudDocumentosAdjuntosCollection =

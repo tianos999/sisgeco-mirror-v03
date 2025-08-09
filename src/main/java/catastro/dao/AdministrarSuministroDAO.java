@@ -76,6 +76,7 @@ import exceptions.ExceptionComercial;
 import helper.Fecha;
 import helper.Funciones;
 import helper.PropiedadesSistema;
+import helper.Ses;
 import java.math.BigDecimal;
 import java.math.BigInteger;
 import java.sql.CallableStatement;
@@ -2145,10 +2146,9 @@ public class AdministrarSuministroDAO implements AdministrarSuministroDAOLocal {
   public List<Long> secuenciarSuministros_x_Grupo(Session s,
       List<TO_SecuenciarSuministro_x_Grupo> lista) {
     List<Long> lista_errores = new ArrayList<Long>();
-    Transaction tx = s.beginTransaction();
+    Transaction tx = Ses.beginTransaction(s);
 
     try {
-      tx.begin();
       for (TO_SecuenciarSuministro_x_Grupo obj1 : lista) {
         try {
           List<TbSecuenciaLectura> lista_secuenciaLectura =

@@ -85,6 +85,7 @@ import exceptions.ExceptionComercial;
 import exceptions.ExceptionFactElectronica;
 import helper.Fecha;
 import helper.Funciones;
+import helper.Ses;
 import jakarta.persistence.criteria.CriteriaBuilder;
 import jakarta.persistence.criteria.CriteriaQuery;
 import jakarta.persistence.criteria.Join;
@@ -157,11 +158,7 @@ public class AdministrarSolicitudesDAO implements AdministrarSolicitudesDAOLocal
   public void derivarSolicitud(Session s,
       TbSeguimientoSolicitudServicio tbSeguimientoSolicitudServicio) throws HibernateException {
     
-    Transaction tx = s.beginTransaction();
-    
-    if (!tx.isActive()) {
-      tx.begin();
-    }
+    Transaction tx = Ses.beginTransaction(s);
     
     try {
       derivarSolicitudSinTx(s, tbSeguimientoSolicitudServicio);
@@ -644,14 +641,13 @@ public class AdministrarSolicitudesDAO implements AdministrarSolicitudesDAOLocal
   public boolean actualizarSolicitud(Session s, TbSolicitudServicio tbSolicitudServicio)
       throws Exception {
     boolean rpta = false;
-    Transaction tx = s.beginTransaction();
-    tx.begin();
+    Transaction tx = Ses.beginTransaction(s);
+    
     try {
       s.merge(tbSolicitudServicio);
       s.flush();
       tx.commit();
       rpta = true;
-
     } catch (HibernateException e) {
       verlog.warn("AdministrarSolicitudesDAO-------->" + e.getMessage());
       if (tx != null) {
@@ -796,10 +792,10 @@ public class AdministrarSolicitudesDAO implements AdministrarSolicitudesDAOLocal
       ObjetoRegistrarSolicitudServicio objetoRegistrarSolicitudServicio,
       TbReciboColateral tbReciboColateral, TbCompraVales tbCompraVales) throws Exception {
     Boolean bandera = null;
-    Transaction transaccion = null;
+    Transaction tx = null;
     try {
-      transaccion = s.beginTransaction();
-      transaccion.begin();
+      tx = Ses.beginTransaction(s);
+      
       registrarSolicitudServicios_SS(s, objetoRegistrarSolicitudServicio);
       registrarSolicitudDatosComplementarios_SS(s, objetoRegistrarSolicitudServicio);
       registrarSolicitudClienteRucEstablecimiento_SS(s, objetoRegistrarSolicitudServicio);
@@ -824,11 +820,11 @@ public class AdministrarSolicitudesDAO implements AdministrarSolicitudesDAOLocal
       registrarAsientoContableComprobantePago(s, objetoRegistrarSolicitudServicio);
       registrarEmisionComprobantePago_CuentaCorriente(s, objetoRegistrarSolicitudServicio);
       registroComportamientoComercialRegistrarComprobantePago(s, objetoRegistrarSolicitudServicio);
-      transaccion.commit();
+      tx.commit();
       bandera = true;
     } catch (Exception e) {
-      if (transaccion != null)
-        transaccion.rollback();
+      if (tx != null)
+        tx.rollback();
       throw e;
     }
     return bandera;
@@ -2176,8 +2172,8 @@ public class AdministrarSolicitudesDAO implements AdministrarSolicitudesDAOLocal
       TbReciboColateral tbReciboColateral) throws Exception {
     Transaction tx = null;
     try {
-      tx = s.beginTransaction();
-      tx.begin();
+      tx = Ses.beginTransaction(s);
+      
       if (tbReciboColateral != null) {
         List<TbSolicitudServiciosSolicitados> servSolicitados =
             new ArrayList<TbSolicitudServiciosSolicitados>(

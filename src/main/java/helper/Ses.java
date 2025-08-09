@@ -1,6 +1,8 @@
 package helper;
 
 import java.math.BigInteger;
+import org.hibernate.Session;
+import org.hibernate.Transaction;
 
 public class Ses {
 
@@ -33,7 +35,7 @@ public class Ses {
     }
     return null;
   }
-  
+
   public static Boolean rowBool(Object row, int index) {
     if (row instanceof Object[]) {
       Object[] rowArray = (Object[]) row;
@@ -43,7 +45,7 @@ public class Ses {
     }
     return false;
   }
-  
+
   public static BigInteger rowLongToBigInt(Object row, int index) {
     if (row instanceof Object[]) {
       Object[] rowArray = (Object[]) row;
@@ -52,5 +54,24 @@ public class Ses {
       }
     }
     return null;
+  }
+
+  public static Transaction beginTransaction(Session s) {
+
+    if (s == null) {
+      return null;
+    }
+
+    Transaction tx = s.getTransaction();
+
+    if (tx == null) {
+      tx = s.beginTransaction();
+    }
+
+    if (!tx.isActive()) {
+      tx.begin();
+    }
+
+    return tx;
   }
 }

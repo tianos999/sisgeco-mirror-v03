@@ -3,6 +3,7 @@ package comercial.dao.entity;
 import comercial.entity.TbCierreCajero;
 import comercial.entity.TbReaperturaCajeroAutorizado;
 import comercial.entity.TbRecaudacionDiaria;
+import helper.Ses;
 import java.util.List;
 import org.hibernate.HibernateException;
 import org.hibernate.Session;
@@ -40,8 +41,7 @@ public class TbReaperturaCajeroAutorizadoFacade extends AbstractFacade<TbReapert
     public void reaperturarCajaARecaudador(Session s, TbCierreCajero tbCierreCajero, List<TbRecaudacionDiaria> lista, TbReaperturaCajeroAutorizado tbReaperturaCajeroAutorizado) throws RuntimeException {
         Transaction tx = null;
         try {
-            tx = s.beginTransaction();
-            tx.begin();
+          tx = Ses.beginTransaction(s);
             
             for (TbRecaudacionDiaria tbRecaudacionDiaria : lista) {
                 if (!tbRecaudacionDiaria.isFlagSaneamiento()) {

@@ -33,6 +33,7 @@ import comercial.entity.TbRecursoReconsideracionSolicitante;
 import comercial.entity.TbSeguimientoRecursoReconsideracion;
 import comercial.helper.Constantes;
 import comercial.helper.Parametro;
+import helper.Ses;
 import net.sf.jasperreports.engine.JasperPrint;
 import seguridad.servicios.ServicioUsuario;
 import servicio.AmazonClienteServicio;
@@ -93,7 +94,7 @@ public class ReconsideracionDao implements ReconsideracionDaoLocal {
 			TbReclamoInspeccionPersona tbReclamoInspeccionPersona,
 			TbReclamosResolucionesExtemporaneas tbReclamosResolucionesExtemporaneas,
 			TbReclamoMedidorPc tbReclamoMedidorPc) throws Exception {
-		Transaction transaction = s.beginTransaction();
+		Transaction tx = Ses.beginTransaction(s);
 		try {
 			s.persist(tbRecursoReconsideracion);
 			TbReclamo tbReclamo = tbRecursoReconsideracion.getTbReclamo();
@@ -144,13 +145,11 @@ public class ReconsideracionDao implements ReconsideracionDaoLocal {
 			s.flush();
 			derivarReconsideracionDespuesDeRegistrar(s, tbRecursoReconsideracion);
 			registrarComportamientoComercialReconsideracion(s, tbRecursoReconsideracion);
-			// enviarRecursoReconsideracionPorEmail(s, tbRecursoReconsideracion,
-			// tbRecursoReconsideracionSolicitante);
-			transaction.commit();
+			tx.commit();
 		} catch (RuntimeException e) {
 			verlog.warn("registrarRecurso de Reconsideracion,-------->" + e.getMessage());
-			if (transaction != null) {
-				transaction.rollback();
+			if (tx != null) {
+			  tx.rollback();
 			}
 			throw e;
 		}
@@ -251,8 +250,7 @@ public class ReconsideracionDao implements ReconsideracionDaoLocal {
 	@Override
 	public void derivarRecursoReconsideracion(Session s,
 			TbSeguimientoRecursoReconsideracion tbSeguimientoRecursoRecosideracion) {
-		Transaction tx = s.beginTransaction();
-		tx.begin();
+		Transaction tx = Ses.beginTransaction(s);
 		try {
 			s.persist(tbSeguimientoRecursoRecosideracion);
 			TbRecursoReconsideracion tbRecursoReconsideracion = tbSeguimientoRecursoRecosideracion

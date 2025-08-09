@@ -18,6 +18,7 @@ import comercial.entity.TbProvincia;
 import comercial.helper.Parametro;
 import comercial.helper.Sesion;
 import helper.Fecha;
+import helper.Ses;
 import java.math.BigDecimal;
 import java.text.ParseException;
 import java.util.ArrayList;
@@ -814,8 +815,8 @@ public class CalidadDAO {
     Transaction tx = null;
     try {
       s = Sesion.getSesionComercial();
-      tx = s.beginTransaction();
-      tx.begin();
+      tx = Ses.beginTransaction(s);
+      
       JSONArray jsona = JSONArray.fromObject(parametros);
       TbControlCalidadPrograma tbControlCalidadPrograma = null;
       tbControlCalidadPrograma = new TbControlCalidadPrograma();

@@ -38,6 +38,7 @@ import comercial.helper.Parametro;
 import comercial.helper.Sesion;
 import exceptions.ExceptionComercial;
 import helper.Fecha;
+import helper.Ses;
 import helper.Utiles_Convert_Entidad_TO;
 import jakarta.persistence.criteria.CriteriaBuilder;
 import jakarta.persistence.criteria.CriteriaQuery;
@@ -170,8 +171,7 @@ public class BusinessAdministrarTablas implements BusinessAdministrarTablasLocal
 		Transaction tx = null;
 		try {
 			s = Sesion.getSesionComercial();
-			tx = s.beginTransaction();
-			tx.begin();
+			tx = Ses.beginTransaction(s);
 			s.persist(reclamoProblema);
 			s.flush();
 			guardarMediosProbatorios(s, reclamoProblema, arrayMedioProbatorio);
@@ -194,8 +194,7 @@ public class BusinessAdministrarTablas implements BusinessAdministrarTablasLocal
 		Transaction tx = null;
 		try {
 			s = Sesion.getSesionComercial();
-			tx = s.beginTransaction();
-			tx.begin();
+			tx = Ses.beginTransaction(s);
 			TbTipoReclamoProblema reclamoProblema = (TbTipoReclamoProblema) s.get(TbTipoReclamoProblema.class, id);
 			if (reclamoProblema == null) {
 				throw new ExceptionComercial("TIPO RECLAMO PROBLEMA NO ENCONTRADO");
@@ -220,8 +219,7 @@ public class BusinessAdministrarTablas implements BusinessAdministrarTablasLocal
 		Transaction tx = null;
 		try {
 			s = Sesion.getSesionComercial();
-			tx = s.beginTransaction();
-			tx.begin();
+			tx = Ses.beginTransaction(s);
 			s.merge(reclamoProblema);
 			guardarMediosProbatorios(s, reclamoProblema, arrayMedioProbatorio);
 			tx.commit();

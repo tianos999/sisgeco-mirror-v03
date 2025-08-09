@@ -17,6 +17,7 @@ import comercial.helper.Sesion;
 import exceptions.ExceptionComercial;
 import gerencial.dao.AdministrarTablasDAOLocal;
 import helper.Fecha;
+import helper.Ses;
 import helper.Utiles_Convert_Entidad_TO;
 import helperWeb.NombreCampo;
 import java.math.BigDecimal;
@@ -228,8 +229,8 @@ public class BusinessAdministrarTablas implements BusinessAdministrarTablasLocal
         List<TbMetasZonales> metas;
         try {
             s=Sesion.getSesionComercial();   
-            tx = s.beginTransaction();
-            tx.begin();
+            tx = Ses.beginTransaction(s);
+            
             validarPeriodoMetasZonales(s, anio, mes);
             metas = administrarTablasDAOLocal.buscarMetasZonalesPorPeriodo(s, mes, anio);
             validarSiMetasExisten(anio, mes, metas);  
@@ -251,9 +252,8 @@ public class BusinessAdministrarTablas implements BusinessAdministrarTablasLocal
         Transaction tx = null;
         List<TbMetasZonales> metas;
         try {
-            s=Sesion.getSesionComercial();   
-            tx = s.beginTransaction();
-            tx.begin();
+            s=Sesion.getSesionComercial();
+            tx = Ses.beginTransaction(s);
             metas = administrarTablasDAOLocal.buscarMetasZonalesPorPeriodo(s, mes, anio);
             validarPeriodoMetasZonales(s, anio, mes);             
             actualizarMetasZonales(s, anio, mes, metas, listaMetas);
@@ -350,9 +350,9 @@ public class BusinessAdministrarTablas implements BusinessAdministrarTablasLocal
         Transaction tx = null;
         List<TbMetasZonales> metas;
         try {
-            s=Sesion.getSesionComercial();   
-            tx = s.beginTransaction();
-            tx.begin();
+            s=Sesion.getSesionComercial();
+            tx = Ses.beginTransaction(s);
+            
             for (TO_ConsumosExtras consumosExtras : listaConsumos) {
             	
             	String hql = """

@@ -99,6 +99,7 @@ import exceptions.ExceptionRecaudacion;
 import helper.Fecha;
 import helper.Funciones;
 import helper.OrdenaListas;
+import helper.Ses;
 import helper.Utiles_Convert_Entidad_TO;
 import jakarta.persistence.TypedQuery;
 import jakarta.persistence.criteria.CriteriaBuilder;
@@ -653,8 +654,8 @@ public class BusinessBeanBindingRecaudacion implements BusinessBeanBindingRecaud
 						.setIdCorrOficinaRecaudacion(recaudador.getOficinaRecaudacion().getIdOficinaRecaudacion());
 				tbRecaudador.setTbRecaudadorPK(tbRecaudadorPK);
 				tbRecaudador.setIdGrupoRecaudadorT(recaudador.getIdGrupoRecaudador());
-				tx = s.beginTransaction();
-				tx.begin();
+				tx = Ses.beginTransaction(s);
+				
 				s.persist(tbRecaudador);
 				s.createNativeQuery("update tb_recaudador set id_corr_oficina_recaudacion = "
 						+ idOficinaRecaudacionNuevo + " where dni_recaudador like '" + recaudador.getDni().trim() + "'",
@@ -1787,8 +1788,7 @@ public class BusinessBeanBindingRecaudacion implements BusinessBeanBindingRecaud
 		Transaction tx = null;
 		try {
 			s = Sesion.getSesionComercial();
-			tx = s.beginTransaction();
-			tx.begin();
+			tx = Ses.beginTransaction(s);
 			TbUsuario operador = servicioUsuario.getUsuario();
 			Fecha now = new Fecha();
 			Calendar fechaCierre = Calendar.getInstance();
@@ -2491,8 +2491,8 @@ public class BusinessBeanBindingRecaudacion implements BusinessBeanBindingRecaud
 					if (oficina != null) {
 						listaDepositos = getDepositosComercialesAGenerar(idUsuario, oficina, fechaRecaudacion,
 								listOficinasCars);
-						tx = s.beginTransaction();
-						tx.begin();
+						tx = Ses.beginTransaction(s);
+						
 						for (TbDepositosComerciales deposito : listaDepositos) {
 							s.persist(deposito);
 						}
@@ -2629,8 +2629,8 @@ public class BusinessBeanBindingRecaudacion implements BusinessBeanBindingRecaud
 							.setParameter("v_solo_efectivo", soloEfectivo).getResultList();
 
 					validarMontosAMArcarParaDeposito(lRecDeposito, lRecPendiente);
-					tx = s.beginTransaction();
-					tx.begin();
+					tx = Ses.beginTransaction(s);
+					
 					Date fecRecaudacion;
 					for (TO_RecaudacionDeposito tord : lRecDeposito) {
 						deposito = tbDepositosComercialesFacadeLocal.find(s, tord.getIdCorrTicket());
@@ -3319,8 +3319,8 @@ public class BusinessBeanBindingRecaudacion implements BusinessBeanBindingRecaud
 					throw new ExceptionRecaudacion(msjeException);
 				}
 				if (continuar) {
-					tx = s.beginTransaction();
-					tx.begin();
+				  tx = Ses.beginTransaction(s);
+				  
 					for (TO_RecaudacionRemito torr : lRecRemito) {
 						deposito = tbDepositosComercialesFacadeLocal.find(s, torr.getIdCorrTicket());
 						validarTicketDepositoARemitir(deposito, torr.getIdCorrTicket());
@@ -4089,8 +4089,8 @@ public class BusinessBeanBindingRecaudacion implements BusinessBeanBindingRecaud
 		TbDepositosComerciales deposito;
 		try {
 			s = Sesion.getSesionComercial();
-			tx = s.beginTransaction();
-			tx.begin();
+			tx = Ses.beginTransaction(s);
+			
 			for (Long i : listaTickets) {
 				deposito = tbDepositosComercialesFacadeLocal.find(s, i);
 				validarTicketDepositoAAnular(deposito, i);
@@ -4200,8 +4200,8 @@ public class BusinessBeanBindingRecaudacion implements BusinessBeanBindingRecaud
 		TbDepositosComercialesVouchersBancarios voucher;
 		try {
 			s = Sesion.getSesionComercial();
-			tx = s.beginTransaction();
-			tx.begin();
+			tx = Ses.beginTransaction(s);
+			
 			voucher = getTbDepositosComercialesVouchersBancarios(s, idCorrVoucher);
 			validarVoucherAConfirmar(voucher, idCorrVoucher);
 			realizarConfirmacionVoucherDeposito(s, voucher);
@@ -4258,8 +4258,8 @@ public class BusinessBeanBindingRecaudacion implements BusinessBeanBindingRecaud
 		TbDepositosComerciales deposito;
 		try {
 			s = Sesion.getSesionComercial();
-			tx = s.beginTransaction();
-			tx.begin();
+			tx = Ses.beginTransaction(s);
+			
 			voucher = getTbDepositosComercialesVouchersBancarios(s, tVoucher.getIdCorrVoucher());
 			deposito = voucher.getTbDepositosComerciales();
 			validarDepositoConfirmarVoucher(deposito, deposito.getIdCorrDepositosComerciales());

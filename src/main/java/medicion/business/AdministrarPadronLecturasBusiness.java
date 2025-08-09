@@ -83,6 +83,7 @@ import exceptions.ExceptionComercial;
 import exceptions.ExceptionPeriodo;
 import facturacion.dao.ProgramaFacturacionDAOLocal;
 import helper.Fecha;
+import helper.Ses;
 import helper.Utiles_Convert_Entidad_TO;
 import medicion.dao.AdministrarPadronLecturasDAOLocal;
 import net.sf.json.JSONArray;
@@ -4165,18 +4166,19 @@ public class AdministrarPadronLecturasBusiness implements AdministrarPadronLectu
             String registrarActualizar, Long idPadron, Integer idProvincia, Integer idDistrito,
             String idPersonaAsignada, String nombrePadron, JSONArray jsonArraySuministros) throws Exception {
         TableBeanBinding_Padron_Suministros_Toma_Lectura tableBeanBinding_Padron_Suministros_Toma_Lectura = null;
-        Transaction transaction = null;
+        Transaction tx = null;
         Session s = null;
         try {
             s = Sesion.getSesionComercial();
-            transaction = s.beginTransaction();
+            tx = Ses.beginTransaction(s);
+            
             tableBeanBinding_Padron_Suministros_Toma_Lectura = administrarPadronLecturasDAOLocal
                     .registrarActualizarPadronSuministrosTomaLectura(s, registrarActualizar, idPadron, idProvincia,
                             idDistrito, idPersonaAsignada, nombrePadron, jsonArraySuministros);
-            transaction.commit();
+            tx.commit();
         } catch (Exception e) {
-            if (transaction != null)
-                transaction.rollback();
+            if (tx != null)
+              tx.rollback();
             throw e;
         } finally {
             Sesion.cerrarSession(s);

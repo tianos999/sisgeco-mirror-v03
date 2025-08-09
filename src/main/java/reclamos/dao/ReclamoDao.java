@@ -65,6 +65,7 @@ import controlmedidores.dao.ReporteDAOLocal;
 import exceptions.ExceptionComercial;
 import helper.Fecha;
 import helper.Funciones;
+import helper.Ses;
 import jakarta.persistence.criteria.CriteriaBuilder;
 import jakarta.persistence.criteria.CriteriaQuery;
 import jakarta.persistence.criteria.Root;
@@ -114,11 +115,12 @@ public class ReclamoDao implements ReclamoDaoLocal {
 			TbReclamoInspeccionExterna tbReclamoInspeccionExterna,
 			TbReclamoInspeccionPersona tbReclamoInspeccionPersona,
 			TbReclamoInspeccionInterna tbReclamoInspeccionInterna) throws Exception {
-		Transaction transaccion = null;
+		Transaction tx = null;
 		boolean esReclamoConsumoMedido = Boolean.FALSE;
+		
 		try {
-			transaccion = s.beginTransaction();
-			transaccion.begin();
+		    tx = Ses.beginTransaction(s);
+		  
 			s.persist(tbReclamo);
 			TbTipoReclamoProblema tbTipoReclamoProblema = tbReclamo.getTbTipoReclamoProblema();
 			if (tbTipoReclamoProblema.getIdCorrTipoReclamoProblema() == Parametro.idTipoReclamoProblema_CONSUMO_MEDIDO
@@ -185,13 +187,13 @@ public class ReclamoDao implements ReclamoDaoLocal {
 			if (Boolean.TRUE.equals(tbReclamo.getFlagAceptaNotificadoEmail()))
 				if (tbReclamoSolicitante.getEmail() != null && tbReclamoSolicitante.getEmail().trim().length() > 0)
 					enviarReclamoPorEmail(s, tbReclamo, tbReclamoSolicitante);
-			transaccion.commit();
+			tx.commit();
 			s.clear();
 
 		} catch (Exception ex) {
 			verlog.error("registrarReclamo --->" + ex.getMessage());
-			if (transaccion != null)
-				transaccion.rollback();
+			if (tx != null)
+			  tx.rollback();
 			throw ex;
 		}
 	}
@@ -557,8 +559,8 @@ public class ReclamoDao implements ReclamoDaoLocal {
 
 	@Override
 	public void derivarReclamo(Session s, TbSeguimientoReclamos tbSeguimientoReclamos) throws HibernateException {
-		Transaction tx = s.beginTransaction();
-		tx.begin();
+		Transaction tx = Ses.beginTransaction(s);
+		
 		try {
 			s.persist(tbSeguimientoReclamos);
 			TbReclamo tbReclamo = tbSeguimientoReclamos.getTbReclamo();
@@ -1084,11 +1086,11 @@ public class ReclamoDao implements ReclamoDaoLocal {
 	public Long guardarSolicitudAplicacion(Session s, TbRecursoApelacion ra,
 			TbSolicitudAplicacion tbSolicitudAplicacion, List<TbSolicitudAplicacionMesesRefacturar> list)
 			throws Exception {
-		Transaction transaccion = null;
+		Transaction tx = null;
 		Long idCorrTbSolicitudAplicacion = null;
 		try {
-			transaccion = s.beginTransaction();
-			transaccion.begin();
+		     tx = Ses.beginTransaction(s);
+		  
 			s.merge(ra);
 			if (tbSolicitudAplicacion != null) {
 				s.persist(tbSolicitudAplicacion);
@@ -1106,13 +1108,13 @@ public class ReclamoDao implements ReclamoDaoLocal {
 				s.flush();
 				derivarRecursoApelacionRegistroSolicitudAplicacion(s, tbSolicitudAplicacion);
 				registrarComportamientoComercialSolicitudAplicacion(s, tbSolicitudAplicacion);
-				transaccion.commit();
+				tx.commit();
 				s.clear();
 				idCorrTbSolicitudAplicacion = tbSolicitudAplicacion.getIdCorrTbSolicitudAplicacion();
 			}
 		} catch (Exception ex) {
-			if (transaccion != null) {
-				transaccion.rollback();
+			if (tx != null) {
+			  tx.rollback();
 			}
 			throw ex;
 		}
@@ -1174,10 +1176,10 @@ public class ReclamoDao implements ReclamoDaoLocal {
 	public Long registrarActaExtrajudicial(Session s, TbReclamoActaExtrajudicial tbReclamoActaExtrajudicial,
 			TbReclamoFacadeLocal tbReclamoFacadeLocal) throws Exception {
 		Long numReclamoActaExtrajudicial = null;
-		Transaction transaccion = null;
+		Transaction tx = null;
 		try {
-			transaccion = s.beginTransaction();
-			transaccion.begin();
+		    tx = Ses.beginTransaction(s);
+		  
 			// setear proceso reclamo
 			TbReclamo tbReclamo = (TbReclamo) s.get(TbReclamo.class,
 					tbReclamoActaExtrajudicial.getTbReclamo().getIdCorrReclamo());
@@ -1203,10 +1205,6 @@ public class ReclamoDao implements ReclamoDaoLocal {
 			}
 			tbReclamo.setTbReclamoActaExtrajudicial(tbReclamoActaExtrajudicial);
 			s.persist(tbReclamoActaExtrajudicial);
-			// tbReclamoFacadeLocal.revertirEstadoOriginalRecibosEnReclamo(s, tbReclamo);
-			// tbReclamoFacadeLocal.derivarReclamoFinalizado(s, tbReclamo,
-			// Parametro.IdTipoFinalizacionReclamo_ACTA_EXTRAJUDICIAL.getVal(),
-			// recibosRefacturados);
 			registrarComportamientoComercialActaExtrajudicial(s, tbReclamo,
 					tbReclamoActaExtrajudicial.getFlagDesistimiento());
 			tbReclamoFacadeLocal.finalizarProcesoReclamo(s, tbReclamo,
@@ -1215,13 +1213,13 @@ public class ReclamoDao implements ReclamoDaoLocal {
 							: Parametro.IdTipoFinalizacionReclamoT_ACTA_EXTRAJUDICIAL_ACUERDO,
 					null, null, tbReclamoActaExtrajudicial.getIdCorrReclamoActaExtrajudicial().toString(), false, null,
 					Boolean.FALSE);
-			transaccion.commit();
+			tx.commit();
 			s.clear();
 			numReclamoActaExtrajudicial = tbReclamoActaExtrajudicial.getIdCorrReclamoActaExtrajudicial();
 
 		} catch (RuntimeException e) {
-			if (transaccion != null) {
-				transaccion.rollback();
+			if (tx != null) {
+			  tx.rollback();
 			}
 			verlog.warn("guardarTbReclamoActaExtrajudicial-------->" + e.getMessage());
 			throw e;
@@ -1302,11 +1300,9 @@ public class ReclamoDao implements ReclamoDaoLocal {
 	@Override
 	public Boolean registrarQueja(Session s, TbQueja tbQueja, TbQuejaSolicitante tbQuejaSolicitante,
 			List<TbQuejaPruebas> listaQuejaPruebas) throws Exception {
-//        Transaction transaccion = null;
 		Boolean valor = false;
-		try {
-//            transaccion = s.beginTransaction();
-//            transaccion.begin();            
+		
+		try { 
 			Long idCorrQueja = Funciones.getSiguienteCorrelativoTabla(s, "TbQueja", "idCorrQueja");
 			tbQueja.setIdCorrQueja(idCorrQueja);
 			s.persist(tbQueja);
@@ -1336,12 +1332,10 @@ public class ReclamoDao implements ReclamoDaoLocal {
 				registrarComportamientoComercialQueja(s, tbQueja);
 			if (tbQuejaSolicitante.getEmail() != null && tbQuejaSolicitante.getEmail().trim().length() > 0)
 				enviarQuejaPorEmail(s, tbQueja, tbQuejaSolicitante, listaQuejaPruebas);
-//            transaccion.commit();
 			valor = true;
 		} catch (Exception ex) {
 			valor = false;
 			verlog.error("registrarQueja --->" + ex.getMessage());
-//            if (transaccion != null) transaccion.rollback();
 			throw ex;
 		}
 		return valor;

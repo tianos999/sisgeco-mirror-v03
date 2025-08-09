@@ -133,6 +133,7 @@ import helper.Funciones;
 import helper.ImporteDetalle;
 import helper.ImporteIGVMontoTotal;
 import helper.OrdenaListas;
+import helper.Ses;
 import helper.Utiles_Convert_Entidad_TO;
 import helperWeb.HelperCadenas;
 import helperWeb.NombreTabla;
@@ -1966,8 +1967,8 @@ public class BussinessSuministro implements BussinessSuministroLocal {
     try {
       s = Sesion.getSesionComercial();
       if (tbConexionAgua != null) {
-        tx = s.beginTransaction();
-        tx.begin();
+        tx = Ses.beginTransaction(s);
+        
         s.merge(tbConexionAgua);
         TbDetalleClienteMedidorHistorico tbDetalleClienteMedidorHistorico = s.createQuery(
             "FROM TbDetalleClienteMedidorHistorico where numInscripcion = :numInscripcion order by numDetalle desc",
@@ -4734,8 +4735,8 @@ public class BussinessSuministro implements BussinessSuministroLocal {
     Transaction tx = null;
     try {
       s = Sesion.getSesionComercial();
-      tx = s.beginTransaction();
-      tx.begin();
+      tx = Ses.beginTransaction(s);
+      
       TbSuministro tbSuministro =
           this.administrarSuministroDAOLocal.buscarSuministroL(s, numInscripcion);
       TbCategoria nuevaCategoria = tbUnidadUso.getTbCategoria();
@@ -4790,8 +4791,8 @@ public class BussinessSuministro implements BussinessSuministroLocal {
     TbCategoria categoriaAnt, categoriaAct;
     try {
       s = Sesion.getSesionComercial();
-      tx = s.beginTransaction();
-      tx.begin();
+      tx = Ses.beginTransaction(s);
+      
       TbUnidadUso tbUnidadUso1 =
           administrarSuministroDAOLocal.buscarUnidadUso(s, tbUnidadUso.getNumUnidadUso());
       tbSuministro = tbUnidadUso1.getTbSuministro();
@@ -4862,8 +4863,8 @@ public class BussinessSuministro implements BussinessSuministroLocal {
     TbCategoria categoriaBaja;
     try {
       s = Sesion.getSesionComercial();
-      tx = s.beginTransaction();
-      tx.begin();
+      tx = Ses.beginTransaction(s);
+      
       TbUnidadUso tbUnidadUso = administrarSuministroDAOLocal.buscarUnidadUso(s, numUnidadUso);
       categoriaBaja = tbUnidadUso.getTbCategoria();
       tbSuministro = tbUnidadUso.getTbSuministro();
@@ -4984,8 +4985,8 @@ public class BussinessSuministro implements BussinessSuministroLocal {
       motivo = " POR MOTIVO: " + observaciones;
       if (tbSuministro != null) {
         if (tbSuministro.getHabilitado()) {
-          tx = s.beginTransaction();
-          tx.begin();
+          tx = Ses.beginTransaction(s);
+          
           verificarRecibosFacturacion(s, tbSuministro.getNumInscripcion());
           usuarioLogueado = servicioUsuario.getUsuarioLogueado();
           tbSuministro.setHabilitado(false);// ANULADO
@@ -5076,8 +5077,8 @@ public class BussinessSuministro implements BussinessSuministroLocal {
       motivo = " POR MOTIVO: " + observaciones;
       if (tbSuministro != null) {
         if (!tbSuministro.getHabilitado()) {
-          tx = s.beginTransaction();
-          tx.begin();
+          tx = Ses.beginTransaction(s);
+          
           usuarioLogueado = servicioUsuario.getUsuarioLogueado();
           tbSuministro.setHabilitado(true);// ANULADO
           listTbSuministro.add(tbSuministro);
@@ -6449,8 +6450,8 @@ public class BussinessSuministro implements BussinessSuministroLocal {
     Transaction tx = null;
     try {
       s = Sesion.getSesionComercial();
-      tx = s.beginTransaction();
-      tx.begin();
+      tx = Ses.beginTransaction(s);
+      
       TO_Factor_ajuste tO_Factor_ajuste = calcularFactorAjuste(s, tbDesagueIndustrialInspeccion);
       BigDecimal factorAjusteTotal = tO_Factor_ajuste.getFactorAjusteTotal();
       BigDecimal factorAjusteDbo = tO_Factor_ajuste.getFactorAjusteDbo();
@@ -7001,8 +7002,7 @@ public class BussinessSuministro implements BussinessSuministroLocal {
     Transaction tx = null;
     try {
       s = Sesion.getSesionComercial();
-      tx = s.beginTransaction();
-      tx.begin();
+      tx = Ses.beginTransaction(s);
       s.persist(tbRecuperoDirecto);
       for (TbRecuperoDirectoHecho tbRecuperoDirectoHecho : listaTbRecuperoDirectoHecho) {
         s.persist(tbRecuperoDirectoHecho);
@@ -7056,8 +7056,8 @@ public class BussinessSuministro implements BussinessSuministroLocal {
               .uniqueResult();
       if (tbServicio != null) {
         Fecha now = new Fecha();
-        tx = s.beginTransaction();
-        tx.begin();
+        tx = Ses.beginTransaction(s);
+        
         registrarCargoSuministroRecupero(s, now.getAnio(), now.getMes() + 1, tbServicio,
             tbSuministro, montoRecupero);
         tx.commit();
@@ -7584,8 +7584,7 @@ public class BussinessSuministro implements BussinessSuministroLocal {
     String mensajeOpcional = "";
     try {
       s = Sesion.getSesionComercial();
-      tx = s.beginTransaction();
-      tx.begin();
+      tx = Ses.beginTransaction(s);
 
       int idTipoFinalizacionReclamo = -1;
       switch (tipoDocumentoReclamo) {
@@ -7836,8 +7835,8 @@ public class BussinessSuministro implements BussinessSuministroLocal {
     String anteriorEstablecimiento = "";
     try {
       s = Sesion.getSesionComercial();
-      tx = s.beginTransaction();
-      tx.begin();
+      tx = Ses.beginTransaction(s);
+      
       TbClienteRucEstablecimiento tbClienteRucEstablecimiento = s
           .createQuery(
               "FROM TbClienteRucEstablecimiento t WHERE t.idCorrClienteRucEstablecimiento = :id",
@@ -8344,8 +8343,8 @@ public class BussinessSuministro implements BussinessSuministroLocal {
     TbUsuario operador;
     try {
       s = Sesion.getSesionComercial();
-      tx = s.beginTransaction();
-      tx.begin();
+      tx = Ses.beginTransaction(s);
+      
       TbSuministro tbSuministro = null;
       if (toFicha.getNumInscripcion() != null) {
         tbSuministro =
@@ -8670,8 +8669,8 @@ public class BussinessSuministro implements BussinessSuministroLocal {
     String anteriorDireccionReparto = "";
     try {
       s = Sesion.getSesionComercial();
-      tx = s.beginTransaction();
-      tx.begin();
+      tx = Ses.beginTransaction(s);
+      
       TbSuministro tbSuministro =
           s.createQuery("FROM TbSuministro t WHERE t.numInscripcion = :numInscripcion",
               TbSuministro.class).setParameter("numInscripcion", numInscripcion).uniqueResult();

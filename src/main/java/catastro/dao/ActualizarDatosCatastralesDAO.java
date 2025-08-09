@@ -153,12 +153,7 @@ public class ActualizarDatosCatastralesDAO implements ActualizarDatosCatastrales
         if (id_subLote > 0) {
             suministro.setSublote(id_subLote);
         }
-//        TbConexionAgua tbca = suministro.getTbConexionAgua();
-//        tbca.setTbSectorAgua(new TbSectorAgua(id_sector, id_provincia, id_distrito));
-//        suministro.setTbConexionAgua(tbca);
-//        TbConexionDesague tbcd = suministro.getTbConexionDesague();
-//        tbcd.setTbSectorDesague(new TbSectorDesague(id_sector, id_provincia, id_distrito));
-//        suministro.setTbConexionDesague(tbcd);
+        
         try {
 
             //-------------------Unidad Uso

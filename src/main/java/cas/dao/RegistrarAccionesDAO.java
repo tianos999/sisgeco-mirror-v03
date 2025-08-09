@@ -9,6 +9,7 @@ import comercial.entity.TbTipoClasificacionAccionArea;
 import comercial.helper.Parametro;
 import helper.Fecha;
 import helper.PropiedadesSistema;
+import helper.Ses;
 import java.util.Calendar;
 import java.util.List;
 import org.hibernate.Session;
@@ -59,8 +60,7 @@ public class RegistrarAccionesDAO implements RegistrarAccionesDAOLocal {
     Boolean accionConCargo = null;
     try {
 
-      transaccion = s.beginTransaction();
-      transaccion.begin();
+      transaccion = Ses.beginTransaction(s);
 
       tbAccion.setTbTipoClasificacionAccionArea(tbTipoClasificacionAccionArea);
       tbAccion.setFlagAnulada(Boolean.FALSE);

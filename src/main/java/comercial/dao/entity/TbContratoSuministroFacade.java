@@ -8,6 +8,7 @@ import comercial.entity.TbContratoSuministro;
 import comercial.entity.TbContratoSuministroPendiente;
 import comercial.entity.TbOficioRpta;
 import comercial.entity.TbSuministro;
+import helper.Ses;
 import java.util.List;
 import org.hibernate.Session;
 import org.hibernate.Transaction;
@@ -34,8 +35,7 @@ public class TbContratoSuministroFacade extends AbstractFacade<TbContratoSuminis
 
     Transaction tx = null;
     try {
-      tx = s.beginTransaction();
-      tx.begin();
+      tx = Ses.beginTransaction(s);
       s.persist(tbContratoSuministroPendiente);
       s.flush();
       tbOficioRpta.setIdCorrNumContratoPendiente(

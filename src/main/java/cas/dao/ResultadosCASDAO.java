@@ -91,6 +91,7 @@ public class ResultadosCASDAO implements ResultadosCASDAOLocal {
 				: "TestPrueba";
 			
 			tx = s.beginTransaction();
+			
 			TablaTemporal tablaTemporal = s.createNamedQuery("TablaTemporal.CreaTablaTemp", TablaTemporal.class)
 				.setParameter("username", username)
 				.setParameter("ip", PropiedadesSistema.getIp())

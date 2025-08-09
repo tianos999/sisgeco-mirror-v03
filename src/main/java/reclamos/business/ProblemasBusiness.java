@@ -46,6 +46,7 @@ import exceptions.ExceptionReclamos;
 import helper.Fecha;
 import helper.Funciones;
 import helper.OrdenaListas;
+import helper.Ses;
 import helper.Utiles_Convert_Entidad_TO;
 import jakarta.persistence.criteria.CriteriaBuilder;
 import jakarta.persistence.criteria.CriteriaQuery;
@@ -664,29 +665,6 @@ public class ProblemasBusiness implements ProblemasBusinessLocal {
 		try {
 			transaction = s.beginTransaction();
 			problemaDaoLocal.registrarProblema(s, tbProblema, tbProblemaSolicitante, tbProblemaDocumentosAdjuntos);
-			/*
-			 * Thread t = new Thread(new Runnable() {
-			 * 
-			 * @Override public void run() { String idTipoProblema =
-			 * tbProblema.getTbTipoReclamoProblema().getIdTipoProblemaT();
-			 * System.out.println("idTipoProblema: " + idTipoProblema);
-			 * System.out.println("getval: " +
-			 * Parametro.IdTipoProblema_GENERAL_OPERACIONAL.getVal());
-			 * if(idTipoProblema.equals(Parametro.IdTipoProblema_GENERAL_OPERACIONAL.getVal(
-			 * ))) enviarCorreoProblemaAlcanceGeneral(s, tbProblema); } }); t.start();
-			 */
-			// Usamos hilos, envio de correo demora por lo que el registro del problema se
-			// retrasa
-			// El registro de problema y envio de correo en hilos diferentes hace que no se
-			// genere el id corr de problema que necesita el eail. Por el primero no va en
-			// hilo.
-			/*
-			 * Thread t1 = new Thread(new Runnable() {
-			 * 
-			 * @Override public void run() { problemaDaoLocal.registrarProblema(s,
-			 * tbProblema, tbProblemaSolicitante, tbOrdenTrabajo); } }); t1.start();
-			 */
-
 			transaction.commit();
 		} catch (RuntimeException e) {
 			if (transaction != null) {
@@ -982,6 +960,7 @@ public class ProblemasBusiness implements ProblemasBusinessLocal {
 		try {
 			s = Sesion.getSesionComercial();
 			transaction = s.beginTransaction();
+			
 			TbProblema tbProblema = tbProblemaFacadeLocal.find(s, numProblema);
 			evaluarProblema(tbProblema);
 			if (!tbProblema.getFlagPendiente() || (tbProblema.getTbProblemaConformidad() != null
@@ -1336,17 +1315,16 @@ public class ProblemasBusiness implements ProblemasBusinessLocal {
 	@Override
 	public String finalizarProcesoProblemaAutomatico() throws Exception {
 		Session s = null;
-		Transaction transaccion = null;
+		Transaction tx = null;
 		String resultado = null;
 		try {
 			s = Sesion.getSesionComercial();
-			transaccion = s.beginTransaction();
-			transaccion.begin();
+			tx = Ses.beginTransaction(s);
 			resultado = tbProblemaFacadeLocal.finalizarProcesoProblemaAutomatico(s);
-			transaccion.commit();
+			tx.commit();
 		} catch (Exception e) {
-			if (transaccion != null)
-				transaccion.rollback();
+			if (tx != null)
+			  tx.rollback();
 			throw e;
 		} finally {
 			Sesion.cerrarSession(s);
