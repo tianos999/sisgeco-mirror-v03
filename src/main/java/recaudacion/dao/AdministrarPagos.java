@@ -599,17 +599,13 @@ public class AdministrarPagos implements AdministrarPagosLocal {
 		Transaction tx = null;
 		boolean ejecutarCommitRollbackEnEsteMetodo = true;
 		try {
-			/* Detectar si transaccion ya fue abierta desde metodo invocador */
-			if (s.getTransaction() == null) {
-			  tx = Ses.beginTransaction(s);
-			} else {
-				tx = s.getTransaction();
-				if (!tx.isActive())
-					tx.begin();
-				else
-					ejecutarCommitRollbackEnEsteMetodo = false;
-			}
-			/**/
+		  
+		  tx = Ses.beginTransaction(s);
+		  
+		  if (tx == null) {
+		    ejecutarCommitRollbackEnEsteMetodo = false;
+		  }
+		  
 			s.merge(tbNota);
 			TbReciboColateral tbReciboColateral = tbNota.getTbReciboColateral();
 			if (tbReciboColateral != null)
@@ -693,7 +689,12 @@ public class AdministrarPagos implements AdministrarPagosLocal {
 		Transaction tx = null;
 		boolean ejecutarCommitRollbackEnEsteMetodo = true;
 		try {
-		    tx = Ses.beginTransaction(s);
+          tx = Ses.beginTransaction(s);
+          
+          if (tx == null) {
+            ejecutarCommitRollbackEnEsteMetodo = false;
+          }
+          
 			s.merge(tbNota);
 			TbReciboColateral tbReciboColateral = tbNota.getTbReciboColateral();
 			if (tbReciboColateral != null)
@@ -786,7 +787,8 @@ public class AdministrarPagos implements AdministrarPagosLocal {
 
 		Transaction tx = null;
 		try {
-		    tx = Ses.beginTransaction(s);
+			tx = s.beginTransaction();
+			tx.begin();
 			s.merge(tbNota);
 
 			TbSolicitudServicio tbSolicitudServicio = (TbSolicitudServicio) s.get(TbSolicitudServicio.class,
@@ -1605,7 +1607,11 @@ public class AdministrarPagos implements AdministrarPagosLocal {
 		Transaction tx = null;
 		boolean ejecutarCommitRollbackEnEsteMetodo = true;
 		try {
-		  tx = Ses.beginTransaction(s);
+          tx = Ses.beginTransaction(s);
+          
+          if (tx == null) {
+            ejecutarCommitRollbackEnEsteMetodo = false;
+          }
 
 			s.merge(tbReciboColateral);
 			s.persist(tbRecaudacionDiaria);
@@ -1650,7 +1656,12 @@ public class AdministrarPagos implements AdministrarPagosLocal {
 		Transaction tx = null;
 		boolean ejecutarCommitRollbackEnEsteMetodo = true;
 		try {
-		  tx = Ses.beginTransaction(s);
+          tx = Ses.beginTransaction(s);
+          
+          if (tx == null) {
+            ejecutarCommitRollbackEnEsteMetodo = false;
+          }
+          
 			s.merge(tbNota);
 			TbReciboColateral tbReciboColateral = tbNota.getTbReciboColateral();
 			if (tbReciboColateral != null)
@@ -1721,18 +1732,11 @@ public class AdministrarPagos implements AdministrarPagosLocal {
 		Transaction tx = null;
 		boolean ejecutarCommitRollbackEnEsteMetodo = true;
 		try {
-			/* Detectar si transaccion ya fue abierta desde metodo invocador */
-			if (s.getTransaction() == null) {
-				tx = s.beginTransaction();
-				tx.begin();
-			} else {
-				tx = s.getTransaction();
-				if (!tx.isActive())
-					tx.begin();
-				else
-					ejecutarCommitRollbackEnEsteMetodo = false;
-			}
-			/**/
+          tx = Ses.beginTransaction(s);
+          
+          if (tx == null) {
+            ejecutarCommitRollbackEnEsteMetodo = false;
+          }
 
 			s.merge(tbNotaCobranza);
 			s.persist(tbRecaudacionDiaria);
@@ -1834,7 +1838,8 @@ public class AdministrarPagos implements AdministrarPagosLocal {
 		List<TbReciboFacturacionCargos> lista_CargoCuotaConvenio = new ArrayList<TbReciboFacturacionCargos>(1);
 		Transaction tx = null;
 		try {
-		  tx = Ses.beginTransaction(s);
+			tx = s.beginTransaction();
+			tx.begin();
 			s.merge(tbReciboFacturacion);
 			
 			// ======================
