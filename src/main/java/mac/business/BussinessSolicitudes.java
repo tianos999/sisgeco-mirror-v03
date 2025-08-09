@@ -186,9 +186,14 @@ public class BussinessSolicitudes implements BussinessSolicitudesLocal {
     Session s = null;
     try {
       s = Sesion.getSesionComercial();
-      if (Parametro.IdArea_CLIENTE.compare(tbSeguimientoSolicitudServicio.getIdAreaSiguienteT()))
+
+      Boolean condition =
+          Parametro.IdArea_CLIENTE.compare(tbSeguimientoSolicitudServicio.getIdAreaSiguienteT());
+
+      if (condition)
         tbSeguimientoSolicitudServicio.getTbSolicitudServicio()
             .setIdEstadoAtencionT(Parametro.IdEstadoAtencionSolicitudT_ATENDIDO.getVal());
+
       administrarSolicitudesDAOLocal.derivarSolicitud(s, tbSeguimientoSolicitudServicio);
     } catch (Exception e) {
       throw e;
@@ -3530,17 +3535,15 @@ public class BussinessSolicitudes implements BussinessSolicitudesLocal {
     if (tbClienteOficinaVirtual != null)
       throw new ExceptionComercial(
           "EL SUMINISTRO INGRESADO YA TIENE ASOCIADO UN CLIENTE DE LA OFICINA VIRTUAL");
-    
+
     String sql = """
-      select * 
-      from f_verificar_suministro_cliente_oficina_virtual(
-      :numInscripcion,:titularSuministro);""";
-    
+        select *
+        from f_verificar_suministro_cliente_oficina_virtual(
+        :numInscripcion,:titularSuministro);""";
+
     Boolean flagNombreDeTitularEsCorrecto = s.createNativeQuery(sql, Boolean.class)
         .setParameter("numInscripcion", tbSuministro.getNumInscripcion())
-        .setParameter("titularSuministro", titularSuministro)
-        .setCacheable(false)
-        .uniqueResult();
+        .setParameter("titularSuministro", titularSuministro).setCacheable(false).uniqueResult();
 
     System.out.println("flagNombreDeTitularEsCorrecto: " + flagNombreDeTitularEsCorrecto);
     if (Boolean.FALSE == flagNombreDeTitularEsCorrecto)

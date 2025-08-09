@@ -4,7 +4,6 @@ import comercial.entity.TbSuministroTitular;
 import comercial.helper.Parametro;
 import exceptions.ExceptionComercial;
 import helper.Ses;
-import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.List;
 import org.hibernate.Session;
@@ -14,7 +13,6 @@ import org.hibernate.transform.Transformers;
 import org.springframework.stereotype.Repository;
 
 import pojo.entity.ca_TableBeanBinding_Suministros_x_CodCastastral;
-import to.TO_ChequeTransferencia;
 import to.TO_TableBeanBinding_SumiUsuario;
 
 /**

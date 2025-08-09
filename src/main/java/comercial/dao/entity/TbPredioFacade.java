@@ -31,22 +31,35 @@ public class TbPredioFacade extends AbstractFacade<TbPredio> implements TbPredio
     String sql = """
         select count(*)
         from tb_predio
-        where id_provincia=?
-        and id_distrito=?
-        and id_sector_comercial=?
-        and id_manzana=?
-        and lote=?
-        and subLote=?
-        """;
+        where id_provincia = :id_provincia
+        and id_distrito = :id_distrito
+        and id_sector_comercial = :id_sector
+        and id_manzana = :id_manzana
+        and lote = :id_lote
+        and subLote = :id_subLote""";
 
-    Query<Long> q = s.createNativeQuery(sql, Long.class).setParameter("id_provincia", id_provincia)
-        .setParameter("id_distrito", id_distrito).setParameter("id_sector", id_sector)
-        .setParameter("id_manzana", id_manzana).setParameter("id_lote", id_lote)
-        .setParameter("id_lote", id_subLote);
+    boolean out = false;
 
-    int num = Integer.parseInt(q.uniqueResult().toString());
+    try {
+      Query<Integer> q = s.createNativeQuery(sql, Integer.class)
+          .setParameter("id_provincia", id_provincia)
+          .setParameter("id_distrito", id_distrito)
+          .setParameter("id_sector", id_sector)
+          .setParameter("id_manzana", id_manzana)
+          .setParameter("id_lote", id_lote)
+          .setParameter("id_subLote", id_subLote);
 
-    return (num == 0);// significa ke no se reipte el sublote
+      Integer count = q.uniqueResult();
+
+      // significa ke no se reipte el sublote
+      out = (count == 0);
+
+    } catch (Exception e) {
+      verlog.warn(e.toString());
+      throw e;
+    }
+
+    return out;
   }
 
   @Override

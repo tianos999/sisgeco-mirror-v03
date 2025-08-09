@@ -9089,10 +9089,18 @@ public class BussinessSuministro implements BussinessSuministroLocal {
     TbSuministroSubsidiado tbSuministroSubsidiado = null;
     try {
       s = Sesion.getSesionComercial();
-      tbSuministroSubsidiado = s.createQuery(
-          "FROM TbSuministroSubsidiado t WHERE t.tbSuministro = :numInscripcion and t.subsidioVigente=:vigente order by t.idCorrSuministroSubsidiado desc",
-          TbSuministroSubsidiado.class).setParameter("numInscripcion", numInscripcion)
-          .setParameter("vigente", true).setMaxResults(1).uniqueResult();
+      
+      String hql = """
+        FROM TbSuministroSubsidiado t 
+        WHERE t.tbSuministro.numInscripcion = :numInscripcion 
+        and t.subsidioVigente = :vigente 
+        order by t.idCorrSuministroSubsidiado desc""";
+      
+      tbSuministroSubsidiado = s.createQuery(hql, TbSuministroSubsidiado.class)
+          .setParameter("numInscripcion", numInscripcion)
+          .setParameter("vigente", true)
+          .setMaxResults(1)
+          .uniqueResult();
 
     } catch (Exception e) {
       throw e;

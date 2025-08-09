@@ -11,17 +11,17 @@ public class Ses {
         return (BigInteger) rowArray[index];
       }
     }
-    return BigInteger.ZERO;
+    return null;
   }
 
-  public static int rowInt(Object row, int index) {
+  public static Integer rowInt(Object row, int index) {
     if (row instanceof Object[]) {
       Object[] rowArray = (Object[]) row;
-      if (index >= 0 && index < rowArray.length && rowArray[index] instanceof Number) {
-        return ((Number) rowArray[index]).intValue();
+      if (index >= 0 && index < rowArray.length && rowArray[index] instanceof Integer) {
+        return ((Integer) rowArray[index]).intValue();
       }
     }
-    return Integer.MIN_VALUE;
+    return null;
   }
 
   public static String rowStr(Object row, int index) {
@@ -51,6 +51,6 @@ public class Ses {
         return BigInteger.valueOf((Long) rowArray[index]);
       }
     }
-    return BigInteger.ZERO;
+    return null;
   }
 }

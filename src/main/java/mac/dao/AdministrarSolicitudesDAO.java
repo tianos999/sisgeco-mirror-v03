@@ -156,8 +156,13 @@ public class AdministrarSolicitudesDAO implements AdministrarSolicitudesDAOLocal
   @Override
   public void derivarSolicitud(Session s,
       TbSeguimientoSolicitudServicio tbSeguimientoSolicitudServicio) throws HibernateException {
+    
     Transaction tx = s.beginTransaction();
-    tx.begin();
+    
+    if (!tx.isActive()) {
+      tx.begin();
+    }
+    
     try {
       derivarSolicitudSinTx(s, tbSeguimientoSolicitudServicio);
       s.flush();

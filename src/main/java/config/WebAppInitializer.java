@@ -27,6 +27,8 @@ public class WebAppInitializer implements WebApplicationInitializer {
 	public void onStartup(ServletContext servletContext) {
 		
 		AnnotationConfigWebApplicationContext rootContext = new AnnotationConfigWebApplicationContext();
+		rootContext.setDisplayName("SISGECO - SISTEMA DE GESTIÓN COMERCIAL");
+		
 		rootContext.register(
 			DataSourceConfig.class,
 			HibernateConfig.class, 

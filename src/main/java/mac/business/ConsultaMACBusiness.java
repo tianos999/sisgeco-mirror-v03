@@ -104,7 +104,6 @@ import pojo.entity.mac_TableBeanBinding_Recibos_x_Suministro;
 import pojo.entity.mac_TableBeanBinding_Solicitud_Impugnacion;
 import pojo.entity.mac_TableBeanBinding_Solicitudes_Reclamos;
 import pojo.entity.mac_TableBeanBinding_buscarSuministro_Avanzada;
-import recaudacion.dao.AdministrarPagosLocal;
 import reclamos.business.NegociacionBusiness;
 import reportes.beans.DatosAdjuntosSolicitud;
 import seguridad.servicios.ServicioUsuario;
@@ -171,8 +170,6 @@ public class ConsultaMACBusiness implements ConsultaMACBusinessLocal {
   @Autowired
   private AdministrarSolicitudesDAOLocal administrarSolicitudesDAOLocal;
   @Autowired
-  private AdministrarPagosLocal administrarPagosLocal;
-  @Autowired
   private ServicioUsuario servicioUsuario;
 
   public void setConsultaMACDAOLocal(ConsultaMACDAOLocal consultaMACDAOLocal) {
@@ -206,10 +203,6 @@ public class ConsultaMACBusiness implements ConsultaMACBusinessLocal {
   public void setAdministrarSolicitudesDAOLocal(
       AdministrarSolicitudesDAOLocal administrarSolicitudesDAOLocal) {
     this.administrarSolicitudesDAOLocal = administrarSolicitudesDAOLocal;
-  }
-
-  public void setAdministrarPagosLocal(AdministrarPagosLocal administrarPagosLocal) {
-    this.administrarPagosLocal = administrarPagosLocal;
   }
 
   @Override
@@ -2344,25 +2337,51 @@ public class ConsultaMACBusiness implements ConsultaMACBusinessLocal {
   @Override
   public TO_SolicitudFactibilidadOficioRpta buscarFactibilidadBySolicitud(Long numSolicitud)
       throws Exception {
+    
     Session s = null;
-    TO_SolicitudFactibilidadOficioRpta datosFactibilidad = null;
+    TO_SolicitudFactibilidadOficioRpta out = null;
+    
     try {
       s = Sesion.getSesionComercial();
+      
+      String sql = """
+        select * from sp_datos_solicitud_factibilidad(:numSolicitud)""";
+      
+      List<Object[]> rows = s.createNativeQuery(sql, Object[].class)
+          .setParameter("numSolicitud", numSolicitud)
+          .getResultList();
 
-      datosFactibilidad = s
-          .createNativeQuery("select * from sp_datos_solicitud_factibilidad(:numSolicitud)",
-              TO_SolicitudFactibilidadOficioRpta.class)
-          .setParameter("numSolicitud", numSolicitud).getSingleResult();
-
-      if (datosFactibilidad == null) {
+      if (rows == null || rows.isEmpty()) {
         throw new ExceptionComercial("NO SE ENCONTRÓ FACTIBILIDAD PARA SOLICITUD " + numSolicitud);
       }
+      
+      Object[] row = rows.get(0);
+      out = new TO_SolicitudFactibilidadOficioRpta();
+      out.setNum_solicitud(Ses.rowLongToBigInt(row, 0));
+      out.setServicios(Ses.rowStr(row, 1));
+      out.setFecha_solicitud(Ses.rowStr(row, 2));
+      out.setId_estado_solicitud(Ses.rowInt(row, 3));
+      out.setDesc_estado_solicitud(Ses.rowStr(row, 4));
+      out.setNum_factibilidad(Ses.rowLongToBigInt(row, 5));
+      out.setFecha_factibilidad(Ses.rowStr(row, 6));
+      out.setSolicitante(Ses.rowStr(row, 7));
+      out.setNum_inscripcion(Ses.rowLongToBigInt(row, 8));
+      out.setId_provincia(Ses.rowInt(row, 9));
+      out.setId_distrito(Ses.rowInt(row, 10));
+      out.setId_area_actual_solicitud(Ses.rowInt(row, 11));
+      out.setDesc_area_actual_solicitud(Ses.rowStr(row, 12));
+      out.setOficio(Ses.rowStr(row, 13));
+      out.setFecha_oficio(Ses.rowStr(row, 14));
+      out.setFlag_factibilidad_anulada(Ses.rowBool(row, 15));
+      out.setFlag_oficio_rpta_anulado(Ses.rowBool(row, 16));
+      
     } catch (Exception e) {
       throw e;
     } finally {
       Sesion.cerrarSession(s);
     }
-    return datosFactibilidad;
+    
+    return out;
   }
 
   @Override
@@ -2441,25 +2460,31 @@ public class ConsultaMACBusiness implements ConsultaMACBusinessLocal {
     try {
       s = Sesion.getSesionComercial();
       transaccion = s.beginTransaction();
-      transaccion.begin();
+      
+      if (!transaccion.isActive()) {
+        transaccion.begin();
+      }
+      
       s.persist(tbFactibilidadAnulacionAutorizada);
       s.flush();
+      
       if (numInscripcion != null) {
+        
+        String descripcion = "AUTORIZACIÓN DE ANULACIÓN DE FACTIBILIDAD DE LA SOLICITUD N° "
+            + tbFactibilidadAnulacionAutorizada.getNumSolicitud() + ", POR USUARIO "
+            + servicioUsuario.getDniUsuario() + " - " + servicioUsuario.getUsuarioLogueado();
+        
         TbComportamientoComercial comportamientoComercial = new TbComportamientoComercial();
-        comportamientoComercial
-            .setDescripcion("AUTORIZACIÓN DE ANULACIÓN DE FACTIBILIDAD DE LA SOLICITUD N° "
-                + tbFactibilidadAnulacionAutorizada.getNumSolicitud() + ", POR USUARIO "
-                + servicioUsuario.getDniUsuario() + " - " + servicioUsuario.getUsuarioLogueado());
+        comportamientoComercial.setDescripcion(descripcion);
         comportamientoComercial.setFechaProceso(Calendar.getInstance().getTime());
-        comportamientoComercial
-            .setIdTipoAnexo(Parametro.IdAnexo_AUTORIZACION_ANULACION_FACTIBILIDAD.getVal());
-        comportamientoComercial.setNumAnexo(
-            "" + tbFactibilidadAnulacionAutorizada.getTbFactibilidad().getNumFactibilidad());
+        comportamientoComercial.setIdTipoAnexo(Parametro.IdAnexo_AUTORIZACION_ANULACION_FACTIBILIDAD.getVal());
+        comportamientoComercial.setNumAnexo("" + tbFactibilidadAnulacionAutorizada.getTbFactibilidad().getNumFactibilidad());
         comportamientoComercial.setTbSuministro(new TbSuministro(numInscripcion));
         comportamientoComercial.setIdUsuarioRegistro(servicioUsuario.getDniUsuario());
         s.persist(comportamientoComercial);
         s.flush();
       }
+      
       transaccion.commit();
     } catch (Exception e) {
       if (transaccion != null) {
