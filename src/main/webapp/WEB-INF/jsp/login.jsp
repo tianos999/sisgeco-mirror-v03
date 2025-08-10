@@ -34,7 +34,7 @@
 			<div id="div_PrincipalLoginInterno">
 				<div id="div_PLI_con">
 					<div id="div_PLI_tit">
-						<p><label class="lbinfo4 f12pt">SISTEMA DE GESTI&Oacute;N COMERCIAL - SISGECO 1.1</label></p>
+						<p><label class="lbinfo4 f12pt">SISTEMA DE GESTI&Oacute;N COMERCIAL - SISGECO 2.3</label></p>
 						<p><label class="lbinfo4 f11pt">INICIO DE SESI&Oacute;N</label></p>
 					</div>
 					<div>

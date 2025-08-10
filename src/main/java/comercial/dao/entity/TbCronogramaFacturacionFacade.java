@@ -27,19 +27,19 @@ public class TbCronogramaFacturacionFacade extends AbstractFacade<TbCronogramaFa
         
         String hql = """
 			SELECT t from TbCronogramaFacturacion t 
-			WHERE t.tbCronogramaFacturacionPK.idProvincia = :tbCronogramaFacturacionPK.idProvincia
-			AND t.tbCronogramaFacturacionPK.idDistrito = :tbCronogramaFacturacionPK.idDistrito
-			AND t.tbCronogramaFacturacionPK.ciclo = :tbCronogramaFacturacionPK.ciclo
+			WHERE t.tbCronogramaFacturacionPK.idProvincia = :idProvincia
+			AND t.tbCronogramaFacturacionPK.idDistrito = :idDistrito
+			AND t.tbCronogramaFacturacionPK.ciclo = :ciclo
 			ORDER BY t.tbCronogramaFacturacionPK.anio DESC, t.tbCronogramaFacturacionPK.mes DESC""";
         
         List list = s.createQuery(hql, TbCronogramaFacturacion.class)
-    		.setParameter("tbCronogramaFacturacionPK.idProvincia", tbCronogramaFacturacionPK.getIdProvincia())
-			.setParameter("tbCronogramaFacturacionPK.idDistrito", tbCronogramaFacturacionPK.getIdDistrito())
-			.setParameter("tbCronogramaFacturacionPK.ciclo", tbCronogramaFacturacionPK.getCiclo())
+    		.setParameter("idProvincia", tbCronogramaFacturacionPK.getIdProvincia())
+			.setParameter("idDistrito", tbCronogramaFacturacionPK.getIdDistrito())
+			.setParameter("ciclo", tbCronogramaFacturacionPK.getCiclo())
 			.setMaxResults(1)
 			.list();
 			
-        if(list!= null && !list.isEmpty()){
+        if (list!= null && !list.isEmpty()) {
             tbCronogramaFacturacionUltimo = (TbCronogramaFacturacion) list.get(0);
         }
 

@@ -122,6 +122,7 @@ import org.hibernate.annotations.LazyCollectionOption;
 public class TbSuministro implements Serializable {
 
   private static final long serialVersionUID = 1L;
+  
   @Id
   @Basic(optional = false)
   @Column(name = "num_inscripcion")

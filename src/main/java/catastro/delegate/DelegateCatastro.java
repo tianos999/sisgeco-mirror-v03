@@ -166,28 +166,20 @@ public class DelegateCatastro {
 	
 	@Autowired
 	private FacadePredioLocal facadePredioLocal;
-	
 	@Autowired
 	private FacadeSuministroLocal facadeSuministroLocal;
-	
 	@Autowired
 	private FacadeDocumentosLocal facadeDocumentosLocal;
-	
 	@Autowired
 	private FacadeFactibilidadLocal facadeFactibilidadLocal;
-	
 	@Autowired
 	private GestionFacadeMedidores gestionFacadeRemote;
-	
 	@Autowired
 	private FacadeAdministrarTablasLocal facadeAdministrarTablasLocal;
-	
 	@Autowired
 	private FacadeDiametroEjecucionLocal facadeDiametroEjecucionLocal;
-	
 	@Autowired
 	private FacadeAministrarDescuentoPlanillaLocal facadeAministrarDescuentoPlanilla;
-	
 	@Autowired
 	private FacadeActualizarSecuenciasLocal facadeActualizarSecuenciasLocal;
 

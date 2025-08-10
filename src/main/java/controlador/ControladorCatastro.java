@@ -5931,6 +5931,7 @@ public class ControladorCatastro {
         Integer lote = Util_Request.getInt(req, "hddLoteCSCC_Cat");
         Integer subLote = Util_Request.getInt(req, "hddSubLoteCSCC_Cat");
         Map parametros = new HashMap();
+        
         try {
             parametros.put("id_provincia", idProvincia);
             parametros.put("id_distrito", idDistrito);
@@ -5943,6 +5944,7 @@ public class ControladorCatastro {
         } catch (Exception ex) {
             verlog.warn("GenerarReporteConsultaSumPorCodCat.htm", ex);
         }
+        
         visualizarReporteWeb(parametros, "Rep_CA_ConsultaSumPorCodCat", req, res, "CONSULTA SUMINISTROS POR COD.CATASTRAL");
         return "#";
     }
@@ -5964,17 +5966,12 @@ public class ControladorCatastro {
         } catch (ExceptionAdministrarSuministro ex) {
             respuesta.setMensaje(ex.toString());
             respuesta.setId(TO_Respuesta.FRACASO);
-
-//            verlog.warn("====== EXCEPTIONCOMERCIAL: obtenerSuministroConGrupos.htm ===========", ex);
         } catch (Exception ex) {
             respuesta.setMensaje("EXCEPCI&Oacute;N: " + ex.toString());
             respuesta.setId(TO_Respuesta.ERROR_EXCEPCION);
-
-//            verlog.warn("====== EXCEPTION: obtenerSuministroConGrupos.htm ===========", ex);
         } finally {
             return JSONSerializer.toJSON(respuesta).toString();
         }
-
     }
 
     @RequestMapping(value = "actualizarCicloSuministro.htm")
@@ -5986,6 +5983,7 @@ public class ControladorCatastro {
             int numCiclo = Util_Request.getInt(request, "numCiclo");
 
             boolean b = delegateCatastro.actualizarCicloSuministro(numInscripcion, numCiclo);
+            
             if (b) {
                 respuesta.setMensaje("SE ACTUALIZ&Oacute; EL CICLO DEL SUMINISTRO");
                 respuesta.setId(TO_Respuesta.EXITO);

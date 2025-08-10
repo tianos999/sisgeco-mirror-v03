@@ -151,7 +151,7 @@ public class CalidadBusiness {
       tx.commit();
     } catch (Exception e) {
       verlog.warn("ERROR: ", e);
-      //System.out.println("ERROR");
+      
       if (tx != null) {
         tx.rollback();
       }
@@ -161,7 +161,6 @@ public class CalidadBusiness {
       Sesion.cerrarSession(s);
     }
     return rpta;
-
   }
 
   //tipo_generado 1 = solo generado, tipo_generado 2 = generado y guardado --, String array_suministros
@@ -205,7 +204,6 @@ public class CalidadBusiness {
         s.flush();
         System.out.println(
             "tbControlCalidadPrograma numero = " + tbControlCalidadPrograma.getNumeroPrograma());
-//                calidadDAO.crearControlCalidadPrograma(tbControlCalidadPrograma);
       }
       Long id_generado = tbControlCalidadPrograma.getNumeroPrograma();
       JSONArray listado = new JSONArray();
@@ -266,13 +264,8 @@ public class CalidadBusiness {
                     .setParameter("codigoPunto", "RDN" + valores[0].trim()).getSingleResult();
                 //Integer num_sector_agua = -1; // se considero que ya no se usa el sector operacional 06/09/2016 4:08 pm
                 if (tbControlCalidadPuntos != null) {
-                  //System.out.println("punto = " + tbControlCalidadPuntos.getDescripcion());
-                } else {/*
-                                     num_sector_agua = Integer.parseInt(s.createSQLQuery("SELECT num_sector_agua from tb_conexion_agua WHERE num_inscripcion=" + valores[0].trim() + ";")
-                                     .uniqueResult()
-                                     .toString());*/
-
-                  //System.out.println(">>>>>> SUMINISTRO = " + valores[0].trim() + " num_sector_agua" + num_sector_agua);
+                  
+                } else {
 
                   String hql = """
                           insert into TbControlCalidadPuntos (
@@ -286,8 +279,7 @@ public class CalidadBusiness {
                               :idDistrito, :valor5, :valor3, :valor0, :valor1, :valor2,
                               '', '', :fecha, :dniUsuario, :usuarioLogueado, '',
                               '', '', -1, -1, '', ''
-                          )
-                      """;
+                          )""";
 
                   Integer agregadoPunto = s.createNativeQuery(sql, Integer.class)
                       .setParameter("codigoPunto", "RDN" + valores[0].trim())
@@ -302,9 +294,8 @@ public class CalidadBusiness {
                       .setParameter("dniUsuario", servicioUsuario.getDniUsuario())
                       .setParameter("usuarioLogueado", servicioUsuario.getUsuarioLogueado())
                       .executeUpdate();
-
-                  // System.out.println(">>>>>> PRUEBA GUARDADA EN SUMINISTRO = " + valores[0].trim() + " agregado_punto" + agregado_punto);
                 }
+                
                 //hasta aqui ya se existe el punto
                 //agregamos programa punto
                 String sqlAgregado_programa_punto =

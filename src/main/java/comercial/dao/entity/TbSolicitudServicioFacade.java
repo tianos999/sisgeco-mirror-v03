@@ -1,8 +1,3 @@
-/*
- * To change this template, choose Tools | Templates
- * and open the template in the editor.
- */
-
 package comercial.dao.entity;
 
 
@@ -21,7 +16,6 @@ public class TbSolicitudServicioFacade extends AbstractFacade<TbSolicitudServici
 
 	@Override
 	public List<TbSolicitudServicio> findRange(int[] range) {
-		// TODO Auto-generated method stub
 		return null;
 	}
 

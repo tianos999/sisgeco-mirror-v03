@@ -8,6 +8,7 @@ import comercial.entity.TbTipoAccion;
 import comercial.entity.TbTipoClasificacionAccionArea;
 import comercial.helper.Sesion;
 import exceptions.ExceptionComercial;
+import helper.Ses;
 import java.io.InputStream;
 import java.util.Calendar;
 import java.util.Date;
@@ -231,11 +232,11 @@ public class ConsultaCASBusiness implements ConsultaCASBusinessLocal {
     public Object[] levantarImpedimentosMasivo(int idProvincia, MultipartFile archivo) throws Exception {
         Integer codigo = 0; // 1: lista con onbservaciones, 2: lista sin observaciones
         List<LevantarImpedimentos> lista = null;
-        Transaction transaction = null;  
+        Transaction tx = null;  
         Session s = null;
         try {
             s = Sesion.getSesionComercial();
-            transaction = s.beginTransaction();
+            tx = Ses.beginTransaction(s);
             
             StringBuilder csvData = new StringBuilder();
             InputStream inputStream = archivo.getInputStream();
@@ -300,9 +301,9 @@ public class ConsultaCASBusiness implements ConsultaCASBusinessLocal {
             }
             System.out.println("lista.size(): " + lista.size());
             
-            transaction.commit();
+            tx.commit();
         } catch (Exception e) {
-            if (transaction != null) transaction.rollback();            
+            if (tx != null) tx.rollback();
             throw e;
         } finally {
             Sesion.cerrarSession(s);

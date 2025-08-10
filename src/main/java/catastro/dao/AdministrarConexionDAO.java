@@ -109,7 +109,7 @@ public class AdministrarConexionDAO implements AdministrarConexionDAOLocal {
         Session sesion = Sesion.getSesionComercial();
         transaccion = sesion.beginTransaction();
         transaccion.begin();
-//        TablaTemporal tablaTemporal = (TablaTemporal) sesion.createNamedQuery("TablaTemporal.CreaTablaTemp").setString(0, SecurityContextHolder.getContext().getAuthentication() != null ? ((UserDetails) SecurityContextHolder.getContext().getAuthentication().getPrincipal()).getUsername() : "TestPrueba").setString(1, PropiedadesSistema.getIp()).setString(2, PropiedadesSistema.getHost()).uniqueResult();
+        
         try {
             if (tbConexionAgua.getFlagIndependizacion()) {
                 MutationQuery mutation = sesion.createMutationQuery(
@@ -156,7 +156,7 @@ public class AdministrarConexionDAO implements AdministrarConexionDAOLocal {
         Session sesion = Sesion.getSesionComercial();
         transaccion = sesion.beginTransaction();
         transaccion.begin();
-//        TablaTemporal tablaTemporal = (TablaTemporal) sesion.createNamedQuery("TablaTemporal.CreaTablaTemp").setString(0, SecurityContextHolder.getContext().getAuthentication() != null ? ((UserDetails) SecurityContextHolder.getContext().getAuthentication().getPrincipal()).getUsername() : "TestPrueba").setString(1, PropiedadesSistema.getIp()).setString(2, PropiedadesSistema.getHost()).uniqueResult();
+        
         try {
             System.out.println("valor e independizacion ////////////////////// " + tbConexionDesague.getFlagIndependizacion());
             TbConexionDesague tbConexionDesagueAux = (TbConexionDesague) sesion.get(TbConexionDesague.class, tbConexionDesague.getNumInscripcion());

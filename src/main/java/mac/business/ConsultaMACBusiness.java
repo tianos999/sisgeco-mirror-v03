@@ -2572,14 +2572,16 @@ public class ConsultaMACBusiness implements ConsultaMACBusinessLocal {
       }
 
       if (numInscripcion != null) {
-        TbComportamientoComercial comportamientoComercial = new TbComportamientoComercial();
-        comportamientoComercial.setDescripcion("ANULACIÓN DE FACTIBILIDAD DE LA SOLICITUD N° "
+        
+        String descripcion = "ANULACIÓN DE FACTIBILIDAD DE LA SOLICITUD N° "
             + tbFactibilidadAnulacionAutorizada.getNumSolicitud() + ", POR USUARIO "
-            + servicioUsuario.getDniUsuario() + " - " + servicioUsuario.getUsuarioLogueado());
+            + servicioUsuario.getDniUsuario() + " - " + servicioUsuario.getUsuarioLogueado();
+        
+        TbComportamientoComercial comportamientoComercial = new TbComportamientoComercial();
+        comportamientoComercial.setDescripcion(descripcion);
         comportamientoComercial.setFechaProceso(Calendar.getInstance().getTime());
         comportamientoComercial.setIdTipoAnexo(Parametro.IdAnexo_ANULACION_FACTIBILIDAD.getVal());
-        comportamientoComercial.setNumAnexo(
-            "" + tbFactibilidadAnulacionAutorizada.getTbFactibilidad().getNumFactibilidad());
+        comportamientoComercial.setNumAnexo(tbFactibilidadAnulacionAutorizada.getTbFactibilidad().getNumFactibilidad().toString());
         comportamientoComercial.setTbSuministro(new TbSuministro(numInscripcion));
         comportamientoComercial.setIdUsuarioRegistro(servicioUsuario.getDniUsuario());
         s.persist(comportamientoComercial);

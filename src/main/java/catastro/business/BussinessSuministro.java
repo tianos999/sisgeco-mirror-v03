@@ -156,6 +156,7 @@ import medicion.dao.AdministrarPadronLecturasDAOLocal;
 import net.sf.json.JSONArray;
 import net.sf.json.JSONObject;
 import net.sf.json.JSONSerializer;
+import org.apache.commons.lang3.StringUtils;
 import org.hibernate.Session;
 import org.hibernate.Transaction;
 import org.slf4j.Logger;
@@ -237,6 +238,7 @@ import to.TO_PredioBeanBinding;
 import to.TO_PredioDireccion;
 import to.TO_PromedioSuministro;
 import to.TO_Provincia;
+import to.TO_Respuesta;
 import to.TO_SecuenciarSuministro_x_Grupo;
 import to.TO_SuministroCiclos;
 import to.TO_SuministroCorte;
@@ -5238,26 +5240,34 @@ public class BussinessSuministro implements BussinessSuministroLocal {
     Session s = null;
     TbSuministro suministro = null;
     TO_SuministroCiclos suministroCiclos = new TO_SuministroCiclos();
+    
     try {
       s = Sesion.getSesionComercial();
       Boolean suministroEstaGeorreferenciado = null;
       suministro = this.administrarSuministroDAOLocal.buscarSuministro_E(s, numInscripcion);
+      
+      if (suministro == null) {
+        throw new ExceptionAdministrarSuministro("SUMINISTRO NO ENCONTRADO, USANDO Nro Inscripcion: " + numInscripcion);
+      }
+      
       verificarSuministro(suministro);
-      servicioUsuario.verificarUsuarioProvDist(suministro.getIdProvincia(),
-          suministro.getIdDistrito());
-      suministroEstaGeorreferenciado =
-          this.verificarSuministroEstaGeorreferenciado(suministro.getNumInscripcion(), s);
+      
+      servicioUsuario.verificarUsuarioProvDist(suministro.getIdProvincia(), suministro.getIdDistrito());
+      suministroEstaGeorreferenciado = this.verificarSuministroEstaGeorreferenciado(suministro.getNumInscripcion(), s);
+      
       if (!suministroEstaGeorreferenciado) {
         throw new ExceptionAdministrarSuministro("SUMINISTRO NO ESTÁ GEORREFERENCIADO");
       }
+      
       suministroCiclos.setNumInscripcion(numInscripcion);
       suministroCiclos.setIdProvincia(suministro.getIdProvincia());
       suministroCiclos.setIdDistrito(suministro.getIdDistrito());
+      
       if (suministro.getTbCiclo() != null) {
-
         int idCiclo = suministro.getTbCiclo().getTbCicloPK().getIdCiclo();
         suministroCiclos.setNumCiclo(idCiclo);
         Fecha fecha = new Fecha();
+        
         /*
          * Mes sumado a '1' porque en la base de datos se registra con mes actual y la clase Fecha
          * enumera los meses desde '0' "fecha.getMes() + 1"
@@ -5267,13 +5277,14 @@ public class BussinessSuministro implements BussinessSuministroLocal {
                 suministro.getIdProvincia(), suministro.getIdDistrito(), idCiclo);
         TbCronogramaFacturacion obtenerCronograma = this.programaFacturacionDAOLocal
             .buscarTbCronogramaFacturacionInmediatoAnterior(s, cronogramaFacturacionPK);
+        
         if (obtenerCronograma == null) {
           throw new ExceptionAdministrarSuministro(
               "EL SUMINISTRO " + numInscripcion + " TIENE UN CICLO " + idCiclo
                   + " QUE NO SE LE HA GENERADO CRONOGRAMA DE FACTURACIÓN");
         }
-        long diferencia =
-            fecha.getDiff(fecha.getDate(), obtenerCronograma.getFechaFinCiclo(), Fecha.CHAR_DAY);
+        
+        long diferencia = fecha.getDiff(fecha.getDate(), obtenerCronograma.getFechaFinCiclo(), Fecha.CHAR_DAY);
 
         if (diferencia > 5) {
           throw new ExceptionAdministrarSuministro(
@@ -5287,13 +5298,17 @@ public class BussinessSuministro implements BussinessSuministroLocal {
         throw new ExceptionAdministrarSuministro(
             "NO EXISTEN CICLOS EN LA PROVINCIA Y DISTRITO DEL SUMINISTRO");
       }
+      
       List<Ciclo> ciclos = new ArrayList<Ciclo>();
+      
       for (TbCiclo tbCiclo : listaCiclos) {
         ciclos.add(new Ciclo(tbCiclo.getTbCicloPK().getIdCiclo(),
             tbCiclo.getTbCicloPK().getIdProvinciaCiclo(),
             tbCiclo.getTbCicloPK().getIdDistritoCiclo(), tbCiclo.getDescripcion()));
       }
       suministroCiclos.setListaCiclos(ciclos);
+    } catch (Exception e) {
+      throw e;
     } finally {
       Sesion.cerrarSession(s);
     }
@@ -5366,6 +5381,9 @@ public class BussinessSuministro implements BussinessSuministroLocal {
       }
 
       registrarCambioCicloAComportamientoComercial(s, listaSuministros, idCiclo);
+      
+    } catch (Exception e) {
+      throw e;
     } finally {
       Sesion.cerrarSession(s);
     }
@@ -5373,20 +5391,25 @@ public class BussinessSuministro implements BussinessSuministroLocal {
     return flagExitoCambio;
   }
 
-  private void registrarCambioCicloAComportamientoComercial(Session sesion,
+  private void registrarCambioCicloAComportamientoComercial(Session s,
       List<Long> listaSuministros, int idCiclo) {
+    
+    Transaction tx = Ses.beginTransaction(s);
     Date date = Calendar.getInstance().getTime();
+    
+    String descripcion = "SE ASIGNÓ SUMINISTRO AL CICLO Nro " + idCiclo + ", POR USUARIO "
+        + servicioUsuario.getDniUsuario() + " - " + servicioUsuario.getUsuarioLogueado();
+    
     for (Long numInscripcion : listaSuministros) {
       TbComportamientoComercial comportamientoComercial = new TbComportamientoComercial();
-      comportamientoComercial
-          .setDescripcion("SE ASIGNÓ SUMINISTRO AL CICLO Nro " + idCiclo + ", POR USUARIO "
-              + servicioUsuario.getDniUsuario() + " - " + servicioUsuario.getUsuarioLogueado());
+      comportamientoComercial.setDescripcion(descripcion);
       comportamientoComercial.setFechaProceso(date);
       comportamientoComercial.setIdTipoAnexo(Parametro.IdAnexo_CAMBIO_CICLO.getVal());
       comportamientoComercial.setNumAnexo("" + idCiclo);
       comportamientoComercial.setTbSuministro(new TbSuministro(numInscripcion));
-      sesion.persist(comportamientoComercial);
-      sesion.flush();
+      s.persist(comportamientoComercial);
+      s.flush();
+      tx.commit();
     }
   }
 

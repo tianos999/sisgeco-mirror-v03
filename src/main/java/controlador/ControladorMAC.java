@@ -11801,41 +11801,42 @@ public class ControladorMAC {
   @RequestMapping(value = "autorizarAnulacionFactibilidad.htm")
   public @ResponseBody String autorizarAnulacionFactibilidad(ModelMap modelo,
       HttpServletRequest request, HttpServletResponse response) {
+    
     TO_Respuesta respuesta = new TO_Respuesta();
+    
     try {
       Long numFactibilidad = Util_Request.getLong(request, "numFactibilidad");
       Long numSolicitud = Util_Request.getLong(request, "numSolicitud");
       String observacion = Util_Request.getString(request, "observacion");
 
-      TbFactibilidadAnulacionAutorizada tbFactibilidadAnulacionAutorizada =
-          new TbFactibilidadAnulacionAutorizada();
+      TbFactibilidadAnulacionAutorizada tbFactibilidadAnulacionAutorizada = new TbFactibilidadAnulacionAutorizada();
       tbFactibilidadAnulacionAutorizada.setFechaAutorizacion(Calendar.getInstance().getTime());
       tbFactibilidadAnulacionAutorizada.setIdUsuarioAutorizacion(servicioUsuario.getDniUsuario());
-      tbFactibilidadAnulacionAutorizada
-          .setNombreUsuarioAutorizacion(servicioUsuario.getUsuarioLogueado());
+      tbFactibilidadAnulacionAutorizada.setNombreUsuarioAutorizacion(servicioUsuario.getUsuarioLogueado());
       tbFactibilidadAnulacionAutorizada.setObservacionAutorizacion(observacion);
       tbFactibilidadAnulacionAutorizada.setTbFactibilidad(new TbFactibilidad(numFactibilidad));
       tbFactibilidadAnulacionAutorizada.setNumSolicitud(numSolicitud);
+      
+      String tareaAreaActual = "SE AUTORIZÁ ANULACIÓN DE FACTIBILIDAD Nro " + numFactibilidad + " POR USUARIO "
+          + servicioUsuario.getDniUsuario() + " - " + servicioUsuario.getUsuarioLogueado();
 
       TbSolicitudServicio tbSolicitud = delegateMAC.buscarSolicitudServicio(numSolicitud);
-      TbSeguimientoSolicitudServicio tbSeguimientoSolicitudUltimo =
-          delegateMAC.buscarUltimoSeguimientoSolicitudServicio(numSolicitud);
+      TbSeguimientoSolicitudServicio tbSeguimientoSolicitudUltimo = delegateMAC.buscarUltimoSeguimientoSolicitudServicio(numSolicitud);
       TbSeguimientoSolicitudServicio tbSeguimientoSolicitud = new TbSeguimientoSolicitudServicio();
       tbSeguimientoSolicitud.setFechaSeguimiento(Calendar.getInstance().getTime());
       tbSeguimientoSolicitud.setFechaTareaRealizada(Calendar.getInstance().getTime());
       tbSeguimientoSolicitud.setIdAreaActualT(tbSeguimientoSolicitudUltimo.getIdAreaSiguienteT());
-      tbSeguimientoSolicitud.setTareaAreaActual(
-          "SE AUTORIZÁ ANULACIÓN DE FACTIBILIDAD Nro " + numFactibilidad + " POR USUARIO "
-              + servicioUsuario.getDniUsuario() + " - " + servicioUsuario.getUsuarioLogueado());
+      tbSeguimientoSolicitud.setTareaAreaActual(tareaAreaActual);
       tbSeguimientoSolicitud.setTareaAreaSiguiente("ANULAR FACTIBILIDAD (DERIVACIÓN AUTOMÁTICA)");
-      tbSeguimientoSolicitud
-          .setIdAreaSiguienteT(tbSeguimientoSolicitudUltimo.getIdAreaSiguienteT());
+      tbSeguimientoSolicitud.setIdAreaSiguienteT(tbSeguimientoSolicitudUltimo.getIdAreaSiguienteT());
       tbSeguimientoSolicitud.setIdUsuario(Parametro.idUsuarioSistema_USUARIO_SISTEMA_1.getVal());
       tbSeguimientoSolicitud.setTbSolicitudServicio(tbSolicitud);
-      delegateMAC.autorizarAnulacionFactibilidad(tbFactibilidadAnulacionAutorizada,
-          (tbSolicitud.getTbSuministro() != null ? tbSolicitud.getTbSuministro().getNumInscripcion()
-              : null));
+      
+      Long numInscripcion = tbSolicitud.getTbSuministro() != null ? tbSolicitud.getTbSuministro().getNumInscripcion() : null;
+      
+      delegateMAC.autorizarAnulacionFactibilidad(tbFactibilidadAnulacionAutorizada, numInscripcion);
       boolean est = delegateMAC.derivarSolicitud(tbSeguimientoSolicitud);
+      
       respuesta.setId(TO_Respuesta.EXITO);
       respuesta.setMensaje("SE AUTORIZÁ LA ANULACIÓN DE FACTIBILIDAD Nro " + numFactibilidad);
     } catch (ExceptionComercial ec) {

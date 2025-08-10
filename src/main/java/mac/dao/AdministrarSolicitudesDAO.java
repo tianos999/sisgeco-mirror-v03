@@ -179,18 +179,27 @@ public class AdministrarSolicitudesDAO implements AdministrarSolicitudesDAOLocal
       TbSeguimientoSolicitudServicio tbSeguimientoSolicitudServicio) throws HibernateException {
     try {
       s.persist(tbSeguimientoSolicitudServicio);
-      TbSolicitudServicio tbSolicitudServicio =
-          tbSeguimientoSolicitudServicio.getTbSolicitudServicio();
+      
+      TbSolicitudServicio solicitudServicio = tbSeguimientoSolicitudServicio.getTbSolicitudServicio();
+      
+      if (solicitudServicio == null) {
+        return;
+      }
+      
+      Long numSolicitud = solicitudServicio.getNumSolicitud();
+      
+      TbSolicitudServicio tbSolicitudServicio = tbSolicitudServicioFacadeLocal.find(s, numSolicitud);
       tbSolicitudServicio.setNumSeguimientoUlt(tbSeguimientoSolicitudServicio.getNumSeguimiento());
-      tbSolicitudServicio
-          .setFechaSeguimientoUlt(tbSeguimientoSolicitudServicio.getFechaSeguimiento());
+      tbSolicitudServicio.setFechaSeguimientoUlt(tbSeguimientoSolicitudServicio.getFechaSeguimiento());
+      
       s.merge(tbSolicitudServicio);
+      
       if (tbSolicitudServicio.getTbSolicitudServicioReclamo() != null) {
-        TbSolicitudServicioReclamo tbSolicitudServicioReclamo =
-            tbSolicitudServicio.getTbSolicitudServicioReclamo();
+        TbSolicitudServicioReclamo tbSolicitudServicioReclamo = tbSolicitudServicio.getTbSolicitudServicioReclamo();
         tbSolicitudServicioReclamo.setIdEstadoAtencionT(tbSolicitudServicio.getIdEstadoAtencionT());
         s.merge(tbSolicitudServicioReclamo);
       }
+      
     } catch (HibernateException e) {
       verlog.warn("AdministrarSolicitudesDAO-------->" + e.getMessage());
       throw e;
