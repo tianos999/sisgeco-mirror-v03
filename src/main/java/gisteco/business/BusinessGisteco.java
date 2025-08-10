@@ -1,8 +1,3 @@
-/*
- * To change this license header, choose License Headers in Project Properties.
- * To change this template file, choose Tools | Templates
- * and open the template in the editor.
- */
 package gisteco.business;
 
 import comercial.entity.TbPerdidaOperacionalDespachoCisternasHidrojetsNoMonetarias;
@@ -10,6 +5,7 @@ import comercial.entity.TbPerdidaOperacionalPurgas;
 import comercial.helper.Parametro;
 import comercial.helper.Sesion;
 import helper.Fecha;
+import helper.Ses;
 import java.util.Date;
 import org.hibernate.Session;
 import org.hibernate.Transaction;
@@ -32,14 +28,12 @@ public class BusinessGisteco implements BusinessGistecoLocal {
 
     @Override
     public String registrarCalculoPurga(DatosPerdidaOperacionalPurgas pdp) throws Exception {
-        Session session = null;
         String mensaje = "";
         Transaction tx = null;
         Session s = null;
         try {
-            session = Sesion.getSesionComercial();
-            tx = session.beginTransaction();
-            tx.begin();
+            s = Sesion.getSesionComercial();
+            tx = Ses.beginTransaction(s);
             TbPerdidaOperacionalPurgas pop = new TbPerdidaOperacionalPurgas();
             pop.setIdProvincia(pdp.getIdProvincia());
             pop.setIdDistrito(pdp.getIdDistrito());
@@ -62,8 +56,8 @@ public class BusinessGisteco implements BusinessGistecoLocal {
             pop.setObservacion(pdp.getObservacion());
             pop.setUsuarioRegistro(servicioUsuario.getDniUsuario());
             pop.setFechaRegistro(new Date());
-            session.save(pop);
-            session.flush();
+            s.save(pop);
+            s.flush();
             tx.commit();
             mensaje = "SE REGISTRO CORRECTAMENTE LA PURGA Nro " + pop.getIdCorrPerOpePurga();
         } catch (Exception e) {
@@ -72,21 +66,19 @@ public class BusinessGisteco implements BusinessGistecoLocal {
             }
             throw e;
         } finally {
-            Sesion.cerrarSession(session);
+            Sesion.cerrarSession(s);
         }
         return mensaje;
     }
 
     @Override
     public String registrarDespachoCisternaHidrojetNoMonetario(DatosPerdidaOperacionalDespachoCisternaHidrojetNoMonetario pdodcnm) throws Exception {
-        Session session = null;
         String mensaje = "";
         Transaction tx = null;
         Session s = null;
         try {
-            session = Sesion.getSesionComercial();
-            tx = session.beginTransaction();
-            tx.begin();
+            s = Sesion.getSesionComercial();
+            tx = Ses.beginTransaction(s);
             TbPerdidaOperacionalDespachoCisternasHidrojetsNoMonetarias tbpo = new TbPerdidaOperacionalDespachoCisternasHidrojetsNoMonetarias();
             tbpo.setIdProvincia(pdodcnm.getIdProvincia());
             tbpo.setIdDistrito(pdodcnm.getIdDistrito());
@@ -103,8 +95,8 @@ public class BusinessGisteco implements BusinessGistecoLocal {
             tbpo.setObservacion(pdodcnm.getObservacion());
             tbpo.setIdUsuarioRegistro(servicioUsuario.getDniUsuario());
             tbpo.setFechaRegistro(new Date());
-            session.save(tbpo);
-            session.flush();
+            s.save(tbpo);
+            s.flush();
             tx.commit();
             String cadena=pdodcnm.getIdTipoVehiculo().equals(Parametro.idTipoVehiculo_CISTERNA.getInt())?Parametro.idTipoVehiculo_CISTERNA.getDescripcion():Parametro.idTipoVehiculo_HIDROJET.getDescripcion();
             mensaje = "SE REGISTRO CORRECTAMENTE EL DESPACHO DE "+cadena+" NO MONETARIA Nro " + tbpo.getIdCorrPerOpeDespCistNoMon();
@@ -114,7 +106,7 @@ public class BusinessGisteco implements BusinessGistecoLocal {
             }
             throw e;
         } finally {
-            Sesion.cerrarSession(session);
+            Sesion.cerrarSession(s);
         }
         return mensaje;
     }

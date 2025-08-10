@@ -3078,8 +3078,7 @@ public class BusinessBeanBindingRecaudacion implements BusinessBeanBindingRecaud
 				s = Sesion.getSesionComercial();
 				TbSupervisor tbSupervisor = tbSupervisorFacadeLocal.buscar(s, idUsuario);
 				if (tbSupervisor != null && tbSupervisor.getFlagHabilitado()) {
-					tx = s.getTransaction();
-					tx.begin();
+				    tx = Ses.beginTransaction(s);
 					depositoComercial = tbDepositosComercialesFacadeLocal.find(s, idCorrTicket);
 					validarDepositoRegistroVoucher(depositoComercial, idCorrTicket);
 					listRemito = new ArrayList<TbDepositosComercialesRemitoDetalle>(
@@ -4530,8 +4529,7 @@ public class BusinessBeanBindingRecaudacion implements BusinessBeanBindingRecaud
 				s = Sesion.getSesionComercial();
 				TbSupervisor tbSupervisor = tbSupervisorFacadeLocal.buscar(s, idUsuario);
 				if (tbSupervisor != null && tbSupervisor.getFlagHabilitado()) {
-					tx = s.getTransaction();
-					tx.begin();
+				    tx = Ses.beginTransaction(s);
 					depositoComercial = tbDepositosComercialesFacadeLocal.find(s, idCorrTicket);
 					if (depositoComercial == null) {
 						throw new ExceptionRecaudacion(

@@ -1808,8 +1808,9 @@ public class AdministrarReciboBusiness implements AdministrarReciboBusinessLocal
       administrarPagosLocal.validarMontoPagoConCheque(s, pagoRecibo);
       titularSuministro = beanBindingCatastroDAOLocal.getTbClienteTitularSuministro(s,
           pagoRecibo.getNum_inscripcion());
-      tx = s.getTransaction();
-      tx.begin();
+      
+      tx = Ses.beginTransaction(s);
+      
       NotaCobranza ncPagoAnticipo =
           getNotaCobranzaPorPagoRecibo(Parametro.IdTipoOrigenNotaCobranza_PAGO_ANTICIPO, pagoRecibo,
               titularSuministro, pkRecaudador.getDniRecaudador(), tbSuministro, null);
@@ -1902,8 +1903,9 @@ public class AdministrarReciboBusiness implements AdministrarReciboBusinessLocal
       administrarPagosLocal.validarMontoPagoConCheque(s, pagoRecibo);
       titularSuministro = beanBindingCatastroDAOLocal.getTbClienteTitularSuministro(s,
           pagoRecibo.getNum_inscripcion());
-      tx = s.getTransaction();
-      tx.begin();
+      
+      tx = Ses.beginTransaction(s);
+      
       NotaCobranza ncPagoAnticipo =
           getNotaCobranzaPorPagoRecibo(Parametro.IdTipoOrigenNotaCobranza_PAGO_A_CUENTA, pagoRecibo,
               titularSuministro, pkRecaudador.getDniRecaudador(), tbSuministro, null);

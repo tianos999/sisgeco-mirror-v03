@@ -1,7 +1,3 @@
-/*
- * To change this template, choose Tools | Templates
- * and open the template in the editor.
- */
 package catastro.dao;
 
 import comercial.dao.entity.TbConexionAguaFacadeLocal;
@@ -12,8 +8,7 @@ import comercial.entity.TbConexionDesague;
 import comercial.entity.TbDesagueIndustrialInspeccion;
 import comercial.helper.Parametro;
 import comercial.helper.Sesion;
-import helper.Fecha;
-import helper.PropiedadesSistema;
+import helper.Ses;
 import java.util.List;
 import org.hibernate.HibernateException;
 import org.hibernate.Session;
@@ -22,12 +17,8 @@ import org.hibernate.query.MutationQuery;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.security.core.context.SecurityContextHolder;
-import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.stereotype.Repository;
-import pojo.entity.TablaTemporal;
 import seguridad.servicios.ServicioUsuario;
-import sisgeco.seguridad.entity.TbUsuario;
 
 /**
  *
@@ -91,8 +82,7 @@ public class AdministrarConexionDAO implements AdministrarConexionDAOLocal {
         	String hql = """
     			from TbDesagueIndustrialInspeccion as o 
     			where o.numInscripcion= :numInscripcion 
-    			order by o.idCorrDesagueIndustrialInspeccion desc"
-			""";
+    			order by o.idCorrDesagueIndustrialInspeccion desc""";
         	
         	lista = s.createQuery(hql, TbDesagueIndustrialInspeccion.class)
 				.setParameter("numInscripcion", numInscripcion)
@@ -106,30 +96,29 @@ public class AdministrarConexionDAO implements AdministrarConexionDAOLocal {
 
     @Override
     public void crearConexionAgua(TbConexionAgua tbConexionAgua) throws HibernateException {
-        Session sesion = Sesion.getSesionComercial();
-        transaccion = sesion.beginTransaction();
-        transaccion.begin();
+        Session s = Sesion.getSesionComercial();
+        transaccion = Ses.beginTransaction(s);
         
         try {
             if (tbConexionAgua.getFlagIndependizacion()) {
-                MutationQuery mutation = sesion.createMutationQuery(
+                MutationQuery mutation = s.createMutationQuery(
                     "UPDATE TbSuministro SET idTipoServicioT = " + Parametro.IdTipoServicioT_AGUA_Y_DESAGUE.getVal() +
                         " WHERE numInscripcion = :numInscrip"
                 );
                 mutation.setParameter("numInscrip", tbConexionAgua.getNumInscripcion());
                 mutation.executeUpdate();
-                sesion.merge(tbConexionAgua);
-                sesion.flush();
+                s.merge(tbConexionAgua);
+                s.flush();
             } else {
-                sesion.persist(tbConexionAgua);
-                sesion.flush();
-                var fila = sesion.createMutationQuery(
+                s.persist(tbConexionAgua);
+                s.flush();
+                var fila = s.createMutationQuery(
                       "UPDATE TbSuministro SET idTipoServicioT = " + Parametro.IdTipoServicioT_AGUA_Y_DESAGUE.getVal() +
                           " WHERE numInscripcion = :numInscrip"
                   )
                   .setParameter("numInscrip", tbConexionAgua.getNumInscripcion())
                   .executeUpdate();
-                sesion.flush();
+                s.flush();
             }
             TbComportamientoComercial comportamientoComercial = new TbComportamientoComercial();
             comportamientoComercial.setDescripcion("NUEVA CONEXIÓN DE AGUA. REGISTRADA POR USUARIO " + servicioUsuario.getDniUsuario() + " - " + servicioUsuario.getUsuarioLogueado());
@@ -137,8 +126,8 @@ public class AdministrarConexionDAO implements AdministrarConexionDAOLocal {
             comportamientoComercial.setIdTipoAnexo(Parametro.IdAnexo_NUEVA_CONEXION_AGUA.getVal());
             comportamientoComercial.setNumAnexo("");
             comportamientoComercial.setTbSuministro(tbConexionAgua.getTbSuministro());
-            sesion.persist(comportamientoComercial);
-            sesion.flush();
+            s.persist(comportamientoComercial);
+            s.flush();
             transaccion.commit();
         } catch (HibernateException e) {
             verlog.warn("AdministrarSuministroDAO-------->" + e.getMessage());
@@ -147,39 +136,36 @@ public class AdministrarConexionDAO implements AdministrarConexionDAOLocal {
             }
             throw e;
         } finally {
-            Sesion.cerrarSession(sesion);
+            Sesion.cerrarSession(s);
         }
     }
 
     @Override
     public void crearConexionDesague(TbConexionDesague tbConexionDesague) throws HibernateException {
-        Session sesion = Sesion.getSesionComercial();
-        transaccion = sesion.beginTransaction();
-        transaccion.begin();
+        Session s = Sesion.getSesionComercial();
+        transaccion = Ses.beginTransaction(s);
         
         try {
             System.out.println("valor e independizacion ////////////////////// " + tbConexionDesague.getFlagIndependizacion());
-            TbConexionDesague tbConexionDesagueAux = (TbConexionDesague) sesion.get(TbConexionDesague.class, tbConexionDesague.getNumInscripcion());
+            TbConexionDesague tbConexionDesagueAux = (TbConexionDesague) s.get(TbConexionDesague.class, tbConexionDesague.getNumInscripcion());
             
             if (tbConexionDesagueAux != null && tbConexionDesague.getFlagIndependizacion()) {
-                MutationQuery mutationQuery = sesion.createMutationQuery(
+                MutationQuery mutationQuery = s.createMutationQuery(
                     "UPDATE TbSuministro SET idTipoServicioT = " + Parametro.IdTipoServicioT_AGUA_Y_DESAGUE.getVal() +
                         " WHERE numInscripcion = :numInscrip"
                 );
                 mutationQuery.setParameter("numInscrip", tbConexionDesague.getNumInscripcion());
                 mutationQuery.executeUpdate();
                 //para el desague
-                sesion.merge(tbConexionDesague);
-                sesion.flush();
-                System.out.println("lucho.........a");
+                s.merge(tbConexionDesague);
+                s.flush();
             } else {
-
-                sesion.persist(tbConexionDesague);
-                sesion.flush();
-                MutationQuery mutationQuery = sesion.createMutationQuery("UPDATE TbSuministro SET idTipoServicioT = " + Parametro.IdTipoServicioT_AGUA_Y_DESAGUE.getVal() + " WHERE numInscripcion =:numInscrip");
+                s.persist(tbConexionDesague);
+                s.flush();
+                MutationQuery mutationQuery = s.createMutationQuery("UPDATE TbSuministro SET idTipoServicioT = " + Parametro.IdTipoServicioT_AGUA_Y_DESAGUE.getVal() + " WHERE numInscripcion =:numInscrip");
                 mutationQuery.setParameter("numInscrip", tbConexionDesague.getNumInscripcion());
                 mutationQuery.executeUpdate();
-                sesion.flush();
+                s.flush();
             }
             TbComportamientoComercial comportamientoComercial = new TbComportamientoComercial();
             comportamientoComercial.setDescripcion("NUEVA CONEXIÓN DE DESAGÚE. REGISTRADA POR USUARIO " + servicioUsuario.getDniUsuario() + " - " + servicioUsuario.getUsuarioLogueado());
@@ -187,8 +173,8 @@ public class AdministrarConexionDAO implements AdministrarConexionDAOLocal {
             comportamientoComercial.setIdTipoAnexo(Parametro.IdAnexo_NUEVA_CONEXION_DESAGUE.getVal());
             comportamientoComercial.setNumAnexo("");
             comportamientoComercial.setTbSuministro(tbConexionDesague.getTbSuministro());
-            sesion.persist(comportamientoComercial);
-            sesion.flush();
+            s.persist(comportamientoComercial);
+            s.flush();
             transaccion.commit();
         } catch (HibernateException e) {
             verlog.warn("AdministrarSuministroDAO-------->" + e.getMessage());
@@ -197,7 +183,7 @@ public class AdministrarConexionDAO implements AdministrarConexionDAOLocal {
             }
             throw e;
         } finally {
-            Sesion.cerrarSession(sesion);
+            Sesion.cerrarSession(s);
         }
     }
     

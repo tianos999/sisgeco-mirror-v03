@@ -104,10 +104,9 @@ public class RegistrarAccionesDAO implements RegistrarAccionesDAOLocal {
       List<TbAccionCliente> listaAccionClientes,
       TbTipoClasificacionAccionArea tbTipoClasificacionAccionArea) throws Exception {
     Boolean bandera = null;
-    Transaction transaccion = null;
+    Transaction tx = null;
     try {
-      transaccion = s.beginTransaction();
-      transaccion.begin();
+      tx = Ses.beginTransaction(s);
       
       String username = SecurityContextHolder.getContext().getAuthentication() != null
               ? ((UserDetails) SecurityContextHolder.getContext().getAuthentication()
@@ -160,21 +159,15 @@ public class RegistrarAccionesDAO implements RegistrarAccionesDAOLocal {
         s.flush();
         for (TbAccionCliente tbClienteAccion : listaAccionClientes) {
           boolean existe;
-          //     existe = this.consultaCASDAOLocal.verificarExisteAccion(tbClienteAccion.getTbClienteAccionPK().getNumInscripcion(), tbTipoClasificacionAccionArea.getTbTipoClasificacionAccionAreaPK().getCodTipoAccion());
-          //   if(!existe){
-          //  tbClienteAccion.getTbClienteAccionPK().setIdAccion(tbAccion.getIdAccion());
-          // tbClienteAccion.setTbAccion(tbAccion);
-          //   sesion.persist(tbClienteAccion);
-          // }
         }
         s.flush();
       }
-      transaccion.commit();
+      tx.commit();
       bandera = true;
 
     } catch (Exception e) {
-      if (transaccion != null) {
-        transaccion.rollback();
+      if (tx != null) {
+        tx.rollback();
       }
       throw e;
     }

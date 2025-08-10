@@ -2975,7 +2975,7 @@ public class AdministrarPadronLecturasBusiness implements AdministrarPadronLectu
     @Override
     public void ingresarLecturaSuministroWS(TO_LecturaSuministro tO_LecturaSuministro)
             throws ExceptionComercial, Exception {
-        Session session = null;
+        Session s = null;
         Transaction tx = null;
         try {
             TbHistoricoLecturas tbHistoricoLecturasTmp;
@@ -2983,15 +2983,16 @@ public class AdministrarPadronLecturasBusiness implements AdministrarPadronLectu
             Date fechaActual = Calendar.getInstance().getTime();
             Date fechaLectura = tO_LecturaSuministro.getFechaLectura();
             List<String> listaUrls = null;
-            session = Sesion.getSesionComercial();
+            s = Sesion.getSesionComercial();
+            
             if (fechaLectura.after(fechaActual)) {
                 throw new ExceptionComercial("FECHA DE LECTURA NO PUEDE SER POSTERIOR A LA ACTUAL");
             }
-            tbSuministro = (TbSuministro) session.get(TbSuministro.class, tO_LecturaSuministro.getNumInscripcion());
+            tbSuministro = (TbSuministro) s.get(TbSuministro.class, tO_LecturaSuministro.getNumInscripcion());
             if (tbSuministro == null) {
                 throw new ExceptionComercial("SUMINISTRO NO ENCONTRADO");
             }
-            tbHistoricoLecturasTmp = administrarPadronLecturasDAOLocal.buscarHistoricoLecturas(session,
+            tbHistoricoLecturasTmp = administrarPadronLecturasDAOLocal.buscarHistoricoLecturas(s,
                     tO_LecturaSuministro.getNumHistoricoLectura());
             if (tbHistoricoLecturasTmp == null) {
                 throw new ExceptionComercial("NO SE ENCONTRÓ REGISTRO EN HISTÓRICO DE LECTURAS.");
@@ -3004,7 +3005,7 @@ public class AdministrarPadronLecturasBusiness implements AdministrarPadronLectu
             int idProvinciaPadronLecturas = tbSuministro.getIdProvincia();
             int idDistritoPadronLecturas = tbSuministro.getIdDistrito();
             int idCicloPadronLecturas = tbSuministro.getTbCiclo().getTbCicloPK().getIdCiclo();
-            TbCronogramaFacturacion cronogramaFacturacion = programaFacturacionDAOLocal.obtenerCronograma(session,
+            TbCronogramaFacturacion cronogramaFacturacion = programaFacturacionDAOLocal.obtenerCronograma(s,
                     new TbCronogramaFacturacionPK(idAnioPeriodoPadronLecturas, idMesPeriodoPadronLecturas,
                             idProvinciaPadronLecturas, idDistritoPadronLecturas, idCicloPadronLecturas));
             if (cronogramaFacturacion != null) {
@@ -3074,10 +3075,11 @@ public class AdministrarPadronLecturasBusiness implements AdministrarPadronLectu
             tbHistoricoLecturasTmp.setLatitudMedidorPredio(tO_LecturaSuministro.getLatitud());
             tbHistoricoLecturasTmp.setLongitudMedidorPredio(tO_LecturaSuministro.getLongitud());
             tbHistoricoLecturasTmp.setIdUsuarioCorreccionLectura(tO_LecturaSuministro.getDniUsuario());
-            tx = session.beginTransaction();
-            tx.begin();
-            session.update(tbHistoricoLecturasTmp);
+            tx = Ses.beginTransaction(s);
+            
+            s.update(tbHistoricoLecturasTmp);
             listaUrls = tO_LecturaSuministro.getListaUrls();
+            
             if (listaUrls != null && !listaUrls.isEmpty()) {
                 Long numHistoricoLectura = tbHistoricoLecturasTmp.getNumHistoricoLectura();
                 for (String url : listaUrls) {
@@ -3085,19 +3087,19 @@ public class AdministrarPadronLecturasBusiness implements AdministrarPadronLectu
                     tbEvidenciaAcciones.setUrlEvidencia(url);
                     tbEvidenciaAcciones.setNumHistoricoLectura(numHistoricoLectura);
                     tbEvidenciaAcciones.setEsLevantamientoCritica(Boolean.FALSE);
-                    session.persist(tbEvidenciaAcciones);
+                    s.persist(tbEvidenciaAcciones);
                 }
             }
             TbRutaAvanceMedicion tbRutaAvanceMedicion = administrarPadronLecturasDAOLocal
-                    .buscarRutaAvanceMedicionByNumInscripcion(session, tbSuministro.getNumInscripcion());
+                    .buscarRutaAvanceMedicionByNumInscripcion(s, tbSuministro.getNumInscripcion());
             if (tbRutaAvanceMedicion == null) {
                 throw new RuntimeException("NO SE ENCONTRÓ RUTA DE LECTURA DEL SUMINISTRO:"
                         + tbSuministro.getNumInscripcion() + " EN RUTA DE AVANCE MEDICIÓN");
             }
             int nroSuministrosLeidos = tbRutaAvanceMedicion.getNroSuministrosLeidos();
             tbRutaAvanceMedicion.setNroSuministrosLeidos(nroSuministrosLeidos + 1);
-            session.update(tbRutaAvanceMedicion);
-            ingresandoResultadoAccion(session, tbHistoricoLecturasTmp);
+            s.update(tbRutaAvanceMedicion);
+            ingresandoResultadoAccion(s, tbHistoricoLecturasTmp);
             tx.commit();
         } catch (Exception e) {
             if (tx != null) {
@@ -3105,7 +3107,7 @@ public class AdministrarPadronLecturasBusiness implements AdministrarPadronLectu
             }
             throw e;
         } finally {
-            Sesion.cerrarSession(session);
+            Sesion.cerrarSession(s);
         }
     }
 

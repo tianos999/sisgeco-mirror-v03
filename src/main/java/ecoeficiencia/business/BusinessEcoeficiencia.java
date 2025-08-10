@@ -14,6 +14,7 @@ import comercial.helper.Sesion;
 import ecoeficiencia.dao.AdministrarFichaEcoeficienciaLocal;
 import exceptions.ExceptionComercial;
 import helper.Fecha;
+import helper.Ses;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.List;
@@ -51,21 +52,21 @@ public class BusinessEcoeficiencia implements BusinessEcoeficienciaLocal {
 
     @Override
     public String registrarFichaEcoeficiencia(int anio, int mes, String idUsuarioEcoeficiencia, String dniResponsable, String nombreResponsable, List<TO_DetalleFichaEcoeficiencia> listaTO_DetalleFichaEcoeficiencia) throws Exception {
-        Session session = null;
+        Session s = null;
         String mensaje = "";
         Transaction tx = null;
         try {
             if (listaTO_DetalleFichaEcoeficiencia != null && !listaTO_DetalleFichaEcoeficiencia.isEmpty()) {
-                session = Sesion.getSesionComercial();
-                tx = session.beginTransaction();
-                tx.begin();
-                TbUsuarioEcoeficiencia tbUsuarioEcoeficiencia = (TbUsuarioEcoeficiencia) session.createNamedQuery("TbUsuarioEcoeficiencia.findByIdUsuarioEcoeficiencia")
+                s = Sesion.getSesionComercial();
+                tx = Ses.beginTransaction(s);
+                
+                TbUsuarioEcoeficiencia tbUsuarioEcoeficiencia = (TbUsuarioEcoeficiencia) s.createNamedQuery("TbUsuarioEcoeficiencia.findByIdUsuarioEcoeficiencia")
                         .setParameter("idUsuarioEcoeficiencia", Short.parseShort(idUsuarioEcoeficiencia))
                         .uniqueResult();
                 if (tbUsuarioEcoeficiencia == null) {
                     throw new ExceptionComercial("USUARIO DE ECOEFICIENCIA NO ENCONTRADO");
                 }
-                TbFichaEcoeficienciaPeriodo tbFichaEcoefienciaPeriodo = (TbFichaEcoeficienciaPeriodo) session.createNamedQuery("TbFichaEcoeficienciaPeriodo.findByAnioMes")
+                TbFichaEcoeficienciaPeriodo tbFichaEcoefienciaPeriodo = (TbFichaEcoeficienciaPeriodo) s.createNamedQuery("TbFichaEcoeficienciaPeriodo.findByAnioMes")
                         .setParameter("idPeriodoAnio", anio)
                         .setParameter("idPeriodoMes", mes)
                         .uniqueResult();
@@ -75,7 +76,7 @@ public class BusinessEcoeficiencia implements BusinessEcoeficienciaLocal {
                 if (tbFichaEcoefienciaPeriodo.getFlagCerrado()) {
                     throw new ExceptionComercial("PERIODO DE ECOEFICIENCIA SE ENCUENTRA CERRADO");
                 }
-                TbFichaEcoeficiencia tbFichaEcoeficienciaExistente = (TbFichaEcoeficiencia) session.createNamedQuery("TbFichaEcoeficiencia.findByAnioMesUsuarioEcoeficiencia")
+                TbFichaEcoeficiencia tbFichaEcoeficienciaExistente = (TbFichaEcoeficiencia) s.createNamedQuery("TbFichaEcoeficiencia.findByAnioMesUsuarioEcoeficiencia")
                         .setParameter("anio", (short) anio)
                         .setParameter("mes", (short) mes)
                         .setParameter("idUsuarioEcoeficiencia", Short.parseShort(idUsuarioEcoeficiencia))
@@ -91,8 +92,9 @@ public class BusinessEcoeficiencia implements BusinessEcoeficienciaLocal {
                 tbFichaEcoeficiencia.setUsuarioRegistro(this.servicioUsuario.getDniUsuario());
                 tbFichaEcoeficiencia.setFechaRegistro(new Fecha().getDate());
                 tbFichaEcoeficiencia.setTbUsuarioEcoeficiencia(tbUsuarioEcoeficiencia);
-                session.save(tbFichaEcoeficiencia);
-                session.flush();
+                s.save(tbFichaEcoeficiencia);
+                s.flush();
+                
                 for (TO_DetalleFichaEcoeficiencia tO_DetalleFichaEcoeficiencia : listaTO_DetalleFichaEcoeficiencia) {
                     TbFichaEcoeficienciaDetalle tbFichaEcoeficienciaDetalle = new TbFichaEcoeficienciaDetalle();
                     tbFichaEcoeficienciaDetalle.setIdIndicador(tO_DetalleFichaEcoeficiencia.getIdIndicadorT());
@@ -108,9 +110,10 @@ public class BusinessEcoeficiencia implements BusinessEcoeficienciaLocal {
                     }
 
                     tbFichaEcoeficienciaDetalle.setTbFichaEcoeficiencia(tbFichaEcoeficiencia);
-                    session.save(tbFichaEcoeficienciaDetalle);
+                    s.save(tbFichaEcoeficienciaDetalle);
                 }
-                session.flush();
+                
+                s.flush();
                 tx.commit();
                 mensaje = "SE REGISTRÓ SATISFACTORIAMENTE LA FICHA DE ECOEFICIENCIA Nro " + tbFichaEcoeficiencia.getIdCorrFichaEcoeficiencia();
             }
@@ -121,28 +124,28 @@ public class BusinessEcoeficiencia implements BusinessEcoeficienciaLocal {
             }
             throw e;
         } finally {
-            Sesion.cerrarSession(session);
+            Sesion.cerrarSession(s);
         }
         return mensaje;
     }
 
     @Override
     public String actualizarFichaEcoeficiencia(int anio, int mes, String idUsuarioEcoeficiencia, String dniResponsable, String nombreResponsable, List<TO_DetalleFichaEcoeficiencia> listaTO_DetalleFichaEcoeficiencia) throws Exception {
-        Session session = null;
+        Session s = null;
         String mensaje = "";
         Transaction tx = null;
         try {
             if (listaTO_DetalleFichaEcoeficiencia != null && !listaTO_DetalleFichaEcoeficiencia.isEmpty()) {
-                session = Sesion.getSesionComercial();
-                tx = session.beginTransaction();
-                tx.begin();
-                TbUsuarioEcoeficiencia tbUsuarioEcoeficiencia = (TbUsuarioEcoeficiencia) session.createNamedQuery("TbUsuarioEcoeficiencia.findByIdUsuarioEcoeficiencia")
+                s = Sesion.getSesionComercial();
+                tx = Ses.beginTransaction(s);
+                
+                TbUsuarioEcoeficiencia tbUsuarioEcoeficiencia = (TbUsuarioEcoeficiencia) s.createNamedQuery("TbUsuarioEcoeficiencia.findByIdUsuarioEcoeficiencia")
                         .setParameter("idUsuarioEcoeficiencia", Short.parseShort(idUsuarioEcoeficiencia))
                         .uniqueResult();
                 if (tbUsuarioEcoeficiencia == null) {
                     throw new ExceptionComercial("USUARIO DE ECOEFICIENCIA NO ENCONTRADO");
                 }
-                TbFichaEcoeficienciaPeriodo tbFichaEcoefienciaPeriodo = (TbFichaEcoeficienciaPeriodo) session.createNamedQuery("TbFichaEcoeficienciaPeriodo.findByAnioMes")
+                TbFichaEcoeficienciaPeriodo tbFichaEcoefienciaPeriodo = (TbFichaEcoeficienciaPeriodo) s.createNamedQuery("TbFichaEcoeficienciaPeriodo.findByAnioMes")
                         .setParameter("idPeriodoAnio", anio)
                         .setParameter("idPeriodoMes", mes)
                         .uniqueResult();
@@ -152,7 +155,7 @@ public class BusinessEcoeficiencia implements BusinessEcoeficienciaLocal {
                 if (tbFichaEcoefienciaPeriodo.getFlagCerrado()) {
                     throw new ExceptionComercial("PERIODO DE ECOEFICIENCIA SE ENCUENTRA CERRADO");
                 }
-                TbFichaEcoeficiencia tbFichaEcoeficiencia = (TbFichaEcoeficiencia) session.createNamedQuery("TbFichaEcoeficiencia.findByAnioMesUsuarioEcoeficiencia")
+                TbFichaEcoeficiencia tbFichaEcoeficiencia = (TbFichaEcoeficiencia) s.createNamedQuery("TbFichaEcoeficiencia.findByAnioMesUsuarioEcoeficiencia")
                         .setParameter("anio", (short) anio)
                         .setParameter("mes", (short) mes)
                         .setParameter("idUsuarioEcoeficiencia", Short.parseShort(idUsuarioEcoeficiencia))
@@ -167,11 +170,12 @@ public class BusinessEcoeficiencia implements BusinessEcoeficienciaLocal {
                 tbFichaEcoeficiencia.setUsuarioRegistro(this.servicioUsuario.getDniUsuario());
                 tbFichaEcoeficiencia.setModificacionPendiente(Boolean.FALSE);
                 tbFichaEcoeficiencia.setTbUsuarioEcoeficiencia(tbUsuarioEcoeficiencia);
-                session.update(tbFichaEcoeficiencia);
-                session.flush();
+                s.update(tbFichaEcoeficiencia);
+                s.flush();
+                
                 for (TO_DetalleFichaEcoeficiencia tO_DetalleFichaEcoeficiencia : listaTO_DetalleFichaEcoeficiencia) {
 
-                    TbFichaEcoeficienciaDetalle tbFichaEcoeficienciaDetalle = (TbFichaEcoeficienciaDetalle) session.createNamedQuery("TbFichaEcoeficienciaDetalle.findByIdCorrFichaEcoeficienciaDetalle")
+                    TbFichaEcoeficienciaDetalle tbFichaEcoeficienciaDetalle = (TbFichaEcoeficienciaDetalle) s.createNamedQuery("TbFichaEcoeficienciaDetalle.findByIdCorrFichaEcoeficienciaDetalle")
                             .setParameter("idCorrFichaEcoeficienciaDetalle", tO_DetalleFichaEcoeficiencia.getIdCorrFichaEcoeficienciaDetalle())
                             .uniqueResult();
                     if (tbFichaEcoeficienciaDetalle == null) {
@@ -200,10 +204,10 @@ public class BusinessEcoeficiencia implements BusinessEcoeficienciaLocal {
                     }
                     tbFichaEcoeficienciaDetalle.setIdCorrFichaEcoeficienciaDetalle(tO_DetalleFichaEcoeficiencia.getIdCorrFichaEcoeficienciaDetalle());
                     tbFichaEcoeficienciaDetalle.setTbFichaEcoeficiencia(tbFichaEcoeficiencia);
-                    session.update(tbFichaEcoeficienciaDetalle);
+                    s.update(tbFichaEcoeficienciaDetalle);
                 }
-                session.flush();
-                TbFichaEcoeficienciaEdicionAutorizada tbFichaEcoeficienciaEdicionAutorizada = (TbFichaEcoeficienciaEdicionAutorizada) session.createNamedQuery("TbFichaEcoeficienciaEdicionAutorizada.findByIdCorrFichaEcoEdicionAutorizadaFlagAutorizacionUsada")
+                s.flush();
+                TbFichaEcoeficienciaEdicionAutorizada tbFichaEcoeficienciaEdicionAutorizada = (TbFichaEcoeficienciaEdicionAutorizada) s.createNamedQuery("TbFichaEcoeficienciaEdicionAutorizada.findByIdCorrFichaEcoEdicionAutorizadaFlagAutorizacionUsada")
                         .setParameter("idCorrFichaEcoeficiencia", tbFichaEcoeficiencia.getIdCorrFichaEcoeficiencia())
                         .setParameter("flagAutorizacionUsada", Boolean.FALSE)
                         .uniqueResult();
@@ -212,7 +216,7 @@ public class BusinessEcoeficiencia implements BusinessEcoeficienciaLocal {
                 }
                 tbFichaEcoeficienciaEdicionAutorizada.setFechaEdicion(new Fecha().getDate());
                 tbFichaEcoeficienciaEdicionAutorizada.setFlagAutorizacionUsada(Boolean.TRUE);
-                session.update(tbFichaEcoeficienciaEdicionAutorizada);
+                s.update(tbFichaEcoeficienciaEdicionAutorizada);
                 tx.commit();
                 mensaje = "SE ACTUALIZÓ SATISFACTORIAMENTE LA FICHA DE ECOEFICIENCIA Nro " + tbFichaEcoeficiencia.getIdCorrFichaEcoeficiencia();
             }
@@ -223,7 +227,7 @@ public class BusinessEcoeficiencia implements BusinessEcoeficienciaLocal {
             }
             throw e;
         } finally {
-            Sesion.cerrarSession(session);
+            Sesion.cerrarSession(s);
         }
         return mensaje;
     }
@@ -370,14 +374,14 @@ public class BusinessEcoeficiencia implements BusinessEcoeficienciaLocal {
 
     @Override
     public void autorizarEdicionFichaEcoeficiencia(Integer idCorrFichaEcoefiencia, String observacionAutorizacion) throws Exception {
-        Session session = null;
+        Session s = null;
         String mensaje = "";
         Transaction tx = null;
         try {
-            session = Sesion.getSesionComercial();
-            tx = session.beginTransaction();
-            tx.begin();
-            TbFichaEcoeficiencia tbFichaEcoeficiencia = (TbFichaEcoeficiencia) session.createNamedQuery("TbFichaEcoeficiencia.findByIdCorrFichaEcoeficiencia")
+            s = Sesion.getSesionComercial();
+            tx = Ses.beginTransaction(s);
+            
+            TbFichaEcoeficiencia tbFichaEcoeficiencia = (TbFichaEcoeficiencia) s.createNamedQuery("TbFichaEcoeficiencia.findByIdCorrFichaEcoeficiencia")
                     .setParameter("idCorrFichaEcoeficiencia", idCorrFichaEcoefiencia)
                     .uniqueResult();
             if (tbFichaEcoeficiencia == null) {
@@ -393,12 +397,12 @@ public class BusinessEcoeficiencia implements BusinessEcoeficienciaLocal {
             tbFichaEcoeficienciaEdicionAutorizada.setNombreUsuarioAutorizacion(this.servicioUsuario.getNombreCompleto());
             tbFichaEcoeficienciaEdicionAutorizada.setFechaRegistro(new Fecha().getDate());
             tbFichaEcoeficienciaEdicionAutorizada.setFlagAutorizacionUsada(Boolean.FALSE);
-            session.save(tbFichaEcoeficienciaEdicionAutorizada);
-            session.flush();
+            s.save(tbFichaEcoeficienciaEdicionAutorizada);
+            s.flush();
             //actualizando el estado de ficha
             tbFichaEcoeficiencia.setModificacionPendiente(true);
-            session.update(tbFichaEcoeficiencia);
-            session.flush();
+            s.update(tbFichaEcoeficiencia);
+            s.flush();
             tx.commit();
         } catch (Exception e) {
             if (tx != null) {
@@ -406,21 +410,21 @@ public class BusinessEcoeficiencia implements BusinessEcoeficienciaLocal {
             }
             throw e;
         } finally {
-            Sesion.cerrarSession(session);
+            Sesion.cerrarSession(s);
         }
     }
 
     @Override
     public List<TbFichaEcoeficienciaPeriodo> obtenerPeriodosEcoeficiencia() throws Exception {
-        Session session = null;
+        Session s = null;
         String mensaje = "";
         Transaction tx = null;
         List<TbFichaEcoeficienciaPeriodo> tbFichaEcoeficiencia = null;
         try {
-            session = Sesion.getSesionComercial();
-            tx = session.beginTransaction();
-            tx.begin();
-            tbFichaEcoeficiencia = session.createNamedQuery("TbFichaEcoeficienciaPeriodo.findAll").list();
+            s = Sesion.getSesionComercial();
+            tx = Ses.beginTransaction(s);
+            
+            tbFichaEcoeficiencia = s.createNamedQuery("TbFichaEcoeficienciaPeriodo.findAll").list();
             if (tbFichaEcoeficiencia == null) {
                 throw new ExceptionComercial("ERROR AL CARGAR LOS PERIODOS");
             }
@@ -430,21 +434,21 @@ public class BusinessEcoeficiencia implements BusinessEcoeficienciaLocal {
             }
             throw e;
         } finally {
-            Sesion.cerrarSession(session);
+            Sesion.cerrarSession(s);
         }
         return tbFichaEcoeficiencia;
     }
 
     @Override
     public String registrarCierrePeriodoEcoeficiencia(Integer idCorrPeriodoEcoefiencia) throws Exception {
-        Session session = null;
+        Session s = null;
         String mensaje = "";
         Transaction tx = null;
         try {
-            session = Sesion.getSesionComercial();
-            tx = session.beginTransaction();
-            tx.begin();
-            TbFichaEcoeficienciaPeriodo tbFichaEcoefienciaPeriodo = (TbFichaEcoeficienciaPeriodo) session.createNamedQuery("TbFichaEcoeficienciaPeriodo.findByIdCorrPeriodoEcoeficiencia")
+            s = Sesion.getSesionComercial();
+            tx = Ses.beginTransaction(s);
+            
+            TbFichaEcoeficienciaPeriodo tbFichaEcoefienciaPeriodo = (TbFichaEcoeficienciaPeriodo) s.createNamedQuery("TbFichaEcoeficienciaPeriodo.findByIdCorrPeriodoEcoeficiencia")
                     .setParameter("idCorrPeriodoEcoeficiencia", idCorrPeriodoEcoefiencia)
                     .uniqueResult();
             if (tbFichaEcoefienciaPeriodo == null) {
@@ -456,8 +460,8 @@ public class BusinessEcoeficiencia implements BusinessEcoeficienciaLocal {
             tbFichaEcoefienciaPeriodo.setFlagCerrado(Boolean.TRUE);
             tbFichaEcoefienciaPeriodo.setUsuarioRegistroCierre(this.servicioUsuario.getDniUsuario());
             tbFichaEcoefienciaPeriodo.setFechaRegistroCierre(new Fecha().getDate());
-            session.update(tbFichaEcoefienciaPeriodo);
-            session.flush();
+            s.update(tbFichaEcoefienciaPeriodo);
+            s.flush();
             tx.commit();
             mensaje = "SE CERRO CORRECTAMENTE EL PERIODO " + tbFichaEcoefienciaPeriodo.getIdPeriodoMes() + "/" + tbFichaEcoefienciaPeriodo.getIdPeriodoAnio();
         } catch (Exception e) {
@@ -466,21 +470,21 @@ public class BusinessEcoeficiencia implements BusinessEcoeficienciaLocal {
             }
             throw e;
         } finally {
-            Sesion.cerrarSession(session);
+            Sesion.cerrarSession(s);
         }
         return mensaje;
     }
 
     @Override
     public Boolean verificarEdicionFichaEcoeficiencia(Integer anio, Integer mes, String idUsuarioEcoeficiencia) throws Exception {
-        Session session = null;
+        Session s = null;
         Boolean estado = false;
         Transaction tx = null;
         try {
-            session = Sesion.getSesionComercial();
-            tx = session.beginTransaction();
-            tx.begin();
-            TbFichaEcoeficienciaPeriodo tbFichaEcoefienciaPeriodo = (TbFichaEcoeficienciaPeriodo) session.createNamedQuery("TbFichaEcoeficienciaPeriodo.findByAnioMes")
+            s = Sesion.getSesionComercial();
+            tx = Ses.beginTransaction(s);
+            
+            TbFichaEcoeficienciaPeriodo tbFichaEcoefienciaPeriodo = (TbFichaEcoeficienciaPeriodo) s.createNamedQuery("TbFichaEcoeficienciaPeriodo.findByAnioMes")
                     .setParameter("idPeriodoAnio", anio)
                     .setParameter("idPeriodoMes", mes)
                     .uniqueResult();
@@ -490,7 +494,7 @@ public class BusinessEcoeficiencia implements BusinessEcoeficienciaLocal {
             if (tbFichaEcoefienciaPeriodo.getFlagCerrado()) {
                 throw new ExceptionComercial("PERIODO DE ECOEFICIENCIA SE ENCUENTRA CERRADO");
             }
-            TbFichaEcoeficiencia tbFichaEcoeficiencia = (TbFichaEcoeficiencia) session.createNamedQuery("TbFichaEcoeficiencia.findByAnioMesUsuarioEcoeficiencia")
+            TbFichaEcoeficiencia tbFichaEcoeficiencia = (TbFichaEcoeficiencia) s.createNamedQuery("TbFichaEcoeficiencia.findByAnioMesUsuarioEcoeficiencia")
                     .setParameter("anio", anio)
                     .setParameter("mes", mes)
                     .setParameter("idUsuarioEcoeficiencia", Short.parseShort(idUsuarioEcoeficiencia))
@@ -499,7 +503,7 @@ public class BusinessEcoeficiencia implements BusinessEcoeficienciaLocal {
                 throw new ExceptionComercial("AUN NO SE REGISTRO NINGUNA FICHA CON LOS PARAMETROS INGRESADOS");
             }
 
-            TbFichaEcoeficienciaEdicionAutorizada tbFichaEcoeficienciaEdicionAutorizada = (TbFichaEcoeficienciaEdicionAutorizada) session.createNamedQuery("TbFichaEcoeficienciaEdicionAutorizada.findByIdCorrFichaEcoEdicionAutorizadaFlagAutorizacionUsada")
+            TbFichaEcoeficienciaEdicionAutorizada tbFichaEcoeficienciaEdicionAutorizada = (TbFichaEcoeficienciaEdicionAutorizada) s.createNamedQuery("TbFichaEcoeficienciaEdicionAutorizada.findByIdCorrFichaEcoEdicionAutorizadaFlagAutorizacionUsada")
                     .setParameter("idCorrFichaEcoeficiencia", tbFichaEcoeficiencia.getIdCorrFichaEcoeficiencia())
                     .setParameter("flagAutorizacionUsada", Boolean.FALSE)
                     .uniqueResult();
@@ -516,7 +520,7 @@ public class BusinessEcoeficiencia implements BusinessEcoeficienciaLocal {
             }
             throw e;
         } finally {
-            Sesion.cerrarSession(session);
+            Sesion.cerrarSession(s);
         }
         return estado;
     }

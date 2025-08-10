@@ -3,6 +3,7 @@ package service.business;
 import comercial.helper.Sesion;
 import exceptions.ExceptionComercial;
 import helper.Fecha;
+import helper.Ses;
 import org.springframework.stereotype.Repository;
 
 import java.util.Calendar;
@@ -25,13 +26,12 @@ public class AdministrarServiceBusiness implements AdministrarServiceBusinessLoc
 	
 	@Override
 	public void registrarTbContratoService( TbContratoService tbContratoService) throws Exception {
-	    Session sesion = null;
+	    Session s = null;
 	    Transaction tx = null;
 	    try{
-	        sesion = Sesion.getSesionComercialService();
-	        tx = sesion.beginTransaction();
-	        tx.begin();
-	        sesion.persist(tbContratoService);
+	        s = Sesion.getSesionComercialService();
+	        tx = Ses.beginTransaction(s);
+	        s.persist(tbContratoService);
 	        tx.commit();
 	    }catch (Exception e){
 	        if (tx != null) {
@@ -39,19 +39,18 @@ public class AdministrarServiceBusiness implements AdministrarServiceBusinessLoc
 	        }
 	        throw e;
 	    }finally{
-	        Sesion.cerrarSession(sesion);
+	        Sesion.cerrarSession(s);
 	    }
 	}
 	
 	@Override
 	public void actualizarTbContratoService( TbContratoService tbContratoService) throws Exception{
-	    Session sesion = null;
+	    Session s = null;
 	    Transaction tx = null;
 	    try{
-	        sesion = Sesion.getSesionComercialService();
-	        tx = sesion.beginTransaction();
-	        tx.begin();
-	        sesion.merge(tbContratoService);
+	        s = Sesion.getSesionComercialService();
+	        tx = Ses.beginTransaction(s);
+	        s.merge(tbContratoService);
 	        tx.commit();
 	    }catch (Exception e){
 	        if (tx != null) {
@@ -59,19 +58,18 @@ public class AdministrarServiceBusiness implements AdministrarServiceBusinessLoc
 	        }
 	        throw e;
 	    }finally{
-	        Sesion.cerrarSession(sesion);
+	        Sesion.cerrarSession(s);
 	    }
 	}
 	
 	@Override
 	public void registrarTbService( TbService tbService) throws Exception{
-	    Session sesion = null;
+	    Session s = null;
 	    Transaction tx = null;
 	    try{
-	        sesion = Sesion.getSesionComercialService();
-	        tx = sesion.beginTransaction();
-	        tx.begin();
-	        sesion.persist(tbService);
+	        s = Sesion.getSesionComercialService();
+	        tx = Ses.beginTransaction(s);
+	        s.persist(tbService);
 	        tx.commit();
 	    }catch (Exception e){
 	        if (tx != null) {
@@ -79,19 +77,18 @@ public class AdministrarServiceBusiness implements AdministrarServiceBusinessLoc
 	        }
 	        throw e;
 	    }finally{
-	        Sesion.cerrarSession(sesion);
+	        Sesion.cerrarSession(s);
 	    }
 	}
 	
 	@Override
 	public void actualizarTbService( TbService tbService) throws Exception{
-	    Session sesion = null;
+	    Session s = null;
 	    Transaction tx = null;
 	    try{
-	        sesion = Sesion.getSesionComercialService();
-	        tx = sesion.beginTransaction();
-	        tx.begin();
-	        sesion.merge(tbService);
+	        s = Sesion.getSesionComercialService();
+	        tx = Ses.beginTransaction(s);
+	        s.merge(tbService);
 	        tx.commit();
 	    }catch (Exception e){
 	        if (tx != null) {
@@ -99,7 +96,7 @@ public class AdministrarServiceBusiness implements AdministrarServiceBusinessLoc
 	        }
 	        throw e;
 	    }finally{
-	        Sesion.cerrarSession(sesion);
+	        Sesion.cerrarSession(s);
 	    }
 	}
 	
@@ -118,7 +115,7 @@ public class AdministrarServiceBusiness implements AdministrarServiceBusinessLoc
 	
 	@Override
 	public Set<Entry<Long, Integer>> generarFacturacionCortada( Long idService, String numContratoService, String fechaContratoService) throws ExceptionComercial,Exception{
-	    Session sesion = null;
+	    Session s = null;
 	    Transaction tx = null;
 	    TbService tbService = null;
 	    TbContratoService tbContratoService = null;
@@ -126,8 +123,8 @@ public class AdministrarServiceBusiness implements AdministrarServiceBusinessLoc
 	    HashMap<Long, Integer> mapa = new HashMap<Long, Integer>();
 	    Set<Entry<Long, Integer>> entrySet = null;
 	    try{
-	        sesion = Sesion.getSesionComercialService();            
-	        tbService = (TbService)sesion.createNamedQuery("TbService.findByIdCorrTbService")
+	        s = Sesion.getSesionComercialService();
+	        tbService = s.createNamedQuery("TbService.findByIdCorrTbService", TbService.class)
 	        .setParameter("idCorrTbService", idService).uniqueResult();
 			if(tbService == null){
 			    throw new ExceptionComercial("SERVICE NO ENCONTRADA");
@@ -136,16 +133,16 @@ public class AdministrarServiceBusiness implements AdministrarServiceBusinessLoc
 			Date fechaActual = Calendar.getInstance().getTime();
 			verificarContratoService(tbService, numContratoService, fechaContrato);
 			
-			tx = sesion.beginTransaction();
-			tx.begin();
+			tx = Ses.beginTransaction(s);
+			
 			tbContratoService = new TbContratoService();
 			tbContratoService.setNumContrato(numContratoService);
 			tbContratoService.setFechaContrato(fechaContrato);
 			tbContratoService.setFechaRegistro(fechaActual);
 			tbContratoService.setTbService(tbService);
-			sesion.persist(tbContratoService);
-			sesion.flush();
-			numSuministrosAgregados = (Integer)sesion.createNativeQuery("select * from cob_genera_facturacion_cortada ("+tbContratoService.getIdCorrContratoService()+")")
+			s.persist(tbContratoService);
+			s.flush();
+			numSuministrosAgregados = s.createNativeQuery("select * from cob_genera_facturacion_cortada ("+tbContratoService.getIdCorrContratoService()+")", Integer.class)
 				.uniqueResult();
 	        mapa.put(tbContratoService.getIdCorrContratoService(), numSuministrosAgregados);
 	        entrySet = mapa.entrySet();
@@ -158,7 +155,7 @@ public class AdministrarServiceBusiness implements AdministrarServiceBusinessLoc
 	        }
 	        throw e;
 	    }finally{
-	        Sesion.cerrarSession(sesion);
+	        Sesion.cerrarSession(s);
 	    }
 	    return entrySet;
 	}

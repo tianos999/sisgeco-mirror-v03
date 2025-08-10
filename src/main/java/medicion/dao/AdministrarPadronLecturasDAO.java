@@ -117,15 +117,15 @@ public class AdministrarPadronLecturasDAO implements AdministrarPadronLecturasDA
   private static Logger verlog = LoggerFactory.getLogger(AdministrarPadronLecturasDAO.class);
 
   @Autowired
+  @Qualifier("comercialDs")
+  private DataSource dsComercial;
+  private DataSourceTransactionManager traComercial;
+  @Autowired
   private TbSecuenciaLecturaFacadeLocal tbSecuenciaLecturaFacadeLocal;
   @Autowired
   private TbRutaLecturaFacadeLocal tbRutaLecturaFacadeLocal;
   @Autowired
   private TbRutaRepartoFacadeLocal tbRutaRepartoFacadeLocal;
-  @Autowired
-  @Qualifier("comercialDs")
-  private DataSource dsComercial;
-  private DataSourceTransactionManager traComercial;
   @Autowired
   private TbHistoricoLecturasTFacadeLocal tbHistoricoLecturasTFacadeLocal;
   @Autowired
@@ -867,7 +867,6 @@ public class AdministrarPadronLecturasDAO implements AdministrarPadronLecturasDA
 			s.merge(estadoDistrito);
 			s.flush();
 			tx.commit();
-			tx.begin();
 			
 			int bloques = 0;
 			verlog.debug("GENERANDO VOLÚMENES PROMEDIO AUTOMÁTICO");
@@ -1481,7 +1480,6 @@ public class AdministrarPadronLecturasDAO implements AdministrarPadronLecturasDA
 					bloques = 0;
 
 					tx.commit();
-					tx.begin();
 				}
 				// VARIABLES DE AYUDA PARA CONSUMO RESTANTE, GUARDAR SUMINISTRO EVALUADO Y
 				// CANTIDAD UNIDADES DE USO AUX
@@ -1495,7 +1493,6 @@ public class AdministrarPadronLecturasDAO implements AdministrarPadronLecturasDA
 				s.flush();
 				s.clear();
 				tx.commit();
-				tx.begin();
 			}
 
 			s.doWork(new Work() {
@@ -2596,7 +2593,7 @@ public class AdministrarPadronLecturasDAO implements AdministrarPadronLecturasDA
       s.merge(estadoDistrito);
       s.flush();
       tx.commit();
-      tx.begin();
+      
       verlog.info("CARGANDO DATOS PREVIOS DE PRECONSUMOS");
       List<me_TableBeanBinding_Suministros_para_Consumos> lista = s
           .createNamedQuery(
@@ -3183,7 +3180,6 @@ public class AdministrarPadronLecturasDAO implements AdministrarPadronLecturasDA
           bloques = 0;
 
           tx.commit();
-          tx.begin();
         }
         // VARIABLES DE AYUDA PARA CONSUMO RESTANTE, GUARDAR SUMINISTRO EVALUADO Y
         // CANTIDAD UNIDADES DE USO AUX
@@ -3197,7 +3193,6 @@ public class AdministrarPadronLecturasDAO implements AdministrarPadronLecturasDA
         s.flush();
         s.clear();
         tx.commit();
-        tx.begin();
       }
       // **************************************INSERTANDO LOS PRECONSUMOS A LOS
       // SUMINISTROS SIN MEDICIÓN**************************

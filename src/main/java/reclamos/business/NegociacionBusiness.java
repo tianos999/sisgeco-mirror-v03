@@ -2782,11 +2782,11 @@ public class NegociacionBusiness implements NegociacionBusinessLocal {
 	public void autorizarEdicionNegociacion(TbNegociacionEdicionAutorizada tbNegociacionEdicionAutorizada)
 			throws Exception {
 		Session s = null;
-		Transaction transaccion = null;
+		Transaction tx = null;
 		try {
 			s = Sesion.getSesionComercial();
-			transaccion = s.beginTransaction();
-			transaccion.begin();
+			tx = Ses.beginTransaction(s);
+			
 			s.persist(tbNegociacionEdicionAutorizada);
 			s.flush();
 			TbNegociacion tbNegociacion = (TbNegociacion) s.get(TbNegociacion.class,
@@ -2797,16 +2797,15 @@ public class NegociacionBusiness implements NegociacionBusinessLocal {
 			registrarComportamientoComercialAutorizacionRegistroEdicionNegociacion(s, tbNegociacion,
 					tbNegociacionEdicionAutorizada, Parametro.idTipoOperacionNegociacion_AUTORIZAR.getInt());
 			s.flush();
-			transaccion.commit();
+			tx.commit();
 		} catch (Exception e) {
-			if (transaccion != null)
-				transaccion.rollback();
+			if (tx != null)
+			  tx.rollback();
 			verlog.info("autorizarEdicionNegociacion : " + e.getMessage(), e);
 			throw e;
 		} finally {
 			Sesion.cerrarSession(s);
 		}
-		// return objetoNegociacion;
 	}
 
 	private void registrarComportamientoComercialAutorizacionRegistroEdicionNegociacion(Session s,
@@ -2957,11 +2956,10 @@ public class NegociacionBusiness implements NegociacionBusinessLocal {
 
 	public void registrarNotificacion_old(Long numNegociacion, JSONArray arrayNotificacion) throws Exception {
 		Session s = null;
-		Transaction transaccion = null;
+		Transaction tx = null;
 		try {
 			s = Sesion.getSesionComercial();
-			transaccion = s.beginTransaction();
-			transaccion.begin();
+			tx = Ses.beginTransaction(s);
 
 			TbNegociacion tbNegociacion = (TbNegociacion) s.get(TbNegociacion.class, numNegociacion);
 			TbReclamosResoluciones tbReclamosResoluciones = tbNegociacion.getTbReclamosResoluciones();
@@ -3007,10 +3005,10 @@ public class NegociacionBusiness implements NegociacionBusinessLocal {
 			registrarComportamientoComercialRegistroNotificacionResolucion(s, tbNegociacion, tbReclamosResoluciones,
 					fechaProceso, arrayNotificacion.size(), null);
 
-			transaccion.commit();
+			tx.commit();
 		} catch (Exception e) {
-			if (transaccion != null) {
-				transaccion.rollback();
+			if (tx != null) {
+			  tx.rollback();
 			}
 			verlog.info("autorizarEdicionNegociacion : " + e.getMessage(), e);
 			throw e;
@@ -3024,7 +3022,7 @@ public class NegociacionBusiness implements NegociacionBusinessLocal {
 			Integer idPeriodoMes, Integer idPeriodoAnio, JSONArray arrayNotificacion) throws Exception {
 		String mensajeRegistrarNotificacion = "";
 		Session s = null;
-		Transaction transaccion = null;
+		Transaction tx = null;
 		Object reclamoReconsideracionApelacion = null;
 		String tareaAreaActual = null;
 		String tareaAreaSiguiente = null;
@@ -3035,8 +3033,7 @@ public class NegociacionBusiness implements NegociacionBusinessLocal {
 		boolean flagConsumosAtipico = false;
 		try {
 			s = Sesion.getSesionComercial();
-			transaccion = s.beginTransaction();
-			transaccion.begin();
+			tx = Ses.beginTransaction(s);
 
 			Parametro parametro = Parametro.getTipoDocumentoNotificar(String.valueOf(idTipoDocumentoNotificarT));
 			Date fechaProceso = Calendar.getInstance().getTime();
@@ -3122,8 +3119,7 @@ public class NegociacionBusiness implements NegociacionBusinessLocal {
 							: tbRecursoReconsideracion.getTbReclamo().getIdProvinciaSuministro();
 					Integer idDistrito = (tbRecursoReconsideracion == null) ? tbReclamo.getIdDistritoSuministro()
 							: tbRecursoReconsideracion.getTbReclamo().getIdDistritoSuministro();
-					// tbNotificacion.setTbReclamosResoluciones(tbReclamosResoluciones;
-					// tbNotificacion.setIdCorrDocumentoNotificarT(tbReclamosResoluciones.getIdCorrReclamoResolucion());
+					
 					tbNotificacion.setIdProvincia(idProvincia);
 					tbNotificacion.setIdDistrito(idDistrito);
 					tbNotificacion.setIdTipoDocumentoAuxiliarT1(Parametro.idTipoDocumentoAuxiliar_NEGOCIACION.getVal());
@@ -3143,7 +3139,7 @@ public class NegociacionBusiness implements NegociacionBusinessLocal {
 					tbReclamosResoluciones.setDesTipoEntregaNotificacionT(
 							ServicioListas.descripcionIdObjetoTipo(servicioListas.getListaTipoEntregaNotificacion(),
 									objNotificacion.getString("id_tipo_entrega_notificacion_t")));
-					// tbNotificacion.setTbNegociacion(tbNegociacion);
+					
 					Fecha fechaResolucion = new Fecha(tbReclamosResoluciones.getFechaProceso(),
 							Fecha.DATE_FORMAT_DEFAULT);
 					Fecha fechaNotificacionAux = new Fecha(fechaNotificacion, Fecha.DATE_FORMAT_DEFAULT);
@@ -3214,10 +3210,10 @@ public class NegociacionBusiness implements NegociacionBusinessLocal {
 						fechaProceso, arrayNotificacion.size(), numeroCedulaNotificacion);
 			}
 
-			transaccion.commit();
+			tx.commit();
 		} catch (Exception e) {
-			if (transaccion != null) {
-				transaccion.rollback();
+			if (tx != null) {
+			  tx.rollback();
 			}
 			verlog.info("registrarNotificacion : " + e.getMessage(), e);
 			throw e;
@@ -3305,12 +3301,12 @@ public class NegociacionBusiness implements NegociacionBusinessLocal {
 	public List<TbReclamosResolucionesNotificacion> obtenerNotificacionesResolucion(Long idCorrReclamoResolucion)
 			throws Exception {
 		Session s = null;
-		Transaction transaccion = null;
+		Transaction tx = null;
 		List<TbReclamosResolucionesNotificacion> listTbReclamosResolucionesNotificacion = null;
 		try {
 			s = Sesion.getSesionComercial();
-			transaccion = s.beginTransaction();
-			transaccion.begin();
+			tx = Ses.beginTransaction(s);
+			
 			TbReclamosResoluciones tbReclamosResoluciones = (TbReclamosResoluciones) s.get(TbReclamosResoluciones.class,
 					idCorrReclamoResolucion);
 			
@@ -3330,10 +3326,10 @@ public class NegociacionBusiness implements NegociacionBusinessLocal {
 				//.setParameter("idCorrNegociacion", tbReclamosResoluciones.getTbNegociacion().getIdCorrNegociacion()) // TODO JAFETH
 				.getResultList();
 			
-			transaccion.commit();
+			tx.commit();
 		} catch (Exception e) {
-			if (transaccion != null) {
-				transaccion.rollback();
+			if (tx != null) {
+			  tx.rollback();
 			}
 			verlog.info("buscarListaRecibosRefacturadosPorReclamo : " + e.getMessage(), e);
 			throw e;

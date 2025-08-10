@@ -2774,7 +2774,6 @@ public class AdministrarReciboDAO implements AdministrarReciboDAOLocal {
         s.flush();
         s.clear();
         tx.commit();
-        tx.begin();
       }
       final String[] msj = {null};
       s.doWork(new Work() {

@@ -197,15 +197,16 @@ public class AdministrarSuministroDAO implements AdministrarSuministroDAOLocal {
   }
 
   @Override
-  public String guardarSuministro(Session sesion, TbSuministro tbSuministro,
+  public String guardarSuministro(Session s, TbSuministro tbSuministro,
       TbConexionAgua tbConexionAgua, TbConexionDesague tbConexionDesague,
       List<TO_TableBeanBinding_UnidadUso> listaTOUnidadUso, TbSuministroTitular tbSuministroUsuario,
       TbSolicitudServicio tbSolicitudServicio, TbPredio tbPredio) throws Exception {
     JSONObject objRespuesta = new JSONObject();
-    Transaction transaccion = null;
+    Transaction tx = null;
+    
     try {
-      transaccion = sesion.beginTransaction();
-      transaccion.begin();
+      tx = Ses.beginTransaction(s);
+      
       if (tbSuministroUsuario != null) {
 
         String sql = """
@@ -214,7 +215,7 @@ public class AdministrarSuministroDAO implements AdministrarSuministroDAOLocal {
             where o.id_tipo_documento_t= :idTipoDocumentoT
             and o.id_cliente= :idCliente""";
 
-        Query<Integer> qx = sesion.createNativeQuery(sql, Integer.class)
+        Query<Integer> qx = s.createNativeQuery(sql, Integer.class)
             .setParameter("idTipoDocumentoT",
                 tbSuministroUsuario.getTbCliente().getTbClientePK().getIdTipoDocumentoT())
             .setParameter("idCliente",
@@ -222,22 +223,21 @@ public class AdministrarSuministroDAO implements AdministrarSuministroDAOLocal {
 
         int num_clien = qx.uniqueResult();
         if (num_clien < 1) {
-          sesion.persist(tbSuministroUsuario.getTbCliente().getTbClienteDireccion());
+          s.persist(tbSuministroUsuario.getTbCliente().getTbClienteDireccion());
           TbCliente tbCliente = tbSuministroUsuario.getTbCliente();
-          Long idCorrCliente = sesion
-              .createNativeQuery("SELECT nextval('tb_cliente_id_corr_cliente_seq')", Long.class)
+          Long idCorrCliente = s.createNativeQuery("SELECT nextval('tb_cliente_id_corr_cliente_seq')", Long.class)
               .uniqueResult();
           tbCliente.setFechaRegistro(new Fecha().getDate());
           tbCliente.setIdUsuarioRegistro(servicioUsuario.getUsuario().getIdUsuario());
           tbCliente.setNombreUsuarioRegistro(servicioUsuario.getUsuario().getNombreCalculado());
           tbCliente.setIdCorrCliente(idCorrCliente);
-          sesion.persist(tbCliente);
+          s.persist(tbCliente);
         }
-        sesion.flush();
+        s.flush();
       }
       if (tbSuministro.getTbClienteRucEstablecimiento() != null) {
-        sesion.persist(tbSuministro.getTbClienteRucEstablecimiento());
-        sesion.flush();
+        s.persist(tbSuministro.getTbClienteRucEstablecimiento());
+        s.flush();
       }
       tbSuministro.setVolumenPromUlt(-1);
       tbSuministro.setIdTipoVolumenPromedioT(Parametro.idTipoVolumen_AUTOMATICO.getVal());
@@ -247,26 +247,26 @@ public class AdministrarSuministroDAO implements AdministrarSuministroDAOLocal {
       // agregamos datos de usuario que registra suministro
       tbSuministro.setIdUsuarioRegistro(servicioUsuario.getUsuario().getIdUsuario());
       tbSuministro.setNombreUsuarioRegistro(servicioUsuario.getUsuario().getNombreCalculado());
-      sesion.persist(tbSuministro);
-      sesion.flush();
+      s.persist(tbSuministro);
+      s.flush();
 
       if (tbPredio != null) {
-        sesion.merge(tbPredio);
-        sesion.flush();
+        s.merge(tbPredio);
+        s.flush();
       }
 
       if (tbConexionAgua != null) {
         tbConexionAgua.setNumInscripcion(tbSuministro.getNumInscripcion());
         tbConexionAgua.setTbSuministro(tbSuministro);
-        sesion.persist(tbConexionAgua);
-        sesion.flush();
+        s.persist(tbConexionAgua);
+        s.flush();
       }
 
       if (tbConexionDesague != null) {
         tbConexionDesague.setNumInscripcion(tbSuministro.getNumInscripcion());
         tbConexionDesague.setTbSuministro(tbSuministro);
-        sesion.persist(tbConexionDesague);
-        sesion.flush();
+        s.persist(tbConexionDesague);
+        s.flush();
       }
 
       if (tbSuministroUsuario != null) {
@@ -275,8 +275,8 @@ public class AdministrarSuministroDAO implements AdministrarSuministroDAOLocal {
         tbSuministroUsuario.setFechaAlta(tbSuministroUsuario.getFechaAlta());
         tbSuministroUsuario.setTbSuministro(tbSuministro);
         tbSuministroUsuario.setIdUsuarioRegistroAlta(servicioUsuario.getDniUsuario());
-        sesion.persist(tbSuministroUsuario);
-        sesion.flush();
+        s.persist(tbSuministroUsuario);
+        s.flush();
       }
 
       boolean isConsumoMedido = false;
@@ -296,7 +296,7 @@ public class AdministrarSuministroDAO implements AdministrarSuministroDAOLocal {
             }
             tbUnidadUso.setIdTipoConsumoT(tbUnidadUso.getIdTipoConsumoT());
             tbUnidadUso.setVigente(tbUnidadUso.getVigente());
-            sesion.persist(tbUnidadUso);
+            s.persist(tbUnidadUso);
 
             TbUnidadUsoCliente toClienteUU = toTemp.getTbUnidadUsoCliente();
             toClienteUU.setTbUnidadUso(tbUnidadUso);
@@ -307,7 +307,7 @@ public class AdministrarSuministroDAO implements AdministrarSuministroDAOLocal {
                 where o.id_tipo_documento_t = :idTipoDocumento
                 and o.id_cliente = :idCliente""";
 
-            Query<Integer> qx = sesion.createNativeQuery(sql, Integer.class)
+            Query<Integer> qx = s.createNativeQuery(sql, Integer.class)
                 .setParameter("idTipoDocumento",
                     toClienteUU.getTbCliente().getTbClientePK().getIdTipoDocumentoT())
                 .setParameter("idCliente",
@@ -315,25 +315,25 @@ public class AdministrarSuministroDAO implements AdministrarSuministroDAOLocal {
 
             int num_clien = qx.uniqueResult();
             if (num_clien < 1) {
-              sesion.persist(toClienteUU.getTbCliente().getTbClienteDireccion());
-              sesion.persist(toClienteUU.getTbCliente());
+              s.persist(toClienteUU.getTbCliente().getTbClienteDireccion());
+              s.persist(toClienteUU.getTbCliente());
             }
-            sesion.persist(toClienteUU);
-            sesion.flush();
-            sesion.clear();
+            s.persist(toClienteUU);
+            s.flush();
+            s.clear();
           }
 
         }
       }
       // Despues de guardar las unidades de uso, actualizamos la categoria principal de suministro
-      actualizarIdCorrCategoriaSuministro(sesion, tbSuministro.getNumInscripcion());
+      actualizarIdCorrCategoriaSuministro(s, tbSuministro.getNumInscripcion());
 
       String numSolicitud = "";
 
       if (tbSolicitudServicio != null) {
-        sesion.persist(tbSolicitudServicio);
+        s.persist(tbSolicitudServicio);
         numSolicitud = String.valueOf(tbSolicitudServicio.getNumSolicitud());
-        sesion.flush();
+        s.flush();
         TbCliente tbCliente = tbSuministroUsuario.getTbCliente();
         TbClienteDireccion tbClienteDireccion = tbCliente.getTbClienteDireccion();
         TbSolicitudDatosComplementarios sdc = new TbSolicitudDatosComplementarios();
@@ -351,8 +351,8 @@ public class AdministrarSuministroDAO implements AdministrarSuministroDAOLocal {
         sdc.setIdDistrito(tbSolicitudServicio.getIdDistrito());
         sdc.setNumZona(tbClienteDireccion.getNumZona());
         sdc.setNumVia(tbClienteDireccion.getNumVia());
-        sesion.persist(sdc);
-        sesion.flush();
+        s.persist(sdc);
+        s.flush();
 
         TbSolicitudServiciosSolicitados tbSolicitudServiciosSolicitados =
             new TbSolicitudServiciosSolicitados();// 11: SERVICIO INSTALACION DE MEDIDOR
@@ -361,8 +361,9 @@ public class AdministrarSuministroDAO implements AdministrarSuministroDAOLocal {
                 Parametro.SERVICIO_InstalacionMedidor.getInt()));
         tbSolicitudServiciosSolicitados.setPrecio(BigDecimal.ZERO);
         tbSolicitudServiciosSolicitados.setCantidad(1);
-        sesion.persist(tbSolicitudServiciosSolicitados);
-        sesion.flush();
+        s.persist(tbSolicitudServiciosSolicitados);
+        s.flush();
+        
         TbSeguimientoSolicitudServicio tbSeguimientoSolicitudServicio =
             new TbSeguimientoSolicitudServicio();
         tbSeguimientoSolicitudServicio.setFechaSeguimiento(new Fecha().getDate());
@@ -380,12 +381,12 @@ public class AdministrarSuministroDAO implements AdministrarSuministroDAOLocal {
 
         tbSeguimientoSolicitudServicio.setTareaAreaSiguiente("INSTALACION DE MEDIDOR");
         tbSeguimientoSolicitudServicio.setTbSolicitudServicio(tbSolicitudServicio);
-        sesion.persist(tbSeguimientoSolicitudServicio);
-        sesion.flush();
+        s.persist(tbSeguimientoSolicitudServicio);
+        s.flush();
         tbSolicitudServicio
             .setNumSeguimientoUlt(tbSeguimientoSolicitudServicio.getNumSeguimiento());
-        sesion.merge(tbSolicitudServicio);
-        sesion.flush();
+        s.merge(tbSolicitudServicio);
+        s.flush();
       }
       int idProvincia = tbSuministro.getIdProvincia();
       int idDistrito = tbSuministro.getIdDistrito();
@@ -405,23 +406,23 @@ public class AdministrarSuministroDAO implements AdministrarSuministroDAOLocal {
           tbSuministro.getIdProvincia(), tbSuministro.getIdDistrito(), tbSuministro.getIdSector(),
           tbSuministro.getIdManzana(), tbSuministro.getLote(), tbSuministro.getSublote());
       tbHistoricoCodigoCatastral.setCodCatastralNuevo(generarCodigoCatastral);
-      sesion.persist(tbHistoricoCodigoCatastral);
-      sesion.flush();
+      s.persist(tbHistoricoCodigoCatastral);
+      s.flush();
 
       // --------------------COMPORTAMIENTO y CUENTA CORRIENTE-----------------------------
       TbCuentaCorriente cuentaCorriente = new TbCuentaCorriente();
       cuentaCorriente.setNumInscripcion(tbSuministro.getNumInscripcion());
       cuentaCorriente.setMontoNegociable(BigDecimal.ZERO);
       cuentaCorriente.setTbSuministro(tbSuministro);
-      sesion.persist(cuentaCorriente);
-      sesion.flush();
+      s.persist(cuentaCorriente);
+      s.flush();
 
-      registrarComportamientoComercial_CuentaCorriente_Inicial(sesion,
+      registrarComportamientoComercial_CuentaCorriente_Inicial(s,
           tbSuministro.getNumInscripcion());
 
-      sesion.flush();
-      sesion.clear();
-      transaccion.commit();
+      s.flush();
+      s.clear();
+      tx.commit();
 
       objRespuesta.put("mensaje", "Se guard&oacute; suministro correctamente");
       objRespuesta.put("exito", true);
@@ -434,8 +435,8 @@ public class AdministrarSuministroDAO implements AdministrarSuministroDAOLocal {
       objRespuesta.put("exito", false);
       objRespuesta.put("numInscripcion", "");
       objRespuesta.put("numSolicitud", "");
-      if (transaccion != null) {
-        transaccion.rollback();
+      if (tx != null) {
+        tx.rollback();
       }
       throw e;
     }
@@ -472,49 +473,48 @@ public class AdministrarSuministroDAO implements AdministrarSuministroDAOLocal {
 
   // Esta funcion no es usada 09-08-2016
   @Override
-  public RespuestaRegistrarSuministro registrarSuministro(Session sesion, TbSuministro tbSuministro,
+  public RespuestaRegistrarSuministro registrarSuministro(Session s, TbSuministro tbSuministro,
       TbConexionAgua tbConexionAgua, TbConexionDesague tbConexionDesague,
       List<TbUnidadUso> listaTbUnidadUsos, List<TbUnidadUsoCliente> listaTbUnidadUsoClientes,
       TbSuministroTitular tbSuministroTitular, TbSolicitudServicio tbSolicitudServicio,
       TbPredio tbPredio) throws RuntimeException {
     RespuestaRegistrarSuministro registrarSuministro = null;
-    Transaction transaccion = null;
+    Transaction tx = null;
 
     try {
-      transaccion = sesion.beginTransaction();
-      transaccion.begin();
+      tx = Ses.beginTransaction(s);
 
       TbCliente tbCliente = tbSuministroTitular.getTbCliente();
-      registrarTbCliente_ParaRS(sesion, tbCliente);
+      registrarTbCliente_ParaRS(s, tbCliente);
 
       if (tbSuministro.getTbClienteRucEstablecimiento() != null) {
-        sesion.persist(tbSuministro.getTbClienteRucEstablecimiento());
-        sesion.flush();
+        s.persist(tbSuministro.getTbClienteRucEstablecimiento());
+        s.flush();
       }
 
       // agregamos datos de usuario que registra suministro
       tbSuministro.setIdUsuarioRegistro(servicioUsuario.getUsuario().getIdUsuario());
       tbSuministro.setNombreUsuarioRegistro(servicioUsuario.getUsuario().getNombreCalculado());
-      sesion.persist(tbSuministro);
-      sesion.flush();
+      s.persist(tbSuministro);
+      s.flush();
 
       if (tbConexionAgua != null) {
         tbConexionAgua.setNumInscripcion(tbSuministro.getNumInscripcion());
         tbConexionAgua.setTbSuministro(tbSuministro);
-        sesion.persist(tbConexionAgua);
-        sesion.flush();
+        s.persist(tbConexionAgua);
+        s.flush();
       }
 
       if (tbConexionDesague != null) {
         tbConexionDesague.setNumInscripcion(tbSuministro.getNumInscripcion());
         tbConexionDesague.setTbSuministro(tbSuministro);
-        sesion.persist(tbConexionDesague);
-        sesion.flush();
+        s.persist(tbConexionDesague);
+        s.flush();
       }
 
       if (tbSuministroTitular != null) {
-        sesion.persist(tbSuministroTitular);
-        sesion.flush();
+        s.persist(tbSuministroTitular);
+        s.flush();
       }
 
       boolean isConsumoMedido = false;
@@ -526,28 +526,28 @@ public class AdministrarSuministroDAO implements AdministrarSuministroDAOLocal {
           if (Parametro.IdTipoConsumo_MEDIDO.compare(tbUnidadUso.getIdTipoConsumoT())) {
             isConsumoMedido = true;
           }
-          sesion.persist(tbUnidadUso);
+          s.persist(tbUnidadUso);
           TbUnidadUsoCliente tbUnidadUsoCliente = listaTbUnidadUsoClientes.get(i);
           tbUnidadUsoCliente.setTbUnidadUso(tbUnidadUso);
           TbCliente tbClienteUU = tbUnidadUsoCliente.getTbCliente();
-          registrarTbCliente_ParaRS(sesion, tbClienteUU);
-          sesion.persist(tbUnidadUsoCliente);
-          sesion.flush();
+          registrarTbCliente_ParaRS(s, tbClienteUU);
+          s.persist(tbUnidadUsoCliente);
+          s.flush();
         }
       }
 
       Long numSolicitud = null;
       if (tbSolicitudServicio != null) {
-        sesion.persist(tbSolicitudServicio);
+        s.persist(tbSolicitudServicio);
         numSolicitud = tbSolicitudServicio.getNumSolicitud();
-        sesion.flush();
+        s.flush();
 
         TbCliente tbClienteST = tbSuministroTitular.getTbCliente();
         TbSolicitudDatosComplementarios sdc =
             obtenerTbSolicitudDatosComplementarios_DeSolicitudDeSuministro(tbSolicitudServicio,
                 tbClienteST);
-        sesion.persist(sdc);
-        sesion.flush();
+        s.persist(sdc);
+        s.flush();
 
         TbSolicitudServiciosSolicitados tbSolicitudServiciosSolicitados =
             new TbSolicitudServiciosSolicitados();// 11: SERVICIO INSTALACION DE MEDIDOR
@@ -555,42 +555,42 @@ public class AdministrarSuministroDAO implements AdministrarSuministroDAOLocal {
             new TbSolicitudServiciosSolicitadosPK(tbSolicitudServicio.getNumSolicitud(),
                 Parametro.SERVICIO_InstalacionMedidor.getInt()));
         tbSolicitudServiciosSolicitados.setPrecio(BigDecimal.ZERO);
-        sesion.persist(tbSolicitudServiciosSolicitados);
-        sesion.flush();
+        s.persist(tbSolicitudServiciosSolicitados);
+        s.flush();
 
         TbSeguimientoSolicitudServicio tbSeguimientoSolicitudServicio =
             obtenerTbSeguimientoSolicitudServicio_ParaDerivar(tbSolicitudServicio, isConsumoMedido);
-        sesion.persist(tbSeguimientoSolicitudServicio);
-        sesion.flush();
+        s.persist(tbSeguimientoSolicitudServicio);
+        s.flush();
 
         tbSolicitudServicio
             .setNumSeguimientoUlt(tbSeguimientoSolicitudServicio.getNumSeguimiento());
         tbSolicitudServicio
             .setIdEstadoAtencionT(Parametro.IdEstadoAtencionSolicitudT_ATENDIDO.getVal());
-        sesion.merge(tbSolicitudServicio);
-        sesion.flush();
+        s.merge(tbSolicitudServicio);
+        s.flush();
       }
 
       if (tbPredio != null) {
-        sesion.merge(tbPredio);
-        sesion.flush();
+        s.merge(tbPredio);
+        s.flush();
         TbHistoricoCodigoCatastral tbHistoricoCodigoCatastral =
             obtenerTbHistoricoCodigoCatastral(tbPredio);
-        sesion.persist(tbHistoricoCodigoCatastral);
-        sesion.flush();
+        s.persist(tbHistoricoCodigoCatastral);
+        s.flush();
       }
 
-      sesion.flush();
-      sesion.clear();
-      transaccion.commit();
+      s.flush();
+      s.clear();
+      tx.commit();
       registrarSuministro = new RespuestaRegistrarSuministro();
       registrarSuministro.setMensaje("Se guard&oacute; suministro correctamente");
       registrarSuministro.setNumInscripcion(tbSuministro.getNumInscripcion());
       registrarSuministro.setNumSolicitud(numSolicitud);
     } catch (RuntimeException e) {
       verlog.warn("AdministrarSuministroDAO-------->" + e.getMessage(), e);
-      if (transaccion != null) {
-        transaccion.rollback();
+      if (tx != null) {
+        tx.rollback();
       }
       throw e;
     }
@@ -689,30 +689,30 @@ public class AdministrarSuministroDAO implements AdministrarSuministroDAOLocal {
   }
 
   @Override
-  public String ActualizarAllSuministro(Session sesion, TbSuministro tbSumini,
+  public String ActualizarAllSuministro(Session s, TbSuministro tbSumini,
       TbConexionAgua tbConexionAgua, TbConexionDesague tbConexionDesague,
       List<TO_TableBeanBinding_UnidadUso> lista_tbUnidadUso,
       TbSuministroTitular lista_tbSuministroUsuario, String cod_catastral_antig) throws Exception {
     String mensaje;
-    Transaction transaccion = null;
+    Transaction tx = null;
     try {
-      transaccion = sesion.beginTransaction();
-      transaccion.begin();
+      tx = Ses.beginTransaction(s);
+      
       if (tbConexionAgua != null) {
         tbConexionAgua.setNumInscripcion(tbSumini.getNumInscripcion());
         tbConexionAgua.setTbSuministro(tbSumini);
-        persistOrMerge(sesion, tbConexionAgua);
+        persistOrMerge(s, tbConexionAgua);
       }
       if (tbConexionDesague != null) {
         tbConexionDesague.setNumInscripcion(tbSumini.getNumInscripcion());
         tbConexionDesague.setTbSuministro(tbSumini);
-        persistOrMerge(sesion, tbConexionDesague);
+        persistOrMerge(s, tbConexionDesague);
       }
 
       tbSumini.setTbConexionAgua(tbConexionAgua);
       tbSumini.setTbConexionDesague(tbConexionDesague);
-      sesion.merge(tbSumini);
-      sesion.flush();
+      s.merge(tbSumini);
+      s.flush();
 
       String cod_catastral_nuevo = Funciones.generarCodigoCatastral(tbSumini.getIdProvincia(),
           tbSumini.getIdDistrito(), tbSumini.getIdSector(), tbSumini.getIdManzana(),
@@ -725,19 +725,19 @@ public class AdministrarSuministroDAO implements AdministrarSuministroDAOLocal {
         tbHistoricoCodigoCatastral.setIdDistrito(tbSumini.getIdDistrito());
         tbHistoricoCodigoCatastral.setCodCatastralNuevo(cod_catastral_nuevo);
         tbHistoricoCodigoCatastral.setCodCatastralAnterior(cod_catastral_antig);
-        sesion.persist(tbHistoricoCodigoCatastral);
+        s.persist(tbHistoricoCodigoCatastral);
       }
 
-      sesion.flush();
-      transaccion.commit();
+      s.flush();
+      tx.commit();
 
       mensaje = "Se actualiz&oacute; suministro correctamente";
 
     } catch (Exception e) {
       verlog.warn("AdministrarSuministroDAO-------->" + e.getMessage());
       mensaje = "Error al Actualizar Suministro:\t" + e.getMessage();
-      if (transaccion != null) {
-        transaccion.rollback();
+      if (tx != null) {
+        tx.rollback();
       }
 
       throw e;
@@ -970,31 +970,29 @@ public class AdministrarSuministroDAO implements AdministrarSuministroDAOLocal {
   }
 
   @Override
-  public void darAltaUnidadUso(Session sesion, TbUnidadUso tbUniduso, TbSuministro sumi)
+  public void darAltaUnidadUso(Session s, TbUnidadUso tbUniduso, TbSuministro sumi)
       throws Exception {
-    Transaction transaccion = null;
+    Transaction tx = null;
     try {
-      transaccion = sesion.beginTransaction();
-      transaccion.begin();
+      tx = Ses.beginTransaction(s);
 
       String username = SecurityContextHolder.getContext().getAuthentication() != null
           ? ((UserDetails) SecurityContextHolder.getContext().getAuthentication().getPrincipal())
               .getUsername()
           : "TestPrueba";
 
-      TablaTemporal tablaTemporal =
-          sesion.createNamedQuery("TablaTemporal.CreaTablaTemp", TablaTemporal.class)
+      TablaTemporal tablaTemporal = s.createNamedQuery("TablaTemporal.CreaTablaTemp", TablaTemporal.class)
               .setParameter("username", username).setParameter("ip", PropiedadesSistema.getIp())
               .setParameter("host", PropiedadesSistema.getHost()).uniqueResult();
 
-      persistOrMerge(sesion, tbUniduso);
-      sesion.merge(sumi);
-      sesion.flush();
-      transaccion.commit();
+      persistOrMerge(s, tbUniduso);
+      s.merge(sumi);
+      s.flush();
+      tx.commit();
     } catch (Exception e) {
       verlog.warn("AdministrarSuministroDAO-------->" + e.getMessage());
-      if (transaccion != null) {
-        transaccion.rollback();
+      if (tx != null) {
+        tx.rollback();
       }
       throw e;
     }
@@ -1133,7 +1131,7 @@ public class AdministrarSuministroDAO implements AdministrarSuministroDAOLocal {
   // TODOS LAS ENTIDADES NECESARIAS PARA REGISTRAR EL PREDIO
   // funcion no es usada
   @Override
-  public boolean registrarSuministroHijo(Session sesion, TbPredio tbPredioHijo,
+  public boolean registrarSuministroHijo(Session s, TbPredio tbPredioHijo,
       TbPredioDireccion tbPredioDireccionHijo, TbPredioTitular tbPredioTitularHijo,
       TbSuministro tbSuministroHijo, List<TbSuministroTitular> tbSuministroTitulars,
       TbConexionAgua tbConexionAguaHijo, TbConexionDesague tbConexionDesagueHijo)
@@ -1161,65 +1159,64 @@ public class AdministrarSuministroDAO implements AdministrarSuministroDAOLocal {
       throw new ExceptionAdministrarSuministro(
           "LAS ENTIDADES tbConexionAguaHijo Y tbConexionDesagueHijo SON NULAS, AL MENOS UNA DEBE EXISTIR");
     }
-    Transaction transaccion = null;
+    Transaction tx = null;
     try {
-      transaccion = sesion.beginTransaction();
-      transaccion.begin();
+      tx = Ses.beginTransaction(s);
 
-      sesion.persist(tbPredioHijo);
-      sesion.flush();
+      s.persist(tbPredioHijo);
+      s.flush();
       verlog.debug("INSERTO PREDIO");
 
       tbPredioDireccionHijo.setNumPredio(tbPredioHijo.getNumPredio());
       tbPredioDireccionHijo.setTbPredio(tbPredioHijo);
-      sesion.persist(tbPredioDireccionHijo);
-      sesion.flush();
+      s.persist(tbPredioDireccionHijo);
+      s.flush();
       verlog.debug("INSERTO PREDIODIRECCION");
 
-      sesion.persist(tbPredioTitularHijo);
-      sesion.flush();
+      s.persist(tbPredioTitularHijo);
+      s.flush();
       verlog.debug("INSERTO PREDIOTITULAR");
 
       tbSuministroHijo.setTbPredio(tbPredioHijo);
       // agregamos datos de usuario que registra suministro
       tbSuministroHijo.setIdUsuarioRegistro(servicioUsuario.getUsuario().getIdUsuario());
       tbSuministroHijo.setNombreUsuarioRegistro(servicioUsuario.getUsuario().getNombreCalculado());
-      sesion.persist(tbSuministroHijo);
-      sesion.flush();
+      s.persist(tbSuministroHijo);
+      s.flush();
       verlog.debug("INSERTO SUMINISTRO");
 
       for (TbSuministroTitular tbSuministroTitularHijo : tbSuministroTitulars) {
         TbCliente tbClienteTitularHijo = tbSuministroTitularHijo.getTbCliente();
-        persistOrMerge(sesion, tbClienteTitularHijo);
-        sesion.flush();
+        persistOrMerge(s, tbClienteTitularHijo);
+        s.flush();
         verlog.debug("INSERTO O ACTUALIZ&Oacute; CLIENTE");
         tbSuministroTitularHijo.setTbSuministro(tbSuministroHijo);
         tbSuministroTitularHijo.setTbCliente(tbClienteTitularHijo);
-        sesion.persist(tbSuministroTitularHijo);
-        sesion.flush();
+        s.persist(tbSuministroTitularHijo);
+        s.flush();
         verlog.debug("INSERTO SUMINISTROTITULAR");
       }
 
       if (tbConexionAguaHijo != null) {
         tbConexionAguaHijo.setNumInscripcion(tbSuministroHijo.getNumInscripcion());
-        sesion.persist(tbConexionAguaHijo);
-        sesion.flush();
+        s.persist(tbConexionAguaHijo);
+        s.flush();
         verlog.debug("INSERTO CONEXIONAGUA");
       }
 
       if (tbConexionDesagueHijo != null) {
         tbConexionDesagueHijo.setNumInscripcion(tbSuministroHijo.getNumInscripcion());
-        sesion.persist(tbConexionAguaHijo);
-        sesion.flush();
+        s.persist(tbConexionAguaHijo);
+        s.flush();
         verlog.debug("INSERTO DESAG&Uuml;E");
       }
 
-      transaccion.commit();
+      tx.commit();
       return true;
     } catch (Exception e) {
       verlog.warn("AdministrarSuministroDAO-------->" + e.getMessage());
-      if (transaccion != null) {
-        transaccion.rollback();
+      if (tx != null) {
+        tx.rollback();
       }
       verlog.warn("ERROR AL GUARDAR SUMINISTRO HIJO", e);
       throw new ExceptionAdministrarSuministro(e.getMessage());
@@ -2585,29 +2582,31 @@ public class AdministrarSuministroDAO implements AdministrarSuministroDAOLocal {
   }
 
   @Override
-  public void reemplazarTitularSuministro(Session sesion,
+  public void reemplazarTitularSuministro(Session s,
       TbSuministroTitular tbSuministroUsuarioBaja, TbSuministroTitular tbSuministroUsuarioAlta,
       TbSuministro tbSuministro) throws Exception {
-    Transaction transaccion = null;
+    Transaction tx = null;
     try {
-      transaccion = sesion.beginTransaction();
-      transaccion.begin();
+      tx = Ses.beginTransaction(s);
 
-      sesion.merge(tbSuministro);
-      sesion.flush();
+      s.merge(tbSuministro);
+      s.flush();
 
       tbSuministroUsuarioAlta.setIdUsuarioRegistroAlta(servicioUsuario.getDniUsuario());
-      sesion.persist(tbSuministroUsuarioAlta);
-      sesion.flush();
+      s.persist(tbSuministroUsuarioAlta);
+      s.flush();
 
       tbSuministroUsuarioBaja.setIdUsuarioRegistroBaja(servicioUsuario.getDniUsuario());
-      sesion.merge(tbSuministroUsuarioBaja);
-      sesion.flush();
+      s.merge(tbSuministroUsuarioBaja);
+      s.flush();
 
       // Actualizamos titular de Predio(para el suministro)
-      String hql = "FROM TbPredioTitular WHERE numPredio = :numPredio AND habilitado = true";
+      String hql = """
+        FROM TbPredioTitular 
+        WHERE numPredio = :numPredio 
+        AND habilitado = true""";
 
-      TbPredioTitular tbPredioTitular = sesion.createQuery(hql, TbPredioTitular.class)
+      TbPredioTitular tbPredioTitular = s.createQuery(hql, TbPredioTitular.class)
           .setParameter("numPredio", tbSuministro.getTbPredio().getNumPredio()).uniqueResult();
       if (tbPredioTitular != null) {// Existe PredioTitular
         tbPredioTitular.setIdTipoDocumentoT(
@@ -2623,31 +2622,40 @@ public class AdministrarSuministroDAO implements AdministrarSuministroDAOLocal {
             .setApellidoMaterno(tbSuministroUsuarioAlta.getTbCliente().getApellidoMaterno());
         tbPredioTitular.setNombre(tbSuministroUsuarioAlta.getTbCliente().getNombreCliente());
         tbPredioTitular.setIdUsuarioRegistroAlta(servicioUsuario.getDniUsuario());
-        sesion.merge(tbPredioTitular);
-        sesion.flush();
+        s.merge(tbPredioTitular);
+        s.flush();
       }
       // Actualizamos Unidad de uso Cliente
-      String hqlUnidadesUso =
-          "FROM TbUnidadUso WHERE tbSuministro = :suministro AND vigente = true";
-      List<TbUnidadUso> unidadesUso = sesion.createQuery(hqlUnidadesUso, TbUnidadUso.class)
+      String hqlUnidadesUso = """
+        FROM TbUnidadUso 
+        WHERE tbSuministro = :suministro 
+        AND vigente = true""";
+      
+      List<TbUnidadUso> unidadesUso = s.createQuery(hqlUnidadesUso, TbUnidadUso.class)
           .setParameter("suministro", tbSuministro).getResultList();
 
       for (TbUnidadUso tbUnidadUso : unidadesUso) {
-        String hqlTbUnidadUsoCliente =
-            "FROM TbUnidadUsoCliente WHERE tbUnidadUso = :unidadUso AND habilitado = true";
+        
+        String hqlTbUnidadUsoCliente = """
+          FROM TbUnidadUsoCliente 
+          WHERE tbUnidadUso = :unidadUso 
+          AND habilitado = true""";
+        
         TbUnidadUsoCliente tbUnidadUsoCliente =
-            sesion.createQuery(hqlTbUnidadUsoCliente, TbUnidadUsoCliente.class)
+            s.createQuery(hqlTbUnidadUsoCliente, TbUnidadUsoCliente.class)
                 .setParameter("unidadUso", tbUnidadUso).uniqueResult();
         if (tbUnidadUsoCliente.getTbCliente().getTbClientePK().getIdTipoDocumentoT()
             .equals(tbSuministroUsuarioBaja.getTbCliente().getTbClientePK().getIdTipoDocumentoT())
             && tbUnidadUsoCliente.getTbCliente().getTbClientePK().getIdCliente()
                 .equals(tbSuministroUsuarioBaja.getTbCliente().getTbClientePK().getIdCliente())) {
+          
           // Damos de baja
           tbUnidadUsoCliente.setFechaBaja(new Fecha().getDate());
           tbUnidadUsoCliente.setHabilitado(Boolean.FALSE);
           tbUnidadUsoCliente.setIdUsuarioRegistroBaja(servicioUsuario.getDniUsuario());
-          sesion.merge(tbUnidadUsoCliente);
-          sesion.flush();
+          s.merge(tbUnidadUsoCliente);
+          s.flush();
+          
           // Damos de alta
           TbUnidadUsoCliente tbUnidadUsoClienteNuevo = new TbUnidadUsoCliente();
           tbUnidadUsoClienteNuevo.setTbUnidadUso(tbUnidadUso);
@@ -2655,16 +2663,15 @@ public class AdministrarSuministroDAO implements AdministrarSuministroDAOLocal {
           tbUnidadUsoClienteNuevo.setFechaAlta(new Fecha().getDate());
           tbUnidadUsoClienteNuevo.setHabilitado(Boolean.TRUE);
           tbUnidadUsoClienteNuevo.setIdUsuarioRegistroAlta(servicioUsuario.getDniUsuario());
-          sesion.persist(tbUnidadUsoClienteNuevo);
-          sesion.flush();
+          s.persist(tbUnidadUsoClienteNuevo);
+          s.flush();
         }
-
       }
-      transaccion.commit();
+      tx.commit();
     } catch (Exception e) {
       verlog.warn("reemplazarTitularSuministro-------->" + e.getMessage());
-      if (transaccion != null) {
-        transaccion.rollback();
+      if (tx != null) {
+        tx.rollback();
       }
       e.printStackTrace();
       throw e;

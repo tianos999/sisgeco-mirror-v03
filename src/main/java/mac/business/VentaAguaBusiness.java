@@ -1097,8 +1097,8 @@ public class VentaAguaBusiness implements VentaAguaBusinessLocal {
 		Transaction tx = null;
 		try {
 			s = Sesion.getSesionComercial();
-			tx = s.getTransaction();
-			tx.begin();
+			tx = Ses.beginTransaction(s);
+			
 			TbVale tbVale = tbValeFacadeLocal.find(s, numCorrVale);
 			verificarTbVale_InfoValeDespacho(s, tbVale, dniUsuarioDespachador);
 			// Verificamos fecha de vencimiento
@@ -1456,10 +1456,11 @@ public class VentaAguaBusiness implements VentaAguaBusinessLocal {
 	public void registrarEmisionVales(List<ObjetoRegistrarEmisionVales> listorev) {
 		Session s = null;
 		Transaction tx = null;
+		
 		try {
 			s = Sesion.getSesionComercial();
-			tx = s.getTransaction();
-			tx.begin();
+			tx = Ses.beginTransaction(s);
+			
 			if (listorev == null || listorev.isEmpty())
 				throw new ExceptionAdministrarSolicitudes("NO HAY VALES AGREGADOS PARA EMITIR");
 			ObjetoRegistrarEmisionVales orev = listorev.get(0);

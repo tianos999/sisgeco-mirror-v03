@@ -1,8 +1,3 @@
-/*
- * To change this license header, choose License Headers in Project Properties.
- * To change this template file, choose Tools | Templates
- * and open the template in the editor.
- */
 package vma.business;
 
 import cas.business.RegistrarAccionesBusinessLocal;
@@ -28,7 +23,6 @@ import exceptions.ExceptionComercial;
 import helper.Fecha;
 import helper.Ses;
 import java.math.BigDecimal;
-import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.HashMap;
@@ -36,9 +30,7 @@ import java.util.List;
 import java.util.Map;
 import org.hibernate.Session;
 import org.hibernate.Transaction;
-import org.hibernate.transform.Transformers;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.stereotype.Repository;
 import org.springframework.stereotype.Service;
 
 import pojo.entity.TableBeanBinding_UndCorteReaperturaVMA;
@@ -54,13 +46,11 @@ import to.TO_Desague_Industrial_Inspeccion;
 import to.TO_Desague_Industrial_Rangos;
 import to.TO_Factor_ajuste;
 import to.TO_HistoricoInspeccionesUnd;
-import to.TO_Incidencia;
 import to.TO_InspeccionUnd;
 import to.TO_TransferDesagueIndustrial;
 import to.TO_UsuarioPotencialVMA;
 import to.TO_UsuarioPotencialVerificacionVMA;
 import to.TO_Usuario_Potencial_Asignacion_Plazos;
-import to.To_UsuarioPotencialCorteReapertura;
 
 /**
  *
@@ -506,16 +496,16 @@ public class BusinessUsuariosPotencialesVMA implements BusinessUsuariosPotencial
 
     @Override
     public Map<Long, Map> guardarInspeccionDesagueIndustrialNeo(TbDesagueIndustrialInspeccion tbDesagueIndustrialInspeccion, TbDesagueIndustrialInspeccionAnexo02 tbDesagueIndustrialInspeccionAnexo02, Long idCorrUsuarioPotencialUnd, boolean facturarInmediato, boolean excedeAnexo1, boolean excedeAnexo2) throws Exception {
-        Session session = null;
+        Session s = null;
         Map<Long, Map> mapa = new HashMap<Long, Map>();
         Map<TO_Factor_ajuste, String> mapaFactor = new HashMap<TO_Factor_ajuste, String>();
         String mensaje = "";
         Transaction tx = null;
         try {
-            session = Sesion.getSesionComercial();
-            tx = session.beginTransaction();
-            tx.begin();
-            TO_Factor_ajuste tO_Factor_ajuste = this.calcularFactorAjuste(session, tbDesagueIndustrialInspeccion);
+            s = Sesion.getSesionComercial();
+            tx = Ses.beginTransaction(s);
+            
+            TO_Factor_ajuste tO_Factor_ajuste = this.calcularFactorAjuste(s, tbDesagueIndustrialInspeccion);
             BigDecimal factorAjusteTotal = tO_Factor_ajuste.getFactorAjusteTotal();
             BigDecimal factorAjusteDbo = tO_Factor_ajuste.getFactorAjusteDbo();
             BigDecimal factorAjusteDqo = tO_Factor_ajuste.getFactorAjusteDqo();
@@ -528,7 +518,7 @@ public class BusinessUsuariosPotencialesVMA implements BusinessUsuariosPotencial
             tbDesagueIndustrialInspeccion.setFactorAjusteAyg(factorAjusteAyg);
             tbDesagueIndustrialInspeccion.setExcedeAnexo1(excedeAnexo1);
 
-            TbUsuarioPotencialUnd tbUsuarioPotencialUnd = (TbUsuarioPotencialUnd) session.createNamedQuery("TbUsuarioPotencialUnd.findByIdCorrUsuarioPotencialUnd")
+            TbUsuarioPotencialUnd tbUsuarioPotencialUnd = (TbUsuarioPotencialUnd) s.createNamedQuery("TbUsuarioPotencialUnd.findByIdCorrUsuarioPotencialUnd")
                     .setParameter("idCorrUsuarioPotencialUnd", idCorrUsuarioPotencialUnd)
                     .uniqueResult();
             if (tbUsuarioPotencialUnd == null) {
@@ -549,16 +539,16 @@ public class BusinessUsuariosPotencialesVMA implements BusinessUsuariosPotencial
                 tbDesagueIndustrialInspeccion.setIdEstadoDesagueIndustrialInspeccionT(Parametro.IdEstadoDesagueIndustrialInspeccionT_NOAFECTOAFACTURACION.getVal());
             }
             if (tbDesagueIndustrialInspeccion.getIdCorrDesagueIndustrialInspeccion() == null) {//null es nuevo registro
-                this.terminandoInspeccionesDesagueIndustrialSuministro(session, tbDesagueIndustrialInspeccion.getNumInscripcion(), facturarInmediato, null);
+                this.terminandoInspeccionesDesagueIndustrialSuministro(s, tbDesagueIndustrialInspeccion.getNumInscripcion(), facturarInmediato, null);
             }
-            session.update(tbUsuarioPotencialUnd);
-            session.flush();
-            session.saveOrUpdate(tbDesagueIndustrialInspeccion);
-            session.flush();
+            s.update(tbUsuarioPotencialUnd);
+            s.flush();
+            s.saveOrUpdate(tbDesagueIndustrialInspeccion);
+            s.flush();
             tbDesagueIndustrialInspeccionAnexo02.setIdCorrDesagueIndustrialInspeccion(tbDesagueIndustrialInspeccion.getIdCorrDesagueIndustrialInspeccion());
             tbDesagueIndustrialInspeccionAnexo02.setExcedeAnexo2(excedeAnexo2);
-            session.saveOrUpdate(tbDesagueIndustrialInspeccionAnexo02);
-            session.flush();
+            s.saveOrUpdate(tbDesagueIndustrialInspeccionAnexo02);
+            s.flush();
             mapaFactor.put(tO_Factor_ajuste, mensaje);
             mapa.put(tbDesagueIndustrialInspeccion.getIdCorrDesagueIndustrialInspeccion(), mapaFactor);
             tx.commit();
@@ -568,7 +558,7 @@ public class BusinessUsuariosPotencialesVMA implements BusinessUsuariosPotencial
             }
             throw e;
         } finally {
-            Sesion.cerrarSession(session);
+            Sesion.cerrarSession(s);
         }
         return mapa;
     }
@@ -752,17 +742,17 @@ public class BusinessUsuariosPotencialesVMA implements BusinessUsuariosPotencial
 
     @Override
     public String actualizarEstadoSubirArchivosInspeccionesDesagueIndustrial(List<TO_TransferDesagueIndustrial> listaTO_TransferDesagueIndustrial) throws Exception {
-        Session session = null;
+        Session s = null;
         String mensaje = "";
         Transaction tx = null;
         try {
             if (listaTO_TransferDesagueIndustrial != null && !listaTO_TransferDesagueIndustrial.isEmpty()) {
-                session = Sesion.getSesionComercial();
-                tx = session.beginTransaction();
-                tx.begin();
+                s = Sesion.getSesionComercial();
+                tx = Ses.beginTransaction(s);
+                
                 for (TO_TransferDesagueIndustrial tO_TransferDesagueIndustrial : listaTO_TransferDesagueIndustrial) {
                     boolean actualizarRegistro = Boolean.FALSE;
-                    TbDesagueIndustrialInspeccion tbDesagueIndustrialInspeccion = (TbDesagueIndustrialInspeccion) session.createNamedQuery("TbDesagueIndustrialInspeccion.findByIdCorrDesagueIndustrialInspeccion")
+                    TbDesagueIndustrialInspeccion tbDesagueIndustrialInspeccion = (TbDesagueIndustrialInspeccion) s.createNamedQuery("TbDesagueIndustrialInspeccion.findByIdCorrDesagueIndustrialInspeccion")
                             .setParameter("idCorrDesagueIndustrialInspeccion", tO_TransferDesagueIndustrial.getIdCorrDesagueIndustrialInspeccion())
                             .uniqueResult();
                     if (tbDesagueIndustrialInspeccion == null) {
@@ -770,7 +760,7 @@ public class BusinessUsuariosPotencialesVMA implements BusinessUsuariosPotencial
                     }
                     if (tO_TransferDesagueIndustrial.isFacturar() && tbDesagueIndustrialInspeccion.getIdEstadoDesagueIndustrialInspeccionT().equals(Parametro.IdEstadoDesagueIndustrialInspeccionT_STANDBY.getVal())) {
                         tbDesagueIndustrialInspeccion.setIdEstadoDesagueIndustrialInspeccionT(Parametro.IdEstadoDesagueIndustrialInspeccionT_PENDIENTE.getVal());
-                        this.terminandoInspeccionesDesagueIndustrialSuministro(session, tbDesagueIndustrialInspeccion.getNumInscripcion(), tO_TransferDesagueIndustrial.isFacturar(), tbDesagueIndustrialInspeccion.getIdCorrDesagueIndustrialInspeccion());
+                        this.terminandoInspeccionesDesagueIndustrialSuministro(s, tbDesagueIndustrialInspeccion.getNumInscripcion(), tO_TransferDesagueIndustrial.isFacturar(), tbDesagueIndustrialInspeccion.getIdCorrDesagueIndustrialInspeccion());
                         actualizarRegistro = Boolean.TRUE;
                     }
                     if (tO_TransferDesagueIndustrial.getMultiPartFile() != null) {
@@ -779,8 +769,8 @@ public class BusinessUsuariosPotencialesVMA implements BusinessUsuariosPotencial
                         actualizarRegistro = Boolean.TRUE;
                     }
                     if (actualizarRegistro) {
-                        session.update(tbDesagueIndustrialInspeccion);
-                        session.flush();
+                        s.update(tbDesagueIndustrialInspeccion);
+                        s.flush();
                     }
                 }
             }
@@ -792,7 +782,7 @@ public class BusinessUsuariosPotencialesVMA implements BusinessUsuariosPotencial
             }
             throw e;
         } finally {
-            Sesion.cerrarSession(session);
+            Sesion.cerrarSession(s);
         }
         return mensaje;
     }
@@ -1203,21 +1193,21 @@ public class BusinessUsuariosPotencialesVMA implements BusinessUsuariosPotencial
     @Override
     public boolean registraCierreReaperturaDeServiciosVMA(List<ObjetoRegistrarAccion> listaObjetoRegistrarAccion, Long idCorrUsuarioPotencialUnd) throws Exception {
         boolean registroSatisfactorio = Boolean.FALSE;
-        Session sesion = null;
+        Session s = null;
         Transaction tx = null;
         try {
             System.out.println("----------------------------------");
-            sesion = Sesion.getSesionComercial();
-            tx = sesion.beginTransaction();
-            tx.begin();
-            TbUsuarioPotencialUnd tbUsuarioPotencialUnd = (TbUsuarioPotencialUnd) sesion.createNamedQuery("TbUsuarioPotencialUnd.findByIdCorrUsuarioPotencialUnd")
+            s = Sesion.getSesionComercial();
+            tx = Ses.beginTransaction(s);
+            
+            TbUsuarioPotencialUnd tbUsuarioPotencialUnd = (TbUsuarioPotencialUnd) s.createNamedQuery("TbUsuarioPotencialUnd.findByIdCorrUsuarioPotencialUnd")
                     .setParameter("idCorrUsuarioPotencialUnd", idCorrUsuarioPotencialUnd)
                     .uniqueResult();
             if (tbUsuarioPotencialUnd == null) {
                 throw new ExceptionComercial("USUARIO POTENCIAL VMA NO ENCONTRADO");
             }
             
-            registroSatisfactorio = this.registrarAccionesBusinessLocal.registraAccionesIndividuales(sesion, listaObjetoRegistrarAccion, tbUsuarioPotencialUnd);
+            registroSatisfactorio = this.registrarAccionesBusinessLocal.registraAccionesIndividuales(s, listaObjetoRegistrarAccion, tbUsuarioPotencialUnd);
             tx.commit();
         } catch (Exception re) {
             if (tx != null) {
@@ -1225,7 +1215,7 @@ public class BusinessUsuariosPotencialesVMA implements BusinessUsuariosPotencial
             }
             throw re;
         } finally {
-            Sesion.cerrarSession(sesion);
+            Sesion.cerrarSession(s);
         }
 
         return registroSatisfactorio;

@@ -734,10 +734,10 @@ public class ReclamoDao implements ReclamoDaoLocal {
 	public void guardarInspeccionInternaExterna(Session s, TbReclamoInspeccionInterna trii,
 			TbReclamoInspeccionPersona tripi, TbReclamoInspeccionExterna trie,
 			List<TbReclamoInspeccionInternaInstalaciones> instalaciones) {
-		Transaction transaccion = null;
+		Transaction tx = null;
 		try {
-			transaccion = s.beginTransaction();
-			transaccion.begin();
+		    tx = Ses.beginTransaction(s);
+		  
 			if (trii != null) {
 				s.merge(trii);
 				registrarComportamientoComercialInspeccionInterna(s, trii, false);// FALSE ingreso de datos
@@ -758,12 +758,12 @@ public class ReclamoDao implements ReclamoDaoLocal {
 			}
 
 			s.flush();
-			transaccion.commit();
+			tx.commit();
 			s.clear();
 
 		} catch (RuntimeException ex) {
-			if (transaccion != null) {
-				transaccion.rollback();
+			if (tx != null) {
+			  tx.rollback();
 			}
 			throw ex;
 		}

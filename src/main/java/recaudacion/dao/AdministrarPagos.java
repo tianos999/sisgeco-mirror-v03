@@ -787,8 +787,7 @@ public class AdministrarPagos implements AdministrarPagosLocal {
 
 		Transaction tx = null;
 		try {
-			tx = s.beginTransaction();
-			tx.begin();
+		    tx = Ses.beginTransaction(s);
 			s.merge(tbNota);
 
 			TbSolicitudServicio tbSolicitudServicio = (TbSolicitudServicio) s.get(TbSolicitudServicio.class,
@@ -1838,8 +1837,7 @@ public class AdministrarPagos implements AdministrarPagosLocal {
 		List<TbReciboFacturacionCargos> lista_CargoCuotaConvenio = new ArrayList<TbReciboFacturacionCargos>(1);
 		Transaction tx = null;
 		try {
-			tx = s.beginTransaction();
-			tx.begin();
+		    tx = Ses.beginTransaction(s);
 			s.merge(tbReciboFacturacion);
 			
 			// ======================
@@ -2777,39 +2775,38 @@ public class AdministrarPagos implements AdministrarPagosLocal {
 	}
 
 	@Override
-	public List<Long> guardarReciboFacturacionSanearCliente(Session sesion, TbPredioDeudasPendientes deudasPendientes,
+	public List<Long> guardarReciboFacturacionSanearCliente(Session s, TbPredioDeudasPendientes deudasPendientes,
 			List<TbPredioDeudasPendientesRecibos> list) throws RuntimeException {
 		Transaction tx = null;
 		List<Long> listaNumCodigoNotas = new ArrayList<Long>(1);
 		try {
-			tx = sesion.beginTransaction();
-			tx.begin();
-			sesion.saveOrUpdate(deudasPendientes);
-			sesion.flush();
+		    tx = Ses.beginTransaction(s);
+			s.saveOrUpdate(deudasPendientes);
+			s.flush();
+			
 			for (TbPredioDeudasPendientesRecibos tbPredioDeudasPendientesRecibos : list) {
 				tbPredioDeudasPendientesRecibos.setTbPredioDeudasPendientes(deudasPendientes);
-				sesion.saveOrUpdate(tbPredioDeudasPendientesRecibos);
-				sesion.flush();
+				s.saveOrUpdate(tbPredioDeudasPendientesRecibos);
+				s.flush();
 				TbReciboFacturacion tbReciboFacturacion = tbPredioDeudasPendientesRecibos.getTbReciboFacturacion();
 
 				Long numCodigoNota = null;
 				if (tbPredioDeudasPendientesRecibos.getTbNota() != null) {
 					TbNota tbNota = tbPredioDeudasPendientesRecibos.getTbNota();
 					tbNota.setFlagSaneado(true);
-					sesion.saveOrUpdate(tbNota);
-					sesion.flush();
+					s.saveOrUpdate(tbNota);
+					s.flush();
 				} else {
 					tbReciboFacturacion.setFlagSaneado(true);
-					sesion.saveOrUpdate(tbReciboFacturacion);
-					sesion.flush();
+					s.saveOrUpdate(tbReciboFacturacion);
+					s.flush();
 				}
 				// guarda la nota del recibo saneado
 				if (numCodigoNota != null) {
 					listaNumCodigoNotas.add(numCodigoNota);
 				}
-
 			}
-			sesion.clear();
+			s.clear();
 			tx.commit();
 
 		} catch (RuntimeException e) {

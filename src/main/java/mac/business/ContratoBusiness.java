@@ -55,6 +55,7 @@ import facturacion.dao.AdministrarReciboDAOLocal;
 import facturacionelectronica.dao.FacturacionElectronicaDAO;
 import helper.Fecha;
 import helper.Funciones;
+import helper.Ses;
 import helperWeb.NombreTabla;
 import jakarta.ejb.Stateless;
 import mac.dao.AdministrarContratoDAOLocal;
@@ -407,14 +408,15 @@ public class ContratoBusiness implements ContratoBusinessLocal {
 	public void actualizarContratoFirmado(TO_ContratoSuministroPendiente tO_ContratoSuministroPendiente)
 			throws Exception {
 		Session s = null;
-		Transaction transaccion = null;
+		Transaction tx = null;
 
 		try {
+		    tx = Ses.beginTransaction(s);
+		  
 			TbSolicitudServicio tbSolicitudServicio;
 			Date now = Calendar.getInstance().getTime();
 			s = Sesion.getSesionComercial();
 			TbUsuario usuario = servicioUsuario.getUsuario();
-			transaccion = s.beginTransaction();
 			TbSuministro tbSuministro = administrarSuministroDAOLocal.buscarSuministro(s,
 					tO_ContratoSuministroPendiente.getNumInscripcion());
 			String idServicioContratado;
@@ -464,7 +466,7 @@ public class ContratoBusiness implements ContratoBusinessLocal {
 			contrato_firmado.setUnidadesUso(tO_ContratoSuministroPendiente.getUnidadesUso());
 			contrato_firmado.setPlazo(tO_ContratoSuministroPendiente.getPlazo());
 			contrato_firmado.setNumInscripcion(tO_ContratoSuministroPendiente.getNumInscripcion());
-			transaccion.begin();
+			
 			s.persist(contrato_firmado);
 			s.remove(tbContratoSuministroPendiente);
 			if (tbSuministro != null) {
@@ -671,7 +673,6 @@ public class ContratoBusiness implements ContratoBusinessLocal {
 				s.persist(cargoIGV);
 
 				if (!tbReciboColateral.getRedondeo().equals(BigDecimal.ZERO)) {
-//                    TbConvenioRecibosCargos cargoRedondeo = new TbConvenioRecibosCargos(tbConvenioRecibos.getIdCorrConvenioDocumentos(), Parametro.IdConcepto_REDONDEO.getInt());
 					TbConvenioRecibosCargos cargoRedondeo = new TbConvenioRecibosCargos();
 					cargoRedondeo.setTbConvenioRecibos(tbConvenioRecibos);
 					cargoRedondeo.setIdConcepto(Parametro.IdConcepto_REDONDEO.getInt());
@@ -730,19 +731,19 @@ public class ContratoBusiness implements ContratoBusinessLocal {
 					administrarSolicitudesDAOLocal.derivarSolicitudSinTx(s, segMacRec);
 					s.flush();
 				}
-
 			}
 			if (tbReciboColateral != null) {
 				tbReciboColateral.setNumInscripcion(contrato_firmado.getNumInscripcion());
 				s.merge(tbReciboColateral);
 				s.flush();
 			}
-			transaccion.commit();
+			
+			tx.commit();
 			// traer solicitud de otra area a mac y devolver a recaudacion
 
 		} catch (Exception e) {
-			if (transaccion != null) {
-				transaccion.rollback();
+			if (tx != null) {
+			  tx.rollback();
 			}
 			verlog.warn(e.toString(), e);
 			throw e;
