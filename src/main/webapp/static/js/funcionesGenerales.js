@@ -334,7 +334,7 @@ function mdch(componente,op){
  *@description Funcion que deshabilita los tabs 
  *@augments
  *@param tab idTab 
- *@param tabsDeshabilitar indices de tabs deshabilitar, si arrray es vac�o entonces se habilitan todos
+ *@param tabsDeshabilitar indices de tabs deshabilitar, si arrray es vacio entonces se habilitan todos
  */
 function dhTabs(tab, tabsDeshabilitar){
     $(tab).tabs({
@@ -914,7 +914,7 @@ function checkChangeAutoIncluyentes(check1 , check2, visceversa, soloHabilitados
         }else{
             $(check2).attr("checked",false);
         }
-        if(soloHabilitados === true){ //aunque se haga check true antes, aqu� se revierte eso si el componente no esta habilitado
+        if(soloHabilitados === true){ //aunque se haga check true antes, aqui se revierte eso si el componente no esta habilitado
             if($(check1).is(':disabled')) $(check1).attr("checked",false);
             if($(check2).is(':disabled')) $(check2).attr("checked",false);
         }
@@ -1018,7 +1018,7 @@ function creaArrayGroupHeader(objeto){
  * @param numDecimal: numero de decimales
  * @example 
  * var x = toNum("5.7",2);
- * x --> tendr� el valor de "5.70" 
+ * x --> tendra el valor de "5.70" 
  */
 function toNum(val, numDecimal){
     var n = Number(val.toString());

@@ -1154,7 +1154,6 @@ public class ControladorCatastro {
         } finally {
             return JSONSerializer.toJSON(respuesta).toString();
         }
-
     }
     
     @RequestMapping(value = "cargarDatos_ActivarSuministro.htm")

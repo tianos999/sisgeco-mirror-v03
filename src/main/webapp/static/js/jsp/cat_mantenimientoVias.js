@@ -225,7 +225,7 @@ function cargarTablaViasByProvinciaDistrito(otherTabla){
 }
 function mostrarDetalleViaSeleccionada(numViaAux){
     var listaVias = $("#listViasProviDistrito").getGridParam('data');
-    var sumiDepe;// = jQuery("#listViasProviDistrito").getRowData(fila);// la función getRowData se ve afectada cuando se filtra por búsqueda.
+    var sumiDepe;// = jQuery("#listViasProviDistrito").getRowData(fila);// la funcion getRowData se ve afectada cuando se filtra por busqueda.
     for(var i=0;i<=listaVias.length;i++){
         if(numViaAux == listaVias[i].numViaAux){
             sumiDepe= listaVias[i];

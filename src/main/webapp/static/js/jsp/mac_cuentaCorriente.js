@@ -14,7 +14,7 @@
  suma de todos los reclamo y que el proceso no ha sido resuelto
  
  monto en saneamiento
- suma de todos los recibos que están en saneamiento
+ suma de todos los recibos que estan en saneamiento
  
  cargos a facturar
  suma de cargos pendientes

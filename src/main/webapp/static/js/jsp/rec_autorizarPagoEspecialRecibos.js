@@ -124,7 +124,7 @@ function evaluarConfirmacionParametrosAPER_Rec(){
         }
     ];
     var mensaje = evaluarCamposVacios(campos);
-    //if (!$("#chkPagarCualquierReciboAPER_Rec").is(":checked")) { //para cuando quieran ponerse más parametrs, ahora solo uno
+    //if (!$("#chkPagarCualquierReciboAPER_Rec").is(":checked")) { //para cuando quieran ponerse mas parametrs, ahora solo uno
     if (false) {
         setMensaje("#mensajeAPER_Rec", "DEBE SELECCIONAR EL PAR\xC1METRO", 3);
         $("#chkPagarCualquierReciboAPER_Rec").focus();

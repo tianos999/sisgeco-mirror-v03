@@ -1,7 +1,7 @@
 ;(function($){
 /**
  * jqGrid Spanish Translation
- * Traduccion jqGrid en Español por Yamil Bracho
+ * Traduccion jqGrid en Espanol por Yamil Bracho
  * Traduccion corregida y ampliada por Faserline, S.L. 
  * http://www.faserline.com
  * Dual licensed under the MIT and GPL licenses:

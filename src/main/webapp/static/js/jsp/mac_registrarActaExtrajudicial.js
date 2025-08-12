@@ -38,7 +38,7 @@ function crearComponentesRAE_Mac(listaTipoDocSolicitante){
     arrListaTipoDocRepr.splice(1, 3);
 
     cargaDatosCliente(arrListaTipoDocRepr, "#txtIdTipoDocReprRAE_Mac", "#txtDescTipoDocReprRAE_Mac", "#txtDocReprRAE_Mac", "#btnBuscarClienteReprRAE_Mac", "#mensajeRAE_Mac", ".clDocCliReprRAE_Mac ", ".clDatCliReprRAE_Mac",
-            function() { // función buscar              
+            function() { // funcion buscar              
                 $("#btnAceptarDirReprRAE_Mac").button("option", "disabled", true);
                 estilizaBoton("#btnAceptarDirReprRAE_Mac", BTN.ACEPTAR);
                 $("#chkMismaProvDistReprRAE_Mac").attr("checked", false);

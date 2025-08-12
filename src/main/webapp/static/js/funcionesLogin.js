@@ -47,7 +47,7 @@ function inicializaLogin() {
         cargaDinamicoComercial("recuperarContrasena.htm", null, "#div_login", null);
     });
 }
-//****** Funciones de recuperar contrase�a********//
+//****** Funciones de recuperar contrasena********//
 function inicia_recupero_contrasenia() {
     $("#btnEnviarCorreo").button();
     $("#btnCancelar").button();

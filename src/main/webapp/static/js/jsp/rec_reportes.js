@@ -734,7 +734,7 @@ function generarReporteREC() {
         };
         var formatoExceloPDF_Rep_Rec = false;
         switch (nroReporte) {
-            case '10'://se verifica que tenga el formato válido
+            case '10'://se verifica que tenga el formato valido
                 if (!campoRegExp("#txtCodigoGeneradoRep_Rec", "^(TR|CH)\\d{1,6}$")) {
                     $("#mensaje_REC_REP").html("<span class='lbFracaso' >C\xD3DIGO NO V\xC1LIDO</span>")
                     $("#txtCodigoGeneradoRep_Rec").select();

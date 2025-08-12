@@ -71,7 +71,7 @@ function buscarSuministroSubsidiadoAnularSS_Cat() {
         numInscripcion: $("#txtNumInscripcionAnularSS_Cat").val()
     }, function () {
         limpiarDatosAnularSS_Cat();
-        setMensaje("#mensajeAnularSS_Cat", "BUSCANDO SUMINISTRO SUBSIDIADO N° " + $("#txtNumInscripcionAnularSS_Cat").val() + " ...", 1);
+        setMensaje("#mensajeAnularSS_Cat", "BUSCANDO SUMINISTRO SUBSIDIADO NRO " + $("#txtNumInscripcionAnularSS_Cat").val() + " ...", 1);
         adcoui("#btnBuscarAnularSS_Cat", false);
         adcoui("#btnAnularAnularSS_Cat", false);
     }, function (datar) {

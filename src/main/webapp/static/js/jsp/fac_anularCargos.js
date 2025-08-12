@@ -49,7 +49,7 @@ function inicializaComponentesAC_fac() {
 
 function verificaDataAC_Fac() {
     if ($.trim("#txtNumInscripcionAC_Fac").length == 0) {
-        setMensaje("#mensajeAC_Fac", "Faltan datos: N° Inscripcion", 3);
+        setMensaje("#mensajeAC_Fac", "Faltan datos: NRO Inscripcion", 3);
     }
     else {
         buscarUsuarioCargos();

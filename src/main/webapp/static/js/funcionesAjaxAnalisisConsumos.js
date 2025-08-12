@@ -277,7 +277,7 @@ function funcion_cargar_acPeriodos_procesados(){
                 height: 'auto',
                 rowNum: 10,
                 rowList: [10,20,30],
-                colNames:['PROVINCIA','DISTRITO', 'A�O','MES','CATEGOR&Iacute;A','TOTAL'],
+                colNames:['PROVINCIA','DISTRITO', 'AÑO','MES','CATEGOR&Iacute;A','TOTAL'],
                 colModel:[
                 {
                     name:'descripcion_provincia',

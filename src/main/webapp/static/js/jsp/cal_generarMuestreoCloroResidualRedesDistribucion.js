@@ -377,7 +377,7 @@ sumaFecha = function (d, fecha)
     return (fechaFinal);
 }
 
-//de JS dd/mm/aaaa to aaaa/mm/dd ó aaaa/mm/dd to dd/mm/aaaa 
+//de JS dd/mm/aaaa to aaaa/mm/dd  aaaa/mm/dd to dd/mm/aaaa 
 function convertirDMAtoAMD_GMCRRD(fecha) {
     var aFecha = fecha.split('/');
     fecha = aFecha[2] + '/' + aFecha[1] + '/' + aFecha[0];

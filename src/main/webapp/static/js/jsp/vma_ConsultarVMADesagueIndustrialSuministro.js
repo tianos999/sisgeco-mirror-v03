@@ -399,7 +399,7 @@ function consultarDetalle_CDESAIND_VMA(id_inspeccion){
 
 function imprimirInspeccion_CDESAIND_VMA(idCorrDesagueIndustrialInspeccion,boton){  
     if(idCorrDesagueIndustrialInspeccion.length===0){
-        setMensaje("#mensajeCDESAIND_VMA","NO SE PUEDE IMPRIMIR INSPECCIÓN, NUMERO DE INSPECI\xd3N", 2);
+        setMensaje("#mensajeCDESAIND_VMA","NO SE PUEDE IMPRIMIR INSPECCION, NUMERO DE INSPECI\xd3N", 2);
         return;
     }
     $("#mensajeCDESAIND_VMA").html("");            

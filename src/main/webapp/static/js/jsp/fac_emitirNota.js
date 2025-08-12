@@ -367,7 +367,7 @@ function actualizarMontosEN_Fac(totalesIguales) {
         $("#lblResultadoNotaEN_Fac").html("---");
         $(tabla).setCell(P_DIF, 'nuevoMonto', 0);
     }
-    // AGREGANDO CÁLCULO PARA LA NUEVA COLUMNA MONTO NOTA
+    // AGREGANDO CALCULO PARA LA NUEVA COLUMNA MONTO NOTA
     var sumaMontosNotaSinRedondeo = Number(0);
     for (var i in servicios) {
         if (servicios[i].numServicio !== P_RED && servicios[i].numServicio !== P_TOT && servicios[i].numServicio !== P_DIF) {

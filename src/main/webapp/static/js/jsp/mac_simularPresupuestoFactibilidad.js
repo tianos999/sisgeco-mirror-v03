@@ -37,7 +37,7 @@ function obtenerDatosGisSPF_Mac(data) {
 //    $("#txtDiametroConexionAgua").val(data.diametro_conexion_agua);
     $("#txtDiametroConexionRedAgua").val(data.diametro_red_agua);
     $("#txtTipoTerrenoAgua").val(data.tipo_terreno_red_agua);
-    //Para Desagüe
+    //Para Desague
     $("#txtLongitudaRedDesague").val(data.longitud_a_red_alcantarillado);
 //    $("#txtDiametroConexionDesague").val(data.diametro_conexion_desague);
     $("#txtDiametroConexionRedDesague").val(data.diametro_red_alcantarillado);

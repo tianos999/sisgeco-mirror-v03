@@ -227,7 +227,7 @@ function imprimirIncidenciaOperacional() {
         return;
     } else {
         $("#mensajeRIO_CAS").html("");
-        setMensaje("#mensajeRIO_CAS", "SE GENERO CORRECTAMENTE LA INCIDENCIA N° " + numIncidencia, 2);
+        setMensaje("#mensajeRIO_CAS", "SE GENERO CORRECTAMENTE LA INCIDENCIA NRO " + numIncidencia, 2);
         $.download('GenerarRepIncidenciaOperacional.htm', 'filename=reporte&format=pdf&numIncidencia=' + numIncidencia, "btnImprimirRIO_CAS", "mensajeRIO_CAS", "GENERANDO REPORTE DE INCIDENCIA OPERACIONAL", "REPORTE DE INCIDENCIA OPERACIONAL GENERADO CORRECTAMENTE", "INCIDENCIA OPERACIONAL");
     }
 }

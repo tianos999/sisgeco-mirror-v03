@@ -427,7 +427,7 @@ function asignarEventosCEPS_Cat(){
             $("#mensajeCEPS_Cat").html("<span class='lbinfo2'> CAMPOS FALTANTES: "+mensaje+"</span>");
         }
         else if($("#txtNumTrabajadoresCEPS_Cat").val()<1){
-              $("#mensajeCEPS_Cat").html("<span class='lbFracaso'>N° DE TRABAJADORES TIENE QUE SER MAYOR QUE CERO "+mensaje+"</span>");  
+              $("#mensajeCEPS_Cat").html("<span class='lbFracaso'>NRO DE TRABAJADORES TIENE QUE SER MAYOR QUE CERO "+mensaje+"</span>");  
         }
         else{
             $("#dialog-guardarCEPS_Cat").dialog("open");

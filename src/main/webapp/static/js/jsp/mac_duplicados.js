@@ -192,7 +192,7 @@ function buscarDuplicadoDUP_Mac() {
     }
     ajaxGeneral("buscarDuplicado.htm", {
         numDuplicado: numDuplicado,
-        anioDocumento: anio_doc, //se usa para año de oficio y año de resolucion de sunass
+        anioDocumento: anio_doc, //se usa para anio de oficio y anio de resolucion de sunass
         opcionDuplicado: opcionDuplicado,
         idCorrZonal: idCorrZonal,
         idTipoDocumentoNotificarT: idTipoDocumentoNotificarT,

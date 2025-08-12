@@ -74,7 +74,7 @@ var tablaRecibosVisanetNoche_AMT_Con = [];
 //Para otra
 var tablaOtraAMT_Con = [];
 
-//funcion que se ejecutar al dar clic en cada pesta�a
+//funcion que se ejecutar al dar clic en cada pestana
 function cargarSeleccionPestanaAMT_Con(idPestana) {
     $("#formularioEdicionMontosAMT_Con").hide();
     $("#btnGuardarMontoAmericanExpressAMT_Con").hide();
@@ -622,7 +622,7 @@ function crearTablaMontosParaTarjetaAdicionalAMT_Con(idTabla) {
     //$(idTabla).trigger('reloadGrid');
 }
 
-// Para mostrar lista de recibos que se desean agregar como tarjeta adicional (Diners Club/American Express/Otras MC Per�) (Primera tabla)
+// Para mostrar lista de recibos que se desean agregar como tarjeta adicional (Diners Club/American Express/Otras MC Peru) (Primera tabla)
 function crearTablaTarjetaAdicionalAMT_Con(idTabla) {
     $("#" + idTabla).jqGrid({
         datatype: 'local',

@@ -94,7 +94,7 @@ function buscarUsuarioMantNotD_Mac() {
             adcoui("#btnBuscarUsuarioMantNotD_Mac", false);
             setMensaje("#mensajeMantNotD_Mac", "BUSCANDO NOTIFICADOR CON DNI N\BA " + dni, 1);
         }, function (datar) {//success
-            ejecutarSuccessDefault(datar, function (msg, data) {//Éxito
+            ejecutarSuccessDefault(datar, function (msg, data) {//exito
                 setMensaje("#mensajeMantNotD_Mac", "YA EXISTE NOTIFICADOR REGISTRADO CON DNI N\xBA " + dni, 3);
                 adco("#txtDniMantNotD_Mac", true);
                 adcoui("#btnBuscarUsuarioMantNotD_Mac", true);

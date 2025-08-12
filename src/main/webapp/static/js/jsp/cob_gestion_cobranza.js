@@ -36,7 +36,6 @@ function crearComponentesGC_Cob(listaEstadoPredio, listaSituacionAgua, listaClas
                 idCompSigSector: "#txtIdCicloGC_Cob",
                 idCompCiclo: "#txtIdCicloGC_Cob",
                 descCompCiclo: "#txtDescCicloGC_Cob",
-                //idCompSigCiclo: "#txtIdEstadoPredioGC_Cob"
                 idCompSigCiclo: "#txtNumZonaGC_Cob",
                 idCompZona: "#txtNumZonaGC_Cob",
                 descCompZona: "#txtDescZonaGC_Cob",
@@ -45,7 +44,6 @@ function crearComponentesGC_Cob(listaEstadoPredio, listaSituacionAgua, listaClas
     var lista_provincias_sin_todas = ((listaProvincias[0].id == 0) ? ((listaProvincias.slice()).splice(1, listaProvincias.length)) : (listaProvincias));
     autoSeleccionaProvinciaDistrito_GC_Cob(lista_provincias_sin_todas, usuarioProvincia, usuarioDistrito, "#txtIdProvinciaGC_Cob", "#txtDescProvinciaGC_Cob", "#txtIdDistritoGC_Cob", "#txtDescDistritoGC_Cob", "#txtIdCicloGC_Cob", funcionAutoCompDistritoCicloSector_GC_Cob, componentes, false);
     
-    //cargaDataAutoComp((agregaItemTodos(listaEstadoPredio)).sort(sortById), "#txtIdEstadoPredioGC_Cob", "#txtDescEstadoPredioGC_Cob", "#txtIdSituacionConexionAguaGC_Cob", null, null, "3002");    
     cargaDataAutoComp(agregaItemTodos(listaSituacionAgua).sort(sortById), "#txtIdSituacionConexionAguaGC_Cob", "#txtDescSituacionConexionAguaGC_Cob", "#txtIdClaseCategoriaGC_Cob", null, null, "3003");
     cargaDataAutoComp(agregaItemTodos(listaClaseCategoria).sort(sortById), "#txtIdClaseCategoriaGC_Cob", "#txtDesClaseCategoriaGC_Cob", "#txtIdModoConvenioGC_Cob", null, null, "9029");
     cargaDataAutoComp(agregaItemTodos(listaModoConvenio).sort(sortById), "#txtIdModoConvenioGC_Cob", "#txtDesModoConvenioGC_Cob", "#txtDeudaMinimaGC_Cob", null, null, "9030");
@@ -54,47 +52,22 @@ function crearComponentesGC_Cob(listaEstadoPredio, listaSituacionAgua, listaClas
     creaTablaDetalleGC_Cob();
     creaTablaSeguimientoGC_Cob();
     
-    /* Ya no hay dialog
-     * crearDialogMensajeConfirmacion(
-        "#dialog-detalleGC_Cob", 
-        function () {
-           mostrarParametrosDetalleGC_Cob();           
-           buscarDetalleGC_Cob();
-        }, 
-        function () {
-            imprimirDetalleGC_Cob();
-        }, 
-        function () {
-            $("#dialog-detalleGC_Cob").dialog("close");
-        }, 
-        null, 
-        860, 
-        590, 
-        "IMPRIMIR", 
-        "CERRAR", 
-        false, 
-        "DETALLE");
-    */
     crearDialogMensajeConfirmacion( "#dialog_guardarDetalleGC_Cob" , null, function(){
         guardarDetalleEjecucionGC_Cob();
     }, null, "&#191; SEGURO DE GUARDAR DETALLE DE GESTI\xD3N DE COBRANZA ?");    
     
-    //crearTablaSuministrosAceptados("#tablaSuministrosAceptadosGC_Cob", "#pTablaSuministrosAceptadosGC_Cob");
 }
 
 function asignarEventosGC_Cob(){
-    //saltoSiguiente("#txtIdCicloGC_Cob", "#txtIdEstadoPredioGC_Cob");
     saltoSiguiente("#txtIdCicloGC_Cob", "#txtNumZonaGC_Cob");
     saltoSiguiente("#txtNumZonaGC_Cob", "#txtIdSituacionConexionAguaGC_Cob");
     saltoSiguiente("#txtIdSituacionConexionAguaGC_Cob", "#txtIdClaseCategoriaGC_Cob");
     saltoSiguiente("#txtIdClaseCategoriaGC_Cob", "#txtIdModoConvenioGC_Cob");
-    saltoSiguiente("#txtIdModoConvenioGC_Cob", "#txtDeudaMínimaGC_Cob");
-    saltoSiguiente("#txtDeudaMínimaGC_Cob", "#btnBuscarGC_Cob");
+    saltoSiguiente("#txtIdModoConvenioGC_Cob", "#txtDeudaMinimaGC_Cob");
+    saltoSiguiente("#txtDeudaMinimaGC_Cob", "#btnBuscarGC_Cob");
     saltoSiguiente("#txtIdGestionGC_Cob", "#btnBuscarSeguimientoGC_Cob");
     
-    $("#btnBuscarGC_Cob").click(function(){        
-//        buscarTotalesGC_Cob();
-//        setMensaje("#mensajeAEN_Mac","","");
+    $("#btnBuscarGC_Cob").click(function(){
         if(!camposVaciosGC_Cob())
         buscarTotalesGC_Cob();
     });
@@ -241,14 +214,12 @@ function buscarTotalesGC_Cob(){
         idDistrito: $("#txtIdDistritoGC_Cob").val(),
         idSector: $("#txtIdSectorGC_Cob").val(),
         idCiclo: $("#txtIdCicloGC_Cob").val(),
-        //idEstadoPredioT: $("#txtIdEstadoPredioGC_Cob").val(), Siempre mostrará los reales (1)
         numZona: $("#txtNumZonaGC_Cob").val(),
         idSituacionConaguaT : $("#txtIdSituacionConexionAguaGC_Cob").val(),
         idClaseCategoriaT: $("#txtIdClaseCategoriaGC_Cob").val(),
         idModoConvenioT: $("#txtIdModoConvenioGC_Cob").val(),
         deudaMinima: $("#txtDeudaMinimaGC_Cob").val(),
         recibosVencidos: recibosVencidos
-//          idProvincia: 1, idDistrito: 1, idSector: -1, idCiclo: 0, idEstadoPredioT: -1, idSituacionConaguaT : -1, idClaseCategoriaT: 1, idModoConvenioT: 1
     },function(){        
         setMensaje("#mensajeGC_Cob","CONSULTANDO...", 2);
         $("#tablaTotalesGC_Cob").clearGridData();
@@ -548,7 +519,7 @@ function mostrarParametrosDetalleGC_Cob(){
 
 function esColumnaDetalle(idCol){
     var isColDetalle = false;
-    var colDetalle = [7,9,11,13,15,17,19]; //Columnas de número de suministro que se puede ver el detalle
+    var colDetalle = [7,9,11,13,15,17,19]; //Columnas de NUMERO de suministro que se puede ver el detalle
     for (i = 0; i < colDetalle.length; i++)
         if(colDetalle[i]===idCol) isColDetalle = true;                        
     return isColDetalle;
@@ -791,7 +762,7 @@ function buscarSeguimientoGC_Cob(){
 }
 
 function llenarParametrosDetalleSeguimiento(to_GestionCobranzaSeguimientoLista){
-    //En todo el resulset se trate datos generales(parametros). Se obtiene el primero ([0]) para acceder a él
+    //En todo el resulset se trate datos generales(parametros). Se obtiene el primero ([0]) para acceder a el
     $("#hddIdGestionCobranzaSegGC_Cob").val($("#txtIdGestionGC_Cob").val());    
     
     if(to_GestionCobranzaSeguimientoLista[0].flagArchivo){
@@ -820,11 +791,9 @@ function llenarParametrosDetalleSeguimiento(to_GestionCobranzaSeguimientoLista){
         $("#lblCategoriaDetalleSegGC_Cob").html(to_GestionCobranzaSeguimientoLista[0].desCategoria);        
         $("#lblDeudaMinimaDetalleSegGC_Cob").html(to_GestionCobranzaSeguimientoLista[0].deudaMinima);
         $("#lblDesCasoDetalleSegGC_Cob").html(to_GestionCobranzaSeguimientoLista[0].desCaso);
-//        $("#lblFechaRegistroDetalleSegGC_Cob").html(to_GestionCobranzaSeguimientoLista[0].fechaRegistro);    
-//        $("#lblEficienciaTotalSegGC_Cob").html(to_GestionCobranzaSeguimientoLista[0].eficienciaTotal);    
-
+		
         $("#hddParametrosSegGC_Cob").val(
-            "ID GESTIÓN: " +  $("#hddIdGestionCobranzaSegGC_Cob").val() + " - " +
+            "ID GESTION: " +  $("#hddIdGestionCobranzaSegGC_Cob").val() + " - " +
             "PROVINCIA: " + to_GestionCobranzaSeguimientoLista[0].desProvincia + " - " +
             "DISTRITO: " + to_GestionCobranzaSeguimientoLista[0].desDistrito + " - " +
             "SECTOR: " + to_GestionCobranzaSeguimientoLista[0].idSector + " - " +

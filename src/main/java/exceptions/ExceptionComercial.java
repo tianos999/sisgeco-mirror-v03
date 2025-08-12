@@ -1,7 +1,3 @@
-/*
- * To change this template, choose Tools | Templates
- * and open the template in the editor.
- */
 package exceptions;
 
 import comercial.helper.Constantes;
@@ -61,14 +57,14 @@ public class ExceptionComercial extends RuntimeException {
     
     private static String formatearMensajeFracaso(String mensajeExcepcionSisgeco, Parametro parametroExcepcion, String valorAdicional){
         if(ServicioUsuario.isUsuarioSisgeco()) return mensajeExcepcionSisgeco;
-        else{                
+        else{
         String mensajeFormateado = mensajeExcepcionSisgeco;
         switch (parametroExcepcion) {
             case idException_SOLICITUD_CONVENIO_RECIBOS_PARA_DU:
                 String mjeAreemplazar =  Constantes.MENSAJE_GET_INDICAR_DEBE_REGISTRARSE_CONVENIO_DU;
                 mensajeFormateado = mensajeExcepcionSisgeco.replace(mjeAreemplazar, Constantes.MENSAJE_SET_INDICAR_DEBE_REGISTRARSE_CONVENIO_DU);                
                 break;            
-            case idException_SOLICITUD_CONVENIO_CARTERA_SUMINISTRO_NO_PERMITE_ESA_CANTIDAD_RECIBOS:                
+            case idException_SOLICITUD_CONVENIO_CARTERA_SUMINISTRO_NO_PERMITE_ESA_CANTIDAD_RECIBOS:
                 mensajeFormateado = Constantes.MENSAJE_SET_INDICAR_CARTERA_SUMINISTRO_NO_PERMITE_ESA_CANTIDAD_RECIBOS + valorAdicional;
                 break;            
             }

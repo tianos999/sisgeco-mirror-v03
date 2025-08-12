@@ -557,7 +557,7 @@ function cargar_data_Prueba_Constrastacion(v){
         $("#chkSegundaPrueba").attr('checked',objTO.chk_segunda_prueba);
         asignarValorAC("#txtIdTipoContPC", "#txtDescTipoContPC",1);
         asignarValorAC("#txtIdOperadorPC", "#txtDescOperadorPC",$.trim(objTO.operador.toString()));
-        if(objTO.txtP1===QPERMANENTE.NORMA_005_3_2011_MEDIA_PULGADA){ // objTO.txtP1 ES NUMÉRICO.
+        if(objTO.txtP1===QPERMANENTE.NORMA_005_3_2011_MEDIA_PULGADA){ // objTO.txtP1 ES NUMERICO.
             asignarValorAC("#txtIdNormaCaudalContrastacionPC","#txtDescNormaCaudalContrastacionPC",NORMACAUDALCONTRASTACION.NORMA_005_3_2011);
             $("#txtT6").removeClass("txtpcobd");
             $("#txtT6").addClass("txtpcob");

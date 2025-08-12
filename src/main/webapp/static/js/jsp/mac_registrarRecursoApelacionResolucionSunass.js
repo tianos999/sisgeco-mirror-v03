@@ -134,7 +134,7 @@ function after_mac_registrarRecursoApelacionResolucionSunass() {
         //var flagRequiereInspeccion = requiereInspeccionRR_Mac();
         //var flagReclamoRelativoFacturacion = getReclamoRelativoFacturacionRR_Mac();
         $.download('imprimirResolucionSunass.htm', 'filename=reporte&format=pdf&idCorrReclamo=' + numReclamo, "btnImprimirRARS_mac", "mensajeRARS_Mac", "DESCARGANDO RESOLUCI&Oacute;N DE SUNASS",
-                "RESOLUCI&Oacute;N GENERADA CORRECTAMENTE", "OCURRI&Oacute; UN ERROR AL DESCARGAR RESOLUCIÓN DE SUNASS");
+                "RESOLUCI&Oacute;N GENERADA CORRECTAMENTE", "OCURRI&Oacute; UN ERROR AL DESCARGAR RESOLUCION DE SUNASS");
     });
 }
 

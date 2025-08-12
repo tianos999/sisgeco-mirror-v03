@@ -665,7 +665,7 @@ function completaValores_CAL(arrComponentes) {
                         "key": "semestre"
                     }]);
                 break;
-            case 12://año
+            case 12://anio
                 arrayComponentes_CAL = arrayComponentes_CAL.concat([{
                         "id": "#txt_id_anioRep_Cal",
                         "descripcion": "A&Ntilde;O",

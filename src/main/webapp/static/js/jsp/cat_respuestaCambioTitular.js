@@ -18,7 +18,7 @@ function crearComponentesRCT_Cat(){
     $("#divRdosRCT_Cat").hide();
     $("#trHEstSoliRCT_Cat").hide();    
     $("#btnCambiarRCT_Cat").hide(); 
-    $("#btnAtenderSolicitudRCT_Cat").hide(); //AHORA SE HARÁ AUTOMÁTICO
+    $("#btnAtenderSolicitudRCT_Cat").hide(); //AHORA SE HARA AUTOMATICO
     
     buscaEscogeDocumento({
         input:"#txtNumSolicitudRCT_Cat",

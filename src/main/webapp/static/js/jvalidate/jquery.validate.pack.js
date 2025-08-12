@@ -4,7 +4,7 @@
  * http://bassistance.de/jquery-plugins/jquery-plugin-validation/
  * http://docs.jquery.com/Plugins/Validation
  *
- * Copyright (c) 2006 - 2008 Jörn Zaefferer
+ * Copyright (c) 2006 - 2008 Jorn Zaefferer
  * Made compatible with jQuery 1.5+ by Julian Aubourg
  *
  * Dual licensed under the MIT and GPL licenses:

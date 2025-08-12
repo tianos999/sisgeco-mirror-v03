@@ -145,7 +145,7 @@ function llenarDatosFPR_Mac(objetoReclamo){
     $("#txtHFlagReclamoParaFinalizarFPR_Mac").val(objetoReclamo.flag_reclamo_para_finalizar);
     $("#txtHDiasTranscurridosNotificacionUltimaResolucionFPR_Mac").val(objetoReclamo.dias_transcurridos_notificacion_ultima_resolucion);
     
-    //LÓGICA FINALIZACION
+    //LOGICA FINALIZACION
     console.log("objetoReclamo.flag_reclamo_finalizado: " +  objetoReclamo.flag_reclamo_finalizado);
     console.log("objetoReclamo.flag_reclamo_para_finalizar: " + objetoReclamo.flag_reclamo_para_finalizar);
     if(objetoReclamo.flag_reclamo_finalizado === true){

@@ -194,16 +194,8 @@ function buscarFactibilidadGOR_Mac() {
                             setMensaje("#mensajePresupuestoGOR_Cat", datar.motivoNoGeneraPresupuestoAgua, MSG.FRACASO, true);
                             setMensaje("#mensajePresupuestoCDGOR_Cat", datar.motivoNoGeneraPresupuestoDesague, MSG.FRACASO, true);
                             esConexionMasiva = datar.tbSolicitud.numPredio > 0;
-                            /*if(generaPresupuesto == '0'){ 
-                             //                        $("#mensajePresupuestoGOR_Cat").html(datar.motivoNoGeneraPresupuestoAgua);
-                             //                        $("#mensajePresupuestoCDGOR_Cat").html(datar.motivoNoGeneraPresupuestoDesague);
-                             //                        $("#divPresupuestoNoFactGOR_Cat").show();
-                             //                        $("#tabs_Gen_OficioResp_Mac").tabs({
-                             //                            disabled : [1]
-                             //                        });
-                             }
-                             else */if (generaPresupuesto == '1') {
-                                //habilitar las pesta�as respectivas para los presupuestos
+							if (generaPresupuesto == '1') {
+                                //habilitar las pestañas respectivas para los presupuestos
                                 if (datar.motivoNoGeneraPresupuestoAgua.length === 0) {
                                     habilitarComponentesTabAgua(true);
                                     $("#hddSiGeneraPresupuestoAguaGOR_Mac").val("1");//1 Si genera presupuesto

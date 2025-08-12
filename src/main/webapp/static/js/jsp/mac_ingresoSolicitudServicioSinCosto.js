@@ -1,6 +1,6 @@
 var dataReprISSSC_Mac;
 var existeReprISSSC_Mac= false;
-var listaServiciosISSSC_Mac; //guarda los servicios que sólo pueden ser solicitados por un SUMINISTRO determinado
+var listaServiciosISSSC_Mac; //guarda los servicios que solo pueden ser solicitados por un SUMINISTRO determinado
 var usarProvDistrSuministroISSSC_Mac = false;
 var TAB_ISSSC_Mac = {
     SERVICIOS: 0,

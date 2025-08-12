@@ -664,33 +664,17 @@ function funcionAutoCompDistrito_CobReportes(idProvincia) {
     };
 }
 
-//Primer método usado, ahora se usa uno más parametrizado
-/*
-function autoSeleccionaProvinciaDistrito_CobReportes_2(listaProvincias, usuarioProvincia, usuarioDistrito, idCompSiguiente) {
-    var dataAutoSeleccionaProvinciaDistrito = {
-        listaProvincias: listaProvincias,
-        usuarioProvincia: usuarioProvincia,
-        usuarioDistrito: usuarioDistrito,
-        idCompProvincia: "#txtIdProvinciaRep_Cob",
-        descCompProvincia: "#txtDescProvinciaRep_Cob",
-        idCompDistrito: "#txtIdDistritoRep_Cob",
-        descCompDistrito: "#txtDescDistritoRep_Cob",
-        idCompSiguiente: idCompSiguiente
-    };
-    autoSeleccionaProvinciaDistrito(dataAutoSeleccionaProvinciaDistrito);
-}*/
-
 function autoSeleccionaProvinciaDistrito_CobReportes(listaProvincias, usuarioProvincia, usuarioDistrito, idCompProv, descCompProv, idCompDist,
         descCompDist, idCompSiguiente, funcionDistrito, componentes, booTodos) {
     var dataAutoSeleccionaProvinciaDistrito = {
         listaProvincias: listaProvincias,
         usuarioProvincia: usuarioProvincia,
         usuarioDistrito: usuarioDistrito,
-        idCompProvincia: idCompProv, //"#txtIdProvinciaRep_Cat",
-        descCompProvincia: descCompProv, //"#txtDescProvinciaRep_Cat",
-        idCompDistrito: idCompDist, //"#txtIdDistritoRep_Cat",        
-        descCompDistrito: descCompDist, //"#txtDescDistritoRep_Cat",
-        idCompSiguiente: idCompSiguiente,        
+        idCompProvincia: idCompProv,
+        descCompProvincia: descCompProv,
+        idCompDistrito: idCompDist,    
+        descCompDistrito: descCompDist,
+        idCompSiguiente: idCompSiguiente,
         funcionDistrito: funcionDistrito,
         componentes: componentes,
         booTodos: booTodos

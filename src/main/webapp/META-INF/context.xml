@@ -4,7 +4,7 @@
 	<Parameter name="entorno" override="false"
 		value="${sisgeco.entorno}" />
 	<Resource auth="Container" closeMethod="close"
-		driverClassName="org.postgresql.Driver" initialSize="1" maxActive="2"
+		driverClassName="org.postgresql.Driver" initialSize="1" maxActive="8"
 		maxIdle="1" name="jdbc/sistemaComercial"
 		password="${sisgeco.comercial.candado}" removeAbandoned="true"
 		removeAbandonedTimeout="60" testOnBorrow="true" testOnReturn="true"
@@ -12,7 +12,7 @@
 		url="jdbc:postgresql://${sisgeco.comercial.servidor}:${sisgeco.comercial.puerto}/${sisgeco.comercial.bd}"
 		username="${sisgeco.comercial.usuario}" validationQuery="SELECT 1" />
 	<Resource auth="Container" closeMethod="close"
-		driverClassName="org.postgresql.Driver" initialSize="1" maxActive="2"
+		driverClassName="org.postgresql.Driver" initialSize="1" maxActive="8"
 		maxIdle="1" name="jdbc/sistemaComercialProcesos"
 		password="${sisgeco.comercial.candado}" removeAbandoned="true"
 		removeAbandonedTimeout="60" testOnBorrow="true" testOnReturn="true"
@@ -20,7 +20,7 @@
 		url="jdbc:postgresql://${sisgeco.comercial.servidor}:${sisgeco.comercial.puerto}/${sisgeco.comercial.bd}"
 		username="${sisgeco.comercial.usuario}" validationQuery="SELECT 1" />
 	<Resource auth="Container" closeMethod="close"
-		driverClassName="org.postgresql.Driver" initialSize="1" maxActive="1"
+		driverClassName="org.postgresql.Driver" initialSize="1" maxActive="8"
 		maxIdle="1" name="jdbc/sistemaComercialReportes"
 		password="${sisgeco.comercial.candado}" removeAbandoned="true"
 		removeAbandonedTimeout="60" testOnBorrow="true" testOnReturn="true"
@@ -28,7 +28,7 @@
 		url="jdbc:postgresql://${sisgeco.comercial.servidor}:${sisgeco.comercial.puerto}/${sisgeco.comercial.bd}"
 		username="${sisgeco.comercial.usuario}" validationQuery="SELECT 1" />
 	<Resource auth="Container" closeMethod="close"
-		driverClassName="org.postgresql.Driver" initialSize="1" maxActive="1"
+		driverClassName="org.postgresql.Driver" initialSize="1" maxActive="8"
 		maxIdle="1" name="jdbc/sistemaComercialAlertas"
 		password="${sisgeco.comercial.candado}" removeAbandoned="true"
 		removeAbandonedTimeout="60" testOnBorrow="true" testOnReturn="true"
@@ -36,7 +36,7 @@
 		url="jdbc:postgresql://${sisgeco.comercial.servidor}:${sisgeco.comercial.puerto}/${sisgeco.comercial.bd}"
 		username="${sisgeco.comercial.usuario}" validationQuery="SELECT 1" />
 	<Resource auth="Container" closeMethod="close"
-		driverClassName="org.postgresql.Driver" initialSize="1" maxActive="1"
+		driverClassName="org.postgresql.Driver" initialSize="1" maxActive="8"
 		maxIdle="1" name="jdbc/sistemaComercialAnalisis"
 		password="${sisgeco.comercial.candado}" removeAbandoned="true"
 		removeAbandonedTimeout="60" testOnBorrow="true" testOnReturn="true"
@@ -44,7 +44,7 @@
 		url="jdbc:postgresql://${sisgeco.comercial.servidor}:${sisgeco.comercial.puerto}/${sisgeco.comercial.bd}"
 		username="${sisgeco.comercial.usuario}" validationQuery="SELECT 1" />
 	<Resource auth="Container" closeMethod="close"
-		driverClassName="org.postgresql.Driver" initialSize="1" maxActive="1"
+		driverClassName="org.postgresql.Driver" initialSize="1" maxActive="8"
 		maxIdle="1" name="jdbc/sistemaComercialContabilidad"
 		password="${sisgeco.comercial.candado}" removeAbandoned="true"
 		removeAbandonedTimeout="60" testOnBorrow="true" testOnReturn="true"
@@ -52,7 +52,7 @@
 		url="jdbc:postgresql://${sisgeco.comercial.servidor}:${sisgeco.comercial.puerto}/${sisgeco.comercial.bd}"
 		username="${sisgeco.comercial.usuario}" validationQuery="SELECT 1" />
 	<Resource auth="Container" closeMethod="close"
-		driverClassName="org.postgresql.Driver" initialSize="1" maxActive="2"
+		driverClassName="org.postgresql.Driver" initialSize="1" maxActive="8"
 		maxIdle="1" name="jdbc/sistemaComercialConsultas"
 		password="${sisgeco.comercial.candado}" removeAbandoned="true"
 		removeAbandonedTimeout="60" testOnBorrow="true" testOnReturn="true"
@@ -60,7 +60,7 @@
 		url="jdbc:postgresql://${sisgeco.comercial.servidor}:${sisgeco.comercial.puerto}/${sisgeco.comercial.bd}"
 		username="${sisgeco.comercial.usuario}" validationQuery="SELECT 1" />
 	<Resource auth="Container" closeMethod="close"
-		driverClassName="org.postgresql.Driver" initialSize="1" maxActive="1"
+		driverClassName="org.postgresql.Driver" initialSize="1" maxActive="8"
 		maxIdle="1" name="jdbc/seguridad_comercial"
 		password="${sisgeco.comercial.candado}" removeAbandoned="true"
 		removeAbandonedTimeout="60" testOnBorrow="true" testOnReturn="true"
@@ -68,7 +68,7 @@
 		url="jdbc:postgresql://${sisgeco.comercial.servidor}:${sisgeco.comercial.puerto}/${sisgeco.seguridad.bd}"
 		username="${sisgeco.comercial.usuario}" validationQuery="SELECT 1" />
 	<Resource auth="Container" closeMethod="close"
-		driverClassName="org.postgresql.Driver" initialSize="1" maxActive="1"
+		driverClassName="org.postgresql.Driver" initialSize="1" maxActive="8"
 		maxIdle="1" name="jdbc/sistemaComercialService"
 		password="${sisgeco.comercial.candado}" removeAbandoned="true"
 		removeAbandonedTimeout="60" testOnBorrow="true" testOnReturn="true"

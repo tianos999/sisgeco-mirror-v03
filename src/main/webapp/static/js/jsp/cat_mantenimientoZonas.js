@@ -263,7 +263,7 @@ function cargarTablaZonasByProvinciaDistrito(otherTabla){
 }
 function mostrarDetalleZonaSeleccionada(numZonaAux){
     var listaZonas = $("#listZonasProviDistrito").getGridParam('data');
-    var sumiDepe;// = jQuery("#listZonasProviDistrito").getRowData(fila);// la función getRowData se ve afectada cuando se filtra por búsqueda.
+    var sumiDepe;// = jQuery("#listZonasProviDistrito").getRowData(fila);// la funcion getRowData se ve afectada cuando se filtra por busqueda.
     for(var i=0;i<=listaZonas.length;i++){
         if(numZonaAux === listaZonas[i].numZonaAux){
             sumiDepe= listaZonas[i];

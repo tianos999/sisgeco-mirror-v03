@@ -212,7 +212,7 @@ function llenaTablaSuministrosGC_Med(datar){
         width:'730',                
         rowNum: 10,
         rowList: [10,15,20,25],
-        colNames:['Nº INSCRIP','COD CATAST','NOMBRE','DIRECCION','GRUPO','AGREGAR'],
+        colNames:['NRO INSCRIP','COD CATAST','NOMBRE','DIRECCION','GRUPO','AGREGAR'],
         cellsubmit:'clientArray',
         editurl:'clientArray', 
         sortname:'nom_cli',

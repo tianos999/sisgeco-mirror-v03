@@ -20,49 +20,49 @@ var TAB_ISSF_Mac = {
     COMPLEMENTARIOS: 4,
     DOCUMENTOS_ADJUNTOS: 5
 };
-//CONSIDERAR QUE LOS DOCUMENTOS ADJUNTOS AQU� SON LOS QUE SE VEN LA OFICINA VIRUAL, SI AGREGA O QUITA ALGUNO DEBEN MODIFICAR EL DE LA OFICINA VIRTUAL
+//CONSIDERAR QUE LOS DOCUMENTOS ADJUNTOS AQUI SON LOS QUE SE VEN LA OFICINA VIRUAL, SI AGREGA O QUITA ALGUNO DEBEN MODIFICAR EL DE LA OFICINA VIRTUAL
 var lista_documentos_adjuntos={
-    documento_id_1:1,//Copia simple de la partida registral de inscripci�n de la propiedad del inmueble en la que figure como propietario actual el solicitante
-    documento_id_2:2,//Certificado de b�squeda catastral emitido por la oficina de registros p�blicos de su jurisdicci�n y que certifique que el predio no se encuentre inscrito
-    documento_id_3:3,//Copia simple de la escritura p�blica del contrato de compra-venta del inmueble en la que figure como propietario actual el solicitante
-    documento_id_4:4,//Copia simple del certificado o constancia de posesi�n emitida por la municipalidad
+    documento_id_1:1,//Copia simple de la partida registral de inscripcion de la propiedad del inmueble en la que figure como propietario actual el solicitante
+    documento_id_2:2,//Certificado de busqueda catastral emitido por la oficina de registros Publicos de su jurisdiccion y que certifique que el predio no se encuentre inscrito
+    documento_id_3:3,//Copia simple de la escritura publica del contrato de compra-venta del inmueble en la que figure como propietario actual el solicitante
+    documento_id_4:4,//Copia simple del certificado o constancia de posesion emitida por la municipalidad
     documento_id_5:5,//Copia simple del Documento Nacional de Identidad
-    documento_id_7:7,//Certificado de vigencia de poder expedido por la oficina de Registros P�blicos
-    documento_id_9:9,//Acta de eleccion del representante suscrita por m�s del 50% de los propietarios
-    documento_id_10:10,//Plano de ubicaci�n o croquis
-    documento_id_19:19,//Plano o esquema que muestre por donde pasar�an las tuber�as de agua potable y alcantarillado sanitario 
-    documento_id_22:22,//Resumen de sistema de tratamiento y evacuaci�n de las aguas residuales
-    documento_id_23:23,//Plano o esquema que se�ale el �rea para:</br>-Ubicaci�n del medidor general</br>-Ubicaci�n del medidor individual</br>-Ubicaci�n de la cistema general, cistemas individuales, equipos de bombeo y linea de descarga respectiva</br>-Ubicaci�n del medidir totalizador: Que mide el consumo total de cada edificio del conjunto habitacional
-    documento_id_24:24,//Esquema que muestre el dise�o de las salidas del alcantarillado
-    documento_id_25:25,//Descripci�n de la servidumbre pactada o legal, inscrita debidamente en Registros P�blicos
-    documento_id_26:26,//Acuerdo del porcentaje del prorrateo  por los consumos de los servicios comunes que asumir� cada unidad de uso individual
+    documento_id_7:7,//Certificado de vigencia de poder expedido por la oficina de Registros Publicos
+    documento_id_9:9,//Acta de eleccion del representante suscrita por mas del 50% de los propietarios
+    documento_id_10:10,//Plano de Ubicacion o croquis
+    documento_id_19:19,//Plano o esquema que muestre por donde pasarian las tuberias de agua potable y alcantarillado sanitario 
+    documento_id_22:22,//Resumen de sistema de tratamiento y evacuacion de las aguas residuales
+    documento_id_23:23,//Plano o esquema que señale el area para:</br>-Ubicacion del medidor general</br>-Ubicacion del medidor individual</br>-Ubicacion de la cistema general, cistemas individuales, equipos de bombeo y linea de descarga respectiva</br>-Ubicacion del medidir totalizador: Que mide el consumo total de cada edificio del conjunto habitacional
+    documento_id_24:24,//Esquema que muestre el diseño de las salidas del alcantarillado
+    documento_id_25:25,//Descripcion de la servidumbre pactada o legal, inscrita debidamente en Registros Publicos
+    documento_id_26:26,//Acuerdo del porcentaje del prorrateo  por los consumos de los servicios comunes que asumira cada unidad de uso individual
     documento_id_27:27,//Constancia expedita por la Junta de Propietarios o por representante del 100% de propietarios, que el solicitante no tiene deuda
-    documento_id_28:28,//En caso de no exigir Junta de Propietarios, constancia con la determinaci�n del porcentaje del prorrateo de consumos, la cual podr� ser firmada por el representante elegido por el 100% de los propietarios
-    documento_id_29:29,//El propietario o poseedor de la parte del predio por donde ingresa la conexi�n de agua potable o alcantarillado sanitario, ser� el Titular de la Conexi�n existente
-    documento_id_30:30,//El propietario o poseedor de la otra parte del predio deber� presentar un solicitud de acceso y factibilidad
+    documento_id_28:28,//En caso de no exigir Junta de Propietarios, constancia con la determinacion del porcentaje del prorrateo de consumos, la cual podra ser firmada por el representante elegido por el 100% de los propietarios
+    documento_id_29:29,//El propietario o poseedor de la parte del predio por donde ingresa la conexion de agua potable o alcantarillado sanitario, sera el Titular de la Conexion existente
+    documento_id_30:30,//El propietario o poseedor de la otra parte del predio debera presentar un solicitud de acceso y factibilidad
     documento_id_31:31,//Constancia de un ingeniero sanitario en la que certifique la viabilidad de la solicitud
     documento_id_32:32,//Solicitud de factibilidad para el retiro de conexiones existentes
-    documento_id_33:33,//Copia simple de la partida registral de inscripci�n de la acumulaci�n, si usuario solicia ampliaci�n de di�metro de la conexi�n
-    documento_id_34:34,//Solicita de ampliaci�n de di�metro de la conexi�n existente
-    documento_id_35:35,//La EPS GRAU S.A determinar� la amplicaci�n del di�metro de la conexi�n domiciliaria, asumiendo el titular de la conexi�n domiciliaria, los costos respectivos
+    documento_id_33:33,//Copia simple de la partida registral de inscripcion de la acumulacion, si usuario solicia ampliacion de diametro de la conexion
+    documento_id_34:34,//Solicita de ampliacion de diametro de la conexion existente
+    documento_id_35:35,//La EPS GRAU S.A determinara la amplicacion del diametro de la conexion domiciliaria, asumiendo el titular de la conexion domiciliaria, los costos respectivos
     documento_id_36:36,//Solicitud de reubicacion de conexiones existentes
-    documento_id_37:37,//Croquis donde se se�ale la ubicacion actual y el espacio hacia donde se movera la conexi�n
-    documento_id_38:38,//Copia de acta de acuerdo para solicitar pileta p�blica y padr�n de socios con nombre, direcci�n, DNI y firma respectiva
-    documento_id_39:39,//Plano de ubicaci�n y lotizaci�n
-    documento_id_40:40,//Acta de compromiso de pago por parte del responsable de la conexi�n
+    documento_id_37:37,//Croquis donde se señale la ubicacion actual y el espacio hacia donde se movera la conexion
+    documento_id_38:38,//Copia de acta de acuerdo para solicitar pileta publica y padron de socios con nombre, direccion, DNI y firma respectiva
+    documento_id_39:39,//Plano de Ubicacion y lotizacion
+    documento_id_40:40,//Acta de compromiso de pago por parte del responsable de la conexion
     documento_id_41:41,//Requerir al usuario la entrega de una garantia
     documento_id_42:42,//Copia del DNI del representante
     documento_id_43:43,//Copia del ticket de pago del servicio colateral correspondiente
     documento_id_44:44,//El presidente presenta copia simple de la partida registral donde conste su nombramiento
     documento_id_45:45,//Memoria descriptiva de instalacion sanitarias internas de agua y desague firmada por ingeniero sanitario colegiado y habilitado
-    documento_id_46:46,//Plano de instalaciones sanitarias internas de agua y desag�e, firmada por ingeniero sanitario colegiado y habilitado
-    documento_id_47:47,//Resoluci�n de la Autoridad Nacional del Agua que otorga la licencia de uso de agua
-    documento_id_48:48,//Memoria descriptiva de los sistemas de agua y desague, firmada por ingeniero sanitario colegiado y habilitado, precisando los vol�menes considerados para el dise�o
-    documento_id_49:49,//Plano de instalaciones sanitarias internas (Desag�e), firmado por ingeniero sanitario colegiado y habilitado
+    documento_id_46:46,//Plano de instalaciones sanitarias internas de agua y desague, firmada por ingeniero sanitario colegiado y habilitado
+    documento_id_47:47,//Resolucion de la Autoridad Nacional del Agua que otorga la licencia de uso de agua
+    documento_id_48:48,//Memoria descriptiva de los sistemas de agua y desague, firmada por ingeniero sanitario colegiado y habilitado, precisando los volumenes considerados para el diseño
+    documento_id_49:49,//Plano de instalaciones sanitarias internas (Desague), firmado por ingeniero sanitario colegiado y habilitado
     documento_id_50:50,//otros documentos
-    documento_id_51:51, //Carta poder simple, donde se deber� establecer expresadamente las facultades que le son conferidas al representante
+    documento_id_51:51, //Carta poder simple, donde se debera establecer expresadamente las facultades que le son conferidas al representante
     documento_id_52:52,//La memoria descriptiva del proyecto de habilitacion urbana
-    documento_id_53:53 //Certificado de vigencia de poder emitido por la SUNARP, dode deber� indicarse las facultades que �ste tiene que celebrar contratos a nombre de su representada
+    documento_id_53:53 //Certificado de vigencia de poder emitido por la SUNARP, dode debera indicarse las facultades que este tiene que celebrar contratos a nombre de su representada
 };
 var clienteEncontrado = false;
 function after_ready_mac_ingresSoliciudServicioFact(fecha, listaDocAdj){ 
@@ -663,22 +663,22 @@ function getDocAdjObligatoriosFactISSF_Mac() {
         if (unidadInmobiliaria) {
             if (juntaPropietariosSi) {
               //  docadjTabla.push(lista_documentos_adjuntos.documento_id_30);  //solicitud de acceso y factibilidad
-                docadjTabla.push(lista_documentos_adjuntos.documento_id_1);  //Copia simple de la partida registral de inscripci�n de la propiedad del inmueble en la que figure como propietario actual el solicitante
+                docadjTabla.push(lista_documentos_adjuntos.documento_id_1);  //Copia simple de la partida registral de inscripcion de la propiedad del inmueble en la que figure como propietario actual el solicitante
               //  docadjTabla.push(lista_documentos_adjuntos.documento_id_2);
                 docadjTabla.push(lista_documentos_adjuntos.documento_id_3);
                 docadjTabla.push(lista_documentos_adjuntos.documento_id_4);
-                docadjTabla.push(lista_documentos_adjuntos.documento_id_10); //Plano de ubicaci�n o croquis
+                docadjTabla.push(lista_documentos_adjuntos.documento_id_10); //Plano de Ubicacion o croquis
                 docadjTabla.push(lista_documentos_adjuntos.documento_id_50); //otros
                 docadjTabla.push(lista_documentos_adjuntos.documento_id_43); //Copia del ticket de pago del servicio colateral correspondiente
                 docadjTabla.push(lista_documentos_adjuntos.documento_id_44); //presidente copia simple partida
             }
             if (juntaPropietariosNo) {
               //  docadjTabla.push(lista_documentos_adjuntos.documento_id_30);  //solicitud de acceso y factibilidad
-                docadjTabla.push(lista_documentos_adjuntos.documento_id_1);  //Copia simple de la partida registral de inscripci�n de la propiedad del inmueble en la que figure como propietario actual el solicitante
+                docadjTabla.push(lista_documentos_adjuntos.documento_id_1);  //Copia simple de la partida registral de inscripcion de la propiedad del inmueble en la que figure como propietario actual el solicitante
               //  docadjTabla.push(lista_documentos_adjuntos.documento_id_2);
                 docadjTabla.push(lista_documentos_adjuntos.documento_id_3);
                 docadjTabla.push(lista_documentos_adjuntos.documento_id_4);
-                docadjTabla.push(lista_documentos_adjuntos.documento_id_10); //Plano de ubicaci�n o croquis
+                docadjTabla.push(lista_documentos_adjuntos.documento_id_10); //Plano de Ubicacion o croquis
                 docadjTabla.push(lista_documentos_adjuntos.documento_id_50); //otros
                 docadjTabla.push(lista_documentos_adjuntos.documento_id_43); //Copia del ticket de pago del servicio colateral correspondiente
                 docadjTabla.push(lista_documentos_adjuntos.documento_id_9);   //50% d elos propietarios
@@ -778,26 +778,24 @@ function agregarDocumentosPorPorTipoDocumentoSolicitante(tipoDocSol){
             case TIPO_DOCUMENTO.CARNET_EXTRANJERIA:
             case TIPO_DOCUMENTO.DNI:
             {  //para persona natural
-               // docadjTabla.push(lista_documentos_adjuntos.documento_id_30);  //El propietario o poseedor de la otra parte del predio deber� presentar un solicitud de acceso y factibilidad
-                docadjTabla.push(lista_documentos_adjuntos.documento_id_5);  //Copia simple de la partida registral de inscripci�n de la propiedad del inmueble en la que figure como propietario actual el solicitante
-                docadjTabla.push(lista_documentos_adjuntos.documento_id_1);  //Copia simple de la partida registral de inscripci�n de la propiedad del inmueble en la que figure como propietario actual el solicitante
+               // docadjTabla.push(lista_documentos_adjuntos.documento_id_30);  //El propietario o poseedor de la otra parte del predio debera presentar un solicitud de acceso y factibilidad
+                docadjTabla.push(lista_documentos_adjuntos.documento_id_5);  //Copia simple de la partida registral de inscripcion de la propiedad del inmueble en la que figure como propietario actual el solicitante
+                docadjTabla.push(lista_documentos_adjuntos.documento_id_1);  //Copia simple de la partida registral de inscripcion de la propiedad del inmueble en la que figure como propietario actual el solicitante
                // docadjTabla.push(lista_documentos_adjuntos.documento_id_2);
                 docadjTabla.push(lista_documentos_adjuntos.documento_id_3);
                 docadjTabla.push(lista_documentos_adjuntos.documento_id_4);
-                docadjTabla.push(lista_documentos_adjuntos.documento_id_10); //Plano de ubicaci�n o croquis
+                docadjTabla.push(lista_documentos_adjuntos.documento_id_10); //Plano de Ubicacion o croquis
                 docadjTabla.push(lista_documentos_adjuntos.documento_id_50); //otros
                 docadjTabla.push(lista_documentos_adjuntos.documento_id_43); //Copia del ticket de pago del servicio colateral correspondiente
                 break;
             }
             case TIPO_DOCUMENTO.RUC:
             { 
-               // docadjTabla.push(lista_documentos_adjuntos.documento_id_30);  //El propietario o poseedor de la otra parte del predio deber� presentar un solicitud de acceso y factibilidad
                 docadjTabla.push(lista_documentos_adjuntos.documento_id_1);  // documento de propiedad o posesion del predio 1,2,3,4,50
-             //   docadjTabla.push(lista_documentos_adjuntos.documento_id_2);
                 docadjTabla.push(lista_documentos_adjuntos.documento_id_3);
                 docadjTabla.push(lista_documentos_adjuntos.documento_id_4);
                 docadjTabla.push(lista_documentos_adjuntos.documento_id_50); //otros
-                docadjTabla.push(lista_documentos_adjuntos.documento_id_10); //Plano de ubicaci�n o croquis
+                docadjTabla.push(lista_documentos_adjuntos.documento_id_10); //Plano de Ubicacion o croquis
                 docadjTabla.push(lista_documentos_adjuntos.documento_id_43); //Copia del ticket de pago del servicio colateral correspondiente
                 break;
             }

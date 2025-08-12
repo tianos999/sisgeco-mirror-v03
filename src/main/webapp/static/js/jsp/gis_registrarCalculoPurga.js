@@ -70,7 +70,7 @@ function calcularDatosRCP() {
    setMensaje("#mensajeCP_GIS", "", 3);
     var a = new Date("February 12, 2014 " + $("#txtHoraFinCP_GIS").val());
     var b = new Date("February 12, 2014 " + $("#txtHoraInicioCP_GIS").val());
-    //La diferencia se da en milisegundos así que debes dividir entre 1000
+    //La diferencia se da en milisegundos asi que debes dividir entre 1000
     var timePurga = ((a - b) / 1000) / 60;
     if (timePurga >= 0) {
         $("#txtTiempoPurgaCP_GIS").val(timePurga.toFixed(3));

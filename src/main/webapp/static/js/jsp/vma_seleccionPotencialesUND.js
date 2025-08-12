@@ -171,7 +171,7 @@ function crearTablaUsuariosSeleccionPotencialesSPU_VMA() {
         pager: "#pTblUsuariosSeleccionPotencialesSPU_VMA",
         viewrecords: true,
         hidegrid: false,
-        caption: "SELECCIÓN DE USUARIOS POTENCIALES UND",
+        caption: "SELECCION DE USUARIOS POTENCIALES UND",
         sortname: 'volumenPromedio',
         sortorder: 'desc'
     });
@@ -250,12 +250,12 @@ function asignarEventosSPU_VMA() {
 
     $("#btnImprimirPDFPotencialesUNDSPU_VMA").click(function () {
         $("#mensajeSPU_VMA").text("");
-        $.download('GenerarUsuariosUnd.htm', 'filename=reporte&format=pdf&fecha=' + fechaActual, "btnImprimirRF_Cat", "mensajeSPU_VMA", "GENERANDO POTENCIALES VMA", "POTENCIALES VMA GENERADO CORRECTAMENTE", "SELECCIÓN DE POTENCIALES UND");
+        $.download('GenerarUsuariosUnd.htm', 'filename=reporte&format=pdf&fecha=' + fechaActual, "btnImprimirRF_Cat", "mensajeSPU_VMA", "GENERANDO POTENCIALES VMA", "POTENCIALES VMA GENERADO CORRECTAMENTE", "SELECCION DE POTENCIALES UND");
 
     });
     $("#btnExportarExcelPotencialesUNDSPU_VMA").click(function () {
         $("#mensajeSPU_VMA").text("");
-        $.download('GenerarUsuariosUnd.htm', 'filename=reporte&format=xls&fecha=' + fechaActual, "btnImprimirRF_Cat", "mensajeSPU_VMA", "GENERANDO POTENCIALES VMA", "POTENCIALES VMA GENERADO CORRECTAMENTE", "SELECCIÓN DE POTENCIALES UND");
+        $.download('GenerarUsuariosUnd.htm', 'filename=reporte&format=xls&fecha=' + fechaActual, "btnImprimirRF_Cat", "mensajeSPU_VMA", "GENERANDO POTENCIALES VMA", "POTENCIALES VMA GENERADO CORRECTAMENTE", "SELECCION DE POTENCIALES UND");
     });
     $("#btnGuardarPotencialesUNDSPU_VMA").click(function () {
         $("#dialog-ConfirmaGuardarPotencialesUNDSPU_VMA").dialog("open");

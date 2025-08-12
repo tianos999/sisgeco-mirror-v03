@@ -228,18 +228,17 @@ function crearTablaMetasPersonalMPOPM_OTA(tabla, pie){
                         console.log('Eliminando fila:')                        
                         console.log('params.oper:' + params.oper + " | postadata: " + postdata);
                         var editUrl = 'seguridadComercial/eliminarMetaDetalle.htm?idMetaDetalle='+postdata;
-                        $(this).jqGrid('setGridParam', {editurl: editUrl});
-//                        return {processing: false}; // o false si no quieres procesar la eliminación                    
-                    }                 
+                        $(this).jqGrid('setGridParam', {editurl: editUrl});                 
+                    }
                 }
             ); 
             
             jQuery("#"+subgrid_table_id).jqGrid('inlineNav',"#"+pager_id
                 ,
-                { // SE DEBE USAR CON LA VERSION 4.4.3 PARA CARGAR LA DATA DESPUÉS HACER DEL EDITURL
+                { // SE DEBE USAR CON LA VERSION 4.4.3 PARA CARGAR LA DATA DESPUES HACER DEL EDITURL
                     editParams : {
                         keys: true,
-                        aftersavefunc: function(rowId, response){                            
+                        aftersavefunc: function(rowId, response){
                             console.log('rowId: ', rowId);
                             console.log('Fila editada: ', response.responseText);
                             var result = JSON.parse(response.responseText);                        
@@ -252,22 +251,12 @@ function crearTablaMetasPersonalMPOPM_OTA(tabla, pie){
                         useFormatter: false,
                         addRowParams: {
                             keys: true,
-//                                oneditfunc: null,
-//                                successfunc: null,
-//                                url: 'URL_de_tu_servidor', // Aquí deberías proporcionar la URL de tu servidor para la inserción
-//                                extraparam: {},
+
                             aftersavefunc: function(rowid, response) {
-//                                console.log('Fila insertada. Respuesta del servidor:', response.responseText);
-                                var result = JSON.parse(response.responseText);                        
-                                //var dataj = JSON.parse(result.data);
+                                var result = JSON.parse(response.responseText);
                                 $("#"+subgrid_table_id).addRowData($("#"+subgrid_table_id).getGridParam('records') + 1, result,'last');
                                 $("#"+subgrid_table_id).trigger('reloadGrid');
                             }
-//                                ,errorfunc: null,
-//                                afterrestorefunc: null,
-//                                restoreAfterError: true,
-//                                mtype: 'POST',
-//                                focusField: 0,
                         }
                     }
                 }
@@ -395,15 +384,14 @@ function crearTablaMetasBienesServiciosMPOPM_OTA(tabla, pie){
                         console.log('Eliminando fila:')                        
                         console.log('params.oper:' + params.oper + " | postadata: " + postdata);
                         var editUrl = 'seguridadComercial/eliminarBienesServiciosMetaDetalle.htm?idBienServicioDetalle='+postdata;
-                        $(this).jqGrid('setGridParam', {editurl: editUrl});
-//                        return {processing: false}; // o false si no quieres procesar la eliminación                    
+                        $(this).jqGrid('setGridParam', {editurl: editUrl});                   
                     }                 
                 }
             ); 
             
             jQuery("#"+subgrid_table_id).jqGrid('inlineNav',"#"+pager_id
                 ,
-                { // SE DEBE USAR CON LA VERSION 4.4.3 PARA CARGAR LA DATA DESPUÉS HACER DEL EDITURL
+                { // SE DEBE USAR CON LA VERSION 4.4.3 PARA CARGAR LA DATA DESPUES HACER DEL EDITURL
                     editParams : {
                         keys: true,
                         aftersavefunc: function(rowId, response){                            
@@ -553,7 +541,7 @@ function crearTablaEstadoSituacionalFinanciero2MPOPM_OTA(tabla, pie){
         colNames:c, 
         colModel:cm, 
         width:730,
-        caption: 'Estado Situacional Financiero 2 (Año 2023)',
+        caption: 'Estado Situacional Financiero 2 (AÃ‘O 2023)',
         height: 'auto', 
         datatype: 'local', 
         url: 'clientArray',
@@ -580,7 +568,7 @@ function crearTablaEstadoSituacionalFinanciero2MPOPM_OTA(tabla, pie){
     $.addBtnExportar(tabla,pie,'PDF', function(labelBoton){ exportarReporteMPOPM_Estadistico_2_OTA(labelBoton); }); 
     $.addBtnExportar(tabla,pie,'XLS', function(labelBoton){ exportarReporteMPOPM_Estadistico_2_OTA(labelBoton); }); 
     
-// LOS SIGUIENTE METODOD YA SE PASARON A UN MÉTODO    
+// LOS SIGUIENTE METODOD YA SE PASARON A UN METODO    
 //    $(tabla).navButtonAdd(pie, {
 //        caption: "PDF",
 //        buttonicon: "ui-icon-document",
@@ -674,7 +662,7 @@ function crearTablaEstadoSituacionalFinanciero3MPOPM_OTA(tabla, pie){
         colNames:c, 
         colModel:cm, 
         width:730,
-        caption: 'Estado Situacional Financiero 3 (Año 2024)',
+        caption: 'Estado Situacional Financiero 3 (AÃ‘O 2024)',
         height: 'auto', 
         datatype: 'local', 
         url: 'clientArray',
@@ -741,10 +729,10 @@ function buscarMetasMPOPM_OTA(idProvincia, idDistrito, idProyectoOtass){
     ajaxGeneralMejorado(["mensajeMPOPM_OTA", "BUSCANDO SITUACION FINANCIERA 1 (TOTAL)..."], ".clsBtnMPOPM_OTA", ["tbEstadoSituacionalFinanciero1MPOPM_OTA", 0], "estadisticosEstadoSituacionalFinanciero1.htm", data, function(){}, 
     function(datar, lblMje){ ejecutarSuccessDefaultMejorado(lblMje, datar, function(mensaje, data){});}); 
     
-    ajaxGeneralMejorado(["mensajeMPOPM_OTA", "BUSCANDO SITUACION FINANCIERA 2 (AÑO 2023)..."], ".clsBtnMPOPM_OTA", ["tbEstadoSituacionalFinanciero2MPOPM_OTA", 0], "estadisticosEstadoSituacionalFinanciero2.htm", data, function(){}, 
+    ajaxGeneralMejorado(["mensajeMPOPM_OTA", "BUSCANDO SITUACION FINANCIERA 2 (AÃ‘O 2023)..."], ".clsBtnMPOPM_OTA", ["tbEstadoSituacionalFinanciero2MPOPM_OTA", 0], "estadisticosEstadoSituacionalFinanciero2.htm", data, function(){}, 
     function(datar, lblMje){ ejecutarSuccessDefaultMejorado(lblMje, datar, function(mensaje, data){});});  
     
-    ajaxGeneralMejorado(["mensajeMPOPM_OTA", "BUSCANDO SITUACION FINANCIERA 3 (AÑO 2024)..."], ".clsBtnMPOPM_OTA", ["tbEstadoSituacionalFinanciero3MPOPM_OTA", 0], "estadisticosEstadoSituacionalFinanciero3.htm", data, function(){}, 
+    ajaxGeneralMejorado(["mensajeMPOPM_OTA", "BUSCANDO SITUACION FINANCIERA 3 (AÃ‘O 2024)..."], ".clsBtnMPOPM_OTA", ["tbEstadoSituacionalFinanciero3MPOPM_OTA", 0], "estadisticosEstadoSituacionalFinanciero3.htm", data, function(){}, 
     function(datar, lblMje){ ejecutarSuccessDefaultMejorado(lblMje, datar, function(mensaje, data){});});  
 }
 function nuevaMetaMPOPM_OTA(){
@@ -794,7 +782,7 @@ function verificarDatosMPOPM_OTA(){
         return;
     }   
     if($("#txtNombresMPOPM_OTA").html().length==0){
-        setMensaje("#mensajeDetalleMPOPM_OTA", "PRIMERO DEBE BUSCAR UN USUARIO VÁLIDO", 3);
+        setMensaje("#mensajeDetalleMPOPM_OTA", "PRIMERO DEBE BUSCAR UN USUARIO VALIDO", 3);
         $("#txtDniMPOPM_OTA").focus();
         return;
     }  

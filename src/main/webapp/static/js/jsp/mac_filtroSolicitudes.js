@@ -196,24 +196,24 @@ function obtenerSolicitudesSF_Mac(){
             var datax = JSON.parse(datare);
             for(var i in datax){
                 var n = datax[i].numSolicitud;
-                var id = "000000000000"+n;                    
+                var id = "000000000000"+n;
                 id= id.substr(id.length-12, 12);
                 datax[i].id=datax[i].numSolicitud;
                 datax[i].estado = datax[i].estadoAtencion.descripcion;
-                //El boton numSolicitud se cambió de ir a duplicados a imprimir directamente el duplicado de la solicitud
+                //El boton numSolicitud se cambio de ir a duplicados a imprimir directamente el duplicado de la solicitud
                 datax[i].numSolicitud="<input type='button' class=btnTr name='btn"+id+"SF_Mac' id='btn"+id+"SF_Mac' value='"+n+"' title='IMPRIMIR DUPLICADO DE SOLICITUD "+n+"' onclick='imprimirDuplicadoSolicitudSF_Mac("+n+","+i+");'/>";                
                 if(porDocumento===true)$("#txtDocFS_Mac").focus();  
-                if(porSolicitantes===true)$("#txtSolicitanteFS_Mac").focus();         
+                if(porSolicitantes===true)$("#txtSolicitanteFS_Mac").focus();
                 if(porFecha===true)$("#chkFechasSF_Mac").focus();
             }                
             $("#listFS_Mac").jqGrid('setGridParam',{
                 data: datax
             });
-            $("#listFS_Mac").trigger('reloadGrid');                
+            $("#listFS_Mac").trigger('reloadGrid'); 
         }, function(mensaje){
             setMensaje("#mensajeFS_Mac", mensaje, 0);
             if(porDocumento===true)$("#txtDocFS_Mac").focus();  
-            if(porSolicitantes===true)$("#txtSolicitanteFS_Mac").focus();         
+            if(porSolicitantes===true)$("#txtSolicitanteFS_Mac").focus();
             if(porFecha===true)$("#chkFechasSF_Mac").focus();
         }, function(mensaje){
             setMensaje("#mensajeFS_Mac", mensaje, 0);

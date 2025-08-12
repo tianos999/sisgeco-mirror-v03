@@ -74,7 +74,7 @@ function buscarInformeTecOpeAIO_Ope(){
         idCorrInformeTec: $("#txtNumInformeTecAIO_Ope").val()
     },function(){
         limpiarDatosAIO_Ope();
-        setMensaje("#mensajeAIO_Ope","BUSCANDO INFORME TÉCNICO OPERACIONAL...",1);        
+        setMensaje("#mensajeAIO_Ope","BUSCANDO INFORME TECNICO OPERACIONAL...",1);        
         adcoui("#btnBuscarAIO_Ope", false);
         adcoui("#btnAutorizarAIO_Ope", false);
     },function(datar){
@@ -82,7 +82,7 @@ function buscarInformeTecOpeAIO_Ope(){
             $("#mensajeAIO_Ope").html(mensaje);
             var objetoInforme = JSON.parse(datare); 
             if(objetoInforme==null){
-                setMensaje("#mensajeAIO_Ope","NO SE ENCONTRO INFORME TÉCNICO OPERACIONAL...",1);  
+                setMensaje("#mensajeAIO_Ope","NO SE ENCONTRO INFORME TECNICO OPERACIONAL...",1);  
             }
             llenarDatosAIO_Ope(objetoInforme);
             exito = true;

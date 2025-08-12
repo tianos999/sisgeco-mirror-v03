@@ -430,7 +430,7 @@ function actualizarADIS_VMA(id_inspeccion){
 
 function imprimirInspeccionVMA_Mac(idCorrDesagueIndustrialInspeccion,boton){  
     if(idCorrDesagueIndustrialInspeccion.length===0){
-        setMensaje("#mensajeADIS_VMA","NO SE PUEDE IMPRIMIR INSPECCIÓN, NUMERO DE INSPECI\xd3N", 2);
+        setMensaje("#mensajeADIS_VMA","NO SE PUEDE IMPRIMIR INSPECCION, NUMERO DE INSPECI\xd3N", 2);
         return;
     }
     $("#mensajeADIS_VMA").html("");            

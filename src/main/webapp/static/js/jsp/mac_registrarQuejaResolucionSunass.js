@@ -210,7 +210,7 @@ function after_mac_registrarQuejaResolucionSunass() {
     $("#btnImprimirRQRS_Mac").click(function () {
         var numQueja = $("#hidNumQuejaRQRS_Mac").val();
         $.download('imprimirQuejaResolucionSunass.htm', 'filename=reporte&format=pdf&idCorrQueja=' + numQueja, "btnImprimirRQRS_Mac", "mensajeRQRS_Mac", "DESCARGANDO RESOLUCI&Oacute;N DE SUNASS",
-                "RESOLUCI&Oacute;N GENERADA CORRECTAMENTE", "OCURRI&Oacute; UN ERROR AL DESCARGAR QUEJA RESOLUCIÓN DE SUNASS");
+                "RESOLUCI&Oacute;N GENERADA CORRECTAMENTE", "OCURRI&Oacute; UN ERROR AL DESCARGAR QUEJA RESOLUCION DE SUNASS");
     });
 
 }

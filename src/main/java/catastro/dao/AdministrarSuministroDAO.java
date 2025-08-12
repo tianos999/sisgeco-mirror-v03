@@ -76,6 +76,7 @@ import helper.Fecha;
 import helper.Funciones;
 import helper.PropiedadesSistema;
 import helper.Ses;
+import jakarta.persistence.NoResultException;
 import java.math.BigDecimal;
 import java.math.BigInteger;
 import java.sql.CallableStatement;
@@ -203,10 +204,10 @@ public class AdministrarSuministroDAO implements AdministrarSuministroDAOLocal {
       TbSolicitudServicio tbSolicitudServicio, TbPredio tbPredio) throws Exception {
     JSONObject objRespuesta = new JSONObject();
     Transaction tx = null;
-    
+
     try {
       tx = Ses.beginTransaction(s);
-      
+
       if (tbSuministroUsuario != null) {
 
         String sql = """
@@ -225,8 +226,9 @@ public class AdministrarSuministroDAO implements AdministrarSuministroDAOLocal {
         if (num_clien < 1) {
           s.persist(tbSuministroUsuario.getTbCliente().getTbClienteDireccion());
           TbCliente tbCliente = tbSuministroUsuario.getTbCliente();
-          Long idCorrCliente = s.createNativeQuery("SELECT nextval('tb_cliente_id_corr_cliente_seq')", Long.class)
-              .uniqueResult();
+          Long idCorrCliente =
+              s.createNativeQuery("SELECT nextval('tb_cliente_id_corr_cliente_seq')", Long.class)
+                  .uniqueResult();
           tbCliente.setFechaRegistro(new Fecha().getDate());
           tbCliente.setIdUsuarioRegistro(servicioUsuario.getUsuario().getIdUsuario());
           tbCliente.setNombreUsuarioRegistro(servicioUsuario.getUsuario().getNombreCalculado());
@@ -363,7 +365,7 @@ public class AdministrarSuministroDAO implements AdministrarSuministroDAOLocal {
         tbSolicitudServiciosSolicitados.setCantidad(1);
         s.persist(tbSolicitudServiciosSolicitados);
         s.flush();
-        
+
         TbSeguimientoSolicitudServicio tbSeguimientoSolicitudServicio =
             new TbSeguimientoSolicitudServicio();
         tbSeguimientoSolicitudServicio.setFechaSeguimiento(new Fecha().getDate());
@@ -417,8 +419,7 @@ public class AdministrarSuministroDAO implements AdministrarSuministroDAOLocal {
       s.persist(cuentaCorriente);
       s.flush();
 
-      registrarComportamientoComercial_CuentaCorriente_Inicial(s,
-          tbSuministro.getNumInscripcion());
+      registrarComportamientoComercial_CuentaCorriente_Inicial(s, tbSuministro.getNumInscripcion());
 
       s.flush();
       s.clear();
@@ -697,7 +698,7 @@ public class AdministrarSuministroDAO implements AdministrarSuministroDAOLocal {
     Transaction tx = null;
     try {
       tx = Ses.beginTransaction(s);
-      
+
       if (tbConexionAgua != null) {
         tbConexionAgua.setNumInscripcion(tbSumini.getNumInscripcion());
         tbConexionAgua.setTbSuministro(tbSumini);
@@ -981,7 +982,8 @@ public class AdministrarSuministroDAO implements AdministrarSuministroDAOLocal {
               .getUsername()
           : "TestPrueba";
 
-      TablaTemporal tablaTemporal = s.createNamedQuery("TablaTemporal.CreaTablaTemp", TablaTemporal.class)
+      TablaTemporal tablaTemporal =
+          s.createNamedQuery("TablaTemporal.CreaTablaTemp", TablaTemporal.class)
               .setParameter("username", username).setParameter("ip", PropiedadesSistema.getIp())
               .setParameter("host", PropiedadesSistema.getHost()).uniqueResult();
 
@@ -1595,9 +1597,13 @@ public class AdministrarSuministroDAO implements AdministrarSuministroDAOLocal {
     try {
       session.merge(tbUnidadUso);
 
-      Query qNC = session.createQuery(
-          "from TbUnidadUsoNombreComercial as usnc where usnc.tbUnidadUso.numUnidadUso = :numUnidadUso")
-          .setParameter("numUnidadUso", tbUnidadUso.getNumUnidadUso());
+      String hql01 = """
+          from TbUnidadUsoNombreComercial as usnc
+          where usnc.tbUnidadUso.numUnidadUso = :numUnidadUso""";
+
+      Query<TbUnidadUsoNombreComercial> qNC =
+          session.createQuery(hql01, TbUnidadUsoNombreComercial.class).setParameter("numUnidadUso",
+              tbUnidadUso.getNumUnidadUso());
       List<TbUnidadUsoNombreComercial> listaNC = qNC.list();
 
       for (TbUnidadUsoNombreComercial tbUnidadUsoNombreComercial : listaNC) {
@@ -1608,9 +1614,11 @@ public class AdministrarSuministroDAO implements AdministrarSuministroDAOLocal {
         }
       }
 
-      Query<TbUnidadUsoCliente> q = session
-          .createQuery(
-              "from TbUnidadUsoCliente as o where o.tbUnidadUso.numUnidadUso = :numUnidadUso")
+      String hql02 = """
+          from TbUnidadUsoCliente as o
+          where o.tbUnidadUso.numUnidadUso = :numUnidadUso""";
+
+      Query<TbUnidadUsoCliente> q = session.createQuery(hql02, TbUnidadUsoCliente.class)
           .setParameter("numUnidadUso", tbUnidadUso.getNumUnidadUso());
 
       List<TbUnidadUsoCliente> lista = q.list();
@@ -1632,11 +1640,12 @@ public class AdministrarSuministroDAO implements AdministrarSuministroDAOLocal {
 
       int cant_unid = tbUnidadUsos.size();
 
-      Query<Object> query = session.createQuery("""
-              UPDATE TbSuministro
-              SET numUnidades = :cantUnid
-              WHERE numInscripcion = :numInscrip
-          """, Object.class);
+      String hql03 = """
+          UPDATE TbSuministro
+          SET numUnidades = :cantUnid
+          WHERE numInscripcion = :numInscrip""";
+
+      Query<Object> query = session.createQuery(hql03, Object.class);
 
       query.setParameter("cantUnid", cant_unid);
       query.setParameter("numInscrip", tbUnidadUso.getTbSuministro().getNumInscripcion());
@@ -1655,10 +1664,10 @@ public class AdministrarSuministroDAO implements AdministrarSuministroDAOLocal {
       TbClientePK tbClientePK) throws RuntimeException {
     TableBeanBinding_Cliente tbbp = null;
     try {
-      Query<TableBeanBinding_Cliente> query =
-          sesion.createNamedQuery("TableBeanBinding_Cliente.getCliente")
-              .setParameter("idCliente", tbClientePK.getIdCliente())
-              .setParameter("idTipoDocumento", tbClientePK.getIdTipoDocumentoT());
+      Query<TableBeanBinding_Cliente> query = sesion
+          .createNamedQuery("TableBeanBinding_Cliente.getCliente", TableBeanBinding_Cliente.class)
+          .setParameter("idCliente", tbClientePK.getIdCliente())
+          .setParameter("idTipoDocumento", tbClientePK.getIdTipoDocumentoT());
 
       tbbp = query.uniqueResult() == null ? null : (TableBeanBinding_Cliente) query.uniqueResult();
     } catch (RuntimeException e) {
@@ -1670,15 +1679,21 @@ public class AdministrarSuministroDAO implements AdministrarSuministroDAOLocal {
 
   @Override
   public Suministro buscarSuministroL(Session sesion, Long numInscripcion) throws RuntimeException {
-    Suministro suministro;
+    Suministro suministro = null;
+    
     try {
 
-      String sql = "SELECT * FROM sp_cat_obtener_suministro(:numInscripcion)";
+      String sql = """
+        SELECT * FROM sp_cat_obtener_suministro(:numInscripcion)""";
 
       Object[] row = sesion.createNativeQuery(sql, Object[].class)
-          .setParameter("numInscripcion", numInscripcion).getSingleResult();
-      if (row == null)
-        return null;
+          .setParameter("numInscripcion", numInscripcion)
+          .getSingleResult();
+      
+      if (row == null) {
+        return suministro;
+      }
+      
       suministro = new Suministro();
       int i = 0;
 
@@ -1717,13 +1732,14 @@ public class AdministrarSuministroDAO implements AdministrarSuministroDAOLocal {
       suministro.setSublote((Integer) row[i++]);
       suministro.setVolumenPromUlt((Double) row[i++]);
       suministro.setNumGrupo((Integer) row[i++]);
-
-      return suministro;
-
+    } catch (NoResultException e) {
+      throw new ExceptionComercial("NO SE ENCONTRARON RESULTADOS PARA EL NRO SUMINISTRO: " + numInscripcion);
     } catch (RuntimeException e) {
       verlog.warn("AdministrarSuministroDAO, buscarSuministroL-------->{}", e.getMessage());
       throw e;
     }
+    
+    return suministro;
   }
 
   @Override
@@ -1732,7 +1748,7 @@ public class AdministrarSuministroDAO implements AdministrarSuministroDAOLocal {
     TableBeanBinding_ClienteDireccion tbbp = null;
 
     Query<TableBeanBinding_ClienteDireccion> query =
-        sesion.createNamedQuery("TableBeanBinding_ClienteDireccion.getClienteDireccion")
+        sesion.createNamedQuery("TableBeanBinding_ClienteDireccion.getClienteDireccion", TableBeanBinding_ClienteDireccion.class)
             .setParameter("idDireccionCliente", idDireccionCliente);
     tbbp = query.uniqueResult() == null ? null
         : (TableBeanBinding_ClienteDireccion) query.uniqueResult();
@@ -1745,7 +1761,7 @@ public class AdministrarSuministroDAO implements AdministrarSuministroDAOLocal {
     TableBeanBinding_SuministroDireccion tbbp = null;
 
     Query<TableBeanBinding_SuministroDireccion> query =
-        sesion.createNamedQuery("TableBeanBinding_SuministroDireccion.getSuministroDireccion")
+        sesion.createNamedQuery("TableBeanBinding_SuministroDireccion.getSuministroDireccion", TableBeanBinding_SuministroDireccion.class)
             .setParameter("numSuministro", numSuministro);
 
     tbbp = query.uniqueResult() == null ? null
@@ -1759,7 +1775,7 @@ public class AdministrarSuministroDAO implements AdministrarSuministroDAOLocal {
     TableBeanBinding_SuministroTitular tbbp = null;
     try {
       Query<TableBeanBinding_SuministroTitular> query =
-          sesion.createNamedQuery("TableBeanBinding_SuministroTitular.getSuministroTitular")
+          sesion.createNamedQuery("TableBeanBinding_SuministroTitular.getSuministroTitular", TableBeanBinding_SuministroTitular.class)
               .setParameter("numInscripcion", numInscripcion);
 
       tbbp = query.uniqueResult() == null ? null
@@ -1778,11 +1794,10 @@ public class AdministrarSuministroDAO implements AdministrarSuministroDAOLocal {
     TableBeanBinding_ConexionAgua tbbp = null;
     try {
       Query<TableBeanBinding_ConexionAgua> query =
-          sesion.createNamedQuery("TableBeanBinding_ConexionAgua.getConagua")
+          sesion.createNamedQuery("TableBeanBinding_ConexionAgua.getConagua", TableBeanBinding_ConexionAgua.class)
               .setParameter("numInscripcion", numInscripcion);
 
-      tbbp = query.uniqueResult() == null ? null
-          : (TableBeanBinding_ConexionAgua) query.uniqueResult();
+      tbbp = query.uniqueResult() == null ? null :  query.uniqueResult();
     } catch (RuntimeException e) {
       verlog.warn("AdministrarSuministroDAO-------->" + e.getMessage());
       throw e;
@@ -1796,7 +1811,7 @@ public class AdministrarSuministroDAO implements AdministrarSuministroDAOLocal {
     TableBeanBinding_ConexionDesague tbbp = null;
     try {
       Query<TableBeanBinding_ConexionDesague> query =
-          sesion.createNamedQuery("TableBeanBinding_ConexionDesague.getCondesague")
+          sesion.createNamedQuery("TableBeanBinding_ConexionDesague.getCondesague", TableBeanBinding_ConexionDesague.class)
               .setParameter("numInscripcion", numInscripcion);
       tbbp = query.uniqueResult();
     } catch (RuntimeException e) {
@@ -2097,7 +2112,7 @@ public class AdministrarSuministroDAO implements AdministrarSuministroDAOLocal {
   @Override
   public boolean actualizarCicloSuministro(Session s, long numInscripcion, int idCiclo)
       throws ExceptionAdministrarSuministro {
-    
+
     boolean respuesta = false;
     Transaction tx = Ses.beginTransaction(s);
 
@@ -2107,8 +2122,7 @@ public class AdministrarSuministroDAO implements AdministrarSuministroDAOLocal {
           SET tbCiclo.tbCicloPK.idCiclo = :idCiclo
           WHERE numInscripcion = :numInscripcion""";
 
-      MutationQuery query = s.createMutationQuery(hql)
-          .setParameter("idCiclo", idCiclo)
+      MutationQuery query = s.createMutationQuery(hql).setParameter("idCiclo", idCiclo)
           .setParameter("numInscripcion", numInscripcion);
 
       int filasAfectadas = query.executeUpdate();
@@ -2124,7 +2138,7 @@ public class AdministrarSuministroDAO implements AdministrarSuministroDAOLocal {
 
       throw new ExceptionAdministrarSuministro("Error al actualizar el ciclo del suministro");
     }
-    
+
     return respuesta;
   }
 
@@ -2582,9 +2596,8 @@ public class AdministrarSuministroDAO implements AdministrarSuministroDAOLocal {
   }
 
   @Override
-  public void reemplazarTitularSuministro(Session s,
-      TbSuministroTitular tbSuministroUsuarioBaja, TbSuministroTitular tbSuministroUsuarioAlta,
-      TbSuministro tbSuministro) throws Exception {
+  public void reemplazarTitularSuministro(Session s, TbSuministroTitular tbSuministroUsuarioBaja,
+      TbSuministroTitular tbSuministroUsuarioAlta, TbSuministro tbSuministro) throws Exception {
     Transaction tx = null;
     try {
       tx = Ses.beginTransaction(s);
@@ -2602,9 +2615,9 @@ public class AdministrarSuministroDAO implements AdministrarSuministroDAOLocal {
 
       // Actualizamos titular de Predio(para el suministro)
       String hql = """
-        FROM TbPredioTitular 
-        WHERE numPredio = :numPredio 
-        AND habilitado = true""";
+          FROM TbPredioTitular
+          WHERE numPredio = :numPredio
+          AND habilitado = true""";
 
       TbPredioTitular tbPredioTitular = s.createQuery(hql, TbPredioTitular.class)
           .setParameter("numPredio", tbSuministro.getTbPredio().getNumPredio()).uniqueResult();
@@ -2627,20 +2640,20 @@ public class AdministrarSuministroDAO implements AdministrarSuministroDAOLocal {
       }
       // Actualizamos Unidad de uso Cliente
       String hqlUnidadesUso = """
-        FROM TbUnidadUso 
-        WHERE tbSuministro = :suministro 
-        AND vigente = true""";
-      
+          FROM TbUnidadUso
+          WHERE tbSuministro = :suministro
+          AND vigente = true""";
+
       List<TbUnidadUso> unidadesUso = s.createQuery(hqlUnidadesUso, TbUnidadUso.class)
           .setParameter("suministro", tbSuministro).getResultList();
 
       for (TbUnidadUso tbUnidadUso : unidadesUso) {
-        
+
         String hqlTbUnidadUsoCliente = """
-          FROM TbUnidadUsoCliente 
-          WHERE tbUnidadUso = :unidadUso 
-          AND habilitado = true""";
-        
+            FROM TbUnidadUsoCliente
+            WHERE tbUnidadUso = :unidadUso
+            AND habilitado = true""";
+
         TbUnidadUsoCliente tbUnidadUsoCliente =
             s.createQuery(hqlTbUnidadUsoCliente, TbUnidadUsoCliente.class)
                 .setParameter("unidadUso", tbUnidadUso).uniqueResult();
@@ -2648,14 +2661,14 @@ public class AdministrarSuministroDAO implements AdministrarSuministroDAOLocal {
             .equals(tbSuministroUsuarioBaja.getTbCliente().getTbClientePK().getIdTipoDocumentoT())
             && tbUnidadUsoCliente.getTbCliente().getTbClientePK().getIdCliente()
                 .equals(tbSuministroUsuarioBaja.getTbCliente().getTbClientePK().getIdCliente())) {
-          
+
           // Damos de baja
           tbUnidadUsoCliente.setFechaBaja(new Fecha().getDate());
           tbUnidadUsoCliente.setHabilitado(Boolean.FALSE);
           tbUnidadUsoCliente.setIdUsuarioRegistroBaja(servicioUsuario.getDniUsuario());
           s.merge(tbUnidadUsoCliente);
           s.flush();
-          
+
           // Damos de alta
           TbUnidadUsoCliente tbUnidadUsoClienteNuevo = new TbUnidadUsoCliente();
           tbUnidadUsoClienteNuevo.setTbUnidadUso(tbUnidadUso);
@@ -2684,7 +2697,7 @@ public class AdministrarSuministroDAO implements AdministrarSuministroDAOLocal {
     List<TbSuministroSubsidiado> lista = null;
     try {
       s = Sesion.getSesionComercial();
-      lista = s.createNamedQuery("TbSuministroSubsidiado.findAll").list();
+      lista = s.createNamedQuery("TbSuministroSubsidiado.findAll", TbSuministroSubsidiado.class).list();
     } finally {
       Sesion.cerrarSession(s);
     }
@@ -2712,10 +2725,10 @@ public class AdministrarSuministroDAO implements AdministrarSuministroDAOLocal {
       throws RuntimeException {
     BigDecimal monto = BigDecimal.ZERO;
     try {
-      monto = (BigDecimal) sesion
-          .createNativeQuery(
-              "SELECT * FROM sp_fa_calculo_interes_moratorio_incluido_suministro(:numInscripcion)")
-          .setParameter("numInscripcion", numInscripcion).uniqueResult();
+      monto = sesion.createNativeQuery(
+              "SELECT * FROM sp_fa_calculo_interes_moratorio_incluido_suministro(:numInscripcion)", BigDecimal.class)
+          .setParameter("numInscripcion", numInscripcion)
+          .uniqueResult();
     } catch (RuntimeException e) {
       verlog.warn("montoInteresMoratorioIncluidoSuministro-------->" + e.getMessage());
       throw e;
@@ -2733,6 +2746,7 @@ public class AdministrarSuministroDAO implements AdministrarSuministroDAOLocal {
               TbSuministroTitular.class)
           .setParameter("numInscripcion", numInscripcion).setParameter("habilitado", Boolean.TRUE)
           .list();
+      
       if (listTSuministroTitular == null && listTSuministroTitular.isEmpty()) {
         throw new ExceptionComercial("EL SUMINISTRO NO TIENE TITULAR HABILITADO");
       }

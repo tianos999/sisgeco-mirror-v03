@@ -1245,14 +1245,8 @@ function verificarDatosFactibilidadRF_Cat(){
             }
         }
         
-        //        if($("#hddTipoFactibilidad").val()!="0"){
-        //            if($("#chkResFactibilidadAgua").is(":checked")||$("#chkResFactibilidadDesague").is(":checked")){
-        //                
-        //            }
-        //        }
-                
-        //        validar datos tecnicos
-        //Validamos los diametros v�lidos
+        //validar datos tecnicos
+        //Validamos los diametros validos
         mensaje='';
         if (($("#chkResFactibilidadAgua").is(":checked")) || ($("#chkResFactibilidadDesague").is(":checked"))) {
             if ($("#chkResFactibilidadAgua").is(":checked")) {
@@ -1396,14 +1390,14 @@ function verificarDatosFactibilidadRF_Cat(){
                 return;
             }
         }
-                                     
+        
         
         mensaje='';
         if($("#hddTipoFactibilidad").val()!=="0"){
             if(($("#chkResFactibilidadAgua").is(":checked")||$("#chkResFactibilidadDesague").is(":checked")) && !esConexionMasiva){
                 //validar que tipo de pavimento de agua y/o desague sea autoexcluyente
 //                 
-//                SE QUIT� ESTA VALIDACI�N PORQUE SI DEBE PERMITIR INGRESAR MAS DE UN TIPO DE PAVIMENTO
+//                SE QUITO ESTA VALIDACION PORQUE SI DEBE PERMITIR INGRESAR MAS DE UN TIPO DE PAVIMENTO
 //                var contAgua=0,contDesague=0;
 //                $('#tablaTipoPavimentoRF_Cat tbody tr').each(function(index){
 //                    var textoAgua=$(this).find('td').eq(1).find('input').val();

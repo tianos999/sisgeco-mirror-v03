@@ -638,17 +638,8 @@ function verificarDatosRRDP_Mac(){
         setMensaje("#mensajeRRDP_Mac", "CAMPOS FALTANTES: "+salida, 3);
         return;
     }
-    //if($("#rdoRelativoFactu_RRI").is(":checked")){
-    //SE COMENTA PORQUE SE ASUME QUE NO HABR�N RECIBOS.
-//    if($("#txtIdTipoProblema_RRDPI_Mac").val() === TIPO_PROBLEMA_RECLAMO.COMERCIAL_RF){
-//        var tieneSeleccionados = tieneElementosSeleccRRDP_Mac();
-//        if(tieneSeleccionados == false){
-//            setMensaje("#mensajeRRDP_Mac", "DEBE SELECCIONAR AL MENOS UN RECIBO DE LA TABLA", 3);
-//            return;
-//        }
-//    }
     
-    var dataList=$(tablaPruebasRRDP_Mac).getGridParam('data');    
+    var dataList=$(tablaPruebasRRDP_Mac).getGridParam('data');
     if(dataList.length===0){
         setMensaje("#mensajeRRDP_Mac", "DEBE INGRESAR AL MENOS UNA PRUEBA", 3);
         $("#tabsRRDP_Mac").tabs({

@@ -301,13 +301,7 @@ function asignaEventosMIIE_Mac() {
         
 }
 function buscarInspeccionInternaExternaMIIE_Mac() {
-    var tipoBusqueda = 1;//Siempre será inspección por reclamo
-    /*if($("#rdBusquedaXNumReclamoMIIE_Mac").is(":checked")){
-     tipoBusqueda = 1;
-     }*/
-    /*if($("#rdBusquedaXNumReconsideracionMIIE_Mac").is(":checked")){
-     tipoBusqueda = 2;
-     }*/
+    var tipoBusqueda = 1;//Siempre sera inspeccion por reclamo
     var data = {
         tipoBusqueda: tipoBusqueda,
         numDocumento: $("#txtNroDocumentoMIIE_Mac").val()
@@ -522,7 +516,7 @@ function camposDatosInspeccionInternaMIIE_Mac() {
         return false;
     }
 
-    //Si no hay inspección que no sean obligatorios estos campos
+    //Si no hay inspeccion que no sean obligatorios estos campos
     if ($("#chkFlagInsIntMAII_Mac").is(":checked")) {        
         if($("#chkMedidorMAII_Mac").is(":checked")){            
             var campos = [

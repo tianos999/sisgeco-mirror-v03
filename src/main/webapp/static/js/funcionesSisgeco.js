@@ -457,7 +457,7 @@ function obtenerDataAC(idComponente) {
  *Y UN VALOR A BUSCAR EN LA LISTA DEL AUTOCOMPLETE
  *SI AHY OCURRENCIAS EN LA LISTA SE ASIGNA AUTOMATICAMENTE AL AUTOCOMPLETE Y
  *AL TEXT DEPENDIENTE SE ASIGNA LA DESCRIPCION CORRESPONDIENTE
- *flagDesc (true) SI LA B�SQUEDA DEL VALOR ES LA DESCRIPCI�N DEL OBJETO TIPO
+ *flagDesc (true) SI LA busqueda DEL VALOR ES LA DESCRIPCION DEL OBJETO TIPO
  */
 function asignarDescripcionAutocompletablePorId(idComponente, id) {
   var desc = null;
@@ -1664,7 +1664,7 @@ function isMontoValidoPagoChequeTransferencia(montoPago) {
 }
 
 /*
- *ID ACTUAL ES EL N�MERO DE DOCUMENTO, ID SIGUIENTE ES EL SIGUIENTE CAMPO DONDE VA A QUEDAR EL FOCO
+ *ID ACTUAL ES EL NUMERO DE DOCUMENTO, ID SIGUIENTE ES EL SIGUIENTE CAMPO DONDE VA A QUEDAR EL FOCO
  *idTipo es el CAMPO QUE ME DICE QUE TIPO DE DOCUMENTO HA ELEGIDO SEA DNI, RUC, CARNET EXTRANJERIA U OTRO
  *funcionError recibe un mensaje que puede manejarse idMensajeError devuelve la funcion
  *funcionExito funcion que devuelve el tipo de documento y el numero de documento para que la funcion se dispare y poder manejarla
@@ -2016,7 +2016,7 @@ function tamanioTipoDocCliente(idTipoDocu) {
       tam = 11;
       break;
     case "3":
-      tam = 9;//SEG�N MIGRACIONES
+      tam = 9;//SEGUN MIGRACIONES
       break;
     case "4":
       tam = 12;
@@ -3369,12 +3369,12 @@ function crearDiagSelSum(tipoDialogo, comp) {
 //BUSQUEDAS AVANZADAS.
 
 /**
- *@description Muestra una ventana para b�squeda y selecci�n de un n�mero de inscripci�n.
+ *@description Muestra una ventana para busqueda y seleccion de un NUMERO de inscripcion.
  *@param comp con atributos:
  **<ul>
- *<li><strong>input</strong>:(not null) "#" Identificador de la caja de texto donde se pondr� el n�mero de inscripci�n</li>
- *<li><strong>btn</strong>:(nullable) "#" Identificador del bot�n, que una vez escogido el suministro se lanzar� el evento click</li>
- *<li><strong>next</strong>:(nullable) "#" Identificador de un componente al cual se quiera pasar el foco luego de la selecci�n</li>
+ *<li><strong>input</strong>:(not null) "#" Identificador de la caja de texto donde se pondra el NUMERO de inscripcion</li>
+ *<li><strong>btn</strong>:(nullable) "#" Identificador del boton, que una vez escogido el suministro se lanzara el evento click</li>
+ *<li><strong>next</strong>:(nullable) "#" Identificador de un componente al cual se quiera pasar el foco luego de la seleccion</li>
  *</ul>
  **/
 function buscaEscogeComprobantePago(comp) {
@@ -3962,12 +3962,12 @@ function getValToRequest(item) {
 function asignarTAM_SegunCategoria(listCategorias, TAM) {
   var V_TAM_CONSIDERAR = TAM;
   for (var i in listCategorias) {
-    switch (listCategorias[i].id) { // SI TIENE AL MENOS UNA UNIDAD DE USO DE CLASE RESIDENCIAL, YA NO SE LE COBRAR� INTER�S
+    switch (listCategorias[i].id) { // SI TIENE AL MENOS UNA UNIDAD DE USO DE CLASE RESIDENCIAL, YA NO SE LE COBRARA INTERES
       case CATEGORIA.DOMESTICA_1:
       case CATEGORIA.DOMESTICA_2:
       case CATEGORIA.SOCIAL:
-        V_TAM_CONSIDERAR = "0.00"; // SI DISPUSO DEJAR AFECTO A INTER�S A TODAS LAS CATEGOR�AS SEG�N DOCUMENTO DE GERENCIA COMERCIAL
-        /*SE ELIMINAN INTER�S POR DISPOSICI�N DE DIRECTORIO A PARTIR DEL 3 JULIO DEL 2019 hasta el 31 de julio 2019*/
+        V_TAM_CONSIDERAR = "0.00"; // SI DISPUSO DEJAR AFECTO A INTERES A TODAS LAS CATEGORIAS SEGUN DOCUMENTO DE GERENCIA COMERCIAL
+        /*SE ELIMINAN INTERES POR DISPOSICION DE DIRECTORIO A PARTIR DEL 3 JULIO DEL 2019 hasta el 31 de julio 2019*/
         break;
     }
   }

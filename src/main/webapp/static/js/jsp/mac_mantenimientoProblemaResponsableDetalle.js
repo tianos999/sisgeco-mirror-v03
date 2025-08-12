@@ -95,7 +95,7 @@ function buscarDniUsuarioMantRespD_Mac() {
             adcoui("#btnBuscarUsuarioMRP_Mac", false);
             setMensaje("#mensajeMRP_Mac", "BUSCANDO RESPONSABLE CON DNI N\BA " + dni, 1);
         }, function (datar) {//success
-            ejecutarSuccessDefault(datar, function (msg, data) {//Éxito
+            ejecutarSuccessDefault(datar, function (msg, data) {//exito
                 var dataUsuario = JSON.parse(data);
                 setMensaje("#mensajeMRP_Mac", "USUARIO ENCONTRADO DNI N\xBA " + dni, 1);
                 adco("#txtDniMRP_Mac", false);
@@ -142,7 +142,7 @@ function verificarDatosMantRespD_Mac() {
     var campos = [];
     campos.push({
         id: "#txtNumProblemaMRP_Mac",
-        descripcion: "N°_PROBLEMA"
+        descripcion: "NO_PROBLEMA"
     }, {
         id: "#txtDniMRP_Mac",
         descripcion: "DNI"

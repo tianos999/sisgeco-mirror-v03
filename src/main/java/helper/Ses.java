@@ -1,11 +1,22 @@
 package helper;
 
+import java.math.BigDecimal;
 import java.math.BigInteger;
 import org.hibernate.Session;
 import org.hibernate.Transaction;
 
 public class Ses {
 
+  public static BigDecimal rowBigDec(Object row, int index) {
+    if (row instanceof Object[]) {
+      Object[] rowArray = (Object[]) row;
+      if (index >= 0 && index < rowArray.length && rowArray[index] instanceof BigDecimal) {
+        return (BigDecimal) rowArray[index];
+      }
+    }
+    return null;
+  }
+  
   public static BigInteger rowBigInt(Object row, int index) {
     if (row instanceof Object[]) {
       Object[] rowArray = (Object[]) row;

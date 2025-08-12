@@ -1055,7 +1055,7 @@ function habilitarComponentesTieneMedidorRFC_Cat(modo) {
 function hayCamposObligatoriosVaciosRFC_Cat() {
     setMensaje("#mensajeRFC_Cat", "", MSG.INFO2);
     var tabSel = $("#tabsFichaCatastralRFC_Cat").tabs("option", "selected");
-    /*Datos Identificaci�n*/
+    /*Datos Identificacion*/
     $("#tabsFichaCatastralRFC_Cat").tabs("select", 0);
     if (!fichaConSuministroRFC_Cat) {
         var componentes = [
@@ -1111,7 +1111,7 @@ function hayCamposObligatoriosVaciosRFC_Cat() {
         setMensaje("#mensajeRFC_Cat", "CAMPOS FALTANTES EN DATOS CLIENTE: " + mensaje, MSG.FRACASO);
         return true;
     }
-    /*Datos Direcci�n Predio*/
+    /*Datos Direccion Predio*/
     $("#tabsFichaCatastralRFC_Cat").tabs("select", 2);
     componentes = [
         {
@@ -1245,7 +1245,7 @@ function hayCamposObligatoriosVaciosRFC_Cat() {
         }
     }
 
-    /*Datos Conexi�n Agua*/
+    /*Datos Conexion Agua*/
     $("#tabsFichaCatastralRFC_Cat").tabs("select", 7);
     componentes = [
         {
@@ -1295,7 +1295,7 @@ function hayCamposObligatoriosVaciosRFC_Cat() {
         setMensaje("#mensajeRFC_Cat", "CAMPOS FALTANTES EN CONEXI\xD3N DE AGUA: " + mensaje, MSG.FRACASO);
         return true;
     }
-    /*Datos Conexi�n Desag�e*/
+    /*Datos Conexion Desague*/
     $("#tabsFichaCatastralRFC_Cat").tabs("select", 8);
     componentes = [
         {

@@ -109,7 +109,7 @@ function buscarSuministrosPorCodMedastral(){
 
         {
             id:"#txtAnioFinCSCL_Med" , 
-            descripcion : "AÑO _FIN"
+            descripcion : "AÃ‘O _FIN"
         },
 
         {

@@ -135,15 +135,13 @@ function crearTablaSolicitudImpugnacionSI_Mac() {
         sortname: 'numSolicitud',
         caption: "SOLICITUD DE IMPUGNACIONS",
         loadComplete: function(){
-            //USAMOS UN ID ESPECIFICO Y NO EL QUE VIENE POR DEFECTO CON EL MULTISELEC PARA PODER OBETENR UNA EDICIÓN AL HACER GETGRIDPARAM
+            //USAMOS UN ID ESPECIFICO Y NO EL QUE VIENE POR DEFECTO CON EL MULTISELEC PARA PODER OBETENR UNA EDICION AL HACER GETGRIDPARAM
             //AL USAR UN ID ESPECIFICO SE VA A CAMBIAR LA FORMA DE SELECCIONAR POR POR PAGINAS
             $("#cb_"+($("#tbSolicitudImpugnacionSI_Mac")[0].id)).attr('checked', $("#hddSelectionAllSI_Mac").val() === "true");
             var listaDetalle = $("#tbSolicitudImpugnacionSI_Mac").jqGrid("getGridParam","data"); //TODOS LOS DATAOS QUE SE CARGARON EN LA TABLA            
-            //POR ESTE MÉTODO SE RECORREN TODAS LAS FILAS PARA SETEAR SI LA FILA ESTA SELCCIONADA Y HABILITADA (PERO AL USAR BUSCAR POR COLUMNA LAS FILAS DESHABILITADAS SE ACTIVAN)
-//            var filas = $("#tbSolicitudImpugnacionSI_Mac").jqGrid("getGridParam","records"); // NUMERO DE FILAS TOTALES POR TABLA            
-//            for (var i=0; i < filas; i++) { if(listaDetalle[i].flagSeleccionado) $("#tbSolicitudImpugnacionSI_Mac").jqGrid('setSelection',i+1, true); if(!listaDetalle[i].flagHabilitado) $("#jqg_tbSolicitudImpugnacionSI_Mac_"+(i+1)).attr('disabled', true); }
-            //MEJORADO: POR ESTE MÉTODO SOLO SE RECORRE LAS FILAS DE LA PAGINA ACTUAL PARA SETEAR SI LA FILA ESTA SELCCIONADA Y HABILITADA (AL USAR BUSCAR POR COLUMNA LAS FILAS DESHABILITADAS NO SE ACTIVAN)
-            var ids = $("#tbSolicitudImpugnacionSI_Mac").jqGrid('getDataIDs'); // OBTIENE LOS ID DE LAS FILAS DE LA TABLA (ID ASIGANDO POR JQUER, Y COINCIDE CON EL ID QUE SE ASIGNÓ EN data[i].id)                        
+            //POR ESTE  SE RECORREN TODAS LAS FILAS PARA SETEAR SI LA FILA ESTA SELCCIONADA Y HABILITADA (PERO AL USAR BUSCAR POR COLUMNA LAS FILAS DESHABILITADAS SE ACTIVAN)            
+            //MEJORADO: POR ESTE METODO SOLO SE RECORRE LAS FILAS DE LA PAGINA ACTUAL PARA SETEAR SI LA FILA ESTA SELCCIONADA Y HABILITADA (AL USAR BUSCAR POR COLUMNA LAS FILAS DESHABILITADAS NO SE ACTIVAN)
+            var ids = $("#tbSolicitudImpugnacionSI_Mac").jqGrid('getDataIDs'); // OBTIENE LOS ID DE LAS FILAS DE LA TABLA (ID ASIGANDO POR JQUER, Y COINCIDE CON EL ID QUE SE ASIGNRO EN data[i].id)                        
             for (var i=0; i < ids.length; i++) {                
                 //console.log("i: " + i + "| ids["+i+"]: " + ids[i] + "| listaDetalle[" + Number(ids[i]-1) + "].flagSeleccionado: " + listaDetalle[ids[i]-1].flagSeleccionado + "| listaDetalle[" + Number(ids[i]-1) + "].flagHabilitado: " + listaDetalle[ids[i]-1].flagHabilitado);                
                 // INDICE EN listaDetalle[] PARA UNA FILA SERA IGUAL AL ID EN ID[] - 1.
@@ -153,7 +151,7 @@ function crearTablaSolicitudImpugnacionSI_Mac() {
         },
         onSelectRow: function (id, status) {            
             //console.log("onSelectRow: " + " - id: " + id + " - status: " + status + " - lastSel: " + lastSel);
-            jQuery("#tbSolicitudImpugnacionSI_Mac").editRow(id, true);// CADA VEZ QUE SELECCIONEMOS LA FILA SE HARÁ EDITABLE
+            jQuery("#tbSolicitudImpugnacionSI_Mac").editRow(id, true);// CADA VEZ QUE SELECCIONEMOS LA FILA SE HARA EDITABLE
             if (id && id !== lastSel) jQuery("#tbSolicitudImpugnacionSI_Mac").saveRow(lastSel, true, 'clientArray');                
             lastSel = id;
             seleccionaDeseleccionaFilaTablaSI_Mac(id, status);

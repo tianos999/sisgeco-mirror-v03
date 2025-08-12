@@ -137,7 +137,7 @@ function confirmarParametrosAER_MAC() {
         numReclamo: $("#txtHNidCorrReclamoAER_MAC").val(),
         motivo: esn($("#txtMotivoAER_MAC").val())
     }, function () {
-        setMensaje("#mensajeAER_MAC", "AUTORIZANDO LA ELIMINACIÓN DEL RECLAMO", 1);
+        setMensaje("#mensajeAER_MAC", "AUTORIZANDO LA ELIMINACION DEL RECLAMO", 1);
         adcoui("#btnBuscarAER_MAC", false);
         adcoui("#btnAutorizarAER_MAC", false);
     }, function (datar) {

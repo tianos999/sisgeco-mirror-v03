@@ -272,7 +272,7 @@ function cargarTablaManzanasBySectorComercial(otherTabla){
 }
 function mostrarDetalleManzanaSeleccionada(idManzanaAux){
     var listaManzanas = $("#listManzanaProviDistrito").getGridParam('data');
-    var sumiDepe;// = jQuery("#listManzanaProviDistrito").getRowData(fila);// la función getRowData se ve afectada cuando se filtra por búsqueda.
+    var sumiDepe;// = jQuery("#listManzanaProviDistrito").getRowData(fila);// la funcion getRowData se ve afectada cuando se filtra por busqueda.
     for(var i=0;i<=listaManzanas.length;i++){
         if(idManzanaAux == listaManzanas[i].idManzanaAux){
             sumiDepe= listaManzanas[i];

@@ -58,7 +58,7 @@ function crearTablaTiposMTRP_Mac(){
         rowNum: 50,
         rowList: [10,30,50,70],  
        
-        colNames:['Id1','Id','Id Clase','Id Tipo','Problema','Reclamo','Nec. Ins.','Req. N° Insc.','Descripcion','Abreviatura','Id SubTipo'],
+        colNames:['Id1','Id','Id Clase','Id Tipo','Problema','Reclamo','Nec. Ins.','Req. Nro Insc.','Descripcion','Abreviatura','Id SubTipo'],
         colModel:[
         {
             name:'id1',

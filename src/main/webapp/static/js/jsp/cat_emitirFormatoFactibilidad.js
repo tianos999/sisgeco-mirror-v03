@@ -188,7 +188,7 @@ function activarComponenteReclamoEFF_Cat(b){
 
 function buscarReclamoEFF_Cat() {
     
-    var url = "buscarDocumentoParaRegistrarSuministro.htm"; // UTILIZA EL MISMO MÉTODO PARA REGISTAR SUMINISTRO POR RECLAMO
+    var url = "buscarDocumentoParaRegistrarSuministro.htm"; // UTILIZA EL MISMO METODO PARA REGISTAR SUMINISTRO POR RECLAMO
     var tipoDocumentoReclamo = -1;
     if ($("#rdBuscarNumeroReclamoEFF_Cat").is(":checked")) {
         tipoDocumentoReclamo = 1;

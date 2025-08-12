@@ -43,7 +43,7 @@ var tablaScotiabankOtraRDSB_Con = [];
 var tablaRecibosScotiabankOtraDia_RDSB_Con = [];
 var tablaRecibosScotiabankOtraNoche_RDSB_Con = [];
 
-//funcion que se ejecutar al dar clic en cada pesta�a
+//funcion que se ejecutar al dar clic en cada pestana
 function cargarSeleccionPestanaRDSB_Con(idPestana) {
     $("#formularioEdicionMontosRDSB_Con").hide();
     $("#btnGuardarMontoScotiabankRDSB_Con").hide();
@@ -238,7 +238,7 @@ function limpiarCamposMontosRDSB_Con() {
     $("#txtDescGrupoRecaudadorRDSB_Con").val("");
 }
 
-//Para tabla primera pesta�a
+//Para tabla primera pestana
 function crearTablaScotiabankRDSB_Con(idTabla) {
     $("#" + idTabla).jqGrid({
         datatype: 'local',
@@ -330,7 +330,7 @@ function crearTablaScotiabankRDSB_Con(idTabla) {
     });
 }
 
-// Para primera tabla segunda pesta�a
+// Para primera tabla segunda pestana
 function crearTablaScotiabankOtraRDSB_Con(idTabla) {
     $("#" + idTabla).jqGrid({
         datatype: 'local',
@@ -415,7 +415,7 @@ function crearTablaScotiabankOtraRDSB_Con(idTabla) {
     });
 }
 
-//Para segunda tabla segunda pesta�a
+//Para segunda tabla segunda pestana
 function crearTablaScotiabankOtra_DiaRDSB_Con(idTabla) {
     $("#" + idTabla).jqGrid({
         datatype: 'local',
@@ -497,7 +497,7 @@ function crearTablaScotiabankOtra_DiaRDSB_Con(idTabla) {
     $.addFuncBuscar("#" + idTabla);
 }
 
-// Para tercera tabla segunda pesta�a
+// Para tercera tabla segunda pestana
 function crearTablaScotiabankOtra_NocheRDSB_Con(idTabla) {
     $("#" + idTabla).jqGrid({
         datatype: 'local',

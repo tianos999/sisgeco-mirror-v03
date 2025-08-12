@@ -221,7 +221,7 @@ function verificarDatosSP_Mac(){
         if($("#hddTipoFactibilidad").val()!=="0"){
             if(($("#chkResFactibilidadAgua").is(":checked")||$("#chkResFactibilidadDesague").is(":checked")) && !esConexionMasiva){
                 //validar que tipo de pavimento de agua y/o desague sea autoexcluyente
-                /* SE QUITÓ ESTA VALIDACIÓN PORQUE SI DEBE PERMITIR INGRESAR MAS DE UN TIPO DE PAVIMENTO
+                /* SE QUITO ESTA VALIDACION PORQUE SI DEBE PERMITIR INGRESAR MAS DE UN TIPO DE PAVIMENTO
                 var contAgua=0,contDesague=0;
                 $('#tablaTipoPavimentoRF_Cat tbody tr').each(function(index){
                     var textoAgua=$(this).find('td').eq(1).find('input').val();

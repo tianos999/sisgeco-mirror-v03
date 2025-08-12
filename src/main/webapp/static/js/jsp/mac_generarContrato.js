@@ -262,7 +262,7 @@ function asignarEventosGC_Mac(){
             if($("#txtIdFormaPagoGC_Mac").val()==2){
                 var monto = $("#id_montoGC_Mac").val();
                 var plazo = $("#id_plazoGC_Mac").val();
-                var inicial = parseFloat((monto - plazo).toFixed(2));// toFixed(?) redondea al número de decimales requerido
+                var inicial = parseFloat((monto - plazo).toFixed(2));// toFixed(?) redondea al NUMERO de decimales requerido
                 var nroCuotas = $("#nro_coutasGC_Mac").val();
                 //                var montoInicialMinimo = parseFloat((monto*minCuotaIniConvenioFactibilidadResidencial).toFixed(2));
                 //                if(inicial<montoInicialMinimo){

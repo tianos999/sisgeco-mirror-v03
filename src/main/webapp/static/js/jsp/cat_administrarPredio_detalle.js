@@ -192,7 +192,7 @@ function inicializar_cat_administrarPredio_detalle(listaTipoPropiedadPredio, lis
 
     $("#btnGuardarAPD_Cat").click(function () {
         var ixPestaniaSelec = $("#tabs_APD_Cat").tabs('option', 'selected');
-        /*EVALUAR COMPONENTES PESTAÑA DATOS DEL PREDIO*/
+        /*EVALUAR COMPONENTES PESTANA DATOS DEL PREDIO*/
         var compDatosPredio_APD_Cat = [
             {
                 id: "#txtIdEstadoPredioAPD_Cat",
@@ -222,7 +222,7 @@ function inicializar_cat_administrarPredio_detalle(listaTipoPropiedadPredio, lis
             return;
         }  
         $("#tabs_APD_Cat").tabs({selected: ixPestaniaSelec});
-        /*EVALUAR COMPONENTES PESTAÑA DIRECCION DEL PREDIO*/
+        /*EVALUAR COMPONENTES PESTANA DIRECCION DEL PREDIO*/
         var compDireccionPredio_APD_Cat = [
             {
                 id: "#txtIdProvinciaDirAPD_Cat",
@@ -253,7 +253,7 @@ function inicializar_cat_administrarPredio_detalle(listaTipoPropiedadPredio, lis
             return;
         }
         $("#tabs_APD_Cat").tabs({selected: ixPestaniaSelec});
-        /*EVALUAR COMPONENTES PESTAÑA TITULAR DEL PREDIO*/
+        /*EVALUAR COMPONENTES PESTANA TITULAR DEL PREDIO*/
         var compPredio_APD_Cat = [];
         if ($("#chkAceptaCambioAPT_Cat").is(":checked")) {
             if ($.trim($("#txtIdTipoDocAPT_Cat").val()) == "2") {

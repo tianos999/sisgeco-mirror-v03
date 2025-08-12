@@ -137,6 +137,7 @@ import helper.Ses;
 import helper.Utiles_Convert_Entidad_TO;
 import helperWeb.HelperCadenas;
 import helperWeb.NombreTabla;
+import jakarta.persistence.NoResultException;
 import java.math.BigDecimal;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
@@ -156,7 +157,6 @@ import medicion.dao.AdministrarPadronLecturasDAOLocal;
 import net.sf.json.JSONArray;
 import net.sf.json.JSONObject;
 import net.sf.json.JSONSerializer;
-import org.apache.commons.lang3.StringUtils;
 import org.hibernate.Session;
 import org.hibernate.Transaction;
 import org.slf4j.Logger;
@@ -238,7 +238,6 @@ import to.TO_PredioBeanBinding;
 import to.TO_PredioDireccion;
 import to.TO_PromedioSuministro;
 import to.TO_Provincia;
-import to.TO_Respuesta;
 import to.TO_SecuenciarSuministro_x_Grupo;
 import to.TO_SuministroCiclos;
 import to.TO_SuministroCorte;
@@ -492,6 +491,7 @@ public class BussinessSuministro implements BussinessSuministroLocal {
       throws RuntimeException {
     Session sesion = null;
     RespuestaRegistrarSuministro registrarSuministro = null;
+    
     try {
       TbPredio tbPredio;
       TbCliente tbCliente;
@@ -657,13 +657,7 @@ public class BussinessSuministro implements BussinessSuministroLocal {
       tbSolicitudServicio.setIdAreaInicialT(Parametro.IdArea_CATASTRO_COMERCIAL.getVal());
       tbSolicitudServicio.setFechaSeguimientoUlt(Calendar.getInstance().getTime());
       tbSolicitudServicio
-          .setIdEstadoAtencionT(Parametro.IdEstadoAtencionSolicitudT_RECEPCIONADO.toString()); // NO
-                                                                                               // ATENDIDO
-                                                                                               // por
-                                                                                               // lo
-                                                                                               // dicho
-                                                                                               // por
-                                                                                               // martin
+          .setIdEstadoAtencionT(Parametro.IdEstadoAtencionSolicitudT_RECEPCIONADO.toString()); // NO ATENDIDO por lo dicho por martin
     }
 
     return tbSolicitudServicio;
@@ -840,14 +834,17 @@ public class BussinessSuministro implements BussinessSuministroLocal {
     Integer numContrato = objetoRSUF.getNumContrato();
     TbContratoSuministro contrato =
         this.administrarContratoDAOLocal.buscarContrato(sesion, numContrato);
+    
     if (contrato == null) {
       throw new ExceptionAdministrarSuministro("NO EXISTE NUM. DE CONTRATO " + numContrato);
     }
+    
     if (administrarSuministroDAOLocal.buscarSuministroxNumContrato(sesion,
         contrato.getIdCorrNumContrato())) {
       throw new ExceptionAdministrarSuministro(
           "YA EXISTE UN SUMINISTRO ASIGNADO CON ESE NUM. DE CONTRATO");
     }
+    
     List<TbUnidadUsoCliente> list = objetoRSUF.getUnidadUsoClientes();
     if (list == null || list.isEmpty()) {
       throw new ExceptionAdministrarSuministro("LISTA DE UNIDADES ESTÁ VACÍA");
@@ -1027,13 +1024,7 @@ public class BussinessSuministro implements BussinessSuministroLocal {
         tbSolicitudServicio.setIdAreaInicialT(Parametro.IdArea_CATASTRO_COMERCIAL.getVal());
         tbSolicitudServicio.setFechaSeguimientoUlt(Calendar.getInstance().getTime());
         tbSolicitudServicio
-            .setIdEstadoAtencionT(Parametro.IdEstadoAtencionSolicitudT_RECEPCIONADO.toString()); // NO
-                                                                                                 // ATENDIDO
-                                                                                                 // por
-                                                                                                 // lo
-                                                                                                 // dicho
-                                                                                                 // por
-                                                                                                 // martin
+            .setIdEstadoAtencionT(Parametro.IdEstadoAtencionSolicitudT_RECEPCIONADO.toString()); // NO ATENDIDO por lo dicho por martin
       }
       cad = administrarSuministroDAOLocal.guardarSuministro(sesion,
           objetoRegistrarSuministro.getTbSuministro(),
@@ -1088,8 +1079,7 @@ public class BussinessSuministro implements BussinessSuministroLocal {
         select * 
         from f_secuenciar_reparto(
         :idCorrRutaReparto, :numInscripcion, 
-        :numSecuenciaReparto, :observacionRutaReparto
-        )""";
+        :numSecuenciaReparto, :observacionRutaReparto)""";
 
     boolean valor =
         s.createNamedQuery(sql, Boolean.class).setParameter("idCorrRutaReparto", idCorrRutaReparto)
@@ -1167,8 +1157,7 @@ public class BussinessSuministro implements BussinessSuministroLocal {
        from sp_cat_secuenciar_reparto_automatico(
        :idCorrRutaReparto, 
        :numInscripcion, 
-       :observacionRutaReparto
-       )""";
+       :observacionRutaReparto)""";
 
     Integer numSecuenciaAsignada =
         s.createNamedQuery(sql, Integer.class).setParameter("idCorrRutaReparto", idCorrRutaReparto)
@@ -1205,8 +1194,7 @@ public class BussinessSuministro implements BussinessSuministroLocal {
        from sp_cat_secuenciar_lectura_automatico(
        :idCorrRutaLectura, 
        :numInscripcion, 
-       :observacionLectura
-       )""";
+       :observacionLectura)""";
 
     Integer numSecuenciaAsignada = s.createNamedQuery(sql, Integer.class)
         .setParameter("idCorrRutaLectura", idCorrRutaLectura)
@@ -1348,11 +1336,8 @@ public class BussinessSuministro implements BussinessSuministroLocal {
     tbSuministro.setNumInscripcionPadre(to_datosGuardarSuministro.getNumInscripcionPadre());
     tbSuministro.setTbContratoSuministro(tbContratoSuministro);
     tbSuministro.setIdTipoServicioT(tbContratoSuministro.getIdTipoServicioT().trim());
-    System.out.println("*****" + suministroPadre);
-    System.out.println("*******" + suministroPadre.getTbCiclo());
-    tbSuministro.setTbCiclo(suministroPadre.getTbCiclo());// new TbCiclo(new TbCicloPK(1,
-                                                          // tbPredio.getTbManzana().getTbManzanaPK().getIdProvincia(),
-                                                          // tbPredio.getTbManzana().getTbManzanaPK().getIdDistrito())));
+    tbSuministro.setTbCiclo(suministroPadre.getTbCiclo());
+    
     Long idEstablecimiento =
         this.administrarSolicitudesDAOLocal.buscarEstablecimientoByIdContratoSuministro(s,
             Long.parseLong(to_datosGuardarSuministro.getNumContrato().toString()));
@@ -1526,10 +1511,8 @@ public class BussinessSuministro implements BussinessSuministroLocal {
       JSONArray arrayUnidUso, TbPredio tbPredio, TbCliente tbCliente) throws Exception {
     List<TO_TableBeanBinding_UnidadUso> ListTOUnidadUso =
         new ArrayList<TO_TableBeanBinding_UnidadUso>();
+        
     if (arrayUnidUso != null) {
-      int cantProrrateoNoManual = 0;
-      double sumProrrateoManual = 0;
-      double prorrateo;
       
       for (int i = 0; i < arrayUnidUso.size(); i++) {
         TO_TableBeanBinding_UnidadUso TOUnidadUso = new TO_TableBeanBinding_UnidadUso();
@@ -2033,6 +2016,7 @@ public class BussinessSuministro implements BussinessSuministroLocal {
       throws NullPointerException, IllegalArgumentException {
     int tipoSuministro =
         Integer.parseInt(objetoRegistrarSuministro.getTbSuministro().getIdTipoSuministroT());
+    
     if (objetoRegistrarSuministro == null) {
       throw new NullPointerException("EXCEPCI&Oacute;N: OBJETO REGISTRAR SUMINISTRO ES NULO");
     }
@@ -9074,20 +9058,27 @@ public class BussinessSuministro implements BussinessSuministroLocal {
   @Override
   public void registrarSuministroSubsidiado(TbSuministroSubsidiado tbSuministroSubsidiado,
       Boolean isUpdate) throws Exception {
+    
     Session s = null;
+    Transaction tx = null;
+    
     try {
       s = Sesion.getSesionComercial();
+      tx = Ses.beginTransaction(s);
+      
       if (isUpdate) {
         s.merge(tbSuministroSubsidiado);
       } else {
         s.persist(tbSuministroSubsidiado);
       }
       s.flush();
-      TbSuministro tbSuministro = s
-          .createQuery("FROM TbSuministro s WHERE s.numInscripcion = :numInscripcion",
-              TbSuministro.class)
-          .setParameter("numInscripcion",
-              tbSuministroSubsidiado.getTbSuministro().getNumInscripcion())
+      
+      String hql = """
+        FROM TbSuministro s 
+        WHERE s.numInscripcion = :numInscripcion""";
+      
+      TbSuministro tbSuministro = s.createQuery(hql, TbSuministro.class)
+          .setParameter("numInscripcion", tbSuministroSubsidiado.getTbSuministro().getNumInscripcion())
           .uniqueResult();
 
       if (tbSuministro != null) {
@@ -9095,8 +9086,13 @@ public class BussinessSuministro implements BussinessSuministroLocal {
         s.merge(tbSuministro);
         s.flush();
       }
+      
+      tx.commit();
       // agregar comportamiento comercial
     } catch (Exception e) {
+      if (tx != null) {
+        tx.rollback();
+      }
       throw e;
     } finally {
       Sesion.cerrarSession(s);
@@ -9143,6 +9139,7 @@ public class BussinessSuministro implements BussinessSuministroLocal {
               TbSuministroSubsidiado.class)
           .setParameter("idCorr", toSuministroSubsidiado.getIdCorrSuministroSubsidiado())
           .uniqueResult();
+      
       tbSS.setSubsidioVigente(false);
       tbSS.setFechaBajaSubsidio(toSuministroSubsidiado.getFechaBajaSubsidio());
       tbSS.setIdUsuarioRegistroBaja(toSuministroSubsidiado.getIdUsuarioRegistroBaja());
@@ -9170,10 +9167,13 @@ public class BussinessSuministro implements BussinessSuministroLocal {
       Long numInscripcion, Integer idProvincia, Integer idDistrito, Integer idCategoria,
       String idEstadoDesague, String codCiiu, Integer consumoMin, Integer consumoMax,
       String direccion) throws Exception {
-    List<TO_UsuarioPotencialUnd> listaUsuarioPotencialesUnd = null;
+    
+    List<TO_UsuarioPotencialUnd> out = new ArrayList<TO_UsuarioPotencialUnd>();
     Session s = null;
+    
     try {
       s = Sesion.getSesionComercial();
+      
       if (tipoBusqueda == 1) {
         TbSuministro tbSuministro =
             administrarSuministroDAOLocal.buscarSuministro(s, numInscripcion);
@@ -9181,6 +9181,7 @@ public class BussinessSuministro implements BussinessSuministroLocal {
           throw new ExceptionAdministrarSuministro("SUMINISTRO NO EXISTE");
         }
       }
+      
       idProvincia = ((idProvincia != null) ? idProvincia : -1);
       idDistrito = ((idDistrito != null) ? idDistrito : -1);
       idCategoria = ((idCategoria != null) ? idCategoria : -1);
@@ -9189,11 +9190,6 @@ public class BussinessSuministro implements BussinessSuministroLocal {
       consumoMin = ((consumoMin != null) ? consumoMin : -1);
       consumoMax = ((consumoMax != null) ? consumoMax : -1);
       numInscripcion = ((numInscripcion != null) ? numInscripcion : -1);
-
-      System.out.println("...............-----idProvincia=" + idProvincia + "   idDistrito="
-          + idDistrito + "   codCiiu=" + codCiiu + "     idEstadoDesague=" + idEstadoDesague
-          + "    consumoMi=" + consumoMin + "     consumoMax=" + consumoMax
-          + "       numInscripcion=" + numInscripcion);
 
       String sql = """
           SELECT * FROM sp_vma_suministros_seleccion_potenciales_und(
@@ -9206,25 +9202,60 @@ public class BussinessSuministro implements BussinessSuministroLocal {
           	:consumoMin,
           	:consumoMax,
           	:idEstadoDesague,
-          	:direccion
-          )
-          """;
-
-      listaUsuarioPotencialesUnd = s.createNativeQuery(sql, TO_UsuarioPotencialUnd.class)
-          .setParameter("tipoBusqueda", tipoBusqueda).setParameter("numInscripcion", numInscripcion)
-          .setParameter("idProvincia", idProvincia).setParameter("idDistrito", idDistrito)
-          .setParameter("idCategoria", idCategoria).setParameter("codCiiu", codCiiu)
-          .setParameter("consumoMin", consumoMin).setParameter("consumoMax", consumoMax)
-          .setParameter("idEstadoDesague", idEstadoDesague).setParameter("direccion", direccion)
+          	:direccion)""";
+      
+      List<Object[]> rows = s.createNativeQuery(sql, Object[].class)
+          .setParameter("tipoBusqueda", tipoBusqueda)
+          .setParameter("numInscripcion", numInscripcion)
+          .setParameter("idProvincia", idProvincia)
+          .setParameter("idDistrito", idDistrito)
+          .setParameter("idCategoria", idCategoria)
+          .setParameter("codCiiu", codCiiu)
+          .setParameter("consumoMin", consumoMin)
+          .setParameter("consumoMax", consumoMax)
+          .setParameter("idEstadoDesague", idEstadoDesague)
+          .setParameter("direccion", direccion)
           .getResultList();
 
-      System.out.println("cantidad de usuarios = " + listaUsuarioPotencialesUnd.size());
+      if (rows == null || rows.isEmpty()) {
+        return null;
+      }
+      
+      for (Object[] row : rows) {
+        TO_UsuarioPotencialUnd o = new TO_UsuarioPotencialUnd();
+        o.setId(Ses.rowInt(row, 0));
+        o.setZonal(Ses.rowStr(row, 1));
+        o.setLocalidad(Ses.rowStr(row, 2));
+        o.setIdProvincia(Ses.rowInt(row, 3));
+        o.setIdDistrito(Ses.rowInt(row, 4));
+        o.setProvincia(Ses.rowStr(row, 5));
+        o.setDistrito(Ses.rowStr(row, 6));
+        o.setNumInscripcion(Ses.rowBigInt(row, 7));
+        o.setUnidadUso(Ses.rowBigInt(row, 8));
+        o.setProrrateo(Ses.rowBigDec(row, 9));
+        o.setIdCategoria(Ses.rowBigInt(row, 10));
+        o.setDescripcionCategoria(Ses.rowStr(row, 11));
+        o.setCodCiiu(Ses.rowStr(row, 12));
+        o.setDescripcionCiiu(Ses.rowStr(row, 13));
+        o.setSituacionAgua(Ses.rowStr(row, 14));
+        o.setSituacionDesague(Ses.rowStr(row, 15));
+        o.setNombreComercial(Ses.rowStr(row, 16));
+        o.setTipoNegocio(Ses.rowStr(row, 17));
+        o.setVolumenPromedio(Ses.rowInt(row, 18));
+        o.setIdEstadoUsuaPotencial(Ses.rowInt(row, 19));
+        o.setTitular(Ses.rowStr(row, 20));
+        o.setDireccionPredio(Ses.rowStr(row, 21));
+        out.add(o);
+      }
+    } catch (NoResultException e) {
+      throw new ExceptionComercial("NO SE ENCONTRARON RESULTADOS");
     } catch (Exception e) {
       throw e;
     } finally {
       Sesion.cerrarSession(s);
     }
-    return listaUsuarioPotencialesUnd;
+    
+    return out;
   }
 
   @Override
@@ -9262,7 +9293,6 @@ public class BussinessSuministro implements BussinessSuministroLocal {
           .setParameter("idProvincia", idProvincia).setParameter("idDistrito", idDistrito)
           .getResultList();
     } catch (Exception e) {
-      System.out.println("EXCEPTION :::: " + e);
       throw e;
     } finally {
       Sesion.cerrarSession(s);

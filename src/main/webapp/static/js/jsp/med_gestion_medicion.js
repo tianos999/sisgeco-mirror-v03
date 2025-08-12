@@ -33,72 +33,25 @@ function crearComponentesGM_Med(listaSituacionAgua, listaCategoria, listaFaseFac
                 idCompSigSector: "#txtIdCicloGM_Med",
                 idCompCiclo: "#txtIdCicloGM_Med",
                 descCompCiclo: "#txtDescCicloGM_Med",
-                //idCompSigCiclo: "#txtIdEstadoPredioGM_Med"
-//                idCompSigCiclo: "#txtNumZonaGM_Med" //,
-                //idCompZona: "#txtNumZonaGM_Med", En Gestión medición se usará filtro zonas
-                //descCompZona: "#txtDescZonaGM_Med",
-                //idCompSigZona: "#txtIdSituacionConexionAguaGM_Med"
             };
     var lista_provincias_sin_todas = ((listaProvincias[0].id == 0) ? ((listaProvincias.slice()).splice(1, listaProvincias.length)) : (listaProvincias));
     autoSeleccionaProvinciaDistrito_GM_Med(lista_provincias_sin_todas, usuarioProvincia, usuarioDistrito, "#txtIdProvinciaGM_Med", "#txtDescProvinciaGM_Med", "#txtIdDistritoGM_Med", "#txtDescDistritoGM_Med", "#txtIdCicloGM_Med", funcionAutoCompDistritoCicloSector_GM_Med, componentes, false);
-    
-    //cargaDataAutoComp((agregaItemTodos(listaEstadoPredio)).sort(sortById), "#txtIdEstadoPredioGM_Med", "#txtDescEstadoPredioGM_Med", "#txtIdSituacionConexionAguaGM_Med", null, null, "3002");    
+       
     cargaDataAutoComp(agregaItemTodos(listaSituacionAgua).sort(sortById), "#txtIdSituacionConexionAguaGM_Med", "#txtDescSituacionConexionAguaGM_Med", "#txtIdCategoriaGM_Med", null, null, "3003");
-    //cargaDataAutoComp(agregaItemTodos(listaClaseCategoria).sort(sortById), "#txtIdClaseCategoriaGM_Med", "#txtDesClaseCategoriaGM_Med", "#txtIdModoConvenioGM_Med", null, null, "9029");    
     cargaDataAutoComp(agregaItemTodos(listaCategoria).sort(sortById), "#txtIdCategoriaGM_Med", "#txtDesCategoriaGM_Med", "#txtIdModoConvenioGM_Med");
-    //cargaDataAutoComp(agregaItemTodos(listaModoConvenio).sort(sortById), "#txtIdModoConvenioGM_Med", "#txtDesModoConvenioGM_Med", "#txtVariacionGM_Med", null, null, "9030");
     cargaDataAutoComp(listaFaseFacturacion.sort(sortById), "#txtIdFaseFacturacionTGM_Med", "#txtDescFaseFacturacionTGM_Med", "#txtVariacionGM_Med", null, null, "9047");    
     
     crearTablaTotalGM_Med();
     creaTablaDetalleGM_Med();
     creaTablaSeguimientoGM_Med();
     
-    /* Ya no hay dialog
-     * crearDialogMensajeConfirmacion(
-        "#dialog-detalleGM_Med", 
-        function () {
-           mostrarParametrosDetalleGM_Med();           
-           buscarDetalleGM_Med();
-        }, 
-        function () {
-            imprimirDetalleGM_Med();
-        }, 
-        function () {
-            $("#dialog-detalleGM_Med").dialog("close");
-        }, 
-        null, 
-        860, 
-        590, 
-        "IMPRIMIR", 
-        "CERRAR", 
-        false, 
-        "DETALLE");
-    */
     crearDialogMensajeConfirmacion( "#dialog_guardarDetalleGM_Med" , null, function(){
         guardarDetalleEjecucionGM_Med();
     }, null, "&#191; SEGURO DE GUARDAR DETALLE DE GESTI\xD3N DE COBRANZA ?");    
 
-    //crearTablaSuministrosAceptados("#tablaSuministrosAceptadosGC_Cob", "#pTablaSuministrosAceptadosGC_Cob");
-    
     crearPeriodo("#txtMesGM_Med", "#txtHPeriodoGM_Med", "#txtAnioGM_Med", "#txtHPeriodoGM_Med", objPeriodo, "#txtMes1GM_Med", null, 
         function(id){
             seleccionarPeriodosGM_Med(id, $("#txtAnioGM_Med").val(), objPeriodo.listaMes, objPeriodo.listaAnio);
-            /*            
-            $(".clPeriodoGM_Med").each(function(){
-                console.log(this.id);
-                
-                var flagTxtEsMEs = (this.id.toString()).indexOf("Mes") !== -1;                        
-                //cargaDataAutoComp(flagTxtEsMEs ? objPeriodo.listaMes : objPeriodo.listaAnio, "#"+this.id, "#txtHPeriodoGM_Med", null, null, null, flagTxtEsMEs ? '20002':'20001');        
-
-                var periodoAnioActual = parseInt($("#txtAnioGM_Med").val()) - (parseInt(id) - parseInt($("#"+this.id).prop("defaultValue")) > 0 ? 0 : 1);
-                var periodoMesActual = parseInt(id) >= 10 ? id : "0" + id;
-                var periodoMesActualTxt = parseInt(periodoMesActual) - parseInt($("#"+this.id).prop("defaultValue"));                
-                if(periodoMesActualTxt <= 0) periodoMesActualTxt = 12 - Math.abs(periodoMesActualTxt);        
-                periodoMesActualTxt = periodoMesActualTxt >= 10 ? periodoMesActualTxt : "0" + periodoMesActualTxt;        
-                asignarValorAC("#"+this.id, "#txtHPeriodoGM_Med", flagTxtEsMEs ? periodoMesActualTxt: periodoAnioActual);
-                
-            });
-            */
         }
     );
     
@@ -106,18 +59,12 @@ function crearComponentesGM_Med(listaSituacionAgua, listaCategoria, listaFaseFac
 }
 
 function asignarEventosGM_Med(){
-    //saltoSiguiente("#txtIdCicloGM_Med", "#txtIdEstadoPredioGM_Med");
     saltoSiguiente("#txtIdCicloGM_Med", "#txtNumZonaGM_Med");
-//    saltoSiguiente("#txtNumZonaGM_Med", "#txtIdSituacionConexionAguaGM_Med");
     saltoSiguiente("#txtIdSituacionConexionAguaGM_Med", "#txtIdClaseCategoriaGM_Med");
-//    saltoSiguiente("#txtIdClaseCategoriaGM_Med", "#txtIdModoConvenioGM_Med");
-//    saltoSiguiente("#txtIdModoConvenioGM_Med", "#txtDeudaMínimaGM_Med");
     saltoSiguiente("#txtVariacionGM_Med", "#btnBuscarGM_Med");
     saltoSiguiente("#txtIdGestionGM_Med", "#btnBuscarSeguimientoGM_Med");
     
-    $("#btnBuscarGM_Med").click(function(){        
-//        buscarTotalesGM_Med();
-//        setMensaje("#mensajeAEN_Mac","","");
+    $("#btnBuscarGM_Med").click(function(){
         if(!camposVaciosGM_Med())
         buscarTotalesGM_Med();
     });
@@ -230,11 +177,9 @@ function funcionAutoCompDistritoCicloSector_GM_Med(idProvincia, componentes) {
                 function (idSectorComercial) {
                     if (componentes.idCompMzna !== undefined && componentes.idCompMzna !== null)
                         obtenerManzanas(idProvincia, idDistrito, idSectorComercial, componentes.idCompMzna, componentes.descCompMzna, componentes.idCompSigMzna, null, true);
-                    //if (componentes.idCompZona !== undefined && componentes.idCompZona !== null)
-                    //    obtenerZonas(idProvincia, idDistrito,"#txtNumZonaGM_Med" ,"#txtDesTipoZonaGM_Med", "#txtDescZonaGM_Med", "#txtIdSituacionConexionAguaGM_Med", true, null);
                 }
             , true);
-        //En gestion medición no se usará filtros zonas
+        //En gestion medicion no se usara filtros zonas
         if (componentes.idCompZona !== undefined && componentes.idCompZona !== null)
             obtenerZonas(idProvincia, idDistrito,"#txtNumZonaGM_Med" ,"#txtDesTipoZonaGM_Med", "#txtDescZonaGM_Med", "#txtIdSituacionConexionAguaGM_Med", true, null);
     };
@@ -246,23 +191,19 @@ function camposVaciosGM_Med(){
         {id:"#txtIdDistritoGM_Med",descripcion:"DISTRITO"},
         {id:"#txtIdSectorGM_Med",descripcion:"SECTOR"},
         {id:"#txtMesGM_Med",descripcion:"MES_PERIODO"},
-        {id:"#txtAnioGM_Med",descripcion:"AÑO_PERIODO"},
+        {id:"#txtAnioGM_Med",descripcion:"AÃ‘O_PERIODO"},
         {id:"#txtMes1GM_Med",descripcion:"MES_PERIODO_1"},
-        {id:"#txtAnio1GM_Med",descripcion:"AÑO_PERIODO_1"},
+        {id:"#txtAnio1GM_Med",descripcion:"AÃ‘O_PERIODO_1"},
         {id:"#txtMes2GM_Med",descripcion:"MES_PERIODO_2"},
-        {id:"#txtAnio2GM_Med",descripcion:"AÑO_PERIODO_2"},
+        {id:"#txtAnio2GM_Med",descripcion:"AÃ‘O_PERIODO_2"},
         {id:"#txtMes3GM_Med",descripcion:"MES_PERIODO_3"},
-        {id:"#txtAnio3GM_Med",descripcion:"AÑO_PERIODO_3"},
+        {id:"#txtAnio3GM_Med",descripcion:"AÃ‘O_PERIODO_3"},
         {id:"#txtMes4GM_Med",descripcion:"MES_PERIODO_4"},
-        {id:"#txtAnio4GM_Med",descripcion:"AÑO_PERIODO_4"},
+        {id:"#txtAnio4GM_Med",descripcion:"AÃ‘O_PERIODO_4"},
         {id:"#txtMes5GM_Med",descripcion:"MES_PERIODO_5"},
-        {id:"#txtAnio5GM_Med",descripcion:"AÑO_PERIODO_5"},
-        //{id:"#txtIdEstadoPredioGM_Med",descripcion:"ESTADO_PREDIO"},
-//        {id:"#txtNumZonaGM_Med",descripcion:"ZONA"},
+        {id:"#txtAnio5GM_Med",descripcion:"AÃ‘O_PERIODO_5"},
         {id:"#txtIdSituacionConexionAguaGM_Med",descripcion:"SITUACION_CONEXION"},
-//        {id:"#txtIdClaseCategoriaGM_Med",descripcion:"CLASE_CATEGORIA"},
         {id:"#txtIdCategoriaGM_Med",descripcion:"CATEGORIA"}
-//        {id:"#txtIdModoConvenioGM_Med",descripcion:"MODO_CONVENIO"}
 ];
     var mensaje = evaluarCamposVacios(componentes);
     if(isNotVacio(mensaje)){
@@ -280,13 +221,8 @@ function buscarTotalesGM_Med(){
         idCiclo: $("#txtIdCicloGM_Med").val(),
         idFaseFacturacionT: $("#txtIdFaseFacturacionTGM_Med").val(),
         periodos: obtenerPeriodosTextoGM_Med(),
-        //idEstadoPredioT: $("#txtIdEstadoPredioGM_Med").val(), Siempre mostrará los reales (1)
-//        numZona: $("#txtNumZonaGM_Med").val(),
         idSituacionConaguaT : $("#txtIdSituacionConexionAguaGM_Med").val(),
-//        idClaseCategoriaT: $("#txtIdClaseCategoriaGM_Med").val(),
-//        idModoConvenioT: $("#txtIdModoConvenioGM_Med").val(),
-        variacion: $("#txtVariacionGM_Med").val()        
-//          idProvincia: 1, idDistrito: 1, idSector: -1, idCiclo: 0, idEstadoPredioT: -1, idSituacionConaguaT : -1, idClaseCategoriaT: 1, idModoConvenioT: 1
+        variacion: $("#txtVariacionGM_Med").val()
     },function(){        
         setMensaje("#mensajeGM_Med","CONSULTANDO...", 2);
         $("#tablaTotalesGM_Med").clearGridData();
@@ -435,12 +371,11 @@ function cargarDetalleGM_Med(rowid, iCol, cellcontent){
             "DISTRITO: " + detalleFila.descripcionDistrito + " - " +
             "CATEGORIA: " + detalleFila.descripcionCategoria + " <br/> " +
             "SECTOR: " + detalleFila.idSector + " - " +
-//            "ZONA: " + ($("#txtDesTipoZonaGM_Med").val() + " " + $("#txtDescZonaGM_Med").val()) + " - " +
-            "VARIACIÓN: " + $("#txtVariacionGM_Med").val() + " - " +
+            "VARIACION: " + $("#txtVariacionGM_Med").val() + " - " +
             "CASO: " + mensajeDetalle
         );
         
-        $("#hddMensajeDetalleGM_Med").val(mensajeDetalle);                        
+        $("#hddMensajeDetalleGM_Med").val(mensajeDetalle);
         mostrarDetalleGM_Med();        
         
     }else{
@@ -600,7 +535,7 @@ function mostrarParametrosDetalleGM_Med(){
 
 function esColumnaDetalle(idCol){
     var isColDetalle = false;
-    var colDetalle = [7,9,11,13,15,17,19]; //Columnas de número de suministro que se puede ver el detalle
+    var colDetalle = [7,9,11,13,15,17,19]; //Columnas de NUMERO de suministro que se puede ver el detalle
     for (i = 0; i < colDetalle.length; i++)
         if(colDetalle[i]===idCol) isColDetalle = true;                        
     return isColDetalle;
@@ -838,7 +773,7 @@ function buscarSeguimientoGM_Med(){
 }
 
 function llenarParametrosDetalleSeguimiento(to_GestionCobranzaSeguimientoLista){
-    //En todo el resulset se trate datos generales(parametros). Se obtiene el primero ([0]) para acceder a él
+    //En todo el resulset se trate datos generales(parametros). Se obtiene el primero ([0]) para acceder
     $("#hddIdGestionCobranzaSegGM_Med").val($("#txtIdGestionGM_Med").val());    
     
     if(to_GestionCobranzaSeguimientoLista[0].flagArchivo){
@@ -850,8 +785,6 @@ function llenarParametrosDetalleSeguimiento(to_GestionCobranzaSeguimientoLista){
         $("#lblCategoriaDetalleSegGM_Med").html("");        
         $("#lblVariacionDetalleSegGM_Med").html("");
         $("#lblDesCasoDetalleSegGM_Med").html("");
-//        $("#lblFechaRegistroDetalleSegGM_Med").html("");    
-//        $("#lblEficienciaTotalSegGM_Med").html("");    
         $("#lblNombreArchivoSegGM_Med").html(to_GestionCobranzaSeguimientoLista[0].nombreArchivo);
 
         $("#hddParametrosSegGM_Med").val(
@@ -866,12 +799,10 @@ function llenarParametrosDetalleSeguimiento(to_GestionCobranzaSeguimientoLista){
         $("#lblZonaSegGM_Med").html(to_GestionCobranzaSeguimientoLista[0].zona);
         $("#lblCategoriaDetalleSegGM_Med").html(to_GestionCobranzaSeguimientoLista[0].desCategoria);        
         $("#lblVariacionDetalleSegGM_Med").html(to_GestionCobranzaSeguimientoLista[0].variacion);
-        $("#lblDesCasoDetalleSegGM_Med").html(to_GestionCobranzaSeguimientoLista[0].desCaso);
-//        $("#lblFechaRegistroDetalleSegGM_Med").html(to_GestionCobranzaSeguimientoLista[0].fechaRegistro);    
-//        $("#lblEficienciaTotalSegGM_Med").html(to_GestionCobranzaSeguimientoLista[0].eficienciaTotal);    
+        $("#lblDesCasoDetalleSegGM_Med").html(to_GestionCobranzaSeguimientoLista[0].desCaso); 
 
         $("#hddParametrosSegGM_Med").val(
-            "ID GESTIÓN: " +  $("#hddIdGestionCobranzaSegGM_Med").val() + " - " +
+            "ID GESTION: " +  $("#hddIdGestionCobranzaSegGM_Med").val() + " - " +
             "PROVINCIA: " + to_GestionCobranzaSeguimientoLista[0].desProvincia + " - " +
             "DISTRITO: " + to_GestionCobranzaSeguimientoLista[0].desDistrito + " - " +
             "SECTOR: " + to_GestionCobranzaSeguimientoLista[0].idSector + " - " +

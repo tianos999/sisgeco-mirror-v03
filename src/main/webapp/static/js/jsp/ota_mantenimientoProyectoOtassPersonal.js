@@ -143,7 +143,7 @@ function verificarDatosMPOP_OTA(){
         return;
     }   
     if($("#txtNombresMPOP_OTA").html().length==0){
-        setMensaje("#mensajeDetalleMPOP_OTA", "PRIMERO DEBE BUSCAR UN USUARIO VÁLIDO", MSG.FRACASO);
+        setMensaje("#mensajeDetalleMPOP_OTA", "PRIMERO DEBE BUSCAR UN USUARIO VALIDO", MSG.FRACASO);
         $("#txtDniMPOP_OTA").focus();
         return;
     }  

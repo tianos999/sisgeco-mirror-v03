@@ -43,7 +43,7 @@ var tablaRedDigitalOtraRDRD_Con = [];
 var tablaRecibosRedDigitalOtraDia_RDRD_Con = [];
 var tablaRecibosRedDigitalOtraNoche_RDRD_Con = [];
 
-//funcion que se ejecutar al dar clic en cada pesta�a
+//funcion que se ejecutar al dar clic en cada pestana
 function cargarSeleccionPestanaRDRD_Con(idPestana) {
     $("#formularioEdicionMontosRDRD_Con").hide();
     $("#btnGuardarMontoRedDigitalRDRD_Con").hide();
@@ -238,7 +238,7 @@ function limpiarCamposMontosRDRD_Con() {
     $("#txtDescGrupoRecaudadorRDRD_Con").val("");
 }
 
-//Para tabla primera pesta�a
+//Para tabla primera pestana
 function crearTablaRedDigitalRDRD_Con(idTabla) {
     $("#" + idTabla).jqGrid({
         datatype: 'local',
@@ -330,7 +330,7 @@ function crearTablaRedDigitalRDRD_Con(idTabla) {
     });
 }
 
-// Para primera tabla segunda pesta�a
+// Para primera tabla segunda pestana
 function crearTablaRedDigitalOtraRDRD_Con(idTabla) {
     $("#" + idTabla).jqGrid({
         datatype: 'local',
@@ -415,7 +415,7 @@ function crearTablaRedDigitalOtraRDRD_Con(idTabla) {
     });
 }
 
-//Para segunda tabla segunda pesta�a
+//Para segunda tabla segunda pestana
 function crearTablaRedDigitalOtra_DiaRDRD_Con(idTabla) {
     $("#" + idTabla).jqGrid({
         datatype: 'local',
@@ -497,7 +497,7 @@ function crearTablaRedDigitalOtra_DiaRDRD_Con(idTabla) {
     $.addFuncBuscar("#" + idTabla);
 }
 
-// Para tercera tabla segunda pesta�a
+// Para tercera tabla segunda pestana
 function crearTablaRedDigitalOtra_NocheRDRD_Con(idTabla) {
     $("#" + idTabla).jqGrid({
         datatype: 'local',

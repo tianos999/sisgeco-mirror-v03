@@ -715,7 +715,7 @@ function llenarTablaRRR_Mac(recibos) {
         recibos[i].estado = recibos[i].descEstadoReciboT;
         recibos[i].periodoFact = recibos[i].anioFacturacion + "-" + (recibos[i].mesFacturacion < 10 ? "0" + recibos[i].mesFacturacion : recibos[i].mesFacturacion);
         recibos[i].estadoOriginal = recibos[i].descEstadoOriginalReciboT;
-        //VolumenFacturado se agrega autom�ticamente por tener mismo nombre atributo y columna
+        //VolumenFacturado se agrega automaticamente por tener mismo nombre atributo y columna
     }
     var cant = recibos.length - 1;
     $(tablaRecibosRRR_Mac).setDataJQrid(recibos);
