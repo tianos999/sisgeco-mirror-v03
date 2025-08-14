@@ -46,7 +46,7 @@ public class MyServletContextListener implements ServletContextListener {
 				registrarEjecucionServletContext("MyServletContextListenerFinalizarProcesoReclamo");
 				
 				if (!verificarEjecuacionTareaProgramada(Parametro.idTipoTareaProgramadaSistemaT_FINALIZAR_RECLAMO.getInt())) {
-					ServicioListas servicioListas = (ServicioListas) ContextoAplicacion.getApplicationContext().getBean("servicioListas");
+					ServicioListas servicioListas = (ServicioListas) ContextoAplicacion.getApplicationContext().getBean("myServicioListas");
 					servicioListas.cargaListasGlobales();
 					ReclamosBusiness reclamosBusiness = (ReclamosBusiness) ContextoAplicacion.getApplicationContext().getBean("reclamosBusiness");
 					String resultado = reclamosBusiness.finalizarProcesoReclamoAutomatico();

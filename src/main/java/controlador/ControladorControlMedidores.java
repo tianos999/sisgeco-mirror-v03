@@ -92,7 +92,6 @@ import org.springframework.core.io.Resource;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.ModelMap;
 import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.ResponseBody;
 import pojo.BeanGestionMedidores;
 import pojo.DatosEnvioMedidorLaboratorio;
@@ -135,8 +134,8 @@ public class ControladorControlMedidores {
 	private static Logger verlog = LoggerFactory.getLogger(ControladorControlMedidores.class);
 	
 	private String directorio_tmp;
-	
 	private ServicioListas servicioListas1;
+	
 	@Autowired
 	private ServicioFiltroListas filtroListas;
 	@Autowired
@@ -709,7 +708,6 @@ public class ControladorControlMedidores {
         } finally {
             return JSONSerializer.toJSON(respuesta).toString();
         }
-
     }
 
     @RequestMapping(value = "eliminarMedidor.htm")
@@ -1980,7 +1978,6 @@ public class ControladorControlMedidores {
                     respuesta.setId(TO_Respuesta.FRACASO);
                     respuesta.setMensaje(msg_BBDD.toUpperCase());
                 }
-
             } else {
                 gestionDelegate.actualizarTbDetalleClienteMedidor(objDetalleM);
                 if (cb_tipo_movAHM.equals(Parametro.IdTipoMovimientoT_RETIRO_DEFINITIVO.getVal())
@@ -2825,8 +2822,6 @@ public class ControladorControlMedidores {
             tbPrecinto.setIdPrecinto(idPrecinto);
             tbPrecinto.setFecInstalacion(fecInstalacion);
             tbPrecinto.setMotivoCambio(motivo);
-
-
             gestionDelegate.eliminarPrecinto(tbPrecinto);
             respuesta.setId(TO_Respuesta.EXITO);
             respuesta.setMensaje("El precinto se ELIMIN&Oacute; satisfactoriamente");
@@ -3048,7 +3043,6 @@ public class ControladorControlMedidores {
                 respuesta.setId(TO_Respuesta.FRACASO);
             }
         } catch (Exception ex) {
-
             respuesta.setMensaje("EXCEPCI&Oacute;N: " + ex.toString());
             respuesta.setId(TO_Respuesta.ERROR_EXCEPCION);
         }
@@ -3068,8 +3062,6 @@ public class ControladorControlMedidores {
                 objJon = "La Marca no ha sido registrada";
             }
         } catch (Exception ex) {
-
-
             objJon = "ERROR: ERROR en el metodo traerModelos";
         }
         return objJon;

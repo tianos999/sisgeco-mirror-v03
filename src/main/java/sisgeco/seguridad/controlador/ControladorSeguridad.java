@@ -1,7 +1,3 @@
-/*
- * To change this template, choose Tools | Templates
- * and open the template in the editor.
- */
 package sisgeco.seguridad.controlador;
 
 import java.security.NoSuchAlgorithmException;
@@ -56,10 +52,19 @@ import to.TO_ObjetoTipo;
  *
  * @author cristina
  */
-@Controller("controladorSeguridadSisgeco")
+@Controller("miControladorSisgecoSeguridad")
 @RequestMapping("/seguridadComercial")
 public class ControladorSeguridad {
 
+  private static Logger verlog = LoggerFactory.getLogger(ControladorSeguridad.class);
+  
+  @Autowired
+  private SeguridadDelegate mygestionDelegate;
+  @Autowired
+  private ServicioUsuario servicioUsuario;
+  @Autowired
+  private TbUsuarioNotificacionDAO tbUsuarioNotificacionDAO;
+  
     @RequestMapping(value = "buscarSistema.htm")
     public @ResponseBody
     String buscarSistema(HttpServletResponse res, HttpServletRequest req) {
@@ -904,10 +909,6 @@ public class ControladorSeguridad {
             return JSONSerializer.toJSON(respuesta).toString();
         }
     }
-    private static Logger verlog = LoggerFactory.getLogger(ControladorSeguridad.class);
-    private SeguridadDelegate mygestionDelegate;
-    @Autowired
-    private ServicioUsuario servicioUsuario;
 
     public SeguridadDelegate getMygestionDelegate() {
         return mygestionDelegate;
@@ -924,8 +925,6 @@ public class ControladorSeguridad {
     public static void setVerlog(Logger verlog) {
         ControladorSeguridad.verlog = verlog;
     }
-    @Autowired
-    private TbUsuarioNotificacionDAO tbUsuarioNotificacionDAO;
 
     @RequestMapping(value = "guardarTipoNotificacionesaUsuario.htm")
     public @ResponseBody
@@ -945,8 +944,8 @@ public class ControladorSeguridad {
                     tbUsuarioNotificacionDAO.eliminarTbUsuarioNotificacion(notificacion);
                 }
                 //asignar nuevas notificaciones a ese usuario
-
                 JSONArray jsona = JSONArray.fromObject(listaNotificaciones);
+                
                 for (int i = 0; i < jsona.size(); i++) {
                     tbUsuarioNotificacion = new TbUsuarioNotificacion();
                     JSONObject jSONObject = jsona.getJSONObject(i);
@@ -960,10 +959,7 @@ public class ControladorSeguridad {
                     tbUsuarioNotificacionDAO.crearTbUsuarioNotificacion(tbUsuarioNotificacion);
                 }
             }
-            /*
-             tbProgramaMantenimientoObras.setIdUsuarioRegistro(idUsuarioRegistro);
-             tbProgramaMantenimientoObras.setNombreUsuarioRegistro(servicioUsuario.getUsuario().getNombreCalculado());
-             */
+            
             respuesta.setMensaje("SE GUARDÓ NOTIFICACIONES DE CORREO A USUARIO " + idUsuario);
             respuesta.setId(TO_Respuesta.EXITO);
             respuesta.setData(idUsuario);

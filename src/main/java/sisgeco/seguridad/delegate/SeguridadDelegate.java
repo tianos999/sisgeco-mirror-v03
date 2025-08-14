@@ -33,9 +33,7 @@ import to.TO_UserSistema;
 public class SeguridadDelegate {
 
   private final PasswordEncoder encoder;
-
   private final DelegateUsuarioBrigde delegateUsuarioBrigde;
-
   private final FacadeSeguridadLocal facadeStmasLocal;
 
   @Autowired

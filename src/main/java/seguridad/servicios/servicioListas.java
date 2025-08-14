@@ -1,15 +1,12 @@
 package seguridad.servicios;
 
-import java.util.List;
 import org.springframework.stereotype.Service;
 import sisgeco.seguridad.delegate.SeguridadDelegate;
-import sisgeco.seguridad.entity.TbMotivoBloqueo;
 
-@Service("servicioListasSeguridad")
+@Service
 public class servicioListas {
 
   private SeguridadDelegate gestionDelegate;
-  private List<TbMotivoBloqueo> listamotivo;
 
   public SeguridadDelegate getGestionDelegate() {
     return gestionDelegate;

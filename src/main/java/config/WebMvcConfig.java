@@ -1,6 +1,7 @@
 package config;
 
 import comercial.context.spring.ContextoAplicacionAware;
+import controlador.ControladorSeguridad;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.ComponentScan;
 import org.springframework.context.annotation.Configuration;
@@ -106,6 +107,20 @@ public class WebMvcConfig implements WebMvcConfigurer {
 	public SpringSecurityDialect springSecurityDialect() {
 		return new SpringSecurityDialect();
 	}
+	
+	/*
+    @Bean
+    public ControladorSeguridad miControlSeguridad() {
+        return new ControladorSeguridad();
+    }
+    */
+	
+    /*
+    <bean id="miControlSeguridad" class="controlador.ControladorSeguridad"
+   p:gestionDelegate-ref="miGestionDelegateSisgecoSeguridad"
+   p:myServicioListas-ref="myServicioListas" 
+   />
+    */
 	
 	@Bean
 	public SpringTemplateEngine templateEngine(ClassLoaderTemplateResolver templateResolver, SpringSecurityDialect springSecurityDialect) {

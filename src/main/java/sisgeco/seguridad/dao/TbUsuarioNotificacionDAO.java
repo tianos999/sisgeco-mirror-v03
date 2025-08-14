@@ -16,7 +16,6 @@ import sisgeco.seguridad.to.TO_Respuesta;
 @Repository
 public class TbUsuarioNotificacionDAO {
 
-
   private final TbUsuarioNotificacionFacadeLocal tbUsuarioNotificacionFacadeLocal;
 
   @Autowired

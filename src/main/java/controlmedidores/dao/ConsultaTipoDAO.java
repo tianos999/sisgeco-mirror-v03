@@ -47,10 +47,7 @@ public class ConsultaTipoDAO implements ConsultaTipoDAOLocal {
 
     @Override
     public List<TbObjetoTipo> buscarAllObjetoTipo(Session session) throws Exception {
-        List<TbObjetoTipo> lista = null;
-        Query consulta = session.createQuery("from TbObjetoTipo");
-        lista = consulta.list();
-        return lista;
+      return session.createQuery("from TbObjetoTipo", TbObjetoTipo.class).list();
     }
 
     @Override
@@ -60,8 +57,7 @@ public class ConsultaTipoDAO implements ConsultaTipoDAOLocal {
       String hql = """
         from TbObjetoTipo
         where tbObjetoTipoPK.idTablaTipo = :idTabla
-        order by tbObjetoTipoPK.idObjetoTipo
-    """;
+        order by tbObjetoTipoPK.idObjetoTipo""";
         
         Query<TbObjetoTipo> consulta = session.createQuery(hql, TbObjetoTipo.class)
 			/*
