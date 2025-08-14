@@ -72,21 +72,21 @@ public class TbSuministroFacade extends AbstractFacade<TbSuministro> implements 
     
     @Override
     public BigDecimal getSaldoSuministroCtaCte(Session s, Long numInscripcion) throws Exception {
-        BigDecimal saldo = BigDecimal.ZERO;
-        
         String hql = """
-          from TbCuentaCorrienteDetalle as o 
-          where o.tbCuentaCorriente.numInscripcion = :numInscripcion 
+          select o.montoSaldo
+          from TbCuentaCorrienteDetalle o
+          where o.tbCuentaCorriente.numInscripcion = :numInscripcion
           order by o.idCorrTbCuentaCorrienteDetalle desc""";
-        
-        TbCuentaCorrienteDetalle ultDetalle = s.createQuery(hql, TbCuentaCorrienteDetalle.class)
+
+        BigDecimal saldo = s.createQuery(hql, BigDecimal.class)
             .setParameter("numInscripcion", numInscripcion)
             .setMaxResults(1)
             .uniqueResult();
-        
-        if (ultDetalle != null){
-            saldo = ultDetalle.getMontoSaldo();
+
+        if (saldo == null) {
+            saldo = BigDecimal.ZERO;
         }
+
         return saldo;
     }
 }

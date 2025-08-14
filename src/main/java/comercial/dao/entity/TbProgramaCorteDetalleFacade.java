@@ -72,10 +72,12 @@ public class TbProgramaCorteDetalleFacade extends AbstractFacade<TbProgramaCorte
     public TbProgramaCorteDetalle obtenerUltimoProgramaCorteSuministro(Session s, TbSuministro tbSuministro) throws RuntimeException {
         TbProgramaCorteDetalle tbProgramaCorteDetalle = null;
         try {
+
             String hql = """
-            	FROM TbProgramaCorteDetalle as pc "
-        		WHERE pc.tbSuministro.numInscripcion = :numInscripcion"
-        		ORDER BY pc.numDetalleProg desc""";
+                    FROM TbProgramaCorteDetalle pc
+                    WHERE pc.tbSuministro.numInscripcion = :numInscripcion
+                    ORDER BY pc.numDetalleProg desc""";
+
 
             Query queryDetalle = s.createQuery(hql)
 				.setParameter("numInscripcion", tbSuministro.getNumInscripcion())

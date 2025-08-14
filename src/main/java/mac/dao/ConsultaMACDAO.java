@@ -1489,12 +1489,12 @@ public class ConsultaMACDAO implements ConsultaMACDAOLocal {
       // haya registrado el convenio
       
       String hql = """
-        FROM TbConvenioDeudaParametrosAutorizados t 
-        WHERE t.numInscripcion = :numInscripcion 
-        AND t.flagConvenioGenerado = false 
+        FROM TbConvenioDeudaParametrosAutorizados t
+        WHERE t.numInscripcion = :numInscripcion
+        AND t.flagConvenioGenerado = false
         ORDER BY t.fechaRegistro desc""";
-      
-      List<TbConvenioDeudaParametrosAutorizados> lista = s.createNativeQuery(hql,
+
+      List<TbConvenioDeudaParametrosAutorizados> lista = s.createQuery(hql,
           TbConvenioDeudaParametrosAutorizados.class)
           .setParameter("numInscripcion", numInscripcion)
           .getResultList();
