@@ -248,28 +248,6 @@ public class ControladorControlMedidores {
 	        verlog.warn(e.toString(), e);
 	    }
 	}
-    
-//    public void cargaParametrosGlobales() throws Exception {
-//        servicioParametros.cargaParametrosGlobales();
-//    }
-//
-//    @PostConstruct
-//    public void redirigeSystemLogging() throws Exception {
-//        SysStreamsLogger.bindSystemStreams();
-//        verlog.debug("Redirigido System.out System.err a SLF4j");
-//    }
-//    
-//    @PostConstruct
-//    public void cargaListasTbObjetoTipo() throws Exception {
-//        servicioDescObjetoTipo.cargaListaObjetoTipo();
-//        verlog.debug("Listas Objeto Tipo Cargadas Correctamente");
-//    }
-//
-//    @PostConstruct
-//    public void cargaListasGlobales() throws Exception {
-//        servicioListas1.cargaListasGlobales();
-//        verlog.debug("Listas Cargadas Correctamente");
-//    }
 
     @PreDestroy
     public void vaciarListas() {
@@ -3617,7 +3595,6 @@ public class ControladorControlMedidores {
             int j = posXTabla+1;
             for (me_TableBeanBinding_PruebasContrastacionXReclamo temp : lista) {
                 Label etiqueta = new Label(0, i++, String.valueOf(temp.getNumeroRegistro()), cf3);
-                //Number etiqueta = new Number(0, i++, temp.getNum_secuencia(), cf3);
                 sheet.addCell(etiqueta);
                 sheet.setRowView(j++, 450);
             }
