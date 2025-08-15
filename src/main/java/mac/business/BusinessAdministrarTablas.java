@@ -891,12 +891,12 @@ public class BusinessAdministrarTablas implements BusinessAdministrarTablasLocal
 			s = Sesion.getSesionComercial();
 			
 			String sql = """
-			   from TbProblemaResponsable as o 
-			   where o.idCorrTipoReclamoProblema = :idCorrProblemaResponsable 
-			   and o.idProvincia = :idProvincia 
+			   from TbProblemaResponsable o 
+			   where o.idCorrTipoReclamoProblema = :idCorrProblemaResponsable
+			   and o.idProvincia = :idProvincia
 			   and o.idDistrito = :idDistrito""";
 			
-			responsable = s.createNativeQuery(sql, TbProblemaResponsable.class)
+			responsable = s.createQuery(sql, TbProblemaResponsable.class)
 			    .setParameter("idCorrProblemaResponsable", idCorrProblemaResponsable)
 			    .setParameter("idProvincia", idProvincia)
 				.setParameter("idDistrito", idDistrito)
