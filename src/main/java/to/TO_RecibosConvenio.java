@@ -8,6 +8,7 @@ package to;
 import java.io.Serializable;
 import java.math.BigDecimal;
 import java.math.BigInteger;
+import java.sql.Timestamp;
 
 /**
  *
@@ -21,7 +22,25 @@ public class TO_RecibosConvenio implements Serializable{
     private Boolean pendiente;
     private BigDecimal monto_original;
     private BigDecimal monto_nuevo;
-    private BigInteger id_corr_convenio_documento;
+    private Long id_corr_convenio_documento;
+
+    public TO_RecibosConvenio(
+            String tipoRecibo,
+            String recibo,
+            String fechaEmision,
+            Boolean pendiente,
+            BigDecimal montoOriginal,
+            BigDecimal montoNuevo,
+            Long idCorrConvenioDocumento
+    ) {
+        this.tipo_recibo = tipoRecibo;
+        this.recibo = recibo;
+        this.fecha_emision = fechaEmision;
+        this.pendiente = pendiente;
+        this.monto_original = montoOriginal;
+        this.monto_nuevo = montoNuevo;
+        this.id_corr_convenio_documento = idCorrConvenioDocumento;
+    }
 
     public TO_RecibosConvenio() {
     }
@@ -74,11 +93,11 @@ public class TO_RecibosConvenio implements Serializable{
         this.monto_nuevo = monto_nuevo;
     }
 
-    public BigInteger getId_corr_convenio_documento() {
+    public Long getId_corr_convenio_documento() {
         return id_corr_convenio_documento;
     }
 
-    public void setId_corr_convenio_documento(BigInteger id_corr_convenio_documento) {
+    public void setId_corr_convenio_documento(Long id_corr_convenio_documento) {
         this.id_corr_convenio_documento = id_corr_convenio_documento;
     }
    

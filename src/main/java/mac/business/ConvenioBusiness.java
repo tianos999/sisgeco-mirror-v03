@@ -3051,7 +3051,7 @@ public class ConvenioBusiness implements ConvenioBusinessLocal {
 		    .setParameter("idCorrConvenios", tbConvenio.getIdCorrConvenios());
 
 		// Si necesitas el transformer:
-		query.setTupleTransformer(Transformers.aliasToBean(TO_RecibosConvenio.class));
+		//query.setTupleTransformer(Transformers.aliasToBean(TO_RecibosConvenio.class));
 
 		listaRecibosConvenio = query.getResultList();
 
