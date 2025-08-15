@@ -120,19 +120,29 @@ import to.TO_SuministroGrupo;
 public class ControladorCobranza {
 
     private static Logger verlog = LoggerFactory.getLogger(ControladorCobranza.class);
+    
+    private String directorio_tmp;
+    
+    @Autowired
     private GestionDelegate delegateCM;
+    @Autowired
     private DelegateCobranza delegateCobranza;
+    @Autowired
     private DelegateRecaudacion delegateRecaudacion;
+    @Autowired
     private DelegateMAC delegateMAC;
+    @Autowired
     private DelegateFacturacion delegateFacturacion;
+    @Autowired
     private ServiceDelegate delegateService;
+    @Autowired
     private DelegateCatastro delegateCatastro;
     @Autowired
     private ServicioUsuario serviUsuario;
     @Autowired
     private DelegateMedicion delegateMedicion;
+    @Autowired
     private DelegateCAS delegateCAS;
-    private String directorio_tmp;
     @Autowired
     private DelegateReclamos delegateReclamos;
 
@@ -1253,7 +1263,6 @@ public class ControladorCobranza {
             respuesta.setMensaje(ex.getMessage());
         }
 
-//        delegateRecaudacion.buscarReciboFacturacion(Long.MIN_VALUE, );
         return JSONSerializer.toJSON(respuesta).toString();
     }
 
@@ -1271,26 +1280,12 @@ public class ControladorCobranza {
             listaNumCodigoNotas = delegateRecaudacion.guardarReciboFacturacionSanearCliente(numInscripcion, numResolucion, monto_total, fecha);
             respuesta.setId(TO_Respuesta.EXITO);            
             respuesta.setMensaje("CLIENTE SANEADO EXITOSAMENTE");
-//            if (!listaNumCodigoNotas.isEmpty()) {
-//                JSONArray jsona = new JSONArray();
-//                for (Long codigoRuta : listaNumCodigoNotas) {
-//                    JSONObject jsono = new JSONObject();
-//                    jsono.put("codigoRuta", codigoRuta);
-//                    jsona.add(jsono);
-//                }
-//                respuesta.setId(TO_Respuesta.EXITO);
-//                respuesta.setData(JSONSerializer.toJSON(jsona.toString()).toString());
-//                respuesta.setMensaje("CLIENTE SANEADO EXITOSAMENTE");
-//            } else {
-//                respuesta.setId(TO_Respuesta.FRACASO);
-//                respuesta.setMensaje("NO SE PUDO SANEAR CLIENTE");
-//            }
 
         } catch (ExceptionComercial ex) {
-            respuesta.setId(TO_Respuesta.FRACASO);            
+            respuesta.setId(TO_Respuesta.FRACASO);
             respuesta.setMensaje(ex.getMessage());
         }catch (ParseException ex) {
-            respuesta.setId(TO_Respuesta.ERROR_EXCEPCION);            
+            respuesta.setId(TO_Respuesta.ERROR_EXCEPCION);
             respuesta.setMensaje(ex.getMessage());
         } catch (Exception ex) {
             respuesta.setId(TO_Respuesta.ERROR_EXCEPCION);
@@ -1311,9 +1306,7 @@ public class ControladorCobranza {
         } catch (Exception ex) {
             verlog.warn(ex.toString(), ex);
         }
-
         return "#";
-
     }
 
     @RequestMapping(value = "buscarSuministroActivarDesactivarFacturacion.htm")
@@ -1328,7 +1321,6 @@ public class ControladorCobranza {
             if (buscarSuministroNumInscripcion != null) {
                 respuesta.setId(TO_Respuesta.EXITO);
                 respuesta.setData(JSONSerializer.toJSON(buscarSuministroNumInscripcion).toString());
-
                 respuesta.setMensaje("SUMINISTRO ENCONTRADO CON FACTURACI&Oacute;N " + (buscarSuministroNumInscripcion.isFlagFacturacion() ? "ACTIVADA" : "CORTADA"));
             }
 
@@ -1342,8 +1334,7 @@ public class ControladorCobranza {
             respuesta.setId(TO_Respuesta.ERROR_EXCEPCION);
             respuesta.setMensaje(ex.getMessage());
         }
-
-//        delegateRecaudacion.buscarReciboFacturacion(Long.MIN_VALUE, );
+        
         return JSONSerializer.toJSON(respuesta).toString();
     }
 
@@ -1359,10 +1350,8 @@ public class ControladorCobranza {
             if (buscarSuministroNumInscripcion != null) {
                 respuesta.setId(TO_Respuesta.EXITO);
                 respuesta.setData(JSONSerializer.toJSON(buscarSuministroNumInscripcion).toString());
-
                 respuesta.setMensaje("SUMINISTRO ENCONTRADO CON TOMA LECTURA " + (!buscarSuministroNumInscripcion.isFlagTomaLectura() ? "ACTIVADA" : "CORTADA"));
             }
-
         } catch (ExceptionAdministrarSuministro ex) {
             respuesta.setId(TO_Respuesta.FRACASO);
             respuesta.setMensaje(ex.getMessage());
@@ -1373,8 +1362,7 @@ public class ControladorCobranza {
             respuesta.setId(TO_Respuesta.ERROR_EXCEPCION);
             respuesta.setMensaje(ex.getMessage());
         }
-
-//        delegateRecaudacion.buscarReciboFacturacion(Long.MIN_VALUE, );
+        
         return JSONSerializer.toJSON(respuesta).toString();
     }
 
@@ -1395,7 +1383,6 @@ public class ControladorCobranza {
                 } else {
                     respuesta.setMensaje("SE ACTIVO FACTURACI&Oacute;N A SUMINISTRO ");
                 }
-
             }
 
         } catch (ExceptionAdministrarSuministro ex) {
@@ -1428,7 +1415,6 @@ public class ControladorCobranza {
                 } else {
                     respuesta.setMensaje("SE ACTIVO LA TOMA DE LECTURA A SUMINISTRO ");
                 }
-
             }
 
         } catch (ExceptionAdministrarSuministro ex) {

@@ -226,49 +226,4 @@ jQuery.downloadTxt = function(url, data, botonReporte, labelMensaje, textoMensaj
 function crearDescargaTxt(url, data, botonReporte, labelMensaje, textoMensajeEspera, textoMensajeExito, textoMensajeError) {
     
     downloadReporteArchivo(url,data,botonReporte,labelMensaje,textoMensajeEspera,textoMensajeExito,textoMensajeError);
-    /*var w = 350;
-    var h = 140;
-    var titulo = "SELECCIONE UN FORMATO DE PRESENTACI&Oacute;N";
-    var reportevisor = urlpadredetodo() + "/visorpdf.htm?file=" + urlpadredetodo() + "/" + url + '?' + data;
-    var dt = "<div id=\u0022divTipoSalida\u0022><table><tr><td><button id=\u0022btnTipoSalidaPDF\u0022 class=\u0022btnTipoSalidaXX\u0022 ";
-    dt += "onclick=\u0022downloadReporteArchivo(";
-    dt += "\u0027" + url + "\u0027,";
-    dt += "\u0027" + data + "\u0027,";
-    dt += "\u0027" + botonReporte + "\u0027,";
-    dt += "\u0027" + labelMensaje + "\u0027,";
-    dt += "\u0027" + textoMensajeEspera + "\u0027,";
-    dt += "\u0027" + textoMensajeExito + "\u0027,";
-    dt += "\u0027" + textoMensajeError + "\u0027";
-    dt += ");\u0022><img src=\u0022imagenes/pdflogoicono.png\u0022 class=\u0022imgTipoSalidaXX\u0022></button>";
-    dt += "</td><td><a href=\u0022" + reportevisor + "\u0022 target=\u0022_blank\u0022><button id=\u0022btnTipoSalidaVISOR\u0022 ";
-    dt += "class=\u0022btnTipoSalidaXX\u0022 onclick=\u0022downloadReporteVisor(\u0027" + botonReporte + "\u0027);\u0022><img src=\u0022imagenes/pantallaicono.png\u0022 ";
-    dt += "class=\u0022imgTipoSalidaXX\u0022></button></a></td><td><button id=\u0022btnTipoSalidaIMPRESORA\u0022 class=\u0022btnTipoSalidaXX\u0022";
-    dt += "onclick=\u0022downloadReporteImpresora(";
-    dt += "\u0027" + reportevisor + "\u0027,";
-    dt += "\u0027\u0027,";
-    dt += "\u0027" + botonReporte + "\u0027,";
-    dt += "\u0027" + labelMensaje + "\u0027,";
-    dt += "\u0027" + textoMensajeEspera + "\u0027,";
-    dt += "\u0027" + textoMensajeExito + "\u0027,";
-    dt += "\u0027" + textoMensajeError + "\u0027";
-    dt += ");\u0022><img src=\u0022imagenes/impresoraicono.png\u0022 class=\u0022imgTipoSalidaXX\u0022>";
-    dt += "</button></td></tr></table></div>";
-    if ($("#divTipoSalida").length > 0) {
-        $("#divTipoSalida").remove();
-    }
-    var divPreguntaTipoSalida = $(dt).appendTo('body');
-    $("#divTipoSalida").dialog({
-        closeOnEscape: false,
-        autoOpen: false,
-        height: h,
-        width: w,
-        resizable: false,
-        modal: true,
-        title: titulo,
-        position: [($(window).width() / 2) - (w / 2), 150],
-        close: function(event, ui) {
-            $("#" + botonReporte).button('option', 'disabled', false);
-        }
-    });
-    $("#divTipoSalida").dialog("open");*/
 }

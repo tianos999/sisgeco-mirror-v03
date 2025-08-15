@@ -7827,10 +7827,10 @@ public class ControladorCatastro {
             Long idCorrSuministroSubsidiado=Util_Request.getLong(request, "numSuministroSubsidiado");
             String observacion=Util_Request.getString(request, "observacion");
             Long numInscripcion = Util_Request.getLong(request, "numInscripcion");
-         //   String fechaRegistroSS = Util_Request.getString(request, "fechaRegistroSS");
             String idusuario = servicioUsuario.getDniUsuario();
             Date fechaRegistro = new Fecha().getDate();
             String msje = null;
+            
             TbSuministro suministro = delegateCatastro.consultarSuministro(numInscripcion);
             TO_SuministroSubsidiado toSuministroSubsidiado = new TO_SuministroSubsidiado();
             toSuministroSubsidiado.setIdCorrSuministroSubsidiado(idCorrSuministroSubsidiado);

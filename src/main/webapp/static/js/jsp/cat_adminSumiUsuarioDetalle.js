@@ -89,11 +89,12 @@ function inicializar_cat_adminSumiUsuarioDetalle(numInscripcion){
         $( "#dialog-darBajaSumiUsuario" ).dialog('open');
     });
 }
-function limpiarAcSU_Cat(){
+
+function limpiarAcSU_Cat() {
     $(".toEditAcSU_Cat").val("");
 }
 
-function funcion_buscar_clienteAcSU(valor,tipoDoc){
+function funcion_buscar_clienteAcSU(valor,tipoDoc) {
     var data = new Object();
     data.idCliente = valor;
     data.tipoDocumento=tipoDoc;
@@ -107,9 +108,9 @@ function funcion_buscar_clienteAcSU(valor,tipoDoc){
     }, function(datar){                    
         ejecutarSuccessDefault(datar, function(msg,data){
             var datat = JSON.parse(data);
-            $("#mensa_BuscaResAcSU_Cat").html("<span class='lbinfo2'>CLIENTE ENCONTRADO</span>");                
+            $("#mensa_BuscaResAcSU_Cat").html("<span class='lbinfo2'>CLIENTE ENCONTRADO</span>");
             $("#txtNombreRegRespAcSU_Cat").val(datat.nombreCompletoCliente);
-            $("#txtDirCorrRegRespAcSU_Cat").val(decodificaHtml(datat.to_ClienteDireccion.direccionCompleta));                
+            $("#txtDirCorrRegRespAcSU_Cat").val(decodificaHtml(datat.to_ClienteDireccion.direccionCompleta));
             $("#btnActuSumiUsuario").button("option","disabled",false);
             $("#txtIdTipoResponsableAcSU_Cat").attr('disabled',false);
             $("#txtIdTipoDocuActuSumiUsuario").attr("disabled",true);
@@ -118,10 +119,10 @@ function funcion_buscar_clienteAcSU(valor,tipoDoc){
             $("#btnNuevoClienteAcSU_Cat").show();
             $("#btnBuscarClienteAcSU_Cat").hide();
         }, function(msg){
-            $("#mensa_BuscaResAcSU_Cat").html(msg);                
+            $("#mensa_BuscaResAcSU_Cat").html(msg);
             $("#txtBuscaClienteAcSU_Cat").focus();
         }, function(msg){
-            $("#mensa_BuscaResAcSU_Cat").html(msg);                
+            $("#mensa_BuscaResAcSU_Cat").html(msg);
             $("#txtBuscaClienteAcSU_Cat").focus();
         });        
     }, function(jqXHR, textStatus, errorThrown){
@@ -132,7 +133,7 @@ function funcion_buscar_clienteAcSU(valor,tipoDoc){
     });
 }
 
-function darBajaSumiUsuarioAcSU(){        
+function darBajaSumiUsuarioAcSU(){
     var data = new Object ();
     data.idSuministro = $("#txtdivNumInscripAcSU_Cat").val();
     data.numAuto =$("#txtNumSumiUsuarioAcSU_Cat").val();
@@ -141,8 +142,8 @@ function darBajaSumiUsuarioAcSU(){
         $("#btnDeshabiSumiUsu").button('option','disabled',true);
         $("#btnActuSumiUsuario").button('option','disabled',true);
     }, function(datar){                    
-        ejecutarSuccessDefault(datar, function(msg,data){                
-            $("#btnActuSumiUsuario").button('option','disabled',true);                    
+        ejecutarSuccessDefault(datar, function(msg,data) {
+            $("#btnActuSumiUsuario").button('option','disabled',true);
             $("#mensa_BuscaResAcSU_Cat").html(msg);
             $("#btnActuSumiUsuario").button('option','disabled',true);
         }, function(msg){
@@ -163,7 +164,7 @@ function darBajaSumiUsuarioAcSU(){
         });
 
 }
-function guardarSumiUsuarioAcSU(provincia,distrito){            
+function guardarSumiUsuarioAcSU(provincia,distrito) {
     var data = new Object();
     data.idProvincia = provincia;
     data.idDistrito = distrito;
@@ -178,10 +179,10 @@ function guardarSumiUsuarioAcSU(provincia,distrito){
         $("#btnBuscarDatSumRUF_Cat").button("option","disabled",true);
         $("#btnActuSumiUsuario").button("option","disabled",true);            
     }, function(datar){                    
-        ejecutarSuccessDefault(datar, function(msg,data){                
-            $("#btnBuscarClienteAcSU_Cat").button('option','disabled',true);                
+        ejecutarSuccessDefault(datar, function(msg,data) {
+            $("#btnBuscarClienteAcSU_Cat").button('option','disabled',true);
             $("#txtBuscaClienteAcSU_Cat").attr('disabled',true);
-            $("#btnDeshabiSumiUsu").button('option','disabled',true);                
+            $("#btnDeshabiSumiUsu").button('option','disabled',true);
             $("#mensa_BuscaResAcSU_Cat").html(msg);
             $("#btnActuSumiUsuario").button('option','disabled',true);
         }, function(msg){
@@ -190,16 +191,16 @@ function guardarSumiUsuarioAcSU(provincia,distrito){
         }, function(msg){
             $("#mensa_BuscaResAcSU_Cat").html(msg);
             $("#btnActuSumiUsuario").button('option','disabled',false);
-        });            
+        });
     }, function(jqXHR, textStatus, errorThrown){
         $("#mensa_BuscaResAcSU_Cat").html("<span class='lbFracaso'> "+textStatus+"</span>");
     }, function(){
-
-        });
+});
 }
+
 function after_ready_cat_adminSumiUsuarioDetalle(listaTipoDocu,listaTipoResponsableDatSum,
     numSumiUsuario,numInscripcion,nombreCliente,fec_alt,nombreResp,idTipoRespon,
-    idCliente,dirResp,tipoDocu,provincia,distrito){
+    idCliente,dirResp,tipoDocu,provincia,distrito) {
     
     $("#txtHIdTipoRespon_ASUD_Cat").val(idTipoRespon);
     

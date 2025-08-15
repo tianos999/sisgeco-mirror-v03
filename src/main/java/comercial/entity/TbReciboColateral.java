@@ -1,6 +1,3 @@
-/*
- * To change this template, choose Tools | Templates and open the template in the editor.
- */
 package comercial.entity;
 
 import java.io.Serializable;
@@ -8,7 +5,6 @@ import java.math.BigDecimal;
 import java.util.Collection;
 import java.util.Date;
 import jakarta.persistence.Basic;
-import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
@@ -19,7 +15,6 @@ import jakarta.persistence.ManyToOne;
 import jakarta.persistence.NamedQueries;
 import jakarta.persistence.NamedQuery;
 import jakarta.persistence.OneToMany;
-import jakarta.persistence.OneToOne;
 import jakarta.persistence.SequenceGenerator;
 import jakarta.persistence.Table;
 import jakarta.persistence.Temporal;
@@ -93,6 +88,7 @@ import javax.xml.bind.annotation.XmlTransient;
 public class TbReciboColateral implements Serializable {
 
   private static final long serialVersionUID = 1L;
+  
   @Id
   @GeneratedValue(strategy = GenerationType.SEQUENCE, generator = "myGeneradorTbReciboColateral")
   @SequenceGenerator(name = "myGeneradorTbReciboColateral", sequenceName = "se_corr_reccol",
@@ -119,8 +115,6 @@ public class TbReciboColateral implements Serializable {
   @Column(name = "fecha_emision")
   @Temporal(TemporalType.DATE)
   private Date fechaEmision;
-  // @Max(value=?) @Min(value=?)//if you know range of your decimal fields consider using these
-  // annotations to enforce field validation
   @Basic(optional = false)
   @Column(name = "monto_pendiente")
   private BigDecimal montoPendiente;
@@ -196,9 +190,7 @@ public class TbReciboColateral implements Serializable {
   private TbSolicitudServicio tbSolicitudServicio;
   @OneToMany(mappedBy = "tbReciboColateral")
   private Collection<TbConvenioRecibos> tbConvenioRecibosCollection;
-  /*
-   * @OneToMany(mappedBy = "tbReciboColateral") private Collection<TbNota> tbNotaCollection;
-   */
+  
   @JoinColumn(name = "id_corr_tb_nota", referencedColumnName = "id_corr_tb_nota")
   @ManyToOne // (mappedBy = "tbReciboColateral")
   private TbNota tbNota;
@@ -524,13 +516,7 @@ public class TbReciboColateral implements Serializable {
       Collection<TbConvenioRecibos> tbConvenioRecibosCollection) {
     this.tbConvenioRecibosCollection = tbConvenioRecibosCollection;
   }
-  /*
-   * @XmlTransient public Collection<TbNota> getTbNotaCollection() { return tbNotaCollection; }
-   * 
-   * public void setTbNotaCollection(Collection<TbNota> tbNotaCollection) { this.tbNotaCollection =
-   * tbNotaCollection; }
-   */
-
+  
   public TbNota getTbNota() {
     return tbNota;
   }

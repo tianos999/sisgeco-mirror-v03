@@ -5733,10 +5733,10 @@ public class BussinessSuministro implements BussinessSuministroLocal {
       throws ExceptionAdministrarSuministro {
 
     String hql = """
-        	from TbCuentaCorrienteDetalle as o
-        	where o.tbCuentaCorriente.numInscripcion = :numInscripcion
-        	order by o.idCorrTbCuentaCorrienteDetalle
-        	desc limit 1""";
+    	from TbCuentaCorrienteDetalle o
+    	where o.tbCuentaCorriente.numInscripcion = :numInscripcion
+    	order by o.idCorrTbCuentaCorrienteDetalle desc 
+    	limit 1""";
 
     TbCuentaCorrienteDetalle tbCuentaCorrienteDetalle = s.createQuery(hql, TbCuentaCorrienteDetalle.class)
         .setParameter("numInscripcion", tbSuministro.getNumInscripcion())
@@ -5750,6 +5750,7 @@ public class BussinessSuministro implements BussinessSuministroLocal {
     } else {
       BigDecimal montoSaldo = tbCuentaCorrienteDetalle.getMontoSaldo();
       BigDecimal bigDecimalZero = BigDecimal.ZERO;
+      
       if (montoSaldo.compareTo(bigDecimalZero) != 0) {
         throw new ExceptionAdministrarSuministro(
             "SUMINISTRO " + tbSuministro.getNumInscripcion() + " TIENE UN SALDO PENDIENTE DE S/ "
@@ -9132,10 +9133,18 @@ public class BussinessSuministro implements BussinessSuministroLocal {
   public void anularSuministroSubsidiado(TO_SuministroSubsidiado toSuministroSubsidiado)
       throws Exception {
     Session s = null;
+    Transaction tx = null;
+    
     try {
       s = Sesion.getSesionComercial();
+      tx = Ses.beginTransaction(s);
+      
+      String hql = """
+        FROM TbSuministroSubsidiado s 
+        WHERE s.idCorrSuministroSubsidiado = :idCorr""";
+      
       TbSuministroSubsidiado tbSS = s
-          .createQuery("FROM TbSuministroSubsidiado s WHERE s.idCorrSuministroSubsidiado = :idCorr",
+          .createQuery(hql,
               TbSuministroSubsidiado.class)
           .setParameter("idCorr", toSuministroSubsidiado.getIdCorrSuministroSubsidiado())
           .uniqueResult();
@@ -9146,17 +9155,26 @@ public class BussinessSuministro implements BussinessSuministroLocal {
       tbSS.setMotivoBajaSubsidio(toSuministroSubsidiado.getMotivoBajaSubsidio());
       s.merge(tbSS);
       s.flush();
+      
       TbSuministro tbSuministro = s
           .createQuery("FROM TbSuministro s WHERE s.numInscripcion = :numInscripcion",
               TbSuministro.class)
           .setParameter("numInscripcion",
               toSuministroSubsidiado.getTbSuministro().getNumInscripcion())
           .uniqueResult();
+      
       if (tbSuministro != null) {
         tbSuministro.setFlagSubsidiado(false);
         s.merge(tbSuministro);
         s.flush();
       }
+      
+      tx.commit();;
+    } catch (Exception e) {
+      if (tx != null) {
+        tx.rollback();
+      }
+      throw e;
     } finally {
       Sesion.cerrarSession(s);
     }
@@ -9268,8 +9286,6 @@ public class BussinessSuministro implements BussinessSuministroLocal {
         s.persist(o);
       }
       s.flush();
-
-      System.out.println("cantidad de usuarios = " + lista.size());
     } catch (Exception e) {
       throw e;
     } finally {

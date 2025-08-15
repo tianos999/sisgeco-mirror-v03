@@ -1,7 +1,3 @@
-/*
- * To change this template, choose Tools | Templates
- * and open the template in the editor.
- */
 package controlador;
 
 import catastro.delegate.DelegateCatastro;
@@ -156,22 +152,19 @@ import pojo.entity.TableBeanBinding_App_Gotita_Recibos;
 @Controller
 @RequestMapping("/seguridadComercial")
 public class ControladorRecaudacion {
-
+    
+    @Autowired
     private DelegateRecaudacion delegateRecaudacion;
+    @Autowired
     private DelegateCatastro delegateCatastro;
+    @Autowired
     private DelegateMAC delegateMac;
+    @Autowired
     private GestionDelegate gestionDelegate;
     @Autowired
     private ServicioListas servicioListas1;
     @Autowired
     private ServicioUsuario servicioUsuario;
-    
-    // JAFETH
-    /*
-    @Autowired
-    private ArchivosAvanceSubida archivosAvanceSubida;
-    */
-    
     @Autowired
     private ServicioSubirFicheros servicioSubirFicheros;
     @Autowired
@@ -180,6 +173,12 @@ public class ControladorRecaudacion {
     private ServicioReportes servicioReportes;
     @Autowired
     private ServicioParametros servicioParametros;
+    
+    // JAFETH
+    /*
+    @Autowired
+    private ArchivosAvanceSubida archivosAvanceSubida;
+    */
 
     public void setDelegateRecaudacion(DelegateRecaudacion delegateRecaudacion) {
         this.delegateRecaudacion = delegateRecaudacion;

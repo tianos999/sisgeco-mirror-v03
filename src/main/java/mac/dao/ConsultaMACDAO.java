@@ -825,10 +825,14 @@ public class ConsultaMACDAO implements ConsultaMACDAOLocal {
   public TbReciboColateral buscarReciboColateral(Session s, Long numSolicitud) throws Exception {
     List<TbReciboColateral> lista = null;
     TbReciboColateral colateral = null;
-    lista = s.createNativeQuery(
-        "from TbReciboColateral as o where o.tbSolicitudServicio.numSolicitud = :numSolicitud",
-        TbReciboColateral.class).setParameter("numSolicitud", numSolicitud).list();// puede ver mas
-                                                                                   // de un recibo
+    
+    String hql = """
+      from TbReciboColateral o 
+      where o.tbSolicitudServicio.numSolicitud = :numSolicitud""";
+    
+    lista = s.createQuery(hql, TbReciboColateral.class)
+        .setParameter("numSolicitud", numSolicitud)
+        .list();// puede ver mas de un recibo
 
     if (lista != null && !lista.isEmpty()) {
       colateral = lista.get(0);
@@ -1749,7 +1753,7 @@ public class ConsultaMACDAO implements ConsultaMACDAOLocal {
       if (tbSuministro == null) {
         throw new ExceptionComercial("SUMINISTRO N° " + numInscripcion + " NO EXISTE.");
       }
-      // if(Parametro.idTipoAsuntoNotificacionRespuestaSunassT_RESOLUCION_SUNASS_APELACION.getVal().equals(idTipoAsuntoNotificacionRespuestaSunassT)){
+      
       if (numApelacion != null) {
         tbRecursoApelacion = (TbRecursoApelacion) s.get(TbRecursoApelacion.class, numApelacion);
         if (tbRecursoApelacion == null) {

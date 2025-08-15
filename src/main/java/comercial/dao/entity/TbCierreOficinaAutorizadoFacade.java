@@ -1,7 +1,3 @@
-/*
- * To change this template, choose Tools | Templates
- * and open the template in the editor.
- */
 package comercial.dao.entity;
 
 import comercial.entity.TbCierreOficinaAutorizado;
@@ -27,7 +23,7 @@ public class TbCierreOficinaAutorizadoFacade extends AbstractFacade<TbCierreOfic
 			WHERE t.idCorrOficinaRecaudacion = :idCorrOficinaRecaudacion 
 			AND t.flagPendiente = :flagPendiente""";
     	
-        TbCierreOficinaAutorizado tbCierreCajeroAutorizado = (TbCierreOficinaAutorizado) s.createQuery(hql, TbCierreOficinaAutorizado.class)
+        TbCierreOficinaAutorizado tbCierreCajeroAutorizado = s.createQuery(hql, TbCierreOficinaAutorizado.class)
 	        .setParameter("idCorrOficinaRecaudacion", idOficina)
 	        .setParameter("flagPendiente", true)
 	        .setMaxResults(1)

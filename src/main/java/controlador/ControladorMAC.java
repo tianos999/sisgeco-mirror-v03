@@ -3206,6 +3206,7 @@ public class ControladorMAC {
       String tipoServicioSolicitado = "";
       String opcionImpresion = "";
       Parametro tipoAnexo = null;
+      
       switch (opcionDuplicado) {
         case 1: {
           tbSolcitudServ = delegateMAC.buscarSolicitudServicio(Long.parseLong(numDuplicado));
@@ -3784,7 +3785,6 @@ public class ControladorMAC {
           view = "/flujo/mac_ingresoSolicitudServicioSinCostoCompVerificacionPosterior";
           break;
       }
-
     } catch (Exception r) {
       verlog.warn(r.toString(), r);
       return "#";
@@ -4026,7 +4026,6 @@ public class ControladorMAC {
     return JSONSerializer.toJSON(respuesta).toString();
   }
 
-  //
   @RequestMapping(value = "anularSolicitudServicio.htm")
   public @ResponseBody String anularSolicitudServicio(ModelMap modelo, HttpServletRequest request) {
     TO_Respuesta respuesta = new TO_Respuesta();
@@ -4079,6 +4078,7 @@ public class ControladorMAC {
     String $fechaInicio = Util_Request.getString(request, "fechaInicio");
     Date fechaFin = null;
     Date fechaInicio = null;
+    
     try {
       if ($fechaFin != null) {
         fechaFin = Fecha.getDate($fechaFin);
@@ -4428,7 +4428,6 @@ public class ControladorMAC {
       parametros.put("reccol_serie", null);
       parametros.put("reccol_codigo", null);
       parametros.put("reccol_verificacion", null);
-
       parametros.put("SUBREPORT_DIR", helper.Utiles_Recursos.getSUBREPORT_DIR());
 
       visualizarReporteWeb("pdf", parametros, "Rep_Mac_ReciboPago_x_NumRecibo", req, res,
@@ -4454,7 +4453,6 @@ public class ControladorMAC {
     try {
       parametros.put("nro_solicitud", nro_solicitud);
       parametros.put("duplicado", duplicado);
-      // parametros.put("SUBREPORT_DIR", helper.Utiles_Recursos.getSUBREPORT_DIR());
     } catch (Exception ex) {
       verlog.warn(ex.toString(), ex);
     }

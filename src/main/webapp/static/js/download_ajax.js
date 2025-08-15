@@ -129,9 +129,9 @@ function crearDialogDescargaImpresion(url, data, botonReporte, labelMensaje, tex
     dt += "\u0027" + textoMensajeEspera + "\u0027,";
     dt += "\u0027" + textoMensajeExito + "\u0027,";
     dt += "\u0027" + textoMensajeError + "\u0027";
-    dt += ");\u0022><img src=\u0022imagenes/pdflogoicono.png\u0022 class=\u0022imgTipoSalidaXX\u0022></button>";
+    dt += ");\u0022><img src=\u0022resources/imagenes/pdflogoicono.png\u0022 class=\u0022imgTipoSalidaXX\u0022></button>";
     dt += "</td><td><a href=\u0022" + reportevisor + "\u0022 target=\u0022_blank\u0022><button id=\u0022btnTipoSalidaVISOR\u0022 ";
-    dt += "class=\u0022btnTipoSalidaXX\u0022 onclick=\u0022downloadReporteVisor(\u0027" + botonReporte + "\u0027);\u0022><img src=\u0022imagenes/pantallaicono.png\u0022 ";
+    dt += "class=\u0022btnTipoSalidaXX\u0022 onclick=\u0022downloadReporteVisor(\u0027" + botonReporte + "\u0027);\u0022><img src=\u0022resources/imagenes/pantallaicono.png\u0022 ";
     dt += "class=\u0022imgTipoSalidaXX\u0022></button></a></td><td><button id=\u0022btnTipoSalidaIMPRESORA\u0022 class=\u0022btnTipoSalidaXX\u0022";
     dt += "onclick=\u0022downloadReporteImpresora(";
     dt += "\u0027" + impresorapdf + "\u0027,";
@@ -141,7 +141,7 @@ function crearDialogDescargaImpresion(url, data, botonReporte, labelMensaje, tex
     dt += "\u0027" + textoMensajeEspera + "\u0027,";
     dt += "\u0027" + textoMensajeExito + "\u0027,";
     dt += "\u0027" + textoMensajeError + "\u0027";
-    dt += ");\u0022><img src=\u0022imagenes/impresoraicono.png\u0022 class=\u0022imgTipoSalidaXX\u0022>";
+    dt += ");\u0022><img src=\u0022resources/imagenes/impresoraicono.png\u0022 class=\u0022imgTipoSalidaXX\u0022>";
     dt += "</button></td></tr></table></div>";
     if ($("#divTipoSalida").length > 0) {
         $("#divTipoSalida").remove();
@@ -176,7 +176,7 @@ function crearDialogDescargaImpresionSinVisor(url, data, botonReporte, labelMens
     dt += "\u0027" + textoMensajeEspera + "\u0027,";
     dt += "\u0027" + textoMensajeExito + "\u0027,";
     dt += "\u0027" + textoMensajeError + "\u0027";
-    dt += ");\u0022><img src=\u0022imagenes/pdflogoicono.png\u0022 class=\u0022imgTipoSalidaXX\u0022></button>";
+    dt += ");\u0022><img src=\u0022resources/imagenes/pdflogoicono.png\u0022 class=\u0022imgTipoSalidaXX\u0022></button>";
     dt += "</td><td></td colspan='3'><td><button id=\u0022btnTipoSalidaIMPRESORA\u0022 class=\u0022btnTipoSalidaXX\u0022";
     dt += "onclick=\u0022downloadReporteImpresora(";
     dt += "\u0027" + impresorapdf + "\u0027,";
@@ -186,7 +186,7 @@ function crearDialogDescargaImpresionSinVisor(url, data, botonReporte, labelMens
     dt += "\u0027" + textoMensajeEspera + "\u0027,";
     dt += "\u0027" + textoMensajeExito + "\u0027,";
     dt += "\u0027" + textoMensajeError + "\u0027";
-    dt += ");\u0022><img src=\u0022imagenes/impresoraicono.png\u0022 class=\u0022imgTipoSalidaXX\u0022>";
+    dt += ");\u0022><img src=\u0022resources/imagenes/impresoraicono.png\u0022 class=\u0022imgTipoSalidaXX\u0022>";
     dt += "</button></td></tr></table></div>";
     if ($("#divTipoSalida").length > 0) {
         $("#divTipoSalida").remove();
@@ -345,9 +345,9 @@ function crearDialogDescargaImpresion_test(urlsData, botonReporte, labelMensaje,
     dt += "\u0027" + textoMensajeEspera + "\u0027,";
     dt += "\u0027" + textoMensajeExito + "\u0027,";
     dt += "\u0027" + textoMensajeError + "\u0027";
-    dt += ");\u0022><img src=\u0022imagenes/pdflogoicono.png\u0022 class=\u0022imgTipoSalidaXX\u0022></button>";
+    dt += ");\u0022><img src=\u0022resources/imagenes/pdflogoicono.png\u0022 class=\u0022imgTipoSalidaXX\u0022></button>";
     dt += "</td><td><a href='#'><button id=\u0022btnTipoSalidaVISOR\u0022 ";
-    dt += "class=\u0022btnTipoSalidaXX\u0022 onclick=\u0022downloadReportePorTipo(\u00272\u0027," + setNoComillasT(urlsData) + ",\u0027" + botonReporte + "\u0027);\u0022><img src=\u0022imagenes/pantallaicono.png\u0022 ";
+    dt += "class=\u0022btnTipoSalidaXX\u0022 onclick=\u0022downloadReportePorTipo(\u00272\u0027," + setNoComillasT(urlsData) + ",\u0027" + botonReporte + "\u0027);\u0022><img src=\u0022resources/imagenes/pantallaicono.png\u0022 ";
     dt += "class=\u0022imgTipoSalidaXX\u0022></button></a></td><td><button id=\u0022btnTipoSalidaIMPRESORA\u0022 class=\u0022btnTipoSalidaXX\u0022";
     dt += "onclick=\u0022downloadReportePorTipo(\u00273\u0027,";
     dt += setNoComillasT(urlsData) + ",";
@@ -356,7 +356,7 @@ function crearDialogDescargaImpresion_test(urlsData, botonReporte, labelMensaje,
     dt += "\u0027" + textoMensajeEspera + "\u0027,";
     dt += "\u0027" + textoMensajeExito + "\u0027,";
     dt += "\u0027" + textoMensajeError + "\u0027";
-    dt += ");\u0022><img src=\u0022imagenes/impresoraicono.png\u0022 class=\u0022imgTipoSalidaXX\u0022>";
+    dt += ");\u0022><img src=\u0022resources/imagenes/impresoraicono.png\u0022 class=\u0022imgTipoSalidaXX\u0022>";
     dt += "</button></td></tr></table></div>";
     if ($("#divTipoSalida").length > 0) {
         $("#divTipoSalida").remove();

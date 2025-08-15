@@ -25,10 +25,9 @@ public class TbReaperturaCajeroAutorizadoFacade extends AbstractFacade<TbReapert
     	
     	String hql = """
 			FROM TbReaperturaCajeroAutorizado as t
-			WHERE t.dniRecaudador = :dniRecaudador
-		""";
+			WHERE t.dniRecaudador = :dniRecaudador""";
     	
-        TbReaperturaCajeroAutorizado tbReaperturaCajeroAutorizado = (TbReaperturaCajeroAutorizado) s.createQuery(hql, TbReaperturaCajeroAutorizado.class)
+        TbReaperturaCajeroAutorizado tbReaperturaCajeroAutorizado = s.createQuery(hql, TbReaperturaCajeroAutorizado.class)
 			.setParameter("dniRecaudador", dniRecaudador)
 			.setParameter("flagPendiente", true)
 			.setMaxResults(1)

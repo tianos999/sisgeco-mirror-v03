@@ -400,7 +400,7 @@
 </div>
 
 <script type="text/javascript">  
-    function getListaManzanasMunicipalesAPD_Cat(){ return ${listaManzanaMunicipal};}    
+    function getListaManzanasMunicipalesAPD_Cat(){ return ${listaManzanaMunicipal};}
     var datosAPD_Cat = {
         listProyectoConexiones : ${listProyectoConexiones},
         listTOProyectoConexiones : getListaTOProyectoConexiones(${listProyectoConexiones}),

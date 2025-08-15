@@ -161,6 +161,7 @@ import to.TO_Voucher;
 public class BusinessBeanBindingRecaudacion implements BusinessBeanBindingRecaudacionLocal {
 
 	private static Logger verlog = LoggerFactory.getLogger(BusinessBeanBindingRecaudacion.class);
+	
 	@Autowired
 	private TbSupervisorFacadeLocal tbSupervisorFacadeLocal;
 	@Autowired
@@ -1149,12 +1150,12 @@ public class BusinessBeanBindingRecaudacion implements BusinessBeanBindingRecaud
 		String descripcionOficina = idOficina + " - " + descripcion;
 		TbRecaudacionDiaria tbRecaudacionDiaria = tbRecaudacionDiariaFacadeLocal.buscarUltimaRecaudacionOficinaADia(s,
 				idOficina, now.getDate());
+		
 		if (tbRecaudacionDiaria != null) {
-			// TbCierreCajero tbCierreCajero = tbRecaudacionDiaria.getTbCierreCajero();
-			TbRecaudador tbRecaudador = (TbRecaudador) s
-					.createNamedQuery("TbRecaudador.findByDniRecaudador", TbRecaudador.class)
-					.setParameter("dniRecaudador", tbRecaudacionDiaria.getDniRecaudador()).uniqueResultOptional()
-					.orElse(null);
+			TbRecaudador tbRecaudador = (TbRecaudador) s.createNamedQuery("TbRecaudador.findByDniRecaudador", TbRecaudador.class)
+				.setParameter("dniRecaudador", tbRecaudacionDiaria.getDniRecaudador()).uniqueResultOptional()
+				.orElse(null);
+			
 			Date diaUltimaRecaudacion = tbRecaudacionDiaria.getFecha();
 			Fecha fechaUltimaRecaudacion = new Fecha(diaUltimaRecaudacion);
 			Boolean isRecaudadorElectronico = tbRecaudador.getFlagRecaudadorElectronico();
@@ -4651,15 +4652,17 @@ public class BusinessBeanBindingRecaudacion implements BusinessBeanBindingRecaud
 	        Boolean booleanFalse = Boolean.FALSE;
 
 	        // -- MIGRACION: Usar HQL en lugar de Criteria API --
-	        String hql = "FROM TbReciboFacturacion r " +
-	                "WHERE r.tbSuministro.numInscripcion = :numInscripcion " +
-	                "AND r.idEstadoReciboT IN :estados " +
-	                "AND r.flagEnConvenio = :flagEnConvenio " +
-	                "AND r.flagJudicial = :flagJudicial " +
-	                "AND r.flagSaneado = :flagSaneado " +
-	                "AND r.flagCanceladoAnticipo = :flagCanceladoAnticipo " +
-	                "AND r.flagResponsabilidadPago = :flagResponsabilidadPago " +
-	                "ORDER BY r.idCorrRecfac ASC";
+	        String hql = """
+              FROM TbReciboFacturacion r 
+              WHERE r.tbSuministro.numInscripcion = :numInscripcion 
+              AND r.idEstadoReciboT IN :estados 
+              AND r.flagEnConvenio = :flagEnConvenio 
+              AND r.flagJudicial = :flagJudicial 
+              AND r.flagSaneado = :flagSaneado 
+              AND r.flagCanceladoAnticipo = :flagCanceladoAnticipo 
+              AND r.flagResponsabilidadPago = :flagResponsabilidadPago 
+              ORDER BY r.idCorrRecfac ASC;""";
+	        
 	        TbReciboFacturacion tbReciboFacturacion = s.createQuery(hql, TbReciboFacturacion.class)
 	                .setParameter("numInscripcion", numSuministro)
 	                .setParameter("estados", Arrays.asList(arregloEstadosReciboFacturacion))
@@ -4943,7 +4946,12 @@ public class BusinessBeanBindingRecaudacion implements BusinessBeanBindingRecaud
 			String codigoRecibo, String verificacionRecibo) {
 		TO_InfoComprobanteParaPagoElectronico tO_InfoComprobanteParaPagoElectronico = null;
 		
-		String hql = "FROM TbNota n WHERE n.notaSerie = :serieRecibo AND n.notaCodigo = :codigoRecibo AND n.notaVerificacion = :verificacionRecibo";
+		String hql = """
+		  FROM TbNota n 
+		  WHERE n.notaSerie = :serieRecibo 
+		  AND n.notaCodigo = :codigoRecibo 
+		  AND n.notaVerificacion = :verificacionRecibo""";
+		
 		TbNota tbNotaTemp = s.createQuery(hql, TbNota.class)
 		    .setParameter("serieRecibo", serieRecibo)
 		    .setParameter("codigoRecibo", codigoRecibo)
@@ -5044,11 +5052,12 @@ public class BusinessBeanBindingRecaudacion implements BusinessBeanBindingRecaud
 			String codigoRecibo, String verificacionRecibo) {
 		TO_InfoComprobanteParaPagoElectronico tO_InfoComprobanteParaPagoElectronico = null;
 		
-			String hql = "FROM TbReciboColateral r " +
-		             "JOIN FETCH r.tbSolicitudServicio " +
-		             "WHERE r.reccolSerie = :serieRecibo " +
-		             "AND r.reccolCodigo = :codigoRecibo " +
-		             "AND r.reccolVerificacion = :verificacionRecibo";
+			String hql = """
+              FROM TbReciboColateral r 
+              JOIN FETCH r.tbSolicitudServicio 
+              WHERE r.reccolSerie = :serieRecibo 
+              AND r.reccolCodigo = :codigoRecibo 
+              AND r.reccolVerificacion = :verificacionRecibo;""";
 	
 			TbReciboColateral tbReciboColateral = s.createQuery(hql, TbReciboColateral.class)
 			    .setParameter("serieRecibo", serieRecibo)
@@ -5120,7 +5129,12 @@ public class BusinessBeanBindingRecaudacion implements BusinessBeanBindingRecaud
 		TO_InfoComprobanteParaPagoElectronico tO_InfoComprobanteParaPagoElectronico = null;
 		int tipoDocumentoElectronico = -1;
 		
-		String hql = "FROM TbComprobantePago c WHERE c.reccolSerie = :serieRecibo AND c.reccolCodigo = :codigoRecibo AND c.reccolVerificacion = :verificacionRecibo";
+		String hql = """
+		  FROM TbComprobantePago c 
+		  WHERE c.reccolSerie = :serieRecibo 
+		  AND c.reccolCodigo = :codigoRecibo 
+		  AND c.reccolVerificacion = :verificacionRecibo""";
+		
 		TbComprobantePago tbComprobantePago = s.createQuery(hql, TbComprobantePago.class)
 		    .setParameter("serieRecibo", serieRecibo)
 		    .setParameter("codigoRecibo", codigoRecibo)
@@ -5202,7 +5216,6 @@ public class BusinessBeanBindingRecaudacion implements BusinessBeanBindingRecaud
 	public List<TbReciboFacturacion> buscarRecibos_del_Suministros_con_nota(Long num_inscripcion) throws Exception {
 		Session s = null;
 		List<TbReciboFacturacion> lista = null;
-		// TableBeanBinding_SuministroReciboFacturacion tbbsrf = null;
 		try {
 			s = Sesion.getSesionComercial();
 			lista = beanBindingRecaudacionDAOLocal.buscarRecibos_del_Suministros_con_nota(s, num_inscripcion);
