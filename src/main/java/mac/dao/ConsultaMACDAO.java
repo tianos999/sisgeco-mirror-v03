@@ -1300,7 +1300,7 @@ public class ConsultaMACDAO implements ConsultaMACDAOLocal {
         where o.idCorrNumContratoPendiente = :numContrato
         """;
 
-    tbContratoSuministroPendiente = s.createNativeQuery(hql, TbContratoSuministroPendiente.class)
+    tbContratoSuministroPendiente = s.createQuery(hql, TbContratoSuministroPendiente.class)
         .setParameter("numContrato", numContrato).uniqueResultOptional().orElse(null);
 
     return tbContratoSuministroPendiente;
