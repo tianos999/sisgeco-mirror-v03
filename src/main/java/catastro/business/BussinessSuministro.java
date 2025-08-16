@@ -7495,8 +7495,6 @@ public class BussinessSuministro implements BussinessSuministroLocal {
 
       tbNegociacion = tbReclamoFacadeLocal.obtenerTbNegociacionParaGenerarRecibosRefacturados(
           tbReclamo, tbRecursoReconsideracion, tbSolicitudAplicacion);
-      // String[] mensajeClientePresenteYPlazoVencidoImpugnar =
-      // getMensajeClientePresente(tbNegociacion);
       datosReclamoRegistrarSuministro.setNumNegociacion(tbNegociacion.getIdCorrNegociacion());
       datosReclamoRegistrarSuministro.setHoraIniNegociacion(
           new Fecha(tbNegociacion.getHoraFinNegociacion(), Fecha.DATE_FORMAT_HOUR).getFecha());
@@ -7525,10 +7523,6 @@ public class BussinessSuministro implements BussinessSuministroLocal {
           .setFlagClientePresente(tbNegociacion.getFlagClientePresente());
       datosReclamoRegistrarSuministro
           .setFlagPredioFactibleDeuda(tbReclamo.getFlagPredioFactibleDeuda());
-      // datosReclamoRegistrarSuministro.setMensajeClientePresente(mensajeClientePresenteYPlazoVencidoImpugnar[0]);
-      // datosReclamoRegistrarSuministro.setFlagClienteNoPresentePlazoVencidoImpugnar((mensajeClientePresenteYPlazoVencidoImpugnar[1].equals("0"))
-      // ? null : (mensajeClientePresenteYPlazoVencidoImpugnar[1].equals("1")) ? Boolean.FALSE :
-      // Boolean.TRUE);
       List<mac_TableBeanBinding_Consulta_Cuenta_Corriente_Cabecera> cuentaCorrienteCabecera =
           consultaMACDAOLocal.buscarConsultaCuentaCorrienteDatos(s,
               tbReclamo.getTbSuministro().getNumInscripcion());
@@ -7745,8 +7739,6 @@ public class BussinessSuministro implements BussinessSuministroLocal {
     unidadesUso = unidadesUso + (cantidadDomestica1 > 0 || cantidadDomestica2 > 0
         ? cantidadDomestica1 + " " + Parametro.IdCategoria_DOMESTICA_I.getDescripcion() + ", "
         : "");
-    // unidadesUso = unidadesUso + (cantidadDomestica2 > 0 ? cantidadDomestica2 + " " +
-    // Parametro.IdCategoria_DOMESTICA_II.getDescripcion() + ", " : "");
     unidadesUso = unidadesUso + (cantidadComercial > 0
         ? cantidadComercial + " " + Parametro.IdCategoria_COMERCIAL.getDescripcion() + ", "
         : "");
@@ -7961,7 +7953,7 @@ public class BussinessSuministro implements BussinessSuministroLocal {
         throw new ExceptionComercial("SUMINISTRO NO EXISTE");
       }
       to_fichaCatastral = new TO_FichaCatastral();
-      System.out.println("======= obtenerDatosFichaCatastral ===========");
+      
       // CODIGO CATASTRAL
       to_fichaCatastral.setIdProvincia(tbSuministro.getIdProvincia());
       to_fichaCatastral.setIdDistrito(tbSuministro.getIdDistrito());
@@ -8150,15 +8142,6 @@ public class BussinessSuministro implements BussinessSuministroLocal {
       toFichaCatastralListas.setListaRespuestaBasica(listaRespuestaBasica);
       toFichaCatastralListas.setListaTipoMaterialPista(listaTipoMaterialPista);
       toFichaCatastralListas.setListaNivelPresionConAgua(listaNivelPresionConAgua);
-
-      // toFichaCatastralListas.setToSuministro(getFichaCatastralSuministro(tbSuministro));
-      // toFichaCatastralListas.setToPredio(getFichaCatastralPredio(tbSuministro.getTbPredio()));
-      // toFichaCatastralListas.setToCliente(getFichaCatastralCliente(new
-      // ArrayList<TbSuministroTitular>(tbSuministro.getTbSuministroTitularCollection())));
-      // toFichaCatastralListas.setToMedidor(getFichaCatastralMedidor(s, numInscripcion));
-      // toFichaCatastralListas.setParameteritud(tbSuministro.getLongitud());
-      // toFichaCatastralListas.setLatitud(tbSuministro.getLatitud());
-
     } catch (Exception e) {
       throw e;
     } finally {
@@ -8418,14 +8401,6 @@ public class BussinessSuministro implements BussinessSuministroLocal {
     tbFicha.setSubloteNuevo(toFicha.getSubloteNuevo());
     tbFicha.setFechaSupervision(new Fecha(toFicha.getFechaSupervision()).getDate());
     tbFicha.setNumeroFicha(toFicha.getNumeroFicha());
-    // if(tbSuministro!=null){
-    // tbFicha.setIdSectorAgua;tbSuministro.get
-    // tbFicha.setIdSectorDesague;
-    // tbFicha.setNumRutaLectura;
-    // tbFicha.setNumSecuenciaLectura;
-    // tbFicha.setNumRutaReparto;
-    // tbFicha.setIdCiclo;
-    // }
     tbFicha.setIdTipoDocumentoEntrevistadoT(toFicha.getIdTipoDocumentoEntrevistadoT());
     tbFicha.setNumDocumentoEntrevistado(toFicha.getNumDocumentoEntrevistado());
     tbFicha.setIdTipoResponsableEntrevistadoT(toFicha.getIdTipoResponsableEntrevistadoT());
@@ -8721,8 +8696,7 @@ public class BussinessSuministro implements BussinessSuministroLocal {
       throws Exception {
 
     String sql = """
-        	select * from sp_cat_suministro_esta_georreferenciado(:numSuministro);
-        """;
+        	select * from sp_cat_suministro_esta_georreferenciado(:numSuministro);""";
 
     Boolean suministroEstaGeorreferenciado = s.createNativeQuery(sql, Boolean.class)
         .setParameter("numSuministro", numSuministro).uniqueResult();
@@ -8818,8 +8792,6 @@ public class BussinessSuministro implements BussinessSuministroLocal {
     tbSolicitudServicioConfimacion.setFechaSeguimientoUlt(fechaProceso);
     s.merge(tbSolicitudServicioConfimacion);
     s.flush();
-    // System.out.println("SEGU 3 tbSeguimientoSolicitudServicio : " +
-    // tbSeguimientoSolicitudServicio.getNumSeguimiento());
   }
 
   @Override
@@ -8875,32 +8847,33 @@ public class BussinessSuministro implements BussinessSuministroLocal {
   @Override
   public boolean reemplazarTitularSuministro(TbSuministroTitular tbSuministroTitularBaja,
       TbSuministroTitular tbSuministroTitularAlta, TbSuministro tbSuministro) throws Exception {
+    
     Session s = null;
     boolean flag = false;
+    Transaction tx = null;
+    
     try {
       s = Sesion.getSesionComercial();
+      
       TbCliente tbClienteBaja = tbSuministroTitularBaja.getTbCliente();
       TbClientePK tbClientePKBaja = tbClienteBaja.getTbClientePK();
 
       TbCliente tbClienteAlta = tbSuministroTitularAlta.getTbCliente();
       TbClientePK tbClientePKAlta = tbClienteAlta.getTbClientePK();
+      
+      boolean condition01 = Parametro.IdTipoResponsableT_PROPIETARIO.compare(tbSuministroTitularBaja.getIdTipoResponsableT());
+      boolean condition02 = Parametro.IdTipoDocumentoT_CORRE_PRO_DIS.compare(tbClientePKBaja.getIdTipoDocumentoT());
+      boolean condition03 = Long.parseLong(tbClientePKBaja.getIdCliente()) == tbSuministro.getNumInscripcion();
 
-      if (Parametro.IdTipoResponsableT_PROPIETARIO
-          .compare(tbSuministroTitularBaja.getIdTipoResponsableT())) {
-        if (!(Parametro.IdTipoDocumentoT_CORRE_PRO_DIS
-            .compare(tbClientePKBaja.getIdTipoDocumentoT())
-            && Long.parseLong(tbClientePKBaja.getIdCliente()) == tbSuministro
-                .getNumInscripcion())) {
-          throw new ExceptionComercial(
-              "NO EST&Aacute; PERMITIDO DAR DE BAJA A TITULAR MEDIANTE ESTA OPCI&Oacute;N");
-        }
+      if (condition01 && !condition02 && condition03) {
+        throw new ExceptionComercial( "NO EST&Aacute; PERMITIDO DAR DE BAJA A TITULAR MEDIANTE ESTA OPCI&Oacute;N");
       }
-      administrarSuministroDAOLocal.reemplazarTitularSuministro(s, tbSuministroTitularBaja,
-          tbSuministroTitularAlta, tbSuministro);
+      
+      administrarSuministroDAOLocal.reemplazarTitularSuministro(s, tbSuministroTitularBaja,tbSuministroTitularAlta, tbSuministro);
 
       flag = true;
-      TbComportamientoComercial comportamientoComercial = new TbComportamientoComercial();
-      comportamientoComercial.setDescripcion("SE ACTUALIZÓ TITULAR DE SUMINISTRO DE "
+      
+      String descripcion = "SE ACTUALIZÓ TITULAR DE SUMINISTRO DE "
           + Parametro.getTipoDocumento(tbClientePKBaja.getIdTipoDocumentoT()).getDescripcion() + " "
           + tbClientePKBaja.getIdCliente() + " - "
           + Funciones.getNombreCompletoApellidosNombre(tbClienteBaja.getNombreCliente(),
@@ -8911,18 +8884,24 @@ public class BussinessSuministro implements BussinessSuministroLocal {
           + Funciones.getNombreCompletoApellidosNombre(tbClienteAlta.getNombreCliente(),
               tbClienteAlta.getApellidoPaterno(), tbClienteAlta.getApellidoMaterno())
           + ". POR USUARIO " + servicioUsuario.getDniUsuario() + " - "
-          + servicioUsuario.getUsuarioLogueado());
-
+          + servicioUsuario.getUsuarioLogueado();
+      
+      TbComportamientoComercial comportamientoComercial = new TbComportamientoComercial();
+      comportamientoComercial.setDescripcion(descripcion);
       comportamientoComercial.setFechaProceso(Calendar.getInstance().getTime());
-      comportamientoComercial
-          .setIdTipoAnexo(Parametro.IdAnexo_ACTUALIZACION_TITULAR_SUMINISTRO.getVal());
-      comportamientoComercial
-          .setNumAnexo("" + tbSuministroTitularAlta.getTbCliente().getTbClientePK().getIdCliente());
+      comportamientoComercial.setIdTipoAnexo(Parametro.IdAnexo_ACTUALIZACION_TITULAR_SUMINISTRO.getVal());
+      comportamientoComercial.setNumAnexo("" + tbSuministroTitularAlta.getTbCliente().getTbClientePK().getIdCliente());
       comportamientoComercial.setTbSuministro(tbSuministro);
       comportamientoComercial.setIdUsuarioRegistro(servicioUsuario.getDniUsuario());
+      
+      tx = Ses.beginTransaction(s);
       s.persist(comportamientoComercial);
       s.flush();
+      tx.commit();
     } catch (Exception e) {
+      if (tx != null) {
+        tx.rollback();
+      }
       throw e;
     } finally {
       Sesion.cerrarSession(s);

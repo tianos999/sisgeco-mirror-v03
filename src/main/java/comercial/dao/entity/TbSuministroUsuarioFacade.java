@@ -34,8 +34,7 @@ public class TbSuministroUsuarioFacade extends AbstractFacade<TbSuministroTitula
 
     String hql = """
     	from TbSuministroTitular t
-    	where t.tbSuministro.numInscripcion = :numInscripcion
-        """;
+    	where t.tbSuministro.numInscripcion = :numInscripcion""";
 
     lista = s.createNamedQuery(hql, TbSuministroTitular.class)
         .setParameter("numInscripcion", numInscripcion).list();
@@ -50,7 +49,7 @@ public class TbSuministroUsuarioFacade extends AbstractFacade<TbSuministroTitula
     try {
       lista = s
           .createNativeQuery(
-              "select o.* from tb_suministro_titular as o where o.num_inscripcion = :numInscripcion")
+              "select o.* from tb_suministro_titular as o where o.num_inscripcion = :numInscripcion", TbSuministroTitular.class)
           .addEntity(TbSuministroTitular.class).setParameter("numInscripcion", numInscripcion).list();
 
     } catch (Exception e) {
@@ -62,31 +61,34 @@ public class TbSuministroUsuarioFacade extends AbstractFacade<TbSuministroTitula
   @Override
   public String findSumiTitularByNumInscripcionIdCliente(Session s, String numInscripcion,
       String idCliente) throws Exception {
+    
     String tipoResponsable = null;
+    
     try {
       
       String sql01 = """
           select o.id_tipo_responsable_t 
-          from Tb_Suministro_Titular as o 
-          where o.num_inscripcion = :numInscripcion
-          and o.id_cliente = :idCliente
-          and o.habilitado"
-              """;
+          from tb_suministro_titular o 
+          where CAST(o.num_inscripcion AS CHAR(50)) = :numInscripcion 
+          and CAST(o.id_cliente AS CHAR(50)) = :idCliente 
+          and o.habilitado 
+          order by id_corr_detalle_suministro_usuario desc 
+          limit 1""";
       
-      tipoResponsable = (String) (s.createNativeQuery(sql01)
-          .setParameter("idCliente", idCliente)
+      tipoResponsable = s.createNativeQuery(sql01, String.class)
+          .setParameter("idCliente", idCliente.trim())
           .setParameter("numInscripcion", numInscripcion.trim())
-          .uniqueResult());
+          .uniqueResult();
 
       String sql02 = """
         select descripcion 
         from tb_objeto_tipo 
-        where id_objeto_tipo = :tipoResponsable
+        where id_objeto_tipo = :tipoResponsable 
         and id_tabla_tipo = '3010'""";
       
-      tipoResponsable = (String) (s.createNativeQuery(sql02)
+      tipoResponsable = s.createNativeQuery(sql02, String.class)
           .setParameter("tipoResponsable", tipoResponsable)
-          .uniqueResult());
+          .uniqueResult();
 
     } catch (Exception e) {
       tipoResponsable = null;
@@ -110,10 +112,9 @@ public class TbSuministroUsuarioFacade extends AbstractFacade<TbSuministroTitula
           from tb_suministro_titular as tst 
           inner join tb_suministro as ts on tst.num_inscripcion = ts.num_inscripcion 
           where ts.habilitado 
-          and tst.id_cliente like :idCliente
-          """;
+          and tst.id_cliente like :idCliente""";
       
-      lista = s.createNativeQuery(sql)
+      lista = s.createNativeQuery(sql, ca_TableBeanBinding_Suministros_x_CodCastastral.class)
           .setParameter("idCliente", idCliente)
           .setResultTransformer(
               Transformers.aliasToBean(ca_TableBeanBinding_Suministros_x_CodCastastral.class))
@@ -194,13 +195,13 @@ public class TbSuministroUsuarioFacade extends AbstractFacade<TbSuministroTitula
 
     String hql = """
         	from TbSuministroTitular t
-        	where t.tbSuministro.numInscripcion = :numInscripcion
-        """;
+        	where t.tbSuministro.numInscripcion = :numInscripcion""";
 
     Query<TbSuministroTitular> criteria = s.createQuery(hql, TbSuministroTitular.class);
     criteria.setParameter("numInscripcion", numInscripcion);
 
     List<TbSuministroTitular> tbSuministroTitularList = criteria.list();
+    
     if (tbSuministroTitularList.isEmpty())
       throw new ExceptionComercial("SUMINISTRO NO ENCONTRADO");
     else {

@@ -46,7 +46,9 @@ import jakarta.xml.bind.annotation.XmlRootElement;
     @NamedQuery(name = "TbSuministroTitular.findTitularSuministroHabilitadoBySuministro",
         query = "SELECT t FROM TbSuministroTitular t WHERE t.tbSuministro.numInscripcion = :numInscripcion AND t.habilitado = :habilitado")})
 public class TbSuministroTitular implements Serializable {
+  
   private static final long serialVersionUID = 1L;
+  
   @Id
   @Basic(optional = false)
   @Column(name = "id_corr_detalle_suministro_usuario")

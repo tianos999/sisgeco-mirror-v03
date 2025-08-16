@@ -238,8 +238,10 @@ public class CalidadDAO {
 
   public int actualizarCantidadControlCalidadPrograma(Session s, Integer cantidad,
       Long idPrograma) {
-    String sql = "UPDATE control_calidad.tb_control_calidad_programa " +
-        "SET cantidad = :cantidad WHERE numero_programa = :idPrograma";
+    String sql = """
+      UPDATE control_calidad.tb_control_calidad_programa 
+      SET cantidad = :cantidad 
+      WHERE numero_programa = :idPrograma""";
 
     NativeQuery<?> query = s.createNativeQuery(sql, Object.class);
     query.setParameter("cantidad", cantidad);

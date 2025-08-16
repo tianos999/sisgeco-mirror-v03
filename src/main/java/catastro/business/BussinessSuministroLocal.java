@@ -18,7 +18,6 @@ import comercial.entity.TbDesagueIndustrialFacturado;
 import comercial.entity.TbDesagueIndustrialInspeccion;
 import comercial.entity.TbDesagueIndustrialInspeccionAnexo02;
 import comercial.entity.TbDocumentosEscaneados;
-import comercial.entity.TbIncidenciaOperacional;
 import comercial.entity.TbPredio;
 import comercial.entity.TbPredioDireccion;
 import comercial.entity.TbPredioTitular;

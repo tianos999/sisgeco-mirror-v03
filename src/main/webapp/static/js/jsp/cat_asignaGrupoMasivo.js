@@ -123,18 +123,18 @@ function asignarAGM_Cat(){
     }, 
     function(datare){
         ejecutarSuccessDefault(datare,
-            function(mensaje,datar){          
+            function(mensaje,datar) {
                 mensaje = replaceAll(mensaje, "lbinfo2", "lbFracaso");
-                $("#mensajeAGM_Cat").html(mensaje); 
+                $("#mensajeAGM_Cat").html(mensaje);
                 var data = JSON.parse(datar);
-                $("#mensaje2AGI_Cat").html("<span class=\u0027lbFracaso\u0027>SUMINISTROS NO ASIGNADOS:\u000A "+data+"</span>");
+                $("#mensaje2AGI_Cat").html("<span class=\u0027lbFracaso\u0027>SUMINISTROS NO ASIGNADOS:\u000A "+datar+"</span>");
             },
             function(mensaje){
                 mensaje = replaceAll(mensaje, "lbFracaso", "lbinfo2");
                 $("#mensajeAGM_Cat").html(mensaje);
                 $("#txtIdGrupoAGM_Cat").val("");
                 $("#txtDescGrupoAGM_Cat").val("");
-                $("#txtNumInscripcionAGM_Cat").val("");                
+                $("#txtNumInscripcionAGM_Cat").val("");
                 $("#listAGM_Cat").clearGridData();
                 $("#btnAsignarAGM_Cat").button("option","disabled",true);
                 $("#listAGM_Cat").trigger('reloadGrid');
@@ -157,7 +157,7 @@ function addSuministroAGM_Cat(suministro){
     suministro.btnEliminar="<button class=\u0027btnatend\u0027 type=\u0027button\u0027 id='btnDelAGM_Mac'"+suministro.id+" onclick='delSuministroAGM_Cat("+suministro.id+")' ><img src=\u0027resources/imagenes/delete_icon.png\u0027 width=\u002716px\u0027 height=\u002716px\u0027 /></button>";
     $("#listAGM_Cat").addRowData(0,suministro,"first");
     $("#listAGM_Cat").trigger('reloadGrid');
-    $("#btnAsignarAGM_Cat").button("option","disabled",false);                     
+    $("#btnAsignarAGM_Cat").button("option","disabled",false);
 }
 
 function delSuministroAGM_Cat(id){    
@@ -227,7 +227,7 @@ function crearComponentesAGM_Cat(){
     });   
     $("#btnAsignarAGM_Cat").button("option","disabled",true);
 }
-function cambiarGrupoATablaSuministroGrupo(){     
+function cambiarGrupoATablaSuministroGrupo() {
      var data= [];        
     data= eval($("#listAGM_Cat").getGridParam('data'));
     if(data.length>0){

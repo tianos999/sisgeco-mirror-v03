@@ -1050,8 +1050,9 @@ public class AdministrarSuministroDAO implements AdministrarSuministroDAOLocal {
           from tb_suministro_titular
           where num_inscripcion = :num_inscripcion
           and trim(id_tipo_responsable_t) = '1'
-          and habilitado = true
-          """;
+          and habilitado = true 
+          order by id_corr_detalle_suministro_usuario desc 
+          limit 1""";
 
       String clientePk = sesion.createNativeQuery(sql, String.class)
           .setParameter("num_inscripcion", num_inscripcion).uniqueResult();
@@ -1064,8 +1065,7 @@ public class AdministrarSuministroDAO implements AdministrarSuministroDAOLocal {
               FROM TbCliente c
               JOIN FETCH c.tbClienteDireccion
               WHERE c.tbClientePK.idTipoDocumentoT = :tipoDoc
-              AND c.tbClientePK.idCliente = :idCliente
-            """;
+              AND c.tbClientePK.idCliente = :idCliente""";
 
         cliente = sesion.createQuery(hql, TbCliente.class).setParameter("tipoDoc", tipo_doc)
             .setParameter("idCliente", id_cliente).uniqueResult();
@@ -1248,24 +1248,28 @@ public class AdministrarSuministroDAO implements AdministrarSuministroDAOLocal {
   }
 
   @Override
-  public boolean buscarSuministroxNumContrato(Session sesion, int numContrato)
+  public boolean buscarSuministroxNumContrato(Session s, int numContrato)
       throws RuntimeException {
     boolean existe = false;
+    
     try {
 
       String sql = """
-          select num_inscripcion
-          from tb_suministro
-          where id_corr_num_contrato = :numContrato""";
+        select num_inscripcion
+        from tb_suministro
+        where id_corr_num_contrato = :numContrato
+        order by num_inscripcion desc
+        limit 1""";
 
-      Query<Boolean> query =
-          sesion.createNativeQuery(sql, Boolean.class).setParameter("numContrato", numContrato);
+      Query<String> query = s.createNativeQuery(sql, String.class)
+          .setParameter("numContrato", numContrato);
 
-      existe = query.list() != null && (!query.list().isEmpty());
+      existe = query.list() != null && !query.list().isEmpty();
     } catch (RuntimeException e) {
       verlog.warn("AdministrarSuministroDAO-------->" + e.getMessage());
       throw e;
     }
+    
     return existe;
   }
 
@@ -2019,66 +2023,77 @@ public class AdministrarSuministroDAO implements AdministrarSuministroDAOLocal {
   }
 
   @Override
-  public boolean asignarGrupoASuministro(Session sesion, Long numInscripcion, Integer numGrupo,
+  public boolean asignarGrupoASuministro(Session s, Long numInscripcion, Integer numGrupo,
       Boolean retirarDeGrupo, String motivo, Boolean grupoParaImpresionRecibos)
       throws ExceptionAdministrarSuministro, RuntimeException {
     boolean respuesta = false;
-    String cadenaSQL = "";
-    if (!this.verificarSuministroHabilitado(sesion, numInscripcion)) {
+    
+    if (!this.verificarSuministroHabilitado(s, numInscripcion)) {
       throw new ExceptionAdministrarSuministro("EL SUMINISTRO SE ENCUENTRA ANULADO");
     }
+    
+    Transaction tx = Ses.beginTransaction(s);
+    MutationQuery mutationQuery = null;
     Integer numGrupoAnterior = numGrupo;
+    String descripcion = null;
+    String hql01 = null;
+    String hql02 = null;
+    String hqlTbGrupo = "FROM TbGrupo WHERE numGrupo = :numGrupo";
     String hqlSuministro = "FROM TbSuministro WHERE numInscripcion = :numInscripcion";
-    TbSuministro tbSuministro = sesion.createQuery(hqlSuministro, TbSuministro.class)
+    
+    TbSuministro tbSuministro = s.createQuery(hqlSuministro, TbSuministro.class)
         .setParameter("numInscripcion", numInscripcion).uniqueResult();
-    String hql = "FROM TbGrupo WHERE numGrupo = :numGrupo";
-    TbGrupo tbGrupo = sesion.createQuery(hql, TbGrupo.class)
+    
+    TbGrupo tbGrupo = s.createQuery(hqlTbGrupo, TbGrupo.class)
         .setParameter("numGrupo", numGrupoAnterior).uniqueResult();
+    
     numGrupo = (retirarDeGrupo ? null : numGrupo);
-    String hqlQuery;
-    Query<?> query;
 
     if (numGrupo != null) {
+      
+      hql01 = """
+          UPDATE TbSuministro
+          SET numGrupoControl = :numGrupo
+          WHERE numInscripcion = :numInscripcion
+          OR numInscripcionPadre = :numInscripcion""";
+      
       if (grupoParaImpresionRecibos) {
-        hqlQuery = """
+        hql01 = """
             UPDATE TbSuministro
             SET numGrupoControl = :numGrupo, tbGrupo = :numGrupo
             WHERE numInscripcion = :numInscripcion
             OR numInscripcionPadre = :numInscripcion""";
-      } else {
-        hqlQuery = """
-            UPDATE TbSuministro
-            SET numGrupoControl = :numGrupo
-            WHERE numInscripcion = :numInscripcion
-            OR numInscripcionPadre = :numInscripcion""";
       }
-
-      query = sesion.createQuery(hqlQuery, Object.class).setParameter("numGrupo", numGrupo)
+      
+      mutationQuery = s.createMutationQuery(hql01)
+          .setParameter("numGrupo", numGrupo)
           .setParameter("numInscripcion", numInscripcion);
 
     } else {
+      
+      hql02 = """
+          UPDATE TbSuministro
+          SET tbGrupo = null
+          WHERE numInscripcion = :numInscripcion
+          OR numInscripcionPadre = :numInscripcion""";
+      
       if (grupoParaImpresionRecibos) {
-        hql = """
+        hql02 = """
             UPDATE TbSuministro SET numGrupoControl = null, tbGrupo = null
             WHERE numInscripcion = :numInscripcion
             OR numInscripcionPadre = :numInscripcion""";
-      } else {
-        hql = """
-            UPDATE TbSuministro
-            SET tbGrupo = null
-            WHERE numInscripcion = :numInscripcion
-            OR numInscripcionPadre = :numInscripcion""";
       }
-
-      query = sesion.createQuery(hql, Object.class).setParameter("numInscripcion", numInscripcion);
+      
+      mutationQuery = s.createMutationQuery(hql02)
+          .setParameter("numInscripcion", numInscripcion);
     }
 
-    int updateCount = query.executeUpdate();
+    int updateCount = mutationQuery.executeUpdate();
+    
     // Registrar comportamiento comercial si corresponde
     if (retirarDeGrupo || (tbGrupo != null && !tbGrupo.equals(tbSuministro.getTbGrupo()))) {
       TbComportamientoComercial tbComportamientoComercial = new TbComportamientoComercial();
-
-      String descripcion;
+      
       if (retirarDeGrupo) {
         descripcion = "SE RETIRÓ DE GRUPO: " + numGrupoAnterior + " - "
             + tbGrupo.getDescripcionGrupo() + ", CON MOTIVO : " + motivo + " POR USUARIO "
@@ -2102,9 +2117,12 @@ public class AdministrarSuministroDAO implements AdministrarSuministroDAOLocal {
               ? String.valueOf(tbSuministro.getTbGrupo().getNumGrupo())
               : ""));
 
-      sesion.persist(tbComportamientoComercial);
+      s.persist(tbComportamientoComercial);
     }
-    sesion.flush();
+    
+    s.flush();
+    tx.commit();
+    
     respuesta = true;
     return respuesta;
   }
@@ -2599,19 +2617,46 @@ public class AdministrarSuministroDAO implements AdministrarSuministroDAOLocal {
   public void reemplazarTitularSuministro(Session s, TbSuministroTitular tbSuministroUsuarioBaja,
       TbSuministroTitular tbSuministroUsuarioAlta, TbSuministro tbSuministro) throws Exception {
     Transaction tx = null;
+    
     try {
       tx = Ses.beginTransaction(s);
-
-      s.merge(tbSuministro);
-      s.flush();
-
+      
+      // al usar metodo 'MERGE' toma bastaste tiempo, se cambio a query Nativo
+      //s.merge(tbSuministro);
+      //s.flush();
+      
+      String sql01 = """
+      UPDATE TbSuministro 
+      SET direccionTitularSuministro = :direccionTitularSuministro ,
+      nombreTitularSuministro = :nombreTitularSuministro 
+      WHERE numInscripcion = :numInscripcion""";
+      
+      MutationQuery mutation01 = s.createMutationQuery(sql01)
+        .setParameter("numInscripcion", tbSuministro.getNumInscripcion())
+        .setParameter("nombreTitularSuministro", tbSuministro.getNombreTitularSuministro())
+        .setParameter("direccionTitularSuministro", tbSuministro.getDireccionTitularSuministro());
+      
+      int updatedCount01 = mutation01.executeUpdate();
+      
       tbSuministroUsuarioAlta.setIdUsuarioRegistroAlta(servicioUsuario.getDniUsuario());
       s.persist(tbSuministroUsuarioAlta);
       s.flush();
-
-      tbSuministroUsuarioBaja.setIdUsuarioRegistroBaja(servicioUsuario.getDniUsuario());
-      s.merge(tbSuministroUsuarioBaja);
-      s.flush();
+      
+      // al usar metodo 'MERGE' toma bastaste tiempo, se cambio a query Nativo
+      //tbSuministroUsuarioBaja.setIdUsuarioRegistroBaja(servicioUsuario.getDniUsuario());
+      //s.merge(tbSuministroUsuarioBaja);
+      //s.flush();
+      
+      String sql02 = """
+      UPDATE TbSuministroTitular 
+      SET idUsuarioRegistroBaja = :idUsuarioRegistroBaja 
+      WHERE idCorrDetalleSuministroUsuario = :idCorrDetalleSuministroUsuario""";
+      
+      MutationQuery mutation02 = s.createMutationQuery(sql02)
+        .setParameter("idCorrDetalleSuministroUsuario", tbSuministroUsuarioBaja.getIdCorrDetalleSuministroUsuario())
+        .setParameter("idUsuarioRegistroBaja", servicioUsuario.getDniUsuario());
+      
+      int updatedCount02 = mutation02.executeUpdate();
 
       // Actualizamos titular de Predio(para el suministro)
       String hql = """
@@ -2620,7 +2665,9 @@ public class AdministrarSuministroDAO implements AdministrarSuministroDAOLocal {
           AND habilitado = true""";
 
       TbPredioTitular tbPredioTitular = s.createQuery(hql, TbPredioTitular.class)
-          .setParameter("numPredio", tbSuministro.getTbPredio().getNumPredio()).uniqueResult();
+          .setParameter("numPredio", tbSuministro.getTbPredio().getNumPredio())
+          .uniqueResult();
+      
       if (tbPredioTitular != null) {// Existe PredioTitular
         tbPredioTitular.setIdTipoDocumentoT(
             tbSuministroUsuarioAlta.getTbCliente().getTbClientePK().getIdTipoDocumentoT());
@@ -2638,6 +2685,7 @@ public class AdministrarSuministroDAO implements AdministrarSuministroDAOLocal {
         s.merge(tbPredioTitular);
         s.flush();
       }
+      
       // Actualizamos Unidad de uso Cliente
       String hqlUnidadesUso = """
           FROM TbUnidadUso
@@ -2656,7 +2704,9 @@ public class AdministrarSuministroDAO implements AdministrarSuministroDAOLocal {
 
         TbUnidadUsoCliente tbUnidadUsoCliente =
             s.createQuery(hqlTbUnidadUsoCliente, TbUnidadUsoCliente.class)
-                .setParameter("unidadUso", tbUnidadUso).uniqueResult();
+                .setParameter("unidadUso", tbUnidadUso)
+                .uniqueResult();
+        
         if (tbUnidadUsoCliente.getTbCliente().getTbClientePK().getIdTipoDocumentoT()
             .equals(tbSuministroUsuarioBaja.getTbCliente().getTbClientePK().getIdTipoDocumentoT())
             && tbUnidadUsoCliente.getTbCliente().getTbClientePK().getIdCliente()
@@ -2680,14 +2730,14 @@ public class AdministrarSuministroDAO implements AdministrarSuministroDAOLocal {
           s.flush();
         }
       }
+      
       tx.commit();
     } catch (Exception e) {
       verlog.warn("reemplazarTitularSuministro-------->" + e.getMessage());
       if (tx != null) {
         tx.rollback();
       }
-      e.printStackTrace();
-      throw e;
+      throw new ExceptionComercial("OCURRIO UN ERROR AL GUARDAR EL FORMULARIO");
     }
   }
 

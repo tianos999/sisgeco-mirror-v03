@@ -7692,6 +7692,7 @@ public class ControladorCatastro {
         TO_Respuesta respuesta = new TO_Respuesta();
         TbSuministroTitular tbSuministroTitularBaja;
         TbSuministroTitular tbSuministroUsuarioNuevo;
+        
         try {
 
             Long numInscripcion = Util_Request.getLong(request, "numInscri");
@@ -7703,17 +7704,23 @@ public class ControladorCatastro {
             if (!(idTipoDocu.equals(Parametro.IdTipoDocumentoT_DNI.getVal()) || idTipoDocu.equals(Parametro.IdTipoDocumentoT_RUC.getVal()))) {
                 throw new ExceptionAdministrarSuministro("TIPO DE DOCUMENTO DE NUEVO TITULAR DEBE SER DNI o RUC");
             }
+            
             TbCliente propietario = null;
             TbCliente tbCliente = null;
             TbSuministro suministro = delegateCatastro.buscarSuministro_E(numInscripcion);
             String usuarioAlreadyAsignado = delegateCatastro.findSumiTitularByNumInscripcionIdCliente(String.valueOf(numInscripcion), idCliente.trim());
+            
             if (usuarioAlreadyAsignado == null) {
                 propietario = delegateCatastro.buscarPropietario(numInscripcion);
-                if (propietario != null) {//Debe existir propietario
+                
+                // Debe existir propietario
+                if (propietario != null) {
+                  
                     //Datos de Titular de Baja
                     tbSuministroTitularBaja = delegateCatastro.buscarSuministroUsuario(num_SuminUsuario);
                     tbSuministroTitularBaja.setFechaBaja(Calendar.getInstance().getTime());
                     tbSuministroTitularBaja.setHabilitado(false);
+                    
                     //Datos de Titular de Alta
                     tbCliente = delegateCatastro.buscarCliente(new TbClientePK(idTipoDocu, idCliente));
                     suministro.setDireccionTitularSuministro(tbCliente.getTbClienteDireccion().getDireccion());
@@ -7729,6 +7736,9 @@ public class ControladorCatastro {
                     delegateCatastro.reemplazarTitularSuministro(tbSuministroTitularBaja, tbSuministroUsuarioNuevo, suministro);
                     respuesta.setMensaje("SE GUARDÓ SATISFACTORIAMENTE NUEVO TITULAR");
                     respuesta.setId(TO_Respuesta.EXITO);
+                } else {
+                  respuesta.setMensaje("NO EXISTE PROPIETARIO ASIGNADO AL SUMINISTRO: " + numInscripcion);
+                  respuesta.setId(TO_Respuesta.FRACASO);
                 }
             } else {
                 respuesta.setMensaje("EL USUARIO YA ESTA ASIGNADO A ESTE SUMINISTRO COMO " + usuarioAlreadyAsignado);
