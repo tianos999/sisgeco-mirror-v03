@@ -59,10 +59,13 @@ import to.TO_Usuario_Potencial_Asignacion_Plazos;
 @Service
 public class BusinessUsuariosPotencialesVMA implements BusinessUsuariosPotencialesVMALocal {
 
+    @Autowired
     private TbUsuarioPotencialUndFacadeLocal tbUsuarioPotencialUndFacadeLocal;
+
     private TbUsuarioPotencialNotificadoFacadeLocal tbUsuarioPotencialNotificadoFacadeLocal;
     private AdministrarConexionDAOLocal administrarConexionDAOLocal;
     private RegistrarAccionesBusinessLocal registrarAccionesBusinessLocal;
+
     @Autowired
     private ServicioUsuario servicioUsuario;
     @Autowired
@@ -693,14 +696,14 @@ public class BusinessUsuariosPotencialesVMA implements BusinessUsuariosPotencial
         TO_Desague_Industrial_Inspeccion tO_Desague_Industrial_Inspeccion = null;
         try {
             s = Sesion.getSesionComercial();
-            
+
             String hql = """
-            		FROM TbDesagueIndustrialInspeccion as o 
-            		WHERE o.numInscripcion = :numInscripcion 
-            		ORDER BY o.idCorrDesagueIndustrialInspeccion DESC
-            		""";
-            
-            tbDesagueIndustrialInspeccion = (TbDesagueIndustrialInspeccion) s.createQuery(" ")
+                FROM TbDesagueIndustrialInspeccion as o
+                WHERE o.numInscripcion = :numInscripcion
+                ORDER BY o.idCorrDesagueIndustrialInspeccion DESC
+            """;
+
+            tbDesagueIndustrialInspeccion = s.createQuery(hql, TbDesagueIndustrialInspeccion.class)
                     .setParameter("numInscripcion", num_inscripcion)
                     .setMaxResults(1)
                     .uniqueResult();

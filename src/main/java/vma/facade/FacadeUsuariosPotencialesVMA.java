@@ -13,6 +13,7 @@ import java.util.Date;
 import java.util.List;
 import java.util.Map;
 
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import pojo.entity.TableBeanBinding_UndCorteReaperturaVMA;
@@ -35,6 +36,7 @@ import vma.business.BusinessUsuariosPotencialesVMALocal;
 @Service
 public class FacadeUsuariosPotencialesVMA implements FacadeUsuariosPotencialesVMALocal {
 
+    @Autowired
     private BusinessUsuariosPotencialesVMALocal businessUsuariosPotencialesVMALocal;
 
     public BusinessUsuariosPotencialesVMALocal getBusinessUsuariosPotencialesVMALocal() {
