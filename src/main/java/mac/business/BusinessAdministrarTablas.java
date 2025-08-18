@@ -428,10 +428,16 @@ public class BusinessAdministrarTablas implements BusinessAdministrarTablasLocal
 	@Override
 	public TbLocalidadParametros registrarTbLocalidadParametros(TbLocalidadParametros tbLocalidadParametros) {
 		Session s = null;
+		Transaction transaction = null;
 		try {
 			s = Sesion.getSesionComercial();
+			transaction = s.beginTransaction();
 			s.merge(tbLocalidadParametros);
 			s.flush();
+			transaction.commit();
+		} catch (Exception e) {
+			if (transaction != null) transaction.rollback();
+			throw e;
 		} finally {
 			Sesion.cerrarSession(s);
 		}

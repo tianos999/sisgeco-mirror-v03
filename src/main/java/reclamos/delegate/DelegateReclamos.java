@@ -148,7 +148,6 @@ public class DelegateReclamos {
 
 	public void actualizarTbNegociador(TbNegociador negociador) {
 		negociacionFacadeLocal.actualizarTbNegociador(negociador);
-
 	}
 
 	public List<TO_Negociador> buscarTodosNegociadores_TO() {
@@ -733,4 +732,9 @@ public class DelegateReclamos {
 	public String revertirFinalizacionProcesoReclamo(Long numReclamo) throws Exception {
 		return this.facadeReclamoRemote.revertirFinalizacionProcesoReclamo(numReclamo);
 	}
+
+	public void updateTbNegociador(TbNegociador negociador) {
+		negociacionFacadeLocal.updateTbNegociador(negociador);
+	}
+
 }

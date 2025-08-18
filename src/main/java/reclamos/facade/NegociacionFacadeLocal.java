@@ -89,4 +89,6 @@ public interface NegociacionFacadeLocal {
 	public List<TO_ReciboFacturacion> buscarRecibosFacturacionPorReclamo(Long idCorrReclamo, String idTipoSession)
 			throws Exception;
 
+	public void updateTbNegociador(TbNegociador negociador);
+
 }

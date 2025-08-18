@@ -4,6 +4,7 @@
  */
 package facturacion.facade;
 
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import comercial.entity.TbCronogramaFacturacion;
@@ -52,5 +53,8 @@ public class AdministrarCronogramaFacturacionFacade implements AdministrarCronog
     public void setAdministrarCronogramaFacturacionBusinessLocal(AdministrarCronogramaFacturacionBusinessLocal administrarCronogramaFacturacionBusinessLocal) {
         this.administrarCronogramaFacturacionBusinessLocal = administrarCronogramaFacturacionBusinessLocal;
     }
+
+    @Autowired
     private AdministrarCronogramaFacturacionBusinessLocal administrarCronogramaFacturacionBusinessLocal;
+
 }

@@ -694,6 +694,7 @@ public class BusinessUsuariosPotencialesVMA implements BusinessUsuariosPotencial
         Session s = null;
         TbDesagueIndustrialInspeccion tbDesagueIndustrialInspeccion = null;
         TO_Desague_Industrial_Inspeccion tO_Desague_Industrial_Inspeccion = null;
+
         try {
             s = Sesion.getSesionComercial();
 
@@ -708,6 +709,7 @@ public class BusinessUsuariosPotencialesVMA implements BusinessUsuariosPotencial
                     .setMaxResults(1)
                     .uniqueResult();
             tO_Desague_Industrial_Inspeccion = this.convierteTODesagueIndustrialInspeccion(tbDesagueIndustrialInspeccion);
+
         } catch (Exception e) {
             throw e;
         } finally {

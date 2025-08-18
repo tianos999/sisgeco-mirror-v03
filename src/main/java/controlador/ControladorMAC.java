@@ -7076,7 +7076,7 @@ public class ControladorMAC {
       negociador.setFechaAlta(Calendar.getInstance().getTime());
       negociador.setFlagHabilitado(habilitado);
       negociador.setNombres(nombres);
-      delegateReclamos.actualizarTbNegociador(negociador);
+      delegateReclamos.updateTbNegociador(negociador);
       respuesta.setId(TO_Respuesta.EXITO);
       respuesta.setMensaje("EL NEGOCIADOR SE ACTUALIZO SATISFACTORIAMENTE");
 

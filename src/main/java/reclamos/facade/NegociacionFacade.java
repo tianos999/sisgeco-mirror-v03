@@ -207,4 +207,10 @@ public class NegociacionFacade implements NegociacionFacadeLocal {
 			throws Exception {
 		return negociacionBusinessLocal.buscarRecibosFacturacionPorReclamo(idCorrReclamo, idTipoSession);
 	}
+
+	@Override
+	public void updateTbNegociador(TbNegociador negociador) {
+		negociacionBusinessLocal.updateTbNegociador(negociador);
+	}
+
 }

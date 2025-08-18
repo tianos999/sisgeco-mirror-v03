@@ -3392,4 +3392,41 @@ public class NegociacionBusiness implements NegociacionBusinessLocal {
 		}
 		return listaTbNotificacion;
 	}
+
+	@Override
+	public void updateTbNegociador(TbNegociador negociador) {
+		Session s = null;
+		Transaction transaction = null;
+		try {
+			s = Sesion.getSesionComercial();
+			transaction = s.beginTransaction();
+
+			String hql = """
+			UPDATE TbNegociador n SET
+			n.nombres = :nombres,
+			n.flagHabilitado = :habilitado,
+			n.fechaAlta = :fechaAlta,
+			n.dniUsuarioAlta = :usuarioAlta
+			WHERE n.dniNegociador = :dni
+			""";
+
+			s.createMutationQuery(hql)
+					.setParameter("nombres", negociador.getNombres())
+					.setParameter("habilitado", negociador.getFlagHabilitado())
+					.setParameter("fechaAlta", negociador.getFechaAlta())
+					.setParameter("usuarioAlta", servicioUsuario.getDniUsuario())
+					.setParameter("dni", negociador.getDniNegociador())
+					.executeUpdate();
+
+			transaction.commit();
+
+		} catch (Exception e) {
+			if (transaction != null) transaction.rollback();
+			throw e;
+		} finally {
+			Sesion.cerrarSession(s);
+		}
+	}
+
+
 }
