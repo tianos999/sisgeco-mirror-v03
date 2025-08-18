@@ -1,6 +1,7 @@
 package comercial.dao.entity;
 
 import comercial.entity.TbDiasNegociacion;
+import helper.Ses;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
@@ -41,7 +42,7 @@ public class TbDiasNegociacionFacade extends AbstractFacade<TbDiasNegociacion> i
     @Override
     public boolean registrarDiaNegociacion(Session s, TbDiasNegociacion tbDiasNegociacion) throws Exception {
         boolean rpta = false;
-        Transaction transaction = s.beginTransaction();
+        Transaction transaction = Ses.beginTransaction(s);
         try {
             s.persist(tbDiasNegociacion);
             s.flush();
@@ -84,7 +85,7 @@ public class TbDiasNegociacionFacade extends AbstractFacade<TbDiasNegociacion> i
     @Override
     public boolean actualizarDiaNegociacion(Session s, TbDiasNegociacion tbDiasNegociacion) throws Exception {
         boolean rpta = false;
-        Transaction transaction = s.beginTransaction();
+        Transaction transaction = Ses.beginTransaction(s);
         try {
             s.merge(tbDiasNegociacion);
             s.flush();
@@ -103,7 +104,7 @@ public class TbDiasNegociacionFacade extends AbstractFacade<TbDiasNegociacion> i
     @Override
     public boolean actualizarDiasNegociacion(Session s, List<TbDiasNegociacion> tbDiasNegociacion, int numInspectores, int numNegociadores) throws Exception {
         boolean rpta = false;
-        Transaction transaction = s.beginTransaction();
+        Transaction transaction = Ses.beginTransaction(s);
         try {
             for (TbDiasNegociacion tbDiasNegociacionAux : tbDiasNegociacion) {
                 tbDiasNegociacionAux.setNumeroInspectores(numInspectores);

@@ -18,6 +18,7 @@ import exceptions.ExceptionReclamos;
 import helper.Fecha;
 import helper.Funciones;
 import helper.OrdenaListas;
+import helper.Ses;
 import incidencias.dao.IncidenciaDaoLocal;
 import java.text.ParseException;
 import java.util.ArrayList;
@@ -97,7 +98,7 @@ public class IncidenciasBusiness implements IncidenciasBusinessLocal {
         Session s = null;
         try {
             s = Sesion.getSesionComercial();
-            transaction = s.beginTransaction();
+            transaction = Ses.beginTransaction(s);
             Date time = Calendar.getInstance().getTime();
             tbIncidencia.setFechaRegistroIncidencia(time);
             tbIncidencia.setFechaSeguimientoUlt(time);

@@ -1848,7 +1848,7 @@ public class AdministrarTablasBusiness implements AdministrarTablasBusinessLocal
     Session s = null;
     try {
       s = Sesion.getSesionComercial();
-      transaction = s.beginTransaction();
+      transaction = Ses.beginTransaction(s);
       verificarPeriodoCerrado(s, idPeriodoMes, idPeriodoAnio);
       verificarExistenciaDesabastecimientosPorPeriodoProvincia(s, idPeriodoMes, idPeriodoAnio,
           idProvincia);
@@ -1871,7 +1871,7 @@ public class AdministrarTablasBusiness implements AdministrarTablasBusinessLocal
     Session s = null;
     try {
       s = Sesion.getSesionComercial();
-      transaction = s.beginTransaction();
+      transaction = Ses.beginTransaction(s);
       listaSuministrosObservados = encontrasObservacionesEnSuministrosParaDesabatecimientos(s,
           idPeriodoMes, idPeriodoAnio, idProvincia, archivo);
       System.out.println("listaSuministrosRepetidos.size(): " + listaSuministrosObservados.size());
@@ -2147,7 +2147,7 @@ public class AdministrarTablasBusiness implements AdministrarTablasBusinessLocal
     Session s = null;
     try {
       s = Sesion.getSesionComercial();
-      transaction = s.beginTransaction();
+      transaction = Ses.beginTransaction(s);
 
       System.out.println("VERIFICAR_PK_01");
       StringBuilder csvData = new StringBuilder();
@@ -2227,7 +2227,7 @@ public class AdministrarTablasBusiness implements AdministrarTablasBusinessLocal
     Session s = null;
     try {
       s = Sesion.getSesionComercial();
-      transaction = s.beginTransaction();
+      transaction = Ses.beginTransaction(s);
 
       System.out.println("VERIFICAR_PK_01");
       StringBuilder csvData = new StringBuilder();
@@ -2494,7 +2494,7 @@ public class AdministrarTablasBusiness implements AdministrarTablasBusinessLocal
     Session s = null;
     try {
       s = Sesion.getSesionComercial();
-      transaction = s.beginTransaction();
+      transaction = Ses.beginTransaction(s);
       TbDescuentosDesabastecimientoPadron tbDescuentosDesabastecimientoPadron = s.createNamedQuery(
               "TbDescuentosDesabastecimientoPadron.findByMesAnioProvinciaEstado", TbDescuentosDesabastecimientoPadron.class)
           .setParameter("idPeriodoMes", idPeriodoMes).setParameter("idPeriodoAnio", idPeriodoAnio)

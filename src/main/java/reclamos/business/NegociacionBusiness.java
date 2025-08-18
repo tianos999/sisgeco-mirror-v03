@@ -3399,7 +3399,7 @@ public class NegociacionBusiness implements NegociacionBusinessLocal {
 		Transaction transaction = null;
 		try {
 			s = Sesion.getSesionComercial();
-			transaction = s.beginTransaction();
+			transaction = Ses.beginTransaction(s);
 
 			String hql = """
 			UPDATE TbNegociador n SET

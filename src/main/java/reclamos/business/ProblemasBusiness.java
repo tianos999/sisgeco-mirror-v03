@@ -663,7 +663,7 @@ public class ProblemasBusiness implements ProblemasBusinessLocal {
 		Transaction transaction = null;
 		final Session s = Sesion.getSesionComercial();
 		try {
-			transaction = s.beginTransaction();
+			transaction = Ses.beginTransaction(s);
 			problemaDaoLocal.registrarProblema(s, tbProblema, tbProblemaSolicitante, tbProblemaDocumentosAdjuntos);
 			transaction.commit();
 		} catch (RuntimeException e) {
@@ -959,7 +959,7 @@ public class ProblemasBusiness implements ProblemasBusinessLocal {
 		Transaction transaction = null;
 		try {
 			s = Sesion.getSesionComercial();
-			transaction = s.beginTransaction();
+			transaction = Ses.beginTransaction(s);
 			
 			TbProblema tbProblema = tbProblemaFacadeLocal.find(s, numProblema);
 			evaluarProblema(tbProblema);
@@ -1296,7 +1296,7 @@ public class ProblemasBusiness implements ProblemasBusinessLocal {
 		Transaction transaction = null;
 		final Session s = Sesion.getSesionComercial();
 		try {
-			transaction = s.beginTransaction();
+			transaction = Ses.beginTransaction(s);
 			respuestaData = problemaDaoLocal.respuestaClienteNotificacionAtencionProblema(s, token, conformeInconforme,
 					observacion);
 			transaction.commit();

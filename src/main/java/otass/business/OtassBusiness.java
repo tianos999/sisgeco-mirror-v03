@@ -372,7 +372,7 @@ public class OtassBusiness implements OtassBusinessLocal {
 		Session s = null;
 		try {
 			s = Sesion.getSesionComercial();
-			transaction = s.beginTransaction();
+			transaction = Ses.beginTransaction(s);
 			otassDAOLocal.registrarVisitaProyectoOtass(s, numInscripcion, longitud, latitud, idPersona, nombrePersona,
 					idProyectoOtass, idProyectoOtassZonal, idActividad, idEstadoVisitaT, lectura, numNotificacion,
 					numCompromisoPago, flagUsoQr, observacion, listaFotos);
@@ -399,7 +399,7 @@ public class OtassBusiness implements OtassBusinessLocal {
 		Session s = null;
 		try {
 			s = Sesion.getSesionComercial();
-			transaction = s.beginTransaction();
+			transaction = Ses.beginTransaction(s);
 			otassDAOLocal.registrarVisitaI3(s, versionApp, idTipoOperacionFormularioT, idPadronDetalleVisita,
 					numInscripcion, longitud, latitud, idPersona, nombrePersona, idProyectoOtass, idProyectoOtassZonal,
 					idActividad, idEstadoVisitaT, idAccionSugeridaRealizarT, idPersonaGasfitero,
@@ -422,7 +422,7 @@ public class OtassBusiness implements OtassBusinessLocal {
 		Session s = null;
 		try {
 			s = Sesion.getSesionComercial();
-			transaction = s.beginTransaction();
+			transaction = Ses.beginTransaction(s);
 			otassDAOLocal.eliminarVisitaProyectoOtass(s, idPadronDetalleVisita, idPersona, nombrePersona);
 			transaction.commit();
 		} catch (Exception e) {
@@ -440,7 +440,7 @@ public class OtassBusiness implements OtassBusinessLocal {
 		Session s = null;
 		try {
 			s = Sesion.getSesionComercial();
-			transaction = s.beginTransaction();
+			transaction = Ses.beginTransaction(s);
 			otassDAOLocal.restaurarVisitaProyectoOtass(s, idPadronDetalleVisita, idPersona, nombrePersona);
 			transaction.commit();
 		} catch (Exception e) {
@@ -511,7 +511,7 @@ public class OtassBusiness implements OtassBusinessLocal {
 		Session s = null;
 		try {
 			s = Sesion.getSesionComercial();
-			transaction = s.beginTransaction();
+			transaction = Ses.beginTransaction(s);
 			otassDAOLocal.registrarActualizarPersonaOtass(s, registrarActualizar, idPersona, idProyectoOtassZonal,
 					idTipoPersonalT, idSuperior, fechaInicioTrabajo, fechaFinTrabajo, flagHabilitado);
 			transaction.commit();
@@ -529,7 +529,7 @@ public class OtassBusiness implements OtassBusinessLocal {
 		Session s = null;
 		try {
 			s = Sesion.getSesionComercial();
-			transaction = s.beginTransaction();
+			transaction = Ses.beginTransaction(s);
 			otassDAOLocal.eliminarPersonaOtass(s, idPersona);
 			transaction.commit();
 		} catch (Exception e) {
@@ -709,7 +709,7 @@ public class OtassBusiness implements OtassBusinessLocal {
 		Session s = null;
 		try {
 			s = Sesion.getSesionComercial();
-			transaction = s.beginTransaction();
+			transaction = Ses.beginTransaction(s);
 			ota_TableBeanBinding_Meta_Detalle = otassDAOLocal.registrarActualizarMetaDetalle(s, registrarActualizar,
 					idMeta, idMetaDetalle, metaFisica, metaFinanciera, diasPlazo, fechaInicio, fechaFin);
 			transaction.commit();
@@ -744,7 +744,7 @@ public class OtassBusiness implements OtassBusinessLocal {
 		Session s = null;
 		try {
 			s = Sesion.getSesionComercial();
-			transaction = s.beginTransaction();
+			transaction = Ses.beginTransaction(s);
 			otassDAOLocal.eliminarMetaDetalle(s, idMetaDetalle);
 			transaction.commit();
 		} catch (Exception e) {
@@ -761,7 +761,7 @@ public class OtassBusiness implements OtassBusinessLocal {
 		Session s = null;
 		try {
 			s = Sesion.getSesionComercial();
-			transaction = s.beginTransaction();
+			transaction = Ses.beginTransaction(s);
 			otassDAOLocal.registrarMetaPersonaOtass(s, registrarActualizar, idProyectoOtassPersonal);
 			transaction.commit();
 		} catch (Exception e) {
@@ -783,7 +783,7 @@ public class OtassBusiness implements OtassBusinessLocal {
 		Session s = null;
 		try {
 			s = Sesion.getSesionComercial();
-			transaction = s.beginTransaction();
+			transaction = Ses.beginTransaction(s);
 			ota_TableBeanBinding_Padron = otassDAOLocal.registrarActualizarPadron(s, registrarActualizar, idPadron,
 					idProyectoOtassZonal, idPersonaAsignada, nombrePadron, jsonArraySuministros);
 			transaction.commit();
@@ -914,7 +914,7 @@ public class OtassBusiness implements OtassBusinessLocal {
 		Session s = null;
 		try {
 			s = Sesion.getSesionComercial();
-			transaction = s.beginTransaction();
+			transaction = Ses.beginTransaction(s);
 			ota_TableBeanBinding_Proyecto_Otass = otassDAOLocal.registrarActualizarProyectoOtass(s, registrarActualizar,
 					idProyectoOtass, nombreProyectoOtass, abreviatura, descripcion, descripcionCorta);
 			transaction.commit();
@@ -949,7 +949,7 @@ public class OtassBusiness implements OtassBusinessLocal {
 		Session s = null;
 		try {
 			s = Sesion.getSesionComercial();
-			transaction = s.beginTransaction();
+			transaction = Ses.beginTransaction(s);
 			otassDAOLocal.eliminarProyectoOtass(s, idProyectoOtass);
 			transaction.commit();
 		} catch (Exception e) {
@@ -970,7 +970,7 @@ public class OtassBusiness implements OtassBusinessLocal {
 		Session s = null;
 		try {
 			s = Sesion.getSesionComercial();
-			transaction = s.beginTransaction();
+			transaction = Ses.beginTransaction(s);
 			ota_TableBeanBinding_Proyecto_Otass_zonal = otassDAOLocal.registrarActualizarProyectoOtassZonal(s,
 					registrarActualizar, idProyectoOtassZonal, idProyectoOtass, idProvincia, idDistrito);
 			transaction.commit();
@@ -1006,7 +1006,7 @@ public class OtassBusiness implements OtassBusinessLocal {
 		Session s = null;
 		try {
 			s = Sesion.getSesionComercial();
-			transaction = s.beginTransaction();
+			transaction = Ses.beginTransaction(s);
 			otassDAOLocal.eliminarProyectoOtassZonal(s, idProyectoOtassZonal);
 			transaction.commit();
 		} catch (Exception e) {
@@ -1042,7 +1042,7 @@ public class OtassBusiness implements OtassBusinessLocal {
 		Session s = null;
 		try {
 			s = Sesion.getSesionComercial();
-			transaction = s.beginTransaction();
+			transaction = Ses.beginTransaction(s);
 			otassDAOLocal.registrarAppInOut(s, idPersona, nombrePersona, idTipoMovimientoT, idCelular, ipCelular,
 					modeloCelular, versionSo, observacion);
 			transaction.commit();
@@ -1067,7 +1067,7 @@ public class OtassBusiness implements OtassBusinessLocal {
 		Session s = null;
 		try {
 			s = Sesion.getSesionComercial();
-			transaction = s.beginTransaction();
+			transaction = Ses.beginTransaction(s);
 			ota_TableBeanBinding_Documento_Sustento = otassDAOLocal.registrarActualizarDocumentoSustento(s, r,
 					idDocumentoSustento, idTipoDocumentoSustentoT, codigoDocumentoSustento, fechaDocumentoSustento,
 					idTipoDocumentoOrigenT, codigoDocumentoOrigen, fechaDocumentoOrigen, monto, descripcion, archivo,
@@ -1121,7 +1121,7 @@ public class OtassBusiness implements OtassBusinessLocal {
 		Session s = null;
 		try {
 			s = Sesion.getSesionComercial();
-			transaction = s.beginTransaction();
+			transaction = Ses.beginTransaction(s);
 			otassDAOLocal.eliminarDocumentoSustento(s, idDocumentoSustento);
 			transaction.commit();
 		} catch (Exception e) {
@@ -1145,7 +1145,7 @@ public class OtassBusiness implements OtassBusinessLocal {
 		Session s = null;
 		try {
 			s = Sesion.getSesionComercial();
-			transaction = s.beginTransaction();
+			transaction = Ses.beginTransaction(s);
 
 			ota_TableBeanBinding_Bienes_Servicios = otassDAOLocal.registrarActualizarBienesServicios(s,
 					registrarActualizar, idBienServicio, idTipoBienServcioT, d, idProyectoOtassZonal, totalMetaFisica,
@@ -1182,7 +1182,7 @@ public class OtassBusiness implements OtassBusinessLocal {
 		Session s = null;
 		try {
 			s = Sesion.getSesionComercial();
-			transaction = s.beginTransaction();
+			transaction = Ses.beginTransaction(s);
 			otassDAOLocal.eliminarBienesServicios(s, idBienServicio);
 			transaction.commit();
 		} catch (Exception e) {
@@ -1206,7 +1206,7 @@ public class OtassBusiness implements OtassBusinessLocal {
 		Session s = null;
 		try {
 			s = Sesion.getSesionComercial();
-			transaction = s.beginTransaction();
+			transaction = Ses.beginTransaction(s);
 			ota_TableBeanBinding_Bienes_Servicios_Meta_Detalle = otassDAOLocal
 					.registrarActualizarBienesServiciosMetaDetalle(s, registrarActualizar, idBienServicio,
 							idBienServicioDetalle, numDocumento, nombreProveedor, metaFisica, metaFinanciera, diasPlazo,
@@ -1245,7 +1245,7 @@ public class OtassBusiness implements OtassBusinessLocal {
 		Session s = null;
 		try {
 			s = Sesion.getSesionComercial();
-			transaction = s.beginTransaction();
+			transaction = Ses.beginTransaction(s);
 			otassDAOLocal.eliminarBienesServiciosMetaDetalle(s, idBienServicioDetalle);
 			transaction.commit();
 		} catch (Exception e) {
@@ -1266,7 +1266,7 @@ public class OtassBusiness implements OtassBusinessLocal {
 		Session s = null;
 		try {
 			s = Sesion.getSesionComercial();
-			transaction = s.beginTransaction();
+			transaction = Ses.beginTransaction(s);
 			otassDAOLocal.registrarOtassLog(s, idTipoLogT, nombreOpcion, nombreTabla, idTabla, nombreFuncion,
 					valorAnterior, valorActual, url, observacion, idPersona, nombrePersona);
 			transaction.commit();
@@ -1286,7 +1286,7 @@ public class OtassBusiness implements OtassBusinessLocal {
 		Session s = null;
 		try {
 			s = Sesion.getSesionComercial();
-			transaction = s.beginTransaction();
+			transaction = Ses.beginTransaction(s);
 			url = otassDAOLocal.exportarArchivo(s, idPersona, nombreCompleto, idProyectoOtass, nombreArchivo, archivo);
 			transaction.commit();
 		} catch (Exception e) {
@@ -1311,7 +1311,7 @@ public class OtassBusiness implements OtassBusinessLocal {
 		Session s = null;
 		try {
 			s = Sesion.getSesionComercial();
-			transaction = s.beginTransaction();
+			transaction = Ses.beginTransaction(s);
 			ota_TableBeanBinding_Saldo = otassDAOLocal.registrarActualizarSaldo(s, registrarActualizar, idSaldo,
 					idTipoSaldoT, idTipoPersonalT, idTipoBienServicioT, idProyectoOtassZonal, descripcion,
 					totalMetaFisica, idUnidadMedidaMetaFisicaT, totalMetaFinanciera);
@@ -1362,7 +1362,7 @@ public class OtassBusiness implements OtassBusinessLocal {
 		Session s = null;
 		try {
 			s = Sesion.getSesionComercial();
-			transaction = s.beginTransaction();
+			transaction = Ses.beginTransaction(s);
 			otassDAOLocal.eliminarSaldo(s, idSaldo);
 			transaction.commit();
 		} catch (Exception e) {
@@ -1382,7 +1382,7 @@ public class OtassBusiness implements OtassBusinessLocal {
 		Session s = null;
 		try {
 			s = Sesion.getSesionComercial();
-			transaction = s.beginTransaction();
+			transaction = Ses.beginTransaction(s);
 			otassDAOLocal.registrarVisitaI5(s, toFichaCatastralOtass);
 			transaction.commit();
 		} catch (Exception e) {

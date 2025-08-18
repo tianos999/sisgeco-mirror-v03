@@ -431,7 +431,7 @@ public class BusinessAdministrarTablas implements BusinessAdministrarTablasLocal
 		Transaction transaction = null;
 		try {
 			s = Sesion.getSesionComercial();
-			transaction = s.beginTransaction();
+			transaction = Ses.beginTransaction(s);
 			s.merge(tbLocalidadParametros);
 			s.flush();
 			transaction.commit();
