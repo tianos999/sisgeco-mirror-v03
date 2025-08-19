@@ -34,6 +34,7 @@ import pojo.entity.TablaTemporal;
 import pojo.entity.ca_TableBeanBinding_BuscarSolicitud_Fact;
 import pojo.entity.ca_TableBeanBinding_materiales_Fact;
 import to.TO_FactibilidadUnidUso;
+import to.TO_UsuarioPotencialUnd;
 
 /**
  *
@@ -41,12 +42,12 @@ import to.TO_FactibilidadUnidUso;
  */
 @Repository
 public class AdministrarFactibilidadDAO implements AdministrarFactibilidadDAOLocal {
-  
+
   private static Logger verlog = LoggerFactory.getLogger(AdministrarFactibilidadDAO.class);
-  
+
   @Autowired
   TbFactibilidadFacadeLocal factibilidadFacadeLocal;
-  
+
   @Override
   public boolean registrarFactibilidad(Session s,
       ObjetoRegistrarFactibilidad objetoRegistrarFactibilidad) throws Exception {
@@ -65,7 +66,7 @@ public class AdministrarFactibilidadDAO implements AdministrarFactibilidadDAOLoc
     TbFactibilidadCroquis tbFactibilidadCroquis =
         objetoRegistrarFactibilidad.getTbFactibilidadCroquis();
     Transaction tx = Ses.beginTransaction(s);
-    
+
     try {
       s.persist(factibilidad);
       if (!factibilidadMats.isEmpty()) {
@@ -263,8 +264,7 @@ public class AdministrarFactibilidadDAO implements AdministrarFactibilidadDAOLoc
 
       TablaTemporal tablaTemporal =
           s.createNamedQuery("TablaTemporal.CreaTablaTemp", TablaTemporal.class)
-              .setParameter("username", username)
-              .setParameter("ip", PropiedadesSistema.getIp())
+              .setParameter("username", username).setParameter("ip", PropiedadesSistema.getIp())
               .setParameter("host", PropiedadesSistema.getHost()).uniqueResult();
 
       s.persist(tbOficioRpta);
@@ -410,14 +410,30 @@ public class AdministrarFactibilidadDAO implements AdministrarFactibilidadDAOLoc
   @Override
   public FactibilidadNuevoServicio buscarInfoDocumentosInvolucradosFactibilidad(Session s,
       Long numFactibilidad) throws HibernateException {
-    String sql = """
-        SELECT * FROM sp_cat_getinfodocumentosinvolucradosdefactibilidad(:numFactibilidad)
-        """;
-    NativeQuery<FactibilidadNuevoServicio> query =
-        s.createNativeQuery(sql, FactibilidadNuevoServicio.class);
-    query.setParameter("numFactibilidad", numFactibilidad);
 
-    return query.uniqueResultOptional().orElse(null);
+    FactibilidadNuevoServicio out = null;
+
+    try {
+      String sql = """
+          SELECT * FROM sp_cat_getinfodocumentosinvolucradosdefactibilidad(:numFactibilidad)""";
+
+      List<Object[]> rows = s.createNativeQuery(sql, Object[].class)
+          .setParameter("numFactibilidad", numFactibilidad).getResultList();
+
+      if (rows == null || rows.isEmpty()) {
+        return out;
+      }
+      
+      Object[] row = rows.get(0);
+
+      out = new FactibilidadNuevoServicio();
+      //out.setId(Ses.rowInt(row, 0));
+
+    } catch (Exception e) {
+      verlog.warn("buscarInfoDocumentosInvolucradosFactibilidad-------->" + e.getMessage());
+    }
+
+    return out;
   }
 
   @Override
