@@ -21,7 +21,6 @@ import java.util.List;
 import org.hibernate.HibernateException;
 import org.hibernate.Session;
 import org.hibernate.Transaction;
-import org.hibernate.query.NativeQuery;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -34,7 +33,6 @@ import pojo.entity.TablaTemporal;
 import pojo.entity.ca_TableBeanBinding_BuscarSolicitud_Fact;
 import pojo.entity.ca_TableBeanBinding_materiales_Fact;
 import to.TO_FactibilidadUnidUso;
-import to.TO_UsuarioPotencialUnd;
 
 /**
  *
@@ -427,8 +425,39 @@ public class AdministrarFactibilidadDAO implements AdministrarFactibilidadDAOLoc
       Object[] row = rows.get(0);
 
       out = new FactibilidadNuevoServicio();
-      //out.setId(Ses.rowInt(row, 0));
-
+      out.setIdEstadoReciboT_R1(Ses.rowBigInt(row, 0));
+      out.setRecColCodigo_R1(Ses.rowStr(row, 1));
+      out.setIdCorrRecCol_R1(Ses.rowBigInt(row, 2));
+      out.setRecColSerie_R1(Ses.rowStr(row, 3));
+      out.setRecColVerificacion_R1(Ses.rowStr(row, 4));
+      out.setFechaCancelado_R1(Ses.rowDate(row, 5));
+      out.setFechaEmision_R1(Ses.rowDate(row, 6));
+      out.setNumSolicitud_S1(Ses.rowBigInt(row, 7));
+      out.setNumInscripcion_S1(Ses.rowBigInt(row, 8));
+      out.setIdTipoServicioT_S1(Ses.rowStr(row, 9));
+      out.setIdEstadoPagoT_S1(Ses.rowInt(row, 10));
+      out.setOficioNumero(Ses.rowStr(row, 11));
+      out.setNumFactibilidad(Ses.rowBigInt(row, 12));
+      out.setNumSolicitud(Ses.rowBigInt(row, 13));
+      out.setIdTipoServicioFactibleT(Ses.rowStr(row, 14));
+      out.setCoaguaResultadoFactibilidad(Ses.rowBool(row, 15));
+      out.setCoaguaResultadoFactibilidad(Ses.rowBool(row, 16));
+      out.setCodesaResultadoFactibilidad(Ses.rowBool(row, 17));
+      out.setNumSolicitud_S2(Ses.rowBigInt(row, 18));
+      out.setNumInscripcion_S2(Ses.rowBigInt(row, 19));
+      out.setIdTipoServicioT_S2(Ses.rowStr(row, 20));
+      out.setIdEstadoPagoT_S2(Ses.rowInt(row, 21));
+      out.setIdEstadoReciboT_R2(Ses.rowBigInt(row, 22));
+      out.setRecColCodigo_R2(Ses.rowStr(row, 23));
+      out.setIdCorrRecCol_R2(Ses.rowBigInt(row, 24));
+      out.setRecColSerie_R2(Ses.rowStr(row, 25));
+      out.setRecColVerificacion_R2(Ses.rowStr(row, 26));
+      out.setFechaCancelado_R2(Ses.rowDate(row, 27));
+      out.setFechaEmision_R2(Ses.rowDate(row, 28));
+      out.setIdAreaActualT(Ses.rowStr(row, 29));
+      out.setIdAreaSiguienteT(Ses.rowStr(row, 30));
+      out.setNumContrato(Ses.rowInt(row, 31));
+      out.setIndependizacion(Ses.rowBool(row, 32));
     } catch (Exception e) {
       verlog.warn("buscarInfoDocumentosInvolucradosFactibilidad-------->" + e.getMessage());
     }

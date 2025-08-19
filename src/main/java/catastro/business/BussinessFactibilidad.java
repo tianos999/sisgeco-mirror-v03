@@ -579,28 +579,26 @@ public class BussinessFactibilidad implements BussinessFactibilidadLocal {
         TO_SuministroHeader tosh = null;
         TbConexionAgua tbConexionAgua = null;
         TbConexionDesague tbConexionDesague = null;
+        
         try {
             s = Sesion.getSesionComercial();
             FactibilidadNuevoServicio fns = this.administrarFactibilidadDAOLocal.buscarInfoDocumentosInvolucradosFactibilidad(s, numFactibilidad);
             if (fns == null) {
                 throw new ExceptionAdministrarFactibilidad("FACTIBILIDAD NO ENCONTRADA");
             }
-
             if (fns.getNumInscripcion_S1() == null) {
-                throw new ExceptionAdministrarFactibilidad("LA SOLICITUD " + fns.getNumSolicitud() + " ASOCIADA A LA FACTIBILIDAD NO ESTA ASOCIADA A UN SUMINISTRO");
+              String numSolicitud = fns.getNumSolicitud() != null ? String.format("[%s]", fns.getNumSolicitud()) : "[Nro Solicitud vacio]";
+                throw new ExceptionAdministrarFactibilidad("LA SOLICITUD " + numSolicitud + " ASOCIADA A LA FACTIBILIDAD NO ESTA ASOCIADA A UN SUMINISTRO");
             }
             if (fns.getIdEstadoPagoT_S1() == Parametro.IdEstadoPagoRC_PENDIENTE.getInt()) {
                 throw new ExceptionAdministrarFactibilidad("EL RECIBO " + fns.getRecColSerie_R1() + "-" + fns.getRecColCodigo_R1() + "-" + fns.getRecColVerificacion_R1() + " ESTA PENDIENTE DE PAGO");
             }
-
             if (fns.getOficioNumero() == null || fns.getOficioNumero().isEmpty()) {
                 throw new ExceptionAdministrarFactibilidad("NO SE HA GENERADO OFICIO DE RESPUESTA PARA LA FACTIBILIDAD " + numFactibilidad);
             }
-
             if (fns.getNumSolicitud_S2() == null) {
                 throw new ExceptionAdministrarFactibilidad("NO SE HA GENERADO LA SOLICITUD DE SERVICIOS DEL OFICIO DE RESPUESTA " + fns.getOficioNumero());
             }
-
             if (fns.getIdEstadoPagoT_S2() == Parametro.IdEstadoPagoRC_PENDIENTE.getInt()) {
                 if (fns.getIdEstadoReciboT_R2().intValue() == Parametro.IdEstadoPagoRC_PENDIENTE.getInt()) {
                     throw new ExceptionAdministrarFactibilidad("EL RECIBO " + fns.getRecColSerie_R2() + "-" + fns.getRecColCodigo_R2() + "-" + fns.getRecColVerificacion_R2() + ", CORRESPONDIENTE A LA SOLICITUD " + fns.getNumSolicitud_S2() + " ESTA PENDIENTE DE PAGO");
@@ -617,7 +615,6 @@ public class BussinessFactibilidad implements BussinessFactibilidadLocal {
                         throw new ExceptionAdministrarSuministro("LA NOTA DE PAGO DEL CONTRATO HA SIDO ANULADA ");
                     }
                 }
-
             }
             if (fns.getNumContrato() == null) {
                 throw new ExceptionAdministrarFactibilidad("CONTRATO NO SE HA CELEBRADO ENTRE EMPRESA Y SOLICITANTE");
@@ -671,7 +668,6 @@ public class BussinessFactibilidad implements BussinessFactibilidadLocal {
                     }
                     break;
             }
-
         } finally {
             Sesion.cerrarSession(s);
         }

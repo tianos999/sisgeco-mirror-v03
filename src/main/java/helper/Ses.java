@@ -1,5 +1,6 @@
 package helper;
 
+import java.util.Date;
 import java.math.BigDecimal;
 import java.math.BigInteger;
 import org.hibernate.Session;
@@ -62,6 +63,16 @@ public class Ses {
       Object[] rowArray = (Object[]) row;
       if (index >= 0 && index < rowArray.length && rowArray[index] instanceof Long) {
         return BigInteger.valueOf((Long) rowArray[index]);
+      }
+    }
+    return null;
+  }
+  
+  public static Date rowDate(Object row, int index) {
+    if (row instanceof Object[]) {
+      Object[] rowArray = (Object[]) row;
+      if (index >= 0 && index < rowArray.length && rowArray[index] instanceof Date) {
+        return (Date) rowArray[index];
       }
     }
     return null;
