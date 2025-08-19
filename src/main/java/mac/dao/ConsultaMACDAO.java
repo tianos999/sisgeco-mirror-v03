@@ -841,27 +841,25 @@ public class ConsultaMACDAO implements ConsultaMACDAOLocal {
   }
 
   @Override
-  public List<TbSolicitudDatosComplementarios> buscarSolicitudesPorFecha(Session s,
-      Date fechaInicio, Date fechaFin) throws RuntimeException {
-    // Ajusta el rango de fechas como en el método original
+  public List<TbSolicitudDatosComplementarios> buscarSolicitudesPorFecha(
+          Session s,
+          Date fechaInicio,
+          Date fechaFin
+  ) throws RuntimeException {
+
     Fecha fi = new Fecha(fechaInicio);
     Fecha ff = new Fecha(fechaFin);
     ff.getCalendar().add(Calendar.DATE, 1);
     ff.getCalendar().add(Calendar.MILLISECOND, -1);
+
     CriteriaBuilder cb = s.getCriteriaBuilder();
-    CriteriaQuery<TbSolicitudDatosComplementarios> cq =
-        cb.createQuery(TbSolicitudDatosComplementarios.class);
+    CriteriaQuery<TbSolicitudDatosComplementarios> cq = cb.createQuery(TbSolicitudDatosComplementarios.class);
     Root<TbSolicitudDatosComplementarios> root = cq.from(TbSolicitudDatosComplementarios.class);
-    // Fetch JOIN para tbSolicitudServicio
-    root.fetch("tbSolicitudServicio", jakarta.persistence.criteria.JoinType.LEFT);
-    // Alias/join para tbSolicitudServicio
-    Join<?, ?> sol = root.join("tbSolicitudServicio");
-    // Restricciones
-    Predicate tipoComp =
-        cb.equal(root.get("tbSolicitudDatosComplementariosPK").get("idTipoComplementoSolicitudT"),
+    Join<TbSolicitudDatosComplementarios, TbSolicitudServicio> sol =
+            root.join("tbSolicitudServicio", jakarta.persistence.criteria.JoinType.LEFT);
+    Predicate tipoComp = cb.equal(root.get("tbSolicitudDatosComplementariosPK").get("idTipoComplementoSolicitudT"),
             Parametro.IdTipoComplementoSolicitudT_SOLICITANTE.getVal());
-    Predicate fechaBetween =
-        cb.between(sol.get("fecha"), new Timestamp(fi.getTime()), new Timestamp(ff.getTime()));
+    Predicate fechaBetween = cb.between(sol.get("fecha"), new Timestamp(fi.getTime()), new Timestamp(ff.getTime()));
     cq.select(root).where(cb.and(tipoComp, fechaBetween));
     List<TbSolicitudDatosComplementarios> list = s.createQuery(cq).getResultList();
     return list;
@@ -957,7 +955,7 @@ public class ConsultaMACDAO implements ConsultaMACDAOLocal {
     return uniqueResult;
   }
 
-  @Override
+  /**@Override
   public List<TbSolicitudDatosComplementarios> buscarSolicitudesPorDocumento(Session s,
       String idTipoDoc, String doc) throws RuntimeException {
     CriteriaBuilder cb = s.getCriteriaBuilder();
@@ -969,6 +967,28 @@ public class ConsultaMACDAO implements ConsultaMACDAOLocal {
     Predicate tipoComp =
         cb.equal(root.get("tbSolicitudDatosComplementariosPK").get("idTipoComplementoSolicitudT"),
             Parametro.IdTipoComplementoSolicitudT_SOLICITANTE.getVal());
+    Predicate tipoDoc = cb.equal(root.get("idTipoDocumentoT"), idTipoDoc);
+    Predicate codigo = cb.equal(root.get("codigoCliente"), doc);
+    cq.select(root).where(cb.and(tipoComp, tipoDoc, codigo));
+    List<TbSolicitudDatosComplementarios> list = s.createQuery(cq).getResultList();
+    return list;
+  }*/
+
+  @Override
+  public List<TbSolicitudDatosComplementarios> buscarSolicitudesPorDocumento(
+          Session s,
+          String idTipoDoc,
+          String doc
+  ) throws RuntimeException {
+
+    CriteriaBuilder cb = s.getCriteriaBuilder();
+    CriteriaQuery<TbSolicitudDatosComplementarios> cq = cb.createQuery(TbSolicitudDatosComplementarios.class);
+    Root<TbSolicitudDatosComplementarios> root = cq.from(TbSolicitudDatosComplementarios.class);
+    root.fetch("tbSolicitudServicio", jakarta.persistence.criteria.JoinType.LEFT);
+
+    Predicate tipoComp = cb.equal(root.get("tbSolicitudDatosComplementariosPK").get("idTipoComplementoSolicitudT"),
+            Parametro.IdTipoComplementoSolicitudT_SOLICITANTE.getVal());
+
     Predicate tipoDoc = cb.equal(root.get("idTipoDocumentoT"), idTipoDoc);
     Predicate codigo = cb.equal(root.get("codigoCliente"), doc);
     cq.select(root).where(cb.and(tipoComp, tipoDoc, codigo));
