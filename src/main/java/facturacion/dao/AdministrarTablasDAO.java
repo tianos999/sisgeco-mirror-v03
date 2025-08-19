@@ -979,12 +979,12 @@ public class AdministrarTablasDAO implements AdministrarTablasDAOLocal {
       int id_ciclo, int anio, int mes) throws Exception {
     
     String hql = """
-      from TbPeriodoEstadoDistrito as o 
-      where o.tbPeriodoEstadoDistritoPK.idPeriodoAnio = :anio 
-      and o.tbPeriodoEstadoDistritoPK.idPeriodoMes = :mes 
-      and o.tbPeriodoEstadoDistritoPK.idProvinciaCiclo = :id_provincia 
-      and o.tbPeriodoEstadoDistritoPK.idDistritoCiclo = ? 
-      and o.tbPeriodoEstadoDistritoPK.idCiclo = ?""";
+      from TbPeriodoEstadoDistrito as o
+      where o.tbPeriodoEstadoDistritoPK.idPeriodoAnio = :anio
+      and o.tbPeriodoEstadoDistritoPK.idPeriodoMes = :mes
+      and o.tbPeriodoEstadoDistritoPK.idProvinciaCiclo = :id_provincia
+      and o.tbPeriodoEstadoDistritoPK.idDistritoCiclo = :id_distrito
+      and o.tbPeriodoEstadoDistritoPK.idCiclo = :id_ciclo""";
     
     return s.createQuery(hql, TbPeriodoEstadoDistrito.class)
         .setParameter("anio", anio)

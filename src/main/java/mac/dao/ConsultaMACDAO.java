@@ -1438,7 +1438,7 @@ public class ConsultaMACDAO implements ConsultaMACDAOLocal {
       String idTipoDoc, String numDoc) throws Exception {
     
     String sql = """
-            select * 
+            select *
             from sp_mac_rep_buscar_recibo_colateral(
             :opcBusqueda,:recColSerie,:recColCodigo,:recColVerificacion,:numSolicitud,:idTipoDoc,:numDoc)""";
 

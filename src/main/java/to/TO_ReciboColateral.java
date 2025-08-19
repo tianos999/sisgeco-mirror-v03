@@ -26,6 +26,25 @@ public class TO_ReciboColateral implements Serializable{
     public TO_ReciboColateral() {
     }
 
+    public TO_ReciboColateral(
+            String num_reccol,
+            String cliente,
+            String direccion,
+            Date fec_vencimiento,
+            String desc_estado_reccol,
+            BigDecimal monto_total_reccol,
+            Long num_solicitud
+    ) {
+        this.num_reccol = num_reccol;
+        this.cliente = cliente;
+        this.direccion = direccion;
+        this.fec_vencimiento = new Fecha(fec_vencimiento).getFecha();
+        this.desc_estado_reccol = desc_estado_reccol;
+        this.monto_total_reccol = monto_total_reccol;
+        this.num_solicitud = BigInteger.valueOf(num_solicitud);
+    }
+
+
     public String getCliente() {
         return cliente;
     }

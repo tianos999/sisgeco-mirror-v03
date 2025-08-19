@@ -157,6 +157,7 @@ import medicion.dao.AdministrarPadronLecturasDAOLocal;
 import net.sf.json.JSONArray;
 import net.sf.json.JSONObject;
 import net.sf.json.JSONSerializer;
+import org.hibernate.Hibernate;
 import org.hibernate.Session;
 import org.hibernate.Transaction;
 import org.slf4j.Logger;
@@ -5460,6 +5461,15 @@ public class BussinessSuministro implements BussinessSuministroLocal {
           listaHijos.remove(padre);
         }
       }
+
+      Hibernate.initialize(tbSuministro.getTbPredio());
+      Hibernate.initialize(tbSuministro.getTbPredio().getTbManzana());
+      Hibernate.initialize(tbSuministro.getTbPredio().getTbManzana().getTbManzanaPK());
+
+      Hibernate.initialize(tbSuministro.getTbCiclo());
+      Hibernate.initialize(tbSuministro.getTbCiclo().getTbDistrito());
+      Hibernate.initialize(tbSuministro.getTbCiclo().getTbDistrito().getTbProvincia());
+
       ArrayList<ca_TableBeanBinding_Suministros_Hijos> arrayList =
           new ArrayList<ca_TableBeanBinding_Suministros_Hijos>(listaHijos);
       suministroPadreConHIjos.setListaHijos(arrayList);
