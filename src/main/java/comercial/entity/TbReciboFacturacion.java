@@ -8,6 +8,7 @@ import jakarta.persistence.Basic;
 import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
+import jakarta.persistence.FetchType;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
@@ -302,18 +303,18 @@ public class TbReciboFacturacion implements Serializable {
   @Column(name = "flag_en_queja")
   private Boolean flagEnQueja;
   // @Transient
-  @Column(name = "flagTieneCuotaFraccionamiento")
+  @Column(name = "flagtienecuotafraccionamiento")
   private Boolean flagTieneCuotaFraccionamiento;
   // @Column(name = "flagcuofra")
   // private Boolean flagcuofra;
-  @OneToMany(cascade = CascadeType.ALL, mappedBy = "tbReciboFacturacion")
+  @OneToMany(cascade = CascadeType.ALL, mappedBy = "tbReciboFacturacion", fetch = FetchType.LAZY)
   private Collection<TbReclamoDetalleRecibos> tbReclamoDetalleRecibosCollection;
-  @OneToMany(mappedBy = "tbReciboFacturacion")
+  @OneToMany(mappedBy = "tbReciboFacturacion", fetch = FetchType.LAZY)
   private Collection<TbHistoricoFacturacion> tbHistoricoFacturacionCollection;
-  @OneToMany(cascade = CascadeType.ALL, mappedBy = "tbReciboFacturacion")
+  @OneToMany(cascade = CascadeType.ALL, mappedBy = "tbReciboFacturacion", fetch = FetchType.LAZY)
   private Collection<TbImpresionDuplicadosRecibos> tbImpresionDuplicadosRecibosCollection;
   @JoinColumn(name = "id_corr_tipo_pago_recibo", referencedColumnName = "id_corr_tipo_pago_recibo")
-  @ManyToOne
+  @ManyToOne(fetch = FetchType.LAZY)
   private TbTipoPagoRecibo tbTipoPagoRecibo;
   @JoinColumn(name = "id_corr_tb_nota", referencedColumnName = "id_corr_tb_nota")
   @ManyToOne
@@ -321,14 +322,51 @@ public class TbReciboFacturacion implements Serializable {
   @JoinColumn(name = "num_inscripcion", referencedColumnName = "num_inscripcion")
   @ManyToOne
   private TbSuministro tbSuministro;
-  @OneToMany(mappedBy = "tbReciboFacturacion")
+  @OneToMany(mappedBy = "tbReciboFacturacion", fetch = FetchType.LAZY)
   private Collection<TbConvenioRecibos> tbConvenioRecibosCollection;
-  @OneToMany(mappedBy = "tbReciboFacturacion")
+  @OneToMany(mappedBy = "tbReciboFacturacion", fetch = FetchType.LAZY)
   private Collection<TbCuentaCorrienteDetalle> tbCuentaCorrienteDetalleCollection;
-  @OneToMany(cascade = CascadeType.ALL, mappedBy = "tbReciboFacturacion")
+  @OneToMany(cascade = CascadeType.ALL, mappedBy = "tbReciboFacturacion", fetch = FetchType.LAZY)
   private Collection<TbReciboFacturacionCargos> tbReciboFacturacionCargosCollection;
-  @OneToMany(mappedBy = "tbReciboFacturacion")
+  @OneToMany(mappedBy = "tbReciboFacturacion", fetch = FetchType.LAZY)
   private Collection<TbNota> tbNotaCollection;
+
+  
+  
+  @Column(name = "id_situacion_conagua_t")
+  private String idSituacionConaguaT;
+  @Column(name = "id_situacion_codesa_t")
+  private String idSituacionCodesaT;
+  @Column(name = "id_corr_recfac_ant")
+  private Integer idCorrRecFacAnt;
+  
+  public String getIdSituacionConaguaT() {
+	return idSituacionConaguaT;
+}
+
+  public void setIdSituacionConaguaT(String idSituacionConaguaT) {
+	this.idSituacionConaguaT = idSituacionConaguaT;
+  }
+
+  public String getIdSituacionCodesaT() {
+	return idSituacionCodesaT;
+  }
+
+  public void setIdSituacionCodesaT(String idSituacionCodesaT) {
+	this.idSituacionCodesaT = idSituacionCodesaT;
+  }
+
+  public Integer getIdCorrRecFacAnt() {
+	return idCorrRecFacAnt;
+  }
+
+  public void setIdCorrRecFacAnt(Integer idCorrRecFacAnt) {
+	this.idCorrRecFacAnt = idCorrRecFacAnt;
+  }
+
+  public void setFlagArchivoGenerado(boolean flagArchivoGenerado) {
+	this.flagArchivoGenerado = flagArchivoGenerado;
+  }
 
   public TbReciboFacturacion() {}
 
