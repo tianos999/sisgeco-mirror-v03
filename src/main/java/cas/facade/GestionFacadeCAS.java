@@ -52,13 +52,13 @@ public class GestionFacadeCAS implements GestionFacadeCASRemote {
 	@Autowired
 	private final ConsultaCASBusinessLocal consultaCASBusinessLocal;
 	@Autowired
-	private final BeanBindingCASBusinessLocal beanBindingCASBusinessLocal;
+	private BeanBindingCASBusinessLocal beanBindingCASBusinessLocal;
 	@Autowired
 	private final MuestreoCASBusinessLocal muestreoCASBusinessLocal;
 	@Autowired
 	private final ResultadoAccionesBusinessLocal resultadoAccionesBusinessLocal;
-	
-	@Autowired
+
+    @Autowired
 	public GestionFacadeCAS(RegistrarAccionesBusinessLocal registrarAccionesBusinessLocal,
 		ConsultaCASBusinessLocal consultaCASBusinessLocal,
 		BeanBindingCASBusinessLocal beanBindingCASBusinessLocal,

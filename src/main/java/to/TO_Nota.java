@@ -27,7 +27,28 @@ public class TO_Nota implements Serializable{
     private BigDecimal total_pago_usuario;
     private BigInteger num_solicitud;
 
-    public TO_Nota() {
+    public TO_Nota(
+            Long id_corr_tb_nota,
+            String num_nota,
+            String cliente,
+            String direccion,
+            Date fec_vencimiento,
+            String desc_estado_nota,
+            String tipo_nota,
+            BigDecimal total_nota,
+            BigDecimal total_pago_usuario,
+            Long num_solicitud
+    ) {
+        this.id_corr_tb_nota = BigInteger.valueOf(id_corr_tb_nota);
+        this.num_nota = num_nota;
+        this.cliente = cliente;
+        this.direccion = direccion;
+        this.setFec_vencimiento(fec_vencimiento);
+        this.desc_estado_nota = desc_estado_nota;
+        this.tipo_nota = tipo_nota;
+        this.total_nota = total_nota;
+        this.total_pago_usuario = total_pago_usuario;
+        this.num_solicitud = BigInteger.valueOf(num_solicitud);
     }
 
     public BigInteger getId_corr_tb_nota() {

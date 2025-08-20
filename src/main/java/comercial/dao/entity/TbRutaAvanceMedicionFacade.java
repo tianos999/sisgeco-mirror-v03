@@ -54,14 +54,14 @@ public class TbRutaAvanceMedicionFacade extends AbstractFacade<TbRutaAvanceMedic
         List<TbRutaAvanceMedicion> listaRutas = null;
         
         String hql = """
-			from TbRutaAvanceMedicion 
-			where tbRutaAvanceMedicionPK.idCiclo = :tbRutaAvanceMedicionPK.idCiclo 
-			and tbRutaAvanceMedicionPK.idProvinciaCiclo = :idProvinciaCiclo 
-			and tbRutaAvanceMedicionPK.idDistritoCiclo = :idDistritoCiclo 
-			and tbRutaAvanceMedicionPK.idPeriodoAnio = :idPeriodoAnio 
+            from TbRutaAvanceMedicion
+			where tbRutaAvanceMedicionPK.idCiclo = :idCiclo
+			and tbRutaAvanceMedicionPK.idProvinciaCiclo = :idProvinciaCiclo
+			and tbRutaAvanceMedicionPK.idDistritoCiclo = :idDistritoCiclo
+			and tbRutaAvanceMedicionPK.idPeriodoAnio = :idPeriodoAnio
 			and tbRutaAvanceMedicionPK.idPeriodoMes = :idPeriodoMes
 			order by idSector, tbRutaAvanceMedicionPK.numCorrRutaLectura
-    		""";
+    	""";
         
         Query<TbRutaAvanceMedicion> criteria = s.createQuery(hql, TbRutaAvanceMedicion.class)
     		.setParameter("idCiclo", tbRutaAvanceMedicionPK.getIdCiclo())

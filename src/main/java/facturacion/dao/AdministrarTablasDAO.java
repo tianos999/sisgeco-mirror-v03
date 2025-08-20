@@ -59,6 +59,8 @@ import java.util.zip.ZipEntry;
 import java.util.zip.ZipInputStream;
 import java.util.zip.ZipOutputStream;
 import javax.sql.DataSource;
+
+import jakarta.annotation.Resource;
 import net.sf.json.JSONObject;
 import org.apache.commons.codec.binary.Base64;
 import org.apache.commons.io.IOUtils;
@@ -92,6 +94,8 @@ public class AdministrarTablasDAO implements AdministrarTablasDAOLocal {
   private String directorio_tmp;
   private Transaction transaccion;
   private DataSourceTransactionManager traComercial;
+
+  @Resource(name = "comercialDs")
   private DataSource dsComercial;
 
   @Autowired

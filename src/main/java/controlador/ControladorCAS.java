@@ -38,7 +38,6 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import jakarta.persistence.NoResultException;
-import jakarta.servlet.ServletOutputStream;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jxl.CellView;
@@ -100,7 +99,9 @@ import pojo.Desabastecimientos;
 @RequestMapping("/seguridadComercial")
 public class ControladorCAS {
 
+    @Autowired
     private DelegateCAS delegateCAS;
+
     private DelegateCatastro delegateCatastro;
     private GestionDelegate delegateControlMedidores;
     private DelegateMedicion delegateMedicion;

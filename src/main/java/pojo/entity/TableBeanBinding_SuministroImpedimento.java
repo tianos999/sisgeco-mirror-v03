@@ -23,7 +23,7 @@ import jakarta.persistence.SqlResultSetMapping;
         resultSetMapping = "mappingTableBeanBinding_SuministroImpedimento"),
     @NamedNativeQuery(
         name = "TableBeanBinding_SuministroImpedimento.sp_cas_getimpedimentosbyprovinciadistritociclo",
-        query = "select * from sp_cas_getimpedimentosbyprovinciadistritociclo(.idProvincia,:idDistrito,:idCiclo,:codImpedimento);",
+        query = "select * from sp_cas_getimpedimentosbyprovinciadistritociclo(:idProvincia,:idDistrito,:idCiclo,:codImpedimento);",
         resultSetMapping = "mappingTableBeanBinding_SuministroImpedimento")})
 @SqlResultSetMapping(name = "mappingTableBeanBinding_SuministroImpedimento",
     entities = {@EntityResult(entityClass = TableBeanBinding_SuministroImpedimento.class,

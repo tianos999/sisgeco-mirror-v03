@@ -9,8 +9,8 @@ import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
 import org.hibernate.Session;
-import org.hibernate.transform.Transformers;
 import org.hibernate.type.StandardBasicTypes;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import pojo.entity.CAS_TableBeanBinding_AccionesBySistemaFechaRegistro;
 import pojo.entity.CAS_TableBeanBinding_CargaTrabajoGenerada;
@@ -483,5 +483,6 @@ public class BeanBindingCASBusiness implements BeanBindingCASBusinessLocal{
         this.beanBindingCASDAOLocal = beanBindingCASDAOLocal;
     }
 
+    @Autowired
     private BeanBindingCASDAOLocal beanBindingCASDAOLocal;
 }

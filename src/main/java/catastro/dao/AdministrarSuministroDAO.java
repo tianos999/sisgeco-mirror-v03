@@ -2175,7 +2175,7 @@ public class AdministrarSuministroDAO implements AdministrarSuministroDAOLocal {
     Query<ca_Suministros_Secuenciar_x_Grupo> q =
         s.createNamedQuery("ca_Suministros_Secuenciar_x_Grupo.getdatosSuministro",
             ca_Suministros_Secuenciar_x_Grupo.class);
-    q.setParameter("numGrupo", num_grupo);
+    q.setParameter(1, num_grupo);
     lista = q.getResultList();
     return lista;
   }
