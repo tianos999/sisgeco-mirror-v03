@@ -1,7 +1,3 @@
-/*
- * To change this template, choose Tools | Templates
- * and open the template in the editor.
- */
 package mac.dao;
 
 import java.util.Date;
@@ -79,7 +75,6 @@ public interface AdministrarSolicitudesDAOLocal {
 
 	public int buscarIdAreaActual_Solicitud(Session s, long num_solicitud) throws RuntimeException;
 
-//    public TO_DocumentoAdjuntosSolicitud buscarServicios_Solicitud(Session s, long num_solicitud) throws HibernateException;
 	public String buscarServicios_SolicitudSep(Session s, long num_solicitud) throws HibernateException;
 
 	public List<TbSolicitudServiciosSolicitados> buscarSolicitudServiciosSolicitados(Session s, long numSolicitud);

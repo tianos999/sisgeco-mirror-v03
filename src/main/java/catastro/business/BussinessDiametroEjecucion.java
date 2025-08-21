@@ -118,8 +118,7 @@ public class BussinessDiametroEjecucion implements BussinessDiametroEjecucionLoc
     }
     return lista;
   }
-
-  //--------------------------------------------------------------------------------------------------------------------------------------
+  
   AdministrarDiametroEjecucionDAOLocal administrarDiametroEjecucionDAOLocal;
 
   public AdministrarDiametroEjecucionDAOLocal getAdministrarDiametroEjecucionDAOLocal() {

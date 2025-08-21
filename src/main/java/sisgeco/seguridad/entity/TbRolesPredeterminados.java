@@ -1,7 +1,3 @@
-/*
- * To change this template, choose Tools | Templates
- * and open the template in the editor.
- */
 package sisgeco.seguridad.entity;
 
 import java.io.Serializable;
@@ -34,7 +30,9 @@ import jakarta.validation.constraints.Size;
     @NamedQuery(name = "TbRolesPredeterminados.findByNumRolPredeterminado", query = "SELECT t FROM TbRolesPredeterminados t WHERE t.numRolPredeterminado = :numRolPredeterminado"),
     @NamedQuery(name = "TbRolesPredeterminados.findByDescripcion", query = "SELECT t FROM TbRolesPredeterminados t WHERE t.descripcion = :descripcion")})
 public class TbRolesPredeterminados implements Serializable {
+  
     private static final long serialVersionUID = 1L;
+    
     @Id
     @Basic(optional = false)
     @NotNull    

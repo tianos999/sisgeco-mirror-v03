@@ -1,7 +1,3 @@
-/*
- * To change this template, choose Tools | Templates
- * and open the template in the editor.
- */
 package servicio;
 
 import comercial.entity.TbCronogramaFacturacion;
@@ -42,7 +38,6 @@ public class ServicioCronograma {
     }
 
     private enum Estado {
-
         NO_INICIA,
         INICIADO,
         FINALIZAD;

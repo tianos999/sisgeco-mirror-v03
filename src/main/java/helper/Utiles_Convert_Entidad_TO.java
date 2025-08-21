@@ -518,7 +518,7 @@ public class Utiles_Convert_Entidad_TO {
                     temppr.getFlagManipulado(), temppr.getFecha(), temppr.getFlagSegundaPrueba()));
         }
         medidorTO.setListaPruebas(totemppr);
-        //--------------------------------------------------
+        
         //Convertir Pruebas en TO---------------------------
         if (listaMantenimiento != null) {
             List<TO_TableBeanBinding_PlanMantenimientoMedidor> totempm = new ArrayList(1);
@@ -532,7 +532,7 @@ public class Utiles_Convert_Entidad_TO {
             }
             medidorTO.setListaMantenimiento(totempm);
         }
-        //----------------------------------------------------
+        
         //Convertir Precintos en TO---------------------------
         if (listaPrecintos != null) {
             List<TO_TableBeanBinding_Precinto> tempp = new ArrayList(1);
@@ -542,7 +542,7 @@ public class Utiles_Convert_Entidad_TO {
             }
             medidorTO.setListaPrecintos(tempp);
         }
-        //----------------------------------------------------
+        
         //Agrega los Datos del Cliente
         medidorTO.setIdEstadoMedidorT(
                 medidor.getIdEstadoMedidorT() == null ? ""
@@ -576,7 +576,7 @@ public class Utiles_Convert_Entidad_TO {
             medidorTO.setDistrito("");
         }
         medidorTO.setEsMedidorRobado(esMedidorRobado);
-        //----------------------------------------------------
+        
         return JSONSerializer.toJSON(medidorTO).toString();
     }
 
@@ -939,7 +939,7 @@ public class Utiles_Convert_Entidad_TO {
             String idTipoConsumo = tempUni.getIdTipoConsumoT() != null ? tempUni.getIdTipoConsumoT() : "";
         }
         suministroTO.setListaUnidadUsos(totemp);
-        //--------------------------------------------------
+        
         //Convertir SuministroUsuario en TO---------------------------
         List<TO_TableBeanBinding_SumiUsuario> totempsumUsu = new ArrayList(1);
         for (TbSuministroTitular temppr : listaSumiUsuario) {
@@ -952,7 +952,7 @@ public class Utiles_Convert_Entidad_TO {
             totempsumUsu.add(toSumiUsuario);
         }
         suministroTO.setListaSumiUsu(totempsumUsu);
-        //--------------------------------------------------
+        
         //Convertir TbConexionAgua en TO---------------------------
         TO_ConexionAgua totempm;
         if (tbConexionAgua != null) {
@@ -961,7 +961,7 @@ public class Utiles_Convert_Entidad_TO {
             totempm = new TO_ConexionAgua();
         }
         suministroTO.setTo_ConexAgua(totempm);
-        //----------------------------------------------------
+        
         //Convertir TbConexionDesague en TO---------------------------
         TO_ConexionDesague tempp;
         if (tbConexionDesague != null) {

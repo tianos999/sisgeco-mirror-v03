@@ -1,7 +1,3 @@
-/* 
- * To change this template, choose Tools | Templates
- * and open the template in the editor.
- */
 var UNIFAMILIAR = 1;
 var MULTIFAMILIAR_P = 2;
 var MULTIFAMILIAR_AC = 3;
@@ -10,16 +6,10 @@ var MULTIFAMILIAR_S = 4;
 function inicia_cat_registrarSuministroInicial(){  
     crearComponentesRSI_Cat();
     asignarEventosRSI_Cat();
-    $("#btnSiguienteRSI_Cat").button("option","disabled",true);               
+    $("#btnSiguienteRSI_Cat").button("option","disabled",true);
     $("#divSuministroRSI_Cat").hide();     
     $("#divSPRSI_Cat").hide();
-    $("#txtNumContratoBuscarRSI_Cat").focus();             
-    
-    /*buscaEscogeContrato({
-        input:"#txtNumContratoBuscarRSI_Cat",
-        btn:"#btnBuscarContratoRSI_Cat"
-    });*/
-    
+    $("#txtNumContratoBuscarRSI_Cat").focus();
 }
 
 function crearComponentesRSI_Cat(){

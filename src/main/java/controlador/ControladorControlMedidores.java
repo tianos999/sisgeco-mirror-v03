@@ -25,6 +25,7 @@ import comercial.helper.SysStreamsLogger;
 import controlmedidores.delegate.GestionDelegate;
 import exceptions.ExceptionComercial;
 import helper.Fecha;
+import helper.Ses;
 import helper.SeudoTO;
 import helper.Util_Request;
 import helper.Utiles_Cadena;
@@ -419,18 +420,16 @@ public class ControladorControlMedidores {
 	@RequestMapping(value = "obtenerDistritos.htm")
 	public @ResponseBody
 	String obtenerDistritos(ModelMap modelo, HttpServletRequest request) {
-		int provincia = Integer.parseInt(request.getParameter("idProvincia").toString());
-		int distritoUser = Integer.parseInt(request.getParameter("idDistrito").toString());
+	  
+		int provincia = Ses.getParameterInt(request, "idProvincia");
+		int distritoUser = Ses.getParameterInt(request, "idDistrito");
 		boolean todos = Util_Request.getBoolean(request, "todos");
 		List<TbDistrito> tbds;
 		JSONArray jsona = new JSONArray();
 		
 		try {
-			// tbds = (todos) ? ((distritoUser != 0) ? servicioListasFiltrarZonal.filtrarListadoDistritos(provincia, distritoUser) : servicioListas1.getListadoDistritos()) : servicioListasFiltrarZonal.filtrarListadoDistritos(provincia, distritoUser);
-			// Se comento la linea anterior porque antes si todos era true Devolvia todos los distritos sin importar la provincia .
 			tbds = servicioListasFiltrarZonal.filtrarListadoDistritos(provincia, distritoUser, todos);
 			for (TbDistrito tbd : tbds) {
-				// if (tbd.getTbDistritoPK().getIdProvincia() == provincia && tbd.getTbDistritoPK().getIdDistrito() != -1) {
 				JSONObject ob = new JSONObject();
 				ob.put("id", tbd.getTbDistritoPK().getIdDistrito());
 				ob.put("descripcion", tbd.getDescripcionDistrito());
@@ -446,11 +445,10 @@ public class ControladorControlMedidores {
     @RequestMapping(value = "obtenerDistritosUsuario.htm")
     public @ResponseBody
     String obtenerDistritosUsuario(ModelMap modelo, HttpServletRequest request) {
-        int provincia;
-        String cadena = "";
-        provincia = Integer.parseInt(request.getParameter("idProvincia").toString());
+        int provincia = Ses.getParameterInt(request, "idProvincia");
         List<TbDistrito> tbds;
         JSONArray jsona = new JSONArray();
+        
         try {
             tbds = servicioListasFiltrarZonal.filtrarListadoDistritosUsuario(provincia); //servicioListas1.getListadoDistritos();
             for (TbDistrito tbd : tbds) {

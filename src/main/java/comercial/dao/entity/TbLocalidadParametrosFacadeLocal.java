@@ -1,7 +1,3 @@
-/*
- * To change this template, choose Tools | Templates
- * and open the template in the editor.
- */
 package comercial.dao.entity;
 import comercial.entity.TbLocalidadParametros;
 import java.util.List;
@@ -23,7 +19,5 @@ public interface TbLocalidadParametrosFacadeLocal {
     public List<TbLocalidadParametros> findAll(Session s) throws RuntimeException;
 
     public int count(Session s) throws Exception;
-
-    //public List<TbLocalidadParametros> getListaLocalidadParametros(Session s) throws Exception;
     
 }

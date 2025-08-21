@@ -1,16 +1,5 @@
-/*
- * To change this template, choose Tools | Templates
- * and open the template in the editor.
- */
-
 package helperWeb;
 
-//import com.sun.webui.jsf.model.Option;
-
-/**
- *
- * 
- */
 public class TbObjetoTipo {//extends Option {
 
 	private String codigo;
@@ -18,9 +7,7 @@ public class TbObjetoTipo {//extends Option {
 
     public TbObjetoTipo(String codigo, String valor) {
         this.codigo = codigo;
-        //super.setValue(codigo);
         this.valor = valor;
-        //super.setLabel(valor);
     }
 
 

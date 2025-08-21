@@ -1,8 +1,3 @@
-/* 
- * To change this template, choose Tools | Templates
- * and open the template in the editor.
- */
-
 function inicializar_sis_busquedaSeleccionSuministro(listaProvinciasBSS_Sis,usuarioProvincia, usuarioDistrito,listaTipoDocumentoCliente, listaGrupos,listaProvinciasEmpresa){
     $("#rbtNumInscripcionBSS_Sis").click(function(){
         if($("#rbtNumInscripcionBSS_Sis").is(":checked")){
@@ -28,7 +23,6 @@ function inicializar_sis_busquedaSeleccionSuministro(listaProvinciasBSS_Sis,usua
             $("#div_4_BusquedaSuministroBSS_Sis").hide();
             $("#div_5_BusquedaSuministroBSS_Sis").hide();
             seleccionaProvinciaDistritoBSS_Sis(listaProvinciasBSS_Sis,usuarioProvincia, usuarioDistrito);
-//            cargarTablaSuministrosBSS_Sis();
             $(".class_div1BSS_Sis").val("");
             $(".class_div3BSS_Sis").val("");
             $(".class_div4BSS_Sis").val(""); 
@@ -61,12 +55,10 @@ function inicializar_sis_busquedaSeleccionSuministro(listaProvinciasBSS_Sis,usua
             $("#div_4_BusquedaSuministroBSS_Sis").fadeIn();
             $("#div_5_BusquedaSuministroBSS_Sis").hide();
             $("#txt_TipoDocumentoBSS_Sis").focus();
-//            cargarTablaSuministrosBSS_Sis();
             $(".class_div1BSS_Sis").val("");
             $(".class_div2BSS_Sis").val("");
             $(".class_div3BSS_Sis").val("");
-            $(".class_div5BSS_Sis").val(""); 
-        //            verificarTipoDocCliente(data.idTipoDocumento,"#txtDocReprISS_Mac",".trPersonaReprISS_Mac",".trInstitucionSoliISS_Mac");
+            $(".class_div5BSS_Sis").val("");
         }
     });
     $("#rbtGrupoBSS_Sis").click(function(){
@@ -78,7 +70,6 @@ function inicializar_sis_busquedaSeleccionSuministro(listaProvinciasBSS_Sis,usua
             $("#div_4_BusquedaSuministroBSS_Sis").hide();
             $("#div_5_BusquedaSuministroBSS_Sis").fadeIn();
             $("#txt_IdGrupoBSS_Sis").focus();
-//            cargarTablaSuministrosBSS_Sis();
             $(".class_div1BSS_Sis").val("");
             $(".class_div2BSS_Sis").val("");
             $(".class_div3BSS_Sis").val("");

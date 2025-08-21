@@ -1,6 +1,3 @@
-/*
- * To change this template, choose Tools | Templates and open the template in the editor.
- */
 package comercial.entity;
 
 import java.io.Serializable;
@@ -14,6 +11,7 @@ import jakarta.persistence.Embeddable;
  */
 @Embeddable
 public class TbPeriodoPK implements Serializable {
+  
   @Basic(optional = false)
   @Column(name = "id_periodo_anio")
   private int idPeriodoAnio;

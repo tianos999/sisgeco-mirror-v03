@@ -1,7 +1,3 @@
-/*
- * To change this template, choose Tools | Templates
- * and open the template in the editor.
- */
 package comercial.dao.entity;
 
 import comercial.entity.TbConvenioCuotas;
@@ -61,7 +57,6 @@ public class TbConvenioCuotasFacade extends AbstractFacade<TbConvenioCuotas> imp
 
 	@Override
 	public List<TbConvenioCuotas> findRange(int[] range) {
-		// TODO Auto-generated method stub
 		return null;
 	}
 }

@@ -1,7 +1,3 @@
-/*
- * To change this template, choose Tools | Templates
- * and open the template in the editor.
- */
 package recaudacion.facade;
 
 import java.math.BigDecimal;
@@ -125,9 +121,7 @@ public interface FacadeBeanBindingRecaudacionLocal {
 	public List<TO_ReciboFacturacion> buscarRecibos_del_SuministroTo(Long num_inscripcion) throws Exception;
 
 	public List<TableBeanBinding_Cobranza_Actual> consultarCobranzaActual() throws Exception;
-
-//    public SuministroRecibosPendientes buscarRecibos_del_SuministroPendiente(Long num_inscripcion) throws Exception;
-
+	
 	public SuministroRecibosPendientes buscarDocumentos_del_SuministroPendiente(Long num_inscripcion) throws Exception;
 
 	public void generarTicketsDepositos(Date fechaRecaudacion, List<TO_OficinaCars> listOficinasCars) throws Exception;

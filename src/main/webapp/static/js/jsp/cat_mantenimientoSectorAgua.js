@@ -1,7 +1,3 @@
-/* 
- * To change this template, choose Tools | Templates
- * and open the template in the editor.
- */
 function inicia_cat_mantenimientoSectorAgua(){
     crearComponentesMSA_Cat();
     asignarEventosMSA_Cat();
@@ -10,12 +6,12 @@ function inicia_cat_mantenimientoSectorAgua(){
 
 function crearComponentesMSA_Cat(){
     $("#btnNuevoSectorMSA_Cat").button();
-    estilizaBoton("#btnNuevoSectorMSA_Cat", BTN.NUEVO);        
+    estilizaBoton("#btnNuevoSectorMSA_Cat", BTN.NUEVO);
 }
 
 function asignarEventosMSA_Cat(){
     $("#btnNuevoSectorMSA_Cat").click(function(){
-        cargaDinamicoComercial($("#idFlujoMSA_Cat").val(), "accionRegistrarSector", "#divPadreSectorMSA_Cat");                    
+        cargaDinamicoComercial($("#idFlujoMSA_Cat").val(), "accionRegistrarSector", "#divPadreSectorMSA_Cat");
     }); 
 }
 

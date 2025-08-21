@@ -1,7 +1,3 @@
-/*
- * To change this template, choose Tools | Templates
- * and open the template in the editor.
- */
 package sisgeco.seguridad.entity;
 
 import java.io.Serializable;
@@ -36,7 +32,9 @@ import jakarta.validation.constraints.Size;
     @NamedQuery(name = "TbCambioContrasena.findByContrasenaAnterior", query = "SELECT t FROM TbCambioContrasena t WHERE t.contrasenaAnterior = :contrasenaAnterior"),
     @NamedQuery(name = "TbCambioContrasena.findByContrasenaActual", query = "SELECT t FROM TbCambioContrasena t WHERE t.contrasenaActual = :contrasenaActual")})
 public class TbCambioContrasena implements Serializable {
+  
     private static final long serialVersionUID = 1L;
+    
     @Id
     @Basic(optional = false)
     @NotNull

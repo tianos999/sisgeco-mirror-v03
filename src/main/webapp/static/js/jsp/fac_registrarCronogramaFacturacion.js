@@ -1,8 +1,3 @@
-/* 
- * To change this template, choose Tools | Templates
- * and open the template in the editor.
- */
-
 var nuevoRCF_Fac;
 var fechaHoyRCF_Fac;
 var datosCronCargRCF_Fac;

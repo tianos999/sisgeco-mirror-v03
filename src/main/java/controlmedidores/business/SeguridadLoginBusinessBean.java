@@ -1,10 +1,4 @@
-/*
- * To change this template, choose Tools | Templates
- * and open the template in the editor.
- */
-
 package controlmedidores.business;
-
 
 import java.sql.CallableStatement;
 import java.sql.Connection;
@@ -16,9 +10,6 @@ import org.springframework.stereotype.Service;
 
 @Service
 public class SeguridadLoginBusinessBean implements SeguridadLoginBusinessLocal {
-    
-    // Add business logic below. (Right-click in editor and choose
-    // "Insert Code > Add Business Method" or "Web Service > Add Operation")   
     
     private static Logger verlog = LoggerFactory.getLogger(SeguridadLoginBusinessBean.class);
     

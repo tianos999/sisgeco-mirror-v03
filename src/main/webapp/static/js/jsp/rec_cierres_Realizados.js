@@ -1,8 +1,3 @@
-/* 
- * To change this template, choose Tools | Templates
- * and open the template in the editor.
- */
-
 function inicializar_rec_cierres_Realizados(id_usuario) {
     crearComponentesCR_Rec();
     asignarEventosCR_Rec(id_usuario);

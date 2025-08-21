@@ -1,8 +1,3 @@
-/* 
- * To change this template, choose Tools | Templates
- * and open the template in the editor.
- */
-
 var listasAAD_Cat;
 var AGUA_DESAGUE = 1;
 var AGUA = 2;

@@ -1,7 +1,3 @@
-/* 
- * To change this template, choose Tools | Templates
- * and open the template in the editor.
- */
 function inicia_asignarFactibilidadAPredioCat(listaProvincias,usuarioProvincia,usuarioDistrito){    
     crearComponentesAFP_Cat();   
     asignarEventosAFP_Cat();    

@@ -1,7 +1,3 @@
-/*
- * To change this template, choose Tools | Templates
- * and open the template in the editor.
- */
 package reclamos.facade;
 
 import java.text.ParseException;
@@ -127,11 +123,7 @@ public class ReclamosProblemasFacade implements ReclamosProblemasFacadeLocal {
 	public List<TbTipoReclamoProblema> getListaTipoReclamoRelativoVMA() throws Exception {
 		return reclamosBusinessLocal.getListaTipoReclamoRelativoVMA();
 	}
-
-//    @Override
-//    public List<TbTipoReclamoProblema> getListaTipoReclamoOperacional() throws Exception {
-//        return reclamosBusinessLocal.getListaTipoReclamoOperacional();
-//    }
+	
 	@Override
 	public ReclamoParaApelacion buscarDatosReclamoParaApelacion(long numReclamo, int idTipoPlataformaT,
 			String idTipoDocumento, String numDocumento) throws ExceptionComercial, Exception {

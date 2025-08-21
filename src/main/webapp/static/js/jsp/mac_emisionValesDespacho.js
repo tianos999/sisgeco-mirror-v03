@@ -1,8 +1,3 @@
-/* 
- * To change this template, choose Tools | Templates
- * and open the template in the editor.
- */
-
 function inicializar_mac_emisionValesDespacho(){
     crearComponentesEVD_Mac();
     asignarEventosEVD_Mac();    
@@ -10,17 +5,6 @@ function inicializar_mac_emisionValesDespacho(){
 }
 
 function crearComponentesEVD_Mac(){
-    
-    /*cargaDataAutoComp(listas.listaMedidor, "#txtIdConceptoVentaVA_Mac", "","", function(a){
-        iniciarVA_Mac();
-        setMensaje("#mensajeVA_Mac", "",0);
-        setMensaje("#motivoVA_Mac", "",0);    
-        $("#tabsVA_Mac").tabs("option", "selected",0 );
-        $('#tabsVA_Mac').tabs({
-            disabled: [1]
-        });
-    }, 1);*/
-    
     $("#btnBuscarValeEVD_Mac").button();    
     estilizaBoton("#btnBuscarValeEVD_Mac", BTN.BUSCAR);
     $("#btnRecargarEVD_Mac").button();    

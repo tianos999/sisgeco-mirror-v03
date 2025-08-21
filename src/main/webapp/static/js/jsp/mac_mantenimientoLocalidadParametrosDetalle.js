@@ -1,7 +1,3 @@
-/* 
- * To change this template, choose Tools | Templates
- * and open the template in the editor.
- */
 var mac_listaLocalidadFiltrada={}
 function inicializar_mac_mantenimientoLocalidadParametrosDetalle(listaLocalidad, listaIdLocalidad){    
     filtrarListaMLPD_Mac(listaLocalidad,listaIdLocalidad);
@@ -18,14 +14,6 @@ function crearComponentesMLPD_Mac(){
     estilizaBoton("#btnGuardarMLPD_Mac", BTN.GUARDAR);
     estilizaBoton("#btnRegresarMLPD_Mac", BTN.ATRAS_REGRESAR);
     estilizaBoton("#btnCancelarMLPD_Mac", BTN.CANCELAR);
-    //    $("#txtHorNeg01IniMLPD_Mac").clockpick();
-    //    $("#txtHorNeg01FinMLPD_Mac").clockpick();
-    //    $("#txtHorNeg02IniMLPD_Mac").clockpick();
-    //    $("#txtHorNeg02FinMLPD_Mac").clockpick();
-    //    $("#txtHorIns01IniMLPD_Mac").clockpick();
-    //    $("#txtHorIns01FinMLPD_Mac").clockpick();
-    //    $("#txtHorIns02IniMLPD_Mac").clockpick();
-    //    $("#txtHorIns02FinMLPD_Mac").clockpick();
     $("#txtHorNeg01IniMLPD_Mac").mask("Hn:Nn xy");
     $("#txtHorNeg01FinMLPD_Mac").mask("Hn:Nn xy");
     $("#txtHorNeg02IniMLPD_Mac").mask("Hn:Nn xy");
@@ -119,8 +107,6 @@ function fechaSonCorrectasMLPD_Mac(){
 }
 
 function asignarEventosMLPD_Mac(){
-    //saltoSiguiente("#descripcionMLPD_Mac","#btnGuardarMLPD_Mac");   
-    
     $("#btnGuardarMLPD_Mac").click(function(){        
         var data = [
         {
@@ -217,29 +203,6 @@ function asignaEventoKeyPress(txtHoraInicio,txtHoraFin,comMensaje,comSiguiente){
         }
         validarHorasMLPD_Mac(txtHoraInicio,txtHoraFin,comMensaje,comSiguiente);
     });
-//    $(txtHoraInicio).keypress(function(event){
-//        if(event.which==13 || event.keyCode==9){
-//            if(validaHora(this,this.value,comMensaje)){
-//                $(txtHoraFin).attr('disabled', false);
-//                $(txtHoraFin).focus();
-//            }else{
-//                $(txtHoraInicio).focus();
-//                $(txtHoraFin).attr('disabled', true);
-//            }
-//            return false;
-//        }
-//    });
-//    
-//    $(txtHoraFin).keypress(function(event){
-//        if(event.which==13 || event.keyCode==9){
-//            if(validaHora(this,this.value,comMensaje)){
-//                
-//            }else{
-//                $(txtHoraFin).focus();
-//            }            
-//            return false;
-//        }
-//    });
 }
 
 function validarHorasMLPD_Mac(txtHoraInicio,txtHoraFin,comMensaje, comSiguiente){
@@ -256,37 +219,6 @@ function validarHorasMLPD_Mac(txtHoraInicio,txtHoraFin,comMensaje, comSiguiente)
     }
     
     return true;
-//    var horaIni = $.trim($(txtHoraInicio).val()).toUpperCase().split(":");
-//    var horaFin = $.trim($(txtHoraFin).val()).toUpperCase().split(":");
-//    var hhIni = parseInt(horaIni[0],10);
-//    var mmIni = parseInt(horaIni[1],10);
-//    var hhFin = parseInt(horaFin[0],10);
-//    var mmFin = parseInt(horaFin[1],10);        
-//    var amPmIni = $.trim($(txtHoraInicio).val()).toUpperCase().split(" ")[1];
-//    var amPmFin = $.trim($(txtHoraFin).val()).toUpperCase().split(" ")[1];        
-//    if((hhFin>=hhIni) &&((amPmFin==amPmIni) || (amPmFin="PM"))){
-//        if(hhFin==hhIni){
-//            if(mmFin<=mmIni){                    
-//                
-//            }else{
-//                
-//            //$(comMensaje).html("<p class='lbinfo'>Los Campos con Asterisco(*) son Obligatorios</p>");
-//            }
-//        }else{
-//            $(comSiguiente).focus();
-//        //$(comMensaje).html("<p class='lbinfo'>Los Campos con Asterisco(*) son Obligatorios</p>");
-//        }
-//    }else{
-//        if((amPmFin=="PM" && amPmIni=="AM")){
-//            //$(comMensaje).html("<p class='lbinfo'>Los Campos con Asterisco(*) son Obligatorios</p>");
-//            $(comSiguiente).focus();
-//        }else{
-//            $(comMensaje).html("<span class='lbFracaso'>HORA DE INICIO NO PUEDE SER MAYOR A HORA DE FIN</span>");
-//            gotoHead();
-//            return false;
-//        }            
-//    }
-
 }
 
 function filtrarListaMLPD_Mac(listaLocalidad,listaIdLocalidad){

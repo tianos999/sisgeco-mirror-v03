@@ -1,7 +1,3 @@
-/*
- * To change this template, choose Tools | Templates
- * and open the template in the editor.
- */
 package service.entity;
 
 import java.io.Serializable;
@@ -31,7 +27,9 @@ import jakarta.xml.bind.annotation.XmlRootElement;
     @NamedQuery(name = "TbContratoServiceData.findByIdCorrContratoServiceData", query = "SELECT t FROM TbContratoServiceData t WHERE t.idCorrContratoServiceData = :idCorrContratoServiceData"),
     @NamedQuery(name = "TbContratoServiceData.findByNumInscripcion", query = "SELECT t FROM TbContratoServiceData t WHERE t.numInscripcion = :numInscripcion")})
 public class TbContratoServiceData implements Serializable {
+  
     private static final long serialVersionUID = 1L;
+    
     @Id
     @GeneratedValue(strategy = GenerationType.SEQUENCE,generator="myGeneradorTbContratoServiceData")
     @SequenceGenerator(name="myGeneradorTbContratoServiceData", sequenceName="service.tb_contrato_service_data_id_corr_contrato_service_data_seq",allocationSize=1)

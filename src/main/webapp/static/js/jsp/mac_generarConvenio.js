@@ -1,7 +1,3 @@
-/* 
- * To change this template, choose Tools | Templates
- * and open the template in the editor.
- */
 var tablaGCS_Mac = "#listGCS_Mac";
 var tablaServiciosGCS_Mac = "#listServiciosGCS_Mac";
 var prefijoCHK = "chkGCS1597563_";

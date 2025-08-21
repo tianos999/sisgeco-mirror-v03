@@ -1,8 +1,3 @@
-/* 
- * To change this template, choose Tools | Templates
- * and open the template in the editor.
- */
-
 function inicializar_rec_cierreCajaSupervisorAutorizado(listaOficinas, fechaActual){
     crearComponentesCCSA_Rec(listaOficinas, fechaActual);
     asignarEventosCCSA_Rec();    
@@ -10,8 +5,6 @@ function inicializar_rec_cierreCajaSupervisorAutorizado(listaOficinas, fechaActu
 }
 
 function crearComponentesCCSA_Rec(listaOficinas, fechaActual){       
-    
-        
     $("#btnAutorizarCCSA_Rec").button();
     $("#btnCancelarCCSA_Rec").button();    
     estilizaBoton("#btnAutorizarCCSA_Rec", BTN.ACEPTAR);

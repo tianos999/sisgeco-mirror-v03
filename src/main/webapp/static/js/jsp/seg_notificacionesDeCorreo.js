@@ -1,7 +1,3 @@
-/* 
- * To change this template, choose Tools | Templates
- * and open the template in the editor.
- */
 var arrayTipoNotificacionesNPCU_Seg = [];
 function iniciaNotificacionesDeCorreo() {
     $("#btnBusUsuarioNPCU_Seg").button();
@@ -92,7 +88,6 @@ function inicializaComponentesNotificacionesDeCorreo() {
             }
             else {
                 agregarTipoNotificacionNPCU_Seg();
-                //asignaRoles();
             }
         }
     });

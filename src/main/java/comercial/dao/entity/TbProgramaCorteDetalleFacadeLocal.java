@@ -1,7 +1,3 @@
-/*
- * To change this template, choose Tools | Templates
- * and open the template in the editor.
- */
 package comercial.dao.entity;
 
 import comercial.entity.TbPeriodoPK;
@@ -28,7 +24,7 @@ public interface TbProgramaCorteDetalleFacadeLocal {
 
     List<TbProgramaCorteDetalle> findRange(int[] range);
 
-    int count(Session s);    
+    int count(Session s);
     
     public TbProgramaCorteDetalle buscarProgramaCorteDellatePorNumProgramaYSuministro(Session s, Long numPrograma, Long numSuministro) throws RuntimeException;
     

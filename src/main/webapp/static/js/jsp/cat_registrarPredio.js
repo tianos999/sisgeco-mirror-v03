@@ -1,7 +1,3 @@
-/* 
- * To change this template, choose Tools | Templates
- * and open the template in the editor.
- */
 var predio;
 function inicializar_cat_registrarPredio(parPredio,lista){
     predio=parPredio;    

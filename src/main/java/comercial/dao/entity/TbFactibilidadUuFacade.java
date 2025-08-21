@@ -1,7 +1,3 @@
-/*
- * To change this template, choose Tools | Templates
- * and open the template in the editor.
- */
 package comercial.dao.entity;
 
 import java.util.List;
@@ -25,7 +21,6 @@ public class TbFactibilidadUuFacade extends AbstractFacade<TbFactibilidadUu> imp
 
 	@Override
 	public List<TbFactibilidadUu> findRange(int[] range) {
-		// TODO Auto-generated method stub
 		return null;
 	}
     

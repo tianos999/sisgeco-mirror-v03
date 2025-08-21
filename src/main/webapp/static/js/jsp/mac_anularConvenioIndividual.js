@@ -1,8 +1,3 @@
-/* 
- * To change this template, choose Tools | Templates
- * and open the template in the editor.
- */
-
 var tablaACI_Mac = "#listACI_Mac";
 function inicializar_mac_anularConvenioIndividual() {
     crearComponentesACI_Mac();

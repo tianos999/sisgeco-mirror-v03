@@ -1,7 +1,3 @@
-/*
- * To change this template, choose Tools | Templates
- * and open the template in the editor.
- */
 package mac.business;
 
 import java.util.List;
@@ -79,12 +75,6 @@ public interface BusinessAdministrarTablasLocal {
 
 	public TbLocalidadParametros buscarTbLocalidadParametros(long idCorrLocalidadParametro);
 
-//    public ReclamoAtencion buscarDatosReclamoAtencion(int idArea, long numReclamo) throws RuntimeException;
-//
-//    public TbSeguimientoReclamos buscarUltimoSeguimientoReclamo(long numReclamo) throws Exception;
-//    
-//
-//    public DataSuministroReclamo buscarDataSuministroReclamo(long numInscripcion, int idTipoSolicitante);
 	public List<TO_BasesEnVenta> buscarBasesEnVenta(boolean todos);
 
 	public TO_BasesEnVenta getBasesVenta(Long idCorrBasesEnVenta);

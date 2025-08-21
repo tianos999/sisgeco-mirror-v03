@@ -1,8 +1,3 @@
-/* 
- * To change this template, choose Tools | Templates
- * and open the template in the editor.
- */
-
 function inicia_fac_mantenimientoCategoria(){
     $("#btnNuevaCategoriaMC_Fac").button();   
     estilizaBoton("#btnNuevaCategoriaMC_Fac", BTN.NUEVO);

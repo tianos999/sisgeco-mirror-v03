@@ -1,8 +1,3 @@
-/* 
- * To change this template, choose Tools | Templates
- * and open the template in the editor.
- */
-
 var objRSP_Cat;
 var datosCompletarPredio;
 var datosCompletarSuministro;
@@ -23,7 +18,7 @@ function inicia_registrarSuministroPredio(objetoRSP_Cat){
     }
     else{
         asignarValorAC("#txtIdEstadoPredioRSP_Cat", "#txtDescEstadoPredioRSP_Cat", objRSP_Cat.estadoPredioRSP);
-        asignarValorAC("#txtIdTipoConstRSP_Cat", "#txtDescTipoConstRSP_Cat", objRSP_Cat.tipoConstruccionRSP);                          
+        asignarValorAC("#txtIdTipoConstRSP_Cat", "#txtDescTipoConstRSP_Cat", objRSP_Cat.tipoConstruccionRSP);
     }
     $("#txtSubLoteRSP_Cat").focus();
 }

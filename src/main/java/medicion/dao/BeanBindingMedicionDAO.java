@@ -1,7 +1,3 @@
-/*
- * To change this template, choose Tools | Templates
- * and open the template in the editor.
- */
 package medicion.dao;
 
 import java.util.List;
@@ -9,6 +5,7 @@ import java.util.List;
 import org.hibernate.Session;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 
 import comercial.dao.entity.TbGrupoFacadeLocal;
@@ -34,6 +31,12 @@ import to.TO_Grupo;
 @Repository
 public class BeanBindingMedicionDAO implements BeanBindingMedicionDAOLocal {
 
+  private static Logger verlog = LoggerFactory.getLogger(BeanBindingMedicionDAO.class);
+  
+  private Session s;
+  @Autowired
+  private TbGrupoFacadeLocal tbGrupoFacadeLocal;
+  
 	@Override
 	public List<TableBeanBinding_SuministrosSinMedidoresCateNoDomestica> getListaSuministroSinMedidorCateNoDomestica(
 			Session s, Integer idProvincia, Integer idDistrito, int id_ciclo) throws Exception {
@@ -275,8 +278,4 @@ public class BeanBindingMedicionDAO implements BeanBindingMedicionDAOLocal {
 	public void setTbGrupoFacadeLocal(TbGrupoFacadeLocal tbGrupoFacadeLocal) {
 		this.tbGrupoFacadeLocal = tbGrupoFacadeLocal;
 	}
-
-	private Session s;
-	private TbGrupoFacadeLocal tbGrupoFacadeLocal;
-	private static Logger verlog = LoggerFactory.getLogger(BeanBindingMedicionDAO.class);
 }

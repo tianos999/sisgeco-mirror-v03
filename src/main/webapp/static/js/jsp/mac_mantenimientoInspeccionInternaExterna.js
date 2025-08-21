@@ -1,7 +1,3 @@
-/* 
- * To change this template, choose Tools | Templates
- * and open the template in the editor.
- */
 var provinciaUsuarioMIIE_Mac;
 var distritoUsuarioMIIE_Mac;
 var cantTipoInstalacionMIIE_Mac = 9;
@@ -23,7 +19,7 @@ function asignaEventosMIIE_Mac() {
         btn: "#btnBuscarMIIE_Mac",
         tipo: TIPO_DOC_BED.RECLAMO
     });
-    //saltoSiguiente("#txtNroInscripcionMIIE_Mac", "#txtNroReclamoMIIE_Mac","num");
+	
     saltoSiguiente("#txtNroDocumentoMIIE_Mac", "#btnBuscarMIIE_Mac", "num");
 
     // Acta de Inspeccion Interna
@@ -39,10 +35,7 @@ function asignaEventosMIIE_Mac() {
     saltoSiguiente("#txtUUDomesticoMAII_Mac", "#txtUUComercialMAII_Mac");
     saltoSiguiente("#txtUUComercialMAII_Mac", "#txtUUIndustrialMAII_Mac");
     saltoSiguiente("#txtUUIndustrialMAII_Mac", "#txtUUEstatalMAII_Mac");
-
-
     saltoSiguiente("#txtLoteMAII_Mac", "#txtNumeroMAII_Mac");
-
     saltoSiguiente("#txtUUOcupadasSocialMAII_Mac", "#txtUUOcupadasDomesticoMAII_Mac");
     saltoSiguiente("#txtUUOcupadasDomesticoMAII_Mac", "#txtUUOcupadasComercialMAII_Mac");
     saltoSiguiente("#txtUUOcupadasComercialMAII_Mac", "#txtUUOcupadasIndustrialMAII_Mac");
@@ -52,13 +45,11 @@ function asignaEventosMIIE_Mac() {
     saltoSiguiente("#txtUUDesocupadasDomesticoMAII_Mac", "#txtUUDesocupadasComercialMAII_Mac");
     saltoSiguiente("#txtUUDesocupadasComercialMAII_Mac", "#txtUUDesocupadasIndustrialMAII_Mac");
     saltoSiguiente("#txtUUDesocupadasIndustrialMAII_Mac", "#txtUUDesocupadasEstatalMAII_Mac");
-
     saltoSiguiente("#txtPersonaInspeccionMAII_Mac", "#txtIdDocumentoMAII_Mac");
     saltoSiguiente("#txtIdDocumentoMAII_Mac", "#txtIdTipoPersonaMAII_Mac");
     saltoSiguiente("#txtIdTipoPersonaMAII_Mac", "#txtObservacionesPersonaMAII_Mac");
 
     //Acta de Inspeccion Externa 
-
     saltoSiguiente("#txtFechaMAIE_Mac", "#txtHoraInicioMAIE_Mac");
     saltoSiguiente("#txtHoraInicioMAIE_Mac", "#txtHoraFinalMAIE_Mac");
     saltoSiguiente("#txtHoraFinalMAIE_Mac", "#txtNumActaMAIE_Mac");
@@ -98,22 +89,7 @@ function asignaEventosMIIE_Mac() {
         $(".medidorEnCasoFuga").hide();
         $("#txtIdUbicacionCajaMAIE_Mac").focus();
     });
-    /*$("#rdBusquedaXNumReclamoMIIE_Mac").click(function(){
-     $("#txtNroDocumentoMIIE_Mac").focus();
-     buscaEscogeDocumento({
-     input:"#txtNroDocumentoMIIE_Mac",
-     btn:"#btnBuscarMIIE_Mac",
-     tipo:TIPO_DOC_BED.RECLAMO
-     });
-     });
-     $("#rdBusquedaXNumReconsideracionMIIE_Mac").click(function(){
-     $("#txtNroDocumentoMIIE_Mac").focus();
-     buscaEscogeDocumento({
-     input:"#txtNroDocumentoMIIE_Mac",
-     btn:"#btnBuscarMIIE_Mac",
-     tipo:TIPO_DOC_BED.RECONSIDERACION
-     });
-     });*/
+	
     $("#btnCalcularTotalesInstalacionesMAII_Mac").click(function () {
         calculaTotalInstalacionesMIIE_Mac();
     });
@@ -146,7 +122,6 @@ function asignaEventosMIIE_Mac() {
             selected: 0
         });
         $(".inspInternaPersonaPresenteMIIE_Mac").attr("disabled", false);
-        //$(".clDatosMedidorIntExt").attr("disabled", false);
     };
     f_UncheckFlagInsIntMAII_Mac = function () {
         //unchecked insp int
@@ -168,8 +143,7 @@ function asignaEventosMIIE_Mac() {
         $("#tabMAIE_Mac").tabs({
             selected: 0
         });
-        $(".inspExternaPersonaPresenteMIIE_Mac").attr("disabled", false);        
-        //if($("#chkMedidorMAII_Mac").is(":checked")) $("#chkMedidorMAIE_Mac").click();
+        $(".inspExternaPersonaPresenteMIIE_Mac").attr("disabled", false);
     };
     f_UncheckFlagInsExtMAII_Mac = function () {
         $("#tabMAIE_Mac").tabs({
@@ -189,48 +163,15 @@ function asignaEventosMIIE_Mac() {
         if ($(this).is(":checked")) {
             if (idInput === "chkFlagInsIntMAII_Mac") {
                 f_checkFlagInsIntMAII_Mac();
-                /*$("#tabMAII_Mac").tabs({
-                    disabled: false
-                });
-                $("#tabMAII_Mac").tabs({
-                    selected: 0
-                });
-                $(".inspInternaPersonaPresenteMIIE_Mac").attr("disabled", false);*/
             } else {
                 f_checkFlagInsExtMAII_Mac();
-                /*$("#tabMAIE_Mac").tabs({
-                    disabled: false
-                });
-                $("#tabMAIE_Mac").tabs({
-                    selected: 0
-                });
-                $(".inspExternaPersonaPresenteMIIE_Mac").attr("disabled", false);*/
             }
         } else {
             
             if (idInput === "chkFlagInsIntMAII_Mac") {
                 f_UncheckFlagInsIntMAII_Mac();
-                /*$("#tabMAII_Mac").tabs({
-                    selected: 3
-                });
-                $("#tabMAII_Mac").tabs({
-                    disabled: [0, 1, 2]
-                });
-                $(".inspInternaPersonaPresenteMIIE_Mac").attr("disabled", true);
-                $("#txtObservacionesPersonaMAII_Mac").attr("disabled", false);
-                $("#txtObservacionesPersonaMAII_Mac").focus();*/
-
             } else {
                 f_UncheckFlagInsExtMAII_Mac();
-                /*$("#tabMAIE_Mac").tabs({
-                    selected: 3
-                });
-                $("#tabMAIE_Mac").tabs({
-                    disabled: [0, 1, 2]
-                });
-                $(".inspExternaPersonaPresenteMIIE_Mac").attr("disabled", true);
-                $("#txtObservacionesPersonaMAIE_Mac").attr("disabled", false);
-                $("#txtObservacionesPersonaMAIE_Mac").focus();*/
             }
         }
     });
@@ -367,8 +308,6 @@ function completaDatosInspeccionInternaMIIE_Mac(data) {
     $("#txtDistritoPredioMAII_Mac").val(data.nombreDistrito);
 
     $("#txtFechaMAII_Mac").val(data.sFecha);
-    //console.log("data.sHoraInicioI: " + data.sHoraInicio);
-    //console.log("data.sHoraFinI: " + data.sHoraFin);
     $("#txtHoraInicioMAII_Mac").val(data.sHoraInicio);
     $("#txtHoraFinalMAII_Mac").val(data.sHoraFin);
     $("#txtNumActaMAII_Mac").val(data.numActa);
@@ -431,7 +370,7 @@ function completaDatosInspeccionInternaMIIE_Mac(data) {
     $("#chkFugasVisiblesMAII_Mac").attr("checked", data.flagFugasVisibles);
     $("#chkFugasNoVisiblesMAII_Mac").attr("checked", data.flagFugasNovisibles);
     $("#chkFlagInsIntMAII_Mac").attr("checked", data.flagInspeccionInternaRealizada);//para que el clik lo active
-    //$("#chkFlagInsIntMAII_Mac").click();
+	
     if (!data.flagInspeccionInternaRealizada)
         f_UncheckFlagInsIntMAII_Mac();
     
@@ -440,8 +379,6 @@ function completaDatosInspeccionInternaMIIE_Mac(data) {
 function completaDatosInspeccionExternaMIIE_Mac(data) {
     $("#txtNumeroInscripcionMAIE_Mac").val(data.numInscripcion);
     $("#txtFechaMAIE_Mac").val(data.sFecha);
-    //console.log("data.sHoraInicioE: " + data.sHoraInicio);
-    //console.log("data.sHoraFinE: " + data.sHoraFin);
     $("#txtHoraInicioMAIE_Mac").val(data.sHoraInicio);
     $("#txtHoraFinalMAIE_Mac").val(data.sHoraFin);
     $("#txtNumActaMAIE_Mac").val(data.numActa);
@@ -486,7 +423,7 @@ function completaDatosInspeccionExternaMIIE_Mac(data) {
     $("#chkConexionClandestinaMAIE_Mac").attr("checked", data.flagConexionClandestina);
     $("#txtNroPisosMAIE_Mac").val(data.numeroPisos === -1 ? "" : data.numeroPisos);
     $("#chkFlagInsExtMAII_Mac").attr("checked", data.flagInspeccionExternaRealizada);//para que el clik lo active
-    //$("#chkFlagInsExtMAII_Mac").click();
+	
     if (!data.flagInspeccionExternaRealizada) f_UncheckFlagInsExtMAII_Mac();
     else f_checkFlagInsExtMAII_Mac();
 }

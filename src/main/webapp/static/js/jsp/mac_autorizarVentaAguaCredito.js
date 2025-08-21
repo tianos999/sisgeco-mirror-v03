@@ -1,7 +1,3 @@
-/* 
- * To change this template, choose Tools | Templates
- * and open the template in the editor.
- */
 function inicializar_mac_autorizarVentaAguaCredito(){
     crearComponentesAVAC_Mac();
     asignarEventosAVAC_Mac();    

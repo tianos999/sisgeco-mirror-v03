@@ -1,7 +1,3 @@
-/*
- * To change this template, choose Tools | Templates
- * and open the template in the editor.
- */
 package to;
 
 import java.io.Serializable;
@@ -12,39 +8,39 @@ import java.io.Serializable;
  */
 public class TO_Grupo implements Serializable {
 
-    public TO_Grupo() {
-    }
+  private int numgrupo;
+  private String descripciongrupo;
+  private int numgrupoantes;
 
-    public TO_Grupo(int numgrupo, String descripciongrupo, int numgrupoantes) {
-        this.numgrupo = numgrupo;
-        this.descripciongrupo = descripciongrupo;
-        this.numgrupoantes = numgrupoantes;
-    }    
+  public TO_Grupo() {}
 
-    public String getDescripciongrupo() {
-        return descripciongrupo;
-    }
+  public TO_Grupo(int numgrupo, String descripciongrupo, int numgrupoantes) {
+    this.numgrupo = numgrupo;
+    this.descripciongrupo = descripciongrupo;
+    this.numgrupoantes = numgrupoantes;
+  }
 
-    public void setDescripciongrupo(String descripciongrupo) {
-        this.descripciongrupo = descripciongrupo;
-    }
+  public String getDescripciongrupo() {
+    return descripciongrupo;
+  }
 
-    public int getNumgrupo() {
-        return numgrupo;
-    }
+  public void setDescripciongrupo(String descripciongrupo) {
+    this.descripciongrupo = descripciongrupo;
+  }
 
-    public void setNumgrupo(int numgrupo) {
-        this.numgrupo = numgrupo;
-    }
+  public int getNumgrupo() {
+    return numgrupo;
+  }
 
-    public int getNumgrupoantes() {
-        return numgrupoantes;
-    }
+  public void setNumgrupo(int numgrupo) {
+    this.numgrupo = numgrupo;
+  }
 
-    public void setNumgrupoantes(int numgrupoantes) {
-        this.numgrupoantes = numgrupoantes;
-    }
-    private int numgrupo;
-    private String descripciongrupo;
-    private int numgrupoantes;
+  public int getNumgrupoantes() {
+    return numgrupoantes;
+  }
+
+  public void setNumgrupoantes(int numgrupoantes) {
+    this.numgrupoantes = numgrupoantes;
+  }
 }

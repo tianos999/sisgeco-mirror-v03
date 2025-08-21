@@ -1,8 +1,3 @@
-/* 
- * To change this template, choose Tools | Templates
- * and open the template in the editor.
- */
-
 var tablaDA_ISSCT_Mac = "#tablaDocAdjISSCT_Mac";
 var pTablaDA_ISSCT_Mac = "#ptablaDocAdjISSCT_Mac";
 function iniciar_mac_ingresoSolicitudServicioCambioTitular(fecha) {

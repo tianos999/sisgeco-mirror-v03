@@ -45,8 +45,7 @@ public class BusinessActualizarSecuencias implements BusinessActualizarSecuencia
         Long numMaxContrato = null;
         Object resultadoNumMaxContratoPendiente = s.createNativeQuery("select max(id_corr_num_contrato_pendiente) from tb_contrato_suministro_pendiente", Object.class).uniqueResult();
         Object resultadoNumMaxContrato = s.createNativeQuery("select max(id_corr_num_contrato) from tb_contrato_suministro", Object.class).uniqueResult();
-        //System.out.println("resultadoNumMaxContratoPendiente: "+resultadoNumMaxContratoPendiente);
-        //System.out.println("resultadoNumMaxContrato: "+resultadoNumMaxContrato);
+        
         if(resultadoNumMaxContratoPendiente != null){
             numMaxContratoPendiente = Long.parseLong(resultadoNumMaxContratoPendiente.toString());
             if(resultadoNumMaxContrato != null){

@@ -1,7 +1,3 @@
-/* 
- * To change this template, choose Tools | Templates
- * and open the template in the editor.
- */
 function iniciaNMB_SEG(motivoBloqueo){
     $("#btnGuardaNMB_SEG").button();
     $("#btnRegresarNMB_SEG").button();
@@ -66,4 +62,3 @@ function verificaDatosNMB_SEG(){
 function regresaNMB_SEG(){
     cargaDinamicoComercial($("#idFlujoNMB_SEG").val(),"regresa", $("#divPadreNMB_SEG"));
 }
-

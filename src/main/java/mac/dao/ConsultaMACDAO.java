@@ -955,25 +955,6 @@ public class ConsultaMACDAO implements ConsultaMACDAOLocal {
     return uniqueResult;
   }
 
-  /**@Override
-  public List<TbSolicitudDatosComplementarios> buscarSolicitudesPorDocumento(Session s,
-      String idTipoDoc, String doc) throws RuntimeException {
-    CriteriaBuilder cb = s.getCriteriaBuilder();
-    CriteriaQuery<TbSolicitudDatosComplementarios> cq =
-        cb.createQuery(TbSolicitudDatosComplementarios.class);
-    Root<TbSolicitudDatosComplementarios> root = cq.from(TbSolicitudDatosComplementarios.class);
-    root.fetch("tbSolicitudServicio", jakarta.persistence.criteria.JoinType.LEFT);
-    Join<?, ?> sol = root.join("tbSolicitudServicio");
-    Predicate tipoComp =
-        cb.equal(root.get("tbSolicitudDatosComplementariosPK").get("idTipoComplementoSolicitudT"),
-            Parametro.IdTipoComplementoSolicitudT_SOLICITANTE.getVal());
-    Predicate tipoDoc = cb.equal(root.get("idTipoDocumentoT"), idTipoDoc);
-    Predicate codigo = cb.equal(root.get("codigoCliente"), doc);
-    cq.select(root).where(cb.and(tipoComp, tipoDoc, codigo));
-    List<TbSolicitudDatosComplementarios> list = s.createQuery(cq).getResultList();
-    return list;
-  }*/
-
   @Override
   public List<TbSolicitudDatosComplementarios> buscarSolicitudesPorDocumento(
           Session s,

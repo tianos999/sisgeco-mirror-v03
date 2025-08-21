@@ -1,7 +1,3 @@
-/*
- * To change this template, choose Tools | Templates
- * and open the template in the editor.
- */
 package sisgeco.seguridad.entity;
 
 import java.io.Serializable;
@@ -36,7 +32,9 @@ import jakarta.xml.bind.annotation.XmlRootElement;
     @NamedQuery(name = "TbRoles.findByRolPadre", query = "SELECT t FROM TbRoles t WHERE t.rolPadre = :rolPadre"),
     @NamedQuery(name = "TbRoles.findByIdSpringSecurity", query = "SELECT t FROM TbRoles t WHERE t.idSpringSecurity = :idSpringSecurity")})
 public class TbRoles implements Serializable {
+  
     private static final long serialVersionUID = 1L;
+    
     @Id
     @Basic(optional = false)
     @NotNull

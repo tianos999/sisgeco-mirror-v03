@@ -1,7 +1,3 @@
-/*
- * To change this template, choose Tools | Templates
- * and open the template in the editor.
- */
 package reclamos.business;
 
 import java.text.ParseException;
@@ -53,16 +49,6 @@ public interface ProblemasBusinessLocal {
 			String observacion) throws Exception;
 
 	public void confirmaClienteConformidadProblema(String tokenParaConfirmacion) throws Exception;
-
-//    public void evaluarProblema(TbProblema tbProblema);
-
-//    public void derivarProblemaDespuesDeDarConformidadProblema(Session s, TbProblema tbProblema);
-
-//    public void registrarComportamientoComercialConformidadProblema(Session s, TbProblema tbProblema, int codAccion);
-
-//    public void derivarProblemaDespuesDeNotificarPorEmail(Session s, TbProblema tbProblema);
-
-//    public TbSeguimientoProblema buscarUltimoSeguimientoProblema(Session s, long numProblema);
 
 	public String finalizarProcesoProblemaAutomatico() throws Exception;
 }

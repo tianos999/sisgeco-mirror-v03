@@ -1,9 +1,5 @@
-/* 
- * To change this template, choose Tools | Templates
- * and open the template in the editor.
- */
 var componentes = [];
-function inicializar_sis_busquedaSeleccionGestionCobranza(fechaActual){                
+function inicializar_sis_busquedaSeleccionGestionCobranza(fechaActual){
     $("#div_2_BSGC_Sis").hide();
     $("#div_3_BSGC_Sis").hide();
     $("#btnBuscarBSGC_Sis").button();    
@@ -48,9 +44,6 @@ function inicializar_sis_busquedaSeleccionGestionCobranza(fechaActual){
             $("#txtNombreArchivoBSGC_Sis").focus(); 
         }
     });
-//    cargaDataAutoComp(listaTipoDocumentoCliente, "#txt_TipoDocumentoBSGC_Sis", "#txt_TipoDocumentoDescBSGC_Sis", "#txt_NumDocumentoBSGC_Sis", function(){
-//        setMaxLengthToTextNumDoc("#txt_TipoDocumentoBSGC_Sis","#txt_NumDocumentoBSGC_Sis");
-//    }, 1, '3007');
 
     autoSeleccionaProvinciaDistritoBSGC_Sis(listaProvincias, usuarioProvincia, usuarioDistrito, "#btnBuscarBSGC_Sis");
 
@@ -66,7 +59,6 @@ function autoSeleccionaProvinciaDistritoBSGC_Sis(listaProvincias, usuarioProvinc
         idCompDistrito: "#txtIdDistritoBSGC_Sis",
         descCompDistrito: "#txtDesDistritoBSGC_Sis",
         idCompSiguiente: idCompSiguiente
-//        funcionDistrito: funcionAutoCompListaOficinas_RecReportes
     };
     autoSeleccionaProvinciaDistrito(dataAutoSeleccionaProvinciaDistrito);
 }

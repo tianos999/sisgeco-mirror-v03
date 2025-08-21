@@ -1,8 +1,3 @@
-/* 
- * To change this template, choose Tools | Templates
- * and open the template in the editor.
- */
-
 function inicializar_parametros_criticas_MPC_Med(listaProvinciasGenCarg,usuarioProvincia,usuarioDistrito){
     crearComponentesMPC_Med(listaProvinciasGenCarg,usuarioProvincia,usuarioDistrito);
     asignaEventosMPC_Med();

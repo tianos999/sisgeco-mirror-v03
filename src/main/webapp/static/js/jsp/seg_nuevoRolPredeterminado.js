@@ -1,15 +1,8 @@
-/* 
- * To change this template, choose Tools | Templates
- * and open the template in the editor.
- */
 function after_ready_nuevoRolPredeterminado(esNuevo){
     if (esNuevo=="true"){
         $("#agregaRolNRP_SEG").hide();
     }
-    //    ajaxListaAutoComplete("listaRoles.htm", null, "#txtIdRolNRP_SEG",  "#txtNomRolNRP_SEG", "#btnAddRolesNRP_SEG",null,false,null );
     obtieneListaRoles();
-    
-    
 }
 
 function obtieneListaRoles(){

@@ -1,7 +1,3 @@
-/* 
- * To change this template, choose Tools | Templates
- * and open the template in the editor.
- */
 var mensajeMTbCD_Fac  = "#mensajeMTbCD_Fac";
 var habilitadoMTbCD_Fac = false;
 function inicia_fac_mantenimientoTbConceptos(tabla, pie){

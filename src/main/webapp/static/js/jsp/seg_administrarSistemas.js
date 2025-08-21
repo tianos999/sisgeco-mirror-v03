@@ -1,9 +1,3 @@
-/* 
- * To change this template, choose Tools | Templates
- * and open the template in the editor.
- */
-
-
 function inicia_adm_administrarSistemas(){
     $("#btnGuardar_IST").button();
     $("#btnActualizar_IST").button();
@@ -20,7 +14,6 @@ function inicia_adm_administrarSistemas(){
     saltoSiguiente("#txtIdSistemaPadre_IST", "#btnGuardar_IST");
     crearComponentesIST();          
     $("#txtNroSistema_IST").focus();
-      
 }
 
 function after_ready_adm_administrarSistemas(){
@@ -50,8 +43,6 @@ function after_ready_adm_administrarSistemas(){
             
         }
     })
-    
-    
 }
 
 
@@ -133,7 +124,6 @@ function dataStmaOK(){
     }
     
     return flag;
-    
 }
 
 function obtieneListaStmas(){

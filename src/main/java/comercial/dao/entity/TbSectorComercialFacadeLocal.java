@@ -1,7 +1,3 @@
-/*
- * To change this template, choose Tools | Templates
- * and open the template in the editor.
- */
 package comercial.dao.entity;
 
 import comercial.entity.TbSectorComercial;
@@ -30,6 +26,6 @@ public interface TbSectorComercialFacadeLocal {
 
     List<TbSectorComercial> buscaSectoresComerciales(Session s,int idProvincia, int idDistrito) throws Exception;
     
-    public Integer getMaxSector(Session s,int idProvincia, int idDistrito) throws Exception;    
+    public Integer getMaxSector(Session s,int idProvincia, int idDistrito) throws Exception;
 
 }

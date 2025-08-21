@@ -1,7 +1,3 @@
-/*
- * To change this template, choose Tools | Templates
- * and open the template in the editor.
- */
 package helper;
 
 import java.util.Date;
@@ -60,12 +56,7 @@ public class JSON_Util {
             @Override
             public Object processObjectValue(String key, Object value, JsonConfig jsonConfig) {
                 Object nuevoValor = value;
-//                System.out.println(key);
-//                System.out.println(value);
-//                System.out.println(jsonConfig);
-//                System.out.println("____________________");
                 if (nuevoValor != null && !nuevoValor.toString().contains("[{")) {
-//                    System.out.println("**********");
                     return nuevoValor.toString().toUpperCase();
                 }
                 return nuevoValor;

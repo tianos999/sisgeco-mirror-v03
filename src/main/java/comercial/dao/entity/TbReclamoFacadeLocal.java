@@ -1,7 +1,3 @@
-/*
- * To change this template, choose Tools | Templates
- * and open the template in the editor.
- */
 package comercial.dao.entity;
 
 import comercial.entity.TbNegociacion;
@@ -44,9 +40,7 @@ public interface TbReclamoFacadeLocal {
     public TbSeguimientoRecursoReconsideracion buscarUltimoSeguimientoRecursoReconsideracion(Session s, long numRecursoReconsideracion);
     
     public TbSeguimientoRecursoApelacion buscarUltimoSeguimientoRecursoApelacion(Session s, long numRecursoApelacion);
-            
-//    public TbSeguimientoQuejas buscarUltimoSeguimientoQueja(Session s, long numQueja);
-
+    
     public void revertirEstadoOriginalRecibosEnReclamo(Session s, TbReclamo tbReclamo, Boolean reintegroReclamo) throws RuntimeException;
     
     public void derivarReclamoFinalizado(Session s, TbReclamo tbReclamo, Parametro tipoFinalizacionReclamo, String recibosRefacturados, String numDocumentoFinalizacion, Integer diasTrancurridosDesdeUltimaNotificacionResolucion, Date fecha, Boolean finalizacionAutomatica) throws RuntimeException;
@@ -74,7 +68,5 @@ public interface TbReclamoFacadeLocal {
     public String finalizarProcesoReclamoAutomatico(Session s) throws Exception;
     
     public void verificarTieneQueja(TbReclamo tbReclamo);
-    
-//    public void finalizarProcesoQueja(Session s, TbQueja tbQueja, Parametro tipoFinalizacionQueja) throws Exception;        
 
 }

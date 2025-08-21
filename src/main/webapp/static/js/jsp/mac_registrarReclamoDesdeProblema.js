@@ -1,12 +1,5 @@
-/* 
- * To change this template, choose Tools | Templates
- * and open the template in the editor.
- */
-
 var tablaRecibosRRDP_Mac = "#listaRecibosRRDP_Mac";
 var tablaPruebasRRDP_Mac = "#listaPruebasRRDP_Mac";
-//var listaTipoReclamoParticularComercialRF=[];
-//var listaTipoReclamoParticularComercialNRF=[];
 var flagIdTipoProblemaReclamoCargadoCorrectamente;
 var datosProblemaRRDP;
 var flagSeEncontroSuministro=false;
@@ -17,9 +10,6 @@ function inicializar_mac_registrarReclamoDesdeProblema(listas){
     iniciarFormularioRRDP_Mac();    
 }
 function crearComponentesRRDP_Mac(listas){
-    //listasTipoReclamoComercialRF=listas.tipoReclamoComercialRF;
-    //listasTipoReclamoComercialNRF=listas.tipoReclamoComercialNRF;
-   
     $("#btnBuscarProblemaRRDP_Mac").button();
     $("#btnRecargarRRDP_Mac").button();
     $("#btnRegistrarRRDP_Mac").button();
@@ -99,35 +89,6 @@ function crearComponentesRRDP_Mac(listas){
     cargaDataAutoComp(listas.listaTipoContinuidadServicio, "#txtIdContinuidadServicio_RRDPDA", "#txtDesContinuidadServicio_RRDPDA", "#btnRegistrarRRDP_Mac", null, 1, '8061');    
     cargaDataAutoComp(listas.listaTipoSolicitanteReclamo, "#txtIdTipoSolicitanteRRDPS_Mac", "#txtDescTipoSolicitanteRRDPD_Mac", "#txtIdTipoSolicitanteRRDPS_Mac", null, 
         function(){
-            /*
-            function(){
-            
-            if($("#txtIdTipoSolicitanteRRDPS_Mac").val()!== TIPO_SOLICITANTE_RECLAMO.TITULAR_CONEXION){
-                $(".clDocCliSoliISS_RRDPS_Mac").attr("disabled", false);
-                $(".clDatCliSoliISS_RRDPS_Mac").attr("disabled", false);
-                $(".clDocCliSoliISS_RRDPS_Mac").val("");
-                $(".clDatCliSoliISS_RRDPS_Mac").val("");
-                $("#txtIdTipoDocSoliRRDPS_Mac").focus();
-                adcoui("#btnBuscarClienteSoliRRDPS_Mac", true);
-            }else{
-                $(".clDocCliSoliISS_RRDPS_Mac").attr("disabled", true);
-                $(".clDatCliSoliISS_RRDPS_Mac").attr("disabled", true);
-                adcoui("#btnBuscarClienteSoliRRDPS_Mac", false);
-                asignarValorAC("#txtIdTipoDocSoliRRDPS_Mac", "#txtDescTipoDocSoliRRDPS_Mac", TIPO_DOCUMENTO.DNI);
-                if(datosProblemaRRDP != null){
-                    $("#txtDocSoliRRDPS_Mac").val(datosProblemaRRDP.dniSolicitante);
-                    $("#txtNombresSoliRRDPS_Mac").val(datosProblemaRRDP.nombresSolicitante);
-                    $("#txtApePatSoliRRDPS_Mac").val(datosProblemaRRDP.apellidoPaterno);
-                    $("#txtApeMatSoliRRDPS_Mac").val(datosProblemaRRDP.apellidoMaterno);
-                    $("#txtRazSocialSoliRRDPS_Mac").val(datosProblemaRRDP.razonSocial);
-                    $("#txtTelCellSoliRRDPS_Mac").val(datosProblemaRRDP.telefonoSolicitante);
-                    $("#txtTelFijoSoliRRDPS_Mac").val(datosProblemaRRDP.telefonoSolicitante);
-                    $("#txtEmailRRDPS_Mac").val(datosProblemaRRDP.emailSolicitante);                      
-                }
-            }
-       }
-             
-             */
         },
     1, '8057');
     crearTablaRecibosRRDP_Mac();
@@ -188,10 +149,7 @@ function asignarEventosRRDP_Mac(){
         else verificarNumSuministroRRDP_Mac();        
     });
      $("#btnDescargarRRDP_Mac").click(function(){
-        var numReclamo = $("#txtHHNumReclamoRRDP_Mac").val();         
-        //Desde la impresion de reporte se consultara los parametros
-        //var flagRequiereInspeccion=$("#txtHHFlagRequiereInspeccion").val();
-        //(var flagReclamoRelativoFacturacion = getReclamoRelativoFacturacionRRDP_Mac();
+        var numReclamo = $("#txtHHNumReclamoRRDP_Mac").val();
         $.download('GenerarRepMacReclamo.htm','filename=reporte&format=pdf&idCorrReclamo=' + numReclamo,"btnDescargarRRDP_Mac","mensajeRRDP_Mac", "GENERANDO REPORTE RECLAMO",
             "REPORTE GENERADO CORRECTAMENTE","OCURRI&Oacute; UN ERROR AL GENERAR REPORTE");        
     });

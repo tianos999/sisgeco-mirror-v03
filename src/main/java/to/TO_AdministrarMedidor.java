@@ -1,7 +1,3 @@
-/*
- * To change this template, choose Tools | Templates
- * and open the template in the editor.
- */
 package to;
 
 import java.io.Serializable;
@@ -14,57 +10,29 @@ import java.util.List;
  */
 public class TO_AdministrarMedidor implements Serializable {
 
-//    private String idMedidor;
-//    private String descripcion;
-//    private Double lecturaInicial;
-//    private Double lecturaActual;
-    private String serie; //si
-    private String lote; //si
-//    private Date fecFabricacion;
-    private String idDiametroT; //si
-    private String idLugarFabricacionT; //si
-    private String idTipoTransmisionT; //si
-    private String idTipoEsferaT; //si
-    private String idSentidoFlujoT; //si
-    private String idTipoLecturaT; //si
-//    private Double perdidaCarga;
-    private String idTipoMedidorT; //si
-    private String idSubtipoMedidorT; //si
-    private String idClaseMedidorT;  //si
-    private String idCapacidadMedidorT;  //si
-//    private Integer numRieles;
-    private String idProcedenciaT; //si
-//    private Double longitud;
-//    private Double anchura;
-//    private Double alturaEjeH;
-//    private Double alturatotalH;
-//    private Double masa;
-    private String idColorMedidorT;  //si
-    private String idMaterialMedidorT;  //si
-    private String idEstadoMedidorT;  //si
-    private String idCondicionIngresoT; //si
-    private String idExtremosGT;  //si
-    private String numPrecinto;  //si
-//    private String idEstadoT;
-//    private String docReferencia;
-//    private String proyecto;
-//    private Integer numPlanMantenimiento;
-//    private Integer numMovimiento;
-//    private String numInscrip;
-//    private Integer zona;
-//    private Integer region;
-//    private Integer locali;
-//    private Integer urba;
-//    private Integer calle;
-//    private Integer sector;
-//    private Integer subgrupo;
-//    private Date fecInstalacion;
-//    private Date fecUltContrastacion;
+    private String serie;
+    private String lote;
+    private String idDiametroT;
+    private String idLugarFabricacionT;
+    private String idTipoTransmisionT;
+    private String idTipoEsferaT;
+    private String idSentidoFlujoT;
+    private String idTipoLecturaT;
+    private String idTipoMedidorT;
+    private String idSubtipoMedidorT;
+    private String idClaseMedidorT; 
+    private String idCapacidadMedidorT; 
+    private String idProcedenciaT;
+    private String idColorMedidorT; 
+    private String idMaterialMedidorT; 
+    private String idEstadoMedidorT; 
+    private String idCondicionIngresoT;
+    private String idExtremosGT; 
+    private String numPrecinto; 
     private String fecRegistro;
-//    private String operador;
-    private String anio; //si
-    private String idMarca; //si
-    private String idModelo; //si
+    private String anio;
+    private String idMarca;
+    private String idModelo;
     private List<TO_TableBeanBinding_MovimientoMedidor> listaMovimientos;
     private List<TO_TableBeanBinding_PruebaCMedidor> listaPruebas;
     private List<TO_TableBeanBinding_PlanMantenimientoMedidor> listaMantenimiento;
@@ -119,38 +87,6 @@ public class TO_AdministrarMedidor implements Serializable {
         this.idTipoMedicionMedi = idTipoMedicionMedi;
     }
     
-
-//    public String getIdMedidor() {
-//        return idMedidor;
-//    }
-//
-//    public void setIdMedidor(String idMedidor) {
-//        this.idMedidor = idMedidor;
-//    }
-//
-//    public String getDescripcion() {
-//        return descripcion;
-//    }
-//
-//    public void setDescripcion(String descripcion) {
-//        this.descripcion = descripcion;
-//    }
-//
-//    public Double getLecturaInicial() {
-//        return lecturaInicial;
-//    }
-//
-//    public void setLecturaInicial(Double lecturaInicial) {
-//        this.lecturaInicial = lecturaInicial;
-//    }
-//
-//    public Double getLecturaActual() {
-//        return lecturaActual;
-//    }
-//
-//    public void setLecturaActual(Double lecturaActual) {
-//        this.lecturaActual = lecturaActual;
-//    }
     public String getSerie() {
         return serie;
     }
@@ -167,13 +103,6 @@ public class TO_AdministrarMedidor implements Serializable {
         this.lote = lote;
     }
 
-//    public Date getFecFabricacion() {
-//        return fecFabricacion;
-//    }
-//
-//    public void setFecFabricacion(Date fecFabricacion) {
-//        this.fecFabricacion = fecFabricacion;
-//    }
     public String getIdDiametroT() {
         return idDiametroT;
     }
@@ -222,13 +151,6 @@ public class TO_AdministrarMedidor implements Serializable {
         this.idTipoLecturaT = idTipoLecturaT;
     }
 
-//    public Double getPerdidaCarga() {
-//        return perdidaCarga;
-//    }
-//
-//    public void setPerdidaCarga(Double perdidaCarga) {
-//        this.perdidaCarga = perdidaCarga;
-//    }
     public String getIdTipoMedidorT() {
         return idTipoMedidorT;
     }
@@ -261,13 +183,6 @@ public class TO_AdministrarMedidor implements Serializable {
         this.idCapacidadMedidorT = idCapacidadMedidorT;
     }
 
-//    public Integer getNumRieles() {
-//        return numRieles;
-//    }
-//
-//    public void setNumRieles(Integer numRieles) {
-//        this.numRieles = numRieles;
-//    }
     public String getIdProcedenciaT() {
         return idProcedenciaT;
     }
@@ -276,45 +191,6 @@ public class TO_AdministrarMedidor implements Serializable {
         this.idProcedenciaT = idProcedenciaT;
     }
 
-//    public Double getLongitud() {
-//        return longitud;
-//    }
-//
-//    public void setLongitud(Double longitud) {
-//        this.longitud = longitud;
-//    }
-//
-//    public Double getAnchura() {
-//        return anchura;
-//    }
-//
-//    public void setAnchura(Double anchura) {
-//        this.anchura = anchura;
-//    }
-//
-//    public Double getAlturaEjeH() {
-//        return alturaEjeH;
-//    }
-//
-//    public void setAlturaEjeH(Double alturaEjeH) {
-//        this.alturaEjeH = alturaEjeH;
-//    }
-//
-//    public Double getAlturatotalH() {
-//        return alturatotalH;
-//    }
-//
-//    public void setAlturatotalH(Double alturatotalH) {
-//        this.alturatotalH = alturatotalH;
-//    }
-//
-//    public Double getMasa() {
-//        return masa;
-//    }
-//
-//    public void setMasa(Double masa) {
-//        this.masa = masa;
-//    }
     public String getIdColorMedidorT() {
         return idColorMedidorT;
     }
@@ -363,126 +239,6 @@ public class TO_AdministrarMedidor implements Serializable {
         this.numPrecinto = numPrecinto;
     }
 
-//    public String getIdEstadoT() {
-//        return idEstadoT;
-//    }
-//
-//    public void setIdEstadoT(String idEstadoT) {
-//        this.idEstadoT = idEstadoT;
-//    }
-//
-//    public String getDocReferencia() {
-//        return docReferencia;
-//    }
-//
-//    public void setDocReferencia(String docReferencia) {
-//        this.docReferencia = docReferencia;
-//    }
-//
-//    public String getProyecto() {
-//        return proyecto;
-//    }
-//
-//    public void setProyecto(String proyecto) {
-//        this.proyecto = proyecto;
-//    }
-//
-//    public Integer getNumPlanMantenimiento() {
-//        return numPlanMantenimiento;
-//    }
-//
-//    public void setNumPlanMantenimiento(Integer numPlanMantenimiento) {
-//        this.numPlanMantenimiento = numPlanMantenimiento;
-//    }
-//
-//    public Integer getNumMovimiento() {
-//        return numMovimiento;
-//    }
-//
-//    public void setNumMovimiento(Integer numMovimiento) {
-//        this.numMovimiento = numMovimiento;
-//    }
-//
-//    public String getNumInscrip() {
-//        return numInscrip;
-//    }
-//
-//    public void setNumInscrip(String numInscrip) {
-//        this.numInscrip = numInscrip;
-//    }
-//
-//    public Integer getZona() {
-//        return zona;
-//    }
-//
-//    public void setZona(Integer zona) {
-//        this.zona = zona;
-//    }
-//
-//    public Integer getRegion() {
-//        return region;
-//    }
-//
-//    public void setRegion(Integer region) {
-//        this.region = region;
-//    }
-//
-//    public Integer getLocali() {
-//        return locali;
-//    }
-//
-//    public void setLocali(Integer locali) {
-//        this.locali = locali;
-//    }
-//
-//    public Integer getUrba() {
-//        return urba;
-//    }
-//
-//    public void setUrba(Integer urba) {
-//        this.urba = urba;
-//    }
-//
-//    public Integer getCalle() {
-//        return calle;
-//    }
-//
-//    public void setCalle(Integer calle) {
-//        this.calle = calle;
-//    }
-//
-//    public Integer getSector() {
-//        return sector;
-//    }
-//
-//    public void setSector(Integer sector) {
-//        this.sector = sector;
-//    }
-//
-//    public Integer getSubgrupo() {
-//        return subgrupo;
-//    }
-//
-//    public void setSubgrupo(Integer subgrupo) {
-//        this.subgrupo = subgrupo;
-//    }
-//
-//    public Date getFecInstalacion() {
-//        return fecInstalacion;
-//    }
-//
-//    public void setFecInstalacion(Date fecInstalacion) {
-//        this.fecInstalacion = fecInstalacion;
-//    }
-//
-//    public Date getFecUltContrastacion() {
-//        return fecUltContrastacion;
-//    }
-//
-//    public void setFecUltContrastacion(Date fecUltContrastacion) {
-//        this.fecUltContrastacion = fecUltContrastacion;
-//    }
-//
     public String getFecRegistro() {
         return fecRegistro;
     }
@@ -490,14 +246,7 @@ public class TO_AdministrarMedidor implements Serializable {
     public void setFecRegistro(String fecRegistro) {
         this.fecRegistro = fecRegistro;
     }
-//
-//    public String getOperador() {
-//        return operador;
-//    }
-//
-//    public void setOperador(String operador) {
-//        this.operador = operador;
-//    }
+
     public String getAnio() {
         return anio;
     }
@@ -705,6 +454,5 @@ public class TO_AdministrarMedidor implements Serializable {
     public void setIdTipoSolicitanteVerificacionMedidor(String idTipoSolicitanteVerificacionMedidor) {
         this.idTipoSolicitanteVerificacionMedidor = idTipoSolicitanteVerificacionMedidor;
     }
-    
     
 }

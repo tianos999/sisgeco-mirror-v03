@@ -1,10 +1,5 @@
-/* 
- * To change this template, choose Tools | Templates
- * and open the template in the editor.
- */
 function inicializar_sis_seguimientoReclamos(){
     $("#btnBusRecSR_Sis").button();
-//    $("#btnRegresarMAS_Sis").button();  
     saltoSiguiente("#txtCodRecSR_Sis","#btnBusRecSR_Sis",'num');
      buscaEscogeDocumento({
         input:"#txtCodRecSR_Sis",

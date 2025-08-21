@@ -1,7 +1,3 @@
-/*
- * To change this template, choose Tools | Templates
- * and open the template in the editor.
- */
 package comercial.dao.entity;
 
 import java.util.List;
@@ -23,9 +19,7 @@ public class TbPredioTitularFacade extends AbstractFacade<TbPredioTitular> imple
 
 	@Override
 	public List<TbPredioTitular> findRange(int[] range) {
-		// TODO Auto-generated method stub
 		return null;
-	}  
-    
+	}
     
 }

@@ -1,7 +1,3 @@
-/*
- * To change this template, choose Tools | Templates and open the template in the editor.
- */
-
 package comercial.entity;
 
 import java.io.Serializable;
@@ -40,7 +36,9 @@ import jakarta.persistence.TemporalType;
     @NamedQuery(name = "TbPlanMantenimiento.findByCantidad",
         query = "SELECT t FROM TbPlanMantenimiento t WHERE t.cantidad = :cantidad")})
 public class TbPlanMantenimiento implements Serializable {
+  
   private static final long serialVersionUID = 1L;
+  
   @Id
   @Basic(optional = false)
   @Column(name = "num_plan_mantenimiento")

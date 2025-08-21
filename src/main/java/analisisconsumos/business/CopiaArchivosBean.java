@@ -1,13 +1,7 @@
-/*
- * To change this template, choose Tools | Templates
- * and open the template in the editor.
- */
-
 package analisisconsumos.business;
 
 import java.io.File;
 
-import org.springframework.stereotype.Repository;
 import org.springframework.stereotype.Service;
 
 import helper.Archivo;
@@ -15,18 +9,16 @@ import helper.Archivo;
 @Service
 public class CopiaArchivosBean implements CopiaArchivosLocal {
 
-	// Add business logic below. (Right-click in editor and choose
-	// "Insert Code > Add Business Method" or "Web Service > Add Operation")
-
 	@Override
 	public String copiaArchivoTotfac(File origen, File destino) throws Exception {
 		String ban = "bien";
 		try {
 			File directorio_destino = new File(destino.getAbsolutePath());
+			
 			if (!directorio_destino.exists()) {
 				directorio_destino.mkdirs();// Creamos el directorio.
 			}
-			////
+			
 			File destino_copia;
 			if (ban.trim().equalsIgnoreCase("bien")) {
 				destino_copia = new File(destino.getAbsolutePath() + "TOTFAC" + "1.DBF");
@@ -49,7 +41,7 @@ public class CopiaArchivosBean implements CopiaArchivosLocal {
 			ban = ex.getMessage();
 			throw ex;
 		}
-		////
+		
 		return ban;
 	}
 

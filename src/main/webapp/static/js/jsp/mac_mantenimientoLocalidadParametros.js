@@ -1,17 +1,10 @@
-/* 
- * To change this template, choose Tools | Templates
- * and open the template in the editor.
- */
 var listaIdLocalidad=[];
 function inicio_mac_mantenimientoLocalidadParametros(){
     crearComponentesMLP_Mac();
     asignarEventosMLP_Mac();
-
 }
 
 function editarLocalidadParametrosMLP_Mac(idCorrLocalidadParametro){
-    //alert("editar");
-    //var idCorrLocalidad=idCorrLocalidadParametro;
     cargaDinamicoComercial($("#idFlujoMLP_Mac").val(),'accionEditarLocalidadParametros','#divPadreMLP_Mac', {
         idCorrLocalidadParametro:idCorrLocalidadParametro
     });
@@ -143,7 +136,4 @@ function obtenetListaIdLocalidad(){
             listaIdLocalidad[i]=data[i].idCorrLocalidad;
     else
         listaIdLocalidad[0]=-1;
-        
 }
-
-

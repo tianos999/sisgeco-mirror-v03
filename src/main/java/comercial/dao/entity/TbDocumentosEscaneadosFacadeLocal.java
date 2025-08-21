@@ -1,7 +1,3 @@
-/*
- * To change this template, choose Tools | Templates
- * and open the template in the editor.
- */
 package comercial.dao.entity;
 
 import comercial.entity.TbDocumentosEscaneados;
@@ -16,17 +12,17 @@ import org.hibernate.Session;
 @Local
 public interface TbDocumentosEscaneadosFacadeLocal {
 
-    void create(Session s,TbDocumentosEscaneados tbDocumentosEscaneados) throws Exception;
+  void create(Session s, TbDocumentosEscaneados tbDocumentosEscaneados) throws Exception;
 
-    void edit(Session s,TbDocumentosEscaneados tbDocumentosEscaneados) throws Exception;
+  void edit(Session s, TbDocumentosEscaneados tbDocumentosEscaneados) throws Exception;
 
-    void remove(Session s,TbDocumentosEscaneados tbDocumentosEscaneados) throws Exception;
+  void remove(Session s, TbDocumentosEscaneados tbDocumentosEscaneados) throws Exception;
 
-    TbDocumentosEscaneados find(Session s,Object id);
+  TbDocumentosEscaneados find(Session s, Object id);
 
-    List<TbDocumentosEscaneados> findAll(Session s);
+  List<TbDocumentosEscaneados> findAll(Session s);
 
-    List<TbDocumentosEscaneados> findRange(int[] range);
+  List<TbDocumentosEscaneados> findRange(int[] range);
 
-    int count(Session s);    
+  int count(Session s);
 }

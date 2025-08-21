@@ -1,7 +1,3 @@
-/*
- * To change this template, choose Tools | Templates
- * and open the template in the editor.
- */
 package reclamos.dao;
 
 import java.io.IOException;
@@ -17,9 +13,6 @@ import org.hibernate.Transaction;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 
-import comercial.dao.entity.TbProblemaConformidadFacadeLocal;
-import comercial.dao.entity.TbProblemaConformidadRealizadaFacadeLocal;
-import comercial.dao.entity.TbProblemaFacadeLocal;
 import comercial.entity.TbComportamientoComercial;
 import comercial.entity.TbOrdenTrabajo;
 import comercial.entity.TbProblema;
@@ -48,7 +41,6 @@ import seguridad.servicios.ServicioUsuario;
 import servicio.PlantillaServicio;
 import sisgeco.mail.EnviaMail;
 
-
 /**
  *
  * @author pjatoche
@@ -64,26 +56,20 @@ public class ProblemaDao implements ProblemaDaoLocal {
 	private PlantillaServicio plantillaServicio;
 	@Autowired
 	private ReporteDAOLocal reporteDAOLocal;
-	@Autowired
-	private TbProblemaConformidadFacadeLocal tbProblemaConformidadFacadeLocal;
-	@Autowired
-	private TbProblemaConformidadRealizadaFacadeLocal tbProblemaConformidadRealizadaFacadeLocal;
-	@Autowired
-	private TbProblemaFacadeLocal tbProblemaFacadeLocal;
-//    @Autowired
-//    private ProblemasBusinessLocal problemasBusinessLocal;
 
 	private void derivarProblemaDespuesDeRegistrar(Session s, TbProblema tbProblema, String emailSolicitante) {
 		TbTipoReclamoProblema tbTipoReclamoProblema = tbProblema.getTbTipoReclamoProblema();
 		if (tbTipoReclamoProblema.getIdAreaSiguienteT() == null)
 			throw new ExceptionReclamos(
 					"TIPO PROBLEMA SELECCIONADO NO TIENE DEFINIDO EL ÁREA A DERIVAR. ACTUALICE EN MANTENIMIENTO DE TIPO DE RECLAMO PROBLEMAS.");
+		
 		String descripcionProblema = tbProblema.getDescripcionProblema();
 		String tareaActual = "SE REGISTRÓ PROBLEMA Nro " + tbProblema.getIdCorrTbProblemas()
 				+ (emailSolicitante != null
 						? ". SE ENVIÓ FORMATO DE PROBLEMA AL EMAIL DEL SOLICITANTE " + emailSolicitante
 						: "")
 				+ ". DESCRIPCIÓN: " + descripcionProblema + ".";
+		
 		TbSeguimientoProblema tbSeguimientoProblema = new TbSeguimientoProblema();
 		tbSeguimientoProblema.setTbProblema(tbProblema);
 		tbSeguimientoProblema.setFechaTareaRealizada(tbProblema.getFecha());
@@ -127,17 +113,10 @@ public class ProblemaDao implements ProblemaDaoLocal {
 			derivarProblemaDespuesDeRegistrar(s, tbProblema, tbProblemaSolicitante.getEmail());
 			if (tbProblema.getTbSuministro() != null)
 				registrarComportamientoComercialRegistroProblema(s, tbProblema, tbProblemaSolicitante.getEmail());
+			
 			if (tbProblemaSolicitante.getEmail() != null && tbProblemaSolicitante.getEmail().trim().length() > 0)
-				// if(tbProblemaSolicitante.getEmail().trim().length()>0) {
 				enviarProblemaPorEmail(s, tbProblema, tbProblemaSolicitante);
-			// enviarCorreoElectronicoProblema(tbProblema);//test
-			// }//if(tbProblemaSolicitante.getEmail().trim().length()>0) flagCorreoEnviado =
-			// mensajero.sendEmail(tbProblemaSolicitante.getEmail().trim(), "REGISTRO
-			// PROBLEMA 1", "TEST 1", null, null);
-			// //"http://localhost:8080/SistemaComercialEPS/seguridadComercial/imprimirSolicitudAtencionProblema.htm?filename=reporte&format=pdf&idCorrProblema=214386&idTipoProblema=1&visorpdf");
-			// if (mensajero.conectarServidorMail()) {
-			// mensajero.completaDatos(tbProblemaSolicitante.getEmail().trim(), "REGISTRO
-			// PROBLEMA 2", "TEST 2", null, null); mensajero.ejecutarEnvio();}
+			
 			s.persist(tbOrdenTrabajo);
 			s.flush();
 		} catch (RuntimeException e) {
@@ -172,7 +151,6 @@ public class ProblemaDao implements ProblemaDaoLocal {
 					+ " - " + tbTipoReclamoProblema.getDescripcion() + "</strong>";
 			mensajeMail += "<br><br>HORA DE SOLUCI&Oacute;N: <strong>" + horaSolucionProblema.getFecha()
 					+ "</strong><br></p>";
-//            mensajeMail += "<a href='https://sisgeco.epsgrau.pe/sisgeco-ws/problema/enroll/"+tbProblemaConformidad.getTokenParaConfirmacion()+"'>CONFIRMAR SOLUCI&Oacute;N DE PROBLEMA</a><br>";
 			mensajeMail += "<img style='max-width: 100%' src='https://www.epsgrau.pe/webpage/controlador/archivos/19881.jpeg' alt='QU&Eacute;DATE EN CASA' />";
 			mensajeMail += findiv;// fin de container
 			mensajeMail += finDocumento;// fin de documento
@@ -220,17 +198,12 @@ public class ProblemaDao implements ProblemaDaoLocal {
 			} else
 				throw new ExceptionComercial("TIPO DE PROBLEMA DESCONOCIDO");
 
-			// parametrosEmail.put("MENSAJE", Constantes.PR_MENSAJE_CUERPO_EMAIL_REGISTRO +
-			// tbProblema.getIdCorrTbProblemas() + desNumInscripcion + " DE " +
-			// descProvincia + " - " + descDistrito);
 			parametrosEmail.put("MENSAJE",
 					Constantes.PR_MENSAJE_CUERPO_EMAIL_INICIO + Constantes.PR_MENSAJE_CUERPO_EMAIL_REGISTRO_2
 							+ formato1_o_anexo6 + tbProblema.getIdCorrTbProblemas()
 							+ Constantes.PR_MENSAJE_CUERPO_EMAIL_TIPOLOGIA + "\"" + desProblema + "\", "
 							+ desNumInscripcion + " de " + descProvincia + " - " + descDistrito
 							+ Constantes.PR_MENSAJE_CUERPO_EMAIL_COPIA_DOC_ADJ_2);
-			// parametrosEmail.put("SUB_MENSAJE",
-			// Constantes.PR_MENSAJE_CUERPO_EMAIL_COPIA_DOC_ADJ);
 			parametrosEmail.put("SUB_MENSAJE", Constantes.PR_MENSAJE_CUERPO_EMAIL_PLAZO_CONFORMIDAD);
 			parametrosEmail.put("OTRO_PROBLEMA_BTN", false);
 
@@ -253,12 +226,6 @@ public class ProblemaDao implements ProblemaDaoLocal {
 			if (!mensajero.sendEmailDesdeNuevoCorreo(emailZonal, passwordZonal, Constantes.CORREO_SISGECO,
 					tituloEmailASolicitante, mensaje, null, nombreArchivoEnviar, archivo, null))
 				throw new ExceptionComercial("OCURRIÓ UN PROBLEMA AL ENVIAR CORREO");
-			// if(Parametro.idTipoPlataformaT_SISGECO.getInt() ==
-			// tbProblema.getIdTipoPlataformaT()) if
-			// (!mensajero.sendEmail(servicioUsuario.getEmailZonal(tbProblema.getIdProvincia(),
-			// tbProblema.getIdDistrito()), tituloEmailAMac, mensaje, null,
-			// nombreArchivoEnviar, archivo)) throw new ExceptionComercial("OCURRIÓ UN
-			// PROBLEMA AL ENVIAR CORREO");
 
 		} catch (IOException ex) {
 			System.out.println("IOException_enviarProblemaPorEmail: " + ex.toString());
@@ -326,22 +293,12 @@ public class ProblemaDao implements ProblemaDaoLocal {
 		String emailZonal = servicioUsuario.getEmailZonal(tbProblema.getIdProvincia());
 		String passwordZonal = servicioUsuario.getPasswordEmailZonal(tbProblema.getIdProvincia());
 
-		// if (!mensajero.sendEmail(tbProblemaSolicitante.getEmail().trim(),
-		// tituloEmailASolicitante, mensaje, null, null, null, null)) throw new
-		// ExceptionComercial("OCURRIÓ UN PROBLEMA AL ENVIAR CORREO");
 		if (!mensajero.sendEmailDesdeNuevoCorreo(emailZonal, passwordZonal, tbProblemaSolicitante.getEmail().trim(),
 				tituloEmailASolicitante, mensaje, null, null, null, null))
 			throw new ExceptionComercial("OCURRIÓ UN PROBLEMA AL ENVIAR CORREO");
 		if (!mensajero.sendEmailDesdeNuevoCorreo(emailZonal, passwordZonal, Constantes.CORREO_SISGECO,
 				tituloEmailASolicitante, mensaje, null, null, null, null))
 			throw new ExceptionComercial("OCURRIÓ UN PROBLEMA AL ENVIAR CORREO");
-
-		// if (!mensajero.sendEmail("denls@hotmail.com", tituloEmailASolicitante,
-		// mensaje, null, null, null)) throw new ExceptionComercial("OCURRIÓ UN PROBLEMA
-		// AL ENVIAR CORREO");
-		// if (!mensajero.sendEmail("denylspunk@gmail.com", tituloEmailASolicitante,
-		// mensaje, null, null, null, null)) throw new ExceptionComercial("OCURRIÓ UN
-		// PROBLEMA AL ENVIAR CORREO");
 	}
 
 	@Override
@@ -368,19 +325,7 @@ public class ProblemaDao implements ProblemaDaoLocal {
 	public TbProblema buscarProblemaParaRegistrarReclamo(Session s, Long numProblema) {
 		TbProblema tbProblema = null;
 		try {
-			/*
-			 * Criteria createCriteria = s.createCriteria(TbRutaAvanceMedicion.class);
-			 * createCriteria =
-			 * createCriteria.add(Expression.eq("tbRutaLectura.numCorrRutaLectura",
-			 * numRuta)).add(Expression.eq("flagCerrada", false)); createCriteria =
-			 * createCriteria.setMaxResults(1); tbRutaAvanceMedicion =
-			 * (TbRutaAvanceMedicion) createCriteria.uniqueResult();
-			 */
-			// tbProblema = (TbProblema) s.createQuery("from TbProblema as o where
-			// o.tbRutaAvanceMedicionPK.numCorrRutaLectura=? and o.flagCerrada=? order by
-			// o.tbCicloMedicion.tbCicloMedicionPK.idPeriodoAnio ,
-			// o.tbCicloMedicion.tbCicloMedicionPK.idPeriodoMes desc ").setInteger(0,
-			// numRuta).setBoolean(1, false).list().get(0);
+
 		} catch (HibernateException he) {
 			throw he;
 		}
@@ -402,12 +347,6 @@ public class ProblemaDao implements ProblemaDaoLocal {
 				throw new ExceptionComercial(Constantes.MENSAJE_TOKEN_NO_ENCONTRADO);
 			if (observacion.length() > 100)
 				throw new ExceptionComercial(Constantes.PR_OBSERVACION_SUPERA_NUM_MAX_CARACTERES_PERMITIDOS);
-			// if(conformeInconforme &&
-			// tbProblemaConformidadRealizada.getFechaRegistroConformidad() != null) throw
-			// new ExceptionComercial(Constantes.PR_MENSAJE_ENLACE_CONFORMIDAD_YA_USADO);
-			// if(!conformeInconforme &&
-			// tbProblemaConformidadRealizada.getFechaRegistroInconformidad() != null) throw
-			// new ExceptionComercial(Constantes.PR_MENSAJE_ENLACE_INCONFORMIDAD_YA_USADO);
 			if (tbProblemaConformidadRealizada.getFechaRegistroConformidad() != null)
 				throw new ExceptionComercial(Constantes.PR_MENSAJE_YA_RESPONDIO_ATENCION_INDICANDO_CONFORMIDAD);
 			if (tbProblemaConformidadRealizada.getFechaRegistroInconformidad() != null)
@@ -430,10 +369,6 @@ public class ProblemaDao implements ProblemaDaoLocal {
 			tbProblemaConformidad.setObservacion(tbProblemaConformidadRealizada.getObservacion());
 			tbProblemaConformidad.setNumProblemaConformidadRealizada(
 					tbProblemaConformidadRealizada.getNumProblemaConformidadRealizada());
-//            tbProblemaConformidad.setFechaRegistroConformidad(conformeInconforme ? fechaActual : tbProblemaConformidad.getFechaRegistroConformidad());
-//            tbProblemaConformidad.setObservacionConformidad(conformeInconforme ? observacion : tbProblemaConformidad.getObservacionConformidad());
-//            tbProblemaConformidad.setFechaRegistroInconformidad(conformeInconforme ? tbProblemaConformidad.getFechaRegistroInconformidad() : fechaActual);
-//            tbProblemaConformidad.setObservacionInconformidad(conformeInconforme ? tbProblemaConformidad.getObservacionInconformidad() : observacion);
 			tbProblemaConformidad.setFechaRegistroConformidad(conformeInconforme ? fechaActual : null);
 			tbProblemaConformidad.setObservacionConformidad(conformeInconforme ? observacion : null);
 			tbProblemaConformidad.setFechaRegistroInconformidad(conformeInconforme ? null : fechaActual);

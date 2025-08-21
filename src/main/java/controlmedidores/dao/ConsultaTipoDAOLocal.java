@@ -1,7 +1,3 @@
-/*
- * To change this template, choose Tools | Templates
- * and open the template in the 
- */
 package controlmedidores.dao;
 
 import comercial.entity.TbDetalleClienteMedidorHistorico;

@@ -1,8 +1,3 @@
-/* 
- * To change this template, choose Tools | Templates
- * and open the template in the editor.
- */
-
 function inicializar_mac_mantenimientoCisternaPlacas(tabla, pie){
     crearComponentesMCP_Mac(tabla, pie);
     asignarEventosMCP_Mac();    

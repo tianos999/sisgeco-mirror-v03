@@ -1,7 +1,3 @@
-/*
- * To change this template, choose Tools | Templates
- * and open the template in the editor.
- */
 package comercial.dao.entity;
 
 import comercial.entity.TbTipoReclamoProblema;
@@ -29,8 +25,6 @@ public interface TbTipoReclamoProblemaFacadeLocal {
     public List<TbTipoReclamoProblema> getListaTipoReclamoComercialRelativoFacturacion(Session s) throws Exception;
 
     public List<TbTipoReclamoProblema> getListaTipoReclamoComercialParticularNoRelativoFacturacion(Session s) throws Exception;
-
-//    public List<TbTipoReclamoProblema> getListaTipoReclamoOperacional(Session s) throws Exception;
 
     public List<TbTipoReclamoProblema> getListaTipoReclamoProblemaOperacionalGeneral(Session s) throws Exception;
 

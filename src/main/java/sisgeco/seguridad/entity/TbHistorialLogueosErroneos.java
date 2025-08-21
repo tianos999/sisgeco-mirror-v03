@@ -1,7 +1,3 @@
-/*
- * To change this template, choose Tools | Templates
- * and open the template in the editor.
- */
 package sisgeco.seguridad.entity;
 
 import java.io.Serializable;
@@ -37,7 +33,9 @@ import jakarta.validation.constraints.Size;
     @NamedQuery(name = "TbHistorialLogueosErroneos.findByDireccionMac", query = "SELECT t FROM TbHistorialLogueosErroneos t WHERE t.direccionMac = :direccionMac"),
     @NamedQuery(name = "TbHistorialLogueosErroneos.findByMomentoLogueo", query = "SELECT t FROM TbHistorialLogueosErroneos t WHERE t.momentoLogueo = :momentoLogueo")})
 public class TbHistorialLogueosErroneos implements Serializable {
+  
     private static final long serialVersionUID = 1L;
+    
     @Id
     @Basic(optional = false)
     @NotNull

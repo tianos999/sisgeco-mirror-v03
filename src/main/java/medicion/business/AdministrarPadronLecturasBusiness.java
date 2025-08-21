@@ -929,7 +929,6 @@ public class AdministrarPadronLecturasBusiness implements AdministrarPadronLectu
         }
         return flag;
     }
-    // ----------------------------------------------------------------------------------
 
     public AdministrarPredioDAOLocal getAdministrarPredioDAOLocal() {
         return administrarPredioDAOLocal;

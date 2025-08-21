@@ -1,8 +1,3 @@
-/* 
- * To change this template, choose Tools | Templates
- * and open the template in the editor.
- */
-
 /******************* PARA LISTAS AUTOCOMPLETABLES **************************/
 
 function ajaxListaAutoComplete(url, dataPost, txtIdComp, txtDescComp, txtIdSiguiente, funcionExe, asyncrono, recargable, funcionVacio, otroCampo, funcionEnd, todos) {

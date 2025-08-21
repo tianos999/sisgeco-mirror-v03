@@ -1,7 +1,3 @@
-/* 
- * To change this template, choose Tools | Templates
- * and open the template in the editor.
- */
 var pruebas = [];
 
 function inicializar_sis_busquedaSeleccionDocumento(listaTipoDocumentoCliente, fechaActual){    
@@ -9,8 +5,6 @@ function inicializar_sis_busquedaSeleccionDocumento(listaTipoDocumentoCliente, f
     asignarEventosBSD_Sis();
     iniciarBSD_Sis();
 }
-
-
 
 function crearComponentesBSD_Sis(listaTipoDocumentoCliente, fechaActual){
     cargaDataAutoComp(listaTipoDocumentoCliente, "#txt_TipoDocumentoBSD_Sis", "#txt_TipoDocumentoDescBSD_Sis", "#txt_NumeroDocumentoBSD_Sis", function(){
@@ -20,7 +14,6 @@ function crearComponentesBSD_Sis(listaTipoDocumentoCliente, fechaActual){
     $("#btnBuscarBSD_Sis").button();    
     estilizaBoton("#btnBuscarBSD_Sis", BTN.BUSCAR);   
     registrarFechasDependientes("txtFechaInicioBSD_Sis", "txtFechaFinBSD_Sis", null, null, fechaActual, true);
-    
 }
 
 function asignarEventosBSD_Sis(){

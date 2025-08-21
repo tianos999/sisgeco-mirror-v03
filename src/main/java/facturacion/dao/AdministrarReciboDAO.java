@@ -2206,7 +2206,6 @@ public class AdministrarReciboDAO implements AdministrarReciboDAOLocal {
     String mensajeGeneracion = "";
     // ---------------------------Proc Negocio-----------------------------
     // 1.Dif Lect,2 Prom Cons,3.Cons Asignad,4.Consu Minimo,
-    // --------------------------------------------------------
     try {
       verlog.debug("CARGANDO DATOS PREVIOS DE CONSUMOS");
       Query<me_TableBeanBinding_Suministros_para_Consumos> q = s

@@ -1,8 +1,3 @@
-/* 
- * To change this template, choose Tools | Templates
- * and open the template in the editor.
- */
-
 function inicializar_ampliacion_plazos_vma() {
     crearComponentesAMP_VMA();
     asignarEventosAMP_VMA();
@@ -176,8 +171,6 @@ function confirmarParametrosAMP_VMA() {
     }, function (jqXHR, textStatus, mensaje) {
         $("#mensajeAMP_VMA").html(mensaje);
     }, function () {
-      //  adcoui("#btnBuscarAMP_VMA", true);
-      //  adcoui("#btnAutorizarAMP_VMA", !exito);
     });
 }
 

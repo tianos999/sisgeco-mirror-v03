@@ -1,7 +1,3 @@
-/*
- * To change this template, choose Tools | Templates
- * and open the template in the editor.
- */
 package mac.business;
 
 import java.math.BigDecimal;
@@ -15,7 +11,6 @@ import org.hibernate.Transaction;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.stereotype.Repository;
 import org.springframework.stereotype.Service;
 
 import catastro.dao.AdministrarFactibilidadDAOLocal;
@@ -79,8 +74,6 @@ import to.TO_TableBeanBinding_ContratoRegSuministro;
 @Service
 public class ContratoBusiness implements ContratoBusinessLocal {
 
-	// Add business logic below. (Right-click in editor and choose
-	// "Insert Code > Add Business Method")
 	@Autowired
 	private AdministrarAsientosContabilidadDAO administrarAsientosContabilidadDAO;
 	@Autowired

@@ -1,7 +1,3 @@
-/*
- * To change this template, choose Tools | Templates
- * and open the template in the editor.
- */
 package servicio;
 
 import java.io.File;
@@ -263,7 +259,7 @@ public class SQLiteRecibos {
             pst.setObject(++pos, aux.getIdCiclo());
             pst.setObject(++pos, aux.getFlagJudicial());
             pst.setObject(++pos, aux.getNumInscripcion());
-            pst.setObject(++pos, (aux.getSaldoRecibosAnteriores().compareTo(BigDecimal.ZERO) <= 0) ? 1 : 0);            
+            pst.setObject(++pos, (aux.getSaldoRecibosAnteriores().compareTo(BigDecimal.ZERO) <= 0) ? 1 : 0);
             pst.setObject(++pos, aux.getMontoObservadoReclamo());
             pst.setObject(++pos, aux.getUrlEstructuraTarifaria());
             pst.executeUpdate();

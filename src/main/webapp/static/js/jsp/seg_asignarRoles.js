@@ -1,8 +1,3 @@
-/* 
- * To change this template, choose Tools | Templates
- * and open the template in the editor.
- */
-
 function inicializaAR_SEG(){
     $("#btnBusUsuarioAR_Seg").button();
     $("#btnGuardarAR_Seg").button();
@@ -13,10 +8,7 @@ function inicializaAR_SEG(){
     estilizaBoton("#btnAgreRolPreAR_Seg", BTN.AGREGAR);
     estilizaBoton("#btnSalirAR_Seg", BTN.CANCELAR);
     inicializaComponentesAR_SEG();
-//    saltoSiguiente("#txtIdUsuarioAR_SEG", "#btnBusUsuarioAR_Seg");
-    
 }
-
 
 function after_ready_asignaRoles_SEG(){
     try{
@@ -45,7 +37,6 @@ function after_ready_asignaRoles_SEG(){
     });    
 }
 
-
 function inicializaComponentesAR_SEG(){
     $("#btnBusUsuarioAR_Seg").click(function(){
         verificaBusquedaAR_SEG();
@@ -67,8 +58,7 @@ function inicializaComponentesAR_SEG(){
   
     $("#btnSalirAR_Seg").click(function(){
         cerrarPestania();
-    })    ;
-    
+    });
 }
 
 function agregarRolPre(){

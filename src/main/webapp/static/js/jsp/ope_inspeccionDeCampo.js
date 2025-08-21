@@ -1,12 +1,5 @@
-/* 
- * To change this template, choose Tools | Templates
- * and open the template in the editor.
- */
-
 var tablaRecibosIDC_MAC = "#listaRecibosIDC_MAC";
 var tablaPruebasIDC_MAC = "#listaPruebasIDC_MAC";
-//var listaTipoReclamoParticularComercialRF=[];
-//var listaTipoReclamoParticularComercialNRF=[];
 var flagIdReclamoCargadoOk;
 var listasTipoSolicitante = [];
 var listasTipoSolicitanteAux = [];
@@ -15,24 +8,8 @@ var idTipoProblemaReclamo_RF = "2";
 var datosProblemaRRDP;
 var botonEnEstadoVerificar = true;
 function inicializar_mac_inspeccionDeCampo() {
-    /*crearComponentesIDC_MAC(listas);
-     asignarEventosIDC_MAC();
-     formReady();
-     
-     buscaEscogeDocumento({
-     input:"#txtNumProblemaIDC_MAC",
-     btn:"#btnBuscarProblemaIDC_MAC",
-     tipo:TIPO_DOC_BED.PROBLEMA
-     });
-     
-     buscaEscogeSuministro({
-     input:"#txtNumInsRRDPS_Mac",
-     btn:"#btnBuscarSuministroRRDPS_Mac"
-     });*/
     $("#tabsIDC_MAC").tabs('select', 0);
     $('#tabsIDC_MAC').tabs({
-        //enabled: [1,2,3,4,5]
-        // disabled: [1,2,3,4,5]
     });
     crearTablaActividadesEstimadasIDC_MAC();
     $("#btnBuscarProblemaIDC_MAC").button();
@@ -46,7 +23,6 @@ function inicializar_mac_inspeccionDeCampo() {
     estilizaBoton("#btnGuardarIDC_MAC", BTN.GUARDAR);
     estilizaBoton("#btnImprimirIDC_MAC", BTN.DESCARGAR_ARCHIVO);
     estilizaBoton("#btnAgregarActividadIDC_MAC", BTN.AGREGAR);
-    //estilizaBoton(".btnEliminarActividadIDC_MAC", BTN.ELIMINAR);
     $("#txt_horaInspeccionIDC_MAC").mask("Hn:Nn xy");
     mdch("#chk_interrupcionServicioAgua_IDC_MAC", false);
     discontinuidad(false);
@@ -150,7 +126,7 @@ function buscarProblemaIDC_MAC() {
         $("#txtNumProblemaIDC_MAC").focus();
         return;
     }
-//limpiarDatosRRDP_Mac();
+	
     var dataPost = {
         numProblema: numProblema
     };
@@ -191,37 +167,6 @@ function buscarProblemaIDC_MAC() {
                 setMensaje("#mensajeIDC_MAC", dataProblema.mensajeProblema, 3);
                 habilitarPrestanas_IDC_MAC(false);
             }
-
-            /*
-             var suministroHeader = dataProblema.suministroHeader;
-             var problema = dataProblema.problema;
-             var predioSuministro = dataProblema.predioSuministro;
-             var recibos = dataProblema.listaReciboFacturacion;
-             var categorias = dataProblema.listaCategorias;
-             var categoriaSuministro = getCategoriasFromListTO(categorias);
-             llenarCabeceraReclamoIDC_MAC(suministroHeader, problema.dniSolicitante);
-             llenarFichaReclamoIDC_MAC(problema);
-             llenarFichaSolicitanteIDC_MAC(problema, suministroHeader);
-             if (predioSuministro != null)
-             llenarFichaPredioSuministroIDC_MAC(predioSuministro);
-             if (predioSuministro != null)
-             llenarFichaDomicilioProcesalIDC_MAC(predioSuministro);
-             //llenarFichaPruebasIDC_MAC(suministroHeader); no hay nada que llenar
-             llenarFichaRecibosIDC_MAC(recibos);
-             $("#txtHHIdDocumentoTitularSumiIDC_MAC").val((suministroHeader != null) ? suministroHeader.dni_cliente : "");
-             $("#txtHHFlagRequiereInspeccion").val(problema.flagRequiereInspeccion);
-             $("#txtDescCategoriaIDC_MAC").html(categoriaSuministro);
-             $(".infoReclamo_RRDPI_Mac").attr("disabled", false);
-             //adcoui("#btnBuscarClienteSoliRRDPS_Mac",false);
-             $('#tabsIDC_MAC').tabs({
-             disabled: false
-             });
-             if (flagIdReclamoCargadoOk === true) {
-             setMensaje("#mensajeIDC_MAC", mensaje, 2);
-             adcoui("#btnRegistrarIDC_MAC", true);
-             $("#txtFundamentoReclamo_RRDPI_Mac").focus();
-             } else
-             $("#txtNumProblemaIDC_MAC").focus();*/
 
         }, function (mensaje) {
             setMensaje("#mensajeIDC_MAC", mensaje, 3);

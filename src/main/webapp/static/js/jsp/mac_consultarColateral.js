@@ -1,7 +1,3 @@
-/* 
- * To change this template, choose Tools | Templates
- * and open the template in the editor.
- */
 var tablaColateralesCRC_Mac="#tablaColateralesCRC_Mac";
 function inicializar_mac_consultarColateral(listaTipoDocSolicitante){
     crearComponentesCRC_Mac(listaTipoDocSolicitante);

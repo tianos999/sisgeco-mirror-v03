@@ -1,6 +1,3 @@
-/*
- * To change this template, choose Tools | Templates and open the template in the editor.
- */
 package comercial.entity;
 
 import java.io.Serializable;
@@ -47,7 +44,9 @@ import jakarta.xml.bind.annotation.XmlRootElement;
     @NamedQuery(name = "TbPredioComplementario.findByIdTipoColectorDesT",
         query = "SELECT t FROM TbPredioComplementario t WHERE t.idTipoColectorDesT = :idTipoColectorDesT")})
 public class TbPredioComplementario implements Serializable {
+  
   private static final long serialVersionUID = 1L;
+  
   @Id
   @Basic(optional = false)
   @Column(name = "num_predio")

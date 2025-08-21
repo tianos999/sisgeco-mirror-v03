@@ -1,7 +1,3 @@
-/*
- * To change this template, choose Tools | Templates
- * and open the template in the editor.
- */
 package to;
 
 /**
@@ -12,17 +8,7 @@ public class TO_Suministro {
 
     TO_Predio to_predio;
     TO_Cliente to_cliente;
-
-    /*
-    String titularPredio;
-    String idCliente;
-    String idTipoDocCliente;
-    String apPaternoCliente;
-    String apMaternoCliente;
-    String nombreCliente;
-    String telefonoCliente;
-    String celularCliente;
-     */
+    
     public TO_Cliente getTo_cliente() {
         return to_cliente;
     }

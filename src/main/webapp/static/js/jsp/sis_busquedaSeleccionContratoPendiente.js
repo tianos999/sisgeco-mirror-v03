@@ -1,7 +1,3 @@
-/* 
- * To change this template, choose Tools | Templates
- * and open the template in the editor.
- */
 var pruebas = [];
 function inicializar_sis_busquedaSeleccionContratoPendiente(listaTipoDocumentoCliente){
     
@@ -88,7 +84,6 @@ function cargarTablaContratoPendienteBSC_Sis(datar){
 //            limpiarDatosBSC_Sis();
         }        
     });
-    //$.addBtnImprimir("#listBSC_Sis");
 }
 
 function limpiarDatosBSC_Sis(){
@@ -96,7 +91,6 @@ function limpiarDatosBSC_Sis(){
     $("#txtHIdBtnBSC_Sis").val("");
     $("#txtHIdSigBSC_Sis").val("");
     $("#txtHIdUltimoCheckBSC_Sis").val($("input[name=miRadiotipoBSC_Sis]:checked").attr("id"));
-//    $("#listBSC_Sis").clearGridData();
 }
 
 function buscarContratoBSC_Sis(){
@@ -143,7 +137,6 @@ function buscarContratoBSC_Sis(){
 function getTipoBusqBSC_Sis(){
     return $("input[name='miRadiotipoBSC_Sis']:checked").val();
 }
-
 
 function evaluaBusquedaBSC_Sis(){
     var tipoBusqueda = $('input[name=miRadiotipoBSC_Sis]:checked').val();

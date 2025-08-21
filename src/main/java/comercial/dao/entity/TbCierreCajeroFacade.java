@@ -1,21 +1,14 @@
-/*
- * To change this template, choose Tools | Templates
- * and open the template in the editor.
- */
 package comercial.dao.entity;
 
 import comercial.entity.TbCierreCajero;
 import comercial.entity.TbCierreCajeroAutorizado;
 import comercial.entity.TbRecaudacionDiaria;
-import comercial.entity.TbRecaudador;
-import comercial.entity.TbRecaudadorPK;
 import exceptions.ExceptionComercial;
 import helper.Fecha;
 import helper.Ses;
 import java.util.Calendar;
 import java.util.Date;
 import java.util.List;
-import org.hibernate.FetchMode;
 import org.hibernate.HibernateException;
 import org.hibernate.Session;
 import org.hibernate.Transaction;

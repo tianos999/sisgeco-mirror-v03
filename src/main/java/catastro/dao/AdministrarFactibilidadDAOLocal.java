@@ -1,7 +1,3 @@
-/*
- * To change this template, choose Tools | Templates
- * and open the template in the editor.
- */
 package catastro.dao;
 
 import comercial.entity.TbFactibilidad;
@@ -56,8 +52,6 @@ public interface AdministrarFactibilidadDAOLocal {
     public TbSolicitudDatosComplementarios buscarTbSolicitudDatosComplementarios(Session s, TbSolicitudDatosComplementariosPK tbSolicitudDatosComplementariosPK) throws Exception;
 
     public List<TbSolicitudDatosComplementarios> buscarTbSolicitudDatosComplementarios(Session s, Long numSolicitud) throws Exception;
-
-//    public TbSolicitudServicioTipoUso buscarTbSolicitudServicioTipoUso(Session s, TbSolicitudServicioTipoUsoPK tbSolicitudServicioTipoUsoPK) throws Exception;
 
     public List<TbSolicitudServicioTipoUso> buscarTbSolicitudServicioTipoUso(Session s, Long numSolicitud) throws Exception;
     

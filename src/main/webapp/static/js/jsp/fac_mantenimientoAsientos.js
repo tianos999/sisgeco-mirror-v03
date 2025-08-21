@@ -1,7 +1,3 @@
-/* 
- * To change this template, choose Tools | Templates
- * and open the template in the editor.
- */
 var arrayComponentes_AsientosContables=[];
 function inicializar_fac_mantenimientoAsiento(listaConceptos){
     initMA_Fac(listaConceptos);

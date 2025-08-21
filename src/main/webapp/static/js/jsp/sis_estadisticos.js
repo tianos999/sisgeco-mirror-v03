@@ -1,7 +1,3 @@
-/* 
- * To change this template, choose Tools | Templates
- * and open the template in the editor.
- */
 var arrayComponentesEstadisticos;
 var arrParamEstadist;
 function after_ready_estadisticos(listaAnio, listaMes, zonal, listaTipoBusquedaEmpresarial, listaTipoNotaCreditoDebito, listaZonales, listaLocalidad) {
@@ -19,10 +15,7 @@ function asigna_eventos_estadisticos(listaAnio, listaMes, zonal, listaTipoBusque
     cargaDataAutoComp(listaTipoNotaCreditoDebito, "#txtIdTipoNotaEstadisticos", "#txtDescTipoNotaEstadistico", "#txtIdTipoBusquedaEmpresarialEstadisticos");
     cargaDataAutoComp(listaZonales, "#txtIdZonalEstadisticos", "#txtDescZonalEstadistico", "#txtIdMesEstadisticos");
     cargaDataAutoComp(listaLocalidad, "#txtIdLocalidadEstadisticos", "#txtDescLocalidadEstadistico", "#txtIdMesEstadisticos");
-//    cargaDataAutoComp(listaTipoBusquedaEmpresarial, "#txtIdTipoBusquedaEmpresarialEstadisticos", "#txtDescTipoBusquedaEmpresarialEstadisticos", "#txtIdProvinciaEstadisticos", function (idTipo) {
-//        mostrarOcultarSegunBusquedaEmpresarial(idTipo);
-//
-//    });
+	
     estilizaBoton("#btnGenerarEstadisticos", BTN.GENERAR);
     $(".divEstadisticos").each(function () {
         $(this).hide();
@@ -115,15 +108,7 @@ function seleccionarReporteEstadisticos(sel) {
     mdch("#chkExcelEst_Ger", false);
     switch (sel) {
         case '15':
-//            $("#divOpcionesTipoBusquedaEst").hide();
-//            $("#divEstadisticosTipoBusqueda").hide();
             $("#divEstadisticosExcel").show();
-//            $(".itemBusquedaEst").hide();
-//            completaValoresEstadisticos([2]);
-//            arrParamEstadist = arrayComponentesEstadisticos;
-//            addCompNoObligatEstadist([3]);            
-//            $("#txtTipoBusquedaEst").val(-1);
-//            $("#txtIdMesEstadisticos").focus();
             saltoSiguiente("#txtIdZonalEstadisticos", "#txtIdMesEstadisticos");
             saltoSiguiente("#txtIdLocalidadEstadisticos", "#txtIdMesEstadisticos");
             saltoSiguiente("#txtIdDistritoEstadisticos", "#txtIdMesEstadisticos");

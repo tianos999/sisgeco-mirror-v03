@@ -1,7 +1,3 @@
-/* 
- * To change this template, choose Tools | Templates
- * and open the template in the editor.
- */
 var idUU;
 var idTipCartera;
 var insertarActualizar=2;//1:ins,2:act

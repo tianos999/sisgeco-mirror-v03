@@ -1,14 +1,10 @@
-/*
- * To change this template, choose Tools | Templates
- * and open the template in the editor.
- */
 package alertas.dao;
 
 import alertas.dao.entity.DAOTbNotificacionAlerta;
 import alertas.entity.TbNotificacionSistema;
 import alertas.entity.TbNotificacionAlerta;
 import alertas.to.TO_Mensaje_Usuario;
-import alertas.to.TO_NotidicacionAlerta_Usuario;  
+import alertas.to.TO_NotidicacionAlerta_Usuario;
 import alertas.to.TO_NotificacionBusqueda;
 import java.sql.SQLException;
 import java.util.List;
@@ -18,7 +14,6 @@ import org.springframework.jdbc.datasource.DataSourceTransactionManager;
 import org.springframework.stereotype.Repository;
 
 import sisgeco.seguridad.ws.unicasesion.SisgecoWsLector;
-
 
 /**
  *

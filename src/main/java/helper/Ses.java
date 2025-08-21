@@ -3,8 +3,10 @@ package helper;
 import java.util.Date;
 import java.math.BigDecimal;
 import java.math.BigInteger;
+import org.apache.commons.lang3.StringUtils;
 import org.hibernate.Session;
 import org.hibernate.Transaction;
+import jakarta.servlet.http.HttpServletRequest;
 
 public class Ses {
 
@@ -17,7 +19,7 @@ public class Ses {
     }
     return null;
   }
-  
+
   public static BigInteger rowBigInt(Object row, int index) {
     if (row instanceof Object[]) {
       Object[] rowArray = (Object[]) row;
@@ -67,7 +69,7 @@ public class Ses {
     }
     return null;
   }
-  
+
   public static Date rowDate(Object row, int index) {
     if (row instanceof Object[]) {
       Object[] rowArray = (Object[]) row;
@@ -95,5 +97,20 @@ public class Ses {
     }
 
     return tx;
+  }
+
+  public static Integer getParameterInt(HttpServletRequest request, String name) {
+
+    if (request == null || StringUtils.isBlank(name)) {
+      return null;
+    }
+
+    String idProvinciaStr = request.getParameter(name);
+
+    if (StringUtils.isBlank(idProvinciaStr)) {
+      return null;
+    }
+
+    return Integer.parseInt(idProvinciaStr);
   }
 }

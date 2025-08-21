@@ -1,7 +1,3 @@
-/*
- * To change this template, choose Tools | Templates
- * and open the template in the editor.
- */
 package comercial.dao.entity;
 
 import comercial.entity.TbResultados;
@@ -35,7 +31,6 @@ public class TbResultadoFacade extends AbstractFacade<TbResultados> implements T
 
 	@Override
 	public List<TbResultados> findRange(int[] range) {
-		// TODO Auto-generated method stub
 		return null;
 	}
     

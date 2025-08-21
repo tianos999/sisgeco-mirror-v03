@@ -1,8 +1,3 @@
-/* 
- * To change this template, choose Tools | Templates
- * and open the template in the editor.
- */
-
 function iniciaAsignaRolPredeterminado(){
     $("#btnBusUsuarioRPU_Seg").button();
     estilizaBoton("#btnBusUsuarioRPU_Seg", BTN.BUSCAR);
@@ -11,7 +6,6 @@ function iniciaAsignaRolPredeterminado(){
     saltoSiguiente("#txtIdUsuarioRPU_Seg", "#btnBusUsuarioRPU_Seg");
     
     inicializaComponentesAsignaRoles();
-    
 }
 function inicializaComponentesAsignaRoles(){
     
@@ -38,7 +32,6 @@ function inicializaComponentesAsignaRoles(){
         }
         
     })
-    
     
     $("#txtIdUsuarioRPU_Seg").focus();
 }

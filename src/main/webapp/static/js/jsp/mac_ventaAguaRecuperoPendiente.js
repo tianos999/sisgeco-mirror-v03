@@ -1,8 +1,3 @@
-/* 
- * To change this template, choose Tools | Templates
- * and open the template in the editor.
- */
-
 var TIPO_DOC_VARP_MAC={
     CODIGO_VENTA:0,
     SOLICITUD:1,

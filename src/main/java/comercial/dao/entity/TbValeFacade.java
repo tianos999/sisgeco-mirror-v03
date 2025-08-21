@@ -1,7 +1,3 @@
-/*
- * To change this template, choose Tools | Templates
- * and open the template in the editor.
- */
 package comercial.dao.entity;
 
 import comercial.entity.TbCompraVales;
@@ -32,8 +28,7 @@ public class TbValeFacade extends AbstractFacade<TbVale> implements TbValeFacade
 			where v.tbPozo.idCorrPozo = :idCorrPozo
 			and v.tbCompraVales.despachadorDni = :despachadorDni
 			and (v.flagLiquidado is null or v.flagLiquidado = false)
-			order by v.despachoFecha asc, v.despachoHoraInicio asc
-		""";
+			order by v.despachoFecha asc, v.despachoHoraInicio asc""";
         
         listVales = s.createNamedQuery(hql, TbVale.class)
     		.setParameter("despachadorDni", dniDespachador)
@@ -49,8 +44,7 @@ public class TbValeFacade extends AbstractFacade<TbVale> implements TbValeFacade
         String hql = """
 			from TbVale v
 			where v.idCorrCompraVales = :idCorrCompraVales
-			and v.idEstadoValeT = :idEstadoValeT
-		""";
+			and v.idEstadoValeT = :idEstadoValeT""";
     	
     	List<TbVale> listVales = s.createNamedQuery(hql, TbVale.class)
 			.setParameter("idEstadoValeT", Parametro.idEstadoVale_CANJEADO.getVal())
@@ -71,7 +65,6 @@ public class TbValeFacade extends AbstractFacade<TbVale> implements TbValeFacade
 
 	@Override
 	public List<TbVale> findRange(int[] range) {
-		// TODO Auto-generated method stub
 		return null;
 	}
 }

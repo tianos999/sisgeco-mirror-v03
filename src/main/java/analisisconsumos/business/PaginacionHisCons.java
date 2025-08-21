@@ -5,7 +5,6 @@ import java.sql.SQLException;
 import java.util.List;
 
 import org.hibernate.Session;
-import org.springframework.stereotype.Repository;
 import org.springframework.stereotype.Service;
 
 import analisisconsumos.dao.PaginacionHisConsDAOLocal;
@@ -16,8 +15,6 @@ import pojo.TotfacBean;
 @Service
 public class PaginacionHisCons implements PaginacionHisConsLocal {
 
-	// Add business logic below. (Right-click in editor and choose
-	// "Insert Code > Add Business Method")
 	@Override
 	public List getDatos(int pag_actual, int pag_tamanio, String fecIni, String fecFin, int region, int zona,
 			int categoria) {

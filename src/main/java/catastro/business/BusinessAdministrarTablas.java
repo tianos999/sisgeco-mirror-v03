@@ -409,7 +409,6 @@ public class BusinessAdministrarTablas implements BusinessAdministrarTablasLocal
     }
     return lista;
   }
-  //----------------------------------------------
 
   public void setadministrarTablasDAOLocal(AdministrarTablasDAOLocal administrarTablasDAOLocal) {
     this.administrarTablasDAOLocal = administrarTablasDAOLocal;
@@ -427,7 +426,6 @@ public class BusinessAdministrarTablas implements BusinessAdministrarTablasLocal
     this.administrarTablasDAOLocal = administrarTablasDAOLocal;
   }
 
-  //**************/
   @Override
   public List<TbGrupo> listarGrupos() {
     Session s = null;

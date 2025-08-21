@@ -1,7 +1,3 @@
-/*
- * To change this template, choose Tools | Templates
- * and open the template in the editor.
- */
 package comercial.dao.entity;
 
 import comercial.entity.TbReciboFacturacion;
@@ -30,8 +26,6 @@ public interface TbReciboFacturacionFacadeLocal {
     int count(Session s);
 
     public TbReciboFacturacion buscarReciboFacturacion(Session s, String serie, String codigo, String verfi) throws ExceptionRecaudacion;
-    
-    //public TbReciboFacturacion buscarReciboFacturacionXIdCorrRecFac(Session s, long idCorrRecfac) throws ExceptionRecaudacion;
     
     public TbReciboFacturacion buscarReciboXFlag(Session s, String serie, String codigo, String verfi, int flag) throws ExceptionRecaudacion;
     

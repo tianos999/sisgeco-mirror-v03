@@ -11,9 +11,6 @@ import org.springframework.stereotype.Repository;
 @Repository
 public class SeguridadLoginDAOBean implements SeguridadLoginDAOLocal {
     
-    // Add business logic below. (Right-click in editor and choose
-    // "Insert Code > Add Business Method" or "Web Service > Add Operation")   
-    
     private static Logger verlog = LoggerFactory.getLogger(SeguridadLoginDAOBean.class);
     
     @Override

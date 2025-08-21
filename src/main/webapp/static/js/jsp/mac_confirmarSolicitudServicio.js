@@ -1,7 +1,3 @@
-/* 
- * To change this template, choose Tools | Templates
- * and open the template in the editor.
- */
 var globalSolicitudConfirmar;
 function inicializar_mac_confirmarSolicitudServicio(){
     crearComponentesCSS_Mac();

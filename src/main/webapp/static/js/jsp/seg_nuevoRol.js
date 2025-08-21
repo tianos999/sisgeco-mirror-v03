@@ -1,8 +1,3 @@
-/* 
- * To change this template, choose Tools | Templates
- * and open the template in the editor.
- */
-
 function iniciaNvoRol(){
     $("#btnGuarda_IRR").button();
     $("#btnRegresar_IRR").button();
@@ -15,8 +10,6 @@ function iniciaNvoRol(){
     saltoSiguiente("#txtIdRolPadre_IRR","#txtNomRol_IRR");
     saltoSiguiente("#txtNomRol_IRR","#txtNomSpr_IRR");
     saltoSiguiente("#txtNomSpr_IRR","#btnGuarda_IRR");
-    
-
 }
 
 function after_ready_cat_iniciaNvoRol(numStma,numRolPadre, desRolPadre){

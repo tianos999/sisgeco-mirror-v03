@@ -1,7 +1,3 @@
-/*
- * To change this template, choose Tools | Templates
- * and open the template in the editor.
- */
 package comercial.dao.entity;
 
 import comercial.entity.TbSectorOperacional;
@@ -18,7 +14,7 @@ public interface TbSectorOperacionalFacadeLocal {
 
     void edit(Session s,TbSectorOperacional tbSectorOperacional) throws Exception;
 
-    void remove(Session s,TbSectorOperacional tbSectorOperacional) throws Exception;    
+    void remove(Session s,TbSectorOperacional tbSectorOperacional) throws Exception;
 
     TbSectorOperacional find(Session s,Object id);
 

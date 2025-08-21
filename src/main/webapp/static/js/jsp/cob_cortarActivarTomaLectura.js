@@ -1,7 +1,3 @@
-/* 
- * To change this template, choose Tools | Templates
- * and open the template in the editor.
- */
 var flagTomaLecturaCATL_Cob = false;
 var tipoSuministroCATL_Cob;
 var UNIFAMILIAR = 1;

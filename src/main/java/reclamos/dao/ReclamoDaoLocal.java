@@ -1,7 +1,3 @@
-/*
- * To change this template, choose Tools | Templates
- * and open the template in the editor.
- */
 package reclamos.dao;
 
 import java.math.BigInteger;
@@ -51,17 +47,6 @@ public interface ReclamoDaoLocal {
 
 	public int buscarIdAreaActualReclamo(Session s, long numReclamo);
 
-	/*
-	 * En TbReclamoFacade.java public TbSeguimientoReclamos
-	 * buscarUltimoSeguimientoReclamo(Session s, long numReclamo);
-	 * 
-	 * public TbSeguimientoRecursoReconsideracion
-	 * buscarUltimoSeguimientoRecursoReconsideracion(Session s, long
-	 * numRecursoReconsideracion);
-	 * 
-	 * public TbSeguimientoRecursoApelacion
-	 * buscarUltimoSeguimientoRecursoApelacion(Session s, long numRecursoApelacion);
-	 */
 	public TbReclamoInspeccionInterna buscarTbReclamoInspeccionInterna(Session s, Integer tipoBusqueda,
 			Long numDocumento) throws Exception;
 

@@ -1,7 +1,3 @@
-/*
- * To change this template, choose Tools | Templates
- * and open the template in the editor.
- */
 package comercial.dao.entity;
 
 import comercial.entity.TbConvenioRecibos;
@@ -27,8 +23,7 @@ public class TbConvenioRecibosFacade extends AbstractFacade<TbConvenioRecibos> i
         	String hql = """
 				FROM TbConvenioRecibos tbConvenioRecibos
 				WHERE tbConvenioRecibos.tbConvenio.idCorrConvenios = :tbConvenio.idCorrConvenios
-				ORDER BY tbConvenioRecibos.idCorrConvenioDocumentos
-			""";
+				ORDER BY tbConvenioRecibos.idCorrConvenioDocumentos""";
         	
             tbConvenioRecibos =  s.createQuery(hql, TbConvenioRecibos.class)
         		.setParameter("tbConvenio.idCorrConvenios", idCorrConvenios)
@@ -42,7 +37,6 @@ public class TbConvenioRecibosFacade extends AbstractFacade<TbConvenioRecibos> i
 
 	@Override
 	public List<TbConvenioRecibos> findRange(int[] range) {
-		// TODO Auto-generated method stub
 		return null;
 	}
 }

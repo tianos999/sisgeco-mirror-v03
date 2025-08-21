@@ -1,7 +1,3 @@
-/*
- * To change this template, choose Tools | Templates
- * and open the template in the editor.
- */
 package catastro.business;
 
 import comercial.entity.TbFactibilidad;
@@ -65,8 +61,6 @@ public interface BussinessFactibilidadLocal {
     public TbSolicitudDatosComplementarios buscarTbSolicitudDatosComplementarios(TbSolicitudDatosComplementariosPK tbSolicitudDatosComplementariosPK) throws Exception;
 
     public List<TbSolicitudServicioTipoUso> buscarTbSolicitudServicioTipoUso(Long numSolicitud) throws Exception;
-
-//    public TbSolicitudServicioTipoUso buscarTbSolicitudServicioTipoUso(TbSolicitudServicioTipoUsoPK tbSolicitudServicioTipoUsoPK) throws Exception;
 
     public Long buscarNumFactibilidadPorNumSolicitud(Long numSolicitud) throws Exception;
 

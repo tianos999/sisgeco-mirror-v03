@@ -1,25 +1,3 @@
-/* 
- * To change this template, choose Tools | Templates
- * and open the template in the editor.
- */
-/*
- *
- montos negociables 
- suma de todos los recibos pendientes (inc notas), rf	--- pendientes
- 
- monto no negociable
- judiciales
- suma de todos los judiciales y que el proceso no ha terminado
- en reclamo
- suma de todos los reclamo y que el proceso no ha sido resuelto
- 
- monto en saneamiento
- suma de todos los recibos que estan en saneamiento
- 
- cargos a facturar
- suma de cargos pendientes
- */
-
 var tablaCC_Mac = "#listCC_Mac";
 var tablaCargosPorFacturarCC_Mac = "#listCargosPorFacturarCC_Mac";
 

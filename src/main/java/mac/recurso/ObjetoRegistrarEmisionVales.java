@@ -1,7 +1,3 @@
-/*
- * To change this template, choose Tools | Templates
- * and open the template in the editor.
- */
 package mac.recurso;
 
 import java.io.Serializable;
@@ -23,7 +19,7 @@ public class ObjetoRegistrarEmisionVales implements Serializable {
 	private String descPozo;
 	private String idMedioDespacho;
 	private String placaCisterna;
-	private String idCorrValesGenerados; // servidor
+	private String idCorrValesGenerados;
 	private Integer numZonaDestino;
 	private Integer numViaDestino;
 	private String referenciaDestino;

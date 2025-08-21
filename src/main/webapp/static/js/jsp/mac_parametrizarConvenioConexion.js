@@ -1,8 +1,3 @@
-/* 
- * To change this template, choose Tools | Templates
- * and open the template in the editor.
- */
-
 function inicializar_mac_parametrizarConvenioConexion(){
     crearComponentesPCC_Mac();
     asignarEventosPCC_Mac();    
@@ -43,8 +38,6 @@ function asignarEventosPCC_Mac(){
     $("#btnCerrarPCC_Mac").click(function(){
         cerrarPestania();
     });
-    
-    
     
     saltoSiguiente("#txtContratoPCC_Mac","#btnBuscarPCC_Mac", 'num');
     

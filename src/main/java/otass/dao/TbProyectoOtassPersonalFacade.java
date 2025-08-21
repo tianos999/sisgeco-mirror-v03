@@ -1,8 +1,3 @@
-/*
- * To change this template, choose Tools | Templates
- * and open the template in the editor.
- */
-
 package otass.dao;
 
 import java.util.List;
@@ -26,7 +21,6 @@ public class TbProyectoOtassPersonalFacade extends AbstractFacade<TbProyectoOtas
 
 	@Override
 	public List<TbProyectoOtassPersonal> findRange(int[] range) {
-		// TODO Auto-generated method stub
 		return null;
 	}
 }

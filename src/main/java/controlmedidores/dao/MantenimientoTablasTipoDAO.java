@@ -33,8 +33,6 @@ public class MantenimientoTablasTipoDAO implements MantenimientoTablasTipoDAOLoc
 	@Autowired
 	private TbSectorDesagueFacadeLocal tbSectorDesagueFacadeLocal;
 	
-	// Add business logic below. (Right-click in editor and choose
-	// "Insert Code > Add Business Method")
 	@Override
 	public TbObjetoTipo buscarObjeto(Session session, String idTabla, String idObjeto) throws Exception {
 	    return tbObjetoFacadeLocal.buscarObjeto(session, idTabla, idObjeto);

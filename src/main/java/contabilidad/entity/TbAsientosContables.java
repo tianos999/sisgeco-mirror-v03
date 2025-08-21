@@ -1,7 +1,3 @@
-/*
- * To change this template, choose Tools | Templates
- * and open the template in the editor.
- */
 package contabilidad.entity;
 
 import java.math.BigDecimal;
@@ -11,6 +7,7 @@ import java.math.BigDecimal;
  * @author jacosta
  */
 public class TbAsientosContables {
+  
     private int anio;
     private int mes;
     private String hora_asiento;

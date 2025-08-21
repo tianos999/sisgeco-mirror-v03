@@ -1,7 +1,3 @@
-/* 
- * To change this template, choose Tools | Templates
- * and open the template in the editor.
- */
 var filaSeleccionada_fac_anularCargo;
 function after_ready_anular_cargos() {
     inicializaComponentesAC_fac();

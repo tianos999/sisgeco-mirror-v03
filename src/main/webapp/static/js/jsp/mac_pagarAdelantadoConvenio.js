@@ -1,8 +1,3 @@
-/* 
- * To change this template, choose Tools | Templates
- * and open the template in the editor.
- */
-
 var tablaPAC_Mac = "#listPAC_Mac";
 var array_notas=new Array();
 var array_notas;
@@ -23,7 +18,6 @@ function crearComponentesPAC_Mac(){
     $("#btnGenerarNotaPAC_Mac").button();
     $("#btnImprimirPAC_Mac").button();
     $("#btnCerrarPAC_Mac").button();
-    
       
     estilizaBoton("#btnBuscarPAC_Mac", BTN.BUSCAR);
     estilizaBoton("#btnRecargarPAC_Mac", BTN.ACTUALIZAR_RECARGAR);
@@ -95,11 +89,6 @@ function generar_nota_pagoPAC_Mac(){
             $("#btnGenerarNotaPAC_Mac").button("option","disabled",true);
             $("#btnImprimirPAC_Mac").button("option","disabled",false);
             array_notas=dat;
-        //            $("#idcodigoPAC_Mac").val(dat.codigo);
-        //            $("#idverificacionAC_Mac").val(dat.verificacion);
-        //            
-            
-            
         }, function(msg){
             $("#mensajePAC_Mac").html(msg);
         }, function(msg){

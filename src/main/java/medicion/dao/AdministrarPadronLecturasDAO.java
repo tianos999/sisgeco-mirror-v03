@@ -2584,7 +2584,6 @@ public class AdministrarPadronLecturasDAO implements AdministrarPadronLecturasDA
     TbPeriodoEstadoDistrito estadoDistrito = null;
     // ---------------------------Proc Negocio-----------------------------
     // 1.Dif Lect,2 Prom Cons,3.Cons Asignad,4.Consu Minimo,
-    // --------------------------------------------------------
     try {
       estadoDistrito = (TbPeriodoEstadoDistrito) s.get(TbPeriodoEstadoDistrito.class,
           new TbPeriodoEstadoDistritoPK(periodo.getTbPeriodoPK().getIdPeriodoAnio(),

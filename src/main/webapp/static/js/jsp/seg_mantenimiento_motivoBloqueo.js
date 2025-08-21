@@ -1,8 +1,3 @@
-/* 
- * To change this template, choose Tools | Templates
- * and open the template in the editor.
- */
-
 function iniciaMMB_SEG(){
     $("#btnNuevoMMB_SEG").button();
     $("#btnSalirMMB_SEG").button();

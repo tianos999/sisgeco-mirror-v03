@@ -1,9 +1,5 @@
 package sisgeco.seguridad.helper;
 
-/*
- * To change this template, choose Tools | Templates
- * and open the template in the editor.
- */
 import java.net.InetAddress;
 import java.net.InterfaceAddress;
 import java.net.NetworkInterface;

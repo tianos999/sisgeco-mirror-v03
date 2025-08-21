@@ -1,7 +1,3 @@
-/*
- * To change this template, choose Tools | Templates
- * and open the template in the editor.
- */
 package comercial.dao.entity;
 
 import comercial.entity.TbComportamientoComercial;
@@ -119,7 +115,7 @@ public class TbRecursoApelacionFacade extends AbstractFacade<TbRecursoApelacion>
             }
             throw e;
         } finally {
-            if (s != null && s.isOpen()) s.close();            
+            if (s != null && s.isOpen()) s.close();
         }
     }
 }

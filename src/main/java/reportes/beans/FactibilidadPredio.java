@@ -1,7 +1,3 @@
-/*
- * To change this template, choose Tools | Templates
- * and open the template in the editor.
- */
 package reportes.beans;
 
 import java.io.Serializable;
@@ -12,6 +8,7 @@ import java.math.BigInteger;
  * @author jacostap
  */
 public class FactibilidadPredio implements Serializable {
+  
 	private BigInteger numFactibilidad;
 	private Boolean flagHabilitado;
 	private Boolean flagDeshabilitado;

@@ -1,6 +1,3 @@
-/*
- * To change this template, choose Tools | Templates and open the template in the editor.
- */
 package comercial.entity;
 
 import java.io.Serializable;
@@ -50,7 +47,9 @@ import jakarta.xml.bind.annotation.XmlTransient;
     @NamedQuery(name = "TbPredio.findByFechaRegistro",
         query = "SELECT t FROM TbPredio t WHERE t.fechaRegistro = :fechaRegistro")})
 public class TbPredio implements Serializable {
+  
   private static final long serialVersionUID = 1L;
+  
   @Id
   @Basic(optional = false)
   @Column(name = "num_predio")

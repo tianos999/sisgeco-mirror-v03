@@ -1,7 +1,3 @@
-/*
- * To change this template, choose Tools | Templates
- * and open the template in the editor.
- */
 package comercial.dao.entity;
 
 import java.util.List;
@@ -23,7 +19,6 @@ public class TbRecursoReconsideracionMesesRefacturarConceptosFacade extends Abst
 
 	@Override
 	public List<TbRecursoReconsideracionMesesRefacturarConceptos> findRange(int[] range) {
-		// TODO Auto-generated method stub
 		return null;
 	}
     

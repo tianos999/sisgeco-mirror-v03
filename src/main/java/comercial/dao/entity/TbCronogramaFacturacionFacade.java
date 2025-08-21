@@ -1,7 +1,3 @@
-/*
- * To change this template, choose Tools | Templates
- * and open the template in the editor.
- */
 package comercial.dao.entity;
 
 import comercial.entity.TbCronogramaFacturacion;
@@ -48,7 +44,6 @@ public class TbCronogramaFacturacionFacade extends AbstractFacade<TbCronogramaFa
 
 	@Override
 	public List<TbCronogramaFacturacion> findRange(int[] range) {
-		// TODO Auto-generated method stub
 		return null;
 	}
 }

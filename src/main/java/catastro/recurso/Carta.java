@@ -1,7 +1,3 @@
-/*
- * To change this template, choose Tools | Templates
- * and open the template in the editor.
- */
 package catastro.recurso;
 
 /**
@@ -96,8 +92,4 @@ public class Carta {
     public void setNum_solicitud(int num_solicitud) {
         this.num_solicitud = num_solicitud;
     }
-    
-    
-    
-    
 }

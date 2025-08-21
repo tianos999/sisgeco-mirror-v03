@@ -1,8 +1,3 @@
-/* 
- * To change this template, choose Tools | Templates
- * and open the template in the editor.
- */
-
 function inicializar_cat_anularFactibilidad() {
     crearComponentesAnularFact_Cat();
     asignarEventosAnularFact_Cat();

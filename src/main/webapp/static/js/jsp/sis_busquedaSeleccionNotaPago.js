@@ -1,9 +1,3 @@
-
-/* 
- * To change this template, choose Tools | Templates
- * and open the template in the editor.
- */
-
 function inicializar_sis_busquedaSeleccionNotaPago(){
     crearComponentesBSNP_Sis();
     asignarEventosBSNP_Sis();

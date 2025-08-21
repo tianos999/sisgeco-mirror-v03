@@ -1,7 +1,3 @@
-/*
- * To change this template, choose Tools | Templates
- * and open the template in the editor.
- */
 package sisgeco.seguridad.entity;
 
 import java.io.Serializable;
@@ -39,7 +35,9 @@ import jakarta.validation.constraints.Size;
     @NamedQuery(name = "TbBloqueo.findByFechaInicio", query = "SELECT t FROM TbBloqueo t WHERE t.fechaInicio = :fechaInicio"),
     @NamedQuery(name = "TbBloqueo.findByFechaFin", query = "SELECT t FROM TbBloqueo t WHERE t.fechaFin = :fechaFin")})
 public class TbBloqueo implements Serializable {
+  
     private static final long serialVersionUID = 1L;
+    
     @Id
     @Basic(optional = false)
     @NotNull

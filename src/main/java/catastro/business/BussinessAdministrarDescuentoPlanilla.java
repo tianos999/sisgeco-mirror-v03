@@ -1,7 +1,3 @@
-/*
- * To change this template, choose Tools | Templates
- * and open the template in the editor.
- */
 package catastro.business;
 
 import catastro.dao.AdministrarDescuentoPlanillaDAOLocal;
@@ -29,6 +25,11 @@ public class BussinessAdministrarDescuentoPlanilla implements BussinessAdministr
 
     @Autowired
     private ServicioUsuario servicioUsuario;
+    @Autowired
+    private AdministrarDescuentoPlanillaDAOLocal administrarDescuentoPlanillaDAOLocal;
+    @Autowired
+    private AdministrarSuministroDAOLocal administrarSuministroDAOLocal;
+    
     @Override
     public boolean activarDesactivarDescuentoPlanilla(Long numInscripcion, String dniTrabajador, String nombreTrabajador, boolean activado) throws ExceptionAdministrarDescuentoPlanilla {
         Session s = null;
@@ -127,6 +128,5 @@ public class BussinessAdministrarDescuentoPlanilla implements BussinessAdministr
     public void setAdministrarSuministroDAOLocal(AdministrarSuministroDAOLocal administrarSuministroDAOLocal) {
         this.administrarSuministroDAOLocal = administrarSuministroDAOLocal;
     }
-    private AdministrarDescuentoPlanillaDAOLocal administrarDescuentoPlanillaDAOLocal;
-    private AdministrarSuministroDAOLocal administrarSuministroDAOLocal;
+
 }

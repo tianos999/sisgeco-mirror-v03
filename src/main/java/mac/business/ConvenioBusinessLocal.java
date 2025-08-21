@@ -1,7 +1,3 @@
-/*
- * To change this template, choose Tools | Templates
- * and open the template in the editor.
- */
 package mac.business;
 
 import java.math.BigDecimal;
@@ -62,7 +58,6 @@ public interface ConvenioBusinessLocal {
 	public boolean anularConvenioAutomatico(List<Long> listaConveniosAnular, String idMotivoAnulacionConvenioT)
 			throws Exception;
 
-//    public TbCarteraDetalle buscarTbCarteraDetalle(Integer idCategoria, Integer nroRecibos) throws Exception;
 	public TO_ParametroCarteraDetalle buscarTO_CarteraDetalle(long idCategoria, int nroRecibos,
 			Boolean flagPermiteUnRecibo, BigDecimal totalDeuda) throws Exception;
 
@@ -79,10 +74,6 @@ public interface ConvenioBusinessLocal {
 	public TbConvenioEncargatura registrarConvenioEncargatura(ConvenioEncargatura convenioEncargatura);
 
 	public Long registrarRecursoApelacionResolucionSunass(RecursoApelacionResolucionSunass r) throws Exception;
-
-	// public boolean
-	// registrarRecursoApelacionResolucionSunassArticulos(RecursoApelacionResolucionSunassArticulos
-	// r);
 
 	public boolean eliminarCarteraDetalle(TbCarteraDetalle tbCarteraDetalle) throws Exception;
 

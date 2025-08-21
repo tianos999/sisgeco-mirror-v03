@@ -1,7 +1,3 @@
-/* 
- * To change this template, choose Tools | Templates
- * and open the template in the editor.
- */
 var tablaNotasCNP_Mac="#tablaNotasCNP_Mac";
 function inicializar_mac_consultarNota(listaTipoDocSolicitante){
     crearComponentesCNP_Mac(listaTipoDocSolicitante);

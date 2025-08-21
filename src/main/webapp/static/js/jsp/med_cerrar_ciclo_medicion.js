@@ -1,7 +1,3 @@
-/* 
- * To change this template, choose Tools | Templates
- * and open the template in the editor.
- */
 var tablaCCM_Mec = "#listaCCM_Med";  
 var pieCCM_Mec ="#plistaCCM_Med";
 

@@ -1201,7 +1201,6 @@ public class BusinessUsuariosPotencialesVMA implements BusinessUsuariosPotencial
         Session s = null;
         Transaction tx = null;
         try {
-            System.out.println("----------------------------------");
             s = Sesion.getSesionComercial();
             tx = Ses.beginTransaction(s);
             

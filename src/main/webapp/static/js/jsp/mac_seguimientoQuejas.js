@@ -1,10 +1,5 @@
-/* 
- * To change this template, choose Tools | Templates
- * and open the template in the editor.
- */
 function inicializar_seguimientoQuejas(){
-    $("#btnBusRecSQ_Mac").button();
-//    $("#btnRegresarMAS_Sis").button();  
+    $("#btnBusRecSQ_Mac").button(); 
     saltoSiguiente("#txtCodRecSQ_Mac","#btnBusRecSQ_Mac",'num');
      buscaEscogeDocumento({
         input:"#txtCodRecSQ_Mac",

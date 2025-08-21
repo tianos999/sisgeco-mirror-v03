@@ -1,7 +1,3 @@
-/* 
- * To change this template, choose Tools | Templates
- * and open the template in the editor.
- */
 var tablaCRL_Mec = "#listaCRL_Med";  
 var pieCRL_Mec ="#plistaCRL_Med";
 

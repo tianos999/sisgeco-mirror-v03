@@ -1,7 +1,3 @@
-/*
- * To change this template, choose Tools | Templates
- * and open the template in the editor.
- */
 package to;
 
 /**
@@ -10,275 +6,275 @@ package to;
  */
 public class TO_TipoReclamoProblema {
 
-    private Long id;
-    private String descripcion;    
-    private String otroCampo;
-    private Boolean flagRequiereInspeccion;    
-    private String idTipoDiasTProblema;
-    private String descTipoDiasTProblema;
-    private String idTipoDiasTReclamo;
-    private String descTipoDiasTReclamo;
-    private boolean flagRequiereNumInscripcion;
-    private boolean flagEsProblema;
-    private boolean flagEsReclamo;
-    private String idClaseReclamoT;
-    private String descClaseReclamoT;
-    private String idClaseProblemaT;
-    private String descClaseProblemaT;
-    private String idSubtipoFacturacionT;
-    private Integer plazoAtencionComoReclamo;
-    private Integer plazoAtencionComoProblema;
-    private String abreviaturaSunass;
-    private String idAreaSiguienteT;
-    private String descAreaSiguienteT;
-    private String idTipoReclamoT;
-    private String descTipoReclamoT;
-    private String idTipoProblemaT;
-    private String descTipoProblemaT;
-    private String reclamoProblema;
-    private String abreviaturaDescripcion;
-    private Boolean flagRequiereInspeccionOpcional;
-    private Boolean flagHabilitado;
+  private Long id;
+  private String descripcion;
+  private String otroCampo;
+  private Boolean flagRequiereInspeccion;
+  private String idTipoDiasTProblema;
+  private String descTipoDiasTProblema;
+  private String idTipoDiasTReclamo;
+  private String descTipoDiasTReclamo;
+  private boolean flagRequiereNumInscripcion;
+  private boolean flagEsProblema;
+  private boolean flagEsReclamo;
+  private String idClaseReclamoT;
+  private String descClaseReclamoT;
+  private String idClaseProblemaT;
+  private String descClaseProblemaT;
+  private String idSubtipoFacturacionT;
+  private Integer plazoAtencionComoReclamo;
+  private Integer plazoAtencionComoProblema;
+  private String abreviaturaSunass;
+  private String idAreaSiguienteT;
+  private String descAreaSiguienteT;
+  private String idTipoReclamoT;
+  private String descTipoReclamoT;
+  private String idTipoProblemaT;
+  private String descTipoProblemaT;
+  private String reclamoProblema;
+  private String abreviaturaDescripcion;
+  private Boolean flagRequiereInspeccionOpcional;
+  private Boolean flagHabilitado;
 
-    public TO_TipoReclamoProblema() {
-    }
+  public TO_TipoReclamoProblema() {}
 
-    public TO_TipoReclamoProblema(Long id, String abreviaturaDescripcion, String descripcion) {
-        this.id = id;
-        this.abreviaturaDescripcion = abreviaturaDescripcion;
-        this.descripcion = descripcion;
-    }
+  public TO_TipoReclamoProblema(Long id, String abreviaturaDescripcion, String descripcion) {
+    this.id = id;
+    this.abreviaturaDescripcion = abreviaturaDescripcion;
+    this.descripcion = descripcion;
+  }
 
-    public String getDescripcion() {
-        return descripcion;
-    }
+  public String getDescripcion() {
+    return descripcion;
+  }
 
-    public void setDescripcion(String descripcion) {
-        this.descripcion = descripcion;
-    }
+  public void setDescripcion(String descripcion) {
+    this.descripcion = descripcion;
+  }
 
-    public Long getId() {
-        return id;
-    }
+  public Long getId() {
+    return id;
+  }
 
-    public void setId(Long id) {
-        this.id = id;
-    }
+  public void setId(Long id) {
+    this.id = id;
+  }
 
-    public String getOtroCampo() {
-        return otroCampo;
-    }
+  public String getOtroCampo() {
+    return otroCampo;
+  }
 
-    public void setOtroCampo(String otroCampo) {
-        this.otroCampo = otroCampo;
-    }
+  public void setOtroCampo(String otroCampo) {
+    this.otroCampo = otroCampo;
+  }
 
-    public Boolean getFlagRequiereInspeccion() { //con isFlagRequiereInspeccion() no se envia dentro del json a la vista
-        return flagRequiereInspeccion;
-    }
+  public Boolean getFlagRequiereInspeccion() { // con isFlagRequiereInspeccion() no se envia dentro
+                                               // del json a la vista
+    return flagRequiereInspeccion;
+  }
 
-    public void setFlagRequiereInspeccion(Boolean flagRequiereInspeccion) {
-        this.flagRequiereInspeccion = flagRequiereInspeccion;
-    }
-    
-    public String getIdTipoDiasTProblema() {
-        return idTipoDiasTProblema;
-    }
+  public void setFlagRequiereInspeccion(Boolean flagRequiereInspeccion) {
+    this.flagRequiereInspeccion = flagRequiereInspeccion;
+  }
 
-    public void setIdTipoDiasTProblema(String idTipoDiasTProblema) {
-        this.idTipoDiasTProblema = idTipoDiasTProblema;
-    }
+  public String getIdTipoDiasTProblema() {
+    return idTipoDiasTProblema;
+  }
 
-    public String getDescTipoDiasTProblema() {
-        return descTipoDiasTProblema;
-    }
+  public void setIdTipoDiasTProblema(String idTipoDiasTProblema) {
+    this.idTipoDiasTProblema = idTipoDiasTProblema;
+  }
 
-    public void setDescTipoDiasTProblema(String descTipoDiasTProblema) {
-        this.descTipoDiasTProblema = descTipoDiasTProblema;
-    }
+  public String getDescTipoDiasTProblema() {
+    return descTipoDiasTProblema;
+  }
 
-    public String getIdTipoDiasTReclamo() {
-        return idTipoDiasTReclamo;
-    }
+  public void setDescTipoDiasTProblema(String descTipoDiasTProblema) {
+    this.descTipoDiasTProblema = descTipoDiasTProblema;
+  }
 
-    public void setIdTipoDiasTReclamo(String idTipoDiasTReclamo) {
-        this.idTipoDiasTReclamo = idTipoDiasTReclamo;
-    }
+  public String getIdTipoDiasTReclamo() {
+    return idTipoDiasTReclamo;
+  }
 
-    public String getDescTipoDiasTReclamo() {
-        return descTipoDiasTReclamo;
-    }
+  public void setIdTipoDiasTReclamo(String idTipoDiasTReclamo) {
+    this.idTipoDiasTReclamo = idTipoDiasTReclamo;
+  }
 
-    public void setDescTipoDiasTReclamo(String descTipoDiasTReclamo) {
-        this.descTipoDiasTReclamo = descTipoDiasTReclamo;
-    }
+  public String getDescTipoDiasTReclamo() {
+    return descTipoDiasTReclamo;
+  }
 
-    public boolean isFlagRequiereNumInscripcion() {
-        return flagRequiereNumInscripcion;
-    }
+  public void setDescTipoDiasTReclamo(String descTipoDiasTReclamo) {
+    this.descTipoDiasTReclamo = descTipoDiasTReclamo;
+  }
 
-    public void setFlagRequiereNumInscripcion(boolean flagRequiereNumInscripcion) {
-        this.flagRequiereNumInscripcion = flagRequiereNumInscripcion;
-    }
+  public boolean isFlagRequiereNumInscripcion() {
+    return flagRequiereNumInscripcion;
+  }
 
-    public boolean isFlagEsProblema() {
-        return flagEsProblema;
-    }
+  public void setFlagRequiereNumInscripcion(boolean flagRequiereNumInscripcion) {
+    this.flagRequiereNumInscripcion = flagRequiereNumInscripcion;
+  }
 
-    public void setFlagEsProblema(boolean flagEsProblema) {
-        this.flagEsProblema = flagEsProblema;
-    }
+  public boolean isFlagEsProblema() {
+    return flagEsProblema;
+  }
 
-    public boolean isFlagEsReclamo() {
-        return flagEsReclamo;
-    }
+  public void setFlagEsProblema(boolean flagEsProblema) {
+    this.flagEsProblema = flagEsProblema;
+  }
 
-    public void setFlagEsReclamo(boolean flagEsReclamo) {
-        this.flagEsReclamo = flagEsReclamo;
-    }
+  public boolean isFlagEsReclamo() {
+    return flagEsReclamo;
+  }
 
-    public String getIdClaseReclamoT() {
-        return idClaseReclamoT;
-    }
+  public void setFlagEsReclamo(boolean flagEsReclamo) {
+    this.flagEsReclamo = flagEsReclamo;
+  }
 
-    public void setIdClaseReclamoT(String idClaseReclamoT) {
-        this.idClaseReclamoT = idClaseReclamoT;
-    }
+  public String getIdClaseReclamoT() {
+    return idClaseReclamoT;
+  }
 
-    public String getDescClaseReclamoT() {
-        return descClaseReclamoT;
-    }
+  public void setIdClaseReclamoT(String idClaseReclamoT) {
+    this.idClaseReclamoT = idClaseReclamoT;
+  }
 
-    public void setDescClaseReclamoT(String descClaseReclamoT) {
-        this.descClaseReclamoT = descClaseReclamoT;
-    }
-    
-    public String getIdClaseProblemaT() {
-        return idClaseProblemaT;
-    }
+  public String getDescClaseReclamoT() {
+    return descClaseReclamoT;
+  }
 
-    public void setIdClaseProblemaT(String idClaseProblemaT) {
-        this.idClaseProblemaT = idClaseProblemaT;
-    }
+  public void setDescClaseReclamoT(String descClaseReclamoT) {
+    this.descClaseReclamoT = descClaseReclamoT;
+  }
 
-    public String getDescClaseProblemaT() {
-        return descClaseProblemaT;
-    }
+  public String getIdClaseProblemaT() {
+    return idClaseProblemaT;
+  }
 
-    public void setDescClaseProblemaT(String descClaseProblemaT) {
-        this.descClaseProblemaT = descClaseProblemaT;
-    }
-    
-    public String getIdSubtipoFacturacionT() {
-        return idSubtipoFacturacionT;
-    }
+  public void setIdClaseProblemaT(String idClaseProblemaT) {
+    this.idClaseProblemaT = idClaseProblemaT;
+  }
 
-    public void setIdSubtipoFacturacionT(String idSubtipoFacturacionT) {
-        this.idSubtipoFacturacionT = idSubtipoFacturacionT;
-    }
+  public String getDescClaseProblemaT() {
+    return descClaseProblemaT;
+  }
 
-    public Integer getPlazoAtencionComoReclamo() {
-        return plazoAtencionComoReclamo;
-    }
+  public void setDescClaseProblemaT(String descClaseProblemaT) {
+    this.descClaseProblemaT = descClaseProblemaT;
+  }
 
-    public void setPlazoAtencionComoReclamo(Integer plazoAtencionComoReclamo) {
-        this.plazoAtencionComoReclamo = plazoAtencionComoReclamo;
-    }
+  public String getIdSubtipoFacturacionT() {
+    return idSubtipoFacturacionT;
+  }
 
-    public Integer getPlazoAtencionComoProblema() {
-        return plazoAtencionComoProblema;
-    }
+  public void setIdSubtipoFacturacionT(String idSubtipoFacturacionT) {
+    this.idSubtipoFacturacionT = idSubtipoFacturacionT;
+  }
 
-    public void setPlazoAtencionComoProblema(Integer plazoAtencionComoProblema) {
-        this.plazoAtencionComoProblema = plazoAtencionComoProblema;
-    }
+  public Integer getPlazoAtencionComoReclamo() {
+    return plazoAtencionComoReclamo;
+  }
 
-    public String getAbreviaturaSunass() {
-        return abreviaturaSunass;
-    }
+  public void setPlazoAtencionComoReclamo(Integer plazoAtencionComoReclamo) {
+    this.plazoAtencionComoReclamo = plazoAtencionComoReclamo;
+  }
 
-    public void setAbreviaturaSunass(String abreviaturaSunass) {
-        this.abreviaturaSunass = abreviaturaSunass;
-    }
-    
-    public String getIdAreaSiguienteT() {
-        return idAreaSiguienteT;
-    }
+  public Integer getPlazoAtencionComoProblema() {
+    return plazoAtencionComoProblema;
+  }
 
-    public void setIdAreaSiguienteT(String idAreaSiguienteT) {
-        this.idAreaSiguienteT = idAreaSiguienteT;
-    }
+  public void setPlazoAtencionComoProblema(Integer plazoAtencionComoProblema) {
+    this.plazoAtencionComoProblema = plazoAtencionComoProblema;
+  }
 
-    public String getDescAreaSiguienteT() {
-        return descAreaSiguienteT;
-    }
+  public String getAbreviaturaSunass() {
+    return abreviaturaSunass;
+  }
 
-    public void setDescAreaSiguienteT(String descAreaSiguienteT) {
-        this.descAreaSiguienteT = descAreaSiguienteT;
-    }
+  public void setAbreviaturaSunass(String abreviaturaSunass) {
+    this.abreviaturaSunass = abreviaturaSunass;
+  }
 
-    public String getIdTipoReclamoT() {
-        return idTipoReclamoT;
-    }
+  public String getIdAreaSiguienteT() {
+    return idAreaSiguienteT;
+  }
 
-    public void setIdTipoReclamoT(String idTipoReclamoT) {
-        this.idTipoReclamoT = idTipoReclamoT;
-    }
+  public void setIdAreaSiguienteT(String idAreaSiguienteT) {
+    this.idAreaSiguienteT = idAreaSiguienteT;
+  }
 
-    public String getDescTipoReclamoT() {
-        return descTipoReclamoT;
-    }
+  public String getDescAreaSiguienteT() {
+    return descAreaSiguienteT;
+  }
 
-    public void setDescTipoReclamoT(String descTipoReclamoT) {
-        this.descTipoReclamoT = descTipoReclamoT;
-    }
+  public void setDescAreaSiguienteT(String descAreaSiguienteT) {
+    this.descAreaSiguienteT = descAreaSiguienteT;
+  }
 
-    public String getIdTipoProblemaT() {
-        return idTipoProblemaT;
-    }
+  public String getIdTipoReclamoT() {
+    return idTipoReclamoT;
+  }
 
-    public void setIdTipoProblemaT(String idTipoProblemaT) {
-        this.idTipoProblemaT = idTipoProblemaT;
-    }
+  public void setIdTipoReclamoT(String idTipoReclamoT) {
+    this.idTipoReclamoT = idTipoReclamoT;
+  }
 
-    public String getDescTipoProblemaT() {
-        return descTipoProblemaT;
-    }
+  public String getDescTipoReclamoT() {
+    return descTipoReclamoT;
+  }
 
-    public void setDescTipoProblemaT(String descTipoProblemaT) {
-        this.descTipoProblemaT = descTipoProblemaT;
-    }
+  public void setDescTipoReclamoT(String descTipoReclamoT) {
+    this.descTipoReclamoT = descTipoReclamoT;
+  }
 
-    public String getReclamoProblema() {
-        return reclamoProblema;
-    }
+  public String getIdTipoProblemaT() {
+    return idTipoProblemaT;
+  }
 
-    public void setReclamoProblema(String reclamoProblema) {
-        this.reclamoProblema = reclamoProblema;
-    }
-    
-    public String getAbreviaturaDescripcion() {
-        return abreviaturaDescripcion;
-    } 
+  public void setIdTipoProblemaT(String idTipoProblemaT) {
+    this.idTipoProblemaT = idTipoProblemaT;
+  }
 
-    public void setAbreviaturaDescripcion(String abreviaturaDescripcion) {
-        this.abreviaturaDescripcion = abreviaturaDescripcion;
-    }
+  public String getDescTipoProblemaT() {
+    return descTipoProblemaT;
+  }
 
-    public Boolean getFlagRequiereInspeccionOpcional() {
-        return flagRequiereInspeccionOpcional;
-    }
+  public void setDescTipoProblemaT(String descTipoProblemaT) {
+    this.descTipoProblemaT = descTipoProblemaT;
+  }
 
-    public void setFlagRequiereInspeccionOpcional(Boolean flagRequiereInspeccionOpcional) {
-        this.flagRequiereInspeccionOpcional = flagRequiereInspeccionOpcional;
-    }
+  public String getReclamoProblema() {
+    return reclamoProblema;
+  }
 
-    public Boolean getFlagHabilitado() {
-        return flagHabilitado;
-    }
+  public void setReclamoProblema(String reclamoProblema) {
+    this.reclamoProblema = reclamoProblema;
+  }
 
-    public void setFlagHabilitado(Boolean flagHabilitado) {
-        this.flagHabilitado = flagHabilitado;
-    }
-    
+  public String getAbreviaturaDescripcion() {
+    return abreviaturaDescripcion;
+  }
+
+  public void setAbreviaturaDescripcion(String abreviaturaDescripcion) {
+    this.abreviaturaDescripcion = abreviaturaDescripcion;
+  }
+
+  public Boolean getFlagRequiereInspeccionOpcional() {
+    return flagRequiereInspeccionOpcional;
+  }
+
+  public void setFlagRequiereInspeccionOpcional(Boolean flagRequiereInspeccionOpcional) {
+    this.flagRequiereInspeccionOpcional = flagRequiereInspeccionOpcional;
+  }
+
+  public Boolean getFlagHabilitado() {
+    return flagHabilitado;
+  }
+
+  public void setFlagHabilitado(Boolean flagHabilitado) {
+    this.flagHabilitado = flagHabilitado;
+  }
+
 }

@@ -1,8 +1,3 @@
-/* 
- * To change this template, choose Tools | Templates
- * and open the template in the editor.
- */
-
 var esNuevoMRD_Rec;
 function inicializar_rec_mantenimientoRecaudadoresDetalle(listas, esNuevo){
     esNuevoMRD_Rec = esNuevo;

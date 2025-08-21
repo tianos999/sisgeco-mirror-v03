@@ -1,7 +1,3 @@
-/* 
- * To change this template, choose Tools | Templates
- * and open the template in the editor.
- */
 function inicia_administrarRoles(){
     $("#btnNuevo_ADR").button();
     $("#btnSalir_ADR").button();
@@ -28,7 +24,6 @@ function crearComponentesADR(){
 }
 
 function cargaPantallaNvoRol(){
-
     cargaDinamicoComercial($("#idFlujo_Rol").val(),"nuevoRol", $("#divAdmRol_ADR"));    
 }
 

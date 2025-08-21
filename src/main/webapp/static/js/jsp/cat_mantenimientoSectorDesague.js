@@ -1,7 +1,3 @@
-/* 
- * To change this template, choose Tools | Templates
- * and open the template in the editor.
- */
 function inicia_cat_mantenimientoSectorDesague(){
     crearComponentesMSD_Cat();
     asignarEventosMSD_Cat();
@@ -10,12 +6,12 @@ function inicia_cat_mantenimientoSectorDesague(){
 
 function crearComponentesMSD_Cat(){
     $("#btnNuevoSectorMSD_Cat").button();
-    estilizaBoton("#btnNuevoSectorMSD_Cat", BTN.NUEVO);        
+    estilizaBoton("#btnNuevoSectorMSD_Cat", BTN.NUEVO);
 }
 
 function asignarEventosMSD_Cat(){
     $("#btnNuevoSectorMSD_Cat").click(function(){
-        cargaDinamicoComercial($("#idFlujoMSD_Cat").val(), "accionRegistrarSector", "#divPadreSectorMSD_Cat");                    
+        cargaDinamicoComercial($("#idFlujoMSD_Cat").val(), "accionRegistrarSector", "#divPadreSectorMSD_Cat");
     }); 
 }
 

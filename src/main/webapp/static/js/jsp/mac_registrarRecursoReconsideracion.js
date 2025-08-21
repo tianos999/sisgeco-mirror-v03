@@ -1,7 +1,3 @@
-/* 
- * To change this template, choose Tools | Templates
- * and open the template in the editor.
- */
 var listaPruebasRRR_Mac = "#listaPruebasRRR_Mac";
 var tablaRecibosRRR_Mac = "#listRecibosRRR_Mac";
 var esExtemporaneo = false;
@@ -88,24 +84,6 @@ function crearComponentesRRR_Mac(listas) {
         }
 
     });
-
-
-    /* YA NO SE LLENARA PROVINCIA DISTRITO PORQUE ES INNECESARIO
-     
-     verificarCambiosAC("#txtIdProvinciaRRR_Mac", ["#txtDescProvinciaRRR_Mac", "#txtIdDistritoRRR_Mac", "#txtDescDistritoRRR_Mac"]);
-     var dataAutoSeleccionaProvinciaDistrito = {
-     listaProvincias: listas.listaProvinciasGenCarg,
-     usuarioProvincia: listas.usuarioProvincia,
-     usuarioDistrito: listas.usuarioDistrito,
-     idCompProvincia: "#txtIdProvinciaRRR_Mac",
-     descCompProvincia: "#txtDescProvinciaRRR_Mac",
-     idCompDistrito: "#txtIdDistritoRRR_Mac",
-     descCompDistrito: "#txtDescDistritoRRR_Mac",
-     idCompSiguiente: "#txtNumReclamoRRR_Mac",
-     clickIguales: true
-     };
-     autoSeleccionaProvinciaDistrito(dataAutoSeleccionaProvinciaDistrito);
-     */
 }
 
 function llamarUsuarioRRR_Mac(tipoDoc, valor) {
@@ -151,7 +129,6 @@ function llenarDatosSolicitanteRRR(data) {
 
 function imprimirFormato8RRR_Mac(esExtemporaneo, boton) {
     var numRecurso = $("#lblRecReconRRR_Mac").html();
-    //var datosPorExtemporaneo=getDatosPorExtemporaneo();
     if (numRecurso.length > 0) {
         setMensaje("#mensajeRRR_Mac", "GENERANDO FORMATOS...", 1);
         $.download('generarReporteFormato8Sunass.htm', 'filename=reporte&format=pdf&numRecurso=' + numRecurso + '&esExtemporaneo=' + esExtemporaneo, boton, "mensajeRRR_Mac", "GENERANDO FORMATOS...", "FORMATOS GENERADOS CORRECTAMENTE");
@@ -162,7 +139,6 @@ function imprimirFormato8RRR_Mac(esExtemporaneo, boton) {
 }
 
 function getDatosPorExtemporaneo() {
-
     return {
         v_id_reclamo: $("#lblNumReclamoRRR_Mac").html(),
         v_num_inscripcion: $("#lblNumInscripcionRRR_Mac").val(),
@@ -172,8 +148,6 @@ function getDatosPorExtemporaneo() {
         v_desc_distrito: $("#txtDescDistritoRRR_Mac").val(),
         v_desc_fecha_reso: $("#lblFechaMaxNotificaRRR_Mac").val(),
         v_anio_reso: $("#txtDocSoliRRR_Mac").val()
-//        v_id_provincia: $("#txtIdProvinciaRRR_Mac").val(),
-//        v_id_distrito: $("#txtIdDistritoRRR_Mac").val()
     };
 }
 

@@ -1,9 +1,3 @@
-
-/* 
- * To change this template, choose Tools | Templates
- * and open the template in the editor.
- */
-
 function inicializar_sis_busquedaSeleccionReciboColateral(){
     crearComponentesBSRC_Sis();
     asignarEventosBSRC_Sis();
@@ -108,7 +102,6 @@ function cargarTablaSuministrosBSRC_Sis(datar){
                 $($("#txtHIdSigBSRC_Sis").val()).focus();
             }            
             $("#dialogo-seleccionReciboColateral").dialog("close");
-//            limpiarDatosBSRC_Sis();
         }
         
     });
@@ -229,8 +222,7 @@ function limpiarDatosBSRC_Sis(){
     $("#txtHIdInputSelBSRC_Sis").val("");
     $("#txtHIdBtnBSRC_Sis").val("");
     $("#txtHIdSigBSRC_Sis").val("");
-    $("#txtHIdUltimoCheckBSRC_Sis").val($("input[name=miRadiotipoBSRC_Sis]:checked").attr("id"));
-//    $("#listaRecibosColateralesBSRC_Sis").clearGridData();    
+    $("#txtHIdUltimoCheckBSRC_Sis").val($("input[name=miRadiotipoBSRC_Sis]:checked").attr("id"));   
 }
 
 function buscarReciboColateralBSRC_Sis(){

@@ -1,7 +1,3 @@
-/*
- * To change this template, choose Tools | Templates
- * and open the template in the editor.
- */
 package reclamos.dao;
 
 import org.hibernate.Session;
@@ -25,8 +21,6 @@ public interface ProblemaDaoLocal {
 	public void derivarProblema(Session s, TbSeguimientoProblema tbSeguimientoProblema);
 
 	public TbProblema buscarProblemaParaRegistrarReclamo(Session s, Long numProblema);
-
-//    public void darConformidadNotificarProblema(long numProblema, String dni, String nombre, Date fechaSolucionado, Date horaSolucionado, String observacion, int codAccion) throws Exception;
 
 	public void enviarEmailNotificacionAtencionProblema(Session s, TbProblema tbProblema,
 			TbProblemaSolicitante tbProblemaSolicitante, TbProblemaConformidadRealizada tbProblemaConformidadRealizada)

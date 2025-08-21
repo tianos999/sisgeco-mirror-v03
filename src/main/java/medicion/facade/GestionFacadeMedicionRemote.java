@@ -1,7 +1,3 @@
-/*
- * To change this template, choose Tools | Templates
- * and open the template in the editor.
- */
 package medicion.facade;
 
 import java.util.ArrayList;
@@ -158,7 +154,6 @@ public interface GestionFacadeMedicionRemote {
 
 	public Long getCantidadSuministrosConMedidor(int id_provincia, int id_distrito, int id_ciclo) throws Exception;
 
-//    public TO_CriticasLecturasMasivo procesarCriticasLecturasMasivo() throws Exception;
 	public List<TbRutaLectura> buscaRutasLecturaRutaIniRutaFinal(Integer idProvincia, Integer idDistrito,
 			Integer idCorrRutaIni, Integer idCorrRutaFin) throws Exception;
 

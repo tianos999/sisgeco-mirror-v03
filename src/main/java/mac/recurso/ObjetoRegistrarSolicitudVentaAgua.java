@@ -1,7 +1,3 @@
-/*
- * To change this template, choose Tools | Templates
- * and open the template in the editor.
- */
 package mac.recurso;
 
 import java.io.Serializable;
@@ -23,16 +19,15 @@ public class ObjetoRegistrarSolicitudVentaAgua implements Serializable {
 	private String idMotivoVentaT;
 	private String idTipoPagoT;
 	private String autorizadoPor;
-	private String idCompraAguaT; // servidor
+	private String idCompraAguaT;
 	private Long idCategoria;
 	private Long numInscripcion;
 	private int cantidad;
 	private boolean cliente;
-	private boolean recupero; // servidor
+	private boolean recupero;
 	private boolean valesIguales;
 	private int idTipoAgua;
 	private BigDecimal precio;
-//    private Date fechaVencimiento;
 	private TbSolicitudDatosComplementarios tbSolicitudDatosComplementariosSolicititante;
 	private TbSolicitudDatosComplementarios tbSolicitudDatosComplementariosPredio;
 	private TbSolicitudServicio tbSolicitudServicioGenerada;
@@ -41,14 +36,6 @@ public class ObjetoRegistrarSolicitudVentaAgua implements Serializable {
 	private Integer destinoNumVia;
 	private String destinoReferencia;
 	private String observacion;
-	/*
-	 * private String numCertificadoDesinfeccion; private Date
-	 * fechaEmisionCertificado; private Date fechaCaducidadCertificado; private
-	 * String numLicenciaChofer; private String nombresChofer; private String
-	 * apellidoMaternoChofer; private String apellidoPaternoChofer; private String
-	 * telefonoChofer; private String direccionChofer; private String
-	 * tarjetaPropiedadVehiculo; private String numAutorizacionSanitaria;
-	 */
 	private TO_CisternaPlacas toCisterna;
 	private TO_ChoferCisterna toChofer;
 
@@ -70,14 +57,6 @@ public class ObjetoRegistrarSolicitudVentaAgua implements Serializable {
 	public void setCliente(boolean cliente) {
 		this.cliente = cliente;
 	}
-
-//    public Date getFechaVencimiento() {
-//        return fechaVencimiento;
-//    }
-
-//    public void setFechaVencimiento(Date fechaVencimiento) {
-//        this.fechaVencimiento = fechaVencimiento;
-//    }
 
 	public Long getIdCategoria() {
 		return idCategoria;
@@ -224,67 +203,6 @@ public class ObjetoRegistrarSolicitudVentaAgua implements Serializable {
 	public void setDestinoReferencia(String destinoReferencia) {
 		this.destinoReferencia = destinoReferencia;
 	}
-
-	/*
-	 * public String getApellidoMaternoChofer() { return apellidoMaternoChofer; }
-	 * 
-	 * public void setApellidoMaternoChofer(String apellidoMaternoChofer) {
-	 * this.apellidoMaternoChofer = apellidoMaternoChofer; }
-	 * 
-	 * public String getApellidoPaternoChofer() { return apellidoPaternoChofer; }
-	 * 
-	 * public void setApellidoPaternoChofer(String apellidoPaternoChofer) {
-	 * this.apellidoPaternoChofer = apellidoPaternoChofer; }
-	 * 
-	 * public String getDireccionChofer() { return direccionChofer; }
-	 * 
-	 * public void setDireccionChofer(String direccionChofer) { this.direccionChofer
-	 * = direccionChofer; }
-	 * 
-	 * public Date getFechaCaducidadCertificado() { return
-	 * fechaCaducidadCertificado; }
-	 * 
-	 * public void setFechaCaducidadCertificado(Date fechaCaducidadCertificado) {
-	 * this.fechaCaducidadCertificado = fechaCaducidadCertificado; }
-	 * 
-	 * public Date getFechaEmisionCertificado() { return fechaEmisionCertificado; }
-	 * 
-	 * public void setFechaEmisionCertificado(Date fechaEmisionCertificado) {
-	 * this.fechaEmisionCertificado = fechaEmisionCertificado; }
-	 * 
-	 * public String getNombresChofer() { return nombresChofer; }
-	 * 
-	 * public void setNombresChofer(String nombresChofer) { this.nombresChofer =
-	 * nombresChofer; }
-	 * 
-	 * public String getNumAutorizacionSanitaria() { return
-	 * numAutorizacionSanitaria; }
-	 * 
-	 * public void setNumAutorizacionSanitaria(String numAutorizacionSanitaria) {
-	 * this.numAutorizacionSanitaria = numAutorizacionSanitaria; }
-	 * 
-	 * public String getNumCertificadoDesinfeccion() { return
-	 * numCertificadoDesinfeccion; }
-	 * 
-	 * public void setNumCertificadoDesinfeccion(String numCertificadoDesinfeccion)
-	 * { this.numCertificadoDesinfeccion = numCertificadoDesinfeccion; }
-	 * 
-	 * public String getNumLicenciaChofer() { return numLicenciaChofer; }
-	 * 
-	 * public void setNumLicenciaChofer(String numLicenciaChofer) {
-	 * this.numLicenciaChofer = numLicenciaChofer; }
-	 * 
-	 * public String getTarjetaPropiedadVehiculo() { return
-	 * tarjetaPropiedadVehiculo; }
-	 * 
-	 * public void setTarjetaPropiedadVehiculo(String tarjetaPropiedadVehiculo) {
-	 * this.tarjetaPropiedadVehiculo = tarjetaPropiedadVehiculo; }
-	 * 
-	 * public String getTelefonoChofer() { return telefonoChofer; }
-	 * 
-	 * public void setTelefonoChofer(String telefonoChofer) { this.telefonoChofer =
-	 * telefonoChofer; }
-	 */
 
 	public TO_CisternaPlacas getToCisterna() {
 		return toCisterna;

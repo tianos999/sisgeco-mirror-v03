@@ -1,7 +1,3 @@
-/*
- * To change this template, choose Tools | Templates
- * and open the template in the editor.
- */
 package reclamos.business;
 
 import java.math.BigInteger;
@@ -76,7 +72,6 @@ public interface ReclamosBusinessLocal {
 
 	public List<TbTipoReclamoProblema> getListaTipoReclamoComercialParticularNoRelativoFacturacion() throws Exception;
 
-//    public List<TbTipoReclamoProblema> getListaTipoReclamoOperacional() throws Exception;
 	public TbTipoReclamoProblema buscarTipoReclamoProblema(Long id) throws Exception;
 
 	public void guardarTipoReclamoProblema(TbTipoReclamoProblema reclamoProblema) throws Exception;

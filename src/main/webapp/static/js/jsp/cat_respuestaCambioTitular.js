@@ -1,8 +1,4 @@
-/* 
- * To change this template, choose Tools | Templates
- * and open the template in the editor.
- */
-function iniciar_cat_respuestaCambioTitular(){    
+function iniciar_cat_respuestaCambioTitular(){
     crearComponentesRCT_Cat();
     asignarEventosRCT_Cat();    
     iniciarVistaRCT_Cat();    

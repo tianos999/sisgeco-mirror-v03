@@ -1,8 +1,3 @@
-/* 
- * To change this template, choose Tools | Templates
- * and open the template in the editor.
- */
-
 function inicializar_rec_cierreCajaRecaudadorAutorizado(listaUsuarios, fechaActual){
     crearComponentesCCRA_Rec(listaUsuarios, fechaActual);
     asignarEventosCCRA_Rec();    

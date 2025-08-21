@@ -1,7 +1,3 @@
-/*
- * To change this template, choose Tools | Templates
- * and open the template in the editor.
- */
 package catastro.recurso;
 
 import comercial.entity.TbConexionAgua;
@@ -25,8 +21,6 @@ public class ObjetoRegistrarSuministro implements Serializable {
     private TbSuministroTitular listTbSuministroTitular;
     private List<TO_TableBeanBinding_UnidadUso> listaTO_TableBeanBinding_UnidadUso;
     private TbPredio tbPredio;
-    //private List<TO_TableBeanBinding_Cliente_UnidadUso> listTO_TableBeanBinding_Cliente_UnidadUso;
-    //private List<TbUnidadUso> listaUnidadesUso;
 
     public ObjetoRegistrarSuministro() {
     }

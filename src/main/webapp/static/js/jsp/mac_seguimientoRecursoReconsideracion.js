@@ -1,7 +1,3 @@
-/* 
- * To change this template, choose Tools | Templates
- * and open the template in the editor.
- */
 function inicializar_Mac_seguimientoRecursoReconsideracion(){
     $("#btnBusRecSRR_Mac").button();
 //    $("#btnRegresarMAS_Mac").button();  

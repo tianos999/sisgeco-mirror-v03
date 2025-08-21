@@ -1,9 +1,3 @@
-
-/* 
- * To change this template, choose Tools | Templates
- * and open the template in the editor.
- */
-
 function inicializar_sis_busquedaSeleccionReciboFacturacion(){
     crearComponentesBSRF_Sis();
     asignarEventosBSRF_Sis();
@@ -108,11 +102,10 @@ function cargarTablaRecibosFacturacionBSRF_Sis(datar){
                 $($("#txtHIdSigBSRF_Sis").val()).focus();
             }            
             $("#dialogo-seleccionReciboFacturacion").dialog("close");
-//            limpiarDatosBSRF_Sis();
         }
         
     });
-//    $.addBtnImprimir("#listaRecibosFacturacionBSRF_Sis");
+	
     $.addBtnAtras("#listaRecibosFacturacionBSRF_Sis",null,function(){atrasBSRF_Sis();});
     $("#id_tabla_ReciboFacturacionBSRF_Sis").hide(); //para ocultarlo al momento de cargar
 }

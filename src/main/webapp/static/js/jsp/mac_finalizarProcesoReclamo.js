@@ -1,8 +1,3 @@
-/* 
- * To change this template, choose Tools | Templates
- * and open the template in the editor.
- */
-
 function inicializar_mac_finalizarProcesoReclamo(){
     crearComponentesFPR_Mac();
     asignarEventosFPR_Mac();    

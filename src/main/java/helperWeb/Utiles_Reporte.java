@@ -1,8 +1,3 @@
-/*
- * To change this template, choose Tools | Templates
- * and open the template in the editor.
- */
-
 package helperWeb;
 
 import controlador.ControladorMAC;
@@ -36,106 +31,122 @@ import org.springframework.stereotype.Service;
  */
 @Service("utilesReporte")
 public class Utiles_Reporte {
-    
-    GestionDelegate gestionDelegateReporte;
-    @Autowired
-    ReporteBusinessLocal reporteBusinessLocal;
-    private static Logger verlog = LoggerFactory.getLogger(ControladorMAC.class);
 
-    public Utiles_Reporte() {
+  private static Logger verlog = LoggerFactory.getLogger(ControladorMAC.class);
+
+  @Autowired
+  GestionDelegate gestionDelegateReporte;
+  @Autowired
+  ReporteBusinessLocal reporteBusinessLocal;
+
+
+  public Utiles_Reporte() {}
+
+  public void generarReporte(String reporte, Map parametros) throws SQLException, JRException {
+    JasperViewer jv = null;
+
+    JasperPrint jp = null;
+    try {
+      jp = gestionDelegateReporte.generarReporte(reporte, parametros);
+      jv = new JasperViewer(jp, false);
+      jv.setExtendedState(javax.swing.JFrame.MAXIMIZED_BOTH);
+      jv.setVisible(true);
+    } catch (Exception ex) {
+
     }
+  }
 
-     public void generarReporte( String reporte, Map parametros ) throws SQLException, JRException{
-        JasperViewer jv = null;
+  public GestionDelegate getGestionDelegateReporte() {
+    return gestionDelegateReporte;
+  }
 
-        JasperPrint jp = null;
-        try {
-            jp = gestionDelegateReporte.generarReporte( reporte , parametros);
-            jv = new JasperViewer(jp, false);
-            jv.setExtendedState(javax.swing.JFrame.MAXIMIZED_BOTH);
-            jv.setVisible(true);
-        } catch (Exception ex) {
-            
-        } 
+  public void setGestionDelegateReporte(GestionDelegate gestionDelegateReporte) {
+    this.gestionDelegateReporte = gestionDelegateReporte;
+  }
+
+  public void generarReporteWeb(String tipo, Map<String, String> params,
+      List<JasperPrint> listaJasper, String nomReporte, HttpServletRequest req,
+      HttpServletResponse res, String fileName) throws ClassNotFoundException {
+    fileName = (fileName != null && !fileName.isEmpty()) ? fileName : "reporte";
+    if (tipo.trim().equalsIgnoreCase("pdf")) {
+      tipo = "application/pdf";
+    } else if (tipo.trim().equalsIgnoreCase("xls")) {
+      tipo = "application/vnd.ms-excel";
+    } else {
+      tipo = "text/html";
     }
+    try {
+      JRExporter exporter = null;
+      JRExporterParameter exporterParameter = null;
+      Object obj = null;
+      JasperPrint jasperPrint = null;
 
-    public GestionDelegate getGestionDelegateReporte() {
-        return gestionDelegateReporte;
-    }
-
-    public void setGestionDelegateReporte(GestionDelegate gestionDelegateReporte) {
-        this.gestionDelegateReporte = gestionDelegateReporte;
-    }
-    
-    public void generarReporteWeb(String tipo, Map<String, String> params, List<JasperPrint> listaJasper, String nomReporte, HttpServletRequest req, HttpServletResponse res, String fileName) throws ClassNotFoundException {        
-        fileName = (fileName != null && !fileName.isEmpty()) ? fileName : "reporte";
-        if (tipo.trim().equalsIgnoreCase("pdf")) {
-            tipo = "application/pdf";
-        } else if (tipo.trim().equalsIgnoreCase("xls")) {
-            tipo = "application/vnd.ms-excel";
-        } else {
-            tipo = "text/html";
+      // PARA REPPRTES DIFERRENTES QUE VAN DENTRO DE OTRO REPORTE QUE TAMBIEN PUEDE CONTENER OTRO
+      // REPORTES
+      if (params != null) {
+        Iterator it = params.entrySet().iterator();
+        List jasperPrintList = new ArrayList<JasperPrint>();
+        while (it.hasNext()) {
+          Map.Entry e = (Map.Entry) it.next();
+          if (e.getValue() instanceof HashMap) {
+            Map parAux = (HashMap) e.getValue();
+            JasperPrint jasperPrintAux =
+                reporteBusinessLocal.generarReporte(e.getKey().toString(), parAux);
+            jasperPrintList.add(jasperPrintAux);
+            System.out.println("==PK: " + e.getKey() + " / " + e.getValue());
+          }
         }
-        try {
-            JRExporter exporter = null;
-            JRExporterParameter exporterParameter = null;
-            Object obj = null;
-            JasperPrint jasperPrint = null;
-            
-            // PARA REPPRTES DIFERRENTES QUE VAN DENTRO DE OTRO REPORTE QUE TAMBIEN PUEDE CONTENER OTRO REPORTES
-            if(params!=null){
-                Iterator it = params.entrySet().iterator();
-                List jasperPrintList = new ArrayList<JasperPrint>();
-                while (it.hasNext()) {
-                    Map.Entry e = (Map.Entry) it.next();
-                    if (e.getValue() instanceof HashMap) {
-                        Map parAux = (HashMap) e.getValue();
-                        JasperPrint jasperPrintAux = reporteBusinessLocal.generarReporte(e.getKey().toString(), parAux);
-                        jasperPrintList.add(jasperPrintAux);
-                        System.out.println("==PK: " +e.getKey()  + " / " + e.getValue());                        
-                    }            
-                } 
-                jasperPrint = (nomReporte != null) ? reporteBusinessLocal.generarReporte(nomReporte, params) : null; // si nomReporte is null, el reporte sera fromado por reportes indepemdientes. Si no es null, ademas de reportes independientes  hay un reporte que contiene otros reportes.
-                boolean mayorAcero = jasperPrintList.size() > 0;  
-                exporterParameter = (mayorAcero) ? JRExporterParameter.JASPER_PRINT_LIST : JRExporterParameter.JASPER_PRINT;
-                obj = (mayorAcero) ? jasperPrintList : jasperPrint;
-                if (mayorAcero && jasperPrint!=null) jasperPrintList.add(0, jasperPrint); //         
-            }
-            if(listaJasper!=null){
-                obj = listaJasper;
-                exporterParameter = JRExporterParameter.JASPER_PRINT_LIST;
-            }
+        
+        // si nomReporte is null, el reporte sera fromado por reportes indepemdientes. Si no es null, 
+        // ademas de reportes independientes hay un reporte que contiene otros reportes.
+        jasperPrint = (nomReporte != null) ? reporteBusinessLocal.generarReporte(nomReporte, params) : null;
+        
+        boolean mayorAcero = jasperPrintList.size() > 0;
+        exporterParameter =
+            (mayorAcero) ? JRExporterParameter.JASPER_PRINT_LIST : JRExporterParameter.JASPER_PRINT;
+        obj = (mayorAcero) ? jasperPrintList : jasperPrint;
+        if (mayorAcero && jasperPrint != null)
+          jasperPrintList.add(0, jasperPrint); //
+      }
+      if (listaJasper != null) {
+        obj = listaJasper;
+        exporterParameter = JRExporterParameter.JASPER_PRINT_LIST;
+      }
 
-            HttpServletResponse response = res;
-            if (req.getQueryString().indexOf("&visorpdf") == -1) response.setHeader("Content-Disposition", "attachment; filename=\"" + fileName + ".pdf\";");
-            else response.setHeader("x-frame-options", "SAMEORIGIN");            
-            response.setContentType(tipo);
+      HttpServletResponse response = res;
+      if (req.getQueryString().indexOf("&visorpdf") == -1)
+        response.setHeader("Content-Disposition", "attachment; filename=\"" + fileName + ".pdf\";");
+      else
+        response.setHeader("x-frame-options", "SAMEORIGIN");
+      response.setContentType(tipo);
 
-            if ("application/pdf".equals(tipo)) {
-                exporter = new JRPdfExporter();
-                exporter.setParameter(exporterParameter, obj);
-                exporter.setParameter(JRExporterParameter.OUTPUT_STREAM, response.getOutputStream());
+      if ("application/pdf".equals(tipo)) {
+        exporter = new JRPdfExporter();
+        exporter.setParameter(exporterParameter, obj);
+        exporter.setParameter(JRExporterParameter.OUTPUT_STREAM, response.getOutputStream());
 
-            } else if ("text/html".equals(tipo)) {
-                exporter = new JRHtmlExporter();
-                exporter.setParameter(exporterParameter, obj);
-                exporter.setParameter(JRExporterParameter.OUTPUT_WRITER, response.getWriter());
-            } else if ("application/vnd.ms-excel".equals(tipo)) {
-                response.setHeader("Content-Disposition", "attachment; filename=\"" + fileName + ".xls\";");
-                response.setContentType(tipo);
-                exporter = new JRXlsExporter();
-                exporter.setParameter(exporterParameter, obj);
-                exporter.setParameter(JRExporterParameter.OUTPUT_STREAM, response.getOutputStream());
-                exporter.setParameter(JRXlsExporterParameter.IS_ONE_PAGE_PER_SHEET, Boolean.FALSE);
-                exporter.setParameter(JRXlsExporterParameter.IS_DETECT_CELL_TYPE, Boolean.TRUE);
-                exporter.setParameter(JRXlsExporterParameter.IS_WHITE_PAGE_BACKGROUND, Boolean.FALSE);
-                exporter.setParameter(JRXlsExporterParameter.IS_REMOVE_EMPTY_SPACE_BETWEEN_ROWS, Boolean.TRUE);
-            }
-            if (exporter != null) exporter.exportReport();            
+      } else if ("text/html".equals(tipo)) {
+        exporter = new JRHtmlExporter();
+        exporter.setParameter(exporterParameter, obj);
+        exporter.setParameter(JRExporterParameter.OUTPUT_WRITER, response.getWriter());
+      } else if ("application/vnd.ms-excel".equals(tipo)) {
+        response.setHeader("Content-Disposition", "attachment; filename=\"" + fileName + ".xls\";");
+        response.setContentType(tipo);
+        exporter = new JRXlsExporter();
+        exporter.setParameter(exporterParameter, obj);
+        exporter.setParameter(JRExporterParameter.OUTPUT_STREAM, response.getOutputStream());
+        exporter.setParameter(JRXlsExporterParameter.IS_ONE_PAGE_PER_SHEET, Boolean.FALSE);
+        exporter.setParameter(JRXlsExporterParameter.IS_DETECT_CELL_TYPE, Boolean.TRUE);
+        exporter.setParameter(JRXlsExporterParameter.IS_WHITE_PAGE_BACKGROUND, Boolean.FALSE);
+        exporter.setParameter(JRXlsExporterParameter.IS_REMOVE_EMPTY_SPACE_BETWEEN_ROWS,
+            Boolean.TRUE);
+      }
+      if (exporter != null)
+        exporter.exportReport();
 
-        } catch (Exception ex) {
-            verlog.warn(ex.toString(), ex);
-        }
+    } catch (Exception ex) {
+      verlog.warn(ex.toString(), ex);
     }
-    
+  }
+
 }

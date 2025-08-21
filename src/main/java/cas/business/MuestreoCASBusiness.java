@@ -1,7 +1,3 @@
-/*
- * To change this template, choose Tools | Templates
- * and open the template in the editor.
- */
 package cas.business;
 
 import comercial.dao.entity.TbFileExcelPadronMuestreoFacadeLocal;
@@ -43,6 +39,7 @@ public class MuestreoCASBusiness implements MuestreoCASBusinessLocal {
   public Long generarMuestreo(int idPeriodoAnio, int idPeriodoMes, int idProvincia, int idDistrito,
       int idCiclo, HashMap<Long, String> suministrosParaMuestreo, String tipoMuestreo)
       throws ExceptionComercial, Exception {
+    
     Session s = null;
     Long numMuestreoGenerado = null;
     TbMuestreo tbMuestreo = null;
@@ -52,6 +49,7 @@ public class MuestreoCASBusiness implements MuestreoCASBusinessLocal {
 
       Set<Entry<Long, String>> entrySet = suministrosParaMuestreo.entrySet();
       int numeroMuestra = entrySet.size();
+      
       if (numeroMuestra == 0) {
         throw new ExceptionComercial("NO HAY MUESTRA QUE PROCESAR");
       }

@@ -1,13 +1,8 @@
-/*
- * To change this template, choose Tools | Templates
- * and open the template in the editor.
- */
 package controlador;
 
 import catastro.delegate.DelegateCatastro;
 import comercial.entity.TbMedicionCodigos;
 import comercial.entity.TbOficioRpta;
-import comercial.entity.TbSuministro;
 import comercial.helper.Parametro;
 import exceptions.ExceptionComercial;
 import helper.Util_Request;

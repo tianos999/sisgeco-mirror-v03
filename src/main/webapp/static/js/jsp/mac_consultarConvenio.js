@@ -1,8 +1,3 @@
-/* 
- * To change this template, choose Tools | Templates
- * and open the template in the editor.
- */
-
 var tablaCCS_Mac = "#listCCS_Mac";
 function inicializar_mac_consultarConvenio(mostrarAnular) {
     crearComponentesCCS_Mac();
@@ -51,8 +46,6 @@ function asignarEventosCCS_Mac() {
         $("#dialog-CerrarCCS_Mac").dialog("open");
     });
 }
-
-
 
 function evaluarBusquedaConvenioCCS_Mac() {
     limpiarDatosCCS_Mac();

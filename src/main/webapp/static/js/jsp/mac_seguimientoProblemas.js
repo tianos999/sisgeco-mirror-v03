@@ -1,10 +1,5 @@
-/* 
- * To change this template, choose Tools | Templates
- * and open the template in the editor.
- */
 function inicializar_Mac_seguimientoProblema(){
     $("#btnBusRecSPR_Mac").button();
-//    $("#btnRegresarMAS_Mac").button();  
     saltoSiguiente("#txtCodRecSPR_Mac","#btnBusRecSPR_Mac",'num');
     buscaEscogeDocumento({
         input:"#txtCodRecSPR_Mac",

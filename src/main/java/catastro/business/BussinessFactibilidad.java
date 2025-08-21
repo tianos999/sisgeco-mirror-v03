@@ -390,10 +390,7 @@ public class BussinessFactibilidad implements BussinessFactibilidadLocal {
                     default:
                         throw new ExceptionAdministrarFactibilidad("EL RECIBO DE LA SOLICITUD NO HA SIDO CANCELADO ");
                 }
-//                if (obj.getEstado_pago_recibo() != Parametro.IdEstadoPagoSolicitudT_CANCELADA.getInt())// 2: cancelado
-//                {
-//                    throw new ExceptionAdministrarFactibilidad("EL RECIBO DE LA SOLICITUD NO HA SIDO CANCELADO ");
-//                }
+                
                 if (Parametro.IdEstadoAtencionSolicitudT_ESPERA_DOCUMENTOS.compare(obj.getEstadoAtencion())) throw new ExceptionAdministrarFactibilidad("LA SOLICITUD TIENE DOCUMENTOS FALTANTES");
                 if (Parametro.IdEstadoAtencionSolicitudT_ANULADO.compare(obj.getEstadoAtencion())) throw new ExceptionAdministrarFactibilidad("LA SOLICITUD SE ENCUENTRA ANULADA");                
                 TbSeguimientoSolicitudServicio tbSeguimientoSolicitudServicio = administrarSolicitudesDAOLocal.buscarUltimoSeguimientoSolicitudServicio(s, num_solicitud);
@@ -489,20 +486,13 @@ public class BussinessFactibilidad implements BussinessFactibilidadLocal {
             to.setRazonNegativa(tbFactibilidad.getRazonFactibilidadNegativaAgua());
             to.setObservacion(tbFactibilidad.getObsFactibilidad());
             to.setFlagServidumbre((tbFactibilidad.getFlagServidumbre()==null)?false:tbFactibilidad.getFlagServidumbre());
-//            to.setFlagAmpliacionInfraestructura((tbFactibilidad.getFlagAmpliacionInfraestructura()==null)?false:tbFactibilidad.getFlagAmpliacionInfraestructura());
-//            to.setFlagAmpliacionAgua((tbFactibilidad.getFlagAmpliacionAgua()==null)?false:tbFactibilidad.getFlagAmpliacionAgua());
-//            to.setMontoAmpliacionAgua(tbFactibilidad.getMontoAmpliacionAgua());
-//            to.setFlagAmpliacionDesague((tbFactibilidad.getFlagAmpliacionDesague()==null)?false:tbFactibilidad.getFlagAmpliacionDesague());
-//            to.setMontoAmpliacionDesague(tbFactibilidad.getMontoAmpliacionDesague());
-            //to.setF
             to.setHorasSupervicionObra(tbFactibilidad.getHorasSupervisionObra());
-//            to.setHorasRevisionProyecto(tbFactibilidad.getHorasRevisionProyecto());
-            
             to.setFlagSupervisionObra((tbFactibilidad.getFlagSupervisionObra()==null)?false:tbFactibilidad.getFlagSupervisionObra());
             to.setFlagRevisionProyecto((tbFactibilidad.getFlagRevisionProyecto()==null)?false:tbFactibilidad.getFlagRevisionProyecto());
             int generaPresupuesto = 1;
             String motivoNoGeneraPresupuestoAgua = "";
             String motivoNoGeneraPresupuestoDesague = "";
+            
             if (tbFactibilidad.getTipoFactibilidad() == 0) {
                 generaPresupuesto = 0;
                 motivoNoGeneraPresupuestoAgua = "NO SE PUEDE GENERAR PRESUPUESTO DE CONEXION DE AGUA PORQUE EL SERVICIO SOLICITADO ES CERTIFICADO";

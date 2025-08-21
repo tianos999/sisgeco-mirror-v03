@@ -1,7 +1,3 @@
-/* 
- * To change this template, choose Tools | Templates
- * and open the template in the editor.
- */
 var flagFacturacionAAF_Cob = false;
 var tipoSuministroAAF_Cob;
 var UNIFAMILIAR = 1;

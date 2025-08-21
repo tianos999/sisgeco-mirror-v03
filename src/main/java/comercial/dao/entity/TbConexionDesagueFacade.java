@@ -1,8 +1,3 @@
-/*
- * To change this template, choose Tools | Templates
- * and open the template in the editor.
- */
-
 package comercial.dao.entity;
 
 import java.util.List;
@@ -24,7 +19,6 @@ public class TbConexionDesagueFacade extends AbstractFacade<TbConexionDesague> i
 
 	@Override
 	public List<TbConexionDesague> findRange(int[] range) {
-		// TODO Auto-generated method stub
 		return null;
 	}
  

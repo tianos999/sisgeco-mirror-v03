@@ -1,9 +1,3 @@
-/* 
- * To change this template, choose Tools | Templates
- * and open the template in the editor.
- */
-
-
 function inicializa_mac_registrarArticulosSolicitudQueja() {
     $("#btnGuardarSolictudApelacion").button();
     $("#btnRegresarSolictudApelacion").button();

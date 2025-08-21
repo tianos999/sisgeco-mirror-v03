@@ -1,8 +1,3 @@
-/* 
- * To change this template, choose Tools | Templates
- * and open the template in the editor.
- */
-
 var tablaRecibosAPJ_Cob = "#listaRecibosAPJ_Cob";
 var tablaProcesosAPJ_Cob = "#listaProcesosAPJ_Cob";
 var tablaSeguimientoProcesosAPJ_Cob="#listaSeguimientoProcesosAPJ_Cob";

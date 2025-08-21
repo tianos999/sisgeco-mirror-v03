@@ -1,8 +1,3 @@
-/*
- * To change this template, choose Tools | Templates
- * and open the template in the editor.
- */
-
 package helper;
 
 import java.util.ArrayList;
@@ -23,10 +18,6 @@ import pojo.entity.TableBeanBinding_Precinto;
 import pojo.entity.TableBeanBinding_PruebaCMedidor;
 import pojo.entity.TableBeanBinding_TablaTipo;
 
-/**
- *
- *
- */
 public class Utiles_BeanBinding {
 
     public static List<TableBeanBinding_BuscarMedidor> convertirToTableBeanBindingListaBuscarMedidor(List datos){

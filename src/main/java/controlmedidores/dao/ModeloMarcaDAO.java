@@ -1,8 +1,3 @@
-/*
- * To change this template, choose Tools | Templates
- * and open the template in the editor.
- */
-
 package controlmedidores.dao;
 
 import comercial.dao.entity.TbModeloMarcaFacadeLocal;
@@ -16,20 +11,21 @@ import org.springframework.stereotype.Repository;
  * @author Propietario
  */
 @Repository
-public class ModeloMarcaDAO implements ModeloMarcaDAOLocal{
-    @Override
-    public List<TbModeloMarca> buscarModeloMarcaAll(Session s)throws Exception {        
-        return tbModeloMarcaFacadeLocal.findAll(s);
-    }
+public class ModeloMarcaDAO implements ModeloMarcaDAOLocal {
 
-    public TbModeloMarcaFacadeLocal getTbModeloMarcaFacadeLocal() {
-        return tbModeloMarcaFacadeLocal;
-    }
+  TbModeloMarcaFacadeLocal tbModeloMarcaFacadeLocal;
 
-    public void setTbModeloMarcaFacadeLocal(TbModeloMarcaFacadeLocal tbModeloMarcaFacadeLocal) {
-        this.tbModeloMarcaFacadeLocal = tbModeloMarcaFacadeLocal;
-    }
+  @Override
+  public List<TbModeloMarca> buscarModeloMarcaAll(Session s) throws Exception {
+    return tbModeloMarcaFacadeLocal.findAll(s);
+  }
 
-    TbModeloMarcaFacadeLocal tbModeloMarcaFacadeLocal;
+  public TbModeloMarcaFacadeLocal getTbModeloMarcaFacadeLocal() {
+    return tbModeloMarcaFacadeLocal;
+  }
+
+  public void setTbModeloMarcaFacadeLocal(TbModeloMarcaFacadeLocal tbModeloMarcaFacadeLocal) {
+    this.tbModeloMarcaFacadeLocal = tbModeloMarcaFacadeLocal;
+  }
 
 }

@@ -34,7 +34,7 @@ public class WebAppInitializer implements WebApplicationInitializer {
 			HibernateConfig.class, 
 			SecurityConfig.class,
 			WebFlowConfig.class,
-            ManualDAOConfig.class
+			ManualDAOConfig.class
 		);
 		
 		rootContext.scan(

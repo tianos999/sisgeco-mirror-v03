@@ -1,7 +1,3 @@
-/*
- * To change this template, choose Tools | Templates
- * and open the template in the editor.
- */
 package medicion.facade;
 
 import java.util.ArrayList;
@@ -12,7 +8,6 @@ import java.util.Map;
 
 import org.hibernate.HibernateException;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.stereotype.Repository;
 import org.springframework.stereotype.Service;
 
 import comercial.entity.TbCicloMedicion;
@@ -298,8 +293,7 @@ public class GestionFacadeMedicion implements GestionFacadeMedicionRemote {
 			List<me_TableBeanBindingFileExcelAvanceLecturas> avanceLecturas) throws ExceptionAdministrarPadronLecturas {
 		return this.administrarPadronLecturasBusinessLocal.obtenerAvanceLecturaRechazados(avanceLecturas);
 	}
-
-	// -----------------------------------------------------------------------------------------------------
+	
 	public AdministrarPadronLecturasBusinessLocal getAdministrarPadronLecturasBusinessLocal() {
 		return administrarPadronLecturasBusinessLocal;
 	}
@@ -329,12 +323,6 @@ public class GestionFacadeMedicion implements GestionFacadeMedicionRemote {
 				id_ciclo);
 	}
 
-//    @Override
-//    public TO_CriticasLecturasMasivo procesarCriticasLecturasMasivo() throws Exception {
-//        TO_CriticasLecturasMasivo procesarCriticasLecturasMasivo = null;
-//        procesarCriticasLecturasMasivo = administrarPadronLecturasBusinessLocal.procesarCriticasLecturasMasivo();
-//        return procesarCriticasLecturasMasivo;
-//    }
 	@Override
 	public List<TbRutaLectura> buscaRutasLecturaRutaIniRutaFinal(Integer idProvincia, Integer idDistrito,
 			Integer idCorrRutaIni, Integer idCorrRutaFin) throws Exception {

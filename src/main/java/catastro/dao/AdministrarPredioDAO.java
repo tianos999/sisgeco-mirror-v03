@@ -1029,7 +1029,6 @@ public class AdministrarPredioDAO implements AdministrarPredioDAOLocal {
     comportamientoComercial.setTbSuministro(tbSuministro);
     s.persist(comportamientoComercial);
   }
-  // ------------------------------------------------------------------
 
   public TbDireccionFacadeLocal getTbDireccionFacadeLocal() {
     return tbDireccionFacadeLocal;
