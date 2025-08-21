@@ -3,6 +3,7 @@ package mac.business;
 import java.util.ArrayList;
 import java.util.List;
 
+import org.hibernate.HibernateException;
 import org.hibernate.Session;
 import org.hibernate.Transaction;
 import org.hibernate.query.Query;
@@ -274,28 +275,44 @@ public class BusinessAdministrarTablas implements BusinessAdministrarTablasLocal
 
 	}
 
-	@Override
-	public void guardarTbPozo(TbPozo pozo) {
-		Session s = null;
-		try {
-			s = Sesion.getSesionComercial();
-			s.saveOrUpdate(pozo);
-			s.flush();
-		} finally {
-			Sesion.cerrarSession(s);
-		}
-	}
+    @Override
+    public void guardarTbPozo(TbPozo pozo) {
+        Session s = null;
+        Transaction tx = null;
+        try {
+            s = Sesion.getSesionComercial();
+            tx = s.beginTransaction();
+            s.merge(pozo);
+            s.flush();
+            tx.commit();
+        } catch (HibernateException e) {
+            if (tx != null) tx.rollback();
+        } finally {
+            if (s != null && s.isOpen()) {
+                Sesion.cerrarSession(s);
+            }
+        }
+    }
 
-	@Override
+    @Override
 	public TbPozo buscarTbPozo(Long idPozo) {
 		Session s = null;
 		TbPozo pozo1 = null;
+        Transaction tx = null;
 		try {
 			s = Sesion.getSesionComercial();
-			pozo1 = (TbPozo) s.get(TbPozo.class, idPozo);
-		} finally {
-			Sesion.cerrarSession(s);
-		}
+            tx = Ses.beginTransaction(s);
+			pozo1 = s.get(TbPozo.class, idPozo);
+            tx.commit();
+		} catch (HibernateException e) {
+            if (tx != null) {
+                tx.rollback();
+            }
+        } finally {
+            if (s != null && s.isOpen()) {
+                Sesion.cerrarSession(s);
+            }
+        }
 		return pozo1;
 	}
 
@@ -930,15 +947,20 @@ public class BusinessAdministrarTablas implements BusinessAdministrarTablasLocal
 	public void guardarActualizarTbProblemaResponsable(TbProblemaResponsable responsable, Boolean isUpdate)
 			throws Exception {
 		Session s = null;
+        Transaction tx = null;
 		try {
 			s = Sesion.getSesionComercial();
+            tx = s.beginTransaction();
 			if (isUpdate) {
 				s.merge(responsable);
 			} else {
 				s.persist(responsable);
 			}
 			s.flush();
-		} finally {
+            tx.commit();
+		}  catch (HibernateException e) {
+            if (tx != null) tx.rollback();
+        } finally {
 			Sesion.cerrarSession(s);
 		}
 	}
@@ -952,8 +974,7 @@ public class BusinessAdministrarTablas implements BusinessAdministrarTablasLocal
 			s = Sesion.getSesionComercial();
 			
 			String sql = """
-			  select * from sp_mac_gettasasmunicipales(
-			  :idProvincia,:idDistrito)""";
+			  select * from sp_mac_gettasasmunicipales(:idProvincia,:idDistrito)""";
 			
 			Query<mac_TableBeanBinding_TasasMunicipales> q = s
 					.createNativeQuery(sql, mac_TableBeanBinding_TasasMunicipales.class)
@@ -995,22 +1016,28 @@ public class BusinessAdministrarTablas implements BusinessAdministrarTablasLocal
 		return tbTasaMunicipal;
 	}
 
+
 	@Override
 	public TbTasaMunicipal guardarTasaMunicipal(TbTasaMunicipal tbTasaMunicipal,
 			TbTasaMunicipalHistorico tbTasaMunicipalHistorico) throws Exception {
 		Session s = null;
+        Transaction tx = null;
 		try {
 			s = Sesion.getSesionComercial();
+            tx = Ses.beginTransaction(s);
 			s.merge(tbTasaMunicipal);
 			s.flush();
 			if (tbTasaMunicipalHistorico != null) {
 				s.merge(tbTasaMunicipalHistorico);
 				s.flush();
 			}
-		} catch (Exception e) {
-			throw e;
+            tx.commit();
+		} catch (HibernateException e) {
+            if (tx != null) tx.rollback();
 		} finally {
-			Sesion.cerrarSession(s);
+            if (s != null && s.isOpen()) {
+                     Sesion.cerrarSession(s);
+            }
 		}
 		return tbTasaMunicipal;
 	}

@@ -119,6 +119,7 @@ public class AdministrarPadronLecturasDAO implements AdministrarPadronLecturasDA
   @Autowired
   @Qualifier("comercialDs")
   private DataSource dsComercial;
+
   private DataSourceTransactionManager traComercial;
   @Autowired
   private TbSecuenciaLecturaFacadeLocal tbSecuenciaLecturaFacadeLocal;

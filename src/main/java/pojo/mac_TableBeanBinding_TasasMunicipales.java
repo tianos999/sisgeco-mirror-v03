@@ -30,7 +30,38 @@ public class mac_TableBeanBinding_TasasMunicipales implements Serializable {
 
   public mac_TableBeanBinding_TasasMunicipales() {}
 
-  public BigInteger getIdCorrTasaMunicipal() {
+    public mac_TableBeanBinding_TasasMunicipales(
+            Long idCorrTasaMunicipal,
+            Integer idProvincia,
+            String descProvincia,
+            Integer idDistrito,
+            String descDistrito,
+            String descripcion,
+            BigDecimal precio,
+            String habilitado,
+            String idUsuarioRegistro,
+            String fechaRegistro,
+            String idUsuarioBaja,
+            String fechaBaja,
+            String motivoBaja
+    ) {
+        this.idCorrTasaMunicipal = idCorrTasaMunicipal != null ? BigInteger.valueOf(idCorrTasaMunicipal) : null;
+        this.idProvincia = idProvincia;
+        this.descProvincia = descProvincia;
+        this.idDistrito = idDistrito;
+        this.descDistrito = descDistrito;
+        this.descripcion = descripcion;
+        this.precio = precio;
+        this.habilitado = habilitado;
+        this.idUsuarioRegistro = idUsuarioRegistro;
+        this.fechaRegistro = fechaRegistro;
+        this.idUsuarioBaja = idUsuarioBaja;
+        this.fechaBaja = fechaBaja;
+        this.motivoBaja = motivoBaja;
+    }
+
+
+    public BigInteger getIdCorrTasaMunicipal() {
     return idCorrTasaMunicipal;
   }
 

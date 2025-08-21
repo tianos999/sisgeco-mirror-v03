@@ -2223,10 +2223,13 @@ public class ConsultaMACBusiness implements ConsultaMACBusinessLocal {
     try {
       s = Sesion.getSesionComercial();
 
-      tbReclamoMedioProbatorio = s.createNativeQuery(
-          "SELECT * FROM tb_reclamo_medio_probatorio WHERE id_medio_probatorio = :idMedioProbatorio",
-          TbReclamoMedioProbatorio.class).addEntity(TbReclamoMedioProbatorio.class)
-          .setParameter("idMedioProbatorio", idMedioProbatorio.intValue()).getSingleResult();
+      List<TbReclamoMedioProbatorio> resultants = s.createNativeQuery(
+              "SELECT * FROM tb_reclamo_medio_probatorio WHERE id_medio_probatorio = :idMedioProbatorio",
+                      TbReclamoMedioProbatorio.class
+              ).setParameter("idMedioProbatorio", idMedioProbatorio.intValue())
+              .getResultList();
+
+      tbReclamoMedioProbatorio = resultants.isEmpty() ? null : resultants.getFirst();
 
     } catch (Exception e) {
       throw e;
@@ -2236,36 +2239,47 @@ public class ConsultaMACBusiness implements ConsultaMACBusinessLocal {
     return tbReclamoMedioProbatorio;
   }
 
-  @Override
-  public TbReclamoMedioProbatorio guardarTbReclamoMedioProbatorio(
-      TbReclamoMedioProbatorio tbReclamoMedioProbatorio) throws Exception {
-    Session s = null;
-    try {
-      s = Sesion.getSesionComercial();
-      s.persist(tbReclamoMedioProbatorio);
-      s.flush();
-    } catch (Exception e) {
-      throw e;
-    } finally {
-      Sesion.cerrarSession(s);
+    @Override
+    public TbReclamoMedioProbatorio guardarTbReclamoMedioProbatorio(
+            TbReclamoMedioProbatorio tbReclamoMedioProbatorio) throws Exception {
+        Session s = null;
+        Transaction tx = null;
+        try {
+            s = Sesion.getSesionComercial();
+            tx = Ses.beginTransaction(s);
+            s.persist(tbReclamoMedioProbatorio);
+            s.flush();
+            tx.commit();
+        } catch (Exception e) {
+            if (tx != null) tx.rollback();
+            throw e;
+        } finally {
+            if (s != null && s.isOpen()) {
+                Sesion.cerrarSession(s);
+            }
+        }
+        return tbReclamoMedioProbatorio;
     }
-    return tbReclamoMedioProbatorio;
-  }
 
   @Override
   public TbReclamoMedioProbatorio actualizarTbReclamoMedioProbatorio(
       TbReclamoMedioProbatorio tbReclamoMedioProbatorio) throws Exception {
-    Session s = null;
-    try {
-      s = Sesion.getSesionComercial();
-      s.merge(tbReclamoMedioProbatorio);
-      s.flush();
-    } catch (Exception e) {
-      throw e;
-    } finally {
-      Sesion.cerrarSession(s);
-    }
-    return tbReclamoMedioProbatorio;
+        Session s = null;
+        Transaction tx = null;
+        try {
+          s = Sesion.getSesionComercial();
+          tx = Ses.beginTransaction(s);
+          s.merge(tbReclamoMedioProbatorio);
+          s.flush();
+        } catch (Exception e) {
+            if (tx != null) tx.rollback();
+            throw e;
+        } finally {
+            if (s != null && s.isOpen()) {
+                Sesion.cerrarSession(s);
+            }
+        }
+        return tbReclamoMedioProbatorio;
   }
 
   @Override

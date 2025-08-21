@@ -5,8 +5,10 @@ import java.util.List;
 import javax.sql.DataSource;
 
 import org.hibernate.Session;
+import org.hibernate.Transaction;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.jdbc.datasource.DataSourceTransactionManager;
 import org.springframework.stereotype.Repository;
 
@@ -21,6 +23,8 @@ public class AdministrarTablasDAO implements AdministrarTablasDAOLocal {
   private Session sesion;
   private DataSourceTransactionManager traComercial;
   private DataSource dsComercial;
+
+  @Autowired
   private TbServicioFacadeLocal tbServicioFacadeLocal;
 
   @Override
@@ -47,8 +51,7 @@ public class AdministrarTablasDAO implements AdministrarTablasDAOLocal {
   public List<TbServicio> buscarTodosServicios(Session s) {
     return tbServicioFacadeLocal.findAll(s);
   }
-
-  // **************************************************************************
+  
   public void setSesion(Session sesion) {
     this.sesion = sesion;
   }

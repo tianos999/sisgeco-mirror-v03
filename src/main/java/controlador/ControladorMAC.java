@@ -11271,6 +11271,7 @@ public class ControladorMAC {
         tbReclamoMedioProbatorio = delegateMAC.buscarTbReclamoMedioProbatorio(idMedioProbatorio);
         if (tbReclamoMedioProbatorio == null) {
           tbReclamoMedioProbatorio = new TbReclamoMedioProbatorio();
+          tbReclamoMedioProbatorio.setIdMedioProbatorio(null);
           tbReclamoMedioProbatorio.setDescripcionMedioProbatorio(descripcionMedio);
           tbReclamoMedioProbatorio.setResponsableEmision(responsableMedio);
           tbReclamoMedioProbatorio.setFechaRegistro(fecha_actual.getDate());

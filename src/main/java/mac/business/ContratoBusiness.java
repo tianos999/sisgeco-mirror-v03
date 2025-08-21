@@ -959,17 +959,26 @@ public class ContratoBusiness implements ContratoBusinessLocal {
 		this.servicioDescObjetoTipo = servicioDescObjetoTipo;
 	}
 
-	AdministrarContratoDAOLocal administrarContratoDAOLocal;
+    @Autowired
+	private AdministrarContratoDAOLocal administrarContratoDAOLocal;
+
 	AdministrarFactibilidadDAOLocal administrarFactibilidadDAOLocal;
+
+    @Autowired
 	private AdministrarSolicitudesDAOLocal administrarSolicitudesDAOLocal;
+
 	private ConsultaMACDAOLocal consultaMACDAOLocal;
 	private ServicioDescObjetoTipo servicioDescObjetoTipo;
+
 	@Autowired
 	private ServicioParametros servicioParametros;
+
 	@Autowired
 	private ServicioUsuario servicioUsuario;
+
 	@Autowired
 	private ConvenioBusinessLocal convenioBusinessLocal;
+
 	@Autowired
 	private AdministrarReciboDAOLocal administrarReciboDAOLocal;
 }
