@@ -190,7 +190,7 @@ public class AdministrarReciboBusiness implements AdministrarReciboBusinessLocal
   private DataSourceTransactionManager traComercialProceso;
   private DataSource dataSourceProceso;
   private AdministrarAlertasDAO administrarAlertasDAO;
-  private String dir_recibo;
+  private String dir_recibo = "C:/xsd/";
 
   @Autowired
   private AdministrarReciboDAOLocal administrarReciboDAOLocal;
@@ -2927,10 +2927,14 @@ public class AdministrarReciboBusiness implements AdministrarReciboBusinessLocal
     Session s = null;
     try {
       s = Sesion.getSesionComercial();
-      tbReciboFacturacion = s
-          .createNamedQuery("TbReciboFacturacion.findByNumInscripcionPeriodo", TbReciboFacturacion.class)
-          .setParameter("numInscripcion", num_inscripcion).setParameter("anioFacturacion", anio)
-          .setParameter("mesFacturacion", mes).uniqueResult();
+      
+    //tbReciboFacturacion = tbReciboFacturacionDbUtil.getTbReciboFacturacion(num_inscripcion, anio, mes);
+		
+	  tbReciboFacturacion = s
+	  .createNamedQuery("TbReciboFacturacion.findByNumInscripcionPeriodo",
+	  TbReciboFacturacion.class) .setParameter("numInscripcion", num_inscripcion)
+	  .setParameter("anioFacturacion", anio) .setParameter("mesFacturacion", mes)
+	  .uniqueResult();
     } catch (Exception e) {
       throw e;
     } finally {
@@ -4423,15 +4427,21 @@ public class AdministrarReciboBusiness implements AdministrarReciboBusinessLocal
   public void registrarTbImpresionDuplicadoRecibo(
       TbImpresionDuplicadosRecibos tbImpresionDuplicadosRecibos) throws Exception {
     Session s = null;
+    Transaction tx = null;
     try {
       if (tbImpresionDuplicadosRecibos != null) {
         s = Sesion.getSesionComercial();
+        tx = s.beginTransaction();
         Date now = Calendar.getInstance().getTime();
         tbImpresionDuplicadosRecibos.setFechaImpresion(now);
         s.persist(tbImpresionDuplicadosRecibos);
         s.flush();
+        tx.commit();
       }
-    } finally {
+    }  catch (Exception e) {
+        if (tx != null) tx.rollback();
+        throw e;
+      }finally {
       Sesion.cerrarSession(s);
     }
   }

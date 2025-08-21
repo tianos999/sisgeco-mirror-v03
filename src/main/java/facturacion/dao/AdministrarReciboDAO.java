@@ -33,6 +33,7 @@ import java.util.ArrayList;
 import java.util.Calendar;
 import java.util.Collection;
 import java.util.Date;
+import java.util.LinkedList;
 import java.util.List;
 import javax.sql.DataSource;
 import mac.dao.AdministrarSolicitudesDAOLocal;
@@ -1590,13 +1591,19 @@ public class AdministrarReciboDAO implements AdministrarReciboDAOLocal {
   @Override
   public List<fac_TableBeanBinding_Baja_Recibo_Facturacion_Cargos> BajarReciboFacturacionCargosPeriodoSuministrosPaginado(
       Session s, int anio, int mes, String suministros, long offset, int limit) {
-    return s
-        .createNamedQuery(
-            "fac_TableBeanBinding_Baja_Recibo_Facturacion_Cargos.bajarCargosPeriodoSuministro",
-            fac_TableBeanBinding_Baja_Recibo_Facturacion_Cargos.class)
-        .setParameter("anio", anio).setParameter("mes", mes)
-        .setParameter("suministros", suministros).setParameter("offset", offset)
-        .setParameter("", limit).list();
+	  List<fac_TableBeanBinding_Baja_Recibo_Facturacion_Cargos> facReciboCargos = new LinkedList<fac_TableBeanBinding_Baja_Recibo_Facturacion_Cargos>();
+	try {
+		facReciboCargos = s
+		        .createNamedQuery(
+		            "fac_TableBeanBinding_Baja_Recibo_Facturacion_Cargos.bajarCargosPeriodoSuministro",
+		            fac_TableBeanBinding_Baja_Recibo_Facturacion_Cargos.class)
+		        .setParameter("anio", anio).setParameter("mes", mes)
+		        .setParameter("suministros", suministros).setParameter("offset", offset)
+		        .setParameter("limit", limit).list();	
+    }catch(Exception e) {
+    	e.printStackTrace();
+    }
+	return facReciboCargos;
   }
 
   @Override
