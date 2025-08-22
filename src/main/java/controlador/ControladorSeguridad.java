@@ -51,7 +51,6 @@ public class ControladorSeguridad {
 
   @Value("${entorno}")
   private String entorno;
-  
 
   public String logeoUsuario_AplicacionDiferenteSISGECO(ModelMap modelo, HttpServletRequest req) {
     TO_UserSistema tO_UserSistema = null;
@@ -196,12 +195,12 @@ public class ControladorSeguridad {
         tcc.setToken(ta);
         tcc.setFechaSolictudCambio(new Date());
         tcc.setFechaExpiracionSolicitudCambio(new Date());// Vencera el mismo dia
-        // usuario.setContrasena(Funciones.convierteToMD5(nc));
+        
         boolean ok = gestionDelegate.registrarCambioContrasenia(tcc, usuario);
         if (ok) {
           StringBuilder mensajeMail = new StringBuilder();
           String retcar = "\n";
-          mensajeMail.append("Sistema Comercial EPS SEDACUSCO S.A.).append(retcar).append(retcar);
+          mensajeMail.append("Sistema Comercial EPS SEDACUSCO S.A.").append(retcar).append(retcar);
           mensajeMail.append("Se ha solicitado el cambio de Contraseña").append(retcar);
           mensajeMail.append("Nombre Usuario: ").append(usuario.getNombreCalculado())
               .append(retcar);

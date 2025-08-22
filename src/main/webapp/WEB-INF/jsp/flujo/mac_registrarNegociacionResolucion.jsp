@@ -27,7 +27,7 @@
             </td>
             <td align="center">
                 <table>
-                    <tr><td><strong>RESOLUCION DE LA ZONAL ${usuarioDescProvincia} N&deg; EPS-GRAU S.A.</strong></td></tr>
+                    <tr><td><strong>RESOLUCION DE LA ZONAL ${usuarioDescProvincia} N&deg; EPS-SEDACUSCO S.A.</strong></td></tr>
                 <tr><td><hr/></td></tr>
                 <tr><td>${usuarioDescDistrito}, ${fechaActual.getFechaDescrita()}</td></tr>
                 

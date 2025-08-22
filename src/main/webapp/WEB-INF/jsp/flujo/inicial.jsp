@@ -8,7 +8,7 @@
 <!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
 <html>
 	<head>
-		<title>.::Sistema Comercial EPS-GRAU::.</title>
+		<title>.::Sistema Comercial EPS-SEDACUSCO::.</title>
 		<%@include file="param.jsp" %>
 		<script src="resources/js/jquery-1.5.min.js?1.0.9" type="text/javascript"></script>
 		<script src="resources/js/jquery-ui-1.8.20.min.js?1.0.9" type="text/javascript" ></script>
