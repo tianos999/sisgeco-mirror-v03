@@ -335,7 +335,7 @@ public class BusinessBeanBindingRecaudacion implements BusinessBeanBindingRecaud
 	public List<TbReciboFacturacion> buscarRecibos_del_Suministros(Long num_inscripcion) throws Exception {
 		Session s = null;
 		List<TbReciboFacturacion> lista = null;
-		// TableBeanBinding_SuministroReciboFacturacion tbbsrf = null;
+		
 		try {
 			s = Sesion.getSesionComercial();
 			lista = beanBindingRecaudacionDAOLocal.buscarRecibos_del_Suministros(s, num_inscripcion);
@@ -448,7 +448,7 @@ public class BusinessBeanBindingRecaudacion implements BusinessBeanBindingRecaud
 	public List<TbRecaudador> buscarRecaudadores_x_Oficina(Long id_oficina) throws Exception {
 		Session s = null;
 		List<TbRecaudador> lista = null;
-		// TableBeanBinding_SuministroReciboFacturacion tbbsrf = null;
+		
 		try {
 			s = Sesion.getSesionComercial();
 			lista = buscarRecaudadoresPorOficina(s, id_oficina);
@@ -587,10 +587,8 @@ public class BusinessBeanBindingRecaudacion implements BusinessBeanBindingRecaud
 	}
 
 	private List<TbRecaudador> buscarRecaudadoresPorOficina(Session s, long idOficina) {
-		List<TbRecaudador> lista = null;
-		lista = s.createNativeQuery("from TbRecaudador as o where o.tbRecaudadorPK.idCorrOficinaRecaudacion=:idOficina",
+	  return s.createQuery("from TbRecaudador as o where o.tbRecaudadorPK.idCorrOficinaRecaudacion=:idOficina",
 				TbRecaudador.class).setParameter("idOficina", idOficina).getResultList();
-		return lista;
 	}
 
 	@Override

@@ -29,26 +29,25 @@ public class TbCierreDiarioOficinaRecaudacionFacade
   @Override
   public List<TbCierreDiarioOficinaRecaudacion> buscarPorOficinaFecha(Session s,
       long idCorrOficinaRecaudacion, Date dia) throws RuntimeException {
-    List<TbCierreDiarioOficinaRecaudacion> lista;
+    
     Fecha f = new Fecha(dia);
     Calendar fi = f.getCalendar();
     fi.add(Calendar.DATE, -1);
+    
     Calendar ff = f.getCalendar();
     ff.add(Calendar.DATE, 1);
 
     String hql = """
-        FROM TbCierreDiarioOficinaRecaudacion tcofr
-        WHERE tcofr.tbOficinaRecaudacion.idCorrOficinaRecaudacion = :idCorrOficinaRecaudacion
-        AND tcofr.fecha BETWEEN :fechaInicio AND :fechaFin""";
+        FROM TbCierreDiarioOficinaRecaudacion t
+        WHERE t.tbOficinaRecaudacion.idCorrOficinaRecaudacion = :idCorrOficinaRecaudacion
+        AND t.fecha BETWEEN :fechaInicio AND :fechaFin""";
 
-    Query<TbCierreDiarioOficinaRecaudacion> criteria =
-        s.createQuery(hql, TbCierreDiarioOficinaRecaudacion.class);
-    criteria.setParameter("idCorrOficinaRecaudacion", idCorrOficinaRecaudacion);
-    criteria.setParameter("fechaInicio", fi.getTime().toString(), String.class);
-    criteria.setParameter("fechaFin", ff.getTime().toString(), String.class);
-    lista = criteria.list();
-
-    return lista;
+    Query<TbCierreDiarioOficinaRecaudacion> criteria = s.createQuery(hql, TbCierreDiarioOficinaRecaudacion.class)
+        .setParameter("idCorrOficinaRecaudacion", idCorrOficinaRecaudacion)
+        .setParameter("fechaInicio", fi.getTime(), Date.class)
+        .setParameter("fechaFin", ff.getTime(), Date.class);
+    
+    return criteria.list();
   }
 
   @Override
@@ -58,17 +57,14 @@ public class TbCierreDiarioOficinaRecaudacionFacade
     Fecha f = new Fecha(dia);
     Calendar fi = f.getCalendar();
 
-    String hql =
-        """
-            FROM TbCierreDiarioOficinaRecaudacion tcofr
-             		WHERE tcofr.tbOficinaRecaudacion.idCorrOficinaRecaudacion = :idCorrOficinaRecaudacion
-             		AND tcofr.fecha = :fechaSes
-             		""";
+    String hql = """
+      FROM TbCierreDiarioOficinaRecaudacion tcofr
+      WHERE tcofr.tbOficinaRecaudacion.idCorrOficinaRecaudacion = :idCorrOficinaRecaudacion
+      AND tcofr.fecha = :fechaSes""";
 
-    Query<TbCierreDiarioOficinaRecaudacion> criteria =
-        s.createQuery(hql, TbCierreDiarioOficinaRecaudacion.class);
+    Query<TbCierreDiarioOficinaRecaudacion> criteria = s.createQuery(hql, TbCierreDiarioOficinaRecaudacion.class);
     criteria.setParameter("idCorrOficinaRecaudacion", idCorrOficinaRecaudacion);
-    criteria.setParameter("fechaSes", fi.getTime());
+    criteria.setParameter("fechaSes", fi.getTime(), Date.class);
 
     tb = criteria.uniqueResult();
     return tb;

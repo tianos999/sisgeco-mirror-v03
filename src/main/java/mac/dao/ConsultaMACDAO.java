@@ -233,7 +233,7 @@ public class ConsultaMACDAO implements ConsultaMACDAOLocal {
       lista_todos.removeAll(lista_a_eliminar_tipo_diametro);
     } else {
       List<TbServicio> lista_a_eliminar_sin_agua =
-          s.createQuery("from  TbServicio as o where o.idActividadT in(2,3) ").list();
+          s.createQuery("from  TbServicio as o where o.idActividadT in(2,3)", TbServicio.class).list();
 
       lista_todos.removeAll(lista_a_eliminar_sin_agua);
     }

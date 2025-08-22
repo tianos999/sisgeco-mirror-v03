@@ -258,10 +258,6 @@ public class FacadeBeanBindingRecaudacion implements FacadeBeanBindingRecaudacio
 		return businessBeanBindingRecaudacionLocal.consultarCobranzaActual();
 	}
 
-//    @Override
-//    public SuministroRecibosPendientes buscarRecibos_del_SuministroPendiente(Long num_inscripcion) throws Exception {
-//        return businessBeanBindingRecaudacionLocal.buscarRecibos_del_SuministroPendiente(num_inscripcion);
-//    }
 	@Override
 	public SuministroRecibosPendientes buscarDocumentos_del_SuministroPendiente(Long num_inscripcion) throws Exception {
 		return businessBeanBindingRecaudacionLocal.buscarDocumentos_del_SuministroPendiente(num_inscripcion);

@@ -5,7 +5,6 @@ import comercial.dao.entity.TbChequeFacadeLocal;
 import comercial.entity.TbBancoEmpresa;
 import comercial.entity.TbBancoEmpresaCuentaCorriente;
 import comercial.entity.TbCheque;
-import comercial.entity.TbGestionCobranza;
 import comercial.helper.Parametro;
 import comercial.helper.Sesion;
 import exceptions.ExceptionComercial;
@@ -19,8 +18,6 @@ import java.util.Date;
 import java.util.List;
 import org.hibernate.Session;
 import org.hibernate.Transaction;
-import org.hibernate.transform.Transformers;
-import org.hibernate.type.StandardBasicTypes;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import pojo.entity.TableBeanBinding_HistoricoCortesReaperturasSuministro;
@@ -32,10 +29,8 @@ import to.DatosRegistroChequeTransferencia;
 import to.TO_ChequeTransferencia;
 import to.TO_GestionCobranza;
 import to.TO_GestionCobranzaDetalle;
-import to.TO_GestionCobranzaMonitoreo;
 import to.TO_GestionCobranzaSeguimiento;
 import to.TO_GestionCobranzaTotales;
-import to.TO_SeguimientoCargaTrabajo;
 
 @Service
 public class BeanBindingCobranzaBusiness implements BeanBindingCobranzaBusinessLocal {

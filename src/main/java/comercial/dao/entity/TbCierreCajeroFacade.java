@@ -28,10 +28,12 @@ public class TbCierreCajeroFacade extends AbstractFacade<TbCierreCajero> impleme
 
     @Override
     public TbCierreCajero buscarPorRecaudadorFecha(Session s, String dniRecaudador, Date dia) throws RuntimeException {
+      
         TbCierreCajero tbCierreCajero = null;
         Fecha f = new Fecha(dia);
         Calendar fi = f.getCalendar();
         fi.add(Calendar.DATE, -1);
+        
         Calendar ff = f.getCalendar();
         ff.add(Calendar.DATE, 1);
         
@@ -53,8 +55,8 @@ public class TbCierreCajeroFacade extends AbstractFacade<TbCierreCajero> impleme
         
         Query<TbCierreCajero> criteriaCierreCajero = s.createQuery(hql02, TbCierreCajero.class);
         criteriaCierreCajero.setParameter("dniRecaudador", dniRecaudador, String.class);
-        criteriaCierreCajero.setParameter("fechaInicio", fi.getTime().toString(), String.class);
-        criteriaCierreCajero.setParameter("fechaFin", ff.getTime().toString(), String.class);
+        criteriaCierreCajero.setParameter("fechaInicio", fi.getTime(), Date.class);
+        criteriaCierreCajero.setParameter("fechaFin", ff.getTime(), Date.class);
         criteriaCierreCajero.setParameter("idCorrOficinaRecaudacion", idCorrOficinaRecaudacion);
         
         List<TbCierreCajero> lista = criteriaCierreCajero.list();
@@ -114,18 +116,20 @@ public class TbCierreCajeroFacade extends AbstractFacade<TbCierreCajero> impleme
 			WHERE tcc.tbCierreCajeroPK.fechaProceso BETWEEN :fechaInicio AND :fechaFin""";
         
         Query<TbCierreCajero> criteria = s.createQuery(hql, TbCierreCajero.class);
-        criteria.setParameter("fechaInicio", fi.getTime().toString(), String.class);
-        criteria.setParameter("fechaFin", ff.getTime().toString(), String.class);
+        criteria.setParameter("fechaInicio", fi.getTime(), Date.class);
+        criteria.setParameter("fechaFin", ff.getTime(), Date.class);
         lista = criteria.list();
         return lista;
     }
 
     @Override
     public List<TbCierreCajero> buscarPorOficinaFecha(Session s, long idCorrOficinaRecaudacion, Date dia) {
+      
         List<TbCierreCajero> lista;
         Fecha f = new Fecha(dia);
         Calendar fi = f.getCalendar();
         fi.add(Calendar.DATE, -1);
+        
         Calendar ff = f.getCalendar();
         ff.add(Calendar.DATE, 1);
         
@@ -136,8 +140,8 @@ public class TbCierreCajeroFacade extends AbstractFacade<TbCierreCajero> impleme
         
         Query<TbCierreCajero> criteria = s.createQuery(hql, TbCierreCajero.class);
         criteria.setParameter("idCorrOficinaRecaudacion", idCorrOficinaRecaudacion);
-        criteria.setParameter("fechaInicio", fi.getTime().toString(), String.class);
-        criteria.setParameter("fechaFin", ff.getTime().toString(), String.class);
+        criteria.setParameter("fechaInicio", fi.getTime(), Date.class);
+        criteria.setParameter("fechaFin", ff.getTime(), Date.class);
         lista = criteria.list();
         return lista;
     }
