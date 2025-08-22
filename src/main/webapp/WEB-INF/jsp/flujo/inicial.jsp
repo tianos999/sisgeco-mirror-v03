@@ -131,7 +131,7 @@
 		
 		<footer>
 			<div align="center">
-				<b>SISTEMA COMERCIAL - &copy;Todos los derechos reservados EPS GRAU S.A.<br>PIURA - PER&Uacute;.<br> ${fechaActual.getAnio()}</b>
+				<b>SISTEMA COMERCIAL - &copy;Todos los derechos reservados EPS SEDACUSCO S.A.<br>PIURA - PER&Uacute;.<br> ${fechaActual.getAnio()}</b>
 			</div>
 		</footer>
 		<input id='idFlujo_Inicial' type="hidden" value="${flowExecutionUrl}">

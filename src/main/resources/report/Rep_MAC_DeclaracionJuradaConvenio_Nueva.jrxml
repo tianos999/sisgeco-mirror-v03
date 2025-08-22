@@ -87,7 +87,7 @@
 				</textElement>
 				<textFieldExpression class="java.lang.String"><![CDATA["del Suministro N° <b>"+$F{num_inscripcion}+"</b> que cuenta con el servicio de <b>"+$F{tipo_servicio}+"</b> con Titular identificado con <b>"+$F{desc_tipodoc_titu}
 +"</b> N° <b>"+$F{numdoc_titu}+" "+$F{nombre_titular}+"</b> ubicado en <b>"+$F{direccion_predio}+"</b> de la Provincia de <b>"+$F{nombre_provincia}
-+"</b>, Distrito de <b>"+$F{nombre_distrito}+"</b>, me presento ante EPS GRAU S.A. con la finalidad de:"]]></textFieldExpression>
++"</b>, Distrito de <b>"+$F{nombre_distrito}+"</b>, me presento ante EPS SEDACUSCO S.A. con la finalidad de:"]]></textFieldExpression>
 			</textField>
 			<staticText>
 				<reportElement x="426" y="269" width="28" height="22"/>
@@ -266,7 +266,7 @@
 				<textFieldExpression class="java.lang.String"><![CDATA["Asimismo, en pleno goce de mis facultades declaro reconocer la deuda por pensiones de agua potable "
 +"y alcantarillado producto del consumo de dichos servicios al <b>"+$F{fecha_convenio}+"</b>, que asciende a <b>"
 +$P{REPORT_SCRIPTLET}.convertirLetras($F{monto_convenio}.intValue())+" CON "
-+$V{decimales}.intValue()+"/100 SOLES</b>, la cual acepto cancelar través de financiamiento que otorga la EPS GRAU S.A., según convenio de pago N° <b>"
++$V{decimales}.intValue()+"/100 SOLES</b>, la cual acepto cancelar través de financiamiento que otorga la EPS SEDACUSCO S.A., según convenio de pago N° <b>"
 +$F{id_corr_convenios}.toString()+"</b>; asimismo expreso mi voluntad y responsabilidad de asumir los consumos que se realicen en adelante, conjuntamente con las cuotas de convenio."]]></textFieldExpression>
 			</textField>
 			<textField isStretchWithOverflow="true" isBlankWhenNull="true">

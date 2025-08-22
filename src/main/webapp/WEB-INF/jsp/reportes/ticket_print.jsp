@@ -13,7 +13,7 @@
 <%@page import="java.text.SimpleDateFormat"%>
 <jsp:useBean id="now" class="java.util.Date"/>
 <pre>
-EPS GRAU S.A.       RUC: 20102762925
+EPS SEDACUSCO S.A.       RUC: 20102762925
       ${fn:replace(tbRecaudacionDiariaTicket.direccionZonal,"<br>","")}
       TICKET DE COBRANZA
       

@@ -226,7 +226,7 @@
 				<textElement textAlignment="Center" verticalAlignment="Middle">
 					<font size="13" isBold="true"/>
 				</textElement>
-				<textFieldExpression class="java.lang.String"><![CDATA["FICHA DE DATOS CATASTRALES EPS GRAU S.A. "+$P{id_corr_ficha} + ($F{flag_anulada}?" (ANULADA)":"")]]></textFieldExpression>
+				<textFieldExpression class="java.lang.String"><![CDATA["FICHA DE DATOS CATASTRALES EPS SEDACUSCO S.A. "+$P{id_corr_ficha} + ($F{flag_anulada}?" (ANULADA)":"")]]></textFieldExpression>
 			</textField>
 		</band>
 	</title>

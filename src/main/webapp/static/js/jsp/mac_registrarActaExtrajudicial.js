@@ -244,7 +244,7 @@ function guardarActaExtrajudicialRAE_Mac(){
     if($("#rdoAcuerdoRAE_Mac").is(":checked")){
         data.flagAcuerdo = true;
         data.flagDesistimiento = false;
-        data.acuerdo = "<u><b>PRIMERO</b></u><br/>La EPS GRAU S.A. "+$("#txtArticuloPrimeroRAE_Mac").val()+"<br/><br/><u><b>SEGUNDO</b></u><br/>"+ $("#txtArticuloSegundoRAE_Mac").val();        
+        data.acuerdo = "<u><b>PRIMERO</b></u><br/>La EPS SEDACUSCO S.A. "+$("#txtArticuloPrimeroRAE_Mac").val()+"<br/><br/><u><b>SEGUNDO</b></u><br/>"+ $("#txtArticuloSegundoRAE_Mac").val();        
     }else{
         data.flagAcuerdo = false;
         data.flagDesistimiento = true; 

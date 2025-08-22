@@ -38,7 +38,7 @@
 				<textElement textAlignment="Center" verticalAlignment="Middle" lineSpacing="Single" markup="html">
 					<font fontName="SansSerif" size="12" isBold="true" isItalic="false" isUnderline="false" isStrikeThrough="false" pdfFontName="Helvetica" isPdfEmbedded="false"/>
 				</textElement>
-				<textFieldExpression class="java.lang.String"><![CDATA["DOCUMENTO DE RESOLUCIÓN ENVIADO POR SUNASS A EPS GRAU S.A."]]></textFieldExpression>
+				<textFieldExpression class="java.lang.String"><![CDATA["DOCUMENTO DE RESOLUCIÓN ENVIADO POR SUNASS A EPS SEDACUSCO S.A."]]></textFieldExpression>
 			</textField>
 			<textField>
 				<reportElement x="56" y="73" width="386" height="15">

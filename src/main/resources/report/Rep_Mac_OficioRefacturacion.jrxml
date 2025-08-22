@@ -80,7 +80,7 @@
 				<textElement verticalAlignment="Middle" lineSpacing="Single" markup="html">
 					<font fontName="SansSerif" size="10" isBold="true" isItalic="false" isUnderline="true" isStrikeThrough="false" pdfFontName="Helvetica" isPdfEmbedded="false"/>
 				</textElement>
-				<textFieldExpression class="java.lang.String"><![CDATA["OFICIO N° &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;-"+$F{v_anio}+"-EPS GRAU S.A.-400&nbsp;"]]></textFieldExpression>
+				<textFieldExpression class="java.lang.String"><![CDATA["OFICIO N° &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;-"+$F{v_anio}+"-EPS SEDACUSCO S.A.-400&nbsp;"]]></textFieldExpression>
 			</textField>
 			<textField pattern="" isBlankWhenNull="true">
 				<reportElement x="42" y="175" width="467" height="15">

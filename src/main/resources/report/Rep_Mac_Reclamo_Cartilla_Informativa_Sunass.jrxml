@@ -164,7 +164,7 @@ Visite la página web de la SUNASS: www.sunass.gob.pe Email: sunass@ sunass.gob.
 					<font size="8" isBold="false"/>
 				</textElement>
 				<text><![CDATA[LA REUNIÓN DE CONCILICIACIÓN SE REALIZARÁ VÍA REMOTA A TRAVÉS DE LLAMADA TELEFÓNICA.
-EL USO DE UNA VÍA DISTINTA A LA REMOTA SERÁ COORDINADA PREVIAMENTE ENTRE EL RECLAMANTE Y LA EPS GRAU S.A.]]></text>
+EL USO DE UNA VÍA DISTINTA A LA REMOTA SERÁ COORDINADA PREVIAMENTE ENTRE EL RECLAMANTE Y LA EPS SEDACUSCO S.A.]]></text>
 			</staticText>
 			<staticText>
 				<reportElement x="0" y="580" width="375" height="90" uuid="e6a93f33-2a7d-46b0-a8c0-c71f89d3f6f6"/>
@@ -217,7 +217,7 @@ Adicionalmente, la EPS deberá instruirlo sobre los resultados de las pruebas re
 				<textElement textAlignment="Center" verticalAlignment="Middle">
 					<font size="9" isBold="true"/>
 				</textElement>
-				<text><![CDATA[Agregado por EPS GRAU S.A.]]></text>
+				<text><![CDATA[Agregado por EPS SEDACUSCO S.A.]]></text>
 			</staticText>
 			<staticText>
 				<reportElement mode="Opaque" x="0" y="560" width="375" height="20" forecolor="#FFFFFF" backcolor="#333333" uuid="c107d73e-788d-442c-af66-8a5bd8dbf001"/>

@@ -23,7 +23,7 @@
 				<textElement textAlignment="Center" verticalAlignment="Middle">
 					<font size="14" isBold="true"/>
 				</textElement>
-				<textFieldExpression class="java.lang.String"><![CDATA["FICHA DE DATOS CATASTRALES EPS GRAU S.A."]]></textFieldExpression>
+				<textFieldExpression class="java.lang.String"><![CDATA["FICHA DE DATOS CATASTRALES EPS SEDACUSCO S.A."]]></textFieldExpression>
 			</textField>
 			<staticText>
 				<reportElement x="464" y="0" width="66" height="12"/>

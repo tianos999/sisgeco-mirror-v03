@@ -44,7 +44,7 @@ var lista_documentos_adjuntos={
     documento_id_32:32,//Solicitud de factibilidad para el retiro de conexiones existentes
     documento_id_33:33,//Copia simple de la partida registral de inscripcion de la acumulacion, si usuario solicia ampliacion de diametro de la conexion
     documento_id_34:34,//Solicita de ampliacion de diametro de la conexion existente
-    documento_id_35:35,//La EPS GRAU S.A determinara la amplicacion del diametro de la conexion domiciliaria, asumiendo el titular de la conexion domiciliaria, los costos respectivos
+    documento_id_35:35,//La EPS SEDACUSCO S.A.determinara la amplicacion del diametro de la conexion domiciliaria, asumiendo el titular de la conexion domiciliaria, los costos respectivos
     documento_id_36:36,//Solicitud de reubicacion de conexiones existentes
     documento_id_37:37,//Croquis donde se señale la ubicacion actual y el espacio hacia donde se movera la conexion
     documento_id_38:38,//Copia de acta de acuerdo para solicitar pileta publica y padron de socios con nombre, direccion, DNI y firma respectiva

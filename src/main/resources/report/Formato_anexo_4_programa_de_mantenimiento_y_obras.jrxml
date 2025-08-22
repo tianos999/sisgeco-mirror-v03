@@ -100,7 +100,7 @@
 				<textElement textAlignment="Center" verticalAlignment="Middle">
 					<font size="11"/>
 				</textElement>
-				<textFieldExpression class="java.lang.String"><![CDATA["Tratamiento Operacional y Comercial de Problemas de Alcance General en la EPS GRAU S.A."]]></textFieldExpression>
+				<textFieldExpression class="java.lang.String"><![CDATA["Tratamiento Operacional y Comercial de Problemas de Alcance General en la EPS SEDACUSCO S.A."]]></textFieldExpression>
 			</textField>
 			<textField isBlankWhenNull="true">
 				<reportElement x="20" y="0" width="71" height="65"/>
@@ -225,7 +225,7 @@
 				<textElement>
 					<font isBold="true"/>
 				</textElement>
-				<text><![CDATA[ANEXO N° 04 : PROGRAMA DE MANTENIMIENTO Y OBRAS - EPS GRAU S.A.]]></text>
+				<text><![CDATA[ANEXO N° 04 : PROGRAMA DE MANTENIMIENTO Y OBRAS - EPS SEDACUSCO S.A.]]></text>
 			</staticText>
 			<staticText>
 				<reportElement x="197" y="114" width="100" height="27"/>

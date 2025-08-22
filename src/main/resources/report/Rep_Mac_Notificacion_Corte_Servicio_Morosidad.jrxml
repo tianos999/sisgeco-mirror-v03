@@ -22,7 +22,7 @@
 				<textElement textAlignment="Center" verticalAlignment="Middle" markup="none">
 					<font size="10" isBold="true"/>
 				</textElement>
-				<text><![CDATA[NOTIFICACIÓN N°             - 2017 - EPS GRAU S.A.]]></text>
+				<text><![CDATA[NOTIFICACIÓN N°             - 2017 - EPS SEDACUSCO S.A.]]></text>
 			</staticText>
 			<subreport>
 				<reportElement x="0" y="0" width="81" height="64"/>
@@ -78,7 +78,7 @@
 				<textElement textAlignment="Center" verticalAlignment="Middle" markup="none">
 					<font size="10" isBold="true"/>
 				</textElement>
-				<text><![CDATA[NOTIFICACIÓN N°             - 2017 - EPS GRAU S.A.]]></text>
+				<text><![CDATA[NOTIFICACIÓN N°             - 2017 - EPS SEDACUSCO S.A.]]></text>
 			</staticText>
 			<staticText>
 				<reportElement x="477" y="64" width="259" height="18"/>
@@ -112,7 +112,7 @@
 				<textElement textAlignment="Justified">
 					<font isBold="true"/>
 				</textElement>
-				<text><![CDATA[El Reglamento de Calidad de la Prestación de Servicios por Resolución N° 016-2016-SUNASS-CD; el Artículo 113.1° faculta a la EPS GRAU S.A. al cierre del servicio de agua potable entre otros, por incumplir con el pago de 02 facturaciones mensuales vencidas o por incumplir el pago de 01 facturación de crédito vencida derivada del convenio correspondiente.]]></text>
+				<text><![CDATA[El Reglamento de Calidad de la Prestación de Servicios por Resolución N° 016-2016-SUNASS-CD; el Artículo 113.1° faculta a la EPS SEDACUSCO S.A. al cierre del servicio de agua potable entre otros, por incumplir con el pago de 02 facturaciones mensuales vencidas o por incumplir el pago de 01 facturación de crédito vencida derivada del convenio correspondiente.]]></text>
 			</staticText>
 			<staticText>
 				<reportElement x="10" y="0" width="350" height="42"/>
@@ -156,7 +156,7 @@
 				<textElement textAlignment="Justified">
 					<font isBold="true"/>
 				</textElement>
-				<text><![CDATA[El Reglamento de Calidad de la Prestación de Servicios por Resolución N° 016-2016-SUNASS-CD; el Artículo 113.1° faculta a la EPS GRAU S.A. al cierre del servicio de agua potable entre otros, por incumplir con el pago de 02 facturaciones mensuales vencidas o por incumplir el pago de 01 facturación de crédito vencida derivada del convenio correspondiente.]]></text>
+				<text><![CDATA[El Reglamento de Calidad de la Prestación de Servicios por Resolución N° 016-2016-SUNASS-CD; el Artículo 113.1° faculta a la EPS SEDACUSCO S.A. al cierre del servicio de agua potable entre otros, por incumplir con el pago de 02 facturaciones mensuales vencidas o por incumplir el pago de 01 facturación de crédito vencida derivada del convenio correspondiente.]]></text>
 			</staticText>
 		</band>
 	</columnHeader>

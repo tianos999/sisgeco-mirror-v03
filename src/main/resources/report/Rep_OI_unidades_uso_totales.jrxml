@@ -90,7 +90,7 @@
 				<textElement textAlignment="Center" verticalAlignment="Middle">
 					<font isBold="true"/>
 				</textElement>
-				<text><![CDATA[UNIDADES DE USO TOTALES DE LA EPS GRAU S.A]]></text>
+				<text><![CDATA[UNIDADES DE USO TOTALES DE LA EPS SEDACUSCO S.A.]></text>
 			</staticText>
 			<textField>
 				<reportElement x="187" y="20" width="421" height="20"/>

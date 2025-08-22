@@ -24,18 +24,18 @@
 				<textElement textAlignment="Justified" markup="styled">
 					<font fontName="SansSerif" size="8" isBold="false"/>
 				</textElement>
-				<textFieldExpression><![CDATA["La EPS GRAU S.A podrá cobrar el interés moratorio a partir del día siguiente del "+
+				<textFieldExpression><![CDATA["La EPS SEDACUSCO S.A.podrá cobrar el interés moratorio a partir del día siguiente del "+
 "plazo de vencimiento. Dicho interés no podrá exceder de la tasa "+
 "máxima correspondiente fijada por el Banco Central de Reserva del "+
 "Perú para operaciones que realizan las personas ajenas al sistema "+
 "financiero nacional en la moneda nacional (TAMN). \n"+
-"La EPS GRAU S.A tiene el derecho de iniciar las acciones administrativas, "+
+"La EPS SEDACUSCO S.A.tiene el derecho de iniciar las acciones administrativas, "+
 "operativas, legales y judiciales que sean necesarias para la cobranza "+
 "de los montos adeudados, asumiendo EL TITULAR DE LA "+
 "CONEXIÓN DOMICILIARIA los gastos y costos que se originen "+
 "dichas acciones. "+
 "\n\n<style isBold=\"true\">Cláusula Séptima.- Cierre del servicio </style>\n"+
-"La EPS GRAU S.A podrá suspender la prestación del servicio de agua potable, "+
+"La EPS SEDACUSCO S.A.podrá suspender la prestación del servicio de agua potable, "+
 "sin necesidad de previo aviso ni intervención de autoridad alguna, en "+
 "caso de incumplimiento en el pago de:\ni. Dos (2) facturaciones mensuales vencidas.\n"+
 "ii. Una (1) facturación de crédito vencida derivada del convenio de pago "+
@@ -48,7 +48,7 @@
 "artículo 114 del Reglamento de Calidad. "+
 "\n\n<style isBold=\"true\">Cláusula Octava.- Resolución del Contrato </style>\n"+
 "El TITULAR DE LA CONEXIÓN DOMICILIARIA puede resolver el "+
-"presente contrato mediante comunicación escrita dirigida a LA EPS GRAU S.A "+
+"presente contrato mediante comunicación escrita dirigida a LA EPS SEDACUSCO S.A."+
 "conforme al artículo 29 del Reglamento de la Calidad.\n"+
 "En los casos de Servicios Temporales EL TITULAR DE LA "+
 "CONEXIÓN DOMICILIARIA podrá ponerle fin al Contrato antes del "+
@@ -57,7 +57,7 @@
 "Saneamiento será devuelta previo pago de las deudas existentes por "+
 "prestación de los servicios, servicios colaterales, y cualquier otro "+
 "concepto adeudado.\n"+
-"LA EPS GRAU S.A podrá resolver el contrato de prestación de servicios en  "+
+"LA EPS SEDACUSCO S.A.podrá resolver el contrato de prestación de servicios en  "+
 "los casos que corresponda el "+
 "levantamiento de la conexión, de acuerdo a lo "+
 "establecido en el artículo 115 del Reglamento de Calidad. "+
@@ -88,22 +88,22 @@
 "Constituye objeto del presente contrato la prestación de los servicios "+
 "de "+ $F{desc_servicio_solicitado} +
 "\n\n<style isBold=\"true\">Cláusula Tercera.- Obligaciones de las partes:</style>"+
-"\nLa EPS GRAU S.A se obliga a la prestación de los servicios señalados en la "+
+"\nLa EPS SEDACUSCO S.A.se obliga a la prestación de los servicios señalados en la "+
 "cláusula anterior, en las condiciones de calidad establecidas en el "+
 "CONTRATO DE EXPLOTACIÓN ENTRE LA ENTIDAD PRESTADORA DE SERVICIO DE SANEAMIENTO GRAU S.A "+
 "Y LA JUNTA DE ACREEDORES DE LA ENTIDAD, EN EL MARCO DE LO ESTABLECIDO EN LA RESOLUCIÓN MINISTERIAL "+
 "N° 425-2007-VIVIENDA y en el Reglamento de Calidad de la Prestación de los Servicios de Saneamiento, aprobado por "+
 "Resolución de Consejo Directivo N° 011-2007-SUNASS-CD (en adelante "+ 
 "Reglamento de  Calidad) y en concordancia con el informe de factibilidad "+
-"elaborado por la EPS GRAU S.A en el procedimiento seguido para el acceso al "+
+"elaborado por la EPS SEDACUSCO S.A.en el procedimiento seguido para el acceso al "+
 "servicio y que forma parte integrante del presente contrato. "+
 "EL TITULAR DE LA CONEXIÓN DOMICILIARIA se obliga al pago de "+
-"los servicios de saneamiento prestados por la EPS GRAU S.A, y otros " +
-"conceptos que se incluyan en el comprobante de pago que la EPS GRAU S.A "+
+"los servicios de saneamiento prestados por la EPS SEDACUSCO S.A. y otros " +
+"conceptos que se incluyan en el comprobante de pago que la EPS SEDACUSCO S.A."+
 "emita de acuerdo con la normativa sobre facturación vigente "+
 "aprobada por la SUNASS. \n\n<style isBold=\"true\">Cláusula Cuarta.- Modificación de las condiciones de prestación "+
 "del Servicio</style> \n"+
-"EL TITULAR DE LA CONEXIÓN y la EPS GRAU S.A se comprometen a "+
+"EL TITULAR DE LA CONEXIÓN y la EPS SEDACUSCO S.A.se comprometen a "+
 "informar a la otra parte acerca de cualquier variación en las "+
 "condiciones pactadas, en el presente contrato en los plazos "+
 "establecidos en el Reglamento de la Calidad. "+
@@ -113,25 +113,25 @@
 "En caso una de las partes no comunique a la otra el cambio "+
 "oportunamente, y el cambio afecte la facturación de los servicios en "+
 "su favor, se aplicará la siguiente penalidad: "+
-"\na) Modificaciones no comunicadas por la EPS GRAU S.A: el cambio no se "+
+"\na) Modificaciones no comunicadas por la EPS SEDACUSCO S.A. el cambio no se "+
 "aplica a la Facturación. "+
 "\nb) Modificaciones no comunicadas por el TITULAR DE LA "+
 "CONEXIÓN: en caso de cambio en el tipo y número de unidades "+
 "de uso o condiciones del predio se aplica lo dispuesto en el literal "+
 "d) del artículo 95 de Reglamento de calidad.\n\n<style isBold=\"true\">Cláusula Quinta.- Responsabilidad por Infraestructura y bienes "+
 "instalados </style>\n"+
-"La infraestructura y los demás bienes instalados por LA EPS GRAU S.A para la "+
+"La infraestructura y los demás bienes instalados por LA EPS SEDACUSCO S.A.para la "+
 "prestación del Servicio hasta la Conexión Domiciliaria de Agua "+
 "Potable o Alcantarillado, incluida esta última, son de su "+
 "responsabilidad y forman parte de la red pública.\n"+
-"La EPS GRAU S.A es responsable de la operatividad y mantenimiento de la "+
+"La EPS SEDACUSCO S.A.es responsable de la operatividad y mantenimiento de la "+
 "infraestructura que va, desde la fuente de agua hasta la Conexión "+
 "Domiciliaria de Agua Potable inclusive.\n"+
 "En los casos que la caja del medidor se ubique al interior del predio, "+
-"la EPS GRAU S.A es también responsable de la operatividad y mantenimiento "+
+"la EPS SEDACUSCO S.A.es también responsable de la operatividad y mantenimiento "+
 "del tramo de tubería ubicado al interior del predio hasta la caja del "+
 "medidor.\n"+
-"En los casos de Conjuntos Habitacionales o Quintas, la EPS GRAU S.A  es la "+
+"En los casos de Conjuntos Habitacionales o Quintas, la EPS SEDACUSCO S.A. es la "+
 "única responsable de la operatividad y mantenimiento de los tramos "+
 "de tubería ubicados al interior del predio hasta la caja de los "+
 "medidores, según lo establecido por el artículo 32avo de la norma "+
@@ -147,7 +147,7 @@
 "es el responsable del pago de dichos comprobantes. "+
 "\n"+"La falta de entrega del comprobante no suspende la obligación de "+
 "pagar la prestación del servicio en las fechas establecidas "+
-"previamente por la EPS GRAU S.A y conocidas por el Titular de la Conexión. "]]></textFieldExpression>
+"previamente por la EPS SEDACUSCO S.A.y conocidas por el Titular de la Conexión. "]]></textFieldExpression>
 			</textField>
 			<staticText>
 				<reportElement x="294" y="768" width="104" height="26" uuid="774c2832-2271-4fd3-b166-21e9e0e8c7ec"/>
@@ -157,7 +157,7 @@
 				<textElement textAlignment="Center">
 					<font size="9" isBold="true"/>
 				</textElement>
-				<text><![CDATA[LA EPS GRAU S.A]]></text>
+				<text><![CDATA[LA EPS SEDACUSCO S.A.]></text>
 			</staticText>
 			<staticText>
 				<reportElement x="411" y="768" width="145" height="26" uuid="e1709f04-3328-40dc-a9a7-0219f866378e"/>

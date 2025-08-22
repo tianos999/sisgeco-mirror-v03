@@ -104,7 +104,7 @@
 				<textElement>
 					<font size="12" isBold="true"/>
 				</textElement>
-				<textFieldExpression class="java.lang.String"><![CDATA["RESOLUCION DE ZONAL " +$P{v_desc_provincia}+"\n"+"N° "+ String.format("%08d", $P{v_id_resolucion})+"-"+$P{v_anio_reso}+"- EPS GRAU S.A.-"+$P{v_abreviatura_zonal}+"-CC"]]></textFieldExpression>
+				<textFieldExpression class="java.lang.String"><![CDATA["RESOLUCION DE ZONAL " +$P{v_desc_provincia}+"\n"+"N° "+ String.format("%08d", $P{v_id_resolucion})+"-"+$P{v_anio_reso}+"- EPS SEDACUSCO S.A.-"+$P{v_abreviatura_zonal}+"-CC"]]></textFieldExpression>
 			</textField>
 			<line>
 				<reportElement x="169" y="50" width="334" height="1"/>

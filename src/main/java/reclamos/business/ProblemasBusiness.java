@@ -248,7 +248,7 @@ public class ProblemasBusiness implements ProblemasBusinessLocal {
 			String finDocumento = " </body></html>";
 			mensajeMail += inicioDocumento;
 			mensajeMail += inicioContainer;
-			mensajeMail += "<img style='max-width: 100%' src='https://www.epsgrau.pe/webpage/controlador/archivos/19865.png' alt='EPS GRAU S.A.'/>";
+			mensajeMail += "<img style='max-width: 100%' src='https://www.epsgrau.pe/webpage/controlador/archivos/19865.png' alt='EPS SEDACUSCO S.A.'/>";
 			mensajeMail += "<br><br><p style='color: #26457C;display: inline;'>Te informamos que se ha solucionado el problema:</p>";
 			mensajeMail += "<br><br><p style='color: #26457C'>PROBLEMA N&deg;: <strong>"
 					+ tbProblema.getIdCorrTbProblemas() + "</strong>";
@@ -1237,7 +1237,7 @@ public class ProblemasBusiness implements ProblemasBusinessLocal {
 
 		StringBuilder mensajeMail = new StringBuilder();
 		String saltoLinea = "\n";
-		mensajeMail.append("Sistema Comercial EPS GRAU S.A").append(saltoLinea).append(saltoLinea);
+		mensajeMail.append("Sistema Comercial EPS SEDACUSCO S.A.).append(saltoLinea).append(saltoLinea);
 		mensajeMail.append("Se ha ingresado un problema de tipo ").append(descripcionTipoProblema).append(saltoLinea);
 		mensajeMail.append("Nro problema: ").append(tbProblema.getIdCorrTbProblemas()).append(saltoLinea);
 		mensajeMail.append("Fecha - Hora registro: ")

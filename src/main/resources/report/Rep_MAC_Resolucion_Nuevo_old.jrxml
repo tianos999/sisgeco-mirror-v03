@@ -73,7 +73,7 @@
 				<textElement>
 					<font size="12" isBold="true"/>
 				</textElement>
-				<textFieldExpression><![CDATA["RESOLUCION DE ZONAL " +$P{v_desc_provincia}+"\n"+"N° "+ String.format("%08d", $P{v_id_resolucion})+"-"+$P{v_anio_reso}+"- EPS GRAU S.A.-"+$P{v_abreviatura_zonal}+"-CC"]]></textFieldExpression>
+				<textFieldExpression><![CDATA["RESOLUCION DE ZONAL " +$P{v_desc_provincia}+"\n"+"N° "+ String.format("%08d", $P{v_id_resolucion})+"-"+$P{v_anio_reso}+"- EPS SEDACUSCO S.A.-"+$P{v_abreviatura_zonal}+"-CC"]]></textFieldExpression>
 			</textField>
 			<line>
 				<reportElement x="169" y="39" width="334" height="1" uuid="3a2e25d1-38ae-400d-ab38-c85699c6c89f"/>

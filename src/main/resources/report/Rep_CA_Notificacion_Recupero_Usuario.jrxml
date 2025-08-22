@@ -134,7 +134,7 @@
 				<textElement verticalAlignment="Middle">
 					<font size="9"/>
 				</textElement>
-				<text><![CDATA[1. USO DEL SERVICIO DE AGUA POTABLE SIN AUTORIZACIÓN DE LA EPS GRAU S.A.]]></text>
+				<text><![CDATA[1. USO DEL SERVICIO DE AGUA POTABLE SIN AUTORIZACIÓN DE LA EPS SEDACUSCO S.A.]]></text>
 			</staticText>
 			<staticText>
 				<reportElement x="0" y="236" width="400" height="20"/>
@@ -147,7 +147,7 @@
 				<textElement verticalAlignment="Middle">
 					<font size="9"/>
 				</textElement>
-				<text><![CDATA[2. USO DEL SERVICIO DE ALCANTARILLADO SIN AUTORIZACIÓN DE LA EPS GRAU S.A.]]></text>
+				<text><![CDATA[2. USO DEL SERVICIO DE ALCANTARILLADO SIN AUTORIZACIÓN DE LA EPS SEDACUSCO S.A.]]></text>
 			</staticText>
 			<staticText>
 				<reportElement x="0" y="256" width="400" height="20"/>
@@ -452,7 +452,7 @@
 				<reportElement x="0" y="465" width="490" height="138"/>
 				<box leftPadding="3"/>
 				<textElement textAlignment="Justified" markup="html"/>
-				<text><![CDATA[Agradeceremos apersonarse a las oficinas de la EPS GRAU S.A. de su localidad a regularizar su situación y evitar:<br/>
+				<text><![CDATA[Agradeceremos apersonarse a las oficinas de la EPS SEDACUSCO S.A. de su localidad a regularizar su situación y evitar:<br/>
 1. Levantamiento de las conexiones (pierde el derecho de usuario y si requiere los servicios tendrá que cancelar el derecho de una conexión nueva más la deuda pendiente del suministro anterior).<br/>
 2. Iniciar las acciones legales por <b>DELITO DE HURTO Y DAÑO A LA PROPIEDAD AJENA</b>, conforme lo estipulado en el Art. 185 y 205 del Código Penal vigente, en caso de haberse auto - reaperturado los servicios para agua y/o desagüe.<br/>
 3. Solicitar medidas cautelares (<b>PROCESO JUDICIAL</b>), para el recupero de los adeudos incluyendo las costas y costos judiciales.<br/>

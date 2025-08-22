@@ -43,7 +43,7 @@
 				<textElement textAlignment="Justified" verticalAlignment="Top" markup="html">
 					<font size="12" isBold="false"/>
 				</textElement>
-				<textFieldExpression><![CDATA["Yo, <b>" + $F{nombres_solicitante} + "</b> identificado con DNI <b>" + $F{dni_soliciztante} + "</b>, AUTORIZO, EXPRESAMENTE, a la Empresa prestadora de servicios de saneamiento EPS GRAU S.A., a efectuar la notificación de resoluciones, informes, oficios, cartas y demás documentos emitidos por la misma, a mi CORREO ELECTRÓNICO PERSONAL, el mismo que señalo a continuación: <b>" + ($F{email_soliciztante} == null ? "" : $F{email_soliciztante}) + "</b>."]]></textFieldExpression>
+				<textFieldExpression><![CDATA["Yo, <b>" + $F{nombres_solicitante} + "</b> identificado con DNI <b>" + $F{dni_soliciztante} + "</b>, AUTORIZO, EXPRESAMENTE, a la Empresa prestadora de servicios de saneamiento EPS SEDACUSCO S.A., a efectuar la notificación de resoluciones, informes, oficios, cartas y demás documentos emitidos por la misma, a mi CORREO ELECTRÓNICO PERSONAL, el mismo que señalo a continuación: <b>" + ($F{email_soliciztante} == null ? "" : $F{email_soliciztante}) + "</b>."]]></textFieldExpression>
 			</textField>
 			<textField>
 				<reportElement x="38" y="289" width="483" height="128" uuid="5e03ed7c-9e3a-4075-a65c-8599b034edb0"/>

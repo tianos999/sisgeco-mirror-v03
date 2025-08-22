@@ -198,7 +198,7 @@ public class ReconsideracionDao implements ReconsideracionDaoLocal {
       String nombreArchivoDocumentoIdentidad =
           Parametro.getTipoDocumento(idTipoDocumentoT).getDescripcion() + " " + idCliente + "."
               + extension;
-      String textoOV = " EN LA OFICINA VIRTUAL DE EPS GRAU S.A. ";
+      String textoOV = " EN LA OFICINA VIRTUAL DE EPS SEDACUSCO S.A. ";
       String mensaje = plantillaServicio.procesarPlantilla(
           Constantes.PLANTILLA_RESPUESTA_REGISTRO_RECURSO_RECONSIDERACION, parametrosEmail);
       String anexoTituloMensaje = "(" + Constantes.RRR_CODIGO_PARA_CORREO + "/" + descProvincia

@@ -688,7 +688,7 @@ reclamo, bajo las condiciones expresadas en el presente documento.]]></text>
 					<font fontName="SansSerif" size="8" isBold="false" isItalic="false" isUnderline="false" isStrikeThrough="false" pdfFontName="Helvetica" pdfEncoding="Cp1252" isPdfEmbedded="false"/>
 					<paragraph lineSpacing="Single"/>
 				</textElement>
-				<text><![CDATA[EPS GRAU S.A.]]></text>
+				<text><![CDATA[EPS SEDACUSCO S.A.]]></text>
 			</staticText>
 			<staticText>
 				<reportElement mode="Transparent" x="332" y="6" width="124" height="15" forecolor="#000000" backcolor="#FFFFFF" uuid="cd198980-45f2-42a0-9384-6cfc7569cd6a"/>

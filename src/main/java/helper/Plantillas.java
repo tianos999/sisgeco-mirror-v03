@@ -25,7 +25,7 @@ public class Plantillas {
 
   public static String obtenerPlantillaCuerpoCartaMunicipalidadRoturaPavimento(String usuario,
       String direccion, Long numInscripcion) {
-    return "&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Que al amparo de la Ley Nro 26338(Ley General de Saneamiento), la EPS GRAU S.A. se encuentra exonerada del trámite de autorización establecido el TUPA de la "
+    return "&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Que al amparo de la Ley Nro 26338(Ley General de Saneamiento), la EPS SEDACUSCO S.A. se encuentra exonerada del trámite de autorización establecido el TUPA de la "
         + "Municipalidad y del derecho correspondiente , debido a que el artículo 3 de la antes mencionada, establece que los servicio de saneamiento constituyen servicios "
         + "de necesidad y utilidad pública y de preferente interés nacional. Así mismo el articulo 49 de la mencionada ley, establece que las entidades prestadoras "
         + "sujetándose a las disposiciones específicas que establecen el reglamento de esta ley, están facultadas para usar el titulo gratuito el suelo, "
@@ -37,8 +37,8 @@ public class Plantillas {
         + "<u>previa notificación o ante el juez de paz, de ser el caso, a la Municipalidad, Distrital o Entidad correspondiente</u>, tendrán  derecho a ocupar "
         + "y usar gratuitamente cualesquiera de los bienes a que se refiere el artículo 49 de la Ley General, que fueran requeridos para la reubicacion y ejecucion "
         + "de las obras e instalaciones necesarias para la prestacion del servicio, sin el requisito de licencia de construcción.<br><br> Ello no significa, que por cierto "
-        + "la EPS GRAU S.A. no deba asumir los gastos que impliquen la reparacion de los daños causados (gastos que no deben equipararse con el pago de derecho alguno "
-        + "por rotura de pavimento y/o cualquier otra obra que la EPS GRAU S.A. realice en el cumplimiento de sus actividades), puesto que la misma norma establece que constituye "
+        + "la EPS SEDACUSCO S.A. no deba asumir los gastos que impliquen la reparacion de los daños causados (gastos que no deben equipararse con el pago de derecho alguno "
+        + "por rotura de pavimento y/o cualquier otra obra que la EPS SEDACUSCO S.A. realice en el cumplimiento de sus actividades), puesto que la misma norma establece que constituye "
         + "obligacion de GRAU S.A., asumir el costo de las reparaciones el monto del resarcimiento.<br><br> Las normas anteriormente mencionadas, regulan pues, el tratamiento legal "
         + "que deben seguir la EPS, para la ubicación y ejecución de las obras e instalaciones necesarias para la prestación de servicio de saneamiento."
         + "<br><br> Por lo expuesto y sujetos a la normatividad vigente, hacemos se su conocimiento que con nuestro personal técnico se realizará los siguientes trabajos:"
@@ -48,7 +48,7 @@ public class Plantillas {
   }
 
   public static String obtenerPlantillaCuerpoCartaGeneral() {
-    return "&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Es grato dirigirme a usted, para participarle el saludo institucional de EPS GRAU S.A. y al mismo tiempo manifestarle que, *** (Agregar descripción sobre la carta).<br><br>"
+    return "&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Es grato dirigirme a usted, para participarle el saludo institucional de EPS SEDACUSCO S.A. y al mismo tiempo manifestarle que, *** (Agregar descripción sobre la carta).<br><br>"
         + "&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Sin otro particular es propicia la ocasión para expresarle mi consideración y estima.<br><br>"
         + "&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Atentamente,";
   }

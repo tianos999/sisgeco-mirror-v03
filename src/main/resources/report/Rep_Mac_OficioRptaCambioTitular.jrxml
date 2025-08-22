@@ -96,7 +96,7 @@
 				<textElement>
 					<font size="11" isBold="true" isUnderline="true"/>
 				</textElement>
-				<textFieldExpression class="java.lang.String"><![CDATA["OFICIO Nº "+$F{num_oficio}+"-"+$F{oficio_anio}+"-EPS GRAU S.A.-JEFPAC-CC-J"+$F{abreviatura_zonal}]]></textFieldExpression>
+				<textFieldExpression class="java.lang.String"><![CDATA["OFICIO Nº "+$F{num_oficio}+"-"+$F{oficio_anio}+"-EPS SEDACUSCO S.A.-JEFPAC-CC-J"+$F{abreviatura_zonal}]]></textFieldExpression>
 			</textField>
 			<textField>
 				<reportElement stretchType="RelativeToTallestObject" x="25" y="67" width="530" height="24"/>

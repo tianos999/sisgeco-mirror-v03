@@ -414,7 +414,7 @@
 				<textElement verticalAlignment="Middle">
 					<font size="6"/>
 				</textElement>
-				<textFieldExpression><![CDATA["RESOLUCIÓN "+($F{v_resol_reconsideracion}?" DE RECURSO RECONSIDERACION":"DE PRIMERA INSTANCIA")+" N° " + String.format("%08d", $F{v_numero_resolucion})+"-"+$F{v_anio_resolucion}+"- EPS GRAU S.A.-"+$F{v_abreviatura_zonal}+"-CC"]]></textFieldExpression>
+				<textFieldExpression><![CDATA["RESOLUCIÓN "+($F{v_resol_reconsideracion}?" DE RECURSO RECONSIDERACION":"DE PRIMERA INSTANCIA")+" N° " + String.format("%08d", $F{v_numero_resolucion})+"-"+$F{v_anio_resolucion}+"- EPS SEDACUSCO S.A.-"+$F{v_abreviatura_zonal}+"-CC"]]></textFieldExpression>
 			</textField>
 			<textField>
 				<reportElement x="39" y="252" width="215" height="15" uuid="82f6a379-7114-4ad7-bc02-e03eb6b3d724"/>

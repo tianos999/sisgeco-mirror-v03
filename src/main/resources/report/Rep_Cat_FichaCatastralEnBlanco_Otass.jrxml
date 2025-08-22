@@ -23,7 +23,7 @@
 				<textElement textAlignment="Center" verticalAlignment="Middle">
 					<font size="14" isBold="true"/>
 				</textElement>
-				<textFieldExpression><![CDATA["FICHA DE DATOS CATASTRALES EPS GRAU S.A."]]></textFieldExpression>
+				<textFieldExpression><![CDATA["FICHA DE DATOS CATASTRALES EPS SEDACUSCO S.A."]]></textFieldExpression>
 			</textField>
 			<staticText>
 				<reportElement x="459" y="13" width="66" height="12" uuid="748e5ed8-4476-4478-92aa-ece648aa06a4"/>

@@ -238,7 +238,7 @@
 				<textElement textAlignment="Center" verticalAlignment="Middle">
 					<font isBold="true"/>
 				</textElement>
-				<text><![CDATA[EPS GRAU S.A]]></text>
+				<text><![CDATA[EPS SEDACUSCO S.A.]></text>
 			</staticText>
 			<staticText>
 				<reportElement x="64" y="20" width="185" height="20"/>

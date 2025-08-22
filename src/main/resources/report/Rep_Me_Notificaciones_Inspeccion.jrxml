@@ -126,7 +126,7 @@ INSPECCIÓN INTERNA / EXTERNA ]]></text>
 					<font size="11"/>
 				</textElement>
 				<textFieldExpression class="java.lang.String"><![CDATA["          Mediante la presente, comunicamos a usted que de conformidad al articulo 6.6.8 de la Resolución N° 028-2006 SUNASS-CD "+
-", personal autorizado de EPS GRAU S.A. nos apersonamos a su predio el día <style isBold=\"true\">"+$F{fec_inspeccion}+"</style> a horas <style isBold=\"true\">"+$F{hora_insp}+"</style> a realizar in situ la inspección "+
+", personal autorizado de EPS SEDACUSCO S.A. nos apersonamos a su predio el día <style isBold=\"true\">"+$F{fec_inspeccion}+"</style> a horas <style isBold=\"true\">"+$F{hora_insp}+"</style> a realizar in situ la inspección "+
 "servicios de agua potable y/o desagüe, por haberse registrado un elevado consumo para la facturación del mes de  <style isBold=\"true\"> "+$F{mes}.toUpperCase()+" </style> del presente año.\n"+
 "\n          Agredeceré estar presente en la inspección y brindarle las facilidades del caso a la persona que realizará la inspección."]]></textFieldExpression>
 			</textField>

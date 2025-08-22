@@ -465,11 +465,11 @@ function crearTablaTipoRecuperoDirectoObservadoRNRU_Cat(idDiv, idTabla, listDocA
 function listaHechoObservadoRealizadoRNRU_Cat(){
     var listaTipoRecuperoDirectoObservado=[{
        id:TIPO_RECUPERO_DIRECTO.SERVICIO_AGUA_SIN_AUTORIZACION,
-       tipoRecuperoDirecto:"USO DEL SERVICIO DE AGUA POTABLE SIN AUTORIZACI\xD3N DE LA EPS GRAU S.A.",
+       tipoRecuperoDirecto:"USO DEL SERVICIO DE AGUA POTABLE SIN AUTORIZACI\xD3N DE LA EPS SEDACUSCO S.A.",
        flagSeleccionado: false
     },{
         id:TIPO_RECUPERO_DIRECTO.SERVICIO_DESAGUE_SIN_AUTORIZACION,
-        tipoRecuperoDirecto:"USO DEL SERVICIO DE ALCANTARILLADO SIN AUTORIZACI\xD3N DE LA EPS GRAU S.A.",
+        tipoRecuperoDirecto:"USO DEL SERVICIO DE ALCANTARILLADO SIN AUTORIZACI\xD3N DE LA EPS SEDACUSCO S.A.",
         flagSeleccionado: false
     },{
         id:TIPO_RECUPERO_DIRECTO.BY_PASS,

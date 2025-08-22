@@ -99,7 +99,7 @@ Acta de Contrastación en Laboratorio del Medidor de Agua Potable]]></text>
 				<textElement verticalAlignment="Top">
 					<font size="11"/>
 				</textElement>
-				<textFieldExpression class="java.lang.String"><![CDATA["Siendo las "+$F{hora_inicio}+" horas del día "+$F{fecha}+"; el laboratorio de Medidores de EPS GRAU S.A. ha procedido a efectuar la contrastación en el laboratorio del medidor de agua potable, solicitada por:"]]></textFieldExpression>
+				<textFieldExpression class="java.lang.String"><![CDATA["Siendo las "+$F{hora_inicio}+" horas del día "+$F{fecha}+"; el laboratorio de Medidores de EPS SEDACUSCO S.A. ha procedido a efectuar la contrastación en el laboratorio del medidor de agua potable, solicitada por:"]]></textFieldExpression>
 			</textField>
 		</band>
 	</pageHeader>
@@ -124,7 +124,7 @@ Acta de Contrastación en Laboratorio del Medidor de Agua Potable]]></text>
 				<textElement>
 					<font size="11" isBold="false" pdfFontName="Helvetica"/>
 				</textElement>
-				<text><![CDATA[EPS GRAU S.A.]]></text>
+				<text><![CDATA[EPS SEDACUSCO S.A.]]></text>
 			</staticText>
 			<staticText>
 				<reportElement key="staticText-9" x="192" y="25" width="343" height="18"/>

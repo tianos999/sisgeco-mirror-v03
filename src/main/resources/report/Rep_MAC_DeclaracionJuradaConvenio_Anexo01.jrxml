@@ -179,7 +179,7 @@
 				</textElement>
 				<textFieldExpression class="java.lang.String"><![CDATA["de "+$P{nombre_titular}+", identificado con "+$P{desc_tipodoc_titu_t}+" N° "+$P{num_doc_titu}+" titular del predio "
 +"ubicado en <b>"+$P{dir_predio1}+"</b>, el mismo que tiene el Suministro N° <b>"+$P{num_inscripcion}+"</b>;"
-+" y se encuentra <b>"+ $P{motivo}+"</b> motivo por el cual me presento ante EPS GRAU S.A. con la finalidad de:"]]></textFieldExpression>
++" y se encuentra <b>"+ $P{motivo}+"</b> motivo por el cual me presento ante EPS SEDACUSCO S.A. con la finalidad de:"]]></textFieldExpression>
 			</textField>
 			<textField isBlankWhenNull="true">
 				<reportElement x="427" y="349" width="28" height="22"/>

@@ -186,7 +186,7 @@ function busquedaResolucionApelada_Mac(numReclamo) {
             var resolucionApeladaAnioZonal = dat.resolucionApeladaAnioZonal;
 
             $("#lblParteAccionanteSAS_Mac").text(":  " + cliente);
-            $("#lblEmpPrestadoraSAS_Mac").text(":  EPS GRAU S.A.");
+            $("#lblEmpPrestadoraSAS_Mac").text(":  EPS SEDACUSCO S.A.");
             $("#lblNumeroReclamoSAS_Mac").text(":  " + numeroReclamo);
             $("#lblFechaReclamoSAS_Mac").text(":  " + fechaReclamo);
             $("#lblNumeroApelacionSAS_Mac").text(":  " + numeroRecursoApelacion);

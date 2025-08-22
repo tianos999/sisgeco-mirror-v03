@@ -407,7 +407,7 @@ public class ReclamoDao implements ReclamoDaoLocal {
 
 			esReclamoRegistradoPorWeb = Parametro.idTipoPlataformaT_PAGINA_WEB.getInteger()
 					.equals(tbReclamo.getIdTipoPlataformaT());
-			String textoOV = esReclamoRegistradoPorWeb ? " EN LA OFICINA VIRTUAL DE EPS GRAU S.A. " : " ";
+			String textoOV = esReclamoRegistradoPorWeb ? " EN LA OFICINA VIRTUAL DE EPS SEDACUSCO S.A. " : " ";
 			String mensaje = plantillaServicio.procesarPlantilla(Constantes.PLANTILLA_RESPUESTA_REGISTRO_RECLAMO,
 					parametrosEmail);
 			String anexoTituloMensaje = "(" + Constantes.RR_CODIGO_PARA_CORREO + "/" + descProvincia + " - "

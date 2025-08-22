@@ -201,7 +201,7 @@ public class ControladorSeguridad {
         if (ok) {
           StringBuilder mensajeMail = new StringBuilder();
           String retcar = "\n";
-          mensajeMail.append("Sistema Comercial EPS GRAU S.A").append(retcar).append(retcar);
+          mensajeMail.append("Sistema Comercial EPS SEDACUSCO S.A.).append(retcar).append(retcar);
           mensajeMail.append("Se ha solicitado el cambio de Contraseña").append(retcar);
           mensajeMail.append("Nombre Usuario: ").append(usuario.getNombreCalculado())
               .append(retcar);

@@ -113,7 +113,7 @@
                         <tr>
                             <td>PRIMERO:</td>
                         </tr>
-                        <tr><td>La EPS GRAU S.A.</td></tr>                
+                        <tr><td>La EPS SEDACUSCO S.A.</td></tr>                
                         <tr>                    
                             <td colspan="4">
                                 <textarea id="txtArticuloPrimeroRAE_Mac" cols="120" rows="4" class="textUpper textRAE_Mac"></textarea>

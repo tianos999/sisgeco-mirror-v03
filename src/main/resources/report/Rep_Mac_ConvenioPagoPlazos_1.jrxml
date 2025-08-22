@@ -64,16 +64,16 @@
 				<textElement textAlignment="Justified" lineSpacing="Single" markup="html">
 					<font fontName="SansSerif" size="10"/>
 				</textElement>
-				<text><![CDATA[<b>SÉPTIMA.-</b>Queda convenido que en caso de incumplimiento por parte de <b> EL USUARIO </b> de cualquiera de los t&eacute;rminos y condiciones del presente convenio, <b> LA EPS GRAU S.A. </b> quedar&aacute; plenamente facultados para ejercer las acciones legales pertinentes de acuerdo al ordenamiento jur&iacute;dico vigente.]]></text>
+				<text><![CDATA[<b>SÉPTIMA.-</b>Queda convenido que en caso de incumplimiento por parte de <b> EL USUARIO </b> de cualquiera de los t&eacute;rminos y condiciones del presente convenio, <b> LA EPS SEDACUSCO S.A. </b> quedar&aacute; plenamente facultados para ejercer las acciones legales pertinentes de acuerdo al ordenamiento jur&iacute;dico vigente.]]></text>
 			</staticText>
 			<textField>
 				<reportElement x="10" y="6" width="545" height="137"/>
 				<textElement textAlignment="Justified" lineSpacing="Single" markup="html">
 					<font fontName="SansSerif" size="10" isUnderline="false" isStrikeThrough="false"/>
 				</textElement>
-				<textFieldExpression class="java.lang.String"><![CDATA["Conste por el presente un convenio extrajudicial de pago a plazos, que celebran de una parte la <b>ENTIDAD PRESTADORA DE SERVICIOS DE SANEAMIENTO GRAU S.A</b> con RUC N° 20102762925 y con domicilio en Jr. La Arena S/N Sta. Ana, a quien en lo sucesivo se le denominar&aacute; <b> LA EPS GRAU S.A. </b>; y de otra parte <b>"+$P{nombre_usuario}+"</b> , identificado con DNI/RUC N° <b>"+$P{cod_cliente}+"</b>, código de inscripción N° <b>"+$P{num_inscripcion}+"</b>, c&oacute;digo catastral N° <b>"+$P{cod_catas}+"</b> y con domicilio en <b>"+$P{direcc}+"</b> a quien en lo sucesivo se le denominar&aacute; <b>EL USUARIO</b>; en los t&eacute;rminos contenidos en las cl&aacute;usulas siguientes:<br>"+
+				<textFieldExpression class="java.lang.String"><![CDATA["Conste por el presente un convenio extrajudicial de pago a plazos, que celebran de una parte la <b>ENTIDAD PRESTADORA DE SERVICIOS DE SANEAMIENTO GRAU S.A</b> con RUC N° 20102762925 y con domicilio en Jr. La Arena S/N Sta. Ana, a quien en lo sucesivo se le denominar&aacute; <b> LA EPS SEDACUSCO S.A. </b>; y de otra parte <b>"+$P{nombre_usuario}+"</b> , identificado con DNI/RUC N° <b>"+$P{cod_cliente}+"</b>, código de inscripción N° <b>"+$P{num_inscripcion}+"</b>, c&oacute;digo catastral N° <b>"+$P{cod_catas}+"</b> y con domicilio en <b>"+$P{direcc}+"</b> a quien en lo sucesivo se le denominar&aacute; <b>EL USUARIO</b>; en los t&eacute;rminos contenidos en las cl&aacute;usulas siguientes:<br>"+
 "<b>ANTECEDENTES</b><br>"+
-"<b>PRIMERA.- EL USUARIO </b>tiene una deuda pendiente de pago a <b>LA EPS GRAU S.A.</b> por la suma total de S/<b>***"+$P{monto}+"</b>("+$P{REPORT_SCRIPTLET}.convertirLetras($P{monto}.intValue())+" CON "+$V{decimales}.intValue()+"/100 SOLES"+"), por concepto de uso de los servicios de agua potable y/o alcantarillado."]]></textFieldExpression>
+"<b>PRIMERA.- EL USUARIO </b>tiene una deuda pendiente de pago a <b>LA EPS SEDACUSCO S.A.</b> por la suma total de S/<b>***"+$P{monto}+"</b>("+$P{REPORT_SCRIPTLET}.convertirLetras($P{monto}.intValue())+" CON "+$V{decimales}.intValue()+"/100 SOLES"+"), por concepto de uso de los servicios de agua potable y/o alcantarillado."]]></textFieldExpression>
 			</textField>
 			<textField pattern="">
 				<reportElement x="10" y="259" width="545" height="50"/>
@@ -103,7 +103,7 @@
 				<textElement textAlignment="Justified" lineSpacing="Single" markup="html">
 					<font fontName="SansSerif" size="10"/>
 				</textElement>
-				<text><![CDATA[<b>QUINTA.-</b>Queda establecido que todos los pagos se realizar&aacute;n en el domicilio de <b> LA EPS GRAU S.A. </b> y se efectuar&aacute;n con dinero en efectivo en las cantidades y oportunidades acordadas en la cl&aacute;usula anterior.]]></text>
+				<text><![CDATA[<b>QUINTA.-</b>Queda establecido que todos los pagos se realizar&aacute;n en el domicilio de <b> LA EPS SEDACUSCO S.A. </b> y se efectuar&aacute;n con dinero en efectivo en las cantidades y oportunidades acordadas en la cl&aacute;usula anterior.]]></text>
 			</staticText>
 			<staticText>
 				<reportElement x="10" y="207" width="545" height="52"/>
@@ -111,7 +111,7 @@
 					<font fontName="SansSerif" size="10"/>
 				</textElement>
 				<text><![CDATA[<b>CONTENIDO Y CONDICIONES</b><br>
-<b>TERCERA.-</b><b> LA EPS GRAU S.A. </b> se compromete a reestablecer el servicio de agua potable y/o alcantarillado a <b>EL USUARIO</b> una vez pagada la cuota inicial y derecho de reapertura del servicio. Asimismo <b>EL USUARIO</b> se compromete en cancelar puntualmente las cuotas pactadas.]]></text>
+<b>TERCERA.-</b><b> LA EPS SEDACUSCO S.A. </b> se compromete a reestablecer el servicio de agua potable y/o alcantarillado a <b>EL USUARIO</b> una vez pagada la cuota inicial y derecho de reapertura del servicio. Asimismo <b>EL USUARIO</b> se compromete en cancelar puntualmente las cuotas pactadas.]]></text>
 			</staticText>
 			<staticText>
 				<reportElement x="10" y="587" width="544" height="50"/>
@@ -134,7 +134,7 @@
 				<textElement textAlignment="Justified" lineSpacing="Single" markup="html">
 					<font fontName="SansSerif" size="10"/>
 				</textElement>
-				<text><![CDATA[<b>NOVENA.-</b> En caso de predio deshabilitado,  <b> LA EPS GRAU S.A. </b> y <b> EL USUARIO </b>, s&oacute;lo podr&aacute;n convenir la cancelaci&oacute;n mensual del pago de la deuda. De originarse la autoreapertura del servicio de agua potable y/o alcantarillado, se aplicar&aacute; la denuncia penal respectiva.]]></text>
+				<text><![CDATA[<b>NOVENA.-</b> En caso de predio deshabilitado,  <b> LA EPS SEDACUSCO S.A. </b> y <b> EL USUARIO </b>, s&oacute;lo podr&aacute;n convenir la cancelaci&oacute;n mensual del pago de la deuda. De originarse la autoreapertura del servicio de agua potable y/o alcantarillado, se aplicar&aacute; la denuncia penal respectiva.]]></text>
 			</staticText>
 			<staticText>
 				<reportElement x="10" y="489" width="544" height="48"/>

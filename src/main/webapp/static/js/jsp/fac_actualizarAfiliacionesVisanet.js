@@ -172,7 +172,7 @@ function openTokenizacionVisanet(idPedido, sessionKey, merchantId, userToken) {
         channel: 'paycard',
         merchantid: merchantId,
         formbuttoncolor: '#28b62c',
-        merchantname: 'EPS GRAU S.A.',
+        merchantname: 'EPS SEDACUSCO S.A.',
         purchasenumber: idPedido,
         amount: '0.01',
         cardholdername: 'EPS',

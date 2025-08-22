@@ -39,7 +39,7 @@
 					<font fontName="SansSerif" size="12" isBold="true" isItalic="false" isUnderline="false" isStrikeThrough="false" pdfFontName="Helvetica" isPdfEmbedded="false"/>
 					<paragraph lineSpacing="Single"/>
 				</textElement>
-				<textFieldExpression><![CDATA["DOCUMENTO DE RESOLUCIÓN ENVIADO POR SUNASS A EPS GRAU S.A."]]></textFieldExpression>
+				<textFieldExpression><![CDATA["DOCUMENTO DE RESOLUCIÓN ENVIADO POR SUNASS A EPS SEDACUSCO S.A."]]></textFieldExpression>
 			</textField>
 			<textField>
 				<reportElement x="56" y="73" width="386" height="15" uuid="e60fb1d5-c7cc-44f7-897f-4997381e1384">

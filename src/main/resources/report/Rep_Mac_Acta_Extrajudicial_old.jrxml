@@ -67,14 +67,14 @@
 				<textElement verticalAlignment="Middle">
 					<font size="10" isBold="true"/>
 				</textElement>
-				<textFieldExpression class="java.lang.String"><![CDATA["ACTA TRANSACCION EXTRAJUDICIAL N° "+$F{id_corr_recurso_apelacion_acta_extrajudicial}+" - "+$F{anio}+" - EPS GRAU S.A. -"+$F{abreviatura_zonal}+"-JPAC"]]></textFieldExpression>
+				<textFieldExpression class="java.lang.String"><![CDATA["ACTA TRANSACCION EXTRAJUDICIAL N° "+$F{id_corr_recurso_apelacion_acta_extrajudicial}+" - "+$F{anio}+" - EPS SEDACUSCO S.A. -"+$F{abreviatura_zonal}+"-JPAC"]]></textFieldExpression>
 			</textField>
 			<staticText>
 				<reportElement x="27" y="81" width="210" height="29"/>
 				<textElement>
 					<font size="8"/>
 				</textElement>
-				<text><![CDATA[En los ambientes de EPS GRAU S.A se reunieron para transar:]]></text>
+				<text><![CDATA[En los ambientes de EPS SEDACUSCO S.A.se reunieron para transar:]]></text>
 			</staticText>
 			<staticText>
 				<reportElement x="27" y="117" width="54" height="20"/>
@@ -123,7 +123,7 @@
 				<textElement verticalAlignment="Middle">
 					<font size="8" isBold="true" isUnderline="true"/>
 				</textElement>
-				<text><![CDATA[POR EPS GRAU S.A:]]></text>
+				<text><![CDATA[POR EPS SEDACUSCO S.A.]]></text>
 			</staticText>
 			<staticText>
 				<reportElement x="262" y="99" width="224" height="19"/>
@@ -247,7 +247,7 @@
 				<textElement textAlignment="Justified" verticalAlignment="Top" markup="html">
 					<font size="8"/>
 				</textElement>
-				<textFieldExpression class="java.lang.String"><![CDATA["En mérito:<br/>- Código Civil, TITULO VII, sobre la Transaccion, Art. 130, que dice: \"Por la transacción las partes, haciendose concesiones recíprocas, deciden sobre algún asunto dudoso o litigioso, evitando el pleito que podría promoverse o finalizando el que está iniciado\"<br/>- Código Civil, TITULO VII, sobre la Transaccion, Ejecución de la transacción judicial y extrajudicial, Art. 1312. Que dice:\"La transacción judicial se ejecuta de la misma manera que la sentencia y la extrajudicial en la vía ejecutiva.\"<br/>- Código Procesal Civil, Capítulo III del sobre la Transacción Judicial, Oportunidad de la transacción, Art 334, que dice: \"En cualquier estado del proceso las partes pueden transigir su conflicto de intereses,incluso durante el trámite del recurso de casación y aun cuando la causa esté al voto o en discorda.<br/>- LEY N° 27444, Ley del Procedimiento Administrativo General, Capítulo VIII, Fin del Procedimiento, Art. 186, Que dice \"Pondrán fin al procedimiento las resoluciones que se pronuncian sobre el fondo del asunto, el silencio administrativo positivo, el silencio administrativo negativo en el caso que se refiere el inciso 4) del artículo 188, el sesistimiento, la declaracion de abandono, los acuerdos adoptados como consecuencia de conciliacion o transaccion extrajudicial que tengan por objeto poner fin al procedimiento y la prestación efectiva de lo pedido a conformidad del administrado en caso de petición graciable.<br/> - Reglamento General de Reclamos de Usuarios de Servicios de Saneamiento, DS N° 066-2006-SUNASS, Capítulo 3, Etapa de conciliacion, Art. 18 y Art. 19 sobre citación y acuerdos respectivamente.<br/> EPS GRAU S.A., y la parte accionante a través de la presente acta de Transacción Extrajudicial, se comprometen a dar por finalizado el reclamo motivo de la presente negociación, bajo los terminos siguientes:"]]></textFieldExpression>
+				<textFieldExpression class="java.lang.String"><![CDATA["En mérito:<br/>- Código Civil, TITULO VII, sobre la Transaccion, Art. 130, que dice: \"Por la transacción las partes, haciendose concesiones recíprocas, deciden sobre algún asunto dudoso o litigioso, evitando el pleito que podría promoverse o finalizando el que está iniciado\"<br/>- Código Civil, TITULO VII, sobre la Transaccion, Ejecución de la transacción judicial y extrajudicial, Art. 1312. Que dice:\"La transacción judicial se ejecuta de la misma manera que la sentencia y la extrajudicial en la vía ejecutiva.\"<br/>- Código Procesal Civil, Capítulo III del sobre la Transacción Judicial, Oportunidad de la transacción, Art 334, que dice: \"En cualquier estado del proceso las partes pueden transigir su conflicto de intereses,incluso durante el trámite del recurso de casación y aun cuando la causa esté al voto o en discorda.<br/>- LEY N° 27444, Ley del Procedimiento Administrativo General, Capítulo VIII, Fin del Procedimiento, Art. 186, Que dice \"Pondrán fin al procedimiento las resoluciones que se pronuncian sobre el fondo del asunto, el silencio administrativo positivo, el silencio administrativo negativo en el caso que se refiere el inciso 4) del artículo 188, el sesistimiento, la declaracion de abandono, los acuerdos adoptados como consecuencia de conciliacion o transaccion extrajudicial que tengan por objeto poner fin al procedimiento y la prestación efectiva de lo pedido a conformidad del administrado en caso de petición graciable.<br/> - Reglamento General de Reclamos de Usuarios de Servicios de Saneamiento, DS N° 066-2006-SUNASS, Capítulo 3, Etapa de conciliacion, Art. 18 y Art. 19 sobre citación y acuerdos respectivamente.<br/> EPS SEDACUSCO S.A., y la parte accionante a través de la presente acta de Transacción Extrajudicial, se comprometen a dar por finalizado el reclamo motivo de la presente negociación, bajo los terminos siguientes:"]]></textFieldExpression>
 			</textField>
 			<staticText>
 				<reportElement x="27" y="465" width="96" height="20"/>

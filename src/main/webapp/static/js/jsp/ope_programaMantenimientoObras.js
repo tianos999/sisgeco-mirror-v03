@@ -124,7 +124,7 @@ function crearTablaPMYO_OPE() {
         pager: "#pTablaPMYO_OPE",
         viewrecords: true,
         sortname: 'idPrograma',
-        caption: "PROGRAMA DE MANTENIMIENTO Y OBRAS DE EPS GRAU S.A."
+        caption: "PROGRAMA DE MANTENIMIENTO Y OBRAS DE EPS SEDACUSCO S.A."
     });
     $.addBtnImprimir("#tablaPMYO_OPE");
     $.addFuncBuscar("#tablaPMYO_OPE");

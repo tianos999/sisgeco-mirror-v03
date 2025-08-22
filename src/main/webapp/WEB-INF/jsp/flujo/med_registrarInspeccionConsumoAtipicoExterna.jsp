@@ -52,7 +52,7 @@
             <input type="radio" name="miRadioCausaNoInspeccionExterna" id="rbtRadioCausaExternaTitularRICAI_Med" class="tdMid" />
             <label id="lblCausa1ExternaRICAI_Med" for="rbtRadioCausaExternaTitularRICAI_Med" class="tdMid"> CAUSA ATRIBUIBLE AL TITULAR</label>
             <input type="radio" name="miRadioCausaNoInspeccionExterna" id="rbtRadioCausaExternaEPSGrauRICAI_Med" class="tdMid" /> 
-            <label id="lblCausa2ExternaRICAI_Med" for="rbtRadioCausaExternaEPSGrauRICAI_Med" class="tdMid" > CAUSA ATRIBUIBLE A EPS GRAU S.A.</label>
+            <label id="lblCausa2ExternaRICAI_Med" for="rbtRadioCausaExternaEPSGrauRICAI_Med" class="tdMid" > CAUSA ATRIBUIBLE A EPS SEDACUSCO S.A.</label>
         </div>
         </tr>
         <tr align="left">

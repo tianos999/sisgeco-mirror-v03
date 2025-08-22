@@ -61,7 +61,7 @@
 				<textElement textAlignment="Justified" verticalAlignment="Middle" lineSpacing="Single" markup="html">
 					<font size="10"/>
 				</textElement>
-				<textFieldExpression class="java.lang.String"><![CDATA["Mediante la presente, comunicamos a Ud. y/o representante acreditado Sr. <b>"+($F{nombre_cliente}==null?" ":$F{nombre_cliente})+"</b> que el día  <b>"+($F{fecha_inspeccion}==null?"___":$F{fecha_inspeccion})+"</b> a horas <b>"+($F{hora_inspeccion}==null?"___":new SimpleDateFormat("hh:mm a").format($F{hora_inspeccion}))+"</b> personal autorizado de INDUSTRIAS TRIVECA S.A. autorizados por EPS GRAU S.A. nos apersonaremos a su predio materia de reclamo, a realizar IN SITU la inspección de servicios de agua potable y/o desague, sobre su reclamo presentado N° <b>"+$P{num_reclamo}+"</b> de fecha <b>"+($F{fecha_reclamo}==null?"___":$F{fecha_reclamo})+"</b>."]]></textFieldExpression>
+				<textFieldExpression class="java.lang.String"><![CDATA["Mediante la presente, comunicamos a Ud. y/o representante acreditado Sr. <b>"+($F{nombre_cliente}==null?" ":$F{nombre_cliente})+"</b> que el día  <b>"+($F{fecha_inspeccion}==null?"___":$F{fecha_inspeccion})+"</b> a horas <b>"+($F{hora_inspeccion}==null?"___":new SimpleDateFormat("hh:mm a").format($F{hora_inspeccion}))+"</b> personal autorizado de INDUSTRIAS TRIVECA S.A. autorizados por EPS SEDACUSCO S.A. nos apersonaremos a su predio materia de reclamo, a realizar IN SITU la inspección de servicios de agua potable y/o desague, sobre su reclamo presentado N° <b>"+$P{num_reclamo}+"</b> de fecha <b>"+($F{fecha_reclamo}==null?"___":$F{fecha_reclamo})+"</b>."]]></textFieldExpression>
 			</textField>
 			<textField>
 				<reportElement x="10" y="252" width="528" height="28"/>

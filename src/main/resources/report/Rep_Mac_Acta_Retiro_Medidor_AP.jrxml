@@ -80,7 +80,7 @@
 				<textElement lineSpacing="1_1_2">
 					<font size="8"/>
 				</textElement>
-				<textFieldExpression class="java.lang.String"><![CDATA["Siendo las _____________________ horas, del día ________________________________ EPS GRAU S.A."+
+				<textFieldExpression class="java.lang.String"><![CDATA["Siendo las _____________________ horas, del día ________________________________ EPS SEDACUSCO S.A."+
 " ha procedido a retirar el medidor en la conexión domiciliaria de agua potable, a solicitud de:"]]></textFieldExpression>
 			</textField>
 			<staticText>

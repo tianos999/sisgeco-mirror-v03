@@ -132,7 +132,7 @@
 			<textField>
 				<reportElement stretchType="RelativeToBandHeight" x="26" y="118" width="495" height="165" uuid="7f361eab-7279-49d2-9d4f-0d5099ad7cbf"/>
 				<textElement textAlignment="Justified" markup="html"/>
-				<textFieldExpression><![CDATA["       Es grato dirigirme a usted con la finalidad de comunicarle que, de acuerdo a la evaluación técnica realizada por la EPS GRAU S.A., se le otorga "+
+				<textFieldExpression><![CDATA["       Es grato dirigirme a usted con la finalidad de comunicarle que, de acuerdo a la evaluación técnica realizada por la EPS SEDACUSCO S.A., se le otorga "+
 "<b>CERTIFICADO DE FACTIBILIDAD para el(los) servicio(s) de "+(($F{fact_agua} && $F{fact_desa})?"AGUA Y DESAGUE":($F{fact_agua}.equals(false) && $F{fact_desa})?"DESAGUE":($F{fact_desa}.equals(false) && $F{fact_agua})?"AGUA":"")+"</b>"+
 ", para el inmueble ubicado en "+
 $F{direccion_predio}
@@ -144,7 +144,7 @@ $F{direccion_predio}
 +"El presente presupuesto está sujeto a variación por incremento de precios que apruebe y disponga SUNASS."
 +"<br><br>"+
 "<b>"+"La presente factibilidad no otorga al solicitante derecho para realizar por cuenta propia la instalación de los servicios, ni hacer manipulación de las redes de agua potable y alcantarillado"+
-"</b>"+" propiedad de la EPS GRAU S.A. La instalación de los servicios será realizada por EPS GRAU S.A. previo pago del presupuesto correspondiente"]]></textFieldExpression>
+"</b>"+" propiedad de la EPS SEDACUSCO S.A. La instalación de los servicios será realizada por EPS SEDACUSCO S.A. previo pago del presupuesto correspondiente"]]></textFieldExpression>
 			</textField>
 			<staticText>
 				<reportElement x="26" y="283" width="451" height="20" uuid="af55a329-1fa8-460e-bc14-d40b885f0a19"/>

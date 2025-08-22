@@ -187,7 +187,7 @@ public class GenerarEstadisticaConsumoBusiness implements GenerarEstadisticaCons
     public List<LugaresContrastacionBean> buscarLugaresContrastacion() throws Exception {
         List lista = null;
         lista = new ArrayList(1);
-        lista.add(new LugaresContrastacionBean("PI", "EPS GRAU S.A."));
+        lista.add(new LugaresContrastacionBean("PI", "EPS SEDACUSCO S.A."));
         lista.add(new LugaresContrastacionBean("LI", "TRIVECA"));
         return lista;
     }

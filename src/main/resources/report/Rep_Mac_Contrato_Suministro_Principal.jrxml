@@ -1032,7 +1032,7 @@
 			<textField>
 				<reportElement x="0" y="4" width="553" height="67"/>
 				<textElement textAlignment="Justified" markup="html"/>
-				<textFieldExpression class="java.lang.String"><![CDATA["      Conste por el presente documento el Contrato de Prestación de Servicios de Agua Potable y Alcantarillado Sanitario que celebran de una parte la ENTIDAD PRESTADORA DE SERVICIOS DE SANEAMIENTO GRAU S.A, en adelante EPS GRAU S.A con RUC 20102762925 y con domicilio Jr. Zelaya S/N-Santa Ana Piura y de otra parte, el (a) señor (a)"+
+				<textFieldExpression class="java.lang.String"><![CDATA["      Conste por el presente documento el Contrato de Prestación de Servicios de Agua Potable y Alcantarillado Sanitario que celebran de una parte la ENTIDAD PRESTADORA DE SERVICIOS DE SANEAMIENTO GRAU S.A, en adelante EPS SEDACUSCO S.A.con RUC 20102762925 y con domicilio Jr. Zelaya S/N-Santa Ana Piura y de otra parte, el (a) señor (a)"+
 " <strong>"+($F{nombre_t}!=null?$F{nombre_t}:"-")+"</strong> , cuyos datos figuran en la Cláusula Primera(en adelante EL TITULAR DE LA CONEXIÓN DOMICILIARIA), de acuerdo con los siguientes términos y condiciones."]]></textFieldExpression>
 			</textField>
 			<staticText>

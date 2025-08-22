@@ -7923,7 +7923,7 @@ public class BusinessPagos implements BusinessPagosLocal {
         tbEmailDebitoAutomatico.setIdCorrAfiliadoPagoProgramadoVisanetAutorizacion(
             autorizacion.getIdCorrAfiliadoPagoProgramadoVisanetAutorizacion());
         color = "#008F39";// Verde
-        asuntoEmail = "DÉBITO AUTOMÁTICO PROCESADO CORRECTAMENTE - EPS GRAU S.A. ";
+        asuntoEmail = "DÉBITO AUTOMÁTICO PROCESADO CORRECTAMENTE - EPS SEDACUSCO S.A. ";
         mensajeMailIntermedio += "<br><br>MONTO DEBITADO: " + "S/ "
             + (autorizacion.getMonto()).setScale(2, BigDecimal.ROUND_HALF_UP);
         mensajeMailIntermedio += "<br><br>TICKET DE PAGO: " + autorizacion.getIdCorrTicket();
@@ -7937,7 +7937,7 @@ public class BusinessPagos implements BusinessPagosLocal {
         tbEmailDebitoAutomatico.setIdCorrAfiliadoPagoProgramadoVisanetAutorizacion(
             autorizacion.getIdCorrAfiliadoPagoProgramadoVisanetAutorizacion());
         color = "#CB3234";// Rojo
-        asuntoEmail = "ERROR AL DEBITAR DEUDA ACTUAL - EPS GRAU S.A. ";
+        asuntoEmail = "ERROR AL DEBITAR DEUDA ACTUAL - EPS SEDACUSCO S.A. ";
         mensajeMailIntermedio +=
             "<br><br>MOTIVO:  Al intentar debitar se obtuvo el siguiente error: "
                 + autorizacion.getDescripcionAccion()
@@ -7950,7 +7950,7 @@ public class BusinessPagos implements BusinessPagosLocal {
         break;
       case idTipoAsuntoEmailNiubiz_TARJETA_VENCIDA:
         tbEmailDebitoAutomatico.setDebitoRealizado(Boolean.FALSE);
-        asuntoEmail = "ERROR AL DEBITAR DEUDA ACTUAL - EPS GRAU S.A. ";
+        asuntoEmail = "ERROR AL DEBITAR DEUDA ACTUAL - EPS SEDACUSCO S.A. ";
         color = "#CB3234";// Rojo
         mensajeMailIntermedio +=
             "<br><br>MOTIVO:  La tarjeta afiliada al débito ESTÁ se encuentra vencida, por ello se ha procedido a desafiliarla automáticamente. Puede volver a afiliarse con otra tarjeta en el siguiente enlace: https://sisgeco.epsgrau.pe/sisgeco-ws/tokenizacion/solicitud_afiliacion. Recuerda que puedes pagar tu deuda por nuestra página web https://epsgrau.pe/webpage/oficinavirtual/pagos-digitales/ o por cualquiera de nuestros canales de recaudación.";
@@ -7964,14 +7964,14 @@ public class BusinessPagos implements BusinessPagosLocal {
       case idTipoAsuntoEmailNiubiz_CLIENTE_SIN_DEUDA:
         tbEmailDebitoAutomatico.setDebitoRealizado(Boolean.FALSE);
         color = "#474B4E";// Gris
-        asuntoEmail = "NO SE REALIZÓ EL DÉBITO AUTOMÁTICO - EPS GRAU S.A. ";
+        asuntoEmail = "NO SE REALIZÓ EL DÉBITO AUTOMÁTICO - EPS SEDACUSCO S.A. ";
         mensajeMailIntermedio += "<br><br>MOTIVO:  No tiene deuda.";
         flagIntentoDebito = true;
         break;
       case idTipoAsuntoEmailNiubiz_DEUDA_SUPERA_MONTO_MAXIMO:
         tbEmailDebitoAutomatico.setDebitoRealizado(Boolean.FALSE);
         color = "#CB3234";
-        asuntoEmail = "NO SE REALIZÓ EL DÉBITO AUTOMÁTICO - EPS GRAU S.A. ";
+        asuntoEmail = "NO SE REALIZÓ EL DÉBITO AUTOMÁTICO - EPS SEDACUSCO S.A. ";
         mensajeMailIntermedio += "<br><br>MOTIVO:  Usted especificó como monto máximo S/ "
             + autorizacion.getIdCorrAfiliadoPagoProgramadoVisanet().getMontoMaximo()
             + " y su deuda actual es S/ " + campoAdicional
@@ -7981,14 +7981,14 @@ public class BusinessPagos implements BusinessPagosLocal {
       case idTipoAsuntoEmailNiubiz_DESAFILIACION_DEBITO_AUTOMATICO:
         tbEmailDebitoAutomatico.setDebitoRealizado(Boolean.FALSE);
         color = "#1678A9";
-        asuntoEmail = "DESAFILIACIÓN A DÉBITO AUTOMÁTICO - EPS GRAU S.A. ";
+        asuntoEmail = "DESAFILIACIÓN A DÉBITO AUTOMÁTICO - EPS SEDACUSCO S.A. ";
         mensajeMailIntermedio += "<br><br>" + campoAdicional;
         tbEmailDebitoAutomatico.setDescripcion(campoAdicional);
         break;
       case idTipoAsuntoEmailNiubiz_ACTUALIZACION_AFILIACION_DEBITO_AUTOMATICO:
         tbEmailDebitoAutomatico.setDebitoRealizado(Boolean.FALSE);
         color = "#1678A9";
-        asuntoEmail = "ACTUALIZACIÓN DE AFILIACIÓN A DÉBITO AUTOMÁTICO - EPS GRAU S.A. ";
+        asuntoEmail = "ACTUALIZACIÓN DE AFILIACIÓN A DÉBITO AUTOMÁTICO - EPS SEDACUSCO S.A. ";
         mensajeMailIntermedio += "<br><br>" + campoAdicional;
         tbEmailDebitoAutomatico.setDescripcion(campoAdicional);
         break;
@@ -8034,7 +8034,7 @@ public class BusinessPagos implements BusinessPagosLocal {
     mensajeMail +=
         "<br><br><p><img style='max-width: 100%' src='https://www.epsgrau.pe/webpage/controlador/archivos/20523.png'/></p>";
     mensajeMail +=
-        "<br><br><p style='font-family:Candara;font-size:13px;'><strong style='font-family:Candara;font-size:13px;'>Este correo es enviado automáticamente, por favor no respondas a este correo electrónico.</strong> Esta comunicación ha sido enviada por EPS GRAU S.A. El contenido de este email es confidencial, si lo ha recibido por error ignórelo.";
+        "<br><br><p style='font-family:Candara;font-size:13px;'><strong style='font-family:Candara;font-size:13px;'>Este correo es enviado automáticamente, por favor no respondas a este correo electrónico.</strong> Esta comunicación ha sido enviada por EPS SEDACUSCO S.A. El contenido de este email es confidencial, si lo ha recibido por error ignórelo.";
     mensajeMail +=
         "<br><br>" + Fecha.cambiarFormatoInmediato(new Date(), "dd/MM/YYYY hh:mm:ss a") + "</p>";
     mensajeMail +=

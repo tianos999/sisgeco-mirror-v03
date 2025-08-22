@@ -124,7 +124,7 @@ function crearTablaMPMYO_MAC() {
         pager: "#pTablaMPMYO_MAC",
         viewrecords: true,
         sortname: 'idPrograma',
-        caption: "PROGRAMA DE MANTENIMIENTO Y OBRAS DE EPS GRAU S.A."
+        caption: "PROGRAMA DE MANTENIMIENTO Y OBRAS DE EPS SEDACUSCO S.A."
     });
     $.addBtnImprimir("#tablaMPMYO_MAC");
     $.addFuncBuscar("#tablaMPMYO_MAC");

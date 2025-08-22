@@ -216,7 +216,7 @@ $V{total_1}
 				<textElement textAlignment="Center" verticalAlignment="Middle" markup="none">
 					<font size="7"/>
 				</textElement>
-				<textFieldExpression class="java.lang.String"><![CDATA["EPS GRAU S.A.\nOficina de Informática"]]></textFieldExpression>
+				<textFieldExpression class="java.lang.String"><![CDATA["EPS SEDACUSCO S.A.\nOficina de Informática"]]></textFieldExpression>
 			</textField>
 			<textField>
 				<reportElement x="130" y="11" width="330" height="43"/>

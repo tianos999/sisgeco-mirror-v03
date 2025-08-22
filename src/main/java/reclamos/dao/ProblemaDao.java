@@ -141,7 +141,7 @@ public class ProblemaDao implements ProblemaDaoLocal {
 			String finDocumento = " </body></html>";
 			mensajeMail += inicioDocumento;
 			mensajeMail += inicioContainer;
-			mensajeMail += "<img style='max-width: 100%' src='https://www.epsgrau.pe/webpage/controlador/archivos/19865.png' alt='EPS GRAU S.A.'/>";
+			mensajeMail += "<img style='max-width: 100%' src='https://www.epsgrau.pe/webpage/controlador/archivos/19865.png' alt='EPS SEDACUSCO S.A.'/>";
 			mensajeMail += "<br><br><p style='color: #26457C;display: inline;'>Te informamos que se ha solucionado el problema:</p>";
 			mensajeMail += "<br><br><p style='color: #26457C'>PROBLEMA N&deg;: <strong>"
 					+ tbProblema.getIdCorrTbProblemas() + "</strong>";

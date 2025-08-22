@@ -100,7 +100,7 @@
 				<textElement markup="none">
 					<font size="9" isBold="true"/>
 				</textElement>
-				<textFieldExpression class="java.lang.String"><![CDATA["EPS GRAU S.A."+
+				<textFieldExpression class="java.lang.String"><![CDATA["EPS SEDACUSCO S.A."+
 "\nVALE DESPACHO DE AGUA"]]></textFieldExpression>
 			</textField>
 			<textField>
@@ -109,7 +109,7 @@
 				<textElement markup="none">
 					<font size="9" isBold="true"/>
 				</textElement>
-				<textFieldExpression class="java.lang.String"><![CDATA["EPS GRAU S.A."+
+				<textFieldExpression class="java.lang.String"><![CDATA["EPS SEDACUSCO S.A."+
 "\nVALE DESPACHO DE AGUA"]]></textFieldExpression>
 			</textField>
 			<image>
