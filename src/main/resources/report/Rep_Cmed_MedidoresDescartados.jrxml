@@ -81,7 +81,7 @@
 				<textElement textAlignment="Center" verticalAlignment="Middle">
 					<font size="14" isBold="true" pdfFontName="Helvetica"/>
 				</textElement>
-				<text><![CDATA[LABORATORIO Y TALLER DE MEDIDORES RELACIÓN DE MEDIDORES DESCARTADO PARA SU INTERNAMIENTO AL ALMACEN GENERAL DE PIURA]]></text>
+				<text><![CDATA[LABORATORIO Y TALLER DE MEDIDORES RELACIÓN DE MEDIDORES DESCARTADO PARA SU INTERNAMIENTO AL ALMACEN GENERAL DE CUZCO]]></text>
 			</staticText>
 			<staticText>
 				<reportElement key="staticText-6" mode="Opaque" x="54" y="125" width="60" height="28" backcolor="#DCDCDC"/>

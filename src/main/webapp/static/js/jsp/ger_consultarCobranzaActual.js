@@ -101,13 +101,13 @@ function cargarTreeGrid_CCA_ger(){
             },
             {
                 "id": "4", 
-                "nivel": "PIURA-CATACAOS-LAS LOMAS", 
+                "nivel": "CUZCO-CATACAOS-LAS LOMAS", 
                 "recaudado": obtenerRecaudacionPorNivelYPosicion(2,1),
                 "children":
                 [
                 {
                     "id": "5", 
-                    "nivel": "PIURA", 
+                    "nivel": "CUZCO", 
                     "recaudado": obtenerRecaudacionPorNivelYPosicion(3,1)
                 },
 

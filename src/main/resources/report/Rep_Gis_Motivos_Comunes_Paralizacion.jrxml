@@ -133,7 +133,7 @@
 				<textElement textAlignment="Center" verticalAlignment="Middle">
 					<font size="8"/>
 				</textElement>
-				<textFieldExpression class="java.lang.String"><![CDATA[($P{id_zonal}==1?"PIURA-CATACAOS-LAS LOMAS":
+				<textFieldExpression class="java.lang.String"><![CDATA[($P{id_zonal}==1?"CUZCO-CATACAOS-LAS LOMAS":
 ($P{id_zonal}==2?"CHULUCANAS-MORROPON":
 ($P{id_zonal}==3?"PAITA-EL ARENAL":
 ($P{id_zonal}==4?"SULLANA":

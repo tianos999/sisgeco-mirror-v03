@@ -185,7 +185,7 @@
 				<textElement textAlignment="Center" verticalAlignment="Middle">
 					<font size="8" isBold="true"/>
 				</textElement>
-				<text><![CDATA[PIURA]]></text>
+				<text><![CDATA[CUZCO]]></text>
 			</staticText>
 			<staticText>
 				<reportElement x="506" y="14" width="59" height="13"/>

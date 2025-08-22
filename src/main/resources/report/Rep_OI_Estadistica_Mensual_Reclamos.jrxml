@@ -21,10 +21,10 @@
 	<parameter name="desc_zonal" class="java.lang.String"/>
 	<parameter name="desc_localidad" class="java.lang.String"/>
 	<parameter name="desc_distrito" class="java.lang.String">
-		<defaultValueExpression><![CDATA["PIURA"]]></defaultValueExpression>
+		<defaultValueExpression><![CDATA["CUZCO"]]></defaultValueExpression>
 	</parameter>
 	<parameter name="desc_provincia" class="java.lang.String">
-		<defaultValueExpression><![CDATA["PIURA"]]></defaultValueExpression>
+		<defaultValueExpression><![CDATA["CUZCO"]]></defaultValueExpression>
 	</parameter>
 	<parameter name="id_distrito" class="java.lang.Integer">
 		<defaultValueExpression><![CDATA[1]]></defaultValueExpression>

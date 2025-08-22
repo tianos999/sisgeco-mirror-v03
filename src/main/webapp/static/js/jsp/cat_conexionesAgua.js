@@ -158,7 +158,7 @@ function ponerValorPorcentaje() {
     }
     numActivasEmpresa = numActivasPiura + numActivasMorropon + numActivasPaita + numActivasSullana + numActivasTalara;
     numInactivasEmpresa = numInactivasPiura + numInactivasMorropon + numInactivasPaita + numInactivasSullana + numInactivasTalara;
-    lista.push(obtenerTotalCA_Cat('<b>1 - PIURA</b>', '1', '<b>TOTAL PIURA</b>', numActivasPiura, numInactivasPiura));
+    lista.push(obtenerTotalCA_Cat('<b>1 - CUZCO</b>', '1', '<b>TOTAL CUZCO</b>', numActivasPiura, numInactivasPiura));
     lista.push(obtenerTotalCA_Cat('<b>4 - MORROPON</b>', '1', '<b>TOTAL MORROPON</b>', numActivasMorropon, numInactivasMorropon));
     lista.push(obtenerTotalCA_Cat('<b>5 - PAITA</b>', '1', '<b>TOTAL PAITA</b>', numActivasPaita, numInactivasPaita));
     lista.push(obtenerTotalCA_Cat('<b>6 - SULLANA</b>', '1', '<b>TOTAL SULLANA</b>', numActivasSullana, numInactivasSullana));

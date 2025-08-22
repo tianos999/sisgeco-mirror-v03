@@ -189,7 +189,7 @@
 				<textElement textAlignment="Center" verticalAlignment="Middle">
 					<font fontName="SansSerif" size="10" isBold="true" pdfFontName="Helvetica"/>
 				</textElement>
-				<text><![CDATA[PROV. PIURA]]></text>
+				<text><![CDATA[PROV. CUZCO]]></text>
 			</staticText>
 			<staticText>
 				<reportElement key="staticText-24" mode="Opaque" x="175" y="24" width="119" height="28" backcolor="#DCDCDC"/>

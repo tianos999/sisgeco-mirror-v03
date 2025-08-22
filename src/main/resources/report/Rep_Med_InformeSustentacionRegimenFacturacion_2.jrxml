@@ -1109,7 +1109,7 @@
 				<textElement textAlignment="Center" verticalAlignment="Top">
 					<font size="8"/>
 				</textElement>
-				<textFieldExpression><![CDATA[(($F{idProvincia}==1 && ($F{idDistrito}==1 || $F{idDistrito} ==4))?"ING. JUAN LUIS PERICHE ANTON \r\n PROCESO DE FACTURACIÓN \r\n JEFATURA ZONAL PIURA":"FIRMA")]]></textFieldExpression>
+				<textFieldExpression><![CDATA[(($F{idProvincia}==1 && ($F{idDistrito}==1 || $F{idDistrito} ==4))?"ING. JUAN LUIS PERICHE ANTON \r\n PROCESO DE FACTURACIÓN \r\n JEFATURA ZONAL CUZCO":"FIRMA")]]></textFieldExpression>
 			</textField>
 			<line>
 				<reportElement x="329" y="80" width="150" height="1" uuid="d2279997-badc-4770-bd6d-6daf9215e30d"/>

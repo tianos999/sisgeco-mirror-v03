@@ -131,7 +131,7 @@ Acta de Contrastación en Laboratorio del Medidor de Agua Potable]]></text>
 				<textElement>
 					<font size="11" isBold="false" pdfFontName="Helvetica"/>
 				</textElement>
-				<text><![CDATA[LABORATORIO DE MEDIDORES - PIURA]]></text>
+				<text><![CDATA[LABORATORIO DE MEDIDORES - CUZCO]]></text>
 			</staticText>
 			<staticText>
 				<reportElement key="staticText-10" x="0" y="25" width="192" height="18"/>

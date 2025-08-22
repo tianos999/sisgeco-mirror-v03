@@ -31,10 +31,10 @@
 		<defaultValueExpression><![CDATA[2013]]></defaultValueExpression>
 	</parameter>
 	<parameter name="desc_provincia" class="java.lang.String">
-		<defaultValueExpression><![CDATA["PIURA"]]></defaultValueExpression>
+		<defaultValueExpression><![CDATA["CUZCO"]]></defaultValueExpression>
 	</parameter>
 	<parameter name="desc_distrito" class="java.lang.String">
-		<defaultValueExpression><![CDATA["PIURA"]]></defaultValueExpression>
+		<defaultValueExpression><![CDATA["CUZCO"]]></defaultValueExpression>
 	</parameter>
 	<parameter name="id_provincia" class="java.lang.Integer">
 		<defaultValueExpression><![CDATA[1]]></defaultValueExpression>

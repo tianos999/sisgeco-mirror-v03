@@ -39,7 +39,7 @@
                                 <p><c:if test="${duplicado}">DUPLICADO</c:if></p>
                                 <p>N&deg; ''- EPS SEDACUSCO S.A.-ZP-CC.</p>
                                 <p><hr></p>
-                                <p class="fechaTitulo">PIURA, 
+                                <p class="fechaTitulo">CUZCO, 
                                     <fmt:formatDate value="${now}" type="date" dateStyle="long" timeStyle="long" ></fmt:formatDate>
                                 </p>
                             </td>                            

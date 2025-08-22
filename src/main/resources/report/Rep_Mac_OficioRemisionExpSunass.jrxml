@@ -25,7 +25,7 @@
 		<defaultValueExpression><![CDATA[1]]></defaultValueExpression>
 	</parameter>
 	<parameter name="v_desc_provincia" class="java.lang.String">
-		<defaultValueExpression><![CDATA["PIURA"]]></defaultValueExpression>
+		<defaultValueExpression><![CDATA["CUZCO"]]></defaultValueExpression>
 	</parameter>
 	<parameter name="v_fecha_recurso" class="java.util.Date">
 		<defaultValueExpression><![CDATA[]]></defaultValueExpression>

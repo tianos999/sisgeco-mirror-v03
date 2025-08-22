@@ -278,7 +278,7 @@ INOPERATIVIDAD]]></text>
 				<textElement textAlignment="Center">
 					<font size="14" isBold="true" pdfFontName="Helvetica"/>
 				</textElement>
-				<text><![CDATA[LABORATORIO Y TALLER DE MEDIDORES RELACIÓN DE MEDIDORES DESCARTADO PARA SU INTERNAMIENTO AL ALMACÉN GENERAL DE PIURA]]></text>
+				<text><![CDATA[LABORATORIO Y TALLER DE MEDIDORES RELACIÓN DE MEDIDORES DESCARTADO PARA SU INTERNAMIENTO AL ALMACÉN GENERAL DE CUZCO]]></text>
 			</staticText>
 			<staticText>
 				<reportElement key="staticText-5" x="390" y="49" width="14" height="24"/>

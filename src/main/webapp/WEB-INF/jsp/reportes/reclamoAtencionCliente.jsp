@@ -95,8 +95,8 @@ Author     : test
                                 <td>NUEVA ESPERANZA</td>    
                                 <td>JR EL ALTO</td>
                                 <td>1</td>
-                                <td>PIURA</td>
-                                <td>PIURA</td>
+                                <td>CUZCO</td>
+                                <td>CUZCO</td>
                                 
                             </tr>
                             </table>
@@ -120,8 +120,8 @@ Author     : test
                                 <td>NUEVA ESPERANZA</td>    
                                 <td>JR EL ALTO</td>
                                 <td>1</td>
-                                <td>PIURA</td>
-                                <td>PIURA</td>
+                                <td>CUZCO</td>
+                                <td>CUZCO</td>
                                 
                             </tr>
                             <tr>
@@ -184,7 +184,7 @@ Author     : test
                             </tr>
                             <tr>
                                 <td >LUIS CORREA TRONCOS</td>
-                                <td>PIURA/CATACAOS</td>    
+                                <td>CUZCO/CATACAOS</td>    
                                 <td>=)</td>
                                 
                             </tr>

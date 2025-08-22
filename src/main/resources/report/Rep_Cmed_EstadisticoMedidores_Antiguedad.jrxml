@@ -127,7 +127,7 @@
 				<textElement textAlignment="Center" verticalAlignment="Middle">
 					<font size="10" isBold="true" pdfFontName="Helvetica"/>
 				</textElement>
-				<text><![CDATA[PIURA]]></text>
+				<text><![CDATA[CUZCO]]></text>
 			</staticText>
 			<staticText>
 				<reportElement key="staticText" positionType="Float" mode="Opaque" x="172" y="42" width="71" height="31" forecolor="#000000" backcolor="#DCDCDC"/>
