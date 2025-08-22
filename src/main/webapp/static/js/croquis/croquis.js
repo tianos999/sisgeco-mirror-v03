@@ -74,7 +74,7 @@ function fn_crear(objeto, id_div_croquis, id_div_mensaje, croquismd) {
     if (objeto === c.o.p[0]) {
         if (!fn_existe_predio(id_div_croquis)) {
             n.id04 = "img_croquis_casa_element_" + Math.floor(Math.random() * 100000);
-            n.html += '<img id = "' + n.id04 + '" class="objetocroquis predio" src = "imagenes/croquis/casa.png" />';
+            n.html += '<img id = "' + n.id04 + '" class="objetocroquis predio" src = "resources/imagenes/croquis/casa.png" />';
             fn_muestra_nuevo_elemento(n.html, n.id04, id_div_croquis);
             fn_div_croquis_casa(n, croquismd);
             mensaje_croquis("Predio creado Correctamente", id_div_mensaje);
@@ -83,7 +83,7 @@ function fn_crear(objeto, id_div_croquis, id_div_mensaje, croquismd) {
         }
     } else if (objeto === c.o.pr[0]) {
         n.id04 = "img_croquis_casaref_element_" + Math.floor(Math.random() * 100000);
-        n.html += '<img id = "' + n.id04 + '" class="objetocroquis predioref" src = "imagenes/croquis/predioref.png" />';
+        n.html += '<img id = "' + n.id04 + '" class="objetocroquis predioref" src = "resources/imagenes/croquis/predioref.png" />';
         fn_muestra_nuevo_elemento(n.html, n.id04, id_div_croquis);
         fn_div_croquis_casa(n, croquismd);
         mensaje_croquis("Predio de Referencia creado correctamente", id_div_mensaje);
@@ -93,7 +93,7 @@ function fn_crear(objeto, id_div_croquis, id_div_mensaje, croquismd) {
         n.id03 = "div_croquis_tubo_desague_element" + Math.floor(Math.random() * 100000);
         n.html = '<div id="' + n.id01 + '" class="objetocroquis tdesa">';
         //        n.html += '<div id = "' + n.id02 + '" >';
-        n.html += '<img id = "' + n.id03 + '" src = "imagenes/croquis/tubo_desague.png" width = "120" height = "15" / >';
+        n.html += '<img id = "' + n.id03 + '" src = "resources/imagenes/croquis/tubo_desague.png" width = "120" height = "15" / >';
         //        n.html += '</div>';
         n.html += '</div>';
         fn_muestra_nuevo_elemento(n.html, n.id01, id_div_croquis);
@@ -105,7 +105,7 @@ function fn_crear(objeto, id_div_croquis, id_div_mensaje, croquismd) {
         n.id03 = "div_croquis_tubo_agua_element" + Math.floor(Math.random() * 100000);
         n.html = '<div id="' + n.id01 + '" class="objetocroquis tagua">';
         //        n.html += '<div id = "' + n.id02 + '" >';
-        n.html += '<img id = "' + n.id03 + '" src = "imagenes/croquis/tubo_agua.png" width = "120" height = "15" / >';
+        n.html += '<img id = "' + n.id03 + '" src = "resources/imagenes/croquis/tubo_agua.png" width = "120" height = "15" / >';
         //        n.html += '</div>';
         n.html += '</div>';
         fn_muestra_nuevo_elemento(n.html, n.id01, id_div_croquis);
@@ -121,9 +121,9 @@ function fn_crear(objeto, id_div_croquis, id_div_mensaje, croquismd) {
         n.html += '<div>';
         n.html += '<textarea id = "' + n.id03 + '" class="textAreaNR" placeholder="Ref." cols="10" rows="1" style="width: 100%;height: 17px;"></textarea>';
         n.html += '<div style="margin-top:0px;" class="menurg">';
-        n.html += '<img class="nada" src="imagenes/croquis/mover16x16.png" style="cursor: pointer" />';
+        n.html += '<img class="nada" src="resources/imagenes/croquis/mover16x16.png" style="cursor: pointer" />';
         n.html += c.sep;
-        n.html += '<img id="' + n.id04 + '" src="imagenes/croquis/rotarizq16x15.png" style="cursor: pointer" />';
+        n.html += '<img id="' + n.id04 + '" src="resources/imagenes/croquis/rotarizq16x15.png" style="cursor: pointer" />';
         n.html += '</div>';
         n.html += '</div>';
         n.html += '</div>';
@@ -148,9 +148,9 @@ function fn_crear(objeto, id_div_croquis, id_div_mensaje, croquismd) {
         n.html += '<div class="txt_croquis_distancia_element_padre">';
         n.html += '<textarea id = "' + n.id03 + '" class="distancia_textarea" placeholder="XXX m" /></textarea>';
         n.html += '<div style="margin-top:0px;" class="menurg">';
-        n.html += '<img src="imagenes/croquis/mover16x16.png" style="cursor: pointer" />';
+        n.html += '<img src="resources/imagenes/croquis/mover16x16.png" style="cursor: pointer" />';
         n.html += c.sep;
-        n.html += '<img id="' + n.id04 + '" src="imagenes/croquis/rotarizq16x15.png" style="cursor: pointer" />';
+        n.html += '<img id="' + n.id04 + '" src="resources/imagenes/croquis/rotarizq16x15.png" style="cursor: pointer" />';
         n.html += '</div>';
         n.html += '</div>';
         n.html += '</div>';

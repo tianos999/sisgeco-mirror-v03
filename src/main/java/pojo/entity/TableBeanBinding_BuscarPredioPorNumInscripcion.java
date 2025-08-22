@@ -22,7 +22,6 @@ import jakarta.persistence.SqlResultSetMapping;
             @FieldResult(name = "idSectorComercial", column = "id_sector_comercial"),
             @FieldResult(name = "idManzana", column = "id_manzana"),
             @FieldResult(name = "lote", column = "lote"),
-            @FieldResult(name = "subLote", column = "subLote"),
             @FieldResult(name = "numZona", column = "num_zona"),
             @FieldResult(name = "idZona", column = "id_zona"),
             @FieldResult(name = "idTipoZonaT", column = "id_tipo_zona_t"),

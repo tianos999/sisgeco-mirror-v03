@@ -823,16 +823,14 @@ public class ReclamoDao implements ReclamoDaoLocal {
 			throws RuntimeException {
 		TbReclamoInspeccionInternaInstalaciones instalaciones = null;
 		try {
-			instalaciones = s
-					.createQuery(" FROM TbReclamoInspeccionInternaInstalaciones t WHERE "
-							+ " t.idTipoInstalacionT= ? AND t.idTipoEstadoInstalacionT = ?"
-							+ " AND t.tbReclamoInspeccionInterna.idCorrReclamoInspeccionInterna = :triii", TbReclamoInspeccionInternaInstalaciones.class)
-					.setParameter("triii", triii.getIdTipoInstalacionT())
-					.setParameter("triii", triii.getIdTipoEstadoInstalacionT())
-					.setParameter("triii", triii.getTbReclamoInspeccionInterna().getIdCorrReclamoInspeccionInterna())
+			instalaciones = s.createQuery(" FROM TbReclamoInspeccionInternaInstalaciones t WHERE " +
+                            " t.idTipoInstalacionT = :tipoInstalacion AND t.idTipoEstadoInstalacionT = :estadoInstalacion" +
+                            " AND t.tbReclamoInspeccionInterna.idCorrReclamoInspeccionInterna = :idReclamo", TbReclamoInspeccionInternaInstalaciones.class)
+                    .setParameter("tipoInstalacion", triii.getIdTipoInstalacionT())
+                    .setParameter("estadoInstalacion", triii.getIdTipoEstadoInstalacionT())
+                    .setParameter("idReclamo", triii.getTbReclamoInspeccionInterna().getIdCorrReclamoInspeccionInterna())
 					.uniqueResultOptional()
 					.orElse(null);
-			
 			if (instalaciones != null) {
 				if (triii.getCantidad() != 0) {
 					instalaciones.setCantidad(triii.getCantidad());

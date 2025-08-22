@@ -1909,7 +1909,7 @@ function registrarFechasDependientes(fecha1, fecha2, fecha3, funcion, fecha, max
 }
 function estilizaFileInput(objeto) {
   $(objeto).filestyle({
-    image: "imagenes/examinar.png",
+    image: "resources/imagenes/examinar.png",
     imageheight: 20,
     imagewidth: 25,
     width: 100

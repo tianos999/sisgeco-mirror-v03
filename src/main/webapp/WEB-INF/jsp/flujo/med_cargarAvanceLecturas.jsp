@@ -22,7 +22,6 @@
                                 &nbsp;&nbsp;&nbsp;&nbsp;
                             </td>
                             <td class="tdDer">
-                                &nbsp;
                                 <button id="btnCargarCAL_Med" style="display: none;" name="btnCargarCAL_Med" type="button" value="PROCESAR" >PROCESAR</button>
                                 <button type="button" id="btnMostrarCodigosCAL_Med">Ver c&oacute;digos</button>
                             </td>
