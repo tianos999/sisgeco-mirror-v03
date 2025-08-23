@@ -40,7 +40,6 @@ public class TbPozoFacade extends AbstractFacade<TbPozo> implements TbPozoFacade
 
 	@Override
 	public List<TbPozo> findRange(int[] range) {
-		// TODO Auto-generated method stub
 		return null;
 	}
 }

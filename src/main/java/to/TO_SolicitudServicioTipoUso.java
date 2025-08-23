@@ -1,8 +1,3 @@
-/*
- * To change this license header, choose License Headers in Project Properties.
- * To change this template file, choose Tools | Templates
- * and open the template in the editor.
- */
 package to;
 
 import java.util.List;
@@ -12,6 +7,7 @@ import comercial.entity.TbSolicitudServicioTipoUso;
  * @author EPS GRAU - OFIN
  */
 public class TO_SolicitudServicioTipoUso {
+	
       private int idTipoUso;
       private int cantidad;
       private List<TO_SolicitudServicioTipoUso> listaUnidadesUso;

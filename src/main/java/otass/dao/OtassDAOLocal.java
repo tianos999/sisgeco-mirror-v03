@@ -1,8 +1,3 @@
-/*
- * To change this license header, choose License Headers in Project Properties.
- * To change this template file, choose Tools | Templates
- * and open the template in the editor.
- */
 package otass.dao;
 
 import java.io.IOException;
@@ -138,7 +133,6 @@ public interface OtassDAOLocal {
 	public TO_UserSistema buscarPersonaOtassParaRegistrarMeta(Session s, String dni) throws Exception;
 
 	// ======= PERSONAL META DETALLE =======
-
 	public Ota_TableBeanBinding_Meta_Detalle registrarActualizarMetaDetalle(Session s, String registrarActualizar,
 			Long idMeta, Long idMetaDetalle, Integer metaFisica, Double metaFinanciera, Integer diasPlazo,
 			Date fechaInicio, Date fechaFin) throws Exception;
@@ -151,7 +145,6 @@ public interface OtassDAOLocal {
 			throws Exception;
 
 	// =======PROYECTO OTASS =======
-
 	public Ota_TableBeanBinding_Proyecto_Otass registrarActualizarProyectoOtass(Session s, String registrarActualizar,
 			Long idProyectoOtass, String nombreProyectoOtass, String abreviatura, String descripcion,
 			String descripcionCorta) throws Exception;
@@ -161,7 +154,6 @@ public interface OtassDAOLocal {
 	public void eliminarProyectoOtass(Session s, Long idProyectoOtass) throws Exception;
 
 	//// ======= PROYECTO OTASS ZONAL =========
-
 	public Ota_TableBeanBinding_Proyecto_Otass_Zonal registrarActualizarProyectoOtassZonal(Session s,
 			String registrarActualizar, Long idProyectoOtassZonal, Long idProyectoOtass, Integer idProvincia,
 			Integer idDistrito) throws Exception;
@@ -172,7 +164,6 @@ public interface OtassDAOLocal {
 	public void eliminarProyectoOtassZonal(Session s, Long idProyectoOtassZonal) throws Exception;
 
 	// ======= ACTIVIDADES OTASS =========
-
 	public List<TO_ObjetoTipo> buscarActividadesOtassParaAutoCom(Session s, Long idProyectoOtass) throws Exception;
 
 	// =============== PADEON BASE ===============
@@ -201,13 +192,11 @@ public interface OtassDAOLocal {
 			Long idProyectoOtass, String idPersona, String nombreCompleto) throws Exception;
 
 	// ======================= REGISTRO LOGUEO APP =======================
-
 	public void registrarAppInOut(Session s, String idPersona, String nombrePersona, String idTipoMovimientoT,
 			String idCelular, String ipCelular, String modeloCelular, String versionSo, String observacion)
 			throws Exception;
 
 	// =======TbProyectoOtassDocumentoSustento =======
-
 	public Ota_TableBeanBinding_Documento_Sustento registrarActualizarDocumentoSustento(Session s,
 			String registrarActualizar, Long idDocumentoSustento, Integer idTipoDocumentoSustentoT,
 			String codigoDocumentoSustento, Date fechaDocumentoSustento, Integer idTipoDocumentoOrigenT,
@@ -234,7 +223,6 @@ public interface OtassDAOLocal {
 	public void eliminarBienesServicios(Session s, Long idBienServicio) throws Exception;
 
 	// ======= TbProyectoOtassBienesServiciosDetalle =======
-
 	public Ota_TableBeanBinding_Bienes_Servicios_Meta_Detalle registrarActualizarBienesServiciosMetaDetalle(Session s,
 			String registrarActualizar, Long idBienServicio, Long idBienServicioDetalle, String numDocumento,
 			String nombreProveedor, Integer metaFisica, Double metaFinanciera, Integer diasPlazo, Date fechaInicio,

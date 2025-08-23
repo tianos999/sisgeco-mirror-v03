@@ -1,8 +1,3 @@
-/*
- * To change this license header, choose License Headers in Project Properties.
- * To change this template file, choose Tools | Templates
- * and open the template in the editor.
- */
 package sisgeco.seguridad.ws.unicasesion;
 
 import java.util.ArrayList;
@@ -108,8 +103,6 @@ public class SisgecoWsSpring {
             }
         });
         hacerloDespues.start();
-//        return SisgecoWsSpring.sesionesCreadasDesdeLogin.removeAll(eliminarSesionesDesdeLogin)
-//                && SisgecoWsSpring.conexionesWebSockets.removeAll(eliminarSesionesWebsocket);
     }
 
     public static ServicioUsuario getServicioUsuario() {

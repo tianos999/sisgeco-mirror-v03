@@ -1,242 +1,229 @@
-/*
- * To change this license header, choose License Headers in Project Properties.
- * To change this template file, choose Tools | Templates
- * and open the template in the editor.
- */
 package to;
 
 import java.math.BigDecimal;
 import java.math.BigInteger;
-
 
 /**
  *
  * @author Roberto Carlos
  */
 public class TO_GestionCobranzaSeguimiento {
-    
-    BigInteger numInscripcion;
-    //String codCatastral;
-    //String idTipoDocumentoT;
-    //String desTipoDocumentoT;
-    //String idCliente;
-    String idCliente;
-    String nombreCliente;
-    String direccionPredio;
-    //String idMedidor;
-    Integer mesesDeudaInicial;    
-    BigDecimal saldoInicial;
-    BigDecimal totalSaldoInicial;
-    Integer mesesDeudaActual;    
-    BigDecimal saldoActual;
-    BigDecimal totalSaldoActual;
-    BigDecimal deudaCancelada;
-    BigDecimal totalDeudaCancelada;
-    BigDecimal eficienciaIndividual;
-    BigDecimal eficienciaTotal;
-    String desProvincia;
-    String desDistrito;
-    String desCategoria;
-    Integer idSector;
-    String zona;
-    BigDecimal deudaMinima;
-//    BigDecimal totalSuministos;
-//    BigDecimal totalDeuda;
-    String fechaRegistro;
-    String desCaso;    
-    Boolean flagArchivo;
-    String nombreArchivo;
 
-    public BigInteger getNumInscripcion() {
-        return numInscripcion;
-    }
+	BigInteger numInscripcion;
+	String idCliente;
+	String nombreCliente;
+	String direccionPredio;
+	Integer mesesDeudaInicial;
+	BigDecimal saldoInicial;
+	BigDecimal totalSaldoInicial;
+	Integer mesesDeudaActual;
+	BigDecimal saldoActual;
+	BigDecimal totalSaldoActual;
+	BigDecimal deudaCancelada;
+	BigDecimal totalDeudaCancelada;
+	BigDecimal eficienciaIndividual;
+	BigDecimal eficienciaTotal;
+	String desProvincia;
+	String desDistrito;
+	String desCategoria;
+	Integer idSector;
+	String zona;
+	BigDecimal deudaMinima;
+	String fechaRegistro;
+	String desCaso;
+	Boolean flagArchivo;
+	String nombreArchivo;
 
-    public void setNumInscripcion(BigInteger numInscripcion) {
-        this.numInscripcion = numInscripcion;
-    }
+	public BigInteger getNumInscripcion() {
+		return numInscripcion;
+	}
 
-    public String getIdCliente() {
-        return idCliente;
-    }
+	public void setNumInscripcion(BigInteger numInscripcion) {
+		this.numInscripcion = numInscripcion;
+	}
 
-    public void setIdCliente(String idCliente) {
-        this.idCliente = idCliente;
-    }
-    
-    public String getNombreCliente() {
-        return nombreCliente;
-    }
+	public String getIdCliente() {
+		return idCliente;
+	}
 
-    public void setNombreCliente(String nombreCliente) {
-        this.nombreCliente = nombreCliente;
-    }
+	public void setIdCliente(String idCliente) {
+		this.idCliente = idCliente;
+	}
 
-    public String getDireccionPredio() {
-        return direccionPredio;
-    }
+	public String getNombreCliente() {
+		return nombreCliente;
+	}
 
-    public void setDireccionPredio(String direccionPredio) {
-        this.direccionPredio = direccionPredio;
-    }
+	public void setNombreCliente(String nombreCliente) {
+		this.nombreCliente = nombreCliente;
+	}
 
-    public Integer getMesesDeudaInicial() {
-        return mesesDeudaInicial;
-    }
+	public String getDireccionPredio() {
+		return direccionPredio;
+	}
 
-    public void setMesesDeudaInicial(Integer mesesDeudaInicial) {
-        this.mesesDeudaInicial = mesesDeudaInicial;
-    }
+	public void setDireccionPredio(String direccionPredio) {
+		this.direccionPredio = direccionPredio;
+	}
 
-    public BigDecimal getSaldoInicial() {
-        return saldoInicial;
-    }
+	public Integer getMesesDeudaInicial() {
+		return mesesDeudaInicial;
+	}
 
-    public void setSaldoInicial(BigDecimal saldoInicial) {
-        this.saldoInicial = saldoInicial;
-    }
+	public void setMesesDeudaInicial(Integer mesesDeudaInicial) {
+		this.mesesDeudaInicial = mesesDeudaInicial;
+	}
 
-    public BigDecimal getTotalSaldoInicial() {
-        return totalSaldoInicial;
-    }
+	public BigDecimal getSaldoInicial() {
+		return saldoInicial;
+	}
 
-    public void setTotalSaldoInicial(BigDecimal totalSaldoInicial) {
-        this.totalSaldoInicial = totalSaldoInicial;
-    }
+	public void setSaldoInicial(BigDecimal saldoInicial) {
+		this.saldoInicial = saldoInicial;
+	}
 
-    public Integer getMesesDeudaActual() {
-        return mesesDeudaActual;
-    }
+	public BigDecimal getTotalSaldoInicial() {
+		return totalSaldoInicial;
+	}
 
-    public void setMesesDeudaActual(Integer mesesDeudaActual) {
-        this.mesesDeudaActual = mesesDeudaActual;
-    }
+	public void setTotalSaldoInicial(BigDecimal totalSaldoInicial) {
+		this.totalSaldoInicial = totalSaldoInicial;
+	}
 
-    public BigDecimal getSaldoActual() {
-        return saldoActual;
-    }
+	public Integer getMesesDeudaActual() {
+		return mesesDeudaActual;
+	}
 
-    public void setSaldoActual(BigDecimal saldoActual) {
-        this.saldoActual = saldoActual;
-    }
+	public void setMesesDeudaActual(Integer mesesDeudaActual) {
+		this.mesesDeudaActual = mesesDeudaActual;
+	}
 
-    public BigDecimal getTotalSaldoActual() {
-        return totalSaldoActual;
-    }
+	public BigDecimal getSaldoActual() {
+		return saldoActual;
+	}
 
-    public void setTotalSaldoActual(BigDecimal totalSaldoActual) {
-        this.totalSaldoActual = totalSaldoActual;
-    }
+	public void setSaldoActual(BigDecimal saldoActual) {
+		this.saldoActual = saldoActual;
+	}
 
-    public BigDecimal getDeudaCancelada() {
-        return deudaCancelada;
-    }
+	public BigDecimal getTotalSaldoActual() {
+		return totalSaldoActual;
+	}
 
-    public void setDeudaCancelada(BigDecimal deudaCancelada) {
-        this.deudaCancelada = deudaCancelada;
-    }
+	public void setTotalSaldoActual(BigDecimal totalSaldoActual) {
+		this.totalSaldoActual = totalSaldoActual;
+	}
 
-    public BigDecimal getTotalDeudaCancelada() {
-        return totalDeudaCancelada;
-    }
+	public BigDecimal getDeudaCancelada() {
+		return deudaCancelada;
+	}
 
-    public void setTotalDeudaCancelada(BigDecimal totalDeudaCancelada) {
-        this.totalDeudaCancelada = totalDeudaCancelada;
-    }
+	public void setDeudaCancelada(BigDecimal deudaCancelada) {
+		this.deudaCancelada = deudaCancelada;
+	}
 
-    public BigDecimal getEficienciaIndividual() {
-        return eficienciaIndividual;
-    }
+	public BigDecimal getTotalDeudaCancelada() {
+		return totalDeudaCancelada;
+	}
 
-    public void setEficienciaIndividual(BigDecimal eficienciaIndividual) {
-        this.eficienciaIndividual = eficienciaIndividual;
-    }
+	public void setTotalDeudaCancelada(BigDecimal totalDeudaCancelada) {
+		this.totalDeudaCancelada = totalDeudaCancelada;
+	}
 
-    public BigDecimal getEficienciaTotal() {
-        return eficienciaTotal;
-    }
+	public BigDecimal getEficienciaIndividual() {
+		return eficienciaIndividual;
+	}
 
-    public void setEficienciaTotal(BigDecimal eficienciaTotal) {
-        this.eficienciaTotal = eficienciaTotal;
-    }  
+	public void setEficienciaIndividual(BigDecimal eficienciaIndividual) {
+		this.eficienciaIndividual = eficienciaIndividual;
+	}
 
-    public String getDesProvincia() {
-        return desProvincia;
-    }
+	public BigDecimal getEficienciaTotal() {
+		return eficienciaTotal;
+	}
 
-    public void setDesProvincia(String desProvincia) {
-        this.desProvincia = desProvincia;
-    }
+	public void setEficienciaTotal(BigDecimal eficienciaTotal) {
+		this.eficienciaTotal = eficienciaTotal;
+	}
 
-    public String getDesDistrito() {
-        return desDistrito;
-    }
+	public String getDesProvincia() {
+		return desProvincia;
+	}
 
-    public void setDesDistrito(String desDistrito) {
-        this.desDistrito = desDistrito;
-    }
+	public void setDesProvincia(String desProvincia) {
+		this.desProvincia = desProvincia;
+	}
 
-    public String getDesCategoria() {
-        return desCategoria;
-    }
+	public String getDesDistrito() {
+		return desDistrito;
+	}
 
-    public void setDesCategoria(String desCategoria) {
-        this.desCategoria = desCategoria;
-    }
+	public void setDesDistrito(String desDistrito) {
+		this.desDistrito = desDistrito;
+	}
 
-    public Integer getIdSector() {
-        return idSector;
-    }
+	public String getDesCategoria() {
+		return desCategoria;
+	}
 
-    public void setIdSector(Integer idSector) {
-        this.idSector = idSector;
-    }
-    
-    public BigDecimal getDeudaMinima() {
-        return deudaMinima;
-    }
+	public void setDesCategoria(String desCategoria) {
+		this.desCategoria = desCategoria;
+	}
 
-    public void setDeudaMinima(BigDecimal deudaMinima) {
-        this.deudaMinima = deudaMinima;
-    }
+	public Integer getIdSector() {
+		return idSector;
+	}
 
-    public String getZona() {
-        return zona;
-    }
+	public void setIdSector(Integer idSector) {
+		this.idSector = idSector;
+	}
 
-    public void setZona(String zona) {
-        this.zona = zona;
-    }
-    
-    public String getFechaRegistro() {
-        return fechaRegistro;
-    }
+	public BigDecimal getDeudaMinima() {
+		return deudaMinima;
+	}
 
-    public void setFechaRegistro(String fechaRegistro) {
-        this.fechaRegistro = fechaRegistro;
-    }
+	public void setDeudaMinima(BigDecimal deudaMinima) {
+		this.deudaMinima = deudaMinima;
+	}
 
-    public String getDesCaso() {
-        return desCaso;
-    }
+	public String getZona() {
+		return zona;
+	}
 
-    public void setDesCaso(String desCaso) {
-        this.desCaso = desCaso;
-    }
+	public void setZona(String zona) {
+		this.zona = zona;
+	}
 
-    public Boolean getFlagArchivo() {
-        return flagArchivo;
-    }
+	public String getFechaRegistro() {
+		return fechaRegistro;
+	}
 
-    public void setFlagArchivo(Boolean flagArchivo) {
-        this.flagArchivo = flagArchivo;
-    }
+	public void setFechaRegistro(String fechaRegistro) {
+		this.fechaRegistro = fechaRegistro;
+	}
 
-    public String getNombreArchivo() {
-        return nombreArchivo;
-    }
+	public String getDesCaso() {
+		return desCaso;
+	}
 
-    public void setNombreArchivo(String nombreArchivo) {
-        this.nombreArchivo = nombreArchivo;
-    }
-    
+	public void setDesCaso(String desCaso) {
+		this.desCaso = desCaso;
+	}
+
+	public Boolean getFlagArchivo() {
+		return flagArchivo;
+	}
+
+	public void setFlagArchivo(Boolean flagArchivo) {
+		this.flagArchivo = flagArchivo;
+	}
+
+	public String getNombreArchivo() {
+		return nombreArchivo;
+	}
+
+	public void setNombreArchivo(String nombreArchivo) {
+		this.nombreArchivo = nombreArchivo;
+	}
+
 }

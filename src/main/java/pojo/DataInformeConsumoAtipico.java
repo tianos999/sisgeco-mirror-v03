@@ -1,7 +1,3 @@
-/*
- * To change this license header, choose License Headers in Project Properties. To change this
- * template file, choose Tools | Templates and open the template in the editor.
- */
 package pojo;
 
 import java.io.Serializable;
@@ -108,9 +104,9 @@ public class DataInformeConsumoAtipico implements Serializable {
   private String mensaje;
   private Boolean flagTieneDecisionPromedio;
   private String idTipoDecisionCalculada;
-  private Boolean flagTuvoMesProcedimientoValido;// Se usa para determinar si tiene dos o mas
-                                                 // procedimientos de
-                                                 // consumo atipicos validos
+  
+  //Se usa para determinar si tiene dos o mas procedimientos de consumo atipicos validos
+  private Boolean flagTuvoMesProcedimientoValido;
   private String mesProcedimientoValido;
 
   private List<DataHistoricoConsumoAtipico> listaDataHistoricoConsumoAtipico;

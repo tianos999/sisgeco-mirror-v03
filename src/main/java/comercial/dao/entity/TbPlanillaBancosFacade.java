@@ -39,10 +39,9 @@ public class TbPlanillaBancosFacade extends AbstractFacade<TbPlanillaBancos> imp
     	String hql = """
 			FROM TbPlanillaBancosDetalle d 
 			WHERE d.tbPlanillaBancos = :tbPlanillaBancos
-			AND d.numInscripcion = :numInscripcion
-			""";
+			AND d.numInscripcion = :numInscripcion""";
     	
-        return (TbPlanillaBancosDetalle) s.createQuery(hql, TbPlanillaBancosDetalle.class)
+        return s.createQuery(hql, TbPlanillaBancosDetalle.class)
     		.setParameter("tbPlanillaBancos",planillaBco)
     		.setParameter("numInscripcion", numInscripcion)
     		.uniqueResult();
@@ -50,7 +49,6 @@ public class TbPlanillaBancosFacade extends AbstractFacade<TbPlanillaBancos> imp
 
 	@Override
 	public List<TbPlanillaBancos> findRange(int[] range) {
-		// TODO Auto-generated method stub
 		return null;
-	}    
+	}
 }

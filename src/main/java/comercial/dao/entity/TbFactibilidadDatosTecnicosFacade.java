@@ -74,7 +74,6 @@ public class TbFactibilidadDatosTecnicosFacade extends AbstractFacade<TbFactibil
 
 	@Override
 	public List<TbFactibilidadDatosTecnicos> findRange(int[] range) {
-		// TODO Auto-generated method stub
 		return null;
 	}
 }

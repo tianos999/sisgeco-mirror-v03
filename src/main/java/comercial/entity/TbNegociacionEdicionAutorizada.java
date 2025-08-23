@@ -1,11 +1,6 @@
-/*
- * To change this license header, choose License Headers in Project Properties. To change this
- * template file, choose Tools | Templates and open the template in the editor.
- */
 package comercial.entity;
 
 import java.io.Serializable;
-import java.util.Collection;
 import java.util.Date;
 import jakarta.persistence.Basic;
 import jakarta.persistence.Column;
@@ -17,13 +12,11 @@ import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.NamedQueries;
 import jakarta.persistence.NamedQuery;
-import jakarta.persistence.OneToMany;
 import jakarta.persistence.SequenceGenerator;
 import jakarta.persistence.Table;
 import jakarta.persistence.Temporal;
 import jakarta.persistence.TemporalType;
 import jakarta.xml.bind.annotation.XmlRootElement;
-import jakarta.xml.bind.annotation.XmlTransient;
 
 /**
  *
@@ -94,6 +87,7 @@ import jakarta.xml.bind.annotation.XmlTransient;
 public class TbNegociacionEdicionAutorizada implements Serializable {
 
   private static final long serialVersionUID = 1L;
+  
   @Id
   @Basic(optional = false)
   @Column(name = "id_corr_negociacion_edicion_autorizada")

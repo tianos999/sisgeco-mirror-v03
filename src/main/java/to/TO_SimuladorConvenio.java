@@ -1,8 +1,3 @@
-/*
- * To change this license header, choose License Headers in Project Properties.
- * To change this template file, choose Tools | Templates
- * and open the template in the editor.
- */
 package to;
 
 import java.io.Serializable;
@@ -14,7 +9,8 @@ import mac.recurso.SimulacionConvenio;
  *
  * @author jacos
  */
-public class TO_SimuladorConvenio implements Serializable{
+public class TO_SimuladorConvenio implements Serializable {
+	
     private Long numSuministro;
     private  BigDecimal montoInteresMoratorioCalculadoSuministro;
     private  BigDecimal montoInteresMoratorioIncluidoSuministro;

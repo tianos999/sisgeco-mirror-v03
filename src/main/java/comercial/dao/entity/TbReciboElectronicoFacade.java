@@ -1,11 +1,7 @@
 package comercial.dao.entity;
 
-import static comercial.dao.entity.AbstractFacade.verlog;
-
 import java.util.List;
-
 import comercial.entity.TbComprobantePago;
-import comercial.entity.TbNota;
 import org.hibernate.Session;
 import org.springframework.stereotype.Repository;
 
@@ -29,8 +25,7 @@ public class TbReciboElectronicoFacade extends AbstractFacade<TbComprobantePago>
 				from TbComprobantePago as o
 				where o.notaSerie = :notaSerie
 				and o.notaCodigo = :notaCodigo
-				and o.notaVerificacion = :notaVerificacion
-        		""";
+				and o.notaVerificacion = :notaVerificacion""";
         	
             tbComprobantePago = (TbComprobantePago) s.createQuery(hql, TbComprobantePago.class)
         		.setParameter("notaSerie", serie)
@@ -54,8 +49,7 @@ public class TbReciboElectronicoFacade extends AbstractFacade<TbComprobantePago>
             
             String hql = """
 				from TbComprobantePago as o
-				where o.idCorrTbNota = :idCorrTbNota
-        		""";
+				where o.idCorrTbNota = :idCorrTbNota""";
         	
     		tbComprobantePago = (TbComprobantePago) s.createQuery(hql, TbComprobantePago.class)
 				.setParameter("idCorrTbNota", idCorrRecEle)
@@ -73,7 +67,6 @@ public class TbReciboElectronicoFacade extends AbstractFacade<TbComprobantePago>
 
 	@Override
 	public List<TbComprobantePago> findRange(int[] range) {
-		// TODO Auto-generated method stub
 		return null;
 	}
     

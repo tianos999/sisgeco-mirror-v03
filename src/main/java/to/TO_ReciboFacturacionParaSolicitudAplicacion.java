@@ -1,8 +1,3 @@
-/*
- * To change this license header, choose License Headers in Project Properties.
- * To change this template file, choose Tools | Templates
- * and open the template in the editor.
- */
 package to;
 
 import java.math.BigDecimal;
@@ -13,7 +8,8 @@ import pojo.DetalleServConc;
  *
  * @author jacostap
  */
-public class TO_ReciboFacturacionParaSolicitudAplicacion implements Comparable<TO_ReciboFacturacionParaSolicitudAplicacion>{
+public class TO_ReciboFacturacionParaSolicitudAplicacion implements Comparable<TO_ReciboFacturacionParaSolicitudAplicacion> {
+	
     private long idCorrRecFac;
     private BigDecimal montoOriginal;
     private BigDecimal nuevoMonto;

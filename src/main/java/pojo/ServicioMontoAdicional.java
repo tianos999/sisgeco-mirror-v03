@@ -1,7 +1,3 @@
-/*
- * To change this license header, choose License Headers in Project Properties. To change this
- * template file, choose Tools | Templates and open the template in the editor.
- */
 package pojo;
 
 import java.io.Serializable;
@@ -13,6 +9,7 @@ import comercial.entity.TbServicio;
  * @author Luis Gabriel
  */
 public class ServicioMontoAdicional implements Serializable {
+	
   private TbServicio tbServicio;
   private Double montoAdicional;
 

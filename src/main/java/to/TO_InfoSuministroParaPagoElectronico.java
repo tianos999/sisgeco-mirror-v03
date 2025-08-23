@@ -1,8 +1,3 @@
-/*
- * To change this license header, choose License Headers in Project Properties.
- * To change this template file, choose Tools | Templates
- * and open the template in the editor.
- */
 package to;
 
 import java.io.Serializable;
@@ -15,6 +10,7 @@ import pojo.SuministroDocumentosNegocio;
  * @author jacostap
  */
 public class TO_InfoSuministroParaPagoElectronico implements Serializable {
+	
     private Long idCorrSesionPagoVisa;
     private Long numSuministro;
     private String nombreTitularSuministro;

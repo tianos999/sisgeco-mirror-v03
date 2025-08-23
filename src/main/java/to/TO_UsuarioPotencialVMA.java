@@ -1,8 +1,3 @@
-/*
- * To change this license header, choose License Headers in Project Properties.
- * To change this template file, choose Tools | Templates
- * and open the template in the editor.
- */
 package to;
 
 import java.io.Serializable;
@@ -14,6 +9,7 @@ import org.springframework.web.multipart.MultipartFile;
  * @author jacos
  */
 public class TO_UsuarioPotencialVMA implements Serializable {
+	
     private Long idCorrUsuarioPotencialVMA;
     private Long numInscripcion;
     private String fechaNotificacion;

@@ -1,7 +1,3 @@
-/*
- * To change this license header, choose License Headers in Project Properties. To change this
- * template file, choose Tools | Templates and open the template in the editor.
- */
 package comercial.entity;
 
 import java.io.Serializable;
@@ -102,10 +98,11 @@ import jakarta.xml.bind.annotation.XmlRootElement;
 public class TbNotificacion implements Serializable {
 
   private static final long serialVersionUID = 1L;
+  
   @Id
   @Basic(optional = false)
-  @GeneratedValue(strategy = GenerationType.SEQUENCE, generator = "myGeneradorTbNotificacion")
-  @SequenceGenerator(name = "myGeneradorTbNotificacion", sequenceName = "se_notificacion",
+  @GeneratedValue(strategy = GenerationType.SEQUENCE, generator = "myGeneradorTbNotificacion01")
+  @SequenceGenerator(name = "myGeneradorTbNotificacion01", sequenceName = "se_notificacion",
       allocationSize = 1)
   @Column(name = "id_corr_notificacion")
   private Long idCorrNotificacion;

@@ -1,8 +1,3 @@
-/*
- * To change this license header, choose License Headers in Project Properties.
- * To change this template file, choose Tools | Templates
- * and open the template in the editor.
- */
 package to;
 
 import java.io.Serializable;
@@ -11,7 +6,8 @@ import java.io.Serializable;
  *
  * @author jacostap
  */
-public class TO_RespuestaOseSunat implements Serializable{
+public class TO_RespuestaOseSunat implements Serializable {
+	
     private int tipo_de_comprobante;
     private String serie_documento;
     private String numero_documento;

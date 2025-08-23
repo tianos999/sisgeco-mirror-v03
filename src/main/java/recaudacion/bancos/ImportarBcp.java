@@ -1,8 +1,3 @@
-/*
- * To change this license header, choose License Headers in Project Properties.
- * To change this template file, choose Tools | Templates
- * and open the template in the editor.
- */
 package recaudacion.bancos;
 
 import static recaudacion.bancos.util.Fechas.convertirStringDate;
@@ -34,7 +29,9 @@ import recaudacion.bancos.util.ParametrosBanco;
  */
 @Service
 public class ImportarBcp implements MetodosImportacion<RegistroInterpretadoBcp> {
-
+	
+	private static Logger verlog = LoggerFactory.getLogger(ImportarBcp.class);
+	
 	@Override
 	public ArchivoInterpretado<RegistroInterpretadoBcp> ImportarArchivo(String archivo)
 			throws FileNotFoundException, IOException, ParseException {
@@ -131,6 +128,4 @@ public class ImportarBcp implements MetodosImportacion<RegistroInterpretadoBcp> 
 		pb.setTbPlanillaBancosDetalleCollection(lDetalles);
 		return pb;
 	}
-
-	private static Logger verlog = LoggerFactory.getLogger(ImportarBcp.class);
 }

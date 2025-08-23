@@ -1,8 +1,3 @@
-/*
- * To change this license header, choose License Headers in Project Properties.
- * To change this template file, choose Tools | Templates
- * and open the template in the editor.
- */
 package otass.entity;
 
 import java.io.Serializable;
@@ -40,6 +35,7 @@ import jakarta.xml.bind.annotation.XmlRootElement;
 public class TbProyectoOtassPadronDetalleVisitaDatosCatastrales implements Serializable {
 
 	private static final long serialVersionUID = 1L;
+
 	@Id
 	@Basic(optional = false)
 	@Column(name = "id_padron_detalle_visita_datos_catastrales")

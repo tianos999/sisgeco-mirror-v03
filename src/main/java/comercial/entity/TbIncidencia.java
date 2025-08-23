@@ -1,7 +1,3 @@
-/*
- * To change this license header, choose License Headers in Project Properties. To change this
- * template file, choose Tools | Templates and open the template in the editor.
- */
 package comercial.entity;
 
 import java.io.Serializable;
@@ -40,10 +36,7 @@ import org.hibernate.annotations.JdbcTypeCode;
 @XmlRootElement
 @NamedQueries({@NamedQuery(name = "TbIncidencia.findAll", query = "SELECT t FROM TbIncidencia t"),
     @NamedQuery(name = "TbIncidencia.findByIdCorrIncidencia",
-        query = "SELECT t FROM TbIncidencia t WHERE t.idCorrIncidencia = :idCorrIncidencia")
-    // , @NamedQuery(name = "TbIncidencia.findByDesTipoIncidencia", query = "SELECT t FROM
-    // TbIncidencia t WHERE t.desTipoIncidencia = :desTipoIncidencia")
-    ,
+        query = "SELECT t FROM TbIncidencia t WHERE t.idCorrIncidencia = :idCorrIncidencia"),
     @NamedQuery(name = "TbIncidencia.findByDescripcionIncidencia",
         query = "SELECT t FROM TbIncidencia t WHERE t.descripcionIncidencia = :descripcionIncidencia"),
     @NamedQuery(name = "TbIncidencia.findByFechaIncidencia",
@@ -93,6 +86,7 @@ import org.hibernate.annotations.JdbcTypeCode;
 public class TbIncidencia implements Serializable {
 
   private static final long serialVersionUID = 1L;
+  
   @Id
   @Basic(optional = false)
   @Column(name = "id_corr_incidencia")

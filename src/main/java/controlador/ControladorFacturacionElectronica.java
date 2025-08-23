@@ -1,8 +1,3 @@
-/*
- * To change this license header, choose License Headers in Project Properties.
- * To change this template file, choose Tools | Templates
- * and open the template in the editor.
- */
 package controlador;
 
 import controlmedidores.delegate.GestionDelegate;
@@ -66,14 +61,15 @@ import pojo.CuotaPagoCredito;
 @Controller
 @RequestMapping("/seguridadComercial")
 public class ControladorFacturacionElectronica {
-
+	
+	private static final Logger verlog = LoggerFactory.getLogger(ControladorFacturacionElectronica.class);
+	
     @Autowired
     private FacturacionElectronicaBusiness facturacionElectronicaBusiness;
     private ServicioParametros servicioParametros;
     private GestionDelegate delegateCM;
     private String ruta_OSE;
     private String token_OSE;
-    private static final Logger verlog = LoggerFactory.getLogger(ControladorFacturacionElectronica.class);
 
     public ControladorFacturacionElectronica() {
 

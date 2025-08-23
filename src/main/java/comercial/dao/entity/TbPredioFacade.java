@@ -173,8 +173,7 @@ public class TbPredioFacade extends AbstractFacade<TbPredio> implements TbPredio
           String hql02 = """
               from TbPredio as o
               where o.tbManzana.tbManzanaPK.idProvincia = :idProvincia
-              and o.direccionPredioConjunta like upper(:direccion)
-              """;
+              and o.direccionPredioConjunta like upper(:direccion)""";
 
           l1 = s.createQuery(hql02, TbPredio.class).setParameter("idProvincia", idProvincia)
               .setParameter("direccion", "%" + direccion + "%").list();
@@ -183,8 +182,7 @@ public class TbPredioFacade extends AbstractFacade<TbPredio> implements TbPredio
 
         String hql03 = """
             from TbPredio as o
-            where o.direccionPredioConjunta like upper(:direccion)
-              """;
+            where o.direccionPredioConjunta like upper(:direccion)""";
 
         l1 = s.createQuery(hql03, TbPredio.class).setParameter("direccion", "%" + direccion + "%")
             .list();
@@ -214,7 +212,6 @@ public class TbPredioFacade extends AbstractFacade<TbPredio> implements TbPredio
 
   @Override
   public List<TbPredio> findRange(int[] range) {
-    // TODO Auto-generated method stub
     return null;
   }
 }

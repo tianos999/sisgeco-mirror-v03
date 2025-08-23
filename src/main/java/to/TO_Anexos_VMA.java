@@ -1,8 +1,3 @@
-/*
- * To change this license header, choose License Headers in Project Properties.
- * To change this template file, choose Tools | Templates
- * and open the template in the editor.
- */
 package to;
 
 import java.io.Serializable;
@@ -13,6 +8,7 @@ import java.util.List;
  * @author jacos
  */
 public class TO_Anexos_VMA implements Serializable {
+	
     private List<TO_Desague_Industrial> listaAnexo1;
     private List<TO_Desague_Industrial> listaAnexo2;
     private List<TO_Desague_Industrial_Rangos> listaRangos;

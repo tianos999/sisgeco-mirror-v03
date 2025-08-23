@@ -21,77 +21,77 @@ import jakarta.validation.constraints.Size;
  */
 @Entity
 @Table(name = "tb_motivo_bloqueo")
-@NamedQueries({
-    @NamedQuery(name = "TbMotivoBloqueo.findAll", query = "SELECT t FROM TbMotivoBloqueo t"),
-    @NamedQuery(name = "TbMotivoBloqueo.findByNumMotivoBloqueo", query = "SELECT t FROM TbMotivoBloqueo t WHERE t.numMotivoBloqueo = :numMotivoBloqueo"),
-    @NamedQuery(name = "TbMotivoBloqueo.findByDescripcion", query = "SELECT t FROM TbMotivoBloqueo t WHERE t.descripcion = :descripcion")})
+@NamedQueries({ @NamedQuery(name = "TbMotivoBloqueo.findAll", query = "SELECT t FROM TbMotivoBloqueo t"),
+		@NamedQuery(name = "TbMotivoBloqueo.findByNumMotivoBloqueo", query = "SELECT t FROM TbMotivoBloqueo t WHERE t.numMotivoBloqueo = :numMotivoBloqueo"),
+		@NamedQuery(name = "TbMotivoBloqueo.findByDescripcion", query = "SELECT t FROM TbMotivoBloqueo t WHERE t.descripcion = :descripcion") })
 public class TbMotivoBloqueo implements Serializable {
 
-    private static final long serialVersionUID = 1L;
-    
-    @Id
-    @Basic(optional = false)
-    @NotNull
-    @Column(name = "num_motivo_bloqueo")
-    @GeneratedValue(strategy = GenerationType.SEQUENCE,generator="myGeneradorTbMotivoBloqueo")
-    @SequenceGenerator(name="myGeneradorTbMotivoBloqueo", sequenceName="tb_roles_predeterminados_num_rol_predeterminado_seq",allocationSize=1)
-    private Long numMotivoBloqueo;
-    @Basic(optional = false)
-    @NotNull
-    @Size(min = 1, max = 50)
-    @Column(name = "descripcion")
-    private String descripcion;
+	private static final long serialVersionUID = 1L;
 
-    public TbMotivoBloqueo() {
-    }
+	@Id
+	@Basic(optional = false)
+	@NotNull
+	@Column(name = "num_motivo_bloqueo")
+	@GeneratedValue(strategy = GenerationType.SEQUENCE, generator = "myGeneradorTbMotivoBloqueo")
+	@SequenceGenerator(name = "myGeneradorTbMotivoBloqueo", sequenceName = "tb_roles_predeterminados_num_rol_predeterminado_seq", allocationSize = 1)
+	private Long numMotivoBloqueo;
+	@Basic(optional = false)
+	@NotNull
+	@Size(min = 1, max = 50)
+	@Column(name = "descripcion")
+	private String descripcion;
 
-    public TbMotivoBloqueo(Long numMotivoBloqueo) {
-        this.numMotivoBloqueo = numMotivoBloqueo;
-    }
+	public TbMotivoBloqueo() {
+	}
 
-    public TbMotivoBloqueo(Long numMotivoBloqueo, String descripcion) {
-        this.numMotivoBloqueo = numMotivoBloqueo;
-        this.descripcion = descripcion;
-    }
+	public TbMotivoBloqueo(Long numMotivoBloqueo) {
+		this.numMotivoBloqueo = numMotivoBloqueo;
+	}
 
-    public Long getNumMotivoBloqueo() {
-        return numMotivoBloqueo;
-    }
+	public TbMotivoBloqueo(Long numMotivoBloqueo, String descripcion) {
+		this.numMotivoBloqueo = numMotivoBloqueo;
+		this.descripcion = descripcion;
+	}
 
-    public void setNumMotivoBloqueo(Long numMotivoBloqueo) {
-        this.numMotivoBloqueo = numMotivoBloqueo;
-    }
+	public Long getNumMotivoBloqueo() {
+		return numMotivoBloqueo;
+	}
 
-    public String getDescripcion() {
-        return descripcion;
-    }
+	public void setNumMotivoBloqueo(Long numMotivoBloqueo) {
+		this.numMotivoBloqueo = numMotivoBloqueo;
+	}
 
-    public void setDescripcion(String descripcion) {
-        this.descripcion = descripcion;
-    }
+	public String getDescripcion() {
+		return descripcion;
+	}
 
-    @Override
-    public int hashCode() {
-        int hash = 0;
-        hash += (numMotivoBloqueo != null ? numMotivoBloqueo.hashCode() : 0);
-        return hash;
-    }
+	public void setDescripcion(String descripcion) {
+		this.descripcion = descripcion;
+	}
 
-    @Override
-    public boolean equals(Object object) {
-        // TODO: Warning - this method won't work in the case the id fields are not set
-        if (!(object instanceof TbMotivoBloqueo)) {
-            return false;
-        }
-        TbMotivoBloqueo other = (TbMotivoBloqueo) object;
-        if ((this.numMotivoBloqueo == null && other.numMotivoBloqueo != null) || (this.numMotivoBloqueo != null && !this.numMotivoBloqueo.equals(other.numMotivoBloqueo))) {
-            return false;
-        }
-        return true;
-    }
+	@Override
+	public int hashCode() {
+		int hash = 0;
+		hash += (numMotivoBloqueo != null ? numMotivoBloqueo.hashCode() : 0);
+		return hash;
+	}
 
-    @Override
-    public String toString() {
-        return "seguridad.entity.TbMotivoBloqueo[ numMotivoBloqueo=" + numMotivoBloqueo + " ]";
-    }
+	@Override
+	public boolean equals(Object object) {
+		// TODO: Warning - this method won't work in the case the id fields are not set
+		if (!(object instanceof TbMotivoBloqueo)) {
+			return false;
+		}
+		TbMotivoBloqueo other = (TbMotivoBloqueo) object;
+		if ((this.numMotivoBloqueo == null && other.numMotivoBloqueo != null)
+				|| (this.numMotivoBloqueo != null && !this.numMotivoBloqueo.equals(other.numMotivoBloqueo))) {
+			return false;
+		}
+		return true;
+	}
+
+	@Override
+	public String toString() {
+		return "seguridad.entity.TbMotivoBloqueo[ numMotivoBloqueo=" + numMotivoBloqueo + " ]";
+	}
 }

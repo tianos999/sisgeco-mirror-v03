@@ -25,151 +25,153 @@ import jakarta.validation.constraints.Size;
 @Entity
 @Table(name = "tb_historial_ingresos_salidas")
 @NamedQueries({
-    @NamedQuery(name = "TbHistorialIngresosSalidas.findAll", query = "SELECT t FROM TbHistorialIngresosSalidas t"),
-    @NamedQuery(name = "TbHistorialIngresosSalidas.findByNumHistorial", query = "SELECT t FROM TbHistorialIngresosSalidas t WHERE t.numHistorial = :numHistorial"),
-    @NamedQuery(name = "TbHistorialIngresosSalidas.findByIdUsuario", query = "SELECT t FROM TbHistorialIngresosSalidas t WHERE t.idUsuario = :idUsuario"),
-    @NamedQuery(name = "TbHistorialIngresosSalidas.findByTipoMovimiento", query = "SELECT t FROM TbHistorialIngresosSalidas t WHERE t.tipoMovimiento = :tipoMovimiento"),
-    @NamedQuery(name = "TbHistorialIngresosSalidas.findByDireccionIp", query = "SELECT t FROM TbHistorialIngresosSalidas t WHERE t.direccionIp = :direccionIp"),
-    @NamedQuery(name = "TbHistorialIngresosSalidas.findByNombreHost", query = "SELECT t FROM TbHistorialIngresosSalidas t WHERE t.nombreHost = :nombreHost"),
-    @NamedQuery(name = "TbHistorialIngresosSalidas.findByDireccionMac", query = "SELECT t FROM TbHistorialIngresosSalidas t WHERE t.direccionMac = :direccionMac"),
-    @NamedQuery(name = "TbHistorialIngresosSalidas.findByMomentoMovimiento", query = "SELECT t FROM TbHistorialIngresosSalidas t WHERE t.momentoMovimiento = :momentoMovimiento")})
+		@NamedQuery(name = "TbHistorialIngresosSalidas.findAll", query = "SELECT t FROM TbHistorialIngresosSalidas t"),
+		@NamedQuery(name = "TbHistorialIngresosSalidas.findByNumHistorial", query = "SELECT t FROM TbHistorialIngresosSalidas t WHERE t.numHistorial = :numHistorial"),
+		@NamedQuery(name = "TbHistorialIngresosSalidas.findByIdUsuario", query = "SELECT t FROM TbHistorialIngresosSalidas t WHERE t.idUsuario = :idUsuario"),
+		@NamedQuery(name = "TbHistorialIngresosSalidas.findByTipoMovimiento", query = "SELECT t FROM TbHistorialIngresosSalidas t WHERE t.tipoMovimiento = :tipoMovimiento"),
+		@NamedQuery(name = "TbHistorialIngresosSalidas.findByDireccionIp", query = "SELECT t FROM TbHistorialIngresosSalidas t WHERE t.direccionIp = :direccionIp"),
+		@NamedQuery(name = "TbHistorialIngresosSalidas.findByNombreHost", query = "SELECT t FROM TbHistorialIngresosSalidas t WHERE t.nombreHost = :nombreHost"),
+		@NamedQuery(name = "TbHistorialIngresosSalidas.findByDireccionMac", query = "SELECT t FROM TbHistorialIngresosSalidas t WHERE t.direccionMac = :direccionMac"),
+		@NamedQuery(name = "TbHistorialIngresosSalidas.findByMomentoMovimiento", query = "SELECT t FROM TbHistorialIngresosSalidas t WHERE t.momentoMovimiento = :momentoMovimiento") })
 public class TbHistorialIngresosSalidas implements Serializable {
-  
-    private static final long serialVersionUID = 1L;
-    
-    @Id
-    @Basic(optional = false)
-    @NotNull
-    @Column(name = "num_historial")
-    @GeneratedValue(strategy = GenerationType.SEQUENCE,generator="myGeneradorTbHistorialIngresosSalidas")
-    @SequenceGenerator(name="myGeneradorTbHistorialIngresosSalidas", sequenceName="tb_historial_ingresos_salidas_num_historial_seq",allocationSize=1)
-    private Long numHistorial;
-    @Basic(optional = false)
-    @NotNull
-    @Size(min = 1, max = 8)
-    @Column(name = "id_usuario")
-    private String idUsuario;
-    @Basic(optional = false)
-    @NotNull
-    @Column(name = "tipo_movimiento")
-    private char tipoMovimiento;
-    @Basic(optional = false)
-    @NotNull
-    @Size(min = 1, max = 18)
-    @Column(name = "direccion_ip")
-    private String direccionIp;
-    @Basic(optional = false)
-    @NotNull
-    @Size(min = 1, max = 100)
-    @Column(name = "nombre_host")
-    private String nombreHost;
-    @Basic(optional = false)
-    @NotNull
-    @Size(min = 1, max = 20)
-    @Column(name = "direccion_mac")
-    private String direccionMac;
-    @Basic(optional = false)
-    @NotNull
-    @Column(name = "momento_movimiento")
-    @Temporal(TemporalType.TIMESTAMP)
-    private Date momentoMovimiento;
 
-    public TbHistorialIngresosSalidas() {
-    }
+	private static final long serialVersionUID = 1L;
 
-    public TbHistorialIngresosSalidas(Long numHistorial) {
-        this.numHistorial = numHistorial;
-    }
+	@Id
+	@Basic(optional = false)
+	@NotNull
+	@Column(name = "num_historial")
+	@GeneratedValue(strategy = GenerationType.SEQUENCE, generator = "myGeneradorTbHistorialIngresosSalidas")
+	@SequenceGenerator(name = "myGeneradorTbHistorialIngresosSalidas", sequenceName = "tb_historial_ingresos_salidas_num_historial_seq", allocationSize = 1)
+	private Long numHistorial;
+	@Basic(optional = false)
+	@NotNull
+	@Size(min = 1, max = 8)
+	@Column(name = "id_usuario")
+	private String idUsuario;
+	@Basic(optional = false)
+	@NotNull
+	@Column(name = "tipo_movimiento")
+	private char tipoMovimiento;
+	@Basic(optional = false)
+	@NotNull
+	@Size(min = 1, max = 18)
+	@Column(name = "direccion_ip")
+	private String direccionIp;
+	@Basic(optional = false)
+	@NotNull
+	@Size(min = 1, max = 100)
+	@Column(name = "nombre_host")
+	private String nombreHost;
+	@Basic(optional = false)
+	@NotNull
+	@Size(min = 1, max = 20)
+	@Column(name = "direccion_mac")
+	private String direccionMac;
+	@Basic(optional = false)
+	@NotNull
+	@Column(name = "momento_movimiento")
+	@Temporal(TemporalType.TIMESTAMP)
+	private Date momentoMovimiento;
 
-    public TbHistorialIngresosSalidas(Long numHistorial, String idUsuario, char tipoMovimiento, String direccionIp, String nombreHost, String direccionMac, Date momentoMovimiento) {
-        this.numHistorial = numHistorial;
-        this.idUsuario = idUsuario;
-        this.tipoMovimiento = tipoMovimiento;
-        this.direccionIp = direccionIp;
-        this.nombreHost = nombreHost;
-        this.direccionMac = direccionMac;
-        this.momentoMovimiento = momentoMovimiento;
-    }
+	public TbHistorialIngresosSalidas() {
+	}
 
-    public Long getNumHistorial() {
-        return numHistorial;
-    }
+	public TbHistorialIngresosSalidas(Long numHistorial) {
+		this.numHistorial = numHistorial;
+	}
 
-    public void setNumHistorial(Long numHistorial) {
-        this.numHistorial = numHistorial;
-    }
+	public TbHistorialIngresosSalidas(Long numHistorial, String idUsuario, char tipoMovimiento, String direccionIp,
+			String nombreHost, String direccionMac, Date momentoMovimiento) {
+		this.numHistorial = numHistorial;
+		this.idUsuario = idUsuario;
+		this.tipoMovimiento = tipoMovimiento;
+		this.direccionIp = direccionIp;
+		this.nombreHost = nombreHost;
+		this.direccionMac = direccionMac;
+		this.momentoMovimiento = momentoMovimiento;
+	}
 
-    public String getIdUsuario() {
-        return idUsuario;
-    }
+	public Long getNumHistorial() {
+		return numHistorial;
+	}
 
-    public void setIdUsuario(String idUsuario) {
-        this.idUsuario = idUsuario;
-    }
+	public void setNumHistorial(Long numHistorial) {
+		this.numHistorial = numHistorial;
+	}
 
-    public char getTipoMovimiento() {
-        return tipoMovimiento;
-    }
+	public String getIdUsuario() {
+		return idUsuario;
+	}
 
-    public void setTipoMovimiento(char tipoMovimiento) {
-        this.tipoMovimiento = tipoMovimiento;
-    }
+	public void setIdUsuario(String idUsuario) {
+		this.idUsuario = idUsuario;
+	}
 
-    public String getDireccionIp() {
-        return direccionIp;
-    }
+	public char getTipoMovimiento() {
+		return tipoMovimiento;
+	}
 
-    public void setDireccionIp(String direccionIp) {
-        this.direccionIp = direccionIp;
-    }
+	public void setTipoMovimiento(char tipoMovimiento) {
+		this.tipoMovimiento = tipoMovimiento;
+	}
 
-    public String getNombreHost() {
-        return nombreHost;
-    }
+	public String getDireccionIp() {
+		return direccionIp;
+	}
 
-    public void setNombreHost(String nombreHost) {
-        this.nombreHost = nombreHost;
-    }
+	public void setDireccionIp(String direccionIp) {
+		this.direccionIp = direccionIp;
+	}
 
-    public String getDireccionMac() {
-        return direccionMac;
-    }
+	public String getNombreHost() {
+		return nombreHost;
+	}
 
-    public void setDireccionMac(String direccionMac) {
-        this.direccionMac = direccionMac;
-    }
+	public void setNombreHost(String nombreHost) {
+		this.nombreHost = nombreHost;
+	}
 
-    public Date getMomentoMovimiento() {
-        return momentoMovimiento;
-    }
+	public String getDireccionMac() {
+		return direccionMac;
+	}
 
-    public void setMomentoMovimiento(Date momentoMovimiento) {
-        this.momentoMovimiento = momentoMovimiento;
-    }
+	public void setDireccionMac(String direccionMac) {
+		this.direccionMac = direccionMac;
+	}
 
-    @Override
-    public int hashCode() {
-        int hash = 0;
-        hash += (numHistorial != null ? numHistorial.hashCode() : 0);
-        return hash;
-    }
+	public Date getMomentoMovimiento() {
+		return momentoMovimiento;
+	}
 
-    @Override
-    public boolean equals(Object object) {
-        // TODO: Warning - this method won't work in the case the id fields are not set
-        if (!(object instanceof TbHistorialIngresosSalidas)) {
-            return false;
-        }
-        TbHistorialIngresosSalidas other = (TbHistorialIngresosSalidas) object;
-        if ((this.numHistorial == null && other.numHistorial != null) || (this.numHistorial != null && !this.numHistorial.equals(other.numHistorial))) {
-            return false;
-        }
-        return true;
-    }
+	public void setMomentoMovimiento(Date momentoMovimiento) {
+		this.momentoMovimiento = momentoMovimiento;
+	}
 
-    @Override
-    public String toString() {
-        return "seguridad.entity.TbHistorialIngresosSalidas[ numHistorial=" + numHistorial + " ]";
-    }
-    
+	@Override
+	public int hashCode() {
+		int hash = 0;
+		hash += (numHistorial != null ? numHistorial.hashCode() : 0);
+		return hash;
+	}
+
+	@Override
+	public boolean equals(Object object) {
+		// TODO: Warning - this method won't work in the case the id fields are not set
+		if (!(object instanceof TbHistorialIngresosSalidas)) {
+			return false;
+		}
+		TbHistorialIngresosSalidas other = (TbHistorialIngresosSalidas) object;
+		if ((this.numHistorial == null && other.numHistorial != null)
+				|| (this.numHistorial != null && !this.numHistorial.equals(other.numHistorial))) {
+			return false;
+		}
+		return true;
+	}
+
+	@Override
+	public String toString() {
+		return "seguridad.entity.TbHistorialIngresosSalidas[ numHistorial=" + numHistorial + " ]";
+	}
+
 }

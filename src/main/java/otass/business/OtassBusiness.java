@@ -1,8 +1,3 @@
-/*
- * To change this license header, choose License Headers in Project Properties.
- * To change this template file, choose Tools | Templates
- * and open the template in the editor.
- */
 package otass.business;
 
 import java.io.IOException;
@@ -14,7 +9,6 @@ import org.apache.commons.codec.binary.Base64;
 import org.hibernate.Session;
 import org.hibernate.Transaction;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.stereotype.Repository;
 import org.springframework.stereotype.Service;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.multipart.MultipartFile;
@@ -28,7 +22,6 @@ import otass.dao.OtassDAOLocal;
 import otass.dao.TbProyectoOtassBienesServiciosFacadeLocal;
 import otass.dao.TbProyectoOtassDocumentoSustentoFacadeLocal;
 import otass.dao.TbProyectoOtassFacadeLocal;
-import otass.dao.TbProyectoOtassPadronDetalleVisitaFacadeLocal;
 import otass.dao.TbProyectoOtassPersonalFacadeLocal;
 import otass.dao.TbProyectoOtassPersonalMetaFacadeLocal;
 import otass.dao.TbProyectoOtassSaldoFacadeLocal;
@@ -64,7 +57,6 @@ import otass.pojo.Ota_TableBeanBinding_Saldo;
 import otass.pojo.TO_FichaCatastral_Otass;
 import otass.pojo.TO_PersonaOtass;
 import pojo.entity.mac_TableBeanBinding_Consulta_Cuenta_Corriente_Detalle;
-import servicio.AmazonClienteServicio;
 import to.TO_ObjetoTipo;
 import to.TO_SuministroDatos;
 import to.TO_UserSistema;
@@ -85,10 +77,6 @@ public class OtassBusiness implements OtassBusinessLocal {
 	private TbProyectoOtassZonalFacadeLocal tbProyectoOtassZonalFacadeLocal;
 	@Autowired
 	private TbProyectoOtassPersonalFacadeLocal tbProyectoOtassPersonalFacadeLocal;
-	@Autowired
-	private TbProyectoOtassPadronDetalleVisitaFacadeLocal tbProyectoOtassPadronDetalleVisitaFacadeLocal;
-	@Autowired
-	private AmazonClienteServicio amazonClienteServicio;
 	@Autowired
 	private TbProyectoOtassPersonalMetaFacadeLocal tbProyectoOtassPersonalMetaFacadeLocal;
 	@Autowired

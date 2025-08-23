@@ -21,7 +21,6 @@ public class TbProyectoOtassZonalFacade extends AbstractFacade<TbProyectoOtassZo
 
 	@Override
 	public List<TbProyectoOtassZonal> findRange(int[] range) {
-		// TODO Auto-generated method stub
 		return null;
 	}
 }

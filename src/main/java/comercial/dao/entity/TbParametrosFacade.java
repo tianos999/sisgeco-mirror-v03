@@ -40,7 +40,6 @@ public class TbParametrosFacade extends AbstractFacade<TbParametros> implements 
 
 	@Override
 	public List<TbParametros> findRange(int[] range) {
-		// TODO Auto-generated method stub
 		return null;
 	}
 }

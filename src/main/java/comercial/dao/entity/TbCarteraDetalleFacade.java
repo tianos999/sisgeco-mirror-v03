@@ -64,7 +64,6 @@ public class TbCarteraDetalleFacade extends AbstractFacade<TbCarteraDetalle> imp
 
 	@Override
 	public List<TbCarteraDetalle> findRange(int[] range) {
-		// TODO Auto-generated method stub
 		return null;
 	}
 }

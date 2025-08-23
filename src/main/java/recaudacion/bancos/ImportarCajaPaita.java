@@ -1,8 +1,3 @@
-/*
- * To change this license header, choose License Headers in Project Properties.
- * To change this template file, choose Tools | Templates
- * and open the template in the editor.
- */
 package recaudacion.bancos;
 
 import java.io.BufferedReader;
@@ -32,7 +27,9 @@ import recaudacion.bancos.util.Fechas;
  */
 @Service
 public class ImportarCajaPaita implements MetodosImportacion<RegistroInterpretadoCajaPaita> {
-
+	
+	private static Logger verlog = LoggerFactory.getLogger(ImportarCajaPaita.class);
+	
 	@Override
 	public ArchivoInterpretado<RegistroInterpretadoCajaPaita> ImportarArchivo(String archivo)
 			throws FileNotFoundException, IOException, ParseException {
@@ -48,7 +45,6 @@ public class ImportarCajaPaita implements MetodosImportacion<RegistroInterpretad
 		} catch (IOException ex) {
 			throw new IOException("No se ha podico leer el archivo");
 		} catch (NumberFormatException e) {
-			// TODO Auto-generated catch block
 			e.printStackTrace();
 		}
 		return ai;
@@ -115,6 +111,4 @@ public class ImportarCajaPaita implements MetodosImportacion<RegistroInterpretad
 		pb.setTbPlanillaBancosDetalleCollection(lDetalles);
 		return pb;
 	}
-
-	private static Logger verlog = LoggerFactory.getLogger(ImportarCajaPaita.class);
 }

@@ -1,7 +1,3 @@
-/*
- * To change this license header, choose License Headers in Project Properties. To change this
- * template file, choose Tools | Templates and open the template in the editor.
- */
 package comercial.entity;
 
 import comercial.helper.Parametro;
@@ -80,8 +76,6 @@ import jakarta.xml.bind.annotation.XmlTransient;
         query = "SELECT t FROM TbComprobantePago t WHERE t.flagAfectadoNota = :flagAfectadoNota"),
     @NamedQuery(name = "TbComprobantePago.findByIdCorrComprobanteNota",
         query = "SELECT t FROM TbComprobantePago t WHERE t.idCorrComprobanteNota = :idCorrComprobanteNota"),
-    // @NamedQuery(name = "TbComprobantePago.findByIdCorrComprobanteAfectado", query = "SELECT t
-    // FROM TbComprobantePago t WHERE t.idCorrComprobanteAfectado = :idCorrComprobanteAfectado"),
     @NamedQuery(name = "TbComprobantePago.findByAnioFacturacion",
         query = "SELECT t FROM TbComprobantePago t WHERE t.anioFacturacion = :anioFacturacion"),
     @NamedQuery(name = "TbComprobantePago.findByMesFacturacion",
@@ -113,6 +107,7 @@ import jakarta.xml.bind.annotation.XmlTransient;
 public class TbComprobantePago implements Serializable {
 
   private static final long serialVersionUID = 1L;
+  
   @Id
   @SequenceGenerator(name = "myGeneradorTbComprobantePago",
       sequenceName = "facturacion_electronica.tb_comprobante_pago_id_corr_comprobante_seq",

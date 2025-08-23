@@ -1,8 +1,3 @@
-/*
- * To change this license header, choose License Headers in Project Properties.
- * To change this template file, choose Tools | Templates
- * and open the template in the editor.
- */
 package recaudacion.bancos;
 
 import java.math.BigDecimal;
@@ -28,9 +23,6 @@ public class ExportarCajaPiura implements ExportadorBancos {
 	@Override
 	public String getNombreArchivo() {
 		Fecha now = new Fecha();
-		// return
-		// ParametrosBanco.CodigoEmpresaCPiura.getId()+Fecha.getFechaBanco(now.getDate())
-		// + "01" + ".TXT";
 		return "COBRAC" + ParametrosBanco.CodigoEmpresaCPiura.getId() + Utiles_Cadena.completaEspaciosInicio("1", 10)
 				+ "" + Fecha.getFechaBanco(now.getDate()) + "001" + ".TXT";
 	}
@@ -40,25 +32,9 @@ public class ExportarCajaPiura implements ExportadorBancos {
 		verlog.info("Obteniendo cabecera caja piura");
 		String sHead;
 		Fecha now = new Fecha();
-		/*
-		 * String sTotal[] = totalEnvio.toString().split("\\."); String eTotal =
-		 * String.format("%014d", Integer.parseInt(sTotal[0])); String dTotal =
-		 * sTotal.length == 1 ? "00" : String.format("%02d",
-		 * Integer.parseInt(sTotal[1]));
-		 */
 		sHead = "CC" + ParametrosBanco.CodigoEmpresaCPiura.getId()
-//                + String.format("%10d", 1)
 				+ Utiles_Cadena.completaEspaciosInicio("1", 10) + Fecha.getFechaVisanet(now.getDate())
 				+ Fecha.getHoraBanco(now.getDate()) + "001" + String.format("%07d", cantRegistros) + "R";
-		/*
-		 * sHead = ParametrosBanco.IdentificadorCabeceraCPiura.getId() +
-		 * ParametrosBanco.CodigoEmpresaCPiura.getId() + ParametrosBanco.RUC_EPS.getId()
-		 * + String.format("%09d", cantRegistros) + String.format("%09d", 0) +
-		 * String.format("%09d", 0) + Fecha.getFechaBanco(now.getDate()) + eTotal +
-		 * dTotal + Utiles_Cadena.completaEspaciosFinal("0", 16) +
-		 * Utiles_Cadena.completaEspaciosFinal("0", 16) +
-		 * ParametrosBanco.IdentificadorConservadorCPiura.getId();
-		 */
 		return sHead;
 	}
 
@@ -87,24 +63,7 @@ public class ExportarCajaPiura implements ExportadorBancos {
 				+ eMonto + dMonto// Pago Minimo
 				+ Utiles_Cadena.completaEspaciosFinal("", 30) // Informacion Adicional
 				+ "A";
-		/*
-		 * sDetalle = "\n"+ParametrosBanco.IdentificadorDetalleCPiura.getId() +
-		 * Utiles_Cadena.completaEspaciosInicio(String.format("%08d",
-		 * regBco.getNumInscripcion()), 15) +
-		 * Utiles_Cadena.completaEspaciosFinal(regBco.getNombreCompletoCliente().
-		 * substring(0, regBco.getNombreCompletoCliente().length()>60?60:regBco.
-		 * getNombreCompletoCliente().length()), 60) +
-		 * Utiles_Cadena.completaEspaciosFinal(ParametrosBanco.AgrupacionDetalleCPiura.
-		 * getId(), 10) + Utiles_Cadena.completaEspaciosInicio("", 1) +
-		 * Utiles_Cadena.completaEspaciosInicio("", 11) +
-		 * Utiles_Cadena.completaEspaciosFinal(ParametrosBanco.PlanillaGeneralCPiura.
-		 * getId(), 9) +
-		 * Utiles_Cadena.completaEspaciosFinal(ParametrosBanco.PlanillaEspecificaCPiura.
-		 * getId(), 9) + String.format("%02d", (per.getMes()+1)) + per.getAnio() +
-		 * eMonto + dMonto + Fecha.getFechaBanco(regBco.getFechaVencimiento()) +
-		 * Utiles_Cadena.completaEspaciosFinal(ParametrosBanco.NumeroCreditoCPiura.getId
-		 * (), 5) + ParametrosBanco.NumeroCuotaCPiura.getId();
-		 */
+		
 		verlog.info("detalle " + sDetalle);
 		return sDetalle;
 	}

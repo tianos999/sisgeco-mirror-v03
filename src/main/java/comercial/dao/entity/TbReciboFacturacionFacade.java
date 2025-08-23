@@ -110,7 +110,6 @@ public class TbReciboFacturacionFacade extends AbstractFacade<TbReciboFacturacio
 
 	@Override
 	public List<TbReciboFacturacion> findRange(int[] range) {
-		// TODO Auto-generated method stub
 		return null;
 	}
 }

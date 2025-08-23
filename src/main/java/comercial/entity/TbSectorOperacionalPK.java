@@ -1,7 +1,3 @@
-/*
- * To change this license header, choose License Headers in Project Properties. To change this
- * template file, choose Tools | Templates and open the template in the editor.
- */
 package comercial.entity;
 
 import java.io.Serializable;
@@ -15,6 +11,7 @@ import jakarta.persistence.Embeddable;
  */
 @Embeddable
 public class TbSectorOperacionalPK implements Serializable {
+	
   @Basic(optional = false)
   @Column(name = "id_corr_sector_operacional")
   private int idCorrSectorOperacional;

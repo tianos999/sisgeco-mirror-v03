@@ -1,8 +1,3 @@
-/*
- * To change this license header, choose License Headers in Project Properties.
- * To change this template file, choose Tools | Templates
- * and open the template in the editor.
- */
 package servicio;
 
 import comercial.helper.TipoFormatoExportacion;
@@ -13,9 +8,6 @@ import java.sql.Timestamp;
 import java.text.SimpleDateFormat;
 import java.util.Date;
 import jakarta.servlet.http.HttpServletRequest;
-import jakarta.servlet.http.HttpSession;
-import org.springframework.web.context.request.RequestContextHolder;
-import org.springframework.web.context.request.ServletRequestAttributes;
 import org.springframework.web.multipart.MultipartFile;
 
 /**
@@ -49,8 +41,6 @@ public class SisgecoUtil {
         System.out.println("rutaCarpetaArchivosAdjuntos: " + rutaCarpetaArchivosAdjuntos);
         System.out.println("getOriginalFilename: " + file.getOriginalFilename());
         File convFile = new File(rutaCarpetaArchivosAdjuntos + file.getOriginalFilename());
-        //File convFile = new File("/opt/archivosAdjuntos/" + file.getOriginalFilename());
-        //File convFile = new File(file.getOriginalFilename());
         FileOutputStream fos = new FileOutputStream(convFile);
         fos.write(file.getBytes());
         fos.close();
@@ -129,23 +119,4 @@ public class SisgecoUtil {
         }
         return ip;
     }
-    
-//    public static UsuarioSesion obtenerUsuarioSession() {
-//        ServletRequestAttributes requestAttributes = (ServletRequestAttributes) RequestContextHolder.currentRequestAttributes();
-//        HttpServletRequest request = requestAttributes.getRequest();
-//        HttpSession session = request.getSession(true);
-//        UsuarioSesion usuarioSession = null;
-//        if (esNoNulo(session)) {
-//            usuarioSession = (UsuarioSesion) session.getAttribute("usuario");
-//        }
-//        return usuarioSession;
-//    }
-//    public static String obtenerDNIUsuarioSession() {
-//        String dni = null;
-//        UsuarioSesion usuario = obtenerUsuarioSession();
-//        if (esNoNulo(usuario)) {
-//            dni = usuario.getIdUsuario();
-//        }
-//        return dni;
-//    }
 }

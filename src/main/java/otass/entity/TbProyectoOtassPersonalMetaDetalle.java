@@ -26,18 +26,17 @@ import jakarta.xml.bind.annotation.XmlRootElement;
 @Table(name = "tb_proyecto_otass_personal_meta_detalle")
 @XmlRootElement
 @NamedQueries({
-	@NamedQuery(name = "TbProyectoOtassPersonalMetaDetalle.findAll", query = "SELECT t FROM TbProyectoOtassPersonalMetaDetalle t"),
-	@NamedQuery(name = "TbProyectoOtassPersonalMetaDetalle.findByIdMetaDetalle", query = "SELECT t FROM TbProyectoOtassPersonalMetaDetalle t WHERE t.idMetaDetalle = :idMetaDetalle"),
-	@NamedQuery(name = "TbProyectoOtassPersonalMetaDetalle.findByIdTipoEntregableT", query = "SELECT t FROM TbProyectoOtassPersonalMetaDetalle t WHERE t.idTipoEntregableT = :idTipoEntregableT"),
-	@NamedQuery(name = "TbProyectoOtassPersonalMetaDetalle.findByDesTipoEntregableT", query = "SELECT t FROM TbProyectoOtassPersonalMetaDetalle t WHERE t.desTipoEntregableT = :desTipoEntregableT"),
-	@NamedQuery(name = "TbProyectoOtassPersonalMetaDetalle.findByMetaFisica", query = "SELECT t FROM TbProyectoOtassPersonalMetaDetalle t WHERE t.metaFisica = :metaFisica"),
-	@NamedQuery(name = "TbProyectoOtassPersonalMetaDetalle.findByMetaFinanciera", query = "SELECT t FROM TbProyectoOtassPersonalMetaDetalle t WHERE t.metaFinanciera = :metaFinanciera"),
-	@NamedQuery(name = "TbProyectoOtassPersonalMetaDetalle.findByDiasPlazo", query = "SELECT t FROM TbProyectoOtassPersonalMetaDetalle t WHERE t.diasPlazo = :diasPlazo"),
-	@NamedQuery(name = "TbProyectoOtassPersonalMetaDetalle.findByFechaPlazo", query = "SELECT t FROM TbProyectoOtassPersonalMetaDetalle t WHERE t.fechaPlazo = :fechaPlazo"),
-	@NamedQuery(name = "TbProyectoOtassPersonalMetaDetalle.findByIdUsuarioRegistro", query = "SELECT t FROM TbProyectoOtassPersonalMetaDetalle t WHERE t.idUsuarioRegistro = :idUsuarioRegistro"),
-	@NamedQuery(name = "TbProyectoOtassPersonalMetaDetalle.findByFechaRegistro", query = "SELECT t FROM TbProyectoOtassPersonalMetaDetalle t WHERE t.fechaRegistro = :fechaRegistro"),
-	@NamedQuery(name = "TbProyectoOtassPersonalMetaDetalle.findByIdMeta", query = "SELECT t FROM TbProyectoOtassPersonalMetaDetalle t WHERE t.tbProyectoOtassPersonalMeta.idMeta = :idMeta")
-})
+		@NamedQuery(name = "TbProyectoOtassPersonalMetaDetalle.findAll", query = "SELECT t FROM TbProyectoOtassPersonalMetaDetalle t"),
+		@NamedQuery(name = "TbProyectoOtassPersonalMetaDetalle.findByIdMetaDetalle", query = "SELECT t FROM TbProyectoOtassPersonalMetaDetalle t WHERE t.idMetaDetalle = :idMetaDetalle"),
+		@NamedQuery(name = "TbProyectoOtassPersonalMetaDetalle.findByIdTipoEntregableT", query = "SELECT t FROM TbProyectoOtassPersonalMetaDetalle t WHERE t.idTipoEntregableT = :idTipoEntregableT"),
+		@NamedQuery(name = "TbProyectoOtassPersonalMetaDetalle.findByDesTipoEntregableT", query = "SELECT t FROM TbProyectoOtassPersonalMetaDetalle t WHERE t.desTipoEntregableT = :desTipoEntregableT"),
+		@NamedQuery(name = "TbProyectoOtassPersonalMetaDetalle.findByMetaFisica", query = "SELECT t FROM TbProyectoOtassPersonalMetaDetalle t WHERE t.metaFisica = :metaFisica"),
+		@NamedQuery(name = "TbProyectoOtassPersonalMetaDetalle.findByMetaFinanciera", query = "SELECT t FROM TbProyectoOtassPersonalMetaDetalle t WHERE t.metaFinanciera = :metaFinanciera"),
+		@NamedQuery(name = "TbProyectoOtassPersonalMetaDetalle.findByDiasPlazo", query = "SELECT t FROM TbProyectoOtassPersonalMetaDetalle t WHERE t.diasPlazo = :diasPlazo"),
+		@NamedQuery(name = "TbProyectoOtassPersonalMetaDetalle.findByFechaPlazo", query = "SELECT t FROM TbProyectoOtassPersonalMetaDetalle t WHERE t.fechaPlazo = :fechaPlazo"),
+		@NamedQuery(name = "TbProyectoOtassPersonalMetaDetalle.findByIdUsuarioRegistro", query = "SELECT t FROM TbProyectoOtassPersonalMetaDetalle t WHERE t.idUsuarioRegistro = :idUsuarioRegistro"),
+		@NamedQuery(name = "TbProyectoOtassPersonalMetaDetalle.findByFechaRegistro", query = "SELECT t FROM TbProyectoOtassPersonalMetaDetalle t WHERE t.fechaRegistro = :fechaRegistro"),
+		@NamedQuery(name = "TbProyectoOtassPersonalMetaDetalle.findByIdMeta", query = "SELECT t FROM TbProyectoOtassPersonalMetaDetalle t WHERE t.tbProyectoOtassPersonalMeta.idMeta = :idMeta") })
 public class TbProyectoOtassPersonalMetaDetalle implements Serializable {
 
 	private static final long serialVersionUID = 1L;

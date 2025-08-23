@@ -1,8 +1,3 @@
-/*
- * To change this license header, choose License Headers in Project Properties.
- * To change this template file, choose Tools | Templates
- * and open the template in the editor.
- */
 package to;
 
 import java.io.Serializable;
@@ -13,6 +8,7 @@ import java.math.BigDecimal;
  * @author jacos
  */
 public class TO_Desague_Industrial_Inspeccion implements Serializable{
+	
     private Long idCorrDesagueIndustrialInspeccion;
     private String fechaInspeccion;
     private String horaInspeccion;

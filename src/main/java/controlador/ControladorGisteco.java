@@ -1,19 +1,12 @@
-/*
- * To change this license header, choose License Headers in Project Properties.
- * To change this template file, choose Tools | Templates
- * and open the template in the editor.
- */
 package controlador;
 
 import controlador.remoting.ControladorSOA;
 import controlmedidores.delegate.GestionDelegate;
 import exceptions.ExceptionComercial;
 import gisteco.delegate.DelegateGisteco;
-import helper.Fecha;
 import helper.Util_Request;
 import helper.Utiles_Varios;
 import java.math.BigDecimal;
-import java.math.BigInteger;
 import java.text.ParseException;
 import java.util.Date;
 import java.util.HashMap;
@@ -49,12 +42,11 @@ import to.TO_Respuesta;
 @Controller
 @RequestMapping("/seguridadComercial")
 public class ControladorGisteco {
-
+	
+	private static Logger verlog = LoggerFactory.getLogger(ControladorGisteco.class);
+	
     private GestionDelegate delegateCM;
-
     private DelegateGisteco delegateGis;
-
-    private static Logger verlog = LoggerFactory.getLogger(ControladorGisteco.class);
 
     public GestionDelegate getDelegateCM() {
         return delegateCM;

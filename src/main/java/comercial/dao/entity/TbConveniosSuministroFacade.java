@@ -91,7 +91,6 @@ public class TbConveniosSuministroFacade extends AbstractFacade<TbConveniosSumin
 
 	@Override
 	public List<TbConveniosSuministro> findRange(int[] range) {
-		// TODO Auto-generated method stub
 		return null;
 	}
 }

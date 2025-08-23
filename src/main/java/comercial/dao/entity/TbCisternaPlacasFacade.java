@@ -33,8 +33,7 @@ public class TbCisternaPlacasFacade extends AbstractFacade<TbCisternaPlacas> imp
     	
     	String hql = """
 			FROM TbCisternaPlacas t
-			ORDER BY t.numeroPlaca
-		""";
+			ORDER BY t.numeroPlaca""";
     	
         return s.createQuery(hql, TbCisternaPlacas.class)
     		.list();
@@ -46,8 +45,7 @@ public class TbCisternaPlacasFacade extends AbstractFacade<TbCisternaPlacas> imp
     	String hql = """
 			FROM TbCisternaPlacas t
 			WHERE t.idTipoMedioDespachoT = :idTipoMedioDespachoT
-			ORDER BY t.idCorrCisternaPlaca
-		""";
+			ORDER BY t.idCorrCisternaPlaca""";
     	
         return s.createQuery(hql, TbCisternaPlacas.class)
     		.setParameter("idTipoMedioDespachoT", idMedioDespachoT)
@@ -56,7 +54,6 @@ public class TbCisternaPlacasFacade extends AbstractFacade<TbCisternaPlacas> imp
 
 	@Override
 	public List<TbCisternaPlacas> findRange(int[] range) {
-		// TODO Auto-generated method stub
 		return null;
 	}
 }

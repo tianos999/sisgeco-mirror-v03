@@ -1,7 +1,3 @@
-/*
- * To change this license header, choose License Headers in Project Properties. To change this
- * template file, choose Tools | Templates and open the template in the editor.
- */
 package comercial.entity;
 
 import java.io.Serializable;
@@ -37,7 +33,9 @@ import jakarta.xml.bind.annotation.XmlRootElement;
     @NamedQuery(name = "TbRecaudacionDiariaSustento.findByNumeroOperacionPos",
         query = "SELECT t FROM TbRecaudacionDiariaSustento t WHERE t.numeroOperacionPos = :numeroOperacionPos")})
 public class TbRecaudacionDiariaSustento implements Serializable {
+	
   private static final long serialVersionUID = 1L;
+  
   @Id
   @Basic(optional = false)
   @Column(name = "id_corr_recaudacion_diaria_sustento")

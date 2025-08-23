@@ -1,14 +1,6 @@
-/*
- * To change this license header, choose License Headers in Project Properties.
- * To change this template file, choose Tools | Templates
- * and open the template in the editor.
- */
 package controlador;
+
 import catastro.delegate.DelegateCatastro;
-import comercial.entity.TbReclamo;
-import comercial.entity.TbSolicitudServicioReclamo;
-import comercial.entity.TbSolicitudServicioReclamoDocumentosAdjuntos;
-import comercial.entity.TbSolicitudServicioReclamoRecibos;
 import comercial.entity.TbSuministro;
 import comercial.helper.BASE64DecodedMultipartFile;
 import comercial.helper.Parametro;
@@ -48,10 +40,8 @@ import otass.pojo.TO_PersonaOtass;
 import otass.pojo.Ota_TableBeanBinding_Meta_Detalle;
 import otass.pojo.Ota_TableBeanBinding_Padron_Visitas;
 import otass.pojo.Ota_TableBeanBinding_Personal;
-import servicio.AmazonClienteServicio;
 import to.TO_Respuesta;
 import to.TO_UserSistema;
-import servicio.Listas;
 import org.apache.poi.ss.usermodel.*;
 import org.apache.poi.xssf.usermodel.XSSFWorkbook;
 import org.springframework.web.bind.annotation.RequestMethod;
@@ -90,11 +80,7 @@ public class ControladorOTASS {
     @Autowired
     private OtassBusinessLocal otassBusinessLocal;
     @Autowired
-    private AmazonClienteServicio amazonClienteServicio;
-    @Autowired
     private  Utiles_Reporte utiles_Reporte;    
-    @Autowired
-    private Listas listas;
     @Autowired
     private GestionDelegate delegateCM;
     @Autowired

@@ -1,7 +1,3 @@
-/*
- * To change this license header, choose License Headers in Project Properties. To change this
- * template file, choose Tools | Templates and open the template in the editor.
- */
 package comercial.entity;
 
 import java.io.Serializable;
@@ -41,6 +37,7 @@ import jakarta.persistence.Table;
 public class TbControlCalidadProgramaPuntosPrueba implements Serializable {
 
   private static final long serialVersionUID = 1L;
+  
   @Id
   @SequenceGenerator(name = "myGeneradorTbControlCalidadProgramaPuntosPrueba",
       sequenceName = "control_calidad.tb_control_calidad_programa_p_id_corr_control_calidad_progr_seq",

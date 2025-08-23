@@ -1,13 +1,6 @@
-/*
- * To change this license header, choose License Headers in Project Properties.
- * To change this template file, choose Tools | Templates
- * and open the template in the editor.
- */
-
 package to;
 
 import java.io.Serializable;
-import java.util.List;
 
 /**
  *
@@ -15,21 +8,12 @@ import java.util.List;
  */
 public class TO_BeneficiarioProyectoConexiones implements Serializable{
     
-//    private List<TO_ProyectoConexiones> listTOProyectoConexiones;
     private TO_Direccion toDireccion;
     private String nombres;
     private String apellidoPaterno;
     private String apellidoMaterno;
     private String idTipoDocumentoT;
-    private String numDocumento;
-
-//    public List<TO_ProyectoConexiones> getListTOProyectoConexiones() {
-//        return listTOProyectoConexiones;
-//    }
-//
-//    public void setListTOProyectoConexiones(List<TO_ProyectoConexiones> listTOProyectoConexiones) {
-//        this.listTOProyectoConexiones = listTOProyectoConexiones;
-//    }    
+    private String numDocumento; 
 
     public TO_Direccion getToDireccion() {
         return toDireccion;

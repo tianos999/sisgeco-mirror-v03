@@ -1,8 +1,3 @@
-/*
- * To change this license header, choose License Headers in Project Properties.
- * To change this template file, choose Tools | Templates
- * and open the template in the editor.
- */
 package controlador;
 
 import helper.Util_Request;
@@ -26,9 +21,11 @@ import to.TO_SolicitudDevolucion;
 @Controller
 @RequestMapping("/seguridadComercial")
 public class ControladorTesoreria {
+	
+	private static final Logger verlog = LoggerFactory.getLogger(ControladorTesoreria.class);
+	
     @Autowired
-    DelegateTesoreria delegateTesoreria;    
-    private static final Logger verlog = LoggerFactory.getLogger(ControladorTesoreria.class);
+    DelegateTesoreria delegateTesoreria;
     
     @RequestMapping(value="buscarSolicitudDevolucionCheque.htm")
     public @ResponseBody

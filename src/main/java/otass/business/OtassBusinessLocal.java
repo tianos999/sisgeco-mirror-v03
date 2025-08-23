@@ -1,8 +1,3 @@
-/*
- * To change this license header, choose License Headers in Project Properties.
- * To change this template file, choose Tools | Templates
- * and open the template in the editor.
- */
 package otass.business;
 
 import java.io.IOException;
@@ -65,8 +60,6 @@ public interface OtassBusinessLocal {
 	public TO_SuministroDatos buscarSuministro(Long idProyectoOtass, Long numSuministro, String idPersona,
 			String nombrePersona) throws Exception;
 
-	// =====================
-
 	public List<TbProyectoOtass> obtenerListaTbProyectoOtass() throws Exception;
 
 	public List<TbProyectoOtassZonal> obtenerListaTbProyectoOtassZonal() throws Exception;
@@ -80,8 +73,6 @@ public interface OtassBusinessLocal {
 	public List<TbProyectoOtassBienesServicios> obtenerListaTbProyectoOtassBienesServicios() throws Exception;
 
 	public List<TbProyectoOtassSaldo> obtenerListaTbProyectoOtassSaldo() throws Exception;
-
-	// =====================
 
 	public List<Ota_TableBeanBinding_Padron_Visitas> buscarVisitas(Integer idProvincia, Integer idDistrito,
 			Long idProyectoOtass, Long idActividad, String idPersona, Long numInscripcion, Date fechaInicio,
@@ -161,7 +152,6 @@ public interface OtassBusinessLocal {
 	public TO_UserSistema buscarPersonaOtassParaRegistrarMeta(String dni) throws Exception;
 
 	// ====== META DETALLE ======
-
 	public Ota_TableBeanBinding_Meta_Detalle registrarActualizarMetaDetalle(String registrarActualizar, Long idMeta,
 			Long idMetaDetalle, Integer metaFisica, Double metaFinanciera, Integer diasPlazo, Date fechaInicio,
 			Date fechaFin) throws Exception;
@@ -173,7 +163,6 @@ public interface OtassBusinessLocal {
 	public void registrarMetaPersonaOtass(String registrarActualizar, Long idProyectoOtassPersonal) throws Exception;
 
 	// ====== PROYECTO OTASS =======
-
 	public Ota_TableBeanBinding_Proyecto_Otass registrarActualizarProyectoOtass(String registrarActualizar,
 			Long idProyectoOtass, String nombreProyectoOtass, String abreviatura, String descripcion,
 			String descripcionCorta) throws Exception;
@@ -183,7 +172,6 @@ public interface OtassBusinessLocal {
 	public void eliminarProyectoOtass(Long idProyectoOtass) throws Exception;
 
 	// ======= PROYECTO OTASS ZONAL =========
-
 	public Ota_TableBeanBinding_Proyecto_Otass_Zonal registrarActualizarProyectoOtassZonal(String registrarActualizar,
 			Long idProyectoOtassZonal, Long idProyectoOtass, Integer idProvincia, Integer idDistrito) throws Exception;
 
@@ -193,11 +181,9 @@ public interface OtassBusinessLocal {
 	public void eliminarProyectoOtassZonal(Long idProyectoOtassZonal) throws Exception;
 
 	// ======= ACTIVIDADES OTASS =================
-
 	public List<TO_ObjetoTipo> buscarActividadesOtassParaAutoCom(Long idProyectoOtass) throws Exception;
 
 	// =============== PADEON BASE Y PADRON DETALLE===============
-
 	public Ota_TableBeanBinding_Padron registrarActualizarPadron(String registrarActualizar, Long idPadron,
 			Long idProyectoOtassZonal, String idPersonaAsignada, String nombrePadron, JSONArray jsonArraySuministros)
 			throws Exception;
@@ -221,12 +207,10 @@ public interface OtassBusinessLocal {
 			String idPersona, String nombreCompleto) throws Exception;
 
 	// ======================= REGISTRO LOGUEO APP =======================
-
 	public void registrarAppInOut(String idPersona, String nombrePersona, String idTipoMovimientoT, String idCelular,
 			String ipCelular, String modeloCelular, String versionSo, String observacion) throws Exception;
 
 	// ======= TbProyectoOtassDocumentoSustento =========
-
 	public Ota_TableBeanBinding_Documento_Sustento registrarActualizarDocumentoSustento(String registrarActualizar,
 			Long idDocumentoSustento, Integer idTipoDocumentoSustento, String codigoDocumentoSustento,
 			Date fechaDocumentoSustento, Integer idTipoDocumentoOrigen, String codigoDocumentoOrigen,
@@ -241,7 +225,6 @@ public interface OtassBusinessLocal {
 	public void eliminarDocumentoSustento(Long idDocumentoSustento) throws Exception;
 
 	// ======= TbProyectoOtassBienesServicios =========
-
 	public Ota_TableBeanBinding_Bienes_Servicios registrarActualizarBienesServicios(String registrarActualizar,
 			Long idBienServicio, Integer idTipoBienServcioT, String descripcion, Long idProyectoOtassZonal,
 			Integer totalMetaFisica, Integer idUnidadMedidaMetaFisicaT, BigDecimal totalMetaFinanciera)
@@ -252,7 +235,6 @@ public interface OtassBusinessLocal {
 	public void eliminarBienesServicios(Long idBienServicio) throws Exception;
 
 	// =======TbProyectoOtassBienesServiciosDetalle =======
-
 	public Ota_TableBeanBinding_Bienes_Servicios_Meta_Detalle registrarActualizarBienesServiciosMetaDetalle(
 			String idBienServicio, Long idMeta, Long idBienServicioDetalle, String numDocumento, String nombreProveedor,
 			Integer metaFisica, Double metaFinanciera, Integer diasPlazo, Date fechaInicio, Date fechaFin)
@@ -264,7 +246,6 @@ public interface OtassBusinessLocal {
 	public void eliminarBienesServiciosMetaDetalle(Long idBienServicioDetalle) throws Exception;
 
 	// ================= TbProyectoOtassLog ============================
-
 	public void registrarOtassLog(Integer idTipoLogT, String nombreOpcion, String nombreTabla, Long idTabla,
 			String nombreFuncion, String valorAnterior, String valorActual, String url, String observacion,
 			String idPersona, String nombrePersona) throws Exception;
@@ -273,7 +254,6 @@ public interface OtassBusinessLocal {
 			MultipartFile archivo) throws Exception;
 
 	// ======= TbProyectoOtassSaldo =========
-
 	public Ota_TableBeanBinding_Saldo registrarActualizarSaldo(String registrarActualizar, Long idSaldo,
 			Integer idTipoSaldoT, Integer idTipoPersonalT, Integer idTipoBienServicioT, Long idProyectoOtassZonal,
 			String descripcion, Integer totalMetaFisica, Integer idUnidadMedidaMetaFisicaT,
@@ -286,10 +266,7 @@ public interface OtassBusinessLocal {
 	public void eliminarSaldo(Long idSaldo) throws Exception;
 
 	// ============ INTERVENCION 5 ===============
-
 	public void registrarVisitaI5(TO_FichaCatastral_Otass toFichaCatastralOtass) throws Exception;
-
-	// ===========================================
 
 	public Ota_TableBeanBinding_Documento_Sustento pruebaSubirArchivoObs(@RequestParam("archivo") MultipartFile archivo)
 			throws IOException;

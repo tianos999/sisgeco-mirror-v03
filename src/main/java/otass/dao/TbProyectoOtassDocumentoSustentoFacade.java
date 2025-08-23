@@ -1,4 +1,3 @@
-
 package otass.dao;
 
 import java.util.List;
@@ -19,7 +18,6 @@ public class TbProyectoOtassDocumentoSustentoFacade extends AbstractFacade<TbPro
 
 	@Override
 	public List<TbProyectoOtassDocumentoSustento> findRange(int[] range) {
-		// TODO Auto-generated method stub
 		return null;
 	}
 }

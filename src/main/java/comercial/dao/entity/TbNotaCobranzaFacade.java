@@ -223,7 +223,6 @@ public class TbNotaCobranzaFacade extends AbstractFacade<TbNotaCobranza> impleme
 
 	@Override
 	public List<TbNotaCobranza> findRange(int[] range) {
-		// TODO Auto-generated method stub
 		return null;
 	}
     

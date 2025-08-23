@@ -1,7 +1,3 @@
-/*
- * To change this license header, choose License Headers in Project Properties. To change this
- * template file, choose Tools | Templates and open the template in the editor.
- */
 package pojo.entity;
 
 import java.io.Serializable;
@@ -59,12 +55,6 @@ public class RegistroBanco implements Serializable {
   private BigDecimal totalDeuda;
   private String reciboSerie;
   private String reciboNumero;
-  // private Integer idProvincia;
-  // private Integer idDistrito;
-  // private Integer idSector;
-  // private Integer idManzana;
-  // private Integer lote;
-  // private Integer subLote;
   @Temporal(jakarta.persistence.TemporalType.DATE)
   private Date fechaEmision;
   @Temporal(jakarta.persistence.TemporalType.DATE)
@@ -102,54 +92,6 @@ public class RegistroBanco implements Serializable {
   public void setReciboNumero(String reciboNumero) {
     this.reciboNumero = reciboNumero;
   }
-
-  // public Integer getIdProvincia() {
-  // return idProvincia;
-  // }
-  //
-  // public void setIdProvincia(Integer idProvincia) {
-  // this.idProvincia = idProvincia;
-  // }
-  //
-  // public Integer getIdDistrito() {
-  // return idDistrito;
-  // }
-  //
-  // public void setIdDistrito(Integer idDistrito) {
-  // this.idDistrito = idDistrito;
-  // }
-  //
-  // public Integer getIdSector() {
-  // return idSector;
-  // }
-  //
-  // public void setIdSector(Integer idSector) {
-  // this.idSector = idSector;
-  // }
-  //
-  // public Integer getIdManzana() {
-  // return idManzana;
-  // }
-  //
-  // public void setIdManzana(Integer idManzana) {
-  // this.idManzana = idManzana;
-  // }
-  //
-  // public Integer getLote() {
-  // return lote;
-  // }
-  //
-  // public void setLote(Integer lote) {
-  // this.lote = lote;
-  // }
-  //
-  // public Integer getSubLote() {
-  // return subLote;
-  // }
-  //
-  // public void setSubLote(Integer subLote) {
-  // this.subLote = subLote;
-  // }
 
   public Date getFechaEmision() {
     return fechaEmision;

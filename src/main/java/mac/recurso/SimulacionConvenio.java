@@ -1,8 +1,3 @@
-/*
- * To change this license header, choose License Headers in Project Properties.
- * To change this template file, choose Tools | Templates
- * and open the template in the editor.
- */
 package mac.recurso;
 
 import java.math.BigDecimal;
@@ -12,6 +7,7 @@ import java.math.BigDecimal;
  * @author Luis Gabriel
  */
 public class SimulacionConvenio {
+	
 	private String id;
 	private String num_cuota;
 	private String periodo;

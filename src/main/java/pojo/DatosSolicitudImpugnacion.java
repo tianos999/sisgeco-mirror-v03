@@ -1,7 +1,3 @@
-/*
- * To change this license header, choose License Headers in Project Properties. To change this
- * template file, choose Tools | Templates and open the template in the editor.
- */
 package pojo;
 
 import java.io.Serializable;
@@ -13,8 +9,7 @@ import java.util.List;
  * @author Pk
  */
 public class DatosSolicitudImpugnacion implements Serializable {
-  // pojo atributos que no tienes datoscomplementarios se necesitan para guardar
-  // "public"."tb_solicitud_servicio_impugnacion"
+	
   private long numInscripcion;
   // NUEVOS CAMPOS PARA TITULAR
   private String idTipoDocumentoTitularT;
@@ -22,31 +17,23 @@ public class DatosSolicitudImpugnacion implements Serializable {
   private String nombreTitular;
   private String apellidoPaternoTitular;
   private String apellidoMaternoTitular;
-  //
   private String nombreCompletoTitular;
   private String digitoVerificador;
   private int idCorrCategoria;
-
   private String idTipoFiliacionT;
   private String filiciacionOtro;
-  // DATOS PARA RECLAMO
-  // tb_reclamo
   private Long idCorrReclamo;
   private Long idCorrRecursoReconsideracion;
-
   private String idTipoDocumentoNegociacionUltima;
   private Long idCorrNegociacionUltima;
   private Long idCorrReclamoResolucionUltima;
-  // private Date fechaResolucionUltima;
   private String fechaResolucionUltima;
   private String mensajeResolucionUltima;
-
   private Long idCorrTipoReclamoProblema;
   private String DesTipoReclamoProblema;
   private String fundamentoImpugnacion;
   private Boolean flagSolicitaInspeccion;
   private Boolean flagUsuarioSolicitaContrastacion;
-  // tb_reclamo_solicitante
   private Integer provincia;
   private Integer distrito;
   private String via;
@@ -64,9 +51,7 @@ public class DatosSolicitudImpugnacion implements Serializable {
   private String direccion_procesal;
   private String telefonoCelularProcesal;
   private String correoElectronicoProcesal;
-  // tb_reclamo_medidor_pc
   private String idMedidor;
-  // ===
   private int numRecibos;
   private BigDecimal montoTotalRecibos;
   private int numDocumentosAdjuntos;

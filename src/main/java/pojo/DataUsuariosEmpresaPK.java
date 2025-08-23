@@ -1,8 +1,3 @@
-/*
- * To change this license header, choose License Headers in Project Properties. To change this
- * template file, choose Tools | Templates and open the template in the editor.
- */
-
 package pojo;
 
 import java.io.Serializable;
@@ -15,6 +10,7 @@ import jakarta.persistence.Embeddable;
  */
 @Embeddable
 public class DataUsuariosEmpresaPK implements Serializable {
+	
   private String numSuministro;
   private Long numPredio;
 

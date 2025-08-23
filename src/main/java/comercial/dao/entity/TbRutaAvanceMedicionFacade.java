@@ -76,7 +76,6 @@ public class TbRutaAvanceMedicionFacade extends AbstractFacade<TbRutaAvanceMedic
 
 	@Override
 	public List<TbRutaAvanceMedicion> findRange(int[] range) {
-		// TODO Auto-generated method stub
 		return null;
 	}
 }

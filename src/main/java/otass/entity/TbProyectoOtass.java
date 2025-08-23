@@ -23,13 +23,12 @@ import jakarta.xml.bind.annotation.XmlRootElement;
 @Table(name = "tb_proyecto_otass")
 @XmlRootElement
 @NamedQueries({ @NamedQuery(name = "TbProyectoOtass.findAll", query = "SELECT t FROM TbProyectoOtass t"),
-	@NamedQuery(name = "TbProyectoOtass.findByIdProyectoOtass", query = "SELECT t FROM TbProyectoOtass t WHERE t.idProyectoOtass = :idProyectoOtass"),
-	@NamedQuery(name = "TbProyectoOtass.findByNombreProyectoOtass", query = "SELECT t FROM TbProyectoOtass t WHERE t.nombreProyectoOtass = :nombreProyectoOtass"),
-	@NamedQuery(name = "TbProyectoOtass.findByFechaInicio", query = "SELECT t FROM TbProyectoOtass t WHERE t.fechaInicio = :fechaInicio"),
-	@NamedQuery(name = "TbProyectoOtass.findByFechaFin", query = "SELECT t FROM TbProyectoOtass t WHERE t.fechaFin = :fechaFin"),
-	@NamedQuery(name = "TbProyectoOtass.findByIdUsuarioRegistro", query = "SELECT t FROM TbProyectoOtass t WHERE t.idUsuarioRegistro = :idUsuarioRegistro"),
-	@NamedQuery(name = "TbProyectoOtass.findByFechaRegistro", query = "SELECT t FROM TbProyectoOtass t WHERE t.fechaRegistro = :fechaRegistro")
-})
+		@NamedQuery(name = "TbProyectoOtass.findByIdProyectoOtass", query = "SELECT t FROM TbProyectoOtass t WHERE t.idProyectoOtass = :idProyectoOtass"),
+		@NamedQuery(name = "TbProyectoOtass.findByNombreProyectoOtass", query = "SELECT t FROM TbProyectoOtass t WHERE t.nombreProyectoOtass = :nombreProyectoOtass"),
+		@NamedQuery(name = "TbProyectoOtass.findByFechaInicio", query = "SELECT t FROM TbProyectoOtass t WHERE t.fechaInicio = :fechaInicio"),
+		@NamedQuery(name = "TbProyectoOtass.findByFechaFin", query = "SELECT t FROM TbProyectoOtass t WHERE t.fechaFin = :fechaFin"),
+		@NamedQuery(name = "TbProyectoOtass.findByIdUsuarioRegistro", query = "SELECT t FROM TbProyectoOtass t WHERE t.idUsuarioRegistro = :idUsuarioRegistro"),
+		@NamedQuery(name = "TbProyectoOtass.findByFechaRegistro", query = "SELECT t FROM TbProyectoOtass t WHERE t.fechaRegistro = :fechaRegistro") })
 public class TbProyectoOtass implements Serializable {
 
 	private static final long serialVersionUID = 1L;
@@ -69,9 +68,9 @@ public class TbProyectoOtass implements Serializable {
 	@Basic(optional = false)
 	@Column(name = "id_usuario_registro")
 	private String idUsuarioRegistro;
-	
+
 	public TbProyectoOtass() {
-		
+
 	}
 
 	public TbProyectoOtass(Long idProyectoOtass) {
@@ -173,7 +172,7 @@ public class TbProyectoOtass implements Serializable {
 	public void setTotalFinancieroTransferido(BigDecimal totalFinancieroTransferido) {
 		this.totalFinancieroTransferido = totalFinancieroTransferido;
 	}
-	
+
 	@Override
 	public int hashCode() {
 		int hash = 0;

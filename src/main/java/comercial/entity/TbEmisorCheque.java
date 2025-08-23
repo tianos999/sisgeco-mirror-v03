@@ -1,14 +1,7 @@
-/*
- * To change this license header, choose License Headers in Project Properties. To change this
- * template file, choose Tools | Templates and open the template in the editor.
- */
-
 package comercial.entity;
 
 import java.io.Serializable;
-import java.util.Collection;
 import jakarta.persistence.Basic;
-import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
@@ -16,11 +9,9 @@ import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.NamedQueries;
 import jakarta.persistence.NamedQuery;
-import jakarta.persistence.OneToMany;
 import jakarta.persistence.SequenceGenerator;
 import jakarta.persistence.Table;
 import jakarta.xml.bind.annotation.XmlRootElement;
-import jakarta.xml.bind.annotation.XmlTransient;
 
 /**
  *
@@ -38,7 +29,9 @@ import jakarta.xml.bind.annotation.XmlTransient;
     @NamedQuery(name = "TbEmisorCheque.findByAbreviatura",
         query = "SELECT t FROM TbEmisorCheque t WHERE t.abreviatura = :abreviatura")})
 public class TbEmisorCheque implements Serializable {
+	
   private static final long serialVersionUID = 1L;
+  
   @Id
   @Basic(optional = false)
   @Column(name = "id_banco")

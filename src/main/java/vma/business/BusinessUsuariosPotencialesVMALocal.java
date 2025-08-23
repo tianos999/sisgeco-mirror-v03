@@ -1,15 +1,9 @@
-/*
- * To change this license header, choose License Headers in Project Properties.
- * To change this template file, choose Tools | Templates
- * and open the template in the editor.
- */
 package vma.business;
 
 import cas.recurso.ObjetoRegistrarAccion;
 import comercial.entity.TbDesagueIndustrialInspeccion;
 import comercial.entity.TbDesagueIndustrialInspeccionAnexo02;
 import comercial.entity.TbUsuarioPotencialInspeccionado;
-import comercial.entity.TbUsuarioPotencialUnd;
 import java.util.Date;
 import java.util.List;
 import java.util.Map;
@@ -20,11 +14,9 @@ import to.TO_Anexos_VMA;
 import to.TO_Desague_Industrial_Inspeccion;
 import to.TO_HistoricoInspeccionesUnd;
 import to.TO_TransferDesagueIndustrial;
-import to.TO_UsuarioPotencialUnd;
 import to.TO_UsuarioPotencialVMA;
 import to.TO_UsuarioPotencialVerificacionVMA;
 import to.TO_Usuario_Potencial_Asignacion_Plazos;
-import to.To_UsuarioPotencialCorteReapertura;
 
 /**
  *

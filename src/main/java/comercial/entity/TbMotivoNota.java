@@ -1,7 +1,3 @@
-/*
- * To change this license header, choose License Headers in Project Properties. To change this
- * template file, choose Tools | Templates and open the template in the editor.
- */
 package comercial.entity;
 
 import java.io.Serializable;
@@ -36,7 +32,9 @@ import jakarta.xml.bind.annotation.XmlRootElement;
     @NamedQuery(name = "TbMotivoNota.findByFlagVigente",
         query = "SELECT t FROM TbMotivoNota t WHERE t.flagVigente = :flagVigente")})
 public class TbMotivoNota implements Serializable {
+	
   private static final long serialVersionUID = 1L;
+  
   @Id
   @SequenceGenerator(name = "myGeneradorTbMotivoNota",
       sequenceName = "facturacion_electronica.tb_motivo_nota_id_corr_motivo_seq",

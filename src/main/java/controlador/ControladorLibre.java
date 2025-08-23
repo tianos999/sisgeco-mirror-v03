@@ -1,8 +1,3 @@
-/*
- * To change this license header, choose License Headers in Project Properties.
- * To change this template file, choose Tools | Templates
- * and open the template in the editor.
- */
 package controlador;
 
 import comercial.entity.TbReciboFacturacion;
@@ -30,6 +25,7 @@ import sisgeco.impresor.gui.main.InicioRemoto;
 public class ControladorLibre {
 
     private static Logger verlog = LoggerFactory.getLogger(ControladorLibre.class);
+    
     @Autowired
     AdministrarReciboBusinessLocal administrarReciboBusiness;
     @Autowired

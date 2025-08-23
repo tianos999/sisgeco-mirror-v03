@@ -1,11 +1,5 @@
-/*
- * To change this license header, choose License Headers in Project Properties.
- * To change this template file, choose Tools | Templates
- * and open the template in the editor.
- */
 package controlador;
 
-import comercial.entity.TbFichaEcoeficienciaEdicionAutorizada;
 import comercial.entity.TbFichaEcoeficienciaPeriodo;
 import ecoeficiencia.delegate.DelegateEcoeficiencia;
 import exceptions.ExceptionComercial;
@@ -31,6 +25,7 @@ import net.sf.json.JSONObject;
 import net.sf.json.JSONSerializer;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.ModelMap;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -48,6 +43,8 @@ import to.TO_Respuesta;
 public class ControladorEcoeficiencia {
 
     private static final Logger verlog = LoggerFactory.getLogger(ControladorEcoeficiencia.class);
+    
+    @Autowired
     private DelegateEcoeficiencia delegateEcoeficiencia;
 
     public ControladorEcoeficiencia() {

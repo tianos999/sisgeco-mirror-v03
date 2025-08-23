@@ -1,7 +1,3 @@
-/*
- * To change this license header, choose License Headers in Project Properties. To change this
- * template file, choose Tools | Templates and open the template in the editor.
- */
 package pojo;
 
 import java.io.Serializable;
@@ -13,8 +9,7 @@ import java.util.List;
  * @author Pk
  */
 public class DatosSolicitudFactibilidad implements Serializable {
-  // pojo atributos que no tienes datoscomplementarios se necesitan para guardar
-  // "public"."tb_solicitud_servicio_factibilidad"
+	
   private Long numInscripcion;
   // NUEVOS CAMPOS PARA TITULAR
   private String idTipoDocumentoTitularT;

@@ -69,7 +69,6 @@ public class TbReciboNotaFacade extends AbstractFacade<TbNota> implements TbReci
     }
 	@Override
 	public List<TbNota> findRange(int[] range) {
-		// TODO Auto-generated method stub
 		return null;
 	}
 }

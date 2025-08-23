@@ -1,11 +1,6 @@
-/*
- * To change this license header, choose License Headers in Project Properties. To change this
- * template file, choose Tools | Templates and open the template in the editor.
- */
 package comercial.entity;
 
 import java.io.Serializable;
-import jakarta.persistence.Column;
 import jakarta.persistence.EmbeddedId;
 import jakarta.persistence.Entity;
 import jakarta.persistence.JoinColumn;
@@ -29,11 +24,10 @@ import jakarta.xml.bind.annotation.XmlRootElement;
         query = "SELECT t FROM TbTipoReclamoProblemaMedioProbatorio t WHERE t.tbTipoReclamoProblemaMedioProbatorioPK.idCorrTipoReclamoProblema = :idCorrTipoReclamoProblema"),
     @NamedQuery(name = "TbTipoReclamoProblemaMedioProbatorio.findByIdMedioProbatorio",
         query = "SELECT t FROM TbTipoReclamoProblemaMedioProbatorio t WHERE t.tbTipoReclamoProblemaMedioProbatorioPK.idMedioProbatorio = :idMedioProbatorio")})
-// @NamedQuery(name = "TbTipoReclamoProblemaMedioProbatorio.findByObservacion", query = "SELECT t
-// FROM TbTipoReclamoProblemaMedioProbatorio t WHERE t.observacion = :observacion")})
 public class TbTipoReclamoProblemaMedioProbatorio implements Serializable {
 
   private static final long serialVersionUID = 1L;
+  
   @EmbeddedId
   protected TbTipoReclamoProblemaMedioProbatorioPK tbTipoReclamoProblemaMedioProbatorioPK;
   // @Column(name = "observacion")
@@ -68,14 +62,6 @@ public class TbTipoReclamoProblemaMedioProbatorio implements Serializable {
       TbTipoReclamoProblemaMedioProbatorioPK tbTipoReclamoProblemaMedioProbatorioPK) {
     this.tbTipoReclamoProblemaMedioProbatorioPK = tbTipoReclamoProblemaMedioProbatorioPK;
   }
-
-  // public String getObservacion() {
-  // return observacion;
-  // }
-  //
-  // public void setObservacion(String observacion) {
-  // this.observacion = observacion;
-  // }
 
   public TbTipoReclamoProblema getTbTipoReclamoProblema() {
     return tbTipoReclamoProblema;

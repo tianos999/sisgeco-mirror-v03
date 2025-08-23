@@ -1,8 +1,3 @@
-/*
- * To change this license header, choose License Headers in Project Properties.
- * To change this template file, choose Tools | Templates
- * and open the template in the editor.
- */
 package recaudacion.bancos;
 
 import static recaudacion.bancos.util.Fechas.convertirStringDate;
@@ -34,6 +29,8 @@ import recaudacion.bancos.util.ParametrosBanco;
  */
 @Service
 public class ImportarCrediBcp implements MetodosImportacion<RegistroInterpretadoCrediBcp> {
+	
+	private static Logger verlog = LoggerFactory.getLogger(ImportarCrediBcp.class);
 
 	@Override
 	public ArchivoInterpretado<RegistroInterpretadoCrediBcp> ImportarArchivo(String archivo)
@@ -119,6 +116,4 @@ public class ImportarCrediBcp implements MetodosImportacion<RegistroInterpretado
 		pb.setTbPlanillaBancosDetalleCollection(lDetalles);
 		return pb;
 	}
-
-	private static Logger verlog = LoggerFactory.getLogger(ImportarCrediBcp.class);
 }

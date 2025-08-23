@@ -1,8 +1,3 @@
-/*
- * To change this license header, choose License Headers in Project Properties.
- * To change this template file, choose Tools | Templates
- * and open the template in the editor.
- */
 package ecoeficiencia.business;
 
 import comercial.entity.TbFichaEcoeficiencia;
@@ -20,7 +15,6 @@ import java.util.Collection;
 import java.util.List;
 import org.hibernate.Session;
 import org.hibernate.Transaction;
-import org.springframework.stereotype.Repository;
 import org.springframework.stereotype.Service;
 
 import seguridad.servicios.ServicioUsuario;
@@ -102,6 +96,7 @@ public class BusinessEcoeficiencia implements BusinessEcoeficienciaLocal {
                     tbFichaEcoeficienciaDetalle.setCosto(tO_DetalleFichaEcoeficiencia.getCosto());
                     tbFichaEcoeficienciaDetalle.setIdFlujoEcoefienciaT(tO_DetalleFichaEcoeficiencia.getFlujoEcoeficiencia());
                     tbFichaEcoeficienciaDetalle.setCumplimientoEcoeficiencia(tO_DetalleFichaEcoeficiencia.getCumplimiento());
+                    
                     if (tbFichaEcoeficienciaDetalle.getCumplimientoEcoeficiencia() != null && tbFichaEcoeficienciaDetalle.getCumplimientoEcoeficiencia()) {
                         if (tO_DetalleFichaEcoeficiencia.getMultiPartFile() != null) {
                             String urlArchivo = amazonClienteServicioImpl.uploadFileTos3bucketEcoeficiencia(tO_DetalleFichaEcoeficiencia.getMultiPartFile());

@@ -1,8 +1,3 @@
-/*
- * To change this license header, choose License Headers in Project Properties.
- * To change this template file, choose Tools | Templates
- * and open the template in the editor.
- */
 package recaudacion.bancos;
 
 import static recaudacion.bancos.util.Fechas.convertirStringDate;
@@ -34,7 +29,9 @@ import recaudacion.bancos.modelo.registros.RegistroInterpretadoContinental;
  */
 @Service
 public class ImportarContinental implements MetodosImportacion<RegistroInterpretadoContinental> {
-
+	
+	private static Logger verlog = LoggerFactory.getLogger(ImportarContinental.class);
+	
 	/**
 	 * En el caso del banco continental la primera y la ultima linea se deben omitir
 	 * pues representan cabecera y totalizador respectivamente. Las filas
@@ -51,7 +48,6 @@ public class ImportarContinental implements MetodosImportacion<RegistroInterpret
 		ArchivoInterpretado<RegistroInterpretadoContinental> ai = new ArchivoInterpretado<RegistroInterpretadoContinental>();
 		try (BufferedReader buf = new BufferedReader(new FileReader(archivo))) {
 			String string;
-//            ai.setFechaCobranza(leerPrimeraLinea(buf.readLine()));
 			leerPrimeraLinea(buf.readLine());
 			while ((string = buf.readLine()) != null && string.trim().length() >= 139) {
 				ai.add(leerLinea(string));
@@ -130,7 +126,5 @@ public class ImportarContinental implements MetodosImportacion<RegistroInterpret
 		pb.setTbPlanillaBancosDetalleCollection(lDetalles);
 		return pb;
 	}
-
-	private static Logger verlog = LoggerFactory.getLogger(ImportarContinental.class);
 
 }

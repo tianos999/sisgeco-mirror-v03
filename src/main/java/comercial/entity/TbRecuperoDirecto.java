@@ -1,8 +1,3 @@
-/*
- * To change this license header, choose License Headers in Project Properties. To change this
- * template file, choose Tools | Templates and open the template in the editor.
- */
-
 package comercial.entity;
 
 import java.io.Serializable;
@@ -73,7 +68,9 @@ import jakarta.xml.bind.annotation.XmlTransient;
     @NamedQuery(name = "TbRecuperoDirecto.findByFechaRecepcion",
         query = "SELECT t FROM TbRecuperoDirecto t WHERE t.fechaRecepcion = :fechaRecepcion")})
 public class TbRecuperoDirecto implements Serializable {
+	
   private static final long serialVersionUID = 1L;
+  
   @Id
   @GeneratedValue(strategy = GenerationType.SEQUENCE, generator = "myGeneradorTbRecuperoDirecto")
   @SequenceGenerator(name = "myGeneradorTbRecuperoDirecto",

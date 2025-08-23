@@ -1,8 +1,3 @@
-/*
- * To change this license header, choose License Headers in Project Properties.
- * To change this template file, choose Tools | Templates
- * and open the template in the editor.
- */
 package controlador.remoting;
 
 import comercial.entity.TbCategoria;
@@ -46,7 +41,7 @@ import reclamos.delegate.DelegateReclamos;
 import servicio.ServicioFiltroListas;
 import servicio.ServicioListas;
 import net.sf.json.JSONSerializer;
-import to.TO_presion_continuidad;
+
 /**
  *
  * @author cmop
@@ -1983,8 +1978,6 @@ public class ControladorSpringHttpRemoto implements ControladorSpringHttpRemotoI
         remoto.put("listaDocumentosAdjuntos", listaDocumentosAdjuntos);                
         return controladorMAC.registrarRecursoApelacionDeOficinaVirtual(remoto);                                                                    
     }
-    
-    // ===========================================
       
     @Override
     public String obtenerFechaDiasHabiles(String fechaBase, String dias) {

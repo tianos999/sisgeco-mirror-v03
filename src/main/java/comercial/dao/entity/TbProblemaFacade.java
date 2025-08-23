@@ -154,7 +154,6 @@ public class TbProblemaFacade extends AbstractFacade<TbProblema> implements TbPr
 
 	@Override
 	public List<TbProblema> findRange(int[] range) {
-		// TODO Auto-generated method stub
 		return null;
 	}
 }

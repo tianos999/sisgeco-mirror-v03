@@ -1,7 +1,3 @@
-/*
- * To change this license header, choose License Headers in Project Properties. To change this
- * template file, choose Tools | Templates and open the template in the editor.
- */
 package pojo;
 
 import java.io.Serializable;
@@ -12,8 +8,7 @@ import java.util.List;
  * @author Pk
  */
 public class DatosQueja implements Serializable {
-  // pojo atributos que no tienes datoscomplementarios se necesitan para guardar
-  // "public"."tb_solicitud_servicio_impugnacion" . IDEM CLASE SISGECO / WS
+	
   private Integer idProvincia;
   private Integer idDistrito;
   private Long numInscripcion;
@@ -23,28 +18,6 @@ public class DatosQueja implements Serializable {
   private String idTipoDocumentoQuejaT;
   private Integer idCorrTipoReclamoProblema;
   private String idEstadoProblemaReclamo;
-  // //DATOS SOLICITANTE
-  // private String idTipoDocumentoSolicitanteT;
-  // private String idSolicitante;
-  // private String digitoVerificadorSolicitante;
-  // private String nombreSolicitante;
-  // private String apellidoPaternoSolicitante;
-  // private String apellidoMaternoSolicitante;
-  // private String nombreCompletoSolicitante;
-  // private String telefonoCelularSolicitante;
-  // private String emailSolicitante;
-  // private int numDocumentosAdjuntos;
-  // private Integer idTipoPlataformaT;
-  // private boolean flagAceptaNotificadoEmail;
-  /*
-   * private Integer provincia; private Integer distrito; private String via; private String zona;
-   * private String manzana; private String lote; private String numero; private Integer
-   * provinciaProcesal; private Integer distritoProcesal; private String via_procesal; private
-   * String zona_procesal; private String manzana_procesal; private String lote_procesal; private
-   * String numero_procesal; private String direccion_procesal; private String
-   * telefonoCelularProcesal; private String correoElectronicoProcesal;
-   */
-  // ===
   DatosQuejaSolicitante datosQuejaSolicitante;
   private int numDocumentosAdjuntos;
   private Integer idTipoPlataformaT;
@@ -122,78 +95,6 @@ public class DatosQueja implements Serializable {
   public void setIdEstadoProblemaReclamo(String idEstadoProblemaReclamo) {
     this.idEstadoProblemaReclamo = idEstadoProblemaReclamo;
   }
-
-  // public String getIdTipoDocumentoSolicitanteT() {
-  // return idTipoDocumentoSolicitanteT;
-  // }
-  //
-  // public void setIdTipoDocumentoSolicitanteT(String idTipoDocumentoSolicitanteT) {
-  // this.idTipoDocumentoSolicitanteT = idTipoDocumentoSolicitanteT;
-  // }
-  //
-  // public String getIdSolicitante() {
-  // return idSolicitante;
-  // }
-  //
-  // public void setIdSolicitante(String idSolicitante) {
-  // this.idSolicitante = idSolicitante;
-  // }
-  //
-  // public String getDigitoVerificadorSolicitante() {
-  // return digitoVerificadorSolicitante;
-  // }
-  //
-  // public void setDigitoVerificadorSolicitante(String digitoVerificadorSolicitante) {
-  // this.digitoVerificadorSolicitante = digitoVerificadorSolicitante;
-  // }
-  //
-  // public String getNombreSolicitante() {
-  // return nombreSolicitante;
-  // }
-  //
-  // public void setNombreSolicitante(String nombreSolicitante) {
-  // this.nombreSolicitante = nombreSolicitante;
-  // }
-  //
-  // public String getApellidoPaternoSolicitante() {
-  // return apellidoPaternoSolicitante;
-  // }
-  //
-  // public void setApellidoPaternoSolicitante(String apellidoPaternoSolicitante) {
-  // this.apellidoPaternoSolicitante = apellidoPaternoSolicitante;
-  // }
-  //
-  // public String getApellidoMaternoSolicitante() {
-  // return apellidoMaternoSolicitante;
-  // }
-  //
-  // public void setApellidoMaternoSolicitante(String apellidoMaternoSolicitante) {
-  // this.apellidoMaternoSolicitante = apellidoMaternoSolicitante;
-  // }
-  //
-  // public String getNombreCompletoSolicitante() {
-  // return nombreCompletoSolicitante;
-  // }
-  //
-  // public void setNombreCompletoSolicitante(String nombreCompletoSolicitante) {
-  // this.nombreCompletoSolicitante = nombreCompletoSolicitante;
-  // }
-  //
-  // public String getEmailSolicitante() {
-  // return emailSolicitante;
-  // }
-  //
-  // public void setEmailSolicitante(String emailSolicitante) {
-  // this.emailSolicitante = emailSolicitante;
-  // }
-  //
-  // public String getTelefonoCelularSolicitante() {
-  // return telefonoCelularSolicitante;
-  // }
-  //
-  // public void setTelefonoCelularSolicitante(String telefonoCelularSolicitante) {
-  // this.telefonoCelularSolicitante = telefonoCelularSolicitante;
-  // }
 
   public DatosQuejaSolicitante getDatosQuejaSolicitante() {
     return datosQuejaSolicitante;

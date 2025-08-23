@@ -1,8 +1,3 @@
-/*
- * To change this license header, choose License Headers in Project Properties.
- * To change this template file, choose Tools | Templates
- * and open the template in the editor.
- */
 package comercial.dao.entity.calidad;
 
 import comercial.entity.TbControlCalidadParametros;
@@ -32,6 +27,4 @@ public interface TbControlCalidadParametrosFacadeLocal {
     List<TbControlCalidadParametros> listarTodosTbControlCalidadParametrosFacade(Session s);//ordenados ascendentemente por id
     
     List<TbControlCalidadParametros> listarTodosTbControlCalidadParametrosFacadeOrderDescripcion(Session s);//ordenados ascendentemente por nombre
-    
-    
 }

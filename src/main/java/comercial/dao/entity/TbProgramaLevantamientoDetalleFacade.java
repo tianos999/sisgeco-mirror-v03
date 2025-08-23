@@ -41,12 +41,13 @@ public class TbProgramaLevantamientoDetalleFacade extends AbstractFacade<TbProgr
     public TbProgramaLevantamientoDetalle obtenerInfoSuministroLevantamiento(Session s, TbSuministro tbSuministro, TbPeriodoPK periodoPK) throws RuntimeException {
         TbProgramaLevantamientoDetalle tbProgramaLevantamientoDetalle = null;
         try {
-            String hql = "FROM TbProgramaLevantamientoDetalle as pc "
-                    + "WHERE pc.tbSuministro.numInscripcion = :numInscripcion "
-                    + "AND pc.tbProgramaLevantamiento.idPeriodoMes = :mes "
-                    + "AND pc.tbProgramaLevantamiento.idPeriodoAnio = :anio";
+            String hql = """
+            	FROM TbProgramaLevantamientoDetalle as pc 
+            	WHERE pc.tbSuministro.numInscripcion = :numInscripcion 
+            	AND pc.tbProgramaLevantamiento.idPeriodoMes = :mes 
+            	AND pc.tbProgramaLevantamiento.idPeriodoAnio = :anio""";
 
-            Query queryDetalle = s.createQuery(hql)
+            Query<TbProgramaLevantamientoDetalle> queryDetalle = s.createQuery(hql, TbProgramaLevantamientoDetalle.class)
                     .setParameter("anio", periodoPK.getIdPeriodoAnio())
                     .setParameter("mes", periodoPK.getIdPeriodoMes())
                     .setParameter("numInscripcion", tbSuministro.getNumInscripcion());
@@ -72,15 +73,16 @@ public class TbProgramaLevantamientoDetalleFacade extends AbstractFacade<TbProgr
     public TbProgramaLevantamientoDetalle obtenerUltimoProgramaLevantamientoSuministro(Session s, TbSuministro tbSuministro) throws RuntimeException {
         TbProgramaLevantamientoDetalle tbProgramaLevantamientoDetalle = null;
         try {
-            String hql = "FROM TbProgramaLevantamientoDetalle as pc "
-                    + "WHERE pc.tbSuministro.numInscripcion = :numInscripcion"
-                    + " ORDER BY pc.numDetalleProg desc";
+            String hql = """
+            	FROM TbProgramaLevantamientoDetalle as pc 
+            	WHERE pc.tbSuministro.numInscripcion = :numInscripcion 
+            	ORDER BY pc.numDetalleProg desc""";
 
-            Query queryDetalle = s.createQuery(hql)
+            Query<TbProgramaLevantamientoDetalle> queryDetalle = s.createQuery(hql, TbProgramaLevantamientoDetalle.class)
                     .setParameter("numInscripcion", tbSuministro.getNumInscripcion())
                     .setMaxResults(1);
 
-            tbProgramaLevantamientoDetalle = (TbProgramaLevantamientoDetalle)queryDetalle.uniqueResult();
+            tbProgramaLevantamientoDetalle = queryDetalle.uniqueResult();
         } catch (Exception e) {
             verlog.warn("obtenerInfoSuministroLevantamiento-------->" + e.getMessage());
             throw new RuntimeException(e);
@@ -90,7 +92,6 @@ public class TbProgramaLevantamientoDetalleFacade extends AbstractFacade<TbProgr
 
 	@Override
 	public List<TbProgramaLevantamientoDetalle> findRange(int[] range) {
-		// TODO Auto-generated method stub
 		return null;
 	}
 }

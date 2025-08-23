@@ -1,8 +1,3 @@
-/*
- * To change this license header, choose License Headers in Project Properties.
- * To change this template file, choose Tools | Templates
- * and open the template in the editor.
- */
 package to;
 
 import java.io.Serializable;
@@ -15,6 +10,7 @@ import pojo.entity.mac_TableBeanBinding_MetasIngresosDiariosPorZonales;
  * @author jacostap
  */
 public class TO_IngresosDiariosMetasPorZonales implements Serializable{
+	
     private List<mac_TableBeanBinding_IngresosDiariosPorZonales> listaIngresosDiariosPorZonales;
     private List<mac_TableBeanBinding_MetasIngresosDiariosPorZonales> listaMetasIngresosDiariosPorZonales;
 

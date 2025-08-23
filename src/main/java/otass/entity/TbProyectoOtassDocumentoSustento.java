@@ -26,18 +26,17 @@ import jakarta.xml.bind.annotation.XmlRootElement;
 @Table(name = "tb_proyecto_otass_documento_sustento")
 @XmlRootElement
 @NamedQueries({
-	@NamedQuery(name = "TbProyectoOtassDocumentoSustento.findAll", query = "SELECT t FROM TbProyectoOtassDocumentoSustento t"),
-	@NamedQuery(name = "TbProyectoOtassDocumentoSustento.findByIdDocumentoSustento", query = "SELECT t FROM TbProyectoOtassDocumentoSustento t WHERE t.idDocumentoSustento = :idDocumentoSustento"),
-	@NamedQuery(name = "TbProyectoOtassDocumentoSustento.findByIdMetaDetalle", query = "SELECT t FROM TbProyectoOtassDocumentoSustento t WHERE t.idMetaDetalle = :idMetaDetalle"),
-	@NamedQuery(name = "TbProyectoOtassDocumentoSustento.findByMonto", query = "SELECT t FROM TbProyectoOtassDocumentoSustento t WHERE t.monto = :monto"),
-	@NamedQuery(name = "TbProyectoOtassDocumentoSustento.findByDescripcion", query = "SELECT t FROM TbProyectoOtassDocumentoSustento t WHERE t.descripcion = :descripcion"),
-	@NamedQuery(name = "TbProyectoOtassDocumentoSustento.findByUrl", query = "SELECT t FROM TbProyectoOtassDocumentoSustento t WHERE t.url = :url"),
-	@NamedQuery(name = "TbProyectoOtassDocumentoSustento.findByNombreArchivo", query = "SELECT t FROM TbProyectoOtassDocumentoSustento t WHERE t.nombreArchivo = :nombreArchivo"),
-	@NamedQuery(name = "TbProyectoOtassDocumentoSustento.findByContentType", query = "SELECT t FROM TbProyectoOtassDocumentoSustento t WHERE t.contentType = :contentType"),
-	@NamedQuery(name = "TbProyectoOtassDocumentoSustento.findByExtension", query = "SELECT t FROM TbProyectoOtassDocumentoSustento t WHERE t.extension = :extension"),
-	@NamedQuery(name = "TbProyectoOtassDocumentoSustento.findByFechaRegistro", query = "SELECT t FROM TbProyectoOtassDocumentoSustento t WHERE t.fechaRegistro = :fechaRegistro"),
-	@NamedQuery(name = "TbProyectoOtassDocumentoSustento.findByIdUsuarioRegistro", query = "SELECT t FROM TbProyectoOtassDocumentoSustento t WHERE t.idUsuarioRegistro = :idUsuarioRegistro")
-})
+		@NamedQuery(name = "TbProyectoOtassDocumentoSustento.findAll", query = "SELECT t FROM TbProyectoOtassDocumentoSustento t"),
+		@NamedQuery(name = "TbProyectoOtassDocumentoSustento.findByIdDocumentoSustento", query = "SELECT t FROM TbProyectoOtassDocumentoSustento t WHERE t.idDocumentoSustento = :idDocumentoSustento"),
+		@NamedQuery(name = "TbProyectoOtassDocumentoSustento.findByIdMetaDetalle", query = "SELECT t FROM TbProyectoOtassDocumentoSustento t WHERE t.idMetaDetalle = :idMetaDetalle"),
+		@NamedQuery(name = "TbProyectoOtassDocumentoSustento.findByMonto", query = "SELECT t FROM TbProyectoOtassDocumentoSustento t WHERE t.monto = :monto"),
+		@NamedQuery(name = "TbProyectoOtassDocumentoSustento.findByDescripcion", query = "SELECT t FROM TbProyectoOtassDocumentoSustento t WHERE t.descripcion = :descripcion"),
+		@NamedQuery(name = "TbProyectoOtassDocumentoSustento.findByUrl", query = "SELECT t FROM TbProyectoOtassDocumentoSustento t WHERE t.url = :url"),
+		@NamedQuery(name = "TbProyectoOtassDocumentoSustento.findByNombreArchivo", query = "SELECT t FROM TbProyectoOtassDocumentoSustento t WHERE t.nombreArchivo = :nombreArchivo"),
+		@NamedQuery(name = "TbProyectoOtassDocumentoSustento.findByContentType", query = "SELECT t FROM TbProyectoOtassDocumentoSustento t WHERE t.contentType = :contentType"),
+		@NamedQuery(name = "TbProyectoOtassDocumentoSustento.findByExtension", query = "SELECT t FROM TbProyectoOtassDocumentoSustento t WHERE t.extension = :extension"),
+		@NamedQuery(name = "TbProyectoOtassDocumentoSustento.findByFechaRegistro", query = "SELECT t FROM TbProyectoOtassDocumentoSustento t WHERE t.fechaRegistro = :fechaRegistro"),
+		@NamedQuery(name = "TbProyectoOtassDocumentoSustento.findByIdUsuarioRegistro", query = "SELECT t FROM TbProyectoOtassDocumentoSustento t WHERE t.idUsuarioRegistro = :idUsuarioRegistro") })
 public class TbProyectoOtassDocumentoSustento implements Serializable {
 
 	private static final long serialVersionUID = 1L;
@@ -113,7 +112,7 @@ public class TbProyectoOtassDocumentoSustento implements Serializable {
 	private TbProyectoOtass tbProyectoOtass;
 	@OneToOne(mappedBy = "tbProyectoOtassDocumentoSustento")
 	private TbProyectoOtassPersonalMetaDetalle tbProyectoOtassPersonalMetaDetalle;
-	
+
 	public TbProyectoOtassDocumentoSustento() {
 	}
 

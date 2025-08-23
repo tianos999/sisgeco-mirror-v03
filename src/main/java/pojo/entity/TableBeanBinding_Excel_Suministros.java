@@ -1,7 +1,3 @@
-/*
- * To change this license header, choose License Headers in Project Properties. To change this
- * template file, choose Tools | Templates and open the template in the editor.
- */
 package pojo.entity;
 
 import java.io.Serializable;
@@ -23,11 +19,6 @@ import jakarta.persistence.SqlResultSetMapping;
     name = "TableBeanBinding_Excel_Suministros.sp_cargar_datos_suministros_desde_excel",
     query = "select * from sp_cargar_datos_suministros_desde_excel(?)",
     resultSetMapping = "TableBeanBinding_Excel_Suministros_getDatosSuministrosDesdeExcel")
-// @NamedNativeQuery(name =
-// "TableBeanBinding_Excel_Suministros.sp_cargar_datos_suministros_desde_excel",
-// query = "select * from sp_cargar_datos_suministros_desde_excel(?)",
-// resultSetMapping =
-// "TableBeanBinding_Excel_Suministros_getDatosSuministrosDesdeExcel")
 })
 @SqlResultSetMapping(name = "TableBeanBinding_Excel_Suministros_getDatosSuministrosDesdeExcel",
     entities = {@EntityResult(entityClass = TableBeanBinding_Excel_Suministros.class)})

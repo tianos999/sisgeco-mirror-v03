@@ -1,8 +1,3 @@
-/*
- * To change this license header, choose License Headers in Project Properties. To change this
- * template file, choose Tools | Templates and open the template in the editor.
- */
-
 package pojo.entity;
 
 import java.io.Serializable;
@@ -39,6 +34,7 @@ import jakarta.persistence.SqlResultSetMapping;
             @FieldResult(name = "periodoLectura", column = "v_periodo"),
             @FieldResult(name = "tipoCritica", column = "v_tipo_critica")})})
 public class TableBeanBinding_HistoricoLecturasCriticas implements Serializable {
+	
   @Id
   private Long numFila;
   private String codMedidor;

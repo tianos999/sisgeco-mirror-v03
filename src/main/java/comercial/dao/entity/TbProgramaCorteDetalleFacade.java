@@ -29,7 +29,7 @@ public class TbProgramaCorteDetalleFacade extends AbstractFacade<TbProgramaCorte
 			WHERE pc.tbProgramaCorte.numPrograma = :numPrograma 
 			AND pc.tbSuministro.numInscripcion = :numInscripcion""";
         
-        tbProgramaCorteDetalle = (TbProgramaCorteDetalle) s.createQuery(hql, TbProgramaCorteDetalle.class)
+        tbProgramaCorteDetalle = s.createQuery(hql, TbProgramaCorteDetalle.class)
     		.setParameter("tbProgramaCorte.numPrograma", numPrograma)
         	.setParameter("tbSuministro.numInscripcion", numSuministro)
         	.uniqueResult();
@@ -46,7 +46,7 @@ public class TbProgramaCorteDetalleFacade extends AbstractFacade<TbProgramaCorte
                     + "AND pc.tbProgramaCorte.idPeriodoMes = :mes "
                     + "AND pc.tbProgramaCorte.idPeriodoAnio = :anio";
 
-            Query queryDetalle = s.createQuery(hql)
+            Query<TbProgramaCorteDetalle> queryDetalle = s.createQuery(hql, TbProgramaCorteDetalle.class)
                     .setParameter("anio", periodoPK.getIdPeriodoAnio())
                     .setParameter("mes", periodoPK.getIdPeriodoMes())
                     .setParameter("numInscripcion", tbSuministro.getNumInscripcion());
@@ -74,16 +74,15 @@ public class TbProgramaCorteDetalleFacade extends AbstractFacade<TbProgramaCorte
         try {
 
             String hql = """
-                    FROM TbProgramaCorteDetalle pc
-                    WHERE pc.tbSuministro.numInscripcion = :numInscripcion
-                    ORDER BY pc.numDetalleProg desc""";
+	            FROM TbProgramaCorteDetalle pc
+	            WHERE pc.tbSuministro.numInscripcion = :numInscripcion
+	            ORDER BY pc.numDetalleProg desc""";
 
-
-            Query queryDetalle = s.createQuery(hql)
+            Query<TbProgramaCorteDetalle> queryDetalle = s.createQuery(hql, TbProgramaCorteDetalle.class)
 				.setParameter("numInscripcion", tbSuministro.getNumInscripcion())
 				.setMaxResults(1);
 
-            tbProgramaCorteDetalle = (TbProgramaCorteDetalle)queryDetalle.uniqueResult();
+            tbProgramaCorteDetalle = queryDetalle.uniqueResult();
         } catch (Exception e) {
             verlog.warn("obtenerInfoSuministroCorte-------->" + e.getMessage());
             throw new RuntimeException(e);
@@ -93,7 +92,6 @@ public class TbProgramaCorteDetalleFacade extends AbstractFacade<TbProgramaCorte
 
 	@Override
 	public List<TbProgramaCorteDetalle> findRange(int[] range) {
-		// TODO Auto-generated method stub
 		return null;
 	}
 }

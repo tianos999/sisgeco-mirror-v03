@@ -1,7 +1,3 @@
-/*
- * To change this license header, choose License Headers in Project Properties. To change this
- * template file, choose Tools | Templates and open the template in the editor.
- */
 package comercial.entity;
 
 import java.io.Serializable;
@@ -62,7 +58,9 @@ import org.codehaus.jackson.annotate.JsonIgnore;
     @NamedQuery(name = "TbProgramaMantenimientoObras.findByNombreUsuarioRegistro",
         query = "SELECT t FROM TbProgramaMantenimientoObras t WHERE t.nombreUsuarioRegistro = :nombreUsuarioRegistro")})
 public class TbProgramaMantenimientoObras implements Serializable {
+	
   private static final long serialVersionUID = 1L;
+  
   @Id
   @GeneratedValue(strategy = GenerationType.SEQUENCE,
       generator = "myGeneradorTbProgramaMantenimientoObras")

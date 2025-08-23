@@ -1,8 +1,3 @@
-/*
- * To change this license header, choose License Headers in Project Properties.
- * To change this template file, choose Tools | Templates
- * and open the template in the editor.
- */
 package otass.dao;
 
 import java.util.List;
@@ -22,7 +17,6 @@ public class TbProyectoOtassBienesServiciosFacade extends AbstractFacade<TbProye
 
 	@Override
 	public List<TbProyectoOtassBienesServicios> findRange(int[] range) {
-		// TODO Auto-generated method stub
 		return null;
 	}
 }

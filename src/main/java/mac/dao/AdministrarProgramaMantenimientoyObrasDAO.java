@@ -1,8 +1,3 @@
-/*
- * To change this license header, choose License Headers in Project Properties.
- * To change this template file, choose Tools | Templates
- * and open the template in the editor.
- */
 package mac.dao;
 
 import java.util.ArrayList;
@@ -40,7 +35,6 @@ public class AdministrarProgramaMantenimientoyObrasDAO {
 	@Autowired
 	private TbProgramaMantenimientoObrasActividadesFacadeLocal tbProgramaMantenimientoObrasActividadesFacadeLocal;
 
-	// para TbProgramaMantenimientoObras
 	public void crearProgramaMantenimientoObras(TbProgramaMantenimientoObras tbProgramaMantenimientoObras)
 			throws Exception {
 		Session sesion = null;
@@ -52,7 +46,6 @@ public class AdministrarProgramaMantenimientoyObrasDAO {
 		} finally {
 			Sesion.cerrarSession(sesion);
 		}
-
 	}
 
 	public void actualizarProgramaMantenimientoObras(TbProgramaMantenimientoObras tbProgramaMantenimientoObras)
@@ -66,7 +59,6 @@ public class AdministrarProgramaMantenimientoyObrasDAO {
 		} finally {
 			Sesion.cerrarSession(sesion);
 		}
-
 	}
 
 	public void eliminarProgramaMantenimientoObras(Session s, TbProgramaMantenimientoObras tbProgramaMantenimientoObras)
@@ -95,7 +87,6 @@ public class AdministrarProgramaMantenimientoyObrasDAO {
 			Sesion.cerrarSession(sesion);
 		}
 	}
-//deja de usarse por la funcion siguiente
 
 	public TO_Respuesta obtenerProgramasDeMantenimientoyObrasByProvinciaDistrito(String idProvincia,
 			String idDistrito) {
@@ -139,7 +130,6 @@ public class AdministrarProgramaMantenimientoyObrasDAO {
 				respuesta.setData(listadoPrograma.toString());
 				respuesta.setMensaje("SE ENCONTRO ELEMENTOS");
 			} else {
-//                System.out.println("Esta vacio");
 				respuesta.setId(2);
 				respuesta.setData("");
 				respuesta.setMensaje("NO SE ENCONTRO ELEMENTOS");
@@ -220,7 +210,6 @@ public class AdministrarProgramaMantenimientoyObrasDAO {
 		}
 		return respuesta;
 	}
-	// para TbProgramaMantenimientoObrasActividades
 
 	public void crearProgramaMantenimientoObrasActividades(
 			TbProgramaMantenimientoObrasActividades tbProgramaMantenimientoObrasActividades) throws Exception {
@@ -234,7 +223,6 @@ public class AdministrarProgramaMantenimientoyObrasDAO {
 		} finally {
 			Sesion.cerrarSession(sesion);
 		}
-
 	}
 
 	public void actualizarTbProgramaMantenimientoObrasActividades(
@@ -249,7 +237,6 @@ public class AdministrarProgramaMantenimientoyObrasDAO {
 		} finally {
 			Sesion.cerrarSession(sesion);
 		}
-
 	}
 
 	public void eliminarProgramaMantenimientoObrasActividades(Session s,
@@ -304,7 +291,6 @@ public class AdministrarProgramaMantenimientoyObrasDAO {
 			if (!listaActividadesProgramas.isEmpty()) {
 				for (TbProgramaMantenimientoObrasActividades pa : listaActividadesProgramas) {
 					JSONObject jsono = new JSONObject();
-//                    System.out.println("id=" + pa.getIdCorrProgramaMantenimientoObrasActividades());
 					jsono.put("id", pa.getIdCorrProgramaMantenimientoObrasActividades());
 					jsono.put("fecha", new Fecha(pa.getFechaInicio(), Fecha.DATE_FORMAT_DEFAULT).getFecha());
 					jsono.put("descripcion", pa.getDescripcion());
@@ -325,7 +311,6 @@ public class AdministrarProgramaMantenimientoyObrasDAO {
 				respuesta.setData(listadoActividadesPrograma.toString());
 				respuesta.setMensaje("SE ENCONTRO ELEMENTOS");
 			} else {
-//                System.out.println("Esta vacio");
 				respuesta.setId(2);
 				respuesta.setData("");
 				respuesta.setMensaje("NO SE ENCONTRO ELEMENTOS");

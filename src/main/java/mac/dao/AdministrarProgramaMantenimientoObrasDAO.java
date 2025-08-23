@@ -1,8 +1,3 @@
-/*
- * To change this license header, choose License Headers in Project Properties.
- * To change this template file, choose Tools | Templates
- * and open the template in the editor.
- */
 package mac.dao;
 
 import java.util.ArrayList;
@@ -139,7 +134,6 @@ public class AdministrarProgramaMantenimientoObrasDAO {
 				respuesta.setData(listadoPrograma.toString());
 				respuesta.setMensaje("SE ENCONTRO ELEMENTOS");
 			} else {
-//                System.out.println("Esta vacio");
 				respuesta.setId(2);
 				respuesta.setData("");
 				respuesta.setMensaje("NO SE ENCONTRO ELEMENTOS");
@@ -220,7 +214,6 @@ public class AdministrarProgramaMantenimientoObrasDAO {
 		}
 		return respuesta;
 	}
-	// para TbProgramaMantenimientoObrasActividades
 
 	public void crearProgramaMantenimientoObrasActividades(
 			TbProgramaMantenimientoObrasActividades tbProgramaMantenimientoObrasActividades) throws Exception {

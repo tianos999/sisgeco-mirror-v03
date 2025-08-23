@@ -1,8 +1,3 @@
-/*
- * To change this license header, choose License Headers in Project Properties.
- * To change this template file, choose Tools | Templates
- * and open the template in the editor.
- */
 package sisgeco.mail;
 
 /**
@@ -37,22 +32,6 @@ public class EnviaMailNotificacionesSunass {
     private MimeMessage message;
     private MimeMultipart multipartes;
     private final Properties props;
-    
-    /*
-    private final String usuario;
-    private final String password;
-    
-    public EnviaMailNotificacionesSunass(String usuario, String password) {
-        props = new Properties();
-        props.put("mail.smtp.host", "smtp.gmail.com");
-        props.put("mail.smtp.socketFactory.port", "465");
-        props.put("mail.smtp.socketFactory.class", "javax.net.ssl.SSLSocketFactory");
-        props.put("mail.smtp.auth", "true");
-        props.put("mail.smtp.port", "465");
-        this.usuario = usuario;
-        this.password = password;
-    }
-    */
     
     public EnviaMailNotificacionesSunass() {
         props = new Properties();

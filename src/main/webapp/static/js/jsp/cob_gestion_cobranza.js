@@ -1,9 +1,3 @@
-/* 
- * To change this license header, choose License Headers in Project Properties.
- * To change this template file, choose Tools | Templates
- * and open the template in the editor.
- */
-
 var listaDetalle = $("#tablaDetalleGC_Cob").jqGrid("getGridParam","data");
 
 function after_ready_cob_gestion_cobranza(listaEstadoPredio, listaSituacionAgua, listaClaseCategoria, listaModoConvenio){

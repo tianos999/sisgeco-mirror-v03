@@ -1,7 +1,3 @@
-/*
- * To change this license header, choose License Headers in Project Properties. To change this
- * template file, choose Tools | Templates and open the template in the editor.
- */
 package pojo;
 
 import java.io.Serializable;
@@ -15,6 +11,7 @@ import exceptions.ParseExcelException;
  * @author jacostap
  */
 public class SuministrosCargaTrabajoOperadorRechazo implements Serializable {
+	
   private ArrayList<SuministrosCargaTrabajoOperadorError> suministros;
   private ArrayList<String> mapaMensajes;
   private ArrayList<ParseExcelException> parseExcelExceptions;

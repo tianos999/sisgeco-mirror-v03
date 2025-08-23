@@ -1,7 +1,3 @@
-/*
- * To change this license header, choose License Headers in Project Properties. To change this
- * template file, choose Tools | Templates and open the template in the editor.
- */
 package otass.pojo;
 
 import java.io.Serializable;
@@ -66,13 +62,11 @@ public class TO_FichaCatastralListas_Otass implements Serializable {
   List<TO_ObjetoTipo> listaMaterialTapaConDesa;
   List<TO_ObjetoTipo> listaEstadoTapaConDesa;
   List<TO_ObjetoTipo> listaEstadoCajaDesague;
+  
   // DATOS COMPLEMENTARIOS
-  List<TO_ObjetoTipo> listaRespuestaBasica; // PISTA, VEREDA, PISCINA, 1. CONEXIÓN DE AGUA CONECTADA
-                                            // AL INTERIOR, 2.
-                                            // CONEXIÓN DE DESAGUE CONECTADA AL INTERIOR, 3. LA CASA
-                                            // U HOGAR TAMBIEN
-                                            // SIRVE PARA NEGOCIO, 4. ÁREA DONDE ESTA EL NEGOCIO
-                                            // TIENE PUNTO AGUA
+  // PISTA, VEREDA, PISCINA, 1. CONEXIÓN DE AGUA CONECTADA AL INTERIOR, 2. CONEXIÓN DE DESAGUE CONECTADA AL INTERIOR, 3. LA CASA
+  // U HOGAR TAMBIEN SIRVE PARA NEGOCIO, 4. ÁREA DONDE ESTA EL NEGOCIO TIENE PUNTO AGUA
+  List<TO_ObjetoTipo> listaRespuestaBasica;
   List<TO_ObjetoTipo> listaTipoMaterialPista;
   List<TO_ObjetoTipo> listaNivelPresionConAgua;
 
