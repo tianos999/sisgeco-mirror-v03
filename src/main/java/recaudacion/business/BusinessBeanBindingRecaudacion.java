@@ -162,6 +162,18 @@ public class BusinessBeanBindingRecaudacion implements BusinessBeanBindingRecaud
 
 	private static Logger verlog = LoggerFactory.getLogger(BusinessBeanBindingRecaudacion.class);
 	
+	private ExportadorBancos exportarBcp;
+	private ExportadorBancos exportarCajaPiura;
+	private ExportadorBancos exportarCajaSullana;
+	private ExportadorBancos exportarContinental;
+	private ExportadorBancos exportarFalabella;
+	private ExportadorBancos exportarTelefonica;
+	private ExportadorBancos exportarCajaPaita;
+	private ExportadorBancos exportarBanBif;
+	private String directorio_tmp;
+	
+	@Autowired
+	private TbReaperturaCajeroAutorizadoFacadeLocal tbReaperturaCajeroAutorizadoFacadeLocal;
 	@Autowired
 	private TbSupervisorFacadeLocal tbSupervisorFacadeLocal;
 	@Autowired
@@ -204,16 +216,6 @@ public class BusinessBeanBindingRecaudacion implements BusinessBeanBindingRecaud
 	private TbNotaFacadeLocal tbNotaFacadeLocal;
 	@Autowired
 	private TbCarsFacadeLocal tbCarsFacadeLocal;
-	private TbReaperturaCajeroAutorizadoFacadeLocal tbReaperturaCajeroAutorizadoFacadeLocal;
-	private ExportadorBancos exportarBcp;
-	private ExportadorBancos exportarCajaPiura;
-	private ExportadorBancos exportarCajaSullana;
-	private ExportadorBancos exportarContinental;
-	private ExportadorBancos exportarFalabella;
-	private ExportadorBancos exportarTelefonica;
-	private ExportadorBancos exportarCajaPaita;
-	private ExportadorBancos exportarBanBif;
-	private String directorio_tmp;
 
 	public void setDirectorio_tmp(String directorio_tmp) {
 		this.directorio_tmp = directorio_tmp;
@@ -875,8 +877,8 @@ public class BusinessBeanBindingRecaudacion implements BusinessBeanBindingRecaud
 				.buscarOficinaPendiente(s, idOficina);
 		if (tbCierreOficinaAutorizado != null) {
 			Fecha fechaAuto = new Fecha(tbCierreOficinaAutorizado.getFechaAutorizada());
-			throw new ExceptionComercial("OFICINA: " + descripcionOficina
-					+ " TIENE UN CIERRE AUTORIZADO PENDIENTE PARA EL DIA " + fechaAuto.getFecha());
+			String msg01 = String.format("OFICINA: %s TIENE UN CIERRE AUTORIZADO PENDIENTE PARA EL DIA %s", descripcionOficina, fechaAuto.getFecha());
+			throw new ExceptionComercial(msg01);
 		}
 		Calendar cnow = Calendar.getInstance();
 		cnow.add(Calendar.DATE, -1);
@@ -956,8 +958,8 @@ public class BusinessBeanBindingRecaudacion implements BusinessBeanBindingRecaud
 		Fecha fechaAutorizada = new Fecha(tbCierreCajeroAutorizado.getFechaAutorizada());
 		String sformat = "SE LE HA AUTORIZADO EL CIERRE DE CAJA, PARA EL DIA %s";
 		String mensaje = String.format(sformat, "" + fechaAutorizada.getFecha());
+		
 		try {
-//            administrarAlertasDAO.guardarNotificacion(dniSupervisor, dniRecaudador, mensaje);
 		} catch (Exception e) {
 			verlog.warn(e.getMessage());
 		}
@@ -1004,11 +1006,13 @@ public class BusinessBeanBindingRecaudacion implements BusinessBeanBindingRecaud
 		}
 		TbCierreCajeroAutorizado tbCierreCajeroAutorizado = tbCierreCajeroAutorizadoFacadeLocal
 				.buscarRecaudadorPendiente(s, dniRecaudador);
+		
 		if (tbCierreCajeroAutorizado != null) {
 			Fecha fechaAuto = new Fecha(tbCierreCajeroAutorizado.getFechaAutorizada());
-			throw new ExceptionComercial("RECAUDADOR: " + dniRecaudador
-					+ " TIENE UN CIERRE AUTORIZADO PENDIENTE PARA EL DIA " + fechaAuto.getFecha());
+			String msg01 = String.format("RECAUDADOR: %s TIENE UN CIERRE AUTORIZADO PENDIENTE PARA EL DIA %s", dniRecaudador, fechaAuto.getFecha());
+			throw new ExceptionComercial(msg01);
 		}
+		
 		Calendar cnow = Calendar.getInstance();
 		cnow.add(Calendar.DATE, -1);
 		if (cnow.getTime().before(fechaAutorizada)) {
@@ -1032,15 +1036,17 @@ public class BusinessBeanBindingRecaudacion implements BusinessBeanBindingRecaud
 
 	private void validarCierreCajaRecaudador(Session s, TbRecaudador tbRecaudador, String dniRecaudador)
 			throws RuntimeException {
+		
 		if (tbRecaudador == null) {
-			throw new ExceptionComercial(
-					"EL USUARIO: " + dniRecaudador + " NO SE ENCUENTRA REGISTRADO COMO RECAUDADOR");
+			throw new ExceptionComercial("EL USUARIO: " + dniRecaudador + " NO SE ENCUENTRA REGISTRADO COMO RECAUDADOR");
 		}
+		
 		if (!tbRecaudador.isFlagHabilitado()) {
 			throw new ExceptionComercial("EL RECAUDADOR: " + dniRecaudador + " NO SE ENCUENTRA HABILITADO");
 		}
+		
 		Date now = Calendar.getInstance().getTime();
-		//
+		
 		String miFechaActual = new Fecha(now).getFecha();
 		TbOficinaRecaudacion tbOficinaRecaudacion = tbRecaudador.getTbOficinaRecaudacion();
 		TbRecaudacionDiaria tbRecaudacionDiaria_Ultima_Oficina = tbRecaudacionDiariaFacadeLocal
@@ -1088,9 +1094,8 @@ public class BusinessBeanBindingRecaudacion implements BusinessBeanBindingRecaud
 
 		TbRecaudacionDiaria tbRecaudacionDiaria_Ultima_Recaudador = tbRecaudacionDiariaFacadeLocal
 				.buscarUltimaRecaudacionRecaudadorADia(s, dniRecaudador, now);
+		
 		if (tbRecaudacionDiaria_Ultima_Recaudador != null) {
-			// TbCierreCajero tbCierreCajero =
-			// tbRecaudacionDiaria_Ultima_Recaudador.getTbCierreCajero();
 			Date diaUltimaRecaudacion = tbRecaudacionDiaria_Ultima_Recaudador.getFecha();
 			boolean cajeroCerrado = administrarPagosLocal.isCajeroCerradoFecha(s,
 					tbRecaudacionDiaria_Ultima_Recaudador.getDniRecaudador(), diaUltimaRecaudacion);
@@ -1101,16 +1106,15 @@ public class BusinessBeanBindingRecaudacion implements BusinessBeanBindingRecaud
 					TbCierreCajeroAutorizado tbCierreCajeroAutorizado = tbCierreCajeroAutorizadoFacadeLocal
 							.buscarRecaudadorPendiente(s, dniRecaudador);
 					if (tbCierreCajeroAutorizado == null) {
-						throw new ExceptionComercial(
-								"EL RECAUDADOR: " + dniRecaudador + " NO HA REALIZADO CIERRE DE CAJA EL DIA "
-										+ fechaUltimaRecaudacion + ", SOLICITE UNA AUTORIZACION");
+						String msg01 = String.format("EL RECAUDADOR: %s, NO HA REALIZADO CIERRE DE CAJA EL DIA %s, SOLICITE UNA AUTORIZACION", dniRecaudador, fechaUltimaRecaudacion);
+						throw new ExceptionComercial(msg01);
 					} else {
 						Fecha fechaAutorizada = new Fecha(tbCierreCajeroAutorizado.getFechaAutorizada());
 						if (fechaUltimaRecaudacion.equals(fechaAutorizada.getFecha())) {
 							verlog.debug(fechaUltimaRecaudacion + " - " + fechaAutorizada.getFecha());
 						} else {
-							throw new ExceptionComercial("EL RECAUDADOR:  " + dniRecaudador
-									+ ", TIENE UNA AUTORIZACION PARA UNA FECHA DIFERENTE A " + fechaUltimaRecaudacion);
+							String msg02 = String.format("EL RECAUDADOR: %s, TIENE UNA AUTORIZACION PARA UNA FECHA DIFERENTE A %s", dniRecaudador, fechaUltimaRecaudacion);
+							throw new ExceptionComercial(msg02);
 						}
 					}
 				}
@@ -1125,8 +1129,8 @@ public class BusinessBeanBindingRecaudacion implements BusinessBeanBindingRecaud
 				} else {
 					Long tmpIdOfi = tbOficinaRecaudacion.getIdCorrOficinaRecaudacion();
 					String tmpDesOfi = tbOficinaRecaudacion.getDescripcion();
-					throw new ExceptionComercial(mensaje + "PERO NO SE HA REALIZADO EL CIERRE DE LA OFICINA " + tmpIdOfi
-							+ " - " + tmpDesOfi + " EL DIA " + fechaUltimaRecaudacion);
+					String msg03 = String.format("%s PERO NO SE HA REALIZADO EL CIERRE DE LA OFICINA %s - % s EL DIA %s", mensaje, tmpIdOfi, tmpDesOfi, fechaUltimaRecaudacion);
+					throw new ExceptionComercial(msg03);
 				}
 			}
 		} else {
@@ -1136,12 +1140,15 @@ public class BusinessBeanBindingRecaudacion implements BusinessBeanBindingRecaud
 
 	private void validarCierreCajaSupervisor(Session s, TbSupervisor tbSupervisor, String dniUsuario, Fecha now)
 			throws RuntimeException {
+		
 		if (tbSupervisor == null) {
 			throw new ExceptionComercial("EL USUARIO: " + dniUsuario + " NO SE ENCUENTRA REGISTRADO COMO SUPERVISOR");
 		}
+		
 		if (!tbSupervisor.getFlagHabilitado()) {
 			throw new ExceptionComercial("EL SUPERVISOR: " + dniUsuario + " NO SE ENCUENTRA HABILITADO");
 		}
+		
 		TbOficinaRecaudacion tbOficinaRecaudacion = tbSupervisor.getTbOficinaRecaudacion();
 		Long idOficina = tbOficinaRecaudacion.getIdCorrOficinaRecaudacion();
 		String descripcion = tbOficinaRecaudacion.getDescripcion();
@@ -1248,8 +1255,7 @@ public class BusinessBeanBindingRecaudacion implements BusinessBeanBindingRecaud
 				verlog.debug("Nota cobranza");
 				if (!tbRecaudacionDiaria.isFlagSaneamiento()) {
 					listaRD_NOTASCOBRANZA.add(tbRecaudacionDiaria);
-				} //
-				else {
+				} else {
 					listaRD_RECIBOSANEADO.add(tbRecaudacionDiaria);
 				}
 				break;
@@ -1257,8 +1263,7 @@ public class BusinessBeanBindingRecaudacion implements BusinessBeanBindingRecaud
 				verlog.info("Comprobante Electronico");
 				if (!tbRecaudacionDiaria.isFlagSaneamiento()) {
 					listaRD_COMPROBELECTR.add(tbRecaudacionDiaria);
-				} //
-				else {
+				} else {
 					listaRD_RECIBOSANEADO.add(tbRecaudacionDiaria);
 				}
 				break;
@@ -1511,49 +1516,7 @@ public class BusinessBeanBindingRecaudacion implements BusinessBeanBindingRecaud
 		cierreCajaDiario.setTotalRecaudacion(montoTotal);
 		return cierreCajaDiario;
 	}
-
-//    private CierreCajaDiario generarObjetoCierreCajaDiarioPorOficina(List<TbCierreCajero> listaCierreCajero) {
-//        verlog.debug(listaCierreCajero);
-//        int cantidadRD_Nota = 0;
-//        int cantidadRD_RECIBOFACTURACION = 0;
-//        int cantidadRD_RECIBOCOLATERAL_B = 0;
-//        int cantidadRD_RECIBOCOLATERAL_F = 0;
-//        BigDecimal montoRecaudado_NOTA = BigDecimal.ZERO.setScale(2, RoundingMode.HALF_EVEN);
-//        BigDecimal montoRecaudado_RECIBOFACTURACION = BigDecimal.ZERO.setScale(2, RoundingMode.HALF_EVEN);
-//        BigDecimal montoRecaudado_RECIBOCOLATERAL_B = BigDecimal.ZERO.setScale(2, RoundingMode.HALF_EVEN);
-//        BigDecimal montoRecaudado_RECIBOCOLATERAL_F = BigDecimal.ZERO.setScale(2, RoundingMode.HALF_EVEN);
-//        BigDecimal montoRecaudado_RECIBOCOLATERAL = BigDecimal.ZERO.setScale(2, RoundingMode.HALF_EVEN);
-//        BigDecimal montoTotal = BigDecimal.ZERO.setScale(2, RoundingMode.HALF_EVEN);
-//
-//        for (TbCierreCajero tbCierreCajero : listaCierreCajero) {
-//            cantidadRD_Nota += tbCierreCajero.getNumeroNotas();
-//            cantidadRD_RECIBOFACTURACION += tbCierreCajero.getNumeroRecibosFacturacion();
-//            cantidadRD_RECIBOCOLATERAL_B += tbCierreCajero.getNumeroRecibosColateralesBoletas();
-//            cantidadRD_RECIBOCOLATERAL_F += tbCierreCajero.getNumeroRecibosColateralesFacturas();
-//            montoRecaudado_NOTA = montoRecaudado_NOTA.add(tbCierreCajero.getMontoNotas());
-//            montoRecaudado_RECIBOFACTURACION = montoRecaudado_RECIBOFACTURACION.add(tbCierreCajero.getMontoRecibosFacturacion());
-//            montoRecaudado_RECIBOCOLATERAL_B = montoRecaudado_RECIBOCOLATERAL_B.add(tbCierreCajero.getMontoRecibosColateralesBoletas());
-//            montoRecaudado_RECIBOCOLATERAL_F = montoRecaudado_RECIBOCOLATERAL_F.add(tbCierreCajero.getMontoRecibosColateralesFacturas());
-//            BigDecimal montoRecaudado_RECIBOCOLATERAL_TEMP = new BigDecimal(tbCierreCajero.getMontoRecibosColateralesBoletas().doubleValue() + tbCierreCajero.getMontoRecibosColateralesFacturas().doubleValue()).setScale(2, RoundingMode.HALF_EVEN);
-//            montoRecaudado_RECIBOCOLATERAL = montoRecaudado_RECIBOCOLATERAL.add(montoRecaudado_RECIBOCOLATERAL_TEMP);
-//            montoTotal = montoTotal.add(tbCierreCajero.getTotalCierre());
-//        }
-//
-//        CierreCajaDiario cierreCajaDiario = new CierreCajaDiario();
-//        cierreCajaDiario.setCantRecibosColateralB(cantidadRD_RECIBOCOLATERAL_B);
-//        cierreCajaDiario.setCantRecibosColateralF(cantidadRD_RECIBOCOLATERAL_F);
-//        cierreCajaDiario.setCantRecibosPensiones(cantidadRD_RECIBOFACTURACION);
-//        cierreCajaDiario.setCantRecibosNotas(cantidadRD_Nota);
-//        cierreCajaDiario.setMontoRecibosColateralB(montoRecaudado_RECIBOCOLATERAL_B);
-//        cierreCajaDiario.setMontoRecibosColateralF(montoRecaudado_RECIBOCOLATERAL_F);
-//        cierreCajaDiario.setMontoRecibosNotas(montoRecaudado_NOTA);
-//        cierreCajaDiario.setMontoRecibosPensiones(montoRecaudado_RECIBOFACTURACION);
-//        cierreCajaDiario.setSubTotalRecibosColateral(montoRecaudado_RECIBOCOLATERAL);
-//        cierreCajaDiario.setSubTotalRecibosNotas(montoRecaudado_NOTA);
-//        cierreCajaDiario.setSubTotalRecibosPensiones(montoRecaudado_RECIBOFACTURACION);
-//        cierreCajaDiario.setTotalRecaudacion(montoTotal);
-//        return cierreCajaDiario;
-//    }
+	
 	private TbCierreCajero generarTbCierreCajaRecaudador(List<TbRecaudacionDiaria> listaTbRecaudacionDiarias,
 			TbRecaudador tbRecaudador, Date fechaCierre) {
 		CierreCajaDiario cierreCajaDiario = generarObjetoCierreCajaDiarioPorRecaudador(listaTbRecaudacionDiarias);
@@ -1635,8 +1598,7 @@ public class BusinessBeanBindingRecaudacion implements BusinessBeanBindingRecaud
 					.buscarRecaudadorPendiente(s, dniUsuario);
 			if (tbCierreCajeroAutorizado != null) {
 				Fecha fechaAuto = new Fecha(tbCierreCajeroAutorizado.getFechaAutorizada());
-				mensajeAlert = "RECAUDADOR: " + tbCierreCajeroAutorizado.getDniRecaudador()
-						+ " TIENE UN CIERRE AUTORIZADO PENDIENTE PARA EL DIA " + fechaAuto.getFecha();
+				mensajeAlert = String.format("RECAUDADOR: %s TIENE UN CIERRE AUTORIZADO PENDIENTE PARA EL DIA %s", tbCierreCajeroAutorizado.getDniRecaudador(), fechaAuto.getFecha());
 				hoy.setTime(tbCierreCajeroAutorizado.getFechaAutorizada());
 			}
 			TbCierreCajero tbCierreCajero = tbCierreCajeroFacadeLocal.buscarPorRecaudadorFecha(s, dniUsuario,
@@ -1648,6 +1610,7 @@ public class BusinessBeanBindingRecaudacion implements BusinessBeanBindingRecaud
 			cierreCajaDiario.setRecaudador(recaudador);
 			cierreCajaDiario.setFecha(new Fecha(hoy.getTime(), Fecha.DATE_FORMAT_DEFAULT).getFecha());
 			cierreCajaDiario.setMensajeAlert(mensajeAlert);
+			
 			if (tbCierreCajero != null) {
 				cierreCajaDiario.setCerrada(true);
 			}
@@ -1663,7 +1626,6 @@ public class BusinessBeanBindingRecaudacion implements BusinessBeanBindingRecaud
 			verlog.debug(JSONSerializer.toJSON(cierreCajaDiario).toString());
 			return cierreCajaDiario;
 		}
-
 	}
 
 	private void validarListaTbCierreDiarioOficinaRecaudacion(
@@ -1681,6 +1643,7 @@ public class BusinessBeanBindingRecaudacion implements BusinessBeanBindingRecaud
 		Session s = null;
 		try {
 			s = Sesion.getSesionComercial();
+			
 			Calendar fechaCierre = Calendar.getInstance();
 			Fecha now = new Fecha();
 			String dniUsuario = servicioUsuario.getDniUsuario();
@@ -1691,12 +1654,11 @@ public class BusinessBeanBindingRecaudacion implements BusinessBeanBindingRecaud
 			Long idCorrOficinaRecaudacion = tbOficinaRecaudacion.getIdCorrOficinaRecaudacion();
 			TbCierreOficinaAutorizado tbCierreOficinaAutorizado = tbCierreOficinaAutorizadoFacadeLocal
 					.buscarOficinaPendiente(s, idCorrOficinaRecaudacion);
+			
 			if (tbCierreOficinaAutorizado != null) {
 				Fecha fechaAuto = new Fecha(tbCierreOficinaAutorizado.getFechaAutorizada());
-				String descripcionOficina = tbOficinaRecaudacion.getIdCorrOficinaRecaudacion() + " - "
-						+ tbOficinaRecaudacion.getDescripcion();
-				mensajeAlert = "OFICINA: " + descripcionOficina + " TIENE UN CIERRE AUTORIZADO PENDIENTE PARA EL DIA "
-						+ fechaAuto.getFecha();
+				String descripcionOficina = tbOficinaRecaudacion.getIdCorrOficinaRecaudacion() + " - " + tbOficinaRecaudacion.getDescripcion();
+				mensajeAlert = String.format("OFICINA: %s TIENE UN CIERRE AUTORIZADO PENDIENTE PARA EL DIA %s", descripcionOficina, fechaAuto.getFecha());
 				fechaCierre.setTime(tbCierreOficinaAutorizado.getFechaAutorizada());
 			}
 			Supervisor supervisor = Utiles_Convert_Entidad_TO.convierteSupervisorATO(tbSupervisor);
@@ -1707,11 +1669,11 @@ public class BusinessBeanBindingRecaudacion implements BusinessBeanBindingRecaud
 			List<TbRecaudacionDiaria> listRecaudacion = tbRecaudacionDiariaFacadeLocal
 					.buscarRecaudacionPorOficinaFechaRecaudadoresNoElectronicos(s, idCorrOficinaRecaudacion,
 							fechaCierre.getTime());
-//            List<TbCierreCajero> listaCierreCajeros = tbCierreCajeroFacadeLocal.buscarPorOficinaFecha(s, idCorrOficinaRecaudacion, hoy.getTime());
 			cierreCajaDiario = generarObjetoCierreCajaDiarioPorOficina(listRecaudacion);
 			cierreCajaDiario.setSupervisor(supervisor);
 			cierreCajaDiario.setMensajeAlert(mensajeAlert);
 			cierreCajaDiario.setFecha(new Fecha(fechaCierre.getTime(), Fecha.DATE_FORMAT_DEFAULT).getFecha());
+			
 			if (listTbCierreDiarioOficinaRecaudacions != null && !listTbCierreDiarioOficinaRecaudacions.isEmpty()) {
 				cierreCajaDiario.setCerrada(true);
 			}
@@ -1772,11 +1734,13 @@ public class BusinessBeanBindingRecaudacion implements BusinessBeanBindingRecaud
 		List<TbCierreDiarioOficinaRecaudacion> listaOficinaRecaudacions = tbCierreDiarioOficinaRecaudacionFacadeLocal
 				.buscarPorOficinaFecha(s, idCorrOficinaRecaudacion, hoy);
 		TbCierreDiarioOficinaRecaudacion tbCierreDiarioOficinaRecaudacion;
+		
 		if (listaOficinaRecaudacions == null || listaOficinaRecaudacions.isEmpty()) {
 			tbCierreDiarioOficinaRecaudacion = null;
 		} else {
 			tbCierreDiarioOficinaRecaudacion = listaOficinaRecaudacions.get(0);
 		}
+		
 		return tbCierreDiarioOficinaRecaudacion;
 	}
 
@@ -1785,6 +1749,7 @@ public class BusinessBeanBindingRecaudacion implements BusinessBeanBindingRecaud
 		Session s = null;
 		TbOficinaRecaudacion tbOficinaRecaudacion;
 		Transaction tx = null;
+		
 		try {
 			s = Sesion.getSesionComercial();
 			tx = Ses.beginTransaction(s);
@@ -1798,6 +1763,7 @@ public class BusinessBeanBindingRecaudacion implements BusinessBeanBindingRecaud
 			Long idCorrOficinaRecaudacion = tbOficinaRecaudacion.getIdCorrOficinaRecaudacion();
 			TbCierreOficinaAutorizado tbCierreOficinaAutorizado = tbCierreOficinaAutorizadoFacadeLocal
 					.buscarOficinaPendiente(s, idCorrOficinaRecaudacion);
+			
 			if (tbCierreOficinaAutorizado != null) {
 				tbCierreOficinaAutorizado.setDniSupervisorCierre(dniSupervisor);
 				fechaCierre.setTime(tbCierreOficinaAutorizado.getFechaAutorizada());
@@ -1811,6 +1777,7 @@ public class BusinessBeanBindingRecaudacion implements BusinessBeanBindingRecaud
 					.buscarDnisRecaudadoresConOperacion(s, fechaCierre.getTime(), idCorrOficinaRecaudacion);
 			List<TbCierreCajero> listaTbCierresCajero = tbCierreCajeroFacadeLocal.buscarPorOficinaFecha(s,
 					idCorrOficinaRecaudacion, fechaCierre.getTime());
+			
 			verificarCierresCajero(s, listaTbCierresCajero, listaDniRecaudadoresConOperacion);
 
 			List<TbRecaudacionDiaria> listRecaudacion = tbRecaudacionDiariaFacadeLocal
@@ -1848,22 +1815,21 @@ public class BusinessBeanBindingRecaudacion implements BusinessBeanBindingRecaud
 
 	public void anularColaterales_CierreDiarioOficina(Session s, TbOficinaRecaudacion tbOficinaRecaudacion,
 			Date fechaAutorizadaCierre, List<Integer> idsDistritos, TbUsuario operador, Fecha now) throws Exception {
+		
 		int idProvincia = tbOficinaRecaudacion.getIdProvincia();
-		// verlog.info("Id Oficina " +
-		// tbOficinaRecaudacion.getIdCorrOficinaRecaudacion());
 		TbCierreDiarioOficinaRecaudacion UltCierre = tbCierreDiarioOficinaRecaudacionFacadeLocal
 				.buscarUltimoCierreOficina(s, tbOficinaRecaudacion.getIdCorrOficinaRecaudacion());
 		Date fechaUltCierre = UltCierre != null ? UltCierre.getFecha() : fechaAutorizadaCierre;
-		// verlog.info("Distritos " + idsDistritos.toString());
-		// verlog.info("ultCierre " + fechaUltCierre + " Fecha Cierre " +
-		// fechaAutorizadaCierre);
 		List<TbReciboColateral> colaterales = administrarPagosLocal.getColateralesPendientesAnular(s, idProvincia,
 				idsDistritos, fechaUltCierre, fechaAutorizadaCierre);
+		
 		verlog.info("NRO DE COLATERALES A ANULAR:" + colaterales.size());
+		
 		Calendar fecConv = new GregorianCalendar();
 		Calendar fecCol = new GregorianCalendar();
 		TbConvenio tbConvenio;
 		boolean flagAnular;
+		
 		for (TbReciboColateral tbReciboColateral : colaterales) {
 			flagAnular = true;
 			List<TbConvenioRecibos> colsConvenio = new ArrayList<TbConvenioRecibos>(
@@ -1936,13 +1902,8 @@ public class BusinessBeanBindingRecaudacion implements BusinessBeanBindingRecaud
 		}
 	}
 
-//    @Override
 	public void anularSolicitudConvenio(Session s, TbSolicitudServicio solicitudServicio, String motivoAnulacion) {
 		TbSolicitudServicioConvenio tbSolicitudServicioConvenio = solicitudServicio.getTbSolicitudServicioConvenio();
-//        tbSolicitudServicioConvenio.setIdEstadoAtencion(Parametro.IdEstadoAtencionCortePendiente_ANULADO.getVal());
-//        tbSolicitudServicioConvenio.setFechaAnulacion(new Date());
-//        tbSolicitudServicioConvenio.setUsuarioAnulacion(servicioUsuario.getDniUsuario());
-//        tbSolicitudServicioConvenio.setMotivoAnulacion(motivoAnulacion);
 		s.merge(tbSolicitudServicioConvenio);
 	}
 
@@ -1987,10 +1948,11 @@ public class BusinessBeanBindingRecaudacion implements BusinessBeanBindingRecaud
 	public void anularNotas_CierreDiarioOficina(Session s, TbOficinaRecaudacion tbOficinaRecaudacion,
 			Date fechaAutorizadaCierre, List<Integer> idsDistritos, TbUsuario operador, Fecha now)
 			throws RuntimeException, Exception {
+		
 		int idProvincia = tbOficinaRecaudacion.getIdProvincia();
 		List<Long> idNotasCuotaInicial = administrarPagosLocal.getIdsNotasPagoConvenioAnular(s, idProvincia,
 				idsDistritos, fechaAutorizadaCierre);
-		// verlog.info("NRO NOTAS ANULAR " + idNotasCuotaInicial.size());
+		
 		for (Long i : idNotasCuotaInicial) {
 			TbNota tbNota = tbNotaFacadeLocal.find(s, i);
 			tbNota.setIdEstadoNotaT((short) Parametro.IdEstadoPagoN_ANULADO.getInt());
@@ -2006,32 +1968,12 @@ public class BusinessBeanBindingRecaudacion implements BusinessBeanBindingRecaud
 				}
 			}
 		}
-		// notas de credito o de abono de colateral
-		/*
-		 * List<BigInteger> idNotasColateral = s.
-		 * createSQLQuery("select id_corr_tb_nota from tb_nota where id_corr_reccol notnull  and id_estado_nota_t = 1 and (id_tipo_nota  =1 or   id_tipo_nota  =2 ) and fecha_vencimiento<=?"
-		 * ).setDate(0, fechaAutorizadaCierre).list(); for (BigInteger i :
-		 * idNotasColateral) { TbNota tbNota = (TbNota)
-		 * s.createNamedQuery("TbNota.findByIdCorrTbNota").setLong("idCorrTbNota",
-		 * i.longValue()).uniqueResult(); tbNota.setIdEstadoNotaT((short)
-		 * Parametro.IdEstadoPagoN_ANULADO.getInt()); TbReciboColateral tbColateral =
-		 * tbNota.getTbReciboColateral();
-		 * tbColateral.setIdEstadoReciboT(Parametro.IdEstadoPagoRC_PENDIENTE.getInt());
-		 * s.merge(tbNota); s.merge(tbColateral); if (tbColateral.getNumInscripcion()
-		 * != null) {
-		 * bussinessSolicitudesLocal.registrarAnulacionRecibo_CuentaCorriente(s,
-		 * tbColateral); }
-		 * 
-		 * //falta anular nota en ctacte }
-		 */
 	}
 
 	public void anulaConvenioNota(Session s, TbConvenio tbConvenio, TbUsuario operador, Fecha now) throws Exception {
 		// no utilizo el metodo de conveniobusiness porque este convenio no debio ser
 		// facturado
 		tbConvenio.setIdEstadoConvenioT(Parametro.IdEstadoConvenio_ANULADO.getVal());
-//        Calendar calendario = Calendar.getInstance();
-//        Fecha miFecha = new Fecha(calendario.getTime());
 		tbConvenio.setFechaTermino(now.getDate());
 		tbConvenio.setIdMotivoAnulacionConvenioT(
 				Parametro.IdMotivoAnulacionConvenio_AUTOMATICO_POR_CIERRE_DIARIO.toString());
@@ -2147,26 +2089,38 @@ public class BusinessBeanBindingRecaudacion implements BusinessBeanBindingRecaud
 		CriteriaBuilder cb = s.getCriteriaBuilder();
 		CriteriaQuery<TbConvenio> cq = cb.createQuery(TbConvenio.class);
 		Root<TbConvenio> root = cq.from(TbConvenio.class);
-
 		cq.select(root).where(cb.equal(root.get("idCorrConveniosAnula"), idCorrConvenios));
-
 		return s.createQuery(cq).getResultList();
 	}
 
 	private void registrarReversionConvenioAnuladoCtaCte(Session s, TbConvenio tbConvenio) {
 		long numInscripcion = tbConvenio.getNumInscripcion();
 		Date now = Calendar.getInstance().getTime();
-		TbCuentaCorrienteDetalle corrienteDetalle_actual = s.createNativeQuery(
-				"from TbCuentaCorrienteDetalle as o where o.tbCuentaCorriente.numInscripcion=:numInscripcion order by o.idCorrTbCuentaCorrienteDetalle desc limit 1",
-				TbCuentaCorrienteDetalle.class).setParameter("numInscripcion", numInscripcion).setMaxResults(1).uniqueResultOptional()
-				.orElse(null);
+		
+		String hql = """
+			from TbCuentaCorrienteDetalle as o 
+			where o.tbCuentaCorriente.numInscripcion=:numInscripcion 
+			order by o.idCorrTbCuentaCorrienteDetalle desc 
+			limit 1""";
+		
+		TbCuentaCorrienteDetalle corrienteDetalle_actual = s.createNativeQuery(hql, TbCuentaCorrienteDetalle.class)
+			.setParameter("numInscripcion", numInscripcion)
+			.setMaxResults(1)
+			.uniqueResultOptional()
+			.orElse(null);
+		
 		BigDecimal montoSaldoCtaCte = BigDecimal.ZERO;
 		BigDecimal montoAbono = BigDecimal.ZERO;
+		
 		if (corrienteDetalle_actual != null) {
 			montoSaldoCtaCte = corrienteDetalle_actual.getMontoSaldo();
 		}
+		
 		TbSuministro tbSuministro = s.createNamedQuery("TbSuministro.findByNumInscripcion", TbSuministro.class)
-				.setParameter("numInscripcion", numInscripcion).uniqueResultOptional().orElse(null);
+			.setParameter("numInscripcion", numInscripcion)
+			.uniqueResultOptional()
+			.orElse(null);
+		
 		if (tbSuministro != null) {
 			TbCuentaCorrienteDetalle corrienteDetalle_anulacion = new TbCuentaCorrienteDetalle();
 			corrienteDetalle_anulacion.setFecha(now);
@@ -2185,7 +2139,9 @@ public class BusinessBeanBindingRecaudacion implements BusinessBeanBindingRecaud
 
 	private void verificarCierresCajero(Session s, List<TbCierreCajero> listaCierresCajero,
 			List<String> listaDniRecaudadoresConOperacion) throws Exception {
+		
 		List<String> listaDniRecaudadorCajaCerrada = new ArrayList<String>(1);
+		
 		for (TbCierreCajero tbCierreCajero : listaCierresCajero) {
 			listaDniRecaudadorCajaCerrada.add(tbCierreCajero.getDniRecaudador());
 		}
@@ -2193,17 +2149,26 @@ public class BusinessBeanBindingRecaudacion implements BusinessBeanBindingRecaud
 		verlog.debug("CIERRES CAJERO " + listaCierresCajero);
 		verlog.debug("DNI CAJERO " + listaDniRecaudadorCajaCerrada);
 		verlog.debug("DNI CAJERO OPERACION " + listaDniRecaudadoresConOperacion);
+		
+		List<String> lstDni = new ArrayList<String>();
 		int num_recaudadores_sin_cerrar_caja = 0;
+		
 		for (String dni : listaDniRecaudadoresConOperacion) {
 			Boolean isRecaudadorElectronico = Boolean.FALSE;
 			isRecaudadorElectronico = isRecaudadorElectronico(s, dni);
 			if (!listaDniRecaudadorCajaCerrada.contains(dni) && !isRecaudadorElectronico) {
+				lstDni.add(dni);
 				num_recaudadores_sin_cerrar_caja++;
 			}
 		}
+		
 		if (num_recaudadores_sin_cerrar_caja > 0) {
-			throw new ExceptionComercial("EXISTE " + num_recaudadores_sin_cerrar_caja
-					+ " RECAUDADOR(ES) QUE A&Uacute;N NO CIERRAN CAJA, CONSULTE EN LA OPCI&Oacute;N CIERRE DE CAJAS DEL SISTEMA");
+			String msg = String.format(
+				"EXISTE %s RECAUDADOR(ES) QUE A&Uacute;N NO CIERRAN CAJA [DNI: %s]. CONSULTE EN LA OPCI&Oacute;N CIERRE DE CAJAS DEL SISTEMA", 
+				num_recaudadores_sin_cerrar_caja, 
+				String.join(",", lstDni)
+			);
+			throw new ExceptionComercial(msg);
 		}
 	}
 
@@ -2256,7 +2221,6 @@ public class BusinessBeanBindingRecaudacion implements BusinessBeanBindingRecaud
 			s = Sesion.getSesionComercial();
 			s.persist(supervisor);
 			s.flush();
-
 		} finally {
 			Sesion.cerrarSession(s);
 		}
@@ -2283,7 +2247,6 @@ public class BusinessBeanBindingRecaudacion implements BusinessBeanBindingRecaud
 		try {
 			s = Sesion.getSesionComercial();
 			lista = beanBindingRecaudacionDAOLocal.consultarCobranzaActual(s);
-
 		} finally {
 			Sesion.cerrarSession(s);
 		}
@@ -2303,6 +2266,7 @@ public class BusinessBeanBindingRecaudacion implements BusinessBeanBindingRecaud
 		TbReciboFacturacion fact;
 		TbReciboColateral col;
 		int anioFact, mesFact;
+		
 		try {
 			s = Sesion.getSesionComercial();
 			tbSuministro = s.createNamedQuery("TbSuministro.findByNumInscripcion", TbSuministro.class)
@@ -2615,6 +2579,7 @@ public class BusinessBeanBindingRecaudacion implements BusinessBeanBindingRecaud
 		TbUsuario usuario;
 		List<RecaudacionDeposito> lRecPendiente;
 		TbDepositosComerciales deposito;
+		
 		try {
 			usuario = servicioUsuario.getUsuario();
 			if (usuario != null) {
@@ -2746,30 +2711,30 @@ public class BusinessBeanBindingRecaudacion implements BusinessBeanBindingRecaud
 				s.persist(tdcrd);
 			} else if (Parametro.idTipoPagoRecibo_CHEQUE.compare(tordd.getIdTipoPago())) {
 				pagosCheques = s.createNativeQuery(
-						"SELECT coalesce(tck.id_corr_cheque,rds.id_corr_cheque) \"idCorrCheque\", coalesce(tck.monto,0)+coalesce(rds.monto,0) monto from ("
-								+ "SELECT id_corr_cheque, sum(monto_recaudado) monto FROM tb_recaudacion_diaria "
-								+ "WHERE dni_recaudador = :dni_recaudador and id_corr_tipo_pago_recibo = :id_tipo_pago AND fecha = :fecha_recaudacion and id_corr_depositos_comerciales is null "
-								+ "GROUP BY id_corr_cheque) tck "
-								+ "FULL JOIN (SELECT rds.id_corr_cheque, sum(rds.monto_utilizado) monto FROM ("
-								+ "	SELECT id_corr_ticket FROM tb_recaudacion_diaria "
-								+ "	WHERE dni_recaudador = :dni_recaudador and fecha = :fecha_recaudacion and id_corr_tipo_pago_recibo = :id_tipo_pago_pm and id_corr_depositos_comerciales is null "
-								+ "	GROUP BY id_corr_ticket) tck "
-								+ "	INNER JOIN tb_recaudacion_diaria_sustento rds on tck.id_corr_ticket = rds.id_corr_recaudacion_diaria "
-								+ "	WHERE rds.id_corr_tipo_pago_recibo = :id_tipo_pago GROUP BY rds.id_corr_cheque) rds "
-								+ "on tck.id_corr_cheque = rds.id_corr_cheque",
-						TbCheque.class).addScalar("idCorrCheque", StandardBasicTypes.LONG)
-						.addScalar("monto", StandardBasicTypes.BIG_DECIMAL)
-						.setParameter("dni_recaudador", dniRecaudador)
-						.setParameter("id_tipo_pago", Parametro.idTipoPagoRecibo_CHEQUE.getLong())
-						.setParameter("fecha_recaudacion", fecRecaudacion)
-						.setParameter("id_tipo_pago_pm", Parametro.idTipoPagoRecibo_PAGO_MIXTO.getLong())
-						.getResultList();
+					"SELECT coalesce(tck.id_corr_cheque,rds.id_corr_cheque) \"idCorrCheque\", coalesce(tck.monto,0)+coalesce(rds.monto,0) monto from ("
+					+ "SELECT id_corr_cheque, sum(monto_recaudado) monto FROM tb_recaudacion_diaria "
+					+ "WHERE dni_recaudador = :dni_recaudador and id_corr_tipo_pago_recibo = :id_tipo_pago AND fecha = :fecha_recaudacion and id_corr_depositos_comerciales is null "
+					+ "GROUP BY id_corr_cheque) tck "
+					+ "FULL JOIN (SELECT rds.id_corr_cheque, sum(rds.monto_utilizado) monto FROM ("
+					+ "	SELECT id_corr_ticket FROM tb_recaudacion_diaria "
+					+ "	WHERE dni_recaudador = :dni_recaudador and fecha = :fecha_recaudacion and id_corr_tipo_pago_recibo = :id_tipo_pago_pm and id_corr_depositos_comerciales is null "
+					+ "	GROUP BY id_corr_ticket) tck "
+					+ "	INNER JOIN tb_recaudacion_diaria_sustento rds on tck.id_corr_ticket = rds.id_corr_recaudacion_diaria "
+					+ "	WHERE rds.id_corr_tipo_pago_recibo = :id_tipo_pago GROUP BY rds.id_corr_cheque) rds "
+					+ "on tck.id_corr_cheque = rds.id_corr_cheque",
+					TbCheque.class).addScalar("idCorrCheque", StandardBasicTypes.LONG)
+					.addScalar("monto", StandardBasicTypes.BIG_DECIMAL)
+					.setParameter("dni_recaudador", dniRecaudador)
+					.setParameter("id_tipo_pago", Parametro.idTipoPagoRecibo_CHEQUE.getLong())
+					.setParameter("fecha_recaudacion", fecRecaudacion)
+					.setParameter("id_tipo_pago_pm", Parametro.idTipoPagoRecibo_PAGO_MIXTO.getLong())
+					.getResultList();
+				
 				if (pagosCheques != null && !pagosCheques.isEmpty()) {
 					for (TbCheque ch : pagosCheques) {
 						tdcrd = new TbDepositosComercialesRemitoDetalle();
 						tdcrd.setIdDenominacionMonedaT(Parametro.idDenominacionMonedaT_CHEQUE.getVal());
 						tdcrd.setCantidad(1);/* Para cheques siempre sera UNO */
-
 						tdcrd.setMontoTotalDenominacionNuevoSol(ch.getMonto());
 						tdcrd.setTbCheque(ch);
 						tdcrd.setIdRecaudador(dniRecaudador);
@@ -4662,16 +4627,16 @@ public class BusinessBeanBindingRecaudacion implements BusinessBeanBindingRecaud
               ORDER BY r.idCorrRecfac ASC;""";
 	        
 	        TbReciboFacturacion tbReciboFacturacion = s.createQuery(hql, TbReciboFacturacion.class)
-	                .setParameter("numInscripcion", numSuministro)
-	                .setParameter("estados", Arrays.asList(arregloEstadosReciboFacturacion))
-	                .setParameter("flagEnConvenio", booleanFalse)
-	                .setParameter("flagJudicial", booleanFalse)
-	                .setParameter("flagSaneado", booleanFalse)
-	                .setParameter("flagCanceladoAnticipo", booleanFalse)
-	                .setParameter("flagResponsabilidadPago", booleanFalse)
-	                .setMaxResults(1)
-	                .uniqueResultOptional()
-	                .orElse(null);
+	            .setParameter("numInscripcion", numSuministro)
+	            .setParameter("estados", Arrays.asList(arregloEstadosReciboFacturacion))
+	            .setParameter("flagEnConvenio", booleanFalse)
+	            .setParameter("flagJudicial", booleanFalse)
+	            .setParameter("flagSaneado", booleanFalse)
+	            .setParameter("flagCanceladoAnticipo", booleanFalse)
+	            .setParameter("flagResponsabilidadPago", booleanFalse)
+	            .setMaxResults(1)
+	            .uniqueResultOptional()
+	            .orElse(null);
 
 	        if (tbReciboFacturacion != null) {
 	            tO_InfoDeudaTotalSuministro.setNumeroUltimoReciboPendientePago(
@@ -4985,8 +4950,7 @@ public class BusinessBeanBindingRecaudacion implements BusinessBeanBindingRecaud
 		case IdEstadoPagoN_PENDIENTE:
 			break;
 		default:
-			throw new ExceptionComercial(
-					"LA NOTA DE PAGO SE ENCUENTRA EN ESTADO: " + estadoPagoNota.getDescripcion() + ". ");
+			throw new ExceptionComercial("LA NOTA DE PAGO SE ENCUENTRA EN ESTADO: " + estadoPagoNota.getDescripcion() + ". ");
 		}
 
 		tO_InfoComprobanteParaPagoElectronico = new TO_InfoComprobanteParaPagoElectronico();
@@ -5698,12 +5662,12 @@ public class BusinessBeanBindingRecaudacion implements BusinessBeanBindingRecaud
 			Long idCorrConvenios) throws Exception {
 		String mensaje = "";
 		try {
-			mensaje = (String) sesion
-					.createNativeQuery("SELECT * FROM liberandoCargosPorInteresMoraPendientesDeSuministro(:numInscripcion,:idCorrConvenios)", String.class)
-					.setParameter("numInscripcion", numInscripcion)
-					.setParameter("idCorrConvenios", idCorrConvenios)
-					.uniqueResultOptional()
-					.orElse(null);
+			mensaje = sesion
+				.createNativeQuery("SELECT * FROM liberandoCargosPorInteresMoraPendientesDeSuministro(:numInscripcion,:idCorrConvenios)", String.class)
+				.setParameter("numInscripcion", numInscripcion)
+				.setParameter("idCorrConvenios", idCorrConvenios)
+				.uniqueResultOptional()
+				.orElse(null);
 		} catch (Exception e) {
 			verlog.warn("montoInteresMoratorioCalculadoSuministro-------->" + e.getMessage());
 			throw e;

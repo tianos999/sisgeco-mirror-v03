@@ -3393,15 +3393,13 @@ public class BusinessPagos implements BusinessPagosLocal {
           tbCierreCajeroAutorizadoFacadeLocal.buscarRecaudadorPendiente(s, dni_usuario);
       if (tbCierreCajeroAutorizado != null) {
         Fecha fechaAuto = new Fecha(tbCierreCajeroAutorizado.getFechaAutorizada());
-        return "RECAUDADOR: " + dni_usuario + " TIENE UN CIERRE AUTORIZADO PENDIENTE PARA EL DIA "
-            + fechaAuto.getFecha();
+        return String.format("RECAUDADOR: %s TIENE UN CIERRE AUTORIZADO PENDIENTE PARA EL DIA %s", dni_usuario, fechaAuto.getFecha());
       }
       TbCierreOficinaAutorizado tbCierreOficinaAutorizado =
           tbCierreOficinaAutorizadoFacadeLocal.buscarOficinaPendiente(s, idOficinaRecaudacion);
       if (tbCierreOficinaAutorizado != null) {
         Fecha fechaAuto = new Fecha(tbCierreOficinaAutorizado.getFechaAutorizada());
-        return "OFICINA DE RECAUDADOR: " + dni_usuario
-            + " TIENE UN CIERRE AUTORIZADO PENDIENTE PARA EL DIA " + fechaAuto.getFecha();
+        return String.format("OFICINA DE RECAUDADOR: %s TIENE UN CIERRE AUTORIZADO PENDIENTE PARA EL DIA %s", dni_usuario, fechaAuto.getFecha());
       }
       /*
        * Evaluar si tiene depositos pendientes por efectuar anteriores al dia actual
@@ -3461,10 +3459,12 @@ public class BusinessPagos implements BusinessPagosLocal {
           }
           return "true";
         }
-
       } else {
         return "true";// no existe recaudacion en esta oficina
       }
+    } catch (Exception e) {
+        verlog.warn(e.getMessage(), e);
+        throw e;
     } finally {
       Sesion.cerrarSession(s);
     }
@@ -3504,7 +3504,6 @@ public class BusinessPagos implements BusinessPagosLocal {
       Long inscripcionOgrupo, int tipoBusqueda) {
     Session s = null;
     List<TableBeanBinding_SuministroReciboFacturacion> tbbsrf = null;
-    // TableBeanBinding_SuministroReciboFacturacion tbbsrf = null;
     try {
       s = Sesion.getSesionComercial();
       // verificarUsuarioRecaudador(s);

@@ -26,11 +26,10 @@ public class TbCierreCajeroAutorizadoFacade extends AbstractFacade<TbCierreCajer
         AND t1.flagPendiente = :flagPendiente""";
 
     // DEBE VERIFICARSE LA AUTORIZACION DE CIERRE PARA QUE OFICINA FUE AUTORIZADA.
-    TbCierreCajeroAutorizado tbCierreCajeroAutorizado =
-        (TbCierreCajeroAutorizado) s.createQuery(hql, TbCierreCajeroAutorizado.class)
-            .setParameter("dniRecaudador", dniRecaudador).setParameter("flagPendiente", true)
-            .setMaxResults(1).uniqueResult();
-
-    return tbCierreCajeroAutorizado;
+    return s.createQuery(hql, TbCierreCajeroAutorizado.class)
+        .setParameter("dniRecaudador", dniRecaudador, String.class)
+        .setParameter("flagPendiente", true, Boolean.class)
+        .setMaxResults(1)
+        .uniqueResult();
   }
 }

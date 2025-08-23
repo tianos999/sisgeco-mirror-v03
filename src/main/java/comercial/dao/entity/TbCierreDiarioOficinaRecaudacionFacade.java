@@ -60,11 +60,13 @@ public class TbCierreDiarioOficinaRecaudacionFacade
     String hql = """
       FROM TbCierreDiarioOficinaRecaudacion tcofr
       WHERE tcofr.tbOficinaRecaudacion.idCorrOficinaRecaudacion = :idCorrOficinaRecaudacion
-      AND tcofr.fecha = :fechaSes""";
+      AND tcofr.fecha = :fechaSes
+      ORDER BY tcofr.idCorrCierreOficinaRecaudacion DESC
+      LIMIT 1""";
 
-    Query<TbCierreDiarioOficinaRecaudacion> criteria = s.createQuery(hql, TbCierreDiarioOficinaRecaudacion.class);
-    criteria.setParameter("idCorrOficinaRecaudacion", idCorrOficinaRecaudacion);
-    criteria.setParameter("fechaSes", fi.getTime(), Date.class);
+    Query<TbCierreDiarioOficinaRecaudacion> criteria = s.createQuery(hql, TbCierreDiarioOficinaRecaudacion.class)
+		.setParameter("idCorrOficinaRecaudacion", idCorrOficinaRecaudacion)
+		.setParameter("fechaSes", fi.getTime(), Date.class);
 
     tb = criteria.uniqueResult();
     return tb;

@@ -33,6 +33,7 @@ import jakarta.xml.bind.annotation.XmlRootElement;
 public class TbRecaudador implements Serializable {
 
   private static final long serialVersionUID = 1L;
+  
   @EmbeddedId
   protected TbRecaudadorPK tbRecaudadorPK;
   @Basic(optional = false)

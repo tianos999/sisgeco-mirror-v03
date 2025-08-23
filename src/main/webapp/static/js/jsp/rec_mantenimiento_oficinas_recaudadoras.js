@@ -174,7 +174,7 @@ function mostrarRecaudadoresMOR_Rec(id_ofi){
                     data: lista_recaudadores
                 });
             } else{
-                $("#mensajeMORT").html("<span class='lbinfo2'>NO SE ENCONTRARON  RECAUDADORES </span>");
+                $("#mensajeMORT").html("<span class='lbinfo2'>NO SE ENCONTRARON  RECAUDADORES</span>");
                 
             } 
             $("#listaRecaudadoresMOR_Rec").trigger('reloadGrid');

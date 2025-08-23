@@ -13,6 +13,7 @@ import jakarta.validation.constraints.Size;
  */
 @Embeddable
 public class TbRecaudadorPK implements Serializable {
+	
   @Basic(optional = false)
   @NotNull
   @Column(name = "id_corr_oficina_recaudacion")

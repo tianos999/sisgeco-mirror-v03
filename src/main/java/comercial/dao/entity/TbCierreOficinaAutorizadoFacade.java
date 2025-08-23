@@ -23,12 +23,10 @@ public class TbCierreOficinaAutorizadoFacade extends AbstractFacade<TbCierreOfic
 			WHERE t.idCorrOficinaRecaudacion = :idCorrOficinaRecaudacion 
 			AND t.flagPendiente = :flagPendiente""";
     	
-        TbCierreOficinaAutorizado tbCierreCajeroAutorizado = s.createQuery(hql, TbCierreOficinaAutorizado.class)
-	        .setParameter("idCorrOficinaRecaudacion", idOficina)
-	        .setParameter("flagPendiente", true)
+    	return s.createQuery(hql, TbCierreOficinaAutorizado.class)
+	        .setParameter("idCorrOficinaRecaudacion", idOficina, Long.class)
+	        .setParameter("flagPendiente", true, Boolean.class)
 	        .setMaxResults(1)
 	        .uniqueResult();
-                
-        return tbCierreCajeroAutorizado;
     }
 }
