@@ -566,13 +566,6 @@ public class TbFactibilidad implements Serializable {
     this.flagDatosGis = flagDatosGis;
   }
 
-  @Override
-  public int hashCode() {
-    int hash = 0;
-    hash += (numFactibilidad != null ? numFactibilidad.hashCode() : 0);
-    return hash;
-  }
-
   public Boolean getFlagServidumbre() {
     return flagServidumbre;
   }
@@ -661,6 +654,12 @@ public class TbFactibilidad implements Serializable {
     this.tbFactibilidadPredio = tbFactibilidadPredio;
   }
 
+  @Override
+  public int hashCode() {
+    int hash = 0;
+    hash += (numFactibilidad != null ? numFactibilidad.hashCode() : 0);
+    return hash;
+  }
 
   @Override
   public boolean equals(Object object) {
@@ -678,69 +677,7 @@ public class TbFactibilidad implements Serializable {
 
   @Override
   public String toString() {
-    return "TbFactibilidad{" + "numFactibilidad=" + numFactibilidad;// + ", tipoFactibilidad=" +
-                                                                    // tipoFactibilidad + ",
-                                                                    // idCoaguaDiametroT=" +
-                                                                    // idCoaguaDiametroT + ",
-                                                                    // coaguaLongitud=" +
-                                                                    // coaguaLongitud + ",
-                                                                    // coaguaLongitudSolicitante=" +
-                                                                    // coaguaLongitudSolicitante +
-                                                                    // ", coaguaProfundidad=" +
-                                                                    // coaguaProfundidad + ",
-                                                                    // idCoaguaTipoTerrenoT=" +
-                                                                    // idCoaguaTipoTerrenoT + ",
-                                                                    // idCodesaDiametroT=" +
-                                                                    // idCodesaDiametroT + ",
-                                                                    // codesaLongitud=" +
-                                                                    // codesaLongitud + ",
-                                                                    // codesaLongitudSolicitante=" +
-                                                                    // codesaLongitudSolicitante +
-                                                                    // ", codesaProfundidad=" +
-                                                                    // codesaProfundidad + ",
-                                                                    // idCodesaTipoTerrenoT=" +
-                                                                    // idCodesaTipoTerrenoT + ",
-                                                                    // coaguaPresionAgua=" +
-                                                                    // coaguaPresionAgua + ",
-                                                                    // coaguaResultadoFactibilidad="
-                                                                    // + coaguaResultadoFactibilidad
-                                                                    // + ",
-                                                                    // codesaResultadoFactibilidad="
-                                                                    // + codesaResultadoFactibilidad
-                                                                    // + ",
-                                                                    // razonFactibilidadNegativaAgua="
-                                                                    // +
-                                                                    // razonFactibilidadNegativaAgua
-                                                                    // + ",
-                                                                    // razonFactibilidadNegativaDesague="
-                                                                    // +
-                                                                    // razonFactibilidadNegativaDesague
-                                                                    // + ", obsFactibilidad=" +
-                                                                    // obsFactibilidad + ",
-                                                                    // idCoaguaEstadoT=" +
-                                                                    // idCoaguaEstadoT + ",
-                                                                    // idCodesaEstadoT=" +
-                                                                    // idCodesaEstadoT + ",
-                                                                    // continuidadServicio=" +
-                                                                    // continuidadServicio + ",
-                                                                    // fechaProceso=" + fechaProceso
-                                                                    // + ",
-                                                                    // idTipoServicioFactibleT=" +
-                                                                    // idTipoServicioFactibleT + ",
-                                                                    // idOrigenConexionAguaT=" +
-                                                                    // idOrigenConexionAguaT + ",
-                                                                    // idOrigenConexionDesaT=" +
-                                                                    // idOrigenConexionDesaT + ",
-                                                                    // idTipoDesaT=" + idTipoDesaT +
-                                                                    // ", idDiametroRedConaguaT=" +
-                                                                    // idDiametroRedConaguaT + ",
-                                                                    // idDiametroRedCondesaT=" +
-                                                                    // idDiametroRedCondesaT + ",
-                                                                    // dniUsuario=" + dniUsuario +
-                                                                    // ", nombresUsuario=" +
-                                                                    // nombresUsuario + ",
-                                                                    // flagAnulada=" + flagAnulada +
-                                                                    // '}';
+    return "TbFactibilidad{" + "numFactibilidad=" + numFactibilidad;
   }
 
 }

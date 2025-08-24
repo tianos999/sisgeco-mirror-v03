@@ -1,7 +1,7 @@
 package pojo;
 
 import java.io.Serializable;
-
+import java.util.Objects;
 import jakarta.persistence.Embeddable;
 
 /**
@@ -38,4 +38,26 @@ public class Mac_TableBeanBinding_Detalle_Recibos_x_SuministroPK implements Seri
     this.descripcion = descripcion;
   }
 
+  @Override
+  public boolean equals(Object o) {
+  	if (this == o) {
+  		return true;
+  	}
+  	
+  	if (o == null || getClass() != o.getClass()) {
+  		return false;
+  	}
+  	
+  	Mac_TableBeanBinding_Detalle_Recibos_x_SuministroPK that = (Mac_TableBeanBinding_Detalle_Recibos_x_SuministroPK) o;
+  	
+  	boolean condition01 = Objects.equals(cod_concepto, that.cod_concepto);
+  	boolean condition02 = Objects.equals(descripcion, that.descripcion);
+  	
+  	return condition01 && condition02;
+  }
+
+  @Override
+  public int hashCode() {
+  	return Objects.hash(cod_concepto, descripcion);
+  }
 }

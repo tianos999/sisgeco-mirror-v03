@@ -27,6 +27,7 @@ import pojo.BeanSectoresComercialesPK;
                 column = "v_id_sector_comercial"),
             @FieldResult(name = "descripcionSector", column = "v_descripcion_sector")})})
 public class BeanSectoresComerciales implements Serializable {
+
   @EmbeddedId
   private BeanSectoresComercialesPK beanSectoresComercialesPK;
   private String descripcionSector;
@@ -48,4 +49,5 @@ public class BeanSectoresComerciales implements Serializable {
   public void setDescripcionSector(String descripcionSector) {
     this.descripcionSector = descripcionSector;
   }
+  
 }

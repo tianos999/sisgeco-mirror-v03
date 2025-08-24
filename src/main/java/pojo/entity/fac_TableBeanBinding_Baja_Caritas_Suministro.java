@@ -36,6 +36,7 @@ import pojo.fac_TableBeanBinding_Baja_Caritas_SuministroPK;
             @FieldResult(name = "caritasSuministroPK.idPeriodoMes", column = "v_id_periodo_mes"),
             @FieldResult(name = "idCarita", column = "v_id_carita_t")})})
 public class fac_TableBeanBinding_Baja_Caritas_Suministro implements Serializable {
+	
   @EmbeddedId
   fac_TableBeanBinding_Baja_Caritas_SuministroPK caritasSuministroPK;
   private String idCarita;
@@ -58,5 +59,4 @@ public class fac_TableBeanBinding_Baja_Caritas_Suministro implements Serializabl
   public void setIdCarita(String idCarita) {
     this.idCarita = idCarita;
   }
-
 }

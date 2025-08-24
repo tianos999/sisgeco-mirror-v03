@@ -4,7 +4,7 @@ import java.io.Serializable;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-
+import java.util.Objects;
 import jakarta.persistence.Column;
 import jakarta.persistence.Embeddable;
 
@@ -51,4 +51,27 @@ public class fac_TableBeanBinding_Baja_Recibos_SectoresComercialesPK implements 
     this.idSectorComercial = idSectorComercial;
   }
 
+  @Override
+  public boolean equals(Object o) {
+  	if (this == o) {
+  		return true;
+  	}
+  	
+  	if (o == null || getClass() != o.getClass()) {
+  		return false;
+  	}
+  	
+  	fac_TableBeanBinding_Baja_Recibos_SectoresComercialesPK that = (fac_TableBeanBinding_Baja_Recibos_SectoresComercialesPK) o;
+  	
+  	boolean condition01 = Objects.equals(idProvincia, that.idProvincia);
+  	boolean condition02 = Objects.equals(idDistrito, that.idDistrito);
+  	boolean condition03 = Objects.equals(idSectorComercial, that.idSectorComercial);
+  	
+  	return condition01 && condition02 && condition03;
+  }
+
+  @Override
+  public int hashCode() {
+  	return Objects.hash(idProvincia, idDistrito, idSectorComercial);
+  }
 }

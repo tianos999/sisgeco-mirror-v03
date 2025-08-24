@@ -31,15 +31,13 @@ import pojo.TableBeanBinding_SuministroReciboFacturacionPK;
         @FieldResult(name = "tableBeanBinding_SuministroReciboFacturacionPK.idCorrRecibo",
             column = "id_corr_recibo")})})
 public class TableBeanBinding_SuministroReciboFacturacion implements Serializable {
-  // @Id
+	
   @EmbeddedId
   TableBeanBinding_SuministroReciboFacturacionPK tableBeanBinding_SuministroReciboFacturacionPK;
-  // private Long numInscripcion;
   private String nombreUsuario;
   private String id;// numero de recibo
   private Double importeTotalRecibo;
 
-  // private Long idCorrRecibo;
   public TableBeanBinding_SuministroReciboFacturacion() {}
 
   public Double getImporteTotalRecibo() {

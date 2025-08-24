@@ -34,7 +34,9 @@ import pojo.fac_TableBeanBinding_Baja_Recibos_SectoresComercialesPK;
                 @FieldResult(name = "id.idSectorComercial", column = "id_sector_comercial"),
                 @FieldResult(name = "descripcionSector", column = "descripcion_sector")})})
 public class fac_TableBeanBinding_Baja_Recibos_SectoresComerciales implements Serializable {
+	
   private static final long serialVersionUID = 1L;
+  
   @EmbeddedId
   private fac_TableBeanBinding_Baja_Recibos_SectoresComercialesPK id;
   @Column(name = "descripcion_sector", length = 100)
@@ -57,5 +59,4 @@ public class fac_TableBeanBinding_Baja_Recibos_SectoresComerciales implements Se
   public void setDescripcionSector(String descripcionSector) {
     this.descripcionSector = descripcionSector;
   }
-
 }

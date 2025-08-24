@@ -35,7 +35,9 @@ import pojo.entity.fac_TableBeanBinding_Baja_Recibos_SectoresComerciales;
  * @author test
  */
 public class SQLiteRecibos {
-
+	
+	private static Logger verlog = LoggerFactory.getLogger(SQLiteRecibos.class);
+	
     private Connection conexionBD = null;
     private final int COMMITON = 10;
     private final String tb_recibo_facturacion_ = "CREATE TABLE \"tb_recibo_facturacion\" ( \"id_corr_recfac\"  integer, \"reccol_serie\"  text, \"reccol_codigo\"  text, \"reccol_verificacion\"  text, \"fecha_emision\"  text, \"fecha_vencimiento\"  text, \"monto_pendiente\"  text, \"monto_pendiente_no_imponible\"  text, \"igv_calculado\"  text, \"igv_utilizado\"  text, \"total_pendiente\"  text, \"redondeo\"  text, \"mensaje_basico\"  text DEFAULT '', \"mensaje_aviso\"  text DEFAULT '', \"mensaje_especial\"  text DEFAULT '', \"mensaje_dirigido\"  text DEFAULT '', \"id_tipo_documento_t\"  text, \"id_cliente\"  text, \"nombre_completo_cliente\"  text, \"num_meses_atrasados\"  integer DEFAULT 0, \"volumen_agua\"  integer, \"volumen_desague\"  integer, \"recibo_anterior\"  text, \"saldo_recibos_anteriores\"  numeric, \"direccion_completa\"  text, \"num_inscripcion\"  integer, \"flag\"  boolean DEFAULT 1, PRIMARY KEY (\"id_corr_recfac\" ASC) )     ";
@@ -624,5 +626,4 @@ public class SQLiteRecibos {
         return true;
     }
     
-    private static Logger verlog = LoggerFactory.getLogger(SQLiteRecibos.class);
 }

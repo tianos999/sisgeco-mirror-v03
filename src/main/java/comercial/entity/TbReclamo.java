@@ -103,8 +103,8 @@ public class TbReclamo implements Serializable {
   @Id
   @Basic(optional = false)
   @Column(name = "id_corr_reclamo")
-  @GeneratedValue(strategy = GenerationType.SEQUENCE, generator = "myGeneradorTbReclamo")
-  @SequenceGenerator(name = "myGeneradorTbReclamo", sequenceName = "tb_reclamo_id_corr_reclamo_seq",
+  @GeneratedValue(strategy = GenerationType.SEQUENCE, generator = "myGeneradorTbReclamo02")
+  @SequenceGenerator(name = "myGeneradorTbReclamo02", sequenceName = "tb_reclamo_id_corr_reclamo_seq",
       allocationSize = 1)
   private Long idCorrReclamo;
   @Basic(optional = false)

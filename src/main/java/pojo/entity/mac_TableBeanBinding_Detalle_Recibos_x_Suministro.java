@@ -74,5 +74,4 @@ public class mac_TableBeanBinding_Detalle_Recibos_x_Suministro implements Serial
   public void setPrecio(BigDecimal precio) {
     this.precio = precio;
   }
-
 }

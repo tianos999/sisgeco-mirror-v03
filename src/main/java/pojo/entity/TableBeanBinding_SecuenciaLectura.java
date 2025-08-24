@@ -28,27 +28,11 @@ import pojo.TableBeanBinding_SecuenciaLecturaPK;
         @FieldResult(name = "habilitado", column = "habilitada")})})
 public class TableBeanBinding_SecuenciaLectura implements Serializable {
 
-  // @Id
-  // private Integer numSecLectura;
-  // private long numInscripcion;
-  // private String secuencia;
-  // private String descProvincia;
-  // private String descDistrito;
-
   @EmbeddedId
   TableBeanBinding_SecuenciaLecturaPK pkTableBeanBindingSecuencia_lectura;
   private String codCatastral;
   private boolean habilitado;
-
   public TableBeanBinding_SecuenciaLectura() {}
-
-  // public String getSecuencia() {
-  // return secuencia;
-  // }
-  //
-  // public void setSecuencia(String secuencia) {
-  // this.secuencia = secuencia;
-  // }
 
   public boolean isHabilitado() {
     return habilitado;
@@ -58,21 +42,6 @@ public class TableBeanBinding_SecuenciaLectura implements Serializable {
     this.habilitado = habilitado;
   }
 
-  // public long getNumInscripcion() {
-  // return numInscripcion;
-  // }
-  //
-  // public void setNumInscripcion(long numInscripcion) {
-  // this.numInscripcion = numInscripcion;
-  // }
-  //
-  // public Integer getNumSecLectura() {
-  // return numSecLectura;
-  // }
-  //
-  // public void setNumSecLectura(Integer numSecLectura) {
-  // this.numSecLectura = numSecLectura;
-  // }
   public TableBeanBinding_SecuenciaLecturaPK getPkTableBeanBindingSecuencia_lectura() {
     return pkTableBeanBindingSecuencia_lectura;
   }

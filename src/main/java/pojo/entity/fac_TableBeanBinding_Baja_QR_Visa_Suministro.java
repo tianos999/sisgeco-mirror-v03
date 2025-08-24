@@ -36,6 +36,7 @@ import pojo.fac_TableBeanBinding_Baja_QR_Visa_SuministroPK;
             @FieldResult(name = "qrVisaSuministroPK.idPeriodoMes", column = "v_id_periodo_mes"),
             @FieldResult(name = "imagenQRVIsa", column = "v_imagen_qr")})})
 public class fac_TableBeanBinding_Baja_QR_Visa_Suministro implements Serializable {
+	
   @EmbeddedId
   fac_TableBeanBinding_Baja_QR_Visa_SuministroPK qrVisaSuministroPK;
   private String imagenQRVIsa;

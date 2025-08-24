@@ -40,6 +40,7 @@ import pojo.SuministroParaEnvioReciboPorSMSPK;
             @FieldResult(name = "suministroParaEnvioReciboPorSMSPK.celularCliente",
                 column = "v_celular_cliente")})})
 public class SuministroParaEnvioReciboPorSMS implements Serializable {
+	
   @EmbeddedId
   private SuministroParaEnvioReciboPorSMSPK suministroParaEnvioReciboPorSMSPK;
   private String fechaEmisionRecibo;

@@ -27,7 +27,9 @@ import jakarta.xml.bind.annotation.XmlTransient;
     @NamedQuery(name = "TbBanco.findByDescripcion",
         query = "SELECT t FROM TbBanco t WHERE t.descripcion = :descripcion")})
 public class TbBanco implements Serializable {
+	
   private static final long serialVersionUID = 1L;
+  
   @Id
   @Basic(optional = false)
   @Column(name = "id_banco")

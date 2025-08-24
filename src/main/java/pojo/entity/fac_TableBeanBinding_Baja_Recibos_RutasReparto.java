@@ -33,6 +33,7 @@ import pojo.fac_TableBeanBinding_Baja_Recibos_RutasRepartoPK;
 public class fac_TableBeanBinding_Baja_Recibos_RutasReparto implements Serializable {
 
   private static final long serialVersionUID = 1L;
+  
   @EmbeddedId
   private fac_TableBeanBinding_Baja_Recibos_RutasRepartoPK id;
   @Column(name = "descripcion_ruta", length = 20)

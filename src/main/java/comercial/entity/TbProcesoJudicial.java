@@ -54,8 +54,8 @@ public class TbProcesoJudicial implements Serializable {
   @Basic(optional = false)
   @NotNull
   @Column(name = "se_corr_proceso_judicial")
-  @GeneratedValue(strategy = GenerationType.SEQUENCE, generator = "myGeneradorTbProcesoJudicial")
-  @SequenceGenerator(name = "myGeneradorTbProcesoJudicial",
+  @GeneratedValue(strategy = GenerationType.SEQUENCE, generator = "myGeneradorTbProcesoJudicial01")
+  @SequenceGenerator(name = "myGeneradorTbProcesoJudicial01",
       sequenceName = "tb_proceso_judicial_se_corr_proceso_judicial_seq", allocationSize = 1)
   private Long seCorrProcesoJudicial;
   @Basic(optional = false)

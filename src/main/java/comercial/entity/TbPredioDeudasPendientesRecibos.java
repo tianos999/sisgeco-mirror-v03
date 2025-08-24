@@ -34,8 +34,8 @@ public class TbPredioDeudasPendientesRecibos implements Serializable {
   private static final long serialVersionUID = 1L;
   @Id
   @Basic(optional = false)
-  @GeneratedValue(strategy = GenerationType.SEQUENCE, generator = "myGeneradorTbReclamo")
-  @SequenceGenerator(name = "myGeneradorTbReclamo",
+  @GeneratedValue(strategy = GenerationType.SEQUENCE, generator = "myGeneradorTbReclamo01")
+  @SequenceGenerator(name = "myGeneradorTbReclamo01",
       sequenceName = "tb_predio_deudas_pendientes_rec_id_corr_saneamiento_recibos_seq",
       allocationSize = 1)
   @Column(name = "id_corr_saneamiento_recibos", nullable = false)

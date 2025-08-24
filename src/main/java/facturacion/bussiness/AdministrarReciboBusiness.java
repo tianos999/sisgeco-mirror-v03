@@ -351,13 +351,9 @@ public class AdministrarReciboBusiness implements AdministrarReciboBusinessLocal
     Date fechaGeneracionPrefacturacion = null;
     try {
       s = Sesion.getSesionComercial();
+      
       estadoDistrito = (TbPeriodoEstadoDistrito) s.get(TbPeriodoEstadoDistrito.class,
-          new TbPeriodoEstadoDistritoPK(anio, mes, id_provincia, id_distrito, id_ciclo));// new
-                                                                                         // TbPeriodoEstadoDistrito(anio,
-                                                                                         // mes,
-                                                                                         // id_provincia,
-                                                                                         // id_distrito,
-                                                                                         // id_ciclo);
+          new TbPeriodoEstadoDistritoPK(anio, mes, id_provincia, id_distrito, id_ciclo));
       estadoDistrito.setIdEstadoPrefacturacion(
           Parametro.IdEstadoPreFacturacionPeriodoDistrito_PREFACTURACION_EN_PROCESO.getInt());
       estadoDistrito.setPorcentajeAvanceProceso(Parametro.PorcentajeAvanceProceso_INICIAL.getInt());
@@ -373,13 +369,9 @@ public class AdministrarReciboBusiness implements AdministrarReciboBusinessLocal
       cad = administrarReciboDAOLocal.generarPreFacturacion(dataSourceProceso, anio, mes,
           id_provincia, id_distrito, id_ciclo);
       s = Sesion.getSesionComercial();
+      
       estadoDistrito = (TbPeriodoEstadoDistrito) s.get(TbPeriodoEstadoDistrito.class,
-          new TbPeriodoEstadoDistritoPK(anio, mes, id_provincia, id_distrito, id_ciclo));// new
-                                                                                         // TbPeriodoEstadoDistrito(anio,
-                                                                                         // mes,
-                                                                                         // id_provincia,
-                                                                                         // id_distrito,
-                                                                                         // id_ciclo);
+          new TbPeriodoEstadoDistritoPK(anio, mes, id_provincia, id_distrito, id_ciclo));
       estadoDistrito.setIdEstadoPrefacturacion(
           Parametro.IdEstadoPreFacturacionPeriodoDistrito_PREFACTURACION_TERMINADA.getInt());
       estadoDistrito.setPorcentajeAvanceProceso(Parametro.PorcentajeAvanceProceso_FINAL.getInt());
@@ -423,12 +415,7 @@ public class AdministrarReciboBusiness implements AdministrarReciboBusinessLocal
     try {
       s = Sesion.getSesionComercial();
       estadoDistrito = (TbPeriodoEstadoDistrito) s.get(TbPeriodoEstadoDistrito.class,
-          new TbPeriodoEstadoDistritoPK(anio, mes, id_provincia, id_distrito, id_ciclo));// new
-                                                                                         // TbPeriodoEstadoDistrito(anio,
-                                                                                         // mes,
-                                                                                         // id_provincia,
-                                                                                         // id_distrito,
-                                                                                         // id_ciclo);
+          new TbPeriodoEstadoDistritoPK(anio, mes, id_provincia, id_distrito, id_ciclo));
       estadoDistrito.setIdEstadoFacturacion(
           Parametro.IdEstadoFacturacionPeriodoDistrito_FACTURACION_EN_PROCESO.getInt());
       estadoDistrito.setPorcentajeAvanceProceso(Parametro.PorcentajeAvanceProceso_INICIAL.getInt());
@@ -442,12 +429,7 @@ public class AdministrarReciboBusiness implements AdministrarReciboBusinessLocal
           usuario_responsable);
       s = Sesion.getSesionComercial();
       estadoDistrito = (TbPeriodoEstadoDistrito) s.get(TbPeriodoEstadoDistrito.class,
-          new TbPeriodoEstadoDistritoPK(anio, mes, id_provincia, id_distrito, id_ciclo));// new
-                                                                                         // TbPeriodoEstadoDistrito(anio,
-                                                                                         // mes,
-                                                                                         // id_provincia,
-                                                                                         // id_distrito,
-                                                                                         // id_ciclo);
+          new TbPeriodoEstadoDistritoPK(anio, mes, id_provincia, id_distrito, id_ciclo));
       estadoDistrito.setIdEstadoFacturacion(
           Parametro.IdEstadoFacturacionPeriodoDistrito_FACTURACION_TERMINADA.getInt());
       estadoDistrito.setPorcentajeAvanceProceso(Parametro.PorcentajeAvanceProceso_FINAL.getInt());
@@ -494,12 +476,7 @@ public class AdministrarReciboBusiness implements AdministrarReciboBusinessLocal
     try {
       s = Sesion.getSesionComercial();
       estadoDistrito = (TbPeriodoEstadoDistrito) s.get(TbPeriodoEstadoDistrito.class,
-          new TbPeriodoEstadoDistritoPK(anio, mes, id_provincia, id_distrito, id_ciclo));// new
-                                                                                         // TbPeriodoEstadoDistrito(anio,
-                                                                                         // mes,
-                                                                                         // id_provincia,
-                                                                                         // id_distrito,
-                                                                                         // id_ciclo);
+          new TbPeriodoEstadoDistritoPK(anio, mes, id_provincia, id_distrito, id_ciclo));
       estadoDistrito.setIdEstadoPrefacturacion(
           Parametro.IdEstadoPreFacturacionPeriodoDistrito_PREFACTURACION_TERMINADA.getInt());
       estadoDistrito.setIdEstadoFacturacion(
@@ -520,12 +497,7 @@ public class AdministrarReciboBusiness implements AdministrarReciboBusinessLocal
           usuario_responsable);
       s = Sesion.getSesionComercial();
       estadoDistrito = (TbPeriodoEstadoDistrito) s.get(TbPeriodoEstadoDistrito.class,
-          new TbPeriodoEstadoDistritoPK(anio, mes, id_provincia, id_distrito, id_ciclo));// new
-                                                                                         // TbPeriodoEstadoDistrito(anio,
-                                                                                         // mes,
-                                                                                         // id_provincia,
-                                                                                         // id_distrito,
-                                                                                         // id_ciclo);
+          new TbPeriodoEstadoDistritoPK(anio, mes, id_provincia, id_distrito, id_ciclo));
       estadoDistrito.setIdEstadoFacturacion(
           Parametro.IdEstadoFacturacionPeriodoDistrito_FACTURACION_TERMINADA.getInt());
       if (estadoDistrito.getFechaGeneracionPrefacturacion() == null) {
@@ -679,12 +651,7 @@ public class AdministrarReciboBusiness implements AdministrarReciboBusinessLocal
           id_provincia, id_distrito, id_ciclo);
       s = Sesion.getSesionComercial();
       estadoDistrito = (TbPeriodoEstadoDistrito) s.get(TbPeriodoEstadoDistrito.class,
-          new TbPeriodoEstadoDistritoPK(anio, mes, id_provincia, id_distrito, id_ciclo));// new
-                                                                                         // TbPeriodoEstadoDistrito(anio,
-                                                                                         // mes,
-                                                                                         // id_provincia,
-                                                                                         // id_distrito,
-                                                                                         // id_ciclo);
+          new TbPeriodoEstadoDistritoPK(anio, mes, id_provincia, id_distrito, id_ciclo));
       estadoDistrito.setIdEstadoPrefacturacion(1);
       estadoDistrito.setPorcentajeAvanceProceso(0);
       TbHistoricoFacturacionTemporales facturacionTemporales = (TbHistoricoFacturacionTemporales) s
@@ -770,12 +737,11 @@ public class AdministrarReciboBusiness implements AdministrarReciboBusinessLocal
       int id_provincia = suministro.getIdProvincia();
       int id_distrito = suministro.getIdDistrito();
       int id_ciclo = suministro.getTbCiclo().getTbCicloPK().getIdCiclo();
-      // s.close();
+      
+      // Se agrego campo numSolicitud para emision de notas por Volumen
       mensaje = administrarReciboDAOLocal.generar_nota_recibo_refacturado_by_volumen(s,
           num_inscripcion, anio, mes, id_provincia, id_distrito, id_ciclo, consumo_agua,
-          consumo_desague, consumo_area, codUsuario, numSolicitud);// Se agrego campo numSolicitud
-                                                                   // para emision de notas por
-                                                                   // Volumen
+          consumo_desague, consumo_area, codUsuario, numSolicitud);
       TbNota tbNota = (TbNota) s.get(TbNota.class, Long.parseLong(mensaje));
       Date now = Calendar.getInstance().getTime();
       administrarReciboDAOLocal.registrarComportamientoComercialEmitirNota(s, tbNota,
@@ -1019,7 +985,7 @@ public class AdministrarReciboBusiness implements AdministrarReciboBusinessLocal
                 id_distrito, id_ciclo, idSector);
         verlog.info("Total QR VISA Suministro = " + listaQRVisaSuministro.size());
         sqlr.guardarCodigoQRVisauministro(listaQRVisaSuministro);
-        /////////////////////////////////////////////////////////////////
+        
         verlog.info("Generando Ruteador...");
         sqlr.generarRuteador();
         verlog.info("FIN: " + sdf.format(new Date()));
@@ -3044,6 +3010,7 @@ public class AdministrarReciboBusiness implements AdministrarReciboBusinessLocal
                     tbSolicitudAplicacionMesesRefacturar
                         .getIdCorrSolicitudAplicacionMesesRefacturar());
               } else if (tbSolicitudAplicacionMesesRefacturar.getVolumen() >= 0) {
+            	// Se agrego campo numSolicitud para emision de notas por Volumen
                 mensaje = administrarReciboDAOLocal.generar_nota_recibo_refacturado_by_volumen(s,
                     suministro.getNumInscripcion(), tbReciboFacturacion.getAnioFacturacion(),
                     tbReciboFacturacion.getMesFacturacion(), id_provincia, id_distrito, id_ciclo,
@@ -3051,23 +3018,15 @@ public class AdministrarReciboBusiness implements AdministrarReciboBusinessLocal
                         : tbSolicitudAplicacionMesesRefacturar.getVolumen(),
                     tbReciboFacturacion.getVolumenDesague() == 0 ? 0
                         : tbSolicitudAplicacionMesesRefacturar.getVolumen(),
-                    BigDecimal.ZERO, servicioUsuario.getDniUsuario(), Long.valueOf(0));// Se agrego
-                                                                                       // campo
-                                                                                       // numSolicitud
-                                                                                       // para
-                                                                                       // emision de
-                                                                                       // notas por
-                                                                                       // Volumen
+                    BigDecimal.ZERO, servicioUsuario.getDniUsuario(), Long.valueOf(0));
               } else
                 mensaje = administrarReciboDAOLocal.generar_nota_recibo_refacturado_by_monto(s,
                     tipoTablaConsultar,
                     tbSolicitudAplicacionMesesRefacturar.getIdTipoDocumentoPago(),
                     tbReciboFacturacion.getIdCorrRecfac(), servicioUsuario.getDniUsuario(),
                     tbSolicitudAplicacionMesesRefacturar
-                        .getIdCorrSolicitudAplicacionMesesRefacturar());// pagarNotaReciboFacturacionPagoCero(tbReciboFacturacion,
-                                                                        // s); SIGNIFICA QUE LA
-                                                                        // FACTURA SE VA A REBAJAR
-                                                                        // EN SU TOTALIDAD
+                        .getIdCorrSolicitudAplicacionMesesRefacturar());
+                 // pagarNotaReciboFacturacionPagoCero(tbReciboFacturacion, s); SIGNIFICA QUE LA FACTURA SE VA A REBAJAR EN SU TOTALIDAD
 
               if (mensaje.contains("EXITO")
                   && Short.valueOf(Parametro.IdTipoNotaGeneradaT_CREDITO.getVal())
@@ -3213,23 +3172,16 @@ public class AdministrarReciboBusiness implements AdministrarReciboBusinessLocal
                         : tbQuejaResolucionSunassMesesRefacturar.getVolumen(),
                     tbReciboFacturacion.getVolumenDesague() == 0 ? 0
                         : tbQuejaResolucionSunassMesesRefacturar.getVolumen(),
-                    BigDecimal.ZERO, servicioUsuario.getDniUsuario(), Long.valueOf(0));// Se agrego
-                                                                                       // campo
-                                                                                       // numSolicitud
-                                                                                       // para
-                                                                                       // emision de
-                                                                                       // notas por
-                                                                                       // Volumen
+                    BigDecimal.ZERO, servicioUsuario.getDniUsuario(), Long.valueOf(0));
+                	// Se agrego campo numSolicitud para emision de notas por Volumen
               } else
                 mensaje = administrarReciboDAOLocal.generar_nota_recibo_refacturado_by_monto(s,
                     tipoTablaConsultar,
                     tbQuejaResolucionSunassMesesRefacturar.getIdTipoDocumentoPago(),
                     tbReciboFacturacion.getIdCorrRecfac(), servicioUsuario.getDniUsuario(),
                     tbQuejaResolucionSunassMesesRefacturar
-                        .getIdCorrQuejaResolucionSunassMesesRefacturar());// pagarNotaReciboFacturacionPagoCero(tbReciboFacturacion,
-                                                                          // s); SIGNIFICA QUE LA
-                                                                          // FACTURA SE VA A REBAJAR
-                                                                          // EN SU TOTALIDAD
+                        .getIdCorrQuejaResolucionSunassMesesRefacturar());
+          		// pagarNotaReciboFacturacionPagoCero(tbReciboFacturacion, s); SIGNIFICA QUE LA FACTURA SE VA A REBAJAR EN SU TOTALIDAD
 
               if (mensaje.contains("EXITO")
                   && Short.valueOf(Parametro.IdTipoNotaGeneradaT_CREDITO.getVal())
