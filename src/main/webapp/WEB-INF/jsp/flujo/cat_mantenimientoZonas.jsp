@@ -18,6 +18,8 @@
                     <td><button type="button" id="btnMostrarAdminZonasCatastro" name="btnMostrarAdminZonasCatastro" >BUSCAR</button>
                         <input type="hidden" name="id_flujo_AdminZonasCatastro" id="id_flujo_AdminZonasCatastro" value="${flowExecutionUrl}" /> 
                     </td>
+                    <td><button type="button" id="btnImportarAdminZonasCatastro" name="btnImportarAdminZonasCatastro" >IMPORTAR</button> 
+                    </td>
                 </tr>
             </table>
             <hr /><div id="mensaAdminZonasCatastro" class="mensaje "><span class="lbinfo">INGRESE PROVINCIA Y DISTRITO</span></div><hr />

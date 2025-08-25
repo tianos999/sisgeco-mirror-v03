@@ -5,9 +5,12 @@ import config.hibernate.HibernateConfig;
 import config.security.SecurityConfig;
 import jakarta.servlet.DispatcherType;
 import jakarta.servlet.FilterRegistration;
+import jakarta.servlet.MultipartConfigElement;
 import jakarta.servlet.ServletContext;
 import jakarta.servlet.ServletRegistration;
 import jakarta.servlet.SessionCookieConfig;
+
+import org.springframework.context.annotation.Bean;
 import org.springframework.security.web.session.HttpSessionEventPublisher;
 import org.springframework.web.WebApplicationInitializer;
 import org.springframework.web.context.ContextLoaderListener;
@@ -15,6 +18,8 @@ import org.springframework.web.context.support.AnnotationConfigWebApplicationCon
 import org.springframework.web.servlet.DispatcherServlet;
 import org.springframework.web.filter.CharacterEncodingFilter;
 import org.springframework.web.filter.DelegatingFilterProxy;
+import org.springframework.web.multipart.support.StandardServletMultipartResolver;
+
 import seguridad.servicios.MySessionListener;
 import seguridad.servicios.MyServletContextListener;
 import filtros.FiltroNavegador;
@@ -22,6 +27,7 @@ import filtros.FiltroNavegador;
 import java.util.EnumSet;
 
 public class WebAppInitializer implements WebApplicationInitializer {
+
 	
 	@Override
 	public void onStartup(ServletContext servletContext) {
@@ -95,7 +101,13 @@ public class WebAppInitializer implements WebApplicationInitializer {
 		);
 		dispatcher.setLoadOnStartup(2);
 		dispatcher.addMapping("/");
-		
+		dispatcher.setMultipartConfig(new MultipartConfigElement(
+			    null, // location (null usa temp dir por defecto)
+			    5242880, // max file size: 5MB
+			    20971520, // max request size: 20MB
+			    0 // file size threshold
+			));
+
 		/*
 		ServletRegistration.Dynamic dwr = servletContext.addServlet("dwr-invoker", "org.directwebremoting.servlet.DwrServlet");
 		dwr.setInitParameter("debug", "true");

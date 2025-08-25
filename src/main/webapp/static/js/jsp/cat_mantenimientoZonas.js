@@ -2,7 +2,16 @@
  * @autor pk
  */
 function inicializar_cat_mantenimientoZonas( listaProvinciasForZonas, usuarioProvincia, usuarioDistrito,usuarioZonal){
-    $("#btnNuevoAdminZonasCatastro").button();
+    //
+	//---------------------
+	$("#btnImportarAdminZonasCatastro").button();
+	estilizaBoton("#btnImportarAdminZonasCatastro", BTN.NUEVO);
+	$("#btnImportarAdminZonasCatastro").click(function (){
+		importarZonas();
+	});
+	
+	//---------------------------
+	$("#btnNuevoAdminZonasCatastro").button();
     $("#btnMostrarAdminZonasCatastro").button();
     estilizaBoton("#btnMostrarAdminZonasCatastro", BTN.BUSCAR);
     estilizaBoton("#btnNuevoAdminZonasCatastro", BTN.NUEVO);
@@ -46,6 +55,16 @@ function inicializar_cat_mantenimientoZonas( listaProvinciasForZonas, usuarioPro
         nuevaZonaByProvinciaDistrito();
     });
 }
+
+function importarZonas(){
+    var data= new Object();
+	data.numZonaSend = '';
+	data.idTipoZonaSend = '';
+	data.descripcionZonaSend = '';
+    cargaDinamicoComercial($("#id_flujo_AdminZonasCatastro").val(),"accionAdministrarZonasCatastroImportar","#adminZonasCatastro",data);
+}
+
+
 function after_ready_cat_mantenimientoZonas(idPreProvincia,descPreProvincia,idPreDistrito,descPreDistrito){
     $("#btnNuevoAdminZonasCatastro").hide();
     //$("#txtIdProvinciaAdminZonasCatastro").focus();
@@ -263,7 +282,7 @@ function cargarTablaZonasByProvinciaDistrito(otherTabla){
 }
 function mostrarDetalleZonaSeleccionada(numZonaAux){
     var listaZonas = $("#listZonasProviDistrito").getGridParam('data');
-    var sumiDepe;// = jQuery("#listZonasProviDistrito").getRowData(fila);// la funcion getRowData se ve afectada cuando se filtra por busqueda.
+    var sumiDepe;// = jQuery("#listZonasProviDistrito").getRowData(fila);// la funci�n getRowData se ve afectada cuando se filtra por b�squeda.
     for(var i=0;i<=listaZonas.length;i++){
         if(numZonaAux === listaZonas[i].numZonaAux){
             sumiDepe= listaZonas[i];

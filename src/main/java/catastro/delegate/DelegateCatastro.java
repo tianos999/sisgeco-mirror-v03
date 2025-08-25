@@ -1017,6 +1017,11 @@ public class DelegateCatastro {
   public void actualizarTbVia(TbVia tbVia) throws Exception {
     facadeAdministrarTablasLocal.actualizarTbVia(tbVia);
   }
+  
+  public boolean existeTbZona(TbZona tbZona){
+	  boolean result = facadeAdministrarTablasLocal.existeTbZona(tbZona);
+	  return result;
+  }
 
   public void guardarTbZona(TbZona tbZona) throws Exception {
     facadeAdministrarTablasLocal.guardarTbZona(tbZona);

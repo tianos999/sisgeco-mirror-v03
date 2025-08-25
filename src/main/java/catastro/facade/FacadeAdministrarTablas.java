@@ -49,6 +49,12 @@ public class FacadeAdministrarTablas implements FacadeAdministrarTablasLocal {
 		this.businessAdministrarTablasLocal = businessAdministrarTablasLocal;
 	}
 
+	@Override
+	public boolean existeTbZona(TbZona tbZona) {
+		boolean result = businessAdministrarTablasLocal.existeTbZona(tbZona);	  
+		return result;
+	}
+	
   @Override
   public Boolean registrarCliente(TbCliente tbCliente, TbClienteDireccion tbClienteDireccion,
       TbSuministro tbSuministro) throws exceptions.ExceptionAdministrarCliente, Exception {

@@ -2898,7 +2898,9 @@
 	<view-state id="rutaRepartoSuministro" view="cat_rutaRepartoSuministros.jsp">
 		<transition on="*" to="cerrarSesion"/>
 	</view-state>
-	
+	<view-state id="administrarZonasCatastroImportar" view="cat_mantenimientoZonasCatastroImportar.jsp">
+		
+	</view-state>
 	<view-state id="consultarConsumos" view="med_Consulta_Consumos.jsp">
 		<on-entry>
 			<evaluate expression="myDelegateMedicion.isAbiertoPeriodoActual()" result="viewScope.isAbiertoPeriodoActual"/>
@@ -4083,6 +4085,7 @@
 			<evaluate expression="sesCommonResource.toJSON(myUtiles_Convert_Entidad_TO.convierteProvinciasATO(viewScope.listaProvincias))" result="viewScope.listaProvinciasForZonas"/>
 		</on-entry>
 		<transition on="accionAdministrarZonasCatastroDetalle" to="administrarZonasCatastroDetalle"/>
+		<transition on="accionAdministrarZonasCatastroImportar" to="administrarZonasCatastroImportar"/>
 	</view-state>
 	
 	<view-state id="administrarZonasCatastroDetalle" view="cat_mantenimientoZonasCatastroDetalle.jsp">

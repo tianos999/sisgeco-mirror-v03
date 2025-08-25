@@ -38,6 +38,8 @@ import to.TO_Consulta;
  * @author pablojesus
  */
 public interface AdministrarTablasDAOLocal {
+	
+	public boolean existeTbZona(Session s, TbZona tbZona);
 
     public String guardarCliente(Session sesion, TbCliente tbCliente, TbClienteDireccion tbClienteDireccion, TbSuministro tbSuministro) throws Exception;
 

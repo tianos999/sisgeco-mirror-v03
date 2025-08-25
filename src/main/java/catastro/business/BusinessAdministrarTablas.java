@@ -999,6 +999,18 @@ public class BusinessAdministrarTablas implements BusinessAdministrarTablasLocal
       Sesion.cerrarSession(s);
     }
   }
+  
+  @Override
+  public boolean existeTbZona(TbZona tbZona){
+	    Session s = null;
+	    try {
+	      s = Sesion.getSesionComercial();
+	      boolean resultado = administrarTablasDAOLocal.existeTbZona(s, tbZona);
+	      return resultado;
+	    } finally {
+	      Sesion.cerrarSession(s);
+	    }
+}
 
   @Override
   public void guardarRutaReparto(TbRutaReparto tbRutaReparto) throws Exception {

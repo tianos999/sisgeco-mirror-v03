@@ -39,6 +39,8 @@ import to.TO_SectorServicio;
  * @author pablojesus
  */
 public interface BusinessAdministrarTablasLocal {
+	
+	public boolean existeTbZona(TbZona tbZona);
 
     public Boolean registrarCliente(TbCliente tbCliente, TbClienteDireccion tbClienteDireccion, TbSuministro tbSuministro) throws exceptions.ExceptionAdministrarCliente, Exception;
 

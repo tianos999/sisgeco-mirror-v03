@@ -5,6 +5,8 @@ import java.util.List;
 import org.hibernate.Session;
 
 public interface TbZonaFacadeLocal {
+	
+	public boolean findExiste(Session s, Object id);
 
     public void create(Session s, TbZona tbZona) throws Exception;
 

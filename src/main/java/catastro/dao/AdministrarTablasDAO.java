@@ -752,6 +752,12 @@ public class AdministrarTablasDAO implements AdministrarTablasDAOLocal {
       int id_distrito) throws RuntimeException {
     return tbSectorAguaFacadeLocal.buscarSectorAgua(session, id_provincia, id_distrito);
   }
+  
+  @Override
+  public boolean existeTbZona(Session s, TbZona tbZona) {
+	  boolean resultado = tbZonaFacadeLocal.findExiste(s, tbZona);
+	  return resultado;
+  }
 
   @Override
   public TbSectorDesague buscarSectorDesague(Session session, int id_provincia, int id_distrito,

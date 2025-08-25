@@ -1,6 +1,7 @@
 package controlador;
 
 import catastro.delegate.DelegateCatastro;
+import catastro.excel.ZonaMapper;
 import catastro.recurso.Carta;
 import catastro.recurso.ObjetoListaAfectados;
 import catastro.recurso.ObjetoRSMP;
@@ -101,6 +102,7 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import java.io.File;
 import java.io.FileInputStream;
+import java.io.InputStream;
 import java.math.BigDecimal;
 import java.math.BigInteger;
 import java.sql.SQLException;
@@ -109,6 +111,7 @@ import java.util.ArrayList;
 import java.util.Calendar;
 import java.util.Date;
 import java.util.HashMap;
+import java.util.LinkedList;
 import java.util.List;
 import java.util.Map;
 import mac.delegate.DelegateMAC;
@@ -129,19 +132,29 @@ import net.sf.json.JSONObject;
 import net.sf.json.JSONSerializer;
 import net.sf.json.JsonConfig;
 import net.sf.json.processors.DefaultDefaultValueProcessor;
+
+import org.apache.poi.ss.usermodel.DataFormatter;
+import org.apache.poi.ss.usermodel.Row;
+import org.apache.poi.ss.usermodel.Sheet;
+import org.apache.poi.ss.usermodel.Workbook;
 import org.hibernate.HibernateException;
 import org.hibernate.exception.ConstraintViolationException;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Lazy;
+import org.springframework.security.core.Authentication;
+import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.ModelMap;
 import org.springframework.web.bind.ServletRequestBindingException;
 import org.springframework.web.bind.ServletRequestUtils;
+import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.ResponseBody;
+import org.springframework.web.multipart.MultipartFile;
+
 import pojo.entity.BeanSectoresComerciales;
 import pojo.entity.ConexionesAgua;
 import pojo.DataSuministroFactibilidad;
@@ -210,6 +223,8 @@ import to.TO_SuministroSubsidiado;
 import to.TO_TableBeanBinding_Cliente_UnidadUso;
 import to.TO_TableBeanBinding_FactibilidadOficioRpta;
 import to.TO_UnidadUso;
+import org.apache.poi.xssf.usermodel.XSSFWorkbook;
+
 
 /**
  *
@@ -337,6 +352,76 @@ public class ControladorCatastro {
     public void setDelegateRecaudacion(@Lazy DelegateRecaudacion delegateRecaudacion) {
         this.delegateRecaudacion = delegateRecaudacion;
     }
+    
+    
+    @PostMapping(value = "/uploadAjax.htm", produces = "application/json")
+	@ResponseBody
+	public Map<String, Object> subirExcelAjax(
+	        @RequestParam("archivoSubirFicheroProgramaCortesManual") MultipartFile archivo,
+	        @RequestParam(value = "casoCierre", required = false) String casoCierre,
+	        @RequestParam(value = "otroCaso", required = false) String otroCaso
+	) {
+	    Map<String, Object> response = new HashMap<>();
+
+	    if (archivo.isEmpty()) {
+	        response.put("exito", false);
+	        response.put("mensaje", "Debe seleccionar un archivo.");
+	        return response;
+	    }
+
+	    try  {
+	        InputStream inputStream = archivo.getInputStream();
+	        Workbook workbook = new XSSFWorkbook(inputStream);
+	        Sheet sheet = workbook.getSheetAt(0);
+	        List<TbZona> listaTbZonas = new LinkedList<TbZona>();
+	        DataFormatter formatter = new DataFormatter();
+	        ZonaMapper zona = new ZonaMapper();
+	        TbZona tbzona = new TbZona();
+	        for (Row fila : sheet) {
+	            tbzona = zona.convert(fila);
+	            
+	            //delegateCatastro.obtenerProvincia(nombreProvincia);
+	            listaTbZonas.add(tbzona);	        
+	        }
+	        //TbZonaFacade tbZonaFacade = new TbZonaFacade();
+	        Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
+	        String username = authentication.getName(); 
+	        int elementos = 0;
+	        for (TbZona tbZona : listaTbZonas) {
+	        	tbZona.setIdUsuarioRegistro(username);	     
+	        	tbZona.setFechaRegistro(new Date());
+	        	//tbZonaFacade.create(tbZona);
+	        	TbDistrito tbDistrito = tbZona.getTbDistrito();
+	        	TbDistritoPK tbDistritoPK = tbDistrito.getTbDistritoPK();
+	        	if(delegateCatastro.existeTbZona(tbZona)) {
+	        		continue;
+	        	}
+	        	if(tbDistritoPK.getIdDistrito() > 0) {
+	        		delegateCatastro.guardarTbZona(tbZona);	
+	        		elementos++;
+	        	}
+	        }
+	        if(elementos > 0) {
+	        	response.put("exito", true);	
+	        	response.put("mensaje", "Archivo subido correctamente.");
+	        }else {
+	        	response.put("exito", false);
+	        	response.put("mensaje", "Los elementos del archivo ya existen.");
+	        }
+	        
+	        
+	        response.put("datosExcel", listaTbZonas);
+	        response.put("casoCierre", casoCierre);
+	        response.put("otroCaso", otroCaso);
+	        
+	    } catch (Exception e) {
+	        e.printStackTrace();
+	        response.put("exito", false);
+	        response.put("mensaje", "Error procesando el archivo: " + e.getMessage());
+	    }
+
+	    return response;
+	}
 
     @RequestMapping(value = "buscarClientes.htm")
     public @ResponseBody

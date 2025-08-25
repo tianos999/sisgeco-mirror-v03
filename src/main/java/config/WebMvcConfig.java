@@ -7,6 +7,7 @@ import org.springframework.context.annotation.ComponentScan;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.context.annotation.EnableAspectJAutoProxy;
 import org.springframework.scheduling.annotation.EnableAsync;
+import org.springframework.web.multipart.support.StandardServletMultipartResolver;
 import org.springframework.web.servlet.config.annotation.EnableWebMvc;
 import org.springframework.web.servlet.config.annotation.ResourceHandlerRegistry;
 import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
@@ -67,6 +68,11 @@ import org.thymeleaf.templateresolver.ClassLoaderTemplateResolver;
 @EnableAspectJAutoProxy
 public class WebMvcConfig implements WebMvcConfigurer {
 	
+	@Bean
+	public StandardServletMultipartResolver multipartResolver() {
+	    return new StandardServletMultipartResolver();
+	}
+
 	@Bean
 	public ContextoAplicacionAware miContextoAplicacionAware() {
 		return new ContextoAplicacionAware();

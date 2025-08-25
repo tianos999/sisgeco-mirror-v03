@@ -148,6 +148,7 @@
         <security:authorize access="hasAuthority('PERFIL_CAT_MANTZONA')"> 
             <script src="resources/js/jsp/cat_mantenimientoZonas.js?1.0.9" type="text/javascript"></script>
             <script src="resources/js/jsp/cat_mantenimientoZonasCatastroDetalle.js?1.0.9" type="text/javascript"></script>
+            <script src="resources/js/jsp/cat_mantenimientoZonasCatastroImportar.js" type="text/javascript"></script>
         </security:authorize>
         <security:authorize access="hasAuthority('PERFIL_CAT_MANTVIA')"> 
             <script src="resources/js/jsp/cat_mantenimientoVias.js?1.0.9" type="text/javascript"></script>
