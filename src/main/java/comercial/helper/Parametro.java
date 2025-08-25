@@ -151,9 +151,6 @@ public enum Parametro implements Serializable {
     SERVICIO_LevantamientoConexionDeAgua15mm25mm_VMA("10700", "LEVANTAMIENTO DE LA CONEXIÓN DE AGUA 15 MM A 25 MM - VMA"),
     SERVICIO_LevantamientoConexionDeAgua50mm100mm_VMA("10701", "LEVANTAMIENTO DE LA CONEXIÓN DE AGUA 50MM A 100 MM - VMA"),
     SERVICIO_LevantamientoConexionDeAlcantarillado_VMA("10699", "LEVANTAMIENTO DE LA CONEXIÓN DE ALCANTARILLADO - VMA"),
-    //    SERVICIO_RecuperoConsumoEnPresupuesto("10166", "RECUPERO POR CONSUMO EN PRESUPUESTO"),
-    //    SERVICIO_RecuperoConsumoEnPresupuestoAgua("10167", "RECUPERO POR CONSUMO EN PRESUPUESTO DE AGUA"),
-    //    SERVICIO_RecuperoConsumoEnPresupuestoDesague("10168", "RECUPERO POR CONSUMO EN PRESUPUESTO DE ALCANTARILLADO"),
     SERVICIO_CosumoAguaNoFacturado("84", "CONSUMO AGUA NO FACTURADO"),
     SERVICIO_RegulaInternaMedicion("41", "REGULARIZACIÓN INTERNA EN PROCESO DE MEDICIÓN"),
     SERVICIO_RegulaInternaCatastro("42", "REGULARIZACIÓN INTERNA EN PROCESO DE CATASTRO"),
@@ -476,7 +473,6 @@ public enum Parametro implements Serializable {
     IdTipoFinalizacionReclamoT_NEGOCIACION_RECONSIDERACION_INFUNDADA_CLIENTE_ACUERDO("11", "NEGOCIACION DE RECONSIDERACION INFUNDADA CON CLIENTE DE ACUERDO"),
     IdTipoFinalizacionReclamoT_REFACTURACION_QUEJA("12", "REFACTURACION POR QUEJA"),
     IdTipoFinalizacionReclamoT_RESOLUCION_SUNASS_NO_FUNDADO_POR_QUEJA("13", "RESOLUCION SUNASS POR QUEJA NO FUNDADO"),
-    //IdTipoFinalizacionReclamo_ANULADO("7", "ANULADO"),
     /*
      * TIPO DE FINALIZACION DE RECLAMO
      */
@@ -1155,8 +1151,6 @@ public enum Parametro implements Serializable {
      */
     opcCorrNumOficio_ZONAL("1", "OPCION PARA OBTENER CORRELATIVO DE OFICIOS"),
     opcCorrNumCarta_ZONAL("2", "OPCION PARA OBTENER CORRELATIVO DE CARTAS"),
-    //    servicioSolicitud_AGUA("127", "SERVICIO DE AGUA"),
-    //    servicioSolicitud_DESAGUE("307", "SERVICIO DE DESAGUE"),
     codigoVerificacionReciboColateral("01", "CODIGO DE VERIFICACION RECIBO COLATERAL"),
     IdTipoFrecuenciaServicioT__DIARIO("01", "DIARIO"),
     IdTipoFrecuenciaServicioT__INTERDIARIO("02", "INTERDIARIO"),
@@ -1343,7 +1337,6 @@ public enum Parametro implements Serializable {
     idDiametroRedAgua_TRES_PULGADAS("2", "3"),
     idDiametroRedAgua_CUATRO_PULGADAS("3", "4"),
     idDiametroRedAgua_SEIS_PULGADAS("4", "6"),
-    //idDiametroRedAgua_DIEZ_PULGADAS("5", "10"),//No existe Servicios.
     /*
      * DIAMETRO CONEXION DESAGUE
      */
@@ -1380,7 +1373,6 @@ public enum Parametro implements Serializable {
     idUnidadMedida_HORA("6", "HORA", "H"),
     idUnidadMedida_NA("7", "NA", "Na"),
     idUnidadMedida_HECTAREAS("8", "HECTAREAS", "Ha"),
-    //
 
     idTipoRed_AGUA("1", "RED MATRIZ AGUA"),
     idTipoRed_DESAGUE("2", "RED MATRIZ DESAGÚE"),

@@ -1,14 +1,16 @@
 package servicio;
 
+import java.util.ArrayList;
+
 import org.apache.commons.lang3.StringUtils;
 import org.springframework.stereotype.Service;
 import org.springframework.webflow.core.collection.LocalAttributeMap;
-
+import net.sf.json.JSONArray;
 import comercial.entity.TbServicio;
 import net.sf.json.JSONSerializer;
 
 @Service
-public class CommonResource {
+public class SesCommonResource {
 
 	public String getIdClaseActividadT(LocalAttributeMap<?> flowScope) {
 		
@@ -56,13 +58,16 @@ public class CommonResource {
 		return out;
 	}
 	
-	public String toJSON(Object objeto) {
+	public String toJSON(Object items) {
 		String out = "";
+		boolean condition01 = items instanceof JSONArray;
+		boolean condition02 = items instanceof ArrayList;
 		
-		if (objeto != null) {
-			out = JSONSerializer.toJSON(objeto).toString();
+		if (items != null && (condition01 || condition02)) {
+			out = JSONSerializer.toJSON(items).toString();
 		}
 		
 		return out;
 	}
+	
 }

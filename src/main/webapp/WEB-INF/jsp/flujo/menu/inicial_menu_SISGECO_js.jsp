@@ -9,6 +9,7 @@
 
 <!DOCTYPE html>
 <security:authorize access="hasAuthority('PERFIL_SISGECO')">
+	
 	<security:authorize access="hasAnyAuthority('PERFIL_CM_AC_CON','PERFIL_MAC')">
 		<!-- JQPLOT -->
 		<link rel="stylesheet" type="text/css" href="resources/css/jqchart/jquery.jqplot.min.css?1.0.9" />
@@ -19,7 +20,7 @@
 		<script language="javascript" type="text/javascript" src="resources/js/jqchart/jqplot.canvasAxisTickRenderer.min.js?1.0.9" type="text/javascript"></script>
 		<script language="javascript" type="text/javascript" src="resources/js/jqchart/jqplot.pointLabels.min.js?1.0.9" type="text/javascript"></script>
 		<script language="javascript" type="text/javascript" src="resources/js/jqchart/jqplot.dateAxisRenderer.min.js?1.0.9" type="text/javascript"></script>
-		<script language="javascript" type="text/javascript" src="resources/js/jqchart/jqplot.canvasAxisLabelRenderer.min.js?1.0.9" type="text/javascript"></script>                    
+		<script language="javascript" type="text/javascript" src="resources/js/jqchart/jqplot.canvasAxisLabelRenderer.min.js?1.0.9" type="text/javascript"></script>
 	</security:authorize>
 	
 	<!-- MODULOS -->
@@ -150,13 +151,13 @@
 	
 	<security:authorize access="hasAnyAuthority('PERFIL_COB_INGSOLSERPAR', 'PERFIL_FAC_INGSOLSERPAR','PERFIL_CAT_INGSOLSERPAR','PERFIL_MED_INGSOLSERPAR','PERFIL_CONTABILIDAD_INGSOLSERPAR')">
 	    <!--SOLICITUDES DE SERVICIO DE UN SÓLO ITEM CON COSTO-->
-	    <script src="resources/js/jsp/sis_ingresoSolicitudServicioUnicoInicial.js?1.0.9" type="text/javascript"></script>
-	    <script src="resources/js/jsp/sis_ingresoSolicitudServicioUnico.js?1.0.9" type="text/javascript"></script>
-	    <script src="resources/js/jsp/sis_ingresoSolicitudServicioColateral.js?1.0.9" type="text/javascript"></script>
-	    <script src="resources/js/jsp/sis_ingresoSolicitudServicioGeneral.js?1.0.9" type="text/javascript"></script>
-	    <security:authorize access="hasAnyAuthority('PERFIL_CAT_SOLRECUSUNOT','PERFIL_CAT_SOLINCMASIVA')">
-	        <script src="resources/js/jsp/sis_ingresoSolicitudServicioEspecial.js?1.0.9" type="text/javascript"></script>
-	    </security:authorize>
+		<script src="resources/js/jsp/sis_ingresoSolicitudServicioUnicoInicial.js?1.0.9" type="text/javascript"></script>
+		<script src="resources/js/jsp/sis_ingresoSolicitudServicioUnico.js?1.0.9" type="text/javascript"></script>
+		<script src="resources/js/jsp/sis_ingresoSolicitudServicioColateral.js?1.0.9" type="text/javascript"></script>
+		<script src="resources/js/jsp/sis_ingresoSolicitudServicioGeneral.js?1.0.9" type="text/javascript"></script>
+		<security:authorize access="hasAnyAuthority('PERFIL_CAT_SOLRECUSUNOT','PERFIL_CAT_SOLINCMASIVA')">
+			<script src="resources/js/jsp/sis_ingresoSolicitudServicioEspecial.js?1.0.9" type="text/javascript"></script>
+		</security:authorize>
 	</security:authorize>
 	
 	<security:authorize access="hasAnyAuthority('PERFIL_CAT_CONSOL','PERFIL_CAT_ATESOL','PERFIL_REC_SOLPEN','PERFIL_COB_SOLPEN','PERFIL_MED_SOLPEN','PERFIL_FAC_SOLPEN','PERFIL_OPE_SOLPEN','PERFIL_CAS_SOLPEN','PERFIL_FACT_ELEC_SOLPEN','PERFIL_VMA_SOLPEN','PERFIL_COORDINACION_OPERACIONES_SOLPEN')">
@@ -242,7 +243,6 @@
 	</security:authorize>  
 	<script src="resources/js/funcionesAlertas.js?1.0.9" type="text/javascript"></script>
 	<script src="resources/js/jsp/presentacion.js?1.0.9" type="text/javascript"></script>
-	
 	
 	<!-- SISTEMA -->
 	<script src="resources/js/jsp/sis_busquedaSeleccionSuministro.js?1.0.9" type="text/javascript"></script>
