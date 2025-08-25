@@ -27,131 +27,157 @@ import sisgeco.seguridad.entity.TbUsuario;
  */
 @Repository
 public class TbQuejaFacade extends AbstractFacade<TbQueja> implements TbQuejaFacadeLocal {
-    
-    @Autowired
-    private ServicioUsuario servicioUsuario;
-    
-    public TbQuejaFacade() {
-        super(TbQueja.class);
-    }
-    
-    @Override
-    public TbSeguimientoQuejas buscarUltimoSeguimientoQueja(Session s, long numQueja) {
 
-        TbSeguimientoQuejas tbSeguimientoQuejas = null;
-        
-        String hql = """
-			FROM TbSeguimientoQuejas as t
-			WHERE t.tbQueja.idCorrQueja = :tbQueja.idCorrQueja
-			ORDER BY t.idCorrSeguimientoQuejas DESC""";
-        
-        Query<TbSeguimientoQuejas> criteria = s.createQuery(hql, TbSeguimientoQuejas.class)
-    		.setParameter("tbQueja.idCorrQueja", numQueja)
-			.setMaxResults(1);
-    		
-        tbSeguimientoQuejas = criteria.uniqueResult();
-        return tbSeguimientoQuejas;
-    }
-    
-    @Override
-    public void finalizarProcesoQueja(Session s, TbQueja tbQueja, Parametro tipoFinalizacionQueja, String recibosRefacturados, String numDocumentoFinalizacion, Integer diasTrancurridosDesdeUltimaNotificacionResolucion, Boolean finalizacionAutomatica) throws Exception {        
-        Date fecha = Calendar.getInstance().getTime();                              
-        revertirFlagRecibosEnQueja(s, tbQueja);
-        derivarQuejaFinalizada(s, tbQueja, tipoFinalizacionQueja, recibosRefacturados, numDocumentoFinalizacion, diasTrancurridosDesdeUltimaNotificacionResolucion, fecha, finalizacionAutomatica);        
-        registrarComportamientoComercialFinalizacionQueja(s, tbQueja, tipoFinalizacionQueja, numDocumentoFinalizacion, diasTrancurridosDesdeUltimaNotificacionResolucion, fecha, finalizacionAutomatica);                
-    }
-    
-    @Override
-    public void revertirFlagRecibosEnQueja(Session s, TbQueja tbQueja) throws RuntimeException {
-        System.out.println("TbQuejaMesesReclamadosCollection()_size: " + tbQueja.getTbQuejaMesesReclamadosCollection().size());
-        List<TbQuejaMesesReclamados> listaTbQuejaMesesReclamados = new ArrayList<TbQuejaMesesReclamados>(tbQueja.getTbQuejaMesesReclamadosCollection());
-        if (!listaTbQuejaMesesReclamados.isEmpty())
-            for (TbQuejaMesesReclamados temp : listaTbQuejaMesesReclamados) {
-                TbReciboFacturacion tbReciboFacturacion = temp.getTbReciboFacturacion();                
-                tbReciboFacturacion.setFlagEnQueja(Boolean.FALSE);                
-                s.merge(tbReciboFacturacion);                              
-            }        
-    }
-    
-    @Override
-    public void derivarQuejaFinalizada(Session s, TbQueja tbQueja, Parametro tipoFinalizacionQueja, String recibosRefacturados, String numDocumentoFinalizacion, Integer diasTrancurridosDesdeUltimaNotificacionResolucion, Date fecha, Boolean finalizacionAutomatica) {
-        //DERIVAMOS MAC, NUNCA ESTARA EN MAC POR ESO PRIMERO SE MANDA A ESA AREA
-        TbSeguimientoQuejas tbSeguimientoQuejas = new TbSeguimientoQuejas();
-        TbSeguimientoQuejas tbSeguimientoQuejasUltimo = buscarUltimoSeguimientoQueja(s, tbQueja.getIdCorrQueja());
-        String tareaAreaActual = tipoFinalizacionQueja.getDescripcion();        
-        TbUsuario tbUsuario = (finalizacionAutomatica) ? new TbUsuario(Parametro.idUsuarioSistema_USUARIO_SISTEMA_1.getVal()) : servicioUsuario.getUsuario();
-        String numDocumentoFinalizacionAux = " Nro " + numDocumentoFinalizacion;
-        String diasTrancurridosDesdeUltimaNotificacionResolucionAux = "";
-        // AHORA A PESAR QUE YA ESTA EN CLIENTE SE GENERARA MOVIMIENTO DE FINALIZACION PARA TENER SEGUIMEINTO ASI LO HAYAN ENVIADO A CLIENTE
-        //if (!Parametro.IdArea_CLIENTE.getVal().equals(tbSeguimientoQuejasUltimo.getIdAreaSiguienteT())) {
-            if (!Parametro.IdArea_COMERCIALIZACION.getVal().equals(tbSeguimientoQuejasUltimo.getIdAreaSiguienteT())) {
-                tbSeguimientoQuejas.setTbQueja(tbQueja);
-                tbSeguimientoQuejas.setFechaTareaRealizada(fecha);
-                tbSeguimientoQuejas.setIdAreaActualT(tbSeguimientoQuejasUltimo.getIdAreaSiguienteT());
-                tbSeguimientoQuejas.setTareaAreaActual(tareaAreaActual + numDocumentoFinalizacionAux);
-                tbSeguimientoQuejas.setIdAreaSiguienteT(Parametro.IdArea_COMERCIALIZACION.getVal());
-                tbSeguimientoQuejas.setTareaAreaSiguiente("INFORMAR A CLIENTE. (DERIVACIÓN AUTOMÁTICA)");
-                tbSeguimientoQuejas.setFechaSeguimiento(fecha);
-                tbSeguimientoQuejas.setIdUsuario(Parametro.idUsuarioSistema_USUARIO_SISTEMA_1.getVal());
-                s.persist(tbSeguimientoQuejas);
-                s.flush();
-            }
-            //DERIVAMOS A CLIENTE
-            String problemaReclamo = " DE " + (tbQueja.getIdTipoDocumentoQuejaT().equals(Parametro.IdTipoDocumentoQuejaT_PROBLEMA.getVal()) ?"PROBLEMA":"RECLAMO") + " Nro " +  tbQueja.getIdCorrProblemaReclamo();
-            tbSeguimientoQuejasUltimo = buscarUltimoSeguimientoQueja(s, tbQueja.getIdCorrQueja());
-            tareaAreaActual = "INFORMAR A CLIENTE. QUEJA Nro " + tbQueja.getIdCorrQueja() + problemaReclamo + " FINALIZÓ POR " + tareaAreaActual + numDocumentoFinalizacionAux + diasTrancurridosDesdeUltimaNotificacionResolucionAux;            
-            tbSeguimientoQuejas = new TbSeguimientoQuejas();
-            tbSeguimientoQuejas.setTbQueja(tbQueja);
-            tbSeguimientoQuejas.setFechaTareaRealizada(fecha);
-            tbSeguimientoQuejas.setIdAreaActualT(tbSeguimientoQuejasUltimo.getIdAreaSiguienteT());
-            tbSeguimientoQuejas.setTareaAreaActual(tareaAreaActual);
-            tbSeguimientoQuejas.setIdAreaSiguienteT(Parametro.IdArea_CLIENTE.getVal());
-            tbSeguimientoQuejas.setTareaAreaSiguiente("ARCHIVAR QUEJA. (DERIVACIÓN AUTOMÁTICA)");
-            tbSeguimientoQuejas.setFechaSeguimiento(fecha);
-            tbSeguimientoQuejas.setIdUsuario(Parametro.idUsuarioSistema_USUARIO_SISTEMA_1.getVal());
-            s.persist(tbSeguimientoQuejas);
-            s.flush();
+	@Autowired
+	private ServicioUsuario servicioUsuario;
 
-            //Actualizar queja            
-            tbQueja.setNumSeguimientoUlt(tbSeguimientoQuejas.getIdCorrSeguimientoQuejas().intValue());
-            tbQueja.setFechaSeguimientoUlt(fecha);
-        //}
-        tbQueja.setIdEstadoQuejaT(Parametro.IdEstadoQueja_ATENDIDO.getVal());        
-        tbQueja.setFechaFinalizacionQueja(fecha);
-        tbQueja.setIdUsuarioFinalizacionQueja(tbUsuario.getIdUsuario());
-        tbQueja.setObservacionFinalizacion(TextoProcesoQueja.descripcionQuejaFinalizada(tipoFinalizacionQueja, tbQueja, tbUsuario, recibosRefacturados, numDocumentoFinalizacion, diasTrancurridosDesdeUltimaNotificacionResolucion, fecha));
-        tbQueja.setFlagQuejaFinalizada(Boolean.TRUE);
-        tbQueja.setFlagFinalizadoAutomatico(finalizacionAutomatica);
-        tbQueja.setIdTipoFinalizacionQuejaT(tipoFinalizacionQueja.getInt());
-        s.merge(tbQueja);
-        
-        if (tbQueja.getIdTipoDocumentoQuejaT().equals(Parametro.IdTipoDocumentoQuejaT_PROBLEMA.getVal())) {
-            TbProblema tbProblema = (TbProblema) s.get(TbProblema.class, tbQueja.getIdCorrProblemaReclamo());
-            tbProblema.setFlagQuejaAtendida(Boolean.TRUE);
-            s.merge(tbProblema);
-        }
-        
-        if(tbQueja.getIdTipoDocumentoQuejaT().equals(Parametro.IdTipoDocumentoQuejaT_RECLAMO.getVal())){
-            TbReclamo tbReclamo =  (TbReclamo) s.get(TbReclamo.class, tbQueja.getIdCorrProblemaReclamo());
-            tbReclamo.setFlagQuejaAtendida(Boolean.TRUE);
-            s.merge(tbReclamo);
-        }
-        
-        s.flush();
-    }
-    
-    private void registrarComportamientoComercialFinalizacionQueja(Session s, TbQueja tbQueja, Parametro tipoFinalizacionQueja, String numDocumentoFinalizacion, Integer diasTrancurridosDesdeUltimaNotificacionResolucion, Date fecha, Boolean finalizacionAutomatica) throws Exception {
-        if(tbQueja.getTbSuministro() != null) {
-            String usuario = (finalizacionAutomatica) ? "" : ". POR USUARIO " + servicioUsuario.getDniUsuario() + " - " + servicioUsuario.getUsuarioLogueado();
-            TbComportamientoComercial comportamientoComercial = new TbComportamientoComercial();
-            String diasTrancurridosDesdeUltimaNotificacionResolucionAux = "";
-            comportamientoComercial.setDescripcion("QUEJA Nro " + tbQueja.getIdCorrQueja() + " DE " + (tbQueja.getIdTipoDocumentoQuejaT().equals(Parametro.IdTipoDocumentoQuejaT_PROBLEMA.getVal()) ?"PROBLEMA":"RECLAMO") + " Nro " +  tbQueja.getIdCorrProblemaReclamo() +  " FINALIZÓ POR " + tipoFinalizacionQueja.getDescripcion() + diasTrancurridosDesdeUltimaNotificacionResolucionAux + usuario);
-            comportamientoComercial.setFechaProceso(fecha);
-            comportamientoComercial.setIdTipoAnexo(Parametro.IdAnexo_FINALIZACION_QUEJA.getVal());
-            comportamientoComercial.setNumAnexo(numDocumentoFinalizacion);
-            comportamientoComercial.setTbSuministro(tbQueja.getTbSuministro());
-            s.persist(comportamientoComercial);
-            s.flush();
-        }
-    }
+	public TbQuejaFacade() {
+		super(TbQueja.class);
+	}
+
+	@Override
+	public TbSeguimientoQuejas buscarUltimoSeguimientoQueja(Session s, long numQueja) {
+
+		String hql = """
+				FROM TbSeguimientoQuejas as t
+				WHERE t.tbQueja.idCorrQueja = :idCorrQueja
+				ORDER BY t.idCorrSeguimientoQuejas DESC""";
+
+		Query<TbSeguimientoQuejas> criteria = s.createQuery(hql, TbSeguimientoQuejas.class)
+				.setParameter("idCorrQueja", numQueja).setMaxResults(1);
+
+		return criteria.uniqueResult();
+	}
+
+	@Override
+	public void finalizarProcesoQueja(Session s, TbQueja tbQueja, Parametro tipoFinalizacionQueja,
+			String recibosRefacturados, String numDocumentoFinalizacion,
+			Integer diasTrancurridosDesdeUltimaNotificacionResolucion, Boolean finalizacionAutomatica)
+			throws Exception {
+		Date fecha = Calendar.getInstance().getTime();
+		revertirFlagRecibosEnQueja(s, tbQueja);
+		derivarQuejaFinalizada(s, tbQueja, tipoFinalizacionQueja, recibosRefacturados, numDocumentoFinalizacion,
+				diasTrancurridosDesdeUltimaNotificacionResolucion, fecha, finalizacionAutomatica);
+		registrarComportamientoComercialFinalizacionQueja(s, tbQueja, tipoFinalizacionQueja, numDocumentoFinalizacion,
+				diasTrancurridosDesdeUltimaNotificacionResolucion, fecha, finalizacionAutomatica);
+	}
+
+	@Override
+	public void revertirFlagRecibosEnQueja(Session s, TbQueja tbQueja) throws RuntimeException {
+		System.out.println(
+				"TbQuejaMesesReclamadosCollection()_size: " + tbQueja.getTbQuejaMesesReclamadosCollection().size());
+		List<TbQuejaMesesReclamados> listaTbQuejaMesesReclamados = new ArrayList<TbQuejaMesesReclamados>(
+				tbQueja.getTbQuejaMesesReclamadosCollection());
+		if (!listaTbQuejaMesesReclamados.isEmpty())
+			for (TbQuejaMesesReclamados temp : listaTbQuejaMesesReclamados) {
+				TbReciboFacturacion tbReciboFacturacion = temp.getTbReciboFacturacion();
+				tbReciboFacturacion.setFlagEnQueja(Boolean.FALSE);
+				s.merge(tbReciboFacturacion);
+			}
+	}
+
+	@Override
+	public void derivarQuejaFinalizada(Session s, TbQueja tbQueja, Parametro tipoFinalizacionQueja,
+			String recibosRefacturados, String numDocumentoFinalizacion,
+			Integer diasTrancurridosDesdeUltimaNotificacionResolucion, Date fecha, Boolean finalizacionAutomatica) {
+		
+		// DERIVAMOS MAC, NUNCA ESTARA EN MAC POR ESO PRIMERO SE MANDA A ESA AREA
+		TbSeguimientoQuejas tbSeguimientoQuejas = new TbSeguimientoQuejas();
+		TbSeguimientoQuejas tbSeguimientoQuejasUltimo = buscarUltimoSeguimientoQueja(s, tbQueja.getIdCorrQueja());
+		String tareaAreaActual = tipoFinalizacionQueja.getDescripcion();
+		TbUsuario tbUsuario = (finalizacionAutomatica)
+				? new TbUsuario(Parametro.idUsuarioSistema_USUARIO_SISTEMA_1.getVal())
+				: servicioUsuario.getUsuario();
+		String numDocumentoFinalizacionAux = " Nro " + numDocumentoFinalizacion;
+		String diasTrancurridosDesdeUltimaNotificacionResolucionAux = "";
+
+		// AHORA A PESAR QUE YA ESTA EN CLIENTE SE GENERARA MOVIMIENTO DE FINALIZACION
+		// PARA TENER SEGUIMEINTO ASI LO HAYAN ENVIADO A CLIENTE
+		if (!Parametro.IdArea_COMERCIALIZACION.getVal().equals(tbSeguimientoQuejasUltimo.getIdAreaSiguienteT())) {
+			tbSeguimientoQuejas.setTbQueja(tbQueja);
+			tbSeguimientoQuejas.setFechaTareaRealizada(fecha);
+			tbSeguimientoQuejas.setIdAreaActualT(tbSeguimientoQuejasUltimo.getIdAreaSiguienteT());
+			tbSeguimientoQuejas.setTareaAreaActual(tareaAreaActual + numDocumentoFinalizacionAux);
+			tbSeguimientoQuejas.setIdAreaSiguienteT(Parametro.IdArea_COMERCIALIZACION.getVal());
+			tbSeguimientoQuejas.setTareaAreaSiguiente("INFORMAR A CLIENTE. (DERIVACIÓN AUTOMÁTICA)");
+			tbSeguimientoQuejas.setFechaSeguimiento(fecha);
+			tbSeguimientoQuejas.setIdUsuario(Parametro.idUsuarioSistema_USUARIO_SISTEMA_1.getVal());
+			s.persist(tbSeguimientoQuejas);
+			s.flush();
+		}
+		// DERIVAMOS A CLIENTE
+		String problemaReclamo = " DE "
+				+ (tbQueja.getIdTipoDocumentoQuejaT().equals(Parametro.IdTipoDocumentoQuejaT_PROBLEMA.getVal())
+						? "PROBLEMA"
+						: "RECLAMO")
+				+ " Nro " + tbQueja.getIdCorrProblemaReclamo();
+		tbSeguimientoQuejasUltimo = buscarUltimoSeguimientoQueja(s, tbQueja.getIdCorrQueja());
+		tareaAreaActual = "INFORMAR A CLIENTE. QUEJA Nro " + tbQueja.getIdCorrQueja() + problemaReclamo
+				+ " FINALIZÓ POR " + tareaAreaActual + numDocumentoFinalizacionAux
+				+ diasTrancurridosDesdeUltimaNotificacionResolucionAux;
+		tbSeguimientoQuejas = new TbSeguimientoQuejas();
+		tbSeguimientoQuejas.setTbQueja(tbQueja);
+		tbSeguimientoQuejas.setFechaTareaRealizada(fecha);
+		tbSeguimientoQuejas.setIdAreaActualT(tbSeguimientoQuejasUltimo.getIdAreaSiguienteT());
+		tbSeguimientoQuejas.setTareaAreaActual(tareaAreaActual);
+		tbSeguimientoQuejas.setIdAreaSiguienteT(Parametro.IdArea_CLIENTE.getVal());
+		tbSeguimientoQuejas.setTareaAreaSiguiente("ARCHIVAR QUEJA. (DERIVACIÓN AUTOMÁTICA)");
+		tbSeguimientoQuejas.setFechaSeguimiento(fecha);
+		tbSeguimientoQuejas.setIdUsuario(Parametro.idUsuarioSistema_USUARIO_SISTEMA_1.getVal());
+		s.persist(tbSeguimientoQuejas);
+		s.flush();
+
+		// Actualizar queja
+		tbQueja.setNumSeguimientoUlt(tbSeguimientoQuejas.getIdCorrSeguimientoQuejas().intValue());
+		tbQueja.setFechaSeguimientoUlt(fecha);
+		tbQueja.setIdEstadoQuejaT(Parametro.IdEstadoQueja_ATENDIDO.getVal());
+		tbQueja.setFechaFinalizacionQueja(fecha);
+		tbQueja.setIdUsuarioFinalizacionQueja(tbUsuario.getIdUsuario());
+		tbQueja.setObservacionFinalizacion(TextoProcesoQueja.descripcionQuejaFinalizada(tipoFinalizacionQueja, tbQueja,
+				tbUsuario, recibosRefacturados, numDocumentoFinalizacion,
+				diasTrancurridosDesdeUltimaNotificacionResolucion, fecha));
+		tbQueja.setFlagQuejaFinalizada(Boolean.TRUE);
+		tbQueja.setFlagFinalizadoAutomatico(finalizacionAutomatica);
+		tbQueja.setIdTipoFinalizacionQuejaT(tipoFinalizacionQueja.getInt());
+		s.merge(tbQueja);
+
+		if (tbQueja.getIdTipoDocumentoQuejaT().equals(Parametro.IdTipoDocumentoQuejaT_PROBLEMA.getVal())) {
+			TbProblema tbProblema = (TbProblema) s.get(TbProblema.class, tbQueja.getIdCorrProblemaReclamo());
+			tbProblema.setFlagQuejaAtendida(Boolean.TRUE);
+			s.merge(tbProblema);
+		}
+
+		if (tbQueja.getIdTipoDocumentoQuejaT().equals(Parametro.IdTipoDocumentoQuejaT_RECLAMO.getVal())) {
+			TbReclamo tbReclamo = (TbReclamo) s.get(TbReclamo.class, tbQueja.getIdCorrProblemaReclamo());
+			tbReclamo.setFlagQuejaAtendida(Boolean.TRUE);
+			s.merge(tbReclamo);
+		}
+
+		s.flush();
+	}
+
+	private void registrarComportamientoComercialFinalizacionQueja(Session s, TbQueja tbQueja,
+			Parametro tipoFinalizacionQueja, String numDocumentoFinalizacion,
+			Integer diasTrancurridosDesdeUltimaNotificacionResolucion, Date fecha, Boolean finalizacionAutomatica)
+			throws Exception {
+		if (tbQueja.getTbSuministro() != null) {
+			String usuario = (finalizacionAutomatica) ? ""
+					: ". POR USUARIO " + servicioUsuario.getDniUsuario() + " - " + servicioUsuario.getUsuarioLogueado();
+			TbComportamientoComercial comportamientoComercial = new TbComportamientoComercial();
+			String diasTrancurridosDesdeUltimaNotificacionResolucionAux = "";
+			comportamientoComercial
+					.setDescripcion("QUEJA Nro " + tbQueja.getIdCorrQueja() + " DE "
+							+ (tbQueja.getIdTipoDocumentoQuejaT()
+									.equals(Parametro.IdTipoDocumentoQuejaT_PROBLEMA.getVal()) ? "PROBLEMA" : "RECLAMO")
+							+ " Nro " + tbQueja.getIdCorrProblemaReclamo() + " FINALIZÓ POR "
+							+ tipoFinalizacionQueja.getDescripcion()
+							+ diasTrancurridosDesdeUltimaNotificacionResolucionAux + usuario);
+			comportamientoComercial.setFechaProceso(fecha);
+			comportamientoComercial.setIdTipoAnexo(Parametro.IdAnexo_FINALIZACION_QUEJA.getVal());
+			comportamientoComercial.setNumAnexo(numDocumentoFinalizacion);
+			comportamientoComercial.setTbSuministro(tbQueja.getTbSuministro());
+			s.persist(comportamientoComercial);
+			s.flush();
+		}
+	}
 }

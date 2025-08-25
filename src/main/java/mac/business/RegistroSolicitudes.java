@@ -24,6 +24,7 @@ import org.apache.http.client.methods.HttpPost;
 import org.apache.http.entity.StringEntity;
 import org.apache.http.impl.client.DefaultHttpClient;
 import org.hibernate.Session;
+import org.hibernate.Transaction;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -79,6 +80,7 @@ import helper.Fecha;
 import helper.Funciones;
 import helper.ImporteDetalle;
 import helper.ImporteIGVMontoTotal;
+import helper.Ses;
 import mac.dao.AdministrarSolicitudesDAOLocal;
 import mac.dao.ConsultaMACDAOLocal;
 import mac.recurso.ObjetoRegistrarSolicitudServicio;
@@ -1075,8 +1077,11 @@ public class RegistroSolicitudes implements RegistroSolicitudesLocal {
 				.setNumAnexo("" + objetoRegistrarSolicitudServicio.getTbSolicitudServicio().getNumSolicitud());
 		comportamientoComercial
 				.setTbSuministro(objetoRegistrarSolicitudServicio.getTbSolicitudServicio().getTbSuministro());
+		
+		Transaction tx = Ses.beginTransaction(s);
 		s.persist(comportamientoComercial);
 		s.flush();
+		tx.commit();
 	}
 
 	private void generarSeguimientoSolicitud(Session s, ObjetoRegistrarSolicitudServicio orss) {

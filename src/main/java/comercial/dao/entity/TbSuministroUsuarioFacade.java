@@ -30,16 +30,14 @@ public class TbSuministroUsuarioFacade extends AbstractFacade<TbSuministroTitula
   @Override
   public List<TbSuministroTitular> findSumiTitularByNumInscripcion(Session s, Long numInscripcion)
       throws RuntimeException {
-    List<TbSuministroTitular> lista = null;
-
+	  
     String hql = """
     	from TbSuministroTitular t
     	where t.tbSuministro.numInscripcion = :numInscripcion""";
 
-    lista = s.createNamedQuery(hql, TbSuministroTitular.class)
-        .setParameter("numInscripcion", numInscripcion).list();
-
-    return lista;
+    return s.createQuery(hql, TbSuministroTitular.class)
+        .setParameter("numInscripcion", numInscripcion)
+        .list();
   }
 
   @Override
@@ -50,8 +48,9 @@ public class TbSuministroUsuarioFacade extends AbstractFacade<TbSuministroTitula
       lista = s
           .createNativeQuery(
               "select o.* from tb_suministro_titular as o where o.num_inscripcion = :numInscripcion", TbSuministroTitular.class)
-          .addEntity(TbSuministroTitular.class).setParameter("numInscripcion", numInscripcion).list();
-
+          .addEntity(TbSuministroTitular.class)
+          .setParameter("numInscripcion", numInscripcion)
+          .list();
     } catch (Exception e) {
       throw e;
     }
@@ -116,8 +115,7 @@ public class TbSuministroUsuarioFacade extends AbstractFacade<TbSuministroTitula
       
       lista = s.createNativeQuery(sql, ca_TableBeanBinding_Suministros_x_CodCastastral.class)
           .setParameter("idCliente", idCliente)
-          .setResultTransformer(
-              Transformers.aliasToBean(ca_TableBeanBinding_Suministros_x_CodCastastral.class))
+          .setResultTransformer(Transformers.aliasToBean(ca_TableBeanBinding_Suministros_x_CodCastastral.class))
           .list();
     } catch (Exception ex) {
       throw ex;
@@ -133,8 +131,7 @@ public class TbSuministroUsuarioFacade extends AbstractFacade<TbSuministroTitula
     
     try {
       String sql = """
-          select * from sp_cat_clientes_suministro_titular(:numInscripcion)
-          """;
+          select * from sp_cat_clientes_suministro_titular(:numInscripcion)""";
       
       List<Object[]> rows = s.createNativeQuery(sql, Object[].class)
           .setParameter("numInscripcion", numInscripcion)

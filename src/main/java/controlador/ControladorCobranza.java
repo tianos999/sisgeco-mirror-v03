@@ -210,6 +210,7 @@ public class ControladorCobranza {
     @RequestMapping(value = "buscarPrevioProgramaCortesSimple.htm")
     public @ResponseBody
     String buscarPrevioProgramaCortesSimple(HttpServletRequest request) {
+    	
         TO_Respuesta respuesta = new TO_Respuesta();
         int id_provincia = Util_Request.getInt(request, "idProvincia");
         int id_distrito = Util_Request.getInt(request, "idDistrito");
@@ -219,14 +220,12 @@ public class ControladorCobranza {
         int id_sector = Util_Request.getInt(request, "idSector");
         int num_zona = Util_Request.getInt(request, "numZona");
         Integer canCortes = Util_Request.getInt(request, "canCortes");
-//            Boolean prioridadMesesAdeudados = Util_Request.getBoolean(request, "prioridadMesesAdeudados");
         Boolean flagPorRangoDeuda = Util_Request.getBoolean(request, "flagPorRangoDeuda");
         Double rangoInferior = Util_Request.getDouble(request, "rangoInferior");
         Double rangoSuperior = Util_Request.getDouble(request, "rangoSuperior");
         Integer opcionNumMeses = Util_Request.getInt(request, "opcionNumMeses");
         Integer numMeses = Util_Request.getInt(request, "numMeses");
         Boolean soloSuministrosConConvenio = Util_Request.getBoolean(request, "soloSuministrosConConvenio");
-        //JSONArray arrayIdCat = JSONArray.fromObject(request.getParameter("arrayIdCat"));
         String cadenaIdCategorias = Util_Request.getString(request,"cadenaIdCategorias");
         verlog.info("cadenaIdCategorias1: "+cadenaIdCategorias);
         String cadenaIdZonas = Util_Request.getString(request,"cadenaIdZonas");
@@ -235,6 +234,7 @@ public class ControladorCobranza {
         verlog.info("cadenaIdCategorias2: "+cadenaIdCategorias);
         verlog.info("cadenaIdZonas: "+cadenaIdZonas);
         List<TableBeanBinding_PrevioProgramaCortes> lista;
+        
         try {
             
             TbCronogramaFacturacion cronogramaFacturacion = delegateFacturacion.obtenerCronograma(new TbCronogramaFacturacionPK(anio, mes, id_provincia, id_distrito, id_ciclo));
@@ -277,7 +277,9 @@ public class ControladorCobranza {
     @RequestMapping(value = "generarProgramaCortesSimple.htm")
     public @ResponseBody
     String generarProgramaCortesSimple(ModelMap modelo, HttpServletRequest request) {
+    	
         TO_Respuesta respuesta = new TO_Respuesta();
+        
         try {
             int id_provincia = Util_Request.getInt(request, "idProvincia");
             int id_distrito = Util_Request.getInt(request, "idDistrito");
@@ -287,13 +289,11 @@ public class ControladorCobranza {
             int id_sector = Util_Request.getInt(request, "idSector");
             int num_zona = Util_Request.getInt(request, "numZona");
             Long canCortes = Util_Request.getLong(request, "canCortes");
-//            Boolean prioridadMesesAdeudados = Util_Request.getBoolean(request, "prioridadMesesAdeudados");
             Boolean flagPorRangoDeuda = Util_Request.getBoolean(request, "flagPorRangoDeuda");
             Double rangoInferior = Util_Request.getDouble(request, "rangoInferior");
             Double rangoSuperior = Util_Request.getDouble(request, "rangoSuperior");
             Integer opcionNumMeses = Util_Request.getInt(request, "opcionNumMeses");
             Integer numMeses = Util_Request.getInt(request, "numMeses");
-            //JSONArray arrayIdCat = JSONArray.fromObject(request.getParameter("arrayIdCat"));
             String cadenaIdCategorias = Util_Request.getString(request,"cadenaIdCategorias");
             verlog.debug("cadenaIdCategorias1: "+cadenaIdCategorias);
             String cadenaIdZonas = Util_Request.getString(request,"cadenaIdZonas");
@@ -303,12 +303,13 @@ public class ControladorCobranza {
             String idTipoService = Util_Request.getString(request, "idTipoService");
             String cadenaSuministros="";
             JSONArray jsona = JSONArray.fromObject(string);
+            
             for (int i = 0; i < jsona.size(); i++) {
                 JSONObject jSONObject = jsona.getJSONObject(i);
                 cadenaSuministros += ","+jSONObject.getString("numSuministro");
             }
+            
             cadenaSuministros = (cadenaSuministros==null)?"":cadenaSuministros.substring(1,cadenaSuministros.length());
-//            verlog.info("cadenaSuministros: "+cadenaSuministros);
             String dniUsuario = serviUsuario.getDniUsuario();
             
             TbCronogramaFacturacion cronogramaFacturacion = delegateFacturacion.obtenerCronograma(new TbCronogramaFacturacionPK(anio, mes, id_provincia, id_distrito, id_ciclo));
@@ -318,9 +319,9 @@ public class ControladorCobranza {
                 int diaInicioGeneracionCortes = new Fecha(cronogramaFacturacion.getFechaInicioCortes()).getAnio() * 365 + new Fecha(cronogramaFacturacion.getFechaInicioCortes()).getDiaAnio();
                 int diaFinGeneracionCortes = new Fecha(cronogramaFacturacion.getFechaFinCortes()).getAnio() * 365 + new Fecha(cronogramaFacturacion.getFechaFinCortes()).getDiaAnio();
                 int dia_actual = ahora.getAnio() * 365 + ahora.getDiaAnio();
+                
                 if (dia_actual >= diaInicioGeneracionCortes && dia_actual <= diaFinGeneracionCortes) {
                     String mensaje = delegateCobranza.generarProgramaCortesSimpleByStoredProcedureNeo(anio, mes, id_provincia, id_distrito, id_ciclo, dniUsuario, cadenaSuministros, idTipoService);
-//                    String mensaje = delegateCobranza.generarProgramaCortesByStoredProcedure(anio, mes, id_provincia, id_distrito, id_ciclo, id_sector, num_zona, dniUsuario, cadenaIdZonas, cadenaIdCategorias, canCortes, flagPorRangoDeuda, rangoInferior, rangoSuperior, opcionNumMeses, numMeses);
                     String[] arrayMensaje = mensaje.split("\\*\\*\\*");
                     JSONObject obj = new JSONObject();
                     if (Integer.parseInt(arrayMensaje[1]) > 0) {
@@ -346,7 +347,6 @@ public class ControladorCobranza {
                 respuesta.setId(TO_Respuesta.FRACASO);
                 respuesta.setMensaje("NO SE HA GENERADO EL CRONOGRAMA DE FACTURACION PARA ESTE CICLO");
             }
-           
         } catch (RuntimeException e) {
             verlog.warn(e.toString(), e);
             respuesta.setId(TO_Respuesta.FRACASO);
@@ -364,10 +364,12 @@ public class ControladorCobranza {
     String GenerarReporte_ProgramaCortes(ModelMap modelo, HttpServletRequest req, HttpServletResponse res) {
         long numPrograma = Util_Request.getLong(req, "numPrograma");
         String tipoServicioCortar ="";
+        
         try {
             Map parametros = new HashMap();
             TbProgramaCorte programa = delegateCobranza.buscarProgramaCortes(numPrograma);
             Parametro param = Parametro.getTipoServicioCortar(programa.getIdTipoServicioCortar());
+            
             if(param != null){
                 switch(param){
                     case IdTipoServicioCortar_AGUA:
@@ -401,6 +403,7 @@ public class ControladorCobranza {
     String GenerarReporte_ProgramaLevantamientos(ModelMap modelo, HttpServletRequest req, HttpServletResponse res) {
         long numPrograma = Util_Request.getLong(req, "numPrograma");
         String tipoServicioLevantar ="";
+        
         try {
             Map parametros = new HashMap();
             TbProgramaLevantamiento programa = delegateCobranza.buscarProgramaLevantamientos(numPrograma);
@@ -418,7 +421,7 @@ public class ControladorCobranza {
         } catch (Exception ex) {
             verlog.warn(ex.toString(), ex);
         }
-
+        
         return "#";
     }
 
@@ -427,6 +430,7 @@ public class ControladorCobranza {
     String GenerarReporte_CortesPendientesProgramaCortes(ModelMap modelo, HttpServletRequest req, HttpServletResponse res) {
         long numPrograma = Util_Request.getLong(req, "numPrograma");
         String tipoServicioCortar ="";
+        
         try {
             Map parametros = new HashMap();
             TbProgramaCorte programa = delegateCobranza.buscarProgramaCortes(numPrograma);
@@ -463,6 +467,7 @@ public class ControladorCobranza {
     public @ResponseBody
     String verificarProgramaCortes(ModelMap modelo, HttpServletRequest request) {
         TO_Respuesta respuesta = new TO_Respuesta();
+        
         try {
             int id_provincia = Util_Request.getInt(request, "idProvincia");
             int id_distrito = Util_Request.getInt(request, "idDistrito");
@@ -491,6 +496,7 @@ public class ControladorCobranza {
     public @ResponseBody
     String verificarReaperturasConexion(ModelMap modelo, HttpServletRequest request) {
         TO_Respuesta respuesta = new TO_Respuesta();
+        
         try {
             int id_provincia = Util_Request.getInt(request, "idProvincia");
             int id_distrito = Util_Request.getInt(request, "idDistrito");
@@ -629,7 +635,6 @@ public class ControladorCobranza {
                     rpta.setId(TO_Respuesta.EXITO);
                     rpta.setMensaje("");
                     break;
-
                 }
             }
         } catch (Exception e) {
@@ -732,10 +737,6 @@ public class ControladorCobranza {
         return "#";
     }
     
-//    public String getNombreReporteGestionCobtranza(Map parametros){
-//        return "";
-//    }
-
     @RequestMapping(value = "GenerarReporteProcesosJudiciales.htm")
     public @ResponseBody
     String GenerarReporteProcesosJudiciales(ModelMap modelo, HttpServletRequest req, HttpServletResponse res) {
@@ -743,38 +744,27 @@ public class ControladorCobranza {
         Map parametros = new HashMap();
 
         try {
-
             Integer id_provincia = Integer.parseInt(req.getParameter("txt_id_provincia_REP_COB_H").equals("0") || req.getParameter("txt_id_provincia_REP_COB_H").isEmpty() ? "-1" : req.getParameter("txt_id_provincia_REP_COB_H"));
             Integer id_distrito = Integer.parseInt(req.getParameter("txt_id_distrito_REP_COB_H").equals("0") || req.getParameter("txt_id_distrito_REP_COB_H").isEmpty() ? "-1" : req.getParameter("txt_id_distrito_REP_COB_H"));
             Integer id_estado_proceso = Integer.parseInt(req.getParameter("txt_id_proceso_REP_COB").equals("0") || req.getParameter("txt_id_proceso_REP_COB").isEmpty() ? "-1" : req.getParameter("txt_id_proceso_REP_COB"));
             String fecha1 = req.getParameter("txt_fec_inicial_REP_JUD_COB");
             String fecha2 = req.getParameter("txt_fec_final_REP_JUD_COB");
 
-
-
             parametros.put("id_estado", id_estado_proceso);
             parametros.put("id_provincia", id_provincia);
             parametros.put("id_distrito", id_distrito);
             parametros.put("fecha1", fecha1);
             parametros.put("fecha2", fecha2);
-
-
             parametros.put("SUBREPORT_DIR", helper.Utiles_Recursos.getSUBREPORT_DIR());
-            //verlog.debug("reporte nro: " + nro_rep + "\ntipo_pago: " + tipo_pago + "\nanio: " + anio + "\nmes: " + mes);
-
         } catch (Exception ex) {
             verlog.warn(ex.toString(), ex);
         }
+        
         switch (nro_rep) {
             case 1:
                 visualizarReporteWeb(parametros, "Rep_Cob_procesos_judiciales", req, res, "PROCESOS JUDICIALES");//num_insc
                 break;
-//            case 2:
-//                visualizarReporteWeb(parametros, "Rep_Mac_SolicitudesPendientes", req, res, "SOLICITUDES PENDIENTES");//num_insc
-//                break;
-
         }
-
 
         return "#";
     }
@@ -787,6 +777,7 @@ public class ControladorCobranza {
             verlog.warn(ex.toString(), ex);
         }
     }
+    
      public void visualizarReporteWebPorTipoDoc(String tipo_doc,Map parametros, String nomReporte, HttpServletRequest req, HttpServletResponse res, String fileName) {
         try {
             String name = (fileName != null && !fileName.isEmpty()) ? fileName : "reporte";
@@ -837,7 +828,6 @@ public class ControladorCobranza {
                 exporter.setParameter(JRXlsExporterParameter.IS_DETECT_CELL_TYPE, Boolean.TRUE);
                 exporter.setParameter(JRXlsExporterParameter.IS_WHITE_PAGE_BACKGROUND, Boolean.FALSE);
                 exporter.setParameter(JRXlsExporterParameter.IS_REMOVE_EMPTY_SPACE_BETWEEN_ROWS, Boolean.TRUE);
-                
             } else if ("application/vnd.openxmlformats-officedocument.wordprocessingml.document".equals(tipo)) {
                 response.setHeader("Content-Disposition", "attachment; filename=\"" + fileName + ".docx\";");
                 response.setContentType(tipo);
@@ -852,7 +842,6 @@ public class ControladorCobranza {
         } catch (Exception ex) {
             verlog.warn(ex.toString(), ex);
         }
-       
     }
 
     @RequestMapping(value = "buscarCategoriaTasasConvenios.htm")
@@ -864,9 +853,8 @@ public class ControladorCobranza {
         TO_Respuesta rpta = new TO_Respuesta();
         try {
             rpta.setId(TO_Respuesta.EXITO);
-
-
             categoriaTasasConvenio = delegateCobranza.buscarCategoriaTasasConvenio(id_categoria, id_tipo_convenio);
+            
             if (categoriaTasasConvenio != null) {
                 rpta.setData("" + categoriaTasasConvenio.getTasa());
                 rpta.setMensaje("TASA ENCONTRADA");
@@ -874,9 +862,6 @@ public class ControladorCobranza {
                 rpta.setMensaje("INGRESE LA NUEVA TASA");
                 rpta.setData("NO ASIGNADA");
             }
-
-
-
         } catch (Exception ex) {
             rpta.setId(TO_Respuesta.ERROR_EXCEPCION);
             rpta.setMensaje(ex.toString());
@@ -889,6 +874,7 @@ public class ControladorCobranza {
     @RequestMapping(value = "guardarCategoriaTasasConvenios.htm")
     public @ResponseBody
     String guardarCategoriaTasasConvenios(ModelMap modelo, HttpServletRequest req, HttpServletResponse res) {
+    	
         Long id_categoria = Util_Request.getLong(req, "id_categoria");
         String id_tipo_convenio = req.getParameter("id_tipo_convenio");
         Double nueva_tasa = Util_Request.getDouble(req, "nueva_tasa");
@@ -899,13 +885,10 @@ public class ControladorCobranza {
             TbCategoriaTasasConvenio categoriaTasasConvenio = new TbCategoriaTasasConvenio(id_categoria, id_tipo_convenio);
             categoriaTasasConvenio.setTasa(new BigDecimal(nueva_tasa));
             categoriaTasasConvenio.setTbCategoria(new TbCategoria(id_categoria));
-
-
+            
             delegateCobranza.guardarCategoriaTasasConvenio(categoriaTasasConvenio);
             rpta.setId(TO_Respuesta.EXITO);
             rpta.setMensaje("TASA GUARDADA CORRECTAMENTE");
-
-
         } catch (Exception ex) {
             rpta.setId(TO_Respuesta.ERROR_EXCEPCION);
             rpta.setMensaje(ex.toString());
@@ -945,8 +928,8 @@ public class ControladorCobranza {
     String guardarConceptoPrioridad(ModelMap modelo, HttpServletRequest request) {
         TO_Respuesta rpta = new TO_Respuesta();
         String msg;
+        
         try {
-
             long idConcepto = Util_Request.getLong(request, "idConcepto");
             int prioridad = Util_Request.getInt(request, "prioridad");
 
@@ -961,7 +944,6 @@ public class ControladorCobranza {
                 rpta.setMensaje(msg);
                 rpta.setId(TO_Respuesta.FRACASO);
             }
-
         }catch(ExceptionComercial e){
                 rpta.setMensaje(e.getMessage());
                 rpta.setId(TO_Respuesta.FRACASO);
@@ -980,9 +962,11 @@ public class ControladorCobranza {
     String consultar_procesos_judiciales(ModelMap modelo, HttpServletRequest request) {
         TO_Respuesta rpta = new TO_Respuesta();
         String msg = "";
+        
         try {
             Long num_inscripcion = Util_Request.getLong(request, "num_inscripcion");
             TbSuministro suministro = delegateCM.buscarSuministro("" + num_inscripcion);
+            
             if (suministro != null) {
                 if (suministro.getHabilitado() == true) {
                     JSONObject o = new JSONObject();
@@ -995,6 +979,7 @@ public class ControladorCobranza {
                     o.put("nombre", aux1.getNombre());
                     o.put("id_tipo_doc", aux1.getTipo_doc());
                     JSONArray array = new JSONArray();
+                    
                     if (lista.size() > 0 && aux1.getId_proceso() != null) {
                         o.put("cant_procesos", lista.size());
 
@@ -1008,7 +993,6 @@ public class ControladorCobranza {
                             o1.put("monto_total", r.getMonto_total());
                             o1.put("cantidad", r.getCantidad());
                             array.add(JSONSerializer.toJSON(o1.toString()).toString());
-
                         }
                     } else {
                         o.put("cant_procesos", 0);
@@ -1029,11 +1013,9 @@ public class ControladorCobranza {
                         o2.put("total_nota", r2.getMonto_nota() == null ? "" : r2.getMonto_nota());
                         o2.put("select", "true");
                         array2.add(JSONSerializer.toJSON(o2.toString()).toString());
-
                     }
                     o.put("data2", JSONSerializer.toJSON(array2.toString()).toString());
-
-
+                    
                     rpta.setId(TO_Respuesta.EXITO);
                     rpta.setMensaje("DATOS CARGADOS CORRECTAMENTE");
                     rpta.setData(JSONSerializer.toJSON(o.toString()).toString());
@@ -1078,10 +1060,10 @@ public class ControladorCobranza {
 
             obj_send.put("data1", JSONSerializer.toJSON(array.toString()).toString());
 
-
             List<TbObjetoTipo> lista_objeto = delegateCM.buscarObjetoTipo("7002");
             TbProcesoJudicial procesoJudicial = delegateCobranza.buscar_ProcesoJudicial(num_proceso);
             JSONArray array2 = new JSONArray();
+            
             for (TbObjetoTipo obj : lista_objeto) {
                 JSONObject o = new JSONObject();
                 if (Integer.parseInt(obj.getTbObjetoTipoPK().getIdObjetoTipo()) > Integer.parseInt(procesoJudicial.getIdEstadoProcesoJudicialT())) {
@@ -1089,7 +1071,6 @@ public class ControladorCobranza {
                     o.put("descripcion", obj.getDescripcion());
                     array2.add(o);
                 }
-
             }
             obj_send.put("cant_estados", array2.size());
             obj_send.put("lista_estado", JSONSerializer.toJSON(array2.toString()).toString());
@@ -1114,7 +1095,6 @@ public class ControladorCobranza {
             Integer id_estado = Util_Request.getInt(request, "id_estado");
             String comentario = Util_Request.getString(request, "comentario");
 
-
             TbProcesoJudicial judicial = delegateCobranza.buscar_ProcesoJudicial(num_proceso);
             judicial.setIdEstadoProcesoJudicialT("" + id_estado);
 
@@ -1127,7 +1107,6 @@ public class ControladorCobranza {
             seguimiento.setIdUsuario(usuario_responsable);
             seguimiento.setTbProcesoJudicial(judicial);
             delegateCobranza.actualizarEstadoProcesoJudicial(judicial, seguimiento);
-
 
             rpta.setId(TO_Respuesta.EXITO);
             rpta.setMensaje("SE ACTUALIZO CORRECTAMENTE EL ESTADO DEL PROCESO JUDICIAL");
@@ -1144,8 +1123,8 @@ public class ControladorCobranza {
     String guardar_proceso_judicial(ModelMap modelo, HttpServletRequest request) {
         TO_Respuesta rpta = new TO_Respuesta();
         String msg = "";
+        
         try {
-
             String comentario = Util_Request.getString(request, "comentario");
             Long num_inscripcion = Util_Request.getLong(request, "num_inscripcion");
             String id_tipo_documento = Util_Request.getString(request, "id_tipo_documento");
@@ -1212,14 +1191,12 @@ public class ControladorCobranza {
                 o.put("monto_recibo", obj.getMonto_recibo());
                 o.put("cod_nota", obj.getCod_nota());
                 o.put("monto_nota", obj.getMonto_nota());
-
                 array.add(JSONSerializer.toJSON(o.toString()).toString());
             }
 
             rpta.setId(TO_Respuesta.EXITO);
             rpta.setData(JSONSerializer.toJSON(array.toString()).toString());
         } catch (Exception e) {
-            //verlog.warn("EXCEPTION", e);
             rpta.setId(TO_Respuesta.ERROR_EXCEPCION);
             rpta.setMensaje(e.toString());
         }
@@ -1247,7 +1224,6 @@ public class ControladorCobranza {
                     respuesta.setMensaje("CLIENTE YA SE ENCUENTRA SANEADO");
                 }
                 respuesta.setData(jsono.toString());
-
             } else {
                 respuesta.setId(TO_Respuesta.FRACASO);
                 respuesta.setMensaje("SUMINISTRO TIENE TODOS SUS RECIBOS CANCELADOS");
@@ -1280,7 +1256,6 @@ public class ControladorCobranza {
             listaNumCodigoNotas = delegateRecaudacion.guardarReciboFacturacionSanearCliente(numInscripcion, numResolucion, monto_total, fecha);
             respuesta.setId(TO_Respuesta.EXITO);            
             respuesta.setMensaje("CLIENTE SANEADO EXITOSAMENTE");
-
         } catch (ExceptionComercial ex) {
             respuesta.setId(TO_Respuesta.FRACASO);
             respuesta.setMensaje(ex.getMessage());
@@ -1323,7 +1298,6 @@ public class ControladorCobranza {
                 respuesta.setData(JSONSerializer.toJSON(buscarSuministroNumInscripcion).toString());
                 respuesta.setMensaje("SUMINISTRO ENCONTRADO CON FACTURACI&Oacute;N " + (buscarSuministroNumInscripcion.isFlagFacturacion() ? "ACTIVADA" : "CORTADA"));
             }
-
         } catch (ExceptionAdministrarSuministro ex) {
             respuesta.setId(TO_Respuesta.FRACASO);
             respuesta.setMensaje(ex.getMessage());
@@ -1481,7 +1455,6 @@ public class ControladorCobranza {
             archivoComprimidoDirectorio(request, res, fileName + ".tar.gz");
             File archivoExcelPadron = new File(fileName);
             verlog.debug("ARCHIVO EXCEL ELIMINADO: " + archivoExcelPadron.delete());
-
         } catch (Exception ex) {
             verlog.warn("EXCEPCI&Oacute;N en emitirPadronLecturas(): ", ex);
         }
@@ -1561,9 +1534,6 @@ public class ControladorCobranza {
             cf.setShrinkToFit(true);
             cf.setVerticalAlignment(VerticalAlignment.CENTRE);
             cf.setBorder(Border.ALL, BorderLineStyle.THIN);
-//            cf.setIndentation(10);
-//            cf.setWrap(false);
-
 
             WritableFont wfTitulo = new WritableFont(WritableFont.TIMES, fuente01, WritableFont.BOLD, true);
             wfTitulo.setColour(Colour.BLACK);
@@ -2320,8 +2290,7 @@ public class ControladorCobranza {
                 Label etiqueta = new Label(89, i++, temp.getLecturaMedidorMes3()!=null?temp.getLecturaMedidorMes3().toString():"", cf3);
                 sheet.addCell(etiqueta);
             }
-//            sheetSetting.setProtected(true);
-//            sheetSetting.setPassword("epsgrau@jdsoft");
+            
             sheetSetting.setLeftMargin(0.4);
             sheetSetting.setRightMargin(0.3);
             sheetSetting.setTopMargin(0.2);
@@ -2384,17 +2353,12 @@ public class ControladorCobranza {
     public @ResponseBody
     String buscarChequeTransferencia(HttpServletRequest request) throws Exception {
         TO_Respuesta respuesta = new TO_Respuesta();
+        
         try {
-//            Long idBanco = Util_Request.getLong(request, "idBanco");
-//            String numCheque = Util_Request.getStringUpper(request, "numCheque");
-//            String idTipoChequeTransferencia = Util_Request.getString(request, "idTipoChequeTransferencia");
             String codigoGenerado = Util_Request.getStringUpper(request, "codigoGenerado");
             Integer tipoBusqueda = Util_Request.getInt(request, "tipoBusqueda");
             TO_ChequeTransferencia tO_ChequeTransferencia = null;
             switch (tipoBusqueda) {
-                case 1:
-//                    tO_ChequeTransferencia = delegateCobranza.buscarChequeTransferenciaTO(idBanco, numCheque, idTipoChequeTransferencia);
-                    break;
                 case 2:
                     tO_ChequeTransferencia = delegateCobranza.buscarChequeTransferenciaCodigoGeneradoTO(codigoGenerado);
                     break;
@@ -2454,8 +2418,8 @@ public class ControladorCobranza {
             JSONObject jsono = JSONObject.fromObject(toChequeTransf, JSON_Util.getJsonConfigMayus());
             chequeTransf = (DatosRegistroChequeTransferencia) JSONObject.toBean(jsono, DatosRegistroChequeTransferencia.class);
             Parametro idTipoChTrT = Parametro.getTipoChequeTransferencia(chequeTransf.getIdTipoChequeTransferencia());
-//            System.out.println("chequeTransf idTipoRegimenT = " + chequeTransf.getIdTipoRegimenT());
             String respuestaRegistroChequeTransferencia = delegateCobranza.registrarChequeTransferencia(idTipoChTrT, chequeTransf);
+            
             if (respuestaRegistroChequeTransferencia != null) {
                 respuesta.setId(TO_Respuesta.EXITO);
                 respuesta.setMensaje("SE REGISTRÓ "+idTipoChTrT.getDescripcion()+" SATISFACTORIAMENTE. C&Oacute;DIGO GENERADO "+respuestaRegistroChequeTransferencia);
@@ -2528,7 +2492,7 @@ public class ControladorCobranza {
     public @ResponseBody
     String generarProgramaCortesAguaManual(ModelMap model, HttpServletRequest request) {
         TO_Respuesta respuesta = new TO_Respuesta();
-//        List<TO_SuministroProgramaCorteManual> lista = new ArrayList<TO_SuministroProgramaCorteManual>(1);
+        
         try {
             String cadenaSuministros="";
             JSONArray array = JSONArray.fromObject(request.getParameter("data"));
@@ -2550,8 +2514,6 @@ public class ControladorCobranza {
             }
             for (int i = 0; i < array.size(); i++) {
                 JSONObject jsono = array.getJSONObject(i);
-//                TO_SuministroProgramaCorteManual tempo = new TO_SuministroProgramaCorteManual();
-//                tempo.setNumInscripcion(jsono.getLong("numInscripcion"));
                 if (i == 0) {
                     idTipoServiceT = jsono.getString("idService");
                     codTipoAccion = jsono.getInt("idCorte");
@@ -2583,10 +2545,7 @@ public class ControladorCobranza {
 
                     }
                 }
-//                tempo.setIdTipoService(jsono.getString("idService"));
-//                tempo.setCodTipoAccion(jsono.getInt("idCorte"));
                 cadenaSuministros += ","+jsono.getLong("numInscripcion");
-//                lista.add(tempo);
             }
             if(numInscripcionReferencia != null){
                 TbSuministro tbSuministro = delegateCatastro.consultarSuministro(numInscripcionReferencia);
@@ -2649,7 +2608,6 @@ public class ControladorCobranza {
     public @ResponseBody
     String generarProgramaLevantamientoManual(ModelMap model, HttpServletRequest request) {
         TO_Respuesta respuesta = new TO_Respuesta();
-//        List<TO_SuministroProgramaCorteManual> lista = new ArrayList<TO_SuministroProgramaCorteManual>(1);
         try {
             String cadenaSuministros="";
             JSONArray array = JSONArray.fromObject(request.getParameter("data"));
@@ -2681,7 +2639,6 @@ public class ControladorCobranza {
                         case IdTipoAccion_LevantamientoConexionDesague:
                             idTipoServicioLevantar = "2";
                             break;
-
                     }
                 }
                 cadenaSuministros += ","+jsono.getLong("numInscripcion");
@@ -2696,42 +2653,25 @@ public class ControladorCobranza {
                     throw new ExceptionComercial("SUMINISTRO NO ENCONTRADO");
                 }
             }
+            
             cadenaSuministros = (cadenaSuministros==null)?"":cadenaSuministros.substring(1,cadenaSuministros.length());
             String dniUsuario = serviUsuario.getDniUsuario();
-//            TbCronogramaFacturacion cronogramaFacturacion = delegateFacturacion.obtenerCronograma(new TbCronogramaFacturacionPK(anio, mes, id_provincia, id_distrito, id_ciclo));
-                        
-//            if (cronogramaFacturacion != null) {
-                Fecha ahora = new Fecha();
-//                int diaInicioGeneracionCortes = new Fecha(cronogramaFacturacion.getFechaInicioCortes()).getAnio() * 365 + new Fecha(cronogramaFacturacion.getFechaInicioCortes()).getDiaAnio();
-//                int diaFinGeneracionCortes = new Fecha(cronogramaFacturacion.getFechaFinCortes()).getAnio() * 365 + new Fecha(cronogramaFacturacion.getFechaFinCortes()).getDiaAnio();
-                int dia_actual = ahora.getAnio() * 365 + ahora.getDiaAnio();
-//                if (dia_actual >= diaInicioGeneracionCortes && dia_actual <= diaFinGeneracionCortes) {
-                    String mensaje = delegateCobranza.generarProgramaLevantamientoManualByStoredProcedureNeo(anio, mes, id_provincia, id_distrito, id_ciclo, dniUsuario, cadenaSuministros, idTipoServiceT, codTipoAccion, idTipoServicioLevantar);
-                    String[] arrayMensaje = mensaje.split("\\*\\*\\*");
-                    JSONObject obj = new JSONObject();
-                    if (Integer.parseInt(arrayMensaje[1]) > 0) {
-                        respuesta.setId(TO_Respuesta.EXITO);
-                        respuesta.setMensaje("SE GENER&Oacute; PROGRAMA DE LEVANTAMIENTOS N&#176; " + arrayMensaje[1] + ", CON " + arrayMensaje[2] + " LEVANTAMIENTOS");
-                        obj.put("numPrograma", arrayMensaje[1]);
-                        obj.put("cantCortesEncontrados", arrayMensaje[2]);
-                        obj.put("cantCortesPorGenerar", arrayMensaje[3]);
-                        respuesta.setData(JSONSerializer.toJSON(obj).toString());
-                    } else {
-                        respuesta.setId(TO_Respuesta.FRACASO);
-                        respuesta.setMensaje("NO SE ENCONTRARON SUMINISTROS PARA LEVANTAMIENTOS CON LOS PAR&Aacute;METROS SELECCIONADOS ");
-                    }
-               /* } else {
-                    respuesta.setId(TO_Respuesta.FRACASO);
-                    if (dia_actual < diaInicioGeneracionCortes) {
-                        respuesta.setMensaje("LA FECHA ESTABLECIDA PARA EMPEZAR A GENERAR PROGRAMA DE CORTES ES EL DIA: " + new Fecha(cronogramaFacturacion.getFechaInicioCortes()).getFecha());
-                    } else {
-                        respuesta.setMensaje("YA NO PUEDE GENERAR PROGRAMAS DE CORTES:  FECHA DE FIN DE GENERACION DE PROGRAMA DE CORTES FUE EL DIA : " + new Fecha(cronogramaFacturacion.getFechaFinCortes()).getFecha());
-                    }
-                }*/
-            /*} else {
-                respuesta.setId(TO_Respuesta.FRACASO);
-                respuesta.setMensaje("NO SE HA GENERADO EL CRONOGRAMA DE FACTURACION PARA ESTE CICLO");
-            }*/
+			Fecha ahora = new Fecha();
+			int dia_actual = ahora.getAnio() * 365 + ahora.getDiaAnio();
+			    String mensaje = delegateCobranza.generarProgramaLevantamientoManualByStoredProcedureNeo(anio, mes, id_provincia, id_distrito, id_ciclo, dniUsuario, cadenaSuministros, idTipoServiceT, codTipoAccion, idTipoServicioLevantar);
+			    String[] arrayMensaje = mensaje.split("\\*\\*\\*");
+			JSONObject obj = new JSONObject();
+			if (Integer.parseInt(arrayMensaje[1]) > 0) {
+			    respuesta.setId(TO_Respuesta.EXITO);
+			    respuesta.setMensaje("SE GENER&Oacute; PROGRAMA DE LEVANTAMIENTOS N&#176; " + arrayMensaje[1] + ", CON " + arrayMensaje[2] + " LEVANTAMIENTOS");
+			obj.put("numPrograma", arrayMensaje[1]);
+			obj.put("cantCortesEncontrados", arrayMensaje[2]);
+			obj.put("cantCortesPorGenerar", arrayMensaje[3]);
+			    respuesta.setData(JSONSerializer.toJSON(obj).toString());
+			} else {
+			    respuesta.setId(TO_Respuesta.FRACASO);
+			    respuesta.setMensaje("NO SE ENCONTRARON SUMINISTROS PARA LEVANTAMIENTOS CON LOS PAR&Aacute;METROS SELECCIONADOS ");
+			}
         } catch (ExceptionComercial ex) {
             respuesta.setMensaje(ex.toString());
             respuesta.setId(TO_Respuesta.FRACASO);
@@ -2812,6 +2752,7 @@ public class ControladorCobranza {
     public @ResponseBody
     String generarProgramaCortesDrastico(ModelMap modelo, HttpServletRequest request) {
         TO_Respuesta respuesta = new TO_Respuesta();
+        
         try {
             int id_provincia = Util_Request.getInt(request, "idProvincia");
             int id_distrito = Util_Request.getInt(request, "idDistrito");
@@ -2821,13 +2762,11 @@ public class ControladorCobranza {
             int id_sector = Util_Request.getInt(request, "idSector");
             int num_zona = Util_Request.getInt(request, "numZona");
             Long canCortes = Util_Request.getLong(request, "canCortes");
-//            Boolean prioridadMesesAdeudados = Util_Request.getBoolean(request, "prioridadMesesAdeudados");
             Boolean flagPorRangoDeuda = Util_Request.getBoolean(request, "flagPorRangoDeuda");
             Double rangoInferior = Util_Request.getDouble(request, "rangoInferior");
             Double rangoSuperior = Util_Request.getDouble(request, "rangoSuperior");
             Integer opcionNumMeses = Util_Request.getInt(request, "opcionNumMeses");
             Integer numMeses = Util_Request.getInt(request, "numMeses");
-            //JSONArray arrayIdCat = JSONArray.fromObject(request.getParameter("arrayIdCat"));
             String cadenaIdCategorias = Util_Request.getString(request,"cadenaIdCategorias");
             verlog.debug("cadenaIdCategorias1: "+cadenaIdCategorias);
             String cadenaIdZonas = Util_Request.getString(request,"cadenaIdZonas");
@@ -2837,12 +2776,13 @@ public class ControladorCobranza {
             String idTipoService = Util_Request.getString(request, "idTipoService");
             String cadenaSuministros="";
             JSONArray jsona = JSONArray.fromObject(string);
+            
             for (int i = 0; i < jsona.size(); i++) {
                 JSONObject jSONObject = jsona.getJSONObject(i);
                 cadenaSuministros += ","+jSONObject.getString("numSuministro");
             }
+            
             cadenaSuministros = (cadenaSuministros==null)?"":cadenaSuministros.substring(1,cadenaSuministros.length());
-//            verlog.info("cadenaSuministros: "+cadenaSuministros);
             String dniUsuario = serviUsuario.getDniUsuario();
             
             TbCronogramaFacturacion cronogramaFacturacion = delegateFacturacion.obtenerCronograma(new TbCronogramaFacturacionPK(anio, mes, id_provincia, id_distrito, id_ciclo));
@@ -2894,6 +2834,7 @@ public class ControladorCobranza {
     @RequestMapping(value = "buscarPrevioProgramaCortesDesague.htm")
     public @ResponseBody
     String buscarPrevioProgramaCortesDesague(HttpServletRequest request) {
+    	
         TO_Respuesta respuesta = new TO_Respuesta();
         int id_provincia = Util_Request.getInt(request, "idProvincia");
         int id_distrito = Util_Request.getInt(request, "idDistrito");
@@ -2903,13 +2844,11 @@ public class ControladorCobranza {
         int id_sector = Util_Request.getInt(request, "idSector");
         int num_zona = Util_Request.getInt(request, "numZona");
         Integer canCortes = Util_Request.getInt(request, "canCortes");
-//            Boolean prioridadMesesAdeudados = Util_Request.getBoolean(request, "prioridadMesesAdeudados");
         Boolean flagPorRangoDeuda = Util_Request.getBoolean(request, "flagPorRangoDeuda");
         Double rangoInferior = Util_Request.getDouble(request, "rangoInferior");
         Double rangoSuperior = Util_Request.getDouble(request, "rangoSuperior");
         Integer opcionNumMeses = Util_Request.getInt(request, "opcionNumMeses");
         Integer numMeses = Util_Request.getInt(request, "numMeses");
-        //JSONArray arrayIdCat = JSONArray.fromObject(request.getParameter("arrayIdCat"));
         String cadenaIdCategorias = Util_Request.getString(request,"cadenaIdCategorias");
         verlog.info("cadenaIdCategorias1: "+cadenaIdCategorias);
         String cadenaIdZonas = Util_Request.getString(request,"cadenaIdZonas");
@@ -2918,8 +2857,8 @@ public class ControladorCobranza {
         verlog.info("cadenaIdCategorias2: "+cadenaIdCategorias);
         verlog.info("cadenaIdZonas: "+cadenaIdZonas);
         List<TableBeanBinding_PrevioProgramaCortes> lista;
+        
         try {
-            
             TbCronogramaFacturacion cronogramaFacturacion = delegateFacturacion.obtenerCronograma(new TbCronogramaFacturacionPK(anio, mes, id_provincia, id_distrito, id_ciclo));
            
             if (cronogramaFacturacion != null) {
@@ -2960,6 +2899,7 @@ public class ControladorCobranza {
     public @ResponseBody
     String generarProgramaCortesDesague(ModelMap modelo, HttpServletRequest request) {
         TO_Respuesta respuesta = new TO_Respuesta();
+        
         try {
             int id_provincia = Util_Request.getInt(request, "idProvincia");
             int id_distrito = Util_Request.getInt(request, "idDistrito");
@@ -2969,13 +2909,11 @@ public class ControladorCobranza {
             int id_sector = Util_Request.getInt(request, "idSector");
             int num_zona = Util_Request.getInt(request, "numZona");
             Long canCortes = Util_Request.getLong(request, "canCortes");
-//            Boolean prioridadMesesAdeudados = Util_Request.getBoolean(request, "prioridadMesesAdeudados");
             Boolean flagPorRangoDeuda = Util_Request.getBoolean(request, "flagPorRangoDeuda");
             Double rangoInferior = Util_Request.getDouble(request, "rangoInferior");
             Double rangoSuperior = Util_Request.getDouble(request, "rangoSuperior");
             Integer opcionNumMeses = Util_Request.getInt(request, "opcionNumMeses");
             Integer numMeses = Util_Request.getInt(request, "numMeses");
-            //JSONArray arrayIdCat = JSONArray.fromObject(request.getParameter("arrayIdCat"));
             String cadenaIdCategorias = Util_Request.getString(request,"cadenaIdCategorias");
             verlog.debug("cadenaIdCategorias1: "+cadenaIdCategorias);
             String cadenaIdZonas = Util_Request.getString(request,"cadenaIdZonas");
@@ -2985,12 +2923,12 @@ public class ControladorCobranza {
             String idTipoService = Util_Request.getString(request, "idTipoService");
             String cadenaSuministros="";
             JSONArray jsona = JSONArray.fromObject(string);
+            
             for (int i = 0; i < jsona.size(); i++) {
                 JSONObject jSONObject = jsona.getJSONObject(i);
                 cadenaSuministros += ","+jSONObject.getString("numSuministro");
             }
             cadenaSuministros = (cadenaSuministros==null)?"":cadenaSuministros.substring(1,cadenaSuministros.length());
-//            verlog.info("cadenaSuministros: "+cadenaSuministros);
             String dniUsuario = serviUsuario.getDniUsuario();
             
             TbCronogramaFacturacion cronogramaFacturacion = delegateFacturacion.obtenerCronograma(new TbCronogramaFacturacionPK(anio, mes, id_provincia, id_distrito, id_ciclo));
@@ -3061,38 +2999,17 @@ public class ControladorCobranza {
         verlog.info("cadenaIdCategorias2: "+cadenaIdCategorias);
         verlog.info("cadenaIdZonas: "+cadenaIdZonas);
         List<TableBeanBinding_PrevioProgramaCortes> lista;
+        
         try {
-            
-            //TbCronogramaFacturacion cronogramaFacturacion = delegateFacturacion.obtenerCronograma(new TbCronogramaFacturacionPK(anio, mes, id_provincia, id_distrito, id_ciclo));
-           
-            //if (cronogramaFacturacion != null) {
-                Fecha ahora = new Fecha();
-                /*int diaInicioGeneracionCortes = new Fecha(cronogramaFacturacion.getFechaInicioCortes()).getAnio() * 365 + new Fecha(cronogramaFacturacion.getFechaInicioCortes()).getDiaAnio();
-                int diaFinGeneracionCortes = new Fecha(cronogramaFacturacion.getFechaFinCortes()).getAnio() * 365 + new Fecha(cronogramaFacturacion.getFechaFinCortes()).getDiaAnio();
-                int dia_actual = ahora.getAnio() * 365 + ahora.getDiaAnio();
-                if (dia_actual >= diaInicioGeneracionCortes && dia_actual <= diaFinGeneracionCortes) {*/
-                    lista = delegateCobranza.obtenerPrevioProgramaLevantamientoAgua(anio, mes, id_provincia, id_distrito, id_ciclo, id_sector, cadenaIdZonas, cadenaIdCategorias, opcionCasoLevantamiento, canLevantamientos);
-                    if (lista != null && !lista.isEmpty()) {
-                        respuesta.setId(TO_Respuesta.EXITO);
-                        respuesta.setData(JSONSerializer.toJSON(lista).toString());
-                        respuesta.setMensaje("SE ENCONTRÓ "+lista.size() +" SUMINISTRO(S) PARA LEVANTAMIENTO");
-                    } else {
-                        respuesta.setId(TO_Respuesta.FRACASO);
-                        respuesta.setMensaje("NO SE ENCONTRARON SUMINISTROS CON LOS PAR&Aacute;METROS SELECCIONADOS ");
-                    }/*
-                } else {
-                    respuesta.setId(TO_Respuesta.FRACASO);
-                    if (dia_actual < diaInicioGeneracionCortes) {
-                        respuesta.setMensaje("LA FECHA ESTABLECIDA PARA EMPEZAR A GENERAR PROGRAMA DE CORTES ES EL DÍA: " + new Fecha(cronogramaFacturacion.getFechaInicioCortes()).getFecha());
-                    } else {
-                        respuesta.setMensaje("YA NO PUEDE GENERAR PROGRAMAS DE CORTES:  FECHA DE FIN DE GENERACIÓN DE PROGRAMA DE CORTES FUE EL DÍA : " + new Fecha(cronogramaFacturacion.getFechaFinCortes()).getFecha());
-                    }
-                }*/
-                /*
-            } else {
-                respuesta.setId(TO_Respuesta.FRACASO);
-                respuesta.setMensaje("NO SE HA GENERADO EL CRONOGRAMA DE FACTURACION PARA ESTE CICLO");
-            }*/
+	        lista = delegateCobranza.obtenerPrevioProgramaLevantamientoAgua(anio, mes, id_provincia, id_distrito, id_ciclo, id_sector, cadenaIdZonas, cadenaIdCategorias, opcionCasoLevantamiento, canLevantamientos);
+	        if (lista != null && !lista.isEmpty()) {
+	            respuesta.setId(TO_Respuesta.EXITO);
+	            respuesta.setData(JSONSerializer.toJSON(lista).toString());
+	            respuesta.setMensaje("SE ENCONTRÓ "+lista.size() +" SUMINISTRO(S) PARA LEVANTAMIENTO");
+	        } else {
+	            respuesta.setId(TO_Respuesta.FRACASO);
+	            respuesta.setMensaje("NO SE ENCONTRARON SUMINISTROS CON LOS PAR&Aacute;METROS SELECCIONADOS ");
+	        }
         } catch (Exception e) {
             respuesta.setId(TO_Respuesta.ERROR_EXCEPCION);
             respuesta.setMensaje("EXCEPTION:" + e.toString());
@@ -3183,7 +3100,6 @@ public class ControladorCobranza {
             @RequestParam(required = true, defaultValue = "") Integer idSector,
             @RequestParam(required = true, defaultValue = "") Integer idCiclo,
             @RequestParam(required = true, defaultValue = "") Integer numZona,
-            //@RequestParam(required = true, defaultValue = "") String idEstadoPredioT,
             @RequestParam(required = true, defaultValue = "") String idSituacionConaguaT,
             @RequestParam(required = true, defaultValue = "") String idClaseCategoriaT,
             @RequestParam(required = true, defaultValue = "") String idModoConvenioT,
@@ -3302,12 +3218,6 @@ public class ControladorCobranza {
     {
         TO_Respuesta rpta = new TO_Respuesta();
         try {
-//            String cadenaSuministro = "";
-//            JSONArray jsona = JSONArray.fromObject(suministros);
-//            for (int i = 0; i < jsona.size(); i++) {
-//                JSONObject jSONObject = jsona.getJSONObject(i);
-//                cadenaSuministro += jSONObject.getString("numSuministro")+ (i==jsona.size()-1?"":",");
-//            }
             String cadenaSuministro = Util_Request.getStringFromJSONArray(suministros, "numSuministro");
             BigInteger idGestionCobranza = delegateCobranza.gestionCobranzaDetalleGuardar(idTipoGestionCobranzaT, idProvincia, idDistrito, idSector, idCiclo, numZona, idSituacionConaguaT, idClaseCategoriaT, idModoConvenioT, deudaMinima, idProvinciaDet, idDistritoDet, idCategoriaDet, idSectorDet, numCaso, desCaso, flagTotalizado, flagArchivo, nombreArchivo, cadenaSuministro, recibosVencidos);
             rpta.setId(TO_Respuesta.EXITO);
@@ -3332,12 +3242,10 @@ public class ControladorCobranza {
             @RequestParam(required = true, defaultValue = "") Boolean recibosVencidos)            
     {
         TO_Respuesta rpta = new TO_Respuesta();
-        try {            
-            List<TO_GestionCobranzaSeguimiento> lista = delegateCobranza.gestionCobranzaSeguimiento(idGestionCobranza, recibosVencidos);      
-//            TO_GestionCobranzaMonitoreo to_GestionCobranzaMonitoreo = delegateCobranza.gestionCobranzaSeguimiento(idGestionCobranza);
+        try {
+            List<TO_GestionCobranzaSeguimiento> lista = delegateCobranza.gestionCobranzaSeguimiento(idGestionCobranza, recibosVencidos);
             rpta.setId(TO_Respuesta.EXITO);
             rpta.setMensaje("CONSULTA GENERADA CORRECTAMENTE");
-//            rpta.setData(JSONSerializer.toJSON(to_GestionColistabranzaMonitoreo).toString());          
             rpta.setData(JSONSerializer.toJSON(lista).toString());          
         } catch (ExceptionComercial ec) {            
             //verlog.warn(ec.toString(), ec);
@@ -3358,7 +3266,6 @@ public class ControladorCobranza {
             String parametros_request = Util_Request.getString(req, "parametros");
             JSONArray array_parametros = JSONArray.fromObject(parametros_request);            
             Map parametros = Utiles_Varios.obtenerParametrosRequestFromArrayJSON(array_parametros);
-//            parametros.put("id_usuario", serviUsuario.getDniUsuario());
             parametros.put("id_provincia", serviUsuario.getIdProvinciaUsuario());
             parametros.put("id_distrito", serviUsuario.getIdDistritoUsuario());
             parametros.put("SUBREPORT_DIR", helper.Utiles_Recursos.getSUBREPORT_DIR());
@@ -3401,7 +3308,6 @@ public class ControladorCobranza {
         } finally {
             return JSONSerializer.toJSON(respuesta).toString();
         }
-
     }
     
     @RequestMapping(value = "guardarEdicionChequeTransferencia.htm")
@@ -3513,17 +3419,18 @@ public class ControladorCobranza {
     public @ResponseBody
     String obtenerPrevioReaperturasSuministroGRS_COB(ModelMap modelo, HttpServletRequest request) {
         TO_Respuesta respuesta = new TO_Respuesta();
+        
         try {
             int idProvincia = Util_Request.getInt(request, "idProvincia");
             int idDistrito = Util_Request.getInt(request, "idDistrito");
             String fechaPago = Util_Request.getString(request, "fechaPago");
             List<me_TableBeanBinding_Previo_Suministros_Reapertura> list = null;
             list = this.delegateCobranza.getListaSuministrosAlDiaParaReaperturas(idProvincia, idDistrito, fechaPago);
+            
             if (list!= null && !list.isEmpty()) {
                 respuesta.setId(TO_Respuesta.EXITO);
                 respuesta.setData(JSONSerializer.toJSON(list).toString());
                 respuesta.setMensaje("N&Uacute;MERO DE SUMINISTROS PARA GENERAR REAPERTURAS: " + list.size());
-
             } else {
                 respuesta.setId(TO_Respuesta.FRACASO);
                 respuesta.setMensaje("NO SE ENCONTRARON SUMINISTROS PARA GENERAR REAPERTURAS");
@@ -3553,6 +3460,7 @@ public class ControladorCobranza {
             String fechaPago = Util_Request.getString(request, "fechaPago");
             String idTipoService = Util_Request.getString(request, "idTipoService");
             List<Long> suministrosParaGenerarReapertura = new ArrayList<Long>(1);
+            
             for (int i = 0; i < jsona.size(); i++) {
                 JSONObject jSONObject = jsona.getJSONObject(i);
                 suministrosParaGenerarReapertura.add(jSONObject.getLong("numIncripcion"));
@@ -3582,6 +3490,7 @@ public class ControladorCobranza {
     public @ResponseBody
     String generarCargaTrabajoOperador(ModelMap model, HttpServletRequest request) {
         TO_Respuesta respuesta = new TO_Respuesta();
+        
         try {
             String cadenaSuministros="";
             JSONArray array = JSONArray.fromObject(request.getParameter("data"));
@@ -3671,6 +3580,7 @@ public class ControladorCobranza {
     String GenerarReporte_CargaTrabajoOperador(ModelMap modelo, HttpServletRequest req, HttpServletResponse res) {
         long numCargaTrabajo = Util_Request.getLong(req, "numCargaTrabajo");
         String tipoMotivoCargaTrabajo ="";
+        
         try {
             Map parametros = new HashMap();
             TbCargaTrabajo tbCargaTrabajo = delegateCobranza.buscarTbCargaTrabajo(numCargaTrabajo);

@@ -7682,6 +7682,7 @@ public class ControladorMAC {
   @RequestMapping(value = "registrarReclamo.htm")
   public @ResponseBody String registrarReclamo(ModelMap modelo, HttpServletRequest request) {
     TO_Respuesta respuesta = new TO_Respuesta();
+    
     try {
       System.out.println("pk registrarReclamo.htm");
       int idTipoPlataformaT = Util_Request.getInt(request, "idTipoPlataformaT");
@@ -7711,8 +7712,6 @@ public class ControladorMAC {
       JSONObject jsonSolicitante = JSONObject.fromObject(request.getParameter("objSolicitante"));
       JSONArray recibosSeleccionados = JSONArray.fromObject(request.getParameter("recibosSele"));
       JSONArray listaPruebas = JSONArray.fromObject(request.getParameter("pruebas"));
-      System.out.println("==== recibosSeleccionados: " + recibosSeleccionados);
-      System.out.println("==== fechaHoraInicioAtencion: " + fechaHoraInicioAtencion);
 
       List<TO_ReciboFacturacion> listaRecibosFacturacion = new ArrayList<TO_ReciboFacturacion>(1);
       Date fecha = Calendar.getInstance().getTime();
@@ -7727,17 +7726,14 @@ public class ControladorMAC {
       pojoReclamo.setFlagSolicitaContrastacion(flagSolicitaContrastacion);
       pojoReclamo.setFundamentoReclamo(fundamentoReclamo);
       pojoReclamo.setIdTipoSolicitanteReclamo(idTipoSolicitanteReclamo);
-      pojoReclamo.setIdDocumentoIdentidadTitular(idDocumentoIdentidadTitular);// Por data viene
-                                                                              // id_tipo_documento_t
-                                                                              // = 9,
-                                                                              // "CORRE.PRO-DIS" e
-                                                                              // idCliente =
-                                                                              // num_inscripcion
+      pojoReclamo.setIdDocumentoIdentidadTitular(idDocumentoIdentidadTitular);
+      // Por data viene id_tipo_documento_t = 9, "CORRE.PRO-DIS" e idCliente = num_inscripcion
+      
       pojoReclamo.setIdUsuarioRegistroReclamo(serviUsuario.getDniUsuarioPlataforma());
       pojoReclamo.setNombreUsuarioRegistroReclamo(serviUsuario.getUsuarioLogueadoPlataforma());
-      pojoReclamo.setIdEstadoReclamoT(Parametro.IdEstadoReclamo_EN_ATENCION.getVal());// RECEPCIONADO
-                                                                                      // SERÁ LUEGO
-                                                                                      // DEFIIDO
+      pojoReclamo.setIdEstadoReclamoT(Parametro.IdEstadoReclamo_EN_ATENCION.getVal());
+      // RECEPCIONADO SERÁ LUEGO DEFIIDO
+      
       pojoReclamo.setFechaInspeccion(Calendar.getInstance().getTime());
       pojoReclamo.setFechaNegociacion(Calendar.getInstance().getTime());
       pojoReclamo.setNumSeguimientoUlt(Parametro.IdEstadoReclamo_RECEPCIONADO.getInt());
@@ -7823,12 +7819,11 @@ public class ControladorMAC {
       List<String> relacionPruebasPresentadas = new ArrayList<String>(1);
       System.out.println("listaPruebas: " + listaPruebas.toString());
       System.out.println("=== listaPruebas.size(): " + listaPruebas.size());
+      
       for (int i = 0; i < listaPruebas.size(); i++) {
-        JSONObject miPruebaJSON = listaPruebas.optJSONObject(i); // cambiamos getJSONObject por
-                                                                 // optJSONObject porque el primero
-                                                                 // me genera un objeto nullo que
-                                                                 // llego en JSonArray en variable
-                                                                 // listaPruebas
+        JSONObject miPruebaJSON = listaPruebas.optJSONObject(i);
+        // cambiamos getJSONObject por optJSONObject porque el primero me genera un objeto nullo que llego en JSonArray en variable listaPruebas
+        
         if (miPruebaJSON != null) {
           System.out.println("miPruebaJSON: " + miPruebaJSON);
           relacionPruebasPresentadas.add(miPruebaJSON.getString("descripcion"));
@@ -7843,16 +7838,11 @@ public class ControladorMAC {
       TbReclamoInspeccionExterna tbReclamoInspeccionExterna = null;
       TbReclamoInspeccionPersona tbReclamoInspeccionPersona = null;
       TbReclamoInspeccionInterna tbReclamoInspeccionInterna = null;
-      // if (tbTipoReclamoProblema.isFlagRequiereInspeccion()) {
-      if (flagSolicitaInspeccion) { // Se supone que para problemas que pasan a reclamo no deberian
-                                    // nunca solicitar inspepccion
+      
+      if (flagSolicitaInspeccion) {
+    	  // Se supone que para problemas que pasan a reclamo no deberian nunca solicitar inspepccion
         tbReclamoInspeccionExterna = new TbReclamoInspeccionExterna();
-        // tbReclamoInspeccionExterna.setTbReclamo(tbReclamo);antes save TbReclamo luego save
-        // tbReclamoInspeccionExterna --> transaction
         tbReclamoInspeccionExterna.setNumInscripcion(pojoReclamo.getNumInscripcion());
-        // tbReclamoInspeccionExterna.setFecha(Calendar.getInstance().getTime());
-        // delegateReclamos.registrarTbReclamoInspeccionExterna(tbReclamoInspeccionExterna);//en
-        // reclamoDao
         TbPredio tbPredio = (tbSuministro == null) ? null
             : delegateCatastro.buscarPredio(tbSuministro.getTbPredio().getNumPredio());
         tbReclamoInspeccionPersona = new TbReclamoInspeccionPersona();
@@ -7886,6 +7876,7 @@ public class ControladorMAC {
       orr.setTbReclamoInspeccionExterna(tbReclamoInspeccionExterna);
       orr.setTbReclamoInspeccionPersona(tbReclamoInspeccionPersona);
       orr.setTbReclamoInspeccionInterna(tbReclamoInspeccionInterna);
+      
       TbReclamo tbReclamo = delegateReclamos.registrarReclamo(orr);
       long idCorrReclamo = tbReclamo.getIdCorrReclamo();
       respuesta.setData("" + idCorrReclamo);
@@ -16184,6 +16175,7 @@ public class ControladorMAC {
   // REMOTO SOLICITUD IMPUGNACION
   public @ResponseBody String validarReclamoParaSolicitudImpugnacion(HttpServletRequest request) {
     TO_Respuesta respuesta = new TO_Respuesta();
+    
     try {
       long numReclamo = Util_Request.getLong(request, "numReclamo");
       delegateMAC.verificarSiTieneSolicitudImpugnacionPendiente(numReclamo);
@@ -16194,15 +16186,6 @@ public class ControladorMAC {
       respuesta.setId(TO_Respuesta.EXITO);
       respuesta.setMensaje(mensaje);
       respuesta.setData(JSONSerializer.toJSON(dataSolicitudImpugnacion).toString());//
-      // if
-      // (Parametro.IdEstadoReclamo_EN_ATENCION.compare(reclamoParaReconsideracion.getIdEstadoReclamo()))
-      // respuesta.setMensaje("RECLAMO PENDIENTE ENCONTRADO");
-      // else respuesta.setMensaje("RECLAMO SE ENCUENTRA EN ESTADO " +
-      // reclamoParaReconsideracion.getDescEstadoReclamo());
-      // EL SISTEMA YA CONTROLA CUANDO FINALIZAR RECLAMOS
-      // if (reclamoParaReconsideracion.getNumDiasExtemporaneo() > 0) respuesta.setMensaje("PLAZO
-      // VENCIDO PARA PRESENTAR RECURSO DE RECONSIDERACION. SE GENERARA RESOLUCION POR
-      // EXTEMPORANEIDAD SIN MAYOR TRÁMITE");
     } catch (ExceptionComercial ec) {
       respuesta.setId(TO_Respuesta.FRACASO);
       respuesta.setMensaje(ec.toString());
@@ -16218,6 +16201,7 @@ public class ControladorMAC {
   // REMOTO PLANTILLA registrarSolicitudReclamo
   public String registrarSolicitudImpugnacion(HttpServletRequest request) {
     TO_Respuesta respuesta = new TO_Respuesta();
+    
     try {
       String idTipoSolicitanteImpugnacionT =
           Util_Request.getString(request, "idTipoSolicitanteImpugnacionT");
@@ -16227,6 +16211,7 @@ public class ControladorMAC {
           .fromObject(request.getParameter("datosComplementariosSolicitanteRepresentante"));
       JSONArray jsonRecibos = JSONArray.fromObject(request.getParameter("recibos"));
       List<Long> arrayIdsRecibosFacturacion = new ArrayList<Long>(1);
+      
       for (int i = 0; i < jsonRecibos.size(); i++) {
         JSONObject documento = jsonRecibos.getJSONObject(i);
         Long idCorrRecibo = documento.getLong("idCorrRecibo");
@@ -16335,8 +16320,8 @@ public class ControladorMAC {
     datosSolicitudRecepcion.setIdTipoServicioT(tbSuministro.getIdTipoServicioT());
     datosSolicitudRecepcion
         .setIdUsuarioRecepcion(servicioUsuario.getIdUsuarioLogueadoTipoPlataforma());
-    datosSolicitudRecepcion.setFechaVencimiento(fechaAhora); // PAra setear directo
-                                                             // ObjetoRegistrarSolicitudServicio
+    datosSolicitudRecepcion.setFechaVencimiento(fechaAhora);
+    // PAra setear directo ObjetoRegistrarSolicitudServicio
 
     // DATOS COMPLEMENTARIOS
     TbPredio tbPredio = tbSuministro.getTbPredio();
@@ -16534,7 +16519,6 @@ public class ControladorMAC {
         .setIdCorrNegociacionUltima(datosSolicitudImpugnacion.getIdCorrNegociacionUltima());
     tbSolicitudServicioImpugnacion.setIdCorrReclamoResolucionUltima(
         datosSolicitudImpugnacion.getIdCorrReclamoResolucionUltima());
-    // tbSolicitudServicioImpugnacion.setFechaResolucionUltima(datosSolicitudImpugnacion.getFechaResolucionUltima());
     tbSolicitudServicioImpugnacion
         .setFechaResolucionUltima(new SimpleDateFormat("yyyy-MM-dd HH:mm:ss.SSS")
             .parse(datosSolicitudImpugnacion.getFechaResolucionUltima()));
@@ -16615,7 +16599,7 @@ public class ControladorMAC {
       datosSolicitudRecepcion.setTbSolicitudServicioImpugnacionDocumentosAdjuntosCollection(
           (ArrayList<TbSolicitudServicioImpugnacionDocumentosAdjuntos>) tbSolicitudServicioImpugnacionDocumentosAdjuntosCollection);
     }
-    // String breveDescripcionImpugnacion="";
+    
     Collection<TbSolicitudServicioImpugnacionRecibos> tbSolicitudServicioImpugnacionRecibosCollection;
     List<Long> listaRecibos = datosSolicitudImpugnacion.getListaRecibos();
     if (!listaRecibos.isEmpty()) {
@@ -16626,15 +16610,12 @@ public class ControladorMAC {
             new TbSolicitudServicioImpugnacionRecibos();
         tbSolicitudServicioImpugnacionRecibos
             .setTbSolicitudServicioImpugnacion(tbSolicitudServicioImpugnacion);
-        // tbSolicitudServicioImpugnacionRecibos.setTbSolicitudServicio(tbSolicitudServicio);
         tbSolicitudServicioImpugnacionRecibos.setTbSuministro(tbSuministro);
         TbReciboFacturacion tbReciboFacturacion = delegateMAC.buscarReciboFacturacion(idRecibo);
         tbSolicitudServicioImpugnacionRecibos
-            .setIdTipoReciboT(Parametro.idTipoReciboSolicitudConvenioT_RECIBO_FACTURACION.getVal()); // =
-                                                                                                     // que
-                                                                                                     // solicitud
-                                                                                                     // de
-                                                                                                     // convenio
+            .setIdTipoReciboT(Parametro.idTipoReciboSolicitudConvenioT_RECIBO_FACTURACION.getVal());
+        // = que solicitud de convenio
+        
         tbSolicitudServicioImpugnacionRecibos.setDesTipoReciboT("RECIBO FACTURACION");
         tbSolicitudServicioImpugnacionRecibos.setIdCorrRecibo(idRecibo);
         String codigoRecibo =
@@ -16822,8 +16803,8 @@ public class ControladorMAC {
       return JSONSerializer.toJSON(respuesta).toString();
     }
   }
+  
   // =======HERRAMIENTA SOLICITUD DE IMPUGNACIONSolicitudImpugnac
-
   @RequestMapping(value = "buscarSolicitudImpugnacion.htm")
   public @ResponseBody String buscarSolicitudImpugnacion(ModelMap modelo,
       HttpServletRequest request) throws Exception {
@@ -16861,12 +16842,9 @@ public class ControladorMAC {
     TO_Respuesta respuesta = new TO_Respuesta();
     try {
       Long numSolicitud = Util_Request.getLong(request, "numSolicitud");
-      // Date hora1 = Calendar.getInstance().getTime(); System.out.println("TIEMPO_1: " + hora1);
+      
       TbSolicitudServicioReclamo tbSolicitudServicioReclamo =
           delegateMAC.buscarSolicitudServicioReclamo(numSolicitud);
-      // Date hora2 = Calendar.getInstance().getTime(); System.out.println("TIEMPO_2: " + hora2);
-      // long diferencia1 = Fecha.getDiff(hora2, hora1, Fecha.CHAR_SECOND);
-      // System.out.println("DIFERECIA_1=====> " + diferencia1);
       TbTipoReclamoProblema tbTipoReclamoProblema =
           tbSolicitudServicioReclamo.getIdCorrTipoReclamoProblema() == null ? null
               : delegateReclamos.buscarTipoReclamoProblema(
@@ -16904,7 +16882,7 @@ public class ControladorMAC {
       solicitudServicioImpugnacion.setRequiereInspeccionFinal(
           tbSolicitudServicioReclamo.getIdCorrReclamoGenerado() == null ? ""
               : (tbSolicitudServicioReclamo.getFlagSolicitaInspeccionFinal() ? "SI" : "NO"));
-      // Date hora4 = Calendar.getInstance().getTime(); System.out.println("TIEMPO_4: " + hora4);
+      
       List<SolicitudServicioRecibos> listaRecibos = new ArrayList<SolicitudServicioRecibos>();
       List<TbSolicitudServicioReclamoRecibos> listaTbSolicitudServicioReclamoRecibos =
           delegateMAC.buscarSolicitudServicioReclamoRecibos(
@@ -17038,9 +17016,9 @@ public class ControladorMAC {
     TO_ConveniosPorSuministro conveniosPorSuministro = null;
     TO_DataConvenio dataConvenio = null;
     Long numConvenio = Util_Request.getLong(request, "numConvenio");
+    
     try {
       // falta lanzar excepcion si ya esta anulado
-      // conveniosPorSuministro = delegateMAC.obtenerConveniosPorSuministro(numInscripcion);
       dataConvenio = delegateMAC.obtenerDataConvenioPorConvenio(numConvenio);
       Parametro paramEstadoConvenio =
           Parametro.getEstadoConvenio(dataConvenio.getEstadoConvenio().getId());
