@@ -171,23 +171,23 @@
 	</security:authorize>
 	
 	<security:authorize access="hasAnyAuthority('PERFIL_MAC_ADMSOLATEPRO','PERFIL_CAT_ADMSOLATEPRO','PERFIL_CM_ADMSOLATEPRO','PERFIL_COB_ADMSOLATEPRO','PERFIL_REC_ADMSOLATEPRO','PERFIL_MED_ADMSOLATEPRO','PERFIL_FAC_ADMSOLATEPRO','PERFIL_CAS_ADMSOLATEPRO','PERFIL_MAC_MONAVAREC', 'PERFIL_OPE_ADMSOLATEPRO')">
-	    <!-- SEGUIMIENTO PROBLEMAS -->
-	    <security:authorize access="hasAnyAuthority('PERFIL_MAC_CONSEGPRO','PERFIL_COB_CONSEGPRO','PERFIL_REC_CONSEGPRO','PERFIL_FAC_CONSEGPRO','PERFIL_CAT_CONSEGPRO','PERFIL_CM_CONSEGPRO','PERFIL_MED_CONSEGPRO','PERFIL_CAS_CONSEGPRO','PERFIL_OPE_CONSEGPRO','PERFIL_VMA_CONSEGPRO','PERFIL_COORDINACION_OPERACIONES_CONSEGPRO')">
-	        <script src="resources/js/jsp/mac_seguimientoProblemas.js?1.0.9" type="text/javascript"></script>
-	    </security:authorize>
-	    <!-- DERIVAR PROBLEMAS -->
-	    <security:authorize  access="hasAnyRole('PERFIL_MAC_ATEPRO','PERFIL_COB_ATEPRO','PERFIL_REC_ATEPRO','PERFIL_FAC_ATEPRO','PERFIL_CAT_ATEPRO','PERFIL_CM_ATEPRO','PERFIL_MED_ATEPRO','PERFIL_CAS_ATEPRO','PERFIL_MAC_MONAVAREC','PERFIL_OPE_ATEPRO','PERFIL_VMA_ATEPRO','PERFIL_COORDINACION_OPERACIONES_ATEPRO')">
-	        <script src="resources/js/jsp/mac_derivarProblemas.js?1.0.9" type="text/javascript"></script>
-	    </security:authorize>
+		<!-- SEGUIMIENTO PROBLEMAS -->
+		<security:authorize access="hasAnyAuthority('PERFIL_MAC_CONSEGPRO','PERFIL_COB_CONSEGPRO','PERFIL_REC_CONSEGPRO','PERFIL_FAC_CONSEGPRO','PERFIL_CAT_CONSEGPRO','PERFIL_CM_CONSEGPRO','PERFIL_MED_CONSEGPRO','PERFIL_CAS_CONSEGPRO','PERFIL_OPE_CONSEGPRO','PERFIL_VMA_CONSEGPRO','PERFIL_COORDINACION_OPERACIONES_CONSEGPRO')">
+			<script src="resources/js/jsp/mac_seguimientoProblemas.js?1.0.9" type="text/javascript"></script>
+		</security:authorize>
+		<!-- DERIVAR PROBLEMAS -->
+		<security:authorize  access="hasAnyAuthority('PERFIL_MAC_ATEPRO','PERFIL_COB_ATEPRO','PERFIL_REC_ATEPRO','PERFIL_FAC_ATEPRO','PERFIL_CAT_ATEPRO','PERFIL_CM_ATEPRO','PERFIL_MED_ATEPRO','PERFIL_CAS_ATEPRO','PERFIL_MAC_MONAVAREC','PERFIL_OPE_ATEPRO','PERFIL_VMA_ATEPRO','PERFIL_COORDINACION_OPERACIONES_ATEPRO')">
+			<script src="resources/js/jsp/mac_derivarProblemas.js?1.0.9" type="text/javascript"></script>
+		</security:authorize>
 	</security:authorize>
-	        
+	
 	<security:authorize access="hasAnyAuthority('PERFIL_MAC_INCIDENCIAS')">
 	    <!-- SEGUIMIENTO INCIDENCIAS -->
 	    <security:authorize access="hasAnyAuthority('PERFIL_MAC_SEGUIMIENTO_INCIDENCIA')">
 	        <script src="resources/js/jsp/mac_seguimientoIncidencias.js?1.0.9" type="text/javascript"></script>
 	    </security:authorize>
 	    <!-- DERIVAR INCIDENCIAS -->
-	    <security:authorize  access="hasAnyRole('PERFIL_MAC_DERIVAR_INCIDENCIA')">
+	    <security:authorize  access="hasAnyAuthority('PERFIL_MAC_DERIVAR_INCIDENCIA')">
 	        <script src="resources/js/jsp/mac_derivarIncidencias.js?1.0.9" type="text/javascript"></script>
 	    </security:authorize>
 	</security:authorize>
