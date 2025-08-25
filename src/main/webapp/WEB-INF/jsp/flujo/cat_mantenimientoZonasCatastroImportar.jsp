@@ -2,16 +2,6 @@
 <%@taglib uri="http://www.springframework.org/tags/form" prefix="form"%>
 <%@taglib uri="http://java.sun.com/jsp/jstl/core" prefix="c"%>
 <%@taglib prefix="fn" uri="http://java.sun.com/jsp/jstl/functions"%>
-<jsp:useBean id="suministroRechazo" scope="request"
-	class="pojo.SuministrosProgramaCortesRechazo"></jsp:useBean>
-<jsp:useBean id="suministrosAptosCorte" scope="request"
-	class="pojo.SuministrosAptosProgramaCortesArchivo"></jsp:useBean>
-<c:set var="hayConMalFormato"
-	value="${suministroRechazo.parseExcelExceptions.size()>0}"></c:set>
-<c:set var="hayConInconsistencias"
-	value="${suministroRechazo.suministros.size()>0}"></c:set>
-<c:set var="haySuministrosAptosCorte"
-	value="${suministrosAptosCorte.suministrosAptosCorte.size()>0}"></c:set>
 <div id="cob_generarProgramaCortesManualPorArchivo">
 	<div class="toggler">
 		<div id="effect" class="ui-widget-content ui-corner-all">
@@ -78,37 +68,7 @@
 									</table>
 								</form>
 							</td>
-							<td class="tdTop"><c:if test="${haySuministrosAptosCorte}">
-									<c:set var="suministrosAptosParaCorte"
-										value="${suministrosAptosCorte.suministrosAptosCorte}"></c:set>
-									<table id="tablaGPCMARCHIVO_Cob">
-										<thead>
-											<tr>
-												<th>id</th>
-												<th>numInscripcion</th>
-												<th>nombre</th>
-												<th>btnEliminar</th>
-											</tr>
-										</thead>
-										<tbody>
-											<c:forEach items="${suministrosAptosParaCorte}"
-												var="suministroApto">
-												<tr>
-													<td>${suministroApto.numInscripcion}</td>
-													<td>${suministroApto.numInscripcion}</td>
-													<td>${suministroApto.nombre}</td>
-													<td><button class='btnatend' type='button'
-															id='btnDelGPCMARCHIVO_Cob_${suministroApto.numInscripcion}'
-															onclick='delSuministroGPCMARCHIVO_Cob(${suministroApto.numInscripcion});'>
-															<img src='resources/imagenes/delete_icon.png'
-																width='16px' height='16px' />
-														</button></td>
-												</tr>
-											</c:forEach>
-										</tbody>
-									</table>
-									<div id="ptablaGPCMARCHIVO_Cob"></div>
-								</c:if> <!-- <div id="tablaGPCMARCHIVO_Cob" class="w95"></div> --> <br />
+							<td class="tdTop">
 							</td>
 						</tr>
 					</tbody>
@@ -117,17 +77,6 @@
 			<br />
 			<div id="zonasExisten"></div>
 			<table id="listDetalleEN_Fac"></table>
-			<table id="tablaZonasListadas"></table>
-			<div id="ptablaInconsistenciasGPCMARCHIVO_Cob"></div>
-			<br />
-
-			<div id="mensaje2GPCMARCHIVO_Cob" class="lbFracaso mensaje"></div>
-			<input type="hidden" id="txtNumProgramaCortesGPCMARCHIVO_Cob"
-				name="txtNumProgramaCortesGPCMARCHIVO_Cob" />
-			<div>
-				<input type="hidden" id="flujoGPCMARCHIVO_Cob"
-					value="${flowExecutionUrl}" />
-			</div>
 		</div>
 	</div>
 </div>
