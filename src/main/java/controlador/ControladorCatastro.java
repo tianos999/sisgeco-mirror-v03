@@ -374,6 +374,7 @@ public class ControladorCatastro {
 	        Workbook workbook = new XSSFWorkbook(inputStream);
 	        Sheet sheet = workbook.getSheetAt(0);
 	        List<TbZona> listaTbZonas = new LinkedList<TbZona>();
+	        List<TbZona> listaExistenTbZonas = new LinkedList<TbZona>();
 	        DataFormatter formatter = new DataFormatter();
 	        ZonaMapper zona = new ZonaMapper();
 	        TbZona tbzona = new TbZona();
@@ -394,6 +395,7 @@ public class ControladorCatastro {
 	        	TbDistrito tbDistrito = tbZona.getTbDistrito();
 	        	TbDistritoPK tbDistritoPK = tbDistrito.getTbDistritoPK();
 	        	if(delegateCatastro.existeTbZona(tbZona)) {
+	        		listaExistenTbZonas.add(tbzona);
 	        		continue;
 	        	}
 	        	if(tbDistritoPK.getIdDistrito() > 0) {
@@ -409,8 +411,8 @@ public class ControladorCatastro {
 	        	response.put("mensaje", "Los elementos del archivo ya existen.");
 	        }
 	        
-	        
-	        response.put("datosExcel", listaTbZonas);
+	        response.put("todosDatosExcel", listaTbZonas);
+	        response.put("datosExcel", listaExistenTbZonas);
 	        response.put("casoCierre", casoCierre);
 	        response.put("otroCaso", otroCaso);
 	        
