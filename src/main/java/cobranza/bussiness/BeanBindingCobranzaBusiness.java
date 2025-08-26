@@ -277,84 +277,102 @@ public class BeanBindingCobranzaBusiness implements BeanBindingCobranzaBusinessL
   }
 
   @Override
-  public List<TO_GestionCobranzaTotales> gestionCobranzaTotales(Integer idProvincia,
-      Integer idDistrito, Integer idSector, Integer idCiclo, Integer numZona,
-      String idSituacionConagua, String idClaseCategoria, String idModoConvenio,
-      BigDecimal deudaMinima, boolean recibosVencidos) throws Exception {
-    Session s = null;
-    List<TO_GestionCobranzaTotales> lista = new ArrayList<>();
+  public List<TO_GestionCobranzaTotales> gestionCobranzaTotales(
+      Integer idProvincia,
+      Integer idDistrito,
+      Integer idSector,
+      Integer idCiclo,
+      Integer numZona,
+      String idSituacionConagua,
+      String idClaseCategoria,
+      String idModoConvenio,
+      BigDecimal deudaMinima,
+      boolean recibosVencidos
+  ) throws Exception {
+      Session s = null;
+      List<TO_GestionCobranzaTotales> lista = new ArrayList<>();
 
-    try {
-      s = Sesion.getSesionComercial();
+      try {
+          s = Sesion.getSesionComercial();
 
-      String sql = """
-        SELECT * FROM sp_cob_gestion_cobranza_totales(
-        :idProvincia,:idDistrito,:idSector,
-        :idCiclo,:numZona,:idSituacionConagua,:idClaseCategoria,
-        :idModoConvenio,:deudaMinima,:dniUsuario,:recibosVencidos)""";
+          String sql = """
+              SELECT * FROM sp_cob_gestion_cobranza_totales(
+              :idProvincia, :idDistrito, :idSector,
+              :idCiclo, :numZona, :idSituacionConagua, :idClaseCategoria,
+              :idModoConvenio, :deudaMinima, :dniUsuario, :recibosVencidos)""";
 
-      List<Object[]> resultados = s.createNativeQuery(sql, Object[].class)
-          .setParameter("idProvincia", idProvincia)
-          .setParameter("idDistrito", idDistrito)
-          .setParameter("idSector", idSector)
-          .setParameter("idCiclo", idCiclo)
-          .setParameter("numZona", numZona)
-          .setParameter("idSituacionConagua", idSituacionConagua)
-          .setParameter("idClaseCategoria", idClaseCategoria)
-          .setParameter("idModoConvenio", idModoConvenio)
-          .setParameter("deudaMinima", deudaMinima)
-          .setParameter("dniUsuario", servicioUsuario.getDniUsuario())
-          .setParameter("recibosVencidos", recibosVencidos)
-          .getResultList();
+          List<Object[]> resultados = s.createNativeQuery(sql, Object[].class)
+              .setParameter("idProvincia", idProvincia)
+              .setParameter("idDistrito", idDistrito)
+              .setParameter("idSector", idSector)
+              .setParameter("idCiclo", idCiclo)
+              .setParameter("numZona", numZona)
+              .setParameter("idSituacionConagua", idSituacionConagua)
+              .setParameter("idClaseCategoria", idClaseCategoria)
+              .setParameter("idModoConvenio", idModoConvenio)
+              .setParameter("deudaMinima", deudaMinima)
+              .setParameter("dniUsuario", servicioUsuario.getDniUsuario())
+              .setParameter("recibosVencidos", recibosVencidos)
+              .getResultList();
 
-      for (Object[] row : resultados) {
-        TO_GestionCobranzaTotales item = new TO_GestionCobranzaTotales();
-        int i = 0;
-        item.setIdProvincia((Integer) row[i++]);
-        item.setIdDistrito((Integer) row[i++]);
-        item.setDescripcionProvincia((String) row[i++]);
-        item.setDescripcionDistrito((String) row[i++]);
-        item.setIdSector((Integer) row[i++]);
-        item.setIdCategoria((Integer) row[i++]);
-        item.setDescripcionCategoria((String) row[i++]);
-        item.setUnMS((BigInteger) row[i++]);
-        item.setUnMD((BigDecimal) row[i++]);
-        item.setDosMS((BigInteger) row[i++]);
-        item.setDosMD((BigDecimal) row[i++]);
-        item.setTresMS((BigInteger) row[i++]);
-        item.setTresMD((BigDecimal) row[i++]);
-        item.setCuatroASeisMS((BigInteger) row[i++]);
-        item.setCuatroASeisMD((BigDecimal) row[i++]);
-        item.setMasDeSeisMS((BigInteger) row[i++]);
-        item.setMasDeSeisMD((BigDecimal) row[i++]);
-        item.setJudicialS((BigInteger) row[i++]);
-        item.setJudicialD((BigDecimal) row[i++]);
-        item.setTotalS((BigInteger) row[i++]);
-        item.setTotalD((BigDecimal) row[i++]);
-        item.setTotalUnMS((BigInteger) row[i++]);
-        item.setTotalUnMD((BigDecimal) row[i++]);
-        item.setTotalDosMS((BigInteger) row[i++]);
-        item.setTotalDosMD((BigDecimal) row[i++]);
-        item.setTotalTresMS((BigInteger) row[i++]);
-        item.setTotalTresMD((BigDecimal) row[i++]);
-        item.setTotalCuatroASeisMS((BigInteger) row[i++]);
-        item.setTotalCuatroASeisMD((BigDecimal) row[i++]);
-        item.setTotalMasDeSeisMS((BigInteger) row[i++]);
-        item.setTotalMasDeSeisMD((BigDecimal) row[i++]);
-        item.setTotalJudicialS((BigInteger) row[i++]);
-        item.setTotalJudicialD((BigDecimal) row[i++]);
-        item.setTotalizadoS((BigInteger) row[i++]);
-        item.setTotalizadoD((BigDecimal) row[i++]);
-        lista.add(item);
+          for (Object[] row : resultados) {
+              TO_GestionCobranzaTotales item = new TO_GestionCobranzaTotales();
+              int i = 0;
+              item.setIdProvincia((Integer) row[i++]);
+              item.setIdDistrito((Integer) row[i++]);
+              item.setDescripcionProvincia((String) row[i++]);
+              item.setDescripcionDistrito((String) row[i++]);
+              item.setIdSector((Integer) row[i++]);
+              item.setIdCategoria((Integer) row[i++]);
+              item.setDescripcionCategoria((String) row[i++]);
+
+              item.setUnMS(BigInteger.valueOf(((Number) row[i++]).longValue()));
+              item.setUnMD(new BigDecimal(((Number) row[i++]).toString()));
+              item.setDosMS(BigInteger.valueOf(((Number) row[i++]).longValue()));
+              item.setDosMD(new BigDecimal(((Number) row[i++]).toString()));
+              item.setTresMS(BigInteger.valueOf(((Number) row[i++]).longValue()));
+              item.setTresMD(new BigDecimal(((Number) row[i++]).toString()));
+              item.setCuatroASeisMS(BigInteger.valueOf(((Number) row[i++]).longValue()));
+              item.setCuatroASeisMD(new BigDecimal(((Number) row[i++]).toString()));
+              item.setMasDeSeisMS(BigInteger.valueOf(((Number) row[i++]).longValue()));
+              item.setMasDeSeisMD(new BigDecimal(((Number) row[i++]).toString()));
+              item.setJudicialS(BigInteger.valueOf(((Number) row[i++]).longValue()));
+              item.setJudicialD(new BigDecimal(((Number) row[i++]).toString()));
+              item.setTotalS(BigInteger.valueOf(((Number) row[i++]).longValue()));
+              item.setTotalD(new BigDecimal(((Number) row[i++]).toString()));
+              item.setTotalUnMS(BigInteger.valueOf(((Number) row[i++]).longValue()));
+              item.setTotalUnMD(new BigDecimal(((Number) row[i++]).toString()));
+              item.setTotalDosMS(BigInteger.valueOf(((Number) row[i++]).longValue()));
+              item.setTotalDosMD(new BigDecimal(((Number) row[i++]).toString()));
+              item.setTotalTresMS(BigInteger.valueOf(((Number) row[i++]).longValue()));
+              item.setTotalTresMD(new BigDecimal(((Number) row[i++]).toString()));
+              item.setTotalCuatroASeisMS(BigInteger.valueOf(((Number) row[i++]).longValue()));
+              item.setTotalCuatroASeisMD(new BigDecimal(((Number) row[i++]).toString()));
+              item.setTotalMasDeSeisMS(BigInteger.valueOf(((Number) row[i++]).longValue()));
+              item.setTotalMasDeSeisMD(new BigDecimal(((Number) row[i++]).toString()));
+              item.setTotalJudicialS(BigInteger.valueOf(((Number) row[i++]).longValue()));
+              item.setTotalJudicialD(new BigDecimal(((Number) row[i++]).toString()));
+              item.setTotalizadoS(BigInteger.valueOf(((Number) row[i++]).longValue()));
+              item.setTotalizadoD(new BigDecimal(((Number) row[i++]).toString()));
+
+              lista.add(item);
+          }
+
+          if (lista.isEmpty()) {
+              throw new ExceptionComercial("SIN RESULTADOS");
+          }
+
+      } catch (Exception e) {
+          e.printStackTrace();
+          throw e; // Opcional: relanzar si quieres que el controlador maneje la excepción
+      } finally {
+          Sesion.cerrarSession(s);
       }
-      if (lista.isEmpty()) {
-        throw new ExceptionComercial("SIN RESULTADOS");
-      }
-    } finally {
-      Sesion.cerrarSession(s);
-    }
-    return lista;
+
+      return lista;
   }
+
+
 
   @Override
   public List<TO_GestionCobranzaDetalle> gestionCobranzaDetalle(Integer idProvincia,
