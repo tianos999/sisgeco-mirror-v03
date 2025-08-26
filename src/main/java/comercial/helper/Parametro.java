@@ -3052,7 +3052,10 @@ public enum Parametro implements Serializable {
     }
 
     public static boolean isUnidadMedidaCantidad(String idUnidadMedida) {
-        if (idUnidadMedida_METROS_LINEALES.compare(idUnidadMedida) || idUnidadMedida_METROS_CUADRADOS.compare(idUnidadMedida) || idUnidadMedida_METROS_CUBICOS.compare(idUnidadMedida) || idUnidadMedida_HORA.compare(idUnidadMedida) || idUnidadMedida_HECTAREAS.compare(idUnidadMedida)) {
+        if(idUnidadMedida == null || idUnidadMedida.isEmpty()) {
+        	return false;
+        }
+    	if (idUnidadMedida_METROS_LINEALES.compare(idUnidadMedida) || idUnidadMedida_METROS_CUADRADOS.compare(idUnidadMedida) || idUnidadMedida_METROS_CUBICOS.compare(idUnidadMedida) || idUnidadMedida_HORA.compare(idUnidadMedida) || idUnidadMedida_HECTAREAS.compare(idUnidadMedida)) {
             return true;
         }
         return false;
