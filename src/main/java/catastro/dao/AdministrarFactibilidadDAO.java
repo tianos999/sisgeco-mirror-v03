@@ -433,12 +433,12 @@ public class AdministrarFactibilidadDAO implements AdministrarFactibilidadDAOLoc
       out.setFechaCancelado_R1(Ses.rowDate(row, 5));
       out.setFechaEmision_R1(Ses.rowDate(row, 6));
       out.setNumSolicitud_S1(Ses.rowBigInt(row, 7));
-      out.setNumInscripcion_S1(Ses.rowBigInt(row, 8));
+      out.setNumInscripcion_S1(Ses.rowLongToBigInt(row, 8));
       out.setIdTipoServicioT_S1(Ses.rowStr(row, 9));
       out.setIdEstadoPagoT_S1(Ses.rowInt(row, 10));
       out.setOficioNumero(Ses.rowStr(row, 11));
       out.setNumFactibilidad(Ses.rowBigInt(row, 12));
-      out.setNumSolicitud(Ses.rowBigInt(row, 13));
+      out.setNumSolicitud(Ses.rowLongToBigInt(row, 13));
       out.setIdTipoServicioFactibleT(Ses.rowStr(row, 14));
       out.setCoaguaResultadoFactibilidad(Ses.rowBool(row, 15));
       out.setCoaguaResultadoFactibilidad(Ses.rowBool(row, 16));
