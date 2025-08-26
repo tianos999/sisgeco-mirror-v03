@@ -962,7 +962,8 @@ public class ContratoBusiness implements ContratoBusinessLocal {
     @Autowired
 	private AdministrarContratoDAOLocal administrarContratoDAOLocal;
 
-	AdministrarFactibilidadDAOLocal administrarFactibilidadDAOLocal;
+    @Autowired
+    private AdministrarFactibilidadDAOLocal administrarFactibilidadDAOLocal;
 
     @Autowired
 	private AdministrarSolicitudesDAOLocal administrarSolicitudesDAOLocal;

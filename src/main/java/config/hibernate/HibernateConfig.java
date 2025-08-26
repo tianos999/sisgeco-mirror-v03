@@ -75,6 +75,6 @@ public class HibernateConfig {
 		props.put("hibernate.show_sql", "false");
 		props.put("hibernate.use_sql_comments", "true");
 		sf.setHibernateProperties(props);
-		return sf;
+        return sf;
 	}
 }

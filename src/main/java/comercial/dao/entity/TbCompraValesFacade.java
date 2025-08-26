@@ -25,11 +25,11 @@ public class TbCompraValesFacade extends AbstractFacade<TbCompraVales> implement
         TbCompraVales tbCompraVales = null;
         
         String hql = """
-			FROM TbCompraVales cv 
-			WHERE cv.tbSolicitudServicio.numSolicitud = :tbSolicitudServicio.numSolicitud""";
+			FROM TbCompraVales cv
+			WHERE cv.tbSolicitudServicio.numSolicitud = :numSolicitud""";
         
         Object uniqueResult = s.createQuery(hql, TbCompraVales.class)
-    		.setParameter("tbSolicitudServicio.numSolicitud", numSolicitud)
+    		.setParameter("numSolicitud", numSolicitud)
 			.uniqueResult();
 			
         if (uniqueResult != null) {
@@ -45,10 +45,10 @@ public class TbCompraValesFacade extends AbstractFacade<TbCompraVales> implement
         boolean flagRecuperoRecuperado = false;
         
         String hql = """
-        	FROM TbCompraVales cv 
-        	WHERE cv.tbSolicitudServicio.numInscripcion = :numInscripcion 
-			AND cv.flagRecupero = :flagRecupero 
-			AND cv.flagRecuperoRecuperado = :flagRecuperoRecuperado 
+        	FROM TbCompraVales cv
+        	WHERE cv.tbSolicitudServicio.numInscripcion = :numInscripcion
+			AND cv.flagRecupero = :flagRecupero
+			AND cv.flagRecuperoRecuperado = :flagRecuperoRecuperado
 			ORDER BY cv.fechaCreacion DESC""";
         
         Query<TbCompraVales> criteria = s.createQuery(hql, TbCompraVales.class);

@@ -454,10 +454,16 @@ public class AdministrarPadronLecturasDAO implements AdministrarPadronLecturasDA
             s.persist(obj);
           }
 
+          //AGREGADO POR ADRIAN DELGADO -- SE COMENTO PARA VALIDAR FUNCIONALIDAD
+          /**String hql02 = """
+           from TbTipoClasificacionAccionArea as o
+           where o.tbTipoClasificacionAccionAreaPK.codSistema = 5
+           and o.tbTipoClasificacionAccionAreaPK.codTipoAccion = 1280
+           and o.tbTipoClasificacionAccionAreaPK.idClasificacionAccionT ='GR'""";*/
+
           String hql02 = """
               from TbTipoClasificacionAccionArea as o
-              where o.tbTipoClasificacionAccionAreaPK.codSistema = 5
-              and o.tbTipoClasificacionAccionAreaPK.codTipoAccion = 1280
+              where o.tbTipoClasificacionAccionAreaPK.codTipoAccion = 1280
               and o.tbTipoClasificacionAccionAreaPK.idClasificacionAccionT ='GR'""";
 
           TbTipoClasificacionAccionArea cla =

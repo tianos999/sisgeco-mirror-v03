@@ -564,23 +564,28 @@ public class ApelacionBusiness implements ApelacionBusinessLocal {
 		return tbRecursoApelacionResolucionSunass;
 	}
 
-	@Override
-	public TbRecursoApelacionResolucionSunass buscarResolucionSunassByReclamo(long idCorrReclamo) {
-		Session s = null;
-		TbRecursoApelacionResolucionSunass tbRecursoApelacionResolucionSunass = null;
-		try {
-			s = Sesion.getSesionComercial();
-			tbRecursoApelacionResolucionSunass = s.createNativeQuery(
-					"SELECT rs.* FROM tb_recurso_apelacion_resolucion_sunass rs INNER JOIN tb_recurso_apelacion a ON a.id_corr_recurso_apelacion= rs.id_corr_recurso_apelacion WHERE a.id_corr_reclamo= "
-							+ idCorrReclamo + ";", TbRecursoApelacionResolucionSunass.class)
-					.addEntity(TbRecursoApelacionResolucionSunass.class)
-					.uniqueResultOptional()
-					.orElse(null);
-			
-		} finally {
-			Sesion.cerrarSession(s);
-		}
-		return tbRecursoApelacionResolucionSunass;
-	}
+    @Override
+    public TbRecursoApelacionResolucionSunass buscarResolucionSunassByReclamo(long idCorrReclamo) {
+        Session s = null;
+        TbRecursoApelacionResolucionSunass resultado = null;
+        try {
+            s = Sesion.getSesionComercial();
+
+            String hql = """
+                SELECT rs FROM TbRecursoApelacionResolucionSunass rs
+                JOIN rs.tbRecursoApelacion a
+                WHERE a.tbReclamo.idCorrReclamo = :idCorrReclamo
+            """;
+
+            resultado = s.createQuery(hql, TbRecursoApelacionResolucionSunass.class)
+                    .setParameter("idCorrReclamo", idCorrReclamo)
+                    .uniqueResultOptional()
+                    .orElse(null);
+
+        } finally {
+            Sesion.cerrarSession(s);
+        }
+        return resultado;
+    }
 
 }

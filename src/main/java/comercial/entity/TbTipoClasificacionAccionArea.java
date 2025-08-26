@@ -49,9 +49,15 @@ public class TbTipoClasificacionAccionArea implements Serializable {
   }
 
   public TbTipoClasificacionAccionArea(int codTipoAccion, String idClasificacionAccionT,
-      int idAreaT, int codSistema) {
+      int idAreaT
+       // agregado por ADRIAN DELGADO -- SE COMENTO PARA VALIDAD FUNCIONALIDAD
+      //    , int codSistema
+  ) {
     this.tbTipoClasificacionAccionAreaPK = new TbTipoClasificacionAccionAreaPK(codTipoAccion,
-        idClasificacionAccionT, idAreaT, codSistema);
+        idClasificacionAccionT, idAreaT
+        // agregado por ADRIAN DELGADO -- SE COMENTO PARA VALIDAD FUNCIONALIDAD
+        //    , codSistema
+    );
   }
 
   public TbTipoClasificacionAccionAreaPK getTbTipoClasificacionAccionAreaPK() {

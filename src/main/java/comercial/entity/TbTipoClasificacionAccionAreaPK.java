@@ -21,20 +21,22 @@ public class TbTipoClasificacionAccionAreaPK implements Serializable {
   @Column(name = "id_area_t")
   private int idAreaT;
 
-
-  @Basic(optional = false)
+  // agregado por ADRIAN DELGADO -- SE COMENTO PARA VALIDAD FUNCIONALIDAD
+  /**@Basic(optional = false)
   @Column(name = "cod_sistema")
-  private int codSistema;
-
+  private int codSistema;*/
 
   public TbTipoClasificacionAccionAreaPK() {}
 
   public TbTipoClasificacionAccionAreaPK(int codTipoAccion, String idClasificacionAccionT,
-      int idAreaT, int codSistema) {
+      int idAreaT
+      // agregado por ADRIAN DELGADO -- SE COMENTO PARA VALIDAD FUNCIONALIDAD
+      //    , int codSistema
+  ) {
     this.codTipoAccion = codTipoAccion;
     this.idClasificacionAccionT = idClasificacionAccionT;
     this.idAreaT = idAreaT;
-    this.codSistema = codSistema;
+    //this.codSistema = codSistema;
   }
 
   public int getCodTipoAccion() {

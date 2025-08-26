@@ -10,6 +10,7 @@ import java.util.List;
 import javax.sql.DataSource;
 import org.hibernate.Session;
 import org.hibernate.jdbc.Work;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.jdbc.datasource.DataSourceTransactionManager;
 import org.springframework.stereotype.Repository;
 import pojo.entity.TableBeanBinding_ImpedimentosPermanentesSuministro;
@@ -157,5 +158,7 @@ public class ConsultaCASDAO implements ConsultaCASDAOLocal{
     
     private DataSource dsComercial;
     private DataSourceTransactionManager traComercial;
+
+    @Autowired
     private TbTipoClasificacionAccionAreaFacadeLocal tbTipoClasificacionAccionAreaFacadeLocal;
 }

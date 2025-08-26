@@ -15,20 +15,21 @@ public class TbTipoClasificacionAccionAreaFacade extends AbstractFacade<TbTipoCl
     public TbTipoClasificacionAccionAreaFacade(){
         super(TbTipoClasificacionAccionArea.class);
     }
+
     @Override
     public TbTipoClasificacionAccionArea getTipoAccionBySistemaIndividuales(Session s, int codSistema, int codTipoAccion )throws Exception {
         TbTipoClasificacionAccionArea tbTipoClasificacionAccionArea = null;
         try {
             
           String hql = """
-            from TbTipoClasificacionAccionArea as o 
-            where o.tbTipoClasificacionAccionAreaPK.idAreaT = :codSistema 
-            and o.tbTipoClasificacionAccionAreaPK.codTipoAccion = :codTipoAccion 
-            and o.tbTipoClasificacionAccionAreaPK.idClasificacionAccionT ='I' 
+            from TbTipoClasificacionAccionArea as o
+            where o.tbTipoClasificacionAccionAreaPK.idAreaT = :idAreaT
+            and o.tbTipoClasificacionAccionAreaPK.codTipoAccion = :codTipoAccion
+            and o.tbTipoClasificacionAccionAreaPK.idClasificacionAccionT ='I'
             and o.tbTipoAccion.flagVigente = true""";
           
             tbTipoClasificacionAccionArea = s.createQuery(hql, TbTipoClasificacionAccionArea.class)
-                    .setParameter("codSistema", codSistema)
+                    .setParameter("idAreaT", codSistema)
                     .setParameter("codTipoAccion", codTipoAccion)
                     .uniqueResult();
         } catch (Exception e) {
@@ -36,21 +37,22 @@ public class TbTipoClasificacionAccionAreaFacade extends AbstractFacade<TbTipoCl
         }
         
         return tbTipoClasificacionAccionArea;
-
     }
+
     @Override
     public List<TbTipoClasificacionAccionArea> getTipoAccionBySistemaIndividuales(Session s, int codSistema )throws Exception{
         List<TbTipoClasificacionAccionArea> lista = null;
         try {
             
             String sql ="""
-              from TbTipoClasificacionAccionArea as o 
-              where o.tbTipoClasificacionAccionAreaPK.idClasificacionAccionT = 'I' 
+              from TbTipoClasificacionAccionArea as o
+              where o.tbTipoClasificacionAccionAreaPK.idClasificacionAccionT = 'I'
               and o.tbTipoAccion.flagVigente = true""";
             
             if (codSistema!=-1) {
-                sql= sql + " and o.tbTipoClasificacionAccionAreaPK.idAreaT = .codSistema order by o.tbTipoClasificacionAccionAreaPK.codTipoAccion";
-                lista = s.createQuery(sql, TbTipoClasificacionAccionArea.class).setParameter("codSistema", codSistema).list();
+
+                sql= sql + " and o.tbTipoClasificacionAccionAreaPK.idAreaT = :idAreaT order by o.tbTipoClasificacionAccionAreaPK.codTipoAccion";
+                lista = s.createQuery(sql, TbTipoClasificacionAccionArea.class).setParameter("idAreaT", codSistema).list();
             }else{
                 sql= sql + " order by o.tbTipoClasificacionAccionAreaPK.codTipoAccion";
                 lista = s.createQuery(sql, TbTipoClasificacionAccionArea.class).list();
@@ -62,6 +64,7 @@ public class TbTipoClasificacionAccionAreaFacade extends AbstractFacade<TbTipoCl
         
         return lista;
     }
+
     @Override
     public List<TbTipoClasificacionAccionArea> getTipoAccionNotificacionesBySistema(Session s, int codSistema )throws Exception{
         List<TbTipoClasificacionAccionArea> lista = null;
@@ -70,8 +73,9 @@ public class TbTipoClasificacionAccionAreaFacade extends AbstractFacade<TbTipoCl
             String sql = "from TbTipoClasificacionAccionArea as o where o.tbTipoClasificacionAccionAreaPK.codTipoAccion in (1140,1141)";
             
             if (codSistema!=-1) {
-                lista = s.createQuery(" and o.tbTipoClasificacionAccionAreaPK.idAreaT = :codSistema", TbTipoClasificacionAccionArea.class)
-                    .setParameter("codSistema", codSistema)
+                sql += " and o.tbTipoClasificacionAccionAreaPK.idAreaT = :idAreaT";
+                lista = s.createQuery(sql, TbTipoClasificacionAccionArea.class)
+                    .setParameter("idAreaT", codSistema)
                     .list();
             }else{
                 lista = s.createQuery(sql, TbTipoClasificacionAccionArea.class).list();
@@ -83,6 +87,7 @@ public class TbTipoClasificacionAccionAreaFacade extends AbstractFacade<TbTipoCl
         
         return lista;
     }
+
     @Override
     public List<TbTipoClasificacionAccionArea> getTipoAccionBySistema(Session s, int codSistema )throws Exception{
         List<TbTipoClasificacionAccionArea> lista = null;
@@ -90,8 +95,8 @@ public class TbTipoClasificacionAccionAreaFacade extends AbstractFacade<TbTipoCl
             
             String sql ="from TbTipoClasificacionAccionArea as o ";
             if(codSistema!=-1){
-                sql= sql + " where o.tbTipoClasificacionAccionAreaPK.idAreaT = :codSistema and o.tbTipoAccion.flagVigente = true";
-                lista = s.createQuery(sql, TbTipoClasificacionAccionArea.class).setParameter("codSistema", codSistema).list();
+                sql= sql + " where o.tbTipoClasificacionAccionAreaPK.idAreaT = :idAreaT and o.tbTipoAccion.flagVigente = true";
+                lista = s.createQuery(sql, TbTipoClasificacionAccionArea.class).setParameter("idAreaT", codSistema).list();
             }else{
                 lista = s.createQuery(sql, TbTipoClasificacionAccionArea.class).list();
             }
@@ -102,8 +107,9 @@ public class TbTipoClasificacionAccionAreaFacade extends AbstractFacade<TbTipoCl
         
         return lista;
     }
+
     @Override
-    public List<String> getTiposClasificacionAccion( Session s)throws Exception{
+    public List<String> getTiposClasificacionAccion(Session s)throws Exception{
         List<String> lista = null;
         try {
             
@@ -115,6 +121,7 @@ public class TbTipoClasificacionAccionAreaFacade extends AbstractFacade<TbTipoCl
         
         return lista;
     }
+
 	@Override
 	public List<TbTipoClasificacionAccionArea> findRange(int[] range) {
 		return null;
