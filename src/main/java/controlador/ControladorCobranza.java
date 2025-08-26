@@ -35,6 +35,7 @@ import exceptions.ExceptionComercial;
 import facturacion.delegate.DelegateFacturacion;
 import helper.Fecha;
 import helper.JSON_Util;
+import helper.Ses;
 import helper.Util_Request;
 import helper.Utiles_Convert_Entidad_TO;
 import helper.Utiles_Varios;
@@ -747,8 +748,8 @@ public class ControladorCobranza {
             Integer id_provincia = Integer.parseInt(req.getParameter("txt_id_provincia_REP_COB_H").equals("0") || req.getParameter("txt_id_provincia_REP_COB_H").isEmpty() ? "-1" : req.getParameter("txt_id_provincia_REP_COB_H"));
             Integer id_distrito = Integer.parseInt(req.getParameter("txt_id_distrito_REP_COB_H").equals("0") || req.getParameter("txt_id_distrito_REP_COB_H").isEmpty() ? "-1" : req.getParameter("txt_id_distrito_REP_COB_H"));
             Integer id_estado_proceso = Integer.parseInt(req.getParameter("txt_id_proceso_REP_COB").equals("0") || req.getParameter("txt_id_proceso_REP_COB").isEmpty() ? "-1" : req.getParameter("txt_id_proceso_REP_COB"));
-            String fecha1 = req.getParameter("txt_fec_inicial_REP_JUD_COB");
-            String fecha2 = req.getParameter("txt_fec_final_REP_JUD_COB");
+            String fecha1 = Ses.getJasperDate(req.getParameter("txt_fec_inicial_REP_JUD_COB"));
+            String fecha2 = Ses.getJasperDate(req.getParameter("txt_fec_final_REP_JUD_COB"));
 
             parametros.put("id_estado", id_estado_proceso);
             parametros.put("id_provincia", id_provincia);
@@ -788,7 +789,8 @@ public class ControladorCobranza {
     }
 
     public void generarReporteWeb(String tipo, Map<String, String> params, String reporte, HttpServletRequest req, HttpServletResponse res, String fileName) throws ClassNotFoundException {
-        if (tipo.trim().equalsIgnoreCase("pdf")) {
+        
+    	if (tipo.trim().equalsIgnoreCase("pdf")) {
             tipo = "application/pdf";
         } else if (tipo.trim().equalsIgnoreCase("txt")) {
             tipo = "text/html";
@@ -797,6 +799,7 @@ public class ControladorCobranza {
         } else if (tipo.trim().equalsIgnoreCase("docx")) {
             tipo = "application/vnd.openxmlformats-officedocument.wordprocessingml.document";
         }
+        
         try {
             JRExporter exporter = null;
             JasperPrint jasperPrint = delegateCM.generarReporte(reporte, params);
@@ -851,6 +854,7 @@ public class ControladorCobranza {
         String id_tipo_convenio = req.getParameter("id_tipo_convenio");
         TbCategoriaTasasConvenio categoriaTasasConvenio;
         TO_Respuesta rpta = new TO_Respuesta();
+        
         try {
             rpta.setId(TO_Respuesta.EXITO);
             categoriaTasasConvenio = delegateCobranza.buscarCategoriaTasasConvenio(id_categoria, id_tipo_convenio);
@@ -902,6 +906,7 @@ public class ControladorCobranza {
     public @ResponseBody
     String buscarPrioridadConceptos(ModelMap modelo, HttpServletRequest request) {
         TO_Respuesta respuesta = new TO_Respuesta();
+        
         try {
             List<TbConceptoPrioridadPagoXCuotaConvenio> buscarConceptoPrioridad = delegateCobranza.buscarConceptoPrioridad();
             JSONArray data = new JSONArray();
@@ -944,12 +949,10 @@ public class ControladorCobranza {
                 rpta.setMensaje(msg);
                 rpta.setId(TO_Respuesta.FRACASO);
             }
-        }catch(ExceptionComercial e){
-                rpta.setMensaje(e.getMessage());
-                rpta.setId(TO_Respuesta.FRACASO);
-        }
-        catch (Exception e) {
-            //verlog.warn("EXCEPTION", e);
+        } catch(ExceptionComercial e) {
+	        rpta.setMensaje(e.getMessage());
+	        rpta.setId(TO_Respuesta.FRACASO);
+        } catch (Exception e) {
             rpta.setId(TO_Respuesta.ERROR_EXCEPCION);
             rpta.setMensaje(e.toString());
         }
@@ -1077,7 +1080,6 @@ public class ControladorCobranza {
             rpta.setId(TO_Respuesta.EXITO);
             rpta.setData(JSONSerializer.toJSON(obj_send.toString()).toString());
         } catch (Exception e) {
-            //verlog.warn("EXCEPTION", e);
             rpta.setId(TO_Respuesta.ERROR_EXCEPCION);
             rpta.setMensaje(e.toString());
         }
@@ -1141,7 +1143,6 @@ public class ControladorCobranza {
             judicial.setTbSuministro(new TbSuministro(num_inscripcion));
             judicial.setTbCliente(new TbCliente(new TbClientePK(id_tipo_documento, id_cliente)));
 
-
             TbProcesoJudicialSeguimiento seguimiento = new TbProcesoJudicialSeguimiento();
             seguimiento.setComentario(comentario);
             seguimiento.setFechaSeguimiento(now);
@@ -1157,8 +1158,8 @@ public class ControladorCobranza {
 
                 TbReciboFacturacion reciboFacturacion = delegateMAC.buscarReciboFacturacion(id_recibo);
                 lista_recibos.add(reciboFacturacion);
-
             }
+            
             delegateCobranza.guardarProcesoJudicial(judicial, seguimiento, lista_recibos);
             rpta.setId(TO_Respuesta.EXITO);
             rpta.setMensaje("SE ACTUALIZO CORRECTAMENTE EL ESTADO DEL PROCESO JUDICIAL");

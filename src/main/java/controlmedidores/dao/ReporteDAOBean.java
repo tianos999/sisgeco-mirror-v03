@@ -17,7 +17,9 @@ import pojo.entity.TableBeanBinding_DetalleMedidorZonaSICI;
 
 @Repository
 public class ReporteDAOBean  implements ReporteDAOLocal {
-
+	
+	private static Logger verlog = LoggerFactory.getLogger(ReporteDAOBean.class);
+	
     @Override
     public List<TableBeanBinding_DetalleMedidorZonaSICI> buscarListaDatosArchivoSICIHistoricoClienteMedidor(Session session,
             int region, int zona, String fechaIni, String fechaFin) throws RuntimeException {
@@ -49,7 +51,6 @@ public class ReporteDAOBean  implements ReporteDAOLocal {
 		} catch (RuntimeException e) {
 			throw e;
 		}
-
     }
 
 	@Override
@@ -94,5 +95,4 @@ public class ReporteDAOBean  implements ReporteDAOLocal {
         }
         return jp;
     }
-    private static Logger verlog = LoggerFactory.getLogger(ReporteDAOBean.class);
 }
