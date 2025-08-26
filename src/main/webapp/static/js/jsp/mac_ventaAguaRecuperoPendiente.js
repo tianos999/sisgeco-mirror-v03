@@ -165,7 +165,7 @@ function buscarVentaPendienteRecuperoVARP_Mac(numDoc, tipoDoc){
                         $("#divTablaRecuperosVARP_Mac").show();             
                         for(var i in dataJson){
                             var codigoVenta = dataJson[i].codigoVenta;
-                            dataJson[i].atender="<button id=\u0027btnAtenderVARP_Mac_"+codigoVenta+"\u0027 type=\u0027button\u0027 class=\u0027btnatend\u0027 onclick=\u0027atenderVARP_Mac("+codigoVenta+");\u0027 ><img src=\u0027imagenes/page-next.png\u0027/></button>";
+                            dataJson[i].atender="<button id=\u0027btnAtenderVARP_Mac_"+codigoVenta+"\u0027 type=\u0027button\u0027 class=\u0027btnatend\u0027 onclick=\u0027atenderVARP_Mac("+codigoVenta+");\u0027 ><img src=\u0027resources/imagenes/page-next.png\u0027/></button>";
                         }
                         $("#tablaRecuperosVARP_Mac").setDataJQrid(dataJson);                        
                         $("#tablaRecuperosVARP_Mac").jqGrid('setCaption', 'Recuperos Pendientes del suministro '+numDoc);

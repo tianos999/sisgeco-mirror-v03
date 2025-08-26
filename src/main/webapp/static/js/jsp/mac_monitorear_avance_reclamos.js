@@ -401,7 +401,7 @@ function buscarDocPen_Mac(numDoc, tipoDoc, idAreaSig, idProvincia, idDistrito, f
                         //Codigo de colores: 1-btnTr azul normal, 2-btnTr4 verde por acabar, 3-btnTr5 rojo acabado
                         var estilo = (dataJson[i].idEstadoTiempoAtencion == 3) ? "btnTr5" : (dataJson[i].idEstadoTiempoAtencion == 2) ? "btnTr4" : "btnTr";
                         dataJson[i].acc = "<button id=\u0027btnDetalleMAR_Mac_" + id + "\u0027 type=\u0027button\u0027 class=\u0027" + estilo + " lblBold\u0027 title=\x27VER SEGUIMIENTO DE " + $("label[for=" + $("input[name=rdosReclamoMAR_Mac]:checked").attr("id") + "]").html() + " " + dataJson[i].idCorrDocumento + "\x27 onclick=\u0027siguienteMAR_Mac(" + dataJson[i].idCorrDocumento + "," + tipoDoc + ");\u0027>" + dataJson[i].idCorrDocumento + "</button>";
-                        dataJson[i].codigo = "<button id=\u0027btnAtenderMAR_Mac_" + id + "\u0027 type=\u0027button\u0027 class=\u0027btnatend\u0027 onclick=\u0027atenderMAR_Mac(" + dataJson[i].idCorrDocumento + "," + tipoDoc + ");\u0027 ><img src=\u0027imagenes/page-next.png\u0027/></button>";
+                        dataJson[i].codigo = "<button id=\u0027btnAtenderMAR_Mac_" + id + "\u0027 type=\u0027button\u0027 class=\u0027btnatend\u0027 onclick=\u0027atenderMAR_Mac(" + dataJson[i].idCorrDocumento + "," + tipoDoc + ");\u0027 ><img src=\u0027resources/imagenes/page-next.png\u0027/></button>";
                         dataJson[i].id = dataJson[i].idCorrDocumento;
                         dataJson[i].descripcionTipoReclamoProblema = dataJson[i].descripcionTipoReclamoProblema.toUpperCase();
                         dataJson[i].tareaAreaSiguienteCompleto = dataJson[i].tareaAreaSiguiente;

@@ -104,7 +104,7 @@
                         <td>${solpen.fechaVencimientoSolicitud}</td>
                         <td>${solpen.tareaAreaSiguiente}</td>
                         <td>
-                            <button class='btnatend' id="btnAtenderMAS_Com_${solpen.numSolicitud}" type='button' onclick='atenderMAS_Com(${solpen.numSolicitud});'><img src='imagenes/page-next.png' alt="->"/></button>
+                            <button class='btnatend' id="btnAtenderMAS_Com_${solpen.numSolicitud}" type='button' onclick='atenderMAS_Com(${solpen.numSolicitud});'><img src='resources/imagenes/page-next.png' alt="->"/></button>
                         </td>
                     </tr>
                 </c:forEach>--%>-->

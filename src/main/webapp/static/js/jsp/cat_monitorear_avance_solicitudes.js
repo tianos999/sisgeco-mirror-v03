@@ -173,7 +173,7 @@ function buscarSolMAS(numinsc, idProvincia, idDistrito, fechaInicial, fechaFinal
                         if (taco < 0)
                             cantSolInconsistenciaFecha++;
                         var estilo = (dataJson[i].estadoTiempoAtencion == 3) ? "btnTr5" : (dataJson[i].estadoTiempoAtencion == 2) ? "btnTr4" : "btnTr";
-                        dataJson[i].codigo = '<button class=\u0027btnatend\u0027 id=\u0027btnAtenderMAS_Com_solpen_numSolicitud\u0027 type=\u0027button\u0027 onclick=\u0027atenderMAS_Com(' + dataJson[i].numSolicitud + ');\u0027 ><img src=\u0027imagenes/page-next.png\u0027/></button>';
+                        dataJson[i].codigo = '<button class=\u0027btnatend\u0027 id=\u0027btnAtenderMAS_Com_solpen_numSolicitud\u0027 type=\u0027button\u0027 onclick=\u0027atenderMAS_Com(' + dataJson[i].numSolicitud + ');\u0027 ><img src=\u0027resources/imagenes/page-next.png\u0027/></button>';
                         dataJson[i].acc = "<input type='button' class='" + estilo + "' id=\u0027btnDetalleMAS_Com_solpen_numSolicitud" + id + "\u0027  value='" + n + "' onclick='siguienteMAS_Com(" + n + ");'>";
                         dataJson[i].tiempoAtencionCola = "<label class='" + estiloInconsistenciaFecha + "'>" + dataJson[i].tiempoAtencionCola + "</label>";
                         dataJson[i].id = n;

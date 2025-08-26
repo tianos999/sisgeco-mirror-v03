@@ -161,7 +161,7 @@ function cargarMensajesUsuarioWS(data1) {
             data2[i].mensaje = '<strong>' + data2[i].mensaje + '</strong>';
         }
 
-        data2[i].respuesta = '<button type="button" style="vertical-align: middle;width:30px;" onclick="responderMensaje(\'' + data2[i].id_usuario_origen + '\');"  ><img alt=""  src="imagenes/page-next.png" /></button>';
+        data2[i].respuesta = '<button type="button" style="vertical-align: middle;width:30px;" onclick="responderMensaje(\'' + data2[i].id_usuario_origen + '\');"  ><img alt=""  src="resources/imagenes/page-next.png" /></button>';
         data2[i].estado_pendiente_lectura = '<button type="button" style="vertical-align: middle;width:30px;" onclick="marcarMensajeLeido(this,' + data2[i].id + ');"  ><img alt=""  src="imagenes/delete_icon.png" /></button>';
     }
     var mcp = jQuery("#tb_mensajes_ALENOT").jqGrid('getGridParam', 'records');

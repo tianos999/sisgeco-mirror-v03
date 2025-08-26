@@ -1,14 +1,14 @@
 <project xmlns="http://maven.apache.org/POM/4.0.0"
 	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
 	xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
-	
+
 	<modelVersion>4.0.0</modelVersion>
 	<groupId>org.epsgrau</groupId>
 	<artifactId>SistemaComercialEPS</artifactId>
 	<version>1.0-SNAPSHOT</version>
 	<packaging>war</packaging>
 	<name>SistemaComercialEPS</name>
-	
+
 	<properties>
 		<project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
 		<java.version>21</java.version>
@@ -19,7 +19,7 @@
 		<mi.directoriosalida.value>SISGECOPRODUCCION</mi.directoriosalida.value>
 		<mi.nombrefinal.value>SistemaComercialEPS</mi.nombrefinal.value>
 	</properties>
-	
+
 	<!--unificar versiones de Spring y Jakarta-->
 	<dependencyManagement>
 		<dependencies>
@@ -29,27 +29,26 @@
 				<version>6.2.1</version>
 			</dependency>
 			<dependency>
-        <groupId>org.springframework</groupId>
-        <artifactId>spring-framework-bom</artifactId>
-        <version>${org.springframework.version}</version>
-        <type>pom</type>
-        <scope>import</scope>
+				<groupId>org.springframework</groupId>
+				<artifactId>spring-framework-bom</artifactId>
+				<version>${org.springframework.version}</version>
+				<type>pom</type>
+				<scope>import</scope>
 			</dependency>
 		</dependencies>
 	</dependencyManagement>
-	
+
 	<dependencies>
-		<!-- https://mvnrepository.com/artifact/org.projectlombok/lombok -->
 		<dependency>
-		    <groupId>org.projectlombok</groupId>
-		    <artifactId>lombok</artifactId>
-		    <version>1.18.38</version>
+			<groupId>org.projectlombok</groupId>
+			<artifactId>lombok</artifactId>
+			<version>1.18.38</version>
 		</dependency>
 		<dependency>
 			<groupId>org.springframework</groupId>
 			<artifactId>spring-context-support</artifactId>
 		</dependency>
-		
+
 		<!-- SPRING CORE -->
 		<dependency>
 			<groupId>org.springframework</groupId>
@@ -73,21 +72,21 @@
 			<artifactId>spring-webflow</artifactId>
 			<version>3.0.1</version>
 		</dependency>
-    <!-- AOP-->
-    <dependency>
-      <groupId>org.aspectj</groupId>
-      <artifactId>aspectjweaver</artifactId>
-      <version>1.9.22</version>
-    </dependency>
-    <dependency>
-      <groupId>org.springframework</groupId>
-      <artifactId>spring-aspects</artifactId>
-    </dependency>
-    <dependency>
-      <groupId>org.springframework</groupId>
-      <artifactId>spring-aop</artifactId>
-    </dependency>
-		
+		<!-- AOP-->
+		<dependency>
+			<groupId>org.aspectj</groupId>
+			<artifactId>aspectjweaver</artifactId>
+			<version>1.9.22</version>
+		</dependency>
+		<dependency>
+			<groupId>org.springframework</groupId>
+			<artifactId>spring-aspects</artifactId>
+		</dependency>
+		<dependency>
+			<groupId>org.springframework</groupId>
+			<artifactId>spring-aop</artifactId>
+		</dependency>
+
 		<!-- SPRING SECURITY -->
 		<dependency>
 			<groupId>org.springframework.security</groupId>
@@ -212,14 +211,14 @@
 			<artifactId>jaxb-runtime</artifactId>
 			<version>4.0.4</version>
 		</dependency>
-		
+
 		<!-- HIBERNATE -->
 		<dependency>
 			<groupId>org.hibernate.orm</groupId>
 			<artifactId>hibernate-core</artifactId>
 			<version>${hibernate.version}</version>
 		</dependency>
-		
+
 		<!--Dependencias JSON-->
 		<!-- JSON-lib dependencias necesarias -->
 		<dependency>
@@ -264,7 +263,7 @@
 			<artifactId>javassist</artifactId>
 			<version>3.12.1.GA</version>
 		</dependency>
-		
+
 		<!-- BASE DE DATOS-->
 		<dependency>
 			<groupId>org.postgresql</groupId>
@@ -294,7 +293,7 @@
 			<version>3.14.0</version>
 		</dependency>
 	</dependencies>
-	
+
 	<build>
 		<finalName>${mi.nombrefinal.value}</finalName>
 		<directory>${mi.directoriosalida.value}</directory>
@@ -309,9 +308,9 @@
 					<encoding>${project.build.sourceEncoding}</encoding>
 					<debug>true</debug>
 					<showDeprecation>true</showDeprecation>
-          <compilerArgs>
-            <arg>-parameters</arg>
-          </compilerArgs>
+					<compilerArgs>
+						<arg>-parameters</arg>
+					</compilerArgs>
 				</configuration>
 			</plugin>
 			<plugin>
@@ -319,21 +318,22 @@
 				<artifactId>maven-war-plugin</artifactId>
 				<version>3.4.0</version>
 				<configuration>
-					<packagingExcludes>WEB-INF/lib/log4j*.jar,WEB-INF/lib/slf4j-log4j*.jar,WEB-INF/lib/commons-logging*.jar,WEB-INF/classes/report/*.jrxml,WEB-INF/classes/report/*.bak
+					<packagingExcludes>
+						WEB-INF/lib/log4j*.jar,WEB-INF/lib/slf4j-log4j*.jar,WEB-INF/lib/commons-logging*.jar,WEB-INF/classes/report/*.jrxml,WEB-INF/classes/report/*.bak
 					</packagingExcludes>
 				</configuration>
 			</plugin>
 		</plugins>
 		<resources>
 			<resource>
-			<directory>src/main/resources</directory>
-			<excludes>
-				<exclude>**/*.docx</exclude>
-				<exclude>**/*.bak</exclude>
-			</excludes>
-			<filtering>false</filtering>
+				<directory>src/main/resources</directory>
+				<excludes>
+					<exclude>**/*.docx</exclude>
+					<exclude>**/*.bak</exclude>
+				</excludes>
+				<filtering>false</filtering>
 			</resource>
 		</resources>
 	</build>
-	
+
 </project>

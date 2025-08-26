@@ -181,7 +181,7 @@ function inicioSP_Mac(){
                 dataJson[i].solicitud= "<input type='button' class='"+estilo+"' value='"+$.trim(dataJson[i].numSolicitud)+"' title='"+dataJson[i].numSolicitud+"'>";
                 dataJson[i].tiempoAtencionCola="<label class='"+estiloInconsistenciaFecha+"'>"+dataJson[i].tiempoAtencionCola+"</label>";
                 //dataJson[i].solicitud= "<label class='"+estilo+"'>"+ $.trim(dataJson[i].numSolicitud) + "</label>";
-                dataJson[i].codigo='<button class=\u0027btnatend\u0027 type=\u0027button\u0027 onclick=\u0027atenderSP_Mac('+dataJson[i].numSolicitud+');\u0027 ><img src=\u0027imagenes/page-next.png\u0027/></button>';                                        
+                dataJson[i].codigo='<button class=\u0027btnatend\u0027 type=\u0027button\u0027 onclick=\u0027atenderSP_Mac('+dataJson[i].numSolicitud+');\u0027 ><img src=\u0027resources/imagenes/page-next.png\u0027/></button>';                                        
             }
             mjeInconsistenciaFecha=((cantSolInconsistenciaFecha>0)?"</br><span class='lbFracaso'>EXISTEN "+cantSolInconsistenciaFecha+" SOLICITUDES CON N&deg; DE D&Iacute;AS NEGATIVO POR TENER FECHA DE REGISTRO MAYOR A LA FECHA ACTUAL</span>":"");
             $("#mensajeSP_Mac").html(mensaje+mjeInconsistenciaFecha);

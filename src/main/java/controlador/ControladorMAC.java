@@ -8337,9 +8337,11 @@ public class ControladorMAC {
     }
   }
 
-  @RequestMapping(value = "listarReclamosPendientes.htm") // mac_monitorear_avance_reclamos.js
+  @RequestMapping(value = "listarReclamosPendientes.htm")
   public @ResponseBody String listarReclamosPendientes(HttpServletRequest request) {
+	  
     TO_Respuesta respuesta = new TO_Respuesta();
+    
     try {
       long numDoc = Util_Request.getLong(request, "numDoc");
       String tipoDoc = Util_Request.getString(request, "tipoDoc");
@@ -8353,13 +8355,15 @@ public class ControladorMAC {
       fechaFinal = ((fechaFinal == null) ? ("") : (fechaFinal));
       Parametro tipoReclamo = Parametro.getTipoDocumentoReclamo(tipoDoc);
       boolean todos = Util_Request.getBoolean(request, "todos");
+      
       if (todos) {
         idAreaSig = "";
       }
+      
       List<ca_TableBeanBinding_ReclamosPendientes> listaPendienteses =
-          delegateReclamos.obtenerReclamosPendientes(numDoc, tipoReclamo, idAreaSig, idProvincia,
-              idDistrito, fechaInicial, fechaFinal, estadoProblema);
+          delegateReclamos.obtenerReclamosPendientes(numDoc, tipoReclamo, idAreaSig, idProvincia, idDistrito, fechaInicial, fechaFinal, estadoProblema);
       respuesta.setId(TO_Respuesta.EXITO);
+      
       if (listaPendienteses == null || listaPendienteses.isEmpty()) {
         if (numDoc == -1) {
           respuesta.setMensaje("NO EXISTEN " + tipoReclamo.getDescripcion() + "(S)");
@@ -8373,6 +8377,7 @@ public class ControladorMAC {
             + tipoReclamo.getDescripcion() + ((listaPendienteses.size() == 1) ? ("")
                 : (((tipoReclamo.getInt() == 1 || tipoReclamo.getInt() == 2) ? ("ES") : ("S")))));
       }
+      
       JsonConfig x = new JsonConfig();
       JSON_Util.registrarProcesoParaFecha(x);
       respuesta.setData(JSONSerializer.toJSON(listaPendienteses, x).toString());
@@ -8390,8 +8395,8 @@ public class ControladorMAC {
   }
 
   @RequestMapping(value = "generarReporteNegociacion.htm")
-  public @ResponseBody String generarReporteNegociacion(ModelMap modelo, HttpServletRequest req,
-      HttpServletResponse res) {
+  public @ResponseBody String generarReporteNegociacion(ModelMap modelo, HttpServletRequest req, HttpServletResponse res) {
+	  
     try {
       Long numNego = Util_Request.getLong(req, "numNegociacion");
       Boolean duplicado = (req.getParameter("duplicado") == null) ? false
@@ -8400,11 +8405,11 @@ public class ControladorMAC {
       parametros.put("id_negociacion", numNego);
       parametros.put("duplicado", duplicado);
       parametros.put("SUBREPORT_DIR", helper.Utiles_Recursos.getSUBREPORT_DIR());
-      visualizarReporteWeb("pdf", parametros, "Rep_MAC_Negociacion_Resolucion", req, res,
-          "NEGOCIACIÓN NÚMERO " + numNego);
+      visualizarReporteWeb("pdf", parametros, "Rep_MAC_Negociacion_Resolucion", req, res, "NEGOCIACIÓN NÚMERO " + numNego);
     } catch (Exception ex) {
       verlog.warn(ex.toString(), ex);
     }
+    
     return "#";
   }
 
@@ -8412,6 +8417,7 @@ public class ControladorMAC {
   public @ResponseBody String registrarLocalidadParametros(HttpServletRequest request) {
 
     TO_Respuesta respuesta = new TO_Respuesta();
+    
     try {
       Long idCorrLocalidadParametro = Util_Request.getLong(request, "idCorrLocalidadParametro");
       Long idCorrLocalidad = Util_Request.getLong(request, "idCorrLocalidad");
