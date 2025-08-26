@@ -533,12 +533,7 @@
     var usuarioProvincia = ${usuarioProvincia};
     var usuarioDistrito = ${usuarioDistrito};         
     $(document).ready(function () {        
-        try{
-        	after_ready_cob_gestion_cobranza(${listaEstadoPredio}, ${listaSituacionAgua}, ${listaClaseCategoria}, ${listaModoConvenio}, ${haySuministrosAceptados});        
-            
-		}catch(e){
-			console.log(e);
-		}
+        after_ready_cob_gestion_cobranza(${listaEstadoPredio}, ${listaSituacionAgua}, ${listaClaseCategoria}, ${listaModoConvenio}, ${haySuministrosAceptados});        
         <c:if test="${flagArchivoProcesado ne null}">
             <c:if test="${!flagArchivoProcesado}">
                 <c:if test="${haySuministrosConMalFormato or haySuministrosConInconsistencias}">                
