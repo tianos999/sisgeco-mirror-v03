@@ -50,7 +50,12 @@ public class HibernateConfig {
 	
 	@Bean(name = "SessionFactorySisgecoSeguridad")
 	public LocalSessionFactoryBean sfSeguridad(@Qualifier("seguridadDs") DataSource ds) {
-		return buildFactory(ds, "sisgeco.seguridad.entity", "sisgeco.seguridad.pojo");
+		return buildFactory(
+			ds, 
+			"sisgeco.seguridad.entity", 
+			"sisgeco.seguridad.pojo",
+			"seguridad.pojo"
+		);
 	}
 	
 	@Bean
@@ -75,6 +80,6 @@ public class HibernateConfig {
 		props.put("hibernate.show_sql", "false");
 		props.put("hibernate.use_sql_comments", "true");
 		sf.setHibernateProperties(props);
-        return sf;
+		return sf;
 	}
 }

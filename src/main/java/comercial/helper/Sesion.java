@@ -23,8 +23,7 @@ public class Sesion implements ApplicationContextAware {
 		sesionReportes = ctx.getBean("SessionFactoryReportes", SessionFactory.class);
 		sesionProcesosComerciales = ctx.getBean("SessionFactoryProcesosComerciales", SessionFactory.class);
 		sesionConsultasComercial = ctx.getBean("defaultSessionConsultasFactory", SessionFactory.class);
-		sessionFactorySisgecoSeguridad = ctx.getBean("SessionFactorySisgecoSeguridad",
-		SessionFactory.class);
+		sessionFactorySisgecoSeguridad = ctx.getBean("SessionFactorySisgecoSeguridad", SessionFactory.class);
 		sesionComercialService = ctx.getBean("defaultSessionService", SessionFactory.class);
 	}
 	
@@ -34,8 +33,7 @@ public class Sesion implements ApplicationContextAware {
 			case idTipoSession_SESION_PROCESOS_COMERCIALES -> getSesionProcesosComerciales();
 			case idTipoSession_SESION_REPORTES -> getSesionReporte();
 			case idTipoSession_SESION_CONSULTAS_COMERCIAL -> getSesionConsultasComercial();
-			case idTipoSession_SESION_SISGECO_SEGURIDAD,
-			idTipoSession_SESION_SEGURIDAD -> getSesionSisgecoSeguridad();
+			case idTipoSession_SESION_SISGECO_SEGURIDAD, idTipoSession_SESION_SEGURIDAD -> getSesionSisgecoSeguridad();
 			case idTipoSession_SESION_COMERCIAL_SERVICE -> getSesionComercialService();
 			default -> getSesionComercial();
 		};

@@ -11,17 +11,30 @@ import jakarta.persistence.SqlResultSetMapping;
 
 @Entity
 @NamedNativeQueries({
-    @NamedNativeQuery(name = "se_TableBeanBinding_UsuariosPorSistema.getSP",
-    query = "select * from sp_get_usuario_x_sistema(:sistema)", resultSetMapping = "rsmapping_1371763930893"),
-    @NamedNativeQuery(name = "se_TableBeanBinding_UsuariosPorSistema.getPorNumSistemaAndNumRol",
-    query = "select * from sp_get_usuario_x_sistema_and_rol(:sistema,:numrol)", resultSetMapping = "rsmapping_1371763930893")
+	@NamedNativeQuery(
+		name = "se_TableBeanBinding_UsuariosPorSistema.getSP",
+		query = "select * from sp_get_usuario_x_sistema(:sistema)", 
+		resultSetMapping = "rsmapping_1371763930893"
+	),
+	@NamedNativeQuery(
+		name = "se_TableBeanBinding_UsuariosPorSistema.getPorNumSistemaAndNumRol",
+		query = "select * from sp_get_usuario_x_sistema_and_rol(:sistema,:numrol)", 
+		resultSetMapping = "rsmapping_1371763930893"
+	)
 })
-@SqlResultSetMapping(name = "rsmapping_1371763930893", entities = {
-    @EntityResult(entityClass = se_TableBeanBinding_UsuariosPorSistema.class, fields = {
-        @FieldResult(name = "id_usuario", column = "id_usuario"),
-        @FieldResult(name = "provincia", column = "provincia"),
-        @FieldResult(name = "distrito", column = "distrito")
-    })})
+@SqlResultSetMapping(
+	name = "rsmapping_1371763930893", 
+	entities = {
+		@EntityResult(
+			entityClass = se_TableBeanBinding_UsuariosPorSistema.class, 
+			fields = {
+				@FieldResult(name = "id_usuario", column = "id_usuario"),
+				@FieldResult(name = "provincia", column = "provincia"),
+				@FieldResult(name = "distrito", column = "distrito")
+			}
+		)
+	}
+)
 public class se_TableBeanBinding_UsuariosPorSistema implements Serializable {
 
     @Id
