@@ -36,12 +36,8 @@ public class ConsultasListasDAO implements ConsultasListasDAOLocal {
     public List<TbCategoria> obtenerListaCategorias_E(Session s) throws Exception {
         List<TbCategoria> lista = new ArrayList<TbCategoria>();
         try {
-            String hql = "select distinct c from TbCategoria c " +
-                "left join fetch c.tbCategoriaVolumenMinimo " +
-                "left join fetch c.tbCategoriaVolumenesAsignadosCollection " +
-                "order by c.idCorrCategoria";
 
-            lista = s.createQuery(hql, TbCategoria.class).getResultList();
+            lista = s.createNamedQuery("TbCategoria.findAll", TbCategoria.class).getResultList();
         } catch (Exception he) {
             verlog.warn("obtenerListaCategorias_E --- ", he);
         }
