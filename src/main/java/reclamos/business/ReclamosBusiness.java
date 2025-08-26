@@ -316,11 +316,9 @@ public class ReclamosBusiness implements ReclamosBusinessLocal {
 		dataSolicitudImpugnacion
 				.setIdTipoReclamoT(tbSuministro == null ? null : tbTipoReclamoProblema.getIdTipoReclamoT());
 		dataSolicitudImpugnacion
-				.setIdTipoProblemaT(tbSuministro == null ? tbTipoReclamoProblema.getIdTipoProblemaT() : null); // CUANDO
-																												// SEA
-																												// RECLAMO
-																												// POR
-																												// PROBLEMA
+				.setIdTipoProblemaT(tbSuministro == null ? tbTipoReclamoProblema.getIdTipoProblemaT() : null);
+		// CUANDO SEA RECLAMO POR PROBLEMA
+		
 		dataSolicitudImpugnacion.setFundamentoReclamo(tbReclamo.getFundamentoReclamo());
 		dataSolicitudImpugnacion.setNombreSolicitante(nombreCompleto);
 		dataSolicitudImpugnacion.setIdTipoDocSolicitante(tbReclamoSolicitante.getIdTipoDocumentoT());
@@ -349,18 +347,10 @@ public class ReclamosBusiness implements ReclamosBusinessLocal {
 		String fechaResolucionUltimaAux = valoresResolucionUltimo[4];
 		System.out.println("fechaResolucionUltimaAux: " + fechaResolucionUltimaAux);
 		Date fechaResolucionUltima = new Fecha(fechaResolucionUltimaAux, Fecha.DATE_FORMAT_BD_2).getDate();
-		/*
-		 * System.out.println("idTipoDocumentoNegociadoUltimo: " +
-		 * idTipoDocumentoNegociacionUltima);
-		 * System.out.println("idCorrNegociacionUltima: " + idCorrNegociacionUltima);
-		 * System.out.println("numResolucionInpugnacionUltima: " +
-		 * idCorrReclamoResolucionUltima); System.out.println("fechaResolucionUltima: "
-		 * + fechaResolucionUltima);
-		 */
+		
 		dataSolicitudImpugnacion.setIdTipoDocumentoNegociacionUltima(idTipoDocumentoNegociacionUltima);
 		dataSolicitudImpugnacion.setIdCorrNegociacionUltima(idCorrNegociacionUltima);
 		dataSolicitudImpugnacion.setIdCorrReclamoResolucionUltima(idCorrReclamoResolucionUltima);
-		// dataSolicitudImpugnacion.setFechaResolucionUltima(fechaResolucionUltima);
 		dataSolicitudImpugnacion.setFechaResolucionUltima(fechaResolucionUltimaAux);
 		dataSolicitudImpugnacion.setMensajeResolucionUltima(tbReclamo.getMensajeResolucionUltima());
 		// SE CONSIDERA SOLO SOLICITUDES DE RECONSIDERACION PARA RECLAMOS CON SUMINISTRO
@@ -498,7 +488,9 @@ public class ReclamosBusiness implements ReclamosBusinessLocal {
 
 	private ReclamoParaApelacion generarReclamoParaApelacion(Session s, TbReclamo tbReclamo, Integer idTipoPlataformaT,
 			String idTipoDocumento, String numDocumento) throws Exception {
+		
 		ReclamoParaApelacion reclamoParaApelacion = null;
+		
 		if (tbReclamo != null) {
 			reclamoParaApelacion = new ReclamoParaApelacion();
 			TbReclamoSolicitante tbReclamoSolicitante = tbReclamo.getTbReclamoSolicitante();
@@ -527,24 +519,9 @@ public class ReclamosBusiness implements ReclamosBusinessLocal {
 			String fechaNotificacionResolucion = Funciones.obtenerFechaVencimientoSoloDiasHabiles(fechaResolucion,
 					diasNotificacionResolucionReclamo);
 			Fecha fechaActual = new Fecha();
-			int diasMaxNotificarResolucionRecursoReconsideracion = Parametro.numDiasMaximoParaAtenderApelacion.getInt(); // 5
-																															// dias
-																															// para
-																															// elevar
-																															// a
-																															// Lima,
-																															// 30
-																															// dias
-																															// que
-																															// tiene
-																															// Sunass
-																															// para
-																															// resolver
-																															// y
-																															// 10
-																															// dias
-																															// para
-																															// notificar
+			int diasMaxNotificarResolucionRecursoReconsideracion = Parametro.numDiasMaximoParaAtenderApelacion.getInt();
+			// 5 dias para elevar a Lima, 30 dias que tiene Sunass para resolver y 10 dias para notificar
+			
 			String fechaMaxNotificacionResolucionRecursoApelacion = Funciones.obtenerFechaVencimientoSoloDiasHabiles(
 					fechaActual, diasMaxNotificarResolucionRecursoReconsideracion);
 
@@ -576,44 +553,21 @@ public class ReclamosBusiness implements ReclamosBusinessLocal {
 			reclamoParaApelacion.setNumReclamo(tbReclamo.getIdCorrReclamo());
 			reclamoParaApelacion.setFechaHoraInicioAtencion(
 					Fecha.cambiarFormatoInmediato(Calendar.getInstance().getTime(), Fecha.DATE_FORMAT_NOW_MSEC));
-			// TbReclamosResoluciones tbReclamosResolucionesTmp = null;
-			// Solo hay una resolucion por negociacion
-			// Collection<TbReclamosResoluciones> tbReclamosResoluciones =
-			// tbReclamo.getTbNegociacion().getTbReclamosResolucionesCollection();
 			TbReclamosResoluciones tbReclamosResolucionesTmp = tbReclamo.getTbNegociacion().getTbReclamosResoluciones();
-			// for (TbReclamosResoluciones tbReclamosResoluciones1 : tbReclamosResoluciones)
-			// tbReclamosResolucionesTmp = tbReclamosResoluciones1;
 			reclamoParaApelacion.setNumResolucionInpugnacion(tbReclamosResolucionesTmp.getIdCorrReclamoResolucion());
 			Calendar fechaInicial = new GregorianCalendar();
 			fechaInicial.setTime(tbReclamosResoluciones.getFechaProceso());
 			Calendar fechaFinal = Calendar.getInstance();
-			reclamoParaApelacion.setNumDiasTranscToApelacion(0);// SEGUN SR. CAVERO, NO DEBE VERIFICARSE PARA APELACION
-																// LA TEMPORALIDAD
-			// reclamoParaApelacion.setNumDiasTranscToApelacion(Fecha.numeroDeDiasHabilesEntreFechas(fechaInicial,
-			// fechaFinal));
+			reclamoParaApelacion.setNumDiasTranscToApelacion(0);
+			// SEGUN SR. CAVERO, NO DEBE VERIFICARSE PARA APELACION LA TEMPORALIDAD
 			Collection<TbReclamoPruebas> tbReclamoPruebasCollection = tbReclamo.getTbReclamoPruebasCollection();
+			
 			for (TbReclamoPruebas tbReclamoPruebas : tbReclamoPruebasCollection) {
 				listaPruebasReclamo.add(tbReclamoPruebas.getDescripcionPrueba());
 			}
+			
 			Collections.sort(listaPruebasReclamo);
-			/*
-			 * SI EL RECLAMO TIENE MUCHUAS RECONSIDERACIONES
-			 * Collection<TbRecursoReconsideracion> tbRecursoReconsideracionCollection =
-			 * tbReclamo.getTbRecursoReconsideracionCollection(); for
-			 * (TbRecursoReconsideracion tbRecursoReconsideracion :
-			 * tbRecursoReconsideracionCollection) {
-			 * Collection<TbRecursoReconsideracionPruebas>
-			 * tbRecursoReconsideracionPruebasCollection =
-			 * tbRecursoReconsideracion.getTbRecursoReconsideracionPruebasCollection(); for
-			 * (TbRecursoReconsideracionPruebas tbRecursoReconsideracionPruebas :
-			 * tbRecursoReconsideracionPruebasCollection) { if
-			 * (tbRecursoReconsideracionPruebas.getFlagNueva()) {
-			 * listaPruebasReconsideracion.add(tbRecursoReconsideracionPruebas.
-			 * getDescripcionPrueba()); } } }
-			 */
 			// UN RECLAMO TIENE UNA SOLA RECONSIDERACION
-			/// TbRecursoReconsideracion tbRecursoReconsideracion =
-			// tbReclamo.getTbRecursoReconsideracion();
 			if (tbRecursoReconsideracion != null) {
 				Collection<TbRecursoReconsideracionPruebas> tbRecursoReconsideracionPruebasCollection = tbRecursoReconsideracion
 						.getTbRecursoReconsideracionPruebasCollection();
@@ -656,16 +610,14 @@ public class ReclamosBusiness implements ReclamosBusinessLocal {
 			toOficioRemisionParametros.setEsEncargadoPdteTrass(servicioParametros.getEsEncargadoPdteTrass());
 			toOficioRemisionParametros.setDireccionSunass(servicioParametros.getDireccionSunass());
 			toOficioRemisionParametros.setCabeceraOficio("OFICIO N&deg; &ensp;&ensp;&ensp;-"
-					+ new Fecha(fechaFinal.getTime()).getAnio() + "-EPS GRAU SA-JZ" + inicialZonal);// fecha final fecha
-																									// actual
+					+ new Fecha(fechaFinal.getTime()).getAnio() + "-EPS GRAU SA-JZ" + inicialZonal);
+			// fecha final fecha actual
+			
 			toOficioRemisionParametros.setAsuntoOficio(
 					"RECURSO DE APELACI&Oacute;N POR EL USUARIO " + reclamoParaApelacion.getNombreSolicitante()
 							+ " - C&Oacute;DIGO N&deg; " + reclamoParaApelacion.getNumInscripcion());
 			toOficioRemisionParametros
-					.setReferenciaOficio("RECURSO DE FECHA " + new Fecha(fechaFinal.getTime()).getFechaDescrita());// fecha
-																													// final
-																													// fecha
-																													// actual
+					.setReferenciaOficio("RECURSO DE FECHA " + new Fecha(fechaFinal.getTime()).getFechaDescrita());
 			toOficioRemisionParametros.setCuerpoOficio(Plantillas.obtenerPlantillaOficioRemision(
 					reclamoParaApelacion.getNombreSolicitante(), tbReclamosResoluciones.getIdCorrReclamoResolucion(),
 					tbReclamosResoluciones.getAnio(), inicialZonal, new Fecha(tbReclamo.getFechaReclamo()).getFecha(),
@@ -690,12 +642,14 @@ public class ReclamosBusiness implements ReclamosBusinessLocal {
 	@Override
 	public TO_CartaUsuarioParametros obtenerParametrosCartaUsuario(Long numInscripcion, Long idModeloCartaUsuario)
 			throws Exception {
+		
 		TO_CartaUsuarioParametros tO_CartaUsuarioParametros = null;
 		TbSuministro tbSuministro = null;
 		Session s = null;
 		Calendar fechaFinal = Calendar.getInstance();
 		String inicialZonal = null;
 		TbModelosCartasUsuario tbModelosCartasUsuario = null;
+		
 		try {
 			s = Sesion.getSesionComercial();
 			inicialZonal = Funciones
@@ -730,6 +684,7 @@ public class ReclamosBusiness implements ReclamosBusinessLocal {
 		Parametro tipoModeloCartaUsuario = null;
 		StringTemplate cuerpoCarta = null;
 		String codMedidor = null;
+		
 		if (tbModelosCartasUsuario != null) {
 			cuerpoCarta = new StringTemplate(tbModelosCartasUsuario.getCuerpoCarta());
 			tipoModeloCartaUsuario = Parametro
@@ -825,22 +780,6 @@ public class ReclamosBusiness implements ReclamosBusinessLocal {
 		return lista;
 	}
 
-//    @Override
-//    public List<TbTipoReclamoProblema> getListaTipoReclamoOperacional() throws Exception {
-//        List<TbTipoReclamoProblema> lista = null;
-//        Session s = null;
-//        try {
-//            s = Sesion.getSesionComercial();
-//            lista = tbTipoReclamoProblemaFacadeLocal.getListaTipoReclamoOperacional(s);
-//        } catch (Exception e) {
-//            throw e;
-//        } finally {
-//            if (s != null && s.isOpen()) {
-//                s.close();
-//            }
-//        }
-//        return lista;
-//    }
 	@Override
 	public List<TbTipoReclamoProblema> getListaTipoReclamoProblemaOperacionalGeneral() throws Exception {
 		Session s = null;
@@ -858,9 +797,6 @@ public class ReclamosBusiness implements ReclamosBusinessLocal {
 		return lista;
 	}
 
-//       public List<TbTipoReclamoProblema> getListaTipoReclamoProblemaParticularComercial(Session s) throws Exception;
-//    
-//    public List<TbTipoReclamoProblema> getListaTipoReclamoProblemaParticularOperacional(Session s) throws Exception;
 	@Override
 	public List<TbTipoReclamoProblema> getListaTipoReclamoProblemaParticularOperacional() throws Exception {
 		Session s = null;
@@ -1063,24 +999,6 @@ public class ReclamosBusiness implements ReclamosBusinessLocal {
 		return tbReclamo;
 	}
 
-	/*
-	 * En ReclamoDao public void notificarReclamoToMedicionAndLaboratorio(TbReclamo
-	 * tbReclamo) throws Exception { List<se_TableBeanBinding_UsuariosPorSistema>
-	 * lista =
-	 * seguridadDelegate.listaUsuariosPorSistemaAndNumRol(Parametro.IdArea_MEDICION.
-	 * getInt(), Parametro.RolUsuario_PERFIL_CM_REGPRUCON.getInt()); int
-	 * idProvinciaReclamo = tbReclamo.getIdProvincia(); int idDistritoReclamo =
-	 * tbReclamo.getIdDistrito(); int idProvinciaUsuario, idDistritoUsuario; for
-	 * (se_TableBeanBinding_UsuariosPorSistema usuario : lista) { idProvinciaUsuario
-	 * = usuario.getProvincia(); idDistritoUsuario = usuario.getDistrito(); if
-	 * (idProvinciaUsuario == 0 || (idProvinciaUsuario == idProvinciaReclamo &&
-	 * (idDistritoUsuario == 0 || idDistritoUsuario == idDistritoReclamo))) { String
-	 * msj = "SOLICITUD DE CONTRASTACION DE MEDIDOR CON RECLAMO NUM: " +
-	 * tbReclamo.getIdCorrReclamo() +
-	 * ". PARA IMPRIMIR FORMATO 7 IR A LA OPCION DEL MENU DUPLICADOS.";
-	 * administrarAlertasDAO.guardarNotificacion("99999999",
-	 * usuario.getId_usuario(), msj); //USUARIO SISGECO } } }
-	 */
 	@Override
 	public TbReclamo buscarTbReclamo(Long id) throws Exception {
 		Session s = null;
@@ -1117,10 +1035,9 @@ public class ReclamosBusiness implements ReclamosBusinessLocal {
 			reclamo.setIdDistritoReclamo(tbReclamo.getIdDistrito());
 			reclamo.setIdProvinciaReclamo(tbReclamo.getIdProvincia());
 			reclamo.setFlagSolicitaContrastacion(tbReclamo.getFlagUsuarioSolicitaContrastacion());
-			reclamo.setRequiereInspeccion(tbReclamo.getFechaInspeccion() != null);// ya no se verifica por cad tipo sino
-																					// por reclamo pero por fecha por la
-																					// columna nueva
-																					// flag_solicita_inspeccion
+			reclamo.setRequiereInspeccion(tbReclamo.getFechaInspeccion() != null);
+			// ya no se verifica por cad tipo sino por reclamo pero por fecha por la columna nueva flag_solicita_inspeccion
+			
 			reclamo.setIdEstadoReclamoT(tbReclamo.getIdEstadoReclamoT());
 			reclamo.setFlagEntregaCartilla(tbReclamo.getFlagEpsEntregaCartilla());
 			reclamo.setFundamentoReclamo(tbReclamo.getFundamentoReclamo());
@@ -1148,15 +1065,8 @@ public class ReclamosBusiness implements ReclamosBusinessLocal {
 						.setParameter("numInscripcion", pojoReclamo.getNumInscripcion())
 						.uniqueResultOptional()
 						.orElse(null);
-		// tbReclamo.setIdProvincia((pojoReclamo.getIdProvinciaReclamo() == 0 &&
-		// pojoReclamo.getIdDistritoReclamo() == 0) ? tbSuministro.getIdProvincia() :
-		// pojoReclamo.getIdProvinciaReclamo());
+	
 		tbReclamo.setIdProvincia(pojoReclamo.getIdProvinciaReclamo());
-		// tbReclamo.setIdDistrito((pojoReclamo.getIdProvinciaReclamo() == 1 &&
-		// pojoReclamo.getIdDistritoReclamo() == 0) ? 1 :
-		// ((pojoReclamo.getIdProvinciaReclamo() == 0 &&
-		// pojoReclamo.getIdDistritoReclamo() == 0) ? tbSuministro.getIdDistrito() :
-		// pojoReclamo.getIdDistritoReclamo()));
 		tbReclamo.setIdDistrito(pojoReclamo.getIdDistritoReclamo());
 		tbReclamo.setIdUsuario(pojoReclamo.getIdUsuarioRegistroReclamo());
 		tbReclamo.setNombreUsuario(pojoReclamo.getNombreUsuarioRegistroReclamo());
@@ -1173,8 +1083,9 @@ public class ReclamosBusiness implements ReclamosBusinessLocal {
 		tbReclamo.setIdTipoContinuidadServicioT(pojoReclamo.getIdTipoContinuidadServicio());
 		tbReclamo.setFlagTieneActaExtrajudicial(Boolean.FALSE);
 		tbReclamo.setFlagReclamoFinalizado(Boolean.FALSE);
-		tbReclamo.setIdProvinciaSuministro(pojoReclamo.getIdProvinciaSuministro()); // SI NO HAY SUMINISTRO SE TOMA EL
-																					// DEL DOMICILIAO PROCESAR
+		tbReclamo.setIdProvinciaSuministro(pojoReclamo.getIdProvinciaSuministro());
+		// SI NO HAY SUMINISTRO SE TOMA EL DEL DOMICILIAO PROCESAR
+		
 		tbReclamo.setIdDistritoSuministro(pojoReclamo.getIdDistritoSuministro());
 		tbReclamo.setFlagSolicitaInspeccion(pojoReclamo.getRequiereInspeccion());
 		TbTipoReclamoProblema tbTipoReclamoProblema = s
@@ -1197,8 +1108,8 @@ public class ReclamosBusiness implements ReclamosBusinessLocal {
 		System.out.println("pojoReclamo.getRequiereInspeccion(): " + pojoReclamo.getRequiereInspeccion());
 		BigInteger numeroNotificacionAudiencia = reclamoDaoLocal.obtenerCorrelativoNotificacionAudiencia(s);
 		tbReclamo.setNumeroNotificacionAudiencia(numeroNotificacionAudiencia);
-		if (tbReclamo.getFlagSolicitaInspeccion()) {// por cada reclamo se verificara si requiere inspeccion por esos
-													// tipos que son opcionales
+		if (tbReclamo.getFlagSolicitaInspeccion()) {
+			// por cada reclamo se verificara si requiere inspeccion por esos tipos que son opcionales
 			BigInteger numeroNotificacionInspeccion = reclamoDaoLocal.obtenerCorrelativoNotificacionInspeccion(s);
 			tbReclamo.setNumeroNotificacionInspeccion(numeroNotificacionInspeccion);
 		}
@@ -1208,8 +1119,8 @@ public class ReclamosBusiness implements ReclamosBusinessLocal {
 					.uniqueResultOptional()
 					.orElse(null);
 			tbReclamo.setTbProblema(tbProblema);
-			tbReclamo.setIdCorrReclamo(tbProblema.getIdCorrTbProblemas()); // EL Nro DE SOLICITUD DEL RECLAMO TIENE QUE
-																			// SER IGUAL AL Nro DE SOLICITUD DEL PROBLEMA
+			tbReclamo.setIdCorrReclamo(tbProblema.getIdCorrTbProblemas());
+			// EL Nro DE SOLICITUD DEL RECLAMO TIENE QUE SER IGUAL AL Nro DE SOLICITUD DEL PROBLEMA
 		}
 		return tbReclamo;
 	}
@@ -1221,42 +1132,40 @@ public class ReclamosBusiness implements ReclamosBusinessLocal {
 		try {
 			s = Sesion.getSesionComercial();
 			Fecha fechaActual = new Fecha();
+			
 			TbSuministro tbSuministro = s.createNamedQuery("TbSuministro.findByNumInscripcion", TbSuministro.class)
-					.setParameter("numInscripcion", numInscripcion)
-					.uniqueResultOptional()
-					.orElse(null);
+				.setParameter("numInscripcion", numInscripcion)
+				.uniqueResultOptional()
+				.orElse(null);
+			
 			if (tbSuministro == null) {
 				throw new ExceptionComercial("SUMINISTRO NO ENCONTRADO");
 			}
+			
 			TbDistrito tbDistrito = s.createNamedQuery("TbDistrito.findByIdProvinciaIdDistrito", TbDistrito.class)
-					.setParameter("idProvincia", tbSuministro.getIdProvincia())
-					.setParameter("idDistrito", tbSuministro.getIdDistrito())
-					.uniqueResultOptional()
-					.orElse(null);
-			System.out.println("IdCorrLocalidad:" + tbDistrito.getIdCorrLocalidad());
-
-			// if (tbDistrito.getTbDistritoPK().getIdDistrito()==0) throw new
-			// ExceptionComercial("ALCANCE DE USUARIO ES " +
-			// tbDistrito.getDescripcionDistrito() + ". DEBE TENER UN DISTRITO ESPECIFICADO
-			// PARA REGISTRAR EL RECLAMO.");
+				.setParameter("idProvincia", tbSuministro.getIdProvincia())
+				.setParameter("idDistrito", tbSuministro.getIdDistrito())
+				.uniqueResultOptional()
+				.orElse(null);
+			
 			List<TbDiasNegociacion> listaDiasNegociacion = s
-					.createNamedQuery("TbDiasNegociacion.findByIdCorrLocalidadAndProximosFechaActual", TbDiasNegociacion.class)
-					.setParameter("idCorrLocalidad", tbDistrito.getIdCorrLocalidad())
-					.setParameter("fechaActual", fechaActual.getDate())
-					.getResultList();
+				.createNamedQuery("TbDiasNegociacion.findByIdCorrLocalidadAndProximosFechaActual", TbDiasNegociacion.class)
+				.setParameter("idCorrLocalidad", tbDistrito.getIdCorrLocalidad())
+				.setParameter("fechaActual", fechaActual.getDate())
+				.getResultList();
+			
 			TbLocalidadParametros localidadParametros = s
-					.createNamedQuery("TbLocalidadParametros.findByIdCorrLocalidad", TbLocalidadParametros.class)
-					.setParameter("idCorrLocalidad", tbDistrito.getIdCorrLocalidad())
-					.uniqueResultOptional()
-					.orElse(null);
+				.createNamedQuery("TbLocalidadParametros.findByIdCorrLocalidad", TbLocalidadParametros.class)
+				.setParameter("idCorrLocalidad", tbDistrito.getIdCorrLocalidad())
+				.uniqueResultOptional()
+				.orElse(null);
 			
 			TbLocalidad tbLocalidad = tbLocalidadFacadeLocal.find(s, tbDistrito.getIdCorrLocalidad());
 			if (localidadParametros == null) {
 				throw new ExceptionComercial("NO EXISTE LOCALIDAD PARAMETROS PARA LA LOCALIDAD "
 						+ tbLocalidad.getDescripcionLocalidad() + ". AGREGE EN MANT. LOCALIDAD PARAMETROS");
 			}
-
-//            boolean flagNegociacionInspeccion = false;
+			
 			int cantidadDiasNegociacion = 0;
 			int cantidadDiasInspeccion = 0;
 			boolean yaTieneFechaInspeccion = false;
@@ -1265,22 +1174,14 @@ public class ReclamosBusiness implements ReclamosBusinessLocal {
 			TbParametros parametro = administrarTablasDAOLocal.obtenerParametro(s, "DIA_MIN_PROGRAMAR_NEGOCIACION");
 			if (listaDiasNegociacion != null && !listaDiasNegociacion.isEmpty()) {
 				for (TbDiasNegociacion diasNegociacion : listaDiasNegociacion) {
-					System.out.println("======== DiasNegociacion GENERAL: " + diasNegociacion.getDia());
-
-//                    if (flagNegociacionInspeccion) {
 					cantidadDiasNegociacion++;
 					cantidadDiasInspeccion++;
 
-					System.out.println("cantidadDiasNegociacion : " + cantidadDiasNegociacion);
-
 					if (cantidadDiasNegociacion >= Integer.valueOf(parametro.getValor())
 							&& cantidadDiasNegociacion <= Parametro.idDiaMaximoNegociacionReclamo.getInt()) {
-						System.out.println("  => obtenerDiaHoraNegociacionValido");
 						diaNegociacionActualizar = obtenerDiaHoraNegociacionValido(diasNegociacion,
 								localidadParametros);
 						if (diaNegociacionActualizar != null) {
-							System.out.println(" *** diaNegociacionActualizar : " + diaNegociacionActualizar.getDia()
-									+ " " + diaNegociacionActualizar.getUltimaHoraNegociacionUtilizada());
 							break;
 						}
 
@@ -1309,14 +1210,6 @@ public class ReclamosBusiness implements ReclamosBusinessLocal {
 							}
 						}
 					}
-
-//                    }
-//                    if (diasNegociacion != null) {
-//                        String fechaReclamo = new Fecha().getFecha();
-//                        String fechaDiaNegociacion = new Fecha(diasNegociacion.getDia(), Fecha.DATE_FORMAT_DEFAULT).getFecha();
-//                        if (fechaReclamo.equals(fechaDiaNegociacion)) flagNegociacionInspeccion = true;
-//
-//                    }
 				}
 			} else {
 				throw new ExceptionComercial("NO EXISTEN DÍAS DE NEGOCIACIÓN PRÓXIMOS AL " + fechaActual.getFecha()
@@ -1343,7 +1236,8 @@ public class ReclamosBusiness implements ReclamosBusinessLocal {
 	@Override
 	public synchronized void obtenerFechaHoraNegociacionInspeccion(Session s, TbReclamo tbReclamo,
 			TbRecursoReconsideracion tbRecursoReconsideracion, boolean requiereInspeccion) throws Exception {
-
+		
+		Transaction tx = Ses.beginTransaction(s);
 		int idProvincia = (tbReclamo != null) ? tbReclamo.getIdProvinciaSuministro()
 				: tbRecursoReconsideracion.getIdProvincia();
 		int idDistrito = (tbReclamo != null) ? tbReclamo.getIdDistritoSuministro()
@@ -1354,20 +1248,20 @@ public class ReclamosBusiness implements ReclamosBusinessLocal {
 						Fecha.DATE_FORMAT_DEFAULT);
 
 		TbDistrito tbDistrito = s.createNamedQuery("TbDistrito.findByIdProvinciaIdDistrito", TbDistrito.class)
-				.setParameter("idProvincia", idProvincia)
-				.setParameter("idDistrito", idDistrito)
-				.uniqueResultOptional()
-				.orElse(null);
+			.setParameter("idProvincia", idProvincia)
+			.setParameter("idDistrito", idDistrito)
+			.uniqueResultOptional()
+			.orElse(null);
 		
 		List<TbDiasNegociacion> listaDiasNegociacion = s.createNamedQuery("TbDiasNegociacion.findByIdCorrLocalidad", TbDiasNegociacion.class)
-				.setParameter("idCorrLocalidad", tbDistrito.getIdCorrLocalidad())
-				.getResultList();
+			.setParameter("idCorrLocalidad", tbDistrito.getIdCorrLocalidad())
+			.getResultList();
 		
 		TbLocalidadParametros localidadParametros = (TbLocalidadParametros) s
-				.createNamedQuery("TbLocalidadParametros.findByIdCorrLocalidad", TbLocalidadParametros.class)
-				.setParameter("idCorrLocalidad", tbDistrito.getIdCorrLocalidad())
-				.uniqueResultOptional()
-				.orElse(null);
+			.createNamedQuery("TbLocalidadParametros.findByIdCorrLocalidad", TbLocalidadParametros.class)
+			.setParameter("idCorrLocalidad", tbDistrito.getIdCorrLocalidad())
+			.uniqueResultOptional()
+			.orElse(null);
 
 		int cantidadDiasNegociacion = 0;
 		int cantidadDiasInspeccion = 0;
@@ -1376,6 +1270,7 @@ public class ReclamosBusiness implements ReclamosBusinessLocal {
 		TbDiasNegociacion diaNegociacionActualizar = null;
 		TbDiasNegociacion diaInspeccionActualizar = null;
 		TbParametros parametro = administrarTablasDAOLocal.obtenerParametro(s, "DIA_MIN_PROGRAMAR_NEGOCIACION");
+		
 		for (TbDiasNegociacion diasNegociacion : listaDiasNegociacion) {
 			if (flagNegociacionInspeccion) {
 				cantidadDiasNegociacion++;
@@ -1407,8 +1302,6 @@ public class ReclamosBusiness implements ReclamosBusinessLocal {
 				}
 			}
 			if (diasNegociacion != null) {
-				// String fechaReclamo = new Fecha(tbReclamo.getFechaReclamo(),
-				// Fecha.DATE_FORMAT_DEFAULT).getFecha();
 				String fechaDiaNegociacion = new Fecha(diasNegociacion.getDia(), Fecha.DATE_FORMAT_DEFAULT).getFecha();
 				if (fechaReclamoRecursoReconsideracion.equals(fechaDiaNegociacion)) {
 					flagNegociacionInspeccion = true;
@@ -1417,11 +1310,10 @@ public class ReclamosBusiness implements ReclamosBusinessLocal {
 		}
 
 		if (diaNegociacionActualizar != null) {
-			System.out.println("diaNegociacionActualizar : " + diaNegociacionActualizar.getDia());
-			System.out.println(
-					"horaNegociacionActualizar : " + diaNegociacionActualizar.getUltimaHoraNegociacionUtilizada());
 			s.merge(diaNegociacionActualizar);
 			s.flush();
+			tx.commit();
+			
 			if (tbReclamo != null) {
 				tbReclamo.setFechaNegociacion(diaNegociacionActualizar.getDia());
 				tbReclamo.setHoraNegociacion(
@@ -1435,11 +1327,10 @@ public class ReclamosBusiness implements ReclamosBusinessLocal {
 			}
 		}
 		if (requiereInspeccion && diaInspeccionActualizar != null) {
-			System.out.println("diaInspeccionActualizar : " + diaInspeccionActualizar.getDia());
-			System.out.println(
-					"horaInspeccionActualizar : " + diaInspeccionActualizar.getUltimaHoraInspeccionUtilizada());
 			s.merge(diaInspeccionActualizar);
 			s.flush();
+			tx.commit();
+			
 			if (tbReclamo != null) {
 				tbReclamo.setFechaInspeccion(diaInspeccionActualizar.getDia());
 				tbReclamo.setHoraInspeccion(
@@ -1610,7 +1501,6 @@ public class ReclamosBusiness implements ReclamosBusinessLocal {
 		if (listaTO.size() > 0) {
 			listaReclamoDetalleRecibos = new ArrayList<TbReclamoDetalleRecibos>(1);
 			for (TO_ReciboFacturacion torf : listaTO) {
-				System.out.println("torf.getIdCorrRecFac()): " + torf.getIdCorrRecFac());
 				TbReciboFacturacion tbReciboFacturacion = (TbReciboFacturacion) s
 						.createNamedQuery("TbReciboFacturacion.findByIdCorrRecfac", TbReciboFacturacion.class)
 						.setParameter("idCorrRecfac", torf.getIdCorrRecFac())
@@ -1620,7 +1510,6 @@ public class ReclamosBusiness implements ReclamosBusinessLocal {
 				TbReclamoDetalleRecibos tbReclamoDetalleRecibos = new TbReclamoDetalleRecibos();
 				tbReclamoDetalleRecibos.setTbReclamo(tbReclamo);
 				tbReclamoDetalleRecibos.setTbReciboFacturacion(tbReciboFacturacion);
-				// tbReclamoDetalleRecibos.setIdEstadoDocumentoPagoT(Integer.parseInt(torf.getIdEstadoReciboT()));
 				tbReclamoDetalleRecibos
 						.setIdEstadoDocumentoPagoT(Integer.valueOf(tbReciboFacturacion.getIdEstadoReciboT()));
 				listaReclamoDetalleRecibos.add(tbReclamoDetalleRecibos);
@@ -1850,8 +1739,8 @@ public class ReclamosBusiness implements ReclamosBusinessLocal {
 			for (TbSeguimientoReclamos tbSeguimientoReclamos : listaTbSeguimientoReclamos) {
 				String idUsuario = tbSeguimientoReclamos.getIdUsuario();
 				TbUsuario tbUsuario = servicioUsuario.getUsuario(idUsuario);
-				// verlog.info("IdUsuario: " + idUsuario + " - TbUsuario: " + tbUsuario);
 				String desUsuario = tbUsuario.getNombreCalculado();
+				
 				if (tbUsuario == null) {
 					if (idUsuario.equals(Parametro.idUsuarioSistema_USUARIO_SISTEMA_1.getVal())
 							|| idUsuario.equals(Parametro.idUsuarioSistema_USUARIO_SISTEMA_2.getVal())) {
@@ -2036,14 +1925,7 @@ public class ReclamosBusiness implements ReclamosBusinessLocal {
 		reclamoAtencion.setDesReclamo(desReclamo);
 		return reclamoAtencion;
 	}
-
-//    private void finalizarReclamo(Session s, TbReclamo tbReclamo, String observacion) {
-//        String dniUsuario = servicioUsuario.getDniUsuario();
-//        Date fechaFin = Calendar.getInstance().getTime();
-//        tbReclamo.setUsuarioFin(dniUsuario);
-//        tbReclamo.setFechaFin(fechaFin);
-//        tbReclamo.setObservacionFin(observacion);
-//    }
+	
 	@Override
 	public ReclamoAtencion buscarDatosReclamoParaDerivar(int idArea, long numReclamo) throws RuntimeException {
 		ReclamoAtencion rs = null;
@@ -2570,24 +2452,13 @@ public class ReclamosBusiness implements ReclamosBusinessLocal {
 			throw new ExceptionComercial(
 					"EL RECLAMO N&deg; " + tbReclamo.getIdCorrReclamo() + " CUENTA CON UNA NEGOCIACION");
 		}
-		// Solo hay una resolucion por negociacion
-		// Collection<TbReclamosResoluciones> tbReclamosResolucionesCollection =
-		// tbNegociacion.getTbReclamosResolucionesCollection();
-//        TbReclamosResoluciones tbReclamosResoluciones = tbNegociacion.getTbReclamosResoluciones();
-//        if (tbReclamosResoluciones != null) {
-//            throw new ExceptionComercial("EL RECLAMO CON N&deg; " + tbReclamo.getIdCorrReclamo() + " CUENTA CON UNA RESOLUCIÓN");
-//        }
-
-		// Collection<TbRecursoApelacion> tbRecursoApelacionCollection =
-		// tbReclamo.getTbRecursoApelacionCollection();
+		
 		TbRecursoApelacion tbRecursoApelacion = tbReclamo.getTbRecursoApelacion();
 		if (tbRecursoApelacion != null) {
 			throw new ExceptionComercial(
 					"EL RECLAMO N&deg; " + tbReclamo.getIdCorrReclamo() + " CUENTA CON UN RECURSO DE APELACION");
 		}
-		// List<TbRecursoReconsideracion> reconsideracions =
-		// (List<TbRecursoReconsideracion>)
-		// tbReclamo.getTbRecursoReconsideracionCollection();
+		
 		TbRecursoReconsideracion tbRecursoReconsideracion = tbReclamo.getTbRecursoReconsideracion();
 		if (tbRecursoReconsideracion != null) {
 			throw new ExceptionComercial(
@@ -2618,10 +2489,9 @@ public class ReclamosBusiness implements ReclamosBusinessLocal {
 			String fechaFinal, Integer estadoProblema) throws ParseException {
 		Session s = null;
 		List<ca_TableBeanBinding_ReclamosPendientes> listaPendienteses = null;
+		
 		try {
 			s = Sesion.getSesionComercial();
-//            int idProvincia = Integer.parseInt(servicioUsuario.getUsuarioLogueadoProvincia());
-//            int idDistrito = Integer.parseInt(servicioUsuario.getUsuarioLogueadoDistrito());
 			listaPendienteses = reclamoDaoLocal.obtenerReclamosPendientes(s, numDoc, tipoDocumentoReclamo, idArea,
 					idProvincia, idDistrito, fechaInicial, fechaFinal, estadoProblema);
 			for (ca_TableBeanBinding_ReclamosPendientes tbbrp : listaPendienteses) {
@@ -2643,34 +2513,12 @@ public class ReclamosBusiness implements ReclamosBusinessLocal {
 				int ta = tbbrp.getTiempoAtencion();
 				int taco = tbbrp.getTiempoAtencionCola();
 				int tacr = Parametro.Tiempo_Atencion_Reclamo_Critico.getInt();
-				int estadoTiempoAtencion = (taco > ta) ? 3 : (ta - taco <= tacr) ? 2 : 1;// 1:normal, 2:por acabar,
-																							// 3:acabado
+				int estadoTiempoAtencion = (taco > ta) ? 3 : (ta - taco <= tacr) ? 2 : 1;
+				// 1:normal, 2:por acabar, 3:acabado
 				tbbrp.setIdEstadoTiempoAtencion(estadoTiempoAtencion);
 				tbbrp.setMensajeDias(obtenerMensajeParaDocumento(s, tbbrp.getIdCorrDocumento(), tipoDocumentoReclamo,
 						tiempoAtencionCola, ta, tbbrp.getFechaRegistro()));
 			}
-//            for (ca_TableBeanBinding_ReclamosPendientes tableBeanBinding_SolicitudesPendientes : listaPendienteses) {
-//                TbObjetoTipo obtenerOT = Listas.obtenerOT(ltd, tableBeanBinding_SolicitudesPendientes.getIdAreaActualT());
-//                if (obtenerOT != null) {
-//                    tableBeanBinding_SolicitudesPendientes.setIdAreaActualTDesc(obtenerOT.getDescripcion());
-//                }
-//                TbObjetoTipo obtenerOT2 = Listas.obtenerOT(ltd, tableBeanBinding_SolicitudesPendientes.getIdAreaSiguienteT());
-//                if (obtenerOT2 != null) {
-//                    tableBeanBinding_SolicitudesPendientes.setIdAreaSiguienteTDesc(obtenerOT.getDescripcion());
-//                }
-//                //verlog.debug("(new Fecha()).getDate(): "+(new Fecha()).getDate()+ "\n Date: "+ Calendar.getInstance().getTime() + "\n Tiempo restante: "+ tiempoAtencionRestante);                                 
-//                Fecha may = new Fecha(Calendar.getInstance().getTime());
-//                Fecha men = new Fecha(Fecha.cambiarFormato(tableBeanBinding_SolicitudesPendientes.getFechaRegistro(), Fecha.DATE_FORMAT_BASIC_1, Fecha.DATE_FORMAT_BASIC_2));
-//                int tiempoAtencionCola = (int) (new Fecha()).getDiff(may, men, Fecha.CHAR_DAY);
-//                tableBeanBinding_SolicitudesPendientes.setTiempoAtencionCola(tiempoAtencionCola);
-//                tableBeanBinding_SolicitudesPendientes.setTiempoAtencionCritico(Parametro.Tiempo_Atencion_Solicitud_Critico.getInt());
-//                int ta = tableBeanBinding_SolicitudesPendientes.getTiempoAtencion();
-//                int taco = tableBeanBinding_SolicitudesPendientes.getTiempoAtencionCola();
-//                int tacr = tableBeanBinding_SolicitudesPendientes.getTiempoAtencionCritico();
-//                int estadoTiempoAtencion = (taco > ta) ? 3 : (ta - taco <= tacr) ? 2 : 1;//1:normal, 2:por acabar, 3:acabado
-//                tableBeanBinding_SolicitudesPendientes.setEstadoTiempoAtencion(estadoTiempoAtencion);
-//            }
-
 		} finally {
 			Sesion.cerrarSession(s);
 		}
@@ -2820,11 +2668,12 @@ public class ReclamosBusiness implements ReclamosBusinessLocal {
 		try {
 			s = Sesion.getSesionComercial();
 			tbRecursoApelacionResolucionSunass = s
-					.createNamedQuery("TbRecursoApelacionResolucionSunass.findByRsAnioNumero", TbRecursoApelacionResolucionSunass.class)
-					.setParameter("rsAnio", anio)
-					.setParameter("rsNumero", numResolucionSunass)
-					.uniqueResultOptional()
-					.orElse(null);
+				.createNamedQuery("TbRecursoApelacionResolucionSunass.findByRsAnioNumero", TbRecursoApelacionResolucionSunass.class)
+				.setParameter("rsAnio", anio)
+				.setParameter("rsNumero", numResolucionSunass)
+				.uniqueResultOptional()
+				.orElse(null);
+			
 			if (tbRecursoApelacionResolucionSunass == null) {
 				throw new ExceptionComercial("RESOLUCION DE SUNASS NO ENCONTRADA.");
 			}
@@ -2882,15 +2731,6 @@ public class ReclamosBusiness implements ReclamosBusinessLocal {
 		try {
 			s = Sesion.getSesionComercial();
             tx = Ses.beginTransaction(s);
-			/*
-			 * cuando no habia pantalla de inicio para llenar id_provincia e id_distrito
-			 * inicialZonal =
-			 * Funciones.obtenerInicialZonalPorProvincia(Integer.parseInt(servicioUsuario.
-			 * getUsuarioLogueadoProvincia())); tbDistrito = tbDistritoFacadeLocal.find(s,
-			 * new
-			 * TbDistritoPK(Integer.valueOf(servicioUsuario.getUsuarioLogueadoProvincia()),
-			 * Integer.valueOf(servicioUsuario.getUsuarioLogueadoDistrito())));
-			 */
 			inicialZonal = Funciones.obtenerInicialZonalPorProvincia(tbZonalCartas.getIdProvincia());
 			tbDistrito = tbDistritoFacadeLocal.find(s,
 					new TbDistritoPK(tbZonalCartas.getIdProvincia(), tbZonalCartas.getIdDistrito()));
@@ -2905,7 +2745,6 @@ public class ReclamosBusiness implements ReclamosBusinessLocal {
 			tbZonalCartas.setCartaNumero(numCartaMunicipalidadRoturaPavimento);
 			tbZonalCartas.setIdCorrZonal(tbDistrito.getIdCorrZonal());
 			tbZonalCartas.setFechaRegistro(now);
-			// tbZonalCartas.setIdUsuario(this.servicioUsuario.getDniUsuario());
 			tbZonalCartas.setCartaAnio(anioActual);
 			s.persist(tbZonalCartas);
 			s.flush();
@@ -3018,14 +2857,6 @@ public class ReclamosBusiness implements ReclamosBusinessLocal {
 			TbRecursoApelacion tbRecursoApelacion = tbReclamo.getTbRecursoApelacion();
 			TbRecursoApelacionResolucionSunass tbRecursoApelacionResolucionSunass = (tbRecursoApelacion == null) ? null
 					: tbRecursoApelacion.getTbRecursoApelacionResolucionSunass();
-			// AHORA DEBE PERMITIRSE QUE SE FINALICEN ASI TENGAN LOS RECLAMOS NEGOCIACON
-			// FUNDADA
-			// if (tbNegociacion.getFlagFundado() == Boolean.TRUE &&
-			// tbRecursoApelacionResolucionSunass == null) {
-			// throw new ExceptionComercial("EL RECLAMO ES FUNDADO SEGUN NEGOCIACIÓN Nro " +
-			// tbNegociacion.getIdCorrNegociacion() + ". VERIFIQUE SI HAY RECIBOS POR
-			// REFACTURAR. ");
-			// }
 		}
 
 		TbRecursoReconsideracion tbRecursoReconsideracion = tbReclamo.getTbRecursoReconsideracion();
@@ -3036,13 +2867,6 @@ public class ReclamosBusiness implements ReclamosBusinessLocal {
 				TbRecursoApelacionResolucionSunass tbRecursoApelacionResolucionSunass = (tbRecursoApelacion == null)
 						? null
 						: tbRecursoApelacion.getTbRecursoApelacionResolucionSunass();
-				// if (tbNegociacion.getFlagFundado() == Boolean.TRUE &&
-				// tbRecursoApelacionResolucionSunass == null) {
-				// throw new ExceptionComercial("EL RECLAMO TIENE RECONSIDERACIÓN Nro " +
-				// tbRecursoReconsideracion.getIdCorrRecursoReconsideracion() + " FUNDADA SEGÚN
-				// NEGOCIACIÓN Nro " + tbNegociacion.getIdCorrNegociacion() + ". VERIFIQUE SI HAY
-				// RECIBOS POR REFACTURAR. ");
-				// }
 			}
 		}
 
@@ -3054,8 +2878,6 @@ public class ReclamosBusiness implements ReclamosBusinessLocal {
 			case 0:// recepcionado
 				throw new ExceptionComercial("EL RECLAMO " + tbReclamo.getIdCorrReclamo() + " SE ENCUENTRA "
 						+ param.getDescripcion() + ". DEBE DERIVARSE AL ÁREA RESPECTIVA.");
-			// case 2://atendido
-			// throw new ExceptionComercial(tbReclamo.getObservacionFin());
 			case 3:// anulado
 				throw new ExceptionComercial(tbReclamo.getObservacionFin());
 			}
@@ -3068,19 +2890,6 @@ public class ReclamosBusiness implements ReclamosBusinessLocal {
 
 		TbRecursoApelacion tbRecursoApelacion = tbReclamo.getTbRecursoApelacion();
 		if (tbRecursoApelacion != null) {// !tbRecursoApelacionCollection.isEmpty()) {
-			/*
-			 * VALIDACION QUITADA A PEDIDO DE SR CAVERO 31/07/2015 Fecha
-			 * fechaRecursoApelacion = new
-			 * Fecha(tbRecursoApelacion.getFechaRecursoApelacion()); int
-			 * numDiasTranscurridos =
-			 * Fecha.numeroDeDiasHabilesEntreFechas(fechaRecursoApelacion.getCalendar(),
-			 * Calendar.getInstance()); if (numDiasTranscurridos >
-			 * Parametro.Tiempo_Registro_Acta_Extrajudicial.getInt()) { throw new
-			 * ExceptionComercial("SE VENCIO EL TIEMPO MAXIMO DE 5 DIAAS PARA REGISTRAR ACTA EXTRAJUDICIAL. RECURSO DE APELACION REGISTRADO: "
-			 * +
-			 * Fecha.cambiarFormatoInmediato(tbRecursoApelacion.getFechaRecursoApelacion(),
-			 * "dd/MM/yyyy hh:mm a")); }
-			 */
 			if (tbRecursoApelacion.getIdEstadoApelacionT()
 					.equals(Parametro.IdEstadoApelacion_REMITIDO_A_SUNASS.getVal())) {
 				// Para que puedan dar por finalizado los reclamos con acta de conciliacion de
@@ -3404,7 +3213,6 @@ public class ReclamosBusiness implements ReclamosBusinessLocal {
 				s.persist(informe);
 			}
 			s.flush();
-
 		} catch (Exception e) {
 			throw e;
 		} finally {
@@ -3518,8 +3326,6 @@ public class ReclamosBusiness implements ReclamosBusinessLocal {
 				break;
 			}
 			s = Sesion.getSesionComercial();
-			// listaReciboFacturacion =
-			// s.createCriteria(TbReciboFacturacion.class).add(Restrictions.allEq(condiciones)).list();
 			listaReciboFacturacion = s.createNativeQuery("SELECT DISTINCT rf.* FROM tb_recibo_facturacion rf"
 					+ " INNER JOIN " + tablaCabecera + "  r ON rf.num_inscripcion = r.num_inscripcion" + " LEFT JOIN "
 					+ tablaMeses + " rmr ON r." + pkTabla + " = rmr." + pkTabla + " WHERE r." + pkTabla
@@ -3630,11 +3436,6 @@ public class ReclamosBusiness implements ReclamosBusinessLocal {
 						+ (tipoReclamoProblema.equals("R") ? " RECLAMO Nro" : " PROBLEMA Nro ") + idCorrReclamoProblema
 						+ " AUN NO HA SIDO ENVIADO A SUNASS");
 			}
-//            dataQuejaProblemaReclamo.setDataProblemaReclamo(informacionProblemaReclamo);
-//            if(informacionProblemaReclamo.getNumInscripcion()!=null){
-//               predioPorNumInscripcion = administrarSuministroDAOLocal.buscarPredioPorNumInscripcion(s, informacionProblemaReclamo.getNumInscripcion());
-//               dataQuejaProblemaReclamo.setPredioSuministro(predioPorNumInscripcion);
-//            }
 		} catch (RuntimeException e) {
 			throw e;
 		} finally {
@@ -3744,7 +3545,6 @@ public class ReclamosBusiness implements ReclamosBusinessLocal {
 				tbQuejaMesesReclamados.setMes(torf.getMesFacturacion());
 				tbQuejaMesesReclamados.setMonto(torf.getMontoTotal());
 				tbQuejaMesesReclamados.setIdTipoDocumentoPago(Parametro.IdTipoDocumentoPago_RF.getInt());
-//                tbQuejaMesesReclamados.setNumeroDocumento(torf.getIdCorrRecFac());
 				tbQuejaMesesReclamados.setTbReciboFacturacion(tbReciboFacturacion);
 				tbQuejaMesesReclamados.setTbQueja(tbQueja);
 				listaTbQuejaReclamoMesesReclamados.add(tbQuejaMesesReclamados);
@@ -3789,17 +3589,7 @@ public class ReclamosBusiness implements ReclamosBusinessLocal {
 
 	private List<TbQuejaPruebas> obtenerListaTbQuejaPruebas(TbQueja tbQueja,
 			List<DatosDocumentosAdjuntos> listaDocumentosAdjuntos) throws Exception {
-		// private List<TbQuejaPruebas> obtenerListaTbQuejaPruebas(TbQueja tbQueja,
-		// List<String> relacionPruebasEntregadas) throws Exception{
 		List<TbQuejaPruebas> listaTbQuejaPruebases = null;
-		/*
-		 * if (relacionPruebasEntregadas.size() > 0) { listaTbQuejaPruebases = new
-		 * ArrayList<TbQuejaPruebas>(1); for (String descripcion :
-		 * relacionPruebasEntregadas) { TbQuejaPruebas tbQuejaPruebas = new
-		 * TbQuejaPruebas(); tbQuejaPruebas.setDescripcion(descripcion);
-		 * tbQuejaPruebas.setTbQueja(tbQueja);
-		 * listaTbQuejaPruebases.add(tbQuejaPruebas); } }
-		 */
 
 		if (listaDocumentosAdjuntos.size() > 0) {
 			listaTbQuejaPruebases = new ArrayList<TbQuejaPruebas>(1);
@@ -3853,11 +3643,11 @@ public class ReclamosBusiness implements ReclamosBusinessLocal {
 		try {
 			s = Sesion.getSesionComercial();
 			TbQueja tbQueja = s
-					.createQuery("FROM TbQueja t WHERE t.idCorrQueja=:numQueja order by t.idCorrQueja desc", TbQueja.class)
-					.setParameter("numQueja", numQueja)
-					.setMaxResults(1)
-					.uniqueResultOptional()
-					.orElse(null);
+				.createQuery("FROM TbQueja t WHERE t.idCorrQueja=:numQueja order by t.idCorrQueja desc", TbQueja.class)
+				.setParameter("numQueja", numQueja)
+				.setMaxResults(1)
+				.uniqueResultOptional()
+				.orElse(null);
 			
 			if (tbQueja == null) {
 				throw new ExceptionReclamos("QUEJA Nro " + numQueja + " NO EXISTE");
@@ -3895,6 +3685,7 @@ public class ReclamosBusiness implements ReclamosBusinessLocal {
 		List<TbSeguimientoQuejas> listaTbSeguimientoQuejas = new ArrayList<TbSeguimientoQuejas>(
 				tbQueja.getTbSeguimientoQuejasCollection());
 		OrdenaListas.ordenarTbSeguimientoQuejas(listaTbSeguimientoQuejas, true);
+		
 		if (listaTbSeguimientoQuejas != null) {
 			listaRecorrido = new ArrayList<TO_RecorridoQueja>(listaTbSeguimientoQuejas.size());
 			List<TbObjetoTipo> objetoTipos = servicioListas.getListaTipoAreaSolicitud();
@@ -3938,10 +3729,10 @@ public class ReclamosBusiness implements ReclamosBusinessLocal {
 		try {
 			s = Sesion.getSesionComercial();
 			tbQueja = s.createQuery("FROM TbQueja t WHERE t.idCorrQueja=:numQueja order by t.idCorrQueja desc", TbQueja.class)
-					.setParameter("numQueja", numQueja)
-					.setMaxResults(1)
-					.uniqueResultOptional()
-					.orElse(null);
+				.setParameter("numQueja", numQueja)
+				.setMaxResults(1)
+				.uniqueResultOptional()
+				.orElse(null);
 			
 			if (tbQueja == null) {
 				throw new ExceptionReclamos("QUEJA Nro " + numQueja + " NO EXISTE");
@@ -3962,10 +3753,10 @@ public class ReclamosBusiness implements ReclamosBusinessLocal {
 		try {
 			s = Sesion.getSesionComercial();
 			datosQueja = s
-					.createNamedQuery("ca_TableBeanBinding_BuscarDatosQuejaSunass.getdatosQuejaSunass", ca_TableBeanBinding_BuscarDatosQuejaSunass.class)
-					.setParameter("numQueja", numQueja)
-					.setMaxResults(1)
-					.uniqueResult();
+				.createNamedQuery("ca_TableBeanBinding_BuscarDatosQuejaSunass.getdatosQuejaSunass", ca_TableBeanBinding_BuscarDatosQuejaSunass.class)
+				.setParameter("numQueja", numQueja)
+				.setMaxResults(1)
+				.uniqueResult();
 			
 			if (datosQueja == null) {
 				throw new ExceptionReclamos("QUEJA Nro " + numQueja + " NO EXISTE");
@@ -3995,11 +3786,11 @@ public class ReclamosBusiness implements ReclamosBusinessLocal {
 		try {
 			s = Sesion.getSesionComercial();
 			datosQueja = s
-					.createNamedQuery("ca_TableBeanBinding_BuscarDatosDerivarQueja.getDatosDerivarQueja", ca_TableBeanBinding_BuscarDatosDerivarQueja.class)
-					.setParameter("numqueja", numQueja)
-					.setMaxResults(1)
-					.uniqueResultOptional()
-					.orElse(null);
+				.createNamedQuery("ca_TableBeanBinding_BuscarDatosDerivarQueja.getDatosDerivarQueja", ca_TableBeanBinding_BuscarDatosDerivarQueja.class)
+				.setParameter("numqueja", numQueja)
+				.setMaxResults(1)
+				.uniqueResultOptional()
+				.orElse(null);
 			
 			if (datosQueja == null) {
 				throw new ExceptionReclamos("QUEJA Nro " + numQueja + " NO EXISTE");
@@ -4546,32 +4337,9 @@ public class ReclamosBusiness implements ReclamosBusinessLocal {
 			SimpleDateFormat date = new SimpleDateFormat("yyyy-MM-dd");
 			String fechaActual = date.format(new Date());
 
-//            if (!(tbReclamo.getFechaReclamo().toString().equals(fechaActual))) {
-//                throw new ExceptionComercial("EL RECLAMO NO SE PUEDE ELIMINAR PORQUE NO FUE GENERADO HOY");
-//            }
 			if (tbReclamo.getIdEstadoReclamoT().equals(Parametro.IdEstadoReclamo_ATENDIDO.getVal())) {
 				throw new ExceptionComercial("EL RECLAMO NO SE PUEDE ELIMINAR PORQUE YA SE ENCUENTRA ATENDIDO");
 			} // validando si tiene inspeccion interna
-
-			/*
-			 * Collection<TbReclamoInspeccionInterna> collectiontbReclamoInspeccionInterna =
-			 * tbReclamo.getTbReclamoInspeccionInternaCollection(); if
-			 * (collectiontbReclamoInspeccionInterna != null) { for
-			 * (TbReclamoInspeccionInterna reclamoInspeccionInterna :
-			 * collectiontbReclamoInspeccionInterna) { if
-			 * (reclamoInspeccionInterna.getFecha() != null) { throw new
-			 * ExceptionComercial("EL RECLAMO Nro " + numReclamo +
-			 * " NO SE PUEDE ELIMINAR YA QUE PRESENTA INSPECCION INTERNA"); } } }
-			 * //validando si tiene inspeccion externa
-			 * Collection<TbReclamoInspeccionExterna> collectiontbReclamoInspeccionExterna =
-			 * tbReclamo.getTbReclamoInspeccionExternaCollection(); if
-			 * (collectiontbReclamoInspeccionExterna != null) { for
-			 * (TbReclamoInspeccionExterna reclamoInspeccionExterna :
-			 * collectiontbReclamoInspeccionExterna) { if
-			 * (reclamoInspeccionExterna.getFecha() != null) { throw new
-			 * ExceptionComercial("EL RECLAMO Nro " + numReclamo +
-			 * " NO SE PUEDE ELIMINAR YA QUE PRESENTA INSPECCION EXTERNA"); } } }
-			 */
 
 			if (tbReclamo.getTbNegociacion() != null) {
 				throw new ExceptionComercial(
@@ -4791,36 +4559,40 @@ public class ReclamosBusiness implements ReclamosBusinessLocal {
 			String numDocumento, Long numInscripcion) {
 		// VERIFICAMOS SI CLIENTE TIENE CUENTA EN LA OFICINA VIRTUAL
 		TbClienteOficinaVirtual tbClienteOficinaVirtualAux1 = s
-				.createNamedQuery("TbClienteOficinaVirtual.findByNumDocumentoClienteConfirmado", TbClienteOficinaVirtual.class)
-				.setParameter("idTipoDocumentoT", idTipoDocumento)
-				.setParameter("idCliente", numDocumento)
-				.setParameter("flagConfirmado", true)
-				.setMaxResults(1)
-				.uniqueResultOptional()
-				.orElse(null);
+			.createNamedQuery("TbClienteOficinaVirtual.findByNumDocumentoClienteConfirmado", TbClienteOficinaVirtual.class)
+			.setParameter("idTipoDocumentoT", idTipoDocumento)
+			.setParameter("idCliente", numDocumento)
+			.setParameter("flagConfirmado", true)
+			.setMaxResults(1)
+			.uniqueResultOptional()
+			.orElse(null);
+		
 		if (tbClienteOficinaVirtualAux1 == null)
 			throw new ExceptionComercial("EL NÚMERO DE DOCUMENTO DE CLIENTE NO TIENE UNA CUENTA EN LA OFICINA VIRTUAL");
+		
 		// VERIFICAMOS SI SUMINISTRO TIENE CLIENTE REGISTRADO EN LA OFICINA VIRTUAL
 		TbClienteOficinaVirtual tbClienteOficinaVirtualAux2 = s
-				.createNamedQuery("TbClienteOficinaVirtual.findByNumInscripcionConfirmado", TbClienteOficinaVirtual.class)
-				.setParameter("numInscripcion", numInscripcion)
-				.setParameter("flagConfirmado", true)
-				.setMaxResults(1)
-				.uniqueResultOptional()
-				.orElse(null);
+			.createNamedQuery("TbClienteOficinaVirtual.findByNumInscripcionConfirmado", TbClienteOficinaVirtual.class)
+			.setParameter("numInscripcion", numInscripcion)
+			.setParameter("flagConfirmado", true)
+			.setMaxResults(1)
+			.uniqueResultOptional()
+			.orElse(null);
 		
 		if (tbClienteOficinaVirtualAux2 == null)
 			throw new ExceptionComercial("SU SUMINISTRO NO TIENE UN CLIENTE CON UNA CUENTA EN LA OFICINA VIRTUAL");
 		// VERIFICAMOS AMBOS CASOS
+		
 		TbClienteOficinaVirtual tbClienteOficinaVirtual = s
-				.createNamedQuery("TbClienteOficinaVirtual.findByNumDocumentoClienteNumInscripcionConfirmado", TbClienteOficinaVirtual.class)
-				.setParameter("idTipoDocumentoT", idTipoDocumento)
-				.setParameter("idCliente", numDocumento)
-				.setParameter("numInscripcion", numInscripcion)
-				.setParameter("flagConfirmado", true)
-				.setMaxResults(1)
-				.uniqueResultOptional()
-				.orElse(null);
+			.createNamedQuery("TbClienteOficinaVirtual.findByNumDocumentoClienteNumInscripcionConfirmado", TbClienteOficinaVirtual.class)
+			.setParameter("idTipoDocumentoT", idTipoDocumento)
+			.setParameter("idCliente", numDocumento)
+			.setParameter("numInscripcion", numInscripcion)
+			.setParameter("flagConfirmado", true)
+			.setMaxResults(1)
+			.uniqueResultOptional()
+			.orElse(null);
+		
 		if (tbClienteOficinaVirtual == null)
 			throw new ExceptionComercial(
 					"EL NÚMERO DE DOCUMENTO NO TIENE UNA CUENTA EN LA OFICINA VIRTUAL ASOCIADA A UN SUMINISTRO");

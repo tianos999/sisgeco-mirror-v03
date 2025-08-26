@@ -7676,7 +7676,6 @@ public class ControladorMAC {
     } finally {
       return JSONSerializer.toJSON(respuesta).toString();
     }
-
   }
 
   @RequestMapping(value = "registrarReclamo.htm")
@@ -7684,7 +7683,6 @@ public class ControladorMAC {
     TO_Respuesta respuesta = new TO_Respuesta();
     
     try {
-      System.out.println("pk registrarReclamo.htm");
       int idTipoPlataformaT = Util_Request.getInt(request, "idTipoPlataformaT");
       String idCorrTipoReclamoProblema =
           Util_Request.getString(request, "idCorrTipoReclamoProblema");
@@ -7793,8 +7791,7 @@ public class ControladorMAC {
                     + " y Volumen Facturado: " + miReciboJSON.getString("volumenFacturado") + " m3";
           }
         }
-
-        System.out.println("breveDescripcionReclamo: " + breveDescripcionReclamo);
+        
         TO_ReciboFacturacion torf = new TO_ReciboFacturacion();
         if (Parametro.IdTipoDocumentoPago_RF.compare(miReciboJSON.getString("reciboPreferencia"))) {
           torf.setIdCorrRecFac(Long.parseLong(miReciboJSON.getString("id")));
@@ -7817,15 +7814,12 @@ public class ControladorMAC {
       pojoReclamo.setIdModalidadProblemaReclamoT(idModalidadProblemaReclamo);
       pojoReclamo.setFechaHoraInicioAtencion(fechaHoraInicioAtencion);
       List<String> relacionPruebasPresentadas = new ArrayList<String>(1);
-      System.out.println("listaPruebas: " + listaPruebas.toString());
-      System.out.println("=== listaPruebas.size(): " + listaPruebas.size());
       
       for (int i = 0; i < listaPruebas.size(); i++) {
         JSONObject miPruebaJSON = listaPruebas.optJSONObject(i);
-        // cambiamos getJSONObject por optJSONObject porque el primero me genera un objeto nullo que llego en JSonArray en variable listaPruebas
-        
+        // cambiamos getJSONObject por optJSONObject porque el primero me genera un objeto nullo 
+        // que llego en JSonArray en variable listaPruebas
         if (miPruebaJSON != null) {
-          System.out.println("miPruebaJSON: " + miPruebaJSON);
           relacionPruebasPresentadas.add(miPruebaJSON.getString("descripcion"));
         }
       }
@@ -7901,12 +7895,9 @@ public class ControladorMAC {
   public @ResponseBody String GenerarRepMacReclamo(ModelMap modelo, HttpServletRequest req,
       HttpServletResponse res) {
     long idCorrReclamo = Long.parseLong(req.getParameter("idCorrReclamo"));
-    boolean duplicado =
-        (req.getParameter("duplicado") == null) ? false : Util_Request.getBoolean(req, "duplicado");
-    // boolean flagRequiereInspeccion = Util_Request.getBoolean(req, "flagRequiereInspeccion");
-    // boolean flagReclamoRelativoFacturacion = Util_Request.getBoolean(req,
-    // "flagReclamoRelativoFacturacion");
+    boolean duplicado = (req.getParameter("duplicado") == null) ? false : Util_Request.getBoolean(req, "duplicado");
     String mensaje = "";
+    
     if (duplicado) {
       mensaje = "DUPLICADO ";
     }
@@ -7924,14 +7915,6 @@ public class ControladorMAC {
         par0.put("SUBREPORT_DIR", helper.Utiles_Recursos.getSUBREPORT_DIR());
         parametros.put("Rep_Mac_Reclamo_Medios_Probatorios.jasper", par0);
       }
-      // nuevo campo en formato 2. no sera necesario este formato
-      // if (pojoReclamo.getFlagAceptaNotificadoEmail()) {
-      // Map parAceptaNotificadoEmail = new HashMap();
-      // parAceptaNotificadoEmail.put("id_corr_reclamo", idCorrReclamo);
-      // parAceptaNotificadoEmail.put("SUBREPORT_DIR", helper.Utiles_Recursos.getSUBREPORT_DIR());
-      // parametros.put("Rep_Mac_Reclamo_Declaracon_Jurada_Notificacion_Email.jasper",
-      // parAceptaNotificadoEmail);
-      // }
 
       // mostrar FORMATO DE RECLAMO REFERIDO A VMA
       if (pojoReclamo.getIdTipoReclamoT()
@@ -9986,7 +9969,6 @@ public class ControladorMAC {
   @RequestMapping(value = "ctacte/{correlativo}.htm")
   public String obtenerCuentaCorrienteDetallado(ModelMap modelo, HttpServletRequest req,
       HttpServletResponse res, @PathVariable(value = "correlativo") Long correlativoCtaCte) {
-    // verlog.info("obtenerCuentaCorrienteDetallado=" + correlativoCtaCte);
     modelo.put("detalle", delegateMAC.buscarDetalleCuentaCorriente(correlativoCtaCte));
     return "flujo/mac_cuenta_corriente_detallado";
   }
@@ -10126,12 +10108,9 @@ public class ControladorMAC {
 
     String idTipoReclamoProblema = request.getParameter("idTipoReclamoProblema");
     String idTipoReclamoProblemaAdicional = null;
-    int reclamoProblema = Integer.parseInt(request.getParameter("reclamoProblema"));// 1: RECLAMO,
-                                                                                    // 2: PROBLEMA
-                                                                                    // 3: TODOS LOS
-                                                                                    // RECLAMOS 4:
-                                                                                    // TODOS LOS
-                                                                                    // PROBLEMAS
+    int reclamoProblema = Integer.parseInt(request.getParameter("reclamoProblema"));
+    // 1: RECLAMO, 2: PROBLEMA 3: TODOS LOS RECLAMOS 4: TODOS LOS PROBLEMAS
+    
     List<TbTipoReclamoProblema> listaTbTipoReclamoProblema = null;
     List<TO_TipoReclamoProblema> listaTbTipoReclamoProblemaConv = null;
     try {
@@ -10223,16 +10202,10 @@ public class ControladorMAC {
     String tituloReporte = "";
     try {
       TbSolicitudServicio tbSolicitudServicio = delegateMAC.buscarSolicitudServicio(nro_solicitud);
+      
       if (tipo == 1) {
-        // if
-        // (Parametro.IdEstadoAtencionSolicitudT_ESPERA_DOCUMENTOS.compare(tbSolicitudServicio.getIdEstadoAtencionT()))
-        // {
-        // nombreJasperReport = "Rep_Mac_Solicitud_Acceso_Servicio_Notificacion";
-        // tituloReporte = "NOTIFICACIÓN DE DOCUMENTOS FALTANTES";
-        // } else {
         nombreJasperReport = "Rep_Mac_Solicitud_Acceso_Servicio";
         tituloReporte = "SOLICITUD DE SERVICIOS Nro " + nro_solicitud;
-        // }
         parametros.put("nro_solicitud", nro_solicitud);
         parametros.put("duplicado", duplicado);
         parametros.put("SUBREPORT_DIR", helper.Utiles_Recursos.getSUBREPORT_DIR());
@@ -10247,19 +10220,11 @@ public class ControladorMAC {
         parametros.put("id_provincia", tbSolicitudServicio.getIdProvincia());
         parametros.put("num_documento", nro_solicitud);
         parametros.put("tipo_documento", "3");
-        /*
-         * parametros.put("num_documento", numDocumento); parametros.put("tipo_documento",
-         * tipoDocumento); parametros.put("duplicado", duplicado); parametros.put("SUBREPORT_DIR",
-         * helper.Utiles_Recursos.getSUBREPORT_DIR());
-         */
 
         tituloReporte = "SOLICITUD DE SERVICIOS Nro " + nro_solicitud;
         if (solicitudTieneActividadColateral) {
           nombreJasperReport = "Rep_Mac_Solicitud_Servicion_Principal";
-        } else if (Parametro.SERVICIO_SolicitudVerificacionPosterior.getInteger()
-            .equals(numServicio)) {
-          System.out.println("SERVICIO_SolicitudVerificacionPosterior");
-          // Rep_Mac_Solicitud_Verificacion_Posterior
+        } else if (Parametro.SERVICIO_SolicitudVerificacionPosterior.getInteger().equals(numServicio)) {
           nombreJasperReport = "Rep_Mac_Solicitud_Verificacion_Posterior";
         } else {
           nombreJasperReport = "Rep_Mac_Solicitud_Servicion_Actividad_No_Colateral";
@@ -10282,10 +10247,11 @@ public class ControladorMAC {
   @RequestMapping(value = "obtenerProgramasDeMantenimientoyObrasByProvinciaDistrito.htm")
   public @ResponseBody String obtenerProgramasDeMantenimientoyObrasByProvinciaDistrito(
       ModelMap modelo, HttpServletRequest request) throws Exception {
+	  
     String idProvincia = Util_Request.getString(request, "idProvincia");
     String idDistrito = Util_Request.getString(request, "idDistrito");
-    // List<TO_ProyectoConexiones> listaProyectos;
     TO_Respuesta respuesta = new TO_Respuesta();
+    
     try {
       respuesta = administrarProgramaMantenimientoObrasDAO
           .obtenerProgramasDeMantenimientoyObrasByProvinciaDistrito(idProvincia, idDistrito);
@@ -13274,11 +13240,13 @@ public class ControladorMAC {
       JSONArray jsonaNotas = JSONArray.fromObject(listaNotas);
       List<Long> arrayIdsRecibosFacturacion = new ArrayList<Long>(1);
       List<Long> arrayIdsNotas = new ArrayList<Long>(1);
+      
       for (int i = 0; i < jsonaRecibos.size(); i++) {
         JSONObject documento = jsonaRecibos.getJSONObject(i);
         Long idCorrRecibo = documento.getLong("idCorrRecibo");
         arrayIdsRecibosFacturacion.add(idCorrRecibo);
       }
+      
       for (int i = 0; i < jsonaNotas.size(); i++) {
         JSONObject documento = jsonaNotas.getJSONObject(i);
         Long idCorrNota = documento.getLong("idCorrNota");
@@ -13295,7 +13263,6 @@ public class ControladorMAC {
       orc.setConvenioCuota(convenioCuota);
       orc.setIdTipoSolicitanteConvenioT(idTipoSolicitanteConvenioT);
       orc.setNumInscripcion(numInscripcion);
-      // orc.setSolicitaReapertura(solicitaReapertura);
       orc.setSolicitante(solicitante);
 
       TbConvenio tbConvenio = delegateMAC.registrarSolicitudYConvenioPorDecretoUrgencia(orc);
@@ -13379,7 +13346,6 @@ public class ControladorMAC {
       respuesta.setMensaje(
           "LA SOLICITUD CON COSTO HA SIDO REGISTRADA CORRECTAMENTE, NÚMERO DE SOLICITUD "
               + tbSolicitudServicio.getNumSolicitud() + ". ");
-      // }
     } catch (ExceptionAdministrarSolicitudes e) {
       respuesta.setId(TO_Respuesta.FRACASO);
       respuesta.setMensaje("" + e.toString());
@@ -13410,20 +13376,11 @@ public class ControladorMAC {
       Long numInscripcion = Util_Request.getLong(request, "numInscripcion");
       String titularSuministro = Util_Request.getString(request, "titularSuministro");
       int idTipoConvenio = Parametro.IdTipoConvenio_POR_DEUDA.getInt();
-      // delegateMAC.verificarSiEsTitularDelSuministro(numInscripcion, titularSuministro);
+      
       delegateMAC.verificarSiTieneSolicitudConvenioPendiente(numInscripcion);
       RespuestaData respuestaDataConvenioSuministro = delegateMAC
           .verificarDisponibilidadRefinanciamientoConvenio(numInscripcion, idTipoConvenio);
-      // verlog.info("getIdCorrCategoria: " +
-      // respuestaDataConvenioSuministro.getSuministroHeader().getIdCorrCategoria() + "/
-      // getIdCorrCategoria: " +
-      // respuestaDataConvenioSuministro.getSuministroHeader().getIdCorrCategoria() + "/
-      // size_recibos_convenio: " +
-      // (respuestaDataConvenioSuministro.getListaReciboFacturacion().size() +
-      // respuestaDataConvenioSuministro.getListaConveniosActivos().size()) + "/ permite_un_recibo:
-      // " + respuestaDataConvenioSuministro.getFlagPermiteUnRecibo() + "/ getTotalDeuda: " +
-      // respuestaDataConvenioSuministro.getTotalDeuda() + "getTotalDeudaSinNegociables: " +
-      // respuestaDataConvenioSuministro.getTotalDeudaSinMontoNoNegociable());
+      
       if (respuestaDataConvenioSuministro.getListaReciboFacturacion().isEmpty()) {
         throw new ExceptionComercial("NO TIENE RECIBOS PENDIENTES");
       }
@@ -13434,13 +13391,6 @@ public class ControladorMAC {
           respuestaDataConvenioSuministro.getFlagPermiteUnRecibo(),
           respuestaDataConvenioSuministro.getTotalDeudaSinMontoNoNegociable());
       respuestaDataConvenioSuministro.setParametroCarteraDetalle(to_ParametroCarteraDetalle);
-      // verlog.info("getTotalDeuda: " + respuestaDataConvenioSuministro.getTotalDeuda() + "/
-      // getPorcentajeCuotaInicialMinima: " +
-      // to_ParametroCarteraDetalle.getPorcentajeCuotaInicialMinima() + "/
-      // getMontoCuotaInicialMinima: " + to_ParametroCarteraDetalle.getMontoCuotaInicialMinima() +
-      // "/ getNumeroCuotasMaximo: " + to_ParametroCarteraDetalle.getNumeroCuotasMaximo() + " /
-      // Tasa: " + to_ParametroCarteraDetalle.getTasa() + "/ TAM: " +
-      // to_ParametroCarteraDetalle.getTam());
       respuesta.setData(JSONSerializer.toJSON(respuestaDataConvenioSuministro).toString());
       respuesta.setId(TO_Respuesta.EXITO);
       respuesta.setMensaje("VALIDACION CORRECTA");
