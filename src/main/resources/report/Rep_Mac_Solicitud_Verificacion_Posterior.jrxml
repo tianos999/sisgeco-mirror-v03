@@ -1,4 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
+<!-- Created with Jaspersoft Studio version 6.21.2.final using JasperReports Library version 6.21.2-8434a0bd7c3bbc37cbf916f2968d35e4b165821a  -->
 <jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="report name" pageWidth="595" pageHeight="842" whenNoDataType="AllSectionsNoDetail" columnWidth="535" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="d2af48c4-564a-4756-8677-d73ffb70b6b5">
 	<property name="ireport.zoom" value="2.657341500000009"/>
 	<property name="ireport.x" value="866"/>
@@ -58,7 +59,7 @@
 				<textElement textAlignment="Center" verticalAlignment="Middle">
 					<font size="7" isBold="true"/>
 				</textElement>
-				<textFieldExpression><![CDATA[$P{tipo_documento}=="3"?"":String.format("%08d", $F{v_id_reclamo})+" - "+$F{v_anio}]]></textFieldExpression>
+				<textFieldExpression><![CDATA[($F{v_id_reclamo} == null ? "" : "" + $F{v_id_reclamo}) + " - " + ($F{v_anio} == null ? "" : "" + $F{v_anio})]]></textFieldExpression>
 			</textField>
 			<staticText>
 				<reportElement x="195" y="52" width="87" height="14" uuid="0aef79b6-18e8-43b0-90eb-9ef1b7ecfe6b"/>
@@ -560,12 +561,11 @@
 					<bottomPen lineWidth="1.0"/>
 					<rightPen lineWidth="1.0"/>
 				</box>
-				<textElement verticalAlignment="Middle" markup="styled">
+				<textElement verticalAlignment="Middle" markup="html">
 					<font size="7"/>
 				</textElement>
-				<textFieldExpression><![CDATA["<style isBold=\"true\">Unidad de Verificación Metrológica:</style> Organismo autorizado por la Dirección de Metrología del INACAL para realizar la verificación de instrumentos de medición sujetos a control metrológico. "
-+
-"<style isBold=\"true\">\n\nVerificación Posterior:</style> Verificación de un instrumento de medición que se realiza después de una verificación anterior."]]></textFieldExpression>
+				<textFieldExpression><![CDATA["<b>Unidad de Verificación Metrológica:</b> Organismo autorizado por la Dirección de Metrología del INACAL para realizar la verificación de instrumentos de medición sujetos a control metrológico.<br/><br/>" +
+"<b>Verificación Posterior:</b> Verificación de un instrumento de medición que se realiza después de una verificación anterior."]]></textFieldExpression>
 			</textField>
 			<staticText>
 				<reportElement mode="Opaque" x="377" y="263" width="167" height="14" backcolor="#DCDCDC" uuid="ee07608f-bd4c-4d20-8efa-7052e65276cc"/>
