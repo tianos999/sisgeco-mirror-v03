@@ -65,6 +65,7 @@ import sisgeco.seguridad.entity.TbUsuario;
 public class ConvenioDao implements ConvenioDaoLocal {
 
   private static Logger verlog = LoggerFactory.getLogger(ConvenioDao.class);
+  
   @Autowired
   private AdministrarAsientosContabilidadDAO administrarAsientosContabilidadDAO;
   @Autowired
@@ -165,7 +166,6 @@ public class ConvenioDao implements ConvenioDaoLocal {
   public TbCarteraDetalle buscarTbCarteraDetalle(Session s, long idCategoria, int nroRecibos)
       throws Exception {
 
-
     CriteriaBuilder cb = s.getCriteriaBuilder();
     CriteriaQuery<TbCarteraDetalle> cq = cb.createQuery(TbCarteraDetalle.class);
     Root<TbCarteraDetalle> root = cq.from(TbCarteraDetalle.class);
@@ -176,25 +176,6 @@ public class ConvenioDao implements ConvenioDaoLocal {
     TbCarteraDetalle tbCarteraDetalle =
         s.createQuery(cq).setMaxResults(1).uniqueResultOptional().orElse(null);
 
-
-    // if (query != null) {
-    // list = query.list();
-    // BigDecimal cuotaInicialMinima = BigDecimal.ZERO;
-    // int numeroCuotaMaximo = 0;
-    // for (TbCarteraDetalle detalle : list) {
-    // if (detalle.getNroRecibosDeuda() > nroRecibos) {
-    // break;
-    // }
-    // cuotaInicialMinima = detalle.getCuotaInicialMinima();
-    // numeroCuotaMaximo = detalle.getNumeroCuotasMaximo();
-    // if (detalle.getNroRecibosDeuda() == nroRecibos) {
-    // break;
-    // }
-    // }
-    // tbCarteraDetalle = new TbCarteraDetalle();
-    // tbCarteraDetalle.setCuotaInicialMinima(cuotaInicialMinima);
-    // tbCarteraDetalle.setNumeroCuotasMaximo(numeroCuotaMaximo);
-    // }
     return tbCarteraDetalle;
   }
 
@@ -279,10 +260,10 @@ public class ConvenioDao implements ConvenioDaoLocal {
       s.flush();
 
       tbNotaDetalleCargosInicial.setTbConvenio(tbConvenio);
-      tbNotaDetalleCargosInicial
-          .setConceptoCargo("CONVENIO N° " + tbConvenio.getIdCorrConvenios() + " CUOTA INICIAL");
+      tbNotaDetalleCargosInicial.setConceptoCargo("CONVENIO N° " + tbConvenio.getIdCorrConvenios() + " CUOTA INICIAL");
       tbNotaDetalleCargosInicial.setTbNota(tbNota);
       s.persist(tbNotaDetalleCargosInicial);
+      
       // COMO SÓLO HAY UN CARGO... LE AGREGO EL CARGO POR REDONDEO
       TbNotaDetalleCargos tbNotaDetalleCargosRedondeo = getNotaDetalleCargosRedondeo(s, tbNota);
       s.persist(tbNotaDetalleCargosRedondeo);
@@ -312,7 +293,6 @@ public class ConvenioDao implements ConvenioDaoLocal {
         for (TbConvenioRecibosCargos tbConvenioRecibosCargos : tbConvenioRecibosCargoses) {
           tbConvenioRecibosCargos.setTbConvenioRecibos(tbConvenioRecibos);
           s.persist(tbConvenioRecibosCargos);
-
           s.flush();
         }
       }
@@ -344,6 +324,7 @@ public class ConvenioDao implements ConvenioDaoLocal {
         s.persist(tbConvenioDeclaracionJurada01);
         s.flush();
       }
+      
       if (tbConvenioDeclaracionJurada02 != null) {
         s.persist(tbConvenioDeclaracionJurada02);
         s.flush();
@@ -353,6 +334,7 @@ public class ConvenioDao implements ConvenioDaoLocal {
         s.merge(tbNotaCobranza);
         s.flush();
       }
+      
       // GENERANDO ASIENTO CONTABLE DE LA NOTA GENERADA.
       List<TbNotaDetalleCargos> listaDetalleCargosNota = new ArrayList(1);
       listaDetalleCargosNota.add(tbNotaDetalleCargosInicial);
@@ -402,17 +384,17 @@ public class ConvenioDao implements ConvenioDaoLocal {
       TbCuentaCorrienteDetalle corrienteDetalle, TbConvenioDeudaParametrosAutorizados tcdpa,
       List<TbNotaCobranza> listaTbNotaCobranza, TbSuministro tbSuministro, TbUsuario usuario)
       throws Exception {
+	  
     try {
-      List<TbConvenioRecibos> listaTbConvenioRecibos =
-          (List<TbConvenioRecibos>) tbConvenio.getTbConvenioRecibosCollection();
+      List<TbConvenioRecibos> listaTbConvenioRecibos = (List<TbConvenioRecibos>) tbConvenio.getTbConvenioRecibosCollection();
       TbConveniosSuministro tbConveniosSuministro = tbConvenio.getTbConveniosSuministro();
       s.persist(tbConvenio);
+      
       tbConveniosSuministro.setTbConvenio(tbConvenio);
       s.persist(tbConveniosSuministro);
       s.flush();
 
-      tbConvenioSolicitante
-          .setIdCorrConvenioSuministro(tbConveniosSuministro.getIdCorrConvenioSuministro());
+      tbConvenioSolicitante.setIdCorrConvenioSuministro(tbConveniosSuministro.getIdCorrConvenioSuministro());
       tbConvenioSolicitante.setTbConveniosSuministro(tbConveniosSuministro);
       s.persist(tbConvenioSolicitante);
       s.flush();
@@ -420,6 +402,7 @@ public class ConvenioDao implements ConvenioDaoLocal {
       tbConveniosSuministro.setTbConvenioSolicitante(tbConvenioSolicitante);
       tbConvenio.setTbConveniosSuministro(tbConveniosSuministro);
       tbConvenioSolicitante.setTbConveniosSuministro(tbConveniosSuministro);
+      
       s.merge(tbConveniosSuministro);
       s.merge(tbConvenio);
       s.merge(tbConvenioSolicitante);
@@ -427,8 +410,7 @@ public class ConvenioDao implements ConvenioDaoLocal {
 
       // cuotas
       for (TbConvenioCuotas tbConvenioCuotas : listConvenioCuotases) {
-        tbConvenioCuotas.getTbConvenioCuotasPK()
-            .setIdCorrConvenios(tbConvenio.getIdCorrConvenios());
+        tbConvenioCuotas.getTbConvenioCuotasPK().setIdCorrConvenios(tbConvenio.getIdCorrConvenios());
         tbConvenioCuotas.setTbConvenio(tbConvenio);
         s.persist(tbConvenioCuotas);
       }
@@ -436,15 +418,15 @@ public class ConvenioDao implements ConvenioDaoLocal {
       // nota, detalle
       s.persist(tbNota);
       s.flush();
-      // corrienteDetalle.setTbNota(tbNota);
+      
       s.persist(corrienteDetalle);
       s.flush();
 
       tbNotaDetalleCargosInicial.setTbConvenio(tbConvenio);
-      tbNotaDetalleCargosInicial
-          .setConceptoCargo("CONVENIO N° " + tbConvenio.getIdCorrConvenios() + " CUOTA INICIAL");
+      tbNotaDetalleCargosInicial.setConceptoCargo("CONVENIO N° " + tbConvenio.getIdCorrConvenios() + " CUOTA INICIAL");
       tbNotaDetalleCargosInicial.setTbNota(tbNota);
       s.persist(tbNotaDetalleCargosInicial);
+      
       // COMO SÓLO HAY UN CARGO... LE AGREGO EL CARGO POR REDONDEO
       TbNotaDetalleCargos tbNotaDetalleCargosRedondeo = getNotaDetalleCargosRedondeo(s, tbNota);
       s.persist(tbNotaDetalleCargosRedondeo);
@@ -453,28 +435,45 @@ public class ConvenioDao implements ConvenioDaoLocal {
       // convenio recibos, detalle
       for (TbConvenioRecibos tbConvenioRecibos : listaTbConvenioRecibos) {
         tbConvenioRecibos.setTbConvenio(tbConvenio);
+        
+        BigDecimal montoPendienteActual = tbConvenioRecibos.getMontoPendienteActual();
+        BigDecimal montoPendienteOriginal = tbConvenioRecibos.getMontoPendienteOriginal();
+        
+        if (montoPendienteActual == null || montoPendienteActual.compareTo(BigDecimal.ZERO) <= 0) {
+        	tbConvenioRecibos.setMontoPendienteActual(BigDecimal.ZERO);
+        }
+        
+        if (montoPendienteOriginal == null || montoPendienteOriginal.compareTo(BigDecimal.ZERO) <= 0) {
+        	tbConvenioRecibos.setMontoPendienteOriginal(BigDecimal.ZERO);
+        }
+        
         s.persist(tbConvenioRecibos);
         s.flush();
+        
         TbReciboFacturacion tbReciboFacturacion = tbConvenioRecibos.getTbReciboFacturacion();
         TbNota tbNotaConvenio = tbConvenioRecibos.getTbNota();
         TbReciboColateral tbReciboColateral = tbConvenioRecibos.getTbReciboColateral();
         TbNotaCobranza tbNotaCobranza = tbConvenioRecibos.getTbNotaCobranza();
         List<TbConvenioRecibosCargos> tbConvenioRecibosCargoses = null;
+        
         if (tbReciboFacturacion != null) {
-          tbConvenioRecibosCargoses =
-              mapListaConvenioRecibosCargosFacturacion.get(tbReciboFacturacion);
+          tbConvenioRecibosCargoses = mapListaConvenioRecibosCargosFacturacion.get(tbReciboFacturacion);
         } else if (tbNotaConvenio != null) {
           tbConvenioRecibosCargoses = mapListaConvenioRecibosCargosFacturacion.get(tbNotaConvenio);
         } else if (tbReciboColateral != null) {
-          tbConvenioRecibosCargoses =
-              mapListaConvenioRecibosCargosFacturacion.get(tbReciboColateral);
+          tbConvenioRecibosCargoses = mapListaConvenioRecibosCargosFacturacion.get(tbReciboColateral);
         } else if (tbNotaCobranza != null) {
           tbConvenioRecibosCargoses = mapListaConvenioRecibosCargosFacturacion.get(tbNotaCobranza);
         }
+        
+        if (tbConvenioRecibosCargoses == null || tbConvenioRecibosCargoses.isEmpty()) {
+        	continue;
+        }
+        
         for (TbConvenioRecibosCargos tbConvenioRecibosCargos : tbConvenioRecibosCargoses) {
-          tbConvenioRecibosCargos.setTbConvenioRecibos(tbConvenioRecibos);
-          s.persist(tbConvenioRecibosCargos);
-          s.flush();
+            tbConvenioRecibosCargos.setTbConvenioRecibos(tbConvenioRecibos);
+            s.persist(tbConvenioRecibosCargos);
+            s.flush();
         }
       }
 
@@ -483,16 +482,19 @@ public class ConvenioDao implements ConvenioDaoLocal {
         s.merge(tbReciboFacturacion);
         s.flush();
       }
+      
       /* notas */
       for (TbNota nota : listaTbNota) {
         s.merge(nota);
         s.flush();
       }
+      
       // recibos colaterales
       for (TbReciboColateral tbReciboColateral : listaTbReciboColateral) {
         s.merge(tbReciboColateral);
         s.flush();
       }
+      
       // Notas de cobranza
       for (TbNotaCobranza tbNotaCobranza : listaTbNotaCobranza) {
         s.merge(tbNotaCobranza);
@@ -503,6 +505,7 @@ public class ConvenioDao implements ConvenioDaoLocal {
         s.persist(tbConvenioDeclaracionJurada01);
         s.flush();
       }
+      
       if (tbConvenioDeclaracionJurada02 != null) {
         s.persist(tbConvenioDeclaracionJurada02);
         s.flush();
@@ -513,10 +516,12 @@ public class ConvenioDao implements ConvenioDaoLocal {
       listaDetalleCargosNota.add(tbNotaDetalleCargosInicial);
       listaDetalleCargosNota.add(tbNotaDetalleCargosRedondeo);
       registrarAsientoContableNota(s, tbNota, listaDetalleCargosNota);
+      
       // REGISTRANDO COMPORTAMIENTO COMERCIAL
+      
       registrarComportamientoComercialRefinConv(s, tbSuministro, tbConvenio, usuario);
-      // ACTUALIZAR EN TbConvenioDeudaParametrosAutorizados QUE YA SE CELEBRO EL
-      // CONVENIO
+      // ACTUALIZAR EN TbConvenioDeudaParametrosAutorizados QUE YA SE CELEBRO EL CONVENIO
+      
       if (tcdpa != null) {
         tcdpa.setFlagConvenioGenerado(Boolean.TRUE);
         s.merge(tcdpa);
@@ -633,9 +638,9 @@ public class ConvenioDao implements ConvenioDaoLocal {
         WHERE t.idCorrCartera = :idCartera""";
       
       tbCartera = s.createQuery(sql, TbCartera.class)
-              .setParameter("idCartera", idCartera)
-              .uniqueResultOptional()
-              .orElse(null);
+          .setParameter("idCartera", idCartera)
+          .uniqueResultOptional()
+          .orElse(null);
 
     } catch (Exception e) {
       verlog.warn("ConvenioDao-->buscarTbCarteraXIdCartera-------->" + e.getMessage());
@@ -796,27 +801,29 @@ public class ConvenioDao implements ConvenioDaoLocal {
 
       s.persist(corrienteDetalle);
       s.flush();
+      
       // convenio recibos, detalle
       for (TbConvenioRecibos tbConvenioRecibos : listaTbConvenioRecibos) {
         tbConvenioRecibos.setTbConvenio(tbConvenio);
         s.persist(tbConvenioRecibos);
         s.flush();
+        
         TbReciboFacturacion tbReciboFacturacion = tbConvenioRecibos.getTbReciboFacturacion();
         TbNota tbNota = tbConvenioRecibos.getTbNota();
         TbReciboColateral tbReciboColateral = tbConvenioRecibos.getTbReciboColateral();
         TbNotaCobranza tbNotaCobranza = tbConvenioRecibos.getTbNotaCobranza();
         List<TbConvenioRecibosCargos> tbConvenioRecibosCargoses = null;
+        
         if (tbReciboFacturacion != null) {
-          tbConvenioRecibosCargoses =
-              mapListaConvenioRecibosCargosFacturacion.get(tbReciboFacturacion);
+          tbConvenioRecibosCargoses = mapListaConvenioRecibosCargosFacturacion.get(tbReciboFacturacion);
         } else if (tbNota != null) {
           tbConvenioRecibosCargoses = mapListaConvenioRecibosCargosFacturacion.get(tbNota);
         } else if (tbReciboColateral != null) {
-          tbConvenioRecibosCargoses =
-              mapListaConvenioRecibosCargosFacturacion.get(tbReciboColateral);
+          tbConvenioRecibosCargoses = mapListaConvenioRecibosCargosFacturacion.get(tbReciboColateral);
         } else if (tbNotaCobranza != null) {
           tbConvenioRecibosCargoses = mapListaConvenioRecibosCargosFacturacion.get(tbNotaCobranza);
         }
+        
         for (TbConvenioRecibosCargos tbConvenioRecibosCargos : tbConvenioRecibosCargoses) {
           tbConvenioRecibosCargos.setTbConvenioRecibos(tbConvenioRecibos);
           if (tbConvenioRecibosCargos.getIdConvenio() != null) {
@@ -859,7 +866,6 @@ public class ConvenioDao implements ConvenioDaoLocal {
         s.flush();
       }
 
-      // registrarAsientoContableNota(s, tbNota, listaDetalleCargosNota);
       // REGISTRANDO COMPORTAMIENTO COMERCIAL
       registrarComportamientoComercialConvenioPorDecretoUrgencia(s, tbSuministro, tbConvenio);
     } catch (Exception ex) {

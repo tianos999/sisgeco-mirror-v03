@@ -412,7 +412,9 @@ public class ControladorMAC {
 	private TbConvenioRecibosCargosFacadeLocal tbConvenioRecibosCargosFacadeLocal;
 	@Autowired
 	private Utiles_Reporte utiles_Reporte;
-
+	@Autowired // para programa de mantenimiento y obras de eps
+	private AdministrarProgramaMantenimientoObrasDAO administrarProgramaMantenimientoObrasDAO;
+	
 	@PostConstruct
 	public void localizarControladorMAC() {
 		ControladorSOA.setMiControladorMAC(this);
@@ -677,6 +679,7 @@ public class ControladorMAC {
 	@RequestMapping(value = "buscarInfoValeDespacho.htm")
 	public @ResponseBody String buscarInfoValeDespacho(ModelMap modelo, HttpServletRequest request) {
 		TO_Respuesta respuesta = new TO_Respuesta();
+		
 		try {
 			long numCorrVale = Util_Request.getLong(request, "numCorrVale");
 			String dniUsuarioDespachador = Util_Request.getString(request, "dniUsuarioDespachador");
@@ -696,12 +699,14 @@ public class ControladorMAC {
 			respuesta.setMensaje("EXCEPCI&Oacute;N: " + e.toString());
 			verlog.warn(e.toString(), e);
 		}
+		
 		return JSONSerializer.toJSON(respuesta).toString();
 	}
 
 	@RequestMapping(value = "buscarInfoSolicitudEmisionVales.htm")
 	public @ResponseBody String buscarInfoSolicitudEmisionVales(ModelMap modelo, HttpServletRequest request) {
 		TO_Respuesta respuesta = new TO_Respuesta();
+		
 		try {
 			long numSolicitud = Util_Request.getLong(request, "numSolicitud");
 			InfoSolicitudEmisionVales isva = delegateMAC.buscarInfoSolicitudVentaAgua(numSolicitud);
@@ -722,6 +727,7 @@ public class ControladorMAC {
 			respuesta.setMensaje("EXCEPCI&Oacute;N: " + e.toString());
 			verlog.warn(e.toString(), e);
 		}
+		
 		return JSONSerializer.toJSON(respuesta).toString();
 	}
 
@@ -858,6 +864,7 @@ public class ControladorMAC {
 	public @ResponseBody String registrarSolicitudServicioVentaAgua(
 			@RequestParam(required = false) String objRegVtaAgua) {
 		TO_Respuesta respuesta = new TO_Respuesta();
+		
 		try {
 			JSONObject jsono = JSONObject.fromObject(objRegVtaAgua, JSON_Util.getJsonConfigMayus());
 			ObjetoRegistrarSolicitudVentaAgua orsva = (ObjetoRegistrarSolicitudVentaAgua) JSONObject.toBean(jsono,
@@ -1869,7 +1876,6 @@ public class ControladorMAC {
 				parametros.put("SUBREPORT_DIR", helper.Utiles_Recursos.getSUBREPORT_DIR());
 				visualizarReporteWeb("pdf", parametros, "Rep_Mac_Comportamiento_Comercial", req, res,
 						"COMPORTAMIENTO COMERCIAL - SUMINISTRO:" + numInscripcion);
-
 			} else {
 				throw new RuntimeException("SUMINISTRO NO ENCONTRADO");
 			}
@@ -2056,18 +2062,17 @@ public class ControladorMAC {
 		// CUENTA CORRIENTE
 		try {
 			TbSuministro suministro = delegateCatastro.buscarSuministro(numInscripcion, true);
+			
 			if (suministro != null) {
-
 				parametros.put("num_inscripcion", numInscripcion);
-
 				parametros.put("cuenta_corriente", cuentaCorriente);
 				parametros.put("comportamiento_comercial", comportamientoComercial);
 				parametros.put("ficha_catastral", fichaCatastral);
 				parametros.put("his_lec_con", hisLecCon);
-
 				parametros.put("dni_usuario", servicioUsuario.getDniUsuario());
 				parametros.put("SUBREPORT_DIR", helper.Utiles_Recursos.getSUBREPORT_DIR());
 				String format = Util_Request.getString(req, "format");
+				
 				if (format.equals("xls")) {
 					parametros.put("flag_excel", true);
 				} else if (format.equals("pdf")) {
@@ -2103,6 +2108,7 @@ public class ControladorMAC {
 			} else {
 				throw new RuntimeException("SUMINISTRO NO ENCONTRADO");
 			}
+			
 			// COMPORTAMIENTO COMERCIAL
 			if (suministro != null) {
 				parametros.put("num_inscripcion", numInscripcion);
@@ -2110,6 +2116,7 @@ public class ControladorMAC {
 			} else {
 				throw new RuntimeException("SUMINISTRO NO ENCONTRADO");
 			}
+			
 			// FICHA CATASTRAL
 			// solo envia suministro
 			visualizarReporteWeb("PDF", parametros, "Rep_Mac_fomato_02_vertical", req, res,
@@ -2839,7 +2846,6 @@ public class ControladorMAC {
 							"" + "OFIC. RPTA Nro " + num_oficio);
 				}
 			}
-
 		} catch (Exception ex) {
 			ex.printStackTrace();
 			verlog.warn(ex.toString(), ex);
@@ -2857,6 +2863,7 @@ public class ControladorMAC {
 		parametros.put("duplicado", duplicado);
 		parametros.put("num_oficio", num_oficio);
 		parametros.put("anio", anio);
+		
 		try {
 			parametros.put("SUBREPORT_DIR", helper.Utiles_Recursos.getSUBREPORT_DIR());
 			visualizarReporteWeb("pdf", parametros, "Rep_Mac_Oficio_CambioTitular_Contrato", req, res,
@@ -4007,29 +4014,28 @@ public class ControladorMAC {
 			respuesta.setId(TO_Respuesta.FRACASO);
 			respuesta.setMensaje(ec.toString());
 			verlog.warn("obtenerListaCategorias.htm --------- " + ec.getMessage(), ec);
-
 		} catch (Exception ex) {
 			respuesta.setId(TO_Respuesta.ERROR_EXCEPCION);
 			respuesta.setMensaje(ex.toString());
 			verlog.warn(ex.toString(), ex);
 		}
+		
 		return JSONSerializer.toJSON(respuesta).toString();
 	}
 
 	@RequestMapping(value = "registrarConvenio.htm")
 	public @ResponseBody String registrarConvenio(ModelMap modelo, HttpServletRequest request) {
 		TO_Respuesta respuesta = new TO_Respuesta();
+		
 		try {
 			String idTipoConvenio = Util_Request.getString(request, "idTipoConvenio");
 			String idTipoSolicitanteConvenio = Util_Request.getString(request, "idTipoSolicitanteConvenio");
 			long numInscripcion = Util_Request.getLong(request, "numInscripcion");
 			JSONObject jsonConvenioCuota = JSONObject.fromObject(request.getParameter("objConvenioCuota"));
 			JSONObject jsonSolicitante = JSONObject.fromObject(request.getParameter("objSolicitante"));
-			// boolean solicitaReapertura = Util_Request.getBoolean(request,
-			// "solReapertura");
 			ConvenioCuota convenioCuota = (ConvenioCuota) JSONObject.toBean(jsonConvenioCuota, ConvenioCuota.class);
-			DatoSolicitanteDeclaraciones solicitante = (DatoSolicitanteDeclaraciones) JSONObject.toBean(jsonSolicitante,
-					DatoSolicitanteDeclaraciones.class);
+			DatoSolicitanteDeclaraciones solicitante = (DatoSolicitanteDeclaraciones) JSONObject.toBean(jsonSolicitante, DatoSolicitanteDeclaraciones.class);
+			
 			String idsRec = Util_Request.getString(request, "idsRec");
 			String lConvenios = Util_Request.getString(request, "listaConvenios");
 			JSONObject jo = JSONObject.fromObject(idsRec);
@@ -4043,6 +4049,7 @@ public class ControladorMAC {
 			List<Long> arrayIdsRecCol = new ArrayList<Long>(1);
 			List<Long> arrayIdsRecNotaCobranza = new ArrayList<Long>(1);
 			List<Long> arrayConvenios = new ArrayList<Long>(1);
+			
 			for (Iterator it = jafac.iterator(); it.hasNext();) {
 				Long valueOf = Long.valueOf(it.next().toString());
 				arrayIdsRecFac.add(valueOf);
@@ -4065,6 +4072,7 @@ public class ControladorMAC {
 				Long valueOf = Long.valueOf(it.next().toString());
 				arrayConvenios.add(valueOf);
 			}
+			
 			Parametro idTipoConvenioT = Parametro.getTipoConvenio(idTipoConvenio);
 			Parametro idTipoSolicitanteConvenioT = Parametro.getTipoSolicitanteConvenio(idTipoSolicitanteConvenio);
 			ObjetoRegistrarConvenio orc = new ObjetoRegistrarConvenio();
@@ -4078,7 +4086,6 @@ public class ControladorMAC {
 			orc.setConvenioCuota(convenioCuota);
 			orc.setIdTipoSolicitanteConvenioT(idTipoSolicitanteConvenioT);
 			orc.setNumInscripcion(numInscripcion);
-			// orc.setSolicitaReapertura(solicitaReapertura);
 			orc.setSolicitante(solicitante);
 
 			TbConvenio tbConvenio = delegateMAC.registrarConvenio(orc);
@@ -4091,7 +4098,6 @@ public class ControladorMAC {
 			respuesta.setId(TO_Respuesta.FRACASO);
 			respuesta.setMensaje(ec.toString());
 			verlog.warn("registrarConvenio.htm --------- " + ec.getMessage(), ec);
-
 		} catch (Exception ex) {
 			respuesta.setId(TO_Respuesta.ERROR_EXCEPCION);
 			respuesta.setMensaje(ex.toString());
@@ -4103,6 +4109,7 @@ public class ControladorMAC {
 	@RequestMapping(value = "cargarRecibos_x_Suministros.htm")
 	public @ResponseBody String cargarRecibos_x_Suministros(ModelMap modelo, HttpServletRequest request) {
 		TO_Respuesta rpta = new TO_Respuesta();
+		
 		try {
 			Long num_inscripcion = Util_Request.getLong(request, "num_inscripcion");
 			int opcion = Util_Request.getInt(request, "opcion");
@@ -4115,6 +4122,7 @@ public class ControladorMAC {
 			JSONObject obj_princ = new JSONObject();
 			Date fecha1 = null;
 			Date fecha2 = null;
+			
 			switch (opcion) {
 			case 1: {
 				fecha1 = null;
@@ -4182,7 +4190,6 @@ public class ControladorMAC {
 			rpta.setId(TO_Respuesta.ERROR_EXCEPCION);
 			rpta.setMensaje("EXCEPTION:" + e.toString());
 			verlog.warn(e.toString(), e);
-
 		}
 		return JSONSerializer.toJSON(rpta).toString();
 	}
@@ -4261,6 +4268,7 @@ public class ControladorMAC {
 			rpta.setId(TO_Respuesta.ERROR_EXCEPCION);
 			rpta.setMensaje("EXCEPTION:" + e.toString());
 		}
+		
 		return JSONSerializer.toJSON(rpta).toString();
 	}
 
@@ -4270,6 +4278,7 @@ public class ControladorMAC {
 		Long id_corr = Util_Request.getLong(req, "id_corr");
 		String id_recibo = req.getParameter("id_recibo");
 		Map parametros = new HashMap();
+		
 		try {
 			// duplicado
 			parametros.put("duplicado", true);
@@ -4315,10 +4324,12 @@ public class ControladorMAC {
 		String idTipoConvenio = Util_Request.getString(req, "idTipoConvenio");
 		boolean duplicado = (req.getParameter("duplicado") == null) ? false : Util_Request.getBoolean(req, "duplicado");
 		String mensaje = "";
+		
 		if (duplicado) {
 			mensaje = "DUPLICADO ";
 		}
 		Map parametros = new HashMap();
+		
 		try {
 			parametros.put("duplicado", duplicado);
 			parametros.put("SUBREPORT_DIR", helper.Utiles_Recursos.getSUBREPORT_DIR());
@@ -5496,14 +5507,7 @@ public class ControladorMAC {
 				par0.put("SUBREPORT_DIR", helper.Utiles_Recursos.getSUBREPORT_DIR());
 				parametros.put("Rep_Mac_Reclamo_Medios_Probatorios.jasper", par0);
 			}
-
-			// if
-			// (idTipoProblema.equals(Parametro.IdTipoProblemaReclamo_OPERACIONALGENERAL.getInt())
-			// ||
-			// idTipoProblema.equals(Parametro.IdTipoProblemaReclamo_COMERCIAL_PARTICULAR_NRF.getInt())
-			// ||
-			// idTipoProblema.equals(Parametro.IdTipoProblemaReclamo_COMERCIAL_GENERAL_NRF.getInt()))
-			// {
+			
 			if (idTipoProblema.equals(Parametro.IdTipoProblema_GENERAL_COMERCIAL_NRF.getInt())
 					|| idTipoProblema.equals(Parametro.IdTipoProblema_GENERAL_COMERCIAL_RF.getInt())
 					|| idTipoProblema.equals(Parametro.IdTipoProblema_GENERAL_OPERACIONAL.getInt())) {
@@ -5512,21 +5516,11 @@ public class ControladorMAC {
 				par1.put("SUBREPORT_DIR", helper.Utiles_Recursos.getSUBREPORT_DIR());
 				parametros.put("Rep_Mac_Papeleta_Atencion_Problema.jasper", par1);
 				visualizarReporteWeb("pdf", parametros, "Rep_Mac_Solicitud_Atencion_Problemas_Alcance_General", req,
-						res, mensaje + "Solicitud de Atencion de Problemas de Alcance General Nro " + idCorrProblema);// ANEXO
-																														// 6
+						res, mensaje + "Solicitud de Atencion de Problemas de Alcance General Nro " + idCorrProblema);
+				// ANEXO 6
 			} else// Parametro.IdTipoProblemaReclamo_OPERACIONALPARTICULAR
 			if (idTipoProblema.equals(Parametro.IdTipoProblema_PARTICULAR_COMERCIAL_NRF.getInt())
 					|| idTipoProblema.equals(Parametro.IdTipoProblema_PARTICULAR_OPERACIONAL.getInt())) {
-				// MOTRAR LITA DE REPORTES
-				/*
-				 * List<JasperPrint> lista_jasper = new ArrayList<JasperPrint>(); JasperPrint
-				 * jas1 = delegateCM.generarReporte(
-				 * "Rep_Mac_Solicitud_Atencion_Problemas_Particulares.jasper",
-				 * parametros);//FORMATO 1 lista_jasper.add(jas1); JasperPrint jas2 =
-				 * delegateCM.generarReporte("Rep_MAC_OrdenTrabajoFormato3.jasper", parametros);
-				 * lista_jasper.add(jas2); generarReporteWebConjunto(lista_jasper, req, res,
-				 * "PROBLEMA PARTICULAR Nro " + idCorrProblema);
-				 */
 				Map par1 = new HashMap();
 				par1.put("id_corr_problema", idCorrProblema);
 				par1.put("SUBREPORT_DIR", helper.Utiles_Recursos.getSUBREPORT_DIR());
@@ -5537,7 +5531,6 @@ public class ControladorMAC {
 			} else {
 				throw new ExceptionComercial("NO EXISTE EL TIPO DE PROBLEMA CON CÓDIGO: " + idTipoProblema);
 			}
-
 		} catch (Exception ex) {
 			verlog.warn("ControladorMAC-->imprimirSolicitudAtencionProblema " + ex.toString());
 			ex.printStackTrace();
@@ -5849,8 +5842,6 @@ public class ControladorMAC {
 				tbReclamosResolucionesExtemporaneas.setResolucion(fundamento);
 				tbReclamosResolucionesExtemporaneas.setIdUsuario(serviUsuario.getDniUsuario());
 				tbReclamosResolucionesExtemporaneas.setNombreUsuario(serviUsuario.getUsuarioLogueado());
-				// tbRecursoReconsideracion.setTbReclamosResolucionesExtemporaneas(tbReclamosResolucionesExtemporaneas);//Se
-				// hace en el DAO
 				tbRecursoReconsideracion.setFlagUsuarioSolicitaInspeccion(null);
 			} else {
 				tbRecursoReconsideracion
@@ -5925,11 +5916,8 @@ public class ControladorMAC {
 			Date fechaHoraInicioAtencion = Util_Request.getDateFormato(request, "fechaHoraInicioAtencion",
 					Fecha.DATE_FORMAT_NOW_MSEC);
 			String spruebas = Util_Request.getString(request, "pruebas");
+			
 			JSONArray jsonPruebas = JSONArray.fromObject(spruebas);
-
-			// int idProvincia = Util_Request.getInt(request, "idProvincia");
-			// int idDistrito = Util_Request.getInt(request, "idDistrito");
-
 			TbRecursoApelacion tbRecursoApelacion = new TbRecursoApelacion();
 			tbRecursoApelacion.setFechaMaximaNotificacionResolucion(fechaMaxNotifica);
 			tbRecursoApelacion.setFechaNotificacion(fechaNotifica);
@@ -5937,8 +5925,6 @@ public class ControladorMAC {
 			tbRecursoApelacion.setTbReclamo(new TbReclamo(numReclamo));
 			tbRecursoApelacion.setIdCorrTipoReclamoProblema(idTipoReclamoProblema);
 			tbRecursoApelacion.setTbReclamosResoluciones(new TbReclamosResoluciones(resImpug));
-			// tbRecursoApelacion.setIdDistrito(idDistrito);
-			// tbRecursoApelacion.setIdProvincia(idProvincia);
 			tbRecursoApelacion.setFlagSolicitudDePuroDerecho(flagSolicituDePuroDerecho);
 			tbRecursoApelacion.setFlagEsExtemporaneo(esExtemporaneo);
 			tbRecursoApelacion.setNumDiasExtemporaneo(numDiasExtemporaneo);
@@ -6006,9 +5992,8 @@ public class ControladorMAC {
 		try {
 			int idTipoPlataformaT = Util_Request.getInt(request, "idTipoPlataformaT");
 			long numReclamo = Util_Request.getLong(request, "numReclamo");
-			// LOS CAMPOS idTipoDocumento Y numDocumento SON PARA VALIDAR SI TIENE CUENTA EN
-			// LA OFICINA
-			// VIRTUAL
+			
+			// LOS CAMPOS idTipoDocumento Y numDocumento SON PARA VALIDAR SI TIENE CUENTA EN LA OFICINA VIRTUAL
 			String idTipoDocumento = Util_Request.getString(request, "idTipoDocumento");
 			String numDocumento = Util_Request.getString(request, "numDocumento");
 
@@ -6020,16 +6005,6 @@ public class ControladorMAC {
 			respuesta.setId(TO_Respuesta.EXITO);
 			respuesta.setMensaje(mensaje);
 			respuesta.setData(JSONSerializer.toJSON(reclamoParaReconsideracion).toString());//
-			// if
-			// (Parametro.IdEstadoReclamo_EN_ATENCION.compare(reclamoParaReconsideracion.getIdEstadoReclamo()))
-			// respuesta.setMensaje("RECLAMO PENDIENTE ENCONTRADO");
-			// else respuesta.setMensaje("RECLAMO SE ENCUENTRA EN ESTADO " +
-			// reclamoParaReconsideracion.getDescEstadoReclamo());
-			// EL SISTEMA YA CONTROLA CUANDO FINALIZAR RECLAMOS
-			// if (reclamoParaReconsideracion.getNumDiasExtemporaneo() > 0)
-			// respuesta.setMensaje("PLAZO
-			// VENCIDO PARA PRESENTAR RECURSO DE RECONSIDERACION. SE GENERARA RESOLUCION POR
-			// EXTEMPORANEIDAD SIN MAYOR TRÁMITE");
 		} catch (ExceptionComercial ec) {
 			respuesta.setId(TO_Respuesta.FRACASO);
 			respuesta.setMensaje(ec.toString());
@@ -6050,9 +6025,8 @@ public class ControladorMAC {
 		try {
 			Integer idTipoPlataformaT = Util_Request.getInt(request, "idTipoPlataformaT");
 			long numReclamo = Util_Request.getLong(request, "numReclamo");
-			// LOS CAMPOS idTipoDocumento Y numDocumento SON PARA VALIDAR SI TIENE CUENTA EN
-			// LA OFICINA
-			// VIRTUAL
+			
+			// LOS CAMPOS idTipoDocumento Y numDocumento SON PARA VALIDAR SI TIENE CUENTA EN LA OFICINA VIRTUAL
 			String idTipoDocumento = Util_Request.getString(request, "idTipoDocumento");
 			String numDocumento = Util_Request.getString(request, "numDocumento");
 
@@ -6832,10 +6806,9 @@ public class ControladorMAC {
 		TO_Respuesta respuesta = new TO_Respuesta();
 		try {
 			long numReclamo = Util_Request.getLong(request, "numReclamo");
-			Integer idTipoOperacionNegociacion = Util_Request.getInt(request, "idTipoOperacionNegociacion"); // 1:
-																												// registro,
-																												// 2:
-																												// edicion
+			Integer idTipoOperacionNegociacion = Util_Request.getInt(request, "idTipoOperacionNegociacion");
+			// 1: registro, 2: edicion
+			
 			ReclamoParaNegociacion reclamoParaNegociacion = delegateReclamos
 					.buscarDatosReclamoParaNegociacion(numReclamo, idTipoOperacionNegociacion);
 			JsonConfig x = new JsonConfig();
@@ -6862,10 +6835,9 @@ public class ControladorMAC {
 		TO_Respuesta respuesta = new TO_Respuesta();
 		try {
 			long numReconsideracion = Util_Request.getLong(request, "numReconsideracion");
-			Integer idTipoOperacionNegociacion = Util_Request.getInt(request, "idTipoOperacionNegociacion"); // 1:
-																												// registro,
-																												// 2:
-																												// edicion
+			Integer idTipoOperacionNegociacion = Util_Request.getInt(request, "idTipoOperacionNegociacion");
+			// 1: registro, 2: edicion
+			
 			ReclamoParaNegociacion reclamoParaNegociacion = delegateReclamos
 					.buscarDatosReconsideracionParaNegociacion(numReconsideracion, idTipoOperacionNegociacion);
 			JsonConfig x = new JsonConfig();
@@ -6888,22 +6860,17 @@ public class ControladorMAC {
 	}
 
 	// METODO USADO TAMBIEN POR LA OFICINA VIRTUAL
-
 	@RequestMapping(value = "buscarDataSuministroReclamo.htm")
 	public @ResponseBody String buscarDataSuministroReclamo(ModelMap modelo, HttpServletRequest request) {
 		TO_Respuesta respuesta = new TO_Respuesta();
 		try {
-			int idTipoPlataformaT = Util_Request.getInt(request, "idTipoPlataformaT"); // para reutilizar
-																						// metodo que usara
-																						// tanto sisheco
-																						// como pagina web
-																						// (oficina
-																						// virtual)
+			int idTipoPlataformaT = Util_Request.getInt(request, "idTipoPlataformaT");
+			// para reutilizar metodo que usara tanto sisheco como pagina web (oficina virtual)
+			
 			long numInscripcion = Util_Request.getLong(request, "numInscripcion");
 			Integer idTipoSolicitante = Util_Request.getInt(request, "idTipoSolicitante");
-			// LOS CAMPOS idTipoDocumento Y numDocumento SON PARA VALIDAR SI TIENE CUENTA EN
-			// LA OFICINA
-			// VIRTUAL
+			// LOS CAMPOS idTipoDocumento Y numDocumento SON PARA VALIDAR SI TIENE CUENTA EN LA OFICINA VIRTUAL
+			
 			String idTipoDocumento = Util_Request.getString(request, "idTipoDocumento");
 			String numDocumento = Util_Request.getString(request, "numDocumento");
 
@@ -6915,11 +6882,10 @@ public class ControladorMAC {
 			// false o true, nunca null. Si fuera null usar el config
 			// USAR EL MÉTODO get no is para los booleanos. porque no se generara atributo
 			// en el json
-			JSON_Util.registrarValorPorDefecto(x, Long.class, null); // Para tiempoMesesConexionAgua
-																		// tiempoMesesConexionDesague que
-																		// pueden recibir nullos, si no se
-																		// poner valor por defecto en js
-																		// llegan con cero.
+			JSON_Util.registrarValorPorDefecto(x, Long.class, null);
+			// Para tiempoMesesConexionAgua tiempoMesesConexionDesague que pueden recibir nullos,
+			// si no se poner valor por defecto en js llegan con cero.
+			
 			JSON js = JSONSerializer.toJSON(dataSuministroReclamo, x);
 			respuesta.setData(js.toString());
 			respuesta.setId(TO_Respuesta.EXITO);
@@ -6978,13 +6944,11 @@ public class ControladorMAC {
 			case 2:
 				lista = delegateReclamos.getListaTipoReclamoComercialParticularNoRelativoFacturacion();
 				break;
-			// case 3:
-			// lista = delegateReclamos.getListaTipoReclamoOperacional();
-			// break;
 			case 4: // relativos a VMA
 				lista = delegateReclamos.getListaTipoReclamoRelativoVMA();
 				break;
 			}
+			
 			if (lista != null) {
 				List<TO_TipoReclamoProblema> listaReclamoProblemas = Utiles_Convert_Entidad_TO
 						.convierteTipoReclamoProblemaATO(lista);
@@ -7011,6 +6975,7 @@ public class ControladorMAC {
 		TO_Respuesta rpta = new TO_Respuesta();
 
 		Long idPozo = Util_Request.getLong(request, "idPozo");
+		
 		try {
 			TbPozo pozo = delegateMAC.buscarTbPozo(idPozo);
 			if (pozo != null) {
@@ -7027,7 +6992,6 @@ public class ControladorMAC {
 				rpta.setId(TO_Respuesta.FRACASO);
 				rpta.setMensaje("POZO NO ENCONTRADO");
 			}
-
 		} catch (Exception ex) {
 			rpta.setId(TO_Respuesta.ERROR_EXCEPCION);
 			rpta.setMensaje(ex.toString());
@@ -7046,8 +7010,8 @@ public class ControladorMAC {
 		Integer idDistrito = Util_Request.getInt(request, "id_distrito");
 		String descripcion = Util_Request.getStringUpper(request, "descripcion");
 		Boolean habilitado = Util_Request.getBoolean(request, "habilitado");
-
 		TbPozo pozo = null;
+		
 		try {
 
 			if (idPozo == -1) {
@@ -7063,11 +7027,11 @@ public class ControladorMAC {
 			delegateMAC.guardarTbPozo(pozo);
 
 			rpta.setId(TO_Respuesta.EXITO);
+			
 			if (idPozo == -1) {
 				rpta.setMensaje("SE REGISTRO SATISFACTORIAMENTE EL POZO");
 			} else {
 				rpta.setMensaje("SE ACTUALIZO SATISFACTORIAMENTE EL POZO");
-
 			}
 		} catch (Exception ex) {
 			rpta.setId(TO_Respuesta.ERROR_EXCEPCION);
@@ -7082,6 +7046,7 @@ public class ControladorMAC {
 	public @ResponseBody String buscarContratoParametrizarConvenio(HttpServletRequest request) {
 		TO_Respuesta rpta = new TO_Respuesta();
 		long numContrato = Util_Request.getLong(request, "numContrato");
+		
 		try {
 			ContratoParametroConvenio convenio = delegateMAC.buscarContratoParametrizarConvenio(numContrato);
 			rpta.setId(TO_Respuesta.EXITO);
@@ -7104,6 +7069,7 @@ public class ControladorMAC {
 	public @ResponseBody String buscarSuministroParametrizarConvenioPorDeuda(ModelMap modelo, HttpServletRequest req,
 			HttpServletResponse res) {
 		TO_Respuesta rpta = new TO_Respuesta();
+		
 		try {
 			Long numInscripcion = Util_Request.getLong(req, "numInscripcion");
 			SuministroParametroConvenioPorDeuda spcpd = delegateMAC
@@ -7153,6 +7119,7 @@ public class ControladorMAC {
 		long numContrato = Util_Request.getLong(request, "numContrato");
 		boolean autorizaInicial = Util_Request.getBoolean(request, "autorizaInicial");
 		boolean autorizaCuotas = Util_Request.getBoolean(request, "autorizaCuotas");
+		
 		try {
 			delegateMAC.parametrizarContratoConvenio(numContrato, autorizaInicial, autorizaCuotas);
 			rpta.setId(TO_Respuesta.EXITO);
@@ -7210,7 +7177,6 @@ public class ControladorMAC {
 			delegateMAC.autorizarVentaAguaAlCredito(oavac);
 
 			rpta.setId(TO_Respuesta.EXITO);
-
 			rpta.setMensaje("SE " + (oavac.isAutorizado() ? "AUTORIZ&Oacute;" : "DESAUTORIZ&Oacute;")
 					+ " LA VENTA DE AGUA AL CREDITO AL SUMINISTRO " + oavac.getNumInscripcion());
 		} catch (RuntimeException ex) {
@@ -7231,6 +7197,7 @@ public class ControladorMAC {
 		TO_Respuesta rpta = new TO_Respuesta();
 
 		long numSolicitud = Util_Request.getLong(request, "numSolicitud");
+		
 		try {
 			SolicitudAtencion solicitudServicio = delegateMAC.buscarSolicitudPorConfirmar(numSolicitud);
 			rpta.setId(TO_Respuesta.EXITO);
@@ -7251,8 +7218,10 @@ public class ControladorMAC {
 
 	@RequestMapping(value = "confirmarSolicitudServicio.htm")
 	public @ResponseBody String confirmarSolicitudServicio(HttpServletRequest request) {
+		
 		TO_Respuesta rpta = new TO_Respuesta();
 		long numSolicitud = Util_Request.getLong(request, "numSolicitud");
+		
 		try {
 			SolicitudServicioConfirmacionRespuesta solicitudServicioConfirmacionRespuesta = new SolicitudServicioConfirmacionRespuesta(
 					numSolicitud);
@@ -7301,6 +7270,7 @@ public class ControladorMAC {
 				fechaMay = Fecha.getDate(sfechaMay);
 				fechaMen = Fecha.getDate(sfechaMen);
 			}
+			
 			List<mac_TableBeanBinding_Documento> listaDocumento = null;
 			switch (documentoBusqueda) {
 			case 1:
@@ -7332,10 +7302,10 @@ public class ControladorMAC {
 						numDocumento, fechaMen, fechaMay, limite, anulados);
 				break;
 			}
+			
 			respuesta.setData(JSONSerializer.toJSON(listaDocumento).toString());
 			respuesta.setId(TO_Respuesta.EXITO);
 			respuesta.setMensaje(sfechaMay);
-
 		} catch (RuntimeException ex) {
 			respuesta.setId(TO_Respuesta.FRACASO);
 			respuesta.setMensaje(ex.toString());
@@ -7361,14 +7331,11 @@ public class ControladorMAC {
 			int limite = 100;
 
 			List<TO_Consulta_Contrato> listaContrato = null;
-
-			listaContrato = delegateMAC.buscarContratoPendienteDniSolicitante(tipoBusqueda, idTipoDocumentoT,
-					numDocumento, nombreSolicitante, limite);
+			listaContrato = delegateMAC.buscarContratoPendienteDniSolicitante(tipoBusqueda, idTipoDocumentoT, numDocumento, nombreSolicitante, limite);
 
 			respuesta.setData(JSONSerializer.toJSON(listaContrato).toString());
 			respuesta.setId(TO_Respuesta.EXITO);
 			respuesta.setMensaje("mensaje");
-
 		} catch (RuntimeException ex) {
 			respuesta.setId(TO_Respuesta.FRACASO);
 			respuesta.setMensaje(ex.toString());
@@ -7380,7 +7347,6 @@ public class ControladorMAC {
 		} finally {
 			return JSONSerializer.toJSON(respuesta).toString();
 		}
-
 	}
 
 	@RequestMapping(value = "buscarOficioRespuesta.htm")
@@ -7398,7 +7364,6 @@ public class ControladorMAC {
 			respuesta.setData(JSONSerializer.toJSON(listaDocumento).toString());
 			respuesta.setId(TO_Respuesta.EXITO);
 			respuesta.setMensaje("mensaje");
-
 		} catch (RuntimeException ex) {
 			respuesta.setId(TO_Respuesta.FRACASO);
 			respuesta.setMensaje(ex.toString());
@@ -7590,6 +7555,7 @@ public class ControladorMAC {
 					tbReclamoInspeccionInterna.setLote(tbPredio.getTbPredioDireccion().getLote());
 				}
 			}
+			
 			orr.setTbReclamoInspeccionExterna(tbReclamoInspeccionExterna);
 			orr.setTbReclamoInspeccionPersona(tbReclamoInspeccionPersona);
 			orr.setTbReclamoInspeccionInterna(tbReclamoInspeccionInterna);
@@ -7599,7 +7565,6 @@ public class ControladorMAC {
 			respuesta.setData("" + idCorrReclamo);
 			respuesta.setId(TO_Respuesta.EXITO);
 			respuesta.setMensaje("SE HA REGISTRADO SATISFACTORIAMENTE EL RECLAMO NÚMERO " + idCorrReclamo);
-
 		} catch (ExceptionComercial ec) {
 			respuesta.setId(TO_Respuesta.FRACASO);
 			respuesta.setMensaje(ec.toString());
@@ -7622,6 +7587,7 @@ public class ControladorMAC {
 		if (duplicado) {
 			mensaje = "DUPLICADO ";
 		}
+		
 		Map parametros = new HashMap();
 		try {
 			PojoReclamo pojoReclamo = delegateReclamos.buscarPojoReclamo(idCorrReclamo);
@@ -7674,8 +7640,8 @@ public class ControladorMAC {
 			}
 		} catch (Exception ex) {
 			verlog.warn(ex.toString(), ex);
-
 		}
+		
 		return "#";
 	}
 
@@ -7689,6 +7655,7 @@ public class ControladorMAC {
 		boolean duplicado = (req.getParameter("duplicado") == null) ? false : Util_Request.getBoolean(req, "duplicado");
 		Map parametros = new HashMap();
 		String mensaje = "";
+		
 		if (duplicado) {
 			mensaje = "DUPLICADO ";
 		}
@@ -7741,16 +7708,7 @@ public class ControladorMAC {
 
 	private TO_ReclamosResoluciones obtenerDatosReclamosResolucionesParaNegociacion(HttpServletRequest request)
 			throws Exception {
-		/*
-		 * String visto = Util_Request.getStringConLimite(request, "visto", "visto",
-		 * "visto", TbReclamosResoluciones.class); String consideracion =
-		 * Util_Request.getStringConLimite(request, "consideracion", "consideracion",
-		 * "consideracion", TbReclamosResoluciones.class); String analisis =
-		 * Util_Request.getStringConLimite(request, "analisis", "analisis", "analisis",
-		 * TbReclamosResoluciones.class); String resolucion =
-		 * Util_Request.getStringConLimite(request, "resolucion", "resolucion",
-		 * "resolucion", TbReclamosResoluciones.class);
-		 */
+		
 		String visto = Util_Request.getString(request, "visto");
 		String consideracion = Util_Request.getString(request, "consideracion");
 		String analisis = Util_Request.getString(request, "analisis");
@@ -7767,21 +7725,9 @@ public class ControladorMAC {
 	}
 
 	private TO_Negociacion obtenerDatosNegociacionParaNegociacion(HttpServletRequest request) throws Exception {
+		
 		Long numInscripcion = Util_Request.getLong(request, "numInscripcion");
 		String horaIniNego = Util_Request.getString(request, "horaIniNego");
-		/*
-		 * Cualquie String prop_eps = Util_Request.getStringConLimite(request,
-		 * "prop_eps", "PROPUESTA DE EPS", "propuestaEps", TbNegociacion.class); String
-		 * prop_reclamante = Util_Request.getStringConLimite(request, "prop_reclamante",
-		 * "PROPUESTA RECLAMANTE", "propuestaReclamante", TbNegociacion.class); String
-		 * puntos_acuerdo = Util_Request.getStringConLimite(request, "puntos_acuerdo",
-		 * "PUNTOS ACUERDO", "puntosAcuerdo", TbNegociacion.class); String
-		 * puntos_desacuerdo = Util_Request.getStringConLimite(request,
-		 * "puntos_desacuerdo", "PUNTOS DESACUERDO", "puntosDesacuerdo",
-		 * TbNegociacion.class); String observaciones =
-		 * Util_Request.getStringConLimite(request, "observaciones", "OBSERVACIONES",
-		 * "observaciones", TbNegociacion.class);
-		 */
 		String prop_eps = Util_Request.getString(request, "prop_eps");
 		String prop_reclamante = Util_Request.getString(request, "prop_reclamante");
 		String puntos_acuerdo = Util_Request.getString(request, "puntos_acuerdo");
@@ -8937,11 +8883,9 @@ public class ControladorMAC {
 			case 1:
 				totrii.setIdReclamo(numDocumento);
 				break;
-
 			case 2:
 				totrii.setIdCorrRecursoReconsideracion(numDocumento);
 				break;
-
 			}
 
 			boolean guardarInspeccionInternaExterna = delegateReclamos.guardarInspeccionInternaExterna(tipoBusqueda,
@@ -8953,7 +8897,6 @@ public class ControladorMAC {
 				respuesta.setId(TO_Respuesta.FRACASO);
 				respuesta.setMensaje("NO SE PUDO GUARDAR INSPECCI&Oacute;N INTERNA Y EXTERNA");
 			}
-
 		} catch (Exception e) {
 			verlog.warn(e.toString(), e);
 			respuesta.setMensaje("EXCEPCI&Oacute;N: " + e.toString());
@@ -8966,6 +8909,7 @@ public class ControladorMAC {
 	@RequestMapping(value = "buscarDatosRecursoApelacionParaSolicitudAplicacionDesdeResolucionSUNASS.htm")
 	public @ResponseBody String buscarDatosRecursoApelacionParaSolicitudAplicacion(HttpServletRequest request) {
 		TO_Respuesta respuesta = new TO_Respuesta();
+		
 		try {
 			String anio = Util_Request.getString(request, "anio");
 			String numResolucionSunass = Util_Request.getString(request, "numResolucionSunass");
@@ -8979,7 +8923,6 @@ public class ControladorMAC {
 				respuesta.setId(TO_Respuesta.FRACASO);
 				respuesta.setMensaje("NO SE ENCONTRARON DATOS DE RECURSO DE APELACI&Oacute;N");
 			}
-
 		} catch (ExceptionComercial ec) {
 			respuesta.setId(TO_Respuesta.FRACASO);
 			respuesta.setMensaje(ec.toString());
@@ -8996,6 +8939,7 @@ public class ControladorMAC {
 	@RequestMapping(value = "buscarDatosReclamoParaRegistrarActaExtrajudicial.htm")
 	public @ResponseBody String buscarDatosReclamoParaRegistrarActaExtrajudicial(HttpServletRequest request) {
 		TO_Respuesta respuesta = new TO_Respuesta();
+		
 		try {
 			long numReclamo = Util_Request.getLong(request, "numReclamo");
 			ReclamoParaActaExtrajudicial reclamoParaActaExtrajudicial = delegateReclamos
@@ -9021,6 +8965,7 @@ public class ControladorMAC {
 		TO_Respuesta respuesta = new TO_Respuesta();
 		JSONObject jsono = new JSONObject();
 		String mensaje = null;
+		
 		try {
 			String numResolucionSunass = Util_Request.getString(request, "numResolucionSunass");
 			String anioResolucionSunass = Util_Request.getString(request, "anioResolucionSunass");
@@ -9051,7 +8996,6 @@ public class ControladorMAC {
 				respuesta.setId(TO_Respuesta.FRACASO);
 				respuesta.setMensaje("NO SE PUDO GUARDAR SOLICITUD DE APLICACI&Oacute;N.");
 			}
-
 		} catch (ExceptionComercial ec) {
 			respuesta.setId(TO_Respuesta.FRACASO);
 			respuesta.setMensaje(ec.toString());
@@ -9068,6 +9012,7 @@ public class ControladorMAC {
 	@RequestMapping(value = "buscarConvenio_BSC.htm")
 	public @ResponseBody String buscarSuministro__BSU(ModelMap modelo, HttpServletRequest request) {
 		TO_Respuesta rpta = new TO_Respuesta();
+		
 		try {
 			Long numInscripcion = Long.parseLong(
 					request.getParameter("numInscripcion") == null ? "0" : request.getParameter("numInscripcion"));
@@ -9077,6 +9022,7 @@ public class ControladorMAC {
 			String numeroDocumento = Util_Request.getString(request, "numeroDocumento");
 			Integer tipo_busq = Util_Request.getInt(request, "tipo_busq");
 			Boolean anulados = Util_Request.getBoolean(request, "anulados");
+			
 			if (anulados == null) {
 				anulados = true;
 			}
@@ -9104,13 +9050,11 @@ public class ControladorMAC {
 						rpta.setId(TO_Respuesta.FRACASO);
 						rpta.setMensaje("SUMINISTRO NO TIENE CONVENIOS");
 					}
-
 					rpta.setData(resp.toString());
 				} else {
 					rpta.setId(TO_Respuesta.FRACASO);
 					rpta.setMensaje("NO SE ENCONTR&Oacute; SUMINISTRO");
 				}
-
 			}
 
 			if (tipo_busq == 3) {
@@ -9175,7 +9119,6 @@ public class ControladorMAC {
 					rpta.setMensaje(msjFracaso);
 				}
 			}
-
 		} catch (ExceptionComercial e) {
 			rpta.setId(TO_Respuesta.FRACASO);
 			rpta.setMensaje(e.toString());
@@ -9192,6 +9135,7 @@ public class ControladorMAC {
 	@RequestMapping(value = "buscarColateralCRC_MAC.htm")
 	public @ResponseBody String buscarColateralCRC_MAC(ModelMap modelo, HttpServletRequest request) {
 		TO_Respuesta rpta = new TO_Respuesta();
+		
 		try {
 			Integer opcBusqueda = Util_Request.getInt(request, "opcBusqueda");
 			String numRecibo = Util_Request.getString(request, "numRecibo");
@@ -9224,8 +9168,8 @@ public class ControladorMAC {
 	@RequestMapping(value = "detalleVMA.htm")
 	public @ResponseBody String detalleVMA(ModelMap modelo, HttpServletRequest request) {
 		TO_Respuesta rpta = new TO_Respuesta();
+		
 		try {
-
 			Long num_inscripcion = Util_Request.getLong(request, "num_inscripcion");
 			TO_DesagueIndustrialInspeccion obj = delegateMAC.detalleVMAImporteFacturado(num_inscripcion);
 			if (obj != null) {
@@ -9284,12 +9228,13 @@ public class ControladorMAC {
 	@RequestMapping(value = "buscarRecuperoMasivoProvinciaDistritoCiclo.htm")
 	public @ResponseBody String buscarRecuperoMasivoProvinciaDistritoCiclo(HttpServletRequest request) {
 		TO_Respuesta respuesta = new TO_Respuesta();
+		
 		try {
 			int idProvincia = Util_Request.getInt(request, "idProvincia");
 			int idDistrito = Util_Request.getInt(request, "idDistrito");
 			int idCiclo = Util_Request.getInt(request, "idCiclo");
-			List<RecuperoMasivoVentaAgua> listaRecuperosMasivo = delegateMAC
-					.buscarListaRecuperosMasivoPendientes(idProvincia, idDistrito, idCiclo);
+			List<RecuperoMasivoVentaAgua> listaRecuperosMasivo = delegateMAC.buscarListaRecuperosMasivoPendientes(idProvincia, idDistrito, idCiclo);
+			
 			if (listaRecuperosMasivo != null && listaRecuperosMasivo.size() > 0) {
 				respuesta.setData(JSONSerializer.toJSON(listaRecuperosMasivo).toString());
 				respuesta.setId(TO_Respuesta.EXITO);
@@ -9299,7 +9244,6 @@ public class ControladorMAC {
 				respuesta.setId(TO_Respuesta.FRACASO);
 				respuesta.setMensaje("NO SE ENCONTR&Oacute; SUMINISTRO(S) CON RECUPEROS PENDIENTES");
 			}
-
 		} catch (ExceptionComercial ec) {
 			respuesta.setId(TO_Respuesta.FRACASO);
 			respuesta.setMensaje(ec.toString());
@@ -9354,6 +9298,7 @@ public class ControladorMAC {
 			for (String string : listaSuministrosRequest) {
 				listSuministros.add(Long.parseLong(string));
 			}
+			
 			delegateMAC.ejecutarRecuperoMasivo(listSuministros);
 			respuesta.setId(TO_Respuesta.EXITO);
 			respuesta.setMensaje("SE REGISTRO EL RECUPERO MASIVO SATISFACTORIAMENTE");
@@ -9374,6 +9319,7 @@ public class ControladorMAC {
 	@RequestMapping(value = "registrarActaExtrajudicial.htm")
 	public @ResponseBody String registrarActaExtrajudicial(HttpServletRequest request) {
 		TO_Respuesta respuesta = new TO_Respuesta();
+		
 		try {
 
 			Long numReclamo = Util_Request.getLong(request, "numReclamo");
@@ -9402,17 +9348,14 @@ public class ControladorMAC {
 			tbReclamoActaExtrajudicial
 					.setDescripcionLocalidad(servicioUsuario.getDescripcionLocalidad(idProvincia, idDistrito));
 			tbReclamoActaExtrajudicial.setFlagDesistimiento(flagDesistimiento);
-			// if(!flagAcuerdo){
 			tbReclamoActaExtrajudicial.setIdTipoDocumentoRepresentante(idTipoDocumentoRepresentante);
 			tbReclamoActaExtrajudicial.setIdRepresentante(idRepresentante);
 			tbReclamoActaExtrajudicial.setNombreRepresentante(nombreRepresentante);
 			tbReclamoActaExtrajudicial.setDesistimiento(desistimiento);
-			// }
 			Long numReclamoActaExtrajudicial = delegateReclamos.registrarActaExtrajudicial(tbReclamoActaExtrajudicial);
 			respuesta.setData("" + numReclamoActaExtrajudicial);
 			respuesta.setId(TO_Respuesta.EXITO);
 			respuesta.setMensaje("SE GUARDADO CORRECTAMENTE ACTA EXTRAJUDICIAL Nro " + numReclamoActaExtrajudicial);
-
 		} catch (ExceptionComercial ec) {
 			respuesta.setId(TO_Respuesta.FRACASO);
 			respuesta.setMensaje(ec.toString());
@@ -9469,6 +9412,7 @@ public class ControladorMAC {
 			respuesta.setMensaje(ex.toString());
 			verlog.warn(ex.toString(), ex);
 		}
+		
 		return JSONSerializer.toJSON(respuesta).toString();
 	}
 
@@ -9502,6 +9446,7 @@ public class ControladorMAC {
 			respuesta.setMensaje(ex.toString());
 			verlog.warn(ex.toString(), ex);
 		}
+		
 		return JSONSerializer.toJSON(respuesta).toString();
 	}
 
@@ -9540,12 +9485,14 @@ public class ControladorMAC {
 			rpta.setMensaje("EXCEPTION: " + e.toString());
 			verlog.warn("buscarSuministrosConImpedimento_CSIP_Cas.htm --------", e);
 		}
+		
 		return JSONSerializer.toJSON(rpta).toString();
 	}
 
 	@RequestMapping(value = "registrarCartaUsuario.htm")
 	public @ResponseBody String registrarCartaUsuario(HttpServletRequest request) {
 		TO_Respuesta respuesta = new TO_Respuesta();
+		
 		try {
 			String nombreDestinatario = Util_Request.getString(request, "nombreDestinatario");
 			String direccionDestino = Util_Request.getString(request, "direccionDestino");
@@ -9623,19 +9570,21 @@ public class ControladorMAC {
 		} catch (Exception e) {
 			verlog.warn("obtenerInformacionRecaudacionByIdCtaCteDetalleWS.htm --------- " + e.getMessage(), e);
 		}
-		return JSONSerializer.toJSON(listaTbCuentaCorrienteDetalleAvanzado, Utiles_Varios.obtenerDateSqlJsonConfig())
-				.toString();
+		
+		return JSONSerializer.toJSON(listaTbCuentaCorrienteDetalleAvanzado, Utiles_Varios.obtenerDateSqlJsonConfig()).toString();
 	}
 
 	@RequestMapping(value = "cargarDetalleNota_x_idCorrTbNota.htm")
 	public @ResponseBody String cargarDetalleNota_x_idCorrTbNota(ModelMap modelo, HttpServletRequest request) {
 		TO_Respuesta rpta = new TO_Respuesta();
+		
 		try {
 			Long idCorrTbNota = Util_Request.getLong(request, "idCorrTbNota");
 			JSONArray data = new JSONArray();
 			JSONObject objCabecera = new JSONObject();
 			TbNota tbNota = delegateRecaudacion.buscarNotaXIdCorrTbNota(idCorrTbNota);
 			TbReciboFacturacion reciboFacturacion = tbNota.getTbReciboFacturacion();
+			
 			if (tbNota.getIdTipoNota() != Parametro.IdTipoNotaT_PAGO.getInt()) {
 				if (reciboFacturacion != null) {
 					objCabecera.put("volumenAgua", reciboFacturacion.getVolumenAgua());
@@ -9866,10 +9815,6 @@ public class ControladorMAC {
 		return "#";
 	}
 
-	// para programa de mantenimiento y obras de eps
-	@Autowired
-	private AdministrarProgramaMantenimientoObrasDAO administrarProgramaMantenimientoObrasDAO;
-
 	// se deja de usar por la funcion que le sigue
 	@RequestMapping(value = "obtenerProgramasDeMantenimientoyObrasByProvinciaDistrito.htm")
 	public @ResponseBody String obtenerProgramasDeMantenimientoyObrasByProvinciaDistrito(ModelMap modelo,
@@ -9903,12 +9848,14 @@ public class ControladorMAC {
 	@RequestMapping(value = "obtenerProgramasDeMantenimientoyObrasByProvinciaDistritoTipoEstado.htm")
 	public @ResponseBody String obtenerProgramasDeMantenimientoyObrasByProvinciaDistritoTipoEstado(ModelMap modelo,
 			HttpServletRequest request) throws Exception {
+		
 		String idProvincia = Util_Request.getString(request, "idProvincia");
 		String idDistrito = Util_Request.getString(request, "idDistrito");
 		String tipoPrograma = Util_Request.getString(request, "tipoPrograma");
 		String estadoPrograma = Util_Request.getString(request, "estadoPrograma");
 		String descripcionTipoPrograma = "";
 		String descripcionEstadoPrograma = "";
+		
 		switch (Integer.parseInt(tipoPrograma)) {
 		case 0:
 			descripcionTipoPrograma = "MANTENIMIENTO Y/U OBRAS";
@@ -9931,8 +9878,9 @@ public class ControladorMAC {
 			descripcionEstadoPrograma = "CONCLUIDO";
 			break;
 		}
-		// List<TO_ProyectoConexiones> listaProyectos;
+		
 		TO_Respuesta respuesta = new TO_Respuesta();
+		
 		try {
 			respuesta = administrarProgramaMantenimientoObrasDAO
 					.obtenerProgramasDeMantenimientoyObrasByProvinciaDistritoTipoEstado(idProvincia, idDistrito,
@@ -9968,10 +9916,12 @@ public class ControladorMAC {
 			respuesta.setMensaje((informacionReclamo == null) ? "NO SE ENCONTRÓ RECLAMO Nro " + numReclamo
 					: "SE ENCONTRÓ RECLAMO Nro " + informacionReclamo.getNumReclamo());
 			JsonConfig x = new JsonConfig();
-			JSON_Util.registrarValorPorDefecto(x, Long.class, null); // los valores null no pasen como
-																		// cero
-			JSON_Util.registrarValorPorDefecto(x, Integer.class, null); // los valores null no pasen como
-																		// cero
+			JSON_Util.registrarValorPorDefecto(x, Long.class, null);
+			// los valores null no pasen como cero
+			
+			JSON_Util.registrarValorPorDefecto(x, Integer.class, null);
+			// los valores null no pasen como cero
+			
 			respuesta.setData(JSONSerializer.toJSON(informacionReclamo, x).toString());
 		} catch (ExceptionReclamos ec) {
 			respuesta.setId(TO_Respuesta.FRACASO);
@@ -10035,7 +9985,6 @@ public class ControladorMAC {
 		} catch (ConstraintViolationException ex) {
 			respuesta.setId(TO_Respuesta.FRACASO);
 			respuesta.setMensaje("error al registrar");
-
 		} catch (Exception ex) {
 			respuesta.setId(TO_Respuesta.ERROR_EXCEPCION);
 			respuesta.setMensaje(ex.getMessage());
@@ -10078,7 +10027,6 @@ public class ControladorMAC {
 				throw new ExceptionComercial(
 						"EL INFORME TÉCNICO OPERACIONAL Nro " + idCorrInformeTec + " NO HA SIDO ENCONTRADO");
 			}
-
 		} catch (Exception ex) {
 			respuesta.setId(TO_Respuesta.ERROR_EXCEPCION);
 			respuesta.setMensaje(ex.toString());
@@ -11161,8 +11109,9 @@ public class ControladorMAC {
 				respuesta.setId(TO_Respuesta.EXITO);
 				respuesta.setMensaje("SE ENCONTRÓ OFICIO DE RESPUESTA");
 				JsonConfig x = new JsonConfig();
-				JSON_Util.registrarValorPorDefecto(x, BigInteger.class, null); // los valores null no pasen
-																				// como cero
+				JSON_Util.registrarValorPorDefecto(x, BigInteger.class, null);
+				// los valores null no pasen como cero
+				
 				respuesta.setData(JSONSerializer.toJSON(datosOficio, x).toString());
 			}
 		} catch (ExceptionComercial ec) {
@@ -11182,6 +11131,7 @@ public class ControladorMAC {
 	public @ResponseBody String buscarFactibilidadBySolicitud(
 			@RequestParam(required = true, defaultValue = "") Long numSolicitud) {
 		TO_Respuesta respuesta = new TO_Respuesta();
+		
 		try {
 			TO_SolicitudFactibilidadOficioRpta datosFactibilidad;
 			datosFactibilidad = delegateMAC.buscarFactibilidadBySolicitud(numSolicitud);
@@ -11192,8 +11142,9 @@ public class ControladorMAC {
 			Calendar fechaLimite1 = Calendar.getInstance();
 			int plazoLimite = 30;
 			String mensajePlazo = "EL PLAZO PARA SOLICITAR LA AUTORIZACIÓN HA EXPIRADO";
-			if (datosFactibilidad.getOficio() != null) {// pregunatmos si tuvo generado oficio de
-														// respuesta
+			
+			if (datosFactibilidad.getOficio() != null) {
+				// pregunatmos si tuvo generado oficio de respuesta
 				fechaLimite1.setTime(new Fecha(datosFactibilidad.getFecha_oficio()).getDate());
 				plazoLimite = 180;
 				mensajePlazo += " (180 DÍAS DESDE OFICIO DE RESPUESTA), FECHA DE OFICIO: "
@@ -11203,10 +11154,12 @@ public class ControladorMAC {
 				mensajePlazo += " (30 DÍAS), FECHA DE FACTIBILIDAD: "
 						+ new Fecha(datosFactibilidad.getFecha_factibilidad()).getFecha();
 			}
+			
 			fechaLimite1.add(Calendar.DATE, plazoLimite);
 			Calendar fechaLimite2 = (Calendar) fechaLimite1.clone();
 			fechaLimite2.add(Calendar.DATE, 1);
 			Date now = Calendar.getInstance().getTime();
+			
 			if (datosFactibilidad.getNum_factibilidad() == null) {
 				respuesta.setId(TO_Respuesta.FRACASO);
 				respuesta.setMensaje("NO SE ENCONTRÓ FACTIBILIDAD PROVENIENTE DE SOLICITUD " + numSolicitud);
@@ -11261,6 +11214,7 @@ public class ControladorMAC {
 	public @ResponseBody String autorizarAnulacionOficioRpta(ModelMap modelo, HttpServletRequest request,
 			HttpServletResponse response) {
 		TO_Respuesta respuesta = new TO_Respuesta();
+		
 		try {
 			Long numOficioRpta = Util_Request.getLong(request, "numOficioRpta");
 			Long numLocalOficioRpta = Util_Request.getLong(request, "numLocalOficioRpta");
@@ -11473,6 +11427,7 @@ public class ControladorMAC {
 	public @ResponseBody String buscarFactibilidadParaAnularBySolicitud(
 			@RequestParam(required = true, defaultValue = "") Long numSolicitud) {
 		TO_Respuesta respuesta = new TO_Respuesta();
+		
 		try {
 			TO_SolicitudFactibilidadOficioRpta datosFactibilidad;
 			TbFactibilidadAnulacionAutorizada tbFactibilidadAnulacionAutorizada = delegateMAC
@@ -11555,6 +11510,7 @@ public class ControladorMAC {
 	public @ResponseBody String anularOficioRpta(ModelMap modelo, HttpServletRequest request,
 			HttpServletResponse response) {
 		TO_Respuesta respuesta = new TO_Respuesta();
+		
 		try {
 			Long numLocalOficioRpta = Util_Request.getLong(request, "numLocalOficioRpta");
 			Long numSolicitud = Util_Request.getLong(request, "numSolicitud");
@@ -11609,6 +11565,7 @@ public class ControladorMAC {
 	public @ResponseBody String anularFactibilidad(ModelMap modelo, HttpServletRequest request,
 			HttpServletResponse response) {
 		TO_Respuesta respuesta = new TO_Respuesta();
+		
 		try {
 			Long numFactibilidad = Util_Request.getLong(request, "numFactibilidad");
 			Long numSolicitud = Util_Request.getLong(request, "numSolicitud");
@@ -11643,7 +11600,6 @@ public class ControladorMAC {
 					: null;
 
 			delegateMAC.anularFactibilidad(tbFactibilidadAnulacionAutorizada, numInscripcion);
-
 			boolean est = delegateMAC.derivarSolicitud(tbSeguimientoSolicitud);
 			respuesta.setId(TO_Respuesta.EXITO);
 			respuesta.setMensaje("SE ANULÓ CORRECTAMENTE LA FACTIBILIDAD Nro " + numFactibilidad);
@@ -11667,6 +11623,7 @@ public class ControladorMAC {
 	public @ResponseBody String buscarSolicitudServicioByNumSolicitud(
 			@RequestParam(required = true, defaultValue = "") Long numSolicitud) {
 		TO_Respuesta respuesta = new TO_Respuesta();
+		
 		try {
 			TbSolicitudServicio tbSolicitudServicio = delegateMAC.buscarSolicitudServicio(numSolicitud);
 
@@ -11725,12 +11682,14 @@ public class ControladorMAC {
 			respuesta.setMensaje(ex.toString());
 			verlog.warn(ex.toString(), ex);
 		}
+		
 		return JSONSerializer.toJSON(respuesta).toString();
 	}
 
 	@RequestMapping(value = "imprimirMonitoreoReclamos.htm")
 	public @ResponseBody String imprimirMonitoreoReclamos(ModelMap modelo, HttpServletRequest request,
 			HttpServletResponse response) {
+		
 		try {
 			long numDoc = Util_Request.getLong(request, "numDoc");
 			String tipoDoc = Util_Request.getString(request, "tipoDoc");
@@ -11745,11 +11704,15 @@ public class ControladorMAC {
 			Parametro tipoReclamo = Parametro.getTipoDocumentoReclamo(tipoDoc);
 			boolean todos = Util_Request.getBoolean(request, "todos");
 			String format = Util_Request.getString(request, "format");
+			
 			if (todos) {
 				idAreaSig = "";
 			}
+			
 			List<ca_TableBeanBinding_ReclamosPendientes> listaPendienteses = delegateReclamos.obtenerReclamosPendientes(
-					numDoc, tipoReclamo, idAreaSig, idProvincia, idDistrito, fechaInicial, fechaFinal, estadoProblema);
+				numDoc, tipoReclamo, idAreaSig, idProvincia, idDistrito, fechaInicial, fechaFinal, estadoProblema
+			);
+			
 			Collections.sort(listaPendienteses, new Comparator<ca_TableBeanBinding_ReclamosPendientes>() {
 				@Override
 				public int compare(ca_TableBeanBinding_ReclamosPendientes o1,
@@ -11774,6 +11737,7 @@ public class ControladorMAC {
 			parametros.put("descDistrito", servicioUsuario.getDescripcionDistrito(idProvincia, idDistrito));
 			parametros.put("estadoProblema", estadoProblema == null ? ""
 					: Parametro.getEstadoProblema(estadoProblema.toString()).getDescripcion());
+			
 			if (format.equals("xls")) {
 				parametros.put("flag_excel", true);
 			} else if (format.equals("pdf")) {
@@ -11795,6 +11759,7 @@ public class ControladorMAC {
 			HttpServletResponse response) {
 		TO_Respuesta respuesta = new TO_Respuesta();
 		String listaMeses = null;
+		
 		try {
 			long numReclamo = Util_Request.getLong(request, "numReclamo");
 			listaMeses = delegateReclamos.buscarRecibosFacturacionByReclamo(numReclamo);
@@ -11824,6 +11789,7 @@ public class ControladorMAC {
 			HttpServletResponse res) {
 		Long idCorrReclamo = Util_Request.getLong(req, "idCorrReclamo");
 		Boolean duplicado = Util_Request.getBoolean(req, "duplicado");
+		
 		try {
 			TbReclamo tbReclamo = delegateReclamos.buscarTbReclamo(idCorrReclamo);
 			if (tbReclamo != null) {
@@ -11885,8 +11851,9 @@ public class ControladorMAC {
 			respuesta.setId(TO_Respuesta.EXITO);
 			respuesta.setMensaje("SE ENCONTRÓ DATOS DEL DOCUMENTO INGRESADO");
 			JsonConfig x = new JsonConfig();
-			JSON_Util.registrarValorPorDefecto(x, Long.class, null); // los valores null no pasen como
-																		// cero
+			JSON_Util.registrarValorPorDefecto(x, Long.class, null);
+			// los valores null no pasen como cero
+			
 			respuesta.setData(JSONSerializer.toJSON(ddn, x).toString());
 		} catch (ExceptionComercial ec) {
 			respuesta.setId(TO_Respuesta.FRACASO);
@@ -11982,6 +11949,7 @@ public class ControladorMAC {
 	@RequestMapping(value = "guardarNotificador.htm")
 	public @ResponseBody String registrarNotificador(ModelMap modelo, HttpServletRequest req) {
 		TO_Respuesta respuesta = new TO_Respuesta();
+		
 		try {
 			String dni = Util_Request.getString(req, "dni");
 			String nombre = Util_Request.getString(req, "nombre");
@@ -11989,6 +11957,7 @@ public class ControladorMAC {
 			Integer idDistrito = Util_Request.getInt(req, "idDistrito");
 			Boolean habilitado = Util_Request.getBoolean(req, "habilitado");
 			Boolean isUpdate = Util_Request.getBoolean(req, "isUpdate");
+			
 			if (Boolean.FALSE.equals(isUpdate)) {
 				TbNotificador notificador = delegateMAC.buscarNotificador(Parametro.IdTipoDocumentoT_DNI.getVal(), dni);
 				if (notificador != null) {
@@ -12055,12 +12024,14 @@ public class ControladorMAC {
 		Integer idProvincia = Util_Request.getInt(request, "idProvincia");
 		List<TbNotificador> listaTbNotificador = null;
 		List<TO_ObjetoTipo> listaTbNotificadorTO = null;
+		
 		try {
 			listaTbNotificador = delegateMAC.getListaTbNotificadorPorProvincia(idProvincia);
 			listaTbNotificadorTO = Utiles_Convert_Entidad_TO.convierteTbNotificadorATO(listaTbNotificador);
 		} catch (Exception ex) {
 			verlog.error(ex.toString(), ex);
 		}
+		
 		return JSONSerializer.toJSON(listaTbNotificadorTO).toString();
 	}
 
@@ -12093,6 +12064,7 @@ public class ControladorMAC {
 	@RequestMapping(value = "imprimirCedulaNotificacion.htm")
 	public @ResponseBody String imprimirCedulaNotificacion(ModelMap modelo, HttpServletRequest req,
 			HttpServletResponse res) {
+		
 		try {
 			Integer idTipoDocumentoNotificarT = Util_Request.getInt(req, "idTipoDocumentoNotificarT");
 			Long idCorrDocumentoNotificarT = Util_Request.getLong(req, "idCorrDocumentoNotificarT");
@@ -12107,12 +12079,14 @@ public class ControladorMAC {
 		} catch (Exception ex) {
 			verlog.warn(ex.toString(), ex);
 		}
+		
 		return "#";
 	}
 
 	@RequestMapping(value = "cargarDetalleNotaCobranza_x_idCorrNcob.htm")
 	public @ResponseBody String cargarDetalleNotaCobranza_x_idCorrNcob(ModelMap modelo, HttpServletRequest request) {
 		TO_Respuesta rpta = new TO_Respuesta();
+		
 		try {
 			Long idCorrNcob = Util_Request.getLong(request, "idCorrNcob");
 			JSONArray data = new JSONArray();
@@ -12136,6 +12110,7 @@ public class ControladorMAC {
 			jo.put("imponible", false);
 			jo.put("detalle", true);
 			data.add(jo);
+			
 			JSONObject jo1 = new JSONObject();
 			jo1.put("id_cargo", "");
 			jo1.put("cargo", "SUB-TOTAL");
@@ -12143,6 +12118,7 @@ public class ControladorMAC {
 			jo1.put("imponible", false);
 			jo1.put("detalle", false);
 			data.add(jo1);
+			
 			JSONObject jo2 = new JSONObject();
 			jo2.put("id_cargo", "");
 			jo2.put("cargo", "REDONDEO");
@@ -12150,6 +12126,7 @@ public class ControladorMAC {
 			jo2.put("imponible", false);
 			jo2.put("detalle", false);
 			data.add(jo2);
+			
 			JSONObject jo3 = new JSONObject();
 			jo3.put("id_cargo", "");
 			jo3.put("cargo", "TOTAL");
@@ -12167,6 +12144,7 @@ public class ControladorMAC {
 			rpta.setId(TO_Respuesta.ERROR_EXCEPCION);
 			rpta.setMensaje("EXCEPTION:" + e.toString());
 		}
+		
 		return JSONSerializer.toJSON(rpta).toString();
 	}
 
@@ -12231,6 +12209,7 @@ public class ControladorMAC {
 
 	public String atenderProblemaWS(ModelMap modelo, HttpServletRequest request) {
 		TO_Respuesta respuesta = new TO_Respuesta();
+		
 		try {
 			long numProblema = Util_Request.getLong(request, "numProblema");
 			String fechaTareaRealizada = Util_Request.getString(request, "fechaTareaRealizada");
@@ -12269,6 +12248,7 @@ public class ControladorMAC {
 	@RequestMapping(value = "buscarPozosHabilitadosEnProvDist.htm")
 	public @ResponseBody String buscarPozosHabilitadosEnProvDist(ModelMap modelo, HttpServletRequest request) {
 		TO_Respuesta respuesta = new TO_Respuesta();
+		
 		try {
 			Integer idProvincia = Util_Request.getInt(request, "id_provincia");
 			String provincia = Util_Request.getString(request, "provincia");
@@ -12303,7 +12283,6 @@ public class ControladorMAC {
 		try {
 			Integer idTipoDocumentoNotificarT = Util_Request.getInt(req, "idTipoDocumentoNotificarT");
 			Long idCorrDocumentoNotificarT = Util_Request.getLong(req, "idCorrDocumentoNotificarT");
-			// Boolean duplicado = Util_Request.getBoolean(req, "duplicado");
 			Map parametros = new HashMap();
 			parametros.put("p_id_tipo_documento_notificar_t", idTipoDocumentoNotificarT);
 			parametros.put("p_id_corr_documento_notificar_t", idCorrDocumentoNotificarT);
@@ -12353,10 +12332,12 @@ public class ControladorMAC {
 			respuesta.setMensaje((tableBeanBinding_Reclamo == null) ? "NO SE ENCONTRÓ RECLAMO Nro " + numReclamo
 					: "SE ENCONTRÓ RECLAMO Nro " + tableBeanBinding_Reclamo.getNum_reclamo());
 			JsonConfig x = new JsonConfig();
-			JSON_Util.registrarValorPorDefecto(x, Long.class, null); // los valores null no pasen como
-																		// cero
-			JSON_Util.registrarValorPorDefecto(x, Integer.class, null); // los valores null no pasen como
-																		// cero
+			JSON_Util.registrarValorPorDefecto(x, Long.class, null);
+			// los valores null no pasen como cero
+			
+			JSON_Util.registrarValorPorDefecto(x, Integer.class, null);
+			// los valores null no pasen como cero
+			
 			respuesta.setData(JSONSerializer.toJSON(tableBeanBinding_Reclamo, x).toString());
 		} catch (ExceptionReclamos ec) {
 			respuesta.setId(TO_Respuesta.FRACASO);
@@ -12403,10 +12384,11 @@ public class ControladorMAC {
 			respuesta.setId(TO_Respuesta.EXITO);
 			respuesta.setMensaje("SE ENCONTRÓ RECLAMO Nro " + tableBeanBinding_Reclamo.getNum_reclamo());
 			JsonConfig x = new JsonConfig();
-			JSON_Util.registrarValorPorDefecto(x, Long.class, null); // los valores null no pasen como
-																		// cero
-			JSON_Util.registrarValorPorDefecto(x, Integer.class, null); // los valores null no pasen como
-																		// cero
+			JSON_Util.registrarValorPorDefecto(x, Long.class, null);
+			// los valores null no pasen como cero
+			JSON_Util.registrarValorPorDefecto(x, Integer.class, null);
+			// los valores null no pasen como cero
+			
 			respuesta.setData(JSONSerializer.toJSON(tableBeanBinding_Reclamo, x).toString());
 		} catch (ExceptionComercial ec) {
 			respuesta.setId(TO_Respuesta.FRACASO);
@@ -12416,8 +12398,8 @@ public class ControladorMAC {
 			respuesta.setId(TO_Respuesta.ERROR_EXCEPCION);
 			respuesta.setMensaje(ex.toString());
 			verlog.warn("Exception buscarReclamo.htm --------- " + ex.getMessage(), ex);
-
 		}
+		
 		return JSONSerializer.toJSON(respuesta).toString();
 	}
 
@@ -12426,6 +12408,7 @@ public class ControladorMAC {
 			@RequestParam(required = true, defaultValue = "") Long numReclamo,
 			@RequestParam(required = true, defaultValue = "") Integer diasTrancurridosDesdeUltimaNotificacionResolucion) {
 		TO_Respuesta respuesta = new TO_Respuesta();
+		
 		try {
 			delegateReclamos.revertirFinalizacionProcesoReclamo(numReclamo);
 			respuesta.setId(TO_Respuesta.EXITO);
@@ -12438,8 +12421,8 @@ public class ControladorMAC {
 			respuesta.setId(TO_Respuesta.ERROR_EXCEPCION);
 			respuesta.setMensaje(ex.toString());
 			verlog.warn(ex.toString(), ex);
-
 		}
+		
 		return JSONSerializer.toJSON(respuesta).toString();
 	}
 
@@ -12536,11 +12519,11 @@ public class ControladorMAC {
 		TbDistrito tbDistrito;
 		Fecha fecha_temp;
 		String fecha;
+		
 		try {
 			fecha = Util_Request.getString(request, "inicio");
 			fecha_temp = new Fecha(fecha);
 			Date inicio = fecha_temp.getDate();
-
 			fecha = Util_Request.getString(request, "fin");
 			fecha_temp = new Fecha(fecha);
 			Date fin = fecha_temp.getDate();
@@ -12578,6 +12561,7 @@ public class ControladorMAC {
 		List<TbSeguimientoIncidencia> listaSeguimientoIncidencias;
 		List<TO_SeguimientoIncidencia> listaSeguimientoIncidencia = new ArrayList<TO_SeguimientoIncidencia>();
 		TO_SeguimientoIncidencia tO_SeguimientoIncidencia;
+		
 		try {
 			long numIncidencia = Util_Request.getLong(request, "numIncidencia");
 			listaSeguimientoIncidencias = delegateIncidencias.getAccionesPorIncidencia(numIncidencia);
@@ -12590,6 +12574,7 @@ public class ControladorMAC {
 						Fecha.cambiarFormatoInmediato(tbSeguimientoIncidencia.getFechaTareaRealizada(), "dd/MM/yyyy"));
 				listaSeguimientoIncidencia.add(tO_SeguimientoIncidencia);
 			}
+			
 			respuesta.setData(JSONSerializer.toJSON(listaSeguimientoIncidencia).toString());
 			respuesta.setMensaje("ACCIONES ENCONTRADAS");
 			respuesta.setId(TO_Respuesta.EXITO);
@@ -14316,55 +14301,7 @@ public class ControladorMAC {
 				tbSuministro == null ? solicitante.getId_provincia_procesal() : tbSuministro.getIdProvincia());
 		pojoReclamo.setIdDistritoSuministro(
 				tbSuministro == null ? solicitante.getId_distrito_procesal() : tbSuministro.getIdDistrito());
-		/*
-		 * CUANDO EL RECLAMO VENGA DE PROBLEMA (AHORA NO DISPONIBLE) Long
-		 * idCorrProblemaOriginal = Util_Request.getLong(request,
-		 * "idCorrProblemaOriginal");
-		 * pojoReclamo.setIdCorrProblema(idCorrProblemaOriginal); String
-		 * breveDescripcionReclamo = ""; if(idCorrProblemaOriginal != null)
-		 * breveDescripcionReclamo = "NO HAY RECIBOS INCLUIDOS EN EL RECLAMO";
-		 * 
-		 * for (int i = 0; i < recibosSeleccionados.size(); i++) {
-		 * 
-		 * JSONObject miReciboJSON = recibosSeleccionados.getJSONObject(i); if (i <
-		 * recibosSeleccionados.size() - 1) if
-		 * (Parametro.IdTipoDocumentoPago_RF.compare(miReciboJSON.getString(
-		 * "reciboPreferencia"))) breveDescripcionReclamo = breveDescripcionReclamo +
-		 * "Recibo: " + miReciboJSON.getString("reciboFact") + " del Periodo " +
-		 * miReciboJSON.getString("periodoFact").replace("-", "/") + " con Monto: " +
-		 * miReciboJSON.getString("montoTotal") + " y Volumen Facturado: " +
-		 * miReciboJSON.getString("volumenFacturado") + " m3; "; else
-		 * breveDescripcionReclamo = breveDescripcionReclamo + "Nota: " +
-		 * miReciboJSON.getString("reciboNota") + " del Periodo " +
-		 * miReciboJSON.getString("periodoFact").replace("-", "/") + " con Monto: " +
-		 * miReciboJSON.getString("montoTotal") + " y Volumen Facturado: " +
-		 * miReciboJSON.getString("volumenFacturado") + " m3; "; else if
-		 * (Parametro.IdTipoDocumentoPago_RF.compare(miReciboJSON.getString(
-		 * "reciboPreferencia"))) breveDescripcionReclamo = breveDescripcionReclamo +
-		 * "Recibo: " + miReciboJSON.getString("reciboFact") + " del Periodo " +
-		 * miReciboJSON.getString("periodoFact").replace("-", "/") + " con Monto: " +
-		 * miReciboJSON.getString("montoTotal") + " y Volumen Facturado: " +
-		 * miReciboJSON.getString("volumenFacturado") + " m3"; else
-		 * breveDescripcionReclamo = breveDescripcionReclamo + "Recibo: " +
-		 * miReciboJSON.getString("reciboNota") + " del Periodo " +
-		 * miReciboJSON.getString("periodoFact").replace("-", "/") + " con Monto: " +
-		 * miReciboJSON.getString("montoTotal") + " y Volumen Facturado: " +
-		 * miReciboJSON.getString("volumenFacturado") + " m3";
-		 * 
-		 * TO_ReciboFacturacion torf = new TO_ReciboFacturacion(); if
-		 * (Parametro.IdTipoDocumentoPago_RF.compare(miReciboJSON.getString(
-		 * "reciboPreferencia")))
-		 * torf.setIdCorrRecFac(Long.parseLong(miReciboJSON.getString("id"))); else
-		 * torf.setIdCorrNota(Long.parseLong(miReciboJSON.getString("id")));
-		 * 
-		 * torf.setMontoTotal(new BigDecimal(miReciboJSON.getString("montoTotal")));
-		 * torf.setAnioFacturacion(Integer.parseInt(miReciboJSON.getString("periodoFact"
-		 * ).split("-")[0]) );
-		 * torf.setMesFacturacion(Integer.parseInt(miReciboJSON.getString("periodoFact")
-		 * .split("-")[1])) ;
-		 * torf.setIdEstadoReciboT(miReciboJSON.getString("idEstadoReciboT"));
-		 * listaRecibosFacturacionReclamo.add(torf); }
-		 */
+		
 		for (TbSolicitudServicioReclamoRecibos tbSolicitudServicioReclamoRecibos : listaTbSolicitudServicioReclamoRecibos) {
 			TO_ReciboFacturacion torf = new TO_ReciboFacturacion();
 			torf.setIdCorrRecFac(tbSolicitudServicioReclamoRecibos.getIdCorrRecibo());
@@ -14439,6 +14376,7 @@ public class ControladorMAC {
 		orr.setTbReclamoInspeccionPersona(tbReclamoInspeccionPersona);
 		orr.setTbReclamoInspeccionInterna(tbReclamoInspeccionInterna);
 		TbReclamo tbReclamo = delegateReclamos.registrarReclamo(orr);
+		
 		return tbReclamo;
 	}
 
@@ -14543,14 +14481,13 @@ public class ControladorMAC {
 					.setTbSolicitudServicioFactibilidad(datosSolicitud.getTbSolicitudServicioFactibilidad());
 			objetoRegistrarSolicitudServicio.setTbSolicitudServicioFactibilidadDocumentosAdjuntosCollection(
 					datosSolicitud.getTbSolicitudServicioFactibilidadDocumentosAdjuntosCollection());
-			// objetoRegistrarSolicitudServicio.setTbSolicitudServicioFactibilidadRecibosCollection(datosSolicitud.getTbSolicitudServicioFactibilidadRecibosCollection());
+			
 			delegateMAC.registrarSolicitudServicioFactibilidad(objetoRegistrarSolicitudServicio);
 			respuesta.setId(TO_Respuesta.EXITO);
 			respuesta.setData("" + datosSolicitud.getTbSolicitudServicioFactibilidad().getTokenConfirmacion() + ","
 					+ servicioParametros.getParametro("MAX_MINUTOS_CONFIRMAR_SOLICITUD_CONVENIO"));
 			respuesta.setMensaje("SE HA REGISTRADO SATISFACTORIAMENTE LA SOLICITUD DE CONVENIO  Nro"
 					+ tbSolicitudServicio.getNumSolicitud());
-			// }
 		} catch (ExceptionAdministrarSolicitudes e) {
 			respuesta.setId(TO_Respuesta.FRACASO);
 			respuesta.setMensaje("" + e.toString());
@@ -14595,6 +14532,7 @@ public class ControladorMAC {
 		String conectosDesServicio = (Parametro.IdTipoServicioT_AGUA_Y_DESAGUE.getVal().equals(idTipoServicioT)) ? " Y "
 				: "";
 		String desServicio = desServicioAgua + conectosDesServicio + desServicioDesague;
+		
 		if (idTipoSolicitudFactibilidadT.equals(Parametro.IdTipoSolicitudFactibilidad_NUEVA_CONEXION.getVal())) {
 			solicitud = "NUEVA CONEXIÓN";
 			tbSuministro.setIdProvincia(datosComplementariosSolicitanteRepresentante.getProv());
@@ -14613,6 +14551,7 @@ public class ControladorMAC {
 			tbPredioDireccion.setTbZona(tbZona);
 			tbPredio.setTbPredioDireccion(tbPredioDireccion);
 			tbSuministro.setTbPredio(tbPredio);
+			
 			if (Parametro.IdTipoSolicitanteFactibilidad_REPRESENTANTE.getVal().equals(idTipoSolicitanteFactibilidadT)) {
 				TbClientePK tbClientePK = new TbClientePK();
 				tbClientePK.setIdTipoDocumentoT(Parametro.IdTipoDocumentoT_RUC.getVal());
@@ -14635,18 +14574,17 @@ public class ControladorMAC {
 						listaTitular);
 				tbSuministro.setTbSuministroTitularCollection(tbSuministroTitularCollection);
 			}
-
 		}
+		
 		if (idTipoSolicitudFactibilidadT
 				.equals(Parametro.IdTipoSolicitudFactibilidad_SERVICIO_ADICIONAL_SUMINISTRO.getVal())) {
 			solicitud = "SUMINISTRO " + tbSuministro.getNumInscripcion() + " CONEXIÓN FALTANTE";
 		}
+		
 		DatosSolicitudRecepcion datosSolicitudRecepcion = new DatosSolicitudRecepcion();
 		String observacionSolicitudFactibilidad = "SE SOLICITA FACTIBILIDAD PARA " + solicitud + desServicio;
 		String observacionAdicional = Constantes.OBSERVACION_SOLICITUD_FACTIBILIDAD;
 		String observacion = observacionSolicitudFactibilidad + ". " + observacionAdicional;
-		// if(true) throw new Exception("PK_SISGECO");
-		// DATOS PARA LLENAR TbSolicitudServicio
 		datosSolicitudRecepcion.setIdProvincia(tbSuministro.getIdProvincia());
 		datosSolicitudRecepcion.setIdDistrito(tbSuministro.getIdDistrito());
 		datosSolicitudRecepcion.setIdTipoSolicitanteT(idTipoSolicitanteFactibilidadT);
@@ -14663,8 +14601,7 @@ public class ControladorMAC {
 		datosSolicitudRecepcion.setNumPredio(null);
 		datosSolicitudRecepcion.setIdTipoServicioT(datosSolicitudFactibilidad.getIdTipoServicioT());
 		datosSolicitudRecepcion.setIdUsuarioRecepcion(servicioUsuario.getIdUsuarioLogueadoTipoPlataforma());
-		datosSolicitudRecepcion.setFechaVencimiento(fechaAhora); // PAra setear directo
-																	// ObjetoRegistrarSolicitudServicio
+		datosSolicitudRecepcion.setFechaVencimiento(fechaAhora);
 
 		// DATOS COMPLEMENTARIOS
 		TbPredio tbPredio = tbSuministro.getTbPredio();
@@ -14720,7 +14657,6 @@ public class ControladorMAC {
 			datosComplementariosSolicitante.setNumVia(tbPredioDireccion.getTbVia().getNumVia());
 			datosComplementariosSolicitante.setNumZona(tbPredioDireccion.getTbZona().getNumZona());
 			datosComplementariosSolicitante.setRef(tbPredioDireccion.getReferencia());
-
 			datosComplementariosRepresentante = datosComplementariosSolicitanteRepresentante;
 			datosComplementariosRepresentante.setTipoComp(Parametro.IdTipoComplementoSolicitudT_REPRESENTANTE.getVal());
 			datosSolicitudRecepcion.setDatosComplementariosSolicitante(datosComplementariosSolicitante);
@@ -17290,21 +17226,16 @@ public class ControladorMAC {
 	// REMOTO REGISTRO RECLAMO EN OV
 	public String registrarReclamoDeOficinaVirtual(HttpServletRequest request) {
 		TO_Respuesta respuesta = new TO_Respuesta();
+		
 		try {
 			// RECIBIMOS LOD DATOS COMO EN registrarSolicitudReclamo
 			Integer idTipoPlataformaT = Util_Request.getInt(request, "idTipoPlataformaT");
 			String idTipoSolicitanteReclamoT = Util_Request.getString(request, "idTipoSolicitanteReclamoT");
 
-			JSONObject jsonDatoSolicitanteReclamo = JSONObject
-					.fromObject(request.getParameter("datoSolicitanteReclamo"));
-			System.out.println("jsonDatoSolicitanteReclamo: " + jsonDatoSolicitanteReclamo);
+			JSONObject jsonDatoSolicitanteReclamo = JSONObject.fromObject(request.getParameter("datoSolicitanteReclamo"));
 			JSONObject jsonDatosRegistroReclamo = JSONObject.fromObject(request.getParameter("datosRegistroReclamo"));
-			System.out.println("jsonDatosRegistroReclamo: " + jsonDatosRegistroReclamo);
 			JSONArray jsonRecibos = JSONArray.fromObject(request.getParameter("recibos"));
-			System.out.println("jsonRecibos: " + jsonRecibos);
-			JSONArray jsonListaDocumentosAdjuntos = JSONArray
-					.fromObject(request.getParameter("listaDocumentosAdjuntos"));
-			System.out.println("jsonListaDocumentosAdjuntos: " + jsonListaDocumentosAdjuntos);
+			JSONArray jsonListaDocumentosAdjuntos = JSONArray.fromObject(request.getParameter("listaDocumentosAdjuntos"));
 
 			for (int i = 0; i < jsonListaDocumentosAdjuntos.size(); i++) {
 				JSONObject documento = jsonRecibos.getJSONObject(i);
@@ -17313,6 +17244,7 @@ public class ControladorMAC {
 			}
 
 			JSONArray recibosSele = new JSONArray();
+			
 			for (int i = 0; i < jsonRecibos.size(); i++) {
 				JSONObject documento = jsonRecibos.getJSONObject(i);
 				Long idCorrRecibo = documento.getLong("idCorrRecibo");
@@ -17446,6 +17378,7 @@ public class ControladorMAC {
 			respuesta.setMensaje("EXCEPCI&Oacute;N: " + e.toString());
 			verlog.warn(e.toString(), e);
 		}
+		
 		return JSONSerializer.toJSON(respuesta).toString();
 	}
 

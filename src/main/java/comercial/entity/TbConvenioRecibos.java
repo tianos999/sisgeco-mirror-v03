@@ -40,7 +40,9 @@ import jakarta.xml.bind.annotation.XmlTransient;
     @NamedQuery(name = "TbConvenioRecibos.findByMontoPendienteActual",
         query = "SELECT t FROM TbConvenioRecibos t WHERE t.montoPendienteActual = :montoPendienteActual")})
 public class TbConvenioRecibos implements Serializable, Comparable<TbConvenioRecibos> {
+	
   private static final long serialVersionUID = 1L;
+  
   @Id
   @Basic(optional = false)
   @Column(name = "id_corr_convenio_documentos")
@@ -218,9 +220,14 @@ public class TbConvenioRecibos implements Serializable, Comparable<TbConvenioRec
 
   @Override
   public String toString() {
-    return "TbConvenioRecibos{" + "idCorrConvenioDocumentos=" + idCorrConvenioDocumentos
-        + ", flagPendiente=" + flagPendiente + ", montoPendienteOriginal=" + montoPendienteOriginal
-        + ", idCorrTicket=" + idCorrTicket + ", montoPendienteActual=" + montoPendienteActual + '}';
+	return String.format(
+		"TbConvenioRecibos{idCorrConvenioDocumentos=%s, flagPendiente=%s, montoPendienteOriginal=%s, idCorrTicket=%s, montoPendienteActual=%s}", 
+		idCorrConvenioDocumentos, 
+		flagPendiente, 
+		montoPendienteOriginal,
+		idCorrTicket,
+		montoPendienteActual
+	);
   }
 
   @Override
