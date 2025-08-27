@@ -2,7 +2,7 @@ package to;
 
 /**
  *
- * @author EPS GRAU
+ * @author EPS SEDACUSCO
  */
 public class To_UsuarioPotencialCorteReapertura {
 

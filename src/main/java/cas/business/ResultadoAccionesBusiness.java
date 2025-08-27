@@ -822,7 +822,7 @@ public class ResultadoAccionesBusiness implements ResultadoAccionesBusinessLocal
               }
               tbConexionAgua.setIdSituacionConaguaT(Parametro.IdSituacionConexion_CORTADA.getVal());
               esCorte = Boolean.TRUE;
-              //SEGUN MEMORANDUM No 033-2019-EPS GRAU SA -310
+              //SEGUN MEMORANDUM No 033-2019-EPS SEDACUSCO SA -310
               tbConexionDesague = obtenerTbConexionDesaguePorInscripcion(s,
                   tbSuministro.getNumInscripcion());
               if (tbConexionDesague != null && tbConexionDesague.getIdSituacionCodesaT()
@@ -887,7 +887,7 @@ public class ResultadoAccionesBusiness implements ResultadoAccionesBusinessLocal
                   tbSuministro.getNumInscripcion());
               tbConexionAgua.setIdSituacionConaguaT(Parametro.IdSituacionConexion_CORTADA.getVal());
               esCorte = Boolean.TRUE;
-              //SEGUN MEMORANDUM No 033-2019-EPS GRAU SA -310
+              //SEGUN MEMORANDUM No 033-2019-EPS SEDACUSCO SA -310
               tbConexionDesague = obtenerTbConexionDesaguePorInscripcion(s,
                   tbSuministro.getNumInscripcion());
               if (tbConexionDesague != null && tbConexionDesague.getIdSituacionCodesaT()
@@ -944,7 +944,7 @@ public class ResultadoAccionesBusiness implements ResultadoAccionesBusinessLocal
               esCorte = Boolean.TRUE;
               tieneSolicitudReaperturaAguaPosteriorCorte = Boolean.FALSE;
               esCorteAPeticion = Boolean.TRUE;
-              //SEGUN MEMORANDUM No 033-2019-EPS GRAU SA -310
+              //SEGUN MEMORANDUM No 033-2019-EPS SEDACUSCO SA -310
               tbConexionDesague = obtenerTbConexionDesaguePorInscripcion(s,
                   tbSuministro.getNumInscripcion());
               if (tbConexionDesague != null && tbConexionDesague.getIdSituacionCodesaT()
@@ -1286,7 +1286,7 @@ public class ResultadoAccionesBusiness implements ResultadoAccionesBusinessLocal
                   tbSuministro.getNumInscripcion());
               tbConexionAgua.setIdSituacionConaguaT(Parametro.IdSituacionConexion_CORTADA.getVal());
               esCorte = Boolean.TRUE;
-              //SEGUN MEMORANDUM No 033-2019-EPS GRAU SA -310
+              //SEGUN MEMORANDUM No 033-2019-EPS SEDACUSCO SA -310
               tbConexionDesague = obtenerTbConexionDesaguePorInscripcion(s,
                   tbSuministro.getNumInscripcion());
               if (tbConexionDesague != null && tbConexionDesague.getIdSituacionCodesaT()

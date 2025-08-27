@@ -4908,7 +4908,7 @@ public class AdministrarReciboBusiness implements AdministrarReciboBusinessLocal
         mensajeMail +=
             "El monto indicado como \"Monto Máximo\" será verificado antes de realizar el débito automatico, en caso la deuda total sea superior al monto máximo indicado, no se realizará el débito automático.<br><br>";
         mensajeMail +=
-            "<strong style='font-family:Candara;font-size:13px;'>Por favor, no respondas a este correo electrónico.</strong> Esta comunicación ha sido enviada por EPS GRAU S.A. El contenido de este email es confidencial, si lo ha recibido por error ignórelo.<br></p>";
+            "<strong style='font-family:Candara;font-size:13px;'>Por favor, no respondas a este correo electrónico.</strong> Esta comunicación ha sido enviada por EPS SEDACUSCO S.A. El contenido de este email es confidencial, si lo ha recibido por error ignórelo.<br></p>";
         mensajeMail +=
             "<img style='max-width: 100%' src='https://www.epsgrau.pe/webpage/controlador/archivos/20519.png'/>";
         mensajeMail += findiv;// fin de container

@@ -1623,7 +1623,7 @@ o su representante]]></text>
 				<textElement textAlignment="Center">
 					<font size="8"/>
 				</textElement>
-				<text><![CDATA[SELLO DE RECEPCIÓN DE EPS GRAU]]></text>
+				<text><![CDATA[SELLO DE RECEPCIÓN DE EPS SEDACUSCO]]></text>
 			</staticText>
 			<line>
 				<reportElement x="391" y="139" width="126" height="1" uuid="571222e0-5bfc-4a98-ba28-bcbf789a0f9b"/>

@@ -1,7 +1,7 @@
 <%-- 
     Document   : gis_registro_purga
     Created on : 22/08/2024, 04:48:30 PM
-    Author     : EPS GRAU
+    Author     : EPS SEDACUSCO
 --%>
 <%@page contentType="text/html" pageEncoding="UTF-8"%>
 <%@taglib uri="http://java.sun.com/jsp/jstl/core" prefix="c"%>

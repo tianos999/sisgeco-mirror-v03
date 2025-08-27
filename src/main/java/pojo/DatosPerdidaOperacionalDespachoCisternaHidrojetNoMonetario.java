@@ -4,7 +4,7 @@ import java.util.Date;
 
 /**
  *
- * @author EPS GRAU
+ * @author EPS SEDACUSCO
  */
 public class DatosPerdidaOperacionalDespachoCisternaHidrojetNoMonetario {
 

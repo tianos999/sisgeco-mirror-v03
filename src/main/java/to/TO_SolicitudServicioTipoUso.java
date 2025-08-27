@@ -4,7 +4,7 @@ import java.util.List;
 import comercial.entity.TbSolicitudServicioTipoUso;
 /**
  *
- * @author EPS GRAU - OFIN
+ * @author EPS SEDACUSCO - OFIN
  */
 public class TO_SolicitudServicioTipoUso {
 	

@@ -665,7 +665,7 @@ public class ControladorCobranza {
                     visualizarReporteWebPorTipoDoc("pdf",parametros, "Rep_Cob_ReciboFacturacionByTipoPago", req, res, "RECIBOS DE FACTURACION POR TIPO DE PAGO");//num_insc
                     break;
                 case 2:
-                    visualizarReporteWebPorTipoDoc("pdf",parametros, "Rep_Cob_facturacionCargoEpsgrau", req, res, "RECIBOS DE FACTURACION A CARGO DE LA EPS GRAU");//num_insc
+                    visualizarReporteWebPorTipoDoc("pdf",parametros, "Rep_Cob_facturacionCargoEpsgrau", req, res, "RECIBOS DE FACTURACION A CARGO DE LA EPS SEDACUSCO");//num_insc
                     break;
                 case 3:
                     Boolean flag_seis_meses = (Boolean) parametros.get("flag_seis_meses");

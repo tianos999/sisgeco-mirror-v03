@@ -5,7 +5,7 @@ import java.util.List;
 
 /**
  *
- * @author EPS GRAU
+ * @author EPS SEDACUSCO
  */
 public class TO_HistoricoInspeccionesUnd implements Serializable {
 

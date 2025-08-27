@@ -372,7 +372,7 @@
                                     </td>
                                     <td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
                                     <td class="campoFirma">
-                                        ________________________________________ SELLO DE RECEPCI&Oacute;N DE EPS GRAU <br/>&nbsp;
+                                        ________________________________________ SELLO DE RECEPCI&Oacute;N DE EPS SEDACUSCO <br/>&nbsp;
                                     </td>
                                 </tr>                                
                             </tbody>

@@ -17,7 +17,7 @@ import jakarta.xml.bind.annotation.XmlRootElement;
 
 /**
  *
- * @author EPS GRAU
+ * @author EPS SEDACUSCO
  */
 @Entity
 @Table(name = "gis.tb_perdida_operacional_despacho_cisternas_hidrojets_no_monetarias")

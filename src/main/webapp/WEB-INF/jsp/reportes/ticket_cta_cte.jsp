@@ -8,7 +8,7 @@
 <jsp:useBean id="now"  scope="page" class="java.util.Date"/>
 <pre>
         CUENTA CORRIENTE CLIENTE
-             EPS GRAU  S.A.
+             EPS SEDACUSCO  S.A.
             RUC: 20102762925
 <fmt:formatDate value="${now}" pattern="dd/MM/yyyy"></fmt:formatDate> <fmt:formatDate value="${now}" pattern="hh:mm:ss a"></fmt:formatDate>
 =======================================

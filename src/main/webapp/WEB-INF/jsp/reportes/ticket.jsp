@@ -24,7 +24,7 @@
 <html>
 <pre>
              TICKET DE PAGO
-             EPS GRAU  S.A.
+             EPS SEDACUSCO  S.A.
             RUC: 20102762925
 ${fn:replace(toTicket.toTicketCabecera.direccionZonal,"<br>","")}
           <fmt:formatDate value="${toTicket.toTicketCabecera.fechaTransaccion}" pattern="dd/MM/yyyy hh:mm:ss a"></fmt:formatDate>               

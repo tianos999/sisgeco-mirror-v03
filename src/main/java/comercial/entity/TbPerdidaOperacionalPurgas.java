@@ -18,7 +18,7 @@ import jakarta.xml.bind.annotation.XmlRootElement;
 
 /**
  *
- * @author EPS GRAU
+ * @author EPS SEDACUSCO
  */
 @Entity
 @Table(name = "gis.tb_perdida_operacional_purgas")

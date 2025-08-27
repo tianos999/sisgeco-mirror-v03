@@ -17,7 +17,7 @@ import jakarta.xml.bind.annotation.XmlRootElement;
 
 /**
  *
- * @author EPS GRAU
+ * @author EPS SEDACUSCO
  */
 @Entity
 @Table(name = "tb_reclamo_eliminacion_autorizada")

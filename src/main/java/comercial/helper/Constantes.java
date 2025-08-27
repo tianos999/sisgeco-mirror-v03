@@ -94,7 +94,7 @@ public class Constantes {
     //public static final String AN_MENSAJE_CUERPO_EMAIL_COPIA_DOC_ADJ = "Se le ha enviado la copia del acta de negociacion como archivo adjunto.";
     //===============================TIKCET DE PAGO
     public static final String TITULO_TICKET = "TICKET DE PAGO";
-    public static final String NOMBRE_EMPRESA = "EPS GRAU  S.A.";
+    public static final String NOMBRE_EMPRESA = "EPS SEDACUSCO  S.A.";
     public static final String RUC_EMPRESA = "RUC: 20102762925";
     public static final int NUM_COLUMNAS_PAPEL = 40;
     public static final String SANGRIA_REIBOS_CABECERA = "     ";

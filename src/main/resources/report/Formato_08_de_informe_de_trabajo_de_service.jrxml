@@ -767,7 +767,7 @@
 				<textElement textAlignment="Center" verticalAlignment="Top">
 					<font size="9"/>
 				</textElement>
-				<text><![CDATA[V°B° Inspector EPS GRAU]]></text>
+				<text><![CDATA[V°B° Inspector EPS SEDACUSCO]]></text>
 			</staticText>
 			<staticText>
 				<reportElement positionType="Float" x="182" y="311" width="162" height="19"/>

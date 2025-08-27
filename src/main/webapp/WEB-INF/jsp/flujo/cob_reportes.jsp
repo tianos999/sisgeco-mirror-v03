@@ -227,7 +227,7 @@
             {
                 id: "2",
                 num: "2",
-                invdate: "Facturaci&oacute;n a cargo de la EPS GRAU",
+                invdate: "Facturaci&oacute;n a cargo de la EPS SEDACUSCO",
                 name: "<input  type=radio id=b2REP_COB name=bREP_COB value='2' onclick='habilitar_COB()'/>"
             },
             </security:authorize>

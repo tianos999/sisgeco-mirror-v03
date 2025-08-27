@@ -7,7 +7,7 @@
 	<parameter name="fecha_inicio" class="java.util.Date"/>
 	<parameter name="fecha_fin" class="java.util.Date"/>
 	<parameter name="SUBREPORT_DIR" class="java.lang.String" isForPrompting="false">
-		<defaultValueExpression><![CDATA["C:\\Users\\EPS GRAU\\Documents\\NetBeansProjects\\SisgecoGit\\src\\main\\resources\\report\\"]]></defaultValueExpression>
+		<defaultValueExpression><![CDATA["C:\\Users\\EPS SEDACUSCO\\Documents\\NetBeansProjects\\SisgecoGit\\src\\main\\resources\\report\\"]]></defaultValueExpression>
 	</parameter>
 	<parameter name="flag_excel" class="java.lang.Boolean"/>
 	<queryString>

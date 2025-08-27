@@ -177,7 +177,7 @@
 				<textElement textAlignment="Center" verticalAlignment="Middle">
 					<font size="12" isBold="true"/>
 				</textElement>
-				<textFieldExpression class="java.lang.String"><![CDATA["RECIBOS DE FACTURACIÓN A CARGO DE LA EPS GRAU"]]></textFieldExpression>
+				<textFieldExpression class="java.lang.String"><![CDATA["RECIBOS DE FACTURACIÓN A CARGO DE LA EPS SEDACUSCO"]]></textFieldExpression>
 			</textField>
 			<image>
 				<reportElement x="0" y="0" width="68" height="41"/>

@@ -11,7 +11,7 @@ public class Plantillas {
       Long numNegociacion) {
     return "&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Tengo a bien de dirigirme a usted, a fin de hacerle llegar mis saludos y as&iacute; mismo hacerle llegar el expediente presentado por el Usuario: "
         + usuario + ", Cliente Titular del Servicio, contra la Resoluci&oacute;n No "
-        + String.format("%08d", numResolucion) + "-" + anioResolucion + "-EPS GRAU SA-Z"
+        + String.format("%08d", numResolucion) + "-" + anioResolucion + "-EPS SEDACUSCO SA-Z"
         + inicialZonal + "-CC, que declara infundado el Reclamo presentado el " + fechaReclamo
         + " por " + descReclamo + "<br/><br/>"
         + "&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;De acuerdo al procedimiento de Reclamos aprobado con Resoluci&oacute;n del Consejo Directivo Nro 066-2006-SUNASS-CD, se realizá la Negociaci&oacute;n Nro "

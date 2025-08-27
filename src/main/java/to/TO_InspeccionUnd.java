@@ -4,7 +4,7 @@ import java.io.Serializable;
 
 /**
  *
- * @author EPS GRAU
+ * @author EPS SEDACUSCO
  */
 public class TO_InspeccionUnd implements Serializable {
 

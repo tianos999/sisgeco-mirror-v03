@@ -610,7 +610,7 @@ public class ReclamosBusiness implements ReclamosBusinessLocal {
 			toOficioRemisionParametros.setEsEncargadoPdteTrass(servicioParametros.getEsEncargadoPdteTrass());
 			toOficioRemisionParametros.setDireccionSunass(servicioParametros.getDireccionSunass());
 			toOficioRemisionParametros.setCabeceraOficio("OFICIO N&deg; &ensp;&ensp;&ensp;-"
-					+ new Fecha(fechaFinal.getTime()).getAnio() + "-EPS GRAU SA-JZ" + inicialZonal);
+					+ new Fecha(fechaFinal.getTime()).getAnio() + "-EPS SEDACUSCO SA-JZ" + inicialZonal);
 			// fecha final fecha actual
 			
 			toOficioRemisionParametros.setAsuntoOficio(
@@ -669,7 +669,7 @@ public class ReclamosBusiness implements ReclamosBusinessLocal {
 				tO_CartaUsuarioParametros.setNombreTitularSuministro(tbSuministro.getNombreTitularSuministro());
 				tO_CartaUsuarioParametros.setDireccionSuministro(tbSuministro.getDireccionPredio());
 				tO_CartaUsuarioParametros.setCabeceraCarta("CARTA N&deg; &ensp;&ensp;-"
-						+ new Fecha(fechaFinal.getTime()).getAnio() + "-EPS GRAU SA-JZ" + inicialZonal);
+						+ new Fecha(fechaFinal.getTime()).getAnio() + "-EPS SEDACUSCO SA-JZ" + inicialZonal);
 				tO_CartaUsuarioParametros.setAsuntoCarta(tbModelosCartasUsuario.getDescripcionAsunto());
 				asignarCuerpoCartaSegunAsunto(s, tbModelosCartasUsuario, tO_CartaUsuarioParametros, tbSuministro);
 			}
@@ -2752,7 +2752,7 @@ public class ReclamosBusiness implements ReclamosBusinessLocal {
 			tO_CartaUsuarioParametros = new TO_CartaUsuarioParametros();
 			tO_CartaUsuarioParametros.setIdCorrCartaUsuario(tbZonalCartas.getIdCorrZonalCartas());
 			tO_CartaUsuarioParametros.setCabeceraCarta("CARTA N&deg; &ensp;&ensp;" + tbZonalCartas.getCartaNumero()
-					+ "-" + tbZonalCartas.getCartaAnio() + "-EPS GRAU SA-JZ" + inicialZonal);
+					+ "-" + tbZonalCartas.getCartaAnio() + "-EPS SEDACUSCO SA-JZ" + inicialZonal);
 		} catch (Exception e) {
             if (tx != null) {
                 tx.rollback();

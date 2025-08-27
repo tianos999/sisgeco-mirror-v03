@@ -110,7 +110,7 @@
 				<textElement>
 					<font size="10" isBold="true" isUnderline="true"/>
 				</textElement>
-				<textFieldExpression class="java.lang.String"><![CDATA["OFICIO Nº "+$F{oficio_numero}+"-"+$F{oficio_anio}+"-EPS GRAU SA-JZ"
+				<textFieldExpression class="java.lang.String"><![CDATA["OFICIO Nº "+$F{oficio_numero}+"-"+$F{oficio_anio}+"-EPS SEDACUSCO SA-JZ"
 +($P{v_id_provincia}==1?"P":($P{v_id_provincia}==4?"C":($P{v_id_provincia}==5?"PAI":
 ($P{v_id_provincia}==6?"S":($P{v_id_provincia}==7?"T":"")))))]]></textFieldExpression>
 			</textField>

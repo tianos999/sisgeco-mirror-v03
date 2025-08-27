@@ -1,7 +1,7 @@
 <%-- 
     Document   : eco_cierrePeriodoEcoeficiencia
     Created on : 14/02/2024, 12:47:09 PM
-    Author     : EPS GRAU
+    Author     : EPS SEDACUSCO
 --%>
 
 

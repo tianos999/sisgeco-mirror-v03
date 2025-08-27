@@ -17,7 +17,7 @@
 	<parameter name="flag_excel" class="java.lang.Boolean"/>
 	<parameter name="desc_mes" class="java.lang.String"/>
 	<parameter name="SUBREPORT_DIR" class="java.lang.String" isForPrompting="false">
-		<defaultValueExpression><![CDATA["C:\\Users\\EPS GRAU - OFIN\\Documents\\NetBeansProjects\\SisgecoGit\\src\\main\\resources\\report\\"]]></defaultValueExpression>
+		<defaultValueExpression><![CDATA["C:\\Users\\EPS SEDACUSCO - OFIN\\Documents\\NetBeansProjects\\SisgecoGit\\src\\main\\resources\\report\\"]]></defaultValueExpression>
 	</parameter>
 	<queryString>
 		<![CDATA[select * from estadisticos.sp_consulta_estadistico_fraccionamiento_du($P{tipo_busqueda},$P{anio},$P{mes},$P{id_zonal},$P{id_localidad},$P{id_provincia},$P{id_distrito})]]>

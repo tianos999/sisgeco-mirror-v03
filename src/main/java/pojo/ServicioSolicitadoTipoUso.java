@@ -4,7 +4,7 @@ import java.io.Serializable;
 
 /**
  *
- * @author EPS GRAU - OFIN
+ * @author EPS SEDACUSCO - OFIN
  */
 public class ServicioSolicitadoTipoUso implements Serializable {
 	

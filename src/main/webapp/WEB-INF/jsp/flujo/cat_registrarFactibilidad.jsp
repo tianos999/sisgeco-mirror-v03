@@ -1145,7 +1145,7 @@
                         <input type="hidden" id="hddURLD" name="hddURLD" align="left" />
                     </div>
                 </div>
-                        <br><input type="checkbox" id="chkFactibilidadGis_RF_Cat" name="chkFactibilidadGis_RF_Cat" class="tdMid" /><label for="chkFactibilidadGis_RF_Cat" class="tdMid lblBold">ESTA FACTIBILIDAD SE HA INGRESADO USANDO DATOS DE GIS EPS GRAU</label>
+                        <br><input type="checkbox" id="chkFactibilidadGis_RF_Cat" name="chkFactibilidadGis_RF_Cat" class="tdMid" /><label for="chkFactibilidadGis_RF_Cat" class="tdMid lblBold">ESTA FACTIBILIDAD SE HA INGRESADO USANDO DATOS DE GIS EPS SEDACUSCO</label>
                 <div><p></p>
                     <input type="hidden" id="hhdNumFactRS_Cat" name="hhdNumFactRS_Cat" />
                     <input type="hidden" id="hhdNumSolicitudRS_Cat" name="hhdNumSolicitudRS_Cat" />

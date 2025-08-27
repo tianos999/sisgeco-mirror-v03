@@ -15,7 +15,7 @@ import jakarta.xml.bind.annotation.XmlRootElement;
 
 /**
  *
- * @author EPS GRAU - OFIN
+ * @author EPS SEDACUSCO - OFIN
  */
 @Entity
 @Table(name = "tb_consumo_eps")

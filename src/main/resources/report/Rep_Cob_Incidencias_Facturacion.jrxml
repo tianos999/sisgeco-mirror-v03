@@ -4,7 +4,7 @@
 	<property name="ireport.x" value="0"/>
 	<property name="ireport.y" value="288"/>
 	<parameter name="SUBREPORT_DIR" class="java.lang.String" isForPrompting="false">
-		<defaultValueExpression><![CDATA["C:\\Users\\EPS GRAU - OFIN\\Documents\\NetBeansProjects\\SisgecoGit\\src\\main\\resources\\report\\"]]></defaultValueExpression>
+		<defaultValueExpression><![CDATA["C:\\Users\\EPS SEDACUSCO - OFIN\\Documents\\NetBeansProjects\\SisgecoGit\\src\\main\\resources\\report\\"]]></defaultValueExpression>
 	</parameter>
 	<parameter name="numReclamo" class="java.lang.Long"/>
 	<parameter name="flag_excel" class="java.lang.Boolean"/>
@@ -361,7 +361,7 @@
 				<textElement textAlignment="Justified" verticalAlignment="Middle">
 					<font size="7" isBold="false" isUnderline="false"/>
 				</textElement>
-				<text><![CDATA[LA EPS GRAU PODRÁ LLEVAR EL(LOS) SERVICIO(S), SIN NECESIDAD DE PREVIO AVISO NI INTERVENCIÓN DE AUTORIDAD ALGUNA, SIN PERJUICIO DEL COBRO POR EL COSTO DE CIERE Y REPOSICIÓN DEL SERVICIO, DE ACUERDO A LOS ESTABLECIDO EN EL ARTÍCULO 113° DEL REGLAMENTO DE CALIDAD DE LA PRESTACIÓN DE LOS SERVICIOS SANEAMIENTO APROBADO POR LA RESOLUCIÓN DE CONSEJO DIRECTIVO N° 011-2007-SUNNAS-CD Y MODIFICATORIAS.]]></text>
+				<text><![CDATA[LA EPS SEDACUSCO PODRÁ LLEVAR EL(LOS) SERVICIO(S), SIN NECESIDAD DE PREVIO AVISO NI INTERVENCIÓN DE AUTORIDAD ALGUNA, SIN PERJUICIO DEL COBRO POR EL COSTO DE CIERE Y REPOSICIÓN DEL SERVICIO, DE ACUERDO A LOS ESTABLECIDO EN EL ARTÍCULO 113° DEL REGLAMENTO DE CALIDAD DE LA PRESTACIÓN DE LOS SERVICIOS SANEAMIENTO APROBADO POR LA RESOLUCIÓN DE CONSEJO DIRECTIVO N° 011-2007-SUNNAS-CD Y MODIFICATORIAS.]]></text>
 			</staticText>
 			<textField pattern="dd/MM/yyyy" isBlankWhenNull="true">
 				<reportElement x="42" y="96" width="82" height="11"/>

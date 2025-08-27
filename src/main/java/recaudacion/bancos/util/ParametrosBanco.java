@@ -10,7 +10,7 @@ public enum ParametrosBanco {
 	PlanillaEspecificaCPiura("1"), NumeroCreditoCPiura("0"), NumeroCuotaCPiura("000"),
 
 	TipoRegistroCabecera_CSullana("00"), TipoRegistroDetalle_CSullana("01"), CuentaEPS_CSullana("1000215"), // 101001211003898327
-	NombreEPS_CSullana("EPS GRAU SA"), TipoCuentaEPS_CSullana("PENSIONES"), TipoCobranzaNueva_CSullana("N"),
+	NombreEPS_CSullana("EPS SEDACUSCO SA"), TipoCuentaEPS_CSullana("PENSIONES"), TipoCobranzaNueva_CSullana("N"),
 	DescripcionPago_CSullana("PENSION AGUA"), NroItem_CSullana("01"), NoCobraMora_CSullana("N"),
 	TipoDetalleCobNuevo_CSullana(" "), NombreArchivo_CSullana("COBRANZA"),
 

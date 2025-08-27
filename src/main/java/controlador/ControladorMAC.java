@@ -16326,7 +16326,7 @@ public class ControladorMAC {
 
 			if (servicioUsuario.getIdProvinciaUsuario(areaAdministrativaNivel2) == null) {
 				areaAdministrativaNivel2 = areaAdministrativaNivel2 == null ? "[LOCALIDAD_NO_ENCONTRADA]" : areaAdministrativaNivel2;
-				String msg = String.format("No se pudo registrar incidencia porque la localidad de '%s' no es administrada por EPS GRAU.", areaAdministrativaNivel2);
+				String msg = String.format("No se pudo registrar incidencia porque la localidad de '%s' no es administrada por EPS SEDACUSCO.", areaAdministrativaNivel2);
 				throw new ExceptionComercial(msg);
 			}
 

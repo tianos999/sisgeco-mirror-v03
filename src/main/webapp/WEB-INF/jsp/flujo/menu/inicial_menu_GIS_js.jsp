@@ -1,7 +1,7 @@
 <%-- 
     Document   : inicial_menu_ECOEFICIENCIA_js
     Created on : 24/01/2024, 04:17:45 PM
-    Author     : EPS GRAU
+    Author     : EPS SEDACUSCO
 --%>
 
 <%@page contentType="text/html" pageEncoding="windows-1252"%>

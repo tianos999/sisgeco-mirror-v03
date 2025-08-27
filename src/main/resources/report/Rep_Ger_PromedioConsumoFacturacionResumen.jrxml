@@ -56,7 +56,7 @@
 				<textElement verticalAlignment="Middle" markup="none">
 					<font size="8" isBold="true"/>
 				</textElement>
-				<text><![CDATA[EPS GRAU]]></text>
+				<text><![CDATA[EPS SEDACUSCO]]></text>
 			</staticText>
 		</band>
 	</columnHeader>
