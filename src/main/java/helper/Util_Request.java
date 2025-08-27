@@ -9,7 +9,6 @@ import org.apache.commons.lang3.StringUtils;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-import controlador.ControladorCatastro;
 import jakarta.servlet.http.HttpServletRequest;
 import net.sf.json.JSONArray;
 import net.sf.json.JSONObject;
@@ -29,9 +28,22 @@ public class Util_Request {
 	}
 
 	public static String getString(HttpServletRequest request, String name) {
+		
 		String stringParameter = request.getParameter(name);
-		return stringParameter == null || stringParameter.trim().isEmpty()
-				|| stringParameter.trim().equalsIgnoreCase("null") ? null : stringParameter.trim();
+		boolean condition01 = StringUtils.isBlank(stringParameter);
+
+		if (condition01) {
+			return null;
+		}
+		
+		stringParameter = stringParameter.trim();
+		boolean condition02 = stringParameter.equalsIgnoreCase("null");
+		
+		if (condition02) {
+			return null;
+		}
+		
+		return stringParameter;
 	}
 
 	public static String getStringEmpty(HttpServletRequest request, String name) {

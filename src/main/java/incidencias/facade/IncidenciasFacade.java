@@ -6,6 +6,8 @@ import comercial.entity.TbTipoIncidencia;
 import incidencias.business.IncidenciasBusinessLocal;
 import java.util.Date;
 import java.util.List;
+
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import pojo.AccionIncidencia;
 import pojo.Incidencia;
@@ -19,6 +21,8 @@ import pojo.Incidencia;
 public class IncidenciasFacade implements IncidenciasFacadeLocal {
 	
 	private static final long serialVersionUID = 1L;
+	
+	@Autowired
     private IncidenciasBusinessLocal incidenciasBusinessLocal;
 
     @Override
