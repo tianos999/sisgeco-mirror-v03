@@ -199,6 +199,7 @@ public class ConvenioBusiness implements ConvenioBusinessLocal {
 	public RespuestaData verificarDisponibilidadConvenio(long numInscripcion, int idTipoConvenio)
 			throws RuntimeException {
 		Parametro tipoConvenio = Parametro.getTipoConvenio(String.valueOf(idTipoConvenio));
+		
 		switch (tipoConvenio) {
 		case IdTipoConvenio_POR_DEUDA:
 			return verificarDisponibilidadConvenio_POR_DEUDA(numInscripcion);
@@ -214,6 +215,7 @@ public class ConvenioBusiness implements ConvenioBusinessLocal {
 	private RespuestaData verificarDisponibilidadConvenio_POR_DEUDA(long numInscripcion) {
 		Session session = null;
 		RespuestaData rptaConvenioSuministro = null;
+		
 		try {
 			session = Sesion.getSesionComercial();
 			Parametro tipoConvenio = Parametro.IdTipoConvenio_POR_DEUDA;
@@ -253,23 +255,21 @@ public class ConvenioBusiness implements ConvenioBusinessLocal {
 			suministroHeader.setToSuministroCorte(toSuministroCorte);
 			List<TO_Servicio> listaServicioCortes = getListaServicioCortes(session, toSuministroCorte);
 
-//            BigDecimal tasa = getTasa(session, 1, tipoConvenio.getVal());
 			TO_Cliente tbClientePropietario = getClientePropietarioSuministro(session, numInscripcion);
 			List<TO_ObjetoTipo> tOCategoriasSuministro = getTOCategoriasSuministro(tbSuministro);
+			
 			// obtener paramateros del convenio por suministro
-			TbConvenioDeudaParametrosAutorizados tcdpa = consultaMACDAOLocal
-					.buscarConvenioDeudaParametrosAutorizadosXSuministro(session, numInscripcion);
+			TbConvenioDeudaParametrosAutorizados tcdpa = consultaMACDAOLocal.buscarConvenioDeudaParametrosAutorizadosXSuministro(session, numInscripcion);
 			rptaConvenioSuministro = new RespuestaData();
 			rptaConvenioSuministro.setSuministroHeader(suministroHeader);
 			rptaConvenioSuministro.setListaReciboFacturacion(listaTOReciboFacturacion);
 			rptaConvenioSuministro.setCliente(tbClientePropietario);
 			rptaConvenioSuministro.setListCategorias(tOCategoriasSuministro);
-			rptaConvenioSuministro
-					.setFlagAutorizaCuotaInicial(tcdpa != null ? tcdpa.getFlagAutorizaCuotaInicial() : false);
-			rptaConvenioSuministro
-					.setFlagAutorizaNumeroCuotas(tcdpa != null ? tcdpa.getFlagAutorizaNumeroCuotas() : false);
+			rptaConvenioSuministro.setFlagAutorizaCuotaInicial(tcdpa != null ? tcdpa.getFlagAutorizaCuotaInicial() : false);
+			rptaConvenioSuministro.setFlagAutorizaNumeroCuotas(tcdpa != null ? tcdpa.getFlagAutorizaNumeroCuotas() : false);
 			rptaConvenioSuministro.setFlagPermiteUnRecibo(tcdpa != null ? tcdpa.isFlagPermiteUnRecibo() : false);
 			rptaConvenioSuministro.setListaServiciosCortes(listaServicioCortes);
+			
 			verlog.debug("RECIBOS ACEPTADOS " + recibos);
 		} catch (RuntimeException e) {
 			throw e;
@@ -289,11 +289,13 @@ public class ConvenioBusiness implements ConvenioBusinessLocal {
 	private List<TO_Servicio> getListaServicioCortes(Session s, TO_SuministroCorte toSuministroCorte) {
 		List<TO_Servicio> lista = null;
 		List<TbServicio> list = new ArrayList<TbServicio>();
+		
 		if (toSuministroCorte.getNumInscripcion() > 0L) {
 			int reaperturaSimple = Parametro.SERVICIO_ReaperturaConexionDomiciliariaAguaPotable.getInt();
 			int cierreSimple = Parametro.SERVICIO_CierreConexionDomiciliariaAguaPotable.getInt();// 170 y 96
 			int reaperturaDrastica = Parametro.SERVICIO_ReaperturaReposicionMedioMetroTuberiaAguaPotable.getInt();
 			int cierreDrastico = Parametro.SERVICIO_CierreRetiroMedioMetroConexionDomiciliariaAguaPotable.getInt();
+			
 			if (!toSuministroCorte.isSolicitudReapertura()) {
 				if (toSuministroCorte.isCorteDrastico()) {
 					list.add(tbServicioFacadeLocal.find(s, reaperturaDrastica));
@@ -301,6 +303,7 @@ public class ConvenioBusiness implements ConvenioBusinessLocal {
 					list.add(tbServicioFacadeLocal.find(s, reaperturaSimple));
 				}
 			}
+			
 			if (!toSuministroCorte.isCargoCorteFacturado()) {
 				if (toSuministroCorte.isCorteDrastico()) {
 					list.add(tbServicioFacadeLocal.find(s, cierreDrastico));
@@ -314,24 +317,22 @@ public class ConvenioBusiness implements ConvenioBusinessLocal {
 	}
 
 	private List<TableBeanBinding_ConveniosSuministro> getListaConveniosActivos(Session s, Long numSuministro) {
-		return s.createNamedQuery("TableBeanBinding_ConveniosSuministro.getConveniosActivosSuministro",
-				TableBeanBinding_ConveniosSuministro.class).setParameter("numSuministro", numSuministro).list();
+		return s.createNamedQuery("TableBeanBinding_ConveniosSuministro.getConveniosActivosSuministro", TableBeanBinding_ConveniosSuministro.class)
+				.setParameter("numSuministro", numSuministro)
+				.list();
 	}
 
 	private void obtenerListaConvenioARefinanciarOFraccionamientoDU(
-			List<TableBeanBinding_ConveniosSuministro> listaConvenioActivos,
-			List<TableBeanBinding_ConveniosSuministro> listaConvenioARefinanciar,
-			List<TableBeanBinding_ConveniosSuministro> listaConvenioFraccionamientoDU) {
+		List<TableBeanBinding_ConveniosSuministro> listaConvenioActivos,
+		List<TableBeanBinding_ConveniosSuministro> listaConvenioARefinanciar,
+		List<TableBeanBinding_ConveniosSuministro> listaConvenioFraccionamientoDU) {
+		
 		String idTipoConvenioFraccionamientoDU = Parametro.IdTipoConvenio_POR_DECRETO_URGENCIA_036_2020.getVal();
+		
 		if (listaConvenioActivos != null && !listaConvenioActivos.isEmpty()) {
 			for (TableBeanBinding_ConveniosSuministro convenioActivo : listaConvenioActivos) {
 				String idTipoConvenioActivo = convenioActivo.getIdTipoConvenio();
 				listaConvenioARefinanciar.add(convenioActivo);
-				/*
-				 * if(idTipoConvenioActivo.compareTo(idTipoConvenioFraccionamientoDU) != 0){
-				 * listaConvenioARefinanciar.add(convenioActivo); }else{
-				 * listaConvenioFraccionamientoDU.add(convenioActivo); }
-				 */
 			}
 		}
 	}
@@ -340,6 +341,7 @@ public class ConvenioBusiness implements ConvenioBusinessLocal {
 		HashSet<TbCategoria> hs = new HashSet<TbCategoria>(1);
 		List<TO_ObjetoTipo> lista;
 		Collection<TbUnidadUso> tbUnidadUsoCollection = tbSuministro.getTbUnidadUsoCollection();
+		
 		for (TbUnidadUso tbUnidadUso : tbUnidadUsoCollection) {
 			boolean vigente = tbUnidadUso.getVigente();
 			if (vigente) {
@@ -347,9 +349,10 @@ public class ConvenioBusiness implements ConvenioBusinessLocal {
 				hs.add(tbCategoria);
 			}
 		}
+		
 		ArrayList<TbCategoria> arrayList = new ArrayList<TbCategoria>(hs);
 		lista = Utiles_Convert_Entidad_TO.convierteCategoriaATO(arrayList);
-//        System.out.println("tamanio de lista : " + lista.get(0).toString());
+		
 		return lista;
 	}
 
@@ -507,7 +510,9 @@ public class ConvenioBusiness implements ConvenioBusinessLocal {
 
 	private List<TO_ReciboFacturacion> obtenerListaTORecibosFacturacion(List<TbReciboFacturacion> listaRF,
 			List<TbReciboColateral> listaRC, List<TbNotaCobranza> notasCobranza, List<TbNota> notas) {
+		
 		List<TO_ReciboFacturacion> lista = null;
+		
 		if (listaRF != null) {
 			lista = new ArrayList<TO_ReciboFacturacion>();
 			for (TbReciboFacturacion tbReciboFacturacion : listaRF) {
@@ -516,6 +521,7 @@ public class ConvenioBusiness implements ConvenioBusinessLocal {
 				lista.add(torf);
 			}
 		}
+		
 		if (listaRC != null) {
 			lista = lista == null ? new ArrayList<TO_ReciboFacturacion>() : lista;
 			for (TbReciboColateral tbReciboColateral : listaRC) {
@@ -524,6 +530,7 @@ public class ConvenioBusiness implements ConvenioBusinessLocal {
 				lista.add(torc);
 			}
 		}
+		
 		if (notas != null) {
 			lista = lista == null ? new ArrayList<TO_ReciboFacturacion>() : lista;
 			for (TbNota tbNota : notas) {
@@ -533,6 +540,7 @@ public class ConvenioBusiness implements ConvenioBusinessLocal {
 					lista.add(torc);
 			}
 		}
+		
 		if (notasCobranza != null) {
 			lista = lista == null ? new ArrayList<TO_ReciboFacturacion>() : lista;
 			for (TbNotaCobranza tbNotaCobranza : notasCobranza) {
@@ -541,17 +549,21 @@ public class ConvenioBusiness implements ConvenioBusinessLocal {
 				lista.add(torc);
 			}
 		}
+		
 		return lista;
 	}
 
 	private void evaluarCantidadTipoConvenio(List<TbConveniosSuministro> listaConveniosSuministro,
 			Parametro tipoConvenio, int maxCantidadPermitida) throws ExceptionConvenio {
+		
 		int maxCantidad = maxCantidadPermitida;
+		
 		for (TbConveniosSuministro tbConveniosSuministro : listaConveniosSuministro) {
 			String idTipoConvenioT = tbConveniosSuministro.getTbConvenio().getIdTipoConvenioT();
 			if (tipoConvenio.compare(idTipoConvenioT)) {
 				maxCantidadPermitida--;
 				verlog.info("maxCantidadPermitida ----> " + maxCantidadPermitida);
+				
 				if (maxCantidadPermitida < 1) {
 					throw new ExceptionConvenio("EL SUMINISTRO EXCEDE LA CANTIDAD PERMITIDA (" + maxCantidad
 							+ ") DE CONVENIOS " + tipoConvenio.getDescripcion());
@@ -566,6 +578,7 @@ public class ConvenioBusiness implements ConvenioBusinessLocal {
 			throws ExceptionConvenio, Exception {
 		List<TableBeanBinding_ConveniosAnular> lista = null;
 		Session s = null;
+		
 		try {
 			s = Sesion.getSesionComercial();
 			TbPeriodoEstadoDistrito estadoDistrito = (TbPeriodoEstadoDistrito) s.get(TbPeriodoEstadoDistrito.class,
@@ -587,13 +600,13 @@ public class ConvenioBusiness implements ConvenioBusinessLocal {
 			}
 
 			Query<TableBeanBinding_ConveniosAnular> consulta = s
-					.createNamedQuery("TableBeanBinding_ConveniosAnular.getConveniosAnularAutomatico", TableBeanBinding_ConveniosAnular.class)
-					.setParameter("idProvincia", idProvincia)
-					.setParameter("idDistrito", idDistrito)
-					.setParameter("idCiclo", idCiclo)
-					.setParameter("anioPeriodo", anioPeriodo)
-					.setParameter("mesPeriodo", mesPeriodo)
-					.setParameter("idSituacionConexion", idSituacionConexion);
+				.createNamedQuery("TableBeanBinding_ConveniosAnular.getConveniosAnularAutomatico", TableBeanBinding_ConveniosAnular.class)
+				.setParameter("idProvincia", idProvincia)
+				.setParameter("idDistrito", idDistrito)
+				.setParameter("idCiclo", idCiclo)
+				.setParameter("anioPeriodo", anioPeriodo)
+				.setParameter("mesPeriodo", mesPeriodo)
+				.setParameter("idSituacionConexion", idSituacionConexion);
 
 			lista = consulta.list();
 		} finally {
@@ -615,6 +628,7 @@ public class ConvenioBusiness implements ConvenioBusinessLocal {
 
 		String idTipoConvenioT = tbConvenio.getIdTipoConvenioT();
 		Parametro tipoConvenio = Parametro.getTipoConvenio(idTipoConvenioT);
+		
 		switch (tipoConvenio) {
 		case IdTipoConvenio_POR_ENCARGATURA:
 			throw new ExceptionConvenio("NO SE PUEDE ANULAR CONVENIO " + tbConvenio.getIdCorrConvenios() + " DE TIPO "
@@ -629,23 +643,25 @@ public class ConvenioBusiness implements ConvenioBusinessLocal {
 	public boolean anularConvenioIndividual(long numconvenio) throws Exception {
 		Session s = null;
 		boolean var = false;
+		
 		try {
 			s = Sesion.getSesionComercial();
 			TbConvenio tbConvenio = tbConvenioFacadeLocal.find(s, Long.valueOf(numconvenio));
 			evaluarConvenioAnulacion(tbConvenio);
 			TbConveniosSuministro tbConveniosSuministro = tbConvenio.getTbConveniosSuministro();
+			
 			if (tbConveniosSuministro != null) {
 				validarSuministroExcedeNumMaxConveniosPorDeuda(s, tbConveniosSuministro.getNumInscripcion());
 			}
+			
 			if (s != null && s.isOpen()) {
 				s.close();
 			}
+			
 			ArrayList<Long> lista = new ArrayList<Long>(1);
 			lista.add(numconvenio);
-			var = anularConvenioAutomatico(lista, Parametro.IdMotivoAnulacionConvenio_MANUAL.getVal());// Manual porque
-																										// es anulacion
-																										// de convenio
-																										// individual
+			var = anularConvenioAutomatico(lista, Parametro.IdMotivoAnulacionConvenio_MANUAL.getVal());
+			// Manual porque es anulacion de convenio individual
 		} catch (Exception ex) {
 			throw ex;
 		} finally {
@@ -659,6 +675,7 @@ public class ConvenioBusiness implements ConvenioBusinessLocal {
 		boolean var = false;
 		boolean tienePagosConvenio;
 		boolean isFraccionamiento = false;
+		
 		try {
 			Fecha now = new Fecha();
 			evaluarConvenioAnulacion(tbConvenio);
@@ -666,6 +683,7 @@ public class ConvenioBusiness implements ConvenioBusinessLocal {
 			String idTipoConvenioT = tbConvenio.getIdTipoConvenioT();
 			Parametro tipoConvenio = Parametro.getTipoConvenio(idTipoConvenioT);
 			String tipoConvenioString = "CONVENIO";
+			
 			if (tipoConvenio.getInt() == Parametro.IdTipoConvenio_POR_DECRETO_URGENCIA_036_2020.getInt()) {
 				tipoConvenioString = "FRACCIONAMIENTO";
 				isFraccionamiento = true;
@@ -838,6 +856,7 @@ public class ConvenioBusiness implements ConvenioBusinessLocal {
 		tbNota.setTotalPagoUsuario(iigvmt.getMontoTotalPago());
 		tbNota.setRedondeo(iigvmt.getRedondeo());
 		tbNota.setIdUsuarioGeneracion(usuario.getIdUsuario());
+		
 		if (orc.getIdTipoSolicitanteConvenioT().equals(Parametro.IdTipoSolicitanteConvenio_REPRESENTANTE)) {
 			TbCliente titularSuministro = this.beanBindingCatastroDAOLocal.getTbClienteTitularSuministro(s,
 					tbSuministro.getNumInscripcion());
@@ -854,6 +873,7 @@ public class ConvenioBusiness implements ConvenioBusinessLocal {
 			tbNota.setIdTipoDocumentoT(solicitante.getIdTipoDocumentoT());
 			tbNota.setNombreCompletoCliente(solicitante.getNombreCompleto());
 		}
+		
 		tbNota.setNumSolicitud(Long.valueOf(0));
 		tbNota.setNumInscripcion(orc.getNumInscripcion());
 		tbNota.setIdTipoNota((short) Parametro.IdTipoNotaT_PAGO.getInt());
@@ -917,26 +937,31 @@ public class ConvenioBusiness implements ConvenioBusinessLocal {
 		List<TbNotaCobranza> listaTbNotaCobranza = new ArrayList<TbNotaCobranza>(1);
 		List<Long> listIdsRecNotaCobranza = orc.getListIdsRecNotaCobranza();
 		Collections.sort(listIdsRecNotaCobranza);
+		
 		for (Long idRecNotaCobranza : listIdsRecNotaCobranza) {
 			TbNotaCobranza tbNotaCobranza = s.createNamedQuery("TbNotaCobranza.findByIdCorrNcob", TbNotaCobranza.class)
-					.setParameter("idCorrNcob", idRecNotaCobranza).getSingleResult();
-
+				.setParameter("idCorrNcob", idRecNotaCobranza)
+				.getSingleResult();
 			listaTbNotaCobranza.add(tbNotaCobranza);
 		}
+		
 		return listaTbNotaCobranza;
 	}
 
 	private List<TbConvenioRecibos> getListaTbConvenioRecibos(List<TbReciboFacturacion> listaTbReciboFacturacions,
 			List<TbNota> listaTbNotas, List<TbReciboColateral> listaTbReciboColaterals,
 			List<TbNotaCobranza> listaTbNotaCobranza) {
+		
 		List<TbConvenioRecibos> listaTbConvenioReciboses = new ArrayList<TbConvenioRecibos>(1);
 		verlog.info("facts " + listaTbReciboFacturacions.toString());
 		verlog.info("notas " + listaTbNotas.toString());
 		verlog.info("colaterales " + listaTbReciboColaterals.toString());
+		
 		for (TbReciboFacturacion tbReciboFacturacion : listaTbReciboFacturacions) {
 			verlog.debug(tbReciboFacturacion.toString() + " " + tbReciboFacturacion.getIdEstadoReciboT());
 			TbConvenioRecibos tbConvenioRecibos = new TbConvenioRecibos();
 			tbConvenioRecibos.setFlagPendiente(Boolean.TRUE);
+			
 			// si convenio se saca del convenio
 			if (Parametro.IdEstadoPagoRF_PAGO_PARCIAL_CONVENIO
 					.compare(String.valueOf(tbReciboFacturacion.getIdEstadoReciboT()))) {
@@ -956,8 +981,7 @@ public class ConvenioBusiness implements ConvenioBusinessLocal {
 					}
 				}
 			} else {
-				// el monto pendiente original es la sumatoria de todos los cargos sin la cuota
-				// de convenio
+				// el monto pendiente original es la sumatoria de todos los cargos sin la cuota de convenio
 				BigDecimal montoPendienteOriginal = getMontoPendienteOriginalReciboFacturacionSinCuotaConvenio(
 						tbReciboFacturacion.getTbReciboFacturacionCargosCollection());
 				tbConvenioRecibos.setMontoPendienteActual(montoPendienteOriginal);
@@ -988,8 +1012,7 @@ public class ConvenioBusiness implements ConvenioBusinessLocal {
 					}
 				}
 			} else {
-				// el monto pendiente original es la sumatoria de todos los cargos sin la cuota
-				// de convenio
+				// el monto pendiente original es la sumatoria de todos los cargos sin la cuota de convenio
 				BigDecimal montoPendienteOriginal = getMontoPendienteOriginalNotaSinCuotaConvenio(
 						tbNota.getTbNotaDetalleCargosCollection());
 				tbConvenioRecibos.setMontoPendienteActual(montoPendienteOriginal);
@@ -1101,9 +1124,7 @@ public class ConvenioBusiness implements ConvenioBusinessLocal {
 		BigDecimal montoPendienteOriginal = new BigDecimal(0);
 		for (TbNotaDetalleCargos cargo : listCargos) {
 			if (!cargo.getTbConceptos().getIdConcepto().toString().equals(Parametro.IdConcepto_CuotaConvenio.getVal())
-					&& !cargo.getTbConceptos().getIdConcepto().toString()
-							.equals(Parametro.IdConcepto_CuotaFraccionamientoDU.getVal())) {
-//                montoPendienteOriginal = montoPendienteOriginal.add(cargo.getMontoCargado());
+					&& !cargo.getTbConceptos().getIdConcepto().toString().equals(Parametro.IdConcepto_CuotaFraccionamientoDU.getVal())) {
 				montoPendienteOriginal = montoPendienteOriginal.add(cargo.getMontoNota());
 			}
 		}
@@ -1210,11 +1231,6 @@ public class ConvenioBusiness implements ConvenioBusinessLocal {
 			}
 		}
 
-		/*
-		 * for (TbConvenioRecibosCargos tbConvenioRecibosCargos : lista) {
-		 * verlog.debug("\t\tREC FAC CARG " + tbConvenioRecibosCargos.getConceptoCargo()
-		 * + "\t" + tbConvenioRecibosCargos.getMontoPendienteActual()); }
-		 */
 		return lista;
 	}
 
@@ -1259,15 +1275,15 @@ public class ConvenioBusiness implements ConvenioBusinessLocal {
 		} else {
 			verlog.debug("\t\tRECIBO PENDIENTE");
 			TbSolicitudServicio tbSolicitudServicio = tbReciboColateral.getTbSolicitudServicio();
+			
 			if (tbSolicitudServicio != null) {
-				Collection<TbSolicitudServiciosSolicitados> tbSolicitudServiciosSolicitadoses = tbSolicitudServicio
-						.getTbSolicitudServiciosSolicitadosCollection();
+				Collection<TbSolicitudServiciosSolicitados> tbSolicitudServiciosSolicitadoses = tbSolicitudServicio.getTbSolicitudServiciosSolicitadosCollection();
+				
 				for (TbSolicitudServiciosSolicitados servicioSolicitado : tbSolicitudServiciosSolicitadoses) {
 					if (!Parametro.IdConcepto_CuotaConvenio.compare(
 							String.valueOf(servicioSolicitado.getTbServicio().getTbConceptos().getIdConcepto()))
 							&& servicioSolicitado.getPrecio().compareTo(BigDecimal.ZERO) != 0) {
 						TbConvenioRecibosCargos tbConvenioRecibosCargos = new TbConvenioRecibosCargos();
-						// tbConvenioRecibosCargos.setTbConvenioRecibos();
 						TbConceptos tbConcepto = servicioSolicitado.getTbServicio().getTbConceptos();
 						tbConvenioRecibosCargos.setIdConcepto(tbConcepto.getIdConcepto());
 						tbConvenioRecibosCargos.setConceptoCargo(servicioSolicitado.getTbServicio().getDescripcion());
@@ -1424,9 +1440,6 @@ public class ConvenioBusiness implements ConvenioBusinessLocal {
 			}
 		}
 
-//        for (TbConvenioRecibosCargos tbConvenioRecibosCargos : lista) {
-//            verlog.debug("\t\tNOTA CARG  " + tbConvenioRecibosCargos.getConceptoCargo() + "\t" + tbConvenioRecibosCargos.getMontoPendienteActual());
-//        }
 		return lista;
 	}
 
@@ -1644,11 +1657,7 @@ public class ConvenioBusiness implements ConvenioBusinessLocal {
 				listaTbNotaCobranza);
 		TbConvenioDeclaracionJurada01 tbConvenioDeclaracionJurada01 = getTbConvenioDeclaracionJurada01(orc, tbConvenio,
 				tbSuministro);
-		TbConvenioDeclaracionJurada02 tbConvenioDeclaracionJurada02 = null/*
-																			 * getTbConvenioDeclaracionJurada02(orc,
-																			 * tbConvenio, tbSuministro,
-																			 * listConvenioCuotases)
-																			 */;
+		TbConvenioDeclaracionJurada02 tbConvenioDeclaracionJurada02 = null;
 		TbCuentaCorrienteDetalle cuentaCorrienteDetalle = getCuentaCorrienteDetalle_POR_DEUDA(s, tbConvenio);
 		TbConvenioDeudaParametrosAutorizados tcdpa = consultaMACDAOLocal
 				.buscarConvenioDeudaParametrosAutorizadosXSuministro(s, orc.getNumInscripcion());
@@ -1680,64 +1689,8 @@ public class ConvenioBusiness implements ConvenioBusinessLocal {
 		Boolean tieneCuotasDeConvenioPorDeudaEnFraccionamientoDUActivo = Boolean.FALSE;
 		Long idCorrConvenioPorDeudaQueTieneCuotasEnFraccionamiento = null;
 		Boolean convenioPorDeudaEstaEnListaConvAnular = Boolean.FALSE;
+		
 		if (listConvRecibos != null && !listConvRecibos.isEmpty()) {
-			/*
-			 * List<TableBeanBinding_ConveniosSuministro> listaConvenioActivos =
-			 * getListaConveniosActivos(s, tbSuministro.getNumInscripcion());
-			 * List<TableBeanBinding_ConveniosSuministro> listaConvenioFraccionamientoDU =
-			 * new ArrayList<TableBeanBinding_ConveniosSuministro>(1); String
-			 * idTipoConvenioFraccionamientoDU =
-			 * Parametro.IdTipoConvenio_POR_DECRETO_URGENCIA_036_2020.getVal();
-			 * if(listaConvenioActivos != null && !listaConvenioActivos.isEmpty()){
-			 * for(TableBeanBinding_ConveniosSuministro convenioActivo:
-			 * listaConvenioActivos){ String idTipoConvenioActivo =
-			 * convenioActivo.getIdTipoConvenio();
-			 * if(idTipoConvenioActivo.compareTo(idTipoConvenioFraccionamientoDU) == 0){
-			 * listaConvenioFraccionamientoDU.add(convenioActivo); } } }
-			 * for(TableBeanBinding_ConveniosSuministro
-			 * convenioFraccionamientoDU:listaConvenioFraccionamientoDU) {
-			 * totalDeudaConvenioFraccionamientoDU =
-			 * totalDeudaConvenioFraccionamientoDU.add(convenioFraccionamientoDU.
-			 * getMontoPendiente()); //BUSCANDO SI EL FRACCIONAMIENTO TIENE EN TABLA
-			 * TB_CONVENIO_RECIBOS_CARGOS CUOTAS DE CONVENIO Long idCorrFraccionamientoDU =
-			 * convenioFraccionamientoDU.getNumConvenio(); List<TbConvenioRecibos>
-			 * listaTbConvenioRecibos =
-			 * s.createNamedQuery("TbConvenioRecibos.findByIdCorrConvenios")
-			 * .setLong("idCorrConvenios", idCorrFraccionamientoDU) .list();
-			 * if(listaTbConvenioRecibos !=null && !listaTbConvenioRecibos.isEmpty()){
-			 * for(TbConvenioRecibos tempo: listaTbConvenioRecibos){
-			 * if(tempo.getFlagPendiente()){ Collection<TbConvenioRecibosCargos>
-			 * collectionTbConvenioRecibosCargos =
-			 * tempo.getTbConvenioRecibosCargosCollection(); for(TbConvenioRecibosCargos
-			 * tbConvenioRecibosCargos : collectionTbConvenioRecibosCargos){ long
-			 * idConceptoReciboHaEntradoAFraccionamiento =
-			 * tbConvenioRecibosCargos.getIdConcepto();
-			 * if(idConceptoReciboHaEntradoAFraccionamiento ==
-			 * Parametro.IdConcepto_CuotaConvenio.getLong() &&
-			 * tbConvenioRecibosCargos.getIdConvenio() != null){ TbConvenio
-			 * tbConvenioQueCuotaEntroFraccionamiento =
-			 * (TbConvenio)s.createNamedQuery("TbConvenio.findByIdCorrConvenios")
-			 * .setLong("idCorrConvenios", tbConvenioRecibosCargos.getIdConvenio())
-			 * .uniqueResult(); if(tbConvenioQueCuotaEntroFraccionamiento == null) { throw
-			 * new
-			 * ExceptionConvenio("CONVENIO QUE CUOTA ENTRÓ EN FRACCIONAMIENTO NO ENCONTRADO"
-			 * ); } Parametro param =
-			 * Parametro.getEstadoConvenio(tbConvenioQueCuotaEntroFraccionamiento.
-			 * getIdEstadoConvenioT()); if(param == null) { throw new
-			 * ExceptionConvenio("ESTADO DE CONVENIO QUE CUOTA ENTRÓ EN FRACCIONAMIENTO NO ENCONTRADO"
-			 * ); } if(param.getInt() == Parametro.IdEstadoConvenio_ACTIVO.getInt() ||
-			 * convenioEstaListaConvenioAnular(tbConvenioQueCuotaEntroFraccionamiento.
-			 * getIdCorrConvenios(), listConvAnular)) {
-			 * tieneCuotasDeConvenioPorDeudaEnFraccionamientoDUActivo = Boolean.TRUE;
-			 * totalMontoCuotasConvenioQuePasaronAFraccionamientoDU =
-			 * totalMontoCuotasConvenioQuePasaronAFraccionamientoDU.add(
-			 * tbConvenioRecibosCargos.getMontoPendienteOriginal());
-			 * idCorrConvenioPorDeudaQueTieneCuotasEnFraccionamiento =
-			 * tbConvenioRecibosCargos.getIdConvenio(); } } } } } } }
-			 * if(idCorrConvenioPorDeudaQueTieneCuotasEnFraccionamiento != null){
-			 * convenioPorDeudaEstaEnListaConvAnular = convenioEstaListaConvenioAnular(
-			 * idCorrConvenioPorDeudaQueTieneCuotasEnFraccionamiento, listConvAnular); }
-			 */
 			for (TbConvenioRecibos recibo : listConvRecibos) {
 				TbNota nota = recibo.getTbNota();
 				TbNotaCobranza notcob = recibo.getTbNotaCobranza();
@@ -1782,14 +1735,6 @@ public class ConvenioBusiness implements ConvenioBusinessLocal {
 														: ""))))
 								+ " TotalDeudaARefinanciar: " + totalDeudaARefinanciar);
 
-				// System.out.println("RF: " + (recibo.getTbReciboFacturacion()==null ?
-				// null:recibo.getTbReciboFacturacion().getIdCorrRecfac()));
-				// System.out.println("RC: " + (recibo.getTbReciboColateral()==null ?
-				// null:recibo.getTbReciboColateral().getIdCorrReccol()));
-				// System.out.println("NO: " + (recibo.getTbNota()==null ?
-				// null:recibo.getTbNota().getIdCorrTbNota())); System.out.println("NC: " +
-				// (recibo.getTbNotaCobranza()==null ?
-				// null:recibo.getTbNotaCobranza().getIdCorrNcob()));
 				totalDeudaARefinanciar = totalDeudaARefinanciar.add(montorecibo);
 				if ((reciboFacturacion != null && reciboFacturacion.getFlagEnConvenio())
 						|| (reciboColateral != null && reciboColateral.getFlagEnConvenio())) {
@@ -1809,19 +1754,11 @@ public class ConvenioBusiness implements ConvenioBusinessLocal {
 				+ totalDeudaConvenioFraccionamientoDU);
 		totalDeudaSuministro = totalDeudaSuministro.add(totalDeudaARefinanciar)
 				.add(totalDeudaConvenioFraccionamientoDU);
-		/*
-		 * if(estanPasandoRecibosEnConvenioANuevoConvenio &&
-		 * tieneCuotasDeConvenioPorDeudaEnFraccionamientoDUActivo &&
-		 * convenioPorDeudaEstaEnListaConvAnular){
-		 * verlog.info("===VERIFICACION 2: totalDeudaSuministro: "
-		 * +totalDeudaSuministro+" , totalMontoCuotasConvenioQuePasaronAFraccionamientoDU: "
-		 * +totalMontoCuotasConvenioQuePasaronAFraccionamientoDU); totalDeudaSuministro
-		 * = totalDeudaSuministro.subtract(
-		 * totalMontoCuotasConvenioQuePasaronAFraccionamientoDU); }
-		 */
 		diferencia = (totalDeudaSuministro.subtract(saldoSuministro)).abs();
+		
 		verlog.info("===VERIFICACION 3: totalDeudaSuministro: " + totalDeudaSuministro + " , saldo: " + saldoSuministro
 				+ " , diferencia: " + diferencia);
+		
 		if (diferencia.compareTo(BigDecimal.ONE) >= 0) {
 			throw new ExceptionConvenio("EL SISTEMA NO PERMITE REFINANCIAR LA DEUDA DEL SUMINISTRO "
 					+ tbSuministro.getNumInscripcion() + ", PORQUE EXISTE UNA DIFERENCIA DE " + diferencia
@@ -1835,17 +1772,11 @@ public class ConvenioBusiness implements ConvenioBusinessLocal {
 				totalCuotas = totalCuotas.add(cuota.getMonto());
 			}
 		}
-//        verlog.info("******MONTO DE CUOTAS DEBE COINCIDIR CON EL TOTAL DEUDA A REFINANCIAR(QUE ES EL MONTO PENDIENTE ACTUAL DE LOS RECIBOS QUE ENTRAN A CONVENIO)");
-		/*
-		 * if(estanPasandoRecibosEnConvenioANuevoConvenio &&
-		 * tieneCuotasDeConvenioPorDeudaEnFraccionamientoDUActivo &&
-		 * convenioPorDeudaEstaEnListaConvAnular){ totalDeudaARefinanciar =
-		 * totalDeudaARefinanciar.subtract(
-		 * totalMontoCuotasConvenioQuePasaronAFraccionamientoDU); }
-		 */
+		
 		diferencia = (totalDeudaARefinanciar.subtract(totalCuotas)).abs();
 		verlog.info("=====VERIFICACION 4: totalDeudaARefinanciar: " + totalDeudaARefinanciar + ", totalCuotas: "
 				+ totalCuotas);
+		
 		if (diferencia.compareTo(BigDecimal.ONE) >= 0)
 			throw new ExceptionConvenio("SISTEMA NO PERMITE REFINANCIAR LA DEUDA DEL SUMINISTRO "
 					+ tbSuministro.getNumInscripcion() + ", PORQUE EXISTE UNA DIFERENCIA DE " + diferencia
@@ -3435,9 +3366,11 @@ public class ConvenioBusiness implements ConvenioBusinessLocal {
 			final int cantidadMaxCuotasPorNota = servicioParametros.getMaxConveniosPorReciboNota();
 			final int cantidadTotalCuotas = listaCuotasPorBajar.size();
 			int contadorCuotasEnNota = 0;
+			
 			verlog.debug("CUOTAS DEL CONVENIO: " + lista);
 			verlog.debug("CUOTAS POR BAJAR CONVENIO: " + listaCuotasPorBajar);
 			verlog.debug("CUOTA GUIA: " + cuotaGuia);
+			
 			for (int indiceCuota = 0; indiceCuota < cantidadTotalCuotas; indiceCuota++) {
 				TO_Nota_Detalle to_nota = listaCuotasPorBajar.get(indiceCuota);
 				if (contadorCuotasEnNota == cantidadMaxCuotasPorNota || contadorCuotasEnNota == 0) {
@@ -4512,6 +4445,7 @@ public class ConvenioBusiness implements ConvenioBusinessLocal {
 		long idConceptoCuotaConvenio = Parametro.IdConcepto_CuotaConvenio.getLong();
 		long idConceptoCuotaFraccionamiento = Parametro.IdConcepto_CuotaFraccionamientoDU.getLong();
 		List<TbReciboFacturacion> listaRecibosConvenioDUFinal = new ArrayList<TbReciboFacturacion>(1);
+		
 		if (listaRecibosConvenioDU != null) {
 			if (!isSuministroSubsidiadoOrCategoriaSocial) {
 				int rangoAnioNoSubsidiadoOrCategoriaSocial = 2022;

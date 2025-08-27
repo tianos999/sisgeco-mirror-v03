@@ -1600,6 +1600,7 @@ public class ControladorCatastro {
 			parametros.put("SUBREPORT_DIR", helper.Utiles_Recursos.getSUBREPORT_DIR());
 			verlog.debug(">>>>>>>>>>>>>" + parametros.toString());
 			String format = Util_Request.getString(req, "format");
+			
 			if (format.equals("xls")) {
 				parametros.put("flag_excel", true);
 			} else if (format.equals("pdf")) {
@@ -1623,7 +1624,6 @@ public class ControladorCatastro {
 			}
 				break;
 			case 2:
-//                    String nameReport = Boolean.valueOf(parametros.get("flagFichaMultifamiliarPrincipal").toString()) ? "Rep_Ca_Ficha_Catastal_Multi_Princ" : "Rep_Ca_Ficha_Catastal_Uni";
 				visualizarReporteWeb(parametros, "Rep_Cat_FichaCatastralEnBlanco", req, res,
 						"Ficha Catastral en Blanco");
 				break;
@@ -2124,8 +2124,7 @@ public class ControladorCatastro {
 
 		return JSONSerializer.toJSON(respuesta).toString();
 	}
-
-	//
+	
 	// NECESITA EL N&Uacute;MERO DE INSCRIPCI&Oacute;N DEL SUMINISTRO PADRE
 	@RequestMapping(value = "obtenerPrediosHijosDeSuministro.htm")
 	public @ResponseBody String obtenerPrediosHijosDeSuministro(HttpServletRequest request) {
@@ -2255,12 +2254,10 @@ public class ControladorCatastro {
 				respuesta.setMensaje("EL USUARIO YA ESTA ASIGNADO A ESTE SUMINISTRO COMO " + usuarioAlreadyAsignado);
 				respuesta.setId(TO_Respuesta.FRACASO);
 			}
-
 		} catch (ExceptionComercial ex) {
 			respuesta.setMensaje(ex.toString());
 			respuesta.setId(TO_Respuesta.FRACASO);
 		} catch (Exception ex) {
-
 			respuesta.setMensaje("EXCEPCION: " + ex.toString());
 			respuesta.setId(TO_Respuesta.ERROR_EXCEPCION);
 		}
@@ -2277,6 +2274,7 @@ public class ControladorCatastro {
 		TO_Respuesta respuesta = new TO_Respuesta();
 		boolean bandera = false;
 		boolean permitirAnulados = false;
+		
 		if (codigoSumi.length() > 0) {
 			try {
 				tbSuministroUsuario = delegateCatastro
@@ -2304,19 +2302,16 @@ public class ControladorCatastro {
 							respuesta.setMensaje("NO SE PUDO DAR DE BAJA AL RESPONSABLE DE SUMINISTRO ");
 							respuesta.setId(TO_Respuesta.FRACASO);
 						}
-
 					} catch (Exception e) {
 
 						respuesta.setMensaje("EXCEPCION: " + e.toString());
 						respuesta.setId(TO_Respuesta.ERROR_EXCEPCION);
 					}
-
 				} else {
 					respuesta.setMensaje("NO SE ENCONTR&Oacute; SUMINISTRO USUARIO ");
 					respuesta.setId(TO_Respuesta.FRACASO);
 				}
 			} catch (Exception ex) {
-
 				respuesta.setMensaje("EXCEPCION: " + ex.toString());
 				respuesta.setId(TO_Respuesta.ERROR_EXCEPCION);
 			}
@@ -2325,12 +2320,12 @@ public class ControladorCatastro {
 		return JSONSerializer.toJSON(respuesta).toString();
 	}
 
-	//
 	// NECESITA EL N&Uacute;MERO DE INSCRIPCI&Oacute;N DEL SUMINISTRO PADRE
 	@RequestMapping(value = "obtenerDocumentosEscaneados.htm")
 	public @ResponseBody String obtenerDocumentosEscaneados(HttpServletRequest request) {
 		JSONObject json = new JSONObject();
 		TO_Respuesta respuesta = new TO_Respuesta();
+		
 		try {
 			Long num_inscripcion = Util_Request.getLong(request, "num_inscripcion");
 			Long num_solicitud = Util_Request.getLong(request, "num_solicitud");
@@ -2528,6 +2523,7 @@ public class ControladorCatastro {
 		TO_Respuesta respuesta = new TO_Respuesta();
 		JSONObject json = new JSONObject();
 		boolean est;
+		
 		try {
 			long idSuministro = Long.parseLong(numInscripcion);
 			boolean permitirAnulados = false;
@@ -2688,9 +2684,6 @@ public class ControladorCatastro {
 		Carta c = new Carta();
 		c.setNum_solicitud(num_solc);
 		TbSolicitudServicio s = delegateMAC.buscarSolicitudServicio(num_solc);
-
-		// c.setNum_inscripcion(s.getTbSuministro().getNumInscripcion());//no lo
-		// encontre en la vista
 		c.setCod_catastral(codCatas);
 		c.setNombre(nombre);
 		c.setAsunto(servSol);
@@ -2706,7 +2699,7 @@ public class ControladorCatastro {
 
 		generarReporteWebSinConexion("pdf", parametros, "Rep_CartaSolicitud.jasper", cartalist, req, res);
 
-		return "";// JSONSerializer.toJSON(jsona).toString();
+		return "";
 	}
 
 	@RequestMapping(value = "guardarFactibilidad.htm")
@@ -2778,8 +2771,7 @@ public class ControladorCatastro {
 		boolean rbtNoCCDIARND = Util_Request.getBoolean(req, "rbtNoCCDIARND");
 		boolean rbtSiCCDIARAPDF = Util_Request.getBoolean(req, "rbtSiCCDIARAPDF");
 		boolean rbtNoCCDIARAPDF = Util_Request.getBoolean(req, "rbtNoCCDIARAPDF");
-		Boolean flagPotencialUsuarioNoDomestico = (!chkNoDomesticoCasEsp) ? null : chkNoDomesticoCasEsp;// antes
-																										// flagDomestico
+		Boolean flagPotencialUsuarioNoDomestico = (!chkNoDomesticoCasEsp) ? null : chkNoDomesticoCasEsp;// antes flagDomestico
 		Boolean flagAguasintresnodomesticasIndAguasresidualesaseoydesechos = (!rbtSiAIRNDIndARAPYD
 				&& !rbtNoAIRNDIndARAPYD) ? null : rbtSiAIRNDIndARAPYD;
 		Boolean flagCuentacajadescargainternadeaguasresidualesNoDomesticas = (!rbtSiCCDIARND && !rbtNoCCDIARND) ? null
@@ -2869,6 +2861,7 @@ public class ControladorCatastro {
 
 		List<TbFactibilidadUu> listUnidUso = new ArrayList<TbFactibilidadUu>();
 		JSONArray arrayUnidUso = JSONArray.fromObject(req.getParameter("listUnidUso"));
+		
 		for (int i = 0; i < arrayUnidUso.size(); i++) {
 			JSONObject objUnidUso = arrayUnidUso.getJSONObject(i);
 			TbFactibilidadUu tbFactUnidUso = new TbFactibilidadUu();
@@ -2884,6 +2877,7 @@ public class ControladorCatastro {
 
 		List<TbFactibilidadMat> listMateriales = new ArrayList<TbFactibilidadMat>();
 		JSONArray arrayMaterialesAgua = JSONArray.fromObject(req.getParameter("listMaterialesAgua"));
+		
 		for (int i = 0; i < arrayMaterialesAgua.size(); i++) {
 			JSONObject objMaterialesAgua = arrayMaterialesAgua.getJSONObject(i);
 			TbFactibilidadMat tbFactMaterialesAgua = new TbFactibilidadMat();
@@ -2905,6 +2899,7 @@ public class ControladorCatastro {
 			listMateriales.add(tbFactMaterialesAgua);
 		}
 		JSONArray arrayMaterialesDesague = JSONArray.fromObject(req.getParameter("listMaterialesDesague"));
+		
 		for (int i = 0; i < arrayMaterialesDesague.size(); i++) {
 			JSONObject objMaterialesDesague = arrayMaterialesDesague.getJSONObject(i);
 			TbFactibilidadMat tbFactMaterialesDesague = new TbFactibilidadMat();
@@ -2954,8 +2949,7 @@ public class ControladorCatastro {
 		tbFactibilidadEspeciales.setTbFactibilidad(tbFactibilidad);
 		// Usuario potencial no domestico.
 		TbFactibilidadAguasResiduales tbFactibilidadAguasResiduales = new TbFactibilidadAguasResiduales();
-		tbFactibilidadAguasResiduales.setFlagPotencialUsuarioNoDomestico(flagPotencialUsuarioNoDomestico);// antes
-																											// setFlagDomestico
+		tbFactibilidadAguasResiduales.setFlagPotencialUsuarioNoDomestico(flagPotencialUsuarioNoDomestico);
 		tbFactibilidadAguasResiduales.setFlagAguasintresnodomesticasIndAguasresidualesaseoydesechos(
 				flagAguasintresnodomesticasIndAguasresidualesaseoydesechos);
 		tbFactibilidadAguasResiduales.setFlagCuentacajadescargainternadeaguasresidualesAseoDesechos(
@@ -3065,7 +3059,6 @@ public class ControladorCatastro {
 				respuesta.setId(TO_Respuesta.EXITO);
 				respuesta.setMensaje("NUM. DE SOLICITUD ENCONTRADO");
 			}
-
 		} catch (ExceptionUsuario ex) {
 			respuesta.setId(TO_Respuesta.FRACASO);
 			respuesta.setMensaje(ex.toString());
@@ -3087,6 +3080,7 @@ public class ControladorCatastro {
 	public @ResponseBody String buscarFactibilidad(ModelMap modelo, HttpServletRequest req, HttpServletResponse res) {
 		TO_TableBeanBinding_FactibilidadOficioRpta obj = null;
 		TO_Respuesta respuesta = new TO_Respuesta();
+		
 		try {
 			long numFactibilidad = Util_Request.getLong(req, "numFactibilidad");
 			obj = delegateCatastro.buscarFactibilidadOficioRpta(numFactibilidad);
@@ -3147,7 +3141,6 @@ public class ControladorCatastro {
 				respuesta.setId(TO_Respuesta.EXITO);
 				respuesta.setMensaje("" + jsona.size());
 				respuesta.setData(JSONSerializer.toJSON(jsona.toString()).toString());
-
 			} else {
 				respuesta.setId(TO_Respuesta.FRACASO);
 				respuesta.setMensaje("NO HAY PREDIOS CON ESTOS PARÁMETROS");
@@ -3172,6 +3165,7 @@ public class ControladorCatastro {
 
 		List<ca_TableBinding_SuministroPorPredio> listaSuministros = null;
 		List<TbObjetoTipo> listaEstadoPredio = servicioListas1.getListaEstadoPredio();
+		
 		try {
 			listaSuministros = delegateCatastro.buscarSuministroHabilitadoPorNumPredio(numPredio);
 			if (listaSuministros != null) {
@@ -3211,22 +3205,19 @@ public class ControladorCatastro {
 						jsono.put("diametroCodesa", tbSuministro.getDiametroCodesa());
 						jsono.put("situacionConagua", tbSuministro.getSituacionConagua());
 						jsono.put("situacionCodesa", tbSuministro.getSituacionCodesa());
-
 					}
 				}
+				
 				rpta.setId(TO_Respuesta.EXITO);
 				rpta.setMensaje("DATOS DE PREDIO Y SUMINISTRO CARGADOS CORRECTAMENTE");
 				rpta.setData(jsono.toString());
-
 			} else {
 				rpta.setId(TO_Respuesta.FRACASO);
 				rpta.setMensaje("NO HAY SUMINISTRO RELACIONADO A ESTE PREDIO");
-
 			}
 		} catch (NoResultException e) {
 			rpta.setId(TO_Respuesta.ERROR_EXCEPCION);
 			rpta.setMensaje("EXCECPTION: " + e.toString());
-
 		} catch (Exception ex) {
 			verlog.warn("buscarInfoPredioPorNumPredio.htm", ex);
 			rpta.setId(TO_Respuesta.ERROR_EXCEPCION);
@@ -3239,6 +3230,7 @@ public class ControladorCatastro {
 	public @ResponseBody String guardarCiclo(ModelMap model, HttpServletRequest request) {
 		String msg = "";
 		TO_Respuesta respuesta = new TO_Respuesta();
+		
 		try {
 			int idCiclo = Util_Request.getInt(request, "idCiclo");
 			String descCiclo = Util_Request.getString(request, "desc");
@@ -3281,6 +3273,7 @@ public class ControladorCatastro {
 			respuesta.setMensaje("EXCEPCI&Oacute;N: " + ex.toString());
 			respuesta.setId(TO_Respuesta.ERROR_EXCEPCION);
 		}
+		
 		return JSONSerializer.toJSON(respuesta).toString();
 	}
 
@@ -3288,6 +3281,7 @@ public class ControladorCatastro {
 	public @ResponseBody String eliminarCiclo(ModelMap model, HttpServletRequest request) {
 		String msg = "";
 		TO_Respuesta respuesta = new TO_Respuesta();
+		
 		try {
 			int idCiclo = Util_Request.getInt(request, "idCiclo");
 			int idProvi = Util_Request.getInt(request, "idProvincia");
@@ -3313,34 +3307,20 @@ public class ControladorCatastro {
 				respuesta.setId(TO_Respuesta.FRACASO);
 			}
 		} catch (Exception ex) {
-
 			respuesta.setMensaje("EXCEPCI&Oacute;N: " + ex.toString());
 			respuesta.setId(TO_Respuesta.ERROR_EXCEPCION);
 		}
 		return JSONSerializer.toJSON(respuesta).toString();
 	}
-//    @RequestMapping(value = "buscarTodosDiametrosEjecutores.htm")
-//    public @ResponseBody
-//    String buscarTodosDiametrosEjecutores(HttpServletRequest request) throws Exception {
-//               
-//        try {
-//            
-//            List<ca_TableBeanBinding_DiametroEjecucion> lista = delegateCatastro.getListaTodosDiametroEjecutor();
-//            
-//            JSON toJSON = JSONSerializer.toJSON(lista);
-//            return toJSON.toString();
-//        } catch (Exception e) {
-//            return "EXCEPCI&Oacute;N: " + e.toString();
-//        }        
-//    }
 
 	@RequestMapping(value = "buscarServicio.htm")
 	public @ResponseBody String buscarServicio(ModelMap model, HttpServletRequest request) {
 		TO_Respuesta rpta = new TO_Respuesta();
+		
 		try {
 			int num_servicio = Util_Request.getInt(request, "num_servicio");
-
 			TbServicio servicio = delegateCatastro.buscarServicio(num_servicio);
+			
 			if (servicio == null) {
 				rpta.setId(TO_Respuesta.FRACASO);
 				rpta.setMensaje("NO SE ENCONTR&Oacute; EL SERVICIO");
@@ -3365,14 +3345,12 @@ public class ControladorCatastro {
 				rpta.setMensaje("SERVICIO ENCONTRADO");
 				rpta.setData(obj.toString());
 			}
-
 		} catch (Exception e) {
 			rpta.setId(TO_Respuesta.ERROR_EXCEPCION);
 			rpta.setMensaje("EXCEPTION: " + e.toString());
-
 		}
+		
 		return JSONSerializer.toJSON(rpta).toString();
-
 	}
 
 	@RequestMapping(value = "guardarServicio.htm")
@@ -3380,6 +3358,7 @@ public class ControladorCatastro {
 		String msg = "";
 		TO_Respuesta respuesta = new TO_Respuesta();
 		TbServicio servicio;
+		
 		try {
 			Integer numServicio = Util_Request.getInt(request, "numServicio");
 			String descripcion = Util_Request.getStringUpper(request, "descripcion");
@@ -3390,7 +3369,6 @@ public class ControladorCatastro {
 			boolean generaFactibilidad = Util_Request.getBoolean(request, "generaFactibilidad");
 			boolean generaPpto = Util_Request.getBoolean(request, "generaPpto");
 			boolean requiereCantidad = Util_Request.getBoolean(request, "requiereCantidad");
-			// int grupoCompatible = Util_Request.getInt(request, "grupoCompatible");
 			int tiempoAtencion = Util_Request.getInt(request, "tiempoAtencion");
 			Long idConcepto = Util_Request.getLong(request, "idConcepto");
 			String idAreaReponsableT = Util_Request.getString(request, "idAreaReponsableT");
@@ -3398,11 +3376,12 @@ public class ControladorCatastro {
 			String idTipoServicioT = Util_Request.getString(request, "idTipoServicioT");
 			String idUnidadMedidaT = Util_Request.getString(request, "idUnidadMedidaT");
 			Integer idClaseActividadT = Util_Request.getInt(request, "idClaseActividadT");
-			// int idDistri = Util_Request.getInt(request, "numConcepto")No sabemos para ke
+			
 			// vanesa usaba num de concepto
 			BigDecimal precio = new BigDecimal(Util_Request.getDouble(request, "precio"));
 			boolean isNuevo = (numServicio == null);
 			servicio = isNuevo ? servicio = new TbServicio() : delegateCatastro.buscarServicio(numServicio);
+			
 			if (servicio.getDiametroConexion() == null) {
 				servicio.setDiametroConexion(BigDecimal.ZERO);
 			}
@@ -3412,29 +3391,28 @@ public class ControladorCatastro {
 
 			servicio.setDescripcion(descripcion);
 			servicio.setFlagInscripcion(flagInscripcion);
-
 			servicio.setFlagPago(flagPago);
 			servicio.setFlagSolicitud(flagSolicitud);
 			servicio.setFlagSolicitudSimple(flagSolicitudSimple);
 			servicio.setGeneraFactibilidad(generaFactibilidad);
 			servicio.setGeneraPpto(generaPpto);
 			servicio.setFlagEspecificarCantidad(requiereCantidad);
-			// servicio.setGrupoCompatible(grupoCompatible);
 			servicio.setIdAreaReponsableT(idAreaReponsableT);
 			servicio.setIdTipoClienteT(idTipoClienteT);
 			servicio.setIdTipoServicioT(idTipoServicioT);
 			servicio.setIdUnidadMedidaT(idUnidadMedidaT);
 			servicio.setIdClaseActividadT(idClaseActividadT);
 			servicio.setTiempoAtencion(tiempoAtencion);
-			// servicio.setNumConcepto(numServicio);
 			servicio.setTbConceptos(new TbConceptos(idConcepto));
 			servicio.setPrecio(precio);
 			servicio.setFlagHabilitado(Boolean.TRUE);
+			
 			if (isNuevo) {
 				delegateMAC.guardarServicio(servicio);
 			} else {
 				delegateMAC.actualizarServicio(servicio);
 			}
+			
 			respuesta.setId(TO_Respuesta.EXITO);
 			respuesta.setMensaje("EL SERVICIO SE GUARD&Oacute; SATISFACTORIAMENTE");
 			JSONObject data = new JSONObject();
@@ -3453,6 +3431,7 @@ public class ControladorCatastro {
 	public @ResponseBody String guardarGrupo(ModelMap model, HttpServletRequest request) {
 		String msg = "";
 		TO_Respuesta respuesta = new TO_Respuesta();
+		
 		try {
 			String numGrupo = Util_Request.getString(request, "numGrupo");
 			if (numGrupo != null) {
@@ -3515,13 +3494,14 @@ public class ControladorCatastro {
 	public @ResponseBody String eliminarGrupo(ModelMap model, HttpServletRequest request) {
 		String msg = "";
 		TO_Respuesta respuesta = new TO_Respuesta();
+		
 		try {
 			String numGrupo = Util_Request.getString(request, "numGrupo").trim().toUpperCase();
 			int $numGrupo = Integer.parseInt(numGrupo);
 			TbGrupo tbGrupo = delegateCatastro.buscarTbGrupo($numGrupo);
+			
 			if (tbGrupo == null) {
-				msg = "NO SE HA ELIMINADO EL GRUPO POR MOTIVOS QUE NO SE EXISTE EL GRUPO CON N&Uacute;MERO :"
-						+ $numGrupo;
+				msg = "NO SE HA ELIMINADO EL GRUPO POR MOTIVOS QUE NO SE EXISTE EL GRUPO CON N&Uacute;MERO :" + $numGrupo;
 				respuesta.setMensaje(msg);
 				respuesta.setId(TO_Respuesta.FRACASO);
 			} else {
@@ -3530,10 +3510,10 @@ public class ControladorCatastro {
 				respuesta.setMensaje(msg);
 				respuesta.setId(TO_Respuesta.EXITO);
 			}
+			
 			servicioListas1.cargaListaGrupo();
 			return JSONSerializer.toJSON(respuesta).toString();
 		} catch (Exception ex) {
-
 			respuesta.setMensaje("EXCEPCI&Oacute;N: " + ex.toString());
 			respuesta.setId(TO_Respuesta.ERROR_EXCEPCION);
 			return JSONSerializer.toJSON(respuesta).toString();
@@ -3545,6 +3525,7 @@ public class ControladorCatastro {
 
 		TO_Respuesta respuesta = new TO_Respuesta();
 		TbServicio servicio;
+		
 		try {
 			int numServicio = Util_Request.getInt(request, "numServicio");
 			servicio = delegateCatastro.buscarServicio(numServicio);
@@ -3554,7 +3535,6 @@ public class ControladorCatastro {
 		} catch (Exception e) {
 			respuesta.setId(TO_Respuesta.ERROR_EXCEPCION);
 			respuesta.setMensaje("EXCEPTION: " + e.toString());
-
 		}
 		return JSONSerializer.toJSON(respuesta).toString();
 	}
@@ -3576,9 +3556,6 @@ public class ControladorCatastro {
 						respuesta.setMensaje("EL SUMINISTRO PADRE " + numInscripcion + " YA POSEE AREA COM&UacuteN");
 					}
 				} else {
-					// boolean poseePredioContrato_Suministro =
-					// delegateCatastro.poseePredioContrato_Suministro(numContrato);
-					// if (!poseePredioContrato_Suministro) {
 					TbOficioRpta buscarActualOficioRptaNumContrato = delegateCatastro
 							.buscarActualOficioRptaNumContrato(numContrato);
 					TbFactibilidad tbFactibilidad = buscarActualOficioRptaNumContrato.getTbFactibilidad();
@@ -3595,38 +3572,6 @@ public class ControladorCatastro {
 						respuesta.setId(TO_Respuesta.FRACASO);
 						respuesta.setMensaje("NO EXISTE PREDIO PARA EL CONTRATO: " + numContrato);
 					}
-					// tbPredio.get(0).getNumPredio();
-//                    TbContratoSuministro buscarContrato = delegateCatastro.buscarContrato(numContrato);
-//                    buscarContrato.getNumSolicitud();
-//                    if (buscarContrato != null) {
-//                        Long numeroPredio = buscarContrato.getNumpredio();
-//                        if (numeroPredio != null) {
-//                            TbPredio tbPredio = delegateCatastro.buscarPredio(numeroPredio);
-//                            TbPredioDireccion tbPredioDireccion = delegateCatastro.buscarDireccion(numeroPredio.intValue());
-//                            TbPredioTitular tbPredioTitular = delegateCatastro.buscarPredioTitular(numeroPredio);
-
-//                            TO_PredioDireccion toDireccion = new TO_PredioDireccion();
-//                            toDireccion.setNumDepartamento(tbPredioDireccion.getNroDepartamento());
-//                            toDireccion.setPiso(tbPredioDireccion.getPiso());
-//                            toDireccion.setReferencia(tbPredioDireccion.getReferencia());
-//                            toPredio.setTo_PredioDireccion(toDireccion);
-//                            toPredio.setNumDocTitular(tbPredioTitular.getIdCliente());
-//
-//                            toPredio.setApMaternoTitular(tbPredioTitular.getApellidoMaterno());
-//                            toPredio.setApPaternoTitular(tbPredioTitular.getApellidoPaterno());
-//                            toPredio.setIdTipoDocTitular(tbPredioTitular.getIdTipoDocumentoT());
-//                            toPredio.setNombreTitular(tbPredioTitular.getNombre());
-//
-//                            respuesta.setData(JSONSerializer.toJSON(toPredio).toString());
-//                        } else {
-//                            respuesta.setData(null);
-//                        }
-//                    } else {
-//                        respuesta.setId(TO_Respuesta.FRACASO);
-//                        respuesta.setMensaje("YA SE HA REGISTRADO UN PREDIO PARA EL CONTRATO: " + numContrato);
-//                    }
-//                    }
-//                }
 				}
 			} else {
 				respuesta.setId(TO_Respuesta.FRACASO);
@@ -3687,15 +3632,16 @@ public class ControladorCatastro {
 	@RequestMapping(value = "existePredioPorCodigoCatastral.htm")
 	public @ResponseBody String existePredioPorCodigoCatastral(HttpServletRequest request) {
 		TO_Respuesta respuesta = new TO_Respuesta();
+		
 		try {
-
-			int id_provincia = Util_Request.getInt(request, "provincia");// Integer.parseInt(request.getParameter("provincia").trim());
-			int id_distrito = Util_Request.getInt(request, "distrito");// Integer.parseInt(request.getParameter("distrito").trim());
-			int id_sector = Util_Request.getInt(request, "sector");// Integer.parseInt(request.getParameter("sector").trim());
-			int id_manzana = Util_Request.getInt(request, "manzana");// Integer.parseInt(request.getParameter("manzana").trim());
-			int id_lote = Util_Request.getInt(request, "lote");// Integer.parseInt(request.getParameter("lote").trim());
-			int id_sublote = Util_Request.getInt(request, "sublote");// Util_Request.getInt(request, "sublote");
+			int id_provincia = Util_Request.getInt(request, "provincia");
+			int id_distrito = Util_Request.getInt(request, "distrito");
+			int id_sector = Util_Request.getInt(request, "sector");
+			int id_manzana = Util_Request.getInt(request, "manzana");
+			int id_lote = Util_Request.getInt(request, "lote");
+			int id_sublote = Util_Request.getInt(request, "sublote");
 			boolean exProvDisSec = delegateCatastro.veriProvDisSec(id_provincia, id_distrito, id_sector);
+			
 			if (exProvDisSec) {
 				boolean exProvDisSecMan = delegateCatastro.veriProvDisSecMan(id_provincia, id_distrito, id_sector,
 						id_manzana);
@@ -3720,7 +3666,6 @@ public class ControladorCatastro {
 			}
 		} catch (Exception ex) {
 			respuesta.setId(TO_Respuesta.ERROR_EXCEPCION);
-
 			respuesta.setMensaje(ex.toString());
 			verlog.warn(ex.toString(), ex);
 		} finally {
@@ -3732,6 +3677,7 @@ public class ControladorCatastro {
 	@RequestMapping(value = "guardarPredioDesdeFactibilidad.htm")
 	public @ResponseBody String guardarPredioDesdeFactibilidad(HttpServletRequest request) {
 		TO_Respuesta respuesta = new TO_Respuesta();
+		
 		try {
 			// PREDIO
 			String estadoPredio = request.getParameter("estPredio").trim();
@@ -3778,6 +3724,7 @@ public class ControladorCatastro {
 					.getPredioFromFactibilidad(numFactibilidad);
 			boolean disponible = delegateCatastro.verificarPredio_Disponible(predioFromFactibilidad.getIdProvincia(),
 					predioFromFactibilidad.getIdDistrito(), sectorPredio, manzanaPredio, lotePredio, sublotePredio);
+			
 			if (disponible) {
 				Long numSolicitud = predioFromFactibilidad.getNumSolicitud();
 				TbSolicitudDatosComplementariosPK tbSolicitudDatosComplementariosPK = new TbSolicitudDatosComplementariosPK(
@@ -3876,7 +3823,6 @@ public class ControladorCatastro {
 				respuesta.setId(TO_Respuesta.FRACASO);
 				respuesta.setMensaje(
 						"UN PREDIO CON ESTE MISMO C&Oacute;DIGO CATASTRAL,A SIDO REGISTRADO HACE POCOS INSTANTES, ACTUALICE LOS DATOS");
-
 			}
 		} catch (ExceptionAdministrarPredio ex) {
 			respuesta.setId(TO_Respuesta.FRACASO);
@@ -3896,8 +3842,8 @@ public class ControladorCatastro {
 	@RequestMapping(value = "guardarPredioPorCatastro.htm")
 	public @ResponseBody String guardarPredioPorCatastro(HttpServletRequest request) {
 		TO_Respuesta respuesta = new TO_Respuesta();
+		
 		try {
-
 			// PREDIO
 			int idProvinciaPredio = Util_Request.getInt(request, "idProv");
 			int idDistritoPredio = Util_Request.getInt(request, "idDist");
@@ -3910,15 +3856,12 @@ public class ControladorCatastro {
 			String direccionPredio = Util_Request.getStringUpper(request, "dir");
 			Long numSuministroElectrico = Util_Request.getLong(request, "numSuministroElectrico");
 			/* DATOS COMPLEMENTARIOS Y TITULAR DEL PREDIO */
-			JSONObject jsonodcp = JSONObject.fromObject(Util_Request.getString(request, "toDatosConexionesPredio"),
-					JSON_Util.getJsonConfigMayus());
-			JSONObject jsono = JSONObject.fromObject(Util_Request.getString(request, "toTitularPredio"),
-					JSON_Util.getJsonConfigMayus());
+			JSONObject jsonodcp = JSONObject.fromObject(Util_Request.getString(request, "toDatosConexionesPredio"), JSON_Util.getJsonConfigMayus());
+			JSONObject jsono = JSONObject.fromObject(Util_Request.getString(request, "toTitularPredio"), JSON_Util.getJsonConfigMayus());
 
-			boolean disponible = delegateCatastro.verificarPredio_Disponible(idProvinciaPredio, idDistritoPredio,
-					sectorPredio, manzanaPredio, lotePredio, sublotePredio);
+			boolean disponible = delegateCatastro.verificarPredio_Disponible(idProvinciaPredio, idDistritoPredio, sectorPredio, manzanaPredio, lotePredio, sublotePredio);
+			
 			if (disponible) {
-
 				// DIRECCION DEL PREDIO
 				Integer numZona = Util_Request.getInt(request, "numZonaD");
 				Integer numVia = Util_Request.getInt(request, "numViaD");
@@ -4031,6 +3974,7 @@ public class ControladorCatastro {
 				orp.setTbPredioComplementario(tbPredioComplementario);
 				orp.setTbPredioTitular(tbPredioTitular != null ? tbPredioTitular : null);
 				boolean op = delegateCatastro.registrarPredio(orp);
+				
 				if (op) {
 					respuesta.setMensaje("SE HA REGISTRADO EL PREDIO SATISFACTORIAMENTE, N&Uacute;MERO DE PREDIO: "
 							+ orp.getTbPredio().getNumPredio().toString());
@@ -4044,9 +3988,7 @@ public class ControladorCatastro {
 				respuesta.setId(TO_Respuesta.FRACASO);
 				respuesta.setMensaje(
 						"UN PREDIO CON ESTE MISMO C&Oacute;DIGO CATASTRAL,A SIDO REGISTRADO HACE POCOS INSTANTES, ACTUALICE LOS DATOS");
-
 			}
-
 		} catch (ExceptionAdministrarPredio ex) {
 			respuesta.setId(TO_Respuesta.FRACASO);
 			respuesta.setMensaje(ex.toString());
@@ -4064,6 +4006,7 @@ public class ControladorCatastro {
 	@RequestMapping(value = "obtenerZonasPorProvinciaDistrito.htm")
 	public @ResponseBody String obtenerZonasPorProvinciaDistrito(HttpServletRequest request) {
 		TO_Respuesta respuesta = new TO_Respuesta();
+		
 		try {
 			int idProvincia = Integer.parseInt(request.getParameter("idProvincia"));
 			int idDistrito = Integer.parseInt(request.getParameter("idDistrito"));
@@ -4117,6 +4060,7 @@ public class ControladorCatastro {
 			List<TbVia> listaVia = servicioListas1.getListaVia();
 			JSONArray array = new JSONArray();
 			boolean todos = Util_Request.getBoolean(request, "todos");
+			
 			if (idProvincia != 0 && idDistrito != 0) {
 				if (listaVia != null && !listaVia.isEmpty()) {
 					servicioFiltroListas.asignarAbreviaturaTipoVia(listaVia, servicioListas1.getListaTipoVia());
@@ -4186,6 +4130,7 @@ public class ControladorCatastro {
 		int idProvincia = Util_Request.getInt(request, "idProvincia");
 		int idDistrito = Util_Request.getInt(request, "idDistrito");
 		boolean todos = Util_Request.getBoolean(request, "todos");
+		
 		try {
 			if (idProvincia != 0 && idDistrito != 0) {
 				List<TbCiclo> tbds = delegateCatastro.listarCiclos(idProvincia, idDistrito);
@@ -4214,15 +4159,16 @@ public class ControladorCatastro {
 
 	@RequestMapping(value = "obtenerCiclosOpc.htm")
 	public @ResponseBody String obtenerCiclosOpc(HttpServletRequest request) {
+		
 		JSONArray jsona = new JSONArray();
 		JSONObject jsono = new JSONObject();
 		int idProvincia = Util_Request.getInt(request, "idProvincia");
 		int idDistrito = Util_Request.getInt(request, "idDistrito");
 		boolean todos = Util_Request.getBoolean(request, "todos");
+		
 		try {
 			if (idProvincia != 0 && idDistrito != 0) {
 				List<TO_Ciclos> tbds = delegateCatastro.getCiclos(idProvincia, idDistrito);
-
 				if (!tbds.isEmpty()) {
 					for (TO_Ciclos tbd : tbds) {
 						jsono.put("id", tbd.getP_id_ciclo());
@@ -4342,11 +4288,9 @@ public class ControladorCatastro {
 		} catch (ExceptionAdministrarSuministro ex) {
 			rpta.setId(TO_Respuesta.FRACASO);
 			rpta.setMensaje(ex.toString());
-
 		} catch (Exception ex) {
 			rpta.setId(TO_Respuesta.ERROR_EXCEPCION);
 			rpta.setMensaje("EXCEPTION: " + ex.toString());
-
 		}
 		return JSONSerializer.toJSON(rpta).toString();
 	}
@@ -4360,9 +4304,9 @@ public class ControladorCatastro {
 			List<TbUnidadUso> lista = delegateCatastro.buscarUnidadUsobyNumInscri(numInscripcion);
 			JSONObject obj = new JSONObject();
 			JSONArray array = new JSONArray();
+			
 			for (TbUnidadUso tbUnidadUso : lista) {
 				if (tbUnidadUso.getVigente()) {
-
 					if (delegateCatastro.isAsignadoCliente_UnidadUso(tbUnidadUso.getNumUnidadUso())) {
 						obj.put("num_unidad", tbUnidadUso.getNumUnidadUso());
 						obj.put("categoria", tbUnidadUso.getTbCategoria().getDescripcionCategoria());
@@ -4432,8 +4376,7 @@ public class ControladorCatastro {
 					tbUnidadUsoNombreComercial);
 
 			respuesta.setId(TO_Respuesta.EXITO);
-			respuesta.setMensaje(
-					"LA UNIDAD DE USO SE GUARD&Oacute; CON &Eacute;XITO. Nro UNIDAD: " + tbUnidadUso.getNumUnidadUso());
+			respuesta.setMensaje("LA UNIDAD DE USO SE GUARD&Oacute; CON &Eacute;XITO. Nro UNIDAD: " + tbUnidadUso.getNumUnidadUso());
 		} catch (ExceptionComercial ec) {
 			respuesta.setId(TO_Respuesta.FRACASO);
 			respuesta.setMensaje(ec.toString());
@@ -4464,6 +4407,7 @@ public class ControladorCatastro {
 			JSONArray arrayUnid_Prorra = JSONArray.fromObject(request.getParameter("unidades"));
 
 			TbUnidadUsoNombreComercial tbUnidadUsoNombreComercial = null;
+			
 			if (Parametro.IdCategoria_DOMESTICA_I.getLong() != idCategoria
 					&& Parametro.IdCategoria_DOMESTICA_II.getLong() != idCategoria) {
 				String idTipoNegocio = Util_Request.getString(request, "idTipoNegocio");
@@ -4493,6 +4437,7 @@ public class ControladorCatastro {
 
 				listaUnidProrr.add(unidadUso1);
 			}
+			
 			delegateCatastro.actualizarUnidadUso(tbUnidadUso, cliente, listaUnidProrr, tbUnidadUsoNombreComercial);
 
 			respuesta.setId(TO_Respuesta.EXITO);
@@ -4514,6 +4459,7 @@ public class ControladorCatastro {
 	@RequestMapping(value = "darBajaUnidadUso.htm")
 	public @ResponseBody String darBajaUNidadUso_AUUD(HttpServletRequest request) throws Exception {
 		TO_Respuesta rpta = new TO_Respuesta();
+		
 		try {
 			Long numUnidadUso = Util_Request.getLong(request, "numUnidadUso");
 			JSONArray jsonUU = JSONArray.fromObject(request.getParameter("unidades"));
@@ -4527,7 +4473,6 @@ public class ControladorCatastro {
 			delegateCatastro.darBajaUnidadUso(numUnidadUso, tbUnidadUsos);
 			rpta.setId(TO_Respuesta.EXITO);
 			rpta.setMensaje("SE DIO DE BAJA A LA UNIDAD DE USO");
-
 		} catch (Exception ex) {
 			rpta.setId(TO_Respuesta.ERROR_EXCEPCION);
 			rpta.setMensaje("EXCEPTION: " + ex.toString());
@@ -4543,10 +4488,12 @@ public class ControladorCatastro {
 		String idCliente = request.getParameter("idCliente").trim();
 		String idTipoDocumentoT = request.getParameter("tipoDocumento").trim();
 		Boolean informadoInfocorp = false;
+		
 		try {
 			TbClientePK tbClientePK = new TbClientePK(idTipoDocumentoT, idCliente);
 			informadoInfocorp = delegateMAC.buscarClienteReportadoInfocorp(idTipoDocumentoT, idCliente);
 			TableBeanBinding_Cliente tbbCliente = delegateCatastro.getTableBeanBinding_Cliente(tbClientePK);
+			
 			if (tbbCliente != null) {
 				TableBeanBinding_ClienteDireccion tbbcd = delegateCatastro
 						.getTableBeanBinding_ClienteDireccion(tbbCliente.getIdDireccionCliente());
@@ -4581,6 +4528,7 @@ public class ControladorCatastro {
 		Long num_inscricpion = Util_Request.getLong(request, "numInscripcion");
 		TbSuministro tbSuministro;
 		TO_Respuesta rpta = new TO_Respuesta();
+		
 		try {
 			boolean permitirAnulados = false;
 			tbSuministro = delegateCatastro.buscarSuministro(num_inscricpion, permitirAnulados);
@@ -4606,7 +4554,6 @@ public class ControladorCatastro {
 					rpta.setId(TO_Respuesta.FRACASO);
 					rpta.setMensaje("EL SUMINISTRO SE ENCUENTRA ANULADO");
 				}
-
 			} else {
 				rpta.setId(TO_Respuesta.FRACASO);
 				rpta.setMensaje("EL SUMINISTRO NO EXISTE");
@@ -4614,9 +4561,7 @@ public class ControladorCatastro {
 		} catch (NoResultException e) {
 			rpta.setId(TO_Respuesta.ERROR_EXCEPCION);
 			rpta.setMensaje("EXCEPTION: " + e.toString());
-
 		} catch (Exception ex) {
-
 			rpta.setId(TO_Respuesta.ERROR_EXCEPCION);
 			rpta.setMensaje("EXCEPTION: " + ex.toString());
 		}
@@ -4630,6 +4575,7 @@ public class ControladorCatastro {
 		Long numInscripcion = Util_Request.getLong(request, "numInscripcion");
 		SuministroSecuenciaRutasLecturas secuenciaRutasLecturas;
 		TO_Respuesta respuesta = new TO_Respuesta();
+		
 		try {
 			secuenciaRutasLecturas = delegateCatastro.buscarSuministroSecuenciaReparto(numInscripcion);
 			respuesta.setId(TO_Respuesta.EXITO);
@@ -4653,6 +4599,7 @@ public class ControladorCatastro {
 		Long num_inscricpion = Util_Request.getLong(request, "numInscripcion");
 		SuministroConexiones obtenerSuministroConexiones = null;
 		TO_Respuesta respuesta = new TO_Respuesta();
+		
 		try {
 			obtenerSuministroConexiones = delegateCatastro.buscarSuministroConexiones(num_inscricpion);
 			respuesta.setId(TO_Respuesta.EXITO);
@@ -4701,6 +4648,7 @@ public class ControladorCatastro {
 		TbConexionAgua tbConexionAgua;
 		TO_Respuesta rpta = new TO_Respuesta();
 		boolean resultado = true;
+		
 		try {
 			TbSuministro tbSuministro = delegateCatastro.buscarSuministro_E(numInscripcion);
 			tbConexionAgua = delegateCatastro.buscarConexionAgua(numInscripcion);
@@ -4725,10 +4673,10 @@ public class ControladorCatastro {
 			tbConexionAgua.setNumPapeletaInscripcion(numPapeletaInscripcion);
 			tbConexionAgua.setIdSituacionCajaAguaT(idSituacionCajaAgua);
 			resultado = delegateCatastro.actualizarConexionAgua(tbConexionAgua);
+			
 			if (resultado) {
 				rpta.setId(TO_Respuesta.EXITO);
 				rpta.setMensaje("CONEXI&Oacute;N ACTUALIZADA SATIFACTORIAMENTE");
-
 			} else {
 				rpta.setId(TO_Respuesta.FRACASO);
 				rpta.setMensaje("NO SE ACTUALIZ&Oacute; LA CONEXI&Oacute;N");
@@ -4736,9 +4684,7 @@ public class ControladorCatastro {
 		} catch (NoResultException e) {
 			rpta.setId(TO_Respuesta.ERROR_EXCEPCION);
 			rpta.setMensaje("EXCEPTION: " + e.toString());
-
 		} catch (Exception ex) {
-
 			rpta.setId(TO_Respuesta.ERROR_EXCEPCION);
 			rpta.setMensaje("EXCEPTION: " + ex.toString());
 		}
@@ -4807,7 +4753,6 @@ public class ControladorCatastro {
 			if (resultado) {
 				rpta.setId(TO_Respuesta.EXITO);
 				rpta.setMensaje("CONEXI&Oacute;N ACTUALIZADA SATIFACTORIAMENTE");
-
 			} else {
 				rpta.setId(TO_Respuesta.FRACASO);
 				rpta.setMensaje("NO SE ACTUALIZ&Oacute; LA CONEXI&Oacute;N");
@@ -4815,9 +4760,7 @@ public class ControladorCatastro {
 		} catch (NoResultException e) {
 			rpta.setId(TO_Respuesta.ERROR_EXCEPCION);
 			rpta.setMensaje("EXCEPTION: " + e.toString());
-
 		} catch (Exception ex) {
-
 			rpta.setId(TO_Respuesta.ERROR_EXCEPCION);
 			rpta.setMensaje("EXCEPTION: " + ex.toString());
 		}
@@ -4828,6 +4771,7 @@ public class ControladorCatastro {
 	@RequestMapping(value = "guardarPredioDesdeSuministroPadre.htm")
 	public @ResponseBody String guardarPredioDesdeSuministroPadre(HttpServletRequest request) {
 		TO_Respuesta respuesta = new TO_Respuesta();
+		
 		try {
 			// PREDIO
 			Long numInscripcionPadre = Util_Request.getLong(request, "numInscripcionPadre");
@@ -4863,6 +4807,7 @@ public class ControladorCatastro {
 			TbPredio tbPredio = null;
 			TbPredioDireccion tbPredioDireccion = null;
 			TbPredioTitular tbPredioTitular = null;
+			
 			if (numeroPredio == -1) {
 				tbPredio = new TbPredio();
 				tbPredio.setIdUsuarioRegistro(servicioUsuario.getUsuario().getIdUsuario());
@@ -4905,10 +4850,8 @@ public class ControladorCatastro {
 					delegateCatastro.actualizarContrato(buscarContrato);
 				}
 			} else {
-				numPredio = delegateCatastro.actualizarPredioSinComplementario(tbPredio, tbPredioDireccion,
-						tbPredioTitular);
+				numPredio = delegateCatastro.actualizarPredioSinComplementario(tbPredio, tbPredioDireccion, tbPredioTitular);
 			}
-
 			if (numPredio != null) {
 				respuesta.setMensaje("PREDIO GUARDADO SATISFACTORIAMENTE");
 				respuesta.setData("" + numPredio.longValue());
@@ -4935,10 +4878,12 @@ public class ControladorCatastro {
 		Long codigoSumi = Util_Request.getLong(request, "numInscri");
 		SuministroPadreConHIjos suministroPadreConHIjos = null;
 		TO_Respuesta respuesta = new TO_Respuesta();
+		
 		try {
 			suministroPadreConHIjos = delegateCatastro.buscarSuministroPadreConHIjos(codigoSumi);
 			TbSuministro tbSuministro = suministroPadreConHIjos.getTbSuministro();
 			List<ca_TableBeanBinding_Suministros_Hijos> listaSuministroSon = suministroPadreConHIjos.getListaHijos();
+			
 			if (!listaSuministroSon.isEmpty()) {
 				respuesta.setMensaje((listaSuministroSon.size()) + " SUMINISTRO(S) DEPENDIENTE(S)");
 				List<TbCategoria> lCategorias;
@@ -4951,18 +4896,19 @@ public class ControladorCatastro {
 			} else {
 				respuesta.setMensaje("NO TIENE SUMINISTRO(S) DEPENDIENTE(S) ");
 			}
+			
 			if (!tbSuministro.getHabilitado()) {
 				respuesta.setMensaje("EL SUMINISTRO : " + tbSuministro.getNumInscripcion() + " SE ENCUENTRA ANULADO");
 			}
+			
 //            obtener categorias de suministro
 			List<TbCategoria> listaCategorias = delegateCatastro
 					.obtenerCategoriaDelSuministro(tbSuministro.getNumInscripcion());
 			List<TO_ObjetoTipo> listCategorias = Utiles_Convert_Entidad_TO.convierteCategoriaATO(listaCategorias);
-			//
+			
 			JSONObject jSONObject = new JSONObject();
 			jSONObject.put("listaCategorias", listCategorias);
-			jSONObject.put("tbSuministro",
-					helper.Utiles_Convert_Entidad_TO.convierteSuministroSumiSonsATO(tbSuministro, listaSuministroSon));
+			jSONObject.put("tbSuministro", helper.Utiles_Convert_Entidad_TO.convierteSuministroSumiSonsATO(tbSuministro, listaSuministroSon));
 			
 			respuesta.setId(TO_Respuesta.EXITO);
 			respuesta.setData(JSONSerializer.toJSON(jSONObject).toString());
@@ -4982,32 +4928,20 @@ public class ControladorCatastro {
 	@RequestMapping(value = "buscarPredio_AP_Cat.htm")
 	public @ResponseBody String buscarPredio_AP_Cat(ModelMap modelo, HttpServletRequest request) {
 		TO_Respuesta rpta = new TO_Respuesta();
+		
 		try {
-			Long numPredio = Long
-					.parseLong(request.getParameter("numPredio") == null ? "0" : request.getParameter("numPredio"));// request,
-																													// "idProvincia");
-			Integer idProvincia = Integer
-					.parseInt(request.getParameter("idProvincia") == null ? "0" : request.getParameter("idProvincia"));// request,
-																														// "idProvincia");
-			Integer idDistrito = Integer
-					.parseInt(request.getParameter("idDistrito") == null ? "0" : request.getParameter("idDistrito"));// Util_Request.getInt(request,
-																														// "idDistrito");
-			Integer idSector = Integer
-					.parseInt(request.getParameter("idSector") == null ? "0" : request.getParameter("idSector"));// Util_Request.getInt(request,
-																													// "idSector");
-			Integer idManzana = Integer
-					.parseInt(request.getParameter("idManzana") == null ? "0" : request.getParameter("idManzana"));// Util_Request.getInt(request,
-																													// "idManzana");
-			Integer lote = Integer
-					.parseInt(request.getParameter("idLote") == null ? "0" : request.getParameter("idLote"));// Util_Request.getInt(request,
-																												// "idLote");
-			Integer sublote = Integer
-					.parseInt(request.getParameter("idSublote") == null ? "0" : request.getParameter("idSublote"));// Util_Request.getInt(request,
-																													// "idSublote");
+			Long numPredio = Long.parseLong(request.getParameter("numPredio") == null ? "0" : request.getParameter("numPredio"));
+			Integer idProvincia = Integer.parseInt(request.getParameter("idProvincia") == null ? "0" : request.getParameter("idProvincia"));
+			Integer idDistrito = Integer.parseInt(request.getParameter("idDistrito") == null ? "0" : request.getParameter("idDistrito"));
+			Integer idSector = Integer.parseInt(request.getParameter("idSector") == null ? "0" : request.getParameter("idSector"));
+			Integer idManzana = Integer.parseInt(request.getParameter("idManzana") == null ? "0" : request.getParameter("idManzana"));
+			Integer lote = Integer.parseInt(request.getParameter("idLote") == null ? "0" : request.getParameter("idLote"));
+			Integer sublote = Integer.parseInt(request.getParameter("idSublote") == null ? "0" : request.getParameter("idSublote"));
 			String direccion = request.getParameter("direccion");
 			Integer tipo_busq = Util_Request.getInt(request, "tipo_busq");
 			Long numInscripcion = Util_Request.getLong(request, "numSuministro");
 			List<TbPredio> lista = new ArrayList<TbPredio>(1);
+			
 			switch (tipo_busq) {
 			case 1:
 				lista = delegateCatastro.buscarPredios_AP_Cat(numPredio, null, 1, 1, "", 0, 0, null);
@@ -5029,6 +4963,7 @@ public class ControladorCatastro {
 			JSONArray data = new JSONArray();
 			JSONObject objeto = new JSONObject();
 			String titular;
+			
 			if (lista.size() > 0) {
 				for (TbPredio predio : lista) {
 					JSONObject obj = new JSONObject();
@@ -5043,15 +4978,11 @@ public class ControladorCatastro {
 					obj.put("direccion", predio.getDireccionPredioConjunta());
 					idProvincia = predio.getTbManzana().getTbManzanaPK().getIdProvincia();
 					idDistrito = predio.getTbManzana().getTbManzanaPK().getIdDistrito();
+					
 					if (predio.getTbPredioTitular() != null) {
 						TbPredioTitular predioTitular = predio.getTbPredioTitular();
 						titular = Funciones.getNombreCompletoApellidosNombre(predioTitular.getNombre(),
 								predioTitular.getApellidoPaterno(), predioTitular.getApellidoMaterno());
-//                        if (predio.getTbPredioTitular().getApellidoPaterno() != null && predio.getTbPredioTitular().getApellidoPaterno() != null) {
-//                            titular = predio.getTbPredioTitular().getApellidoPaterno() + " " + predio.getTbPredioTitular().getApellidoMaterno() + " " + predio.getTbPredioTitular().getNombre();
-//                        } else {
-//                            titular = predio.getTbPredioTitular().getNombre();
-//                        }
 					} else {
 						titular = "NO TIENE ASIGNADO UN TITULAR";
 					}
@@ -5083,6 +5014,7 @@ public class ControladorCatastro {
 	@RequestMapping(value = "buscarSuministro_BSU.htm")
 	public @ResponseBody String buscarSuministro__BSU(ModelMap modelo, HttpServletRequest request) {
 		TO_Respuesta rpta = new TO_Respuesta();
+		
 		try {
 			Long numInscripcion = Long.parseLong(
 					request.getParameter("numInscripcion") == null ? "0" : request.getParameter("numInscripcion"));
@@ -5113,13 +5045,14 @@ public class ControladorCatastro {
 							|| request.getParameter("idDistritoBusqueda").isEmpty()) ? "0"
 									: request.getParameter("idDistritoBusqueda"));
 			Boolean anulados = Util_Request.getBoolean(request, "anulados");
+			
 			if (anulados == null) {
 				anulados = true;
 			}
 
-//            System.out.println("" + anulados);
 			List<ca_TableBeanBinding_Suministros_x_CodCastastral> lista = null;
 			JSONObject resp = new JSONObject();
+			
 			if (tipo_busq == 1) {
 				lista = delegateCatastro.buscarSuministros_especifico(numInscripcion);
 				if (lista != null && lista.size() > 0) {
@@ -5136,20 +5069,19 @@ public class ControladorCatastro {
 					rpta.setId(TO_Respuesta.FRACASO);
 					rpta.setMensaje("NO SE ENCONTR&Oacute; SUMINISTRO");
 				}
-
 			} else if (tipo_busq == 2) {
 				lista = delegateCatastro.buscarSuministros_CodCast(idProvincia, idDistrito, idSector, idManzana,
 						(lote == null ? -1 : lote), (sublote == null ? -1 : sublote));
 				if (lista != null) {
-					List<ca_TableBeanBinding_Suministros_x_CodCastastral> listaf = new ArrayList<ca_TableBeanBinding_Suministros_x_CodCastastral>(
-							lista.size());
+					List<ca_TableBeanBinding_Suministros_x_CodCastastral> listaf = new ArrayList<ca_TableBeanBinding_Suministros_x_CodCastastral>(lista.size());
+					
 					for (ca_TableBeanBinding_Suministros_x_CodCastastral ca : lista) {
 						if (anulados == true || ca.isHabilitado()) {
 							listaf.add(ca);
 						}
 					}
+					
 					if (!listaf.isEmpty()) {
-//                        int total = (int) listaf.get(0).getId_ciclo();
 						int total;
 						if (!anulados) {
 							total = listaf.size();
@@ -5312,8 +5244,8 @@ public class ControladorCatastro {
 		int idSector = Util_Request.getInt(request, "idSector");
 
 		TbSectorComercial sectorComercial = null;
-
 		TO_Respuesta respuesta = new TO_Respuesta();
+		
 		try {
 			sectorComercial = delegateCatastro.buscarSectorComercial(idSector, idProv, idDist);
 			if (sectorComercial != null) {
@@ -5347,6 +5279,7 @@ public class ControladorCatastro {
 		Integer idSector = Util_Request.getInt(request, "idSector");
 		TO_Respuesta respuesta = new TO_Respuesta();
 		boolean guardado = true;
+		
 		try {
 			idSector = (idSector == null ? 0 : idSector);
 			TbSectorComercial tbSectorComercial = delegateCatastro.buscarSectorComercial(idSector, idProvincia,
@@ -5387,6 +5320,7 @@ public class ControladorCatastro {
 	public @ResponseBody String eliminarSectorComercial(ModelMap modelo, HttpServletRequest request) throws Exception {
 		TO_Respuesta respuesta = new TO_Respuesta();
 		boolean elimino = false;
+		
 		try {
 			int idProvincia = Util_Request.getInt(request, "idProvincia");
 			int idDistrito = Util_Request.getInt(request, "idDistrito");
@@ -5418,6 +5352,7 @@ public class ControladorCatastro {
 		int idSector = Util_Request.getInt(request, "idSector");
 		List<ca_TableBeanBinding_ManzanasBySectorComercial> listaManzanasbySectorcomercial = null;
 		TO_Respuesta respuesta = new TO_Respuesta();
+		
 		try {
 			listaManzanasbySectorcomercial = delegateCatastro.getManzanasBySectorComercial(idProv, idDist, idSector);
 			if (listaManzanasbySectorcomercial != null) {
@@ -5448,6 +5383,7 @@ public class ControladorCatastro {
 	public @ResponseBody String guardarTbManzana(ModelMap model, HttpServletRequest request) {
 		String msg = "";
 		TO_Respuesta respuesta = new TO_Respuesta();
+		
 		try {
 			int idProv = Util_Request.getInt(request, "idProvi");
 			int idDist = Util_Request.getInt(request, "idDistri");
@@ -5457,6 +5393,7 @@ public class ControladorCatastro {
 			boolean esUpdate = Util_Request.getBoolean(request, "isUpdate");
 			TbManzana tbManzana = null;
 			String descManzana = "MANZANA " + nuevoIdManzana;
+			
 			if (esUpdate) {
 				tbManzana = delegateCatastro.buscarTbManzana(new TbManzanaPK(nuevoIdManzana, idSector, idProv, idDist));
 				if (tbManzana == null) {
@@ -5470,7 +5407,6 @@ public class ControladorCatastro {
 					respuesta.setMensaje(msg);
 					respuesta.setId(TO_Respuesta.EXITO);
 				}
-
 			} else {
 				tbManzana = delegateCatastro.buscarTbManzana(new TbManzanaPK(nuevoIdManzana, idSector, idProv, idDist));
 				if (tbManzana == null) {
@@ -5499,6 +5435,7 @@ public class ControladorCatastro {
 	public @ResponseBody String actualizarPredioAP_Cat(ModelMap model, HttpServletRequest request) {
 
 		TO_Respuesta rpta = new TO_Respuesta();
+		
 		try {
 			Long numPredio = Util_Request.getLong(request, "numPredio");
 			String idEstado = Util_Request.getString(request, "idEstado");
@@ -5538,9 +5475,9 @@ public class ControladorCatastro {
 			String idDistritoTit = request.getParameter("idDistritoTit");
 			String isActClien = request.getParameter("isActClien");
 			Long numSuministroElectrico = Util_Request.getLong(request, "numSuministroElectrico");
+			
 			/* DATOS PARA LAS CONEXIONES DEL PREDIO */
-			JSONObject jsonodcp = JSONObject.fromObject(Util_Request.getString(request, "toDatosConexionesPredio"),
-					JSON_Util.getJsonConfigMayus());
+			JSONObject jsonodcp = JSONObject.fromObject(Util_Request.getString(request, "toDatosConexionesPredio"), JSON_Util.getJsonConfigMayus());
 
 			// ------------------clases-------------------------
 			TbPredio predio = new TbPredio(numPredio);
@@ -5596,6 +5533,7 @@ public class ControladorCatastro {
 			predioDireccion.setReferencia(referencia);
 			predioDireccion.setTbPredio(predio);
 			TbPredioTitular predioTitular = null;
+			
 			if (!idTipoDoc.equals("0") && Boolean.parseBoolean(isActClien)) {
 				predioTitular = new TbPredioTitular(numPredio);
 				predioTitular.setIdCliente(idCliente);
@@ -5609,12 +5547,11 @@ public class ControladorCatastro {
 				predioTitular.setIdProvincia(Integer.parseInt(idProvinciaTit));
 				predioTitular.setNombre(nombreTit);
 			}
-			String msg = delegateCatastro.actualizarPredio(predio, predioComplementario, predioDireccion,
-					predioTitular);
+			
+			String msg = delegateCatastro.actualizarPredio(predio, predioComplementario, predioDireccion, predioTitular);
 			String[] aux = msg.split("-");
 			rpta.setId(Integer.parseInt(aux[0]));
 			rpta.setMensaje(aux[1]);
-
 		} catch (ExceptionAdministrarPredio ex) {
 			rpta.setId(TO_Respuesta.FRACASO);
 			rpta.setMensaje(ex.toString());
@@ -5630,11 +5567,12 @@ public class ControladorCatastro {
 	@RequestMapping(value = "mostrarZonasCatastroByProvinciaDistrito.htm")
 	public @ResponseBody String cargarListaZonasByProvinciaDistrito(ModelMap modelo, HttpServletRequest request)
 			throws Exception {
+		
 		int idProv = Util_Request.getInt(request, "idProvi");
 		int idDist = Util_Request.getInt(request, "idDistri");
 		List<ca_TableBeanBinding_ZonasByProvinciaDistrito> listaZonas;
 		TO_Respuesta respuesta = new TO_Respuesta();
-//        System.out.println("Buscando Zonas...");
+		
 		try {
 			listaZonas = delegateCatastro.getZonasByProvinciaDistrito(idProv, idDist);
 			if (listaZonas != null) {
@@ -5667,6 +5605,7 @@ public class ControladorCatastro {
 		int idDist = Util_Request.getInt(request, "idDistri");
 		List<ca_TableBeanBinding_ViasByProvinciaDistrito> listaVias = null;
 		TO_Respuesta respuesta = new TO_Respuesta();
+		
 		try {
 			listaVias = delegateCatastro.getViasByProvinciaDistrito(idProv, idDist);
 			if (listaVias != null) {
@@ -5699,6 +5638,7 @@ public class ControladorCatastro {
 		Integer idDististro = Util_Request.getInt(request, "idDistrito");
 		List<TO_ProyectoConexiones> listaProyectos;
 		TO_Respuesta respuesta = new TO_Respuesta();
+		
 		try {
 			listaProyectos = delegateCatastro.obtenerProyectoConexionesByProvinciaDistrito(idProvincia, idDististro);
 			if (listaProyectos != null && !listaProyectos.isEmpty()) {
@@ -5724,6 +5664,7 @@ public class ControladorCatastro {
 	public @ResponseBody String guardarTbZona(ModelMap model, HttpServletRequest request) {
 		String msg;
 		TO_Respuesta respuesta = new TO_Respuesta();
+		
 		try {
 			int idProv = Util_Request.getInt(request, "idProvi");
 			int idDist = Util_Request.getInt(request, "idDistri");
@@ -5741,8 +5682,8 @@ public class ControladorCatastro {
 			BigDecimal horasAbastecimiento = Util_Request.getBigDecimal(request, "horasAbastecimiento");
 			BigDecimal diasAbastecimiento = Util_Request.getBigDecimal(request, "diasAbastecimiento");
 			BigDecimal presionPromedioMca = Util_Request.getBigDecimal(request, "presionPromedioMca");
-
 			TbZona tbZona;
+			
 			if (esUpdate) {
 				tbZona = delegateCatastro.buscarZona(idNumZona);
 				if (tbZona == null) {
@@ -5807,6 +5748,7 @@ public class ControladorCatastro {
 	public @ResponseBody String guardarTbVia(ModelMap model, HttpServletRequest request) {
 		String msg = "";
 		TO_Respuesta respuesta = new TO_Respuesta();
+		
 		try {
 			int idProv = Util_Request.getInt(request, "idProvi");
 			int idDist = Util_Request.getInt(request, "idDistri");
@@ -5817,6 +5759,7 @@ public class ControladorCatastro {
 			String descVia = Util_Request.getString(request, "descVia");
 			boolean esUpdate = Util_Request.getBoolean(request, "isUpdate");
 			TbVia tbVia = null;
+			
 			if (esUpdate) {
 				tbVia = delegateCatastro.buscarVia(idNumVia);
 				if (tbVia == null) {
@@ -5834,7 +5777,6 @@ public class ControladorCatastro {
 					respuesta.setData("" + tbVia.getNumVia());
 					respuesta.setId(TO_Respuesta.EXITO);
 				}
-
 			} else {
 				tbVia = new TbVia();
 				tbVia.setTbDistrito(new TbDistrito(new TbDistritoPK(idProv, idDist)));
@@ -5847,7 +5789,6 @@ public class ControladorCatastro {
 				respuesta.setMensaje(msg);
 				respuesta.setData("" + tbVia.getNumVia());
 				respuesta.setId(TO_Respuesta.EXITO);
-
 			}
 		} catch (Exception ex) {
 			respuesta.setMensaje("EXCEPCI&Oacute;N: " + ex.toString());
@@ -5924,16 +5865,15 @@ public class ControladorCatastro {
 				JSONObject jsono = array.getJSONObject(i);
 				lista.add(new TO_SuministroGrupo(jsono.getLong("numInscripcion"), jsono.getInt("numGrupo")));
 			}
-			List<TO_SuministroGrupo> listaSuministroGrupos = delegateCatastro.asignarGruposASuministros(lista,
-					grupoParaImpresionRecibos);
-			// NO TOCAR
-			if (listaSuministroGrupos == null || listaSuministroGrupos.isEmpty()) {
-				respuesta.setMensaje("SE ASIGNARON LOS GRUPOS SATISFACTORIAMENTE");
-				respuesta.setId(TO_Respuesta.FRACASO);
-			} else {
+			List<TO_SuministroGrupo> listaSuministroGrupos = delegateCatastro.asignarGruposASuministros(lista, grupoParaImpresionRecibos);
+			
+			if (listaSuministroGrupos != null && !listaSuministroGrupos.isEmpty()) {
 				respuesta.setData(JSONSerializer.toJSON(listaSuministroGrupos).toString());
-				respuesta.setId(TO_Respuesta.EXITO);
+				respuesta.setId(TO_Respuesta.FRACASO);
 				respuesta.setMensaje("REVISE LOS SUMINISTROS MOSTRADOS ABAJO, POR QUE NO SE PUDO ASIGNAR SU GRUPO");
+			} else {
+				respuesta.setMensaje("SE ASIGNARON LOS GRUPOS SATISFACTORIAMENTE");
+				respuesta.setId(TO_Respuesta.EXITO);
 			}
 		} catch (Exception ex) {
 			respuesta.setMensaje("EXCEPCI&Oacute;N: " + ex.toString());
@@ -6554,14 +6494,17 @@ public class ControladorCatastro {
 		JSONObject obj = new JSONObject();
 		JSONArray array = new JSONArray();
 		boolean flag_existe_ruta_en_distrito = false;
+		
 		try {
 			List<TbRutaLectura> rutaLectura = delegateMedicion.buscaRutaLectura(idProvincia, idDistrito);
+			
 			for (TbRutaLectura tbRutaLectura : rutaLectura) {
 				if (tbRutaLectura.getNumCorrRutaLectura() == idRuta) {
 					flag_existe_ruta_en_distrito = true;
 					break;
 				}
 			}
+			
 			if (flag_existe_ruta_en_distrito) {
 				lista1 = delegateCatastro.buscarSecuenciasRutaLectura(idRuta);
 				if (lista1.size() > 0) {
@@ -6585,13 +6528,11 @@ public class ControladorCatastro {
 						rpta.setId(TO_Respuesta.FRACASO);
 						rpta.setMensaje("EL GRUPO NO CUENTA CON SUMINISTROS ASIGNADOS");
 					}
-
 				}
 			} else {
 				rpta.setId(TO_Respuesta.FRACASO);
 				rpta.setMensaje("LA RUTA LECTURA NO EXISTE EN ESTE DISTRITO");
 			}
-
 		} catch (Exception e) {
 			rpta.setId(TO_Respuesta.ERROR_EXCEPCION);
 			rpta.setMensaje("EXCEPTION:" + e.toString());
@@ -6604,23 +6545,27 @@ public class ControladorCatastro {
 
 	@RequestMapping(value = "secuenciarSuministros_x_Grupo.htm")
 	public @ResponseBody String secuenciarSuministros_x_Grupo(ModelMap model, HttpServletRequest request) {
+		
 		TO_Respuesta respuesta = new TO_Respuesta();
 		List<TO_SecuenciarSuministro_x_Grupo> lista_suministro = new ArrayList<TO_SecuenciarSuministro_x_Grupo>();
+		
 		try {
 			JSONArray array = JSONArray.fromObject(request.getParameter("data"));
+			
 			for (int i = 0; i < array.size(); i++) {
 				JSONObject jsono = array.getJSONObject(i);
 				lista_suministro.add(new TO_SecuenciarSuministro_x_Grupo(jsono.getLong("numInscripcion"),
 						jsono.getInt("numRuta"), jsono.getInt("secuencia")));
 			}
+			
 			List<Long> listaSuministroGrupos = delegateCatastro.secuenciarSuministros_x_Grupo(lista_suministro);
-			// NO TOCAR
+			
 			if (listaSuministroGrupos == null || listaSuministroGrupos.isEmpty()) {
-				respuesta.setMensaje("SE ASIGNARON LOS GRUPOS SATISFACTORIAMENTE");
-				respuesta.setId(TO_Respuesta.FRACASO);
-			} else {
-				respuesta.setData(JSONSerializer.toJSON(listaSuministroGrupos).toString());
 				respuesta.setId(TO_Respuesta.EXITO);
+				respuesta.setMensaje("SE ASIGNARON LOS GRUPOS SATISFACTORIAMENTE");
+			} else {
+				respuesta.setId(TO_Respuesta.FRACASO);
+				respuesta.setData(JSONSerializer.toJSON(listaSuministroGrupos).toString());
 				respuesta.setMensaje("REVISE LOS SUMINISTROS MOSTRADOS ABAJO, POR QUE NO SE PUDO ASIGNAR A LA RUTA");
 			}
 		} catch (Exception ex) {
@@ -6635,6 +6580,7 @@ public class ControladorCatastro {
 	@RequestMapping(value = "verificarPredioFactibilidad.htm")
 	public @ResponseBody String verificarPredioFactibilidad(ModelMap model, HttpServletRequest request) {
 		TO_Respuesta respuesta = new TO_Respuesta();
+		
 		try {
 			int idProvincia = Integer.parseInt(request.getParameter("idProvincia"));
 			int idDistrito = Integer.parseInt(request.getParameter("idDistrito"));
