@@ -806,7 +806,6 @@ public class GestionDelegate implements Serializable {
     }
 
     public List<TableBeanBinding_MantenimientoMedidor> getListaMantenimientoMedidor23(String idMedidor, TbMovimientoMedidor tbMovimientoMedidor) throws Exception {
-
         return this.gestionFacadeRemote.buscarListaMantenimientoMedidor23(idMedidor, tbMovimientoMedidor);
     }
 

@@ -1011,7 +1011,7 @@ public class AdministrarTablasDAO implements AdministrarTablasDAOLocal {
     ScheduledExecutorService ses = Executors.newScheduledThreadPool(1);
     ses.schedule(new Runnable() {
       @Override
-      public void run() {8
+      public void run() {
         bussinessSolicitudesLocal
             .anularRegistroClienteOficinaVirtualNoConfirmado(idCorrClienteOficinaVirtual);
       }

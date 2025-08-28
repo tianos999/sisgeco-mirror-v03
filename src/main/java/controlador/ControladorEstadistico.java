@@ -37,6 +37,7 @@ import net.sf.json.JSONSerializer;
 import org.hibernate.exception.ConstraintViolationException;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.ModelMap;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -59,9 +60,12 @@ import to.TO_Respuesta;
 public class ControladorEstadistico {
 
   private static Logger verlog = LoggerFactory.getLogger(ControladorEstadistico.class);
-
+  
+  @Autowired
   private GestionDelegate delegateCM;
+  @Autowired
   private servicio.Listas myListas;
+  @Autowired
   private DelegateGerencial delegateGerencial;
 
   @PostConstruct
@@ -96,6 +100,7 @@ public class ControladorEstadistico {
   @RequestMapping(value = "generarEstadisticos.htm")
   public @ResponseBody String generarEstadisticos(ModelMap modelo, HttpServletRequest req,
       HttpServletResponse res) {
+	  
     try {
       String parametros_request = Util_Request.getString(req, "parametros");
       JSONArray array_parametros = JSONArray.fromObject(parametros_request);
@@ -103,11 +108,13 @@ public class ControladorEstadistico {
       Map parametros = Utiles_Varios.obtenerParametrosRequestFromArrayJSON(array_parametros);
       parametros.put("SUBREPORT_DIR", helper.Utiles_Recursos.getSUBREPORT_DIR());
       String format = Util_Request.getString(req, "format");
+      
       if (format.equals("xls")) {
         parametros.put("flag_excel", true);
       } else if (format.equals("pdf")) {
         parametros.put("flag_excel", false);
       }
+      
       switch (nro_rep) {
         case 1:
           visualizarReporteWeb(format, parametros, "Rep_OI_Estadistica_Conexiones_Mes", req, res,
@@ -147,14 +154,10 @@ public class ControladorEstadistico {
           }
           break;
         case 7:
-          // if(!Fecha.esPeriodoValido(mes, anio))throw new ExceptionComercial("EL PERIODO INDICADO
-          // PARA GENERAR EL REPORTE ES MAYOR AL PERIODO ACTUAL");
           visualizarReporteWeb(format, parametros, "Rep_OI_Facturacion_Bruta_Ventas_Totales_Mes_V2",
               req, res, "FACTURACION BRUTA - VENTAS TOTALES DEL MES");
           break;
         case 8:
-          // if(!Fecha.esPeriodoValido(mes, anio))throw new ExceptionComercial("EL PERIODO INDICADO
-          // PARA GENERAR EL REPORTE ES MAYOR AL PERIODO ACTUAL");
           visualizarReporteWeb(format, parametros,
               "Rep_OI_Facturacion_Colaterales_Por_Mes_Provincia_Distrito_V2", req, res,
               "ESTADISTICA COLATERALES POR MES");
@@ -162,13 +165,7 @@ public class ControladorEstadistico {
         case 9:
           visualizarReporteWeb(format, parametros, "Rep_OI_Facturacion_Neta_Ventas_Totales_Mes",
               req, res, "FACTURACION VENTAS TOTALES DEL MES");
-          break;/*
-                 * case 12: visualizarReporteWeb(format, parametros,
-                 * "Rep_OI_Resumen_Notas_Abono_Mes", req, res,
-                 * "RESUMEN DE NOTAS DE ABONO EMITIDAS EN EL MES"); break; case 13:
-                 * visualizarReporteWeb(format, parametros, "Rep_OI_Resumen_Notas_Cargo_Mes", req,
-                 * res, "RESUMEN DE NOTAS DE CARGO EMITIDAS EN EL MES"); break;
-                 */
+          break;
         case 14:
           visualizarReporteWeb(format, parametros, "Rep_OI_ReporteMensualReclamoPorTipo", req, res,
               "ESTADÍSTICA MENSUAL DE RECLAMOS POR TIPO");
@@ -176,10 +173,7 @@ public class ControladorEstadistico {
         case 15:
           visualizarReporteWeb(format, parametros, "Rep_OI_Resumen_Cobranza_Total_Mes", req, res,
               "RESUMEN DE COBRANZA TOTAL DEL MES");
-          break;/*
-                 * case 16: visualizarReporteWeb(format, parametros, "Rep_Cob_Provision_Dudosa",
-                 * req, res, "PROVISION COBRANZA DUDOSA"); break;
-                 */
+          break;
         case 17:
           visualizarReporteWeb(format, parametros,
               "Rep_OI_detalle_cargos_recibos_convenio_por_anio", req, res,
@@ -227,7 +221,6 @@ public class ControladorEstadistico {
               "CONSUMO ATRIBUIBLE");
           break;
       }
-
     } catch (Exception ex) {
       verlog.warn(ex.toString(), ex);
     }
@@ -237,6 +230,7 @@ public class ControladorEstadistico {
   @RequestMapping(value = "generarReporteGerencial.htm")
   public @ResponseBody String generarReporteGerencial(ModelMap modelo, HttpServletRequest req,
       HttpServletResponse res) {
+	  
     try {
       String parametros_request = Util_Request.getString(req, "parametros");
       JSONArray array_parametros = JSONArray.fromObject(parametros_request);
@@ -244,11 +238,13 @@ public class ControladorEstadistico {
       Map parametros = Utiles_Varios.obtenerParametrosRequestFromArrayJSON(array_parametros);
       parametros.put("SUBREPORT_DIR", helper.Utiles_Recursos.getSUBREPORT_DIR());
       String format = Util_Request.getString(req, "format");
+      
       if (format.equals("xls")) {
         parametros.put("flag_excel", true);
       } else if (format.equals("pdf")) {
         parametros.put("flag_excel", false);
       }
+      
       switch (nro_rep) {
         case 1:
           visualizarReporteWeb(format, parametros, "Rep_OI_IngresosPorMesPorDistritosDiariosTest",
@@ -267,14 +263,10 @@ public class ControladorEstadistico {
               "TICKETS DE RECAUDACIÓN DE LOS CARS");
           break;
         case 5:
-          // if(!Fecha.esPeriodoValido(mes, anio))throw new ExceptionComercial("EL PERIODO INDICADO
-          // PARA GENERAR EL REPORTE ES MAYOR AL PERIODO ACTUAL");
           visualizarReporteWeb(format, parametros, "Rep_OI_IngresosDiariosPorMesZonales", req, res,
               "INGRESOS DIARIOS POR ZONALES");
           break;
         case 6:
-          // if(!Fecha.esPeriodoValido(mes, anio))throw new ExceptionComercial("EL PERIODO INDICADO
-          // PARA GENERAR EL REPORTE ES MAYOR AL PERIODO ACTUAL");
           if (format.equals("xls")) {
             visualizarReporteWeb(format, parametros, "Rep_OI_ResumenCobranzaDetalladaExcel", req,
                 res, "DETALLE COBRANZA DIARIA POR ZONALES");
@@ -357,6 +349,7 @@ public class ControladorEstadistico {
   public void generarReporteWeb(String tipo, Map<String, String> params, String reporte,
       HttpServletRequest req, HttpServletResponse res, String fileName)
       throws ClassNotFoundException {
+	  
     if (tipo.trim().equalsIgnoreCase("pdf")) {
       tipo = "application/pdf";
     } else if (tipo.trim().equalsIgnoreCase("xls")) {
@@ -364,17 +357,18 @@ public class ControladorEstadistico {
     } else {
       tipo = "text/html";
     }
+    
     try {
       JRExporter exporter = null;
       Iterator it = params.entrySet().iterator();
       List jasperPrintList = new ArrayList<JasperPrint>();
+      
       while (it.hasNext()) {
         Map.Entry e = (Map.Entry) it.next();
         if (e.getValue() instanceof HashMap) {
           Map parAux = (HashMap) e.getValue();
           JasperPrint jasperPrintAux = delegateCM.generarReporte(e.getKey().toString(), parAux);
           jasperPrintList.add(jasperPrintAux);
-          // exporterParameter=JRExporterParameter.JASPER_PRINT_LIST;
         }
       }
       JasperPrint jasperPrint = delegateCM.generarReporte(reporte, params);
@@ -383,11 +377,13 @@ public class ControladorEstadistico {
       JRExporterParameter exporterParameter =
           (mayorAcero) ? JRExporterParameter.JASPER_PRINT_LIST : JRExporterParameter.JASPER_PRINT;
       Object obj = (mayorAcero) ? jasperPrintList : jasperPrint;
+      
       if (mayorAcero) {
         jasperPrintList.add(0, jasperPrint);
       }
 
       HttpServletResponse response = res;
+      
       if (req.getQueryString().indexOf("&visorpdf") == -1) {
         response.setHeader("Content-Disposition", "attachment; filename=\"" + fileName + ".pdf\";");
       } else {
@@ -397,10 +393,8 @@ public class ControladorEstadistico {
 
       if ("application/pdf".equals(tipo)) {
         exporter = new JRPdfExporter();
-        // exporter.setParameter(JRExporterParameter.JASPER_PRINT, jasperPrint);
         exporter.setParameter(exporterParameter, obj);
         exporter.setParameter(JRExporterParameter.OUTPUT_STREAM, response.getOutputStream());
-
       } else if ("text/html".equals(tipo)) {
         exporter = new JRHtmlExporter();
         exporter.setParameter(exporterParameter, obj);
@@ -417,10 +411,10 @@ public class ControladorEstadistico {
         exporter.setParameter(JRXlsExporterParameter.IS_REMOVE_EMPTY_SPACE_BETWEEN_ROWS,
             Boolean.TRUE);
       }
+      
       if (exporter != null) {
         exporter.exportReport();
       }
-
     } catch (Exception ex) {
       verlog.warn(ex.toString(), ex);
     }
@@ -431,6 +425,7 @@ public class ControladorEstadistico {
       throws Exception {
     TO_Respuesta respuesta = new TO_Respuesta();
     String usuarioDni = "";
+    
     try {
       Long idCorrTbZonalJefe = Util_Request.getLong(request, "idCorrTbZonalJefe");
       Long idCorrZonal = Util_Request.getLong(request, "idCorrZonal");
@@ -444,12 +439,14 @@ public class ControladorEstadistico {
 
       String msje;
       TbZonalJefe tbZonalJefe = new TbZonalJefe();
+      
       if (idCorrTbZonalJefe != -1) {
         tbZonalJefe.setIdCorrTbZonalJefe(idCorrTbZonalJefe);
         msje = "SE ACTUALIZO SATISFACTORIAMENTE. REDIRECCIONANDO...";
       } else {
         msje = "SE REGISTRO SATISFACTORIAMENTE. REDIRECCIONANDO...";
       }
+      
       tbZonalJefe.setTbZonal(new TbZonal(idCorrZonal));
       tbZonalJefe.setUsuarioDni(usuarioDni);
       tbZonalJefe.setUsuarioApellidoPaterno(usuarioApellidoPaterno);
@@ -463,17 +460,16 @@ public class ControladorEstadistico {
       respuesta.setData("" + tbZonalJefe.getIdCorrTbZonalJefe());
       respuesta.setId(TO_Respuesta.EXITO);
       respuesta.setMensaje(msje);
-
     } catch (ConstraintViolationException ex) {
       respuesta.setId(TO_Respuesta.FRACASO);
       respuesta.setMensaje("USUARIO CON DNI Nro " + usuarioDni + " YA ESTÉ ASIGNADO A UNA ZONAL");
-
     } catch (Exception ex) {
       respuesta.setId(TO_Respuesta.ERROR_EXCEPCION);
       respuesta.setMensaje(ex.getMessage());
       verlog.warn("registrarJefeZonal.htm", ex);
       verlog.warn("registrarJefeZonal.htm", ((SQLException) ex).getNextException());
     }
+    
     return JSONSerializer.toJSON(respuesta).toString();
   }
 
@@ -487,7 +483,6 @@ public class ControladorEstadistico {
       delegateGerencial.eliminarTbZonalJefe(tbZonalJefe);
       respuesta.setId(TO_Respuesta.EXITO);
       respuesta.setMensaje("JEFE ZONAL SE ELIMINO SATISFACTORIAMENTE");
-
     } catch (ExceptionComercial ec) {
       respuesta.setId(TO_Respuesta.FRACASO);
       respuesta.setMensaje(ec.toString());
@@ -504,6 +499,7 @@ public class ControladorEstadistico {
   public @ResponseBody String registrarZonal(ModelMap modelo, HttpServletRequest request)
       throws Exception {
     TO_Respuesta respuesta = new TO_Respuesta();
+    
     try {
       Long idCorrZonal = Util_Request.getLong(request, "idCorrTbZonal");
       String descripcionZonal = Util_Request.getString(request, "descripcionZonal");
@@ -511,6 +507,7 @@ public class ControladorEstadistico {
 
       String msje;
       TbZonal tbZonal = new TbZonal();
+      
       if (idCorrZonal != -1) {
         tbZonal.setIdCorrZonal(idCorrZonal);
         msje = "SE ACTUALIZO SATISFACTORIAMENTE. REDIRECCIONANDO...";
@@ -525,7 +522,6 @@ public class ControladorEstadistico {
       respuesta.setData("" + tbZonal.getIdCorrZonal());
       respuesta.setId(TO_Respuesta.EXITO);
       respuesta.setMensaje(msje);
-
     } catch (Exception ex) {
       respuesta.setId(TO_Respuesta.ERROR_EXCEPCION);
       respuesta.setMensaje(ex.getMessage());
@@ -539,12 +535,12 @@ public class ControladorEstadistico {
     TO_Respuesta respuesta = new TO_Respuesta();
     Long idCorrTbZonal = Util_Request.getLong(req, "idCorrTbZonal");
     TbZonal tbZonal;
+    
     try {
       tbZonal = delegateGerencial.buscarTbZonal(idCorrTbZonal);
       delegateGerencial.eliminarTbZonal(tbZonal);
       respuesta.setId(TO_Respuesta.EXITO);
       respuesta.setMensaje("ZONAL DE ELIMINO CORRECTEMENTE");
-
     } catch (ExceptionComercial ec) {
       respuesta.setId(TO_Respuesta.FRACASO);
       respuesta.setMensaje(ec.getMessage());
@@ -562,8 +558,8 @@ public class ControladorEstadistico {
       HttpServletRequest request) throws Exception {
     TO_Respuesta respuesta = new TO_Respuesta();
     String usuarioDni = "";
+    
     try {
-      // System.out.println("entro 1");
       verlog.warn("entro 1");
       Long idCorrTbZonalCoordinadorComercial =
           Util_Request.getLong(request, "idCorrTbZonalCoordinadorComercial");
@@ -578,16 +574,14 @@ public class ControladorEstadistico {
 
       String msje;
       TbZonalCoordinadorComercial tbZonalCoordinadorComercial = new TbZonalCoordinadorComercial();
-      // System.out.println("entro 2");
+      
       if (idCorrTbZonalCoordinadorComercial != -1) {
-        // System.out.println("entro 3");
-        tbZonalCoordinadorComercial
-            .setIdCorrTbZonalCoordinadorComercial(idCorrTbZonalCoordinadorComercial);
+        tbZonalCoordinadorComercial.setIdCorrTbZonalCoordinadorComercial(idCorrTbZonalCoordinadorComercial);
         msje = "SE ACTUALIZO SATISFACTORIAMENTE. REDIRECCIONANDO...";
       } else {
-        // System.out.println("entro 4");
         msje = "SE REGISTRO SATISFACTORIAMENTE. REDIRECCIONANDO...";
       }
+      
       tbZonalCoordinadorComercial.setTbZonal(new TbZonal(idCorrZonal));
       tbZonalCoordinadorComercial.setUsuarioDni(usuarioDni);
       tbZonalCoordinadorComercial.setUsuarioApellidoPaterno(usuarioApellidoPaterno);
@@ -597,18 +591,14 @@ public class ControladorEstadistico {
       tbZonalCoordinadorComercial.setFlagActivo(flagActivo);
       tbZonalCoordinadorComercial.setFirmaDigital(firmaDigital);
 
-      tbZonalCoordinadorComercial =
-          delegateGerencial.registrarTbZonalCoordinadorComercial(tbZonalCoordinadorComercial);
-      respuesta
-          .setData(tbZonalCoordinadorComercial.getIdCorrTbZonalCoordinadorComercial().toString());
+      tbZonalCoordinadorComercial = delegateGerencial.registrarTbZonalCoordinadorComercial(tbZonalCoordinadorComercial);
+      respuesta.setData(tbZonalCoordinadorComercial.getIdCorrTbZonalCoordinadorComercial().toString());
       respuesta.setId(TO_Respuesta.EXITO);
       respuesta.setMensaje(msje);
-
     } catch (ConstraintViolationException ex) {
       respuesta.setId(TO_Respuesta.FRACASO);
       respuesta.setMensaje("USUARIO CON DNI Nro " + usuarioDni + " YA ESTÁ ASIGNADO A UNA ZONAL");
     } catch (Exception ex) {
-      // System.out.println("error de ingreso");
       respuesta.setId(TO_Respuesta.ERROR_EXCEPCION);
       respuesta.setMensaje(ex.getMessage());
       verlog.warn("registrarCoordinadorComercialZonal.htm", ex);
@@ -620,13 +610,13 @@ public class ControladorEstadistico {
   @RequestMapping(value = "eliminarCoordinadorComercialZonal.htm")
   public @ResponseBody String eliminarCoordinadorComercialZonal(ModelMap modelo,
       HttpServletRequest req) {
+	  
     TO_Respuesta respuesta = new TO_Respuesta();
-    Long idCorrTbZonalCoordinadorComercial =
-        Util_Request.getLong(req, "idCorrTbZonalCoordinadorComercial");
+    Long idCorrTbZonalCoordinadorComercial = Util_Request.getLong(req, "idCorrTbZonalCoordinadorComercial");
     TbZonalCoordinadorComercial tbZonalCoordinadorComercial;
+    
     try {
-      tbZonalCoordinadorComercial =
-          delegateGerencial.buscarTbZonalCoordinadorComercial(idCorrTbZonalCoordinadorComercial);
+      tbZonalCoordinadorComercial = delegateGerencial.buscarTbZonalCoordinadorComercial(idCorrTbZonalCoordinadorComercial);
       delegateGerencial.eliminarTbZonalCoordinadorComercial(tbZonalCoordinadorComercial);
       respuesta.setId(TO_Respuesta.EXITO);
       respuesta.setMensaje("COORDINADOR COMERCIAL SE ELIMINO SATISFACTORIAMENTE");
@@ -648,6 +638,7 @@ public class ControladorEstadistico {
 
     TO_Respuesta rpta = new TO_Respuesta();
     List<TableBeanBinding_Cobranza_Actual> lista;
+    
     try {
       lista = delegateGerencial.consultarCobranzaActual();
       rpta.setId(TO_Respuesta.EXITO);
@@ -669,6 +660,7 @@ public class ControladorEstadistico {
   public @ResponseBody String guardarPeriodos(ModelMap modelo, HttpServletRequest request)
       throws Exception {
     TO_Respuesta respuesta = new TO_Respuesta();
+    
     try {
       Integer idMes = Util_Request.getInt(request, "idMes");
       Integer idAnio = Util_Request.getInt(request, "idAnio");
@@ -689,7 +681,6 @@ public class ControladorEstadistico {
       msje = "SE REGISTRO SATISFACTORIAMENTE";
       respuesta.setId(TO_Respuesta.EXITO);
       respuesta.setMensaje(msje);
-
     } catch (ExceptionComercial ex) {
       respuesta.setId(TO_Respuesta.FRACASO);
       respuesta.setMensaje(ex.getMessage());
@@ -706,6 +697,7 @@ public class ControladorEstadistico {
       @RequestParam(required = false, defaultValue = "") Integer mes,
       @RequestParam(required = false, defaultValue = "") Integer anio) {
     TO_Respuesta rpta = new TO_Respuesta();
+    
     try {
       if (mes != null && anio != null) {
         List<TO_MetasZonales> lista = delegateGerencial.buscarMetasZonales(mes, anio);
@@ -734,6 +726,7 @@ public class ControladorEstadistico {
       @RequestParam(required = false, defaultValue = "") Integer anio,
       @RequestParam(required = false, defaultValue = "") String lMetasZonales) {
     TO_Respuesta rpta = new TO_Respuesta();
+    
     try {
       if (esNuevo != null && mes != null && anio != null && lMetasZonales != null) {
         JSONArray listMetasZonales = JSONArray.fromObject(lMetasZonales);
@@ -781,6 +774,7 @@ public class ControladorEstadistico {
       @RequestParam(required = false, defaultValue = "") Integer idProvincia,
       @RequestParam(required = false, defaultValue = "") String idMotivoConsumo) {
     TO_Respuesta rpta = new TO_Respuesta();
+    
     try {
       if (mes != null && anio != null && idProvincia != null && idMotivoConsumo != null) {
         List<TO_ConsumosExtras> lista =
@@ -811,6 +805,7 @@ public class ControladorEstadistico {
       @RequestParam(required = false, defaultValue = "") String idMotivoConsumo,
       @RequestParam(required = false, defaultValue = "") String lConsumosExtras) {
     TO_Respuesta rpta = new TO_Respuesta();
+    
     try {
       if (mes != null && anio != null && idProvincia != null && idMotivoConsumo != null
           && lConsumosExtras != null) {
@@ -849,17 +844,20 @@ public class ControladorEstadistico {
   public String obtenerTO_IngresosDiariosMetasPorZonales(ModelMap modelo,
       HttpServletRequest request) {
     TO_Respuesta respuesta = new TO_Respuesta();
+    
     try {
       Integer anio = Util_Request.getInt(request, "anio");
       Integer mes = Util_Request.getInt(request, "mes");
+      
       if (anio == null) {
         throw new Exception("AÑO INGRESADO NO PUEDE SER VACÍO");
       }
+      
       if (mes == null) {
         throw new Exception("MES INGRESADO NO PUEDE SER VACÍO");
       }
-      TO_IngresosDiariosMetasPorZonales tO_IngresosDiariosMetasPorZonales =
-          this.delegateGerencial.obtenerTO_IngresosDiariosMetasPorZonales(anio, mes);
+      
+      TO_IngresosDiariosMetasPorZonales tO_IngresosDiariosMetasPorZonales = this.delegateGerencial.obtenerTO_IngresosDiariosMetasPorZonales(anio, mes);
       respuesta.setData(JSONSerializer.toJSON(tO_IngresosDiariosMetasPorZonales).toString());
       respuesta.setMensaje("INFORMACIÓN ENCONTRADA");
       respuesta.setId(TO_Respuesta.EXITO);
