@@ -15,6 +15,7 @@ import org.hibernate.Session;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.jdbc.datasource.DataSourceTransactionManager;
 import org.springframework.stereotype.Repository;
 import pojo.entity.ProgramaCorteDetalle;
@@ -23,516 +24,473 @@ import pojo.entity.TableBeanBinding_PrevioProgramaCortes;
 @Repository
 public class AdministrarProgramaCortesDAO implements AdministrarProgramaCortesDAOLocal {
 
-  private static final Logger verlog = LoggerFactory.getLogger(AdministrarProgramaCortesDAO.class);
+	private static final Logger verlog = LoggerFactory.getLogger(AdministrarProgramaCortesDAO.class);
 
-  private DataSource dsComercial;
-  private DataSourceTransactionManager traComercial;
-  private final TbProgramaCortesFacadeLocal tbProgramaCortesFacadeLocal;
-  private final TbProgramaLevantamientoFacadeLocal tbProgramaLevantamientoFacadeLocal;
+	@Autowired
+	@Qualifier("comercialDs")
+	private DataSource dsComercial;
+	private DataSourceTransactionManager traComercial;
 
-  @Autowired
-  public AdministrarProgramaCortesDAO(TbProgramaCortesFacadeLocal tbProgramaCortesFacadeLocal,
-      TbProgramaLevantamientoFacadeLocal tbProgramaLevantamientoFacadeLocal) {
-    this.tbProgramaCortesFacadeLocal = tbProgramaCortesFacadeLocal;
-    this.tbProgramaLevantamientoFacadeLocal = tbProgramaLevantamientoFacadeLocal;
-  }
+	private final TbProgramaCortesFacadeLocal tbProgramaCortesFacadeLocal;
+	private final TbProgramaLevantamientoFacadeLocal tbProgramaLevantamientoFacadeLocal;
 
-  @Override
-  public String generarProgramaCortesByStoredProcedure(Session s, int anio, int mes,
-      int id_provincia, int id_distrito, int id_ciclo, int id_sector, int num_zona,
-      String dniUsuario, String cadenaIdZonas, String cadenaIdCategorias, Long canCortes,
-      Boolean flagPorRangoDeuda, Double rangoInferior, Double rangoSuperior, Integer opcionNumMeses,
-      Integer numMeses) throws Exception {
-    String msg = "";
-    Connection cn = null;
-    CallableStatement cs = null;
-//        Calendar fechaLimite = Calendar.getInstance();
+	@Autowired
+	public AdministrarProgramaCortesDAO(TbProgramaCortesFacadeLocal tbProgramaCortesFacadeLocal, TbProgramaLevantamientoFacadeLocal tbProgramaLevantamientoFacadeLocal) {
+		this.tbProgramaCortesFacadeLocal = tbProgramaCortesFacadeLocal;
+		this.tbProgramaLevantamientoFacadeLocal = tbProgramaLevantamientoFacadeLocal;
+	}
 
-    try {
-      BigDecimal rgInferior =
-          (rangoInferior == null) ? BigDecimal.ZERO : new BigDecimal(rangoInferior.toString());
-      BigDecimal rgSuperior =
-          (rangoSuperior == null) ? BigDecimal.ZERO : new BigDecimal(rangoSuperior.toString());
-      cn = this.dsComercial.getConnection();
-      cs = cn.prepareCall(
-          "{ call sp_cob_generar_programa_cortes_prioridad_fix(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?) }");
-      cs.setInt(1, anio);
-      cs.setInt(2, mes);
-      cs.setInt(3, id_provincia);
-      cs.setInt(4, id_distrito);
-      cs.setInt(5, id_ciclo);
-      cs.setInt(6, id_sector);
-//            cs.setInt(7, num_zona);
-      cs.setString(7, dniUsuario);
-      cs.setTimestamp(8, new java.sql.Timestamp(new Fecha().getTime()));
-      cs.setString(9, cadenaIdZonas);
-      cs.setString(10, cadenaIdCategorias);
-      cs.setLong(11, canCortes);
-      cs.setBoolean(12, flagPorRangoDeuda);
-      cs.setBigDecimal(13, rgInferior);
-      cs.setBigDecimal(14, rgSuperior);
-      cs.setInt(15, opcionNumMeses);
-      cs.setInt(16, numMeses);
-      cs.registerOutParameter(17, java.sql.Types.VARCHAR);
-      cs.execute();
-      msg = cs.getString(17);
-      cs.close();
-    } catch (Exception ex) {
-      verlog.warn("generarProgramaCortesByStoredProcedure ---", ex);
+	@Override
+	public String generarProgramaCortesByStoredProcedure(Session s, int anio, int mes, int id_provincia,
+		int id_distrito, int id_ciclo, int id_sector, int num_zona, String dniUsuario, String cadenaIdZonas,
+		String cadenaIdCategorias, Long canCortes, Boolean flagPorRangoDeuda, Double rangoInferior,
+		Double rangoSuperior, Integer opcionNumMeses, Integer numMeses) throws Exception {
+		String msg = "";
+		Connection cn = null;
+		CallableStatement cs = null;
 
-      throw ex;
-    } finally {
-      if (cn != null && !cn.isClosed()) {
-        cn.close();
-      }
-    }
-    return msg;
-  }
+		try {
+			BigDecimal rgInferior = (rangoInferior == null) ? BigDecimal.ZERO
+					: new BigDecimal(rangoInferior.toString());
+			BigDecimal rgSuperior = (rangoSuperior == null) ? BigDecimal.ZERO
+					: new BigDecimal(rangoSuperior.toString());
+			cn = this.dsComercial.getConnection();
+			cs = cn.prepareCall(
+					"{ call sp_cob_generar_programa_cortes_prioridad_fix(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?) }");
+			cs.setInt(1, anio);
+			cs.setInt(2, mes);
+			cs.setInt(3, id_provincia);
+			cs.setInt(4, id_distrito);
+			cs.setInt(5, id_ciclo);
+			cs.setInt(6, id_sector);
+			cs.setString(7, dniUsuario);
+			cs.setTimestamp(8, new java.sql.Timestamp(new Fecha().getTime()));
+			cs.setString(9, cadenaIdZonas);
+			cs.setString(10, cadenaIdCategorias);
+			cs.setLong(11, canCortes);
+			cs.setBoolean(12, flagPorRangoDeuda);
+			cs.setBigDecimal(13, rgInferior);
+			cs.setBigDecimal(14, rgSuperior);
+			cs.setInt(15, opcionNumMeses);
+			cs.setInt(16, numMeses);
+			cs.registerOutParameter(17, java.sql.Types.VARCHAR);
+			cs.execute();
+			msg = cs.getString(17);
+			cs.close();
+		} catch (Exception ex) {
+			verlog.warn("generarProgramaCortesByStoredProcedure ---", ex);
 
-  @Override
-  public String generarProgramaCortesSimpleByStoredProcedureNeo(Session s, int anio, int mes,
-      int id_provincia, int id_distrito, int id_ciclo, String dniUsuario, String cadenaSuministros,
-      String idTipoServiceT) throws Exception {
-    String msg = "";
-    Connection cn = null;
-    CallableStatement cs;
-//        Calendar fechaLimite = Calendar.getInstance();
+			throw ex;
+		} finally {
+			if (cn != null && !cn.isClosed()) {
+				cn.close();
+			}
+		}
+		return msg;
+	}
 
-    try {
-      cn = this.dsComercial.getConnection();
-      cs = cn.prepareCall(
-          "{ call sp_cob_generar_programa_cortes_prioridad_fix(?,?,?,?,?,?,?,?,?,?) }");
-      cs.setInt(1, anio);
-      cs.setInt(2, mes);
-      cs.setInt(3, id_provincia);
-      cs.setInt(4, id_distrito);
-      cs.setInt(5, id_ciclo);
-      cs.setString(6, dniUsuario);
-      cs.setTimestamp(7, new java.sql.Timestamp(new Fecha().getTime()));
-      cs.setString(8, cadenaSuministros);
-      cs.setString(9, idTipoServiceT);
-      cs.registerOutParameter(10, java.sql.Types.VARCHAR);
-      cs.execute();
-      msg = cs.getString(10);
-      cs.close();
-    } catch (Exception ex) {
-      verlog.warn("generarProgramaCortesByStoredProcedure ---", ex);
+	@Override
+	public String generarProgramaCortesSimpleByStoredProcedureNeo(Session s, int anio, int mes, int id_provincia,
+			int id_distrito, int id_ciclo, String dniUsuario, String cadenaSuministros, String idTipoServiceT)
+			throws Exception {
+		String msg = "";
+		Connection cn = null;
+		CallableStatement cs;
 
-      throw ex;
-    } finally {
-      if (cn != null && !cn.isClosed()) {
-        cn.close();
-      }
-    }
-    return msg;
-  }
+		try {
+			cn = this.dsComercial.getConnection();
+			cs = cn.prepareCall("{ call sp_cob_generar_programa_cortes_prioridad_fix(?,?,?,?,?,?,?,?,?,?) }");
+			cs.setInt(1, anio);
+			cs.setInt(2, mes);
+			cs.setInt(3, id_provincia);
+			cs.setInt(4, id_distrito);
+			cs.setInt(5, id_ciclo);
+			cs.setString(6, dniUsuario);
+			cs.setTimestamp(7, new java.sql.Timestamp(new Fecha().getTime()));
+			cs.setString(8, cadenaSuministros);
+			cs.setString(9, idTipoServiceT);
+			cs.registerOutParameter(10, java.sql.Types.VARCHAR);
+			cs.execute();
+			msg = cs.getString(10);
+			cs.close();
+		} catch (Exception ex) {
+			verlog.warn("generarProgramaCortesByStoredProcedure ---", ex);
+			throw ex;
+		} finally {
+			if (cn != null && !cn.isClosed()) {
+				cn.close();
+			}
+		}
+		return msg;
+	}
 
-  @Override
-  public List<TableBeanBinding_PrevioProgramaCortes> obtenerPrevioProgramaCortesSimple(Session s,
-      int anio, int mes, int id_provincia, int id_distrito, int id_ciclo, int id_sector,
-      String cadenaIdZonas, String cadenaIdCategorias, Boolean flagPorRangoDeuda,
-      Double rangoInferior, Double rangoSuperior, Integer opcionNumMeses, Integer numMeses,
-      int cantidadCortes, boolean soloSuministrosConConvenio) throws Exception {
-    List<TableBeanBinding_PrevioProgramaCortes> lista = null;
-    try {
-      BigDecimal rgInferior =
-          (rangoInferior == null) ? BigDecimal.ZERO : new BigDecimal(rangoInferior.toString());
-      BigDecimal rgSuperior =
-          (rangoSuperior == null) ? BigDecimal.ZERO : new BigDecimal(rangoSuperior.toString());
-      lista = s.createNamedQuery(
-              "TableBeanBinding_PrevioProgramaCortes.consultarPrevioProgramaCortesSimple",
-              TableBeanBinding_PrevioProgramaCortes.class)
-          .setParameter("anio", anio)
-          .setParameter("mes", mes)
-          .setParameter("id_provincia", id_provincia)
-          .setParameter("id_distrito", id_distrito)
-          .setParameter("id_ciclo", id_ciclo)
-          .setParameter("id_sector", id_sector)
-          .setParameter("cadenaIdZonas", cadenaIdZonas)
-          .setParameter("cadenaIdCategorias", cadenaIdCategorias)
-          .setParameter("fechaSes", new Fecha().getDate())
-          .setParameter("flagPorRangoDeuda", flagPorRangoDeuda)
-          .setParameter("rgInferior", rgInferior)
-          .setParameter("rgSuperior", rgSuperior)
-          .setParameter("opcionNumMeses", opcionNumMeses)
-          .setParameter("numMeses", numMeses)
-          .setParameter("cantidadCortes", cantidadCortes)
-          .setParameter("soloSuministrosConConvenio", soloSuministrosConConvenio)
-          .getResultList();
-    } finally {
-      Sesion.cerrarSession(s);
-    }
-    return lista;
-  }
+	@Override
+	public List<TableBeanBinding_PrevioProgramaCortes> obtenerPrevioProgramaCortesSimple(Session s, int anio, int mes,
+			int id_provincia, int id_distrito, int id_ciclo, int id_sector, String cadenaIdZonas,
+			String cadenaIdCategorias, Boolean flagPorRangoDeuda, Double rangoInferior, Double rangoSuperior,
+			Integer opcionNumMeses, Integer numMeses, int cantidadCortes, boolean soloSuministrosConConvenio)
+			throws Exception {
+		List<TableBeanBinding_PrevioProgramaCortes> lista = null;
 
-  @Override
-  public TbProgramaCorte buscarProgramaCortes(Session s, long numPrograma) throws Exception {
-    TbProgramaCorte tbProgramaCorte = null;
-    tbProgramaCorte = tbProgramaCortesFacadeLocal.find(s, numPrograma);
-    return tbProgramaCorte;
-  }
+		try {
+			BigDecimal rgInferior = (rangoInferior == null) ? BigDecimal.ZERO
+					: new BigDecimal(rangoInferior.toString());
+			BigDecimal rgSuperior = (rangoSuperior == null) ? BigDecimal.ZERO
+					: new BigDecimal(rangoSuperior.toString());
+			lista = s
+					.createNamedQuery("TableBeanBinding_PrevioProgramaCortes.consultarPrevioProgramaCortesSimple",
+							TableBeanBinding_PrevioProgramaCortes.class)
+					.setParameter("anio", anio).setParameter("mes", mes).setParameter("id_provincia", id_provincia)
+					.setParameter("id_distrito", id_distrito).setParameter("id_ciclo", id_ciclo)
+					.setParameter("id_sector", id_sector).setParameter("cadenaIdZonas", cadenaIdZonas)
+					.setParameter("cadenaIdCategorias", cadenaIdCategorias)
+					.setParameter("fechaSes", new Fecha().getDate())
+					.setParameter("flagPorRangoDeuda", flagPorRangoDeuda).setParameter("rgInferior", rgInferior)
+					.setParameter("rgSuperior", rgSuperior).setParameter("opcionNumMeses", opcionNumMeses)
+					.setParameter("numMeses", numMeses).setParameter("cantidadCortes", cantidadCortes)
+					.setParameter("soloSuministrosConConvenio", soloSuministrosConConvenio).getResultList();
+		} finally {
+			Sesion.cerrarSession(s);
+		}
+		return lista;
+	}
 
-  @Override
-  public TbProgramaLevantamiento buscarProgramaLevantamientos(Session s, long numPrograma)
-      throws Exception {
-    TbProgramaLevantamiento tbProgramaLevantamientos = null;
-    tbProgramaLevantamientos = tbProgramaLevantamientoFacadeLocal.find(s, numPrograma);
-    return tbProgramaLevantamientos;
-  }
+	@Override
+	public TbProgramaCorte buscarProgramaCortes(Session s, long numPrograma) throws Exception {
+		TbProgramaCorte tbProgramaCorte = null;
+		tbProgramaCorte = tbProgramaCortesFacadeLocal.find(s, numPrograma);
+		return tbProgramaCorte;
+	}
 
-  @Override
-  public List<ProgramaCorteDetalle> buscarProgramaCorteDetalleVigenteXSuministro(Session s,
-      long numSuministro) {
-    return s.createNamedQuery("ProgramaCorteDetalle.spBuscarDetalleProgramaCorte", ProgramaCorteDetalle.class)
-        .setParameter("numSuministro", numSuministro).getResultList();
-  }
+	@Override
+	public TbProgramaLevantamiento buscarProgramaLevantamientos(Session s, long numPrograma) throws Exception {
+		TbProgramaLevantamiento tbProgramaLevantamientos = null;
+		tbProgramaLevantamientos = tbProgramaLevantamientoFacadeLocal.find(s, numPrograma);
+		return tbProgramaLevantamientos;
+	}
 
-  @Override
-  public List<TableBeanBinding_PrevioProgramaCortes> obtenerPrevioProgramaCortesDrastico(Session s,
-      int anio, int mes, int id_provincia, int id_distrito, int id_ciclo, int id_sector,
-      String cadenaIdZonas, String cadenaIdCategorias, Boolean flagPorRangoDeuda,
-      Double rangoInferior, Double rangoSuperior, Integer opcionNumMeses, Integer numMeses,
-      int cantidadCortes) {
-    List<TableBeanBinding_PrevioProgramaCortes> lista;
-    try {
-      BigDecimal rgInferior =
-          (rangoInferior == null) ? BigDecimal.ZERO : new BigDecimal(rangoInferior.toString());
-      BigDecimal rgSuperior =
-          (rangoSuperior == null) ? BigDecimal.ZERO : new BigDecimal(rangoSuperior.toString());
-      lista = s.createNamedQuery(
-              "TableBeanBinding_PrevioProgramaCortes.consultarPrevioProgramaCortesDrastico", TableBeanBinding_PrevioProgramaCortes.class)
-          .setParameter("anio", anio)
-          .setParameter("mes", mes)
-          .setParameter("id_provincia", id_provincia)
-          .setParameter("id_distrito", id_distrito)
-          .setParameter("id_ciclo", id_ciclo)
-          .setParameter("id_sector", id_sector)
-          .setParameter("cadenaIdZonas", cadenaIdZonas)
-          .setParameter("cadenaIdCategorias", cadenaIdCategorias)
-          .setParameter("fechaSes", new Fecha().getDate())
-          .setParameter("flagPorRangoDeuda", flagPorRangoDeuda)
-          .setParameter("rgInferior", rgInferior)
-          .setParameter("rgSuperior", rgSuperior)
-          .setParameter("opcionNumMeses", opcionNumMeses)
-          .setParameter("numMeses", numMeses)
-          .setParameter("cantidadCortes", cantidadCortes)
-          .getResultList();
-    } finally {
-      Sesion.cerrarSession(s);
-    }
-    return lista;
-  }
+	@Override
+	public List<ProgramaCorteDetalle> buscarProgramaCorteDetalleVigenteXSuministro(Session s, long numSuministro) {
+		return s.createNamedQuery("ProgramaCorteDetalle.spBuscarDetalleProgramaCorte", ProgramaCorteDetalle.class)
+				.setParameter("numSuministro", numSuministro).getResultList();
+	}
 
-  @Override
-  public String generarProgramaCortesDrasticoByStoredProcedureNeo(Session s, int anio, int mes,
-      int id_provincia, int id_distrito, int id_ciclo, String dniUsuario, String cadenaSuministros,
-      String idTipoServiceT) throws Exception {
-    String msg = "";
-    Connection cn = null;
-    CallableStatement cs = null;
-    try {
-      cn = this.dsComercial.getConnection();
-      cs = cn.prepareCall(
-          "{ call sp_cob_generar_programa_cortes_drastico_prioridad(?,?,?,?,?,?,?,?,?,?) }");
-      cs.setInt(1, anio);
-      cs.setInt(2, mes);
-      cs.setInt(3, id_provincia);
-      cs.setInt(4, id_distrito);
-      cs.setInt(5, id_ciclo);
-      cs.setString(6, dniUsuario);
-      cs.setTimestamp(7, new java.sql.Timestamp(new Fecha().getTime()));
-      cs.setString(8, cadenaSuministros);
-      cs.setString(9, idTipoServiceT);
-      cs.registerOutParameter(10, java.sql.Types.VARCHAR);
-      cs.execute();
-      msg = cs.getString(10);
-      cs.close();
-    } catch (Exception ex) {
-      verlog.warn("generarProgramaCortesDrasticoByStoredProcedureNeo ---", ex);
+	@Override
+	public List<TableBeanBinding_PrevioProgramaCortes> obtenerPrevioProgramaCortesDrastico(Session s, int anio, int mes,
+			int id_provincia, int id_distrito, int id_ciclo, int id_sector, String cadenaIdZonas,
+			String cadenaIdCategorias, Boolean flagPorRangoDeuda, Double rangoInferior, Double rangoSuperior,
+			Integer opcionNumMeses, Integer numMeses, int cantidadCortes) {
+		List<TableBeanBinding_PrevioProgramaCortes> lista;
 
-      throw ex;
-    } finally {
-      if (cn != null && !cn.isClosed()) {
-        cn.close();
-      }
-    }
-    return msg;
-  }
+		try {
+			BigDecimal rgInferior = (rangoInferior == null) ? BigDecimal.ZERO
+					: new BigDecimal(rangoInferior.toString());
+			BigDecimal rgSuperior = (rangoSuperior == null) ? BigDecimal.ZERO
+					: new BigDecimal(rangoSuperior.toString());
+			lista = s
+					.createNamedQuery("TableBeanBinding_PrevioProgramaCortes.consultarPrevioProgramaCortesDrastico",
+							TableBeanBinding_PrevioProgramaCortes.class)
+					.setParameter("anio", anio).setParameter("mes", mes).setParameter("id_provincia", id_provincia)
+					.setParameter("id_distrito", id_distrito).setParameter("id_ciclo", id_ciclo)
+					.setParameter("id_sector", id_sector).setParameter("cadenaIdZonas", cadenaIdZonas)
+					.setParameter("cadenaIdCategorias", cadenaIdCategorias)
+					.setParameter("fechaSes", new Fecha().getDate())
+					.setParameter("flagPorRangoDeuda", flagPorRangoDeuda).setParameter("rgInferior", rgInferior)
+					.setParameter("rgSuperior", rgSuperior).setParameter("opcionNumMeses", opcionNumMeses)
+					.setParameter("numMeses", numMeses).setParameter("cantidadCortes", cantidadCortes).getResultList();
+		} finally {
+			Sesion.cerrarSession(s);
+		}
+		return lista;
+	}
 
-  @Override
-  public List<TableBeanBinding_PrevioProgramaCortes> obtenerPrevioProgramaCortesDesague(Session s,
-      int anio, int mes, int id_provincia, int id_distrito, int id_ciclo, int id_sector,
-      String cadenaIdZonas, String cadenaIdCategorias, Boolean flagPorRangoDeuda,
-      Double rangoInferior, Double rangoSuperior, Integer opcionNumMeses, Integer numMeses,
-      int cantidadCortes) throws Exception {
-    List<TableBeanBinding_PrevioProgramaCortes> lista = null;
-    try {
-      BigDecimal rgInferior =
-          (rangoInferior == null) ? BigDecimal.ZERO : new BigDecimal(rangoInferior.toString());
-      BigDecimal rgSuperior =
-          (rangoSuperior == null) ? BigDecimal.ZERO : new BigDecimal(rangoSuperior.toString());
-      lista = s.createNamedQuery(
-              "TableBeanBinding_PrevioProgramaCortes.consultarPrevioProgramaCortesDesague", TableBeanBinding_PrevioProgramaCortes.class)
-          .setParameter("anio", anio)
-          .setParameter("mes", mes)
-          .setParameter("id_provincia", id_provincia)
-          .setParameter("id_distrito", id_distrito)
-          .setParameter("id_ciclo", id_ciclo)
-          .setParameter("id_sector", id_sector)
-          .setParameter("cadenaIdZonas", cadenaIdZonas)
-          .setParameter("cadenaIdCategorias", cadenaIdCategorias)
-          .setParameter("fechaSes", new Fecha().getDate())
-          .setParameter("flagPorRangoDeuda", flagPorRangoDeuda)
-          .setParameter("rgInferior", rgInferior)
-          .setParameter("rgSuperior", rgSuperior)
-          .setParameter("rgSuperior", opcionNumMeses)
-          .setParameter("numMeses", numMeses)
-          .setParameter("cantidadCortes", cantidadCortes)
-          .getResultList();
-    } finally {
-      Sesion.cerrarSession(s);
-    }
-    return lista;
-  }
+	@Override
+	public String generarProgramaCortesDrasticoByStoredProcedureNeo(Session s, int anio, int mes, int id_provincia,
+			int id_distrito, int id_ciclo, String dniUsuario, String cadenaSuministros, String idTipoServiceT)
+			throws Exception {
+		String msg = "";
+		Connection cn = null;
+		CallableStatement cs = null;
 
-  @Override
-  public String generarProgramaCortesDesagueByStoredProcedureNeo(Session s, int anio, int mes,
-      int id_provincia, int id_distrito, int id_ciclo, String dniUsuario, String cadenaSuministros,
-      String idTipoServiceT) throws Exception {
-    String msg = "";
-    Connection cn = null;
-    CallableStatement cs = null;
-//        Calendar fechaLimite = Calendar.getInstance();
+		try {
+			cn = this.dsComercial.getConnection();
+			cs = cn.prepareCall("{ call sp_cob_generar_programa_cortes_drastico_prioridad(?,?,?,?,?,?,?,?,?,?) }");
+			cs.setInt(1, anio);
+			cs.setInt(2, mes);
+			cs.setInt(3, id_provincia);
+			cs.setInt(4, id_distrito);
+			cs.setInt(5, id_ciclo);
+			cs.setString(6, dniUsuario);
+			cs.setTimestamp(7, new java.sql.Timestamp(new Fecha().getTime()));
+			cs.setString(8, cadenaSuministros);
+			cs.setString(9, idTipoServiceT);
+			cs.registerOutParameter(10, java.sql.Types.VARCHAR);
+			cs.execute();
+			msg = cs.getString(10);
+			cs.close();
+		} catch (Exception ex) {
+			verlog.warn("generarProgramaCortesDrasticoByStoredProcedureNeo ---", ex);
+			throw ex;
+		} finally {
+			if (cn != null && !cn.isClosed()) {
+				cn.close();
+			}
+		}
+		return msg;
+	}
 
-    try {
-      cn = this.dsComercial.getConnection();
-      cs = cn.prepareCall(
-          "{ call sp_cob_generar_programa_cortes_desague_prioridad(?,?,?,?,?,?,?,?,?,?) }");
-      cs.setInt(1, anio);
-      cs.setInt(2, mes);
-      cs.setInt(3, id_provincia);
-      cs.setInt(4, id_distrito);
-      cs.setInt(5, id_ciclo);
-      cs.setString(6, dniUsuario);
-      cs.setTimestamp(7, new java.sql.Timestamp(new Fecha().getTime()));
-      cs.setString(8, cadenaSuministros);
-      cs.setString(9, idTipoServiceT);
-      cs.registerOutParameter(10, java.sql.Types.VARCHAR);
-      cs.execute();
-      msg = cs.getString(10);
-      cs.close();
-    } catch (Exception ex) {
-      verlog.warn("generarProgramaCortesDesagueByStoredProcedureNeo ---", ex);
+	@Override
+	public List<TableBeanBinding_PrevioProgramaCortes> obtenerPrevioProgramaCortesDesague(Session s, int anio, int mes,
+			int id_provincia, int id_distrito, int id_ciclo, int id_sector, String cadenaIdZonas,
+			String cadenaIdCategorias, Boolean flagPorRangoDeuda, Double rangoInferior, Double rangoSuperior,
+			Integer opcionNumMeses, Integer numMeses, int cantidadCortes) throws Exception {
+		List<TableBeanBinding_PrevioProgramaCortes> lista = null;
 
-      throw ex;
-    } finally {
-      if (cn != null && !cn.isClosed()) {
-        cn.close();
-      }
-    }
-    return msg;
-  }
+		try {
+			BigDecimal rgInferior = (rangoInferior == null) ? BigDecimal.ZERO
+					: new BigDecimal(rangoInferior.toString());
+			BigDecimal rgSuperior = (rangoSuperior == null) ? BigDecimal.ZERO
+					: new BigDecimal(rangoSuperior.toString());
+			lista = s
+					.createNamedQuery("TableBeanBinding_PrevioProgramaCortes.consultarPrevioProgramaCortesDesague",
+							TableBeanBinding_PrevioProgramaCortes.class)
+					.setParameter("anio", anio).setParameter("mes", mes).setParameter("id_provincia", id_provincia)
+					.setParameter("id_distrito", id_distrito).setParameter("id_ciclo", id_ciclo)
+					.setParameter("id_sector", id_sector).setParameter("cadenaIdZonas", cadenaIdZonas)
+					.setParameter("cadenaIdCategorias", cadenaIdCategorias)
+					.setParameter("fechaSes", new Fecha().getDate())
+					.setParameter("flagPorRangoDeuda", flagPorRangoDeuda).setParameter("rgInferior", rgInferior)
+					.setParameter("rgSuperior", rgSuperior).setParameter("rgSuperior", opcionNumMeses)
+					.setParameter("numMeses", numMeses).setParameter("cantidadCortes", cantidadCortes).getResultList();
+		} finally {
+			Sesion.cerrarSession(s);
+		}
+		return lista;
+	}
 
-  @Override
-  public List<TableBeanBinding_PrevioProgramaCortes> obtenerPrevioProgramaLevantamientoAgua(
-      Session s, int anio, int mes, int id_provincia, int id_distrito, int id_ciclo, int id_sector,
-      String cadenaIdZonas, String cadenaIdCategorias, Integer opcionCasoLevantamiento,
-      int cantidadLevantamientos) throws Exception {
-    List<TableBeanBinding_PrevioProgramaCortes> lista = null;
-    try {
+	@Override
+	public String generarProgramaCortesDesagueByStoredProcedureNeo(Session s, int anio, int mes, int id_provincia,
+			int id_distrito, int id_ciclo, String dniUsuario, String cadenaSuministros, String idTipoServiceT)
+			throws Exception {
+		String msg = "";
+		Connection cn = null;
+		CallableStatement cs = null;
 
-      lista = s.createNamedQuery(
-              "TableBeanBinding_PrevioProgramaCortes.consultarPrevioProgramaLevantamientoAgua", TableBeanBinding_PrevioProgramaCortes.class)
-          .setParameter("anio", anio)
-          .setParameter("mes", mes)
-          .setParameter("id_provincia", id_provincia)
-          .setParameter("id_distrito", id_distrito)
-          .setParameter("id_ciclo", id_ciclo)
-          .setParameter("id_sector", id_sector)
-          .setParameter("cadenaIdZonas", cadenaIdZonas)
-          .setParameter("cadenaIdCategorias", cadenaIdCategorias)
-          .setParameter("fechaSes", new Fecha().getDate())
-          .setParameter("opcionCasoLevantamiento", opcionCasoLevantamiento)
-          .setParameter("cantidadLevantamientos", cantidadLevantamientos)
-          .getResultList();
-    } finally {
-      Sesion.cerrarSession(s);
-    }
-    return lista;
-  }
+		try {
+			cn = this.dsComercial.getConnection();
+			cs = cn.prepareCall("{ call sp_cob_generar_programa_cortes_desague_prioridad(?,?,?,?,?,?,?,?,?,?) }");
+			cs.setInt(1, anio);
+			cs.setInt(2, mes);
+			cs.setInt(3, id_provincia);
+			cs.setInt(4, id_distrito);
+			cs.setInt(5, id_ciclo);
+			cs.setString(6, dniUsuario);
+			cs.setTimestamp(7, new java.sql.Timestamp(new Fecha().getTime()));
+			cs.setString(8, cadenaSuministros);
+			cs.setString(9, idTipoServiceT);
+			cs.registerOutParameter(10, java.sql.Types.VARCHAR);
+			cs.execute();
+			msg = cs.getString(10);
+			cs.close();
+		} catch (Exception ex) {
+			verlog.warn("generarProgramaCortesDesagueByStoredProcedureNeo ---", ex);
+			throw ex;
+		} finally {
+			if (cn != null && !cn.isClosed()) {
+				cn.close();
+			}
+		}
+		return msg;
+	}
 
-  @Override
-  public String generarProgramaLevantamientoAguaByStoredProcedureNeo(Session s, int anio, int mes,
-      int id_provincia, int id_distrito, int id_ciclo, String dniUsuario, String cadenaSuministros,
-      String idTipoServiceT, String idCasoAplicacionLevantamientoT) throws Exception {
-    String msg = "";
-    Connection cn = null;
-    CallableStatement cs = null;
-//        Calendar fechaLimite = Calendar.getInstance();
+	@Override
+	public List<TableBeanBinding_PrevioProgramaCortes> obtenerPrevioProgramaLevantamientoAgua(Session s, int anio,
+			int mes, int id_provincia, int id_distrito, int id_ciclo, int id_sector, String cadenaIdZonas,
+			String cadenaIdCategorias, Integer opcionCasoLevantamiento, int cantidadLevantamientos) throws Exception {
+		List<TableBeanBinding_PrevioProgramaCortes> lista = null;
 
-    try {
-      cn = this.dsComercial.getConnection();
-      cs = cn.prepareCall(
-          "{ call sp_cob_generar_programa_levantamientos_agua_prioridad(?,?,?,?,?,?,?,?,?,?,?) }");
-      cs.setInt(1, anio);
-      cs.setInt(2, mes);
-      cs.setInt(3, id_provincia);
-      cs.setInt(4, id_distrito);
-      cs.setInt(5, id_ciclo);
-      cs.setString(6, dniUsuario);
-      cs.setTimestamp(7, new java.sql.Timestamp(new Fecha().getTime()));
-      cs.setString(8, cadenaSuministros);
-      cs.setString(9, idTipoServiceT);
-      cs.setString(10, idCasoAplicacionLevantamientoT);
-      cs.registerOutParameter(11, java.sql.Types.VARCHAR);
-      cs.execute();
-      msg = cs.getString(11);
-      cs.close();
-    } catch (Exception ex) {
-      verlog.warn("generarProgramaLevantamientoAguaByStoredProcedureNeo ---", ex);
+		try {
+			lista = s
+					.createNamedQuery("TableBeanBinding_PrevioProgramaCortes.consultarPrevioProgramaLevantamientoAgua",
+							TableBeanBinding_PrevioProgramaCortes.class)
+					.setParameter("anio", anio).setParameter("mes", mes).setParameter("id_provincia", id_provincia)
+					.setParameter("id_distrito", id_distrito).setParameter("id_ciclo", id_ciclo)
+					.setParameter("id_sector", id_sector).setParameter("cadenaIdZonas", cadenaIdZonas)
+					.setParameter("cadenaIdCategorias", cadenaIdCategorias)
+					.setParameter("fechaSes", new Fecha().getDate())
+					.setParameter("opcionCasoLevantamiento", opcionCasoLevantamiento)
+					.setParameter("cantidadLevantamientos", cantidadLevantamientos).getResultList();
+		} finally {
+			Sesion.cerrarSession(s);
+		}
+		return lista;
+	}
 
-      throw ex;
-    } finally {
-      if (cn != null && !cn.isClosed()) {
-        cn.close();
-      }
-    }
-    return msg;
-  }
+	@Override
+	public String generarProgramaLevantamientoAguaByStoredProcedureNeo(Session s, int anio, int mes, int id_provincia,
+			int id_distrito, int id_ciclo, String dniUsuario, String cadenaSuministros, String idTipoServiceT,
+			String idCasoAplicacionLevantamientoT) throws Exception {
+		String msg = "";
+		Connection cn = null;
+		CallableStatement cs = null;
 
-  //Programa cortes manual actualizado
-  @Override
-  public String generarProgramaCortesAguaManualByStoredProcedureNeo(Session s, int anio, int mes,
-      int id_provincia, int id_distrito, int id_ciclo, String dniUsuario, String cadenaSuministros,
-      String idTipoServiceT, int codTipoAccion, String idTipoServicioCortar,
-      String idCasoAplicacionCorteT, String otroCasoCierreSimple) throws Exception {
-    String msg = "";
-    Connection cn = null;
-    CallableStatement cs = null;
-//        Calendar fechaLimite = Calendar.getInstance();
+		try {
+			cn = this.dsComercial.getConnection();
+			cs = cn.prepareCall(
+					"{ call sp_cob_generar_programa_levantamientos_agua_prioridad(?,?,?,?,?,?,?,?,?,?,?) }");
+			cs.setInt(1, anio);
+			cs.setInt(2, mes);
+			cs.setInt(3, id_provincia);
+			cs.setInt(4, id_distrito);
+			cs.setInt(5, id_ciclo);
+			cs.setString(6, dniUsuario);
+			cs.setTimestamp(7, new java.sql.Timestamp(new Fecha().getTime()));
+			cs.setString(8, cadenaSuministros);
+			cs.setString(9, idTipoServiceT);
+			cs.setString(10, idCasoAplicacionLevantamientoT);
+			cs.registerOutParameter(11, java.sql.Types.VARCHAR);
+			cs.execute();
+			msg = cs.getString(11);
+			cs.close();
+		} catch (Exception ex) {
+			verlog.warn("generarProgramaLevantamientoAguaByStoredProcedureNeo ---", ex);
+			throw ex;
+		} finally {
+			if (cn != null && !cn.isClosed()) {
+				cn.close();
+			}
+		}
+		return msg;
+	}
 
-    try {
-      cn = this.dsComercial.getConnection();
-      cs = cn.prepareCall(
-          "{ call sp_cob_generar_programa_cortes_manual_prioridad(?,?,?,?,?,?,?,?,?,?,?,?,?,?) }");
-      cs.setInt(1, anio);
-      cs.setInt(2, mes);
-      cs.setInt(3, id_provincia);
-      cs.setInt(4, id_distrito);
-      cs.setInt(5, id_ciclo);
-      cs.setString(6, dniUsuario);
-      cs.setTimestamp(7, new java.sql.Timestamp(new Fecha().getTime()));
-      cs.setString(8, cadenaSuministros);
-      cs.setString(9, idTipoServiceT);
-      cs.setInt(10, codTipoAccion);
-      cs.setString(11, idTipoServicioCortar);
-      cs.setString(12, idCasoAplicacionCorteT);
-      cs.setString(13, otroCasoCierreSimple);
-      cs.registerOutParameter(14, java.sql.Types.VARCHAR);
-      cs.execute();
-      msg = cs.getString(14);
-      cs.close();
-    } catch (Exception ex) {
-      verlog.warn("generarProgramaCortesAguaManualByStoredProcedureNeo ---", ex);
+	// Programa cortes manual actualizado
+	@Override
+	public String generarProgramaCortesAguaManualByStoredProcedureNeo(Session s, int anio, int mes, int id_provincia,
+		int id_distrito, int id_ciclo, String dniUsuario, String cadenaSuministros, String idTipoServiceT,
+		int codTipoAccion, String idTipoServicioCortar, String idCasoAplicacionCorteT, String otroCasoCierreSimple)
+		throws Exception {
 
-      throw ex;
-    } finally {
-      if (cn != null && !cn.isClosed()) {
-        cn.close();
-      }
-    }
-    return msg;
-  }
+		String msg = "";
+		Connection cn = null;
+		CallableStatement cs = null;
 
-  //Programa de Levantamiento
-  @Override
-  public String generarProgramaLevantamientoManualByStoredProcedureNeo(Session s, int anio, int mes,
-      int id_provincia, int id_distrito, int id_ciclo, String dniUsuario, String cadenaSuministros,
-      String idTipoServiceT, int codTipoAccion, String idTipoServicioLevantar) throws Exception {
-    String msg = "";
-    Connection cn = null;
-    CallableStatement cs = null;
+		try {
+			cn = this.dsComercial.getConnection();
+			cs = cn.prepareCall("{ call sp_cob_generar_programa_cortes_manual_prioridad(?,?,?,?,?,?,?,?,?,?,?,?,?,?) }");
+			cs.setInt(1, anio);
+			cs.setInt(2, mes);
+			cs.setInt(3, id_provincia);
+			cs.setInt(4, id_distrito);
+			cs.setInt(5, id_ciclo);
+			cs.setString(6, dniUsuario);
+			cs.setTimestamp(7, new java.sql.Timestamp(new Fecha().getTime()));
+			cs.setString(8, cadenaSuministros);
+			cs.setString(9, idTipoServiceT);
+			cs.setInt(10, codTipoAccion);
+			cs.setString(11, idTipoServicioCortar);
+			cs.setString(12, idCasoAplicacionCorteT);
+			cs.setString(13, otroCasoCierreSimple);
+			cs.registerOutParameter(14, java.sql.Types.VARCHAR);
+			cs.execute();
+			msg = cs.getString(14);
+			cs.close();
+		} catch (Exception ex) {
+			verlog.warn("generarProgramaCortesAguaManualByStoredProcedureNeo ---", ex);
+			throw ex;
+		} finally {
+			if (cn != null && !cn.isClosed()) {
+				cn.close();
+			}
+		}
+		return msg;
+	}
 
-    try {
-      cn = this.dsComercial.getConnection();
-      cs = cn.prepareCall(
-          "{ call sp_cob_generar_programa_levantamiento_manual_prioridad(?,?,?,?,?,?,?,?,?,?,?,?) }");
-      cs.setInt(1, anio);
-      cs.setInt(2, mes);
-      cs.setInt(3, id_provincia);
-      cs.setInt(4, id_distrito);
-      cs.setInt(5, id_ciclo);
-      cs.setString(6, dniUsuario);
-      cs.setTimestamp(7, new java.sql.Timestamp(new Fecha().getTime()));
-      cs.setString(8, cadenaSuministros);
-      cs.setString(9, idTipoServiceT);
-      cs.setInt(10, codTipoAccion);
-      cs.setString(11, idTipoServicioLevantar);
-      cs.registerOutParameter(12, java.sql.Types.VARCHAR);
-      cs.execute();
-      msg = cs.getString(12);
-      cs.close();
-    } catch (Exception ex) {
-      verlog.warn("generarProgramaLevantamientoManualByStoredProcedureNeo ---", ex);
+	// Programa de Levantamiento
+	@Override
+	public String generarProgramaLevantamientoManualByStoredProcedureNeo(Session s, int anio, int mes, int id_provincia,
+			int id_distrito, int id_ciclo, String dniUsuario, String cadenaSuministros, String idTipoServiceT,
+			int codTipoAccion, String idTipoServicioLevantar) throws Exception {
+		String msg = "";
+		Connection cn = null;
+		CallableStatement cs = null;
 
-      throw ex;
-    } finally {
-      if (cn != null && !cn.isClosed()) {
-        cn.close();
-      }
-    }
-    return msg;
-  }
+		try {
+			cn = this.dsComercial.getConnection();
+			cs = cn.prepareCall(
+					"{ call sp_cob_generar_programa_levantamiento_manual_prioridad(?,?,?,?,?,?,?,?,?,?,?,?) }");
+			cs.setInt(1, anio);
+			cs.setInt(2, mes);
+			cs.setInt(3, id_provincia);
+			cs.setInt(4, id_distrito);
+			cs.setInt(5, id_ciclo);
+			cs.setString(6, dniUsuario);
+			cs.setTimestamp(7, new java.sql.Timestamp(new Fecha().getTime()));
+			cs.setString(8, cadenaSuministros);
+			cs.setString(9, idTipoServiceT);
+			cs.setInt(10, codTipoAccion);
+			cs.setString(11, idTipoServicioLevantar);
+			cs.registerOutParameter(12, java.sql.Types.VARCHAR);
+			cs.execute();
+			msg = cs.getString(12);
+			cs.close();
+		} catch (Exception ex) {
+			verlog.warn("generarProgramaLevantamientoManualByStoredProcedureNeo ---", ex);
+			throw ex;
+		} finally {
+			if (cn != null && !cn.isClosed()) {
+				cn.close();
+			}
+		}
+		return msg;
+	}
 
-  @Override
-  public String generarCargaTrabajoOperadorManual(Session s, int anio, int mes,
-      String idTipoMotivoCargaTrabajo, String dniTrabajador, String nombreTrabajador,
-      String idUsuarioGeneracion, String cadenaSuministros) throws Exception {
-    String msg = "";
-    Connection cn = null;
-    CallableStatement cs = null;
+	@Override
+	public String generarCargaTrabajoOperadorManual(Session s, int anio, int mes, String idTipoMotivoCargaTrabajo,
+			String dniTrabajador, String nombreTrabajador, String idUsuarioGeneracion, String cadenaSuministros)
+			throws Exception {
+		String msg = "";
+		Connection cn = null;
+		CallableStatement cs = null;
 
-    try {
-      cn = this.dsComercial.getConnection();
-      cs = cn.prepareCall("{ call sp_cob_generar_carga_trabajo_operador_manual(?,?,?,?,?,?,?,?) }");
-      cs.setInt(1, anio);
-      cs.setInt(2, mes);
-      cs.setString(3, idTipoMotivoCargaTrabajo);
-      cs.setString(4, dniTrabajador);
-      cs.setString(5, nombreTrabajador);
-      cs.setString(6, idUsuarioGeneracion);
-      cs.setString(7, cadenaSuministros);
-      cs.registerOutParameter(8, java.sql.Types.VARCHAR);
-      cs.execute();
-      msg = cs.getString(8);
-      cs.close();
-    } catch (Exception ex) {
-      verlog.warn("generarCargaTrabajoOperadorManual ---", ex);
+		try {
+			cn = this.dsComercial.getConnection();
+			cs = cn.prepareCall("{ call sp_cob_generar_carga_trabajo_operador_manual(?,?,?,?,?,?,?,?) }");
+			cs.setInt(1, anio);
+			cs.setInt(2, mes);
+			cs.setString(3, idTipoMotivoCargaTrabajo);
+			cs.setString(4, dniTrabajador);
+			cs.setString(5, nombreTrabajador);
+			cs.setString(6, idUsuarioGeneracion);
+			cs.setString(7, cadenaSuministros);
+			cs.registerOutParameter(8, java.sql.Types.VARCHAR);
+			cs.execute();
+			msg = cs.getString(8);
+			cs.close();
+		} catch (Exception ex) {
+			verlog.warn("generarCargaTrabajoOperadorManual ---", ex);
+			throw ex;
+		} finally {
+			if (cn != null && !cn.isClosed()) {
+				cn.close();
+			}
+		}
+		return msg;
+	}
 
-      throw ex;
-    } finally {
-      if (cn != null && !cn.isClosed()) {
-        cn.close();
-      }
-    }
-    return msg;
-  }
+	public DataSource getDsComercial() {
+		return dsComercial;
+	}
 
-  //*****************************************************************************************
-  public DataSource getDsComercial() {
-    return dsComercial;
-  }
+	public void setDsComercial(DataSource dsComercial) {
+		this.dsComercial = dsComercial;
+	}
 
-  public void setDsComercial(DataSource dsComercial) {
-    this.dsComercial = dsComercial;
-  }
+	public DataSourceTransactionManager getTraComercial() {
+		return traComercial;
+	}
 
-  public DataSourceTransactionManager getTraComercial() {
-    return traComercial;
-  }
-
-  public void setTraComercial(DataSourceTransactionManager traComercial) {
-    this.traComercial = traComercial;
-    dsComercial = traComercial.getDataSource();
-  }
+	public void setTraComercial(DataSourceTransactionManager traComercial) {
+		this.traComercial = traComercial;
+		dsComercial = traComercial.getDataSource();
+	}
 }

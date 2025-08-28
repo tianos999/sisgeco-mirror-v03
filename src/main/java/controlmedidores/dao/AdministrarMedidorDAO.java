@@ -844,8 +844,7 @@ public class AdministrarMedidorDAO implements AdministrarMedidorDAOLocal {
   TbDetalleClienteMedidorFacadeLocal tbDetalleClienteMedidorFacadeLocal;
   TbClienteMedidorHistoricoFacadeLocal tbClienteMedidorHistoricoFacadeLocal;
   TbDetallePlanMantenimientoFacadeLocal tbDetallePlanMantenimientoFacadeLocal;
-  // @PersistenceUnit(unitName="ControlMedidores-pu")
-  // @Resource(nam"jdbc/ControlMedidores")
+  
   DataSource dsComercial;
   DataSourceTransactionManager traComercial;
 

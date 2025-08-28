@@ -4,7 +4,6 @@ import comercial.entity.TbProgramaLevantamiento;
 import java.util.List;
 
 import org.springframework.stereotype.Repository;
-import org.springframework.stereotype.Service;
 
 /**
  *

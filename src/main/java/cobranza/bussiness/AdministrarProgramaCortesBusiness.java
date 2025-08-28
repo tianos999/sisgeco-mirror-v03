@@ -93,6 +93,7 @@ public class AdministrarProgramaCortesBusiness implements AdministrarProgramaCor
       throws Exception {
     Session s = null;
     String mensaje = "";
+    
     try {
       s = Sesion.getSesionComercial();
       mensaje = administrarProgramaCortesDAOLocal.generarProgramaCortesByStoredProcedure(s, anio,
@@ -111,6 +112,7 @@ public class AdministrarProgramaCortesBusiness implements AdministrarProgramaCor
       String idTipoServiceT) throws Exception {
     Session s = null;
     String mensaje = "";
+    
     try {
       s = Sesion.getSesionComercial();
       mensaje = administrarProgramaCortesDAOLocal.generarProgramaCortesSimpleByStoredProcedureNeo(s,
@@ -265,11 +267,11 @@ public class AdministrarProgramaCortesBusiness implements AdministrarProgramaCor
   public void guardarCategoriaTasasConvenio(TbCategoriaTasasConvenio categoriaTasasConvenio)
       throws Exception {
     Session s = null;
+    
     try {
       s = Sesion.getSesionComercial();
       s.saveOrUpdate(categoriaTasasConvenio);
       s.flush();
-
     } catch (Exception e) {
       throw e;
     } finally {
@@ -285,11 +287,9 @@ public class AdministrarProgramaCortesBusiness implements AdministrarProgramaCor
     List<cob_TableBeanBinding_ConsultarProcesoJudicial> lista = null;
     try {
       s = Sesion.getSesionComercial();
-      lista = s.createNamedQuery(
-              "cob_TableBeanBinding_ConsultarProcesoJudicial.getConsultaProcesosJudiciales",
-              cob_TableBeanBinding_ConsultarProcesoJudicial.class)
-          .setParameter("num_inscripcion", num_inscripcion).list();
-
+      lista = s.createNamedQuery("cob_TableBeanBinding_ConsultarProcesoJudicial.getConsultaProcesosJudiciales", cob_TableBeanBinding_ConsultarProcesoJudicial.class)
+          .setParameter("num_inscripcion", num_inscripcion)
+          .list();
     } catch (Exception e) {
       throw e;
     } finally {
@@ -334,8 +334,8 @@ public class AdministrarProgramaCortesBusiness implements AdministrarProgramaCor
         order by o.seCorrProcesoJudicialSeguimiento desc""";
       
       lista = s.createQuery(sql, TbProcesoJudicialSeguimiento.class)
-          .setParameter("num_proceso", num_proceso).list();
-
+          .setParameter("num_proceso", num_proceso)
+          .list();
     } catch (Exception e) {
       throw e;
     } finally {
@@ -352,8 +352,6 @@ public class AdministrarProgramaCortesBusiness implements AdministrarProgramaCor
     try {
       s = Sesion.getSesionComercial();
       procesoJudicial = (TbProcesoJudicial) s.get(TbProcesoJudicial.class, idProcesoJudicial);
-
-
     } catch (Exception e) {
       throw e;
     } finally {
@@ -397,6 +395,7 @@ public class AdministrarProgramaCortesBusiness implements AdministrarProgramaCor
           
           reciboFacturacion.setFlagJudicial(false);
           s.merge(reciboFacturacion);
+          
           if (reciboFacturacion.getFlagAfectadoNota() == true) {
             
             String hql03 = """
@@ -672,6 +671,7 @@ public class AdministrarProgramaCortesBusiness implements AdministrarProgramaCor
       String motivo) throws ExceptionUsuario, ExceptionAdministrarSuministro, Exception {
     boolean activarDesactivarTomaLectura = false;
     Session s = null;
+    
     try {
       s = Sesion.getSesionComercial();
       TbSuministro tbSuministro = this.administrarSuministroDAOLocal.buscarSuministro_L(s,
@@ -757,19 +757,23 @@ public class AdministrarProgramaCortesBusiness implements AdministrarProgramaCor
       throws ExceptionAdministrarSuministro {
     TbConexionAgua tbConexionAgua = null;
     TbConexionDesague tbConexionDesague = null;
-    tbConexionAgua = (TbConexionAgua) s.createNamedQuery("TbConexionAgua.findByNumInscripcion")
-        .setParameter("numInscripcion", numSuministro).uniqueResult();
+    tbConexionAgua = s.createNamedQuery("TbConexionAgua.findByNumInscripcion", TbConexionAgua.class)
+        .setParameter("numInscripcion", numSuministro)
+        .uniqueResult();
+    
     if (tbConexionAgua != null) {
       String situacionConexionAgua = tbConexionAgua.getIdSituacionConaguaT();
+      
       if (situacionConexionAgua.equals(Parametro.IdSituacionConexion_ACTIVA.getVal())) {
         throw new ExceptionAdministrarSuministro(
             "SUMINISTRO TIENE LA CONEXIÓN DE AGUA ACTIVA. NO PUEDE CORTAR FACTURACIÓN");
       }
-
     }
-    tbConexionDesague = (TbConexionDesague) s.createNamedQuery(
-            "TbConexionDesague.findByNumInscripcion")
-        .setParameter("numInscripcion", numSuministro).uniqueResult();
+    
+    tbConexionDesague = s.createNamedQuery("TbConexionDesague.findByNumInscripcion", TbConexionDesague.class)
+        .setParameter("numInscripcion", numSuministro)
+        .uniqueResult();
+    
     if (tbConexionDesague != null) {
       String situacionConexionDesague = tbConexionDesague.getIdSituacionCodesaT();
       if (situacionConexionDesague.equals(Parametro.IdSituacionConexion_ACTIVA.getVal())) {
@@ -1003,6 +1007,7 @@ public class AdministrarProgramaCortesBusiness implements AdministrarProgramaCor
     SuministrosProgramaCortesRechazo suministrosProgramaCortesRechazo = new SuministrosProgramaCortesRechazo();
     Session s = null;
     ArrayList<SuministroProgramaCortesError> suministrosRechazados = new ArrayList<SuministroProgramaCortesError>();
+    
     try {
       s = Sesion.getSesionComercial();
       for (Long numSuministro : suministrosCorrectos) {
@@ -1012,7 +1017,6 @@ public class AdministrarProgramaCortesBusiness implements AdministrarProgramaCor
           SuministroProgramaCortesError suministroProgramaCortesError = new SuministroProgramaCortesError(
               numSuministro, eapl.getErrorAvanceSuministroProgramaCortesArchivo().ordinal());
           suministrosRechazados.add(suministroProgramaCortesError);
-//                    System.out.println(numSuministro + " - " + eapl.getMessage());
         }
       }
       suministrosProgramaCortesRechazo.setSuministros(suministrosRechazados);
@@ -1051,16 +1055,18 @@ public class AdministrarProgramaCortesBusiness implements AdministrarProgramaCor
           ErrorAvanceSuministroProgramaCortesArchivo.OPERADOR_NO_TIENE_ALCANCE_SUMINISTRO);
     }
 
-    TbConexionAgua tbConexionAgua = (TbConexionAgua) s.createNamedQuery(
-            "TbConexionAgua.findByNumInscripcion")
+    TbConexionAgua tbConexionAgua = s.createNamedQuery("TbConexionAgua.findByNumInscripcion", TbConexionAgua.class)
         .setParameter("numInscripcion", suministro.getNumInscripcion())
         .uniqueResult();
+    
     if (tbConexionAgua == null) {
       throw new ExceptionSuministroProgramaCortesArchivo(
           ErrorAvanceSuministroProgramaCortesArchivo.SUMINISTRO_NO_TIENE_CONEXION_AGUA);
     }
+    
     Parametro param = Parametro.getSituacionConexion(tbConexionAgua.getIdSituacionConaguaT());
     ExceptionSuministroProgramaCortesArchivo exceptionPorSituacionConexion = null;
+    
     if (param != null) {
       switch (param) {
         case IdSituacionConexion_ACTIVA:
@@ -1099,13 +1105,14 @@ public class AdministrarProgramaCortesBusiness implements AdministrarProgramaCor
               from f_meses_deuda_suministro_para_corte(:numInscripcion);""";
       
       Long numMesesAtrasado = s.createNativeQuery(sql01, Long.class)
-              .setParameter("numInscripcion", suministro.getNumInscripcion())
-              .uniqueResult();
+          .setParameter("numInscripcion", suministro.getNumInscripcion())
+          .uniqueResult();
       
       if (numMesesAtrasado == 0) {
         throw new ExceptionSuministroProgramaCortesArchivo(
             ErrorAvanceSuministroProgramaCortesArchivo.SUMINISTRO_NO_TIENE_RECIBOS_DEUDORES);
       }
+      
       if (numMesesAtrasado == 1) {
         
         String sql02 = """
@@ -1146,9 +1153,9 @@ public class AdministrarProgramaCortesBusiness implements AdministrarProgramaCor
   public SuministrosAptosProgramaCortesArchivo cargarSuministrosAptosProgramaCortesArchivo(
       List<Long> suministrosCorrectos) {
     SuministrosAptosProgramaCortesArchivo suministrosAptosProgramaCortesArchivo = new SuministrosAptosProgramaCortesArchivo();
-    ArrayList<TO_SuministroGrupo> listaSuministrosAptosProgramaCortes = new ArrayList<TO_SuministroGrupo>(
-        1);
+    ArrayList<TO_SuministroGrupo> listaSuministrosAptosProgramaCortes = new ArrayList<TO_SuministroGrupo>(1);
     Session s = null;
+    
     try {
       s = Sesion.getSesionComercial();
       for (Long numInscripcion : suministrosCorrectos) {
@@ -1176,8 +1183,10 @@ public class AdministrarProgramaCortesBusiness implements AdministrarProgramaCor
     SuministrosCargaTrabajoOperadorRechazo suministrosCargaTrabajoOperadorRechazo = new SuministrosCargaTrabajoOperadorRechazo();
     Session s = null;
     ArrayList<SuministrosCargaTrabajoOperadorError> suministrosRechazados = new ArrayList<SuministrosCargaTrabajoOperadorError>();
+    
     try {
       s = Sesion.getSesionComercial();
+      
       for (Long numSuministro : suministrosCorrectos) {
         try {
           evaluarSuministroCargaTrabajoOperadorArchivo(numSuministro, s);
@@ -1204,22 +1213,21 @@ public class AdministrarProgramaCortesBusiness implements AdministrarProgramaCor
 
   private void evaluarSuministroCargaTrabajoOperadorArchivo(Long numSuministro, Session s)
       throws ExceptionSuministroCargaTrabajoOperador, Exception {
+	  
     TbSuministro suministro = administrarSuministroDAOLocal.buscarSuministroL(s, numSuministro);
+    
     if (suministro == null) {
-      throw new ExceptionSuministroCargaTrabajoOperador(
-          ErrorAvanceSuministroCargaTrabajoOperador.SUMINISTRO_NO_ENCONTRADO);
+      throw new ExceptionSuministroCargaTrabajoOperador(ErrorAvanceSuministroCargaTrabajoOperador.SUMINISTRO_NO_ENCONTRADO);
     }
+    
     if (!suministro.getHabilitado()) {
-      throw new ExceptionSuministroCargaTrabajoOperador(
-          ErrorAvanceSuministroCargaTrabajoOperador.SUMINISTRO_ANULADO);
+      throw new ExceptionSuministroCargaTrabajoOperador(ErrorAvanceSuministroCargaTrabajoOperador.SUMINISTRO_ANULADO);
     }
 
     try {
-      servicioUsuario.verificarUsuarioProvDist(suministro.getIdProvincia(),
-          suministro.getIdDistrito());
+      servicioUsuario.verificarUsuarioProvDist(suministro.getIdProvincia(), suministro.getIdDistrito());
     } catch (ExceptionUsuario eu) {
-      throw new ExceptionSuministroCargaTrabajoOperador(
-          ErrorAvanceSuministroCargaTrabajoOperador.OPERADOR_NO_TIENE_ALCANCE_SUMINISTRO);
+      throw new ExceptionSuministroCargaTrabajoOperador(ErrorAvanceSuministroCargaTrabajoOperador.OPERADOR_NO_TIENE_ALCANCE_SUMINISTRO);
     }
   }
 
@@ -1233,8 +1241,8 @@ public class AdministrarProgramaCortesBusiness implements AdministrarProgramaCor
     try {
       s = Sesion.getSesionComercial();
       for (Long numInscripcion : suministrosCorrectos) {
-        TbSuministro suministro = administrarSuministroDAOLocal.buscarSuministroL(s,
-            numInscripcion);
+        TbSuministro suministro = administrarSuministroDAOLocal.buscarSuministroL(s, numInscripcion);
+        
         if (suministro != null) {
           TO_SuministroGrupo suministroGrupo = new TO_SuministroGrupo();
           suministroGrupo.setNumInscripcion(numInscripcion);
@@ -1242,7 +1250,6 @@ public class AdministrarProgramaCortesBusiness implements AdministrarProgramaCor
           listaSuministrosAptosCargaTrabajoOperador.add(suministroGrupo);
         }
       }
-
     } finally {
       Sesion.cerrarSession(s);
     }
@@ -1274,7 +1281,7 @@ public class AdministrarProgramaCortesBusiness implements AdministrarProgramaCor
     Session s = null;
     try {
       s = Sesion.getSesionComercial();
-      tbCargaTrabajo = (TbCargaTrabajo) s.createNamedQuery("TbCargaTrabajo.findByNumCargaTrabajo")
+      tbCargaTrabajo = s.createNamedQuery("TbCargaTrabajo.findByNumCargaTrabajo", TbCargaTrabajo.class)
           .setParameter("numCargaTrabajo", numCargaTrabajo)
           .uniqueResult();
     } finally {
@@ -1282,8 +1289,7 @@ public class AdministrarProgramaCortesBusiness implements AdministrarProgramaCor
     }
     return tbCargaTrabajo;
   }
-
-  //********************************************************************************************
+  
   public AdministrarProgramaCortesDAOLocal getAdministrarProgramaCortesDAOLocal() {
     return administrarProgramaCortesDAOLocal;
   }
