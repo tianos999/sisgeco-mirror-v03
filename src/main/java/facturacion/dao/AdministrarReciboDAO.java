@@ -37,7 +37,6 @@ import java.util.LinkedList;
 import java.util.List;
 import javax.sql.DataSource;
 import mac.dao.AdministrarSolicitudesDAOLocal;
-import org.hibernate.FetchMode;
 import org.hibernate.HibernateException;
 import org.hibernate.Session;
 import org.hibernate.Transaction;
@@ -47,6 +46,7 @@ import org.hibernate.transform.Transformers;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.jdbc.datasource.DataSourceTransactionManager;
 import org.springframework.stereotype.Repository;
 
@@ -80,6 +80,8 @@ public class AdministrarReciboDAO implements AdministrarReciboDAOLocal {
 
   private static Logger verlog = LoggerFactory.getLogger(AdministrarReciboDAO.class);
 
+  @Autowired
+  @Qualifier("comercialDs")
   private DataSource dsComercial;
   private DataSourceTransactionManager traComercial;
   private TbPeriodoFacadeLocal periodoFacadeLocal;

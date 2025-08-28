@@ -10,6 +10,8 @@ import javax.sql.DataSource;
 import org.hibernate.Session;
 import org.hibernate.SessionException;
 import org.hibernate.query.Query;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.jdbc.datasource.DataSourceTransactionManager;
 import org.springframework.stereotype.Repository;
 
@@ -21,6 +23,9 @@ import pojo.TotfacBean;
 public class PaginacionHisConsDAO implements PaginacionHisConsDAOLocal {
 
 	private PaginacionDAOLocal paginacionDAOLocal;
+	
+	@Autowired
+	@Qualifier("comercialDs")
 	private DataSource dsComercial;
 	private DataSourceTransactionManager traComercial;
 

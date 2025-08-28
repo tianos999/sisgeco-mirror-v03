@@ -10,6 +10,8 @@ import org.hibernate.Transaction;
 import org.hibernate.query.Query;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.jdbc.datasource.DataSourceTransactionManager;
 import org.springframework.stereotype.Repository;
 
@@ -25,6 +27,8 @@ public class AdministrarConsumosAguaDAO  implements AdministrarConsumosAguaDAOLo
     private Session sesion;
     private Transaction transaccion;
     private DataSourceTransactionManager traComercial;
+    @Autowired
+    @Qualifier("comercialDs")
     private DataSource dsComercial;
     private TbAvanceCicloConsumoImporteFacade tbAvanceCicloConsumoImporteFacade;
 

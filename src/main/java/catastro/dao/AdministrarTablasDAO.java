@@ -66,6 +66,7 @@ import org.hibernate.query.Query;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.jdbc.datasource.DataSourceTransactionManager;
 import org.springframework.stereotype.Repository;
 import pojo.Grupo;
@@ -80,48 +81,30 @@ public class AdministrarTablasDAO implements AdministrarTablasDAOLocal {
 
   private static final Logger verlog = LoggerFactory.getLogger(AdministrarTablasDAO.class);
 
-  private Transaction transaccion;
-
-  private DataSourceTransactionManager traComercial;
-
+  @Autowired
+  @Qualifier("comercialDs")
   private DataSource dsComercial;
-
+  
+  private Transaction transaccion;
+  private DataSourceTransactionManager traComercial;
   private final TbSectorAguaFacadeLocal tbSectorAguaFacadeLocal;
-
   private final TbSectorCalidadAguaFacadeLocal tbSectorCalidadAguaFacadeLocal;
-
   private final TbSectorDesagueFacadeLocal tbSectorDesagueFacadeLocal;
-
   private final TbObjetoFacadeLocal tbObjetoFacadeLocal;
-
   private final ServicioUsuario servicioUsuario;
-
   private final TbClienteDireccionFacadeLocal tbClienteDireccionFacadeLocal;
-
   private final TbCicloFacadeLocal tbCicloFacadeLocal;
-
   private final TbCicloMedicionFacadeLocal tbCicloMedicionFacadeLocal;
-
   private final TbSectorComercialFacadeLocal tbSectorComercialFacadeLocal;
-
   private final TbSectorOperacionalFacadeLocal tbSectorOperacionalFacadeLocal;
-
   private final TbGrupoFacadeLocal tbGrupoFacadeLocal;
-
   private final TbServicioFacadeLocal tbServicioFacadeLocal;
-
   private final TbManzanaFacadeLocal tbManzanaFacadeLocal;
-
   private final TbViaFacadeLocal tbViaFacadeLocal;
-
   private final TbZonaFacadeLocal tbZonaFacadeLocal;
-
   private final TbCiiuFacadeLocal tbCiiuFacadeLocal;
-
   private final TbRutaRepartoFacadeLocal tbRutaRepartoFacadeLocal;
-
   private final ServicioParametros servicioParametros;
-
   private final BussinessSolicitudesLocal bussinessSolicitudesLocal;
 
   @Autowired
@@ -165,6 +148,7 @@ public class AdministrarTablasDAO implements AdministrarTablasDAOLocal {
     String mensaje = "";
     try {
       transaccion = sesion.beginTransaction();
+      
       if (tbClienteDireccion != null) {
         sesion.persist(tbClienteDireccion);
         sesion.flush();
@@ -224,6 +208,7 @@ public class AdministrarTablasDAO implements AdministrarTablasDAOLocal {
         tbCliente.setFechaActualizacion(Calendar.getInstance().getTime());
         /* Actualizar el nombre del cliente en tbsuministro */
         Collection<TbSuministroTitular> listSumTit = tbCliente.getTbSuministroTitularCollection();
+        
         if (listSumTit != null && !listSumTit.isEmpty()) {
           for (TbSuministroTitular st : listSumTit) {
             if (Parametro.IdTipoResponsableT_PROPIETARIO.compare(st.getIdTipoResponsableT())
@@ -231,30 +216,13 @@ public class AdministrarTablasDAO implements AdministrarTablasDAOLocal {
               TbSuministro tbSuministro2 = st.getTbSuministro();
               tbSuministro2.setNombreTitularSuministro(tbCliente.getNombreCompleto());
               registrarComportamientoComercial(sesion, st, tbCliente);
+              
               if (tbSuministro != null
-                  && tbSuministro2.getNumInscripcion().equals(tbSuministro.getNumInscripcion())) { // para
-                                                                                                   // evitar
-                                                                                                   // el:
-                                                                                                   // a
-                                                                                                   // different
-                                                                                                   // object
-                                                                                                   // with
-                                                                                                   // the
-                                                                                                   // same
-                                                                                                   // identifier
-                                                                                                   // value
-                                                                                                   // was
-                                                                                                   // already
-                                                                                                   // associated
-                                                                                                   // with
-                                                                                                   // the
-                                                                                                   // session:
-                                                                                                   // [comercial.entity.TbSuministro#10002898]
-                System.out.println("AA");
-                tbSuministro2
-                    .setIdTipoActividadNoDomesticaT(tbSuministro.getIdTipoActividadNoDomesticaT());
-                tbSuministro2
-                    .setNombreActividadNoDomestica(tbSuministro.getNombreActividadNoDomestica());
+                  && tbSuministro2.getNumInscripcion().equals(tbSuministro.getNumInscripcion())) {
+            	  // para evitar el: a different object with the same identifier value was already associated with the session: [comercial.entity.TbSuministro#10002898]
+            	  
+                tbSuministro2.setIdTipoActividadNoDomesticaT(tbSuministro.getIdTipoActividadNoDomesticaT());
+                tbSuministro2.setNombreActividadNoDomestica(tbSuministro.getNombreActividadNoDomestica());
                 tbSuministro = tbSuministro2;
               }
             }
@@ -269,8 +237,6 @@ public class AdministrarTablasDAO implements AdministrarTablasDAOLocal {
         }
       }
       transaccion.commit();
-
-
     } catch (Exception e) {
       verlog.warn("AdministrarTablasDAO-------->" + e.getMessage());
       if (transaccion != null) {
@@ -379,11 +345,12 @@ public class AdministrarTablasDAO implements AdministrarTablasDAOLocal {
     String hql = """
         SELECT MAX(c.tbCicloPK.idCiclo) FROM TbCiclo c
         WHERE c.tbCicloPK.idProvinciaCiclo = :provincia
-        AND c.tbCicloPK.idDistritoCiclo = :distrito
-        """;
+        AND c.tbCicloPK.idDistritoCiclo = :distrito""";
+    
     Integer maxId =
         s.createQuery(hql, Integer.class).setParameter("provincia", tbCicloPK.getIdProvinciaCiclo())
-            .setParameter("distrito", tbCicloPK.getIdDistritoCiclo()).uniqueResult();
+            .setParameter("distrito", tbCicloPK.getIdDistritoCiclo())
+            .uniqueResult();
     return (maxId != null ? maxId + 1 : 1);
   }
 
@@ -502,23 +469,25 @@ public class AdministrarTablasDAO implements AdministrarTablasDAOLocal {
   @Override
   public List<TbCicloMedicion> buscarCiclosMedicionProvinciaDistrito(Session sesion,
       TbPeriodoPK tbPeriodoPK, int id_provincia, int id_distrito, int idCiclo) {
+	  
     try {
       String hql = """
-              from TbCicloMedicion t
-              join fetch t.tbCiclo
-              join fetch t.tbPeriodo
-              where t.tbCicloMedicionPK.idProvinciaCiclo = :idProvincia
-                and t.tbCicloMedicionPK.idDistritoCiclo = :idDistrito
-                and t.tbCicloMedicionPK.idCiclo = :idCiclo
-                and t.tbCicloMedicionPK.idPeriodoAnio = :anio
-                and t.tbCicloMedicionPK.idPeriodoMes = :mes
-          """;
+          from TbCicloMedicion t
+          join fetch t.tbCiclo
+          join fetch t.tbPeriodo
+          where t.tbCicloMedicionPK.idProvinciaCiclo = :idProvincia
+            and t.tbCicloMedicionPK.idDistritoCiclo = :idDistrito
+            and t.tbCicloMedicionPK.idCiclo = :idCiclo
+            and t.tbCicloMedicionPK.idPeriodoAnio = :anio
+            and t.tbCicloMedicionPK.idPeriodoMes = :mes""";
 
       return sesion.createQuery(hql, TbCicloMedicion.class)
-          .setParameter("idProvincia", id_provincia).setParameter("idDistrito", id_distrito)
-          .setParameter("idCiclo", idCiclo).setParameter("anio", tbPeriodoPK.getIdPeriodoAnio())
-          .setParameter("mes", tbPeriodoPK.getIdPeriodoMes()).getResultList();
-
+          .setParameter("idProvincia", id_provincia)
+          .setParameter("idDistrito", id_distrito)
+          .setParameter("idCiclo", idCiclo)
+          .setParameter("anio", tbPeriodoPK.getIdPeriodoAnio())
+          .setParameter("mes", tbPeriodoPK.getIdPeriodoMes())
+          .getResultList();
     } catch (Exception e) {
       verlog.warn("Error al buscar ciclos de medición: {}", e.getMessage(), e);
       throw e;
@@ -535,25 +504,23 @@ public class AdministrarTablasDAO implements AdministrarTablasDAOLocal {
     return this.tbCicloMedicionFacadeLocal.find(s, tbCicloMedicionPK);
   }
 
-  /***************/
   @Override
   public List<TbGrupo> listarTbGrupos(Session s) {
     String hql = """
-            from TbGrupo
-            where flagHabilitado = true
-        """;
+	    from TbGrupo
+	    where flagHabilitado = true""";
     return s.createQuery(hql, TbGrupo.class).getResultList();
   }
 
   @Override
   public List<Grupo> listarGrupos(Session sesion) {
     String sql = """
-            SELECT
-                t.num_grupo,
-                t.descripcion_grupo,
-                t.num_grupo_antes
-            FROM tb_grupo t
-        """;
+		SELECT
+		t.num_grupo,
+		t.descripcion_grupo,
+		t.num_grupo_antes
+		FROM tb_grupo t""";
+    
     List<Object[]> resultados = sesion.createNativeQuery(sql, Object[].class).getResultList();
     List<Grupo> grupos = new ArrayList<>();
     for (Object[] row : resultados) {
@@ -646,7 +613,6 @@ public class AdministrarTablasDAO implements AdministrarTablasDAOLocal {
       int idDistrito) throws Exception {
     return this.tbSectorOperacionalFacadeLocal.buscaSectoresOperacionales(s, idProvincia,
         idDistrito);
-
   }
 
   @Override
@@ -999,9 +965,11 @@ public class AdministrarTablasDAO implements AdministrarTablasDAOLocal {
         : "SE ACTUALIZÓ DATOS DEL " + parametro.getDescripcion() + " Nro "
             + tbCliente.getTbClientePK().getIdCliente() + ", POR USUARIO " + dniUsuario + " - "
             + servicioUsuario.getUsuarioLogueadoPlataforma();
+    
     if (parametro == null) {
       throw new ExceptionComercial("TIPO DE DOCUMENTO NO ENCONTRADO");
     }
+    
     TbComportamientoComercial comportamientoComercial = new TbComportamientoComercial();
     comportamientoComercial.setDescripcion(descripcion);
     comportamientoComercial.setFechaProceso(Calendar.getInstance().getTime());
@@ -1026,12 +994,9 @@ public class AdministrarTablasDAO implements AdministrarTablasDAOLocal {
       s.flush();
       long tiempoEsperaConfirmar = Long.parseLong(servicioParametros
           .getParametro("MAX_MINUTOS_CONFIRMAR_REGISTRO_CLIENTE_OFICINA_VIRTUAL"));
-      System.out.println("===========================");
-      System.out.println("tiempoEsperaConfirmar: " + tiempoEsperaConfirmar);
       anularRegistroClienteOficinaVirtualNoSeConfirmo(idCorrClienteOficinaVirtual,
           tiempoEsperaConfirmar);
       transaccion.commit();
-
     } catch (Exception e) {
       verlog.warn("registrarClienteOficinaVirtual-------->" + e.getMessage());
       if (transaccion != null) {
@@ -1046,9 +1011,7 @@ public class AdministrarTablasDAO implements AdministrarTablasDAOLocal {
     ScheduledExecutorService ses = Executors.newScheduledThreadPool(1);
     ses.schedule(new Runnable() {
       @Override
-      public void run() {
-        System.out.println("fecha_programada_anulacion_regisro_cliente_oficina_virtual: "
-            + new Date() + " / id_registro_cliente_a_anular: " + idCorrClienteOficinaVirtual);
+      public void run() {8
         bussinessSolicitudesLocal
             .anularRegistroClienteOficinaVirtualNoConfirmado(idCorrClienteOficinaVirtual);
       }

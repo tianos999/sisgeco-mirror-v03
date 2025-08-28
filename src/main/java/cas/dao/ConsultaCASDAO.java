@@ -11,6 +11,7 @@ import javax.sql.DataSource;
 import org.hibernate.Session;
 import org.hibernate.jdbc.Work;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.jdbc.datasource.DataSourceTransactionManager;
 import org.springframework.stereotype.Repository;
 import pojo.entity.TableBeanBinding_ImpedimentosPermanentesSuministro;
@@ -21,7 +22,15 @@ import pojo.entity.TableBeanBinding_ImpedimentosPermanentesSuministro;
  * @author JACOSTA
  */
 @Repository
-public class ConsultaCASDAO implements ConsultaCASDAOLocal{
+public class ConsultaCASDAO implements ConsultaCASDAOLocal {
+	
+    @Autowired
+    @Qualifier("comercialDs")
+    private DataSource dsComercial;
+    private DataSourceTransactionManager traComercial;
+    @Autowired
+    private TbTipoClasificacionAccionAreaFacadeLocal tbTipoClasificacionAccionAreaFacadeLocal;
+	
     @Override
     public Boolean  verificarExisteAccion(Session session, final Long numInscri, final int cod_tipo_accion ) throws Exception{
         final Boolean[] ban = {null};
@@ -155,10 +164,4 @@ public class ConsultaCASDAO implements ConsultaCASDAOLocal{
         }
         return existePrograma;
     }
-    
-    private DataSource dsComercial;
-    private DataSourceTransactionManager traComercial;
-
-    @Autowired
-    private TbTipoClasificacionAccionAreaFacadeLocal tbTipoClasificacionAccionAreaFacadeLocal;
 }
