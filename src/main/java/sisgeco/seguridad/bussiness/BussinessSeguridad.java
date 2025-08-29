@@ -924,9 +924,13 @@ public class BussinessSeguridad implements BussinessSeguridadLocal {
 		List<TbNotificacionSisgeco> lista = null;
 		Session s = null;
 		try {
-			String hql = "select distinct n from TbNotificacionSisgeco n ";
-			lista = s.createQuery(hql, TbNotificacionSisgeco.class).getResultList();
-		} finally {
+			s = Sesion.getSesionComercial();
+			lista = s.createNamedQuery("TbNotificacionSisgeco.findDistinctAll", TbNotificacionSisgeco.class).getResultList();
+		}catch(Exception e) {
+			
+			throw e;
+		}
+		finally {
 			Sesion.cerrarSession(s);
 		}
 		return lista;
@@ -939,10 +943,14 @@ public class BussinessSeguridad implements BussinessSeguridadLocal {
 		try {
 			s = Sesion.getSesionSisgecoSeguridad();
 			tienePermiso = s
-					.createQuery("SELECT * FROM f_verificar_permisos_usuario_sistemas(:dni, :sistemas);", Boolean.class)
+					.createNativeQuery("SELECT * FROM f_verificar_permisos_usuario_sistemas(:dni, :sistemas);", Boolean.class)
 					.setParameter("dni", dni).setParameter("sistemas", sistemas).uniqueResultOptional()
 					.orElse(Boolean.FALSE);
-		} finally {
+		}catch(Exception e) {
+			
+			throw e;
+		}
+		 finally {
 			Sesion.cerrarSession(s);
 		}
 		return tienePermiso;
