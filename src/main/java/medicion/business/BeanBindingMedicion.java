@@ -4,6 +4,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 import org.hibernate.Session;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import comercial.entity.TbCicloMedicion;
@@ -26,31 +27,39 @@ import to.TO_Grupo;
  */
 @Service
 public class BeanBindingMedicion implements BeanBindingMedicionLocal {
-
+	
+	@Autowired
+	private BeanBindingMedicionDAOLocal beanBindingMedicionDAOLocal;
+	
 	@Override
 	public List<TableBeanBinding_SuministrosSinMedidoresCateNoDomestica> getListaSuministroSinMedidorCateNoDomestica(
 			Integer idProvincia, Integer idDistrito, int id_ciclo) throws Exception {
 		Session s = null;
 		List<TableBeanBinding_SuministrosSinMedidoresCateNoDomestica> lista = null;
+		
 		try {
 			s = Sesion.getSesionComercial();
-			return beanBindingMedicionDAOLocal.getListaSuministroSinMedidorCateNoDomestica(s, idProvincia, idDistrito,
+			lista = beanBindingMedicionDAOLocal.getListaSuministroSinMedidorCateNoDomestica(s, idProvincia, idDistrito,
 					id_ciclo);
 		} finally {
 			Sesion.cerrarSession(s);
 		}
+		
+		return lista;
 	}
 
 	@Override
 	public List<TO_Grupo> listarTbGrupoByProvinciaDistrito(int idProvincia, int idDistrito) throws Exception {
 		Session s = null;
 		List<TO_Grupo> lista = null;
+		
 		try {
 			s = Sesion.getSesionComercial();
 			lista = beanBindingMedicionDAOLocal.listarTbGrupoByProvinciaDistrito(s, idProvincia, idDistrito);
 		} finally {
 			Sesion.cerrarSession(s);
 		}
+		
 		return lista;
 	}
 
@@ -58,12 +67,14 @@ public class BeanBindingMedicion implements BeanBindingMedicionLocal {
 	public List<TbGrupo> listarTbGrupos() throws Exception {
 		Session s = null;
 		List<TbGrupo> lista = null;
+		
 		try {
 			s = Sesion.getSesionComercial();
 			lista = beanBindingMedicionDAOLocal.listarTbGrupos(s);
 		} finally {
 			Sesion.cerrarSession(s);
 		}
+		
 		return lista;
 	}
 
@@ -71,12 +82,14 @@ public class BeanBindingMedicion implements BeanBindingMedicionLocal {
 	public List<TbRutaLectura> listaRutasLecturas(int idProvincia, int idDistrito) throws Exception {
 		Session s = null;
 		List<TbRutaLectura> lista = null;
+		
 		try {
 			s = Sesion.getSesionComercial();
 			lista = beanBindingMedicionDAOLocal.listaRutasLecturas(s, idProvincia, idDistrito);
 		} finally {
 			Sesion.cerrarSession(s);
 		}
+		
 		return lista;
 	}
 
@@ -84,12 +97,14 @@ public class BeanBindingMedicion implements BeanBindingMedicionLocal {
 	public TbRutaLectura buscarRutaLectura(int numCorrelRuta) throws RuntimeException {
 		Session s = null;
 		TbRutaLectura lectura = null;
+		
 		try {
 			s = Sesion.getSesionComercial();
 			lectura = beanBindingMedicionDAOLocal.buscarRutaLectura(s, numCorrelRuta);
 		} finally {
 			Sesion.cerrarSession(s);
 		}
+		
 		return lectura;
 	}
 
@@ -97,12 +112,14 @@ public class BeanBindingMedicion implements BeanBindingMedicionLocal {
 	public Integer cantSecuencia_RutaLectura(int numCorre_RutLect) throws Exception {
 		Session s = null;
 		Integer i = null;
+		
 		try {
 			s = Sesion.getSesionComercial();
 			i = beanBindingMedicionDAOLocal.cantSecuencia_RutaLectura(s, numCorre_RutLect);
 		} finally {
 			Sesion.cerrarSession(s);
 		}
+		
 		return i;
 	}
 
@@ -111,14 +128,15 @@ public class BeanBindingMedicion implements BeanBindingMedicionLocal {
 			throws Exception {
 		Session s = null;
 		List<me_TableBeanBinding_CicloMedicionAbiertos> lista = null;
+		
 		try {
 			s = Sesion.getSesionComercial();
 			lista = beanBindingMedicionDAOLocal.listaCiclosMedicionAbiertos(s, idProvincia, idDistrito);
 		} finally {
 			Sesion.cerrarSession(s);
 		}
+		
 		return lista;
-
 	}
 
 	@Override
@@ -126,38 +144,30 @@ public class BeanBindingMedicion implements BeanBindingMedicionLocal {
 			int idProvincia, int idDistrito, int idCiclo, int idSector, int idManzana) throws Exception {
 		Session s = null;
 		List<me_TableBeanBinding_notificaciones_consumos_altos> lista = null;
+		
 		try {
 			s = Sesion.getSesionComercial();
 			lista = beanBindingMedicionDAOLocal.listaNotificaciones_Consumos_Altos(s, fecha, idProvincia, idDistrito,
 					idCiclo, idSector, idManzana);
-
 		} finally {
 			Sesion.cerrarSession(s);
 		}
+		
 		return lista;
 	}
-
-	public void setBeanBindingMedicionDAOLocal(BeanBindingMedicionDAOLocal beanBindingMedicionDAOLocal) {
-		this.beanBindingMedicionDAOLocal = beanBindingMedicionDAOLocal;
-	}
-
-	public BeanBindingMedicionDAOLocal getBeanBindingMedicionDAOLocal() {
-		return beanBindingMedicionDAOLocal;
-	}
-
-	private BeanBindingMedicionDAOLocal beanBindingMedicionDAOLocal;
 
 	@Override
 	public TbCicloMedicion buscarCicloMedicion(TbCicloMedicionPK tbCicloMedicionPK) throws RuntimeException {
 		Session s = null;
 		TbCicloMedicion cicloMedicion = null;
+		
 		try {
 			s = Sesion.getSesionComercial();
 			cicloMedicion = beanBindingMedicionDAOLocal.buscarCicloMedicion(s, tbCicloMedicionPK);
-			;
 		} finally {
 			Sesion.cerrarSession(s);
 		}
+		
 		return cicloMedicion;
 	}
 
@@ -165,12 +175,14 @@ public class BeanBindingMedicion implements BeanBindingMedicionLocal {
 	public TbSecuenciaLectura buscar_TbSecuenciaLectura(long num_inscripcion) throws Exception {
 		Session s = null;
 		TbSecuenciaLectura secuenciaLectura = null;
+		
 		try {
 			s = Sesion.getSesionComercial();
 			secuenciaLectura = beanBindingMedicionDAOLocal.buscar_TbSecuenciaLectura(s, num_inscripcion);
 		} finally {
 			Sesion.cerrarSession(s);
 		}
+		
 		return secuenciaLectura;
 	}
 
@@ -179,6 +191,7 @@ public class BeanBindingMedicion implements BeanBindingMedicionLocal {
 		Session session = null;
 		List<TbMedicionCodigos> lista;
 		List<TbMedicionCodigos> listaImpedimentos = new ArrayList<TbMedicionCodigos>(1);
+		
 		try {
 			session = Sesion.getSesionReporte();
 			lista = session.createNamedQuery("TbMedicionCodigos.findAll", TbMedicionCodigos.class).list();
@@ -193,6 +206,7 @@ public class BeanBindingMedicion implements BeanBindingMedicionLocal {
 		} finally {
 			Sesion.cerrarSession(session);
 		}
+		
 		return listaImpedimentos;
 	}
 
@@ -201,6 +215,7 @@ public class BeanBindingMedicion implements BeanBindingMedicionLocal {
 		Session session = null;
 		List<TbMedicionCodigos> lista;
 		List<TbMedicionCodigos> listaObservaciones = new ArrayList<TbMedicionCodigos>(1);
+		
 		try {
 			session = Sesion.getSesionReporte();
 			lista = session.createNamedQuery("TbMedicionCodigos.findAll", TbMedicionCodigos.class).list();
@@ -214,6 +229,7 @@ public class BeanBindingMedicion implements BeanBindingMedicionLocal {
 		} finally {
 			Sesion.cerrarSession(session);
 		}
+		
 		return listaObservaciones;
 	}
 
@@ -222,6 +238,7 @@ public class BeanBindingMedicion implements BeanBindingMedicionLocal {
 		Session session = null;
 		List<TbMedicionCodigos> lista;
 		List<TbMedicionCodigos> listaLecturaNormal = new ArrayList<TbMedicionCodigos>(1);
+		
 		try {
 			session = Sesion.getSesionReporte();
 			lista = session.createNamedQuery("TbMedicionCodigos.findAll", TbMedicionCodigos.class).list();
@@ -236,6 +253,15 @@ public class BeanBindingMedicion implements BeanBindingMedicionLocal {
 		} finally {
 			Sesion.cerrarSession(session);
 		}
+		
 		return listaLecturaNormal;
+	}
+	
+	public void setBeanBindingMedicionDAOLocal(BeanBindingMedicionDAOLocal beanBindingMedicionDAOLocal) {
+		this.beanBindingMedicionDAOLocal = beanBindingMedicionDAOLocal;
+	}
+
+	public BeanBindingMedicionDAOLocal getBeanBindingMedicionDAOLocal() {
+		return beanBindingMedicionDAOLocal;
 	}
 }

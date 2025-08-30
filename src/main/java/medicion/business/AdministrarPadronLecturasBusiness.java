@@ -204,7 +204,6 @@ public class AdministrarPadronLecturasBusiness implements AdministrarPadronLectu
         try {
             s = Sesion.getSesionComercial();
             cad = administrarPadronLecturasDAOLocal.generarPadronLecturas(s, id_provincia, id_distrito, id_ciclo);
-
         } finally {
             Sesion.cerrarSession(s);
         }
@@ -295,7 +294,7 @@ public class AdministrarPadronLecturasBusiness implements AdministrarPadronLectu
         try {
             s = Sesion.getSesionComercial();
             periodo = administrarPadronLecturasDAOLocal.buscarPeriodoActual(s);
-        } catch (Exception e) {// habia mucho que modificar si mando la excepcion
+        } catch (Exception e) {
             verlog.warn(e.toString(), e);
         } finally {
             Sesion.cerrarSession(s);
@@ -331,7 +330,6 @@ public class AdministrarPadronLecturasBusiness implements AdministrarPadronLectu
                 tbSuministro.getIdDistrito();
                 tbSuministro.getIdSector();
             }
-
         } finally {
             Sesion.cerrarSession(s);
         }
@@ -400,20 +398,6 @@ public class AdministrarPadronLecturasBusiness implements AdministrarPadronLectu
     private void emitirNotificacionCritica() {
     }
 
-    /*
-     * //System.out.println(">>>>>>>>>>>>>>>miUrl: " + miUrl); URL u = new
-     * URL(miUrl); HttpURLConnection hurlc = (HttpURLConnection) u.openConnection();
-     * hurlc.setRequestProperty("User-Agent", "Mozilla/4.0");
-     * hurlc.setRequestMethod("POST");
-     * 
-     * hurlc.setDoOutput(true); hurlc.connect();
-     * 
-     * String peticion = "idProvincia=" + String.valueOf(idProvincia) +
-     * "&idDistrito=" + String.valueOf(idDistrito) + "&objetoJSon=" +
-     * URLEncoder.encode(json.toString()); DataOutputStream dos = new
-     * DataOutputStream(hurlc.getOutputStream()); dos.writeBytes(peticion);
-     * dos.flush(); dos.close(); hurlc.getContent(); hurlc.disconnect();
-     */
     @Override
     public boolean darByCriticadoMasivo(List<TbHistoricoLecturas> listaTbHistoricoLecturasT) throws Exception {
         Session s = null;
@@ -698,14 +682,12 @@ public class AdministrarPadronLecturasBusiness implements AdministrarPadronLectu
 
         boolean exito = false;
         try {
-            System.out.println("**************************OBTENIENDO SESION PARA GENERAR CONSUMOS********************");
             s = Sesion.getSesionProcesosComerciales();
             exito = administrarPadronLecturasDAOLocal.generacionConsumos(s, id_provincia, id_distrito, id_ciclo, anio,
                     mes, -1, usuario_responsable);
             if (exito) {
                 exito = administrarPadronLecturasDAOLocal.cerrarRutasAvanceMedicion(s, anio, mes, id_provincia,
                         id_distrito, id_ciclo);
-
             }
         } finally {
             Sesion.cerrarSession(s);
@@ -752,7 +734,6 @@ public class AdministrarPadronLecturasBusiness implements AdministrarPadronLectu
                 throw new ExceptionComercial(
                         "NO SE HA ESTABLECIDO VOLUMENES ASGINADOS EN EL AMBITO TARIFARIO CATEGORIA PARA ESTE DISTRITO");
             }
-
         } finally {
             Sesion.cerrarSession(s);
         }
@@ -783,7 +764,6 @@ public class AdministrarPadronLecturasBusiness implements AdministrarPadronLectu
                     }
                 }
             }
-
         } finally {
             Sesion.cerrarSession(s);
         }
@@ -872,8 +852,7 @@ public class AdministrarPadronLecturasBusiness implements AdministrarPadronLectu
                         TbProvincia tbProvincia = tbDistrito.getTbProvincia();
                         String msj = "PADRON LECTURAS GENERADO:" + tbProvincia.getDescripcionProvincia() + "-"
                                 + tbDistrito.getDescripcionDistrito() + ", CICLO " + id_ciclo;
-                        administrarAlertasDAO.guardarNotificacion("99999999", usuarioMed.getId_usuario(), msj); // USUARIO
-                                                                                                                // SISGECO
+                        administrarAlertasDAO.guardarNotificacion("99999999", usuarioMed.getId_usuario(), msj); // USUARIO SISGECO
                     }
                 }
             }
@@ -1073,25 +1052,32 @@ public class AdministrarPadronLecturasBusiness implements AdministrarPadronLectu
         Session s = null;
         Session sesionConsulta = null;
         List<TbRutaLectura> listaRutas = null;
+        
         try {
             s = Sesion.getSesionComercial();
             sesionConsulta = Sesion.getSesionConsultasComercial();
             listaRutas = sesionConsulta
-                    .createNamedQuery("TbRutaLectura.findByProvinciaDistritoSectorComercial", TbRutaLectura.class)
-                    .setParameter("idProvincia", rutaLectura.getTbDistrito().getTbDistritoPK().getIdProvincia())
-                    .setParameter("idDistrito", rutaLectura.getTbDistrito().getTbDistritoPK().getIdDistrito())
-                    .setParameter("idSectorComercial", rutaLectura.getIdSectorComercial()).getResultList();
+	            .createNamedQuery("TbRutaLectura.findByProvinciaDistritoSectorComercial", TbRutaLectura.class)
+	            .setParameter("idProvincia", rutaLectura.getTbDistrito().getTbDistritoPK().getIdProvincia(), Integer.class)
+	            .setParameter("idDistrito", rutaLectura.getTbDistrito().getTbDistritoPK().getIdDistrito(), Integer.class)
+	            .setParameter("idSectorComercial", rutaLectura.getIdSectorComercial(), Integer.class)
+	            .getResultList();
 
             if (listaRutas != null && !listaRutas.isEmpty()) {
                 for (TbRutaLectura temp : listaRutas) {
-                    if (!(temp.getNumCorrRutaLectura().equals(rutaLectura.getNumCorrRutaLectura()))
-                            && (temp.getIdRutaLectura() == rutaLectura.getIdRutaLectura())) {
-                        throw new ExceptionComercial("EL ID DE RUTA: " + rutaLectura.getIdRutaLectura()
-                                + " YA LO TIENE ASIGNADO OTRA RUTA DEL MISMO SECTOR COMERCIAL. DEBE ASIGNARLE OTRO ID.");
+                	
+                	boolean condition01 = !(temp.getNumCorrRutaLectura().equals(rutaLectura.getNumCorrRutaLectura()));
+                	boolean condition02 = (temp.getIdRutaLectura() == rutaLectura.getIdRutaLectura());
+                	
+                    if (condition01 && condition02) {
+                        throw new ExceptionComercial("EL ID DE RUTA: " + rutaLectura.getIdRutaLectura() + " YA LO TIENE ASIGNADO OTRA RUTA DEL MISMO SECTOR COMERCIAL. DEBE ASIGNARLE OTRO ID.");
                     }
                 }
             }
+            
             this.administrarPadronLecturasDAOLocal.actualizarRutaLectura(s, rutaLectura);
+        } catch (Exception e) {
+            verlog.warn(e.toString(), e);
         } finally {
             Sesion.cerrarSession(sesionConsulta);
             Sesion.cerrarSession(s);
@@ -1103,13 +1089,14 @@ public class AdministrarPadronLecturasBusiness implements AdministrarPadronLectu
             throws Exception {
         Session s = null;
         List<TbRutaLectura> lista = null;
+        
         try {
             s = Sesion.getSesionComercial();
-            lista = this.administrarPadronLecturasDAOLocal.obtenerRutasLectura(s, idProvincia, idDistrito,
-                    idSectorComercial);
+            lista = this.administrarPadronLecturasDAOLocal.obtenerRutasLectura(s, idProvincia, idDistrito, idSectorComercial);
         } finally {
             Sesion.cerrarSession(s);
         }
+        
         return lista;
     }
 
@@ -1118,6 +1105,7 @@ public class AdministrarPadronLecturasBusiness implements AdministrarPadronLectu
             throws Exception {
         Session s = null;
         List<TbRutaReparto> lista = null;
+        
         try {
             s = Sesion.getSesionComercial();
             lista = this.administrarPadronLecturasDAOLocal.obtenerRutasReparto(s, idProvincia, idDistrito,
@@ -1125,6 +1113,7 @@ public class AdministrarPadronLecturasBusiness implements AdministrarPadronLectu
         } finally {
             Sesion.cerrarSession(s);
         }
+        
         return lista;
     }
 
@@ -1155,8 +1144,8 @@ public class AdministrarPadronLecturasBusiness implements AdministrarPadronLectu
         List<TO_ObjetoTipo> lista = null;
         try {
             s = Sesion.getSesionComercial();
-            List<TbRutaLectura> listaRutas = this.administrarPadronLecturasDAOLocal.obtenerRutasLectura(s, idProvincia,
-                    idDistrito, idSectorComercial);
+            List<TbRutaLectura> listaRutas = this.administrarPadronLecturasDAOLocal.obtenerRutasLectura(s, idProvincia, idDistrito, idSectorComercial);
+            
             if (listaRutas != null) {
                 lista = Utiles_Convert_Entidad_TO.convierteListaRutaLecturaATO(listaRutas);
             } else {
@@ -1174,8 +1163,7 @@ public class AdministrarPadronLecturasBusiness implements AdministrarPadronLectu
         Long l = null;
         try {
             s = Sesion.getSesionComercial();
-            l = administrarPadronLecturasDAOLocal.getCantidadSuministrosConMedidor(s, id_provincia, id_distrito,
-                    id_ciclo);
+            l = administrarPadronLecturasDAOLocal.getCantidadSuministrosConMedidor(s, id_provincia, id_distrito, id_ciclo);
         } finally {
             Sesion.cerrarSession(s);
         }
@@ -1252,23 +1240,21 @@ public class AdministrarPadronLecturasBusiness implements AdministrarPadronLectu
 
     private TbHistoricoLecturas buscarHistoricoLecturaAnt(Session s, TbHistoricoLecturas tbHistoricoLecturas,
             Long num_inscripcion) {
-        TbHistoricoLecturas lectura_ant = null;
-        lectura_ant = s.createNativeQuery(
-                "from TbHistoricoLecturas as o where o.tbSuministro.numInscripcion=:num_inscripcion and o.numHistoricoLectura<:tbHistoricoLecturas "
-                        + "and o.idOrigenLectura in(10,20) and o.lecturaFlagFinal=true and o.lecturaFacturable=true order by o.numHistoricoLectura desc",
-                TbHistoricoLecturas.class)
-                .setParameter("num_inscripcion", num_inscripcion)
-                .setParameter("tbHistoricoLecturas", tbHistoricoLecturas.getNumHistoricoLectura())
-                .setMaxResults(1)
-                .uniqueResultOptional()
-                .orElse(null);
-
-        return lectura_ant;
+    	return s.createNativeQuery(
+            "from TbHistoricoLecturas as o where o.tbSuministro.numInscripcion=:num_inscripcion and o.numHistoricoLectura<:tbHistoricoLecturas "
+                    + "and o.idOrigenLectura in(10,20) and o.lecturaFlagFinal=true and o.lecturaFacturable=true order by o.numHistoricoLectura desc",
+            TbHistoricoLecturas.class)
+            .setParameter("num_inscripcion", num_inscripcion)
+            .setParameter("tbHistoricoLecturas", tbHistoricoLecturas.getNumHistoricoLectura())
+            .setMaxResults(1)
+            .uniqueResultOptional()
+            .orElse(null);
     }
 
     private void evaluarLecturasCriticasMasivo(Session session, List<TableBeanBindingFileExcelCriticas> lecturas,
             List<TO_LecturaCriticadaLevantar> listaTOLecturaCriticadaLevantar, Map<Long, Integer> lecturasRechazadas,
             Map<Long, Integer> lecturasObviadas, TbPeriodo tbPeriodo, List<TbMedicionCodigos> listTbMedicionCodigos) {
+    	
         for (TableBeanBindingFileExcelCriticas lectura : lecturas) {
             TbHistoricoLecturas tbHistoricoLecturasCriticado = null;
             TbHistoricoLecturas tbHistoricoLecturasLevantarCritica = new TbHistoricoLecturas();
@@ -1334,6 +1320,7 @@ public class AdministrarPadronLecturasBusiness implements AdministrarPadronLectu
             Map<Long, Integer> lecturasRechazadas, Map<Long, Integer> lecturasObviadas) {
         respuesta.setLecturasRechazadas(lecturasRechazadas);
         respuesta.setLecturasObviadas(lecturasObviadas);
+        
         if (!lecturasRechazadas.isEmpty() || !lecturasObviadas.isEmpty()) {
             ErrorLevantaCritica[] values = ExceptionAdministrarPadronLecturas.ErrorLevantaCritica.values();
             ArrayList<String> mensajes = new ArrayList<String>();
@@ -1341,9 +1328,6 @@ public class AdministrarPadronLecturasBusiness implements AdministrarPadronLectu
                 mensajes.add(error.toString());
             }
             respuesta.setMapaMensajes(mensajes);
-//            if (lecturasObviadas.isEmpty()) {
-//                throw new ExceptionAdministrarPadronLecturas("EXISTEN CRITICAS QUE NO PUEDEN SER LEVANTADAS");
-//            }
         }
     }
 
@@ -1355,9 +1339,7 @@ public class AdministrarPadronLecturasBusiness implements AdministrarPadronLectu
             TbHistoricoLecturas tbHistoricoLecturasLevantarCritica = tO_LecturaCriticadaLevantar
                     .getTbHistoricoLecturasLevantarCritica();
             try {
-                levantarCriticaLecturaNeo(session, tbHistoricoLecturasLevantarCritica, tbHistoricoLecturasCriticado,
-                        null);
-//                levantarCriticaLectura(session, tbHistoricoLecturas);
+                levantarCriticaLecturaNeo(session, tbHistoricoLecturasLevantarCritica, tbHistoricoLecturasCriticado, null);
             } catch (ExceptionAdministrarPadronLecturas eapl) {
                 lecturasRechazadas.put(tbHistoricoLecturasLevantarCritica.getTbSuministro().getNumInscripcion(),
                         eapl.getErrorLevantaCritica().ordinal());
@@ -1378,6 +1360,7 @@ public class AdministrarPadronLecturasBusiness implements AdministrarPadronLectu
         HashSet<TbMedicionCodigos> listaCodigosLectura = new HashSet<TbMedicionCodigos>(1);
         List<TbMedicionCodigos> listTbMedicionCodigos = null;
         Session session = null;
+        
         try {
             session = Sesion.getSesionComercial();
             verlog.debug("procesar evaluar registros de excel ok " + lecturas);
@@ -1398,6 +1381,7 @@ public class AdministrarPadronLecturasBusiness implements AdministrarPadronLectu
             verlog.debug("lecturas a registrar" + listaTOLecturaCriticadaLevantar);
             levantarCriticaLecturaMasivo(session, listaTOLecturaCriticadaLevantar, lecturasRechazadas);
             verlog.debug("lecturas rechazadas" + lecturasRechazadas);
+            
             if (lecturasRechazadas.isEmpty()) {
                 respuesta.setId(TO_Respuesta.EXITO);
                 respuesta.setMensaje("CRITICAS PROCESADAS SATISFACTORIAMENTE");
@@ -1423,6 +1407,7 @@ public class AdministrarPadronLecturasBusiness implements AdministrarPadronLectu
         JSONArray array = new JSONArray();
         JSONArray array2 = new JSONArray();
         Session s = null;
+        
         try {
             s = Sesion.getSesionComercial();
 
@@ -1471,8 +1456,8 @@ public class AdministrarPadronLecturasBusiness implements AdministrarPadronLectu
                                 cuotas.setIdEstadoCuotaT("0");
                                 cuotas.setComisionEncargatura(new BigDecimal(obj.getComision()));
                                 cuotas.setIdConcepto(convenioEncargatura.getTbConceptos().getIdConcepto());
-                                cuotas.setTbConvenioCuotasPK(
-                                        new TbConvenioCuotasPK(convenio.getIdCorrConvenios(), i + 1));
+                                cuotas.setTbConvenioCuotasPK( new TbConvenioCuotasPK(convenio.getIdCorrConvenios(), i + 1));
+                                
                                 if (mes == 13) {
                                     mes = 1;
                                     anio++;
@@ -1500,10 +1485,10 @@ public class AdministrarPadronLecturasBusiness implements AdministrarPadronLectu
                     array.add(o);
                 }
             }
+            
             to_CuotasConvenioEncargo.setLecturasRechazadas(array);
             to_CuotasConvenioEncargo.setId(TO_Respuesta.EXITO);
             to_CuotasConvenioEncargo.setMensaje("COUTAS DE CONVENIOS PROCESADOS CORRECTAMENTE");
-
         } catch (Exception e) {
             verlog.warn(e.getMessage(), e);
         } finally {
@@ -1526,21 +1511,13 @@ public class AdministrarPadronLecturasBusiness implements AdministrarPadronLectu
             if (tbHistoricoLecturasCriticado == null) {
                 throw new ExceptionAdministrarPadronLecturas(ErrorLevantaCritica.NO_EXISTE_HISTORICO);
             }
-//            if (nuevaLectura < tbHistoricoLecturasTmp.getLecturaDiametroMayor() && idImpedimento == null) {
-//                throw new ExceptionAdministrarPadronLecturas(ErrorLevantaCritica.DIFERENCIA_NEGATIVA);
-//            }
-
-//            Long numInscripcion = tbHistoricoLecturasTmp.getTbSuministro().getNumInscripcion();
-//            TbPeriodoPK tbPeriodoPK = tbHistoricoLecturasTmp.getTbPeriodo().getTbPeriodoPK();
-//            TbHistoricoLecturas tbHistoricoLecturas = buscarLecturaSuministroPeriodoParaLevantar(session, numInscripcion, tbPeriodoPK);
+            
             if (fechaNuevaLectura.after(Calendar.getInstance().getTime())) {
                 throw new ExceptionAdministrarPadronLecturas(ErrorLevantaCritica.FECHA_SUPERIOR);
             }
 
             session.clear();
-            creandoHistoricoLecturasAPartirLecturaCriticada(tbHistoricoLecturasCriticado,
-                    tbHistoricoLecturasLevantarCritica);
-//            tbHistoricoLecturasTmp.setLecturaDiametroMayor(nuevaLectura);
+            creandoHistoricoLecturasAPartirLecturaCriticada(tbHistoricoLecturasCriticado, tbHistoricoLecturasLevantarCritica);
             tbHistoricoLecturasLevantarCritica.setFechaSupervisionCritica(fechaNuevaLectura);
             tbHistoricoLecturasLevantarCritica.setLecturaSupervisionCritica(nuevaLectura);
             tbHistoricoLecturasLevantarCritica.setIdUsuarioCorreccionLectura(this.servicioUsuario.getDniUsuario());
@@ -1611,7 +1588,7 @@ public class AdministrarPadronLecturasBusiness implements AdministrarPadronLectu
     private synchronized boolean levantarCriticaLecturaNeo(Session session,
             TbHistoricoLecturas tbHistoricoLecturasLevantarCritica, TbHistoricoLecturas tbHistoricoLecturasCriticado,
             List<String> listaUrls) throws ExceptionAdministrarPadronLecturas, HibernateException {
-//        TbSuministro tbSuministro = tbHistoricoLecturas.getTbSuministro();
+    	
         TbRutaAvanceMedicion tbRutaAvanceMedicion = null;
         boolean b = false;
         Long numInscripcion = tbHistoricoLecturasLevantarCritica.getTbSuministro().getNumInscripcion();
@@ -1657,6 +1634,7 @@ public class AdministrarPadronLecturasBusiness implements AdministrarPadronLectu
                 Calendar fechaNuevaLectura = new GregorianCalendar();
                 fechaLecturaAnterior.setTime(historicoLecturas_Anterior.getFechaLectura());
                 fechaNuevaLectura.setTime(tbHistoricoLecturasLevantarCritica.getFechaSupervisionCritica());
+                
                 if (ParametroTipoCritica != null) {
                     switch (ParametroTipoCritica) {
                     case IdTipoLecturaCriticaT_ATIPICA:
@@ -1664,8 +1642,8 @@ public class AdministrarPadronLecturasBusiness implements AdministrarPadronLectu
                         isLecturaAtipica = Boolean.TRUE;
                         break;
                     }
-
                 }
+                
                 int numDias = Fecha.numeroDeDiasCalendarioEntreFechas(fechaLecturaAnterior, fechaNuevaLectura);
                 if (numDias < 0) {
                     throw new ExceptionAdministrarPadronLecturas(
@@ -1681,7 +1659,6 @@ public class AdministrarPadronLecturasBusiness implements AdministrarPadronLectu
                 int RangoMinimoDiasTomaLecturas = Parametro.idDiaLecturaMedidor_MINIMO.getInt();
                 boolean lecturaEstaRangoDiasValidos = Boolean.FALSE;
                 if (numDias >= RangoMinimoDiasTomaLecturas && numDias <= RangoMaximoDiasTomaLecturas) {
-//                    tbHistoricoLecturasLevantarCritica.setFechaLectura(tbHistoricoLecturasLevantarCritica.getFechaSupervisionCritica());
                     lecturaEstaRangoDiasValidos = Boolean.TRUE;
                 }
                 if (lecturaNueva < lecturaCriticada) {
@@ -1884,8 +1861,6 @@ public class AdministrarPadronLecturasBusiness implements AdministrarPadronLectu
     private TbHistoricoLecturas obtenerTbHistoricoLecturasSuministroPeriodoParaLevantarCriticasMasivo(Session session,
             Long numHistoricoLectura) throws ExceptionAdministrarPadronLecturas {
         TbHistoricoLecturas tbHistoricoLecturas = null;
-        // tbHistoricoLecturas = buscarLecturaSuministroPeriodoParaLevantar(session,
-        // numInscripcion, tbPeriodoPK);
         tbHistoricoLecturas = (TbHistoricoLecturas) session.get(TbHistoricoLecturas.class, numHistoricoLectura);
         return tbHistoricoLecturas;
     }
@@ -2012,9 +1987,7 @@ public class AdministrarPadronLecturasBusiness implements AdministrarPadronLectu
                         ExceptionAdministrarPadronLecturas.ErrorLevantaCritica.CRITICA_LEVANTADA);
             }
         }
-//        else {
-//            //NO PODRIA SER POR QUE A LO MUCHO DEBE EXISTIR UN SOLO LEVANTAMIENTO CRITICA... O SI ?
-//        }
+        
         if (!tbHistoricoLecturas.getLecturaFlagCriticada()) {
             throw new ExceptionAdministrarPadronLecturas(ErrorLevantaCritica.LECTURA_NO_CRITICADA);
         }
@@ -2186,7 +2159,6 @@ public class AdministrarPadronLecturasBusiness implements AdministrarPadronLectu
         try {
             s = Sesion.getSesionComercial();
             periodo = (TbPeriodo) s.get(TbPeriodo.class, periodoPK);
-
         } finally {
             Sesion.cerrarSession(s);
         }
@@ -2215,6 +2187,7 @@ public class AdministrarPadronLecturasBusiness implements AdministrarPadronLectu
             int anio, int mes, int id_sector, int id_ruta, int id_ciclo) throws Exception {
         List<me_TableBeanBinding_EmitirPadronLecturas> lista = null;
         Session s = null;
+        
         try {
             s = Sesion.getSesionComercial();
             lista = administrarPadronLecturasDAOLocal.emitirPadronLecturas(s, id_provincia, id_distrito, anio, mes,
@@ -2228,6 +2201,7 @@ public class AdministrarPadronLecturasBusiness implements AdministrarPadronLectu
     private JSONObject convierteToJSONObject(String nombreMetodo, String codArea, String fechaGeneracion,
             String log_user, String observ, String codTipoAccion, String codClasiAccion, String numInscrip,
             String numSoli, String CodMedidor) {
+    	
         JSONObject jsono = new JSONObject();
         jsono.put("nombreMetodo", nombreMetodo);
         JSONObject jsonParametros = new JSONObject();
@@ -2263,26 +2237,29 @@ public class AdministrarPadronLecturasBusiness implements AdministrarPadronLectu
     public TbNotificacionInspeccion buscarTbNotificacion(Long num_notificacion) throws Exception {
         Session s = null;
         TbNotificacionInspeccion notificacionInspeccion;
+        
         try {
             s = Sesion.getSesionComercial();
             notificacionInspeccion = administrarPadronLecturasDAOLocal.buscarTbNotificacion(s, num_notificacion);
         } finally {
             Sesion.cerrarSession(s);
         }
+        
         return notificacionInspeccion;
-
     }
 
     @Override
     public TbFileExcelPadronLecturas buscarTbFileExcelPadronLecturas(Long idArchivo) throws RuntimeException {
         TbFileExcelPadronLecturas tbFileExcelPadronLecturas = null;
         Session s = null;
+        
         try {
             s = Sesion.getSesionComercial();
             tbFileExcelPadronLecturas = administrarPadronLecturasDAOLocal.buscarTbFileExcelPadronLecturas(s, idArchivo);
         } finally {
             Sesion.cerrarSession(s);
         }
+        
         return tbFileExcelPadronLecturas;
     }
 
@@ -2308,7 +2285,6 @@ public class AdministrarPadronLecturasBusiness implements AdministrarPadronLectu
         } finally {
             Sesion.cerrarSession(s);
         }
-
     }
 
     @Override
@@ -2455,9 +2431,7 @@ public class AdministrarPadronLecturasBusiness implements AdministrarPadronLectu
             verificarSuministro(tbSuministro);
             servicioUsuario.verificarUsuarioProvDist(tbSuministro.getIdProvincia(), tbSuministro.getIdDistrito());
             verificarServicioSuministro(tbSuministro);
-            // SE COMENTO VERIFICACIÓN SUMINISTRO TIENE MEDIDOR SEGÚN CORREO DEL SR. JUAN
-            // MORALES RIVAS
-            // verificarSuministroTieneMedidor(s, numInscripcion);
+            // SE COMENTO VERIFICACIÓN SUMINISTRO TIENE MEDIDOR SEGÚN CORREO DEL SR. JUAN MORALES RIVAS
             TO_SuministroHeader suministroHeader = Utiles_Convert_Entidad_TO.convierteSuministroHeaderATO(tbSuministro);
             TbSuministroTitular titular = administrarSuministroDAOLocal.buscarTbSuministroTitularDeSuministro(s,
                     numInscripcion);
@@ -2745,8 +2719,6 @@ public class AdministrarPadronLecturasBusiness implements AdministrarPadronLectu
 
         boolean exito = false;
         try {
-            System.out.println(
-                    "**************************OBTENIENDO SESION PARA GENERAR PRECONSUMOS********************");
             s = Sesion.getSesionProcesosComerciales();
             exito = administrarPadronLecturasDAOLocal.generacionPreConsumosUsuariosConMedicion(s, id_provincia,
                     id_distrito, id_ciclo, anio, mes, -1, usuario_responsable);
@@ -2804,13 +2776,13 @@ public class AdministrarPadronLecturasBusiness implements AdministrarPadronLectu
     private void registrarComportamientoComercialVolumenPromedioAsignado(Session s, Integer volumenAsignar,
             String idTipoVolumen, Integer duracionAsignacion, TbSuministro tbSuministro,
             String motivoPromedioAsignado) {
+    	
         // REGISTRANDO COMPORTAMIENTO COMERCIAL
         TbComportamientoComercial comportamientoComercial = new TbComportamientoComercial();
         String cadena = "";
         Parametro param = Parametro.getTipoVolumen(idTipoVolumen);
         switch (param) {
         case idTipoVolumen_ASIGNADO:
-//                cadena ="("+volumenAsignar+" M3, POR "+duracionAsignacion+" MESES)"; 
             break;
         }
         comportamientoComercial.setDescripcion("SE PUSO VOLUMEN A " + param.getDescripcion() + cadena + " POR USUARIO "
@@ -2831,15 +2803,15 @@ public class AdministrarPadronLecturasBusiness implements AdministrarPadronLectu
         try {
             s = Sesion.getSesionComercial();
             lista = s
-                    .createNativeQuery(
-                            "select * from sp_me_getemisionpadronlecturas_terminales_rf_un_registro(:anio,:mes,:idProvincia,:idDistrito,:idCiclo);",
-                            String.class)
-                    .setParameter("anio", anio)
-                    .setParameter("mes", mes)
-                    .setParameter("idProvincia", idProvincia)
-                    .setParameter("idDistrito", idDistrito)
-                    .setParameter("idCiclo", idCiclo)
-                    .getResultList();
+                .createNativeQuery(
+                        "select * from sp_me_getemisionpadronlecturas_terminales_rf_un_registro(:anio,:mes,:idProvincia,:idDistrito,:idCiclo);",
+                        String.class)
+                .setParameter("anio", anio)
+                .setParameter("mes", mes)
+                .setParameter("idProvincia", idProvincia)
+                .setParameter("idDistrito", idDistrito)
+                .setParameter("idCiclo", idCiclo)
+                .getResultList();
         } finally {
             Sesion.cerrarSession(s);
         }

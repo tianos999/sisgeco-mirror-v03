@@ -174,6 +174,7 @@ import to.TO_SuministroHeader;
  */
 @Service
 public class BusinessPagos implements BusinessPagosLocal {
+	
   BigDecimal redondeoDeDocumentoAPagar; // Es el redondeo aplicado a todo el pago en la vista
   BigDecimal redondeoAcumulado;
   Integer cantidadDocumentosPagoAux;
@@ -398,6 +399,7 @@ public class BusinessPagos implements BusinessPagosLocal {
     TO_ReciboPagado toReciboPagado = null;
     Transaction tx = null;
     TbRecaudador tbRecaudador;
+    
     try {
       s = Sesion.getSesionComercial();
       TbUsuario usuario = servicioUsuario.getUsuario();
@@ -448,6 +450,7 @@ public class BusinessPagos implements BusinessPagosLocal {
         (List<TbSolicitudServiciosSolicitados>) tbSolicitudServicio
             .getTbSolicitudServiciosSolicitadosCollection();
     boolean regularizarProgCorte = true;
+    
     for (TbSolicitudServiciosSolicitados tbSolicitudServiciosSolicitados : tbSolicitudServiciosSolicitadoses) {
       Integer tipoAccionReapertura = null;
       if (tbSolicitudServiciosSolicitados.getTbSolicitudServiciosSolicitadosPK()
@@ -634,27 +637,7 @@ public class BusinessPagos implements BusinessPagosLocal {
     }
 
   }
-
-  /*
-   * @Override public boolean pagarReciboNota(TbNota tbNota) throws Exception { Session s = null;
-   * boolean reciboNotaPagado = false; try { s = Sesion.getSesionComercial();
-   * verificarUsuarioRecaudador(s); reciboNotaPagado = administrarPagosLocal.pagarReciboNota(s,
-   * tbNota); if (reciboNotaPagado) { TbReciboFacturacion tbReciboFacturacion =
-   * tbNota.getTbReciboFacturacion(); if (tbReciboFacturacion.getIdCorrRecfac() != null) {
-   * tbReciboFacturacion = administrarPagosLocal.buscarReciboFacturacionXIdCorrRecFac(s,
-   * tbReciboFacturacion.getIdCorrRecfac()); if (tbReciboFacturacion.getIdEstadoReciboT() ==
-   * Parametro.IdEstadoPagoRF_EN_NOTA_CREDITO.getInt()) {
-   * tbReciboFacturacion.setIdEstadoReciboT(Short.parseShort(Parametro.
-   * IdEstadoPagoRF_PAGO_CREDITO.getVal())); } else if (tbReciboFacturacion.getIdEstadoReciboT() ==
-   * Parametro.IdEstadoPagoRF_EN_NOTA_DEBITO.getInt()) {
-   * tbReciboFacturacion.setIdEstadoReciboT(Short.parseShort(Parametro.
-   * IdEstadoPagoRF_PAGO_DEBITO.getVal())); } tbNota.setTbReciboFacturacion(tbReciboFacturacion); }
-   * } TbSolicitudServicio solicitudServicio = (TbSolicitudServicio)
-   * s.createQuery("from TbSolicitudServicio as o where o.numSolicitud=?").setLong (0,
-   * tbNota.getNumSolicitud()).uniqueResult(); if (solicitudServicio.getTbSuministro() != null) {
-   * registrarActividadComercialReciboNota(s, solicitudServicio, tbNota); } s.flush(); } finally {
-   * Sesion.cerrarSession(s); } return reciboNotaPagado; }
-   */
+  
   public void estaVencidoReciboColateral(TbReciboColateral tbReciboColateral, Date hoy) {
     if (Fecha.getDiff(hoy, tbReciboColateral.getFechaVencimiento(), Fecha.CHAR_DAY) > 0) {
       throw new ExceptionAdministrarPagos("RECIBO COLATERAL HA VENCIDO EL "
@@ -666,19 +649,13 @@ public class BusinessPagos implements BusinessPagosLocal {
   public TO_ReciboPagado pagarReciboFacturacionCheque(TbCheque tbCheque, List listaRecibos)
       throws Exception {
     Session s = null;
-    // Boolean reciboFacturacionChequePagado = null;
     TO_ReciboPagado toReciboPagado = null;
+    
     try {
       s = Sesion.getSesionComercial();
       verificarUsuarioRecaudador(s);
-      // reciboFacturacionChequePagado =
-      // administrarPagosLocal.pagarReciboFacturacionCheque(s, num_cheque, id_banco,
-      // monto);
       toReciboPagado =
           administrarPagosLocal.pagarReciboFacturacionCheque(s, tbCheque, listaRecibos);
-      // TbSolicitudServicio solicitudServicio = (TbSolicitudServicio)
-      // s.createQuery("from TbSolicitudServicio as o where
-      // o.numSolicitud=?").setLong(0, tbNota.getNumSolicitud()).uniqueResult();
     } finally {
       Sesion.cerrarSession(s);
     }
@@ -692,10 +669,8 @@ public class BusinessPagos implements BusinessPagosLocal {
     TbReciboColateral tbReciboColateral = null;
     try {
       s = Sesion.getSesionComercial();
-      // verificarUsuarioRecaudador(s);
       tbReciboColateral = administrarPagosLocal.buscarReciboColateral(s, reccol_serie,
           reccol_codigo, reccol_verificacion);
-
     } finally {
       Sesion.cerrarSession(s);
     }
@@ -709,7 +684,6 @@ public class BusinessPagos implements BusinessPagosLocal {
     TbReciboFacturacion tbReciboFacturacion = null;
     try {
       s = Sesion.getSesionComercial();
-      // verificarUsuarioRecaudador(s);
       tbReciboFacturacion = administrarPagosLocal.buscarReciboFacturacion(s, serie, codigo, verfi);
     } finally {
       Sesion.cerrarSession(s);
@@ -742,9 +716,7 @@ public class BusinessPagos implements BusinessPagosLocal {
     TbNota tbNota = null;
     try {
       s = Sesion.getSesionComercial();
-      // verificarUsuarioRecaudador(s);
       tbNota = administrarPagosLocal.buscarReciboNota(s, serie, codigo, verificacion);
-
     } finally {
       Sesion.cerrarSession(s);
     }
@@ -856,7 +828,6 @@ public class BusinessPagos implements BusinessPagosLocal {
       throws Exception {
     Session s = null;
     Transaction tx = null;
-    // List<rec_TableBeanBinding_DetalleLiquidacion> lista = null;
     TbLiquidacionDiaria liquidacionDiaria = new TbLiquidacionDiaria();
     UserDetails ud =
         (UserDetails) SecurityContextHolder.getContext().getAuthentication().getPrincipal();
@@ -885,8 +856,8 @@ public class BusinessPagos implements BusinessPagosLocal {
 
     return liquidacionDiaria.getIdLiquidacion();
   }
+  
   // Devuelve los tipo de pago de recibo con flag t
-
   @Override
   public List<TbTipoPagoRecibo> buscarTbTipoPagoRecibo() {
     Session s = null;
@@ -901,8 +872,8 @@ public class BusinessPagos implements BusinessPagosLocal {
     }
     return lista;
   }
+  
   // Devuelve todos los tipo de pago de recibo
-
   @Override
   public List<TbTipoPagoRecibo> getTbTipoPagoRecibo() throws Exception {
     Session s = null;
@@ -941,19 +912,14 @@ public class BusinessPagos implements BusinessPagosLocal {
       s = Sesion.getSesionComercial();
       verificarUsuarioRecaudador(s);
       toReciboPagado = administrarPagosLocal.pagarReciboFacturacion(s, tbReciboFacturacion,
-          estaEnSaneamiento, null, pagoRecibo); // Se envia el parametro idCorrTicket null porque
-                                                // solo se esta pagando un recibo
-                                                // se agrego para el pago con cheque
-      // TbSolicitudServicio solicitudServicio = (TbSolicitudServicio)
-      // s.createQuery("from TbSolicitudServicio as o where
-      // o.numSolicitud=?").setLong(0, tbNota.getNumSolicitud()).uniqueResult();
+          estaEnSaneamiento, null, pagoRecibo);
+      // Se envia el parametro idCorrTicket null porque solo se esta pagando un recibo se agrego para el pago con cheque
     } catch (ExceptionAdministrarPagos ex) {
       throw ex;
     } catch (Exception e) {
       throw e;
     } finally {
       Sesion.cerrarSession(s);
-      // reciboFacturacionChequePagado;
     }
     return toReciboPagado;
   }
@@ -1185,123 +1151,9 @@ public class BusinessPagos implements BusinessPagosLocal {
         tbReciboFacturacion, null);
     pcc.setListTbReciboFacturacionCargos(listTbReciboFacturacionCargos);
     pcc.setListTbReciboFacturacionCargos_Convenio(listTbReciboFacturacionCargos_Convenio);
-    // List<TbReciboFacturacion> listTbReciboFacturacionEnConvenio = new
-    // CopyOnWriteArrayList(pcc.getListTbReciboFacturacionEnConvenio());
-    // for (TbReciboFacturacion tbReciboFacturacionEnConvenio : listTbReciboFacturacionEnConvenio) {
-    // PagoCuotasConvenios pagoCuotasConvenio = getPagoCuotasConvenio(s,
-    // tbReciboFacturacionEnConvenio);
-    // pcc.addPagoCuotasConvenios(pagoCuotasConvenio);
-    // }
-
-    // List<TbNota> listTbNotaEnConvenio = new CopyOnWriteArrayList(pcc.getListTbNotaEnConvenio());
-    // for (TbNota tbNotaEnConvenio : listTbNotaEnConvenio) {
-    // PagoCuotasConvenios pagoCuotasConvenio = getPagoCuotasConvenio(s, tbNotaEnConvenio);
-    // pcc.addPagoCuotasConvenios(pagoCuotasConvenio);
-    // }
     return pcc;
-
-    // List<TbReciboFacturacionCargos> listTbReciboFacturacionCargos = new
-    // ArrayList<TbReciboFacturacionCargos>(tbReciboFacturacion.getTbReciboFacturacionCargosCollection());
-    //
-    // PagoCuotasConvenios pcc = null;
-    // List<TbConvenio> listTbConvenio = new ArrayList<TbConvenio>(1);
-    // List<TbReciboFacturacionCargos> listTbReciboFacturacionCargos_Convenio = new
-    // ArrayList<TbReciboFacturacionCargos>(1);
-    // List<TbConvenioCuotas> listTbConvenioCuotas = new ArrayList<TbConvenioCuotas>(1);
-    // List<TbConvenioRecibos> listTbConvenioRecibos = new ArrayList<TbConvenioRecibos>(1);
-    // List<TbConvenioRecibosCargos> listTbConvenioRecibosCargos = new
-    // ArrayList<TbConvenioRecibosCargos>(1);
-    //
-    // verlog.debug(listTbReciboFacturacionCargos.toString());
-    //
-    // for (TbReciboFacturacionCargos tbReciboFacturacionCargo : listTbReciboFacturacionCargos) {
-    // if (tbReciboFacturacionCargo.getNumCuota() != null) {
-    // TbConvenioCuotas tbConvenioCuotas = tbConvenioCuotasFacadeLocal.find(s, new
-    // TbConvenioCuotasPK(tbReciboFacturacionCargo.getIdCorrConvenios(),
-    // tbReciboFacturacionCargo.getNumCuota()));
-    // TbConvenio tbConvenio = tbConvenioCuotas.getTbConvenio();
-    // calcularBajadaCuotaEnConvenio(s, tbConvenio, tbConvenioCuotas, listTbConvenioRecibos,
-    // listTbConvenioRecibosCargos);
-    //
-    // if (tbReciboFacturacionCargo.getNumCuota().intValue() ==
-    // tbReciboFacturacionCargo.getTotalCuotas().intValue()) {
-    // tbConvenio.setIdEstadoConvenioT(Parametro.IdEstadoConvenio_CONCLUIDO.getVal());
-    // }
-    //
-    // tbConvenioCuotas.setIdEstadoCuotaT(Parametro.IdEstadoCuotaConvenioT_CANCELADA.getVal());
-    //
-    // listTbConvenioCuotas.add(tbConvenioCuotas);
-    // listTbConvenio.add(tbConvenio);
-    // listTbReciboFacturacionCargos_Convenio.add(tbReciboFacturacionCargo);
-    // }
-    // }
-    //
-    // pcc = new PagoCuotasConvenios();
-    // pcc.setListTbConvenio(listTbConvenio);
-    // pcc.setListTbConvenioCuotas(listTbConvenioCuotas);
-    // pcc.setListTbConvenioRecibos(listTbConvenioRecibos);
-    // pcc.setListTbConvenioRecibosCargos(listTbConvenioRecibosCargos);
-    // pcc.setListTbReciboFacturacionCargos(listTbReciboFacturacionCargos);
-    // pcc.setListTbReciboFacturacionCargos_Convenio(listTbReciboFacturacionCargos_Convenio);
-    // return pcc;
   }
 
-  // public PagoCuotasConvenios getPagoCuotasConvenio(Session s, TbNota tbNota) {
-  //
-  // List<TbNotaDetalleCargos> listTbNotaDetalleCargos = (List<TbNotaDetalleCargos>)
-  // tbNota.getTbNotaDetalleCargosCollection();
-  //
-  // Collections.sort(listTbNotaDetalleCargos, new Comparator<TbNotaDetalleCargos>() {
-  //
-  // @Override
-  // public int compare(TbNotaDetalleCargos o1, TbNotaDetalleCargos o2) {
-  // return (int) (o1.getIdCorrNotaDetalleCargos() - o2.getIdCorrNotaDetalleCargos());
-  // }
-  // });
-  //
-  // verlog.debug(listTbNotaDetalleCargos.toString());
-  //
-  // PagoCuotasConvenios pcc = null;
-  // List<TbConvenio> listTbConvenio = new ArrayList<TbConvenio>(1);
-  // List<TbNotaDetalleCargos> listTbNotaDetalleCargos_Convenio = new
-  // ArrayList<TbNotaDetalleCargos>(1);
-  // List<TbConvenioCuotas> listTbConvenioCuotas = new ArrayList<TbConvenioCuotas>(1);
-  // List<TbConvenioRecibos> listTbConvenioRecibos = new ArrayList<TbConvenioRecibos>(1);
-  // List<TbConvenioRecibosCargos> listTbConvenioRecibosCargos = new
-  // ArrayList<TbConvenioRecibosCargos>(1);
-  //
-  // for (TbNotaDetalleCargos tbNotaDetalleCargos : listTbNotaDetalleCargos) {
-  // if (tbNotaDetalleCargos.getNumCuota() != null) {
-  // TbConvenioCuotas tbConvenioCuotas = tbConvenioCuotasFacadeLocal.find(s, new
-  // TbConvenioCuotasPK(tbNotaDetalleCargos.getTbConvenio().getIdCorrConvenios(),
-  // tbNotaDetalleCargos.getNumCuota()));
-  // TbConvenio tbConvenio = tbConvenioCuotas.getTbConvenio();
-  //
-  // calcularBajadaCuotaEnConvenio(s, tbConvenio, tbConvenioCuotas, listTbConvenioRecibos,
-  // listTbConvenioRecibosCargos);
-  //
-  // if (tbNotaDetalleCargos.getNumCuota().intValue() ==
-  // tbNotaDetalleCargos.getTotalCuotas().intValue()) {
-  // tbConvenio.setIdEstadoConvenioT(Parametro.IdEstadoConvenio_CONCLUIDO.getVal());
-  // }
-  //
-  // tbConvenioCuotas.setIdEstadoCuotaT(Parametro.IdEstadoCuotaConvenioT_CANCELADA.getVal());
-  //
-  // listTbConvenioCuotas.add(tbConvenioCuotas);
-  // listTbConvenio.add(tbConvenio);
-  // listTbNotaDetalleCargos_Convenio.add(tbNotaDetalleCargos);
-  // }
-  // }
-  //
-  // pcc = new PagoCuotasConvenios();
-  // pcc.setListTbConvenio(listTbConvenio);
-  // pcc.setListTbConvenioCuotas(listTbConvenioCuotas);
-  // pcc.setListTbConvenioRecibos(listTbConvenioRecibos);
-  // pcc.setListTbConvenioRecibosCargos(listTbConvenioRecibosCargos);
-  // pcc.setListTbNotaDetalleCargos(listTbNotaDetalleCargos);
-  // pcc.setListTbNotaDetalleCargos_Convenio(listTbNotaDetalleCargos_Convenio);
-  // return pcc;
-  // }
   public PagoCuotasConvenios calcularBajadaCuotaEnConvenio(Session s,
       HashSet<TbConvenio> hsConvenios, HashSet<TbConvenioCuotas> hsConvenioCuotases,
       TbReciboFacturacion tbReciboFacturacion, TbNota tbNota) throws Exception {
@@ -1317,15 +1169,9 @@ public class BusinessPagos implements BusinessPagosLocal {
       switchConvenio: switch (estadoConvenio) {
         case IdEstadoConvenio_ACTIVO:
           break switchConvenio;
-        // case IdEstadoConvenio_ANULADO:
-        // throw new ExceptionConvenio("NO SE PUEDE BAJAR CONVENIO " +
-        // tbConvenio.getIdCorrConvenios() + " DEBIDO A QUE SE ENCUENTRA ANULADO");
         case IdEstadoConvenio_CONCLUIDO:
           throw new ExceptionConvenio("NO SE PUEDE BAJAR CONVENIO "
               + tbConvenio.getIdCorrConvenios() + " DEBIDO A QUE HA CULMINADO");
-        // default:
-        // throw new ExceptionConvenio("NO SE PUEDE BAJAR CONVENIO " +
-        // tbConvenio.getIdCorrConvenios() + " NO PRESENTA ESTADO " + estadoConvenio);
         default:
           break;
       }
@@ -1340,10 +1186,8 @@ public class BusinessPagos implements BusinessPagosLocal {
             case IdEstadoCuotaConvenioT_FACTURADA:
             case IdEstadoCuotaConvenioT_REFINANCIADA: // preguntar a martin
               lista.add(tbConvenioCuotas);
-              // hsConvenioCuotases.remove(tbConvenioCuotas);
               break switchCuotaConvenio;
             case IdEstadoCuotaConvenioT_ANULADA:
-              // hsConvenioCuotases.remove(tbConvenioCuotas);
               verlog.debug("CUOTA DE CONVENIO " + tbConvenioCuotas + " ESTA ANULADA");
               break switchCuotaConvenio;
             case IdEstadoCuotaConvenioT_CANCELADA:
@@ -1370,8 +1214,6 @@ public class BusinessPagos implements BusinessPagosLocal {
     forConvenio: for (TbConvenio tbConvenio : keySetTbConvenios) {
       if (!Parametro.getTipoConvenio(tbConvenio.getIdTipoConvenioT())
           .compare(Parametro.IdTipoConvenio_POR_ENCARGATURA.getVal())) {
-        // int countByTbConvenio = tbConvenioCuotasFacadeLocal.countByTbConvenio(s,
-        // tbConvenio.getIdCorrConvenios());
         List<TbConvenioCuotas> listaTbConvenioCuotases = mapConvenioCuotas.get(tbConvenio);
         List<TbConvenioRecibos> tbConvenioReciboses =
             (List<TbConvenioRecibos>) tbConvenio.getTbConvenioRecibosCollection();
@@ -1413,7 +1255,7 @@ public class BusinessPagos implements BusinessPagosLocal {
             List<TbConvenioRecibosCargos> listaTbConvenioRecibosCargosPorPrioridad =
                 tbConvenioRecibosCargosFacadeLocal
                     .buscarTbConvenioRecibosCargosXIdCorrConvDocXPrioridad(s, tbConvenioRecibos);
-            // verlog.debug("\t\tCARGOS "+listaTbConvenioRecibosCargosPorPrioridad);
+            
             if (listaTbConvenioRecibosCargosPorPrioridad != null) {
               forConvenioReciboCargo: for (TbConvenioRecibosCargos tbConvenioRecibosCargos : listaTbConvenioRecibosCargosPorPrioridad) {
                 boolean existe = listaTbConvenioRecibosCargos.contains(tbConvenioRecibosCargos);
@@ -2056,9 +1898,7 @@ public class BusinessPagos implements BusinessPagosLocal {
       administrarPagosLocal.validarMontoPagoConCheque(s, pagoRecibo);
       List<PagoRecibo> listaPagoRecibos =
           getListaParaPagarRecibosFacturacion(s, pagoRecibo, recibosPagar);
-      // System.out.println("Se pagaran " + listaPagoRecibos.size() + " RF");
       List<PagoRecibo> listaPagoNotas = getListaParaPagarNotas(s, pagoRecibo, notasPagar);
-      // System.out.println("Se pagaran " + listaPagoNotas.size() + " ND");
       List<PagoRecibo> listaDocumentosPagados = new ArrayList<PagoRecibo>();
       BigDecimal montoCaja = BigDecimal.ZERO;
       /* Unir Listas y ordernar por periodo */
@@ -2602,7 +2442,6 @@ public class BusinessPagos implements BusinessPagosLocal {
     // APLICA EL REDONDEO RESTANTE
     if (((reciboTieneRedondeo && redondeoReciboEsMenorARedondeoRestante) || esElUltimoRecibo)
         && hayRedondeoPorAplicar) {
-      // System.out.println("***NUEVO REDONDEO***");
       this.redondeoDeDocumentoAPagar = esElUltimoRecibo ? redondeoRestante.negate()
           : (esDocumentoParaPagar) ? redondeoRecibo.negate()
               : redondeoPago.subtract(redondeoAcumulado.abs()).negate();
@@ -2611,20 +2450,18 @@ public class BusinessPagos implements BusinessPagosLocal {
       this.redondeoDeDocumentoAPagar = BigDecimal.ZERO;
     }
     redondeoAcumulado = redondeoAcumulado.add(this.redondeoDeDocumentoAPagar);
-    // System.out.println("total: " + total + " / this.redondeoDeDocumentoAPagar: " +
-    // this.redondeoDeDocumentoAPagar + " / RedondeoAcumulado: " + redondeoAcumulado);
+    
     return total;
   }
 
   // USADO PARA PAGAR POR VENTANILLA
   public List<PagoRecibo> getListaParaPagarNotas(Session s, PagoRecibo pagoRecibo,
-      List<Long> notasPagar) { // NOTAS
-                               // DE
-                               // DEBITO
+      List<Long> notasPagar) {
+	  // NOTAS DE DEBITO
+	  
     List<PagoRecibo> lista = new ArrayList<PagoRecibo>(notasPagar.size());
-    // Session s = null;
+    
     try {
-      // s = Sesion.getSesionComercial();
       for (Long idCorrNota : notasPagar) {
         TbNota nota = administrarPagosLocal.buscarNotaXIdCorrTbNota(s, idCorrNota);
         TbReciboFacturacion fact = nota.getTbReciboFacturacion();
@@ -2683,9 +2520,7 @@ public class BusinessPagos implements BusinessPagosLocal {
     } catch (Exception e) {
       verlog.error("getListaParaPagarNotas", e);
     }
-    // finally {
-    // Sesion.cerrarSession(s);
-    // }
+    
     return lista;
   }
 
@@ -2713,7 +2548,6 @@ public class BusinessPagos implements BusinessPagosLocal {
               recibo.getNcobCodigo(), recibo.getNcobVerificacion()));
           pr.setIdTipoPagoT(pagoRecibo.getIdTipoPagoT());
           pr.setMontoEntregado(pagoRecibo.getMontoEntregado());
-          // pr.setTotalAPagar(recibo.getTotalPendiente());
           pr.setTotalAPagar(
               (Parametro.idTipoPagoRecibo_DINERO_EN_EFECTIVO.getInt() == pagoRecibo.getIdTipoPagoT()
                   || Parametro.idTipoPagoRecibo_PAGO_MIXTO.getInt() == pagoRecibo.getIdTipoPagoT())
@@ -2778,7 +2612,6 @@ public class BusinessPagos implements BusinessPagosLocal {
           pr.setPeriodoAnio(calendario.get(Calendar.YEAR));
           pr.setPeriodoMes(calendario.get(Calendar.MONTH));
           pr.setNum_inscripcion(recibo.getNumInscripcion());
-          // pr.setTotalAPagar(recibo.getTotalPendiente());
           pr.setTotalAPagar(
               (Parametro.idTipoPagoRecibo_DINERO_EN_EFECTIVO.getInt() == pagoRecibo.getIdTipoPagoT()
                   || Parametro.idTipoPagoRecibo_PAGO_MIXTO.getInt() == pagoRecibo.getIdTipoPagoT())
@@ -2818,11 +2651,13 @@ public class BusinessPagos implements BusinessPagosLocal {
     recaudacionDiaria.setHora(tbNota.getFechaCancelado());
     recaudacionDiaria.setIdTipoComprobante(Parametro.IdTipoComprobante_BOLETA.getInt());
     recaudacionDiaria.setIdTipoDocumentoPagado(Parametro.IdTipoDocumentoPago_NOTA.getInt());
+    
     if ((short) Parametro.IdTipoNotaT_CREDITO.getInt() == tbNota.getIdTipoNota()) {
       recaudacionDiaria.setMontoRecaudado(tbNota.getTotalPagoUsuario().negate());
     } else {
       recaudacionDiaria.setMontoRecaudado(tbNota.getTotalPagoUsuario());
     }
+    
     recaudacionDiaria.setNumInscripcion(tbNota.getNumInscripcion());
     if (pagoRecibo != null) {
       recaudacionDiaria.setMontoEntregado(pagoRecibo.getMontoEntregado());
@@ -2855,11 +2690,9 @@ public class BusinessPagos implements BusinessPagosLocal {
     recaudacionDiaria.setIdTipoComprobante(Parametro.IdTipoComprobante_BOLETA.getInt());
     recaudacionDiaria.setIdTipoDocumentoPagado(Parametro.IdTipoDocumentoPago_NOTA.getInt());
     if ((short) Parametro.IdTipoNotaT_CREDITO.getInt() == tbNota.getIdTipoNota()) {
-      if (pagoRecibo.getIdMedioPagoT().equals(Parametro.idMedioPagoT_VENTANILLA.getInteger())) { // SOLO
-                                                                                                 // PAGO
-                                                                                                 // POR
-                                                                                                 // VENTANILLA
-        // System.out.println("aplicacionNC: " + tbNota.getTotalPagoUsuario().negate());
+      if (pagoRecibo.getIdMedioPagoT().equals(Parametro.idMedioPagoT_VENTANILLA.getInteger())) {
+    	  // SOLO PAGO POR VENTANILLA
+    	  
         recaudacionDiaria.setMontoRecaudado(
             (Parametro.idTipoPagoRecibo_DINERO_EN_EFECTIVO.getInt() == pagoRecibo.getIdTipoPagoT()
                 || Parametro.idTipoPagoRecibo_PAGO_MIXTO.getInt() == pagoRecibo.getIdTipoPagoT())
@@ -2872,7 +2705,6 @@ public class BusinessPagos implements BusinessPagosLocal {
                     ? this.redondeoDeDocumentoAPagar
                     : BigDecimal.ZERO);
       } else { // NULL SI ES POR PAGO ELECTRONICO O SI ES PAGO POR SALDO A FAVOR
-        // System.out.println("1");
         recaudacionDiaria.setMontoRecaudado(tbNota.getTotalPagoUsuario().negate());
         recaudacionDiaria.setMontoRedondeo(BigDecimal.ZERO); // PARA PAGO CON VISA Y POR SALDO A
                                                              // FAVOR NO SE
@@ -3036,12 +2868,11 @@ public class BusinessPagos implements BusinessPagosLocal {
     return tbRecaudacionDiaria;
   }
 
-  // USADO PARA PAGO VENTANILLA, WEB Y SALDO A FAVOR, PARA NOTAS DE COBRANZA POR
-  // SALDO PENDIENTE
+  // USADO PARA PAGO VENTANILLA, WEB Y SALDO A FAVOR, PARA NOTAS DE COBRANZA POR SALDO PENDIENTE
   public TbRecaudacionDiaria getTbRecaudacionDiaria_PagoNotaCobranzaPorPagar(Session s,
       TbNotaCobranza tbNotaCobranza, TbOficinaRecaudacion tbOficinaRecaudacion,
       PagoRecibo pagoRecibo, Long idCorrTicket) {
-    // System.out.println("PAGO_NCO pagoRecibo: " + pagoRecibo.toString());
+	  
     Long secuencia = obtenerSecuenciaTbRecaudacionDiaria(s);
     TbRecaudacionDiaria recaudacionDiaria = new TbRecaudacionDiaria();
     recaudacionDiaria.setIdCorrRecaudacionDiaria(secuencia);
@@ -3056,6 +2887,7 @@ public class BusinessPagos implements BusinessPagosLocal {
     recaudacionDiaria.setIdTipoComprobante(Parametro.IdTipoComprobante_BOLETA.getInt());
     recaudacionDiaria
         .setIdTipoDocumentoPagado(Parametro.IdTipoDocumentoPago_NOTA_COBRANZA.getInt());
+    
     if (tbNotaCobranza.getIdTipoOrigenNotaCobranzaT().compareTo(
         Parametro.IdTipoOrigenNotaCobranza_REGULARIZACION_POR_SALDO_PENDIENTE.getVal()) == 0
         || tbNotaCobranza.getIdTipoOrigenNotaCobranzaT().compareTo(
@@ -3081,9 +2913,6 @@ public class BusinessPagos implements BusinessPagosLocal {
       recaudacionDiaria.setMontoEntregado(pagoRecibo.getMontoEntregado());
       recaudacionDiaria.setMontoRedondeo(pagoRecibo.getMontoRedondeo());
       recaudacionDiaria.setMontoVuelto(pagoRecibo.getMontoVuelto());
-      // TbTipoPagoRecibo tbTipoPagoRecibo = (TbTipoPagoRecibo)
-      // s.createNamedQuery("TbTipoPagoRecibo.findByIdCorrTipoPagoRecibo")
-      // .setLong("idCorrTipoPagoRecibo", pagoRecibo.getIdTipoPagoT()).uniqueResult();
       recaudacionDiaria.setTbTipoPagoRecibo(new TbTipoPagoRecibo(pagoRecibo.getIdTipoPagoT()));
       recaudacionDiaria.setNumeroOperacionPos(pagoRecibo.getNumOperacionPos());
       recaudacionDiaria.setTbCheque(pagoRecibo.getTbCheque());
@@ -3102,7 +2931,7 @@ public class BusinessPagos implements BusinessPagosLocal {
   public TbRecaudacionDiaria getTbRecaudacionDiaria_PagoNotaCobranzaPorAplicar(Session s,
       TbNotaCobranza tbNotaCobranza, TbOficinaRecaudacion tbOficinaRecaudacion,
       PagoRecibo pagoRecibo, Long idCorrTicket) {
-    // System.out.println("Pago_NCO pagoRecibo: " + pagoRecibo.toString());
+	  
     Long secuencia = obtenerSecuenciaTbRecaudacionDiaria(s);
     TbRecaudacionDiaria recaudacionDiaria = new TbRecaudacionDiaria();
     recaudacionDiaria.setIdCorrRecaudacionDiaria(secuencia);
@@ -3117,6 +2946,7 @@ public class BusinessPagos implements BusinessPagosLocal {
     recaudacionDiaria.setIdTipoComprobante(Parametro.IdTipoComprobante_BOLETA.getInt());
     recaudacionDiaria
         .setIdTipoDocumentoPagado(Parametro.IdTipoDocumentoPago_NOTA_COBRANZA.getInt());
+    
     if (tbNotaCobranza.getIdTipoOrigenNotaCobranzaT().compareTo(
         Parametro.IdTipoOrigenNotaCobranza_REGULARIZACION_POR_SALDO_PENDIENTE.getVal()) == 0
         || tbNotaCobranza.getIdTipoOrigenNotaCobranzaT().compareTo(
@@ -3127,19 +2957,9 @@ public class BusinessPagos implements BusinessPagosLocal {
             .compareTo(Parametro.IdTipoOrigenNotaCobranza_ANTICIPO_FACTURADO.getVal()) == 0
         || tbNotaCobranza.getIdTipoOrigenNotaCobranzaT()
             .compareTo(Parametro.IdTipoOrigenNotaCobranza_TRASLADO_SALDO_CARGO.getVal()) == 0) {
-      if (Parametro.idMedioPagoT_VENTANILLA.getInteger().equals(pagoRecibo.getIdMedioPagoT())) { // ES
-                                                                                                 // DIFERENTE
-                                                                                                 // DE
-                                                                                                 // NULLO
-                                                                                                 // SI
-                                                                                                 // ES
-                                                                                                 // PAGO
-                                                                                                 // POR
-                                                                                                 // VENTANILLA
-                                                                                                 // O
-                                                                                                 // SALDO
-                                                                                                 // A
-                                                                                                 // FAVOR
+    	
+      if (Parametro.idMedioPagoT_VENTANILLA.getInteger().equals(pagoRecibo.getIdMedioPagoT())) {
+    	  // ES DIFERENTE DE NULLO SI ES PAGO POR VENTANILLA O SALDO A FAVOR
         recaudacionDiaria.setMontoRecaudado(pagoRecibo.getTotalAPagar());
         recaudacionDiaria.setMontoRedondeo(pagoRecibo.getMontoRedondeo());
       } else {
@@ -3183,10 +3003,13 @@ public class BusinessPagos implements BusinessPagosLocal {
   public void registrarOficinaRecaudacion(TbOficinaRecaudacion oficinaRecaudacion)
       throws Exception {
     Session s = null;
+    Transaction tx = null;
     try {
       s = Sesion.getSesionComercial();
+      tx = Ses.beginTransaction(s);
       s.persist(oficinaRecaudacion);
       s.flush();
+      tx.commit();;
     } finally {
       Sesion.cerrarSession(s);
     }
@@ -3213,11 +3036,6 @@ public class BusinessPagos implements BusinessPagosLocal {
     boolean boo = false;
     try {
       s = Sesion.getSesionComercial();
-      // cierreCajero = (TbCierreCajero) s.createQuery("from TbCierreCajero as o where
-      // o.dniRecaudador=? order by o.idCorrCierreOperador desc ").setString(0,
-      // dni).setMaxResults(1).uniqueResult();
-      // PARA CONTEMPLAR CASO EN QUE RECAUDADOR PUEDE COBRAR EN MAS DE UNA OFICINA POR
-      // DIA
 
       String hql = """
           from TbCierreCajero as o
@@ -3227,8 +3045,7 @@ public class BusinessPagos implements BusinessPagosLocal {
           from TbRecaudador as r
           where tbRecaudadorPK.dniRecaudador = :dni
           )
-          order by o.idCorrCierreOperador desc
-              """;
+          order by o.idCorrCierreOperador desc""";
 
       cierreCajero = s.createQuery(hql, TbCierreCajero.class)
           .setParameter("dni", dni)
@@ -3319,14 +3136,10 @@ public class BusinessPagos implements BusinessPagosLocal {
     boolean boo = false;
     try {
       s = Sesion.getSesionComercial();
-      // tbRecaudador = (TbRecaudador)
-      // s.createNamedQuery("TbRecaudador.findByDniRecaudador").setString("dniRecaudador",
-      // dni).uniqueResult();
       tbSupervisor = s.createNamedQuery("TbSupervisor.findByDniSupervisor", TbSupervisor.class)
           .setParameter("dniSupervisor", dni).uniqueResultOptional().orElse(null);
 
       if (tbRecaudador != null) {
-        // tbOficinaRecaudacion = tbRecaudador.getTbOficinaRecaudacion();
         tbOficinaRecaudacion = tbSupervisor.getTbOficinaRecaudacion();
         if (tbOficinaRecaudacion != null) {
           tbCierreDiarioOficinaRecaudacion = s.createQuery(
@@ -3998,9 +3811,6 @@ public class BusinessPagos implements BusinessPagosLocal {
         rptaRecibo.setMensaje(mje);
         rptaRecibo.setId(TO_Respuesta.FRACASO);
       } else if (idEstadoRecibo == Parametro.IdEstadoPagoRF_PENDIENTE.getInt()) {
-        // List<String> codigoEstadoRecAnt =
-        // administrarPagosLocalbuscarReciboFacturacionAnterior(tbReciboFacturacion.getTbSuministro().getNumInscripcion(),
-        // tbReciboFacturacion.getIdCorrRecfac());
         Long nroRecibo = administrarPagosLocal.buscarReciboFacturacionAnterior(
             tbReciboFacturacion.getTbSuministro().getNumInscripcion(),
             tbReciboFacturacion.getIdCorrRecfac());
@@ -4012,19 +3822,7 @@ public class BusinessPagos implements BusinessPagosLocal {
           int dia_vencimiento = new Fecha(tbReciboFacturacion.getFechaVencimiento()).getAnio() * 365
               + new Fecha(tbReciboFacturacion.getFechaVencimiento()).getDiaAnio();
           int dia_actual = ahora.getAnio() * 365 + ahora.getDiaAnio();
-
-          // if (dia_vencimiento < dia_actual) {
-          // //mje = "EL RECIBO DE FACTURACI&Oacute;N HA VENCIDO, SE GENERARA UN CARGO POR INTERES
-          // DE MORA EN SGTE. RECIBO";
-          // mje = "RECIBO DE FACTURACI&Oacute;N PENDIENTE DE PAGO";//no genera mora si no es el
-          // ultimo recibo pendiente
-          // rptaRecibo.setMensaje(mje);
-          // rptaRecibo.setId(TO_Respuesta.EXITO);
-          // } else {
-          // mje = "RECIBO DE FACTURACI&Oacute;N PENDIENTE DE PAGO";
-          // rptaRecibo.setMensaje(mje);
-          // rptaRecibo.setId(TO_Respuesta.EXITO);
-          // }
+          
           rptaRecibo = verificarCuotaConvenioReciboFacturacionAPagar(
               tbReciboFacturacion.getIdCorrRecfac(), s); // VERIFICO SI RECIBO TIENE CUOTA DE
                                                          // CONVENIO ANULADO.
@@ -4039,7 +3837,6 @@ public class BusinessPagos implements BusinessPagosLocal {
             rptaRecibo = verificarReciboAnterior(tbReciboAnterior, esRecibo);
           }
         }
-
       } else if (idEstadoRecibo == Parametro.IdEstadoPagoRF_ANULADO.getInt()
           || idEstadoRecibo == Parametro.IdEstadoPagoRF_EXONERADO.getInt()
           || idEstadoRecibo == Parametro.IdEstadoPagoRF_RECLAMO.getInt()) {
@@ -4077,7 +3874,7 @@ public class BusinessPagos implements BusinessPagosLocal {
     } finally {
       Sesion.cerrarSession(s);
     }
-    // ***************************
+    
     return rptaRecibo;
   }
 
@@ -5161,6 +4958,7 @@ public class BusinessPagos implements BusinessPagosLocal {
       BigDecimal montoAFavor, TbUsuario usuario, Fecha now, TbOficinaRecaudacion oficina,
       List<PagoRecibo> recibosPagar, List<PagoRecibo> recibosAplicar) throws Exception {
     Transaction tx = null;
+    
     try {
       verlog.info("Suministro, #recibosPagar, #reciboAplicar: " + tbSuministro.getNumInscripcion()
           + ", " + recibosPagar.size() + " , " + recibosAplicar.size() + ".");
@@ -5330,19 +5128,11 @@ public class BusinessPagos implements BusinessPagosLocal {
         idTipoDocumentoSustentoT = Parametro.IdTipoDocumentoSustento_BVE.getInteger();
         break;
       case idTipoComprobanteFE_NOTA_CREDITO:
-        // TbComprobantePago reciboElectronicoAfectadoNC =
-        // reciboElectronico.getTbComprobantePago();
-        // TbComprobantePago reciboElectronicoAfectadoNC = null;
-        // fecrecele = new Fecha(reciboElectronicoAfectadoNC.getFechaEmision());
         fecrecele = new Fecha(reciboElectronico.getFechaEmision());
         totalAPagar = reciboElectronico.getTotalPendiente().negate();
         idTipoDocumentoSustentoT = Parametro.IdTipoDocumentoSustento_NCE.getInteger();
         break;
       case idTipoComprobanteFE_NOTA_DEBITO:
-        // TbComprobantePago reciboElectronicoAfectadoND =
-        // reciboElectronico.getTbComprobantePago();
-        // TbComprobantePago reciboElectronicoAfectadoND = null;
-        // fecrecele = new Fecha(reciboElectronicoAfectadoND.getFechaEmision());
         fecrecele = new Fecha(reciboElectronico.getFechaEmision());
         totalAPagar = reciboElectronico.getTotalPendiente();
         idTipoDocumentoSustentoT = Parametro.IdTipoDocumentoSustento_NDE.getInteger();
@@ -5394,23 +5184,6 @@ public class BusinessPagos implements BusinessPagosLocal {
     return toReciboPagado;
   }
 
-  // private TO_ReciboPagado pagarReciboColateralSaldoAFavor(Session s, TbReciboColateral
-  // tbReciboColateral, PagoRecibo pagoRecibo, Long idCorrTicket, Long numeroAsiento,
-  // TbOficinaRecaudacion tbOficinaRecaudacion, String idUsuario, Fecha now) throws Exception {
-  // TO_ReciboPagado toReciboPagado;
-  // boolean enSaneamiento = false;
-  // validarRecibo_Pago(tbReciboColateral);
-  // tbReciboColateral = getTbReciboColateral_Pago(tbReciboColateral, tbOficinaRecaudacion,
-  // pagoRecibo.getIdTipoPagoT(), idUsuario, now);
-  // tbReciboColateral.setFlagCanceladoAnticipo(true);
-  // TbRecaudacionDiaria tbRecaudacionDiaria = getTbRecaudacionDiaria_PagoReciboColateral(s,
-  // tbReciboColateral, tbOficinaRecaudacion, enSaneamiento, idCorrTicket, pagoRecibo);
-  // administrarPagosLocal.pagarReciboFacturacion(s, tbReciboColateral, tbRecaudacionDiaria,
-  // numeroAsiento, false);
-  // toReciboPagado = new TO_ReciboPagado();
-  // toReciboPagado.setIdCorrTicket(tbRecaudacionDiaria.getIdCorrTicket());
-  // return toReciboPagado;
-  // }
   private TO_ReciboPagado pagarReciboColateralSaldoAFavor(Session s,
       TbReciboColateral tbReciboColateral, PagoRecibo pagoRecibo, Long idCorrTicket,
       Long numeroAsiento, TbOficinaRecaudacion tbOficinaRecaudacion, String idUsuario, Fecha now)
@@ -5484,11 +5257,6 @@ public class BusinessPagos implements BusinessPagosLocal {
     return toReciboPagado;
   }
 
-  // private void pagarRecibosAplicarSaldoAFavor(Session s, List<PagoRecibo>
-  // recibosPagar, List<TbReciboFacturacion> recibos, List<TbNota> notas,
-  // List<TbNotaCobranza> notasCobranza, Long numAsiento, TbOficinaRecaudacion
-  // tbOficinaRecaudacion, String idUsuario, Fecha now, PagoRecibo ticketPago)
-  // throws Exception{
   private void pagarRecibosAplicarSaldoAFavor(Session s, List<PagoRecibo> recibosPagar,
       Long numAsiento, TbOficinaRecaudacion tbOficinaRecaudacion, String idUsuario, Fecha now,
       PagoRecibo ticketPago) throws Exception {
@@ -5524,11 +5292,9 @@ public class BusinessPagos implements BusinessPagosLocal {
         case IdTipoDocumentoSustento_NP:
           TbNota tbNota = administrarPagosLocal.buscarNotaXIdCorrTbNota(s, pagoRecibo.getIdCorr());
           if (Parametro.IdTipoDocumentoSustento_ND.getInteger() == idTipoDocPagar.getInteger()) {
-            System.out.println("Es Nota de Debito");
             toReciboPagado = pagarNotaDebitoSaldoAFavor(s, tbNota, pagoRecibo, idCorrTicket,
                 numAsiento, tbOficinaRecaudacion, idUsuario, now);
           } else {
-            System.out.println("Es Nota de Pago");
             toReciboPagado = pagarNotaPagoSaldoAFavor(s, tbNota, pagoRecibo, idCorrTicket,
                 numAsiento, tbOficinaRecaudacion, idUsuario, now);
           }
@@ -5551,31 +5317,13 @@ public class BusinessPagos implements BusinessPagosLocal {
         // COMPROBANTE ELECTRONICOS QUE NO SE USARARAN HASTA EL MOMENTO (INCOMPLETO SOLO
         // SE APLICARA REBAJA)
         case IdTipoDocumentoSustento_FE:
-          TbComprobantePago tbComprobantePagoFE =
-              administrarPagosLocal.buscarReciboElectonicoXIdCorrRecEle(s, pagoRecibo.getIdCorr());
-          /*
-           * toReciboPagado = pagarNotaCobranzaSaldoAFavor(s, tbComprobantePagoFE, pagoRecibo,
-           * idCorrTicket, numAsiento, tbOficinaRecaudacion, idUsuario, now); if (!pasoPrimerRecibo)
-           * { idCorrTicket = toReciboPagado.getIdCorrTicket(); pasoPrimerRecibo = true; }
-           */
+          TbComprobantePago tbComprobantePagoFE = administrarPagosLocal.buscarReciboElectonicoXIdCorrRecEle(s, pagoRecibo.getIdCorr());
           break;
         case IdTipoDocumentoSustento_NDE:
-          TbComprobantePago tbComprobantePagoNDE =
-              administrarPagosLocal.buscarReciboElectonicoXIdCorrRecEle(s, pagoRecibo.getIdCorr());
-          /*
-           * toReciboPagado = pagarNotaCobranzaSaldoAFavor(s, tbComprobantePagoFE, pagoRecibo,
-           * idCorrTicket, numAsiento, tbOficinaRecaudacion, idUsuario, now); if (!pasoPrimerRecibo)
-           * { idCorrTicket = toReciboPagado.getIdCorrTicket(); pasoPrimerRecibo = true; }
-           */
+          TbComprobantePago tbComprobantePagoNDE = administrarPagosLocal.buscarReciboElectonicoXIdCorrRecEle(s, pagoRecibo.getIdCorr());
           break;
         case IdTipoDocumentoSustento_BVE:
-          TbComprobantePago tbComprobantePagoBVE =
-              administrarPagosLocal.buscarReciboElectonicoXIdCorrRecEle(s, pagoRecibo.getIdCorr());
-          /*
-           * toReciboPagado = pagarNotaCobranzaSaldoAFavor(s, tbComprobantePagoFE, pagoRecibo,
-           * idCorrTicket, numAsiento, tbOficinaRecaudacion, idUsuario, now); if (!pasoPrimerRecibo)
-           * { idCorrTicket = toReciboPagado.getIdCorrTicket(); pasoPrimerRecibo = true; }
-           */
+          TbComprobantePago tbComprobantePagoBVE = administrarPagosLocal.buscarReciboElectonicoXIdCorrRecEle(s, pagoRecibo.getIdCorr());
           break;
       }
     }
@@ -5584,15 +5332,13 @@ public class BusinessPagos implements BusinessPagosLocal {
     }
 
   }
-
-  // private void aplicarRecibosAplicacionSaldoAFavor(Session s, List<PagoRecibo>
-  // recibosAplicar, List<TbNota> notas, List<TbNotaCobranza> notasCobranza, Long
-  // idCorrTicket, Long numAsiento, TbOficinaRecaudacion tbOficinaRecaudacion,
-  // String idUsuario, Fecha now) throws Exception {
+  
   private void aplicarRecibosAplicacionSaldoAFavor(Session s, List<PagoRecibo> recibosAplicar,
       Long idCorrTicket, Long numAsiento, TbOficinaRecaudacion tbOficinaRecaudacion,
       String idUsuario, Fecha now) throws Exception {
+	  
     Parametro idTipoDocPagar;
+    
     for (PagoRecibo pagoRecibo : recibosAplicar) {
       idTipoDocPagar =
           Parametro.getTipoDocumentoSustento(pagoRecibo.getIdTipoDocumentoSustento().toString());
@@ -5615,9 +5361,6 @@ public class BusinessPagos implements BusinessPagosLocal {
               administrarPagosLocal.buscarReciboElectonicoXIdCorrRecEle(s, pagoRecibo.getIdCorr());
           aplicarNotaCreditoElectronicoSaldoAFavor(s, tbComprobantePago, numAsiento,
               tbOficinaRecaudacion, pagoRecibo, idCorrTicket, idUsuario, now);
-          // toReciboPagado = pagarComprobanteFacturacionElectronica(s, tbComprobante,
-          // tipoComprobante, tbComprobanteAfecto, pagoRecibo, idCorrTicketPrimerRecibo,
-          // numeroAsiento, oficina, dniRecaudador, now);
           break;
       }
     }
@@ -5643,8 +5386,7 @@ public class BusinessPagos implements BusinessPagosLocal {
         tbRecaudacionDiaria);
   }
 
-  // USADO PARA PAGO POR VISA Y POR SISGECO(PAGO RECIBOS SUMINISTRO Y SALDO A
-  // FAVOR)
+  // USADO PARA PAGO POR VISA Y POR SISGECO(PAGO RECIBOS SUMINISTRO Y SALDO A FAVOR)
   public BigDecimal aplicarNotaCobranzaDesdeRecaudacion(Session s, TbNotaCobranza nota,
       Long numeroAsiento, TbOficinaRecaudacion tbOficinaRecaudacion, PagoRecibo pagoRecibo,
       Long idCorrTicket, String idUsuario, Fecha now) throws Exception {
@@ -5687,41 +5429,11 @@ public class BusinessPagos implements BusinessPagosLocal {
             ? tbComprobantePagoFacadeLocal.find(s,
                 tbComprobantePago.getTbComprobantePago().getIdCorrComprobante())
             : null;
-    // TbComprobantePago tbComprobanteAfecto =
-    // (tbComprobantePago.getIdCorrComprobanteAfectado() != null) ?
-    // tbComprobantePagoFacadeLocal.find(s,
-    // tbComprobantePago.getIdCorrComprobanteAfectado()) : null;
+    
     // SE REUTILIZA LA MISMA FUNCION PARA PAGAR RECIBOS DE FACTURACION
     aplicarComprobanteFacturacionElectronica(s, tbComprobantePago, tipoComprobante,
         tbComprobanteAfecto, pagoRecibo, idCorrTicket, numeroAsiento, tbOficinaRecaudacion,
         idUsuario, now, null);
-    /*
-     * TO_ReciboPagado toReciboPagado; validarPagoComprobanteElectronico(tbComprobante,
-     * tipoComprobante); tbComprobante = getPagoTbComprobanteElectronico(tbComprobante,
-     * tipoComprobante, tbOficinaRecaudacion, pagoRecibo.getIdTipoPagoT(), idUsuario, now);
-     * TbRecaudacionDiaria tbRecaudacionDiaria = getTbRecaudacionDiariaPagoComprobElectr(s,
-     * tbComprobante, tipoComprobante, tbOficinaRecaudacion, idCorrTicket, pagoRecibo);
-     * administrarPagosLocal.pagarComprobanteElectronico(s, tbComprobante, tipoComprobante,
-     * tbComprobanteAfecto, tbRecaudacionDiaria, numeroAsiento, now); toReciboPagado = new
-     * TO_ReciboPagado(); toReciboPagado.setIdCorrTicket(tbRecaudacionDiaria.getIdCorrTicket());
-     * return toReciboPagado;
-     */
-    /*
-     * tbComprobantePago.setFechaCancelado(now.getDate());
-     * tbComprobantePago.setFechaRegistroPago(now.getDate());
-     * tbComprobantePago.setIdUsuarioPago(idUsuario); tbComprobantePago.setTbTipoPagoRecibo(new
-     * TbTipoPagoRecibo(pagoRecibo.getIdTipoPagoT())); tbComprobantePago.setIdEstadoNotaT((short)
-     * Parametro.IdEstadoPagoN_CANCELADO.getInt());
-     * tbComprobantePago.setIdProvinciaCancelado(tbOficinaRecaudacion.getIdProvincia ());
-     * tbComprobantePago.setIdDistritoCancelado(tbOficinaRecaudacion.getIdDistrito() );
-     * tbComprobantePago.setFlagResponsabilidadPago(Boolean.FALSE);
-     * tbComprobantePago.setFlagCanceladoAnticipo(true); s.persist(tbComprobantePago);
-     * registrarAsientosContablesAplicacionNCredito(s, tbComprobantePago, numeroAsiento);
-     * TbRecaudacionDiaria tbRecaudacionDiaria = getTbRecaudacionDiaria_PagoNotaCredito(s,
-     * tbComprobantePago, tbOficinaRecaudacion, pagoRecibo, idCorrTicket);
-     * administrarPagosLocal.registrarAplicacionNotaCredito_CuentaCorriente(s, tbComprobantePago,
-     * tbRecaudacionDiaria);
-     */
   }
 
   private void registrarAsientoCajaSaldoAFavor(Session s, Long numAsiento, TbSuministro suministro,
@@ -6124,9 +5836,6 @@ public class BusinessPagos implements BusinessPagosLocal {
       s.flush();
       TbSuministro tbSuministro = (TbSuministro) s.get(TbSuministro.class,
           tbSuministroAutorizacionPagoEspecial.getTbSuministro().getNumInscripcion());
-      // tbNegociacion.setTbNegociacionEdicionAutorizada(tbNegociacionEdicionAutorizada);
-      // //Se guardaro cuando se edite la negociacion
-      // s.merge(tbNegociacion);
       registrarComportamientoComercialAutorizarPagoEspecialRecibos(s, tbSuministro,
           tbSuministroAutorizacionPagoEspecial,
           Parametro.IdAnexo_AUTORIZACION_PAGO_ESPECIAL_RECIBOS.getInt());
@@ -6192,15 +5901,12 @@ public class BusinessPagos implements BusinessPagosLocal {
       } else {
         String[] ipHostPermitidoArray = ipHostPermitido.split(",");
         for (String ipHost : ipHostPermitidoArray) {
-          // System.out.println("ip: "+ ipHost);
           if ((ipHost.trim()).equals(ipHostActual)) {
             ipHostAccesoPermitido = Boolean.TRUE;
             break;
           }
         }
       }
-      // System.out.println("ipHostAccesoPermitido : " + ipHostAccesoPermitido + "(" + ipHostActual
-      // +")");
 
       if (nombreHostPermitido == null) {
         nombreHostAccesoPermitido = Boolean.TRUE;
@@ -6231,7 +5937,6 @@ public class BusinessPagos implements BusinessPagosLocal {
     } finally {
       Sesion.cerrarSession(s);
     }
-
   }
 
   @Override
@@ -6287,6 +5992,7 @@ public class BusinessPagos implements BusinessPagosLocal {
     List<TbReciboFacturacion> listaRecibosFacturacion = new ArrayList<TbReciboFacturacion>(1);
     List<TbNota> listaNotas = new ArrayList<TbNota>(1);
     List<TbNotaCobranza> listaNotasCobranza = new ArrayList<TbNotaCobranza>(1);
+    
     try {
       Parametro param = Parametro.getTipoPagoElectronicoRecibo(tipoPagoElectronicoRecibo);
       if (param == null) {
@@ -6351,8 +6057,6 @@ public class BusinessPagos implements BusinessPagosLocal {
           .setParameter("booleanFalse", booleanFalse).setParameter("booleanFalse", booleanFalse)
           .list();
 
-
-
       String hql3 = "FROM TbNotaCobranza n " + "WHERE n.numInscripcion = :numSuministro "
           + "AND n.idEstadoReciboT = :idEstadoReciboT " + "AND n.flagEnConvenio = :booleanFalse "
           + "AND n.flagJudicial = :booleanFalse " + "AND n.flagSaneado = :booleanFalse "
@@ -6360,12 +6064,9 @@ public class BusinessPagos implements BusinessPagosLocal {
 
       listaNotasCobranza =
           s.createQuery(hql3, TbNotaCobranza.class).setParameter("numSuministro", numSuministro)
-              .setParameter("idEstadoReciboT",
-                  Short.parseShort(Parametro.IdEstadoNotaCobranza_PENDIENTE.getVal()))
+              .setParameter("idEstadoReciboT", Short.parseShort(Parametro.IdEstadoNotaCobranza_PENDIENTE.getVal()))
               .setParameter("booleanFalse", booleanFalse).setParameter("booleanFalse", booleanFalse)
               .setParameter("booleanFalse", booleanFalse).list();
-
-
 
       BigDecimal montoRecibosAPagar = BigDecimal.ZERO;
       if (listaRecibosFacturacion != null && !listaRecibosFacturacion.isEmpty()) {
@@ -6468,13 +6169,12 @@ public class BusinessPagos implements BusinessPagosLocal {
     boolean pasoPrimerRecibo = false;
     Long idCorrTicketPrimerRecibo = null;
     Long numeroAsiento;
+    
     try {
       List<PagoRecibo> listaPagoRecibos =
           getListaRecibosFacturacionPagoElectronico(listaRecibosFacturacion, tipoPagoRecibo);
-      // verlog.info("DESPUES DE getListaParaPagarRecibosFacturacion");
       List<PagoRecibo> listaPagoNotas = getListaNotasParaPagoAplicacionPagoElectronico(listaNotas,
           tipoPagoRecibo, Parametro.IdTipoNotaT_DEBITO.getShort());
-      // verlog.info("DESPUES DE getListaParaPagarNotas");
       List<PagoRecibo> listaDocumentosPagados = new ArrayList<PagoRecibo>(1);
       BigDecimal montoCaja = BigDecimal.ZERO;
       /* Unir Listas y ordernar por periodo */
@@ -6571,16 +6271,15 @@ public class BusinessPagos implements BusinessPagosLocal {
             idCorrTicketPrimerRecibo, dniRecaudador, now, tipoPagoRecibo);
         montoCaja = montoCaja.subtract(rebaja);
       }
-      /**/
+      
       /* Aqui se empieza la parte para la aplicacion de las notas de cobranza */
-      /**/
       for (PagoRecibo pr : notasCobranzaParaAplicacion) {
         BigDecimal rebaja = aplicarNotaCobranzaDesdePagoElectronico(s,
             (TbNotaCobranza) s.get(TbNotaCobranza.class, pr.getIdCorr()), numeroAsiento, oficina,
             idCorrTicketPrimerRecibo, dniRecaudador, now, tipoPagoRecibo);
         montoCaja = montoCaja.subtract(rebaja);
       }
-      /**/
+      
       /* Aqui se registra el asiento de caja */
       Integer provinciaDoc = null;
       Integer distritoDoc = null;
@@ -6630,8 +6329,8 @@ public class BusinessPagos implements BusinessPagosLocal {
         }
       }
       if (dp != null) {
-        if (listaDocumentosPagados.size() == 1) { // Hay que identificar si es un documento unico o
-                                                  // multiples
+        if (listaDocumentosPagados.size() == 1) {
+        	// Hay que identificar si es un documento unico o multiples
           administrarPagosLocal.registrarAsientoCajaPorPagoDocumento(s, 1,
               dp.getIdTipoDocumentoSustento(), dp.getSerie(), dp.getCodigo(), dp.getVerficacion(),
               montoCaja, provinciaDoc, distritoDoc, suministro.getNumInscripcion(), numeroAsiento,
@@ -6684,7 +6383,7 @@ public class BusinessPagos implements BusinessPagosLocal {
       pr.setPeriodoMes(recibo.getMesFacturacion());
       pr.setNum_inscripcion(recibo.getTbSuministro().getNumInscripcion());
       pr.setTotalAPagar(recibo.getTotalPendiente());
-      pr.setMontoRedondeo(BigDecimal.ZERO); // PARA PAGO CON VISA NO SE REALIZARÁ CON REDONDEO NUEVO
+      pr.setMontoRedondeo(BigDecimal.ZERO);// PARA PAGO CON VISA NO SE REALIZARÁ CON REDONDEO NUEVO
       pr.setIdMedioPagoT(Parametro.idMedioPagoT_WEB.getInteger());
       lista.add(pr);
     }
@@ -6726,8 +6425,8 @@ public class BusinessPagos implements BusinessPagosLocal {
           }
         }
         pr.setTotalAPagar(nota.getTotalNota());
-        pr.setMontoRedondeo(BigDecimal.ZERO); // PARA PAGO CON VISA NO SE REALIZARÁ CON REDONDEO
-                                              // NUEVO
+        pr.setMontoRedondeo(BigDecimal.ZERO);
+        // PARA PAGO CON VISA NO SE REALIZARÁ CON REDONDEO NUEVO
         pr.setIdMedioPagoT(Parametro.idMedioPagoT_WEB.getInteger());
         lista.add(pr);
       }
@@ -6762,8 +6461,8 @@ public class BusinessPagos implements BusinessPagosLocal {
         pr.setPeriodoMes(calendario.get(Calendar.MONTH));
         pr.setNum_inscripcion(recibo.getNumInscripcion());
         pr.setTotalAPagar(recibo.getTotalPendiente());
-        pr.setMontoRedondeo(BigDecimal.ZERO); // PARA PAGO CON VISA NO SE REALIZARÁ CON REDONDEO
-                                              // NUEVO
+        pr.setMontoRedondeo(BigDecimal.ZERO);
+        // PARA PAGO CON VISA NO SE REALIZARÁ CON REDONDEO NUEVO
         pr.setIdMedioPagoT(Parametro.idMedioPagoT_WEB.getInteger());
         lista.add(pr);
       }
@@ -6798,8 +6497,8 @@ public class BusinessPagos implements BusinessPagosLocal {
         pr.setPeriodoMes(calendario.get(Calendar.MONTH));
         pr.setNum_inscripcion(recibo.getNumInscripcion());
         pr.setTotalAPagar(recibo.getTotalPendiente());
-        pr.setMontoRedondeo(BigDecimal.ZERO); // PARA PAGO CON VISA NO SE REALIZARÁ CON REDONDEO
-                                              // NUEVO
+        pr.setMontoRedondeo(BigDecimal.ZERO);
+        // PARA PAGO CON VISA NO SE REALIZARÁ CON REDONDEO NUEVO
         pr.setIdMedioPagoT(Parametro.idMedioPagoT_WEB.getInteger());
         lista.add(pr);
       }
@@ -7036,13 +6735,13 @@ public class BusinessPagos implements BusinessPagosLocal {
     List<TbNota> listaNotas = new ArrayList<TbNota>(1);
     List<TbNotaCobranza> listaNotasCobranza = new ArrayList<TbNotaCobranza>(1);
     Long idCorrTicket = null;
-    /* try{ */
     Parametro param = Parametro.getTipoPagoElectronicoRecibo(tipoPagoElectronicoRecibo);
+    
     if (param == null) {
       throw new ExceptionComercial("TIPO DE PAGO ELECTRÓNICO NO ENCONTRADO.");
     }
+    
     Integer tipoPagoRecibo = param.getInt();
-    // s = Sesion.getSesionComercial();
     TbSuministro tbSuministro =
         s.createNamedQuery("TbSuministro.findByNumInscripcion", TbSuministro.class)
             .setParameter("numInscripcion", numSuministro).uniqueResultOptional().orElse(null);
@@ -7074,8 +6773,6 @@ public class BusinessPagos implements BusinessPagosLocal {
             .setParameter("booleanFalse", booleanFalse).setParameter("booleanFalse", booleanFalse)
             .setParameter("booleanFalse", booleanFalse).setParameter("booleanFalse", booleanFalse)
             .list();
-
-
 
     Short tipoNotaCredito = Parametro.IdTipoNotaT_CREDITO.getShort();
     Short tipoNotaDebito = Parametro.IdTipoNotaT_DEBITO.getShort();
@@ -7145,8 +6842,7 @@ public class BusinessPagos implements BusinessPagosLocal {
         }
       }
     }
-    // System.out.println("montoPagoElectronico: "+montoPagoElectronico);
-    // System.out.println("montoRecibosAPagar: "+montoRecibosAPagar);
+    
     TbSesionPagoVisa tbSesionPagoVisa = null;
     if (montoRecibosAPagar.compareTo(BigDecimal.ZERO) <= 0) {// GENERAR NOTA DE COBRANZA POR PAGO
                                                              // ANTICIPADO
@@ -7181,9 +6877,7 @@ public class BusinessPagos implements BusinessPagosLocal {
     }
     actualizarTbTransaccionPagoExterna(idTransaccion, dniRecaudadorElectronico, idCorrTicket,
         tipoPagoRecibo, s, false);
-    /*
-     * } finally{ Sesion.cerrarSession(s); }
-     */
+    
     return idCorrTicket;
   }
 
@@ -7432,7 +7126,7 @@ public class BusinessPagos implements BusinessPagosLocal {
             VisanetUtil.crearTokenSeguridad(tbDatosConexionPagoProgramado.getUrlSecurity(),
                 tbDatosConexionPagoProgramado.getAccessKey(),
                 tbDatosConexionPagoProgramado.getSecretKey());
-        // System.out.println(" tokenVisa = |" + tokenVisa + "|");
+        
         ResponseVerificarToken verificacion =
             VisanetUtil
                 .verificarTokenTarjetaPagoProgramado(
@@ -7442,16 +7136,11 @@ public class BusinessPagos implements BusinessPagosLocal {
         if (verificacion.getCard() != null) {
           JSONObject card = verificacion.getCard();
           String cardNumber = card.getString("cardNumber");
-          // Integer expirationMonth = card.getInt("expirationMonth");
-          // Integer expirationYear = card.getInt("expirationYear");
-          // JSONObject vault = verificacion.getVault();
-          // String expireOn = vault.getString("expireOn");
           String ultimosCardRecibido =
               cardNumber.substring(cardNumber.length() - 4, cardNumber.length());
           String ultimosCardGuardado = afiliado.getNumeroTarjeta().substring(
               afiliado.getNumeroTarjeta().length() - 4, afiliado.getNumeroTarjeta().length());
-          // System.out.println("ultimosCardRecibido = " + ultimosCardRecibido + "
-          // ultimosCardGuardado " + ultimosCardGuardado);
+          
           // Verificamos que la tarjeta no este vencida
           Fecha fechaInicioMesFTA =
               new Fecha("01/" + Funciones.lpad(String.valueOf(afiliado.getMesVencimiento()), '0', 2)
@@ -7459,10 +7148,10 @@ public class BusinessPagos implements BusinessPagosLocal {
           Date diaInicioMesFTA = fechaInicioMesFTA.getDate();
           Date diaFinMesFTA = fechaInicioMesFTA.sumarMesesFecha(diaInicioMesFTA, 1);
           if ((hoy.getDate()).before(diaFinMesFTA)) {
-            if (ultimosCardRecibido.equals(ultimosCardGuardado)) {// Preguntamos si ultimos 4
-                                                                  // digitos de
-                                                                  // tarjet es igual a guardado
+            if (ultimosCardRecibido.equals(ultimosCardGuardado)) {
+            // Preguntamos si ultimos 4 digitos de tarjet es igual a guardado
               // Procedemos a calcular deuda actual y enviar peticion de debito
+            	
               BigDecimal deudaSuministro =
                   s.createNativeQuery("SELECT f_get_deuda_suministro(:numInscripcion);", BigDecimal.class)
                       .setParameter("numInscripcion", afiliado.getNumInscripcion()).uniqueResult();
@@ -7502,8 +7191,7 @@ public class BusinessPagos implements BusinessPagosLocal {
 
 
               Boolean noDebitadoMesEnCurso = (autorizadoMesActual == null);
-              System.out.println(
-                  "SE HA DEBITADO EN EL MES EN CURSO = " + (!noDebitadoMesEnCurso ? "SI" : "NO"));
+              
               String hql7 = "FROM TbAfiliadoPagoProgramadoVisanetAutorizacion a "
                   + "WHERE a.idCorrAfiliadoPagoProgramadoVisanet = :afiliado "
                   + "AND a.flagProcesoCompleto = :flagProcesoCompleto "
@@ -7559,46 +7247,11 @@ public class BusinessPagos implements BusinessPagosLocal {
                     s.flush();
                   }
                 } catch (HttpClientErrorException hcee) {
-
-                  /*
-                   * if (HttpStatus.BAD_REQUEST.equals(hcee.getStatusCode())) { JSONObject json =
-                   * JSONObject.fromObject(hcee.getResponseBodyAsString());
-                   * System.out.println("json = " + json); ResponsePagoAutorizacion rr =
-                   * (ResponsePagoAutorizacion) JSONObject.toBean(json,
-                   * ResponsePagoAutorizacion.class);
-                   * 
-                   * JSONObject data = rr.getData(); Double amount = data.getDouble("AMOUNT"); //
-                   * String authorizationCode = order.getString("authorizationCode"); String
-                   * actionCode = data.getString("ACTION_CODE"); String traceNumber =
-                   * data.optString("TRACE_NUMBER"); String transactionDate =
-                   * data.optString("TRANSACTION_DATE"); String transactionId =
-                   * data.optString("TRANSACTION_ID"); String status = data.getString("STATUS");
-                   * String descripcionAccion = data.getString("ACTION_DESCRIPTION"); //Guardamos
-                   * autorizacion para luego hacer seguimiento //
-                   * autorizacion.setCodigoAutorizacion(authorizationCode);
-                   * autorizacion.setCodigoAccion(actionCode);
-                   * autorizacion.setNumeroRastreo(traceNumber);
-                   * autorizacion.setFechaTransaccion(transactionDate);
-                   * autorizacion.setIdTransaccion(transactionId); autorizacion.setMonto(new
-                   * BigDecimal(amount));// autorizacion.setFlagProcesoCompleto(Boolean.TRUE);//Se
-                   * coloca true para que no vuelva a preguntar autorizacion.setStatus(status);
-                   * autorizacion.setDescripcionAccion(descripcionAccion); s.persist(autorizacion);
-                   * s.flush(); enviarEmailDebitoAutomaticoNiubiz(s,
-                   * Parametro.idTipoAsuntoEmailNiubiz_ERROR_AL_DEBITAR, autorizacion, null); } else
-                   * { System.out.println("CASO NO CONTEMPLADO"); }
-                   */
+                	
                 }
               } else {
-                System.out.println("NO SE REALIZÓ EL PAGO PROGRAMADO: "
-                    + (!deudaClienteMayorCero ? "DEUDA CLIENTE MENOR O IGUAL A CERO(0) "
-                        : (!montoMaximoSuperiorADeuda ? "DEUDA SUPERA EL MONTO MÁXIMO"
-                            : (!noDebitadoMesEnCurso ? "YA SE HA DEBITADO EN EL MES EN CURSO"
-                                : (!sinIntentoHoy ? "YA SE HA REALIZADO UN INTENTO HOY"
-                                    : "ERROR DESCONOCIDO")))));
                 if (noDebitadoMesEnCurso && sinIntentoHoy) {
                   if (!deudaClienteMayorCero) {
-                    // enviarEmailDebitoAutomaticoNiubiz(s,
-                    // Parametro.idTipoAsuntoEmailNiubiz_CLIENTE_SIN_DEUDA, autorizacion, null);
                   } else if (!montoMaximoSuperiorADeuda) {
                     enviarEmailDebitoAutomaticoNiubiz(s,
                         Parametro.idTipoAsuntoEmailNiubiz_DEUDA_SUPERA_MONTO_MAXIMO, autorizacion,
@@ -7624,9 +7277,7 @@ public class BusinessPagos implements BusinessPagosLocal {
       resp = pagarPagoProgramadoPendientes(s, tbDatosConexionPagoProgramado.getUrlSecurity(),
           tbDatosConexionPagoProgramado.getAccessKey(),
           tbDatosConexionPagoProgramado.getSecretKey(),
-          tbDatosConexionPagoProgramado.getUrlConsultarPedido()
-              + tbDatosConexionPagoProgramado.getMerchant());
-      // resp=true;
+          tbDatosConexionPagoProgramado.getUrlConsultarPedido() + tbDatosConexionPagoProgramado.getMerchant());
       // Fin pago Programado
     } catch (Exception e) {
       verlog.warn("===pagarSuministrosPagoProgramado(BussinesPagos.java)==> " + e.getMessage(), e);
@@ -7736,8 +7387,6 @@ public class BusinessPagos implements BusinessPagosLocal {
 
     listaTbAfiliadoPagoProgramadoVisanetAutorizacionSinCodAccion = query.list();
 
-
-
     if (listaTbAfiliadoPagoProgramadoVisanetAutorizacionSinCodAccion != null) {
       // recorremos for para verificar si una autorizacion con codigoAccion 000 no se
       // ha actualizado
@@ -7775,6 +7424,7 @@ public class BusinessPagos implements BusinessPagosLocal {
         }
       }
     }
+    
     // Solo buscamos los que esten autorizadas y pendiente de proceso
     condicionesUsuariosAutorizados.put("codigoAccion", "000");
     String hql6 = "FROM TbAfiliadoPagoProgramadoVisanetAutorizacion a WHERE ";
@@ -7879,21 +7529,6 @@ public class BusinessPagos implements BusinessPagosLocal {
     TbEmailDebitoAutomatico tbEmailDebitoAutomatico = new TbEmailDebitoAutomatico();
     Fecha hoy = new Fecha();
     Boolean flagIntentoDebito = false;
-    /*
-     * Integer mesActual = hoy.getMes(); Integer anioActual = hoy.getAnio(); Fecha fechaInicioMes =
-     * new Fecha("01/" + Funciones.lpad(String.valueOf(mesActual + 1), '0', 2) + "/" + anioActual);
-     * 
-     * Date diaInicioMes = fechaInicioMes.getDate();
-     * System.out.println("diaInicioMes = "+diaInicioMes); Date diaHoy =
-     * Fecha.obtenerInicioDia(diaInicioMes); System.out.println("diaHoy = "+diaHoy);
-     * System.out.println("diaInicioMes"); //Verificamos que no haya sido enviado Correo de Debito
-     * Exitoso durante el mes hasta el dia anterior TbEmailDebitoAutomatico enviadoEmailAntesDeHoy =
-     * (TbEmailDebitoAutomatico) s.createCriteria(TbEmailDebitoAutomatico.class)
-     * .add(Restrictions.eq("numInscripcion",
-     * autorizacion.getIdCorrAfiliadoPagoProgramadoVisanet().getNumInscripcion()))
-     * .add(Restrictions.ge("fechaEnvio", diaInicioMes)).add(Restrictions.le("fechaEnvio", diaHoy))
-     * .add(Restrictions.eq("debitoRealizado", Boolean.TRUE)).setMaxResults(1).uniqueResult();
-     */
     String asuntoEmail = "";
     String mensajeMailIntermedio = "";
     String inicioDocumento =
@@ -7998,13 +7633,6 @@ public class BusinessPagos implements BusinessPagosLocal {
     s.flush();
 
     // Obtenemos correo de afiliacion
-    /*
-     * TbEmailDebitoAutomatico tbEmailDebitoAutomatico = (TbEmailDebitoAutomatico)
-     * s.createCriteria(TbEmailDebitoAutomatico.class) .add(Restrictions.eq("numInscripcion",
-     * autorizacion.getIdCorrAfiliadoPagoProgramadoVisanet().getNumInscripcion()))
-     * .add(Restrictions.eq("numInscripcion",
-     * autorizacion.getIdCorrAfiliadoPagoProgramadoVisanet().getNumInscripcion())) .uniqueResult();
-     */
     // Enviamos Mensaje de Pago al correo
     String mensajeMail = "";
 
@@ -8046,7 +7674,6 @@ public class BusinessPagos implements BusinessPagosLocal {
           asuntoEmail, mensajeMail, null, null, null, null);
       mensajero.ejecutarEnvio();
     }
-
   }
 
   private String calcularProximoIntentoDebitoAutomatico(Integer dia) throws ParseException {
@@ -8054,7 +7681,6 @@ public class BusinessPagos implements BusinessPagosLocal {
 
     String proximoIntento = "";
     Integer numDiaActual = hoy.getDiaMes();
-    System.out.println("DIA ACTUAL = " + numDiaActual);
 
     Integer mesActual = hoy.getMes();
     Integer anioActual = hoy.getAnio();
@@ -8067,16 +7693,16 @@ public class BusinessPagos implements BusinessPagosLocal {
     Date diaFinMes = Fecha.sumarDiasToFecha(fechaInicioMes.sumarMesesFecha(diaInicioMes, 1), -1);
 
     Integer numDiaInicioDebito = fechaInicioDebito.getDiaMes();
-    System.out.println("DIA INICIO DEBITO = " + numDiaInicioDebito);
     Integer numDiaFinMes = new Fecha(diaFinMes).getDiaMes();
-    System.out.println("DIA FIN MES = " + numDiaFinMes);
     Integer numDiaAux = numDiaInicioDebito;
+    
     for (int i = 0; i < 5; i++) {
       if (numDiaAux > numDiaActual && numDiaAux <= numDiaFinMes) {
         break;
       }
       numDiaAux += 2;
     }
+    
     if (numDiaAux > numDiaFinMes) {
       proximoIntento = "el próximo mes, el día " + Fecha.cambiarFormatoInmediato(
           fechaInicioDebito.sumarMesesFecha(fechaInicioDebito.getDate(), 1), "dd/MM/YYYY");
@@ -8117,6 +7743,7 @@ public class BusinessPagos implements BusinessPagosLocal {
   @Override
   public void registroPagoElectronico_Especial(String tokenParaPago, String idRecaudadorElectronico,
       String tipoPagoElectronicoRecibo) throws Exception {
+	  
     Session s = null;
     boolean cerroCajaRecaudacion = Boolean.FALSE;
     TbSesionPagoVisa tbSesionPagoVisa;
@@ -8135,6 +7762,7 @@ public class BusinessPagos implements BusinessPagosLocal {
         Parametro.IdTipoOrigenNotaCobranza_ANTICIPO_FACTURADO.getVal();
     String tipoOrigenNCobranzaTrasladoSaldoCargo =
         Parametro.IdTipoOrigenNotaCobranza_TRASLADO_SALDO_CARGO.getVal();
+    
     try {
       Parametro param = Parametro.getTipoPagoElectronicoRecibo(tipoPagoElectronicoRecibo);
       if (param == null) {
@@ -8149,7 +7777,9 @@ public class BusinessPagos implements BusinessPagosLocal {
 
       tbSesionPagoVisa =
           s.createNamedQuery("TbSesionPagoVisa.findByTokenParaPago", TbSesionPagoVisa.class)
-              .setParameter("tokenParaPago", tokenParaPago).uniqueResultOptional().orElse(null);
+          .setParameter("tokenParaPago", tokenParaPago)
+          .uniqueResultOptional()
+          .orElse(null);
 
       if (tbSesionPagoVisa == null) {
         throw new ExceptionComercial("NO SE ENCONTRÓ SESIÓN DE PAGO");
@@ -8168,6 +7798,7 @@ public class BusinessPagos implements BusinessPagosLocal {
       }
       montoPagoElectronico = tbSesionPagoVisa.getMontoPagado();
       BigDecimal montoRecibosAPagar = BigDecimal.ZERO;
+      
       for (TbSesionPagoVisaDetalleRecibos tbSesionPagoVisaDetalleRecibos : listaSesionPagoVisaDetalleRecibos) {
         Parametro parametroTipoDocumentoSustento = Parametro
             .getTipoDocumentoSustento(tbSesionPagoVisaDetalleRecibos.getIdTipoDocumentoSustentoT());
@@ -8241,6 +7872,7 @@ public class BusinessPagos implements BusinessPagosLocal {
     boolean cerroCajaRecaudacion = Boolean.FALSE;
     TbSesionPagoVisa tbSesionPagoVisa;
     BigDecimal montoPagoElectronico;
+    
     try {
       Parametro param = Parametro.getTipoPagoElectronicoRecibo(tipoPagoElectronicoRecibo);
       if (param == null) {
@@ -8260,14 +7892,17 @@ public class BusinessPagos implements BusinessPagosLocal {
       if (tbSesionPagoVisa == null) {
         throw new ExceptionComercial("NO SE ENCONTRÓ SESIÓN DE PAGO");
       }
+      
       if (tbSesionPagoVisa.getFlagSesionPagoFinalizada()) {
         throw new ExceptionComercial("SESIÓN DE PAGO FINALIZADA");
       }
+      
       List<TbSesionPagoVisaDetalleRecibos> listaSesionPagoVisaDetalleRecibos = s
           .createNamedQuery("TbSesionPagoVisaDetalleRecibos.findByIdTbSesionPagoVisa",
               TbSesionPagoVisaDetalleRecibos.class)
           .setParameter("idCorrSesionPagoVisa", tbSesionPagoVisa.getIdCorrSesionPagoVisa())
           .getResultList();
+      
       if (listaSesionPagoVisaDetalleRecibos == null
           || listaSesionPagoVisaDetalleRecibos.isEmpty()) {
         throw new ExceptionComercial("NO SE ENCONTRARON RECIBOS A PAGAR EN LA SESIÓN DE PAGO VISA");
@@ -8365,6 +8000,7 @@ public class BusinessPagos implements BusinessPagosLocal {
     SolicitudSeguimiento solicitudUltimoSeguimiento = null;
     Long numSolicitud = tbNota.getNumSolicitud();
     TbSolicitudServicio tbSolicitudServicio;
+    
     if (numSolicitud != null && numSolicitud > 0) {
       tbSolicitudServicio = administrarSolicitudesDAOLocal.buscarSolicitudServicio(s, numSolicitud);
       if (tbSolicitudServicio == null) {
@@ -8682,6 +8318,7 @@ public class BusinessPagos implements BusinessPagosLocal {
   private void actualizarSolicitudServicioFacturaElectronica(Session s,
       TbComprobantePago tbComprobante, Date ahora, String dniUsuario, Long numSolicitud)
       throws Exception {
+	  
     if (numSolicitud != null) {
       TbSolicitudServicio tbSolicitudServicio = (TbSolicitudServicio) s
           .createNamedQuery("TbSolicitudServicio.findByNumSolicitud", TbSolicitudServicio.class)
@@ -8709,6 +8346,7 @@ public class BusinessPagos implements BusinessPagosLocal {
   private void registrarSeguimientoSolicitudFacturaElectronica(Session s,
       TbComprobantePago tbComprobante, TbSolicitudServicio tbSolicitudServicio, Date ahora,
       String dniUsuario) {
+	  
     Integer numServicio = s
         .createNativeQuery("select * from f_get_num_servicio_por_solicitud(:numSolicitud);", Integer.class)
         .setParameter("numSolicitud", tbSolicitudServicio.getNumSolicitud()).uniqueResultOptional().orElse(0);
@@ -8725,18 +8363,19 @@ public class BusinessPagos implements BusinessPagosLocal {
         .list()
         .get(0);
 
-
     tbSeguimientoSolicitud = new TbSeguimientoSolicitudServicio();
     tbSeguimientoSolicitud.setFechaSeguimiento(ahora);
     tbSeguimientoSolicitud.setFechaTareaRealizada(ahora);
     tbSeguimientoSolicitud.setIdAreaActualT(tbSeguimientoSolicitudUltimo.getIdAreaSiguienteT());
     tbSeguimientoSolicitud.setTareaAreaActual("RECAUDACION DE MONTO POR CONCEPTO DE PAGO");
     tbSeguimientoSolicitud.setTareaAreaSiguiente("CONTINUAR PROCESO");
+    
     if (Parametro.SERVICIO_VENTA_AGUA_TANCADA.getInteger().equals(numServicio)) {
       tbSeguimientoSolicitud.setIdAreaSiguienteT(Parametro.IdArea_COMERCIALIZACION.toString());
     } else {
       tbSeguimientoSolicitud.setIdAreaSiguienteT(tbComprobante.getIdAreaSiguienteT());
     }
+    
     tbSeguimientoSolicitud.setIdUsuario(dniUsuario);
     tbSeguimientoSolicitud.setTbSolicitudServicio(tbSolicitudServicio);
     s.persist(tbSeguimientoSolicitud);
@@ -8752,6 +8391,7 @@ public class BusinessPagos implements BusinessPagosLocal {
     tbSolicitudServicio.setFechaSeguimientoUlt(tbSeguimientoSolicitud.getFechaSeguimiento());
     s.merge(tbSolicitudServicio);
     s.flush();
+    
     if (Parametro.SERVICIO_LucroCesante.getInteger().equals(numServicio)) {
       tbSeguimientoSolicitud = new TbSeguimientoSolicitudServicio();
       tbSeguimientoSolicitud.setFechaSeguimiento(ahora);
@@ -8770,7 +8410,6 @@ public class BusinessPagos implements BusinessPagosLocal {
       tbSolicitudServicio.setFechaSeguimientoUlt(tbSeguimientoSolicitud.getFechaSeguimiento());
       s.merge(tbSolicitudServicio);
       s.flush();
-
     }
   }
 
@@ -8900,16 +8539,16 @@ public class BusinessPagos implements BusinessPagosLocal {
     }
 
     TbSesionPagoVisa tbSesionPagoVisa = null;
-    if (montoRecibosAPagar.compareTo(BigDecimal.ZERO) <= 0) {// GENERAR NOTA DE COBRANZA POR PAGO
-                                                             // ANTICIPADO
+    if (montoRecibosAPagar.compareTo(BigDecimal.ZERO) <= 0) {
+    	// GENERAR NOTA DE COBRANZA POR PAGO ANTICIPADO
       idCorrTicket =
           generarNotaCobranzaPagoElectronico(s, Parametro.IdTipoOrigenNotaCobranza_PAGO_ANTICIPO,
               Parametro.IdConceptoCTACTE_NOTA_COBRANZA_POR_ANTICIPO, numSuministro,
               montoPagoElectronico, dniRecaudadorElectronico, tipoPagoRecibo, tbSesionPagoVisa,
               idCanal);
     } else {
-      if (montoPagoElectronico.compareTo(montoRecibosAPagar) == 0) {// PAGAR Y/O APLICAR TODOS LOS
-                                                                    // DOCUMENTOS
+      if (montoPagoElectronico.compareTo(montoRecibosAPagar) == 0) {
+    	  // PAGAR Y/O APLICAR TODOS LOS DOCUMENTOS
         TO_ReciboPagado tO_ReciboPagado =
             pagoElectronicoSuministro(s, listaRecibosFacturacion, listaNotas, listaNotasCobranza,
                 dniRecaudadorElectronico, tbSesionPagoVisa, tipoPagoRecibo, idCanal);
@@ -8917,16 +8556,16 @@ public class BusinessPagos implements BusinessPagosLocal {
           idCorrTicket = tO_ReciboPagado.getIdCorrTicket();
         }
       }
-      if (montoPagoElectronico.compareTo(montoRecibosAPagar) > 0) {// GENERAR NOTA DE COBRANZA POR
-                                                                   // PAGO ANTICIPADO
+      if (montoPagoElectronico.compareTo(montoRecibosAPagar) > 0) {
+    	  // GENERAR NOTA DE COBRANZA POR PAGO ANTICIPADO
         idCorrTicket =
             generarNotaCobranzaPagoElectronico(s, Parametro.IdTipoOrigenNotaCobranza_PAGO_ANTICIPO,
                 Parametro.IdConceptoCTACTE_NOTA_COBRANZA_POR_ANTICIPO, numSuministro,
                 montoPagoElectronico, dniRecaudadorElectronico, tipoPagoRecibo, tbSesionPagoVisa,
                 idCanal);
       }
-      if (montoPagoElectronico.compareTo(montoRecibosAPagar) < 0) {// GENERAR NOTA DE COBRANZA POR
-                                                                   // PAGO A CUENTA
+      if (montoPagoElectronico.compareTo(montoRecibosAPagar) < 0) {
+    	  // GENERAR NOTA DE COBRANZA POR PAGO A CUENTA
         idCorrTicket =
             generarNotaCobranzaPagoElectronico(s, Parametro.IdTipoOrigenNotaCobranza_PAGO_A_CUENTA,
                 Parametro.IdConceptoCTACTE_NOTA_COBRANZA_POR_PAGO_A_CUENTA, numSuministro,
@@ -8986,6 +8625,7 @@ public class BusinessPagos implements BusinessPagosLocal {
         datosParaPagoEspecialSinSesion.getTipoPagoElectronicoRecibo();
     String idTransaccion = datosParaPagoEspecialSinSesion.getIdTransaccion();
     String idCanal = datosParaPagoEspecialSinSesion.getIdCanal();
+    
     try {
       Parametro param = Parametro.getTipoPagoElectronicoRecibo(tipoPagoElectronicoRecibo);
       if (param == null) {
@@ -9024,7 +8664,6 @@ public class BusinessPagos implements BusinessPagosLocal {
       Short tipoNotaDebito = Parametro.IdTipoNotaT_DEBITO.getShort();
       Short[] arregloTipoNotas = {tipoNotaCredito, tipoNotaDebito};
 
-
       String hql34 = "FROM TbNota n " + "WHERE n.numInscripcion = :numSuministro "
           + "AND n.idEstadoNotaT = :idEstadoNotaT " + "AND n.idTipoNota IN (:arregloTipoNotas) "
           + "AND n.flagEnConvenio = :flagEnConvenio " + "AND n.flagJudicial = :flagJudicial "
@@ -9038,7 +8677,6 @@ public class BusinessPagos implements BusinessPagosLocal {
           .setParameter("flagEnConvenio", booleanFalse).setParameter("flagJudicial", booleanFalse)
           .setParameter("flagSaneado", booleanFalse)
           .setParameter("flagCanceladoAnticipo", booleanFalse).list();
-
 
       String hql90 = "FROM TbNotaCobranza n " + "WHERE n.numInscripcion = :numSuministro "
           + "AND n.idEstadoReciboT = :idEstadoReciboT " + "AND n.flagEnConvenio = :flagEnConvenio "
@@ -9094,8 +8732,8 @@ public class BusinessPagos implements BusinessPagosLocal {
       }
       
       TbSesionPagoVisa tbSesionPagoVisa = null;
-      if (montoRecibosAPagar.compareTo(BigDecimal.ZERO) <= 0) {// GENERAR NOTA DE COBRANZA POR PAGO
-                                                               // ANTICIPADO
+      if (montoRecibosAPagar.compareTo(BigDecimal.ZERO) <= 0) {
+    	  // GENERAR NOTA DE COBRANZA POR PAGO ANTICIPADO
         idCorrTicket =
             generarNotaCobranzaPagoElectronico(s, Parametro.IdTipoOrigenNotaCobranza_PAGO_ANTICIPO,
                 Parametro.IdConceptoCTACTE_NOTA_COBRANZA_POR_ANTICIPO, numSuministro,
@@ -9111,18 +8749,16 @@ public class BusinessPagos implements BusinessPagosLocal {
             idCorrTicket = tO_ReciboPagado.getIdCorrTicket();
           }
         }
-        if (montoPagoElectronico.compareTo(montoRecibosAPagar) > 0) {// GENERAR NOTA DE COBRANZA POR
-                                                                     // PAGO
-                                                                     // ANTICIPADO
+        if (montoPagoElectronico.compareTo(montoRecibosAPagar) > 0) {
+        	// GENERAR NOTA DE COBRANZA POR PAGO ANTICIPADO
           idCorrTicket = generarNotaCobranzaPagoElectronico(s,
               Parametro.IdTipoOrigenNotaCobranza_PAGO_ANTICIPO,
               Parametro.IdConceptoCTACTE_NOTA_COBRANZA_POR_ANTICIPO, numSuministro,
               montoPagoElectronico, dniRecaudadorElectronico, tipoPagoRecibo, tbSesionPagoVisa,
               idCanal);
         }
-        if (montoPagoElectronico.compareTo(montoRecibosAPagar) < 0) {// GENERAR NOTA DE COBRANZA POR
-                                                                     // PAGO A
-                                                                     // CUENTA
+        if (montoPagoElectronico.compareTo(montoRecibosAPagar) < 0) {
+        	// GENERAR NOTA DE COBRANZA POR PAGO A CUENTA
           idCorrTicket = generarNotaCobranzaPagoElectronico(s,
               Parametro.IdTipoOrigenNotaCobranza_PAGO_A_CUENTA,
               Parametro.IdConceptoCTACTE_NOTA_COBRANZA_POR_PAGO_A_CUENTA, numSuministro,
@@ -9174,13 +8810,14 @@ public class BusinessPagos implements BusinessPagosLocal {
           tbRecaudacionDiaria.getFecha());
       if (oficinaRecaudacionCerrada) {
         throw new ExceptionComercial("LA OFICINA DE RECAUDACIÓN YA HA SIDO CERRADA");
-      } //
+      }
       cerroCajaRecaudacion = this.isCajeroCerradoFecha(tbRecaudacionDiaria.getDniRecaudador(),
           tbRecaudacionDiaria.getFecha());
+      
       if (cerroCajaRecaudacion) {
         throw new ExceptionComercial(
             "EL RECAUDADOR DEL TICKET Nro " + idCorrTicket + " YA CERRO SU CAJA.");
-      } //
+      }
       ticket = administrarPagosLocal.getDatosTicketPagoCorregir(s,
           tbRecaudacionDiaria.getIdCorrTicket());
       setPagoReciboEnTicketPago(ticket, tbRecaudacionDiaria);
@@ -9204,13 +8841,7 @@ public class BusinessPagos implements BusinessPagosLocal {
       if (recibosPagados == null) {
         throw new ExceptionRecaudacion("TICKET DE PAGO NO ENCONTRADO");
       }
-      System.out.println(recibosPagados.size()
-          + ".....................ooooooooooo......................-" + dniRecaudador);
-      // cerroCajaRecaudacion = this.isCajeroCerradoFecha(tbRecaudacionDiaria.getDniRecaudador(),
-      // tbRecaudacionDiaria.getFecha());
-      // if (cerroCajaRecaudacion) {
-      // throw new ExceptionComercial("EL RECAUDADOR SELECCIONADO YA CERRO SU CAJA.");
-      // } //
+      
       // OBTENIDO DATOS NECESARIOS
       tbRecaudacionDiaria2 =
           s.createNamedQuery("TbRecaudacionDiaria.findByDniRecaudador", TbRecaudacionDiaria.class)
@@ -9220,13 +8851,8 @@ public class BusinessPagos implements BusinessPagosLocal {
       if (tbRecaudacionDiaria2 == null) {
         throw new ExceptionRecaudacion("EL RECAUDADOR SELECCIONADO NO TIENE RECAUDACION ALGUNA");
       }
-      System.out.println(recibosPagados.size() + " tipo de pago=>"
-          + tbRecaudacionDiaria2.getTbTipoPagoRecibo().getIdCorrTipoPagoRecibo()
-          + " id_grupo_recaudador ==>" + tbRecaudacionDiaria2.getIdGrupoRecaudadorT()
-          + " id_medio_pago ==>" + tbRecaudacionDiaria2.getIdMedioPagoT());
+      
       for (TbRecaudacionDiaria recibo : recibosPagados) {
-        System.out
-            .println("..................--qwdwq--------" + recibo.getIdCorrRecaudacionDiaria());
         recibo.setTbTipoPagoRecibo(tbRecaudacionDiaria2.getTbTipoPagoRecibo());
         recibo.setIdGrupoRecaudadorT(tbRecaudacionDiaria2.getIdGrupoRecaudadorT());
         recibo.setIdMedioPagoT(tbRecaudacionDiaria2.getIdMedioPagoT());

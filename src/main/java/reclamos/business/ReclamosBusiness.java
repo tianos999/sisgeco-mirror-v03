@@ -1846,8 +1846,9 @@ public class ReclamosBusiness implements ReclamosBusinessLocal {
 			problema.setApellidoMaterno(tbProblema.getTbProblemaSolicitante().getApMaterno());
 			problema.setNombresSolicitante(tbProblema.getTbProblemaSolicitante().getNombres());
 			problema.setDniUsuarioRecepcion(tbProblema.getDniUsuarioRecepcion());
-			problema.setEmailSolicitante(tbProblema.getTbProblemaSolicitante().getEmail());// faltan algunos campos de
-																							// settear
+			problema.setEmailSolicitante(tbProblema.getTbProblemaSolicitante().getEmail());
+			// faltan algunos campos de settear
+			
 			problema.setFlagMedioProbatorio(listaTbTipoReclamoProblemaMedioProbatorio != null
 					&& !listaTbTipoReclamoProblemaMedioProbatorio.isEmpty());
 		} finally {

@@ -2165,13 +2165,13 @@ public class ControladorRecaudacion {
     @RequestMapping(value = "cargarListaSupervisores_x_Oficina.htm")
     public @ResponseBody
     String cargarListaSupervisores_x_Oficina(ModelMap modelo, HttpServletRequest request) {
+    	
         Long id_oficina = Util_Request.getLong(request, "id_oficina");
         TO_Respuesta rpta = new TO_Respuesta();
         TbSuministro suministro = null;
-
         JSONArray data = new JSONArray();
+        
         try {
-
             List<TbSupervisor> lista = (List<TbSupervisor>) delegateRecaudacion.buscarOficinaRecaudacion(id_oficina).getTbSupervisorCollection();
             if (lista.size() > 0) {
                 for (TbSupervisor supervisor : lista) {
@@ -2181,12 +2181,10 @@ public class ControladorRecaudacion {
                         o.put("nombre", supervisor.getNombres());
                         data.add(o);
                     }
-
                 }
                 rpta.setId(TO_Respuesta.EXITO);
                 rpta.setMensaje("LA LISTA CARGADA");
                 rpta.setData(JSONSerializer.toJSON(data.toString()).toString());
-
             } else {
                 rpta.setId(TO_Respuesta.FRACASO);
                 rpta.setMensaje("LA LISTA DE SUPERVISORES SE ENCUENTRA VACIA");
@@ -2197,13 +2195,14 @@ public class ControladorRecaudacion {
             rpta.setId(TO_Respuesta.ERROR_EXCEPCION);
             rpta.setMensaje("Exception:" + e.toString());
         }
+        
         return JSONSerializer.toJSON(rpta).toString();
-
     }
 
     @RequestMapping(value = "registrar_actualizar_OficinaRecaudacion.htm")
     public @ResponseBody
     String registrar_actualizar_OficinaRecaudacion(ModelMap modelo, HttpServletRequest req, HttpServletResponse res) {
+    	
         TO_Respuesta respuesta = new TO_Respuesta();
         Long id = Util_Request.getLong(req, "id");
         Integer id_provincia = Util_Request.getInt(req, "id_provincia");
@@ -2211,6 +2210,7 @@ public class ControladorRecaudacion {
         String descripcion = Util_Request.getStringUpper(req, "descripcion");
         boolean flag_habilitado = Util_Request.getBoolean(req, "flag_habilitado");
         TbOficinaRecaudacion oficinaRecaudacion = null;
+        
         try {
             if (id == -1) {
                 oficinaRecaudacion = new TbOficinaRecaudacion();
@@ -5003,6 +5003,7 @@ public class ControladorRecaudacion {
     String buscarTicketPagoParaAutorizarAnulacion(ModelMap modelo, HttpServletRequest request) {
         TO_Respuesta respuesta = new TO_Respuesta();
         TO_Ticket toTicket;
+        
         try {
             Long idCorrTicket = Util_Request.getLong(request, "idCorrTicket");
             DatosTicketPago ticket = delegateRecaudacion.buscarTicketPagoParaAnulacion(idCorrTicket);
@@ -5224,6 +5225,7 @@ public class ControladorRecaudacion {
 
     public String obtenerInformacionSuministroParaPagoElectronico_Especial(ModelMap modelo, HttpServletRequest request) {
         TO_Respuesta respuesta = new TO_Respuesta();
+        
         try {
             long numSuministro = Util_Request.getLong(request, "numSuministro");
             String idTipoRecaudadorElectronico = Util_Request.getString(request, "idTipoRecaudadorElectronico");
@@ -5250,11 +5252,13 @@ public class ControladorRecaudacion {
             respuesta.setMensaje("EXCEPCI&Oacute;N: " + e.toString());
             verlog.warn(e.toString(), e);
         }
+        
         return JSONSerializer.toJSON(respuesta).toString();
     }
 
     public String actualizarFechaFinalizacionSesion_PagoEspecial(ModelMap modelo, HttpServletRequest request) {
         TO_Respuesta respuesta = new TO_Respuesta();
+        
         try {
             String tokenParaPago = Util_Request.getString(request, "tokenParaPago");
             Long fechaFinalizacionSesionLong = Util_Request.getLong(request, "fechaFinalizacionSesionLong");
@@ -5265,6 +5269,7 @@ public class ControladorRecaudacion {
             Date fechaFinalizacionSesion = new Date(fechaFinalizacionSesionLong);
             Date fechaActual = Calendar.getInstance().getTime();
             List<TbSesionPagoVisaDetalleRecibos> listaSesionPagoVisaDetalleRecibos = new ArrayList<TbSesionPagoVisaDetalleRecibos>(1);
+            
             for (int i = 0; i < jsona.size(); i++) {
                 JSONObject documento = jsona.getJSONObject(i);
                 Long idCorrRecibo = documento.getLong("idCorrRecibo");
@@ -5401,6 +5406,7 @@ public class ControladorRecaudacion {
     public @ResponseBody
     String buscarAfiliadoDebitoAutomatico(ModelMap modelo, HttpServletRequest request) {
         TO_Respuesta respuesta = new TO_Respuesta();
+        
         try {
             Long numInscripcion = Util_Request.getLong(request, "numInscripcion");
             DatosAfiliacionDebitoAutomatico afiliacion = delegateRecaudacion.buscarDatosAfiliacionDebitoAutomatico(numInscripcion);
@@ -5432,6 +5438,7 @@ public class ControladorRecaudacion {
         TbAfiliadoPagoProgramadoVisanet afiliado;
         String descripcion = "";
         String idTipoAsuntoEmail = "";
+        
         try {
             Long idCorrAfiliacion = Util_Request.getLong(request, "idCorrAfiliacion");
             Boolean flagDesafiliacion = Util_Request.getBoolean(request, "flagDesafiliacion");
@@ -5471,6 +5478,7 @@ public class ControladorRecaudacion {
                 descripcion = "SE ACTUALIZÓ CORRECTAMENTE LOS SIGUIENTES DATOS: " + datosActualizados;
                 idTipoAsuntoEmail = Parametro.idTipoAsuntoEmailNiubiz_ACTUALIZACION_AFILIACION_DEBITO_AUTOMATICO.getVal();
             }
+            
             TbAfiliadoPagoProgramadoVisanet afiliadoActualizado = delegateRecaudacion.actualizarAfiliadoPagoProgramadoVisanet(afiliado, idTipoAsuntoEmail, descripcion);
 
             respuesta.setId(TO_Respuesta.EXITO);
@@ -5492,6 +5500,7 @@ public class ControladorRecaudacion {
     public @ResponseBody
     String buscarPedidoPagoWeb(ModelMap modelo, HttpServletRequest request) {
         TO_Respuesta respuesta = new TO_Respuesta();
+        
         try {
             Long numPedido = Util_Request.getLong(request, "numPedido");
             DatosPedidoPagoWeb pedido = delegateRecaudacion.buscarDatosPedidoPagoWeb(numPedido);
@@ -5513,6 +5522,7 @@ public class ControladorRecaudacion {
             respuesta.setMensaje(ex.toString());
             verlog.warn(ex.toString(), ex);
         }
+        
         return JSONSerializer.toJSON(respuesta).toString();
     }
 
@@ -5523,9 +5533,11 @@ public class ControladorRecaudacion {
         TO_Respuesta rpta = new TO_Respuesta();
         TbSuministro suministro = null;
         JSONObject obj = new JSONObject();
+        
         try {
             boolean permitirAnulados = false;
             suministro = delegateCatastro.buscarSuministro(nro_inscripcion, permitirAnulados);
+            
             if (suministro != null) {
                 List<TbReciboFacturacion> lista = delegateRecaudacion.buscarRecibos_del_Suministros_con_nota(nro_inscripcion);
                 JSONArray array = new JSONArray();
@@ -5540,9 +5552,11 @@ public class ControladorRecaudacion {
                     o.put("estadoRecibo", estadoPagoRF.getDescripcion());
                     array.add(o);
                 }
+                
                 if (lista.isEmpty()) {
                     rpta.setMensaje("EL SUMINISTRO INGRESADO NO TIENE RECIBOS CON NOTAS");
                 }
+                
                 obj.put("data", JSONSerializer.toJSON(array.toString()).toString());
                 rpta.setId(TO_Respuesta.EXITO);
                 rpta.setData(JSONSerializer.toJSON(obj.toString()).toString());
@@ -5566,6 +5580,7 @@ public class ControladorRecaudacion {
     public @ResponseBody
     String buscarPedidoPagoQR(ModelMap modelo, HttpServletRequest request) {
         TO_Respuesta respuesta = new TO_Respuesta();
+        
         try {
             Long numPedido = Util_Request.getLong(request, "numPedido");
             DatosPedidoPagoQR pedido = delegateRecaudacion.buscarDatosPedidoPagoQR(numPedido);
@@ -5592,6 +5607,7 @@ public class ControladorRecaudacion {
 
     public String obtenerTO_InfoDeudaSegunCantidadRecibosMasAntiguosSuministro(ModelMap modelo, HttpServletRequest request) {
         TO_Respuesta respuesta = new TO_Respuesta();
+        
         try {
             long numSuministro = Util_Request.getLong(request, "numSuministro");
             int cantidadRecibosAConsultar = Util_Request.getInt(request, "cantidadRecibosAConsultar");
@@ -5614,6 +5630,7 @@ public class ControladorRecaudacion {
 
     public String registroPagoEspecialCajeroElectronicoSinSession(ModelMap modelo, HttpServletRequest request) {
         TO_Respuesta respuesta = new TO_Respuesta();
+        
         try {
             Long numSuministro = Util_Request.getLong(request, "numSuministro");
             String dniRecaudadorElectronico = Util_Request.getString(request, "dniRecaudadorElectronico");
@@ -5626,6 +5643,7 @@ public class ControladorRecaudacion {
             List<Long> arrayIdsRecibosFacturacion = new ArrayList<Long>(1);
             boolean isPagoGenerico = Boolean.FALSE;
             int cantidadComprobantesAPagar = 0;
+            
             for (int i = 0; i < jsonaRecibos.size(); i++) {
                 JSONObject documento = jsonaRecibos.getJSONObject(i);
                 Long idCorrRecibo = documento.getLong("idCorrRecibo");
@@ -5637,25 +5655,30 @@ public class ControladorRecaudacion {
                     isPagoGenerico = Boolean.TRUE;
                 }
             }
+            
             Recaudador recaudador = delegateRecaudacion.buscarRecaudador(dniRecaudadorElectronico);
             if (recaudador == null) {
                 respuesta.setParametroError(ParametroErrores.idError_RECAUDADOR_NO_ENCONTRADO);
                 throw new ExceptionComercial("RECAUDADOR NO ENCONTRADO.");
             }
+            
             if(idCanal != null && !idCanal.isEmpty()) {
                 TbRecaudadorCanalPago tbRecaudadorCanalPago = this.delegateRecaudacion.buscarTbRecaudadorCanalPago(dniRecaudadorElectronico, idCanal);
                 if(tbRecaudadorCanalPago == null) {
                     throw new ExceptionComercial("CANAL DE PAGO DEL RECAUDADOR ELECTRÓNICO NO ENCONTRADO.");
                 }
             }
+            
             boolean cajeroElectronicoCerrado = delegateRecaudacion.isCajeroCerrado(recaudador.getDni());
             if (cajeroElectronicoCerrado) {
                 respuesta.setParametroError(ParametroErrores.idError_CAJA_RECAUDACION_CERRADA);
                 throw new ExceptionComercial("CAJA ELECTRÓNICA CERRADA.");
             }
+            
             if (idTransaccion != null && !idTransaccion.isEmpty()) {
                 delegateRecaudacion.registrarTbTransaccionPagoExterna(idTransaccion, dniRecaudadorElectronico, numSuministro, montoDeudaAPagar);
             }
+            
             DatosParaPagoEspecialSinSesion datosParaPagoEspecialSinSesion = new DatosParaPagoEspecialSinSesion();
             datosParaPagoEspecialSinSesion.setNumSuministro(numSuministro);
             datosParaPagoEspecialSinSesion.setDniRecaudadorElectronico(dniRecaudadorElectronico);
@@ -5665,10 +5688,12 @@ public class ControladorRecaudacion {
             datosParaPagoEspecialSinSesion.setArrayIdsRecibosFacturacion(arrayIdsRecibosFacturacion);
             datosParaPagoEspecialSinSesion.setIdCanal(idCanal);
             Long idCorrTicket = !isPagoGenerico ? this.delegateRecaudacion.registroPagoEspecialCajeroElectronicoSinSession(datosParaPagoEspecialSinSesion) : this.delegateRecaudacion.registroPagoElectronicoGenericoDeRecaudadoresE(datosParaPagoEspecialSinSesion);
+            
             if (idCorrTicket == null) {
                 respuesta.setParametroError(ParametroErrores.idError_TICKET_PAGO_NO_GENERADO);
                 throw new ExceptionComercial("TICKET DE PAGO NO GENERADO");
             }
+            
             respuesta.setId(TO_Respuesta.EXITO);
             respuesta.setData(idCorrTicket.toString());
             respuesta.setMensaje("SE REGISTRÓ PAGO ELECTRÓNICO SATISFACTORIAMENTE");
@@ -5682,6 +5707,7 @@ public class ControladorRecaudacion {
             respuesta.setMensaje("EXCEPCI&Oacute;N: " + e.toString());
             verlog.warn(e.toString(), e);
         }
+        
         return JSONSerializer.toJSON(respuesta).toString();
     }
 
@@ -5689,12 +5715,14 @@ public class ControladorRecaudacion {
     public @ResponseBody
     String registrarAutorizacionReaperturaCajaRecaudador(ModelMap modelo, HttpServletRequest req, HttpServletResponse res) {
         TO_Respuesta rpta = new TO_Respuesta();
+        
         try {
             String dniRecaudador = Util_Request.getString(req, "dniRecaudador");
             Date fechaAutorizada = Util_Request.getDate(req, "fecha");
             TbReaperturaCajeroAutorizado tbReaperturaCajeroAutorizado = delegateRecaudacion.registrarAutorizacionReaperturaCajaRecaudador(dniRecaudador, fechaAutorizada);
             Date fechaAutorizada1 = tbReaperturaCajeroAutorizado.getFechaAutorizadaReaperturaCaja();
             Fecha fa = new Fecha(fechaAutorizada1);
+            
             rpta.setId(TO_Respuesta.EXITO);
             rpta.setMensaje("SE HA REGISTRADO SATISFACTORIAMENTE LA AUTORIZACION DE REAPERTURA DE CAJA AL RECAUDADOR: " + tbReaperturaCajeroAutorizado.getDniRecaudador() + " PARA EL DIA " + fa.getFecha());
         } catch (ExceptionComercial e) {
@@ -5714,6 +5742,7 @@ public class ControladorRecaudacion {
     public @ResponseBody
     String reaperturandoCajaARecaudador(ModelMap modelo, HttpServletRequest req, HttpServletResponse res) {
         TO_Respuesta respuesta = new TO_Respuesta();
+        
         try {
             delegateRecaudacion.reaperturandoCajaARecaudador();
             String dniUsuario = servicioUsuario.getDniUsuario();
@@ -5737,12 +5766,10 @@ public class ControladorRecaudacion {
     public @ResponseBody
     String obtenerTerminosYCondiciones() {
         TO_Respuesta respuesta = new TO_Respuesta();
+        
         try {
-            System.out.println("======== obtenerTerminosYCondiciones.htm =========== 6");
             String terminosYCondiciones = servicioParametros.getParametro("TERMINOS_CONDICIONES_PAGO_APP_GOTITA");
-            System.out.println("terminosYCondicionesA: " + terminosYCondiciones);
             String terminosYCondicionesCodificados = URLEncoder.encode(terminosYCondiciones, "UTF-8");
-            System.out.println("terminosYCondicionesCodificadosA: " + terminosYCondicionesCodificados);
             respuesta.setData(terminosYCondicionesCodificados);
             respuesta.setId(TO_Respuesta.EXITO);
         } catch (Exception e) {
@@ -5750,13 +5777,15 @@ public class ControladorRecaudacion {
             respuesta.setMensaje("EXCEPCI&Oacute;N: " + e.toString());
             verlog.warn("obtenerTerminosYCondiciones.htm: " + e.toString(), e);
         }
+        
         return JSONSerializer.toJSON(respuesta).toString();
     }
 
     @RequestMapping(value = "obtenerCliente.htm", method = RequestMethod.POST)
     public @ResponseBody
-    String obtenerCliente(HttpServletRequest req) { //, @RequestParam("nroinscripcion") Long nroinscripcion) {
+    String obtenerCliente(HttpServletRequest req) {
         TO_Respuesta respuesta = new TO_Respuesta();
+        
         try {
             System.out.println("======== obtenerCliente.htm");
             Long nroinscripcion = Util_Request.getLong(req, "nroinscripcion");
@@ -5775,6 +5804,7 @@ public class ControladorRecaudacion {
             respuesta.setMensaje("EXCEPCI&Oacute;N: " + e.toString());
             verlog.warn("obtenerCliente.htm " + e.toString(), e);
         }
+        
         return JSONSerializer.toJSON(respuesta).toString();
     }
 
@@ -5782,6 +5812,7 @@ public class ControladorRecaudacion {
     public @ResponseBody
     String obtenerRecibos(HttpServletRequest req) {
         TO_Respuesta respuesta = new TO_Respuesta();
+        
         try {
             System.out.println("======== obtenerCliente.htm");
             Long nroinscripcion = Util_Request.getLong(req, "nroinscripcion");
@@ -5807,11 +5838,13 @@ public class ControladorRecaudacion {
     public @ResponseBody
     String obtenerPagos(HttpServletRequest req) {
         TO_Respuesta respuesta = new TO_Respuesta();
+        
         try {
             System.out.println("======== obtenerPagos.htm");
             Long nroinscripcion = Util_Request.getLong(req, "nroinscripcion");
             System.out.println("nroinscripcion : " + nroinscripcion);
             List<TableBeanBinding_App_Gotita_Pagos> listaPagos = delegateRecaudacion.obtenerPagos(nroinscripcion);
+            
             if (listaPagos == null || listaPagos.isEmpty()) {
                 respuesta.setId(TO_Respuesta.FRACASO);
                 respuesta.setMensaje("NO SE ENCONTRARON PAGOS");
@@ -5825,23 +5858,26 @@ public class ControladorRecaudacion {
             respuesta.setMensaje("EXCEPCI&Oacute;N: " + e.toString());
             verlog.warn("obtenerPagos.htm " + e.toString(), e);
         }
+        
         return JSONSerializer.toJSON(respuesta).toString();
     }
     
     @RequestMapping(value = "buscarTicketPagoCambioRecaudador.htm")
     public @ResponseBody
     String buscarTicketPagoCambioRecaudador(HttpServletRequest reques) {
+    	
         TO_Respuesta rpta = new TO_Respuesta();
         TO_Ticket toTicket;
         DatosTicketPago ticket;
+        
         try {
             Integer idTipoBusqueda = Util_Request.getInt(reques, "idTipoBusqueda");
             Long idCorrTicket = Util_Request.getLong(reques, "idCorrTicket");
             String numDocumento = Util_Request.getString(reques, "numDocumento");
             ticket = delegateRecaudacion.buscarTicketPagoCambioRecaudador(idCorrTicket);
-
             toTicket = servicioReportes.buscarRecaudacionDiariaTicket(ticket.getIdCorrTicket());
             ticket.setListRecibosPagados(toTicket.getListRecibosPagados());
+            
             rpta.setId(TO_Respuesta.EXITO);
             rpta.setMensaje("SE ENCONTR&Oacute; TICKET DE PAGO NUM. " + ticket.getIdCorrTicket() + ".");
             rpta.setData(JSONSerializer.toJSON(ticket).toString());

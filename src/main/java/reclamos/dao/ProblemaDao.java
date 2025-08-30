@@ -215,7 +215,6 @@ public class ProblemaDao implements ProblemaDaoLocal {
 					+ descDistrito + ")";
 			String tituloEmailASolicitante = Constantes.PR_TITULO_EMAIL_SOLICITANTE_2 + formato1_o_anexo6
 					+ tbProblema.getIdCorrTbProblemas();
-			String tituloEmailAMac = tituloEmailASolicitante + " " + anexoTituloMensaje;
 			String nombreArchivoEnviar = "PROBLEMA Nro " + tbProblema.getIdCorrTbProblemas() + ".pdf";
 			String emailZonal = servicioUsuario.getEmailZonal(tbProblema.getIdProvincia());
 			String passwordZonal = servicioUsuario.getPasswordEmailZonal(tbProblema.getIdProvincia());
@@ -460,9 +459,7 @@ public class ProblemaDao implements ProblemaDaoLocal {
 	      .where(cb.equal(root.get("tbProblema").get("idCorrTbProblemas"), numProblema))
 	      .orderBy(cb.desc(root.get("idCorrSeguimientoProblemas")));
 
-	    List<TbSeguimientoProblema> results = s.createQuery(cq)
-	                                           .setMaxResults(1)
-	                                           .getResultList();
+	    List<TbSeguimientoProblema> results = s.createQuery(cq).setMaxResults(1).getResultList();
 
 	    return results.isEmpty() ? null : results.get(0);
 	}

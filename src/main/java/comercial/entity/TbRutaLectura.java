@@ -56,18 +56,18 @@ import jakarta.xml.bind.annotation.XmlTransient;
     @NamedQuery(name = "TbRutaLectura.findByProvinciaDistritoSectorComercial",
         query = "SELECT t FROM TbRutaLectura t WHERE t.tbDistrito.tbDistritoPK.idProvincia = :idProvincia and t.tbDistrito.tbDistritoPK.idDistrito =:idDistrito and t.idSectorComercial =:idSectorComercial")})
 public class TbRutaLectura implements Serializable {
+	
   private static final long serialVersionUID = 1L;
+  
   @Id
   @Basic(optional = false)
   @Column(name = "num_corr_ruta_lectura")
   @GeneratedValue(strategy = GenerationType.SEQUENCE, generator = "myGeneradorTbRutaLectura")
-  @SequenceGenerator(name = "myGeneradorTbRutaLectura", sequenceName = "se_corr_ruta_lectura",
-      allocationSize = 1)
+  @SequenceGenerator(name = "myGeneradorTbRutaLectura", sequenceName = "se_corr_ruta_lectura", allocationSize = 1)
   private Integer numCorrRutaLectura;
   @Basic(optional = false)
   @Column(name = "id_ruta_lectura")
   private int idRutaLectura;
-
   @Column(name = "id_sector_comercial")
   private Integer idSectorComercial;
   @Column(name = "id_grupo")

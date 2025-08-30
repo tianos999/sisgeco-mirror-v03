@@ -17,6 +17,7 @@ import org.hibernate.HibernateException;
 import org.hibernate.Session;
 import org.hibernate.Transaction;
 import org.hibernate.jdbc.Work;
+import org.hibernate.query.MutationQuery;
 import org.hibernate.query.Query;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -1847,7 +1848,32 @@ public class AdministrarPadronLecturasDAO implements AdministrarPadronLecturasDA
 
   @Override
   public void actualizarRutaLectura(Session s, TbRutaLectura rutaLectura) throws RuntimeException {
-    this.tbRutaLecturaFacadeLocal.edit(s, rutaLectura);
+    
+    String hql = """
+        UPDATE TbRutaLectura 
+        SET 
+        descripcion = :descripcion, 
+        flagHabilitado = :flagHabilitado,
+        idGrupo = :idGrupo,
+        idRutaLectura = :idRutaLectura,
+        idSectorComercial = :idSectorComercial,
+        numRutaAntes = :numRutaAntes 
+        WHERE numCorrRutaLectura = :numCorrRutaLectura""";
+    
+    MutationQuery mutationQuery = s.createMutationQuery(hql)
+	    .setParameter("descripcion", rutaLectura.getDescripcion(), String.class)
+	    .setParameter("flagHabilitado", rutaLectura.getFlagHabilitado(), Boolean.class)
+	    .setParameter("idGrupo", rutaLectura.getIdGrupo(), Integer.class)
+	    .setParameter("idRutaLectura", rutaLectura.getIdRutaLectura(), Integer.class)
+	    .setParameter("idSectorComercial", rutaLectura.getIdSectorComercial(), Integer.class)
+	    .setParameter("numRutaAntes", rutaLectura.getNumRutaAntes(), Integer.class)
+	    .setParameter("numCorrRutaLectura", rutaLectura.getNumCorrRutaLectura(), Integer.class);
+    
+    Transaction tx = Ses.beginTransaction(s);
+    int updateCount = mutationQuery.executeUpdate();
+    tx.commit();
+    
+    String hhh = "";
   }
 
   @Override

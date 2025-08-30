@@ -237,20 +237,19 @@ public class AdministrarSolicitudesDAO implements AdministrarSolicitudesDAOLocal
       Long numSolicitud, String idAreaSig, int idProvincia, int idDistrito, String fechaInicial,
       String fechaFinal) throws RuntimeException {
     List<ca_TableBeanBinding_SolicitudesPendientes> lista = null;
+    
     try {
       Date fechaI = ((fechaInicial.equals("")) ? (null) : (new Fecha(fechaInicial).getDate()));
       Date fechaF = ((fechaFinal.equals("")) ? (null) : (new Fecha(fechaFinal).getDate()));
       idAreaSig = ((idAreaSig.equals("")) ? (null) : (idAreaSig));
       
-      Query<ca_TableBeanBinding_SolicitudesPendientes> q = s
-          .createNamedQuery("ca_TableBeanBinding_SolicitudesPendientes.getSolicitudesPendientes",
-              ca_TableBeanBinding_SolicitudesPendientes.class)
-          .setParameter("idProvincia", idProvincia)
-          .setParameter("idDistrito", idDistrito)
+      Query<ca_TableBeanBinding_SolicitudesPendientes> q = s.createNamedQuery("ca_TableBeanBinding_SolicitudesPendientes.getSolicitudesPendientes", ca_TableBeanBinding_SolicitudesPendientes.class)
+          .setParameter("idProvincia", idProvincia, Integer.class)
+          .setParameter("idDistrito", idDistrito, Integer.class)
           .setParameter("numSolicitud", numSolicitud)
-          .setParameter("idAreaSig", idAreaSig)
-          .setParameter("fechaI", fechaI)
-          .setParameter("fechaF", fechaF);
+          .setParameter("idAreaSig", idAreaSig, String.class)
+          .setParameter("fechaI", fechaI, Date.class)
+          .setParameter("fechaF", fechaF, Date.class);
 
       if (q.list() != null) {
         lista = q.list();
@@ -262,6 +261,7 @@ public class AdministrarSolicitudesDAO implements AdministrarSolicitudesDAOLocal
       java.util.logging.Logger.getLogger(AdministrarSolicitudesDAO.class.getName())
           .log(Level.SEVERE, null, ex);
     }
+    
     return lista;
   }
 
@@ -1122,20 +1122,6 @@ public class AdministrarSolicitudesDAO implements AdministrarSolicitudesDAOLocal
 
   private String getObservacionSolicitudConvenio(SolicitudConvenio solicitudConvenio) {
     StringBuilder adicional = new StringBuilder(" CONVENIO: ");
-    /*
-     * if(solicitudRecupero != null){ adicional.append("CATEGORIA:");
-     * adicional.append(Parametro.getCategoria(String.valueOf(solicitudRecupero.
-     * getIdCategoria())).getDescripcion()); adicional.append(", MOTIVO:");
-     * adicional.append(Parametro.getMotivoRecuperoConsumoIndebido(solicitudRecupero
-     * .getIdMotivoRecuperoT()).getDescripcion()); adicional.append(", VOLUMEN:");
-     * adicional.append(solicitudRecupero.getVolumen()); adicional.append(", IMPORTE:");
-     * adicional.append(solicitudRecupero.getImporte()); if
-     * (!Parametro.IdModalidadPagoRecupero_NO_DECISION.compare(solicitudRecupero.
-     * getIdModalidadPagoT())) { adicional.append(", MODALIDAD PAGO:");
-     * adicional.append(Parametro.getModalidadPagoRecupero(solicitudRecupero.
-     * getIdModalidadPagoT()).getDescripcion()); } }
-     */
-    // return adicional.toString();
     return adicional.toString();
   }
 
@@ -1390,17 +1376,6 @@ public class AdministrarSolicitudesDAO implements AdministrarSolicitudesDAOLocal
       s.persist(tbSolicitudServicioFactibilidadDocumentosAdjuntos);
       s.flush();
     }
-    /*
-     * Collection<TbSolicitudServicioFactibilidadRecibos>
-     * tbSolicitudServicioFactibilidadRecibosCollection = objetoRegistrarSolicitudServicio.
-     * getTbSolicitudServicioFactibilidadRecibosCollection(); for
-     * (TbSolicitudServicioFactibilidadRecibos tbSolicitudServicioFactibilidadRecibos :
-     * tbSolicitudServicioFactibilidadRecibosCollection) {
-     * tbSolicitudServicioFactibilidadRecibos.setTbSolicitudServicioFactibilidad(
-     * tbSolicitudServicioFactibilidad);
-     * tbSolicitudServicioFactibilidadRecibos.setTbSolicitudServicio( tbSolicitudServicio);
-     * s.persist(tbSolicitudServicioFactibilidadRecibos); s.flush(); }
-     */
   }
 
   private void registrarSolicitudImpugnacion(Session s,
@@ -1463,9 +1438,7 @@ public class AdministrarSolicitudesDAO implements AdministrarSolicitudesDAOLocal
         }
       }
     } else if (objetoRegistrarSolicitudServicio.isSolicitaReaperturaProxMes()) {
-      // EL CARGO DE REAPERTURA PROX. MES SERÁ EFECTUADA AL MOMENTO DE PROCESAR EL
-      // ARCHIVO DE CARGA DE TRABAJO
-      // registrarCargosSuministroDesdeServicios(s, objetoRegistrarSolicitudServicio);
+      // EL CARGO DE REAPERTURA PROX. MES SERÁ EFECTUADA AL MOMENTO DE PROCESAR EL ARCHIVO DE CARGA DE TRABAJO
     }
   }
 
@@ -1486,10 +1459,8 @@ public class AdministrarSolicitudesDAO implements AdministrarSolicitudesDAOLocal
     List<TbCargosSuministro> listaCargosSuministros =
         new ArrayList<TbCargosSuministro>(tbSolicitudServiciosSolicitadoses.size());
     TbPeriodo tbPeriodo = tbPeriodoFacadeLocal.buscarPeriodoActual(s);
+    
     for (TbSolicitudServiciosSolicitados tbSolicitudServiciosSolicitados : tbSolicitudServiciosSolicitadoses) {
-      // TbServicio tbServicio = tbServicioFacadeLocal.find(s,
-      // tbSolicitudServiciosSolicitados.getTbSolicitudServiciosSolicitadosPK().getNumServicio());
-      // tbSolicitudServiciosSolicitados.setTbServicio(tbServicio);
       if (objetoRegistrarSolicitudServicio.isSolicitaReaperturaProxMes()) {
         if (tbSolicitudServiciosSolicitados.getTbServicio().getNumServicio()
             .intValue() == Parametro.SERVICIO_REAPERTURA_CARGAR_PROXIMO_MES.getInt()) {
@@ -1680,14 +1651,9 @@ public class AdministrarSolicitudesDAO implements AdministrarSolicitudesDAOLocal
     boolean isCorteProxMes = Boolean.TRUE;
     for (TbSolicitudServiciosSolicitados tbSolicitudServiciosSolicitados : tbSolicitudServiciosSolicitadoses) {
       if (tbSolicitudServiciosSolicitados.getTbSolicitudServiciosSolicitadosPK()
-          .getNumServicio() == Parametro.SERVICIO_CierreConexionAguaPotableConcepCargarFacturacion
-              .getInt()) {// SOLICITA
-                          // REAPERTURA
-                          // SIMPLE
-                          // PARA
-                          // EL
-                          // PRÓXIMO
-                          // MES
+          .getNumServicio() == Parametro.SERVICIO_CierreConexionAguaPotableConcepCargarFacturacion.getInt()) {
+    	  // SOLICITA REAPERTURA SIMPLE PARA EL PRÓXIMO MES
+    	  
         registrarAccionCorte_SS(s, objetoRegistrarSolicitudServicio,
             Parametro.IdTipoAccion_CierreSimpleActivos.getInt(), isCorteProxMes);
         objetoRegistrarSolicitudServicio.setSolicitaCorteYOReapertura(Boolean.TRUE);
@@ -1861,8 +1827,9 @@ public class AdministrarSolicitudesDAO implements AdministrarSolicitudesDAOLocal
   private void registrarAccionCorte_SS(Session s,
       ObjetoRegistrarSolicitudServicio objetoRegistrarSolicitudServicio, int idTipoAccion,
       boolean isCorteProxMes) throws Exception {
-    TbSuministro tbSuministro =
-        objetoRegistrarSolicitudServicio.getTbSolicitudServicio().getTbSuministro();
+	  
+    TbSuministro tbSuministro = objetoRegistrarSolicitudServicio.getTbSolicitudServicio().getTbSuministro();
+    
     if (tbSuministro != null) {
       List<TableBeanBinding_ImpedimentosPermanentesSuministro> lista = this.consultaCASDAOLocal
           .getListaImpedimentosPermanentesSuministro(s, tbSuministro.getNumInscripcion());
@@ -1918,7 +1885,6 @@ public class AdministrarSolicitudesDAO implements AdministrarSolicitudesDAOLocal
       s.persist(tbAccionCliente);
       s.flush();
     }
-
   }
 
   private void registrarReciboColateral_SS(Session s,
@@ -2543,6 +2509,7 @@ public class AdministrarSolicitudesDAO implements AdministrarSolicitudesDAOLocal
           throw new ExceptionFactElectronica(
               "CONCEPTO N° " + tbComprobantePagoDetalle.getIdConcepto() + " NO ENCONTRADO");
         }
+        
         esConceptoConCuentaContableDieciSeis = esConceptoConCuentaContableDieciSeis(s,
             tbConcepto.getIdConcepto(), idMomentoAsientoContable);
         administrarAsientosContabilidadDAO.guardarAsientoContable(s, tbConcepto.getIdConcepto(),

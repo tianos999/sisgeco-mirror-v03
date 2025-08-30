@@ -160,16 +160,22 @@ import to.TableBeanBindingFileExcelCriticas;
 @RequestMapping("/seguridadComercial")
 public class ControladorMedicion {
 
+  private static Logger verlog = LoggerFactory.getLogger(ControladorMedicion.class);
+	
   private String directorio_tmp;
-
-  @Autowired
-  private ServicioUsuario servicioUsuario;
   private DelegateMedicion delegateMedicion;
   private ServicioListas servicioListas;
   private DelegateCatastro delegateCatastro;
   private GestionDelegate delegateCM;
   private DelegateFacturacion delegateFacturacion;
   private ProcesosComerciales procesosComerciales;
+
+  @Autowired
+  private ServicioUsuario servicioUsuario;
+  @Autowired
+  ArchivosAvanceLecturas archivosAvanceLecturas;
+  @Autowired
+  ServicioSubirFicheros servicioSubirFicheros;
 
   public DelegateFacturacion getDelegateFacturacion() {
     return delegateFacturacion;
@@ -281,6 +287,7 @@ public class ControladorMedicion {
   public @ResponseBody String obtenerPrevioRutasPadronLecturas(ModelMap modelo,
       HttpServletRequest request) {
     TO_Respuesta respuesta = new TO_Respuesta();
+    
     try {
       int idProvincia = Util_Request.getInt(request, "idProvincia");
       int idDistrito = Util_Request.getInt(request, "idDistrito");
@@ -302,7 +309,9 @@ public class ControladorMedicion {
             + String.format("%02d", tbPeriodoActual.getTbPeriodoPK().getIdPeriodoMes()) + "/"
             + tbPeriodoActual.getTbPeriodoPK().getIdPeriodoAnio());
       }
+      
       TbPeriodo periodo = delegateMedicion.buscarPeriodo(new TbPeriodoPK(anio, mes));
+      
       if (periodo != null) {
         if (!periodo.getFlagCerrado()) {
           TbCronogramaFacturacion cronogramaFacturacion = delegateFacturacion.obtenerCronograma(
@@ -370,12 +379,10 @@ public class ControladorMedicion {
             respuesta.setId(TO_Respuesta.FRACASO);
             respuesta.setMensaje("EL CRONOGRAMA PARA ESTE CICLO NO HA SIDO ESTABLECIDO");
           }
-
         } else {
           respuesta.setId(TO_Respuesta.FRACASO);
           respuesta.setMensaje("EL PERIODO YA HA SIDO CERRADO");
         }
-
       } else {
         respuesta.setId(TO_Respuesta.FRACASO);
         respuesta.setMensaje("NO EXISTE PROGRAMACION DE CRONOGRAMA PARA ESTE PERIODO");
@@ -398,6 +405,7 @@ public class ControladorMedicion {
   public @ResponseBody String obtenerRutas_EmisionPadronLecturas(ModelMap modelo,
       HttpServletRequest request) {
     TO_Respuesta respuesta = new TO_Respuesta();
+    
     try {
       int idProvincia = Util_Request.getInt(request, "idProvincia");
       int idDistrito = Util_Request.getInt(request, "idDistrito");
@@ -408,6 +416,7 @@ public class ControladorMedicion {
       List<me_TableBeanBinding_EmitirRutasPadronLecturas> list =
           delegateMedicion.obtenerRutas_EmisionPadronLecturas(periodoAnio, periodoMes, idProvincia,
               idDistrito, idCiclo);
+      
       if (list.size() > 0) {
         JSONArray jsonArray = new JSONArray();
         for (me_TableBeanBinding_EmitirRutasPadronLecturas ruta : list) {
@@ -418,9 +427,7 @@ public class ControladorMedicion {
           jsono.put("id_sector", ruta.getId_sector());
           jsono.put("num_ruta_antes", ruta.getNum_ruta_antes());
           jsono.put("cant_suministros", ruta.getCantSumiLeidos());
-
           jsono.put("emitir", "NO");
-
           jsonArray.add(jsono);
         }
         respuesta.setId(TO_Respuesta.EXITO);
@@ -441,6 +448,7 @@ public class ControladorMedicion {
   public @ResponseBody String obtenerPrevioSuministrosPadronLecturas(ModelMap modelo,
       HttpServletRequest request) {
     TO_Respuesta respuesta = new TO_Respuesta();
+    
     try {
       int idProvincia = Util_Request.getInt(request, "idProvincia");
       int idDistrito = Util_Request.getInt(request, "idDistrito");
@@ -454,7 +462,6 @@ public class ControladorMedicion {
         respuesta.setData(JSONSerializer.toJSON(list).toString());
         respuesta.setMensaje(
             "N&Uacute;MERO DE SUMINISTROS EN PREVIO PADR&Oacute;N DE LECTURAS: " + list.size());
-
       } else {
         respuesta.setId(TO_Respuesta.FRACASO);
         respuesta.setMensaje("NO HAY SUMINISTROS EN PREVIO PADR&Oacute;N DE LECTURAS");
@@ -469,6 +476,7 @@ public class ControladorMedicion {
   @RequestMapping(value = "generarPadronLecturas.htm")
   public @ResponseBody String generarPadronLecturas(ModelMap modelo, HttpServletRequest request) {
     TO_Respuesta respuesta = new TO_Respuesta();
+    
     try {
       int idProvincia = Util_Request.getInt(request, "idProvincia");
       int idDistrito = Util_Request.getInt(request, "idDistrito");
@@ -480,6 +488,7 @@ public class ControladorMedicion {
           + tbPeriodoActual.getTbPeriodoPK().getIdPeriodoMes();
       int periodoGenerarPadronEnMeses = anio * 12 + mes;
       int diffEntrePeriodos = periodoGenerarPadronEnMeses - periodoActualEnMeses;
+      
       if (diffEntrePeriodos != 1) {
         throw new ExceptionComercial("NO SE PUEDE GENERAR PADRÓN DE LECTURAS DEL PERIODO "
             + String.format("%02d", mes) + "/" + anio + ". YA QUE EL PERIODO ACTUAL ES "
@@ -511,6 +520,7 @@ public class ControladorMedicion {
   public @ResponseBody String buscarSuministros_SinSecuenciaLectura(ModelMap modelo,
       HttpServletRequest request) {
     TO_Respuesta respuesta = new TO_Respuesta();
+    
     try {
       int idProvincia = Util_Request.getInt(request, "idProvincia");
       int idDistrito = Util_Request.getInt(request, "idDistrito");
@@ -592,6 +602,7 @@ public class ControladorMedicion {
   public @ResponseBody String buscar_Rutas_paraCriticar(ModelMap modelo,
       HttpServletRequest request) {
     TO_Respuesta rpta = new TO_Respuesta();
+    
     try {
       int anio = Util_Request.getInt(request, "anio");
       int mes = Util_Request.getInt(request, "mes");
@@ -599,8 +610,10 @@ public class ControladorMedicion {
       int idDistrito = Util_Request.getInt(request, "idDistrito");
       int idCiclo = Util_Request.getInt(request, "idCiclo");
       int idSector = Util_Request.getInt(request, "idSector");
+      
       TbCronogramaFacturacion cronogramaFacturacion = delegateFacturacion.obtenerCronograma(
           new TbCronogramaFacturacionPK(anio, mes, idProvincia, idDistrito, idCiclo));
+      
       if (cronogramaFacturacion != null) {
         Fecha ahora = new Fecha();
         int diaInicioTomaLecturas =
@@ -643,9 +656,7 @@ public class ControladorMedicion {
                     || cicloMedicion.getPorcCritSocial() == null) {
                   obj.put("boo_aux",
                       "COMPLETE LOS PORCENTAJES DE ARRIBA Y POR DEBAJO DEL PROMEDIO");
-
                 }
-
                 rpta.setData(obj.toString());
               } else {
                 rpta.setId(TO_Respuesta.FRACASO);
@@ -673,7 +684,6 @@ public class ControladorMedicion {
         rpta.setId(TO_Respuesta.FRACASO);
         rpta.setMensaje("EL CRONOGRAMA PARA ESTE CICLO NO HA SIDO ESTABLECIDO");
       }
-
     } catch (Exception e) {
       rpta.setId(TO_Respuesta.ERROR_EXCEPCION);
       rpta.setMensaje("EXCEPCI&Oacute;N :" + e.toString());
@@ -685,6 +695,7 @@ public class ControladorMedicion {
   public @ResponseBody String buscar_ConsumosSuministros_Ruta(ModelMap modelo,
       HttpServletRequest request) {
     TO_Respuesta rpta = new TO_Respuesta();
+    
     try {
       int anio = Util_Request.getInt(request, "anio");
       int mes = Util_Request.getInt(request, "mes");
@@ -694,8 +705,8 @@ public class ControladorMedicion {
       int idSector = Util_Request.getInt(request, "idSector");
       int numRuta = Util_Request.getInt(request, "numRuta");
       List<me_TableBeanBinding_SuministrosConsumos_Ruta> lista =
-          delegateMedicion.obtenerConsumosSuministros_Ruta(idProvincia, idDistrito, idSector,
-              idCiclo, anio, mes, numRuta);
+          delegateMedicion.obtenerConsumosSuministros_Ruta(idProvincia, idDistrito, idSector, idCiclo, anio, mes, numRuta);
+      
       if (lista != null && !lista.isEmpty()) {
         rpta.setId(TO_Respuesta.EXITO);
         rpta.setMensaje(lista.size() + " SUMINISTROS  ENCONTRADOS");
@@ -704,37 +715,13 @@ public class ControladorMedicion {
         rpta.setId(TO_Respuesta.FRACASO);
         rpta.setMensaje("NO SE ENCONTRARON SUMINISTROS ");
       }
-
     } catch (Exception e) {
       rpta.setId(TO_Respuesta.ERROR_EXCEPCION);
       rpta.setMensaje("EXCEPCI&Oacute;N :" + e.toString());
     }
     return JSONSerializer.toJSON(rpta).toString();
   }
-
-  // @RequestMapping(value = "buscarPeriodoActual.htm")
-  // public @ResponseBody
-  // String obtenerPeriodoActualx(ModelMap modelo, HttpServletRequest request) {
-  // TO_Respuesta rpta = new TO_Respuesta();
-  // try {
-  // TbPeriodo periodo = delegateMedicion.obtenerPeriodoActualx();
-  // if (periodo != null) {
-  // rpta.setId(TO_Respuesta.EXITO);
-  // JSONObject obj = new JSONObject();
-  // obj.put("mes", periodo.getTbPeriodoPK().getIdPeriodoMes());
-  // obj.put("anio", periodo.getTbPeriodoPK().getIdPeriodoAnio());
-  // rpta.setData(obj.toString());
-  // } else {
-  // rpta.setId(TO_Respuesta.FRACASO);
-  // rpta.setMensaje("NO HAY ABIERTO UN PERIODO");
-  // }
-  // } catch (Exception e) {
-  // rpta.setId(TO_Respuesta.ERROR_EXCEPCION);
-  // rpta.setMensaje("EXCEPCI&Oacute;N:" + e.toString());
-  //
-  // }
-  // return JSONSerializer.toJSON(rpta).toString();
-  // }
+  
   @RequestMapping(value = "generarCriticas.htm")
   public @ResponseBody String generarCriticas(ModelMap modelo, HttpServletRequest request) {
     TO_Respuesta rpta = new TO_Respuesta();
@@ -751,9 +738,6 @@ public class ControladorMedicion {
           Util_Request.getBoolean(request, "flag_impedimentos");
       Integer diferenciaConsumo = Util_Request.getInt(request, "diferenciaConsumo");
 
-      // int porcentaje = Util_Request.getInt(request, "porcentaje");
-      // JSONObject arrayResponsables =
-      // (JSONArray.fromObject(request.getParameter("suministroCliente"))).getJSONObject(0);
       JSONArray arrayRutas = JSONArray.fromObject(request.getParameter("rutas"));
       JSONArray arrayObservaciones = JSONArray.fromObject(request.getParameter("observaciones"));
       List<Integer> lista_rutas = new ArrayList<Integer>(1);
@@ -884,7 +868,6 @@ public class ControladorMedicion {
         rpta.setId(TO_Respuesta.EXITO);
         rpta.setMensaje("NO SE ENCONTRARON LECTURAS CRITICADAS");
       }
-
     } catch (ExceptionComercial e) {
       rpta.setId(TO_Respuesta.FRACASO);
       rpta.setMensaje(e.toString());
@@ -943,11 +926,8 @@ public class ControladorMedicion {
               + "_SIN_ATIPICAS.xls";
           listaSinAtipicas = delegateMedicion.emitirCriticasPadronLecturas(anio, mes, id_provincia,
               id_distrito, numRutaLectura, id_ciclo, id_sector,
-              Parametro.IdTipoListaCriticasLecturas_SIN_ATIPICAS.getInt());// PadronLecturas(id_provincia,
-                                                                           // id_distrito, anio,
-                                                                           // mes, id_sector,
-                                                                           // numRutaLectura,
-                                                                           // id_ciclo);
+              Parametro.IdTipoListaCriticasLecturas_SIN_ATIPICAS.getInt());
+          
           if (listaSinAtipicas != null && listaSinAtipicas.size() > 0) {
             archivoExcelPadronCriticasLecturas(listaSinAtipicas, req, res, fileNameSinAtipicas,
                 false);
@@ -957,17 +937,13 @@ public class ControladorMedicion {
               + "_SOLO_ATIPICAS.xls";
           listaSoloAtipicas = delegateMedicion.emitirCriticasPadronLecturas(anio, mes, id_provincia,
               id_distrito, numRutaLectura, id_ciclo, id_sector,
-              Parametro.IdTipoListaCriticasLecturas_SOLO_ATIPICAS.getInt());// PadronLecturas(id_provincia,
-                                                                            // id_distrito, anio,
-                                                                            // mes, id_sector,
-                                                                            // numRutaLectura,
-                                                                            // id_ciclo);
+              Parametro.IdTipoListaCriticasLecturas_SOLO_ATIPICAS.getInt());
+          
           if (listaSoloAtipicas != null && listaSoloAtipicas.size() > 0) {
             archivoExcelPadronCriticasLecturas(listaSoloAtipicas, req, res, fileNameSoloAtipicas,
                 false);
           }
-          // String comando = "tar -czvf " + miDir.getAbsolutePath() + ".tar.gz " +
-          // miDir.getAbsolutePath();
+          
           String comando = "tar -C " + directorio_tmp + " -czvf " + miDir.getAbsolutePath()
               + ".tar.gz " + miDir.getName();
           Process process = Runtime.getRuntime().exec(comando);
@@ -992,12 +968,8 @@ public class ControladorMedicion {
                   + sdf.format(miDate) + "_SIN_ATIPICAS.xls";
               listaSinAtipicas = delegateMedicion.emitirCriticasPadronLecturas(anio, mes,
                   id_provincia, id_distrito, numRutaLectura, id_ciclo, idSectorComercial,
-                  Parametro.IdTipoListaCriticasLecturas_SIN_ATIPICAS.getInt());// emitirPadronLecturas(id_provincia,
-                                                                               // id_distrito, anio,
-                                                                               // mes,
-                                                                               // idSectorComercial,
-                                                                               // numRutaLectura,
-                                                                               // id_ciclo);
+                  Parametro.IdTipoListaCriticasLecturas_SIN_ATIPICAS.getInt());
+              
               if (listaSinAtipicas != null && listaSinAtipicas.size() > 0) {
                 archivoExcelPadronCriticasLecturas(listaSinAtipicas, req, res, fileNameSinAtipicas,
                     false);
@@ -1007,19 +979,14 @@ public class ControladorMedicion {
                   + sdf.format(miDate) + "_SOLO_ATIPICAS.xls";
               listaSoloAtipicas = delegateMedicion.emitirCriticasPadronLecturas(anio, mes,
                   id_provincia, id_distrito, numRutaLectura, id_ciclo, idSectorComercial,
-                  Parametro.IdTipoListaCriticasLecturas_SOLO_ATIPICAS.getInt());// emitirPadronLecturas(id_provincia,
-                                                                                // id_distrito,
-                                                                                // anio, mes,
-                                                                                // idSectorComercial,
-                                                                                // numRutaLectura,
-                                                                                // id_ciclo);
+                  Parametro.IdTipoListaCriticasLecturas_SOLO_ATIPICAS.getInt());
+              
               if (listaSoloAtipicas != null && listaSoloAtipicas.size() > 0) {
                 archivoExcelPadronCriticasLecturas(listaSoloAtipicas, req, res,
                     fileNameSoloAtipicas, false);
               }
             }
-            // String comando = "tar -czvf " + miDir.getAbsolutePath() + ".tar.gz " +
-            // miDir.getAbsolutePath();
+            
             String comando = "tar -C " + directorio_tmp + " -czvf " + miDir.getAbsolutePath()
                 + ".tar.gz " + miDir.getName();
             Process process = Runtime.getRuntime().exec(comando);
@@ -1030,10 +997,6 @@ public class ControladorMedicion {
             verlog.debug("DIRECTORIO TEMPORAL ELIMINADO: " + miDir.delete());
           }
         }
-        // visualizarReporteWeb(tipo_archivo, parametros, "Rep_Me_Criticas_Lecturas_Sector_XLS",
-        // req, res, "Criticas_" + id_provincia + "_" + id_distrito + "_" + id_sector + "_" +
-        // id_ciclo + "-Per_" + mes + "_" + anio + ".xls");
-        // "Criticas_"+id_provincia+"_"+id_distrito+"_"+id_sector+"_"+id_ciclo+"-Per_"+mes+"_"+anio
       }
     } catch (IOException ex) {
       verlog.warn(ex.toString(), ex);
@@ -1047,12 +1010,14 @@ public class ControladorMedicion {
   @RequestMapping(value = "GenerarReporteMedicion.htm")
   public @ResponseBody String GenerarReporteMedicion(ModelMap modelo, HttpServletRequest req,
       HttpServletResponse res) throws ParseException, Exception {
+	  
     int nro_rep = Util_Request.getInt(req, "nro_reporte");
     String parametros_request = Util_Request.getString(req, "parametros");
     JSONArray array_parametros = JSONArray.fromObject(parametros_request);
     Map parametros = Utiles_Varios.obtenerParametrosRequestFromArrayJSON(array_parametros);
     /* se obtiene el formato a imprimir , usado en el reporte 16,19,20 */
     String format = Util_Request.getString(req, "format");
+    
     if (format.equals("xls")) {
       parametros.put("flag_excel", true);
     } else if (format.equals("pdf")) {
@@ -1063,7 +1028,7 @@ public class ControladorMedicion {
     } catch (Exception ex) {
       verlog.warn("GenerarReporteMedicion.htm", ex);
     }
-    // int nro_rep = Util_Request.getInt(req, "bREP_MED");
+    
     switch (nro_rep) {
       case 1:
         if (Boolean.valueOf(parametros.get("ver_rangos").toString())) {
@@ -1076,20 +1041,16 @@ public class ControladorMedicion {
             miFechaFin.setDateFormat(Fecha.DATE_FORMAT_SIMPLE);
             parametros.put("fechainicio", miFechaInicio.getFecha());
             parametros.put("fechafin", miFechaFin.getFecha());
-            parametros.put("flagImprimirHistLectGraf", true);// Para imprimir el reporte de lecturas
-                                                             // grafico
+            parametros.put("flagImprimirHistLectGraf", true);
+            // Para imprimir el reporte de lecturas grafico
           } catch (ParseException ex) {
             verlog.warn("GenerarReporteMedicion.htm", ex);
           }
-          // nombreReporteHistoricoLecturas = "Rep_Med_Historico_Lecturas_Principal";
         } else {
-          parametros.put("fechainicio", "");// val defecto:null
+          parametros.put("fechainicio", "");
           parametros.put("fechafin", "");// val defecto:""
           parametros.put("flagImprimirHistLectGraf", false);
-          // nombreReporteHistoricoLecturas = "Rep_Med_HistoricoLecturas";
         }
-        // visualizarReporteWeb("pdf", parametros, nombreReporteHistoricoLecturas, req, res,
-        // "REPORTE HISTORICO DE LECTURAS ");
         visualizarReporteWeb("pdf", parametros, "Rep_Med_Historico_Lecturas_Principal", req, res,
             "REPORTE HISTORICO DE LECTURAS ", false);
         break;
@@ -1147,10 +1108,7 @@ public class ControladorMedicion {
         } catch (Exception ex) {
           verlog.warn(ex.toString());
         }
-        visualizarReporteWeb("pdf", parametros, "Rep_Cat_Suministros_RutaLectura", req, res,
-            "RUTAS DE LECTURA", false);// este reporte fue hecho en catastro pero el
-                                       // 11/07/2012,cesar pidio ke sea para medidicion =P. Atte
-                                       // Luico
+        visualizarReporteWeb("pdf", parametros, "Rep_Cat_Suministros_RutaLectura", req, res, "RUTAS DE LECTURA", false);
         break;
       case 11:
         try {
@@ -1303,7 +1261,6 @@ public class ControladorMedicion {
         visualizarReporteWeb(format, parametros, "Rep_Med_UltimoPromedioHistoricoCalculado", req,
             res, "ULTIMO PROMEDIO HISTORICO", false);
         break;
-
     }
     return "#";
   }
@@ -1312,9 +1269,7 @@ public class ControladorMedicion {
       HttpServletRequest req, HttpServletResponse res, String fileName, Boolean comprimido) {
     try {
       String name = (fileName != null && fileName != "") ? fileName : "reporte";
-      this.generarReporteWeb(tipo_archivo, parametros, nomReporte + ".jasper", req, res, name,
-          comprimido);
-
+      this.generarReporteWeb(tipo_archivo, parametros, nomReporte + ".jasper", req, res, name, comprimido);
     } catch (Exception ex) {
       ex.printStackTrace();
     }
@@ -1324,6 +1279,7 @@ public class ControladorMedicion {
       HttpServletRequest req, HttpServletResponse res, String fileName, Boolean comprimido)
       throws ClassNotFoundException {
     File outputArchivo = null;
+    
     if (comprimido) {
       String nombreArchivo = fileName + "." + tipo.trim();
       String rutaArchivo = directorio_tmp + nombreArchivo;
@@ -1339,6 +1295,7 @@ public class ControladorMedicion {
     } else if (tipo.trim().equalsIgnoreCase("docx")) {
       tipo = "application/vnd.openxmlformats-officedocument.wordprocessingml.document";
     }
+    
     try {
       JRExporter exporter = null;
       JasperPrint jasperPrint = delegateCM.generarReporte(reporte, params);
@@ -1374,23 +1331,7 @@ public class ControladorMedicion {
         exporter.setParameter(JRXlsExporterParameter.IS_ONE_PAGE_PER_SHEET, Boolean.FALSE);
         exporter.setParameter(JRXlsExporterParameter.IS_DETECT_CELL_TYPE, Boolean.TRUE);
         exporter.setParameter(JRXlsExporterParameter.IS_WHITE_PAGE_BACKGROUND, Boolean.FALSE);
-        exporter.setParameter(JRXlsExporterParameter.IS_REMOVE_EMPTY_SPACE_BETWEEN_ROWS,
-            Boolean.TRUE);
-        // exporter.setParameter (JRXlsExporterParameter.IGNORE_PAGE_MARGINS, Boolean.TRUE);
-        /*
-         * JRXlsExporter exporter = new JRXlsExporter (); exporter.setParameter
-         * (JRExporterParameter.JASPER_PRINT, jasperPrint); exporter.setParameter
-         * (JRExporterParameter.OUTPUT_FILE_NAME, xlsFileName); exporter.setParameter
-         * (JRXlsExporterParameter.IS_ONE_PAGE_PER_SHEET, Boolean.TRUE); exporter.exportReport ();
-         * ----- ExporterXLS JRXlsExporter = new JRXlsExporter (); exporterXLS.setParameter
-         * (JRXlsExporterParameter.JA SPER_PRINT, impresion); exporterXLS.setParameter
-         * (JRXlsExporterParameter.OU TPUT_STREAM, outputByteArray); exporterXLS.setParameter
-         * (JRXlsExporterParameter.IS _ONE_PAGE_PER_SHEET, Boolean.FALSE); exporterXLS.setParameter
-         * (JRXlsExporterParameter.IS _AUTO_DETECT_CELL_TYPE, Boolean.TRUE);
-         * exporterXLS.setParameter (JRXlsExporterParameter.IS _WHITE_PAGE_BACKGROUND,
-         * Boolean.FALSE); exporterXLS.setParameter (JRXlsExporterParameter.IS
-         * _REMOVE_EMPTY_SPACE_BETWEEN_ROWS, Boolean.TRUE);
-         */
+        exporter.setParameter(JRXlsExporterParameter.IS_REMOVE_EMPTY_SPACE_BETWEEN_ROWS, Boolean.TRUE);
       } else if ("application/vnd.openxmlformats-officedocument.wordprocessingml.document"
           .equals(tipo)) {
         response.setHeader("Content-Disposition",
@@ -1449,6 +1390,7 @@ public class ControladorMedicion {
     TO_Respuesta rpta = new TO_Respuesta();
     TO_HistoricoLecturas tO_HistoricoLecturas = new TO_HistoricoLecturas();
     Long numInscripcion = null;
+    
     try {
       numInscripcion = Util_Request.getLong(request, "numInscripcion");
       int anio = Util_Request.getInt(request, "anio");
@@ -1457,6 +1399,7 @@ public class ControladorMedicion {
       boolean permitirAnulados = false;
       TbSuministro tbSuministro =
           delegateCatastro.buscarSuministro(numInscripcion, permitirAnulados);
+      
       if (tbSuministro != null) {
         TbCronogramaFacturacion cronogramaFacturacion =
             delegateFacturacion.obtenerCronograma(new TbCronogramaFacturacionPK(anio, mes,
@@ -1509,13 +1452,11 @@ public class ControladorMedicion {
             rpta.setId(TO_Respuesta.FRACASO);
             rpta.setMensaje("NO SE ENCONTR&Oacute; CICLO MEDICI&Oacute;N ");
           }
-
         } else {
           rpta.setId(TO_Respuesta.FRACASO);
           rpta.setMensaje("EL CRONOGRAMA PARA ESTE CICLO NO HA SIDO ESTABLECIDO");
         }
       }
-
     } catch (ExceptionComercial ec) {
       rpta.setId(TO_Respuesta.FRACASO);
       rpta.setMensaje(ec.getMessage());
@@ -1533,6 +1474,7 @@ public class ControladorMedicion {
   @RequestMapping(value = "levantarCriticaLectura.htm")
   public @ResponseBody String levantarCriticaLectura(ModelMap modelo, HttpServletRequest request) {
     TO_Respuesta rpta = new TO_Respuesta();
+    
     try {
       long numHistoricoLectura = Util_Request.getLong(request, "numHistoricoLectura");
       int nuevaLectura = Util_Request.getInt(request, "nuevaLectura");
@@ -1560,6 +1502,7 @@ public class ControladorMedicion {
   @RequestMapping(value = "guardarAvanceLecturas.htm")
   public @ResponseBody String guardarAvanceLecturas(ModelMap modelo, HttpServletRequest request) {
     TO_Respuesta respuesta = new TO_Respuesta();
+    
     try {
       List<TbHistoricoLecturas> listaHistoricoLecturas = new ArrayList(1);
       JSONArray arrayLecturas = JSONArray.fromObject(request.getParameter("listaLecturas"));
@@ -1568,6 +1511,7 @@ public class ControladorMedicion {
       int mes = Util_Request.getInt(request, "mes");
       boolean permitirAnulados = false;
       TbPeriodoPK tbPeriodoPK = new TbPeriodoPK(anio, mes);
+      
       if (arrayLecturas.size() > 0) {
         for (int i = 0; i < arrayLecturas.size(); i++) {
           TbHistoricoLecturas temp = new TbHistoricoLecturas();
@@ -1597,6 +1541,7 @@ public class ControladorMedicion {
             }
           }
         }
+        
         if (delegateMedicion.darByCriticadoMasivo(listaHistoricoLecturas)) {
           for (TableBeanBindingFileExcelCriticas temp : lectcritAceptadas) {
             TbRutaAvanceMedicion tbRutaAvanceMedicion =
@@ -1622,7 +1567,6 @@ public class ControladorMedicion {
       verlog.warn(e.toString(), e);
       respuesta.setId(TO_Respuesta.ERROR_EXCEPCION);
       respuesta.setMensaje("EXCEPCI&Oacute;N :" + e.toString());
-
     } finally {
       return JSONSerializer.toJSON(respuesta).toString();
     }
@@ -1632,29 +1576,28 @@ public class ControladorMedicion {
   public @ResponseBody String generarConsumos(ModelMap modelo, HttpServletRequest request) {
 
     TO_Respuesta rpta = new TO_Respuesta();
+    
     try {
       int id_provincia = Util_Request.getInt(request, "id_provincia");
       int id_distrito = Util_Request.getInt(request, "id_distrito");
       int id_ciclo = Util_Request.getInt(request, "id_ciclo");
       int anio = Util_Request.getInt(request, "anio");
       int mes = Util_Request.getInt(request, "mes");
+      
       String usuario_responsable =
           ((UserDetails) SecurityContextHolder.getContext().getAuthentication().getPrincipal())
               .getUsername();
-      boolean exito = procesosComerciales.tarea_generarConsumos(anio, mes, id_provincia,
-          id_distrito, id_ciclo, usuario_responsable);// delegateMedicion.generacionConsumos(id_provincia,
-                                                      // id_distrito, id_ciclo, anio, mes);
+      
+      boolean exito = procesosComerciales.tarea_generarConsumos(anio, mes, id_provincia, id_distrito, id_ciclo, usuario_responsable);
+      
       if (exito) {
         rpta.setId(TO_Respuesta.EXITO);
         rpta.setMensaje(
             "EL PROCESO DE GENERACION HA EMPEZADO ,ESTE PROCESO TOMARA ALGUNOS MINUTOS. ESPERE POR FAVOR...");
-
       } else {
         rpta.setId(TO_Respuesta.FRACASO);
         rpta.setMensaje("NO SE PUEDE GENERAR SATISFACTORIAMENTE LOS CONSUMOS");
-
       }
-
     } catch (Exception e) {
       verlog.warn("EXCEPCI&Oacute;N=>", e);
       verlog.warn(e.toString(), e);
@@ -1669,6 +1612,7 @@ public class ControladorMedicion {
   public @ResponseBody String verificarCierreCicloMedicion(ModelMap modelo,
       HttpServletRequest request) {
     TO_Respuesta rpta = new TO_Respuesta();
+    
     try {
       int id_provincia = Util_Request.getInt(request, "id_provincia");
       int id_distrito = Util_Request.getInt(request, "id_distrito");
@@ -1678,6 +1622,7 @@ public class ControladorMedicion {
       TbCicloMedicionPK pk = new TbCicloMedicionPK(anio, mes, id_provincia, id_distrito, id_ciclo);
 
       TbCicloMedicion cicloMedicion = delegateCatastro.buscarTbCicloMedicion(pk);
+      
       if (cicloMedicion != null) {
         if (!cicloMedicion.getFlagCierre()) {
           rpta.setId(TO_Respuesta.FRACASO);
@@ -1692,10 +1637,10 @@ public class ControladorMedicion {
             throw new ExceptionComercial(
                 "HAY CRÍTICAS SIN LEVANTAR!!!!. VERIFIQUE Y COMUNÍQUESE CON INFORMÁTICA....");
           }
-          TbPeriodoEstadoDistrito estadoDistrito = delegateFacturacion
-              .buscarPeriodoEstado(id_provincia, id_distrito, id_ciclo, anio, mes);
+          
+          TbPeriodoEstadoDistrito estadoDistrito = delegateFacturacion.buscarPeriodoEstado(id_provincia, id_distrito, id_ciclo, anio, mes);
+          
           if (estadoDistrito != null) {
-            // if (delegateMedicion.verficarUnicoPeriodoAbierto(id_provincia, id_distrito)) {
             if (delegateMedicion.verificarAmbitoDistrito(id_provincia, id_distrito)) {
               JSONObject o = new JSONObject();
               if (estadoDistrito
@@ -1722,13 +1667,11 @@ public class ControladorMedicion {
                 rpta.setMensaje("YA SE HA GENERADO LOS CONSUMOS A ESTE CICLO EN EL PERIODO " + mes
                     + "-" + anio);
               }
-              // }
             }
           } else {
             rpta.setId(TO_Respuesta.FRACASO);
             rpta.setMensaje("NO EXISTE PROGRAMACION DE CRONOGRAMA PARA ESTE CICLO");
           }
-
         }
       } else {
         rpta.setId(TO_Respuesta.FRACASO);
@@ -1773,7 +1716,6 @@ public class ControladorMedicion {
     return JSONSerializer.toJSON(rpta).toString();
   }
 
-  // ----------Secuenciar Lecturas
   @RequestMapping(value = "buscarSecuenciaLectura.htm")
   public @ResponseBody String buscarSecuenciaLectura(ModelMap modelo, HttpServletRequest request) {
     TO_Respuesta rpta = new TO_Respuesta();
@@ -1803,7 +1745,6 @@ public class ControladorMedicion {
         rpta.setId(TO_Respuesta.FRACASO);
         rpta.setMensaje("NO SE ENCONTR&Oacute; RUTA DE LECTURA");
       }
-
     } catch (Exception ex) {
       rpta.setId(TO_Respuesta.ERROR_EXCEPCION);
       rpta.setMensaje("EXCEPTION: " + ex.toString());
@@ -1863,14 +1804,14 @@ public class ControladorMedicion {
   public @ResponseBody String guardarSecuenciaLectura(ModelMap modelo, HttpServletRequest request) {
     TO_Respuesta rpta = new TO_Respuesta();
     String msg = "";
+    
     try {
       int numCorrRuta = Util_Request.getInt(request, "numCorrRuta");
       long numInscripcion = Util_Request.getLong(request, "numInscripcion");
       int numSecuencia = Util_Request.getInt(request, "numSecuencia");
       String obvs = Util_Request.getStringUpper(request, "obvs");
       boolean guardado = true;
-      guardado =
-          delegateMedicion.guardaSecuenciaLectura(numCorrRuta, numInscripcion, numSecuencia, obvs);
+      guardado = delegateMedicion.guardaSecuenciaLectura(numCorrRuta, numInscripcion, numSecuencia, obvs);
       if (guardado) {
         msg = "SUMINISTRO SE HA SECUENCIADO SATISFACTORIAMENTE";
         rpta.setMensaje(msg);
@@ -1880,7 +1821,6 @@ public class ControladorMedicion {
         rpta.setMensaje(msg);
         rpta.setId(TO_Respuesta.FRACASO);
       }
-
     } catch (Exception e) {
       verlog.warn(e.toString(), e);
       rpta.setId(TO_Respuesta.ERROR_EXCEPCION);
@@ -1889,11 +1829,11 @@ public class ControladorMedicion {
     return JSONSerializer.toJSON(rpta).toString();
   }
 
-  // ---------buscaRutaLectura
   @RequestMapping(value = "buscaRutaLectura.htm")
   public @ResponseBody String buscaRutaLectura(ModelMap modelo, HttpServletRequest request) {
     JSONArray json = new JSONArray();
     List<TbRutaLectura> lista = null;
+    
     try {
       int provincia = Util_Request.getInt(request, "idProv");
       int distrito = Util_Request.getInt(request, "idDist");
@@ -1919,6 +1859,7 @@ public class ControladorMedicion {
     TO_Respuesta rpta = new TO_Respuesta();
     JSONArray data = new JSONArray();
     List<TbRutaLectura> lista = null;
+    
     try {
       int idProvincia = Util_Request.getInt(request, "idProvincia");
       int idDistrito = Util_Request.getInt(request, "idDistrito");
@@ -1951,7 +1892,6 @@ public class ControladorMedicion {
         rpta.setId(TO_Respuesta.FRACASO);
         rpta.setMensaje("NO SE ENCONTR&Oacute; RUTAS");
       }
-
     } catch (Exception e) {
       verlog.warn("EXCEPTION", e);
 
@@ -1967,6 +1907,7 @@ public class ControladorMedicion {
     TO_Respuesta rpta = new TO_Respuesta();
     JSONArray data = new JSONArray();
     List<TbRutaLectura> lista = null;
+    
     try {
       int idProvincia = Util_Request.getInt(request, "idProvincia");
       int idDistrito = Util_Request.getInt(request, "idDistrito");
@@ -1989,7 +1930,6 @@ public class ControladorMedicion {
         rpta.setId(TO_Respuesta.FRACASO);
         rpta.setMensaje("NO SE ENCONTR&Oacute; RUTAS");
       }
-
     } catch (Exception e) {
       verlog.warn("EXCEPTION", e);
 
@@ -2005,6 +1945,7 @@ public class ControladorMedicion {
     TO_Respuesta rpta = new TO_Respuesta();
     JSONArray data = new JSONArray();
     List<TbRutaAvanceMedicion> lista = null;
+    
     try {
       int idProvincia = Util_Request.getInt(request, "idProvincia");
       int idDistrito = Util_Request.getInt(request, "idDistrito");
@@ -2012,16 +1953,16 @@ public class ControladorMedicion {
       int mes = Util_Request.getInt(request, "mes");
       int idCiclo = Util_Request.getInt(request, "idCiclo");
       TbPeriodoPK tbPeriodoPK = new TbPeriodoPK(anio, mes);
-      lista = delegateMedicion.buscarTbRutasAvanceMedicion(idProvincia, idDistrito, idCiclo,
-          tbPeriodoPK);
+      lista = delegateMedicion.buscarTbRutasAvanceMedicion(idProvincia, idDistrito, idCiclo, tbPeriodoPK);
       int numRutas = 0;
+      
       if (lista.size() > 0) {
         for (TbRutaAvanceMedicion tbRutaAvanceMedicion : lista) {
           if (!tbRutaAvanceMedicion.getFlagCerrada()) {
             JSONObject obj = new JSONObject();
-            obj.put("id", tbRutaAvanceMedicion.getTbRutaAvanceMedicionPK().getNumCorrRutaLectura());// oculto
-                                                                                                    // al
-                                                                                                    // cliente
+            obj.put("id", tbRutaAvanceMedicion.getTbRutaAvanceMedicionPK().getNumCorrRutaLectura());
+            // oculto al cliente
+            
             TbRutaLectura rutaLectura = delegateMedicion.buscarRutaLectura(
                 tbRutaAvanceMedicion.getTbRutaAvanceMedicionPK().getNumCorrRutaLectura());
             obj.put("idCorrRuta", rutaLectura.getIdRutaLectura());// oculto al cliente
@@ -2044,7 +1985,6 @@ public class ControladorMedicion {
         rpta.setId(TO_Respuesta.FRACASO);
         rpta.setMensaje("NO SE ENCONTR&Oacute; RUTAS DE LECTURA");
       }
-
     } catch (Exception e) {
       verlog.warn("EXCEPTION", e);
 
@@ -2060,16 +2000,13 @@ public class ControladorMedicion {
     JSONObject obj = new JSONObject();
     Integer idCorrelRuta = Integer.parseInt(request.getParameter("idCorrelRuta"));
     TbRutaLectura rutaLectura;
+    
     try {
       rutaLectura = delegateMedicion.buscarRutaLectura(idCorrelRuta);
       if (rutaLectura != null) {
         obj.put("descripcion", rutaLectura.getDescripcion());
-        obj.put("fechaAlta",
-            rutaLectura.getFechaAlta() != null ? new Fecha(rutaLectura.getFechaAlta()).getFecha()
-                : "");
-        obj.put("fechaBaja",
-            rutaLectura.getFechaBaja() != null ? new Fecha(rutaLectura.getFechaBaja()).getFecha()
-                : "");
+        obj.put("fechaAlta", rutaLectura.getFechaAlta() != null ? new Fecha(rutaLectura.getFechaAlta()).getFecha() : "");
+        obj.put("fechaBaja", rutaLectura.getFechaBaja() != null ? new Fecha(rutaLectura.getFechaBaja()).getFecha() : "");
         obj.put("flagHabilitado", rutaLectura.getFlagHabilitado());
         obj.put("flagCerrada", rutaLectura.getFlagRutaCerrada());
         obj.put("idGrupo", rutaLectura.getIdGrupo());
@@ -2081,11 +2018,10 @@ public class ControladorMedicion {
         obj.put("idDistrito", rutaLectura.getTbDistrito().getTbDistritoPK().getIdDistrito());
         Integer cantSec = delegateMedicion.cantSecuencia_RutaLectura(idCorrelRuta);
         obj.put("cantSec", cantSec);
+        
         if (rutaLectura.getFlagHabilitado()) {
-
           rpta.setId(TO_Respuesta.EXITO);
           rpta.setData(obj.toString());
-
           rpta.setMensaje(
               "RUTA DE LECTURA ENCONTRADA, " + cantSec + " SECUENCIAS ASIGNADAS A ESTA RUTA");
         } else {
@@ -2094,17 +2030,16 @@ public class ControladorMedicion {
               "RUTA DE LECTURA NO HABILITADA, " + cantSec + " SECUENCIAS ASIGNADAS A ESTA RUTA");
           rpta.setData(obj.toString());
         }
-
       } else {
         rpta.setId(TO_Respuesta.FRACASO);
         rpta.setMensaje("RUTA DE LECTURA NO EXISTE");
       }
-
     } catch (Exception ex) {
       verlog.warn("EXECPTION", ex);
       rpta.setId(TO_Respuesta.FRACASO);
       rpta.setMensaje("EXCEPTION:" + ex.toString());
     }
+    
     return JSONSerializer.toJSON(rpta).toString();
   }
 
@@ -2113,26 +2048,16 @@ public class ControladorMedicion {
     TO_Respuesta rpta = new TO_Respuesta();
 
     String idCorrelRuta = request.getParameter("idCorrelRuta");
-    Integer idProvincia = request.getParameter("idProvincia").length() > 0
-        ? Integer.parseInt(request.getParameter("idProvincia"))
-        : null;
-    Integer idDistrito = request.getParameter("idDistrito").length() > 0
-        ? Integer.parseInt(request.getParameter("idDistrito"))
-        : null;
+    Integer idProvincia = request.getParameter("idProvincia").length() > 0 ? Integer.parseInt(request.getParameter("idProvincia")) : null;
+    Integer idDistrito = request.getParameter("idDistrito").length() > 0 ? Integer.parseInt(request.getParameter("idDistrito")) : null;
     Integer idRuta = Integer.parseInt(request.getParameter("idRuta"));
-    Integer idSector = request.getParameter("idSector").length() > 0
-        ? Integer.parseInt(request.getParameter("idSector"))
-        : null;
-    Integer idGrupo = request.getParameter("idGrupo").length() > 0
-        ? Integer.parseInt(request.getParameter("idGrupo"))
-        : null;
+    Integer idSector = request.getParameter("idSector").length() > 0 ? Integer.parseInt(request.getParameter("idSector")) : null;
+    Integer idGrupo = request.getParameter("idGrupo").length() > 0 ? Integer.parseInt(request.getParameter("idGrupo")) : null;
     String descripcion = request.getParameter("descripcion");
-    Integer nombreAnt = request.getParameter("nombreAnt").length() > 0
-        ? Integer.parseInt(request.getParameter("nombreAnt"))
-        : null;
+    Integer nombreAnt = request.getParameter("nombreAnt").length() > 0 ? Integer.parseInt(request.getParameter("nombreAnt")) : null;
 
     try {
-      TbRutaLectura rutaLectura;
+      TbRutaLectura rutaLectura = null;
 
       if (idCorrelRuta.equalsIgnoreCase("Por Generar")) {
         rutaLectura = new TbRutaLectura();
@@ -2143,7 +2068,6 @@ public class ControladorMedicion {
       }
 
       rutaLectura.setDescripcion(descripcion);
-
       rutaLectura.setFlagHabilitado(true);
       rutaLectura.setIdGrupo(idGrupo);
       rutaLectura.setIdRutaLectura(idRuta);
@@ -2155,9 +2079,9 @@ public class ControladorMedicion {
       } else {
         delegateMedicion.actualizarRutaLectura(rutaLectura);
       }
+      
       rpta.setId(TO_Respuesta.EXITO);
       rpta.setMensaje("SE GUARD&Oacute; SATISFACTORIAMENTE LA RUTA");
-
     } catch (ExceptionComercial ec) {
       rpta.setId(TO_Respuesta.FRACASO);
       rpta.setMensaje(ec.getMessage());
@@ -2230,6 +2154,7 @@ public class ControladorMedicion {
     int anio = Util_Request.getInt(request, "anio");
 
     String fileName = "";
+    
     try {
       List<me_TableBeanBinding_EmitirPadronLecturas> lista = null;
       SimpleDateFormat sdf = new SimpleDateFormat("yyyy.MM.dd.HH.mm.ss");
@@ -2262,9 +2187,7 @@ public class ControladorMedicion {
           if (lista != null && lista.size() > 0) {
             archivoExcelPadronLecturasPorSector(lista, request, res, fileName, false);
           }
-
-          // String comando = "tar -czvf " + miDir.getAbsolutePath() + ".tar.gz " +
-          // miDir.getAbsolutePath();
+          
           String comando = "tar -C " + directorio_tmp + " -czvf " + miDir.getAbsolutePath()
               + ".tar.gz " + miDir.getName();
           Process process = Runtime.getRuntime().exec(comando);
@@ -2300,6 +2223,7 @@ public class ControladorMedicion {
               archivoExcelPadronLecturasPorSector(lista, request, res, fileName, false);
             }
           }
+          
           String comando = "tar -C " + directorio_tmp + " -czvf " + miDir.getAbsolutePath()
               + ".tar.gz " + miDir.getName();
           verlog.debug(comando);
@@ -2311,7 +2235,6 @@ public class ControladorMedicion {
           verlog.debug("DIRECTORIO TEMPORAL ELIMINADO: " + miDir.delete());
         }
       }
-
     } catch (Exception ex) {
       verlog.warn("EXCEPCI&Oacute;N en emitirPadronLecturas(): ", ex);
     }
@@ -2368,10 +2291,8 @@ public class ControladorMedicion {
                 archivoExcelPadronLecturas(lista, request, res, fileName, false);
               }
             }
-            // String comando = "tar -czvf " + miDir.getAbsolutePath() + ".tar.gz " +
-            // miDir.getAbsolutePath();
-            String comando = "tar -C " + directorio_tmp + " -czvf " + miDir.getAbsolutePath()
-                + ".tar.gz " + miDir.getName();
+            
+            String comando = "tar -C " + directorio_tmp + " -czvf " + miDir.getAbsolutePath() + ".tar.gz " + miDir.getName();
             Process process = Runtime.getRuntime().exec(comando);
             process.waitFor();
             archivoComprimidoDirectorioPadronLecturas(request, res,
@@ -2423,7 +2344,6 @@ public class ControladorMedicion {
           verlog.debug("DIRECTORIO TEMPORAL ELIMINADO: " + miDir.delete());
         }
       }
-
     } catch (Exception ex) {
       verlog.warn("EXCEPCI&Oacute;N en emitirPadronLecturas(): ", ex);
     }
@@ -2436,6 +2356,7 @@ public class ControladorMedicion {
       HttpServletRequest request, HttpServletResponse res) {
     JSONArray jsona = new JSONArray();
     JSONObject jsono = new JSONObject();
+    
     try {
       int idProvincia = Util_Request.getInt(request, "idProvincia");
       int idDistrito = Util_Request.getInt(request, "idDistrito");
@@ -2452,6 +2373,7 @@ public class ControladorMedicion {
     } catch (Exception e) {
       verlog.warn("EXCEPCI&Oacute;N ", e);
     }
+    
     return JSONSerializer.toJSON(jsona).toString();
   }
 
@@ -2460,6 +2382,7 @@ public class ControladorMedicion {
       HttpServletResponse res) {
     JSONArray jsona = new JSONArray();
     JSONObject jsono = new JSONObject();
+    
     try {
       int idProvincia = Util_Request.getInt(request, "idProvincia");
       int idDistrito = Util_Request.getInt(request, "idDistrito");
@@ -2528,14 +2451,7 @@ public class ControladorMedicion {
     }
     return JSONSerializer.toJSON(jsona).toString();
   }
-
-  // @RequestMapping(value = "guardarLecturasCritLevMasivo.htm")
-  // public @ResponseBody
-  // String guardarLecturasCriticasLevantadasMasivo(ModelMap modelo, HttpServletRequest request)
-  // throws Exception {
-  // //kien lo haya exo ke utilize TO_RESPUESTA!!!!!!!!!!!!!!
-  // return JSONSerializer.toJSON(delegateMedicion.procesarCriticasLecturasMasivo()).toString();
-  // }
+  
   @RequestMapping(value = "cerrarRutasLectura.htm")
   public @ResponseBody String cerrarRutaLectura(ModelMap modelo, HttpServletRequest request) {
     TO_Respuesta rpta = new TO_Respuesta();
@@ -2561,7 +2477,6 @@ public class ControladorMedicion {
       contNoCerradas = cerrarRutasLectura.size();
       if (contNoCerradas == 0) {
         rpta.setId(TO_Respuesta.EXITO);
-        // rpta.setData(JSONSerializer.toJSON(cerrarRutasLectura.entrySet()).toString());
         rpta.setMensaje(
             "SE CERRO:" + (rutas.size() - contNoCerradas) + " RUTA(S) DE LECTURA CON &Eacute;XITO");
       } else {
@@ -2586,6 +2501,7 @@ public class ControladorMedicion {
     TO_Respuesta rpta = new TO_Respuesta();
     JSONArray data = new JSONArray();
     List<TbCicloMedicion> lista = null;
+    
     try {
       int idProvincia = Util_Request.getInt(request, "idProvincia");
       int idDistrito = Util_Request.getInt(request, "idDistrito");
@@ -2593,9 +2509,9 @@ public class ControladorMedicion {
       int mes = Util_Request.getInt(request, "mes");
       int idCiclo = Util_Request.getInt(request, "idCiclo");
       TbPeriodoPK tbPeriodoPK = new TbPeriodoPK(anio, mes);
-      lista = delegateCatastro.buscarCiclosMedicionProvinciaDistrito(idProvincia, idDistrito,
-          idCiclo, tbPeriodoPK);
+      lista = delegateCatastro.buscarCiclosMedicionProvinciaDistrito(idProvincia, idDistrito, idCiclo, tbPeriodoPK);
       int numCiclos = 0;
+      
       if (lista.size() > 0) {
         for (TbCicloMedicion cicloMedicion : lista) {
           if (!cicloMedicion.getFlagCierre()) {
@@ -2611,7 +2527,9 @@ public class ControladorMedicion {
             data.add(obj);
           }
         }
-        numCiclos = data.size();// lista.size();
+        
+        numCiclos = data.size();
+        
         if (numCiclos > 0) {
           rpta.setId(TO_Respuesta.EXITO);
           rpta.setMensaje(
@@ -2621,12 +2539,10 @@ public class ControladorMedicion {
           rpta.setId(TO_Respuesta.FRACASO);
           rpta.setMensaje("NO SE ENCUENTRA CICLO(S) DE MEDICI&Oacute;N SIN CERRAR");
         }
-
       } else {
         rpta.setId(TO_Respuesta.FRACASO);
         rpta.setMensaje("NO SE ENCONTR&Oacute; CICLOS");
       }
-
     } catch (Exception e) {
       verlog.warn("EXCEPTION", e);
 
@@ -2867,8 +2783,6 @@ public class ControladorMedicion {
       tbFileExcelPadronLecturas.setMes(mes);
 
       if (this.delegateMedicion.guardarTbFileExcelPadronLecturas(tbFileExcelPadronLecturas)) {
-        // System.out.println("tbFileExcelPadronLecturas.getIdArchivo(): " +
-        // tbFileExcelPadronLecturas.getIdArchivo());
         Label etiquetaIdentificadorArchivo = new Label(5, 2,
             tbFileExcelPadronLecturas.getIdArchivo().toString(), WritableWorkbook.HIDDEN_STYLE);
         sheet.addCell(etiquetaIdentificadorArchivo);
@@ -2909,6 +2823,7 @@ public class ControladorMedicion {
   private void archivoExcelPadronLecturasPorSector(
       List<me_TableBeanBinding_EmitirPadronLecturas> lista, HttpServletRequest req,
       HttpServletResponse res, String fileName, boolean enviarRed) {
+	  
     try {
       int idProvincia = Util_Request.getInt(req, "idProvincia");
       int idDistrito = Util_Request.getInt(req, "idDistrito");
@@ -2940,8 +2855,6 @@ public class ControladorMedicion {
       cf.setShrinkToFit(true);
       cf.setVerticalAlignment(VerticalAlignment.CENTRE);
       cf.setBorder(Border.ALL, BorderLineStyle.THIN);
-      // cf.setIndentation(10);
-      // cf.setWrap(false);
 
       WritableFont wfTitulo =
           new WritableFont(WritableFont.TIMES, fuente01, WritableFont.BOLD, true);
@@ -2994,8 +2907,6 @@ public class ControladorMedicion {
       sheet.addCell(labelInfoDistrito);
       Label labelInfoSector = new Label(0, 3, "SECTOR", cfInfoEspecial);
       sheet.addCell(labelInfoSector);
-      // Label labelInfoRuta = new Label(0, 4, "RUTA", cfInfo);
-      // sheet.addCell(labelInfoRuta);
       Label labelInfoCiclo = new Label(0, 4, "CICLO", cfInfoEspecial);
       sheet.addCell(labelInfoCiclo);
 
@@ -3050,7 +2961,6 @@ public class ControladorMedicion {
       cf4.setWrap(true);
 
       int idSector = lista.get(0).getIdSector();
-      // int numRuta = lista.get(0).getNumRuta();
 
       TbDistrito tbDistrito =
           delegateCatastro.buscarDistrito(new TbDistritoPK(idProvincia, idDistrito));
@@ -3064,9 +2974,6 @@ public class ControladorMedicion {
       Label labelSector = new Label(2, 3, lista.get(0).getNomSector(), cfInfo);
       sheet.addCell(labelSector);
       sheet.addCell(new Label(1, 3, String.valueOf(idSector), cfInfo));
-      // Label labelRuta = new Label(2, 4, lista.get(0).getNomRuta(), cfInfo);
-      // sheet.addCell(labelRuta);
-      // sheet.addCell(new Label(1, 4, "" + numRuta, cfInfo));
       TbCicloPK cicloPK = new TbCicloPK(numCiclo, idProvincia, idDistrito);
       Label labelCiclo =
           new Label(2, 4, delegateCatastro.buscarTbCiclo(cicloPK).getDescripcion(), cfInfo);
@@ -3541,10 +3448,8 @@ public class ControladorMedicion {
         rpta.setMensaje("NO SE ENCONTRARON NOTIFICACIONES");
       }
     } catch (Exception e) {
-
       rpta.setId(TO_Respuesta.ERROR_EXCEPCION);
       rpta.setMensaje("EXCEPTION:" + e.toString());
-
     }
     return JSONSerializer.toJSON(rpta).toString();
   }
@@ -3561,10 +3466,8 @@ public class ControladorMedicion {
     int id_sector = Util_Request.getInt(req, "idSector");
     int id_manzana = Util_Request.getInt(req, "idManzana");
     Map parametros = new HashMap();
-    // System.out.println(id_provincia + "." + id_distrito + "." + id_manzana + "." + id_sector +
-    // "." + fecha.toString() + ".");
+    
     try {
-
       parametros.put("id_provincia", id_provincia);
       parametros.put("id_distrito", id_distrito);
       parametros.put("id_ciclo", id_ciclo);
@@ -3572,7 +3475,6 @@ public class ControladorMedicion {
       parametros.put("id_manzana", id_manzana);
       parametros.put("anio", anio);
       parametros.put("mes", mes);
-
       parametros.put("SUBREPORT_DIR", helper.Utiles_Recursos.getSUBREPORT_DIR());
     } catch (Exception ex) {
       verlog.warn(ex.toString(), ex);
@@ -3596,6 +3498,7 @@ public class ControladorMedicion {
     int anio = Util_Request.getInt(request, "anio");
     int cant = 0;
     TO_Respuesta rpta = new TO_Respuesta();
+    
     try {
       TbCronogramaFacturacion cronogramaFacturacion = delegateFacturacion.obtenerCronograma(
           new TbCronogramaFacturacionPK(anio, mes, id_provincia, id_distrito, id_ciclo));
@@ -3661,6 +3564,7 @@ public class ControladorMedicion {
   public @ResponseBody String buscarPromedioSuministro(ModelMap modelo, HttpServletRequest req,
       HttpServletResponse res) {
     TO_Respuesta respuesta = new TO_Respuesta();
+    
     try {
       Long numInscripcion = Util_Request.getLong(req, "numInscripcion");
       TO_PromedioSuministro promedioSuministro =
@@ -3702,12 +3606,13 @@ public class ControladorMedicion {
     int id_ciclo = Util_Request.getInt(req, "idCiclo");
     int anio = Util_Request.getInt(req, "anio");
     int mes = Util_Request.getInt(req, "mes");
+    
     try {
       List<me_TableBeanBinding_ConsultarConsumos> lista = delegateMedicion
           .buscarConsumosPeriodo(anio, mes, id_provincia, id_distrito, id_sector, id_ciclo);
       JSONObject obj = new JSONObject();
+      
       if (lista.size() > 0) {
-
         obj.put("data", JSONSerializer.toJSON(lista).toString());
         rpta.setData(obj.toString());
         rpta.setId(TO_Respuesta.EXITO);
@@ -3719,8 +3624,8 @@ public class ControladorMedicion {
     } catch (Exception e) {
       rpta.setId(TO_Respuesta.ERROR_EXCEPCION);
       rpta.setMensaje("EXCEPCI&Oacute;N :" + e.toString());
-
     }
+    
     return JSONSerializer.toJSON(rpta).toString();
   }
 
@@ -3729,6 +3634,7 @@ public class ControladorMedicion {
       HttpServletResponse res) {
     TO_Respuesta rpta = new TO_Respuesta();
     Long num_notificacion = Long.parseLong(req.getParameter("nro_notificacion"));
+    
     try {
       TbNotificacionInspeccion notificacionInspeccion =
           delegateMedicion.buscarTbNotificacion(num_notificacion);
@@ -3757,7 +3663,6 @@ public class ControladorMedicion {
         rpta.setId(TO_Respuesta.FRACASO);
         rpta.setMensaje("INSPECCI&Oacute;N N&deg; " + num_notificacion + " NO ENCONTRADA");
       }
-
     } catch (Exception e) {
       verlog.warn(e.toString(), e);
       rpta.setId(TO_Respuesta.ERROR_EXCEPCION);
@@ -4263,7 +4168,6 @@ public class ControladorMedicion {
         rpta.setId(TO_Respuesta.FRACASO);
         rpta.setMensaje("EL CRONOGRAMA PARA ESTE CICLO NO HA SIDO ESTABLECIDO");
       }
-
     } catch (Exception e) {
       rpta.setId(TO_Respuesta.ERROR_EXCEPCION);
       rpta.setMensaje("EXCEPCI&Oacute;N :" + e.toString());
@@ -4311,6 +4215,7 @@ public class ControladorMedicion {
   public @ResponseBody String buscarHistoricoLecturasCriticas(ModelMap modelo,
       HttpServletRequest request) {
     TO_Respuesta rpta = new TO_Respuesta();
+    
     try {
       Long numInscripcion = Util_Request.getLong(request, "numSuministro");
       Integer idPeriodoAnio = Util_Request.getInt(request, "idPeriodoAnio");
@@ -4374,13 +4279,6 @@ public class ControladorMedicion {
     return "#";
   }
 
-  private static Logger verlog = LoggerFactory.getLogger(ControladorMedicion.class);
-
-  @Autowired
-  ArchivosAvanceLecturas archivosAvanceLecturas;
-  @Autowired
-  ServicioSubirFicheros servicioSubirFicheros;
-
   @RequestMapping(value = "uploadArchivoAvanceLecturas0.htm")
   public @ResponseBody String uploadArchivoAvanceLecturas0(
       @RequestParam(value = "partes", defaultValue = "") Integer partes,
@@ -4403,12 +4301,8 @@ public class ControladorMedicion {
         SubirFicheroAvanceLecturas rpta = servicioSubirFicheros
             .procesarArchivoAvanceLecturas(archivosAvanceLecturas.obtenerRutaFisica(p_nombre));
         rpta.setSubidaExitosa(true);
+        
         if (rpta.isSubidaExitosa()) {
-          // if (rpta.isArchivoProcesado()) {
-          // return JSONSerializer.toJSON(rpta).toString();
-          // } else {
-          // return JSONSerializer.toJSON(rpta).toString();
-          // }
           JSONObject jsono = new JSONObject();
           jsono.put("subidaExitosa", rpta.isSubidaExitosa());
           jsono.put("archivoProcesado", rpta.isArchivoProcesado());
@@ -4438,14 +4332,15 @@ public class ControladorMedicion {
     TO_Respuesta rpta = new TO_Respuesta();
     TO_HistoricoLecturas tO_HistoricoLecturas = new TO_HistoricoLecturas();
     Long numInscripcion = null;
+    
     try {
       numInscripcion = Util_Request.getLong(request, "numInscripcion");
       int anio = Util_Request.getInt(request, "anio");
       int mes = Util_Request.getInt(request, "mes");
       TbPeriodoPK tbPeriodoPK = new TbPeriodoPK(anio, mes);
       boolean permitirAnulados = false;
-      TbSuministro tbSuministro =
-          delegateCatastro.buscarSuministro(numInscripcion, permitirAnulados);
+      TbSuministro tbSuministro = delegateCatastro.buscarSuministro(numInscripcion, permitirAnulados);
+      
       if (tbSuministro != null) {
         TbCronogramaFacturacion cronogramaFacturacion =
             delegateFacturacion.obtenerCronograma(new TbCronogramaFacturacionPK(anio, mes,
@@ -4968,6 +4863,7 @@ public class ControladorMedicion {
 
   public String buscar_Rutas_Lectura(HttpServletRequest request) {
     TO_Respuesta rpta = new TO_Respuesta();
+    
     try {
       int anio = Util_Request.getInt(request, "anio");
       int mes = Util_Request.getInt(request, "mes");
@@ -5027,7 +4923,6 @@ public class ControladorMedicion {
         rpta.setId(TO_Respuesta.FRACASO);
         rpta.setMensaje("EL CRONOGRAMA PARA ESTE CICLO NO HA SIDO ESTABLECIDO");
       }
-
     } catch (Exception e) {
       rpta.setId(TO_Respuesta.ERROR_EXCEPCION);
       rpta.setMensaje("EXCEPCI&Oacute;N :" + e.toString());
@@ -5078,6 +4973,7 @@ public class ControladorMedicion {
   }
 
   public String envioDataPadronLecturasWS(HttpServletRequest request) {
+	  
     int id_provincia = Util_Request.getInt(request, "idProvincia");
     int id_distrito = Util_Request.getInt(request, "idDistrito");
     int id_ciclo = Util_Request.getInt(request, "idCiclo");
@@ -5086,6 +4982,7 @@ public class ControladorMedicion {
     int anio = Util_Request.getInt(request, "anio");
     int cant = 0;
     TO_Respuesta rpta = new TO_Respuesta();
+    
     try {
       List<me_TableBeanBinding_DataPadronLecturasWS> listaDataPadronLecturasWS = null;
       TbCronogramaFacturacion cronogramaFacturacion = delegateFacturacion.obtenerCronograma(
@@ -5099,6 +4996,7 @@ public class ControladorMedicion {
             new Fecha(cronogramaFacturacion.getFechaFinTomaLecturas()).getAnio() * 365
                 + new Fecha(cronogramaFacturacion.getFechaFinTomaLecturas()).getDiaAnio();
         int dia_actual = ahora.getAnio() * 365 + ahora.getDiaAnio();
+        
         if (dia_actual >= diaInicioTomaLecturas && dia_actual <= diaFinTomaLecturas) {
           TbCicloMedicion tbCicloMedicion = delegateMedicion.buscarTbCicloMedicion(anio, mes,
               id_provincia, id_distrito, id_ciclo);
@@ -5152,6 +5050,7 @@ public class ControladorMedicion {
 
   public String ingresarLecturaSuministroWS(HttpServletRequest request) {
     TO_Respuesta rpta = new TO_Respuesta();
+    
     try {
       Long numHistoricoLectura = Util_Request.getLong(request, "numHistoricoLectura");
       Long numInscripcion = Util_Request.getLong(request, "numInscripcion");
@@ -5171,6 +5070,7 @@ public class ControladorMedicion {
       TO_LecturaSuministro tO_LecturaSuministro;
       List<String> listaUrls = new ArrayList<String>(1);
       tbSuministro = delegateCatastro.buscarSuministro(numInscripcion, permitirAnulados);
+      
       if (tbSuministro != null) {
         tO_LecturaSuministro = new TO_LecturaSuministro();
         tO_LecturaSuministro.setNumHistoricoLectura(numHistoricoLectura);
@@ -5197,7 +5097,6 @@ public class ControladorMedicion {
         rpta.setId(TO_Respuesta.FRACASO);
         rpta.setMensaje("SUMINISTRO NO ENCONTRADO");
       }
-
     } catch (ExceptionComercial ex) {
       rpta.setId(TO_Respuesta.FRACASO);
       rpta.setMensaje(ex.toString());
@@ -5215,23 +5114,15 @@ public class ControladorMedicion {
       HttpServletRequest request) {
     TO_Respuesta respuesta = new TO_Respuesta();
     DataInformeConsumoAtipico dataInformeConsumoAtipicoOficio = null;
-    // List<TbPeriodo> listaPeriodos = null;
+    
     try {
-      // listaPeriodos = new ArrayList<TbPeriodo>();
       long numInscripcion = Util_Request.getLong(request, "numInscripcion");
       String idTipoInformeT = Util_Request.getString(request, "idTipoInformeT");
       String idAreaResponsableT = Util_Request.getString(request, "idAreaResponsableT");
       Integer mes = Util_Request.getInt(request, "mes");
       Integer anio = Util_Request.getInt(request, "anio");
-      /*
-       * String periodos = Util_Request.getString(request, "periodos"); JSONArray jsona =
-       * JSONArray.fromObject(periodos); for (int i = 0; i < jsona.size(); i++) { JSONObject
-       * jSONObject = jsona.getJSONObject(i); listaPeriodos.add(new
-       * TbPeriodo(jSONObject.getInt("anio"), jSONObject.getInt("mes"))); }
-       */
-      dataInformeConsumoAtipicoOficio =
-          delegateMedicion.buscarDataInformeConsumoAtipicoOficioIdentificacion(idTipoInformeT,
-              idAreaResponsableT, numInscripcion, mes, anio);
+      
+      dataInformeConsumoAtipicoOficio = delegateMedicion.buscarDataInformeConsumoAtipicoOficioIdentificacion(idTipoInformeT, idAreaResponsableT, numInscripcion, mes, anio);
       respuesta.setData(JSONSerializer.toJSON(dataInformeConsumoAtipicoOficio).toString());
       respuesta.setId(TO_Respuesta.EXITO);
       respuesta.setMensaje("SUMINISTRO " + numInscripcion
@@ -5333,9 +5224,10 @@ public class ControladorMedicion {
         int diaFacturacion = new Fecha(cronogramaFacturacion.getFechaFacturacion()).getAnio() * 365
             + new Fecha(cronogramaFacturacion.getFechaFacturacion()).getDiaAnio();
         int dia_actual = ahora.getAnio() * 365 + ahora.getDiaAnio();
+        
         if (dia_actual >= diaInicioTomaLecturas && dia_actual <= diaFacturacion) {
-          TbCicloMedicion tbCicloMedicion =
-              delegateMedicion.buscarTbCicloMedicion(anio, mes, idProvincia, idDistrito, idCiclo);
+          TbCicloMedicion tbCicloMedicion = delegateMedicion.buscarTbCicloMedicion(anio, mes, idProvincia, idDistrito, idCiclo);
+          
           if (tbCicloMedicion != null) {
             if (tbCicloMedicion.getFlagCierre()) {
               rpta.setId(TO_Respuesta.FRACASO);
@@ -5434,7 +5326,6 @@ public class ControladorMedicion {
       HttpServletResponse res) {
 
     String cad = "";
-
     int id_provincia = Util_Request.getInt(req, "idProvincia");
     int id_distrito = Util_Request.getInt(req, "idDistrito");
     int id_sector = Util_Request.getInt(req, "idSector");
@@ -5508,10 +5399,7 @@ public class ControladorMedicion {
       String idAreaResponsableT = Util_Request.getString(request, "idAreaResponsableT");
       Integer mes = Util_Request.getInt(request, "mes");
       Integer anio = Util_Request.getInt(request, "anio");
-      // String idTipoInspeccionEnviado = Util_Request.getString(request, "idTipoInspeccion");
-      // Parametro idTipoInspeccion =
-      // Parametro.getTipoInspeccionConsumoAtipico(idTipoInspeccionEnviado);
-
+      
       dataInformeConsumoAtipicoOficio = delegateMedicion.buscarDataConsumoAtipicoInspeccion(
           idTipoInformeT, idAreaResponsableT, numInscripcion, mes, anio);
       respuesta.setData(JSONSerializer.toJSON(dataInformeConsumoAtipicoOficio).toString());
@@ -5603,6 +5491,7 @@ public class ControladorMedicion {
   public @ResponseBody String guardarDecisionConsumoAtipico(ModelMap modelo,
       HttpServletRequest request) {
     TO_Respuesta rpta = new TO_Respuesta();
+    
     try {
       Long numInscripcion = Util_Request.getLong(request, "numInscripcion");
       String idTipoInformeT = Util_Request.getString(request, "idTipoInformeT");
@@ -5661,6 +5550,7 @@ public class ControladorMedicion {
       HttpServletRequest req, HttpServletResponse res) {
     String cad = "";
     long numInscripcion = Util_Request.getLong(req, "numInscripcion");
+    
     try {
       TbSuministro suministro = delegateCatastro.buscarSuministro(numInscripcion, true);
       if (suministro != null) {
@@ -5685,13 +5575,14 @@ public class ControladorMedicion {
   @RequestMapping(value = "buscarSuministroPresionContinuidad")
   public @ResponseBody String buscarSuministroPresionContinuidad(ModelMap modelo,
       HttpServletRequest request) {
-    // long numInscripcion = Util_Request.getLong(request, "numInscripcion");
+	
     Integer idProvincia = Util_Request.getInt(request, "idProvincia");
     Integer idDistrito = Util_Request.getInt(request, "idDistrito");
     Integer idZonaCmr = Util_Request.getInt(request, "idZonaCmr");
     List<DataSuministrosZonaCmr> dataSuministrosZonaCmr = null;
     TO_Respuesta rpta = new TO_Respuesta();
     JSONObject jsono = new JSONObject();
+    
     try {
       dataSuministrosZonaCmr =
           delegateMedicion.buscarDataSuministrosZonaCmr(idProvincia, idDistrito, idZonaCmr);
@@ -5703,13 +5594,13 @@ public class ControladorMedicion {
         rpta.setMensaje("DATA DE SUMINISTROS");
         rpta.setId(TO_Respuesta.EXITO);
       }
-
     } catch (ExceptionComercial ex) {
       rpta.setId(TO_Respuesta.ERROR_EXCEPCION);
       rpta.setMensaje(ex.getMessage());
     } catch (Exception ex) {
       verlog.warn("buscarSuministroPresionContinuidad.htm ------- " + ex.toString(), ex);
     }
+    
     return JSONSerializer.toJSON(rpta).toString();
   }
 
@@ -5952,7 +5843,6 @@ public class ControladorMedicion {
   }
 
   // METODOS PARA APP MOVIL
-
   // CARGAR ARCHIVO EXCEL CON FORMDATA
   @RequestMapping(value = "cargarArchivoExcelParaGenerarPadronSuministrosTomaLectura.htm")
   public @ResponseBody String cargarArchivoExcelParaGenerarPadronSuministrosTomaLectura(
@@ -5970,6 +5860,7 @@ public class ControladorMedicion {
       System.out.println("CCC");
       Sheet sheet = workbook.getSheetAt(0);
       System.out.println("sheet.getPhysicalNumberOfRows(): " + sheet.getPhysicalNumberOfRows());
+      
       for (int j = 1; j < sheet.getPhysicalNumberOfRows(); j++) {
         Row row = sheet.getRow(j);
         Long numInscripcion = 0L;
@@ -5981,22 +5872,15 @@ public class ControladorMedicion {
               numInscripcion = (long) (cell.getNumericCellValue());
               System.out.println("numInscripcion: " + numInscripcion);
               break;
-            // case 1: dniPersonaAsignada = cell.getStringCellValue();
-            // System.out.println("dniPersonaAsignada_pk1: " + dniPersonaAsignada); break;
-            // case 1: dniPersonaAsignada = String.valueOf(cell.getNumericCellValue());
-            // System.out.println("dniPersonaAsignada_pk2: " + dniPersonaAsignada); break;
             case 1:
               dniPersonaAsignada = getCellValueAsString(cell);
               System.out.println("dniPersonaAsignada_pk3: " + dniPersonaAsignada);
               break;
-            // case 1: dniPersonaAsignada = String.valueOf((long) cell.getNumericCellValue());
-            // System.out.println("dniPersonaAsignada_pk4: " + dniPersonaAsignada); break;
             default:
               throw new Exception("NÚMERO DE CELDA NO ESPERADA");
           }
         }
-        csvData.append(numInscripcion.toString()).append("|").append(dniPersonaAsignada)
-            .append(";");
+        csvData.append(numInscripcion.toString()).append("|").append(dniPersonaAsignada).append(";");
       }
 
       Object[] listaConCodigo = delegateMedicion
@@ -6068,13 +5952,12 @@ public class ControladorMedicion {
   }
 
   // =============== PADEON BASE Y PADRON DETALLE SUMINISTROS TOMA LECTURA ===============
-
   @RequestMapping(value = "registrarActualizarPadronSuministrosTomaLectura.htm")
   public @ResponseBody String registrarActualizarPadronSuministrosTomaLectura(
       HttpServletRequest request) {
     TO_Respuesta rpta = new TO_Respuesta();
+    
     try {
-      System.out.println("======= registrarActualizarPadronSuministrosTomaLecture");
       String registrarActualizar = Util_Request.getString(request, "registrarActualizar");
       Long idPadron = Util_Request.getLong(request, "idPadron");
       Integer idProvincia = Util_Request.getInt(request, "idProvincia");

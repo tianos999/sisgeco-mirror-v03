@@ -34,8 +34,6 @@ import jakarta.persistence.Transient;
         query = "SELECT t FROM TbProblema t WHERE t.idCorrTbProblemas = :idCorrTbProblemas"),
     @NamedQuery(name = "TbProblema.findByIdModalidadProblemaReclamoT",
         query = "SELECT t FROM TbProblema t WHERE t.idModalidadProblemaReclamoT = :idModalidadProblemaReclamoT"),
-    // @NamedQuery(name = "TbProblema.findByNumInscripcion", query = "SELECT t FROM TbProblema t
-    // WHERE t.numInscripcion = :numInscripcion"),
     @NamedQuery(name = "TbProblema.findByFecha",
         query = "SELECT t FROM TbProblema t WHERE t.fecha = :fecha"),
     @NamedQuery(name = "TbProblema.findByHora",
@@ -64,11 +62,8 @@ public class TbProblema implements Serializable {
   @Column(name = "id_corr_tb_problemas", nullable = false)
   @GeneratedValue(strategy = GenerationType.SEQUENCE, generator = "myGeneradorTbProblema")
   @SequenceGenerator(name = "myGeneradorTbProblema",
-      sequenceName = "tb_problema_id_corr_tb_problemas_seq", allocationSize = 1) // APUNTA A LA
-                                                                                 // SECUENCIA DE
-                                                                                 // RECLAMO, SE LE
-                                                                                 // DARA OTRA
-                                                                                 // SECUENCUA
+      sequenceName = "tb_problema_id_corr_tb_problemas_seq", allocationSize = 1)
+  // APUNTA A LA SECUENCIA DE RECLAMO, SE LE DARA OTRA SECUENCUA
   private Long idCorrTbProblemas;
   @Basic(optional = false)
   @Column(name = "id_modalidad_problema_reclamo_t")
@@ -208,8 +203,6 @@ public class TbProblema implements Serializable {
     this.tbOrdenTrabajoCollection = tbOrdenTrabajoCollection;
   }
 
-
-
   public Long getIdCorrTbProblemas() {
     return idCorrTbProblemas;
   }
@@ -225,11 +218,6 @@ public class TbProblema implements Serializable {
   public void setIdModalidadProblemaReclamoT(String idModalidadProblemaReclamoT) {
     this.idModalidadProblemaReclamoT = idModalidadProblemaReclamoT;
   }
-  /*
-   * public long getNumInscripcion() { return numInscripcion; }
-   * 
-   * public void setNumInscripcion(long numInscripcion) { this.numInscripcion = numInscripcion; }
-   */
 
   public TbSuministro getTbSuministro() {
     return tbSuministro;
