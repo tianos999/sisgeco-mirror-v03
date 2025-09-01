@@ -1872,8 +1872,6 @@ public class AdministrarPadronLecturasDAO implements AdministrarPadronLecturasDA
     Transaction tx = Ses.beginTransaction(s);
     int updateCount = mutationQuery.executeUpdate();
     tx.commit();
-    
-    String hhh = "";
   }
 
   @Override

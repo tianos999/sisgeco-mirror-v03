@@ -1566,10 +1566,16 @@ public class DelegateMAC {
       String idTipoAsuntoNotificacionRespuestaSunassT, Long numApelacion,
       String numDocumentoNotificacionRespuestaSunass, String idUsuarioRegistro,
       String nombreUsuarioRegistro, MultipartFile archivoDocumentoSunass) throws Exception {
-    gestionFacadeMACRemote.registrarNotificacionRespuestaSunass(numInscripcion,
-        idTipoAsuntoNotificacionRespuestaSunassT, numApelacion,
-        numDocumentoNotificacionRespuestaSunass, idUsuarioRegistro, nombreUsuarioRegistro,
-        archivoDocumentoSunass);
+	  
+    gestionFacadeMACRemote.registrarNotificacionRespuestaSunass(
+    	numInscripcion,
+        idTipoAsuntoNotificacionRespuestaSunassT, 
+        numApelacion,
+        numDocumentoNotificacionRespuestaSunass, 
+        idUsuarioRegistro, 
+        nombreUsuarioRegistro,
+        archivoDocumentoSunass
+    );
   }
 
   public TbInformeTecnicoOperacional buscarInformeOperacionalByNumReclamo(long numReclamo)

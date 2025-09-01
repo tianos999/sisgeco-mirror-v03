@@ -146,6 +146,7 @@ public class TbNotaCobranzaFacade extends AbstractFacade<TbNotaCobranza> impleme
         tbCuentaCorrienteDetalle.setTbNotaCobranza(cuentaCorrienteDetalle.getTbNotaCobranza());
         tbCuentaCorrienteDetalle.setIdCorrConceptoCuentaCorriente(cuentaCorrienteDetalle.getIdCorrConceptoCuentaCorriente());
         BigDecimal cargo = BigDecimal.ZERO, saldo = BigDecimal.ZERO, abono = BigDecimal.ZERO;
+        
         if (cuentaCorrienteDetalle.getIdCorrConceptoCuentaCorriente() == Parametro.IdConceptoCTACTE_NOTA_COBRANZA_POR_SALDO_PENDIENTE.getInt()) {
             cargo = cuentaCorrienteDetalle.getTbNotaCobranza().getTotalPendiente();
             saldo = corrienteDetalleActual.getMontoSaldo().add(cargo);
@@ -153,13 +154,14 @@ public class TbNotaCobranzaFacade extends AbstractFacade<TbNotaCobranza> impleme
             abono = cuentaCorrienteDetalle.getTbNotaCobranza().getTotalPendiente();
             saldo = corrienteDetalleActual.getMontoSaldo().subtract(abono);
         }
+        
         tbCuentaCorrienteDetalle.setMontoCargo(cargo);
         tbCuentaCorrienteDetalle.setMontoAbono(abono);
         tbCuentaCorrienteDetalle.setMontoSaldo(saldo);
         tbCuentaCorrienteDetalle.setIdCorrTicket(cuentaCorrienteDetalle.getIdCorrTicket());
         return tbCuentaCorrienteDetalle;
     }
-
+    
     @Override
     public TbRecaudacionDiaria getTbRecaudacionDiaria(Session s, RecaudacionDiaria recaudacionDiaria) {
         Long secuencia = Long.parseLong(s.createNativeQuery("SELECT nextval('se_corr_recaudacion_diaria')").uniqueResult().toString());
@@ -215,10 +217,10 @@ public class TbNotaCobranzaFacade extends AbstractFacade<TbNotaCobranza> impleme
     			AND o.ncobVerificacion = :ncobVerificacion""";
     	
         return (TbNotaCobranza)s.createQuery(hql, TbNotaCobranza.class)
-                .setParameter("ncobSerie", serie)
-                .setParameter("ncobCodigo", codigo)
-                .setParameter("ncobVerificacion", verificacion)
-                .uniqueResult();
+	        .setParameter("ncobSerie", serie)
+	        .setParameter("ncobCodigo", codigo)
+	        .setParameter("ncobVerificacion", verificacion)
+	        .uniqueResult();
     }
 
 	@Override

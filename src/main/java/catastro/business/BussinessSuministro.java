@@ -2134,6 +2134,7 @@ public class BussinessSuministro implements BussinessSuministroLocal {
       int id_lote, int id_subLote, TbSustentoCambio sustento) {
     List<ObjetoRptaCambioCodigoCatastralMasivo> rpta = new ArrayList();
     Session s = null;
+    
     try {
       s = Sesion.getSesionComercial();
       for (Long i : num_inscripcion) {
@@ -2168,14 +2169,14 @@ public class BussinessSuministro implements BussinessSuministroLocal {
       throws ExceptionUsuario, ExceptionAdministrarSuministro, Exception {
     TO_SuministroHeader suministroHeader = null;
     Session s = null;
+    
     try {
       s = Sesion.getSesionComercial();
-      TbSuministro tbSuministro =
-          this.administrarSuministroDAOLocal.buscarSuministroL(s, numInscripcion);
+      TbSuministro tbSuministro = this.administrarSuministroDAOLocal.buscarSuministroL(s, numInscripcion);
       verificarSuministro(tbSuministro);
       verificarSaldoCuentaCorrienteSuministro(s, tbSuministro);
-      servicioUsuario.verificarUsuarioProvDist(tbSuministro.getIdProvincia(),
-          tbSuministro.getIdDistrito());
+      servicioUsuario.verificarUsuarioProvDist(tbSuministro.getIdProvincia(), tbSuministro.getIdDistrito());
+      
       if (tbSuministro.getHabilitado()) {
         if (tbSuministro.getIdTipoSuministroT()
             .equals(Parametro.IdTipoSuministroT_MULTIFAMILIAR_AREA_COMUN.toString())) {
@@ -2234,25 +2235,33 @@ public class BussinessSuministro implements BussinessSuministroLocal {
   public TO_SuministroHeader buscarInfoSuministro(Long numInscripcion) throws RuntimeException {
     TO_SuministroHeader suministroHeader = null;
     Session s = null;
+    
     try {
       s = Sesion.getSesionComercial();
-      TbSuministro tbSuministro =
-          this.administrarSuministroDAOLocal.buscarSuministroL(s, numInscripcion);
+      
+      TbSuministro tbSuministro = this.administrarSuministroDAOLocal.buscarSuministroL(s, numInscripcion);
       verificarSuministro(tbSuministro);
-      servicioUsuario.verificarUsuarioProvDist(tbSuministro.getIdProvincia(),
-          tbSuministro.getIdDistrito());
+      
+      servicioUsuario.verificarUsuarioProvDist(tbSuministro.getIdProvincia(), tbSuministro.getIdDistrito());
       suministroHeader = Utiles_Convert_Entidad_TO.convierteSuministroHeaderATO(tbSuministro);
-      TbSuministroTitular titular =
-          administrarSuministroDAOLocal.buscarTbSuministroTitularDeSuministro(s, numInscripcion);
-      Parametro tipoDocumento =
-          Funciones.getTipoDocumento(titular.getTbCliente().getTbClientePK().getIdTipoDocumentoT());
+      TbSuministroTitular titular = administrarSuministroDAOLocal.buscarTbSuministroTitularDeSuministro(s, numInscripcion);
+      
+      Parametro tipoDocumento = Funciones.getTipoDocumento(titular.getTbCliente().getTbClientePK().getIdTipoDocumentoT());
       suministroHeader.setIdTipoDocumentoT(tipoDocumento.getVal());
       suministroHeader.setDescTipoDocumentoT(tipoDocumento.getDescripcion());
       suministroHeader.setNumeroDocumento(titular.getTbCliente().getTbClientePK().getIdCliente());
       suministroHeader.setDni_cliente(suministroHeader.getNumeroDocumento());
-      TbPredio tbPredio = administrarPredioDAOLocal.buscarPredio(s, tbSuministro.getIdProvincia(),
-          tbSuministro.getIdDistrito(), tbSuministro.getIdSector(), tbSuministro.getIdManzana(),
-          tbSuministro.getLote(), tbSuministro.getSublote());
+      
+      TbPredio tbPredio = administrarPredioDAOLocal.buscarPredio(
+		  s, 
+		  tbSuministro.getIdProvincia(),
+          tbSuministro.getIdDistrito(), 
+          tbSuministro.getIdSector(), 
+          tbSuministro.getIdManzana(),
+          tbSuministro.getLote(), 
+          tbSuministro.getSublote()
+      );
+      
       suministroHeader.setToDireccionPredio(getTO_DireccionFromTbPredio(tbPredio));
     } finally {
       Sesion.cerrarSession(s);
@@ -6775,82 +6784,123 @@ public class BussinessSuministro implements BussinessSuministroLocal {
 
   private TO_Direccion getTODireccionPredio(TbSuministro tbSuministro) {
     TO_Direccion direccion = new TO_Direccion();
-    TbPredioDireccion tbPredioDireccion = tbSuministro.getTbPredio().getTbPredioDireccion();
-    List<TbObjetoTipo> listaTipoZona = servicioListas.getListaTipoZonas();
-    List<TbObjetoTipo> listaTipoVia = servicioListas.getListaTipoVia();
-    TbObjetoTipo obtenerTbObjetoTipoZona = ServicioListas.obtenerTbObjetoTipo(listaTipoZona,
-        tbPredioDireccion.getTbZona().getIdTipoZonaT());
-    TbObjetoTipo obtenerTbObjetoTipoVia = ServicioListas.obtenerTbObjetoTipo(listaTipoVia,
-        tbPredioDireccion.getTbVia().getIdTipoViaT());
-
-    direccion.setIdProvincia(tbPredioDireccion.getIdProvincia());
-    direccion.setIdDistrito(tbPredioDireccion.getIdDistrito());
-    direccion.setNumZona(tbPredioDireccion.getTbZona().getNumZona());
-    direccion.setNumVia(tbPredioDireccion.getTbVia().getNumVia());
-    direccion.setLote(tbPredioDireccion.getLote());
-    direccion.setManzana(tbPredioDireccion.getManzana());
-    direccion.setNumero(tbPredioDireccion.getNumero());
-    direccion.setPiso(tbPredioDireccion.getPiso());
-    direccion.setReferencia(tbPredioDireccion.getReferencia());
-    direccion.setDescZona(tbPredioDireccion.getTbZona().getDescripcionZona());
-    direccion.setDescVia(tbPredioDireccion.getTbVia().getDescripcionVia());
-    direccion.setTipoZona(obtenerTbObjetoTipoZona.getAbreviatura());
-    // no ira el id del obj tipo, se debe mostrar la abrv en vista
     
-    direccion.setTipoVia(obtenerTbObjetoTipoVia.getAbreviatura());
-    // no ira el id del obj tipo, se debe mostrar la abrv en vista
+    try {
+    	TbPredio tbPredio = tbSuministro.getTbPredio();
+	    
+	    if (tbPredio == null) {
+	    	return direccion;
+	    }
+	    
+	    TbPredioDireccion tbPredioDireccion = tbPredio.getTbPredioDireccion();
+	    
+	    if (tbPredioDireccion == null) {
+	    	return direccion;
+	    }
+	    
+	    List<TbObjetoTipo> listaTipoZona = servicioListas.getListaTipoZonas();
+	    List<TbObjetoTipo> listaTipoVia = servicioListas.getListaTipoVia();
+	    
+	    TbObjetoTipo obtenerTbObjetoTipoZona = ServicioListas.obtenerTbObjetoTipo(listaTipoZona, tbPredioDireccion.getTbZona().getIdTipoZonaT());
+	    TbObjetoTipo obtenerTbObjetoTipoVia = ServicioListas.obtenerTbObjetoTipo(listaTipoVia, tbPredioDireccion.getTbVia().getIdTipoViaT());
+	    String abreviatura = null;
+	    
+	    if (obtenerTbObjetoTipoVia != null) {
+	    	abreviatura = obtenerTbObjetoTipoVia.getAbreviatura();
+	    }
+	
+	    direccion.setIdProvincia(tbPredioDireccion.getIdProvincia());
+	    direccion.setIdDistrito(tbPredioDireccion.getIdDistrito());
+	    direccion.setNumZona(tbPredioDireccion.getTbZona().getNumZona());
+	    direccion.setNumVia(tbPredioDireccion.getTbVia().getNumVia());
+	    direccion.setLote(tbPredioDireccion.getLote());
+	    direccion.setManzana(tbPredioDireccion.getManzana());
+	    direccion.setNumero(tbPredioDireccion.getNumero());
+	    direccion.setPiso(tbPredioDireccion.getPiso());
+	    direccion.setReferencia(tbPredioDireccion.getReferencia());
+	    direccion.setDescZona(tbPredioDireccion.getTbZona().getDescripcionZona());
+	    direccion.setDescVia(tbPredioDireccion.getTbVia().getDescripcionVia());
+	    direccion.setTipoZona(obtenerTbObjetoTipoZona.getAbreviatura());
+	    direccion.setTipoVia(abreviatura);
+	    direccion.setDepartamento(tbPredioDireccion.getNroDepartamento());
+	    direccion.setDescDistrito(tbPredioDireccion.getTbVia().getTbDistrito().getDescripcionDistrito());
+	    direccion.setDescProvincia(tbPredioDireccion.getTbVia().getTbDistrito().getTbProvincia().getDescripcionProvincia());
+	    direccion.setDireccionCompleta(tbSuministro.getTbPredio().getDireccionPredioConjunta());
+	    verlog.debug("direccion: " + direccion.toString());
+    } catch (Exception e) {
+        throw e;
+    }
     
-    direccion.setDepartamento(tbPredioDireccion.getNroDepartamento());
-    direccion
-        .setDescDistrito(tbPredioDireccion.getTbVia().getTbDistrito().getDescripcionDistrito());
-    direccion.setDescProvincia(
-        tbPredioDireccion.getTbVia().getTbDistrito().getTbProvincia().getDescripcionProvincia());
-    direccion.setDireccionCompleta(tbSuministro.getTbPredio().getDireccionPredioConjunta());
-    verlog.debug("direccion: " + direccion.toString());
     return direccion;
   }
 
   private TO_Direccion getTODireccionTitular(TbSuministroTitular tbSuministroTitular) {
 
     TO_Direccion direccionTitular = new TO_Direccion();
-
-    TbCliente tbCliente = tbSuministroTitular.getTbCliente();
-    TbClienteDireccion tbClienteDireccion = tbCliente.getTbClienteDireccion();
-
-    TbZona zona = listas.obtenerZona(tbClienteDireccion.getNumZona());
-    TbVia via = listas.obtenerVia(tbClienteDireccion.getNumVia());
-
-    TbProvincia provincia = listas.obtenerProvincia(tbClienteDireccion.getIdProvincia());
-    TbDistrito distrito = listas.obtenerDistrito(tbClienteDireccion.getIdProvincia(),
-        tbClienteDireccion.getIdDistrito());
-
-    List<TbObjetoTipo> listaTipoZona = servicioListas.getListaTipoZonas();
-    List<TbObjetoTipo> listaTipoVia = servicioListas.getListaTipoVia();
-    TbObjetoTipo obtenerTbObjetoTipoZona =
-        ServicioListas.obtenerTbObjetoTipo(listaTipoZona, zona.getIdTipoZonaT());
-    TbObjetoTipo obtenerTbObjetoTipoVia =
-        ServicioListas.obtenerTbObjetoTipo(listaTipoVia, via.getIdTipoViaT());
-
-    direccionTitular.setIdProvincia(tbClienteDireccion.getIdProvincia());
-    direccionTitular.setIdDistrito(tbClienteDireccion.getIdDistrito());
-    direccionTitular.setNumZona(zona.getNumZona());
-    direccionTitular.setNumVia(via.getNumVia());
-    direccionTitular.setLote(tbClienteDireccion.getLote());
-    direccionTitular.setManzana(tbClienteDireccion.getManzana());
-    direccionTitular.setNumero(tbClienteDireccion.getNroMunicipal());
-    direccionTitular.setReferencia(tbClienteDireccion.getReferencia());
-    direccionTitular.setDescZona(zona.getDescripcionZona());
-    direccionTitular.setDescVia(via.getDescripcionVia());
-    direccionTitular.setTipoZona(obtenerTbObjetoTipoZona.getAbreviatura());
-    // no ira el id del obj tipo, se debe mostrar la abrv en vista
     
-    direccionTitular.setTipoVia(obtenerTbObjetoTipoVia.getAbreviatura());
-    // no ira el id del obj tipo, se debe mostrar la abrv en vista
+    try {
+    	
+	    if (tbSuministroTitular == null) {
+	    	return direccionTitular;
+	    }
+    	
+	    TbCliente tbCliente = tbSuministroTitular.getTbCliente();
+	    
+	    if (tbCliente == null) {
+	    	return direccionTitular;
+	    }
+	    
+	    TbClienteDireccion tbClienteDireccion = tbCliente.getTbClienteDireccion();
+	    
+	    if (tbClienteDireccion == null) {
+	    	return direccionTitular;
+	    }
+	    
+	    TbProvincia provincia = listas.obtenerProvincia(tbClienteDireccion.getIdProvincia());
+	    
+	    if (provincia != null) {
+	    	direccionTitular.setDescProvincia(provincia.getDescripcionProvincia());
+	    }
+	    
+	    TbDistrito distrito = listas.obtenerDistrito(tbClienteDireccion.getIdProvincia(), tbClienteDireccion.getIdDistrito());
+	    
+	    if (distrito != null) {
+	    	direccionTitular.setDescDistrito(distrito.getDescripcionDistrito());
+	    }
+	
+	    TbZona zona = listas.obtenerZona(tbClienteDireccion.getNumZona());
+	    
+	    if (zona != null) {
+	    	List<TbObjetoTipo> listaTipoZona = servicioListas.getListaTipoZonas();
+	    	TbObjetoTipo obtenerTbObjetoTipoZona = ServicioListas.obtenerTbObjetoTipo(listaTipoZona, zona.getIdTipoZonaT());
+	    	direccionTitular.setTipoZona(obtenerTbObjetoTipoZona.getAbreviatura());
+	    	direccionTitular.setNumZona(zona.getNumZona());
+	    	direccionTitular.setDescZona(zona.getDescripcionZona());
+	    }
+	    
+	    TbVia via = listas.obtenerVia(tbClienteDireccion.getNumVia());
+	    
+	    if (via != null) {
+	    	List<TbObjetoTipo> listaTipoVia = servicioListas.getListaTipoVia();
+	    	TbObjetoTipo obtenerTbObjetoTipoVia = ServicioListas.obtenerTbObjetoTipo(listaTipoVia, via.getIdTipoViaT());
+	    	direccionTitular.setTipoVia(obtenerTbObjetoTipoVia.getAbreviatura());
+	    	direccionTitular.setNumVia(via.getNumVia());
+	    	direccionTitular.setDescVia(via.getDescripcionVia());
+	    }
+	
+	    direccionTitular.setIdProvincia(tbClienteDireccion.getIdProvincia());
+	    direccionTitular.setIdDistrito(tbClienteDireccion.getIdDistrito());
+	    direccionTitular.setLote(tbClienteDireccion.getLote());
+	    direccionTitular.setManzana(tbClienteDireccion.getManzana());
+	    direccionTitular.setNumero(tbClienteDireccion.getNroMunicipal());
+	    direccionTitular.setReferencia(tbClienteDireccion.getReferencia());
+	    direccionTitular.setDepartamento(tbClienteDireccion.getNroDepartamento());
+	    direccionTitular.setDireccionCompleta(tbClienteDireccion.getDireccion());
     
-    direccionTitular.setDepartamento(tbClienteDireccion.getNroDepartamento());
-    direccionTitular.setDescProvincia(provincia.getDescripcionProvincia());
-    direccionTitular.setDescDistrito(distrito.getDescripcionDistrito());
-    direccionTitular.setDireccionCompleta(tbClienteDireccion.getDireccion());
+    } catch (Exception e) {
+        throw e;
+    }
+    
     return direccionTitular;
   }
 
@@ -6861,15 +6911,20 @@ public class BussinessSuministro implements BussinessSuministroLocal {
 
     try {
       s = Sesion.getSesionComercial();
-      TbSuministro tbSuministro =
-          administrarSuministroDAOLocal.buscarSuministro_E(s, numInscripcion);
+      
+      TbSuministro tbSuministro = administrarSuministroDAOLocal.buscarSuministro_E(s, numInscripcion);
       verificarSuministro(tbSuministro);
-      servicioUsuario.verificarUsuarioProvDist(tbSuministro.getIdProvincia(),
-          tbSuministro.getIdDistrito());
+      servicioUsuario.verificarUsuarioProvDist(tbSuministro.getIdProvincia(), tbSuministro.getIdDistrito());
 
-      Collection<TbSuministroTitular> tbSuministroTitularCollection =
-          this.administrarSuministroDAOLocal.findSumiTitularByNumInscripcion(s, numInscripcion);
+      Collection<TbSuministroTitular> tbSuministroTitularCollection = this.administrarSuministroDAOLocal.findSumiTitularByNumInscripcion(s, numInscripcion);
+      
+      if (tbSuministroTitularCollection == null || tbSuministroTitularCollection.isEmpty()) {
+    	String msg = String.format("Buscando con el Nro Inscripcion: '%s', no se encontraron registros en tabla: 'TbSuministroTitular'", numInscripcion);
+	    throw new ExceptionAdministrarSuministro(msg);
+      }
+      
       TbSuministroTitular tbSuministroTitular = null;
+      
       for (TbSuministroTitular tbst : tbSuministroTitularCollection) {
         if (tbst.getHabilitado()) {
           if (Parametro.IdTipoResponsableT_PROPIETARIO.compare(tbst.getIdTipoResponsableT())) {
@@ -6881,22 +6936,26 @@ public class BussinessSuministro implements BussinessSuministroLocal {
 
       TO_Direccion direccionPredio = getTODireccionPredio(tbSuministro);
       TO_Direccion direccionTitular = getTODireccionTitular(tbSuministroTitular);
-      TbCliente tbCliente = tbSuministroTitular.getTbCliente();
-
-      TO_Cliente tO_Cliente = new TO_Cliente(tbCliente);
-
+      
+      if (tbSuministroTitular != null) {
+    	  TbCliente tbCliente = tbSuministroTitular.getTbCliente();
+    	  TO_Cliente tO_Cliente = new TO_Cliente(tbCliente);
+    	  tods.setTitular(tO_Cliente);
+      }
+      
       tods.setDireccionPredio(direccionPredio);
       tods.setDireccionTitular(direccionTitular);
-      tods.setTitular(tO_Cliente);
       tods.setNumInscripcion(numInscripcion);
+      
       if (tbSuministro.getTbClienteRucEstablecimiento() != null) {
-        tods.setDescripcionEstablecimientoCliente(
-            tbSuministro.getTbClienteRucEstablecimiento().getRazonSocial());
+        tods.setDescripcionEstablecimientoCliente(tbSuministro.getTbClienteRucEstablecimiento().getRazonSocial());
       }
+      
       tods.setIdMedidor(administrarSuministroDAOLocal.buscarMedidorAsignado(s, numInscripcion));
     } finally {
       Sesion.cerrarSession(s);
     }
+    
     return tods;
   }
 
@@ -6906,6 +6965,7 @@ public class BussinessSuministro implements BussinessSuministroLocal {
     TO_SuministroCorte toSuministroCorte = new TO_SuministroCorte();
     TbProgramaCorteDetalle tbProgramaCorteDetalle =
         tbProgramaCorteDetalleFacadeLocal.obtenerUltimoProgramaCorteSuministro(s, tbSuministro);
+    
     if (tbProgramaCorteDetalle != null && tbProgramaCorteDetalle.getMesesDeuda() > 0) {
       Date fechaEjecucion = tbProgramaCorteDetalle.getFechaEjecucion();
       CargosSuministro cargoCorte =
@@ -6914,8 +6974,7 @@ public class BussinessSuministro implements BussinessSuministroLocal {
                   tbProgramaCorteDetalle.getIdCorrCargosSuministro())
               : null;
       toSuministroCorte.setCorteEjecutado(fechaEjecucion != null);
-      toSuministroCorte.setFechaCorteEjecucion(
-          fechaEjecucion == null ? "---" : new Fecha(fechaEjecucion).getFecha());
+      toSuministroCorte.setFechaCorteEjecucion(fechaEjecucion == null ? "---" : new Fecha(fechaEjecucion).getFecha());
       toSuministroCorte.setNumInscripcion(tbSuministro.getNumInscripcion());
       toSuministroCorte.setProgramadoACorte(Boolean.TRUE);
       toSuministroCorte.setSolicitudReapertura(tbProgramaCorteDetalle.getFlagRegularizar());
@@ -6953,15 +7012,14 @@ public class BussinessSuministro implements BussinessSuministroLocal {
     Session s = null;
     try {
       s = Sesion.getSesionComercial();
-      listaDataUsuariosEmpresa =
-          s.createNamedQuery("DataUsuariosEmpresa.getDataUsuariosEmpresabyCodCatastral", DataUsuariosEmpresa.class)
-              .setParameter("idProvincia", idProvincia)
-              .setParameter("idDistrito", idDistrito)
-              .setParameter("idSector", idSector)
-              .setParameter("idManzana", idManzana)
-              .setParameter("lote", lote)
-              .setParameter("sublote", sublote)
-              .list();
+      listaDataUsuariosEmpresa = s.createNamedQuery("DataUsuariosEmpresa.getDataUsuariosEmpresabyCodCatastral", DataUsuariosEmpresa.class)
+          .setParameter("idProvincia", idProvincia)
+          .setParameter("idDistrito", idDistrito)
+          .setParameter("idSector", idSector)
+          .setParameter("idManzana", idManzana)
+          .setParameter("lote", lote)
+          .setParameter("sublote", sublote)
+          .list();
     } finally {
       Sesion.cerrarSession(s);
     }
@@ -7003,8 +7061,8 @@ public class BussinessSuministro implements BussinessSuministroLocal {
     try {
       s = Sesion.getSesionComercial();
       tbRecuperoDirecto = s.createNamedQuery("TbRecuperoDirecto.findByIdCorrRecuperoDirecto", TbRecuperoDirecto.class)
-              .setParameter("idCorrRecuperoDirecto", idCorrRecuperoDirecto)
-              .uniqueResult();
+          .setParameter("idCorrRecuperoDirecto", idCorrRecuperoDirecto)
+          .uniqueResult();
     } finally {
       Sesion.cerrarSession(s);
     }
@@ -7017,6 +7075,7 @@ public class BussinessSuministro implements BussinessSuministroLocal {
       throws Exception {
     Session s = null;
     Transaction tx = null;
+    
     try {
       s = Sesion.getSesionComercial();
       TbSuministro tbSuministro = administrarSuministroDAOLocal.buscarSuministro(s, numInscripcion);
@@ -8749,6 +8808,7 @@ public class BussinessSuministro implements BussinessSuministroLocal {
     TbFichaCatastral tbFichaCatastral = null;
     Fecha now;
     TbUsuario operador;
+    
     try {
       s = Sesion.getSesionComercial();
       now = new Fecha();

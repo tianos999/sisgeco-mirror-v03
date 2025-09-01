@@ -174,8 +174,7 @@ public class FacadeSolicitudes implements FacadeSolicitudesLocal {
 	@Override
 	public boolean verificarNumeroSuministroPasarProblemaAReclamo(Long numSuministro, Integer idProvincia,
 			Integer idDistrito) throws Exception {
-		return this.bussinessSolicitudesLocal.verificarNumeroSuministroPasarProblemaAReclamo(numSuministro, idProvincia,
-				idDistrito);
+		return this.bussinessSolicitudesLocal.verificarNumeroSuministroPasarProblemaAReclamo(numSuministro, idProvincia, idDistrito);
 	}
 
 	@Override

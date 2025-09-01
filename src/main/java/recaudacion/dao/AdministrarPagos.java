@@ -2281,9 +2281,7 @@ public class AdministrarPagos implements AdministrarPagosLocal {
 		TbCuentaCorrienteDetalle ccd = new TbCuentaCorrienteDetalle();
 		ccd.setFecha(now);
 		ccd.setHora(now);
-		ccd.setTbCuentaCorriente(
-				corrienteDetalle_actual.getTbCuentaCorriente() != null ? corrienteDetalle_actual.getTbCuentaCorriente()
-						: new TbCuentaCorriente(numInscripcion));
+		ccd.setTbCuentaCorriente(corrienteDetalle_actual.getTbCuentaCorriente() != null ? corrienteDetalle_actual.getTbCuentaCorriente() : new TbCuentaCorriente(numInscripcion));
 		ccd.setTbNotaCobranza(nota);
 		ccd.setIdCorrTicket(recaudacionDiaria.getIdCorrTicket());
 		
@@ -2346,8 +2344,10 @@ public class AdministrarPagos implements AdministrarPagosLocal {
 			.orElse(null);
 		
 		BigDecimal montoSaldoCtaCte = BigDecimal.ZERO;
+		
 		if (corrienteDetalle_actual != null)
 			montoSaldoCtaCte = corrienteDetalle_actual.getMontoSaldo();
+		
 		TbCuentaCorrienteDetalle ccd = new TbCuentaCorrienteDetalle();
 		ccd.setFecha(now);
 		ccd.setHora(now);
@@ -2356,6 +2356,7 @@ public class AdministrarPagos implements AdministrarPagosLocal {
 		ccd.setIdCorrConceptoCuentaCorriente(Parametro.IdConceptoCTACTE_PAGO_RECIBOS_PENSIONES.getInt());
 		ccd.setIdCorrTicket(recaudacionDiaria.getIdCorrTicket());
 		BigDecimal montoAbono = BigDecimal.ZERO;
+		
 		if (listTbReciboFacturacionCargos_Convenios == null || listTbReciboFacturacionCargos_Convenios.isEmpty())
 			montoAbono = tbReciboFacturacion.getTotalPendiente();
 		else {
@@ -2384,6 +2385,7 @@ public class AdministrarPagos implements AdministrarPagosLocal {
 				ccd_convenio.setMontoAbono(cargos_CuotaConvenio.getMontoCargado());
 				ccd_convenio.setMontoCargo(BigDecimal.ZERO);
 				ccd_convenio.setMontoSaldo(saldo);
+				
 				if (idConcepto.intValue() == Parametro.IdConcepto_CuotaConvenio.getInt()) {
 					idCorrConceptoCtaCte = Parametro.IdConceptoCTACTE_PAGO_CUOTAS_CONVENIO.getLong();
 				} else if (idConcepto.intValue() == Parametro.IdConcepto_FONAVI.getInt()) {
@@ -2393,6 +2395,7 @@ public class AdministrarPagos implements AdministrarPagosLocal {
 				} else {
 					idCorrConceptoCtaCte = -1L;
 				}
+				
 				ccd_convenio.setIdCorrConceptoCuentaCorriente(idCorrConceptoCtaCte);
 				ccd_convenio.setTbReciboFacturacion(tbReciboFacturacion);
 				ccd_convenio.setTbConvenio(new TbConvenio(cargos_CuotaConvenio.getIdCorrConvenios()));
@@ -2432,11 +2435,11 @@ public class AdministrarPagos implements AdministrarPagosLocal {
 		ccd.setFecha(now);
 		ccd.setHora(now);
 		ccd.setTbCuentaCorriente(new TbCuentaCorriente(numInscripcion));
-		// ccd.setTbReciboFacturacion(tbNotaCobranza);
 		ccd.setIdCorrConceptoCuentaCorriente(Parametro.IdConceptoCTACTE_PAGO_COLATERAL.getInt());
 		ccd.setTbReciboColateral(tbReciboColateral);
-		BigDecimal montoAbono = tbReciboColateral.getTotalPendiente();
 		ccd.setMontoCargo(BigDecimal.ZERO);
+		
+		BigDecimal montoAbono = tbReciboColateral.getTotalPendiente();
 		ccd.setMontoAbono(montoAbono);
 		ccd.setMontoSaldo(montoSaldoCtaCte.subtract(montoAbono));
 		ccd.setIdCorrTicket(recaudacionDiaria.getIdCorrTicket());

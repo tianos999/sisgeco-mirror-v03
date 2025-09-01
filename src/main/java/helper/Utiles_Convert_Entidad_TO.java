@@ -1217,14 +1217,26 @@ public class Utiles_Convert_Entidad_TO {
         int idDistrito = tbSuministro.getIdDistrito();
         TbDistrito tbDistrito = servicioListas.buscarDistrito(idProvincia, idDistrito);
         TbProvincia tbProvincia = tbDistrito.getTbProvincia();
-        String descTipoServicio = Parametro.getTipoServicio(tbSuministro.getIdTipoServicioT()).getDescripcion();
-        String descTipoSuministro = Parametro.getTipoSuministro(tbSuministro.getIdTipoSuministroT()).getDescripcion();
+        
+        String descTipoServicio = null;
+        String descTipoSuministro = null;
+        Parametro param01 = Parametro.getTipoServicio(tbSuministro.getIdTipoServicioT());
+        Parametro param02 = Parametro.getTipoSuministro(tbSuministro.getIdTipoSuministroT());
+        
+        if (param01 != null) {
+        	descTipoServicio = param01.getDescripcion();
+        }
+        
+        if (param02 != null) {
+        	descTipoSuministro = param02.getDescripcion();
+        }
 
         int idSector = tbSuministro.getIdSector();
         int idManzana = tbSuministro.getIdManzana();
         int lote = tbSuministro.getLote();
         int sublote = tbSuministro.getSublote();
         String generarCodigoCatastral = Funciones.generarCodigoCatastral(idProvincia, idDistrito, idSector, idManzana, lote, sublote);
+        Boolean bool01 = (tbSuministro.getTbConexionDesague() != null) ? Parametro.idTipoDesechoT_INDUSTRIAL.getVal().equals(tbSuministro.getTbConexionDesague().getIdTipoDesechoT()) : null;
 
         TO_SuministroHeader tsh = new TO_SuministroHeader();
         tsh.setNumInscripcion(tbSuministro.getNumInscripcion());
@@ -1241,16 +1253,25 @@ public class Utiles_Convert_Entidad_TO {
         tsh.setDescDistrito(tbDistrito.getDescripcionDistrito());
         tsh.setCodCatastral(generarCodigoCatastral);
         tsh.setFlagVentaAguaCredito(tbSuministro.getFlagVentaAguaCredito());
-        tsh.setFlagTipoDesechoIndustrial((tbSuministro.getTbConexionDesague() != null) ? Parametro.idTipoDesechoT_INDUSTRIAL.getVal().equals(tbSuministro.getTbConexionDesague().getIdTipoDesechoT()) : null);
+        tsh.setFlagTipoDesechoIndustrial(bool01);
         tsh.setIdCorrCategoria(tbSuministro.getIdCorrCategoria());
         tsh.setDescCategoria(tbSuministro.getDescCategoria());
+        
         if (tbSuministroTitular != null) {
             TbCliente tbCliente = tbSuministroTitular.getTbCliente();
             tsh.setIdTipoDocumentoT(tbCliente.getTbClientePK().getIdTipoDocumentoT());
             tsh.setDescTipoDocumentoT(Parametro.getTipoDocumento(tbCliente.getTbClientePK().getIdTipoDocumentoT()).getDescripcion());
             tsh.setNumeroDocumento(tbCliente.getTbClientePK().getIdCliente());
         }
+        
         if (cuentaCorrienteCabecera != null) {
+        	String str01 = cuentaCorrienteCabecera.getSituacionConeAgua() != null ? cuentaCorrienteCabecera.getSituacionConeAgua() : "NO PRESENTA";
+        	String str02 = cuentaCorrienteCabecera.getSituacionConeDesague() != null ? cuentaCorrienteCabecera.getSituacionConeDesague() : "NO PRESENTA";
+        	String str03 = cuentaCorrienteCabecera.getFechaConexionAgua() != null ? Fecha.cambiarFormatoInmediato(cuentaCorrienteCabecera.getFechaConexionAgua(), Fecha.DATE_FORMAT_DEFAULT) : null;
+			String str04 = cuentaCorrienteCabecera.getFechaConexionDesague() != null ? Fecha.cambiarFormatoInmediato(cuentaCorrienteCabecera.getFechaConexionDesague(), Fecha.DATE_FORMAT_DEFAULT) : null;
+			Long long05 = cuentaCorrienteCabecera.getFechaConexionAgua() != null ? Fecha.getDiff(Calendar.getInstance().getTime(), cuentaCorrienteCabecera.getFechaConexionAgua(), Fecha.CHAR_MONTH) : null;
+			Long long06 = cuentaCorrienteCabecera.getFechaConexionDesague() != null ? Fecha.getDiff(Calendar.getInstance().getTime(), cuentaCorrienteCabecera.getFechaConexionDesague(), Fecha.CHAR_MONTH) : null;
+        	
             tsh.setCiclo(cuentaCorrienteCabecera.getCiclo());
             tsh.setNumMedidor(cuentaCorrienteCabecera.getNum_medidor());
             tsh.setCadenaCategoriasAbreviatVigente(cuentaCorrienteCabecera.getCategorias());
@@ -1258,17 +1279,17 @@ public class Utiles_Convert_Entidad_TO {
             tsh.setIdEstadoPredioT(cuentaCorrienteCabecera.getIdEstadoPredioT());
             tsh.setDesEstadoPredioT(cuentaCorrienteCabecera.getEstadoPredio());
             tsh.setIdSituacionConeAguaT(cuentaCorrienteCabecera.getIdSituacionConeAguaT());
-            tsh.setSituacionConeAgua(cuentaCorrienteCabecera.getSituacionConeAgua() != null ? cuentaCorrienteCabecera.getSituacionConeAgua() : "NO PRESENTA");
+            tsh.setSituacionConeAgua(str01);
             tsh.setIdSituacionConeDesagueT(cuentaCorrienteCabecera.getIdSituacionConeDesagueT());
-            tsh.setSituacionConeDesague(cuentaCorrienteCabecera.getSituacionConeDesague() != null ? cuentaCorrienteCabecera.getSituacionConeDesague() : "NO PRESENTA");
-            tsh.setFechaConexionAgua(cuentaCorrienteCabecera.getFechaConexionAgua() != null ? Fecha.cambiarFormatoInmediato(cuentaCorrienteCabecera.getFechaConexionAgua(), Fecha.DATE_FORMAT_DEFAULT) : null);
-            tsh.setFechaConexionDesague(cuentaCorrienteCabecera.getFechaConexionDesague() != null ? Fecha.cambiarFormatoInmediato(cuentaCorrienteCabecera.getFechaConexionDesague(), Fecha.DATE_FORMAT_DEFAULT) : null);
-            tsh.setTiempoMesesConexionAgua(cuentaCorrienteCabecera.getFechaConexionAgua() != null ? Fecha.getDiff(Calendar.getInstance().getTime(), cuentaCorrienteCabecera.getFechaConexionAgua(), Fecha.CHAR_MONTH) : null);
-            tsh.setTiempoMesesConexionDesague(cuentaCorrienteCabecera.getFechaConexionDesague() != null ? Fecha.getDiff(Calendar.getInstance().getTime(), cuentaCorrienteCabecera.getFechaConexionDesague(), Fecha.CHAR_MONTH) : null);
-
+            tsh.setSituacionConeDesague(str02);
+            tsh.setFechaConexionAgua(str03);
+            tsh.setFechaConexionDesague(str04);
+            tsh.setTiempoMesesConexionAgua(long05);
+            tsh.setTiempoMesesConexionDesague(long06);
             tsh.setIdCorrCategoria(cuentaCorrienteCabecera.getIdCorrCategoria());
             tsh.setDescCategoria(cuentaCorrienteCabecera.getDescCategoria());
         }
+        
         if (montosSuministro != null) {
             tsh.setSaldo(montosSuministro.getTotal());
             tsh.setFlagTieneDeuda(montosSuministro.getTotal().compareTo(BigDecimal.ZERO) > 0);

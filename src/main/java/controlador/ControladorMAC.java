@@ -3897,6 +3897,7 @@ public class ControladorMAC {
 	@RequestMapping(value = "anularSolicitudServicio.htm")
 	public @ResponseBody String anularSolicitudServicio(ModelMap modelo, HttpServletRequest request) {
 		TO_Respuesta respuesta = new TO_Respuesta();
+		
 		try {
 			long numSolicitud = Util_Request.getLong(request, "numSolicitud");
 			String motivo = Util_Request.getStringUpper(request, "motivo");
@@ -3913,12 +3914,14 @@ public class ControladorMAC {
 			respuesta.setMensaje(ex.toString());
 			verlog.warn(ex.toString(), ex);
 		}
+		
 		return JSONSerializer.toJSON(respuesta).toString();
 	}
 
 	@RequestMapping(value = "buscarSolicitudServicioAnular.htm")
 	public @ResponseBody String buscarSolicitudServicio(ModelMap modelo, HttpServletRequest request) {
 		TO_Respuesta respuesta = new TO_Respuesta();
+		
 		try {
 			long numSolicitud = Util_Request.getLong(request, "numSolicitud");
 			TO_SolicitudServicioMin tossm = delegateMAC.buscarSolicitudServicioAnular(numSolicitud);
@@ -3934,6 +3937,7 @@ public class ControladorMAC {
 			respuesta.setMensaje(ex.toString());
 			verlog.warn(ex.toString(), ex);
 		}
+		
 		return JSONSerializer.toJSON(respuesta).toString();
 	}
 
@@ -3951,10 +3955,13 @@ public class ControladorMAC {
 			if ($fechaFin != null) {
 				fechaFin = Fecha.getDate($fechaFin);
 			}
+			
 			if ($fechaInicio != null) {
 				fechaInicio = Fecha.getDate($fechaInicio);
 			}
+			
 			List<Solicitud> listaSolicitudes = delegateMAC.buscarSolicitudes(idTipoDoc, doc, fechaInicio, fechaFin);
+			
 			if (!listaSolicitudes.isEmpty()) {
 				respuesta.setId(TO_Respuesta.EXITO);
 				respuesta.setMensaje("SE HA ENCONTRADO " + listaSolicitudes.size() + " SOLICITUD(ES)");
@@ -3979,6 +3986,7 @@ public class ControladorMAC {
 	@RequestMapping(value = "verificarDisponibilidadConvenio.htm")
 	public @ResponseBody String evaluarConvenio(ModelMap modelo, HttpServletRequest request) {
 		TO_Respuesta respuesta = new TO_Respuesta();
+		
 		try {
 			long numInscripcion = Util_Request.getLong(request, "numInscripcion");
 			int idTipoConvenio = Parametro.IdTipoConvenio_POR_DEUDA.getInt();
@@ -3991,18 +3999,19 @@ public class ControladorMAC {
 			respuesta.setId(TO_Respuesta.FRACASO);
 			respuesta.setMensaje(ec.toString());
 			verlog.warn("verificarDisponibilidadConvenio.htm --------- " + ec.getMessage(), ec);
-
 		} catch (Exception ex) {
 			respuesta.setId(TO_Respuesta.ERROR_EXCEPCION);
 			respuesta.setMensaje(ex.toString());
 			verlog.warn(ex.toString(), ex);
 		}
+		
 		return JSONSerializer.toJSON(respuesta).toString();
 	}
 
 	@RequestMapping(value = "obtenerListaCategorias.htm")
 	public @ResponseBody String obtenerListaCategorias(ModelMap modelo, HttpServletRequest request) {
 		TO_Respuesta respuesta = new TO_Respuesta();
+		
 		try {
 			long numInscripcion = Util_Request.getLong(request, "numInscripcion");
 			int idTipoConvenio = Parametro.IdTipoConvenio_POR_DEUDA.getInt();
@@ -4158,6 +4167,7 @@ public class ControladorMAC {
 				listCategorias = Utiles_Convert_Entidad_TO.convierteCategoriaATO(listaCategorias);
 				obj_princ.put("listaCategorias", JSONSerializer.toJSON(listCategorias).toString());
 				lista = delegateMAC.buscarRecibos_x_Suministro(num_inscripcion, fecha1, fecha2);
+				
 				for (mac_TableBeanBinding_Recibos_x_Suministro o : lista) {
 					JSONObject jo = new JSONObject();
 					jo.put("id_corr_recfac", o.getId_corr_recfac());
@@ -4175,6 +4185,7 @@ public class ControladorMAC {
 					jo.put("lectura_actual", o.getLecturaActual());
 					data.add(jo);
 				}
+				
 				obj_princ.put("data", JSONSerializer.toJSON(data).toString());
 				rpta.setData(JSONSerializer.toJSON(obj_princ).toString());
 				rpta.setMensaje("SUMINISTRO ENCONTRADO");
@@ -4191,12 +4202,14 @@ public class ControladorMAC {
 			rpta.setMensaje("EXCEPTION:" + e.toString());
 			verlog.warn(e.toString(), e);
 		}
+		
 		return JSONSerializer.toJSON(rpta).toString();
 	}
 
 	@RequestMapping(value = "cargarDetalleRecibos_x_Suministros.htm")
 	public @ResponseBody String cargarDetalleRecibos_x_Suministros(ModelMap modelo, HttpServletRequest request) {
 		TO_Respuesta rpta = new TO_Respuesta();
+		
 		try {
 			Long id_corr_recfac = Util_Request.getLong(request, "id_corr_recfac");
 			JSONArray data = new JSONArray();
@@ -4213,6 +4226,7 @@ public class ControladorMAC {
 			objCabecera.put("fechaEmision", new Fecha(reciboFacturacion.getFechaEmision()).getFecha());
 			objCabecera.put("fechaVencimiento", new Fecha(reciboFacturacion.getFechaVencimiento()).getFecha());
 			Parametro param = Parametro.getTipoOrigenConsumo(reciboFacturacion.getIdOrigenConsumoT());
+			
 			if (param == null) {
 				objCabecera.put("origenConsumo", "");
 			} else {

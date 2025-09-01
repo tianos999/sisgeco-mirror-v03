@@ -2412,6 +2412,7 @@ public class ControladorCatastro {
 			verlog.warn(" descargarReciboFacturacion.htm  ----", e.getStackTrace());
 			throw e;
 		}
+		
 		return "#";
 	}
 
@@ -2460,8 +2461,7 @@ public class ControladorCatastro {
 				idAreaSig = "";
 			}
 
-			List<ca_TableBeanBinding_SolicitudesPendientes> listaPendienteses = delegateMAC
-					.alertarSolicitudesPendientes(n, idAreaSig, idProvincia, idDistrito, fechaInicial, fechaFinal);
+			List<ca_TableBeanBinding_SolicitudesPendientes> listaPendienteses = delegateMAC.alertarSolicitudesPendientes(n, idAreaSig, idProvincia, idDistrito, fechaInicial, fechaFinal);
 
 			if (listaPendienteses != null) {
 				respuesta.setId(TO_Respuesta.EXITO);
@@ -5919,15 +5919,14 @@ public class ControladorCatastro {
 		try {
 			Long numInscripcion = Util_Request.getLong(request, "numInscripcion");
 			Boolean independizacion = Util_Request.getBoolean(request, "independizacion");
-			DataSuministroFactibilidad tosfs = delegateCatastro.buscarServiciosSuministro(numInscripcion,
-					independizacion);
+			DataSuministroFactibilidad tosfs = delegateCatastro.buscarServiciosSuministro(numInscripcion, independizacion);
+			
 			if (tosfs.getFaltante() != null) {
 				respuesta.setMensaje("EL SUMINISTRO " + numInscripcion + " PUEDE SOLICITAR CONEXIÓN DE "
 						+ tosfs.getFaltante().getDescripcion());
 				respuesta.setId(TO_Respuesta.EXITO);
 			} else {
-				respuesta
-						.setMensaje("EL SUMINISTRO " + numInscripcion + " YA TIENE EL SERVICIO DE AGUA Y DESAG&Uuml;E");
+				respuesta.setMensaje("EL SUMINISTRO " + numInscripcion + " YA TIENE EL SERVICIO DE AGUA Y DESAG&Uuml;E");
 				respuesta.setId(TO_Respuesta.FRACASO);
 			}
 			JsonConfig x = new JsonConfig();
@@ -7433,6 +7432,7 @@ public class ControladorCatastro {
 	@RequestMapping(value = "generarReporteNotificacionRecuperoUsuario.htm")
 	public @ResponseBody String generarReporteNotificacionRecuperoUsuario(ModelMap modelo, HttpServletRequest req,
 			HttpServletResponse res) {
+		
 		try {
 			Long idCorrRecuperoDirecto = Util_Request.getLong(req, "idCorrRecuperoDirecto");
 			Boolean duplicado = (req.getParameter("duplicado") == null) ? false
@@ -7452,6 +7452,7 @@ public class ControladorCatastro {
 		} catch (Exception ex) {
 			verlog.warn(ex.toString(), ex);
 		}
+		
 		return "#";
 	}
 
@@ -7464,6 +7465,7 @@ public class ControladorCatastro {
 	public @ResponseBody String buscarDocumentoParaRegistrarSuministro(HttpServletRequest request) {
 		TO_Respuesta respuesta = new TO_Respuesta();
 		JSONObject jsono = new JSONObject();
+		
 		try {
 			long numDocumentoReclamo = Util_Request.getLong(request, "numDocumentoReclamo");
 			int tipoDocumentoReclamo = Util_Request.getInt(request, "tipoDocumentoReclamo");
@@ -7486,6 +7488,7 @@ public class ControladorCatastro {
 				descripcionDocumento = "SOLICITUD DE APLICACION";
 				break;
 			}
+			
 			JsonConfig x = new JsonConfig();
 			x.registerDefaultValueProcessor(Boolean.class, new DefaultDefaultValueProcessor() {
 				@Override
@@ -7493,8 +7496,8 @@ public class ControladorCatastro {
 					return null;
 				}
 			});
-			// Para flagPredioFactibleDeuda que viene con valor null y siga con null al
-			// pasar a json
+			
+			// Para flagPredioFactibleDeuda que viene con valor null y siga con null al pasar a json
 			respuesta.setData(JSONSerializer.toJSON(datosReclamoRegistroSuministro, x).toString());
 			respuesta.setId(TO_Respuesta.EXITO);
 			respuesta.setMensaje("SE ENCONTRÓ " + descripcionDocumento + " Nro " + numDocumentoReclamo);
@@ -7516,6 +7519,7 @@ public class ControladorCatastro {
 	public @ResponseBody String registrarSuministroReclamo(HttpServletRequest request) {
 		TO_Respuesta respuesta = new TO_Respuesta();
 		JSONObject jsono = new JSONObject();
+		
 		try {
 			long numInscripcion = Util_Request.getLong(request, "numInscripcion");
 			long numDocumentoReclamo = Util_Request.getLong(request, "numDocumentoReclamo");
@@ -7642,6 +7646,7 @@ public class ControladorCatastro {
 	@RequestMapping(value = "guardarClienteRucEstablecimiento.htm")
 	public @ResponseBody String guardarClienteRucEstablecimiento(ModelMap modelo, HttpServletRequest request) {
 		TO_Respuesta rpta = new TO_Respuesta();
+		
 		try {
 			Long idCorrClienteRucEstablecimiento = Util_Request.getLong(request, "idCorrClienteRucEstablecimiento");
 			Long numInscripcion = Util_Request.getLong(request, "numInscripcion");
@@ -7660,6 +7665,7 @@ public class ControladorCatastro {
 			rpta.setMensaje(e.toString());
 			verlog.warn("guardarClienteRucEstablecimiento.htm --------", e);
 		}
+		
 		return JSONSerializer.toJSON(rpta).toString();
 	}
 
@@ -7667,6 +7673,7 @@ public class ControladorCatastro {
 	public @ResponseBody String buscarFichasCatastralesSuministro(
 			@RequestParam(required = false, defaultValue = "") Long numInscripcion) {
 		TO_Respuesta rpta = new TO_Respuesta();
+		
 		try {
 			TO_SuministroFichaCatastral tsfc = delegateCatastro.buscarFichasCatastralesSuministro(numInscripcion);
 			rpta.setId(TO_Respuesta.EXITO);
@@ -7679,6 +7686,7 @@ public class ControladorCatastro {
 			rpta.setId(TO_Respuesta.ERROR_EXCEPCION);
 			rpta.setMensaje(ex.getMessage());
 		}
+		
 		return JSONSerializer.toJSON(rpta).toString();
 	}
 
@@ -7687,6 +7695,7 @@ public class ControladorCatastro {
 			@RequestParam(required = false, defaultValue = "") String toFichaCatastral) {
 		TO_Respuesta rpta = new TO_Respuesta();
 		JSONObject jsono;
+		
 		try {
 			TO_FichaCatastral toFicha;
 			jsono = JSONObject.fromObject(toFichaCatastral);
@@ -7724,6 +7733,7 @@ public class ControladorCatastro {
 	@RequestMapping(value = "imprimirFichaCatastral.htm")
 	public @ResponseBody String imprimirFichaCatastral(@RequestParam(required = false) Long idCorrFicha,
 			HttpServletRequest req, HttpServletResponse res) {
+		
 		try {
 			if (idCorrFicha != null) {
 				Map parametros = new HashMap();
@@ -7735,12 +7745,14 @@ public class ControladorCatastro {
 		} catch (Exception ex) {
 			verlog.error("Error imprimirFichaCatastral", ex);
 		}
+		
 		return "#";
 	}
 
 	@RequestMapping(value = "buscarSuministro.htm")
 	public @ResponseBody String buscarSuministro(ModelMap modelo, HttpServletRequest request) {
 		TO_Respuesta rpta = new TO_Respuesta();
+		
 		try {
 			Long numInscripcion = Util_Request.getLong(request, "numSuministro");
 			TbSuministro suministro = delegateCatastro.consultarSuministro(numInscripcion);
@@ -7784,12 +7796,14 @@ public class ControladorCatastro {
 			rpta.setMensaje("EXCEPTION: " + e.toString());
 			verlog.warn("buscarSuministro.htm --------", e);
 		}
+		
 		return JSONSerializer.toJSON(rpta).toString();
 	}
 
 	@RequestMapping(value = "guardarDireccionReparto.htm")
 	public @ResponseBody String guardarDireccionReparto(ModelMap modelo, HttpServletRequest request) {
 		TO_Respuesta rpta = new TO_Respuesta();
+		
 		try {
 			Long numInscripcion = Util_Request.getLong(request, "numInscripcion");
 			String direccionReparto = Util_Request.getString(request, "direccionReparto");
@@ -7806,12 +7820,14 @@ public class ControladorCatastro {
 			rpta.setMensaje(e.toString());
 			verlog.warn("guardarDireccionReparto.htm --------", e);
 		}
+		
 		return JSONSerializer.toJSON(rpta).toString();
 	}
 
 	@RequestMapping(value = "actualizarConexionesAgua.htm")
 	public @ResponseBody String actualizarConexionesAgua(ModelMap modelo, HttpServletRequest request) {
 		TO_Respuesta rpta = new TO_Respuesta();
+		
 		try {
 			List<ConexionesAgua> lista = delegateCatastro.buscarConexionesAgua();
 			JSONObject obj = new JSONObject();
@@ -7826,6 +7842,7 @@ public class ControladorCatastro {
 			rpta.setMensaje(e.toString());
 			verlog.warn("actualizarConexionesAgua.htm --------", e);
 		}
+		
 		return JSONSerializer.toJSON(rpta).toString();
 	}
 
@@ -7834,6 +7851,7 @@ public class ControladorCatastro {
 			@RequestParam(required = false, defaultValue = "") Long idCorrFichaCatastral,
 			@RequestParam(required = false, defaultValue = "") String motivoAnulacion) {
 		TO_Respuesta rpta = new TO_Respuesta();
+		
 		try {
 			delegateCatastro.anularFichaCatastral(idCorrFichaCatastral, motivoAnulacion);
 			rpta.setId(TO_Respuesta.EXITO);
@@ -7908,6 +7926,7 @@ public class ControladorCatastro {
 			verlog.warn("registrarConsumo.htm", ex);
 			verlog.warn("registrarConsumo.htm", ((SQLException) ex).getNextException());
 		}
+		
 		return JSONSerializer.toJSON(respuesta).toString();
 	}
 
@@ -7915,6 +7934,7 @@ public class ControladorCatastro {
 	public @ResponseBody String buscarTitularSuministro(ModelMap modelo, HttpServletRequest request) throws Exception {
 		String codigoSumi = request.getParameter("numInscri").toString().trim();
 		TO_Respuesta respuesta = new TO_Respuesta();
+		
 		if (codigoSumi.length() > 0) {
 			try {
 				TO_AdministrarSuministro to_AdministrarSuministro = delegateCatastro
@@ -7935,6 +7955,7 @@ public class ControladorCatastro {
 				respuesta.setId(TO_Respuesta.ERROR_EXCEPCION);
 			}
 		}
+		
 		return JSONSerializer.toJSON(respuesta).toString();
 	}
 
@@ -7945,7 +7966,6 @@ public class ControladorCatastro {
 		TbSuministroTitular tbSuministroUsuarioNuevo;
 
 		try {
-
 			Long numInscripcion = Util_Request.getLong(request, "numInscri");
 			Integer num_SuminUsuario = Util_Request.getInt(request, "numSumiUsu");
 			String idTipoResponsable = Util_Request.getString(request, "idTipoResponsable");
@@ -8005,6 +8025,7 @@ public class ControladorCatastro {
 			respuesta.setMensaje("EXCEPCION: " + ex.toString());
 			respuesta.setId(TO_Respuesta.ERROR_EXCEPCION);
 		}
+		
 		return JSONSerializer.toJSON(respuesta).toString();
 	}
 
@@ -8020,6 +8041,7 @@ public class ControladorCatastro {
 			String msje = null;
 			TbSuministroSubsidiado tbSuministroSubsidiado = new TbSuministroSubsidiado();
 			TO_SuministroSubsidiado toSuministroSubsidiado = null;
+			
 			if (suministro != null) {
 				tbSuministroSubsidiado = delegateCatastro.verificarSuministroSubsidiado(numInscripcion);
 				toSuministroSubsidiado = new TO_SuministroSubsidiado();
@@ -8092,6 +8114,7 @@ public class ControladorCatastro {
 	public @ResponseBody String anularSuministroSubsidiado(ModelMap modelo, HttpServletRequest request)
 			throws Exception {
 		TO_Respuesta respuesta = new TO_Respuesta();
+		
 		try {
 			Long idCorrSuministroSubsidiado = Util_Request.getLong(request, "numSuministroSubsidiado");
 			String observacion = Util_Request.getString(request, "observacion");
@@ -8130,8 +8153,8 @@ public class ControladorCatastro {
 		int idDistrito = Util_Request.getInt(request, "idDistrito");
 		int idCiclo = Util_Request.getInt(request, "idCiclo");
 		JSONArray jsona = new JSONArray();
-		List<BeanSectoresComerciales> tbds = delegateCatastro.buscarSectoresComerciales(idProvincia, idDistrito,
-				idCiclo);
+		List<BeanSectoresComerciales> tbds = delegateCatastro.buscarSectoresComerciales(idProvincia, idDistrito, idCiclo);
+		
 		if (tbds != null && !tbds.isEmpty()) {
 			for (BeanSectoresComerciales tbd : tbds) {
 				JSONObject jsono2 = new JSONObject();
@@ -8140,6 +8163,7 @@ public class ControladorCatastro {
 				jsona.add(jsono2);
 			}
 		}
+		
 		return JSONSerializer.toJSON(jsona).toString();
 	}
 
@@ -8147,6 +8171,7 @@ public class ControladorCatastro {
 	public @ResponseBody String guardarClienteEmpadronado(HttpServletRequest request) {
 		boolean estCliente;
 		TO_Respuesta respuesta = new TO_Respuesta();
+		
 		try {
 			Long numInscripion = Util_Request.getLong(request, "numInscripion");
 			String idTipoActividadNoDomesticaT = Util_Request.getString(request, "idTipoActividadNoDomesticaT");

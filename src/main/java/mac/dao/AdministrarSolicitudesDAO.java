@@ -236,6 +236,7 @@ public class AdministrarSolicitudesDAO implements AdministrarSolicitudesDAOLocal
   public List<ca_TableBeanBinding_SolicitudesPendientes> alertarSolicitudesPendientes(Session s,
       Long numSolicitud, String idAreaSig, int idProvincia, int idDistrito, String fechaInicial,
       String fechaFinal) throws RuntimeException {
+	  
     List<ca_TableBeanBinding_SolicitudesPendientes> lista = null;
     
     try {
@@ -2784,14 +2785,13 @@ public class AdministrarSolicitudesDAO implements AdministrarSolicitudesDAOLocal
   public TbClienteOficinaVirtual buscarTbClienteOficinaVirtual(Session s,
       Long idCorrClienteOficinaVirtual) {
     TbClienteOficinaVirtual tbClienteOficinaVirtual = null;
+    
     try {
-
       CriteriaBuilder cb = s.getCriteriaBuilder();
       CriteriaQuery<TbClienteOficinaVirtual> cq = cb.createQuery(TbClienteOficinaVirtual.class);
       Root<TbClienteOficinaVirtual> root = cq.from(TbClienteOficinaVirtual.class);
 
-      cq.select(root)
-          .where(cb.equal(root.get("idCorrClienteOficinaVirtual"), idCorrClienteOficinaVirtual));
+      cq.select(root).where(cb.equal(root.get("idCorrClienteOficinaVirtual"), idCorrClienteOficinaVirtual));
 
       tbClienteOficinaVirtual = s.createQuery(cq).uniqueResultOptional().orElse(null);
 

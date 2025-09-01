@@ -942,12 +942,7 @@ public class AdministrarSuministroDAO implements AdministrarSuministroDAOLocal {
   @Override
   public List<TbSuministroTitular> findSumiTitularByNumInscripcion(Session s, Long numInscripcion)
       throws RuntimeException {
-    List<TbSuministroTitular> lista = null;
-
-    lista = this.tbSuministroUsuarioFacadeLocal.findSumiTitularByNumInscripcion(s, numInscripcion);
-
-    return lista;
-
+	  return this.tbSuministroUsuarioFacadeLocal.findSumiTitularByNumInscripcion(s, numInscripcion);
   }
 
   @Override
@@ -967,7 +962,6 @@ public class AdministrarSuministroDAO implements AdministrarSuministroDAOLocal {
       TbSuministro tbSuministro,
       List<TO_TableBeanBinding_Cliente_UnidadUso> listaTOClienteUnidadUso,
       boolean noChangeProrrateo, boolean noChangeCliente) throws Exception {
-
   }
 
   @Override
