@@ -958,15 +958,23 @@ public class BussinessSeguridad implements BussinessSeguridadLocal {
 
 	@Override
 	public void guardarNotificacionSisgeco(TbNotificacionSisgeco tbNotificacionSisgeco) throws Exception {
-		Session s = null;
-		try {
-			s = Sesion.getSesionComercial();
-			s.merge(tbNotificacionSisgeco);
-			s.flush();
-		} finally {
-			Sesion.cerrarSession(s);
-		}
+	    Session s = null;
+	    Transaction tx = null;
+	    try {
+	        s = Sesion.getSesionComercial();
+	        tx = s.beginTransaction();
+	        s.merge(tbNotificacionSisgeco);
+	        s.flush();
+	        tx.commit(); 
+	    } catch(Exception ex) {
+	        if (tx != null) tx.rollback(); 
+	        ex.printStackTrace();
+	        throw ex;
+	    } finally {
+	        Sesion.cerrarSession(s);
+	    }
 	}
+
 
 	@Override
 	public List<TbNotificacionSisgeco> obtenerListaNotificacionesSisgeco() throws Exception {

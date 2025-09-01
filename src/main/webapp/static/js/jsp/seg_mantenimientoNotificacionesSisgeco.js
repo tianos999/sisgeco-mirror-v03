@@ -7,7 +7,8 @@ function inicializar_mantenimientoNotificacionesSisgeco_Seg() {
 }
 
 function CargarAdministrarNotificacion_Seg(idNotificacionSisgeco, titulo, descripcion, fechaInicio, fechaFin, sistemas, observacion) {
-    cargaDinamicoComercial($("#idFlujoMantenimientoNotificacionesSisgeco_Seg").val(), 'accionAdministrarNotificacionSisgeco', '#divMantTablaMantenimientoNotificacionesSisgeco_Seg', {
+    
+	cargaDinamicoComercial($("#idFlujoMantenimientoNotificacionesSisgeco_Seg").val(), 'accionAdministrarNotificacionSisgeco', '#divMantTablaMantenimientoNotificacionesSisgeco_Seg', {
         idNotificacionSisgeco: idNotificacionSisgeco, titulo: titulo, descripcion: descripcion, fechaInicio: fechaInicio, fechaFin: fechaFin, sistemas: sistemas, observacion: observacion
     });
 }
