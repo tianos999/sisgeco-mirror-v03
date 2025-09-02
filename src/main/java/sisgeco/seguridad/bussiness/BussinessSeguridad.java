@@ -934,7 +934,12 @@ public class BussinessSeguridad implements BussinessSeguridadLocal {
 		Session s = null;
 		try {
 			s = Sesion.getSesionComercial();
-			lista = s.createNamedQuery("TbNotificacionSisgeco.findDistinctAll", TbNotificacionSisgeco.class).getResultList();
+			//lista = s.createNamedQuery("TbNotificacionSisgeco.findDistinctAll", TbNotificacionSisgeco.class).getResultList();
+			lista = s.createNamedQuery(
+				    "TbNotificacionSisgeco.findByFechaFinMayorActual", TbNotificacionSisgeco.class)
+				.setParameter("fechaActual", new Date()).getResultList();
+
+			
 		}catch(Exception e) {
 			
 			throw e;

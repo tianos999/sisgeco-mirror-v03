@@ -25,6 +25,8 @@ import jakarta.xml.bind.annotation.XmlRootElement;
 @Table(name = "tb_notificacion_sisgeco")
 @XmlRootElement
 @NamedQueries({
+	@NamedQuery(name = "TbNotificacionSisgeco.findByFechaFinMayorActual",
+		    query = "SELECT t FROM TbNotificacionSisgeco t WHERE t.fechaFin > :fechaActual"),
     @NamedQuery(name = "TbNotificacionSisgeco.findAll",
         query = "SELECT t FROM TbNotificacionSisgeco t"),
     @NamedQuery(name="TbNotificacionSisgeco.findDistinctAll", query="select distinct n from TbNotificacionSisgeco n"),
