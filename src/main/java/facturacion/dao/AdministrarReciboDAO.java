@@ -954,20 +954,18 @@ public class AdministrarReciboDAO implements AdministrarReciboDAOLocal {
     try {
       
       String sql = """
-        { call sp_fa_generar_temporal_importes_a_facturar(
-        :id_provincia,:id_distrito,:id_ciclo,
-        :anio,:mes,:param01,:param02,:param03) }""";
+        { call sp_fa_generar_temporal_importes_a_facturar(?, ?, ?, ?, ?, ?, ?, ?) }""";
       
       cn = ds.getConnection();
       cs = cn.prepareCall(sql);
-      cs.setInt("id_provincia", id_provincia);
-      cs.setInt("id_distrito", id_distrito);
-      cs.setInt("id_ciclo", id_ciclo);
-      cs.setInt("anio", anio);
-      cs.setInt("mes", mes);
-      cs.setBoolean("param01", false);
-      cs.setBoolean("param02", false);
-      cs.registerOutParameter("param03", java.sql.Types.VARCHAR);
+      cs.setInt(1, id_provincia);
+      cs.setInt(2, id_distrito);
+      cs.setInt(3, id_ciclo);
+      cs.setInt(4, anio);
+      cs.setInt(5, mes);
+      cs.setBoolean(6, false);
+      cs.setBoolean(7, false);
+      cs.registerOutParameter(8, java.sql.Types.VARCHAR);
       cs.execute();
       salida = cs.getString(8);
     } catch (Exception ex) {
@@ -1020,16 +1018,15 @@ public class AdministrarReciboDAO implements AdministrarReciboDAOLocal {
             "*********************call sp_med_actualizar_duracion_vol_promedio_asignado_suministros");
         
         String sql01 = """
-          { call sp_med_actualizar_duracion_vol_promedio_asignado_suministros(
-          :id_provincia,:id_distrito,:id_ciclo,:anio,:mes,:param01) }""";
+          { call sp_med_actualizar_duracion_vol_promedio_asignado_suministros( ?, ?, ?, ?, ?, ?) }""";
         
         cs = cn.prepareCall(sql01);
-        cs.setInt("id_provincia", id_provincia);
-        cs.setInt("id_distrito", id_distrito);
-        cs.setInt("id_ciclo", id_ciclo);
-        cs.setInt("anio", anio);
-        cs.setInt("mes", mes);
-        cs.registerOutParameter("param01", java.sql.Types.VARCHAR);
+        cs.setInt(1, id_provincia);
+        cs.setInt(2, id_distrito);
+        cs.setInt(3, id_ciclo);
+        cs.setInt(4, anio);
+        cs.setInt(5, mes);
+        cs.registerOutParameter(6, java.sql.Types.VARCHAR);
         cs.execute();
         cadenaGeneraVolumen = cs.getString(6);
         if (!cadenaGeneraVolumen.equalsIgnoreCase("EXITO")) {
@@ -1040,22 +1037,19 @@ public class AdministrarReciboDAO implements AdministrarReciboDAOLocal {
       }
       
       String sql02 = """
-        { call sp_fa_generar_recibos(
-        :id_provincia,:id_distrito,:id_ciclo,
-        :anio,:mes,:param01,:param02,
-        :param03,:param04) }""";
+        { call sp_fa_generar_recibos( ?, ?, ?, ?, ?, ?, ?, ?, ?) }""";
       
       verlog.info("*********************call sp_fa_generar_recibos");
       cs = cn.prepareCall(sql02);
-      cs.setInt("id_provincia", id_provincia);
-      cs.setInt("id_distrito", id_distrito);
-      cs.setInt("id_ciclo", id_ciclo);
-      cs.setInt("anio", anio);
-      cs.setInt("mes", mes);
-      cs.setBoolean("param01", false);
-      cs.setString("param02", usuario_responsable);
-      cs.setBoolean("param03", false);
-      cs.registerOutParameter("param04", java.sql.Types.VARCHAR);
+      cs.setInt(1, id_provincia);
+      cs.setInt(2, id_distrito);
+      cs.setInt(3, id_ciclo);
+      cs.setInt(4, anio);
+      cs.setInt(5, mes);
+      cs.setBoolean(6, false);
+      cs.setString(7, usuario_responsable);
+      cs.setBoolean(8, false);
+      cs.registerOutParameter(9, java.sql.Types.VARCHAR);
       cs.execute();
       salida = cs.getString(9);
     } catch (Exception ex) {
@@ -2001,16 +1995,15 @@ public class AdministrarReciboDAO implements AdministrarReciboDAOLocal {
 
           String sql =
               """
-                  { call sp_fa_generar_nota_por_refacturacion_recibo_monto(
-                  :id_tipo_documento_pago,:id_corr_recibo,:codUsuario,:tipoTablaConsultar,:idCorrMesesRefacturar,:param01) }""";
+                  { call sp_fa_generar_nota_por_refacturacion_recibo_monto( ?, ?, ?, ?, ?, ?) }""";
 
           CallableStatement cs = cn.prepareCall(sql);
-          cs.setInt("id_tipo_documento_pago", id_tipo_documento_pago);
-          cs.setLong("id_corr_recibo", id_corr_recibo);
-          cs.setString("codUsuario", codUsuario);
-          cs.setInt("tipoTablaConsultar", tipoTablaConsultar);
-          cs.setLong("idCorrMesesRefacturar", idCorrMesesRefacturar);
-          cs.registerOutParameter("param01", java.sql.Types.VARCHAR);
+          cs.setInt(1, id_tipo_documento_pago);
+          cs.setLong(2, id_corr_recibo);
+          cs.setString(3, codUsuario);
+          cs.setInt(4, tipoTablaConsultar);
+          cs.setLong(5, idCorrMesesRefacturar);
+          cs.registerOutParameter(6, java.sql.Types.VARCHAR);
           cs.execute();
           msj[0] = cs.getString(6);
           cs.close();
@@ -2041,17 +2034,16 @@ public class AdministrarReciboDAO implements AdministrarReciboDAOLocal {
 
           String sql =
               """
-                  { call f_atender_reclamo_consumo_atribuible_usuario_anterior(
-                  :numInscripcion,:idUsuario,:tipoDocumentoReclamo,:numDocumentoReclamo,:numRecibos,:param01) }""";
+                  { call f_atender_reclamo_consumo_atribuible_usuario_anterior( ?, ?, ?, ?, ?, ?) }""";
 
 
           CallableStatement cs = cn.prepareCall(sql);
-          cs.setLong("numInscripcion", numInscripcion);
-          cs.setString("idUsuario", idUsuario);
-          cs.setInt("tipoDocumentoReclamo", tipoDocumentoReclamo);
-          cs.setLong("numDocumentoReclamo", numDocumentoReclamo);
-          cs.setString("numRecibos", numRecibos);
-          cs.registerOutParameter("param01", java.sql.Types.VARCHAR);
+          cs.setLong(1, numInscripcion);
+          cs.setString(2, idUsuario);
+          cs.setInt(3, tipoDocumentoReclamo);
+          cs.setLong(4, numDocumentoReclamo);
+          cs.setString(5, numRecibos);
+          cs.registerOutParameter(6, java.sql.Types.VARCHAR);
           cs.execute();
           msj[0] = cs.getString(6);
           cs.close();
@@ -2227,14 +2219,13 @@ public class AdministrarReciboDAO implements AdministrarReciboDAOLocal {
         public void execute(Connection cn) throws SQLException {
 
           String sql = """
-              { call sp_med_actualizar_vol_promedio_suministro_especifico(
-              :anio,:mes,:num_inscripcion,:param01) }""";
+              { call sp_med_actualizar_vol_promedio_suministro_especifico( ?, ?, ?, ? ) }""";
 
           CallableStatement cs = cn.prepareCall(sql);
-          cs.setInt("anio", anio);
-          cs.setInt("mes", mes);
-          cs.setLong("num_inscripcion", num_inscripcion);
-          cs.registerOutParameter("param01", java.sql.Types.VARCHAR);
+          cs.setInt(1, anio);
+          cs.setInt(2, mes);
+          cs.setLong(3, num_inscripcion);
+          cs.registerOutParameter(4, java.sql.Types.VARCHAR);
           cs.execute();
           cadenaGeneraVolumen[0] = cs.getString(4);
           cs.close();
@@ -2444,7 +2435,7 @@ public class AdministrarReciboDAO implements AdministrarReciboDAOLocal {
 
                         String sql = """
                             select f_med_gen_consumos_decision_por_dias_no_validos(
-                            :num_inscrip,.dias,:id_medidor_act,:id_medidor_ant);""";
+                            :num_inscrip,:dias,:id_medidor_act,:id_medidor_ant);""";
 
                         Object o = s.createNativeQuery(sql, Object.class)
                             .setParameter("num_inscrip", lectura.getNum_inscrip())
@@ -2790,27 +2781,26 @@ public class AdministrarReciboDAO implements AdministrarReciboDAOLocal {
           verlog.info("antes *********call sp_med_gene_consu_suministro_sin_medicion");
 
           String sql01 = """
-              { call sp_med_gene_consu_suministro_sin_medicion(:anio,:mes,:num_inscripcion)}""";
+              { call sp_med_gene_consu_suministro_sin_medicion( ?, ?, ? )}""";
 
           CallableStatement cs = cn.prepareCall(sql01);
-          cs.setInt("anio", anio);
-          cs.setInt("mes", mes);
-          cs.setLong("num_inscripcion", num_inscripcion);
+          cs.setInt(1, anio);
+          cs.setInt(2, mes);
+          cs.setLong(3, num_inscripcion);
           cs.execute();
           cs.close();
 
           verlog.info("antes *********call sp_fa_generar_telefacturacion_suministro_especifico");
 
           String sql02 = """
-              { call sp_fa_generar_telefacturacion_suministro_especifico(
-              :anio,:mes,:num_inscripcion,:usuario_responsable,:param01)}""";
+              { call sp_fa_generar_telefacturacion_suministro_especifico( ?, ?, ?, ?, ? )}""";
 
           cs = cn.prepareCall(sql02);
-          cs.setInt("anio", anio);
-          cs.setInt("mes", mes);
-          cs.setLong("num_inscripcion", num_inscripcion);
-          cs.setString("usuario_responsable", usuario_responsable);
-          cs.registerOutParameter("param01", java.sql.Types.VARCHAR);
+          cs.setInt(1, anio);
+          cs.setInt(2, mes);
+          cs.setLong(3, num_inscripcion);
+          cs.setString(4, usuario_responsable);
+          cs.registerOutParameter(5, java.sql.Types.VARCHAR);
           cs.execute();
           msj[0] = cs.getString(5);
           cs.close();
@@ -2979,16 +2969,15 @@ public class AdministrarReciboDAO implements AdministrarReciboDAOLocal {
     try {
 
       String sql = """
-          { call sp_fa_generar_simulacion_facturacion(
-          :id_provincia,:id_distrito,:anio,:mes,:param01) }""";
+          { call sp_fa_generar_simulacion_facturacion( ?, ?, ?, ?, ? ) }""";
 
       cn = ds.getConnection();
       cs = cn.prepareCall(sql);
-      cs.setInt("id_provincia", id_provincia);
-      cs.setInt("id_distrito", id_distrito);
-      cs.setInt("anio", anio);
-      cs.setInt("mes", mes);
-      cs.registerOutParameter("param01", java.sql.Types.VARCHAR);
+      cs.setInt(1, id_provincia);
+      cs.setInt(2, id_distrito);
+      cs.setInt(3, anio);
+      cs.setInt(4, mes);
+      cs.registerOutParameter(5, java.sql.Types.VARCHAR);
       cs.execute();
       salida = cs.getString(5);
     } catch (Exception ex) {
@@ -3026,23 +3015,21 @@ public class AdministrarReciboDAO implements AdministrarReciboDAOLocal {
 
           String sql =
               """
-                  { call sp_fa_generar_nota_credito_por_nota_debito_prorrateo_du(
-                  :id_provincia,:id_distrito,:id_ciclo,:anio,:mes,:consumo_agua,
-                  :consumo_desague,:consumo_area,:num_inscripcion,:codUsuario,:numSolicitud,:param01) }""";
+                  { call sp_fa_generar_nota_credito_por_nota_debito_prorrateo_du( ?, ?, ?, ?, ?,: ?, ?, ?, ?, ?, ?, ? ) }""";
 
           CallableStatement cs = cn.prepareCall(sql);
-          cs.setInt("id_provincia", id_provincia);
-          cs.setInt("id_distrito", id_distrito);
-          cs.setInt("id_ciclo", id_ciclo);
-          cs.setInt("anio", anio);
-          cs.setInt("mes", mes);
-          cs.setInt("consumo_agua", consumo_agua);
-          cs.setInt("consumo_desague", consumo_desague);
-          cs.setBigDecimal("consumo_area", consumo_area);
-          cs.setLong("num_inscripcion", num_inscripcion);
-          cs.setString("codUsuario", codUsuario);
-          cs.setLong("numSolicitud", numSolicitud);
-          cs.registerOutParameter("param01", java.sql.Types.VARCHAR);
+          cs.setInt(1, id_provincia);
+          cs.setInt(2, id_distrito);
+          cs.setInt(3, id_ciclo);
+          cs.setInt(4, anio);
+          cs.setInt(5, mes);
+          cs.setInt(6, consumo_agua);
+          cs.setInt(7, consumo_desague);
+          cs.setBigDecimal(8, consumo_area);
+          cs.setLong(9, num_inscripcion);
+          cs.setString(10, codUsuario);
+          cs.setLong(11, numSolicitud);
+          cs.registerOutParameter(12, java.sql.Types.VARCHAR);
           cs.execute();
           msj[0] = cs.getString(12);
           cs.close();

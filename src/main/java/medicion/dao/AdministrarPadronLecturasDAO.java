@@ -331,18 +331,17 @@ public class AdministrarPadronLecturasDAO implements AdministrarPadronLecturasDA
     try {
 
       String sql = """
-          { call sp_me_generarPadronLecturas(
-          :anio,:mes,:id_provincia,:id_distrito,:id_ciclo,:dni,:param01) }""";
+          { call sp_me_generarPadronLecturas(?, ?, ?, ?, ?, ?, ?) }""";
 
       cn = this.dsComercial.getConnection();
       cs = cn.prepareCall(sql);
-      cs.setInt("anio", anio);
-      cs.setInt("mes", mes);
-      cs.setInt("id_provincia", id_provincia);
-      cs.setInt("id_distrito", id_distrito);
-      cs.setInt("id_ciclo", id_ciclo);
-      cs.setString("dni", this.servicioUsuario.getDniUsuario());
-      cs.registerOutParameter("param01", java.sql.Types.VARCHAR);
+      cs.setInt(1, anio);
+      cs.setInt(2, mes);
+      cs.setInt(3, id_provincia);
+      cs.setInt(4, id_distrito);
+      cs.setInt(5, id_ciclo);
+      cs.setString(6, this.servicioUsuario.getDniUsuario());
+      cs.registerOutParameter(7, java.sql.Types.VARCHAR);
       cs.execute();
       msg = cs.getString(7);
       cs.close();
@@ -366,15 +365,14 @@ public class AdministrarPadronLecturasDAO implements AdministrarPadronLecturasDA
     try {
 
       String sql = """
-          { call sp_cmed_getcantidadsuministrosconmedidores(
-          :id_provincia,:id_distrito,:id_ciclo,:param01) }""";
+          { call sp_cmed_getcantidadsuministrosconmedidores(?,?,?,?) }""";
 
       cn = this.dsComercial.getConnection();
       cs = cn.prepareCall(sql);
-      cs.setInt("id_provincia", id_provincia);
-      cs.setInt("id_distrito", id_distrito);
-      cs.setInt("id_ciclo", id_ciclo);
-      cs.registerOutParameter("param01", java.sql.Types.BIGINT);
+      cs.setInt(1, id_provincia);
+      cs.setInt(2, id_distrito);
+      cs.setInt(3, id_ciclo);
+      cs.registerOutParameter(4, java.sql.Types.BIGINT);
       cs.execute();
       msg = cs.getLong(4);
       cs.close();
@@ -883,16 +881,15 @@ public class AdministrarPadronLecturasDAO implements AdministrarPadronLecturasDA
 				public void execute(Connection cn) throws SQLException {
 					
 				  String sql = """
-				          { call sp_med_actualizar_vol_promedio_suministros(
-				          :id_provincia,:id_distrito,:id_ciclo,:anio,:mes,:param01) }""";
+				          { call sp_med_actualizar_vol_promedio_suministros(?, ?, ?, ?, ?, ?) }""";
 				  
 				  CallableStatement cs = cn.prepareCall(sql);
-					cs.setInt("id_provincia", id_provincia);
-					cs.setInt("id_distrito", id_distrito);
-					cs.setInt("id_ciclo", id_ciclo);
-					cs.setInt("anio", anio);
-					cs.setInt("mes", mes);
-					cs.registerOutParameter("param01", java.sql.Types.VARCHAR);
+					cs.setInt(1, id_provincia);
+					cs.setInt(2, id_distrito);
+					cs.setInt(3, id_ciclo);
+					cs.setInt(4, anio);
+					cs.setInt(5, mes);
+					cs.registerOutParameter(6, java.sql.Types.VARCHAR);
 					cs.execute();
 					cadenaGeneraVolumen[0] = cs.getString(6);
 					cs.close();
@@ -2583,11 +2580,11 @@ public class AdministrarPadronLecturasDAO implements AdministrarPadronLecturasDA
     try {
       session.doWork(connection -> {
         try (CallableStatement cs = connection
-            .prepareCall("{ call sp_med_actualizar_vol_promedio_a_suministro(:num_inscripcion,:anio,:mes,:param01) }")) {
-          cs.setLong("num_inscripcion", num_inscripcion);
-          cs.setInt("anio", anio);
-          cs.setInt("mes", mes);
-          cs.registerOutParameter("param01", java.sql.Types.VARCHAR);
+            .prepareCall("{ call sp_med_actualizar_vol_promedio_a_suministro( ?, ?, ?, ?) }")) {
+          cs.setLong(1, num_inscripcion);
+          cs.setInt(2, anio);
+          cs.setInt(3, mes);
+          cs.registerOutParameter(4, java.sql.Types.VARCHAR);
           cs.execute();
           ban[0] = cs.getString(4);
         }
@@ -2788,16 +2785,15 @@ public class AdministrarPadronLecturasDAO implements AdministrarPadronLecturasDA
                          */
                         
                         String sql = """
-                                select f_med_gen_consumos_decision_por_dias_no_validos(
-                                :num_inscrip,:dias,:id_medidor_act,:id_medidor_ant);""";
+                                select f_med_gen_consumos_decision_por_dias_no_validos( ?, ?, ?, ?);""";
                         
                         // agrege esto por ke en un caso de prueba , la instalacion inicial cumplia
                         Integer decision = s
                             .createNativeQuery(sql, Integer.class)
-                            .setParameter("num_inscrip", lectura.getNum_inscrip())
-                            .setParameter("dias", lectura.getDias())
-                            .setParameter("id_medidor_act", lectura.getId_medidor_act())
-                            .setParameter("id_medidor_ant", lectura.getId_medidor_ant())
+                            .setParameter(1, lectura.getNum_inscrip())
+                            .setParameter(2, lectura.getDias())
+                            .setParameter(3, lectura.getId_medidor_act())
+                            .setParameter(4, lectura.getId_medidor_ant())
                             .uniqueResultOptional()
                             .orElse(null);
                         switch (decision) {
@@ -2843,15 +2839,14 @@ public class AdministrarPadronLecturasDAO implements AdministrarPadronLecturasDA
                     } else {
                       
                       String sql = """
-                              select f_med_gen_consumos_decision_por_dias_no_validos(
-                              :num_inscrip,:dias,:id_medidor_act,:id_medidor_ant);""";
+                              select f_med_gen_consumos_decision_por_dias_no_validos( ?, ?, ?, ?);""";
                       
                       Integer decision = s
                           .createNativeQuery(sql, Integer.class)
-                          .setParameter("num_inscrip", lectura.getNum_inscrip())
-                          .setParameter("dias", lectura.getDias())
-                          .setParameter("id_medidor_act", lectura.getId_medidor_act())
-                          .setParameter("id_medidor_ant", lectura.getId_medidor_ant())
+                          .setParameter(1, lectura.getNum_inscrip())
+                          .setParameter(2, lectura.getDias())
+                          .setParameter(3, lectura.getId_medidor_act())
+                          .setParameter(4, lectura.getId_medidor_ant())
                           .uniqueResultOptional()
                           .orElse(null);
 
@@ -2963,14 +2958,13 @@ public class AdministrarPadronLecturasDAO implements AdministrarPadronLecturasDA
                 } else { // NO ES MEDICION INICIAL O NORMAL
                   
                   String sql = """
-                    select f_med_gen_consumos_nro_meses_con_impedimento(
-                    :num_inscrip,:anio,:mes)""";
+                    select f_med_gen_consumos_nro_meses_con_impedimento( ?, ?, ?)""";
                   
                   Integer nro_meses_con_impedimento = s
                       .createNativeQuery(sql, Integer.class)
-                      .setParameter("num_inscrip", lectura.getNum_inscrip())
-                      .setParameter("anio", anio)
-                      .setParameter("mes", mes)
+                      .setParameter(1, lectura.getNum_inscrip())
+                      .setParameter(2, anio)
+                      .setParameter(3, mes)
                       .uniqueResult();
                   
                   if (nro_meses_con_impedimento > 12) {
@@ -3231,27 +3225,26 @@ public class AdministrarPadronLecturasDAO implements AdministrarPadronLecturasDA
         public void execute(Connection cn) throws SQLException {
           
           String sql01 = """
-                  { call sp_med_gene_preconsu_sumi_no_presentes_padron_lecturas(
-                  :anio,:mes,:id_provincia,:id_distrito,:id_ciclo)}""";
+                  { call sp_med_gene_preconsu_sumi_no_presentes_padron_lecturas( ?, ?, ?, ?, ? )}""";
           
           CallableStatement cs = cn.prepareCall(sql01);
-          cs.setInt("anio", anio);
-          cs.setInt("mes", mes);
-          cs.setInt("id_provincia", id_provincia);
-          cs.setInt("id_distrito", id_distrito);
-          cs.setInt("id_ciclo", id_ciclo);
+          cs.setInt(1, anio);
+          cs.setInt(2, mes);
+          cs.setInt(3, id_provincia);
+          cs.setInt(4, id_distrito);
+          cs.setInt(5, id_ciclo);
           cs.execute();
           cs.close();
           
           String sql02 = """
-                  { call f_med_gen_preconsumos_por_area_comun(:id_provincia,:id_distrito,:id_ciclo,:anio,:mes)}""";
+                  { call f_med_gen_preconsumos_por_area_comun( ?, ?, ?, ?, ?)}""";
           
           cs = cn.prepareCall(sql02);
-          cs.setInt("id_provincia", id_provincia);
-          cs.setInt("id_distrito", id_distrito);
-          cs.setInt("id_ciclo", id_ciclo);
-          cs.setInt("anio", anio);
-          cs.setInt("mes", mes);
+          cs.setInt(1, id_provincia);
+          cs.setInt(2, id_distrito);
+          cs.setInt(3, id_ciclo);
+          cs.setInt(4, anio);
+          cs.setInt(5, mes);
           cs.execute();
           cs.close();
         }

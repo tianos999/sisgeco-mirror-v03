@@ -2670,12 +2670,12 @@ public class AdministrarPagos implements AdministrarPagosLocal {
 		DataSource dsComercial = beanBindingRecaudacionDAO.getDsComercial();
 		try {
 			cn = dsComercial.getConnection();
-			cs = cn.prepareCall("{ call sp_rec_buscarrecibofacanterior_numins(:numinscripcion,:idcorrrecfac,:tipo) }");
-			cs.setLong("numinscripcion", inscripcionOgrupo);
-			cs.setLong("idcorrrecfac", idCorrRecFac);
-			cs.registerOutParameter("v_estadorecibo", java.sql.Types.BIGINT);
+			cs = cn.prepareCall("{ call sp_rec_buscarrecibofacanterior_numins( ?, ?, ? ) }");
+			cs.setLong(1, inscripcionOgrupo);
+			cs.setLong(2, idCorrRecFac);
+			cs.registerOutParameter(3, java.sql.Types.BIGINT);
 			cs.execute();
-			codigoRecibo = cs.getLong("v_num_recibo");
+			codigoRecibo = cs.getLong(3);
 
 			cs.close();
 		} catch (Exception e) {
