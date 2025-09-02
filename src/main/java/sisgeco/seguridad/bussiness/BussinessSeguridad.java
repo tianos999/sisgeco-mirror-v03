@@ -52,18 +52,18 @@ public class BussinessSeguridad implements BussinessSeguridadLocal {
 	public TbSistema buscarTbSistema(Integer codigo) {
 		Session s = null;
 		TbSistema tbSistema = null;
+		
 		try {
 			s = Sesion.getSesionSisgecoSeguridad();
 			tbSistema = daoStmasLocal.buscarTbSistema(s, codigo);
-
 		} catch (Exception e) {
 			verlog.warn("Error en BUSSINESS SEGURIDAD{}", e.getMessage(), e);
 			throw e;
 		} finally {
 			Sesion.cerrarSession(s);
 		}
+		
 		return tbSistema;
-
 	}
 
 	@Override
@@ -103,6 +103,7 @@ public class BussinessSeguridad implements BussinessSeguridadLocal {
 	public boolean verificaStma(TbSistema tbSistema) {
 		boolean flag = false;
 		Integer codStma;
+		
 		if (!tbSistema.getNumSistema().equals(tbSistema.getNumSistemaPadre())) {
 			TbSistema tb = buscarTbSistema(tbSistema.getNumSistemaPadre());
 			if (tb != null) {
@@ -118,6 +119,7 @@ public class BussinessSeguridad implements BussinessSeguridadLocal {
 		} else {
 			throw new ExceptionSeguridad("SISTEMA NO PUEDE SER SUBSISTEMA DE SI MISMO");
 		}
+		
 		return flag;
 	}
 
@@ -125,6 +127,7 @@ public class BussinessSeguridad implements BussinessSeguridadLocal {
 	public List<TbSistema> obtenerListaStmas() throws Exception {
 		List<TbSistema> miTbSistema = null;
 		Session s = null;
+		
 		try {
 			s = Sesion.getSesionSisgecoSeguridad();
 			miTbSistema = daoStmasLocal.obtenerListaStmas(s);
@@ -132,6 +135,7 @@ public class BussinessSeguridad implements BussinessSeguridadLocal {
 		} finally {
 			Sesion.cerrarSession(s);
 		}
+		
 		return miTbSistema;
 	}
 
@@ -139,18 +143,21 @@ public class BussinessSeguridad implements BussinessSeguridadLocal {
 	public List<TbRoles> obtenerListaRoles() {
 		List<TbRoles> myListaRoles = null;
 		Session s = null;
+		
 		try {
 			s = Sesion.getSesionSisgecoSeguridad();
 			myListaRoles = daoStmasLocal.obtenerListaRoles(s);
 		} finally {
 			Sesion.cerrarSession(s);
 		}
+		
 		return myListaRoles;
 	}
 
 	@Override
 	public void registrarRol(TbRoles tbRoles) throws Exception {
 		Session s = null;
+		
 		try {
 			Long codRolPadre = null;
 			s = Sesion.getSesionSisgecoSeguridad();
@@ -174,12 +181,14 @@ public class BussinessSeguridad implements BussinessSeguridadLocal {
 	public List<TbRoles> obtenerListaRolesStma(Integer idSistema) {
 		Session s = null;
 		List<TbRoles> listaRoles = null;
+		
 		try {
 			s = Sesion.getSesionSisgecoSeguridad();
 			listaRoles = daoStmasLocal.obtenerListaRolesStma(s, idSistema);
 		} finally {
 			Sesion.cerrarSession(s);
 		}
+		
 		return listaRoles;
 	}
 
@@ -188,6 +197,7 @@ public class BussinessSeguridad implements BussinessSeguridadLocal {
 		Session s = null;
 		List<TbUsuario> lisTbUsuarios;
 		List<UsuarioPojo> listUsuarios = null;
+		
 		try {
 			s = Sesion.getSesionSisgecoSeguridad();
 			lisTbUsuarios = daoStmasLocal.obtenerListaUsuarios(s);
@@ -201,6 +211,7 @@ public class BussinessSeguridad implements BussinessSeguridadLocal {
 		} finally {
 			Sesion.cerrarSession(s);
 		}
+		
 		return listUsuarios;
 	}
 
@@ -208,12 +219,14 @@ public class BussinessSeguridad implements BussinessSeguridadLocal {
 	public List<TbUsuario> obtenerTodosUsuarios() {
 		Session s = null;
 		List<TbUsuario> lisTbUsuarios;
+		
 		try {
 			s = Sesion.getSesionSisgecoSeguridad();
 			lisTbUsuarios = daoStmasLocal.obtenerListaUsuarios(s);
 		} finally {
 			Sesion.cerrarSession(s);
 		}
+		
 		return lisTbUsuarios;
 	}
 
@@ -252,14 +265,15 @@ public class BussinessSeguridad implements BussinessSeguridadLocal {
 	public TbRoles obtenerRol(Long rolPadre) {
 		Session s = null;
 		TbRoles myTbRol = null;
+		
 		try {
 			s = Sesion.getSesionSisgecoSeguridad();
 			myTbRol = daoStmasLocal.buscarCodRol(s, rolPadre);
 		} finally {
 			Sesion.cerrarSession(s);
 		}
+		
 		return myTbRol;
-
 	}
 
 	@Override
@@ -346,15 +360,13 @@ public class BussinessSeguridad implements BussinessSeguridadLocal {
 			Sesion.cerrarSession(s);
 		}
 		return tbRolesPredeterminados;
-
 	}
 
 	public RolPredeterminado_TO buscarRolPredeterminadoTO(Session s, int idRolPredeterminado) {
 
 		RolPredeterminado_TO rolPredeterminado_TO;
 		TbRolesPredeterminados tbRolPredeterminado = daoStmasLocal.buscarTbRolPredeterminado(s, idRolPredeterminado);
-		rolPredeterminado_TO = sisgeco.seguridad.helper.Utiles_Convert_Entidad_TO
-				.convierteRolPredeterminadoATO(tbRolPredeterminado);
+		rolPredeterminado_TO = sisgeco.seguridad.helper.Utiles_Convert_Entidad_TO.convierteRolPredeterminadoATO(tbRolPredeterminado);
 
 		return rolPredeterminado_TO;
 	}
@@ -402,7 +414,6 @@ public class BussinessSeguridad implements BussinessSeguridadLocal {
 			} else {
 				throw new ExceptionSeguridad("ROL NO PUEDE SER SUBROL DE SI MISMO");
 			}
-
 		} finally {
 			Sesion.cerrarSession(s);
 		}
@@ -436,12 +447,10 @@ public class BussinessSeguridad implements BussinessSeguridadLocal {
 					tbDetalleUsuarioRol.setTbRoles(roln.getTbRoles());
 					daoStmasLocal.registrarDetalleUsuarioRol(s, tbDetalleUsuarioRol);
 				}
-
 			}
 		} finally {
 			Sesion.cerrarSession(s);
 		}
-
 	}
 
 	@Override
@@ -473,7 +482,6 @@ public class BussinessSeguridad implements BussinessSeguridadLocal {
 		} finally {
 			Sesion.cerrarSession(s);
 		}
-
 	}
 
 	@Override
@@ -488,7 +496,6 @@ public class BussinessSeguridad implements BussinessSeguridadLocal {
 		} finally {
 			Sesion.cerrarSession(s);
 		}
-
 	}
 
 	@Override
@@ -683,6 +690,7 @@ public class BussinessSeguridad implements BussinessSeguridadLocal {
 	public List<se_TableBeanBinding_UsuariosPorSistema> listaUsuariosPorSistema(int sistema) throws Exception {
 		Session s = null;
 		List<se_TableBeanBinding_UsuariosPorSistema> list = null;
+		
 		try {
 			s = Sesion.getSesionSisgecoSeguridad();
 			list = s.createNamedQuery("se_TableBeanBinding_UsuariosPorSistema.getSP", se_TableBeanBinding_UsuariosPorSistema.class)
@@ -768,6 +776,7 @@ public class BussinessSeguridad implements BussinessSeguridadLocal {
 	public List<TbRoles> obtenerRolesAsignadosUsuarioByIdUsuario(String dni) throws Exception {
 		List<TbRoles> listaRolesAsignadosUsuario = new ArrayList<TbRoles>(1);
 		Session s = null;
+		
 		try {
 			s = Sesion.getSesionSisgecoSeguridad();
 			List<TbDetalleUsuarioRol> listaDetalle = s
@@ -778,7 +787,6 @@ public class BussinessSeguridad implements BussinessSeguridadLocal {
 			for (TbDetalleUsuarioRol temp : listaDetalle) {
 				listaRolesAsignadosUsuario.add(temp.getTbRoles());
 			}
-
 		} finally {
 			Sesion.cerrarSession(s);
 		}
@@ -822,6 +830,7 @@ public class BussinessSeguridad implements BussinessSeguridadLocal {
 		Transaction tx = null;
 		TbUsuario rpta = null;
 		TbSolicitudesCambioContrasena rpta1 = null;
+		
 		try {
 			s = Sesion.getSesionSisgecoSeguridad();
 			rpta1 = s
@@ -856,6 +865,7 @@ public class BussinessSeguridad implements BussinessSeguridadLocal {
 		Session s = null;
 		TbHistorialIngresosSalidas tbHistorialIngresosSalidas = null;
 		Date hoy = null;
+		
 		try {
 			s = Sesion.getSesionSisgecoSeguridad();
 			hoy = Calendar.getInstance().getTime();
@@ -897,7 +907,6 @@ public class BussinessSeguridad implements BussinessSeguridadLocal {
 				s.persist(tbHistorialLogueosErroneos);
 				s.flush();
 			}
-
 		} catch (Exception e) {
 			throw e;
 		} finally {
@@ -943,11 +952,10 @@ public class BussinessSeguridad implements BussinessSeguridadLocal {
 		try {
 			s = Sesion.getSesionSisgecoSeguridad();
 			tienePermiso = s
-					.createNativeQuery("SELECT * FROM f_verificar_permisos_usuario_sistemas(:dni, :sistemas);", Boolean.class)
-					.setParameter("dni", dni).setParameter("sistemas", sistemas).uniqueResultOptional()
-					.orElse(Boolean.FALSE);
+				.createNativeQuery("SELECT * FROM f_verificar_permisos_usuario_sistemas(:dni, :sistemas);", Boolean.class)
+				.setParameter("dni", dni).setParameter("sistemas", sistemas).uniqueResultOptional()
+				.orElse(Boolean.FALSE);
 		}catch(Exception e) {
-			
 			throw e;
 		}
 		 finally {
@@ -962,7 +970,7 @@ public class BussinessSeguridad implements BussinessSeguridadLocal {
 	    Transaction tx = null;
 	    try {
 	        s = Sesion.getSesionComercial();
-	        tx = s.beginTransaction();
+	        tx = Ses.beginTransaction(s);
 	        s.merge(tbNotificacionSisgeco);
 	        s.flush();
 	        tx.commit(); 
@@ -1032,6 +1040,7 @@ public class BussinessSeguridad implements BussinessSeguridadLocal {
 		List<TbDetalleUsuarioRol> listaDetalleUsuarioRol = null;
 		TbUsuarioZonal tbUsuarioZonal;
 		List<String> listaSpringRoles = null;
+		
 		try {
 			s = Sesion.getSesionSisgecoSeguridad();
 			tbUsuario = daoStmasLocal.buscarTbUsuario(s, idUsuario);
