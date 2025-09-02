@@ -42,6 +42,11 @@ public class DataSourceConfig {
 		return lookup("java:comp/env/jdbc/seguridad_comercial");
 	}
 
+    @Bean("alertasDs")
+    public DataSource alertasDs() throws NamingException {
+        return lookup("java:comp/env/jdbc/sistemaComercialAlertas");
+    }
+
     @Bean("traComercial")
     public DataSourceTransactionManager traComercial(@Qualifier("comercialDs") DataSource ds) {
         return new DataSourceTransactionManager(ds);
@@ -52,6 +57,10 @@ public class DataSourceConfig {
         return new DataSourceTransactionManager(ds);
     }
 
+    @Bean("traAlertas")
+    public DataSourceTransactionManager traAlertas(@Qualifier("alertasDs") DataSource ds) {
+        return new DataSourceTransactionManager(ds);
+    }
 
     private DataSource lookup(String jndi) throws NamingException {
 		JndiObjectFactoryBean bean = new JndiObjectFactoryBean();

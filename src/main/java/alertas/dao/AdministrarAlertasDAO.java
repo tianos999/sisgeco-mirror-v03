@@ -10,6 +10,7 @@ import java.sql.SQLException;
 import java.util.List;
 import javax.sql.DataSource;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.jdbc.datasource.DataSourceTransactionManager;
 import org.springframework.stereotype.Repository;
 
@@ -22,8 +23,14 @@ import sisgeco.seguridad.ws.unicasesion.SisgecoWsLector;
 @Repository
 public class AdministrarAlertasDAO {
 
+    @Autowired
+    @Qualifier("traAlertas")
     private DataSourceTransactionManager dsComercialAlertas;
+
+    @Autowired
+    @Qualifier("alertasDs")
     private DataSource dataSourceAlertas;
+
     @Autowired
     private SisgecoWsLector sisgecoWsLector;
 
