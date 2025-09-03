@@ -3606,36 +3606,59 @@ public class BussinessSuministro implements BussinessSuministroLocal {
     return lista;
   }
 
-  @Override
-  public boolean guardaSecuenciaReparto(Integer rutaReparto, Long inscripcion, Integer secuencia,
-      String obs, Integer prov, Integer dist) throws Exception {
-    boolean exito = this.administrarSuministroDAOLocal.guardaSecuenciaReparto(rutaReparto,
-        inscripcion, secuencia, obs, prov, dist);
-    if (exito) {
-      Session s = null;
-      try {
-        s = Sesion.getSesionComercial();
-        TbRutaReparto tbRutaReparto =
-            s.createQuery("FROM TbRutaReparto r WHERE r.idCorrRutaReparto = :rutaReparto",
-                TbRutaReparto.class).setParameter("rutaReparto", rutaReparto).uniqueResult();
-        TbComportamientoComercial comportamientoComercial = new TbComportamientoComercial();
-        comportamientoComercial.setDescripcion("ASIGNACIÓN RUTA REPARTO: "
-            + tbRutaReparto.getNumRutaReparto() + ", CON SECUENCIA: " + secuencia + " POR USUARIO "
-            + servicioUsuario.getDniUsuario() + " - " + servicioUsuario.getUsuarioLogueado());
-        comportamientoComercial.setFechaProceso(Calendar.getInstance().getTime());
-        comportamientoComercial.setIdTipoAnexo(Parametro.IdAnexo_SUMINISTRO_RUTA_REPARTO.getVal());
-        comportamientoComercial.setNumAnexo(tbRutaReparto.getNumRutaReparto() + " - " + secuencia);
-        comportamientoComercial.setTbSuministro(new TbSuministro(inscripcion));
-        s.persist(comportamientoComercial);
-        s.flush();
-      } finally {
-        Sesion.cerrarSession(s);
-      }
-    }
-    return exito;
-  }
+    @Override
+    public boolean guardaSecuenciaReparto(
+            Integer rutaReparto,
+            Long inscripcion,
+            Integer secuencia,
+            String obs,
+            Integer prov,
+            Integer dist
+    ) throws Exception {
+        Session s = null;
+        Transaction tx = null;
+        boolean exito = false;
 
-  @Override
+        try {
+            s = Sesion.getSesionComercial();
+            tx = s.beginTransaction();
+
+            exito = this.administrarSuministroDAOLocal.guardaSecuenciaReparto(rutaReparto, inscripcion, secuencia, obs, prov, dist);
+
+            if (exito) {
+                TbRutaReparto tbRutaReparto = s.createQuery(
+                                "FROM TbRutaReparto r WHERE r.idCorrRutaReparto = :rutaReparto", TbRutaReparto.class)
+                        .setParameter("rutaReparto", rutaReparto)
+                        .uniqueResult();
+
+                TbComportamientoComercial comportamientoComercial = new TbComportamientoComercial();
+                comportamientoComercial.setDescripcion("ASIGNACIÓN RUTA REPARTO: "
+                        + tbRutaReparto.getNumRutaReparto() + ", CON SECUENCIA: " + secuencia
+                        + " POR USUARIO " + servicioUsuario.getDniUsuario()
+                        + " - " + servicioUsuario.getUsuarioLogueado());
+
+                comportamientoComercial.setFechaProceso(Calendar.getInstance().getTime());
+                comportamientoComercial.setIdTipoAnexo(Parametro.IdAnexo_SUMINISTRO_RUTA_REPARTO.getVal());
+                comportamientoComercial.setNumAnexo(tbRutaReparto.getNumRutaReparto() + " - " + secuencia);
+                comportamientoComercial.setTbSuministro(new TbSuministro(inscripcion));
+
+                s.persist(comportamientoComercial);
+            }
+
+            s.flush();
+            tx.commit();
+        } catch (Exception ex) {
+            if (tx != null) tx.rollback();
+            throw ex;
+        } finally {
+            Sesion.cerrarSession(s);
+        }
+
+        return exito;
+    }
+
+
+    @Override
   public TO_SuministroGrupo buscarTO_SuministroGrupo(Long nunInscripcion)
       throws ExceptionUsuario, ExceptionAdministrarSuministro, Exception {
     Session s = null;

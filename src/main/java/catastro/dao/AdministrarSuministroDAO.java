@@ -85,6 +85,8 @@ import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
 import javax.sql.DataSource;
+
+import jakarta.transaction.Transactional;
 import net.sf.json.JSONObject;
 import org.hibernate.Session;
 import org.hibernate.Transaction;
@@ -2330,34 +2332,45 @@ public class AdministrarSuministroDAO implements AdministrarSuministroDAOLocal {
     }
   }
 
-  @Override
-  public boolean guardaSecuenciaReparto(Integer rutaReparto, Long inscripcion, Integer secuencia,
-      String obs, Integer prov, Integer dist) throws Exception {
-    boolean ban = false;
-    Connection cn = null;
-    CallableStatement cs = null;
-    try {
-      cn = this.dsComercial.getConnection();
-      cs = cn.prepareCall("{ call f_secuenciar_reparto(?, ?, ?, ?, ?) }");
-      cs.setInt(1, rutaReparto);
-      cs.setLong(2, inscripcion);
-      cs.setInt(3, secuencia);
-      cs.setString(4, obs);
-      cs.registerOutParameter(5, java.sql.Types.BOOLEAN);
-      cs.execute();
-      ban = cs.getBoolean(5);
-    } catch (Exception ex) {
-      throw ex;
-    } finally {
-      if (cs != null)
-        cs.close();
-      if (cn != null && !cn.isClosed())
-        cn.close();
-    }
-    return ban;
-  }
+    @Override
+    public boolean guardaSecuenciaReparto(Integer rutaReparto, Long inscripcion, Integer secuencia,
+                                          String obs, Integer prov, Integer dist) throws Exception {
+        boolean ban = false;
 
-  @Override
+        Session s = null;
+        Transaction tx = null;
+        CallableStatement cs = null;
+
+        try {
+            s = Sesion.getSesionComercial();
+            tx = Ses.beginTransaction(s);
+
+            Connection cn = s.doReturningWork(conn -> conn);
+
+            cs = cn.prepareCall("{ call f_secuenciar_reparto(?, ?, ?, ?, ?) }");
+            cs.setInt(1, rutaReparto);
+            cs.setLong(2, inscripcion);
+            cs.setInt(3, secuencia);
+            cs.setString(4, obs);
+            cs.registerOutParameter(5, java.sql.Types.BOOLEAN);
+
+            cs.execute();
+            ban = cs.getBoolean(5);
+
+            s.flush();
+            tx.commit();
+        } catch (Exception ex) {
+            if (tx != null) tx.rollback();
+            throw ex;
+        } finally {
+            if (cs != null) cs.close();
+            Sesion.cerrarSession(s);
+        }
+        return ban;
+    }
+
+
+    @Override
   public TbSecuenciaReparto buscarSecuenciaReparto(Session s, TbSecuenciaRepartoPK repartoPK)
       throws Exception {
 
