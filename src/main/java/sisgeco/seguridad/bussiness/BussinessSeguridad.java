@@ -505,6 +505,7 @@ public class BussinessSeguridad implements BussinessSeguridadLocal {
 		TbRoles tbRolPadre;
 		Long idRolPadre = null;
 		String desRolPadre;
+		
 		try {
 			s = Sesion.getSesionSisgecoSeguridad();
 			TbRoles mitbRol = daoStmasLocal.buscarCodRol(s, numRol);
@@ -527,6 +528,7 @@ public class BussinessSeguridad implements BussinessSeguridadLocal {
 		} finally {
 			Sesion.cerrarSession(s);
 		}
+		
 		return miRol;
 	}
 
@@ -633,6 +635,7 @@ public class BussinessSeguridad implements BussinessSeguridadLocal {
 		Session s = null;
 		ArrayList<UsuarioRol> lista;
 		List<TbDetalleUsuarioRol> listatbDetalleUsuarioRol;
+		
 		try {
 			s = Sesion.getSesionSisgecoSeguridad();
 			listatbDetalleUsuarioRol = daoStmasLocal.buscarTbDetalleUsuarioRol(s, idUsuario);
@@ -642,6 +645,7 @@ public class BussinessSeguridad implements BussinessSeguridadLocal {
 		} finally {
 			Sesion.cerrarSession(s);
 		}
+		
 		return lista;
 	}
 
@@ -833,10 +837,11 @@ public class BussinessSeguridad implements BussinessSeguridadLocal {
 		
 		try {
 			s = Sesion.getSesionSisgecoSeguridad();
-			rpta1 = s
-					.createQuery("from TbSolicitudesCambioContrasena as o where o.token = :token",
-							TbSolicitudesCambioContrasena.class)
-					.setParameter("token", token).uniqueResultOptional().orElse(null);
+			rpta1 = s.createQuery("from TbSolicitudesCambioContrasena as o where o.token = :token", TbSolicitudesCambioContrasena.class)
+				.setParameter("token", token)
+				.uniqueResultOptional()
+				.orElse(null);
+			
 			if (rpta1 != null) {
 				Object o1 = s.get(TbUsuario.class, rpta1.getIdUsuario());
 				if (o1 != null) {
@@ -896,7 +901,10 @@ public class BussinessSeguridad implements BussinessSeguridadLocal {
 			s = Sesion.getSesionSisgecoSeguridad();
 			hoy = Calendar.getInstance().getTime();
 			tbUsuario = s.createNamedQuery("TbUsuario.findByIdUsuario", TbUsuario.class)
-					.setParameter("idUsuario", idUsuario).uniqueResultOptional().orElse(null);
+				.setParameter("idUsuario", idUsuario)
+				.uniqueResultOptional()
+				.orElse(null);
+			
 			if (idUsuario != null) {
 				tbHistorialLogueosErroneos = new TbHistorialLogueosErroneos();
 				tbHistorialLogueosErroneos.setIdUsuario(idUsuario);
@@ -919,12 +927,14 @@ public class BussinessSeguridad implements BussinessSeguridadLocal {
 			throws Exception {
 		Session s = null;
 		List<Usuario> listaUsuario = null;
+		
 		try {
 			s = Sesion.getSesionSisgecoSeguridad();
 			listaUsuario = daoStmasLocal.getListaUsuarioNotificar(s, idTipoNotificacionT, idProvincia, idDistrito);
 		} finally {
 			Sesion.cerrarSession(s);
 		}
+		
 		return listaUsuario;
 	}
 
@@ -932,21 +942,19 @@ public class BussinessSeguridad implements BussinessSeguridadLocal {
 	public List<TbNotificacionSisgeco> obtenerNotificacionesSisgeco() throws Exception {
 		List<TbNotificacionSisgeco> lista = null;
 		Session s = null;
+		
 		try {
 			s = Sesion.getSesionComercial();
-			//lista = s.createNamedQuery("TbNotificacionSisgeco.findDistinctAll", TbNotificacionSisgeco.class).getResultList();
-			lista = s.createNamedQuery(
-				    "TbNotificacionSisgeco.findByFechaFinMayorActual", TbNotificacionSisgeco.class)
-				.setParameter("fechaActual", new Date()).getResultList();
-
-			
+			lista = s.createNamedQuery("TbNotificacionSisgeco.findByFechaFinMayorActual", TbNotificacionSisgeco.class)
+				.setParameter("fechaActual", new Date())
+				.getResultList();
 		}catch(Exception e) {
-			
 			throw e;
 		}
 		finally {
 			Sesion.cerrarSession(s);
 		}
+		
 		return lista;
 	}
 
@@ -1014,10 +1022,9 @@ public class BussinessSeguridad implements BussinessSeguridadLocal {
 		try {
 			s = Sesion.getSesionSisgecoSeguridad();
 			tienePermiso = s
-					.createQuery("SELECT * FROM f_verificar_permisos_usuario_rol(:dni,:idSpringSecurity);",
-							Boolean.class)
-					.setParameter("dni", dni).setParameter("idSpringSecurity", idSpringSecurity).uniqueResultOptional()
-					.orElse(null);
+				.createQuery("SELECT * FROM f_verificar_permisos_usuario_rol(:dni,:idSpringSecurity);", Boolean.class)
+				.setParameter("dni", dni).setParameter("idSpringSecurity", idSpringSecurity).uniqueResultOptional()
+				.orElse(null);
 		} finally {
 			Sesion.cerrarSession(s);
 		}
@@ -1057,16 +1064,20 @@ public class BussinessSeguridad implements BussinessSeguridadLocal {
 						tO_UserSistema = convierteTbUsuarioA_TO(tbUsuario);
 						if (tO_UserSistema != null) {
 							listaDetalleUsuarioRol = s
-									.createNamedQuery("TbDetalleUsuarioRol.findByIdUsuario", TbDetalleUsuarioRol.class)
-									.setParameter("idUsuario", idUsuario).getResultList();
+								.createNamedQuery("TbDetalleUsuarioRol.findByIdUsuario", TbDetalleUsuarioRol.class)
+								.setParameter("idUsuario", idUsuario)
+								.getResultList();
 
 							listaSpringRoles = rolesUsuario(listaDetalleUsuarioRol);
 							tO_UserSistema.setRolesUsuario(listaSpringRoles);
 							tbUsuarioZonal = s.createNamedQuery("TbUsuarioZonal.findByIdUsuario", TbUsuarioZonal.class)
-									.setParameter("idUsuario", idUsuario).uniqueResult();
+								.setParameter("idUsuario", idUsuario)
+								.uniqueResult();
+							
 							if (tbUsuarioZonal == null) {
 								throw new Exception("ALCANCE DE PROVINCIA Y DISTRITO DE USUARIO NO ENCONTRADO");
 							}
+							
 							tO_UserSistema.setIdProvinciaAcceso(tbUsuarioZonal.getIdProvincia());
 							tO_UserSistema.setIdDistritoAcceso(tbUsuarioZonal.getIdDistrito());
 						}

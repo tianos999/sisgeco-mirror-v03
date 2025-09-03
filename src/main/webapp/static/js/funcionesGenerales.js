@@ -2,7 +2,7 @@ var mensajeCargando = 'CARGANDO DATOS ...';
 var mensaBAmin = 'La cantidad m\xEDnima de d\xEDgitos del c\xF3digo del Medidor es 6';
 var ajaxloading = "<p class='lblinfo2' style='margin-top:100px;width:100%;'>Cargando...</p><p align='center' ><img src='resources/imagenes/loading_ajax.gif'></p>";
 var ajaxloadingProceso = "<p class='lblinfo2' style='margin-top:100px;width:100%;'>Procesando...</p><p align='center'><img src='resources/imagenes/loading_process.gif'></p>";
-var ajaxloadingTabla = "<p align='center' style='margin-top:50px;'><img src='imagenes/loading_grid.gif'></p>";
+var ajaxloadingTabla = "<p align='center' style='margin-top:50px;'><img src='resources/imagenes/loading_grid.gif'></p>";
 var mensajeNoEncontrado = "<p></p><b>ERROR : ENLACE NO ENCONTRADO</b><br/><img src='imagenes/warning.jpg' width='250'>";
 var msjErrorJSONData = "<span class='lbExcpErr'>ERROR DE DATA: LOS DATOS OBTENIDOS SON INV&Aacute;LIDOS</span>";
 var globalSolicitudAtender;
