@@ -1933,12 +1933,13 @@ public class AdministrarSuministroDAO implements AdministrarSuministroDAOLocal {
   @Override
   public TbConexionDesague buscarConexionDesague(Session sesion, Long numInscripcion)
       throws Exception {
-	  
-	  String sql = """
-      SELECT c
-      FROM TbConexionDesague c
-      JOIN FETCH c.tbSectorDesague
-      WHERE c.numInscripcion = :numInscripcion""";
+
+      String sql = """
+        SELECT c
+        FROM TbConexionDesague c
+        LEFT JOIN FETCH c.tbSectorDesague
+        WHERE c.numInscripcion = :numInscripcion
+    """;
 	  
     return sesion.createQuery(sql, TbConexionDesague.class)
 		.setParameter("numInscripcion", numInscripcion)
