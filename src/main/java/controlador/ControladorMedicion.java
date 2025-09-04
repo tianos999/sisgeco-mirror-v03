@@ -3868,7 +3868,7 @@ public class ControladorMedicion {
     return JSONSerializer.toJSON(respuesta).toString();
   }
 
-  @RequestMapping(value = "guardarParametrosCriticasDefault")
+  @RequestMapping(value = "guardarParametrosCriticasDefault.htm")
   public @ResponseBody String guardarParametrosCriticasDefault(ModelMap map,
       HttpServletRequest request, HttpServletResponse response) {
     TO_Respuesta respuesta = new TO_Respuesta();
