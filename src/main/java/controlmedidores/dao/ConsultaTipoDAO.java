@@ -171,16 +171,15 @@ public class ConsultaTipoDAO implements ConsultaTipoDAOLocal {
         TbSuministro tbSuministro = null;
         Long num_inscripcion = Long.parseLong(numInscripcion);
         if (num_inscripcion != null) {
-            
-        	String hql = """
-    			from TbSuministro 
-    			where numInscripcion = :numInscripcion
-    			inner join fetch tbPredio
-    			inner join fetch tbGrupo
-    			inner join fetch tbCiclo
-			""";
-        	
-        	tbSuministro = (TbSuministro) session.createNamedQuery(hql, TbSuministro.class)
+
+            String hql = """
+                from TbSuministro s
+                inner join fetch s.tbPredio inner join fetch s.tbGrupo inner join fetch s.tbCiclo
+                where s.numInscripcion = :numInscripcion
+            """;
+
+
+            tbSuministro = (TbSuministro) session.createQuery(hql, TbSuministro.class)
     			//.setFetchMode("tbPredio", FetchMode.JOIN) // TODO JAFETH
     			//.setFetchMode("tbGrupo", FetchMode.JOIN)
     			//.setFetchMode("tbCiclo", FetchMode.JOIN)

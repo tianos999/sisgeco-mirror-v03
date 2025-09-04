@@ -834,6 +834,8 @@ public class AdministrarMedidorDAO implements AdministrarMedidorDAOLocal {
   }
 
   TbMedidoresInoperativosFacadeLocal tbMedidoresInoperativosFacadeLocal;
+
+  @Autowired
   TbMedidorFacadeLocal tbMedidorFacadeLocal;
   TbMovimientoMedidorFacadeLocal tbMovimientoMedidorFacadeLocal;
   TbLugarContrastacionFacadeLocal tbLugarContrastacionFacadeLocal;
