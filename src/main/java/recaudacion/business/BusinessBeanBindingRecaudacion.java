@@ -417,7 +417,7 @@ public class BusinessBeanBindingRecaudacion implements BusinessBeanBindingRecaud
 		List<TbOficinaRecaudacion> lista = null;
 		try {
 			s = Sesion.getSesionComercial();
-			lista = s.createNativeQuery("from TbOficinaRecaudacion as o", TbOficinaRecaudacion.class).getResultList();
+			lista = s.createQuery("from TbOficinaRecaudacion as o", TbOficinaRecaudacion.class).getResultList();
 		} catch (Exception e) {
 			lista = new ArrayList<TbOficinaRecaudacion>(1);
 			verlog.warn(e.getMessage());
