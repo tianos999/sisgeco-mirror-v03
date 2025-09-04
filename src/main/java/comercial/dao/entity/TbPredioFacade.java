@@ -69,15 +69,16 @@ public class TbPredioFacade extends AbstractFacade<TbPredio> implements TbPredio
     List l1 = null;
     TbPredio obj = null;
 
-    String hql = """
+      String hql = """
         from TbPredio as o
+        join fetch o.tbPredioDireccion
         where o.tbManzana.tbManzanaPK.idProvincia = :id_provincia
         and o.tbManzana.tbManzanaPK.idDistrito = :id_distrito
         and o.tbManzana.tbManzanaPK.idSectorComercial = :id_sector
         and o.tbManzana.tbManzanaPK.idManzana = :id_manzana
         and o.lote = :id_lote
-        and o.sublote= :id_subLote
-        """;
+        and o.sublote = :id_subLote
+    """;
 
     Query<TbPredio> q = s.createQuery(hql, TbPredio.class)
         .setParameter("id_provincia", id_provincia).setParameter("id_distrito", id_distrito)
