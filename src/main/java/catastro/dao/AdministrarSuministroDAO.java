@@ -219,12 +219,11 @@ public class AdministrarSuministroDAO implements AdministrarSuministroDAOLocal {
             and o.id_cliente= :idCliente""";
 
         Query<Integer> qx = s.createNativeQuery(sql, Integer.class)
-            .setParameter("idTipoDocumentoT",
-                tbSuministroUsuario.getTbCliente().getTbClientePK().getIdTipoDocumentoT())
-            .setParameter("idCliente",
-                tbSuministroUsuario.getTbCliente().getTbClientePK().getIdCliente());
+            .setParameter("idTipoDocumentoT", tbSuministroUsuario.getTbCliente().getTbClientePK().getIdTipoDocumentoT())
+            .setParameter("idCliente", tbSuministroUsuario.getTbCliente().getTbClientePK().getIdCliente());
 
         int num_clien = qx.uniqueResult();
+        
         if (num_clien < 1) {
           s.persist(tbSuministroUsuario.getTbCliente().getTbClienteDireccion());
           TbCliente tbCliente = tbSuministroUsuario.getTbCliente();
@@ -239,10 +238,12 @@ public class AdministrarSuministroDAO implements AdministrarSuministroDAOLocal {
         }
         s.flush();
       }
+      
       if (tbSuministro.getTbClienteRucEstablecimiento() != null) {
         s.persist(tbSuministro.getTbClienteRucEstablecimiento());
         s.flush();
       }
+      
       tbSuministro.setVolumenPromUlt(-1);
       tbSuministro.setIdTipoVolumenPromedioT(Parametro.idTipoVolumen_AUTOMATICO.getVal());
       tbSuministro.setVolumenPendiente(0);
@@ -1918,23 +1919,30 @@ public class AdministrarSuministroDAO implements AdministrarSuministroDAOLocal {
 
   @Override
   public TbConexionAgua buscarConexionAgua(Session sesion, Long numInscripcion) throws Exception {
-    return sesion.createQuery("""
-        SELECT c
-        FROM TbConexionAgua c
-        JOIN FETCH c.tbSectorAgua
-        WHERE c.numInscripcion = :numInscripcion
-        """, TbConexionAgua.class).setParameter("numInscripcion", numInscripcion).uniqueResult();
+	  
+	  String sql = """
+		SELECT c
+		FROM TbConexionAgua c
+		WHERE c.numInscripcion = :numInscripcion""";
+	  
+    return sesion.createQuery(sql, TbConexionAgua.class)
+    	.setParameter("numInscripcion", numInscripcion)
+    	.uniqueResult();
   }
 
   @Override
   public TbConexionDesague buscarConexionDesague(Session sesion, Long numInscripcion)
       throws Exception {
-    return sesion.createQuery("""
-        SELECT c
-        FROM TbConexionDesague c
-        JOIN FETCH c.tbSectorDesague
-        WHERE c.numInscripcion = :numInscripcion
-        """, TbConexionDesague.class).setParameter("numInscripcion", numInscripcion).uniqueResult();
+	  
+	  String sql = """
+      SELECT c
+      FROM TbConexionDesague c
+      JOIN FETCH c.tbSectorDesague
+      WHERE c.numInscripcion = :numInscripcion""";
+	  
+    return sesion.createQuery(sql, TbConexionDesague.class)
+		.setParameter("numInscripcion", numInscripcion)
+		.uniqueResult();
   }
 
   @Override
@@ -1974,15 +1982,16 @@ public class AdministrarSuministroDAO implements AdministrarSuministroDAOLocal {
     String cadenaSQL = "";
     for (TO_SuministroGrupo suministroGrupo : suministroGrupos) {
       try {
-        TbSuministro tbSuministro = sesion
-            .createQuery("FROM TbSuministro WHERE numInscripcion = :numInscripcion",
-                TbSuministro.class)
-            .setParameter("numInscripcion", suministroGrupo.getNumInscripcion()).uniqueResult();
+        TbSuministro tbSuministro = sesion.createQuery("FROM TbSuministro WHERE numInscripcion = :numInscripcion", TbSuministro.class)
+    		.setParameter("numInscripcion", suministroGrupo.getNumInscripcion())
+    		.uniqueResult();
+        
         TbGrupo tbGrupo =
             sesion.createQuery("FROM TbGrupo WHERE numGrupo = :numGrupo", TbGrupo.class)
                 .setParameter("numGrupo", suministroGrupo.getNumGrupo()).uniqueResult();
         cadenaSQL =
             "UPDATE tb_suministro SET num_grupo_control= :numGrupo WHERE num_inscripcion = :numInscripcion or num_inscripcion_padre = :numInscripcion";
+        
         if (grupoParaImpresionRecibos) {
           cadenaSQL =
               "UPDATE tb_suministro SET num_grupo_control= :numGrupo, num_grupo= :numGrupo WHERE num_inscripcion = :numInscripcion or num_inscripcion_padre = :numInscripcion";
@@ -1990,6 +1999,7 @@ public class AdministrarSuministroDAO implements AdministrarSuministroDAOLocal {
               .setParameter("numGrupo", suministroGrupo.getNumGrupo())
               .setParameter("numInscripcion", suministroGrupo.getNumInscripcion()).executeUpdate();
         }
+        
         if (tbSuministro.getTbGrupo() == null
             || !(tbSuministro.getTbGrupo().getNumGrupo().equals(suministroGrupo.getNumGrupo()))) {
           TbComportamientoComercial tbComportamientoComercial = new TbComportamientoComercial();
@@ -2014,8 +2024,8 @@ public class AdministrarSuministroDAO implements AdministrarSuministroDAOLocal {
         suministroGruposReturn.add(tO_SuministroGrupo);
       }
     }
+    
     return suministroGruposReturn;
-
   }
 
   @Override

@@ -3118,74 +3118,76 @@ public class BussinessSuministro implements BussinessSuministroLocal {
       s = Sesion.getSesionComercial();
       TbSuministro suministro = administrarSuministroDAOLocal.buscarSuministroL(s, nunInscripcion);
       verificarSuministro(suministro);
-      String buscarMedidorAsignado =
-          administrarSuministroDAOLocal.buscarMedidorAsignado(s, nunInscripcion);
+      String buscarMedidorAsignado = administrarSuministroDAOLocal.buscarMedidorAsignado(s, nunInscripcion);
+      
       if (buscarMedidorAsignado.isEmpty()) {
-        throw new ExceptionAdministrarSuministro(
-            "NO SE PUEDE SECUENCIAR PORQUE SUMINISTRO NO TIENE ASIGNADO UN MEDIDOR");
+        throw new ExceptionAdministrarSuministro("NO SE PUEDE SECUENCIAR PORQUE SUMINISTRO NO TIENE ASIGNADO UN MEDIDOR");
       }
-      List<TableBeanBinding_DetalleClienteMedidor> ldcm =
-          beanBindingDAOLocal.buscarListaDetalleClienteMedidor(s, suministro);
+      
+      List<TableBeanBinding_DetalleClienteMedidor> ldcm = beanBindingDAOLocal.buscarListaDetalleClienteMedidor(s, suministro);
       String ultimo_mov = "";
+      
       if (ldcm.size() > 0 && ldcm.get(0) != null) {
         ultimo_mov = ldcm.get(ldcm.size() - 1).getId_tipo_movimiento();
       }
-      if (suministro.getIdTipoServicioT().equals(Parametro.IdTipoServicioT_AGUA.getVal())
-          || suministro.getIdTipoServicioT()
-              .equals(Parametro.IdTipoServicioT_AGUA_Y_DESAGUE.getVal())) {
-        TbConexionAgua conexionAgua =
-            administrarSuministroDAOLocal.buscarConexionAgua(s, nunInscripcion);
-        if (!conexionAgua.getIdSituacionConaguaT().toString()
-            .equals(Parametro.IdSituacionConexion_ACTIVA.getVal())) {
+      
+      boolean condition01 = suministro.getIdTipoServicioT().equals(Parametro.IdTipoServicioT_AGUA.getVal());
+      boolean condition02 = suministro.getIdTipoServicioT().equals(Parametro.IdTipoServicioT_AGUA_Y_DESAGUE.getVal());
+      
+      if (condition01 || condition02) {
+        TbConexionAgua conexionAgua = administrarSuministroDAOLocal.buscarConexionAgua(s, nunInscripcion);
+        
+        if (conexionAgua == null) {
+        	String msg = String.format("EL SUMINISTRO Nro: '%s', NO CUENTA CON UNA CONEXIÓN DE AGUA", nunInscripcion);
+            throw new ExceptionAdministrarSuministro(msg);
+        }
+        
+        boolean condition03 = !conexionAgua.getIdSituacionConaguaT().toString().equals(Parametro.IdSituacionConexion_ACTIVA.getVal());
+        boolean condition04 = ultimo_mov.equals(Parametro.IdTipoMovimientoT_RETIRO_TEMPORAL.getVal());
+		boolean condition05 = ultimo_mov.equals(Parametro.IdTipoMovimientoT_RETIRO_DEFINITIVO.getVal());
+        
+        if (condition03) {
           Parametro miParam = Parametro.getSituacionConexion(conexionAgua.getIdSituacionConaguaT());
-          throw new ExceptionAdministrarSuministro(
-              "EL SUMINISTRO CUENTA CON LA CONEXIÓN DE AGUA " + miParam.getDescripcion());
-        } else if (ultimo_mov.equals(Parametro.IdTipoMovimientoT_RETIRO_TEMPORAL.getVal())) {
-          throw new ExceptionAdministrarSuministro(
-              "NO SE PUEDE SECUENCIAR PORQUE EL MEDIDOR ESTÁ EN "
-                  + Parametro.IdTipoMovimientoT_RETIRO_TEMPORAL.getDescripcion());
-        } else if (ultimo_mov.equals(Parametro.IdTipoMovimientoT_RETIRO_DEFINITIVO.getVal())) {
-          throw new ExceptionAdministrarSuministro(
-              "NO SE PUEDE SECUENCIAR PORQUE EL MEDIDOR ESTÁ EN "
-                  + Parametro.IdTipoMovimientoT_RETIRO_DEFINITIVO.getDescripcion());
-        } // || ultimo_mov.equals("R") || ldcm.isEmpty()
+          throw new ExceptionAdministrarSuministro("EL SUMINISTRO CUENTA CON LA CONEXIÓN DE AGUA " + miParam.getDescripcion());
+        } else if (condition04) {
+          throw new ExceptionAdministrarSuministro("NO SE PUEDE SECUENCIAR PORQUE EL MEDIDOR ESTÁ EN " + Parametro.IdTipoMovimientoT_RETIRO_TEMPORAL.getDescripcion());
+        } else if (condition05) {
+          throw new ExceptionAdministrarSuministro("NO SE PUEDE SECUENCIAR PORQUE EL MEDIDOR ESTÁ EN " + Parametro.IdTipoMovimientoT_RETIRO_DEFINITIVO.getDescripcion());
+        }
       } else {
-        throw new ExceptionAdministrarSuministro("EL SUMINISTRO NO CUENTA CON EL SERVICIO DE AGUA");
+    	String msg = String.format("EL SUMINISTRO Nro: '%s', NO CUENTA CON EL SERVICIO DE AGUA", nunInscripcion);
+        throw new ExceptionAdministrarSuministro(msg);
       }
 
-      servicioUsuario.verificarUsuarioProvDist(suministro.getIdProvincia(),
-          suministro.getIdDistrito());
-      listaRutaLectura = administrarPadronLecturasDAOLocal.buscaRutaLecturaHabilitadas(s,
-          suministro.getIdProvincia(), suministro.getIdDistrito());
+      servicioUsuario.verificarUsuarioProvDist(suministro.getIdProvincia(), suministro.getIdDistrito());
+      listaRutaLectura = administrarPadronLecturasDAOLocal.buscaRutaLecturaHabilitadas(s, suministro.getIdProvincia(), suministro.getIdDistrito());
       evaluarSuministroSecuenciaLecturas(suministro, listaRutaLectura);
-      List<TbRutaLectura> listaRutasPasanSectorSuministro =
-          obtenerRutasLecturaDelSuministro(listaRutaLectura, suministro);
+      
+      List<TbRutaLectura> listaRutasPasanSectorSuministro = obtenerRutasLecturaDelSuministro(listaRutaLectura, suministro);
       suministroHeader = Utiles_Convert_Entidad_TO.convierteSuministroHeaderATO(suministro);
       listaRutaLecturaOT = obtenerListaOTRutaLectura(listaRutasPasanSectorSuministro);
       OrdenaListas.ordenarTO_ObjetoTipoPorId(listaRutaLecturaOT, true);
-      tbSecuenciaLectura =
-          administrarPadronLecturasDAOLocal.buscaSecuenciaLectura(s, nunInscripcion);
+      tbSecuenciaLectura = administrarPadronLecturasDAOLocal.buscaSecuenciaLectura(s, nunInscripcion);
       suministroSecuenciaLecturas = new SuministroSecuenciaRutasLecturas();
       suministroSecuenciaLecturas.setSuministroHeader(suministroHeader);
       suministroSecuenciaLecturas.setListaRutas(listaRutaLecturaOT);
       suministroSecuenciaLecturas.setSectorComercialSuministro("" + suministro.getIdSector());
+      
       if (tbSecuenciaLectura != null) {
         tbRutaLectura = tbSecuenciaLectura.getTbRutaLectura();
         int numCorrRutaLectura = tbRutaLectura.getNumCorrRutaLectura();
         suministroSecuenciaLecturas.setNumRutaLectura("" + tbRutaLectura.getIdRutaLectura());
         suministroSecuenciaLecturas.setNumCorrRutaLectura("" + numCorrRutaLectura);
         suministroSecuenciaLecturas.setObservacion(tbSecuenciaLectura.getObservacion());
-        suministroSecuenciaLecturas
-            .setSecuenciaLectura("" + tbSecuenciaLectura.getNumSecuenciaLectura());
-        suministroSecuenciaLecturas
-            .setSectorComercialRuta("" + tbRutaLectura.getIdSectorComercial());
-      } else {
+        suministroSecuenciaLecturas.setSecuenciaLectura("" + tbSecuenciaLectura.getNumSecuenciaLectura());
+        suministroSecuenciaLecturas.setSectorComercialRuta("" + tbRutaLectura.getIdSectorComercial());
       }
     } catch (Exception e) {
       throw e;
     } finally {
       Sesion.cerrarSession(s);
     }
+    
     return suministroSecuenciaLecturas;
   }
 
