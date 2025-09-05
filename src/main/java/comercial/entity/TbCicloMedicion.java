@@ -68,6 +68,7 @@ import jakarta.xml.bind.annotation.XmlTransient;
 public class TbCicloMedicion implements Serializable {
 
   private static final long serialVersionUID = 1L;
+  
   @EmbeddedId
   protected TbCicloMedicionPK tbCicloMedicionPK;
   @Column(name = "fec_apertura")

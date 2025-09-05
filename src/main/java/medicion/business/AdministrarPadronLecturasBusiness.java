@@ -2052,10 +2052,7 @@ public class AdministrarPadronLecturasBusiness implements AdministrarPadronLectu
     @Override
     public TbRutaAvanceMedicion buscarTbRutaAvanceMedicion(Session s, TbRutaAvanceMedicionPK tbRutaAvanceMedicionPK)
             throws Exception {
-
-        TbRutaAvanceMedicion avanceMedicion = null;
-        avanceMedicion = administrarPadronLecturasDAOLocal.buscarTbRutaAvanceMedicion(s, tbRutaAvanceMedicionPK);
-        return avanceMedicion;
+    	return administrarPadronLecturasDAOLocal.buscarTbRutaAvanceMedicion(s, tbRutaAvanceMedicionPK);
     }
 
     @Override
@@ -2065,8 +2062,7 @@ public class AdministrarPadronLecturasBusiness implements AdministrarPadronLectu
         Session s = null;
         try {
             s = Sesion.getSesionComercial();
-            lista = administrarPadronLecturasDAOLocal.buscarTbRutasAvanceMedicion(s, tbRutaAvanceMedicionPK);
-
+           lista = administrarPadronLecturasDAOLocal.buscarTbRutasAvanceMedicion(s, tbRutaAvanceMedicionPK);
         } finally {
             Sesion.cerrarSession(s);
         }
@@ -2310,8 +2306,7 @@ public class AdministrarPadronLecturasBusiness implements AdministrarPadronLectu
         Session s = null;
         try {
             s = Sesion.getSesionComercial();
-            numSuministrosSinSecuenciaLectura = administrarPadronLecturasDAOLocal
-                    .obtenerCantidadSuministros_SinSecuenciaLectura(s, id_provincia, id_distrito, id_ciclo);
+            numSuministrosSinSecuenciaLectura = administrarPadronLecturasDAOLocal.obtenerCantidadSuministros_SinSecuenciaLectura(s, id_provincia, id_distrito, id_ciclo);
         } finally {
             Sesion.cerrarSession(s);
         }

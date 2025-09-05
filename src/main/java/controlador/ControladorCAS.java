@@ -155,9 +155,6 @@ public class ControladorCAS {
     this.directorio_tmp = directorio_tmp;
   }
 
-
-  // *****************************************************************************************
-
   @RequestMapping(value = "generarCargaServSuminSinMedCateNoDom.htm")
   public @ResponseBody String generarCargaServSuminSinMedCateNoDom(ModelMap modelo,
       HttpServletRequest request) {
@@ -168,9 +165,9 @@ public class ControladorCAS {
       String logUser = servicioUsuario.getDniUsuario();
       List<ObjetoRegistrarAccion> list = new ArrayList(1);
       JSONArray arraySuministros = JSONArray.fromObject(request.getParameter("dataSum"));
+      
       for (int i = 0; i < arraySuministros.size(); i++) {
         JSONObject suministro = arraySuministros.getJSONObject(i);
-
 
         TbAccion tbAccion = new TbAccion();
         tbAccion.setFechaRegistro(Calendar.getInstance().getTime());

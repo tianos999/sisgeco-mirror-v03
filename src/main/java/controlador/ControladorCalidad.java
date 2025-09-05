@@ -482,22 +482,6 @@ public class ControladorCalidad {
                 exporter.setParameter(JRXlsExporterParameter.IS_DETECT_CELL_TYPE, Boolean.TRUE);
                 exporter.setParameter(JRXlsExporterParameter.IS_WHITE_PAGE_BACKGROUND, Boolean.FALSE);
                 exporter.setParameter(JRXlsExporterParameter.IS_REMOVE_EMPTY_SPACE_BETWEEN_ROWS, Boolean.TRUE);
-                // exporter.setParameter (JRXlsExporterParameter.IGNORE_PAGE_MARGINS, Boolean.TRUE); 
-                /*
-                 JRXlsExporter exporter = new JRXlsExporter ();
-                 exporter.setParameter (JRExporterParameter.JASPER_PRINT, jasperPrint);
-                 exporter.setParameter (JRExporterParameter.OUTPUT_FILE_NAME, xlsFileName);
-                 exporter.setParameter (JRXlsExporterParameter.IS_ONE_PAGE_PER_SHEET, Boolean.TRUE);
-                 exporter.exportReport ();
-                 -----
-                 * ExporterXLS JRXlsExporter = new JRXlsExporter ();
-                 exporterXLS.setParameter (JRXlsExporterParameter.JA SPER_PRINT, impresion);
-                 exporterXLS.setParameter (JRXlsExporterParameter.OU TPUT_STREAM, outputByteArray);
-                 exporterXLS.setParameter (JRXlsExporterParameter.IS _ONE_PAGE_PER_SHEET, Boolean.FALSE);
-                 exporterXLS.setParameter (JRXlsExporterParameter.IS _AUTO_DETECT_CELL_TYPE, Boolean.TRUE);
-                 exporterXLS.setParameter (JRXlsExporterParameter.IS _WHITE_PAGE_BACKGROUND, Boolean.FALSE);
-                 exporterXLS.setParameter (JRXlsExporterParameter.IS _REMOVE_EMPTY_SPACE_BETWEEN_ROWS, Boolean.TRUE); 
-                 */
             }
             if (exporter != null) {
                 exporter.exportReport();
@@ -585,9 +569,7 @@ public class ControladorCalidad {
                     respuesta.setMensaje(" YA INGRESARON TODOS LOS DATOS DE INSPECCIÓN DE LOS SUMINISTROS PARA EL DÍA " + fechaProgramada);
                 } else {
                     respuesta.setData(array_devuelto.toString());
-
                 }
-
             } else {
                 respuesta.setData("");
                 respuesta.setId(TO_Respuesta.FRACASO);
@@ -614,8 +596,6 @@ public class ControladorCalidad {
             Integer tipo_generado = Util_Request.getInt(req, "tipo_generado");
             String array_suministros = Util_Request.getString(req, "array_suministros");
             array_suministros = (array_suministros == null ? "" : array_suministros);
-            //System.out.println("usuarioRegistro=" + usuarioRegistro);
-            //System.out.println("idProvincia=" + idProvincia + "-idDistrito=" + idDistrito + "-fecha_inicio=" + fecha_inicio + "-inicio=" + inicio + "-cantidadMuestras=" + cantidadMuestras + "-tipo_generado=" + tipo_generado + "-array_suministros=" + array_suministros + "-usuarioRegistro=" + usuarioRegistro);
             respuesta = calidadBusiness.generarMuestraAleatoriaCloroResidualRedesDeDistribucion(idProvincia, idDistrito, inicio, cantidadMuestras, tipo_generado, array_suministros);
         } catch (Exception e) {
             respuesta.setId(TO_Respuesta.ERROR_EXCEPCION);

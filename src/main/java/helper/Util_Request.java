@@ -91,17 +91,18 @@ public class Util_Request {
 	public static Integer getInt(HttpServletRequest request, String name) {
 
 		Integer out = null;
-		String stringParameter = request.getParameter(name);
-		boolean condition01 = StringUtils.isBlank(stringParameter);
-		boolean condition02 = StringUtils.isNumeric(stringParameter);
-
-		if (condition01 || !condition02) {
-			return out;
-		}
-
+		
 		try {
-			out = Integer.parseInt(stringParameter.trim(), 10);
+			String stringParameter = request.getParameter(name);
+			boolean condition01 = StringUtils.isNotBlank(stringParameter);
+			
+			if (condition01) {
+				out = Integer.parseInt(stringParameter.trim(), 10);
+			}
+			
 		} catch (NumberFormatException e) {
+			verlog.error(e.toString(), e);
+		} catch (Exception e) {
 			verlog.error(e.toString(), e);
 		}
 

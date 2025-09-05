@@ -16,6 +16,17 @@ public class EstadoLectura implements Serializable {
   private String tipoCritica;
 
   public EstadoLectura() {}
+  
+  public EstadoLectura(
+	BigInteger numInscripcion, BigInteger numHistoricoLectura, 
+	boolean lecturaFlagCriticada, boolean lecturaFlagFinal, String tipoCritica) {
+	  
+	  this.numInscripcion = numInscripcion;
+	  this.numHistoricoLectura = numHistoricoLectura;
+	  this.lecturaFlagCriticada = lecturaFlagCriticada;
+	  this.lecturaFlagFinal = lecturaFlagFinal;
+	  this.tipoCritica = tipoCritica;
+  }
 
   public boolean isLecturaFlagCriticada() {
     return lecturaFlagCriticada;

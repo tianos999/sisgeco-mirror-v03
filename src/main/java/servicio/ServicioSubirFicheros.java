@@ -168,6 +168,7 @@ public class ServicioSubirFicheros {
     public String guardarFicheroCatastro(SubirFichero subirFichero) throws ExceptionUpDownFile {
         String rpta = "";
         boolean confirmaaccion = false;
+        
         if (subirFichero != null && subirFichero.getNumInscripcionSubirFicheroCastro() != null && subirFichero.getTipoDocSubirFicheroCastro() != null) {
 
             String nombreArchivo = subirFichero.getNombreSubida();
@@ -184,6 +185,7 @@ public class ServicioSubirFicheros {
             TbSuministro tbSuministro = null;
             TbSolicitudServicio tbSolicitudServicio = null;
             boolean permitirAnulados = false;
+            
             try {
                 if (opcion == 1) {
                     try {
@@ -248,8 +250,6 @@ public class ServicioSubirFicheros {
                 subirFichero.setSubidaExitosa(false);
             }
         } else {
-//            File file = new File(directorioDestino + subirFichero.getNombreSubida());
-//            file.delete();
             rpta = "ERROR:EL SUMINISTRO O LA SOLICITUD NO EXISTEN";
             subirFichero.setSubidaExitosa(false);
         }
@@ -338,9 +338,6 @@ public class ServicioSubirFicheros {
             case 4:
                 temp.setNombre(ParseExcel.getContenidoNoEmpty(celda));
                 break;
-//            case 5:
-//                temp.setCategoria(ParseExcel.getContenidoNoEmpty(celda));
-//                break;
             case 6:
                 temp.setIdMedidor(ParseExcel.getContenidoNoEmpty(celda));
                 break;
@@ -381,6 +378,7 @@ public class ServicioSubirFicheros {
     private boolean verificaCodigoLecturaImpedimento(int celdaCodigoLectura, Cell celda) throws ParseExcelException{
         boolean esImpedimento = Boolean.TRUE;
         List<TbMedicionCodigos> buscarCodigosLectura = myDelegateMedicion.buscarCodigosLectura();
+        
         for (TbMedicionCodigos tbMedicionCodigos : buscarCodigosLectura) {
             if (tbMedicionCodigos.getId() == celdaCodigoLectura) {
                 if(!tbMedicionCodigos.getFlagHabilitado()){
@@ -405,6 +403,7 @@ public class ServicioSubirFicheros {
                 break;
             }
         }
+        
         return esImpedimento;
     }
 
@@ -603,6 +602,7 @@ public class ServicioSubirFicheros {
             this.mapNombreColumnas = mapNombreColumnas;
         }
     }
+    
     private Workbook obtenerLibroAvanceLecturas(SubirFicheroAvanceLecturas subirFicheroAvanceLecturas) throws FileNotFoundException, Exception {
         Workbook libro = null;
         FileItem fileItem = subirFicheroAvanceLecturas.getFileItem();
@@ -631,15 +631,14 @@ public class ServicioSubirFicheros {
         Cell celdaProvincia = null;
         Cell celdaDistrito = null;
         Cell celdaSector = null;
-//        Cell celdaRuta = null;
         Cell celdaCiclo = null;
         Cell celdaPeriodo = null;
+        
         try {
             celda = hoja.getCell(5, 2);
             celdaProvincia = hoja.getCell(1, 1);
             celdaDistrito = hoja.getCell(1, 2);
             celdaSector = hoja.getCell(1, 3);
-//            celdaRuta = hoja.getCell(1, 4);
             celdaCiclo = hoja.getCell(1, 4);
             celdaPeriodo = hoja.getCell(3, 1);
         } catch (ArrayIndexOutOfBoundsException aioobe) {
@@ -650,6 +649,7 @@ public class ServicioSubirFicheros {
             }
             throw new RuntimeException("NO SE PUEDEN LEER DATOS DEL ARCHIVO, NO ES UN ARCHIVO DE PADRON DE LECTURAS");
         }
+        
         if (celda == null) {
             throw new RuntimeException("NO ES UN ARCHIVO DE PADRON DE LECTURAS");
         }
@@ -686,15 +686,6 @@ public class ServicioSubirFicheros {
         } catch (NumberFormatException nfe) {
             throw new RuntimeException("NO SE PUEDE LEER EL SECTOR DEL PADRON DE LECTURAS");
         }
-//        if (celdaRuta == null) {
-//            throw new RuntimeException("NO SE PUEDE LEER LA RUTA DEL PADRON DE LECTURAS");
-//        }
-//        contenido = celdaRuta.getContents().trim();
-//        try {
-//            idRutaPadronLecturas = Integer.parseInt(contenido);
-//        } catch (NumberFormatException nfe) {
-//            throw new RuntimeException("NO SE PUEDE LEER LA RUTA DEL PADRON DE LECTURAS");
-//        }
         if (celdaCiclo == null) {
             throw new RuntimeException("NO SE PUEDE LEER EL CICLO DEL PADRON DE LECTURAS");
         }
@@ -708,6 +699,7 @@ public class ServicioSubirFicheros {
             throw new RuntimeException("NO SE PUEDE LEER EL PERIODO DEL PADRON DE LECTURAS");
         }
         contenido = celdaPeriodo.getContents().trim();
+        
         try {
             String periodo = contenido.split(":")[1].trim();
             idMesPeriodo = Integer.parseInt(periodo.split("-")[0]);
@@ -722,7 +714,6 @@ public class ServicioSubirFicheros {
         cfal.setIdDistritoPadronLecturas(idDistritoPadronLecturas);
         cfal.setIdProvinciaPadronLecturas(idProvinciaPadronLecturas);
         cfal.setIdSectorPadronLecturas(idSectorPadronLecturas);
-//        cfal.setIdRutaPadronLecturas(idRutaPadronLecturas);
         cfal.setIdCicloPadronLecturas(idCicloPadronLecturas);
         cfal.setAnioPeriodo(idAnioPeriodo);
         cfal.setMesPeriodo(idMesPeriodo);
@@ -824,6 +815,7 @@ public class ServicioSubirFicheros {
         int inicioNombreColumnas = 6;
         int inicioFilaLectura = 7;
         int inicioColumnaLectura = 0;
+        
         for (int i = inicioFilaLectura; i < hoja.getRows(); i++) {
             me_TableBeanBindingFileExcelAvanceLecturas temp = new me_TableBeanBindingFileExcelAvanceLecturas();
             Cell celdaVerificacion = hoja.getCell(0, i);
@@ -861,18 +853,11 @@ public class ServicioSubirFicheros {
         ArrayList<ParseExcelException> lecturasConMalFormato = evaluacionAvanceLecturas.getLecturasConMalFormato();
         ArrayList<me_TableBeanBindingFileExcelAvanceLecturas> lecturasCorrectas = evaluacionAvanceLecturas.getLecturasCorrectas();
         HashMap<String, String> mapNombreColumnas = evaluacionAvanceLecturas.getMapNombreColumnas();
-//        verlog.debug("CORRECTAS");
-//        for (me_TableBeanBindingFileExcelAvanceLecturas tableBeanBindingFileExcelAvanceLecturas : lecturasCorrectas) {
-//            verlog.debug("" + tableBeanBindingFileExcelAvanceLecturas.getNumInscripcion());
-//        }
-//        verlog.debug("MAL FORMATO");
-//        for (ParseExcelException parseExcelException : lecturasConMalFormato) {
-//            verlog.debug("" + parseExcelException.getMessage());
-//        }
 
         if (lecturasConMalFormato.isEmpty() && lecturasCorrectas.isEmpty()) {
             throw new RuntimeException("NO EXISTEN REGISTROS A GUARDAR");
         }
+        
         LevantaLecturaRechazo lecturaRechazo = myDelegateMedicion.obtenerAvanceLecturaRechazados(lecturasCorrectas);
         lecturaRechazo.setParseExcelExceptions(lecturasConMalFormato);
         ArrayList<LecturaSuministroError> lecturasInconsistentes = lecturaRechazo.getLecturas();
@@ -898,7 +883,9 @@ public class ServicioSubirFicheros {
 
     public String guardaryReadFicheroAvanceLecturas(SubirFicheroAvanceLecturas subirFicheroAvanceLecturas) {
         Workbook libro = null;
+        
         if (existeArchivoAvanceLecturas(subirFicheroAvanceLecturas)) {
+        	
             try {
                 libro = obtenerLibroAvanceLecturas(subirFicheroAvanceLecturas);
                 Sheet hoja = libro.getSheet(0);
@@ -911,6 +898,7 @@ public class ServicioSubirFicheros {
                 int idMesPeriodoPadronLecturas = cfal.getMesPeriodo();
                 verlog.info("verifica si las rutas de lecturas esta cerrada");
                 verificaRutasLecturasCerradas(idProvinciaPadronLecturas, idDistritoPadronLecturas);
+                
                 try {
                     TbCronogramaFacturacion cronogramaFacturacion = myDelegateFacturacion.obtenerCronograma(new TbCronogramaFacturacionPK(idAnioPeriodoPadronLecturas, idMesPeriodoPadronLecturas, idProvinciaPadronLecturas, idDistritoPadronLecturas, idCicloPadronLecturas));
                     if (cronogramaFacturacion != null) {
@@ -965,9 +953,15 @@ public class ServicioSubirFicheros {
 
     private void verificaRutasLecturasCerradas(Integer idProvincia, Integer idDistrito) throws Exception {
         List<TbRutaLectura> rutasLectura = this.myDelegateMedicion.buscaRutaLectura(idProvincia, idDistrito);
+        
         for (TbRutaLectura tbRutaLectura : rutasLectura) {
             if (tbRutaLectura.getFlagRutaCerrada()) {
-                throw new Exception("EXISTEN RUTAS QUE ESTAN CERRADAS. LA RUTA " + tbRutaLectura.getDescripcion() + " SE ENCUENTRA CERRADA");
+                String msg = String.format(
+            		"LAS SIGUIENTE RUTA SE ENCUENTRA CERRADA. <ul><li style='text-align: left;'>ID: '%s'</li><li style='text-align: left;'>DESCRIPCION: '%s'</li></ul>", 
+            		tbRutaLectura.getNumCorrRutaLectura(),
+            		tbRutaLectura.getDescripcion()
+        		);
+            	throw new Exception(msg);
             }
         }
     }
@@ -1020,6 +1014,7 @@ public class ServicioSubirFicheros {
         Sheet hoja = libro.getSheet(0);
         HashSet<TableBeanBindingFileExcelCriticas> hs = new HashSet<TableBeanBindingFileExcelCriticas>();
         int inicioNombreColumnas = 0;
+        
         for (int i = 1; i < hoja.getRows(); i++) {
             TableBeanBindingFileExcelCriticas temp = new TableBeanBindingFileExcelCriticas();
             Cell celdaVerificacion = hoja.getCell(0, i);
@@ -1101,8 +1096,8 @@ public class ServicioSubirFicheros {
         subirFicheroCriticas.setListaParse(listaParse);
         subirFicheroCriticas.setMapaMensajesParse(mapaMensajesParse);
         List<TableBeanBindingFileExcelCriticas> arrayList = new ArrayList<TableBeanBindingFileExcelCriticas>(listaRepetidos);
+        
         Collections.sort(arrayList, new Comparator<TableBeanBindingFileExcelCriticas>() {
-
             @Override
             public int compare(TableBeanBindingFileExcelCriticas o1, TableBeanBindingFileExcelCriticas o2) {
                 return (int) (o1.getNumInscripcion() - o2.getNumInscripcion());
@@ -1117,8 +1112,8 @@ public class ServicioSubirFicheros {
         subirFicheroCuotasConvenioEncargado.setMensaje("EL PROCESO DE VERIFICACI&Oacute;N ARROJ&Oacute; LO SIGUIENTE");
         subirFicheroCuotasConvenioEncargado.setListaParse(listaParse);
         List<TableBeanBindingFileExcelCuotasConvenioEncargo> arrayList = new ArrayList<TableBeanBindingFileExcelCuotasConvenioEncargo>(listaRepetidos);
+        
         Collections.sort(arrayList, new Comparator<TableBeanBindingFileExcelCuotasConvenioEncargo>() {
-
             @Override
             public int compare(TableBeanBindingFileExcelCuotasConvenioEncargo o1, TableBeanBindingFileExcelCuotasConvenioEncargo o2) {
                 return (int) (o1.getNumInscripcion() - o2.getNumInscripcion());
@@ -1145,28 +1140,11 @@ public class ServicioSubirFicheros {
         return true;
     }
 
-    /*   private boolean verificarRutaAbiertaArchivoCuotasConvenioEncargo(SubirFicheroCuotasConvenioEncargado subirFicheroCuotasConvenioEncargado, List<TableBeanBindingFileExcelCuotasConvenioEncargo> listaCuotasConvenio) throws Exception {
-     Long num_inscripcion_aux;
-     num_inscripcion_aux = listaCuotasConvenio.get(0).getNumInscripcion();
-     TbSecuenciaLectura secuenciaLectura = myDelegateMedicion.buscar_TbSecuenciaLectura(num_inscripcion_aux);
-     if (secuenciaLectura == null) {
-     throw new ExceptionAdministrarPadronLecturas("NO EXISTE SECUENCIA DE LECTURA PARA EL SUMINISTRO " + num_inscripcion_aux);
-     }
-     TbRutaAvanceMedicion avanceMedicion = myDelegateMedicion.buscarRutaAvanceMedicionByRutaLectura(secuenciaLectura.getTbSecuenciaLecturaPK().getNumCorrRutaLectura());
-     if (avanceMedicion == null) {
-     subirFicheroCriticas.vaciarListas();
-     subirFicheroCriticas.setSubidaExitosa(false);
-     subirFicheroCriticas.setMensaje("LA RUTA SE ENCUENTRA CERRADA, LAS LECTURAS NO PUEDEN SER CARGADAS");
-     return false;
-     }
-     return true;
-     }*/
     private void notificarExitoEnProcesoArchivoCritica(SubirFicheroCriticas subirFicheroCriticas, List<TableBeanBindingFileExcelCriticas> listaCriticas, TO_CriticasLecturasMasivo criticasLecturasMasivo) throws Exception {
         subirFicheroCriticas.setMensaje("SE PROCES&Oacute; ARCHIVO, REGISTROS OBVIADOS: " + criticasLecturasMasivo.getLecturasObviadas().size() + " REGISTROS PROCESADOS: " + (listaCriticas.size() - criticasLecturasMasivo.getLecturasObviadas().size()));
         subirFicheroCriticas.setSubidaExitosa(Boolean.TRUE);
         subirFicheroCriticas.setProcesoExitoso(Boolean.TRUE);
         subirFicheroCriticas.setListaCriticasLeidas(listaCriticas);
-
     }
 
     private void notificarExitoEnProcesoArchivoCuotaConvenioEncargo(SubirFicheroCuotasConvenioEncargado subirFicheroCuotasConvenioEncargado, List<TableBeanBindingFileExcelCuotasConvenioEncargo> listaCuotaConvenioEncargo, TO_CuotasConvenioEncargo cuotasConvenioEncargo) throws Exception {
@@ -1174,7 +1152,6 @@ public class ServicioSubirFicheros {
         subirFicheroCuotasConvenioEncargado.setSubidaExitosa(Boolean.TRUE);
         subirFicheroCuotasConvenioEncargado.setProcesoExitoso(Boolean.TRUE);
         subirFicheroCuotasConvenioEncargado.setListaCuotasConvenioLeidas(listaCuotaConvenioEncargo);
-
     }
 
     private void notificarExitoSubidaArchivoCritica(SubirFicheroCriticas subirFicheroCriticas, TO_CriticasLecturasMasivo criticasLecturasMasivo) {
@@ -1193,8 +1170,8 @@ public class ServicioSubirFicheros {
 
     private void verificarProcesarFicheroCriticas(SubirFicheroCriticas subirFicheroCriticas) {
         File f = null;
+        
         try {
-            // verlog.debug(subirFicheroCriticas.getCriticasLecturasMasivo().toString());
             f = new File(directorioDestino + subirFicheroCriticas.getNombreNeoFile());
             subirFicheroCriticas.getFileItem().write(f);
             String nombreNeoFile = subirFicheroCriticas.getNombreNeoFile();
@@ -1299,11 +1276,10 @@ public class ServicioSubirFicheros {
     public String subirFicheroPadronLecturasMasivo(SubirFicheroPadronLecturasMasivo subirFichero) {
         String rpta = "";
         boolean confirmaaccion = true;
+        
         if (subirFichero != null) {
             try {
                 if (confirmaaccion) {
-                    //tbDocumentosEscaneados.setIdOperador(subirFichero.getDniUsuario());
-                    //myDelegateCatastro.guardarDocumentoEscaneadoSuministro(tbDocumentosEscaneados);
                     File f = new File(directorioDestino + subirFichero.getNombreSubida());
                     subirFichero.getFileItem().write(f);
                     subirFichero.setSubidaExitosa(true);
@@ -1424,6 +1400,7 @@ public class ServicioSubirFicheros {
         String idUsuario;
         TO_ResultadoArchivoCobradoEntidadFinanciera toResultadoArchivoCobradoEntidadFinanciera;
         Parametro entidadFinanciera;
+        
         try{
             verlog.info("Iniciando proceso de archivo de bancos...");
             s = Sesion.getSesionComercial();
@@ -1565,7 +1542,7 @@ public class ServicioSubirFicheros {
             } catch (Exception ex) {
                 subirFicheroAvanceMuestreo.setMensaje("ERROR: " + ex.getMessage());
                 subirFicheroAvanceMuestreo.setSubidaExitosa(false);
-                verlog.warn("ERRORwwwww: ", ex);
+                verlog.warn("ERROR: ", ex);
                 verlog.debug("ERROR: " + ex.getMessage());
             } finally {
                 if (libro != null) {
@@ -2171,8 +2148,7 @@ public class ServicioSubirFicheros {
     private TbPlanillaBancos obtenerPlanillaBcoProcesado(Session s, String planillaEntFin, String idEntFin)throws Exception{
         return businessPagosLocal.obtenerPlanillaBcoProcesado(s, planillaEntFin, idEntFin);
     }
-    //************************************************************************** 
-
+    
     public AdministrarAlertasDAO getAdministrarAlertasDAO() {
         return administrarAlertasDAO;
     }
@@ -2191,7 +2167,6 @@ public class ServicioSubirFicheros {
 
     public void setDirectorioDestino(String directorioDestino) {
         this.directorioDestino = directorioDestino;
-
     }
 
     public String getDirectorioDestino() {
@@ -2283,6 +2258,7 @@ public class ServicioSubirFicheros {
         Workbook libro = null;
         SubirFicheroAvanceLecturas subirFicheroAvanceLecturas = new SubirFicheroAvanceLecturas();
         File archivo = new File(archivoLectura);
+        
         if (archivo.exists()) {
             try {
                 InputStream in = new FileInputStream(archivo);
@@ -2346,6 +2322,7 @@ public class ServicioSubirFicheros {
         }
         return subirFicheroAvanceLecturas;
     }
+    
     /*FIN Cambiando la forma de subir las lecturas*/
     public synchronized void guardaryReadFicheroSuministroProgramaCortesManual(SubirFicheroSuministroProgramaCortesManual subirFicheroSuministroProgramaCortesManual) {
         verlog.info("guardaryReadFicheroSuministroProgramaCortesManual1");
@@ -2737,12 +2714,13 @@ public class ServicioSubirFicheros {
                 }
             }
             suministrosRechazados.setListaSuministroRechazadoInconsistencia(listaSuministroRechazadoInconsistencia);
+            
             if (!listaSuministroRechazadoInconsistencia.isEmpty()) {
                 ExceptionSuministroRechazado.ErrorSuministro[] values = ExceptionSuministroRechazado.ErrorSuministro.values();
                 ArrayList<String> mensajesErrorSuministroRechazado = new ArrayList<String>();
+                
                 for (ExceptionSuministroRechazado.ErrorSuministro error : values) {
                     mensajesErrorSuministroRechazado.add(error.getDescripcion());
-//                    System.out.print("MENSAJES: " + error.toString());
                 }
                 suministrosRechazados.setListaMensajesErrorSuministroRechazado(mensajesErrorSuministroRechazado);
             }
@@ -2776,7 +2754,6 @@ public class ServicioSubirFicheros {
                     TO_SuministroDatos to_SuministroDatos = new TO_SuministroDatos();
                     to_SuministroDatos.setNumInscripcion(numInscripcion);
                     String codCat = Funciones.generarCodigoCatastral(tbSuministro.getIdProvincia(), tbSuministro.getIdDistrito(), tbSuministro.getIdSector(), tbSuministro.getIdManzana(), tbSuministro.getLote(), tbSuministro.getSublote());
-//                    System.out.println("codigoCatastral : " + codCat);
                     to_SuministroDatos.setCodigoCatastral(codCat);
                     to_SuministroDatos.setNombreCliente(tbSuministro.getNombreTitularSuministro());
                     to_SuministroDatos.setDireccionPredio(tbSuministro.getDireccionPredio());
@@ -2791,6 +2768,7 @@ public class ServicioSubirFicheros {
         
         return suministrosAceptados;
     }
+    
     // FIN SUBIR FICHERO GESTION COBRANZA
     public synchronized void guardaryReadFicheroSuministroCargaTrabajoOperadorManual(SubirFicheroSuministroCargaTrabajoOperadorManual subirFicheroSuministroCargaTrabajoOperadorManual) {
         verlog.info("guardaryReadFicheroSuministroCargaTrabajoOperadorManual");
@@ -2870,6 +2848,7 @@ public class ServicioSubirFicheros {
                 }
             }
         }
+        
         for (int i = 0; i < hoja.getColumns(); i++) {
             Cell celdaNombreCol = hoja.getCell(i, inicioNombreColumnas);
             String contents = celdaNombreCol.getContents();
@@ -2881,6 +2860,7 @@ public class ServicioSubirFicheros {
             }            
             mapNombreColumnas.put(caracter.toString(), contents);
         }
+        
         EvaluacionSuministrosCargaTrabajoOperador evaluacionSuministrosCargaTrabajoOperador = new EvaluacionSuministrosCargaTrabajoOperador();
         evaluacionSuministrosCargaTrabajoOperador.setSuministrosConMalFormato(suministrosConMalFormato);
         evaluacionSuministrosCargaTrabajoOperador.setSuministrosCorrectos(suministrosCorrectos);
@@ -2940,6 +2920,7 @@ public class ServicioSubirFicheros {
             throw new RuntimeException(mensaje);
         }
     }
+    
     private void cargarAvanceSuministrosArchivoExcelCargaTrabajoOperadorManual(EvaluacionSuministrosCargaTrabajoOperador evaluacionSuministrosCargaTrabajoOperador, SubirFicheroSuministroCargaTrabajoOperadorManual subirFicheroSuministroCargaTrabajoOperadorManual) throws Exception {
         ArrayList<Long> suministrosCorrectos = evaluacionSuministrosCargaTrabajoOperador.getSuministrosCorrectos();
 
@@ -2953,7 +2934,6 @@ public class ServicioSubirFicheros {
                 subirFicheroSuministroCargaTrabajoOperadorManual.setArchivoProcesado(Boolean.TRUE);
                 subirFicheroSuministroCargaTrabajoOperadorManual.setMensajeArchivoProcesado("NO HAY SUMINISTROS APTOS PARA GENERAR PROGRAMA DE CORTE");
             }
-
         } catch (Exception re) {
             subirFicheroSuministroCargaTrabajoOperadorManual.setArchivoProcesado(Boolean.FALSE);
             subirFicheroSuministroCargaTrabajoOperadorManual.setMensajeArchivoProcesado(re.getMessage());

@@ -2,77 +2,77 @@
 <Context path="/SISGECO"
 	swallowOutput="true">
 	<Parameter name="entorno" override="false"
-		value="${sisgeco.entorno}" />
+		value="desarrollo" />
 	<Resource auth="Container" closeMethod="close"
 		driverClassName="org.postgresql.Driver" initialSize="1" maxTotal="8"
 		maxIdle="1" name="jdbc/sistemaComercial"
-		password="${sisgeco.comercial.candado}" removeAbandonedOnBorrow="true"
+		password="8*Fik0xB$u5w_Bv+" removeAbandonedOnBorrow="true"
 		removeAbandonedTimeout="60" testOnBorrow="true" testOnReturn="true"
 		testWhileIdle="true" type="javax.sql.DataSource"
-		url="jdbc:postgresql://${sisgeco.comercial.servidor}:${sisgeco.comercial.puerto}/${sisgeco.comercial.bd}?authenticationMethod=md5"
-		username="${sisgeco.comercial.usuario}" validationQuery="SELECT 1" />
+		url="jdbc:postgresql://38.210.173.72:5432/sisgeco_comercial_dev"
+		username="sesuser" validationQuery="SELECT 1" />
 	<Resource auth="Container" closeMethod="close"
 		driverClassName="org.postgresql.Driver" initialSize="1" maxTotal="8"
 		maxIdle="1" name="jdbc/sistemaComercialProcesos"
-		password="${sisgeco.comercial.candado}" removeAbandonedOnBorrow="true"
+		password="8*Fik0xB$u5w_Bv+" removeAbandonedOnBorrow="true"
 		removeAbandonedTimeout="60" testOnBorrow="true" testOnReturn="true"
 		testWhileIdle="true" type="javax.sql.DataSource"
-		url="jdbc:postgresql://${sisgeco.comercial.servidor}:${sisgeco.comercial.puerto}/${sisgeco.comercial.bd}?authenticationMethod=md5"
-		username="${sisgeco.comercial.usuario}" validationQuery="SELECT 1" />
+		url="jdbc:postgresql://38.210.173.72:5432/sisgeco_comercial_dev"
+		username="sesuser" validationQuery="SELECT 1" />
 	<Resource auth="Container" closeMethod="close"
 		driverClassName="org.postgresql.Driver" initialSize="1" maxTotal="8"
 		maxIdle="1" name="jdbc/sistemaComercialReportes"
-		password="${sisgeco.comercial.candado}" removeAbandonedOnBorrow="true"
+		password="8*Fik0xB$u5w_Bv+" removeAbandonedOnBorrow="true"
 		removeAbandonedTimeout="60" testOnBorrow="true" testOnReturn="true"
 		testWhileIdle="true" type="javax.sql.DataSource"
-		url="jdbc:postgresql://${sisgeco.comercial.servidor}:${sisgeco.comercial.puerto}/${sisgeco.comercial.bd}?authenticationMethod=md5"
-		username="${sisgeco.comercial.usuario}" validationQuery="SELECT 1" />
+		url="jdbc:postgresql://38.210.173.72:5432/sisgeco_comercial_dev"
+		username="sesuser" validationQuery="SELECT 1" />
 	<Resource auth="Container" closeMethod="close"
 		driverClassName="org.postgresql.Driver" initialSize="1" maxTotal="8"
 		maxIdle="1" name="jdbc/sistemaComercialAlertas"
-		password="${sisgeco.comercial.candado}" removeAbandonedOnBorrow="true"
+		password="8*Fik0xB$u5w_Bv+" removeAbandonedOnBorrow="true"
 		removeAbandonedTimeout="60" testOnBorrow="true" testOnReturn="true"
 		testWhileIdle="true" type="javax.sql.DataSource"
-		url="jdbc:postgresql://${sisgeco.comercial.servidor}:${sisgeco.comercial.puerto}/${sisgeco.comercial.bd}?authenticationMethod=md5"
-		username="${sisgeco.comercial.usuario}" validationQuery="SELECT 1" />
+		url="jdbc:postgresql://38.210.173.72:5432/sisgeco_comercial_dev"
+		username="sesuser" validationQuery="SELECT 1" />
 	<Resource auth="Container" closeMethod="close"
 		driverClassName="org.postgresql.Driver" initialSize="1" maxTotal="8"
 		maxIdle="1" name="jdbc/sistemaComercialAnalisis"
-		password="${sisgeco.comercial.candado}" removeAbandonedOnBorrow="true"
+		password="8*Fik0xB$u5w_Bv+" removeAbandonedOnBorrow="true"
 		removeAbandonedTimeout="60" testOnBorrow="true" testOnReturn="true"
 		testWhileIdle="true" type="javax.sql.DataSource"
-		url="jdbc:postgresql://${sisgeco.comercial.servidor}:${sisgeco.comercial.puerto}/${sisgeco.comercial.bd}?authenticationMethod=md5"
-		username="${sisgeco.comercial.usuario}" validationQuery="SELECT 1" />
+		url="jdbc:postgresql://38.210.173.72:5432/sisgeco_comercial_dev"
+		username="sesuser" validationQuery="SELECT 1" />
 	<Resource auth="Container" closeMethod="close"
 		driverClassName="org.postgresql.Driver" initialSize="1" maxTotal="8"
 		maxIdle="1" name="jdbc/sistemaComercialContabilidad"
-		password="${sisgeco.comercial.candado}" removeAbandonedOnBorrow="true"
+		password="8*Fik0xB$u5w_Bv+" removeAbandonedOnBorrow="true"
 		removeAbandonedTimeout="60" testOnBorrow="true" testOnReturn="true"
 		testWhileIdle="true" type="javax.sql.DataSource"
-		url="jdbc:postgresql://${sisgeco.comercial.servidor}:${sisgeco.comercial.puerto}/${sisgeco.comercial.bd}?authenticationMethod=md5"
-		username="${sisgeco.comercial.usuario}" validationQuery="SELECT 1" />
+		url="jdbc:postgresql://38.210.173.72:5432/sisgeco_comercial_dev"
+		username="sesuser" validationQuery="SELECT 1" />
 	<Resource auth="Container" closeMethod="close"
 		driverClassName="org.postgresql.Driver" initialSize="1" maxTotal="8"
 		maxIdle="1" name="jdbc/sistemaComercialConsultas"
-		password="${sisgeco.comercial.candado}" removeAbandonedOnBorrow="true"
+		password="8*Fik0xB$u5w_Bv+" removeAbandonedOnBorrow="true"
 		removeAbandonedTimeout="60" testOnBorrow="true" testOnReturn="true"
 		testWhileIdle="true" type="javax.sql.DataSource"
-		url="jdbc:postgresql://${sisgeco.comercial.servidor}:${sisgeco.comercial.puerto}/${sisgeco.comercial.bd}?authenticationMethod=md5"
-		username="${sisgeco.comercial.usuario}" validationQuery="SELECT 1" />
+		url="jdbc:postgresql://38.210.173.72:5432/sisgeco_comercial_dev"
+		username="sesuser" validationQuery="SELECT 1" />
 	<Resource auth="Container" closeMethod="close"
 		driverClassName="org.postgresql.Driver" initialSize="1" maxTotal="8"
 		maxIdle="1" name="jdbc/seguridad_comercial"
-		password="${sisgeco.comercial.candado}" removeAbandonedOnBorrow="true"
+		password="8*Fik0xB$u5w_Bv+" removeAbandonedOnBorrow="true"
 		removeAbandonedTimeout="60" testOnBorrow="true" testOnReturn="true"
 		testWhileIdle="true" type="javax.sql.DataSource"
-		url="jdbc:postgresql://${sisgeco.comercial.servidor}:${sisgeco.comercial.puerto}/${sisgeco.seguridad.bd}?authenticationMethod=md5"
-		username="${sisgeco.comercial.usuario}" validationQuery="SELECT 1" />
+		url="jdbc:postgresql://38.210.173.72:5432/sisgeco_seguridad_dev"
+		username="sesuser" validationQuery="SELECT 1" />
 	<Resource auth="Container" closeMethod="close"
 		driverClassName="org.postgresql.Driver" initialSize="1" maxTotal="8"
 		maxIdle="1" name="jdbc/sistemaComercialService"
-		password="${sisgeco.comercial.candado}" removeAbandonedOnBorrow="true"
+		password="8*Fik0xB$u5w_Bv+" removeAbandonedOnBorrow="true"
 		removeAbandonedTimeout="60" testOnBorrow="true" testOnReturn="true"
 		testWhileIdle="true" type="javax.sql.DataSource"
-		url="jdbc:postgresql://${sisgeco.comercial.servidor}:${sisgeco.comercial.puerto}/${sisgeco.comercial.bd}?authenticationMethod=md5"
-		username="${sisgeco.comercial.usuario}" validationQuery="SELECT 1" />
+		url="jdbc:postgresql://38.210.173.72:5432/sisgeco_comercial_dev"
+		username="sesuser" validationQuery="SELECT 1" />
 </Context>

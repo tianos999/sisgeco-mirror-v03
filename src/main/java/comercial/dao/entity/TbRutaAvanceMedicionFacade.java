@@ -2,7 +2,6 @@ package comercial.dao.entity;
 
 import comercial.entity.TbRutaAvanceMedicion;
 import comercial.entity.TbRutaAvanceMedicionPK;
-import java.util.HashMap;
 import java.util.List;
 import org.hibernate.Session;
 import org.hibernate.query.Query;
@@ -34,12 +33,12 @@ public class TbRutaAvanceMedicionFacade extends AbstractFacade<TbRutaAvanceMedic
 				and tbRutaAvanceMedicionPK.idPeriodoMes = :idPeriodoMes""";
             
             Query<TbRutaAvanceMedicion> criteria = s.createQuery(hql, TbRutaAvanceMedicion.class)
-        		.setParameter("tbRutaAvanceMedicionPK.idProvinciaCiclo", tbRutaAvanceMedicionPK.getIdProvinciaCiclo())
-        		.setParameter("tbRutaAvanceMedicionPK.idDistritoCiclo", tbRutaAvanceMedicionPK.getIdDistritoCiclo())
-        		.setParameter("tbRutaAvanceMedicionPK.idCiclo", tbRutaAvanceMedicionPK.getIdCiclo())
-        		.setParameter("tbRutaAvanceMedicionPK.numCorrRutaLectura", tbRutaAvanceMedicionPK.getNumCorrRutaLectura())
-        		.setParameter("tbRutaAvanceMedicionPK.idPeriodoAnio", tbRutaAvanceMedicionPK.getIdPeriodoAnio())
-        		.setParameter("tbRutaAvanceMedicionPK.idPeriodoMes", tbRutaAvanceMedicionPK.getIdPeriodoMes());
+        		.setParameter("idProvinciaCiclo", tbRutaAvanceMedicionPK.getIdProvinciaCiclo())
+        		.setParameter("idDistritoCiclo", tbRutaAvanceMedicionPK.getIdDistritoCiclo())
+        		.setParameter("idCiclo", tbRutaAvanceMedicionPK.getIdCiclo())
+        		.setParameter("numCorrRutaLectura", tbRutaAvanceMedicionPK.getNumCorrRutaLectura())
+        		.setParameter("idPeriodoAnio", tbRutaAvanceMedicionPK.getIdPeriodoAnio())
+        		.setParameter("idPeriodoMes", tbRutaAvanceMedicionPK.getIdPeriodoMes());
             
             tbRutaAvanceMedicion = criteria.uniqueResult();
             

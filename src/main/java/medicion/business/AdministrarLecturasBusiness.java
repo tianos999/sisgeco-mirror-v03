@@ -38,7 +38,8 @@ import to.TO_HistoricoLecturasSuministro;
  */
 @Service
 public class AdministrarLecturasBusiness implements AdministrarLecturasBusinessLocal {
-
+	
+	@Autowired
 	private AdministrarLecturasDAOLocal administrarLecturasDAOLocal;
 	@Autowired
 	private ServicioUsuario servicioUsuario;
@@ -126,6 +127,7 @@ public class AdministrarLecturasBusiness implements AdministrarLecturasBusinessL
 			TbPeriodoPK tbPeriodoPK) throws ExceptionComercial, Exception {
 		Session s = null;
 		Map<Integer, String> mapa = null;
+		
 		try {
 			s = Sesion.getSesionComercial();
 			Set<Entry<Integer, Integer>> entrySet = rutas.entrySet();
@@ -134,6 +136,7 @@ public class AdministrarLecturasBusiness implements AdministrarLecturasBusinessL
 			TbRutaAvanceMedicion tbRutaAvanceMedicion = null;
 			TbRutaAvanceMedicionPK tbRutaAvanceMedicionPK = null;
 			Integer idCiclo = -1;
+			
 			for (Entry<Integer, Integer> ruta : entrySet) {
 				tbRutaAvanceMedicionPK = new TbRutaAvanceMedicionPK();
 				tbRutaAvanceMedicionPK.setIdCiclo(ruta.getValue());
@@ -144,8 +147,8 @@ public class AdministrarLecturasBusiness implements AdministrarLecturasBusinessL
 				tbRutaAvanceMedicionPK.setIdProvinciaCiclo(idProvincia);
 				tbRutaAvanceMedicionPK.setNumCorrRutaLectura(ruta.getKey());
 
-				tbRutaAvanceMedicion = administrarPadronLecturasBusinessLocal.buscarTbRutaAvanceMedicion(s,
-						tbRutaAvanceMedicionPK);
+				tbRutaAvanceMedicion = administrarPadronLecturasBusinessLocal.buscarTbRutaAvanceMedicion(s, tbRutaAvanceMedicionPK);
+				
 				if (tbRutaAvanceMedicion == null) {
 					mapa.put(ruta.getKey(), "NO EXITE RUTA DE AVANCE MEDICI&Oacute;N");
 					continue;
@@ -158,22 +161,24 @@ public class AdministrarLecturasBusiness implements AdministrarLecturasBusinessL
 					mapa.put(ruta.getKey(), "RUTA DE AVANCE SIN LECTURA");
 					continue;
 				}
+				
 				listaTbRutaAvanceMedicions.add(tbRutaAvanceMedicion);
 			}
-			List<TableBeanBinding_SuministroNoHanSubidoLectura> lista = administrarLecturasDAOLocal
-					.obtenerSuministroQueNoHanSubidoLectura(s, tbPeriodoPK.getIdPeriodoAnio(),
-							tbPeriodoPK.getIdPeriodoMes(), idProvincia, idDistrito, idCiclo);
+			
+			List<TableBeanBinding_SuministroNoHanSubidoLectura> lista = administrarLecturasDAOLocal.obtenerSuministroQueNoHanSubidoLectura(s, tbPeriodoPK.getIdPeriodoAnio(),tbPeriodoPK.getIdPeriodoMes(), idProvincia, idDistrito, idCiclo);
+			
 			if (lista != null && !lista.isEmpty()) {
-				throw new ExceptionComercial(
-						"SE ENCONTRÓ " + lista.size() + " SUMINISTRO(S) QUE NO LE HAN SUBIDO LA(S) LECTURA(S)");
+				throw new ExceptionComercial("SE ENCONTRÓ " + lista.size() + " SUMINISTRO(S) QUE NO LE HAN SUBIDO LA(S) LECTURA(S)");
 			}
+			
 			rutas: for (TbRutaAvanceMedicion tbRutaAvanceMedicion1 : listaTbRutaAvanceMedicions) {
 				List<EstadoLectura> estadoLecturas = administrarLecturasDAOLocal.buscarHistoricoLectPorPeriodoRuta(s,
-						tbPeriodoPK.getIdPeriodoAnio(), tbPeriodoPK.getIdPeriodoMes(),
-						tbRutaAvanceMedicion1.getTbRutaAvanceMedicionPK().getNumCorrRutaLectura(),
-						tbRutaAvanceMedicion1.getTbRutaAvanceMedicionPK().getIdProvinciaCiclo(),
-						tbRutaAvanceMedicion1.getTbRutaAvanceMedicionPK().getIdDistritoCiclo(),
-						tbRutaAvanceMedicion1.getTbRutaAvanceMedicionPK().getIdCiclo());
+					tbPeriodoPK.getIdPeriodoAnio(), tbPeriodoPK.getIdPeriodoMes(),
+					tbRutaAvanceMedicion1.getTbRutaAvanceMedicionPK().getNumCorrRutaLectura(),
+					tbRutaAvanceMedicion1.getTbRutaAvanceMedicionPK().getIdProvinciaCiclo(),
+					tbRutaAvanceMedicion1.getTbRutaAvanceMedicionPK().getIdDistritoCiclo(),
+					tbRutaAvanceMedicion1.getTbRutaAvanceMedicionPK().getIdCiclo()
+				);
 
 				/*--LAS RUTAS SE PUEDEN CERRAR SIN QUE TODAS LAS CRITICAS DE LECTURAS ESTEN LEVANTADAS EXCEPTO LAS KE TIENE LECTURAS QUE GENERAN CONSUMOS NEGATIVOS
 				 * 

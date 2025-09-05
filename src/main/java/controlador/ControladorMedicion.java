@@ -91,6 +91,8 @@ import net.sf.json.JSONArray;
 import net.sf.json.JSONObject;
 import net.sf.json.JSONSerializer;
 import net.sf.json.JsonConfig;
+
+import org.apache.commons.lang3.StringUtils;
 import org.apache.poi.ss.usermodel.Cell;
 import org.apache.poi.ss.usermodel.CellValue;
 import org.apache.poi.ss.usermodel.DateUtil;
@@ -548,17 +550,17 @@ public class ControladorMedicion {
   public @ResponseBody String obtenerCantidadSuministros_SinSecuenciaLectura(ModelMap modelo,
       HttpServletRequest request) {
     TO_Respuesta respuesta = new TO_Respuesta();
+    
     try {
       int idProvincia = Util_Request.getInt(request, "idProvincia");
       int idDistrito = Util_Request.getInt(request, "idDistrito");
       int idCiclo = Util_Request.getInt(request, "idCiclo");
 
-      Integer numSuministros = delegateMedicion
-          .obtenerCantidadSuministros_SinSecuenciaLectura(idProvincia, idDistrito, idCiclo);
+      Integer numSuministros = delegateMedicion.obtenerCantidadSuministros_SinSecuenciaLectura(idProvincia, idDistrito, idCiclo);
+      
       if (numSuministros != null && numSuministros > 0) {
         respuesta.setId(TO_Respuesta.EXITO);
-        respuesta.setMensaje(
-            "SE ENCONTR&Oacute;:  " + numSuministros + " SUMINISTROS SIN SECUENCIA DE LECTURA");
+        respuesta.setMensaje("SE ENCONTR&Oacute;:  " + numSuministros + " SUMINISTROS SIN SECUENCIA DE LECTURA");
       } else {
         respuesta.setId(TO_Respuesta.FRACASO);
         respuesta.setMensaje("");
@@ -884,7 +886,6 @@ public class ControladorMedicion {
       HttpServletRequest req, HttpServletResponse res) {
 
     String cad = "";
-
     int id_provincia = Util_Request.getInt(req, "idProvincia");
     int id_distrito = Util_Request.getInt(req, "idDistrito");
     int id_sector = Util_Request.getInt(req, "idSector");
@@ -900,12 +901,12 @@ public class ControladorMedicion {
     parametros.put("anio", anio);
     parametros.put("mes", mes);
     parametros.put("id_ciclo", id_ciclo);
+    
     try {
       parametros.put("SUBREPORT_DIR", helper.Utiles_Recursos.getSUBREPORT_DIR());
 
       if (tipo_archivo.equalsIgnoreCase("pdf")) {
-        visualizarReporteWeb(tipo_archivo, parametros, "Rep_Me_Criticas_Lecturas_Sector", req, res,
-            null, false);
+        visualizarReporteWeb(tipo_archivo, parametros, "Rep_Me_Criticas_Lecturas_Sector", req, res, null, false);
       } else {
         String fileNameSinAtipicas = "";
         String fileNameSoloAtipicas = "";
@@ -2143,8 +2144,8 @@ public class ControladorMedicion {
   }
 
   @RequestMapping(value = "emitirPadronLecturasNeo.htm")
-  public @ResponseBody String emitirPadronLecturasNeo(ModelMap modelo, HttpServletRequest request,
-      HttpServletResponse res) {
+  public @ResponseBody String emitirPadronLecturasNeo(ModelMap modelo, HttpServletRequest request, HttpServletResponse res) {
+	  
     int id_provincia = Util_Request.getInt(request, "idProvincia");
     int id_distrito = Util_Request.getInt(request, "idDistrito");
     int id_ciclo = Util_Request.getInt(request, "idCiclo");
@@ -2152,22 +2153,24 @@ public class ControladorMedicion {
     int numRuta = Util_Request.getInt(request, "numRuta");
     int mes = Util_Request.getInt(request, "mes");
     int anio = Util_Request.getInt(request, "anio");
-
+    
+    String directorioTmp = StringUtils.isNotBlank(directorio_tmp) ? directorio_tmp : "";
     String fileName = "";
     
     try {
       List<me_TableBeanBinding_EmitirPadronLecturas> lista = null;
       SimpleDateFormat sdf = new SimpleDateFormat("yyyy.MM.dd.HH.mm.ss");
       Date miDate = Calendar.getInstance().getTime();
+      
       if (id_sector > -1) {
         if (numRuta > 0) {
-          fileName = directorio_tmp + "padronlecturas_" + id_provincia + "_" + id_distrito + "_"
-              + id_sector + "_" + numRuta + "_" + sdf.format(miDate) + "_.xls";
-          lista = delegateMedicion.emitirPadronLecturas(id_provincia, id_distrito, anio, mes,
-              id_sector, numRuta, id_ciclo);
+          fileName = directorioTmp + "padronlecturas_" + id_provincia + "_" + id_distrito + "_" + id_sector + "_" + numRuta + "_" + sdf.format(miDate) + "_.xls";
+          lista = delegateMedicion.emitirPadronLecturas(id_provincia, id_distrito, anio, mes, id_sector, numRuta, id_ciclo);
+          
           if (lista != null && lista.size() > 0) {
             archivoExcelPadronLecturas(lista, request, res, fileName, false);
           }
+          
           String comando = "tar -czvf " + fileName + ".tar.gz " + fileName;
           Process process = Runtime.getRuntime().exec(comando);
           process.waitFor();
@@ -2176,61 +2179,55 @@ public class ControladorMedicion {
           verlog.debug("ARCHIVO EXCEL ELIMINADO: " + archivoExcelPadron.delete());
         } else {
           int numRutaLectura = 0; // TODAS LAS RUTAS
-          String miDirectorio = directorio_tmp + "padron.lecturas." + sdf.format(miDate);
+          String miDirectorio = directorioTmp + "padron.lecturas." + sdf.format(miDate);
           File miDir = new File(miDirectorio);
           verlog.debug("Directorio creado: " + miDir.mkdir());
           miDate = Calendar.getInstance().getTime();
-          fileName = miDirectorio + "/" + "padronlecturas_" + id_provincia + "_" + id_distrito + "_"
-              + id_sector + "_" + numRutaLectura + "_" + sdf.format(miDate) + "_.xls";
-          lista = delegateMedicion.emitirPadronLecturas(id_provincia, id_distrito, anio, mes,
-              id_sector, numRutaLectura, id_ciclo);
+          fileName = miDirectorio + "/" + "padronlecturas_" + id_provincia + "_" + id_distrito + "_" + id_sector + "_" + numRutaLectura + "_" + sdf.format(miDate) + "_.xls";
+          lista = delegateMedicion.emitirPadronLecturas(id_provincia, id_distrito, anio, mes, id_sector, numRutaLectura, id_ciclo);
+          
           if (lista != null && lista.size() > 0) {
             archivoExcelPadronLecturasPorSector(lista, request, res, fileName, false);
           }
           
-          String comando = "tar -C " + directorio_tmp + " -czvf " + miDir.getAbsolutePath()
-              + ".tar.gz " + miDir.getName();
+          String comando = "tar -C " + directorioTmp + " -czvf " + miDir.getAbsolutePath() + ".tar.gz " + miDir.getName();
           Process process = Runtime.getRuntime().exec(comando);
           process.waitFor();
-          archivoComprimidoDirectorioPadronLecturas(request, res,
-              miDir.getAbsolutePath() + ".tar.gz");
+          archivoComprimidoDirectorioPadronLecturas(request, res, miDir.getAbsolutePath() + ".tar.gz");
           eliminarPadronesLecturasTemporales(miDir);
           verlog.debug("DIRECTORIO TEMPORAL ELIMINADO: " + miDir.delete());
         }
       } else {
-        List<TbSectorComercial> listaSectoresComerciales =
-            this.delegateCatastro.buscaSectoresComerciales(id_provincia, id_distrito);
-        if (listaSectoresComerciales != null) {
-          String miDirectorio = directorio_tmp + "padron.lecturas." + sdf.format(miDate);
+        List<TbSectorComercial> listaSectoresComerciales = this.delegateCatastro.buscaSectoresComerciales(id_provincia, id_distrito);
+        
+        if (listaSectoresComerciales != null && !listaSectoresComerciales.isEmpty()) {
+          String miDirectorio = directorioTmp + "padron.lecturas." + sdf.format(miDate);
           File miDir = new File(miDirectorio);
           verlog.debug("Directorio creado: " + miDir.mkdir());
+          
           for (TbSectorComercial tbSectorComercial : listaSectoresComerciales) {
-            int idSectorComercial =
-                tbSectorComercial.getTbSectorComercialPK().getIdSectorComercial();
+            int idSectorComercial = tbSectorComercial.getTbSectorComercialPK().getIdSectorComercial();
             int numRutaLectura = 0; // TODAS LAS RUTAS
             miDate = Calendar.getInstance().getTime();
-            fileName =
-                miDirectorio + "/" + "padronlecturas_" + id_provincia + "_" + id_distrito + "_"
-                    + idSectorComercial + "_" + numRutaLectura + "_" + sdf.format(miDate) + "_.xls";
-            verlog.debug(
-                "**********id_provincia, id_distrito, anio, mes, idSectorComercial, numRutaLectura, id_ciclo::"
+            fileName = miDirectorio + "/" + "padronlecturas_" + id_provincia + "_" + id_distrito + "_" + idSectorComercial + "_" + numRutaLectura + "_" + sdf.format(miDate) + "_.xls";
+            
+            verlog.debug("**********id_provincia, id_distrito, anio, mes, idSectorComercial, numRutaLectura, id_ciclo::"
                     + id_provincia + "," + id_distrito + "," + anio + "," + mes + ","
                     + idSectorComercial + "," + numRutaLectura + "," + id_ciclo);
-            lista = delegateMedicion.emitirPadronLecturas(id_provincia, id_distrito, anio, mes,
-                idSectorComercial, numRutaLectura, id_ciclo);
+            
+            lista = delegateMedicion.emitirPadronLecturas(id_provincia, id_distrito, anio, mes, idSectorComercial, numRutaLectura, id_ciclo);
             verlog.debug("**********TamanioListaPadronEmitir: " + lista.size());
-            if (lista != null && lista.size() > 0) {
-              archivoExcelPadronLecturasPorSector(lista, request, res, fileName, false);
+            
+            if (lista != null && !lista.isEmpty()) {
+              archivoExcelPadronLecturasPorSector(lista, request, res, fileName, true);
             }
           }
           
-          String comando = "tar -C " + directorio_tmp + " -czvf " + miDir.getAbsolutePath()
-              + ".tar.gz " + miDir.getName();
+          String comando = "tar -C " + directorioTmp + " -czvf " + miDir.getAbsolutePath() + ".tar.gz " + miDir.getName();
           verlog.debug(comando);
           Process process = Runtime.getRuntime().exec(comando);
           process.waitFor();
-          archivoComprimidoDirectorioPadronLecturas(request, res,
-              miDir.getAbsolutePath() + ".tar.gz");
+          archivoComprimidoDirectorioPadronLecturas(request, res, miDir.getAbsolutePath() + ".tar.gz");
           eliminarPadronesLecturasTemporales(miDir);
           verlog.debug("DIRECTORIO TEMPORAL ELIMINADO: " + miDir.delete());
         }
@@ -2554,6 +2551,7 @@ public class ControladorMedicion {
 
   private void archivoExcelPadronLecturas(List<me_TableBeanBinding_EmitirPadronLecturas> lista,
       HttpServletRequest req, HttpServletResponse res, String fileName, boolean enviarRed) {
+	  
     try {
       int idProvincia = Util_Request.getInt(req, "idProvincia");
       int idDistrito = Util_Request.getInt(req, "idDistrito");
@@ -2577,8 +2575,6 @@ public class ControladorMedicion {
       cf.setShrinkToFit(true);
       cf.setVerticalAlignment(VerticalAlignment.CENTRE);
       cf.setBorder(Border.ALL, BorderLineStyle.THIN);
-      // cf.setIndentation(10);
-      // cf.setWrap(false);
 
       WritableFont wfTitulo =
           new WritableFont(WritableFont.TIMES, fuente01, WritableFont.BOLD, true);
@@ -2626,8 +2622,7 @@ public class ControladorMedicion {
       Label labelInfoCiclo = new Label(0, 5, "CICLO", cfInfo);
       sheet.addCell(labelInfoCiclo);
 
-      Label labelPeriodo =
-          new Label(3, 1, "PERIODO: " + Funciones.parseId("" + mes, 2) + "-" + anio, cfInfo);
+      Label labelPeriodo = new Label(3, 1, "PERIODO: " + Funciones.parseId("" + mes, 2) + "-" + anio, cfInfo);
       sheet.addCell(labelPeriodo);
 
       Label label = new Label(0, 6, "SEC. LECTURA", cf);
@@ -2841,12 +2836,10 @@ public class ControladorMedicion {
       WritableFont wf = new WritableFont(WritableFont.TIMES, fuente01, WritableFont.BOLD, true);
       wf.setColour(Colour.BLACK);
 
-      WritableFont wfEspecial0 =
-          new WritableFont(WritableFont.TIMES, fuente04, WritableFont.BOLD, true);
+      WritableFont wfEspecial0 = new WritableFont(WritableFont.TIMES, fuente04, WritableFont.BOLD, true);
       wf.setColour(Colour.BLACK);
 
-      WritableFont wfEspecial =
-          new WritableFont(WritableFont.TIMES, fuente03, WritableFont.BOLD, true);
+      WritableFont wfEspecial = new WritableFont(WritableFont.TIMES, fuente03, WritableFont.BOLD, true);
       wf.setColour(Colour.BLACK);
 
       WritableCellFormat cf = new WritableCellFormat(wf);
@@ -2856,8 +2849,7 @@ public class ControladorMedicion {
       cf.setVerticalAlignment(VerticalAlignment.CENTRE);
       cf.setBorder(Border.ALL, BorderLineStyle.THIN);
 
-      WritableFont wfTitulo =
-          new WritableFont(WritableFont.TIMES, fuente01, WritableFont.BOLD, true);
+      WritableFont wfTitulo = new WritableFont(WritableFont.TIMES, fuente01, WritableFont.BOLD, true);
       wfTitulo.setColour(Colour.BLACK);
 
       WritableCellFormat cfTitle = new WritableCellFormat(wfTitulo);
@@ -2910,8 +2902,7 @@ public class ControladorMedicion {
       Label labelInfoCiclo = new Label(0, 4, "CICLO", cfInfoEspecial);
       sheet.addCell(labelInfoCiclo);
 
-      Label labelPeriodo =
-          new Label(3, 1, "PERIODO: " + Funciones.parseId("" + mes, 2) + "-" + anio, cfInfo);
+      Label labelPeriodo = new Label(3, 1, "PERIODO: " + Funciones.parseId("" + mes, 2) + "-" + anio, cfInfo);
       sheet.addCell(labelPeriodo);
 
       Label label = new Label(0, 6, "SEC. LECT.", cf);
@@ -2941,8 +2932,7 @@ public class ControladorMedicion {
       Label label13 = new Label(12, 6, "MEDID. ENCONTRADO", cf);
       sheet.addCell(label13);
 
-      WritableFont wfcontenido =
-          new WritableFont(WritableFont.TIMES, fuente02, WritableFont.NO_BOLD, false);
+      WritableFont wfcontenido = new WritableFont(WritableFont.TIMES, fuente02, WritableFont.NO_BOLD, false);
       wfcontenido.setColour(Colour.BLACK);
       WritableCellFormat cf2 = new WritableCellFormat(wfcontenido);
       cf2.setLocked(false);
@@ -2962,10 +2952,8 @@ public class ControladorMedicion {
 
       int idSector = lista.get(0).getIdSector();
 
-      TbDistrito tbDistrito =
-          delegateCatastro.buscarDistrito(new TbDistritoPK(idProvincia, idDistrito));
-      Label labelProvincia =
-          new Label(2, 1, tbDistrito.getTbProvincia().getDescripcionProvincia(), cfInfo);
+      TbDistrito tbDistrito = delegateCatastro.buscarDistrito(new TbDistritoPK(idProvincia, idDistrito));
+      Label labelProvincia = new Label(2, 1, tbDistrito.getTbProvincia().getDescripcionProvincia(), cfInfo);
       sheet.addCell(labelProvincia);
       sheet.addCell(new Label(1, 1, String.valueOf(idProvincia), cfInfo));
       Label labelDistrito = new Label(2, 2, tbDistrito.getDescripcionDistrito(), cfInfo);
@@ -2975,42 +2963,48 @@ public class ControladorMedicion {
       sheet.addCell(labelSector);
       sheet.addCell(new Label(1, 3, String.valueOf(idSector), cfInfo));
       TbCicloPK cicloPK = new TbCicloPK(numCiclo, idProvincia, idDistrito);
-      Label labelCiclo =
-          new Label(2, 4, delegateCatastro.buscarTbCiclo(cicloPK).getDescripcion(), cfInfo);
+      Label labelCiclo = new Label(2, 4, delegateCatastro.buscarTbCiclo(cicloPK).getDescripcion(), cfInfo);
       sheet.addCell(labelCiclo);
       sheet.addCell(new Label(1, 4, String.valueOf(numCiclo), cfInfo));
       int i = 7;
       int j = 7;
+      
       for (me_TableBeanBinding_EmitirPadronLecturas temp : lista) {
         Number etiqueta = new Number(0, i++, temp.getNum_secuencia(), cf3);
         sheet.addCell(etiqueta);
         sheet.setRowView(j++, 600);
       }
+      
       i = 7;
       for (me_TableBeanBinding_EmitirPadronLecturas temp : lista) {
         Label etiqueta = new Label(1, i++, String.valueOf(temp.getNumInscripcion()), cf3);
         sheet.addCell(etiqueta);
       }
+      
       i = 7;
       for (me_TableBeanBinding_EmitirPadronLecturas temp : lista) {
         Label etiqueta = new Label(2, i++, temp.getCodCatastral(), cf3);
         sheet.addCell(etiqueta);
       }
+      
       i = 7;
       for (me_TableBeanBinding_EmitirPadronLecturas temp : lista) {
         Label etiqueta = new Label(3, i++, temp.getDireSuministro(), cf4);
         sheet.addCell(etiqueta);
       }
+      
       i = 7;
       for (me_TableBeanBinding_EmitirPadronLecturas temp : lista) {
         Label etiqueta = new Label(4, i++, temp.getNombreCliente(), cf4);
         sheet.addCell(etiqueta);
       }
+      
       i = 7;
       for (me_TableBeanBinding_EmitirPadronLecturas temp : lista) {
         Label etiqueta = new Label(5, i++, temp.getNomRuta(), cf3);
         sheet.addCell(etiqueta);
       }
+      
       i = 7;
       for (me_TableBeanBinding_EmitirPadronLecturas temp : lista) {
         Label etiqueta = new Label(6, i++, temp.getIdMedidor(), cf3);
@@ -3021,6 +3015,7 @@ public class ControladorMedicion {
         Label etiqueta = new Label(7, i++, temp.getCodLectura(), cf2);
         sheet.addCell(etiqueta);
       }
+      
       i = 7;
       for (me_TableBeanBinding_EmitirPadronLecturas temp : lista) {
         Label etiqueta = new Label(8, i++, temp.getLectura(), cf2);
@@ -3031,27 +3026,32 @@ public class ControladorMedicion {
         Label etiqueta = new Label(9, i++, temp.getLecturaParalela(), cf2);
         sheet.addCell(etiqueta);
       }
+      
       i = 7;
       for (me_TableBeanBinding_EmitirPadronLecturas temp : lista) {
         Label etiqueta = new Label(10, i++, temp.getFechaLectura(), cf2);
         sheet.addCell(etiqueta);
       }
+      
       i = 7;
       for (me_TableBeanBinding_EmitirPadronLecturas temp : lista) {
         Label etiqueta = new Label(11, i++, temp.getCodObservacion(), cf2);
         sheet.addCell(etiqueta);
       }
+      
       i = 7;
       for (me_TableBeanBinding_EmitirPadronLecturas temp : lista) {
         Label etiqueta = new Label(12, i++, temp.getCodObservacion(), cf2);
         sheet.addCell(etiqueta);
       }
+      
       i = 7;
       for (me_TableBeanBinding_EmitirPadronLecturas temp : lista) {
         Label etiqueta = new Label(24, i++, String.valueOf(temp.getIdHistorico()),
             WritableWorkbook.HIDDEN_STYLE);
         sheet.addCell(etiqueta);
       }
+      
       int numRuta = 0; // TODAS LAS RUTAS
       TbFileExcelPadronLecturas tbFileExcelPadronLecturas = new TbFileExcelPadronLecturas();
       tbFileExcelPadronLecturas.setIdCiclo(id_ciclo);
@@ -3063,10 +3063,7 @@ public class ControladorMedicion {
       tbFileExcelPadronLecturas.setMes(mes);
 
       if (this.delegateMedicion.guardarTbFileExcelPadronLecturas(tbFileExcelPadronLecturas)) {
-        // System.out.println("tbFileExcelPadronLecturas.getIdArchivo(): " +
-        // tbFileExcelPadronLecturas.getIdArchivo());
-        Label etiquetaIdentificadorArchivo = new Label(5, 2,
-            tbFileExcelPadronLecturas.getIdArchivo().toString(), WritableWorkbook.HIDDEN_STYLE);
+        Label etiquetaIdentificadorArchivo = new Label(5, 2, tbFileExcelPadronLecturas.getIdArchivo().toString(), WritableWorkbook.HIDDEN_STYLE);
         sheet.addCell(etiquetaIdentificadorArchivo);
       }
 
@@ -3079,6 +3076,7 @@ public class ControladorMedicion {
       sheetSetting.setScaleFactor(50);
       workbook.write();
       workbook.close();
+      
       if (enviarRed) {
         res.setHeader("Content-Disposition", "attachment; filename=\"" + miFile.getName() + "\";");
         res.setContentType("application/vnd.ms-excel");
@@ -3128,7 +3126,6 @@ public class ControladorMedicion {
       WritableSheet sheet = workbook.createSheet("padroncriticaslecturas", 0);
       sheet.setPageSetup(PageOrientation.LANDSCAPE);
       SheetSettings sheetSetting = sheet.getSettings();
-      // sheetSetting.setOrientation(PageOrientation.LANDSCAPE);
       sheetSetting.setScaleFactor(45);
       WritableFont wf = new WritableFont(WritableFont.TIMES, 12, WritableFont.BOLD, true);
       wf.setColour(Colour.BLACK);
@@ -3390,14 +3387,11 @@ public class ControladorMedicion {
     Integer anioFin = Util_Request.getInt(request, "anioFin");
     int op = Util_Request.getInt(request, "opcion");
     try {
-      List<TO_HistoricoLecturasSuministro> ListToHistoricoLecturasSuministro =
-          delegateMedicion.buscarHistoricoLectSuministro(provincia, distrito, ciclo, anioInicio,
-              mesInicio, anioFin, mesFin, op);
-      if (ListToHistoricoLecturasSuministro != null
-          && !ListToHistoricoLecturasSuministro.isEmpty()) {
+      List<TO_HistoricoLecturasSuministro> ListToHistoricoLecturasSuministro = delegateMedicion.buscarHistoricoLectSuministro(provincia, distrito, ciclo, anioInicio, mesInicio, anioFin, mesFin, op);
+      
+      if (ListToHistoricoLecturasSuministro != null && !ListToHistoricoLecturasSuministro.isEmpty()) {
         respuesta.setId(TO_Respuesta.EXITO);
-        respuesta.setMensaje(
-            "SE ENCONTR&Oacute; " + ListToHistoricoLecturasSuministro.size() + " REGISTRO(S)");
+        respuesta.setMensaje("SE ENCONTR&Oacute; " + ListToHistoricoLecturasSuministro.size() + " REGISTRO(S)");
         respuesta.setData(JSONSerializer.toJSON(ListToHistoricoLecturasSuministro).toString());
       } else {
         respuesta.setId(TO_Respuesta.FRACASO);
@@ -3427,6 +3421,7 @@ public class ControladorMedicion {
           delegateMedicion.listaNotificaciones_Consumos_Altos(fecha, idProvincia, idDistrito,
               idCiclo, idSector, idManzana);
       JSONArray data = new JSONArray();
+      
       if (lista.size() > 0) {
         for (me_TableBeanBinding_notificaciones_consumos_altos obj : lista) {
           JSONObject obj_s = new JSONObject();
@@ -3489,38 +3484,40 @@ public class ControladorMedicion {
   @RequestMapping(value = "verificarEmisionPadronLecturas.htm")
   public @ResponseBody String verificarEmisionPadronLecturas(ModelMap modelo,
       HttpServletRequest request, HttpServletResponse res) {
-    int id_provincia = Util_Request.getInt(request, "idProvincia");
-    int id_distrito = Util_Request.getInt(request, "idDistrito");
-    int id_ciclo = Util_Request.getInt(request, "idCiclo");
-    int id_sector = Util_Request.getInt(request, "idSector");
-    int numRuta = Util_Request.getInt(request, "numRuta");
-    int mes = Util_Request.getInt(request, "mes");
-    int anio = Util_Request.getInt(request, "anio");
-    int cant = 0;
+	  
+	Integer id_provincia = Util_Request.getInt(request, "idProvincia");
+    Integer id_distrito = Util_Request.getInt(request, "idDistrito");
+    Integer id_ciclo = Util_Request.getInt(request, "idCiclo");
+    Integer id_sector = Util_Request.getInt(request, "idSector");
+    Integer numRuta = Util_Request.getInt(request, "numRuta");
+    Integer mes = Util_Request.getInt(request, "mes");
+    Integer anio = Util_Request.getInt(request, "anio");
+    Integer cant = 0;
     TO_Respuesta rpta = new TO_Respuesta();
     
     try {
-      TbCronogramaFacturacion cronogramaFacturacion = delegateFacturacion.obtenerCronograma(
-          new TbCronogramaFacturacionPK(anio, mes, id_provincia, id_distrito, id_ciclo));
+      TbCronogramaFacturacion cronogramaFacturacion = delegateFacturacion.obtenerCronograma(new TbCronogramaFacturacionPK(anio, mes, id_provincia, id_distrito, id_ciclo));
+      
       if (cronogramaFacturacion != null) {
         Fecha ahora = new Fecha();
-        int diaInicioTomaLecturas =
-            new Fecha(cronogramaFacturacion.getFechaInicioTomaLecturas()).getAnio() * 365
-                + new Fecha(cronogramaFacturacion.getFechaInicioTomaLecturas()).getDiaAnio();
-        int diaFinTomaLecturas =
-            new Fecha(cronogramaFacturacion.getFechaFinTomaLecturas()).getAnio() * 365
-                + new Fecha(cronogramaFacturacion.getFechaFinTomaLecturas()).getDiaAnio();
+        int diaInicioTomaLecturas = new Fecha(cronogramaFacturacion.getFechaInicioTomaLecturas()).getAnio() * 365 + new Fecha(cronogramaFacturacion.getFechaInicioTomaLecturas()).getDiaAnio();
+        int diaFinTomaLecturas = new Fecha(cronogramaFacturacion.getFechaFinTomaLecturas()).getAnio() * 365 + new Fecha(cronogramaFacturacion.getFechaFinTomaLecturas()).getDiaAnio();
         int dia_actual = ahora.getAnio() * 365 + ahora.getDiaAnio();
+        
         if (dia_actual >= diaInicioTomaLecturas && dia_actual <= diaFinTomaLecturas) {
-          TbCicloMedicion tbCicloMedicion = delegateMedicion.buscarTbCicloMedicion(anio, mes,
-              id_provincia, id_distrito, id_ciclo);
+          TbCicloMedicion tbCicloMedicion = delegateMedicion.buscarTbCicloMedicion(anio, mes, id_provincia, id_distrito, id_ciclo);
+          
           if (tbCicloMedicion != null) {
             if (tbCicloMedicion.getFlagCierre()) {
               rpta.setId(TO_Respuesta.FRACASO);
               rpta.setMensaje("CICLO DE MEDICI&Oacute;N CERRADO ");
             } else {
-              cant = delegateMedicion.buscarCantidadPadronLecturas(id_provincia, id_distrito, anio,
-                  mes, id_sector, numRuta, id_ciclo);
+            	if (id_sector == null) {
+            		throw new ExceptionComercial("Parametro: ID Sector esta vacio.");
+            	}
+            	
+              cant = delegateMedicion.buscarCantidadPadronLecturas(id_provincia, id_distrito, anio, mes, id_sector, numRuta, id_ciclo);
+              
               if (cant > 0) {
                 rpta.setId(TO_Respuesta.EXITO);
                 rpta.setMensaje("GENERACION DE PADRON PARA " + cant + " SUMINISTROS ");
@@ -3533,17 +3530,14 @@ public class ControladorMedicion {
             rpta.setId(TO_Respuesta.FRACASO);
             rpta.setMensaje("NO SE ENCONTR&Oacute; CICLO MEDICI&Oacute;N ");
           }
-
         } else {
           if (dia_actual < diaInicioTomaLecturas) {
             rpta.setId(TO_Respuesta.FRACASO);
-            rpta.setMensaje(
-                "NO PUEDE EMITIR PADR&Oacute;N DE LECTURAS PARA ESTE PERIODO-DISTRITO-CICLO. DEBE EMITIRSE DESDE LA FECHA DE INICIO DE TOMA DE LECTURAS: "
+            rpta.setMensaje("NO PUEDE EMITIR PADR&Oacute;N DE LECTURAS PARA ESTE PERIODO-DISTRITO-CICLO. DEBE EMITIRSE DESDE LA FECHA DE INICIO DE TOMA DE LECTURAS: "
                     + new Fecha(cronogramaFacturacion.getFechaInicioTomaLecturas()).getFecha());
           } else if (dia_actual > diaFinTomaLecturas) {
             rpta.setId(TO_Respuesta.FRACASO);
-            rpta.setMensaje(
-                "NO PUEDE EMITIR PADR&Oacute;N DE LECTURAS PARA ESTE PERIODO-DISTRITO-CICLO. DEBE EMITIRSE ANTES DE LA FECHA DE FIN DE TOMA DE LECTURAS: "
+            rpta.setMensaje("NO PUEDE EMITIR PADR&Oacute;N DE LECTURAS PARA ESTE PERIODO-DISTRITO-CICLO. DEBE EMITIRSE ANTES DE LA FECHA DE FIN DE TOMA DE LECTURAS: "
                     + new Fecha(cronogramaFacturacion.getFechaFinTomaLecturas()).getFecha());
           }
         }
@@ -3557,6 +3551,7 @@ public class ControladorMedicion {
       rpta.setId(TO_Respuesta.ERROR_EXCEPCION);
       rpta.setMensaje(ex.toString());
     }
+    
     return JSONSerializer.toJSON(rpta).toString();
   }
 
@@ -4705,8 +4700,7 @@ public class ControladorMedicion {
           bw.close();
           if (filePadron != null && filePadron.exists()) {
             verlog.info("ruta Archivo comprimir " + filePadron.getName());
-            String comando = "tar -C " + directorio_tmp + " -czvf "
-                + archComprimido.getAbsolutePath() + ".tar.gz " + filePadron.getName();
+            String comando = "tar -C " + directorio_tmp + " -czvf " + archComprimido.getAbsolutePath() + ".tar.gz " + filePadron.getName();
             Process process = Runtime.getRuntime().exec(comando);
             process.waitFor();
             filePadron.delete();

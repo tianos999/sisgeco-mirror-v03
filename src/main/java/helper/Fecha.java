@@ -373,10 +373,8 @@ public class Fecha implements Serializable {
     }
 
     public static Date cambiarFormatoInmediatoReturnDate(Date fecha, String aFormato) throws ParseException {
-        //Ejm cambiarFormatoInmediatoReturnDate(fecha1 2017-06-02 11:50:02.499, Fecha.DATE_FORMAT_DEFAULT) = fecha2 Fri Jun 02 00:00:00 COT 2017
         SimpleDateFormat simpleDateFormat = new SimpleDateFormat(aFormato);
-        Date date = (Date) simpleDateFormat.parse(simpleDateFormat.format(fecha));
-        return date;
+        return (Date) simpleDateFormat.parse(simpleDateFormat.format(fecha));
     }
     
     @Override
@@ -395,20 +393,16 @@ public class Fecha implements Serializable {
     
     public static int numeroDeDiasEntreFechas(Date fechaInicial, Date fechaFinal) {
         int numDias = 0;
-//        System.out.println("fechaInicial: " + fechaInicial.toString());
-//        System.out.println("fechaFinal: " + fechaFinal.toString());        
         Calendar fechaInicialCal = Calendar.getInstance();
         fechaInicialCal.setTime(fechaInicial);
         Calendar fechaFinalCal = Calendar.getInstance();
         fechaFinalCal.setTime(fechaFinal);
-//        System.out.println("fechaInicialCal: " + fechaInicialCal.toString());
-//        System.out.println("fechaFinalCal: " + fechaFinalCal.toString());
         
         while (fechaInicialCal.before(fechaFinalCal)) {
             numDias++;
             fechaInicialCal.add(Calendar.DATE, 1);
         }
-//        System.out.println("numDias " + numDias);
+        
         return numDias - 1;
     }
     
@@ -421,13 +415,11 @@ public class Fecha implements Serializable {
     }
 
     public static int numeroDeDiasHabilesEntreFechas(Calendar fechaInicial, Calendar fechaFinal) {
-        //System.out.println("========fechaInicial " + fechaInicial.getTime().toString());//Tue Oct 20 16:46:41 COT 2015
-        //System.out.println("========fechaFinal " + fechaFinal.getTime().toString());// Tue Oct 20 16:46:43 COT 2015 días=0
-        int numDias = 0;
+    	
+    	int numDias = 0;
         //add la condicion igual por si las fechas a comparar solo tienen date y no time. por ejm en ProblemaBussines.java buscarSeguimientoProblema()
         while (fechaInicial.before(fechaFinal) || fechaInicial.equals(fechaFinal)) {
             if (fechaInicial.get(Calendar.DAY_OF_WEEK) != Calendar.SUNDAY && fechaInicial.get(Calendar.DAY_OF_WEEK) != Calendar.SATURDAY) {
-//                System.out.println("fecha: " + fechaInicial.getTime().toString() + "<" + fechaFinal.getTime().toString());
                 numDias++;
             }
             fechaInicial.add(Calendar.DATE, 1);
@@ -440,24 +432,16 @@ public class Fecha implements Serializable {
         int numDias = 0;
         //add la condicion igual por si las fechas a comparar solo tienen date y no time. por ejm en ProblemasBussines.java buscarSeguimientoProblema()
         while (fechaInicial.before(fechaFinal) || fechaInicial.equals(fechaFinal)) {
-            //if (fechaInicial.get(Calendar.DAY_OF_WEEK) != Calendar.SUNDAY && fechaInicial.get(Calendar.DAY_OF_WEEK) != Calendar.SATURDAY) {
-            //System.out.println("fecha: " + fechaInicial.getTime().toString() + "<" + fechaFinal.getTime().toString());                
             numDias++;
-            //}
             fechaInicial.add(Calendar.DATE, 1);
         }
         return numDias - 1;
     }
 
     public static int numeroDeHorasHabilesEntreFechas(Calendar horaInicial, Calendar horaFinal) {
-        /*System.out.println("========horaInicial1 " + horaInicial.getTime().toString());
-        System.out.println("========horaInicial2 " + horaInicial.toString());
-        System.out.println("========horaFinal1 " + horaFinal.getTime().toString());
-        System.out.println("========horaFinal2 " + horaFinal.toString());*/
         int numHoras = 0;
         while (horaInicial.before(horaFinal)) {
             if (horaInicial.get(Calendar.HOUR_OF_DAY) >= Parametro.HoraAtencionCliente_INCIO.getInt() && horaInicial.get(Calendar.HOUR_OF_DAY) <= Parametro.HoraAtencionCliente_FIN.getInt()) {
-//                System.out.println("fecha: " + horaInicial.getTime().toString() + "<" + horaFinal.getTime().toString());
                 numHoras++;
             }
             horaInicial.add(Calendar.HOUR_OF_DAY, 1);

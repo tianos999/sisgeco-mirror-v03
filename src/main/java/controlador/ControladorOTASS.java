@@ -718,7 +718,8 @@ public class ControladorOTASS {
             Integer idDistrito = Util_Request.getInt(request, "idDistrito");            
             Long idProyectoOtass = Util_Request.getLong(request, "idProyectoOtass");  
             List<Ota_TableBeanBinding_Padron> lista = otassBusinessLocal.buscarPadrones(idProvincia, idDistrito, idProyectoOtass);
-            if (lista != null && !lista.isEmpty()) {                
+            
+            if (lista != null && !lista.isEmpty()) {
                 respuesta.setMensaje(lista.size() + " PADRON(S) ENCONTRADO(S)");
                 respuesta.setId(TO_Respuesta.EXITO);
                 respuesta.setData(JSONSerializer.toJSON(lista).toString());

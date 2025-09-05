@@ -55,7 +55,9 @@ import jakarta.xml.bind.annotation.XmlRootElement;
     @NamedQuery(name = "TbRutaAvanceMedicion.findByIdUsuarioCierre",
         query = "SELECT t FROM TbRutaAvanceMedicion t WHERE t.idUsuarioCierre = :idUsuarioCierre")})
 public class TbRutaAvanceMedicion implements Serializable {
+	
   private static final long serialVersionUID = 1L;
+  
   @EmbeddedId
   protected TbRutaAvanceMedicionPK tbRutaAvanceMedicionPK;
   @Basic(optional = false)
@@ -128,8 +130,6 @@ public class TbRutaAvanceMedicion implements Serializable {
     this.tbRutaLectura = tbRutaLectura;
     this.tbCicloMedicion = tbCicloMedicion;
   }
-
-
 
   public TbRutaAvanceMedicion(int numCorrRutaLectura, int idPeriodoAnio, int idPeriodoMes,
       int idProvinciaCiclo, int idDistritoCiclo, int idCiclo) {
