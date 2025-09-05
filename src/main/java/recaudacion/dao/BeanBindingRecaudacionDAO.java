@@ -252,42 +252,48 @@ public class BeanBindingRecaudacionDAO implements BeanBindingRecaudacionDAOLocal
     }
 
     @Override
-    public List<TbReciboFacturacion> buscarRecibos_del_SuministroPendiente(Session sesion,
-                                                                           Long num_inscripcion) throws Exception {
+    public List<TbReciboFacturacion> buscarRecibos_del_SuministroPendiente(Session sesion, Long num_inscripcion) throws Exception {
         List<TbReciboFacturacion> listaE1 = null;
         List<TbReciboFacturacion> listaE2;
         try {
-            String hqlRecibosPendientes1 =
-                    " FROM TbReciboFacturacion as o where o.tbSuministro.numInscripcion=:num_inscripcion "
-                            + " and o.idEstadoReciboT in (:idestados) " + " and o.flagAfectadoNota = false"
-                            + " and o.flagEnConvenio = false" + " and o.flagJudicial = false"
-                            + " and o.flagSaneado = false" + " and o.flagCanceladoAnticipo = false"
-                            + " and o.flagResponsabilidadPago = false" + " and o.tbNota = null"
-                            + " order by o.fechaEmision";
-            Query<TbReciboFacturacion> query1 =
-                    sesion.createQuery(hqlRecibosPendientes1, TbReciboFacturacion.class)
-                            .setParameter("num_inscripcion", num_inscripcion)
-                            // .setInteger("idestados", Parametro.IdEstadoPagoRF_PENDIENTE.getInt());
-                            .setParameterList("idestados",
-                                    new Object[]{(short) Parametro.IdEstadoPagoRF_PENDIENTE.getInt()});
-            String hqlRecibosPendientes2 =
-                    " FROM TbReciboFacturacion as o where o.tbSuministro.numInscripcion=:num_inscripcion "
-                            + " and o.idEstadoReciboT in (:idestadosR) " + " and o.flagEnConvenio = false"
-                            + " and o.flagJudicial = false" + " and o.flagSaneado = false"
-                            + " and o.flagCanceladoAnticipo = false" + " and o.flagResponsabilidadPago = false"
-                            + " and o.tbNota != null"
-                            // + " and o.tbNota.idEstadoNotaT in (:idestadosN) "
-                            + " order by o.fechaEmision";
-            Query<TbReciboFacturacion> query2 =
-                    sesion.createQuery(hqlRecibosPendientes2, TbReciboFacturacion.class)
-                            .setParameter("num_inscripcion", num_inscripcion)
-                            // .setInteger("idestados", Parametro.IdEstadoPagoRF_PENDIENTE.getInt());
-                            .setParameterList("idestadosR",
-                                    new Object[]{(short) Parametro.IdEstadoPagoRF_EN_NOTA_CREDITO.getInt(),
-                                            (short) Parametro.IdEstadoPagoRF_EN_NOTA_DEBITO.getInt()});
-            // .setParameterList("idestadosN", new Object[]{
-            // (short)Parametro.IdEstadoPagoN_PENDIENTE.getInt()}
-            // );
+            String hqlRecibosPendientes1
+                    = " FROM TbReciboFacturacion as o where o.tbSuministro.numInscripcion= :num_inscripcion"
+                    + " and o.idEstadoReciboT in (:idestados) "
+                    + " and o.flagAfectadoNota = false"
+                    + " and o.flagEnConvenio = false"
+                    + " and o.flagJudicial = false"
+                    + " and o.flagSaneado = false"
+                    + " and o.flagCanceladoAnticipo = false"
+                    + " and o.flagResponsabilidadPago = false"
+                    + " and o.tbNota IS null"
+                    + " order by o.fechaEmision";
+            Query query1 = sesion.createQuery(hqlRecibosPendientes1, TbReciboFacturacion.class)
+                    .setParameter("num_inscripcion", num_inscripcion)
+//                    .setInteger("idestados", Parametro.IdEstadoPagoRF_PENDIENTE.getInt());
+                    .setParameterList("idestados", new Object[]{
+                        (short)Parametro.IdEstadoPagoRF_PENDIENTE.getInt()}
+                    );
+            String hqlRecibosPendientes2
+                    = " FROM TbReciboFacturacion as o where o.tbSuministro.numInscripcion=:numInscripcion"
+                    + " and o.idEstadoReciboT in (:idestadosR) "
+                    + " and o.flagEnConvenio = false"
+                    + " and o.flagJudicial = false"
+                    + " and o.flagSaneado = false"
+                    + " and o.flagCanceladoAnticipo = false"
+                    + " and o.flagResponsabilidadPago = false"
+                    + " and o.tbNota IS NOT null"
+//                    + " and o.tbNota.idEstadoNotaT in (:idestadosN) "
+                    + " order by o.fechaEmision";
+            Query query2 = sesion.createQuery(hqlRecibosPendientes2, TbReciboFacturacion.class)
+                    .setParameter("numInscripcion", num_inscripcion)
+//                    .setInteger("idestados", Parametro.IdEstadoPagoRF_PENDIENTE.getInt());
+                    .setParameterList("idestadosR", new Object[]{
+                        (short)Parametro.IdEstadoPagoRF_EN_NOTA_CREDITO.getInt(),
+                        (short)Parametro.IdEstadoPagoRF_EN_NOTA_DEBITO.getInt()}
+                    );
+//                    .setParameterList("idestadosN", new Object[]{
+//                        (short)Parametro.IdEstadoPagoN_PENDIENTE.getInt()}
+//                    );
             listaE1 = query1.list();
             listaE2 = query2.list();
             if (listaE1 != null) {
