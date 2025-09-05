@@ -18,6 +18,8 @@ import jakarta.persistence.Table;
 import jakarta.persistence.Temporal;
 import jakarta.persistence.TemporalType;
 import jakarta.xml.bind.annotation.XmlRootElement;
+import org.hibernate.annotations.NotFound;
+import org.hibernate.annotations.NotFoundAction;
 
 /**
  *
@@ -124,12 +126,16 @@ public class TbConexionDesague implements Serializable {
       insertable = false, updatable = false)
   @OneToOne(fetch = FetchType.LAZY, optional = false)
   private TbSuministro tbSuministro;
-  @JoinColumns({
-      @JoinColumn(name = "num_sector_desague", referencedColumnName = "num_sector_desague"),
-      @JoinColumn(name = "id_provincia", referencedColumnName = "id_provincia"),
-      @JoinColumn(name = "id_distrito", referencedColumnName = "id_distrito")})
-  @ManyToOne(fetch = FetchType.LAZY, optional = false)
-  private TbSectorDesague tbSectorDesague;
+
+    @JoinColumns({
+            @JoinColumn(name = "num_sector_desague", referencedColumnName = "num_sector_desague"),
+            @JoinColumn(name = "id_provincia", referencedColumnName = "id_provincia"),
+            @JoinColumn(name = "id_distrito", referencedColumnName = "id_distrito")
+    })
+    @ManyToOne(fetch = FetchType.LAZY, optional = true)
+    @NotFound(action = NotFoundAction.IGNORE)
+    private TbSectorDesague tbSectorDesague;
+
   @Column(name = "id_material_tapa_t")
   private String idMaterialTapaT;
   @Column(name = "id_estado_tapa_t")

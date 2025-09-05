@@ -2838,50 +2838,59 @@ public class BussinessSuministro implements BussinessSuministroLocal {
   @Override
   public boolean guardarOrUpdateSuministroUsuario(TbSuministroTitular tbSuministroTitular,
       TbSuministro tbSuministro, boolean actuSuministro) throws Exception {
+
     Session s = null;
+    Transaction tx = null;
     boolean flag = false;
+
     try {
-      s = Sesion.getSesionComercial();
-      TbCliente tbCliente = tbSuministroTitular.getTbCliente();
-      TbClientePK tbClientePK = tbCliente.getTbClientePK();
-      if (!actuSuministro) {
-        evaluarDarBajaAResponsable(tbSuministroTitular.getIdTipoResponsableT(),
-            tbClientePK.getIdTipoDocumentoT(), tbClientePK.getIdCliente(),
-            tbSuministro.getNumInscripcion());
-      }
-      this.administrarSuministroDAOLocal.guardarOrUpdateSuministroUsuario(s, tbSuministroTitular,
+
+        s = Sesion.getSesionComercial();
+        tx = Ses.beginTransaction(s);
+
+        TbCliente tbCliente = tbSuministroTitular.getTbCliente();
+        TbClientePK tbClientePK = tbCliente.getTbClientePK();
+        if (!actuSuministro) {
+            evaluarDarBajaAResponsable(tbSuministroTitular.getIdTipoResponsableT(),
+                tbClientePK.getIdTipoDocumentoT(), tbClientePK.getIdCliente(),
+                tbSuministro.getNumInscripcion());
+        }
+        this.administrarSuministroDAOLocal.guardarOrUpdateSuministroUsuario(s, tbSuministroTitular,
           tbSuministro, actuSuministro);
-      flag = true;
-      TbComportamientoComercial comportamientoComercial = new TbComportamientoComercial();
-      if (tbSuministroTitular.getHabilitado()) {
-        comportamientoComercial.setDescripcion("SE ASIGNÓ NUEVO RESPONSABLE "
-            + tbClientePK.getIdCliente() + " - "
-            + Funciones.getNombreCompletoApellidosNombre(tbCliente.getNombreCliente(),
-                tbCliente.getApellidoPaterno(), tbCliente.getApellidoMaterno())
-            + ". POR USUARIO " + servicioUsuario.getDniUsuario() + " - "
-            + servicioUsuario.getUsuarioLogueado());
-      } else {
-        comportamientoComercial.setDescripcion("SE PROCEDIÓ A DAR DE BAJA AL RESPONSABLE "
-            + tbClientePK.getIdCliente() + " - "
-            + Funciones.getNombreCompletoApellidosNombre(tbCliente.getNombreCliente(),
-                tbCliente.getApellidoPaterno(), tbCliente.getApellidoMaterno())
-            + ". POR USUARIO " + servicioUsuario.getDniUsuario() + " - "
-            + servicioUsuario.getUsuarioLogueado());
-      }
-      comportamientoComercial.setFechaProceso(Calendar.getInstance().getTime());
-      comportamientoComercial
-          .setIdTipoAnexo(Parametro.IdAnexo_ALTA_O_BAJA_RESPONSABLE_SUMINISTRO.getVal());
-      comportamientoComercial
-          .setNumAnexo("" + tbSuministroTitular.getTbCliente().getTbClientePK().getIdCliente());
-      comportamientoComercial.setTbSuministro(tbSuministro);
-      s.persist(comportamientoComercial);
-      s.flush();
-    } catch (Exception e) {
-      throw e;
-    } finally {
-      Sesion.cerrarSession(s);
-    }
-    return flag;
+        flag = true;
+        TbComportamientoComercial comportamientoComercial = new TbComportamientoComercial();
+        if (tbSuministroTitular.getHabilitado()) {
+            comportamientoComercial.setDescripcion("SE ASIGNÓ NUEVO RESPONSABLE "
+                + tbClientePK.getIdCliente() + " - "
+                + Funciones.getNombreCompletoApellidosNombre(tbCliente.getNombreCliente(),
+                    tbCliente.getApellidoPaterno(), tbCliente.getApellidoMaterno())
+                + ". POR USUARIO " + servicioUsuario.getDniUsuario() + " - "
+                + servicioUsuario.getUsuarioLogueado());
+        } else {
+            comportamientoComercial.setDescripcion("SE PROCEDIÓ A DAR DE BAJA AL RESPONSABLE "
+                + tbClientePK.getIdCliente() + " - "
+                + Funciones.getNombreCompletoApellidosNombre(tbCliente.getNombreCliente(),
+                    tbCliente.getApellidoPaterno(), tbCliente.getApellidoMaterno())
+                + ". POR USUARIO " + servicioUsuario.getDniUsuario() + " - "
+                + servicioUsuario.getUsuarioLogueado());
+        }
+        comportamientoComercial.setFechaProceso(Calendar.getInstance().getTime());
+        comportamientoComercial.setIdTipoAnexo(Parametro.IdAnexo_ALTA_O_BAJA_RESPONSABLE_SUMINISTRO.getVal());
+        comportamientoComercial.setNumAnexo("" + tbSuministroTitular.getTbCliente().getTbClientePK().getIdCliente());
+        comportamientoComercial.setTbSuministro(tbSuministro);
+        s.persist(comportamientoComercial);
+        s.flush();
+
+        } catch (Exception e) {
+            if (tx != null) tx.rollback();
+        } finally {
+            if (s != null && s.isOpen()) {
+                Sesion.cerrarSession(s);
+            }
+        }
+
+        return flag;
+
   }
 
   private void evaluarDarBajaAResponsable(String idTipoResponsableT, String idTipoDocT,
