@@ -116,6 +116,8 @@ public class BusinessAdministrarTablas implements BusinessAdministrarTablasLocal
     //IMPLEMENTAR RESTRICCIONES PARA LOS DEMAS CASOS
     try {
       s = Sesion.getSesionComercial();
+      Long nuevoId = (Long) s.createNativeQuery("SELECT nextval('tb_cliente_id_corr_cliente_seq')").getSingleResult();
+      tbCliente.setIdCorrCliente(nuevoId);
       administrarTablasDAOLocal.guardarCliente(s, tbCliente, tbClienteDireccion, tbSuministro);
     } catch (Exception he) {
       throw new exceptions.ExceptionAdministrarCliente("CLIENTE NO GUARDADO:" + he.getMessage());
