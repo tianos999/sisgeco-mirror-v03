@@ -1,10 +1,12 @@
 package servicio;
 
 import java.util.ArrayList;
+import java.util.Collections;
 
 import org.apache.commons.lang3.StringUtils;
 import org.springframework.stereotype.Service;
 import org.springframework.webflow.core.collection.LocalAttributeMap;
+
 import net.sf.json.JSONArray;
 import comercial.entity.TbServicio;
 import net.sf.json.JSONSerializer;
@@ -59,11 +61,15 @@ public class SesCommonResource {
 	}
 	
 	public String toJSON(Object items) {
-		String out = "";
-		boolean condition01 = items instanceof JSONArray;
-		boolean condition02 = items instanceof ArrayList;
+		String out = null;
+		boolean condition01 = items instanceof String;
+		boolean condition02 = items instanceof JSONArray;
+		boolean condition03 = items instanceof ArrayList;
 		
-		if (items != null && (condition01 || condition02)) {
+		if (items != null && (condition01 || condition02 || condition03)) {
+			out = JSONSerializer.toJSON(items).toString();
+		} else {
+			items = Collections.emptyList();
 			out = JSONSerializer.toJSON(items).toString();
 		}
 		

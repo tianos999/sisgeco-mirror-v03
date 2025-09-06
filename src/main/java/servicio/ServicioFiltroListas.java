@@ -451,10 +451,9 @@ public class ServicioFiltroListas {
 	}
 	
 	public String getServicios_filtradoFactibilidad(TbFactibilidad factibilidad) throws Exception {
-	//        List<TbServicio> servicios = null;
 	    JSONObject json = new JSONObject();
+	    
 	    try {
-	        //            servicios = delegateMAC.buscarServicios_filtroFactibilidad(factibilidad);
 	        TO_ServiciosFactibilidad tosf = delegateMAC.buscarServiciosFactibilidad(factibilidad);
 	        List<TbServicio> listaServiciosAgua = tosf.getListaServiciosAgua();
 	        List<TbServicio> listaServiciosDesague = tosf.getListaServiciosDesague();
@@ -471,10 +470,9 @@ public class ServicioFiltroListas {
 	        json.put("listaServicioAgua", jsona);
 	        json.put("listaServicioDesague", jsond);
 	    } catch (Exception e) {
-	
 	        throw e;
-	
 	    }
+	    
 	    return JSONSerializer.toJSON(json).toString();
 	}
 	
@@ -544,6 +542,7 @@ public class ServicioFiltroListas {
 	    }
 	    return JSONSerializer.toJSON(jsona).toString();
 	}
+	
 	public void asignarAbreviaturaTipoZona(List<TbZona> listaZonas,List<TbObjetoTipo> listaTipoZona){
 	    if(listaZonas != null && !listaZonas.isEmpty()){
 	        for(TbZona tbZona : listaZonas){
@@ -556,6 +555,7 @@ public class ServicioFiltroListas {
 	        }
 	    }
 	}
+	
 	public void asignarAbreviaturaTipoVia(List<TbVia> listaVias, List<TbObjetoTipo> listaTipoVia){
 	    if(listaVias != null && !listaVias.isEmpty()){
 	        for(TbVia tbVia : listaVias){

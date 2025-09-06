@@ -74,7 +74,7 @@ function crearComponentesRFC_Cat() {
             setMensaje("#mensajeRFC_Cat", "COMPLETE LOS DATOS DE LA FICHA CATASTRAL", MSG.INFO);
         }
     }, null, "3002");
-//    cargaDataAutoComp(listasTORFC_Cat.listaTipoConstruccionPredio, "#txtIdTipoConstRFCP_Cat", "#txtDescTipoConstRFCP_Cat", "#txtIdMatConstRFCP_Cat", null, null, "3016");
+	
     cargaDataAutoComp(listasTORFC_Cat.listaTipoPropiedad, "#txtIdTipoPropiedadRFCP_Cat", "#txtDescTipoPropiedadRFCP_Cat", "#txtIdSituacionPredioRFCP_Cat", null, null, "3008");
     cargaDataAutoComp(listasTORFC_Cat.listaSituacionPredio, "#txtIdSituacionPredioRFCP_Cat", "#txtDescSituacionPredioRFCP_Cat", "#txtIdMatConstRFCP_Cat", null, null, "9058");
     cargaDataAutoComp(listasTORFC_Cat.listaTipoMaterialConstruccionPredio, "#txtIdMatConstRFCP_Cat", "#txtDescMatConstRFCP_Cat", "#txtIdTipoResRFCP_Cat", null, null, "3009");
@@ -82,7 +82,6 @@ function crearComponentesRFC_Cat() {
     cargaDataAutoComp(listasTORFC_Cat.listaTipoAbastecimientoAgua, "#txtIdTipoAbastecimientoRFCP_Cat", "#txtDescTipoAbastecimientoRFCP_Cat", "#txtIdTipoAlcantarilladoRFCP_Cat", null, null, "3012");
     cargaDataAutoComp(listasTORFC_Cat.listaTipoAlcantarillado, "#txtIdTipoAlcantarilladoRFCP_Cat", "#txtDescTipoAlcantarilladoRFCP_Cat", "#txtIdTipoHuertoJardinRFCP_Cat", null, null, "3019");
     cargaDataAutoComp(listasTORFC_Cat.listaTipoHuertoJardin, "#txtIdTipoHuertoJardinRFCP_Cat", "#txtDescTipoHuertoJardinRFCP_Cat", "#txtNumHabitantesRFCP_Cat", null, null, "9059");
-//    cargaDataAutoComp(listasTORFC_Cat.listaTipoPiscinaPredio, "#txtIdPiscinaRFCP_Cat", "#txtDescPiscinaRFCP_Cat", "#txtNumHabitantesRFCP_Cat", null, null, "3017");
     cargaDataAutoComp(listasTORFC_Cat.listaTipoSuministro, "#txtIdTipoSuministroRFCP_Cat", "#txtDescTipoSuministroRFCP_Cat", "#txtIdTipoServicioRFCP_Cat", null, null, "3005");
     cargaDataAutoComp(listasTORFC_Cat.listaTipoServicio, "#txtIdTipoServicioRFCP_Cat", "#txtDescTipoServicioRFCP_Cat", "#txtIdCategoriaPrincipalRFCP_Cat", null, null, "3006");
     cargaDataAutoComp(listasTORFC_Cat.listaCategoriasAto, "#txtIdCategoriaPrincipalRFCP_Cat", "#txtDescCategoriaPrincipalRFCP_Cat", "#btnAgregarNuevaUU_RFCUU_Cat");
@@ -257,7 +256,6 @@ function crearComponentesRFC_Cat() {
     $("#txtFechaSupervisionRFC_Cat").mask("99/99/9999");
     carga_Prov_Dist_Sec_Manz_Busca_RFC_Cat(listasTORFC_Cat.listaProvincias, listasTORFC_Cat.usuarioProvincia, listasTORFC_Cat.usuarioDistrito);
     $("#txtNumInscripcionNuevoRFCI_Cat").hide();
-    
 }
 
 function carga_Prov_Dist_Sec_Manz_Busca_RFC_Cat(listaProvincias, usuarioProvincia, usuarioDistrito) {
