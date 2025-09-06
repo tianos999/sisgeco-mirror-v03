@@ -2,6 +2,7 @@ package comercial.dao.entity;
 
 import comercial.entity.TbSecuenciaLectura;
 import org.hibernate.HibernateException;
+import org.hibernate.query.MutationQuery;
 import org.hibernate.query.Query;
 import org.springframework.stereotype.Repository;
 import org.hibernate.Session;
@@ -22,7 +23,7 @@ public class TbSecuenciaLecturaFacade extends AbstractFacade<TbSecuenciaLectura>
 		          set habilitada = :habilitada 
 		          where num_inscripcion = :numInscripcion""";
 		  
-			Query<Integer> query = s.createNativeQuery(hql, Integer.class)
+		  MutationQuery query = s.createMutationQuery(hql)
 				.setParameter("habilitada", habilitada)
 				.setParameter("numInscripcion", numInscripcion);
 			

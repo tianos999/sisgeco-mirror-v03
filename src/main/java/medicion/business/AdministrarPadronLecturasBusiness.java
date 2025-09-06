@@ -217,9 +217,7 @@ public class AdministrarPadronLecturasBusiness implements AdministrarPadronLectu
         List<me_TableBeanBinding_PrevioRutasPadronLecturas> lista = null;
         try {
             s = Sesion.getSesionComercial();
-            lista = administrarPadronLecturasDAOLocal.generarPrevioRutasPadronLecturas(s, id_provincia, id_distrito,
-                    id_ciclo, id_sector);
-
+            lista = administrarPadronLecturasDAOLocal.generarPrevioRutasPadronLecturas(s, id_provincia, id_distrito, id_ciclo, id_sector);
         } finally {
             Sesion.cerrarSession(s);
         }
@@ -321,8 +319,9 @@ public class AdministrarPadronLecturasBusiness implements AdministrarPadronLectu
             s = Sesion.getSesionComercial();
 
             TbSuministro tbSuministro = s
-                    .createQuery("FROM TbSuministro t WHERE t.numInscripcion = :numInscripcion", TbSuministro.class)
-                    .setParameter("numInscripcion", numInscripcion).uniqueResult();
+	            .createQuery("FROM TbSuministro t WHERE t.numInscripcion = :numInscripcion", TbSuministro.class)
+	            .setParameter("numInscripcion", numInscripcion)
+	            .uniqueResult();
 
             if (tbSuministro != null) {
                 tbSuministro.getTbCiclo();
@@ -337,19 +336,21 @@ public class AdministrarPadronLecturasBusiness implements AdministrarPadronLectu
 
     @Override
     public List<TbHistoricoLecturas> generarCritica_Ruta(int anio, int mes, int idProvincia, int idDistrito,
-            int idSector, int idCiclo, List<Integer> lista_Rutas,
-            List<TO_CategoriasACriticar> lista_categorias_criticar, List<String> lista_Observaciones,
-            Boolean consumo_cero, Boolean consumo_negativo, Boolean considerarImpedimentos, Integer diferenciaConsumo)
-            throws Exception {
+        int idSector, int idCiclo, List<Integer> lista_Rutas,
+        List<TO_CategoriasACriticar> lista_categorias_criticar, List<String> lista_Observaciones,
+        Boolean consumo_cero, Boolean consumo_negativo, Boolean considerarImpedimentos, Integer diferenciaConsumo)
+        throws Exception {
+    	
         Session s = null;
         List<TbHistoricoLecturas> listaTbHistoricoLecturaCriticados = new ArrayList<TbHistoricoLecturas>(1);
+        
         try {
             s = Sesion.getSesionComercial();
             for (Integer ruta : lista_Rutas) {
-                List<TbHistoricoLecturas> listaTbHistoricoLecturas = administrarPadronLecturasDAOLocal
-                        .generarCritica_Ruta(s, anio, mes, idProvincia, idDistrito, idSector, idCiclo, ruta,
-                                lista_categorias_criticar, lista_Observaciones, consumo_cero, consumo_negativo,
-                                considerarImpedimentos, diferenciaConsumo);
+                List<TbHistoricoLecturas> listaTbHistoricoLecturas = administrarPadronLecturasDAOLocal.generarCritica_Ruta(
+            		s, anio, mes, idProvincia, idDistrito, idSector, idCiclo, ruta,
+                    lista_categorias_criticar, lista_Observaciones, consumo_cero, consumo_negativo,
+                    considerarImpedimentos, diferenciaConsumo);
                 listaTbHistoricoLecturaCriticados.addAll(listaTbHistoricoLecturas);
                 emitirNotificacionesCriticas(s, listaTbHistoricoLecturas);
             }
@@ -360,18 +361,17 @@ public class AdministrarPadronLecturasBusiness implements AdministrarPadronLectu
         return listaTbHistoricoLecturaCriticados;
     }
 
-    private void emitirNotificacionesCriticas(Session s, List<TbHistoricoLecturas> listaTbHistoricoLectura)
-            throws Exception {
+    private void emitirNotificacionesCriticas(Session s, List<TbHistoricoLecturas> listaTbHistoricoLectura) throws Exception {
         Date now = Calendar.getInstance().getTime();
+        
         for (TbHistoricoLecturas tbHistoricoLecturas : listaTbHistoricoLectura) {
             if (tbHistoricoLecturas.getIdLecturaTipoCriticaT()
                     .equals(Parametro.IdTipoLecturaCriticaT_ATIPICA.getVal())) {
                 TbNotificacionInspeccion notificacionInspeccion = null;
-                notificacionInspeccion = s
-                        .createNamedQuery("TbNotificacionInspeccion.findByNumHistoricoLectura",
-                                TbNotificacionInspeccion.class)
-                        .setParameter("numHistoricoLectura", tbHistoricoLecturas.getNumHistoricoLectura())
-                        .uniqueResultOptional().orElse(null);
+                notificacionInspeccion = s.createNamedQuery("TbNotificacionInspeccion.findByNumHistoricoLectura", TbNotificacionInspeccion.class)
+                    .setParameter("numHistoricoLectura", tbHistoricoLecturas.getNumHistoricoLectura())
+                    .uniqueResultOptional()
+                    .orElse(null);
 
                 if (notificacionInspeccion == null) {
                     notificacionInspeccion = new TbNotificacionInspeccion();
@@ -384,13 +384,11 @@ public class AdministrarPadronLecturasBusiness implements AdministrarPadronLectu
                     notificacionInspeccion.setFechaInspeccion(c1.getTime());
                     notificacionInspeccion.setHoraInspeccion(c1.getTime());
                     notificacionInspeccion.setPeriodoMes("" + c1.get(Calendar.MONTH));
-                    notificacionInspeccion.setTbSuministro(
-                            new TbSuministro(tbHistoricoLecturas.getTbSuministro().getNumInscripcion()));
+                    notificacionInspeccion.setTbSuministro(new TbSuministro(tbHistoricoLecturas.getTbSuministro().getNumInscripcion()));
                     notificacionInspeccion.setNumHistoricoLectura(tbHistoricoLecturas.getNumHistoricoLectura());
                     notificacionInspeccion.setFlagInspeccionEjecutada(Boolean.FALSE);
                     administrarPadronLecturasDAOLocal.guardarTbNotificacionInspeccion(s, notificacionInspeccion);
                 }
-
             }
         }
     }
@@ -435,6 +433,7 @@ public class AdministrarPadronLecturasBusiness implements AdministrarPadronLectu
             s = Sesion.getSesionComercial();
             List<TbMedicionCodigos> listaCodigosLectura = administrarPadronLecturasDAOLocal.buscarCodigosLectura(s);
             verlog.debug("buscar:" + listaCodigosLectura);
+            
             for (me_TableBeanBindingFileExcelAvanceLecturas lectura : avanceLecturas) {
                 try {
                     evaluarLectura(lectura, listaCodigosLectura);
@@ -446,7 +445,9 @@ public class AdministrarPadronLecturasBusiness implements AdministrarPadronLectu
                     verlog.debug(lectura.getNumInscripcion() + " - " + eapl.getMessage());
                 }
             }
+            
             lecturaRechazo.setLecturas(lecturasRechazadas);
+            
             if (!lecturasRechazadas.isEmpty()) {
                 ErrorAvanceMedicion[] values = ExceptionAdministrarPadronLecturas.ErrorAvanceMedicion.values();
                 ArrayList<String> mensajes = new ArrayList<String>();
@@ -602,12 +603,10 @@ public class AdministrarPadronLecturasBusiness implements AdministrarPadronLectu
                     throw new ExceptionAdministrarPadronLecturas(ErrorAvanceMedicion.CODIGO_LECTURA_DESHABILITADO);
                 }
                 if (codigoLectura.getImpedimento()) {
-                    throw new ExceptionAdministrarPadronLecturas(
-                            ErrorAvanceMedicion.CODIGO_IMPEDIMENTO_LECTURA_DESHABILITADO);
+                    throw new ExceptionAdministrarPadronLecturas(ErrorAvanceMedicion.CODIGO_IMPEDIMENTO_LECTURA_DESHABILITADO);
                 }
                 if (codigoLectura.getObservacion()) {
-                    throw new ExceptionAdministrarPadronLecturas(
-                            ErrorAvanceMedicion.CODIGO_OBSERVACION_LECTURA_DESHABILITADO);
+                    throw new ExceptionAdministrarPadronLecturas(ErrorAvanceMedicion.CODIGO_OBSERVACION_LECTURA_DESHABILITADO);
                 }
             }
             if (codigoLectura.getImpedimento()) {
@@ -621,13 +620,11 @@ public class AdministrarPadronLecturasBusiness implements AdministrarPadronLectu
                         throw new ExceptionAdministrarPadronLecturas(ErrorAvanceMedicion.COD_OBSERVACION_NO_EXISTE);
                     }
                     if (!codigoObservacion.getObservacion()) {
-                        throw new ExceptionAdministrarPadronLecturas(
-                                ErrorAvanceMedicion.COD_OBSERVACION_DEBE_SER_OBSERVACION);
+                        throw new ExceptionAdministrarPadronLecturas(ErrorAvanceMedicion.COD_OBSERVACION_DEBE_SER_OBSERVACION);
                     }
                     if (!codigoObservacion.getFlagHabilitado()) {
                         if (codigoObservacion.getObservacion()) {
-                            throw new ExceptionAdministrarPadronLecturas(
-                                    ErrorAvanceMedicion.CODIGO_OBSERVACION_LECTURA_DESHABILITADO);
+                            throw new ExceptionAdministrarPadronLecturas(ErrorAvanceMedicion.CODIGO_OBSERVACION_LECTURA_DESHABILITADO);
                         }
                     }
                 }
@@ -647,13 +644,11 @@ public class AdministrarPadronLecturasBusiness implements AdministrarPadronLectu
                         throw new ExceptionAdministrarPadronLecturas(ErrorAvanceMedicion.COD_OBSERVACION_NO_EXISTE);
                     }
                     if (!codigoObservacion.getObservacion()) {
-                        throw new ExceptionAdministrarPadronLecturas(
-                                ErrorAvanceMedicion.COD_OBSERVACION_DEBE_SER_OBSERVACION);
+                        throw new ExceptionAdministrarPadronLecturas(ErrorAvanceMedicion.COD_OBSERVACION_DEBE_SER_OBSERVACION);
                     }
                     if (!codigoObservacion.getFlagHabilitado()) {
                         if (codigoObservacion.getObservacion()) {
-                            throw new ExceptionAdministrarPadronLecturas(
-                                    ErrorAvanceMedicion.CODIGO_OBSERVACION_LECTURA_DESHABILITADO);
+                            throw new ExceptionAdministrarPadronLecturas(ErrorAvanceMedicion.CODIGO_OBSERVACION_LECTURA_DESHABILITADO);
                         }
                     }
                 }
@@ -669,9 +664,11 @@ public class AdministrarPadronLecturasBusiness implements AdministrarPadronLectu
             String codigo) {
         TbMedicionCodigos tbMedicionCodigos = new TbMedicionCodigos(Integer.valueOf(codigo));
         int indexOf = listaCodigosLectura.indexOf(tbMedicionCodigos);
+        
         if (indexOf < 0) {
             return null;
         }
+        
         return listaCodigosLectura.get(indexOf);
     }
 
@@ -679,15 +676,13 @@ public class AdministrarPadronLecturasBusiness implements AdministrarPadronLectu
     public boolean generacionConsumos(int id_provincia, int id_distrito, int id_ciclo, int anio, int mes,
             String usuario_responsable) throws Exception {
         Session s = null;
-
         boolean exito = false;
+        
         try {
             s = Sesion.getSesionProcesosComerciales();
-            exito = administrarPadronLecturasDAOLocal.generacionConsumos(s, id_provincia, id_distrito, id_ciclo, anio,
-                    mes, -1, usuario_responsable);
+            exito = administrarPadronLecturasDAOLocal.generacionConsumos(s, id_provincia, id_distrito, id_ciclo, anio, mes, -1, usuario_responsable);
             if (exito) {
-                exito = administrarPadronLecturasDAOLocal.cerrarRutasAvanceMedicion(s, anio, mes, id_provincia,
-                        id_distrito, id_ciclo);
+                exito = administrarPadronLecturasDAOLocal.cerrarRutasAvanceMedicion(s, anio, mes, id_provincia, id_distrito, id_ciclo);
             }
         } finally {
             Sesion.cerrarSession(s);
@@ -700,39 +695,53 @@ public class AdministrarPadronLecturasBusiness implements AdministrarPadronLectu
     public boolean verificarAmbitoDistrito(Integer id_provincia, Integer id_distrito) throws Exception {
         Session s = null;
         boolean exito = false;
+        
         try {
             s = Sesion.getSesionProcesosComerciales();
+            
+            String sql01 = """
+				select count(*) 
+				from tb_distrito as d 
+				inner join tb_distrito_ambito_tarifario as dat on d.id_provincia = dat.id_provincia and d.id_distrito = dat.id_distrito 
+				inner join tb_ambito_tarifario as tat on dat.id_ambito_tarifario = tat.id_ambito_tarifario 
+				inner join tb_ambito_tarifario_categoria as atc on dat.id_ambito_tarifario = atc.id_ambito_tarifario 
+				where 
+				d.id_provincia = :id_provincia
+				and d.id_distrito = :id_distrito""";
 
-            Integer cant_ambito_tarifario_categoria = s.createNativeQuery("select count(*) from tb_distrito as d "
-                    + "    inner join tb_distrito_ambito_tarifario as dat "
-                    + " on d.id_provincia=dat.id_provincia and d.id_distrito=dat.id_distrito "
-                    + "inner join tb_ambito_tarifario as tat " + "on dat.id_ambito_tarifario=tat.id_ambito_tarifario "
-                    + "inner join tb_ambito_tarifario_categoria as atc "
-                    + "on dat.id_ambito_tarifario=atc.id_ambito_tarifario " + "where d.id_provincia=" + id_provincia
-                    + " and d.id_distrito=" + id_distrito, Integer.class).uniqueResultOptional().orElse(0);
+            Integer cant_ambito_tarifario_categoria = s.createNativeQuery(sql01, Integer.class)
+        		.setParameter("id_provincia", id_provincia)
+        		.setParameter("id_distrito", id_distrito)
+            	.uniqueResultOptional()
+            	.orElse(0);
 
             if (cant_ambito_tarifario_categoria > 0) {
                 exito = true;
             } else {
                 throw new ExceptionComercial("NO SE HA ESTABLECIDO EL AMBITO TARIFARIO CATEGORIA PARA ESTE DISTRITO");
             }
-            Integer cant_ambito_categoria_volumenes_asignado = s.createNativeQuery(
-                    "select count(*) from tb_distrito as d " + "inner join tb_distrito_ambito_tarifario as dat"
-                            + "     on d.id_provincia=dat.id_provincia and d.id_distrito=dat.id_distrito "
-                            + " inner join tb_ambito_tarifario as tat"
-                            + "     on dat.id_ambito_tarifario=tat.id_ambito_tarifario"
-                            + " inner join tb_ambito_tarifario_categoria as atc "
-                            + "     on dat.id_ambito_tarifario=atc.id_ambito_tarifario "
-                            + " inner join tb_ambito_tarifario_categoria_volumenes_asignados as atcva"
-                            + "     on atc.id_ambito_tarifario_categoria=atcva.id_ambito_tarifario_categoria"
-                            + " where d.id_provincia=" + id_provincia + " and d.id_distrito=" + id_distrito,
-                    Integer.class).uniqueResultOptional().orElse(0);
+            
+            String sql02 = """
+				select count(*) 
+				from tb_distrito as d 
+				inner join tb_distrito_ambito_tarifario as dat on d.id_provincia = dat.id_provincia and d.id_distrito = dat.id_distrito 
+				inner join tb_ambito_tarifario as tat on dat.id_ambito_tarifario = tat.id_ambito_tarifario
+				inner join tb_ambito_tarifario_categoria as atc on dat.id_ambito_tarifario = atc.id_ambito_tarifario 
+				inner join tb_ambito_tarifario_categoria_volumenes_asignados as atcva on atc.id_ambito_tarifario_categoria = atcva.id_ambito_tarifario_categoria
+				where 
+				d.id_provincia = :id_provincia 
+				and d.id_distrito = :id_distrito""";
+            
+            Integer cant_ambito_categoria_volumenes_asignado = s.createNativeQuery(sql02, Integer.class)
+        		.setParameter("id_provincia", id_provincia)
+        		.setParameter("id_distrito", id_distrito)
+            	.uniqueResultOptional()
+            	.orElse(0);
 
             if (cant_ambito_categoria_volumenes_asignado > 0) {
                 exito = true;
             } else {
-                throw new ExceptionComercial(
-                        "NO SE HA ESTABLECIDO VOLUMENES ASGINADOS EN EL AMBITO TARIFARIO CATEGORIA PARA ESTE DISTRITO");
+                throw new ExceptionComercial("NO SE HA ESTABLECIDO VOLUMENES ASGINADOS EN EL AMBITO TARIFARIO CATEGORIA PARA ESTE DISTRITO");
             }
         } finally {
             Sesion.cerrarSession(s);
@@ -749,8 +758,9 @@ public class AdministrarPadronLecturasBusiness implements AdministrarPadronLectu
         try {
             s = Sesion.getSesionProcesosComerciales();
             Integer cant_periodos_abiertos = s
-                    .createNativeQuery("select count(*) from tb_periodo where flag_cerrado =false ", Integer.class)
-                    .uniqueResultOptional().orElse(0);
+	            .createNativeQuery("select count(*) from tb_periodo where flag_cerrado =false ", Integer.class)
+	            .uniqueResultOptional()
+	            .orElse(0);
 
             if (cant_periodos_abiertos == 0) {
                 throw new ExceptionComercial("NO SE HA ESTABLECIDO NINGUN PERIODO ABIERTO");
@@ -759,8 +769,7 @@ public class AdministrarPadronLecturasBusiness implements AdministrarPadronLectu
                     exito = true;
                 } else {
                     if (cant_periodos_abiertos > 1) {
-                        throw new ExceptionComercial(
-                                "EXISTE MAS DE UN PERIODO ABIERTO, SOLO SE PERMITE TENER UN PERIODO ABIERTO");
+                        throw new ExceptionComercial("EXISTE MAS DE UN PERIODO ABIERTO, SOLO SE PERMITE TENER UN PERIODO ABIERTO");
                     }
                 }
             }
@@ -769,7 +778,6 @@ public class AdministrarPadronLecturasBusiness implements AdministrarPadronLectu
         }
 
         return exito;
-
     }
 
     @Override
@@ -777,17 +785,18 @@ public class AdministrarPadronLecturasBusiness implements AdministrarPadronLectu
             int id_ruta, String usuario_responsable) throws Exception {
         Session s = null;
         boolean exito = false;
+        
         try {
             s = Sesion.getSesionComercial();
             exito = administrarPadronLecturasDAOLocal.generacionConsumos(s, id_provincia, id_distrito, id_ciclo, anio,
                     mes, id_ruta, usuario_responsable);
             if (exito) {
-                exito = administrarPadronLecturasDAOLocal.cerrarRutasAvanceMedicion(s, anio, mes, id_provincia,
-                        id_distrito, id_ciclo);
+                exito = administrarPadronLecturasDAOLocal.cerrarRutasAvanceMedicion(s, anio, mes, id_provincia, id_distrito, id_ciclo);
             }
         } finally {
             Sesion.cerrarSession(s);
         }
+        
         return exito;
     }
 
@@ -833,8 +842,10 @@ public class AdministrarPadronLecturasBusiness implements AdministrarPadronLectu
     @Override
     public String generarPadronLecturasByStoredProcedure(int anio, int mes, int id_provincia, int id_distrito,
             int id_ciclo) throws Exception {
+    	
         Session s = null;
         String mensaje = "";
+        
         try {
             s = Sesion.getSesionComercial();
             mensaje = administrarPadronLecturasDAOLocal.generarPadronLecturasByStoredProcedure(s, anio, mes,
@@ -858,8 +869,8 @@ public class AdministrarPadronLecturasBusiness implements AdministrarPadronLectu
             }
         } finally {
             Sesion.cerrarSession(s);
-
         }
+        
         return mensaje;
     }
 
@@ -869,6 +880,7 @@ public class AdministrarPadronLecturasBusiness implements AdministrarPadronLectu
             throws Exception {
         Session s = null;
         List<me_TableBeanBinding_SuministrosConsumos_Ruta> lista = null;
+        
         try {
             s = Sesion.getSesionComercial();
             lista = administrarPadronLecturasDAOLocal.obtenerConsumosSuministros_Ruta(s, id_provincia, id_distrito,
@@ -876,6 +888,7 @@ public class AdministrarPadronLecturasBusiness implements AdministrarPadronLectu
         } finally {
             Sesion.cerrarSession(s);
         }
+        
         return lista;
     }
 
@@ -2715,8 +2728,7 @@ public class AdministrarPadronLecturasBusiness implements AdministrarPadronLectu
         boolean exito = false;
         try {
             s = Sesion.getSesionProcesosComerciales();
-            exito = administrarPadronLecturasDAOLocal.generacionPreConsumosUsuariosConMedicion(s, id_provincia,
-                    id_distrito, id_ciclo, anio, mes, -1, usuario_responsable);
+            exito = administrarPadronLecturasDAOLocal.generacionPreConsumosUsuariosConMedicion(s, id_provincia, id_distrito, id_ciclo, anio, mes, -1, usuario_responsable);
         } finally {
             Sesion.cerrarSession(s);
         }
@@ -2731,6 +2743,7 @@ public class AdministrarPadronLecturasBusiness implements AdministrarPadronLectu
         TbRutaAvanceMedicionPK tbRutaAvanceMedicionPK = null;
         List<TbRutaAvanceMedicion> lista = null;
         List<TbRutaAvanceMedicion> listaRutasNoCerradas = null;
+        
         try {
             s = Sesion.getSesionComercial();
             tbRutaAvanceMedicionPK = new TbRutaAvanceMedicionPK();
@@ -2751,6 +2764,7 @@ public class AdministrarPadronLecturasBusiness implements AdministrarPadronLectu
         } finally {
             Sesion.cerrarSession(s);
         }
+        
         return listaRutasNoCerradas;
     }
 
@@ -2758,13 +2772,14 @@ public class AdministrarPadronLecturasBusiness implements AdministrarPadronLectu
     public TbRutaAvanceMedicion buscarRutaAvanceMedicionByNumInscripcion(Long numInscripcion) throws Exception {
         Session s = null;
         TbRutaAvanceMedicion avanceMedicion = null;
+        
         try {
             s = Sesion.getSesionComercial();
-            avanceMedicion = administrarPadronLecturasDAOLocal.buscarRutaAvanceMedicionByNumInscripcion(s,
-                    numInscripcion);
+            avanceMedicion = administrarPadronLecturasDAOLocal.buscarRutaAvanceMedicionByNumInscripcion(s, numInscripcion);
         } finally {
             Sesion.cerrarSession(s);
         }
+        
         return avanceMedicion;
     }
 
@@ -2795,12 +2810,16 @@ public class AdministrarPadronLecturasBusiness implements AdministrarPadronLectu
             int idCiclo) throws Exception {
         List<String> lista;
         Session s = null;
+        
         try {
             s = Sesion.getSesionComercial();
-            lista = s
-                .createNativeQuery(
-                        "select * from sp_me_getemisionpadronlecturas_terminales_rf_un_registro(:anio,:mes,:idProvincia,:idDistrito,:idCiclo);",
-                        String.class)
+            
+            String sql = """
+        		select * from 
+        		sp_me_getemisionpadronlecturas_terminales_rf_un_registro(
+        		:anio,:mes,:idProvincia,:idDistrito,:idCiclo);""";
+            
+            lista = s.createNativeQuery(sql, String.class)
                 .setParameter("anio", anio)
                 .setParameter("mes", mes)
                 .setParameter("idProvincia", idProvincia)
@@ -2810,6 +2829,7 @@ public class AdministrarPadronLecturasBusiness implements AdministrarPadronLectu
         } finally {
             Sesion.cerrarSession(s);
         }
+        
         return lista;
     }
 
@@ -2831,31 +2851,43 @@ public class AdministrarPadronLecturasBusiness implements AdministrarPadronLectu
         Session s = null;
         TbSuministro tbSuministro = null;
         TbCicloMedicion tbCicloMedicion = null;
+        
         try {
             s = Sesion.getSesionComercial();
             tbSuministro = s.createNamedQuery("TbSuministro.findByNumInscripcion", TbSuministro.class)
-                    .setParameter("numInscripcion", numSuministro).uniqueResultOptional().orElse(null);
+                .setParameter("numInscripcion", numSuministro)
+                .uniqueResultOptional()
+                .orElse(null);
 
             if (tbSuministro == null) {
                 throw new ExceptionComercial("SUMINISTRO NO ENCONTRADO");
             }
+            
+            String sql = """
+				SELECT c 
+				FROM TbCicloMedicion c 
+				WHERE c.tbCicloMedicionPK.idProvinciaCiclo = :idProvincia 
+				AND c.tbCicloMedicionPK.idDistritoCiclo = :idDistrito 
+				AND c.tbCicloMedicionPK.idCiclo = :idCiclo 
+				ORDER BY c.tbCicloMedicionPK.idPeriodoAnio DESC, 
+				c.tbCicloMedicionPK.idPeriodoMes DESC""";
 
-            tbCicloMedicion = s.createQuery(
-                    "SELECT c FROM TbCicloMedicion c " + "WHERE c.tbCicloMedicionPK.idProvinciaCiclo = :idProvincia "
-                            + "AND c.tbCicloMedicionPK.idDistritoCiclo = :idDistrito "
-                            + "AND c.tbCicloMedicionPK.idCiclo = :idCiclo "
-                            + "ORDER BY c.tbCicloMedicionPK.idPeriodoAnio DESC, c.tbCicloMedicionPK.idPeriodoMes DESC",
-                    TbCicloMedicion.class).setParameter("idProvincia", tbSuministro.getIdProvincia())
-                    .setParameter("idDistrito", tbSuministro.getIdDistrito())
-                    .setParameter("idCiclo", tbSuministro.getTbCiclo().getTbCicloPK().getIdCiclo()).setMaxResults(1)
-                    .uniqueResultOptional().orElse(null);
+            tbCicloMedicion = s.createQuery(sql, TbCicloMedicion.class)
+	    		.setParameter("idProvincia", tbSuministro.getIdProvincia())
+	            .setParameter("idDistrito", tbSuministro.getIdDistrito())
+	            .setParameter("idCiclo", tbSuministro.getTbCiclo().getTbCicloPK().getIdCiclo())
+	            .setMaxResults(1)
+	            .uniqueResultOptional()
+	            .orElse(null);
 
             if (tbCicloMedicion == null) {
                 throw new ExceptionComercial("NO SE ENCONTRÓ CICLO DE MEDICIÓN AL SUMINISTRO Nro " + numSuministro);
             }
 
-            tbPeriodoPK = new TbPeriodoPK(tbCicloMedicion.getTbCicloMedicionPK().getIdPeriodoAnio(),
-                    tbCicloMedicion.getTbCicloMedicionPK().getIdPeriodoMes());
+            tbPeriodoPK = new TbPeriodoPK(
+        		tbCicloMedicion.getTbCicloMedicionPK().getIdPeriodoAnio(),
+        		tbCicloMedicion.getTbCicloMedicionPK().getIdPeriodoMes()
+    		);
         } finally {
             Sesion.cerrarSession(s);
         }

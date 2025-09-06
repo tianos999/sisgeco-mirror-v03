@@ -19,6 +19,8 @@ import comercial.entity.TbSuministro;
 import exceptions.ExceptionComercial;
 import java.util.ArrayList;
 import java.util.List;
+
+import org.hibernate.query.MutationQuery;
 import org.hibernate.query.Query;
 import org.hibernate.Session;
 import org.hibernate.transform.Transformers;
@@ -160,8 +162,7 @@ public class ConsultaTipoDAO implements ConsultaTipoDAOLocal {
                 }
             } catch (Exception e) {
                 throw e;
-            } 
-            
+            }
         }
         return tbMovimientoMedidor;
     }
@@ -170,14 +171,12 @@ public class ConsultaTipoDAO implements ConsultaTipoDAOLocal {
     public TbSuministro buscarSuministro(Session session, String numInscripcion) throws ExceptionComercial, Exception {
         TbSuministro tbSuministro = null;
         Long num_inscripcion = Long.parseLong(numInscripcion);
+        
         if (num_inscripcion != null) {
-
             String hql = """
                 from TbSuministro s
                 inner join fetch s.tbPredio inner join fetch s.tbGrupo inner join fetch s.tbCiclo
-                where s.numInscripcion = :numInscripcion
-            """;
-
+                where s.numInscripcion = :numInscripcion""";
 
             tbSuministro = (TbSuministro) session.createQuery(hql, TbSuministro.class)
     			//.setFetchMode("tbPredio", FetchMode.JOIN) // TODO JAFETH
@@ -189,7 +188,6 @@ public class ConsultaTipoDAO implements ConsultaTipoDAOLocal {
             if (tbSuministro != null) {
                 servicioUsuario.verificarUsuarioProvDist(tbSuministro.getIdProvincia(), tbSuministro.getIdDistrito());
             }
-            
         }
         return tbSuministro;
     }
@@ -200,10 +198,9 @@ public class ConsultaTipoDAO implements ConsultaTipoDAOLocal {
             
         	String sql = """
     			update tb_secuencia_lectura set habilitada = :habilitada 
-    			where num_inscripcion = :numInscripcion
-    			""";
+    			where num_inscripcion = :numInscripcion""";
         	
-        	Query query = s.createNativeQuery(sql)
+        	MutationQuery query = s.createMutationQuery(sql)
         		.setParameter("habilitada", habilitada)
         		.setParameter("numInscripcion", numInscripcion);
             
@@ -211,7 +208,6 @@ public class ConsultaTipoDAO implements ConsultaTipoDAOLocal {
         } catch (Exception ec) {
             throw new Exception("NO SE PUDO MODIFICAR SECUENCIA DE LECTURA " + ec.getMessage());
         }
-
     }
 
     @Override

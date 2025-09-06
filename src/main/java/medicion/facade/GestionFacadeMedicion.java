@@ -170,9 +170,8 @@ public class GestionFacadeMedicion implements GestionFacadeMedicionRemote {
 	public String isAbiertoPeriodoActual() throws Exception {
 		if (administrarPadronLecturasBusinessLocal.obtenerPeriodoActual().getTbPeriodoPK().getIdPeriodoAnio() != 1900) {
 			return "true";
-		} else {
-			return "false";
 		}
+		return "false";
 	}
 
 	@Override
@@ -424,7 +423,6 @@ public class GestionFacadeMedicion implements GestionFacadeMedicionRemote {
 	@Override
 	public TbNotificacionInspeccion buscarTbNotificacion(Long num_notificacion) throws Exception {
 		return administrarPadronLecturasBusinessLocal.buscarTbNotificacion(num_notificacion);
-
 	}
 
 	@Override
@@ -470,15 +468,13 @@ public class GestionFacadeMedicion implements GestionFacadeMedicionRemote {
 	@Override
 	public Integer obtenerCantidadSuministros_SinSecuenciaReparto(int id_provincia, int id_distrito, int id_ciclo)
 			throws HibernateException {
-		return administrarPadronLecturasBusinessLocal.obtenerCantidadSuministros_SinSecuenciaReparto(id_provincia,
-				id_distrito, id_ciclo);
+		return administrarPadronLecturasBusinessLocal.obtenerCantidadSuministros_SinSecuenciaReparto(id_provincia, id_distrito, id_ciclo);
 	}
 
 	@Override
 	public List<me_TableBeanBinding_SuministrosSinSecuenciaReparto> buscarSuministros_SinSecuenciaReparto(
 			int id_provincia, int id_distrito, int id_ciclo) throws HibernateException {
-		return administrarPadronLecturasBusinessLocal.buscarSuministros_SinSecuenciaReparto(id_provincia, id_distrito,
-				id_ciclo);
+		return administrarPadronLecturasBusinessLocal.buscarSuministros_SinSecuenciaReparto(id_provincia, id_distrito, id_ciclo);
 	}
 
 	@Override
@@ -579,8 +575,7 @@ public class GestionFacadeMedicion implements GestionFacadeMedicionRemote {
 	@Override
 	public boolean generacionPreConsumosUsuariosConMedicion(int id_provincia, int id_distrito, int id_ciclo, int anio,
 			int mes, String usuario_responsable) throws Exception {
-		return administrarPadronLecturasBusinessLocal.generacionPreConsumosUsuariosConMedicion(id_provincia,
-				id_distrito, id_ciclo, anio, mes, usuario_responsable);
+		return administrarPadronLecturasBusinessLocal.generacionPreConsumosUsuariosConMedicion(id_provincia, id_distrito, id_ciclo, anio, mes, usuario_responsable);
 	}
 
 	@Override
@@ -723,13 +718,14 @@ public class GestionFacadeMedicion implements GestionFacadeMedicionRemote {
 			Boolean flagNotificacionInspeccionInternaExterna, Boolean flagAvisoNotificacionSegundaVisita,
 			Boolean flagActaInspeccionInternaExterna, Boolean flagNotificacionReparacionFugasNoVisibles,
 			Boolean flagActaInspeccionFugasNoVisibles) throws ExceptionComercial, Exception {
+		
 		administrarPadronLecturasBusinessLocal.guardarDecisionConsumoAtipico(numInscripcion, idTipoInformeT,
-				idAreaResponsableT, mes, anio, idModalidadFacturacion, volumenFacturado, observaciones,
-				idTipoDecisionCalculada, flagTieneDecisionPromedio, idModalidadFaturacionCalculada,
-				promedioConsumosMostrado, diferenciaLecturasMostrado, flagModificarModalidad, flagProcedimientoValido,
-				flagVerificacionLectura, flagNotificacionInspeccionInternaExterna, flagAvisoNotificacionSegundaVisita,
-				flagActaInspeccionInternaExterna, flagNotificacionReparacionFugasNoVisibles,
-				flagActaInspeccionFugasNoVisibles);
+			idAreaResponsableT, mes, anio, idModalidadFacturacion, volumenFacturado, observaciones,
+			idTipoDecisionCalculada, flagTieneDecisionPromedio, idModalidadFaturacionCalculada,
+			promedioConsumosMostrado, diferenciaLecturasMostrado, flagModificarModalidad, flagProcedimientoValido,
+			flagVerificacionLectura, flagNotificacionInspeccionInternaExterna, flagAvisoNotificacionSegundaVisita,
+			flagActaInspeccionInternaExterna, flagNotificacionReparacionFugasNoVisibles,
+			flagActaInspeccionFugasNoVisibles);
 	}
 
 	@Override
@@ -806,7 +802,6 @@ public class GestionFacadeMedicion implements GestionFacadeMedicionRemote {
 				jsonArraySuministros);
 	}
 
-//    
 	@Override
 	public TableBeanBinding_Padron_Suministros_Toma_Lectura buscarPadronSuministrosTomaLectura(Long idPadron)
 			throws Exception {

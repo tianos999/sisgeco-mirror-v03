@@ -157,8 +157,8 @@ public class DelegateMedicion {
 			Boolean consumo_cero, Boolean consumo_negativo, Boolean considerarLecturasConImpedimento,
 			Integer diferenciaConsumo) throws Exception {
 		return gestionFacadeMedicionRemote.generarCritica_Ruta(anio, mes, idProvincia, idDistrito, idSector, idCiclo,
-				lista_Rutas, lista_categorias_criticar, lista_Observaciones, consumo_cero, consumo_negativo,
-				considerarLecturasConImpedimento, diferenciaConsumo);
+			lista_Rutas, lista_categorias_criticar, lista_Observaciones, consumo_cero, consumo_negativo,
+			considerarLecturasConImpedimento, diferenciaConsumo);
 	}
 
 	public TO_HistoricoLecturas buscarLecturaSuministroPeriodoParaLevantar(Long numInscripcion, TbPeriodoPK tbPeriodoPK)
@@ -439,14 +439,12 @@ public class DelegateMedicion {
 
 	public Integer obtenerCantidadSuministros_SinSecuenciaLectura(int id_provincia, int id_distrito, int id_ciclo)
 			throws HibernateException {
-		return gestionFacadeMedicionRemote.obtenerCantidadSuministros_SinSecuenciaLectura(id_provincia, id_distrito,
-				id_ciclo);
+		return gestionFacadeMedicionRemote.obtenerCantidadSuministros_SinSecuenciaLectura(id_provincia, id_distrito, id_ciclo);
 	}
 
 	public Integer obtenerCantidadSuministros_SinSecuenciaReparto(int id_provincia, int id_distrito, int id_ciclo)
 			throws HibernateException {
-		return gestionFacadeMedicionRemote.obtenerCantidadSuministros_SinSecuenciaReparto(id_provincia, id_distrito,
-				id_ciclo);
+		return gestionFacadeMedicionRemote.obtenerCantidadSuministros_SinSecuenciaReparto(id_provincia, id_distrito, id_ciclo);
 	}
 
 	public List<me_TableBeanBinding_SuministrosSinSecuenciaReparto> buscarSuministros_SinSecuenciaReparto(
@@ -532,8 +530,7 @@ public class DelegateMedicion {
 
 	public boolean generacionPreConsumosUsuariosConMedicion(int id_provincia, int id_distrito, int id_ciclo, int anio,
 			int mes, String usuario_responsable) throws Exception {
-		return gestionFacadeMedicionRemote.generacionPreConsumosUsuariosConMedicion(id_provincia, id_distrito, id_ciclo,
-				anio, mes, usuario_responsable);
+		return gestionFacadeMedicionRemote.generacionPreConsumosUsuariosConMedicion(id_provincia, id_distrito, id_ciclo, anio, mes, usuario_responsable);
 	}
 
 	public List<TbRutaAvanceMedicion> buscarTbRutasAvanceMedicionNoCerradas(int idProvincia, int idDistrito,

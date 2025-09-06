@@ -54,7 +54,9 @@ import jakarta.xml.bind.annotation.XmlRootElement;
     @NamedQuery(name = "TbPeriodoEstadoDistrito.findByMesAnioProvinciaIdEstadoFacturacion",
         query = "SELECT t FROM TbPeriodoEstadoDistrito t WHERE t.tbPeriodoEstadoDistritoPK.idPeriodoMes = :idPeriodoMes and t.tbPeriodoEstadoDistritoPK.idPeriodoAnio = :idPeriodoAnio and t.tbPeriodoEstadoDistritoPK.idProvinciaCiclo = :idProvinciaCiclo and t.idEstadoFacturacion = :idEstadoFacturacion")})
 public class TbPeriodoEstadoDistrito implements Serializable {
+	
   private static final long serialVersionUID = 1L;
+  
   @EmbeddedId
   protected TbPeriodoEstadoDistritoPK tbPeriodoEstadoDistritoPK;
   @Basic(optional = false)

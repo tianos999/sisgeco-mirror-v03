@@ -225,8 +225,7 @@ public class AdministrarTablasFacade implements AdministrarTablasFacadeLocal {
   @Override
   public TbPeriodoEstadoDistrito buscarPeriodoEstado(int id_provincia, int id_distrito,
       int id_ciclo, int anio, int mes) throws Exception {
-    return administrarTablasBusinessLocal.buscarPeriodoEstado(id_provincia, id_distrito, id_ciclo,
-        anio, mes);
+    return administrarTablasBusinessLocal.buscarPeriodoEstado(id_provincia, id_distrito, id_ciclo, anio, mes);
   }
 
   @Override

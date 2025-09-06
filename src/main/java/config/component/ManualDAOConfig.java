@@ -1,4 +1,4 @@
-package config;
+package config.component;
 
 import cas.dao.BeanBindingCASDAO;
 import cas.dao.BeanBindingCASDAOLocal;

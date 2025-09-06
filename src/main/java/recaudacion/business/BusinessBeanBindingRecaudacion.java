@@ -638,9 +638,11 @@ public class BusinessBeanBindingRecaudacion implements BusinessBeanBindingRecaud
 		Session s = null;
 		TbCars tbCars;
 		Transaction tx = null;
+		
 		try {
 			s = Sesion.getSesionComercial();
 			tbRecaudador = tbRecaudadorFacadeLocal.buscar(s, recaudador.getDni());
+			
 			if (tbRecaudador == null) {
 				throw new RuntimeException("NO EXISTE UN RECAUDADOR CON DNI: " + recaudador.getDni());
 			} else {
@@ -651,16 +653,16 @@ public class BusinessBeanBindingRecaudacion implements BusinessBeanBindingRecaud
 				tbRecaudador.setFlagCars(recaudador.getCars());
 				tbRecaudador.setTbCars(tbCars);
 				tbRecaudador.setFlagAdministradorCars(recaudador.getAdministradorCars());
-				tbRecaudadorPK
-						.setIdCorrOficinaRecaudacion(recaudador.getOficinaRecaudacion().getIdOficinaRecaudacion());
+				tbRecaudadorPK.setIdCorrOficinaRecaudacion(recaudador.getOficinaRecaudacion().getIdOficinaRecaudacion());
 				tbRecaudador.setTbRecaudadorPK(tbRecaudadorPK);
 				tbRecaudador.setIdGrupoRecaudadorT(recaudador.getIdGrupoRecaudador());
-				tx = Ses.beginTransaction(s);
 				
+				tx = Ses.beginTransaction(s);
 				s.persist(tbRecaudador);
-				s.createNativeQuery("update tb_recaudador set id_corr_oficina_recaudacion = "
-						+ idOficinaRecaudacionNuevo + " where dni_recaudador like '" + recaudador.getDni().trim() + "'",
-						Object.class).executeUpdate();
+				
+				String sql = "update tb_recaudador set id_corr_oficina_recaudacion = " + idOficinaRecaudacionNuevo + " where dni_recaudador like '" + recaudador.getDni().trim() + "'";
+				
+				s.createMutationQuery(sql).executeUpdate();
 				tx.commit();
 			}
 		} catch (Exception e) {
@@ -672,6 +674,7 @@ public class BusinessBeanBindingRecaudacion implements BusinessBeanBindingRecaud
 		} finally {
 			Sesion.cerrarSession(s);
 		}
+		
 		return tbRecaudador;
 	}
 

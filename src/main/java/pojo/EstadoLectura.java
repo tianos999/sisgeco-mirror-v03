@@ -3,6 +3,8 @@ package pojo;
 import java.io.Serializable;
 import java.math.BigInteger;
 
+import helper.Ses;
+
 /**
  *
  * @author pablojesus
@@ -17,15 +19,14 @@ public class EstadoLectura implements Serializable {
 
   public EstadoLectura() {}
   
-  public EstadoLectura(
-	BigInteger numInscripcion, BigInteger numHistoricoLectura, 
+  public EstadoLectura(Long numInscripcion, Long numHistoricoLectura, 
 	boolean lecturaFlagCriticada, boolean lecturaFlagFinal, String tipoCritica) {
 	  
-	  this.numInscripcion = numInscripcion;
-	  this.numHistoricoLectura = numHistoricoLectura;
-	  this.lecturaFlagCriticada = lecturaFlagCriticada;
-	  this.lecturaFlagFinal = lecturaFlagFinal;
-	  this.tipoCritica = tipoCritica;
+	this.numInscripcion = Ses.rowLongToBigInt(numInscripcion);
+	this.numHistoricoLectura = Ses.rowLongToBigInt(numHistoricoLectura);
+	this.lecturaFlagCriticada = lecturaFlagCriticada;
+	this.lecturaFlagFinal = lecturaFlagFinal;
+	this.tipoCritica = tipoCritica;
   }
 
   public boolean isLecturaFlagCriticada() {

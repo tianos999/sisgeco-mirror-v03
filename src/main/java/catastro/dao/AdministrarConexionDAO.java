@@ -146,7 +146,6 @@ public class AdministrarConexionDAO implements AdministrarConexionDAOLocal {
         transaccion = Ses.beginTransaction(s);
         
         try {
-            System.out.println("valor e independizacion ////////////////////// " + tbConexionDesague.getFlagIndependizacion());
             TbConexionDesague tbConexionDesagueAux = (TbConexionDesague) s.get(TbConexionDesague.class, tbConexionDesague.getNumInscripcion());
             
             if (tbConexionDesagueAux != null && tbConexionDesague.getFlagIndependizacion()) {

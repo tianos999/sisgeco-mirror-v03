@@ -74,51 +74,49 @@ public class AdministrarLecturasBusiness implements AdministrarLecturasBusinessL
 		List<TO_HistoricoLecturasSuministro> ListTO_HistoricoLecturas = null;
 		List<TbHistoricoLecturas> ListTbHistoricoLecturas = null;
 		Session s = null;
+		
 		try {
 			s = Sesion.getSesionComercial();
 			switch (opcion) {
 			case 1:
-				ListTO_HistoricoLecturas = administrarLecturasDAOLocal.buscarHistoricoLectPorProvDist(s, provincia,
-						distrito, ciclo, anioI, mesI);
+				ListTO_HistoricoLecturas = administrarLecturasDAOLocal.buscarHistoricoLectPorProvDist(s, provincia, distrito, ciclo, anioI, mesI);
 				break;
 			case 2:
 				ListTbHistoricoLecturas = administrarLecturasDAOLocal.buscarHistoricoLectPorPeriodo(s, anioI, mesI);
 				bindingTOHistoricoLecturasSuministro(ListTbHistoricoLecturas);
 				break;
 			case 3:
-				ListTbHistoricoLecturas = administrarLecturasDAOLocal.buscarHistoricoLectPorRangoPeriodo(s, anioI, mesI,
-						anioF, mesF);
+				ListTbHistoricoLecturas = administrarLecturasDAOLocal.buscarHistoricoLectPorRangoPeriodo(s, anioI, mesI, anioF, mesF);
 				bindingTOHistoricoLecturasSuministro(ListTbHistoricoLecturas);
 				break;
 			}
-
 		} finally {
 			Sesion.cerrarSession(s);
 		}
+		
 		return ListTO_HistoricoLecturas;
 	}
 
 	private List<TO_HistoricoLecturasSuministro> bindingTOHistoricoLecturasSuministro(
 			List<TbHistoricoLecturas> ListTbHistoricoLecturas) {
 		List<TO_HistoricoLecturasSuministro> ListTO_HistoricoLecturas = null;
+		
 		if (ListTbHistoricoLecturas != null && !ListTbHistoricoLecturas.isEmpty()) {
 			ListTO_HistoricoLecturas = new ArrayList();
+			
 			for (TbHistoricoLecturas tbHistLect : ListTbHistoricoLecturas) {
 				TO_HistoricoLecturasSuministro tO_HistoricoLecturas = new TO_HistoricoLecturasSuministro();
 				tO_HistoricoLecturas.setIdProvincia(tbHistLect.getTbSuministro().getIdProvincia());
 				tO_HistoricoLecturas.setIdDistrito(tbHistLect.getTbSuministro().getIdDistrito());
-				tO_HistoricoLecturas.setDescProvincia(servicioListas
-						.buscarProvincia(tO_HistoricoLecturas.getIdProvincia()).getDescripcionProvincia());
-				tO_HistoricoLecturas.setDescDistrito(servicioListas
-						.buscarDistrito(tO_HistoricoLecturas.getIdProvincia(), tO_HistoricoLecturas.getIdDistrito())
-						.getDescripcionDistrito());
-				tO_HistoricoLecturas
-						.setNumInscripcion(new BigInteger(tbHistLect.getTbSuministro().getNumInscripcion().toString()));
+				tO_HistoricoLecturas.setDescProvincia(servicioListas.buscarProvincia(tO_HistoricoLecturas.getIdProvincia()).getDescripcionProvincia());
+				tO_HistoricoLecturas.setDescDistrito(servicioListas.buscarDistrito(tO_HistoricoLecturas.getIdProvincia(), tO_HistoricoLecturas.getIdDistrito()).getDescripcionDistrito());
+				tO_HistoricoLecturas.setNumInscripcion(new BigInteger(tbHistLect.getTbSuministro().getNumInscripcion().toString()));
 				tO_HistoricoLecturas.setPeriodoAnio(tbHistLect.getTbPeriodo().getTbPeriodoPK().getIdPeriodoAnio());
 				tO_HistoricoLecturas.setPeriodoMes(tbHistLect.getTbPeriodo().getTbPeriodoPK().getIdPeriodoMes());
 				ListTO_HistoricoLecturas.add(tO_HistoricoLecturas);
 			}
 		}
+		
 		return ListTO_HistoricoLecturas;
 	}
 
@@ -180,8 +178,8 @@ public class AdministrarLecturasBusiness implements AdministrarLecturasBusinessL
 					tbRutaAvanceMedicion1.getTbRutaAvanceMedicionPK().getIdCiclo()
 				);
 
-				/*--LAS RUTAS SE PUEDEN CERRAR SIN QUE TODAS LAS CRITICAS DE LECTURAS ESTEN LEVANTADAS EXCEPTO LAS KE TIENE LECTURAS QUE GENERAN CONSUMOS NEGATIVOS
-				 * 
+				/* LAS RUTAS SE PUEDEN CERRAR SIN QUE TODAS LAS CRITICAS DE LECTURAS
+				 * ESTEN LEVANTADAS EXCEPTO LAS KE TIENE LECTURAS QUE GENERAN CONSUMOS NEGATIVOS
 				 * lecturas:*/
 				for (EstadoLectura estadoLectura : estadoLecturas) {
 					if (estadoLectura.isLecturaFlagCriticada()) {// tipo =5
@@ -196,12 +194,11 @@ public class AdministrarLecturasBusiness implements AdministrarLecturasBusinessL
 						continue rutas;
 					}
 				}
+				
 				try {
 					administrarPadronLecturasDAOLocal.cerrarRuta(s, tbRutaAvanceMedicion1);
-
 				} catch (RuntimeException re) {
-					mapa.put(tbRutaAvanceMedicion1.getTbRutaAvanceMedicionPK().getNumCorrRutaLectura(),
-							re.getMessage());
+					mapa.put(tbRutaAvanceMedicion1.getTbRutaAvanceMedicionPK().getNumCorrRutaLectura(), re.getMessage());
 				}
 			}
 		} finally {
@@ -219,6 +216,7 @@ public class AdministrarLecturasBusiness implements AdministrarLecturasBusinessL
 		Map<Integer, String> mapa = new HashMap<Integer, String>();
 		TbCicloMedicion cicloMedicion = null;
 		TbRutaAvanceMedicionPK tbRutaAvanceMedicionPK = null;
+		
 		for (Integer ciclo : ciclos) {
 			TbCicloMedicionPK tbCicloMedicionPK = new TbCicloMedicionPK(tbPeriodoPK.getIdPeriodoAnio(),
 					tbPeriodoPK.getIdPeriodoMes(), idProvincia, idDistrito, ciclo);
@@ -241,8 +239,8 @@ public class AdministrarLecturasBusiness implements AdministrarLecturasBusinessL
 			tbRutaAvanceMedicionPK.setIdPeriodoAnio(tbCicloMedicion.getTbCicloMedicionPK().getIdPeriodoAnio());
 			tbRutaAvanceMedicionPK.setIdPeriodoMes(tbCicloMedicion.getTbCicloMedicionPK().getIdPeriodoMes());
 			tbRutaAvanceMedicionPK.setIdProvinciaCiclo(tbCicloMedicion.getTbCicloMedicionPK().getIdProvinciaCiclo());
-			List<TbRutaAvanceMedicion> tbRutaAvanceMedicions = administrarPadronLecturasBusinessLocal
-					.buscarTbRutasAvanceMedicion(tbRutaAvanceMedicionPK);
+			List<TbRutaAvanceMedicion> tbRutaAvanceMedicions = administrarPadronLecturasBusinessLocal.buscarTbRutasAvanceMedicion(tbRutaAvanceMedicionPK);
+			
 			rutas: for (TbRutaAvanceMedicion tbRutaAvanceMedicion : tbRutaAvanceMedicions) {
 				if (!tbRutaAvanceMedicion.getFlagCerrada()) {
 					mapa.put(tbCicloMedicion.getTbCicloMedicionPK().getIdCiclo(),
@@ -250,13 +248,14 @@ public class AdministrarLecturasBusiness implements AdministrarLecturasBusinessL
 					continue ciclos;
 				}
 			}
+			
 			try {
-				administrarPadronLecturasBusinessLocal
-						.cerrarCicloAvanceMedicion(tbCicloMedicion.getTbCicloMedicionPK());
+				administrarPadronLecturasBusinessLocal.cerrarCicloAvanceMedicion(tbCicloMedicion.getTbCicloMedicionPK());
 			} catch (RuntimeException re) {
 				mapa.put(tbCicloMedicion.getTbCicloMedicionPK().getIdCiclo(), re.getMessage());
 			}
 		}
+		
 		return mapa;
 	}
 
@@ -279,13 +278,14 @@ public class AdministrarLecturasBusiness implements AdministrarLecturasBusinessL
 			int v_periodo_anio, int v_periodo_mes, int v_provincia, int v_distrito, int v_ciclo) throws Exception {
 		Session s = null;
 		List<TableBeanBinding_SuministroNoHanSubidoLectura> lista = null;
+		
 		try {
 			s = Sesion.getSesionComercial();
-			lista = administrarLecturasDAOLocal.obtenerSuministroQueNoHanSubidoLectura(s, v_periodo_anio, v_periodo_mes,
-					v_provincia, v_distrito, v_ciclo);
+			lista = administrarLecturasDAOLocal.obtenerSuministroQueNoHanSubidoLectura(s, v_periodo_anio, v_periodo_mes, v_provincia, v_distrito, v_ciclo);
 		} finally {
 			Sesion.cerrarSession(s);
 		}
+		
 		return lista;
 	}
 
@@ -297,8 +297,7 @@ public class AdministrarLecturasBusiness implements AdministrarLecturasBusinessL
 		List<TableBeanBinding_SuministroNoHanSubidoLectura> lista = null;
 		try {
 			s = Sesion.getSesionComercial();
-			lista = administrarLecturasDAOLocal.obtenerSuministroQueNoHanSubidoLecturaBySector(s, v_periodo_anio,
-					v_periodo_mes, v_provincia, v_distrito, v_ciclo, v_idSector);
+			lista = administrarLecturasDAOLocal.obtenerSuministroQueNoHanSubidoLecturaBySector(s, v_periodo_anio, v_periodo_mes, v_provincia, v_distrito, v_ciclo, v_idSector);
 		} finally {
 			Sesion.cerrarSession(s);
 		}
@@ -310,19 +309,20 @@ public class AdministrarLecturasBusiness implements AdministrarLecturasBusinessL
 			int v_distrito, int v_ciclo) throws Exception {
 		Session s = null;
 		Boolean hayCriticasSinLevantar = Boolean.FALSE;
+		
 		try {
 			s = Sesion.getSesionComercial();
-			hayCriticasSinLevantar = this.administrarLecturasDAOLocal.verificarHayCriticasSinLevantar(s, v_periodo_anio,
-					v_periodo_mes, v_provincia, v_distrito, v_ciclo);
+			hayCriticasSinLevantar = this.administrarLecturasDAOLocal.verificarHayCriticasSinLevantar(s, v_periodo_anio, v_periodo_mes, v_provincia, v_distrito, v_ciclo);
 		} finally {
 			Sesion.cerrarSession(s);
 		}
+		
 		return hayCriticasSinLevantar;
 	}
 
 	private void filtrarHabilitadosSecuenciaRutaLectura(List<TableBeanBinding_SecuenciaLectura> tbbsl) {
-		List<TableBeanBinding_SecuenciaLectura> listaSecuenciaDeshabilitada = new ArrayList<TableBeanBinding_SecuenciaLectura>(
-				1);
+		List<TableBeanBinding_SecuenciaLectura> listaSecuenciaDeshabilitada = new ArrayList<TableBeanBinding_SecuenciaLectura>(1);
+		
 		if (tbbsl != null && !tbbsl.isEmpty()) {
 			for (TableBeanBinding_SecuenciaLectura secuenciaLectura : tbbsl) {
 				if (!secuenciaLectura.isHabilitado()) {
@@ -372,9 +372,7 @@ public class AdministrarLecturasBusiness implements AdministrarLecturasBusinessL
 		Boolean hayCriticasSinLevantar = Boolean.FALSE;
 		try {
 			s = Sesion.getSesionComercial();
-			hayCriticasSinLevantar = this.administrarLecturasDAOLocal
-					.verificarHayAtipicosRegistradosPeriodoProvDistCicloSector(s, idPeriodoAnio, idPeriodoMes,
-							idProvincia, idDistrito, idCiclo, idSector);
+			hayCriticasSinLevantar = this.administrarLecturasDAOLocal.verificarHayAtipicosRegistradosPeriodoProvDistCicloSector(s, idPeriodoAnio, idPeriodoMes, idProvincia, idDistrito, idCiclo, idSector);
 		} finally {
 			Sesion.cerrarSession(s);
 		}
@@ -390,8 +388,7 @@ public class AdministrarLecturasBusiness implements AdministrarLecturasBusinessL
 		try {
 			s = Sesion.getSesionComercial();
 			idUsuario = servicioUsuario.getDniUsuario();
-			cantidadGuardados = this.administrarLecturasDAOLocal.guardarListaConsumosAtipicos(s, idPeriodoAnio,
-					idPeriodoMes, idProvincia, idDistrito, idCiclo, idSector, idUsuario);
+			cantidadGuardados = this.administrarLecturasDAOLocal.guardarListaConsumosAtipicos(s, idPeriodoAnio, idPeriodoMes, idProvincia, idDistrito, idCiclo, idSector, idUsuario);
 		} finally {
 			Sesion.cerrarSession(s);
 		}
@@ -405,8 +402,7 @@ public class AdministrarLecturasBusiness implements AdministrarLecturasBusinessL
 		me_TableBeanBinding_DataLecturaAnteriorParaCriticar meAnteriorParaCriticar = null;
 		try {
 			s = Sesion.getSesionComercial();
-			meAnteriorParaCriticar = this.administrarPadronLecturasDAOLocal.obtenerDataLecturaAnteriorParaCriticar(s,
-					anio, mes, numInscripcion);
+			meAnteriorParaCriticar = this.administrarPadronLecturasDAOLocal.obtenerDataLecturaAnteriorParaCriticar(s, anio, mes, numInscripcion);
 		} finally {
 			Sesion.cerrarSession(s);
 		}
@@ -420,8 +416,7 @@ public class AdministrarLecturasBusiness implements AdministrarLecturasBusinessL
 		me_TableBeanBinding_DataPadronLecturasWS infoSuministrosParaSubirLecturasWS = null;
 		try {
 			s = Sesion.getSesionComercial();
-			infoSuministrosParaSubirLecturasWS = this.administrarPadronLecturasDAOLocal
-					.obtenerInfoSuministrosParaSubirLecturasWS(s, anio, mes, idProvincia, idDistrito, idCiclo, numRuta);
+			infoSuministrosParaSubirLecturasWS = this.administrarPadronLecturasDAOLocal.obtenerInfoSuministrosParaSubirLecturasWS(s, anio, mes, idProvincia, idDistrito, idCiclo, numRuta);
 		} finally {
 			Sesion.cerrarSession(s);
 		}
@@ -435,8 +430,7 @@ public class AdministrarLecturasBusiness implements AdministrarLecturasBusinessL
 		me_TableBeanBinding_DataPadronLecturasWS infoSuministroParaSubirLecturaWS = null;
 		try {
 			s = Sesion.getSesionComercial();
-			infoSuministroParaSubirLecturaWS = this.administrarPadronLecturasDAOLocal
-					.obtenerInfoSuministroParaSubirLecturaWS(s, numSuministro, anio, mes);
+			infoSuministroParaSubirLecturaWS = this.administrarPadronLecturasDAOLocal.obtenerInfoSuministroParaSubirLecturaWS(s, numSuministro, anio, mes);
 		} finally {
 			Sesion.cerrarSession(s);
 		}

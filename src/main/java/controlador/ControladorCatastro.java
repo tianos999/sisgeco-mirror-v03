@@ -8097,9 +8097,7 @@ public class ControladorCatastro {
 			delegateCatastro.registrarSuministroSubsidiado(tbSuministroSubsidiado, isUpdate);
 			respuesta.setData(tbSuministroSubsidiado.getIdCorrSuministroSubsidiado() + "");
 			respuesta.setId(TO_Respuesta.EXITO);
-			respuesta.setMensaje(
-					"SE " + (isUpdate ? "ACTUALIZO" : "REGISTRO") + " SATISFACTORIAMENTE SUMINISTRO SUBSIDIADO Nro: "
-							+ tbSuministroSubsidiado.getIdCorrSuministroSubsidiado());
+			respuesta.setMensaje("SE " + (isUpdate ? "ACTUALIZO" : "REGISTRO") + " SATISFACTORIAMENTE SUMINISTRO SUBSIDIADO Nro: " + tbSuministroSubsidiado.getIdCorrSuministroSubsidiado());
 		} catch (ExceptionComercial ex) {
 			respuesta.setMensaje(ex.toString());
 			respuesta.setId(TO_Respuesta.FRACASO);

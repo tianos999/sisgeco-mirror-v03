@@ -141,4 +141,10 @@ public class Ses {
 		return dateOut;
 	}
 
+	public static BigInteger rowLongToBigInt(Object o) {
+		if (o instanceof Long) {
+			return BigInteger.valueOf((Long) o);
+		}
+		return null;
+	}
 }

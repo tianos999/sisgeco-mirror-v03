@@ -25,15 +25,12 @@ import sisgeco.seguridad.helper.Fecha;
 @Service
 public class MyAuthenticationProvider extends AbstractUserDetailsAuthenticationProvider {
 
-  private final UserDetailsService myUserDetailsService;
-
-  private final SeguridadDelegate gestionDelegate;
-
-  private final BusinessPagosLocal businessPagos;
-
-  private final PasswordEncoder passwordEncoder;
-
   private static final Logger verlog = LoggerFactory.getLogger(MyAuthenticationProvider.class);
+	
+  private final UserDetailsService myUserDetailsService;
+  private final SeguridadDelegate gestionDelegate;
+  private final BusinessPagosLocal businessPagos;
+  private final PasswordEncoder passwordEncoder;
 
   @Autowired
   public MyAuthenticationProvider(
@@ -119,13 +116,13 @@ public class MyAuthenticationProvider extends AbstractUserDetailsAuthenticationP
       } else {
         WebApplicationContext context = ContextLoader.getCurrentWebApplicationContext();
         assert context != null;
-        Objects.requireNonNull(context.getServletContext())
-            .setAttribute("MOTIVO_ERROR_LOGUEO", msj.getMensaje());
+        Objects.requireNonNull(context.getServletContext()).setAttribute("MOTIVO_ERROR_LOGUEO", msj.getMensaje());
       }
     } catch (Exception ex) {
       System.out.println(">>>>>>ERROR");
       verlog.warn("retrieveUser", ex);
     }
+    
     assert msj != null;
     throw new BadCredentialsException(msj.getMensaje());
   }

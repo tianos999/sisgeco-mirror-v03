@@ -26,42 +26,53 @@ public class AdministrarLecturasDAO implements AdministrarLecturasDAOLocal {
     @Override
     public List<TbHistoricoLecturas> buscarHistoricoLectPorPeriodo(Session s, int anio, int mes)
             throws RuntimeException {
-        List<TbHistoricoLecturas> tbHistoricoLecturas;
-        tbHistoricoLecturas = s.createQuery(
-                "SELECT t FROM TbHistoricoLecturas t JOIN FETCH t.tbSuministro WHERE t.tbPeriodo.tbPeriodoPK = :pk",
-                TbHistoricoLecturas.class).setParameter("pk", new TbPeriodoPK(anio, mes)).list();
-        return tbHistoricoLecturas;
+    	
+    	String sql = """
+			SELECT t FROM TbHistoricoLecturas t 
+			JOIN FETCH t.tbSuministro 
+			WHERE t.tbPeriodo.tbPeriodoPK = :pk""";
+    	
+    	return s.createQuery(sql, TbHistoricoLecturas.class)
+    		.setParameter("pk", new TbPeriodoPK(anio, mes))
+    		.list();
     }
 
     @Override
     public List<TbHistoricoLecturas> buscarHistoricoLectPorRangoPeriodo(Session s, int anioInicial, int mesInicial,
             int anioFinal, int mesFinal) throws RuntimeException {
+    	
         int valorInicial = anioInicial * 100 + mesInicial;
         int valorFinal = anioFinal * 100 + mesFinal;
+        
+        String sql = """
+    		SELECT t FROM TbHistoricoLecturas t 
+    		JOIN FETCH t.tbSuministro 
+    		WHERE (t.tbPeriodo.tbPeriodoPK.idPeriodoAnio * 100 + t.tbPeriodo.tbPeriodoPK.idPeriodoMes) 
+    		BETWEEN :valorInicial AND :valorFinal""";
 
-        List<TbHistoricoLecturas> tbHistoricoLecturas = s
-                .createQuery("SELECT t FROM TbHistoricoLecturas t JOIN FETCH t.tbSuministro "
-                        + "WHERE (t.tbPeriodo.tbPeriodoPK.idPeriodoAnio * 100 + t.tbPeriodo.tbPeriodoPK.idPeriodoMes) BETWEEN :valorInicial AND :valorFinal",
-                        TbHistoricoLecturas.class)
-                .setParameter("valorInicial", valorInicial).setParameter("valorFinal", valorFinal).list();
-
-        return tbHistoricoLecturas;
+        return s.createQuery(sql, TbHistoricoLecturas.class)
+            .setParameter("valorInicial", valorInicial)
+            .setParameter("valorFinal", valorFinal)
+            .list();
     }
 
     @Override
     public List<TO_HistoricoLecturasSuministro> buscarHistoricoLectPorProvDist(Session s, int provincia, int distrito,
             int ciclo, int anioI, int mesI) throws RuntimeException {
-    	return s.createNativeQuery(
-                        "select * from sp_me_buscar_historico_lecturas_por_provincia_distrito_ciclo(:provincia,:distrito,:ciclo,:anioI,:mesI)",
-                        TO_HistoricoLecturasSuministro.class)
-                .setParameter("provincia", provincia)
-                .setParameter("distrito", distrito)
-                .setParameter("ciclo", ciclo)
-                .setParameter("anioI", anioI)
-                .setParameter("mesI", mesI)
-                .getResultList();
+    	
+    	String sql = """
+			select * from sp_me_buscar_historico_lecturas_por_provincia_distrito_ciclo(
+			:provincia,:distrito,:ciclo,:anioI,:mesI)""";
+    	
+    	return s.createNativeQuery(sql, TO_HistoricoLecturasSuministro.class)
+            .setParameter("provincia", provincia)
+            .setParameter("distrito", distrito)
+            .setParameter("ciclo", ciclo)
+            .setParameter("anioI", anioI)
+            .setParameter("mesI", mesI)
+            .getResultList();
     }
-
+    
     @Override
     public List<EstadoLectura> buscarHistoricoLectPorPeriodoRuta(Session s, int anio, int mes, int ruta, int provincia, int distrito, int ciclo) throws RuntimeException {
     	return s.createNativeQuery("select * from sp_me_estado_lecturas(:anio,:mes,:ruta,:provincia,:distrito,:ciclo)", EstadoLectura.class)
@@ -76,8 +87,7 @@ public class AdministrarLecturasDAO implements AdministrarLecturasDAOLocal {
 
     @Override
     public List<TableBeanBinding_SecuenciaLectura> buscarTBBSecuenciasRutaLectura(Session s, int numCorrRuta) {
-        return s.createNamedQuery("TableBeanBinding_SecuenciaLectura.getListaSecuenciaLectura",
-                TableBeanBinding_SecuenciaLectura.class)
+        return s.createNamedQuery("TableBeanBinding_SecuenciaLectura.getListaSecuenciaLectura", TableBeanBinding_SecuenciaLectura.class)
             .setParameter("numCorrRuta", numCorrRuta)
             .getResultList();
     }
@@ -98,10 +108,7 @@ public class AdministrarLecturasDAO implements AdministrarLecturasDAOLocal {
     public List<TableBeanBinding_SuministroNoHanSubidoLectura> obtenerSuministroQueNoHanSubidoLecturaBySector(Session s,
             int v_periodo_anio, int v_periodo_mes, int v_provincia, int v_distrito, int v_ciclo, int v_idSector)
             throws Exception {
-      return s
-                .createNamedQuery(
-                        "TableBeanBinding_SuministroNoHanSubidoLectura.getSuministroNoHanSubidoLecturaBySector",
-                        TableBeanBinding_SuministroNoHanSubidoLectura.class)
+      return s.createNamedQuery("TableBeanBinding_SuministroNoHanSubidoLectura.getSuministroNoHanSubidoLecturaBySector", TableBeanBinding_SuministroNoHanSubidoLectura.class)
                 .setParameter("v_periodo_anio", v_periodo_anio)
                 .setParameter("v_periodo_mes", v_periodo_mes)
                 .setParameter("v_provincia", v_provincia)
@@ -113,11 +120,12 @@ public class AdministrarLecturasDAO implements AdministrarLecturasDAOLocal {
 
     public Boolean verificarHayCriticasSinLevantar(Session s, int v_periodo_anio, int v_periodo_mes, int v_provincia,
             int v_distrito, int v_ciclo) throws Exception {
-        Boolean hayCriticasSinLevantar = Boolean.FALSE;
-        hayCriticasSinLevantar = s
-                .createNativeQuery(
-                        "select * from f_hay_criticas_sin_levantar_provincia_distrito_ciclo_periodo(:v_periodo_anio,:v_periodo_mes,:v_provincia,:v_distrito,:v_ciclo);",
-                        Boolean.class)
+    	
+    	String sql = """
+			select * from f_hay_criticas_sin_levantar_provincia_distrito_ciclo_periodo(
+			:v_periodo_anio,:v_periodo_mes,:v_provincia,:v_distrito,:v_ciclo);""";
+    	
+    	return s.createNativeQuery(sql, Boolean.class)
                 .setParameter("v_periodo_anio", v_periodo_anio)
                 .setParameter("v_periodo_mes", v_periodo_mes)
                 .setParameter("v_provincia", v_provincia)
@@ -125,18 +133,18 @@ public class AdministrarLecturasDAO implements AdministrarLecturasDAOLocal {
                 .setParameter("v_ciclo", v_ciclo)
                 .uniqueResultOptional()
                 .orElse(null);
-
-        return hayCriticasSinLevantar;
     }
 
     @Override
     public Boolean verificarHayCriticasSinLevantarCicloSector(Session s, int idPeriodoAnio, int idPeriodoMes,
             int idProvincia, int idDistrito, int idCiclo, int idSector) throws Exception {
-        Boolean hayCriticasSinLevantar = Boolean.FALSE;
-        hayCriticasSinLevantar = s
-                .createNativeQuery(
-                        "select * from f_hay_criticas_sin_levantar_provincia_distrito_ciclo_sector(:idPeriodoAnio,:idPeriodoMes,:idProvincia,:idDistrito,:idCiclo,:idSector);",
-                        Boolean.class)
+    	
+    	String sql = """
+			select * from f_hay_criticas_sin_levantar_provincia_distrito_ciclo_sector(
+			:idPeriodoAnio,:idPeriodoMes,:idProvincia,:idDistrito,:idCiclo,:idSector);""";
+    	
+    	return s
+                .createNativeQuery(sql, Boolean.class)
                 .setParameter("idPeriodoAnio", idPeriodoAnio)
                 .setParameter("idPeriodoMes", idPeriodoMes)
                 .setParameter("idProvincia", idProvincia)
@@ -145,46 +153,46 @@ public class AdministrarLecturasDAO implements AdministrarLecturasDAOLocal {
                 .setParameter("idSector", idSector)
                 .uniqueResultOptional()
                 .orElse(null);
-        return hayCriticasSinLevantar;
     }
 
     @Override
     public Boolean verificarHayAtipicosRegistradosPeriodoProvDistCicloSector(Session s, int idPeriodoAnio,
             int idPeriodoMes, int idProvincia, int idDistrito, int idCiclo, int idSector) throws Exception {
-        Boolean hayAtipicosRegistrados = Boolean.FALSE;
-        hayAtipicosRegistrados = s
-                .createNativeQuery(
-                        "select * from f_hay_atipicos_registrados_provincia_distrito_ciclo_sector(:idPeriodoAnio,:idPeriodoMes,:idProvincia,:idDistrito,:idCiclo,:idSector);",
-                        Boolean.class)
-                .setParameter("idPeriodoAnio", idPeriodoAnio)
-                .setParameter("idPeriodoMes", idPeriodoMes)
-                .setParameter("idProvincia", idProvincia)
-                .setParameter("idDistrito", idDistrito)
-                .setParameter("idCiclo", idCiclo)
-                .setParameter("idSector", idSector)
-                .uniqueResultOptional()
-                .orElse(null);
-        return hayAtipicosRegistrados;
+    	
+    	String sql = """
+			select * from f_hay_atipicos_registrados_provincia_distrito_ciclo_sector(
+			:idPeriodoAnio,:idPeriodoMes,:idProvincia,:idDistrito,:idCiclo,:idSector);""";
+    	
+    	return s
+            .createNativeQuery(sql, Boolean.class)
+            .setParameter("idPeriodoAnio", idPeriodoAnio)
+            .setParameter("idPeriodoMes", idPeriodoMes)
+            .setParameter("idProvincia", idProvincia)
+            .setParameter("idDistrito", idDistrito)
+            .setParameter("idCiclo", idCiclo)
+            .setParameter("idSector", idSector)
+            .uniqueResultOptional()
+            .orElse(null);
     }
 
     @Override
     public Integer guardarListaConsumosAtipicos(Session s, int idPeriodoAnio, int idPeriodoMes, int idProvincia,
             int idDistrito, int idCiclo, int idSector, String idUsuario) throws Exception {
-        Integer cantidadGuardados = 0;
-        cantidadGuardados = s
-                .createNativeQuery(
-                        "select * from sp_guardar_lista_atipicos_despues_levantamiento_criticas(:idPeriodoAnio,:idPeriodoMes,:idProvincia,:idDistrito,:idCiclo,:idSector,:idUsuario);",
-                        Integer.class)
-                .setParameter("idPeriodoAnio", idPeriodoAnio)
-                .setParameter("idPeriodoMes", idPeriodoMes)
-                .setParameter("idProvincia", idProvincia)
-                .setParameter("idDistrito", idDistrito)
-                .setParameter("idCiclo", idCiclo)
-                .setParameter("idSector", idSector)
-                .setParameter("idUsuario", idUsuario)
-                .uniqueResultOptional()
-                .orElse(null);
-        return cantidadGuardados;
+    	
+    	String sql = """
+			select * from sp_guardar_lista_atipicos_despues_levantamiento_criticas(
+			:idPeriodoAnio,:idPeriodoMes,:idProvincia,:idDistrito,:idCiclo,:idSector,:idUsuario);""";
+    	
+    	return s.createNativeQuery(sql, Integer.class)
+            .setParameter("idPeriodoAnio", idPeriodoAnio)
+            .setParameter("idPeriodoMes", idPeriodoMes)
+            .setParameter("idProvincia", idProvincia)
+            .setParameter("idDistrito", idDistrito)
+            .setParameter("idCiclo", idCiclo)
+            .setParameter("idSector", idSector)
+            .setParameter("idUsuario", idUsuario)
+            .uniqueResultOptional()
+            .orElse(null);
     }
 
 }

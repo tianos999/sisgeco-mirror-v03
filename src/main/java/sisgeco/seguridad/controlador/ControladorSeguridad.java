@@ -325,6 +325,7 @@ public class ControladorSeguridad {
             tbUsuarioEncontrado = mygestionDelegate.buscarTbUsuario(idUsuario);
             String dniUsuarioLogueado = servicioUsuario.getDniUsuario();
             Date fechaActual = new Date();
+            
             if (isUpdate != null && isUpdate) {
                 if (tbUsuarioEncontrado != null) {
                     if (!contrasenia.equals(passDefault)) {
@@ -360,6 +361,7 @@ public class ControladorSeguridad {
                     tbUsuarioEncontrado.setTelefonoFijo(telefFijo);
                     tbUsuarioEncontrado.setIpHostPermitido(ipHostPermitido);
                     tbUsuarioEncontrado.setNombreHostPermitido(nombreHostPermitido);
+                    
                     if(tbUsuarioEncontrado.getFlagHabilitado() != flagHabilitado){
                         if(flagHabilitado){
                             tbUsuarioEncontrado.setIdUsuarioAlta(dniUsuarioLogueado);
@@ -380,19 +382,15 @@ public class ControladorSeguridad {
                         respuesta.setData(JSONSerializer.toJSON(jSONObject).toString());
                         respuesta.setMensaje("Usuario actualizado correctamente");
                         respuesta.setId(1);
-
                     } else {
                         respuesta.setId(2);
                         respuesta.setMensaje("Error: Usuario no se pudo actualizar");
                     }
-
                 } else {
                     respuesta.setId(2);
                     respuesta.setMensaje("Error: Usuario no se encuentra en la base de datos");
-
                 }
             } else {
-
                 TbUsuario tbUsuario = new TbUsuario();
                 tbUsuario.setIdTipoUsuario(idTipoUsuario);
                 if(tbUsuario.getIdTipoUsuario() == Parametro.idTipoUsuarioSISGECO_PERSONAL_EXTERNO.getInt()) {
@@ -444,25 +442,22 @@ public class ControladorSeguridad {
                     respuesta.setMensaje("ID USUARIO YA SE ENCUENTRA REGISTRADO EN LA BASE DE DATOS");
                     return JSONSerializer.toJSON(respuesta).toString();
                 }
-
             }
-
         } catch (Exception e) {
             verlog.warn("registraUsuario.htm", e);
             respuesta.setId(3);
             respuesta.setMensaje("Exception :" + e.getMessage());
             e.printStackTrace();
-//            return JSONSerializer.toJSON(respuesta).toString();
         } finally {
             return JSONSerializer.toJSON(respuesta).toString();
         }
-
     }
 
     @RequestMapping(value = "listaRolesxStma.htm")
     public @ResponseBody
     String listaRolesxStma(HttpServletRequest req, HttpServletResponse res) throws Exception {
         TO_Respuesta respuesta = new TO_Respuesta();
+        
         try {
             Integer idSistema;
             List<TbRoles> listTbRoles;
@@ -493,43 +488,7 @@ public class ControladorSeguridad {
             return JSONSerializer.toJSON(respuesta).toString();
         }
     }
-
-//    @RequestMapping(value = "listaArbolStmas.htm")
-//    public @ResponseBody
-//    String listaArbolStmas(HttpServletRequest req, HttpServletResponse res) {
-//        TO_Respuesta respuesta = new TO_Respuesta();
-//        try {
-//
-//            List<Rol> listaRoles;
-//            JSONArray jsonArray = new JSONArray();
-//
-//            listaRoles = mygestionDelegate.buscarRoles();
-//
-//            if (listaRoles.size() > 0) {
-//
-//                for (Rol tbr : listaRoles) {
-//                    JSONObject jSONObject = new JSONObject();
-//                    jSONObject.put("id", tbr.getNumRol());
-//                    jSONObject.put("nombre", tbr.getDescripcionRol());
-//                    jSONObject.put("padre", tbr.getNumRolPadre());
-//                    jsonArray.add(JSONSerializer.toJSON(jSONObject));
-//
-//                }
-//                respuesta.setData(JSONSerializer.toJSON(jsonArray).toString());
-//                respuesta.setId(TO_Respuesta.EXITO);
-//                respuesta.setMensaje("DATA CARGADA SATISFACTORIAMENTE");
-//            } else {
-//                respuesta.setId(TO_Respuesta.ERROR_EXCEPCION);
-//                respuesta.setMensaje("NO EXISTE DATA EN EL SISTEMA");
-//            }
-//        } catch (Exception e) {
-//            respuesta.setId(TO_Respuesta.ERROR_EXCEPCION);
-//            respuesta.setMensaje("ERROR: " + e.toString());
-//        } finally {
-//            return JSONSerializer.toJSON(respuesta).toString();
-//        }
-//
-//    }
+    
     @RequestMapping(value = "listaRoles.htm")
     public @ResponseBody
     String listaRoles(HttpServletRequest req, HttpServletResponse res) throws Exception {
@@ -541,13 +500,11 @@ public class ControladorSeguridad {
             lisTbRoles = mygestionDelegate.obtenerListaRoles();
 
             if (lisTbRoles.size() > 0) {
-
                 for (TbRoles tbr : lisTbRoles) {
                     JSONObject jSONObject = new JSONObject();
                     jSONObject.put("id", tbr.getNumRol());
                     jSONObject.put("descripcion", tbr.getDescripcion());
                     jSONArray.add(JSONSerializer.toJSON(jSONObject));
-
                 }
                 System.out.println("controlador lista roles");
                 respuesta.setId(TO_Respuesta.EXITO);
@@ -562,6 +519,7 @@ public class ControladorSeguridad {
             respuesta.setMensaje("ERROR" + e.toString());
             verlog.warn("Error en ControladorSeguridad -- listaRoles.htm");
         }
+        
         return JSONSerializer.toJSON(respuesta).toString();
     }
 
@@ -650,8 +608,8 @@ public class ControladorSeguridad {
                 ArrayList<TbRolesPredeterminadosRoles> tbRolesRolPredeterminado = new ArrayList<TbRolesPredeterminadosRoles>();
                 for (int i = 0; i < arrayRoles.size(); i++) {
                     JSONObject jsonRol = arrayRoles.getJSONObject(i);
+                    
                     TbRolesPredeterminadosRolesPK rolRolPredeterminadoPK = new TbRolesPredeterminadosRolesPK();
-
                     rolRolPredeterminadoPK.setNumRolPredeterminado(idRolPredeterminado);
                     rolRolPredeterminadoPK.setNumRol(Integer.parseInt(jsonRol.getString("idRol")));
 
@@ -676,15 +634,12 @@ public class ControladorSeguridad {
             respuesta.setId(TO_Respuesta.FRACASO);
             respuesta.setMensaje("EXCEPCI&Oacute;N: " + e.toString());
             verlog.warn(e.toString(), e);
-          //  System.out.println(e.toString());
         } catch (Exception e) {
             respuesta.setId(TO_Respuesta.ERROR_EXCEPCION);
             respuesta.setMensaje("EXCEPCI&Oacute;N: " + e.toString());
             verlog.warn(e.toString(), e);
-            //System.out.println(e.toString());
         } finally {
             return JSONSerializer.toJSON(respuesta).toString();
-
         }
     }
 
@@ -728,7 +683,6 @@ public class ControladorSeguridad {
         } finally {
             return JSONSerializer.toJSON(respuesta).toString();
         }
-
     }
 
     @RequestMapping(value = "buscarUsuario.htm")
@@ -762,7 +716,6 @@ public class ControladorSeguridad {
         } finally {
             return JSONSerializer.toJSON(respuesta).toString();
         }
-
     }
 
     @RequestMapping(value = "asignarRoles.htm")
@@ -800,10 +753,12 @@ public class ControladorSeguridad {
     @RequestMapping(value = "registraMotivoBloqueo.htm")
     public @ResponseBody
     String registraMotivoBloqueo(HttpServletRequest req, HttpServletResponse res) {
+    	
         TO_Respuesta respuesta = new TO_Respuesta();
         Long nroMotivoBloqueo = Util_Request.getLong(req, "nroMotivoBloqueo");
         String descripcion = Util_Request.getString(req, "descripcion");
         boolean isUpdate = Util_Request.getBoolean(req, "isUpdate");
+        
         try {
             TbMotivoBloqueo tbMotivo;
             if (isUpdate) {
@@ -855,7 +810,6 @@ public class ControladorSeguridad {
                         TbRoles tbRol = new TbRoles();
                         tbRol.setNumRol(jsonRolUsuario.getLong("idRol"));
                         listaTbRoles.add(tbRol);
-
                     }
                     mygestionDelegate.asignarRoles(idUsuario, listaTbRoles, idUsuarioGrantAccess);
                     respuesta.setId(TO_Respuesta.EXITO);
@@ -1000,6 +954,7 @@ public class ControladorSeguridad {
     public @ResponseBody
     String buscarNotificacionesSisgeco(ModelMap modelo, HttpServletRequest request, HttpServletResponse response) {
         TO_Respuesta respuesta = new TO_Respuesta();
+        
         try {
             JSONArray listado = new JSONArray();
             List<TbNotificacionSisgeco> notificaciones = mygestionDelegate.obtenerNotificacionesSisgeco();
@@ -1036,6 +991,7 @@ public class ControladorSeguridad {
             respuesta.setMensaje(ex.toString());
             verlog.warn(ex.toString(), ex);
         }
+        
         return JSONSerializer.toJSON(respuesta).toString();
     }
     
@@ -1043,6 +999,7 @@ public class ControladorSeguridad {
     public @ResponseBody
     String guardarNotificacionesSisgeco_Seg(ModelMap modelo, HttpServletRequest request, HttpServletResponse response) {
         TO_Respuesta respuesta = new TO_Respuesta();
+        
         try {
             Long idNotificacionSisgeco = Util_Request.getLong(request, "idNotificacionSisgeco");
             String titulo = Util_Request.getString(request, "titulo");
@@ -1051,11 +1008,11 @@ public class ControladorSeguridad {
             String fechaFin = Util_Request.getString(request, "fechaFin");
             String sistemas = Util_Request.getString(request, "sistemas");
             String observacion = Util_Request.getString(request, "observacion");
+            
             TbNotificacionSisgeco tbNotificacionSisgeco = new TbNotificacionSisgeco();
             tbNotificacionSisgeco.setIdNotificacionSisgeco(idNotificacionSisgeco);
             tbNotificacionSisgeco.setTitulo(titulo);
             tbNotificacionSisgeco.setDescripcion(descripcion);
-            System.out.println("descripcion = " + descripcion);
             tbNotificacionSisgeco.setFechaInicio(new Fecha(fechaInicio, Fecha.DATE_FORMAT_DATETIME_12HOURS).getDate());
             tbNotificacionSisgeco.setFechaFin(new Fecha(fechaFin, Fecha.DATE_FORMAT_DATETIME_12HOURS).getDate());
             tbNotificacionSisgeco.setSistemas(sistemas);

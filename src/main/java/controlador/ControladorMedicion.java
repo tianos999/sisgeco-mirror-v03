@@ -1482,11 +1482,9 @@ public class ControladorMedicion {
       Date fechaNuevaLectura = Util_Request.getDate(request, "fechaNuevaLectura");
       Integer idImpedimento = Util_Request.getInt(request, "idImpedimento");
       Integer idObservacion = Util_Request.getInt(request, "idObservacion");
-      delegateMedicion.levantarCriticaLecturaIndividual(numHistoricoLectura, nuevaLectura,
-          fechaNuevaLectura, idImpedimento, idObservacion);
+      delegateMedicion.levantarCriticaLecturaIndividual(numHistoricoLectura, nuevaLectura, fechaNuevaLectura, idImpedimento, idObservacion);
       rpta.setId(TO_Respuesta.EXITO);
-      rpta.setMensaje(
-          "SE HA LEVANTADO LA CRITICA DE LECTURA, Y SE ACTUALIZ&Oacute; LA TABLA RUTA MEDICI&Oacute;N");
+      rpta.setMensaje("SE HA LEVANTADO LA CRITICA DE LECTURA, Y SE ACTUALIZ&Oacute; LA TABLA RUTA MEDICI&Oacute;N");
     } catch (ExceptionAdministrarPadronLecturas ex) {
       rpta.setId(TO_Respuesta.FRACASO);
       rpta.setMensaje(ex.toString());
@@ -1587,14 +1585,13 @@ public class ControladorMedicion {
       
       String usuario_responsable =
           ((UserDetails) SecurityContextHolder.getContext().getAuthentication().getPrincipal())
-              .getUsername();
+          .getUsername();
       
       boolean exito = procesosComerciales.tarea_generarConsumos(anio, mes, id_provincia, id_distrito, id_ciclo, usuario_responsable);
       
       if (exito) {
         rpta.setId(TO_Respuesta.EXITO);
-        rpta.setMensaje(
-            "EL PROCESO DE GENERACION HA EMPEZADO ,ESTE PROCESO TOMARA ALGUNOS MINUTOS. ESPERE POR FAVOR...");
+        rpta.setMensaje("EL PROCESO DE GENERACION HA EMPEZADO ,ESTE PROCESO TOMARA ALGUNOS MINUTOS. ESPERE POR FAVOR...");
       } else {
         rpta.setId(TO_Respuesta.FRACASO);
         rpta.setMensaje("NO SE PUEDE GENERAR SATISFACTORIAMENTE LOS CONSUMOS");
@@ -1632,11 +1629,10 @@ public class ControladorMedicion {
           rpta.setId(TO_Respuesta.FRACASO);
           rpta.setMensaje("YA SE HA GENERADO LOS CONSUMOS A ESTE CICLO");
         } else {
-          Boolean hayCriticasSinLevantar = delegateMedicion.verificarHayCriticasSinLevantar(anio,
-              mes, id_provincia, id_distrito, id_ciclo);
+          Boolean hayCriticasSinLevantar = delegateMedicion.verificarHayCriticasSinLevantar(anio, mes, id_provincia, id_distrito, id_ciclo);
+          
           if (hayCriticasSinLevantar) {
-            throw new ExceptionComercial(
-                "HAY CRÍTICAS SIN LEVANTAR!!!!. VERIFIQUE Y COMUNÍQUESE CON INFORMÁTICA....");
+            throw new ExceptionComercial("HAY CRÍTICAS SIN LEVANTAR!!!!. VERIFIQUE Y COMUNÍQUESE CON INFORMÁTICA....");
           }
           
           TbPeriodoEstadoDistrito estadoDistrito = delegateFacturacion.buscarPeriodoEstado(id_provincia, id_distrito, id_ciclo, anio, mes);
@@ -4399,18 +4395,15 @@ public class ControladorMedicion {
             rpta.setId(TO_Respuesta.FRACASO);
             rpta.setMensaje("NO SE ENCONTR&Oacute; CICLO MEDICI&Oacute;N ");
           }
-
         } else {
           rpta.setId(TO_Respuesta.FRACASO);
           rpta.setMensaje("EL CRONOGRAMA PARA ESTE CICLO NO HA SIDO ESTABLECIDO");
         }
       }
-
     } catch (ExceptionComercial ec) {
       rpta.setId(TO_Respuesta.FRACASO);
       rpta.setMensaje(ec.getMessage());
-      verlog.warn("buscarLecturaSuministroPeriodoParaCorregir.htm --------- " + ec.getMessage(),
-          ec);
+      verlog.warn("buscarLecturaSuministroPeriodoParaCorregir.htm --------- " + ec.getMessage(), ec);
     } catch (Exception ex) {
       rpta.setId(TO_Respuesta.ERROR_EXCEPCION);
       rpta.setMensaje("EXCEPTION:" + ex.toString());
@@ -4424,14 +4417,14 @@ public class ControladorMedicion {
   public @ResponseBody String corregirLecturaOrigenPadron(ModelMap modelo,
       HttpServletRequest request) {
     TO_Respuesta rpta = new TO_Respuesta();
+    
     try {
       long numHistoricoLectura = Util_Request.getLong(request, "numHistoricoLectura");
       int nuevaLectura = Util_Request.getInt(request, "nuevaLectura");
       Date fechaNuevaLectura = Util_Request.getDate(request, "fechaNuevaLectura");
       Integer idImpedimento = Util_Request.getInt(request, "idImpedimento");
       Integer idObservacion = Util_Request.getInt(request, "idObservacion");
-      delegateMedicion.corregirLecturaOrigenPadron(numHistoricoLectura, nuevaLectura,
-          fechaNuevaLectura, idImpedimento, idObservacion);
+      delegateMedicion.corregirLecturaOrigenPadron(numHistoricoLectura, nuevaLectura, fechaNuevaLectura, idImpedimento, idObservacion);
       rpta.setId(TO_Respuesta.EXITO);
       rpta.setMensaje("SE HA CORREGIDO LA LECTURA SATISFACTORIAMENTE");
     } catch (ExceptionAdministrarPadronLecturas ex) {
@@ -4450,39 +4443,42 @@ public class ControladorMedicion {
   @RequestMapping(value = "verificarPreconsumosGenerados.htm")
   public @ResponseBody String verificarPreconsumosGenerados(ModelMap modelo,
       HttpServletRequest request) {
+	  
     TO_Respuesta rpta = new TO_Respuesta();
+    
     try {
       int id_provincia = Util_Request.getInt(request, "id_provincia");
       int id_distrito = Util_Request.getInt(request, "id_distrito");
       int id_ciclo = Util_Request.getInt(request, "id_ciclo");
       int anio = Util_Request.getInt(request, "anio");
       int mes = Util_Request.getInt(request, "mes");
+      
       TbCicloMedicionPK pk = new TbCicloMedicionPK(anio, mes, id_provincia, id_distrito, id_ciclo);
-
       TbCicloMedicion cicloMedicion = delegateCatastro.buscarTbCicloMedicion(pk);
+      
       if (cicloMedicion != null) {
         if (cicloMedicion.getFlagConsumosGenerados()) {
           rpta.setId(TO_Respuesta.FRACASO);
           rpta.setMensaje("YA SE HA GENERADO LOS CONSUMOS A ESTE CICLO");
         } else {
-          TbPeriodoEstadoDistrito estadoDistrito = delegateFacturacion
-              .buscarPeriodoEstado(id_provincia, id_distrito, id_ciclo, anio, mes);
+          TbPeriodoEstadoDistrito estadoDistrito = delegateFacturacion.buscarPeriodoEstado(id_provincia, id_distrito, id_ciclo, anio, mes);
+          
           if (estadoDistrito != null) {
             if (delegateMedicion.verificarAmbitoDistrito(id_provincia, id_distrito)) {
               List<TbRutaAvanceMedicion> listaRutasNoCerradas = null;
               TbPeriodoPK tbPeriodoPK = new TbPeriodoPK(anio, mes);
-              listaRutasNoCerradas = delegateMedicion.buscarTbRutasAvanceMedicionNoCerradas(
-                  id_provincia, id_distrito, id_ciclo, tbPeriodoPK);
+              listaRutasNoCerradas = delegateMedicion.buscarTbRutasAvanceMedicionNoCerradas(id_provincia, id_distrito, id_ciclo, tbPeriodoPK);
+              
               if (listaRutasNoCerradas != null && !listaRutasNoCerradas.isEmpty()) {
                 int numRutasSector = 0;
                 int sectorComercial = -99;
                 int i = 0;
                 String mensajeRutasSinCerrar = "";
+                
                 for (TbRutaAvanceMedicion tbRutaAvanceMedicion : listaRutasNoCerradas) {
                   if (tbRutaAvanceMedicion.getIdSector() != sectorComercial) {
                     if (i > 0) {
-                      mensajeRutasSinCerrar += " EN SECTOR " + sectorComercial + " HAY "
-                          + numRutasSector + " RUTAS SIN CERRAR.";
+                      mensajeRutasSinCerrar += " EN SECTOR " + sectorComercial + " HAY " + numRutasSector + " RUTAS SIN CERRAR.";
                     }
                     sectorComercial = tbRutaAvanceMedicion.getIdSector();
                     numRutasSector = 0;
@@ -4490,14 +4486,14 @@ public class ControladorMedicion {
                   numRutasSector++;
                   i++;
                 }
-                mensajeRutasSinCerrar += " EN SECTOR: " + sectorComercial + " HAY " + numRutasSector
-                    + " RUTAS SIN CERRAR.";
+                
+                mensajeRutasSinCerrar += " EN SECTOR: " + sectorComercial + " HAY " + numRutasSector + " RUTAS SIN CERRAR.";
                 rpta.setId(TO_Respuesta.FRACASO);
                 rpta.setMensaje(mensajeRutasSinCerrar);
               } else {
-                boolean preConsumosGenerados = this.delegateMedicion
-                    .verificarPreConsumosGenerados(anio, mes, id_provincia, id_distrito, id_ciclo);
+                boolean preConsumosGenerados = this.delegateMedicion.verificarPreConsumosGenerados(anio, mes, id_provincia, id_distrito, id_ciclo);
                 JSONObject o = new JSONObject();
+                
                 if (!preConsumosGenerados) {
                   if (estadoDistrito.getPorcentajeAvanceProceso() == 100) {
                     o.put("id_estado", Parametro.idProceso_TERMINADO.getInt());// TERMINADO
@@ -4505,24 +4501,20 @@ public class ControladorMedicion {
                     o.put("id_estado", Parametro.idProceso_EN_CURSO.getInt());// SE ESTA GENERANDO
                     o.put("porc_avance", estadoDistrito.getPorcentajeAvanceProceso());
                   } else {
-                    o.put("id_estado", Parametro.idProceso_NO_INICIADO.getInt());// NO SE HA
-                                                                                 // INICIADO
+                    o.put("id_estado", Parametro.idProceso_NO_INICIADO.getInt());// NO SE HA INICIADO
                   }
                   rpta.setId(TO_Respuesta.EXITO);
                   rpta.setData(JSONSerializer.toJSON(o.toString()).toString());
                 } else {
                   rpta.setId(TO_Respuesta.FRACASO);
-                  rpta.setMensaje("YA SE HA GENERADO LOS PRECONSUMOS A ESTE CICLO EN EL PERIODO "
-                      + mes + "-" + anio);
+                  rpta.setMensaje("YA SE HA GENERADO LOS PRECONSUMOS A ESTE CICLO EN EL PERIODO " + mes + "-" + anio);
                 }
               }
-
             }
           } else {
             rpta.setId(TO_Respuesta.FRACASO);
             rpta.setMensaje("NO EXISTE PROGRAMACION DE CRONOGRAMA PARA ESTE CICLO");
           }
-
         }
       } else {
         rpta.setId(TO_Respuesta.FRACASO);
@@ -4537,6 +4529,7 @@ public class ControladorMedicion {
       rpta.setId(TO_Respuesta.ERROR_EXCEPCION);
       rpta.setMensaje("EXCEPTION:NO EXISTE CICLO EN ESTE DISTRITO " + e.toString());
     }
+    
     return JSONSerializer.toJSON(rpta).toString();
   }
 
@@ -4545,28 +4538,24 @@ public class ControladorMedicion {
       HttpServletRequest request) {
 
     TO_Respuesta rpta = new TO_Respuesta();
+    
     try {
       int id_provincia = Util_Request.getInt(request, "id_provincia");
       int id_distrito = Util_Request.getInt(request, "id_distrito");
       int id_ciclo = Util_Request.getInt(request, "id_ciclo");
       int anio = Util_Request.getInt(request, "anio");
       int mes = Util_Request.getInt(request, "mes");
-      String usuario_responsable =
-          ((UserDetails) SecurityContextHolder.getContext().getAuthentication().getPrincipal())
-              .getUsername();
-      boolean exito = procesosComerciales.tarea_generarPreConsumosUsuariosConMedicion(anio, mes,
-          id_provincia, id_distrito, id_ciclo, usuario_responsable);
+      String usuario_responsable = ((UserDetails) SecurityContextHolder.getContext().getAuthentication().getPrincipal()).getUsername();
+      boolean exito = procesosComerciales.tarea_generarPreConsumosUsuariosConMedicion(anio, mes, id_provincia, id_distrito, id_ciclo, usuario_responsable);
+      
       if (exito) {
         rpta.setId(TO_Respuesta.EXITO);
         rpta.setMensaje(
             "EL PROCESO DE GENERACION HA EMPEZADO ,ESTE PROCESO TOMARA ALGUNOS MINUTOS. ESPERE POR FAVOR...");
-
       } else {
         rpta.setId(TO_Respuesta.FRACASO);
         rpta.setMensaje("NO SE PUEDE GENERAR SATISFACTORIAMENTE LOS PRECONSUMOS");
-
       }
-
     } catch (Exception e) {
       verlog.warn("EXCEPCI&Oacute;N=>", e);
       verlog.warn(e.toString(), e);
@@ -4580,6 +4569,7 @@ public class ControladorMedicion {
   @RequestMapping(value = "GenerarReporte_PreConsumosGeneradosUsuariosConMedicion.htm")
   public @ResponseBody String GenerarReporte_PreConsumosGeneradosUsuariosConMedicion(
       ModelMap modelo, HttpServletRequest req, HttpServletResponse res) {
+	  
     int id_provincia = Util_Request.getInt(req, "idProvincia");
     int id_distrito = Util_Request.getInt(req, "idDistrito");
     int id_ciclo = Util_Request.getInt(req, "idCiclo");
@@ -4592,6 +4582,7 @@ public class ControladorMedicion {
     parametros.put("anio", anio);
     parametros.put("mes", mes);
     parametros.put("id_ciclo", id_ciclo);
+    
     try {
       parametros.put("SUBREPORT_DIR", helper.Utiles_Recursos.getSUBREPORT_DIR());
       visualizarReporteWeb("xls", parametros, "Rep_Me_PreConsumosGeneradosLocalidadPeriodo", req,
@@ -4601,18 +4592,21 @@ public class ControladorMedicion {
     } catch (Exception ex) {
       verlog.warn(ex.toString(), ex);
     }
+    
     return "#";
   }
 
   @RequestMapping(value = "verificarArchivoPadronLecturaDispRF.htm")
   public @ResponseBody String verificarArchivoPadronLecturaDispRF(ModelMap modelo,
       HttpServletRequest request, HttpServletResponse res) {
+	  
     TO_Respuesta rpta = new TO_Respuesta();
     Integer idProvincia = Util_Request.getInt(request, "idProvincia");
     Integer idDistrito = Util_Request.getInt(request, "idDistrito");
     Integer idCiclo = Util_Request.getInt(request, "idCiclo");
     Integer mes = Util_Request.getInt(request, "mes");
     Integer anio = Util_Request.getInt(request, "anio");
+    
     try {
       TbCronogramaFacturacion cronogramaFacturacion = delegateFacturacion.obtenerCronograma(
           new TbCronogramaFacturacionPK(anio, mes, idProvincia, idDistrito, idCiclo));
@@ -4659,6 +4653,7 @@ public class ControladorMedicion {
       rpta.setId(TO_Respuesta.ERROR_EXCEPCION);
       rpta.setMensaje(ex.getMessage());
     }
+    
     return JSONSerializer.toJSON(rpta).toString();
   }
 

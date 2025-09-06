@@ -4,6 +4,7 @@ import comercial.entity.TbPredio;
 import java.util.ArrayList;
 import java.util.List;
 import org.hibernate.HibernateException;
+import org.hibernate.query.MutationQuery;
 import org.hibernate.query.Query;
 import org.springframework.stereotype.Repository;
 import org.hibernate.Session;
@@ -144,7 +145,8 @@ public class TbPredioFacade extends AbstractFacade<TbPredio> implements TbPredio
         update tb_predio set num_factibilidad = :numFactibilidad
         where num_predio = :numPredio""";
 
-    Query query = s.createNativeQuery(sql).setParameter("numFactibilidad", numFactibilidad)
+    MutationQuery query = s.createMutationQuery(sql)
+		.setParameter("numFactibilidad", numFactibilidad)
         .setParameter("numPredio", numPredio);
 
     int executeUpdate = query.executeUpdate();

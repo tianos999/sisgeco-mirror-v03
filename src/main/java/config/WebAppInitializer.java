@@ -1,5 +1,9 @@
 package config;
 
+import config.component.ManualDAOConfig;
+import config.component.SesTaskConfig;
+import config.component.WebFlowConfig;
+import config.component.WebMvcConfig;
 import config.hibernate.DataSourceConfig;
 import config.hibernate.HibernateConfig;
 import config.security.SecurityConfig;
@@ -40,7 +44,8 @@ public class WebAppInitializer implements WebApplicationInitializer {
 			HibernateConfig.class, 
 			SecurityConfig.class,
 			WebFlowConfig.class,
-			ManualDAOConfig.class
+			ManualDAOConfig.class,
+			SesTaskConfig.class
 		);
 		
 		rootContext.scan(

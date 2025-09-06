@@ -3144,18 +3144,25 @@ public class NegociacionBusiness implements NegociacionBusinessLocal {
 			switch (idTipoDocumento) {
 			case idTipoDocumentoNotificar_RESOLUCION_NEGOCIACION_RECLAMO:
 			case idTipoDocumentoNotificar_RESOLUCION_NEGOCIACION_RECONSIDERACION:
-				listaTbNotificacion = s.createNativeQuery(
-						"select*from tb_notificacion where id_corr_documento_notificar_t = :idCorrDocumentoNotificar and id_corr_notificacion_registro in (select max(id_corr_notificacion_registro) from tb_notificacion where id_corr_documento_notificar_t = :idCorrDocumentoNotificar) and id_tipo_documento_notificar_t = :idCorrDocumentoNotificar ORDER BY numero_visita", TbNotificacion.class)
-						.addEntity(TbNotificacion.class)
-						.setParameter("idCorrDocumentoNotificar", idCorrDocumentoNotificar)
-						.setParameter("idCorrDocumentoNotificar", idCorrDocumentoNotificar)
-						.setParameter("idTipoDocumentoNotificarT", idTipoDocumentoNotificarT)
-						.getResultList();
+				
+				String sql = """
+					select * from tb_notificacion 
+					where id_corr_documento_notificar_t = :idCorrDocumentoNotificar 
+					and id_corr_notificacion_registro in (
+					select max(id_corr_notificacion_registro) 
+					from tb_notificacion where id_corr_documento_notificar_t = :idCorrDocumentoNotificar
+					) and id_tipo_documento_notificar_t = :idCorrDocumentoNotificar 
+					ORDER BY numero_visita""";
+				
+				listaTbNotificacion = s.createNativeQuery(sql, TbNotificacion.class)
+					.addEntity(TbNotificacion.class)
+					.setParameter("idCorrDocumentoNotificar", idCorrDocumentoNotificar)
+					.setParameter("idCorrDocumentoNotificar", idCorrDocumentoNotificar)
+					.setParameter("idTipoDocumentoNotificarT", idTipoDocumentoNotificarT)
+					.getResultList();
 				break;
 			case idTipoDocumentoNotificar_INSPECCION_INTERNA_EXTERNA_CONSUMO_ATIPICO:
 			case idTipoDocumentoNotificar_REPARACION_FUGA_CONSUMO_ATIPICO:
-				
-				
 				CriteriaBuilder cb = s.getCriteriaBuilder();
 			    CriteriaQuery<TbNotificacion> cq = cb.createQuery(TbNotificacion.class);
 			    Root<TbNotificacion> root = cq.from(TbNotificacion.class);
@@ -3210,7 +3217,6 @@ public class NegociacionBusiness implements NegociacionBusinessLocal {
 				.executeUpdate();
 
 			tx.commit();
-
 		} catch (Exception e) {
 			if (tx != null) tx.rollback();
 			throw e;

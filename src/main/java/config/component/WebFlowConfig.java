@@ -1,4 +1,4 @@
-package config;
+package config.component;
 
 import java.util.Collections;
 import org.springframework.beans.factory.annotation.Qualifier;

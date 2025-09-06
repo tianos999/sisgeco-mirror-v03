@@ -13303,8 +13303,7 @@ public class ControladorMAC {
 						+ serviUsuario.getUsuario().getNombres());
 				delegateMAC.guardarActualizarTbProblemaResponsable(responsable, isUpdate);
 				respuesta.setId(TO_Respuesta.EXITO);
-				respuesta.setMensaje(
-						"EL RESPONSABLE SE " + (isUpdate ? "ACTUALIZO" : "REGISTRO") + " SATISFACTORIAMENTE");
+				respuesta.setMensaje("EL RESPONSABLE SE " + (isUpdate ? "ACTUALIZO" : "REGISTRO") + " SATISFACTORIAMENTE");
 			}
 		} catch (ExceptionComercial ec) {
 			respuesta.setId(TO_Respuesta.FRACASO);

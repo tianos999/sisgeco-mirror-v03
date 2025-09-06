@@ -26,8 +26,7 @@ public class RegistroTrazasAspecto {
 
   private static final Logger LOG = LoggerFactory.getLogger(RegistroTrazasAspecto.class);
 
-  private static final Set<String> CAMPOS_SENSIBLES = Set.of("clave", "password", "token",
-      "secreto");
+  private static final Set<String> CAMPOS_SENSIBLES = Set.of("clave", "password", "token", "secreto");
 
   /**
    * Intercepta la ejecución de cualquier método anotado con {@code @LogSisgec} y registra su

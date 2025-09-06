@@ -1,4 +1,4 @@
-package config;
+package config.component;
 
 import comercial.context.spring.ContextoAplicacionAware;
 import controlador.ControladorSeguridad;

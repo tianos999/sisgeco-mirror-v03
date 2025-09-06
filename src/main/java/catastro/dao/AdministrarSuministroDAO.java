@@ -1457,11 +1457,10 @@ public class AdministrarSuministroDAO implements AdministrarSuministroDAOLocal {
 
       int cant_unid = listaUnidProrr.size();
 
-      Query<Object> query = sesion.createQuery("""
+      MutationQuery query = sesion.createMutationQuery("""
               UPDATE TbSuministro
               SET numUnidades = :cantUnid
-              WHERE numInscripcion = :numInscrip
-          """, Object.class);
+              WHERE numInscripcion = :numInscrip""");
 
       query.setParameter("cantUnid", cant_unid);
       query.setParameter("numInscrip", tbSuministro.getNumInscripcion());
@@ -1646,8 +1645,7 @@ public class AdministrarSuministroDAO implements AdministrarSuministroDAOLocal {
           SET numUnidades = :cantUnid
           WHERE numInscripcion = :numInscrip""";
 
-      Query<Object> query = session.createQuery(hql03, Object.class);
-
+      MutationQuery query = session.createMutationQuery(hql03);
       query.setParameter("cantUnid", cant_unid);
       query.setParameter("numInscrip", tbUnidadUso.getTbSuministro().getNumInscripcion());
       query.executeUpdate();
@@ -1996,7 +1994,7 @@ public class AdministrarSuministroDAO implements AdministrarSuministroDAOLocal {
         if (grupoParaImpresionRecibos) {
           cadenaSQL =
               "UPDATE tb_suministro SET num_grupo_control= :numGrupo, num_grupo= :numGrupo WHERE num_inscripcion = :numInscripcion or num_inscripcion_padre = :numInscripcion";
-          int updatedRows = sesion.createNativeQuery(cadenaSQL, Integer.class)
+          int updatedRows = sesion.createMutationQuery(cadenaSQL)
               .setParameter("numGrupo", suministroGrupo.getNumGrupo())
               .setParameter("numInscripcion", suministroGrupo.getNumInscripcion()).executeUpdate();
         }
@@ -2538,10 +2536,10 @@ public class AdministrarSuministroDAO implements AdministrarSuministroDAOLocal {
       String sql = """
           update tb_suministro
           set id_corr_categoria = f_categoria_principal_suministro(:numInscripcion),
-              desc_categoria = f_nombrecategoria(f_categoria_principal_suministro(:numInscripcion))
+          desc_categoria = f_nombrecategoria(f_categoria_principal_suministro(:numInscripcion))
           where num_inscripcion = :numInscripcion""";
 
-      NativeQuery<?> query = session.createNativeQuery(sql, Object.class);
+      MutationQuery query = session.createMutationQuery(sql);
       query.setParameter("numInscripcion", numInscripcion);
       query.executeUpdate();
     } catch (RuntimeException ex) {
@@ -2639,7 +2637,7 @@ public class AdministrarSuministroDAO implements AdministrarSuministroDAOLocal {
     try {
       tx = Ses.beginTransaction(s);
       
-      // al usar metodo 'MERGE' toma bastaste tiempo, se cambio a query Nativo
+      // al usar metodo 'MERGE' toma bastaste tiempo, se cambio a query Nativo - JAFETH
       //s.merge(tbSuministro);
       //s.flush();
       
@@ -2660,7 +2658,7 @@ public class AdministrarSuministroDAO implements AdministrarSuministroDAOLocal {
       s.persist(tbSuministroUsuarioAlta);
       s.flush();
       
-      // al usar metodo 'MERGE' toma bastaste tiempo, se cambio a query Nativo
+      // al usar metodo 'MERGE' toma bastaste tiempo, se cambio a query Nativo - JAFETH
       //tbSuministroUsuarioBaja.setIdUsuarioRegistroBaja(servicioUsuario.getDniUsuario());
       //s.merge(tbSuministroUsuarioBaja);
       //s.flush();

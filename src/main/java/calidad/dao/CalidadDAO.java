@@ -28,6 +28,7 @@ import net.sf.json.JSONArray;
 import net.sf.json.JSONObject;
 import org.hibernate.Session;
 import org.hibernate.Transaction;
+import org.hibernate.query.MutationQuery;
 import org.hibernate.query.NativeQuery;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Lazy;
@@ -243,7 +244,7 @@ public class CalidadDAO {
       SET cantidad = :cantidad 
       WHERE numero_programa = :idPrograma""";
 
-    NativeQuery<?> query = s.createNativeQuery(sql, Object.class);
+    MutationQuery query = s.createMutationQuery(sql);
     query.setParameter("cantidad", cantidad);
     query.setParameter("idPrograma", idPrograma);
 

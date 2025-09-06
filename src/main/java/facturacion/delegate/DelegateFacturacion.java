@@ -330,8 +330,7 @@ public class DelegateFacturacion {
 
   public TbPeriodoEstadoDistrito buscarPeriodoEstado(int id_provincia, int id_distrito,
       int id_ciclo, int anio, int mes) throws Exception {
-    return administrarTablasFacadeLocal.buscarPeriodoEstado(id_provincia, id_distrito, id_ciclo,
-        anio, mes);
+    return administrarTablasFacadeLocal.buscarPeriodoEstado(id_provincia, id_distrito, id_ciclo, anio, mes);
   }
 
   public String generarPreFacturacion(int anio, int mes, int id_provincia, int id_distrito,
