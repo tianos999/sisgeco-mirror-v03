@@ -346,7 +346,7 @@ function registrarRecursoApelacionResolucionSunass() {
         reingreso:valch("#chkRetornoReclamoSAS_Mac"),
         fechaHoraInicioAtencion: $("#hidFechaHoraInicioAtencionRARS_mac").val()
     };
-    //(url, dataPost, funcionAntes, funcionSuccess, funcionError, funcionComplete, async, noghexception)    
+	
     ajaxGeneral("registrarRecursoApelacionResolucionSunass.htm", data, function () {
         setMensaje("#mensajeRARS_Mac", "REGISTRANDO RESOLUCION APELADA...", 1);
         $("#btnRegistrarRARS_mac").button("option", "disabled", true);

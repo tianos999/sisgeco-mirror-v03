@@ -686,7 +686,7 @@ input:focus, textarea:focus, select:focus  {
     font-size: 10pt;
 }
 .autocompleteBuscando{
-    background-image:url('../resources/imagenes/loading_grid.gif');
+    background-image:url('../imagenes/loading_grid.gif');
     background-repeat:no-repeat;
     overflow: hidden;
     background-position:center center;

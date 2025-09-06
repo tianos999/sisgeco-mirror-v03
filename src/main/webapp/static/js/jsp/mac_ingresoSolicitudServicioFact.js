@@ -10,8 +10,7 @@ var txtCantActISSF_Mac = "txtCantColISSF_Mac";
 var listaAsientoServicioValidadoLocalISSF_Mac = [];
 var arrayTipoUsoPred = [];
 var docadjTabla = [];
-//var listaDocumentosAdjuntosISSF_Mac = $("#tablaDA_ISSF_Mac").jqGrid("getGridParam","data");
-var listaDocumentosAdjuntosISSF_Mac; // = getListaDocumentosAdjuntosISSF_Mac(); 
+var listaDocumentosAdjuntosISSF_Mac;
 var TAB_ISSF_Mac = {
     SERVICIOS: 0,
     SOLICITANTE: 1,
@@ -64,8 +63,10 @@ var lista_documentos_adjuntos={
     documento_id_52:52,//La memoria descriptiva del proyecto de habilitacion urbana
     documento_id_53:53 //Certificado de vigencia de poder emitido por la SUNARP, dode debera indicarse las facultades que este tiene que celebrar contratos a nombre de su representada
 };
+
 var clienteEncontrado = false;
-function after_ready_mac_ingresSoliciudServicioFact(fecha, listaDocAdj){ 
+
+function after_ready_mac_ingresSoliciudServicioFact(fecha, listaDocAdj) {
     listaDocumentosAdjuntosISSF_Mac = listaDocAdj;
     obtenerDatosFaltantesSolicitudISSF_Mac();
     crearComponentesISSF_Mac(fecha);
@@ -106,9 +107,11 @@ function after_ready_mac_ingresSoliciudServicioFact(fecha, listaDocAdj){
     $("#btnDocAdjISSF_Mac").button();
     $("#txtIdServicioISSF_Mac").focus();
     $("#btnBuscarXNumContratoISSF_Mac").button();
+	
     $("#txtNumContratoISSF_Mac").mask("9999-9999", {
         placeholder: "0"
     });
+	
     $(".btnx120e").button();
     estilizaBoton("#btnBuscarXNumContratoISSF_Mac", BTN.BUSCAR);
     estilizaBoton("#btnImpSolISSF_Mac", BTN.IMPRIMIR);
@@ -125,7 +128,7 @@ function after_ready_mac_ingresSoliciudServicioFact(fecha, listaDocAdj){
     estilizaBoton("#btnAceptarDirPredISSF_Mac", BTN.ACEPTAR);
     estilizaBoton("#btnDocAdjISSF_Mac", BTN.BUSCAR);
     estilizaBoton(".btnx120e", BTN.ELIMINAR);
-    estilizaBoton("#btnAsignarTipoUsoPred", BTN.AGREGAR);    
+    estilizaBoton("#btnAsignarTipoUsoPred", BTN.AGREGAR);
 
     saltoSiguiente("#txtCantServicioISSF_Mac", "#btnAddServicioISSF_Mac");
     saltoSiguiente("#txtNombresSoliISSF_Mac", "#txtApePatSoliISSF_Mac", 'car');
@@ -171,17 +174,18 @@ function after_ready_mac_ingresSoliciudServicioFact(fecha, listaDocAdj){
             } else $("#lblMsjeEmailReprISSF_Mac").html("");            
         }
     });
-    //saltoSiguiente("#txtMznReprISSF_Mac" , "#txtLoteReprISSF_Mac", 'car');
+	
     saltoSiguiente("#txtLoteReprISSF_Mac", "#txtNumeroReprISSF_Mac", 'car');
     saltoSiguiente("#txtNumeroReprISSF_Mac", "#txtRefDirReprISSF_Mac");
     saltoSiguiente("#txtRefDirReprISSF_Mac", "#btnAceptarDirReprISSF_Mac", 'car');
-    //saltoSiguiente("#txtMznPredISSF_Mac", "#txtLotePredISSF_Mac");
+	
     saltoSiguiente("#txtLotePredISSF_Mac", "#txtNumeroPredISSF_Mac", null, null, function() {
         var texto = $('#txtLotePredISSF_Mac').val();
         if (texto.length == 1) {
             $('#txtLotePredISSF_Mac').val('0' + texto);
         }
     });
+	
     saltoSiguiente("#txtNumeroPredISSF_Mac", "#txtRefDirPredISSF_Mac");
     saltoSiguiente("#txtRefDirPredISSF_Mac", "#btnAceptarDirPredISSF_Mac");
     saltoSiguiente("#txtNumInscripcionISSF_Mac", "#btnBuscarSuministroISSF_Mac", 'num');
@@ -191,8 +195,7 @@ function after_ready_mac_ingresSoliciudServicioFact(fecha, listaDocAdj){
     saltoSiguiente("#txtRefDirPredISSF_Mac", "#btnAceptarDirPredISSF_Mac");
     saltoSiguiente("#btnAceptarDirPredISSF_Mac", "#txtIdServicioSolPredISSF_Mac");
     saltoSiguiente("#txtIdServicioSolPredISSF_Mac", "#txtIdConexionEspecialPredISSF_Mac");
-    //    registrarFechasDependientes("txt_fecha_vencimiento_ISSF_Mac",null, null,null ,null, false);
-
+	
     buscaEscogeSuministro({
         input: "#txtNumInscripcionISSF_Mac",
         btn: "#btnBuscarSuministroISSF_Mac"
@@ -235,7 +238,6 @@ function after_ready_mac_ingresSoliciudServicioFact(fecha, listaDocAdj){
     $("#chkUInidadInmoliariaSoliISSF_Mac").click(function() {
         var inm = valch("#chkUInidadInmoliariaSoliISSF_Mac");
         var tipoSol = valch("#chkTipoSoliISSF_Mac");
-
         if (inm === true) {
             if (tipoSol == false) {
                 $("#chkTipoSoliISSF_Mac").click();
@@ -254,6 +256,7 @@ function after_ready_mac_ingresSoliciudServicioFact(fecha, listaDocAdj){
             mdch("#rdoJuntaPropNoISSF_Mac", false);
         }
     });
+	
     $("#chkTipoSoliISSF_Mac").change(function() { checkCambiaTieneRepresentanteISSF_Mac(); });
 
     $("#rdoPredioFormalISSF_Mac").click(function() {
@@ -402,6 +405,7 @@ function after_ready_mac_ingresSoliciudServicioFact(fecha, listaDocAdj){
            $("#txtIdServicioSolPredISSF_Mac").focus();
         }
     });
+	
     $("#btnAddServicioISSF_Mac").click(function() {
         var selected = $("#txtIdServicioISSF_Mac").val();
         if (selected.length == 0) {
@@ -415,7 +419,6 @@ function after_ready_mac_ingresSoliciudServicioFact(fecha, listaDocAdj){
         $("#txtIdServicioISSF_Mac").val("");
         $("#txtDescServicioISSF_Mac").val("");
         $("#txtCantServicioISSF_Mac").val("");
-        //        actualizarObsISSF_Mac(); PONER DESPUES DE CADA INGRESO  
         obtenerActividadesISSF_Mac(selected);
     });
 
@@ -435,11 +438,6 @@ function after_ready_mac_ingresSoliciudServicioFact(fecha, listaDocAdj){
         }
         var tipo = flag ? 2 : 1;
         $.download('GenerarRep_Mac_Solitud_Servicios_Jasper.htm','filename=SolicitudServicio&tipo='+tipo+'&format=pdf&duplicado=false&nro_solicitud=' + numSolicitud,"btnImpSolISSF_Mac","msjISSF_Mac", "GENERANDO SOLICITUD","SOLICITUD GENERADA CORRECTAMENTE","OCURRIO UN ERROR EL GENERAR RECIBO");
-//        $.downloadReporte("solicitudAccesoServicios.htm", {
-//            numSolicitud: numSolicitud,
-//            tipo: flag ? 2 : 1,
-//            duplicado: false
-//        });
     });
 
     $("#btnImpRcbISSF_Mac").click(function() {
@@ -450,22 +448,52 @@ function after_ready_mac_ingresSoliciudServicioFact(fecha, listaDocAdj){
         }
         $("#msjISSF_Mac").html("");
         if ($("#txtHflagFacturaISSF_Mac").val() == 'true') {
-//            $.download('GenerarRep_Mac_Comprobante_NumSolitud.htm', 'filename=reporte&format=pdf&nro_solicitud=' + numSolicitud, "btnImpRcbISSC_Mac", "mensajeISSC_Mac", "GENERANDO COMPROBANTE", "COMPROBANTE GENERADO CORRECTAMENTE", "OCURRIO UN ERROR AL GENERAR COMPROBANTE");
         } else {
             $.download('GenerarRep_Mac_Recibo_Solitud.htm', 'filename=reporte&format=pdf&nro_solicitud=' + numSolicitud, "btnImpRcbISSF_Mac", "mensajeISSF_Mac", "GENERANDO RECIBO", "RECIBO GENERADO CORRECTAMENTE", "OCURRIO UN ERROR AL GENERAR RECIBO");
         }
-        
-
     });
+	
     $("#txtRefDirSoliISSF_Mac").keyup(function() {
         if ($("#chkMismaProvDistPredISSF_Mac").is(":checked")) $("#txtRefDirPredISSF_Mac").val($("#txtRefDirSoliISSF_Mac").val());        
     });
+	
     depCompDir("#txtDirSoliISSF_Mac", [".clDirSoliISSF_Mac"]);
     depCompDir("#txtDirReprISSF_Mac", [".clDirReprISSF_Mac"]);
     depCompDir("#txtDirPredISSF_Mac", [".clDirPredISSF_Mac"]);
     $("#txtIdServicioISSF_Mac").focus();
     crearTablaUniUsoPred();
+	
+	
+	
+	
 }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 function seleccionar(lista) {
     if (lista != null || lista != undefined) for (var i = 0; i < lista.length; i++) $(tablaDA_ISSF_Mac).jqGrid('setSelection', lista[i], true);
     $(tablaDA_ISSF_Mac).jqGrid('setSelection', 5, true);
@@ -505,8 +533,8 @@ function obtenerActividadesISSF_Mac(numServicio,independizacion) {
             },
             function() {
             }, false);
-
 }
+
 function getLblInputCantidadActividadISSF_Mac(id, flag_cantidad, uniMedCant) {
     if (flag_cantidad === true && uniMedCant === true) return "<input type=\u0027number\u0027 max=\u00279999\u0027 min=\u00270\u0027 id=\u0027" + id + "\u0027 class=\u0027tdCent\u0027 maxlength=\u00274\u0027  value=\u00270\u0027 style=\u0027width: 40px\u0027  onkeydown=\"return permiteOnkeyDown(event, \'num\')\"/><spam class=\u0027lbinfo\u0027>&#9650;</spam>";
     else return "<input type=\u0027number\u0027 max=\u00271\u0027 min=\u00270\u0027 id=\u0027" + id + "\u0027 class=\u0027tdCent\u0027 maxlength=\u00274\u0027  value=\u00270\u0027 style=\u0027width: 40px\u0027  onkeydown=\"return permiteOnkeyDown(event, \'num\')\"/>";    
@@ -530,7 +558,7 @@ function llenarListaActividadesISSF_Mac(data) {
         var txtPost = "";
         if (ii + 1 === data.length) txtPost = txtCantActISSF_Mac + data[0].id;
         else txtPost = txtCantActISSF_Mac + data[ii + 1].id;        
-//        saltoSiguiente("#" + txtAct, "#" + txtPost, 'num', 0, verificaCantidadISSF_Mac, false, true);
+		
         $("#" + txtAct).bind('keyup change click', function(e) {            
             if (!$(this).data("previousValue") || $(this).data("previousValue") !== $(this).val()) {
                 verificaCantidadISSF_Mac(e);
@@ -658,13 +686,10 @@ function getDocAdjObligatoriosFactISSF_Mac() {
            agregarDocumentosSiHayRepresentante(representanteEstado,tipoRepNatural,tipoDocSol);
        }           
        agregarDocumentosPorTipoConexionLista(tipoConexion);       
-        //para  agua,desague, agua y desague 
-   //   }
+	   
         if (unidadInmobiliaria) {
             if (juntaPropietariosSi) {
-              //  docadjTabla.push(lista_documentos_adjuntos.documento_id_30);  //solicitud de acceso y factibilidad
                 docadjTabla.push(lista_documentos_adjuntos.documento_id_1);  //Copia simple de la partida registral de inscripcion de la propiedad del inmueble en la que figure como propietario actual el solicitante
-              //  docadjTabla.push(lista_documentos_adjuntos.documento_id_2);
                 docadjTabla.push(lista_documentos_adjuntos.documento_id_3);
                 docadjTabla.push(lista_documentos_adjuntos.documento_id_4);
                 docadjTabla.push(lista_documentos_adjuntos.documento_id_10); //Plano de Ubicacion o croquis
@@ -673,9 +698,7 @@ function getDocAdjObligatoriosFactISSF_Mac() {
                 docadjTabla.push(lista_documentos_adjuntos.documento_id_44); //presidente copia simple partida
             }
             if (juntaPropietariosNo) {
-              //  docadjTabla.push(lista_documentos_adjuntos.documento_id_30);  //solicitud de acceso y factibilidad
                 docadjTabla.push(lista_documentos_adjuntos.documento_id_1);  //Copia simple de la partida registral de inscripcion de la propiedad del inmueble en la que figure como propietario actual el solicitante
-              //  docadjTabla.push(lista_documentos_adjuntos.documento_id_2);
                 docadjTabla.push(lista_documentos_adjuntos.documento_id_3);
                 docadjTabla.push(lista_documentos_adjuntos.documento_id_4);
                 docadjTabla.push(lista_documentos_adjuntos.documento_id_10); //Plano de Ubicacion o croquis
@@ -1046,8 +1069,6 @@ function buscarSuministroISSF_Mac() {
                             adcoui("#btnAsignarTipoUsoPred",true);
                             mdch("#rbtRadioSuministroISSF_Mac", true);
                             $("#txtIdServicioISSF_Mac").focus();
-//                            $("#txtIdServicioISSF_Mac").val("500");
-//                            $("#btnAddServicioISSF_Mac").click();
                         },
                         function(mensaje) {
                             setMensaje("#mensajeISSF_Mac", mensaje, 0);
@@ -1262,6 +1283,7 @@ function tipoDes(id){
     }
     return descripcion;
 }
+
 function setServiciosActividadesPorOficioISSF_Mac(servicios) {
     var colaterales = [];
     var actividades = [];
@@ -1295,7 +1317,6 @@ function setServiciosActividadesPorOficioISSF_Mac(servicios) {
             if (actividades[i].id === actividadesSinRepetir[j].id) {
                 encontrado = true;
                 actividadesSinRepetir[j].cantidad += actividades[i].cantidad;
-                //actividadesSinRepetir[j].precio = actividades[i].precio;
             }
         }
         if (encontrado === false) actividadesSinRepetir.push(actividades[i]);        
@@ -1348,7 +1369,6 @@ function cargaDatosFromSuministroISSF_Mac(data) {
     var numInscripcion = data.numInscripcion;
     esSuministroISSF_Mac = true;
     serviciosAceptadosISSF_Mac = (data.faltaAgua === false && data.faltaDesague === false) ? TIPOSERVICIO.SIN_SERVICIO : ((data.faltaAgua === true && data.faltaDesague === false)? TIPOSERVICIO.AGUA:((data.faltaAgua === false && data.faltaDesague === true)?TIPOSERVICIO.DESAGUE:TIPOSERVICIO.AGUA_DESAGUE));
-    //serviciosAceptadosISSF_Mac = (data.faltaAgua === true) ? TIPOSERVICIO.AGUA : TIPOSERVICIO.DESAGUE;
     $("#txtNumInscripcionISSF_Mac").val(numInscripcion);
     $("#txtNumInscripcionISSF_Mac").attr("disabled", true);
     var dataTitular = data.cliente;
@@ -1522,7 +1542,6 @@ function verificarDocumento50() {
     var cad = "<span class='lbFracaso'>Especifique el documento que acredite la propiedad<span>";
     
     if(seleccion.length==0){
-        //var cad = "<span class='lbFracaso'>" + "FALTA RECEPCIONAR COPIA DEL DNI EN DOCUMENTOS ADJUNTOS" + "<span>";
         var cad = "<span class='lbFracaso'>" + "FALTA RECEPCIONAR LOS DOCUMENTOS ADJUNTOS" + "<span>";
             $("#dialog-informativo").text(cad);
             $("#dialog-informativo").dialog('open');
@@ -1840,12 +1859,10 @@ function limpiarPredISSF_Mac() {
     mdch("#rdoVigenciaConexionTemporalISSCT_Mac",false);
     adco(".chkMismaProvDistPredISSF_Mac", false);
     mdch("#chkMismaProvDistPredISSF_Mac", false);
-
     adco("#txtIdCategoriaISSF_Mac", true);
     adco("#txtIdEdificacionISSF_Mac", true);
     adco("#rdoPredioInformalISSF_Mac", true);
     adco("#rdoPredioFormalISSF_Mac", true);
-  //  limpiaCamposPred();
 }
 
 function limpiaCamposPred() {
@@ -1899,7 +1916,6 @@ function iniciarCaracteristicasISSF_Mac() {
     $("#lblPredioFormalISSF_Mac").hide();
     $("#lblPredioFormalSiRPISSF_Mac").hide();
     $("#lblPredioFormalNoRPISSF_Mac").hide();
-
     mdch("#rdoGranConsumoISSF_Mac", false);
     mdch("#rdoPropiedadHorizontalISSF_Mac", false);
     adco("#rdoGranConsumoISSF_Mac", false);
@@ -2268,31 +2284,31 @@ function iniciarISSF_Mac() {
 }
 
 function obtenerDatosFaltantesSolicitudISSF_Mac() {
-    ajaxGeneral("obtenerServiciosFactibilidad.htm", {}, function() {
-        setMensaje("#mensajeISSF_Mac", "Cargando Servicios ...", 1);
-        $("#tabsISSF_MacDatosIniciales").block(
-                {
-                    message: "<span class=\"lbinfo\">Cargando Listas Necesarias</span>",
-                    css: {
-                        backgroundColor: '#B0C4DE',
-                        opacity: 0.4
-                    }
-                }
-        );
-    }, function(datar) {
-        ejecutarSuccessDefault(datar,
-                function(mensaje, data) {
-                    getListaServiciosISSF_Mac = function() {
-                        return eval(data);
-                    };
-                    obtenerZonasViasISSF_Mac();
-                },
-                function(mensaje) {
-                }, function(mensaje) {
-        });
-    }, function() {
-    }, function() {
-    }, true);
+	ajaxGeneral("obtenerServiciosFactibilidad.htm", {}, function() {
+		setMensaje("#mensajeISSF_Mac", "Cargando Servicios ...", 1);
+		$("#tabsISSF_MacDatosIniciales").block(
+			{
+				message: "<span class=\"lbinfo\">Cargando Listas Necesarias</span>",
+				css: {
+					backgroundColor: '#B0C4DE',
+					opacity: 0.4
+				}
+			}
+		);
+	}, function(datar) {
+		ejecutarSuccessDefault(datar,
+			function(mensaje, data) {
+				getListaServiciosISSF_Mac = function() {
+					return eval(data);
+				};
+				obtenerZonasViasISSF_Mac();
+			},
+			function(mensaje) {
+			}, function(mensaje) {
+			});
+	}, function() {
+	}, function() {
+	}, true);
 }
 
 function obtenerServiciosISSF_Mac() {
@@ -2541,7 +2557,6 @@ function crearTablaISSF_Mac() {
 		{ name: 'btnEliminar', index: 'btnEliminar', width: 2, align: 'center', sortable: false },
 		{ name: 'precio', index: 'precio', width: 4, sorttype: "int", align: 'right', formatter: 'number', formatoptions:{ decimalPlaces: 2, decimalSeparator: "." }, sortable: false, hidden: true }
         ],
-        //        pager: "#plistServiciosISSF_Mac",
         viewrecords: true,
         hidegrid: false,
         caption: "Servicios",
@@ -2557,8 +2572,6 @@ function crearTablaActividadesISSF_Mac() {
         cellsubmit: 'clientArray',
         height: "auto",
         width: 450,
-        //        rowNum: 3,
-        //        rowList: [3,5],
         colNames: ['N&deg;', 'Actividad', 'Costo', 'Cantidad','<img src=\u0027resources/imagenes/delete_icon.png\u0027/>'],
         colModel: [
                 { name: 'id', index: 'id', width: 2, align: 'left', key: true, sortable: false },
@@ -2567,7 +2580,6 @@ function crearTablaActividadesISSF_Mac() {
 		{ name: 'cantidad', index: 'cantidad', width: 4, align: 'center', sortable: false },
 		{ name: 'eliminarActividad',   /*se iba a considerar eliminar las actividades*/ index: 'eliminarActividad', width: 4, align: 'center', sortable: false, hidden:true }            
         ],
-        //        pager: "#plistActividadesISSF_Mac",
         viewrecords: true,
         caption: "Actividades",
         hidegrid: false,
@@ -2781,38 +2793,6 @@ function evaluarPaginaISSF_Mac() {
     
     if (getSolFactISSF_Mac() === true) {
         var dataCamposPredio = [{ id: "#txtDirPredISSF_Mac", descripcion: "DIRECCI&Oacute;N_(LLENE_LOS_CAMPOS_NECESARIOS_Y_ACEPTE_DIRECCI&Oacute;N)" }];
-        /* SIMPLIFICAR FORMULARIO
-        dataCamposPredio.push(
-                { id: "#txtIdServicioSolPredISSF_Mac", descripcion: "TIPO_SERVICIO" }, 
-                { id: "#txtIdSituacionPredISSF_Mac", descripcion: "ESTADO_PREDIO" }
-        );
-       //nuevo 
-        var listaUnidad = eval($("#tablaTipoUsoPred").getGridParam('data'));
-        var hayUnidadesSele = false;
-        
-        if (esOficioISSF_Mac === true) hayUnidadesSele = true;
-        else 
-        if (listaUnidad.length > 0) hayUnidadesSele = true;        
-        if (hayUnidadesSele == false) {
-            selTab("#tabsISSF_Mac", TAB_ISSF_Mac.PREDIO);
-            return "NO SE HAN ELEGIDO UNIDADES DE USO";
-        }       
-        if ($("#rdoVigenciaConexionPermanenteISSCT_Mac").is(":checked") == false && $("#rdoVigenciaConexionTemporalISSCT_Mac").is(":checked") == false) {
-            selTab("#tabsISSF_Mac", TAB_ISSF_Mac.PREDIO);
-            return "DEBE SELECCIONAR LA VIGENCIA DE LA CONEXI&Oacute;N";
-        }
-        var tipoServicioPre = $("#txtIdSituacionPredISSF_Mac").val();
-        if (tipoServicioPre == 9) {
-            if (($("#txtOtherDescripcionPredISSF_Mac").val()).length == 0) {
-                return "ESPECIFIQUE LA SITUACI&Oacute;N DEL PREDIO";
-            }
-        }
-        if ($("#rdoVigenciaConexionTemporalISSCT_Mac").is(":checked")) {
-            var meses = $("#txtmesesPredISSF_Mac").val();
-            if (meses.length == 0) {
-                return "INGRESE NUMERO DE MESES PARA LA VIGENCIA DE LA CONEXI&Oacute;N";
-            }
-        }*/       
         var mensajePredio = evaluarCamposVacios(dataCamposPredio);
         if ($.trim(mensajePredio).length !== 0) {
             selTab("#tabsISSF_Mac", TAB_ISSF_Mac.PREDIO);
@@ -2875,7 +2855,6 @@ function evaluarPaginaISSF_Mac() {
     //EN DOCUMENTOS ADJUNTOS
     if (getSolFactISSF_Mac() === true) {
         if (esOficioISSF_Mac === false) {
-           // $("#btnDocAdjISSF_Mac").click();
             return "";
         }
         return "";
@@ -3079,12 +3058,11 @@ function llenaCamposSoliISSF_Mac(data) {
     $("#txtNumeroSoliISSF_Mac").val(data.nroMunicipal == "0" ? "" : data.nroMunicipal);
     $("#txtRefDirSoliISSF_Mac").val(data.referencia);
     $("#txtDirSoliISSF_Mac").val(data.direccion);
-//    asignarValorAC("#txtIdCategoriaISSF_Mac", "#txtDescCategoriaISSF_Mac", data.idCategoria);
+	
     if (data.idTipoDocumento == "2") {
         $("#txtRazSocialSoliISSF_Mac").val(data.nombre);
         $("#txtEstablecimientoSoliISSF_Mac").val(data.descClienteRucEstablecimiento);
-    }
-    else {
+    } else {
         $("#txtNombresSoliISSF_Mac").val(data.nombre);
         $("#txtApePatSoliISSF_Mac").val(data.apellidoPaterno);
         $("#txtApeMatSoliISSF_Mac").val(data.apellidoMaterno);
@@ -3230,9 +3208,7 @@ function llenaCamposPredISSF_Mac(data) {
     $("#txtIdServicioSolPredISSF_Mac").val(data.idTipoServicioPredio);
     $("#txtIdSituacionPredISSF_Mac").val(data.idSituacionPredio);
     $("#txtOtherDescripcionPredISSF_Mac").val(data.descOtroSituacionPredio);
-//    asignarValorAC("#txtIdServicioSolPredISSF_Mac","#txtDescServicioSolPredISSF_Mac",data.idTipoServicioPredio);
-//    asignarValorAC("#txtIdConexionEspecialPredISSF_Mac","#txtDesConexionEspecialPredISSF_Mac",data.idConexionEspecial);
-//    asignarValorAC("#txtIdSituacionPredISSF_Mac","#txtDescSituacionPredISSF_Mac",data.idSituacionPredio);
+	
    (data.flagVigenciaConexion)?(mdch("#rdoVigenciaConexionPermanenteISSCT_Mac",true)):mdch("#rdoVigenciaConexionTemporalISSCT_Mac",true);
     if(data.flagVigenciaConexion==false){
         $("#txtMeses").show();
@@ -3468,11 +3444,6 @@ function crearTablaUniUsoPred() {
         sortname: 'idTipoUso',
         caption: "UNIDADES DE USO"
     });
-    //
-    //
-    //
-//$.addBtnImprimir("#tablaNPCU_Seg");
-    // $.addFuncBuscar("#tablaNPCU_Seg");
 }
 
 function crearTablaProyectoConexionesISSF_Mac(){
@@ -3723,7 +3694,6 @@ function crearDialogFactura_ISSF() {
         }
     });
 }
-
 
 function adBotonesDialogPreguntarFacturaISSF(modo) {
     adButtonDialog({

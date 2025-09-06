@@ -23,8 +23,7 @@ jQuery.imprimirJQGrid = function(tabla, encabezado){
             sthead+="<th style='width:"+w+"%; background-color: #ccc'>"+colNames[j]+"</th>";
         }
     }
-    //console.log(data);
-    //console.log(colModel);
+	
     sthead += "</tr></thead>";
     stbody += "<tbody>";    
     for(var k in data){

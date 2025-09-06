@@ -8,16 +8,11 @@ SisgecoWs.connect = (function (host) {
     } else if ('MozWebSocket' in window) {
         SisgecoWs.socket = new MozWebSocket(host);
     } else {
-//        Console.log('Error: El Navegador no soporta WebSockets');
         return;
     }
 
     SisgecoWs.socket.onopen = function () {
-//        document.getElementById('chat').onkeydown = function(event) {
-//            if (event.keyCode == 13) {
-//                SisgecoWs.sendMessage();
-//            }
-//        };
+		
     };
     SisgecoWs.socket.onerror = function () {
         console.log("ws->error");
@@ -54,15 +49,5 @@ SisgecoWs.initialize = function () {
 };
 
 SisgecoWs.sendMessage = (function () {
-//    var message = document.getElementById('chat').value;
-//    if (message != '') {
-//        SisgecoWs.socket.send(message);
-//        document.getElementById('chat').value = '';
-//    }
-});
 
-//var Console = {};
-//
-//Console.log = (function(message) {
-//
-//});
+});

@@ -481,7 +481,7 @@ function registrarQuejaResolucionSunass() {
         listaArticulos: listaArticulos,
         listaRecibos: JSON.stringify(recibosSelecc)
     };
-    //(url, dataPost, funcionAntes, funcionSuccess, funcionError, funcionComplete, async, noghexception)    
+	  
     ajaxGeneral("registrarQuejaResolucionSunass.htm", data, function () {
         setMensaje("#mensajeRQRS_Mac", "REGISTRANDO QUEJA RESOLUCION SUNASS...", 1);
         $("#btnRegistrarRQRS_Mac").button("option", "disabled", true);

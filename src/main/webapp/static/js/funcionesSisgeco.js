@@ -1166,14 +1166,13 @@ function ajaxGeneral(url, dataPost, funcionAntes, funcionSuccess, funcionError, 
 			gotoHead();
 		},
 		complete: function() {
-			funcionComplete();
+			if (funcionComplete != null) funcionComplete();
 		}
 	});
 }
 
 function ajaxGeneralMejorado(arrMje, clsBtn, tablaParaLlenar, url, dataPost, funcionAntes, funcionSuccess, funcionError, funcionComplete, async, noghexception) {
-	console.log("FORM DATA: " + (dataPost instanceof FormData));
-
+	
 	var ajaxOptions = {
 		type: 'POST',
 		url: url.indexOf("servicioWeb/") !== -1 ? url : "seguridadComercial/" + url, // PARA USAR EL SERVICIO DE IMPRIMIR TICKETS

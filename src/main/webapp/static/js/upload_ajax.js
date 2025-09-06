@@ -1,11 +1,4 @@
-/* Copyright (c) 2008 DIYism (email/msn/gtalk:kexianbin@diyism.com web:http://diyism.com)
- * Licensed under GPL (http://www.opensource.org/licenses/gpl-license.php) license.
- * project site: http://plugins.jquery.com/project/ajax_postup
- * Version: k9bq
- */
-
-$.ajax_postup=function(obj)
-{//obj=={url:, file_ele_ids:, data:, success:}
+$.ajax_postup=function(obj) {
                
     var fileInput = $("#"+obj.file_ele_ids)[0];
     if(obj.tamanio!==undefined &&  obj.tamanio!==null && fileInput.files[0].size>(obj.tamanio*1024*1024)){
@@ -37,10 +30,9 @@ $.ajax_postup=function(obj)
         else
         {
             for (var key1 in obj.data[key])
-
             {
-                    inner_html+='<input type="text" name="'+key.replace(/"/g, '&quot;')+'" value="'+obj.data[key][key1].replace(/"/g, '&quot;')+'" />';
-                }
+                inner_html+='<input type="text" name="'+key.replace(/"/g, '&quot;')+'" value="'+obj.data[key][key1].replace(/"/g, '&quot;')+'" />';
+            }
         }
     }
     inner_html += '</form>';

@@ -324,8 +324,7 @@ function registraNvoUsuario(){
     data.distrito=zonal.split("-")[1];
     data.idSupervisor=$("#txtIdSupervisor_IUS").val();
     data.idTipoService=$("#txtIdTipoService_IUS").val();
-    //alert(data.ap)
-    //    function ajaxGeneral(url,dataPost, funcionAntes,funcionSuccess, funcionError, funcionComplete, async, noghexception){
+	
     ajaxGeneral("registraUsuario.htm", data, function(){
         $("#mensaje_IUS").html("<span class='lbinfo2'>Guardando...</span>");
         adcoui("#btnGuardar_IUS",false);

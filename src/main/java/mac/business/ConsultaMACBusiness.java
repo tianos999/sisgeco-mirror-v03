@@ -2095,11 +2095,15 @@ public class ConsultaMACBusiness implements ConsultaMACBusinessLocal {
   private List<TbServicio> buscarServiciosFactibilidad(Session s) {
     List<TbServicio> lista = null;
     List<TbServicio> listaServiciosHabilitados = null;
-    lista = consultaMACDAOLocal.buscarServicios(s,
-        Parametro.SERVICIO_FactibilidadServicios1a3UnidadesUso.getInt(),
-        Parametro.SERVICIO_FactibilidadServicios4a100UnidadesUso.getInt(),
-        Parametro.SERVICIO_FactibilidadServicios101a500UnidadesUso.getInt(),
-        Parametro.SERVICIO_FactibilidadServicios500amasUnidadesUso.getInt());
+    
+    Integer[] servicios = {
+		Parametro.SERVICIO_FactibilidadServicios1a3UnidadesUso.getInt(),
+		Parametro.SERVICIO_FactibilidadServicios4a100UnidadesUso.getInt(),
+		Parametro.SERVICIO_FactibilidadServicios101a500UnidadesUso.getInt(),
+		Parametro.SERVICIO_FactibilidadServicios500amasUnidadesUso.getInt()
+    };
+    
+    lista = consultaMACDAOLocal.buscarServicios(s, servicios);
 
     if (lista != null && !lista.isEmpty()) {
       listaServiciosHabilitados = new ArrayList<TbServicio>();
@@ -2109,6 +2113,7 @@ public class ConsultaMACBusiness implements ConsultaMACBusinessLocal {
         }
       }
     }
+    
     return listaServiciosHabilitados;
   }
 

@@ -39,29 +39,21 @@ function setObligatoriosDA_Mac_Solicitud_Factibilidad(tablaDA, obligatorio, ids)
     if (ids === undefined || ids == null) {
         var docAdjuntos = eval($(tablaDA).getGridParam('data'));
         for (var i in docAdjuntos) {
-            /*if (docAdjuntos[i].idDato == 5) {
-                docAdjuntos[i].obligatorio = (obligatorio === true) ? 0 : 1;
-                docAdjuntos[i].dobligatorio = (obligatorio === true) ? lblDocObligatorios : lblDocObligatorios;
-            } else {  */
-                docAdjuntos[i].obligatorio = (obligatorio === true) ? 0 : 1;
-                docAdjuntos[i].dobligatorio = (obligatorio === true) ? lblDocObligatoriosSec : lblDocOpcionales;
-            //}
+            docAdjuntos[i].obligatorio = (obligatorio === true) ? 0 : 1;
+            docAdjuntos[i].dobligatorio = (obligatorio === true) ? lblDocObligatoriosSec : lblDocOpcionales;
         }
         $(tablaDA).setDataJQrid(docAdjuntos);
     } else {
         var docAdjuntos = eval($(tablaDA).getGridParam('data'));
          for (var i in docAdjuntos) {
              for (var j in ids) {
-//                 console.log('docAdjuntos[i].idDato='+docAdjuntos[i].idDato+ ', ids[j]='+ids[j]);
                  if(ids[j]==docAdjuntos[i].idDato && docAdjuntos[i].idDato != 5){
-                 //if(ids[j]==docAdjuntos[i].idDato && ids[j] != 5){                    
                     console.log("aa");
                     var data = docAdjuntos[i];
                     data.obligatorio = (obligatorio === true) ? 0 : 1;
                     data.dobligatorio = (obligatorio === true) ? lblDocObligatoriosSec : lblDocOpcionales;
                     $(tablaDA).setRowData(data.idDato, data);
                     break;
-                 //}if(docAdjuntos[i].idDato == 5){
                  }if(ids[j] == docAdjuntos[i].idDato && docAdjuntos[i].idDato == 5){
                      console.log("bb");
                      docAdjuntos[i].obligatorio = (obligatorio === true) ? 0 : 1;
@@ -132,7 +124,6 @@ function estanDAObligatoriosEnTablaDA_Mac(tablaDA, docsObligatorios) {
         if (docsTabla[k].obligatorio === 0) {
             docsTablaOb.push(docsTabla[k].idDato);
         }
-
     }
     dob:
             for (var i in docsObligatorios) {
@@ -153,7 +144,6 @@ function estanDAObligatoriosEnTablaDA_Mac(tablaDA, docsObligatorios) {
 function getSelDocAdjFaltantesDA_Mac(tablaDA, docsObligatorios) {
     var docsFaltantes = [];
     var arrSel = $(tablaDA).getGridParam('selarrrow');
-    //docsObligatorios.push(5);
     dob:
             for (var i in docsObligatorios) {
         for (var j in arrSel) {
@@ -223,30 +213,6 @@ function getDocAdjFaltantesNumeroDA_Mac(tablaDA) {
     return dataNumFaltantes;
 }
 
-//function getDataFromConContDA_Mac(tablaDA){
-//    var objDat = []; 
-//    var docAdjuntos = eval($(tablaDA).getGridParam('data'));    
-//    var arrSel = $(tablaDA).getGridParam('selarrrow');
-//    $("#jqg_tablaDocAdjISS_Mac_"+docAdjuntos[i].idDato).prop("checked")
-//    for(var i in docAdjuntos){   
-//        
-//        var rec = false;
-//        for(var k in arrSel){
-//            if(docAdjuntos.idDato == arrSel[k]){
-//                rec = true;
-//            }
-//        }
-//        var obj = {
-//            idDato:docAdjuntos[i].idDato,
-//            numero: null,//docAdjuntos[i].numero.toUpperCase(),
-//            lugar:null, //docAdjuntos[i].lugar.toUpperCase(),
-//            fecha:null, //docAdjuntos[i].fecha,
-//            flagRecibido:rec
-//        }
-//        objDat.push(obj);            
-//    }
-//    return objDat;        
-//}
 function getDataToSendDA_Mac(tabla, docsObligatorios) {
     var docsFaltante = getSelDocAdjFaltantesDA_Mac(tabla, docsObligatorios);
     var solicitados = $(tabla).getGridParam('selarrrow');
@@ -257,9 +223,9 @@ function getDataToSendDA_Mac(tabla, docsObligatorios) {
             if(solicitados[i]==dato[j]['idDato']){
         var obj = {
             idDato: solicitados[i],
-            numero: null, //docAdjuntos[i].numero.toUpperCase(),
-            lugar: null, //docAdjuntos[i].lugar.toUpperCase(),
-            fecha: null, //docAdjuntos[i].fecha,
+            numero: null, 
+            lugar: null, 
+            fecha: null,
                 flagRecibido: true,
                 especifiqueDato:dato[j]['especifiqueDato']
                 };
@@ -271,9 +237,9 @@ function getDataToSendDA_Mac(tabla, docsObligatorios) {
     for (var k in docsFaltante) {
                 var objr = {
                     idDato: docsFaltante[k],
-                    numero: null, //docAdjuntos[i].numero.toUpperCase(),
-                    lugar: null, //docAdjuntos[i].lugar.toUpperCase(),
-                    fecha: null, //docAdjuntos[i].fecha,
+                    numero: null, 
+                    lugar: null, 
+                    fecha: null, 
                     flagRecibido: false 
                 };
                objDat.push(objr);      
@@ -291,9 +257,9 @@ function getDataToSendSSCT_Mac(tabla, docsObligatorios) {
             if(solicitados[i]==dato[j]['idDato']){
         var obj = {
             idDato: solicitados[i],
-            numero: null, //docAdjuntos[i].numero.toUpperCase(),
-            lugar: null, //docAdjuntos[i].lugar.toUpperCase(),
-            fecha: null, //docAdjuntos[i].fecha,
+            numero: null,
+            lugar: null,
+            fecha: null,
                 flagRecibido: true,
                 especifiqueDato:dato[j]['especifiqueDato']
                 };
@@ -305,9 +271,9 @@ function getDataToSendSSCT_Mac(tabla, docsObligatorios) {
     for (var k in docsFaltante) {
                 var objr = {
                     idDato: docsFaltante[k],
-                    numero: null, //docAdjuntos[i].numero.toUpperCase(),
-                    lugar: null, //docAdjuntos[i].lugar.toUpperCase(),
-                    fecha: null, //docAdjuntos[i].fecha,
+                    numero: null,
+                    lugar: null,
+                    fecha: null,
                     flagRecibido: false 
                 };
                objDat.push(objr);      
@@ -322,9 +288,9 @@ function getDataToSendDA_Mac_old(tabla, docsObligatorios) {
     for (var i in solicitados) {
         var obj = {
             idDato: solicitados[i],
-            numero: null, //docAdjuntos[i].numero.toUpperCase(),
-            lugar: null, //docAdjuntos[i].lugar.toUpperCase(),
-            fecha: null, //docAdjuntos[i].fecha,
+            numero: null,
+            lugar: null,
+            fecha: null,
             flagRecibido: true
         };
         objDat.push(obj);
@@ -333,9 +299,9 @@ function getDataToSendDA_Mac_old(tabla, docsObligatorios) {
     for (var k in docsFaltante) {
         var objr = {
             idDato: docsFaltante[k],
-            numero: null, //docAdjuntos[i].numero.toUpperCase(),
-            lugar: null, //docAdjuntos[i].lugar.toUpperCase(),
-            fecha: null, //docAdjuntos[i].fecha,
+            numero: null,
+            lugar: null,
+            fecha: null,
             flagRecibido: false
         };
         objDat.push(objr);
