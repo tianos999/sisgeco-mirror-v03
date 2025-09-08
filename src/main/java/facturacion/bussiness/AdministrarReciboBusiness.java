@@ -189,7 +189,7 @@ public class AdministrarReciboBusiness implements AdministrarReciboBusinessLocal
   private DataSourceTransactionManager traComercialProceso;
   private DataSource dataSourceProceso;
   private AdministrarAlertasDAO administrarAlertasDAO;
-  private String dir_recibo;
+  private String dir_recibo = "C:/xsd/";
 
   @Autowired
   private AdministrarReciboDAOLocal administrarReciboDAOLocal;
@@ -4385,16 +4385,23 @@ public class AdministrarReciboBusiness implements AdministrarReciboBusinessLocal
   public void registrarTbImpresionDuplicadoRecibo(
       TbImpresionDuplicadosRecibos tbImpresionDuplicadosRecibos) throws Exception {
     Session s = null;
+    Transaction tx = null;
     try {
       if (tbImpresionDuplicadosRecibos != null) {
         s = Sesion.getSesionComercial();
+        tx = Ses.beginTransaction(s);
         Date now = Calendar.getInstance().getTime();
         tbImpresionDuplicadosRecibos.setFechaImpresion(now);
         s.persist(tbImpresionDuplicadosRecibos);
         s.flush();
+        tx.commit();
       }
-    } finally {
-      Sesion.cerrarSession(s);
+    }catch(Exception ex) {
+    	if (tx != null) tx.rollback(); 
+    	ex.printStackTrace();
+    	throw ex;
+    }finally {
+        Sesion.cerrarSession(s);
     }
   }
 
