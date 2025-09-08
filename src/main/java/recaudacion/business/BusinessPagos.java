@@ -2144,8 +2144,11 @@ public class BusinessPagos implements BusinessPagosLocal {
             Parametro.idMovimientoRecaudacion_PAGO_REGULARIZADO.getVal(),
             pagoRecibo.getMotivoRegularizacion());
       }
-      tx.commit();
-      s.flush();
+      if (tx != null && tx.isActive()) {
+    	  s.flush();  
+    	  tx.commit();
+       }
+
     } catch (Exception e) {
       verlog.warn("BusinessPagos, pagarRecibosFacturacion-------->" + e.getMessage(), e);
       if (tx != null /* && !tx.wasCommitted() */) {
