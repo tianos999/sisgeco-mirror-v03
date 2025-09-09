@@ -27,10 +27,10 @@
 	</head>
 	<body>
 	
-		<form>
+		<form id="database-debug" style="display:none">
 			<fieldset>
 			<legend>Database Credentials</legend>
-				<table id="database-debug" cellspacing="0" cellpadding="0" border="1">
+				<table cellspacing="0" cellpadding="0" border="1">
 					<thead>
 						<tr>
 							<th>DB Product Name</th>
@@ -44,11 +44,12 @@
 				</table>
 			</fieldset>
 		</form>
-	
+		
 		<div id="verificarJavascriptEnabled_login" class="javascriptdisabled">
 			Si esta viendo esto es porque: Javascript est&aacute; deshabilitado y no se puede continuar
 			<script>$("#verificarJavascriptEnabled_login").html("");</script>
 		</div>
+		
 		<div id="div_PrincipalLogin">
 			<div id="div_PrincipalLoginInterno">
 				<div id="div_PLI_con">

@@ -159,9 +159,11 @@ public class ConsultasListasDAO implements ConsultasListasDAOLocal {
     public List<TbAmbitoTarifario> obtenerListaAmbitosTarifarios(Session s) throws Exception {
         List<TbAmbitoTarifario> lista = null;
         try {
-            String hql = "select distinct c from TbAmbitoTarifario c " +
-                "left join fetch c.tbAmbitoTarifarioCategoriaCollection " +
-                "order by c.idAmbitoTarifario";
+            String hql = """
+            	select distinct c 
+            	from TbAmbitoTarifario c 
+                left join fetch c.tbAmbitoTarifarioCategoriaCollection 
+                order by c.idAmbitoTarifario""";
             lista = s.createQuery(hql,TbAmbitoTarifario.class).getResultList();
         } catch (Exception he) {
             verlog.warn("obtenerListaAmbitosTarifarios --- ", he);

@@ -114,7 +114,8 @@ function sesDebugDatabaseCredentials() {
 				return;
 			}
 			
-			var $tbody = $('table#database-debug tbody');
+			var $form = $("form#database-debug");
+			var $tbody = $form.find("table tbody");
 			$tbody.empty();
 
 			$.each(jsonArray, function(index, item) {
@@ -127,7 +128,10 @@ function sesDebugDatabaseCredentials() {
 				$tbody.append($row);
 			});
 		},
-		complete: function() {},
+		complete: function() {
+			var $form = $("form#database-debug");
+			$form.show();
+		},
 		error: function(jqXHR, textStatus, errorThrown) {
 			console.error('AJAX Error:', textStatus, errorThrown);
 			console.error('Response Text:', jqXHR.responseText);

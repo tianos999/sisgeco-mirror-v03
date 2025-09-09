@@ -55,16 +55,14 @@ public class ControladorDebug {
 		
 		try {
 			DatabaseMetaData metaData = connection.getMetaData();
-			String username = metaData.getUserName();
 			String URL = metaData.getURL();
-			String productVersion = metaData.getDatabaseProductVersion();
+			String username = metaData.getUserName();
 			String productName = metaData.getDatabaseProductName();
-			int majorVersion = metaData.getDatabaseMajorVersion();
-			int minorVersion = metaData.getDatabaseMinorVersion();
+			String productVersion = metaData.getDatabaseProductVersion();
 			
+			o.put("username", username);
 			o.put("productName", productName);
 			o.put("productVersion", productVersion);
-			o.put("username", username);
 			
 			String[] urlArray = StringUtils.split(URL, "/");
 			

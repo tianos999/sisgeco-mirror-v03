@@ -1,254 +1,392 @@
-html,body{
-    margin: 0px;
-    height: 100%;
-}
-html,body,*{
-    font-size: 10px;
-}
-body{background-color: #4B8CE7;margin: 0px}
-#dialog_link {padding: .4em 1em .4em 20px;text-decoration: none;position: relative;}
-#dialog_link span.ui-icon {margin: 0 5px 0 0;position: absolute;left: .2em;top: 50%;margin-top: -8px;}
-#effect { width: auto; height: auto; padding: 0.4em; position: relative;}
-#effect h3 { margin: 0; padding: 0.4em; text-align: center;}
-ul#icons {margin: 0; padding: 0;}
-ul#icons li {margin: 2px; position: relative; padding: 4px 0; cursor: pointer; float: left;  list-style: none;}
-ul#icons span.ui-icon {float: left; margin: 0 4px;}
-.toggler { width: 99%; height: 500px;}
-.fg-button { clear:left; margin:0 0px 0px 0px; padding: .4em 1em; text-decoration:none !important; cursor:pointer; position: relative; text-align: center; zoom: 1;}
-.fg-button .ui-icon { position: absolute; top: 50%; margin-top: -8px; left: 50%; margin-left: -8px; }
-button.fg-button { width:auto; overflow:visible; } /* removes extra button width in IE */
-.fg-button-icon-left { padding-left: 1.8em; }
-.fg-button-icon-right { padding-right: 1.8em; }
-.fg-button-icon-left .ui-icon { right: auto; left: .2em; margin-left: 0; }
-.fg-button-icon-right .ui-icon { left: auto; right: .2em; margin-left: 0; }
-.fg-button-icon-solo { display:block; width:8px; text-indent: -9999px; }
-.fg-button.ui-state-loading .ui-icon { background: url(../imagenes/spinner_bar.gif) no-repeat 0 0; }
-.fgoculto { position:absolute; top:0; left:-9999px; width:1px; height:1px; overflow:hidden; }
-#tb_Contenido{
-    width: 800px;
-}
-#td_Contenido{
-    height: 100%;
-    text-align: center;
-}
-#cmbTipoMeMov,#cmbMotivoMeMov,#txtFechaMeMov,#numMoviMeMov{
-    width: 150px;
-}
-hr{
-    color: #C5DBEC;
-    padding: 0px;
-    margin: 0px;
-}
-.mensaje{
-    height: 15px;
-    text-align: center;
-}
-.btnTr,.txtLabel{
-    height: 100%;
-    width: 100%;
-}
-.btnTr2{
-
-}
-.btnTr,.btnTr2,.txtLabel,.btnLink{
-    background-color: transparent;
-    padding: 0px;
-    margin: 0px;
-    border: none;
-    color:blue;
-    margin: 0px;    
-}
-.btnLink{
-    width: 200px;
-    text-align: left;
-}
-.tdCent{
-    text-align: center;
-    margin: 0px;
+html, body {
+	margin: 0px;
+	height: 100%;
 }
 
-
-.txtLabel2{
-    border: none;
-    margin: 0px;
-    text-transform: uppercase;
-    background-color: transparent;
-    color:blue;
-    height: 100%;
-    width: 100%;
-}
-.td12{
-    padding: 0px;
-    margin: 0px;
+html, body, * {
+	font-size: 10px;
 }
 
-.txt12{
-    text-align: center;
-    width: 90%;
-    border-color: red;
-}
-.fondoAm{
-    background-color: white;
-}
-.cmbNADM{
-    width: 180px;
-}
-.cmbNADM2{
-    width: 230px;
-}
-.txtNADM{
-    width: 168px;
-    padding-right: 10px;
-}
-.txtNADM2{
-    width: 218px;
-    padding-right: 10px;
-}
-.btnReporte{
-    text-transform: uppercase;
-    width: 100%;
-    height: 100%;
-}
-.titulo1,.titulo2{
-    text-transform: uppercase;
-}
-.titulo1 { font-size: 12px;}
-.titulo2 { font-size: 12px; color: blue;}
-
-
-.lbTituloPrincipal
-{
-    color: #2E6E9E;
-    font-size: 11px;
-    font-family: "Tahoma";
-
-}
-.lbinfo{
-    color: blue;
+body {
+	background-color: #4B8CE7;
+	margin: 0px
 }
 
-.lbinfo2{
-    color: darkgreen;
-    font-family: Georgia,'Times New Roman',times,serif;
-    font-size: 10px;
+#dialog_link {
+	padding: .4em 1em .4em 20px;
+	text-decoration: none;
+	position: relative;
 }
 
-.lbinfo4{
-    color:#2E6E9E;
-    font-weight: bold;
+#dialog_link span.ui-icon {
+	margin: 0 5px 0 0;
+	position: absolute;
+	left: .2em;
+	top: 50%;
+	margin-top: -8px;
 }
 
-.lbinfo,.lbinfo2,.lbFracaso{
-    text-transform: uppercase;
-    margin: 0;
-    padding: 0;
-    font-weight: bold;
-}
-.lbFracaso{
-    color: red;
-}
-#txtFechaPC,#txtHoraInicioPC,#txtHoraFinPC,
-#txtVolInicioPC,#txtVolFinPC,#txtOperadorPC{
-    width:100px;
-}
-#cmbDistritoCMPM,#cmbMesCMPM,#cmbProvinciaCMPM,
-#cmbAnioCMPM,#cmbTipoPlanCMPM{
-    width: 230px;
+#effect {
+	width: auto;
+	height: auto;
+	padding: 0.4em;
+	position: relative;
 }
 
+#effect h3 {
+	margin: 0;
+	padding: 0.4em;
+	text-align: center;
+}
 
-.checkRoles li
-{
-    /* list-style-type: square;*/
-    list-style-image: url(../imagenes/menos.jpg);
+ul#icons {
+	margin: 0;
+	padding: 0;
 }
-.cambia_img
-{
-    list-style-image: url(../imagenes/menos.jpg);
+
+ul#icons li {
+	margin: 2px;
+	position: relative;
+	padding: 4px 0;
+	cursor: pointer;
+	float: left;
+	list-style: none;
 }
-.cambia_img2
-{
-    list-style-image: url(../imagenes/mas.gif);
+
+ul#icons span.ui-icon {
+	float: left;
+	margin: 0 4px;
 }
-.f12pt{
-    font-size: 12pt;
+
+.toggler {
+	width: 99%;
+	height: 500px;
 }
-.f11pt{
-    font-size: 11pt;
+
+.fg-button {
+	clear: left;
+	margin: 0 0px 0px 0px;
+	padding: .4em 1em;
+	text-decoration: none !important;
+	cursor: pointer;
+	position: relative;
+	text-align: center;
+	zoom: 1;
 }
-#div_login{
-    /*    margin-top: 80px;*/
-    /*    -moz-border-radius:10px;*/
+
+.fg-button .ui-icon {
+	position: absolute;
+	top: 50%;
+	margin-top: -8px;
+	left: 50%;
+	margin-left: -8px;
 }
+
+button.fg-button {
+	width: auto;
+	overflow: visible;
+} /* removes extra button width in IE */
+.fg-button-icon-left {
+	padding-left: 1.8em;
+}
+
+.fg-button-icon-right {
+	padding-right: 1.8em;
+}
+
+.fg-button-icon-left .ui-icon {
+	right: auto;
+	left: .2em;
+	margin-left: 0;
+}
+
+.fg-button-icon-right .ui-icon {
+	left: auto;
+	right: .2em;
+	margin-left: 0;
+}
+
+.fg-button-icon-solo {
+	display: block;
+	width: 8px;
+	text-indent: -9999px;
+}
+
+.fg-button.ui-state-loading .ui-icon {
+	background: url(../imagenes/spinner_bar.gif) no-repeat 0 0;
+}
+
+.fgoculto {
+	position: absolute;
+	top: 0;
+	left: -9999px;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+}
+
+#tb_Contenido {
+	width: 800px;
+}
+
+#td_Contenido {
+	height: 100%;
+	text-align: center;
+}
+
+#cmbTipoMeMov, #cmbMotivoMeMov, #txtFechaMeMov, #numMoviMeMov {
+	width: 150px;
+}
+
+hr {
+	color: #C5DBEC;
+	padding: 0px;
+	margin: 0px;
+}
+
+.mensaje {
+	height: 15px;
+	text-align: center;
+}
+
+.btnTr, .txtLabel {
+	height: 100%;
+	width: 100%;
+}
+
+.btnTr2 {
+	
+}
+
+.btnTr, .btnTr2, .txtLabel, .btnLink {
+	background-color: transparent;
+	padding: 0px;
+	margin: 0px;
+	border: none;
+	color: blue;
+	margin: 0px;
+}
+
+.btnLink {
+	width: 200px;
+	text-align: left;
+}
+
+.tdCent {
+	text-align: center;
+	margin: 0px;
+}
+
+.txtLabel2 {
+	border: none;
+	margin: 0px;
+	text-transform: uppercase;
+	background-color: transparent;
+	color: blue;
+	height: 100%;
+	width: 100%;
+}
+
+.td12 {
+	padding: 0px;
+	margin: 0px;
+}
+
+.txt12 {
+	text-align: center;
+	width: 90%;
+	border-color: red;
+}
+
+.fondoAm {
+	background-color: white;
+}
+
+.cmbNADM {
+	width: 180px;
+}
+
+.cmbNADM2 {
+	width: 230px;
+}
+
+.txtNADM {
+	width: 168px;
+	padding-right: 10px;
+}
+
+.txtNADM2 {
+	width: 218px;
+	padding-right: 10px;
+}
+
+.btnReporte {
+	text-transform: uppercase;
+	width: 100%;
+	height: 100%;
+}
+
+.titulo1, .titulo2 {
+	text-transform: uppercase;
+}
+
+.titulo1 {
+	font-size: 12px;
+}
+
+.titulo2 {
+	font-size: 12px;
+	color: blue;
+}
+
+.lbTituloPrincipal {
+	color: #2E6E9E;
+	font-size: 11px;
+	font-family: "Tahoma";
+}
+
+.lbinfo {
+	color: blue;
+}
+
+.lbinfo2 {
+	color: darkgreen;
+	font-family: Georgia, 'Times New Roman', times, serif;
+	font-size: 10px;
+}
+
+.lbinfo4 {
+	color: #2E6E9E;
+	font-weight: bold;
+}
+
+.lbinfo, .lbinfo2, .lbFracaso {
+	text-transform: uppercase;
+	margin: 0;
+	padding: 0;
+	font-weight: bold;
+}
+
+.lbFracaso {
+	color: red;
+}
+
+#txtFechaPC, #txtHoraInicioPC, #txtHoraFinPC, #txtVolInicioPC,
+	#txtVolFinPC, #txtOperadorPC {
+	width: 100px;
+}
+
+#cmbDistritoCMPM, #cmbMesCMPM, #cmbProvinciaCMPM, #cmbAnioCMPM,
+	#cmbTipoPlanCMPM {
+	width: 230px;
+}
+
+.checkRoles li {
+	/* list-style-type: square;*/
+	list-style-image: url(../imagenes/menos.jpg);
+}
+
+.cambia_img {
+	list-style-image: url(../imagenes/menos.jpg);
+}
+
+.cambia_img2 {
+	list-style-image: url(../imagenes/mas.gif);
+}
+
+.f12pt {
+	font-size: 12pt;
+}
+
+.f11pt {
+	font-size: 11pt;
+}
+
+#div_login {
+	/*    margin-top: 80px;*/
+	/*    -moz-border-radius:10px;*/
+	
+}
+
 .image_tab_segu {
-    height: 16px;
-    margin: -4px 2px -4px -10px;
-    width: 16px;
+	height: 16px;
+	margin: -4px 2px -4px -10px;
+	width: 16px;
 }
-.w100p{
-    width: 96%;
+
+.w100p {
+	width: 96%;
 }
-.javascriptdisabled{
-    width: 100%;
-    background-color: yellow;
-    text-transform: uppercase;
-    color: red;
-    font-size: 14px;
-    font-weight: bold;
+
+.javascriptdisabled {
+	width: 100%;
+	background-color: yellow;
+	text-transform: uppercase;
+	color: red;
+	font-size: 14px;
+	font-weight: bold;
 }
-#div_PrincipalLogin{
-    display: table;
-    height: 100%;
-    width: 100%;
+
+#div_PrincipalLogin {
+	display: table;
+	height: 100%;
+	width: 100%;
 }
-#div_PrincipalLoginInterno{
-    display: table-cell;
-    vertical-align: middle;
+
+#div_PrincipalLoginInterno {
+	display: table-cell;
+	vertical-align: middle;
 }
-#div_PLI_tit{
-    text-align: center;
-    padding-top: 9px;
+
+#div_PLI_tit {
+	text-align: center;
+	padding-top: 9px;
 }
-#div_PLI_con{
-    border-radius: 15px 15px 15px 15px;
-    background-color: white;
-    width: 450px;
-    margin-left: auto;
-    margin-right: auto;
-    height: 205px;
+
+#div_PLI_con {
+	border-radius: 15px 15px 15px 15px;
+	background-color: white;
+	width: 450px;
+	margin-left: auto;
+	margin-right: auto;
+	height: 205px;
 }
-#div_login_logo{
-    background-image: url("../imagenes/logo.png");
-    background-repeat:no-repeat;
-    background-position: right;
-    background-size: 90% 90%; 
-    height: 120px;
-    width: 150px;
-    float: left;
-    margin-top: -20px;
+
+#div_login_logo {
+	background-image: url("../imagenes/logo.png");
+	background-repeat: no-repeat;
+	background-position: right;
+	background-size: 90% 90%;
+	height: 120px;
+	width: 150px;
+	float: left;
+	margin-top: -20px;
 }
-#mensaje_login{
-    height: 2em;
+
+#mensaje_login {
+	height: 2em;
 }
-#txtUsuario_Login,#txtPassword_Login{
-    text-align: center;
+
+#txtUsuario_Login, #txtPassword_Login {
+	text-align: center;
 }
 
 /* database credentials */
-table#database-debug th {
-    background-color: greenyellow;
+form#database-debug th {
+	background-color: greenyellow;
 }
 
-table#database-debug tr {
-    background-color: yellow;
+form#database-debug tr {
+	background-color: yellow;
 }
 
-table#database-debug {
-    border-collapse: collapse;
-    width: 100%;
+form#database-debug table {
+	border-collapse: collapse;
+	width: 100%;
 }
 
-table#database-debug, table#database-debug th, table#database-debug td {
-    border: 1px solid black;
+form#database-debug td {
+	border: 1px solid black;
+	padding: 3px;
 }
 /* database credentials */
