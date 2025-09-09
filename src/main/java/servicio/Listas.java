@@ -97,6 +97,7 @@ public class Listas {
     public List<TbCategoria> obtenerListaCategorias_E() {
         List<TbCategoria> lista = null;
         Session s = null;
+        
         try {
             s = Sesion.getSesionComercial();
             lista = consultasDAOLocal.obtenerListaCategorias_E(s);
@@ -107,26 +108,35 @@ public class Listas {
                 s.close();
             }
         }
+        
         return lista;
     }
 
     public List<TO_Categoria> obtenerListaCategorias_E_TO() {
         Session s = null;
         List<TO_Categoria> lista = new ArrayList();
+        
         try {
             s = Sesion.getSesionComercial();
             List<TbCategoria> listaTbCategorias = consultasDAOLocal.obtenerListaCategorias_E(s);
+            
             for (TbCategoria tbCategoria : listaTbCategorias) {
+                TbObjetoTipo obtenerOT = obtenerOT(servicioListas.getListaClaseUnidadUso(), tbCategoria.getIdClaseUnidadUsoT());
+                
+                if (obtenerOT == null) {
+                	continue;
+                }
+                
                 TO_Categoria to_Categoria = new TO_Categoria();
                 to_Categoria.setId(tbCategoria.getIdCorrCategoria());//antes setIdCategoria
                 to_Categoria.setAbreviatura(tbCategoria.getAbreviatura());
                 to_Categoria.setDescripcion(tbCategoria.getDescripcionCategoria());
                 to_Categoria.setIdClaseUnidUso(tbCategoria.getIdClaseUnidadUsoT());
-                TbObjetoTipo obtenerOT = obtenerOT(servicioListas.getListaClaseUnidadUso(), tbCategoria.getIdClaseUnidadUsoT());
                 to_Categoria.setDescClaseUnidUso(obtenerOT.getDescripcion());
                 lista.add(to_Categoria);
             }
         } catch (Exception e) {
+        	verlog.warn("obtenerListaCategorias_E_TO --- ", e);
         } finally {
             if (s != null && s.isOpen()) {
                 s.close();
@@ -139,6 +149,7 @@ public class Listas {
     public List<TbServicio> obtenerListaServicioMantenimiento() {
         List<TbServicio> lista = null;
         Session s = null;
+        
         try {
             s = Sesion.getSesionComercial();
             lista = consultasDAOLocal.obtenerListaServicioMantenimiento(s);
@@ -148,12 +159,14 @@ public class Listas {
                 s.close();
             }
         }
+        
         return lista;
     }
 
     public List<TbResponsableReclamosProblemas> obtenerListasResponsablesReclamosProblemas() {
         List<TbResponsableReclamosProblemas> lista = null;
         Session s = null;
+        
         try {
             s = Sesion.getSesionComercial();
             lista = consultasDAOLocal.obtenerListasResponsablesReclamosProblemas(s);
@@ -163,22 +176,26 @@ public class Listas {
                 s.close();
             }
         }
+        
         return lista;
     }
     
     public static TbObjetoTipo obtenerOT(List<TbObjetoTipo> lista, String idObjetoTipo) {
         TbObjetoTipo tbObjetoTipo = null;
+        
         for (TbObjetoTipo tbObjTipo : lista) {
             if (tbObjTipo.getTbObjetoTipoPK().getIdObjetoTipo().trim().equals(idObjetoTipo.trim())) {
                 tbObjetoTipo = tbObjTipo;
                 break;
             }
         }
+        
         return tbObjetoTipo;
     }
 
     public List<TO_Ciclo> obtenerCiclos_TO(int id_provincia_user, int id_distrito_user) throws Exception {
         List<TO_Ciclo> lista_to = new ArrayList<TO_Ciclo>();
+        
         try {
             servicioListas.cargaListaCiclo();
             List<TbCiclo> lista = servicioListas.getListaCiclo();
@@ -208,6 +225,7 @@ public class Listas {
 
     public List<TO_Grupo_Mant> obtenerGrupos_TO(int id_provincia_user, int id_distrito_user) throws Exception {
         List<TO_Grupo_Mant> listaTo = new ArrayList<TO_Grupo_Mant>();
+        
         try {
             servicioListas.cargaListaGrupo();
             List<TbGrupo> lista = servicioListas.getListaGrupo();
@@ -224,6 +242,7 @@ public class Listas {
     public List<TbSectorComercial> obtenerSectoresComerciales() {
         List<TbSectorComercial> lista = null;
         Session s = null;
+        
         try {
             s = Sesion.getSesionComercial();
             int idProvincia = Integer.parseInt(servicioUsuario.getUsuarioLogueadoProvincia());
@@ -236,6 +255,7 @@ public class Listas {
                 s.close();
             }
         }
+        
         return lista;
     }
 
@@ -243,11 +263,13 @@ public class Listas {
         List<TbPozo> lista = null;
         List<TO_Pozo> lista2 = new ArrayList<TO_Pozo>();
         Session s = null;
+        
         try {
             s = Sesion.getSesionComercial();
             int idProvincia = Integer.parseInt(servicioUsuario.getUsuarioLogueadoProvincia());
             int idDistrito = Integer.parseInt(servicioUsuario.getUsuarioLogueadoDistrito());
             lista = consultasDAOLocal.obtenerPozosAgua(s, idProvincia, idDistrito);
+            
             for (TbPozo pozo : lista) {
                 TO_Pozo o = new TO_Pozo();
                 TbProvincia provincia = (TbProvincia) s.get(TbProvincia.class, pozo.getIdProvincia());
@@ -260,19 +282,20 @@ public class Listas {
                 o.setIdProvincia(pozo.getIdProvincia());
                 o.setEstado(pozo.isHabilitado() ? "HABILITADO" : "DESHABILITADO");
                 lista2.add(o);
-
             }
         } catch (Exception he) {
             verlog.warn("obtenerPozosAgua --- ", he);
         } finally {
             Sesion.cerrarSession(s);
         }
+        
         return lista2;
     }
 
     public List<TbPozo> obtenerPozosAguaPorDespachador() {
         List<TbPozo> lPozos = null;
         Session s = null;
+        
         try {
             s = Sesion.getSesionComercial();
             int idProvincia = Integer.parseInt(servicioUsuario.getUsuarioLogueadoProvincia());
@@ -284,12 +307,14 @@ public class Listas {
         } finally {
             Sesion.cerrarSession(s);
         }
+        
         return lPozos;
     }
 
     public List<TbPozo> obtenerPozosAguaNoLiquidadosPorDespachador() {
         List<TbPozo> lPozos = null;
         Session s = null;
+        
         try {
             s = Sesion.getSesionComercial();
             int idProvincia = Integer.parseInt(servicioUsuario.getUsuarioLogueadoProvincia());
@@ -303,12 +328,14 @@ public class Listas {
                 s.close();
             }
         }
+        
         return lPozos;
     }
 
     public List<TO_ObjetoTipo> obtenerCisternasEPS_TO() {
         List<TO_ObjetoTipo> lista = null;
         Session s = null;
+        
         try {
             s = Sesion.getSesionComercial();
             List<TbCisternaPlacas> findAll = tbCisternaPlacasFacadeLocal.findAll(s);
@@ -326,12 +353,14 @@ public class Listas {
                 s.close();
             }
         }
+        
         return lista;
     }
     
     public List<TO_Ubigeo> obtenerUbigeos_TO(String tipo){
         List<TO_Ubigeo> lista = null;
         Session s = null;
+        
         try {
             s = Sesion.getSesionComercial();
             lista = tbUbigeoFacadeLocal.findAllTOByTipo(s,tipo);
@@ -342,12 +371,14 @@ public class Listas {
                 s.close();
             }
         }
+        
         return lista;
     }
     
     public List<TO_MotivoNota> obtenerMotivoNota_TO(String tipoNota){
         List<TO_MotivoNota> lista = null;
         Session s = null;
+        
         try {
             s = Sesion.getSesionComercial();
             lista = tbMotivoNotaFacadeLocal.findAllTOByTipoNota(s, tipoNota);
@@ -358,12 +389,14 @@ public class Listas {
                 s.close();
             }
         }
+        
         return lista;
     }
 
     public List<TbAmbitoTarifario> obtenerAmbitosTarifarios() {
         List<TbAmbitoTarifario> lista = null;
         Session s = null;
+        
         try {
             s = Sesion.getSesionComercial();
             lista = consultasDAOLocal.obtenerListaAmbitosTarifarios(s);
@@ -374,6 +407,7 @@ public class Listas {
                 s.close();
             }
         }
+        
         return lista;
     }
 
@@ -381,6 +415,7 @@ public class Listas {
         List<TO_AvanceCicloConsumoImporte> lista = new ArrayList<TO_AvanceCicloConsumoImporte>();
         TO_ConsultaAvanceConsumoImporte consultaAvanceConsumoImporte = new TO_ConsultaAvanceConsumoImporte();
         Session s = null;
+        
         try {
             s = Sesion.getSesionComercial();
             TbPeriodo tbPeriodo = consultasDAOLocal.obtenerPeriodoActual(s);//obtenerPeriodoActual();
@@ -390,7 +425,9 @@ public class Listas {
             if (idProvincia == 0 && idDistrito == 0) {
                 throw new ExceptionComercial("SU USUARIO NO PUEDE CONSULTAR TODOS LOS AVANCES DE CICLOS");
             }
+            
             List<TbAvanceCicloConsumoImporte> listaAvanceCicloConsumoImportes = consultasDAOLocal.obtenerListaAvanceCicloConsumoImportes(s, idProvincia, idDistrito, tbPeriodo);
+            
             if (listaAvanceCicloConsumoImportes != null) {
                 if (listaAvanceCicloConsumoImportes.size() > 0) {
                     for (TbAvanceCicloConsumoImporte tbAvanceCicloConsumoImporte : listaAvanceCicloConsumoImportes) {
@@ -428,12 +465,14 @@ public class Listas {
                 s.close();
             }
         }
+        
         return consultaAvanceConsumoImporte;
     }
 
     public TbPeriodo obtenerPeriodoActual() {
         TbPeriodo tbPeriodo = null;
         Session s = null;
+        
         try {
             s = Sesion.getSesionComercial();
             tbPeriodo = consultasDAOLocal.obtenerPeriodoActual(s);
@@ -444,14 +483,15 @@ public class Listas {
                 s.close();
             }
         }
+        
         return tbPeriodo;
     }
 
     public TbProvincia obtenerProvincia(int idProvincia) {
         TbProvincia tbProvincia = new TbProvincia(idProvincia);
         List<TbProvincia> listadoProvincias = servicioListas.getListadoProvincias();
+        
         int binarySearch = Collections.binarySearch(listadoProvincias, tbProvincia, new Comparator<TbProvincia>() {
-
             @Override
             public int compare(TbProvincia o1, TbProvincia o2) {
                 return o1.getIdProvincia() - o2.getIdProvincia();
@@ -470,8 +510,8 @@ public class Listas {
     public TbDistrito obtenerDistrito(int idProvincia, int idDistrito) {
         TbDistrito tbDistrito = new TbDistrito(idProvincia, idDistrito);
         List<TbDistrito> listadoProvincias = servicioListas.getListadoDistritos();
+        
         int binarySearch = Collections.binarySearch(listadoProvincias, tbDistrito, new Comparator<TbDistrito>() {
-
             @Override
             public int compare(TbDistrito o1, TbDistrito o2) {
                 return (o1.getTbDistritoPK().getIdProvincia() * 100 + o1.getTbDistritoPK().getIdDistrito()) - (o2.getTbDistritoPK().getIdProvincia() * 100 + o2.getTbDistritoPK().getIdDistrito());
@@ -483,6 +523,7 @@ public class Listas {
         } else {
             tbDistrito = listadoProvincias.get(binarySearch);
         }
+        
         return tbDistrito;
     }
 
@@ -587,7 +628,7 @@ public class Listas {
         Session s = null;
         try {
             s = Sesion.getSesionComercial();
-            String hql = "select distinct l from TbLocalidad l ";
+            String hql = "select distinct l from TbLocalidad l";
             rpta = s.createQuery(hql,TbLocalidad.class).list();
         } catch (Exception ex) {
             verlog.warn("Listas.java obtenerListaLocalidades(): " + ex.toString());
@@ -601,12 +642,27 @@ public class Listas {
 
     public List<TO_Localidad> obtenerListaLocalidadesDeZonal(Long idZonal) {
         verlog.debug("obtenerListaLocalidadesDeZonal: ");
-        //List<TO_Localidad> rpta = null;
         List<TO_Localidad> rpta = new ArrayList<>();
         Session s = null;
+        
         try {
+        	
+        	String sql = """
+    			select 
+    			distinct on (td.id_corr_localidad) td.id_corr_localidad as id,
+    			tl.descripcion_localidad as descripcion 
+    			from tb_distrito td 
+    			inner join tb_localidad tl on td.id_corr_localidad = tl.id_corr_localidad 
+    			where td.id_corr_zonal = :idZonal
+    			order by 1;""";
+        	
             s = Sesion.getSesionComercial();
-            rpta = s.createNativeQuery("select distinct on (td.id_corr_localidad) td.id_corr_localidad as id,tl.descripcion_localidad as descripcion from tb_distrito td inner join tb_localidad tl on td.id_corr_localidad=tl.id_corr_localidad where td.id_corr_zonal=" + idZonal + " order by 1;").addScalar("id", StandardBasicTypes.LONG).addScalar("descripcion", StandardBasicTypes.STRING).setResultTransformer(Transformers.aliasToBean(TO_Localidad.class)).list();
+            rpta = s.createNativeQuery(sql, TO_Localidad.class)
+            		.setParameter("idZonal", idZonal, Long.class)
+            		.addScalar("id", StandardBasicTypes.LONG)
+            		.addScalar("descripcion", StandardBasicTypes.STRING)
+            		.setResultTransformer(Transformers.aliasToBean(TO_Localidad.class))
+            		.list();
         } catch (Exception ex) {
             verlog.warn("Listas.java obtenerListaLocalidadesDeZonal(): " + ex.toString());
         } finally {
@@ -614,6 +670,7 @@ public class Listas {
                 s.close();
             }
         }
+        
         return rpta;
     }
     
@@ -636,6 +693,7 @@ public class Listas {
         List<TbRecaudador> lista = null;
         List<TO_Recaudador> lista2 = new ArrayList<TO_Recaudador>();
         Session s = null;
+        
         try {
             s = Sesion.getSesionComercial();
             lista = consultasDAOLocal.obtenerRecaudadores(s);
@@ -658,6 +716,7 @@ public class Listas {
         } finally {
             Sesion.cerrarSession(s);
         }
+        
         return lista2;
     }
      
@@ -665,6 +724,7 @@ public class Listas {
         List<TbRecaudador> lista = null;
         List<TO_Recaudador> lista2 = new ArrayList<TO_Recaudador>();
         Session s = null;
+        
         try {
              s = Sesion.getSesionComercial();
              lista = consultasDAOLocal.obtenerRecaudadores(s);
@@ -689,6 +749,7 @@ public class Listas {
         } finally {
             Sesion.cerrarSession(s);
         }
+        
         return lista2;
     }
     
@@ -696,8 +757,8 @@ public class Listas {
     public List<TbProyectoOtass> obtenerProyectosOtass() {
         List<TbProyectoOtass> lista = null;
         Session s = null;
+        
         try {
-            System.out.println("xxxxxxxxxxx obtenerProyectosOtass xxxxxxxxxx");
             s = Sesion.getSesionComercial();
             lista = tbProyectoOtassFacadeLocal.findAll(s);
         } catch (Exception he) {
@@ -707,6 +768,7 @@ public class Listas {
                 s.close();
             }
         }
+        
         return lista;
     }
     
@@ -714,8 +776,8 @@ public class Listas {
      public List<TbProyectoOtassZonal> obtenerProyectosOtassZonal() {
         List<TbProyectoOtassZonal> lista = null;
         Session s = null;
+        
         try {
-            System.out.println("xxxxxxxxxxx obtenerProyectosOtassZonal xxxxxxxxxx");
             s = Sesion.getSesionComercial();
             lista = tbProyectoOtassZonalFacadeLocal.findAll(s);
         } catch (Exception he) {
@@ -725,6 +787,7 @@ public class Listas {
                 s.close();
             }
         }
+        
         return lista;
     }
      
@@ -732,8 +795,8 @@ public class Listas {
     public List<TbProyectoOtassPersonal> obtenerProyectosOtassPersonal() {
         List<TbProyectoOtassPersonal> lista = null;
         Session s = null; 
+        
         try {
-            System.out.println("xxxxxxxxxxx obtenerProyectosOtassPersonal xxxxxxxxxx");
             s = Sesion.getSesionComercial();
             lista = tbProyectoOtassPersonalFacadeLocal.findAll(s);
         } catch (Exception he) {
@@ -742,15 +805,16 @@ public class Listas {
             if (s != null && s.isOpen()) {
                 s.close();
             }
-        }        
+        }
+        
         return lista;
     }
     
     public List<TbProyectoOtassPersonalMeta> obtenerProyectosOtassPersonalMeta() {
         List<TbProyectoOtassPersonalMeta> lista = null;
-        Session s = null; 
+        Session s = null;
+        
         try {
-            System.out.println("xxxxxxxxxxx obtenerProyectosOtassPersonalMeta xxxxxxxxxx");
             s = Sesion.getSesionComercial();
             lista = tbProyectoOtassPersonalMetaFacadeLocal.findAll(s);
         } catch (Exception he) {
@@ -759,7 +823,8 @@ public class Listas {
             if (s != null && s.isOpen()) {
                 s.close();
             }
-        }        
+        }
+        
         return lista;
     }
 

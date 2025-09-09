@@ -3,8 +3,11 @@ package comercial.dao.entity;
 import static helper.HibernateUtil.persistOrMerge;
 
 import comercial.entity.TbSectorCalidadAgua;
+import helper.Ses;
+
 import java.util.List;
 import org.hibernate.Session;
+import org.hibernate.Transaction;
 import org.springframework.stereotype.Repository;
 
 @Repository
@@ -26,17 +29,20 @@ public class TbSectorCalidadAguaFacade extends AbstractFacade<TbSectorCalidadAgu
     String hql = """ 
         from TbSectorCalidadAgua sca
         where sca.tbDistrito.tbDistritoPK.idProvincia = :idProvincia
-        and sca.tbDistrito.tbDistritoPK.idDistrito = :idDistrito
-        """;
-    return s.createQuery(hql, TbSectorCalidadAgua.class).setParameter("idProvincia", idProvincia)
-        .setParameter("idDistrito", idDistrito).getResultList();
+        and sca.tbDistrito.tbDistritoPK.idDistrito = :idDistrito""";
+    
+    return s.createQuery(hql, TbSectorCalidadAgua.class)
+    	.setParameter("idProvincia", idProvincia)
+        .setParameter("idDistrito", idDistrito)
+        .getResultList();
   }
 
   @Override
   public List<TbSectorCalidadAgua> buscarSectorCalidadAgua(Session s, int idProvincia)
       throws RuntimeException {
     String hql = "from TbSectorCalidadAgua sca where sca.tbDistrito.tbDistritoPK.idProvincia = :idProvincia";
-    return s.createQuery(hql, TbSectorCalidadAgua.class).setParameter("idProvincia", idProvincia)
+    return s.createQuery(hql, TbSectorCalidadAgua.class)
+    	.setParameter("idProvincia", idProvincia)
         .getResultList();
   }
 
@@ -51,20 +57,24 @@ public class TbSectorCalidadAguaFacade extends AbstractFacade<TbSectorCalidadAgu
       throws RuntimeException {
     String hql = "from TbSectorCalidadAgua sca where sca.idCorrSectorCalidadAgua = :numSector";
     return s.createQuery(hql, TbSectorCalidadAgua.class)
-        .setParameter("numSector", numSectorCalidadAgua).uniqueResult();
+        .setParameter("numSector", numSectorCalidadAgua)
+        .uniqueResult();
   }
 
   @Override
-  public void guardarSectorCalidadAgua(Session s, TbSectorCalidadAgua tbSectorCalidadAgua)
-      throws RuntimeException {
-    persistOrMerge(s, tbSectorCalidadAgua);
+  public void guardarSectorCalidadAgua(Session s, TbSectorCalidadAgua tbSectorCalidadAgua) throws RuntimeException {
+    
+	Transaction tx = Ses.beginTransaction(s);
+	persistOrMerge(s, tbSectorCalidadAgua);
     s.flush();
+    
     if (tbSectorCalidadAgua.getNumSectorCalidadAguaSunass() == 0) {
-      tbSectorCalidadAgua.setNumSectorCalidadAguaSunass(
-          tbSectorCalidadAgua.getIdCorrSectorCalidadAgua());
+      tbSectorCalidadAgua.setNumSectorCalidadAguaSunass(tbSectorCalidadAgua.getIdCorrSectorCalidadAgua());
       persistOrMerge(s, tbSectorCalidadAgua);
       s.flush();
     }
+    
+    tx.commit();
   }
 
 }

@@ -255,7 +255,6 @@ public class GestionFacadeMedicion implements GestionFacadeMedicionRemote {
 				fechaNuevaLectura, idImpedimento, idObservacion);
 	}
 
-	// --------Secuenciar Suministros
 	@Override
 	public boolean guardaSecuenciaLectura(int numCorrRuta, long inscripcion, int secuencia, String obs)
 			throws Exception {

@@ -127,14 +127,9 @@ function crearTablaCategoriasGPLAgua_Cob(tabla, pie){
             }
             lastSel = id;
         }
-    //,rownumbers: true
-    /*,gridComplete: function () {
-        jQuery(tabla).tableDnDUpdate();
-        }*/
     });
     $(tabla).trigger('reloadGrid');      
     $.addBtnImprimir(tabla);
-    //jQuery(tabla).tableDnD({scrollAmount:0});    
     jQuery(tabla).jqGrid('gridDnD',
     {
         connectWith:'#listCategoriasGPLAgua_Cob',
@@ -143,7 +138,6 @@ function crearTablaCategoriasGPLAgua_Cob(tabla, pie){
             $(tabla).jqGrid('delRowData',acceptId);
         }        
     });
-    
 }
 
 function crearTablaZonaGPLAgua_Cob(){

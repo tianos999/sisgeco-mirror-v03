@@ -127,14 +127,9 @@ function crearTablaCategoriasGPCDRASTICO_Cob(tabla, pie){
             }
             lastSel = id;
         }
-    //,rownumbers: true
-    /*,gridComplete: function () {
-        jQuery(tabla).tableDnDUpdate();
-        }*/
     });
     $(tabla).trigger('reloadGrid');      
     $.addBtnImprimir(tabla);
-    //jQuery(tabla).tableDnD({scrollAmount:0});    
     jQuery(tabla).jqGrid('gridDnD',
     {
         connectWith:'#listCategoriasGPCDRASTICO_Cob',
@@ -143,7 +138,6 @@ function crearTablaCategoriasGPCDRASTICO_Cob(tabla, pie){
             $(tabla).jqGrid('delRowData',acceptId);
         }        
     });
-    
 }
 
 function crearTablaZonaGPCDRASTICO_Cob(){

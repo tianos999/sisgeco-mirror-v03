@@ -1809,6 +1809,7 @@ public class ControladorMedicion {
       String obvs = Util_Request.getStringUpper(request, "obvs");
       boolean guardado = true;
       guardado = delegateMedicion.guardaSecuenciaLectura(numCorrRuta, numInscripcion, numSecuencia, obvs);
+      
       if (guardado) {
         msg = "SUMINISTRO SE HA SECUENCIADO SATISFACTORIAMENTE";
         rpta.setMensaje(msg);
@@ -1823,6 +1824,7 @@ public class ControladorMedicion {
       rpta.setId(TO_Respuesta.ERROR_EXCEPCION);
       rpta.setMensaje(e.toString());
     }
+    
     return JSONSerializer.toJSON(rpta).toString();
   }
 
@@ -1837,6 +1839,7 @@ public class ControladorMedicion {
       String nul = "";
       nul.equals(request);
       lista = delegateMedicion.buscaRutaLectura(provincia, distrito);
+      
       for (TbRutaLectura tbRutaLectura : lista) {
         JSONObject obj = new JSONObject();
         obj.put("id", tbRutaLectura.getIdRutaLectura());
@@ -1848,6 +1851,7 @@ public class ControladorMedicion {
     } catch (Exception e) {
       verlog.warn("EXCEPCI&Oacute;N=>", e);
     }
+    
     return JSONSerializer.toJSON(json).toString();
   }
 

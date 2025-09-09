@@ -6350,6 +6350,7 @@ public class ControladorCatastro {
 	@RequestMapping(value = "guardarSectorCalidadAgua.htm")
 	public @ResponseBody String guardarSectorCalidadAgua(HttpServletRequest request) {
 		TO_Respuesta respuesta = new TO_Respuesta();
+		
 		try {
 			int idProvincia = Util_Request.getInt(request, "idProvincia");
 			int idDistrito = Util_Request.getInt(request, "idDistrito");
@@ -6360,19 +6361,21 @@ public class ControladorCatastro {
 			Integer numSector = Util_Request.getInt(request, "numSector");
 			Integer numeroSunass = Util_Request.getInt(request, "numeroSunass");
 			TbSectorCalidadAgua tbSectorCalidadAgua = new TbSectorCalidadAgua();
+			
 			if (!esNuevo) {
 				tbSectorCalidadAgua.setIdCorrSectorCalidadAgua(numSector);
 			}
+			
 			tbSectorCalidadAgua.setTbDistrito(new TbDistrito(idProvincia, idDistrito));
 			tbSectorCalidadAgua.setDescripcion(descripcion);
 			tbSectorCalidadAgua.setHabilitado(esNuevo ? true : habilitado);
 			tbSectorCalidadAgua.setHabilitadoSunass(esNuevo ? true : habilitadoSunass);
 			tbSectorCalidadAgua.setNumSectorCalidadAguaSunass(numeroSunass == null ? 0 : numeroSunass);
 			delegateCatastro.guardarSectorCalidadAgua(tbSectorCalidadAgua);
+			
 			respuesta.setId(TO_Respuesta.EXITO);
 			respuesta.setData("" + tbSectorCalidadAgua.getIdCorrSectorCalidadAgua());
-			respuesta.setMensaje("SE GUARD&Oacute; SATISFACTORIAMENTE EL SECTOR "
-					+ tbSectorCalidadAgua.getIdCorrSectorCalidadAgua() + "<br/> REDIRECCIONANDO...");
+			respuesta.setMensaje("SE GUARD&Oacute; SATISFACTORIAMENTE EL SECTOR " + tbSectorCalidadAgua.getIdCorrSectorCalidadAgua() + "<br/> REDIRECCIONANDO...");
 		} catch (ExceptionComercial ec) {
 			respuesta.setId(TO_Respuesta.FRACASO);
 			respuesta.setMensaje(ec.toString());

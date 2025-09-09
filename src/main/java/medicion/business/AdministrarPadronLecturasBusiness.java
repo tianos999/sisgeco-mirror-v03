@@ -963,35 +963,39 @@ public class AdministrarPadronLecturasBusiness implements AdministrarPadronLectu
         this.programaFacturacionDAOLocal = programaFacturacionDAOLocal;
     }
 
-    // --------Secuenciar Suministros
     @Override
-    public boolean guardaSecuenciaLectura(int numCorrRuta, long inscripcion, int secuencia, String obs)
-            throws Exception {
-        boolean exito = administrarPadronLecturasDAOLocal.guardaSecuenciaLectura(numCorrRuta, inscripcion, secuencia,
-                obs);
+    public boolean guardaSecuenciaLectura(int numCorrRuta, long inscripcion, int secuencia, String obs) throws Exception {
+        boolean exito = administrarPadronLecturasDAOLocal.guardaSecuenciaLectura(numCorrRuta, inscripcion, secuencia, obs);
+        
         if (exito) {
             Session s = null;
             try {
                 s = Sesion.getSesionComercial();
                 TbRutaLectura tbRutaLectura = s
-                        .createQuery("FROM TbRutaLectura t WHERE t.numCorrRutaLectura = :numCorrRuta",
-                                TbRutaLectura.class)
-                        .setParameter("numCorrRuta", numCorrRuta).uniqueResult();
+	                .createQuery("FROM TbRutaLectura t WHERE t.numCorrRutaLectura = :numCorrRuta", TbRutaLectura.class)
+	                .setParameter("numCorrRuta", numCorrRuta)
+	                .uniqueResult();
+                
+                String descripcion = "ASIGNACIÓN RUTA LECTURA: " + tbRutaLectura.getIdRutaLectura()
+	                + ", CON SECUENCIA: " + secuencia + " POR USUARIO " + servicioUsuario.getDniUsuario() + " - "
+	                + servicioUsuario.getUsuarioLogueado();
 
                 TbComportamientoComercial comportamientoComercial = new TbComportamientoComercial();
-                comportamientoComercial.setDescripcion("ASIGNACIÓN RUTA LECTURA: " + tbRutaLectura.getIdRutaLectura()
-                        + ", CON SECUENCIA: " + secuencia + " POR USUARIO " + servicioUsuario.getDniUsuario() + " - "
-                        + servicioUsuario.getUsuarioLogueado());
+                comportamientoComercial.setDescripcion(descripcion);
                 comportamientoComercial.setFechaProceso(Calendar.getInstance().getTime());
                 comportamientoComercial.setIdTipoAnexo(Parametro.IdAnexo_SUMINISTRO_RUTA_LECTURA.getVal());
                 comportamientoComercial.setNumAnexo(tbRutaLectura.getIdRutaLectura() + " - " + secuencia);
                 comportamientoComercial.setTbSuministro(new TbSuministro(inscripcion));
+                
+                Transaction tx = Ses.beginTransaction(s);
                 s.persist(comportamientoComercial);
                 s.flush();
+                tx.commit();
             } finally {
                 Sesion.cerrarSession(s);
             }
         }
+        
         return exito;
     }
 

@@ -35,28 +35,30 @@ public class ConsultasListasDAO implements ConsultasListasDAOLocal {
     @Override
     public List<TbCategoria> obtenerListaCategorias_E(Session s) throws Exception {
         List<TbCategoria> lista = new ArrayList<TbCategoria>();
+        
         try {
-
             lista = s.createNamedQuery("TbCategoria.findAll", TbCategoria.class).getResultList();
         } catch (Exception he) {
             verlog.warn("obtenerListaCategorias_E --- ", he);
         }
+        
         return lista;
     }
 
     @Override
     public List<TbServicio> obtenerListaServicioMantenimiento(Session s) throws Exception {
         List<TbServicio> lista = new ArrayList<TbServicio>();
+        
         try {
             List<Integer> listaTipoActividad = new ArrayList<Integer>(1);
             listaTipoActividad.add(Parametro.IdClaseActividadServ_ACTIVIDAD.getInt());
-//            listaTipoActividad.add(Parametro.IdClaseActividadServ_COLATERAL.getInt());
             lista = s.createQuery("FROM TbServicio s WHERE s.idClaseActividadT IN (:idClaseActividadT) ORDER BY s.numServicio ASC")
             .setParameterList("idClaseActividadT", listaTipoActividad)
             .list();
         } catch (Exception he) {
             verlog.warn("obtenerListaServicio_L --- ", he);
         }
+        
         return lista;
     }
     
@@ -103,9 +105,9 @@ public class ConsultasListasDAO implements ConsultasListasDAOLocal {
     @Override
     public List<TbPozo> obtenerPozosAgua(Session s, int idProvincia, int idDistrito) throws Exception {
         List<TbPozo> lista = null;
+        
         try {
             if (idProvincia != 0) {
-
                 if (idDistrito != 0) {
                     lista = s.createQuery("from TbPozo as o where o.idProvincia = :idProvincia and idDistrito = :idDistrito")
                 		.setParameter("idProvincia", idProvincia)
@@ -119,12 +121,11 @@ public class ConsultasListasDAO implements ConsultasListasDAOLocal {
             } else {
                 lista = s.createQuery("from TbPozo as o ").list();
             }
-
-
         } catch (Exception he) {
             verlog.warn("obtenerSectoresComerciales --- ", he);
             throw he;
         }
+        
         return lista;
     }
 
@@ -132,8 +133,10 @@ public class ConsultasListasDAO implements ConsultasListasDAOLocal {
     public List<TbPozo> obtenerPozosAguaNoLiquidadosPorDespachador(Session s, String dniDespachador, int idProvincia, int idDistrito, String fechaDespacho) throws Exception {
         List<TbPozo> lista = null;
         String sql = "";
+        
         try {
             sql = "select distinct tv.tbPozo from TbVale as tv inner join tv.tbPozo as tp where tv.despachadorDni =:dniDespachador and (tv.flagLiquidado is null or tv.flagLiquidado is false) and tp.habilitado is true and tv.idEstadoValeT = '" + Parametro.idEstadoVale_CANJEADO.getVal() + "'";
+            
             if (!fechaDespacho.isEmpty())sql += " and tv.despachoFecha < '" + fechaDespacho + "'";            
             if (idProvincia > 0) {
                 if (idDistrito > 0) {
@@ -148,6 +151,7 @@ public class ConsultasListasDAO implements ConsultasListasDAOLocal {
         } catch (Exception e) {
             verlog.warn("obtenerPozosAguaPorDespachador", e);
         }
+        
         return lista;
     }
 
@@ -236,8 +240,7 @@ public class ConsultasListasDAO implements ConsultasListasDAOLocal {
     public List<TbZonalCoordinadorComercial> obtenerCoordinadoresComercialesZonales(Session s) throws Exception {
         List<TbZonalCoordinadorComercial> listaTbZonalCoordinadorComercial = null;
         try {
-            String hql = "select distinct z from TbZonalCoordinadorComercial z " +
-                "order by z.idCorrTbZonalCoordinadorComercial";
+            String hql = "select distinct z from TbZonalCoordinadorComercial z order by z.idCorrTbZonalCoordinadorComercial";
             listaTbZonalCoordinadorComercial = s.createQuery(hql,TbZonalCoordinadorComercial.class).getResultList();
         } catch (Exception ex) {
             verlog.warn("obtenerCoordinadoresComercialesZonales: " + ex);
@@ -248,13 +251,14 @@ public class ConsultasListasDAO implements ConsultasListasDAOLocal {
     @Override
     public List<TbReclamoMedioProbatorio> obtenerListaMediosProbatorios(Session s) throws Exception {
         List<TbReclamoMedioProbatorio> lista = new ArrayList<TbReclamoMedioProbatorio>();
+        
         try {
-            String hql = "select distinct c from TbReclamoMedioProbatorio c " +
-                "order by c.idMedioProbatorio";
+            String hql = "select distinct c from TbReclamoMedioProbatorio c order by c.idMedioProbatorio";
             lista = s.createQuery(hql,TbReclamoMedioProbatorio.class).getResultList();
         } catch (Exception he) {
             verlog.warn("obtenerListaMediosProbatorios --- ", he);
         }
+        
         return lista;
     }
     

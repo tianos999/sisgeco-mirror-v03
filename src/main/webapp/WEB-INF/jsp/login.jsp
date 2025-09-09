@@ -33,10 +33,11 @@
 				<table id="database-debug" cellspacing="0" cellpadding="0" border="1">
 					<thead>
 						<tr>
-							<th>dbProductName</th>
-							<th>userName</th>
+							<th>DB Product Name</th>
+							<th>DB Product Version</th>
+							<th>Username</th>
 							<th>IP : Port</th>
-							<th>databaseName</th>
+							<th>Database Name</th>
 						</tr>
 					</thead>
 					<tbody></tbody>

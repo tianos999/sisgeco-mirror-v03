@@ -259,7 +259,6 @@ public class DelegateMedicion {
 		return facadeOrdenServiciosLocal.listaCiclosMedicionAbiertos(idProvincia, idDistrito);
 	}
 
-	// --------Secuenciar Suministros
 	public boolean guardaSecuenciaLectura(int numCorrRuta, long inscripcion, int secuencia, String obs)
 			throws Exception {
 		return gestionFacadeMedicionRemote.guardaSecuenciaLectura(numCorrRuta, inscripcion, secuencia, obs);

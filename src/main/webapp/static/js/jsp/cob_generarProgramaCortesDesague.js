@@ -127,14 +127,9 @@ function crearTablaCategoriasGPCDesague_Cob(tabla, pie){
             }
             lastSel = id;
         }
-    //,rownumbers: true
-    /*,gridComplete: function () {
-        jQuery(tabla).tableDnDUpdate();
-        }*/
     });
     $(tabla).trigger('reloadGrid');      
     $.addBtnImprimir(tabla);
-    //jQuery(tabla).tableDnD({scrollAmount:0});    
     jQuery(tabla).jqGrid('gridDnD',
     {
         connectWith:'#listCategoriasGPCDesague_Cob',
@@ -143,7 +138,6 @@ function crearTablaCategoriasGPCDesague_Cob(tabla, pie){
             $(tabla).jqGrid('delRowData',acceptId);
         }        
     });
-    
 }
 
 function crearTablaZonaGPCDesague_Cob(){

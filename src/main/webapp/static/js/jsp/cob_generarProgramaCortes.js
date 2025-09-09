@@ -4,6 +4,7 @@ function inicializar_cob_generarProgramaCortesSimple(listaProvincias,provinciaUs
     crearComponentesGPCSIMPLE_Cob(listaProvincias,provinciaUsuario, distritoUsuario,objPeriodo,listaCategorias,listaTipoServiceCAS);
     asignarEventosGPCSIMPLE_Cob();
 }
+
 function crearComponentesGPCSIMPLE_Cob(listaProvincias,provinciaUsuario, distritoUsuario,objPeriodo,listaCategorias,listaTipoServiceCAS){
     
     crearTablaCategoriasGPCSIMPLE_Cob("#listCategoriasGPCSIMPLE_Cob");
@@ -26,6 +27,7 @@ function crearComponentesGPCSIMPLE_Cob(listaProvincias,provinciaUsuario, distrit
     cargarListaCategoriaEnTablaGPCSIMPLE_Cob(listaCategorias,"#listCategoriasGPCSIMPLE_Cob");
     cargarServiceGPCSIMPLE_Cob(listaTipoServiceCAS);
 }
+
 function cargarListaCategoriaEnTablaGPCSIMPLE_Cob(listaCategorias,tabla){
     var listaCategoriasJson = JSON.parse(listaCategorias);
     for (var i in listaCategoriasJson) {
@@ -41,10 +43,12 @@ function cargarListaCategoriaEnTablaGPCSIMPLE_Cob(listaCategorias,tabla){
     });
     $(tabla).trigger('reloadGrid');
 }
+
 function tieneCategoriasSelecGPCSIMPLE_Cob() {
     var array = getCategoriasSeleccionadasGPCSIMPLE_Cob();
     return array.length > 0;
 }
+
 function getCategoriasSeleccionadasGPCSIMPLE_Cob() {
     var listaCategorias = $("#listCategoriasGPCSIMPLE_Cob").getGridParam('data');
     var array = [];
@@ -57,7 +61,8 @@ function getCategoriasSeleccionadasGPCSIMPLE_Cob() {
     }
     return array;
 }
-function crearTablaCategoriasGPCSIMPLE_Cob(tabla, pie){
+
+function crearTablaCategoriasGPCSIMPLE_Cob(tabla, pie) {
     var c = ['ID','ID OCULTO','ID Cat','DESCRIPCI&Oacute;N', '&iquest;Select?'];
     var cm = [
         
@@ -101,7 +106,6 @@ function crearTablaCategoriasGPCSIMPLE_Cob(tabla, pie){
                     'desc': '',
                     'sel': ''
                 }, function() {
-                    //actualizarMontosCargosPorFacturarCC_Mac();
                 })]
         }
     }];
@@ -127,23 +131,17 @@ function crearTablaCategoriasGPCSIMPLE_Cob(tabla, pie){
             }
             lastSel = id;
         }
-    //,rownumbers: true
-    /*,gridComplete: function () {
-        jQuery(tabla).tableDnDUpdate();
-        }*/
     });
-    $(tabla).trigger('reloadGrid');      
+    $(tabla).trigger('reloadGrid');
     $.addBtnImprimir(tabla);
-    //jQuery(tabla).tableDnD({scrollAmount:0});    
     jQuery(tabla).jqGrid('gridDnD',
     {
         connectWith:'#listCategoriasGPCSIMPLE_Cob',
         beforedrop: function (ev, ui, getdata, $source, $target) {
             var acceptId = $(ui.draggable).attr("id");
             $(tabla).jqGrid('delRowData',acceptId);
-        }        
+        }
     });
-    
 }
 
 function crearTablaZonaGPCSIMPLE_Cob(){
@@ -213,7 +211,6 @@ function asignarEventosGPCSIMPLE_Cob(){
     saltoSiguiente("#radOpcMayorAGPCSIMPLE_Cob", "#txtNumMesesGPCSIMPLE_Cob");        
     saltoSiguiente("#radOpcMayorIgualAGPCSIMPLE_Cob", "#txtNumMesesGPCSIMPLE_Cob");        
     saltoSiguiente("#txtNumMesesGPCSIMPLE_Cob", "#chkRangoDeudaGPCSIMPLE_Cob", 'num');        
-//    saltoSiguiente("#chkPrioridadMesesAdeudadosGPCSIMPLE_Cob", "#btn_generarProgCortesGPCSIMPLE_Cob");        
     saltoSiguiente("#txtRIDeudaGPCSIMPLE_Cob", "#txtRMDeudaGPCSIMPLE_Cob", 'num', 2);
     saltoSiguiente("#txtRMDeudaGPCSIMPLE_Cob", "#txtCanCortesGPCSIMPLE_Cob", 'num', 2, function(){
         //Verificar si los rangos son correctos

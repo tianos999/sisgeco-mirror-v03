@@ -119,8 +119,9 @@ function sesDebugDatabaseCredentials() {
 
 			$.each(jsonArray, function(index, item) {
 				var $row = $('<tr>');
-				$row.append($('<td>').text(item.dbProductName));
-				$row.append($('<td>').text(item.userName));
+				$row.append($('<td>').text(item.productName));
+				$row.append($('<td>').text(item.productVersion));
+				$row.append($('<td>').text(item.username));
 				$row.append($('<td>').text(item.ip));
 				$row.append($('<td>').text(item.databaseName));
 				$tbody.append($row);

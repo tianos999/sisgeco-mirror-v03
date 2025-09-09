@@ -64,10 +64,9 @@ function crearTablaCategoriasMC_Fac(tabla, pie){
         hidegrid: false,
         pager: pie
     });
-    $(tabla).trigger('reloadGrid');      
+    $(tabla).trigger('reloadGrid');
     $.addBtnImprimir(tabla);
 }
-
 
 function crearComponentesMCD_Cat(listaClaseUU){
     $("#btnGuardarCategoriaMCD_Fac").button();    
