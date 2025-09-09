@@ -15,7 +15,7 @@
 		<link rel="stylesheet" type="text/css" media="screen" href="resources/css/redmond/jquery-ui-1.8.10.custom.css?1.0.4" />
 		<link rel="stylesheet" href="resources/css/AdminUsuarios.css?1.0.4"/>
 		
-		<title>INICIO DE SESI&Oacute;N </title>
+		<title>INICIO DE SESI&Oacute;N</title>
 		<script type="text/javascript">
 			if ($.client.os == "Windows") {
 				document.write('<style type="text/css">html,body,*{font-family: Helvetica;letter-spacing:0px}</style>');
@@ -26,6 +26,24 @@
 		<%@include file="flujo/param_general.jsp" %>
 	</head>
 	<body>
+	
+		<form>
+			<fieldset>
+			<legend>Database Credentials</legend>
+				<table id="database-debug" cellspacing="0" cellpadding="0" border="1">
+					<thead>
+						<tr>
+							<th>dbProductName</th>
+							<th>userName</th>
+							<th>IP : Port</th>
+							<th>databaseName</th>
+						</tr>
+					</thead>
+					<tbody></tbody>
+				</table>
+			</fieldset>
+		</form>
+	
 		<div id="verificarJavascriptEnabled_login" class="javascriptdisabled">
 			Si esta viendo esto es porque: Javascript est&aacute; deshabilitado y no se puede continuar
 			<script>$("#verificarJavascriptEnabled_login").html("");</script>
@@ -107,6 +125,8 @@
 					$("#mensaje_login").text(mensaje);
 				}
 				$("#txtUsuario_Login").focus();
+				
+				sesDebugDatabaseCredentials();
 			});
 		</script>
 	</body>

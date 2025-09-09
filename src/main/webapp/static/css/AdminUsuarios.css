@@ -233,3 +233,22 @@ hr{
 #txtUsuario_Login,#txtPassword_Login{
     text-align: center;
 }
+
+/* database credentials */
+table#database-debug th {
+    background-color: greenyellow;
+}
+
+table#database-debug tr {
+    background-color: yellow;
+}
+
+table#database-debug {
+    border-collapse: collapse;
+    width: 100%;
+}
+
+table#database-debug, table#database-debug th, table#database-debug td {
+    border: 1px solid black;
+}
+/* database credentials */
