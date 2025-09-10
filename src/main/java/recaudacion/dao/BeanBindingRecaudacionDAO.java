@@ -160,13 +160,14 @@ public class BeanBindingRecaudacionDAO implements BeanBindingRecaudacionDAOLocal
     }
 
     @Override
-    public List<TbReciboFacturacion> buscarRecibos_del_Suministros(Session sesion,
-                                                                   Long num_inscripcion) throws Exception {
+    public List<TbReciboFacturacion> buscarRecibos_del_Suministros(Session sesion, Long num_inscripcion) throws Exception {
         List<TbReciboFacturacion> lista = null;
         try {
             lista = sesion.createQuery(
-                    "from TbReciboFacturacion as o where o.tbSuministro.numInscripcion=:num_inscripcion order by o.anioFacturacion, o.mesFacturacion",
-                    TbReciboFacturacion.class).setParameter("num_inscripcion", num_inscripcion).getResultList();
+	            "from TbReciboFacturacion as o where o.tbSuministro.numInscripcion=:num_inscripcion order by o.anioFacturacion, o.mesFacturacion",
+	            TbReciboFacturacion.class)
+        		.setParameter("num_inscripcion", num_inscripcion)
+        		.getResultList();
         } catch (Exception e) {
             throw e;
         }
@@ -175,19 +176,49 @@ public class BeanBindingRecaudacionDAO implements BeanBindingRecaudacionDAOLocal
 
     @Override
     public List<TbReciboFacturacion> buscarRecibos_del_SuministrosSinReclamo(Session sesion, long num_inscripcion, int idTipoPlataformaT) throws ParseException {
-        TbParametros parametro = administrarTablasDAOLocal.obtenerParametro(sesion, "FECHA_MINIMA_EMISION_RECIBO_PARA_RECLAMO");
+    	
+    	TbParametros parametro = administrarTablasDAOLocal.obtenerParametro(sesion, "FECHA_MINIMA_EMISION_RECIBO_PARA_RECLAMO");
         String ultimos12RecibosParaReclamosOficinaVirtual = (Parametro.idTipoPlataformaT_PAGINA_WEB.getInt() == idTipoPlataformaT) ? "limit 12" : "";
-
-        return sesion.createNativeQuery("select "
-            + "id_corr_recfac, reccol_serie, reccol_codigo, reccol_verificacion, id_estado_recibo_t, fecha_emision, fecha_vencimiento, fecha_cancelado, monto_pendiente, monto_pendiente_no_imponible, igv_calculado, igv_utilizado, total_pendiente, redondeo, mensaje_basico, mensaje_aviso, mensaje_especial, mensaje_dirigido, id_tipo_documento_t, id_cliente, nombre_completo_cliente, num_meses_atrasados, id_provincia_cancelado, id_distrito_cancelado, flag_afectado_nota, flag_en_convenio, id_corr_tb_nota, anio_facturacion, mes_facturacion, id_usuario_facturacion, id_usuario_pago, volumen_agua, volumen_desague, recibo_anterior, saldo_recibos_anteriores, id_provincia, id_distrito, id_corr_tipo_pago_recibo, direccion_completa, fecha_registro_pago, id_ciclo, num_inscripcion, flag_judicial, flag_saneado, flag_cancelado_anticipo, id_estado_recibo_reclamo_t, monto_recibo_sin_cuota, id_origen_consumo_t, id_medidor, lectura_actual, lectura_anterior, id_tipo_lectura_actual, id_tipo_lectura_anterior, fecha_lectura, fecha_lectura_anterior, id_situacion_conagua_t, id_situacion_codesa_t, flag_responsabilidad_pago, flag_archivo_generado, id_tipo_cartera_contable_t, id_periodo_anio_cambio_cartera_contable, id_periodo_mes_cambio_cartera_contable, id_corr_recfac_ant, flag_en_queja, f_recibo_tiene_cuota_fraccionamieto(id_corr_recfac) flagTieneCuotaFraccionamiento "
-            + "from tb_recibo_facturacion rf " + "where rf.num_inscripcion= " + num_inscripcion + " "
-            + "and id_estado_recibo_t in(1,2,5,6) and (id_estado_recibo_reclamo_t is null or id_estado_recibo_reclamo_t=0 or id_estado_recibo_reclamo_t=4) "
-            + "and flag_judicial = false and flag_responsabilidad_pago = false "
-            + "and fecha_emision >= '" + parametro.getValor() + "' "
-            + "order by rf.anio_facturacion desc, rf.mes_facturacion desc "
-            + ultimos12RecibosParaReclamosOficinaVirtual + ";", TbReciboFacturacion.class)
-            .addEntity(TbReciboFacturacion.class)
-            .list();
+        
+        String sql = """
+			select 
+			id_corr_recfac, reccol_serie, reccol_codigo, 
+			reccol_verificacion, id_estado_recibo_t, fecha_emision, 
+			fecha_vencimiento, fecha_cancelado, monto_pendiente, 
+			monto_pendiente_no_imponible, igv_calculado, igv_utilizado, 
+			total_pendiente, redondeo, mensaje_basico, mensaje_aviso, 
+			mensaje_especial, mensaje_dirigido, id_tipo_documento_t, 
+			id_cliente, nombre_completo_cliente, num_meses_atrasados, 
+			id_provincia_cancelado, id_distrito_cancelado, flag_afectado_nota, 
+			flag_en_convenio, id_corr_tb_nota, anio_facturacion, 
+			mes_facturacion, id_usuario_facturacion, id_usuario_pago, 
+			volumen_agua, volumen_desague, recibo_anterior, 
+			saldo_recibos_anteriores, id_provincia, id_distrito, 
+			id_corr_tipo_pago_recibo, direccion_completa, fecha_registro_pago, 
+			id_ciclo, num_inscripcion, flag_judicial, flag_saneado, 
+			flag_cancelado_anticipo, id_estado_recibo_reclamo_t, 
+			monto_recibo_sin_cuota, id_origen_consumo_t, id_medidor, 
+			lectura_actual, lectura_anterior, id_tipo_lectura_actual, 
+			id_tipo_lectura_anterior, fecha_lectura, fecha_lectura_anterior, 
+			id_situacion_conagua_t, id_situacion_codesa_t, 
+			flag_responsabilidad_pago, flag_archivo_generado, 
+			id_tipo_cartera_contable_t, id_periodo_anio_cambio_cartera_contable, 
+			id_periodo_mes_cambio_cartera_contable, id_corr_recfac_ant, 
+			flag_en_queja, 
+			f_recibo_tiene_cuota_fraccionamieto(id_corr_recfac) flagTieneCuotaFraccionamiento 
+			from tb_recibo_facturacion rf 
+			where 
+			rf.num_inscripcion = %s 
+			and id_estado_recibo_t in (1,2,5,6) 
+			and (id_estado_recibo_reclamo_t is null or id_estado_recibo_reclamo_t = 0 or id_estado_recibo_reclamo_t = 4) 
+			and flag_judicial = false 
+			and flag_responsabilidad_pago = false 
+			and fecha_emision >= '%s' 
+			order by rf.anio_facturacion desc, rf.mes_facturacion desc %s""";
+        
+        sql = String.format(sql, num_inscripcion, parametro.getValor(), ultimos12RecibosParaReclamosOficinaVirtual);
+        
+        return sesion.createNativeQuery(sql, TbReciboFacturacion.class).list();
     }
 
     @Override

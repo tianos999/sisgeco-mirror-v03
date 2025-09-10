@@ -223,8 +223,7 @@ public class ReclamosProblemasFacade implements ReclamosProblemasFacadeLocal {
 	@Override
 	public DataSuministroReclamo buscarDataSuministroReclamo(long numInscripcion, Integer idTipoSolicitante,
 			int idTipoPlataformaT, String idTipoDocumento, String numDocumento) throws Exception {
-		return reclamosBusinessLocal.buscarDataSuministroReclamo(numInscripcion, idTipoSolicitante, idTipoPlataformaT,
-				idTipoDocumento, numDocumento);
+		return reclamosBusinessLocal.buscarDataSuministroReclamo(numInscripcion, idTipoSolicitante, idTipoPlataformaT, idTipoDocumento, numDocumento);
 	}
 
 	@Override

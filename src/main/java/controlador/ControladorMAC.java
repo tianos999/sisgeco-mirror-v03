@@ -6888,8 +6888,7 @@ public class ControladorMAC {
 			Integer idTipoOperacionNegociacion = Util_Request.getInt(request, "idTipoOperacionNegociacion");
 			// 1: registro, 2: edicion
 
-			ReclamoParaNegociacion reclamoParaNegociacion = delegateReclamos
-					.buscarDatosReconsideracionParaNegociacion(numReconsideracion, idTipoOperacionNegociacion);
+			ReclamoParaNegociacion reclamoParaNegociacion = delegateReclamos.buscarDatosReconsideracionParaNegociacion(numReconsideracion, idTipoOperacionNegociacion);
 			JsonConfig x = new JsonConfig();
 			JSON_Util.registrarValorPorDefecto(x, Long.class, null);
 			respuesta.setData(JSONSerializer.toJSON(reclamoParaNegociacion, x).toString());
@@ -6915,29 +6914,22 @@ public class ControladorMAC {
 		TO_Respuesta respuesta = new TO_Respuesta();
 		try {
 			int idTipoPlataformaT = Util_Request.getInt(request, "idTipoPlataformaT");
-			// para reutilizar metodo que usara tanto sisheco como pagina web (oficina
-			// virtual)
+			// para reutilizar metodo que usara tanto sisheco como pagina web (oficina virtual)
 
 			long numInscripcion = Util_Request.getLong(request, "numInscripcion");
 			Integer idTipoSolicitante = Util_Request.getInt(request, "idTipoSolicitante");
-			// LOS CAMPOS idTipoDocumento Y numDocumento SON PARA VALIDAR SI TIENE CUENTA EN
-			// LA OFICINA VIRTUAL
+			// LOS CAMPOS idTipoDocumento Y numDocumento SON PARA VALIDAR SI TIENE CUENTA EN LA OFICINA VIRTUAL
 
 			String idTipoDocumento = Util_Request.getString(request, "idTipoDocumento");
 			String numDocumento = Util_Request.getString(request, "numDocumento");
 
-			DataSuministroReclamo dataSuministroReclamo = delegateReclamos.buscarDataSuministroReclamo(numInscripcion,
-					idTipoSolicitante, idTipoPlataformaT, idTipoDocumento, numDocumento);
+			DataSuministroReclamo dataSuministroReclamo = delegateReclamos.buscarDataSuministroReclamo(numInscripcion, idTipoSolicitante, idTipoPlataformaT, idTipoDocumento, numDocumento);
 			JsonConfig x = new JsonConfig();
-			// no se hace el jsonconfig para el Boolean flagTieneDeuda; porque siempre se va
-			// a setear
+			// no se hace el jsonconfig para el Boolean flagTieneDeuda; porque siempre se va a setear
 			// false o true, nunca null. Si fuera null usar el config
-			// USAR EL MÉTODO get no is para los booleanos. porque no se generara atributo
-			// en el json
+			// USAR EL MÉTODO get no is para los booleanos. porque no se generara atributo en el json
 			JSON_Util.registrarValorPorDefecto(x, Long.class, null);
-			// Para tiempoMesesConexionAgua tiempoMesesConexionDesague que pueden recibir
-			// nullos,
-			// si no se poner valor por defecto en js llegan con cero.
+			// Para tiempoMesesConexionAgua tiempoMesesConexionDesague que pueden recibir nullos, si no se poner valor por defecto en js llegan con cero.
 
 			JSON js = JSONSerializer.toJSON(dataSuministroReclamo, x);
 			respuesta.setData(js.toString());
@@ -6962,9 +6954,9 @@ public class ControladorMAC {
 		Boolean requiereInspeccion = Util_Request.getBoolean(request, "requiereInspeccion");
 		Long numInscripcion = Util_Request.getLong(request, "numInscripcion");
 		Boolean diasNegociacionInspeccion[];
+		
 		try {
-			diasNegociacionInspeccion = delegateReclamos.existeDiasNegociacionInspeccion(requiereInspeccion,
-					numInscripcion);
+			diasNegociacionInspeccion = delegateReclamos.existeDiasNegociacionInspeccion(requiereInspeccion, numInscripcion);
 			JSONObject obj = new JSONObject();
 			obj.put("existeDiaNegociacion", diasNegociacionInspeccion[0]);// negociacion
 			obj.put("existeDiaInspeccion", diasNegociacionInspeccion[1]);// inspeccion
@@ -6989,6 +6981,7 @@ public class ControladorMAC {
 		TO_Respuesta respuesta = new TO_Respuesta();
 		List<TbTipoReclamoProblema> lista = null;
 		int idTipo = Util_Request.getInt(request, "tipoReclamoSelect");
+		
 		try {
 			switch (idTipo) {
 			case 1:
@@ -7013,7 +7006,6 @@ public class ControladorMAC {
 				respuesta.setId(TO_Respuesta.FRACASO);
 				respuesta.setMensaje("NO HAY TIPO DE RECLAMOS");
 			}
-
 		} catch (Exception ex) {
 			respuesta.setId(TO_Respuesta.ERROR_EXCEPCION);
 			respuesta.setMensaje(ex.toString());
@@ -7066,7 +7058,6 @@ public class ControladorMAC {
 		TbPozo pozo = null;
 
 		try {
-
 			if (idPozo == -1) {
 				pozo = new TbPozo();
 				pozo.setHabilitado(true);
@@ -7147,6 +7138,7 @@ public class ControladorMAC {
 	public @ResponseBody String buscarSuministroAutorizarVentaAguaCredito(ModelMap modelo, HttpServletRequest req,
 			HttpServletResponse res) {
 		TO_Respuesta rpta = new TO_Respuesta();
+		
 		try {
 			Long numInscripcion = Util_Request.getLong(req, "numInscripcion");
 			TO_SuministroHeader toSuministro = delegateMAC.buscarSuministroAutorizarVentaAguaCredito(numInscripcion);
@@ -13469,7 +13461,6 @@ public class ControladorMAC {
 			tbProblema.setSolicitudNoAtendida(solicitudNoAtendida);
 
 			TbProblemaSolicitante tbProblemaSolicitante = new TbProblemaSolicitante();
-			// tbProblemaSolicitante.setIdCorrTbProblemas(tbProblema.getIdCorrTbProblemas());
 			tbProblemaSolicitante.setApPaterno(apePaterno);
 			tbProblemaSolicitante.setApMaterno(apeMaterno);
 			tbProblemaSolicitante.setNombres(nombres);

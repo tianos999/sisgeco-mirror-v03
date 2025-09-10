@@ -282,16 +282,16 @@ public class ReclamosBusiness implements ReclamosBusinessLocal {
 		if (tbReclamosResolucionesReconsideracion != null) // PUEDE REGISTRAR SOLO APELACION
 		{
 			mensajeResolucionImpugnar = "PUEDE IMPUGNAR RESOLUCIÓN Nro "
-					+ tbReclamosResolucionesReconsideracion.getIdCorrReclamoResolucion()
-					+ "DE NEGOCIACIÓN DE RECONSIDERACIÓN Nro "
-					+ tbRecursoReconsideracion.getIdCorrRecursoReconsideracion()
-					+ (tbSuministro != null ? " DE SUMINISTRO Nro " + tbSuministro.getNumInscripcion() : "");
+				+ tbReclamosResolucionesReconsideracion.getIdCorrReclamoResolucion()
+				+ "DE NEGOCIACIÓN DE RECONSIDERACIÓN Nro "
+				+ tbRecursoReconsideracion.getIdCorrRecursoReconsideracion()
+				+ (tbSuministro != null ? " DE SUMINISTRO Nro " + tbSuministro.getNumInscripcion() : "");
 		} else if (tbReclamosResolucionesReclamo != null) // PUEDE REGISTRAR RECONSIDERACION O APELACION
 		{
 			mensajeResolucionImpugnar = "PUEDE IMPUGNAR RESOLUCIÓN Nro "
-					+ tbReclamosResolucionesReclamo.getIdCorrReclamoResolucion() + " DE NEGOCIACIÓN DE RECLAMO Nro "
-					+ tbReclamo.getIdCorrReclamo()
-					+ (tbSuministro != null ? " DE SUMINISTRO Nro " + tbSuministro.getNumInscripcion() : "");
+				+ tbReclamosResolucionesReclamo.getIdCorrReclamoResolucion() + " DE NEGOCIACIÓN DE RECLAMO Nro "
+				+ tbReclamo.getIdCorrReclamo()
+				+ (tbSuministro != null ? " DE SUMINISTRO Nro " + tbSuministro.getNumInscripcion() : "");
 		}
 		tbReclamo.setMensajeResolucionUltima(mensajeResolucionImpugnar);
 	}
@@ -317,8 +317,8 @@ public class ReclamosBusiness implements ReclamosBusinessLocal {
 				.setIdTipoReclamoT(tbSuministro == null ? null : tbTipoReclamoProblema.getIdTipoReclamoT());
 		dataSolicitudImpugnacion
 				.setIdTipoProblemaT(tbSuministro == null ? tbTipoReclamoProblema.getIdTipoProblemaT() : null);
-		// CUANDO SEA RECLAMO POR PROBLEMA
 		
+		// CUANDO SEA RECLAMO POR PROBLEMA
 		dataSolicitudImpugnacion.setFundamentoReclamo(tbReclamo.getFundamentoReclamo());
 		dataSolicitudImpugnacion.setNombreSolicitante(nombreCompleto);
 		dataSolicitudImpugnacion.setIdTipoDocSolicitante(tbReclamoSolicitante.getIdTipoDocumentoT());
@@ -338,8 +338,7 @@ public class ReclamosBusiness implements ReclamosBusinessLocal {
 		dataSolicitudImpugnacion.setIdCorrCategoria(tbSuministro == null ? null : tbSuministro.getIdCorrCategoria());
 		dataSolicitudImpugnacion.setDescCategoria(tbSuministro == null ? null : tbSuministro.getDescCategoria());
 		dataSolicitudImpugnacion.setIdTipoDocTitular(
-				tbSuministroTitular != null ? tbSuministroTitular.getTbCliente().getTbClientePK().getIdTipoDocumentoT()
-						: "");
+				tbSuministroTitular != null ? tbSuministroTitular.getTbCliente().getTbClientePK().getIdTipoDocumentoT() : "");
 
 		String idTipoDocumentoNegociacionUltima = valoresResolucionUltimo[0];
 		Long idCorrNegociacionUltima = Long.valueOf(valoresResolucionUltimo[2]);
@@ -355,8 +354,7 @@ public class ReclamosBusiness implements ReclamosBusinessLocal {
 		dataSolicitudImpugnacion.setMensajeResolucionUltima(tbReclamo.getMensajeResolucionUltima());
 		// SE CONSIDERA SOLO SOLICITUDES DE RECONSIDERACION PARA RECLAMOS CON SUMINISTRO
 		TO_Cliente toc = new TO_Cliente(tbSuministroTitular.getTbCliente());
-		// toc.setNombreTitularSuministro(tbSuministro.getNombreTitularSuministro()); SE
-		// LLENARA EN EL CONSTRUCTOR DE TO_Cliente(
+		// SE LLENARA EN EL CONSTRUCTOR DE TO_Cliente(
 		dataSolicitudImpugnacion.setCliente(toc);
 
 		return dataSolicitudImpugnacion;
@@ -588,6 +586,7 @@ public class ReclamosBusiness implements ReclamosBusinessLocal {
 				reclamoParaApelacion
 						.setNumRecursoReconsideracion(tbRecursoReconsideracion.getIdCorrRecursoReconsideracion());
 			}
+			
 			List<TO_ReciboFacturacion> listaRecibosDeReclamo = reconsideracionBusinessLocal
 					.obtenerListaRecibosDeReclamo(tbReclamo);
 			reclamoParaApelacion.setListaPruebasReclamo(listaPruebasReclamo);
@@ -652,12 +651,12 @@ public class ReclamosBusiness implements ReclamosBusinessLocal {
 		
 		try {
 			s = Sesion.getSesionComercial();
-			inicialZonal = Funciones
-					.obtenerInicialZonalPorProvincia(Integer.parseInt(servicioUsuario.getUsuarioLogueadoProvincia()));
+			inicialZonal = Funciones.obtenerInicialZonalPorProvincia(Integer.parseInt(servicioUsuario.getUsuarioLogueadoProvincia()));
 			tbSuministro = s.createNamedQuery("TbSuministro.findByNumInscripcion", TbSuministro.class)
-					.setParameter("numInscripcion", numInscripcion)
-					.uniqueResultOptional()
-					.orElse(null);
+				.setParameter("numInscripcion", numInscripcion)
+				.uniqueResultOptional()
+				.orElse(null);
+			
 			if (tbSuministro != null) {
 				tbModelosCartasUsuario = s
 						.createNamedQuery("TbModelosCartasUsuario.findByIdModeloCartaUsuario", TbModelosCartasUsuario.class)
@@ -724,9 +723,9 @@ public class ReclamosBusiness implements ReclamosBusinessLocal {
 			default:
 				break;
 			}
+			
 			tO_CartaUsuarioParametros.setCuerpoCarta(cuerpoCarta.toString());
 		}
-
 	}
 
 	private void validaModeloCartasUsuario(TbModelosCartasUsuario tbModelosCartasUsuario) throws ExceptionComercial {

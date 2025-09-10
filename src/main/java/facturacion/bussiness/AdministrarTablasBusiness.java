@@ -1151,7 +1151,9 @@ public class AdministrarTablasBusiness implements AdministrarTablasBusinessLocal
           || tbAmbitoTarifarioTarifaCollection.isEmpty()) {
         throw new ExceptionComercial("ÁMBITO TARIFARIO CATEGORÍA NO TIENE TARIFAS");
       }
+      
       lista = new ArrayList<TO_AmbitoTarifarioTarifa>(1);
+      
       for (TbAmbitoTarifarioTarifa tbAmbitoTarifarioTarifa : tbAmbitoTarifarioTarifaCollection) {
         TO_AmbitoTarifarioTarifa to_AmbitoTarifarioTarifa = new TO_AmbitoTarifarioTarifa();
         to_AmbitoTarifarioTarifa.setIdAmbitoTarifarioTarifa(
@@ -1192,13 +1194,12 @@ public class AdministrarTablasBusiness implements AdministrarTablasBusinessLocal
     try {
       
       String hql = """
-              FROM TbPeriodo as t 
-              order by t.tbPeriodoPK.idPeriodoAnio desc,t.tbPeriodoPK.idPeriodoMes desc 
-              limit 120""";
+          FROM TbPeriodo as t 
+          order by t.tbPeriodoPK.idPeriodoAnio desc,t.tbPeriodoPK.idPeriodoMes desc 
+          limit 120""";
       
       s = Sesion.getSesionComercial();
-      listaPeriodos = s.createQuery(hql, TbPeriodo.class)
-          .list();
+      listaPeriodos = s.createQuery(hql, TbPeriodo.class).list();
       lista = Utiles_Convert_Entidad_TO.convierteListaPeriodosATO(listaPeriodos);
     } finally {
       Sesion.cerrarSession(s);

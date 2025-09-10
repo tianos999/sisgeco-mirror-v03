@@ -143,7 +143,6 @@ public class DelegateReclamos {
 
 	public void guardarTbNegociador(TbNegociador negociador) {
 		negociacionFacadeLocal.guardarTbNegociador(negociador);
-
 	}
 
 	public void actualizarTbNegociador(TbNegociador negociador) {
@@ -170,9 +169,6 @@ public class DelegateReclamos {
 		return reclamosProblemasFacadeLocal.getListaTipoReclamoRelativoVMA();
 	}
 
-//    public List<TbTipoReclamoProblema> getListaTipoReclamoOperacional() throws Exception {
-//        return reclamosProblemasFacadeLocal.getListaTipoReclamoOperacional();
-//    }
 	public ReclamoParaReconsideracion buscarDatosReclamoParaReconsideracion(long numReclamo, int idTipoPlataformaT,
 			String idTipoDocumento, String numDocumento) throws ExceptionComercial, Exception {
 		return reconsideracionFacadeLocal.buscarDatosReclamoParaReconsideracion(numReclamo, idTipoPlataformaT,
@@ -341,8 +337,7 @@ public class DelegateReclamos {
 
 	public DataSuministroReclamo buscarDataSuministroReclamo(long numInscripcion, Integer idTipoSolicitante,
 			int idTipoPlataformaT, String idTipoDocumento, String numDocumento) throws Exception {
-		return reclamosProblemasFacadeLocal.buscarDataSuministroReclamo(numInscripcion, idTipoSolicitante,
-				idTipoPlataformaT, idTipoDocumento, numDocumento);
+		return reclamosProblemasFacadeLocal.buscarDataSuministroReclamo(numInscripcion, idTipoSolicitante, idTipoPlataformaT, idTipoDocumento, numDocumento);
 	}
 
 	public Boolean[] existeDiasNegociacionInspeccion(Boolean requiereInspeccion, Long numInscripcion) throws Exception {
@@ -353,6 +348,7 @@ public class DelegateReclamos {
 		TO_SeguimientoReclamo seguimientoReclamo = null;
 		String idTipoDocumentoReclamo = String.valueOf(tipoDocRec);
 		Parametro tipoDocumentoReclamo = Parametro.getTipoDocumentoReclamo(idTipoDocumentoReclamo);
+		
 		switch (tipoDocumentoReclamo) {
 		case IdTipoDocumentoReclamo_RECLAMO:
 			seguimientoReclamo = reclamosProblemasFacadeLocal.buscarSeguimientoReclamo(numDocumento);

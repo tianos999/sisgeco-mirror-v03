@@ -268,6 +268,7 @@ public class BusinessBeanBindingRecaudacion implements BusinessBeanBindingRecaud
 			int idPeriodoAnio, int idPeriodMes, int idCiclo) throws Exception {
 		List<TableBeanBinding_SuministroMensajesReciboFacturacion> lista = null;
 		Session s = null;
+		
 		try {
 			s = Sesion.getSesionComercial();
 			lista = beanBindingRecaudacionDAOLocal.buscarMensajesReciboFacturacionByCodCatasral(s, id_provincia,
@@ -277,6 +278,7 @@ public class BusinessBeanBindingRecaudacion implements BusinessBeanBindingRecaud
 		} finally {
 			Sesion.cerrarSession(s);
 		}
+		
 		return lista;
 	}
 
@@ -287,8 +289,7 @@ public class BusinessBeanBindingRecaudacion implements BusinessBeanBindingRecaud
 		TableBeanBinding_SuministroMensajesReciboFacturacion tbbsmrf = null;
 		try {
 			s = Sesion.getSesionComercial();
-			tbbsmrf = beanBindingRecaudacionDAOLocal.buscarMensajesReciboFacturacionByNumInscripcion(s, numInscripcion,
-					idPeriodoAnio, idPeriodMes);
+			tbbsmrf = beanBindingRecaudacionDAOLocal.buscarMensajesReciboFacturacionByNumInscripcion(s, numInscripcion, idPeriodoAnio, idPeriodMes);
 		} catch (Exception e) {
 			throw e;
 		} finally {
@@ -307,8 +308,8 @@ public class BusinessBeanBindingRecaudacion implements BusinessBeanBindingRecaud
 		try {
 			s = Sesion.getSesionComercial();
 			lista = beanBindingRecaudacionDAOLocal.buscarMensajesReciboFacturacionByRangoCodCatasral(s, id_provincia_o,
-					id_distrito_o, id_sector_o, id_manzana_o, lote_o, sublote_o, lote_f, sublote_f, islimitado,
-					idPeriodoAnio, idPeriodMes, idCiclo);
+				id_distrito_o, id_sector_o, id_manzana_o, lote_o, sublote_o, lote_f, sublote_f, islimitado,
+				idPeriodoAnio, idPeriodMes, idCiclo);
 		} finally {
 			Sesion.cerrarSession(s);
 		}
@@ -321,15 +322,16 @@ public class BusinessBeanBindingRecaudacion implements BusinessBeanBindingRecaud
 			throws Exception {
 		List<TableBeanBinding_SuministroMensajesReciboFacturacion> lista = null;
 		Session s = null;
+		
 		try {
 			s = Sesion.getSesionComercial();
-			lista = beanBindingRecaudacionDAOLocal.buscarMensajesReciboZona(s, id_provincia, id_distrito, numZona,
-					idPeriodoAnio, idPeriodMes, idCiclo, islimitado);
+			lista = beanBindingRecaudacionDAOLocal.buscarMensajesReciboZona(s, id_provincia, id_distrito, numZona, idPeriodoAnio, idPeriodMes, idCiclo, islimitado);
 		} catch (Exception e) {
 			throw e;
 		} finally {
 			Sesion.cerrarSession(s);
 		}
+		
 		return lista;
 	}
 
@@ -346,8 +348,8 @@ public class BusinessBeanBindingRecaudacion implements BusinessBeanBindingRecaud
 		} finally {
 			Sesion.cerrarSession(s);
 		}
+		
 		return lista;
-
 	}
 
 	@Override
@@ -355,6 +357,7 @@ public class BusinessBeanBindingRecaudacion implements BusinessBeanBindingRecaud
 		Session s = null;
 		List<TbReciboFacturacion> lista = null;
 		List<TO_ReciboFacturacion> listaTO = null;
+		
 		try {
 			s = Sesion.getSesionComercial();
 			lista = beanBindingRecaudacionDAOLocal.buscarRecibos_del_Suministros(s, num_inscripcion);
@@ -364,18 +367,15 @@ public class BusinessBeanBindingRecaudacion implements BusinessBeanBindingRecaud
 		} finally {
 			Sesion.cerrarSession(s);
 		}
+		
 		return listaTO;
 	}
 
 	@Override
 	public List<TO_ReciboFacturacion> buscarRecibos_del_SuministrosSinReclamo(Session s, long num_inscripcion,
 			int idTipoPlataformaT) throws ParseException {
-		List<TbReciboFacturacion> lista = null;
-		List<TO_ReciboFacturacion> listaTO = null;
-		lista = beanBindingRecaudacionDAOLocal.buscarRecibos_del_SuministrosSinReclamo(s, num_inscripcion,
-				idTipoPlataformaT);
-		listaTO = obtenerListaTORecibosFacturacion(lista);
-		return listaTO;
+		List<TbReciboFacturacion> lista = beanBindingRecaudacionDAOLocal.buscarRecibos_del_SuministrosSinReclamo(s, num_inscripcion, idTipoPlataformaT);
+		return obtenerListaTORecibosFacturacion(lista);
 	}
 
 	private List<TO_ReciboFacturacion> obtenerListaTORecibosFacturacion(List<TbReciboFacturacion> listaRF) {
@@ -5319,6 +5319,7 @@ public class BusinessBeanBindingRecaudacion implements BusinessBeanBindingRecaud
 		String dniSupervisor = servicioUsuario.getDniUsuario();
 		TbSupervisor tbSupervisor = tbSupervisorFacadeLocal.buscar(s, dniSupervisor);
 		Fecha fechaAuto = new Fecha(fechaAutorizada);
+		
 		if (tbSupervisor != null) {
 			TbOficinaRecaudacion tbOficinaRecaudacion = tbSupervisor.getTbOficinaRecaudacion();
 			TbCierreDiarioOficinaRecaudacion tbCierreDiarioOficinaRecaudacion = tbCierreDiarioOficinaRecaudacionFacadeLocal
@@ -5331,33 +5332,39 @@ public class BusinessBeanBindingRecaudacion implements BusinessBeanBindingRecaud
 						+ fechaAuto.getFecha() + ". NO SE PUEDE AUTORIZAR REAPERTURA DE CAJA A RECAUDADOR.");
 			}
 		}
+		
 		TbRecaudador tbRecaudador = tbRecaudadorFacadeLocal.buscar(s, dniRecaudador);
+		
 		if (tbRecaudador == null) {
 			throw new ExceptionComercial("RECAUDADOR: " + dniRecaudador + " NO ENCONTRADO");
 		}
+		
 		if (!tbRecaudador.isFlagHabilitado()) {
 			throw new ExceptionComercial(
 					"RECAUDADOR: " + dniRecaudador + " - " + tbRecaudador.getNombres() + " NO HABILITADO");
 		}
+		
 		List<TbRecaudacionDiaria> listaRecaudacionDiariaRecaudador = s
-				.createNamedQuery("TbRecaudacionDiaria.findByDniRecaudadorFechaOficinaRecaudacion", TbRecaudacionDiaria.class)
-				.setParameter("fecha", fechaAutorizada)
-				.setParameter("dniRecaudador", dniRecaudador)
-				.setParameter("idCorrOficinaRecaudacion",
-						tbRecaudador.getTbOficinaRecaudacion().getIdCorrOficinaRecaudacion())
-				.getResultList();
+			.createNamedQuery("TbRecaudacionDiaria.findByDniRecaudadorFechaOficinaRecaudacion", TbRecaudacionDiaria.class)
+			.setParameter("fecha", fechaAutorizada)
+			.setParameter("dniRecaudador", dniRecaudador)
+			.setParameter("idCorrOficinaRecaudacion", tbRecaudador.getTbOficinaRecaudacion().getIdCorrOficinaRecaudacion())
+			.getResultList();
+		
 		if (listaRecaudacionDiariaRecaudador == null || listaRecaudacionDiariaRecaudador.isEmpty()) {
 			throw new ExceptionComercial("RECAUDADOR: " + dniRecaudador + " - " + tbRecaudador.getNombres()
 					+ " NO HA RECAUDADO EL DIA " + fechaAuto.getFecha());
 		}
-		TbCierreCajero tbCierreCajero = tbCierreCajeroFacadeLocal.buscarPorRecaudadorFecha(s, dniRecaudador,
-				fechaAutorizada);
+		
+		TbCierreCajero tbCierreCajero = tbCierreCajeroFacadeLocal.buscarPorRecaudadorFecha(s, dniRecaudador, fechaAutorizada);
+		
 		if (tbCierreCajero == null) {
 			throw new ExceptionComercial("RECAUDADOR: " + dniRecaudador + " - " + tbRecaudador.getNombres()
 					+ " NO HA REALIZADO CIERRE DE CAJA EL DIA " + fechaAuto.getFecha());
 		}
-		TbReaperturaCajeroAutorizado tbReaperturaCajeroAutorizado = tbReaperturaCajeroAutorizadoFacadeLocal
-				.buscarTbReaperturaCajeroAutorizadoPendiente(s, dniRecaudador);
+		
+		TbReaperturaCajeroAutorizado tbReaperturaCajeroAutorizado = tbReaperturaCajeroAutorizadoFacadeLocal.buscarTbReaperturaCajeroAutorizadoPendiente(s, dniRecaudador);
+		
 		if (tbReaperturaCajeroAutorizado != null) {
 			fechaAuto = new Fecha(tbReaperturaCajeroAutorizado.getFechaAutorizadaReaperturaCaja());
 			throw new ExceptionComercial("RECAUDADOR: " + dniRecaudador
@@ -5383,6 +5390,7 @@ public class BusinessBeanBindingRecaudacion implements BusinessBeanBindingRecaud
 		ReaperturaCajaRecaudador reaperturaCajaRecaudador = null;
 		String mensajeAlert = null;
 		Session s = null;
+		
 		try {
 			s = Sesion.getSesionComercial();
 			Calendar hoy = Calendar.getInstance();
@@ -5427,6 +5435,7 @@ public class BusinessBeanBindingRecaudacion implements BusinessBeanBindingRecaud
 
 	private void validarReaperturaCajaRecaudador(Session s, TbRecaudador tbRecaudador, String dniRecaudador,
 			Fecha fechaAutorizacionReapertura) throws ExceptionComercial {
+		
 		if (tbRecaudador == null) {
 			throw new ExceptionComercial("RECAUDADOR: " + dniRecaudador + " NO ENCONTRADO");
 		}
@@ -5470,14 +5479,16 @@ public class BusinessBeanBindingRecaudacion implements BusinessBeanBindingRecaud
 		List<TbRecaudacionDiaria> listaRD_NOTASCOBRANZA = new ArrayList<TbRecaudacionDiaria>(1);
 		List<TbRecaudacionDiaria> listaRD_COMPROBELECTR = new ArrayList<TbRecaudacionDiaria>(1);
 		llenarListasConFiltroCierreCajaDiarioPorRecaudador(listaRecaudacionDiarias, listaRD_NOTA,
-				listaRD_RECIBOFACTURACION, listaRD_RECIBOCOLATERAL_B, listaRD_RECIBOCOLATERAL_F, listaRD_RECIBOSANEADO,
-				listaRD_NOTASCOBRANZA, listaRD_COMPROBELECTR);
+			listaRD_RECIBOFACTURACION, listaRD_RECIBOCOLATERAL_B, listaRD_RECIBOCOLATERAL_F, listaRD_RECIBOSANEADO,
+			listaRD_NOTASCOBRANZA, listaRD_COMPROBELECTR);
+		
 		verlog.debug(listaRD_NOTA.toString());
 		verlog.debug(listaRD_RECIBOFACTURACION.toString());
 		verlog.debug(listaRD_RECIBOCOLATERAL_B.toString());
 		verlog.debug(listaRD_RECIBOCOLATERAL_F.toString());
 		verlog.debug(listaRD_RECIBOSANEADO.toString());
 		verlog.debug("Not. Cobranza " + listaRD_NOTASCOBRANZA.toString());
+		
 		int cantidadRD_Nota = listaRD_NOTA.size();
 		int cantidadRD_RECIBOFACTURACION = listaRD_RECIBOFACTURACION.size();
 		int cantidadRD_RECIBOCOLATERAL_B = listaRD_RECIBOCOLATERAL_B.size();
@@ -5533,6 +5544,7 @@ public class BusinessBeanBindingRecaudacion implements BusinessBeanBindingRecaud
 	@Override
 	public void reaperturandoCajaARecaudador() throws Exception {
 		Session s = null;
+		
 		try {
 			s = Sesion.getSesionComercial();
 			Calendar fechaReaperturaCaja = Calendar.getInstance();
@@ -5545,15 +5557,14 @@ public class BusinessBeanBindingRecaudacion implements BusinessBeanBindingRecaud
 			
 			if (tbReaperturaCajeroAutorizado == null) {
 				throw new ExceptionComercial("RECAUDADOR: " + dniRecaudador
-						+ " NO TIENE UNA AUTORIZACIÓN DE REAPERTURA DE CAJA PENDIENTE PARA EL DIA "
-						+ fechaAutorizacionReapertura.getFecha());
+					+ " NO TIENE UNA AUTORIZACIÓN DE REAPERTURA DE CAJA PENDIENTE PARA EL DIA " + fechaAutorizacionReapertura.getFecha());
 			}
 			
 			TbCierreCajero tbCierreCajero = tbCierreCajeroFacadeLocal.buscarPorRecaudadorFecha(s, dniRecaudador, fechaAutorizacionReapertura.getDate());
 			
 			if (tbCierreCajero == null) {
 				throw new ExceptionComercial("RECAUDADOR: " + dniRecaudador + " - " + tbRecaudador.getNombres()
-						+ " NO HA REALIZADO CIERRE DE CAJA EL DIA " + fechaAutorizacionReapertura.getFecha());
+					+ " NO HA REALIZADO CIERRE DE CAJA EL DIA " + fechaAutorizacionReapertura.getFecha());
 			}
 			
 			List<TbRecaudacionDiaria> listaRecaudacionDiariaRecaudador = s
@@ -5618,11 +5629,10 @@ public class BusinessBeanBindingRecaudacion implements BusinessBeanBindingRecaud
 		try {
 			s = Sesion.getSesionComercial();
 			tableBeanBinding_App_Gotita_Cliente = s
-					.createNamedQuery("TableBeanBinding_App_Gotita_Cliente.sp_app_gotita_cliente", TableBeanBinding_App_Gotita_Cliente.class)
-					.setParameter("num_suministro", numSuministro)
-					.uniqueResultOptional()
-					.orElse(null);
-			
+				.createNamedQuery("TableBeanBinding_App_Gotita_Cliente.sp_app_gotita_cliente", TableBeanBinding_App_Gotita_Cliente.class)
+				.setParameter("num_suministro", numSuministro)
+				.uniqueResultOptional()
+				.orElse(null);
 		} catch (Exception ex) {
 			verlog.warn(ex.getMessage());
 			throw ex;

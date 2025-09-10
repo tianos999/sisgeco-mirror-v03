@@ -217,9 +217,6 @@ public class ReconsideracionBusiness implements ReconsideracionBusinessLocal {
 			reconsideracion.setNumDiasTranscToReconsideracion(
 					obtenerNumDiasTranscurridosToPresentarReconsideracion(tbReclamo));
 
-			// int numDiasExtemporaneo = reconsideracion.getNumDiasTranscToReconsideracion()
-			// - (Parametro.NumDiasMaximoParaNotificarResolucion.getInt() +
-			// Parametro.NumDiasMaximoParaPresentarRecursoReconsideracion.getInt());
 			int numDiasExtemporaneo = 0;
 			reconsideracion.setEsExtemporaneo((numDiasExtemporaneo > 0));
 			reconsideracion.setNumDiasExtemporaneo(numDiasExtemporaneo);

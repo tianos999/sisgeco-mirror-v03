@@ -208,14 +208,14 @@ public class Utiles_Convert_Entidad_TO {
 	
 	private static Logger verlog = LoggerFactory.getLogger(Utiles_Convert_Entidad_TO.class);
 	
+	private static ServicioListas servicioListas;
+	
 	@Autowired
 	private GestionDelegate delegateControlMedidores;
 	@Autowired
 	private static DelegateCatastro delegateCatastro;
 	@Autowired
 	private static ServicioDescObjetoTipo servicioDescObjetoTipo;
-	
-	private static ServicioListas servicioListas;
 	@Autowired
 	private static AdministrarSuministroDAOLocal administrarSuministroDAOLocal;
 	
@@ -401,9 +401,11 @@ public class Utiles_Convert_Entidad_TO {
     }
 
     public static CronogramaFacturacion convierteTbCronogramaFacturacionATO(TbCronogramaFacturacion tbCronogramaFacturacion) {
-        if (tbCronogramaFacturacion == null) {
+        
+    	if (tbCronogramaFacturacion == null) {
             return null;
         }
+        
         CronogramaFacturacion cf = new CronogramaFacturacion();
         cf.setAnio(tbCronogramaFacturacion.getTbCronogramaFacturacionPK().getAnio());
         cf.setMes(tbCronogramaFacturacion.getTbCronogramaFacturacionPK().getMes());
@@ -502,13 +504,14 @@ public class Utiles_Convert_Entidad_TO {
         medidorTO.setErrorRelativoQTransicion(medidor.getErrorRelativoQTransicion());
         medidorTO.setErrorRelativoQMinimo(medidor.getErrorRelativoQMinimo());
         medidorTO.setIdResultadoT(medidor.getIdResultadoT());
+        
         //Convertir Movimientos en TO----------------------
         List<TO_TableBeanBinding_MovimientoMedidor> totemp = new ArrayList(1);
         for (TableBeanBinding_MovimientoMedidor tempmov : listMovimientos) {
             totemp.add(new TO_TableBeanBinding_MovimientoMedidor(tempmov.getNumMovimiento(), tempmov.getIdTipoMovimiento(), tempmov.getFecha(), tempmov.getIdMotivo(), tempmov.getProyecto(), tempmov.getDescartado(), tempmov.getDescTipoMovimiento()));
         }
         medidorTO.setListaMovimientos(totemp);
-        //--------------------------------------------------
+        
         //Convertir Pruebas en TO---------------------------
         List<TO_TableBeanBinding_PruebaCMedidor> totemppr = new ArrayList(1);
         for (TableBeanBinding_PruebaCMedidor temppr : listaPruebas) {
@@ -682,10 +685,11 @@ public class Utiles_Convert_Entidad_TO {
         TbTablaTipo aa = new TbTablaTipo();
         for (TbTablaTipo tbTablaTipo : lista) {
             tol.add(new TO_ListaTablasMantenimiento(
-                    tbTablaTipo.getIdTablaTipo(),
-                    tbTablaTipo.getDescripcion(),
-                    tbTablaTipo.getDescCampo(),
-                    tbTablaTipo.getSistema()));
+                tbTablaTipo.getIdTablaTipo(),
+                tbTablaTipo.getDescripcion(),
+                tbTablaTipo.getDescCampo(),
+                tbTablaTipo.getSistema())
+    		);
         }
         return tol;
     }
@@ -695,15 +699,16 @@ public class Utiles_Convert_Entidad_TO {
         TbTablaTipo aa = new TbTablaTipo();
         for (TbMedidor tbMedidor : lista) {
             tol.add(new TO_BuscMedi_AdminHistMed(
-                    tbMedidor.getIdMedidor(),
-                    tbMedidor.getAnio(),
-                    tbMedidor.getIdCapacidadMedidorT(),
-                    tbMedidor.getTbModeloMarca().getTbModeloMarcaPK().getIdModelo(),
-                    tbMedidor.getTbModeloMarca().getTbModeloMarcaPK().getIdMarca(),
-                    tbMedidor.getIdCondicionIngresoT(),
-                    tbMedidor.getIdDiametroT(),
-                    tbMedidor.getIdEstadoMedidorT(),
-                    delegateControlMedidores.buscarSuministroAsignado(tbMedidor.getIdMedidor())));
+                tbMedidor.getIdMedidor(),
+                tbMedidor.getAnio(),
+                tbMedidor.getIdCapacidadMedidorT(),
+                tbMedidor.getTbModeloMarca().getTbModeloMarcaPK().getIdModelo(),
+                tbMedidor.getTbModeloMarca().getTbModeloMarcaPK().getIdMarca(),
+                tbMedidor.getIdCondicionIngresoT(),
+                tbMedidor.getIdDiametroT(),
+                tbMedidor.getIdEstadoMedidorT(),
+                delegateControlMedidores.buscarSuministroAsignado(tbMedidor.getIdMedidor()))
+    		);
         }
         return tol;
     }
@@ -1655,9 +1660,11 @@ public class Utiles_Convert_Entidad_TO {
 
     public static TO_ReciboFacturacion convierteTbReciboFacturacionATO(TbReciboColateral tbReciboColateral) {
         TO_ReciboFacturacion rf;
+        
         if (tbReciboColateral == null) {
             return null;
         }
+        
         rf = new TO_ReciboFacturacion();
         short idEstadoReciboT = (short) tbReciboColateral.getIdEstadoReciboT();
         Parametro estadoPagoRC = Parametro.getEstadoPagoRC(idEstadoReciboT);
@@ -1678,45 +1685,23 @@ public class Utiles_Convert_Entidad_TO {
         rf.setNumVerificacion(tbReciboColateral.getReccolVerificacion());
         rf.setReciboPreferencia(Parametro.IdTipoDocumentoPago_RC.getInt());
         rf.setDescTipoDocumentoSustentoT(Parametro.IdTipoDocumentoSustento_RC.getAbreviatura());
-//        }
+        
         return rf;
-
     }
 
     public static TO_ReciboFacturacion convierteTbReciboFacturacionATO(TbReciboFacturacion tbReciboFacturacion, boolean isRefinanciamientoFraccionamiento) {
         TO_ReciboFacturacion rf;
-//        System.out.println("FlagTieneCuotaFraccionamiento : " + tbReciboFacturacion.getFlagcuofra());
+        
         if (tbReciboFacturacion == null) {
             return null;
         }
+        
         rf = new TO_ReciboFacturacion();
         rf.setAnioFacturacion(tbReciboFacturacion.getAnioFacturacion());
         rf.setMesFacturacion(tbReciboFacturacion.getMesFacturacion());
         rf.setPeriodoFacturacion(String.format("%02d", rf.getMesFacturacion()) + "/" + rf.getAnioFacturacion());
         rf.setVolumenFacturado(tbReciboFacturacion.getVolumenAgua() > 0 ? tbReciboFacturacion.getVolumenAgua() : tbReciboFacturacion.getVolumenDesague());
-        /*if (tbReciboFacturacion.getFlagAfectadoNota()) {
-         TbNota tbNota = tbReciboFacturacion.getTbNota();
-         short idEstadoNotaT = tbNota.getIdEstadoNotaT();
-         Parametro estadoPagoN = Parametro.getEstadoPagoN(idEstadoNotaT);
-         BigDecimal montoPendienteActual = getMontoPendienteActual(tbNota);
-         rf.setIdEstadoReciboT(estadoPagoN.getVal());
-         rf.setDescEstadoReciboT(estadoPagoN.getDescripcion());
-         rf.setIdCorrRecFac(tbReciboFacturacion.getIdCorrRecfac());
-         rf.setIdCorrNota(tbNota.getIdCorrTbNota());
-         rf.setCodigoNota(Funciones.generarCodigoRecibo(tbNota.getNotaSerie(), tbNota.getNotaCodigo(), tbNota.getNotaVerificacion()));
-         rf.setCodigoRecibo(Funciones.generarCodigoRecibo(tbReciboFacturacion.getReccolSerie(), tbReciboFacturacion.getReccolCodigo(), tbReciboFacturacion.getReccolVerificacion()));
-         rf.setMontoPendienteNota(montoPendienteActual);
-         rf.setMontoTotalNota(tbNota.getTotalPagoUsuario());
-         rf.setFechaEmision(new Fecha(tbNota.getFechaEmision()).getFecha());
-         rf.setFechaVencimiento(new Fecha(tbNota.getFechaVencimiento()).getFecha());
-         if (tbNota.getFechaCancelado() != null) {
-         rf.setFechaCancelacion(new Fecha(tbNota.getFechaCancelado()).getFecha());
-         }
-         rf.setNumSerieNota(tbNota.getNotaSerie());
-         rf.setNumCodigoNota(tbNota.getNotaCodigo());
-         rf.setNumVerificacionNota(tbNota.getNotaVerificacion());
-         rf.setReciboPreferencia(Parametro.IdTipoDocumentoPago_NOTA.getInt());
-         } else {*/
+        
         BigDecimal montoPendienteActual = getMontoPendienteActual(tbReciboFacturacion, isRefinanciamientoFraccionamiento);
         short idEstadoReciboT = tbReciboFacturacion.getIdEstadoReciboT();
         Parametro estadoPagoRF = Parametro.getEstadoPagoRF(idEstadoReciboT);
@@ -1728,18 +1713,19 @@ public class Utiles_Convert_Entidad_TO {
         rf.setMontoTotal(tbReciboFacturacion.getTotalPendiente());
         rf.setFechaEmision(new Fecha(tbReciboFacturacion.getFechaEmision()).getFecha());
         rf.setFechaVencimiento(new Fecha(tbReciboFacturacion.getFechaVencimiento()).getFecha());
+        
         if (tbReciboFacturacion.getFechaCancelado() != null) {
             rf.setFechaCancelacion(new Fecha(tbReciboFacturacion.getFechaCancelado()).getFecha());
         }
+        
         rf.setNumSerie(tbReciboFacturacion.getReccolSerie());
         rf.setNumCodigo(tbReciboFacturacion.getReccolCodigo());
         rf.setNumVerificacion(tbReciboFacturacion.getReccolVerificacion());
         rf.setReciboPreferencia(Parametro.IdTipoDocumentoPago_RF.getInt());
         rf.setDescTipoDocumentoSustentoT(Parametro.IdTipoDocumentoSustento_RF.getAbreviatura());
         rf.setFlagJudicial(tbReciboFacturacion.getFlagJudicial());
-        //rf.setFlagTieneCuotaFraccionamiento(tbReciboFacturacion.getFlagcuofra());
         rf.setFlagTieneCuotaFraccionamiento(tbReciboFacturacion.getFlagTieneCuotaFraccionamiento());
-//        }
+        
         return rf;
     }
 
@@ -1775,7 +1761,7 @@ public class Utiles_Convert_Entidad_TO {
         }
 
         rf.setFechaEmision(new Fecha(tbNotaCobranza.getFechaEmision()).getFecha());
-//            rf.setFechaVencimiento(new Fecha(tbNotaCobranza.getFechaVencimiento()).getFecha());
+        
         if (tbNotaCobranza.getFechaCancelado() != null) {
             rf.setFechaCancelacion(new Fecha(tbNotaCobranza.getFechaCancelado()).getFecha());
         }
@@ -1790,9 +1776,11 @@ public class Utiles_Convert_Entidad_TO {
     public static TO_ReciboFacturacion convierteTbReciboFacturacionATO(TbNota tbNota, boolean isRefinanciamientoFraccionamiento) {
         TO_ReciboFacturacion rf;
         int anio, mes, volAgua = 0, volDesa = 0;
+        
         if (tbNota == null) {
             return null;
         }
+        
         TbReciboFacturacion tbReciboFacturacion = tbNota.getTbReciboFacturacion();
         TbReciboColateral recCol = tbNota.getTbReciboColateral();
         if (tbReciboFacturacion != null) {
@@ -1854,7 +1842,6 @@ public class Utiles_Convert_Entidad_TO {
                     totrp.setOtroCampo(tbTipoReclamoProblema.getIdSubtipoFacturacionT());
                     totrp.setFlagRequiereInspeccion(tbTipoReclamoProblema.isFlagRequiereInspeccion());
                     totrp.setFlagRequiereInspeccionOpcional(tbTipoReclamoProblema.isFlagRequiereInspeccion() == null ? Boolean.TRUE : Boolean.FALSE);
-//                    totrp.setFlagHabilitado(tbTipoReclamoProblema.getFlagHabilitado());
                     totrp.setFlagRequiereNumInscripcion(tbTipoReclamoProblema.isFlagRequiereNumInscripcion());
                     totrp.setPlazoAtencionComoProblema(tbTipoReclamoProblema.getPlazoAtencionComoProblema() == null ? -1 : tbTipoReclamoProblema.getPlazoAtencionComoProblema());
                     totrp.setPlazoAtencionComoReclamo(tbTipoReclamoProblema.getPlazoAtencionComoReclamo() == null ? -1 : tbTipoReclamoProblema.getPlazoAtencionComoReclamo());
@@ -1888,9 +1875,7 @@ public class Utiles_Convert_Entidad_TO {
             to.setDescTipoDiasTReclamo(tbTipoReclamoProblema.getIdTipoDiasT2() == null || tbTipoReclamoProblema.getIdTipoDiasT2().isEmpty() ? "TIPO PLAZO NO DEFINIDO" : Parametro.getTipoDias(tbTipoReclamoProblema.getIdTipoDiasT2()).getDescripcion());
             to.setAbreviaturaSunass(tbTipoReclamoProblema.getAbreviaturaSunass());
             to.setIdClaseReclamoT(tbTipoReclamoProblema.getIdClaseReclamoT());
-            //to.setDescClaseReclamoT(tbTipoReclamoProblema.getIdClaseReclamoT());
             to.setIdClaseProblemaT(tbTipoReclamoProblema.getIdClaseProblemaT());
-            //to.setDescClaseProblemaT(tbTipoReclamoProblema.getIdClaseReclamoT());
             to.setFlagEsReclamo(tbTipoReclamoProblema.getFlagEsReclamo());
             to.setFlagEsProblema(tbTipoReclamoProblema.getFlagEsProblema());
             to.setIdSubtipoFacturacionT(tbTipoReclamoProblema.getIdSubtipoFacturacionT());
@@ -1911,7 +1896,6 @@ public class Utiles_Convert_Entidad_TO {
         try {
             if (lista != null) {
                 for (TbLocalidadParametros tbLocalidadParametros : lista) {
-                    //verlog.debug(tbLocalidadParametros.toString());
                     TO_LocalidadParametros tolp = new TO_LocalidadParametros(tbLocalidadParametros.getIdCorrLocalidadParametro(),
                             tbLocalidadParametros.getHorarioNegociacion01Inicio(), tbLocalidadParametros.getHorarioNegociacion01Fin(),
                             tbLocalidadParametros.getHorarioNegociacion02Inicio(), tbLocalidadParametros.getHorarioNegociacion02Fin(),
@@ -2147,7 +2131,6 @@ public class Utiles_Convert_Entidad_TO {
     }
 
     public static List<TO_Zonal> convierteZonalATO(List<TbZonal> lista) {
-        //verlog.debug("convierteZonalATO: ");
         List<TO_Zonal> to = new ArrayList<TO_Zonal>(1);
         try {
             if (lista != null) {
