@@ -1297,7 +1297,6 @@ public class AdministrarTablasBusiness implements AdministrarTablasBusinessLocal
       
       s = Sesion.getSesionComercial();
       TbConceptos concepto = s.createNativeQuery(sql, TbConceptos.class)
-          .addEntity(TbConceptos.class)
           .setParameter("numServicio", numServicio)
           .uniqueResult();
       

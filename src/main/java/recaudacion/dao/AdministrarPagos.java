@@ -2631,7 +2631,6 @@ public class AdministrarPagos implements AdministrarPagosLocal {
 			WHERE trdr.id_corr_recfac = :numeroRecibo""";
 		
 		Query<TbReclamo> query = s.createNativeQuery(sql, TbReclamo.class)
-			.addEntity(TbReclamo.class)
 			.setParameter("numeroRecibo", numeroRecibo);
 		
 		if (query.list() != null) {
@@ -2651,7 +2650,6 @@ public class AdministrarPagos implements AdministrarPagosLocal {
 			WHERE tcr.id_corr_recfac = :numeroRecibo""";
 		
 		Query<TbConvenio> query = s.createNativeQuery(sql, TbConvenio.class)
-			.addEntity(TbConvenio.class)
 			.setParameter("numeroRecibo", numeroRecibo);
 		
 		if (query.list() != null) {

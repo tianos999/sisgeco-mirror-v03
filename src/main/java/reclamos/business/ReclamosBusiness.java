@@ -3332,7 +3332,6 @@ public class ReclamosBusiness implements ReclamosBusinessLocal {
 					+ " = :numReclamo AND (rf.id_estado_recibo_t IN (:estadoPendiente,:estadoND,:estadoNC) OR (rf.id_corr_recfac = rmr.numero_documento AND rf.fecha_cancelado ISNULL))"
 					+ " AND rf.flag_judicial = FALSE and rf.flag_responsabilidad_pago = FALSE AND rf.flag_saneado = FALSE"
 					+ " order by rf.anio_facturacion desc, rf.mes_facturacion desc;", TbReciboFacturacion.class)
-					.addEntity(TbReciboFacturacion.class)
 					.setParameter("numReclamo", numReclamo)
 					.setParameter("estadoPendiente", (short) Parametro.IdEstadoPagoRF_PENDIENTE.getInt())
 					.setParameter("estadoND", (short) Parametro.IdEstadoPagoRF_EN_NOTA_DEBITO.getInt())
@@ -3375,9 +3374,11 @@ public class ReclamosBusiness implements ReclamosBusinessLocal {
 			tbSolicitudAplicacionMesesRefacturar.setMontoNota(temp.getMontoNota());
 			tbSolicitudAplicacionMesesRefacturar.setIdTipoNotaGeneradaT(temp.getIdTipoNotaGeneradaT().shortValue());
 			TbReciboFacturacion tbReciboFacturacion = tbReciboFacturacionFacadeLocal.find(s, temp.getIdCorrRecFac());
+			
 			if (tbReciboFacturacion == null) {
 				throw new RuntimeException("RECIBO FACTURACION ID " + temp.getIdCorrRecFac() + " NO ENCONTRADO");
 			}
+			
 			tbSolicitudAplicacionMesesRefacturar.setAnioReclamo(tbReciboFacturacion.getAnioFacturacion());
 			tbSolicitudAplicacionMesesRefacturar.setMesReclamo(tbReciboFacturacion.getMesFacturacion());
 			List<DetalleServConc> listaDetalleConceptos = temp.getListaDetalleConceptos();
@@ -3407,40 +3408,43 @@ public class ReclamosBusiness implements ReclamosBusinessLocal {
 		DataQuejaProblemaReclamo dataQuejaProblemaReclamo = new DataQuejaProblemaReclamo();
 		ca_TableBeanBinding_BuscarProblemaReclamo informacionProblemaReclamo = null;
 		TableBeanBinding_BuscarPredioPorNumInscripcion predioPorNumInscripcion;
+		
 		try {
 			s = Sesion.getSesionComercial();
 			informacionProblemaReclamo = s
-					.createNamedQuery("ca_TableBeanBinding_BuscarProblemaReclamo.getdatosProblemaReclamo", ca_TableBeanBinding_BuscarProblemaReclamo.class)
-					.setParameter("tipoReclamoProblema", tipoReclamoProblema)
-					.setParameter("idCorrReclamoProblema", idCorrReclamoProblema)
-					.uniqueResultOptional()
-					.orElse(null);
+				.createNamedQuery("ca_TableBeanBinding_BuscarProblemaReclamo.getdatosProblemaReclamo", ca_TableBeanBinding_BuscarProblemaReclamo.class)
+				.setParameter("tipoReclamoProblema", tipoReclamoProblema)
+				.setParameter("idCorrReclamoProblema", idCorrReclamoProblema)
+				.uniqueResultOptional()
+				.orElse(null);
+			
 			if (informacionProblemaReclamo == null) {
 				throw new ExceptionReclamos((tipoReclamoProblema.equals("R") ? "EL RECLAMO Nro " : "EL PROBLEMA Nro ")
-						+ idCorrReclamoProblema + " NO EXISTE");
+					+ idCorrReclamoProblema + " NO EXISTE");
 			} else if (informacionProblemaReclamo.getFlagFinalizado()) {
 				throw new ExceptionReclamos("EL " + (tipoReclamoProblema.equals("R") ? "RECLAMO Nro " : "PROBLEMA Nro ")
-						+ idCorrReclamoProblema + " YA FINALIZÓ SU PROCESO");
+					+ idCorrReclamoProblema + " YA FINALIZÓ SU PROCESO");
 			} else if (informacionProblemaReclamo.getIdCorrQueja() != null) {
 				throw new ExceptionReclamos("EL " + (tipoReclamoProblema.equals("R") ? "RECLAMO Nro " : "PROBLEMA Nro ")
-						+ idCorrReclamoProblema + " YA HA SIDO ASOCIADO A LA QUEJA Nro "
-						+ informacionProblemaReclamo.getIdCorrQueja());
+					+ idCorrReclamoProblema + " YA HA SIDO ASOCIADO A LA QUEJA Nro "
+					+ informacionProblemaReclamo.getIdCorrQueja());
 			} else if (informacionProblemaReclamo.getIdCorrEnvioResolucionSunass() != null) {
 				throw new ExceptionReclamos("EL " + (tipoReclamoProblema.equals("R") ? "RECLAMO Nro " : "PROBLEMA Nro ")
-						+ idCorrReclamoProblema + " YA HA SIDO ENVIADO A SUNNAS POR "
-						+ informacionProblemaReclamo.getUsuarioRegistroResolucionSunass() + " CON FECHA "
-						+ informacionProblemaReclamo.getFechaRegistroResolucionSunass());
+					+ idCorrReclamoProblema + " YA HA SIDO ENVIADO A SUNNAS POR "
+					+ informacionProblemaReclamo.getUsuarioRegistroResolucionSunass() + " CON FECHA "
+					+ informacionProblemaReclamo.getFechaRegistroResolucionSunass());
 			} else if (informacionProblemaReclamo.getIdCorrQueja() != null
 					&& !informacionProblemaReclamo.getEstadoQueja().equals("5")) {
 				throw new ExceptionReclamos("LA QUEJA Nro " + informacionProblemaReclamo.getIdCorrQueja() + " DEL "
-						+ (tipoReclamoProblema.equals("R") ? " RECLAMO Nro" : " PROBLEMA Nro ") + idCorrReclamoProblema
-						+ " AUN NO HA SIDO ENVIADO A SUNASS");
+					+ (tipoReclamoProblema.equals("R") ? " RECLAMO Nro" : " PROBLEMA Nro ") + idCorrReclamoProblema
+					+ " AUN NO HA SIDO ENVIADO A SUNASS");
 			}
 		} catch (RuntimeException e) {
 			throw e;
 		} finally {
 			Sesion.cerrarSession(s);
 		}
+		
 		return informacionProblemaReclamo;
 	}
 

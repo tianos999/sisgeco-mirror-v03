@@ -3112,7 +3112,6 @@ public class NegociacionBusiness implements NegociacionBusinessLocal {
 			  ) ORDER BY numero_visita_notificacion""";
 			
 			listTbReclamosResolucionesNotificacion = s.createNativeQuery(sql, TbReclamosResolucionesNotificacion.class)
-				.addEntity(TbReclamosResolucionesNotificacion.class)
 				.setParameter("tbReclamosResoluciones", tbReclamosResoluciones.getTbNegociacion().getIdCorrNegociacion())
 				//.setParameter("idCorrNegociacion", tbReclamosResoluciones.getTbNegociacion().getIdCorrNegociacion()) // TODO JAFETH
 				.getResultList();
@@ -3155,7 +3154,6 @@ public class NegociacionBusiness implements NegociacionBusinessLocal {
 					ORDER BY numero_visita""";
 				
 				listaTbNotificacion = s.createNativeQuery(sql, TbNotificacion.class)
-					.addEntity(TbNotificacion.class)
 					.setParameter("idCorrDocumentoNotificar", idCorrDocumentoNotificar)
 					.setParameter("idCorrDocumentoNotificar", idCorrDocumentoNotificar)
 					.setParameter("idTipoDocumentoNotificarT", idTipoDocumentoNotificarT)

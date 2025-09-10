@@ -529,20 +529,20 @@ public class ApelacionBusiness implements ApelacionBusinessLocal {
 
 	@Override
 	public TbRecursoApelacionResolucionSunass buscarResolucionSunassByNumeroAnio(String numero, int anio) {
-
 		Session s = null;
 		TbRecursoApelacionResolucionSunass tbRecursoApelacionResolucionSunass = null;
+		
 		try {
 			s = Sesion.getSesionComercial();
 			tbRecursoApelacionResolucionSunass = s
 					.createNativeQuery("SELECT * FROM tb_recurso_apelacion_resolucion_sunass WHERE rs_numero = '"
 							+ numero.trim() + "' AND rs_anio = '" + anio + "';", TbRecursoApelacionResolucionSunass.class)
-					.addEntity(TbRecursoApelacionResolucionSunass.class)
 					.uniqueResultOptional()
 					.orElse(null);
 		} finally {
 			Sesion.cerrarSession(s);
 		}
+		
 		return tbRecursoApelacionResolucionSunass;
 	}
 
@@ -550,17 +550,18 @@ public class ApelacionBusiness implements ApelacionBusinessLocal {
 	public TbRecursoApelacionResolucionSunass buscarResolucionSunassByApelacion(long idCorrRecursoApelacion) {
 		Session s = null;
 		TbRecursoApelacionResolucionSunass tbRecursoApelacionResolucionSunass = null;
+		
 		try {
 			s = Sesion.getSesionComercial();
 			tbRecursoApelacionResolucionSunass = s.createNativeQuery(
 					"SELECT * FROM tb_recurso_apelacion_resolucion_sunass WHERE id_corr_recurso_apelacion= "
 							+ idCorrRecursoApelacion + ";", TbRecursoApelacionResolucionSunass.class)
-					.addEntity(TbRecursoApelacionResolucionSunass.class)
 					.uniqueResultOptional()
 					.orElse(null);
 		} finally {
 			Sesion.cerrarSession(s);
 		}
+		
 		return tbRecursoApelacionResolucionSunass;
 	}
 
@@ -574,8 +575,7 @@ public class ApelacionBusiness implements ApelacionBusinessLocal {
             String hql = """
                 SELECT rs FROM TbRecursoApelacionResolucionSunass rs
                 JOIN rs.tbRecursoApelacion a
-                WHERE a.tbReclamo.idCorrReclamo = :idCorrReclamo
-            """;
+                WHERE a.tbReclamo.idCorrReclamo = :idCorrReclamo""";
 
             resultado = s.createQuery(hql, TbRecursoApelacionResolucionSunass.class)
                     .setParameter("idCorrReclamo", idCorrReclamo)

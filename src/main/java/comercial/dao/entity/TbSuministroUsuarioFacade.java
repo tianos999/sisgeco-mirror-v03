@@ -48,7 +48,6 @@ public class TbSuministroUsuarioFacade extends AbstractFacade<TbSuministroTitula
       lista = s
           .createNativeQuery(
               "select o.* from tb_suministro_titular as o where o.num_inscripcion = :numInscripcion", TbSuministroTitular.class)
-          .addEntity(TbSuministroTitular.class)
           .setParameter("numInscripcion", numInscripcion)
           .list();
     } catch (Exception e) {

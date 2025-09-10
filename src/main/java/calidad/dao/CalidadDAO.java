@@ -610,13 +610,9 @@ public class CalidadDAO {
     List<TO_ControlCalidadPuntos> listaPuntosTO;
     try {
       s = Sesion.getSesionComercial();
-      //
-//            listaBD = s.createSQLQuery("SELECT * FROM control_calidad.tb_control_calidad_puntos")
-//                    .addEntity(TbControlCalidadPuntos.class)
-//                    // .setResultTransformer(Transformers.aliasToBean(TbControlCalidadPuntos.class))
-//                    .list();
       listaPuntosTO = obtenerListaPuntosControlCalidad();
       JSONArray array = new JSONArray();
+      
       for (TO_ControlCalidadPuntos o : listaPuntosTO) {
         JSONObject jsono = new JSONObject();
         jsono.put("id", o.getIdCodigoPunto());
