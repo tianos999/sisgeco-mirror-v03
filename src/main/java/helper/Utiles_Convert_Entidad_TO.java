@@ -95,6 +95,8 @@ import java.util.Map.Entry;
 import net.sf.json.JSONSerializer;
 import net.sf.json.JsonConfig;
 import net.sf.json.processors.DefaultValueProcessor;
+
+import org.apache.commons.lang3.StringUtils;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import pojo.ConvenioEncargatura;
@@ -121,8 +123,16 @@ import reportes.beans.DatosAdjuntosSolicitud;
 import service.entity.TbService;
 import servicio.ServicioDescObjetoTipo;
 import servicio.ServicioListas;
+import sisgeco.seguridad.entity.TbDetalleUsuarioRol;
+import sisgeco.seguridad.entity.TbRolesPredeterminados;
+import sisgeco.seguridad.entity.TbRolesPredeterminadosRoles;
 import sisgeco.seguridad.entity.TbUsuario;
+import sisgeco.seguridad.enumeracion.TipoUsuario;
+import helper.Fecha;
+import sisgeco.seguridad.pojo.RolPredeterminado_TO;
+import sisgeco.seguridad.pojo.RolPredeterminadosRoles_TO;
 import sisgeco.seguridad.pojo.UsuarioPojo;
+import sisgeco.seguridad.pojo.UsuarioRol;
 import to.TO_AdministrarHistoricoMedidor;
 import to.TO_AdministrarMedidor;
 import to.TO_AdministrarSuministro;
@@ -209,18 +219,33 @@ public class Utiles_Convert_Entidad_TO {
 	private static Logger verlog = LoggerFactory.getLogger(Utiles_Convert_Entidad_TO.class);
 	
 	private static ServicioListas servicioListas;
-	
-	@Autowired
-	private GestionDelegate delegateControlMedidores;
-	@Autowired
 	private static DelegateCatastro delegateCatastro;
-	@Autowired
+	private GestionDelegate delegateControlMedidores;
 	private static ServicioDescObjetoTipo servicioDescObjetoTipo;
-	@Autowired
 	private static AdministrarSuministroDAOLocal administrarSuministroDAOLocal;
 	
 	public Utiles_Convert_Entidad_TO() {
 		
+	}
+	
+	public ServicioListas getServicioListas() {
+	    return servicioListas;
+	}
+	
+	public DelegateCatastro getDelegateCatastro() {
+	    return delegateCatastro;
+	}
+	
+	public GestionDelegate getDelegateControlMedidores() {
+	    return delegateControlMedidores;
+	}
+	
+	public ServicioDescObjetoTipo getServicioDescObjetoTipo() {
+	    return servicioDescObjetoTipo;
+	}
+	
+	public AdministrarSuministroDAOLocal getAdministrarSuministroDAOLocal() {
+	    return administrarSuministroDAOLocal;
 	}
 	
 	@Autowired
@@ -228,44 +253,29 @@ public class Utiles_Convert_Entidad_TO {
 		Utiles_Convert_Entidad_TO.servicioListas = servicioListas;
 	}
 	
-	public ServicioListas getServicioListas() {
-	    return servicioListas;
-	}
-	
-	public GestionDelegate getDelegateControlMedidores() {
-	    return delegateControlMedidores;
-	}
-	
-	public void setDelegateControlMedidores(GestionDelegate delegateControlMedidores) {
-	    this.delegateControlMedidores = delegateControlMedidores;
-	}
-	
-	public DelegateCatastro getDelegateCatastro() {
-	    return delegateCatastro;
-	}
-	
-	public void setDelegateCatastro(DelegateCatastro delegateCatastro) {
+	@Autowired
+	public void setDelegateCatastro(@Lazy DelegateCatastro delegateCatastro) {
 	    Utiles_Convert_Entidad_TO.delegateCatastro = delegateCatastro;
 	}
 	
-	public ServicioDescObjetoTipo getServicioDescObjetoTipo() {
-	    return servicioDescObjetoTipo;
+	@Autowired
+	public void setDelegateControlMedidores(@Lazy GestionDelegate delegateControlMedidores) {
+	    this.delegateControlMedidores = delegateControlMedidores;
 	}
 	
-	public void setServicioDescObjetoTipo(ServicioDescObjetoTipo servicioDescObjetoTipo) {
+	@Autowired
+	public void setServicioDescObjetoTipo(@Lazy ServicioDescObjetoTipo servicioDescObjetoTipo) {
 	    Utiles_Convert_Entidad_TO.servicioDescObjetoTipo = servicioDescObjetoTipo;
 	}
 	
-	public void setAdministrarSuministroDAOLocal(AdministrarSuministroDAOLocal administrarSuministroDAOLocal) {
+	@Autowired
+	public void setAdministrarSuministroDAOLocal(@Lazy AdministrarSuministroDAOLocal administrarSuministroDAOLocal) {
 	    Utiles_Convert_Entidad_TO.administrarSuministroDAOLocal = administrarSuministroDAOLocal;
-	}
-	
-	public AdministrarSuministroDAOLocal getAdministrarSuministroDAOLocal() {
-	    return administrarSuministroDAOLocal;
 	}
 
     public static List<TO_ObjetoTipo> convierteListaPozosATO(List<TbPozo> listaTbPozos) {
         List<TO_ObjetoTipo> lista = null;
+        
         if (listaTbPozos != null) {
             lista = new ArrayList<TO_ObjetoTipo>(listaTbPozos.size());
             for (TbPozo tbPozo : listaTbPozos) {
@@ -273,11 +283,13 @@ public class Utiles_Convert_Entidad_TO {
             }
             OrdenaListas.ordenarTO_ObjetoTipoPorId(lista, true);
         }
+        
         return lista;
     }
 
     public static List<TO_Servicio> convierteListaServicioATO(List<TbServicio> listaTbServicio) {
         List<TO_Servicio> lista = null;
+        
         if (listaTbServicio != null) {
             lista = new ArrayList<TO_Servicio>(listaTbServicio.size());
             for (TbServicio tbServicio : listaTbServicio) {
@@ -289,34 +301,40 @@ public class Utiles_Convert_Entidad_TO {
                 lista.add(toServicio);
             }
         }
+        
         return lista;
     }
 
     public static List<TO_ObjetoTipo> convierteListaPozosATO(ArrayList listaTbPozos) {
         List<TO_ObjetoTipo> lista = new ArrayList<TO_ObjetoTipo>(1);
+        
         if (listaTbPozos != null) {
             for (TbPozo tbPozo : (List<TbPozo>) listaTbPozos) {
                 lista.add(new TO_ObjetoTipo(String.valueOf(tbPozo.getIdCorrPozo()), tbPozo.getDescripcion()));
             }
             OrdenaListas.ordenarTO_ObjetoTipoPorId(lista, true);
         }
+        
         return lista;
     }
 
     public static List<TO_ObjetoTipo> convierteListaPozosTOATO(ArrayList listaTOPozos) {
         List<TO_ObjetoTipo> lista = new ArrayList<TO_ObjetoTipo>(1);
+        
         if (listaTOPozos != null) {
             for (TO_Pozo toPozo : (List<TO_Pozo>) listaTOPozos) {
                 lista.add(new TO_ObjetoTipo(String.valueOf(toPozo.getIdCorrPozo()), toPozo.getDescripcion()));
             }
             OrdenaListas.ordenarTO_ObjetoTipoPorId(lista, true);
         }
+        
         return lista;
     }
 
     public static List<TO_ObjetoTipo> convierteListaRutaLecturaATO(List<TbRutaLectura> listaRutas) {
         List<TO_ObjetoTipo> listaLecturas = new ArrayList<TO_ObjetoTipo>(1);
         OrdenaListas.ordenarTbRutaLectura(listaRutas, true);
+        
         for (TbRutaLectura tbRutaLectura : listaRutas) {
             if (!tbRutaLectura.getFlagHabilitado()) {
                 continue;
@@ -324,12 +342,14 @@ public class Utiles_Convert_Entidad_TO {
             TO_ObjetoTipo rl = new TO_ObjetoTipo("" + tbRutaLectura.getIdRutaLectura(), tbRutaLectura.getDescripcion(), "" + tbRutaLectura.getNumCorrRutaLectura());
             listaLecturas.add(rl);
         }
+        
         return listaLecturas;
     }
 
     public static List<TO_ObjetoTipo> convierteListaRutaRepartoATO(List<TbRutaReparto> listaRutas) {
         List<TO_ObjetoTipo> listaLecturas = new ArrayList<TO_ObjetoTipo>(1);
         OrdenaListas.ordenarTbRutaReparto(listaRutas, true);
+        
         for (TbRutaReparto tbRutaReparto : listaRutas) {
             if (!tbRutaReparto.getFlagHabilitado()) {
                 continue;
@@ -337,11 +357,13 @@ public class Utiles_Convert_Entidad_TO {
             TO_ObjetoTipo rl = new TO_ObjetoTipo("" + tbRutaReparto.getNumRutaReparto(), tbRutaReparto.getDescripcionRuta(), "" + tbRutaReparto.getIdCorrRutaReparto());
             listaLecturas.add(rl);
         }
+        
         return listaLecturas;
     }
 
     public static Recaudador convierteRecaudadorATO(TbRecaudador tbRecaudador) {
         Recaudador recaudador = null;
+        
         if (tbRecaudador != null) {
             TbCars tbCars = tbRecaudador.getTbCars();
             recaudador = new Recaudador();
@@ -358,23 +380,28 @@ public class Utiles_Convert_Entidad_TO {
             OficinaRecaudacion or = convierteOficinaRecaudacionATO(tbOficinaRecaudacion);
             recaudador.setOficinaRecaudacion(or);
         }
+        
         return recaudador;
     }
 
     public static List<TO_Cars> convierteListaTbCarsATO(List<TbCars> listaCars) {
         List<TO_Cars> listaTO = new ArrayList<TO_Cars>();
+        
         for (TbCars cars : listaCars) {
             listaTO.add(new TO_Cars(cars.getIdCorrCars(), cars.getNombre(),
-                    cars.getFlagHabilitado() ? "SI" : "NO",
-                    cars.getTbOficinaRecaudacion().getDescripcion()));
+                cars.getFlagHabilitado() ? "SI" : "NO",
+                cars.getTbOficinaRecaudacion().getDescripcion())
+    		);
         }
+        
         return listaTO;
     }
 
     public static TO_Cars convierteTbCarsATO(TbCars tbCars) {
         return new TO_Cars(tbCars.getIdCorrCars(), tbCars.getNombre(),
-                tbCars.getFlagHabilitado(),
-                tbCars.getTbOficinaRecaudacion().getIdCorrOficinaRecaudacion());
+            tbCars.getFlagHabilitado(),
+            tbCars.getTbOficinaRecaudacion().getIdCorrOficinaRecaudacion()
+        );
     }
 
     public static List<TO_ObjetoTipo> convierteRecaudadorATO(List<Recaudador> listaRecaudadores) {
@@ -455,14 +482,15 @@ public class Utiles_Convert_Entidad_TO {
     }
 
     public static String convierteMedidorToAdministrarMedidorTO(
-            TbSuministro suministro,
-            TbMedidor medidor,
-            List<TableBeanBinding_MovimientoMedidor> listMovimientos,
-            List<TableBeanBinding_PruebaCMedidor> listaPruebas,
-            List<TableBeanBinding_PlanMantenimientoMedidor> listaMantenimiento,
-            List<TableBeanBinding_Precinto> listaPrecintos,
-            List<TbProvincia> listaProvincias,
-            List<TbDistrito> listaDistritos, boolean esMedidorRobado) {
+        TbSuministro suministro,
+        TbMedidor medidor,
+        List<TableBeanBinding_MovimientoMedidor> listMovimientos,
+        List<TableBeanBinding_PruebaCMedidor> listaPruebas,
+        List<TableBeanBinding_PlanMantenimientoMedidor> listaMantenimiento,
+        List<TableBeanBinding_Precinto> listaPrecintos,
+        List<TbProvincia> listaProvincias,
+        List<TbDistrito> listaDistritos, boolean esMedidorRobado) {
+    	
         TO_AdministrarMedidor medidorTO = new TO_AdministrarMedidor();
         medidorTO.setIdDiametroT(medidor.getIdDiametroT());
         medidorTO.setIdLugarFabricacionT(medidor.getIdLugarFabricacionT());
@@ -496,10 +524,12 @@ public class Utiles_Convert_Entidad_TO {
         medidorTO.setIdTipoVerificacionMedidor(medidor.getIdTipoVerificacion());
         medidorTO.setIdTipoSolicitanteVerificacionMedidor(medidor.getIdTipoSolicitanteVerificacion());
         medidorTO.setNroCertificadoVerificacion(medidor.getNroCertificadoVerificacion());
-        if(medidor.getFechaVerificacion() != null) {
+        
+        if (medidor.getFechaVerificacion() != null) {
             Fecha fechaVerificacion = new Fecha(medidor.getFechaVerificacion());
             medidorTO.setFechaVerificacion(fechaVerificacion.getFecha());
         }
+        
         medidorTO.setErrorRelativoQPermanente(medidor.getErrorRelativoQPermanente());
         medidorTO.setErrorRelativoQTransicion(medidor.getErrorRelativoQTransicion());
         medidorTO.setErrorRelativoQMinimo(medidor.getErrorRelativoQMinimo());
@@ -578,6 +608,7 @@ public class Utiles_Convert_Entidad_TO {
             medidorTO.setProvincia("");
             medidorTO.setDistrito("");
         }
+        
         medidorTO.setEsMedidorRobado(esMedidorRobado);
         
         return JSONSerializer.toJSON(medidorTO).toString();
@@ -599,11 +630,12 @@ public class Utiles_Convert_Entidad_TO {
         thm.setNombre(cliente.getTbClientePK().getIdCliente() + " - " + tb.getNombreTitularSuministro());
         thm.setDireccion(HelperCadenas.convierteComillasQuotHtml(tb.getDireccionPredio()));
         thm.setCodCatastral(tb.getTbPredio().getTbManzana().getTbManzanaPK().getIdProvincia()
-                + "." + tb.getTbPredio().getTbManzana().getTbManzanaPK().getIdDistrito()
-                + "." + tb.getTbPredio().getTbManzana().getTbManzanaPK().getIdSectorComercial()
-                + "." + tb.getTbPredio().getTbManzana().getTbManzanaPK().getIdManzana()
-                + "." + tb.getTbPredio().getLote()
-                + "." + tb.getTbPredio().getSublote());
+            + "." + tb.getTbPredio().getTbManzana().getTbManzanaPK().getIdDistrito()
+            + "." + tb.getTbPredio().getTbManzana().getTbManzanaPK().getIdSectorComercial()
+            + "." + tb.getTbPredio().getTbManzana().getTbManzanaPK().getIdManzana()
+            + "." + tb.getTbPredio().getLote()
+            + "." + tb.getTbPredio().getSublote()
+        );
         thm.setListaHistorico(listaHistorico);
         thm.setSumiActivo(tb.getHabilitado());
         return thm;
@@ -633,6 +665,7 @@ public class Utiles_Convert_Entidad_TO {
             tahm.setPuntero(tdcm.getFlagPunteroGirando() ? "true" : "false");
             tahm.setPrecinto(tdcm.getFlagPrecintoSeguridad() ? "true" : "false");
             tahm.setVisor(tdcm.getFlagVisorImposibilidadLectura() ? "true" : "false");
+            
             for (int i = 0; i < capacidad.size(); i++) {
                 if ((capacidad.get(i).getTbObjetoTipoPK().getIdObjetoTipo().equals(tbm.getIdCapacidadMedidorT()))) {
                     tahm.setCapacidad(HelperCadenas.convierteComillasQuotHtml(capacidad.get(i).getDescripcion()));
@@ -648,6 +681,7 @@ public class Utiles_Convert_Entidad_TO {
                     tahm.setCondicion("" + condicion.get(i).getDescripcion());
                 }
             }
+            
             tahm.setFechaRegistro(new helper.Fecha(tdcm.getFechaInstalacion()).getFecha());
         } catch (Exception e) {
         }
@@ -656,7 +690,7 @@ public class Utiles_Convert_Entidad_TO {
 
     public static List<DatosAdjuntosSolicitud> convierteListTbSolicitudDocumentosAdjuntos(Collection<TbSolicitudDocumentosAdjuntos> lista) {
         List<DatosAdjuntosSolicitud> listaDA = null;
-        if (lista != null) {
+        if (lista != null && !lista.isEmpty()) {
             listaDA = new ArrayList<DatosAdjuntosSolicitud>(lista.size());
             TbSolicitudServicio tss = null;
             for (TbSolicitudDocumentosAdjuntos tda : lista) {
@@ -719,14 +753,6 @@ public class Utiles_Convert_Entidad_TO {
             tol.add(new TO_Provincia(tbProvincia.getIdProvincia(), tbProvincia.getDescripcionProvincia()));
         }
         return tol;
-    }
-
-    public static List<TO_ObjetoTipo> convierteObjetoTipoATO(ArrayList lista) {
-        return convierteObjetoTipo(lista);
-    }
-
-    public static List<TO_ObjetoTipo> convierteObjetoTipoATO(List<TbObjetoTipo> lista) {
-        return convierteObjetoTipo(lista);
     }
 
     public static List<TO_ObjetoTipo> convierteCiiuToObjetoTipoATO(List<TbCiiu> lista) {
@@ -793,14 +819,6 @@ public class Utiles_Convert_Entidad_TO {
         return oficinaRecaudacion;
     }
 
-    public static List<TO_ObjetoTipo> convierteListTbOficinaRecaudacionAListObjetoTipo(List<TbOficinaRecaudacion> lista) {
-        return convierteListTbOficinaRecaudacion(lista);
-    }
-
-    public static List<TO_ObjetoTipo> convierteListTbOficinaRecaudacionAListObjetoTipo(ArrayList lista) {
-        return convierteListTbOficinaRecaudacion(lista);
-    }
-
     public static List<TO_ObjetoTipo> convierteListTbOficinaRecaudacion(List<TbOficinaRecaudacion> lista) {
         List<TO_ObjetoTipo> tol = new ArrayList(1);
         for (TbOficinaRecaudacion tbOficinaRecaudacion : lista) {
@@ -830,23 +848,6 @@ public class Utiles_Convert_Entidad_TO {
     public static TO_ObjetoTipo convierteCategoriaATO(TbCategoria tbCategoria) {
         TO_ObjetoTipo tot = new TO_ObjetoTipo(tbCategoria.getIdCorrCategoria().toString(), tbCategoria.getDescripcionCategoria(), tbCategoria.getAbreviatura());
         return tot;
-    }
-
-    // Para listas vacias debe haber metodo con parametro ArrayList. En ServicioListas todas son ArrayList
-    public static List<TO_ObjetoTipo> convierteTbNotificadorATO(ArrayList lista) {
-        return convierteTbNotificadorAListaObjetoTipo(lista);
-    }
-
-    public static List<TO_ObjetoTipo> convierteTbNotificadorATO(List<TbNotificador> lista) {
-        return convierteTbNotificadorAListaObjetoTipo(lista);
-    }
-
-    public static List<TO_ObjetoTipo> convierteTbEncuestadorATO(List<TbEncuestador> lista) {
-        return convierteTbEncuestadorAListaObjetoTipo(lista);
-    }
-
-    public static List<TO_ObjetoTipo> convierteTbSupervisorEncuestaATO(List<TbSupervisorEncuesta> lista) {
-        return convierteTbSupervisorEncuestaAListaObjetoTipo(lista);
     }
 
     public static List<TO_ObjetoTipo> convierteTbNotificadorAListaObjetoTipo(List<TbNotificador> lista) {
@@ -936,6 +937,7 @@ public class Utiles_Convert_Entidad_TO {
         suministroTO.setIdPredio(suministro.getTbPredio().getNumPredio());
         suministroTO.setNumContrato(suministro.getTbContratoSuministro() != null ? suministro.getTbContratoSuministro().getIdCorrNumContrato() : null);
         suministroTO.setCodCatastral(suministro.getIdProvincia() + "-" + suministro.getIdDistrito() + "-" + suministro.getIdSector() + "-" + suministro.getIdManzana() + "-" + suministro.getLote() + "-" + suministro.getSublote());
+        
         //Convertir UnidadesUso en TO----------------------
         List<TO_TableBeanBinding_UnidadUso> totemp = new ArrayList(1);
         for (TbUnidadUso tempUni : listUnidadUso) {
@@ -999,7 +1001,7 @@ public class Utiles_Convert_Entidad_TO {
             toDireccion.setLote(tbDireccion.getLote());
             toDireccion.setPiso(tbDireccion.getPiso());
         }
-        // suministro.get.
+        
         List<TO_Predio> lisPredio = new ArrayList(1);
         TO_Predio toPredio = new TO_Predio(predio.getNumPredio(), predio.getTbManzana() != null ? predio.getTbManzana().getTbSectorComercial().getTbSectorComercialPK().getIdSectorComercial() : null, predio.getTbManzana() != null ? predio.getTbManzana().getTbManzanaPK().getIdManzana() : null, predio.getLote(), predio.getSublote(), predio.getTbManzana() != null ? predio.getTbManzana().getTbManzanaPK().getIdProvincia() : null, predio.getTbManzana() != null ? predio.getTbManzana().getTbManzanaPK().getIdDistrito() : null, predio.getDireccionPredioConjunta(), predio.getIdEstadoPredioT(), predio.getTbPredioDireccion() != null ? predio.getTbPredioDireccion().getTbVia().getNumVia() : -1, predio.getTbPredioDireccion() != null ? predio.getTbPredioDireccion().getTbZona().getNumZona() : -1);
         toPredio.setTo_PredioDireccion(toDireccion);
@@ -1019,11 +1021,12 @@ public class Utiles_Convert_Entidad_TO {
         thm.setNombClientUlt(tb.getNombreTitularSuministro());
         thm.setDireClientUlt(HelperCadenas.convierteComillasQuotHtml(tb.getDireccionTitularSuministro()));
         thm.setCodCatastral(tb.getTbPredio().getTbManzana().getTbManzanaPK().getIdProvincia()
-                + "-" + tb.getTbPredio().getTbManzana().getTbManzanaPK().getIdDistrito()
-                + "-" + tb.getTbPredio().getTbManzana().getTbManzanaPK().getIdSectorComercial()
-                + "-" + tb.getTbPredio().getTbManzana().getTbManzanaPK().getIdManzana()
-                + "-" + tb.getTbPredio().getLote()
-                + "-" + tb.getTbPredio().getSublote());
+            + "-" + tb.getTbPredio().getTbManzana().getTbManzanaPK().getIdDistrito()
+            + "-" + tb.getTbPredio().getTbManzana().getTbManzanaPK().getIdSectorComercial()
+            + "-" + tb.getTbPredio().getTbManzana().getTbManzanaPK().getIdManzana()
+            + "-" + tb.getTbPredio().getLote()
+            + "-" + tb.getTbPredio().getSublote()
+        );
         thm.setProvincia(tb.getIdProvincia());
         thm.setDistrito(tb.getIdDistrito());
         thm.setListaUnidadUsos(listaUnidadUso);
@@ -1034,11 +1037,13 @@ public class Utiles_Convert_Entidad_TO {
     public static String conviertePredioATO(TbPredio predio) {
         String respuesta = "";
         TO_Predio tol = null;
+        
         try {
             TO_PredioComplementario to_PredioComplementario;
             TO_PredioDireccion to_Direccion;
             int numZona = -1;
             int numVia = -1;
+            
             if (predio.getTbPredioDireccion() != null) {
                 if (predio.getTbPredioDireccion().getTbVia() != null) {
                     numVia = predio.getTbPredioDireccion().getTbVia().getNumVia();
@@ -1047,32 +1052,86 @@ public class Utiles_Convert_Entidad_TO {
                     numZona = predio.getTbPredioDireccion().getTbZona().getNumZona();
                 }
             }
-            tol = new TO_Predio(predio.getNumPredio(), predio.getTbManzana() != null ? predio.getTbManzana().getTbSectorComercial().getTbSectorComercialPK().getIdSectorComercial() : null, predio.getTbManzana() != null ? predio.getTbManzana().getTbManzanaPK().getIdManzana() : null, predio.getLote(), predio.getSublote(), predio.getTbManzana() != null ? predio.getTbManzana().getTbManzanaPK().getIdProvincia() : null, predio.getTbManzana() != null ? predio.getTbManzana().getTbManzanaPK().getIdDistrito() : null, HelperCadenas.convierteComillasQuotHtml(predio.getDireccionPredioConjunta()), predio.getIdEstadoPredioT(), numVia, numZona);
+            
+            Integer sectorComercial = predio.getTbManzana() != null ? predio.getTbManzana().getTbSectorComercial().getTbSectorComercialPK().getIdSectorComercial() : null;
+            Integer idManzana = predio.getTbManzana() != null ? predio.getTbManzana().getTbManzanaPK().getIdManzana() : null;
+            Integer idProvi = predio.getTbManzana() != null ? predio.getTbManzana().getTbManzanaPK().getIdProvincia() : null;
+            Integer idDistri = predio.getTbManzana() != null ? predio.getTbManzana().getTbManzanaPK().getIdDistrito() : null;
+            Long idCorrProyectoCoagua = predio.getTbProyectoConexionesAgua() != null ? predio.getTbProyectoConexionesAgua().getIdCorrProyectoConexiones() : null;
+            Long idCorrProyectoCodesa = predio.getTbProyectoConexionesDesague() != null ? predio.getTbProyectoConexionesDesague().getIdCorrProyectoConexiones() : null;
+            String numFactibilidad = predio.getTbFactibilidad() != null ? predio.getTbFactibilidad().getNumFactibilidad().toString() : "";
+    		
+            tol = new TO_Predio(
+        		predio.getNumPredio(), sectorComercial, idManzana, 
+				predio.getLote(), predio.getSublote(), idProvi, idDistri, 
+				HelperCadenas.convierteComillasQuotHtml(predio.getDireccionPredioConjunta()), 
+				predio.getIdEstadoPredioT(), numVia, numZona
+			);
+            
             tol.setIdTipoConstruccion(predio.getIdTipoConstruccionT());
             tol.setFlagConexionAgua(predio.getFlagConexionAgua());
             tol.setFlagConexionDesague(predio.getFlagConexionDesague());
             tol.setIdOrigenCoaguaFisicaT(predio.getIdOrigenCoaguaFisicaT());
             tol.setIdOrigenCodesaFisicaT(predio.getIdOrigenCodesaFisicaT());
-            tol.setIdCorrProyectoCoagua(predio.getTbProyectoConexionesAgua() != null ? predio.getTbProyectoConexionesAgua().getIdCorrProyectoConexiones() : null);
-            tol.setIdCorrProyectoCodesa(predio.getTbProyectoConexionesDesague() != null ? predio.getTbProyectoConexionesDesague().getIdCorrProyectoConexiones() : null);
+            tol.setIdCorrProyectoCoagua(idCorrProyectoCoagua);
+            tol.setIdCorrProyectoCodesa(idCorrProyectoCodesa);
             tol.setNumSuministroElectrico(predio.getNumSuministroElectrico());
-            tol.setNumFactibilidad(predio.getTbFactibilidad() != null ? predio.getTbFactibilidad().getNumFactibilidad().toString() : "");
+            tol.setNumFactibilidad(numFactibilidad);
+            
+            tol.setSuministro("SUMINISTRO NO ASIGNADO");
             String sumin = delegateCatastro.buscarSuministro_Predio_AP_Cat(predio.getNumPredio());
-            if (sumin.length() > 0) {
+            
+            if (StringUtils.isNotBlank(sumin)) {
                 tol.setSuministro(sumin);
-            } else {
-                tol.setSuministro("SUMINISTRO NO ASIGNADO");
             }
 
             if (predio.getTbPredioDireccion() != null) {
                 TbPredioDireccion tbDireccion = predio.getTbPredioDireccion();
-                to_Direccion = new TO_PredioDireccion(tbDireccion.getNumPredio(), tbDireccion.getIdProvincia(), tbDireccion.getIdDistrito(), tbDireccion.getTbZona() != null ? tbDireccion.getTbZona().getNumZona() : -1, tbDireccion.getTbVia() != null ? tbDireccion.getTbVia().getNumVia() : -1, tbDireccion.getTbZona() != null ? tbDireccion.getTbZona().getIdZona() : -1, tbDireccion.getTbVia() != null ? tbDireccion.getTbVia().getIdVia() : -1, tbDireccion.getNumero(), tbDireccion.getLote(), tbDireccion.getPiso(), HelperCadenas.convierteComillasQuotHtml(tbDireccion.getManzana()), HelperCadenas.convierteComillasQuotHtml(tbDireccion.getReferencia() != null ? tbDireccion.getReferencia() : ""));
+                
+                String entrada = tbDireccion.getReferencia() != null ? tbDireccion.getReferencia() : "";
+                Integer numZonaX = tbDireccion.getTbZona() != null ? tbDireccion.getTbZona().getNumZona() : -1;
+                Integer numViaX = tbDireccion.getTbVia() != null ? tbDireccion.getTbVia().getNumVia() : -1;
+                Integer idZonaX = tbDireccion.getTbZona() != null ? tbDireccion.getTbZona().getIdZona() : -1; 
+                Integer idViaX = tbDireccion.getTbVia() != null ? tbDireccion.getTbVia().getIdVia() : -1;
+                
+                to_Direccion = new TO_PredioDireccion(
+            		tbDireccion.getNumPredio(), 
+            		tbDireccion.getIdProvincia(), 
+            		tbDireccion.getIdDistrito(), 
+            		numZonaX, 
+            		numViaX, 
+            		idZonaX, 
+            		idViaX, 
+					tbDireccion.getNumero(), 
+					tbDireccion.getLote(), 
+					tbDireccion.getPiso(), 
+					HelperCadenas.convierteComillasQuotHtml(tbDireccion.getManzana()), 
+					HelperCadenas.convierteComillasQuotHtml(entrada)
+				);
                 to_Direccion.setNumDepartamento(tbDireccion.getNroDepartamento() != null ? tbDireccion.getNroDepartamento() : "");
                 tol.setTo_PredioDireccion(to_Direccion);
             }
+            
             if (predio.getTbPredioComplementario() != null) {
                 TbPredioComplementario tbPredioComplementario = predio.getTbPredioComplementario();
-                to_PredioComplementario = new TO_PredioComplementario(tbPredioComplementario.getNumPredio(), tbPredioComplementario.getTbPredio().getTbPredioDireccion().getIdProvincia(), tbPredioComplementario.getTbPredio().getTbPredioDireccion().getIdDistrito(), tbPredioComplementario.getIdTipoPropiedadT(), tbPredioComplementario.getIdTipoMaterialConstruccionT(), tbPredioComplementario.getIdTipoPiscinaT(), tbPredioComplementario.getIdTipoReservorioT(), tbPredioComplementario.getFrentera(), tbPredioComplementario.getAreaLote(), tbPredioComplementario.getAreaConstruida(), tbPredioComplementario.getIdTipoMaterialConstruccionT(), tbPredioComplementario.getIdTipoColectorDesT(), tbPredioComplementario.getNumPisos(), tbPredioComplementario.getPoseeJardin(), tbPredioComplementario.getFlagHabitado());
+                
+                to_PredioComplementario = new TO_PredioComplementario(
+            		tbPredioComplementario.getNumPredio(),
+            		tbPredioComplementario.getTbPredio().getTbPredioDireccion().getIdProvincia(),
+            		tbPredioComplementario.getTbPredio().getTbPredioDireccion().getIdDistrito(),
+            		tbPredioComplementario.getIdTipoPropiedadT(), 
+            		tbPredioComplementario.getIdTipoMaterialConstruccionT(), 
+            		tbPredioComplementario.getIdTipoPiscinaT(), 
+            		tbPredioComplementario.getIdTipoReservorioT(), 
+            		tbPredioComplementario.getFrentera(), 
+            		tbPredioComplementario.getAreaLote(), 
+            		tbPredioComplementario.getAreaConstruida(), 
+            		tbPredioComplementario.getIdTipoMaterialConstruccionT(), 
+            		tbPredioComplementario.getIdTipoColectorDesT(), 
+            		tbPredioComplementario.getNumPisos(), 
+            		tbPredioComplementario.getPoseeJardin(), 
+            		tbPredioComplementario.getFlagHabitado()
+        		);
                 to_PredioComplementario.setNumHabitantes(tbPredioComplementario.getNumHabitantes());
                 to_PredioComplementario.setIdTipoHuertoJardinT(tbPredioComplementario.getIdTipoHuertoJardinT());
                 to_PredioComplementario.setIdSituacionPredioT(tbPredioComplementario.getIdSituacionPredioT());
@@ -1089,15 +1148,15 @@ public class Utiles_Convert_Entidad_TO {
         } catch (Exception e) {
             verlog.warn(e.getMessage(), e);
         } finally {
-            //System.out.println("XXX XXX " + JSONSerializer.toJSON(tol).toString());
             JsonConfig x = new JsonConfig();
+            
             x.registerDefaultValueProcessor(Integer.class, new DefaultValueProcessor() {
-
                 @Override
                 public Object getDefaultValue(Class type) {
                     return "";
                 }
             });
+            
             respuesta = JSONSerializer.toJSON(tol, x).toString();
             return respuesta;
         }
@@ -1108,11 +1167,13 @@ public class Utiles_Convert_Entidad_TO {
         thm.setNombClientUlt(tbSuministro.getNombreTitularSuministro());
 
         thm.setCodCatastral(tbSuministro.getIdProvincia()
-                + "." + tbSuministro.getIdDistrito()
-                + "." + tbSuministro.getIdSector()
-                + "." + tbSuministro.getIdManzana()
-                + "." + tbSuministro.getLote()
-                + "." + tbSuministro.getSublote());
+            + "." + tbSuministro.getIdDistrito()
+            + "." + tbSuministro.getIdSector()
+            + "." + tbSuministro.getIdManzana()
+            + "." + tbSuministro.getLote()
+            + "." + tbSuministro.getSublote()
+        );
+        
         thm.setProvincia(tbSuministro.getIdProvincia());
         thm.setDistrito(tbSuministro.getIdDistrito());
         thm.setNumInscripcion(tbSuministro.getNumInscripcion());
@@ -1189,11 +1250,13 @@ public class Utiles_Convert_Entidad_TO {
         thm.setDireClientUlt(HelperCadenas.convierteComillasQuotHtml(tbSuministro.getDireccionTitularSuministro()));
         thm.setDirPredio(HelperCadenas.convierteComillasQuotHtml(tbSuministro.getDireccionPredio()));
         thm.setCodCatastral(tbSuministro.getTbPredio().getTbManzana().getTbManzanaPK().getIdProvincia()
-                + "-" + tbSuministro.getTbPredio().getTbManzana().getTbManzanaPK().getIdDistrito()
-                + "-" + tbSuministro.getTbPredio().getTbManzana().getTbManzanaPK().getIdSectorComercial()
-                + "-" + tbSuministro.getTbPredio().getTbManzana().getTbManzanaPK().getIdManzana()
-                + "-" + tbSuministro.getTbPredio().getLote()
-                + "-" + tbSuministro.getTbPredio().getSublote());
+            + "-" + tbSuministro.getTbPredio().getTbManzana().getTbManzanaPK().getIdDistrito()
+            + "-" + tbSuministro.getTbPredio().getTbManzana().getTbManzanaPK().getIdSectorComercial()
+            + "-" + tbSuministro.getTbPredio().getTbManzana().getTbManzanaPK().getIdManzana()
+            + "-" + tbSuministro.getTbPredio().getLote()
+            + "-" + tbSuministro.getTbPredio().getSublote()
+        );
+        
         thm.setProvincia(tbSuministro.getIdProvincia());
         thm.setDistrito(tbSuministro.getIdDistrito());
         thm.setNumInscripcion(tbSuministro.getNumInscripcion());
@@ -1429,6 +1492,7 @@ public class Utiles_Convert_Entidad_TO {
 
     public static TO_SectorDesague convierteTbSectorDesagueATO_SectorDesague(TbSectorDesague tbSectorDesague) throws RuntimeException {
         TO_SectorDesague temp = null;
+        
         try {
             temp = new TO_SectorDesague();
             temp.setNumSectorDesague(tbSectorDesague.getTbSectorDesaguePK().getNumSectorDesague());
@@ -1459,11 +1523,13 @@ public class Utiles_Convert_Entidad_TO {
         for (TbTipoPagoRecibo tbTipoPagoRecibo : (List<TbTipoPagoRecibo>) lista) {
             tol.add(new TO_TipoPagoRecibo(tbTipoPagoRecibo.getIdCorrTipoPagoRecibo(), tbTipoPagoRecibo.getDescripcion()));
         }
+        
         return tol;
     }
 
     public static List<TO_Banco> convierteBancoATO(List<TbBanco> lista) {
         List<TO_Banco> tol = new ArrayList<TO_Banco>(1);
+        
         try {
             if (lista != null && !lista.isEmpty()) {
                 for (TbBanco tbBanco : lista) {
@@ -1474,11 +1540,13 @@ public class Utiles_Convert_Entidad_TO {
         } catch (Exception e) {
             verlog.warn("=Exception convierteBancoATO==========", e);
         }
+        
         return tol;
     }
 
     public static List<TO_BancoEmpresa> convierteBancoEmpresaATO(List<TbBancoEmpresa> lista) {
         List<TO_BancoEmpresa> tol = new ArrayList<TO_BancoEmpresa>(1);
+        
         try {
             if (lista != null && !lista.isEmpty()) {
                 for (TbBancoEmpresa tbBancoEmpresa : lista) {
@@ -1493,6 +1561,7 @@ public class Utiles_Convert_Entidad_TO {
         } catch (Exception e) {
             verlog.warn("=Exception convierteBancoATO==========", e);
         }
+        
         return tol;
     }
 
@@ -1500,6 +1569,7 @@ public class Utiles_Convert_Entidad_TO {
         BigDecimal montoPendienteActual = BigDecimal.ZERO;
         short idEstadoReciboT = tbReciboFacturacion.getIdEstadoReciboT();
         Parametro estadoRecibo = Parametro.getEstadoPagoRF(idEstadoReciboT);
+        
         switch (estadoRecibo) {
             case IdEstadoPagoRF_PENDIENTE:
             case IdEstadoPagoRF_PAGO_CREDITO:
@@ -1536,6 +1606,7 @@ public class Utiles_Convert_Entidad_TO {
         BigDecimal montoPendienteActual = BigDecimal.ZERO;
         short idEstadoReciboT = (short) tbReciboColateral.getIdEstadoReciboT();
         Parametro estadoRecibo = Parametro.getEstadoPagoRC(idEstadoReciboT);
+        
         switch (estadoRecibo) {
             case IdEstadoPagoRC_PENDIENTE:
             case IdEstadoPagoRC_PENDIENTE_CONVENIO:
@@ -1609,6 +1680,7 @@ public class Utiles_Convert_Entidad_TO {
         BigDecimal montoPendienteActual = BigDecimal.ZERO;
         short idEstadoReciboT = tbNota.getIdEstadoNotaT();
         Parametro estadoRecibo = Parametro.getEstadoPagoN(idEstadoReciboT);
+        
         switch (estadoRecibo) {
             case IdEstadoPagoN_PENDIENTE:
                 montoPendienteActual = isRefinanciamientoFraccionamiento ? getTotalPendienteNotaSinCuotaConvenio(tbNota.getTbNotaDetalleCargosCollection()) : getTotalPendienteNotaSinCuotaConvenioFraccionamiento(tbNota.getTbNotaDetalleCargosCollection());
@@ -1744,6 +1816,7 @@ public class Utiles_Convert_Entidad_TO {
         rf.setDescEstadoReciboT(estadoPagoRF.getDescripcion());
         rf.setIdCorrRecFac(tbNotaCobranza.getIdCorrNcob());
         rf.setCodigoRecibo(Funciones.generarCodigoRecibo(tbNotaCobranza.getNcobSerie(), tbNotaCobranza.getNcobCodigo(), tbNotaCobranza.getNcobVerificacion()));
+        
         if (tipoOrigenNotaCobranza != null) {
             switch (tipoOrigenNotaCobranza) {
                 case IdTipoOrigenNotaCobranza_REGULARIZACION_POR_SALDO_PENDIENTE:
@@ -1783,6 +1856,7 @@ public class Utiles_Convert_Entidad_TO {
         
         TbReciboFacturacion tbReciboFacturacion = tbNota.getTbReciboFacturacion();
         TbReciboColateral recCol = tbNota.getTbReciboColateral();
+        
         if (tbReciboFacturacion != null) {
             anio = tbReciboFacturacion.getAnioFacturacion();
             mes = tbReciboFacturacion.getMesFacturacion();
@@ -1795,6 +1869,7 @@ public class Utiles_Convert_Entidad_TO {
         } else {
             return null;
         }
+        
         rf = new TO_ReciboFacturacion();
         rf.setAnioFacturacion(anio);
         rf.setMesFacturacion(mes);
@@ -1807,6 +1882,7 @@ public class Utiles_Convert_Entidad_TO {
         rf.setDescEstadoReciboT(estadoPagoN.getDescripcion());
         rf.setIdCorrRecFac(tbNota.getIdCorrTbNota());
         rf.setCodigoRecibo(Funciones.generarCodigoRecibo(tbNota.getNotaSerie(), tbNota.getNotaCodigo(), tbNota.getNotaVerificacion()));
+        
         if (Parametro.IdTipoNotaT_CREDITO.compare(String.valueOf(tbNota.getIdTipoNota()))) {
             rf.setMontoPendiente(montoPendienteActual.negate());
             rf.setMontoTotal(montoPendienteActual.negate());
@@ -1816,21 +1892,15 @@ public class Utiles_Convert_Entidad_TO {
             rf.setMontoTotal(montoPendienteActual);
             rf.setDescTipoDocumentoSustentoT(Parametro.IdTipoDocumentoSustento_ND.getAbreviatura());
         }
+        
         rf.setFechaEmision(new Fecha(tbNota.getFechaEmision()).getFecha());
         rf.setFechaVencimiento(new Fecha(tbNota.getFechaVencimiento()).getFecha());
         rf.setNumSerieNota(tbNota.getNotaSerie());
         rf.setNumCodigoNota(tbNota.getNotaCodigo());
         rf.setNumVerificacionNota(tbNota.getNotaVerificacion());
         rf.setReciboPreferencia(Parametro.IdTipoDocumentoPago_NOTA.getInt());
+        
         return rf;
-    }
-
-    public static List<TO_TipoReclamoProblema> convierteTipoReclamoProblemaATO(ArrayList lista) {
-        return convierteTipoReclamoProblema(lista);
-    }
-
-    public static List<TO_TipoReclamoProblema> convierteTipoReclamoProblemaATO(List<TbTipoReclamoProblema> lista) {
-        return convierteTipoReclamoProblema(lista);
     }
 
     public static List<TO_TipoReclamoProblema> convierteTipoReclamoProblema(List<TbTipoReclamoProblema> lista) {
@@ -1894,15 +1964,16 @@ public class Utiles_Convert_Entidad_TO {
         List<TO_LocalidadParametros> tol = new ArrayList<TO_LocalidadParametros>(1);
 
         try {
-            if (lista != null) {
+            if (lista != null && !lista.isEmpty()) {
                 for (TbLocalidadParametros tbLocalidadParametros : lista) {
                     TO_LocalidadParametros tolp = new TO_LocalidadParametros(tbLocalidadParametros.getIdCorrLocalidadParametro(),
-                            tbLocalidadParametros.getHorarioNegociacion01Inicio(), tbLocalidadParametros.getHorarioNegociacion01Fin(),
-                            tbLocalidadParametros.getHorarioNegociacion02Inicio(), tbLocalidadParametros.getHorarioNegociacion02Fin(),
-                            tbLocalidadParametros.getHorarioInspeccion01Inicio(), tbLocalidadParametros.getHorarioInspeccion01Fin(),
-                            tbLocalidadParametros.getHorarioInspeccion02Inicio(), tbLocalidadParametros.getHorarioInspeccion01Fin(),
-                            tbLocalidadParametros.getIntervaloNegociaciones(), tbLocalidadParametros.getIntervaloInspecciones(),
-                            tbLocalidadParametros.getTbLocalidad());
+                        tbLocalidadParametros.getHorarioNegociacion01Inicio(), tbLocalidadParametros.getHorarioNegociacion01Fin(),
+                        tbLocalidadParametros.getHorarioNegociacion02Inicio(), tbLocalidadParametros.getHorarioNegociacion02Fin(),
+                        tbLocalidadParametros.getHorarioInspeccion01Inicio(), tbLocalidadParametros.getHorarioInspeccion01Fin(),
+                        tbLocalidadParametros.getHorarioInspeccion02Inicio(), tbLocalidadParametros.getHorarioInspeccion01Fin(),
+                        tbLocalidadParametros.getIntervaloNegociaciones(), tbLocalidadParametros.getIntervaloInspecciones(),
+                        tbLocalidadParametros.getTbLocalidad()
+                    );
                     tol.add(tolp);
                 }
             }
@@ -1916,7 +1987,7 @@ public class Utiles_Convert_Entidad_TO {
         List<TO_Localidad> to = new ArrayList<TO_Localidad>(1);
 
         try {
-            if (lista != null) {
+            if (lista != null && !lista.isEmpty()) {
                 for (TbLocalidad tbLocalidad : lista) {
                     verlog.debug(tbLocalidad.toString());
                     TO_Localidad tol = new TO_Localidad(tbLocalidad.getIdCorrLocalidad(), tbLocalidad.getDescripcionLocalidad());
@@ -1932,7 +2003,7 @@ public class Utiles_Convert_Entidad_TO {
     public static List<TO_Usuario> convierteUsuarioATO(List<TbUsuario> lista) {
         List<TO_Usuario> to = new ArrayList<TO_Usuario>(1);
         try {
-            if (lista != null) {
+            if (lista != null && !lista.isEmpty()) {
                 for (TbUsuario tbUsuario : lista) {
                     TO_Usuario tol = new TO_Usuario(tbUsuario.getIdUsuario(), tbUsuario.getNombreCalculado());
                     to.add(tol);
@@ -1948,7 +2019,7 @@ public class Utiles_Convert_Entidad_TO {
     public static List<TO_Usuario> convierteUsuarioATO(ArrayList lista) {
         List<TO_Usuario> to = new ArrayList<TO_Usuario>(1);
         try {
-            if (lista != null) {
+            if (lista != null && !lista.isEmpty()) {
                 for (TbUsuario tbUsuario : (List<TbUsuario>) lista) {
                     TO_Usuario tol = new TO_Usuario(tbUsuario.getIdUsuario(), tbUsuario.getNombreCalculado());
                     to.add(tol);
@@ -1962,7 +2033,7 @@ public class Utiles_Convert_Entidad_TO {
 
     public static List<TO_ObjetoTipo> convierteListaUsuariosATO(List<UsuarioPojo> listaUsuarioPojos) {
         List<TO_ObjetoTipo> lista = null;
-        if (listaUsuarioPojos != null) {
+        if (listaUsuarioPojos != null && !listaUsuarioPojos.isEmpty()) {
             lista = new ArrayList<TO_ObjetoTipo>(listaUsuarioPojos.size());
             for (UsuarioPojo usuario : listaUsuarioPojos) {
                 if (usuario.isHabilitado()) {
@@ -1976,6 +2047,7 @@ public class Utiles_Convert_Entidad_TO {
 
     public static TO_LevantaLecturaRechazo convierteLevantaLecturaRechazoATO(LevantaLecturaRechazo levantaLecturaRechazo) {
         TO_LevantaLecturaRechazo rpta = new TO_LevantaLecturaRechazo();
+        
         if (levantaLecturaRechazo != null) {
             List<TO_LecturaMalFormato> lecturasMalFormato = null;
             List<TO_LecturaSuministroError> lecturasRechazadas = null;
@@ -1998,11 +2070,13 @@ public class Utiles_Convert_Entidad_TO {
             rpta.setMapaMensajes(mapaMensajes);
             rpta.setMapNombreColumnas(mapNombreColumnas);
         }
+        
         return rpta;
     }
 
     public static TO_FicheroCritica convierteFicheroCriticaATO(SubirFicheroCriticas subirFicheroCriticas) {
         TO_FicheroCritica rpta = new TO_FicheroCritica();
+        
         if (rpta != null) {
             List<TO_LecturaMalFormato> lecturasMalFormato = null;
             List<Long> listaRepetidos = null;
@@ -2127,11 +2201,13 @@ public class Utiles_Convert_Entidad_TO {
                 respuesta.add(to);
             }
         }
+        
         return respuesta;
     }
 
     public static List<TO_Zonal> convierteZonalATO(List<TbZonal> lista) {
         List<TO_Zonal> to = new ArrayList<TO_Zonal>(1);
+        
         try {
             if (lista != null) {
                 for (TbZonal tbZonal : lista) {
@@ -2143,11 +2219,13 @@ public class Utiles_Convert_Entidad_TO {
         } catch (Exception e) {
             verlog.warn("=Exception convierteZonalATO==========", e);
         }
+        
         return to;
     }
 
     public static TO_Convenio convierteConvenioATO(TbConvenio tbConvenio) {
         TO_Convenio dataConvenio = null;
+        
         try {
             if (tbConvenio != null) {
                 String fechaCelebracion = tbConvenio.getFechaCelebracion() == null ? "" : new Fecha(tbConvenio.getFechaCelebracion()).getFecha();
@@ -2167,19 +2245,11 @@ public class Utiles_Convert_Entidad_TO {
                 dataConvenio.setTipoConvenioT(tipoConvenio.getDescripcion());
                 dataConvenio.setEstadoConvenioT(estadoConvenio.getDescripcion());
             }
-
         } catch (Exception e) {
             verlog.warn("=Exception convierteListaConvenioATO==========", e);
         }
+        
         return dataConvenio;
-    }
-
-    public static List<TO_ObjetoTipo> convierteListaServiceATO(ArrayList lista) {
-        return convierteServiceObjetoTipo(lista);
-    }
-
-    public static List<TO_ObjetoTipo> convierteListaServiceATO(List<TbService> lista) {
-        return convierteServiceObjetoTipo(lista);
     }
 
     public static List<TO_ObjetoTipo> convierteServiceObjetoTipo(List<TbService> lista) {
@@ -2189,14 +2259,6 @@ public class Utiles_Convert_Entidad_TO {
             tol.add(tO_ObjetoTipo);
         }
         return tol;
-    }
-
-    public static List<TO_ObjetoTipo> convierteListaImpedimentosATO(ArrayList lista) {
-        return convierteListaImpedimentosObjetoTipo(lista);
-    }
-
-    public static List<TO_ObjetoTipo> convierteListaImpedimentosATO(List<TbTipoObservacion> lista) {
-        return convierteListaImpedimentosObjetoTipo(lista);
     }
 
     public static List<TO_ObjetoTipo> convierteListaImpedimentosObjetoTipo(List<TbTipoObservacion> lista) {
@@ -2213,11 +2275,12 @@ public class Utiles_Convert_Entidad_TO {
         thm.setNombre(cliente.getTbClientePK().getIdCliente() + " - " + tb.getNombreTitularSuministro());
         thm.setDireccion(HelperCadenas.convierteComillasQuotHtml(tb.getDireccionTitularSuministro()));
         thm.setCodCatastral(tb.getTbPredio().getTbManzana().getTbManzanaPK().getIdProvincia()
-                + "." + tb.getTbPredio().getTbManzana().getTbManzanaPK().getIdDistrito()
-                + "." + tb.getTbPredio().getTbManzana().getTbManzanaPK().getIdSectorComercial()
-                + "." + tb.getTbPredio().getTbManzana().getTbManzanaPK().getIdManzana()
-                + "." + tb.getTbPredio().getLote()
-                + "." + tb.getTbPredio().getSublote());
+            + "." + tb.getTbPredio().getTbManzana().getTbManzanaPK().getIdDistrito()
+            + "." + tb.getTbPredio().getTbManzana().getTbManzanaPK().getIdSectorComercial()
+            + "." + tb.getTbPredio().getTbManzana().getTbManzanaPK().getIdManzana()
+            + "." + tb.getTbPredio().getLote()
+            + "." + tb.getTbPredio().getSublote()
+        );
         thm.setListaHistorico(listaHistorico);
         thm.setSumiActivo(tb.getHabilitado());
         return thm;
@@ -2228,11 +2291,12 @@ public class Utiles_Convert_Entidad_TO {
         thm.setNombre(cliente.getTbClientePK().getIdCliente() + " - " + tb.getNombreTitularSuministro());
         thm.setDireccion(HelperCadenas.convierteComillasQuotHtml(tb.getDireccionTitularSuministro()));
         thm.setCodCatastral(tb.getTbPredio().getTbManzana().getTbManzanaPK().getIdProvincia()
-                + "." + tb.getTbPredio().getTbManzana().getTbManzanaPK().getIdDistrito()
-                + "." + tb.getTbPredio().getTbManzana().getTbManzanaPK().getIdSectorComercial()
-                + "." + tb.getTbPredio().getTbManzana().getTbManzanaPK().getIdManzana()
-                + "." + tb.getTbPredio().getLote()
-                + "." + tb.getTbPredio().getSublote());
+            + "." + tb.getTbPredio().getTbManzana().getTbManzanaPK().getIdDistrito()
+            + "." + tb.getTbPredio().getTbManzana().getTbManzanaPK().getIdSectorComercial()
+            + "." + tb.getTbPredio().getTbManzana().getTbManzanaPK().getIdManzana()
+            + "." + tb.getTbPredio().getLote()
+            + "." + tb.getTbPredio().getSublote()
+        );
         thm.setListaHistorico(listaHistorico);
         thm.setSumiActivo(tb.getHabilitado());
         return thm;
@@ -2243,22 +2307,15 @@ public class Utiles_Convert_Entidad_TO {
         thm.setNombre(cliente.getTbClientePK().getIdCliente() + " - " + tb.getNombreTitularSuministro());
         thm.setDireccion(HelperCadenas.convierteComillasQuotHtml(tb.getDireccionTitularSuministro()));
         thm.setCodCatastral(tb.getTbPredio().getTbManzana().getTbManzanaPK().getIdProvincia()
-                + "." + tb.getTbPredio().getTbManzana().getTbManzanaPK().getIdDistrito()
-                + "." + tb.getTbPredio().getTbManzana().getTbManzanaPK().getIdSectorComercial()
-                + "." + tb.getTbPredio().getTbManzana().getTbManzanaPK().getIdManzana()
-                + "." + tb.getTbPredio().getLote()
-                + "." + tb.getTbPredio().getSublote());
+	        + "." + tb.getTbPredio().getTbManzana().getTbManzanaPK().getIdDistrito()
+	        + "." + tb.getTbPredio().getTbManzana().getTbManzanaPK().getIdSectorComercial()
+	        + "." + tb.getTbPredio().getTbManzana().getTbManzanaPK().getIdManzana()
+	        + "." + tb.getTbPredio().getLote()
+	        + "." + tb.getTbPredio().getSublote()
+        );
         thm.settO_CartaUsuarioParametros(tO_CartaUsuarioParametros);
         thm.setSumiActivo(tb.getHabilitado());
         return thm;
-    }
-
-    public static List<TO_ObjetoTipo> convierteListaModelosCartasUsuarioATO(ArrayList lista) {
-        return convierteListaModelosCartasUsuarioObjetoTipo(lista);
-    }
-
-    public static List<TO_ObjetoTipo> convierteListaModelosCartasUsuarioATO(List<TbModelosCartasUsuario> lista) {
-        return convierteListaModelosCartasUsuarioObjetoTipo(lista);
     }
 
     public static List<TO_ObjetoTipo> convierteListaModelosCartasUsuarioObjetoTipo(List<TbModelosCartasUsuario> lista) {
@@ -2429,6 +2486,7 @@ public class Utiles_Convert_Entidad_TO {
 
     public static List<TO_BancoEmpresaCtaCte> convierteBancoEmpresaCtaCteATO(List<TbBancoEmpresaCuentaCorriente> lista) {
         List<TO_BancoEmpresaCtaCte> tol = new ArrayList<TO_BancoEmpresaCtaCte>(1);
+        
         try {
             if (lista != null && lista.size() > 0) {
                 for (TbBancoEmpresaCuentaCorriente tbBancoEmpresaCuentaCorriente : lista) {
@@ -2443,6 +2501,7 @@ public class Utiles_Convert_Entidad_TO {
         } catch (Exception e) {
             verlog.warn("=Exception convierteBancoEmpresaCtaCteATO==========", e);
         }
+        
         return tol;
     }
 
@@ -2520,6 +2579,7 @@ public class Utiles_Convert_Entidad_TO {
         TbCars cars;
         TbCheque cheque;
         TbBancoEmpresa banco;
+        
         for (TbDepositosComercialesVouchersBancarios voucher : listaVouchers) {
             toVoucher = new TO_Voucher();
             deposito = voucher.getTbDepositosComerciales();
@@ -2637,6 +2697,7 @@ public class Utiles_Convert_Entidad_TO {
     public static TO_ChoferCisterna convierteTbChoferCisternaATO(TbChoferCisterna tbChoferCisterna) {
         TO_ChoferCisterna toChofer = null;
         TbChoferCisternaPK choferPk;
+        
         if (tbChoferCisterna != null) {
             toChofer = new TO_ChoferCisterna();
             choferPk = tbChoferCisterna.getTbChoferCisternaPK();
@@ -2650,6 +2711,7 @@ public class Utiles_Convert_Entidad_TO {
             toChofer.setTelefonoChofer(tbChoferCisterna.getTelefonoChofer());
             toChofer.setDireccionChofer(tbChoferCisterna.getDireccionChofer());
         }
+        
         return toChofer;
     }
 
@@ -2667,10 +2729,6 @@ public class Utiles_Convert_Entidad_TO {
             lProblemas.add(new TO_ObjetoTipo(problema.getIdCorrTipoReclamoProblema().toString(), problema.getDescripcion()));
         }
         return lProblemas;
-    }
-
-    public static List<TO_ObjetoTipo> convierteListaReclamoMedioProbatorioATO(ArrayList lista) {
-        return convierteListaReclamoMedioProbatorio(lista);
     }
 
     public static List<TO_ObjetoTipo> convierteListaReclamoMedioProbatorio(List<TbReclamoMedioProbatorio> lista) {
@@ -2712,16 +2770,19 @@ public class Utiles_Convert_Entidad_TO {
     public static List<TO_ObjetoTipo> listaDocumentosMAC_ReporteATO() {
         List<Parametro> listaMomentosParametros = Parametro.getListaDocumentosMac_ReporteATO();
         List<TO_ObjetoTipo> tol = new ArrayList(1);
+        
         for (Parametro parametro : listaMomentosParametros) {
             TO_ObjetoTipo tO_ObjetoTipo = new TO_ObjetoTipo(parametro.getVal(), parametro.getDescripcion());
             tO_ObjetoTipo.setTipo(parametro.getAbreviatura() != null ? HelperCadenas.convierteComillasQuotHtml(parametro.getAbreviatura()) : "NO");
             tol.add(tO_ObjetoTipo);
         }
+        
         return tol;
     }
 
     public static TO_AfiliadoPagoProgramadoVisanet convierteTbAfiliadoPagoProgramadoVisanetATO(TbAfiliadoPagoProgramadoVisanet tbAfiliadoPagoProgramadoVisanet) {
         TO_AfiliadoPagoProgramadoVisanet toAfiliado = null;
+        
         if (tbAfiliadoPagoProgramadoVisanet != null) {
             toAfiliado = new TO_AfiliadoPagoProgramadoVisanet();
             toAfiliado.setIdCorrAfiliadoPagoProgramadoVisanet(tbAfiliadoPagoProgramadoVisanet.getIdCorrAfiliadoPagoProgramadoVisanet());
@@ -2748,6 +2809,7 @@ public class Utiles_Convert_Entidad_TO {
             toAfiliado.setFechaBaja(tbAfiliadoPagoProgramadoVisanet.getFechaBaja());
             toAfiliado.setIdUsuarioBaja(tbAfiliadoPagoProgramadoVisanet.getIdUsuarioBaja());
         }
+        
         return toAfiliado;
     }
 
@@ -2806,11 +2868,13 @@ public class Utiles_Convert_Entidad_TO {
 
         tO_UsuarioPotencialVMA.setNombreComercial(nombreComercial.toUpperCase());
         tO_UsuarioPotencialVMA.setRucCliente(rucCliente);
-        if(email==null ){
+        
+        if (email==null) {
               tO_UsuarioPotencialVMA.setEmail(null);
         }else{
            tO_UsuarioPotencialVMA.setEmail(email.isEmpty()?null:email.toUpperCase());
         }
+        
         tO_UsuarioPotencialVMA.setCodCiiu(codCiiu);
         tO_UsuarioPotencialVMA.setDescripcionCiiu(descCiiu);
         tO_UsuarioPotencialVMA.setCcPunto1(ccPunto1);
@@ -2825,18 +2889,6 @@ public class Utiles_Convert_Entidad_TO {
         tO_UsuarioPotencialVMA.setMultiPartFileAdjunto(archivo);
         return tO_UsuarioPotencialVMA;
     }
-    
-    // ==================================================
-    // ====================== OTASS ======================
-    // ===================================================
-    
-    public static List<TO_ObjetoTipo> convierteTbProyectoOtassATO(ArrayList lista) {
-        return convierteTbProyectoOtassATOFinal(lista);
-    }
-
-    public static List<TO_ObjetoTipo> convierteTbProyectoOtassATO(List<TbProyectoOtass> lista) {
-        return convierteTbProyectoOtassATOFinal(lista);
-    }
 
     public static List<TO_ObjetoTipo> convierteTbProyectoOtassATOFinal(List<TbProyectoOtass> lista) {
         List<TO_ObjetoTipo> to = new ArrayList<TO_ObjetoTipo>(1);
@@ -2848,14 +2900,6 @@ public class Utiles_Convert_Entidad_TO {
             }
         }
         return to;
-    }
-
-    public static List<TO_ObjetoTipo> convierteTbProyectoOtassZonalATO(ArrayList lista) {
-        return convierteTbProyectoOtassZonalATOFinal(lista);
-    }
-
-    public static List<TO_ObjetoTipo> convierteTbProyectoOtassZonalATO(List<TbProyectoOtassZonal> lista) {
-        return convierteTbProyectoOtassZonalATOFinal(lista);
     }
 
     public static List<TO_ObjetoTipo> convierteTbProyectoOtassZonalATOFinal(List<TbProyectoOtassZonal> lista) {
@@ -2882,14 +2926,6 @@ public class Utiles_Convert_Entidad_TO {
             }
         }
         return to;
-    }
-
-    public static List<TO_ObjetoTipo> convierteTbProyectoOtassPersonalATO(ArrayList lista) {
-        return convierteTbProyectoOtassPersonalATOFinal(lista);
-    }
-
-    public static List<TO_ObjetoTipo> convierteTbProyectoOtassPersonalATO(List<TbProyectoOtassPersonal> lista) {
-        return convierteTbProyectoOtassPersonalATOFinal(lista);
     }
 
     public static List<TO_ObjetoTipo> convierteTbProyectoOtassPersonalATOFinal(List<TbProyectoOtassPersonal> lista) {
@@ -2922,7 +2958,7 @@ public class Utiles_Convert_Entidad_TO {
     
     public static List<TO_ObjetoTipo> convierteUsuariosEcoeficienciaATO(ArrayList lista) {
         List<TO_ObjetoTipo> tol = new ArrayList<TO_ObjetoTipo>(1);
-        System.out.println(lista == null);
+        
         if (lista != null) {
             for (TbUsuarioEcoeficiencia temp : (List<TbUsuarioEcoeficiencia>) lista) {
                 TO_ObjetoTipo tot = new TO_ObjetoTipo(temp.getIdUsuarioEcoeficiencia().toString(), temp.getDescripcion(), temp.getDniResponsable(), temp.getNombreResponsable());
@@ -2931,5 +2967,160 @@ public class Utiles_Convert_Entidad_TO {
         }
 
         return tol;
+    }
+    
+
+    public static RolPredeterminado_TO convierteRolPredeterminadoATO(TbRolesPredeterminados tbrp) {
+        RolPredeterminado_TO rpta = new RolPredeterminado_TO();
+        rpta.setNumRolPredeterminado(tbrp.getNumRolPredeterminado());
+        rpta.setDescripcion(tbrp.getDescripcion());
+        return rpta;
+    }
+
+    public static ArrayList<RolPredeterminadosRoles_TO> convierteRolPredeterminadoRolesATO(List<TbRolesPredeterminadosRoles> tbrpr) {
+        ArrayList<RolPredeterminadosRoles_TO> respuesta = new ArrayList<RolPredeterminadosRoles_TO>();
+
+        for (int i = 0; i < tbrpr.size(); i++) {
+            RolPredeterminadosRoles_TO myRolPredeterminadosRoles_TO = new RolPredeterminadosRoles_TO();
+            myRolPredeterminadosRoles_TO.setNumRol(tbrpr.get(i).getTbRolesPredeterminadosRolesPK().getNumRol());
+            myRolPredeterminadosRoles_TO.setNumRolPredeterminado(tbrpr.get(i).getTbRolesPredeterminadosRolesPK().getNumRolPredeterminado());
+            myRolPredeterminadosRoles_TO.setDescripcionRol(tbrpr.get(i).getTbRoles().getDescripcion());
+            respuesta.add(myRolPredeterminadosRoles_TO);
+        }
+        
+        return respuesta;
+    }
+
+    public static UsuarioPojo convertirTbUsuario(TbUsuario tbUsuario) {
+        String defaPass = "1Rf8z_hW5p7";
+        UsuarioPojo user = new UsuarioPojo();
+        String idTipoUsuario = String.valueOf(tbUsuario.getIdTipoUsuario());
+        TipoUsuario tipoUsuario = TipoUsuario.getTipoUsuario(idTipoUsuario);
+
+        user.setIdUsuario(tbUsuario.getIdUsuario());
+        user.setTipoUsuario(tipoUsuario.toTO_ObjetoTipo());
+        user.setNombres(tbUsuario.getNombres() + tbUsuario.getNombreEntidad());
+        user.setApellidoPaterno(tbUsuario.getApellidoPaterno());
+        user.setApellidoMaterno(tbUsuario.getApellidoMaterno());
+        user.setHabilitado(tbUsuario.getFlagHabilitado());
+        user.setEntidad(tbUsuario.getNombreEntidad());
+        user.setEmail(tbUsuario.getEmail());
+        user.setTeleCelular(tbUsuario.getTelefonoCelular());
+        user.setTeleFijo(tbUsuario.getTelefonoFijo());        
+        user.setFechaCreacion(new Fecha(tbUsuario.getFechaCreacion()).getFecha());        
+        user.setContrasena(defaPass);
+        user.setIdSupervisor(tbUsuario.getIdSupervisor());
+        user.setIpHostPermitido(tbUsuario.getIpHostPermitido());
+        user.setNombreHostPermitido(tbUsuario.getNombreHostPermitido());
+        user.setIdTipoService(tbUsuario.getIdTipoServiceT());
+        if(tbUsuario.getFechaBaja() != null) {
+            user.setFechaBaja(new Fecha(tbUsuario.getFechaBaja()).getFecha());  
+        }
+        return user;
+    }
+
+    public static ArrayList<UsuarioRol> convertirTbDetalleUsuarioRolTO(List<TbDetalleUsuarioRol> tbdur) {
+        ArrayList<UsuarioRol> respuesta = new ArrayList<UsuarioRol>();
+        for (int i = 0; i < tbdur.size(); i++) {
+            UsuarioRol usuarioRol = new UsuarioRol();
+            usuarioRol.setIdRol(tbdur.get(i).getTbRoles().getNumRol());
+            usuarioRol.setIdUsuario(tbdur.get(i).getIdUsuario().getIdUsuario());
+            respuesta.add(usuarioRol);
+        }
+        return respuesta;
+
+    }
+    
+    public static List<TO_ObjetoTipo> convierteTbProyectoOtassZonalATO(ArrayList lista) {
+        return convierteTbProyectoOtassZonalATOFinal(lista);
+    }
+
+    public static List<TO_ObjetoTipo> convierteTbProyectoOtassZonalATO(List<TbProyectoOtassZonal> lista) {
+        return convierteTbProyectoOtassZonalATOFinal(lista);
+    }
+    
+    public static List<TO_ObjetoTipo> convierteTbProyectoOtassPersonalATO(ArrayList lista) {
+        return convierteTbProyectoOtassPersonalATOFinal(lista);
+    }
+
+    public static List<TO_ObjetoTipo> convierteTbProyectoOtassPersonalATO(List<TbProyectoOtassPersonal> lista) {
+        return convierteTbProyectoOtassPersonalATOFinal(lista);
+    }
+    
+    public static List<TO_ObjetoTipo> convierteTbProyectoOtassATO(ArrayList lista) {
+        return convierteTbProyectoOtassATOFinal(lista);
+    }
+
+    public static List<TO_ObjetoTipo> convierteTbProyectoOtassATO(List<TbProyectoOtass> lista) {
+        return convierteTbProyectoOtassATOFinal(lista);
+    }
+    
+    public static List<TO_ObjetoTipo> convierteListaReclamoMedioProbatorioATO(ArrayList lista) {
+        return convierteListaReclamoMedioProbatorio(lista);
+    }
+    
+    public static List<TO_TipoReclamoProblema> convierteTipoReclamoProblemaATO(ArrayList lista) {
+        return convierteTipoReclamoProblema(lista);
+    }
+
+    public static List<TO_TipoReclamoProblema> convierteTipoReclamoProblemaATO(List<TbTipoReclamoProblema> lista) {
+        return convierteTipoReclamoProblema(lista);
+    }
+    
+    // Para listas vacias debe haber metodo con parametro ArrayList. En ServicioListas todas son ArrayList
+    public static List<TO_ObjetoTipo> convierteTbNotificadorATO(ArrayList lista) {
+        return convierteTbNotificadorAListaObjetoTipo(lista);
+    }
+
+    public static List<TO_ObjetoTipo> convierteTbNotificadorATO(List<TbNotificador> lista) {
+        return convierteTbNotificadorAListaObjetoTipo(lista);
+    }
+
+    public static List<TO_ObjetoTipo> convierteTbEncuestadorATO(List<TbEncuestador> lista) {
+        return convierteTbEncuestadorAListaObjetoTipo(lista);
+    }
+
+    public static List<TO_ObjetoTipo> convierteTbSupervisorEncuestaATO(List<TbSupervisorEncuesta> lista) {
+        return convierteTbSupervisorEncuestaAListaObjetoTipo(lista);
+    }
+    
+    public static List<TO_ObjetoTipo> convierteListTbOficinaRecaudacionAListObjetoTipo(List<TbOficinaRecaudacion> lista) {
+        return convierteListTbOficinaRecaudacion(lista);
+    }
+
+    public static List<TO_ObjetoTipo> convierteListTbOficinaRecaudacionAListObjetoTipo(ArrayList lista) {
+        return convierteListTbOficinaRecaudacion(lista);
+    }
+    
+    public static List<TO_ObjetoTipo> convierteObjetoTipoATO(ArrayList lista) {
+        return convierteObjetoTipo(lista);
+    }
+
+    public static List<TO_ObjetoTipo> convierteObjetoTipoATO(List<TbObjetoTipo> lista) {
+        return convierteObjetoTipo(lista);
+    }
+    
+    public static List<TO_ObjetoTipo> convierteListaModelosCartasUsuarioATO(ArrayList lista) {
+        return convierteListaModelosCartasUsuarioObjetoTipo(lista);
+    }
+
+    public static List<TO_ObjetoTipo> convierteListaModelosCartasUsuarioATO(List<TbModelosCartasUsuario> lista) {
+        return convierteListaModelosCartasUsuarioObjetoTipo(lista);
+    }
+    
+    public static List<TO_ObjetoTipo> convierteListaServiceATO(ArrayList lista) {
+        return convierteServiceObjetoTipo(lista);
+    }
+
+    public static List<TO_ObjetoTipo> convierteListaServiceATO(List<TbService> lista) {
+        return convierteServiceObjetoTipo(lista);
+    }
+    
+    public static List<TO_ObjetoTipo> convierteListaImpedimentosATO(ArrayList lista) {
+        return convierteListaImpedimentosObjetoTipo(lista);
+    }
+
+    public static List<TO_ObjetoTipo> convierteListaImpedimentosATO(List<TbTipoObservacion> lista) {
+        return convierteListaImpedimentosObjetoTipo(lista);
     }
 }

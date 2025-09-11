@@ -34,7 +34,9 @@ public class TO_PredioDireccion implements Serializable {
     public TO_PredioDireccion() {
     }
 
-    public TO_PredioDireccion(Long numPredio, Integer idProvincia, Integer idDistrito, Integer numZona, Integer numVia, Integer idZona, Integer idVia, String numero, String lote, Integer piso, String manzana, String referencia) {
+	public TO_PredioDireccion(Long numPredio, Integer idProvincia, Integer idDistrito, Integer numZona, 
+		Integer numVia, Integer idZona, Integer idVia, String numero, 
+		String lote, Integer piso, String manzana, String referencia) {
         this.numPredio = numPredio;
         this.idProvincia = idProvincia;
         this.idDistrito = idDistrito;

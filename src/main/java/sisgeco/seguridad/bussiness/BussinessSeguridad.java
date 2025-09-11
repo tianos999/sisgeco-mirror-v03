@@ -32,7 +32,7 @@ import sisgeco.seguridad.entity.TbUsuario;
 import sisgeco.seguridad.entity.TbUsuarioZonal;
 import sisgeco.seguridad.enumeracion.TipoUsuario;
 import sisgeco.seguridad.exceptions.ExceptionSeguridad;
-import sisgeco.seguridad.helper.Utiles_Convert_Entidad_TO;
+import helper.Utiles_Convert_Entidad_TO;
 import sisgeco.seguridad.pojo.ObjetoRolPredeterminado;
 import sisgeco.seguridad.pojo.ObjetoRolPredeterminadoTO;
 import sisgeco.seguridad.pojo.Rol;
@@ -201,7 +201,7 @@ public class BussinessSeguridad implements BussinessSeguridadLocal {
 		try {
 			s = Sesion.getSesionSisgecoSeguridad();
 			lisTbUsuarios = daoStmasLocal.obtenerListaUsuarios(s);
-			if (lisTbUsuarios != null) {
+			if (lisTbUsuarios != null && !lisTbUsuarios.isEmpty()) {
 				listUsuarios = new ArrayList<UsuarioPojo>(lisTbUsuarios.size());
 				for (TbUsuario tbUsuario : lisTbUsuarios) {
 					UsuarioPojo usuario = Utiles_Convert_Entidad_TO.convertirTbUsuario(tbUsuario);
@@ -363,22 +363,14 @@ public class BussinessSeguridad implements BussinessSeguridadLocal {
 	}
 
 	public RolPredeterminado_TO buscarRolPredeterminadoTO(Session s, int idRolPredeterminado) {
-
-		RolPredeterminado_TO rolPredeterminado_TO;
 		TbRolesPredeterminados tbRolPredeterminado = daoStmasLocal.buscarTbRolPredeterminado(s, idRolPredeterminado);
-		rolPredeterminado_TO = sisgeco.seguridad.helper.Utiles_Convert_Entidad_TO.convierteRolPredeterminadoATO(tbRolPredeterminado);
-
-		return rolPredeterminado_TO;
+		return Utiles_Convert_Entidad_TO.convierteRolPredeterminadoATO(tbRolPredeterminado);
 	}
 
 	public ArrayList<RolPredeterminadosRoles_TO> buscarRolPredeterminadoRolesTO(Session s, int idRolPredeterminado)
 			throws Exception {
-		ArrayList<RolPredeterminadosRoles_TO> rolPredeterminadosRoles_TO;
-		List<TbRolesPredeterminadosRoles> tbRolesPredeterminadosRoles = daoStmasLocal.buscarTbRolPredeterminadoRoles(s,
-				idRolPredeterminado);
-		rolPredeterminadosRoles_TO = sisgeco.seguridad.helper.Utiles_Convert_Entidad_TO
-				.convierteRolPredeterminadoRolesATO(tbRolesPredeterminadosRoles);
-		return rolPredeterminadosRoles_TO;
+		List<TbRolesPredeterminadosRoles> tbRolesPredeterminadosRoles = daoStmasLocal.buscarTbRolPredeterminadoRoles(s, idRolPredeterminado);
+		return Utiles_Convert_Entidad_TO.convierteRolPredeterminadoRolesATO(tbRolesPredeterminadosRoles);
 	}
 
 	@Override
@@ -431,6 +423,7 @@ public class BussinessSeguridad implements BussinessSeguridadLocal {
 			rolesAnt = daoStmasLocal.buscarTbDetalleUsuarioRol(s, idUsuario);
 			TbUsuario usuario = daoStmasLocal.buscarTbUsuario(s, idUsuario);
 			rolesNvos = daoStmasLocal.buscarTbRolPredeterminadoRoles(s, numRolPredeterminado);
+			
 			for (TbRolesPredeterminadosRoles roln : rolesNvos) {
 				existe = false;
 				for (TbDetalleUsuarioRol rolAnt : rolesAnt) {
@@ -460,7 +453,6 @@ public class BussinessSeguridad implements BussinessSeguridadLocal {
 		try {
 			s = Sesion.getSesionSisgecoSeguridad();
 			tbmb = daoStmasLocal.buscarTbMotivoBloqueo(s, nroMotivoBloqueo);
-			System.out.println("encontro a TBMOtivoBloqueo" + tbmb.getDescripcion());
 		} catch (Exception e) {
 			verlog.warn("Error en BUSSINESS SEGURIDAD buscarTbMotivoBloqueo " + e.getMessage(), e);
 			throw e;
@@ -509,6 +501,7 @@ public class BussinessSeguridad implements BussinessSeguridadLocal {
 		try {
 			s = Sesion.getSesionSisgecoSeguridad();
 			TbRoles mitbRol = daoStmasLocal.buscarCodRol(s, numRol);
+			
 			if (mitbRol != null) {
 				miRol.setNumRol(mitbRol.getNumRol());
 				miRol.setDescripcionRol(mitbRol.getDescripcion());
@@ -537,10 +530,12 @@ public class BussinessSeguridad implements BussinessSeguridadLocal {
 		ObjetoRolPredeterminadoTO miObjetoRolPredeterminadoTO = new ObjetoRolPredeterminadoTO();
 		RolPredeterminado_TO miRolPredeterminado_TO;
 		Session s = null;
+		
 		try {
 			s = Sesion.getSesionSisgecoSeguridad();
 			miRolPredeterminado_TO = buscarRolPredeterminadoTO(s, idRolPredeterminado);
 			miObjetoRolPredeterminadoTO.setRolPredeterminadoTO(miRolPredeterminado_TO);
+			
 			if (miRolPredeterminado_TO != null) {
 				ArrayList<RolPredeterminadosRoles_TO> buscarRolPredeterminadoRolesTO = buscarRolPredeterminadoRolesTO(s,
 						idRolPredeterminado);
@@ -592,11 +587,13 @@ public class BussinessSeguridad implements BussinessSeguridadLocal {
 			throws Exception {
 		Session s = null;
 		Transaction tx = null;
+		
 		try {
 			s = Sesion.getSesionSisgecoSeguridad();
 			List<TbDetalleUsuarioRol> rolesAnt;
 			ArrayList<TbDetalleUsuarioRol> rolesNvo = new ArrayList<TbDetalleUsuarioRol>();
 			TbUsuario usuario = daoStmasLocal.buscarTbUsuario(s, idUsuario);
+			
 			for (TbRoles roles : listaTbRoles) {
 				TbDetalleUsuarioRol tbdu = new TbDetalleUsuarioRol();
 				tbdu.setIdUsuario(usuario);

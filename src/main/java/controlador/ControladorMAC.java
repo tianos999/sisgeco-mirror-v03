@@ -17063,10 +17063,10 @@ public class ControladorMAC {
 	public @ResponseBody String buscarAutorizacionReclamoEliminar(HttpServletRequest request) {
 		TO_Respuesta respuesta = new TO_Respuesta();
 		Long numReclamo = Util_Request.getLong(request, "numReclamo");
+		
 		try {
 			PojoReclamo reclamo = delegateReclamos.buscarAutorizacionReclamoEliminar(numReclamo);
-			respuesta.setMensaje((reclamo == null) ? "NO SE ENCONTRÓ RECLAMO Nro " + numReclamo
-					: "SE ENCONTRÓ RECLAMO Nro " + reclamo.getIdCorrReclamo());
+			respuesta.setMensaje((reclamo == null) ? "NO SE ENCONTRÓ RECLAMO Nro " + numReclamo : "SE ENCONTRÓ RECLAMO Nro " + reclamo.getIdCorrReclamo());
 			respuesta.setData(JSONSerializer.toJSON(reclamo).toString());
 			respuesta.setId((reclamo == null) ? TO_Respuesta.FRACASO : TO_Respuesta.EXITO);
 		} catch (ExceptionComercial ec) {
@@ -17114,6 +17114,7 @@ public class ControladorMAC {
 	@RequestMapping(value = "validandoCierreOficinaDeRecaudacion.htm")
 	public @ResponseBody String validandoCierreOficinaDeRecaudacion(ModelMap modelo, HttpServletRequest request) {
 		TO_Respuesta respuesta = new TO_Respuesta();
+		
 		try {
 			Integer idProvincia = Util_Request.getInt(request, "idProvincia");
 			Integer idDistrito = Util_Request.getInt(request, "idDistrito");
@@ -17137,6 +17138,7 @@ public class ControladorMAC {
 	public @ResponseBody String buscarReclamoParaAutorizarRevertirFinalizacion(HttpServletRequest request) {
 		TO_Respuesta respuesta = new TO_Respuesta();
 		Long numReclamo = Util_Request.getLong(request, "numReclamo");
+		
 		try {
 			PojoReclamo reclamo = delegateReclamos.buscarReclamoParaAutorizarRevertirFinalizacion(numReclamo);
 			respuesta.setMensaje((reclamo == null) ? "NO SE ENCONTRÓ RECLAMO Nro " + numReclamo
@@ -17150,17 +17152,16 @@ public class ControladorMAC {
 		} catch (Exception ex) {
 			respuesta.setId(TO_Respuesta.ERROR_EXCEPCION);
 			respuesta.setMensaje(ex.toString());
-			verlog.warn("Exception buscarReclamoParaAutorizarRevertirFinalizacion.htm --------- " + ex.getMessage(),
-					ex);
+			verlog.warn("Exception buscarReclamoParaAutorizarRevertirFinalizacion.htm --------- " + ex.getMessage(), ex);
 		}
 
 		return JSONSerializer.toJSON(respuesta).toString();
 	}
 
 	@RequestMapping(value = "autorizarReversionFinalizacionReclamo.htm")
-	public @ResponseBody String autorizarReversionFinalizacionReclamo(ModelMap modelo, HttpServletRequest request)
-			throws Exception {
+	public @ResponseBody String autorizarReversionFinalizacionReclamo(ModelMap modelo, HttpServletRequest request) throws Exception {
 		TO_Respuesta respuesta = new TO_Respuesta();
+		
 		try {
 			Long numReclamo = Util_Request.getLong(request, "numReclamo");
 			String motivo = Util_Request.getString(request, "motivo");
@@ -17260,8 +17261,7 @@ public class ControladorMAC {
 		TO_Respuesta respuesta = new TO_Respuesta();
 		try {
 			String tokenConfirmacion = Util_Request.getString(request, "tokenConfirmacion");
-			DataSuministroClienteOficinaVirtual respuestaDataSisgeco = delegateMAC
-					.confirmarRegistroClienteOficinaVirtual(tokenConfirmacion);
+			DataSuministroClienteOficinaVirtual respuestaDataSisgeco = delegateMAC.confirmarRegistroClienteOficinaVirtual(tokenConfirmacion);
 			respuesta.setData(JSONSerializer.toJSON(respuestaDataSisgeco).toString());
 			respuesta.setId(TO_Respuesta.EXITO);
 			respuesta.setMensaje("CONFIRMACIÓN SATISFACTORIA REGISTRO DE CLIENTE EN OFICINA VIRTUAL");
@@ -17327,12 +17327,10 @@ public class ControladorMAC {
 				jsonReciboSele.put("fechaVencimiento", fechaVencimiento);
 				jsonReciboSele.put("montoTotal", montoTotal);
 				jsonReciboSele.put("volumenFacturado", volumenFacturado);
-				System.out.println("jsonReciboSele: " + jsonReciboSele.toString());
 				recibosSele.add(jsonReciboSele);
 			}
 
-			DatosRegistroReclamo datosRegistroReclamo = (DatosRegistroReclamo) JSONObject
-					.toBean(jsonDatosRegistroReclamo, getJsonConfigRegistroReclamo());
+			DatosRegistroReclamo datosRegistroReclamo = (DatosRegistroReclamo) JSONObject.toBean(jsonDatosRegistroReclamo, getJsonConfigRegistroReclamo());
 			HttpServletRequestSisgecoRemoto remoto = new HttpServletRequestSisgecoRemoto();
 			remoto.put("idTipoPlataformaT", idTipoPlataformaT.toString());
 			remoto.put("idCorrTipoReclamoProblema", datosRegistroReclamo.getIdCorrTipoReclamoProblema().toString());
@@ -17344,10 +17342,8 @@ public class ControladorMAC {
 			remoto.put("idTipoContinuidadServicio", null);
 			remoto.put("idModalidadProblemaReclamo", Parametro.IdModalidadProblemaReclamo_WEB.getVal());
 			remoto.put("fechaHoraInicioAtencion", datosRegistroReclamo.getFechaHoraInicioAtencion());
-			remoto.put("flagAceptaNotificadoEmail",
-					String.valueOf(datosRegistroReclamo.getFlagAceptaNotificadoEmail()));
-			remoto.put("flagSolicitaContrastacion",
-					String.valueOf(datosRegistroReclamo.getFlagUsuarioSolicitaContrastacion()));
+			remoto.put("flagAceptaNotificadoEmail", String.valueOf(datosRegistroReclamo.getFlagAceptaNotificadoEmail()));
+			remoto.put("flagSolicitaContrastacion", String.valueOf(datosRegistroReclamo.getFlagUsuarioSolicitaContrastacion()));
 			remoto.put("flagEntregaCartilla", String.valueOf(Boolean.FALSE));
 			remoto.put("flagSolicitaInspeccion", String.valueOf(datosRegistroReclamo.getFlagSolicitaInspeccion()));
 			remoto.put("flagImprimirFormatosAdicionales", String.valueOf(Boolean.FALSE));
@@ -17387,10 +17383,8 @@ public class ControladorMAC {
 			Integer idTipoPlataformaT = Util_Request.getInt(request, "idTipoPlataformaT");
 			JSONObject jsonDatosRegistroRecursoReconsideracion = JSONObject
 					.fromObject(request.getParameter("datosRegistroRecursoReconsideracion"));
-			System.out.println("jsonDatosRegistroRecursoReconsideracion: " + jsonDatosRegistroRecursoReconsideracion);
 			JSONArray jsonListaDocumentosAdjuntos = JSONArray
 					.fromObject(request.getParameter("listaDocumentosAdjuntos"));
-			System.out.println("jsonListaDocumentosAdjuntos: " + jsonListaDocumentosAdjuntos);
 
 			DatosRegistroRecursoReconsideracion datosRegistoRecursoReconsideracion = (DatosRegistroRecursoReconsideracion) JSONObject
 					.toBean(jsonDatosRegistroRecursoReconsideracion, getJsonConfigRegistroRecursoReconsideracion());
