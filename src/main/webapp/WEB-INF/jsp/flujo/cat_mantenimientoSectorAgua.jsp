@@ -53,7 +53,10 @@
             <br/>
             <div>
                 <button type="button" class="tdCent" id="btnNuevoSectorMSA_Cat" name="btnNuevoSectorMSA_Cat" >NUEVO SECTOR AGUA</button>
-            </div>            
+            </div>
+            <div>
+                <button type="button" class="tdCent" id="btnImportarSectorMSA_Cat" name="btnImportarSectorMSA_Cat">IMPORTAR</button>
+            </div>                
         </div>
         <input type="hidden" name="idFlujoMSA_Cat" id="idFlujoMSA_Cat" value="${flowExecutionUrl}" />
     </div>

@@ -118,6 +118,8 @@
     <security:authorize access="hasAuthority('PERFIL_CAT_MANTAB')">
         <security:authorize access="hasAuthority('PERFIL_CAT_MANTSECAGUA')"> 
             <script src="resources/js/jsp/cat_mantenimientoSectorAgua.js?1.0.9" type="text/javascript"></script>
+            <script src="resources/js/jsp/cat_mantenimientoSectorAguaCatastroImportar.js" type="text/javascript"></script>
+            
         </security:authorize>
         <security:authorize access="hasAuthority('PERFIL_CAT_MANTSECCALAGUA')"> 
             <script src="resources/js/jsp/cat_mantenimientoSectorCalidadAgua.js?1.0.9" type="text/javascript"></script>
