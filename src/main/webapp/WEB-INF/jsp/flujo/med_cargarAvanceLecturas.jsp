@@ -74,8 +74,10 @@
 	        </c:when>
 	        <c:otherwise>
 				var lecturaRechazo = ${lecturaRechazo};
+				let lecturasMalFormatoExist = lecturaRechazo?.lecturasMalFormato?.length;
+				let lecturasRechazadasExist = lecturaRechazo?.lecturasRechazadas?.length;
 				
-		        if (lecturaRechazo.lecturasMalFormato.length > 0 || lecturaRechazo.lecturasRechazadas.length > 0) {
+		        if (typeof lecturasMalFormatoExist !== "undefined" || typeof lecturasRechazadasExist !== "undefined") {
 		            $("#btnCerrarCAL_Med").button();
 		            estilizaBoton("#btnCerrarCAL_Med", BTN.CANCELAR);
 		            $("#btnCerrarCAL_Med").click(function () {
@@ -84,10 +86,12 @@
 		            $("#mensLecturasCAL_Med").show();
 		            $("#btnCerrarCAL_Med").show();
 		        }
-		        if (lecturaRechazo.lecturasMalFormato.length > 0) {
+		        
+		        if (typeof lecturasMalFormatoExist !== "undefined") {
 		            crearTablaFormatoCAL_Med(setDataTablaFormatoCAL_Med(lecturaRechazo.lecturasMalFormato, lecturaRechazo.mapNombreColumnas));
 		        }
-		        if (lecturaRechazo.lecturasRechazadas.length > 0) {
+		        
+		        if (typeof lecturasRechazadasExist !== "undefined") {
 		            crearTablaInconsistenciaCAL_Med(setDataTablaInconsistenciaCAL_Med(lecturaRechazo.lecturasRechazadas, lecturaRechazo.mapaMensajes));
 		        }
 	        </c:otherwise>
