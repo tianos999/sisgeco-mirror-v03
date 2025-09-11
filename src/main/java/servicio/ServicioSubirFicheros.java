@@ -166,6 +166,7 @@ public class ServicioSubirFicheros {
 	private MetodosImportacion<RegistroInterpretadoBanBif> metodosImportacionBanBif;
 
     public String guardarFicheroCatastro(SubirFichero subirFichero) throws ExceptionUpDownFile {
+    	
         String rpta = "";
         boolean confirmaaccion = false;
         
@@ -260,13 +261,14 @@ public class ServicioSubirFicheros {
     public String guardarImagenesImpedimentoCas(SubirFicheroImagen subirFicheroImagen) throws ExceptionUpDownFile {
         String rpta = "";
         boolean confirmacion = Boolean.FALSE;
+        
         if (subirFicheroImagen != null && subirFicheroImagen.getIdAccion() != null) {
 
             String nombreArchivo = subirFicheroImagen.getNombreSubida();
             String nombreArchivoSubida = nombreArchivo.substring(nombreArchivo.indexOf(".") + 1);
             subirFicheroImagen.setNombreSubida(nombreArchivoSubida);
-
             TbResultados tbResultados;
+            
             try {
                 tbResultados = this.myDelegateCAS.getTbResultados(subirFicheroImagen.getIdAccion());
                 if (tbResultados != null) {
@@ -282,6 +284,7 @@ public class ServicioSubirFicheros {
                     subirFicheroImagen.setSubidaExitosa(false);
                     rpta = "ERROR: ACCIÓN NO PRESENTA RESULTADO REGISTRADO";
                 }
+                
                 if (confirmacion) {
                     this.myDelegateCAS.actualizarTbResultados(tbResultados);
                     try {
@@ -294,7 +297,6 @@ public class ServicioSubirFicheros {
                         verlog.warn("ERROR AL SUBIR IMAGEN", e);
                         rpta = "ERROR: NO SE PUDO CARGAR IMAGEN. DIRECTORIO DESTINO NO ENCONTRADO" + e.toString();
                     }
-
                 }
             } catch (Exception e) {
                 verlog.warn("guardarImagenesImpedimentoCas ----", e.toString());
@@ -306,6 +308,7 @@ public class ServicioSubirFicheros {
             rpta = "ERROR:EL ID ACCIÓN NO EXISTE";
             subirFicheroImagen.setSubidaExitosa(false);
         }
+        
         subirFicheroImagen.setMensajeGuardado(rpta);
         return rpta;
     }
@@ -819,6 +822,7 @@ public class ServicioSubirFicheros {
         for (int i = inicioFilaLectura; i < hoja.getRows(); i++) {
             me_TableBeanBindingFileExcelAvanceLecturas temp = new me_TableBeanBindingFileExcelAvanceLecturas();
             Cell celdaVerificacion = hoja.getCell(0, i);
+            
             if (!celdaVerificacion.getContents().trim().equalsIgnoreCase("Id. Lect")) {
                 try {
                     for (int j = inicioColumnaLectura; j < hoja.getColumns(); j++) {
@@ -832,16 +836,20 @@ public class ServicioSubirFicheros {
                 }
             }
         }
+        
         for (int i = 0; i < hoja.getColumns(); i++) {
             Cell celdaNombreCol = hoja.getCell(i, inicioNombreColumnas);
             String contents = celdaNombreCol.getContents();
+            
             if (contents == null || contents.isEmpty()) {
                 continue;
             }
+            
             int columna = celdaNombreCol.getColumn();
             String caracter = String.valueOf((char) (64 + columna + 1));
             mapNombreColumnas.put(caracter, contents);
         }
+        
         EvaluacionAvanceLecturas evaluacionLevantarLecturas = new EvaluacionAvanceLecturas();
         evaluacionLevantarLecturas.setLecturasConMalFormato(lecturasConMalFormato);
         evaluacionLevantarLecturas.setLecturasCorrectas(lecturasCorrectas);
@@ -2273,13 +2281,16 @@ public class ServicioSubirFicheros {
                 int idMesPeriodoPadronLecturas = cfal.getMesPeriodo();
                 verlog.info("verifica si las rutas de lecturas esta cerrada");
                 verificaRutasLecturasCerradas(idProvinciaPadronLecturas, idDistritoPadronLecturas);
+                
                 try {
                     TbCronogramaFacturacion cronogramaFacturacion = myDelegateFacturacion.obtenerCronograma(new TbCronogramaFacturacionPK(idAnioPeriodoPadronLecturas, idMesPeriodoPadronLecturas, idProvinciaPadronLecturas, idDistritoPadronLecturas, idCicloPadronLecturas));
+                    
                     if (cronogramaFacturacion != null) {
                         Fecha ahora = new Fecha();
                         int diaInicioTomaLecturas = new Fecha(cronogramaFacturacion.getFechaInicioTomaLecturas()).getAnio() * 365 + new Fecha(cronogramaFacturacion.getFechaInicioTomaLecturas()).getDiaAnio();
                         int diaFinTomaLecturas = new Fecha(cronogramaFacturacion.getFechaFinTomaLecturas()).getAnio() * 365 + new Fecha(cronogramaFacturacion.getFechaFinTomaLecturas()).getDiaAnio();
                         int dia_actual = ahora.getAnio() * 365 + ahora.getDiaAnio();
+                        
                         if (dia_actual >= diaInicioTomaLecturas && dia_actual <= diaFinTomaLecturas) {
                             verlog.info("buscar");
                             TbFileExcelPadronLecturas tbFileExcelPadronLecturas = this.myDelegateMedicion.buscarTbFileExcelPadronLecturas(idArchivo);
@@ -2294,15 +2305,14 @@ public class ServicioSubirFicheros {
                             verlog.info("fin");
                         } else {
                             if (dia_actual < diaInicioTomaLecturas) {
-                            throw new RuntimeException("NO PUEDE CARGAR AVANCE DE PADR&Oacute;N DE LECTURAS PARA ESTE PERIODO-DISTRITO-CICLO. DEBE CARGARSE DESDE FECHA DE INICIO DE TOMA DE LECTURAS: " + new Fecha(cronogramaFacturacion.getFechaInicioTomaLecturas()).getFecha());
+                            	throw new RuntimeException("NO PUEDE CARGAR AVANCE DE PADR&Oacute;N DE LECTURAS PARA ESTE PERIODO-DISTRITO-CICLO. DEBE CARGARSE DESDE FECHA DE INICIO DE TOMA DE LECTURAS: " + new Fecha(cronogramaFacturacion.getFechaInicioTomaLecturas()).getFecha());
                             } else if (dia_actual > diaFinTomaLecturas) {
-                            throw new RuntimeException("NO PUEDE CARGAR AVANCE DE PADR&Oacute;N DE LECTURAS PARA ESTE PERIODO-DISTRITO-CICLO. DEBE CARGARSE ANTES DE FECHA DE FIN DE TOMA DE LECTURAS: " + new Fecha(cronogramaFacturacion.getFechaFinTomaLecturas()).getFecha());
+                            	throw new RuntimeException("NO PUEDE CARGAR AVANCE DE PADR&Oacute;N DE LECTURAS PARA ESTE PERIODO-DISTRITO-CICLO. DEBE CARGARSE ANTES DE FECHA DE FIN DE TOMA DE LECTURAS: " + new Fecha(cronogramaFacturacion.getFechaFinTomaLecturas()).getFecha());
                             }
                         }
                     } else {
                         throw new RuntimeException("EL CRONOGRAMA PARA ESTE CICLO NO HA SIDO ESTABLECIDO");
                     }
-
                 } catch (RuntimeException ex) {
                     subirFicheroAvanceLecturas.setArchivoProcesado(Boolean.FALSE);
                     subirFicheroAvanceLecturas.setMensajeArchivoProcesado(ex.getMessage());
@@ -2320,6 +2330,7 @@ public class ServicioSubirFicheros {
         } else {
             eliminarArchivoAvanceLecturas(subirFicheroAvanceLecturas);
         }
+        
         return subirFicheroAvanceLecturas;
     }
     
@@ -2374,7 +2385,7 @@ public class ServicioSubirFicheros {
         ArrayList<ParseExcelException> suministrosConMalFormato = new ArrayList<ParseExcelException>(1);
         HashMap<String, String> mapNombreColumnas = new HashMap<String, String>();
         int inicioNombreColumnas = 0;
-        System.out.println("Rows : " + hoja.getRows() + " - columns: " + hoja.getColumns());
+        
         for (int i = 1; i < hoja.getRows(); i++) {
             Long temp = null;
             Cell celdaVerificacion = hoja.getCell(0, i);
@@ -2407,7 +2418,7 @@ public class ServicioSubirFicheros {
             String contents = celdaNombreCol.getContents();
             int columna = celdaNombreCol.getColumn();
             Character caracter = (char) (64 + columna + 1);
-            System.out.println("contents: " + contents + " - columna: " + columna + " - caracter: " + caracter);
+            
             if (contents == null || contents.isEmpty()) {
                 continue;
             }            

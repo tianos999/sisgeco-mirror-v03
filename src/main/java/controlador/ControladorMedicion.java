@@ -4287,14 +4287,16 @@ public class ControladorMedicion {
       @RequestParam(value = "parte") Integer p_parte,
       @RequestParam(value = "partes") Integer p_partes,
       @RequestParam(value = "datos") String p_datos) {
+	
     byte[] p_datos_decodificado = DatatypeConverter.parseBase64Binary(p_datos);
     archivosAvanceLecturas.asignarParte(p_nombre, p_parte, p_datos_decodificado);
+    
     if (archivosAvanceLecturas.verificarCompleto(p_nombre)) {
       Path path = Paths.get(archivosAvanceLecturas.obtenerRutaFisica(p_nombre));
+      
       try {
         Files.write(path, archivosAvanceLecturas.todos(p_nombre));
-        SubirFicheroAvanceLecturas rpta = servicioSubirFicheros
-            .procesarArchivoAvanceLecturas(archivosAvanceLecturas.obtenerRutaFisica(p_nombre));
+        SubirFicheroAvanceLecturas rpta = servicioSubirFicheros.procesarArchivoAvanceLecturas(archivosAvanceLecturas.obtenerRutaFisica(p_nombre));
         rpta.setSubidaExitosa(true);
         
         if (rpta.isSubidaExitosa()) {
@@ -4303,21 +4305,25 @@ public class ControladorMedicion {
           jsono.put("archivoProcesado", rpta.isArchivoProcesado());
           jsono.put("mensaje", rpta.getMensaje());
           jsono.put("mensajeArchivoProcesado", rpta.getMensajeArchivoProcesado());
-          jsono.put("lecturaRechazo", Utiles_Convert_Entidad_TO
-              .convierteLevantaLecturaRechazoATO(rpta.getLevantaLecturaRechazo()));
+          jsono.put("lecturaRechazo", Utiles_Convert_Entidad_TO.convierteLevantaLecturaRechazoATO(rpta.getLevantaLecturaRechazo()));
           return jsono.toString();
         } else {
           archivosAvanceLecturas.liberarMemoriaArchivo(p_nombre);
           return "No se pudo subir el archivo :|";
         }
       } catch (IOException ex) {
-        archivosAvanceLecturas.liberarMemoriaArchivo(p_nombre);
-        ex.printStackTrace();
-        verlog.warn("uploadArchivoAvanceLecturas1.htm", ex);
+		archivosAvanceLecturas.liberarMemoriaArchivo(p_nombre);
+		ex.printStackTrace();
+		verlog.warn("uploadArchivoAvanceLecturas1.htm", ex);
+      } catch (Exception ex) {
+		  archivosAvanceLecturas.liberarMemoriaArchivo(p_nombre);
+	      ex.printStackTrace();
+	      verlog.warn("uploadArchivoAvanceLecturas1.htm", ex);
       }
     } else {
       return "true";
     }
+    
     return "";
   }
 

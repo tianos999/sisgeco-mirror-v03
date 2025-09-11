@@ -2229,9 +2229,7 @@ public class AdministrarPadronLecturasDAO implements AdministrarPadronLecturasDA
   @Override
   public TbHistoricoLecturas buscarHistoricoLecturas(Session s, Long idHistorico)
       throws RuntimeException {
-    TbHistoricoLecturas tbHistoricoLecturas = null;
-    tbHistoricoLecturas = this.tbHistoricoLecturasTFacadeLocal.find(s, idHistorico);
-    return tbHistoricoLecturas;
+	  return this.tbHistoricoLecturasTFacadeLocal.find(s, idHistorico);
   }
 
   @Override
