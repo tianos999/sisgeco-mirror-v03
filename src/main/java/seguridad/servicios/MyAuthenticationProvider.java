@@ -13,6 +13,7 @@ import org.springframework.security.authentication.dao.AbstractUserDetailsAuthen
 import org.springframework.security.core.AuthenticationException;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.core.userdetails.UserDetailsService;
+import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.web.context.ContextLoader;
@@ -25,105 +26,103 @@ import sisgeco.seguridad.helper.Fecha;
 @Service
 public class MyAuthenticationProvider extends AbstractUserDetailsAuthenticationProvider {
 
-  private static final Logger verlog = LoggerFactory.getLogger(MyAuthenticationProvider.class);
-	
-  private final UserDetailsService myUserDetailsService;
-  private final SeguridadDelegate gestionDelegate;
-  private final BusinessPagosLocal businessPagos;
-  private final PasswordEncoder passwordEncoder;
+	private static final Logger verlog = LoggerFactory.getLogger(MyAuthenticationProvider.class);
 
-  @Autowired
-  public MyAuthenticationProvider(
-      BusinessPagosLocal businessPagos, PasswordEncoder passwordEncoder,
-      SeguridadDelegate gestionDelegate,
-      UserDetailsService myUserDetailsService) {
-	  
-    this.myUserDetailsService = myUserDetailsService;
-    this.gestionDelegate = gestionDelegate;
-    this.businessPagos = businessPagos;
-    this.passwordEncoder = passwordEncoder;
-  }
+	private final UserDetailsService myUserDetailsService;
+	private final SeguridadDelegate gestionDelegate;
+	private final BusinessPagosLocal businessPagos;
+	private final PasswordEncoder passwordEncoder;
 
-  @Override
-  protected void additionalAuthenticationChecks(UserDetails userDetails,
-      UsernamePasswordAuthenticationToken authentication) throws AuthenticationException {
-    if (!passwordEncoder.matches(authentication.getCredentials().toString(),
-        userDetails.getPassword())) {
-      throw new BadCredentialsException("Credenciales inválidas");
-    }
-  }
+	@Autowired
+	public MyAuthenticationProvider(BusinessPagosLocal businessPagos, PasswordEncoder passwordEncoder,
+			SeguridadDelegate gestionDelegate, UserDetailsService myUserDetailsService) {
+		this.myUserDetailsService = myUserDetailsService;
+		this.gestionDelegate = gestionDelegate;
+		this.businessPagos = businessPagos;
+		this.passwordEncoder = passwordEncoder;
+	}
 
-  @Override
-  protected UserDetails retrieveUser(String eposta,
-      UsernamePasswordAuthenticationToken authentication) throws AuthenticationException {
-    UserDetails loadedUser;
-    loadedUser = myUserDetailsService.loadUserByUsername(eposta);
-    PojoSeguridadMensaje msj = null;
-    int ban = -1;
-    Boolean ejecutarHoy = Boolean.FALSE;
-    Fecha fechaActual = new Fecha();
-    try {
-      msj = gestionDelegate.verificarUsuario(eposta, authentication.getCredentials().toString());
-      if (msj.getBan() == 1) {
-        if (("47309510".equals(eposta) || "44119626".equals(eposta)) && fechaActual.getHora() > 6) {
-          Session s = null;
-          try {
+	@Override
+	protected void additionalAuthenticationChecks(UserDetails userDetails, UsernamePasswordAuthenticationToken authentication) throws AuthenticationException {
+		if (!passwordEncoder.matches(authentication.getCredentials().toString(), userDetails.getPassword())) {
+			throw new BadCredentialsException("Credenciales inválidas");
+		}
+	}
 
-            s = Sesion.getSesionComercial();
-            String hql = "FROM TbPagoProgramadoEjecucion WHERE fecha = :fecha";
-            TbPagoProgramadoEjecucion tbPagoProgramadoEjecucionHoy = s.createQuery(hql,
-                    TbPagoProgramadoEjecucion.class).setParameter("fecha", fechaActual.getDate())
-                .uniqueResult();
+	@Override
+	protected UserDetails retrieveUser(String eposta, UsernamePasswordAuthenticationToken authentication) throws AuthenticationException {
+		
+		PojoSeguridadMensaje msj = null;
+		
+		try {
+			UserDetails loadedUser = myUserDetailsService.loadUserByUsername(eposta);
+			Boolean ejecutarHoy = Boolean.FALSE;
+			Fecha fechaActual = new Fecha();
+			msj = gestionDelegate.verificarUsuario(eposta, authentication.getCredentials().toString());
 
-            if (tbPagoProgramadoEjecucionHoy == null) {
-              ejecutarHoy = Boolean.TRUE;
-              //Guardamos ejecucion
-              TbPagoProgramadoEjecucion tbPagoProgramadoEjecucion = new TbPagoProgramadoEjecucion();
-              tbPagoProgramadoEjecucion.setDniUsuario(eposta);
-              tbPagoProgramadoEjecucion.setFecha(new Fecha().getDate());
-              tbPagoProgramadoEjecucion.setFechaRegistro(fechaActual.getDate());
-              tbPagoProgramadoEjecucion.setObservacion(
-                  "PAGO PROGRAMADO ACTIVADO POR USUARIO " + eposta + " EN INICIO DE SESIÓN");
-              s.persist(tbPagoProgramadoEjecucion);
-              s.flush();
-            } else {
-              System.out.println("Ya se ha ejecutado hoy");
-            }
-          } catch (Exception ex) {
-            System.out.println("throw ex");
-          } finally {
-            Sesion.cerrarSession(s);
-            System.out.println("FIN GUARDAMOS TABLA TbPagoProgramadoEjecucion");
-          }
-          if (ejecutarHoy) {
-            //Ejecutamos Pago programado
-            try {
-              System.out.println(">>> EJECUTANDO PAGO PROGRAMADO ACTIVADO POR USUARIO " + eposta);
-              verlog.info(">>> EJECUTANDO PAGO PROGRAMADO ACTIVADO POR USUARIO " + eposta);
-              Boolean a = businessPagos.pagarSuministrosPagoProgramado();
-            } catch (Exception e) {
-              System.out.println(">>> ERROR AL EJECUTAR PAGO PROGRAMADO ACTIVADO POR USUARIO");
-              verlog.info(
-                  ">>> ERROR AL EJECUTAR PAGO PROGRAMADO ACTIVADO POR USUARIO " + e.getMessage());
-            } finally {
-              Sesion.cerrarSession(s);
-              System.out.println(">>> FIN DE EJECUCIÓN PAGO PROGRAMADO ACTIVADO POR USUARIO");
-              verlog.info(">>> FIN DE EJECUCIÓN PAGO PROGRAMADO ACTIVADO POR USUARIO.");
-            }
-          }
-        }
-        return loadedUser;
-      } else {
-        WebApplicationContext context = ContextLoader.getCurrentWebApplicationContext();
-        assert context != null;
-        Objects.requireNonNull(context.getServletContext()).setAttribute("MOTIVO_ERROR_LOGUEO", msj.getMensaje());
-      }
-    } catch (Exception ex) {
-      System.out.println(">>>>>>ERROR");
-      verlog.warn("retrieveUser", ex);
-    }
-    
-    assert msj != null;
-    throw new BadCredentialsException(msj.getMensaje());
-  }
+			if (msj.getBan() == 1) {
+				if (("47309510".equals(eposta) || "44119626".equals(eposta)) && fechaActual.getHora() > 6) {
+					Session s = null;
+
+					try {
+						s = Sesion.getSesionComercial();
+						String hql = "FROM TbPagoProgramadoEjecucion WHERE fecha = :fecha";
+						TbPagoProgramadoEjecucion tbPagoProgramadoEjecucionHoy = s
+							.createQuery(hql, TbPagoProgramadoEjecucion.class)
+							.setParameter("fecha", fechaActual.getDate())
+							.uniqueResult();
+
+						if (tbPagoProgramadoEjecucionHoy == null) {
+							ejecutarHoy = Boolean.TRUE;
+							// Guardamos ejecucion
+							TbPagoProgramadoEjecucion tbPagoProgramadoEjecucion = new TbPagoProgramadoEjecucion();
+							tbPagoProgramadoEjecucion.setDniUsuario(eposta);
+							tbPagoProgramadoEjecucion.setFecha(new Fecha().getDate());
+							tbPagoProgramadoEjecucion.setFechaRegistro(fechaActual.getDate());
+							tbPagoProgramadoEjecucion.setObservacion("PAGO PROGRAMADO ACTIVADO POR USUARIO " + eposta + " EN INICIO DE SESIÓN");
+							s.persist(tbPagoProgramadoEjecucion);
+							s.flush();
+						}
+					} catch (Exception ex) {
+						verlog.warn("retrieveUser-01", ex);
+					} finally {
+						Sesion.cerrarSession(s);
+					}
+
+					if (ejecutarHoy) {
+						// Ejecutamos Pago programado
+						try {
+							verlog.info(">>> EJECUTANDO PAGO PROGRAMADO ACTIVADO POR USUARIO " + eposta);
+							Boolean a = businessPagos.pagarSuministrosPagoProgramado();
+						} catch (Exception e) {
+							verlog.info(">>> ERROR AL EJECUTAR PAGO PROGRAMADO ACTIVADO POR USUARIO " + e.getMessage());
+						} finally {
+							Sesion.cerrarSession(s);
+							verlog.info(">>> FIN DE EJECUCIÓN PAGO PROGRAMADO ACTIVADO POR USUARIO.");
+						}
+					}
+				}
+				return loadedUser;
+			} else {
+				WebApplicationContext context = ContextLoader.getCurrentWebApplicationContext();
+				assert context != null;
+				Objects.requireNonNull(context.getServletContext()).setAttribute("MOTIVO_ERROR_LOGUEO", msj.getMensaje());
+			}
+		} catch (UsernameNotFoundException e) {
+			WebApplicationContext context = ContextLoader.getCurrentWebApplicationContext();
+			assert context != null;
+			Objects.requireNonNull(context.getServletContext()).setAttribute("MOTIVO_ERROR_LOGUEO", e.getMessage());
+			verlog.warn("retrieveUser", e);
+		} catch (Exception e) {
+			verlog.warn("retrieveUser", e);
+		}
+		
+		String out = "Metodo retrieveUser: Hubo un error durante el Login";
+		
+		if (msj != null) {
+			out = msj.getMensaje();
+		}
+		
+		throw new BadCredentialsException(out);
+	}
 }

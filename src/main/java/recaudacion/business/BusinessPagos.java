@@ -2140,11 +2140,9 @@ public class BusinessPagos implements BusinessPagosLocal {
             pagoRecibo.getMotivoRegularizacion());
       }
       
-      if (tx != null && tx.isActive()) {
-    	  s.flush();  
-    	  tx.commit();
-       }
-
+      tx = Ses.beginTransaction(s);
+	  s.flush();  
+	  tx.commit();
     } catch (Exception e) {
       verlog.warn("BusinessPagos, pagarDocumentosSuministro-------->" + e.getMessage(), e);
       if (tx != null) {
