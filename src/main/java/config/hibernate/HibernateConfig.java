@@ -7,6 +7,7 @@ import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.context.annotation.Primary;
+import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.orm.hibernate5.HibernateTransactionManager;
 import org.springframework.orm.hibernate5.LocalSessionFactoryBean;
 import org.springframework.transaction.annotation.EnableTransactionManagement;
@@ -68,6 +69,11 @@ public class HibernateConfig {
 	public HibernateTransactionManager txSeguridad(
 	@Qualifier("SessionFactorySisgecoSeguridad") SessionFactory sf) {
 		return new HibernateTransactionManager(sf);
+	}
+
+	@Bean
+	public JdbcTemplate jdbcTemplate(@Qualifier("comercialDs") DataSource dataSource) {
+		return new JdbcTemplate(dataSource);
 	}
 	
 	private LocalSessionFactoryBean buildFactory(DataSource ds, String... packages) {

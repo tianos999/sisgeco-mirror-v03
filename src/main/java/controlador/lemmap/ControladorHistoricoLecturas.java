@@ -49,9 +49,10 @@ public class ControladorHistoricoLecturas {
 		);
 	}
 
-	@PostMapping("/registrar-lecturas")
+	@PostMapping("/registrar-lecturas.htm")
 	public ResponseEntity<ApiResponse<?>> registrarLecturas(
-			@RequestBody @NotEmpty(message = "No se puede enviar una lista vacia") List<@Valid RegistroLecturasDTO> registroLecturasDTO) {
+		@RequestBody @NotEmpty(message = "No se puede enviar una lista vacia") 
+		List<@Valid RegistroLecturasDTO> registroLecturasDTO) {
 		return ResponseEntity.ok(
 			ApiResponse.success(
 				historicoLecturasService.registrarLecturasBatch(registroLecturasDTO), 

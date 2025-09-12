@@ -4,13 +4,14 @@ import java.sql.Date;
 import java.util.List;
 
 import org.springframework.stereotype.Repository;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.jdbc.core.JdbcTemplate;
 import pojo.RegistroLecturasDTO;
 
 @Repository
 public class DelegateHistoricoLecturasBatch {
 	
-	// ADRIANO
+	@Autowired
 	private JdbcTemplate jdbcTemplate;
 
 	// @Override -- CHEQUEAR CON ADRIAN - SI DESEA CREAR INTERFACE

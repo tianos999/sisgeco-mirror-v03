@@ -26,16 +26,16 @@ public class DelegateHistoricoLecturas {
 			String hql = """
 				SELECT * 
 				FROM f_obtener_historico_lecturas(
-				:anio, :mes, :provincia, :distrito, :ciclo,:tipoCliente)""";
+				:anio, :mes, :provincia, :distrito, :ciclo, :tipoCliente)""";
 
 			lst = s.createNativeQuery(hql, PadronLecturasDTO.class)
-					.setParameter("anio", anio, Integer.class)
-					.setParameter("mes", mes, Integer.class)
-					.setParameter("provincia", provincia, Integer.class)
-					.setParameter("distrito", distrito, Integer.class)
-					.setParameter("ciclo", ciclo, Integer.class)
-					.setParameter("tipoCliente", tipoCliente, Integer.class)
-					.list();
+				.setParameter("anio", anio, Integer.class)
+				.setParameter("mes", mes, Integer.class)
+				.setParameter("provincia", provincia, Integer.class)
+				.setParameter("distrito", distrito, Integer.class)
+				.setParameter("ciclo", ciclo, Integer.class)
+				.setParameter("tipoCliente", tipoCliente, Integer.class)
+				.list();
 		} catch (Exception e) {
 			throw e;
 		} finally {
@@ -46,32 +46,32 @@ public class DelegateHistoricoLecturas {
 	}
 	
 	// @Override -- CHEQUEAR CON ADRIAN - SI DESEA CREAR INTERFACE
-		public int registrarLecturas(Long id, Integer lectura, Date fechaLectura) throws Exception {
+	public int registrarLecturas(Long id, Integer lectura, Date fechaLectura) throws Exception {
 
-			Session s = null;
-			int updatedCount = 0;
+		Session s = null;
+		int updatedCount = 0;
 
-			try {
-				s = Sesion.getSesionComercial();
+		try {
+			s = Sesion.getSesionComercial();
 
-				String sql = """
-					UPDATE HistoricoLecturas HL
-					SET HL.lecturaDiametroMayor = :lectura,
-					HL.fechaLectura = :fechaLectura
-					WHERE HL.numHistoricoLecturas = :id""";
+			String sql = """
+				UPDATE HistoricoLecturas HL
+				SET HL.lecturaDiametroMayor = :lectura,
+				HL.fechaLectura = :fechaLectura
+				WHERE HL.numHistoricoLecturas = :id""";
 
-				MutationQuery mutationQuery = s.createMutationQuery(sql)
-						.setParameter("id", id, Long.class)
-						.setParameter("lectura", lectura, Integer.class)
-						.setParameter("fechaLectura", fechaLectura, Date.class);
-				
-				updatedCount = mutationQuery.executeUpdate();
-			} catch (Exception e) {
-				throw e;
-			} finally {
-				Sesion.cerrarSession(s);
-			}
-
-			return updatedCount;
+			MutationQuery mutationQuery = s.createMutationQuery(sql)
+				.setParameter("id", id, Long.class)
+				.setParameter("lectura", lectura, Integer.class)
+				.setParameter("fechaLectura", fechaLectura, Date.class);
+			
+			updatedCount = mutationQuery.executeUpdate();
+		} catch (Exception e) {
+			throw e;
+		} finally {
+			Sesion.cerrarSession(s);
 		}
+
+		return updatedCount;
+	}
 }
