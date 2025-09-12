@@ -61,7 +61,8 @@ import seguridad.servicios.MyAuthenticationSuccessHandler;
 	"tareasprogramada",
 	"tesoreria",
 	"to",
-	"vma"
+	"vma",
+	"lemmap"
 })
 @Configuration
 @EnableWebSecurity

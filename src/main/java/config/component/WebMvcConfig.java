@@ -1,7 +1,6 @@
 package config.component;
 
 import comercial.context.spring.ContextoAplicacionAware;
-import controlador.ControladorSeguridad;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.ComponentScan;
 import org.springframework.context.annotation.Configuration;
@@ -60,7 +59,8 @@ import org.thymeleaf.templateresolver.ClassLoaderTemplateResolver;
 	"tareasprogramada",
 	"tesoreria",
 	"to",
-	"vma"
+	"vma",
+	"lemmap"
 })
 @Configuration
 @EnableWebMvc

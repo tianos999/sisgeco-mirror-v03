@@ -14,7 +14,6 @@ import jakarta.servlet.ServletContext;
 import jakarta.servlet.ServletRegistration;
 import jakarta.servlet.SessionCookieConfig;
 
-import org.springframework.context.annotation.Bean;
 import org.springframework.security.web.session.HttpSessionEventPublisher;
 import org.springframework.web.WebApplicationInitializer;
 import org.springframework.web.context.ContextLoaderListener;
@@ -22,7 +21,6 @@ import org.springframework.web.context.support.AnnotationConfigWebApplicationCon
 import org.springframework.web.servlet.DispatcherServlet;
 import org.springframework.web.filter.CharacterEncodingFilter;
 import org.springframework.web.filter.DelegatingFilterProxy;
-import org.springframework.web.multipart.support.StandardServletMultipartResolver;
 
 import seguridad.servicios.MySessionListener;
 import seguridad.servicios.MyServletContextListener;
@@ -89,7 +87,8 @@ public class WebAppInitializer implements WebApplicationInitializer {
 			"tareasprogramada",
 			"tesoreria", 
 			"to", 
-			"vma"
+			"vma",
+			"lemmap"
 		);
 		
 		servletContext.addListener(new ContextLoaderListener(rootContext));
