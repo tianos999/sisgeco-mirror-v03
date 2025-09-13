@@ -2187,7 +2187,8 @@ public class ControladorMedicion {
           lista = delegateMedicion.emitirPadronLecturas(id_provincia, id_distrito, anio, mes, id_sector, numRutaLectura, id_ciclo);
           
           if (lista != null && lista.size() > 0) {
-            archivoExcelPadronLecturasPorSector(lista, request, res, fileName, false);
+            archivoExcelPadronLecturasPorSector(lista, request, res, fileName, true);
+            // boolean enviarRed= estaba como FALSE, se cambio a TRUE por testing
           }
           
           String comando = "tar -C " + directorioTmp + " -czvf " + miDir.getAbsolutePath() + ".tar.gz " + miDir.getName();
@@ -2827,12 +2828,14 @@ public class ControladorMedicion {
       int mes = Util_Request.getInt(req, "mes");
       int anio = Util_Request.getInt(req, "anio");
       int fuente01 = 16, fuente02 = 14, fuente03 = 12, fuente04 = 9;
+      
       File miFile = new File(fileName);
       WritableWorkbook workbook = Workbook.createWorkbook(miFile);
       WritableSheet sheet = workbook.createSheet("padronlecturas", 0);
       sheet.setPageSetup(PageOrientation.LANDSCAPE);
       SheetSettings sheetSetting = sheet.getSettings();
       sheetSetting.setScaleFactor(75);
+      
       WritableFont wf = new WritableFont(WritableFont.TIMES, fuente01, WritableFont.BOLD, true);
       wf.setColour(Colour.BLACK);
 
@@ -2901,10 +2904,8 @@ public class ControladorMedicion {
       sheet.addCell(labelInfoSector);
       Label labelInfoCiclo = new Label(0, 4, "CICLO", cfInfoEspecial);
       sheet.addCell(labelInfoCiclo);
-
       Label labelPeriodo = new Label(3, 1, "PERIODO: " + Funciones.parseId("" + mes, 2) + "-" + anio, cfInfo);
       sheet.addCell(labelPeriodo);
-
       Label label = new Label(0, 6, "SEC. LECT.", cf);
       sheet.addCell(label);
       Label label2 = new Label(1, 6, "SUMINISTRO", cf);
@@ -3047,8 +3048,7 @@ public class ControladorMedicion {
       
       i = 7;
       for (me_TableBeanBinding_EmitirPadronLecturas temp : lista) {
-        Label etiqueta = new Label(24, i++, String.valueOf(temp.getIdHistorico()),
-            WritableWorkbook.HIDDEN_STYLE);
+        Label etiqueta = new Label(24, i++, String.valueOf(temp.getIdHistorico()), WritableWorkbook.HIDDEN_STYLE);
         sheet.addCell(etiqueta);
       }
       
@@ -4291,12 +4291,26 @@ public class ControladorMedicion {
     byte[] p_datos_decodificado = DatatypeConverter.parseBase64Binary(p_datos);
     archivosAvanceLecturas.asignarParte(p_nombre, p_parte, p_datos_decodificado);
     
-    if (archivosAvanceLecturas.verificarCompleto(p_nombre)) {
+    if (!archivosAvanceLecturas.verificarCompleto(p_nombre)) {
+      return String.format("Excel %s aun esta en proceso.", p_nombre);
+    }
+    
       Path path = Paths.get(archivosAvanceLecturas.obtenerRutaFisica(p_nombre));
       
       try {
-        Files.write(path, archivosAvanceLecturas.todos(p_nombre));
-        SubirFicheroAvanceLecturas rpta = servicioSubirFicheros.procesarArchivoAvanceLecturas(archivosAvanceLecturas.obtenerRutaFisica(p_nombre));
+        byte[] todos = archivosAvanceLecturas.todos(p_nombre);
+        
+        if (todos != null) {
+          Files.write(path, todos);
+        }
+        
+        String rutaFisica = archivosAvanceLecturas.obtenerRutaFisica(p_nombre);
+        
+        if (StringUtils.isBlank(rutaFisica)) {
+          return "true";
+        }
+        
+        SubirFicheroAvanceLecturas rpta = servicioSubirFicheros.procesarArchivoAvanceLecturas(rutaFisica);
         rpta.setSubidaExitosa(true);
         
         if (rpta.isSubidaExitosa()) {
@@ -4320,10 +4334,7 @@ public class ControladorMedicion {
 	      ex.printStackTrace();
 	      verlog.warn("uploadArchivoAvanceLecturas1.htm", ex);
       }
-    } else {
-      return "true";
-    }
-    
+      
     return "";
   }
 

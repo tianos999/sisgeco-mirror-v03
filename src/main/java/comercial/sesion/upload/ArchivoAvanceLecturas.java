@@ -28,6 +28,11 @@ public class ArchivoAvanceLecturas {
         byte[] rpta = new byte[0];
         for (int i = 0; i < archivoBinario.length; i++) {
             byte[] archivoBinario1 = archivoBinario[i];
+            
+            if (rpta == null || archivoBinario1 == null) {
+              continue;
+            }
+            
             rpta = unir2Arrays(rpta, archivoBinario1);
         }
         return rpta;

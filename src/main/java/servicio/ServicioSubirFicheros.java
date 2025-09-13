@@ -240,7 +240,6 @@ public class ServicioSubirFicheros {
                         verlog.warn("ERROR SUBIR ARCHIVO", e);
                         rpta = "ERROR: NO SE PUDO CARGAR ARCHIVO. DIRECTORIO DESTINO NO ENCONTRADO" + e.toString();
                     }
-
                 } else {
                     subirFichero.setSubidaExitosa(false);
                 }
@@ -318,15 +317,19 @@ public class ServicioSubirFicheros {
     }
 
     private void eliminarArchivoAvanceLecturas(SubirFicheroAvanceLecturas subirFicheroAvanceLecturas) {
-        File file = new File(directorioDestino + subirFicheroAvanceLecturas.getNombreNeoFile());
-        file.delete();
-        subirFicheroAvanceLecturas.setMensaje("ARCHIVO NULO");
-        subirFicheroAvanceLecturas.setSubidaExitosa(false);
+      
+      String directorio = directorioDestino != null ? directorioDestino : "";
+      String pathname = directorio + subirFicheroAvanceLecturas.getNombreNeoFile();
+      
+      File file = new File(pathname);
+      file.delete();
+      subirFicheroAvanceLecturas.setMensaje("ARCHIVO NULO");
+      subirFicheroAvanceLecturas.setSubidaExitosa(false);
     }
 
     private void asignarDatoAvanceLecturas(me_TableBeanBindingFileExcelAvanceLecturas temp, Cell celda) throws ParseExcelException {
         switch (celda.getColumn()) {
-            case 24:
+            case 24: // COLUMNA "Y"
                 temp.setIdHistoricoLecturas(ParseExcel.getContenidoLong(celda));
                 break;
             case 1:
@@ -410,7 +413,11 @@ public class ServicioSubirFicheros {
         return esImpedimento;
     }
 
-    private void cargarAvanceLectura(EvaluacionAvanceLecturas evaluacionAvanceLecturas, SubirFicheroAvanceLecturas subirFicheroAvanceLecturas, TbFileExcelPadronLecturas tbFileExcelPadronLecturas, int idProvinciaPadronLecturas, int idDistritoPadronLecturas) throws Exception {
+    private void cargarAvanceLectura(EvaluacionAvanceLecturas evaluacionAvanceLecturas, 
+        SubirFicheroAvanceLecturas subirFicheroAvanceLecturas, 
+        TbFileExcelPadronLecturas tbFileExcelPadronLecturas, 
+        int idProvinciaPadronLecturas, int idDistritoPadronLecturas) throws Exception {
+      
         ArrayList<me_TableBeanBindingFileExcelAvanceLecturas> lecturasCorrectas = evaluacionAvanceLecturas.getLecturasCorrectas();
 
         try {
@@ -419,14 +426,25 @@ public class ServicioSubirFicheros {
             List<se_TableBeanBinding_UsuariosPorSistema> lista = seguridadDelegate.listaUsuariosPorSistema(Parametro.IdArea_MEDICION.getInt());
             subirFicheroAvanceLecturas.setArchivoProcesado(true);
             TbDistrito tbDistrito = servicioListas.buscarDistrito(tbFileExcelPadronLecturas.getIdProvincia(), tbFileExcelPadronLecturas.getIdDistrito());
-
-            subirFicheroAvanceLecturas.setMensajeArchivoProcesado("PADR&Oacute;N DE LECTURAS DE " + tbDistrito.getTbProvincia().getDescripcionProvincia() + "-" + tbDistrito.getDescripcionDistrito() + ",CICLO " + tbFileExcelPadronLecturas.getIdCiclo() + ", SECTOR " + tbFileExcelPadronLecturas.getIdSector() + "; SE HA CARGADO CORRECTAMENTE, LISTA PARA CRITICAR");
+            
+            String msg = String.format("PADR&Oacute;N DE LECTURAS DE %s - %s, CICLO %s, SECTOR %s; SE HA CARGADO CORRECTAMENTE, LISTA PARA CRITICAR", 
+                tbDistrito.getTbProvincia().getDescripcionProvincia(),
+                tbDistrito.getDescripcionDistrito(),
+                tbFileExcelPadronLecturas.getIdCiclo(),
+                tbFileExcelPadronLecturas.getIdSector()
+            );
+            
+            subirFicheroAvanceLecturas.setMensajeArchivoProcesado(msg);
+            
             for (se_TableBeanBinding_UsuariosPorSistema usu : lista) {
                 int idProvinciaUsuario = usu.getProvincia();
                 int idDistritoUsuario = usu.getDistrito();
                 if (idProvinciaUsuario == 0 || (idProvinciaUsuario == idProvinciaPadronLecturas && (idDistritoUsuario == 0 || idDistritoUsuario == idDistritoPadronLecturas))) {
-                    administrarAlertasDAO.guardarNotificacion(servicioUsuario.getDniUsuario(), usu.getId_usuario(), subirFicheroAvanceLecturas.getMensajeArchivoProcesado());
-
+                    administrarAlertasDAO.guardarNotificacion(
+                      servicioUsuario.getDniUsuario(), 
+                      usu.getId_usuario(), 
+                      subirFicheroAvanceLecturas.getMensajeArchivoProcesado()
+                    );
                 }
             }
         } catch (Exception re) {
@@ -807,7 +825,8 @@ public class ServicioSubirFicheros {
             throw new RuntimeException("ARCHIVO DE PADRON DE LECTURAS NO ENCONTRADO");
         }
         if (tbFileExcelPadronLecturas.getFlagProcesado()) {
-            throw new RuntimeException("PADRON DE LECTURAS YA HA SIDO PROCESADO");
+            String msg = String.format("PADRON DE LECTURAS YA HA SIDO PROCESADO, ID: %s", tbFileExcelPadronLecturas.getIdArchivo());
+            throw new RuntimeException(msg);
         }
     }
 
@@ -965,7 +984,7 @@ public class ServicioSubirFicheros {
         for (TbRutaLectura tbRutaLectura : rutasLectura) {
             if (tbRutaLectura.getFlagRutaCerrada()) {
                 String msg = String.format(
-            		"LAS SIGUIENTE RUTA SE ENCUENTRA CERRADA. <ul><li style='text-align: left;'>ID: '%s'</li><li style='text-align: left;'>DESCRIPCION: '%s'</li></ul>", 
+            		"LA SIGUIENTE RUTA SE ENCUENTRA CERRADA. <ul><li style='text-align: left;'>ID: '%s'</li><li style='text-align: left;'>DESCRIPCION: '%s'</li></ul>", 
             		tbRutaLectura.getNumCorrRutaLectura(),
             		tbRutaLectura.getDescripcion()
         		);
@@ -2280,6 +2299,8 @@ public class ServicioSubirFicheros {
                 int idAnioPeriodoPadronLecturas = cfal.getAnioPeriodo();
                 int idMesPeriodoPadronLecturas = cfal.getMesPeriodo();
                 verlog.info("verifica si las rutas de lecturas esta cerrada");
+                
+                // RUTA CERRADA -- COMENTADO DURANTE TESTING :: 009977A
                 verificaRutasLecturasCerradas(idProvinciaPadronLecturas, idDistritoPadronLecturas);
                 
                 try {
@@ -2295,14 +2316,22 @@ public class ServicioSubirFicheros {
                             verlog.info("buscar");
                             TbFileExcelPadronLecturas tbFileExcelPadronLecturas = this.myDelegateMedicion.buscarTbFileExcelPadronLecturas(idArchivo);
                             verlog.info("evaluar archivo excel");
-                            evaluarTbFileExcelPadronLecturas(tbFileExcelPadronLecturas);
-                            verlog.info("evaluar registros del excel");
-                            EvaluacionAvanceLecturas evaluacionAvanceLecturas = obtenerEvaluacionAvanceLecturas(hoja);
-                            verlog.info("evaluar inconsistencias");
-                            evaluarInconsistenciasRegistrosAvanceLecturas(evaluacionAvanceLecturas, subirFicheroAvanceLecturas, tbFileExcelPadronLecturas.getIdArchivo());
-                            verlog.info("cargar avance ce lecturas");
-                            cargarAvanceLectura(evaluacionAvanceLecturas, subirFicheroAvanceLecturas, tbFileExcelPadronLecturas, idProvinciaPadronLecturas, idDistritoPadronLecturas);
-                            verlog.info("fin");
+                            
+                            if (tbFileExcelPadronLecturas != null) {
+                              // EXISTE EXCEL PADRON? -- COMENTADO DURANTE TESTING :: 009977A
+                              evaluarTbFileExcelPadronLecturas(tbFileExcelPadronLecturas);
+                              
+                              verlog.info("evaluar registros del excel");
+                              EvaluacionAvanceLecturas evaluacionAvanceLecturas = obtenerEvaluacionAvanceLecturas(hoja);
+                              verlog.info("evaluar inconsistencias");
+                              evaluarInconsistenciasRegistrosAvanceLecturas(evaluacionAvanceLecturas, subirFicheroAvanceLecturas, tbFileExcelPadronLecturas.getIdArchivo());
+                              verlog.info("cargar avance ce lecturas");
+                              cargarAvanceLectura(evaluacionAvanceLecturas, subirFicheroAvanceLecturas, tbFileExcelPadronLecturas, idProvinciaPadronLecturas, idDistritoPadronLecturas);
+                              verlog.info("fin");
+                            } else {
+                              String msg = String.format("TbFileExcelPadronLecturas: no se encontraron registros, buscando con ID %s", idArchivo);
+                              throw new RuntimeException(msg);
+                            }
                         } else {
                             if (dia_actual < diaInicioTomaLecturas) {
                             	throw new RuntimeException("NO PUEDE CARGAR AVANCE DE PADR&Oacute;N DE LECTURAS PARA ESTE PERIODO-DISTRITO-CICLO. DEBE CARGARSE DESDE FECHA DE INICIO DE TOMA DE LECTURAS: " + new Fecha(cronogramaFacturacion.getFechaInicioTomaLecturas()).getFecha());

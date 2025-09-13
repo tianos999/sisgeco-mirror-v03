@@ -41,11 +41,23 @@ public class ArchivosAvanceLecturas {
     }
 
     public void asignarParte(String nombre, Integer parte, byte[] datos) {
-        listadoArchivos.get(nombre).getArchivoBinario()[parte] = datos;
+      
+      ArchivoAvanceLecturas aal = listadoArchivos.get(nombre);
+      
+      if (aal != null) {
+        aal.getArchivoBinario()[parte] = datos;
+      }
     }
 
     public boolean verificarCompleto(String nombre) {
-        return listadoArchivos.get(nombre).verificarCompleto();
+      
+      ArchivoAvanceLecturas aal = listadoArchivos.get(nombre);
+      
+      if (aal != null) {
+        return aal.verificarCompleto();
+      }
+      
+        return false;
     }
 
     public String obtenerRutaFisica(String nombre) {
@@ -53,7 +65,14 @@ public class ArchivosAvanceLecturas {
     }
 
     public byte[] todos(String nombre) {
-        return listadoArchivos.get(nombre).todos();
+      
+      ArchivoAvanceLecturas aal = listadoArchivos.get(nombre);
+      
+      if (aal != null) {
+        return aal.todos();
+      }
+      
+        return null;
     }
 
     public void liberarMemoriaArchivo(String nombre) {

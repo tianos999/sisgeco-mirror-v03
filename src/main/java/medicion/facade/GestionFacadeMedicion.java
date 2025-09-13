@@ -442,9 +442,7 @@ public class GestionFacadeMedicion implements GestionFacadeMedicionRemote {
 
 	@Override
 	public List<TbMedicionCodigos> buscarCodigosLectura() throws RuntimeException {
-		List<TbMedicionCodigos> listaCodigosLectura = null;
-		listaCodigosLectura = administrarPadronLecturasBusinessLocal.buscarCodigosLectura();
-		return listaCodigosLectura;
+	  return administrarPadronLecturasBusinessLocal.buscarCodigosLectura();
 	}
 
 	@Override

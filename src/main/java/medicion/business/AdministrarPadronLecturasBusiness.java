@@ -464,7 +464,9 @@ public class AdministrarPadronLecturasBusiness implements AdministrarPadronLectu
     }
 
     @Override
-    public void cargarAvanceLecturaPorPadron(List<me_TableBeanBindingFileExcelAvanceLecturas> lecturas, TbFileExcelPadronLecturas tbFileExcelPadronLecturas) throws Exception {
+    public void cargarAvanceLecturaPorPadron(List<me_TableBeanBindingFileExcelAvanceLecturas> lecturas, 
+        TbFileExcelPadronLecturas tbFileExcelPadronLecturas) throws Exception {
+      
         Session s = null;
         
         try {
@@ -472,10 +474,6 @@ public class AdministrarPadronLecturasBusiness implements AdministrarPadronLectu
             List<TbHistoricoLecturas> historicos = new ArrayList<TbHistoricoLecturas>(1);
             int cantidad_leidos = 0;
             int num_corr_ruta_lectura = -1;
-            /*
-             * int id_provincia = 0; int id_distrito = 0; int id_ciclo = 0; int anio = 0;
-             * int mes = 0; int num_ruta=0;
-             */
             TbPeriodo periodo = null;
             TbRutaAvanceMedicion avanceMedicion = null;
             TbRutaAvanceMedicion avanceMedicionAnterior = null;
@@ -483,10 +481,17 @@ public class AdministrarPadronLecturasBusiness implements AdministrarPadronLectu
             boolean actualizarRutaAvanceMedicion = Boolean.FALSE; // LA 1ERA VEZ NO DEBE ACTUALIZAR
             
             for (me_TableBeanBindingFileExcelAvanceLecturas lectura : lecturas) {
+                long idHistoricoLectura = lectura.getIdHistoricoLecturas();
+              
+                if (idHistoricoLectura <= 0) {
+                  continue;
+                }
+                
                 TbHistoricoLecturas historicoLecturas = administrarPadronLecturasDAOLocal.buscarHistoricoLecturas(s, lectura.getIdHistoricoLecturas());
                 
-                if (historicoLecturas == null)
+                if (historicoLecturas == null) {
                     throw new RuntimeException("NO SE ENCONTRÓ REGISTRO EN HISTÓRICO DE LECTURAS. ARCHIVO PADRÓN DE LECTURAS NO ES EL ORIGINAL");
+                }
                 
                 historicoLecturas = convertir_me_TableBeanBindingFileExcelAvanceLecturas_A_TbHistoricoLecturas(lectura, historicoLecturas);
                 historicoLecturas.setLecturaFlagFinal(Boolean.TRUE);
@@ -494,10 +499,15 @@ public class AdministrarPadronLecturasBusiness implements AdministrarPadronLectu
                 historicoLecturas.setFechaSubidaLectura(fechaSubidaLectura);
                 historicos.add(historicoLecturas);
                 periodo = historicoLecturas.getTbPeriodo();
-                avanceMedicion = administrarPadronLecturasDAOLocal.buscarRutaAvanceMedicionByNumInscripcion(s, historicoLecturas.getTbSuministro().getNumInscripcion());
+                avanceMedicion = administrarPadronLecturasDAOLocal.buscarRutaAvanceMedicionByNumInscripcion(
+                  s, historicoLecturas.getTbSuministro().getNumInscripcion()
+                );
                 
-                if (avanceMedicion == null)
-                    throw new RuntimeException("NO SE ENCONTRÓ RUTA DE LECTURA DEL SUMINISTRO:" + historicoLecturas.getTbSuministro().getNumInscripcion() + " EN RUTA DE AVANCE MEDICIÓN");
+                if (avanceMedicion == null) {
+                  String msg = String.format("NO SE ENCONTRÓ RUTA DE LECTURA DEL SUMINISTRO: %s EN RUTA DE AVANCE MEDICIÓN",
+                      historicoLecturas.getTbSuministro().getNumInscripcion());
+                  throw new RuntimeException(msg);
+                }
                 
                 if (num_corr_ruta_lectura != avanceMedicion.getTbRutaAvanceMedicionPK().getNumCorrRutaLectura()) {
                     if (actualizarRutaAvanceMedicion) {
@@ -513,7 +523,12 @@ public class AdministrarPadronLecturasBusiness implements AdministrarPadronLectu
                 num_corr_ruta_lectura = avanceMedicion.getTbRutaAvanceMedicionPK().getNumCorrRutaLectura();
             }
 
+            if (avanceMedicion == null) {
+              throw new RuntimeException("TbRutaAvanceMedicion: RUTA DE AVANCE MEDICIÓN ES NULO");
+            }
+            
             administrarPadronLecturasDAOLocal.actualizarAvanceRutasPorPadron(s, historicos, tbFileExcelPadronLecturas);
+            
             // ACTUALIZANDO EL ÚLTIMO LOTE DE RUTA AVANCE DE MEDICIÓN
             avanceMedicion.setNroSuministrosLeidos(avanceMedicion.getNroSuministrosLeidos() + cantidad_leidos);
             administrarPadronLecturasDAOLocal.actualizarRutaAvanceMedicion(s, avanceMedicion);
