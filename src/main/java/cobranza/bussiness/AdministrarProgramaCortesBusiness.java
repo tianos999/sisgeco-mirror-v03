@@ -971,6 +971,7 @@ public class AdministrarProgramaCortesBusiness implements AdministrarProgramaCor
       String idCasoAplicacionCorteT, String otroCasoCierreSimple) throws Exception {
     Session s = null;
     String mensaje = "";
+    
     try {
       s = Sesion.getSesionComercial();
       mensaje = administrarProgramaCortesDAOLocal.generarProgramaCortesAguaManualByStoredProcedureNeo(
@@ -980,6 +981,7 @@ public class AdministrarProgramaCortesBusiness implements AdministrarProgramaCor
     } finally {
       Sesion.cerrarSession(s);
     }
+    
     return mensaje;
   }
 
@@ -990,6 +992,7 @@ public class AdministrarProgramaCortesBusiness implements AdministrarProgramaCor
       String idTipoServiceT, int codTipoAccion, String idTipoServiceCortar) throws Exception {
     Session s = null;
     String mensaje = "";
+    
     try {
       s = Sesion.getSesionComercial();
       mensaje = administrarProgramaCortesDAOLocal.generarProgramaLevantamientoManualByStoredProcedureNeo(
@@ -998,6 +1001,7 @@ public class AdministrarProgramaCortesBusiness implements AdministrarProgramaCor
     } finally {
       Sesion.cerrarSession(s);
     }
+    
     return mensaje;
   }
 

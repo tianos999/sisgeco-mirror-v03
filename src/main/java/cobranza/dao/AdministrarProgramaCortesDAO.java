@@ -311,15 +311,15 @@ public class AdministrarProgramaCortesDAO implements AdministrarProgramaCortesDA
 
 		try {
 			lista = s
-					.createNamedQuery("TableBeanBinding_PrevioProgramaCortes.consultarPrevioProgramaLevantamientoAgua",
-							TableBeanBinding_PrevioProgramaCortes.class)
-					.setParameter("anio", anio).setParameter("mes", mes).setParameter("id_provincia", id_provincia)
-					.setParameter("id_distrito", id_distrito).setParameter("id_ciclo", id_ciclo)
-					.setParameter("id_sector", id_sector).setParameter("cadenaIdZonas", cadenaIdZonas)
-					.setParameter("cadenaIdCategorias", cadenaIdCategorias)
-					.setParameter("fechaSes", new Fecha().getDate())
-					.setParameter("opcionCasoLevantamiento", opcionCasoLevantamiento)
-					.setParameter("cantidadLevantamientos", cantidadLevantamientos).getResultList();
+				.createNamedQuery("TableBeanBinding_PrevioProgramaCortes.consultarPrevioProgramaLevantamientoAgua", TableBeanBinding_PrevioProgramaCortes.class)
+				.setParameter("anio", anio).setParameter("mes", mes).setParameter("id_provincia", id_provincia)
+				.setParameter("id_distrito", id_distrito).setParameter("id_ciclo", id_ciclo)
+				.setParameter("id_sector", id_sector).setParameter("cadenaIdZonas", cadenaIdZonas)
+				.setParameter("cadenaIdCategorias", cadenaIdCategorias)
+				.setParameter("fechaSes", new Fecha().getDate())
+				.setParameter("opcionCasoLevantamiento", opcionCasoLevantamiento)
+				.setParameter("cantidadLevantamientos", cantidadLevantamientos)
+				.getResultList();
 		} finally {
 			Sesion.cerrarSession(s);
 		}
@@ -336,8 +336,7 @@ public class AdministrarProgramaCortesDAO implements AdministrarProgramaCortesDA
 
 		try {
 			cn = this.dsComercial.getConnection();
-			cs = cn.prepareCall(
-					"{ call sp_cob_generar_programa_levantamientos_agua_prioridad(?,?,?,?,?,?,?,?,?,?,?) }");
+			cs = cn.prepareCall("{ call sp_cob_generar_programa_levantamientos_agua_prioridad(?,?,?,?,?,?,?,?,?,?,?) }");
 			cs.setInt(1, anio);
 			cs.setInt(2, mes);
 			cs.setInt(3, id_provincia);
@@ -402,6 +401,7 @@ public class AdministrarProgramaCortesDAO implements AdministrarProgramaCortesDA
 				cn.close();
 			}
 		}
+		
 		return msg;
 	}
 

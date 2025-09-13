@@ -139,8 +139,7 @@ public class DelegateMedicion {
 	}
 
 	public TbPeriodo obtenerPeriodoActual() throws Exception {
-		TbPeriodo obtenerPeriodoActual = gestionFacadeMedicionRemote.obtenerPeriodoActual();
-		return obtenerPeriodoActual;
+	  return gestionFacadeMedicionRemote.obtenerPeriodoActual();
 	}
 
 	public String isAbiertoPeriodoActual() throws Exception {

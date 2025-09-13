@@ -81,6 +81,7 @@ import net.sf.jasperreports.engine.export.ooxml.JRDocxExporter;
 import net.sf.json.JSONArray;
 import net.sf.json.JSONObject;
 import net.sf.json.JSONSerializer;
+import org.apache.commons.lang3.StringUtils;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -2687,9 +2688,8 @@ public class ControladorCobranza {
 			}
 
 			cadenaSuministros = (cadenaSuministros == null) ? "" : cadenaSuministros.substring(1, cadenaSuministros.length());
-			String dniUsuario = serviUsuario.getDniUsuario();
 			TbCronogramaFacturacion cronogramaFacturacion = delegateFacturacion.obtenerCronograma(new TbCronogramaFacturacionPK(anio, mes, id_provincia, id_distrito, id_ciclo));
-
+			
 			if (cronogramaFacturacion != null) {
 				Fecha ahora = new Fecha();
 				int diaInicioGeneracionCortes = new Fecha(cronogramaFacturacion.getFechaInicioCortes()).getAnio() * 365 + new Fecha(cronogramaFacturacion.getFechaInicioCortes()).getDiaAnio();
@@ -2697,28 +2697,34 @@ public class ControladorCobranza {
 				int dia_actual = ahora.getAnio() * 365 + ahora.getDiaAnio();
 				
 				if (dia_actual >= diaInicioGeneracionCortes && dia_actual <= diaFinGeneracionCortes) {
-					
-					String mensaje = delegateCobranza.generarProgramaCortesAguaManualByStoredProcedureNeo(
-						anio, mes, id_provincia, id_distrito, id_ciclo, dniUsuario, 
-						cadenaSuministros, idTipoServiceT, codTipoAccion, idTipoServicioCortar, 
-						idCasoAplicacionCorteT, otroCasoCierreSimple
-					);
-					
-					String[] arrayMensaje = mensaje.split("\\*\\*\\*");
-					JSONObject obj = new JSONObject();
-					
-					if (Integer.parseInt(arrayMensaje[1]) > 0) {
-						respuesta.setId(TO_Respuesta.EXITO);
-						respuesta.setMensaje("SE GENER&Oacute; PROGRAMA DE CORTES N&#176; " + arrayMensaje[1] + ", CON " + arrayMensaje[2] + " CORTES");
-						obj.put("numPrograma", arrayMensaje[1]);
-						obj.put("cantCortesEncontrados", arrayMensaje[2]);
-						obj.put("cantCortesPorGenerar", arrayMensaje[3]);
-						respuesta.setData(JSONSerializer.toJSON(obj).toString());
-					} else {
-						respuesta.setId(TO_Respuesta.FRACASO);
-						respuesta.setMensaje(
-								"NO SE ENCONTRARON SUMINISTROS PARA CORTE CON LOS PAR&Aacute;METROS SELECCIONADOS ");
-					}
+				  
+				    String dniUsuario = serviUsuario.getDniUsuario();
+				    
+		            if (StringUtils.isBlank(dniUsuario)) {
+		              respuesta.setId(TO_Respuesta.FRACASO);
+		              respuesta.setMensaje("DNI DE USUARIO NO ENCONTRADO, POR FAVOR INICIE SESI&Oacute;N NUEVAMENTE");
+		            } else {
+	                    String mensaje = delegateCobranza.generarProgramaCortesAguaManualByStoredProcedureNeo(
+	                        anio, mes, id_provincia, id_distrito, id_ciclo, dniUsuario, 
+	                        cadenaSuministros, idTipoServiceT, codTipoAccion, idTipoServicioCortar, 
+	                        idCasoAplicacionCorteT, otroCasoCierreSimple
+	                    );
+	                    
+	                    String[] arrayMensaje = mensaje.split("\\*\\*\\*");
+	                    JSONObject obj = new JSONObject();
+	                    
+	                    if (Integer.parseInt(arrayMensaje[1]) > 0) {
+	                        respuesta.setId(TO_Respuesta.EXITO);
+	                        respuesta.setMensaje("SE GENER&Oacute; PROGRAMA DE CORTES N&#176; " + arrayMensaje[1] + ", CON " + arrayMensaje[2] + " CORTES");
+	                        obj.put("numPrograma", arrayMensaje[1]);
+	                        obj.put("cantCortesEncontrados", arrayMensaje[2]);
+	                        obj.put("cantCortesPorGenerar", arrayMensaje[3]);
+	                        respuesta.setData(JSONSerializer.toJSON(obj).toString());
+	                    } else {
+	                        respuesta.setId(TO_Respuesta.FRACASO);
+	                        respuesta.setMensaje("NO SE ENCONTRARON SUMINISTROS PARA CORTE CON LOS PAR&Aacute;METROS SELECCIONADOS ");
+	                    }
+		            }
 				} else {
 					respuesta.setId(TO_Respuesta.FRACASO);
 					if (dia_actual < diaInicioGeneracionCortes) {
@@ -2729,7 +2735,7 @@ public class ControladorCobranza {
 				}
 			} else {
 				respuesta.setId(TO_Respuesta.FRACASO);
-				respuesta.setMensaje("NO SE HA GENERADO EL CRONOGRAMA DE FACTURACION PARA ESTE CICLO");
+				respuesta.setMensaje("NO SE HA GENERADO EL CRONOGRAMA DE FACTURACION PARA ESTE CICLO (Basado en AÑO, MES, PROVINCIA, DISTRITO Y CICLO)");
 			}
 		} catch (ExceptionComercial ex) {
 			respuesta.setMensaje(ex.toString());
