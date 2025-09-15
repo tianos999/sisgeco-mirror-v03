@@ -157,14 +157,17 @@ import to.TO_PromedioSuministro;
 import to.TO_Respuesta;
 import to.TO_SuministroHeader;
 import to.TableBeanBindingFileExcelCriticas;
+import org.springframework.beans.factory.annotation.Value;
 
 @Controller
 @RequestMapping("/seguridadComercial")
 public class ControladorMedicion {
 
   private static Logger verlog = LoggerFactory.getLogger(ControladorMedicion.class);
-	
+
+  @Value("${carpeta_tmp}")
   private String directorio_tmp;
+
   private DelegateMedicion delegateMedicion;
   private ServicioListas servicioListas;
   private DelegateCatastro delegateCatastro;
@@ -2155,9 +2158,18 @@ public class ControladorMedicion {
     int anio = Util_Request.getInt(request, "anio");
     
     String directorioTmp = StringUtils.isNotBlank(directorio_tmp) ? directorio_tmp : "";
+
+      File carpetaTmp = new File(directorioTmp);
+      if (!carpetaTmp.exists() || !carpetaTmp.canWrite()) {
+          String fallback = System.getProperty("java.io.tmpdir") + "/padron.lecturas/";
+          carpetaTmp = new File(fallback);
+          carpetaTmp.mkdirs();
+          directorioTmp = carpetaTmp.getAbsolutePath() + "/";
+      }
+
     String fileName = "";
-    
-    try {
+
+      try {
       List<me_TableBeanBinding_EmitirPadronLecturas> lista = null;
       SimpleDateFormat sdf = new SimpleDateFormat("yyyy.MM.dd.HH.mm.ss");
       Date miDate = Calendar.getInstance().getTime();
